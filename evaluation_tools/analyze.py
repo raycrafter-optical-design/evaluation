@@ -9,6 +9,7 @@ from __future__ import annotations
 import json
 import re
 import time
+from importlib import metadata
 from pathlib import Path
 
 import matplotlib
@@ -567,6 +568,7 @@ def main(design_dir: Path) -> None:
     op_u = load(ZMX_SOURCE, OUT, unfolded=True)  # fold replaced by straight propagation
     op = op_u
     res: dict = {"figs": {}, "timings": {}}
+    res["versions"] = {"optiland": metadata.version("optiland")}
     res["wavelengths_um"] = [w.value for w in op.wavelengths.wavelengths]
     res["primary_um"] = op.wavelengths.primary_wavelength.value
     res["fields_deg"] = [float(f.y) for f in op.fields.fields]

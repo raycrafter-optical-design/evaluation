@@ -115,6 +115,8 @@ footer { padding-top: 2rem; color: var(--muted); font-size: 13px; }
 .tally div { background: var(--surface); border: 1px solid var(--rule); border-radius: 6px; padding: .7rem 1rem; min-width: 150px; }
 .tally b { display: block; font: 600 1.6rem/1.1 var(--font-display); font-variant-numeric: tabular-nums; }
 .tally span { font-size: 13px; color: var(--muted); }
+.tally-name { margin: 1rem 0 0; font-weight: 600; }
+.tally-name + .tally { margin-top: .4rem; }
 .pair { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 1rem; margin: 1rem 0; }
 .pair figure { margin: 0; min-width: 0; }
 .chart { background: var(--surface); border: 1px solid var(--rule); border-radius: 6px; padding: .6rem; margin: 1rem 0; }

@@ -20,6 +20,7 @@ import json
 import re
 import sys
 import warnings
+from importlib import metadata
 from pathlib import Path
 
 import matplotlib
@@ -556,6 +557,7 @@ def main(design_dir: Path) -> None:
     angles, hy_values = field_fractions(op)
     primary = op.wavelengths.primary_wavelength.value
     results: dict = {
+        "versions": {"optiland": metadata.version("optiland")},
         "figs": {},
         "zmx": zmx_path.name,
         "wavelengths_um": [w.value for w in op.wavelengths.wavelengths],

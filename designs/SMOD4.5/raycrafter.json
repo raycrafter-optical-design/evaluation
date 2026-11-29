@@ -1,0 +1,13 @@
+{
+ "description": "How this design is set up for RayCrafter (evaluation_tools/analyze_raycrafter.py). Every adjustment is listed in the results and on the page.",
+ "unfold": {
+  "value": true,
+  "why": "RayCrafter has no mirrors; the flat fold mirror is removed, which is optically identical"
+ },
+ "paraxial_lens_diameter_mm": {
+  "value": 50.0,
+  "why": "the file gives the ideal objective no aperture, so Zemax blocks no rays there, while RayCrafter would block them outside the 20 mm the file draws it"
+ },
+ "zemax_fields_deg": [0.0, 5.0, 6.5, 7.0, 10.0],
+ "wavefront": {"max_angle_deg": 10.0, "points": 21}
+}

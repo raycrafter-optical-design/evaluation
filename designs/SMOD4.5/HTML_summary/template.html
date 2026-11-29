@@ -36,9 +36,9 @@
 
 <main>
 <header class="top">
-  <p class="eyebrow">Optiland vs Zemax</p>
-  <h1>SMOD4.5: Optiland against Zemax</h1>
-  <p class="lede">Plots exported from Zemax OpticStudio 2026 R1 for <code>20260930 SMOD4.5_54SL_250TL.ZMX</code> set against the Optiland results: a 4.5&nbsp;mm galvo beam, a 54&nbsp;mm scan lens, a 250&nbsp;mm tube lens, a 45° fold mirror and an ideal 12.5&nbsp;mm objective. Every ray-based quantity agrees to four digits. The wavefront-based quantities, RMS wavefront error and Strehl ratio, do not.</p>
+  <p class="eyebrow">Optiland and RayCrafter vs Zemax</p>
+  <h1>SMOD4.5: Optiland and RayCrafter against Zemax</h1>
+  <p class="lede">Plots exported from Zemax OpticStudio 2026 R1 for <code>20260930 SMOD4.5_54SL_250TL.ZMX</code> set against the results of Optiland and of RayCrafter, which is built on it: a 4.5&nbsp;mm galvo beam, a 54&nbsp;mm scan lens, a 250&nbsp;mm tube lens, a 45° fold mirror and an ideal 12.5&nbsp;mm objective. Every ray-based quantity agrees to four digits in both. The wavefront-based quantities, RMS wavefront error and Strehl ratio, fail off axis in Optiland, whose ideal lens is at fault; RayCrafter corrects that and comes close.</p>
   <div class="meta">
     <span>optiland <b>0.6.3</b></span>
     <span>λ <b>0.85 (primary), 0.94, 1.10 µm</b></span>
@@ -49,26 +49,28 @@
 
 <section id="verdict">
   <h2>Zemax check: verdict by quantity</h2>
-  <p>Zemax numbers are read from the text block on each plot where it prints one; the rest are read off the plot pixels (digitised, marked in the Source column). Optiland numbers come from re-tracing the same ZMX with the local thin-lens patch (<code>optiland_analysis/results.json</code>), at 0.85 µm unless stated. Status is computed from the tolerances in <code>comparison.json</code>.</p>
-  <div class="tally">@@TALLY@@</div>
+  <p>Zemax numbers are read from the text block on each plot where it prints one; the rest are read off the plot pixels (digitised, marked in the Source column). Optiland numbers come from re-tracing the same ZMX with the local thin-lens patch (<code>optiland_analysis/results.json</code>), at 0.85 µm unless stated. RayCrafter numbers are calculated by RayCrafter itself (<code>raycrafter_analysis/raycrafter_results.json</code>). Status is computed from the tolerances in <code>comparison.json</code>; Δ is the largest difference from Zemax in the row, as a distance or as how far the ratio is from 1.</p>
+  <p><strong>How the file was adjusted for RayCrafter:</strong></p>
+  <ul>@@RAYCRAFTER_ADJUSTMENTS@@</ul>
+  @@TALLIES@@
   <div class="scroll"><table>
-  <thead><tr><th>Quantity</th><th class="num">Zemax</th><th class="num">Optiland</th><th class="num">Difference</th><th>Result</th></tr></thead>
+  <thead>@@VERDICT_HEAD@@</thead>
   <tbody>
 @@VERDICT_ROWS@@
   </tbody></table></div>
 </section>
 
 <section id="cmp-strehl">
-  <div class="title-row"><h2>Strehl ratio vs field</h2><span class="chip bad">Fail off axis</span></div>
-  <p>Solid lines are Zemax (digitised from <code>RMSvsField.png</code>). Circles are Optiland's FFT PSF Strehl at 0° to 10° in 1° steps. Zemax stays above the 0.8 diffraction limit out to about 6.0° at 0.85 µm, 7.3° at 0.94 µm and 9.4° at 1.10 µm. Optiland has collapsed to 0.02 by 1°.</p>
+  <div class="title-row"><h2>Strehl ratio vs field</h2><span class="chip bad">Optiland: fail off axis</span><span class="chip warn">RayCrafter: close</span></div>
+  <p>Solid lines are Zemax (digitised from <code>RMSvsField.png</code>). Circles are Optiland's FFT PSF Strehl at 0° to 10° in 1° steps. Dotted lines with squares are RayCrafter. Zemax stays above the 0.8 diffraction limit out to about 6.0° at 0.85 µm, 7.3° at 0.94 µm and 9.4° at 1.10 µm. Optiland has collapsed to 0.02 by 1°. RayCrafter follows Zemax to within 0.11 at every angle and wavelength, reading high at large angles.</p>
   <div class="chart"><div class="legend" id="leg1"></div><svg id="c1" viewBox="0 0 760 360" role="img" aria-label="Strehl ratio versus field angle, Zemax curves against Optiland points"></svg></div>
-  <div class="callout warn"><p><strong>Even on axis the two disagree.</strong> At 1.10 µm Zemax gives 0.82 and Optiland 0.65. At 0.85 and 0.94 µm Optiland is 0.03 low.</p></div>
+  <div class="callout warn"><p><strong>Even on axis Zemax and Optiland disagree.</strong> At 1.10 µm Zemax gives 0.82 and Optiland 0.65. At 0.85 and 0.94 µm Optiland is 0.03 low. RayCrafter is within 0.01 of Zemax on axis.</p></div>
   <figure><div class="plate"><img src="../Zemax_reference_output/RMSvsField.png" alt="Zemax Strehl ratio vs field"></div><figcaption>The Zemax plot the curves above were digitised from.</figcaption></figure>
 </section>
 
 <section id="cmp-wfe">
-  <div class="title-row"><h2>RMS wavefront error vs field</h2><span class="chip bad">Fail off axis</span></div>
-  <p>Log scale, because the two sets differ by two to three orders of magnitude. Zemax stays between 0.01 and 0.18 waves. Optiland rises to 33 to 44 waves, the ideal-lens artefact documented as issue 3.</p>
+  <div class="title-row"><h2>RMS wavefront error vs field</h2><span class="chip bad">Optiland: fail off axis</span><span class="chip warn">RayCrafter: close</span></div>
+  <p>Log scale, because Optiland differs from the others by two to three orders of magnitude. Zemax stays between 0.01 and 0.18 waves. Optiland (dashed) rises to 33 to 44 waves, the ideal-lens artefact documented as issue 3. RayCrafter (dotted, squares), which corrects the ideal lens's optical path in its own wavefront, stays within 0.025 waves of Zemax, reading low at large angles. The cause of what remains is not known.</p>
   <div class="chart"><div class="legend" id="leg2"></div><svg id="c2" viewBox="0 0 760 360" role="img" aria-label="RMS wavefront error versus field angle on a log axis"></svg></div>
   <p><strong>Zemax is self-consistent.</strong> Its Strehl and wavefront plots agree through the Maréchal relation: 0.18 waves gives exp(−(2π·0.18)²) = 0.28, the Zemax Strehl at 10° and 0.85 µm. So the Zemax plots are a usable target for a fix.</p>
   <p><strong>To check after a fix:</strong> the 1.10 µm Zemax curve dips to 0.05 waves near 6.5° and then rises, while Optiland's geometric spot for 1.10 µm is the largest of the three at every angle. Only a valid wavefront calculation will show whether those fit together.</p>
@@ -77,7 +79,7 @@
 
 <section id="cmp-ba">
   <div class="title-row"><h2>Back-aperture footprint</h2><span class="chip ok">Match</span></div>
-  <p>Zemax prints the extreme ray coordinates for all wavelengths and the five fields. Optiland's numbers, from the same 60-ring hexapolar trace, reproduce all three to the fourth decimal. The beam overfills the 20 mm aperture in both, and the walk is toward −y in both.</p>
+  <p>Zemax prints the extreme ray coordinates for all wavelengths and the five fields. Optiland's numbers, from the same 60-ring hexapolar trace, reproduce all three to the fourth decimal, and so do RayCrafter's, from the outline of each beam on that surface. The beam overfills the 20 mm aperture in both, and the walk is toward −y in both.</p>
   <div class="pair">
     <figure><div class="plate"><img src="../Zemax_reference_output/FootprintDiagram2.png" alt="Zemax footprint diagram on the back aperture, surface 21"></div><figcaption>Zemax, surface 21: x ±10.3417, y −11.5586 to +10.3130.</figcaption></figure>
     <figure><div class="plate"><img src="../optiland_analysis/figs/ba_footprint.png" alt="Optiland footprint outlines on the back aperture for three wavelengths"></div><figcaption>Optiland outlines per wavelength (seven scan angles).</figcaption></figure>
@@ -86,7 +88,7 @@
 
 <section id="cmp-img">
   <div class="title-row"><h2>Footprint in the focal plane</h2><span class="chip ok">Match</span></div>
-  <p>Zemax reports a maximum radius of 0.4736 mm and a ray x spread of ±0.0021 mm at 0.85 µm. Optiland's 10° marginal ray lands at 0.47362 mm and its x spread is ±0.00208 mm. The 10° chief ray is 0.4729 mm, so the chief-ray value in the detail section agrees with Zemax once marginal rays are included.</p>
+  <p>Zemax reports a maximum radius of 0.4736 mm and a ray x spread of ±0.0021 mm at 0.85 µm. Optiland's 10° marginal ray lands at 0.47362 mm and its x spread is ±0.00208 mm; RayCrafter gives the same to the fourth decimal. The 10° chief ray is 0.4729 mm, so the chief-ray value in the detail section agrees with Zemax once marginal rays are included.</p>
   <div class="pair">
     <figure><div class="plate"><img src="../Zemax_reference_output/FootprintDiagram.png" alt="Zemax footprint diagram at the image surface"></div><figcaption>Zemax, surface 22, fields 0, 5, 6.5, 7 and 10°.</figcaption></figure>
     <figure><div class="plate"><img src="../optiland_analysis/figs/spots.png" alt="Optiland spot diagrams at five fields"></div><figcaption>Optiland spot diagrams, same five fields.</figcaption></figure>
@@ -290,7 +292,7 @@ $LENS_ROWS
   <ul class="issue-list">
     <li><b>1. Ideal lens reverses rays after a mirror.</b> optiland's thin-lens model forces rays to travel in +z. After the fold mirror they travel in −z, so they were sent backwards: 10° landed at 2.7 mm instead of 0.47 mm. <span class="chip warn">Patched locally</span></li>
     <li><b>2. Paraxial engine is wrong with a fold mirror.</b> The exit pupil and the reference image height are wrong in the folded file, which breaks distortion and grid distortion. <span class="chip warn">Worked around by unfolding</span></li>
-    <li><b>3. Ideal lens is not perfect off axis.</b> Its optical-path term is correct only for an on-axis point. This blocks RMS wavefront, Strehl, PSF and MTF for any design with a paraxial objective, and telecentric layouts fail outright. <span class="chip bad">Open</span></li>
+    <li><b>3. Ideal lens is not perfect off axis.</b> Its optical-path term is correct only for an on-axis point. This blocks RMS wavefront, Strehl, PSF and MTF for any design with a paraxial objective, and telecentric layouts fail outright. RayCrafter works around it for its own wavefront, Strehl and PSF, not for the MTF. <span class="chip bad">Open upstream</span></li>
     <li><b>4. Surface comments dropped on import.</b> Cosmetic; re-attached from the .ZMX for this page. <span class="chip warn">Worked around</span></li>
   </ul>
 </section>
@@ -300,11 +302,12 @@ $LENS_ROWS
   <p>The scripts are in <code>evaluation_tools/</code>. optiland is installed with uv; the environment (pinned in <code>uv.lock</code>) lives outside Dropbox, here at <code>~/uv_venvs/optiland_eval_mac</code>, and is selected with <code>--project</code>.</p>
 <pre>export UV_PROJECT_ENVIRONMENT=~/uv_venvs/evaluation_mac
 uv run python -m evaluation_tools.analyze designs/SMOD4.5   # about 2 minutes
+uv run python -m evaluation_tools.analyze_raycrafter designs/SMOD4.5   # a few seconds
 uv run python -m evaluation_tools.build_summary                # regenerates all HTML</pre>
-  <p><code>load_system.py</code> holds the thin-lens patch and the unfolding step. <code>analyze.py</code> runs every analysis and <code>build_summary.py</code> writes this page.</p>
+  <p><code>load_system.py</code> holds the thin-lens patch and the unfolding step. <code>analyze.py</code> runs every Optiland analysis, <code>analyze_raycrafter.py</code> asks RayCrafter (pinned in <code>pyproject.toml</code>) for its numbers, and <code>build_summary.py</code> writes this page.</p>
 </section>
 
-<footer>Generated $GENERATED with optiland 0.6.3. Zemax values come from the exported plots in <code>Zemax_reference_output/</code>.</footer>
+<footer>Generated $GENERATED. $VERSIONS. Zemax values come from the exported plots in <code>Zemax_reference_output/</code>.</footer>
 </main>
 </div>
 
@@ -407,15 +410,21 @@ function chart(svgId,legId,o){
     const zp=o.z[w].map((v,i)=>[D.zdeg[i],v]).filter(p=>p[1]!=null);
     s+=`<polyline fill="none" stroke="${COL[w]}" stroke-width="2.4" stroke-linejoin="round" points="${zp.map(p=>X(p[0])+","+Y(p[1])).join(" ")}"/>`;
     const op=o.o[w].map((v,i)=>[o.odeg[i],v]);
+    if(o.r){
+      const rp=o.r[w].map((v,i)=>[D.r_deg[i],v]).filter(p=>p[1]!=null);
+      s+=`<polyline fill="none" stroke="${COL[w]}" stroke-width="2" stroke-dasharray="1 5" stroke-linecap="round" points="${rp.map(p=>X(p[0])+","+Y(p[1])).join(" ")}"/>`;
+      s+=rp.filter(p=>p[0]%1==0).map(p=>`<rect x="${X(p[0])-3.5}" y="${Y(p[1])-3.5}" width="7" height="7" fill="var(--surface)" stroke="${COL[w]}" stroke-width="2"><title>RayCrafter ${NAME[w]} ${p[0]}°: ${p[1].toFixed(3)}</title></rect>`).join("");
+    }
     if(o.oline)s+=`<polyline fill="none" stroke="${COL[w]}" stroke-width="2" stroke-dasharray="6 4" points="${op.map(p=>X(p[0])+","+Y(p[1])).join(" ")}"/>`;
     else s+=op.map(p=>`<circle cx="${X(p[0])}" cy="${Y(p[1])}" r="4.5" fill="var(--surface)" stroke="${COL[w]}" stroke-width="2"><title>optiland ${NAME[w]} ${p[0]}°: ${p[1].toFixed(3)}</title></circle>`).join("");
   });
   document.getElementById(svgId).innerHTML=s;
   document.getElementById(legId).innerHTML=["0.85","0.94","1.1"].map(w=>`<span><i style="border-color:${COL[w]}"></i>${NAME[w]}</span>`).join("")+
-    `<span>Solid line: Zemax</span><span>${o.oline?"Dashed line":"Open circles"}: optiland</span>`;
+    `<span>Solid line: Zemax</span><span>${o.oline?"Dashed line":"Open circles"}: optiland</span>`+
+    (o.r?`<span>Dotted line, squares: RayCrafter</span>`:"");
 }
-chart("c1","leg1",{min:0,max:1,ticks:[0,0.2,0.4,0.6,0.8,1],ylabel:"Strehl ratio",ref:0.8,reflabel:"0.8 diffraction limit",z:D.z_strehl,o:D.o_strehl,odeg:D.o_sdeg});
-chart("c2","leg2",{log:true,min:0.005,max:100,ticks:[0.01,0.1,1,10,100],ylabel:"RMS wavefront (waves, log)",ref:0.0716,reflabel:"0.0716 (Strehl 0.8)",z:D.z_wfe,o:D.o_wfe,odeg:D.o_wdeg,oline:true});
+chart("c1","leg1",{min:0,max:1,ticks:[0,0.2,0.4,0.6,0.8,1],ylabel:"Strehl ratio",ref:0.8,reflabel:"0.8 diffraction limit",z:D.z_strehl,o:D.o_strehl,odeg:D.o_sdeg,r:D.r_strehl});
+chart("c2","leg2",{log:true,min:0.005,max:100,ticks:[0.01,0.1,1,10,100],ylabel:"RMS wavefront (waves, log)",ref:0.0716,reflabel:"0.0716 (Strehl 0.8)",z:D.z_wfe,o:D.o_wfe,odeg:D.o_wdeg,oline:true,r:D.r_wfe});
 </script>
 </body>
 </html>

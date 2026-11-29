@@ -182,7 +182,18 @@ RmsWavefrontErrorVsField(op, num_fields=3, num_rays=32)
 2. **Telecentric / infinite exit pupil.** The chief-ray wavefront strategy fails when the exit pupil is at or near infinity. The real system is close to image-space telecentric, because the galvo is imaged near the objective's front focal plane. The reference-sphere radius should switch to a plane-wave / large-radius treatment instead of returning no samples.
 3. The near-linear growth of WFE with field on the real system suggests an uncompensated tilt between the actual wavefront and the reference sphere. That is consistent with 1 and 2 combined.
 
+**Also on axis for a finite object** (found in RayCrafter): the added path is also wrong on axis when neither the object nor the image is at infinity and the lens is not used from its focal plane, e.g. 0.27 waves RMS at 2f-2f with object NA 0.05, with a spot of 1e-13 µm.
+
 **Suggested test:** an ideal paraxial lens must give RMS WFE ≈ 0 and Strehl ≈ 1 at every field, for the stop at the lens, the stop at the front focal plane, and the stop elsewhere.
+
+**Fix, verified in RayCrafter** (`raycrafter/core/ideal_lens_path.py`, which corrects traced rays and leaves Optiland alone): with the arriving slopes `dx/dz = a_x + V x`, `dy/dz = a_y + V y`, the path of that wave across the lens plane from its value at the middle is
+
+```
+W(a, V; x, y) = (V (x² + y²) + 2 (a_x x + a_y y))
+                / (sqrt((a_x + V x)² + (a_y + V y)² + 1) + sqrt(a_x² + a_y² + 1))
+```
+
+and the lens should add `W(a, V - 1/f) - W(a, V)`. With a = 0 and V = 0 that is the present formula. `(a, V)` are fitted to the rays of each field. On this system RayCrafter's RMS wavefront then stays within 0.025 waves of Zemax from 0 to 10° (see the SMOD4.5 page).
 
 ---
 
@@ -242,6 +253,19 @@ On the collection optics, `op.draw()` shows rays rising to 45 mm above the axis 
 
 `OpticViewer3D` draws the rays up to the galvo mirror and then stops, and several elements appear in the wrong places. The same viewer is correct for the collection optics and the tube lens. The ray coordinates themselves are right (the projected layout from the same coordinates shows the full path), so the fault seems to be in the viewer. See the excitation page.
 
+## 11. No public way to ask what data a material has, and missing `k` prints to stdout — CONFIRMED
+
+**Upstream:** not yet filed (found in RayCrafter, 2026-11-29).
+
+**Symptom:** `Material("CaF2").k(0.555)`, which every ray trace through the glass calls, prints `WARNING: No extinction coefficient data found for Malitson.yml. Assuming it is 0.` to standard output (not `warnings` or `logging`). That corrupts protocols using standard output, such as an MCP server on stdio. Nothing public says whether a material has absorption data, or over which wavelengths it or its dispersion formula hold (`min_wavelength` and `max_wavelength` are None for N-BK7).
+
+```python
+from optiland.materials import Material
+
+Material("CaF2").k(0.555)  # prints
+print(Material("N-BK7").min_wavelength, Material("N-BK7").max_wavelength)  # None None
+```
+
 ## Smaller observations / things that were *not* bugs
 
 - **UTF-16 `.ZMX` files load fine.** I transcoded to UTF-8 preemptively, but `load_zemax_file` reads the original UTF-16 file directly (21 surfaces). The transcode step in `load_system.py` can be removed.
@@ -254,7 +278,7 @@ On the collection optics, `op.draw()` shows rays rising to 45 mm above the axis 
 
 ## Priority for fixing
 
-(Issues 5 to 10 were added with the TWINKLE designs. For those, 8 matters most: it blocks every PSF-based comparison on tilted systems, and 5 and 7 are silent wrong answers.)
+(Issues 5 to 10 were added with the TWINKLE designs, 11 from RayCrafter. For those, 8 matters most: it blocks every PSF-based comparison on tilted systems, and 5 and 7 are silent wrong answers.)
 
 1. **Issue 3** (paraxial lens off-axis OPD + telecentric wavefront). This blocks the Strehl and RMS-WFE requirements for any design that uses an ideal objective.
 2. **Issue 1** (thin lens with N < 0). It's small and well understood: a one-function fix plus a test.

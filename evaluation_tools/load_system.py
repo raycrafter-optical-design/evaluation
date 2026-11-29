@@ -1,4 +1,4 @@
-"""Load a Zemax design into optiland, with a fix for a thin-lens bug.
+"""Prepare a Zemax design and load it into optiland, with a fix for a thin-lens bug.
 
 The .ZMX is UTF-16; optiland's reader expects UTF-8, so we transcode first.
 
@@ -117,6 +117,25 @@ def load(
     """
     if patched:
         patch_thin_lens()
+    return load_zemax_file(
+        str(prepare_zmx(zmx_source, work_dir, unfolded, galvo_angle_deg, suffix))
+    )
+
+
+def prepare_zmx(
+    zmx_source: Path,
+    work_dir: Path,
+    unfolded: bool = False,
+    galvo_angle_deg: float | None = None,
+    suffix: str = "",
+) -> Path:
+    """Write the copy of a Zemax file that gets loaded, into ``work_dir``, and return it.
+
+    The copy is UTF-8, with ``SCBD`` surface tilts expanded into coordinate breaks, a galvo
+    angle set if asked for, and the fold mirror removed if ``unfolded``. Both Optiland
+    (``load``) and RayCrafter (``analyze_raycrafter``) read files prepared here, so the
+    preparation is written only once. Parameters are as for ``load``.
+    """
     stem = zmx_source.stem
     text = zmx_source.read_text(encoding="utf-16")
     if galvo_angle_deg is not None:
@@ -127,6 +146,6 @@ def load(
     path.write_text(text, encoding="utf-8")
     if unfolded:
         upath = path.with_name(f"{stem}{suffix}_unfolded.zmx")
-        upath.write_text(unfold_text(path.read_text()))
+        upath.write_text(unfold_text(path.read_text(encoding="utf-8")), encoding="utf-8")
         path = upath
-    return load_zemax_file(str(path))
+    return path
