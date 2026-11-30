@@ -307,6 +307,57 @@ for radius in (5.0, 2.5, 1.0):
     print(radius, FFTMTF(lens(radius)).max_freq)  # 158.4 each time
 ```
 
+## 13. Zemax `TOROIDAL` parameters are read one place late — CONFIRMED, fixed on main
+
+**Upstream:** [PR #1181](https://github.com/optiland/optiland/pull/1181), merged 2026-11-20, not yet released (0.6.3 is the latest, checked 2026-11-30). Nothing to file.
+
+**Symptom:** a toroidal surface with aspheric terms loads with the wrong shape and no warning. In the made-up cylinder lens below, the sag at y = 5 mm is 0.6376 mm; the Zemax definition gives 0.6976 mm. The paraxial focal length ignores the terms, so it does not show the error.
+
+**Cause:** in Zemax, `PARM 1` is the radius of rotation and `PARM 2` onwards are the coefficients of y², y⁴, ... The 0.6.3 reader (`reader/converter.py`) takes the radius from `PARM 2` and the coefficients from `PARM 3`.
+
+```python
+import tempfile
+from pathlib import Path
+
+from optiland.fileio import load_zemax_file
+
+# A cylinder lens (R = 20 mm) with a y^4 term of 1e-4 (PARM 3).
+ZMX = """VERS 190513 80 123457
+MODE SEQ
+UNIT MM
+ENPD 10
+FTYP 0 0 1 1 0 0 0
+XFLN 0
+YFLN 0
+WAVM 1 0.5876 1
+PWAV 1
+SURF 0
+  CURV 0.0
+  DISZ INFINITY
+SURF 1
+  STOP
+  TYPE TOROIDAL
+  CURV 0.05
+  PARM 1 0
+  PARM 2 0
+  PARM 3 1e-4
+  DISZ 4
+  GLAS N-BK7
+SURF 2
+  CURV 0.0
+  DISZ 36
+SURF 3
+  CURV 0.0
+  DISZ 0
+"""
+
+with tempfile.TemporaryDirectory() as folder:
+    path = Path(folder) / "toroid.zmx"
+    path.write_text(ZMX)
+    surface = load_zemax_file(str(path)).surfaces[1]
+    print(float(surface.geometry.sag(0.0, 5.0)))
+```
+
 ## Smaller observations / things that were *not* bugs
 
 - **UTF-16 `.ZMX` files load fine.** I transcoded to UTF-8 preemptively, but `load_zemax_file` reads the original UTF-16 file directly (21 surfaces). The transcode step in `load_system.py` can be removed.
