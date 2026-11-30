@@ -20,6 +20,10 @@ Each thing is written once, so that nothing can drift between this repository an
 - **One description per problem:** what was found, with a reproduction and the upstream link, goes
   in `optiland_issues_found.md`. RayCrafter's `optiland_fix.md` lists only what RayCrafter works
   around, and links here.
+- **Rob always files reports upstream** (Optiland or any other project: issues, pull requests
+  and comments). Agents search for existing reports and draft the text, but never post it.
+- If we find an issue in Optiland (or other upsreams) that have a fairly easy clear fix, you may 
+  flag as such and suggest we file a PR. Do not act on this until a plan is confirmed. 
 - **Preparing Zemax files** (tilts, pickups, configurations, unfolding) is done here
   (`load_system.prepare_zmx`) until RayCrafter needs it; then it moves there and is deleted here.
 
@@ -94,6 +98,18 @@ designs/<name>/
   Claude Artifacts).
 - Expect that people may have changed files you recently worked on. Re-read a file before
   modifying it.
+
+
+# Running Zemax
+
+Before work that needs Zemax, **ask whether Zemax can be run on this machine**, as that decides
+the workflow.
+
+- **If not:** a person runs it, at present on another PC without an agent. Exchange files through
+  `zemax_interop/` in the project folder above this repository (mirrored by Dropbox; its
+  `README.md` explains the layout), and give a short checklist of what to read off.
+- Never say a file works in Zemax unless a person, or a run of Zemax itself, has shown it.
+  Reloading a file in Optiland proves little: its reader and writer can share a mistake.
 
 
 # Environment
