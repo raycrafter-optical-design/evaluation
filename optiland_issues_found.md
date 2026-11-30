@@ -266,6 +266,47 @@ Material("CaF2").k(0.555)  # prints
 print(Material("N-BK7").min_wavelength, Material("N-BK7").max_wavelength)  # None None
 ```
 
+## 12. `FFTMTF`'s cutoff ignores an aperture that blocks the edge of the pupil — CONFIRMED
+
+**Upstream:** [#1258](https://github.com/optiland/optiland/issues/1258) (open; found in RayCrafter, 2026-11-30).
+
+**Symptom:** a 100 mm singlet with a 10 mm entrance pupil, of which an aperture on the lens passes only a central disc. `FFTMTF(optic).max_freq` is 158.4 cycles/mm whatever the aperture's radius (none, 5, 2.5 or 1 mm). A 5 mm pupil with no aperture gives 79.1, which is what the 2.5 mm radius should give.
+
+**Cause:** `optiland.utils.working_FNO` leaves blocked marginal rays out, but when all four are blocked it averages over all of them ("Degenerate fallback"), so it returns the f-number of the full pupil.
+
+**Related:** where the rays it needs cannot be traced at all (they miss a surface), `FFTMTF` raises `ValueError`: "Working F/# could not be calculated due to raytrace errors." or "No valid ray samples found for chief-ray wavefront."
+
+```python
+import numpy as np
+from optiland.mtf import FFTMTF
+from optiland.optic import Optic
+from optiland.physical_apertures import RadialAperture
+
+
+def lens(aperture_radius):
+    optic = Optic()
+    optic.surfaces.add(index=0, radius=np.inf, thickness=np.inf)
+    optic.surfaces.add(
+        index=1,
+        radius=102.4,
+        thickness=3.58,
+        material="N-BK7",
+        is_stop=True,
+        aperture=RadialAperture(r_max=aperture_radius),
+    )
+    optic.surfaces.add(index=2, radius=-102.4, thickness=98.806)
+    optic.surfaces.add(index=3)
+    optic.set_aperture("EPD", 10.0)
+    optic.fields.set_type("angle")
+    optic.fields.add(y=0.0)
+    optic.wavelengths.add(0.6328, is_primary=True)
+    return optic
+
+
+for radius in (5.0, 2.5, 1.0):
+    print(radius, FFTMTF(lens(radius)).max_freq)  # 158.4 each time
+```
+
 ## Smaller observations / things that were *not* bugs
 
 - **UTF-16 `.ZMX` files load fine.** I transcoded to UTF-8 preemptively, but `load_zemax_file` reads the original UTF-16 file directly (21 surfaces). The transcode step in `load_system.py` can be removed.

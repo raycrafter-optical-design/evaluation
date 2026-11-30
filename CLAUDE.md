@@ -22,8 +22,8 @@ Each thing is written once, so that nothing can drift between this repository an
   around, and links here.
 - **Rob always files reports upstream** (Optiland or any other project: issues, pull requests
   and comments). Agents search for existing reports and draft the text, but never post it.
-- If we find an issue in Optiland (or other upsreams) that have a fairly easy clear fix, you may 
-  flag as such and suggest we file a PR. Do not act on this until a plan is confirmed. 
+- If we find an issue in Optiland (or other upstreams) that has a fairly easy clear fix, you may
+  flag as such and suggest we file a PR. Do not act on this until a plan is confirmed.
 - **Preparing Zemax files** (tilts, pickups, configurations, unfolding) is done here
   (`load_system.prepare_zmx`) until RayCrafter needs it; then it moves there and is deleted here.
 
