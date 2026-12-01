@@ -20,6 +20,28 @@ from evaluation_tools.pages.zemax_run import absolute, figure_html, row, table_h
 FRAME_PATH = Path(__file__).with_name("page_wrapper.html")
 REPOSITORY = "https://github.com/raycrafter-optical-design/evaluation/blob/main"
 RAYCRAFTER = "https://github.com/raycrafter-optical-design/raycrafter"
+AFOCAL_RAYS = (
+    " With Afocal Image Space ticked Zemax's trace ends on the exit pupil, so its rays are carried"
+    " on to the image plane."
+)
+SPOTS_CAPTION = (
+    "Spot diagrams about the chief ray: Zemax's rays (open circles) and RayCrafter's (dots)."
+)
+RAY_DIFFERENCES_CAPTION = (
+    "The rays both programs trace: worst difference at the image, against field."
+)
+LENS_DATA_HEADINGS = "".join(
+    f'<th class="num">{heading}</th>' if numeric else f"<th>{heading}</th>"
+    for heading, numeric in (
+        ("Zemax #", True),
+        ("Type", False),
+        ("Radius, RayCrafter (mm)", True),
+        ("Radius, Zemax (mm)", True),
+        ("Thickness (mm)", True),
+        ("Glass", False),
+        ("Semi-diameter (mm)", True),
+    )
+)
 TINY_MM = 1e-9  # spots smaller than this are perfect in both programs; their ratio means nothing
 
 
@@ -228,7 +250,8 @@ def spot_rows(results: dict) -> list[dict]:
             row(
                 "RMS spot against focus",
                 max(
-                    100 * absolute(entry["raycrafter_mm"], entry["zemax_mm"])
+                    100
+                    * absolute(entry["raycrafter_mm"], entry["zemax_mm"])
                     / max(entry["zemax_mm"])
                     for entry in focus
                 ),
@@ -273,7 +296,9 @@ def wavefront_rows(results: dict) -> list[dict]:
                 + (
                     ". The design has an ideal (paraxial) lens, whose optical path each program "
                     "works out in its own way"
-                    if any(s["type"].upper() == "PARAXIAL" for s in results["prescription"]["surfaces"])
+                    if any(
+                        s["type"].upper() == "PARAXIAL" for s in results["prescription"]["surfaces"]
+                    )
                     else ""
                 ),
             )
@@ -321,7 +346,10 @@ def mtf_rows(fields: list[dict], afocal: bool) -> list[dict]:
     if afocal:
         return []
     rows = []
-    for key, label in (("mtf", "MTF (one wavelength)"), ("all_wavelengths_mtf", "MTF (all wavelengths)")):
+    for key, label in (
+        ("mtf", "MTF (one wavelength)"),
+        ("all_wavelengths_mtf", "MTF (all wavelengths)"),
+    ):
         entries = [entry[key] for entry in fields]
         numbers = [e for e in entries if "tangential" in e and e["frequencies_compared"] > 0]
         reasons = [e["declined"] for e in entries if "declined" in e]
@@ -427,7 +455,9 @@ def figures_html(figures: dict[str, str], field_labels: list[str]) -> str:
     for kind, name in (("mtf", "one wavelength"), ("colour_mtf", "all wavelengths")):
         for number, label in enumerate(field_labels, start=1):
             captions[f"{kind}_field_{number}"] = f"MTF ({name}) at {label}."
-    shown = [figure_html(folder, figures[key], text) for key, text in captions.items() if key in figures]
+    shown = [
+        figure_html(folder, figures[key], text) for key, text in captions.items() if key in figures
+    ]
     if not shown:
         return (
             "  <p>RayCrafter draws none of its plots against field angle or frequency for this "
@@ -474,10 +504,10 @@ def body_html(design_dir: Path, design: dict, results: dict, rows: list[dict]) -
   <h2>Rays</h2>
   <p>Both programs trace a hexapolar pupil, with the first point of each ring at +x, so the rays
   that both trace can be paired one by one: RayCrafter's spot diagram (6 rings) with Zemax's ray trace
-  (10 rings).{" With Afocal Image Space ticked Zemax's trace ends on the exit pupil, so its rays are carried on to the image plane." if results["afocal"] else ""}</p>
+  (10 rings).{AFOCAL_RAYS if results["afocal"] else ""}</p>
   <div class="pair">
-{figure_html("raycrafter_analysis", figures["spots"], "Spot diagrams about the chief ray: Zemax's rays (open circles) and RayCrafter's (dots).")}
-{figure_html("raycrafter_analysis", figures["ray_differences"], "The rays both programs trace: worst difference at the image, against field.")}
+{figure_html("raycrafter_analysis", figures["spots"], SPOTS_CAPTION)}
+{figure_html("raycrafter_analysis", figures["ray_differences"], RAY_DIFFERENCES_CAPTION)}
   </div>
 </section>
 
@@ -492,7 +522,7 @@ def body_html(design_dir: Path, design: dict, results: dict, rows: list[dict]) -
   <p>The radius and thickness in the project file beside the radius Zemax holds, with Zemax's
   catalogue and index for each glass.</p>
   <div class="scroll"><table>
-  <thead><tr><th class="num">Zemax #</th><th>Type</th><th class="num">Radius, RayCrafter (mm)</th><th class="num">Radius, Zemax (mm)</th><th class="num">Thickness (mm)</th><th>Glass</th><th class="num">Semi-diameter (mm)</th></tr></thead>
+  <thead><tr>{LENS_DATA_HEADINGS}</tr></thead>
   <tbody>
 {prescription_html(results)}
   </tbody></table></div>

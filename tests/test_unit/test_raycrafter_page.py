@@ -61,7 +61,12 @@ def lens(front_z_mm: float, flipped: bool) -> dict:
         "flipped": flipped,
         "part": {"clear_diameter_mm": 20.0},
         "surfaces": [
-            {"radius_mm": 50.0, "thickness_after_mm": 4.0, "material_after": "N-BK7", "conic": -1.0},
+            {
+                "radius_mm": 50.0,
+                "thickness_after_mm": 4.0,
+                "material_after": "N-BK7",
+                "conic": -1.0,
+            },
             {"radius_mm": -80.0, "thickness_after_mm": 0.0, "material_after": "air", "conic": 0.0},
         ],
     }
@@ -95,11 +100,15 @@ def minimal_results(afocal: bool, warnings: list[str]) -> dict:
         "mtf": {"declined": "collimated"},
         "all_wavelengths_mtf": {"declined": "collimated"},
     }
-    field |= {"divergence_urad": pair} if afocal else {
-        "rms_spot_mm": pair,
-        "ray_fan_worst_difference_mm": 0.0,
-        "through_focus": {"declined": "no focus"},
-    }
+    field |= (
+        {"divergence_urad": pair}
+        if afocal
+        else {
+            "rms_spot_mm": pair,
+            "ray_fan_worst_difference_mm": 0.0,
+            "through_focus": {"declined": "no focus"},
+        }
+    )
     first_order = {"angular_magnification": pair} if afocal else {"effective_focal_length_mm": pair}
     return {
         "zemax_warnings": warnings,
@@ -141,5 +150,7 @@ def test_cards_of_designs_made_in_raycrafter_show_only_raycrafter():
     assert "Optiland" not in card and "RayCrafter" in card and "href" in card
     waiting = card_html({"design": design, "kind": FROM_RAYCRAFTER, "dir_name": "lens"})
     assert "href" not in waiting and "Zemax not run yet" in waiting
-    from_zemax = card_html({"design": design, "kind": FROM_ZEMAX, "dir_name": "lens", "counts": counts})
+    from_zemax = card_html(
+        {"design": design, "kind": FROM_ZEMAX, "dir_name": "lens", "counts": counts}
+    )
     assert "Optiland" in from_zemax

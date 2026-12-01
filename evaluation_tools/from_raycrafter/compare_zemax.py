@@ -280,9 +280,7 @@ class Comparison:
             raise ValueError("RayCrafter's spot diagram lost rays: they cannot be paired up")
         mine = [first for first, _ in pairs]
         theirs = [second for _, second in pairs]
-        position = np.hypot(
-            spot.position_x[mine] - x[theirs], spot.position_y[mine] - y[theirs]
-        )
+        position = np.hypot(spot.position_x[mine] - x[theirs], spot.position_y[mine] - y[theirs])
         slope = np.hypot(
             spot.slope_x[mine] - traced["L"][theirs] / traced["N"][theirs],
             spot.slope_y[mine] - traced["M"][theirs] / traced["N"][theirs],

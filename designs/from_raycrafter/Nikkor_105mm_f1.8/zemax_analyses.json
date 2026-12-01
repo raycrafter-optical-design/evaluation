@@ -1,0 +1,27 @@
+{
+ "zmx": "Nikkor_105mm_f1.8.zmx",
+ "as_exported": {
+  "field_type": "Angle",
+  "fields_y": [
+   0,
+   2,
+   4
+  ],
+  "afocal_image_space": false,
+  "wavelengths_um": [
+   0.555
+  ],
+  "aperture_type": "FloatByStopSize",
+  "aperture_value": 17.093234088
+ },
+ "sampling": {
+  "ray_rings": 10,
+  "fft_pupil": "S_512x512",
+  "wavefront_map": "S_64x64",
+  "huygens_pupil": "S_512x512",
+  "huygens_image": "S_256x256",
+  "huygens_image_delta_um": 0.75,
+  "mtf_max_per_mm": 100.0,
+  "focus_range_mm": 1.0
+ }
+}

@@ -1,0 +1,11 @@
+{
+ "raycrafter": "Nikkor_80mm.raycrafter",
+ "raycrafter_sha256": "f705a40fea692c69a65fc7420bad4e2cf4658a4816194c28163e1daf1c1cc32c",
+ "zmx": "Nikkor_80mm.zmx",
+ "zmx_sha256": "87abf9df4234e30540475aeadf1b5f5f6327d03a2c2a43787971958b1c8c8bd7",
+ "versions": {
+  "optiland": "0.6.3",
+  "raycrafter": "0.0.8.dev53+gd6957363f",
+  "raycrafter_commit": "d6957363fe92080218c794902193cc36c74dcb35"
+ }
+}
