@@ -1,0 +1,257 @@
+{
+ "versions": {
+  "optiland": "0.6.3",
+  "raycrafter": "0.0.8.dev53+gd6957363f",
+  "raycrafter_commit": "d6957363fe92080218c794902193cc36c74dcb35",
+  "zospy": "2.2.0",
+  "opticstudio": "24.1.3"
+ },
+ "raycrafter_branch": "dev (not the release on PyPI)",
+ "zemax_run": "2026-12-01",
+ "zemax_warnings": [
+  "as_exported field 2: operands and ray trace disagree on the chief ray: [(0.0, 0.0), (-0.2696355192177373, -0.2696199841168904)]"
+ ],
+ "zemax_failed_steps": [],
+ "zmx_sha256": "244686facb6e3565bef6af2560208102c6e7069ba1bea8da7e057ce0867e1d9d",
+ "field_unit": "deg",
+ "afocal": true,
+ "prescription": {
+  "surfaces": [
+   {
+    "surface": 1,
+    "type": "Standard",
+    "is_stop": true,
+    "zemax_index": 1.5182740250316704,
+    "zemax_catalogue": "SCHOTT.AGF",
+    "zemax_radius_mm": 153.73942465012274,
+    "radius_mm": 153.73942465012274,
+    "thickness_mm": 8.4,
+    "material": "BK7",
+    "conic": 0.0,
+    "semi_diameter_mm": 25.4
+   },
+   {
+    "surface": 2,
+    "type": "Standard",
+    "is_stop": false,
+    "zemax_index": 1.6511497212340114,
+    "zemax_catalogue": "SCHOTT.AGF",
+    "zemax_radius_mm": -139.917996347766,
+    "radius_mm": -139.917996347766,
+    "thickness_mm": 7.0,
+    "material": "SF2",
+    "conic": 0.0,
+    "semi_diameter_mm": 25.4
+   },
+   {
+    "surface": 3,
+    "type": "Standard",
+    "is_stop": false,
+    "zemax_index": 1.0,
+    "zemax_catalogue": "AMTIR.AGF",
+    "zemax_radius_mm": -706.7537811150895,
+    "radius_mm": -706.7537811150895,
+    "thickness_mm": 320.0480245220898,
+    "material": "",
+    "conic": 0.0,
+    "semi_diameter_mm": 25.4
+   },
+   {
+    "surface": 4,
+    "type": "Standard",
+    "is_stop": false,
+    "zemax_index": 1.672617270975664,
+    "zemax_catalogue": "SCHOTT.AGF",
+    "zemax_radius_mm": 20.890000000000008,
+    "radius_mm": 20.890000000000008,
+    "thickness_mm": 12.0,
+    "material": "N-BAF10",
+    "conic": 0.0,
+    "semi_diameter_mm": 12.7
+   },
+   {
+    "surface": 5,
+    "type": "Standard",
+    "is_stop": false,
+    "zemax_index": 1.8108848534754616,
+    "zemax_catalogue": "SCHOTT.AGF",
+    "zemax_radius_mm": -16.729999999999986,
+    "radius_mm": -16.729999999999986,
+    "thickness_mm": 2.0,
+    "material": "N-SF6HT",
+    "conic": 0.0,
+    "semi_diameter_mm": 12.7
+   },
+   {
+    "surface": 6,
+    "type": "Standard",
+    "is_stop": false,
+    "zemax_index": 1.0,
+    "zemax_catalogue": "AMTIR.AGF",
+    "zemax_radius_mm": -79.80000000000003,
+    "radius_mm": -79.80000000000003,
+    "thickness_mm": 25.17882541028291,
+    "material": "",
+    "conic": 0.0,
+    "semi_diameter_mm": 12.7
+   }
+  ],
+  "glasses_agree": true,
+  "curvature_worst_difference_per_mm": 0.0,
+  "thickness_worst_difference_mm": 0.0,
+  "conic_worst_difference": 0.0,
+  "semi_diameter_worst_difference_mm": 0.0
+ },
+ "first_order": {
+  "angular_magnification": {
+   "zemax": 9.994658431748993,
+   "raycrafter": -9.994691852195057
+  }
+ },
+ "fields": [
+  {
+   "field": 0.0,
+   "rays_compared": 19,
+   "ray_position_worst_difference_mm": 5.909265691071425e-15,
+   "ray_slope_worst_difference": 1.360991174935285e-15,
+   "chief_ray_mm": {
+    "zemax": 0.0,
+    "raycrafter": 0.0
+   },
+   "divergence_urad": {
+    "zemax": 256.21255854790274,
+    "raycrafter": 253.3046345379834
+   },
+   "strehl": {
+    "zemax": 0.209,
+    "raycrafter": 0.2061221886782578
+   },
+   "mtf": {
+    "declined": "No MTF: the output is collimated"
+   },
+   "all_wavelengths_mtf": {
+    "declined": "No diffraction image: the image plane is far from any focus, or the output is collimated"
+   }
+  },
+  {
+   "field": 1.5,
+   "rays_compared": 19,
+   "ray_position_worst_difference_mm": 3.376491772290373e-13,
+   "ray_slope_worst_difference": 3.692679912044292e-15,
+   "chief_ray_mm": {
+    "zemax": -0.2696355192177373,
+    "raycrafter": -0.2696355192176103
+   },
+   "divergence_urad": {
+    "zemax": 9701.572509354051,
+    "raycrafter": 9631.602275306694
+   },
+   "strehl": {
+    "declined": "No Strehl ratio where the aberrations are too large for the calculation (far below the diffraction limit)",
+    "zemax": 0.0
+   },
+   "mtf": {
+    "not_comparable": "Zemax's is in cycles/mrad and RayCrafter's in cycles/mm"
+   },
+   "all_wavelengths_mtf": {
+    "declined": "No diffraction image: the image plane is far from any focus, or the output is collimated"
+   }
+  }
+ ],
+ "scan": {
+  "field_deg": [
+   0.0,
+   0.07500000000000001,
+   0.15000000000000002,
+   0.22499999999999998,
+   0.30000000000000004,
+   0.375,
+   0.44999999999999996,
+   0.5249999999999999,
+   0.6000000000000001,
+   0.675,
+   0.75,
+   0.8250000000000001,
+   0.8999999999999999,
+   0.9750000000000001,
+   1.0499999999999998,
+   1.125,
+   1.2000000000000002,
+   1.275,
+   1.35,
+   1.4249999999999998,
+   1.5
+  ],
+  "rms_wavefront_waves": {
+   "zemax": [
+    0.2709972352839312,
+    0.2594174001965644,
+    0.23777954082507816,
+    0.2530331800118563,
+    0.3568958571817354,
+    0.5460818560287267,
+    0.8006456380574618,
+    1.1098481695775575,
+    1.4682394732704505,
+    1.872225146033658,
+    2.3187363941223023,
+    2.804710285661034,
+    3.326870299923273,
+    3.8816411232221064,
+    4.465147156827271,
+    5.073282992361226,
+    5.701847225949976,
+    6.346689322430394,
+    7.003666172896823,
+    7.667727748085202,
+    8.32898192745715
+   ],
+   "raycrafter": [
+    0.2718145473638558,
+    0.2599477949302709,
+    0.23734537813194895,
+    0.25118196974510315,
+    0.3598418047149735,
+    0.5518556910063329,
+    0.8095948222819754,
+    1.1223523642480926,
+    1.4846774424578502,
+    1.8929314407232343,
+    2.343962961186104,
+    2.8345859542982645,
+    3.36135362221106,
+    3.920464074117308,
+    4.507748059595368,
+    5.118726355829391,
+    5.748723384292103,
+    6.3929704988924305,
+    7.046450591279961,
+    7.702696627294183,
+    8.349195889241367
+   ]
+  }
+ },
+ "distortion": {
+  "grid_largest_percent": {
+   "zemax": 7.5081,
+   "raycrafter": 7.508065727832645
+  },
+  "f_tan_worst_difference_percent": 8.090364111978943e-08,
+  "f_tan_at_edge_percent": {
+   "zemax": 7.508065808736286,
+   "raycrafter": 7.508065727832645
+  },
+  "f_theta_worst_difference_percent": 2.7101264494418054,
+  "f_theta_at_edge_percent": {
+   "zemax": 7.53263416652275,
+   "raycrafter": 4.822507717080945
+  }
+ },
+ "figs": {
+  "layout": "figs/layout.png",
+  "spots": "figs/spots.png",
+  "ray_differences": "figs/ray_differences.png",
+  "wavefront_vs_field": "figs/wavefront_vs_field.png",
+  "distortion": "figs/distortion.png"
+ }
+}

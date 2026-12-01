@@ -1,0 +1,145 @@
+"""Tests for comparing designs made in RayCrafter with Zemax, and their pages and cards."""
+
+import numpy as np
+import pytest
+
+from evaluation_tools.designs import FROM_RAYCRAFTER, FROM_ZEMAX
+from evaluation_tools.from_raycrafter.compare_zemax import (
+    hexapolar_index,
+    project_surfaces,
+    rays_on_image,
+    shared_rays,
+)
+from evaluation_tools.pages.landing import card_html
+from evaluation_tools.pages.raycrafter_page import relative_percent, verdict_rows
+
+
+def hexapolar_points(rings: int) -> np.ndarray:
+    """Pupil points of a hexapolar grid, centre first, each ring from +x counter-clockwise."""
+    points = [(0.0, 0.0)]
+    for ring in range(1, rings + 1):
+        angles = 2 * np.pi * np.arange(6 * ring) / (6 * ring)
+        points += [(ring / rings * np.cos(a), ring / rings * np.sin(a)) for a in angles]
+    return np.array(points)
+
+
+def test_paired_rays_are_at_the_same_pupil_point():
+    ours, theirs = hexapolar_points(6), hexapolar_points(10)
+    pairs = shared_rays(6, 10)
+    assert len(pairs) == 1 + 6 + 12  # centre, every 60° at radius 0.5 and every 30° at 1
+    for mine, their in pairs:
+        assert ours[mine] == pytest.approx(theirs[their], abs=1e-12)
+
+
+def test_hexapolar_index_counts_the_rings_before():
+    assert hexapolar_index(0, 0) == 0
+    assert hexapolar_index(1, 0) == 1
+    assert hexapolar_index(2, 0) == 7
+    assert hexapolar_index(3, 5) == 19 + 5
+
+
+def test_rays_ending_on_the_exit_pupil_are_carried_to_the_image():
+    # A ray 10 mm in front of the image (Z = -10) at y = 1, heading up at slope 0.1.
+    normal = 1 / np.sqrt(1.01)
+    rays = {
+        "X": np.array([0.0]),
+        "Y": np.array([1.0]),
+        "Z": np.array([-10.0]),
+        "L": np.array([0.0]),
+        "M": np.array([0.1 * normal]),
+        "N": np.array([normal]),
+    }
+    x, y = rays_on_image(rays)
+    assert x[0] == pytest.approx(0.0)
+    assert y[0] == pytest.approx(2.0)
+
+
+def lens(front_z_mm: float, flipped: bool) -> dict:
+    """A singlet with different radii and conics on its two faces."""
+    return {
+        "front_z_mm": front_z_mm,
+        "flipped": flipped,
+        "part": {"clear_diameter_mm": 20.0},
+        "surfaces": [
+            {"radius_mm": 50.0, "thickness_after_mm": 4.0, "material_after": "N-BK7", "conic": -1.0},
+            {"radius_mm": -80.0, "thickness_after_mm": 0.0, "material_after": "air", "conic": 0.0},
+        ],
+    }
+
+
+def test_a_flipped_lens_is_turned_round_with_the_gaps_between_elements():
+    project = {"elements": [lens(10.0, True)], "image_z_mm": 100.0}
+    first, second = project_surfaces(project)
+    assert (first["radius_mm"], first["conic"], first["material"]) == (80.0, 0.0, "N-BK7")
+    assert (second["radius_mm"], second["conic"], second["material"]) == (-50.0, -1.0, "")
+    assert first["thickness_mm"] == 4.0
+    assert second["thickness_mm"] == pytest.approx(100.0 - 14.0)
+    assert first["semi_diameter_mm"] == 10.0
+
+
+def test_perfect_spots_have_no_meaningful_ratio():
+    pairs = [{"zemax": 4e-15, "raycrafter": 1.5e-14}, {"zemax": 2.0, "raycrafter": 2.02}]
+    assert relative_percent(pairs) == pytest.approx(1.0)
+
+
+def minimal_results(afocal: bool, warnings: list[str]) -> dict:
+    """A comparison with one field, as compare_zemax writes it."""
+    pair = {"zemax": 1.0, "raycrafter": 1.0}
+    field = {
+        "field": 0.0,
+        "rays_compared": 13,
+        "ray_position_worst_difference_mm": 0.0,
+        "ray_slope_worst_difference": 0.0,
+        "chief_ray_mm": {"zemax": 0.0, "raycrafter": 0.0},
+        "strehl": {"declined": "too aberrated", "zemax": 0.0},
+        "mtf": {"declined": "collimated"},
+        "all_wavelengths_mtf": {"declined": "collimated"},
+    }
+    field |= {"divergence_urad": pair} if afocal else {
+        "rms_spot_mm": pair,
+        "ray_fan_worst_difference_mm": 0.0,
+        "through_focus": {"declined": "no focus"},
+    }
+    first_order = {"angular_magnification": pair} if afocal else {"effective_focal_length_mm": pair}
+    return {
+        "zemax_warnings": warnings,
+        "afocal": afocal,
+        "field_unit": "deg",
+        "fields": [field],
+        "first_order": first_order,
+        "prescription": {
+            "surfaces": [{"type": "Standard"}],
+            "glasses_agree": True,
+            "curvature_worst_difference_per_mm": 0.0,
+            "thickness_worst_difference_mm": 0.0,
+            "conic_worst_difference": 0.0,
+            "semi_diameter_worst_difference_mm": 0.0,
+        },
+    }
+
+
+def test_the_exit_pupil_warning_is_explained_only_for_afocal_designs():
+    warning = "as_exported field 2: operands and ray trace disagree on the chief ray: [...]"
+    for afocal, expected in ((True, "match"), (False, "fail")):
+        rows = verdict_rows(minimal_results(afocal, [warning]))
+        assert rows[0]["result"] == expected
+
+
+def test_what_raycrafter_declines_has_no_verdict_but_its_reason():
+    rows = verdict_rows(minimal_results(False, []))
+    strehl = next(row for row in rows if row["label"] == "Strehl ratio")
+    assert strehl["result"] is None
+    assert "too aberrated" in strehl["note"]
+
+
+def test_cards_of_designs_made_in_raycrafter_show_only_raycrafter():
+    design = {"title": "Lens", "summary": "A lens."}
+    counts = {"match": 3, "partial": 1, "fail": 0}
+    card = card_html(
+        {"design": design, "kind": FROM_RAYCRAFTER, "dir_name": "lens", "raycrafter_counts": counts}
+    )
+    assert "Optiland" not in card and "RayCrafter" in card and "href" in card
+    waiting = card_html({"design": design, "kind": FROM_RAYCRAFTER, "dir_name": "lens"})
+    assert "href" not in waiting and "Zemax not run yet" in waiting
+    from_zemax = card_html({"design": design, "kind": FROM_ZEMAX, "dir_name": "lens", "counts": counts})
+    assert "Optiland" in from_zemax

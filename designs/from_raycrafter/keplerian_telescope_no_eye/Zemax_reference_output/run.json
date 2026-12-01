@@ -1,0 +1,51 @@
+{
+ "design": "keplerian_telescope_no_eye",
+ "zmx": "keplerian_telescope_no_eye.zmx",
+ "zmx_sha256": "244686facb6e3565bef6af2560208102c6e7069ba1bea8da7e057ce0867e1d9d",
+ "date": "2026-12-01",
+ "versions": {
+  "zospy": "2.2.0",
+  "opticstudio": "24.1.3"
+ },
+ "settings": {
+  "zmx": "keplerian_telescope_no_eye.zmx",
+  "as_exported": {
+   "field_type": "Angle",
+   "fields_y": [
+    0,
+    1.5
+   ],
+   "afocal_image_space": true,
+   "wavelengths_um": [
+    0.555
+   ],
+   "aperture_type": "EntrancePupilDiameter",
+   "aperture_value": 50.0
+  },
+  "sampling": {
+   "ray_rings": 10,
+   "fft_pupil": "S_1024x1024",
+   "wavefront_map": "S_64x64",
+   "huygens_pupil": "S_512x512",
+   "huygens_image": "S_256x256",
+   "huygens_image_delta_um": 0.0,
+   "mtf_max_per_mm": 0.0,
+   "focus_range_mm": 10.0
+  }
+ },
+ "failed_steps": [],
+ "warnings": [
+  "as_exported field 2: operands and ray trace disagree on the chief ray: [(0.0, 0.0), (-0.2696355192177373, -0.2696199841168904)]"
+ ],
+ "zmx_export": {
+  "raycrafter": "keplerian_telescope_no_eye.raycrafter",
+  "raycrafter_sha256": "8d58d02089b5863dc880e5a40ad9e582d0cd48bc8a24d3ce65e74fea4133e5c8",
+  "zmx": "keplerian_telescope_no_eye.zmx",
+  "zmx_sha256": "244686facb6e3565bef6af2560208102c6e7069ba1bea8da7e057ce0867e1d9d",
+  "versions": {
+   "optiland": "0.6.3",
+   "raycrafter": "0.0.8.dev50+gac2138412",
+   "raycrafter_commit": "ac2138412ff612f175eae51cd8f129b31eb8a633"
+  }
+ }
+}

@@ -1,0 +1,10 @@
+{
+ "name": "100mm_TL_asphere_obj_at_infinity",
+ "title": "100 mm asphere, object at infinity",
+ "summary": "Thorlabs AL50100-A asphere with a 40 mm collimated beam at 555 nm and four fields to 2 degrees.",
+ "raycrafter_project": "100mm_TL_asphere_obj_at_infinity.raycrafter",
+ "zmx": "100mm_TL_asphere_obj_at_infinity.zmx",
+ "wavelengths_um": [
+  0.555
+ ]
+}

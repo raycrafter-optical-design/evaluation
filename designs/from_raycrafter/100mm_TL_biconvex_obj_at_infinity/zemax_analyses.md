@@ -1,0 +1,73 @@
+# Zemax analyses: 100 mm biconvex singlet, object at infinity
+
+What Zemax is asked for and why. The settings are in `zemax_analyses.json`. A person runs
+`evaluation_tools/from_zemax/make_zemax_reference.py` (`RUN_ZEMAX.md` beside it), which writes
+`Zemax_reference_output/`. First run on 2026-12-01; the comparison is in `raycrafter_analysis/`
+and the page.
+
+## The design
+
+A Thorlabs LB1630-A biconvex singlet (f = 99.4 mm at 555 nm) with a 40 mm collimated beam at 0.555 um,
+fields 0, 0.5, 1 and 2 degrees, f/2.5. It has very large spherical aberration: an RMS spot radius of
+about 280 um against an Airy radius of 1.6 um.
+
+**Why this one:** The simplest prescription, so any disagreement is in the export and not the lens; and large aberrations, where approximations (Strehl, sampling, the best focus) show.
+
+## What is run
+
+One system, `as_exported`: `100mm_TL_biconvex_obj_at_infinity.zmx` exactly as RayCrafter exported it, at its own fields.
+The run refuses to start unless the file fits `zmx_export.json`, the record of its export.
+
+| # | Zemax result | Files (in `as_exported/`) | RayCrafter gives it |
+|---|---|---|---|
+| **A** | **Was the export read as RayCrafter meant it?** |  |  |
+| A1 | Aperture, fields, wavelength, afocal flag against what the design says | `system.json`; a warning in `run.json` if one differs | yes |
+| A2 | Index of each glass; radii, thicknesses, stop, apertures | `system.json`, `prescription.txt` | yes |
+| **B** | **Does it trace the same rays?** |  |  |
+| B1 | Chief ray at the image: position, direction, path | `fields.csv` | yes |
+| B2 | 331 rays at the image, each with its OPD | `rays_at_image.csv` | spot positions |
+| B3 | How far rays reach on each surface, and how many are vignetted | `surfaces.csv` | yes |
+| **C** | **First order** |  |  |
+| C1 | EFL, f-numbers, pupils | `fields.csv` | EFL, f-number |
+| **D** | **Aberrations** |  |  |
+| D1 | Spot diagram and RMS spot radius | `field_*/spot.txt`, `field_scan.csv`, `rms_spot_vs_field*` | plot |
+| D2 | RMS wavefront against field | `field_scan.csv`, `rms_wavefront_vs_field*` | plot |
+| D3 | Field curvature, tangential and sagittal | `field_curvature_distortion_*` | plot |
+| D4 | Distortion (f-tan and f-theta), grid distortion | `field_curvature_distortion_*`, `grid_distortion*` | plot |
+| D5 | Ray fans and OPD fans | `field_*/ray_fan*`, `opd_fan*` | plot (ray fan) |
+| D6 | Wavefront map, 37 standard Zernikes | `field_*/` | no |
+| D7 | FFT MTF | `field_*/fft_mtf*` | plot |
+| D9 | RMS spot against focus, +/-5 mm | `rms_spot_vs_focus*` | plot |
+| D10 | Seidel coefficients | `seidel.txt` | no |
+
+"Yes" and "plot" mean that we expect RayCrafter to give it, not that it has been compared.
+
+## Look at first
+
+The spots and rays. Wavefront numbers are hundreds of waves and the Strehl ratio is not meaningful.
+
+## Sampling
+
+Up to 190 waves across the pupil radius need 2048 x 2048 pupil points for the MTF (0.2 waves a point).
+
+## Suggested tolerances (to settle when the Zemax numbers are in)
+
+| Quantity | Match | Partial |
+|---|---|---|
+| Index of refraction | 1e-6 | 1e-4 |
+| Ray positions at the image | 1e-6 mm | 1e-3 mm |
+| Ray directions at the image | 1e-8 | 1e-5 |
+| EFL, pupils | 1e-6 of the value | 0.1 % |
+| RMS spot from the same rays | 0.1 % | 2 % |
+| RMS wavefront | 0.001 waves | 0.01 waves |
+| Strehl ratio, MTF | 0.005 | 0.02 |
+| Field curvature | 0.01 mm | 0.1 mm |
+| Distortion | 0.005 percentage points | 0.05 |
+
+## Left out, and why
+
+- **Huygens PSF and Strehl ratio against field:** far from the diffraction limit. A Huygens PSF would need about 2048 x 2048 pupil points, which takes too long, and the Strehl ratio is zero.
+- **Chromatic analyses:** the design has one wavelength.
+- **Coatings and transmission:** the export has no coatings.
+- **Flat-image and field-sweep versions** (as for the designs made in Zemax): the image is already
+  flat, and the file has its own fields.

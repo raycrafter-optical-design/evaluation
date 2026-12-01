@@ -10,7 +10,7 @@ Designs are of two kinds, in two folders:
 - `designs/from_zemax/<name>/`: made in Zemax. Can Optiland, and RayCrafter, read the `.ZMX` and
   give what Zemax gives?
 - `designs/from_raycrafter/<name>/`: made in RayCrafter (a `.raycrafter` project). Does the `.zmx`
-  RayCrafter exports give, in Zemax, what RayCrafter says it should? None yet.
+  RayCrafter exports give, in Zemax, what RayCrafter says it should?
 
 ```
 designs/from_zemax/<name>/
@@ -57,6 +57,7 @@ uv run python -m evaluation_tools.from_zemax.analyze_zmx designs/from_zemax/twin
 uv run python -m evaluation_tools.from_zemax.analyze_raycrafter designs/from_zemax/SMOD4.5   # RayCrafter, a few seconds
 uv run python -m evaluation_tools.from_zemax.compare_optiland designs/from_zemax/twinkle_scan_lens     # against our own Zemax run
 uv run python -m evaluation_tools.from_zemax.compare_raycrafter designs/from_zemax/twinkle_scan_lens
+uv run python -m evaluation_tools.from_raycrafter.compare_zemax   # designs made in RayCrafter
 uv run python -m evaluation_tools.from_raycrafter.export_zmx            # .zmx of designs made in RayCrafter
 uv run python -m evaluation_tools.from_raycrafter.export_zmx --check    # only check that they are current
 uv run python -m evaluation_tools.build_summary                # all pages

@@ -1,0 +1,136 @@
+{
+  "format": "raycrafter-project",
+  "format_version": 15,
+  "written_by": "RayCrafter 0.0.6.dev75+g2e8982d94",
+  "elements": [
+    {
+      "type": "lens",
+      "part": {
+        "vendor": "Thorlabs",
+        "part_number": "ACT508-300-A",
+        "mount_type": null,
+        "clear_diameter_mm": 50.8
+      },
+      "front_z_mm": 60.0,
+      "flipped": false,
+      "surfaces": [
+        {
+          "radius_mm": 153.73942465012274,
+          "thickness_after_mm": 8.4,
+          "material_after": "BK7",
+          "conic": 0.0,
+          "aspheric_coefficients": [],
+          "semi_aperture_mm": null,
+          "is_own_stop": false
+        },
+        {
+          "radius_mm": -139.917996347766,
+          "thickness_after_mm": 7.0,
+          "material_after": "SF2",
+          "conic": 0.0,
+          "aspheric_coefficients": [],
+          "semi_aperture_mm": null,
+          "is_own_stop": false
+        },
+        {
+          "radius_mm": -706.7537811150895,
+          "thickness_after_mm": 291.3470144605677,
+          "material_after": "air",
+          "conic": 0.0,
+          "aspheric_coefficients": [],
+          "semi_aperture_mm": null,
+          "is_own_stop": false
+        }
+      ],
+      "assembly": null,
+      "locked_to_next": true,
+      "is_stop": false,
+      "is_back_aperture": false
+    },
+    {
+      "type": "lens",
+      "part": {
+        "vendor": "Thorlabs",
+        "part_number": "AC254-030-A",
+        "mount_type": null,
+        "clear_diameter_mm": 25.4
+      },
+      "front_z_mm": 395.44802452208984,
+      "flipped": false,
+      "surfaces": [
+        {
+          "radius_mm": 20.890000000000008,
+          "thickness_after_mm": 12.0,
+          "material_after": "N-BAF10",
+          "conic": 0.0,
+          "aspheric_coefficients": [],
+          "semi_aperture_mm": null,
+          "is_own_stop": false
+        },
+        {
+          "radius_mm": -16.729999999999986,
+          "thickness_after_mm": 2.0,
+          "material_after": "N-SF6HT",
+          "conic": 0.0,
+          "aspheric_coefficients": [],
+          "semi_aperture_mm": null,
+          "is_own_stop": false
+        },
+        {
+          "radius_mm": -79.80000000000003,
+          "thickness_after_mm": 21.68759218317,
+          "material_after": "air",
+          "conic": 0.0,
+          "aspheric_coefficients": [],
+          "semi_aperture_mm": null,
+          "is_own_stop": false
+        }
+      ],
+      "assembly": null,
+      "locked_to_next": false,
+      "is_stop": false,
+      "is_back_aperture": false
+    }
+  ],
+  "assemblies": [],
+  "next_assembly": 1,
+  "fields": [
+    {
+      "kind": "beam",
+      "diameter_mm": 50.0,
+      "angle_deg": 0.0,
+      "vergence_dioptres": 0.0,
+      "offset_mm": 0.0,
+      "wavelength_nm": 555.0,
+      "colour": "#b00e0c"
+    },
+    {
+      "kind": "beam",
+      "diameter_mm": 50.0,
+      "angle_deg": 1.5,
+      "vergence_dioptres": 0.0,
+      "offset_mm": 0.0,
+      "wavelength_nm": 555.0,
+      "colour": "#0b4e9e"
+    }
+  ],
+  "selected_field": 0,
+  "image_z_mm": 434.62684993237275,
+  "image_gap_locked": false,
+  "source_z_mm": 60.0,
+  "source_gap_locked": true,
+  "rays_per_field": 7,
+  "colour_rule": "custom",
+  "detector": null,
+  "fields_fill_stop": false,
+  "scan_mirror": {
+    "enabled": false,
+    "minor_diameter_mm": 10.0,
+    "thickness_mm": 0.0,
+    "max_scan_angle_deg": 5.0,
+    "angle_count": 3
+  },
+  "beam_profile": "uniform",
+  "imported_from": null,
+  "named_designs": []
+}

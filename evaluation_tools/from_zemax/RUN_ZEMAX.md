@@ -29,15 +29,15 @@ hand over the folder. Nothing needs reading off by hand.
 ## Designs made in RayCrafter
 
 The same command; the name is enough. Their `.zmx` were exported on another PC and need no RayCrafter
-here. **They have not been run yet**, so start with the smallest:
+here. All eight were first run on 2026-12-01; to run them again, start with the smallest:
 
 ```
 uv run make_zemax_reference.py 250mm_TL_achro_obj_at_infinity --list
 uv run make_zemax_reference.py 250mm_TL_achro_obj_at_infinity
 uv run make_zemax_reference.py simple_paraxial_microscope            # object heights
-uv run make_zemax_reference.py Gallilean_beam_expander               # afocal, one field
+uv run make_zemax_reference.py Galilean_beam_expander                # afocal, one field
 uv run make_zemax_reference.py 100mm_TL_asphere_obj_at_infinity 100mm_TL_biconvex_obj_at_infinity
-uv run make_zemax_reference.py Galilean_telescope keplarian_telescope keplarian_telescope_no_eye
+uv run make_zemax_reference.py Galilean_telescope keplerian_telescope keplerian_telescope_no_eye
 ```
 
 The last two lines take longest (up to 2048 x 2048 pupil points). If it says that a file **has

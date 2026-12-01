@@ -1,0 +1,642 @@
+"""Compare RayCrafter with Zemax on designs made in RayCrafter.
+
+Usage::
+
+    uv run python -m evaluation_tools.from_raycrafter.compare_zemax            # every design
+    uv run python -m evaluation_tools.from_raycrafter.compare_zemax <name> ...
+
+RayCrafter opens the ``.raycrafter`` project itself; Zemax's numbers are of the ``.zmx`` exported
+from it. So a difference may be in the export, in a calculation, or in what a quantity means.
+RayCrafter does all its own calculating (``raycrafter.Bench``) and draws its own plots
+(``Bench.plot``, what its window shows); here Zemax's points are only drawn over them.
+
+Writes ``raycrafter_analysis/zemax_comparison.json``, ``figs/*.png`` and ``README.md``. Verdicts and
+tolerances are in ``pages/raycrafter_page.py``. Something RayCrafter declines to give is recorded
+with its own reason.
+"""
+
+from __future__ import annotations
+
+import argparse
+import json
+import math
+import warnings
+from pathlib import Path
+from typing import Any
+
+import matplotlib
+
+matplotlib.use("Agg")
+import matplotlib.pyplot as plt
+import numpy as np
+from raycrafter import Bench
+
+from evaluation_tools.designs import load_json
+from evaluation_tools.from_raycrafter.export_record import (
+    RECORD_FILE,
+    design_folders_made_in_raycrafter,
+    record_problems,
+    zemax_output_is_stale,
+)
+from evaluation_tools.from_zemax import zemax_reference as zemax
+from evaluation_tools.from_zemax.zemax_settings import FIELD_UNITS, angle_label
+from evaluation_tools.versions import versions
+
+SYSTEM = "as_exported"
+OUTPUT = "raycrafter_analysis"
+COMPARISON = "zemax_comparison.json"
+SPOT_RINGS = 6  # of RayCrafter's spot diagram
+ZEMAX = {"color": "#1a1a1a", "ls": "none", "marker": "o", "ms": 6, "mfc": "none", "zorder": 10}
+ZEMAX_SECOND = {**ZEMAX, "marker": "s"}
+
+
+# ------------------------------------------------------------------------ helpers ---
+def worst(ours: Any, theirs: Any) -> float:
+    """Largest absolute difference of the values that both have."""
+    difference = np.abs(np.asarray(ours, dtype=float) - np.asarray(theirs, dtype=float))
+    return float(np.nanmax(difference))
+
+
+def plain(value: Any) -> float | None:
+    """A number for JSON; None where there is none."""
+    return None if value is None or not np.isfinite(value) else float(value)
+
+
+def declined(reason: str) -> dict[str, str]:
+    """How a quantity RayCrafter does not give is recorded, with its own reason."""
+    return {"declined": reason or "no reason given"}
+
+
+def hexapolar_index(ring: int, step: int) -> int:
+    """Where a point is in a hexapolar pupil: the centre first, then ``6 r`` points on ring ``r``,
+    the first at +x. Both programs' grids are in this order."""
+    return 0 if ring == 0 else 1 + 3 * ring * (ring - 1) + step
+
+
+def shared_rays(our_rings: int, their_rings: int) -> list[tuple[int, int]]:
+    """Index pairs of the rays that two hexapolar grids have in common.
+
+    Rings of ``r / our_rings`` and ``s / their_rings`` of the same radius, at the angles both have.
+    """
+    pairs = [(0, 0)]
+    for ring in range(1, our_rings + 1):
+        if ring * their_rings % our_rings:
+            continue
+        other = ring * their_rings // our_rings
+        common = 6 * math.gcd(ring, other)  # points at the same angles on both rings
+        pairs += [
+            (
+                hexapolar_index(ring, k * 6 * ring // common),
+                hexapolar_index(other, k * 6 * other // common),
+            )
+            for k in range(common)
+        ]
+    return pairs
+
+
+def rays_on_image(rays: dict[str, np.ndarray]) -> tuple[np.ndarray, np.ndarray]:
+    """Where Zemax's rays meet the image plane (mm).
+
+    With Afocal Image Space ticked, Zemax's ray trace ends on the exit pupil instead (``Z`` is
+    then its distance from the image surface, not 0), so the rays are carried on from there.
+    """
+    to_image = -rays["Z"] / rays["N"]
+    return rays["X"] + to_image * rays["L"], rays["Y"] + to_image * rays["M"]
+
+
+# -------------------------------------------------------------- the prescription ---
+def project_surfaces(project: dict) -> list[dict[str, Any]]:
+    """The design's surfaces in the order of the light, as the project file holds them.
+
+    A flipped lens is turned round; gaps are between an element's back and the next one's front.
+    """
+    rows: list[dict[str, Any]] = []
+    elements = project["elements"]
+    for number, element in enumerate(elements):
+        own = element.get("surfaces") or [
+            {"radius_mm": None, "thickness_after_mm": 0.0, "material_after": "air", "conic": 0.0}
+        ]
+        thicknesses = [each["thickness_after_mm"] for each in own[:-1]]
+        materials = [each["material_after"] for each in own[:-1]]
+        radii = [each["radius_mm"] for each in own]
+        conics = [each.get("conic", 0.0) for each in own]
+        if element.get("flipped"):
+            radii = [None if radius is None else -radius for radius in reversed(radii)]
+            conics, thicknesses, materials = conics[::-1], thicknesses[::-1], materials[::-1]
+        back = element["front_z_mm"] + sum(thicknesses)
+        last = number == len(elements) - 1
+        next_z = project["image_z_mm"] if last else elements[number + 1]["front_z_mm"]
+        thicknesses.append(next_z - back)
+        materials.append("air")
+        for radius, thickness, material, conic in zip(radii, thicknesses, materials, conics):
+            rows.append(
+                {
+                    "radius_mm": radius,
+                    "thickness_mm": thickness,
+                    "material": "" if material == "air" else material,
+                    "conic": conic,
+                    "semi_diameter_mm": element["part"]["clear_diameter_mm"] / 2,
+                }
+            )
+    return rows
+
+
+def compare_prescription(project: dict, system: dict) -> dict:
+    """Every surface of the project beside what Zemax holds, and the worst differences."""
+    ours = project_surfaces(project)
+    theirs = system["surfaces"][1:-1]  # neither the object nor the image
+    if len(ours) != len(theirs):
+        raise ValueError(f"{len(ours)} surfaces in the project and {len(theirs)} in Zemax")
+
+    def curvature(radius: float | None) -> float:
+        return 0.0 if radius is None else 1 / radius
+
+    rows = [{"raycrafter": mine, "zemax": their} for mine, their in zip(ours, theirs)]
+
+    def largest(key: str) -> float:
+        # Zemax has no conic for a PARAXIAL surface.
+        return max(abs(r["raycrafter"][key] - (r["zemax"][key] or 0.0)) for r in rows)
+
+    return {
+        "surfaces": [
+            {
+                "surface": row["zemax"]["surface"],
+                "type": row["zemax"]["type"],
+                "is_stop": row["zemax"]["is_stop"],
+                "zemax_index": row["zemax"]["index"],
+                "zemax_catalogue": row["zemax"]["material_catalogue"],
+                "zemax_radius_mm": row["zemax"]["radius_mm"],
+                **row["raycrafter"],
+            }
+            for row in rows
+        ],
+        "glasses_agree": all(r["raycrafter"]["material"] == r["zemax"]["material"] for r in rows),
+        "curvature_worst_difference_per_mm": max(
+            abs(curvature(r["raycrafter"]["radius_mm"]) - curvature(r["zemax"]["radius_mm"]))
+            for r in rows
+        ),
+        "thickness_worst_difference_mm": largest("thickness_mm"),
+        "conic_worst_difference": largest("conic"),
+        "semi_diameter_worst_difference_mm": largest("semi_diameter_mm"),
+    }
+
+
+# ------------------------------------------------------------------ one design ---
+class Comparison:
+    """One design: RayCrafter's bench, Zemax's folder, and what the two are asked.
+
+    Parameters
+    ----------
+    design_dir : pathlib.Path
+        A folder in ``designs/from_raycrafter/`` on which Zemax has been run.
+    """
+
+    def __init__(self, design_dir: Path) -> None:
+        self.design_dir = design_dir
+        self.record = load_json(design_dir / RECORD_FILE)
+        self.folder = zemax.reference_folder(design_dir) / SYSTEM
+        self.system = load_json(self.folder / "system.json")
+        self.run = load_json(zemax.reference_folder(design_dir) / "run.json")
+        self.numbers = zemax.read_table(self.folder / "fields.csv")
+        self.rays = zemax.rays_by(self.folder / "rays_at_image.csv", "field")
+        self.unit = FIELD_UNITS[self.system["field_type"]]
+        self.afocal = bool(self.system["afocal_image_space"])
+        self.field_values = [row[f"field_y_{self.unit}"] for row in self.numbers]
+        self.largest = max(self.field_values)
+        self.bench = Bench(empty=True)
+        self.bench.load_project(design_dir / self.record["raycrafter"])
+        self.check_fields()
+        scan = self.folder / "field_scan.csv"
+        self.scan = zemax.read_table(scan) if scan.exists() else []
+        # Swinging a beam is for fields that are angles; object heights are compared one by one.
+        self.swept = bool(self.scan) and self.unit == "deg"
+
+    def check_fields(self) -> None:
+        """Stop unless RayCrafter's fields and Zemax's are the same, in the same order."""
+        ours = [
+            field.angle_deg if self.unit == "deg" else field.height_y_mm
+            for field in self.bench.fields
+        ]
+        if not np.allclose(ours, self.field_values):
+            raise ValueError(f"the fields differ: {ours} and {self.field_values}")
+
+    def details(self, field: int) -> Path:
+        """The folder of one field's Zemax analyses."""
+        return self.folder / f"field_{angle_label(self.field_values[field])}_{self.unit}"
+
+    def results(self) -> dict[str, Any]:
+        """Every number, beside Zemax's."""
+        project = load_json(self.design_dir / self.record["raycrafter"])
+        result: dict[str, Any] = {
+            "versions": {**versions(), **self.run["versions"]},
+            "raycrafter_branch": "dev (not the release on PyPI)",
+            "zemax_run": self.run["date"],
+            "zemax_warnings": self.run["warnings"],
+            "zemax_failed_steps": self.run["failed_steps"],
+            "zmx_sha256": self.record["zmx_sha256"],
+            "field_unit": self.unit,
+            "afocal": self.afocal,
+            "prescription": compare_prescription(project, self.system),
+            "first_order": self.first_order(),
+            "fields": [self.one_field(index) for index in range(len(self.numbers))],
+        }
+        if self.swept:
+            result["scan"] = self.field_scan()
+        if self.scan:
+            result["distortion"] = self.distortion()
+        if self.swept and not self.afocal:
+            result["field_curvature"] = self.field_curvature()
+        return result
+
+    def first_order(self) -> dict[str, Any]:
+        """Focal length and f-number, or the angular magnification of an afocal system."""
+        summary, first = self.bench.summary(), self.numbers[0]
+        if self.afocal:
+            # Zemax's, near the axis: the pupils' sizes (the beam shrinks as the angle grows).
+            magnification = first["entrance_pupil_diameter_mm"] / first["exit_pupil_diameter_mm"]
+            ours = self.bench.collimation(0).angular_magnification
+            return {"angular_magnification": {"zemax": magnification, "raycrafter": plain(ours)}}
+        result = {
+            "effective_focal_length_mm": {
+                "zemax": first["effective_focal_length_mm"],
+                "raycrafter": summary.effective_focal_length_mm,
+            }
+        }
+        if summary.f_number is not None:
+            result["f_number"] = {
+                "zemax": first["image_space_f_number"],
+                "raycrafter": summary.f_number,
+            }
+        return result
+
+    def one_field(self, index: int) -> dict[str, Any]:
+        """Rays, spot, fans, wavefront, Strehl ratio and MTF of one field."""
+        number, spot = self.numbers[index], self.bench.spots()[index]
+        traced = self.rays[number["field"]]
+        x, y = rays_on_image(traced)
+        their_rings = self.run["settings"]["sampling"]["ray_rings"]
+        pairs = shared_rays(SPOT_RINGS, their_rings)
+        if len(spot.x) != 1 + 3 * SPOT_RINGS * (SPOT_RINGS + 1):
+            raise ValueError("RayCrafter's spot diagram lost rays: they cannot be paired up")
+        mine = [first for first, _ in pairs]
+        theirs = [second for _, second in pairs]
+        position = np.hypot(
+            spot.position_x[mine] - x[theirs], spot.position_y[mine] - y[theirs]
+        )
+        slope = np.hypot(
+            spot.slope_x[mine] - traced["L"][theirs] / traced["N"][theirs],
+            spot.slope_y[mine] - traced["M"][theirs] / traced["N"][theirs],
+        )
+        chief = self.bench.summary().chief_ray_image_mm[index]
+        psf = self.bench.psf(index)
+        result: dict[str, Any] = {
+            "field": self.field_values[index],
+            "rays_compared": len(pairs),
+            "ray_position_worst_difference_mm": float(position.max()),
+            "ray_slope_worst_difference": float(slope.max()),
+            "chief_ray_mm": {"zemax": number["chief_y_mm"], "raycrafter": chief[1]},
+        }
+        if self.afocal:
+            result["divergence_urad"] = {  # Zemax: RMS spot radius as an angle, in mrad
+                "zemax": 1000 * number["rms_spot_centroid_afocal_units"],
+                "raycrafter": self.bench.collimation(index).divergence_urad,
+            }
+        else:
+            result["rms_spot_mm"] = {
+                "zemax": number["rms_spot_centroid_mm"],
+                "raycrafter": spot.rms_radius,
+            }
+            result["ray_fan_worst_difference_mm"] = self.ray_fan(index)
+            result["through_focus"] = self.through_focus(index)
+        if not self.swept and np.isfinite(psf.rms_wavefront_waves):
+            result["rms_wavefront_waves"] = {
+                "zemax": number["rms_wavefront_centroid_waves"],
+                "raycrafter": psf.rms_wavefront_waves,
+            }
+        result["strehl"] = self.strehl(index, psf)
+        curves = self.details(index) / "fft_mtf_curves.csv"
+        result["mtf"] = self.mtf(self.bench.mtf(index), zemax.curves(curves))
+        result["all_wavelengths_mtf"] = self.mtf(
+            self.bench.polychromatic_mtf(index), zemax.curves(curves)
+        )
+        return result
+
+    def ray_fan(self, index: int) -> float:
+        """Worst difference (mm) of both ray fans; Zemax's are in um."""
+        fan = self.bench.ray_fan(index)
+        fans = zemax.curves(self.details(index) / "ray_fan_curves.csv")
+        differences = []
+        for name, errors in (
+            ("Tangential", fan.tangential_error),
+            ("Sagittal", fan.sagittal_error),
+        ):
+            pupil, values = next(curve for key, curve in fans.items() if key.startswith(name))
+            # Zemax's points are 0.02 apart and RayCrafter's 0.05: compare where both have one.
+            at = [int(np.argmin(np.abs(pupil - p))) for p in fan.pupil]
+            both = np.abs(pupil[at] - fan.pupil) < 1e-6
+            differences.append(worst(errors[both], values[at][both] / 1000))
+        return max(differences)
+
+    def through_focus(self, index: int) -> dict[str, Any]:
+        """RMS spot against focus where the two ranges overlap."""
+        ours = self.bench.through_focus(index)
+        if not len(ours.offsets):
+            return declined(ours.unavailable_reason)
+        path = self.folder / "rms_spot_vs_focus_curves.csv"
+        focus, values = zemax.curves(path)[f"Field  {index + 1}"]
+        inside = (focus >= ours.offsets[0]) & (focus <= ours.offsets[-1])
+        mine = np.interp(focus[inside], ours.offsets, ours.rms_current)
+        return {
+            "offset_mm": focus[inside].tolist(),
+            "zemax_mm": (values[inside] / 1000).tolist(),
+            "raycrafter_mm": mine.tolist(),
+        }
+
+    def strehl(self, index: int, psf: Any) -> dict[str, Any]:
+        """Strehl ratio beside that of Zemax's Huygens PSF (three decimals)."""
+        path = self.details(index) / "huygens_psf.txt"
+        if not path.exists():
+            return {"not_run": "Zemax was not asked for a Huygens PSF"}
+        theirs = zemax.huygens_strehl(path)
+        if not self.afocal:
+            if not np.isfinite(psf.strehl):
+                return declined(psf.unavailable_reason) | {"zemax": theirs}
+            return {"zemax": theirs, "raycrafter": float(psf.strehl)}
+        # The light leaves collimated: RayCrafter gives it against field angle.
+        largest = self.largest or 1.0
+        sweep = self.bench.wavefront_vs_field(0, max_angle_deg=largest, points=2)
+        ours = float(sweep.strehl[0][0 if self.field_values[index] == 0 else -1])
+        if not np.isfinite(ours):
+            return declined(sweep.notes[-1]) | {"zemax": theirs}
+        return {"zemax": theirs, "raycrafter": ours}
+
+    def mtf(self, ours: Any, theirs: dict) -> dict[str, Any]:
+        """Worst difference of an MTF at RayCrafter's frequencies, as far as Zemax's go."""
+        if not len(ours.frequency):
+            return declined(ours.unavailable_reason)
+        if self.afocal:
+            return {"not_comparable": "Zemax's is in cycles/mrad and RayCrafter's in cycles/mm"}
+        result: dict[str, Any] = {}
+        for name in ("tangential", "sagittal"):
+            frequency, values = theirs[name.capitalize()]
+            inside = ours.frequency <= frequency[-1]
+            result[name] = worst(
+                getattr(ours, name)[inside], np.interp(ours.frequency[inside], frequency, values)
+            )
+            result["frequencies_compared"] = int(inside.sum()) - 1  # it is 1 at zero by definition
+        return result
+
+    def field_scan(self) -> dict[str, Any]:
+        """RMS spot and RMS wavefront from the axis to the largest field."""
+        points = len(self.scan)
+        wavefront = self.bench.wavefront_vs_field(0, max_angle_deg=self.largest, points=points)
+        result: dict[str, Any] = {
+            "field_deg": zemax.column(self.scan, "field_y_deg").tolist(),
+            "rms_wavefront_waves": {
+                "zemax": zemax.column(self.scan, "rms_wavefront_centroid_waves").tolist(),
+                "raycrafter": [plain(value) for value in wavefront.rms_waves[0]],
+            },
+        }
+        if not self.afocal:
+            rms = self.bench.rms_vs_field(0, max_angle_deg=self.largest, points=points)
+            result["rms_spot_mm"] = {
+                "zemax": zemax.column(self.scan, "rms_spot_centroid_mm").tolist(),
+                "raycrafter": np.asarray(rms.rms_radius[0]).tolist(),
+            }
+        return result
+
+    def distortion(self) -> dict[str, Any]:
+        """Distortion curves and the largest of the grid."""
+        ours = self.bench.distortion()
+        grid = zemax.grid_distortion_percent(self.folder / "grid_distortion.txt")
+        result: dict[str, Any] = {
+            "grid_largest_percent": {
+                "zemax": worst(grid, 0.0),
+                "raycrafter": abs(ours.max_distortion_percent),
+            }
+        }
+        if self.unit == "mm":
+            x, y = self.zemax_curve("f_tan", "Distortion")
+            mine = ours.height_distortion_percent
+            result["height_worst_difference_percent"] = worst(mine, np.interp(ours.heights, x, y))
+            return result
+        for kind, mine in (("f_tan", ours.f_tan_percent), ("f_theta", ours.f_theta_percent)):
+            theirs = np.interp(ours.angles_deg, *self.zemax_curve(kind, "Distortion"))
+            result[f"{kind}_worst_difference_percent"] = worst(mine, theirs)
+            result[f"{kind}_at_edge_percent"] = {
+                "zemax": float(theirs[-1]),
+                "raycrafter": float(mine[-1]),
+            }
+        return result
+
+    def zemax_curve(self, kind: str, name: str) -> tuple[np.ndarray, np.ndarray]:
+        """One curve of Zemax's field curvature and distortion plot (``f_tan`` or ``f_theta``)."""
+        return zemax.curves(self.folder / f"field_curvature_distortion_{kind}_curves.csv")[name]
+
+    def field_curvature(self) -> dict[str, Any]:
+        """Field curvature at RayCrafter's angles (whole degrees) inside the field."""
+        ours = self.bench.field_curvature()
+        if not len(ours.angles):
+            return declined(ours.unavailable_reason)
+        inside = ours.angles <= self.largest
+        result: dict[str, Any] = {"angles_deg": ours.angles[inside].tolist()}
+        for name, shift, curve in (
+            ("tangential", ours.tangential_shift, "Tan Shift"),
+            ("sagittal", ours.sagittal_shift, "Sag Shift"),
+        ):
+            # Both: from the image surface to the focus, along the light. (After the one mirror of
+            # the TWINKLE lenses Zemax's sign is turned; here there is none.)
+            mine = shift[inside]
+            theirs = np.interp(ours.angles[inside], *self.zemax_curve("f_tan", curve))
+            result[name] = {
+                "worst_difference_mm": worst(mine, theirs),
+                "worst_difference_from_axis_mm": worst(mine - mine[0], theirs - theirs[0]),
+            }
+        return result
+
+    # ------------------------------------------------------------------ figures ---
+    def figures(self) -> dict[str, str]:
+        """RayCrafter's own plots, with Zemax's points over them where it has them."""
+        output = self.design_dir / OUTPUT
+        (output / "figs").mkdir(parents=True, exist_ok=True)
+        for old in (output / "figs").glob("*.png"):
+            old.unlink()
+        saved: dict[str, str] = {}
+
+        def save(figure: Any, name: str) -> None:
+            figure.savefig(output / "figs" / f"{name}.png", dpi=130)
+            plt.close(figure)
+            saved[name] = f"figs/{name}.png"
+
+        save(self.bench.plot("ray_diagram"), "layout")
+        save(self.spots_figure(), "spots")
+        save(self.ray_differences_figure(), "ray_differences")
+        if self.swept:
+            self.sweep_figures(save)
+        for index in range(len(self.numbers)):
+            self.field_figures(index, save)
+        return saved
+
+    def sweep_figures(self, save: Any) -> None:
+        """The plots against field angle."""
+        angle = zemax.column(self.scan, "field_y_deg")
+        if not self.afocal:
+            figure = self.bench.plot("rms_vs_field", 0)
+            axes = figure.axes[0]
+            scale = 1000.0 if "m" in axes.get_ylabel() and "µ" in axes.get_ylabel() else 1.0
+            values = zemax.column(self.scan, "rms_spot_centroid_mm") * scale
+            axes.plot(angle, values, **ZEMAX, label="Zemax")
+            axes.legend(fontsize=8)
+            save(figure, "rms_vs_field")
+
+        figure = self.bench.plot("wavefront_vs_field", 0)
+        for axes in figure.axes:
+            label = axes.get_ylabel().lower()
+            if "rms" in label or "wave" in label:
+                values = zemax.column(self.scan, "rms_wavefront_centroid_waves")
+                axes.plot(angle, values, **ZEMAX, label="Zemax")
+                axes.legend(fontsize=8)
+        save(figure, "wavefront_vs_field")
+
+        figure = self.bench.plot("distortion", 0)
+        axes = figure.axes[0]
+        for kind, mark in (("f_tan", ZEMAX), ("f_theta", ZEMAX_SECOND)):
+            x, y = self.zemax_curve(kind, "Distortion")
+            across = (y, x) if "%" in axes.get_xlabel() else (x, y)
+            axes.plot(across[0][::10], across[1][::10], **mark, label=f"Zemax, {kind}")
+        axes.legend(fontsize=8)
+        save(figure, "distortion")
+
+        if not self.afocal and len(self.bench.field_curvature().angles):
+            figure = self.bench.plot("field_curvature", 0)
+            axes = figure.axes[0]
+            for name, mark in (("Tan Shift", ZEMAX), ("Sag Shift", ZEMAX_SECOND)):
+                x, y = self.zemax_curve("f_tan", name)
+                across = (y, x) if "mm" in axes.get_xlabel() else (x, y)
+                axes.plot(across[0][::10], across[1][::10], **mark, label=f"Zemax, {name}")
+            axes.legend(fontsize=8)
+            save(figure, "field_curvature")
+
+    def field_figures(self, index: int, save: Any) -> None:
+        """The two MTF plots of one field."""
+        if self.afocal:
+            return
+        theirs = zemax.curves(self.details(index) / "fft_mtf_curves.csv")
+        for kind, result in (
+            ("mtf", self.bench.mtf(index)),
+            ("colour_mtf", self.bench.polychromatic_mtf(index)),
+        ):
+            if not len(result.frequency):
+                continue
+            figure = self.bench.plot(kind, index)
+            axes = figure.axes[0]
+            for name, mark in (("Tangential", ZEMAX), ("Sagittal", ZEMAX_SECOND)):
+                x, y = theirs[name]
+                axes.plot(x[::15], y[::15], **mark, label=f"Zemax, {name.lower()}")
+            axes.set_xlim(0, theirs["Tangential"][0][-1])
+            axes.legend(fontsize=8)
+            save(figure, f"{kind}_field_{index + 1}")
+
+    def spots_figure(self) -> Any:
+        """Spot diagrams about the chief ray: RayCrafter's rays and Zemax's on the image plane."""
+        count = len(self.numbers)
+        figure, all_axes = plt.subplots(1, count, figsize=(3.6 * count, 3.6), squeeze=False)
+        for index, axes in enumerate(all_axes[0]):
+            spot = self.bench.spots()[index]
+            x, y = rays_on_image(self.rays[self.numbers[index]["field"]])
+            axes.plot(1000 * (x - x[0]), 1000 * (y - y[0]), **{**ZEMAX, "ms": 3}, label="Zemax")
+            axes.plot(
+                1000 * (spot.position_x - spot.position_x[0]),
+                1000 * (spot.position_y - spot.position_y[0]),
+                ".",
+                color="#2a78d6",
+                ms=4,
+                label="RayCrafter",
+            )
+            axes.set_title(f"{self.field_values[index]:g} {self.unit}", fontsize=10)
+            axes.set_xlabel("x (µm)")
+            axes.set_aspect("equal", adjustable="datalim")
+            axes.grid(color="#e5e5e5", lw=0.8)
+        all_axes[0][0].set_ylabel("y (µm)")
+        all_axes[0][0].legend(fontsize=8)
+        figure.tight_layout()
+        return figure
+
+    def ray_differences_figure(self) -> Any:
+        """Worst difference of the paired rays against field, position and slope."""
+        fields = [self.one_field(index) for index in range(len(self.numbers))]
+        figure, axes = plt.subplots(figsize=(6.5, 3.6))
+        for key, mark, label in (
+            ("ray_position_worst_difference_mm", "o", "position (mm)"),
+            ("ray_slope_worst_difference", "s", "slope"),
+        ):
+            values = np.maximum([field[key] for field in fields], 1e-17)
+            axes.semilogy(self.field_values, values, mark, label=label)
+        axes.set_xlabel(f"Field ({self.unit})")
+        axes.set_ylabel("Worst |RayCrafter - Zemax|")
+        axes.grid(color="#e5e5e5", lw=0.8)
+        axes.legend(fontsize=8)
+        figure.tight_layout()
+        return figure
+
+
+def write_readme(design_dir: Path, figures: dict[str, str]) -> None:
+    """List every file of the analysis."""
+    lines = [
+        f"# RayCrafter analysis: {design_dir.name}",
+        "",
+        "RayCrafter (its `dev` branch, at the commit recorded in the results; not the release on "
+        "PyPI) on the `.raycrafter` project, against our Zemax run of the `.zmx` exported from it. "
+        "Regenerate with `uv run python -m evaluation_tools.from_raycrafter.compare_zemax "
+        f"{design_dir.name}`.",
+        "",
+        "| File | What it is |",
+        "|---|---|",
+        "| `zemax_comparison.json` | Versions, and every number beside Zemax's |",
+        "| `figs/layout.png` | RayCrafter's ray diagram |",
+        "| `figs/spots.png` | Spot diagrams about the chief ray, both programs |",
+        "| `figs/ray_differences.png` | Rays both traced: worst difference at the image |",
+    ]
+    rest = [name for name in figures if name not in ("layout", "spots", "ray_differences")]
+    lines += [
+        f"| `{figures[name]}` | RayCrafter's own plot, with Zemax's points over it |"
+        for name in rest
+    ]
+    path = design_dir / OUTPUT / "README.md"
+    path.write_text("\n".join(lines) + "\n", encoding="utf-8")
+
+
+def compare_design(design_dir: Path) -> Path:
+    """Compare one design; return the file written."""
+    problems = record_problems(design_dir)
+    if zemax_output_is_stale(design_dir):
+        problems.append("the Zemax output is of another export")
+    if problems:
+        raise SystemExit(f"{design_dir.name}: " + "; ".join(problems))
+    comparison = Comparison(design_dir)
+    (design_dir / OUTPUT).mkdir(exist_ok=True)
+    results = comparison.results()
+    results["figs"] = comparison.figures()
+    path = design_dir / OUTPUT / COMPARISON
+    path.write_text(json.dumps(results, indent=1) + "\n", encoding="utf-8")
+    write_readme(design_dir, results["figs"])
+    return path
+
+
+def main() -> None:
+    """Run the command line."""
+    parser = argparse.ArgumentParser(description=__doc__.split("\n")[0])
+    parser.add_argument("designs", nargs="*", help="design folders; every one if none is named")
+    options = parser.parse_args()
+    warnings.filterwarnings("ignore")
+    for design_dir in design_folders_made_in_raycrafter():
+        if options.designs and design_dir.name not in options.designs:
+            continue
+        if not (zemax.reference_folder(design_dir) / "run.json").exists():
+            print(f"{design_dir.name}: Zemax has not been run")
+            continue
+        print("wrote", compare_design(design_dir))
+
+
+if __name__ == "__main__":
+    main()

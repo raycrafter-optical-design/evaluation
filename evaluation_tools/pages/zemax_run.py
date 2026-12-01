@@ -330,7 +330,7 @@ def raycrafter_rows(results: dict) -> list[dict]:
             0.1,
             2,
             "%",
-            "raycrafter #170",
+            "Rays weighted by pupil area since raycrafter #170",
         ),
         row(
             "Galvo scan: RMS wavefront",
@@ -369,7 +369,7 @@ def raycrafter_rows(results: dict) -> list[dict]:
             0.1,
             2,
             "%",
-            "The pupil's edge counts too much (raycrafter #170)",
+            "Rays weighted by pupil area since raycrafter #170",
         ),
         row(
             "RMS wavefront against field",

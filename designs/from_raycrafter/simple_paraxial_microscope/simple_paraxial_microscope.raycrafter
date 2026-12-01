@@ -1,0 +1,84 @@
+{
+  "format": "raycrafter-project",
+  "format_version": 15,
+  "written_by": "RayCrafter 0.0.6.dev75+g2e8982d94",
+  "elements": [
+    {
+      "type": "paraxial",
+      "part": {
+        "vendor": null,
+        "part_number": "Paraxial f=+10 mm",
+        "mount_type": null,
+        "clear_diameter_mm": 50.8
+      },
+      "front_z_mm": 30.0,
+      "focal_length_mm": 10.0,
+      "assembly": null,
+      "locked_to_next": false,
+      "is_stop": false,
+      "is_back_aperture": false
+    },
+    {
+      "type": "paraxial",
+      "part": {
+        "vendor": null,
+        "part_number": "Paraxial f=+200 mm",
+        "mount_type": null,
+        "clear_diameter_mm": 50.8
+      },
+      "front_z_mm": 130.0,
+      "focal_length_mm": 200.0,
+      "assembly": null,
+      "locked_to_next": false,
+      "is_stop": false,
+      "is_back_aperture": false
+    }
+  ],
+  "assemblies": [],
+  "next_assembly": 1,
+  "fields": [
+    {
+      "kind": "object_point",
+      "height_x_mm": 0.0,
+      "height_y_mm": 0.0,
+      "numerical_aperture": 0.25,
+      "wavelength_nm": 555.0,
+      "colour": null
+    },
+    {
+      "kind": "object_point",
+      "height_x_mm": 0.0,
+      "height_y_mm": 0.5,
+      "numerical_aperture": 0.25,
+      "wavelength_nm": 555.0,
+      "colour": null
+    },
+    {
+      "kind": "object_point",
+      "height_x_mm": 0.0,
+      "height_y_mm": 1.0,
+      "numerical_aperture": 0.25,
+      "wavelength_nm": 555.0,
+      "colour": null
+    }
+  ],
+  "selected_field": 2,
+  "image_z_mm": 330.0,
+  "image_gap_locked": false,
+  "source_z_mm": 20.0,
+  "source_gap_locked": false,
+  "rays_per_field": 5,
+  "colour_rule": "angle",
+  "detector": null,
+  "fields_fill_stop": false,
+  "scan_mirror": {
+    "enabled": false,
+    "minor_diameter_mm": 10.0,
+    "thickness_mm": 0.0,
+    "max_scan_angle_deg": 5.0,
+    "angle_count": 3
+  },
+  "beam_profile": "uniform",
+  "imported_from": null,
+  "named_designs": []
+}

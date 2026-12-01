@@ -1,0 +1,18 @@
+RMS Wave Error vs. Field
+
+File : keplerian_telescope_no_eye.zmx
+Title: 
+Date : 01/12/2026
+
+
+RMS units are in waves.
+Reference: Centroid.
+Field units are in degrees.
+Field is oriented along the +y direction.
+
+       Field	   0.5550
+     0.00000	   0.2710 
+     0.37500	   0.5461 
+     0.75000	   2.3187 
+     1.12500	   5.0733 
+     1.50000	   8.3290 

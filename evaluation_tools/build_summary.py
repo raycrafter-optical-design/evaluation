@@ -10,8 +10,9 @@ the design's result files (see ``pages/bespoke_page.py`` and ``pages/generic_pag
 designs by kind, and the redirect pages at the designs' old addresses. The output is committed,
 so GitHub Pages needs no build step.
 
-A design in ``designs/from_raycrafter/`` has no page builder yet: it is named in a warning and
-left off the landing page.
+For each design in ``designs/from_raycrafter/<name>/`` it writes ``HTML_summary/index.html`` from
+``raycrafter_analysis/zemax_comparison.json`` (see ``pages/raycrafter_page.py``); one that Zemax
+has not been run on is listed on the landing page without a page.
 """
 
 from __future__ import annotations
@@ -26,7 +27,7 @@ from evaluation_tools.designs import (
     design_folders,
     load_json,
 )
-from evaluation_tools.pages import bespoke_page, generic_page
+from evaluation_tools.pages import bespoke_page, generic_page, raycrafter_page
 from evaluation_tools.pages.landing import build_landing
 from evaluation_tools.pages.redirects import write_redirects
 
@@ -39,9 +40,6 @@ def main(root: Path = REPO_ROOT) -> None:
     root : pathlib.Path
         The repository root.
     """
-    for design_dir in design_folders(FROM_RAYCRAFTER, root):
-        print(f"WARNING: no page builder yet for {design_dir}; not built", file=sys.stderr)
-
     entries = []
     for design_dir in design_folders(FROM_ZEMAX, root):
         # A design with "analysis": "generic" was analysed by from_zemax/analyze_zmx.py.
@@ -50,6 +48,13 @@ def main(root: Path = REPO_ROOT) -> None:
         entry = build_design(design_dir)
         entries.append(entry | {"kind": FROM_ZEMAX})
         print("wrote", design_dir / "HTML_summary" / "index.html")
+    for design_dir in design_folders(FROM_RAYCRAFTER, root):
+        entry = raycrafter_page.build_design(design_dir)
+        entries.append(entry | {"kind": FROM_RAYCRAFTER})
+        if "raycrafter_counts" in entry:
+            print("wrote", design_dir / "HTML_summary" / "index.html")
+        else:
+            print(f"{design_dir.name}: no comparison with Zemax yet; no page", file=sys.stderr)
     build_landing(entries, root)
     print("wrote", root / "index.html")
     for path in write_redirects(root):

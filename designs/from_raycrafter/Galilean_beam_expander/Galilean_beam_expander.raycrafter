@@ -1,0 +1,109 @@
+{
+  "format": "raycrafter-project",
+  "format_version": 15,
+  "written_by": "RayCrafter 0.0.6.dev75+g2e8982d94",
+  "elements": [
+    {
+      "type": "lens",
+      "part": {
+        "vendor": "Thorlabs",
+        "part_number": "LC1715",
+        "mount_type": null,
+        "clear_diameter_mm": 25.4
+      },
+      "front_z_mm": 60.0,
+      "flipped": false,
+      "surfaces": [
+        {
+          "radius_mm": -25.73,
+          "thickness_after_mm": 3.5,
+          "material_after": "N-BK7",
+          "conic": 0.0,
+          "aspheric_coefficients": [],
+          "semi_aperture_mm": null,
+          "is_own_stop": false
+        },
+        {
+          "radius_mm": null,
+          "thickness_after_mm": -50.505180021366414,
+          "material_after": "air",
+          "conic": 0.0,
+          "aspheric_coefficients": [],
+          "semi_aperture_mm": null,
+          "is_own_stop": false
+        }
+      ],
+      "assembly": null,
+      "locked_to_next": true,
+      "is_stop": false,
+      "is_back_aperture": false
+    },
+    {
+      "type": "lens",
+      "part": {
+        "vendor": "Thorlabs",
+        "part_number": "LA1708",
+        "mount_type": null,
+        "clear_diameter_mm": 25.4
+      },
+      "front_z_mm": 209.3081106928932,
+      "flipped": true,
+      "surfaces": [
+        {
+          "radius_mm": 103.01000000000002,
+          "thickness_after_mm": 2.78,
+          "material_after": "N-BK7",
+          "conic": 0.0,
+          "aspheric_coefficients": [],
+          "semi_aperture_mm": null,
+          "is_own_stop": false
+        },
+        {
+          "radius_mm": null,
+          "thickness_after_mm": 197.66881524405576,
+          "material_after": "air",
+          "conic": 0.0,
+          "aspheric_coefficients": [],
+          "semi_aperture_mm": null,
+          "is_own_stop": false
+        }
+      ],
+      "assembly": null,
+      "locked_to_next": false,
+      "is_stop": false,
+      "is_back_aperture": false
+    }
+  ],
+  "assemblies": [],
+  "next_assembly": 1,
+  "fields": [
+    {
+      "kind": "beam",
+      "diameter_mm": 2.5,
+      "angle_deg": 0.0,
+      "vergence_dioptres": 0.0,
+      "offset_mm": 0.0,
+      "wavelength_nm": 632.8,
+      "colour": null
+    }
+  ],
+  "selected_field": 0,
+  "image_z_mm": 412.0881106928932,
+  "image_gap_locked": false,
+  "source_z_mm": 60.0,
+  "source_gap_locked": true,
+  "rays_per_field": 7,
+  "colour_rule": "wavelength",
+  "detector": null,
+  "fields_fill_stop": false,
+  "scan_mirror": {
+    "enabled": false,
+    "minor_diameter_mm": 10.0,
+    "thickness_mm": 0.0,
+    "max_scan_angle_deg": 5.0,
+    "angle_count": 3
+  },
+  "beam_profile": "uniform",
+  "imported_from": null,
+  "named_designs": []
+}

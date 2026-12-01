@@ -1,0 +1,10 @@
+{
+ "name": "simple_paraxial_microscope",
+ "title": "Ideal-lens microscope",
+ "summary": "Ideal 10 mm objective and 200 mm tube lens, object points at 0, 0.5 and 1 mm, NA 0.25, 555 nm: 20x.",
+ "raycrafter_project": "simple_paraxial_microscope.raycrafter",
+ "zmx": "simple_paraxial_microscope.zmx",
+ "wavelengths_um": [
+  0.555
+ ]
+}

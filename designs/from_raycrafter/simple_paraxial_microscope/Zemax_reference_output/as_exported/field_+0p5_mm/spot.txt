@@ -1,0 +1,22 @@
+Listing of Spot Diagram Data
+
+File : simple_paraxial_microscope.zmx
+Title: 
+Date : 01/12/2026
+
+
+Object height in Millimeters
+Image units: Millimeters
+Reference  : Centroid
+Reference  : Centroid
+Surface    : Image
+Wavelength : Monochromatic at 0.555 µm
+
+                              	X                	Y
+Field coordinate  :	  0.00000000E+00	  5.00000000E-01
+Image coordinate  :	  1.39892455E-32	 -1.00000000E+01
+RMS Spot Radius   :	  4.50100212E-12 µm
+RMS Spot X Size   :	  2.99756189E-12 µm
+RMS Spot Y Size   :	  3.35762458E-12 µm
+Max Spot Radius   :	  1.45519152E-11 µm
+

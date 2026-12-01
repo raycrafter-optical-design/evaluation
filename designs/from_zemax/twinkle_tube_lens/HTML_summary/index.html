@@ -37,7 +37,7 @@
   <p class="lede">The galvo and tube-lens pair of the TWINKLE excitation path on their own, compared with our own Zemax run. It is far inside the diffraction limit, so this is a test of small numbers. Optiland traces every ray where Zemax does, to rounding error, and gives the same OPD. Its grid distortion and field curvature are wrong after the fold. RayCrafter (dev) agrees on rays, distortion and wavefront; its RMS spot and its one-wavelength MTF do not.</p>
   <div class="meta">
     <span>optiland <b>0.6.3</b></span>
-    <span>RayCrafter dev <b>ac213841</b></span>
+    <span>RayCrafter dev <b>d6957363</b></span>
     <span>λ <b>0.92 µm</b></span>
     <span>Zemax <b>OpticStudio 22.2.1</b> (file)</span>
     <span>EPD <b>4.39 mm</b></span>
@@ -88,22 +88,22 @@
 <section id="verdict-raycrafter">
   <h2>RayCrafter against Zemax</h2>
   <div class="callout warn"><strong class="h">This is RayCrafter's development branch</strong>
-  <p>Tested at commit <a href="https://github.com/raycrafter-optical-design/raycrafter/commit/ac2138412ff612f175eae51cd8f129b31eb8a633">ac213841</a> of <code>dev</code>, not the release on PyPI
+  <p>Tested at commit <a href="https://github.com/raycrafter-optical-design/raycrafter/commit/d6957363fe92080218c794902193cc36c74dcb35">d6957363</a> of <code>dev</code>, not the release on PyPI
   (0.0.7), which has no fold mirrors and cannot import these files.</p></div>
   <p>RayCrafter's image plane is flat, so it is compared on the flat-image systems only. Its import
   refuses a tilted galvo (raycrafter #168), so for the galvo scan it is given ordinary beams at the
   equivalent angles.</p>
-  <div class="tally"><div><b style="color:var(--ok)">11</b><span>matching</span></div><div><b style="color:var(--warn)">1</b><span>partial</span></div><div><b style="color:var(--bad)">3</b><span>failing</span></div></div>
+  <div class="tally"><div><b style="color:var(--ok)">13</b><span>matching</span></div><div><b style="color:var(--warn)">1</b><span>partial</span></div><div><b style="color:var(--bad)">1</b><span>failing</span></div></div>
   <div class="scroll"><table>
   <thead><tr><th>Quantity</th><th class="num">Largest difference from Zemax</th><th class="num">Match / partial within</th><th>Result</th></tr></thead>
   <tbody>
     <tr><td>Galvo scan: distance of the chief ray from the axis<span class="src">Beams at the equivalent angles</span></td><td class="num">1.11e−12 mm</td><td class="num">1e−06 / 0.001 mm</td><td><span class="chip ok">Match</span></td></tr>
-    <tr><td>Galvo scan: RMS spot<span class="src">raycrafter #170</span></td><td class="num">28.26 %</td><td class="num">0.1 / 2 %</td><td><span class="chip bad">Fail</span></td></tr>
+    <tr><td>Galvo scan: RMS spot<span class="src">Rays weighted by pupil area since raycrafter #170</span></td><td class="num">0.02912 %</td><td class="num">0.1 / 2 %</td><td><span class="chip ok">Match</span></td></tr>
     <tr><td>Galvo scan: RMS wavefront</td><td class="num">3.95e−06 waves</td><td class="num">0.001 / 0.01 waves</td><td><span class="chip ok">Match</span></td></tr>
     <tr><td>Focal length and f-number</td><td class="num">9.99e−14 %</td><td class="num">0.0001 / 0.1 %</td><td><span class="chip ok">Match</span></td></tr>
     <tr><td>Chief ray at the image, every field</td><td class="num">1.07e−14 mm</td><td class="num">1e−06 / 0.001 mm</td><td><span class="chip ok">Match</span></td></tr>
     <tr><td>Ray fan (tangential), every field</td><td class="num">9.91e−08 mm</td><td class="num">1e−06 / 0.001 mm</td><td><span class="chip ok">Match</span></td></tr>
-    <tr><td>RMS spot against field<span class="src">The pupil&#x27;s edge counts too much (raycrafter #170)</span></td><td class="num">29.56 %</td><td class="num">0.1 / 2 %</td><td><span class="chip bad">Fail</span></td></tr>
+    <tr><td>RMS spot against field<span class="src">Rays weighted by pupil area since raycrafter #170</span></td><td class="num">0.000352 %</td><td class="num">0.1 / 2 %</td><td><span class="chip ok">Match</span></td></tr>
     <tr><td>RMS wavefront against field</td><td class="num">1.22e−05 waves</td><td class="num">0.001 / 0.01 waves</td><td><span class="chip ok">Match</span></td></tr>
     <tr><td>Strehl ratio, every field<span class="src">Against Zemax&#x27;s Huygens PSF, which prints three decimals and is itself a little above what Zemax&#x27;s own wavefront gives</span></td><td class="num">4.34e−05</td><td class="num">0.005 / 0.02</td><td><span class="chip ok">Match</span></td></tr>
     <tr><td>MTF plot (one wavelength)<span class="src">The beam is aimed at the first lens (raycrafter #169). None at all for 2 of 5 fields.</span></td><td class="num">0.5003</td><td class="num">0.005 / 0.02</td><td><span class="chip bad">Fail</span></td></tr>

@@ -1,0 +1,10 @@
+{
+ "name": "keplerian_telescope_no_eye",
+ "title": "Keplerian telescope without an eye",
+ "summary": "ACT508-300-A objective and AC254-030-A eyepiece, collimated in and out, with a 50 mm beam at 555 nm and fields 0 and 1.5 degrees.",
+ "raycrafter_project": "keplerian_telescope_no_eye.raycrafter",
+ "zmx": "keplerian_telescope_no_eye.zmx",
+ "wavelengths_um": [
+  0.555
+ ]
+}

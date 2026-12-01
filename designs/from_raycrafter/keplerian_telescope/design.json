@@ -1,0 +1,10 @@
+{
+ "name": "keplerian_telescope",
+ "title": "Keplerian telescope with an eye",
+ "summary": "ACT508-300-A objective, AC254-030-A eyepiece and an ideal 17 mm eye lens, with a 50 mm beam at 555 nm and fields 0 and 1.5 degrees.",
+ "raycrafter_project": "keplerian_telescope.raycrafter",
+ "zmx": "keplerian_telescope.zmx",
+ "wavelengths_um": [
+  0.555
+ ]
+}

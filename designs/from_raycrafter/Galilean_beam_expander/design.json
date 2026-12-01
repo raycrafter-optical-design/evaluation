@@ -1,0 +1,10 @@
+{
+ "name": "Galilean_beam_expander",
+ "title": "Galilean beam expander",
+ "summary": "LC1715 and LA1708 singlets (N-BK7), collimated in and out, with a 2.5 mm beam at 632.8 nm on axis.",
+ "raycrafter_project": "Galilean_beam_expander.raycrafter",
+ "zmx": "Galilean_beam_expander.zmx",
+ "wavelengths_um": [
+  0.6328
+ ]
+}

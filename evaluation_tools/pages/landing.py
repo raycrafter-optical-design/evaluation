@@ -98,19 +98,29 @@ def card_html(entry: dict) -> str:
     ----------
     entry : dict
         A built design: ``design`` (its design.json), ``kind`` (``FROM_ZEMAX`` or
-        ``FROM_RAYCRAFTER``), ``dir_name``, ``counts`` and, where RayCrafter was run,
-        ``raycrafter_counts``.
+        ``FROM_RAYCRAFTER``), ``dir_name``, ``counts`` (Optiland's; designs made in Zemax only)
+        and, where RayCrafter was compared, ``raycrafter_counts``. A design made in RayCrafter
+        without counts has no page yet, so no link.
     """
     design = entry["design"]
+    title = html.escape(design["title"])
+    summary = f"      <p>{html.escape(design['summary'])}</p>\n"
+    if entry["kind"] == FROM_RAYCRAFTER:
+        if "raycrafter_counts" not in entry:
+            return f'    <div class="card"><h3>{title}</h3>\n{summary}      <p>Zemax not run yet.</p></div>'
+        counts_by_tool = {"RayCrafter": entry["raycrafter_counts"]}
+        status = ""
+    else:
+        counts_by_tool = {"Optiland": entry["counts"]}
+        if "raycrafter_counts" in entry:
+            counts_by_tool["RayCrafter"] = entry["raycrafter_counts"]
+        status = (
+            f"      <p>RayCrafter: {html.escape(design.get('raycrafter', 'not yet tried'))}</p>\n"
+        )
     link = f"designs/{entry['kind']}/{entry['dir_name']}/HTML_summary/index.html"
-    counts_by_tool = {"Optiland": entry["counts"]}
-    if "raycrafter_counts" in entry:
-        counts_by_tool["RayCrafter"] = entry["raycrafter_counts"]
     return (
-        f'    <div class="card"><h3><a href="{html.escape(link)}">{html.escape(design["title"])}</a></h3>\n'
-        f"      <p>{html.escape(design['summary'])}</p>\n"
-        f"      <p>RayCrafter: {html.escape(design.get('raycrafter', 'not yet tried'))}</p>\n"
-        f"      {tallies_html(counts_by_tool)}</div>"
+        f'    <div class="card"><h3><a href="{html.escape(link)}">{title}</a></h3>\n'
+        f"{summary}{status}      {tallies_html(counts_by_tool)}</div>"
     )
 
 

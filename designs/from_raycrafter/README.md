@@ -1,27 +1,51 @@
 # Designs made in RayCrafter
 
 Each folder here is evidence that RayCrafter exports a design as a Zemax file that gives, in Zemax,
-the numbers RayCrafter gives. There are none yet.
+the numbers RayCrafter gives. Zemax (OpticStudio 24.1.3) was first run on all eight on 2026-12-01.
 
 ```
 <name>/
   <name>.raycrafter        the design, as saved by RayCrafter
-  design.json              name, summary, wavelengths (feeds the landing page)
-  raycrafter_export/       the .zmx RayCrafter wrote, and RayCrafter's numbers for it, with the
-                           RayCrafter commit that made them; README.md lists the files
+  <name>.zmx               what RayCrafter exported; never edited or saved over
+  zmx_export.json          fingerprints of those two files and the versions that made the export
+  design.json              name, summary, wavelengths
+  zemax_analyses.md        which Zemax analyses to run, and why
+  raycrafter_analysis/     RayCrafter against Zemax: zemax_comparison.json, figs/, README.md
+  HTML_summary/index.html  generated page
+  zemax_analyses.json      the same as settings, and what Zemax should read in the file
   Zemax_reference_output/  what Zemax gives for that exported .zmx; ground truth, never edited
-  HTML_summary/            generated page
+  superseded/              older exports, each with the Zemax output that belongs to it
 ```
 
-How a design gets a verdict:
+## Keeping the .zmx and the .raycrafter together
 
-1. RayCrafter, at the commit pinned in `pyproject.toml`, exports the `.zmx` and gives its numbers.
-2. A person opens that exact `.zmx` in Zemax and saves what Zemax gives (files go through
-   `zemax_interop/`, one folder above this repository; see `CLAUDE.md`, "Running Zemax").
-3. The two sets of numbers are compared, against tolerances, in the page.
+The `.zmx` is only ever written by a script, from the `.raycrafter` beside it:
 
-Until step 2 has been done for the exported file, the design has no verdict. If a newer RayCrafter
-writes a different `.zmx`, the new file is kept beside the old one and step 2 is repeated.
+```
+uv run python -m evaluation_tools.from_raycrafter.export_zmx            # write what is not current
+uv run python -m evaluation_tools.from_raycrafter.export_zmx --check    # only check
+```
 
-The export script and the page builder for these designs are not written yet; add them with the
-first design. `build_summary.py` warns about a design here that it cannot build.
+| What could go wrong | What notices |
+|---|---|
+| The design is changed and not exported again | fingerprint in `zmx_export.json` |
+| The `.zmx` is edited, or saved over by Zemax | fingerprint in `zmx_export.json` |
+| A newer RayCrafter would write a different `.zmx` | `--check` and pytest export again and compare |
+| Zemax output belongs to another export | `run.json` holds the record of the export it was made from |
+
+The fingerprints are checked by pytest, by a pre-commit hook, and by `make_zemax_reference.py`, which
+analyses nothing if they do not fit. When an export changes after Zemax was run on it, the old
+export and its Zemax output go together to `superseded/`.
+
+## How a design gets a verdict
+
+1. `export_zmx.py` exports it with the RayCrafter pinned in `pyproject.toml`.
+2. A person runs `make_zemax_reference.py` on it (`evaluation_tools/from_zemax/RUN_ZEMAX.md`).
+3. `uv run python -m evaluation_tools.from_raycrafter.compare_zemax` compares RayCrafter's numbers
+   with Zemax's (`raycrafter_analysis/`), and `build_summary.py` writes the page, with verdicts
+   from the tolerances in `pages/raycrafter_page.py`.
+
+## Adding a design
+
+Make a folder, put in the `.raycrafter`, run `export_zmx`, write `zemax_analyses.md`,
+`zemax_analyses.json` and `design.json` (copy a similar design's), and run `uv run pytest`.

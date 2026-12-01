@@ -1,0 +1,10 @@
+{
+ "name": "Galilean_telescope",
+ "title": "Galilean telescope with an eye",
+ "summary": "ACT508-300-A objective, LC2679 negative eyepiece and an ideal 17 mm eye lens, with a 50 mm beam at 555 nm and fields 0 and 1.5 degrees.",
+ "raycrafter_project": "Galilean_telescope.raycrafter",
+ "zmx": "Galilean_telescope.zmx",
+ "wavelengths_um": [
+  0.555
+ ]
+}

@@ -37,7 +37,7 @@ Which folder a design is in says what it is evidence for.
 - **`designs/from_raycrafter/<name>/`: made in RayCrafter.** A `.raycrafter` project. RayCrafter
   must export it as a `.zmx` that Zemax traces to the numbers RayCrafter gives. A person runs
   Zemax (see "Running Zemax"), as reloading the export in RayCrafter or Optiland proves little.
-  There is no page builder for them yet.
+  `from_raycrafter/compare_zemax.py` compares, `pages/raycrafter_page.py` writes the page.
 
 
 # Layout
@@ -56,9 +56,9 @@ evaluation_tools/
                            compare_raycrafter.py (each tool against it)
                            zemax_settings.py (what that run does for each design)
   from_raycrafter/         export_zmx.py (writes the .zmx, or --check), export_record.py (ties it to
-                           its .raycrafter)
+                           its .raycrafter), compare_zemax.py (RayCrafter against our Zemax run)
   pages/                   comparison.py (verdicts), zemax_run.py (verdicts and plots against our
-                           own Zemax run, the same for every design), bespoke_page.py, generic_page.py, landing.py,
+                           own Zemax run, the same for every design), bespoke_page.py, generic_page.py, raycrafter_page.py, landing.py,
                            redirects.py, upstream_links.py
   repro_*.py               short reproductions of Optiland problems, for upstream reports
 
@@ -83,6 +83,7 @@ designs/from_raycrafter/<name>/
   zemax_analyses.md, .json as above; the settings also say what Zemax should read in the file
   superseded/              older exports with the Zemax output that belongs to them
   Zemax_reference_output/  what Zemax gives for that exported .zmx; ground truth; never edit
+  raycrafter_analysis/     RayCrafter against that output (compare_zemax.py); README.md lists files
   HTML_summary/index.html  generated page for this design
 ```
 

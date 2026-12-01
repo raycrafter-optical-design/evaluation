@@ -1,0 +1,70 @@
+# Zemax analyses: Galilean beam expander
+
+What Zemax is asked for and why. The settings are in `zemax_analyses.json`. A person runs
+`evaluation_tools/from_zemax/make_zemax_reference.py` (`RUN_ZEMAX.md` beside it), which writes
+`Zemax_reference_output/`. First run on 2026-12-01; the comparison is in `raycrafter_analysis/`
+and the page.
+
+## The design
+
+A Galilean beam expander: LC1715 and LA1708 singlets in N-BK7, 4x by focal length, with a 2.5 mm
+collimated beam at 632.8 nm, on axis only. RayCrafter's design places its image plane 200 mm after the
+last lens, and ticks "Afocal Image Space" in the file.
+
+**Why this one:** A negative lens first, the second lens reversed (its flat side to the light), afocal, a wavelength that is not 555 nm, and one field.
+
+## What is run
+
+One system, `as_exported`: `Galilean_beam_expander.zmx` exactly as RayCrafter exported it, at its own fields.
+The run refuses to start unless the file fits `zmx_export.json`, the record of its export.
+
+| # | Zemax result | Files (in `as_exported/`) | RayCrafter gives it |
+|---|---|---|---|
+| **A** | **Was the export read as RayCrafter meant it?** |  |  |
+| A1 | Aperture, fields, wavelength, afocal flag against what the design says | `system.json`; a warning in `run.json` if one differs | yes |
+| A2 | Index of each glass; radii, thicknesses, stop, apertures | `system.json`, `prescription.txt` | yes |
+| **B** | **Does it trace the same rays?** |  |  |
+| B1 | Chief ray at the image: position, direction, path | `fields.csv` | yes |
+| B2 | 331 rays at the image, each with its OPD | `rays_at_image.csv` | spot positions |
+| B3 | How far rays reach on each surface, and how many are vignetted | `surfaces.csv` | yes |
+| **C** | **First order** |  |  |
+| C1 | EFL, f-numbers, pupils (not meaningful where the light leaves collimated) | `fields.csv` | EFL, f-number |
+| **D** | **Aberrations** |  |  |
+| D1 | Spot diagram and RMS spot (an angle: the unit is in the text) | `field_*/spot.txt` | plot |
+| D2 | RMS wavefront | `fields.csv` | yes |
+| D5 | Ray fans and OPD fans | `field_*/ray_fan*`, `opd_fan*` | plot (ray fan) |
+| D6 | Wavefront map, 37 standard Zernikes | `field_*/` | no |
+| D7 | FFT MTF | `field_*/fft_mtf*` | plot |
+| D8 | Huygens PSF with Strehl ratio | `field_*/huygens_psf*` | plot (its own PSF) |
+| D9 | RMS spot against focus (Zemax scans another quantity when afocal: read the unit in the text) | `rms_spot_vs_focus*` | plot |
+| D10 | Seidel coefficients | `seidel.txt` | no |
+
+"Yes" and "plot" mean that we expect RayCrafter to give it, not that it has been compared.
+
+## Look at first
+
+The order of the surfaces of the reversed lens (3 flat, 4 curved). Beam height and direction at the image (`rays_at_image.csv`): the expansion and what collimation is left. `afocal_image_space` must be true.
+
+## Sampling
+
+The aberrations are small, so the ordinary sampling is enough. Zeros for the MTF and the Huygens image ask Zemax for its own range: their units change when the image space is afocal.
+
+## Suggested tolerances (to settle when the Zemax numbers are in)
+
+| Quantity | Match | Partial |
+|---|---|---|
+| Index of refraction | 1e-6 | 1e-4 |
+| Ray positions at the image | 1e-6 mm | 1e-3 mm |
+| Ray directions at the image | 1e-8 | 1e-5 |
+| EFL, pupils | 1e-6 of the value | 0.1 % |
+| RMS spot from the same rays | 0.1 % | 2 % |
+| RMS wavefront | 0.001 waves | 0.01 waves |
+| Strehl ratio, MTF | 0.005 | 0.02 |
+
+## Left out, and why
+
+- **Field curvature, distortion and everything against field:** one field, on axis, so there is nothing to scan.
+- **Chromatic analyses:** the design has one wavelength.
+- **Coatings and transmission:** the export has no coatings.
+- **Flat-image and field-sweep versions** (as for the designs made in Zemax): the image is already
+  flat, and the file has its own fields.
