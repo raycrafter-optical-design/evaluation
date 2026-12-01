@@ -358,6 +358,147 @@ with tempfile.TemporaryDirectory() as folder:
     print(float(surface.geometry.sag(0.0, 5.0)))
 ```
 
+## 14. The Zemax writer omits the flag that fixes a semi-diameter — CONFIRMED in Zemax
+
+**Upstream:** not yet filed.
+
+**Symptom:** a surface with `semi_aperture` set, saved with `save_zemax_file`, opens in OpticStudio 2024 R1.03 with an **automatic** clear semi-diameter. On a Thorlabs LB1676 singlet, both lens surfaces were set to 12.7 mm; Zemax saved 2.5 and 2.47 mm, which follow the 5 mm beam.
+
+```python
+import tempfile
+from pathlib import Path
+
+import numpy as np
+from optiland.fileio import save_zemax_file
+from optiland.optic import Optic
+
+optic = Optic()
+optic.surfaces.add(index=0, radius=np.inf, thickness=np.inf)
+optic.surfaces.add(index=1, radius=102.4, thickness=3.58, material="N-BK7", is_stop=True)
+optic.surfaces.add(index=2, radius=-102.4, thickness=98.806)
+optic.surfaces.add(index=3)
+optic.set_aperture("EPD", 5.0)
+optic.fields.set_type("angle")
+optic.fields.add(y=0.0)
+optic.wavelengths.add(0.6328, is_primary=True)
+optic.surfaces[1].semi_aperture = 12.7
+
+with tempfile.TemporaryDirectory() as folder:
+    path = Path(folder) / "singlet.zmx"
+    save_zemax_file(optic, str(path))
+    print([line for line in path.read_text().splitlines() if "DIAM" in line])
+    # ['  DIAM 1.2699999999999999E+01']
+```
+
+**Cause:** `fileio/zemax/writer/encoder.py`, `_encode_diameter`, writes `DIAM <value>` alone (unchanged on main, checked 2026-12-01). Zemax writes `DIAM 12.7 1 0 0 1 ""` for a fixed semi-diameter, where the 1 after the value marks it as fixed.
+
+**Fix, verified in Zemax:** `DIAM 12.7 1 0 0 1 ""`, tried together with `MEMA 12.7 0 0 0 1 ""` (the mechanical semi-diameter). Zemax kept the value as fixed. Whether `MEMA` is needed was not tested. Easy enough to offer as a PR.
+
+**A surface with only a physical aperture** gets `CLAP` and no `DIAM`. Zemax keeps the aperture, makes the clear semi-diameter automatic and sets the mechanical semi-diameter to the aperture's radius; the layout looked right.
+
+**Related, reading:** `load_zemax_file` does not set `semi_aperture` from a fixed `DIAM`, so a fixed semi-diameter would not be written again.
+
+## 15. The Zemax writer saves UTF-8, so Zemax garbles non-ASCII text — CONFIRMED
+
+**Upstream:** not yet filed.
+
+**Symptom:** OpticStudio 2024 R1.03 reads a ZMX file without a byte order mark as a single-byte encoding. A UTF-8 file whose name began `Ø25.4` was saved again by Zemax with a name beginning `Ã`. The file tested was Thorlabs' text for LB1676 saved as UTF-8, not one written by Optiland; Optiland writes the same encoding:
+
+```python
+import tempfile
+from pathlib import Path
+
+import numpy as np
+from optiland.fileio import save_zemax_file
+from optiland.optic import Optic
+
+optic = Optic(name="Ø25.4 lens")
+optic.surfaces.add(index=0, radius=np.inf, thickness=np.inf)
+optic.surfaces.add(index=1, radius=102.4, thickness=3.58, material="N-BK7", is_stop=True)
+optic.surfaces.add(index=2, radius=-102.4, thickness=98.806)
+optic.surfaces.add(index=3)
+optic.set_aperture("EPD", 5.0)
+optic.fields.set_type("angle")
+optic.fields.add(y=0.0)
+optic.wavelengths.add(0.6328, is_primary=True)
+
+with tempfile.TemporaryDirectory() as folder:
+    path = Path(folder) / "singlet.zmx"
+    save_zemax_file(optic, str(path))
+    data = path.read_bytes()
+    print(data[:2], "Ø".encode("utf-8") in data)  # no byte order mark, UTF-8 name
+```
+
+**Cause:** `fileio/zemax/writer/exporter.py`, `save_zemax_file`, opens the file with `encoding="utf-8"`, although its docstring says UTF-16 LE (unchanged on main, checked 2026-12-01).
+
+**Fix:** write UTF-16 LE with a byte order mark, as OpticStudio does. A singlet written that way opened correctly, but its text is all ASCII, so non-ASCII text in UTF-16 has not been tried. Easy enough to offer as a PR.
+
+## 16. A floating stop is read and written at the wrong size — CONFIRMED in Zemax, fixed on main
+
+**Upstream:** fixed on main, not yet released (0.6.3 is the latest, checked 2026-12-01). Nothing to file.
+
+**Symptom:** with `float_by_stop_size`, the value is the stop's diameter. `save_zemax_file` writes it to the stop's `DIAM`, which is a **semi**-diameter, so the file's stop is twice as wide. `load_zemax_file` takes `DIAM` as the diameter, so the stop of a Zemax file comes out half as wide. The two mistakes cancel on a round trip through Optiland, which hides them.
+
+Checked in OpticStudio 2024 R1.03: a file with a 6 mm floating stop, its `DIAM` written as 3, was traced by Zemax as a 6 mm stop (marginal ray at the image equal to Optiland's for that stop to 1e-14 mm, with the glass of issue 17 corrected).
+
+```python
+import tempfile
+from pathlib import Path
+
+import numpy as np
+from optiland.fileio import save_zemax_file
+from optiland.optic import Optic
+
+optic = Optic()
+optic.surfaces.add(index=0, radius=np.inf, thickness=np.inf)
+optic.surfaces.add(index=1, radius=102.4, thickness=3.58, material="N-BK7", is_stop=True)
+optic.surfaces.add(index=2, radius=-102.4, thickness=98.806)
+optic.surfaces.add(index=3)
+optic.set_aperture("float_by_stop_size", 6.0)  # a stop 6 mm across
+optic.fields.set_type("angle")
+optic.fields.add(y=0.0)
+optic.wavelengths.add(0.6328, is_primary=True)
+
+with tempfile.TemporaryDirectory() as folder:
+    path = Path(folder) / "stop.zmx"
+    save_zemax_file(optic, str(path))
+    print([line for line in path.read_text().splitlines() if "DIAM" in line])  # 6, not 3
+```
+
+## 17. The glass names SF5, SF10 and SF11 give the data of their N- successors — CONFIRMED against Zemax
+
+**Upstream:** not yet filed.
+
+**Symptom:** `Material("SF5")`, also with `reference="schott"`, loads `N-SF5.yml`, a different glass from Schott's SF5. The same holds for SF10. Zemax files that name the old glasses (e.g. Thorlabs AC254-100-A) therefore trace slightly differently from Zemax. Index given minus the correct one:
+
+| Wavelength (µm) | SF5 | SF10 |
+|---|---|---|
+| 0.4861 | +0.0000009 | −0.0000504 |
+| 0.555 | −0.0000019 | +0.0000043 |
+| 0.6328 | +0.0000231 | +0.0000503 |
+| 1.064 | −0.0002441 | −0.0001021 |
+
+Checked in OpticStudio 2024 R1.03 for SF5 at 0.555 and 0.6328 µm on five files: with `SF5.yml` in place of the data Optiland picks, the largest ray height at the image equals Zemax's to better than 1e-13 mm. As Optiland loads them it differs by up to 0.1 µm on these files. SF10 has not been checked in Zemax.
+
+```python
+from pathlib import Path
+
+import numpy as np
+import optiland
+from optiland.materials import Material, MaterialFile
+
+schott = Path(optiland.__file__).parent / "database" / "data-nk" / "glass" / "schott"
+for name in ("SF5", "SF10"):
+    correct = MaterialFile(str(schott / f"{name}.yml"))
+    print(name, np.ravel(Material(name).n(1.064))[0], np.ravel(correct.n(1.064))[0])
+```
+
+**On main** (cd0a756, 2026-12-01) it is worse: the Zemax reader no longer substitutes N-SF5 (PR #942) but cannot find SF5 either, so a file with `GCAT SCHOTT`, `GLAS SF5` and no index data, such as Thorlabs' for AC254-100-A, raises `ValueError`.
+
+**Cause:** `database/catalog_nk.csv` and `catalog-nk.yml` list the name SF5 for catalogue `SCHOTT` against `glass/schott/N-SF5.yml` (likewise SF10 and SF11). The correct files are shipped, listed under `SCHOTT-SF`, where `Material("SF5", reference="SCHOTT-SF")` finds them.
+
+**Fix:** point the three `SCHOTT` rows at `SF5.yml`, `SF10.yml` and `SF11.yml`. Tested against main; patch and PR text drafted for Rob. SF11 has not been compared with Zemax.
+
 ## Smaller observations / things that were *not* bugs
 
 - **UTF-16 `.ZMX` files load fine.** I transcoded to UTF-8 preemptively, but `load_zemax_file` reads the original UTF-16 file directly (21 surfaces). The transcode step in `load_system.py` can be removed.
