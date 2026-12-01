@@ -1,6 +1,6 @@
 """Tests for reading data out of vector plots, using minimal synthetic SVGs."""
 
-from evaluation_tools.digitise_svg import relative_illumination_curve
+from evaluation_tools.from_zemax.digitise_svg import relative_illumination_curve
 
 SVG = """<?xml version="1.0"?>
 <!DOCTYPE svg [

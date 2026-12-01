@@ -12,3 +12,17 @@ here until RayCrafter needs it. SMOD4.5 first. Rob agreed.
 **Why:** the two repos were already drifting: pages showed Optiland's wavefront wrong off axis
 while RayCrafter had corrected it, and one problem was described in both. Reimplementing RayCrafter
 here would let them differ unnoticed.
+
+## 2026-12-01: Designs sorted by where they were made: `from_zemax` and `from_raycrafter`
+**Decision:** `designs/from_zemax/<name>/` holds designs made in Zemax (Optiland and RayCrafter must
+  read the `.ZMX` as Zemax does). `designs/from_raycrafter/<name>/` will hold `.raycrafter`
+  projects, where RayCrafter must export a `.zmx` that Zemax traces to RayCrafter's numbers. The
+  verdict for those is Zemax's output on the exported file, run by a person. The code is split the
+  same way (`evaluation_tools/from_zemax/`, `pages/`).
+**Why:** the two kinds have different sources of truth, so mixing them in one folder would hide
+  which is which. Alternatives rejected: a second top-level folder (lopsided), kind only in
+  `design.json` (invisible in the tree), and an export-and-reload check alone (the reader and writer
+  can share a mistake). The old page addresses stay as redirects, as other projects' issues link to
+  them.
+**Supersedes:** the decision in `../Zemax_interop_plan.md` that RayCrafter's ZMX checks are not
+  written up as pages here: designs made in RayCrafter are.

@@ -1,0 +1,134 @@
+"""The landing page, ``index.html`` in the repository root, listing every design by kind."""
+
+from __future__ import annotations
+
+import html
+from datetime import date
+from pathlib import Path
+
+from evaluation_tools.designs import FROM_RAYCRAFTER, FROM_ZEMAX
+from evaluation_tools.pages.comparison import tallies_html
+
+NONE_YET = '    <p class="src">None yet.</p>'
+
+
+LANDING_TEMPLATE = """<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Optiland and RayCrafter against Zemax</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@500;600;700&family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="wrap" style="grid-template-columns:minmax(0,1fr)">
+<main>
+<header class="top">
+  <p class="eyebrow">RayCrafter evaluation</p>
+  <h1>Optiland and RayCrafter against Zemax</h1>
+  <p class="lede">For each optical design, how closely does the open-source ray tracer
+  <a href="https://github.com/optiland/optiland">Optiland</a>, and the lens-level design tool
+  <a href="https://github.com/raycrafter-optical-design/raycrafter">RayCrafter</a> built on it,
+  reproduce what Zemax OpticStudio gives?</p>
+</header>
+
+<section id="about">
+  <h2>What this is</h2>
+  <p>Designs are of two kinds. A design <b>made in Zemax</b> starts as a file exported from OpticStudio,
+  together with the plots and numbers Zemax produces for it (the reference). We load the same file into
+  Optiland, run the same analyses, and compare. A design <b>made in RayCrafter</b> starts as a RayCrafter
+  project: RayCrafter exports it as a Zemax file, a person opens that in OpticStudio, and the numbers
+  Zemax gives for it are compared with RayCrafter's own. Every page puts the verdict first (match,
+  partial or fail, computed from stated tolerances), then the evidence: the Zemax output next to ours.
+  Problems we find in Optiland are written up in
+  <a href="https://github.com/raycrafter-optical-design/evaluation/blob/main/optiland_issues_found.md">
+  optiland_issues_found.md</a>,
+and each one lists where it stands upstream in
+<a href="https://github.com/optiland/optiland/issues">optiland/optiland</a> (so far
+<a href="https://github.com/optiland/optiland/issues/1210">#1210</a>,
+<a href="https://github.com/optiland/optiland/issues/1247">#1247</a>,
+<a href="https://github.com/optiland/optiland/issues/1248">#1248</a> and a comment on
+<a href="https://github.com/optiland/optiland/issues/865">#865</a>).</p>
+  <p>RayCrafter is also run on made-in-Zemax designs it can load, and compared in its own column.
+  RayCrafter does its own calculating: this repository calls it, at a recorded version, and repeats
+  none of it.</p>
+  <p>Each design folder holds the design itself (the Zemax export, or the RayCrafter project), a
+  <code>Zemax_reference_output/</code> folder (what we must match), the analyses of each tool with a
+  README listing every file, and the generated page in <code>HTML_summary/</code>.</p>
+</section>
+
+<section id="designs">
+  <h2>Made in Zemax</h2>
+  <p>Can Optiland, and RayCrafter, read the Zemax file and give what Zemax gives?</p>
+  <div class="cards">
+@@ZEMAX_CARDS@@
+  </div>
+</section>
+
+<section id="raycrafter-designs">
+  <h2>Made in RayCrafter</h2>
+  <p>Does the Zemax file RayCrafter exports give, in Zemax, what RayCrafter says it should?</p>
+  <div class="cards">
+@@RAYCRAFTER_CARDS@@
+  </div>
+  <p style="font-size:13px;color:var(--muted)">The counts are the verdicts from each design's Zemax check.
+  Once several designs are here we will look for common elements and add a traffic-light summary by
+  feature (ray tracing, footprints, spot size, wavefront, distortion, and so on).</p>
+</section>
+
+<footer>Generated @@DATE@@ by <code>evaluation_tools/build_summary.py</code>.
+<a href="https://github.com/raycrafter-optical-design/evaluation">Source on GitHub</a>.</footer>
+</main>
+</div>
+</body>
+</html>
+"""
+
+
+def card_html(entry: dict) -> str:
+    """One design card for the landing page.
+
+    Parameters
+    ----------
+    entry : dict
+        A built design: ``design`` (its design.json), ``kind`` (``FROM_ZEMAX`` or
+        ``FROM_RAYCRAFTER``), ``dir_name``, ``counts`` and, where RayCrafter was run,
+        ``raycrafter_counts``.
+    """
+    design = entry["design"]
+    link = f"designs/{entry['kind']}/{entry['dir_name']}/HTML_summary/index.html"
+    counts_by_tool = {"Optiland": entry["counts"]}
+    if "raycrafter_counts" in entry:
+        counts_by_tool["RayCrafter"] = entry["raycrafter_counts"]
+    return (
+        f'    <div class="card"><h3><a href="{html.escape(link)}">{html.escape(design["title"])}</a></h3>\n'
+        f"      <p>{html.escape(design['summary'])}</p>\n"
+        f"      <p>RayCrafter: {html.escape(design.get('raycrafter', 'not yet tried'))}</p>\n"
+        f"      {tallies_html(counts_by_tool)}</div>"
+    )
+
+
+def build_landing(entries: list[dict], root: Path) -> None:
+    """Write ``index.html`` in the repository root, with the designs of each kind together.
+
+    Parameters
+    ----------
+    entries : list of dict
+        Built designs, as for ``card_html``.
+    root : pathlib.Path
+        The repository root.
+    """
+
+    def cards(kind: str) -> str:
+        found = [card_html(entry) for entry in entries if entry["kind"] == kind]
+        return "\n".join(found) if found else NONE_YET
+
+    page = (
+        LANDING_TEMPLATE.replace("@@ZEMAX_CARDS@@", cards(FROM_ZEMAX))
+        .replace("@@RAYCRAFTER_CARDS@@", cards(FROM_RAYCRAFTER))
+        .replace("@@DATE@@", date.today().isoformat())
+    )
+    (root / "index.html").write_text(page, encoding="utf-8")

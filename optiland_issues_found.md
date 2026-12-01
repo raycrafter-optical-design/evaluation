@@ -9,7 +9,7 @@
   - Objective: Zemax `PARAXIAL` surface, f = 12.5 mm, at the back aperture.
   - Image plane at the back focal plane.
   - Fields 0–10° (angle, y only). Wavelengths 0.94, 0.85 (primary) and 1.10 µm.
-- **Working code / workarounds:** `pilot/evaluation/load_system.py`. Exploratory analysis script: `pilot/evaluation/analyze.py`.
+- **Working code / workarounds:** `evaluation_tools/from_zemax/load_system.py`. SMOD4.5 analysis script: `evaluation_tools/from_zemax/analyze_smod45.py`.
 
 **Reference numbers from Zemax:**
 
@@ -118,7 +118,7 @@ These are consistent with Zemax (0.475 mm semi-diameter) and with the unfolded m
 **Repro:**
 
 ```python
-from load_system import load  # in pilot/evaluation
+from evaluation_tools.from_zemax.load_system import load
 
 for unf in (False, True):
     op = load(unfolded=unf)
@@ -215,7 +215,7 @@ and the lens should add `W(a, V - 1/f) - W(a, V)`. With a = 0 and V = 0 that is 
 
 **Where:** `optiland/fileio/zemax/reader/parser.py` (no `COMM` handler in the operand table around line 65) and `reader/converter.py` (comment not passed to `surfaces.add`). The `Surface` object needs a `comment` attribute if it doesn't already have one. The writer should round-trip it as well.
 
-**Workaround used:** `zemax_surface_comments()` in `analyze.py` re-reads the `.ZMX` and re-attaches comments by index. It accounts for the two `COORDBRK` surfaces that optiland absorbs (Zemax 17 and 19), which shift the indices after them.
+**Workaround used:** `zemax_surface_comments()` in `analyze_smod45.py` re-reads the `.ZMX` and re-attaches comments by index. It accounts for the two `COORDBRK` surfaces that optiland absorbs (Zemax 17 and 19), which shift the indices after them.
 
 ---
 
@@ -225,7 +225,7 @@ and the lens should add `W(a, V - 1/f) - W(a, V)`. With a = 0 and V = 0 that is 
 
 **Upstream:** [#1247](https://github.com/optiland/optiland/issues/1247).
 
-**Found with:** `designs/twinkle_excitation` (the 45° dichroic plate, Zemax surfaces 34 and 35).
+**Found with:** `designs/from_zemax/twinkle_excitation` (the 45° dichroic plate, Zemax surfaces 34 and 35).
 
 **Symptom:** the reader has no handler for the `SCBD` line, so a tilted surface is loaded untilted, with no warning. Downstream semi-diameters are wrong: surface 36 comes out 10.24 mm against Zemax's stored 11.03 mm. Zemax's own value matches once the tilt is applied.
 

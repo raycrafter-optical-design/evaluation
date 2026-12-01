@@ -2,7 +2,7 @@
 
 import re
 
-from evaluation_tools.zemax_text import (
+from evaluation_tools.from_zemax.zemax_text import (
     apply_pickups,
     configuration_values,
     expand_surface_tilts,

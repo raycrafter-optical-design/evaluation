@@ -11,7 +11,7 @@ little or no AI. The generated HTML summaries are served by GitHub Pages from th
 Each thing is written once, so that nothing can drift between this repository and RayCrafter.
 
 - **RayCrafter owns the calculations.** Its numbers come from calling `raycrafter`
-  (`analyze_raycrafter.py`), pinned to a commit in `pyproject.toml`. Never reimplement a
+  (`from_zemax/analyze_raycrafter.py`), pinned to a commit in `pyproject.toml`. Never reimplement a
   RayCrafter analysis or workaround here.
 - **This repository owns the evidence:** Zemax files, reference output, tolerances, verdicts and
   pages.
@@ -25,16 +25,37 @@ Each thing is written once, so that nothing can drift between this repository an
 - If we find an issue in Optiland (or other upstreams) that has a fairly easy clear fix, you may
   flag as such and suggest we file a PR. Do not act on this until a plan is confirmed.
 - **Preparing Zemax files** (tilts, pickups, configurations, unfolding) is done here
-  (`load_system.prepare_zmx`) until RayCrafter needs it; then it moves there and is deleted here.
+  (`from_zemax/load_system.prepare_zmx`) until RayCrafter needs it; then it moves there and is deleted here.
+
+
+# Two kinds of design
+
+Which folder a design is in says what it is evidence for.
+
+- **`designs/from_zemax/<name>/`: made in Zemax.** A `.ZMX` exported by Zemax. Optiland, and
+  RayCrafter where it can load the file, must read it and give what Zemax gives.
+- **`designs/from_raycrafter/<name>/`: made in RayCrafter.** A `.raycrafter` project. RayCrafter
+  must export it as a `.zmx` that Zemax traces to the numbers RayCrafter gives. A person runs
+  Zemax (see "Running Zemax"), as reloading the export in RayCrafter or Optiland proves little.
+  There are none yet, and no page builder or export script for them: add them with the first.
 
 
 # Layout
 
 ```
 index.html, style.css      landing page (generated) and the shared style
-evaluation_tools/          load_system.py, analyze.py, analyze_raycrafter.py, versions.py,
-                           build_summary.py, repro_*.py
-designs/<name>/
+evaluation_tools/
+  designs.py               where designs are, by kind
+  versions.py              the Optiland and RayCrafter versions that made a result
+  build_summary.py         builds every page, the landing page and the redirects
+  from_zemax/              code for designs made in Zemax: load_system.py (Zemax file to Optiland,
+                           and the patches), zemax_text.py, analyze_smod45.py, analyze_zmx.py,
+                           analyze_raycrafter.py, optiland_output.py, export_3d.py
+  pages/                   comparison.py (verdicts), bespoke_page.py, generic_page.py, landing.py,
+                           redirects.py, upstream_links.py
+  repro_*.py               short reproductions of Optiland problems, for upstream reports
+
+designs/from_zemax/<name>/
   *.ZMX, *.ZDA             the design exactly as exported by Zemax
   design.json              name, description, wavelengths, summary status (feeds the landing page)
   Zemax_reference_output/  what Optiland and RayCrafter must match; ground truth; never edit
@@ -42,7 +63,18 @@ designs/<name>/
   raycrafter_analysis/     RayCrafter's numbers, with the versions used; README.md lists the files
   optiland_analysis/       our best attempt to match it: png, csv, json, glb, with a README.md
   HTML_summary/index.html  generated page for this design
+
+designs/from_raycrafter/<name>/
+  <name>.raycrafter        the design, as saved by RayCrafter
+  design.json              as above
+  raycrafter_export/       the .zmx RayCrafter wrote and RayCrafter's numbers for it, with the
+                           RayCrafter commit; README.md lists the files
+  Zemax_reference_output/  what Zemax gives for that exported .zmx; ground truth; never edit
+  HTML_summary/index.html  generated page for this design
 ```
+
+Each address under `designs/<name>/HTML_summary/` is a redirect to the new place
+(`pages/redirects.py`), as other projects' issues link to the old addresses.
 
 
 # Rules
@@ -57,12 +89,21 @@ designs/<name>/
 - **Generated HTML is committed.** After changing analysis output or the template, run
   `build_summary.py` and commit the result. CI does not build anything.
 - **Optiland** is pinned to the same minor version as RayCrafter. Local patches to Optiland live
-  only in `load_system.py`, each with a comment linking the upstream issue. Every problem found
+  only in `from_zemax/load_system.py`, each with a comment linking the upstream issue. Every problem found
   goes in `optiland_issues_found.md`.
+- **Always use the latest RayCrafter.** It is a moving target, so results from an older version
+  are of little use. Before running or publishing any RayCrafter analysis, move the pin in
+  `pyproject.toml` to the latest commit of the branch RayCrafter is developed on (currently
+  `dev`; check `git log origin/dev`), not only when something breaks.
 - **A newer RayCrafter** means a new commit in `pyproject.toml`, re-run analyses and rebuilt
   pages, committed together. Never commit results made from an unpinned checkout.
-- **Adding a design:** make `designs/<name>/`, drop in the ZMX/ZDA and Zemax reference output,
-  write `design.json`, run `analyze.py designs/<name>`, then `build_summary.py`.
+- **Adding a design made in Zemax:** make `designs/from_zemax/<name>/`, drop in the ZMX/ZDA and
+  Zemax reference output, write `design.json`, run
+  `python -m evaluation_tools.from_zemax.analyze_zmx designs/from_zemax/<name>`, then
+  `build_summary.py`.
+- **A Zemax output is of one exported file.** For a design made in RayCrafter, if a newer
+  RayCrafter writes a different `.zmx`, keep the old one beside the new (named by commit). The
+  design has no verdict until a person has run Zemax on the new file.
 - **RayCrafter** is run on a design only where it can load it, and is compared with
   `Zemax_reference_output/`. Only designs that largely work in Optiland are worth processing.
 - The page style matches the original Artifacts (IBM Plex, teal accent, white figure plates,

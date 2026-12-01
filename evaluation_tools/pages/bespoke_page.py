@@ -1,0 +1,126 @@
+"""The page of a design that has its own analysis script (SMOD4.5).
+
+Reads ``comparison.json``, ``optiland_analysis/results.json``, ``Zemax_reference_output/
+zemax_digitised.json`` and, where there is one, ``raycrafter_analysis/raycrafter_results.json``,
+and fills the design's ``HTML_summary/template.html``.
+"""
+
+from __future__ import annotations
+
+import html
+import json
+from datetime import date
+from pathlib import Path
+
+from evaluation_tools.designs import load_json
+from evaluation_tools.pages.comparison import (
+    evaluate_rows,
+    format_value,
+    tallies_html,
+    tally_counts,
+    verdict_head_html,
+    verdict_rows_html,
+)
+from evaluation_tools.pages.upstream_links import link_upstream_issues
+
+
+def lens_rows_html(rows: list[dict]) -> str:
+    """Table body for the lens data section."""
+    out = []
+    for r in rows:
+        if r["zemax"] == 0:
+            thickness = "∞"
+        elif r.get("thickness") is None:
+            thickness = "—"
+        else:
+            thickness = format_value(r["thickness"], 4)
+        indices = r["n"] or [None, None, None]
+        is_glass = r["material"] not in ("Air", "MIRROR")
+        index_text = [f"{x:.5f}" if (x is not None and is_glass) else "" for x in indices]
+        kind = r["type"] + (" (stop)" if r["stop"] else "")
+        out.append(
+            "      <tr>"
+            f'<td class="num">{r["zemax"]}</td>'
+            f"<td>{html.escape(r['comment'])}</td>"
+            f"<td>{html.escape(kind)}</td>"
+            f'<td class="num">{format_value(r["radius"])}</td>'
+            f'<td class="num">{thickness}</td>'
+            f'<td class="mono">{html.escape(r["material"])}</td>'
+            + "".join(f'<td class="num">{x}</td>' for x in index_text)
+            + "</tr>"
+        )
+    return "\n".join(out)
+
+
+def versions_text(design: dict, results: dict, raycrafter_results: dict | None) -> str:
+    """Which versions made the numbers, for a page's footer. Optiland's results made before
+    they recorded their version are of the design's ``optiland_version``."""
+    optiland = results.get("versions", {}).get("optiland") or design["optiland_version"]
+    text = f"Optiland {optiland}"
+    if raycrafter_results is not None:
+        used = raycrafter_results["versions"]
+        text += (
+            f"; RayCrafter {used['raycrafter']} (commit {used['raycrafter_commit'][:10]}, "
+            f"with Optiland {used['optiland']})"
+        )
+    return html.escape(text)
+
+
+def chart_data(results: dict, zemax_digitised: dict, raycrafter_results: dict | None) -> dict:
+    """Data for the two SVG charts: Zemax curves (digitised), Optiland's points and, where
+    there are any, RayCrafter's."""
+    data = {}
+    if raycrafter_results is not None:
+        wavefront = raycrafter_results["wavefront"]
+        data = {
+            "r_deg": wavefront["deg"],
+            "r_wfe": wavefront["rms_waves"],
+            "r_strehl": wavefront["strehl"],
+        }
+    return data | {
+        "zdeg": zemax_digitised["field_deg"],
+        "z_wfe": zemax_digitised["rms_wfe_waves"],
+        "z_strehl": zemax_digitised["strehl"],
+        "o_wdeg": results["rms"]["deg_wfe"],
+        "o_wfe": results["rms"]["wfe_waves"],
+        "o_sdeg": results["strehl"]["deg"],
+        "o_strehl": results["strehl"]["fft"],
+    }
+
+
+def build_design(design_dir: Path) -> dict:
+    """Write ``HTML_summary/index.html`` for one design and return its landing-page entry."""
+    design = load_json(design_dir / "design.json")
+    results = load_json(design_dir / "optiland_analysis" / "results.json")
+    digitised = load_json(design_dir / "Zemax_reference_output" / "zemax_digitised.json")
+    comparison_file = load_json(design_dir / "comparison.json")
+    documents = {"results.json": results, "zemax_digitised.json": digitised}
+    raycrafter_path = design_dir / "raycrafter_analysis" / "raycrafter_results.json"
+    raycrafter = load_json(raycrafter_path) if raycrafter_path.exists() else None
+    if raycrafter is not None:
+        documents["raycrafter_results.json"] = raycrafter
+    rows = evaluate_rows(comparison_file, documents)
+    counts = tally_counts(rows)
+    entry = {"design": design, "counts": counts, "dir_name": design_dir.name}
+    counts_by_tool = {"Optiland": counts}
+    adjustments = ""
+    if raycrafter is not None:
+        entry["raycrafter_counts"] = tally_counts(rows, "raycrafter_result")
+        counts_by_tool["RayCrafter"] = entry["raycrafter_counts"]
+        adjustments = "".join(f"<li>{html.escape(line)}</li>" for line in raycrafter["adjustments"])
+
+    template = (design_dir / "HTML_summary" / "template.html").read_text(encoding="utf-8")
+    page = (
+        template.replace("@@TITLE@@", html.escape(design["name"]))
+        .replace("@@TALLIES@@", tallies_html(counts_by_tool))
+        .replace("@@VERDICT_HEAD@@", verdict_head_html(rows))
+        .replace("@@VERDICT_ROWS@@", verdict_rows_html(rows))
+        .replace("@@RAYCRAFTER_ADJUSTMENTS@@", adjustments)
+        .replace("$LENS_ROWS", lens_rows_html(results["lens_table"]))
+        .replace("$GENERATED", date.today().isoformat())
+        .replace("$VERSIONS", versions_text(design, results, raycrafter))
+        .replace("@@CHART_DATA@@", json.dumps(chart_data(results, digitised, raycrafter)))
+    )
+    page = link_upstream_issues(page)
+    (design_dir / "HTML_summary" / "index.html").write_text(page, encoding="utf-8")
+    return entry

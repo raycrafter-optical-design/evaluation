@@ -1,6 +1,6 @@
 """Tests for the pure helpers of the generic analysis."""
 
-from evaluation_tools.analyze_zmx import interpolate_crossing, parse_zemax_surfaces
+from evaluation_tools.from_zemax.analyze_zmx import interpolate_crossing, parse_zemax_surfaces
 
 SYNTHETIC = """SURF 0
   TYPE STANDARD

@@ -4,8 +4,8 @@ import json
 
 from raycrafter import Bench
 
-from evaluation_tools import build_summary
-from evaluation_tools.analyze_raycrafter import set_fields, widen_paraxial_lenses
+from evaluation_tools.from_zemax.analyze_raycrafter import set_fields, widen_paraxial_lenses
+from evaluation_tools.pages import comparison
 from evaluation_tools.versions import raycrafter_commit, versions
 
 ROW = {
@@ -25,7 +25,7 @@ def evaluated(raycrafter_value: float | None) -> list[dict]:
     if raycrafter_value is not None:
         row["raycrafter"] = ["raycrafter_results.json:radius"]
         documents["raycrafter_results.json"] = {"radius": raycrafter_value}
-    return build_summary.evaluate_rows({"rows": [row]}, documents)
+    return comparison.evaluate_rows({"rows": [row]}, documents)
 
 
 def test_each_tool_is_scored_on_its_own():
@@ -33,19 +33,19 @@ def test_each_tool_is_scored_on_its_own():
 
     assert rows[0]["result"] == "match"
     assert rows[0]["raycrafter_result"] == "partial"
-    assert build_summary.tally_counts(rows, "raycrafter_result") == {
+    assert comparison.tally_counts(rows, "raycrafter_result") == {
         "match": 0,
         "partial": 1,
         "fail": 0,
     }
-    table = build_summary.verdict_head_html(rows) + build_summary.verdict_rows_html(rows)
+    table = comparison.verdict_head_html(rows) + comparison.verdict_rows_html(rows)
     assert '<th class="num">RayCrafter</th>' in table and "0.4800" in table
 
 
 def test_a_design_without_raycrafter_keeps_the_optiland_table():
     rows = evaluated(None)
 
-    table = build_summary.verdict_head_html(rows) + build_summary.verdict_rows_html(rows)
+    table = comparison.verdict_head_html(rows) + comparison.verdict_rows_html(rows)
 
     assert "RayCrafter" not in table and "<th>Result</th>" in table
 
