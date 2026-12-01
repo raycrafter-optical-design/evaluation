@@ -16,6 +16,8 @@
 - Image semi-diameter is 0.4751 mm, from `DIAM` on the last surface. That includes the marginal rays, so it's an upper bound for the chief ray.
 - Expected chief-ray image height at 10° is f_obj · tan(10° · 54/250) ≈ 0.472 mm.
 
+Each entry is tracked by an issue labelled [`Upstream`](https://github.com/raycrafter-optical-design/evaluation/issues?q=label%3AUpstream), which says what is patched and why, and what to do upstream; the follow-up checklist is [#25](https://github.com/raycrafter-optical-design/evaluation/issues/25). Entry 13 needs no issue of its own (fixed on main, nothing patched).
+
 **Status legend:**
 
 - **CONFIRMED:** reproduced, cause located in source.
@@ -25,6 +27,8 @@
 ---
 
 ## 1. `ThinLensInteractionModel` reverses rays travelling in −z (after a mirror) — CONFIRMED, patched locally
+
+**Tracked in:** [#21](https://github.com/raycrafter-optical-design/evaluation/issues/21)
 
 **Upstream:** [PR #1109](https://github.com/optiland/optiland/pull/1109) (fixed on main for real rays), [#1210](https://github.com/optiland/optiland/issues/1210) (paraxial path).
 
@@ -90,6 +94,8 @@ These are consistent with Zemax (0.475 mm semi-diameter) and with the unfolded m
 
 ## 2. Paraxial engine is wrong for systems with a fold mirror (COORDBRK + MIRROR + negative thicknesses) — CONFIRMED (cause not located)
 
+**Tracked in:** [#22](https://github.com/raycrafter-optical-design/evaluation/issues/22)
+
 **Upstream:** [#1210](https://github.com/optiland/optiland/issues/1210).
 
 **Symptom:** paraxial quantities differ between the folded file and an optically identical unfolded version. The unfolded version replaces the flat mirror with a dummy plane and makes the thicknesses after it positive (`unfold_text()` in `load_system.py`). This holds with or without the issue-1 patch, because the paraxial tracer has its own path.
@@ -125,7 +131,9 @@ for unf in (False, True):
 
 ## 3. Paraxial (thin) lens is not aberration-free off-axis: big spurious RMS WFE, near-zero Strehl — CONFIRMED (cause not located)
 
-**Upstream:** [#1248](https://github.com/optiland/optiland/issues/1248).
+**Tracked in:** [#12](https://github.com/raycrafter-optical-design/evaluation/issues/12)
+
+**Upstream:** [#1248](https://github.com/optiland/optiland/issues/1248), taken by the maintainer (2026-11-26); our proposed fix posted there 2026-11-29.
 
 This is the issue that currently blocks the RMS-wavefront-vs-field and Strehl-vs-field requirements.
 
@@ -199,7 +207,9 @@ and the lens should add `W(a, V - 1/f) - W(a, V)`. With a = 0 and V = 0 that is 
 
 ## 4. Zemax surface comments (`COMM`) are dropped on import — CONFIRMED (minor)
 
-**Upstream:** [#1249](https://github.com/optiland/optiland/issues/1249) (filed as a feature request).
+**Tracked in:** [#11](https://github.com/raycrafter-optical-design/evaluation/issues/11)
+
+**Upstream:** [#1249](https://github.com/optiland/optiland/issues/1249) (ours); *good first issue*, offered by another user 2026-11-27, no PR seen. Still dropped on main (2026-12-01).
 
 **Symptom:** `op.info()` shows an empty *Comment* column. The file has comments on several surfaces: `X-galvo`, `AC508-075-B`, `LE1015-B`, `PBS255`, `ACT508-500-B`, `enterance to flip cube`, `underside of filp cube`, `Back aperture`.
 
@@ -211,6 +221,8 @@ and the lens should add `W(a, V - 1/f) - W(a, V)`. With a = 0 and V = 0 that is 
 
 ## 5. Zemax `SCBD` (surface tilt/decenter) is ignored on import — CONFIRMED, patched locally
 
+**Tracked in:** [#23](https://github.com/raycrafter-optical-design/evaluation/issues/23)
+
 **Upstream:** [#1247](https://github.com/optiland/optiland/issues/1247).
 
 **Found with:** `designs/twinkle_excitation` (the 45° dichroic plate, Zemax surfaces 34 and 35).
@@ -221,17 +233,23 @@ and the lens should add `W(a, V - 1/f) - W(a, V)`. With a = 0 and V = 0 that is 
 
 ## 6. Zemax parameter pickups (`PPAR`) are ignored — CONFIRMED (matters when a value is edited)
 
+**Tracked in:** [#23](https://github.com/raycrafter-optical-design/evaluation/issues/23)
+
 **Upstream:** [#1247](https://github.com/optiland/optiland/issues/1247).
 
 Values stored in the file are loaded as numbers, so an unedited file is right. A pickup (the galvo return tilt is −1 × the galvo tilt) is lost, so editing the galvo angle in Optiland leaves the return break at its old value. Workaround: `zemax_text.apply_pickups`. RayCrafter should keep pickups if it lets the user edit a design.
 
 ## 7. Multi-configuration data (`MNUM`/`PRAM`) is dropped silently — CONFIRMED
 
+**Tracked in:** [#23](https://github.com/raycrafter-optical-design/evaluation/issues/23)
+
 **Upstream:** [#1247](https://github.com/optiland/optiland/issues/1247).
 
 Optiland loads configuration 1 only. The TWINKLE galvo angles (22 configurations in the excitation file, 18 in the scan lens) are all configuration data, so 21 of 22 are lost with no message. Workaround: `zemax_text.set_galvo_angle` writes any configuration's value into the file text and reloads. (The excitation file lists −4° twice and has no −3°; that is in the Zemax file, not an import problem.)
 
 ## 8. Paraxial engine refuses tilted or multi-fold systems, which blocks wavefront, PSF and Strehl — CONFIRMED
+
+**Tracked in:** [#22](https://github.com/raycrafter-optical-design/evaluation/issues/22)
 
 **Upstream:** [#865](https://github.com/optiland/optiland/issues/865) (roadmap, with our comment), [#1210](https://github.com/optiland/optiland/issues/1210).
 
@@ -243,11 +261,15 @@ Optiland loads configuration 1 only. The TWINKLE galvo angles (22 configurations
 
 ## 9. `Optic.draw` (2D layout) mangles folded or tilted systems — CONFIRMED
 
+**Tracked in:** [#24](https://github.com/raycrafter-optical-design/evaluation/issues/24)
+
 **Upstream:** not yet filed.
 
 On the collection optics, `op.draw()` shows rays rising to 45 mm above the axis at z = 50 mm, nothing like the real layout. It appears to plot every surface in the global y–z plane. This evaluation draws its own projection from the global ray coordinates (`analyze_zmx.layout_figure`).
 
 ## 10. 3D viewer shows only the first leg of the excitation path — CONFIRMED (cause not located)
+
+**Tracked in:** [#24](https://github.com/raycrafter-optical-design/evaluation/issues/24)
 
 **Upstream:** not yet filed.
 
@@ -255,7 +277,9 @@ On the collection optics, `op.draw()` shows rays rising to 45 mm above the axis 
 
 ## 11. No public way to ask what data a material has, and missing `k` prints to stdout — CONFIRMED
 
-**Upstream:** not yet filed (found in RayCrafter, 2026-11-29).
+**Tracked in:** [#14](https://github.com/raycrafter-optical-design/evaluation/issues/14)
+
+**Upstream:** not yet filed (found in RayCrafter, 2026-11-29; draft for Rob).
 
 **Symptom:** `Material("CaF2").k(0.555)`, which every ray trace through the glass calls, prints `WARNING: No extinction coefficient data found for Malitson.yml. Assuming it is 0.` to standard output (not `warnings` or `logging`). That corrupts protocols using standard output, such as an MCP server on stdio. Nothing public says whether a material has absorption data, or over which wavelengths it or its dispersion formula hold (`min_wavelength` and `max_wavelength` are None for N-BK7).
 
@@ -267,6 +291,8 @@ print(Material("N-BK7").min_wavelength, Material("N-BK7").max_wavelength)  # Non
 ```
 
 ## 12. `FFTMTF`'s cutoff ignores an aperture that blocks the edge of the pupil — CONFIRMED
+
+**Tracked in:** [#15](https://github.com/raycrafter-optical-design/evaluation/issues/15)
 
 **Upstream:** [#1258](https://github.com/optiland/optiland/issues/1258) (open; found in RayCrafter, 2026-11-30).
 
@@ -360,6 +386,8 @@ with tempfile.TemporaryDirectory() as folder:
 
 ## 14. The Zemax writer omits the flag that fixes a semi-diameter — CONFIRMED in Zemax
 
+**Tracked in:** [#18](https://github.com/raycrafter-optical-design/evaluation/issues/18)
+
 **Upstream:** not yet filed.
 
 **Symptom:** a surface with `semi_aperture` set, saved with `save_zemax_file`, opens in OpticStudio 2024 R1.03 with an **automatic** clear semi-diameter. On a Thorlabs LB1676 singlet, both lens surfaces were set to 12.7 mm; Zemax saved 2.5 and 2.47 mm, which follow the 5 mm beam.
@@ -400,6 +428,8 @@ with tempfile.TemporaryDirectory() as folder:
 
 ## 15. The Zemax writer saves UTF-8, so Zemax garbles non-ASCII text — CONFIRMED
 
+**Tracked in:** [#20](https://github.com/raycrafter-optical-design/evaluation/issues/20)
+
 **Upstream:** not yet filed.
 
 **Symptom:** OpticStudio 2024 R1.03 reads a ZMX file without a byte order mark as a single-byte encoding. A UTF-8 file whose name began `Ø25.4` was saved again by Zemax with a name beginning `Ã`. The file tested was Thorlabs' text for LB1676 saved as UTF-8, not one written by Optiland; Optiland writes the same encoding:
@@ -435,6 +465,8 @@ with tempfile.TemporaryDirectory() as folder:
 
 ## 16. A floating stop is read and written at the wrong size — CONFIRMED in Zemax, fixed on main
 
+**Tracked in:** [#17](https://github.com/raycrafter-optical-design/evaluation/issues/17)
+
 **Upstream:** fixed on main, not yet released (0.6.3 is the latest, checked 2026-12-01). Nothing to file.
 
 **Symptom:** with `float_by_stop_size`, the value is the stop's diameter. `save_zemax_file` writes it to the stop's `DIAM`, which is a **semi**-diameter, so the file's stop is twice as wide. `load_zemax_file` takes `DIAM` as the diameter, so the stop of a Zemax file comes out half as wide. The two mistakes cancel on a round trip through Optiland, which hides them.
@@ -467,6 +499,8 @@ with tempfile.TemporaryDirectory() as folder:
 
 ## 17. The glass names SF5, SF10 and SF11 give the data of their N- successors — CONFIRMED against Zemax
 
+**Tracked in:** [#16](https://github.com/raycrafter-optical-design/evaluation/issues/16)
+
 **Upstream:** [#1261](https://github.com/optiland/optiland/issues/1261), fix in [PR #1262](https://github.com/optiland/optiland/pull/1262) (open, 2026-12-01).
 
 **Symptom:** `Material("SF5")`, also with `reference="schott"`, loads `N-SF5.yml`, a different glass from Schott's SF5. The same holds for SF10. Zemax files that name the old glasses (e.g. Thorlabs AC254-100-A) therefore trace slightly differently from Zemax. Index given minus the correct one:
@@ -498,6 +532,66 @@ for name in ("SF5", "SF10"):
 **Cause:** `database/catalog_nk.csv` and `catalog-nk.yml` list the name SF5 for catalogue `SCHOTT` against `glass/schott/N-SF5.yml` (likewise SF10 and SF11). The correct files are shipped, listed under `SCHOTT-SF`, where `Material("SF5", reference="SCHOTT-SF")` finds them.
 
 **Fix:** point the three `SCHOTT` rows at `SF5.yml`, `SF10.yml` and `SF11.yml`. Tested against main; see the PR. SF11 has not been compared with Zemax.
+
+## 18. A ray that cannot be placed on an even asphere counts as transmitted — CONFIRMED, fixed on main
+
+**Tracked in:** [#8](https://github.com/raycrafter-optical-design/evaluation/issues/8)
+
+**Upstream:** [PR #1192](https://github.com/optiland/optiland/pull/1192), merged 2026-11-17, not yet released (checked 2026-12-01). Nothing to file.
+
+**Symptom:** a ray for which the Newton-Raphson solve does not converge keeps the last guess, refracts there, off the surface by up to hundreds of mm, and reaches the image. Seen for tilted rays on catalogue aspheres. Reproduction in the tracking issue.
+
+**Workaround:** RayCrafter, `core/optic_builder.py`, `_CheckedEvenAsphere`.
+
+## 19. The Zemax writer drops aspheric coefficients of 1e-16 or smaller — CONFIRMED
+
+**Tracked in:** [#9](https://github.com/raycrafter-optical-design/evaluation/issues/9)
+
+**Upstream:** not yet filed (draft for Rob; unchanged on main, 2026-12-01). Easy PR.
+
+**Symptom:** `_encode_parameters` (`fileio/zemax/writer/encoder.py`) writes a `PARM` only if `abs(val) > 1e-16`. High-order coefficients are often smaller: on Thorlabs AL7560 the dropped terms add about 0.27 mm of sag at the rim. Reproduction and one-line fix in the tracking issue.
+
+**Workaround:** RayCrafter, `core/zmx_export.py`, `write_aspheric_coefficients`. Not checked in Zemax.
+
+## 20. The paraxial trace ignores an even asphere's r² term — CONFIRMED, fixed on main
+
+**Tracked in:** [#10](https://github.com/raycrafter-optical-design/evaluation/issues/10)
+
+**Upstream:** [PR #1131](https://github.com/optiland/optiland/pull/1131), merged 2026-11-10, not yet released (checked 2026-12-01). Nothing to file.
+
+**Symptom:** with R = 25.97 mm and an r² coefficient of 1e-3, `paraxial.f2()` stays 49.993 mm; on main it is 47.525 mm.
+
+**Workaround:** none: RayCrafter refuses surfaces with an r² term.
+
+## 21. The Zemax reader skips `SQAP` and the semi-diameter of non-stop surfaces — CONFIRMED, fixed on main
+
+**Tracked in:** [#11](https://github.com/raycrafter-optical-design/evaluation/issues/11)
+
+**Upstream:** [#931](https://github.com/optiland/optiland/issues/931) / [PR #954](https://github.com/optiland/optiland/pull/954); [#928](https://github.com/optiland/optiland/issues/928) / PRs [#929](https://github.com/optiland/optiland/pull/929), [#1017](https://github.com/optiland/optiland/pull/1017). Merged, not yet released (checked 2026-12-01). Nothing to file.
+
+**Symptom:** rectangular apertures and `DIAM` are dropped without a warning, so rays are not blocked where Zemax blocks them. Reproduction in the tracking issue (with issue 4, `COMM`).
+
+**Workaround:** RayCrafter, `core/zmx_import.py`, "what Optiland does not read".
+
+## 22. `Material(name)` takes about 4 ms on every call — CONFIRMED
+
+**Tracked in:** [#13](https://github.com/raycrafter-optical-design/evaluation/issues/13)
+
+**Upstream:** [#1250](https://github.com/optiland/optiland/issues/1250) (ours); [PR #1256](https://github.com/optiland/optiland/pull/1256) by another user, open (2026-12-01).
+
+**Symptom:** every call searches the catalogue and re-reads the glass's YAML file; rebuilding a system from names is dominated by it.
+
+**Workaround:** RayCrafter, `core/optic_builder.py`, `glass` (one shared object per glass).
+
+## 23. The Zemax writer names no `GCAT` for glasses given by name, and no `PARM 2` for `PARAXIAL` — CONFIRMED
+
+**Tracked in:** [#19](https://github.com/raycrafter-optical-design/evaluation/issues/19)
+
+**Upstream:** `GCAT` fixed on main, not yet released; `PARM 2` not yet filed (checked 2026-12-01).
+
+**Symptom:** Zemax may not search the catalogue that holds an old glass name; without `PARM 2` (OPD mode) wavefront results differ. Reproduction in the tracking issue.
+
+**Workaround:** RayCrafter, `core/zmx_export.py`, `set_glass_catalogues` and `set_paraxial_opd_mode`.
 
 ## Smaller observations / things that were *not* bugs
 
