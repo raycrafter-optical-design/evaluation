@@ -1,0 +1,104 @@
+"""Read a design's ``Zemax_reference_output/`` (written by ``make_zemax_reference.py``).
+
+Imports neither Optiland nor RayCrafter: both comparisons read Zemax's numbers through here.
+"""
+
+from __future__ import annotations
+
+import csv
+import re
+from pathlib import Path
+
+import numpy as np
+
+from evaluation_tools.from_zemax.zemax_settings import OUTPUT_FOLDER, angle_label
+
+RAY_COLUMNS = ("px", "py", "X", "Y", "Z", "L", "M", "N", "opd")
+
+
+def reference_folder(design_dir: Path) -> Path:
+    """Where Zemax's output for a design is."""
+    return design_dir / OUTPUT_FOLDER
+
+
+def read_table(path: Path) -> list[dict[str, float]]:
+    """The rows of a CSV of numbers; an empty cell is NaN."""
+    with path.open(encoding="utf-8", newline="") as stream:
+        return [
+            {key: float(value) if value else float("nan") for key, value in row.items()}
+            for row in csv.DictReader(stream)
+        ]
+
+
+def column(rows: list[dict[str, float]], name: str) -> np.ndarray:
+    """One column of a table, as an array."""
+    return np.array([row[name] for row in rows])
+
+
+def rays_by(path: Path, key: str) -> dict[float, dict[str, np.ndarray]]:
+    """The rays of a ``rays_at_image.csv``, for each value of ``key``.
+
+    ``key`` is ``configuration`` or ``field``.
+    """
+    groups: dict[float, list[dict[str, float]]] = {}
+    for row in read_table(path):
+        groups.setdefault(row[key], []).append(row)
+    return {
+        value: {name: column(rows, name) for name in RAY_COLUMNS} for value, rows in groups.items()
+    }
+
+
+def curves(path: Path) -> dict[str, tuple[np.ndarray, np.ndarray]]:
+    """The curves of a ``*_curves.csv``: ``{curve: (x, y)}``.
+
+    Where several plots share the file (the two fans), the name starts with the first word of
+    the plot's description, e.g. ``"Tangential: 0.920000"``.
+    """
+    with path.open(encoding="utf-8", newline="") as stream:
+        rows = list(csv.DictReader(stream))
+    several = len({row["description"] for row in rows}) > 1
+    found: dict[str, list[tuple[float, float]]] = {}
+    for row in rows:
+        first_word = row["description"].split()[0] if several else ""
+        name = f"{first_word}: {row['curve']}" if several else row["curve"]
+        y = float(row["y"]) if row["y"] else float("nan")
+        found.setdefault(name.strip(), []).append((float(row["x"]), y))
+    return {name: tuple(np.array(points).T) for name, points in found.items()}
+
+
+def grid(path: Path) -> np.ndarray:
+    """The values of a ``*_grid.csv``."""
+    return np.loadtxt(path, delimiter=",", comments="#")
+
+
+def zernike_coefficients(path: Path) -> np.ndarray:
+    """The standard Zernike coefficients (waves) of a ``zernike_standard.txt``."""
+    found = re.findall(r"(?m)^Z\s+\d+\s+(-?[\d.]+)\s*:", path.read_text(encoding="utf-8"))
+    return np.array([float(value) for value in found])
+
+
+def huygens_strehl(path: Path) -> float:
+    """The Strehl ratio (three decimals) of a ``huygens_psf.txt``."""
+    return float(re.search(r"Strehl ratio:\s*([\d.]+)", path.read_text(encoding="utf-8")).group(1))
+
+
+def seidel_totals(path: Path) -> np.ndarray:
+    """Zemax's total S1 to S5 of a ``seidel.txt`` (six decimals)."""
+    line = re.search(r"(?m)^TOT\s+(.*)$", path.read_text(encoding="utf-8")).group(1)
+    return np.array([float(value) for value in line.split()[:5]])
+
+
+def grid_distortion_percent(path: Path) -> np.ndarray:
+    """Every point's distortion (percent) of a ``grid_distortion.txt``."""
+    text = path.read_text(encoding="utf-8")
+    return np.array([float(v) for v in re.findall(r"(?m)(-?[\d.]+(?:E[+-]\d+)?)\s*%\s*$", text)])
+
+
+def field_folder(design_dir: Path, system: str, field_deg: float) -> Path:
+    """The folder of one field's analyses."""
+    return reference_folder(design_dir) / system / f"field_{angle_label(field_deg)}_deg"
+
+
+def galvo_folder(design_dir: Path, angle_deg: float, system: str = "as_authored") -> Path:
+    """The folder of one galvo angle's analyses."""
+    return reference_folder(design_dir) / system / f"galvo_{angle_label(angle_deg)}_deg"

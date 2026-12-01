@@ -39,11 +39,14 @@ and each one lists where it stands upstream in
 <a href="https://github.com/optiland/optiland/issues/1248">#1248</a> and a comment on
 <a href="https://github.com/optiland/optiland/issues/865">#865</a>).</p>
   <p>RayCrafter is also run on made-in-Zemax designs it can load, and compared in its own column.
+  What is tested is RayCrafter's development branch (<code>dev</code>), not the release on PyPI, so
+  it may do things the release does not yet do.
   RayCrafter does its own calculating: this repository calls it, at a recorded version, and repeats
   none of it.</p>
   <p>Each design folder holds the design itself (the Zemax export, or the RayCrafter project), a
-  <code>Zemax_reference_output/</code> folder (what we must match), the analyses of each tool with a
-  README listing every file, and the generated page in <code>HTML_summary/</code>.</p>
+  <code>Zemax_reference_output/</code> folder (what we must match: our own Zemax run, where it has
+  been done), <code>Authors_reference_output/</code> (Zemax output that came with the design), the
+  analyses of each tool with a README listing every file, and the generated page in <code>HTML_summary/</code>.</p>
 </section>
 
 <section id="designs">
@@ -56,20 +59,20 @@ and each one lists where it stands upstream in
       <p class="tally-name">Optiland</p><div class="tally"><div><b style="color:var(--ok)">8</b><span>matching</span></div><div><b style="color:var(--warn)">2</b><span>partial</span></div><div><b style="color:var(--bad)">2</b><span>failing</span></div></div><p class="tally-name">RayCrafter</p><div class="tally"><div><b style="color:var(--ok)">8</b><span>matching</span></div><div><b style="color:var(--warn)">3</b><span>partial</span></div><div><b style="color:var(--bad)">0</b><span>failing</span></div></div></div>
     <div class="card"><h3><a href="designs/from_zemax/twinkle_collection/HTML_summary/index.html">TWINKLE collection optics</a></h3>
       <p>Fluorescence collection: 18.4 mm entrance pupil, fold mirror, achromat pair, dichroic mirror, filter, aspheric condenser and a 2.5 mm detector aperture. Fields to 12°.</p>
-      <p>RayCrafter: cannot load it yet: RayCrafter has no mirrors</p>
+      <p>RayCrafter: not compared yet; the dev branch loads the file, without its two apertures in air</p>
       <p class="tally-name">Optiland</p><div class="tally"><div><b style="color:var(--ok)">4</b><span>matching</span></div><div><b style="color:var(--warn)">1</b><span>partial</span></div><div><b style="color:var(--bad)">0</b><span>failing</span></div></div></div>
     <div class="card"><h3><a href="designs/from_zemax/twinkle_excitation/HTML_summary/index.html">TWINKLE excitation path</a></h3>
       <p>Two-photon microscope excitation: 4.4 mm beam, galvo, 200 mm relay, scan lens, tube lens, three fold mirrors, dichroic and an ideal objective. 22 galvo angles in the file.</p>
-      <p>RayCrafter: cannot load it yet: RayCrafter has no mirrors</p>
+      <p>RayCrafter: the dev branch refuses it: tilted galvos (raycrafter #168, #151)</p>
       <p class="tally-name">Optiland</p><div class="tally"><div><b style="color:var(--ok)">10</b><span>matching</span></div><div><b style="color:var(--warn)">0</b><span>partial</span></div><div><b style="color:var(--bad)">0</b><span>failing</span></div></div></div>
     <div class="card"><h3><a href="designs/from_zemax/twinkle_scan_lens/HTML_summary/index.html">TWINKLE scan lens (alone)</a></h3>
       <p>Galvo, relay and the scan lens on their own, as a component check of the excitation path. 18 galvo angles in the file.</p>
-      <p>RayCrafter: cannot load it yet: RayCrafter has no mirrors</p>
-      <p class="tally-name">Optiland</p><div class="tally"><div><b style="color:var(--ok)">2</b><span>matching</span></div><div><b style="color:var(--warn)">0</b><span>partial</span></div><div><b style="color:var(--bad)">0</b><span>failing</span></div></div></div>
+      <p>RayCrafter: dev branch compared on the flat-image systems; see the page</p>
+      <p class="tally-name">Optiland</p><div class="tally"><div><b style="color:var(--ok)">15</b><span>matching</span></div><div><b style="color:var(--warn)">2</b><span>partial</span></div><div><b style="color:var(--bad)">5</b><span>failing</span></div></div><p class="tally-name">RayCrafter</p><div class="tally"><div><b style="color:var(--ok)">8</b><span>matching</span></div><div><b style="color:var(--warn)">4</b><span>partial</span></div><div><b style="color:var(--bad)">3</b><span>failing</span></div></div></div>
     <div class="card"><h3><a href="designs/from_zemax/twinkle_tube_lens/HTML_summary/index.html">TWINKLE tube lens (alone)</a></h3>
       <p>The tube-lens doublet pair on its own, as a component check of the excitation path. 6 configurations in the file.</p>
-      <p>RayCrafter: cannot load it yet: RayCrafter has no mirrors</p>
-      <p class="tally-name">Optiland</p><div class="tally"><div><b style="color:var(--ok)">2</b><span>matching</span></div><div><b style="color:var(--warn)">0</b><span>partial</span></div><div><b style="color:var(--bad)">0</b><span>failing</span></div></div></div>
+      <p>RayCrafter: dev branch compared on the flat-image systems; see the page</p>
+      <p class="tally-name">Optiland</p><div class="tally"><div><b style="color:var(--ok)">17</b><span>matching</span></div><div><b style="color:var(--warn)">1</b><span>partial</span></div><div><b style="color:var(--bad)">4</b><span>failing</span></div></div><p class="tally-name">RayCrafter</p><div class="tally"><div><b style="color:var(--ok)">11</b><span>matching</span></div><div><b style="color:var(--warn)">1</b><span>partial</span></div><div><b style="color:var(--bad)">3</b><span>failing</span></div></div></div>
   </div>
 </section>
 

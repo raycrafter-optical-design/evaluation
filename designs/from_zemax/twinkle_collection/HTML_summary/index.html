@@ -63,7 +63,7 @@
   <div class="title-row"><h2>Relative illumination</h2><span class="chip ok">Roll-off matches</span><span class="chip warn">Mean offset partial</span></div>
   <p>Zemax's relative-illumination plot for field 0° to 12° at 0.546 µm. Optiland has no relative-illumination analysis, so we count the fraction of pupil rays that survive the apertures it imports from the Zemax file (it clips by zeroing a ray's intensity). That ignores the cos-law terms Zemax includes, which are a few per cent here. The Zemax curve ripples by about ±3% from its own sampling, so we compare where the curve falls through 50% and where it reaches zero, plus the mean difference.</p>
   <div class="pair">
-    <figure><div class="plate"><img src="../Zemax_reference_output/RelativeIllumination.png" alt="Zemax relative illumination against field"></div><figcaption>Zemax, as exported.</figcaption></figure>
+    <figure><div class="plate"><img src="../Authors_reference_output/RelativeIllumination.png" alt="Zemax relative illumination against field"></div><figcaption>Zemax, as exported.</figcaption></figure>
     <figure><div class="plate"><img src="../optiland_analysis/figs/relative_illumination.png" alt="Zemax relative illumination (digitised) and the Optiland pupil fraction"></div><figcaption>Zemax points (read from the SVG vertices, digitised) and the Optiland pupil fraction.</figcaption></figure>
   </div>
   <p>Zemax falls through 50% at 9.06° and reaches zero at 10.71°. Optiland's pupil fraction does the same at 8.96° and 10.65°, within 0.1°. The mean absolute difference over the 21 Zemax points is 0.033, about the size of Zemax's own ripple. Note the beam is already clipped at 8°: the 2.5 mm detector aperture and the 12.7 mm condenser limit the field, not the 25 mm lenses.</p>
@@ -93,7 +93,7 @@
   <p>Drawn by this repository from Optiland's surface positions, sags and ray coordinates (Optiland's own <code>draw</code> fails on folds, issue 9). Glass is filled between surfaces, thick black lines are mirrors, the brown arrow-line is the ideal objective and the dashed line is the image plane. Everything is projected onto the plane of the folds.</p>
   <figure><div class="plate"><img src="../optiland_analysis/figs/layout.png" alt="Ray paths projected onto the plane of the system"></div>
     <figcaption>Optiland geometry, rays for the extreme and central fields, projected onto the plane of the folds.</figcaption></figure>
-  <figure><div class="plate"><img src="../Zemax_reference_output/collection_vector.png" alt="Zemax layout of the collection optics"></div><figcaption>Zemax's own layout (<code>collection_vector.eps</code>, rendered). Same element order as the drawing above: stop, 45° fold mirror, two achromat pairs, dichroic mirror, filter, condenser, detector. Checked by eye; we did not compare coordinates.</figcaption></figure>
+  <figure><div class="plate"><img src="../Authors_reference_output/collection_vector.png" alt="Zemax layout of the collection optics"></div><figcaption>Zemax's own layout (<code>collection_vector.eps</code>, rendered). Same element order as the drawing above: stop, 45° fold mirror, two achromat pairs, dichroic mirror, filter, condenser, detector. Checked by eye; we did not compare coordinates.</figcaption></figure>
 
   <h3>Interactive 3D</h3>
   <div id="viewer" aria-label="3D model of the optical system">
@@ -170,7 +170,7 @@ uv run python -m evaluation_tools.build_summary                    # regenerates
 </section>
 
 
-<footer>Generated 2026-12-01 with optiland 0.6.3 by <code>evaluation_tools/pages/generic_page.py</code>. Zemax values come from the <code>.ZMX</code> file and the plots in <code>Zemax_reference_output/</code>.</footer>
+<footer>Generated 2026-12-01 with optiland 0.6.3 by <code>evaluation_tools/pages/generic_page.py</code>. Zemax values come from the <code>.ZMX</code> file and the plots in <code>Authors_reference_output/</code>.</footer>
 </main>
 </div>
 

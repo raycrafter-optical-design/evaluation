@@ -17,7 +17,10 @@ designs/from_zemax/<name>/
   *.ZMX, *.ZDA             the design as exported by Zemax
   design.json              name, summary, wavelengths (feeds the landing page)
   comparison.json          rows of the Zemax-vs-Optiland verdict table, with tolerances
-  Zemax_reference_output/  what Optiland and RayCrafter must match (README inside)
+  zemax_analyses.md/.json  which Zemax analyses the design needs, and their settings
+  Zemax_reference_output/  what Optiland and RayCrafter must match: our own Zemax run, made the
+                           same way for every design (README inside)
+  Authors_reference_output/ Zemax output that came with the design (README inside)
   optiland_analysis/       our best attempt with Optiland: png, csv, json, glb (README inside)
   raycrafter.json          how the design is set up for RayCrafter, where it is run
   raycrafter_analysis/     RayCrafter's numbers (README inside)
@@ -25,7 +28,9 @@ designs/from_zemax/<name>/
 
 designs/from_raycrafter/<name>/
   <name>.raycrafter        the design, as saved by RayCrafter
-  raycrafter_export/       the .zmx RayCrafter wrote, and its numbers
+  <name>.zmx               what RayCrafter exported (written by export_zmx.py, never by hand)
+  zmx_export.json          ties the two together, so that neither changes unnoticed
+  zemax_analyses.md/.json  which Zemax analyses the design needs, and their settings
   Zemax_reference_output/  what Zemax gives for that .zmx (a person runs Zemax)
   HTML_summary/            generated page
 
@@ -50,6 +55,10 @@ uv sync --extra dev
 uv run python -m evaluation_tools.from_zemax.analyze_smod45 designs/from_zemax/SMOD4.5   # about 2 minutes
 uv run python -m evaluation_tools.from_zemax.analyze_zmx designs/from_zemax/twinkle_collection   # generic analysis, 1 to 3 minutes
 uv run python -m evaluation_tools.from_zemax.analyze_raycrafter designs/from_zemax/SMOD4.5   # RayCrafter, a few seconds
+uv run python -m evaluation_tools.from_zemax.compare_optiland designs/from_zemax/twinkle_scan_lens     # against our own Zemax run
+uv run python -m evaluation_tools.from_zemax.compare_raycrafter designs/from_zemax/twinkle_scan_lens
+uv run python -m evaluation_tools.from_raycrafter.export_zmx            # .zmx of designs made in RayCrafter
+uv run python -m evaluation_tools.from_raycrafter.export_zmx --check    # only check that they are current
 uv run python -m evaluation_tools.build_summary                # all pages
 python3 -m http.server                                         # preview at http://localhost:8000
 ```
@@ -60,7 +69,8 @@ The generated HTML is committed, so Pages needs no build step. See `CLAUDE.md` f
 ## RayCrafter here
 
 RayCrafter does all its own calculating: this repository calls it and repeats none of it. It is
-pinned to one commit in `pyproject.toml`, and every result records the commit.
+pinned to one commit in `pyproject.toml`, and every result records the commit. What is tested is the
+development branch (`dev`), not the release on PyPI.
 
 - **To evaluate a newer RayCrafter:** change the commit in `pyproject.toml`, run `uv sync --extra
   dev`, re-run `analyze_raycrafter` and `build_summary`, and commit it all together.
@@ -68,7 +78,7 @@ pinned to one commit in `pyproject.toml`, and every result records the commit.
   evaluation_tools.from_zemax.analyze_raycrafter designs/from_zemax/SMOD4.5`. The result then says whether the
   checkout had uncommitted changes. Do not commit such results.
 
-Only SMOD4.5 is run so far: RayCrafter has no mirrors, so it cannot load the TWINKLE files.
+SMOD4.5 and the TWINKLE scan and tube lenses are run so far.
 
 ## Visit the site
 The [evaluation site lives here](https://raycrafter-optical-design.github.io/evaluation/)

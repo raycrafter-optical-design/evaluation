@@ -1,0 +1,171 @@
+"""Export designs made in RayCrafter as ``.zmx``, and check that the exports are current.
+
+Usage (from the repository root)::
+
+    uv run python -m evaluation_tools.from_raycrafter.export_zmx             # export every design
+    uv run python -m evaluation_tools.from_raycrafter.export_zmx <name> ...  # export only these
+    uv run python -m evaluation_tools.from_raycrafter.export_zmx --check     # write nothing
+
+RayCrafter does the exporting. The ``.zmx`` goes beside the ``.raycrafter``, under the same name,
+with ``zmx_export.json`` (see ``export_record.py``).
+
+A design whose export has not changed is left alone. If it has, and Zemax has been run on the old
+one, the old export, its record and its Zemax output are first moved together to
+``superseded/<commit>_<fingerprint>/``: a Zemax output is only of the file it was made from.
+"""
+
+from __future__ import annotations
+
+import argparse
+import math
+import re
+import tempfile
+from pathlib import Path
+
+from raycrafter import Bench
+
+from evaluation_tools.designs import load_json, single_file
+from evaluation_tools.from_raycrafter.export_record import (
+    RECORD_FILE,
+    ZEMAX_OUTPUT_FOLDER,
+    design_folders_made_in_raycrafter,
+    fingerprint,
+    record_problems,
+    write_record,
+    zemax_output_is_stale,
+)
+from evaluation_tools.versions import versions
+
+SUPERSEDED_FOLDER = "superseded"
+NUMBER_TOLERANCE = 1e-10  # relative; another platform rounds the last digits differently
+
+
+def export_text(project: Path) -> str:
+    """What RayCrafter writes as the ``.zmx`` of a project, with plain line endings."""
+    bench = Bench(empty=True)
+    bench.load_project(project)
+    with tempfile.TemporaryDirectory() as folder:
+        exported = Path(folder) / "export.zmx"
+        bench.save_zmx(exported)
+        return exported.read_text(encoding="utf-8")  # reading makes line endings plain
+
+
+def same_export(first: str, second: str) -> bool:
+    """Whether two exports are the same file, but for rounding in the last digits of numbers."""
+    first_lines, second_lines = first.splitlines(), second.splitlines()
+    if len(first_lines) != len(second_lines):
+        return False
+    for first_line, second_line in zip(first_lines, second_lines):
+        first_words, second_words = first_line.split(), second_line.split()
+        if len(first_words) != len(second_words):
+            return False
+        if not all(map(_same_word, first_words, second_words)):
+            return False
+    return True
+
+
+def _same_word(first: str, second: str) -> bool:
+    if first == second:
+        return True
+    try:
+        return math.isclose(float(first), float(second), rel_tol=NUMBER_TOLERANCE)
+    except ValueError:
+        return False
+
+
+def export_problems(design_dir: Path) -> list[str]:
+    """Everything that says the ``.zmx`` is not what this RayCrafter makes of the design."""
+    problems = record_problems(design_dir)
+    if problems:
+        return problems
+    record = load_json(design_dir / RECORD_FILE)
+    present = (design_dir / record["zmx"]).read_text(encoding="utf-8")
+    if not same_export(present, export_text(design_dir / record["raycrafter"])):
+        problems.append("this RayCrafter writes a different .zmx: export it again")
+    return problems
+
+
+def pinned_versions() -> dict[str, str]:
+    """The versions in use.
+
+    Raises
+    ------
+    SystemExit
+        If RayCrafter is not at a clean commit, as nobody could then make the export again.
+    """
+    in_use = versions()
+    if not re.fullmatch(r"[0-9a-f]{40}", in_use["raycrafter_commit"]):
+        raise SystemExit(f"RayCrafter is not at a pinned commit: {in_use['raycrafter_commit']}")
+    return in_use
+
+
+def set_old_export_aside(design_dir: Path) -> Path:
+    """Move an export that Zemax was run on, its record and the Zemax output to ``superseded/``."""
+    record = load_json(design_dir / RECORD_FILE)
+    name = f"{record['versions']['raycrafter_commit'][:8]}_{record['zmx_sha256'][:8]}"
+    folder = design_dir / SUPERSEDED_FOLDER / name
+    folder.mkdir(parents=True)
+    for moved in (record["zmx"], RECORD_FILE, ZEMAX_OUTPUT_FOLDER):
+        (design_dir / moved).rename(folder / moved)
+    return folder
+
+
+def export_design(design_dir: Path) -> str:
+    """Export one design if its export is not current; return what was done."""
+    if not export_problems(design_dir):
+        return "unchanged"
+    in_use = pinned_versions()
+    project = single_file(design_dir, ".raycrafter")
+    text = export_text(project)  # before anything is moved: it may fail
+    record_path = design_dir / RECORD_FILE
+    zmx = project.with_suffix(".zmx")
+
+    done = "exported"
+    if record_path.exists() and (design_dir / ZEMAX_OUTPUT_FOLDER).exists():
+        record = load_json(record_path)
+        old_zmx = design_dir / record["zmx"]
+        if not old_zmx.exists() or fingerprint(old_zmx) != record["zmx_sha256"]:
+            raise SystemExit(
+                f"{design_dir.name}: Zemax was run, but {old_zmx.name} is no longer the file that "
+                "was exported. Restore it from git first."
+            )
+        if not same_export(text, old_zmx.read_text(encoding="utf-8")):
+            done = f"exported; the old export is in {set_old_export_aside(design_dir)}"
+        else:
+            # Only the project's text differs: keep the very file Zemax was run on.
+            text = old_zmx.read_text(encoding="utf-8")
+            done = "record updated: the export is the same"
+    zmx.write_text(text, encoding="utf-8", newline="\n")
+    write_record(project, zmx, in_use)
+    return done
+
+
+def main() -> int:
+    """Run the command line."""
+    parser = argparse.ArgumentParser(description=__doc__.split("\n")[0])
+    parser.add_argument("designs", nargs="*", help="design folders; every one if none is named")
+    parser.add_argument("--check", action="store_true", help="only check; write nothing")
+    options = parser.parse_args()
+
+    folders = design_folders_made_in_raycrafter()
+    unknown = set(options.designs) - {folder.name for folder in folders}
+    if unknown:
+        raise SystemExit(f"no such design: {', '.join(sorted(unknown))}")
+    if options.designs:
+        folders = [folder for folder in folders if folder.name in options.designs]
+
+    failed = False
+    for design_dir in folders:
+        if options.check:
+            problems = export_problems(design_dir)
+            if zemax_output_is_stale(design_dir):
+                problems.append("the Zemax output is of another export")
+            failed = failed or bool(problems)
+            print(f"{design_dir.name}: {'; '.join(problems) or 'current'}")
+        else:
+            print(f"{design_dir.name}: {export_design(design_dir)}")
+    return 1 if failed else 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

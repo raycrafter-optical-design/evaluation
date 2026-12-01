@@ -1,0 +1,40 @@
+{
+ "zmx": "just_tubelens.ZMX",
+ "as_authored": {
+  "angle_surface": 3,
+  "detailed_angles_deg": [
+   0,
+   1,
+   -1,
+   2,
+   -2
+  ],
+  "also_flat_image": true
+ },
+ "field_sweep": {
+  "configuration": 1,
+  "galvo_surface": 3,
+  "set_thickness_mm": {
+   "1": 0.0
+  },
+  "stop_surface": 1,
+  "fields_y_deg": [
+   0,
+   0.7,
+   1.4,
+   2.1,
+   2.8
+  ],
+  "also_flat_image": true
+ },
+ "sampling": {
+  "ray_rings": 10,
+  "fft_pupil": "S_256x256",
+  "wavefront_map": "S_64x64",
+  "huygens_pupil": "S_128x128",
+  "huygens_image": "S_128x128",
+  "huygens_image_delta_um": 4.0,
+  "mtf_max_per_mm": 13.0,
+  "focus_range_mm": 30.0
+ }
+}

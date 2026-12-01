@@ -65,7 +65,7 @@
   <p>Solid lines are Zemax (digitised from <code>RMSvsField.png</code>). Circles are Optiland's FFT PSF Strehl at 0° to 10° in 1° steps. Dotted lines with squares are RayCrafter. Zemax stays above the 0.8 diffraction limit out to about 6.0° at 0.85 µm, 7.3° at 0.94 µm and 9.4° at 1.10 µm. Optiland has collapsed to 0.02 by 1°. RayCrafter follows Zemax to within 0.11 at every angle and wavelength, reading high at large angles.</p>
   <div class="chart"><div class="legend" id="leg1"></div><svg id="c1" viewBox="0 0 760 360" role="img" aria-label="Strehl ratio versus field angle, Zemax curves against Optiland points"></svg></div>
   <div class="callout warn"><p><strong>Even on axis Zemax and Optiland disagree.</strong> At 1.10 µm Zemax gives 0.82 and Optiland 0.65. At 0.85 and 0.94 µm Optiland is 0.03 low. RayCrafter is within 0.01 of Zemax on axis.</p></div>
-  <figure><div class="plate"><img src="../Zemax_reference_output/RMSvsField.png" alt="Zemax Strehl ratio vs field"></div><figcaption>The Zemax plot the curves above were digitised from.</figcaption></figure>
+  <figure><div class="plate"><img src="../Authors_reference_output/RMSvsField.png" alt="Zemax Strehl ratio vs field"></div><figcaption>The Zemax plot the curves above were digitised from.</figcaption></figure>
 </section>
 
 <section id="cmp-wfe">
@@ -74,14 +74,14 @@
   <div class="chart"><div class="legend" id="leg2"></div><svg id="c2" viewBox="0 0 760 360" role="img" aria-label="RMS wavefront error versus field angle on a log axis"></svg></div>
   <p><strong>Zemax is self-consistent.</strong> Its Strehl and wavefront plots agree through the Maréchal relation: 0.18 waves gives exp(−(2π·0.18)²) = 0.28, the Zemax Strehl at 10° and 0.85 µm. So the Zemax plots are a usable target for a fix.</p>
   <p><strong>To check after a fix:</strong> the 1.10 µm Zemax curve dips to 0.05 waves near 6.5° and then rises, while Optiland's geometric spot for 1.10 µm is the largest of the three at every angle. Only a valid wavefront calculation will show whether those fit together.</p>
-  <figure><div class="plate"><img src="../Zemax_reference_output/RMSvsField2.png" alt="Zemax RMS wavefront vs field"></div><figcaption>The Zemax plot the curves above were digitised from.</figcaption></figure>
+  <figure><div class="plate"><img src="../Authors_reference_output/RMSvsField2.png" alt="Zemax RMS wavefront vs field"></div><figcaption>The Zemax plot the curves above were digitised from.</figcaption></figure>
 </section>
 
 <section id="cmp-ba">
   <div class="title-row"><h2>Back-aperture footprint</h2><span class="chip ok">Match</span></div>
   <p>Zemax prints the extreme ray coordinates for all wavelengths and the five fields. Optiland's numbers, from the same 60-ring hexapolar trace, reproduce all three to the fourth decimal, and so do RayCrafter's, from the outline of each beam on that surface. The beam overfills the 20 mm aperture in both, and the walk is toward −y in both.</p>
   <div class="pair">
-    <figure><div class="plate"><img src="../Zemax_reference_output/FootprintDiagram2.png" alt="Zemax footprint diagram on the back aperture, surface 21"></div><figcaption>Zemax, surface 21: x ±10.3417, y −11.5586 to +10.3130.</figcaption></figure>
+    <figure><div class="plate"><img src="../Authors_reference_output/FootprintDiagram2.png" alt="Zemax footprint diagram on the back aperture, surface 21"></div><figcaption>Zemax, surface 21: x ±10.3417, y −11.5586 to +10.3130.</figcaption></figure>
     <figure><div class="plate"><img src="../optiland_analysis/figs/ba_footprint.png" alt="Optiland footprint outlines on the back aperture for three wavelengths"></div><figcaption>Optiland outlines per wavelength (seven scan angles).</figcaption></figure>
   </div>
 </section>
@@ -90,7 +90,7 @@
   <div class="title-row"><h2>Footprint in the focal plane</h2><span class="chip ok">Match</span></div>
   <p>Zemax reports a maximum radius of 0.4736 mm and a ray x spread of ±0.0021 mm at 0.85 µm. Optiland's 10° marginal ray lands at 0.47362 mm and its x spread is ±0.00208 mm; RayCrafter gives the same to the fourth decimal. The 10° chief ray is 0.4729 mm, so the chief-ray value in the detail section agrees with Zemax once marginal rays are included.</p>
   <div class="pair">
-    <figure><div class="plate"><img src="../Zemax_reference_output/FootprintDiagram.png" alt="Zemax footprint diagram at the image surface"></div><figcaption>Zemax, surface 22, fields 0, 5, 6.5, 7 and 10°.</figcaption></figure>
+    <figure><div class="plate"><img src="../Authors_reference_output/FootprintDiagram.png" alt="Zemax footprint diagram at the image surface"></div><figcaption>Zemax, surface 22, fields 0, 5, 6.5, 7 and 10°.</figcaption></figure>
     <figure><div class="plate"><img src="../optiland_analysis/figs/spots.png" alt="Optiland spot diagrams at five fields"></div><figcaption>Optiland spot diagrams, same five fields.</figcaption></figure>
   </div>
 </section>
@@ -99,7 +99,7 @@
   <div class="title-row"><h2>3D layout</h2><span class="chip ok">Match</span></div>
   <p>Same element order in both: galvo, scan lens doublet and singlet, PBS cube, tube lens doublets, 45° fold mirror, then the objective and focus. The fold direction in the two drawings differs only because of view orientation.</p>
   <div class="pair">
-    <figure><div class="plate"><img src="../Zemax_reference_output/3DLayout.png" alt="Zemax 3D layout"></div><figcaption>Zemax 3D layout.</figcaption></figure>
+    <figure><div class="plate"><img src="../Authors_reference_output/3DLayout.png" alt="Zemax 3D layout"></div><figcaption>Zemax 3D layout.</figcaption></figure>
     <figure><div class="plate"><img src="../optiland_analysis/figs/layout_yz.png" alt="Optiland YZ layout"></div><figcaption>Optiland layout.</figcaption></figure>
   </div>
 </section>
@@ -307,7 +307,7 @@ uv run python -m evaluation_tools.build_summary                # regenerates all
   <p><code>load_system.py</code> holds the thin-lens patch and the unfolding step. <code>analyze_smod45.py</code> runs every Optiland analysis, <code>analyze_raycrafter.py</code> asks RayCrafter (pinned in <code>pyproject.toml</code>) for its numbers, and <code>build_summary.py</code> writes this page.</p>
 </section>
 
-<footer>Generated $GENERATED. $VERSIONS. Zemax values come from the exported plots in <code>Zemax_reference_output/</code>.</footer>
+<footer>Generated $GENERATED. $VERSIONS. Zemax values come from the exported plots in <code>Authors_reference_output/</code>.</footer>
 </main>
 </div>
 

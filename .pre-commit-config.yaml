@@ -4,7 +4,7 @@
 ci:
     autoupdate_schedule: monthly
 
-exclude: (\.(zmx|ZMX|zda|ZDA)$|Zemax_reference_output/)
+exclude: (\.(zmx|ZMX|zda|ZDA|raycrafter)$|(Zemax|Authors)_reference_output/)
 
 repos:
     - repo: https://github.com/pre-commit/pre-commit-hooks
@@ -33,3 +33,11 @@ repos:
       - id: codespell
         additional_dependencies:
         - tomli
+    - repo: local
+      hooks:
+      - id: zmx-exports-fit-their-designs
+        name: .zmx exports fit their .raycrafter designs
+        entry: python -m evaluation_tools.from_raycrafter.export_record
+        language: python
+        always_run: true
+        pass_filenames: false

@@ -1,6 +1,6 @@
 """The page of a design that has its own analysis script (SMOD4.5).
 
-Reads ``comparison.json``, ``optiland_analysis/results.json``, ``Zemax_reference_output/
+Reads ``comparison.json``, ``optiland_analysis/results.json``, ``Authors_reference_output/
 zemax_digitised.json`` and, where there is one, ``raycrafter_analysis/raycrafter_results.json``,
 and fills the design's ``HTML_summary/template.html``.
 """
@@ -92,7 +92,7 @@ def build_design(design_dir: Path) -> dict:
     """Write ``HTML_summary/index.html`` for one design and return its landing-page entry."""
     design = load_json(design_dir / "design.json")
     results = load_json(design_dir / "optiland_analysis" / "results.json")
-    digitised = load_json(design_dir / "Zemax_reference_output" / "zemax_digitised.json")
+    digitised = load_json(design_dir / "Authors_reference_output" / "zemax_digitised.json")
     comparison_file = load_json(design_dir / "comparison.json")
     documents = {"results.json": results, "zemax_digitised.json": digitised}
     raycrafter_path = design_dir / "raycrafter_analysis" / "raycrafter_results.json"

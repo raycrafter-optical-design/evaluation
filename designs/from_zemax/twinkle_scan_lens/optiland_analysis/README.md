@@ -11,3 +11,6 @@ Our best attempt to make Optiland (0.6.3) reproduce what Zemax stores for `../ju
 | `figs/layout.png` | Layout drawn by `draw_layout.py` from Optiland geometry: glass, mirrors, rays (Optiland's `draw` mangles folds) |
 | `figs/layout_3d.png` | Render from Optiland's VTK 3D viewer |
 | `figs/spots.png`, `figs/rms_spot.png` | Spot diagrams and RMS spot radius |
+| `zemax_comparison.json` | Optiland against our own Zemax run (`compare_optiland.py`): glasses, geometry, rays, OPD, first order, spots, wavefront, MTF, PSF, distortion, field curvature |
+| `figs/zemax_galvo_scan.png`, `figs/zemax_galvo_spots.png` | The galvo scan of the file as authored, Optiland and Zemax |
+| `figs/zemax_field_sweep_*.png`, `figs/zemax_field_sweep_flat_image_*.png` | Field sweeps, Optiland and Zemax: `_fields` (RMS, field curvature, distortion), `_diffraction` (MTF, PSF) |

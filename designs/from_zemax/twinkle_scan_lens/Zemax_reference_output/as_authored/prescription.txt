@@ -1,0 +1,656 @@
+System/Prescription Data
+
+File : just_scanlens.ZMX
+Title: AC508-150-B AC508-150-B NEAR IR ACHROMATS: Infinite Conjugate 150
+Date : 01/12/2026
+Configuration 1 of 18
+
+LENS NOTES:
+
+FOR INFORMATION ONLY, NOT FOR MANUFACTURING.  ALL VALUES AND COATING(S) ARE TYPICAL 
+AND THEORETICAL, ACTUAL PERFORMANCE MAY VARY.  FOR FURTHER INFORMATION CONTACT CUSTOMER 
+SERVICE AT TECHSUPPORT@THORLABS.COM
+GENERAL LENS DATA:
+
+Surfaces                : 	              17
+Stop                    : 	              16
+System Aperture         : 	Entrance Pupil Diameter = 	4.39
+Fast Semi-Diameters     :	On 
+Field Unpolarized       :	On
+Convert thin film phase to ray equivalent :	On 
+J/E Conversion Method   :	X Axis Reference  
+Glass Catalogs          : 	SCHOTT INFRARED MISC 
+Ray Aiming              :	Off
+Apodization             : 	Uniform, factor = 	   0.00000E+00
+Reference OPD           :	Exit Pupil  
+Paraxial Rays Setting   :	Ignore Coordinate Breaks  
+Method to Compute F/#   :	Tracing Rays  
+Method to Compute Huygens Integral   : Force Planar
+Print Coordinate Breaks :	On
+Multi-Threading         :	On
+OPD Modulo 2 Pi         :	Off
+Temperature (C)         : 	    2.00000E+01
+Pressure (ATM)          : 	    1.00000E+00
+Adjust Index Data To Environment  :	Off
+Effective Focal Length  :	        99.26773	(in air at system temperature and pressure)
+Effective Focal Length  :	        99.26773	(in image space)
+Back Focal Length       :	       -93.04916
+Total Track             :	        206.7421
+Image Space F/#         :	        22.61224
+Paraxial Working F/#    :	        22.61224
+Working F/#             :	        22.36265
+Image Space NA          :	      0.02210651
+Object Space NA         :	       2.195e-10
+Stop Radius             :	        2.057495
+Paraxial Image Height   :	               0
+Paraxial Magnification  :	               0
+Entrance Pupil Diameter :	            4.39
+Entrance Pupil Position :	        118.9701
+Exit Pupil Diameter     :	        4.310359
+Exit Pupil Position     :	        95.20172
+Field Type              : 	Angle in degrees
+Maximum Radial Field    :	               0
+Primary Wavelength [µm] :	            0.92
+Angular Magnification   :	       -1.066831
+Lens Units              :	   Millimeters
+Source Units            :	   Watts 
+Analysis Units          :	   Watts/cm^2 
+Afocal Mode Units       :	   milliradians
+MTF Units               :	   cycles/millimeter 
+Include Calculated Data in Session File  :	On 
+Include Calculated Data in Session File  :	On 
+ 
+Fields          : 1
+Field Type              : 	Angle in degrees
+ #  	   X-Value     	  Y-Value     	   Weight
+ 1 	      0.000000 	      0.000000 	      1.000000
+ 
+Vignetting Factors
+ #     	VDX     	VDY     	VCX     	VCY     	VAN
+ 1 	 0.000000 	 0.000000 	 0.000000 	 0.000000 	 0.000000
+ 
+Wavelengths     : 1
+Units: µm
+ #       	Value       	Weight
+ 1 	      0.920000 	      1.000000
+ 
+Predicted coordinate ABCD matrix:
+A = 	       97.92
+B = 	      -16.91
+C = 	       16.91
+D = 	       95.35
+ 
+SURFACE DATA SUMMARY:
+
+Surf       	Type        	Radius        	Thickness           	Glass      	  Clear Diam   	  Chip Zone  	  Mech Diam       	   Conic        	Comment
+ OBJ	 STANDARD	       Infinity	       Infinity	                     	             0	             0	             0	              0	 
+   1	 STANDARD	       Infinity	             20	                     	          4.39	             0	          4.39	              0	 
+   2	 COORDBRK	              -	              0	                     	             -	             -	             -	              -	 
+   3	 COORDBRK	              -	              0	                     	             -	             -	             -	              -	 Element Tilt
+   4	 STANDARD	       Infinity	              0	               MIRROR	      4.455692	             0	      4.455692	              0	 
+   5	 COORDBRK	              -	              0	                     	             -	             -	             -	              -	 Element Tilt:return
+   6	 COORDBRK	              -	          -66.1	                     	             -	             -	             -	              -	 
+   7	 STANDARD	       Infinity	           -2.5	                  BK7	          50.8	             0	          50.8	              0	 
+   8	 STANDARD	        -103.36	      -4.599001	                     	          50.8	             0	          50.8	              0	 KPC070AR.16
+   9	 STANDARD	        -204.98	          -6.16	                N-BK7	          50.8	             0	          50.8	              0	 LB1199-B
+  10	 STANDARD	         204.98	             -5	                     	          50.8	             0	          50.8	              0	 
+  11	 STANDARD	           -134	           -8.2	              N-LAK22	          50.8	             0	          50.8	              0	 AC508-200-B
+  12	 STANDARD	          109.2	             -5	              N-SF6HT	          50.8	             0	          50.8	              0	 
+  13	 STANDARD	          515.2	             -2	                     	          50.8	             0	          50.8	              0	 The SL-TL telescope
+  14	 STANDARD	         -515.2	             -5	              N-SF6HT	          50.8	             0	          50.8	              0	 is exactly 2X
+  15	 STANDARD	         -109.2	           -8.2	              N-LAK22	          50.8	             0	          50.8	              0	 see Disatnce2 file
+ STO	 STANDARD	            134	      -93.98314	                     	          50.8	             0	          50.8	              0	 AC508-200-B
+ IMA	 STANDARD	        113.236	               	                     	      34.04043	             0	      34.04043	              0	 
+ 
+
+
+SURFACE DATA DETAIL:
+
+Surface OBJ STANDARD 
+
+Surface   1 STANDARD 
+
+Surface   2 COORDBRK 
+Decenter X               :                0
+Decenter Y               :                0
+Tilt About X             :                0
+Tilt About Y             :               45
+Tilt About Z             :                0
+Order                    : Decenter then tilt
+
+Surface   3 COORDBRK Element Tilt
+Decenter X               :                0
+Decenter Y               :                0
+Tilt About X             :                7
+Tilt About Y             :                0
+Tilt About Z             :                0
+Order                    : Decenter then tilt
+
+Surface   4 STANDARD 
+Mirror Substrate         : Curved, Thickness = 8.91138E-02
+
+Surface   5 COORDBRK Element Tilt:return
+Decenter X               :                0
+Decenter Y               :                0
+Tilt About X             :               -7
+Tilt About Y             :                0
+Tilt About Z             :                0
+Order                    : Tilt then decenter
+
+Surface   6 COORDBRK 
+Decenter X               :                0
+Decenter Y               :                0
+Tilt About X             :                0
+Tilt About Y             :               45
+Tilt About Z             :                0
+Order                    : Decenter then tilt
+
+Surface   7 STANDARD 
+Aperture                 : Floating Aperture
+Maximum Radius           :             25.4
+
+Surface   8 STANDARD KPC070AR.16
+Aperture                 : Floating Aperture
+Maximum Radius           :             25.4
+
+Surface   9 STANDARD LB1199-B
+Coating                  : THORB
+Aperture                 : Floating Aperture
+Maximum Radius           :             25.4
+
+Surface  10 STANDARD 
+Coating                  : THORB
+Aperture                 : Floating Aperture
+Maximum Radius           :             25.4
+
+Surface  11 STANDARD AC508-200-B
+Coating                  : THORB
+Aperture                 : Floating Aperture
+Maximum Radius           :             25.4
+
+Surface  12 STANDARD 
+Aperture                 : Floating Aperture
+Maximum Radius           :             25.4
+
+Surface  13 STANDARD The SL-TL telescope
+Coating                  : THORBSLAH64
+Aperture                 : Floating Aperture
+Maximum Radius           :             25.4
+
+Surface  14 STANDARD is exactly 2X
+Coating                  : THORBSLAH64
+Aperture                 : Floating Aperture
+Maximum Radius           :             25.4
+
+Surface  15 STANDARD see Disatnce2 file
+Aperture                 : Floating Aperture
+Maximum Radius           :             25.4
+
+Surface STO STANDARD AC508-200-B
+Coating                  : THORB
+Aperture                 : Floating Aperture
+Maximum Radius           :             25.4
+
+Surface IMA STANDARD 
+Coating THORB(ENCRYPTED)
+
+Coating THORBSLAH64(ENCRYPTED)
+
+ 
+EDGE THICKNESS DATA:
+
+Surf        	 X-Edge        	 Y-Edge
+   1 	     20.000000 	     20.000000
+   2 	      0.000000 	      0.000000
+   3 	      0.000000 	      0.000000
+   4 	      0.000000 	      0.000000
+   5 	      0.000000 	      0.000000
+   6 	    -66.100000 	    -66.100000
+   7 	     -5.669533 	     -5.669533
+   8 	     -3.009270 	     -3.009270
+   9 	     -3.000395 	     -3.000395
+  10 	     -9.009137 	     -9.009137
+  11 	     -2.775562 	     -2.775562
+  12 	     -7.368597 	     -7.368597
+  13 	     -3.253013 	     -3.253013
+  14 	     -7.368597 	     -7.368597
+  15 	     -2.775562 	     -2.775562
+ STO 	    -95.126031 	    -95.126031
+ IMA 	     -1.286441 	     -1.286441
+ 
+MULTI-CONFIGURATION DATA:
+
+Configuration   1:
+
+  1 Param 3     3 :             7 
+
+Configuration   2:
+
+  1 Param 3     3 :            -8 
+
+Configuration   3:
+
+  1 Param 3     3 :            -7 
+
+Configuration   4:
+
+  1 Param 3     3 :            -6 
+
+Configuration   5:
+
+  1 Param 3     3 :            -5 
+
+Configuration   6:
+
+  1 Param 3     3 :            -4 
+
+Configuration   7:
+
+  1 Param 3     3 :            -3 
+
+Configuration   8:
+
+  1 Param 3     3 :            -2 
+
+Configuration   9:
+
+  1 Param 3     3 :            -1 
+
+Configuration  10:
+
+  1 Param 3     3 :             0 
+
+Configuration  11:
+
+  1 Param 3     3 :             1 
+
+Configuration  12:
+
+  1 Param 3     3 :             2 
+
+Configuration  13:
+
+  1 Param 3     3 :             3 
+
+Configuration  14:
+
+  1 Param 3     3 :             4 
+
+Configuration  15:
+
+  1 Param 3     3 :             5 
+
+Configuration  16:
+
+  1 Param 3     3 :             6 
+
+Configuration  17:
+
+  1 Param 3     3 :             7 
+
+Configuration  18:
+
+  1 Param 3     3 :             8 
+ 
+SOLVE AND VARIABLE DATA:
+
+ Parameter  1 Surf   5  : Solve, Pickup from surface 3 scaled by -1, offset by 0
+ Parameter  2 Surf   5  : Solve, Pickup from surface 3 scaled by -1, offset by 0
+ Parameter  3 Surf   5  : Solve, Pickup from surface 3 scaled by -1, offset by 0
+ Parameter  4 Surf   5  : Solve, Pickup from surface 3 scaled by -1, offset by 0
+ Parameter  5 Surf   5  : Solve, Pickup from surface 3 scaled by -1, offset by 0
+ Parameter  3 Surf   6  : Solve, Pickup from surface 2 scaled by 1, offset by 0
+ Parameter  4 Surf   6  : Solve, Pickup from surface 2 scaled by 1, offset by 0
+ Semi Diameter   7      : Fixed
+ Semi Diameter   8      : Fixed
+ Semi Diameter   9      : Fixed
+ Curvature of  10       : Solve, Pickup from surface 9 scaled by -1
+ Semi Diameter  10      : Fixed
+ Semi Diameter  11      : Fixed
+ Semi Diameter  12      : Fixed
+ Semi Diameter  13      : Fixed
+ Semi Diameter  14      : Fixed
+ Semi Diameter  15      : Fixed
+ Semi Diameter  16      : Fixed
+ Curvature of  17       : Variable
+ 
+INDEX OF REFRACTION DATA:
+
+System Temperature:   20.0000 Celsius
+System Pressure   :    1.0000 Atmospheres
+Absolute air index:    1.000270 at wavelength 0.920000 µm
+Index data is relative to air at the system temperature and pressure.
+Wavelengths are measured in air at the system temperature and pressure.
+ 
+Surf                 	 Glass 	   Temp      	Pres  	   0.92000000
+   0 	                       	  20.00 	    1.00  	  1.0000000000	
+   1 	                       	  20.00 	    1.00  	  1.0000000000	
+   2 	               <CRD BRK>        	        	  1.0000000000	
+   3 	               <CRD BRK>        	        	  1.0000000000	
+   4 	                MIRROR 	  20.00 	    1.00  	  1.0000000000	
+   5 	               <CRD BRK>        	        	  1.0000000000	
+   6 	               <CRD BRK>        	        	  1.0000000000	
+   7 	                   BK7 	  20.00 	    1.00  	  1.5086801609	 old
+   8 	                       	  20.00 	    1.00  	  1.0000000000	
+   9 	                 N-BK7 	  20.00 	    1.00  	  1.5086801609	 step 0.5 available      
+  10 	                       	  20.00 	    1.00  	  1.0000000000	
+  11 	               N-LAK22 	  20.00 	    1.00  	  1.6399513791	        
+  12 	               N-SF6HT 	  20.00 	    1.00  	  1.7783248430	        
+  13 	                       	  20.00 	    1.00  	  1.0000000000	
+  14 	               N-SF6HT 	  20.00 	    1.00  	  1.7783248430	        
+  15 	               N-LAK22 	  20.00 	    1.00  	  1.6399513791	        
+  16 	                       	  20.00 	    1.00  	  1.0000000000	
+  17 	                       	  20.00 	    1.00  	  1.0000000000	
+ 
+THERMAL COEFFICIENT OF EXPANSION DATA:
+
+Surf                  	 Glass     	   TCE * 10E-6
+  0  	                         	  0.0000000000
+  1  	                         	  0.0000000000
+  2 	               <CRD BRK>  	  0.0000000000
+  3 	               <CRD BRK>  	  0.0000000000
+  4  	                MIRROR   	  0.0000000000
+  5 	               <CRD BRK>  	  0.0000000000
+  6 	               <CRD BRK>  	  0.0000000000
+  7  	                   BK7   	  7.1000000000	 old
+  8  	                         	  0.0000000000
+  9  	                 N-BK7   	  7.1000000000	 step 0.5 available      
+ 10  	                         	  0.0000000000
+ 11  	               N-LAK22   	  6.6000000000	        
+ 12  	               N-SF6HT   	  9.0300000000	        
+ 13  	                         	  0.0000000000
+ 14  	               N-SF6HT   	  9.0300000000	        
+ 15  	               N-LAK22   	  6.6000000000	        
+ 16  	                         	  0.0000000000
+ 17  	                         	  0.0000000000
+ 
+GLOBAL VERTEX COORDINATES, ORIENTATIONS, AND ROTATION/OFFSET MATRICES:
+
+Reference Surface: 7
+
+Surf           	R11           	R12            	R13                 	X          	   Tilt X
+               	R21            	R22            	R23                 	Y          	   Tilt Y
+               	R31            	R32            	R33                 	Z          	   Tilt Z
+
+  1 	  0.0000000000 	  0.0000000000 	 -1.0000000000 	  2.000000000E+01 	  0.000000000E+00 	
+    	  0.0000000000 	  1.0000000000 	  0.0000000000 	  0.000000000E+00 	 -9.000000000E+01
+    	  1.0000000000 	  0.0000000000 	  0.0000000000 	  6.610000000E+01 	  0.000000000E+00
+
+  2 	  0.7071067812 	  0.0000000000 	 -0.7071067812 	  0.000000000E+00 	  0.000000000E+00 	
+    	  0.0000000000 	  1.0000000000 	  0.0000000000 	  0.000000000E+00 	 -4.500000000E+01
+    	  0.7071067812 	  0.0000000000 	  0.7071067812 	  6.610000000E+01 	  0.000000000E+00
+
+  3 	  0.7071067812 	 -0.0861746391 	 -0.7018361145 	  0.000000000E+00 	  9.850821028E+00 	Element Tilt
+    	  0.0000000000 	  0.9925461516 	 -0.1218693434 	  0.000000000E+00 	 -4.457450198E+01
+    	  0.7071067812 	  0.0861746391 	  0.7018361145 	  6.610000000E+01 	  6.948335012E+00
+
+  4 	  0.7071067812 	 -0.0861746391 	 -0.7018361145 	  0.000000000E+00 	  9.850821028E+00 	
+    	  0.0000000000 	  0.9925461516 	 -0.1218693434 	  0.000000000E+00 	 -4.457450198E+01
+    	  0.7071067812 	  0.0861746391 	  0.7018361145 	  6.610000000E+01 	  6.948335012E+00
+
+  5 	  0.7071067812 	  0.0000000000 	 -0.7071067812 	  0.000000000E+00 	  0.000000000E+00 	Element Tilt:return
+    	  0.0000000000 	  1.0000000000 	  0.0000000000 	  0.000000000E+00 	 -4.500000000E+01
+    	  0.7071067812 	  0.0000000000 	  0.7071067812 	  6.610000000E+01 	  0.000000000E+00
+
+  6 	  1.0000000000 	  0.0000000000 	  0.0000000000 	  0.000000000E+00 	  0.000000000E+00 	
+    	  0.0000000000 	  1.0000000000 	  0.0000000000 	  0.000000000E+00 	  0.000000000E+00
+    	  0.0000000000 	  0.0000000000 	  1.0000000000 	  6.610000000E+01 	  0.000000000E+00
+
+  7 	  1.0000000000 	  0.0000000000 	  0.0000000000 	  0.000000000E+00 	  0.000000000E+00 	
+    	  0.0000000000 	  1.0000000000 	  0.0000000000 	  0.000000000E+00 	  0.000000000E+00
+    	  0.0000000000 	  0.0000000000 	  1.0000000000 	  0.000000000E+00 	  0.000000000E+00
+
+  8 	  1.0000000000 	  0.0000000000 	  0.0000000000 	  0.000000000E+00 	  0.000000000E+00 	KPC070AR.16
+    	  0.0000000000 	  1.0000000000 	  0.0000000000 	  0.000000000E+00 	  0.000000000E+00
+    	  0.0000000000 	  0.0000000000 	  1.0000000000 	 -2.500000000E+00 	  0.000000000E+00
+
+  9 	  1.0000000000 	  0.0000000000 	  0.0000000000 	  0.000000000E+00 	  0.000000000E+00 	LB1199-B
+    	  0.0000000000 	  1.0000000000 	  0.0000000000 	  0.000000000E+00 	  0.000000000E+00
+    	  0.0000000000 	  0.0000000000 	  1.0000000000 	 -7.099000707E+00 	  0.000000000E+00
+
+ 10 	  1.0000000000 	  0.0000000000 	  0.0000000000 	  0.000000000E+00 	  0.000000000E+00 	
+    	  0.0000000000 	  1.0000000000 	  0.0000000000 	  0.000000000E+00 	  0.000000000E+00
+    	  0.0000000000 	  0.0000000000 	  1.0000000000 	 -1.325900071E+01 	  0.000000000E+00
+
+ 11 	  1.0000000000 	  0.0000000000 	  0.0000000000 	  0.000000000E+00 	  0.000000000E+00 	AC508-200-B
+    	  0.0000000000 	  1.0000000000 	  0.0000000000 	  0.000000000E+00 	  0.000000000E+00
+    	  0.0000000000 	  0.0000000000 	  1.0000000000 	 -1.825900071E+01 	  0.000000000E+00
+
+ 12 	  1.0000000000 	  0.0000000000 	  0.0000000000 	  0.000000000E+00 	  0.000000000E+00 	
+    	  0.0000000000 	  1.0000000000 	  0.0000000000 	  0.000000000E+00 	  0.000000000E+00
+    	  0.0000000000 	  0.0000000000 	  1.0000000000 	 -2.645900071E+01 	  0.000000000E+00
+
+ 13 	  1.0000000000 	  0.0000000000 	  0.0000000000 	  0.000000000E+00 	  0.000000000E+00 	The SL-TL telescope
+    	  0.0000000000 	  1.0000000000 	  0.0000000000 	  0.000000000E+00 	  0.000000000E+00
+    	  0.0000000000 	  0.0000000000 	  1.0000000000 	 -3.145900071E+01 	  0.000000000E+00
+
+ 14 	  1.0000000000 	  0.0000000000 	  0.0000000000 	  0.000000000E+00 	  0.000000000E+00 	is exactly 2X
+    	  0.0000000000 	  1.0000000000 	  0.0000000000 	  0.000000000E+00 	  0.000000000E+00
+    	  0.0000000000 	  0.0000000000 	  1.0000000000 	 -3.345900071E+01 	  0.000000000E+00
+
+ 15 	  1.0000000000 	  0.0000000000 	  0.0000000000 	  0.000000000E+00 	  0.000000000E+00 	see Disatnce2 file
+    	  0.0000000000 	  1.0000000000 	  0.0000000000 	  0.000000000E+00 	  0.000000000E+00
+    	  0.0000000000 	  0.0000000000 	  1.0000000000 	 -3.845900071E+01 	  0.000000000E+00
+
+ 16 	  1.0000000000 	  0.0000000000 	  0.0000000000 	  0.000000000E+00 	  0.000000000E+00 	AC508-200-B
+    	  0.0000000000 	  1.0000000000 	  0.0000000000 	  0.000000000E+00 	  0.000000000E+00
+    	  0.0000000000 	  0.0000000000 	  1.0000000000 	 -4.665900071E+01 	  0.000000000E+00
+
+ 17 	  1.0000000000 	  0.0000000000 	  0.0000000000 	  0.000000000E+00 	  0.000000000E+00 	
+    	  0.0000000000 	  1.0000000000 	  0.0000000000 	  0.000000000E+00 	  0.000000000E+00
+    	  0.0000000000 	  0.0000000000 	  1.0000000000 	 -1.406421382E+02 	  0.000000000E+00
+
+ 
+GLOBAL SURFACE CENTER OF CURVATURE POINTS:
+
+Reference Surface: 7
+
+Surf             	X              	Y              	Z
+  1              	-              	-              	- 	
+  2              	-              	-              	- 	
+  3              	-              	-              	- 	Element Tilt
+  4              	-              	-              	- 	
+  5              	-              	-              	- 	Element Tilt:return
+  6              	-              	-              	- 	
+  7              	-              	-              	- 	
+  8 	  0.0000000000 	  0.0000000000 	-105.8600000000 	KPC070AR.16
+  9 	  0.0000000000 	  0.0000000000 	-212.0790007075 	LB1199-B
+ 10 	  0.0000000000 	  0.0000000000 	191.7209992925 	
+ 11 	  0.0000000000 	  0.0000000000 	-152.2590007075 	AC508-200-B
+ 12 	  0.0000000000 	  0.0000000000 	 82.7409992925 	
+ 13 	  0.0000000000 	  0.0000000000 	483.7409992925 	The SL-TL telescope
+ 14 	  0.0000000000 	  0.0000000000 	-548.6590007075 	is exactly 2X
+ 15 	  0.0000000000 	  0.0000000000 	-147.6590007075 	see Disatnce2 file
+ 16 	  0.0000000000 	  0.0000000000 	 87.3409992925 	AC508-200-B
+ 17 	  0.0000000000 	  0.0000000000 	-27.4061792645 	
+ 
+ELEMENT VOLUME DATA:
+
+For centered elements with plane or spherical circular faces, exact
+volumes are computed by assuming edges are squared up to the larger
+of the front and back radial aperture.
+
+For all other elements, approximate volumes are numerically integrated
+to 0.1% accuracy. Zero volume means the volume cannot be accurately computed.
+
+Single elements that are duplicated in the Lens Data Editor
+for ray tracing purposes may be listed more than once yielding
+incorrect total mass estimates.
+
+                            	 Volume cc   	Density g/cc       	Mass g
+Element surf   7 to 8   	      8.262455 	      2.510000 	     20.738763
+Element surf   9 to 10  	      9.287411 	      2.510000 	     23.311400
+Element surf  11 to 12  	     11.144373 	      3.768000 	     41.991999
+Element surf  12 to 13  	     12.520582 	      3.369000 	     42.181840
+Element surf  14 to 15  	     12.520582 	      3.369000 	     42.181840
+Element surf  15 to 16  	     11.144373 	      3.768000 	     41.991999
+Total Mass:                                           	    212.397842
+ 
+F/# DATA:
+
+F/# calculations consider vignetting factors and ignore surface apertures.
+
+     Wavelength:	     	    0.920000    	
+#	            Field       	Tan       	Sag
+1	        0.0000 (deg):	  22.1676 	  22.5629
+ 
+CARDINAL POINTS:
+
+Object space positions are measured with respect to surface 1.
+Image space positions are measured with respect to the image surface.
+The index in both the object space and image space is considered.
+
+                                 	Object Space           	Image Space
+W = 	0.920000	(Primary)
+Focal Length          : 	         -99.267733 	         -99.267733
+Focal Planes          : 	          13.068221 	           0.933981
+Principal Planes      : 	         112.335954 	         100.201714
+Anti-Principal Planes : 	         -86.199512 	         -98.333753
+Nodal Planes          : 	         -86.199512 	         -98.333753
+Anti-Nodal Planes     : 	         112.335954 	         100.201714
+ 
+PHYSICAL OPTICS PROPAGATION SETTINGS SUMMARY:
+
+ OBJ STANDARD                    
+Use Rays To Propagate To Next Surface  : Off
+Recompute Pilot Beam                   : Off
+Do Not Rescale Beam Size Using Ray Data: Off
+Use Angular Spectrum Propagator        : Off
+Use X-Axis Reference                   : Off
+Output Pilot Radius                    : Best Fit
+   1 STANDARD                    
+Use Rays To Propagate To Next Surface  : Off
+Recompute Pilot Beam                   : Off
+Do Not Rescale Beam Size Using Ray Data: Off
+Use Angular Spectrum Propagator        : Off
+Use X-Axis Reference                   : Off
+Output Pilot Radius                    : Best Fit
+   2 COORDBRK                    
+Use Rays To Propagate To Next Surface  : Off
+Recompute Pilot Beam                   : Off
+Do Not Rescale Beam Size Using Ray Data: Off
+Use Angular Spectrum Propagator        : Off
+Use X-Axis Reference                   : Off
+Output Pilot Radius                    : Best Fit
+   3 COORDBRK        Element Tilt
+Use Rays To Propagate To Next Surface  : Off
+Recompute Pilot Beam                   : Off
+Do Not Rescale Beam Size Using Ray Data: Off
+Use Angular Spectrum Propagator        : Off
+Use X-Axis Reference                   : Off
+Output Pilot Radius                    : Best Fit
+   4 STANDARD                    
+Use Rays To Propagate To Next Surface  : Off
+Recompute Pilot Beam                   : Off
+Do Not Rescale Beam Size Using Ray Data: Off
+Use Angular Spectrum Propagator        : Off
+Use X-Axis Reference                   : Off
+Output Pilot Radius                    : Best Fit
+   5 COORDBRK Element Tilt:return
+Use Rays To Propagate To Next Surface  : Off
+Recompute Pilot Beam                   : Off
+Do Not Rescale Beam Size Using Ray Data: Off
+Use Angular Spectrum Propagator        : Off
+Use X-Axis Reference                   : Off
+Output Pilot Radius                    : Best Fit
+   6 COORDBRK                    
+Use Rays To Propagate To Next Surface  : Off
+Recompute Pilot Beam                   : Off
+Do Not Rescale Beam Size Using Ray Data: Off
+Use Angular Spectrum Propagator        : Off
+Use X-Axis Reference                   : Off
+Output Pilot Radius                    : Best Fit
+   7 STANDARD                    
+Use Rays To Propagate To Next Surface  : Off
+Recompute Pilot Beam                   : Off
+Do Not Rescale Beam Size Using Ray Data: Off
+Use Angular Spectrum Propagator        : Off
+Use X-Axis Reference                   : Off
+Output Pilot Radius                    : Best Fit
+   8 STANDARD         KPC070AR.16
+Use Rays To Propagate To Next Surface  : Off
+Recompute Pilot Beam                   : Off
+Do Not Rescale Beam Size Using Ray Data: Off
+Use Angular Spectrum Propagator        : Off
+Use X-Axis Reference                   : Off
+Output Pilot Radius                    : Best Fit
+   9 STANDARD            LB1199-B
+Use Rays To Propagate To Next Surface  : Off
+Recompute Pilot Beam                   : Off
+Do Not Rescale Beam Size Using Ray Data: Off
+Use Angular Spectrum Propagator        : Off
+Use X-Axis Reference                   : Off
+Output Pilot Radius                    : Best Fit
+  10 STANDARD                    
+Use Rays To Propagate To Next Surface  : Off
+Recompute Pilot Beam                   : Off
+Do Not Rescale Beam Size Using Ray Data: Off
+Use Angular Spectrum Propagator        : Off
+Use X-Axis Reference                   : Off
+Output Pilot Radius                    : Best Fit
+  11 STANDARD         AC508-200-B
+Use Rays To Propagate To Next Surface  : Off
+Recompute Pilot Beam                   : Off
+Do Not Rescale Beam Size Using Ray Data: Off
+Use Angular Spectrum Propagator        : Off
+Use X-Axis Reference                   : Off
+Output Pilot Radius                    : Best Fit
+  12 STANDARD                    
+Use Rays To Propagate To Next Surface  : Off
+Recompute Pilot Beam                   : Off
+Do Not Rescale Beam Size Using Ray Data: Off
+Use Angular Spectrum Propagator        : Off
+Use X-Axis Reference                   : Off
+Output Pilot Radius                    : Best Fit
+  13 STANDARD The SL-TL telescope
+Use Rays To Propagate To Next Surface  : Off
+Recompute Pilot Beam                   : Off
+Do Not Rescale Beam Size Using Ray Data: Off
+Use Angular Spectrum Propagator        : Off
+Use X-Axis Reference                   : Off
+Output Pilot Radius                    : Best Fit
+  14 STANDARD       is exactly 2X
+Use Rays To Propagate To Next Surface  : Off
+Recompute Pilot Beam                   : Off
+Do Not Rescale Beam Size Using Ray Data: Off
+Use Angular Spectrum Propagator        : Off
+Use X-Axis Reference                   : Off
+Output Pilot Radius                    : Best Fit
+  15 STANDARD  see Disatnce2 file
+Use Rays To Propagate To Next Surface  : Off
+Recompute Pilot Beam                   : Off
+Do Not Rescale Beam Size Using Ray Data: Off
+Use Angular Spectrum Propagator        : Off
+Use X-Axis Reference                   : Off
+Output Pilot Radius                    : Best Fit
+ STO STANDARD         AC508-200-B
+Use Rays To Propagate To Next Surface  : Off
+Recompute Pilot Beam                   : Off
+Do Not Rescale Beam Size Using Ray Data: Off
+Use Angular Spectrum Propagator        : Off
+Use X-Axis Reference                   : Off
+Output Pilot Radius                    : Best Fit
+ IMA STANDARD                    
+Use Rays To Propagate To Next Surface  : Off
+Recompute Pilot Beam                   : Off
+Do Not Rescale Beam Size Using Ray Data: Off
+Use Angular Spectrum Propagator        : Off
+Use X-Axis Reference                   : Off
+Output Pilot Radius                    : Best Fit
+ 
+FILES USED:
+
+Zemax File
+  just_scanlens.ZMX
+Session File
+  just_scanlens.ZDA
+Glass Catalogs
+  SCHOTT.AGF
+  INFRARED.AGF
+  MISC.AGF
+Coating Data
+  COATING.DAT
+  THORB.ZEC
+  THORBSLAH64.ZEC
+ABg Data
+  ABG_DATA.DAT

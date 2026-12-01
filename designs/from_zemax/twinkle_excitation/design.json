@@ -6,7 +6,7 @@
  "wavelengths_um": [
   0.92
  ],
- "raycrafter": "cannot load it yet: RayCrafter has no mirrors",
+ "raycrafter": "the dev branch refuses it: tilted galvos (raycrafter #168, #151)",
  "zemax_version": "OpticStudio 22.2.1",
  "optiland_version": "0.6.3",
  "source": "https://github.com/BrainCOGS/Microscope/tree/b9e40b9a5b3840203f54d78f5532f09e14fbfb07/zemax",

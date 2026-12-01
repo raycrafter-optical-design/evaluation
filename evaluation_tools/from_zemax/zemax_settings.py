@@ -1,0 +1,205 @@
+"""What make_zemax_reference.py does for a design: its settings, and the analyses they ask for.
+
+No Zemax here, and only the standard library, so it can be read and tested anywhere.
+"""
+
+from __future__ import annotations
+
+import json
+import math
+import re
+from pathlib import Path
+from typing import Any
+
+from evaluation_tools.from_raycrafter.export_record import record_problems
+
+REPO_ROOT = Path(__file__).resolve().parents[2]
+DESIGNS = [REPO_ROOT / "designs" / kind for kind in ("from_zemax", "from_raycrafter")]
+OUTPUT_FOLDER = "Zemax_reference_output"
+SETTINGS_FILE = "zemax_analyses.json"
+PRIMARY = 1  # wavelength number; the run stops if it is not the file's primary one
+FIELD_UNITS = {"Angle": "deg", "ObjectHeight": "mm"}  # by Zemax's name of the field type
+
+
+def hexapolar_pupil(rings: int) -> tuple[list[float], list[float]]:
+    """Pupil points: the centre, then ``6 r`` points on ring ``r``, the first at +x.
+
+    Returns
+    -------
+    tuple of list of float
+        Normalised ``px`` and ``py``. Never beyond the pupil's edge, whatever the rounding.
+    """
+    px, py = [0.0], [0.0]
+    for ring in range(1, rings + 1):
+        radius = ring / rings
+        for step in range(6 * ring):
+            angle = 2.0 * math.pi * step / (6 * ring)
+            px.append(max(-1.0, min(1.0, radius * math.cos(angle))))
+            py.append(max(-1.0, min(1.0, radius * math.sin(angle))))
+    return px, py
+
+
+def angle_label(angle_deg: float) -> str:
+    """An angle as it goes in folder names: ``+4``, ``-8``, ``+0``, ``+2p75``."""
+    angle_deg = angle_deg + 0.0 if angle_deg else 0.0  # no "-0"
+    return f"{angle_deg:+g}".replace(".", "p")
+
+
+def chosen_configurations(angles_deg: list[float], wanted_deg: list[float]) -> list[int]:
+    """The number (from 1) of the first configuration at each wanted angle.
+
+    Raises
+    ------
+    ValueError
+        If no configuration has one of the angles.
+    """
+    chosen = []
+    for wanted in wanted_deg:
+        matches = [i for i, angle in enumerate(angles_deg, 1) if abs(angle - wanted) < 1e-9]
+        if not matches:
+            raise ValueError(f"no configuration at {wanted:g} deg; the file has {angles_deg}")
+        chosen.append(matches[0])
+    return chosen
+
+
+def without_folder(text: str) -> str:
+    """Zemax's text with the folder taken out of every path of the PC (``prescription.txt`` names
+    several), leaving the file names."""
+    return re.sub(r"(?m)\b[A-Za-z]:\\[^\r\n]*\\([^\\\r\n]+)", r"\1", text)
+
+
+def find_design(name: str) -> Path:
+    """The folder of a design of either kind."""
+    matches = [parent / name for parent in DESIGNS if (parent / name).is_dir()]
+    if len(matches) != 1:
+        raise SystemExit(f"{len(matches)} designs are called {name!r}.")
+    return matches[0]
+
+
+def load_settings(design_dir: Path) -> dict[str, Any]:
+    """Read and check a design's ``zemax_analyses.json``."""
+    path = design_dir / SETTINGS_FILE
+    if not path.exists():
+        raise SystemExit(f"{path} is missing: it says which analyses to do.")
+    settings = json.loads(path.read_text(encoding="utf-8"))
+    if not (design_dir / settings["zmx"]).exists():
+        raise SystemExit(f"{design_dir / settings['zmx']} is missing.")
+    problems = record_problems(design_dir) if "as_exported" in settings else []
+    if problems:
+        raise SystemExit(f"{design_dir.name}: " + "; ".join(problems) + ". Nothing was analysed.")
+    return settings
+
+
+def planned_systems(settings: dict[str, Any]) -> list[str]:
+    """The names of the systems the settings ask for, in the order they are done."""
+    names = []
+    if "as_authored" in settings:
+        names.append("as_authored")
+        if settings["as_authored"].get("also_flat_image"):
+            names.append("as_authored_flat_image")
+    if "field_sweep" in settings:
+        names.append("field_sweep")
+        if settings["field_sweep"].get("also_flat_image"):
+            names.append("field_sweep_flat_image")
+    if "as_exported" in settings:
+        names.append("as_exported")
+    return names
+
+
+def for_field(value: Any, field: int) -> Any:
+    """A setting that may be one value, or a list with one for each field (numbered from 1)."""
+    return value[field - 1] if isinstance(value, list) else value
+
+
+def without_skipped(analyses: list[tuple], sampling: dict[str, Any]) -> list[tuple]:
+    """The analyses but for those the settings name under ``skip``."""
+    return [each for each in analyses if each[0] not in sampling.get("skip", [])]
+
+
+def beam_analyses(sampling: dict[str, Any], field: int) -> list[tuple[str, str, dict[str, Any]]]:
+    """The analyses done for one beam: (file name, Zemax's name, settings)."""
+    one = {"Field": field, "Wavelength": PRIMARY}
+    pupil = {"SampleSize": sampling["fft_pupil"]}
+    analyses = [
+        (
+            "spot",
+            "StandardSpot",
+            {**one, "Pattern": "Hexapolar", "ReferTo": "Centroid", "RayDensity": 12},
+        ),
+        ("ray_fan", "RayFan", {**one, "NumberOfRays": 50}),
+        ("opd_fan", "OpticalPathFan", {**one, "NumberOfRays": 50}),
+        ("wavefront_map", "WavefrontMap", {**one, "Sampling": sampling["wavefront_map"]}),
+        (
+            "zernike_standard",
+            "ZernikeStandardCoefficients",
+            {
+                **one,
+                "SampleSize": sampling.get("zernike_pupil", sampling["fft_pupil"]),
+                "MaximumNumberOfTerms": 37,
+            },
+        ),
+        ("fft_mtf", "FftMtf", {**one, **pupil, "MaximumFrequency": sampling["mtf_max_per_mm"]}),
+        (
+            "huygens_psf",
+            "HuygensPsf",
+            {
+                **one,
+                "PupilSampleSize": sampling["huygens_pupil"],
+                "ImageSampleSize": sampling["huygens_image"],
+                "ImageDelta": for_field(sampling["huygens_image_delta_um"], field),
+            },
+        ),
+    ]
+    return without_skipped(analyses, sampling)
+
+
+def field_analyses(sampling: dict[str, Any]) -> list[tuple[str, str, dict[str, Any]]]:
+    """The analyses that scan the fields: (file name, Zemax's name, settings)."""
+    wave = {"Wavelength": PRIMARY}
+    rms = {**wave, "RayDensity": "RayDens_12", "Method": "GaussQuad", "ReferTo": "Centroid"}
+    sweep = {**rms, "FieldDensity": "FieldDens_20", "Orientation": "Plus_Y"}
+    focus = {
+        **rms,
+        "FocusDensity": "FocusDens_50",
+        "MinimumFocus": -sampling["focus_range_mm"],
+        "MaximumFocus": sampling["focus_range_mm"],
+    }
+    analyses = [
+        (
+            "field_curvature_distortion_f_tan",
+            "FieldCurvatureAndDistortion",
+            {**wave, "Distortion": "F_TanTheta"},
+        ),
+        (
+            "field_curvature_distortion_f_theta",
+            "FieldCurvatureAndDistortion",
+            {**wave, "Distortion": "F_Theta"},
+        ),
+        ("grid_distortion", "GridDistortion", {**wave}),
+        ("rms_spot_vs_field", "RMSField", {**sweep, "Data": "SpotRadius"}),
+        ("rms_wavefront_vs_field", "RMSField", {**sweep, "Data": "Wavefront"}),
+        ("strehl_vs_field", "RMSField", {**sweep, "Data": "StrehlRation"}),  # Zemax's spelling
+        ("rms_spot_vs_focus", "RMSFocus", {**focus, "Data": "SpotRadius"}),
+        ("seidel", "SeidelCoefficients", {**wave}),
+    ]
+    return without_skipped(analyses, sampling)
+
+
+def list_plan(design_dir: Path, settings: dict[str, Any]) -> None:
+    """Print what would be done, without Zemax."""
+    print(f"{design_dir.name}: {settings['zmx']} -> {design_dir / OUTPUT_FOLDER}")
+    sampling = settings["sampling"]
+    for name in planned_systems(settings):
+        print(f"  {name}")
+        if name.startswith("as_authored"):
+            print("    numbers, rays and surfaces: every configuration")
+            values, unit = settings["as_authored"]["detailed_angles_deg"], "deg"
+        else:
+            print("    scans:", ", ".join(a[0] for a in field_analyses(sampling)))
+            if name == "as_exported":
+                values = settings[name]["fields_y"]
+                unit = FIELD_UNITS[settings[name]["field_type"]]
+            else:
+                values, unit = settings["field_sweep"]["fields_y_deg"], "deg"
+        print("    at", ", ".join(f"{value:g}" for value in values), f"{unit}:", end=" ")
+        print(", ".join(a[0] for a in beam_analyses(sampling, 1)))

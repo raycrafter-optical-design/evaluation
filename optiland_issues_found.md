@@ -593,6 +593,73 @@ for name in ("SF5", "SF10"):
 
 **Workaround:** RayCrafter, `core/zmx_export.py`, `set_glass_catalogues` and `set_paraxial_opd_mode`.
 
+## 18. Distortion analyses treat object heights in mm as field angles in degrees — CONFIRMED in Zemax
+
+**Tracked in:** [#44](https://github.com/raycrafter-optical-design/evaluation/issues/44)
+
+**Upstream:** not filed (checked 2026-12-01 on Optiland 0.6.3 and `main` cd0a7569).
+
+**Symptom:** with object-height fields, `GridDistortion` and `Distortion` default to `f-tan`, which computes `tan(H * radians(max_field))`. `max_field` is a length in mm there, so the ideal grid is bent: a perfect (paraxial) lens with an object height of 20 mm reports 2.04 % `f-tan` distortion, and `f-theta` reports 0. On two achromats imaging a point object (object heights 0 and 5 mm) `f-tan` gives 0.278 % and `f-theta` 0.151 %. OpticStudio 2024 R1.03 gives -0.1508 % at the corner of its grid, with a predicted image position of 1.85510 mm (near-axis magnification times the object height), so `f-theta` is right.
+
+**Cause:** `optiland/analysis/distortion_strategies/model.py`, `RotationalDistortionModel._project` and `fit` (and `AffineDistortionModel._project`). Unchanged on `main`. Treating object heights as lengths (linear) in both reproduces Zemax: 0.1508 % on the achromats and 0 for the ideal lens at every height.
+
+The reproductions, the Zemax numbers and a draft report are in issue #44.
+
+## 24. `GridDistortion` and `FieldCurvature` read global axes, so are wrong after a fold — CONFIRMED against Zemax
+
+**Tracked in:** no issue yet.
+
+**Upstream:** [#1210](https://github.com/optiland/optiland/issues/1210) is about folded systems in general and does not name these two. #48 (closed) was another fault of `GridDistortion`.
+
+**Symptom:** on a system folded by 90 degrees, with no warning, `GridDistortion` gives about 100 % and `FieldCurvature` gives 0. On the TWINKLE scan lens (`field_sweep_flat_image`) Zemax's largest grid distortion is 2.0594 % and its focus shifts at 11 degrees are 0.913 and 1.745 mm; Optiland gives 100 % and 0. `Distortion` is right to 2e-10 %, as it uses y only, which the fold leaves alone.
+
+**Cause:** both take the rays' global x, y, z and directions on the image surface as if it faced along global z. After the fold the image lies in global y and z, so `xr` is 0 everywhere. The same rays, taken into the image surface's own axes, give Zemax's focus shifts to 2e-5 mm (`compare_optiland.py`).
+
+**Repro** (stock Optiland 0.6.3; one lens, with and without a 45 degree mirror, optically the same):
+
+```python
+import numpy as np
+from optiland import analysis
+from optiland.optic import Optic
+
+
+def build(fold):
+    o = Optic()
+    o.surfaces.add(index=0, thickness=np.inf)
+    o.surfaces.add(index=1, x=0, y=0, z=0, is_stop=True)
+    o.surfaces.add(index=2, z=10, radius=60, material="N-BK7")
+    o.surfaces.add(index=3, z=14, radius=-60)
+    if fold:
+        o.surfaces.add(index=4, z=30, ry=np.pi / 4, material="mirror")
+        o.surfaces.add(index=5, z=30, x=-41.5, ry=-np.pi / 2)
+    else:
+        o.surfaces.add(index=4, z=71.5)
+    o.set_aperture("EPD", 5)
+    o.fields.set_type("angle")
+    o.fields.add(y=0)
+    o.fields.add(y=5)
+    o.wavelengths.add(0.587, is_primary=True)
+    return o
+
+
+for fold in (False, True):
+    o = build(fold)
+    print(float(analysis.GridDistortion(o).data["max_distortion"]))  # 0.217, then 99.4
+    print(
+        [float(np.ravel(a)[-1]) for a in analysis.FieldCurvature(o).data[0]]
+    )  # -0.651, -0.396, then 0, 0
+```
+
+---
+
+## Meanings that differ from Zemax's (not bugs), found with the TWINKLE lenses
+
+- **RMS wavefront:** `OPD.rms()` and `RmsWavefrontErrorVsField` keep piston and tilt, and weigh hexapolar rays equally. Zemax's default removes piston and tilt. On the scan lens axis: 0.157 against 0.0730 waves. From Optiland's OPD, with Zemax's meaning: 0.0730.
+- **Strehl:** `FFTPSF` and `HuygensPSF` include light the glass absorbs. The tube lens is perfect to 2.5e-5 waves and gives 0.99817, its glass transmission (0.99817). Divided by it, 1.0000.
+- **RMS spot:** equal weights on hexapolar rings overweight the pupil's edge (8 % on the scan lens at 6 rings).
+
+---
+
 ## Smaller observations / things that were *not* bugs
 
 - **UTF-16 `.ZMX` files load fine.** I transcoded to UTF-8 preemptively, but `load_zemax_file` reads the original UTF-16 file directly (21 surfaces). The transcode step in `load_system.py` can be removed.

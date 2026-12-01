@@ -1,0 +1,74 @@
+# Running Zemax: `make_zemax_reference.py`
+
+Writes `Zemax_reference_output/` in a design's folder, the same way for every design, whether it is in
+`designs/from_zemax/` or `designs/from_raycrafter/`. Run it on
+the Windows PC with OpticStudio. First run on 2026-12-01
+(OpticStudio 2024 R1.03). It works in a temporary folder and copies the result at the end.
+
+## Run it
+
+Close any OpticStudio window (the script uses a licence seat), wait for Dropbox to finish, then in
+PowerShell:
+
+```
+cd "<project folder>\evaluation\evaluation_tools\from_zemax"
+
+uv run make_zemax_reference.py --check                      # 1. connects, prints versions, stops
+uv run make_zemax_reference.py twinkle_tube_lens --list     # 2. what it will do (no Zemax needed)
+uv run make_zemax_reference.py twinkle_tube_lens            # 3. the simpler design first
+uv run make_zemax_reference.py twinkle_scan_lens            # 4. then the other
+```
+
+Go on to the next step only if the one before worked. `uv` installs what is needed the first time,
+in an environment of its own. Expect some minutes per design.
+
+At the end it lists every step that failed and every warning; both are also in `run.json`, and the
+tracebacks are in `run.log`. One failed step does not stop the rest. Wait for Dropbox again, then
+hand over the folder. Nothing needs reading off by hand.
+
+## Designs made in RayCrafter
+
+The same command; the name is enough. Their `.zmx` were exported on another PC and need no RayCrafter
+here. **They have not been run yet**, so start with the smallest:
+
+```
+uv run make_zemax_reference.py 250mm_TL_achro_obj_at_infinity --list
+uv run make_zemax_reference.py 250mm_TL_achro_obj_at_infinity
+uv run make_zemax_reference.py simple_paraxial_microscope            # object heights
+uv run make_zemax_reference.py Gallilean_beam_expander               # afocal, one field
+uv run make_zemax_reference.py 100mm_TL_asphere_obj_at_infinity 100mm_TL_biconvex_obj_at_infinity
+uv run make_zemax_reference.py Galilean_telescope keplarian_telescope keplarian_telescope_no_eye
+```
+
+The last two lines take longest (up to 2048 x 2048 pupil points). If it says that a file **has
+changed since the export** or **is not the file that was exported**, nothing is analysed: wait for
+Dropbox, and if it says so again, the design has to be exported again on the other PC. Do not save
+over the `.zmx` in OpticStudio.
+
+A **warning** starting `as_exported:` means that Zemax read the file differently from what the design
+says (aperture, fields, wavelength, afocal image space). That is a result: keep it.
+
+## If something fails
+
+- **"Zemax has no data for: BK7 ..."**: that glass is not in the catalogues of this PC. Nothing was
+  analysed, on purpose. Find the catalogue that has it, or say so; do not substitute another glass.
+- **Connection or licence error**: send the output. It needs a licence that allows the ZOS-API.
+- **Any other `FAILED`**: send `run.log`. Usually one name to correct.
+- To run again: add `--overwrite`. Files of the earlier run with the same name are replaced; any
+  that are left over are listed.
+
+## A new design
+
+Write its `zemax_analyses.md` (what and why) and `zemax_analyses.json` (settings):
+
+| Key | What |
+|---|---|
+| `zmx` | the file |
+| `as_authored.angle_surface` | the coordinate break the configurations turn (its tilt about x) |
+| `as_authored.detailed_angles_deg` | the angles that get maps, PSF and MTF |
+| `field_sweep` | leave out if the file has its own fields. `configuration` with the galvo straight, `galvo_surface`, `set_thickness_mm`, `stop_surface`, `fields_y_deg`, `also_flat_image` |
+| `as_exported` | designs made in RayCrafter, instead of the three above: the field type, fields, aperture, wavelengths and afocal setting Zemax should find in the file |
+| `sampling` | rings of rays, pupil and image sampling, MTF range, focus range. Optional: `skip` (names of analyses), `zernike_pupil`. `huygens_image_delta_um` may be a list, one for each field |
+
+A design with its own fields and one configuration (SMOD4.5, `twinkle_collection`) needs a small
+addition to the script first: `as_authored` takes its one field on axis only.

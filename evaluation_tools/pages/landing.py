@@ -53,11 +53,14 @@ and each one lists where it stands upstream in
 <a href="https://github.com/optiland/optiland/issues/1248">#1248</a> and a comment on
 <a href="https://github.com/optiland/optiland/issues/865">#865</a>).</p>
   <p>RayCrafter is also run on made-in-Zemax designs it can load, and compared in its own column.
+  What is tested is RayCrafter's development branch (<code>dev</code>), not the release on PyPI, so
+  it may do things the release does not yet do.
   RayCrafter does its own calculating: this repository calls it, at a recorded version, and repeats
   none of it.</p>
   <p>Each design folder holds the design itself (the Zemax export, or the RayCrafter project), a
-  <code>Zemax_reference_output/</code> folder (what we must match), the analyses of each tool with a
-  README listing every file, and the generated page in <code>HTML_summary/</code>.</p>
+  <code>Zemax_reference_output/</code> folder (what we must match: our own Zemax run, where it has
+  been done), <code>Authors_reference_output/</code> (Zemax output that came with the design), the
+  analyses of each tool with a README listing every file, and the generated page in <code>HTML_summary/</code>.</p>
 </section>
 
 <section id="designs">

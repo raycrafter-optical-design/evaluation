@@ -12,9 +12,9 @@
 
 <section id="cmp-scan">
   <div class="title-row"><h2>Zemax angle scan: PSF width and focus shift</h2><span class="chip bad">Blocked in Optiland</span></div>
-  <p>The TWINKLE authors scanned the galvo from −10° to +10° in 0.5° steps and, at each angle, a Huygens PSF through focus in 0.1 µm steps (MATLAB driving the Zemax API; script in <code>Zemax_reference_output/</code>). They squared the PSF for two-photon excitation and measured radial FWHM, axial FWHM and the focus position. Values below are read from the vector markers of the MATLAB plot (digitised, not Zemax numeric output).</p>
+  <p>The TWINKLE authors scanned the galvo from −10° to +10° in 0.5° steps and, at each angle, a Huygens PSF through focus in 0.1 µm steps (MATLAB driving the Zemax API; script in <code>Authors_reference_output/</code>). They squared the PSF for two-photon excitation and measured radial FWHM, axial FWHM and the focus position. Values below are read from the vector markers of the MATLAB plot (digitised, not Zemax numeric output).</p>
   <div class="pair">
-    <figure><div class="plate"><img src="../Zemax_reference_output/FieldCurvatureAndFWHM_vs_angle.png" alt="Zemax: field curvature, radial FWHM and axial FWHM against galvo angle"></div><figcaption>Zemax plot as supplied by the authors.</figcaption></figure>
+    <figure><div class="plate"><img src="../Authors_reference_output/FieldCurvatureAndFWHM_vs_angle.png" alt="Zemax: field curvature, radial FWHM and axial FWHM against galvo angle"></div><figcaption>Zemax plot as supplied by the authors.</figcaption></figure>
     <figure><div class="plate"><img src="../optiland_analysis/figs/zemax_scan_curves.png" alt="The same three curves redrawn from the digitised markers"></div><figcaption>The same markers redrawn from the SVG vertices.</figcaption></figure>
   </div>
   <p>On axis the two-photon radial FWHM is 0.77 µm and the axial FWHM 5.1 µm; both grow to 1.35 and 7.8 µm at ±10°. Focus moves by about ±0.4 µm.</p>

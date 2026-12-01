@@ -4,7 +4,7 @@ Starting point: the TWINKLE paper (PLOS ONE, "Teaching advanced methods in neuro
 that optimising beyond the Zemax GUI needs the Zemax API. Their MATLAB script scans lens spacing
 and lens types, and the PSF scan behind their Fig 2 reloads the file, sets the galvo tilt, moves
 the image plane and saves a Huygens PSF for every one of about 16,000 (angle, z) points.
-(`designs/from_zemax/twinkle_excitation/Zemax_reference_output/MATLABStandaloneApplication.m`.)
+(`designs/from_zemax/twinkle_excitation/Authors_reference_output/MATLABStandaloneApplication.m`.)
 These are ideas for discussion, not decisions.
 
 ## What the evaluation says about where optimising can start

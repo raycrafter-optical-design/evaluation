@@ -8,7 +8,7 @@ Writes ``optiland_analysis/results.json``, figures in ``optiland_analysis/figs/`
 generated ``comparison.json`` (the verdict rows) next to ``design.json``.
 
 What Zemax gives us to compare with is whatever is stored in the ``.ZMX`` itself, plus any plots
-in ``Zemax_reference_output/``. The ZMX stores, for every surface whose semi-diameter is
+in ``Authors_reference_output/``. The ZMX stores, for every surface whose semi-diameter is
 "automatic", the value Zemax computed from its own ray trace. We re-trace with Optiland and
 compare the largest ray radius on each of those surfaces. That checks the geometry, tilts,
 glasses and ray tracing of the whole chain, surface by surface.
@@ -466,7 +466,7 @@ def relative_illumination_checks(op, design_dir: Path, results: dict) -> None:
     Zemax's curve includes sampling ripple of a few percent and cos-law terms, so we compare
     where the curve falls through 50 % and reaches zero, plus the mean difference.
     """
-    svg = design_dir / "Zemax_reference_output" / "RelativeIllumination.svg"
+    svg = design_dir / "Authors_reference_output" / "RelativeIllumination.svg"
     if not svg.exists():
         return
     curve = digitise_svg.relative_illumination_curve(svg)
@@ -533,7 +533,7 @@ def relative_illumination_checks(op, design_dir: Path, results: dict) -> None:
 
 def digitise_scan_curves(design_dir: Path, results: dict) -> None:
     """Store the Zemax angle-scan curves (excitation designs) in ``zemax_digitised.json``."""
-    svg = design_dir / "Zemax_reference_output" / "FieldCurvatureAndFWHM_vs_angle.svg"
+    svg = design_dir / "Authors_reference_output" / "FieldCurvatureAndFWHM_vs_angle.svg"
     if svg.exists():
         curves = digitise_svg.scan_curves(svg)
         curves["note"] = (
@@ -618,7 +618,7 @@ def main(design_dir: Path) -> None:
             "note": "Read from the vertices of RelativeIllumination.svg. Digitised, not Zemax numeric output.",
         }
     if digitised:
-        digitised_path = design_dir / "Zemax_reference_output" / "zemax_digitised.json"
+        digitised_path = design_dir / "Authors_reference_output" / "zemax_digitised.json"
         digitised_path.write_text(json.dumps(digitised, indent=1), encoding="utf-8")
     (optiland_output.OUT / "results.json").write_text(
         json.dumps(results, indent=1), encoding="utf-8"

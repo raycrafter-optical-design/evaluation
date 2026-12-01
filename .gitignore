@@ -88,3 +88,6 @@ venv/
 # Leftover from before the repo was set up (old README and page); superseded by designs/
 /evaluation/
 .DS_Store
+
+# Zemax writes an archive beside every system it saves; system.zmx is what is used
+designs/**/Zemax_reference_output/**/*.ZDA

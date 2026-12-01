@@ -69,7 +69,7 @@ def set_fields(bench: Bench, angles_deg: list[float], wavelengths_nm: list[float
 def footprint_numbers(bench: Bench, element_index: int, angles_deg: list[float]) -> dict:
     """The numbers Zemax prints on its footprint diagrams: the extremes on the back aperture
     over every field, and on the image plane for the first wavelength's fields."""
-    back = bench.back_aperture_footprint(element_index=element_index)
+    back = bench.back_aperture_footprint(element=element_index)
     rim_x = np.concatenate([each.rim_x for each in back.field_footprints])
     rim_y = np.concatenate([each.rim_y for each in back.field_footprints])
     primary = range(len(angles_deg))  # the first wavelength's fields come first

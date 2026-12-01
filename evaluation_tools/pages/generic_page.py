@@ -5,7 +5,8 @@ prose with placeholders). This module wraps it in the shared page frame (``page_
 head, contents rail, header, footer, 3D viewer script) and fills the placeholders from
 ``optiland_analysis/results.json``, ``comparison.json`` and ``design.json``.
 
-Placeholders in the template: ``@@TALLY@@``, ``@@VERDICT_ROWS@@``, ``@@EXCLUDED@@``,
+Placeholders in the template: ``@@ZEMAX_RUN@@`` (the comparison with our own Zemax run, see
+``zemax_run.py``; its verdicts are then the design's), ``@@TALLY@@``, ``@@VERDICT_ROWS@@``, ``@@EXCLUDED@@``,
 ``@@LENS_ROWS@@``, ``@@SD_ROWS@@`` and ``$GENERATED``.
 """
 
@@ -17,6 +18,7 @@ from datetime import date
 from pathlib import Path
 
 from evaluation_tools.designs import load_json
+from evaluation_tools.pages import zemax_run
 from evaluation_tools.pages.comparison import (
     evaluate_rows,
     format_value,
@@ -27,6 +29,13 @@ from evaluation_tools.pages.comparison import (
 from evaluation_tools.pages.upstream_links import link_upstream_issues, upstream_links_html
 
 FRAME_PATH = Path(__file__).with_name("page_wrapper.html")
+AUTHORS_SOURCE = (
+    "the <code>.ZMX</code> file and the plots in <code>Authors_reference_output/</code>"
+)
+OUR_RUN_SOURCE = (
+    "our own Zemax run in <code>Zemax_reference_output/</code>, and for the stored "
+    "semi-diameters from the <code>.ZMX</code> file"
+)
 
 
 def excluded_html(results: dict) -> str:
@@ -108,18 +117,22 @@ def navigation_html(body: str) -> str:
     return "\n".join(items)
 
 
-def meta_html(design: dict, results: dict) -> str:
-    """The row of small facts under the title."""
+def meta_html(design: dict, results: dict, run: dict | None) -> str:
+    """The row of small facts under the title; ``run`` is our own Zemax run, if any."""
     wavelengths = ", ".join(f"{w:g}" for w in results["wavelengths_um"])
     fields = ", ".join(f"{f:g}" for f in results["fields_deg"])
     parts = [
         f"optiland <b>{html.escape(design['optiland_version'])}</b>",
         f"λ <b>{wavelengths} µm</b>",
-        f"Zemax <b>{html.escape(design['zemax_version'])}</b>",
+        f"Zemax <b>{html.escape(design['zemax_version'])}</b>" + (" (file)" if run else ""),
         f"EPD <b>{results['EPD_mm']:g} mm</b>",
         f"fields <b>{fields}°</b>",
         "run <b>$GENERATED</b>",
     ]
+    if run:
+        versions = run["versions"]
+        parts.insert(1, f"RayCrafter dev <b>{versions['raycrafter_commit'][:8]}</b>")
+        parts.append(f"Zemax <b>{html.escape(versions['opticstudio'])}</b> (our run)")
     return "\n".join(f"    <span>{part}</span>" for part in parts)
 
 
@@ -131,10 +144,12 @@ def build_design(design_dir: Path) -> dict:
     documents = {"results.json": results}
     rows = evaluate_rows(comparison_file, documents)
     counts = tally_counts(rows)
+    run = zemax_run.build(design_dir)
 
     body = (design_dir / "HTML_summary" / "template.html").read_text(encoding="utf-8")
     body = (
-        body.replace("@@TALLY@@", tally_html(counts))
+        body.replace("@@ZEMAX_RUN@@", run["html"] if run else "")
+        .replace("@@TALLY@@", tally_html(counts))
         .replace("@@VERDICT_ROWS@@", verdict_rows_html(rows))
         .replace("@@EXCLUDED@@", excluded_html(results))
         .replace("@@LENS_ROWS@@", lens_rows_html(results))
@@ -143,8 +158,10 @@ def build_design(design_dir: Path) -> dict:
     frame = FRAME_PATH.read_text(encoding="utf-8")
     page = (
         frame.replace("@@TITLE@@", html.escape(design["title"]))
+        .replace("@@TOOLS@@", "Optiland and RayCrafter (dev)" if run else "Optiland")
+        .replace("@@ZEMAX_SOURCE@@", OUR_RUN_SOURCE if run else AUTHORS_SOURCE)
         .replace("@@LEDE@@", design["lede"])
-        .replace("@@META@@", meta_html(design, results))
+        .replace("@@META@@", meta_html(design, results, run))
         .replace("@@NAV@@", navigation_html(body))
         .replace("@@NOT_WORKING@@", not_working_html(design))
         .replace("@@BODY@@", body)
@@ -154,4 +171,7 @@ def build_design(design_dir: Path) -> dict:
     page = page.replace("$GENERATED", date.today().isoformat())
     page = link_upstream_issues(page)
     (design_dir / "HTML_summary" / "index.html").write_text(page, encoding="utf-8")
-    return {"design": design, "counts": counts, "dir_name": design_dir.name}
+    entry = {"design": design, "counts": counts, "dir_name": design_dir.name}
+    if run:
+        entry |= {"counts": run["counts"], "raycrafter_counts": run["raycrafter_counts"]}
+    return entry

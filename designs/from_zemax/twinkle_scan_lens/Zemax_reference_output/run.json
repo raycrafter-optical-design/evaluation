@@ -1,0 +1,52 @@
+{
+ "design": "twinkle_scan_lens",
+ "zmx": "just_scanlens.ZMX",
+ "zmx_sha256": "f19190feef6dd81e92b61228e34a981ee45c22465d23eab999d08c4952953920",
+ "date": "2026-12-01",
+ "versions": {
+  "zospy": "2.2.0",
+  "opticstudio": "24.1.3"
+ },
+ "settings": {
+  "zmx": "just_scanlens.ZMX",
+  "as_authored": {
+   "angle_surface": 3,
+   "detailed_angles_deg": [
+    0,
+    4,
+    -4,
+    8,
+    -8
+   ],
+   "also_flat_image": true
+  },
+  "field_sweep": {
+   "configuration": 10,
+   "galvo_surface": 3,
+   "set_thickness_mm": {
+    "1": 0.0
+   },
+   "stop_surface": 1,
+   "fields_y_deg": [
+    0,
+    2.75,
+    5.5,
+    8.25,
+    11
+   ],
+   "also_flat_image": true
+  },
+  "sampling": {
+   "ray_rings": 10,
+   "fft_pupil": "S_256x256",
+   "wavefront_map": "S_64x64",
+   "huygens_pupil": "S_128x128",
+   "huygens_image": "S_128x128",
+   "huygens_image_delta_um": 1.0,
+   "mtf_max_per_mm": 50.0,
+   "focus_range_mm": 3.0
+  }
+ },
+ "failed_steps": [],
+ "warnings": []
+}

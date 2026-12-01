@@ -11,7 +11,7 @@ version = "0.1.0"
 # result records: change the commit to evaluate a newer one, then re-run the analyses.
 dependencies = [
   "optiland>=0.6.3,<0.7",
-  "raycrafter @ git+https://github.com/raycrafter-optical-design/raycrafter.git@25ae183fe41e29831369aaa482f30fe12fcc99c2",
+  "raycrafter @ git+https://github.com/raycrafter-optical-design/raycrafter.git@ac2138412ff612f175eae51cd8f129b31eb8a633",
   "numpy",
   "matplotlib",
   "scipy",
@@ -54,4 +54,4 @@ max-line-length = 120
 [tool.codespell]
 skip = '.git,*.json,*.zmx,*.ZMX,*.zda,*.ZDA'
 check-hidden = true
-ignore-words-list = 'parm,enterance,filp'
+ignore-words-list = 'parm,enterance,filp,reay,indx'

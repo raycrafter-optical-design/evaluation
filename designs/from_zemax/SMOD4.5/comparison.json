@@ -1,5 +1,5 @@
 {
- "description": "Rows of the verdict table. Zemax values are literals (read from text blocks) or paths into Zemax_reference_output/zemax_digitised.json; optiland values are paths into optiland_analysis/results.json, raycrafter values into raycrafter_analysis/raycrafter_results.json ('/' separates keys, negative numbers index lists). mode abs: |difference| <= tol is a match, <= partial_tol is partial, else fail. mode ratio: tool/zemax within 1+-tol is a match, <= partial_tol partial, else fail.",
+ "description": "Rows of the verdict table. Zemax values are literals (read from text blocks) or paths into Authors_reference_output/zemax_digitised.json; optiland values are paths into optiland_analysis/results.json, raycrafter values into raycrafter_analysis/raycrafter_results.json ('/' separates keys, negative numbers index lists). mode abs: |difference| <= tol is a match, <= partial_tol is partial, else fail. mode ratio: tool/zemax within 1+-tol is a match, <= partial_tol partial, else fail.",
  "rows": [
   {
    "id": "ba_x",

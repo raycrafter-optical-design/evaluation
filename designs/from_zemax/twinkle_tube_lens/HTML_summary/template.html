@@ -1,38 +1,9 @@
-<section id="verdict">
-  <h2>Zemax check: verdict by quantity</h2>
-  <p>Zemax stores, for every surface whose semi-diameter is automatic, the largest ray radius it computed. We re-trace the same file in Optiland (all fields and wavelengths, 40-ring hexapolar pupil) and take the largest local ray radius. Those values come from the file itself, so they are exact Zemax output, not read off a plot. Status is computed from the tolerances in <code>comparison.json</code>: match within 0.5%, partial within 5%.</p>
-  <div class="tally">@@TALLY@@</div>
-  <div class="scroll"><table>
-  <thead><tr><th>Quantity</th><th class="num">Zemax</th><th class="num">Optiland</th><th class="num">Difference</th><th>Result</th></tr></thead>
-  <tbody>
-@@VERDICT_ROWS@@
-  </tbody></table></div>
-  @@EXCLUDED@@
-</section>
-
-<section id="summary">
-  <h2>Optiland detail: what works</h2>
-  <div class="scroll">
-  <table class="status-table">
-    <thead><tr><th>Requirement</th><th>Status</th><th>Notes</th></tr></thead>
-    <tbody>
-      <tr><td>Load the file</td><td><span class="chip ok">Works</span></td><td>Loads.</td></tr>
-      <tr><td>Galvo angle (6 configurations)</td><td><span class="chip warn">Works, patched</span></td><td>Written into the file text and reloaded for each angle.</td></tr>
-      <tr><td>Real-ray trace, all 5 distinct angles</td><td><span class="chip ok">Works</span></td><td>1801 of 1801 rays reach the image at each.</td></tr>
-      <tr><td>Semi-diameter on automatic surfaces</td><td><span class="chip ok">Works</span></td><td>Matches on the lens surfaces. The galvo mirror is not scored (see above).</td></tr>
-      <tr><td>EFL</td><td><span class="chip ok">Works</span></td><td>-378.8 mm in Optiland's sign convention (reversed propagation). No Zemax value to compare.</td></tr>
-      <tr><td>FFT PSF, Strehl on axis</td><td><span class="chip ok">Works</span></td><td>Strehl 0.998 at 0° (diffraction-limited).</td></tr>
-      <tr><td>PSF off axis (tilted configurations)</td><td><span class="chip bad">Blocked</span></td><td>Paraxial engine rejects the tilt (issue 8).</td></tr>
-    </tbody>
-  </table>
-  </div>
-</section>
-
+@@ZEMAX_RUN@@
 <section id="layout">
   <div class="title-row"><h2>System layout</h2><span class="chip ok">Works</span></div>
   <p>Drawn by this repository from Optiland's surface positions, sags and ray coordinates (Optiland's own <code>draw</code> fails on folds, issue 9). Glass is filled between surfaces, thick black lines are mirrors, the brown arrow-line is the ideal objective and the dashed line is the image plane. Everything is projected onto the plane of the folds.</p>
   <figure><div class="plate"><img src="../optiland_analysis/figs/layout.png" alt="Ray paths projected onto the plane of the system"></div>
-    <figcaption>Beam enters from below, turns at the 45° galvo mirror and passes the tube-lens pair to focus on the right. No Zemax layout was supplied; checked against the ZMX only.</figcaption></figure>
+    <figcaption>Beam enters from below, turns at the 45° galvo mirror and passes the tube-lens pair to focus on the right. The position of every surface is compared with Zemax in the first table.</figcaption></figure>
 
   <h3>Interactive 3D</h3>
   <div id="viewer" aria-label="3D model of the optical system">
@@ -48,16 +19,6 @@
 
 </section>
 
-<section id="spots">
-  <div class="title-row"><h2>Spots against galvo angle</h2><span class="chip ok">Works</span></div>
-  <p>Image NA 0.0058, Airy radius 97 µm. On axis the geometric RMS radius is 0.02 µm; at ±2° it is 5.8 µm, still far below the Airy radius.</p>
-  <div class="pair">
-    <figure><div class="plate"><img src="../optiland_analysis/figs/rms_spot.png" alt="RMS spot radius against galvo angle"></div><figcaption>Geometric RMS spot radius against Airy radius (dashed).</figcaption></figure>
-    <figure><div class="plate"><img src="../optiland_analysis/figs/chief_ray_position.png" alt="Chief-ray position against galvo angle"></div><figcaption>Chief-ray position against galvo angle.</figcaption></figure>
-  </div>
-  <figure><div class="plate"><img src="../optiland_analysis/figs/spots.png" alt="Spot diagrams"></div><figcaption>Spot diagrams at each galvo angle.</figcaption></figure>
-</section>
-
 <section id="issues">
   <h2>Optiland issues found</h2>
   <p>Full details are in <code>optiland_issues_found.md</code> (issues 5 to 10 are new with these designs).</p>
@@ -67,7 +28,20 @@
     <li><b>7. Multi-configuration data dropped.</b> Only configuration 1 loads; the galvo angles are configurations. <span class="chip warn">Worked around</span></li>
     <li><b>8. Paraxial engine refuses tilted systems.</b> Blocks wavefront, PSF and Strehl on the tilted galvo systems. <span class="chip bad">Open</span></li>
     <li><b>9. 2D layout mangles folded systems.</b> This page draws its own projection. <span class="chip warn">Worked around</span></li>
+    <li><b>24. Grid distortion and field curvature are wrong after a fold.</b> They read global axes. With our Zemax run: <span class="chip bad">Open</span></li>
   </ul>
+</section>
+
+<section id="stored-semi-diameters">
+  <h2>Semi-diameters stored in the file</h2>
+  <p>An older check, from the authors' Zemax (22.2.1). Zemax stores, for every surface whose semi-diameter is automatic, the largest ray radius it computed. We re-trace the same file in Optiland (all fields and wavelengths, 40-ring hexapolar pupil) and take the largest local ray radius. Those values come from the file itself, so they are exact Zemax output, not read off a plot. Status is computed from the tolerances in <code>comparison.json</code>: match within 0.5%, partial within 5%.</p>
+  <div class="tally">@@TALLY@@</div>
+  <div class="scroll"><table>
+  <thead><tr><th>Quantity</th><th class="num">Zemax</th><th class="num">Optiland</th><th class="num">Difference</th><th>Result</th></tr></thead>
+  <tbody>
+@@VERDICT_ROWS@@
+  </tbody></table></div>
+  @@EXCLUDED@@
 </section>
 
 <section id="semi-diameters">
@@ -94,6 +68,8 @@
   <h2>Reproduce</h2>
 <pre>export UV_PROJECT_ENVIRONMENT=~/uv_venvs/evaluation_mac
 uv run python -m evaluation_tools.from_zemax.analyze_zmx designs/from_zemax/twinkle_tube_lens   # about 1 to 3 minutes
+uv run python -m evaluation_tools.from_zemax.compare_optiland designs/from_zemax/twinkle_tube_lens
+uv run python -m evaluation_tools.from_zemax.compare_raycrafter designs/from_zemax/twinkle_tube_lens
 uv run python -m evaluation_tools.build_summary                    # regenerates all HTML</pre>
   <p><code>zemax_text.py</code> holds the workarounds for features Optiland ignores (tilted surfaces, pickups, configurations). <code>analyze_zmx.py</code> runs the analysis and <code>pages/generic_page.py</code> writes this page. The Zemax files come from the <a href="https://github.com/BrainCOGS/Microscope/tree/b9e40b9a5b3840203f54d78f5532f09e14fbfb07/zemax">TWINKLE repository</a>.</p>
 </section>

@@ -1,0 +1,193 @@
+"""Tests for the parts of the Zemax reference script that need no Zemax."""
+
+import json
+import math
+
+import pytest
+
+from evaluation_tools.from_zemax import make_zemax_reference as reference
+from evaluation_tools.from_zemax import zemax_settings
+
+
+def test_hexapolar_pupil_has_the_centre_first_and_stays_inside():
+    px, py = zemax_settings.hexapolar_pupil(10)
+    assert (px[0], py[0]) == (0.0, 0.0)
+    assert len(px) == len(py) == 1 + 3 * 10 * 11
+    assert max(math.hypot(x, y) for x, y in zip(px, py)) == pytest.approx(1.0)
+    assert max(map(abs, px)) <= 1.0 and max(map(abs, py)) <= 1.0
+
+
+def test_angle_label():
+    labels = [zemax_settings.angle_label(angle) for angle in (4, -8, 0, -0.0, 2.75)]
+    assert labels == ["+4", "-8", "+0", "+0", "+2p75"]
+
+
+def test_chosen_configurations_takes_the_first_of_equal_angles():
+    assert zemax_settings.chosen_configurations([7, -8, 0, 7], [0, 7]) == [3, 1]
+    with pytest.raises(ValueError, match="no configuration at 3 deg"):
+        zemax_settings.chosen_configurations([7, -8], [3])
+
+
+def test_the_folder_is_taken_out_of_the_text():
+    text = "Title\nFile : C:\\Users\\Some Body\\a b\\lens.zmx\nEnd"
+    assert zemax_settings.without_folder(text) == "Title\nFile : lens.zmx\nEnd"
+    text = "Glass catalogue: D:\\My Documents\\Zemax\\SCHOTT.AGF\nEnd"
+    assert zemax_settings.without_folder(text) == "Glass catalogue: SCHOTT.AGF\nEnd"
+
+
+def test_a_glass_without_data_stops_the_run():
+    good = {"surface": 1, "material": "N-BK7", "index": 1.508}
+    mirror = {"surface": 2, "material": "MIRROR", "index": -1.0}
+    coordinate_break = {"surface": 3, "material": "-", "index": 1.0}
+    reference.check_glasses([good, mirror, coordinate_break])
+    with pytest.raises(SystemExit, match="BK7"):
+        reference.check_glasses([{"surface": 7, "material": "BK7", "index": 1.0}])
+
+
+def test_extent_uses_only_rays_that_were_traced():
+    rays = [
+        {"X": 3.0, "Y": 4.0, "ErrorCode": 0, "vignetteCode": 5},
+        {"X": 0.0, "Y": -1.0, "ErrorCode": 0, "vignetteCode": 0},
+        {"X": 99.0, "Y": 99.0, "ErrorCode": 2, "vignetteCode": 0},
+    ]
+    result = reference.extent(rays)
+    assert (result["rays"], result["vignetted"], result["max_radius_mm"]) == (2, 1, 5.0)
+
+
+def test_settings_of_the_designs_load_and_plan_every_system():
+    folders = [
+        path.parent
+        for root in zemax_settings.DESIGNS
+        for path in root.glob("*/zemax_analyses.json")
+    ]
+    assert folders
+    for folder in folders:
+        settings = zemax_settings.load_settings(folder)
+        assert zemax_settings.planned_systems(settings)
+        json.dumps(zemax_settings.field_analyses(settings["sampling"]))
+
+
+def test_copying_waits_for_a_file_that_is_held_open(tmp_path, monkeypatch):
+    source, destination = tmp_path / "source", tmp_path / "destination"
+    (source / "folder").mkdir(parents=True)
+    (source / "folder" / "a.txt").write_text("text")
+    real_copy, calls = reference.shutil.copyfile, []
+
+    def held_open_once(path, target):
+        calls.append(path)
+        if len(calls) == 1:
+            raise OSError(22, "Invalid argument")
+        return real_copy(path, target)
+
+    monkeypatch.setattr(reference.shutil, "copyfile", held_open_once)
+    monkeypatch.setattr(reference.time, "sleep", lambda seconds: None)
+    reference.copy_output(source, destination)
+    assert (destination / "folder" / "a.txt").read_text() == "text"
+    assert len(calls) == 2
+
+
+def test_planned_systems_has_the_flat_image_ones_only_if_asked_for():
+    plain = {"as_authored": {}, "field_sweep": {}}
+    assert zemax_settings.planned_systems(plain) == ["as_authored", "field_sweep"]
+    flat = {"as_authored": {"also_flat_image": True}, "field_sweep": {"also_flat_image": True}}
+    assert zemax_settings.planned_systems(flat) == [
+        "as_authored",
+        "as_authored_flat_image",
+        "field_sweep",
+        "field_sweep_flat_image",
+    ]
+
+
+def exported_settings(**changes):
+    expected = {
+        "field_type": "ObjectHeight",
+        "fields_y": [0, 0.5],
+        "afocal_image_space": False,
+        "wavelengths_um": [0.555],
+        "aperture_type": "ObjectSpaceNA",
+        "aperture_value": 0.25,
+    }
+    sampling = {
+        "ray_rings": 10,
+        "fft_pupil": "S_256x256",
+        "wavefront_map": "S_64x64",
+        "huygens_pupil": "S_128x128",
+        "huygens_image": "S_128x128",
+        "huygens_image_delta_um": 2.0,
+        "mtf_max_per_mm": 45.0,
+        "focus_range_mm": 5.0,
+    }
+    return {"as_exported": expected | changes, "sampling": sampling}
+
+
+def system_as_read(**changes):
+    system = {
+        "field_type": "ObjectHeight",
+        "fields": [{"x": 0.0, "y": 0.0}, {"x": 0.0, "y": 0.5}],
+        "afocal_image_space": False,
+        "wavelengths_um": [{"wavelength": 0.555, "primary": True}],
+        "aperture_type": "ObjectSpaceNA",
+        "aperture_value": 0.25,
+    }
+    return system | changes
+
+
+def run_as_exported(tmp_path, monkeypatch, settings, system):
+    """Run ``do_as_exported`` with every question to Zemax answered by a stand-in."""
+    run = reference.Run(None, None, tmp_path, settings)
+    ray = {"px": 0.0, "py": 0.0, "X": 1.0, "Y": 2.0}
+    numbers = {"chief_x_mm": 1.0, "chief_y_mm": 2.0}
+    analyses = []
+    monkeypatch.setattr(reference, "open_design", lambda *_: system)
+    monkeypatch.setattr(reference, "beam_numbers", lambda *_: dict(numbers))
+    monkeypatch.setattr(reference, "trace_pupil", lambda *_: [dict(ray)])
+    monkeypatch.setattr(reference, "surface_rows", lambda run, hx, hy, label: [dict(label)])
+    monkeypatch.setattr(reference, "run_analysis", lambda run, name, *_: analyses.append(name))
+    reference.do_as_exported(run, tmp_path / "design.zmx")
+    return run, analyses
+
+
+def test_an_exported_design_is_run_at_its_own_fields(tmp_path, monkeypatch):
+    run, analyses = run_as_exported(tmp_path, monkeypatch, exported_settings(), system_as_read())
+    assert run.failed == [] and run.warnings == []
+    assert "as_exported/field_+0p5_mm/huygens_psf" in analyses
+    header = (tmp_path / "as_exported/field_scan.csv").read_text().splitlines()[0]
+    assert header.startswith("field_y_mm,")
+    assert len((tmp_path / "as_exported/surfaces.csv").read_text().splitlines()) == 3
+
+
+def test_a_design_with_only_the_axis_has_no_field_scan(tmp_path, monkeypatch):
+    run, _ = run_as_exported(
+        tmp_path,
+        monkeypatch,
+        exported_settings(fields_y=[0]),
+        system_as_read(fields=[{"x": 0.0, "y": 0.0}]),
+    )
+    assert run.failed == [] and run.warnings == []
+    assert not (tmp_path / "as_exported/field_scan.csv").exists()
+
+
+def test_a_file_zemax_reads_differently_gives_a_warning(tmp_path, monkeypatch):
+    system = system_as_read(afocal_image_space=True, aperture_value=0.3)
+    run, _ = run_as_exported(tmp_path, monkeypatch, exported_settings(), system)
+    assert len(run.warnings) == 2
+    assert "afocal_image_space is True" in run.warnings[0]
+
+
+def test_settings_may_differ_by_field_and_skip_analyses():
+    sampling = exported_settings()["sampling"] | {
+        "huygens_image_delta_um": [0.25, 3.0],
+        "skip": ["fft_mtf"],
+    }
+    analyses = {name: values for name, _, values in zemax_settings.beam_analyses(sampling, 2)}
+    assert analyses["huygens_psf"]["ImageDelta"] == 3.0
+    assert "fft_mtf" not in analyses
+
+
+def test_a_design_whose_export_drifted_is_not_run(tmp_path):
+    (tmp_path / "design.zmx").write_text("", encoding="utf-8")
+    (tmp_path / "design.raycrafter").write_text("{}", encoding="utf-8")
+    settings = json.dumps({"zmx": "design.zmx", **exported_settings()})
+    (tmp_path / "zemax_analyses.json").write_text(settings, encoding="utf-8")
+    with pytest.raises(SystemExit, match="no zmx_export.json.*Nothing was analysed"):
+        zemax_settings.load_settings(tmp_path)

@@ -6,7 +6,7 @@
  "wavelengths_um": [
   0.92
  ],
- "raycrafter": "cannot load it yet: RayCrafter has no mirrors",
+ "raycrafter": "dev branch compared on the flat-image systems; see the page",
  "zemax_version": "OpticStudio 22.2.1",
  "optiland_version": "0.6.3",
  "source": "https://github.com/BrainCOGS/Microscope/tree/b9e40b9a5b3840203f54d78f5532f09e14fbfb07/zemax",
@@ -14,17 +14,23 @@
   "4": "The stored Zemax value (2.195 mm) is exactly the bare beam radius (2.195 mm), what a mirror at normal incidence would give, not the 1.414 x larger footprint on a 45 degree mirror. Every later surface agrees with Optiland to four digits, and the excitation file's value for the same mirror and beam (3.1042 mm) equals Optiland's 45 degree footprint. We think this stored value was not refreshed after the break was inserted; the cause is not established."
  },
  "analysis": "generic",
- "lede": "The tube-lens pair of the TWINKLE excitation path on its own, with a collimated 4.39 mm beam and 6 small galvo configurations. This is the one TWINKLE file where Optiland's wavefront and PSF tools run, because the galvo is at 0° in configuration 1.",
+ "lede": "The galvo and tube-lens pair of the TWINKLE excitation path on their own, compared with our own Zemax run. It is far inside the diffraction limit, so this is a test of small numbers. Optiland traces every ray where Zemax does, to rounding error, and gives the same OPD. Its grid distortion and field curvature are wrong after the fold. RayCrafter (dev) agrees on rays, distortion and wavefront; its RMS spot and its one-wavelength MTF do not.",
  "viewer": true,
  "not_working": [
   {
-   "what": "Wavefront, PSF, Strehl and FWHM.",
-   "detail": "Works on axis only (Strehl 0.998); blocked for the tilted configurations.",
+   "what": "Optiland: wavefront, PSF and Strehl with the galvo tilted.",
+   "detail": "Refused. With the galvo straight they run, and the OPD agrees with Zemax.",
    "cause": "Optiland's paraxial engine (issue 8; upstream roadmap #865).",
    "issue": "8"
   },
   {
-   "what": "Galvo angles and tilted surfaces on import.",
+   "what": "Optiland: grid distortion and field curvature after the fold.",
+   "detail": "About 100% and 0, with no warning. The rays they are made from are right.",
+   "cause": "both read global axes (issue 24).",
+   "issue": "24"
+  },
+  {
+   "what": "Optiland: galvo angles and tilted surfaces on import.",
    "detail": "Only configuration 1 loads and the tilted dichroic is ignored unless our workaround rewrites the file first. Anything loading these files without the workaround is silently wrong.",
    "cause": "Optiland's Zemax reader silently drops them (issues 5 to 7).",
    "issue": "5"

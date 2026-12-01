@@ -26,3 +26,18 @@ here would let them differ unnoticed.
   them.
 **Supersedes:** the decision in `../Zemax_interop_plan.md` that RayCrafter's ZMX checks are not
   written up as pages here: designs made in RayCrafter are.
+
+## 2026-12-01: One script makes the Zemax reference for every from-Zemax design
+**Decision:** `make_zemax_reference.py`, run by a person on the Zemax PC, writes
+`Zemax_reference_output/` in one layout. Output that came with a design is now in
+`Authors_reference_output/`. Which analyses, and which tool each one tests, is in the design's
+`zemax_analyses.md`. The TWINKLE scan and tube lenses are first. Rob asked for this.
+**Why:** authors' plots differ between designs, have to be digitised, and some designs have none.
+Numbers of Optiland and RayCrafter are compared with the same Zemax run, in separate columns.
+
+## 2026-12-01: The exported .zmx sits beside its .raycrafter, tied by fingerprints
+**Decision:** designs made in RayCrafter hold `<name>.raycrafter` and `<name>.zmx` side by side (no
+`raycrafter_export/`). `export_zmx.py` alone writes the `.zmx` and a `zmx_export.json` with both
+fingerprints. pytest exports again and compares; a pre-commit hook and `make_zemax_reference.py`
+check the fingerprints. Rob asked for one folder and for no drift.
+**Why:** a Zemax run on a stale export would be evidence for the wrong design, unnoticed.
