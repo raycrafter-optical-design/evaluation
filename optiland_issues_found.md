@@ -467,7 +467,7 @@ with tempfile.TemporaryDirectory() as folder:
 
 ## 17. The glass names SF5, SF10 and SF11 give the data of their N- successors — CONFIRMED against Zemax
 
-**Upstream:** not yet filed.
+**Upstream:** [#1261](https://github.com/optiland/optiland/issues/1261), fix in [PR #1262](https://github.com/optiland/optiland/pull/1262) (open, 2026-12-01).
 
 **Symptom:** `Material("SF5")`, also with `reference="schott"`, loads `N-SF5.yml`, a different glass from Schott's SF5. The same holds for SF10. Zemax files that name the old glasses (e.g. Thorlabs AC254-100-A) therefore trace slightly differently from Zemax. Index given minus the correct one:
 
@@ -497,7 +497,7 @@ for name in ("SF5", "SF10"):
 
 **Cause:** `database/catalog_nk.csv` and `catalog-nk.yml` list the name SF5 for catalogue `SCHOTT` against `glass/schott/N-SF5.yml` (likewise SF10 and SF11). The correct files are shipped, listed under `SCHOTT-SF`, where `Material("SF5", reference="SCHOTT-SF")` finds them.
 
-**Fix:** point the three `SCHOTT` rows at `SF5.yml`, `SF10.yml` and `SF11.yml`. Tested against main; patch and PR text drafted for Rob. SF11 has not been compared with Zemax.
+**Fix:** point the three `SCHOTT` rows at `SF5.yml`, `SF10.yml` and `SF11.yml`. Tested against main; see the PR. SF11 has not been compared with Zemax.
 
 ## Smaller observations / things that were *not* bugs
 
