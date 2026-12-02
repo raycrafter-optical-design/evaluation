@@ -65,3 +65,11 @@ verdicts or the RayCrafter pin, and the human decides. Upstream reports are stil
 **Why:** reviewing every pull request was slow and expensive for the risk. Rob decided.
 **Supersedes:** 2026-12-02, "No dev branch; pull requests and review for anything that can change
 a verdict" (its review part only).
+
+## 2026-12-02: Two more designs, and what the Zemax run records for them
+**Decision:** `paraxial_excitation_chamber` (model glass, image inside it, image-height fields) and
+`relay_custom_spha` (ignored surfaces, stop in air) are added. The run also tabulates glass
+indices (a model glass with and without dPgF), records which surfaces a file flags as ignored
+beside what Zemax says, and can repeat a design's own fields with afocal image space.
+**Why:** they test what RayCrafter inferred while learning to import them (raycrafter #177 to #183).
+Rob asked.

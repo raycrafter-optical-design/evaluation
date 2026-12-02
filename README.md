@@ -59,6 +59,7 @@ evaluation_tools/
     optiland_output.py, export_3d.py, draw_layout.py, digitise_svg.py   output and figures
     make_zemax_reference.py  runs Zemax, by a person on the Zemax PC (RUN_ZEMAX.md says how)
     zemax_settings.py        what that run does for each design
+    zemax_glass.py           that run's glass index tables and ignored surfaces
     zemax_reference.py       reads that run
     compare_optiland.py, compare_raycrafter.py   each tool against that run
   from_raycrafter/         designs made in RayCrafter:

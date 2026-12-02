@@ -26,6 +26,9 @@ A design is analysed as one or more *systems*, each in a folder of its own. Desi
     As ``field_sweep``, with a flat image surface.
 ``own_fields``
     For a file that has fields of its own: untouched, at those fields.
+``own_fields_afocal``
+    As ``own_fields``, with "Afocal Image Space" ticked, so that the wavefront of a nearly
+    collimated output is measured from a plane.
 
 Designs made in RayCrafter (``designs/from_raycrafter/``) have one:
 
@@ -62,6 +65,10 @@ from typing import Any
 sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
 
 from evaluation_tools.from_raycrafter.export_record import RECORD_FILE  # noqa: E402
+from evaluation_tools.from_zemax.zemax_glass import (  # noqa: E402
+    ignored_surfaces,
+    write_glass_indices,
+)
 from evaluation_tools.from_zemax.zemax_settings import (  # noqa: E402
     FIELD_UNITS,
     OUTPUT_FOLDER,
@@ -115,6 +122,9 @@ BEAM_OPERANDS = [
 ]
 QUADRATURE_RINGS = 6
 FIELD_SCAN_POINTS = 21  # from the axis to the largest field
+EXTENT_COLUMNS = ["rays", "vignetted", "max_radius_mm", "x_min_mm", "x_max_mm", "y_min_mm"]
+EXTENT_COLUMNS.append("y_max_mm")
+CHIEF_COLUMNS = ["chief_X", "chief_Y", "chief_L", "chief_M", "chief_N"]  # trace columns
 # What the editor shows as the material where there is no glass ("-": coordinate breaks).
 NOT_GLASSES = ("", "-", None, "MIRROR")
 
@@ -239,13 +249,23 @@ def read_surfaces(run: Run) -> list[dict[str, Any]]:
             lambda: str(surface.SemiDiameterCell.GetSolveData().Type)
         )
         row["aperture_type"] = read_cell(lambda: str(surface.ApertureData.CurrentType))
+        row["ignored"] = read_cell(lambda: str(surface.TypeData.IgnoreSurface))
+        row["material_solve"] = read_cell(lambda: str(surface.MaterialCell.GetSolveData().Type))
+        if "Model" in str(row["material_solve"]):
+            for key, attribute in [("nd", "IndexNd"), ("vd", "AbbeVd"), ("dpgf", "dPgF")]:
+                row[f"model_{key}"] = read_cell(
+                    lambda attribute=attribute: getattr(
+                        surface.MaterialCell.GetSolveData()._S_MaterialModel, attribute
+                    )
+                )
         row["index"] = read_cell(lambda number=number: run.operand("INDX", number, run.wavelength))
         rows.append(row)
     return rows
 
 
-def check_glasses(surfaces: list[dict[str, Any]]) -> None:
-    """Stop if Zemax has no index for a glass: every number would then be wrong.
+def check_glasses(surfaces: list[dict[str, Any]], ignored: Iterable[int] = ()) -> None:
+    """Stop if Zemax has no index for a glass: every number would then be wrong. Surfaces
+    in ``ignored`` are not part of the system, so are not checked.
 
     Raises
     ------
@@ -256,6 +276,7 @@ def check_glasses(surfaces: list[dict[str, Any]]) -> None:
         f"{row['material']} (surface {row['surface']}, index {row['index']})"
         for row in surfaces
         if row["material"] not in NOT_GLASSES
+        and row["surface"] not in ignored
         and not (isinstance(row["index"], float) and abs(row["index"]) > 1.05)
     ]
     if missing:
@@ -548,7 +569,8 @@ def open_design(run: Run, source: Path) -> dict[str, Any]:
     if run.oss.LDE.NumberOfSurfaces < 3:
         raise SystemExit(f"Zemax did not load {source}: it has no surfaces.")
     system = read_system(run)
-    check_glasses(system["surfaces"])
+    system["flagged_ignored_in_file"] = ignored_surfaces(source.read_bytes())
+    check_glasses(system["surfaces"], system["flagged_ignored_in_file"])
     if not system["wavelengths_um"][run.wavelength - 1]["primary"]:
         raise SystemExit(f"Wavelength {run.wavelength} is not the primary one in {source.name}.")
     return system
@@ -564,7 +586,15 @@ def surface_rows(run: Run, hx: float, hy: float, label: dict[str, Any]) -> list[
         matrix = list(run.oss.LDE.GetGlobalMatrix(number))[1:13]
         names = [f"r{i}{j}" for i in (1, 2, 3) for j in (1, 2, 3)] + ["x_mm", "y_mm", "z_mm"]
         row.update({f"global_{name}": plain(value) for name, value in zip(names, matrix)})
-        row.update(extent(trace_pupil(run, hx, hy, number)))
+        row.update(dict.fromkeys(EXTENT_COLUMNS + CHIEF_COLUMNS))
+        traced = run.attempt(
+            f"surface {number} rays, {', '.join(f'{k} {v}' for k, v in label.items())}",
+            lambda number=number: trace_pupil(run, hx, hy, number),
+        )
+        if traced:
+            row.update(extent(traced))
+            # The first ray is the chief ray; its direction is the one after the surface.
+            row.update({column: traced[0][column[6:]] for column in CHIEF_COLUMNS})
         rows.append(row)
     return rows
 
@@ -711,6 +741,13 @@ def do_own_fields(run: Run, source: Path, name: str) -> None:
         f"{name} prescription",
         lambda: run_analysis(run, f"{name}/prescription", "PrescriptionDataSettings", {}),
     )
+    do_surfaces_and_fields(run, name, system)
+    if name == "own_fields" and "index_wavelengths_um" in run.settings:
+        run.attempt(f"{name} glass indices", lambda: write_glass_indices(run, source, name))
+
+
+def do_surfaces_and_fields(run: Run, name: str, system: dict[str, Any]) -> None:
+    """How far the rays of each field reach on each surface, then everything over the fields."""
     surfaces: list[dict[str, Any]] = []
     for number, (_, y, hx, hy) in enumerate(normalised_fields(system), start=1):
         label = {"field": number, f"field_y_{FIELD_UNITS[system['field_type']]}": y}
@@ -721,6 +758,20 @@ def do_own_fields(run: Run, source: Path, name: str) -> None:
         surfaces += located or []
     run.attempt(f"{name} surfaces", lambda: run.write_csv(f"{name}/surfaces.csv", surfaces))
     do_fields(run, name, system)
+
+
+def do_own_fields_afocal(run: Run, source: Path, name: str) -> None:
+    """The file at its own fields with "Afocal Image Space" ticked, saved as ``system.zmx``."""
+    LOG.info("==== %s", name)
+    open_design(run, source)
+    run.oss.SystemData.Aperture.AFocalImageSpace = True
+    if not run.oss.SystemData.Aperture.AFocalImageSpace:
+        raise RuntimeError("Afocal Image Space was not ticked")
+    run.oss.update_status()
+    run.oss.save_as(run.path(f"{name}/system.zmx").resolve())
+    system = read_system(run)
+    run.write_json(f"{name}/system.json", system)
+    do_surfaces_and_fields(run, name, system)
 
 
 def scan_fields(run: Run, relative: str, largest: float, unit: str, wavelength: int) -> None:
@@ -846,6 +897,7 @@ def do_design(zos: Any, oss: Any, design_dir: Path, settings: dict[str, Any], ou
         "field_sweep_flat_image": lambda: do_field_sweep(run, source, "field_sweep_flat_image"),
         "own_fields": lambda: do_own_fields(run, source, "own_fields"),
         "as_exported": lambda: do_own_fields(run, source, "as_exported"),
+        "own_fields_afocal": lambda: do_own_fields_afocal(run, source, "own_fields_afocal"),
     }
     for name in planned_systems(settings):
         run.attempt(f"system {name}", steps[name])

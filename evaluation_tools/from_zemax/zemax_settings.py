@@ -18,7 +18,11 @@ DESIGNS = [REPO_ROOT / "designs" / kind for kind in ("from_zemax", "from_raycraf
 OUTPUT_FOLDER = "Zemax_reference_output"
 SETTINGS_FILE = "zemax_analyses.json"
 PRIMARY = 1  # wavelength number, unless the settings name another; see ``wavelength_number``
-FIELD_UNITS = {"Angle": "deg", "ObjectHeight": "mm"}  # by Zemax's name of the field type
+FIELD_UNITS = {
+    "Angle": "deg",
+    "ObjectHeight": "mm",
+    "ParaxialImageHeight": "mm",
+}  # by Zemax's name of the field type
 
 
 def hexapolar_pupil(rings: int) -> tuple[list[float], list[float]]:
@@ -104,6 +108,8 @@ def planned_systems(settings: dict[str, Any]) -> list[str]:
     for name in ("own_fields", "as_exported"):
         if name in settings:
             names.append(name)
+    if settings.get("own_fields", {}).get("also_afocal"):
+        names.append("own_fields_afocal")
     return names
 
 
@@ -228,10 +234,13 @@ def list_plan(design_dir: Path, settings: dict[str, Any]) -> None:
             values, unit = settings["as_authored"]["detailed_angles_deg"], "deg"
         else:
             print("    scans:", ", ".join(a[0] for a in field_analyses(sampling)))
-            if name in ("own_fields", "as_exported"):
-                values = settings[name]["fields_y"]
-                unit = FIELD_UNITS[settings[name]["field_type"]]
+            if name in ("own_fields", "own_fields_afocal", "as_exported"):
+                own = settings[name.removesuffix("_afocal")]
+                values, unit = own["fields_y"], FIELD_UNITS[own["field_type"]]
             else:
                 values, unit = settings["field_sweep"]["fields_y_deg"], "deg"
         print("    at", ", ".join(f"{value:g}" for value in values), f"{unit}:", end=" ")
         print(", ".join(a[0] for a in beam_analyses(sampling, 1)))
+    if "index_wavelengths_um" in settings:
+        listed = ", ".join(f"{value:g}" for value in settings["index_wavelengths_um"])
+        print(f"  glass indices at {listed} um")
