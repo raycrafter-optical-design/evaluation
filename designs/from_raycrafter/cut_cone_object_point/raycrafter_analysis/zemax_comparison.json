@@ -94,7 +94,9 @@
    "light_through": {
     "zemax_rays_through": 169,
     "zemax_rays_traced": 331,
-    "raycrafter_rays_through": 61
+    "raycrafter_pattern_rays_through": 61,
+    "raycrafter_pattern_size": 127,
+    "raycrafter_pattern_refitted": false
    },
    "rms_spot_mm": {
     "zemax": 0.03428325036674393,
@@ -103,6 +105,7 @@
    "zemax_own_rays_rms_spot_mm": 0.011538917298322793,
    "zemax_ray_rings": 10,
    "raycrafter_fine_rms_spot_mm": 0.014169824810491793,
+   "raycrafter_fine_rms_pattern": "grid",
    "ray_fan_worst_difference_mm": 4.6828149530497853e-05,
    "through_focus": {
     "offset_mm": [
@@ -134,7 +137,7 @@
     "frequencies_compared": 100,
     "sagittal": 0.006318132059865367,
     "cutoff_per_mm": {
-     "zemax": 347.82608695652175,
+     "zemax": 347.8588876907826,
      "raycrafter": 346.10588903144543
     }
    },
@@ -143,7 +146,7 @@
     "frequencies_compared": 100,
     "sagittal": 0.006318132059865367,
     "cutoff_per_mm": {
-     "zemax": 347.82608695652175,
+     "zemax": 347.8588876907826,
      "raycrafter": 346.10588903144543
     }
    }
@@ -162,7 +165,9 @@
    "light_through": {
     "zemax_rays_through": 169,
     "zemax_rays_traced": 331,
-    "raycrafter_rays_through": 61
+    "raycrafter_pattern_rays_through": 61,
+    "raycrafter_pattern_size": 127,
+    "raycrafter_pattern_refitted": false
    },
    "rms_spot_mm": {
     "zemax": 0.03446088841713694,
@@ -171,6 +176,7 @@
    "zemax_own_rays_rms_spot_mm": 0.01160080227899228,
    "zemax_ray_rings": 10,
    "raycrafter_fine_rms_spot_mm": 0.014257906382376522,
+   "raycrafter_fine_rms_pattern": "grid",
    "ray_fan_worst_difference_mm": 5.0220791303956513e-05,
    "through_focus": {
     "offset_mm": [
@@ -202,7 +208,7 @@
     "frequencies_compared": 100,
     "sagittal": 0.00663145799971273,
     "cutoff_per_mm": {
-     "zemax": 347.82608695652175,
+     "zemax": 347.86574597135706,
      "raycrafter": 346.12071170170293
     }
    },
@@ -211,7 +217,7 @@
     "frequencies_compared": 100,
     "sagittal": 0.00663145799971273,
     "cutoff_per_mm": {
-     "zemax": 347.82608695652175,
+     "zemax": 347.86574597135706,
      "raycrafter": 346.12071170170293
     }
    }

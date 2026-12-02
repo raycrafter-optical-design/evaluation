@@ -140,11 +140,19 @@
     "points": 127,
     "zemax": 0,
     "raycrafter": 0,
+    "differ": 0,
     "zemax_all_traced": 0
    },
    "chief_ray_mm": {
     "zemax": 0.0,
     "raycrafter": 0.0
+   },
+   "light_through": {
+    "zemax_rays_through": 469,
+    "zemax_rays_traced": 469,
+    "raycrafter_pattern_rays_through": 127,
+    "raycrafter_pattern_size": 127,
+    "raycrafter_pattern_refitted": false
    },
    "rays_compared": 127,
    "ray_position_worst_difference_mm": 5.918509639805676e-15,
@@ -156,6 +164,7 @@
    "zemax_own_rays_rms_spot_mm": 2.211549958820466e-05,
    "zemax_ray_rings": 12,
    "raycrafter_fine_rms_spot_mm": 2.1461465423915625e-05,
+   "raycrafter_fine_rms_pattern": "quadrature",
    "ray_fan_worst_difference_mm": 4.373367902494934e-15,
    "through_focus": {
     "offset_mm": [
@@ -327,7 +336,7 @@
     "frequencies_compared": 100,
     "sagittal": 0.0012640362481692313,
     "cutoff_per_mm": {
-     "zemax": 12.478260869565217,
+     "zemax": 12.501781077460508,
      "raycrafter": 12.59646233381942
     }
    },
@@ -336,7 +345,7 @@
     "frequencies_compared": 100,
     "sagittal": 0.0012640362481692313,
     "cutoff_per_mm": {
-     "zemax": 12.478260869565217,
+     "zemax": 12.501781077460508,
      "raycrafter": 12.59646233381942
     }
    }
@@ -348,11 +357,19 @@
     "points": 127,
     "zemax": 19,
     "raycrafter": 19,
+    "differ": 0,
     "zemax_all_traced": 65
    },
    "chief_ray_mm": {
     "zemax": 3.305402890115395,
     "raycrafter": 3.3054028901153902
+   },
+   "light_through": {
+    "zemax_rays_through": 404,
+    "zemax_rays_traced": 469,
+    "raycrafter_pattern_rays_through": 108,
+    "raycrafter_pattern_size": 127,
+    "raycrafter_pattern_refitted": false
    },
    "rays_compared": 108,
    "ray_position_worst_difference_mm": 1.0962576997718901e-14,
@@ -364,6 +381,7 @@
    "zemax_own_rays_rms_spot_mm": 0.00011499325781254321,
    "zemax_ray_rings": 12,
    "raycrafter_fine_rms_spot_mm": 0.00011543445385806167,
+   "raycrafter_fine_rms_pattern": "grid",
    "ray_fan_worst_difference_mm": 1.2878587085651816e-14,
    "through_focus": {
     "offset_mm": [
@@ -535,7 +553,7 @@
     "frequencies_compared": 100,
     "sagittal": 0.0012303669281596152,
     "cutoff_per_mm": {
-     "zemax": 12.434782608695652,
+     "zemax": 12.462466939770081,
      "raycrafter": 12.492967986262423
     }
    },
@@ -544,7 +562,7 @@
     "frequencies_compared": 100,
     "sagittal": 0.0012303669281596152,
     "cutoff_per_mm": {
-     "zemax": 12.434782608695652,
+     "zemax": 12.462466939770081,
      "raycrafter": 12.492967986262423
     }
    }
@@ -556,11 +574,19 @@
     "points": 127,
     "zemax": 63,
     "raycrafter": 63,
+    "differ": 0,
     "zemax_all_traced": 224
    },
    "chief_ray_mm": {
     "zemax": 6.60877660512231,
     "raycrafter": 6.6087766051223165
+   },
+   "light_through": {
+    "zemax_rays_through": 245,
+    "zemax_rays_traced": 469,
+    "raycrafter_pattern_rays_through": 64,
+    "raycrafter_pattern_size": 127,
+    "raycrafter_pattern_refitted": false
    },
    "rays_compared": 64,
    "ray_position_worst_difference_mm": 1.713326990075978e-14,
@@ -572,6 +598,7 @@
    "zemax_own_rays_rms_spot_mm": 0.0003606743940665269,
    "zemax_ray_rings": 12,
    "raycrafter_fine_rms_spot_mm": 0.0003599314930432989,
+   "raycrafter_fine_rms_pattern": "grid",
    "ray_fan_worst_difference_mm": 1.509903313490213e-14,
    "through_focus": {
     "offset_mm": [
@@ -743,7 +770,7 @@
     "frequencies_compared": 100,
     "sagittal": 0.00100569496746572,
     "cutoff_per_mm": {
-     "zemax": 11.304347826086957,
+     "zemax": 11.30672044339894,
      "raycrafter": 11.396480158073329
     }
    },
@@ -752,7 +779,7 @@
     "frequencies_compared": 100,
     "sagittal": 0.00100569496746572,
     "cutoff_per_mm": {
-     "zemax": 11.304347826086957,
+     "zemax": 11.30672044339894,
      "raycrafter": 11.396480158073329
     }
    }
@@ -761,6 +788,8 @@
  "mirrors": {
   "count": 1,
   "position_worst_difference_mm": 0.0,
+  "outline_no_aperture": [],
+  "outline_missing_surfaces": [],
   "outline_worst_difference_mm": 0.0
  },
  "scan": {
