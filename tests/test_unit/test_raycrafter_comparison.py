@@ -5,7 +5,7 @@ import json
 from raycrafter import Bench
 
 from evaluation_tools.from_zemax.analyze_raycrafter import set_fields, widen_paraxial_lenses
-from evaluation_tools.pages import comparison
+from evaluation_tools.pages import comparison, raycrafter_curved
 from evaluation_tools.versions import raycrafter_commit, versions
 
 ROW = {
@@ -96,3 +96,15 @@ def test_the_fields_are_every_angle_at_every_wavelength():
     found = [(field.angle_deg, field.wavelength_nm) for field in bench.fields]
     assert found == [(0.0, 850.0), (5.0, 850.0), (0.0, 940.0), (5.0, 940.0)]
     assert bench.selected_field_index == 0
+
+
+def test_a_curved_image_raycrafter_cannot_trace_is_shown_as_a_failure():
+    scan = {"field_deg": [0.0, 11.0], "raycrafter": [0.015, 0.022], "zemax": [0.015, 0.0075]}
+    results = {"field_sweep": {"rms_spot_mm": scan}, "figs": {}}
+    rows = raycrafter_curved.labelled([{"label": "RMS spot", "result": "fail"}])
+
+    page = raycrafter_curved.section_html(results, "<table></table>", lambda *_: "")
+
+    assert rows[0]["label"] == "Curved image, as in the file: RMS spot"
+    assert "RayCrafter fails on this file as authored" in page
+    assert "At 11° the RMS spot is 22 µm in RayCrafter and 7.5 µm in Zemax" in page

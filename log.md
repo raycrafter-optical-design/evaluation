@@ -85,3 +85,10 @@ system, the refusal fails its own row and the rest use `strategy="centroid"`.
 **Decision:** `relay_custom_spha/raycrafter.json` carries Zemax's rays 1 mm on, in straight lines,
 before the ray fan is compared; RMS spot is not compared.
 **Why:** RayCrafter makes an aperture of a stop in air and will not put its image closer than 1 mm.
+
+## 2026-12-02: Failures on the file as authored are scored and shown first
+**Decision:** where a tool cannot represent part of a file, it is still compared with Zemax on that
+file and the failure is shown prominently; adjusted systems are extra (CLAUDE.md, "Failures must be
+prominent").
+**Why:** Rob: the TWINKLE pages compared RayCrafter only on an image made flat, which hid that it
+fails on the curved image of the file (raycrafter #191).
