@@ -77,9 +77,6 @@ and each one lists where it stands upstream in
   <div class="cards">
 @@RAYCRAFTER_CARDS@@
   </div>
-  <p style="font-size:13px;color:var(--muted)">The counts are the verdicts from each design's Zemax check.
-  Once several designs are here we will look for common elements and add a traffic-light summary by
-  feature (ray tracing, footprints, spot size, wavefront, distortion, and so on).</p>
 </section>
 
 <footer>Generated @@DATE@@ by <code>evaluation_tools/build_summary.py</code>.
