@@ -85,12 +85,20 @@ def not_given(label: str, note: str) -> dict:
     return {"label": label, "difference": "none", "tolerance": "", "note": note, "result": None}
 
 
+def is_mtf_sampling_warning(text: str) -> bool:
+    """Whether a Zemax warning is "Sampling too low" from an FFT MTF (a ``.../fft_mtf: ...``
+    line of ``run.json``), as ``Comparison.zemax_mtf`` identifies it."""
+    return "/fft_mtf:" in text and "Sampling too low" in text
+
+
 def verdict_rows(results: dict) -> list[dict]:
     """Every verdict row that applies to this design."""
     fields, unit = results["fields"], results["field_unit"]
     prescription = results["prescription"]
     # Zemax's remarks on the accuracy of an analysis are not about how it read the file.
-    sampling = [text for text in results["zemax_warnings"] if "Sampling too low" in text]
+    # Only those of the FFT MTF, which the MTF rows report as not comparable; a warning of
+    # any other analysis stays in the row.
+    sampling = [text for text in results["zemax_warnings"] if is_mtf_sampling_warning(text)]
     warnings = [text for text in results["zemax_warnings"] if text not in sampling]
     explained = []
     if results["afocal"]:
@@ -404,10 +412,16 @@ def own_rays_note(fields: list[dict]) -> str:
     pair = worst["rms_spot_mm"]
     if relative_percent([pair]) <= tolerances.RMS_SPOT.match:
         return ""
+    # The patterns of spot_convergence.py. An analysis written before the pattern was recorded
+    # does not say which one it used.
+    pattern = {
+        "quadrature": "by a 30 x 64 quadrature",
+        "grid": "on an even grid of 400 points across, the rays that get through",
+    }.get(worst.get("raycrafter_fine_rms_pattern"), "finely")
     return (
         f". Furthest apart at field {worst['field']:g}: Zemax {1000 * pair['zemax']:.5g}, "
         f"RayCrafter {1000 * pair['raycrafter']:.5g} um. RayCrafter's own rays, summed over the "
-        f"pupil by a 30 x 64 quadrature, give {1000 * worst['raycrafter_fine_rms_spot_mm']:.5g} um"
+        f"pupil {pattern}, give {1000 * worst['raycrafter_fine_rms_spot_mm']:.5g} um"
     )
 
 
