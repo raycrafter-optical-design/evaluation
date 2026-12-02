@@ -74,6 +74,7 @@ evaluation_tools/
     folds.py                 what fold mirrors change: Zemax's surfaces along a straight path
     blocked_rays.py          pairing the rays where apertures stop some of them
     spot_convergence.py      RayCrafter's own rays summed finely, to explain spot differences
+    mtf_cutoff.py            where Zemax's MTF ends, if its table shows it
     overlays.py              units and axis limits of Zemax's points on RayCrafter's plots
   pages/                   comparison.py (verdicts from tolerances), zemax_run.py (verdicts and
                            plots against our own Zemax run), zemax_run_cases.py (rows only some

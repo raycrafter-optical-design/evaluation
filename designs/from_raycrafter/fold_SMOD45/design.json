@@ -11,9 +11,8 @@
  "wavelengths_um": [
   0.85
  ],
- "lede": "A folded Zemax design read by RayCrafter and exported again. The mirror, rays and spots are as in Zemax. Not all matches: RayCrafter's MTF of one wavelength is badly wrong off the axis.",
+ "lede": "A folded Zemax design read by RayCrafter and exported again. The mirror, rays and spots are as in Zemax. Not all matches: at 10 deg RayCrafter's MTF and Strehl ratio part from Zemax's.",
  "findings": [
-  "MTF (one wavelength): at 5 and 6.5 deg RayCrafter's curve falls to about zero within the first sixth of the range where Zemax's falls slowly, and its frequency range shrinks; at 7 and 10 deg it gives none and no reason. Its MTF of all wavelengths (this design has one) stays within 0.04 of Zemax's to 7 deg and is 0.13 off at 10 deg. Taking the mirror out of the project does not cure it, so it is not the fold. The beams pivot in front of the first lens, which is the known fault of this plot: raycrafter #169, tracked in #174.",
-  "Strehl ratio: 0.36 against Zemax's 0.31 at 10 deg."
+  "The one-wavelength MTF, which was wrong off the axis, is fixed (raycrafter #174). Both MTF plots, now one calculation, are within 0.04 of Zemax's to 7 deg and 0.13 off at 10 deg, where the Strehl ratio is 0.36 against 0.31. The cause is not yet established."
  ]
 }

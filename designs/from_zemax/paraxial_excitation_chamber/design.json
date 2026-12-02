@@ -11,12 +11,12 @@
  "optiland_version": "0.6.3",
  "source": "",
  "analysis": "generic",
- "lede": "An ideal lens focusing a telecentric beam into a block of model glass, probably the sample chamber of a light-sheet microscope. Both tools trace the rays to within 3.3 nm of Zemax, the difference being the model glass's index. Off the axis the wavefront and MTF of both are wrong behind the ideal lens. Optiland's default wavefront refuses the telecentric system, and its distortion treats image heights as angles. RayCrafter (dev) gives no wavefront or field curvature with the image in glass.",
+ "lede": "An ideal lens focusing a telecentric beam into a block of model glass, probably the sample chamber of a light-sheet microscope. Both tools trace the rays to within 3.3 nm of Zemax, the difference being the model glass's index. Off the axis Optiland's wavefront and MTF are wrong behind the ideal lens. Optiland's default wavefront refuses the telecentric system, and its distortion treats image heights as angles. RayCrafter (dev) gives no wavefront, MTF or field curvature with the image in glass.",
  "viewer": false,
  "not_working": [
   {
-   "what": "Both tools: wavefront or MTF off the axis, behind the ideal lens.",
-   "detail": "On the axis Optiland's wavefront, Strehl and MTF match Zemax. At 5 mm the MTF is out by up to 0.86 (Optiland) and 0.84 (RayCrafter).",
+   "what": "Optiland: wavefront or MTF off the axis, behind the ideal lens.",
+   "detail": "On the axis Optiland's wavefront, Strehl and MTF match Zemax. At 5 mm the MTF is out by up to 0.86.",
    "cause": "Optiland's paraxial lens gets the off-axis optical path wrong (issue 3).",
    "issue": "3"
   },
@@ -33,8 +33,8 @@
    "issue": "27"
   },
   {
-   "what": "RayCrafter: no wavefront, PSF, Strehl ratio or field curvature.",
-   "detail": "It sees no focus behind the glass.",
+   "what": "RayCrafter: no wavefront, PSF, Strehl ratio, MTF or field curvature.",
+   "detail": "It sees no focus behind the glass. Its one-wavelength MTF, which matched on the axis while it came from Optiland, is refused too since raycrafter #174.",
    "cause": "it cannot yet put the image inside glass (raycrafter #181).",
    "issue": ""
   }
@@ -47,7 +47,6 @@
    "MTF, tangential and sagittal, every field": "On the axis within 0.0024; the figure is the 5 mm field"
   },
   "raycrafter": {
-   "MTF plot (one wavelength)": "On the axis within 0.0021; at 5 mm it appears to share Optiland's ideal-lens fault (issue 3)",
    "Ray fan (tangential), every field": "The model glass's index differs (issue 31)"
   }
  }

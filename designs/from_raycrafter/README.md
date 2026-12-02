@@ -13,6 +13,12 @@ Added 2026-12-02, each testing the RayCrafter issues its `design.json` names:
 `fold_*` (#159) and `asphere_*` (#160, #170). A page's "What is tested" section links the issues,
 and `findings` and `lede` in `design.json` say what fails and what is known about why.
 
+`cut_cone_object_point` is the same kind of test for the MTF of an object point whose cone a lens rim
+cuts (raycrafter #142, #174): a Thorlabs AC254-100-A passes NA 0.0317 of an object-space NA of 0.04,
+so the MTF must end at the cutoff of that light (about 343 cycles/mm), not of the whole cone (about
+434). It is an ordinary object-point design (compared like `simple_paraxial_microscope`, no hook in
+`cut_beam.py`) and was first run in Zemax on 2026-12-02: its cutoff is 347 cycles/mm, which both of RayCrafter's MTFs reproduce since raycrafter #174.
+
 ```
 <name>/
   <name>.raycrafter        the design, as saved by RayCrafter

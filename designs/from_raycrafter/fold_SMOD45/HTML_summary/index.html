@@ -30,16 +30,16 @@
 <header class="top">
   <p class="eyebrow">RayCrafter (dev) vs Zemax</p>
   <h1>SMOD4.5 folded, exported by RayCrafter: RayCrafter (dev) against Zemax</h1>
-  <p class="lede">A folded Zemax design read by RayCrafter and exported again. The mirror, rays and spots are as in Zemax. Not all matches: RayCrafter&#x27;s MTF of one wavelength is badly wrong off the axis.</p>
+  <p class="lede">A folded Zemax design read by RayCrafter and exported again. The mirror, rays and spots are as in Zemax. Not all matches: at 10 deg RayCrafter&#x27;s MTF and Strehl ratio part from Zemax&#x27;s.</p>
   <div class="meta">
-    <span>RayCrafter dev <b>03f13815</b></span>
+    <span>RayCrafter dev <b>ff5a8d20</b></span>
     <span>Zemax <b>24.1.3</b></span>
     <span>λ <b>0.85 µm</b></span>
     <span>Zemax run <b>2026-12-02</b></span>
   </div>
 </header>
 
-<section style="border-bottom:0;padding-bottom:0"><div class="callout"><strong class="h">Not working on this page</strong><ul><li>Strehl ratio, every field: differs by 0.05342</li><li>MTF (one wavelength), every field: differs by 0.9966</li><li>MTF (all wavelengths), every field: differs by 0.1285</li></ul><p>MTF (one wavelength): at 5 and 6.5 deg RayCrafter&#x27;s curve falls to about zero within the first sixth of the range where Zemax&#x27;s falls slowly, and its frequency range shrinks; at 7 and 10 deg it gives none and no reason. Its MTF of all wavelengths (this design has one) stays within 0.04 of Zemax&#x27;s to 7 deg and is 0.13 off at 10 deg. Taking the mirror out of the project does not cure it, so it is not the fold. The beams pivot in front of the first lens, which is the known fault of this plot: raycrafter #169, tracked in #174.</p><p>Strehl ratio: 0.36 against Zemax&#x27;s 0.31 at 10 deg.</p></div></section>
+<section style="border-bottom:0;padding-bottom:0"><div class="callout"><strong class="h">Not working on this page</strong><ul><li>Strehl ratio, every field: differs by 0.05342</li><li>MTF (one wavelength), every field: differs by 0.1285</li><li>MTF (all wavelengths), every field: differs by 0.1285</li></ul><p>The one-wavelength MTF, which was wrong off the axis, is fixed (raycrafter #174). Both MTF plots, now one calculation, are within 0.04 of Zemax&#x27;s to 7 deg and 0.13 off at 10 deg, where the Strehl ratio is 0.36 against 0.31. The cause is not yet established.</p></div></section>
 
 <section id="tested">
   <h2>What is tested</h2>
@@ -50,7 +50,7 @@
 <section id="verdict">
   <h2>RayCrafter against Zemax</h2>
   <div class="callout warn"><strong class="h">This is RayCrafter's development branch</strong>
-  <p>RayCrafter at commit <a href="https://github.com/raycrafter-optical-design/raycrafter/commit/03f1381590d417f0c90c91487c71e2ec0ca00d7d">03f13815</a> of
+  <p>RayCrafter at commit <a href="https://github.com/raycrafter-optical-design/raycrafter/commit/ff5a8d20f9cfc97deb292f6e14f16fa8a1035f31">ff5a8d20</a> of
   <code>dev</code>, not the release on PyPI. The <code>.zmx</code> was exported at
   <a href="https://github.com/raycrafter-optical-design/raycrafter/commit/03f1381590d417f0c90c91487c71e2ec0ca00d7d">03f13815</a>.</p></div>
   <p>RayCrafter opens the project itself; Zemax (OpticStudio
@@ -77,7 +77,7 @@
     <tr><td>RMS spot against field<span class="src">From the axis to the largest field, 21 angles</span></td><td class="num">0.01034 %</td><td class="num">0.1 / 2 %</td><td><span class="chip ok">Match</span></td></tr>
     <tr><td>RMS wavefront against field<span class="src">Piston and tilt removed; at the largest field, Zemax 0.1666 and RayCrafter 0.1581 waves. The design has an ideal (paraxial) lens, whose optical path each program works out in its own way</span></td><td class="num">0.008509 waves</td><td class="num">0.001 / 0.01 waves</td><td><span class="chip warn">Partial</span></td></tr>
     <tr><td>Strehl ratio, every field<span class="src">Against Zemax&#x27;s Huygens PSF, which prints three decimals.</span></td><td class="num">0.05342</td><td class="num">0.005 / 0.02</td><td><span class="chip bad">Fail</span></td></tr>
-    <tr><td>MTF (one wavelength), every field<span class="src">At RayCrafter&#x27;s own frequencies. RayCrafter gives none for 2 of 5: “no reason given”</span></td><td class="num">0.9966</td><td class="num">0.005 / 0.02</td><td><span class="chip bad">Fail</span></td></tr>
+    <tr><td>MTF (one wavelength), every field<span class="src">At RayCrafter&#x27;s own frequencies.</span></td><td class="num">0.1285</td><td class="num">0.005 / 0.02</td><td><span class="chip bad">Fail</span></td></tr>
     <tr><td>MTF (all wavelengths), every field<span class="src">At RayCrafter&#x27;s own frequencies.</span></td><td class="num">0.1285</td><td class="num">0.005 / 0.02</td><td><span class="chip bad">Fail</span></td></tr>
     <tr><td>Grid distortion, largest<span class="src">Zemax 1.751 %</span></td><td class="num">4.9e−07 percentage points</td><td class="num">0.005 / 0.05 percentage points</td><td><span class="chip ok">Match</span></td></tr>
     <tr><td>Distortion, f-tan<span class="src">At the largest field: Zemax -1.751 %, RayCrafter -1.751 %</span></td><td class="num">1.96e−08 percentage points</td><td class="num">0.005 / 0.05 percentage points</td><td><span class="chip ok">Match</span></td></tr>
@@ -117,6 +117,8 @@
   <figure><div class="plate"><img src="../raycrafter_analysis/figs/mtf_field_1.png" alt="MTF (one wavelength) at 0°."></div><figcaption>MTF (one wavelength) at 0°.</figcaption></figure>
   <figure><div class="plate"><img src="../raycrafter_analysis/figs/mtf_field_2.png" alt="MTF (one wavelength) at 5°."></div><figcaption>MTF (one wavelength) at 5°.</figcaption></figure>
   <figure><div class="plate"><img src="../raycrafter_analysis/figs/mtf_field_3.png" alt="MTF (one wavelength) at 6.5°."></div><figcaption>MTF (one wavelength) at 6.5°.</figcaption></figure>
+  <figure><div class="plate"><img src="../raycrafter_analysis/figs/mtf_field_4.png" alt="MTF (one wavelength) at 7°."></div><figcaption>MTF (one wavelength) at 7°.</figcaption></figure>
+  <figure><div class="plate"><img src="../raycrafter_analysis/figs/mtf_field_5.png" alt="MTF (one wavelength) at 10°."></div><figcaption>MTF (one wavelength) at 10°.</figcaption></figure>
   <figure><div class="plate"><img src="../raycrafter_analysis/figs/colour_mtf_field_1.png" alt="MTF (all wavelengths) at 0°."></div><figcaption>MTF (all wavelengths) at 0°.</figcaption></figure>
   <figure><div class="plate"><img src="../raycrafter_analysis/figs/colour_mtf_field_2.png" alt="MTF (all wavelengths) at 5°."></div><figcaption>MTF (all wavelengths) at 5°.</figcaption></figure>
   <figure><div class="plate"><img src="../raycrafter_analysis/figs/colour_mtf_field_3.png" alt="MTF (all wavelengths) at 6.5°."></div><figcaption>MTF (all wavelengths) at 6.5°.</figcaption></figure>

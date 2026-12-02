@@ -1,0 +1,20 @@
+{
+ "name": "cut_cone_object_point",
+ "title": "Cut-cone object point: MTF",
+ "summary": "An object point on axis, and one at 1 mm, each with an object-space NA of 0.04 at 555 nm, imaged by a Thorlabs AC254-100-A 400 mm away. The lens rim passes NA 0.0317, 79 % of the cone's diameter. RayCrafter once gave the MTF the cutoff of the whole cone (raycrafter #142, #174).",
+ "raycrafter_project": "cut_cone_object_point.raycrafter",
+ "zmx": "cut_cone_object_point.zmx",
+ "wavelengths_um": [
+  0.555
+ ],
+ "lede": "An object point whose cone of NA 0.04 is cut by the rim of a 25.4 mm lens to NA 0.032. The MTF now ends at the cutoff of the light that gets through, as Zemax's does (raycrafter #142, #174). Not all matches: the RMS spot radius, RMS wavefront and Strehl ratio differ.",
+ "raycrafter_issues": [
+  142,
+  174
+ ],
+ "tests": "The MTF of an object point whose cone a lens rim cuts: it must end at the cutoff of the light that gets through, not of the whole cone.",
+ "findings": [
+  "RMS spot radius: RayCrafter keeps its 6-ring pattern while 19 or more rays get through; the outermost ring through is at 0.67 of the pupil radius and light gets through to 0.79, where the aberration is largest. Its own rays summed finely give a spot about 30 % larger (see the spot row). Zemax's 10 rings stop at 0.70, so the number it is compared with is short too.",
+  "Strehl ratio and RMS wavefront of a cut cone off the axis: raycrafter #198."
+ ]
+}

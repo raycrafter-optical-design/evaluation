@@ -1,8 +1,8 @@
 {
  "versions": {
   "optiland": "0.6.3",
-  "raycrafter": "0.0.8.dev112+g03f138159",
-  "raycrafter_commit": "03f1381590d417f0c90c91487c71e2ec0ca00d7d"
+  "raycrafter": "0.0.8.dev116+gff5a8d20f",
+  "raycrafter_commit": "ff5a8d20f9cfc97deb292f6e14f16fa8a1035f31"
  },
  "raycrafter_branch": "dev (not the release on PyPI)",
  "import_notes": [
@@ -26,8 +26,8 @@
     "field_deg": 0.0,
     "ray_fan_worst_difference_mm": 4.218847493575595e-15,
     "mtf_worst_difference": {
-     "tangential": 0.0017681435692176173,
-     "sagittal": 0.0017681435692129543
+     "tangential": 0.0012937406449905209,
+     "sagittal": 0.0012937406449903543
     },
     "all_wavelengths_mtf_worst_difference": {
      "tangential": 0.0012937406449905209,
@@ -42,8 +42,8 @@
     "field_deg": 0.7,
     "ray_fan_worst_difference_mm": 1.0658141036401503e-14,
     "mtf_worst_difference": {
-     "tangential": 0.12203997795933397,
-     "sagittal": 0.05124204100928054
+     "tangential": 0.001379611836716782,
+     "sagittal": 0.0013401353090889134
     },
     "all_wavelengths_mtf_worst_difference": {
      "tangential": 0.001379611836716782,
@@ -58,8 +58,8 @@
     "field_deg": 1.4,
     "ray_fan_worst_difference_mm": 1.0658141036401503e-14,
     "mtf_worst_difference": {
-     "tangential": 0.500269400441916,
-     "sagittal": 0.21429831907884167
+     "tangential": 0.0014979950100733608,
+     "sagittal": 0.0013401333979791152
     },
     "all_wavelengths_mtf_worst_difference": {
      "tangential": 0.0014979950100733608,
@@ -74,7 +74,8 @@
     "field_deg": 2.1,
     "ray_fan_worst_difference_mm": 2.4868995751603507e-14,
     "mtf_worst_difference": {
-     "none": "empty, with no reason given"
+     "tangential": 0.0014366392914018367,
+     "sagittal": 0.0012737869685089942
     },
     "all_wavelengths_mtf_worst_difference": {
      "tangential": 0.0014366392914018367,
@@ -89,7 +90,8 @@
     "field_deg": 2.8,
     "ray_fan_worst_difference_mm": 3.197442310920451e-14,
     "mtf_worst_difference": {
-     "none": "empty, with no reason given"
+     "tangential": 0.0014825900332655073,
+     "sagittal": 0.0013642799145324735
     },
     "all_wavelengths_mtf_worst_difference": {
      "tangential": 0.0014825900332655073,
@@ -312,8 +314,8 @@
     "field_deg": 0.0,
     "ray_fan_worst_difference_mm": 4.5954125074199655e-15,
     "mtf_worst_difference": {
-     "tangential": 0.0017681435692230574,
-     "sagittal": 0.001768143569216507
+     "tangential": 0.0012937406449903266,
+     "sagittal": 0.0012937406449905486
     },
     "all_wavelengths_mtf_worst_difference": {
      "tangential": 0.0012937406449903266,
@@ -328,8 +330,8 @@
     "field_deg": 0.7,
     "ray_fan_worst_difference_mm": 8.881784197001252e-15,
     "mtf_worst_difference": {
-     "tangential": 0.12192478467234802,
-     "sagittal": 0.05144221813412331
+     "tangential": 0.0017220083918630391,
+     "sagittal": 0.0013401296627380543
     },
     "all_wavelengths_mtf_worst_difference": {
      "tangential": 0.0017220083918630391,
@@ -344,8 +346,8 @@
     "field_deg": 1.4,
     "ray_fan_worst_difference_mm": 1.0658141036401503e-14,
     "mtf_worst_difference": {
-     "tangential": 0.4998085511101595,
-     "sagittal": 0.21502835202989767
+     "tangential": 0.002863397991454547,
+     "sagittal": 0.0013400751300792213
     },
     "all_wavelengths_mtf_worst_difference": {
      "tangential": 0.002863397991454547,
@@ -360,7 +362,8 @@
     "field_deg": 2.1,
     "ray_fan_worst_difference_mm": 2.842170943040401e-14,
     "mtf_worst_difference": {
-     "none": "empty, with no reason given"
+     "tangential": 0.004524979015888775,
+     "sagittal": 0.0012736025815194008
     },
     "all_wavelengths_mtf_worst_difference": {
      "tangential": 0.004524979015888775,
@@ -375,7 +378,8 @@
     "field_deg": 2.8,
     "ray_fan_worst_difference_mm": 3.907985046680551e-14,
     "mtf_worst_difference": {
-     "none": "empty, with no reason given"
+     "tangential": 0.006977993778926328,
+     "sagittal": 0.0013631763923976359
     },
     "all_wavelengths_mtf_worst_difference": {
      "tangential": 0.006977993778926328,

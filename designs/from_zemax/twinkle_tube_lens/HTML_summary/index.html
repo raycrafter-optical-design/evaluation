@@ -34,10 +34,10 @@
 <header class="top">
   <p class="eyebrow">Optiland and RayCrafter (dev) vs Zemax</p>
   <h1>TWINKLE tube lens (alone): Optiland and RayCrafter (dev) against Zemax</h1>
-  <p class="lede">The galvo and tube-lens pair of the TWINKLE excitation path on their own, compared with our own Zemax run. It is far inside the diffraction limit, so this is a test of small numbers. Optiland traces every ray where Zemax does, to rounding error, and gives the same OPD. Its grid distortion and field curvature are wrong after the fold. RayCrafter (dev) now traces the curved image of the file and agrees on rays, distortion and wavefront; its field curvature and all-wavelengths MTF match only partly, and its one-wavelength MTF fails. Its RMS spot radius against field also agrees: the re-check of <a href="https://github.com/raycrafter-optical-design/raycrafter/issues/170">raycrafter #170</a>. That does not hold for every lens: on the <a href="../../from_raycrafter/asphere_AL7560/HTML_summary/index.html">AL7560 asphere</a> it is 32 % high on the axis.</p>
+  <p class="lede">The galvo and tube-lens pair of the TWINKLE excitation path on their own, compared with our own Zemax run. It is far inside the diffraction limit, so this is a test of small numbers. Optiland traces every ray where Zemax does, to rounding error, and gives the same OPD. Its grid distortion and field curvature are wrong after the fold. RayCrafter (dev) now traces the curved image of the file and agrees on rays, distortion and wavefront; its field curvature matches only partly, as does its MTF on the curved image (on a flat one it matches; the one-wavelength MTF, which failed, was fixed by raycrafter #174). Its RMS spot radius against field also agrees: the re-check of <a href="https://github.com/raycrafter-optical-design/raycrafter/issues/170">raycrafter #170</a>. That does not hold for every lens: on the <a href="../../from_raycrafter/asphere_AL7560/HTML_summary/index.html">AL7560 asphere</a> it is 32 % high on the axis.</p>
   <div class="meta">
     <span>optiland <b>0.6.3</b></span>
-    <span>RayCrafter dev <b>03f13815</b></span>
+    <span>RayCrafter dev <b>ff5a8d20</b></span>
     <span>λ <b>0.92 µm</b></span>
     <span>Zemax <b>OpticStudio 22.2.1</b> (file)</span>
     <span>EPD <b>4.39 mm</b></span>
@@ -47,7 +47,7 @@
   </div>
 </header>
 
-<section id="not-working" style="padding-block:1.4rem .4rem;border-bottom:0"><div class="callout"><strong class="h">Not working on this page</strong><ul><li><b>RayCrafter: the one-wavelength MTF.</b> It does not match Zemax, with the image curved as in the file or made flat. <i>Cause: RayCrafter takes this plot from Optiland (<a href="https://github.com/raycrafter-optical-design/raycrafter/issues/174">raycrafter #174</a>).</i> </li><li><b>Optiland: wavefront, PSF and Strehl with the galvo tilted.</b> Refused. With the galvo straight they run, and the OPD agrees with Zemax. <i>Cause: Optiland's paraxial engine (issue 8; upstream roadmap #865).</i> <span class="src">Upstream: <a href="https://github.com/optiland/optiland/issues/865">#865</a> (roadmap, with our comment), <a href="https://github.com/optiland/optiland/issues/1210">#1210</a>.</span></li><li><b>Optiland: grid distortion and field curvature after the fold.</b> About 100% and 0, with no warning. The rays they are made from are right. <i>Cause: both read global axes (issue 24).</i> <span class="src">Upstream: not yet filed.</span></li><li><b>Optiland: galvo angles and tilted surfaces on import.</b> Only configuration 1 loads and the tilted dichroic is ignored unless our workaround rewrites the file first. Anything loading these files without the workaround is silently wrong. <i>Cause: Optiland's Zemax reader silently drops them (issues 5 to 7).</i> <span class="src">Upstream: <a href="https://github.com/optiland/optiland/issues/1247">#1247</a>.</span></li></ul></div></section>
+<section id="not-working" style="padding-block:1.4rem .4rem;border-bottom:0"><div class="callout"><strong class="h">Not working on this page</strong><ul><li><b>Optiland: wavefront, PSF and Strehl with the galvo tilted.</b> Refused. With the galvo straight they run, and the OPD agrees with Zemax. <i>Cause: Optiland's paraxial engine (issue 8; upstream roadmap #865).</i> <span class="src">Upstream: <a href="https://github.com/optiland/optiland/issues/865">#865</a> (roadmap, with our comment), <a href="https://github.com/optiland/optiland/issues/1210">#1210</a>.</span></li><li><b>Optiland: grid distortion and field curvature after the fold.</b> About 100% and 0, with no warning. The rays they are made from are right. <i>Cause: both read global axes (issue 24).</i> <span class="src">Upstream: not yet filed.</span></li><li><b>Optiland: galvo angles and tilted surfaces on import.</b> Only configuration 1 loads and the tilted dichroic is ignored unless our workaround rewrites the file first. Anything loading these files without the workaround is silently wrong. <i>Cause: Optiland's Zemax reader silently drops them (issues 5 to 7).</i> <span class="src">Upstream: <a href="https://github.com/optiland/optiland/issues/1247">#1247</a>.</span></li></ul></div></section>
 
 <section id="verdict-optiland">
   <h2>Optiland against Zemax</h2>
@@ -88,15 +88,15 @@
 <section id="verdict-raycrafter">
   <h2>RayCrafter against Zemax</h2>
   <div class="callout warn"><strong class="h">This is RayCrafter's development branch</strong>
-  <p>Tested at commit <a href="https://github.com/raycrafter-optical-design/raycrafter/commit/03f1381590d417f0c90c91487c71e2ec0ca00d7d">03f13815</a> of <code>dev</code>, not the release on PyPI.</p></div>
-  <div class="callout"><strong class="h">RayCrafter on this file as authored: failures</strong>
-  <p>The image surface is curved. Failing: MTF plot (one wavelength). See the table below (<a href="https://github.com/raycrafter-optical-design/raycrafter/issues/191">raycrafter #191</a>).</p></div>
+  <p>Tested at commit <a href="https://github.com/raycrafter-optical-design/raycrafter/commit/ff5a8d20f9cfc97deb292f6e14f16fa8a1035f31">ff5a8d20</a> of <code>dev</code>, not the release on PyPI.</p></div>
+  <div class="callout"><strong class="h">RayCrafter on this file as authored: nothing fails</strong>
+  <p>The image surface is curved. See the table below (<a href="https://github.com/raycrafter-optical-design/raycrafter/issues/191">raycrafter #191</a>).</p></div>
   <h3>The image curved, as in the file</h3>
   <div class="pair">
   <figure><div class="plate"><img src="../raycrafter_analysis/figs/curved_rms_vs_field.png" alt="Curved image: RMS spot radius against field angle."></div><figcaption>Curved image: RMS spot radius against field angle.</figcaption></figure>
   <figure><div class="plate"><img src="../raycrafter_analysis/figs/curved_wavefront_vs_field.png" alt="Curved image: Strehl ratio and RMS wavefront against field angle."></div><figcaption>Curved image: Strehl ratio and RMS wavefront against field angle.</figcaption></figure>
   </div>
-  <div class="tally"><div><b style="color:var(--ok)">9</b><span>matching</span></div><div><b style="color:var(--warn)">2</b><span>partial</span></div><div><b style="color:var(--bad)">1</b><span>failing</span></div></div>
+  <div class="tally"><div><b style="color:var(--ok)">9</b><span>matching</span></div><div><b style="color:var(--warn)">3</b><span>partial</span></div><div><b style="color:var(--bad)">0</b><span>failing</span></div></div>
   <div class="scroll"><table>
   <thead><tr><th>Quantity</th><th class="num">Largest difference from Zemax</th><th class="num">Match / partial within</th><th>Result</th></tr></thead>
   <tbody>
@@ -106,7 +106,7 @@
     <tr><td>Curved image, as in the file: RMS spot against field</td><td class="num">0.000352 %</td><td class="num">0.1 / 2 %</td><td><span class="chip ok">Match</span></td></tr>
     <tr><td>Curved image, as in the file: RMS wavefront against field</td><td class="num">7.93e−05 waves</td><td class="num">0.001 / 0.01 waves</td><td><span class="chip ok">Match</span></td></tr>
     <tr><td>Curved image, as in the file: Strehl ratio, every field<span class="src">Against Zemax&#x27;s Huygens PSF, which prints three decimals and is itself a little above what Zemax&#x27;s own wavefront gives</span></td><td class="num">0.000362</td><td class="num">0.005 / 0.02</td><td><span class="chip ok">Match</span></td></tr>
-    <tr><td>Curved image, as in the file: MTF plot (one wavelength)<span class="src">raycrafter #169. None at all for 2 of 5 fields.</span></td><td class="num">0.4998</td><td class="num">0.005 / 0.02</td><td><span class="chip bad">Fail</span></td></tr>
+    <tr><td>Curved image, as in the file: MTF plot (one wavelength)</td><td class="num">0.006978</td><td class="num">0.005 / 0.02</td><td><span class="chip warn">Partial</span></td></tr>
     <tr><td>Curved image, as in the file: MTF plot (all wavelengths)</td><td class="num">0.006978</td><td class="num">0.005 / 0.02</td><td><span class="chip warn">Partial</span></td></tr>
     <tr><td>Curved image, as in the file: Distortion, f-tan and f-theta</td><td class="num">3.12e−09 percentage points</td><td class="num">0.005 / 0.05 percentage points</td><td><span class="chip ok">Match</span></td></tr>
     <tr><td>Curved image, as in the file: Grid distortion, largest</td><td class="num">1.46e−07 percentage points</td><td class="num">0.005 / 0.05 percentage points</td><td><span class="chip ok">Match</span></td></tr>
@@ -116,7 +116,7 @@
 
   <h3>With the image made flat (not the file as authored)</h3>
   <p>The rows below are on a system with a flat image. Its import refuses a tilted galvo (raycrafter #168), so for the galvo scan it is given ordinary beams at the equivalent angles.</p>
-  <div class="tally"><div><b style="color:var(--ok)">13</b><span>matching</span></div><div><b style="color:var(--warn)">1</b><span>partial</span></div><div><b style="color:var(--bad)">1</b><span>failing</span></div></div>
+  <div class="tally"><div><b style="color:var(--ok)">14</b><span>matching</span></div><div><b style="color:var(--warn)">1</b><span>partial</span></div><div><b style="color:var(--bad)">0</b><span>failing</span></div></div>
   <div class="scroll"><table>
   <thead><tr><th>Quantity</th><th class="num">Largest difference from Zemax</th><th class="num">Match / partial within</th><th>Result</th></tr></thead>
   <tbody>
@@ -129,7 +129,7 @@
     <tr><td>RMS spot against field</td><td class="num">0.000352 %</td><td class="num">0.1 / 2 %</td><td><span class="chip ok">Match</span></td></tr>
     <tr><td>RMS wavefront against field</td><td class="num">1.22e−05 waves</td><td class="num">0.001 / 0.01 waves</td><td><span class="chip ok">Match</span></td></tr>
     <tr><td>Strehl ratio, every field<span class="src">Against Zemax&#x27;s Huygens PSF, which prints three decimals and is itself a little above what Zemax&#x27;s own wavefront gives</span></td><td class="num">4.34e−05</td><td class="num">0.005 / 0.02</td><td><span class="chip ok">Match</span></td></tr>
-    <tr><td>MTF plot (one wavelength)<span class="src">raycrafter #169. None at all for 2 of 5 fields.</span></td><td class="num">0.5003</td><td class="num">0.005 / 0.02</td><td><span class="chip bad">Fail</span></td></tr>
+    <tr><td>MTF plot (one wavelength)</td><td class="num">0.001498</td><td class="num">0.005 / 0.02</td><td><span class="chip ok">Match</span></td></tr>
     <tr><td>MTF plot (all wavelengths)</td><td class="num">0.001498</td><td class="num">0.005 / 0.02</td><td><span class="chip ok">Match</span></td></tr>
     <tr><td>Distortion, f-tan and f-theta</td><td class="num">8.15e−10 percentage points</td><td class="num">0.005 / 0.05 percentage points</td><td><span class="chip ok">Match</span></td></tr>
     <tr><td>Grid distortion, largest</td><td class="num">4.48e−06 percentage points</td><td class="num">0.005 / 0.05 percentage points</td><td><span class="chip ok">Match</span></td></tr>

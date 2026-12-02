@@ -1,8 +1,8 @@
 {
  "versions": {
   "optiland": "0.6.3",
-  "raycrafter": "0.0.8.dev112+g03f138159",
-  "raycrafter_commit": "03f1381590d417f0c90c91487c71e2ec0ca00d7d",
+  "raycrafter": "0.0.8.dev116+gff5a8d20f",
+  "raycrafter_commit": "ff5a8d20f9cfc97deb292f6e14f16fa8a1035f31",
   "zospy": "2.2.0",
   "opticstudio": "24.1.3"
  },
@@ -68,19 +68,20 @@
  "fields": [
   {
    "field": 0.0,
-   "rays_compared": 127,
+   "rays_paired": true,
    "rays_stopped": {
     "points": 127,
     "zemax": 0,
     "raycrafter": 0,
     "zemax_all_traced": 0
    },
-   "ray_position_worst_difference_mm": 0.0014432175675786506,
-   "ray_slope_worst_difference": 8.403934772924323e-05,
    "chief_ray_mm": {
     "zemax": 0.0,
     "raycrafter": 0.0
    },
+   "rays_compared": 127,
+   "ray_position_worst_difference_mm": 0.0014432175675786506,
+   "ray_slope_worst_difference": 8.403934772924323e-05,
    "rms_spot_mm": {
     "zemax": 0.4043629128781377,
     "raycrafter": 0.4202086158404387
@@ -118,19 +119,20 @@
   },
   {
    "field": 1.0,
-   "rays_compared": 127,
+   "rays_paired": true,
    "rays_stopped": {
     "points": 127,
     "zemax": 0,
     "raycrafter": 0,
     "zemax_all_traced": 0
    },
-   "ray_position_worst_difference_mm": 0.0014449505698657106,
-   "ray_slope_worst_difference": 8.454285120412797e-05,
    "chief_ray_mm": {
     "zemax": 0.30017457021028243,
     "raycrafter": 0.30019253858701667
    },
+   "rays_compared": 127,
+   "ray_position_worst_difference_mm": 0.0014449505698657106,
+   "ray_slope_worst_difference": 8.454285120412797e-05,
    "rms_spot_mm": {
     "zemax": 0.4044026332134091,
     "raycrafter": 0.42025154282299065

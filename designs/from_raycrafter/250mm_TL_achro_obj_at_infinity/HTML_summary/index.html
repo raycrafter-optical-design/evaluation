@@ -30,7 +30,7 @@
   <h1>250 mm achromat, object at infinity: RayCrafter (dev) against Zemax</h1>
   <p class="lede">Thorlabs ACT508-250-A achromat with a 40 mm collimated beam at 555 nm and four fields to 2 degrees.</p>
   <div class="meta">
-    <span>RayCrafter dev <b>03f13815</b></span>
+    <span>RayCrafter dev <b>ff5a8d20</b></span>
     <span>Zemax <b>24.1.3</b></span>
     <span>λ <b>0.555 µm</b></span>
     <span>Zemax run <b>2026-12-01</b></span>
@@ -42,7 +42,7 @@
 <section id="verdict">
   <h2>RayCrafter against Zemax</h2>
   <div class="callout warn"><strong class="h">This is RayCrafter's development branch</strong>
-  <p>RayCrafter at commit <a href="https://github.com/raycrafter-optical-design/raycrafter/commit/03f1381590d417f0c90c91487c71e2ec0ca00d7d">03f13815</a> of
+  <p>RayCrafter at commit <a href="https://github.com/raycrafter-optical-design/raycrafter/commit/ff5a8d20f9cfc97deb292f6e14f16fa8a1035f31">ff5a8d20</a> of
   <code>dev</code>, not the release on PyPI. The <code>.zmx</code> was exported at
   <a href="https://github.com/raycrafter-optical-design/raycrafter/commit/ac2138412ff612f175eae51cd8f129b31eb8a633">ac213841</a>.</p></div>
   <p>RayCrafter opens the project itself; Zemax (OpticStudio
@@ -67,7 +67,7 @@
     <tr><td>RMS spot against field<span class="src">From the axis to the largest field, 21 angles</span></td><td class="num">0.3575 %</td><td class="num">0.1 / 2 %</td><td><span class="chip warn">Partial</span></td></tr>
     <tr><td>RMS wavefront against field<span class="src">Piston and tilt removed; at the largest field, Zemax 0.8561 and RayCrafter 0.8583 waves</span></td><td class="num">0.00438 waves</td><td class="num">0.001 / 0.01 waves</td><td><span class="chip warn">Partial</span></td></tr>
     <tr><td>Strehl ratio, every field<span class="src">Against Zemax&#x27;s Huygens PSF, which prints three decimals.</span></td><td class="num">0.002825</td><td class="num">0.005 / 0.02</td><td><span class="chip ok">Match</span></td></tr>
-    <tr><td>MTF (one wavelength), every field<span class="src">At RayCrafter&#x27;s own frequencies.</span></td><td class="num">0.005494</td><td class="num">0.005 / 0.02</td><td><span class="chip warn">Partial</span></td></tr>
+    <tr><td>MTF (one wavelength), every field<span class="src">At RayCrafter&#x27;s own frequencies.</span></td><td class="num">0.008058</td><td class="num">0.005 / 0.02</td><td><span class="chip warn">Partial</span></td></tr>
     <tr><td>MTF (all wavelengths), every field<span class="src">At RayCrafter&#x27;s own frequencies.</span></td><td class="num">0.008058</td><td class="num">0.005 / 0.02</td><td><span class="chip warn">Partial</span></td></tr>
     <tr><td>Grid distortion, largest<span class="src">Zemax 0.00233 %</span></td><td class="num">1.17e−08 percentage points</td><td class="num">0.005 / 0.05 percentage points</td><td><span class="chip ok">Match</span></td></tr>
     <tr><td>Distortion, f-tan<span class="src">At the largest field: Zemax -0.00233 %, RayCrafter -0.00233 %</span></td><td class="num">2.72e−11 percentage points</td><td class="num">0.005 / 0.05 percentage points</td><td><span class="chip ok">Match</span></td></tr>

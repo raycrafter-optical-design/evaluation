@@ -108,3 +108,10 @@ the RMS scans against field are not scored; the f-number of a clipped beam is re
 **Why:** Zemax's RMS operands count stopped rays (raycrafter #159, #4); #5 asks what each program
 reports, which differ by definition. A fine sum of RayCrafter's own rays is recorded beside its
 RMS spot only to tell ray differences from pupil-sampling ones; it never replaces a verdict.
+
+## 2026-12-02: An MTF cutoff is scored only where Zemax's table shows it
+**Decision:** `MTF_CUTOFF` (from PR #56) is applied only where Zemax's tangential and sagittal
+curves both end within the frequencies asked for; the cutoff is the farther of the two.
+Where an aperture stops rays and the pupil patterns share too few points, rays are not paired.
+**Why:** read off a table that ends early, the row failed 20 designs by up to 636 % that said
+nothing about the cutoff; a clipped pupil's tangential cutoff is below RayCrafter's overall one.
