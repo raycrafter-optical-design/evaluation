@@ -8,6 +8,12 @@ tests of edge cases RayCrafter once got wrong (raycrafter #129, #193). An apertu
 part of the beam, so they are compared by `from_raycrafter/cut_beam.py`, which also runs
 RayCrafter's autofocus or Collimate again.
 
+`cut_cone_object_point` is the same kind of test for the MTF of an object point whose cone a lens rim
+cuts (raycrafter #142, #174): a Thorlabs AC254-100-A passes NA 0.032 of an object-space NA of 0.3,
+so the MTF must end at the cutoff of that light (about 308 cycles/mm), not of the whole cone (about
+360). It is an ordinary object-point design (compared like `simple_paraxial_microscope`, no hook in
+`cut_beam.py`) and has not yet been run in Zemax.
+
 ```
 <name>/
   <name>.raycrafter        the design, as saved by RayCrafter

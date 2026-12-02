@@ -1,0 +1,93 @@
+{
+  "format": "raycrafter-project",
+  "format_version": 19,
+  "written_by": "RayCrafter 0.0.8.dev109+g28c6c4bda",
+  "elements": [
+    {
+      "type": "lens",
+      "part": {
+        "vendor": "Thorlabs",
+        "part_number": "AC254-100-A",
+        "mount_type": null,
+        "clear_diameter_mm": 25.4
+      },
+      "front_z_mm": 400.0,
+      "flipped": false,
+      "surfaces": [
+        {
+          "radius_mm": 62.749999999999936,
+          "thickness_after_mm": 4.0,
+          "material_after": "N-BK7",
+          "conic": 0.0,
+          "aspheric_coefficients": [],
+          "semi_aperture_mm": null,
+          "is_own_stop": false
+        },
+        {
+          "radius_mm": -45.70999999999993,
+          "thickness_after_mm": 2.5,
+          "material_after": "SF5",
+          "conic": 0.0,
+          "aspheric_coefficients": [],
+          "semi_aperture_mm": null,
+          "is_own_stop": false
+        },
+        {
+          "radius_mm": -128.22999999999936,
+          "thickness_after_mm": 97.06800996493,
+          "material_after": "air",
+          "conic": 0.0,
+          "aspheric_coefficients": [],
+          "semi_aperture_mm": null,
+          "is_own_stop": false
+        }
+      ],
+      "medium_after": "air",
+      "assembly": null,
+      "locked_to_next": false,
+      "is_stop": false,
+      "is_back_aperture": false
+    }
+  ],
+  "assemblies": [],
+  "next_assembly": 1,
+  "fields": [
+    {
+      "kind": "object_point",
+      "height_x_mm": 0.0,
+      "height_y_mm": 0.0,
+      "numerical_aperture": 0.3,
+      "wavelength_nm": 555.0,
+      "colour": null
+    },
+    {
+      "kind": "object_point",
+      "height_x_mm": 0.0,
+      "height_y_mm": 1.0,
+      "numerical_aperture": 0.3,
+      "wavelength_nm": 555.0,
+      "colour": null
+    }
+  ],
+  "selected_field": 0,
+  "image_z_mm": 536.2269417112442,
+  "image_radius_mm": null,
+  "image_gap_locked": false,
+  "source_z_mm": 0.0,
+  "source_gap_locked": false,
+  "rays_per_field": 5,
+  "colour_rule": "wavelength",
+  "detector": null,
+  "fields_fill_stop": false,
+  "scan_mirror": {
+    "enabled": false,
+    "minor_diameter_mm": 10.0,
+    "thickness_mm": 0.0,
+    "max_scan_angle_deg": 5.0,
+    "angle_count": 3
+  },
+  "beam_profile": "uniform",
+  "source_medium": "air",
+  "imported_from": null,
+  "named_designs": []
+}
