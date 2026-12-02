@@ -26,6 +26,7 @@ from evaluation_tools.pages.comparison import (
     tally_html,
     verdict_rows_html,
 )
+from evaluation_tools.pages.output import write_page
 from evaluation_tools.pages.upstream_links import link_upstream_issues, upstream_links_html
 
 FRAME_PATH = Path(__file__).with_name("page_wrapper.html")
@@ -174,7 +175,7 @@ def build_design(design_dir: Path) -> dict:
         page = re.sub(r"<!--VIEWER-->.*?<!--/VIEWER-->", "", page, flags=re.S)
     page = page.replace("$GENERATED", date.today().isoformat())
     page = link_upstream_issues(page)
-    (design_dir / "HTML_summary" / "index.html").write_text(page, encoding="utf-8")
+    write_page((design_dir / "HTML_summary" / "index.html"), page)
     entry = {"design": design, "counts": counts, "dir_name": design_dir.name}
     if run:
         entry["counts"] = run["counts"]

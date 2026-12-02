@@ -22,6 +22,7 @@ from evaluation_tools.pages.comparison import (
     verdict_head_html,
     verdict_rows_html,
 )
+from evaluation_tools.pages.output import write_page
 from evaluation_tools.pages.upstream_links import link_upstream_issues
 
 
@@ -129,5 +130,5 @@ def build_design(design_dir: Path) -> dict:
         .replace("@@CHART_DATA@@", json.dumps(chart_data(results, digitised, raycrafter)))
     )
     page = link_upstream_issues(page)
-    (design_dir / "HTML_summary" / "index.html").write_text(page, encoding="utf-8")
+    write_page((design_dir / "HTML_summary" / "index.html"), page)
     return entry

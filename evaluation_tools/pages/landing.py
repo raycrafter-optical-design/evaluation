@@ -8,6 +8,7 @@ from pathlib import Path
 
 from evaluation_tools.designs import FROM_RAYCRAFTER, FROM_ZEMAX
 from evaluation_tools.pages.comparison import tallies_html
+from evaluation_tools.pages.output import write_page
 
 NONE_YET = '    <p class="src">None yet.</p>'
 
@@ -141,4 +142,4 @@ def build_landing(entries: list[dict], root: Path) -> None:
         .replace("@@RAYCRAFTER_CARDS@@", cards(FROM_RAYCRAFTER))
         .replace("@@DATE@@", date.today().isoformat())
     )
-    (root / "index.html").write_text(page, encoding="utf-8")
+    write_page((root / "index.html"), page)

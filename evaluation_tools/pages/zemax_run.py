@@ -1,9 +1,11 @@
 """The part of a design's page that compares with our own Zemax run: one table for each tool.
 
 Reads ``optiland_analysis/zemax_comparison.json`` and ``raycrafter_analysis/zemax_comparison.json``.
-What is compared, and the tolerances, are the same for every design and are here, so that a
-verdict means the same on every page. A row appears only where Zemax was asked for that
-quantity. Statuses are computed, never typed in.
+What is compared is the same for every design, and the tolerances are in ``tolerances.py``, so
+that a verdict means the same on every page. A row appears only where Zemax was asked for that
+quantity. Statuses are computed, never typed in; every "largest difference" goes through
+``evaluation_tools.differences``, so that a value a tool does not give fails rather than
+disappears.
 """
 
 from __future__ import annotations
@@ -15,7 +17,10 @@ from pathlib import Path
 import numpy as np
 
 from evaluation_tools.designs import load_json
+from evaluation_tools.differences import largest, worst_absolute, worst_relative_percent
+from evaluation_tools.pages import tolerances
 from evaluation_tools.pages.comparison import STATUS_CLASS, STATUS_LABEL, tally_counts, tally_html
+from evaluation_tools.pages.tolerances import Tolerance
 
 COMPARISON = "zemax_comparison.json"
 REPOSITORY = "https://github.com/raycrafter-optical-design/evaluation/blob/main"
@@ -31,9 +36,6 @@ SYSTEM_TITLES = {
     "field_sweep_flat_image": ("Field sweep, flat image", "The same with a flat image surface"),
     "own_fields": ("The file's own fields", "The file untouched, at its own fields"),
 }
-# Where Zemax's RMS operand and Zemax's own rays differ by more than this, the operand is not
-# used to score a tool (see ``zemax_trusted``).
-ZEMAX_SELF_TOLERANCE = 0.1
 ZEMAX_COUNTS_STOPPED_RAYS = (
     "Zemax's RMS counts the rays the apertures stop as well; RayCrafter's counts the light that "
     "gets through. They differ where the beam is clipped"
@@ -44,11 +46,12 @@ STREHL_NOTE = (
 )
 
 
-def status_of(difference: float, match: float, partial: float) -> str:
-    """ "match", "partial" or "fail" for a difference; NaN fails."""
-    if difference <= match:
+# ------------------------------------------------------------------------ rows ---
+def status_of(difference: float, tolerance: Tolerance) -> str:
+    """ "match", "partial" or "fail" for a difference; NaN (no number) fails."""
+    if difference <= tolerance.match:
         return "match"
-    return "partial" if difference <= partial else "fail"
+    return "partial" if difference <= tolerance.partial else "fail"
 
 
 def number(value: float) -> str:
@@ -59,17 +62,16 @@ def number(value: float) -> str:
     return text.replace("-", "−")
 
 
-def row(
-    label: str, difference: float, match: float, partial: float, unit: str, note: str = ""
-) -> dict:
-    """A verdict row: the worst difference from Zemax, its tolerances, and the status."""
+def row(label: str, difference: float, tolerance: Tolerance, note: str = "") -> dict:
+    """A verdict row: the largest difference from Zemax, its tolerance, and the status."""
     difference = float(difference)
+    unit = tolerance.unit
     return {
         "label": label,
         "difference": f"{number(difference)} {unit}".strip(),
-        "tolerance": f"{number(match)} / {number(partial)} {unit}".strip(),
+        "tolerance": f"{number(tolerance.match)} / {number(tolerance.partial)} {unit}".strip(),
         "note": note,
-        "result": status_of(difference, match, partial),
+        "result": status_of(difference, tolerance),
     }
 
 
@@ -78,22 +80,22 @@ def failed(label: str, what: str, note: str) -> dict:
     return {"label": label, "difference": what, "tolerance": "", "note": note, "result": "fail"}
 
 
-def relative(ours: list[float], theirs: list[float]) -> float:
-    """Largest relative difference, in percent, NaNs of both left out."""
-    ours, theirs = np.abs(np.array(ours, dtype=float)), np.abs(np.array(theirs, dtype=float))
-    keep = np.isfinite(ours) & np.isfinite(theirs) & (theirs != 0)
-    return float(100 * np.max(np.abs(ours[keep] / theirs[keep] - 1)))
-
-
-def absolute(ours: list[float], theirs: list[float]) -> float:
-    """Largest absolute difference."""
-    return float(np.max(np.abs(np.array(ours, dtype=float) - np.array(theirs, dtype=float))))
+def largest_of(entries: list[dict], key: str, skip_missing: bool = False) -> float:
+    """The largest ``entry[key]`` of the entries that have it; NaN if none has, or if any is NaN
+    (unless ``skip_missing``; see ``evaluation_tools.differences``)."""
+    return largest((entry[key] for entry in entries if key in entry), skip_missing)
 
 
 def glass_note(glasses: list[dict]) -> str:
-    """The glasses, and those whose index differs from Zemax's by more than 1e-6."""
-    names = ", ".join(dict.fromkeys(g["glass"] for g in glasses))
-    differ = sorted({g["glass"] for g in glasses if abs(g["difference"]) > 1e-6})
+    """The glasses, and those whose index differs from Zemax's by more than a match."""
+    names = ", ".join(dict.fromkeys(glass["glass"] for glass in glasses))
+    differ = sorted(
+        {
+            glass["glass"]
+            for glass in glasses
+            if abs(glass["difference"]) > tolerances.GLASS_INDEX.match
+        }
+    )
     if not differ:
         return names
     return f"{names}. Optiland's data for {', '.join(differ)} differ from Zemax's"
@@ -104,114 +106,149 @@ def zemax_trusted(fields: list[dict]) -> tuple[bool, float]:
 
     Both are Zemax's. Where they differ, a tool is scored against the rays, not the operand.
     """
-    pairs = [
-        (f["zemax_rms_spot_operand_mm"], f["zemax_rms_spot_own_rays_mm"])
-        for f in fields
-        if "zemax_rms_spot_own_rays_mm" in f and f["zemax_rms_spot_operand_mm"] > 0
+    with_rays = [
+        field
+        for field in fields
+        if "zemax_rms_spot_own_rays_mm" in field and field["zemax_rms_spot_operand_mm"] > 0
     ]
-    worst = max((abs(rays / operand - 1) for operand, rays in pairs), default=0.0)
-    return worst <= ZEMAX_SELF_TOLERANCE, worst
+    if not with_rays:
+        return True, 0.0
+    gap = worst_relative_percent(
+        [field["zemax_rms_spot_own_rays_mm"] for field in with_rays],
+        [field["zemax_rms_spot_operand_mm"] for field in with_rays],
+    )
+    gap /= 100
+    return gap <= tolerances.ZEMAX_SELF_AGREEMENT, gap
 
 
 # ----------------------------------------------------------------------- Optiland ---
 def optiland_rows(results: dict) -> list[dict]:
     """The verdict rows of Optiland, for whichever systems the design was run as."""
-    galvo = [c for s in GALVO_SYSTEMS if s in results for c in results[s]["configurations"]]
-    systems = [results[s] for s in FIELD_SYSTEMS if s in results]
-    fields = [f for system in systems for f in system["fields"]]
-    beams = galvo + fields
-    glasses = next(results[s]["glasses"] for s in (*GALVO_SYSTEMS, *FIELD_SYSTEMS) if s in results)
+    galvo = [
+        configuration
+        for system in GALVO_SYSTEMS
+        if system in results
+        for configuration in results[system]["configurations"]
+    ]
+    field_systems = [results[system] for system in FIELD_SYSTEMS if system in results]
+    fields = [field for system in field_systems for field in system["fields"]]
+    other_wavelengths = [
+        wavelength for system in field_systems for wavelength in system.get("other_wavelengths", [])
+    ]
+    rows = ray_rows(results, galvo + fields, other_wavelengths)
+    rows += galvo_focus_rows(galvo)
+    if field_systems:
+        rows += first_order_rows(field_systems)
+        rows += optiland_spot_rows(field_systems, fields)
+        rows += optiland_wavefront_rows(field_systems, other_wavelengths)
+        rows += optiland_diffraction_rows(fields)
+        with_distortion = [system for system in field_systems if "distortion" in system]
+        if with_distortion:
+            rows += distortion_rows(with_distortion)
+        rows += seidel_rows(field_systems)
+    return rows
 
-    def largest(entries: list[dict], key: str) -> float:
-        values = [entry[key] for entry in entries if key in entry]
-        return max(values) if values else float("nan")
 
+def ray_rows(results: dict, beams: list[dict], other_wavelengths: list[dict]) -> list[dict]:
+    """Glass, surfaces and rays: the same rays traced by both, compared one by one.
+
+    ``beams`` are the galvo configurations and the fields of every system.
+    """
+    all_systems = (*GALVO_SYSTEMS, *FIELD_SYSTEMS)
+    glasses = next(results[system]["glasses"] for system in all_systems if system in results)
     rows = [
         row(
             "Refractive index of each glass",
-            max(abs(g["difference"]) for g in glasses),
-            1e-6,
-            1e-4,
-            "",
+            largest(abs(glass["difference"]) for glass in glasses),
+            tolerances.GLASS_INDEX,
             glass_note(glasses),
         )
     ]
-    if any("vertex_worst_difference_mm" in b for b in beams):
+    if any("vertex_worst_difference_mm" in beam for beam in beams):
         rows.append(
             row(
                 "Position of every surface",
-                largest(beams, "vertex_worst_difference_mm"),
-                1e-9,
-                1e-6,
-                "mm",
+                largest_of(beams, "vertex_worst_difference_mm"),
+                tolerances.SURFACE_POSITION,
             )
         )
-    other = [w for s in systems for w in s.get("other_wavelengths", [])]
-    worst_ray = max(
-        [largest(beams, "position_mm")] + [w["ray_position_worst_difference_mm"] for w in other]
+    worst_ray = largest(
+        [largest_of(beams, "position_mm")]
+        + [wavelength["ray_position_worst_difference_mm"] for wavelength in other_wavelengths]
     )
     rows += [
         row(
             "Rays at the image, ray by ray",
             worst_ray,
-            1e-6,
-            1e-3,
-            "mm",
+            tolerances.RAY_POSITION,
             "The rays Zemax traced, every galvo angle or field"
-            + (", every wavelength" if other else ""),
+            + (", every wavelength" if other_wavelengths else ""),
         ),
         row(
             "Ray directions at the image",
-            largest(beams, "direction_cosine"),
-            1e-9,
-            1e-6,
-            "",
+            largest_of(beams, "direction_cosine"),
+            tolerances.RAY_DIRECTION,
             "Direction cosines. Zemax's are reversed after an odd number of mirrors",
         ),
     ]
-    if any("ray_radius_worst_difference_mm" in b for b in beams):
+    if any("ray_radius_worst_difference_mm" in beam for beam in beams):
         rows.append(
             row(
                 "Largest ray radius on every surface",
-                largest(beams, "ray_radius_worst_difference_mm"),
-                1e-6,
-                1e-3,
-                "mm",
+                largest_of(beams, "ray_radius_worst_difference_mm"),
+                tolerances.RAY_POSITION,
             )
         )
-    if any(b.get("blocked_zemax") or b.get("blocked_zemax_image_aperture_counted") for b in beams):
-        differently = sum(
-            abs(b["blocked_optiland"] - b["blocked_zemax_image_aperture_counted"])
-            if "blocked_zemax_image_aperture_counted" in b
-            else b["blocked_differently"]
-            for b in beams
-        )
-        total = sum(b["rays"] for b in beams)
-        rows.append(
-            row(
-                "Rays stopped by apertures, ray by ray",
-                100 * differently / total,
-                0.0,
-                1.0,
-                "%",
-                f"{differently} of {total} rays stopped by one tool and not the other",
-            )
-        )
-    spots = [b for b in beams if not math.isnan(b.get("rms_spot_same_rays_zemax_mm", math.nan))]
+    rows += blocked_rays_rows(beams)
+    traced = [
+        beam for beam in beams if not math.isnan(beam.get("rms_spot_same_rays_zemax_mm", math.nan))
+    ]
     rows.append(
         row(
             "RMS spot of the same rays",
-            relative(
-                [b["rms_spot_same_rays_optiland_mm"] for b in spots],
-                [b["rms_spot_same_rays_zemax_mm"] for b in spots],
+            worst_relative_percent(
+                [beam["rms_spot_same_rays_optiland_mm"] for beam in traced],
+                [beam["rms_spot_same_rays_zemax_mm"] for beam in traced],
+                skip_missing=True,
             ),
-            0.1,
-            2,
-            "%",
+            tolerances.RMS_SPOT,
             "The rays that get through, every one counted alike",
         )
     )
-    refused = [c for c in galvo if "error" in c.get("wavefront", {})]
+    return rows
+
+
+def blocked_rays_rows(beams: list[dict]) -> list[dict]:
+    """The share of rays one tool stops and the other does not; none if neither stops any."""
+    if not any(
+        beam.get("blocked_zemax") or beam.get("blocked_zemax_image_aperture_counted")
+        for beam in beams
+    ):
+        return []
+    # Where Zemax's count includes the image aperture, only the totals can be compared.
+    stopped_differently = sum(
+        abs(beam["blocked_optiland"] - beam["blocked_zemax_image_aperture_counted"])
+        if "blocked_zemax_image_aperture_counted" in beam
+        else beam["blocked_differently"]
+        for beam in beams
+    )
+    total = sum(beam["rays"] for beam in beams)
+    return [
+        row(
+            "Rays stopped by apertures, ray by ray",
+            100 * stopped_differently / total,
+            tolerances.BLOCKED_RAYS,
+            f"{stopped_differently} of {total} rays stopped by one tool and not the other",
+        )
+    ]
+
+
+def galvo_focus_rows(galvo: list[dict]) -> list[dict]:
+    """Optiland's wavefront refusals and through-focus rows for the galvo configurations."""
+    rows = []
+    refused = [
+        configuration for configuration in galvo if "error" in configuration.get("wavefront", {})
+    ]
     if refused:
         rows.append(
             failed(
@@ -221,92 +258,88 @@ def optiland_rows(results: dict) -> list[dict]:
                 "UnsupportedParaxialGeometryError (issue 8)",
             )
         )
-    focus = [c["through_focus"] for c in galvo if "through_focus" in c]
+    focus = [
+        configuration["through_focus"]
+        for configuration in galvo
+        if "through_focus" in configuration
+    ]
     if focus:
         rows += [
             row(
                 "RMS spot through focus, every galvo angle",
-                100 * max(f["rms_worst_relative_difference"] for f in focus),
-                0.1,
-                2,
-                "%",
+                100 * largest(scan["rms_worst_relative_difference"] for scan in focus),
+                tolerances.RMS_SPOT,
                 "Every ray counted, as in Zemax's RMS analyses",
             ),
             row(
                 "Best focus, every galvo angle",
-                max(abs(f["best_focus_optiland_mm"] - f["best_focus_zemax_mm"]) for f in focus),
-                1e-4,
-                1e-3,
-                "mm",
+                largest(
+                    abs(scan["best_focus_optiland_mm"] - scan["best_focus_zemax_mm"])
+                    for scan in focus
+                ),
+                tolerances.BEST_FOCUS,
             ),
         ]
-    if systems:
-        rows += field_rows(systems, fields, other)
     return rows
 
 
-def field_rows(systems: list[dict], fields: list[dict], other: list[dict]) -> list[dict]:
-    """Optiland's rows for the systems with fields."""
-
-    def largest(key: str) -> float:
-        values = [entry[key] for entry in fields if key in entry]
-        return max(values) if values else float("nan")
-
-    first = [system["first_order"] for system in systems]
+def first_order_rows(field_systems: list[dict]) -> list[dict]:
+    """Focal length, f-number and exit pupil, by size."""
     sizes = [
-        relative([abs(entry["optiland"])], [entry["zemax"]])
-        for order in first
-        for entry in order.values()
-        if not isinstance(entry["optiland"], dict)
+        worst_relative_percent([entry["optiland"]], [entry["zemax"]])
+        for system in field_systems
+        for entry in system["first_order"].values()
+        if not isinstance(entry["optiland"], dict)  # a dict is an error Optiland raised
     ]
-    rows = [
+    return [
         row(
             "Focal length, f-number, exit pupil",
-            max(sizes),
-            1e-4,
-            0.1,
-            "%",
+            largest(sizes),
+            tolerances.FIRST_ORDER,
             "Sizes; Optiland's signs may differ after a mirror",
         )
     ]
-    if any("opd_worst_difference_waves" in f for f in fields):
-        rows += [
-            row("OPD of every ray", largest("opd_worst_difference_waves"), 1e-3, 1e-2, "waves"),
-        ]
-    if any("zernike_worst_difference_waves" in f for f in fields):
+
+
+def optiland_spot_rows(field_systems: list[dict], fields: list[dict]) -> list[dict]:
+    """OPD and Zernike of the same rays, and RMS spot against field."""
+    rows = []
+    if any("opd_worst_difference_waves" in field for field in fields):
+        rows.append(
+            row(
+                "OPD of every ray",
+                largest_of(fields, "opd_worst_difference_waves"),
+                tolerances.WAVES,
+            )
+        )
+    if any("zernike_worst_difference_waves" in field for field in fields):
         rows.append(
             row(
                 "Zernike coefficients (37 standard)",
-                largest("zernike_worst_difference_waves"),
-                1e-3,
-                1e-2,
-                "waves",
+                largest_of(fields, "zernike_worst_difference_waves"),
+                tolerances.WAVES,
             )
         )
     trusted, gap = zemax_trusted(fields)
-    scans = [system["scan"] for system in systems]
+    scans = [system["scan"]["rms_spot_mm"] for system in field_systems]
     if trusted:
         rows += [
             row(
                 "RMS spot against field, from Optiland's rays",
-                max(
-                    relative(s["rms_spot_mm"]["optiland_rays"], s["rms_spot_mm"]["zemax"])
-                    for s in scans
+                largest(
+                    worst_relative_percent(scan["optiland_rays"], scan["zemax"], skip_missing=True)
+                    for scan in scans
                 ),
-                0.1,
-                2,
-                "%",
+                tolerances.RMS_SPOT,
                 "With the pupil averaging Zemax uses (Gaussian quadrature)",
             ),
             row(
                 "RMS spot against field, RmsSpotSizeVsField as it comes",
-                max(
-                    relative(s["rms_spot_mm"]["optiland_own"], s["rms_spot_mm"]["zemax"])
-                    for s in scans
+                largest(
+                    worst_relative_percent(scan["optiland_own"], scan["zemax"], skip_missing=True)
+                    for scan in scans
                 ),
-                0.1,
-                2,
-                "%",
+                tolerances.RMS_SPOT,
                 "Equal weights on hexapolar rings count the pupil's edge too much, and only the "
                 "rays that get through count",
             ),
@@ -315,242 +348,267 @@ def field_rows(systems: list[dict], fields: list[dict], other: list[dict]) -> li
         rows.append(
             row(
                 "RMS spot of every field, against Zemax's own rays",
-                100
-                * max(
-                    abs(f["rms_spot_same_rays_optiland_mm"] / f["rms_spot_same_rays_zemax_mm"] - 1)
-                    for f in fields
+                worst_relative_percent(
+                    [field["rms_spot_same_rays_optiland_mm"] for field in fields],
+                    [field["rms_spot_same_rays_zemax_mm"] for field in fields],
+                    skip_missing=True,
                 ),
-                0.1,
-                2,
-                "%",
+                tolerances.RMS_SPOT,
                 f"Zemax's RMS operand differs from Zemax's own rays by up to {100 * gap:.0f}% "
                 "here, so it is not used",
-            )
-        )
-    wavefront_scans = [s["rms_wavefront_waves"] for s in scans if "rms_wavefront_waves" in s]
-    wavefront_scans += [w["rms_wavefront_waves"] for w in other if "rms_wavefront_waves" in w]
-    if wavefront_scans:
-        rows += [
-            row(
-                "RMS wavefront against field, from Optiland's OPD",
-                max(
-                    absolute(s["optiland_piston_and_tilt_removed"], s["zemax"])
-                    for s in wavefront_scans
-                ),
-                1e-3,
-                1e-2,
-                "waves",
-                "Piston and tilt removed, as Zemax does" + (", every wavelength" if other else ""),
-            ),
-        ]
-        own = [s for s in wavefront_scans if "optiland_own" in s]
-        rows.append(
-            row(
-                "RMS wavefront against field, RmsWavefrontErrorVsField as it comes",
-                max(absolute(s["optiland_own"], s["zemax"]) for s in own),
-                1e-3,
-                1e-2,
-                "waves",
-                "A different meaning: piston and tilt are kept",
-            )
-        )
-    strehls = [f for f in fields if isinstance(f.get("strehl_optiland_fft"), float)]
-    if strehls:
-        rows += [
-            row(
-                "Strehl ratio, FFTPSF, glass absorption divided out",
-                max(
-                    abs(f["strehl_optiland_fft_over_transmission"] - f["strehl_zemax_huygens"])
-                    for f in strehls
-                ),
-                5e-3,
-                2e-2,
-                "",
-                STREHL_NOTE,
-            ),
-            row(
-                "Strehl ratio, FFTPSF as it comes",
-                max(abs(f["strehl_optiland_fft"] - f["strehl_zemax_huygens"]) for f in strehls),
-                5e-3,
-                2e-2,
-                "",
-                "A different meaning: light absorbed by the glass counts as lost",
-            ),
-        ]
-    if any("mtf_worst_difference" in f for f in fields):
-        rows.append(
-            row(
-                "MTF, tangential and sagittal, every field",
-                max(
-                    max(f["mtf_worst_difference"].values())
-                    for f in fields
-                    if "mtf_worst_difference" in f
-                ),
-                5e-3,
-                2e-2,
-                "",
-            )
-        )
-    with_distortion = [system for system in systems if "distortion" in system]
-    if with_distortion:
-        rows += distortion_rows(with_distortion)
-    with_seidel = [system for system in systems if "seidel" in system]
-    if with_seidel and all(isinstance(s["seidel"]["optiland"], list) for s in with_seidel):
-        rows.append(
-            row(
-                "Seidel coefficients, sizes",
-                max(
-                    absolute(np.abs(s["seidel"]["optiland"]), np.abs(s["seidel"]["zemax"]))
-                    for s in with_seidel
-                ),
-                1e-6,
-                1e-5,
-                "mm",
-                "Zemax prints six decimals. Optiland's signs may be opposite after a mirror",
             )
         )
     return rows
 
 
-def distortion_rows(systems: list[dict]) -> list[dict]:
+def optiland_wavefront_rows(field_systems: list[dict], other_wavelengths: list[dict]) -> list[dict]:
+    """RMS wavefront against field, with Zemax's meaning and as Optiland gives it."""
+    scans = [
+        source["rms_wavefront_waves"]
+        for source in [system["scan"] for system in field_systems] + other_wavelengths
+        if "rms_wavefront_waves" in source
+    ]
+    if not scans:
+        return []
+    rows = [
+        row(
+            "RMS wavefront against field, from Optiland's OPD",
+            largest(
+                worst_absolute(scan["optiland_piston_and_tilt_removed"], scan["zemax"])
+                for scan in scans
+            ),
+            tolerances.WAVES,
+            "Piston and tilt removed, as Zemax does"
+            + (", every wavelength" if other_wavelengths else ""),
+        )
+    ]
+    as_it_comes = [scan for scan in scans if "optiland_own" in scan]
+    if as_it_comes:
+        rows.append(
+            row(
+                "RMS wavefront against field, RmsWavefrontErrorVsField as it comes",
+                largest(
+                    worst_absolute(scan["optiland_own"], scan["zemax"]) for scan in as_it_comes
+                ),
+                tolerances.WAVES,
+                "A different meaning: piston and tilt are kept",
+            )
+        )
+    return rows
+
+
+def optiland_diffraction_rows(fields: list[dict]) -> list[dict]:
+    """Strehl ratio and MTF of every field."""
+    rows = []
+    # A Strehl ratio Optiland refused is a dict with its error, not a number.
+    with_strehl = [field for field in fields if isinstance(field.get("strehl_optiland_fft"), float)]
+    if with_strehl:
+        zemax_strehl = [field["strehl_zemax_huygens"] for field in with_strehl]
+        rows += [
+            row(
+                "Strehl ratio, FFTPSF, glass absorption divided out",
+                worst_absolute(
+                    [field["strehl_optiland_fft_over_transmission"] for field in with_strehl],
+                    zemax_strehl,
+                ),
+                tolerances.STREHL,
+                STREHL_NOTE,
+            ),
+            row(
+                "Strehl ratio, FFTPSF as it comes",
+                worst_absolute(
+                    [field["strehl_optiland_fft"] for field in with_strehl], zemax_strehl
+                ),
+                tolerances.STREHL,
+                "A different meaning: light absorbed by the glass counts as lost",
+            ),
+        ]
+    with_mtf = [field for field in fields if "mtf_worst_difference" in field]
+    if with_mtf:
+        rows.append(
+            row(
+                "MTF, tangential and sagittal, every field",
+                largest(
+                    difference
+                    for field in with_mtf
+                    for difference in field["mtf_worst_difference"].values()
+                ),
+                tolerances.MTF,
+            )
+        )
+    return rows
+
+
+def distortion_rows(field_systems: list[dict]) -> list[dict]:
     """Distortion, grid distortion and field curvature of Optiland."""
     curves = [
         system["distortion"][kind]["worst_difference_percent"]
-        for system in systems
+        for system in field_systems
         for kind in ("f_tan", "f_theta")
     ]
+    no_number = any(math.isnan(value) for value in curves)
     rows = [
         row(
             "Distortion, f-tan and f-theta",
-            float("nan") if any(math.isnan(v) for v in curves) else max(curves),
-            5e-3,
-            5e-2,
-            "percentage points",
-            "Optiland gives no number (issue 2)" if any(math.isnan(v) for v in curves) else "",
+            largest(curves),
+            tolerances.DISTORTION,
+            "Optiland gives no number (issue 2)" if no_number else "",
         )
     ]
-    grids = [system["distortion"]["grid"] for system in systems]
-    errors = [g["optiland_error"] for g in grids if "optiland_error" in g]
+    grids = [system["distortion"]["grid"] for system in field_systems]
+    errors = [grid["optiland_error"] for grid in grids if "optiland_error" in grid]
     if errors:
         rows.append(failed("Grid distortion, largest", "fails", f"{errors[0]} (issue 2)"))
     else:
-        grid = row(
+        grid_row = row(
             "Grid distortion, largest",
-            max(abs(g["optiland_largest_percent"] - g["zemax_largest_percent"]) for g in grids),
-            5e-3,
-            5e-2,
-            "percentage points",
+            largest(
+                abs(grid["optiland_largest_percent"] - grid["zemax_largest_percent"])
+                for grid in grids
+            ),
+            tolerances.DISTORTION,
         )
-        if grid["result"] != "match":
-            grid["note"] = "After a fold, x is read in global axes (issue 24)"
-        rows.append(grid)
-    curvature = [system["field_curvature"] for system in systems]
-    own = row(
+        if grid_row["result"] != "match":
+            grid_row["note"] = "After a fold, x is read in global axes (issue 24)"
+        rows.append(grid_row)
+    curvatures = [system["field_curvature"] for system in field_systems]
+    as_it_comes = row(
         "Field curvature, FieldCurvature as it comes",
-        max(absolute(c["optiland_own_at_edge_mm"], c["zemax_at_edge_mm"]) for c in curvature),
-        1e-2,
-        0.1,
-        "mm",
+        largest(
+            worst_absolute(curvature["optiland_own_at_edge_mm"], curvature["zemax_at_edge_mm"])
+            for curvature in curvatures
+        ),
+        tolerances.FIELD_CURVATURE,
         "At the edge of the field",
     )
-    if own["result"] != "match":
-        own["note"] += ". After a fold, global axes are read (issue 24)"
+    if as_it_comes["result"] != "match":
+        as_it_comes["note"] += ". After a fold, global axes are read (issue 24)"
     rows += [
-        own,
+        as_it_comes,
         row(
             "Field curvature, from Optiland's rays",
-            max(max(c["rays_worst_difference_mm"]) for c in curvature),
-            1e-2,
-            0.1,
-            "mm",
+            largest(
+                difference
+                for curvature in curvatures
+                for difference in curvature["rays_worst_difference_mm"]
+            ),
+            tolerances.FIELD_CURVATURE,
             "Near-axis rays of each beam, in the image surface's own axes",
         ),
     ]
     return rows
 
 
+def seidel_rows(field_systems: list[dict]) -> list[dict]:
+    """Seidel coefficients, by size; none where Optiland refused them for any system."""
+    with_seidel = [system["seidel"] for system in field_systems if "seidel" in system]
+    if not with_seidel or not all(isinstance(seidel["optiland"], list) for seidel in with_seidel):
+        return []
+    return [
+        row(
+            "Seidel coefficients, sizes",
+            largest(
+                worst_absolute(np.abs(seidel["optiland"]), np.abs(seidel["zemax"]))
+                for seidel in with_seidel
+            ),
+            tolerances.SEIDEL,
+            "Zemax prints six decimals. Optiland's signs may be opposite after a mirror",
+        )
+    ]
+
+
 # --------------------------------------------------------------------- RayCrafter ---
 def raycrafter_rows(results: dict, optiland: dict) -> list[dict]:
     """The verdict rows of RayCrafter, for whichever systems it was compared on."""
-    system = next(s for s in ("field_sweep_flat_image", "own_fields") if s in results)
+    system = next(name for name in ("field_sweep_flat_image", "own_fields") if name in results)
     sweep = results[system]
-    fields = optiland[system]["fields"] if system in optiland else []
-    trusted, gap = zemax_trusted(fields)
     rows: list[dict] = []
     if "as_authored_flat_image" in results:
         rows += galvo_rows(results["as_authored_flat_image"]["angles"])
     rows += [
         row(
             "Focal length and f-number",
-            max(
-                relative([sweep[key]["raycrafter"]], [sweep[key]["zemax"]])
+            largest(
+                worst_relative_percent([sweep[key]["raycrafter"]], [sweep[key]["zemax"]])
                 for key in ("effective_focal_length_mm", "f_number")
             ),
-            1e-4,
-            0.1,
-            "%",
+            tolerances.FIRST_ORDER,
         ),
         row(
             "Chief ray at the image, every field",
             sweep["chief_ray_height_worst_difference_mm"],
-            1e-6,
-            1e-3,
-            "mm",
+            tolerances.RAY_POSITION,
+            "Fields where no ray gets through are left out",
         ),
         row(
             "Ray fan (tangential), every field",
-            max(e["ray_fan_worst_difference_mm"] for e in sweep["fields"]),
-            1e-6,
-            1e-3,
-            "mm",
+            largest_of(sweep["fields"], "ray_fan_worst_difference_mm", skip_missing=True),
+            tolerances.RAY_POSITION,
             "Fields where no ray gets through are left out",
         ),
     ]
-    vignetted = "vignetting" in sweep
-    spot_scans = [sweep["rms_spot_mm"]] + [
-        w["rms_spot_mm"] for w in sweep.get("other_wavelengths", [])
-    ]
-    note = "Every wavelength" if sweep.get("other_wavelengths") else ""
-    if vignetted:
+    optiland_fields = optiland[system]["fields"] if system in optiland else []
+    rows += raycrafter_spot_and_wavefront_rows(sweep, optiland_fields)
+    rows += raycrafter_diffraction_rows(sweep["fields"])
+    if "distortion_worst_difference_percent" in sweep:
+        rows += raycrafter_distortion_rows(sweep)
+    if "vignetting" in sweep:
+        rows.append(vignetting_row(sweep["vignetting"]))
+    return rows
+
+
+def raycrafter_spot_and_wavefront_rows(sweep: dict, optiland_fields: list[dict]) -> list[dict]:
+    """RMS spot and wavefront against field, at every wavelength compared."""
+    other_wavelengths = sweep.get("other_wavelengths", [])
+    note = "Every wavelength" if other_wavelengths else ""
+    if "vignetting" in sweep:
         note = ZEMAX_COUNTS_STOPPED_RAYS
+    rows = []
+    trusted, _ = zemax_trusted(optiland_fields)
+    # Otherwise Zemax's RMS operand disagrees with Zemax's own rays, and there is nothing to
+    # score RayCrafter's curve against; the page says so beside the Optiland row.
     if trusted:
+        spot_scans = [sweep["rms_spot_mm"]] + [w["rms_spot_mm"] for w in other_wavelengths]
         rows.append(
             row(
                 "RMS spot against field",
-                max(relative(s["raycrafter"], s["zemax"]) for s in spot_scans),
-                0.1,
-                2,
-                "%",
+                largest(
+                    worst_relative_percent(scan["raycrafter"], scan["zemax"], skip_missing=True)
+                    for scan in spot_scans
+                ),
+                tolerances.RMS_SPOT,
                 note,
             )
         )
-    # Otherwise Zemax's RMS operand disagrees with Zemax's own rays, and there is nothing to
-    # score RayCrafter's curve against; the page says so beside the Optiland row.
     if "rms_wavefront_waves" in sweep:
-        waves = [sweep["rms_wavefront_waves"]]
-        waves += [w["rms_wavefront_waves"] for w in sweep.get("other_wavelengths", [])]
+        wavefront_scans = [sweep["rms_wavefront_waves"]]
+        wavefront_scans += [w["rms_wavefront_waves"] for w in other_wavelengths]
         rows.append(
             row(
                 "RMS wavefront against field",
-                max(absolute(s["raycrafter"], s["zemax"]) for s in waves),
-                1e-3,
-                1e-2,
-                "waves",
+                largest(
+                    worst_absolute(scan["raycrafter"], scan["zemax"]) for scan in wavefront_scans
+                ),
+                tolerances.WAVES,
                 note,
             )
         )
-    with_strehl = [e for e in sweep["fields"] if "strehl" in e]
+    return rows
+
+
+def raycrafter_diffraction_rows(fields: list[dict]) -> list[dict]:
+    """Strehl ratio and the two MTF plots, every field."""
+    rows = []
+    with_strehl = [field["strehl"] for field in fields if "strehl" in field]
     if with_strehl:
         rows.append(
             row(
                 "Strehl ratio, every field",
-                max(
-                    abs(e["strehl"]["raycrafter"] - e["strehl"]["zemax_huygens"])
-                    for e in with_strehl
+                worst_absolute(
+                    [strehl["raycrafter"] for strehl in with_strehl],
+                    [strehl["zemax_huygens"] for strehl in with_strehl],
                 ),
-                5e-3,
-                2e-2,
-                "",
+                tolerances.STREHL,
                 STREHL_NOTE,
             )
         )
@@ -558,84 +616,78 @@ def raycrafter_rows(results: dict, optiland: dict) -> list[dict]:
         ("mtf_worst_difference", "MTF plot (one wavelength)", "raycrafter #169."),
         ("all_wavelengths_mtf_worst_difference", "MTF plot (all wavelengths)", ""),
     ):
-        found = [e[key] for e in sweep["fields"] if key in e]
+        found = [field[key] for field in fields if key in field]
         if found:
             rows.append(mtf_row(found, label, extra))
-    if "distortion_worst_difference_percent" in sweep:
-        rows += [
-            row(
-                "Distortion, f-tan and f-theta",
-                max(sweep["distortion_worst_difference_percent"].values()),
-                5e-3,
-                5e-2,
-                "percentage points",
-            ),
-            row(
-                "Grid distortion, largest",
-                abs(
-                    sweep["grid_distortion_largest_percent"]["raycrafter"]
-                    - sweep["grid_distortion_largest_percent"]["zemax"]
-                ),
-                5e-3,
-                5e-2,
-                "percentage points",
-            ),
-            row(
-                "Field curvature",
-                max(e["worst_difference_mm"] for e in sweep["field_curvature"].values()),
-                1e-2,
-                0.1,
-                "mm",
-                "RayCrafter takes the best focus of a whole fan, Zemax that of rays near the "
-                "chief ray. Signs are opposite by convention",
-            ),
-            row(
-                "Field curvature, change from the axis",
-                max(e["worst_difference_from_axis_mm"] for e in sweep["field_curvature"].values()),
-                1e-2,
-                0.1,
-                "mm",
-            ),
-        ]
-    if "vignetting" in sweep:
-        rows.append(vignetting_row(sweep["vignetting"]))
     return rows
+
+
+def raycrafter_distortion_rows(sweep: dict) -> list[dict]:
+    """Distortion, grid distortion and field curvature of RayCrafter."""
+    grid = sweep["grid_distortion_largest_percent"]
+    curvatures = sweep["field_curvature"].values()
+    return [
+        row(
+            "Distortion, f-tan and f-theta",
+            largest(sweep["distortion_worst_difference_percent"].values()),
+            tolerances.DISTORTION,
+        ),
+        row(
+            "Grid distortion, largest",
+            abs(grid["raycrafter"] - grid["zemax"]),
+            tolerances.DISTORTION,
+        ),
+        row(
+            "Field curvature",
+            largest(curvature["worst_difference_mm"] for curvature in curvatures),
+            tolerances.FIELD_CURVATURE,
+            "RayCrafter takes the best focus of a whole fan, Zemax that of rays near the "
+            "chief ray. Signs are opposite by convention",
+        ),
+        row(
+            "Field curvature, change from the axis",
+            largest(curvature["worst_difference_from_axis_mm"] for curvature in curvatures),
+            tolerances.FIELD_CURVATURE,
+        ),
+    ]
 
 
 def galvo_rows(angles: list[dict]) -> list[dict]:
     """RayCrafter's rows for the galvo scan, given equivalent beams."""
 
     def pair(key: str) -> tuple[list[float], list[float]]:
-        return [e[key]["raycrafter"] for e in angles], [e[key]["zemax"] for e in angles]
+        return [angle[key]["raycrafter"] for angle in angles], [
+            angle[key]["zemax"] for angle in angles
+        ]
 
     return [
         row(
             "Galvo scan: distance of the chief ray from the axis",
-            absolute(*pair("chief_distance_from_axis_mm")),
-            1e-6,
-            1e-3,
-            "mm",
+            worst_absolute(*pair("chief_distance_from_axis_mm")),
+            tolerances.RAY_POSITION,
             "Beams at the equivalent angles",
         ),
-        row("Galvo scan: RMS spot", relative(*pair("rms_spot_mm")), 0.1, 2, "%"),
+        row(
+            "Galvo scan: RMS spot",
+            worst_relative_percent(*pair("rms_spot_mm"), skip_missing=True),
+            tolerances.RMS_SPOT,
+        ),
         row(
             "Galvo scan: RMS wavefront",
-            absolute(*pair("rms_wavefront_waves")),
-            1e-3,
-            1e-2,
-            "waves",
+            worst_absolute(*pair("rms_wavefront_waves")),
+            tolerances.WAVES,
         ),
     ]
 
 
 def mtf_row(found: list[dict], label: str, extra: str) -> dict:
-    """One MTF row; failing if some fields have no MTF at all."""
+    """One MTF row; failing if some fields have no MTF at all (their entry says why, as "none")."""
     missing = [entry for entry in found if "none" in entry]
-    values = [value for entry in found if "none" not in entry for value in entry.values()]
+    differences = [value for entry in found if "none" not in entry for value in entry.values()]
     note = extra
     if missing:
         note = f"{note} None at all for {len(missing)} of {len(found)} fields.".strip()
-    result = row(label, max(values) if values else float("nan"), 5e-3, 2e-2, "", note)
+    result = row(label, largest(differences), tolerances.MTF, note)
     if missing:
         result["result"] = "fail"
     return result
@@ -643,18 +695,16 @@ def mtf_row(found: list[dict], label: str, extra: str) -> dict:
 
 def vignetting_row(vignetting: dict) -> dict:
     """The share of light through, RayCrafter's against Zemax's at Zemax's fields."""
-    angles = np.array(vignetting["angles_deg"])
-    ours = np.array(vignetting["transmitted"])
+    angles_deg = np.array(vignetting["angles_deg"])
+    transmitted = np.array(vignetting["transmitted"])
     differences = [
-        abs(float(np.interp(float(field), angles, ours)) - share)
-        for field, share in vignetting["zemax_share_through"].items()
+        abs(float(np.interp(float(field_deg), angles_deg, transmitted)) - zemax_share)
+        for field_deg, zemax_share in vignetting["zemax_share_through"].items()
     ]
     return row(
         "Share of the light that gets through",
-        max(differences),
-        0.01,
-        0.05,
-        "",
+        largest(differences),
+        tolerances.LIGHT_THROUGH,
         "Against Zemax's own rays. RayCrafter leaves out apertures in air, the detector's among "
         "them (raycrafter #22)",
     )
@@ -816,8 +866,7 @@ def raycrafter_html(raycrafter: dict | None, optiland: dict) -> tuple[str, list[
         f"""<section id="verdict-raycrafter">
   <h2>RayCrafter against Zemax</h2>
   <div class="callout warn"><strong class="h">This is RayCrafter's development branch</strong>
-  <p>Tested at commit <a href="{link}">{commit[:8]}</a> of <code>dev</code>, not the release on PyPI
-  (0.0.7), which has no fold mirrors.</p></div>
+  <p>Tested at commit <a href="{link}">{commit[:8]}</a> of <code>dev</code>, not the release on PyPI.</p></div>
   <p>RayCrafter's image plane is flat, so it is compared on a system with a flat image.{galvo}</p>
 {table_html(rows)}
   <details><summary>What RayCrafter said when it imported the file</summary><ul>{notes}</ul></details>
