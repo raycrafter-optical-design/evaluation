@@ -1,0 +1,52 @@
+@@ZEMAX_RUN@@
+<section id="layout">
+  <div class="title-row"><h2>System layout</h2><span class="chip ok">Works</span></div>
+  <p>Drawn from Optiland's surface positions and rays, with the four surfaces Zemax ignores taken out.</p>
+  <figure><div class="plate"><img src="../optiland_analysis/figs/layout.png" alt="Ray paths through the system"></div>
+    <figcaption>Light travels from left to right. The position of every surface is compared with Zemax in the first table.</figcaption></figure>
+  <figure><div class="plate"><img src="../optiland_analysis/figs/spots.png" alt="Optiland spot diagrams"></div>
+    <figcaption>Optiland's spot diagrams at the file's own fields.</figcaption></figure>
+</section>
+
+
+<section id="issues">
+  <h2>Optiland issues found</h2>
+  <p>Full details are in <code>upstream/optiland_issues_found.md</code>.</p>
+  <ul class="issue-list">
+    <li><b>28. Ignored surfaces are traced.</b> The file's two doublets are set to be ignored. <span class="chip warn">Patched locally</span></li>
+    <li><b>29. The afocal wavefront has the opposite sign.</b> OPD and Zernikes are otherwise Zemax's. <span class="chip bad">Open</span></li>
+    <li><b>30. The default wavefront is wrong with the exit pupil at the image.</b> Up to 2.4 waves of OPD. <span class="chip bad">Open</span></li>
+  </ul>
+</section>
+
+<section id="stored-semi-diameters">
+  <h2>Semi-diameters stored in the file</h2>
+  <p>Zemax stores, for every surface whose semi-diameter is automatic, the largest ray radius it computed. We re-trace the file in Optiland and take the largest local ray radius. Status is computed from the tolerances in <code>comparison.json</code>: match within 0.5%, partial within 5%.</p>
+  <div class="tally">@@TALLY@@</div>
+  <div class="scroll"><table>
+  <thead><tr><th>Quantity</th><th class="num">Zemax</th><th class="num">Optiland</th><th class="num">Difference</th><th>Result</th></tr></thead>
+  <tbody>
+@@VERDICT_ROWS@@
+  </tbody></table></div>
+  @@EXCLUDED@@
+</section>
+
+<section id="lens-data">
+  <h2>Lens data</h2>
+  <p>Prescription as stored in the Zemax file. The Optiland radius is read back from the loaded model, so a difference would show an import error. The four surfaces Zemax ignores (5, 6, 12 and 13) are left out.</p>
+  <div class="scroll"><table>
+  <thead><tr><th class="num">Zemax #</th><th>Comment</th><th>Type</th><th class="num">Radius, Zemax (mm)</th><th class="num">Radius, Optiland (mm)</th><th class="num">Thickness (mm)</th><th>Glass</th><th class="num">Semi-diameter (mm)</th><th class="num">Clear aperture (mm)</th></tr></thead>
+  <tbody>
+@@LENS_ROWS@@
+  </tbody></table></div>
+</section>
+
+<section id="reproduce" style="border-bottom:0">
+  <h2>Reproduce</h2>
+<pre>export UV_PROJECT_ENVIRONMENT=~/uv_venvs/evaluation_mac
+uv run python -m evaluation_tools.from_zemax.analyze_zmx designs/from_zemax/relay_custom_spha
+uv run python -m evaluation_tools.from_zemax.compare_optiland designs/from_zemax/relay_custom_spha
+uv run python -m evaluation_tools.from_zemax.compare_raycrafter designs/from_zemax/relay_custom_spha
+uv run python -m evaluation_tools.build_summary                    # regenerates all HTML</pre>
+  <p>The spherical aberration of the pair is in the afocal system's wavefront: 7.66 waves RMS, mostly defocus (Zernike 4, 7.66 waves), with 0.087 waves of primary spherical (Zernike 11).</p>
+</section>

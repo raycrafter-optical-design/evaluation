@@ -35,6 +35,26 @@ def column(rows: list[dict[str, float]], name: str) -> np.ndarray:
     return np.array([row[name] for row in rows])
 
 
+def field_unit(rows: list[dict[str, float]]) -> str:
+    """The unit of a table's fields: ``"deg"`` for beam angles, ``"mm"`` for heights."""
+    return "deg" if "field_y_deg" in rows[0] else "mm"
+
+
+def field_values(rows: list[dict[str, float]]) -> np.ndarray:
+    """The y field of every row, in the table's ``field_unit``."""
+    return column(rows, f"field_y_{field_unit(rows)}")
+
+
+def traced_surfaces(description: dict) -> list[dict]:
+    """The surfaces of a ``system.json`` that a loaded model has: coordinate breaks are
+    absorbed into their neighbours, and surfaces Zemax ignores are not there."""
+    return [
+        surface
+        for surface in description["surfaces"]
+        if surface["type"] != "Coordinate Break" and surface.get("ignored") != "True"
+    ]
+
+
 def rays_by(path: Path, key: str) -> dict[float, dict[str, np.ndarray]]:
     """The rays of a ``rays_at_image.csv``, for each value of ``key``.
 
@@ -94,9 +114,9 @@ def grid_distortion_percent(path: Path) -> np.ndarray:
     return np.array([float(v) for v in re.findall(r"(?m)(-?[\d.]+(?:E[+-]\d+)?)\s*%\s*$", text)])
 
 
-def field_folder(design_dir: Path, system: str, field_deg: float) -> Path:
-    """The folder of one field's analyses."""
-    return reference_folder(design_dir) / system / f"field_{angle_label(field_deg)}_deg"
+def field_folder(design_dir: Path, system: str, field: float, unit: str = "deg") -> Path:
+    """The folder of one field's analyses; ``unit`` is the table's ``field_unit``."""
+    return reference_folder(design_dir) / system / f"field_{angle_label(field)}_{unit}"
 
 
 def galvo_folder(design_dir: Path, angle_deg: float, system: str = "as_authored") -> Path:

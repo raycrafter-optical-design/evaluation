@@ -1,8 +1,10 @@
-"""Prepare a Zemax design and load it into Optiland, with the local patch Optiland needs.
+"""Prepare a Zemax design and load it into Optiland, with the local patches Optiland needs.
 
 The .ZMX is UTF-16; Optiland's reader expects UTF-8, so the prepared copy is UTF-8.
 
-**The one local patch** (issue 1 in ``upstream/optiland_issues_found.md``, tracked in
+Surfaces that Zemax is set to ignore are taken out of the file (see ``load``).
+
+**The patch of Optiland itself** (issue 1 in ``upstream/optiland_issues_found.md``, tracked in
 evaluation#21; upstream: optiland/optiland PR #1109 fixes it on main for real rays, #1210 is
 the paraxial path). In Optiland 0.6.3, ``ThinLensInteractionModel.interact_real_rays`` forces
 the outgoing ray to have local N > 0. After a fold mirror (Zemax's negative thicknesses) rays
@@ -20,7 +22,12 @@ from optiland import backend as be
 from optiland.fileio import load_zemax_file
 from optiland.interactions.thin_lens_interaction_model import ThinLensInteractionModel
 
-from evaluation_tools.from_zemax.zemax_text import expand_surface_tilts, set_galvo_angle
+from evaluation_tools.from_zemax.zemax_glass import ignored_surfaces
+from evaluation_tools.from_zemax.zemax_text import (
+    drop_ignored_surfaces,
+    expand_surface_tilts,
+    set_galvo_angle,
+)
 
 # Optiland's own method, kept so that the patch can be switched off again.
 _ORIGINAL_INTERACT_REAL_RAYS = ThinLensInteractionModel.interact_real_rays
@@ -134,12 +141,18 @@ def load(
     suffix : str
         Appended to the intermediate file names, so several configurations can coexist.
 
-    ``SCBD`` surface tilts are always expanded into coordinate breaks (see ``zemax_text``).
+    ``SCBD`` surface tilts are always expanded into coordinate breaks, and surfaces set to be
+    ignored are always taken out (see ``zemax_text``).
     """
     use_thin_lens_patch(patched)
-    return load_zemax_file(
-        str(prepare_zmx(zmx_source, work_dir, unfolded, galvo_angle_deg, suffix))
-    )
+    prepared = prepare_zmx(zmx_source, work_dir, unfolded, galvo_angle_deg, suffix)
+    # Optiland traces surfaces that Zemax is set to ignore (evaluation#48), so they are taken
+    # out here, and not in prepare_zmx: RayCrafter reads the flag itself.
+    text = prepared.read_text(encoding="utf-8")
+    ignored = ignored_surfaces(text.encode("utf-8"))
+    if ignored:
+        prepared.write_text(drop_ignored_surfaces(text, ignored), encoding="utf-8")
+    return load_zemax_file(str(prepared))
 
 
 def prepare_zmx(

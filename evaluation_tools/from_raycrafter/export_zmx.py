@@ -20,6 +20,7 @@ import argparse
 import math
 import re
 import tempfile
+import warnings
 from pathlib import Path
 
 from raycrafter import Bench
@@ -37,6 +38,9 @@ from evaluation_tools.from_raycrafter.export_record import (
 from evaluation_tools.versions import versions
 
 SUPERSEDED_FOLDER = "superseded"
+# What a ZMX file cannot hold that changes nothing optical: RayCrafter's warning about it alone
+# is expected. Anything else it says it left out is not.
+COSMETIC_LEFT_OUT = ["- the fields' colours"]
 NUMBER_TOLERANCE = 1e-10  # relative; another platform rounds the last digits differently
 
 
@@ -46,8 +50,19 @@ def export_text(project: Path) -> str:
     bench.load_project(project)
     with tempfile.TemporaryDirectory() as folder:
         exported = Path(folder) / "export.zmx"
-        bench.save_zmx(exported)
+        with warnings.catch_warnings(record=True) as raised:
+            warnings.simplefilter("always")
+            bench.save_zmx(exported)
+        for warning in raised:
+            if not only_cosmetic(str(warning.message)):
+                warnings.warn(warning.message, warning.category, stacklevel=2)
         return exported.read_text(encoding="utf-8")  # reading makes line endings plain
+
+
+def only_cosmetic(message: str) -> bool:
+    """Whether a warning of RayCrafter's export lists nothing but cosmetic things left out."""
+    left_out = [line.strip() for line in message.splitlines() if line.strip().startswith("- ")]
+    return bool(left_out) and all(item in COSMETIC_LEFT_OUT for item in left_out)
 
 
 def same_export(first: str, second: str) -> bool:

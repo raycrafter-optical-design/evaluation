@@ -18,9 +18,9 @@ import numpy as np
 
 from evaluation_tools.designs import load_json
 from evaluation_tools.differences import largest, worst_absolute, worst_relative_percent
-from evaluation_tools.pages import tolerances
+from evaluation_tools.pages import tolerances, zemax_run_cases
 from evaluation_tools.pages.comparison import STATUS_CLASS, STATUS_LABEL, tally_counts, tally_html
-from evaluation_tools.pages.tolerances import Tolerance
+from evaluation_tools.pages.rows import failed, largest_of, row
 
 COMPARISON = "zemax_comparison.json"
 REPOSITORY = "https://github.com/raycrafter-optical-design/evaluation/blob/main"
@@ -35,6 +35,10 @@ SYSTEM_TITLES = {
     ),
     "field_sweep_flat_image": ("Field sweep, flat image", "The same with a flat image surface"),
     "own_fields": ("The file's own fields", "The file untouched, at its own fields"),
+    "own_fields_afocal": (
+        "Afocal image space",
+        'The same file with "Afocal Image Space" ticked: a plane reference for the wavefront',
+    ),
 }
 ZEMAX_COUNTS_STOPPED_RAYS = (
     "Zemax's RMS counts the rays the apertures stop as well; RayCrafter's counts the light that "
@@ -44,46 +48,6 @@ STREHL_NOTE = (
     "Against Zemax's Huygens PSF, which prints three decimals and is itself a little above what "
     "Zemax's own wavefront gives"
 )
-
-
-# ------------------------------------------------------------------------ rows ---
-def status_of(difference: float, tolerance: Tolerance) -> str:
-    """ "match", "partial" or "fail" for a difference; NaN (no number) fails."""
-    if difference <= tolerance.match:
-        return "match"
-    return "partial" if difference <= tolerance.partial else "fail"
-
-
-def number(value: float) -> str:
-    """A number of any size, short, with a true minus sign."""
-    if isinstance(value, float) and math.isnan(value):
-        return "none"
-    text = f"{value:.3g}" if value and not 1e-3 <= abs(value) < 1e4 else f"{value:.4g}"
-    return text.replace("-", "−")
-
-
-def row(label: str, difference: float, tolerance: Tolerance, note: str = "") -> dict:
-    """A verdict row: the largest difference from Zemax, its tolerance, and the status."""
-    difference = float(difference)
-    unit = tolerance.unit
-    return {
-        "label": label,
-        "difference": f"{number(difference)} {unit}".strip(),
-        "tolerance": f"{number(tolerance.match)} / {number(tolerance.partial)} {unit}".strip(),
-        "note": note,
-        "result": status_of(difference, tolerance),
-    }
-
-
-def failed(label: str, what: str, note: str) -> dict:
-    """A row for something the tool does not do at all."""
-    return {"label": label, "difference": what, "tolerance": "", "note": note, "result": "fail"}
-
-
-def largest_of(entries: list[dict], key: str, skip_missing: bool = False) -> float:
-    """The largest ``entry[key]`` of the entries that have it; NaN if none has, or if any is NaN
-    (unless ``skip_missing``; see ``evaluation_tools.differences``)."""
-    return largest((entry[key] for entry in entries if key in entry), skip_missing)
 
 
 def glass_note(glasses: list[dict]) -> str:
@@ -139,13 +103,18 @@ def optiland_rows(results: dict) -> list[dict]:
     rows += galvo_focus_rows(galvo)
     if field_systems:
         rows += first_order_rows(field_systems)
+        rows += zemax_run_cases.refused_wavefront_rows(field_systems)
         rows += optiland_spot_rows(field_systems, fields)
         rows += optiland_wavefront_rows(field_systems, other_wavelengths)
+        rows += zemax_run_cases.unscanned_field_rows(field_systems)
         rows += optiland_diffraction_rows(fields)
+        rows += zemax_run_cases.field_focus_rows(fields)
         with_distortion = [system for system in field_systems if "distortion" in system]
         if with_distortion:
             rows += distortion_rows(with_distortion)
         rows += seidel_rows(field_systems)
+    if "own_fields_afocal" in results:
+        rows += zemax_run_cases.afocal_rows(results["own_fields_afocal"])
     return rows
 
 
@@ -285,20 +254,20 @@ def galvo_focus_rows(galvo: list[dict]) -> list[dict]:
 
 def first_order_rows(field_systems: list[dict]) -> list[dict]:
     """Focal length, f-number and exit pupil, by size."""
-    sizes = [
-        worst_relative_percent([entry["optiland"]], [entry["zemax"]])
-        for system in field_systems
-        for entry in system["first_order"].values()
-        if not isinstance(entry["optiland"], dict)  # a dict is an error Optiland raised
-    ]
-    return [
-        row(
-            "Focal length, f-number, exit pupil",
-            largest(sizes),
-            tolerances.FIRST_ORDER,
-            "Sizes; Optiland's signs may differ after a mirror",
-        )
-    ]
+    sizes, set_aside = [], []
+    for system in field_systems:
+        for name, entry in system["first_order"].items():
+            if isinstance(entry["optiland"], dict):  # a dict is an error Optiland raised
+                continue
+            why = zemax_run_cases.nothing_to_compare(name, entry["zemax"], entry["optiland"])
+            if why:
+                set_aside.append(why)
+                continue
+            sizes.append(worst_relative_percent([entry["optiland"]], [entry["zemax"]]))
+    note = "Sizes; Optiland's signs may differ after a mirror"
+    if set_aside:
+        note += ". " + "; ".join(dict.fromkeys(set_aside))
+    return [row("Focal length, f-number, exit pupil", largest(sizes), tolerances.FIRST_ORDER, note)]
 
 
 def optiland_spot_rows(field_systems: list[dict], fields: list[dict]) -> list[dict]:
@@ -321,7 +290,9 @@ def optiland_spot_rows(field_systems: list[dict], fields: list[dict]) -> list[di
             )
         )
     trusted, gap = zemax_trusted(fields)
-    scans = [system["scan"]["rms_spot_mm"] for system in field_systems]
+    scans = [system["scan"]["rms_spot_mm"] for system in field_systems if "scan" in system]
+    if not scans:
+        return rows
     if trusted:
         rows += [
             row(
@@ -363,9 +334,10 @@ def optiland_spot_rows(field_systems: list[dict], fields: list[dict]) -> list[di
 
 def optiland_wavefront_rows(field_systems: list[dict], other_wavelengths: list[dict]) -> list[dict]:
     """RMS wavefront against field, with Zemax's meaning and as Optiland gives it."""
+    sources = [system["scan"] for system in field_systems if "scan" in system]
     scans = [
         source["rms_wavefront_waves"]
-        for source in [system["scan"] for system in field_systems] + other_wavelengths
+        for source in sources + other_wavelengths
         if "rms_wavefront_waves" in source
     ]
     if not scans:
@@ -382,6 +354,15 @@ def optiland_wavefront_rows(field_systems: list[dict], other_wavelengths: list[d
             + (", every wavelength" if other_wavelengths else ""),
         )
     ]
+    refused = [scan["optiland_own_error"] for scan in scans if "optiland_own_error" in scan]
+    if refused:
+        rows.append(
+            failed(
+                "RMS wavefront against field, RmsWavefrontErrorVsField as it comes",
+                "refused",
+                refused[0],
+            )
+        )
     as_it_comes = [scan for scan in scans if "optiland_own" in scan]
     if as_it_comes:
         rows.append(
@@ -447,6 +428,7 @@ def distortion_rows(field_systems: list[dict]) -> list[dict]:
         for kind in ("f_tan", "f_theta")
     ]
     no_number = any(math.isnan(value) for value in curves)
+    heights = any(system.get("field_unit") == "mm" for system in field_systems)
     rows = [
         row(
             "Distortion, f-tan and f-theta",
@@ -469,7 +451,11 @@ def distortion_rows(field_systems: list[dict]) -> list[dict]:
             tolerances.DISTORTION,
         )
         if grid_row["result"] != "match":
-            grid_row["note"] = "After a fold, x is read in global axes (issue 24)"
+            grid_row["note"] = (
+                zemax_run_cases.HEIGHTS_AS_DEGREES
+                if heights
+                else "After a fold, x is read in global axes (issue 24)"
+            )
         rows.append(grid_row)
     curvatures = [system["field_curvature"] for system in field_systems]
     as_it_comes = row(
@@ -483,6 +469,8 @@ def distortion_rows(field_systems: list[dict]) -> list[dict]:
     )
     if as_it_comes["result"] != "match":
         as_it_comes["note"] += ". After a fold, global axes are read (issue 24)"
+    if heights and rows[0]["result"] != "match":
+        rows[0]["note"] = zemax_run_cases.HEIGHTS_AS_DEGREES
     rows += [
         as_it_comes,
         row(
@@ -512,7 +500,7 @@ def seidel_rows(field_systems: list[dict]) -> list[dict]:
                 for seidel in with_seidel
             ),
             tolerances.SEIDEL,
-            "Zemax prints six decimals. Optiland's signs may be opposite after a mirror",
+            "Zemax prints six decimals. Optiland's signs may be opposite",
         )
     ]
 
@@ -548,6 +536,7 @@ def raycrafter_rows(results: dict, optiland: dict) -> list[dict]:
         ),
     ]
     optiland_fields = optiland[system]["fields"] if system in optiland else []
+    rows += zemax_run_cases.raycrafter_refusal_rows(sweep)
     rows += raycrafter_spot_and_wavefront_rows(sweep, optiland_fields)
     rows += raycrafter_diffraction_rows(sweep["fields"])
     if "distortion_worst_difference_percent" in sweep:
@@ -567,7 +556,7 @@ def raycrafter_spot_and_wavefront_rows(sweep: dict, optiland_fields: list[dict])
     trusted, _ = zemax_trusted(optiland_fields)
     # Otherwise Zemax's RMS operand disagrees with Zemax's own rays, and there is nothing to
     # score RayCrafter's curve against; the page says so beside the Optiland row.
-    if trusted:
+    if trusted and "rms_spot_mm" in sweep:
         spot_scans = [sweep["rms_spot_mm"]] + [w["rms_spot_mm"] for w in other_wavelengths]
         rows.append(
             row(
@@ -625,8 +614,7 @@ def raycrafter_diffraction_rows(fields: list[dict]) -> list[dict]:
 def raycrafter_distortion_rows(sweep: dict) -> list[dict]:
     """Distortion, grid distortion and field curvature of RayCrafter."""
     grid = sweep["grid_distortion_largest_percent"]
-    curvatures = sweep["field_curvature"].values()
-    return [
+    rows = [
         row(
             "Distortion, f-tan and f-theta",
             largest(sweep["distortion_worst_difference_percent"].values()),
@@ -637,6 +625,11 @@ def raycrafter_distortion_rows(sweep: dict) -> list[dict]:
             abs(grid["raycrafter"] - grid["zemax"]),
             tolerances.DISTORTION,
         ),
+    ]
+    if "field_curvature" not in sweep:  # RayCrafter gave none: a row of its own says why
+        return rows
+    curvatures = sweep["field_curvature"].values()
+    return rows + [
         row(
             "Field curvature",
             largest(curvature["worst_difference_mm"] for curvature in curvatures),
@@ -789,6 +782,17 @@ def optiland_figures_html(figures: dict[str, str]) -> str:
                 )
             )
         parts.append("</section>")
+    if "own_fields_afocal" in figures:
+        parts += [
+            '<section id="optiland-afocal">\n  <h2>Optiland: afocal image space</h2>',
+            figure_html(
+                folder,
+                figures["own_fields_afocal"],
+                "OPD of Zemax's rays against their distance from the pupil's centre: Optiland's "
+                "default reference sphere, and its plane reference with the sign turned.",
+            ),
+            "</section>",
+        ]
     return "\n".join(parts)
 
 
@@ -799,7 +803,9 @@ RAYCRAFTER_CAPTIONS = {
     "distortion": "Distortion, f-tan and f-theta.",
     "field_curvature": "Field curvature. Zemax's sign is turned to RayCrafter's convention.",
     "vignetting": "Light through, and relative illumination, against field angle.",
+    "ray_fan": "Ray fan, last field.",
     "mtf_field_1": "MTF (one wavelength), first field.",
+    "mtf_field_2": "MTF (one wavelength), second field.",
     "mtf_field_3": "MTF (one wavelength), middle field.",
     "colour_mtf_field_3": "MTF (all wavelengths), middle field.",
     "colour_mtf_field_5": "MTF (all wavelengths), last field.",
@@ -843,7 +849,9 @@ def systems_html(systems: list[str], raycrafter: dict) -> str:
     )
 
 
-def raycrafter_html(raycrafter: dict | None, optiland: dict) -> tuple[str, list[dict]]:
+def raycrafter_html(
+    raycrafter: dict | None, optiland: dict, row_notes: dict[str, str] | None = None
+) -> tuple[str, list[dict]]:
     """RayCrafter's section, and its rows; a short note where it was not compared."""
     if raycrafter is None:
         return (
@@ -852,7 +860,7 @@ def raycrafter_html(raycrafter: dict | None, optiland: dict) -> tuple[str, list[
             "at the top of the page).</p>\n</section>",
             [],
         )
-    rows = raycrafter_rows(raycrafter, optiland)
+    rows = zemax_run_cases.with_notes(raycrafter_rows(raycrafter, optiland), row_notes or {})
     commit = raycrafter["versions"]["raycrafter_commit"]
     link = f"https://github.com/raycrafter-optical-design/raycrafter/commit/{commit}"
     galvo = (
@@ -890,9 +898,12 @@ def build(design_dir: Path) -> dict | None:
         return None
     optiland = load_json(optiland_path)
     raycrafter = load_json(raycrafter_path) if raycrafter_path.exists() else None
-    ours = optiland_rows(optiland)
-    theirs_html, theirs = raycrafter_html(raycrafter, optiland)
-    systems = [s for s in (*GALVO_SYSTEMS, *FIELD_SYSTEMS) if s in optiland]
+    design = load_json(design_dir / "design.json")
+    row_notes = design.get("row_notes", {})
+    ours = zemax_run_cases.with_notes(optiland_rows(optiland), row_notes.get("optiland", {}))
+    theirs_html, theirs = raycrafter_html(raycrafter, optiland, row_notes.get("raycrafter", {}))
+    shown = (*GALVO_SYSTEMS, *FIELD_SYSTEMS, "own_fields_afocal")
+    systems = [s for s in shown if s in optiland]
     compared = raycrafter or {}
     folder = f"{REPOSITORY}/designs/from_zemax/{design_dir.name}"
     system = next((s for s in ("field_sweep_flat_image", "own_fields") if s in compared), "")

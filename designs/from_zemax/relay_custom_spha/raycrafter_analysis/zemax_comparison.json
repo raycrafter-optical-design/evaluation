@@ -1,0 +1,42 @@
+{
+ "versions": {
+  "optiland": "0.6.3",
+  "raycrafter": "0.0.8.dev61+ga0aec916e",
+  "raycrafter_commit": "a0aec916ee0c2ad2d1aa22052c8d3e0f48195773"
+ },
+ "raycrafter_branch": "dev (not the release on PyPI)",
+ "import_notes": [
+  "Left out the surfaces Zemax is set to ignore: 5, 6, 12, 13.",
+  "Surface 7 is curved but has air on both sides; ignored.",
+  "Surface 14 is curved but has air on both sides; ignored.",
+  "Surface 7 has a 25.4 mm round aperture in air. RayCrafter does not import that yet, so it was left out; none of the file's rays reach its edge.",
+  "Surface 14 (\"AC254-100-A\") has a 25.4 mm round aperture in air. RayCrafter does not import that yet, so it was left out; none of the file's rays reach its edge.",
+  "The stop (surface 15) is in air and was imported as an aperture, the stop, 14.99 mm across (the file sets no aperture there, so this is its semi-diameter, rounded up to block none of the file's rays; a wider beam would be clipped here).",
+  "The image plane was moved back 1 mm, to be 1 mm behind that aperture.",
+  "Compared: Zemax's rays carried on 1 mm: the file's stop is in air and is also its image; RayCrafter imports the stop as an aperture and puts its image 1 mm behind it, so Zemax's rays are carried that far in straight lines before the ray fan is compared"
+ ],
+ "own_fields": {
+  "system": "own_fields",
+  "field_unit": "deg",
+  "effective_focal_length_mm": {
+   "zemax": -1885.497758523394,
+   "raycrafter": -1885.4989538420834
+  },
+  "f_number": {
+   "zemax": 125.69985056822627,
+   "raycrafter": 125.6999302561389
+  },
+  "chief_ray_height_worst_difference_mm": 0.0,
+  "fields": [
+   {
+    "field_deg": 0.0,
+    "ray_fan_worst_difference_mm": 1.4192091946085839e-08
+   }
+  ],
+  "wavefront_unavailable": "No diffraction image: the image plane is far from any focus",
+  "other_wavelengths": []
+ },
+ "figs": {
+  "ray_fan": "figs/ray_fan.png"
+ }
+}

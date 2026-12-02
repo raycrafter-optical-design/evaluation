@@ -1,0 +1,140 @@
+{
+ "versions": {
+  "optiland": "0.6.3",
+  "raycrafter": "0.0.8.dev61+ga0aec916e",
+  "raycrafter_commit": "a0aec916ee0c2ad2d1aa22052c8d3e0f48195773"
+ },
+ "raycrafter_branch": "dev (not the release on PyPI)",
+ "import_notes": [
+  "The file has a model glass (index 1.56, Abbe number 64.1673). Its index at other wavelengths is estimated from those two numbers, and may differ a little from Zemax's. Its partial dispersion offset (-0.0009) is not used.",
+  "The image is inside the glass behind surface 3. RayCrafter cannot put the image inside glass yet, so the glass was given a flat back face at the image plane: rays meet the image where they do in Zemax. Moving the image plane away from the glass puts it in air.",
+  "1 lens(es) are not in the catalogue and were named \"Imported lens N\".",
+  "The file gives its fields as image heights, which were turned into beam angles: 5 mm is 5.711 deg."
+ ],
+ "own_fields": {
+  "system": "own_fields",
+  "field_unit": "mm",
+  "effective_focal_length_mm": {
+   "zemax": 50.0,
+   "raycrafter": 50.0
+  },
+  "f_number": {
+   "zemax": 3.3333333333333335,
+   "raycrafter": 3.3333333333333335
+  },
+  "chief_ray_height_worst_difference_mm": 4.403810649478146e-10,
+  "fields": [
+   {
+    "field_mm": 0.0,
+    "ray_fan_worst_difference_mm": 3.2592705792033883e-06,
+    "mtf_worst_difference": {
+     "tangential": 0.002146067764501325,
+     "sagittal": 0.002146067764501325
+    },
+    "all_wavelengths_mtf_worst_difference": {
+     "none": "No diffraction image: the image plane is far from any focus, or the output is collimated"
+    }
+   },
+   {
+    "field_mm": 5.0,
+    "ray_fan_worst_difference_mm": 3.2592705796474775e-06,
+    "mtf_worst_difference": {
+     "tangential": 0.8440575237481278,
+     "sagittal": 0.7825516246553899
+    },
+    "all_wavelengths_mtf_worst_difference": {
+     "none": "No diffraction image: the image plane is far from any focus, or the output is collimated"
+    }
+   }
+  ],
+  "wavefront_unavailable": "No diffraction image: the image plane is far from any focus",
+  "rms_spot_mm": {
+   "field_deg": [
+    0.0,
+    0.28647651027707455,
+    0.572938697683486,
+    0.859372243644681,
+    1.1457628381751037,
+    1.4320961841646467,
+    1.7183580016554576,
+    2.004534032105904,
+    2.29061004263853,
+    2.5765718302688314,
+    2.8624052261117483,
+    3.1480960995627596,
+    3.433630362450523,
+    3.7189939731580437,
+    4.004172940709388,
+    4.289153328819019,
+    4.573921259900862,
+    4.858462919034288,
+    5.142764557884243,
+    5.426812498572821,
+    5.710593137499644
+   ],
+   "zemax": [
+    0.0031486004733087248,
+    0.003148600473308727,
+    0.0031486004733086797,
+    0.003148600473308739,
+    0.003148600473308642,
+    0.0031486004733087,
+    0.003148600473308642,
+    0.003148600473308681,
+    0.0031486004733086537,
+    0.0031486004733087044,
+    0.00314860047330872,
+    0.0031486004733088254,
+    0.0031486004733087317,
+    0.003148600473308733,
+    0.003148600473308709,
+    0.0031486004733086714,
+    0.0031486004733087374,
+    0.003148600473308729,
+    0.0031486004733087907,
+    0.00314860047330881,
+    0.003148600473308729
+   ],
+   "raycrafter": [
+    0.003146690915424531,
+    0.0031466909154245514,
+    0.0031466909154245493,
+    0.0031466909154245363,
+    0.003146690915424543,
+    0.003146690915424533,
+    0.0031466909154245735,
+    0.0031466909154245566,
+    0.003146690915424547,
+    0.003146690915424529,
+    0.0031466909154245297,
+    0.0031466909154245636,
+    0.003146690915424565,
+    0.003146690915424521,
+    0.0031466909154245644,
+    0.003146690915424542,
+    0.003146690915424576,
+    0.003146690915424539,
+    0.003146690915424533,
+    0.0031466909154245198,
+    0.0031466909154245354
+   ]
+  },
+  "other_wavelengths": [],
+  "distortion_worst_difference_percent": {
+   "f_tan": 4.258676320949036e-14,
+   "f_theta": 2.948002878044864e-05
+  },
+  "grid_distortion_largest_percent": {
+   "zemax": 0.0,
+   "raycrafter": 3.98309510298336e-14
+  },
+  "field_curvature_unavailable": "No focus: the light comes to none behind the last element"
+ },
+ "figs": {
+  "rms_vs_field": "figs/rms_vs_field.png",
+  "distortion": "figs/distortion.png",
+  "mtf_field_1": "figs/mtf_field_1.png",
+  "mtf_field_2": "figs/mtf_field_2.png",
+  "ray_fan": "figs/ray_fan.png"
+ }
+}

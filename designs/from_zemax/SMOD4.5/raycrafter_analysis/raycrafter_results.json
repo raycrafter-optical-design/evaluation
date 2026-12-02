@@ -1,8 +1,8 @@
 {
  "versions": {
   "optiland": "0.6.3",
-  "raycrafter": "0.0.8.dev53+gd6957363f",
-  "raycrafter_commit": "d6957363fe92080218c794902193cc36c74dcb35"
+  "raycrafter": "0.0.8.dev61+ga0aec916e",
+  "raycrafter_commit": "a0aec916ee0c2ad2d1aa22052c8d3e0f48195773"
  },
  "adjustments": [
   "Fold mirror removed: RayCrafter has no mirrors; the flat fold mirror is removed, which is optically identical",

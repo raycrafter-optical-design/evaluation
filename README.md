@@ -59,14 +59,18 @@ evaluation_tools/
     optiland_output.py, export_3d.py, draw_layout.py, digitise_svg.py   output and figures
     make_zemax_reference.py  runs Zemax, by a person on the Zemax PC (RUN_ZEMAX.md says how)
     zemax_settings.py        what that run does for each design
+    zemax_glass.py           that run's glass index tables and ignored surfaces
     zemax_reference.py       reads that run
     compare_optiland.py, compare_raycrafter.py   each tool against that run
+    compare_optiland_wavefront.py, compare_optiland_afocal.py   Optiland's wavefront, PSF and
+                             MTF, and its plane reference against Zemax's afocal image space
   from_raycrafter/         designs made in RayCrafter:
     export_zmx.py            writes the .zmx (or --check)
     export_record.py         ties the .zmx to its .raycrafter; also a pre-commit hook
     compare_zemax.py         RayCrafter against our Zemax run of the export
   pages/                   comparison.py (verdicts from tolerances), zemax_run.py (verdicts and
-                           plots against our own Zemax run), bespoke_page.py, generic_page.py,
+                           plots against our own Zemax run), zemax_run_cases.py (rows only some
+                           designs have), rows.py, tolerances.py, bespoke_page.py, generic_page.py,
                            raycrafter_page.py, landing.py, redirects.py, upstream_links.py,
                            page_wrapper.html
 

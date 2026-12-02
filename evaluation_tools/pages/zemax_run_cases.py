@@ -1,0 +1,151 @@
+"""Verdict rows against our own Zemax run for the cases only some designs have.
+
+A tool that refuses an analysis, a design with no scan against field, an afocal image space,
+focus scans field by field, and first-order numbers that cannot be compared as a ratio.
+"""
+
+from __future__ import annotations
+
+import math
+
+from evaluation_tools.differences import largest, worst_absolute, worst_relative_percent
+from evaluation_tools.pages import tolerances
+from evaluation_tools.pages.rows import failed, largest_of, number, row
+
+HEIGHTS_AS_DEGREES = "Fields given as heights in mm are taken as degrees (issue 27)"
+
+
+def nothing_to_compare(name: str, zemax_value: float, ours: float) -> str | None:
+    """Why a first-order number cannot be compared as a ratio, or None if it can.
+
+    Zemax writes a large number for infinity (3e9, 1e10), and a pupil at the image is a length
+    of nearly zero in both tools, whose ratio means nothing.
+    """
+    if abs(zemax_value) > tolerances.ZEMAX_INFINITY and math.isinf(ours):
+        return "The exit pupil is at infinity in both"
+    nearly_zero = max(abs(zemax_value), abs(ours)) < tolerances.PUPIL_AT_IMAGE_MM
+    if name == "exit_pupil_position_mm" and nearly_zero:
+        return "Both put the exit pupil within 1 µm of the image"
+    return None
+
+
+def with_notes(rows: list[dict], notes: dict[str, str]) -> list[dict]:
+    """The rows, with a design's own note (``design.json``, by row label) added to some.
+
+    A label that no row has is an error, so that a note cannot silently go missing.
+    """
+    unknown = set(notes) - {entry["label"] for entry in rows}
+    if unknown:
+        raise ValueError(f"design.json has notes for rows that do not exist: {sorted(unknown)}")
+    return [
+        entry | {"note": ". ".join(filter(None, [entry["note"], notes.get(entry["label"])]))}
+        for entry in rows
+    ]
+
+
+def refused_wavefront_rows(field_systems: list[dict]) -> list[dict]:
+    """A failing row where Optiland's default wavefront reference refuses a system."""
+    refused = [s for s in field_systems if "wavefront_default_refused" in s]
+    if not refused:
+        return []
+    on_axis = refused[0]["fields"][0]
+    note = (
+        f"{refused[0]['wavefront_default_refused']} The wavefront, PSF and MTF rows below are "
+        f"with strategy='{refused[0]['wavefront_strategy']}', and OPD and Zernikes without "
+        "piston and tilt"
+    )
+    if "opd_worst_difference_waves" in on_axis:
+        note += f"; on the axis the OPD is then {number(on_axis['opd_worst_difference_waves'])}"
+        note += " waves from Zemax's"
+    return [failed("Wavefront, PSF and MTF as they come", "refused", note)]
+
+
+def unscanned_field_rows(field_systems: list[dict]) -> list[dict]:
+    """RMS spot and wavefront field by field, for systems Zemax was not asked to scan."""
+    fields = [f for s in field_systems if "scan" not in s for f in s["fields"]]
+    if not fields:
+        return []
+    rows = [
+        row(
+            "RMS spot of every field, from Optiland's rays",
+            worst_relative_percent(
+                [field["rms_spot_optiland_mm"] for field in fields],
+                [field["zemax_rms_spot_operand_mm"] for field in fields],
+            ),
+            tolerances.RMS_SPOT,
+            "With the pupil averaging Zemax uses (Gaussian quadrature)",
+        )
+    ]
+    if any("rms_wavefront_optiland_opd_waves" in field for field in fields):
+        rows.append(
+            row(
+                "RMS wavefront of every field, from Optiland's OPD",
+                worst_absolute(
+                    [field["rms_wavefront_optiland_opd_waves"] for field in fields],
+                    [field["rms_wavefront_zemax_waves"] for field in fields],
+                ),
+                tolerances.WAVES,
+                "Piston and tilt removed, as Zemax does",
+            )
+        )
+    return rows
+
+
+def field_focus_rows(fields: list[dict]) -> list[dict]:
+    """RMS spot through focus and best focus, for fields Zemax was asked to scan through focus."""
+    scans = [field["through_focus"] for field in fields if "through_focus" in field]
+    if not scans:
+        return []
+    return [
+        row(
+            "RMS spot through focus, every field",
+            100 * largest(scan["rms_worst_relative_difference"] for scan in scans),
+            tolerances.RMS_SPOT,
+        ),
+        row(
+            "Best focus, every field",
+            largest(
+                abs(scan["best_focus_optiland_mm"] - scan["best_focus_zemax_mm"]) for scan in scans
+            ),
+            tolerances.BEST_FOCUS,
+        ),
+    ]
+
+
+def afocal_rows(afocal: dict) -> list[dict]:
+    """Optiland's plane-reference wavefront against Zemax's afocal image space."""
+    results = [afocal]
+    rows = []
+    for key, label in (("opd", "OPD of every ray"), ("zernike", "Zernike coefficients")):
+        rows += [
+            row(
+                f"Afocal: {label}, afocal=True as it comes",
+                largest_of(results, f"{key}_worst_difference_waves"),
+                tolerances.WAVES,
+                "The sign is opposite to Zemax's (issue 29)",
+            ),
+            row(
+                f"Afocal: {label}, sign turned",
+                largest_of(results, f"{key}_sign_turned_worst_difference_waves"),
+                tolerances.WAVES,
+            ),
+        ]
+    rows.append(
+        row(
+            "Afocal: RMS wavefront, from Optiland's OPD",
+            abs(afocal["rms_wavefront_optiland_waves"] - afocal["rms_wavefront_zemax_waves"]),
+            tolerances.WAVES,
+            "Piston and tilt removed",
+        )
+    )
+    return rows
+
+
+def raycrafter_refusal_rows(sweep: dict) -> list[dict]:
+    """A failing row for each thing Zemax gives and RayCrafter says it cannot."""
+    rows = []
+    if "wavefront_unavailable" in sweep:
+        rows.append(failed("Wavefront, PSF and Strehl", "none", sweep["wavefront_unavailable"]))
+    if "field_curvature_unavailable" in sweep:
+        rows.append(failed("Field curvature", "none", sweep["field_curvature_unavailable"]))
+    return rows

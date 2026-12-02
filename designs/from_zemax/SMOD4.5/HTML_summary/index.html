@@ -82,14 +82,14 @@
     <tr><td>Grid distortion, largest<span class="src">ValueError: zero-size array to reduction operation maximum which has no identity (issue 2)</span></td><td class="num">fails</td><td class="num"></td><td><span class="chip bad">Fail</span></td></tr>
     <tr><td>Field curvature, FieldCurvature as it comes<span class="src">At the edge of the field</span></td><td class="num">0.001846 mm</td><td class="num">0.01 / 0.1 mm</td><td><span class="chip ok">Match</span></td></tr>
     <tr><td>Field curvature, from Optiland&#x27;s rays<span class="src">Near-axis rays of each beam, in the image surface&#x27;s own axes</span></td><td class="num">1.71e−06 mm</td><td class="num">0.01 / 0.1 mm</td><td><span class="chip ok">Match</span></td></tr>
-    <tr><td>Seidel coefficients, sizes<span class="src">Zemax prints six decimals. Optiland&#x27;s signs may be opposite after a mirror</span></td><td class="num">0.001395 mm</td><td class="num">1e−06 / 1e−05 mm</td><td><span class="chip bad">Fail</span></td></tr>
+    <tr><td>Seidel coefficients, sizes<span class="src">Zemax prints six decimals. Optiland&#x27;s signs may be opposite</span></td><td class="num">0.001395 mm</td><td class="num">1e−06 / 1e−05 mm</td><td><span class="chip bad">Fail</span></td></tr>
   </tbody></table></div>
 </section>
 
 <section id="verdict-raycrafter">
   <h2>RayCrafter against Zemax</h2>
   <div class="callout warn"><strong class="h">This is RayCrafter's development branch</strong>
-  <p>Tested at commit <a href="https://github.com/raycrafter-optical-design/raycrafter/commit/d6957363fe92080218c794902193cc36c74dcb35">d6957363</a> of <code>dev</code>, not the release on PyPI.</p></div>
+  <p>Tested at commit <a href="https://github.com/raycrafter-optical-design/raycrafter/commit/a0aec916ee0c2ad2d1aa22052c8d3e0f48195773">a0aec916</a> of <code>dev</code>, not the release on PyPI.</p></div>
   <p>RayCrafter's image plane is flat, so it is compared on a system with a flat image.</p>
   <div class="tally"><div><b style="color:var(--ok)">7</b><span>matching</span></div><div><b style="color:var(--warn)">1</b><span>partial</span></div><div><b style="color:var(--bad)">2</b><span>failing</span></div></div>
   <div class="scroll"><table>
@@ -97,7 +97,7 @@
   <tbody>
     <tr><td>Focal length and f-number</td><td class="num">5.55e−14 %</td><td class="num">0.0001 / 0.1 %</td><td><span class="chip ok">Match</span></td></tr>
     <tr><td>Chief ray at the image, every field<span class="src">Fields where no ray gets through are left out</span></td><td class="num">3.5e−15 mm</td><td class="num">1e−06 / 0.001 mm</td><td><span class="chip ok">Match</span></td></tr>
-    <tr><td>Ray fan (tangential), every field<span class="src">Fields where no ray gets through are left out</span></td><td class="num">3.62e−07 mm</td><td class="num">1e−06 / 0.001 mm</td><td><span class="chip ok">Match</span></td></tr>
+    <tr><td>Ray fan (tangential), every field<span class="src">Fields where no ray gets through are left out</span></td><td class="num">5.27e−15 mm</td><td class="num">1e−06 / 0.001 mm</td><td><span class="chip ok">Match</span></td></tr>
     <tr><td>RMS wavefront against field<span class="src">Every wavelength</span></td><td class="num">0.00923 waves</td><td class="num">0.001 / 0.01 waves</td><td><span class="chip warn">Partial</span></td></tr>
     <tr><td>Strehl ratio, every field<span class="src">Against Zemax&#x27;s Huygens PSF, which prints three decimals and is itself a little above what Zemax&#x27;s own wavefront gives</span></td><td class="num">0.03342</td><td class="num">0.005 / 0.02</td><td><span class="chip bad">Fail</span></td></tr>
     <tr><td>MTF plot (one wavelength)<span class="src">raycrafter #169. None at all for 2 of 5 fields.</span></td><td class="num">0.9985</td><td class="num">0.005 / 0.02</td><td><span class="chip bad">Fail</span></td></tr>
@@ -422,7 +422,7 @@
   <ul class="issue-list">
     <li><b>1. Ideal lens reverses rays after a mirror.</b> optiland's thin-lens model forces rays to travel in +z. After the fold mirror they travel in −z, so they were sent backwards: 10° landed at 2.7 mm instead of 0.47 mm. <span class="chip warn">Patched locally</span> <span class="src">Upstream: <a href="https://github.com/optiland/optiland/pull/1109">PR #1109</a> (fixed on main for real rays), <a href="https://github.com/optiland/optiland/issues/1210">#1210</a> (paraxial path).</span></li>
     <li><b>2. Paraxial engine is wrong with a fold mirror.</b> The exit pupil and the reference image height are wrong in the folded file, which breaks distortion and grid distortion. <span class="chip warn">Worked around by unfolding</span> <span class="src">Upstream: <a href="https://github.com/optiland/optiland/issues/1210">#1210</a>.</span></li>
-    <li><b>3. Ideal lens is not perfect off axis.</b> Its optical-path term is correct only for an on-axis point. This blocks RMS wavefront, Strehl, PSF and MTF for any design with a paraxial objective, and telecentric layouts fail outright. RayCrafter works around it for its own wavefront, Strehl and PSF, not for the MTF. <span class="chip bad">Open upstream</span> <span class="src">Upstream: <a href="https://github.com/optiland/optiland/issues/1248">#1248</a>.</span></li>
+    <li><b>3. Ideal lens is not perfect off axis.</b> Its optical-path term is correct only for an on-axis point. This blocks RMS wavefront, Strehl, PSF and MTF for any design with a paraxial objective, and telecentric layouts fail outright. RayCrafter works around it for its own wavefront, Strehl and PSF, not for the MTF. <span class="chip bad">Open upstream</span> <span class="src">Upstream: <a href="https://github.com/optiland/optiland/issues/1248">#1248</a>, <a href="https://github.com/optiland/optiland/issues/1110">#1110</a> (exit pupil at infinity; closed after 0.6.3).</span></li>
     <li><b>4. Surface comments dropped on import.</b> Cosmetic; re-attached from the .ZMX for this page. <span class="chip warn">Worked around</span> <span class="src">Upstream: <a href="https://github.com/optiland/optiland/issues/1249">#1249</a> (filed as a feature request).</span></li>
   </ul>
 </section>
@@ -437,7 +437,7 @@ uv run python -m evaluation_tools.build_summary                # regenerates all
   <p><code>load_system.py</code> holds the thin-lens patch and the unfolding step. <code>analyze_smod45.py</code> runs every Optiland analysis, <code>analyze_raycrafter.py</code> asks RayCrafter (pinned in <code>pyproject.toml</code>) for its numbers, and <code>build_summary.py</code> writes this page.</p>
 </section>
 
-<footer>Generated 2026-12-02. Optiland 0.6.3; RayCrafter 0.0.8.dev53+gd6957363f (commit d6957363fe, with Optiland 0.6.3). Zemax values come from the exported plots in <code>Authors_reference_output/</code>.</footer>
+<footer>Generated 2026-12-02. Optiland 0.6.3; RayCrafter 0.0.8.dev61+ga0aec916e (commit a0aec916ee, with Optiland 0.6.3). Zemax values come from the exported plots in <code>Authors_reference_output/</code>.</footer>
 </main>
 </div>
 

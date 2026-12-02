@@ -63,7 +63,11 @@ def draw_layout(op, zemax_surfaces: list[dict], fields: list[float], title: str)
     points = np.concatenate([p.reshape(-1, 3) for p in paths])
     points = points[np.isfinite(points).all(axis=1)]
     centre = points.mean(axis=0)
-    axes = np.linalg.svd(points - centre)[2][:2]  # in-plane axes (2, 3)
+    origins = np.stack([surface_frame(surface)[0] for surface in list(op.surfaces)[1:]])
+    if np.allclose(origins[:, :2], 0.0):  # a straight system: z across the page, y up it
+        axes = np.array([[0.0, 0.0, 1.0], [0.0, 1.0, 0.0]])
+    else:
+        axes = np.linalg.svd(points - centre)[2][:2]  # in-plane axes (2, 3)
 
     def project(xyz: np.ndarray) -> np.ndarray:
         return (xyz - centre) @ axes.T

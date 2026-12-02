@@ -1,0 +1,51 @@
+{
+ "name": "relay_custom_spha",
+ "title": "Relay with custom spherical aberration",
+ "summary": "A collimated beam through two pairs of LA1253 plano-convex lenses to a stop in air, with two doublets set to be ignored. On axis, nearly collimated output.",
+ "zmx": "Relay-f100-f100-custom-SphA.zmx",
+ "wavelengths_um": [
+  0.5875618
+ ],
+ "raycrafter": "dev branch; see the page",
+ "zemax_version": "OpticStudio 24.1.3",
+ "optiland_version": "0.6.3",
+ "source": "",
+ "analysis": "generic",
+ "lede": "Two groups of plano-convex lenses relaying a collimated 15 mm beam, to see how much spherical aberration they add. With the ignored surfaces taken out, Optiland traces every ray where Zemax does, to rounding error. Its default wavefront is 2.4 waves out here; its plane reference (afocal=True) matches Zemax but for the sign. RayCrafter (dev) agrees on focal length and ray fan, and gives no wavefront.",
+ "viewer": false,
+ "not_working": [
+  {
+   "what": "Optiland: surfaces set to be ignored are traced.",
+   "detail": "The file's two doublets are ignored in Zemax. Without our workaround Optiland traces them, with no warning, and the rays are wrong.",
+   "cause": "Optiland's Zemax reader does not read the flag (issue 28).",
+   "issue": "28"
+  },
+  {
+   "what": "Optiland: the default wavefront with the exit pupil at the image.",
+   "detail": "OPD and Zernike coefficients differ from Zemax's by up to 2.4 and 0.8 waves.",
+   "cause": "not located; the reference sphere's radius is all but zero here (issue 30).",
+   "issue": "30"
+  },
+  {
+   "what": "Optiland: the sign of the afocal wavefront.",
+   "detail": "With afocal=True the OPD and Zernikes are Zemax's with the opposite sign.",
+   "cause": "not located (issue 29).",
+   "issue": "29"
+  },
+  {
+   "what": "RayCrafter: no wavefront, PSF or Strehl ratio.",
+   "detail": "It sees neither a focus nor a collimated output. Its RMS spot is not compared, as its image is 1 mm behind Zemax's.",
+   "cause": "its test for a collimated output (below 1 mrad) is not met by this beam as far as it reports.",
+   "issue": ""
+  }
+ ],
+ "row_notes": {
+  "optiland": {
+   "OPD of every ray": "Default reference sphere, exit pupil at the image (issue 30); see the afocal rows",
+   "RMS wavefront of every field, from Optiland's OPD": "8.35 against 7.66 waves (issue 30)"
+  },
+  "raycrafter": {
+   "Ray fan (tangential), every field": "Zemax's rays carried 1 mm on, to RayCrafter's image"
+  }
+ }
+}

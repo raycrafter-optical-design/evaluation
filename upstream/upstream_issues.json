@@ -25,6 +25,11 @@
     "#1248",
     "https://github.com/optiland/optiland/issues/1248",
     ""
+   ],
+   [
+    "#1110",
+    "https://github.com/optiland/optiland/issues/1110",
+    "exit pupil at infinity; closed after 0.6.3"
    ]
   ],
   "4": [
@@ -132,6 +137,10 @@
     "https://github.com/optiland/optiland/pull/1256",
     "open"
    ]
-  ]
+  ],
+  "27": [],
+  "28": [],
+  "29": [],
+  "30": []
  }
 }

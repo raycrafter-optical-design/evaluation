@@ -97,6 +97,28 @@ def set_galvo_angle(text: str, angle_deg: float) -> str:
     return join_surfaces(header, apply_pickups(blocks), tail)
 
 
+# --------------------------------------------------------- ignored surfaces ---
+def drop_ignored_surfaces(text: str, ignored: list[int]) -> str:
+    """Return ``text`` without the surfaces Zemax is set to ignore, thickness and all.
+
+    Optiland's reader traces them (evaluation#48). Zemax leaves out the whole surface: in the
+    relay design the distance from the first surface to the stop is shorter by the thicknesses of
+    the four ignored ones.
+
+    Parameters
+    ----------
+    text : str
+        The ``.zmx`` text.
+    ignored : list of int
+        Surface numbers as the file counts them (``zemax_glass.ignored_surfaces``).
+    """
+    if not ignored:
+        return text
+    header, blocks, tail = split_surfaces(text)
+    kept = [block for number, block in enumerate(blocks) if number not in ignored]
+    return join_surfaces(header, kept, tail)
+
+
 # ------------------------------------------------------------------- SCBD ---
 def expand_surface_tilts(text: str) -> str:
     """Turn each ``SCBD`` (surface tilt/decenter) into a ``COORDBRK`` surface.

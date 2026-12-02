@@ -25,6 +25,7 @@ import json
 import math
 import sys
 import warnings
+from collections.abc import Callable
 from pathlib import Path
 from typing import Any
 
@@ -64,28 +65,67 @@ def system_of(design_dir: Path) -> str:
     return SYSTEM if flat.exists() else "own_fields"
 
 
+def settings_of(design_dir: Path) -> dict:
+    """The design's own adjustments for RayCrafter (``raycrafter.json``), if it has any."""
+    path = design_dir / SETTINGS_FILE
+    return json.loads(path.read_text(encoding="utf-8")) if path.exists() else {}
+
+
 def open_bench(design_dir: Path) -> tuple[Bench, list[str]]:
     """That system as RayCrafter imports it, and its import notes."""
     bench = Bench(empty=True)
     saved = zemax.reference_folder(design_dir) / system_of(design_dir) / "system.zmx"
     notes = list(bench.load_zmx(saved if saved.exists() else single_file(design_dir, ".zmx")))
-    settings_path = design_dir / SETTINGS_FILE
-    if settings_path.exists():  # the design's own adjustments for RayCrafter, each with a reason
-        widening = json.loads(settings_path.read_text(encoding="utf-8")).get(
-            "paraxial_lens_diameter_mm"
-        )
-        if widening:
-            for change in widen_paraxial_lenses(bench, widening["value"]):
-                notes.append(f"Adjusted: {change}: {widening['why']}")
+    settings = settings_of(design_dir)  # adjustments, each with a reason
+    widening = settings.get("paraxial_lens_diameter_mm")
+    if widening:
+        for change in widen_paraxial_lenses(bench, widening["value"]):
+            notes.append(f"Adjusted: {change}: {widening['why']}")
+    moved = settings.get("image_beyond_zemax_mm")
+    if moved:
+        notes.append(f"Compared: Zemax's rays carried on {moved['value']:g} mm: {moved['why']}")
     return bench, notes
+
+
+def beam_angles_deg(folder: Path) -> tuple[np.ndarray, np.ndarray]:
+    """Zemax's fields as it gives them (degrees or mm), and each one's beam angle (degrees).
+
+    RayCrafter turns image heights into beam angles. Zemax's are the chief ray's direction at
+    the first surface.
+    """
+    numbers = zemax.read_table(folder / "fields.csv")
+    fields = zemax.field_values(numbers)
+    if zemax.field_unit(numbers) == "deg":
+        return fields, fields
+    surfaces = zemax.read_table(folder / "surfaces.csv")
+    first = min(row["surface"] for row in surfaces)
+    chief = {row["field"]: row for row in surfaces if row["surface"] == first}
+    angles = [
+        math.degrees(math.atan2(chief[row["field"]]["chief_M"], chief[row["field"]]["chief_N"]))
+        for row in numbers
+    ]
+    return fields, np.array(angles)
+
+
+def angle_of_field(folder: Path) -> Callable[[np.ndarray], np.ndarray]:
+    """What turns Zemax's field axis (degrees, or image heights in mm) into beam angles.
+
+    A paraxial image height goes as the tangent of the angle, so the largest field fixes it.
+    """
+    fields, angles = beam_angles_deg(folder)
+    if np.array_equal(fields, angles):
+        return lambda x: np.asarray(x, dtype=float)
+    largest = int(np.argmax(np.abs(fields)))
+    slope = math.tan(math.radians(angles[largest])) / fields[largest]
+    return lambda x: np.degrees(np.arctan(slope * np.asarray(x, dtype=float)))
 
 
 def field_index(bench: Bench, angle_deg: float, wavelength_nm: float) -> int:
     """The bench's field at this angle and wavelength (an import makes one for each pair)."""
     for index, field in enumerate(bench.fields):
         if (
-            abs(field.angle_deg - angle_deg) < 1e-9
-            and abs(field.wavelength_nm - wavelength_nm) < 1e-6
+            abs(field.angle_deg - angle_deg) < 1e-6  # image heights give rounded angles
+            and abs(field.wavelength_nm - wavelength_nm) < 1e-3  # an import rounds them
         ):
             return index
     raise ValueError(f"RayCrafter has no field at {angle_deg} deg and {wavelength_nm} nm")
@@ -119,15 +159,15 @@ def compare_fields(bench: Bench, design_dir: Path) -> dict:
     wavelengths_um = [w["wavelength"] for w in description["wavelengths_um"]]
     primary_nm = 1000 * wavelengths_um[number_of - 1]
     numbers = zemax.read_table(folder / "fields.csv")
-    indices = [field_index(bench, row["field_y_deg"], primary_nm) for row in numbers]
-    scan = zemax.read_table(folder / "field_scan.csv")
-    largest = max(abs(row["field_y_deg"]) for row in numbers)
+    unit = zemax.field_unit(numbers)
+    fields, angles = beam_angles_deg(folder)
+    to_angle = angle_of_field(folder)
+    indices = [field_index(bench, angle, primary_nm) for angle in angles]
     summary = bench.summary()
-    rms = bench.rms_vs_field(indices[0], max_angle_deg=largest, points=FIELD_SCAN_POINTS)
-    row_of = {round(w, 6): k for k, w in enumerate(rms.wavelengths_nm)}
 
     result: dict[str, Any] = {
         "system": system,
+        "field_unit": unit,
         "effective_focal_length_mm": {
             "zemax": numbers[0]["effective_focal_length_mm"],
             "raycrafter": summary.effective_focal_length_mm,
@@ -142,27 +182,54 @@ def compare_fields(bench: Bench, design_dir: Path) -> dict:
             [abs(row["chief_y_mm"]) for row in numbers],
             skip_missing=True,
         ),
-        "rms_spot_mm": {
-            "field_deg": rms.angles_deg.tolist(),
-            "zemax": zemax.column(scan, "rms_spot_centroid_mm").tolist(),
-            "raycrafter": np.asarray(rms.rms_radius[row_of[round(primary_nm, 6)]]).tolist(),
-        },
         "fields": [],
     }
+    # Why RayCrafter gives no wavefront at all, if it does not: Zemax gives one for every field.
     wavefront_asked = (folder / "rms_wavefront_vs_field.txt").exists()
-    if wavefront_asked:
-        wavefront = bench.wavefront_vs_field(
-            indices[0], max_angle_deg=largest, points=FIELD_SCAN_POINTS
-        )
+    first_details = zemax.field_folder(design_dir, system, float(fields[0]), unit)
+    zemax_has_wavefront = wavefront_asked or (first_details / "wavefront_map.txt").exists()
+    refusal = bench.psf(indices[0]).unavailable_reason if zemax_has_wavefront else ""
+    if refusal:
+        result["wavefront_unavailable"] = refusal
+
+    scanned = (folder / "field_scan.csv").exists()
+    if scanned:
+        scan = zemax.read_table(folder / "field_scan.csv")
+        largest = float(np.max(np.abs(angles)))
+        # Finer where Zemax's equal steps are in image height, as these are then interpolated.
+        points = FIELD_SCAN_POINTS if unit == "deg" else 10 * (FIELD_SCAN_POINTS - 1) + 1
+        rms = bench.rms_vs_field(indices[0], max_angle_deg=largest, points=points)
+        row_of = {round(w, 6): k for k, w in enumerate(rms.wavelengths_nm)}
+        scan_angles = to_angle(zemax.column(scan, f"field_y_{unit}"))
+
+        def at_zemax_fields(curve: np.ndarray, own_angles: np.ndarray) -> list[float]:
+            if unit == "deg":
+                return np.asarray(curve).tolist()
+            return np.interp(scan_angles, own_angles, curve).tolist()
+
+        result["rms_spot_mm"] = {
+            "field_deg": scan_angles.tolist(),
+            "zemax": zemax.column(scan, "rms_spot_centroid_mm").tolist(),
+            "raycrafter": at_zemax_fields(
+                rms.rms_radius[row_of[round(primary_nm, 6)]], rms.angles_deg
+            ),
+        }
+    wavefront = None
+    if wavefront_asked and not refusal:
+        wavefront = bench.wavefront_vs_field(indices[0], max_angle_deg=largest, points=points)
         waves = {round(w, 6): k for k, w in enumerate(wavefront.wavelengths_nm)}
         result["rms_wavefront_waves"] = {
             "zemax": zemax.column(scan, "rms_wavefront_centroid_waves").tolist(),
-            "raycrafter": np.asarray(wavefront.rms_waves[waves[round(primary_nm, 6)]]).tolist(),
+            "raycrafter": at_zemax_fields(
+                wavefront.rms_waves[waves[round(primary_nm, 6)]], wavefront.angles_deg
+            ),
         }
         strehl = zemax.curves(folder / "strehl_vs_field_curves.csv")
         result["strehl"] = {
             "zemax_from_rms_wavefront": next(iter(strehl.values()))[1].tolist(),
-            "raycrafter": np.asarray(wavefront.strehl[waves[round(primary_nm, 6)]]).tolist(),
+            "raycrafter": at_zemax_fields(
+                wavefront.strehl[waves[round(primary_nm, 6)]], wavefront.angles_deg
+            ),
         }
     result["other_wavelengths"] = []
     for number, value in enumerate(wavelengths_um, start=1):
@@ -177,7 +244,7 @@ def compare_fields(bench: Bench, design_dir: Path) -> dict:
                 "raycrafter": np.asarray(rms.rms_radius[row_of[round(1000 * value, 6)]]).tolist(),
             },
         }
-        if wavefront_asked:
+        if wavefront is not None:
             entry["rms_wavefront_waves"] = {
                 "zemax": zemax.column(theirs, "rms_wavefront_centroid_waves").tolist(),
                 "raycrafter": np.asarray(
@@ -193,9 +260,12 @@ def compare_fields(bench: Bench, design_dir: Path) -> dict:
         curvature = bench.field_curvature(indices[0])
         inside = curvature.angles <= largest
 
+        def zemax_at(angles_deg: np.ndarray, curve: tuple) -> np.ndarray:
+            return np.interp(angles_deg, to_angle(curve[0]), curve[1])
+
         def curvature_difference(shift: np.ndarray, name: str) -> dict:
             ours = -shift[inside]  # RayCrafter: focus from the image plane; Zemax: the other way
-            theirs = np.interp(curvature.angles[inside], *f_tan[name])
+            theirs = zemax_at(curvature.angles[inside], f_tan[name])
             return {
                 "worst_difference_mm": worst(ours, theirs),
                 "worst_difference_from_axis_mm": worst(ours - ours[0], theirs - theirs[0]),
@@ -203,33 +273,43 @@ def compare_fields(bench: Bench, design_dir: Path) -> dict:
 
         result["distortion_worst_difference_percent"] = {
             "f_tan": worst(
-                distortion.f_tan_percent, np.interp(distortion.angles_deg, *f_tan["Distortion"])
+                distortion.f_tan_percent, zemax_at(distortion.angles_deg, f_tan["Distortion"])
             ),
             "f_theta": worst(
-                distortion.f_theta_percent, np.interp(distortion.angles_deg, *f_theta["Distortion"])
+                distortion.f_theta_percent, zemax_at(distortion.angles_deg, f_theta["Distortion"])
             ),
         }
         result["grid_distortion_largest_percent"] = {
             "zemax": largest_size(zemax.grid_distortion_percent(folder / "grid_distortion.txt")),
             "raycrafter": abs(distortion.max_distortion_percent),
         }
-        result["field_curvature"] = {
-            "tangential": curvature_difference(curvature.tangential_shift, "Tan Shift"),
-            "sagittal": curvature_difference(curvature.sagittal_shift, "Sag Shift"),
-        }
+        if curvature.unavailable_reason:
+            result["field_curvature_unavailable"] = curvature.unavailable_reason
+        else:
+            result["field_curvature"] = {
+                "tangential": curvature_difference(curvature.tangential_shift, "Tan Shift"),
+                "sagittal": curvature_difference(curvature.sagittal_shift, "Sag Shift"),
+            }
     if (folder / "relative_illumination_curves.csv").exists():
         result["vignetting"] = compare_vignetting(bench, indices[0], folder, largest)
 
-    for index, number in zip(indices, numbers):
-        details = zemax.field_folder(design_dir, system, number["field_y_deg"])
-        entry: dict[str, Any] = {"field_deg": number["field_y_deg"]}
-        fans = zemax.curves(details / "ray_fan_curves.csv")
-        tangential = next(curve for name, curve in fans.items() if name.startswith("Tangential"))
+    beyond_mm = settings_of(design_dir).get("image_beyond_zemax_mm", {}).get("value")
+    rays = zemax.rays_by(folder / "rays_at_image.csv", "field")
+    for index, number, field in zip(indices, numbers, fields):
+        details = zemax.field_folder(design_dir, system, float(field), unit)
+        entry: dict[str, Any] = {f"field_{unit}": float(field)}
         fan = bench.ray_fan(index)
+        if beyond_mm:
+            pupil, theirs_mm = carried_fan(rays[number["field"]], float(field), beyond_mm)
+            ours_mm, theirs_mm = shared_pupil_fan(
+                fan.pupil, fan.tangential_error, pupil, 1000 * theirs_mm
+            )
+        else:
+            fans = zemax.curves(details / "ray_fan_curves.csv")
+            tangential = next(c for name, c in fans.items() if name.startswith("Tangential"))
+            ours_mm, theirs_mm = shared_pupil_fan(fan.pupil, fan.tangential_error, *tangential)
         # Rays the apertures stop have no error in RayCrafter's fan; they are left out.
-        entry["ray_fan_worst_difference_mm"] = worst_absolute(
-            fan.tangential_error, np.interp(fan.pupil, *tangential) / 1000, skip_missing=True
-        )
+        entry["ray_fan_worst_difference_mm"] = worst_absolute(ours_mm, theirs_mm, skip_missing=True)
         if (details / "fft_mtf_curves.csv").exists():
             theirs = zemax.curves(details / "fft_mtf_curves.csv")
             entry["mtf_worst_difference"] = compare_mtf(bench.mtf(index), theirs)
@@ -237,13 +317,46 @@ def compare_fields(bench: Bench, design_dir: Path) -> dict:
                 entry["all_wavelengths_mtf_worst_difference"] = compare_mtf(
                     bench.polychromatic_mtf(index), theirs
                 )
-        if (details / "huygens_psf.txt").exists():
+        if (details / "huygens_psf.txt").exists() and not refusal:
             entry["strehl"] = {
                 "zemax_huygens": zemax.huygens_strehl(details / "huygens_psf.txt"),
                 "raycrafter": float(bench.psf(index).strehl),
             }
         result["fields"].append(entry)
     return result
+
+
+def carried_fan(
+    rays: dict[str, np.ndarray], field: float, beyond_mm: float
+) -> tuple[np.ndarray, np.ndarray]:
+    """Zemax's ray fan (mm) carried straight on through air to an image ``beyond_mm`` further.
+
+    On the axis only: the rays Zemax traced along x then give the fan in any direction, with
+    the slopes that carry them on.
+    """
+    if field != 0:
+        raise NotImplementedError("a moved image can only be compared on the axis")
+    along_x = (np.abs(rays["py"]) < 1e-12) & (np.abs(rays["px"]) > 0)
+    position = rays["X"][along_x] + beyond_mm * rays["L"][along_x] / rays["N"][along_x]
+    pupil = rays["px"][along_x]
+    order = np.argsort(pupil)
+    return pupil[order], position[order]
+
+
+def shared_pupil_fan(
+    our_pupil: np.ndarray, our_error_mm: np.ndarray, pupil: np.ndarray, error_um: np.ndarray
+) -> tuple[np.ndarray, np.ndarray]:
+    """Both ray fans (mm) at the pupil points that RayCrafter and Zemax both give.
+
+    Interpolating between Zemax's points adds a few nm of its own on a curved fan, which is
+    more than the tolerance for the same rays.
+    """
+    distance = np.abs(np.subtract.outer(np.asarray(our_pupil), np.asarray(pupil)))
+    nearest = np.argmin(distance, axis=1)
+    shared = distance[np.arange(len(nearest)), nearest] < 1e-9
+    if not shared.any():
+        raise ValueError("RayCrafter's and Zemax's ray fans share no pupil point")
+    return np.asarray(our_error_mm)[shared], np.asarray(error_um)[nearest[shared]] / 1000
 
 
 def compare_vignetting(bench: Bench, index: int, folder: Path, largest: float) -> dict:
@@ -319,9 +432,11 @@ def overlay_figures(bench: Bench, design_dir: Path, output: Path) -> dict[str, s
     """RayCrafter's own plots with Zemax's points over them: those Zemax has numbers for."""
     system = system_of(design_dir)
     folder = zemax.reference_folder(design_dir) / system
-    scan = zemax.read_table(folder / "field_scan.csv")
-    angle = zemax.column(scan, "field_y_deg")
+    scanned = (folder / "field_scan.csv").exists()
     numbers = zemax.read_table(folder / "fields.csv")
+    unit = zemax.field_unit(numbers)
+    fields, angles = beam_angles_deg(folder)
+    to_angle = angle_of_field(folder)
     figures = {}
 
     def finish(figure: Any, name: str, axes: Any) -> None:
@@ -329,13 +444,18 @@ def overlay_figures(bench: Bench, design_dir: Path, output: Path) -> dict[str, s
         figures[name] = save(figure, output, name)
 
     first = int(np.argmin([abs(field.angle_deg) for field in bench.fields]))
-    figure = bench.plot("rms_vs_field", first)
-    axes = figure.axes[0]
-    scale = micrometres_or_millimetres(axes)
-    axes.plot(angle, zemax.column(scan, "rms_spot_centroid_mm") * scale, **ZEMAX, label="Zemax")
-    finish(figure, "rms_vs_field", axes)
+    if scanned:
+        scan = zemax.read_table(folder / "field_scan.csv")
+        angle = to_angle(zemax.column(scan, f"field_y_{unit}"))
+        figure = bench.plot("rms_vs_field", first)
+        axes = figure.axes[0]
+        scale = micrometres_or_millimetres(axes)
+        spot = zemax.column(scan, "rms_spot_centroid_mm") * scale
+        axes.plot(angle, spot, **ZEMAX, label="Zemax")
+        finish(figure, "rms_vs_field", axes)
 
-    if (folder / "rms_wavefront_vs_field.txt").exists():
+    has_wavefront = not bench.psf(first).unavailable_reason
+    if (folder / "rms_wavefront_vs_field.txt").exists() and has_wavefront:
         figure = bench.plot("wavefront_vs_field", first)
         for axes in figure.axes:
             if "rms" in axes.get_ylabel().lower() or "wave" in axes.get_ylabel().lower():
@@ -354,19 +474,22 @@ def overlay_figures(bench: Bench, design_dir: Path, output: Path) -> dict[str, s
         axes = figure.axes[0]
         for curve, mark, name in ((f_tan, ZEMAX, "f-tan"), (f_theta, ZEMAX_SECOND, "f-theta")):
             x, y = curve["Distortion"]
+            x = to_angle(x)
             points = (y, x) if "%" in axes.get_xlabel() else (x, y)
             axes.plot(points[0][::10], points[1][::10], **mark, label=f"Zemax, {name}")
         finish(figure, "distortion", axes)
 
-        figure = bench.plot("field_curvature", first)
-        axes = figure.axes[0]
-        for name, mark in (("Tan Shift", ZEMAX), ("Sag Shift", ZEMAX_SECOND)):
-            x, y = f_tan[name]
-            points = (-y, x) if "mm" in axes.get_xlabel() else (x, -y)
-            axes.plot(
-                points[0][::10], points[1][::10], **mark, label=f"Zemax, {name} (sign turned)"
-            )
-        finish(figure, "field_curvature", axes)
+        if not bench.field_curvature(first).unavailable_reason:
+            figure = bench.plot("field_curvature", first)
+            axes = figure.axes[0]
+            for name, mark in (("Tan Shift", ZEMAX), ("Sag Shift", ZEMAX_SECOND)):
+                x, y = f_tan[name]
+                x = to_angle(x)
+                points = (-y, x) if "mm" in axes.get_xlabel() else (x, -y)
+                axes.plot(
+                    points[0][::10], points[1][::10], **mark, label=f"Zemax, {name} (sign turned)"
+                )
+            finish(figure, "field_curvature", axes)
 
     if (folder / "relative_illumination_curves.csv").exists():
         figure = bench.plot("vignetting", first)
@@ -378,14 +501,15 @@ def overlay_figures(bench: Bench, design_dir: Path, output: Path) -> dict[str, s
 
     chosen = sorted({0, len(numbers) // 2, len(numbers) - 1})
     for position, number in enumerate(chosen, start=1):
-        field = numbers[number]["field_y_deg"]
-        details = zemax.field_folder(design_dir, system, field)
+        details = zemax.field_folder(design_dir, system, float(fields[number]), unit)
         if not (details / "fft_mtf_curves.csv").exists():
             continue
-        index = [k for k, f in enumerate(bench.fields) if abs(f.angle_deg - field) < 1e-9][0]
+        index = [k for k, f in enumerate(bench.fields) if abs(f.angle_deg - angles[number]) < 1e-6]
+        index = index[0]
         theirs = zemax.curves(details / "fft_mtf_curves.csv")
         one_wavelength = len({round(f.wavelength_nm, 6) for f in bench.fields}) == 1
-        for kind in ("mtf", "colour_mtf") if one_wavelength else ("mtf",):
+        has_colour = one_wavelength and len(bench.polychromatic_mtf(index).frequency) > 0
+        for kind in ("mtf", "colour_mtf") if has_colour else ("mtf",):
             figure = bench.plot(kind, index)
             axes = figure.axes[0]
             limit = axes.get_xlim()
@@ -394,6 +518,25 @@ def overlay_figures(bench: Bench, design_dir: Path, output: Path) -> dict[str, s
                 axes.plot(x[::15], y[::15], **mark, label=f"Zemax, {name.lower()}")
             axes.set_xlim(limit if limit[1] > 2 else (0, theirs["Tangential"][0][-1]))
             finish(figure, f"{kind}_field_{number + 1}", axes)
+    # Where there is little against field to draw, the ray fan says what the rays do.
+    if unit == "mm" or not scanned:
+        beyond_mm = settings_of(design_dir).get("image_beyond_zemax_mm", {}).get("value")
+        if beyond_mm:
+            rays = zemax.rays_by(folder / "rays_at_image.csv", "field")[numbers[-1]["field"]]
+            pupil, error_mm = carried_fan(rays, float(fields[-1]), beyond_mm)
+            label = f"Zemax, carried {beyond_mm:g} mm on"
+        else:
+            details = zemax.field_folder(design_dir, system, float(fields[-1]), unit)
+            fans = zemax.curves(details / "ray_fan_curves.csv")
+            pupil, error_um = next(c for name, c in fans.items() if name.startswith("Tangential"))
+            error_mm, label = error_um / 1000, "Zemax, tangential"
+        figure = bench.plot(
+            "ray_fan", field_index(bench, angles[-1], bench.fields[0].wavelength_nm)
+        )
+        axes = figure.axes[0]
+        scale = micrometres_or_millimetres(axes)
+        axes.plot(pupil, error_mm * scale, **ZEMAX, label=label)
+        finish(figure, "ray_fan", axes)
     return figures
 
 

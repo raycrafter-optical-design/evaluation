@@ -65,3 +65,23 @@ verdicts or the RayCrafter pin, and the human decides. Upstream reports are stil
 **Why:** reviewing every pull request was slow and expensive for the risk. Rob decided.
 **Supersedes:** 2026-12-02, "No dev branch; pull requests and review for anything that can change
 a verdict" (its review part only).
+
+## 2026-12-02: Two more designs, and what the Zemax run records for them
+**Decision:** `paraxial_excitation_chamber` (model glass, image inside it, image-height fields) and
+`relay_custom_spha` (ignored surfaces, stop in air) are added. The run also tabulates glass
+indices (a model glass with and without dPgF), records which surfaces a file flags as ignored
+beside what Zemax says, and can repeat a design's own fields with afocal image space.
+**Why:** they test what RayCrafter inferred while learning to import them (raycrafter #177 to #183).
+Rob asked.
+
+## 2026-12-02: What the verdicts do where a ratio or a point-by-point comparison means nothing
+**Decision:** first-order numbers: an exit pupil Zemax writes as >1e8 and the tool as infinite, or
+within 1 um of the image in both, is set aside and the row says so. Ray fans are compared only at
+pupil points both give (interpolation added nm). Where Optiland's default wavefront refuses a
+system, the refusal fails its own row and the rest use `strategy="centroid"`.
+**Why:** needed by the chamber and relay designs. The fan change moves no earlier design's verdict.
+
+## 2026-12-02: The relay is compared with RayCrafter's image 1 mm behind Zemax's
+**Decision:** `relay_custom_spha/raycrafter.json` carries Zemax's rays 1 mm on, in straight lines,
+before the ray fan is compared; RMS spot is not compared.
+**Why:** RayCrafter makes an aperture of a stop in air and will not put its image closer than 1 mm.

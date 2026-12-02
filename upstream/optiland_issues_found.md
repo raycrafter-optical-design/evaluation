@@ -131,6 +131,8 @@ for unf in (False, True):
 
 ## 3. Paraxial (thin) lens is not aberration-free off-axis: big spurious RMS WFE, near-zero Strehl — CONFIRMED (cause not located)
 
+**Seen again** (`paraxial_excitation_chamber`, against OpticStudio 24.1.3): behind a paraxial lens, telecentric, the wavefront on axis agrees with Zemax to 2e-4 waves; at a 5 mm image height Optiland (0.6.3, `strategy="centroid"`) gives 3.56 waves RMS against Zemax's 0.146. The default strategy refuses the system (exit pupil at infinity), which is also upstream [#1110](https://github.com/optiland/optiland/issues/1110), closed 2026-11-10, after 0.6.3; not tried on `main` here.
+
 **Tracked in:** [#12](https://github.com/raycrafter-optical-design/evaluation/issues/12)
 
 **Upstream:** [#1248](https://github.com/optiland/optiland/issues/1248), taken by the maintainer (2026-11-26); our proposed fix posted there 2026-11-29.
@@ -593,7 +595,7 @@ for name in ("SF5", "SF10"):
 
 **Workaround:** RayCrafter, `core/zmx_export.py`, `set_glass_catalogues` and `set_paraxial_opd_mode`.
 
-## 18. Distortion analyses treat object heights in mm as field angles in degrees — CONFIRMED in Zemax
+## 27. Distortion analyses treat fields given as heights in mm as angles in degrees — CONFIRMED in Zemax
 
 **Tracked in:** [#44](https://github.com/raycrafter-optical-design/evaluation/issues/44)
 
@@ -604,6 +606,10 @@ for name in ("SF5", "SF10"):
 **Cause:** `optiland/analysis/distortion_strategies/model.py`, `RotationalDistortionModel._project` and `fit` (and `AffineDistortionModel._project`). Unchanged on `main`. Treating object heights as lengths (linear) in both reproduces Zemax: 0.1508 % on the achromats and 0 for the ideal lens at every height.
 
 The reproductions, the Zemax numbers and a draft report are in issue #44.
+
+**Paraxial image heights too** (`paraxial_excitation_chamber`, OpticStudio 24.1.3, 0.6.3): with fields of 0 and 5 mm, Zemax's `f-tan` distortion is 0 and its `f-theta` 0.332 % at 5 mm; Optiland gives -0.254 % and 0, and a grid distortion of 0.127 % where Zemax gives 0. The same on a perfect lens: a paraxial surface, f = 50 mm, stop 50 mm in front, `fields.set_type("paraxial_image_height")`, y = 5. The draft in #44 speaks of object heights only: add this before filing.
+
+(This entry was numbered 18, as was another; it is 27 now.)
 
 ## 24. `GridDistortion` and `FieldCurvature` read global axes, so are wrong after a fold — CONFIRMED against Zemax
 
@@ -667,6 +673,48 @@ for fold in (False, True):
 **Symptom:** TWINKLE collection optics, own fields: Zemax's S1 to S5 totals are 0.0683, -0.0053, 0.3262, 0.2030 and -2.0510; Optiland's `aberrations.seidels()` gives -0.0647, -0.0240, -0.0832, -0.2030 and 0.0411. Only S4 (Petzval, which the asphere does not change) agrees in size. On the TWINKLE scan and tube lenses (spherical surfaces, one fold) the sizes agree to 5e-7. Not checked yet whether it is the asphere, the second fold, or the floating apertures.
 
 ---
+
+## 28. The Zemax reader traces surfaces that are set to be ignored — CONFIRMED against Zemax
+
+**Tracked in:** [#48](https://github.com/raycrafter-optical-design/evaluation/issues/48)
+
+**Upstream:** not filed. No report found by searching for "ignore surface zemax" (2026-12-02). `main` not tried.
+
+**Symptom:** a surface set to "Ignore This Surface" (the sixth number of its `HIDE` line is 1) is loaded as an ordinary one, with no warning. On `relay_custom_spha`, where four glass surfaces are ignored, Optiland's marginal ray is 15.85 mm from the axis at the image against Zemax's 7.49 mm. OpticStudio 24.1.3 reports exactly those four surfaces as ignored (`system.json` of the run).
+
+**Our patch:** `load_system.load` takes the flagged surfaces out, thickness and all (`zemax_text.drop_ignored_surfaces`). With it, 331 rays agree with Zemax's to 1e-14 mm.
+
+## 29. The afocal wavefront (`afocal=True`) has the opposite sign to Zemax's and to the default's — CONFIRMED against Zemax
+
+**Tracked in:** no issue yet.
+
+**Upstream:** not filed. [#866](https://github.com/optiland/optiland/issues/866) is about `PlanarReference.path_length` with near-parallel rays, and does not name the sign.
+
+**Symptom:** `relay_custom_spha`, on axis: with `afocal=True` Optiland's OPD of Zemax's 331 rays is minus Zemax's (afocal image space) to 2e-7 waves, and its 37 Zernike coefficients likewise to 1e-7. On every other design the default (sphere) wavefront has Zemax's sign.
+
+**Repro:** `upstream/repro_afocal_wavefront.py`: the marginal ray's OPD is 26.5347 waves in Zemax and -26.5347 from Optiland.
+
+**Cause:** not located; `wavefront/reference_geometry.py`, the sign of `PlanarReference.path_length` against `SphericalReference.path_length`, is where to look.
+
+## 30. The default wavefront is wrong where the exit pupil is at the image — CONFIRMED against Zemax (cause not located)
+
+**Tracked in:** no issue yet.
+
+**Upstream:** not searched beyond "afocal wavefront" and "telecentric".
+
+**Symptom:** the same system, whose stop is its image: `paraxial.XPL()` is 0, and the default chief-ray reference gives a marginal OPD of 28.93 waves where Zemax (24.1.3, whether or not the image space is afocal) gives 26.53. RMS wavefront 8.35 against 7.66 waves; Zernikes out by up to 0.80 waves. A reference sphere of radius zero means nothing; Zemax in effect refers to a plane.
+
+**Repro:** `upstream/repro_afocal_wavefront.py`.
+
+## 31. A model glass is read with a slightly different dispersion, and written back as `MODEL` — read CONFIRMED against Zemax, write not checked in Zemax
+
+**Tracked in:** [#47](https://github.com/raycrafter-optical-design/evaluation/issues/47) (the writer).
+
+**Upstream:** not filed.
+
+**Symptom, reading:** `___BLANK` with nd 1.56, Vd 64.167336, dPgF -0.0009 (`paraxial_excitation_chamber`): Optiland's index is off Zemax's by -1.7e-6 at 587.6 nm, +2.4e-5 at 488 nm and +1.7e-4 at 920 nm. dPgF is not the reason: set to 0, Zemax's index moves by only 2e-6 at 488 nm and 1.5e-5 at 920 nm. At the design's 587 nm it moves rays at the image by 3.3 nm. This is Optiland's model of the dispersion, a difference rather than a bug.
+
+**Symptom, writing:** the writer saves it as `GLAS MODEL ...` with nd and Vd recomputed; see #47.
 
 ## Meanings that differ from Zemax's (not bugs), found with the TWINKLE designs
 

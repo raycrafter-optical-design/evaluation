@@ -68,6 +68,8 @@ Write its `zemax_analyses.md` (what and why) and `zemax_analyses.json` (settings
 | `as_authored.detailed_angles_deg` | the angles that get maps, PSF and MTF |
 | `field_sweep` | leave out if the file has its own fields. `configuration` with the galvo straight, `galvo_surface`, `set_thickness_mm`, `stop_surface`, `fields_y_deg`, `also_flat_image` |
 | `as_exported` | designs made in RayCrafter, instead of the three above: the field type, fields, aperture, wavelengths and afocal setting Zemax should find in the file |
+| `own_fields` | for a file with its own fields: `field_type`, `fields_y`; `also_afocal` repeats it with "Afocal Image Space" ticked |
+| `index_wavelengths_um` | wavelengths at which the index after every surface is tabulated (with `own_fields`); a model glass is also tabulated with its dPgF set to 0 |
 | `sampling` | rings of rays, pupil and image sampling, MTF range, focus range. Optional: `skip` (names of analyses), `zernike_pupil`. `huygens_image_delta_um` may be a list, one for each field |
 
 A design with its own fields and one configuration (SMOD4.5, `twinkle_collection`) needs a small

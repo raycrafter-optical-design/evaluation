@@ -2,18 +2,18 @@
 
 import math
 
-from evaluation_tools.pages import tolerances, zemax_run
+from evaluation_tools.pages import rows, tolerances, zemax_run
 from evaluation_tools.pages.tolerances import Tolerance
 
 TENTH_AND_ONE = Tolerance(0.1, 1.0, "mm", "for the tests")
 
 
 def test_status_is_computed_from_the_tolerances():
-    assert zemax_run.status_of(0.0, TENTH_AND_ONE) == "match"
-    assert zemax_run.status_of(0.5, TENTH_AND_ONE) == "partial"
-    assert zemax_run.status_of(2.0, TENTH_AND_ONE) == "fail"
-    assert zemax_run.status_of(math.nan, TENTH_AND_ONE) == "fail"
-    assert zemax_run.status_of(math.inf, TENTH_AND_ONE) == "fail"
+    assert rows.status_of(0.0, TENTH_AND_ONE) == "match"
+    assert rows.status_of(0.5, TENTH_AND_ONE) == "partial"
+    assert rows.status_of(2.0, TENTH_AND_ONE) == "fail"
+    assert rows.status_of(math.nan, TENTH_AND_ONE) == "fail"
+    assert rows.status_of(math.inf, TENTH_AND_ONE) == "fail"
 
 
 def test_a_missing_run_gives_no_block(tmp_path):

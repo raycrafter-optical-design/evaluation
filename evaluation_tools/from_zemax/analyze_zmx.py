@@ -34,6 +34,7 @@ from evaluation_tools.from_zemax.draw_layout import draw_layout
 from evaluation_tools.from_zemax.export_3d import export_3d
 from evaluation_tools.from_zemax.load_system import load
 from evaluation_tools.from_zemax.optiland_output import image_na, local_xy, save, to_np
+from evaluation_tools.from_zemax.zemax_glass import ignored_surfaces
 from evaluation_tools.from_zemax.zemax_text import configuration_values, galvo_surface_index
 
 COLOURS = ["#1f77b4", "#2ca02c", "#d62728", "#9467bd", "#ff7f0e"]
@@ -80,6 +81,13 @@ def parse_zemax_surfaces(text: str) -> list[dict]:
             }
         )
     return surfaces
+
+
+def traced_zemax_surfaces(text: str) -> list[dict]:
+    """The surfaces of ``parse_zemax_surfaces`` that are traced: those Zemax is set to ignore
+    are left out, as ``load_system.load`` leaves them out."""
+    ignored = ignored_surfaces(text.encode("utf-8"))
+    return [surface for surface in parse_zemax_surfaces(text) if surface["zemax"] not in ignored]
 
 
 def tilt_configurations(text: str) -> list[float]:
@@ -439,7 +447,8 @@ def scan_fields(
                 "rays_reaching_image": data["rays_reaching_image"],
             }
         )
-        spots[f"field {angle:+g}°"] = data
+        unit = "°" if results["field_unit"] == "deg" else " mm"
+        spots[f"field {angle:+g}{unit}"] = data
     rows.sort(key=lambda row: row["field_deg"])
     results["field_scan"] = rows
     rms_figure(
@@ -447,7 +456,7 @@ def scan_fields(
         [r["rms_um"] for r in rows],
         reference,
         results,
-        "Field angle (deg)",
+        "Field angle (deg)" if results["field_unit"] == "deg" else "Field height (mm)",
     )
     return dict(sorted(spots.items(), key=lambda item: float(item[0].split()[1].rstrip("°"))))
 
@@ -551,7 +560,7 @@ def main(design_dir: Path) -> None:
     optiland_output.configure(design_dir)
     work_dir, zmx_path = optiland_output.OUT, optiland_output.ZMX_SOURCE
     text = zmx_path.read_text(encoding="utf-16")
-    zemax_surfaces = parse_zemax_surfaces(text)
+    zemax_surfaces = traced_zemax_surfaces(text)
     design = json.loads((design_dir / "design.json").read_text(encoding="utf-8"))
 
     op = load(zmx_path, work_dir)
@@ -563,7 +572,8 @@ def main(design_dir: Path) -> None:
         "zmx": zmx_path.name,
         "wavelengths_um": [w.value for w in op.wavelengths.wavelengths],
         "primary_um": primary,
-        "fields_deg": angles,
+        "fields_deg": angles,  # in field_unit, whatever the name
+        "field_unit": "mm" if "Height" in type(op.fields.field_definition).__name__ else "deg",
         "EPD_mm": float(op.aperture.value),
         "surfaces_zemax": len(zemax_surfaces),
         "surfaces_optiland": len(op.surfaces),
