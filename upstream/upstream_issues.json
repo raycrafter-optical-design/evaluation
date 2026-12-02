@@ -1,5 +1,5 @@
 {
- "description": "Where each local issue (numbers in optiland_issues_found.md) stands upstream in optiland/optiland. Edit here; the pages and build_summary.py read it.",
+ "description": "Where each local issue (numbers in upstream/optiland_issues_found.md) stands upstream in optiland/optiland. Edit here; the pages and build_summary.py read it.",
  "links": {
   "1": [
    [

@@ -44,8 +44,8 @@ LANDING_TEMPLATE = """<!doctype html>
   Zemax gives for it are compared with RayCrafter's own. Every page puts the verdict first (match,
   partial or fail, computed from stated tolerances), then the evidence: the Zemax output next to ours.
   Problems we find in Optiland are written up in
-  <a href="https://github.com/raycrafter-optical-design/evaluation/blob/main/optiland_issues_found.md">
-  optiland_issues_found.md</a>,
+  <a href="https://github.com/raycrafter-optical-design/evaluation/blob/main/upstream/optiland_issues_found.md">
+  upstream/optiland_issues_found.md</a>,
 and each one lists where it stands upstream in
 <a href="https://github.com/optiland/optiland/issues">optiland/optiland</a> (so far
 <a href="https://github.com/optiland/optiland/issues/1210">#1210</a>,

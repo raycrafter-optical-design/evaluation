@@ -3,7 +3,8 @@
 How well do [Optiland](https://github.com/optiland/optiland) and
 [RayCrafter](https://github.com/raycrafter-optical-design/raycrafter) reproduce Zemax OpticStudio?
 One folder per design, one generated HTML summary per design, and a landing page that lists them.
-The pages are served by GitHub Pages from the repository root.
+The pages are served by GitHub Pages from the repository root:
+[raycrafter-optical-design.github.io/evaluation](https://raycrafter-optical-design.github.io/evaluation/).
 
 Designs are of two kinds, in two folders:
 
@@ -12,40 +13,75 @@ Designs are of two kinds, in two folders:
 - `designs/from_raycrafter/<name>/`: made in RayCrafter (a `.raycrafter` project). Does the `.zmx`
   RayCrafter exports give, in Zemax, what RayCrafter says it should?
 
-```
-designs/from_zemax/<name>/
-  *.ZMX, *.ZDA             the design as exported by Zemax
-  design.json              name, summary, wavelengths (feeds the landing page)
-  comparison.json          rows of the Zemax-vs-Optiland verdict table, with tolerances
-  zemax_analyses.md/.json  which Zemax analyses the design needs, and their settings
-  Zemax_reference_output/  what Optiland and RayCrafter must match: our own Zemax run, made the
-                           same way for every design (README inside)
-  Authors_reference_output/ Zemax output that came with the design (README inside)
-  optiland_analysis/       our best attempt with Optiland: png, csv, json, glb (README inside)
-  raycrafter.json          how the design is set up for RayCrafter, where it is run
-  raycrafter_analysis/     RayCrafter's numbers (README inside)
-  HTML_summary/            template.html (design-specific text) and generated index.html
+The Optiland problems found along the way, with reproductions and their upstream reports, are in
+[`upstream/`](upstream/). That folder is about Optiland alone.
 
-designs/from_raycrafter/<name>/
-  <name>.raycrafter        the design, as saved by RayCrafter
-  <name>.zmx               what RayCrafter exported (written by export_zmx.py, never by hand)
-  zmx_export.json          ties the two together, so that neither changes unnoticed
-  zemax_analyses.md/.json  which Zemax analyses the design needs, and their settings
-  Zemax_reference_output/  what Zemax gives for that .zmx (a person runs Zemax)
-  HTML_summary/            generated page
+
+## Layout
+
+This is the only description of the layout; `CLAUDE.md` holds the rules and points here.
+
+```
+index.html, style.css      landing page (generated) and the shared style
+log.md                     decision log: what was decided and why
+upstream/
+  optiland_issues_found.md every Optiland problem found: symptom, cause, repro, upstream link
+  upstream_issues.json     where each of those stands upstream (read by the pages)
+  repro_*.py               short stand-alone reproductions, for upstream reports
 
 evaluation_tools/
-  from_zemax/              analysis code for designs made in Zemax
-  pages/                   page-building code
-  designs.py, versions.py, build_summary.py
+  designs.py               where designs are, by kind
+  versions.py              the Optiland and RayCrafter versions that made a result
+  build_summary.py         builds every page, the landing page and the redirects
+  reference_guard.py       pre-commit hook: Zemax reference output is only ever added to
+  from_zemax/              designs made in Zemax:
+    load_system.py           Zemax file to Optiland, with the local Optiland patches
+    zemax_text.py            fixes to the .ZMX text before Optiland reads it
+    analyze_zmx.py           generic Optiland analysis; analyze_smod45.py is SMOD4.5's own
+    analyze_raycrafter.py    RayCrafter's numbers (RayCrafter does the calculating)
+    optiland_output.py, export_3d.py, draw_layout.py, digitise_svg.py   output and figures
+    make_zemax_reference.py  runs Zemax, by a person on the Zemax PC (RUN_ZEMAX.md says how)
+    zemax_settings.py        what that run does for each design
+    zemax_reference.py       reads that run
+    compare_optiland.py, compare_raycrafter.py   each tool against that run
+  from_raycrafter/         designs made in RayCrafter:
+    export_zmx.py            writes the .zmx (or --check)
+    export_record.py         ties the .zmx to its .raycrafter; also a pre-commit hook
+    compare_zemax.py         RayCrafter against our Zemax run of the export
+  pages/                   comparison.py (verdicts from tolerances), zemax_run.py (verdicts and
+                           plots against our own Zemax run), bespoke_page.py, generic_page.py,
+                           raycrafter_page.py, landing.py, redirects.py, upstream_links.py,
+                           page_wrapper.html
+
+designs/from_zemax/<name>/
+  *.ZMX, *.ZDA             the design exactly as exported by Zemax
+  design.json              name, description, wavelengths, summary status (feeds the landing page)
+  comparison.json          rows of the Zemax-vs-Optiland verdict table, with tolerances
+  zemax_analyses.md        the Zemax analyses this design needs, why, and which tool each one tests
+  zemax_analyses.json      the same as settings, read by make_zemax_reference.py
+  Zemax_reference_output/  our own Zemax run: what Optiland and RayCrafter must match;
+                           ground truth, never edited
+  Authors_reference_output/ Zemax output that came with the design; ground truth, never edited
+  optiland_analysis/       our best attempt with Optiland: png, csv, json, glb (README.md lists them)
+  raycrafter.json          how the design is set up for RayCrafter, each adjustment with a reason
+  raycrafter_analysis/     RayCrafter's numbers, with the versions used (README.md lists them)
+  HTML_summary/            template.html (the design's own text) and the generated index.html
+
+designs/from_raycrafter/<name>/   (designs/from_raycrafter/README.md has more)
+  <name>.raycrafter        the design, as saved by RayCrafter
+  <name>.zmx               what RayCrafter exported; written by export_zmx.py, never by hand
+  zmx_export.json          fingerprints of both files and the RayCrafter commit (generated)
+  design.json, zemax_analyses.md/.json   as above; the settings also say what Zemax should read
+  Zemax_reference_output/  what Zemax gives for that .zmx; ground truth, never edited
+  superseded/              older exports, each with the Zemax output that belongs to it
+  raycrafter_analysis/     RayCrafter against that output (README.md lists the files)
+  HTML_summary/index.html  generated page
+
+designs/SMOD4.5/, designs/twinkle_excitation/
+                           redirects only: the designs' old addresses, linked from Optiland's
+                           issues (pages/redirects.py). Add no others.
 ```
 
-Designs made in Zemax: `SMOD4.5` (bespoke analysis against Zemax plots) and the four TWINKLE
-two-photon microscope files (`twinkle_excitation`, `twinkle_scan_lens`, `twinkle_tube_lens`,
-`twinkle_collection`, from
-[BrainCOGS/Microscope](https://github.com/BrainCOGS/Microscope/tree/main/zemax)), which use the
-generic analysis. Their Zemax reference is the semi-diameters stored in the `.ZMX` plus the plots the
-authors supplied. `design.json` has `"analysis": "generic"` for these.
 
 ## Run
 
@@ -64,8 +100,8 @@ uv run python -m evaluation_tools.build_summary                # all pages
 python3 -m http.server                                         # preview at http://localhost:8000
 ```
 
-The generated HTML is committed, so Pages needs no build step. See `CLAUDE.md` for conventions and
-`optiland_issues_found.md` for the Optiland problems found so far.
+The generated HTML is committed, so Pages needs no build step.
+
 
 ## RayCrafter here
 
@@ -79,7 +115,23 @@ development branch (`dev`), not the release on PyPI.
   evaluation_tools.from_zemax.analyze_raycrafter designs/from_zemax/SMOD4.5`. The result then says whether the
   checkout had uncommitted changes. Do not commit such results.
 
-Every design made in Zemax has been run in Zemax by `make_zemax_reference.py` and compared with both tools.
 
-## Visit the site
-The [evaluation site lives here](https://raycrafter-optical-design.github.io/evaluation/)
+## Contributing
+
+The rules for people and coding agents alike are in [`CLAUDE.md`](CLAUDE.md); read it first.
+In short:
+
+- **Setup:** the two commands at the top of "Run", then `uv run pre-commit install`.
+- **Branches.** There is only `main`, and it is what the site shows. Small changes (a typo, a
+  page's text, a link) go straight onto `main`. Anything larger, and any change to how verdicts
+  are reached, goes on a short-lived branch with a pull request into `main`; the branch is
+  deleted once merged.
+- **Review.** A pull request is reviewed by the other person, or by a fresh coding-agent session
+  that did not write it, before it is merged. `CLAUDE.md` ("Review") says what must be reviewed.
+- **Before committing:** `uv run pre-commit run --all-files` and `uv run pytest`.
+- **Zemax** is run by a person, with `make_zemax_reference.py` (see `CLAUDE.md`, "Running Zemax").
+  Its output is never edited; a pre-commit hook refuses changes to it.
+- **Decisions** someone might later ask "why?" about go in `log.md`. Work in progress is tracked
+  in GitHub issues, with a short handoff comment at the end of substantial work.
+- **Reports to Optiland** and other projects are filed by Rob. Draft them in the issue that
+  tracks the problem.

@@ -1,8 +1,9 @@
 """Redirect pages at the addresses designs had before they were sorted by kind.
 
 Designs used to be at ``designs/<name>/``; the made-in-Zemax ones are now at
-``designs/from_zemax/<name>/``. Other projects' issues link to the old page addresses, so each
-old address keeps a page that sends the reader on.
+``designs/from_zemax/<name>/``. Optiland's issues link to two of the old page addresses
+(optiland/optiland#865, #1247 and #1248), so those two keep a page that sends the reader on.
+The other designs' old addresses were linked from nowhere and have been dropped.
 """
 
 from __future__ import annotations
@@ -11,13 +12,10 @@ from pathlib import Path
 
 from evaluation_tools.designs import DESIGNS_FOLDER, FROM_ZEMAX
 
-# The designs that existed before the move. New designs have no old address, so add none.
+# Old addresses that other projects link to. New designs have no old address, so add none.
 MOVED_FROM_ZEMAX = (
     "SMOD4.5",
-    "twinkle_collection",
     "twinkle_excitation",
-    "twinkle_scan_lens",
-    "twinkle_tube_lens",
 )
 
 REDIRECT_TEMPLATE = """<!doctype html>
