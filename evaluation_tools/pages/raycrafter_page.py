@@ -147,11 +147,14 @@ def verdict_rows(results: dict) -> list[dict]:
     rows += mirror_rows(results.get("mirrors"))
     if "cut_beam" in results:  # its rays cannot be paired one by one with Zemax's
         return rows + first_order_rows(results["first_order"]) + cut_beam_rows(results["cut_beam"])
+    # Rays are scored at the fields where they pair, and the others say they are not compared.
     unpaired = [entry for entry in fields if not entry.get("rays_paired", True)]
+    scored = [entry for entry in fields if "rays_compared" in entry]
+    if scored:
+        rows += paired_ray_rows(scored, prescription)
     if unpaired:
         rows.append(unpaired_rays_row(unpaired))
-    else:
-        rows += paired_ray_rows(fields, prescription)
+    rows += light_through_rows(fields)
     rows.append(chief_ray_row(fields))
     rows += stopped_rows(fields)
     rows += first_order_rows(results["first_order"])
@@ -274,27 +277,65 @@ def stopped_rows(fields: list[dict]) -> list[dict]:
     return [
         row(
             "Rays stopped by apertures and mirrors",
-            largest(100 * abs(s["zemax"] - s["raycrafter"]) / s["points"] for s in stopped),
+            # Points that one program stops and the other lets through; where the file gives only
+            # the counts, the difference of the counts.
+            largest(
+                100 * s.get("differ", abs(s["zemax"] - s["raycrafter"])) / s["points"]
+                for s in stopped
+            ),
             tolerances.BLOCKED_RAYS,
             "Of the pupil points both trace, Zemax / RayCrafter stop: "
-            + ", ".join(f"{s['zemax']} / {s['raycrafter']} of {s['points']}" for s in stopped),
+            + ", ".join(f"{s['zemax']} / {s['raycrafter']} of {s['points']}" for s in stopped)
+            + ". Counted are points stopped by one program and not the other",
         )
     ]
 
 
+def light_through_note(entry: dict) -> str:
+    """How much light each program gets through at a field, as counts of pupil points."""
+    light = entry["light_through"]
+    return (
+        f"at {entry['field']:g}, Zemax {light['zemax_rays_through']} of "
+        f"{light['zemax_rays_traced']} rays through, RayCrafter "
+        f"{light['raycrafter_pattern_rays_through']} of {light['raycrafter_pattern_size']}"
+    )
+
+
 def unpaired_rays_row(fields: list[dict]) -> dict:
     """The row that says the rays were not paired, where a rim or aperture cuts the cone."""
-    notes = "; ".join(
-        f"at {entry['field']:g}, Zemax {entry['light_through']['zemax_rays_through']} of "
-        f"{entry['light_through']['zemax_rays_traced']} rays through, RayCrafter "
-        f"{entry['light_through']['raycrafter_rays_through']}"
-        for entry in fields
-    )
+    notes = "; ".join(light_through_note(entry) for entry in fields)
     return not_given(
         "Rays at the image, ray by ray",
-        "Not compared: an aperture stops part of the light, and the two pupil patterns do not "
-        f"have the same points among what is left. {notes}",
+        "Not compared at these fields: an aperture stops part of the light, and the two pupil "
+        "patterns do not have the same points among what is left (or RayCrafter has fitted its "
+        f"pattern to the opening). The share of light through is scored below. {notes}",
     )
+
+
+def light_through_rows(fields: list[dict]) -> list[dict]:
+    """The share of the pupil's light that gets through, in both programs, every field.
+
+    Scored whether or not the rays pair, so that an aperture one program lacks cannot go unseen.
+    """
+    entries = [entry for entry in fields if "light_through" in entry]
+    if not entries:
+        return []
+    differences = []
+    for entry in entries:
+        light = entry["light_through"]
+        zemax = 100 * light["zemax_rays_through"] / light["zemax_rays_traced"]
+        raycrafter = (
+            100 * light["raycrafter_pattern_rays_through"] / light["raycrafter_pattern_size"]
+        )
+        differences.append(abs(zemax - raycrafter))
+    return [
+        row(
+            "Share of the pupil's rays that get through the apertures",
+            largest(differences),
+            tolerances.PUPIL_PATTERN_SHARE,
+            "Of each program's own pupil pattern: " + "; ".join(map(light_through_note, entries)),
+        )
+    ]
 
 
 def chief_ray_row(fields: list[dict]) -> dict:
@@ -310,13 +351,14 @@ def chief_ray_row(fields: list[dict]) -> dict:
 
 
 def paired_ray_rows(fields: list[dict], prescription: dict) -> list[dict]:
-    """The rays of both programs, paired one by one."""
+    """The rays of both programs, paired one by one, at the fields where they pair."""
+    counts = ", ".join(f"{entry['rays_compared']} at {entry['field']:g}" for entry in fields)
     return [
         row(
             "Rays at the image, ray by ray: position",
             largest_of(fields, "ray_position_worst_difference_mm"),
             tolerances.RAY_POSITION,
-            f"The {fields[0]['rays_compared']} rays of each field that both programs trace",
+            f"The rays that both programs trace and get through: {counts}",
         ),
         row(
             "Rays at the image, ray by ray: slope",
@@ -713,15 +755,44 @@ def rays_html(results: dict) -> str:
     """The section on the rays: paired one by one, or for a stopped-down design only shown."""
     figures = results["figs"]
     spots = figure_html("raycrafter_analysis", figures["spots"], SPOTS_CAPTION)
-    if "ray_differences" not in figures:  # a stopped-down design, or a rim that cuts the cone
+    if "cut_beam" in results:
+        ours = (
+            "RayCrafter fits its pattern to the opening when few of its rays get through"
+            if results["cut_beam"]["solve"] == "none"
+            else "RayCrafter fits its pattern to the opening"
+        )
         return f"""<section id="rays">
   <h2>Rays</h2>
-  <p>An aperture or rim stops part of the beam. Only some of Zemax's dense hexapolar pupil gets
-  through, and of RayCrafter's pattern (which may be fitted to the opening), so the rays are not
+  <p>An aperture stops all but a small part of the beam. Zemax traces a dense hexapolar pupil, of
+  which only the middle gets through; {ours}. The rays are therefore not
   paired.{AFOCAL_RAYS if results["afocal"] else ""}</p>
 {spots}
 </section>
 """
+    unpaired = [entry for entry in results["fields"] if not entry.get("rays_paired", True)]
+    fitted = any(
+        entry.get("light_through", {}).get("raycrafter_pattern_refitted") for entry in unpaired
+    )
+    fitted_note = ", and RayCrafter has fitted its pattern to the opening" if fitted else ""
+    if "ray_differences" not in figures:  # no field where the rays pair
+        where = "At every field an" if len(unpaired) == len(results["fields"]) else "An"
+        return f"""<section id="rays">
+  <h2>Rays</h2>
+  <p>{where} aperture or rim stops part of the beam. Zemax's dense hexapolar pupil and RayCrafter's
+  pattern do not have the same points among those that get through{fitted_note},
+  so the rays are not paired. The share of the pupil that gets through is scored
+  instead.{AFOCAL_RAYS if results["afocal"] else ""}</p>
+{spots}
+</section>
+"""
+    partly = ""
+    if unpaired:
+        fields = ", ".join(f"{entry['field']:g}" for entry in unpaired)
+        partly = (
+            f" At field {fields} an aperture stops part of the beam and the points that get "
+            "through differ, so the rays there are not paired (the share of the pupil that gets "
+            "through is scored instead)."
+        )
     differences = figure_html(
         "raycrafter_analysis", figures["ray_differences"], RAY_DIFFERENCES_CAPTION
     )
@@ -729,7 +800,7 @@ def rays_html(results: dict) -> str:
   <h2>Rays</h2>
   <p>Both programs trace a hexapolar pupil, with the first point of each ring at +x, so the rays
   that both trace can be paired one by one: RayCrafter's spot diagram (6 rings) with Zemax's ray trace
-  ({results["fields"][0].get("zemax_ray_rings", 10)} rings).{AFOCAL_RAYS if results["afocal"] else ""}</p>
+  ({results["fields"][0].get("zemax_ray_rings", 10)} rings).{partly}{AFOCAL_RAYS if results["afocal"] else ""}</p>
   <div class="pair">
 {spots}
 {differences}

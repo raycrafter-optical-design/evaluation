@@ -169,12 +169,14 @@ def test_rays_that_cannot_be_paired_are_said_so_and_not_scored():
     field["light_through"] = {
         "zemax_rays_through": 169,
         "zemax_rays_traced": 331,
-        "raycrafter_rays_through": 61,
+        "raycrafter_pattern_rays_through": 61,
+        "raycrafter_pattern_size": 127,
+        "raycrafter_pattern_refitted": True,
     }
     rows = verdict_rows(results)
     unpaired = next(row for row in rows if row["label"] == "Rays at the image, ray by ray")
     assert unpaired["result"] is None
-    assert "169 of 331" in unpaired["note"]
+    assert "169 of 331" in unpaired["note"] and "RayCrafter 61 of 127" in unpaired["note"]
     assert not any("ray by ray: position" in row["label"] for row in rows)
 
 
@@ -217,3 +219,45 @@ def test_the_own_rays_note_says_which_pupil_pattern_the_fine_spot_used():
     assert "400 points" in own_rays_note([field | {"raycrafter_fine_rms_pattern": "grid"}])
     # An analysis written before the pattern was recorded still gives a note, saying no pattern.
     assert "quadrature" not in own_rays_note([field])
+
+
+def light_through(zemax_through: int, raycrafter_through: int) -> dict:
+    """One field's light through, as compare_zemax writes it (Zemax 331 rays, RayCrafter 127)."""
+    return {
+        "zemax_rays_through": zemax_through,
+        "zemax_rays_traced": 331,
+        "raycrafter_pattern_rays_through": raycrafter_through,
+        "raycrafter_pattern_size": 127,
+        "raycrafter_pattern_refitted": False,
+    }
+
+
+def test_an_aperture_that_raycrafter_lacks_fails_even_where_rays_are_not_paired():
+    results = minimal_results(False, [])
+    field = results["fields"][0]
+    field["rays_paired"] = False
+    for key in ("rays_compared", "ray_position_worst_difference_mm", "ray_slope_worst_difference"):
+        del field[key]
+    field["light_through"] = light_through(165, 127)  # half of Zemax's light stopped, none of ours
+    rows = verdict_rows(results)
+    share = next(row for row in rows if row["label"].startswith("Share of the pupil's rays"))
+    assert share["result"] == "fail"
+    field["light_through"] = light_through(165, 64)
+    rows = verdict_rows(results)
+    share = next(row for row in rows if row["label"].startswith("Share of the pupil's rays"))
+    assert share["result"] == "match"
+
+
+def test_fields_that_pair_are_scored_when_another_field_does_not():
+    results = minimal_results(False, [])
+    paired = results["fields"][0]
+    paired["ray_position_worst_difference_mm"] = 0.5  # fails, and must be seen to
+    unpaired = dict(paired) | {"field": 5.0, "rays_paired": False}
+    for key in ("rays_compared", "ray_position_worst_difference_mm", "ray_slope_worst_difference"):
+        del unpaired[key]
+    unpaired["light_through"] = light_through(165, 64)
+    results["fields"].append(unpaired)
+    rows = verdict_rows(results)
+    labels = {row["label"]: row["result"] for row in rows}
+    assert labels["Rays at the image, ray by ray: position"] == "fail"
+    assert labels["Rays at the image, ray by ray"] is None  # the unpaired field, not compared
