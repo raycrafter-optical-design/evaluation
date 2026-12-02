@@ -35,14 +35,11 @@ def cut_beam_rows(cut: dict) -> list[dict]:
 
     rows = [relative("Radius of the light at the image", "radius_mm")]
     if cut["solve"] == "none":
-        return (
-            entrance_rows(cut["entrance"])
-            + rows
-            + [
-                relative("RMS spot radius", "rms_spot_mm"),
-                relative("Divergence behind the lens", "divergence_urad"),
-            ]
-        )
+        # An afocal design has no RMS spot radius.
+        if "rms_spot_mm" in cut:
+            rows.append(relative("RMS spot radius", "rms_spot_mm"))
+        rows.append(relative("Divergence behind the lens", "divergence_urad"))
+        return entrance_rows(cut["entrance"]) + rows
     if cut["solve"] == "autofocus":
         rows += [
             relative("RMS spot radius", "rms_spot_mm"),
@@ -80,7 +77,7 @@ def entrance_rows(entrance: dict) -> list[dict]:
     recorded = (
         f"RayCrafter f/{numbers['raycrafter']:.3f}, of the light that gets through. Zemax: image "
         f"space f/{numbers['zemax_image_space']:.3f}, working f/{numbers['zemax_working']:.3f}, "
-        "both of the whole 20 mm beam: it ignores apertures"
+        f"both of the whole {entrance['beam_diameter_mm']:.4g} mm beam: it ignores apertures"
     )
     if "zemax_image_space_float_by_stop" in numbers:
         recorded += (
