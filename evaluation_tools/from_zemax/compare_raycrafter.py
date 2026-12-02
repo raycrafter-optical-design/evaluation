@@ -36,6 +36,7 @@ import numpy as np
 from raycrafter import Bench
 
 from evaluation_tools.designs import single_file
+from evaluation_tools.differences import largest_size, worst_absolute
 from evaluation_tools.from_zemax import zemax_reference as zemax
 from evaluation_tools.from_zemax.analyze_raycrafter import SETTINGS_FILE, widen_paraxial_lenses
 from evaluation_tools.from_zemax.make_zemax_reference import FIELD_SCAN_POINTS
@@ -91,8 +92,8 @@ def field_index(bench: Bench, angle_deg: float, wavelength_nm: float) -> int:
 
 
 def worst(ours: np.ndarray, theirs: np.ndarray) -> float:
-    """Largest absolute difference."""
-    return float(np.nanmax(np.abs(np.asarray(ours) - np.asarray(theirs))))
+    """Largest absolute difference; NaN where RayCrafter has no number and Zemax has one."""
+    return worst_absolute(ours, theirs)
 
 
 def compare_mtf(result: Any, theirs: dict) -> dict:
@@ -135,9 +136,11 @@ def compare_fields(bench: Bench, design_dir: Path) -> dict:
             "zemax": numbers[0]["image_space_f_number"],
             "raycrafter": summary.f_number,
         },
-        "chief_ray_height_worst_difference_mm": worst(
+        # Where no light gets through, RayCrafter has no chief ray; those fields are left out.
+        "chief_ray_height_worst_difference_mm": worst_absolute(
             [abs(summary.chief_ray_image_mm[index][1]) for index in indices],
             [abs(row["chief_y_mm"]) for row in numbers],
+            skip_missing=True,
         ),
         "rms_spot_mm": {
             "field_deg": rms.angles_deg.tolist(),
@@ -207,7 +210,7 @@ def compare_fields(bench: Bench, design_dir: Path) -> dict:
             ),
         }
         result["grid_distortion_largest_percent"] = {
-            "zemax": worst(zemax.grid_distortion_percent(folder / "grid_distortion.txt"), 0.0),
+            "zemax": largest_size(zemax.grid_distortion_percent(folder / "grid_distortion.txt")),
             "raycrafter": abs(distortion.max_distortion_percent),
         }
         result["field_curvature"] = {
@@ -223,8 +226,9 @@ def compare_fields(bench: Bench, design_dir: Path) -> dict:
         fans = zemax.curves(details / "ray_fan_curves.csv")
         tangential = next(curve for name, curve in fans.items() if name.startswith("Tangential"))
         fan = bench.ray_fan(index)
-        entry["ray_fan_worst_difference_mm"] = worst(
-            fan.tangential_error, np.interp(fan.pupil, *tangential) / 1000
+        # Rays the apertures stop have no error in RayCrafter's fan; they are left out.
+        entry["ray_fan_worst_difference_mm"] = worst_absolute(
+            fan.tangential_error, np.interp(fan.pupil, *tangential) / 1000, skip_missing=True
         )
         if (details / "fft_mtf_curves.csv").exists():
             theirs = zemax.curves(details / "fft_mtf_curves.csv")

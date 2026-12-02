@@ -32,6 +32,7 @@ import numpy as np
 from raycrafter import Bench
 
 from evaluation_tools.designs import load_json
+from evaluation_tools.differences import largest, largest_size, worst_absolute
 from evaluation_tools.from_raycrafter.export_record import (
     RECORD_FILE,
     design_folders_made_in_raycrafter,
@@ -52,9 +53,8 @@ ZEMAX_SECOND = {**ZEMAX, "marker": "s"}
 
 # ------------------------------------------------------------------------ helpers ---
 def worst(ours: Any, theirs: Any) -> float:
-    """Largest absolute difference of the values that both have."""
-    difference = np.abs(np.asarray(ours, dtype=float) - np.asarray(theirs, dtype=float))
-    return float(np.nanmax(difference))
+    """Largest absolute difference; NaN where RayCrafter has no number and Zemax has one."""
+    return worst_absolute(ours, theirs)
 
 
 def plain(value: Any) -> float | None:
@@ -332,8 +332,11 @@ class Comparison:
             # Zemax's points are 0.02 apart and RayCrafter's 0.05: compare where both have one.
             at = [int(np.argmin(np.abs(pupil - p))) for p in fan.pupil]
             both = np.abs(pupil[at] - fan.pupil) < 1e-6
-            differences.append(worst(errors[both], values[at][both] / 1000))
-        return max(differences)
+            # Rays the apertures stop have no error in RayCrafter's fan; they are left out.
+            differences.append(
+                worst_absolute(errors[both], values[at][both] / 1000, skip_missing=True)
+            )
+        return largest(differences)
 
     def through_focus(self, index: int) -> dict[str, Any]:
         """RMS spot against focus where the two ranges overlap."""
@@ -409,7 +412,7 @@ class Comparison:
         grid = zemax.grid_distortion_percent(self.folder / "grid_distortion.txt")
         result: dict[str, Any] = {
             "grid_largest_percent": {
-                "zemax": worst(grid, 0.0),
+                "zemax": largest_size(grid),
                 "raycrafter": abs(ours.max_distortion_percent),
             }
         }

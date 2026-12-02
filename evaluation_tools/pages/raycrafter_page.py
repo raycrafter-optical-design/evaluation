@@ -12,10 +12,15 @@ import re
 from datetime import date
 from pathlib import Path
 
+import numpy as np
+
 from evaluation_tools.designs import load_json
+from evaluation_tools.differences import largest, worst_absolute, worst_relative_percent
 from evaluation_tools.from_raycrafter.export_record import RECORD_FILE
+from evaluation_tools.pages import tolerances
 from evaluation_tools.pages.comparison import tally_counts
-from evaluation_tools.pages.zemax_run import absolute, figure_html, row, table_html
+from evaluation_tools.pages.output import write_page
+from evaluation_tools.pages.zemax_run import figure_html, largest_of, row, table_html
 
 FRAME_PATH = Path(__file__).with_name("page_wrapper.html")
 REPOSITORY = "https://github.com/raycrafter-optical-design/evaluation/blob/main"
@@ -42,17 +47,13 @@ LENS_DATA_HEADINGS = "".join(
         ("Semi-diameter (mm)", True),
     )
 )
-TINY_MM = 1e-9  # spots smaller than this are perfect in both programs; their ratio means nothing
 
 
 def relative_percent(pairs: list[dict]) -> float:
-    """Largest relative difference (percent) of ``{"zemax", "raycrafter"}`` pairs."""
-    worst = 0.0
-    for pair in pairs:
-        ours, theirs = abs(pair["raycrafter"]), abs(pair["zemax"])
-        if max(ours, theirs) > TINY_MM:
-            worst = max(worst, 100 * abs(ours / theirs - 1))
-    return worst
+    """Largest relative difference (percent) of the sizes of ``{"zemax", "raycrafter"}`` pairs."""
+    return worst_relative_percent(
+        [pair["raycrafter"] for pair in pairs], [pair["zemax"] for pair in pairs]
+    )
 
 
 def compared(entries: list[dict]) -> tuple[list[dict], list[str]]:
@@ -88,9 +89,7 @@ def verdict_rows(results: dict) -> list[dict]:
         row(
             "Zemax reads the aperture, fields, wavelength and afocal setting that were meant",
             float(len(warnings) - len(explained)),
-            0,
-            0,
-            "warnings",
+            tolerances.ZEMAX_WARNINGS,
             "; ".join(warnings)
             + (
                 ". Explained: with Afocal Image Space Zemax's ray trace ends on the exit pupil, "
@@ -101,58 +100,52 @@ def verdict_rows(results: dict) -> list[dict]:
         ),
         row(
             "Surfaces: thicknesses, gaps and semi-diameters",
-            max(
-                prescription["thickness_worst_difference_mm"],
-                prescription["semi_diameter_worst_difference_mm"],
+            largest(
+                [
+                    prescription["thickness_worst_difference_mm"],
+                    prescription["semi_diameter_worst_difference_mm"],
+                ]
             ),
-            1e-9,
-            1e-6,
-            "mm",
+            tolerances.PRESCRIPTION_LENGTH,
             "The project file against the lens data Zemax holds"
             + ("" if prescription["glasses_agree"] else ". The glass names differ"),
         ),
         row(
             "Surfaces: curvatures and conics",
-            max(
-                prescription["curvature_worst_difference_per_mm"],
-                prescription["conic_worst_difference"],
+            largest(
+                [
+                    prescription["curvature_worst_difference_per_mm"],
+                    prescription["conic_worst_difference"],
+                ]
             ),
-            1e-12,
-            1e-9,
-            "",
+            tolerances.PRESCRIPTION_CURVATURE,
             "Curvature in 1/mm",
         ),
         row(
             "Rays at the image, ray by ray: position",
-            max(entry["ray_position_worst_difference_mm"] for entry in fields),
-            1e-6,
-            1e-3,
-            "mm",
+            largest_of(fields, "ray_position_worst_difference_mm"),
+            tolerances.RAY_POSITION,
             f"The {fields[0]['rays_compared']} rays of each field that both programs trace",
         ),
         row(
             "Rays at the image, ray by ray: slope",
-            max(entry["ray_slope_worst_difference"] for entry in fields),
-            1e-8,
-            1e-5,
-            "",
+            largest_of(fields, "ray_slope_worst_difference"),
+            tolerances.RAY_SLOPE,
             "dx/dz and dy/dz"
             + (
                 ". The design has ideal (paraxial) lenses, which each program bends rays through "
                 "in its own way"
-                if any(s["type"].upper() == "PARAXIAL" for s in prescription["surfaces"])
+                if has_paraxial_lens(prescription)
                 else ""
             ),
         ),
         row(
             "Chief ray at the image, every field",
-            absolute(
+            worst_absolute(
                 [entry["chief_ray_mm"]["raycrafter"] for entry in fields],
                 [entry["chief_ray_mm"]["zemax"] for entry in fields],
             ),
-            1e-6,
-            1e-3,
-            "mm",
+            tolerances.RAY_POSITION,
         ),
     ]
     rows += first_order_rows(results["first_order"])
@@ -167,18 +160,14 @@ def verdict_rows(results: dict) -> list[dict]:
         rows += [
             row(
                 "Field curvature, change from the axis",
-                max(entry["worst_difference_from_axis_mm"] for entry in curvature),
-                1e-2,
-                0.1,
-                "mm",
+                largest_of(curvature, "worst_difference_from_axis_mm"),
+                tolerances.FIELD_CURVATURE,
                 f"At {', '.join(f'{angle:g}' for angle in angles)}°, the angles RayCrafter plots",
             ),
             row(
                 "Field curvature",
-                max(entry["worst_difference_mm"] for entry in curvature),
-                1e-2,
-                0.1,
-                "mm",
+                largest_of(curvature, "worst_difference_mm"),
+                tolerances.FIELD_CURVATURE,
                 "RayCrafter takes the best focus of a whole fan, Zemax that of rays near the chief "
                 "ray, so they differ with spherical aberration",
             ),
@@ -194,9 +183,7 @@ def first_order_rows(first: dict) -> list[dict]:
             row(
                 "Angular magnification (size)",
                 relative_percent([pair]),
-                1e-4,
-                0.1,
-                "%",
+                tolerances.FIRST_ORDER,
                 "Zemax's from its paraxial pupils, RayCrafter's from real rays; RayCrafter's sign "
                 "says whether the image is inverted",
             )
@@ -205,9 +192,7 @@ def first_order_rows(first: dict) -> list[dict]:
         row(
             "Focal length" + (" and f-number" if "f_number" in first else ""),
             relative_percent(list(first.values())),
-            1e-4,
-            0.1,
-            "%",
+            tolerances.FIRST_ORDER,
         )
     ]
 
@@ -220,9 +205,7 @@ def spot_rows(results: dict) -> list[dict]:
             row(
                 "Divergence of the leaving light, every field",
                 relative_percent([entry["divergence_urad"] for entry in fields]),
-                0.1,
-                2,
-                "%",
+                tolerances.RMS_SPOT,
                 "RayCrafter: RMS angle to the mean direction. Zemax: its RMS spot radius, which is "
                 "an angle when the image space is afocal",
             )
@@ -231,17 +214,13 @@ def spot_rows(results: dict) -> list[dict]:
         row(
             "RMS spot radius, every field",
             relative_percent([entry["rms_spot_mm"] for entry in fields]),
-            0.1,
-            2,
-            "%",
+            tolerances.RMS_SPOT,
             "Zemax by Gaussian quadrature, RayCrafter from its spot diagram",
         ),
         row(
             "Ray fans, tangential and sagittal",
-            max(entry["ray_fan_worst_difference_mm"] for entry in fields),
-            1e-6,
-            1e-3,
-            "mm",
+            largest_of(fields, "ray_fan_worst_difference_mm"),
+            tolerances.RAY_POSITION,
         ),
     ]
     focus = [entry["through_focus"] for entry in fields if "zemax_mm" in entry["through_focus"]]
@@ -249,32 +228,70 @@ def spot_rows(results: dict) -> list[dict]:
         rows.append(
             row(
                 "RMS spot against focus",
-                max(
+                largest(
                     100
-                    * absolute(entry["raycrafter_mm"], entry["zemax_mm"])
-                    / max(entry["zemax_mm"])
+                    * worst_absolute(entry["raycrafter_mm"], entry["zemax_mm"])
+                    / np.nanmax(entry["zemax_mm"])
                     for entry in focus
                 ),
-                0.1,
-                2,
-                "% of the largest",
+                tolerances.RMS_SPOT_THROUGH_FOCUS,
                 "Where the two ranges overlap",
             )
         )
     scan = results.get("scan", {}).get("rms_spot_mm")
     if scan:
-        pairs = [{"zemax": z, "raycrafter": r} for z, r in zip(scan["zemax"], scan["raycrafter"])]
+        pairs = [
+            {"zemax": zemax, "raycrafter": ours}
+            for zemax, ours in zip(scan["zemax"], scan["raycrafter"], strict=True)
+        ]
         rows.append(
             row(
                 "RMS spot against field",
                 relative_percent(pairs),
-                0.1,
-                2,
-                "%",
+                tolerances.RMS_SPOT,
                 "From the axis to the largest field, 21 angles",
             )
         )
     return rows
+
+
+def has_paraxial_lens(prescription: dict) -> bool:
+    """Whether the design has an ideal (paraxial) lens, which each program models its own way."""
+    return any(surface["type"].upper() == "PARAXIAL" for surface in prescription["surfaces"])
+
+
+def wavefront_scan_row(scan: dict, paraxial: bool) -> dict:
+    """RMS wavefront against field, at the angles where RayCrafter gives one.
+
+    RayCrafter gives none (None) where it cannot, e.g. where no ray gets through; those angles
+    are left out of the verdict, and the note says how many there are.
+    """
+    pairs = [
+        (zemax, ours)
+        for zemax, ours in zip(scan["zemax"], scan["raycrafter"], strict=True)
+        if ours is not None
+    ]
+    if not pairs:
+        return not_given("RMS wavefront against field", "RayCrafter gives none at any angle")
+    left_out = len(scan["raycrafter"]) - len(pairs)
+    zemax_at_edge, ours_at_edge = pairs[-1]
+    note = (
+        "Piston and tilt removed; at the largest field, Zemax "
+        f"{zemax_at_edge:.4g} and RayCrafter {ours_at_edge:.4g} waves"
+    )
+    if left_out:
+        note += f". RayCrafter gives none at {left_out} of {len(scan['raycrafter'])} angles"
+    if paraxial:
+        note += (
+            ". The design has an ideal (paraxial) lens, whose optical path each program works "
+            "out in its own way"
+        )
+    return row(
+        "RMS wavefront against field",
+        worst_absolute([ours for _, ours in pairs], [zemax for zemax, _ in pairs]),
+        tolerances.WAVES,
+        note,
+    )
 
 
 def wavefront_rows(results: dict) -> list[dict]:
@@ -283,36 +300,17 @@ def wavefront_rows(results: dict) -> list[dict]:
     rows = []
     scan = results.get("scan", {}).get("rms_wavefront_waves")
     if scan:
-        pairs = [(z, r) for z, r in zip(scan["zemax"], scan["raycrafter"]) if r is not None]
-        rows.append(
-            row(
-                "RMS wavefront against field",
-                absolute([r for _, r in pairs], [z for z, _ in pairs]),
-                1e-3,
-                1e-2,
-                "waves",
-                f"Piston and tilt removed; at the largest field, Zemax {pairs[-1][0]:.4g} and "
-                f"RayCrafter {pairs[-1][1]:.4g} waves"
-                + (
-                    ". The design has an ideal (paraxial) lens, whose optical path each program "
-                    "works out in its own way"
-                    if any(
-                        s["type"].upper() == "PARAXIAL" for s in results["prescription"]["surfaces"]
-                    )
-                    else ""
-                ),
-            )
-        )
+        rows.append(wavefront_scan_row(scan, has_paraxial_lens(results["prescription"])))
     else:
         pairs = [entry["rms_wavefront_waves"] for entry in fields if "rms_wavefront_waves" in entry]
         if pairs:
             rows.append(
                 row(
                     "RMS wavefront, every field",
-                    absolute([p["raycrafter"] for p in pairs], [p["zemax"] for p in pairs]),
-                    1e-3,
-                    1e-2,
-                    "waves",
+                    worst_absolute(
+                        [pair["raycrafter"] for pair in pairs], [pair["zemax"] for pair in pairs]
+                    ),
+                    tolerances.WAVES,
                 )
             )
     strehl = [entry["strehl"] for entry in fields if "not_run" not in entry["strehl"]]
@@ -321,10 +319,11 @@ def wavefront_rows(results: dict) -> list[dict]:
         rows.append(
             row(
                 "Strehl ratio, every field",
-                absolute([s["raycrafter"] for s in both], [s["zemax"] for s in both]),
-                5e-3,
-                2e-2,
-                "",
+                worst_absolute(
+                    [strehl["raycrafter"] for strehl in both],
+                    [strehl["zemax"] for strehl in both],
+                ),
+                tolerances.STREHL,
                 " ".join(
                     filter(
                         None,
@@ -351,20 +350,26 @@ def mtf_rows(fields: list[dict], afocal: bool) -> list[dict]:
         ("all_wavelengths_mtf", "MTF (all wavelengths)"),
     ):
         entries = [entry[key] for entry in fields]
-        numbers = [e for e in entries if "tangential" in e and e["frequencies_compared"] > 0]
-        reasons = [e["declined"] for e in entries if "declined" in e]
+        numbers = [
+            entry
+            for entry in entries
+            if "tangential" in entry and entry["frequencies_compared"] > 0
+        ]
+        reasons = [entry["declined"] for entry in entries if "declined" in entry]
         note = declined_note(reasons, len(entries))
         if not numbers:
             rows.append(not_given(label, note or "No frequency inside Zemax's range"))
             continue
-        worst = max(max(e["tangential"], e["sagittal"]) for e in numbers)
+        worst = largest(
+            difference
+            for entry in numbers
+            for difference in (entry["tangential"], entry["sagittal"])
+        )
         rows.append(
             row(
                 label + ", every field",
                 worst,
-                5e-3,
-                2e-2,
-                "",
+                tolerances.MTF,
                 " ".join(filter(None, ["At RayCrafter's own frequencies.", note])),
             )
         )
@@ -378,9 +383,7 @@ def distortion_rows(distortion: dict, unit: str, afocal: bool) -> list[dict]:
         row(
             "Grid distortion, largest",
             abs(grid["raycrafter"] - grid["zemax"]),
-            5e-3,
-            5e-2,
-            "percentage points",
+            tolerances.DISTORTION,
             f"Zemax {grid['zemax']:.4g} %" + (", on the leaving angles" if afocal else ""),
         )
     ]
@@ -389,9 +392,7 @@ def distortion_rows(distortion: dict, unit: str, afocal: bool) -> list[dict]:
             row(
                 "Distortion against object height",
                 distortion["height_worst_difference_percent"],
-                5e-3,
-                5e-2,
-                "percentage points",
+                tolerances.DISTORTION,
             )
         )
         return rows
@@ -401,9 +402,7 @@ def distortion_rows(distortion: dict, unit: str, afocal: bool) -> list[dict]:
             row(
                 f"Distortion, {label}",
                 distortion[f"{kind}_worst_difference_percent"],
-                5e-3,
-                5e-2,
-                "percentage points",
+                tolerances.DISTORTION,
                 f"At the largest field: Zemax {edge['zemax']:.4g} %, RayCrafter "
                 f"{edge['raycrafter']:.4g} %"
                 + (
@@ -608,6 +607,6 @@ def build_design(design_dir: Path) -> dict:
     page = re.sub(r"<!--VIEWER-->.*?<!--/VIEWER-->", "", page, flags=re.S)
     page = page.replace("$GENERATED", date.today().isoformat())
     (design_dir / "HTML_summary").mkdir(exist_ok=True)
-    (design_dir / "HTML_summary" / "index.html").write_text(page, encoding="utf-8")
+    write_page((design_dir / "HTML_summary" / "index.html"), page)
     scored = [entry for entry in rows if entry["result"]]
     return entry | {"raycrafter_counts": tally_counts(scored)}

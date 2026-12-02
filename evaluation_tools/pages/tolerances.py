@@ -1,0 +1,107 @@
+"""The tolerances of every verdict against our own Zemax run, each with its reason.
+
+A verdict row is "match" when the largest difference from Zemax is within ``match``, "partial"
+within ``partial``, and "fail" beyond (or when there is no number at all). The same tolerance is
+used for a quantity on every page, so that a verdict means the same everywhere. Change one only
+with a reason, and have the change reviewed (CLAUDE.md, "Review").
+
+The rows of ``comparison.json`` (the older, per-design tables) carry their own tolerances.
+"""
+
+from __future__ import annotations
+
+from dataclasses import dataclass
+
+
+@dataclass(frozen=True)
+class Tolerance:
+    """How close to Zemax a quantity must be.
+
+    Attributes
+    ----------
+    match, partial : float
+        The largest difference that is a match, and the largest that is a partial match.
+    unit : str
+        The unit of the difference, as the page shows it.
+    reason : str
+        Why these numbers, for a reader who asks.
+    """
+
+    match: float
+    partial: float
+    unit: str
+    reason: str
+
+
+# ----------------------------------------------------------- the system itself ---
+GLASS_INDEX = Tolerance(
+    1e-6, 1e-4, "", "Catalogues give indices to about 6 decimals; 1e-4 moves a focus visibly."
+)
+SURFACE_POSITION = Tolerance(
+    1e-9, 1e-6, "mm", "The same numbers from the same file; anything above rounding is a mistake."
+)
+PRESCRIPTION_LENGTH = Tolerance(
+    1e-9,
+    1e-6,
+    "mm",
+    "The same numbers written and read back; anything above rounding is a mistake.",
+)
+PRESCRIPTION_CURVATURE = Tolerance(
+    1e-12,
+    1e-9,
+    "",
+    "Curvatures (1/mm) written and read back; anything above rounding is a mistake.",
+)
+ZEMAX_WARNINGS = Tolerance(
+    0, 0, "warnings", "Any warning means Zemax read something other than what was meant."
+)
+
+# --------------------------------------------------------------------- rays ---
+RAY_POSITION = Tolerance(
+    1e-6,
+    1e-3,
+    "mm",
+    "The same rays through the same surfaces: 1 nm is rounding, 1 µm is still far below a pixel.",
+)
+RAY_DIRECTION = Tolerance(
+    1e-9, 1e-6, "", "Direction cosines of the same rays; anything above rounding is a mistake."
+)
+RAY_SLOPE = Tolerance(1e-8, 1e-5, "", "Slopes (dx/dz, dy/dz) of the same rays.")
+BLOCKED_RAYS = Tolerance(
+    0, 1, "%", "Every ray stopped by one tool and not the other is a real difference in apertures."
+)
+
+# ------------------------------------------------------------- spots and focus ---
+RMS_SPOT = Tolerance(
+    0.1, 2, "%", "Pupil sampling alone moves an RMS spot by about 0.1%; 2% is visible on a plot."
+)
+RMS_SPOT_THROUGH_FOCUS = Tolerance(
+    0.1, 2, "% of the largest", "As RMS_SPOT, relative to the largest spot so that focus counts."
+)
+BEST_FOCUS = Tolerance(1e-4, 1e-3, "mm", "0.1 µm is within the focus steps Zemax is asked for.")
+FIRST_ORDER = Tolerance(
+    1e-4, 0.1, "%", "Paraxial quantities have no sampling error; only rounding should differ."
+)
+
+# ----------------------------------------------------------- wavefront and PSF ---
+WAVES = Tolerance(
+    1e-3, 1e-2, "waves", "λ/1000 is rounding; λ/100 is well below the λ/14 of a diffraction limit."
+)
+STREHL = Tolerance(5e-3, 2e-2, "", "Zemax's Huygens PSF prints the Strehl ratio to 3 decimals.")
+MTF = Tolerance(5e-3, 2e-2, "", "MTF curves are read off sampled grids; 0.02 is visible on a plot.")
+
+# -------------------------------------------------------- distortion and field ---
+DISTORTION = Tolerance(
+    5e-3, 5e-2, "percentage points", "Zemax prints distortion to about 4 significant figures."
+)
+FIELD_CURVATURE = Tolerance(
+    1e-2, 0.1, "mm", "Each tool finds the focus of a fan its own way; 10 µm is within that."
+)
+SEIDEL = Tolerance(1e-6, 1e-5, "mm", "Zemax prints Seidel coefficients to six decimals.")
+LIGHT_THROUGH = Tolerance(
+    0.01, 0.05, "", "Share of the light through, from sampled rays: 1% is sampling."
+)
+
+# Where Zemax's RMS spot operand and Zemax's own rays differ by more than this share, the operand
+# is not used to score a tool: both numbers are Zemax's, so neither can be the reference.
+ZEMAX_SELF_AGREEMENT = 0.1

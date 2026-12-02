@@ -2,18 +2,18 @@
 
 import math
 
-from evaluation_tools.pages import zemax_run
+from evaluation_tools.pages import tolerances, zemax_run
+from evaluation_tools.pages.tolerances import Tolerance
+
+TENTH_AND_ONE = Tolerance(0.1, 1.0, "mm", "for the tests")
 
 
 def test_status_is_computed_from_the_tolerances():
-    assert zemax_run.status_of(0.0, 0.1, 1.0) == "match"
-    assert zemax_run.status_of(0.5, 0.1, 1.0) == "partial"
-    assert zemax_run.status_of(2.0, 0.1, 1.0) == "fail"
-    assert zemax_run.status_of(math.nan, 0.1, 1.0) == "fail"
-
-
-def test_relative_ignores_signs_and_is_in_percent():
-    assert abs(zemax_run.relative([-1.01], [1.0]) - 1.0) < 1e-9
+    assert zemax_run.status_of(0.0, TENTH_AND_ONE) == "match"
+    assert zemax_run.status_of(0.5, TENTH_AND_ONE) == "partial"
+    assert zemax_run.status_of(2.0, TENTH_AND_ONE) == "fail"
+    assert zemax_run.status_of(math.nan, TENTH_AND_ONE) == "fail"
+    assert zemax_run.status_of(math.inf, TENTH_AND_ONE) == "fail"
 
 
 def test_a_missing_run_gives_no_block(tmp_path):
@@ -22,13 +22,14 @@ def test_a_missing_run_gives_no_block(tmp_path):
 
 def test_table_has_every_row_and_its_status():
     rows = [
-        zemax_run.row("good <one>", 0.0, 0.1, 1.0, "mm"),
-        zemax_run.row("bad", 5.0, 0.1, 1.0, "mm", "a note"),
+        zemax_run.row("good <one>", 0.0, TENTH_AND_ONE),
+        zemax_run.row("bad", 5.0, TENTH_AND_ONE, "a note"),
     ]
     page = zemax_run.table_html(rows)
     assert "good &lt;one&gt;" in page and "a note" in page
     assert page.count("<tr><td>") == 2
     assert ">Match</span>" in page and ">Fail</span>" in page
+    assert "0.1 / 1 mm" in page
 
 
 def test_zemax_disagreeing_with_itself_is_not_used_to_score():
@@ -39,13 +40,56 @@ def test_zemax_disagreeing_with_itself_is_not_used_to_score():
     assert not trusted and abs(gap - 0.4) < 1e-12
 
 
-def test_relative_leaves_out_fields_with_no_light():
-    assert abs(zemax_run.relative([1.1, math.nan], [1.0, 5.0]) - 10.0) < 1e-9
-
-
 def test_a_glass_whose_data_differ_is_named():
     glasses = [
         {"glass": "N-BK7", "difference": 0.0},
         {"glass": "B270", "difference": -1.1e-4},
     ]
     assert zemax_run.glass_note(glasses).endswith("Optiland's data for B270 differ from Zemax's")
+
+
+def test_one_field_without_a_number_fails_the_row_wherever_it_is():
+    fields = [{"opd": 0.0001}, {"opd": math.nan}, {"opd": 0.0002}]
+    worst = zemax_run.largest_of(fields, "opd")
+    assert math.isnan(worst)
+    assert zemax_run.row("OPD", worst, tolerances.WAVES)["result"] == "fail"
+
+
+def test_fields_with_no_light_can_be_left_out_where_the_row_says_so():
+    fields = [{"fan": 0.0001}, {"fan": math.nan}]
+    assert zemax_run.largest_of(fields, "fan", skip_missing=True) == 0.0001
+
+
+def test_a_wavefront_scan_without_optilands_own_numbers_gives_one_row():
+    systems = [
+        {
+            "scan": {
+                "rms_wavefront_waves": {
+                    "optiland_piston_and_tilt_removed": [0.01, 0.02],
+                    "zemax": [0.01, 0.02],
+                }
+            }
+        }
+    ]
+    rows = zemax_run.optiland_wavefront_rows(systems, [])
+    assert [entry["result"] for entry in rows] == ["match"]
+
+
+def test_a_galvo_scan_with_raycrafter_off_by_a_micrometre_is_partial():
+    angles = [
+        {
+            "chief_distance_from_axis_mm": {"raycrafter": 1.001, "zemax": 1.0},
+            "rms_spot_mm": {"raycrafter": 0.01, "zemax": 0.01},
+            "rms_wavefront_waves": {"raycrafter": 0.05, "zemax": 0.05},
+        }
+    ]
+    results = [entry["result"] for entry in zemax_run.galvo_rows(angles)]
+    assert results == ["partial", "match", "match"]
+
+
+def test_every_tolerance_has_a_reason_and_partial_is_no_stricter_than_match():
+    named = [value for value in vars(tolerances).values() if isinstance(value, Tolerance)]
+    assert len(named) > 10
+    for tolerance in named:
+        assert tolerance.reason
+        assert tolerance.partial >= tolerance.match >= 0

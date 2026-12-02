@@ -8,6 +8,7 @@ the status of each (match, partial, fail) is computed here and never typed in.
 from __future__ import annotations
 
 import html
+import math
 
 STATUS_LABEL = {"match": "Match", "partial": "Partial", "fail": "Fail"}
 STATUS_CLASS = {"match": "ok", "partial": "warn", "fail": "bad"}
@@ -32,14 +33,22 @@ def classify(zemax: list[float], optiland: list[float], row: dict) -> tuple[str,
     ``abs`` rows compare absolute differences against ``tol`` and ``partial_tol``. ``ratio``
     rows compare optiland/zemax, so ``tol`` is a relative tolerance around 1 and ``partial_tol``
     is the largest acceptable ratio (and its inverse).
+
+    A value that is not a number fails (its worst difference is NaN), and so does a ratio that
+    is zero, negative or infinite (its worst difference is infinite): the tool has the sign
+    wrong, or gives nothing where Zemax gives something.
     """
+    pairs = list(zip(zemax, optiland, strict=True))
+    if not all(math.isfinite(z) and math.isfinite(o) for z, o in pairs):
+        return "fail", math.nan
     if row["mode"] == "abs":
-        worst = max(abs(o - z) for z, o in zip(zemax, optiland))
+        worst = max(abs(o - z) for z, o in pairs)
         if worst <= row["tol"]:
             return "match", worst
         return ("partial" if worst <= row["partial_tol"] else "fail"), worst
-    ratios = [o / z for z, o in zip(zemax, optiland)]
-    worst = max(max(r, 1 / r) for r in ratios)
+    if any(z == 0 or o / z <= 0 for z, o in pairs):
+        return "fail", math.inf
+    worst = max(max(o / z, z / o) for z, o in pairs)
     if worst <= 1 + row["tol"]:
         return "match", worst
     return ("partial" if worst <= row["partial_tol"] else "fail"), worst
@@ -61,8 +70,12 @@ def score(zemax: list[float], values: list[float], row: dict) -> tuple[str, str,
     """One tool's ``(status, values as text, difference as text)`` against Zemax."""
     status, worst = classify(zemax, values, row)
     text = " / ".join(format_number(value, row["decimals"]) for value in values)
-    if row["mode"] == "abs":
-        difference = "<0.0001" if worst < 0.0001 else f"{worst:.4f}".rstrip("0")
+    if math.isnan(worst):
+        difference = "no number"
+    elif math.isinf(worst):
+        difference = "sign differs"
+    elif row["mode"] == "abs":
+        difference = "<0.0001" if worst < 0.0001 else f"{worst:.4f}".rstrip("0").rstrip(".")
     elif worst < 1.1:
         difference = f"{(worst - 1) * 100:.2f}%"
     elif worst < 2:

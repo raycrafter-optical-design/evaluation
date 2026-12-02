@@ -1,9 +1,14 @@
 """Unit tests for the verdict logic and HTML generation, using small synthetic data."""
 
+import math
+
+import pytest
+
 from evaluation_tools.pages.comparison import (
     classify,
     evaluate_rows,
     resolve,
+    score,
     tally_counts,
     verdict_rows_html,
 )
@@ -72,3 +77,30 @@ def test_small_ratio_differences_are_shown_as_percent():
     rows = evaluate_rows({"rows": [row]}, {"r.json": {"v": [10.014]}})
     assert rows[0]["difference_text"] == "0.14%"
     assert rows[0]["result"] == "match"
+
+
+RATIO_ROW = {"mode": "ratio", "tol": 0.01, "partial_tol": 1.5, "decimals": 3}
+ABS_ROW = {"mode": "abs", "tol": 0.01, "partial_tol": 0.1, "decimals": 3}
+
+
+def test_a_ratio_with_the_wrong_sign_fails():
+    # Before, -1/1 gave max(-1, -1) = -1, below 1 + tol: a match.
+    status, worst = classify([1.0], [-1.0], RATIO_ROW)
+    assert status == "fail" and math.isinf(worst)
+    assert score([1.0], [-1.0], RATIO_ROW)[2] == "sign differs"
+
+
+def test_a_tool_value_that_is_not_a_number_fails_wherever_it_is():
+    for row in (RATIO_ROW, ABS_ROW):
+        assert classify([1.0, 1.0], [1.0, math.nan], row)[0] == "fail"
+        assert classify([1.0, 1.0], [math.nan, 1.0], row)[0] == "fail"
+    assert score([1.0], [math.nan], ABS_ROW)[2] == "no number"
+
+
+def test_a_row_with_more_zemax_values_than_tool_values_is_refused():
+    with pytest.raises(ValueError):
+        classify([1.0, 2.0], [1.0], ABS_ROW)
+
+
+def test_a_whole_difference_has_no_trailing_point():
+    assert score([0.0], [1.0], ABS_ROW)[2] == "1"
