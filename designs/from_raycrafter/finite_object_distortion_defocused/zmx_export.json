@@ -1,0 +1,11 @@
+{
+ "raycrafter": "finite_object_distortion_defocused.raycrafter",
+ "raycrafter_sha256": "3cdff164dd5118c7706cfd8c58b1e0752bd520f33672d114b046f7921c862284",
+ "zmx": "finite_object_distortion_defocused.zmx",
+ "zmx_sha256": "cb88c1deca20cf08ca19c30565e67962679628e626fa1263d0e590d7a6114846",
+ "versions": {
+  "optiland": "0.6.3",
+  "raycrafter": "0.0.8.dev112+g03f138159",
+  "raycrafter_commit": "03f1381590d417f0c90c91487c71e2ec0ca00d7d"
+ }
+}

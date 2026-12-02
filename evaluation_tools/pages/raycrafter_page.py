@@ -21,11 +21,20 @@ from evaluation_tools.pages import tolerances
 from evaluation_tools.pages.comparison import tally_counts
 from evaluation_tools.pages.cut_beam_rows import cut_beam_rows
 from evaluation_tools.pages.output import write_page
+from evaluation_tools.pages.raycrafter_sections import (
+    not_working_html,
+    tested_html,
+    zemax_layouts_html,
+)
 from evaluation_tools.pages.zemax_run import figure_html, largest_of, row, table_html
 
 FRAME_PATH = Path(__file__).with_name("page_wrapper.html")
 REPOSITORY = "https://github.com/raycrafter-optical-design/evaluation/blob/main"
 RAYCRAFTER = "https://github.com/raycrafter-optical-design/raycrafter"
+OPERANDS_IGNORE_APERTURES = (
+    "Some rays are stopped, and Zemax's RMS operands count them all the same, so there is no "
+    "number of Zemax's to compare with"
+)
 AFOCAL_RAYS = (
     " With Afocal Image Space ticked Zemax's trace ends on the exit pupil, so its rays are carried"
     " on to the image plane."
@@ -80,7 +89,9 @@ def verdict_rows(results: dict) -> list[dict]:
     """Every verdict row that applies to this design."""
     fields, unit = results["fields"], results["field_unit"]
     prescription = results["prescription"]
-    warnings = results["zemax_warnings"]
+    # Zemax's remarks on the accuracy of an analysis are not about how it read the file.
+    sampling = [text for text in results["zemax_warnings"] if "Sampling too low" in text]
+    warnings = [text for text in results["zemax_warnings"] if text not in sampling]
     explained = []
     if results["afocal"]:
         # With Afocal Image Space ticked, Zemax's ray trace stops on the exit pupil, so the run's
@@ -123,6 +134,8 @@ def verdict_rows(results: dict) -> list[dict]:
             "Curvature in 1/mm",
         ),
     ]
+    rows += glass_rows(results.get("glasses", []))
+    rows += mirror_rows(results.get("mirrors"))
     if "cut_beam" in results:  # its rays cannot be paired one by one with Zemax's
         return rows + first_order_rows(results["first_order"]) + cut_beam_rows(results["cut_beam"])
     rows += [
@@ -153,6 +166,7 @@ def verdict_rows(results: dict) -> list[dict]:
             tolerances.RAY_POSITION,
         ),
     ]
+    rows += stopped_rows(fields)
     rows += first_order_rows(results["first_order"])
     rows += spot_rows(results)
     rows += wavefront_rows(results)
@@ -174,10 +188,83 @@ def verdict_rows(results: dict) -> list[dict]:
                 largest_of(curvature, "worst_difference_mm"),
                 tolerances.FIELD_CURVATURE,
                 "RayCrafter takes the best focus of a whole fan, Zemax that of rays near the chief "
-                "ray, so they differ with spherical aberration",
+                "ray, so they differ with spherical aberration"
+                + (
+                    ". Where rays are stopped, RayCrafter's fan loses them; Zemax's rays near "
+                    "the chief ray do not see apertures"
+                    if any(stops_rays(entry) for entry in fields)
+                    else ""
+                ),
             ),
         ]
     return rows
+
+
+def glass_rows(glasses: list[dict]) -> list[dict]:
+    """The index of each glass."""
+    if not glasses:
+        return []
+    differ = {
+        f"{glass['glass']} (Zemax {glass['zemax']:.7f}, RayCrafter {glass['raycrafter']:.7f})"
+        for glass in glasses
+        if abs(glass["raycrafter"] - glass["zemax"]) > tolerances.GLASS_INDEX.match
+    }
+    note = ", ".join(sorted({glass["glass"] for glass in glasses}))
+    if differ:
+        note += ". Different data: " + "; ".join(sorted(differ))
+    return [
+        row(
+            "Refractive index of each glass",
+            largest(abs(glass["raycrafter"] - glass["zemax"]) for glass in glasses),
+            tolerances.GLASS_INDEX,
+            note,
+        )
+    ]
+
+
+def mirror_rows(mirrors: dict | None) -> list[dict]:
+    """Where the fold mirrors are, and their outlines."""
+    if not mirrors:
+        return []
+    rows = [
+        row(
+            f"Fold mirrors ({mirrors['count']}): distance along the light",
+            mirrors["position_worst_difference_mm"],
+            tolerances.PRESCRIPTION_LENGTH,
+        )
+    ]
+    if "outline_worst_difference_mm" in mirrors:
+        rows.append(
+            row(
+                "Fold mirrors: half widths of the outline",
+                mirrors["outline_worst_difference_mm"],
+                tolerances.PRESCRIPTION_LENGTH,
+                "Against the apertures Zemax holds (Zemax_layouts/layouts.json)",
+            )
+        )
+    return rows
+
+
+def stops_rays(entry: dict) -> bool:
+    """Whether an aperture stops any of a field's rays."""
+    stopped = entry.get("rays_stopped")
+    return bool(stopped) and any(stopped[key] for key in ("zemax_all_traced", "raycrafter"))
+
+
+def stopped_rows(fields: list[dict]) -> list[dict]:
+    """Whether the apertures stop the same rays in both programs."""
+    stopped = [entry["rays_stopped"] for entry in fields if stops_rays(entry)]
+    if not stopped:
+        return []
+    return [
+        row(
+            "Rays stopped by apertures and mirrors",
+            largest(100 * abs(s["zemax"] - s["raycrafter"]) / s["points"] for s in stopped),
+            tolerances.BLOCKED_RAYS,
+            "Of the pupil points both trace, Zemax / RayCrafter stop: "
+            + ", ".join(f"{s['zemax']} / {s['raycrafter']} of {s['points']}" for s in stopped),
+        )
+    ]
 
 
 def first_order_rows(first: dict) -> list[dict]:
@@ -215,24 +302,34 @@ def spot_rows(results: dict) -> list[dict]:
                 "an angle when the image space is afocal",
             )
         ]
-    rows = [
-        row(
-            "RMS spot radius, every field",
-            relative_percent([entry["rms_spot_mm"] for entry in fields]),
-            tolerances.RMS_SPOT,
-            "Zemax by Gaussian quadrature, RayCrafter from its spot diagram",
-        ),
+    clear = [entry for entry in fields if not stops_rays(entry)]
+    stopped = [entry for entry in fields if stops_rays(entry)]
+    which = "fields with no ray stopped" if stopped else "every field"
+    rows = []
+    if clear:
+        rows.append(
+            row(
+                f"RMS spot radius, {which}",
+                relative_percent([entry["rms_spot_mm"] for entry in clear]),
+                tolerances.RMS_SPOT,
+                "Zemax by Gaussian quadrature, RayCrafter from its spot diagram"
+                + own_rays_note(clear),
+            )
+        )
+    if stopped:
+        rows.append(stopped_spot_row(stopped))
+    rows.append(
         row(
             "Ray fans, tangential and sagittal",
             largest_of(fields, "ray_fan_worst_difference_mm"),
             tolerances.RAY_POSITION,
-        ),
-    ]
-    focus = [entry["through_focus"] for entry in fields if "zemax_mm" in entry["through_focus"]]
+        )
+    )
+    focus = [entry["through_focus"] for entry in clear if "zemax_mm" in entry["through_focus"]]
     if focus:
         rows.append(
             row(
-                "RMS spot against focus",
+                f"RMS spot against focus, {which}",
                 largest(
                     100
                     * worst_absolute(entry["raycrafter_mm"], entry["zemax_mm"])
@@ -244,7 +341,9 @@ def spot_rows(results: dict) -> list[dict]:
             )
         )
     scan = results.get("scan", {}).get("rms_spot_mm")
-    if scan:
+    if scan and stopped:
+        rows.append(not_given("RMS spot against field", OPERANDS_IGNORE_APERTURES))
+    elif scan:
         pairs = [
             {"zemax": zemax, "raycrafter": ours}
             for zemax, ours in zip(scan["zemax"], scan["raycrafter"], strict=True)
@@ -258,6 +357,47 @@ def spot_rows(results: dict) -> list[dict]:
             )
         )
     return rows
+
+
+def own_rays_note(fields: list[dict]) -> str:
+    """For the field where they differ most: whether it is the rays that differ, from
+    RayCrafter's own rays summed far more finely than its spot diagram."""
+    given = [entry for entry in fields if entry.get("raycrafter_fine_rms_spot_mm") is not None]
+    if not given:
+        return ""
+    worst = max(given, key=lambda entry: relative_percent([entry["rms_spot_mm"]]))
+    pair = worst["rms_spot_mm"]
+    if relative_percent([pair]) <= tolerances.RMS_SPOT.match:
+        return ""
+    return (
+        f". Furthest apart at field {worst['field']:g}: Zemax {1000 * pair['zemax']:.5g}, "
+        f"RayCrafter {1000 * pair['raycrafter']:.5g} um. RayCrafter's own rays, summed over the "
+        f"pupil by a 30 x 64 quadrature, give {1000 * worst['raycrafter_fine_rms_spot_mm']:.5g} um"
+    )
+
+
+def stopped_spot_row(fields: list[dict]) -> dict:
+    """RMS spot where rays are stopped, against Zemax's own surviving rays."""
+    pairs = [
+        {
+            "zemax": entry["zemax_own_rays_rms_spot_mm"],
+            "raycrafter": entry["rms_spot_mm"]["raycrafter"],
+        }
+        for entry in fields
+    ]
+    listed = "; ".join(
+        f"field {entry['field']:g}: Zemax's rays {1000 * pair['zemax']:.4g}, RayCrafter "
+        f"{1000 * pair['raycrafter']:.4g}, Zemax's operand "
+        f"{1000 * entry['rms_spot_mm']['zemax']:.4g} um"
+        for entry, pair in zip(fields, pairs)
+    )
+    return row(
+        "RMS spot radius, fields with rays stopped, against Zemax's own rays",
+        relative_percent(pairs),
+        tolerances.CUT_BEAM_SIZE,
+        "Zemax's RMS operand counts the stopped rays too, so its rays that get through are used. "
+        + listed,
+    )
 
 
 def has_paraxial_lens(prescription: dict) -> bool:
@@ -304,7 +444,9 @@ def wavefront_rows(results: dict) -> list[dict]:
     fields = results["fields"]
     rows = []
     scan = results.get("scan", {}).get("rms_wavefront_waves")
-    if scan:
+    if scan and any(stops_rays(entry) for entry in fields):
+        rows.append(not_given("RMS wavefront against field", OPERANDS_IGNORE_APERTURES))
+    elif scan:
         rows.append(wavefront_scan_row(scan, has_paraxial_lens(results["prescription"])))
     else:
         pairs = [entry["rms_wavefront_waves"] for entry in fields if "rms_wavefront_waves" in entry]
@@ -354,14 +496,17 @@ def mtf_rows(fields: list[dict], afocal: bool) -> list[dict]:
         ("mtf", "MTF (one wavelength)"),
         ("all_wavelengths_mtf", "MTF (all wavelengths)"),
     ):
-        entries = [entry[key] for entry in fields]
+        entries = [entry[key] for entry in fields if "not_run" not in entry[key]]
+        if not entries:
+            continue
         numbers = [
             entry
             for entry in entries
             if "tangential" in entry and entry["frequencies_compared"] > 0
         ]
         reasons = [entry["declined"] for entry in entries if "declined" in entry]
-        note = declined_note(reasons, len(entries))
+        unsure = {entry["not_comparable"] for entry in entries if "not_comparable" in entry}
+        note = " ".join(filter(None, [declined_note(reasons, len(entries)), *sorted(unsure)]))
         if not numbers:
             rows.append(not_given(label, note or "No frequency inside Zemax's range"))
             continue
@@ -451,6 +596,8 @@ def figures_html(figures: dict[str, str], field_labels: list[str]) -> str:
     """RayCrafter's plots with Zemax's points, in pairs."""
     folder = "raycrafter_analysis"
     captions = {
+        "stopped_rays": "The pupil of each field: the rays Zemax lets through and those it stops.",
+        "height_distortion": "Distortion against object height.",
         "rms_vs_field": "RMS spot radius against field angle.",
         "wavefront_vs_field": "Strehl ratio and RMS wavefront against field angle.",
         "distortion": "Distortion, f-tan and f-theta.",
@@ -467,10 +614,7 @@ def figures_html(figures: dict[str, str], field_labels: list[str]) -> str:
             "  <p>RayCrafter draws none of its plots against field angle or frequency for this "
             "design (one field on the axis, collimated light).</p>"
         )
-    return "\n".join(
-        '  <div class="pair">\n' + "\n".join(shown[i : i + 2]) + "\n  </div>"
-        for i in range(0, len(shown), 2)
-    )
+    return '  <div class="pair">\n' + "\n".join(shown) + "\n  </div>"
 
 
 def rays_html(results: dict) -> str:
@@ -478,10 +622,15 @@ def rays_html(results: dict) -> str:
     figures = results["figs"]
     spots = figure_html("raycrafter_analysis", figures["spots"], SPOTS_CAPTION)
     if "cut_beam" in results:
+        ours = (
+            "RayCrafter fits its pattern to the opening when few of its rays get through"
+            if results["cut_beam"]["solve"] == "none"
+            else "RayCrafter fits its pattern to the opening"
+        )
         return f"""<section id="rays">
   <h2>Rays</h2>
   <p>An aperture stops all but a small part of the beam. Zemax traces a dense hexapolar pupil, of
-  which only the middle gets through; RayCrafter fits its pattern to the opening. The rays are
+  which only the middle gets through; {ours}. The rays are
   therefore not paired.{AFOCAL_RAYS if results["afocal"] else ""}</p>
 {spots}
 </section>
@@ -493,13 +642,23 @@ def rays_html(results: dict) -> str:
   <h2>Rays</h2>
   <p>Both programs trace a hexapolar pupil, with the first point of each ring at +x, so the rays
   that both trace can be paired one by one: RayCrafter's spot diagram (6 rings) with Zemax's ray trace
-  (10 rings).{AFOCAL_RAYS if results["afocal"] else ""}</p>
+  ({results["fields"][0].get("zemax_ray_rings", 10)} rings).{AFOCAL_RAYS if results["afocal"] else ""}</p>
   <div class="pair">
 {spots}
 {differences}
   </div>
 </section>
 """
+
+
+def stopped_overlay_note(fields: list[dict]) -> str:
+    """A warning for plots against field where apertures stop rays."""
+    if not any(stops_rays(entry) for entry in fields):
+        return ""
+    return (
+        "  <p>Some rays are stopped. Zemax's RMS spot and RMS wavefront against field count them "
+        "all the same, so those two plots do not compare like with like where they are.</p>\n"
+    )
 
 
 def plots_html(results: dict, labels: list[str]) -> str:
@@ -509,7 +668,7 @@ def plots_html(results: dict, labels: list[str]) -> str:
     return f"""<section id="plots">
   <h2>RayCrafter's own plots</h2>
   <p>What RayCrafter's window and report draw, with Zemax's points over them (open markers).</p>
-{figures_html(results["figs"], labels)}
+{stopped_overlay_note(results["fields"])}{figures_html(results["figs"], labels)}
 </section>
 """
 
@@ -524,7 +683,7 @@ def body_html(design_dir: Path, design: dict, results: dict, rows: list[dict]) -
     labels = [f"{entry['field']:g}{unit}" for entry in results["fields"]]
     figures = results["figs"]
     scored = [entry for entry in rows if entry["result"]]
-    return f"""<section id="verdict">
+    return f"""{tested_html(design)}<section id="verdict">
   <h2>RayCrafter against Zemax</h2>
   <div class="callout warn"><strong class="h">This is RayCrafter's development branch</strong>
   <p>RayCrafter at commit <a href="{RAYCRAFTER}/commit/{commit}">{commit[:8]}</a> of
@@ -547,7 +706,7 @@ def body_html(design_dir: Path, design: dict, results: dict, rows: list[dict]) -
 
 {rays_html(results)}
 {plots_html(results, labels)}
-<section id="lens-data">
+{zemax_layouts_html(design_dir, results)}<section id="lens-data">
   <h2>Lens data</h2>
   <p>The radius and thickness in the project file beside the radius Zemax holds, with Zemax's
   catalogue and index for each glass.</p>
@@ -632,7 +791,7 @@ def build_design(design_dir: Path) -> dict:
         .replace("@@LEDE@@", html.escape(design.get("lede", design["summary"])))
         .replace("@@META@@", "\n".join(f"    <span>{part}</span>" for part in meta))
         .replace("@@NAV@@", navigation)
-        .replace("@@NOT_WORKING@@", "")
+        .replace("@@NOT_WORKING@@", not_working_html(design, rows))
         .replace("@@BODY@@", body)
     )
     page = re.sub(r"<!--VIEWER-->.*?<!--/VIEWER-->", "", page, flags=re.S)

@@ -1,0 +1,20 @@
+{
+ "name": "asphere_ACL2520U",
+ "title": "Asphere ACL2520U",
+ "summary": "Thorlabs ACL2520U-A conic condenser, the right way round, under a collimated 18 mm beam at 587.6 nm, 0 and 1 degree, image at RayCrafter's autofocus.",
+ "tests": "RayCrafter's ZMX export of an asphere (it writes the PARM lines itself), and the rays through it traced by both programs.",
+ "raycrafter_issues": [
+  160
+ ],
+ "raycrafter_project": "asphere_ACL2520U.raycrafter",
+ "zmx": "asphere_ACL2520U.zmx",
+ "wavelengths_um": [
+  0.5876
+ ],
+ "lede": "The asphere ACL2520U, exported by RayCrafter and traced by Zemax. The surfaces are read as written. Not all matches: the glass data differ, and RayCrafter's RMS spot radius is off where its 6 rings are too few.",
+ "findings": [
+  "Glass: RayCrafter's index for B270 is 8e-5 below that of Zemax's SCHOTT catalogue, which the exported file names. This moves the focal length by 0.015 %, and with it the rays, MTF and Strehl ratio.",
+  "RMS spot radius: RayCrafter's rays are Zemax's, but its sum over 6 rings of rays is not converged where the aberration varies steeply across the pupil. The same rays summed finely give Zemax's number (see the spot rows).",
+  "RMS wavefront of a strongly aberrated image: RayCrafter compares plane waves at the chief ray's image point (a reference sphere of infinite radius), Zemax uses a sphere at the exit pupil. The two agree near focus and part as the aberration grows. The same system measured on a sphere at the exit pupil (with Optiland) gives Zemax's number on the axis."
+ ]
+}

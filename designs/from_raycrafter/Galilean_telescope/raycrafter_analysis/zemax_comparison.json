@@ -1,8 +1,8 @@
 {
  "versions": {
   "optiland": "0.6.3",
-  "raycrafter": "0.0.8.dev109+g28c6c4bda",
-  "raycrafter_commit": "28c6c4bda52f613ea258b5c6d6ab216ebe89f743",
+  "raycrafter": "0.0.8.dev112+g03f138159",
+  "raycrafter_commit": "03f1381590d417f0c90c91487c71e2ec0ca00d7d",
   "zospy": "2.2.0",
   "opticstudio": "24.1.3"
  },
@@ -100,6 +100,23 @@
   "conic_worst_difference": 0.0,
   "semi_diameter_worst_difference_mm": 0.0
  },
+ "glasses": [
+  {
+   "glass": "BK7",
+   "zemax": 1.5182740250316704,
+   "raycrafter": 1.5182740250316704
+  },
+  {
+   "glass": "SF2",
+   "zemax": 1.6511497212340114,
+   "raycrafter": 1.6511497212340114
+  },
+  {
+   "glass": "N-SF11",
+   "zemax": 1.7902102896205445,
+   "raycrafter": 1.7902102896205445
+  }
+ ],
  "first_order": {
   "effective_focal_length_mm": {
    "zemax": 174.40688929664464,
@@ -114,6 +131,12 @@
   {
    "field": 0.0,
    "rays_compared": 19,
+   "rays_stopped": {
+    "points": 19,
+    "zemax": 0,
+    "raycrafter": 0,
+    "zemax_all_traced": 0
+   },
    "ray_position_worst_difference_mm": 1.2121276483828486e-14,
    "ray_slope_worst_difference": 1.0329400704738531e-15,
    "chief_ray_mm": {
@@ -124,6 +147,9 @@
     "zemax": 0.0047247544717147275,
     "raycrafter": 0.004791780363570963
    },
+   "zemax_own_rays_rms_spot_mm": 0.004865686639690481,
+   "zemax_ray_rings": 10,
+   "raycrafter_fine_rms_spot_mm": 0.004724754471715597,
    "ray_fan_worst_difference_mm": 2.3314683517128287e-14,
    "through_focus": {
     "offset_mm": [
@@ -190,6 +216,12 @@
   {
    "field": 1.5,
    "rays_compared": 19,
+   "rays_stopped": {
+    "points": 19,
+    "zemax": 0,
+    "raycrafter": 0,
+    "zemax_all_traced": 0
+   },
    "ray_position_worst_difference_mm": 3.362198205314062e-14,
    "ray_slope_worst_difference": 2.5324586304240975e-15,
    "chief_ray_mm": {
@@ -200,6 +232,9 @@
     "zemax": 0.1157893685534765,
     "raycrafter": 0.11579645619012387
    },
+   "zemax_own_rays_rms_spot_mm": 0.11641122154838286,
+   "zemax_ray_rings": 10,
+   "raycrafter_fine_rms_spot_mm": 0.11578936855350092,
    "ray_fan_worst_difference_mm": 1.952604744559494e-14,
    "through_focus": {
     "offset_mm": [

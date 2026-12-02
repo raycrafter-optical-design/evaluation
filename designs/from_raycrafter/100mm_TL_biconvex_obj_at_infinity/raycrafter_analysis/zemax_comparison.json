@@ -1,8 +1,8 @@
 {
  "versions": {
   "optiland": "0.6.3",
-  "raycrafter": "0.0.8.dev109+g28c6c4bda",
-  "raycrafter_commit": "28c6c4bda52f613ea258b5c6d6ab216ebe89f743",
+  "raycrafter": "0.0.8.dev112+g03f138159",
+  "raycrafter_commit": "03f1381590d417f0c90c91487c71e2ec0ca00d7d",
   "zospy": "2.2.0",
   "opticstudio": "24.1.3"
  },
@@ -48,6 +48,13 @@
   "conic_worst_difference": 0.0,
   "semi_diameter_worst_difference_mm": 0.0
  },
+ "glasses": [
+  {
+   "glass": "N-BK7",
+   "zemax": 1.5182740250316704,
+   "raycrafter": 1.5182740250316704
+  }
+ ],
  "first_order": {
   "effective_focal_length_mm": {
    "zemax": 99.39000334060309,
@@ -62,6 +69,12 @@
   {
    "field": 0.0,
    "rays_compared": 19,
+   "rays_stopped": {
+    "points": 19,
+    "zemax": 0,
+    "raycrafter": 0,
+    "zemax_all_traced": 0
+   },
    "ray_position_worst_difference_mm": 1.5888218580782548e-14,
    "ray_slope_worst_difference": 2.5133742693021536e-16,
    "chief_ray_mm": {
@@ -72,6 +85,9 @@
     "zemax": 0.26259300723641266,
     "raycrafter": 0.2642069418793731
    },
+   "zemax_own_rays_rms_spot_mm": 0.268328873317566,
+   "zemax_ray_rings": 10,
+   "raycrafter_fine_rms_spot_mm": 0.26259300723648055,
    "ray_fan_worst_difference_mm": 2.1316282072803006e-14,
    "through_focus": {
     "offset_mm": [
@@ -123,6 +139,12 @@
   {
    "field": 0.5,
    "rays_compared": 19,
+   "rays_stopped": {
+    "points": 19,
+    "zemax": 0,
+    "raycrafter": 0,
+    "zemax_all_traced": 0
+   },
    "ray_position_worst_difference_mm": 1.9860273225978185e-14,
    "ray_slope_worst_difference": 3.1031676915590914e-16,
    "chief_ray_mm": {
@@ -133,6 +155,9 @@
     "zemax": 0.26258965233919307,
     "raycrafter": 0.2642059010079536
    },
+   "zemax_own_rays_rms_spot_mm": 0.2683926460989437,
+   "zemax_ray_rings": 10,
+   "raycrafter_fine_rms_spot_mm": 0.26258965233926074,
    "ray_fan_worst_difference_mm": 1.7708057242771247e-14,
    "through_focus": {
     "offset_mm": [
@@ -184,6 +209,12 @@
   {
    "field": 1.0,
    "rays_compared": 19,
+   "rays_stopped": {
+    "points": 19,
+    "zemax": 0,
+    "raycrafter": 0,
+    "zemax_all_traced": 0
+   },
    "ray_position_worst_difference_mm": 1.888293221827313e-14,
    "ray_slope_worst_difference": 2.387624894196368e-16,
    "chief_ray_mm": {
@@ -194,6 +225,9 @@
     "zemax": 0.26262920806372186,
     "raycrafter": 0.2642521104591977
    },
+   "zemax_own_rays_rms_spot_mm": 0.2686329410108726,
+   "zemax_ray_rings": 10,
+   "raycrafter_fine_rms_spot_mm": 0.262629208063791,
    "ray_fan_worst_difference_mm": 1.7791323969618134e-14,
    "through_focus": {
     "offset_mm": [
@@ -245,6 +279,12 @@
   {
    "field": 2.0,
    "rays_compared": 19,
+   "rays_stopped": {
+    "points": 19,
+    "zemax": 0,
+    "raycrafter": 0,
+    "zemax_all_traced": 0
+   },
    "ray_position_worst_difference_mm": 1.517719948885615e-14,
    "ray_slope_worst_difference": 1.962615573354719e-16,
    "chief_ray_mm": {
@@ -255,6 +295,9 @@
     "zemax": 0.26353188441982467,
     "raycrafter": 0.2651769932345787
    },
+   "zemax_own_rays_rms_spot_mm": 0.27032606219573296,
+   "zemax_ray_rings": 10,
+   "raycrafter_fine_rms_spot_mm": 0.263531884419898,
    "ray_fan_worst_difference_mm": 1.5987211554602254e-14,
    "through_focus": {
     "offset_mm": [

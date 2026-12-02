@@ -100,3 +100,11 @@ Zemax verifies, and RayCrafter's solve is run again on it. First two: a stopped-
 `CUT_BEAM_SIZE` and `COLLIMATED_DIVERGENCE`. Rob runs Zemax, at releases.
 **Why:** Rob: public, and clear about what works and what does not, and shows drift. Their rays
 cannot be paired with Zemax's, as RayCrafter fits its pattern to the opening.
+
+## 2026-12-02: Folds, stopped rays and findings on the pages of designs made in RayCrafter
+**Decision:** folded designs are compared along Zemax's straight path, with the mirrors checked
+separately; where rays are stopped, RMS spot is compared with Zemax's own surviving rays and
+the RMS scans against field are not scored; the f-number of a clipped beam is recorded, not scored.
+**Why:** Zemax's RMS operands count stopped rays (raycrafter #159, #4); #5 asks what each program
+reports, which differ by definition. A fine sum of RayCrafter's own rays is recorded beside its
+RMS spot only to tell ray differences from pupil-sampling ones; it never replaces a verdict.

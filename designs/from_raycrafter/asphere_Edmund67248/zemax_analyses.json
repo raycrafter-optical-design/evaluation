@@ -1,0 +1,29 @@
+{
+ "zmx": "asphere_Edmund67248.zmx",
+ "as_exported": {
+  "field_type": "Angle",
+  "fields_y": [
+   0.0,
+   1.0
+  ],
+  "afocal_image_space": false,
+  "wavelengths_um": [
+   0.5876
+  ],
+  "aperture_type": "EntrancePupilDiameter",
+  "aperture_value": 36.0
+ },
+ "sampling": {
+  "ray_rings": 12,
+  "fft_pupil": "S_256x256",
+  "wavefront_map": "S_64x64",
+  "huygens_pupil": "S_128x128",
+  "huygens_image": "S_128x128",
+  "huygens_image_delta_um": [
+   0.099,
+   0.233
+  ],
+  "mtf_max_per_mm": 2060.0,
+  "focus_range_mm": 0.1
+ }
+}

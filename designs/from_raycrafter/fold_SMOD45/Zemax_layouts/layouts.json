@@ -1,0 +1,39 @@
+{
+ "zmx": "fold_SMOD45.zmx",
+ "zmx_sha256": "cf56fd2f8dc92d42b08a0d4794459a1a71a97d4c6d94bc085b9a8a6e99d4a0ea",
+ "versions": {
+  "zospy": "2.2.0",
+  "opticstudio": "24.1.3"
+ },
+ "views_rotation_deg": {
+  "view_x0_y0": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "view_x0_y90": [
+   0.0,
+   90.0,
+   0.0
+  ],
+  "view_x90_y0": [
+   90.0,
+   0.0,
+   0.0
+  ],
+  "view_oblique": [
+   30.0,
+   -45.0,
+   0.0
+  ]
+ },
+ "mirrors": [
+  {
+   "surface": 16,
+   "semi_diameter_mm": 29.702693480558292,
+   "aperture_type": "RectangularAperture",
+   "XHalfWidth": 17.5,
+   "YHalfWidth": 24.0
+  }
+ ]
+}

@@ -34,10 +34,10 @@
 <header class="top">
   <p class="eyebrow">Optiland and RayCrafter (dev) vs Zemax</p>
   <h1>TWINKLE tube lens (alone): Optiland and RayCrafter (dev) against Zemax</h1>
-  <p class="lede">The galvo and tube-lens pair of the TWINKLE excitation path on their own, compared with our own Zemax run. It is far inside the diffraction limit, so this is a test of small numbers. Optiland traces every ray where Zemax does, to rounding error, and gives the same OPD. Its grid distortion and field curvature are wrong after the fold. RayCrafter (dev) now traces the curved image of the file and agrees on rays, distortion and wavefront; its field curvature and all-wavelengths MTF match only partly, and its one-wavelength MTF fails.</p>
+  <p class="lede">The galvo and tube-lens pair of the TWINKLE excitation path on their own, compared with our own Zemax run. It is far inside the diffraction limit, so this is a test of small numbers. Optiland traces every ray where Zemax does, to rounding error, and gives the same OPD. Its grid distortion and field curvature are wrong after the fold. RayCrafter (dev) now traces the curved image of the file and agrees on rays, distortion and wavefront; its field curvature and all-wavelengths MTF match only partly, and its one-wavelength MTF fails. Its RMS spot radius against field also agrees: the re-check of <a href="https://github.com/raycrafter-optical-design/raycrafter/issues/170">raycrafter #170</a>. That does not hold for every lens: on the <a href="../../from_raycrafter/asphere_AL7560/HTML_summary/index.html">AL7560 asphere</a> it is 32 % high on the axis.</p>
   <div class="meta">
     <span>optiland <b>0.6.3</b></span>
-    <span>RayCrafter dev <b>28c6c4bd</b></span>
+    <span>RayCrafter dev <b>03f13815</b></span>
     <span>λ <b>0.92 µm</b></span>
     <span>Zemax <b>OpticStudio 22.2.1</b> (file)</span>
     <span>EPD <b>4.39 mm</b></span>
@@ -88,7 +88,7 @@
 <section id="verdict-raycrafter">
   <h2>RayCrafter against Zemax</h2>
   <div class="callout warn"><strong class="h">This is RayCrafter's development branch</strong>
-  <p>Tested at commit <a href="https://github.com/raycrafter-optical-design/raycrafter/commit/28c6c4bda52f613ea258b5c6d6ab216ebe89f743">28c6c4bd</a> of <code>dev</code>, not the release on PyPI.</p></div>
+  <p>Tested at commit <a href="https://github.com/raycrafter-optical-design/raycrafter/commit/03f1381590d417f0c90c91487c71e2ec0ca00d7d">03f13815</a> of <code>dev</code>, not the release on PyPI.</p></div>
   <div class="callout"><strong class="h">RayCrafter on this file as authored: failures</strong>
   <p>The image surface is curved. Failing: MTF plot (one wavelength). See the table below (<a href="https://github.com/raycrafter-optical-design/raycrafter/issues/191">raycrafter #191</a>).</p></div>
   <h3>The image curved, as in the file</h3>

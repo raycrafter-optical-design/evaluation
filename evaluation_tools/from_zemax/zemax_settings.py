@@ -17,6 +17,7 @@ REPO_ROOT = Path(__file__).resolve().parents[2]
 DESIGNS = [REPO_ROOT / "designs" / kind for kind in ("from_zemax", "from_raycrafter")]
 OUTPUT_FOLDER = "Zemax_reference_output"
 SETTINGS_FILE = "zemax_analyses.json"
+FLOAT_BY_STOP = "as_exported_float_by_stop_size"
 PRIMARY = 1  # wavelength number, unless the settings name another; see ``wavelength_number``
 FIELD_UNITS = {
     "Angle": "deg",
@@ -110,6 +111,8 @@ def planned_systems(settings: dict[str, Any]) -> list[str]:
             names.append(name)
     if settings.get("own_fields", {}).get("also_afocal"):
         names.append("own_fields_afocal")
+    if settings.get("as_exported", {}).get("also_float_by_stop_size"):
+        names.append(FLOAT_BY_STOP)
     return names
 
 
@@ -229,6 +232,9 @@ def list_plan(design_dir: Path, settings: dict[str, Any]) -> None:
     sampling = settings["sampling"]
     for name in planned_systems(settings):
         print(f"  {name}")
+        if name == FLOAT_BY_STOP:
+            print('    aperture type "Float By Stop Size": prescription, first-order numbers')
+            continue
         if name.startswith("as_authored"):
             print("    numbers, rays and surfaces: every configuration")
             values, unit = settings["as_authored"]["detailed_angles_deg"], "deg"

@@ -1,0 +1,20 @@
+{
+ "name": "clipped_negative_lens",
+ "title": "Negative lens under a wide beam",
+ "summary": "Thorlabs ACN127-020-A (12.7 mm) under a collimated 20 mm beam at 587.6 nm.",
+ "tests": "RayCrafter blocks rays outside the clear aperture at every surface, so a negative lens clips more at its back surface than at its front. Which rays does Zemax let through, and what f-number does it report?",
+ "raycrafter_issues": [
+  4,
+  5
+ ],
+ "raycrafter_project": "clipped_negative_lens.raycrafter",
+ "zmx": "clipped_negative_lens.zmx",
+ "wavelengths_um": [
+  0.5876
+ ],
+ "lede": "A beam wider than a negative lens passes: RayCrafter clips it at the same diameter as Zemax. Not all matches: the spot diagram's outer ring stops short of the clipped edge.",
+ "findings": [
+  "The radius of the light at the image is 8 % small: only 37 of RayCrafter's 127 rays get through, the outermost at 0.50 of the pupil radius, while light gets through to 0.54. The pattern is refitted to the opening only when fewer than 19 rays get through.",
+  "f-number (recorded, not scored): RayCrafter gives that of the light that gets through; Zemax's ignores apertures unless the system aperture is Float By Stop Size."
+ ]
+}

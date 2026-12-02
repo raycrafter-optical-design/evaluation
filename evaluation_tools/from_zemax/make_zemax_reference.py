@@ -30,11 +30,13 @@ A design is analysed as one or more *systems*, each in a folder of its own. Desi
     As ``own_fields``, with "Afocal Image Space" ticked, so that the wavefront of a nearly
     collimated output is measured from a plane.
 
-Designs made in RayCrafter (``designs/from_raycrafter/``) have one:
+Designs made in RayCrafter (``designs/from_raycrafter/``) have:
 
 ``as_exported``
     The ``.zmx`` RayCrafter exported, untouched, at its own fields (angles or object heights).
     Nothing is run unless the file fits the record of its export (``export_record.py``).
+``as_exported_float_by_stop_size``
+    Where asked for, the same with the aperture type "Float By Stop Size": first-order numbers.
 
 The changed systems are saved as ``system.zmx``: that file, not a copy of the change, is what
 Optiland and RayCrafter load.
@@ -71,6 +73,7 @@ from evaluation_tools.from_zemax.zemax_glass import (  # noqa: E402
 )
 from evaluation_tools.from_zemax.zemax_settings import (  # noqa: E402
     FIELD_UNITS,
+    FLOAT_BY_STOP,
     OUTPUT_FOLDER,
     angle_label,
     beam_analyses,
@@ -774,6 +777,30 @@ def do_own_fields_afocal(run: Run, source: Path, name: str) -> None:
     do_surfaces_and_fields(run, name, system)
 
 
+def do_float_by_stop_size(run: Run, source: Path, name: str) -> None:
+    """The exported file with "Float By Stop Size", saved as ``system.zmx``: what Zemax then
+    gives as f-numbers (raycrafter #5). Only the first-order and whole-beam numbers."""
+    LOG.info("==== %s", name)
+    open_design(run, source)
+    aperture = run.oss.SystemData.Aperture
+    aperture.ApertureType = run.zos.ZOSAPI.SystemData.ZemaxApertureType.FloatByStopSize
+    if str(aperture.ApertureType) != "FloatByStopSize":
+        raise RuntimeError(f"the aperture type is {aperture.ApertureType}")
+    run.oss.update_status()
+    run.oss.save_as(run.path(f"{name}/system.zmx").resolve())
+    system = read_system(run)
+    run.write_json(f"{name}/system.json", system)
+    run.attempt(
+        f"{name} prescription",
+        lambda: run_analysis(run, f"{name}/prescription", "PrescriptionDataSettings", {}),
+    )
+    rows = [
+        {"field": number, **beam_numbers(run, hx, hy)}
+        for number, (_, _, hx, hy) in enumerate(normalised_fields(system), start=1)
+    ]
+    run.attempt(f"{name} numbers", lambda: run.write_csv(f"{name}/fields.csv", rows))
+
+
 def scan_fields(run: Run, relative: str, largest: float, unit: str, wavelength: int) -> None:
     """Numbers along y, from the axis to the largest field, at one wavelength."""
     scan = []
@@ -898,6 +925,7 @@ def do_design(zos: Any, oss: Any, design_dir: Path, settings: dict[str, Any], ou
         "own_fields": lambda: do_own_fields(run, source, "own_fields"),
         "as_exported": lambda: do_own_fields(run, source, "as_exported"),
         "own_fields_afocal": lambda: do_own_fields_afocal(run, source, "own_fields_afocal"),
+        FLOAT_BY_STOP: lambda: do_float_by_stop_size(run, source, FLOAT_BY_STOP),
     }
     for name in planned_systems(settings):
         run.attempt(f"system {name}", steps[name])

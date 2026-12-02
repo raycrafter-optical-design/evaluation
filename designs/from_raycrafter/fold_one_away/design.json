@@ -1,0 +1,20 @@
+{
+ "name": "fold_one_away",
+ "title": "One fold mirror behind the lenses",
+ "summary": "Two Thorlabs AC254-100-A with a 4 mm beam at 555 nm, 0 and 2 degrees, and an elliptical 38.1 mm mirror behind the second lens that turns the light towards +x.",
+ "tests": "RayCrafter's ZMX export of a folded design (coordinate breaks, mirror and outline): Zemax must trace it to the same rays.",
+ "raycrafter_issues": [
+  159
+ ],
+ "raycrafter_project": "fold_one_away.raycrafter",
+ "zmx": "fold_one_away.zmx",
+ "wavelengths_um": [
+  0.555
+ ],
+ "lede": "A relay with one mirror turning the light sideways. In Zemax the mirrors sit where RayCrafter puts them, with the same outlines, and stop the same rays; the unclipped field matches. Not all matches where the mirror clips: MTF and field curvature differ.",
+ "findings": [
+  "Where the mirror clips a field, RayCrafter's Strehl ratio and MTF part from Zemax's, and its MTF of one wavelength and of all wavelengths differ from each other although the design has one wavelength. The one-wavelength MTF is computed from Optiland's pupil, not RayCrafter's rays (raycrafter #174); why the other and the Strehl ratio differ is not yet established (compare #198).",
+  "Field curvature where rays are stopped: RayCrafter takes the best focus of the rays that get through, Zemax of rays near the chief ray, whatever stops the others.",
+  "RMS spot where rays are stopped: RayCrafter keeps its 6-ring pattern while 19 or more rays get through, so its outermost ring can stop short of the opening's edge."
+ ]
+}

@@ -1,0 +1,18 @@
+{
+ "name": "asphere_AL2550G",
+ "title": "Asphere AL2550G",
+ "summary": "Thorlabs AL2550G-A, the right way round, under a collimated 18 mm beam at 532 nm, 0 and 1 degree, image at RayCrafter's autofocus.",
+ "tests": "RayCrafter's ZMX export of an asphere (it writes the PARM lines itself), and the rays through it traced by both programs.",
+ "raycrafter_issues": [
+  160
+ ],
+ "raycrafter_project": "asphere_AL2550G.raycrafter",
+ "zmx": "asphere_AL2550G.zmx",
+ "wavelengths_um": [
+  0.532
+ ],
+ "lede": "The asphere AL2550G, exported by RayCrafter and traced by Zemax. The surfaces are read as written. Rays match; the RMS spot radius of the nanometre-sized spot on the axis differs by 5 %.",
+ "findings": [
+  "RMS spot radius: RayCrafter's rays are Zemax's, but its sum over 6 rings of rays is not converged where the aberration varies steeply across the pupil. The same rays summed finely give Zemax's number (see the spot rows)."
+ ]
+}

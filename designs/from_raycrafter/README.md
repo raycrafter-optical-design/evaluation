@@ -8,6 +8,11 @@ tests of edge cases RayCrafter once got wrong (raycrafter #129, #193). An apertu
 part of the beam, so they are compared by `from_raycrafter/cut_beam.py`, which also runs
 RayCrafter's autofocus or Collimate again.
 
+Added 2026-12-02, each testing the RayCrafter issues its `design.json` names:
+`clipped_negative_lens` (#4, #5; no solve run, `cut_beam.py`), `finite_object_distortion*` (#69),
+`fold_*` (#159) and `asphere_*` (#160, #170). A page's "What is tested" section links the issues,
+and `findings` and `lede` in `design.json` say what fails and what is known about why.
+
 ```
 <name>/
   <name>.raycrafter        the design, as saved by RayCrafter
