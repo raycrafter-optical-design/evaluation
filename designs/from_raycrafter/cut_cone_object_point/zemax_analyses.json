@@ -11,7 +11,7 @@
    0.555
   ],
   "aperture_type": "ObjectSpaceNA",
-  "aperture_value": 0.3
+  "aperture_value": 0.04
  },
  "sampling": {
   "ray_rings": 10,
@@ -20,7 +20,7 @@
   "huygens_pupil": "S_128x128",
   "huygens_image": "S_128x128",
   "huygens_image_delta_um": 2.0,
-  "mtf_max_per_mm": 400.0,
+  "mtf_max_per_mm": 500.0,
   "focus_range_mm": 10.0
  }
 }

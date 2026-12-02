@@ -56,7 +56,7 @@
       "kind": "object_point",
       "height_x_mm": 0.0,
       "height_y_mm": 0.0,
-      "numerical_aperture": 0.3,
+      "numerical_aperture": 0.04,
       "wavelength_nm": 555.0,
       "colour": null
     },
@@ -64,13 +64,13 @@
       "kind": "object_point",
       "height_x_mm": 0.0,
       "height_y_mm": 1.0,
-      "numerical_aperture": 0.3,
+      "numerical_aperture": 0.04,
       "wavelength_nm": 555.0,
       "colour": null
     }
   ],
   "selected_field": 0,
-  "image_z_mm": 536.2269417112442,
+  "image_z_mm": 536.2874251401599,
   "image_radius_mm": null,
   "image_gap_locked": false,
   "source_z_mm": 0.0,
