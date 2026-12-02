@@ -144,8 +144,9 @@ In short:
   page's text, a link) go straight onto `main`. Anything larger, and any change to how verdicts
   are reached, goes on a short-lived branch with a pull request into `main`; the branch is
   deleted once merged.
-- **Review.** A pull request is reviewed by the other person, or by a fresh coding-agent session
-  that did not write it, before it is merged. `CLAUDE.md` ("Review") says what must be reviewed.
+- **Review.** CI runs on every pull request. A large or significant change (above all, one to how
+  verdicts are reached) is also reviewed by the other person or a fresh coding-agent session, when
+  the human asks; agents suggest it. `CLAUDE.md` ("Review") has the details.
 - **Before committing:** `uv run pre-commit run --all-files` and `uv run pytest`.
 - **Zemax** is run by a person, with `make_zemax_reference.py` (see `CLAUDE.md`, "Running Zemax").
   Its output is never edited; a pre-commit hook refuses changes to it.
