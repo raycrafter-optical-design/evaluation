@@ -7,5 +7,5 @@
  "wavelengths_um": [
   0.555
  ],
- "lede": "A stopped-down relay on which RayCrafter's Collimate once set the gap to 0 mm. It now finds 200 mm, and Zemax's rays leave that file collimated. Not working: RayCrafter's radius of the light is 2.5 % smaller than Zemax's, as it finds the edge of the opening only roughly."
+ "lede": "A stopped-down relay on which RayCrafter's Collimate once set the gap to 0 mm. It now finds 200 mm, and Zemax's rays leave that file collimated. The radius of the light agrees to within 0.5 %; it was 2.5 % small until RayCrafter searched the edge of the opening more finely (raycrafter #197)."
 }

@@ -103,8 +103,8 @@ def test_a_curved_image_raycrafter_cannot_trace_is_shown_as_a_failure():
     results = {"field_sweep": {"rms_spot_mm": scan}, "figs": {}}
     rows = raycrafter_curved.labelled([{"label": "RMS spot", "result": "fail"}])
 
-    page = raycrafter_curved.section_html(results, "<table></table>", lambda *_: "")
+    page = raycrafter_curved.section_html(results, rows, "<table></table>", lambda *_: "")
 
     assert rows[0]["label"] == "Curved image, as in the file: RMS spot"
-    assert "RayCrafter fails on this file as authored" in page
+    assert "failures" in page and "Failing: RMS spot." in page
     assert "At 11° the RMS spot is 22 µm in RayCrafter and 7.5 µm in Zemax" in page

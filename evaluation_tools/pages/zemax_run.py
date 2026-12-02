@@ -885,7 +885,9 @@ def raycrafter_html(
         curved_rows = refused + curved_rows
         rows = [entry for entry in rows if entry not in refused]
     curved = (
-        raycrafter_curved.section_html(raycrafter, table_html(curved_rows), figure_html)
+        raycrafter_curved.section_html(
+            raycrafter, curved_rows, table_html(curved_rows), figure_html
+        )
         if curved_rows
         else ""
     )
@@ -907,7 +909,7 @@ def raycrafter_html(
   <div class="callout warn"><strong class="h">This is RayCrafter's development branch</strong>
   <p>Tested at commit <a href="{link}">{commit[:8]}</a> of <code>dev</code>, not the release on PyPI.</p></div>
 {curved}{flat_heading}
-  <p>RayCrafter's image plane is flat, so the rows below are on a system with a flat image.{galvo}</p>
+  <p>The rows below are on a system with a flat image.{galvo}</p>
 {table_html(rows)}
   <details><summary>What RayCrafter said when it imported the file</summary><ul>{notes}</ul></details>
 </section>""",

@@ -26,7 +26,7 @@ They are on record in `fields.csv` and the RMS analyses; no verdict uses them, a
 sure to sample only the light that gets through. For this design its RMS spot operand gives 0.707 mm, ten times what its own traced rays
 show (0.0709 mm): about what the whole, unstopped beam would give.
 
-## Known beforehand
+## The edge of the opening
 
-RayCrafter finds the edge of the opening only to about 1/20 of its width, so sizes measured from
-its rays are a few percent small. The first run confirmed it.
+RayCrafter finds it by probing. In the first comparison (2026-12-02) its sizes were 2.5 to 3 %
+small; with the finer search of raycrafter #197 they agree within 1 %.
