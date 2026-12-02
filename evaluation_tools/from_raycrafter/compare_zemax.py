@@ -35,7 +35,7 @@ from raycrafter.core.optic_builder import build_optic
 from evaluation_tools.designs import load_json
 from evaluation_tools.differences import largest, largest_size, worst_absolute
 from evaluation_tools.from_raycrafter import folds
-from evaluation_tools.from_raycrafter.blocked_rays import pair_survivors, through
+from evaluation_tools.from_raycrafter.blocked_rays import can_pair, pair_survivors, through
 from evaluation_tools.from_raycrafter.export_record import (
     RECORD_FILE,
     design_folders_made_in_raycrafter,
@@ -248,6 +248,7 @@ class Comparison:
         self.parity = folds.parity(self.system)  # of Zemax's z at the image
         self.field_values = [row[f"field_y_{self.unit}"] for row in self.numbers]
         self.largest = max(self.field_values)
+        self._field_results: list[dict[str, Any]] | None = None
         self.bench = Bench(empty=True)
         self.bench.load_project(design_dir / self.record["raycrafter"])
         self.check_fields()
@@ -284,7 +285,7 @@ class Comparison:
             "prescription": compare_prescription(project, self.system),
             "glasses": glass_indices(self.bench, project, self.system),
             "first_order": self.first_order(),
-            "fields": [self.one_field(index) for index in range(len(self.numbers))],
+            "fields": self.field_results(),
         }
         mirrors = folds.project_mirrors(project)
         if mirrors:
@@ -319,6 +320,12 @@ class Comparison:
             }
         return result
 
+    def field_results(self) -> list[dict[str, Any]]:
+        """``one_field`` of every field, worked out once (each costs several analyses)."""
+        if self._field_results is None:
+            self._field_results = [self.one_field(index) for index in range(len(self.numbers))]
+        return self._field_results
+
     def one_field(self, index: int) -> dict[str, Any]:
         """Rays, spot, fans, wavefront, Strehl ratio and MTF of one field."""
         number, spot = self.numbers[index], self.bench.spots()[index]
@@ -329,11 +336,9 @@ class Comparison:
         slope_y = self.parity * traced["M"] / traced["N"]
         pairs = shared_rays(SPOT_RINGS, their_rings)
         pattern_size = 1 + 3 * SPOT_RINGS * (SPOT_RINGS + 1)
-        stops = len(spot.x) != pattern_size or not through(traced).all()
-        # Where rays are stopped they pair only if Zemax's grid holds all of RayCrafter's pattern,
-        # and RayCrafter has not fitted that pattern to the opening instead.
-        refitted = spot.pattern_rays_through != len(spot.x)
-        paired = not stops or (len(pairs) == pattern_size and not refitted)
+        paired = can_pair(
+            pairs, pattern_size, len(spot.x), spot.pattern_rays_through, through(traced)
+        )
         if paired:
             mine, theirs, counts = pair_survivors(
                 pairs,
@@ -358,16 +363,19 @@ class Comparison:
             "rays_stopped": {**counts, "zemax_all_traced": int((~through(traced)).sum())},
             "chief_ray_mm": {"zemax": number["chief_y_mm"], "raycrafter": chief[1]},
         }
-        if paired:
+        # How much light each program gets through, whether or not the rays can be paired: this is
+        # the only thing that shows an aperture that one program has and the other lacks.
+        result["light_through"] = {
+            "zemax_rays_through": int(through(traced).sum()),
+            "zemax_rays_traced": len(traced["px"]),
+            "raycrafter_pattern_rays_through": int(spot.pattern_rays_through),
+            "raycrafter_pattern_size": pattern_size,
+            "raycrafter_pattern_refitted": bool(spot.pattern_rays_through != len(spot.x)),
+        }
+        if paired and len(mine):  # a field where no ray gets through in both has none to score
             result["rays_compared"] = len(mine)
             result["ray_position_worst_difference_mm"] = float(position.max())
             result["ray_slope_worst_difference"] = float(slope.max())
-        else:
-            result["light_through"] = {
-                "zemax_rays_through": int((traced["vignetteCode"] == 0).sum()),
-                "zemax_rays_traced": len(traced["px"]),
-                "raycrafter_rays_through": len(spot.x),
-            }
         if self.afocal:
             result["divergence_urad"] = {  # Zemax: RMS spot radius as an angle, in mrad
                 "zemax": 1000 * number["rms_spot_centroid_afocal_units"],
@@ -568,7 +576,7 @@ class Comparison:
 
         save(self.bench.plot("ray_diagram"), "layout")
         save(self.spots_figure(), "spots")
-        if all(self.one_field(index)["rays_paired"] for index in range(len(self.numbers))):
+        if any(field.get("rays_compared") for field in self.field_results()):
             save(self.ray_differences_figure(), "ray_differences")
         if folds.project_mirrors(load_json(self.design_dir / self.record["raycrafter"])):
             save(folds.layout_views(self.bench), "layout_3d")
@@ -725,15 +733,20 @@ class Comparison:
         return figure
 
     def ray_differences_figure(self) -> Any:
-        """Worst difference of the paired rays against field, position and slope."""
-        fields = [self.one_field(index) for index in range(len(self.numbers))]
+        """Worst difference of the paired rays against field, position and slope, at the fields
+        where rays are paired."""
+        fields = [
+            (value, field)
+            for value, field in zip(self.field_values, self.field_results())
+            if field.get("rays_compared")
+        ]
         figure, axes = plt.subplots(figsize=(6.5, 3.6))
         for key, mark, label in (
             ("ray_position_worst_difference_mm", "o", "position (mm)"),
             ("ray_slope_worst_difference", "s", "slope"),
         ):
-            values = np.maximum([field[key] for field in fields], 1e-17)
-            axes.semilogy(self.field_values, values, mark, label=label)
+            values = np.maximum([field[key] for _, field in fields], 1e-17)
+            axes.semilogy([value for value, _ in fields], values, mark, label=label)
         axes.set_xlabel(f"Field ({self.unit})")
         axes.set_ylabel("Worst |RayCrafter - Zemax|")
         axes.grid(color="#e5e5e5", lw=0.8)
