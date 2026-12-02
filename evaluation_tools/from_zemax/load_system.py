@@ -1,12 +1,14 @@
-"""Prepare a Zemax design and load it into optiland, with a fix for a thin-lens bug.
+"""Prepare a Zemax design and load it into Optiland, with the local patch Optiland needs.
 
-The .ZMX is UTF-16; optiland's reader expects UTF-8, so we transcode first.
+The .ZMX is UTF-16; Optiland's reader expects UTF-8, so the prepared copy is UTF-8.
 
-optiland 0.6.3 bug: ThinLensInteractionModel.interact_real_rays forces the
-outgoing ray to have local N > 0. After a fold mirror (Zemax negative
-thicknesses) rays travel with N < 0, so the paraxial objective sends them back
-the way they came. ``patch_thin_lens`` replaces that method with one that
-preserves the propagation direction.
+**The one local patch** (issue 1 in ``upstream/optiland_issues_found.md``, tracked in
+evaluation#21; upstream: optiland/optiland PR #1109 fixes it on main for real rays, #1210 is
+the paraxial path). In Optiland 0.6.3, ``ThinLensInteractionModel.interact_real_rays`` forces
+the outgoing ray to have local N > 0. After a fold mirror (Zemax's negative thicknesses) rays
+travel with N < 0, so an ideal (paraxial) lens sends them back the way they came.
+``use_thin_lens_patch`` swaps in a version that keeps the direction of travel. Delete the patch
+once a released Optiland has the fix.
 """
 
 from __future__ import annotations
@@ -20,39 +22,47 @@ from optiland.interactions.thin_lens_interaction_model import ThinLensInteractio
 
 from evaluation_tools.from_zemax.zemax_text import expand_surface_tilts, set_galvo_angle
 
+# Optiland's own method, kept so that the patch can be switched off again.
+_ORIGINAL_INTERACT_REAL_RAYS = ThinLensInteractionModel.interact_real_rays
+
 
 def _interact_real_rays_fixed(self, rays):
-    """Thin-lens refraction that works for rays travelling in either z sense."""
-    h2 = rays.x**2 + rays.y**2
-    rays.opd = rays.opd + self.f - be.copysign(be.sqrt(h2 + self.f**2), self.f)
-    n1 = self.material_pre.n(rays.w)
-    n2 = self.material_post.n(rays.w)
-    s = be.copysign(be.ones_like(rays.N), rays.N)
+    """Thin-lens refraction that works for rays travelling in either z sense.
+
+    Optiland's version, with the sign of the ray's direction along z (``travel_sign``) kept
+    instead of forced positive. L, M and N are the direction cosines, as in Optiland.
+    """
+    height_squared = rays.x**2 + rays.y**2
+    # The optical path of an ideal lens: the path to its focus, less the axial one.
+    rays.opd = rays.opd + self.f - be.copysign(be.sqrt(height_squared + self.f**2), self.f)
+    index_before = self.material_pre.n(rays.w)
+    index_after = self.material_post.n(rays.w)
+    travel_sign = be.copysign(be.ones_like(rays.N), rays.N)
     L, M = rays.L / be.abs(rays.N), rays.M / be.abs(rays.N)
     if not be.isinf(self.f):
-        # Ray heads for the point (L, M)*f in the back focal plane.
-        L = L * self.f * n1 - rays.x
-        M = M * self.f * n1 - rays.y
-        N = s * self.f * n2
+        # The ray heads for the point (L, M)*f in the back focal plane.
+        L = L * self.f * index_before - rays.x
+        M = M * self.f * index_before - rays.y
+        N = travel_sign * self.f * index_after
         if self.f < 0:
             L, M, N = -L, -M, -N
     else:
-        N = s * n2 / n1
+        N = travel_sign * index_after / index_before
     rays.update()
     rays.L, rays.M, rays.N = L, M, N
     rays.normalize()
     return rays
 
 
-def patch_thin_lens() -> None:
-    ThinLensInteractionModel.interact_real_rays = _interact_real_rays_fixed
+def use_thin_lens_patch(patched: bool = True) -> None:
+    """Switch the thin-lens patch on (or off, back to Optiland's own method) for every Optic.
 
-
-def transcode(src: Path, dst: Path) -> Path:
-    """Write a UTF-8 copy of the UTF-16 Zemax file ``src`` to ``dst``."""
-    dst.parent.mkdir(parents=True, exist_ok=True)
-    dst.write_text(src.read_text(encoding="utf-16"), encoding="utf-8")
-    return dst
+    It replaces a method of Optiland's class, so it holds for the whole process, not for one
+    loaded system.
+    """
+    ThinLensInteractionModel.interact_real_rays = (
+        _interact_real_rays_fixed if patched else _ORIGINAL_INTERACT_REAL_RAYS
+    )
 
 
 def unfold_text(text: str) -> str:
@@ -68,31 +78,34 @@ def unfold_text(text: str) -> str:
     blocks[-1] = tail_split[0]
     tail = tail_split[1] if len(tail_split) > 1 else ""
 
-    def disz(b):
-        return float(re.search(r"(?m)^\s+DISZ (\S+)", b).group(1))
+    def thickness(surface: str) -> float:
+        """The surface's thickness (Zemax's DISZ, mm)."""
+        return float(re.search(r"(?m)^\s+DISZ (\S+)", surface).group(1))
 
-    def set_disz(b, v):
-        return re.sub(r"(?m)^(\s+DISZ )\S+", lambda m: f"{m.group(1)}{v!r}", b)
+    def with_thickness(surface: str, thickness_mm: float) -> str:
+        return re.sub(r"(?m)^(\s+DISZ )\S+", lambda m: f"{m.group(1)}{thickness_mm!r}", surface)
 
-    out, after_fold = [], False
-    for b in blocks:
-        if re.search(r"(?m)^\s+TYPE COORDBRK", b):
-            if after_fold:  # second CB: carry its thickness onto the mirror dummy
-                out[-1] = set_disz(out[-1], abs(disz(b)))
+    kept, after_fold = [], False
+    for surface in blocks:
+        if re.search(r"(?m)^\s+TYPE COORDBRK", surface):
+            if after_fold:  # second coordinate break: carry its thickness onto the mirror dummy
+                kept[-1] = with_thickness(kept[-1], abs(thickness(surface)))
             continue
-        if re.search(r"(?m)^\s+GLAS MIRROR", b):
-            b = re.sub(r"(?m)^\s+GLAS MIRROR.*\n", "", b)
-            b = re.sub(r"(?m)^(\s+COMM).*\n", "", b)
-            b = b.replace("  TYPE STANDARD", "  COMM fold mirror (unfolded)\n  TYPE STANDARD", 1)
+        if re.search(r"(?m)^\s+GLAS MIRROR", surface):
+            surface = re.sub(r"(?m)^\s+GLAS MIRROR.*\n", "", surface)
+            surface = re.sub(r"(?m)^(\s+COMM).*\n", "", surface)
+            surface = surface.replace(
+                "  TYPE STANDARD", "  COMM fold mirror (unfolded)\n  TYPE STANDARD", 1
+            )
             after_fold = True
-            out.append(b)
+            kept.append(surface)
             continue
         if after_fold:
-            d = disz(b)
-            b = set_disz(b, -d if d != 0 else 0.0)
-        out.append(b)
-    out = [re.sub(r"^SURF \d+", f"SURF {i}", b) for i, b in enumerate(out)]
-    return head + "".join(out) + tail
+            # After the mirror Zemax's thicknesses are negative; straight through, positive.
+            surface = with_thickness(surface, -thickness(surface) or 0.0)
+        kept.append(surface)
+    kept = [re.sub(r"^SURF \d+", f"SURF {number}", surface) for number, surface in enumerate(kept)]
+    return head + "".join(kept) + tail
 
 
 def load(
@@ -107,6 +120,14 @@ def load(
 
     Parameters
     ----------
+    zmx_source : pathlib.Path
+        The design's ``.ZMX``, as Zemax saved it (UTF-16).
+    work_dir : pathlib.Path
+        Where the prepared copies go.
+    patched : bool
+        Use the thin-lens patch (see the module's docstring); False runs Optiland as released.
+    unfolded : bool
+        Replace the fold mirror by straight-through propagation (``unfold_text``).
     galvo_angle_deg : float, optional
         Write this galvo tilt (degrees) into the file, with its pickups, before loading.
         Optiland reads multi-configuration files as configuration 1 only.
@@ -115,8 +136,7 @@ def load(
 
     ``SCBD`` surface tilts are always expanded into coordinate breaks (see ``zemax_text``).
     """
-    if patched:
-        patch_thin_lens()
+    use_thin_lens_patch(patched)
     return load_zemax_file(
         str(prepare_zmx(zmx_source, work_dir, unfolded, galvo_angle_deg, suffix))
     )
@@ -145,7 +165,7 @@ def prepare_zmx(
     path.parent.mkdir(parents=True, exist_ok=True)
     path.write_text(text, encoding="utf-8")
     if unfolded:
-        upath = path.with_name(f"{stem}{suffix}_unfolded.zmx")
-        upath.write_text(unfold_text(path.read_text(encoding="utf-8")), encoding="utf-8")
-        path = upath
+        unfolded_path = path.with_name(f"{stem}{suffix}_unfolded.zmx")
+        unfolded_path.write_text(unfold_text(path.read_text(encoding="utf-8")), encoding="utf-8")
+        path = unfolded_path
     return path

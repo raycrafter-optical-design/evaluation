@@ -7,6 +7,7 @@
 from __future__ import annotations
 
 from pathlib import Path
+from typing import Any
 
 import matplotlib
 
@@ -32,33 +33,37 @@ def configure(design_dir: Path) -> None:
     FIGS = OUT / "figs"
 
 
-def save(fig, name: str) -> str:
+def save(figure: Any, name: str) -> str:
+    """Save ``figure`` as ``figs/<name>.png``, close it, and return that path (for the page)."""
     FIGS.mkdir(parents=True, exist_ok=True)
-    fig.savefig(FIGS / f"{name}.png", bbox_inches="tight")
-    plt.close(fig)
+    figure.savefig(FIGS / f"{name}.png", bbox_inches="tight")
+    plt.close(figure)
     return f"figs/{name}.png"
 
 
-def to_np(a):
+def to_np(value: Any) -> np.ndarray:
+    """An Optiland value (NumPy or PyTorch backend) as a NumPy float array."""
     from optiland import backend as be
 
-    return np.asarray(be.to_numpy(a), dtype=float)
+    return np.asarray(be.to_numpy(value), dtype=float)
 
 
-def local_xy(op, idx: int):
-    """Ray intersection points on surface ``idx`` in that surface's local frame."""
-    s = op.surfaces[idx]
-    cs = s.geometry.cs
-    R = to_np(cs.get_rotation_matrix())
-    origin = np.array([to_np(c).ravel()[0] for c in cs.position_in_gcs])
-    p = np.stack([to_np(s.x), to_np(s.y), to_np(s.z)], axis=1) - origin
-    loc = p @ R  # R^T (p - o) for row vectors
-    return loc[:, 0], loc[:, 1]
+def local_xy(op: Any, surface_index: int) -> tuple[np.ndarray, np.ndarray]:
+    """Where the last traced rays meet surface ``surface_index``, in that surface's own axes."""
+    surface = op.surfaces[surface_index]
+    frame = surface.geometry.cs
+    rotation = to_np(frame.get_rotation_matrix())
+    origin = np.array([to_np(coordinate).ravel()[0] for coordinate in frame.position_in_gcs])
+    points = np.stack([to_np(surface.x), to_np(surface.y), to_np(surface.z)], axis=1) - origin
+    local = points @ rotation  # R^T (p - o), for points stored as rows
+    return local[:, 0], local[:, 1]
 
 
-def image_na(op, w) -> float:
-    op.trace_generic(0, 0, 0, 1, w)
-    s = op.surfaces[-1]
-    R = to_np(s.geometry.cs.get_rotation_matrix())
-    d = np.array([to_np(s.L)[0], to_np(s.M)[0], to_np(s.N)[0]]) @ R
-    return float(np.hypot(d[0], d[1]) / np.linalg.norm(d))
+def image_na(op: Any, wavelength_um: float) -> float:
+    """Image-space numerical aperture: the sine of the angle of the on-axis marginal ray to the
+    image surface's own axis."""
+    op.trace_generic(0, 0, 0, 1, wavelength_um)
+    image = op.surfaces[-1]
+    rotation = to_np(image.geometry.cs.get_rotation_matrix())
+    direction = np.array([to_np(image.L)[0], to_np(image.M)[0], to_np(image.N)[0]]) @ rotation
+    return float(np.hypot(direction[0], direction[1]) / np.linalg.norm(direction))
