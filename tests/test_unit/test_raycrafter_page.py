@@ -11,7 +11,11 @@ from evaluation_tools.from_raycrafter.compare_zemax import (
     shared_rays,
 )
 from evaluation_tools.pages.landing import card_html
-from evaluation_tools.pages.raycrafter_page import relative_percent, verdict_rows
+from evaluation_tools.pages.raycrafter_page import (
+    own_rays_note,
+    relative_percent,
+    verdict_rows,
+)
 
 
 def hexapolar_points(rings: int) -> np.ndarray:
@@ -187,3 +191,29 @@ def test_an_mtf_cutoff_of_the_whole_cone_fails_and_that_of_the_light_through_mat
         "MTF (one wavelength), cutoff frequency, every field": "fail",
         "MTF (all wavelengths), cutoff frequency, every field": "match",
     }
+
+
+def test_only_an_mtf_sampling_warning_is_left_out_of_the_zemax_reads_row():
+    mtf = "as_exported/field_0_deg/fft_mtf: Zemax says 'Sampling too low'"
+    huygens = "as_exported/field_0_deg/huygens_psf: Zemax says 'Sampling too low'"
+
+    rows = verdict_rows(minimal_results(False, [mtf, huygens]))
+
+    assert rows[0]["result"] == "fail"
+    assert "huygens_psf" in rows[0]["note"]
+    assert "fft_mtf" not in rows[0]["note"]
+
+
+def test_the_own_rays_note_says_which_pupil_pattern_the_fine_spot_used():
+    field = {
+        "field": 5.0,
+        "rms_spot_mm": {"zemax": 1.0, "raycrafter": 1.5},
+        "raycrafter_fine_rms_spot_mm": 1.2,
+    }
+
+    assert "30 x 64 quadrature" in own_rays_note(
+        [field | {"raycrafter_fine_rms_pattern": "quadrature"}]
+    )
+    assert "400 points" in own_rays_note([field | {"raycrafter_fine_rms_pattern": "grid"}])
+    # An analysis written before the pattern was recorded still gives a note, saying no pattern.
+    assert "quadrature" not in own_rays_note([field])

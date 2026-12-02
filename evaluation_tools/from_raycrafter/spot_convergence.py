@@ -47,24 +47,32 @@ def pupil_grid() -> tuple[np.ndarray, np.ndarray, np.ndarray]:
     return x[inside], y[inside], np.full(inside.sum(), 1 / inside.sum())
 
 
-def fine_rms_spot_mm(bench: Bench, field_index: int) -> float | None:
+def fine_rms_spot(bench: Bench, field_index: int) -> tuple[float | None, str]:
     """RMS spot radius (mm) of one field's rays about their centroid, summed finely.
 
     By quadrature where every ray gets through; where some are stopped, which a quadrature
-    handles badly, on an even grid of the rays that get through. None if none does.
+    handles badly, on an even grid of the rays that get through.
+
+    Returns
+    -------
+    rms_mm : float or None
+        None if no ray gets through.
+    pattern : str
+        ``"quadrature"`` or ``"grid"``: the pupil pattern the number comes from.
     """
     state = bench.state()
     light = state.fields[field_index]
     optic = build_optic(state)
-    for pattern in (pupil_quadrature, pupil_grid):
+    for name, pattern in (("quadrature", pupil_quadrature), ("grid", pupil_grid)):
         pupil_x, pupil_y, weight = pattern()
         rays = trace_rays(optic, launch_rays(state, light, optic, pupil_x, pupil_y))
         kept = transmitted(rays)
         if kept.all():
             break
     if not kept.any():
-        return None
+        return None, name
     weight = (weight * ray_weights(state, light, pupil_x, pupil_y))[kept]
     weight = weight / weight.sum()
     x, y = np.asarray(rays.x, dtype=float)[kept], np.asarray(rays.y, dtype=float)[kept]
-    return float(np.sqrt(weight @ ((x - weight @ x) ** 2 + (y - weight @ y) ** 2)))
+    rms_mm = float(np.sqrt(weight @ ((x - weight @ x) ** 2 + (y - weight @ y) ** 2)))
+    return rms_mm, name

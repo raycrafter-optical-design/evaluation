@@ -108,9 +108,10 @@ MTF_CUTOFF = Tolerance(
     2,
     5,
     "%",
-    "Zemax's curve fades into its tail, so its cutoff is read to about 1 % (a frequency step is "
-    "0.5 %). A cutoff that is of the whole cone, not of the light a rim lets through, is out by "
-    "tens of percent (raycrafter #142).",
+    "Zemax's curve fades into its tail, so its cutoff, interpolated to where the curve reaches "
+    "nothing between two samples, is good to about 1 % (a frequency step is 0.5 %). A cutoff that "
+    "is of the whole cone, not of the light a rim lets through, is out by tens of percent "
+    "(raycrafter #142).",
 )
 
 # -------------------------------------------------------- distortion and field ---

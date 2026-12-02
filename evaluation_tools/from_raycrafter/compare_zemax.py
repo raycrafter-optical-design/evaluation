@@ -44,7 +44,7 @@ from evaluation_tools.from_raycrafter.export_record import (
 )
 from evaluation_tools.from_raycrafter.mtf_cutoff import zemax_cutoff_per_mm
 from evaluation_tools.from_raycrafter.overlays import per_mm, widen_to_include
-from evaluation_tools.from_raycrafter.spot_convergence import fine_rms_spot_mm
+from evaluation_tools.from_raycrafter.spot_convergence import fine_rms_spot
 from evaluation_tools.from_zemax import zemax_reference as zemax
 from evaluation_tools.from_zemax.compare_optiland import area_weighted_rms
 from evaluation_tools.from_zemax.zemax_settings import FIELD_UNITS, angle_label
@@ -208,21 +208,58 @@ def compare_prescription(project: dict, system: dict) -> dict:
     }
 
 
-def glass_indices(bench: Bench, project: dict, system: dict) -> list[dict[str, Any]]:
-    """The index of every glass at the first field's wavelength: RayCrafter's and Zemax's."""
+def primary_wavelength_um(system: dict) -> float:
+    """The primary wavelength (um) of Zemax's system: the one its indices were read at."""
+    return next(each["wavelength"] for each in system["wavelengths_um"] if each["primary"])
+
+
+def glass_surface_positions(project: dict) -> list[int]:
+    """Where the glasses are among the surfaces between RayCrafter's object and image.
+
+    Those surfaces are the project's, in order, with one for each mirror. A glass is a surface
+    that has a material after it, whatever its index.
+    """
+    glass: list[bool] = []
+    for element in project["elements"]:
+        if element["type"] == folds.MIRROR_TYPE:
+            glass.append(False)
+        else:
+            rows = project_surfaces({**project, "elements": [element]})
+            glass += [bool(row["material"]) for row in rows]
+    return [position for position, is_glass in enumerate(glass) if is_glass]
+
+
+def pair_glass_indices(
+    surface_indices: list[float], project: dict, system: dict
+) -> list[dict[str, Any]]:
+    """Zemax's index of each glass beside RayCrafter's, the glasses paired by position.
+
+    Parameters
+    ----------
+    surface_indices : list of float
+        RayCrafter's index after each surface between its object and image, at Zemax's primary
+        wavelength.
+    project, system : dict
+        The ``.raycrafter`` project and Zemax's ``system.json``.
+    """
+    positions = glass_surface_positions(project)
     theirs = [s for s in folds.straight_path(system, project)[0] if s["material"]]
-    wavelength_um = bench.fields[0].wavelength_nm / 1000
-    indices = [
-        float(np.ravel(surface.material_post.n(wavelength_um))[0])
-        for surface in build_optic(bench.state()).surfaces.surfaces
-    ]
-    ours = [index for index in indices if index > 1.01]  # not air
-    if len(ours) != len(theirs):
-        raise ValueError(f"{len(ours)} glasses in RayCrafter's system and {len(theirs)} in Zemax")
+    if len(positions) != len(theirs) or positions and positions[-1] >= len(surface_indices):
+        raise ValueError(
+            f"{len(positions)} glasses in RayCrafter's system and {len(theirs)} in Zemax"
+        )
     return [
-        {"glass": their["material"], "zemax": their["index"], "raycrafter": mine}
-        for mine, their in zip(ours, theirs)
+        {"glass": their["material"], "zemax": their["index"], "raycrafter": surface_indices[at]}
+        for at, their in zip(positions, theirs)
     ]
+
+
+def glass_indices(bench: Bench, project: dict, system: dict) -> list[dict[str, Any]]:
+    """The index of every glass at Zemax's primary wavelength: RayCrafter's and Zemax's."""
+    wavelength_um = primary_wavelength_um(system)
+    surfaces = build_optic(bench.state()).surfaces.surfaces[1:-1]  # not object or image
+    indices = [float(np.ravel(each.material_post.n(wavelength_um))[0]) for each in surfaces]
+    return pair_glass_indices(indices, project, system)
 
 
 # ------------------------------------------------------------------ one design ---
@@ -385,7 +422,8 @@ class Comparison:
                 {name: values[kept] for name, values in traced.items()}
             )
             result["zemax_ray_rings"] = int(round(1 / np.min(radius_of(traced))))
-            result["raycrafter_fine_rms_spot_mm"] = fine_rms_spot_mm(self.bench, index)
+            fine = fine_rms_spot(self.bench, index)
+            result["raycrafter_fine_rms_spot_mm"], result["raycrafter_fine_rms_pattern"] = fine
             result["ray_fan_worst_difference_mm"] = self.ray_fan(index)
             result["through_focus"] = self.through_focus(index)
         if not self.swept and np.isfinite(psf.rms_wavefront_waves):
