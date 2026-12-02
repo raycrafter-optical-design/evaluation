@@ -34,19 +34,13 @@ it 1.56.
 | D1 | RMS spot, RMS wavefront and Strehl from 0 to 5 mm | `field_scan.csv`, `*_vs_field*` | | yes | RMS spot |
 | D2 | Field curvature, distortion, grid distortion | `field_curvature_distortion_*`, `grid_distortion*` | | yes | distortion |
 
-"Yes" means we expect the tool to give it, not that it is right. None of these has been compared yet.
+"Yes" meant we expected the tool to give it when the run was planned; the page says what each did give.
 
 ## Left out, and why
 
 - **Seidel coefficients:** the lens is ideal, so they say nothing about it.
 - **Chromatic analyses:** one wavelength. A1 covers the dispersion.
 
-## Suggested tolerances (to settle when the Zemax numbers are in)
+## Tolerances
 
-| Quantity | Match | Partial |
-|---|---|---|
-| Index of refraction (model glass) | 1e-5 | 5e-4 |
-| Ray positions at the image | 1e-6 mm | 1e-3 mm |
-| EFL, f-number | 1e-6 of the value | 0.1 % |
-| RMS spot from the same rays | 0.1 % | 2 % |
-| MTF | 0.005 | 0.02 |
+The page's verdicts use the tolerances every design uses (`evaluation_tools/pages/tolerances.py`).

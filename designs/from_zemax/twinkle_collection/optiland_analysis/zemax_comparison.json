@@ -10,6 +10,7 @@
  },
  "own_fields": {
   "wavelength_um": 0.546074,
+  "field_unit": "deg",
   "glasses": [
    {
     "surface": 5,

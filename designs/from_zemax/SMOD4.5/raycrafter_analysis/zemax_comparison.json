@@ -1,8 +1,8 @@
 {
  "versions": {
   "optiland": "0.6.3",
-  "raycrafter": "0.0.8.dev53+gd6957363f",
-  "raycrafter_commit": "d6957363fe92080218c794902193cc36c74dcb35"
+  "raycrafter": "0.0.8.dev61+ga0aec916e",
+  "raycrafter_commit": "a0aec916ee0c2ad2d1aa22052c8d3e0f48195773"
  },
  "raycrafter_branch": "dev (not the release on PyPI)",
  "import_notes": [
@@ -15,6 +15,7 @@
  ],
  "own_fields": {
   "system": "own_fields",
+  "field_unit": "deg",
   "effective_focal_length_mm": {
    "zemax": -2.7295027149431355,
    "raycrafter": -2.729502714943134
@@ -24,6 +25,66 @@
    "raycrafter": 0.606556158876252
   },
   "chief_ray_height_worst_difference_mm": 3.497202527569243e-15,
+  "fields": [
+   {
+    "field_deg": 0.0,
+    "ray_fan_worst_difference_mm": 3.552713678800501e-15,
+    "mtf_worst_difference": {
+     "tangential": 0.07724939100736727,
+     "sagittal": 0.07724939101102113
+    },
+    "strehl": {
+     "zemax_huygens": 0.997,
+     "raycrafter": 0.9944441050139141
+    }
+   },
+   {
+    "field_deg": 5.0,
+    "ray_fan_worst_difference_mm": 5.2735593669694936e-15,
+    "mtf_worst_difference": {
+     "tangential": 0.9851253760523456,
+     "sagittal": 0.9800736692550448
+    },
+    "strehl": {
+     "zemax_huygens": 0.943,
+     "raycrafter": 0.9332343873365779
+    }
+   },
+   {
+    "field_deg": 6.5,
+    "ray_fan_worst_difference_mm": 4.107825191113079e-15,
+    "mtf_worst_difference": {
+     "tangential": 0.9984802813974538,
+     "sagittal": 0.9747026408512177
+    },
+    "strehl": {
+     "zemax_huygens": 0.843,
+     "raycrafter": 0.8336581533828975
+    }
+   },
+   {
+    "field_deg": 7.0,
+    "ray_fan_worst_difference_mm": 2.220446049250313e-15,
+    "mtf_worst_difference": {
+     "none": "empty, with no reason given"
+    },
+    "strehl": {
+     "zemax_huygens": 0.793,
+     "raycrafter": 0.7849003077855439
+    }
+   },
+   {
+    "field_deg": 10.0,
+    "ray_fan_worst_difference_mm": 3.1086244689504383e-15,
+    "mtf_worst_difference": {
+     "none": "empty, with no reason given"
+    },
+    "strehl": {
+     "zemax_huygens": 0.328,
+     "raycrafter": 0.3614204015895059
+    }
+   }
+  ],
   "rms_spot_mm": {
    "field_deg": [
     0.0,
@@ -95,66 +156,6 @@
     0.001345814951081182
    ]
   },
-  "fields": [
-   {
-    "field_deg": 0.0,
-    "ray_fan_worst_difference_mm": 2.0099603226231538e-07,
-    "mtf_worst_difference": {
-     "tangential": 0.07724939100736727,
-     "sagittal": 0.07724939101102113
-    },
-    "strehl": {
-     "zemax_huygens": 0.997,
-     "raycrafter": 0.9944441050139141
-    }
-   },
-   {
-    "field_deg": 5.0,
-    "ray_fan_worst_difference_mm": 2.7286775500278207e-07,
-    "mtf_worst_difference": {
-     "tangential": 0.9851253760523456,
-     "sagittal": 0.9800736692550448
-    },
-    "strehl": {
-     "zemax_huygens": 0.943,
-     "raycrafter": 0.9332343873365779
-    }
-   },
-   {
-    "field_deg": 6.5,
-    "ray_fan_worst_difference_mm": 2.97193502363886e-07,
-    "mtf_worst_difference": {
-     "tangential": 0.9984802813974538,
-     "sagittal": 0.9747026408512177
-    },
-    "strehl": {
-     "zemax_huygens": 0.843,
-     "raycrafter": 0.8336581533828975
-    }
-   },
-   {
-    "field_deg": 7.0,
-    "ray_fan_worst_difference_mm": 3.057217701227591e-07,
-    "mtf_worst_difference": {
-     "none": "empty, with no reason given"
-    },
-    "strehl": {
-     "zemax_huygens": 0.793,
-     "raycrafter": 0.7849003077855439
-    }
-   },
-   {
-    "field_deg": 10.0,
-    "ray_fan_worst_difference_mm": 3.6245976486968395e-07,
-    "mtf_worst_difference": {
-     "none": "empty, with no reason given"
-    },
-    "strehl": {
-     "zemax_huygens": 0.328,
-     "raycrafter": 0.3614204015895059
-    }
-   }
-  ],
   "rms_wavefront_waves": {
    "zemax": [
     0.008952856550836817,

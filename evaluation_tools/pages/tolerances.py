@@ -102,6 +102,13 @@ LIGHT_THROUGH = Tolerance(
     0.01, 0.05, "", "Share of the light through, from sampled rays: 1% is sampling."
 )
 
+# Zemax writes infinity as a large number (an exit pupil of a telecentric system: diameter 3e9,
+# position 1e10 mm); beyond this, and infinite in the tool, the two agree.
+ZEMAX_INFINITY = 1e8
+# An exit pupil this close to the image (mm) in both tools is at it: the ratio of two such
+# lengths means nothing.
+PUPIL_AT_IMAGE_MM = 1e-3
+
 # Where Zemax's RMS spot operand and Zemax's own rays differ by more than this share, the operand
 # is not used to score a tool: both numbers are Zemax's, so neither can be the reference.
 ZEMAX_SELF_AGREEMENT = 0.1

@@ -20,7 +20,6 @@ import json
 import sys
 import tempfile
 import warnings
-from collections.abc import Callable
 from importlib import metadata
 from pathlib import Path
 from typing import Any
@@ -28,13 +27,21 @@ from typing import Any
 import matplotlib.pyplot as plt
 import numpy as np
 from optiland import analysis
-from optiland.distribution import BaseDistribution
-from optiland.mtf import FFTMTF
-from optiland.psf import FFTPSF, HuygensPSF
-from optiland.wavefront import Wavefront, ZernikeOPD
 
 from evaluation_tools.from_zemax import optiland_output
 from evaluation_tools.from_zemax import zemax_reference as zemax
+from evaluation_tools.from_zemax.compare_optiland_afocal import compare_afocal
+from evaluation_tools.from_zemax.compare_optiland_wavefront import (
+    QUADRATURE,
+    attempt,
+    compare_diffraction,
+    quadrature_pupil,  # noqa: F401 - part of this module's interface
+    rms_wavefront,
+    same_ray_opd,
+    trace,
+    wavefront_strategy,
+    without_piston_and_tilt,
+)
 from evaluation_tools.from_zemax.load_system import load
 from evaluation_tools.from_zemax.make_zemax_reference import FIELD_SCAN_POINTS
 from evaluation_tools.from_zemax.optiland_output import local_xy, save, to_np
@@ -47,38 +54,23 @@ ZEMAX_MARK = {"color": ZEMAX_COLOUR, "ls": "none", "marker": "o", "ms": 6, "mfc"
 OPTILAND_LINE = {"color": OPTILAND_COLOUR, "lw": 2}
 
 
-class GivenPoints(BaseDistribution):
-    """A pupil distribution of points given from outside: the ones Zemax traced."""
-
-    def __init__(self, px: np.ndarray, py: np.ndarray) -> None:
-        self.x, self.y = px, py
-
-    def generate_points(self, num_points: int) -> None:
-        """Nothing to do: the points are given."""
-
-
-def attempt(function: Callable[[], Any]) -> Any:
-    """The value, or ``{"error": ...}``: that Optiland cannot do something is a result here."""
-    try:
-        return function()
-    except Exception as error:  # noqa: BLE001
-        return {"error": f"{type(error).__name__}: {str(error).splitlines()[0][:160]}"}
-
-
-# ------------------------------------------------------------------------- rays ---
-def trace(
-    op: Any, hy: float, px: np.ndarray, py: np.ndarray, wavelength: float | None = None
-) -> None:
-    """Trace these pupil points of one field, at the primary wavelength unless told (µm)."""
-    zeros = np.zeros_like(px)
-    op.trace_generic(zeros, zeros + hy, px, py, wavelength or op.primary_wavelength)
-
-
 def image_directions(op: Any) -> np.ndarray:
     """Ray directions at the image, in its own axes, shape (3, rays)."""
     surface = op.surfaces[-1]
     rotation = to_np(surface.geometry.cs.get_rotation_matrix())
     return rotation.T @ np.stack([to_np(surface.L), to_np(surface.M), to_np(surface.N)])
+
+
+def arriving_directions(op: Any) -> np.ndarray:
+    """Directions the rays arrive at the image with, in its own axes, shape (3, rays).
+
+    These are what carry the rays on through a shifted focus. They differ from
+    ``image_directions`` (after the image surface, as Zemax reports them) where the image is
+    inside glass: both tools refract the rays into the image surface's own blank medium.
+    """
+    rotation = to_np(op.surfaces[-1].geometry.cs.get_rotation_matrix())
+    before = op.surfaces[-2]
+    return rotation.T @ np.stack([to_np(before.L), to_np(before.M), to_np(before.N)])
 
 
 def rms_about_centroid(x: np.ndarray, y: np.ndarray) -> float:
@@ -135,39 +127,6 @@ def area_weighted_rms(rays: dict[str, np.ndarray]) -> float:
     return float(np.sqrt(weight @ ((x - weight @ x) ** 2 + (y - weight @ y) ** 2)))
 
 
-def same_ray_opd(
-    op: Any, hy: float, rays: dict[str, np.ndarray], wavelength: float | None = None
-) -> np.ndarray:
-    """Optiland's OPD (waves) of the rays Zemax traced."""
-    wavefront = Wavefront(
-        op,
-        fields=[(0, hy)],
-        wavelengths=[wavelength or op.primary_wavelength],
-        distribution=GivenPoints(rays["px"], rays["py"]),
-    )
-    return to_np(next(iter(wavefront.data.values())).opd)
-
-
-def quadrature_pupil(rings: int = 6, arms: int = 12) -> dict[str, np.ndarray]:
-    """Gaussian quadrature over a uniformly lit pupil, as Zemax's RMS operands use.
-
-    Returns ``px``, ``py`` and the ``weight`` of each point; the weights add up to 1. The rays of
-    the Zemax run are hexapolar, which is right for comparing rays one by one, but averaged
-    with equal weights they count the pupil's rim too much.
-    """
-    nodes, weights = np.polynomial.legendre.leggauss(rings)
-    radius = np.sqrt((nodes + 1) / 2)  # equal steps in radius squared are equal areas
-    angle = 2 * np.pi * (np.arange(arms) + 0.5) / arms
-    return {
-        "px": np.outer(radius, np.cos(angle)).ravel(),
-        "py": np.outer(radius, np.sin(angle)).ravel(),
-        "weight": np.repeat(weights / 2 / arms, arms),
-    }
-
-
-QUADRATURE = quadrature_pupil()
-
-
 def rms_spot(op: Any, hy: float, wavelength: float | None = None) -> float:
     """RMS spot radius (mm) about the centroid, over a uniformly lit pupil."""
     trace(op, hy, QUADRATURE["px"], QUADRATURE["py"], wavelength)
@@ -177,20 +136,10 @@ def rms_spot(op: Any, hy: float, wavelength: float | None = None) -> float:
     return float(np.sqrt(weight @ square))
 
 
-def rms_wavefront(op: Any, hy: float, wavelength: float | None = None) -> float:
-    """RMS of Optiland's OPD (waves), piston and tilt removed (Zemax's "centroid")."""
-    px, py, weight = QUADRATURE["px"], QUADRATURE["py"], QUADRATURE["weight"]
-    opd = same_ray_opd(op, hy, QUADRATURE, wavelength)
-    root = np.sqrt(weight)
-    matrix = np.stack([np.ones_like(px), px, py], axis=1)
-    coefficients, *_ = np.linalg.lstsq(matrix * root[:, None], opd * root, rcond=None)
-    return float(np.sqrt(weight @ (opd - matrix @ coefficients) ** 2))
-
-
 # ------------------------------------------------------------------ the systems ---
 def compare_glasses(op: Any, surfaces: list[dict]) -> list[dict]:
     """Index of every glass, Zemax's and Optiland's (surface by surface)."""
-    real = [row for row in surfaces if row["type"] != "Coordinate Break"]
+    real = zemax.traced_surfaces({"surfaces": surfaces})
     rows = []
     for index, row in enumerate(real):
         if row["material"] in ("", "MIRROR", None):
@@ -238,7 +187,7 @@ def spot_through_focus(op: Any, hy: float, focus_mm: np.ndarray) -> np.ndarray:
     """
     trace(op, hy, QUADRATURE["px"], QUADRATURE["py"])
     x, y = local_xy(op, len(op.surfaces) - 1)
-    direction = image_directions(op)
+    direction = arriving_directions(op)
     weight = QUADRATURE["weight"]
     values = []
     for shift in focus_mm:
@@ -272,7 +221,7 @@ def compare_galvo(design_dir: Path, system: str, source: Path, work: Path) -> di
     numbers = zemax.read_table(folder / "configurations.csv")
     rays = zemax.rays_by(folder / "rays_at_image.csv", "configuration")
     surface_rows = zemax.read_table(folder / "surfaces.csv")
-    real = [r["surface"] for r in description["surfaces"] if r["type"] != "Coordinate Break"][1:]
+    real = [r["surface"] for r in zemax.traced_surfaces(description)][1:]
 
     rows, glasses = [], []
     for number in sorted(numbers, key=lambda row: (row["galvo_angle_deg"], row["configuration"])):
@@ -320,7 +269,7 @@ def compare_surfaces(op: Any, design_dir: Path, system: str, field: dict) -> dic
     """At one field: where each surface is, and how far the rays reach on it."""
     folder = zemax.reference_folder(design_dir) / system
     description = json.loads((folder / "system.json").read_text(encoding="utf-8"))
-    real = [r["surface"] for r in description["surfaces"] if r["type"] != "Coordinate Break"][1:]
+    real = [r["surface"] for r in zemax.traced_surfaces(description)][1:]
     here = [r for r in zemax.read_table(folder / "surfaces.csv") if r["field"] == field["field"]]
     radii = {int(r["surface"]): r["max_radius_mm"] for r in here}
     # the rays of the last trace, which is that of this field
@@ -358,13 +307,19 @@ def compare_fields(design_dir: Path, system: str, source: Path, work: Path) -> t
     if abs(wavelength - op.primary_wavelength) > 1e-9:
         raise ValueError(f"Optiland's primary wavelength is not Zemax's {wavelength} µm")
     numbers = zemax.read_table(folder / "fields.csv")
+    unit = zemax.field_unit(numbers)
     rays = zemax.rays_by(folder / "rays_at_image.csv", "field")
-    largest = max(abs(row["field_y_deg"]) for row in numbers)
+    largest = float(np.max(np.abs(zemax.field_values(numbers)))) or 1.0  # 1: only the axis
     first = numbers[0]
+    scanned = has(folder, "field_scan.csv")
     wavefront_asked = has(folder, "rms_wavefront_vs_field.txt")
+    # A design with no scan against field still has the OPD of its rays and its fields' numbers.
+    opd_asked = wavefront_asked or not scanned
+    strategy, refusal = wavefront_strategy(op, rays[first["field"]], wavelength)
 
     result: dict[str, Any] = {
         "wavelength_um": wavelength,
+        "field_unit": unit,
         "glasses": compare_glasses(op, description["surfaces"]),
         "first_order": {
             "effective_focal_length_mm": {
@@ -386,29 +341,42 @@ def compare_fields(design_dir: Path, system: str, source: Path, work: Path) -> t
         },
         "fields": [],
     }
-    data: dict[str, Any] = {"rays": rays, "spots": {}, "mtf": {}, "psf": {}}
-    for number in numbers:
-        hy = number["field_y_deg"] / largest
+    if refusal:
+        result["wavefront_default_refused"] = refusal
+        result["wavefront_strategy"] = strategy
+    data: dict[str, Any] = {"unit": unit, "rays": rays, "spots": {}, "mtf": {}, "psf": {}}
+    for number, field in zip(numbers, zemax.field_values(numbers)):
+        field = float(field)
+        hy = field / largest
         traced = rays[number["field"]]
-        row = {"field_deg": number["field_y_deg"], **ray_differences(op, hy, traced)}
+        row = {f"field_{unit}": field, **ray_differences(op, hy, traced)}
         # Zemax against itself: its RMS operand, and its own rays weighed by area
         row["zemax_rms_spot_operand_mm"] = number["rms_spot_centroid_mm"]
         row["zemax_rms_spot_own_rays_mm"] = area_weighted_rms(traced)
-        data["spots"][number["field_y_deg"]] = local_xy(op, len(op.surfaces) - 1)
+        data["spots"][field] = local_xy(op, len(op.surfaces) - 1)
         if has(folder, "surfaces.csv"):
             row.update(compare_surfaces(op, design_dir, system, number))
-        if wavefront_asked:
-            opd = same_ray_opd(op, hy, traced)
-            row["opd_worst_difference_waves"] = float(np.max(np.abs(opd - traced["opd"])))
+        if opd_asked:
+            opd = same_ray_opd(op, hy, traced, strategy=strategy)
+            difference = opd - traced["opd"]
+            if refusal:  # another reference point: only what is left without piston and tilt
+                difference = without_piston_and_tilt(difference, traced["px"], traced["py"])
+            row["opd_worst_difference_waves"] = float(np.max(np.abs(difference)))
             row["rms_wavefront_zemax_waves"] = number["rms_wavefront_centroid_waves"]
-            row["rms_wavefront_optiland_opd_waves"] = rms_wavefront(op, hy)
-        details = zemax.field_folder(design_dir, system, number["field_y_deg"])
-        row.update(compare_diffraction(op, hy, wavelength, details, data, number["field_y_deg"]))
+            row["rms_wavefront_optiland_opd_waves"] = rms_wavefront(op, hy, strategy=strategy)
+        if not scanned:
+            row["rms_spot_optiland_mm"] = rms_spot(op, hy)
+        details = zemax.field_folder(design_dir, system, field, unit)
+        row.update(compare_diffraction(op, hy, wavelength, details, data, field, strategy))
+        focus = compare_focus(op, hy, details)
+        if focus:
+            row["through_focus"] = focus
         result["fields"].append(row)
 
-    scan = zemax.read_table(folder / "field_scan.csv")
-    data["scan"] = {key: zemax.column(scan, key) for key in scan[0]}
-    result["scan"] = compare_scan(op, data, wavefront_asked)
+    if scanned:
+        scan = zemax.read_table(folder / "field_scan.csv")
+        data["scan"] = {key: zemax.column(scan, key) for key in scan[0]}
+        result["scan"] = compare_scan(op, data, wavefront_asked, strategy)
     result["other_wavelengths"] = compare_wavelengths(op, folder, values, largest, wavefront_asked)
     if has(folder, "field_curvature_distortion_f_tan_curves.csv"):
         result["distortion"] = compare_distortion(op, folder, data)
@@ -486,82 +454,16 @@ def compare_illumination(folder: Path, result: dict, data: dict) -> dict:
     return {"share_through": sorted(rows, key=lambda row: row["field_deg"]), "zemax_curve": name}
 
 
-def compare_diffraction(
-    op: Any, hy: float, wavelength: float, details: Path, data: dict, field_deg: float
+def compare_scan(
+    op: Any, data: dict, wavefront_asked: bool = True, strategy: str = "chief_ray"
 ) -> dict:
-    """Zernikes, Strehl ratios, MTF and PSF of one field: those Zemax was asked for."""
-    if not has(details, "zernike_standard.txt"):
-        return {}
-    coefficients = zemax.zernike_coefficients(details / "zernike_standard.txt")
-    ours = to_np(
-        ZernikeOPD(op, (0, hy), wavelength, zernike_type="noll", num_terms=len(coefficients)).coeffs
-    )
-    fft_strehl = attempt(
-        lambda: float(FFTPSF(op, (0, hy), wavelength, num_rays=128, grid_size=1024).strehl_ratio())
-    )
-    zemax_mtf = zemax.curves(details / "fft_mtf_curves.csv")
-    mtf = FFTMTF(op, fields=[(0, hy)], wavelength=wavelength, num_rays=128, grid_size=1024)
-    worst_mtf = {}
-    for index, name in enumerate(("Tangential", "Sagittal")):
-        frequency = to_np(mtf.freq_tang[0] if index == 0 else mtf.freq_sag[0])
-        values = to_np(mtf.mtf[0][index])
-        zemax_frequency, zemax_values = zemax_mtf[name]
-        worst_mtf[name.lower()] = float(
-            np.max(np.abs(np.interp(zemax_frequency, frequency, values) - zemax_values))
-        )
-        data["mtf"][(field_deg, name)] = (zemax_frequency, zemax_values, frequency, values)
-
-    zemax_psf = zemax.grid(details / "huygens_psf_grid.csv")
-    pitch_mm = float(_grid_header(details / "huygens_psf_grid.csv", "dx")) / 1000
-    # Zemax's grid has an even number of points with the chief ray on one of them. An odd number
-    # puts it on a point in Optiland too, whose points span the whole width, edge to edge.
-    size = len(zemax_psf)
-    psf = attempt(
-        lambda: HuygensPSF(
-            op,
-            (0, hy),
-            wavelength,
-            num_rays=128,
-            image_size=size + 1,
-            pixel_pitch=pitch_mm * size / (size + 1),
-        )
-    )
-    op.trace_generic(0.0, hy, 0.0, 0.0, wavelength)
-    transmission = float(to_np(op.surfaces[-1].intensity).ravel()[0])
-    row = {
-        "glass_transmission_optiland": transmission,
-        "strehl_optiland_fft_over_transmission": fft_strehl / transmission
-        if isinstance(fft_strehl, float)
-        else None,
-        "zernike_worst_difference_waves": float(np.max(np.abs(ours - coefficients))),
-        "strehl_zemax_huygens": zemax.huygens_strehl(details / "huygens_psf.txt"),
-        "strehl_optiland_fft": fft_strehl,
-        "mtf_worst_difference": worst_mtf,
-    }
-    if isinstance(psf, dict):
-        row["strehl_optiland_huygens"] = psf
-    else:
-        row["strehl_optiland_huygens"] = float(psf.strehl_ratio())
-        data["psf"][field_deg] = (zemax_psf, to_np(psf.psf) / 100, pitch_mm * 1000)
-    return row
-
-
-def _grid_header(path: Path, key: str) -> str:
-    """One header value of a ``*_grid.csv``."""
-    with path.open(encoding="utf-8") as stream:
-        for line in stream:
-            if line.startswith(f"# {key}:"):
-                return line.split(":", 1)[1].strip()
-    raise KeyError(key)
-
-
-def compare_scan(op: Any, data: dict, wavefront_asked: bool = True) -> dict:
     """RMS spot and RMS wavefront along the field, with Optiland's own and Zemax's meanings.
 
     Zemax's scan runs from the axis to the largest field, which may be below it (negative).
     """
     theirs = data["scan"]
-    largest = theirs["field_y_deg"][-1]
+    unit = data["unit"]
+    largest = theirs[f"field_y_{unit}"][-1]
     heights = np.linspace(0, 1, FIELD_SCAN_POINTS) * np.sign(largest or 1.0)
     spot = [rms_spot(op, hy) for hy in heights]
     own_spot = analysis.RmsSpotSizeVsField(
@@ -571,19 +473,26 @@ def compare_scan(op: Any, data: dict, wavefront_asked: bool = True) -> dict:
         "spot_mm": np.array(spot),
         "own_spot_mm": to_np(own_spot._spot_size).ravel(),
     }
-    result: dict[str, Any] = {"field_deg": theirs["field_y_deg"].tolist()}
+    result: dict[str, Any] = {f"field_{unit}": theirs[f"field_y_{unit}"].tolist()}
     if wavefront_asked:
-        wavefront = [rms_wavefront(op, hy) for hy in heights]
-        own = analysis.RmsWavefrontErrorVsField(
-            op, num_fields=FIELD_SCAN_POINTS, wavelengths=[op.primary_wavelength]
-        )
+        wavefront = [rms_wavefront(op, hy, strategy=strategy) for hy in heights]
         data["scan_optiland"]["wavefront_waves"] = np.array(wavefront)
-        data["scan_optiland"]["own_wavefront_waves"] = to_np(own._wavefront_error).ravel()
         result["rms_wavefront_waves"] = {
             "zemax": theirs["rms_wavefront_centroid_waves"].tolist(),
-            "optiland_own": data["scan_optiland"]["own_wavefront_waves"].tolist(),
             "optiland_piston_and_tilt_removed": wavefront,
         }
+        own = attempt(
+            lambda: to_np(
+                analysis.RmsWavefrontErrorVsField(
+                    op, num_fields=FIELD_SCAN_POINTS, wavelengths=[op.primary_wavelength]
+                )._wavefront_error
+            ).ravel()
+        )
+        if isinstance(own, dict):  # Optiland refused: the error is the result
+            result["rms_wavefront_waves"]["optiland_own_error"] = own["error"]
+        else:
+            data["scan_optiland"]["own_wavefront_waves"] = own
+            result["rms_wavefront_waves"]["optiland_own"] = own.tolist()
     return result | {
         "rms_spot_mm": {
             "zemax": theirs["rms_spot_centroid_mm"].tolist(),
@@ -623,7 +532,12 @@ def compare_distortion(op: Any, folder: Path, data: dict) -> dict:
 
 
 def compare_field_curvature(op: Any, folder: Path, data: dict, largest: float) -> dict:
-    """Field curvature: Optiland's own analysis, and worked out from its rays in image axes."""
+    """Field curvature: Optiland's own analysis, and worked out from its rays in image axes.
+
+    The rays are taken as Zemax reports them at the image, so for an image inside glass the
+    shift is the one in air, as Zemax's field curvature plot gives it (its RMS against focus
+    shifts inside the glass; see ``arriving_directions``).
+    """
     curve = zemax.curves(folder / "field_curvature_distortion_f_tan_curves.csv")
     angles, zemax_tangential = curve["Tan Shift"]
     _, zemax_sagittal = curve["Sag Shift"]
@@ -758,7 +672,9 @@ def field_figure(data: dict, system: str) -> str:
     """Against field: RMS spot, then whichever of RMS wavefront, field curvature, distortion and
     the share of light through there is."""
     scan, ours = data["scan"], data["scan_optiland"]
-    angle = scan["field_y_deg"]
+    unit = data["unit"]
+    angle = scan[f"field_y_{unit}"]
+    field_label = f"Field ({unit})"
     panels = ["spot"]
     panels += ["wavefront"] if "wavefront_waves" in ours else []
     panels += ["curvature", "distortion"] if "field_curvature" in data else []
@@ -773,18 +689,19 @@ def field_figure(data: dict, system: str) -> str:
             ax.plot(angle, 1000 * ours["spot_mm"], **OPTILAND_LINE, label="Optiland")
             ax.plot(angle, 1000 * scan["rms_spot_centroid_mm"], **ZEMAX_MARK, label="Zemax")
             ax.set_ylim(bottom=0)
-            style(ax, "Field (deg)", "RMS spot radius (µm)", "RMS spot about the centroid")
+            style(ax, field_label, "RMS spot radius (µm)", "RMS spot about the centroid")
         elif panel == "wavefront":
             label = "Optiland OPD, piston and tilt removed"
             ax.plot(angle, ours["wavefront_waves"], **OPTILAND_LINE, label=label)
-            label = "Optiland RmsWavefrontErrorVsField"
-            own = ours["own_wavefront_waves"]
-            ax.plot(angle, own, color=SECOND_COLOUR, lw=2, ls="--", label=label)
+            if "own_wavefront_waves" in ours:
+                label = "Optiland RmsWavefrontErrorVsField"
+                own = ours["own_wavefront_waves"]
+                ax.plot(angle, own, color=SECOND_COLOUR, lw=2, ls="--", label=label)
             ax.plot(angle, scan["rms_wavefront_centroid_waves"], **ZEMAX_MARK, label="Zemax")
             ax.set_ylim(bottom=0)
-            style(ax, "Field (deg)", "RMS wavefront (waves)", "RMS wavefront error")
+            style(ax, field_label, "RMS wavefront (waves)", "RMS wavefront error")
         elif panel == "curvature":
-            curvature_panel(ax, data["field_curvature"])
+            curvature_panel(ax, data["field_curvature"], field_label)
         elif panel == "distortion":
             for (key, name), dashes in zip(
                 (("f_tan", "f-tan"), ("f_theta", "f-theta")), ("-", "--")
@@ -794,14 +711,14 @@ def field_figure(data: dict, system: str) -> str:
                 ax.plot(angles, mine, color=OPTILAND_COLOUR, lw=2, ls=dashes, label=label)
                 mark = {**ZEMAX_MARK, "marker": "o" if key == "f_tan" else "s"}
                 ax.plot(angles[::10], theirs[::10], **mark, label=f"Zemax, {name}")
-            style(ax, "Field (deg)", "Distortion (%)", "Distortion")
+            style(ax, field_label, "Distortion (%)", "Distortion")
         else:
             illumination_panel(ax, data)
     figure.tight_layout()
     return save(figure, f"zemax_{system}_fields")
 
 
-def curvature_panel(ax: Any, curvature: dict) -> None:
+def curvature_panel(ax: Any, curvature: dict, field_label: str) -> None:
     """Field curvature: Optiland's from its rays, Optiland's own analysis, and Zemax's."""
     sign = np.sign(np.dot(curvature["rays"][0], curvature["zemax"][0])) or 1.0
     for index, (name, dashes) in enumerate((("tangential", "-"), ("sagittal", "--"))):
@@ -819,7 +736,7 @@ def curvature_panel(ax: Any, curvature: dict) -> None:
         ax.plot(angles, curvature["own"][index], color=SECOND_COLOUR, ls=dashes, lw=2, label=label)
         mark = {**ZEMAX_MARK, "marker": "o" if index == 0 else "s"}
         ax.plot(angles[::10], curvature["zemax"][index][::10], **mark, label=f"Zemax, {name}")
-    style(ax, "Field (deg)", "Focus shift (mm)", "Field curvature")
+    style(ax, field_label, "Focus shift (mm)", "Field curvature")
 
 
 def illumination_panel(ax: Any, data: dict) -> None:
@@ -846,14 +763,18 @@ def illumination_panel(ax: Any, data: dict) -> None:
 def diffraction_figure(data: dict, system: str) -> str | None:
     """MTF (tangential and sagittal) and PSF cross-sections at the first, middle and last field;
     None if Zemax was asked for neither."""
-    fields = sorted(data["psf"]) or sorted({key[0] for key in data["mtf"]})
+    fields = sorted(set(data["psf"]) | {key[0] for key in data["mtf"]})
     if not fields:
         return None
-    chosen = [fields[0], fields[len(fields) // 2], fields[-1]]
-    figure, axes = plt.subplots(2, 3, figsize=(11.5, 6.6))
+    chosen = list(dict.fromkeys([fields[0], fields[len(fields) // 2], fields[-1]]))
+    unit = "°" if data["unit"] == "deg" else " mm"
+    columns = len(chosen)
+    figure, axes = plt.subplots(2, columns, figsize=(11.5 * columns / 3, 6.6), squeeze=False)
     for index, field in enumerate(chosen):
         ax = axes[0, index]
         for name, dashes, marker in (("Tangential", "-", "o"), ("Sagittal", "--", "s")):
+            if (field, name) not in data["mtf"]:
+                continue
             zf, zv, of, ov = data["mtf"][(field, name)]
             inside = of <= zf[-1]
             ax.plot(
@@ -870,7 +791,7 @@ def diffraction_figure(data: dict, system: str) -> str | None:
                 **{**ZEMAX_MARK, "marker": marker, "ms": 5},
                 label=f"Zemax, {name.lower()}",
             )
-        style(ax, "Cycles/mm", "MTF", f"{field:g}°: MTF")
+        style(ax, "Cycles/mm", "MTF", f"{field:g}{unit}: MTF")
         ax = axes[1, index]
         if field in data["psf"]:
             theirs, mine, pitch_um = data["psf"][field]
@@ -883,7 +804,9 @@ def diffraction_figure(data: dict, system: str) -> str | None:
             column = np.unravel_index(np.argmax(theirs), theirs.shape)[1]
             values = theirs[:, column] / peak[0]
             ax.plot(marks[::3], values[::3], **{**ZEMAX_MARK, "ms": 4}, label="Zemax")
-        style(ax, "y (µm)", "Intensity / peak", f"{field:g}°: Huygens PSF through the peak")
+        else:
+            ax.text(0.5, 0.5, "no Huygens PSF compared", ha="center", transform=ax.transAxes)
+        style(ax, "y (µm)", "Intensity / peak", f"{field:g}{unit}: Huygens PSF through the peak")
     figure.tight_layout()
     return save(figure, f"zemax_{system}_diffraction")
 
@@ -920,10 +843,14 @@ def main(design_dir: Path) -> None:
             if system not in FIELD_SYSTEMS:
                 continue
             results[system], data = compare_fields(design_dir, system, source, work)
-            results["figs"][f"{system}_fields"] = field_figure(data, system)
+            if "scan" in data:
+                results["figs"][f"{system}_fields"] = field_figure(data, system)
             figure = diffraction_figure(data, system)
             if figure:
                 results["figs"][f"{system}_diffraction"] = figure
+        if "own_fields_afocal" in systems:
+            results["own_fields_afocal"], figure = compare_afocal(design_dir, source, work)
+            results["figs"]["own_fields_afocal"] = figure
     path = optiland_output.OUT / "zemax_comparison.json"
     path.write_text(json.dumps(results, indent=1) + "\n", encoding="utf-8")
     print("wrote", path)

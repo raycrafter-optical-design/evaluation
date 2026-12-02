@@ -98,7 +98,7 @@ def not_working_html(design: dict) -> str:
         return ""
     lis = "".join(
         f"<li><b>{item['what']}</b> {item['detail']} <i>Cause: {item['cause']}</i> "
-        f"{upstream_links_html(item['issue'])}</li>"
+        f"{upstream_links_html(item['issue']) if item['issue'] else ''}</li>"
         for item in items
     )
     return (
@@ -121,13 +121,14 @@ def navigation_html(body: str) -> str:
 def meta_html(design: dict, results: dict, run: dict | None) -> str:
     """The row of small facts under the title; ``run`` is our own Zemax run, if any."""
     wavelengths = ", ".join(f"{w:g}" for w in results["wavelengths_um"])
+    unit = "°" if results.get("field_unit", "deg") == "deg" else " mm"
     fields = ", ".join(f"{f:g}" for f in results["fields_deg"])
     parts = [
         f"optiland <b>{html.escape(design['optiland_version'])}</b>",
         f"λ <b>{wavelengths} µm</b>",
         f"Zemax <b>{html.escape(design['zemax_version'])}</b>" + (" (file)" if run else ""),
         f"EPD <b>{results['EPD_mm']:g} mm</b>",
-        f"fields <b>{fields}°</b>",
+        f"fields <b>{fields}{unit}</b>",
         "run <b>$GENERATED</b>",
     ]
     if run:

@@ -1,8 +1,8 @@
 {
  "versions": {
   "optiland": "0.6.3",
-  "raycrafter": "0.0.8.dev53+gd6957363f",
-  "raycrafter_commit": "d6957363fe92080218c794902193cc36c74dcb35"
+  "raycrafter": "0.0.8.dev61+ga0aec916e",
+  "raycrafter_commit": "a0aec916ee0c2ad2d1aa22052c8d3e0f48195773"
  },
  "raycrafter_branch": "dev (not the release on PyPI)",
  "import_notes": [
@@ -13,6 +13,7 @@
  ],
  "own_fields": {
   "system": "own_fields",
+  "field_unit": "deg",
   "effective_focal_length_mm": {
    "zemax": 2310.1827980782678,
    "raycrafter": 2296.772454546277
@@ -22,28 +23,62 @@
    "raycrafter": 124.82458992099332
   },
   "chief_ray_height_worst_difference_mm": 0.0021725128610703415,
+  "fields": [
+   {
+    "field_deg": 0.0,
+    "ray_fan_worst_difference_mm": 0.00041353884838835064
+   },
+   {
+    "field_deg": 4.0,
+    "ray_fan_worst_difference_mm": 0.0005088551587197898
+   },
+   {
+    "field_deg": 6.0,
+    "ray_fan_worst_difference_mm": 0.0007408812377933671
+   },
+   {
+    "field_deg": 8.0,
+    "ray_fan_worst_difference_mm": 0.0016144353031899428
+   },
+   {
+    "field_deg": 12.0,
+    "ray_fan_worst_difference_mm": NaN
+   },
+   {
+    "field_deg": -8.0,
+    "ray_fan_worst_difference_mm": 0.0016144353031901648
+   },
+   {
+    "field_deg": -10.0,
+    "ray_fan_worst_difference_mm": NaN
+   },
+   {
+    "field_deg": 10.0,
+    "ray_fan_worst_difference_mm": NaN
+   }
+  ],
   "rms_spot_mm": {
    "field_deg": [
     0.0,
-    0.6,
-    1.2,
+    0.6000000000000001,
+    1.2000000000000002,
     1.7999999999999998,
-    2.4,
+    2.4000000000000004,
     3.0,
     3.5999999999999996,
-    4.2,
-    4.8,
-    5.3999999999999995,
+    4.199999999999999,
+    4.800000000000001,
+    5.4,
     6.0,
-    6.6,
+    6.6000000000000005,
     7.199999999999999,
-    7.8,
-    8.4,
+    7.800000000000001,
+    8.399999999999999,
     9.0,
-    9.6,
+    9.600000000000001,
     10.2,
-    10.799999999999999,
-    11.4,
+    10.8,
+    11.399999999999999,
     12.0
    ],
    "zemax": [
@@ -93,40 +128,6 @@
     NaN
    ]
   },
-  "fields": [
-   {
-    "field_deg": 0.0,
-    "ray_fan_worst_difference_mm": 0.00041353884838835064
-   },
-   {
-    "field_deg": 4.0,
-    "ray_fan_worst_difference_mm": 0.0005088551587197898
-   },
-   {
-    "field_deg": 6.0,
-    "ray_fan_worst_difference_mm": 0.0007408812377933671
-   },
-   {
-    "field_deg": 8.0,
-    "ray_fan_worst_difference_mm": 0.0016144353031899428
-   },
-   {
-    "field_deg": 12.0,
-    "ray_fan_worst_difference_mm": NaN
-   },
-   {
-    "field_deg": -8.0,
-    "ray_fan_worst_difference_mm": 0.0016144353031901648
-   },
-   {
-    "field_deg": -10.0,
-    "ray_fan_worst_difference_mm": NaN
-   },
-   {
-    "field_deg": 10.0,
-    "ray_fan_worst_difference_mm": NaN
-   }
-  ],
   "other_wavelengths": [],
   "vignetting": {
    "angles_deg": [

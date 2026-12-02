@@ -1,0 +1,157 @@
+{
+ "versions": {
+  "optiland": "0.6.3"
+ },
+ "figs": {
+  "layout": "figs/layout.png",
+  "rms_spot": "figs/rms_spot.png",
+  "spots": "figs/spots.png"
+ },
+ "zmx": "Paraxial-NA0.15-f50mm-n1.52-30mm.ZMX",
+ "wavelengths_um": [
+  0.587
+ ],
+ "primary_um": 0.587,
+ "fields_deg": [
+  0.0,
+  5.0
+ ],
+ "field_unit": "mm",
+ "EPD_mm": 15.0,
+ "surfaces_zemax": 5,
+ "surfaces_optiland": 5,
+ "lens_table": [
+  {
+   "zemax": 0,
+   "comment": "",
+   "type": "STANDARD",
+   "radius_mm": null,
+   "thickness_mm": null,
+   "glass": "",
+   "diam_mm": 0.0,
+   "diam_is_automatic": true,
+   "clear_aperture_mm": null,
+   "is_stop": false,
+   "optiland_radius_mm": null,
+   "is_mirror": false
+  },
+  {
+   "zemax": 1,
+   "comment": "",
+   "type": "STANDARD",
+   "radius_mm": null,
+   "thickness_mm": 50.0,
+   "glass": "",
+   "diam_mm": 7.5,
+   "diam_is_automatic": true,
+   "clear_aperture_mm": null,
+   "is_stop": true,
+   "optiland_radius_mm": null,
+   "is_mirror": false
+  },
+  {
+   "zemax": 2,
+   "comment": "",
+   "type": "PARAXIAL",
+   "radius_mm": null,
+   "thickness_mm": 30.85390356155,
+   "glass": "",
+   "diam_mm": 12.5,
+   "diam_is_automatic": true,
+   "clear_aperture_mm": null,
+   "is_stop": false,
+   "optiland_radius_mm": null,
+   "is_mirror": false
+  },
+  {
+   "zemax": 3,
+   "comment": "",
+   "type": "STANDARD",
+   "radius_mm": null,
+   "thickness_mm": 30.0,
+   "glass": "___BLANK",
+   "diam_mm": 30.0,
+   "diam_is_automatic": false,
+   "clear_aperture_mm": 30.0,
+   "is_stop": false,
+   "optiland_radius_mm": null,
+   "is_mirror": false
+  },
+  {
+   "zemax": 4,
+   "comment": "",
+   "type": "STANDARD",
+   "radius_mm": null,
+   "thickness_mm": 0.0,
+   "glass": "",
+   "diam_mm": 5.006278591059,
+   "diam_is_automatic": true,
+   "clear_aperture_mm": null,
+   "is_stop": false,
+   "optiland_radius_mm": null,
+   "is_mirror": false
+  }
+ ],
+ "wavefront": {
+  "works": false,
+  "error": "ValueError: No valid ray samples found for chief-ray wavefront."
+ },
+ "EFL_mm": 50.0,
+ "semi_diameter_check": [
+  {
+   "excluded_reason": null,
+   "zemax_surface": 1,
+   "optiland_surface": 1,
+   "comment": "",
+   "zemax_mm": 7.5,
+   "optiland_mm": 7.500000000000001
+  },
+  {
+   "excluded_reason": null,
+   "zemax_surface": 2,
+   "optiland_surface": 2,
+   "comment": "",
+   "zemax_mm": 12.5,
+   "optiland_mm": 12.5
+  },
+  {
+   "excluded_reason": null,
+   "zemax_surface": 4,
+   "optiland_surface": 4,
+   "comment": "",
+   "zemax_mm": 5.006278591059,
+   "optiland_mm": 5.006275331787651
+  }
+ ],
+ "transmission_vs_field": {
+  "field_deg": [
+   0.0,
+   5.0
+  ],
+  "fraction": [
+   1.0,
+   1.0
+  ]
+ },
+ "spot_reference": {
+  "kind": "airy",
+  "label": "Airy radius",
+  "radius_um": 2.413839198457741,
+  "image_NA": 0.14834045293024462
+ },
+ "field_scan": [
+  {
+   "field_deg": 0.0,
+   "rms_um": 3.3539855576412467,
+   "chief_y_mm": 0.0,
+   "rays_reaching_image": 1801
+  },
+  {
+   "field_deg": 5.0,
+   "rms_um": 3.353985557641281,
+   "chief_y_mm": 5.0,
+   "rays_reaching_image": 1801
+  }
+ ],
+ "glb": "model.glb"
+}

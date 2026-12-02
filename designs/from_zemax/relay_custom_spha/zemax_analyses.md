@@ -41,11 +41,6 @@ ignored (`system.json`), and they are greyed out in the Lens Data Editor.
 - **Field analyses:** one field, on axis.
 - **MTF, PSF and focus scans:** the image plane is far from any focus.
 
-## Suggested tolerances (to settle when the Zemax numbers are in)
+## Tolerances
 
-| Quantity | Match | Partial |
-|---|---|---|
-| Index of refraction | 1e-6 | 1e-4 |
-| Ray positions at the stop | 1e-6 mm | 1e-3 mm |
-| EFL | 1e-6 of the value | 0.1 % |
-| RMS wavefront, Zernike coefficients | 0.001 waves | 0.01 waves |
+The page's verdicts use the tolerances every design uses (`evaluation_tools/pages/tolerances.py`).
