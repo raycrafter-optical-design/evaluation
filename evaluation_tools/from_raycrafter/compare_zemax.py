@@ -116,6 +116,9 @@ def project_surfaces(project: dict) -> list[dict[str, Any]]:
         own = element.get("surfaces") or [
             {"radius_mm": None, "thickness_after_mm": 0.0, "material_after": "air", "conic": 0.0}
         ]
+        # An aperture in air has no part, only the diameter of its opening.
+        diameter = element.get("part", element)
+        diameter = diameter.get("clear_diameter_mm", diameter.get("diameter_mm"))
         thicknesses = [each["thickness_after_mm"] for each in own[:-1]]
         materials = [each["material_after"] for each in own[:-1]]
         radii = [each["radius_mm"] for each in own]
@@ -135,7 +138,7 @@ def project_surfaces(project: dict) -> list[dict[str, Any]]:
                     "thickness_mm": thickness,
                     "material": "" if material == "air" else material,
                     "conic": conic,
-                    "semi_diameter_mm": element["part"]["clear_diameter_mm"] / 2,
+                    "semi_diameter_mm": diameter / 2,
                 }
             )
     return rows
@@ -598,6 +601,8 @@ def write_readme(design_dir: Path, figures: dict[str, str]) -> None:
         "| `figs/spots.png` | Spot diagrams about the chief ray, both programs |",
         "| `figs/ray_differences.png` | Rays both traced: worst difference at the image |",
     ]
+    if "ray_differences" not in figures:  # a stopped-down design (``cut_beam``)
+        lines = [line for line in lines if "ray_differences" not in line]
     rest = [name for name in figures if name not in ("layout", "spots", "ray_differences")]
     lines += [
         f"| `{figures[name]}` | RayCrafter's own plot, with Zemax's points over it |"
@@ -614,7 +619,14 @@ def compare_design(design_dir: Path) -> Path:
         problems.append("the Zemax output is of another export")
     if problems:
         raise SystemExit(f"{design_dir.name}: " + "; ".join(problems))
-    comparison = Comparison(design_dir)
+    # Imported here: ``cut_beam`` builds on this module.
+    from evaluation_tools.from_raycrafter import cut_beam
+
+    settings = cut_beam.cut_beam_settings(design_dir)
+    if settings is None:
+        comparison = Comparison(design_dir)
+    else:
+        comparison = cut_beam.CutBeamComparison(design_dir, settings)
     (design_dir / OUTPUT).mkdir(exist_ok=True)
     results = comparison.results()
     results["figs"] = comparison.figures()

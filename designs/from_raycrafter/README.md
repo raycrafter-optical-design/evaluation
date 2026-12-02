@@ -1,7 +1,12 @@
 # Designs made in RayCrafter
 
 Each folder here is evidence that RayCrafter exports a design as a Zemax file that gives, in Zemax,
-the numbers RayCrafter gives. Zemax (OpticStudio 24.1.3) was first run on all eight on 2026-12-01.
+the numbers RayCrafter gives. Zemax (OpticStudio 24.1.3) was first run on eight of them on 2026-12-01.
+
+`stopped_down_beam_focus` and `stopped_down_beam_relay` (not yet run in Zemax) are regression
+tests of edge cases RayCrafter once got wrong (raycrafter #129, #193). An aperture leaves a small
+part of the beam, so they are compared by `from_raycrafter/cut_beam.py`, which also runs
+RayCrafter's autofocus or Collimate again.
 
 ```
 <name>/

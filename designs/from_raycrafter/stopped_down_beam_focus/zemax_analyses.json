@@ -1,0 +1,36 @@
+{
+ "zmx": "stopped_down_beam_focus.zmx",
+ "as_exported": {
+  "field_type": "Angle",
+  "fields_y": [
+   0
+  ],
+  "afocal_image_space": false,
+  "wavelengths_um": [
+   0.555
+  ],
+  "aperture_type": "EntrancePupilDiameter",
+  "aperture_value": 10.0
+ },
+ "sampling": {
+  "ray_rings": 100,
+  "fft_pupil": "S_256x256",
+  "skip": [
+   "field_curvature_distortion_f_tan",
+   "field_curvature_distortion_f_theta",
+   "grid_distortion",
+   "rms_spot_vs_field",
+   "rms_wavefront_vs_field",
+   "strehl_vs_field"
+  ],
+  "wavefront_map": "S_64x64",
+  "huygens_pupil": "S_128x128",
+  "huygens_image": "S_128x128",
+  "huygens_image_delta_um": 0.0,
+  "mtf_max_per_mm": 0.0,
+  "focus_range_mm": 15.0
+ },
+ "cut_beam": {
+  "solve": "autofocus"
+ }
+}

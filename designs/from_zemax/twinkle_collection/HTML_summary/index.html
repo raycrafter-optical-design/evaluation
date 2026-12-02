@@ -37,7 +37,7 @@
   <p class="lede">The fluorescence collection optics of the TWINKLE microscope, compared with our own Zemax run at its eight fields: a fold mirror, an achromat pair, a dichroic, a filter, an aspheric condenser and a 2.5 mm detector aperture. Optiland and RayCrafter differ from Zemax by up to 0.01 mm at the detector, and 0.6% in focal length, all from one cause: their data for the condenser's B270 glass differ from Zemax's by 1.1e-4. With Zemax's index, Optiland's rays agree to 3e-7 mm. Both stop the same rays as Zemax, to 4 in 10088, except RayCrafter, which leaves out the detector aperture.</p>
   <div class="meta">
     <span>optiland <b>0.6.3</b></span>
-    <span>RayCrafter dev <b>6dd7caf8</b></span>
+    <span>RayCrafter dev <b>b0c649ec</b></span>
     <span>λ <b>0.546074 µm</b></span>
     <span>Zemax <b>OpticStudio 22.2.1</b> (file)</span>
     <span>EPD <b>18.4 mm</b></span>
@@ -77,7 +77,7 @@
 <section id="verdict-raycrafter">
   <h2>RayCrafter against Zemax</h2>
   <div class="callout warn"><strong class="h">This is RayCrafter's development branch</strong>
-  <p>Tested at commit <a href="https://github.com/raycrafter-optical-design/raycrafter/commit/6dd7caf888e1839c6081bc08af8dc885ed2a800a">6dd7caf8</a> of <code>dev</code>, not the release on PyPI.</p></div>
+  <p>Tested at commit <a href="https://github.com/raycrafter-optical-design/raycrafter/commit/b0c649ec7a71ed3a386f34645fb981dcd5b8b2a0">b0c649ec</a> of <code>dev</code>, not the release on PyPI.</p></div>
 
   <p>RayCrafter's image plane is flat, so the rows below are on a system with a flat image.</p>
   <div class="tally"><div><b style="color:var(--ok)">0</b><span>matching</span></div><div><b style="color:var(--warn)">0</b><span>partial</span></div><div><b style="color:var(--bad)">5</b><span>failing</span></div></div>
@@ -87,7 +87,7 @@
     <tr><td>Focal length and f-number</td><td class="num">0.5805 %</td><td class="num">0.0001 / 0.1 %</td><td><span class="chip bad">Fail</span></td></tr>
     <tr><td>Chief ray at the image, every field<span class="src">Fields where no ray gets through are left out</span></td><td class="num">0.002173 mm</td><td class="num">1e−06 / 0.001 mm</td><td><span class="chip bad">Fail</span></td></tr>
     <tr><td>Ray fan (tangential), every field<span class="src">Fields where no ray gets through are left out</span></td><td class="num">0.001614 mm</td><td class="num">1e−06 / 0.001 mm</td><td><span class="chip bad">Fail</span></td></tr>
-    <tr><td>RMS spot against field<span class="src">Zemax&#x27;s RMS counts the rays the apertures stop as well; RayCrafter&#x27;s counts the light that gets through. They differ where the beam is clipped</span></td><td class="num">69.12 %</td><td class="num">0.1 / 2 %</td><td><span class="chip bad">Fail</span></td></tr>
+    <tr><td>RMS spot against field<span class="src">Zemax&#x27;s RMS counts the rays the apertures stop as well; RayCrafter&#x27;s counts the light that gets through. They differ where the beam is clipped</span></td><td class="num">95.65 %</td><td class="num">0.1 / 2 %</td><td><span class="chip bad">Fail</span></td></tr>
     <tr><td>Share of the light that gets through<span class="src">Against Zemax&#x27;s own rays. RayCrafter leaves out apertures in air, the detector&#x27;s among them (raycrafter #22)</span></td><td class="num">0.08153</td><td class="num">0.01 / 0.05</td><td><span class="chip bad">Fail</span></td></tr>
   </tbody></table></div>
   <details><summary>What RayCrafter said when it imported the file</summary><ul><li>3 lens(es) are not in the catalogue and were named &quot;Imported lens N&quot;.</li><li>Surface 1 has a 20 mm round aperture in air. RayCrafter does not import that yet, so it was left out; none of the file&#x27;s rays reach its edge.</li><li>Surface 16 has a 5 mm round aperture in air. RayCrafter does not import that yet, so it was left out; none of the file&#x27;s rays reach its edge.</li><li>The fold mirror at surface 10 (&quot;DICHROIC MIRROR&quot;) has no aperture, only a semi-diameter of 22.8384 mm, at which Zemax does not block rays. It is round and was enlarged to 47.5 mm across so that none of the file&#x27;s own rays is blocked.</li></ul></details>
