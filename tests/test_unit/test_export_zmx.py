@@ -111,6 +111,23 @@ def test_a_new_export_sets_the_old_one_and_its_zemax_output_aside(design, monkey
     assert (aside / export_record.ZEMAX_OUTPUT_FOLDER / "run.json").exists()
 
 
+def test_the_zemax_layouts_are_set_aside_with_their_export(design, monkeypatch):
+    in_use = load_json(design / export_record.RECORD_FILE)["versions"]
+    monkeypatch.setattr(export_zmx, "pinned_versions", lambda: in_use)
+    pretend_zemax_was_run(design)
+    layouts = design / "Zemax_layouts"
+    layouts.mkdir()
+    (layouts / "layouts.json").write_text("{}", encoding="utf-8")
+    image_z_mm = load_json(next(design.glob("*.raycrafter")))["image_z_mm"]
+    change_the_design(design, "image_z_mm", image_z_mm + 1.0)
+
+    export_zmx.export_design(design)
+
+    assert not layouts.exists()
+    (aside,) = (design / export_zmx.SUPERSEDED_FOLDER).iterdir()
+    assert (aside / "Zemax_layouts" / "layouts.json").exists()
+
+
 def test_a_change_that_is_not_exported_keeps_the_file_zemax_was_run_on(design, monkeypatch):
     in_use = load_json(design / export_record.RECORD_FILE)["versions"]
     monkeypatch.setattr(export_zmx, "pinned_versions", lambda: in_use)

@@ -10,7 +10,7 @@ RayCrafter does the exporting. The ``.zmx`` goes beside the ``.raycrafter``, und
 with ``zmx_export.json`` (see ``export_record.py``).
 
 A design whose export has not changed is left alone. If it has, and Zemax has been run on the old
-one, the old export, its record and its Zemax output are first moved together to
+one, the old export, its record, its Zemax output and layout pictures are first moved to
 ``superseded/<commit>_<fingerprint>/``: a Zemax output is only of the file it was made from.
 """
 
@@ -35,6 +35,7 @@ from evaluation_tools.from_raycrafter.export_record import (
     write_record,
     zemax_output_is_stale,
 )
+from evaluation_tools.from_raycrafter.folds import LAYOUTS_FOLDER
 from evaluation_tools.versions import versions
 
 SUPERSEDED_FOLDER = "superseded"
@@ -115,13 +116,15 @@ def pinned_versions() -> dict[str, str]:
 
 
 def set_old_export_aside(design_dir: Path) -> Path:
-    """Move an export that Zemax was run on, its record and the Zemax output to ``superseded/``."""
+    """Move an export that Zemax was run on, its record, the Zemax output and the pictures of
+    Zemax's layout (which are of that export too) to ``superseded/``."""
     record = load_json(design_dir / RECORD_FILE)
     name = f"{record['versions']['raycrafter_commit'][:8]}_{record['zmx_sha256'][:8]}"
     folder = design_dir / SUPERSEDED_FOLDER / name
     folder.mkdir(parents=True)
-    for moved in (record["zmx"], RECORD_FILE, ZEMAX_OUTPUT_FOLDER):
-        (design_dir / moved).rename(folder / moved)
+    for moved in (record["zmx"], RECORD_FILE, ZEMAX_OUTPUT_FOLDER, LAYOUTS_FOLDER):
+        if (design_dir / moved).exists():  # the layouts only of folded designs, once saved
+            (design_dir / moved).rename(folder / moved)
     return folder
 
 

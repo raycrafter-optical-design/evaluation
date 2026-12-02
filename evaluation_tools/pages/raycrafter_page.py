@@ -26,6 +26,7 @@ from evaluation_tools.pages.raycrafter_sections import (
     tested_html,
     zemax_layouts_html,
 )
+from evaluation_tools.pages.rows import failed
 from evaluation_tools.pages.zemax_run import figure_html, largest_of, row, table_html
 
 FRAME_PATH = Path(__file__).with_name("page_wrapper.html")
@@ -211,6 +212,30 @@ def mirror_rows(mirrors: dict | None) -> list[dict]:
             tolerances.PRESCRIPTION_LENGTH,
         )
     ]
+    if "outline_not_compared" in mirrors:
+        rows.append(
+            not_given(
+                "Fold mirrors: half widths of the outline",
+                f"Not compared: {mirrors['outline_not_compared']}",
+            )
+        )
+    if mirrors.get("outline_missing_surfaces"):
+        rows.append(
+            failed(
+                "Fold mirrors: half widths of the outline",
+                "no aperture recorded",
+                f"Surfaces {mirrors['outline_missing_surfaces']} are not in Zemax_layouts/"
+                "layouts.json: its surface numbers are not those of the .zmx",
+            )
+        )
+    if mirrors.get("outline_no_aperture"):
+        rows.append(
+            not_given(
+                "Fold mirrors: half widths of some outlines",
+                "Not compared: Zemax holds no rectangular or circular aperture on surfaces "
+                f"{mirrors['outline_no_aperture']}",
+            )
+        )
     if "outline_worst_difference_mm" in mirrors:
         rows.append(
             row(
