@@ -89,7 +89,7 @@
 <section id="verdict-raycrafter">
   <h2>RayCrafter against Zemax</h2>
   <div class="callout warn"><strong class="h">This is RayCrafter's development branch</strong>
-  <p>Tested at commit <a href="https://github.com/raycrafter-optical-design/raycrafter/commit/6dd7caf888e1839c6081bc08af8dc885ed2a800a">6dd7caf8</a> of <code>dev</code>, not the release on PyPI.</p></div>
+  <p>Tested at commit <a href="https://github.com/raycrafter-optical-design/raycrafter/commit/b0c649ec7a71ed3a386f34645fb981dcd5b8b2a0">b0c649ec</a> of <code>dev</code>, not the release on PyPI.</p></div>
 
   <p>RayCrafter's image plane is flat, so the rows below are on a system with a flat image.</p>
   <div class="tally"><div><b style="color:var(--ok)">7</b><span>matching</span></div><div><b style="color:var(--warn)">1</b><span>partial</span></div><div><b style="color:var(--bad)">2</b><span>failing</span></div></div>
@@ -438,7 +438,7 @@ uv run python -m evaluation_tools.build_summary                # regenerates all
   <p><code>load_system.py</code> holds the thin-lens patch and the unfolding step. <code>analyze_smod45.py</code> runs every Optiland analysis, <code>analyze_raycrafter.py</code> asks RayCrafter (pinned in <code>pyproject.toml</code>) for its numbers, and <code>build_summary.py</code> writes this page.</p>
 </section>
 
-<footer>Generated 2026-12-02. Optiland 0.6.3; RayCrafter 0.0.8.dev86+g6dd7caf88 (commit 6dd7caf888, with Optiland 0.6.3). Zemax values come from the exported plots in <code>Authors_reference_output/</code>.</footer>
+<footer>Generated 2026-12-02. Optiland 0.6.3; RayCrafter 0.0.8.dev92+gb0c649ec7 (commit b0c649ec7a, with Optiland 0.6.3). Zemax values come from the exported plots in <code>Authors_reference_output/</code>.</footer>
 </main>
 </div>
 

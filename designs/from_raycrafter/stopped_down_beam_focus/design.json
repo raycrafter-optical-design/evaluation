@@ -1,0 +1,11 @@
+{
+ "name": "stopped_down_beam_focus",
+ "title": "Stopped-down beam: autofocus",
+ "summary": "A 10 mm beam at 555 nm cut to 1.001 mm by an aperture 5 mm in front of an ideal 50 mm lens, with the image plane 10 mm behind the focus. RayCrafter's autofocus once sent it 1 mm behind the lens (raycrafter #129).",
+ "raycrafter_project": "stopped_down_beam_focus.raycrafter",
+ "zmx": "stopped_down_beam_focus.zmx",
+ "wavelengths_um": [
+  0.555
+ ],
+ "lede": "A beam cut to a tenth of its width, once sent by RayCrafter's autofocus to 1 mm behind the lens. Run again, autofocus now agrees with Zemax (150 mm). Not working: RayCrafter's spot radius, RMS spot and divergence are 2.5 to 3 % smaller than Zemax's, as it finds the edge of the opening only roughly."
+}

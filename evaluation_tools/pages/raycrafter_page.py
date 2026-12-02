@@ -19,6 +19,7 @@ from evaluation_tools.differences import largest, worst_absolute, worst_relative
 from evaluation_tools.from_raycrafter.export_record import RECORD_FILE
 from evaluation_tools.pages import tolerances
 from evaluation_tools.pages.comparison import tally_counts
+from evaluation_tools.pages.cut_beam_rows import cut_beam_rows
 from evaluation_tools.pages.output import write_page
 from evaluation_tools.pages.zemax_run import figure_html, largest_of, row, table_html
 
@@ -121,6 +122,10 @@ def verdict_rows(results: dict) -> list[dict]:
             tolerances.PRESCRIPTION_CURVATURE,
             "Curvature in 1/mm",
         ),
+    ]
+    if "cut_beam" in results:  # its rays cannot be paired one by one with Zemax's
+        return rows + first_order_rows(results["first_order"]) + cut_beam_rows(results["cut_beam"])
+    rows += [
         row(
             "Rays at the image, ray by ray: position",
             largest_of(fields, "ray_position_worst_difference_mm"),
@@ -468,6 +473,47 @@ def figures_html(figures: dict[str, str], field_labels: list[str]) -> str:
     )
 
 
+def rays_html(results: dict) -> str:
+    """The section on the rays: paired one by one, or for a stopped-down design only shown."""
+    figures = results["figs"]
+    spots = figure_html("raycrafter_analysis", figures["spots"], SPOTS_CAPTION)
+    if "cut_beam" in results:
+        return f"""<section id="rays">
+  <h2>Rays</h2>
+  <p>An aperture stops all but a small part of the beam. Zemax traces a dense hexapolar pupil, of
+  which only the middle gets through; RayCrafter fits its pattern to the opening. The rays are
+  therefore not paired.{AFOCAL_RAYS if results["afocal"] else ""}</p>
+{spots}
+</section>
+"""
+    differences = figure_html(
+        "raycrafter_analysis", figures["ray_differences"], RAY_DIFFERENCES_CAPTION
+    )
+    return f"""<section id="rays">
+  <h2>Rays</h2>
+  <p>Both programs trace a hexapolar pupil, with the first point of each ring at +x, so the rays
+  that both trace can be paired one by one: RayCrafter's spot diagram (6 rings) with Zemax's ray trace
+  (10 rings).{AFOCAL_RAYS if results["afocal"] else ""}</p>
+  <div class="pair">
+{spots}
+{differences}
+  </div>
+</section>
+"""
+
+
+def plots_html(results: dict, labels: list[str]) -> str:
+    """RayCrafter's own plots; a stopped-down design has none beyond its diagram and spot."""
+    if "cut_beam" in results:
+        return ""
+    return f"""<section id="plots">
+  <h2>RayCrafter's own plots</h2>
+  <p>What RayCrafter's window and report draw, with Zemax's points over them (open markers).</p>
+{figures_html(results["figs"], labels)}
+</section>
+"""
+
+
 def body_html(design_dir: Path, design: dict, results: dict, rows: list[dict]) -> str:
     """Every section of the page."""
     record = load_json(design_dir / RECORD_FILE)
@@ -499,23 +545,8 @@ def body_html(design_dir: Path, design: dict, results: dict, rows: list[dict]) -
     <figcaption>RayCrafter's own ray diagram.</figcaption></figure>
 </section>
 
-<section id="rays">
-  <h2>Rays</h2>
-  <p>Both programs trace a hexapolar pupil, with the first point of each ring at +x, so the rays
-  that both trace can be paired one by one: RayCrafter's spot diagram (6 rings) with Zemax's ray trace
-  (10 rings).{AFOCAL_RAYS if results["afocal"] else ""}</p>
-  <div class="pair">
-{figure_html("raycrafter_analysis", figures["spots"], SPOTS_CAPTION)}
-{figure_html("raycrafter_analysis", figures["ray_differences"], RAY_DIFFERENCES_CAPTION)}
-  </div>
-</section>
-
-<section id="plots">
-  <h2>RayCrafter's own plots</h2>
-  <p>What RayCrafter's window and report draw, with Zemax's points over them (open markers).</p>
-{figures_html(figures, labels)}
-</section>
-
+{rays_html(results)}
+{plots_html(results, labels)}
 <section id="lens-data">
   <h2>Lens data</h2>
   <p>The radius and thickness in the project file beside the radius Zemax holds, with Zemax's

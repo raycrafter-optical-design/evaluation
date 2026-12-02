@@ -68,11 +68,13 @@ evaluation_tools/
     export_zmx.py            writes the .zmx (or --check)
     export_record.py         ties the .zmx to its .raycrafter; also a pre-commit hook
     compare_zemax.py         RayCrafter against our Zemax run of the export
+    cut_beam.py              the same for a stopped-down beam, whose rays cannot be paired, and
+                             RayCrafter's autofocus or Collimate run again
   pages/                   comparison.py (verdicts from tolerances), zemax_run.py (verdicts and
                            plots against our own Zemax run), zemax_run_cases.py (rows only some
                            designs have), rows.py, tolerances.py, bespoke_page.py, generic_page.py,
                            raycrafter_curved.py (RayCrafter failing on a curved image),
-                           raycrafter_page.py, landing.py, redirects.py, upstream_links.py,
+                           raycrafter_page.py, cut_beam_rows.py, landing.py, redirects.py, upstream_links.py,
                            page_wrapper.html
 
 designs/from_zemax/<name>/

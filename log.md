@@ -92,3 +92,11 @@ file and the failure is shown prominently; adjusted systems are extra (CLAUDE.md
 prominent").
 **Why:** Rob: the TWINKLE pages compared RayCrafter only on an image made flat, which hid that it
 fails on the curved image of the file (raycrafter #191).
+
+## 2026-12-02: RayCrafter's fixed edge cases become designs compared with Zemax
+**Decision:** a RayCrafter bug in an edge case gets a design in `designs/from_raycrafter/` that
+Zemax verifies, and RayCrafter's solve is run again on it. First two: a stopped-down beam
+(autofocus, Collimate), with their own comparison (`cut_beam.py`) and tolerances
+`CUT_BEAM_SIZE` and `COLLIMATED_DIVERGENCE`. Rob runs Zemax, at releases.
+**Why:** Rob: public, and clear about what works and what does not, and shows drift. Their rays
+cannot be paired with Zemax's, as RayCrafter fits its pattern to the opening.

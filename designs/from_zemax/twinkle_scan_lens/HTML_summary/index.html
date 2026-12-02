@@ -37,7 +37,7 @@
   <p class="lede">The galvo and scan lens of the TWINKLE excitation path on their own, compared with our own Zemax run. Optiland traces every ray at every galvo angle where Zemax does, to rounding error, and gives the same OPD. Its grid distortion and field curvature are wrong after the fold, and it refuses wavefronts with the galvo tilted. RayCrafter (dev) fails on the file as authored: its image is flat and the file's is curved. Only with the image made flat does it agree on rays, distortion and wavefront; its one-wavelength MTF does not match even then.</p>
   <div class="meta">
     <span>optiland <b>0.6.3</b></span>
-    <span>RayCrafter dev <b>6dd7caf8</b></span>
+    <span>RayCrafter dev <b>b0c649ec</b></span>
     <span>λ <b>0.92 µm</b></span>
     <span>Zemax <b>OpticStudio 22.2.1</b> (file)</span>
     <span>EPD <b>4.39 mm</b></span>
@@ -88,7 +88,7 @@
 <section id="verdict-raycrafter">
   <h2>RayCrafter against Zemax</h2>
   <div class="callout warn"><strong class="h">This is RayCrafter's development branch</strong>
-  <p>Tested at commit <a href="https://github.com/raycrafter-optical-design/raycrafter/commit/6dd7caf888e1839c6081bc08af8dc885ed2a800a">6dd7caf8</a> of <code>dev</code>, not the release on PyPI.</p></div>
+  <p>Tested at commit <a href="https://github.com/raycrafter-optical-design/raycrafter/commit/b0c649ec7a71ed3a386f34645fb981dcd5b8b2a0">b0c649ec</a> of <code>dev</code>, not the release on PyPI.</p></div>
   <div class="callout"><strong class="h">RayCrafter fails on this file as authored</strong>
   <p>The image surface is curved. RayCrafter's image is flat, so away from the axis its results are not Zemax's (<a href="https://github.com/raycrafter-optical-design/raycrafter/issues/191">raycrafter #191</a>). At 9.9° the RMS spot is 20.9 µm in RayCrafter and 5.16 µm in Zemax.</p></div>
   <h3>The image curved, as in the file</h3>

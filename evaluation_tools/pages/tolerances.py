@@ -83,6 +83,21 @@ FIRST_ORDER = Tolerance(
     1e-4, 0.1, "%", "Paraxial quantities have no sampling error; only rounding should differ."
 )
 
+CUT_BEAM_SIZE = Tolerance(
+    1,
+    2,
+    "%",
+    "Different rays in a small opening: Zemax's 10 rings through it give its size to 0.5%; 2% is "
+    "visible on a plot.",
+)
+COLLIMATED_DIVERGENCE = Tolerance(
+    1,
+    50,
+    "µrad",
+    "Ideal lenses at the confocal gap leave no divergence; 1 µrad is rounding, and 50 µrad is a "
+    "gap wrong by about 0.1 mm here.",
+)
+
 # ----------------------------------------------------------- wavefront and PSF ---
 WAVES = Tolerance(
     1e-3, 1e-2, "waves", "λ/1000 is rounding; λ/100 is well below the λ/14 of a diffraction limit."
