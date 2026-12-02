@@ -13,7 +13,7 @@ import numpy as np
 
 from evaluation_tools.from_zemax.zemax_settings import OUTPUT_FOLDER, angle_label
 
-RAY_COLUMNS = ("px", "py", "X", "Y", "Z", "L", "M", "N", "opd")
+RAY_COLUMNS = ("px", "py", "X", "Y", "Z", "L", "M", "N", "opd", "vignetteCode")
 
 
 def reference_folder(design_dir: Path) -> Path:

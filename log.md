@@ -41,3 +41,10 @@ Numbers of Optiland and RayCrafter are compared with the same Zemax run, in sepa
 fingerprints. pytest exports again and compares; a pre-commit hook and `make_zemax_reference.py`
 check the fingerprints. Rob asked for one folder and for no drift.
 **Why:** a Zemax run on a stale export would be evidence for the wrong design, unnoticed.
+
+## 2026-12-02: Zemax's own consistency is checked before it scores a tool
+**Decision:** for every field, the RMS of Zemax's own traced rays (weighed by area) is set beside
+Zemax's RMS operand. Where they differ by more than 10% (so far only SMOD4.5, up to 46%), the
+operand is not used to score a tool, and the page says so.
+**Why:** a "fail" against Zemax should mean the tool is wrong. Both numbers are Zemax's, so where
+they disagree neither can be the reference.

@@ -131,7 +131,8 @@ def meta_html(design: dict, results: dict, run: dict | None) -> str:
     ]
     if run:
         versions = run["versions"]
-        parts.insert(1, f"RayCrafter dev <b>{versions['raycrafter_commit'][:8]}</b>")
+        if "raycrafter_commit" in versions:
+            parts.insert(1, f"RayCrafter dev <b>{versions['raycrafter_commit'][:8]}</b>")
         parts.append(f"Zemax <b>{html.escape(versions['opticstudio'])}</b> (our run)")
     return "\n".join(f"    <span>{part}</span>" for part in parts)
 
@@ -158,7 +159,10 @@ def build_design(design_dir: Path) -> dict:
     frame = FRAME_PATH.read_text(encoding="utf-8")
     page = (
         frame.replace("@@TITLE@@", html.escape(design["title"]))
-        .replace("@@TOOLS@@", "Optiland and RayCrafter (dev)" if run else "Optiland")
+        .replace(
+            "@@TOOLS@@",
+            "Optiland and RayCrafter (dev)" if run and "raycrafter_counts" in run else "Optiland",
+        )
         .replace("@@ZEMAX_SOURCE@@", OUR_RUN_SOURCE if run else AUTHORS_SOURCE)
         .replace("@@LEDE@@", design["lede"])
         .replace("@@META@@", meta_html(design, results, run))
@@ -173,5 +177,7 @@ def build_design(design_dir: Path) -> dict:
     (design_dir / "HTML_summary" / "index.html").write_text(page, encoding="utf-8")
     entry = {"design": design, "counts": counts, "dir_name": design_dir.name}
     if run:
-        entry |= {"counts": run["counts"], "raycrafter_counts": run["raycrafter_counts"]}
+        entry["counts"] = run["counts"]
+        if "raycrafter_counts" in run:
+            entry["raycrafter_counts"] = run["raycrafter_counts"]
     return entry

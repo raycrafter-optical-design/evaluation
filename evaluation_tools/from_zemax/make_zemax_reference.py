@@ -13,7 +13,7 @@ Run by a person on the Windows PC that has OpticStudio (see ``RUN_ZEMAX.md`` in 
 What to do for a design is in its ``zemax_analyses.json``; why is in ``zemax_analyses.md``.
 
 A design is analysed as one or more *systems*, each in a folder of its own. Designs made in Zemax
-(``designs/from_zemax/``) have up to four:
+(``designs/from_zemax/``) have one or more of:
 
 ``as_authored``
     The file exactly as it is, in every one of its configurations.
@@ -24,6 +24,8 @@ A design is analysed as one or more *systems*, each in a folder of its own. Desi
     Zemax's field analyses (field curvature, distortion, RMS against field) have fields to scan.
 ``field_sweep_flat_image``
     As ``field_sweep``, with a flat image surface.
+``own_fields``
+    For a file that has fields of its own: untouched, at those fields.
 
 Designs made in RayCrafter (``designs/from_raycrafter/``) have one:
 
@@ -63,7 +65,6 @@ from evaluation_tools.from_raycrafter.export_record import RECORD_FILE  # noqa: 
 from evaluation_tools.from_zemax.zemax_settings import (  # noqa: E402
     FIELD_UNITS,
     OUTPUT_FOLDER,
-    PRIMARY,
     angle_label,
     beam_analyses,
     chosen_configurations,
@@ -73,6 +74,7 @@ from evaluation_tools.from_zemax.zemax_settings import (  # noqa: E402
     list_plan,
     load_settings,
     planned_systems,
+    wavelength_number,
     without_folder,
 )
 
@@ -152,6 +154,7 @@ class Run:
 
     def __init__(self, zos: Any, oss: Any, output: Path, settings: dict[str, Any]) -> None:
         self.zos, self.oss, self.output, self.settings = zos, oss, output, settings
+        self.wavelength = wavelength_number(settings["sampling"])
         self.failed: list[str] = []
         self.warnings: list[str] = []
         self.written: list[str] = []
@@ -236,7 +239,7 @@ def read_surfaces(run: Run) -> list[dict[str, Any]]:
             lambda: str(surface.SemiDiameterCell.GetSolveData().Type)
         )
         row["aperture_type"] = read_cell(lambda: str(surface.ApertureData.CurrentType))
-        row["index"] = read_cell(lambda number=number: run.operand("INDX", number, PRIMARY))
+        row["index"] = read_cell(lambda number=number: run.operand("INDX", number, run.wavelength))
         rows.append(row)
     return rows
 
@@ -329,8 +332,11 @@ def normalised_fields(system: dict[str, Any]) -> list[tuple[float, float, float,
 # --------------------------------------------------------------------------------------------
 
 
-def trace_pupil(run: Run, hx: float, hy: float, surface: int | str) -> list[dict[str, Any]]:
-    """Trace the standard pupil grid of one field to a surface (its own axes)."""
+def trace_pupil(
+    run: Run, hx: float, hy: float, surface: int | str, wavelength: int | None = None
+) -> list[dict[str, Any]]:
+    """Trace the standard pupil grid of one field to a surface (its own axes), at the
+    wavelength analysed unless another is given."""
     from zospy.tools.batch_raytrace import BatchRayTraceNormUnpol
 
     px, py = hexapolar_pupil(run.settings["sampling"]["ray_rings"])
@@ -339,7 +345,7 @@ def trace_pupil(run: Run, hx: float, hy: float, surface: int | str) -> list[dict
         hy=[hy] * len(px),
         px=px,
         py=py,
-        wavelength=PRIMARY,
+        wavelength=run.wavelength if wavelength is None else wavelength,
         surface=surface,
         opd_mode="CurrentAndChief" if surface == "Image" else "None",
     ).run(run.oss)
@@ -371,28 +377,30 @@ def extent(rows: Iterable[dict[str, Any]]) -> dict[str, Any]:
     }
 
 
-def beam_numbers(run: Run, hx: float, hy: float) -> dict[str, Any]:
-    """First-order, chief-ray and whole-beam numbers of one field, as the system is now.
+def beam_numbers(run: Run, hx: float, hy: float, wavelength: int | None = None) -> dict[str, Any]:
+    """First-order, chief-ray and whole-beam numbers of one field, as the system is now, at
+    the wavelength analysed unless another is given.
 
     Zemax gives the spots of a system with afocal image space as angles, in the unit its
     ``spot.txt`` names, so those columns are not called ``_mm``.
     """
     afocal = bool(run.oss.SystemData.Aperture.AFocalImageSpace)
     image = run.oss.LDE.NumberOfSurfaces - 1
+    wave = run.wavelength if wavelength is None else wavelength
     row: dict[str, Any] = {}
     for key, name in FIRST_ORDER_OPERANDS:
-        row[key] = run.attempt(f"operand {name}", lambda name=name: run.operand(name, 0, PRIMARY))
+        row[key] = run.attempt(f"operand {name}", lambda name=name: run.operand(name, 0, wave))
     for key, name in CHIEF_RAY_OPERANDS:
         row[key] = run.attempt(
             f"operand {name}",
-            lambda name=name: run.operand(name, image, PRIMARY, hx, hy, 0.0, 0.0),
+            lambda name=name: run.operand(name, image, wave, hx, hy, 0.0, 0.0),
         )
     for key, name in BEAM_OPERANDS:
         if afocal and key.startswith("rms_spot"):
             key = key.replace("_mm", "_afocal_units")
         row[key] = run.attempt(
             f"operand {name}",
-            lambda name=name: run.operand(name, QUADRATURE_RINGS, PRIMARY, hx, hy),
+            lambda name=name: run.operand(name, QUADRATURE_RINGS, wave, hx, hy),
         )
     return row
 
@@ -541,8 +549,8 @@ def open_design(run: Run, source: Path) -> dict[str, Any]:
         raise SystemExit(f"Zemax did not load {source}: it has no surfaces.")
     system = read_system(run)
     check_glasses(system["surfaces"])
-    if not system["wavelengths_um"][PRIMARY - 1]["primary"]:
-        raise SystemExit(f"Wavelength {PRIMARY} is not the primary one in {source.name}.")
+    if not system["wavelengths_um"][run.wavelength - 1]["primary"]:
+        raise SystemExit(f"Wavelength {run.wavelength} is not the primary one in {source.name}.")
     return system
 
 
@@ -690,12 +698,14 @@ def check_as_expected(run: Run, system: dict[str, Any]) -> None:
             run.warn(f"as_exported: {key} is {value}; the design says {expected[key]}")
 
 
-def do_as_exported(run: Run, source: Path) -> None:
-    """The file RayCrafter exported, untouched, at its own fields."""
-    name = "as_exported"
+def do_own_fields(run: Run, source: Path, name: str) -> None:
+    """The file untouched, at its own fields; an exported one is checked to be as expected."""
     LOG.info("==== %s", name)
     system = open_design(run, source)
-    check_as_expected(run, system)
+    if name == "as_exported":
+        check_as_expected(run, system)
+    elif [field["y"] for field in system["fields"]] != run.settings[name]["fields_y"]:
+        run.warn(f"{name}: the fields are {system['fields']}")
     run.write_json(f"{name}/system.json", system)
     run.attempt(
         f"{name} prescription",
@@ -711,6 +721,29 @@ def do_as_exported(run: Run, source: Path) -> None:
         surfaces += located or []
     run.attempt(f"{name} surfaces", lambda: run.write_csv(f"{name}/surfaces.csv", surfaces))
     do_fields(run, name, system)
+
+
+def scan_fields(run: Run, relative: str, largest: float, unit: str, wavelength: int) -> None:
+    """Numbers along y, from the axis to the largest field, at one wavelength."""
+    scan = []
+    for point in range(FIELD_SCAN_POINTS):
+        hy = point / (FIELD_SCAN_POINTS - 1)
+        numbers = beam_numbers(run, 0.0, hy, wavelength)
+        scan.append({f"field_y_{unit}": hy * largest, **numbers})
+    run.attempt(relative, lambda: run.write_csv(relative, scan))
+
+
+def trace_fields(run: Run, name: str, system: dict[str, Any], wavelength: int) -> None:
+    """The rays of every field at the image, at one wavelength."""
+    rays: list[dict[str, Any]] = []
+    for number, (_, _, hx, hy) in enumerate(normalised_fields(system), start=1):
+        traced = run.attempt(
+            f"{name} field {number} wavelength {wavelength} rays",
+            lambda hx=hx, hy=hy: trace_pupil(run, hx, hy, "Image", wavelength),
+        )
+        rays += [{"field": number, **ray} for ray in traced or []]
+    relative = f"{name}/rays_at_image_wavelength_{wavelength}.csv"
+    run.attempt(relative, lambda: run.write_csv(relative, rays))
 
 
 def do_fields(run: Run, name: str, system: dict[str, Any]) -> None:
@@ -734,11 +767,11 @@ def do_fields(run: Run, name: str, system: dict[str, Any]) -> None:
 
     largest = max(abs(row[f"field_y_{unit}"]) for row in numbers)
     if largest > 0:  # otherwise there is only the axis, and nothing to scan
-        scan = []
-        for point in range(FIELD_SCAN_POINTS):
-            hy = point / (FIELD_SCAN_POINTS - 1)
-            scan.append({f"field_y_{unit}": hy * largest, **beam_numbers(run, 0.0, hy)})
-        run.attempt(f"{name} field scan", lambda: run.write_csv(f"{name}/field_scan.csv", scan))
+        scan_fields(run, f"{name}/field_scan.csv", largest, unit, run.wavelength)
+        for wave in run.settings["sampling"].get("scan_wavelengths", []):
+            scan_fields(run, f"{name}/field_scan_wavelength_{wave}.csv", largest, unit, wave)
+    for wave in run.settings["sampling"].get("scan_wavelengths", []):
+        trace_fields(run, name, system, wave)
 
     write_analyses(run, name, field_analyses(run.settings["sampling"]))
     for number, (_, y, _, _) in enumerate(normalised_fields(system), start=1):
@@ -811,7 +844,8 @@ def do_design(zos: Any, oss: Any, design_dir: Path, settings: dict[str, Any], ou
         "as_authored_flat_image": lambda: do_as_authored(run, source, "as_authored_flat_image"),
         "field_sweep": lambda: do_field_sweep(run, source, "field_sweep"),
         "field_sweep_flat_image": lambda: do_field_sweep(run, source, "field_sweep_flat_image"),
-        "as_exported": lambda: do_as_exported(run, source),
+        "own_fields": lambda: do_own_fields(run, source, "own_fields"),
+        "as_exported": lambda: do_own_fields(run, source, "as_exported"),
     }
     for name in planned_systems(settings):
         run.attempt(f"system {name}", steps[name])

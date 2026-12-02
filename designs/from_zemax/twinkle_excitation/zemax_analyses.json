@@ -1,0 +1,33 @@
+{
+ "zmx": "excitation_twinkle.ZMX",
+ "as_authored": {
+  "angle_surface": 3,
+  "detailed_angles_deg": [
+   -10,
+   -8,
+   -6,
+   -4,
+   -2,
+   0,
+   2,
+   4,
+   6,
+   8,
+   10
+  ]
+ },
+ "sampling": {
+  "ray_rings": 10,
+  "fft_pupil": "S_256x256",
+  "wavefront_map": "S_64x64",
+  "huygens_pupil": "S_256x256",
+  "huygens_image": "S_128x128",
+  "huygens_image_delta_um": 0.05,
+  "mtf_max_per_mm": 1600.0,
+  "focus_range_mm": 0.02,
+  "focus_at_each_beam": true,
+  "skip": [
+   "fft_mtf"
+  ]
+ }
+}

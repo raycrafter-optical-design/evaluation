@@ -79,7 +79,7 @@ development branch (`dev`), not the release on PyPI.
   evaluation_tools.from_zemax.analyze_raycrafter designs/from_zemax/SMOD4.5`. The result then says whether the
   checkout had uncommitted changes. Do not commit such results.
 
-SMOD4.5 and the TWINKLE scan and tube lenses are run so far.
+Every design made in Zemax has been run in Zemax by `make_zemax_reference.py` and compared with both tools.
 
 ## Visit the site
 The [evaluation site lives here](https://raycrafter-optical-design.github.io/evaluation/)

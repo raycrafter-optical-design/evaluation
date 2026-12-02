@@ -1,0 +1,29 @@
+{
+ "zmx": "20260930 SMOD4.5_54SL_250TL.ZMX",
+ "own_fields": {
+  "field_type": "Angle",
+  "fields_y": [
+   0,
+   5,
+   6.5,
+   7,
+   10
+  ]
+ },
+ "sampling": {
+  "wavelength": 2,
+  "scan_wavelengths": [
+   1,
+   2,
+   3
+  ],
+  "ray_rings": 10,
+  "fft_pupil": "S_256x256",
+  "wavefront_map": "S_64x64",
+  "huygens_pupil": "S_256x256",
+  "huygens_image": "S_128x128",
+  "huygens_image_delta_um": 0.05,
+  "mtf_max_per_mm": 1600.0,
+  "focus_range_mm": 0.02
+ }
+}

@@ -13,6 +13,7 @@ from datetime import date
 from pathlib import Path
 
 from evaluation_tools.designs import load_json
+from evaluation_tools.pages import zemax_run
 from evaluation_tools.pages.comparison import (
     evaluate_rows,
     format_value,
@@ -109,9 +110,15 @@ def build_design(design_dir: Path) -> dict:
         counts_by_tool["RayCrafter"] = entry["raycrafter_counts"]
         adjustments = "".join(f"<li>{html.escape(line)}</li>" for line in raycrafter["adjustments"])
 
+    run = zemax_run.build(design_dir)
+    if run:  # our own Zemax run replaces the verdicts read off the authors' plots
+        entry["counts"] = run["counts"]
+        if "raycrafter_counts" in run:
+            entry["raycrafter_counts"] = run["raycrafter_counts"]
     template = (design_dir / "HTML_summary" / "template.html").read_text(encoding="utf-8")
     page = (
-        template.replace("@@TITLE@@", html.escape(design["name"]))
+        template.replace("@@ZEMAX_RUN@@", run["html"] if run else "")
+        .replace("@@TITLE@@", html.escape(design["name"]))
         .replace("@@TALLIES@@", tallies_html(counts_by_tool))
         .replace("@@VERDICT_HEAD@@", verdict_head_html(rows))
         .replace("@@VERDICT_ROWS@@", verdict_rows_html(rows))

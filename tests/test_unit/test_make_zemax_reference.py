@@ -133,7 +133,7 @@ def system_as_read(**changes):
 
 
 def run_as_exported(tmp_path, monkeypatch, settings, system):
-    """Run ``do_as_exported`` with every question to Zemax answered by a stand-in."""
+    """Run ``do_own_fields`` on an exported design with every question to Zemax answered by a stand-in."""
     run = reference.Run(None, None, tmp_path, settings)
     ray = {"px": 0.0, "py": 0.0, "X": 1.0, "Y": 2.0}
     numbers = {"chief_x_mm": 1.0, "chief_y_mm": 2.0}
@@ -143,7 +143,7 @@ def run_as_exported(tmp_path, monkeypatch, settings, system):
     monkeypatch.setattr(reference, "trace_pupil", lambda *_: [dict(ray)])
     monkeypatch.setattr(reference, "surface_rows", lambda run, hx, hy, label: [dict(label)])
     monkeypatch.setattr(reference, "run_analysis", lambda run, name, *_: analyses.append(name))
-    reference.do_as_exported(run, tmp_path / "design.zmx")
+    reference.do_own_fields(run, tmp_path / "design.zmx", "as_exported")
     return run, analyses
 
 
@@ -191,3 +191,27 @@ def test_a_design_whose_export_drifted_is_not_run(tmp_path):
     (tmp_path / "zemax_analyses.json").write_text(settings, encoding="utf-8")
     with pytest.raises(SystemExit, match="no zmx_export.json.*Nothing was analysed"):
         zemax_settings.load_settings(tmp_path)
+
+
+def test_the_wavelength_of_the_settings_is_used_everywhere():
+    path = zemax_settings.find_design("SMOD4.5")
+    sampling = zemax_settings.load_settings(path)["sampling"]
+    analyses = zemax_settings.beam_analyses(sampling, 1) + zemax_settings.field_analyses(sampling)
+    assert {values["Wavelength"] for _, _, values in analyses} == {2}
+    assert zemax_settings.wavelength_number({}) == 1
+
+
+def test_optional_analyses_are_done_only_if_asked_for():
+    plain = dict(
+        fft_pupil="S_64x64",
+        wavefront_map="S_64x64",
+        huygens_pupil="S_32x32",
+        huygens_image="S_32x32",
+        huygens_image_delta_um=1.0,
+        mtf_max_per_mm=1.0,
+        focus_range_mm=1.0,
+    )
+    asked = {**plain, "focus_at_each_beam": True, "relative_illumination": {"RayDensity": 5}}
+    for make in (lambda s: zemax_settings.beam_analyses(s, 1), zemax_settings.field_analyses):
+        names, more = ({each[0] for each in make(s)} for s in (plain, asked))
+        assert names < more

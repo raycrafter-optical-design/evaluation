@@ -10,6 +10,7 @@
   "The fold mirror at surface 4 has no aperture, only a semi-diameter of 3.10605 mm, at which Zemax does not block rays. It is round and was enlarged to 6.6 mm across so that none of the file's own rays is blocked."
  ],
  "field_sweep_flat_image": {
+  "system": "field_sweep_flat_image",
   "effective_focal_length_mm": {
    "zemax": 378.8245356081581,
    "raycrafter": 378.8245356081577
@@ -90,6 +91,86 @@
     0.0007734360549811216
    ]
   },
+  "fields": [
+   {
+    "field_deg": 0.0,
+    "ray_fan_worst_difference_mm": 3.6702879180383255e-08,
+    "mtf_worst_difference": {
+     "tangential": 0.0017681435692176173,
+     "sagittal": 0.0017681435692129543
+    },
+    "all_wavelengths_mtf_worst_difference": {
+     "tangential": 0.0012937406449905209,
+     "sagittal": 0.0012937406449903543
+    },
+    "strehl": {
+     "zemax_huygens": 1.0,
+     "raycrafter": 0.9999999758969046
+    }
+   },
+   {
+    "field_deg": 0.7,
+    "ray_fan_worst_difference_mm": 5.230157240629428e-08,
+    "mtf_worst_difference": {
+     "tangential": 0.12203997795933397,
+     "sagittal": 0.05124204100928054
+    },
+    "all_wavelengths_mtf_worst_difference": {
+     "tangential": 0.001379611836716782,
+     "sagittal": 0.0013401353090889134
+    },
+    "strehl": {
+     "zemax_huygens": 1.0,
+     "raycrafter": 0.9999998308418845
+    }
+   },
+   {
+    "field_deg": 1.4,
+    "ray_fan_worst_difference_mm": 6.789964857029226e-08,
+    "mtf_worst_difference": {
+     "tangential": 0.500269400441916,
+     "sagittal": 0.21429831907884167
+    },
+    "all_wavelengths_mtf_worst_difference": {
+     "tangential": 0.0014979950100733608,
+     "sagittal": 0.0013401333979791152
+    },
+    "strehl": {
+     "zemax_huygens": 1.0,
+     "raycrafter": 0.9999973398871465
+    }
+   },
+   {
+    "field_deg": 2.1,
+    "ray_fan_worst_difference_mm": 8.349552782494201e-08,
+    "mtf_worst_difference": {
+     "none": "empty, with no reason given"
+    },
+    "all_wavelengths_mtf_worst_difference": {
+     "tangential": 0.0014366392914018367,
+     "sagittal": 0.0012737869685089942
+    },
+    "strehl": {
+     "zemax_huygens": 1.0,
+     "raycrafter": 0.9999863472619042
+    }
+   },
+   {
+    "field_deg": 2.8,
+    "ray_fan_worst_difference_mm": 9.90875932416202e-08,
+    "mtf_worst_difference": {
+     "none": "empty, with no reason given"
+    },
+    "all_wavelengths_mtf_worst_difference": {
+     "tangential": 0.0014825900332655073,
+     "sagittal": 0.0013642799145324735
+    },
+    "strehl": {
+     "zemax_huygens": 1.0,
+     "raycrafter": 0.9999566318929031
+    }
+   }
+  ],
   "rms_wavefront_waves": {
    "zemax": [
     2.4678134296639368e-05,
@@ -170,6 +251,7 @@
     0.9999573044568476
    ]
   },
+  "other_wavelengths": [],
   "distortion_worst_difference_percent": {
    "f_tan": 8.154705784333555e-10,
    "f_theta": 1.9494675188372335e-11
@@ -187,87 +269,7 @@
     "worst_difference_mm": 0.014622827603619569,
     "worst_difference_from_axis_mm": 8.313165442613846e-06
    }
-  },
-  "fields": [
-   {
-    "field_deg": 0.0,
-    "mtf_worst_difference": {
-     "tangential": 0.0017681435692176173,
-     "sagittal": 0.0017681435692129543
-    },
-    "all_wavelengths_mtf_worst_difference": {
-     "tangential": 0.0012937406449905209,
-     "sagittal": 0.0012937406449903543
-    },
-    "strehl": {
-     "zemax_huygens": 1.0,
-     "raycrafter": 0.9999999758969046
-    },
-    "ray_fan_worst_difference_mm": 3.6702879180383255e-08
-   },
-   {
-    "field_deg": 0.7,
-    "mtf_worst_difference": {
-     "tangential": 0.12203997795933397,
-     "sagittal": 0.05124204100928054
-    },
-    "all_wavelengths_mtf_worst_difference": {
-     "tangential": 0.001379611836716782,
-     "sagittal": 0.0013401353090889134
-    },
-    "strehl": {
-     "zemax_huygens": 1.0,
-     "raycrafter": 0.9999998308418845
-    },
-    "ray_fan_worst_difference_mm": 5.230157240629428e-08
-   },
-   {
-    "field_deg": 1.4,
-    "mtf_worst_difference": {
-     "tangential": 0.500269400441916,
-     "sagittal": 0.21429831907884167
-    },
-    "all_wavelengths_mtf_worst_difference": {
-     "tangential": 0.0014979950100733608,
-     "sagittal": 0.0013401333979791152
-    },
-    "strehl": {
-     "zemax_huygens": 1.0,
-     "raycrafter": 0.9999973398871465
-    },
-    "ray_fan_worst_difference_mm": 6.789964857029226e-08
-   },
-   {
-    "field_deg": 2.1,
-    "mtf_worst_difference": {
-     "none": "empty, with no reason given"
-    },
-    "all_wavelengths_mtf_worst_difference": {
-     "tangential": 0.0014366392914018367,
-     "sagittal": 0.0012737869685089942
-    },
-    "strehl": {
-     "zemax_huygens": 1.0,
-     "raycrafter": 0.9999863472619042
-    },
-    "ray_fan_worst_difference_mm": 8.349552782494201e-08
-   },
-   {
-    "field_deg": 2.8,
-    "mtf_worst_difference": {
-     "none": "empty, with no reason given"
-    },
-    "all_wavelengths_mtf_worst_difference": {
-     "tangential": 0.0014825900332655073,
-     "sagittal": 0.0013642799145324735
-    },
-    "strehl": {
-     "zemax_huygens": 1.0,
-     "raycrafter": 0.9999566318929031
-    },
-    "ray_fan_worst_difference_mm": 9.90875932416202e-08
-   }
-  ]
+  }
  },
  "figs": {
   "rms_vs_field": "figs/rms_vs_field.png",

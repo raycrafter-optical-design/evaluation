@@ -652,11 +652,29 @@ for fold in (False, True):
 
 ---
 
-## Meanings that differ from Zemax's (not bugs), found with the TWINKLE lenses
+## 25. B270 is a four-decimal table, 1.1e-4 off Zemax's index — CONFIRMED against Zemax
+
+**Tracked in:** no issue yet.
+
+**Upstream:** not searched yet.
+
+**Symptom:** at 0.546074 um, `Material("B270")` gives 1.525100 and Zemax (SCHOTT catalogue, OpticStudio 2024 R1.03) 1.525209. On the TWINKLE collection optics, where the aspheric condenser is B270, rays at the detector move by up to 0.011 mm and the focal length by 0.6% (2296.77 against 2310.18 mm).
+
+**Cause:** Optiland's `glass/schott/misc/B270.yml` is the 1993 Schott data sheet, tabulated to four decimals, and interpolated. Zemax uses a dispersion formula. With Zemax's index put in by hand (an `IdealMaterial`), Optiland's rays agree with Zemax's to 3.4e-7 mm and its focal length to all digits. RayCrafter, built on Optiland, shows the same difference.
+
+## 26. Seidel sums disagree with Zemax's where there is an asphere and two folds — SUSPECTED (cause not located)
+
+**Symptom:** TWINKLE collection optics, own fields: Zemax's S1 to S5 totals are 0.0683, -0.0053, 0.3262, 0.2030 and -2.0510; Optiland's `aberrations.seidels()` gives -0.0647, -0.0240, -0.0832, -0.2030 and 0.0411. Only S4 (Petzval, which the asphere does not change) agrees in size. On the TWINKLE scan and tube lenses (spherical surfaces, one fold) the sizes agree to 5e-7. Not checked yet whether it is the asphere, the second fold, or the floating apertures.
+
+---
+
+## Meanings that differ from Zemax's (not bugs), found with the TWINKLE designs
 
 - **RMS wavefront:** `OPD.rms()` and `RmsWavefrontErrorVsField` keep piston and tilt, and weigh hexapolar rays equally. Zemax's default removes piston and tilt. On the scan lens axis: 0.157 against 0.0730 waves. From Optiland's OPD, with Zemax's meaning: 0.0730.
 - **Strehl:** `FFTPSF` and `HuygensPSF` include light the glass absorbs. The tube lens is perfect to 2.5e-5 waves and gives 0.99817, its glass transmission (0.99817). Divided by it, 1.0000.
 - **RMS spot:** equal weights on hexapolar rings overweight the pupil's edge (8 % on the scan lens at 6 rings).
+- **What an RMS counts:** Zemax's RMS operands and RMS analyses count the rays an aperture stops; Optiland's count only the rays that get through. On the TWINKLE excitation path, whose 1 mm aperture stops 270 of 331 rays, Optiland gives Zemax's RMS through focus to 1e-10 when every ray is counted.
+- **Not Optiland's:** on SMOD4.5, Zemax's own RMS spot operand (`RSCE`) is 27% to 46% below the RMS of Zemax's own traced rays, which Optiland reproduces exactly. Cause not located; possibly how Zemax treats the paraxial (ideal) surface in its operands.
 
 ---
 

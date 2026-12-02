@@ -17,7 +17,7 @@ REPO_ROOT = Path(__file__).resolve().parents[2]
 DESIGNS = [REPO_ROOT / "designs" / kind for kind in ("from_zemax", "from_raycrafter")]
 OUTPUT_FOLDER = "Zemax_reference_output"
 SETTINGS_FILE = "zemax_analyses.json"
-PRIMARY = 1  # wavelength number; the run stops if it is not the file's primary one
+PRIMARY = 1  # wavelength number, unless the settings name another; see ``wavelength_number``
 FIELD_UNITS = {"Angle": "deg", "ObjectHeight": "mm"}  # by Zemax's name of the field type
 
 
@@ -101,9 +101,15 @@ def planned_systems(settings: dict[str, Any]) -> list[str]:
         names.append("field_sweep")
         if settings["field_sweep"].get("also_flat_image"):
             names.append("field_sweep_flat_image")
-    if "as_exported" in settings:
-        names.append("as_exported")
+    for name in ("own_fields", "as_exported"):
+        if name in settings:
+            names.append(name)
     return names
+
+
+def wavelength_number(sampling: dict[str, Any]) -> int:
+    """The wavelength analysed; the run stops if it is not the file's primary one."""
+    return sampling.get("wavelength", PRIMARY)
 
 
 def for_field(value: Any, field: int) -> Any:
@@ -118,7 +124,7 @@ def without_skipped(analyses: list[tuple], sampling: dict[str, Any]) -> list[tup
 
 def beam_analyses(sampling: dict[str, Any], field: int) -> list[tuple[str, str, dict[str, Any]]]:
     """The analyses done for one beam: (file name, Zemax's name, settings)."""
-    one = {"Field": field, "Wavelength": PRIMARY}
+    one = {"Field": field, "Wavelength": wavelength_number(sampling)}
     pupil = {"SampleSize": sampling["fft_pupil"]}
     analyses = [
         (
@@ -150,19 +156,42 @@ def beam_analyses(sampling: dict[str, Any], field: int) -> list[tuple[str, str, 
             },
         ),
     ]
+    if sampling.get("focus_at_each_beam"):
+        analyses += focus_analyses(sampling)
     return without_skipped(analyses, sampling)
+
+
+def rms_settings(sampling: dict[str, Any]) -> dict[str, Any]:
+    """How every RMS is worked out: about the centroid, by Gaussian quadrature."""
+    return {
+        "Wavelength": wavelength_number(sampling),
+        "RayDensity": "RayDens_12",
+        "Method": "GaussQuad",
+        "ReferTo": "Centroid",
+    }
+
+
+def focus_analyses(sampling: dict[str, Any]) -> list[tuple[str, str, dict[str, Any]]]:
+    """RMS spot and RMS wavefront through focus, for the beams of the system as it is."""
+    focus = {
+        **rms_settings(sampling),
+        "FocusDensity": "FocusDens_50",
+        "MinimumFocus": -sampling["focus_range_mm"],
+        "MaximumFocus": sampling["focus_range_mm"],
+    }
+    return [
+        ("rms_spot_vs_focus", "RMSFocus", {**focus, "Data": "SpotRadius"}),
+        ("rms_wavefront_vs_focus", "RMSFocus", {**focus, "Data": "Wavefront"}),
+    ]
 
 
 def field_analyses(sampling: dict[str, Any]) -> list[tuple[str, str, dict[str, Any]]]:
     """The analyses that scan the fields: (file name, Zemax's name, settings)."""
-    wave = {"Wavelength": PRIMARY}
-    rms = {**wave, "RayDensity": "RayDens_12", "Method": "GaussQuad", "ReferTo": "Centroid"}
-    sweep = {**rms, "FieldDensity": "FieldDens_20", "Orientation": "Plus_Y"}
-    focus = {
-        **rms,
-        "FocusDensity": "FocusDens_50",
-        "MinimumFocus": -sampling["focus_range_mm"],
-        "MaximumFocus": sampling["focus_range_mm"],
+    wave = {"Wavelength": wavelength_number(sampling)}
+    sweep = {
+        **rms_settings(sampling),
+        "FieldDensity": "FieldDens_20",
+        "Orientation": "Plus_Y",
     }
     analyses = [
         (
@@ -179,9 +208,12 @@ def field_analyses(sampling: dict[str, Any]) -> list[tuple[str, str, dict[str, A
         ("rms_spot_vs_field", "RMSField", {**sweep, "Data": "SpotRadius"}),
         ("rms_wavefront_vs_field", "RMSField", {**sweep, "Data": "Wavefront"}),
         ("strehl_vs_field", "RMSField", {**sweep, "Data": "StrehlRation"}),  # Zemax's spelling
-        ("rms_spot_vs_focus", "RMSFocus", {**focus, "Data": "SpotRadius"}),
+        focus_analyses(sampling)[0],
         ("seidel", "SeidelCoefficients", {**wave}),
     ]
+    if "relative_illumination" in sampling:
+        values = {**wave, **sampling["relative_illumination"]}
+        analyses.append(("relative_illumination", "RelativeIllumination", values))
     return without_skipped(analyses, sampling)
 
 
@@ -196,7 +228,7 @@ def list_plan(design_dir: Path, settings: dict[str, Any]) -> None:
             values, unit = settings["as_authored"]["detailed_angles_deg"], "deg"
         else:
             print("    scans:", ", ".join(a[0] for a in field_analyses(sampling)))
-            if name == "as_exported":
+            if name in ("own_fields", "as_exported"):
                 values = settings[name]["fields_y"]
                 unit = FIELD_UNITS[settings[name]["field_type"]]
             else:

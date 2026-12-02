@@ -6,12 +6,12 @@
  "wavelengths_um": [
   0.546074
  ],
- "raycrafter": "not compared yet; the dev branch loads the file, without its two apertures in air",
+ "raycrafter": "dev branch compared on the file's own fields; see the page",
  "zemax_version": "OpticStudio 22.2.1",
  "optiland_version": "0.6.3",
  "source": "https://github.com/BrainCOGS/Microscope/tree/b9e40b9a5b3840203f54d78f5532f09e14fbfb07/zemax",
  "analysis": "generic",
- "lede": "The fluorescence collection optics of the TWINKLE microscope: an 18.4 mm entrance pupil, a 45° fold mirror, an achromat pair, a dichroic mirror, a filter, an aspheric condenser and a 2.5 mm detector aperture, for fields up to 12°. Optiland's ray tracing reproduces Zemax's stored semi-diameters and, with the Zemax apertures applied, its relative-illumination roll-off.",
+ "lede": "The fluorescence collection optics of the TWINKLE microscope, compared with our own Zemax run at its eight fields: a fold mirror, an achromat pair, a dichroic, a filter, an aspheric condenser and a 2.5 mm detector aperture. Optiland and RayCrafter differ from Zemax by up to 0.01 mm at the detector, and 0.6% in focal length, all from one cause: their data for the condenser's B270 glass differ from Zemax's by 1.1e-4. With Zemax's index, Optiland's rays agree to 3e-7 mm. Both stop the same rays as Zemax, to 4 in 10088, except RayCrafter, which leaves out the detector aperture.",
  "viewer": true,
  "not_working": []
 }

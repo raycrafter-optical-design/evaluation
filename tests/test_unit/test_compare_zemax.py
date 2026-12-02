@@ -40,3 +40,12 @@ def test_curves_are_named_by_plot_where_several_share_a_file(tmp_path):
     curves = zemax_reference.curves(path)
     assert set(curves) == {"Tangential: 0.92", "Sagittal: 0.92"}
     assert curves["Sagittal: 0.92"][1].tolist() == [3.0]
+
+
+def test_area_weighted_rms_of_a_uniform_disc():
+    from evaluation_tools.from_zemax.compare_optiland import area_weighted_rms
+    from evaluation_tools.from_zemax.zemax_settings import hexapolar_pupil
+
+    px, py = (np.array(v) for v in hexapolar_pupil(40))
+    rays = {"px": px, "py": py, "X": px, "Y": py}  # the spot is the pupil itself
+    assert area_weighted_rms(rays) == pytest.approx(math.sqrt(0.5), rel=2e-3)

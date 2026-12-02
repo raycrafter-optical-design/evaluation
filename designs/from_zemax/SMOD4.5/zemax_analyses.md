@@ -1,0 +1,45 @@
+# Zemax analyses: SMOD4.5 scan system
+
+What Zemax is asked for, why, and which tool each result tests. The settings are in
+`zemax_analyses.json`. A person runs `evaluation_tools/from_zemax/make_zemax_reference.py`, which
+writes `Zemax_reference_output/`. Optiland is tested on its own; RayCrafter (its `dev` branch) has its
+own column and does not stand in for Optiland.
+
+## The design
+
+A galvo scan system: a 4.5 mm beam at 0.85 (primary), 0.94 and 1.10 um, scan lens, beamsplitter cube,
+tube lens, 45 degree fold mirror and an ideal 12.5 mm objective (a paraxial surface). Fields 0, 5, 6.5,
+7 and 10 degrees. NA about 0.64, so an Airy radius of about 0.8 um. What matters: image height (field of view),
+the beams on the back aperture, RMS wavefront and Strehl ratio against field at each wavelength.
+
+## The system
+
+| System | What it is |
+|---|---|
+| `own_fields` | The file untouched, at its own five fields. The image is flat, so both tools are compared on it |
+
+## The analyses
+
+| # | Zemax result | Files in `own_fields/` | Question it answers | Optiland | RayCrafter |
+|---|---|---|---|---|---|
+| A1 | Index of each glass, surface positions | `system.json`, `surfaces.csv` | | yes | no |
+| A2 | Focal length, f-number, pupils | `fields.csv` | Paraxial engine after the fold (issue 2) | yes | EFL, f-number |
+| B1 | 331 rays per field, with OPD, each wavelength | `rays_at_image*.csv` | Ray by ray; OPD through the ideal lens (issues 1, 3) | **main test** | positions |
+| B2 | Rays on every surface, the back aperture (21) among them | `surfaces.csv` | Beams on the back aperture | yes | **plot** (0.85 um) |
+| C1 | RMS spot and RMS wavefront against field, each wavelength | `field_scan_wavelength_*.csv` | The authors' two plots, as numbers | yes | **plot** |
+| C2 | Strehl ratio against field; Huygens PSF | `strehl_vs_field*`, `field_*/huygens_psf*` | | yes | **plot** |
+| C3 | Distortion, grid distortion, field curvature | `field_curvature_distortion_*`, `grid_distortion*` | Issue 24 | yes | **plot** |
+| C4 | MTF | `field_*/fft_mtf*` | raycrafter #169 | yes | **plot** |
+| C5 | Wavefront map, Zernikes, ray and OPD fans | `field_*/` | | yes | ray fan |
+| C6 | RMS spot against focus, +/-0.02 mm | `rms_spot_vs_focus*` | | yes | **plot** |
+| C7 | Seidel coefficients | `seidel.txt` | | yes | no |
+
+`field_scan.csv` and the field folders are at 0.85 um.
+
+## Known beforehand
+
+- The file was saved by OpticStudio 2026 R1 and the Zemax PC has 2024 R1.03. An older version may refuse
+  it or read it differently: `status` in `system.json` and the semi-diameters stored in the file tell.
+- Optiland's wavefront through an ideal lens is wrong off axis (issue 3); RayCrafter corrects for it.
+- The numbers read off the authors' plots stay in `Authors_reference_output/`; exact ones replace
+  them in the verdicts.

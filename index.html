@@ -56,15 +56,15 @@ and each one lists where it stands upstream in
     <div class="card"><h3><a href="designs/from_zemax/SMOD4.5/HTML_summary/index.html">SMOD4.5 scan system</a></h3>
       <p>Galvo scan system: 4.5 mm beam, 54 mm scan lens, 250 mm tube lens, 45° fold mirror and an ideal 12.5 mm objective.</p>
       <p>RayCrafter: compared, on the unfolded file with the ideal objective widened</p>
-      <p class="tally-name">Optiland</p><div class="tally"><div><b style="color:var(--ok)">8</b><span>matching</span></div><div><b style="color:var(--warn)">2</b><span>partial</span></div><div><b style="color:var(--bad)">2</b><span>failing</span></div></div><p class="tally-name">RayCrafter</p><div class="tally"><div><b style="color:var(--ok)">8</b><span>matching</span></div><div><b style="color:var(--warn)">3</b><span>partial</span></div><div><b style="color:var(--bad)">0</b><span>failing</span></div></div></div>
+      <p class="tally-name">Optiland</p><div class="tally"><div><b style="color:var(--ok)">9</b><span>matching</span></div><div><b style="color:var(--warn)">0</b><span>partial</span></div><div><b style="color:var(--bad)">11</b><span>failing</span></div></div><p class="tally-name">RayCrafter</p><div class="tally"><div><b style="color:var(--ok)">7</b><span>matching</span></div><div><b style="color:var(--warn)">1</b><span>partial</span></div><div><b style="color:var(--bad)">2</b><span>failing</span></div></div></div>
     <div class="card"><h3><a href="designs/from_zemax/twinkle_collection/HTML_summary/index.html">TWINKLE collection optics</a></h3>
       <p>Fluorescence collection: 18.4 mm entrance pupil, fold mirror, achromat pair, dichroic mirror, filter, aspheric condenser and a 2.5 mm detector aperture. Fields to 12°.</p>
-      <p>RayCrafter: not compared yet; the dev branch loads the file, without its two apertures in air</p>
-      <p class="tally-name">Optiland</p><div class="tally"><div><b style="color:var(--ok)">4</b><span>matching</span></div><div><b style="color:var(--warn)">1</b><span>partial</span></div><div><b style="color:var(--bad)">0</b><span>failing</span></div></div></div>
+      <p>RayCrafter: dev branch compared on the file&#x27;s own fields; see the page</p>
+      <p class="tally-name">Optiland</p><div class="tally"><div><b style="color:var(--ok)">3</b><span>matching</span></div><div><b style="color:var(--warn)">1</b><span>partial</span></div><div><b style="color:var(--bad)">7</b><span>failing</span></div></div><p class="tally-name">RayCrafter</p><div class="tally"><div><b style="color:var(--ok)">0</b><span>matching</span></div><div><b style="color:var(--warn)">0</b><span>partial</span></div><div><b style="color:var(--bad)">5</b><span>failing</span></div></div></div>
     <div class="card"><h3><a href="designs/from_zemax/twinkle_excitation/HTML_summary/index.html">TWINKLE excitation path</a></h3>
       <p>Two-photon microscope excitation: 4.4 mm beam, galvo, 200 mm relay, scan lens, tube lens, three fold mirrors, dichroic and an ideal objective. 22 galvo angles in the file.</p>
       <p>RayCrafter: the dev branch refuses it: tilted galvos (raycrafter #168, #151)</p>
-      <p class="tally-name">Optiland</p><div class="tally"><div><b style="color:var(--ok)">10</b><span>matching</span></div><div><b style="color:var(--warn)">0</b><span>partial</span></div><div><b style="color:var(--bad)">0</b><span>failing</span></div></div></div>
+      <p class="tally-name">Optiland</p><div class="tally"><div><b style="color:var(--ok)">9</b><span>matching</span></div><div><b style="color:var(--warn)">0</b><span>partial</span></div><div><b style="color:var(--bad)">1</b><span>failing</span></div></div></div>
     <div class="card"><h3><a href="designs/from_zemax/twinkle_scan_lens/HTML_summary/index.html">TWINKLE scan lens (alone)</a></h3>
       <p>Galvo, relay and the scan lens on their own, as a component check of the excitation path. 18 galvo angles in the file.</p>
       <p>RayCrafter: dev branch compared on the flat-image systems; see the page</p>
@@ -119,7 +119,7 @@ and each one lists where it stands upstream in
   feature (ray tracing, footprints, spot size, wavefront, distortion, and so on).</p>
 </section>
 
-<footer>Generated 2026-12-01 by <code>evaluation_tools/build_summary.py</code>.
+<footer>Generated 2026-12-02 by <code>evaluation_tools/build_summary.py</code>.
 <a href="https://github.com/raycrafter-optical-design/evaluation">Source on GitHub</a>.</footer>
 </main>
 </div>

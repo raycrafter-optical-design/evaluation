@@ -1,0 +1,42 @@
+{
+ "zmx": "collection_optics.ZMX",
+ "own_fields": {
+  "field_type": "Angle",
+  "fields_y": [
+   0,
+   4,
+   6,
+   8,
+   12,
+   -8,
+   -10,
+   10
+  ]
+ },
+ "sampling": {
+  "ray_rings": 20,
+  "fft_pupil": "S_64x64",
+  "wavefront_map": "S_64x64",
+  "huygens_pupil": "S_32x32",
+  "huygens_image": "S_32x32",
+  "huygens_image_delta_um": 1.0,
+  "mtf_max_per_mm": 10.0,
+  "focus_range_mm": 2.0,
+  "relative_illumination": {
+   "RayDensity": 50,
+   "FieldDensity": 49
+  },
+  "skip": [
+   "opd_fan",
+   "wavefront_map",
+   "zernike_standard",
+   "fft_mtf",
+   "huygens_psf",
+   "rms_wavefront_vs_field",
+   "strehl_vs_field",
+   "grid_distortion",
+   "field_curvature_distortion_f_tan",
+   "field_curvature_distortion_f_theta"
+  ]
+ }
+}
