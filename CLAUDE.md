@@ -18,7 +18,7 @@ Each thing is written once, so that nothing can drift between this repository an
 - **Two tools, separately:** the Optiland column is Optiland as released (plus the local patches
   needed to run it), the evidence for upstream; the RayCrafter column is what a user gets.
 - **One description per problem:** what was found, with a reproduction and the upstream link, goes
-  in `optiland_issues_found.md`. RayCrafter's `optiland_fix.md` lists only what RayCrafter works
+  in `upstream/optiland_issues_found.md`. RayCrafter's `optiland_fix.md` lists only what RayCrafter works
   around, and links here.
 - **Rob always files reports upstream** (Optiland or any other project: issues, pull requests
   and comments). Agents search for existing reports and draft the text, but never post it.
@@ -42,59 +42,21 @@ Which folder a design is in says what it is evidence for.
 
 # Layout
 
-```
-index.html, style.css      landing page (generated) and the shared style
-evaluation_tools/
-  designs.py               where designs are, by kind
-  versions.py              the Optiland and RayCrafter versions that made a result
-  build_summary.py         builds every page, the landing page and the redirects
-  from_zemax/              code for designs made in Zemax: load_system.py (Zemax file to Optiland,
-                           and the patches), zemax_text.py, analyze_smod45.py, analyze_zmx.py,
-                           analyze_raycrafter.py, optiland_output.py, export_3d.py,
-                           make_zemax_reference.py (runs Zemax; RUN_ZEMAX.md says how),
-                           zemax_reference.py (reads that run), compare_optiland.py and
-                           compare_raycrafter.py (each tool against it)
-                           zemax_settings.py (what that run does for each design)
-  from_raycrafter/         export_zmx.py (writes the .zmx, or --check), export_record.py (ties it to
-                           its .raycrafter), compare_zemax.py (RayCrafter against our Zemax run)
-  pages/                   comparison.py (verdicts), zemax_run.py (verdicts and plots against our
-                           own Zemax run, the same for every design), bespoke_page.py, generic_page.py, raycrafter_page.py, landing.py,
-                           redirects.py, upstream_links.py
-  repro_*.py               short reproductions of Optiland problems, for upstream reports
-
-designs/from_zemax/<name>/
-  *.ZMX, *.ZDA             the design exactly as exported by Zemax
-  design.json              name, description, wavelengths, summary status (feeds the landing page)
-  zemax_analyses.md        the Zemax analyses this design needs, why, and which tool each one tests
-  zemax_analyses.json      the same as settings, read by from_zemax/make_zemax_reference.py
-  Zemax_reference_output/  our own Zemax run (make_zemax_reference.py): what Optiland and RayCrafter
-                           must match; ground truth; never edit
-  Authors_reference_output/ Zemax output that came with the design; also ground truth; never edit
-  raycrafter.json          how the design is set up for RayCrafter, each adjustment with a reason
-  raycrafter_analysis/     RayCrafter's numbers, with the versions used; README.md lists the files
-  optiland_analysis/       our best attempt to match it: png, csv, json, glb, with a README.md
-  HTML_summary/index.html  generated page for this design
-
-designs/from_raycrafter/<name>/
-  <name>.raycrafter        the design, as saved by RayCrafter
-  design.json              as above
-  <name>.zmx               what RayCrafter exported; never edit, write it with export_zmx.py
-  zmx_export.json          fingerprints of both files, and the RayCrafter commit (generated)
-  zemax_analyses.md, .json as above; the settings also say what Zemax should read in the file
-  superseded/              older exports with the Zemax output that belongs to them
-  Zemax_reference_output/  what Zemax gives for that exported .zmx; ground truth; never edit
-  raycrafter_analysis/     RayCrafter against that output (compare_zemax.py); README.md lists files
-  HTML_summary/index.html  generated page for this design
-```
-
-Each address under `designs/<name>/HTML_summary/` is a redirect to the new place
-(`pages/redirects.py`), as other projects' issues link to the old addresses.
+The layout of the repository and of each design's folder is described once, in `README.md`
+("Layout"). Read it before starting work, and keep it up to date in the same commit when you
+add, move or remove a file or module. In short: `designs/from_zemax/` and
+`designs/from_raycrafter/` hold the designs, `evaluation_tools/` the code, `upstream/` the
+Optiland problems and their reproductions, and `log.md` the decisions.
 
 
 # Rules
 
 - **Zemax reference files are ground truth.** Never edit or regenerate them. Values read off a
-  plot (digitised) are labelled as such wherever they are shown.
+  plot (digitised) are labelled as such wherever they are shown. A pre-commit hook
+  (`reference_guard.py`) refuses a commit that modifies or deletes a file in a
+  `*_reference_output/` folder; adding files, and moves into `superseded/`, are allowed. Only when
+  a person has deliberately re-run Zemax over an existing output may it be skipped
+  (`SKIP=reference-output-unchanged git commit`), with the reason in the commit message.
 - **Tables, charts and chips come from files** in `optiland_analysis/`, `raycrafter_analysis/`
   or the `*_reference_output/` folders. Do not type results into them. Explanatory prose in a design's
   `template.html` may quote numbers; re-check them when the analysis is re-run. Status chips (match / partial /
@@ -104,7 +66,7 @@ Each address under `designs/<name>/HTML_summary/` is a redirect to the new place
   `build_summary.py` and commit the result. CI does not build anything.
 - **Optiland** is pinned to the same minor version as RayCrafter. Local patches to Optiland live
   only in `from_zemax/load_system.py`, each with a comment linking the upstream issue. Every problem found
-  goes in `optiland_issues_found.md`.
+  goes in `upstream/optiland_issues_found.md`, with a stand-alone `upstream/repro_*.py` where useful.
 - **Always use the latest RayCrafter.** It is a moving target, so results from an older version
   are of little use. Before running or publishing any RayCrafter analysis, move the pin in
   `pyproject.toml` to the latest commit of the branch RayCrafter is developed on (currently
@@ -150,14 +112,43 @@ Each address under `designs/<name>/HTML_summary/` is a redirect to the new place
 
 # Workflow
 
-- Work directly on `main`. Use a branch and pull request only for risky or experimental work.
-- Before committing, run `uv run pre-commit run --all-files` and `uv run pytest`.
-- Use GitHub issues for substantial bugs and design questions. Reference them in commits.
-- Small changes may be committed and pushed without asking. Ask Rob before creating the GitHub
-  repo, changing Pages settings, adding a design, or deleting anything published (including
-  Claude Artifacts).
+More than one person works here, each with their own coding agent. "The human" below means the
+person you are working with in this session; they approve what needs approval.
+
+- **Branches.** There is only `main`, and GitHub Pages serves it, so whatever is on `main` is
+  published. There is no `dev` branch: nothing is released from here, so it would only make the
+  site lag. Small changes (a typo, a page's wording, a link, a log entry) go straight onto
+  `main` and may be pushed without asking. Anything larger goes on a short-lived branch, named
+  for what it does, with a pull request into `main`; delete the branch once it is merged. Always
+  use a branch and pull request for a change listed under "Review" below.
+- **Before committing**, run `uv run pre-commit run --all-files` and `uv run pytest`.
+- Use GitHub issues for substantial work, bugs and design questions. Reference them in commits
+  and pull requests.
+- **Ask the human** before merging a pull request, adding or removing a design, changing Pages
+  or repository settings, or deleting anything published (including Claude Artifacts).
+- **Hand off.** At the end of substantial work, post a short comment on the issue: what was
+  done, what was tried and rejected (and why), what is left, and the test results. The other
+  person picks up from there.
 - Expect that people may have changed files you recently worked on. Re-read a file before
-  modifying it.
+  modifying it, and `git pull` before starting.
+
+
+# Review
+
+There is no release here to hang a review on, so review is tied to risk. A review is done by the
+other person, or by a fresh coding-agent session that did not write the change (e.g.
+`/code-review`), and its findings are answered before the pull request is merged. Review:
+
+1. **Every pull request**, before it is merged.
+2. **Any change to how a verdict is reached:** tolerances in `comparison.json`, the
+   `pages/comparison.py` and `pages/zemax_run.py` verdict code, `compare_*.py`, and the readers of
+   Zemax output (`zemax_reference.py`, `zemax_text.py`). A mistake there quietly turns a fail into
+   a match, or the reverse, on every page. Give each new or changed tolerance its reason.
+3. **Every upstream report, before it goes to Rob to file.** The reviewer runs the reproduction
+   from scratch, against the released Optiland, and checks that it shows what the report says.
+   A wrong report costs us credibility upstream.
+4. **Every move of the RayCrafter pin.** Review the change in the verdicts rather than the code:
+   for every row that went from match to fail (or back), say why in the pull request.
 
 
 # Running Zemax
@@ -201,4 +192,4 @@ the workflow.
   **Why:** the reason, including alternatives rejected.
   **Supersedes:** (optional) the date and title of the earlier entry.
   ```
-- Ask Rob before logging a decision that he has not made or agreed to.
+- Ask the human you are working with before logging a decision they have not made or agreed to.

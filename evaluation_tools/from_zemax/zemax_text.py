@@ -1,7 +1,7 @@
 """Text-level fixes for Zemax features that Optiland 0.6.3 silently ignores.
 
 Optiland's Zemax reader skips three things the TWINKLE designs rely on. Each has an issue entry
-in ``optiland_issues_found.md``. Here we rewrite the (UTF-8) ``.zmx`` text before it is loaded:
+in ``upstream/optiland_issues_found.md``. Here we rewrite the (UTF-8) ``.zmx`` text before it is loaded:
 
 * ``SCBD``: a tilt/decenter attached to an ordinary surface (the tilted dichroic). We turn it
   into an explicit ``COORDBRK`` surface placed in front of that surface.

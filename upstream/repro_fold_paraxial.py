@@ -8,7 +8,7 @@ unfolded system.
 "fold back" : elements after the mirror have local +z against the beam (what Zemax
               produces with negative thicknesses after a mirror).
 
-Run:  python repro_fold_paraxial.py
+Run:  python upstream/repro_fold_paraxial.py
 """
 
 import warnings

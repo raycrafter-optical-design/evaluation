@@ -1,7 +1,7 @@
 """Links from a page's list of Optiland problems to where each stands upstream.
 
-``evaluation_tools/upstream_issues.json`` says, for each numbered problem in
-``optiland_issues_found.md``, which issues and pull requests in optiland/optiland are about it.
+``upstream/upstream_issues.json`` says, for each numbered problem in
+``upstream/optiland_issues_found.md``, which issues and pull requests in optiland/optiland are about it.
 """
 
 from __future__ import annotations
@@ -11,7 +11,7 @@ import json
 import re
 from pathlib import Path
 
-UPSTREAM_PATH = Path(__file__).resolve().parent.parent / "upstream_issues.json"
+UPSTREAM_PATH = Path(__file__).resolve().parent.parent.parent / "upstream" / "upstream_issues.json"
 
 
 def upstream_links_html(issue_number: str) -> str:

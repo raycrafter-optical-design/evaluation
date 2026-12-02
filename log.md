@@ -48,3 +48,12 @@ Zemax's RMS operand. Where they differ by more than 10% (so far only SMOD4.5, up
 operand is not used to score a tool, and the page says so.
 **Why:** a "fail" against Zemax should mean the tool is wrong. Both numbers are Zemax's, so where
 they disagree neither can be the reference.
+
+## 2026-12-02: No dev branch; pull requests and review for anything that can change a verdict
+**Decision:** only `main`, which Pages publishes. Small changes go straight on; larger ones, and any
+change to verdicts, tolerances, Zemax readers or the RayCrafter pin, on a short-lived branch with a
+pull request reviewed by the other person or a fresh agent. Upstream reports are reviewed by
+re-running the repro. Reference output is guarded by a pre-commit hook. The layout is described in
+README alone. Optiland material moved to `upstream/`. Rob decided, as a collaborator joins.
+**Why:** nothing is released here, so a `dev` branch would only make the site lag. Verdict code is
+where a bug silently misleads every page. Two layout trees had drifted apart.

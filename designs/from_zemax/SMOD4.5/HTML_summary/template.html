@@ -226,7 +226,7 @@
   <p><strong>What is usable now:</strong> on axis, FFT-PSF Strehl is 0.97 at 0.85 µm, 0.94 at 0.94 µm and 0.65 at 1.10 µm. These agree with the on-axis spot sizes. Off axis there are no valid numbers yet.</p>
   <p><strong>Ways to unblock:</strong></p>
   <ul>
-    <li>Fix the thin-lens optical path in optiland (issue 3 in <code>optiland_issues_found.md</code>).</li>
+    <li>Fix the thin-lens optical path in optiland (issue 3 in <code>upstream/optiland_issues_found.md</code>).</li>
     <li>Replace the paraxial objective with a real lens prescription.</li>
     <li>Evaluate the wavefront at the back aperture instead of at the focus.</li>
   </ul>
@@ -295,7 +295,7 @@ $LENS_ROWS
 
 <section id="issues">
   <h2>optiland issues found</h2>
-  <p>Full details, repro code and suggested fixes are in <code>optiland_issues_found.md</code>.</p>
+  <p>Full details, repro code and suggested fixes are in <code>upstream/optiland_issues_found.md</code>.</p>
   <ul class="issue-list">
     <li><b>1. Ideal lens reverses rays after a mirror.</b> optiland's thin-lens model forces rays to travel in +z. After the fold mirror they travel in −z, so they were sent backwards: 10° landed at 2.7 mm instead of 0.47 mm. <span class="chip warn">Patched locally</span></li>
     <li><b>2. Paraxial engine is wrong with a fold mirror.</b> The exit pupil and the reference image height are wrong in the folded file, which breaks distortion and grid distortion. <span class="chip warn">Worked around by unfolding</span></li>
