@@ -17,9 +17,9 @@ accuracy: small numbers that should agree, and first order, linearity and field 
 | System | What it is | Why |
 |---|---|---|
 | `as_authored` | The file untouched, in each of its 6 configurations | Tests reading the file: tilted mirror, pickups, configurations |
-| `as_authored_flat_image` | The same with a flat image surface | RayCrafter's image plane is flat |
+| `as_authored_flat_image` | The same with a flat image surface | A check apart from the curve |
 | `field_sweep` | Galvo straight; the beam tilted by Zemax fields (0, 0.7, 1.4, 2.1 and 2.8 degrees in y) instead | The file has one field, on axis, so Zemax's field analyses have nothing to scan |
-| `field_sweep_flat_image` | The same with a flat image surface | RayCrafter's image plane is flat, so this is the version it can be compared on |
+| `field_sweep_flat_image` | The same with a flat image surface | A check apart from the curve |
 
 To make a field sweep, the configuration with the galvo at 0 degrees is kept, surface 1 is moved
 onto the galvo (thickness 20 to 0 mm) and made the stop. The beam is collimated there, so on axis

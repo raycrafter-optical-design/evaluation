@@ -1,8 +1,8 @@
 {
  "versions": {
   "optiland": "0.6.3",
-  "raycrafter": "0.0.8.dev92+gb0c649ec7",
-  "raycrafter_commit": "b0c649ec7a71ed3a386f34645fb981dcd5b8b2a0",
+  "raycrafter": "0.0.8.dev109+g28c6c4bda",
+  "raycrafter_commit": "28c6c4bda52f613ea258b5c6d6ab216ebe89f743",
   "zospy": "2.2.0",
   "opticstudio": "24.1.3"
  },
@@ -546,11 +546,11 @@
   ],
   "tangential": {
    "worst_difference_mm": 0.0549183613550221,
-   "worst_difference_from_axis_mm": 0.0012562998795557778
+   "worst_difference_from_axis_mm": 0.0012562998795556668
   },
   "sagittal": {
-   "worst_difference_mm": 0.05516508524133601,
-   "worst_difference_from_axis_mm": 0.0002467238863139154
+   "worst_difference_mm": 0.05516508524133584,
+   "worst_difference_from_axis_mm": 0.00024672388631374886
   }
  },
  "figs": {

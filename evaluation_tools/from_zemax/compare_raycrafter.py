@@ -8,10 +8,9 @@ RayCrafter does all its own calculating (``raycrafter.Bench``) and draws its own
 (``Bench.plot``, what its window shows); here Zemax's points are only drawn over them. It is the
 commit of RayCrafter's ``dev`` branch pinned in ``pyproject.toml``, recorded in the result.
 
-RayCrafter's image plane is flat. Where the design's image surface is curved, that is a failure,
-and it is compared and shown as one:
+Where the design's image surface is curved, RayCrafter is compared on it as in the file:
 
-* ``field_sweep``: the image curved, as in the file; RayCrafter imports it flat.
+* ``field_sweep``: the image curved, as in the file.
 * ``as_authored``: the galvo scan as in the file, which RayCrafter's import is tried on.
 
 The other comparisons use flat images, to test everything else:

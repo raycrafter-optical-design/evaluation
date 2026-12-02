@@ -27,9 +27,9 @@
 <header class="top">
   <p class="eyebrow">RayCrafter (dev) vs Zemax</p>
   <h1>Stopped-down relay: Collimate: RayCrafter (dev) against Zemax</h1>
-  <p class="lede">A stopped-down relay on which RayCrafter&#x27;s Collimate once set the gap to 0 mm. It now finds 200 mm, and Zemax&#x27;s rays leave that file collimated. Not working: RayCrafter&#x27;s radius of the light is 2.5 % smaller than Zemax&#x27;s, as it finds the edge of the opening only roughly.</p>
+  <p class="lede">A stopped-down relay on which RayCrafter&#x27;s Collimate once set the gap to 0 mm. It now finds 200 mm, and Zemax&#x27;s rays leave that file collimated. The radius of the light agrees to within 0.5 %; it was 2.5 % small until RayCrafter searched the edge of the opening more finely (raycrafter #197).</p>
   <div class="meta">
-    <span>RayCrafter dev <b>b0c649ec</b></span>
+    <span>RayCrafter dev <b>28c6c4bd</b></span>
     <span>Zemax <b>24.1.3</b></span>
     <span>λ <b>0.555 µm</b></span>
     <span>Zemax run <b>2026-12-02</b></span>
@@ -41,14 +41,14 @@
 <section id="verdict">
   <h2>RayCrafter against Zemax</h2>
   <div class="callout warn"><strong class="h">This is RayCrafter's development branch</strong>
-  <p>RayCrafter at commit <a href="https://github.com/raycrafter-optical-design/raycrafter/commit/b0c649ec7a71ed3a386f34645fb981dcd5b8b2a0">b0c649ec</a> of
+  <p>RayCrafter at commit <a href="https://github.com/raycrafter-optical-design/raycrafter/commit/28c6c4bda52f613ea258b5c6d6ab216ebe89f743">28c6c4bd</a> of
   <code>dev</code>, not the release on PyPI. The <code>.zmx</code> was exported at
   <a href="https://github.com/raycrafter-optical-design/raycrafter/commit/b0c649ec7a71ed3a386f34645fb981dcd5b8b2a0">b0c649ec</a>.</p></div>
   <p>RayCrafter opens the project itself; Zemax (OpticStudio
   24.1.3) the <code>.zmx</code> RayCrafter exported from it.
   So a difference may be in the export, in a calculation, or in what a quantity means. Each row is
   the largest difference over every field (0°).</p>
-  <div class="tally"><div><b style="color:var(--ok)">6</b><span>matching</span></div><div><b style="color:var(--warn)">0</b><span>partial</span></div><div><b style="color:var(--bad)">1</b><span>failing</span></div></div>
+  <div class="tally"><div><b style="color:var(--ok)">7</b><span>matching</span></div><div><b style="color:var(--warn)">0</b><span>partial</span></div><div><b style="color:var(--bad)">0</b><span>failing</span></div></div>
   <div class="scroll"><table>
   <thead><tr><th>Quantity</th><th class="num">Largest difference from Zemax</th><th class="num">Match / partial within</th><th>Result</th></tr></thead>
   <tbody>
@@ -56,8 +56,8 @@
     <tr><td>Surfaces: thicknesses, gaps and semi-diameters<span class="src">The project file against the lens data Zemax holds</span></td><td class="num">0 mm</td><td class="num">1e−09 / 1e−06 mm</td><td><span class="chip ok">Match</span></td></tr>
     <tr><td>Surfaces: curvatures and conics<span class="src">Curvature in 1/mm</span></td><td class="num">0</td><td class="num">1e−12 / 1e−09</td><td><span class="chip ok">Match</span></td></tr>
     <tr><td>Angular magnification (size)<span class="src">Zemax&#x27;s from its paraxial pupils, RayCrafter&#x27;s from real rays; RayCrafter&#x27;s sign says whether the image is inverted</span></td><td class="num">0 %</td><td class="num">0.0001 / 0.1 %</td><td><span class="chip ok">Match</span></td></tr>
-    <tr><td>Radius of the light at the image<span class="src">Zemax 0.5, RayCrafter 0.4875. Zemax: 331 of 30301 rays get through. RayCrafter: 127 rays of a pattern fitted to the opening</span></td><td class="num">2.5 %</td><td class="num">1 / 2 %</td><td><span class="chip bad">Fail</span></td></tr>
-    <tr><td>Divergence at the gap RayCrafter&#x27;s Collimate found<span class="src">Zemax 5.408471e-13, RayCrafter 3.222143e-13. The exported file is saved at that gap, so Zemax&#x27;s rays must leave it collimated</span></td><td class="num">2.19e−13 µrad</td><td class="num">1 / 50 µrad</td><td><span class="chip ok">Match</span></td></tr>
+    <tr><td>Radius of the light at the image<span class="src">Zemax 0.5, RayCrafter 0.49775. Zemax: 331 of 30301 rays get through. RayCrafter: 127 rays of a pattern fitted to the opening</span></td><td class="num">0.4495 %</td><td class="num">1 / 2 %</td><td><span class="chip ok">Match</span></td></tr>
+    <tr><td>Divergence at the gap RayCrafter&#x27;s Collimate found<span class="src">Zemax 5.408471e-13, RayCrafter 4.493686e-13. The exported file is saved at that gap, so Zemax&#x27;s rays must leave it collimated</span></td><td class="num">9.15e−14 µrad</td><td class="num">1 / 50 µrad</td><td><span class="chip ok">Match</span></td></tr>
     <tr><td>Collimate, run again: the gap<span class="src">Zemax 200, RayCrafter 200. Against the gap in the file that Zemax traced</span></td><td class="num">0 mm</td><td class="num">0.0001 / 0.001 mm</td><td><span class="chip ok">Match</span></td></tr>
   </tbody></table></div>
 

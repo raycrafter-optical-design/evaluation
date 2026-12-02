@@ -25,7 +25,7 @@ RayCrafter's rays cannot be paired with Zemax's, as it fits its own pattern to t
 They are on record in `fields.csv` and the RMS analyses; no verdict uses them, as they are not
 sure to sample only the light that gets through.
 
-## Known beforehand
+## The edge of the opening
 
-RayCrafter finds the edge of the opening only to about 1/20 of its width, so sizes measured from
-its rays are a few percent small. The first run confirmed it.
+RayCrafter finds it by probing. In the first comparison (2026-12-02) its sizes were 2.5 to 3 %
+small; with the finer search of raycrafter #197 they agree within 1 %.

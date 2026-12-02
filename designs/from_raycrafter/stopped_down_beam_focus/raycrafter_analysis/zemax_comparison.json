@@ -1,8 +1,8 @@
 {
  "versions": {
   "optiland": "0.6.3",
-  "raycrafter": "0.0.8.dev92+gb0c649ec7",
-  "raycrafter_commit": "b0c649ec7a71ed3a386f34645fb981dcd5b8b2a0",
+  "raycrafter": "0.0.8.dev109+g28c6c4bda",
+  "raycrafter_commit": "28c6c4bda52f613ea258b5c6d6ab216ebe89f743",
   "zospy": "2.2.0",
   "opticstudio": "24.1.3"
  },
@@ -66,15 +66,15 @@
   "raycrafter_rays_through": 127,
   "radius_mm": {
    "zemax": 0.10000000000000012,
-   "raycrafter": 0.09750000000000007
+   "raycrafter": 0.09955050000000011
   },
   "divergence_urad": {
    "zemax": 7094.280867349245,
-   "raycrafter": 6894.072665832712
+   "raycrafter": 7039.050837412127
   },
   "rms_spot_mm": {
    "zemax": 0.07094520837492921,
-   "raycrafter": 0.06894291116568832
+   "raycrafter": 0.07039283362051137
   },
   "best_focus_z_mm": {
    "zemax": 150.0,

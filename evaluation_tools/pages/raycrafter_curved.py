@@ -1,5 +1,5 @@
-"""RayCrafter on a design whose image surface is curved, as in the file: shown as the failure
-it is, above the comparison on a flat image (raycrafter #191)."""
+"""RayCrafter on a design whose image surface is curved, as in the file: shown, with whatever
+fails named first, above the comparison on a flat image (raycrafter #191)."""
 
 from __future__ import annotations
 
@@ -34,18 +34,34 @@ def worst_spot(sweep: dict) -> str:
     )
 
 
-def section_html(raycrafter: dict, table: str, figure_html: Callable[[str, str, str], str]) -> str:
+def verdict_html(rows: list[dict]) -> str:
+    """The heading and first words of the callout: what fails, by name, if anything does."""
+    failing = [row["label"].removeprefix(PREFIX) for row in rows if row["result"] == "fail"]
+    if not failing:
+        return (
+            '<strong class="h">RayCrafter on this file as authored: nothing fails</strong>\n'
+            "  <p>The image surface is curved."
+        )
+    return (
+        '<strong class="h">RayCrafter on this file as authored: failures</strong>\n'
+        f"  <p>The image surface is curved. Failing: {'; '.join(failing)}."
+    )
+
+
+def section_html(
+    raycrafter: dict, rows: list[dict], table: str, figure_html: Callable[[str, str, str], str]
+) -> str:
     """The callout, the plots and the verdict table of the curved image."""
     figures = "\n".join(
         figure_html("raycrafter_analysis", raycrafter["figs"][name], caption)
         for name, caption in FIGURES.items()
         if name in raycrafter["figs"]
     )
+    spot_fails = any(row["result"] == "fail" and "RMS spot" in row["label"] for row in rows)
+    spot = worst_spot(raycrafter[SYSTEM]) if spot_fails else ""
     return (
-        '  <div class="callout"><strong class="h">RayCrafter fails on this file as authored'
-        "</strong>\n  <p>The image surface is curved. RayCrafter's image is flat, so away from "
-        f'the axis its results are not Zemax\'s (<a href="{ISSUE}">raycrafter #191</a>).'
-        f"{worst_spot(raycrafter[SYSTEM])}</p></div>\n"
+        f'  <div class="callout">{verdict_html(rows)} See the table below '
+        f'(<a href="{ISSUE}">raycrafter #191</a>).{spot}</p></div>\n'
         "  <h3>The image curved, as in the file</h3>\n"
         f'  <div class="pair">\n{figures}\n  </div>\n{table}\n'
     )
