@@ -40,15 +40,6 @@ uv run make_zemax_reference.py 100mm_TL_asphere_obj_at_infinity 100mm_TL_biconve
 uv run make_zemax_reference.py Galilean_telescope keplerian_telescope keplerian_telescope_no_eye
 ```
 
-The three SLR lenses (added 2026-12-01, not run yet) name glass catalogues that came with their
-published Zemax files, `OHARA-CALDWELL` and `OHARA-CALDWELL2`. If Zemax cannot find a glass the run
-stops; do not edit the `.zmx`, but say so.
-
-```
-uv run make_zemax_reference.py Nikkor_80mm --list
-uv run make_zemax_reference.py Nikkor_80mm Nikkor_24mm Nikkor_105mm_f1.8
-```
-
 The last two lines take longest (up to 2048 x 2048 pupil points). If it says that a file **has
 changed since the export** or **is not the file that was exported**, nothing is analysed: wait for
 Dropbox, and if it says so again, the design has to be exported again on the other PC. Do not save

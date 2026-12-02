@@ -54,17 +54,8 @@ def test_the_zemax_settings_say_what_the_export_says(design_dir):
     assert [float(value) for value in lines["YFLN"]] == expected["fields_y"]
     assert (lines["FTYP"][6] == "1") == expected["afocal_image_space"]
     assert expected["field_type"] == {"0": "Angle", "1": "ObjectHeight"}[lines["FTYP"][0]]
-    if expected["aperture_type"] == "FloatByStopSize":
-        # The file has no aperture value: the stop's semi-diameter sets the pupil.
-        stop = next(surface for surface in zmx.split("SURF ") if "\n  STOP" in surface)
-        semi_diameter = next(line for line in stop.splitlines() if line.strip().startswith("DIAM "))
-        assert "FLOA" in lines
-        assert float(semi_diameter.split()[1]) == expected["aperture_value"]
-    else:
-        keyword = {"EntrancePupilDiameter": "ENPD", "ObjectSpaceNA": "OBNA"}[
-            expected["aperture_type"]
-        ]
-        assert float(lines[keyword][0]) == expected["aperture_value"]
+    keyword = {"EntrancePupilDiameter": "ENPD", "ObjectSpaceNA": "OBNA"}[expected["aperture_type"]]
+    assert float(lines[keyword][0]) == expected["aperture_value"]
     wavelengths = [line.split()[2] for line in zmx.splitlines() if line.startswith("WAVM")]
     assert len(wavelengths) == len(expected["wavelengths_um"])
     for found, wanted in zip(wavelengths, expected["wavelengths_um"]):
