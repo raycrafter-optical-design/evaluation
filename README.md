@@ -1,21 +1,21 @@
 # evaluation
 
 This repo supports RayCrafter and forms a high level integration test to validate how well do [Optiland](https://github.com/optiland/optiland) (and
-[RayCrafter](https://github.com/raycrafter-optical-design/raycrafter)) reproduce Zemax OpticStudio results. 
-We ultimately want Optiland to reproduce Zemax and have RayCrafter use Optiland as its engine and thereby inherit the accuracy. 
-In practice, at least during early dev, RayCrafter may have some fixes that Optiland has not incorporated yet. 
-Further, RayCrafter may make certain design choices that could cause its results to deviate from Optiland for valid reasons. 
+[RayCrafter](https://github.com/raycrafter-optical-design/raycrafter)) reproduce Zemax OpticStudio results.
+We ultimately want Optiland to reproduce Zemax and have RayCrafter use Optiland as its engine and thereby inherit the accuracy.
+In practice, at least during early dev, RayCrafter may have some fixes that Optiland has not incorporated yet.
+Further, RayCrafter may make certain design choices that could cause its results to deviate from Optiland for valid reasons.
 
 ## Things to develop and/or work on
-1. The model [evaluation site](https://raycrafter-optical-design.github.io/evaluation/) shows shortcomings vs Zemax. Some of these are listed as [Issues that need filing upstream](https://github.com/raycrafter-optical-design/evaluation/issues?q=is%3Aissue+state%3Aopen+label%3AUpstream). These need to be worked though. i.e. File issues or PRs upstream. Then the issue number or PR in the comment that issue. Then we can close them as they get fixed. 
-2. Other issues need fixes in RayCrafter. 
-3. Are the analyses we have done on those models even the best ones? Can we make the website better and improve visual comparison between the two 
+1. The model [evaluation site](https://raycrafter-optical-design.github.io/evaluation/) shows shortcomings vs Zemax. Some of these are listed as [Issues that need filing upstream](https://github.com/raycrafter-optical-design/evaluation/issues?q=is%3Aissue+state%3Aopen+label%3AUpstream). These need to be worked though. i.e. File issues or PRs upstream. Then the issue number or PR in the comment that issue. Then we can close them as they get fixed.
+2. Other issues need fixes in RayCrafter.
+3. Are the analyses we have done on those models even the best ones? Can we make the website better and improve visual comparison between the two
 3. There is milestone looking into [developing objectives that go a little beyond paraxial](https://github.com/raycrafter-optical-design/evaluation/issues/35). That needs work and that work eventually needs validation with Zemax.
 4. There is a milestone looking into [how to get Black Boxes into OptiLand/RayCrafter](https://github.com/raycrafter-optical-design/evaluation/issues/26). That needs to worked on via Zemax then validated using the Zemax BlackBox. e.g. can we get the Cousa Blackbox into OptiLand?
 
 
 ### Final outcome
-We aim to make improvements to Optiland and RayCrafter and eliminate the gap between them Zemax. 
+We aim to make improvements to Optiland and RayCrafter and eliminate the gap between them Zemax.
 
 ---
 
