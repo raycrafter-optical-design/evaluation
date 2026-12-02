@@ -20,7 +20,7 @@ Each thing is written once, so that nothing can drift between this repository an
 - **One description per problem:** what was found, with a reproduction and the upstream link, goes
   in `upstream/optiland_issues_found.md`. RayCrafter's `optiland_fix.md` lists only what RayCrafter works
   around, and links here.
-- **Rob always files reports upstream** (Optiland or any other project: issues, pull requests
+- **The human coder always files reports upstream** (Optiland or any other project: issues, pull requests
   and comments). Agents search for existing reports and draft the text, but never post it.
 - If we find an issue in Optiland (or other upstreams) that has a fairly easy clear fix, you may
   flag as such and suggest we file a PR. Do not act on this until a plan is confirmed.
@@ -144,7 +144,7 @@ other person, or by a fresh coding-agent session that did not write the change (
    `pages/comparison.py` and `pages/zemax_run.py` verdict code, `compare_*.py`, and the readers of
    Zemax output (`zemax_reference.py`, `zemax_text.py`). A mistake there quietly turns a fail into
    a match, or the reverse, on every page. Give each new or changed tolerance its reason.
-3. **Every upstream report, before it goes to Rob to file.** The reviewer runs the reproduction
+3. **Every upstream report, before the human coder files it.** The reviewer runs the reproduction
    from scratch, against the released Optiland, and checks that it shows what the report says.
    A wrong report costs us credibility upstream.
 4. **Every move of the RayCrafter pin.** Review the change in the verdicts rather than the code:
@@ -192,4 +192,3 @@ the workflow.
   **Why:** the reason, including alternatives rejected.
   **Supersedes:** (optional) the date and title of the earlier entry.
   ```
-- Ask the human you are working with before logging a decision they have not made or agreed to.

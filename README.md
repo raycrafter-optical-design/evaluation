@@ -3,8 +3,7 @@
 How well do [Optiland](https://github.com/optiland/optiland) and
 [RayCrafter](https://github.com/raycrafter-optical-design/raycrafter) reproduce Zemax OpticStudio?
 One folder per design, one generated HTML summary per design, and a landing page that lists them.
-The pages are served by GitHub Pages from the repository root:
-[raycrafter-optical-design.github.io/evaluation](https://raycrafter-optical-design.github.io/evaluation/).
+The [evaluation site with the results lives here](https://raycrafter-optical-design.github.io/evaluation/).
 
 Designs are of two kinds, in two folders:
 
@@ -115,6 +114,7 @@ development branch (`dev`), not the release on PyPI.
   evaluation_tools.from_zemax.analyze_raycrafter designs/from_zemax/SMOD4.5`. The result then says whether the
   checkout had uncommitted changes. Do not commit such results.
 
+Every design made in Zemax has been run in Zemax by `make_zemax_reference.py` and compared with both tools.
 
 ## Contributing
 
@@ -133,5 +133,5 @@ In short:
   Its output is never edited; a pre-commit hook refuses changes to it.
 - **Decisions** someone might later ask "why?" about go in `log.md`. Work in progress is tracked
   in GitHub issues, with a short handoff comment at the end of substantial work.
-- **Reports to Optiland** and other projects are filed by Rob. Draft them in the issue that
+- **Reports to Optiland** and other projects are filed by the human coder. Draft them in the issue that
   tracks the problem.
