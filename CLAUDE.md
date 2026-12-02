@@ -135,20 +135,22 @@ person you are working with in this session; they approve what needs approval.
 
 # Review
 
-There is no release here to hang a review on, so review is tied to risk. A review is done by the
-other person, or by a fresh coding-agent session that did not write the change (e.g.
-`/code-review`), and its findings are answered before the pull request is merged. Review:
+Code review is not required for every pull request: it is slow and costly, and CI (lint and
+tests) runs on each one. Instead, review is tied to risk, and the human decides. A review is done
+by the other person, or by a fresh coding-agent session that did not write the change (e.g.
+`/code-review`), and its findings are answered before the pull request is merged.
 
-1. **Every pull request**, before it is merged.
-2. **Any change to how a verdict is reached:** tolerances in `comparison.json`, the
-   `pages/comparison.py` and `pages/zemax_run.py` verdict code, `compare_*.py`, and the readers of
-   Zemax output (`zemax_reference.py`, `zemax_text.py`). A mistake there quietly turns a fail into
-   a match, or the reverse, on every page. Give each new or changed tolerance its reason.
-3. **Every upstream report, before the human coder files it.** The reviewer runs the reproduction
-   from scratch, against the released Optiland, and checks that it shows what the report says.
-   A wrong report costs us credibility upstream.
-4. **Every move of the RayCrafter pin.** Review the change in the verdicts rather than the code:
-   for every row that went from match to fail (or back), say why in the pull request.
+- **Suggest a review when a change is large or significant.** Do not start one yourself: tell
+  the human and let them decide. Suggest it in particular for:
+  - **A change to how a verdict is reached:** tolerances in `comparison.json`, the
+    `pages/comparison.py` and `pages/zemax_run.py` verdict code, `compare_*.py`, and the readers
+    of Zemax output (`zemax_reference.py`, `zemax_text.py`). A mistake there quietly turns a fail
+    into a match, or the reverse, on every page. Give each new or changed tolerance its reason.
+  - **A move of the RayCrafter pin.** Review the change in the verdicts rather than the code:
+    for every row that went from match to fail (or back), say why in the pull request.
+- **Every upstream report is still checked before the human coder files it.** Someone who did not
+  write it runs the reproduction from scratch, against the released Optiland, and checks that it
+  shows what the report says. A wrong report costs us credibility upstream.
 
 
 # Running Zemax

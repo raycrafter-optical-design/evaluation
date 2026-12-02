@@ -7,7 +7,7 @@ In practice, at least during early dev, RayCrafter may have some fixes that Opti
 Further, RayCrafter may make certain design choices that could cause its results to deviate from Optiland for valid reasons.
 
 ## Things to develop and/or work on
-1. The model [evaluation site](https://raycrafter-optical-design.github.io/evaluation/) shows shortcomings vs Zemax. Some of these are listed as [Issues that need filing upstream](https://github.com/raycrafter-optical-design/evaluation/issues?q=is%3Aissue+state%3Aopen+label%3AUpstream). These need to be worked though.
+1. The model [evaluation site](https://raycrafter-optical-design.github.io/evaluation/) shows shortcomings vs Zemax. Some of these are listed as [Issues that need filing upstream](https://github.com/raycrafter-optical-design/evaluation/issues?q=is%3Aissue+state%3Aopen+label%3AUpstream). These need to be worked though. i.e. File issues or PRs upstream. Then the issue number or PR in the comment that issue. Then we can close them as they get fixed.
 2. Other issues need fixes in RayCrafter.
 3. Are the analyses we have done on those models even the best ones? Can we make the website better and improve visual comparison between the two
 3. There is milestone looking into [developing objectives that go a little beyond paraxial](https://github.com/raycrafter-optical-design/evaluation/issues/35). That needs work and that work eventually needs validation with Zemax.
@@ -144,8 +144,9 @@ In short:
   page's text, a link) go straight onto `main`. Anything larger, and any change to how verdicts
   are reached, goes on a short-lived branch with a pull request into `main`; the branch is
   deleted once merged.
-- **Review.** A pull request is reviewed by the other person, or by a fresh coding-agent session
-  that did not write it, before it is merged. `CLAUDE.md` ("Review") says what must be reviewed.
+- **Review.** CI runs on every pull request. A large or significant change (above all, one to how
+  verdicts are reached) is also reviewed by the other person or a fresh coding-agent session, when
+  the human asks; agents suggest it. `CLAUDE.md` ("Review") has the details.
 - **Before committing:** `uv run pre-commit run --all-files` and `uv run pytest`.
 - **Zemax** is run by a person, with `make_zemax_reference.py` (see `CLAUDE.md`, "Running Zemax").
   Its output is never edited; a pre-commit hook refuses changes to it.

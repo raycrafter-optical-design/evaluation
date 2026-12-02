@@ -57,3 +57,11 @@ re-running the repro. Reference output is guarded by a pre-commit hook. The layo
 README alone. Optiland material moved to `upstream/`. Rob decided, as a collaborator joins.
 **Why:** nothing is released here, so a `dev` branch would only make the site lag. Verdict code is
 where a bug silently misleads every page. Two layout trees had drifted apart.
+
+## 2026-12-02: Code review on request, not for every pull request
+**Decision:** pull requests no longer need a review before merging; CI runs on each. Agents suggest
+a review (by the other person or a fresh agent) for a large or significant change, especially to
+verdicts or the RayCrafter pin, and the human decides. Upstream reports are still re-checked.
+**Why:** reviewing every pull request was slow and expensive for the risk. Rob decided.
+**Supersedes:** 2026-12-02, "No dev branch; pull requests and review for anything that can change
+a verdict" (its review part only).
