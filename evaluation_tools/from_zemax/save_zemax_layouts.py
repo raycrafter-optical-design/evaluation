@@ -10,14 +10,14 @@ Run by a person on the Windows PC that has OpticStudio 2024 R1 or later::
     uv run save_zemax_layouts.py            # every folded design made in RayCrafter
 
 Writes ``Zemax_layouts/`` in each design's folder: one ``.png`` per view and ``layouts.json``,
-which records the file drawn and what Zemax holds as each mirror's aperture. The design's
+which records the file drawn, the views saved and what Zemax holds as each mirror's
+aperture. Pictures of an earlier run are removed. The design's
 ``.zmx`` is only opened, never saved.
 """
 
 from __future__ import annotations
 
 import argparse
-import hashlib
 import json
 import logging
 import sys
@@ -29,6 +29,7 @@ from typing import Any
 # This is run as a script, so the repository is not installed.
 sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
 
+from evaluation_tools.from_raycrafter.export_record import fingerprint  # noqa: E402
 from evaluation_tools.from_zemax.make_zemax_reference import (  # noqa: E402
     connect,
     copy_output,
@@ -93,6 +94,18 @@ def save_view(oss: Any, angles: tuple[float, float, float], path: Path) -> None:
         raise RuntimeError(f"Zemax wrote no picture {path.name}")
 
 
+def replace_output(output: Path, destination: Path) -> None:
+    """Make ``destination`` hold what is in ``output`` and nothing older.
+
+    The pictures and ``layouts.json`` of an earlier export are removed first: a view that failed
+    this time must not remain from the last, and be taken for current.
+    """
+    if destination.exists():
+        for old in [*destination.glob("*.png"), destination / "layouts.json"]:
+            old.unlink(missing_ok=True)
+    copy_output(output, destination)
+
+
 def save_layouts(zos: Any, oss: Any, design_dir: Path) -> list[str]:
     """Save every view of one design; return what failed."""
     source = design_dir / load_settings(design_dir)["zmx"]
@@ -102,7 +115,7 @@ def save_layouts(zos: Any, oss: Any, design_dir: Path) -> list[str]:
         output = Path(temporary)
         record: dict[str, Any] = {
             "zmx": source.name,
-            "zmx_sha256": hashlib.sha256(source.read_bytes()).hexdigest(),
+            "zmx_sha256": fingerprint(source),  # as the page checks it: line endings made plain
             "versions": software_versions(zos),
             "views_rotation_deg": VIEWS,
         }
@@ -111,16 +124,18 @@ def save_layouts(zos: Any, oss: Any, design_dir: Path) -> list[str]:
         except Exception:  # noqa: BLE001  (OpticStudio raises .NET exceptions of many kinds)
             LOG.error("FAILED mirror apertures\n%s", traceback.format_exc())
             failed.append("mirror apertures")
+        record["views_saved"] = []
         for name, angles in VIEWS.items():
             try:
                 save_view(oss, angles, (output / f"{name}.png").resolve())
+                record["views_saved"].append(name)
                 LOG.info("  wrote %s.png", name)
             except Exception:  # noqa: BLE001
                 LOG.error("FAILED %s\n%s", name, traceback.format_exc())
                 failed.append(name)
         text = json.dumps(record, indent=1) + "\n"
         (output / "layouts.json").write_text(text, encoding="utf-8", newline="\n")
-        copy_output(output, design_dir / OUTPUT_FOLDER)
+        replace_output(output, design_dir / OUTPUT_FOLDER)
     return failed
 
 

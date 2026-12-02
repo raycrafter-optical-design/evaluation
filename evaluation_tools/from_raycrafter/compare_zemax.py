@@ -289,7 +289,8 @@ class Comparison:
         mirrors = folds.project_mirrors(project)
         if mirrors:
             layouts = folds.zemax_layouts(self.design_dir)
-            result["mirrors"] = folds.compare_mirrors(project, self.system, layouts)
+            note = folds.layouts_problem(self.design_dir)
+            result["mirrors"] = folds.compare_mirrors(project, self.system, layouts, note)
         if self.swept:
             result["scan"] = self.field_scan()
         if self.scan:
