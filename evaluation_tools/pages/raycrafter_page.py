@@ -582,7 +582,7 @@ def build_design(design_dir: Path) -> dict:
         f"RayCrafter dev <b>{versions['raycrafter_commit'][:8]}</b>",
         f"Zemax <b>{html.escape(versions['opticstudio'])}</b>",
         f"λ <b>{', '.join(f'{w:g}' for w in design['wavelengths_um'])} µm</b>",
-        f"run <b>{date.today().isoformat()}</b>",
+        f"Zemax run <b>{html.escape(results['zemax_run'])}</b>",
     ]
     frame = FRAME_PATH.read_text(encoding="utf-8")
     frame = re.sub(
