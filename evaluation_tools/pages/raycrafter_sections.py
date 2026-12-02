@@ -6,8 +6,13 @@ from __future__ import annotations
 import html
 from pathlib import Path
 
-from evaluation_tools.from_raycrafter.export_record import RECORD_FILE, fingerprint
-from evaluation_tools.from_raycrafter.folds import LAYOUTS_FOLDER, zemax_layouts
+from evaluation_tools.from_raycrafter.export_record import RECORD_FILE
+from evaluation_tools.from_raycrafter.folds import (
+    LAYOUTS_FOLDER,
+    MISSING_LAYOUTS,
+    layouts_problem,
+    zemax_layouts,
+)
 from evaluation_tools.pages.zemax_run import figure_html
 
 ISSUES = "https://github.com/raycrafter-optical-design/raycrafter/issues"
@@ -56,16 +61,38 @@ def not_working_html(design: dict, rows: list[dict]) -> str:
 
 def zemax_layouts_html(design_dir: Path, results: dict) -> str:
     """Zemax's 3D layout beside RayCrafter's own, for a folded design whose pictures are of the
-    present export."""
-    layouts = zemax_layouts(design_dir)
-    if layouts is None or "layout_3d" not in results["figs"]:
+    present export.
+
+    Pictures of another export are never shown: a note says so instead. Only the views that
+    ``layouts.json`` lists as saved, and that are in the folder, are shown; a note names the rest.
+    """
+    if "layout_3d" not in results["figs"]:
         return ""
-    if layouts["zmx_sha256"] != fingerprint(design_dir / layouts["zmx"]):
-        raise ValueError(f"{design_dir.name}: the pictures are of another export ({RECORD_FILE})")
-    views = [
-        figure_html(LAYOUTS_FOLDER, f"{name}.png", caption)
-        for name, caption in VIEW_CAPTIONS.items()
+    problem = layouts_problem(design_dir)
+    if problem == MISSING_LAYOUTS:
+        return ""
+    if problem:
+        return f"""<section id="folded-layout">
+  <h2>The folded layout</h2>
+  <div class="callout"><strong class="h">Zemax's pictures not shown</strong>
+  <p>{html.escape(problem)} ({RECORD_FILE}). Run <code>save_zemax_layouts.py</code> again.</p></div>
+</section>
+
+"""
+    layouts = zemax_layouts(design_dir)
+    saved = [
+        name
+        for name in layouts.get("views_saved", VIEW_CAPTIONS)
+        if name in VIEW_CAPTIONS and (design_dir / LAYOUTS_FOLDER / f"{name}.png").is_file()
     ]
+    missing = [name for name in VIEW_CAPTIONS if name not in saved]
+    views = [figure_html(LAYOUTS_FOLDER, f"{name}.png", VIEW_CAPTIONS[name]) for name in saved]
+    note = (
+        '  <div class="callout"><strong class="h">Zemax views not saved</strong>'
+        f"<p>{html.escape(', '.join(missing))}</p></div>\n"
+        if missing
+        else ""
+    )
     ours = figure_html(
         "raycrafter_analysis",
         results["figs"]["layout_3d"],
@@ -77,7 +104,7 @@ def zemax_layouts_html(design_dir: Path, results: dict) -> str:
     )
     return f"""<section id="folded-layout">
   <h2>The folded layout</h2>
-{ours}
+{note}{ours}
 {pairs}
 </section>
 

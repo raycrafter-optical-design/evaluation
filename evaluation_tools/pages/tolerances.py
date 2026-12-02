@@ -70,6 +70,14 @@ RAY_SLOPE = Tolerance(1e-8, 1e-5, "", "Slopes (dx/dz, dy/dz) of the same rays.")
 BLOCKED_RAYS = Tolerance(
     0, 1, "%", "Every ray stopped by one tool and not the other is a real difference in apertures."
 )
+PUPIL_PATTERN_SHARE = Tolerance(
+    3,
+    10,
+    "% points",
+    "The share of each program's own pupil pattern that gets through (127 points against Zemax's "
+    "331): sampling an opening's edge moves it by a few points of 127, about 1% each; 10% is an "
+    "aperture that one program has and the other lacks.",
+)
 
 # ------------------------------------------------------------- spots and focus ---
 RMS_SPOT = Tolerance(
@@ -104,6 +112,15 @@ WAVES = Tolerance(
 )
 STREHL = Tolerance(5e-3, 2e-2, "", "Zemax's Huygens PSF prints the Strehl ratio to 3 decimals.")
 MTF = Tolerance(5e-3, 2e-2, "", "MTF curves are read off sampled grids; 0.02 is visible on a plot.")
+MTF_CUTOFF = Tolerance(
+    2,
+    5,
+    "%",
+    "Zemax's curve fades into its tail, so its cutoff, interpolated to where the curve reaches "
+    "nothing between two samples, is good to about 1 % (a frequency step is 0.5 %). A cutoff that "
+    "is of the whole cone, not of the light a rim lets through, is out by tens of percent "
+    "(raycrafter #142).",
+)
 
 # -------------------------------------------------------- distortion and field ---
 DISTORTION = Tolerance(

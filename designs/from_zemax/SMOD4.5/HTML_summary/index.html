@@ -89,7 +89,7 @@
 <section id="verdict-raycrafter">
   <h2>RayCrafter against Zemax</h2>
   <div class="callout warn"><strong class="h">This is RayCrafter's development branch</strong>
-  <p>Tested at commit <a href="https://github.com/raycrafter-optical-design/raycrafter/commit/03f1381590d417f0c90c91487c71e2ec0ca00d7d">03f13815</a> of <code>dev</code>, not the release on PyPI.</p></div>
+  <p>Tested at commit <a href="https://github.com/raycrafter-optical-design/raycrafter/commit/ff5a8d20f9cfc97deb292f6e14f16fa8a1035f31">ff5a8d20</a> of <code>dev</code>, not the release on PyPI.</p></div>
 
   <p>The rows below are on a system with a flat image.</p>
   <div class="tally"><div><b style="color:var(--ok)">7</b><span>matching</span></div><div><b style="color:var(--warn)">1</b><span>partial</span></div><div><b style="color:var(--bad)">2</b><span>failing</span></div></div>
@@ -101,7 +101,7 @@
     <tr><td>Ray fan (tangential), every field<span class="src">Fields where no ray gets through are left out</span></td><td class="num">5.27e−15 mm</td><td class="num">1e−06 / 0.001 mm</td><td><span class="chip ok">Match</span></td></tr>
     <tr><td>RMS wavefront against field<span class="src">Every wavelength</span></td><td class="num">0.00923 waves</td><td class="num">0.001 / 0.01 waves</td><td><span class="chip warn">Partial</span></td></tr>
     <tr><td>Strehl ratio, every field<span class="src">Against Zemax&#x27;s Huygens PSF, which prints three decimals and is itself a little above what Zemax&#x27;s own wavefront gives</span></td><td class="num">0.03342</td><td class="num">0.005 / 0.02</td><td><span class="chip bad">Fail</span></td></tr>
-    <tr><td>MTF plot (one wavelength)<span class="src">raycrafter #169. None at all for 2 of 5 fields.</span></td><td class="num">0.9985</td><td class="num">0.005 / 0.02</td><td><span class="chip bad">Fail</span></td></tr>
+    <tr><td>MTF plot (one wavelength)</td><td class="num">0.09843</td><td class="num">0.005 / 0.02</td><td><span class="chip bad">Fail</span></td></tr>
     <tr><td>Distortion, f-tan and f-theta</td><td class="num">1.96e−08 percentage points</td><td class="num">0.005 / 0.05 percentage points</td><td><span class="chip ok">Match</span></td></tr>
     <tr><td>Grid distortion, largest</td><td class="num">4.9e−07 percentage points</td><td class="num">0.005 / 0.05 percentage points</td><td><span class="chip ok">Match</span></td></tr>
     <tr><td>Field curvature<span class="src">RayCrafter takes the best focus of a whole fan, Zemax that of rays near the chief ray. Signs are opposite by convention</span></td><td class="num">0.000578 mm</td><td class="num">0.01 / 0.1 mm</td><td><span class="chip ok">Match</span></td></tr>
@@ -150,7 +150,7 @@
 <section id="verdict">
   <h2>The authors' plots: verdict by quantity</h2>
   <p>An older check, against the plots exported with the design from OpticStudio 2026 R1. The tables above, from our own Zemax run, replace it. Zemax numbers are read from the text block on each plot where it prints one; the rest are read off the plot pixels (digitised, marked in the Source column). Optiland numbers come from re-tracing the same ZMX with the local thin-lens patch (<code>optiland_analysis/results.json</code>), at 0.85 µm unless stated. RayCrafter numbers are calculated by RayCrafter itself (<code>raycrafter_analysis/raycrafter_results.json</code>). Status is computed from the tolerances in <code>comparison.json</code>; Δ is the largest difference from Zemax in the row, as a distance or as how far the ratio is from 1.</p>
-  <p>RayCrafter is given the file folded, as authored (<a href="https://github.com/raycrafter-optical-design/raycrafter/issues/159">raycrafter #159</a>): it imports the fold mirror, and the footprint, RMS wavefront and Strehl numbers are those its unfolded copy gave, to 10<sup>−8</sup>. The same design exported again by RayCrafter and traced by Zemax is on <a href="../../from_raycrafter/fold_SMOD45/HTML_summary/index.html">its own page</a>, where RayCrafter's one-wavelength MTF fails off axis.</p>
+  <p>RayCrafter is given the file folded, as authored (<a href="https://github.com/raycrafter-optical-design/raycrafter/issues/159">raycrafter #159</a>): it imports the fold mirror, and the footprint, RMS wavefront and Strehl numbers are those its unfolded copy gave, to 10<sup>−8</sup>. The same design exported again by RayCrafter and traced by Zemax is on <a href="../../from_raycrafter/fold_SMOD45/HTML_summary/index.html">its own page</a>, where RayCrafter's MTF and Strehl ratio part from Zemax's at the largest angle.</p>
   <p><strong>How the file was adjusted for RayCrafter:</strong></p>
   <ul><li>Paraxial f=+12.5 mm widened from 20 to 50 mm: the file gives the ideal objective no aperture, so Zemax blocks no rays there, while RayCrafter would block them outside the 20 mm the file draws it</li></ul>
   <p class="tally-name">Optiland</p><div class="tally"><div><b style="color:var(--ok)">8</b><span>matching</span></div><div><b style="color:var(--warn)">2</b><span>partial</span></div><div><b style="color:var(--bad)">2</b><span>failing</span></div></div><p class="tally-name">RayCrafter</p><div class="tally"><div><b style="color:var(--ok)">8</b><span>matching</span></div><div><b style="color:var(--warn)">3</b><span>partial</span></div><div><b style="color:var(--bad)">0</b><span>failing</span></div></div>
@@ -439,7 +439,7 @@ uv run python -m evaluation_tools.build_summary                # regenerates all
   <p><code>load_system.py</code> holds the thin-lens patch and the unfolding step. <code>analyze_smod45.py</code> runs every Optiland analysis, <code>analyze_raycrafter.py</code> asks RayCrafter (pinned in <code>pyproject.toml</code>) for its numbers, and <code>build_summary.py</code> writes this page.</p>
 </section>
 
-<footer>Generated 2026-12-02. Optiland 0.6.3; RayCrafter 0.0.8.dev112+g03f138159 (commit 03f1381590, with Optiland 0.6.3). Zemax values come from the exported plots in <code>Authors_reference_output/</code>.</footer>
+<footer>Generated 2026-12-02. Optiland 0.6.3; RayCrafter 0.0.8.dev116+gff5a8d20f (commit ff5a8d20f9, with Optiland 0.6.3). Zemax values come from the exported plots in <code>Authors_reference_output/</code>.</footer>
 </main>
 </div>
 

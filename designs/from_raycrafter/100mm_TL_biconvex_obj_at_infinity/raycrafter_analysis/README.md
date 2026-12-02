@@ -12,7 +12,3 @@ RayCrafter (its `dev` branch, at the commit recorded in the results; not the rel
 | `figs/wavefront_vs_field.png` | RayCrafter's own plot, with Zemax's points over it |
 | `figs/distortion.png` | RayCrafter's own plot, with Zemax's points over it |
 | `figs/field_curvature.png` | RayCrafter's own plot, with Zemax's points over it |
-| `figs/mtf_field_1.png` | RayCrafter's own plot, with Zemax's points over it |
-| `figs/mtf_field_2.png` | RayCrafter's own plot, with Zemax's points over it |
-| `figs/mtf_field_3.png` | RayCrafter's own plot, with Zemax's points over it |
-| `figs/mtf_field_4.png` | RayCrafter's own plot, with Zemax's points over it |

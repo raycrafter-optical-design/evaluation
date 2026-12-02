@@ -35,15 +35,16 @@ from raycrafter.core.optic_builder import build_optic
 from evaluation_tools.designs import load_json
 from evaluation_tools.differences import largest, largest_size, worst_absolute
 from evaluation_tools.from_raycrafter import folds
-from evaluation_tools.from_raycrafter.blocked_rays import pair_survivors, through
+from evaluation_tools.from_raycrafter.blocked_rays import can_pair, pair_survivors, through
 from evaluation_tools.from_raycrafter.export_record import (
     RECORD_FILE,
     design_folders_made_in_raycrafter,
     record_problems,
     zemax_output_is_stale,
 )
+from evaluation_tools.from_raycrafter.mtf_cutoff import zemax_cutoff_per_mm
 from evaluation_tools.from_raycrafter.overlays import per_mm, widen_to_include
-from evaluation_tools.from_raycrafter.spot_convergence import fine_rms_spot_mm
+from evaluation_tools.from_raycrafter.spot_convergence import fine_rms_spot
 from evaluation_tools.from_zemax import zemax_reference as zemax
 from evaluation_tools.from_zemax.compare_optiland import area_weighted_rms
 from evaluation_tools.from_zemax.zemax_settings import FIELD_UNITS, angle_label
@@ -207,21 +208,58 @@ def compare_prescription(project: dict, system: dict) -> dict:
     }
 
 
-def glass_indices(bench: Bench, project: dict, system: dict) -> list[dict[str, Any]]:
-    """The index of every glass at the first field's wavelength: RayCrafter's and Zemax's."""
+def primary_wavelength_um(system: dict) -> float:
+    """The primary wavelength (um) of Zemax's system: the one its indices were read at."""
+    return next(each["wavelength"] for each in system["wavelengths_um"] if each["primary"])
+
+
+def glass_surface_positions(project: dict) -> list[int]:
+    """Where the glasses are among the surfaces between RayCrafter's object and image.
+
+    Those surfaces are the project's, in order, with one for each mirror. A glass is a surface
+    that has a material after it, whatever its index.
+    """
+    glass: list[bool] = []
+    for element in project["elements"]:
+        if element["type"] == folds.MIRROR_TYPE:
+            glass.append(False)
+        else:
+            rows = project_surfaces({**project, "elements": [element]})
+            glass += [bool(row["material"]) for row in rows]
+    return [position for position, is_glass in enumerate(glass) if is_glass]
+
+
+def pair_glass_indices(
+    surface_indices: list[float], project: dict, system: dict
+) -> list[dict[str, Any]]:
+    """Zemax's index of each glass beside RayCrafter's, the glasses paired by position.
+
+    Parameters
+    ----------
+    surface_indices : list of float
+        RayCrafter's index after each surface between its object and image, at Zemax's primary
+        wavelength.
+    project, system : dict
+        The ``.raycrafter`` project and Zemax's ``system.json``.
+    """
+    positions = glass_surface_positions(project)
     theirs = [s for s in folds.straight_path(system, project)[0] if s["material"]]
-    wavelength_um = bench.fields[0].wavelength_nm / 1000
-    indices = [
-        float(np.ravel(surface.material_post.n(wavelength_um))[0])
-        for surface in build_optic(bench.state()).surfaces.surfaces
-    ]
-    ours = [index for index in indices if index > 1.01]  # not air
-    if len(ours) != len(theirs):
-        raise ValueError(f"{len(ours)} glasses in RayCrafter's system and {len(theirs)} in Zemax")
+    if len(positions) != len(theirs) or positions and positions[-1] >= len(surface_indices):
+        raise ValueError(
+            f"{len(positions)} glasses in RayCrafter's system and {len(theirs)} in Zemax"
+        )
     return [
-        {"glass": their["material"], "zemax": their["index"], "raycrafter": mine}
-        for mine, their in zip(ours, theirs)
+        {"glass": their["material"], "zemax": their["index"], "raycrafter": surface_indices[at]}
+        for at, their in zip(positions, theirs)
     ]
+
+
+def glass_indices(bench: Bench, project: dict, system: dict) -> list[dict[str, Any]]:
+    """The index of every glass at Zemax's primary wavelength: RayCrafter's and Zemax's."""
+    wavelength_um = primary_wavelength_um(system)
+    surfaces = build_optic(bench.state()).surfaces.surfaces[1:-1]  # not object or image
+    indices = [float(np.ravel(each.material_post.n(wavelength_um))[0]) for each in surfaces]
+    return pair_glass_indices(indices, project, system)
 
 
 # ------------------------------------------------------------------ one design ---
@@ -247,6 +285,7 @@ class Comparison:
         self.parity = folds.parity(self.system)  # of Zemax's z at the image
         self.field_values = [row[f"field_y_{self.unit}"] for row in self.numbers]
         self.largest = max(self.field_values)
+        self._field_results: list[dict[str, Any]] | None = None
         self.bench = Bench(empty=True)
         self.bench.load_project(design_dir / self.record["raycrafter"])
         self.check_fields()
@@ -283,12 +322,13 @@ class Comparison:
             "prescription": compare_prescription(project, self.system),
             "glasses": glass_indices(self.bench, project, self.system),
             "first_order": self.first_order(),
-            "fields": [self.one_field(index) for index in range(len(self.numbers))],
+            "fields": self.field_results(),
         }
         mirrors = folds.project_mirrors(project)
         if mirrors:
             layouts = folds.zemax_layouts(self.design_dir)
-            result["mirrors"] = folds.compare_mirrors(project, self.system, layouts)
+            note = folds.layouts_problem(self.design_dir)
+            result["mirrors"] = folds.compare_mirrors(project, self.system, layouts, note)
         if self.swept:
             result["scan"] = self.field_scan()
         if self.scan:
@@ -318,6 +358,12 @@ class Comparison:
             }
         return result
 
+    def field_results(self) -> list[dict[str, Any]]:
+        """``one_field`` of every field, worked out once (each costs several analyses)."""
+        if self._field_results is None:
+            self._field_results = [self.one_field(index) for index in range(len(self.numbers))]
+        return self._field_results
+
     def one_field(self, index: int) -> dict[str, Any]:
         """Rays, spot, fans, wavefront, Strehl ratio and MTF of one field."""
         number, spot = self.numbers[index], self.bench.spots()[index]
@@ -326,25 +372,48 @@ class Comparison:
         their_rings = self.run["settings"]["sampling"]["ray_rings"]
         slope_x = self.parity * traced["L"] / traced["N"]
         slope_y = self.parity * traced["M"] / traced["N"]
-        mine, theirs, counts = pair_survivors(
-            shared_rays(SPOT_RINGS, their_rings),
-            1 + 3 * SPOT_RINGS * (SPOT_RINGS + 1),
-            np.column_stack([spot.position_x, spot.position_y, spot.slope_x, spot.slope_y]),
-            np.column_stack([x, y, slope_x, slope_y]),
-            through(traced),
+        pairs = shared_rays(SPOT_RINGS, their_rings)
+        pattern_size = 1 + 3 * SPOT_RINGS * (SPOT_RINGS + 1)
+        paired = can_pair(
+            pairs, pattern_size, len(spot.x), spot.pattern_rays_through, through(traced)
         )
-        position = np.hypot(spot.position_x[mine] - x[theirs], spot.position_y[mine] - y[theirs])
-        slope = np.hypot(spot.slope_x[mine] - slope_x[theirs], spot.slope_y[mine] - slope_y[theirs])
+        if paired:
+            mine, theirs, counts = pair_survivors(
+                pairs,
+                pattern_size,
+                np.column_stack([spot.position_x, spot.position_y, spot.slope_x, spot.slope_y]),
+                np.column_stack([x, y, slope_x, slope_y]),
+                through(traced),
+            )
+            position = np.hypot(
+                spot.position_x[mine] - x[theirs], spot.position_y[mine] - y[theirs]
+            )
+            slope = np.hypot(
+                spot.slope_x[mine] - slope_x[theirs], spot.slope_y[mine] - slope_y[theirs]
+            )
+        else:
+            counts = {"raycrafter": pattern_size - spot.pattern_rays_through}
         chief = self.bench.summary().chief_ray_image_mm[index]
         psf = self.bench.psf(index)
         result: dict[str, Any] = {
             "field": self.field_values[index],
-            "rays_compared": len(mine),
+            "rays_paired": paired,
             "rays_stopped": {**counts, "zemax_all_traced": int((~through(traced)).sum())},
-            "ray_position_worst_difference_mm": float(position.max()),
-            "ray_slope_worst_difference": float(slope.max()),
             "chief_ray_mm": {"zemax": number["chief_y_mm"], "raycrafter": chief[1]},
         }
+        # How much light each program gets through, whether or not the rays can be paired: this is
+        # the only thing that shows an aperture that one program has and the other lacks.
+        result["light_through"] = {
+            "zemax_rays_through": int(through(traced).sum()),
+            "zemax_rays_traced": len(traced["px"]),
+            "raycrafter_pattern_rays_through": int(spot.pattern_rays_through),
+            "raycrafter_pattern_size": pattern_size,
+            "raycrafter_pattern_refitted": bool(spot.pattern_rays_through != len(spot.x)),
+        }
+        if paired and len(mine):  # a field where no ray gets through in both has none to score
+            result["rays_compared"] = len(mine)
+            result["ray_position_worst_difference_mm"] = float(position.max())
+            result["ray_slope_worst_difference"] = float(slope.max())
         if self.afocal:
             result["divergence_urad"] = {  # Zemax: RMS spot radius as an angle, in mrad
                 "zemax": 1000 * number["rms_spot_centroid_afocal_units"],
@@ -361,9 +430,8 @@ class Comparison:
                 {name: values[kept] for name, values in traced.items()}
             )
             result["zemax_ray_rings"] = int(round(1 / np.min(radius_of(traced))))
-            result["raycrafter_fine_rms_spot_mm"] = (
-                fine_rms_spot_mm(self.bench, index) if kept.all() else None
-            )
+            fine = fine_rms_spot(self.bench, index)
+            result["raycrafter_fine_rms_spot_mm"], result["raycrafter_fine_rms_pattern"] = fine
             result["ray_fan_worst_difference_mm"] = self.ray_fan(index)
             result["through_focus"] = self.through_focus(index)
         if not self.swept and np.isfinite(psf.rms_wavefront_waves):
@@ -456,6 +524,11 @@ class Comparison:
                 getattr(ours, name)[inside], np.interp(ours.frequency[inside], frequency, values)
             )
             result["frequencies_compared"] = int(inside.sum()) - 1  # it is 1 at zero by definition
+        # Where the curve ends: a rim that cuts the cone lowers it (raycrafter #142). RayCrafter's
+        # curve stops at its cutoff.
+        cutoff = zemax_cutoff_per_mm([theirs["Tangential"], theirs["Sagittal"]])
+        if cutoff is not None:
+            result["cutoff_per_mm"] = {"zemax": cutoff, "raycrafter": float(ours.frequency[-1])}
         return result
 
     def field_scan(self) -> dict[str, Any]:
@@ -542,7 +615,8 @@ class Comparison:
 
         save(self.bench.plot("ray_diagram"), "layout")
         save(self.spots_figure(), "spots")
-        save(self.ray_differences_figure(), "ray_differences")
+        if any(field.get("rays_compared") for field in self.field_results()):
+            save(self.ray_differences_figure(), "ray_differences")
         if folds.project_mirrors(load_json(self.design_dir / self.record["raycrafter"])):
             save(folds.layout_views(self.bench), "layout_3d")
         if any(not through(rays).all() for rays in self.rays.values()):
@@ -698,15 +772,20 @@ class Comparison:
         return figure
 
     def ray_differences_figure(self) -> Any:
-        """Worst difference of the paired rays against field, position and slope."""
-        fields = [self.one_field(index) for index in range(len(self.numbers))]
+        """Worst difference of the paired rays against field, position and slope, at the fields
+        where rays are paired."""
+        fields = [
+            (value, field)
+            for value, field in zip(self.field_values, self.field_results())
+            if field.get("rays_compared")
+        ]
         figure, axes = plt.subplots(figsize=(6.5, 3.6))
         for key, mark, label in (
             ("ray_position_worst_difference_mm", "o", "position (mm)"),
             ("ray_slope_worst_difference", "s", "slope"),
         ):
-            values = np.maximum([field[key] for field in fields], 1e-17)
-            axes.semilogy(self.field_values, values, mark, label=label)
+            values = np.maximum([field[key] for _, field in fields], 1e-17)
+            axes.semilogy([value for value, _ in fields], values, mark, label=label)
         axes.set_xlabel(f"Field ({self.unit})")
         axes.set_ylabel("Worst |RayCrafter - Zemax|")
         axes.grid(color="#e5e5e5", lw=0.8)
@@ -732,7 +811,7 @@ def write_readme(design_dir: Path, figures: dict[str, str]) -> None:
         "| `figs/spots.png` | Spot diagrams about the chief ray, both programs |",
         "| `figs/ray_differences.png` | Rays both traced: worst difference at the image |",
     ]
-    if "ray_differences" not in figures:  # a stopped-down design (``cut_beam``)
+    if "ray_differences" not in figures:  # rays not paired (``cut_beam``, or a rim that cuts)
         lines = [line for line in lines if "ray_differences" not in line]
     rest = [name for name in figures if name not in ("layout", "spots", "ray_differences")]
     other = {

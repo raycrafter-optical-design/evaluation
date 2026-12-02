@@ -79,5 +79,60 @@ def test_rays_stopped_in_both_programs_are_counted_and_left_out() -> None:
 
     mine, others, counts = blocked_rays.pair_survivors(pairs, len(pattern), ours, theirs, survive)
 
-    assert counts == {"points": 3, "zemax": 1, "raycrafter": 1}
+    assert counts == {"points": 3, "zemax": 1, "raycrafter": 1, "differ": 0}
     assert len(mine) == len(others) == 2
+
+
+def hexapolar_rays(count: int) -> np.ndarray:
+    """``count`` rays whose position (mm) and slope each follow their pupil point, along y."""
+    pupil = np.linspace(-1.0, 1.0, count)
+    return np.column_stack([np.zeros(count), 2.0 * pupil, np.zeros(count), 0.1 * pupil])
+
+
+def test_equal_numbers_stopped_at_different_points_are_a_difference() -> None:
+    # Zemax stops the points at +y, RayCrafter those at -y: ten of twenty-one each.
+    theirs = hexapolar_rays(21)
+    survive = np.arange(21) < 11
+    ours = theirs[10:]  # RayCrafter's survivors are the points Zemax stops, and one more
+    pairs = [(point, point) for point in range(21)]
+
+    mine, others, counts = blocked_rays.pair_survivors(pairs, 21, ours, theirs, survive)
+
+    assert counts["zemax"] == counts["raycrafter"] == 10
+    assert counts["differ"] == 20
+    assert [theirs_index in range(11) for theirs_index in others] == [True] * len(others)
+    assert len(others) == 1  # only the point both let through is compared, and it matches
+    assert np.allclose(ours[mine], theirs[others])
+
+
+def test_a_ray_zemax_stops_outside_raycrafters_pattern_does_not_unpair_the_field() -> None:
+    survive = np.ones(331, dtype=bool)
+    survive[200] = False  # a point of Zemax's grid that RayCrafter's pattern does not have
+    pairs = [(point, point) for point in range(19)]
+
+    assert blocked_rays.can_pair(pairs, 127, 127, 127, survive)
+    survive[3] = False  # at a shared point it does count: the pairs are not all of the pattern
+    assert not blocked_rays.can_pair(pairs, 127, 127, 127, survive)
+    complete = [(point, point) for point in range(127)]
+    assert blocked_rays.can_pair(complete, 127, 126, 126, survive)
+
+
+def test_a_refitted_pattern_is_not_paired() -> None:
+    survive = np.ones(127, dtype=bool)
+    pairs = [(point, point) for point in range(127)]
+
+    assert not blocked_rays.can_pair(
+        pairs, 127, 40, 12, survive
+    )  # 40 rays fitted, 12 of the pattern
+
+
+def test_survivors_are_placed_at_the_points_they_match_not_in_order_of_count() -> None:
+    theirs = hexapolar_rays(9)
+    survive = np.array([True, False, True, True, False, True, True, True, True])
+    ours = theirs[[0, 2, 3, 5, 6, 7, 8]]
+    pairs = [(point, point) for point in range(9)]
+
+    mine, others, counts = blocked_rays.pair_survivors(pairs, 9, ours, theirs, survive)
+
+    assert others == [0, 2, 3, 5, 6, 7, 8]
+    assert counts == {"points": 9, "zemax": 2, "raycrafter": 2, "differ": 0}

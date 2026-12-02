@@ -19,9 +19,11 @@ from raycrafter.core import scene
 
 from evaluation_tools.designs import load_json
 from evaluation_tools.differences import largest
+from evaluation_tools.from_raycrafter.export_record import fingerprint
 
 MIRROR_TYPE = "fold_mirror"  # of an element in a project file
 LAYOUTS_FOLDER = "Zemax_layouts"
+MISSING_LAYOUTS = "no Zemax_layouts/layouts.json"
 
 
 def project_mirrors(project: dict) -> list[dict]:
@@ -90,6 +92,8 @@ def straight_path(system: dict, project: dict) -> tuple[list[dict], list[dict], 
         thickness = abs(surface["thickness_mm"])
         if surface["material"] == "MIRROR":
             mirrors.append({"surface": surface["surface"], "z_mm": z})
+            if surfaces:  # the exporter may put the gap to the next surface on the mirror
+                surfaces[-1]["thickness_mm"] += thickness
             sign, dummy = -sign, False
         elif surface["type"] != "Coordinate Break" and not dummy:
             radius = surface["radius_mm"]
@@ -122,11 +126,23 @@ def half_sizes_mm(mirror: dict) -> tuple[float, float]:
     return (along, across) if sideways else (across, along)
 
 
-def compare_mirrors(project: dict, system: dict, layouts: dict | None) -> dict[str, Any]:
+def compare_mirrors(
+    project: dict, system: dict, layouts: dict | None, layouts_note: str = ""
+) -> dict[str, Any]:
     """Where the mirrors are along the path, and the outline Zemax holds for each.
 
-    Distances are from the first lens surface. ``layouts`` is ``Zemax_layouts/layouts.json``,
-    which holds the half widths of each aperture; without it the outlines are not compared.
+    Distances are from the first lens surface. ``layouts`` is ``Zemax_layouts/layouts.json``
+    (use ``zemax_layouts``, which returns None for a missing or stale file), which holds the half
+    widths of each aperture. What cannot be compared is recorded, never dropped, so that the page
+    shows it:
+
+    - ``outline_not_compared``: why no outline was compared at all (no usable file, no
+      ``mirrors`` list in it); ``layouts_note`` says why the file is unusable.
+    - ``outline_no_aperture``: surface numbers of mirrors for which Zemax holds no half widths
+      (neither a rectangular nor a circular aperture). Zemax's semi-diameter is not a stand-in:
+      it is a circle around the clear area, whatever the shape of the mirror.
+    - ``outline_missing_surfaces``: mirror surfaces that are not in the layouts file (the surface
+      numbering has changed): a failure.
     """
     ours = project_mirrors(project)
     surfaces, theirs, _ = straight_path(system, project)
@@ -139,25 +155,57 @@ def compare_mirrors(project: dict, system: dict, layouts: dict | None) -> dict[s
     ]
     result: dict[str, Any] = {"count": len(ours), "position_worst_difference_mm": max(positions)}
     if layouts is None:
+        result["outline_not_compared"] = layouts_note or MISSING_LAYOUTS
+        return result
+    if "mirrors" not in layouts:
+        result["outline_not_compared"] = "Zemax_layouts/layouts.json has no mirror apertures"
         return result
     held = {mirror["surface"]: mirror for mirror in layouts["mirrors"]}
     differences = []
+    result["outline_no_aperture"] = []
+    result["outline_missing_surfaces"] = []
     for mine, their in zip(ours, theirs):
-        aperture = held[their["surface"]]
+        aperture = held.get(their["surface"])
+        if aperture is None:
+            result["outline_missing_surfaces"].append(their["surface"])
+            continue
         expected = half_sizes_mm(mine)
-        if "XHalfWidth" in aperture:
+        if "XHalfWidth" in aperture and "YHalfWidth" in aperture:
             found = (aperture["XHalfWidth"], aperture["YHalfWidth"])
-        else:
+        elif "MaximumRadius" in aperture:
             found = (aperture["MaximumRadius"],) * 2
+        else:
+            result["outline_no_aperture"].append(their["surface"])
+            continue
         differences += [abs(a - b) for a, b in zip(expected, found)]
-    result["outline_worst_difference_mm"] = largest(differences)
+    if differences:
+        result["outline_worst_difference_mm"] = largest(differences)
     return result
 
 
-def zemax_layouts(design_dir: Path) -> dict | None:
-    """``Zemax_layouts/layouts.json`` of a design, if its pictures have been saved."""
+def layouts_problem(design_dir: Path) -> str:
+    """Why ``Zemax_layouts/`` of a design cannot be used; empty if it is of the present export.
+
+    Missing, or made from another ``.zmx``: a stale picture must never be shown as current.
+    """
     path = design_dir / LAYOUTS_FOLDER / "layouts.json"
-    return load_json(path) if path.exists() else None
+    if not path.exists():
+        return MISSING_LAYOUTS
+    layouts = load_json(path)
+    zmx = design_dir / layouts.get("zmx", "")
+    if not zmx.is_file():
+        return f"Zemax_layouts is of {layouts.get('zmx')}, which is not in the design"
+    if layouts.get("zmx_sha256") != fingerprint(zmx):
+        return "Zemax_layouts is of another export than the present .zmx"
+    return ""
+
+
+def zemax_layouts(design_dir: Path) -> dict | None:
+    """``Zemax_layouts/layouts.json`` of a design; None if missing or not of the present export
+    (see ``layouts_problem``)."""
+    if layouts_problem(design_dir):
+        return None
+    return load_json(design_dir / LAYOUTS_FOLDER / "layouts.json")
 
 
 def layout_views(bench: Bench) -> Any:

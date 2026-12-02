@@ -6,7 +6,7 @@
  "wavelengths_um": [
   0.92
  ],
- "raycrafter": "dev branch traces the curved image; its one-wavelength MTF fails",
+ "raycrafter": "dev branch traces the curved image",
  "zemax_version": "OpticStudio 22.2.1",
  "optiland_version": "0.6.3",
  "source": "https://github.com/BrainCOGS/Microscope/tree/b9e40b9a5b3840203f54d78f5532f09e14fbfb07/zemax",
@@ -14,15 +14,9 @@
   "4": "The stored Zemax value (2.195 mm) is exactly the bare beam radius (2.195 mm), what a mirror at normal incidence would give, not the 1.414 x larger footprint on a 45 degree mirror. Every later surface agrees with Optiland to four digits, and the excitation file's value for the same mirror and beam (3.1042 mm) equals Optiland's 45 degree footprint. We think this stored value was not refreshed after the break was inserted; the cause is not established."
  },
  "analysis": "generic",
- "lede": "The galvo and tube-lens pair of the TWINKLE excitation path on their own, compared with our own Zemax run. It is far inside the diffraction limit, so this is a test of small numbers. Optiland traces every ray where Zemax does, to rounding error, and gives the same OPD. Its grid distortion and field curvature are wrong after the fold. RayCrafter (dev) now traces the curved image of the file and agrees on rays, distortion and wavefront; its field curvature and all-wavelengths MTF match only partly, and its one-wavelength MTF fails. Its RMS spot radius against field also agrees: the re-check of <a href=\"https://github.com/raycrafter-optical-design/raycrafter/issues/170\">raycrafter #170</a>. That does not hold for every lens: on the <a href=\"../../from_raycrafter/asphere_AL7560/HTML_summary/index.html\">AL7560 asphere</a> it is 32 % high on the axis.",
+ "lede": "The galvo and tube-lens pair of the TWINKLE excitation path on their own, compared with our own Zemax run. It is far inside the diffraction limit, so this is a test of small numbers. Optiland traces every ray where Zemax does, to rounding error, and gives the same OPD. Its grid distortion and field curvature are wrong after the fold. RayCrafter (dev) now traces the curved image of the file and agrees on rays, distortion and wavefront; its field curvature matches only partly, as does its MTF on the curved image (on a flat one it matches; the one-wavelength MTF, which failed, was fixed by raycrafter #174). Its RMS spot radius against field also agrees: the re-check of <a href=\"https://github.com/raycrafter-optical-design/raycrafter/issues/170\">raycrafter #170</a>. That does not hold for every lens: on the <a href=\"../../from_raycrafter/asphere_AL7560/HTML_summary/index.html\">AL7560 asphere</a> it is 32 % high on the axis.",
  "viewer": true,
  "not_working": [
-  {
-   "what": "RayCrafter: the one-wavelength MTF.",
-   "detail": "It does not match Zemax, with the image curved as in the file or made flat.",
-   "cause": "RayCrafter takes this plot from Optiland (<a href=\"https://github.com/raycrafter-optical-design/raycrafter/issues/174\">raycrafter #174</a>).",
-   "issue": ""
-  },
   {
    "what": "Optiland: wavefront, PSF and Strehl with the galvo tilted.",
    "detail": "Refused. With the galvo straight they run, and the OPD agrees with Zemax.",

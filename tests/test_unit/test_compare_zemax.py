@@ -5,6 +5,7 @@ import math
 import numpy as np
 import pytest
 
+from evaluation_tools.from_raycrafter import compare_zemax
 from evaluation_tools.from_zemax import zemax_reference
 from evaluation_tools.from_zemax.compare_optiland import quadrature_pupil
 from evaluation_tools.from_zemax.compare_raycrafter import equivalent_angle_deg
@@ -49,3 +50,56 @@ def test_area_weighted_rms_of_a_uniform_disc():
     px, py = (np.array(v) for v in hexapolar_pupil(40))
     rays = {"px": px, "py": py, "X": px, "Y": py}  # the spot is the pupil itself
     assert area_weighted_rms(rays) == pytest.approx(math.sqrt(0.5), rel=2e-3)
+
+
+def one_lens_and_a_mirror() -> tuple[dict, dict]:
+    """A project of a one-glass lens and a mirror, and Zemax's system.json of the straight path."""
+    lens = {
+        "type": "lens",
+        "front_z_mm": 0.0,
+        "part": {"clear_diameter_mm": 10.0},
+        "surfaces": [
+            {"radius_mm": 50.0, "thickness_after_mm": 3.0, "material_after": "N-BK7"},
+            {"radius_mm": None, "thickness_after_mm": 0.0, "material_after": "air"},
+        ],
+    }
+    mirror = {"type": "fold_mirror", "front_z_mm": 20.0}
+    project = {"elements": [lens, mirror], "image_z_mm": 40.0}
+
+    def surface(material: str, index: float) -> dict:
+        return {
+            "surface": 0,
+            "type": "Standard",
+            "radius_mm": None,
+            "thickness_mm": 1.0,
+            "material": material,
+            "index": index,
+            "is_stop": False,
+        }
+
+    system = {
+        "wavelengths_um": [
+            {"wavelength": 0.5, "primary": False},
+            {"wavelength": 0.6, "primary": True},
+        ],
+        "surfaces": [
+            surface("", 1.0),  # object
+            surface("N-BK7", 1.5168),
+            surface("", 1.0),
+            surface("MIRROR", 1.0),
+            surface("", 1.0),  # image
+        ],
+    }
+    return project, system
+
+
+def test_the_indices_are_read_at_zemaxs_primary_wavelength():
+    _, system = one_lens_and_a_mirror()
+    assert compare_zemax.primary_wavelength_um(system) == 0.6
+
+
+def test_a_glass_is_paired_by_position_even_if_its_index_is_near_one():
+    project, system = one_lens_and_a_mirror()
+    # RayCrafter's index after each surface between object and image: lens front, back, mirror.
+    pairs = compare_zemax.pair_glass_indices([1.005, 1.0, 1.0], project, system)
+    assert pairs == [{"glass": "N-BK7", "zemax": 1.5168, "raycrafter": 1.005}]

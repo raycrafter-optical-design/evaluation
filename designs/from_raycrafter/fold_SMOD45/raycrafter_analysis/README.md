@@ -19,5 +19,7 @@ RayCrafter (its `dev` branch, at the commit recorded in the results; not the rel
 | `figs/colour_mtf_field_2.png` | RayCrafter's own plot, with Zemax's points over it |
 | `figs/mtf_field_3.png` | RayCrafter's own plot, with Zemax's points over it |
 | `figs/colour_mtf_field_3.png` | RayCrafter's own plot, with Zemax's points over it |
+| `figs/mtf_field_4.png` | RayCrafter's own plot, with Zemax's points over it |
 | `figs/colour_mtf_field_4.png` | RayCrafter's own plot, with Zemax's points over it |
+| `figs/mtf_field_5.png` | RayCrafter's own plot, with Zemax's points over it |
 | `figs/colour_mtf_field_5.png` | RayCrafter's own plot, with Zemax's points over it |
