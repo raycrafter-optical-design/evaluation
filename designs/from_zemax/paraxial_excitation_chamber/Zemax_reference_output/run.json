@@ -1,0 +1,45 @@
+{
+ "design": "paraxial_excitation_chamber",
+ "zmx": "Paraxial-NA0.15-f50mm-n1.52-30mm.ZMX",
+ "zmx_sha256": "96f655d282ba38b765357ef90984286874856320e3dc099111611f038228073a",
+ "date": "2026-12-02",
+ "versions": {
+  "zospy": "2.2.0",
+  "opticstudio": "24.1.3"
+ },
+ "settings": {
+  "zmx": "Paraxial-NA0.15-f50mm-n1.52-30mm.ZMX",
+  "own_fields": {
+   "field_type": "ParaxialImageHeight",
+   "fields_y": [
+    0,
+    5
+   ]
+  },
+  "index_wavelengths_um": [
+   0.4861327,
+   0.488,
+   0.5461,
+   0.5875618,
+   0.633,
+   0.6562725,
+   0.92
+  ],
+  "sampling": {
+   "ray_rings": 10,
+   "fft_pupil": "S_256x256",
+   "wavefront_map": "S_64x64",
+   "huygens_pupil": "S_128x128",
+   "huygens_image": "S_128x128",
+   "huygens_image_delta_um": 0.25,
+   "mtf_max_per_mm": 500.0,
+   "focus_range_mm": 0.3,
+   "focus_at_each_beam": true,
+   "skip": [
+    "seidel"
+   ]
+  }
+ },
+ "failed_steps": [],
+ "warnings": []
+}

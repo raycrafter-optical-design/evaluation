@@ -10,8 +10,8 @@ A collimated 15 mm beam at 0.5876 um through two groups 200 mm apart, each two L
 lenses, then 100 mm to a stop in air that is also the image. The file holds an AC254-100-A in each
 group as well. Its glass surfaces (5, 6, 12, 13) have 1 as the sixth number of their `HIDE` line,
 which we take to be "Ignore This Surface": traced without them, Optiland gives the semi-diameter the
-file stores at the stop (7.492432 mm); with them, 15.85 mm (raycrafter #182). **This has not been
-seen in OpticStudio.**
+file stores at the stop (7.492432 mm); with them, 15.85 mm (raycrafter #182). Confirmed in OpticStudio on 2026-12-02: its API reports the four surfaces as
+ignored (`system.json`), and they are greyed out in the Lens Data Editor.
 
 ## Systems
 
