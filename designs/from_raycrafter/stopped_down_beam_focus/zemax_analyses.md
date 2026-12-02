@@ -2,7 +2,7 @@
 
 What Zemax is asked for and why. The settings are in `zemax_analyses.json`. A person runs
 `evaluation_tools/from_zemax/make_zemax_reference.py` (`RUN_ZEMAX.md` beside it), which writes
-`Zemax_reference_output/`. Not yet run.
+`Zemax_reference_output/`. First run on 2026-12-02 (OpticStudio 24.1.3).
 
 ## The design
 
@@ -20,12 +20,13 @@ The aperture is 1.001 mm rather than 1 mm so that the tenth ring of Zemax's pupi
 at the image, the RMS spot, the divergence and the plane of smallest RMS spot (against autofocus).
 RayCrafter's rays cannot be paired with Zemax's, as it fits its own pattern to the opening.
 
-## What may not work in Zemax
+## Zemax's own RMS numbers
 
-Zemax's own RMS analyses sample the whole pupil, so they may find few rays or none here. They are
-still asked for, so that what Zemax says is on record; no verdict uses them.
+They are on record in `fields.csv` and the RMS analyses; no verdict uses them, as they are not
+sure to sample only the light that gets through. For this design its RMS spot operand gives 0.707 mm, ten times what its own traced rays
+show (0.0709 mm): about what the whole, unstopped beam would give.
 
 ## Known beforehand
 
 RayCrafter finds the edge of the opening only to about 1/20 of its width, so sizes measured from
-its rays are expected to be a few percent small.
+its rays are a few percent small. The first run confirmed it.
