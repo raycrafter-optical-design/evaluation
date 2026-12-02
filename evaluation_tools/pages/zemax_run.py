@@ -866,8 +866,7 @@ def raycrafter_html(raycrafter: dict | None, optiland: dict) -> tuple[str, list[
         f"""<section id="verdict-raycrafter">
   <h2>RayCrafter against Zemax</h2>
   <div class="callout warn"><strong class="h">This is RayCrafter's development branch</strong>
-  <p>Tested at commit <a href="{link}">{commit[:8]}</a> of <code>dev</code>, not the release on PyPI
-  (0.0.7), which has no fold mirrors.</p></div>
+  <p>Tested at commit <a href="{link}">{commit[:8]}</a> of <code>dev</code>, not the release on PyPI.</p></div>
   <p>RayCrafter's image plane is flat, so it is compared on a system with a flat image.{galvo}</p>
 {table_html(rows)}
   <details><summary>What RayCrafter said when it imported the file</summary><ul>{notes}</ul></details>
