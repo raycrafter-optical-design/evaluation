@@ -1,8 +1,8 @@
 {
  "description": "How this design is set up for RayCrafter (evaluation_tools/from_zemax/analyze_raycrafter.py). Every adjustment is listed in the results and on the page.",
  "unfold": {
-  "value": true,
-  "why": "RayCrafter has no mirrors; the flat fold mirror is removed, which is optically identical"
+  "value": false,
+  "why": "RayCrafter imports the fold mirror, so it is given the file folded, as authored"
  },
  "paraxial_lens_diameter_mm": {
   "value": 50.0,

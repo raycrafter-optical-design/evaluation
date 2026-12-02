@@ -11,7 +11,11 @@ from evaluation_tools.from_raycrafter.compare_zemax import (
     shared_rays,
 )
 from evaluation_tools.pages.landing import card_html
-from evaluation_tools.pages.raycrafter_page import relative_percent, verdict_rows
+from evaluation_tools.pages.raycrafter_page import (
+    own_rays_note,
+    relative_percent,
+    verdict_rows,
+)
 
 
 def hexapolar_points(rings: int) -> np.ndarray:
@@ -154,3 +158,106 @@ def test_cards_of_designs_made_in_raycrafter_show_only_raycrafter():
         {"design": design, "kind": FROM_ZEMAX, "dir_name": "lens", "counts": counts}
     )
     assert "Optiland" in from_zemax
+
+
+def test_rays_that_cannot_be_paired_are_said_so_and_not_scored():
+    results = minimal_results(False, [])
+    field = results["fields"][0]
+    for key in ("rays_compared", "ray_position_worst_difference_mm", "ray_slope_worst_difference"):
+        del field[key]
+    field["rays_paired"] = False
+    field["light_through"] = {
+        "zemax_rays_through": 169,
+        "zemax_rays_traced": 331,
+        "raycrafter_pattern_rays_through": 61,
+        "raycrafter_pattern_size": 127,
+        "raycrafter_pattern_refitted": True,
+    }
+    rows = verdict_rows(results)
+    unpaired = next(row for row in rows if row["label"] == "Rays at the image, ray by ray")
+    assert unpaired["result"] is None
+    assert "169 of 331" in unpaired["note"] and "RayCrafter 61 of 127" in unpaired["note"]
+    assert not any("ray by ray: position" in row["label"] for row in rows)
+
+
+def test_an_mtf_cutoff_of_the_whole_cone_fails_and_that_of_the_light_through_matches():
+    results = minimal_results(False, [])
+    curve = {"tangential": 0.0, "sagittal": 0.0, "frequencies_compared": 10}
+    results["fields"][0]["mtf"] = curve | {"cutoff_per_mm": {"zemax": 348.0, "raycrafter": 441.0}}
+    results["fields"][0]["all_wavelengths_mtf"] = curve | {
+        "cutoff_per_mm": {"zemax": 348.0, "raycrafter": 343.0}
+    }
+    rows = verdict_rows(results)
+    cutoffs = {row["label"]: row["result"] for row in rows if "cutoff" in row["label"]}
+    assert cutoffs == {
+        "MTF (one wavelength), cutoff frequency, every field": "fail",
+        "MTF (all wavelengths), cutoff frequency, every field": "match",
+    }
+
+
+def test_only_an_mtf_sampling_warning_is_left_out_of_the_zemax_reads_row():
+    mtf = "as_exported/field_0_deg/fft_mtf: Zemax says 'Sampling too low'"
+    huygens = "as_exported/field_0_deg/huygens_psf: Zemax says 'Sampling too low'"
+
+    rows = verdict_rows(minimal_results(False, [mtf, huygens]))
+
+    assert rows[0]["result"] == "fail"
+    assert "huygens_psf" in rows[0]["note"]
+    assert "fft_mtf" not in rows[0]["note"]
+
+
+def test_the_own_rays_note_says_which_pupil_pattern_the_fine_spot_used():
+    field = {
+        "field": 5.0,
+        "rms_spot_mm": {"zemax": 1.0, "raycrafter": 1.5},
+        "raycrafter_fine_rms_spot_mm": 1.2,
+    }
+
+    assert "30 x 64 quadrature" in own_rays_note(
+        [field | {"raycrafter_fine_rms_pattern": "quadrature"}]
+    )
+    assert "400 points" in own_rays_note([field | {"raycrafter_fine_rms_pattern": "grid"}])
+    # An analysis written before the pattern was recorded still gives a note, saying no pattern.
+    assert "quadrature" not in own_rays_note([field])
+
+
+def light_through(zemax_through: int, raycrafter_through: int) -> dict:
+    """One field's light through, as compare_zemax writes it (Zemax 331 rays, RayCrafter 127)."""
+    return {
+        "zemax_rays_through": zemax_through,
+        "zemax_rays_traced": 331,
+        "raycrafter_pattern_rays_through": raycrafter_through,
+        "raycrafter_pattern_size": 127,
+        "raycrafter_pattern_refitted": False,
+    }
+
+
+def test_an_aperture_that_raycrafter_lacks_fails_even_where_rays_are_not_paired():
+    results = minimal_results(False, [])
+    field = results["fields"][0]
+    field["rays_paired"] = False
+    for key in ("rays_compared", "ray_position_worst_difference_mm", "ray_slope_worst_difference"):
+        del field[key]
+    field["light_through"] = light_through(165, 127)  # half of Zemax's light stopped, none of ours
+    rows = verdict_rows(results)
+    share = next(row for row in rows if row["label"].startswith("Share of the pupil's rays"))
+    assert share["result"] == "fail"
+    field["light_through"] = light_through(165, 64)
+    rows = verdict_rows(results)
+    share = next(row for row in rows if row["label"].startswith("Share of the pupil's rays"))
+    assert share["result"] == "match"
+
+
+def test_fields_that_pair_are_scored_when_another_field_does_not():
+    results = minimal_results(False, [])
+    paired = results["fields"][0]
+    paired["ray_position_worst_difference_mm"] = 0.5  # fails, and must be seen to
+    unpaired = dict(paired) | {"field": 5.0, "rays_paired": False}
+    for key in ("rays_compared", "ray_position_worst_difference_mm", "ray_slope_worst_difference"):
+        del unpaired[key]
+    unpaired["light_through"] = light_through(165, 64)
+    results["fields"].append(unpaired)
+    rows = verdict_rows(results)
+    labels = {row["label"]: row["result"] for row in rows}
+    assert labels["Rays at the image, ray by ray: position"] == "fail"
+    assert labels["Rays at the image, ray by ray"] is None  # the unpaired field, not compared

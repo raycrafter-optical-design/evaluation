@@ -48,6 +48,11 @@ over the `.zmx` in OpticStudio.
 A **warning** starting `as_exported:` means that Zemax read the file differently from what the design
 says (aperture, fields, wavelength, afocal image space). That is a result: keep it.
 
+## Pictures of the layout
+
+`uv run save_zemax_layouts.py` saves Zemax's 3D layout of every folded design made in RayCrafter
+(or of the designs named) to its `Zemax_layouts/`. It needs OpticStudio 2024 R1 or later.
+
 ## If something fails
 
 - **"Zemax has no data for: BK7 ..."**: that glass is not in the catalogues of this PC. Nothing was
@@ -67,7 +72,7 @@ Write its `zemax_analyses.md` (what and why) and `zemax_analyses.json` (settings
 | `as_authored.angle_surface` | the coordinate break the configurations turn (its tilt about x) |
 | `as_authored.detailed_angles_deg` | the angles that get maps, PSF and MTF |
 | `field_sweep` | leave out if the file has its own fields. `configuration` with the galvo straight, `galvo_surface`, `set_thickness_mm`, `stop_surface`, `fields_y_deg`, `also_flat_image` |
-| `as_exported` | designs made in RayCrafter, instead of the three above: the field type, fields, aperture, wavelengths and afocal setting Zemax should find in the file |
+| `as_exported` | designs made in RayCrafter, instead of the three above: the field type, fields, aperture, wavelengths and afocal setting Zemax should find in the file. `also_float_by_stop_size` records the f-numbers again with that aperture type |
 | `own_fields` | for a file with its own fields: `field_type`, `fields_y`; `also_afocal` repeats it with "Afocal Image Space" ticked |
 | `index_wavelengths_um` | wavelengths at which the index after every surface is tabulated (with `own_fields`); a model glass is also tabulated with its dPgF set to 0 |
 | `sampling` | rings of rays, pupil and image sampling, MTF range, focus range. Optional: `skip` (names of analyses), `zernike_pupil`. `huygens_image_delta_um` may be a list, one for each field |

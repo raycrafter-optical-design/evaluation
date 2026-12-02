@@ -1,0 +1,18 @@
+{
+ "name": "finite_object_distortion",
+ "title": "Distortion of a finite object",
+ "summary": "Two Thorlabs achromats imaging a finite object 95 mm away (object-space NA 0.05, 555 nm), object heights 0 to 5 mm.",
+ "tests": "The distortion of a finite object, where RayCrafter and Optiland's default (f-tan) disagree by almost a factor of two. Chief-ray heights, the distortion curve and the grid.",
+ "raycrafter_issues": [
+  69
+ ],
+ "raycrafter_project": "finite_object_distortion.raycrafter",
+ "zmx": "finite_object_distortion.zmx",
+ "wavelengths_um": [
+  0.555
+ ],
+ "lede": "Distortion of an object at a finite distance. Not all matches: RayCrafter and Zemax spread the rays of an object point's cone differently, so the ray-by-ray slope row fails.",
+ "findings": [
+  "Rays: with an Object Space NA, Zemax aims each point's rays at one flat disc at the first lens; RayCrafter fills a cone of that NA about each point's chief ray, evenly in the sine of the angle. So the same pupil coordinates are not the same ray (on the axis only the edge ring is). Aimed at Zemax's disc, rays traced through RayCrafter's system land where Zemax's do, to 0.04 um."
+ ]
+}

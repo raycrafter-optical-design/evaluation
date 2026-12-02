@@ -11,7 +11,7 @@ version = "0.1.0"
 # result records: change the commit to evaluate a newer one, then re-run the analyses.
 dependencies = [
   "optiland>=0.6.3,<0.7",
-  "raycrafter @ git+https://github.com/raycrafter-optical-design/raycrafter.git@28c6c4bda52f613ea258b5c6d6ab216ebe89f743",
+  "raycrafter @ git+https://github.com/raycrafter-optical-design/raycrafter.git@ff5a8d20f9cfc97deb292f6e14f16fa8a1035f31",
   "numpy",
   "matplotlib",
   "scipy",
@@ -39,6 +39,8 @@ filterwarnings = [
     "error",
     # Optiland 0.6.x still uses parts of its own deprecated API internally.
     "ignore::DeprecationWarning:optiland.*",
+    # Its paraxial focal length of a system that is afocal part of the way (SMOD4.5 exported).
+    "ignore:divide by zero encountered in divide:RuntimeWarning:optiland.paraxial",
 ]
 
 [tool.ruff]

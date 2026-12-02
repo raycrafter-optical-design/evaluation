@@ -57,6 +57,7 @@
 <section id="verdict">
   <h2>The authors' plots: verdict by quantity</h2>
   <p>An older check, against the plots exported with the design from OpticStudio 2026 R1. The tables above, from our own Zemax run, replace it. Zemax numbers are read from the text block on each plot where it prints one; the rest are read off the plot pixels (digitised, marked in the Source column). Optiland numbers come from re-tracing the same ZMX with the local thin-lens patch (<code>optiland_analysis/results.json</code>), at 0.85 µm unless stated. RayCrafter numbers are calculated by RayCrafter itself (<code>raycrafter_analysis/raycrafter_results.json</code>). Status is computed from the tolerances in <code>comparison.json</code>; Δ is the largest difference from Zemax in the row, as a distance or as how far the ratio is from 1.</p>
+  <p>RayCrafter is given the file folded, as authored (<a href="https://github.com/raycrafter-optical-design/raycrafter/issues/159">raycrafter #159</a>): it imports the fold mirror, and the footprint, RMS wavefront and Strehl numbers are those its unfolded copy gave, to 10<sup>−8</sup>. The same design exported again by RayCrafter and traced by Zemax is on <a href="../../from_raycrafter/fold_SMOD45/HTML_summary/index.html">its own page</a>, where RayCrafter's MTF and Strehl ratio part from Zemax's at the largest angle.</p>
   <p><strong>How the file was adjusted for RayCrafter:</strong></p>
   <ul>@@RAYCRAFTER_ADJUSTMENTS@@</ul>
   @@TALLIES@@

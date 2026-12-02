@@ -1,0 +1,18 @@
+{
+ "name": "fold_SMOD45",
+ "title": "SMOD4.5 folded, exported by RayCrafter",
+ "summary": "SMOD4.5 imported into RayCrafter with its fold mirror and exported again: five angles at 850 nm. The ideal objective is widened to 50 mm.",
+ "tests": "A folded Zemax file read and written again by RayCrafter. The design as authored is on the SMOD4.5 page.",
+ "raycrafter_issues": [
+  159
+ ],
+ "raycrafter_project": "fold_SMOD45.raycrafter",
+ "zmx": "fold_SMOD45.zmx",
+ "wavelengths_um": [
+  0.85
+ ],
+ "lede": "A folded Zemax design read by RayCrafter and exported again. The mirror, rays and spots are as in Zemax. Not all matches: at 10 deg RayCrafter's MTF and Strehl ratio part from Zemax's.",
+ "findings": [
+  "The one-wavelength MTF, which was wrong off the axis, is fixed (raycrafter #174). Both MTF plots, now one calculation, are within 0.04 of Zemax's to 7 deg and 0.13 off at 10 deg, where the Strehl ratio is 0.36 against 0.31. The cause is not yet established."
+ ]
+}

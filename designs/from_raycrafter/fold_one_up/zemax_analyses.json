@@ -1,0 +1,29 @@
+{
+ "zmx": "fold_one_up.zmx",
+ "as_exported": {
+  "field_type": "Angle",
+  "fields_y": [
+   0.0,
+   2.0
+  ],
+  "afocal_image_space": false,
+  "wavelengths_um": [
+   0.555
+  ],
+  "aperture_type": "EntrancePupilDiameter",
+  "aperture_value": 4.0
+ },
+ "sampling": {
+  "ray_rings": 12,
+  "fft_pupil": "S_256x256",
+  "wavefront_map": "S_64x64",
+  "huygens_pupil": "S_128x128",
+  "huygens_image": "S_128x128",
+  "huygens_image_delta_um": [
+   2.5,
+   4.0
+  ],
+  "mtf_max_per_mm": 100.0,
+  "focus_range_mm": 3.0
+ }
+}

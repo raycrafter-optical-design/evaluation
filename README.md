@@ -60,6 +60,7 @@ evaluation_tools/
     make_zemax_reference.py  runs Zemax, by a person on the Zemax PC (RUN_ZEMAX.md says how)
     zemax_settings.py        what that run does for each design
     zemax_glass.py           that run's glass index tables and ignored surfaces
+    save_zemax_layouts.py    pictures of Zemax's 3D layout, by a person on the Zemax PC
     zemax_reference.py       reads that run
     compare_optiland.py, compare_raycrafter.py   each tool against that run
     compare_optiland_wavefront.py, compare_optiland_afocal.py   Optiland's wavefront, PSF and
@@ -70,11 +71,17 @@ evaluation_tools/
     compare_zemax.py         RayCrafter against our Zemax run of the export
     cut_beam.py              the same for a stopped-down beam, whose rays cannot be paired, and
                              RayCrafter's autofocus or Collimate run again
+    folds.py                 what fold mirrors change: Zemax's surfaces along a straight path
+    blocked_rays.py          pairing the rays where apertures stop some of them
+    spot_convergence.py      RayCrafter's own rays summed finely, to explain spot differences
+    mtf_cutoff.py            where Zemax's MTF ends, if its table shows it
+    overlays.py              units and axis limits of Zemax's points on RayCrafter's plots
   pages/                   comparison.py (verdicts from tolerances), zemax_run.py (verdicts and
                            plots against our own Zemax run), zemax_run_cases.py (rows only some
                            designs have), rows.py, tolerances.py, bespoke_page.py, generic_page.py,
                            raycrafter_curved.py (RayCrafter failing on a curved image),
-                           raycrafter_page.py, cut_beam_rows.py, landing.py, redirects.py, upstream_links.py,
+                           raycrafter_page.py, raycrafter_sections.py, cut_beam_rows.py,
+                           landing.py, redirects.py, upstream_links.py,
                            page_wrapper.html
 
 designs/from_zemax/<name>/
@@ -98,6 +105,7 @@ designs/from_raycrafter/<name>/   (designs/from_raycrafter/README.md has more)
   design.json, zemax_analyses.md/.json   as above; the settings also say what Zemax should read
   Zemax_reference_output/  what Zemax gives for that .zmx; ground truth, never edited
   superseded/              older exports, each with the Zemax output that belongs to it
+  Zemax_layouts/           folded designs: Zemax's 3D layout as pictures (save_zemax_layouts.py)
   raycrafter_analysis/     RayCrafter against that output (README.md lists the files)
   HTML_summary/index.html  generated page
 

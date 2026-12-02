@@ -215,3 +215,12 @@ def test_optional_analyses_are_done_only_if_asked_for():
     for make in (lambda s: zemax_settings.beam_analyses(s, 1), zemax_settings.field_analyses):
         names, more = ({each[0] for each in make(s)} for s in (plain, asked))
         assert names < more
+
+
+def test_float_by_stop_size_is_a_system_of_its_own_only_where_asked_for():
+    asked = {"as_exported": {"also_float_by_stop_size": True}}
+    assert zemax_settings.planned_systems(asked) == [
+        "as_exported",
+        "as_exported_float_by_stop_size",
+    ]
+    assert zemax_settings.planned_systems({"as_exported": {}}) == ["as_exported"]

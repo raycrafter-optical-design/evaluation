@@ -1,0 +1,39 @@
+{
+ "zmx": "fold_one_up.zmx",
+ "zmx_sha256": "d06a6c6a61bed9ea297d884875160429d381cd09cc2e4d57f06f869525da1fc5",
+ "versions": {
+  "zospy": "2.2.0",
+  "opticstudio": "24.1.3"
+ },
+ "views_rotation_deg": {
+  "view_x0_y0": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "view_x0_y90": [
+   0.0,
+   90.0,
+   0.0
+  ],
+  "view_x90_y0": [
+   90.0,
+   0.0,
+   0.0
+  ],
+  "view_oblique": [
+   30.0,
+   -45.0,
+   0.0
+  ]
+ },
+ "mirrors": [
+  {
+   "surface": 5,
+   "semi_diameter_mm": 23.58495283014151,
+   "aperture_type": "RectangularAperture",
+   "XHalfWidth": 12.5,
+   "YHalfWidth": 20.0
+  }
+ ]
+}

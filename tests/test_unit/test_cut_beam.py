@@ -1,10 +1,15 @@
 """The comparison of stopped-down designs, on made-up rays."""
 
+from pathlib import Path
+from types import SimpleNamespace
+
 import numpy as np
 import pytest
 
-from evaluation_tools.from_raycrafter.cut_beam import ray_statistics
+from evaluation_tools.from_raycrafter.cut_beam import CutBeamComparison, ray_statistics
 from evaluation_tools.from_zemax.zemax_settings import hexapolar_pupil
+from evaluation_tools.pages.cut_beam_rows import cut_beam_rows
+from evaluation_tools.pages.raycrafter_page import plots_html
 
 
 def rays_through_a_small_opening() -> dict[str, np.ndarray]:
@@ -45,3 +50,76 @@ def test_too_few_rays_are_refused():
 
     with pytest.raises(ValueError, match="only 1"):
         ray_statistics(rays)
+
+
+def comparison_with_stub_bench(entrance_pupil_mm: float, **system) -> CutBeamComparison:
+    """A comparison without its files: Zemax's rays of one field, and a bench that reports."""
+    comparison = object.__new__(CutBeamComparison)
+    comparison.system = system
+    comparison.numbers = [
+        {
+            "field": 0.0,
+            "entrance_pupil_diameter_mm": entrance_pupil_mm,
+            "image_space_f_number": 2.0,
+            "working_f_number": 2.1,
+        }
+    ]
+    comparison.rays = {0.0: rays_through_a_small_opening()}
+    comparison.folder = Path("/nonexistent/Zemax_reference_output")
+    comparison.bench = SimpleNamespace(
+        summary=lambda: SimpleNamespace(transmitted_beam_diameter_mm=1.0, f_number=3.0)
+    )
+    return comparison
+
+
+def test_entrance_uses_zemaxs_pupil_not_the_aperture_setting():
+    # An object-space NA design: aperture_value is not a diameter in mm.
+    comparison = comparison_with_stub_bench(20.0, aperture_type="ObjectSpaceNA", aperture_value=0.1)
+
+    entrance = comparison.entrance()
+
+    assert entrance["beam_diameter_mm"] == 20.0
+    assert entrance["zemax_diameter_between_mm"][0] == pytest.approx(20.0 * 0.1)
+
+
+def cut_for(solve: str = "none", afocal: bool = False) -> dict:
+    """The ``cut_beam`` results of a design, with made-up numbers."""
+    pair = {"zemax": 1.0, "raycrafter": 1.0}
+    cut = {
+        "solve": solve,
+        "zemax_rays_through": 3,
+        "zemax_rays_traced": 9,
+        "raycrafter_rays_through": 3,
+        "radius_mm": pair,
+        "divergence_urad": pair,
+        "entrance": {
+            "beam_diameter_mm": 35.0,
+            "zemax_diameter_between_mm": [1.0, 2.0],
+            "raycrafter_diameter_mm": 1.5,
+            "f_numbers": {"raycrafter": 3.0, "zemax_image_space": 2.0, "zemax_working": 2.1},
+        },
+    }
+    if not afocal:
+        cut["rms_spot_mm"] = pair
+    return cut
+
+
+def test_afocal_clipped_design_has_rows_without_rms_spot():
+    rows = cut_beam_rows(cut_for(afocal=True))
+
+    assert not any(entry["label"] == "RMS spot radius" for entry in rows)
+    assert any(entry["label"] == "Divergence behind the lens" for entry in rows)
+
+
+def test_f_number_note_names_the_beam_of_the_design():
+    note = " ".join(entry["note"] for entry in cut_beam_rows(cut_for()))
+
+    assert "whole 35 mm beam" in note
+    assert "20 mm" not in note
+
+
+def test_stopped_rays_figure_is_on_the_page():
+    results = {"cut_beam": {}, "figs": {"stopped_rays": "figs/stopped_rays.png"}}
+
+    assert "figs/stopped_rays.png" in plots_html(results, [])
+    assert plots_html({"cut_beam": {}, "figs": {}}, []) == ""

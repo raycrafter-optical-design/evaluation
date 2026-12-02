@@ -169,6 +169,9 @@ by the other person, or by a fresh coding-agent session that did not write the c
     into a match, or the reverse, on every page. Give each new or changed tolerance its reason.
   - **A move of the RayCrafter pin.** Review the change in the verdicts rather than the code:
     for every row that went from match to fail (or back), say why in the pull request.
+- **Suggest it once.** If the human declines, go ahead without one. Fixes made in answer to a
+  review do not need another review: check them yourself (tests, and a before-and-after of the
+  verdicts) and say what changed in the pull request.
 - **Every upstream report is still checked before the human coder files it.** Someone who did not
   write it runs the reproduction from scratch, against the released Optiland, and checks that it
   shows what the report says. A wrong report costs us credibility upstream.

@@ -1,8 +1,8 @@
 {
  "versions": {
   "optiland": "0.6.3",
-  "raycrafter": "0.0.8.dev109+g28c6c4bda",
-  "raycrafter_commit": "28c6c4bda52f613ea258b5c6d6ab216ebe89f743"
+  "raycrafter": "0.0.8.dev116+gff5a8d20f",
+  "raycrafter_commit": "ff5a8d20f9cfc97deb292f6e14f16fa8a1035f31"
  },
  "raycrafter_branch": "dev (not the release on PyPI)",
  "import_notes": [
@@ -28,8 +28,7 @@
     "field_mm": 0.0,
     "ray_fan_worst_difference_mm": 3.2592705792033883e-06,
     "mtf_worst_difference": {
-     "tangential": 0.002146067764501325,
-     "sagittal": 0.002146067764501325
+     "none": "No diffraction image: the image plane is far from any focus, or the output is collimated"
     },
     "all_wavelengths_mtf_worst_difference": {
      "none": "No diffraction image: the image plane is far from any focus, or the output is collimated"
@@ -39,8 +38,7 @@
     "field_mm": 5.0,
     "ray_fan_worst_difference_mm": 3.2592705796474775e-06,
     "mtf_worst_difference": {
-     "tangential": 0.8440575237481278,
-     "sagittal": 0.7825516246553899
+     "none": "No diffraction image: the image plane is far from any focus, or the output is collimated"
     },
     "all_wavelengths_mtf_worst_difference": {
      "none": "No diffraction image: the image plane is far from any focus, or the output is collimated"

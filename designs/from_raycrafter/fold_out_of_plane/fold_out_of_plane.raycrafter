@@ -1,0 +1,173 @@
+{
+  "format": "raycrafter-project",
+  "format_version": 20,
+  "written_by": "RayCrafter 0.0.8.dev112+g03f138159",
+  "elements": [
+    {
+      "type": "lens",
+      "part": {
+        "vendor": "Thorlabs",
+        "part_number": "AC254-100-A",
+        "mount_type": null,
+        "clear_diameter_mm": 25.4
+      },
+      "front_z_mm": 100.0,
+      "flipped": false,
+      "surfaces": [
+        {
+          "radius_mm": 62.749999999999936,
+          "thickness_after_mm": 4.0,
+          "material_after": "N-BK7",
+          "conic": 0.0,
+          "aspheric_coefficients": [],
+          "semi_aperture_mm": null,
+          "is_own_stop": false
+        },
+        {
+          "radius_mm": -45.70999999999993,
+          "thickness_after_mm": 2.5,
+          "material_after": "SF5",
+          "conic": 0.0,
+          "aspheric_coefficients": [],
+          "semi_aperture_mm": null,
+          "is_own_stop": false
+        },
+        {
+          "radius_mm": -128.22999999999936,
+          "thickness_after_mm": 97.06800996493,
+          "material_after": "air",
+          "conic": 0.0,
+          "aspheric_coefficients": [],
+          "semi_aperture_mm": null,
+          "is_own_stop": false
+        }
+      ],
+      "medium_after": "air",
+      "assembly": null,
+      "locked_to_next": false,
+      "is_stop": false,
+      "is_back_aperture": false
+    },
+    {
+      "type": "fold_mirror",
+      "front_z_mm": 250.0,
+      "incidence_deg": 45.0,
+      "turn_deg": 180.0,
+      "shape": "rectangle",
+      "diameter_mm": 25.4,
+      "width_mm": 30.0,
+      "length_mm": 45.0,
+      "label": "",
+      "medium_after": "air",
+      "assembly": null,
+      "locked_to_next": false,
+      "is_stop": false,
+      "is_back_aperture": false
+    },
+    {
+      "type": "lens",
+      "part": {
+        "vendor": "Thorlabs",
+        "part_number": "AC254-100-A",
+        "mount_type": null,
+        "clear_diameter_mm": 25.4
+      },
+      "front_z_mm": 420.0,
+      "flipped": false,
+      "surfaces": [
+        {
+          "radius_mm": 62.749999999999936,
+          "thickness_after_mm": 4.0,
+          "material_after": "N-BK7",
+          "conic": 0.0,
+          "aspheric_coefficients": [],
+          "semi_aperture_mm": null,
+          "is_own_stop": false
+        },
+        {
+          "radius_mm": -45.70999999999993,
+          "thickness_after_mm": 2.5,
+          "material_after": "SF5",
+          "conic": 0.0,
+          "aspheric_coefficients": [],
+          "semi_aperture_mm": null,
+          "is_own_stop": false
+        },
+        {
+          "radius_mm": -128.22999999999936,
+          "thickness_after_mm": 97.06800996493,
+          "material_after": "air",
+          "conic": 0.0,
+          "aspheric_coefficients": [],
+          "semi_aperture_mm": null,
+          "is_own_stop": false
+        }
+      ],
+      "medium_after": "air",
+      "assembly": null,
+      "locked_to_next": false,
+      "is_stop": false,
+      "is_back_aperture": false
+    },
+    {
+      "type": "fold_mirror",
+      "front_z_mm": 500.0,
+      "incidence_deg": 35.0,
+      "turn_deg": 90.0,
+      "shape": "ellipse",
+      "diameter_mm": 40.0,
+      "width_mm": 25.4,
+      "length_mm": 36.0,
+      "label": "",
+      "medium_after": "air",
+      "assembly": null,
+      "locked_to_next": false,
+      "is_stop": false,
+      "is_back_aperture": false
+    }
+  ],
+  "assemblies": [],
+  "next_assembly": 1,
+  "fields": [
+    {
+      "kind": "beam",
+      "diameter_mm": 4.0,
+      "angle_deg": 0.0,
+      "vergence_dioptres": 0.0,
+      "offset_mm": 0.0,
+      "wavelength_nm": 555.0,
+      "colour": null
+    },
+    {
+      "kind": "beam",
+      "diameter_mm": 4.0,
+      "angle_deg": 2.0,
+      "vergence_dioptres": 0.0,
+      "offset_mm": 0.0,
+      "wavelength_nm": 555.0,
+      "colour": null
+    }
+  ],
+  "selected_field": 0,
+  "image_z_mm": 608.4080477468585,
+  "image_tangential_radius_mm": null,
+  "image_sagittal_radius_mm": null,
+  "image_gap_locked": false,
+  "source_z_mm": 100.0,
+  "source_gap_locked": true,
+  "rays_per_field": 5,
+  "colour_rule": "wavelength",
+  "detector": null,
+  "fields_fill_stop": false,
+  "scan_mirror": {
+    "enabled": false,
+    "minor_diameter_mm": 10.0,
+    "thickness_mm": 0.0,
+    "max_scan_angle_deg": 5.0,
+    "angle_count": 3
+  },
+  "beam_profile": "uniform",
+  "source_medium": "air",
+  "imported_from": null,
+  "named_designs": []
+}

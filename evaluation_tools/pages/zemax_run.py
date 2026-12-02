@@ -616,7 +616,7 @@ def raycrafter_diffraction_rows(fields: list[dict]) -> list[dict]:
             )
         )
     for key, label, extra in (
-        ("mtf_worst_difference", "MTF plot (one wavelength)", "raycrafter #169."),
+        ("mtf_worst_difference", "MTF plot (one wavelength)", ""),
         ("all_wavelengths_mtf_worst_difference", "MTF plot (all wavelengths)", ""),
     ):
         found = [field[key] for field in fields if key in field]

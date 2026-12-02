@@ -1,0 +1,37 @@
+{
+ "zmx": "asphere_ACL2520U_flipped.zmx",
+ "as_exported": {
+  "field_type": "Angle",
+  "fields_y": [
+   0.0,
+   1.0
+  ],
+  "afocal_image_space": false,
+  "wavelengths_um": [
+   0.5876
+  ],
+  "aperture_type": "EntrancePupilDiameter",
+  "aperture_value": 12.0
+ },
+ "sampling": {
+  "ray_rings": 12,
+  "fft_pupil": "S_256x256",
+  "wavefront_map": "S_64x64",
+  "huygens_pupil": "S_128x128",
+  "huygens_image": "S_128x128",
+  "huygens_image_delta_um": [
+   13.132,
+   13.133
+  ],
+  "mtf_max_per_mm": 1270.0,
+  "focus_range_mm": 8.0,
+  "skip": [
+   "wavefront_map",
+   "zernike_standard",
+   "opd_fan",
+   "huygens_psf",
+   "fft_mtf",
+   "strehl_vs_field"
+  ]
+ }
+}

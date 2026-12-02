@@ -1,0 +1,135 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Negative lens under a wide beam against Zemax</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@500;600;700&family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="../../../../style.css">
+</head>
+<body>
+<div class="wrap">
+<nav class="rail" aria-label="Contents">
+  <p><a href="../../../../index.html">All designs</a></p>
+  <ol>
+    <li><a href="#tested">What is tested</a></li>
+    <li><a href="#verdict">RayCrafter against Zemax</a></li>
+    <li><a href="#layout">The design</a></li>
+    <li><a href="#rays">Rays</a></li>
+    <li><a href="#plots">The entrance pupil</a></li>
+    <li><a href="#lens-data">Lens data</a></li>
+    <li><a href="#zemax-run">How Zemax was run</a></li>
+    <li><a href="#reproduce">Reproduce</a></li>
+  </ol>
+</nav>
+
+<main>
+<header class="top">
+  <p class="eyebrow">RayCrafter (dev) vs Zemax</p>
+  <h1>Negative lens under a wide beam: RayCrafter (dev) against Zemax</h1>
+  <p class="lede">A beam wider than a negative lens passes: RayCrafter clips it at the same diameter as Zemax. Not all matches: the spot diagram&#x27;s outer ring stops short of the clipped edge.</p>
+  <div class="meta">
+    <span>RayCrafter dev <b>ff5a8d20</b></span>
+    <span>Zemax <b>24.1.3</b></span>
+    <span>λ <b>0.5876 µm</b></span>
+    <span>Zemax run <b>2026-12-02</b></span>
+  </div>
+</header>
+
+<section style="border-bottom:0;padding-bottom:0"><div class="callout"><strong class="h">Not working on this page</strong><ul><li>Radius of the light at the image: differs by 7.905 %</li></ul><p>The radius of the light at the image is 8 % small: only 37 of RayCrafter&#x27;s 127 rays get through, the outermost at 0.50 of the pupil radius, while light gets through to 0.54. The pattern is refitted to the opening only when fewer than 19 rays get through.</p><p>f-number (recorded, not scored): RayCrafter gives that of the light that gets through; Zemax&#x27;s ignores apertures unless the system aperture is Float By Stop Size.</p></div></section>
+
+<section id="tested">
+  <h2>What is tested</h2>
+  <p>RayCrafter blocks rays outside the clear aperture at every surface, so a negative lens clips more at its back surface than at its front. Which rays does Zemax let through, and what f-number does it report?</p>
+  <p>Issue: <a href="https://github.com/raycrafter-optical-design/raycrafter/issues/4">raycrafter #4</a>, <a href="https://github.com/raycrafter-optical-design/raycrafter/issues/5">raycrafter #5</a>.</p>
+</section>
+
+<section id="verdict">
+  <h2>RayCrafter against Zemax</h2>
+  <div class="callout warn"><strong class="h">This is RayCrafter's development branch</strong>
+  <p>RayCrafter at commit <a href="https://github.com/raycrafter-optical-design/raycrafter/commit/ff5a8d20f9cfc97deb292f6e14f16fa8a1035f31">ff5a8d20</a> of
+  <code>dev</code>, not the release on PyPI. The <code>.zmx</code> was exported at
+  <a href="https://github.com/raycrafter-optical-design/raycrafter/commit/03f1381590d417f0c90c91487c71e2ec0ca00d7d">03f13815</a>.</p></div>
+  <p>RayCrafter opens the project itself; Zemax (OpticStudio
+  24.1.3) the <code>.zmx</code> RayCrafter exported from it.
+  So a difference may be in the export, in a calculation, or in what a quantity means. Each row is
+  the largest difference over every field (0°).</p>
+  <div class="tally"><div><b style="color:var(--ok)">6</b><span>matching</span></div><div><b style="color:var(--warn)">2</b><span>partial</span></div><div><b style="color:var(--bad)">1</b><span>failing</span></div></div>
+  <div class="scroll"><table>
+  <thead><tr><th>Quantity</th><th class="num">Largest difference from Zemax</th><th class="num">Match / partial within</th><th>Result</th></tr></thead>
+  <tbody>
+    <tr><td>Zemax reads the aperture, fields, wavelength and afocal setting that were meant</td><td class="num">0 warnings</td><td class="num">0 / 0 warnings</td><td><span class="chip ok">Match</span></td></tr>
+    <tr><td>Surfaces: thicknesses, gaps and semi-diameters<span class="src">The project file against the lens data Zemax holds</span></td><td class="num">0 mm</td><td class="num">1e−09 / 1e−06 mm</td><td><span class="chip ok">Match</span></td></tr>
+    <tr><td>Surfaces: curvatures and conics<span class="src">Curvature in 1/mm</span></td><td class="num">0</td><td class="num">1e−12 / 1e−09</td><td><span class="chip ok">Match</span></td></tr>
+    <tr><td>Refractive index of each glass<span class="src">N-BAF10, N-SF6HT</span></td><td class="num">2.22e−16</td><td class="num">1e−06 / 0.0001</td><td><span class="chip ok">Match</span></td></tr>
+    <tr><td>Focal length</td><td class="num">3.33e−14 %</td><td class="num">0.0001 / 0.1 %</td><td><span class="chip ok">Match</span></td></tr>
+    <tr><td>Diameter of the entrance beam that gets through<span class="src">Zemax: between 10.8 and 11 mm (its rings of rays); RayCrafter 10.8 mm. The difference is how far RayCrafter&#x27;s lies outside</span></td><td class="num">1.78e−15 mm</td><td class="num">1e−06 / 0.001 mm</td><td><span class="chip ok">Match</span></td></tr>
+    <tr><td>Radius of the light at the image<span class="src">Zemax 64.283, RayCrafter 59.201. Zemax: 8911 of 30301 rays get through. RayCrafter: 37 rays of its spot pattern</span></td><td class="num">7.905 %</td><td class="num">1 / 2 %</td><td><span class="chip bad">Fail</span></td></tr>
+    <tr><td>RMS spot radius<span class="src">Zemax 44.816, RayCrafter 45.705. Zemax: 8911 of 30301 rays get through. RayCrafter: 37 rays of its spot pattern</span></td><td class="num">1.983 %</td><td class="num">1 / 2 %</td><td><span class="chip warn">Partial</span></td></tr>
+    <tr><td>Divergence behind the lens<span class="src">Zemax 1.9197e+05, RayCrafter 1.9545e+05. Zemax: 8911 of 30301 rays get through. RayCrafter: 37 rays of its spot pattern</span></td><td class="num">1.814 %</td><td class="num">1 / 2 %</td><td><span class="chip warn">Partial</span></td></tr>
+  </tbody></table></div>
+  <div class="callout info"><strong class="h">Not compared</strong><p><strong>f-number (recorded, not scored: raycrafter #5)</strong>: RayCrafter f/1.860, of the light that gets through. Zemax: image space f/1.004, working f/1.004, both of the whole 20 mm beam: it ignores apertures. With Float By Stop Size: image space f/1.582, working f/1.576</p></div>
+</section>
+
+<section id="layout">
+  <h2>The design</h2>
+  <p>Thorlabs ACN127-020-A (12.7 mm) under a collimated 20 mm beam at 587.6 nm.</p>
+  <figure><div class="plate"><img src="../raycrafter_analysis/figs/layout.png" alt="RayCrafter's ray diagram"></div>
+    <figcaption>RayCrafter's own ray diagram.</figcaption></figure>
+</section>
+
+<section id="rays">
+  <h2>Rays</h2>
+  <p>An aperture stops all but a small part of the beam. Zemax traces a dense hexapolar pupil, of
+  which only the middle gets through; RayCrafter fits its pattern to the opening when few of its rays get through. The rays are therefore not
+  paired.</p>
+  <figure><div class="plate"><img src="../raycrafter_analysis/figs/spots.png" alt="Spot diagrams about the chief ray: Zemax&#x27;s rays (open circles) and RayCrafter&#x27;s (dots)."></div><figcaption>Spot diagrams about the chief ray: Zemax&#x27;s rays (open circles) and RayCrafter&#x27;s (dots).</figcaption></figure>
+</section>
+
+<section id="plots">
+  <h2>The entrance pupil</h2>
+  <figure><div class="plate"><img src="../raycrafter_analysis/figs/stopped_rays.png" alt="The entrance pupil: the rays Zemax lets through and those it stops, and the edge of the light RayCrafter lets through."></div><figcaption>The entrance pupil: the rays Zemax lets through and those it stops, and the edge of the light RayCrafter lets through.</figcaption></figure>
+</section>
+
+<section id="lens-data">
+  <h2>Lens data</h2>
+  <p>The radius and thickness in the project file beside the radius Zemax holds, with Zemax's
+  catalogue and index for each glass.</p>
+  <div class="scroll"><table>
+  <thead><tr><th class="num">Zemax #</th><th>Type</th><th class="num">Radius, RayCrafter (mm)</th><th class="num">Radius, Zemax (mm)</th><th class="num">Thickness (mm)</th><th>Glass</th><th class="num">Semi-diameter (mm)</th></tr></thead>
+  <tbody>
+      <tr><td class="num">1</td><td>Standard (stop)</td><td class="num">-13.53</td><td class="num">-13.53</td><td class="num">1.5</td><td class="mono">N-BAF10 <span class="src">SCHOTT, n = 1.670027</span></td><td class="num">6.35</td></tr>
+      <tr><td class="num">2</td><td>Standard</td><td class="num">14.25</td><td class="num">14.25</td><td class="num">3</td><td class="mono">N-SF6HT <span class="src">SCHOTT, n = 1.805174</span></td><td class="num">6.35</td></tr>
+      <tr><td class="num">3</td><td>Standard</td><td class="num">87.9</td><td class="num">87.9</td><td class="num">205.5</td><td class="mono"></td><td class="num">6.35</td></tr>
+  </tbody></table></div>
+</section>
+
+<section id="zemax-run">
+  <h2>How Zemax was run</h2>
+  <p>By <code>make_zemax_reference.py</code>, the same way for every design, on
+  2026-12-02, on <code>clipped_negative_lens.zmx</code> exactly as
+  exported (0 failed steps). <code>zmx_export.json</code> ties
+  that file to the project, and the run refuses a file that does not fit it. What is asked for, and
+  why: <a href="https://github.com/raycrafter-optical-design/evaluation/blob/main/designs/from_raycrafter/clipped_negative_lens/zemax_analyses.md">zemax_analyses.md</a>; every file:
+  <a href="https://github.com/raycrafter-optical-design/evaluation/blob/main/designs/from_raycrafter/clipped_negative_lens/Zemax_reference_output">Zemax_reference_output</a>.</p>
+</section>
+
+<section id="reproduce" style="border-bottom:0">
+  <h2>Reproduce</h2>
+<pre>export UV_PROJECT_ENVIRONMENT=~/uv_venvs/evaluation_mac
+uv run python -m evaluation_tools.from_raycrafter.export_zmx --check clipped_negative_lens
+uv run python -m evaluation_tools.from_raycrafter.compare_zemax clipped_negative_lens
+uv run python -m evaluation_tools.build_summary</pre>
+  <p>9 quantities compared.</p>
+</section>
+
+
+<footer>Generated 2026-12-02 by <code>evaluation_tools/pages/raycrafter_page.py</code>. Zemax values come from our own Zemax run in <code>Zemax_reference_output/</code>.</footer>
+</main>
+</div>
+
+
+</body>
+</html>

@@ -26,9 +26,12 @@ from evaluation_tools.from_raycrafter.compare_zemax import (
     ZEMAX,
     Comparison,
     compare_prescription,
+    glass_indices,
     plain,
     rays_on_image,
 )
+from evaluation_tools.from_zemax import zemax_reference as zemax
+from evaluation_tools.from_zemax.zemax_settings import FLOAT_BY_STOP
 from evaluation_tools.versions import versions
 
 SETTINGS_KEY = "cut_beam"
@@ -142,13 +145,59 @@ class CutBeamComparison(Comparison):
             "field_unit": self.unit,
             "afocal": self.afocal,
             "prescription": compare_prescription(project, self.system),
+            "glasses": glass_indices(self.bench, project, self.system),
             "first_order": first_order,
             "fields": [{"field": self.field_values[0]}],
             SETTINGS_KEY: cut,
         }
 
+    def entrance_pupil_diameter_mm(self) -> float:
+        """Zemax's entrance pupil diameter: the size that a ray's pupil coordinate scales by.
+
+        It is read from Zemax's own output, not from the design's ``aperture_value``, which is
+        the entrance pupil diameter only when ``aperture_type`` says so (not for an object-space
+        NA, say).
+        """
+        return float(self.numbers[0]["entrance_pupil_diameter_mm"])
+
+    def entrance(self) -> dict[str, Any]:
+        """The part of the entrance beam that gets through, and the f-numbers each program
+        reports (raycrafter #4, #5).
+
+        Zemax traces rings of rays, so it fixes the edge only to between its outermost ring
+        through and the next one.
+        """
+        rays = self.rays[self.numbers[0]["field"]]
+        radius = np.hypot(rays["px"], rays["py"])
+        kept = rays["vignetteCode"] == 0
+        beam_mm = self.entrance_pupil_diameter_mm()
+        inner = float(radius[kept].max())
+        beyond = radius[~kept & (radius > inner + 1e-9)]
+        outer = float(beyond.min()) if beyond.size else inner
+        summary = self.bench.summary()
+        entrance: dict[str, Any] = {
+            "beam_diameter_mm": beam_mm,
+            "zemax_diameter_between_mm": [beam_mm * inner, beam_mm * outer],
+            "raycrafter_diameter_mm": summary.transmitted_beam_diameter_mm,
+            "f_numbers": {
+                "raycrafter": summary.f_number,
+                "zemax_image_space": self.numbers[0]["image_space_f_number"],
+                "zemax_working": self.numbers[0]["working_f_number"],
+            },
+        }
+        floating = self.folder.parent / FLOAT_BY_STOP / "fields.csv"
+        if floating.exists():
+            numbers = zemax.read_table(floating)[0]
+            entrance["f_numbers"] |= {
+                "zemax_image_space_float_by_stop": numbers["image_space_f_number"],
+                "zemax_working_float_by_stop": numbers["working_f_number"],
+            }
+        return entrance
+
     def solve(self, project: dict) -> dict[str, Any]:
-        """Run RayCrafter's solve again, on a bench of its own."""
+        """Run RayCrafter's solve again, on a bench of its own; nothing if there is none."""
+        if self.settings["solve"] == "none":
+            return {"entrance": self.entrance()}
         bench = type(self.bench)(empty=True)
         bench.load_project(self.design_dir / self.record["raycrafter"])
         if self.settings["solve"] == "autofocus":
@@ -166,6 +215,33 @@ class CutBeamComparison(Comparison):
         # Zemax's side is the file itself, saved at the gap Collimate found: its rays must leave
         # collimated (``divergence_urad``) for that gap to be right.
         return {"collimating_gap_mm": {"zemax": saved_gap, "raycrafter": found.gap_after_mm}}
+
+    def entrance_figure(self) -> Any:
+        """The entrance pupil: Zemax's rays through and stopped, and RayCrafter's edge."""
+        rays = self.rays[self.numbers[0]["field"]]
+        half = self.entrance_pupil_diameter_mm() / 2
+        kept = rays["vignetteCode"] == 0
+        figure, axes = plt.subplots(figsize=(5, 4.5))
+        for chosen, color, label in ((kept, "#0f766e", "through"), (~kept, "#c2410c", "stopped")):
+            axes.plot(
+                half * rays["px"][chosen],
+                half * rays["py"][chosen],
+                ".",
+                color=color,
+                ms=1,
+                label=f"Zemax, {label}",
+            )
+        edge = self.bench.summary().transmitted_beam_diameter_mm / 2
+        angle = np.linspace(0, 2 * np.pi, 400)
+        axes.plot(
+            edge * np.cos(angle), edge * np.sin(angle), color="#1a1a1a", label="RayCrafter's edge"
+        )
+        axes.set_xlabel("x at the entrance (mm)")
+        axes.set_ylabel("y (mm)")
+        axes.set_aspect("equal")
+        axes.legend(fontsize=8, loc="upper right", markerscale=6)
+        figure.tight_layout()
+        return figure
 
     def figures(self) -> dict[str, str]:
         """RayCrafter's ray diagram, and both programs' rays on the image plane."""
@@ -193,7 +269,10 @@ class CutBeamComparison(Comparison):
         axes.legend(fontsize=8)
         spots.tight_layout()
         saved = {}
-        for name, figure in (("layout", self.bench.plot("ray_diagram")), ("spots", spots)):
+        figures = [("layout", self.bench.plot("ray_diagram")), ("spots", spots)]
+        if self.settings["solve"] == "none":
+            figures.append(("stopped_rays", self.entrance_figure()))
+        for name, figure in figures:
             figure.savefig(output / "figs" / f"{name}.png", dpi=130)
             plt.close(figure)
             saved[name] = f"figs/{name}.png"

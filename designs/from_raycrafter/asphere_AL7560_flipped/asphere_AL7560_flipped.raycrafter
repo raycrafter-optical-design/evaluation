@@ -1,0 +1,96 @@
+{
+  "format": "raycrafter-project",
+  "format_version": 20,
+  "written_by": "RayCrafter 0.0.8.dev112+g03f138159",
+  "elements": [
+    {
+      "type": "lens",
+      "part": {
+        "vendor": "Thorlabs",
+        "part_number": "AL7560",
+        "mount_type": null,
+        "clear_diameter_mm": 75.0
+      },
+      "front_z_mm": 100.0,
+      "flipped": true,
+      "surfaces": [
+        {
+          "radius_mm": 30.67,
+          "thickness_after_mm": 35.5,
+          "material_after": "N-BK7",
+          "conic": -0.905,
+          "aspheric_coefficients": [
+            0.0,
+            1.636595786587e-06,
+            4.129299147209e-10,
+            9.354037461943e-14,
+            2.453064915515e-17,
+            -4.606737758378e-21,
+            5.57723982822e-24,
+            -2.635821133659e-27
+          ],
+          "semi_aperture_mm": null,
+          "is_own_stop": false
+        },
+        {
+          "radius_mm": null,
+          "thickness_after_mm": 36.50653235709547,
+          "material_after": "air",
+          "conic": 0.0,
+          "aspheric_coefficients": [],
+          "semi_aperture_mm": null,
+          "is_own_stop": false
+        }
+      ],
+      "medium_after": "air",
+      "assembly": null,
+      "locked_to_next": false,
+      "is_stop": false,
+      "is_back_aperture": false
+    }
+  ],
+  "assemblies": [],
+  "next_assembly": 1,
+  "fields": [
+    {
+      "kind": "beam",
+      "diameter_mm": 30.0,
+      "angle_deg": 0.0,
+      "vergence_dioptres": 0.0,
+      "offset_mm": 0.0,
+      "wavelength_nm": 587.6,
+      "colour": null
+    },
+    {
+      "kind": "beam",
+      "diameter_mm": 30.0,
+      "angle_deg": 1.0,
+      "vergence_dioptres": 0.0,
+      "offset_mm": 0.0,
+      "wavelength_nm": 587.6,
+      "colour": null
+    }
+  ],
+  "selected_field": 0,
+  "image_z_mm": 185.61715960806578,
+  "image_tangential_radius_mm": null,
+  "image_sagittal_radius_mm": null,
+  "image_gap_locked": false,
+  "source_z_mm": 100.0,
+  "source_gap_locked": true,
+  "rays_per_field": 5,
+  "colour_rule": "wavelength",
+  "detector": null,
+  "fields_fill_stop": false,
+  "scan_mirror": {
+    "enabled": false,
+    "minor_diameter_mm": 10.0,
+    "thickness_mm": 0.0,
+    "max_scan_angle_deg": 5.0,
+    "angle_count": 3
+  },
+  "beam_profile": "uniform",
+  "source_medium": "air",
+  "imported_from": null,
+  "named_designs": []
+}

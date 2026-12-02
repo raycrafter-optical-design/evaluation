@@ -1,0 +1,11 @@
+{
+ "raycrafter": "asphere_AL2550G_flipped.raycrafter",
+ "raycrafter_sha256": "116b78c71076d507ad508e5833c6570c3cc3b0c6e5540eda7748cffa93b90aed",
+ "zmx": "asphere_AL2550G_flipped.zmx",
+ "zmx_sha256": "d64dd26b710a0b7fb53ddf6c0b34c924a0721ce674d174c00df9baa540712ebf",
+ "versions": {
+  "optiland": "0.6.3",
+  "raycrafter": "0.0.8.dev112+g03f138159",
+  "raycrafter_commit": "03f1381590d417f0c90c91487c71e2ec0ca00d7d"
+ }
+}
