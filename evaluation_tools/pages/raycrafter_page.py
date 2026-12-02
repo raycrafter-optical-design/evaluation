@@ -710,9 +710,19 @@ def stopped_overlay_note(fields: list[dict]) -> str:
 
 
 def plots_html(results: dict, labels: list[str]) -> str:
-    """RayCrafter's own plots; a stopped-down design has none beyond its diagram and spot."""
+    """RayCrafter's own plots; a stopped-down design has only the pupil that Zemax's rays cross."""
     if "cut_beam" in results:
-        return ""
+        if "stopped_rays" not in results["figs"]:
+            return ""
+        caption = (
+            "The entrance pupil: the rays Zemax lets through and those it stops, "
+            "and the edge of the light RayCrafter lets through."
+        )
+        return f"""<section id="plots">
+  <h2>The entrance pupil</h2>
+{figure_html("raycrafter_analysis", results["figs"]["stopped_rays"], caption)}
+</section>
+"""
     return f"""<section id="plots">
   <h2>RayCrafter's own plots</h2>
   <p>What RayCrafter's window and report draw, with Zemax's points over them (open markers).</p>

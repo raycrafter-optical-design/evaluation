@@ -151,6 +151,15 @@ class CutBeamComparison(Comparison):
             SETTINGS_KEY: cut,
         }
 
+    def entrance_pupil_diameter_mm(self) -> float:
+        """Zemax's entrance pupil diameter: the size that a ray's pupil coordinate scales by.
+
+        It is read from Zemax's own output, not from the design's ``aperture_value``, which is
+        the entrance pupil diameter only when ``aperture_type`` says so (not for an object-space
+        NA, say).
+        """
+        return float(self.numbers[0]["entrance_pupil_diameter_mm"])
+
     def entrance(self) -> dict[str, Any]:
         """The part of the entrance beam that gets through, and the f-numbers each program
         reports (raycrafter #4, #5).
@@ -161,12 +170,13 @@ class CutBeamComparison(Comparison):
         rays = self.rays[self.numbers[0]["field"]]
         radius = np.hypot(rays["px"], rays["py"])
         kept = rays["vignetteCode"] == 0
-        beam_mm = self.system["aperture_value"]  # the entrance pupil's diameter
+        beam_mm = self.entrance_pupil_diameter_mm()
         inner = float(radius[kept].max())
         beyond = radius[~kept & (radius > inner + 1e-9)]
         outer = float(beyond.min()) if beyond.size else inner
         summary = self.bench.summary()
         entrance: dict[str, Any] = {
+            "beam_diameter_mm": beam_mm,
             "zemax_diameter_between_mm": [beam_mm * inner, beam_mm * outer],
             "raycrafter_diameter_mm": summary.transmitted_beam_diameter_mm,
             "f_numbers": {
@@ -209,7 +219,7 @@ class CutBeamComparison(Comparison):
     def entrance_figure(self) -> Any:
         """The entrance pupil: Zemax's rays through and stopped, and RayCrafter's edge."""
         rays = self.rays[self.numbers[0]["field"]]
-        half = self.system["aperture_value"] / 2
+        half = self.entrance_pupil_diameter_mm() / 2
         kept = rays["vignetteCode"] == 0
         figure, axes = plt.subplots(figsize=(5, 4.5))
         for chosen, color, label in ((kept, "#0f766e", "through"), (~kept, "#c2410c", "stopped")):
