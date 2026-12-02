@@ -12,7 +12,7 @@ RayCrafter's autofocus or Collimate again.
 cuts (raycrafter #142, #174): a Thorlabs AC254-100-A passes NA 0.0317 of an object-space NA of 0.04,
 so the MTF must end at the cutoff of that light (about 343 cycles/mm), not of the whole cone (about
 434). It is an ordinary object-point design (compared like `simple_paraxial_microscope`, no hook in
-`cut_beam.py`) and has not yet been run in Zemax.
+`cut_beam.py`) and was first run in Zemax on 2026-12-02: its cutoff is 347 cycles/mm, which RayCrafter's all-wavelengths MTF reproduces; its one-wavelength MTF (the bug) fails.
 
 ```
 <name>/

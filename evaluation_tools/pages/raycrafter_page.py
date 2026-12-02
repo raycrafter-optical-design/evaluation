@@ -125,34 +125,12 @@ def verdict_rows(results: dict) -> list[dict]:
     ]
     if "cut_beam" in results:  # its rays cannot be paired one by one with Zemax's
         return rows + first_order_rows(results["first_order"]) + cut_beam_rows(results["cut_beam"])
-    rows += [
-        row(
-            "Rays at the image, ray by ray: position",
-            largest_of(fields, "ray_position_worst_difference_mm"),
-            tolerances.RAY_POSITION,
-            f"The {fields[0]['rays_compared']} rays of each field that both programs trace",
-        ),
-        row(
-            "Rays at the image, ray by ray: slope",
-            largest_of(fields, "ray_slope_worst_difference"),
-            tolerances.RAY_SLOPE,
-            "dx/dz and dy/dz"
-            + (
-                ". The design has ideal (paraxial) lenses, which each program bends rays through "
-                "in its own way"
-                if has_paraxial_lens(prescription)
-                else ""
-            ),
-        ),
-        row(
-            "Chief ray at the image, every field",
-            worst_absolute(
-                [entry["chief_ray_mm"]["raycrafter"] for entry in fields],
-                [entry["chief_ray_mm"]["zemax"] for entry in fields],
-            ),
-            tolerances.RAY_POSITION,
-        ),
-    ]
+    unpaired = [entry for entry in fields if not entry.get("rays_paired", True)]
+    if unpaired:
+        rows.append(unpaired_rays_row(unpaired))
+    else:
+        rows += paired_ray_rows(fields, prescription)
+    rows.append(chief_ray_row(fields))
     rows += first_order_rows(results["first_order"])
     rows += spot_rows(results)
     rows += wavefront_rows(results)
@@ -178,6 +156,57 @@ def verdict_rows(results: dict) -> list[dict]:
             ),
         ]
     return rows
+
+
+def unpaired_rays_row(fields: list[dict]) -> dict:
+    """The row that says the rays were not paired, where a rim or aperture cuts the cone."""
+    notes = "; ".join(
+        f"at {entry['field']:g}, Zemax {entry['light_through']['zemax_rays_through']} of "
+        f"{entry['light_through']['zemax_rays_traced']} rays through, RayCrafter "
+        f"{entry['light_through']['raycrafter_rays_through']} of a pattern fitted to the opening"
+        for entry in fields
+    )
+    return not_given(
+        "Rays at the image, ray by ray",
+        "Not compared: an aperture stops part of the cone and RayCrafter fits its pattern to what "
+        f"is left, so the rays cannot be paired; the RMS spot is of Zemax's rays that get through. {notes}",
+    )
+
+
+def chief_ray_row(fields: list[dict]) -> dict:
+    """The chief ray's place at the image, every field."""
+    return row(
+        "Chief ray at the image, every field",
+        worst_absolute(
+            [entry["chief_ray_mm"]["raycrafter"] for entry in fields],
+            [entry["chief_ray_mm"]["zemax"] for entry in fields],
+        ),
+        tolerances.RAY_POSITION,
+    )
+
+
+def paired_ray_rows(fields: list[dict], prescription: dict) -> list[dict]:
+    """The rays of both programs, paired one by one."""
+    return [
+        row(
+            "Rays at the image, ray by ray: position",
+            largest_of(fields, "ray_position_worst_difference_mm"),
+            tolerances.RAY_POSITION,
+            f"The {fields[0]['rays_compared']} rays of each field that both programs trace",
+        ),
+        row(
+            "Rays at the image, ray by ray: slope",
+            largest_of(fields, "ray_slope_worst_difference"),
+            tolerances.RAY_SLOPE,
+            "dx/dz and dy/dz"
+            + (
+                ". The design has ideal (paraxial) lenses, which each program bends rays through "
+                "in its own way"
+                if has_paraxial_lens(prescription)
+                else ""
+            ),
+        ),
+    ]
 
 
 def first_order_rows(first: dict) -> list[dict]:
@@ -220,7 +249,12 @@ def spot_rows(results: dict) -> list[dict]:
             "RMS spot radius, every field",
             relative_percent([entry["rms_spot_mm"] for entry in fields]),
             tolerances.RMS_SPOT,
-            "Zemax by Gaussian quadrature, RayCrafter from its spot diagram",
+            (
+                "Zemax from its own rays that get through the opening (its operand also counts "
+                "the rays stopped), RayCrafter from its spot diagram"
+                if any(not entry.get("rays_paired", True) for entry in fields)
+                else "Zemax by Gaussian quadrature, RayCrafter from its spot diagram"
+            ),
         ),
         row(
             "Ray fans, tangential and sagittal",
@@ -378,6 +412,17 @@ def mtf_rows(fields: list[dict], afocal: bool) -> list[dict]:
                 " ".join(filter(None, ["At RayCrafter's own frequencies.", note])),
             )
         )
+        cutoffs = [entry["cutoff_per_mm"] for entry in numbers if "cutoff_per_mm" in entry]
+        if cutoffs:
+            rows.append(
+                row(
+                    label + ", cutoff frequency, every field",
+                    relative_percent(cutoffs),
+                    tolerances.MTF_CUTOFF,
+                    "Cycles/mm, RayCrafter then Zemax: "
+                    + "; ".join(f"{c['raycrafter']:.0f} and {c['zemax']:.0f}" for c in cutoffs),
+                )
+            )
     return rows
 
 
@@ -477,10 +522,10 @@ def rays_html(results: dict) -> str:
     """The section on the rays: paired one by one, or for a stopped-down design only shown."""
     figures = results["figs"]
     spots = figure_html("raycrafter_analysis", figures["spots"], SPOTS_CAPTION)
-    if "cut_beam" in results:
+    if "ray_differences" not in figures:  # a stopped-down design, or a rim that cuts the cone
         return f"""<section id="rays">
   <h2>Rays</h2>
-  <p>An aperture stops all but a small part of the beam. Zemax traces a dense hexapolar pupil, of
+  <p>An aperture or rim stops part of the beam. Zemax traces a dense hexapolar pupil, of
   which only the middle gets through; RayCrafter fits its pattern to the opening. The rays are
   therefore not paired.{AFOCAL_RAYS if results["afocal"] else ""}</p>
 {spots}

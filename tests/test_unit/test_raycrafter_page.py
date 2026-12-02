@@ -154,3 +154,36 @@ def test_cards_of_designs_made_in_raycrafter_show_only_raycrafter():
         {"design": design, "kind": FROM_ZEMAX, "dir_name": "lens", "counts": counts}
     )
     assert "Optiland" in from_zemax
+
+
+def test_rays_that_cannot_be_paired_are_said_so_and_not_scored():
+    results = minimal_results(False, [])
+    field = results["fields"][0]
+    for key in ("rays_compared", "ray_position_worst_difference_mm", "ray_slope_worst_difference"):
+        del field[key]
+    field["rays_paired"] = False
+    field["light_through"] = {
+        "zemax_rays_through": 169,
+        "zemax_rays_traced": 331,
+        "raycrafter_rays_through": 61,
+    }
+    rows = verdict_rows(results)
+    unpaired = next(row for row in rows if row["label"] == "Rays at the image, ray by ray")
+    assert unpaired["result"] is None
+    assert "169 of 331" in unpaired["note"]
+    assert not any("ray by ray: position" in row["label"] for row in rows)
+
+
+def test_an_mtf_cutoff_of_the_whole_cone_fails_and_that_of_the_light_through_matches():
+    results = minimal_results(False, [])
+    curve = {"tangential": 0.0, "sagittal": 0.0, "frequencies_compared": 10}
+    results["fields"][0]["mtf"] = curve | {"cutoff_per_mm": {"zemax": 348.0, "raycrafter": 441.0}}
+    results["fields"][0]["all_wavelengths_mtf"] = curve | {
+        "cutoff_per_mm": {"zemax": 348.0, "raycrafter": 343.0}
+    }
+    rows = verdict_rows(results)
+    cutoffs = {row["label"]: row["result"] for row in rows if "cutoff" in row["label"]}
+    assert cutoffs == {
+        "MTF (one wavelength), cutoff frequency, every field": "fail",
+        "MTF (all wavelengths), cutoff frequency, every field": "match",
+    }

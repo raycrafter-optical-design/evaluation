@@ -104,6 +104,14 @@ WAVES = Tolerance(
 )
 STREHL = Tolerance(5e-3, 2e-2, "", "Zemax's Huygens PSF prints the Strehl ratio to 3 decimals.")
 MTF = Tolerance(5e-3, 2e-2, "", "MTF curves are read off sampled grids; 0.02 is visible on a plot.")
+MTF_CUTOFF = Tolerance(
+    2,
+    5,
+    "%",
+    "Zemax's curve fades into its tail, so its cutoff is read to about 1 % (a frequency step is "
+    "0.5 %). A cutoff that is of the whole cone, not of the light a rim lets through, is out by "
+    "tens of percent (raycrafter #142).",
+)
 
 # -------------------------------------------------------- distortion and field ---
 DISTORTION = Tolerance(

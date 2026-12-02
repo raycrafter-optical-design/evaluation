@@ -2,7 +2,7 @@
 
 What Zemax is asked for and why. The settings are in `zemax_analyses.json`. A person runs
 `evaluation_tools/from_zemax/make_zemax_reference.py` (`RUN_ZEMAX.md` beside it), which writes
-`Zemax_reference_output/`. Not yet run in Zemax.
+`Zemax_reference_output/`. First run on 2026-12-02 (OpticStudio 24.1.3).
 
 ## The design
 
@@ -51,6 +51,23 @@ Pay attention to:
 
 If the cutoffs disagree, look at how Zemax scales its FFT pupil (to the whole NA 0.04 cone or to the
 light that gets through): that is what the cutoff depends on.
+
+## What Zemax gave
+
+- **MTF cutoff:** Zemax's FFT MTF falls to nothing at 347.8 cycles/mm on axis and 346.2 at 1 mm,
+  the cutoff of the light the rim lets through (RayCrafter: 343). The whole cone would give about
+  434. RayCrafter's all-wavelengths MTF agrees to 1.4 % (curves within 0.007); its one-wavelength
+  MTF (`Bench.mtf`, Optiland) ends at 441 and 434: **Fail**, the bug of raycrafter #142, shown by
+  the "cutoff frequency" rows (the curves themselves differ by under 0.01 because the aberrated
+  MTF is low there).
+- **Rays:** Zemax traces 331 rays, 169 of which get through the rim. RayCrafter's spot has 61 rays,
+  a pattern fitted to the opening, so the rays are not paired (`compare_zemax.py` says so in a row
+  and compares the RMS spot of Zemax's rays that get through, 11.07 and 11.11 um, with
+  RayCrafter's 10.83 and 10.90: 2.2 % apart, a **Fail** at the 2 % tolerance). Zemax's own RMS
+  spot operand (34 um) counts the rays that are stopped, so it is on record only.
+- **Also failing:** RMS wavefront (Zemax 0.82 waves, RayCrafter 0.33), Strehl at 1 mm (0.133 and
+  0.170), and RMS spot against focus. These are not the MTF; they are probably Zemax's wavefront and
+  focus-scan operands counting the stopped part of the pupil. Not investigated yet.
 
 ## Suggested tolerances (to settle when the Zemax numbers are in)
 

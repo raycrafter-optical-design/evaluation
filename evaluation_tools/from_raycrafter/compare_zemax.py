@@ -279,24 +279,36 @@ class Comparison:
         x, y = rays_on_image(traced)
         their_rings = self.run["settings"]["sampling"]["ray_rings"]
         pairs = shared_rays(SPOT_RINGS, their_rings)
-        if len(spot.x) != 1 + 3 * SPOT_RINGS * (SPOT_RINGS + 1):
-            raise ValueError("RayCrafter's spot diagram lost rays: they cannot be paired up")
-        mine = [first for first, _ in pairs]
-        theirs = [second for _, second in pairs]
-        position = np.hypot(spot.position_x[mine] - x[theirs], spot.position_y[mine] - y[theirs])
-        slope = np.hypot(
-            spot.slope_x[mine] - traced["L"][theirs] / traced["N"][theirs],
-            spot.slope_y[mine] - traced["M"][theirs] / traced["N"][theirs],
-        )
+        # A rim or aperture that stops part of the cone takes rays out of RayCrafter's spot, and
+        # its pattern is then fitted to the opening: the rays cannot be paired one by one.
+        paired = len(spot.x) == 1 + 3 * SPOT_RINGS * (SPOT_RINGS + 1)
+        if paired:
+            mine = [first for first, _ in pairs]
+            theirs = [second for _, second in pairs]
+            position = np.hypot(
+                spot.position_x[mine] - x[theirs], spot.position_y[mine] - y[theirs]
+            )
+            slope = np.hypot(
+                spot.slope_x[mine] - traced["L"][theirs] / traced["N"][theirs],
+                spot.slope_y[mine] - traced["M"][theirs] / traced["N"][theirs],
+            )
         chief = self.bench.summary().chief_ray_image_mm[index]
         psf = self.bench.psf(index)
         result: dict[str, Any] = {
             "field": self.field_values[index],
-            "rays_compared": len(pairs),
-            "ray_position_worst_difference_mm": float(position.max()),
-            "ray_slope_worst_difference": float(slope.max()),
+            "rays_paired": paired,
             "chief_ray_mm": {"zemax": number["chief_y_mm"], "raycrafter": chief[1]},
         }
+        if paired:
+            result["rays_compared"] = len(pairs)
+            result["ray_position_worst_difference_mm"] = float(position.max())
+            result["ray_slope_worst_difference"] = float(slope.max())
+        else:
+            result["light_through"] = {
+                "zemax_rays_through": int((traced["vignetteCode"] == 0).sum()),
+                "zemax_rays_traced": len(traced["px"]),
+                "raycrafter_rays_through": len(spot.x),
+            }
         if self.afocal:
             result["divergence_urad"] = {  # Zemax: RMS spot radius as an angle, in mrad
                 "zemax": 1000 * number["rms_spot_centroid_afocal_units"],
@@ -307,6 +319,17 @@ class Comparison:
                 "zemax": number["rms_spot_centroid_mm"],
                 "raycrafter": spot.rms_radius,
             }
+            if not paired:
+                # Imported here: ``cut_beam`` builds on this module.
+                from evaluation_tools.from_raycrafter.cut_beam import ray_statistics
+
+                # Zemax's own RMS spot counts the rays the rim stops, so it is on record only:
+                # the comparison is of the RMS of the rays of Zemax's that get through.
+                result["rms_spot_mm"] = {
+                    "zemax": ray_statistics(traced)["rms_spot_mm"],
+                    "raycrafter": spot.rms_radius,
+                    "zemax_own_operand_all_rays": number["rms_spot_centroid_mm"],
+                }
             result["ray_fan_worst_difference_mm"] = self.ray_fan(index)
             result["through_focus"] = self.through_focus(index)
         if not self.swept and np.isfinite(psf.rms_wavefront_waves):
@@ -388,6 +411,14 @@ class Comparison:
                 getattr(ours, name)[inside], np.interp(ours.frequency[inside], frequency, values)
             )
             result["frequencies_compared"] = int(inside.sum()) - 1  # it is 1 at zero by definition
+        # Where the curve ends: a rim that cuts the cone lowers it (raycrafter #142). RayCrafter's
+        # curve stops at its cutoff; Zemax's is given beyond it and falls to nothing there, so its
+        # cutoff is the last frequency at which it is still above 1e-4.
+        frequency, values = theirs["Tangential"]
+        result["cutoff_per_mm"] = {
+            "zemax": float(frequency[np.nonzero(values > 1e-4)[0][-1]]),
+            "raycrafter": float(ours.frequency[-1]),
+        }
         return result
 
     def field_scan(self) -> dict[str, Any]:
@@ -474,7 +505,8 @@ class Comparison:
 
         save(self.bench.plot("ray_diagram"), "layout")
         save(self.spots_figure(), "spots")
-        save(self.ray_differences_figure(), "ray_differences")
+        if all(self.one_field(index)["rays_paired"] for index in range(len(self.numbers))):
+            save(self.ray_differences_figure(), "ray_differences")
         if self.swept:
             self.sweep_figures(save)
         for index in range(len(self.numbers)):
@@ -547,7 +579,9 @@ class Comparison:
         figure, all_axes = plt.subplots(1, count, figsize=(3.6 * count, 3.6), squeeze=False)
         for index, axes in enumerate(all_axes[0]):
             spot = self.bench.spots()[index]
-            x, y = rays_on_image(self.rays[self.numbers[index]["field"]])
+            rays = self.rays[self.numbers[index]["field"]]
+            through = rays["vignetteCode"] == 0  # not the rays a rim or aperture stops
+            x, y = rays_on_image({name: values[through] for name, values in rays.items()})
             axes.plot(1000 * (x - x[0]), 1000 * (y - y[0]), **{**ZEMAX, "ms": 3}, label="Zemax")
             axes.plot(
                 1000 * (spot.position_x - spot.position_x[0]),
@@ -601,7 +635,7 @@ def write_readme(design_dir: Path, figures: dict[str, str]) -> None:
         "| `figs/spots.png` | Spot diagrams about the chief ray, both programs |",
         "| `figs/ray_differences.png` | Rays both traced: worst difference at the image |",
     ]
-    if "ray_differences" not in figures:  # a stopped-down design (``cut_beam``)
+    if "ray_differences" not in figures:  # rays not paired (``cut_beam``, or a rim that cuts)
         lines = [line for line in lines if "ray_differences" not in line]
     rest = [name for name in figures if name not in ("layout", "spots", "ray_differences")]
     lines += [
