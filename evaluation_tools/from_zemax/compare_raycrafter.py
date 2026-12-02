@@ -8,7 +8,13 @@ RayCrafter does all its own calculating (``raycrafter.Bench``) and draws its own
 (``Bench.plot``, what its window shows); here Zemax's points are only drawn over them. It is the
 commit of RayCrafter's ``dev`` branch pinned in ``pyproject.toml``, recorded in the result.
 
-Both comparisons use flat images, as RayCrafter's image plane is flat:
+RayCrafter's image plane is flat. Where the design's image surface is curved, that is a failure,
+and it is compared and shown as one:
+
+* ``field_sweep``: the image curved, as in the file; RayCrafter imports it flat.
+* ``as_authored``: the galvo scan as in the file, which RayCrafter's import is tried on.
+
+The other comparisons use flat images, to test everything else:
 
 * ``field_sweep_flat_image``: the file Zemax saved, with its own fields.
 * ``as_authored_flat_image``: the galvo scan. RayCrafter's ZMX import refuses a tilted galvo
@@ -44,7 +50,9 @@ from evaluation_tools.from_zemax.make_zemax_reference import FIELD_SCAN_POINTS
 from evaluation_tools.versions import versions
 
 SYSTEM = "field_sweep_flat_image"
+CURVED_SYSTEM = "field_sweep"  # the same with the image curved, as the file has it
 GALVO_SYSTEM = "as_authored_flat_image"
+AUTHORED_GALVO_SYSTEM = "as_authored"
 ZEMAX = {"color": "#1a1a1a", "ls": "none", "marker": "o", "ms": 6, "mfc": "none", "zorder": 10}
 ZEMAX_SECOND = {**ZEMAX, "marker": "s"}
 
@@ -65,16 +73,35 @@ def system_of(design_dir: Path) -> str:
     return SYSTEM if flat.exists() else "own_fields"
 
 
+def curved_system_of(design_dir: Path) -> str | None:
+    """The field sweep on the file's curved image, if the design has one (Zemax was then run on
+    a flat image too, which is what ``system_of`` gives)."""
+    reference = zemax.reference_folder(design_dir)
+    both = (reference / CURVED_SYSTEM).exists() and (reference / SYSTEM).exists()
+    return CURVED_SYSTEM if both else None
+
+
+def import_refusal(design_dir: Path) -> str:
+    """Why RayCrafter refuses the galvo scan's file as authored; empty if it loads it."""
+    authored = single_file(design_dir, ".zmx").resolve()
+    try:
+        Bench(empty=True).load_zmx(authored)
+    except ValueError as error:
+        return str(error).replace(str(authored), authored.name)  # no paths of this machine
+    return ""
+
+
 def settings_of(design_dir: Path) -> dict:
     """The design's own adjustments for RayCrafter (``raycrafter.json``), if it has any."""
     path = design_dir / SETTINGS_FILE
     return json.loads(path.read_text(encoding="utf-8")) if path.exists() else {}
 
 
-def open_bench(design_dir: Path) -> tuple[Bench, list[str]]:
-    """That system as RayCrafter imports it, and its import notes."""
+def open_bench(design_dir: Path, system: str | None = None) -> tuple[Bench, list[str]]:
+    """A system (default: ``system_of``) as RayCrafter imports it, and its import notes."""
     bench = Bench(empty=True)
-    saved = zemax.reference_folder(design_dir) / system_of(design_dir) / "system.zmx"
+    system = system or system_of(design_dir)
+    saved = zemax.reference_folder(design_dir) / system / "system.zmx"
     notes = list(bench.load_zmx(saved if saved.exists() else single_file(design_dir, ".zmx")))
     settings = settings_of(design_dir)  # adjustments, each with a reason
     widening = settings.get("paraxial_lens_diameter_mm")
@@ -149,9 +176,9 @@ def compare_mtf(result: Any, theirs: dict) -> dict:
     return differences
 
 
-def compare_fields(bench: Bench, design_dir: Path) -> dict:
-    """Every quantity Zemax was asked for, on the system with fields."""
-    system = system_of(design_dir)
+def compare_fields(bench: Bench, design_dir: Path, system: str | None = None) -> dict:
+    """Every quantity Zemax was asked for, on a system with fields (default: ``system_of``)."""
+    system = system or system_of(design_dir)
     folder = zemax.reference_folder(design_dir) / system
     description = json.loads((folder / "system.json").read_text(encoding="utf-8"))
     run = json.loads((zemax.reference_folder(design_dir) / "run.json").read_text(encoding="utf-8"))
@@ -428,9 +455,15 @@ def save(figure: Any, folder: Path, name: str) -> str:
     return f"figs/{name}.png"
 
 
-def overlay_figures(bench: Bench, design_dir: Path, output: Path) -> dict[str, str]:
-    """RayCrafter's own plots with Zemax's points over them: those Zemax has numbers for."""
-    system = system_of(design_dir)
+def overlay_figures(
+    bench: Bench, design_dir: Path, output: Path, system: str | None = None, prefix: str = ""
+) -> dict[str, str]:
+    """RayCrafter's own plots with Zemax's points over them: those Zemax has numbers for.
+
+    ``system`` is the one compared (default: ``system_of``); ``prefix`` starts each figure's
+    name, so that a second system's figures do not replace the first's.
+    """
+    system = system or system_of(design_dir)
     folder = zemax.reference_folder(design_dir) / system
     scanned = (folder / "field_scan.csv").exists()
     numbers = zemax.read_table(folder / "fields.csv")
@@ -441,7 +474,7 @@ def overlay_figures(bench: Bench, design_dir: Path, output: Path) -> dict[str, s
 
     def finish(figure: Any, name: str, axes: Any) -> None:
         axes.legend(fontsize=8)
-        figures[name] = save(figure, output, name)
+        figures[prefix + name] = save(figure, output, prefix + name)
 
     first = int(np.argmin([abs(field.angle_deg) for field in bench.fields]))
     if scanned:
@@ -465,7 +498,7 @@ def overlay_figures(bench: Bench, design_dir: Path, output: Path) -> dict[str, s
                 x, y = next(iter(zemax.curves(folder / "strehl_vs_field_curves.csv").values()))
                 axes.plot(x, y, **ZEMAX, label="Zemax (from RMS wavefront)")
             axes.legend(fontsize=8)
-        figures["wavefront_vs_field"] = save(figure, output, "wavefront_vs_field")
+        figures[prefix + "wavefront_vs_field"] = save(figure, output, prefix + "wavefront_vs_field")
 
     if (folder / "field_curvature_distortion_f_tan_curves.csv").exists():
         f_tan = zemax.curves(folder / "field_curvature_distortion_f_tan_curves.csv")
@@ -592,6 +625,14 @@ def main(design_dir: Path) -> None:
         system_of(design_dir): compare_fields(bench, design_dir),
         "figs": overlay_figures(bench, design_dir, output),
     }
+    curved = curved_system_of(design_dir)
+    if curved:
+        bench, curved_notes = open_bench(design_dir, curved)
+        results[curved] = compare_fields(bench, design_dir, curved)
+        results[curved]["import_notes"] = curved_notes
+        results["figs"] |= overlay_figures(bench, design_dir, output, curved, prefix="curved_")
+    if (zemax.reference_folder(design_dir) / AUTHORED_GALVO_SYSTEM).exists():
+        results["as_authored_import_refused"] = import_refusal(design_dir)
     if (zemax.reference_folder(design_dir) / GALVO_SYSTEM).exists():
         bench, _ = open_bench(design_dir)
         results[GALVO_SYSTEM] = compare_galvo(bench, design_dir)

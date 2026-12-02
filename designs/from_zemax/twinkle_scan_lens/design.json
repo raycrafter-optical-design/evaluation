@@ -6,7 +6,7 @@
  "wavelengths_um": [
   0.92
  ],
- "raycrafter": "dev branch compared on the flat-image systems; see the page",
+ "raycrafter": "dev branch FAILS on the curved image of the file; see the page",
  "zemax_version": "OpticStudio 22.2.1",
  "optiland_version": "0.6.3",
  "source": "https://github.com/BrainCOGS/Microscope/tree/b9e40b9a5b3840203f54d78f5532f09e14fbfb07/zemax",
@@ -14,9 +14,21 @@
   "4": "The stored Zemax value (2.2278 mm) is close to the bare beam radius (2.195 mm), what a mirror at normal incidence would give, not the 1.414 x larger footprint on a 45 degree mirror. Every later surface agrees with Optiland to four digits, and the excitation file's value for the same mirror and beam (3.1042 mm) equals Optiland's 45 degree footprint. We think this stored value was not refreshed after the break was inserted; the cause is not established."
  },
  "analysis": "generic",
- "lede": "The galvo and scan lens of the TWINKLE excitation path on their own, compared with our own Zemax run. Optiland traces every ray at every galvo angle where Zemax does, to rounding error, and gives the same OPD. Its grid distortion and field curvature are wrong after the fold, and it refuses wavefronts with the galvo tilted. RayCrafter (dev) agrees on rays, distortion and wavefront; its RMS spot and its one-wavelength MTF do not.",
+ "lede": "The galvo and scan lens of the TWINKLE excitation path on their own, compared with our own Zemax run. Optiland traces every ray at every galvo angle where Zemax does, to rounding error, and gives the same OPD. Its grid distortion and field curvature are wrong after the fold, and it refuses wavefronts with the galvo tilted. RayCrafter (dev) fails on the file as authored: its image is flat and the file's is curved. Only with the image made flat does it agree on rays, distortion and wavefront; its one-wavelength MTF does not match even then.",
  "viewer": false,
  "not_working": [
+  {
+   "what": "RayCrafter: the curved image surface.",
+   "detail": "The file's image is curved (radius 113.236 mm) and RayCrafter's is flat, so spots, wavefront, MTF, distortion and field curvature away from the axis are not Zemax's. At 11 deg the RMS spot is 22 µm in RayCrafter and 7.5 µm in Zemax.",
+   "cause": "RayCrafter has no curved image surface (<a href=\"https://github.com/raycrafter-optical-design/raycrafter/issues/191\">raycrafter #191</a>).",
+   "issue": ""
+  },
+  {
+   "what": "RayCrafter: the file as authored, with its galvo tilted.",
+   "detail": "The import refuses it. The galvo scan is compared only with ordinary beams at the equivalent angles.",
+   "cause": "RayCrafter folds a path but cannot tilt a scanning mirror (<a href=\"https://github.com/raycrafter-optical-design/raycrafter/issues/168\">raycrafter #168</a>).",
+   "issue": ""
+  },
   {
    "what": "Optiland: wavefront, PSF and Strehl with the galvo tilted.",
    "detail": "Refused. With the galvo straight they run, and the OPD agrees with Zemax.",

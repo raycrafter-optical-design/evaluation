@@ -28,6 +28,27 @@ Each thing is written once, so that nothing can drift between this repository an
   (`from_zemax/load_system.prepare_zmx`) until RayCrafter needs it; then it moves there and is deleted here.
 
 
+# Failures must be prominent
+
+These pages exist to show where Optiland and RayCrafter fall short of Zemax. **A failure is never
+hidden, worked round or left to the reader to piece together.**
+
+- **Compare the file as authored.** If a tool cannot represent something in it, run it anyway,
+  score the difference, and show the **Fail** rows and plots first. If the tool refuses the file,
+  that is a Fail row with its message.
+- **An adjusted system is extra, never a substitute.** A comparison on a simplified or altered file
+  (an image made flat, a mirror unfolded, a lens widened, equivalent beams) tests the rest of the
+  tool. It comes after the as-authored result, says that it is not the file as authored, and its
+  matches do not replace the failures.
+- **Say it where it is seen:** in the "Not working on this page" box and the page's lede, as well
+  as in the tables, so that the counts on the landing page include it.
+- **Example (what went wrong).** The TWINKLE scan lens file has a curved image surface, and
+  RayCrafter's image was flat. The page compared RayCrafter only with a Zemax run on an image made
+  flat, and showed RMS spots matching to 2e-7 %. On the file as authored the spot at 11 deg was
+  22 µm in RayCrafter against 7.5 µm in Zemax, and nothing on the page showed it. One sentence
+  saying the comparison used a flat image was not enough.
+
+
 # Two kinds of design
 
 Which folder a design is in says what it is evidence for.

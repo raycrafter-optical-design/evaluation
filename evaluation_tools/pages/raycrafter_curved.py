@@ -1,0 +1,51 @@
+"""RayCrafter on a design whose image surface is curved, as in the file: shown as the failure
+it is, above the comparison on a flat image (raycrafter #191)."""
+
+from __future__ import annotations
+
+from collections.abc import Callable
+
+from evaluation_tools.differences import largest
+
+SYSTEM = "field_sweep"
+PREFIX = "Curved image, as in the file: "
+ISSUE = "https://github.com/raycrafter-optical-design/raycrafter/issues/191"
+FIGURES = {
+    "curved_rms_vs_field": "Curved image: RMS spot radius against field angle.",
+    "curved_wavefront_vs_field": "Curved image: Strehl ratio and RMS wavefront against field angle.",
+}
+
+
+def labelled(rows: list[dict]) -> list[dict]:
+    """The rows of the curved-image system, each saying so in its label."""
+    return [entry | {"label": PREFIX + entry["label"]} for entry in rows]
+
+
+def worst_spot(sweep: dict) -> str:
+    """In words, the field where RayCrafter's RMS spot is furthest from Zemax's."""
+    scan = sweep.get("rms_spot_mm")
+    if not scan:
+        return ""
+    differences = [abs(ours - theirs) for ours, theirs in zip(scan["raycrafter"], scan["zemax"])]
+    at = differences.index(largest(differences, skip_missing=True))
+    return (
+        f" At {scan['field_deg'][at]:.3g}° the RMS spot is {1000 * scan['raycrafter'][at]:.3g} µm "
+        f"in RayCrafter and {1000 * scan['zemax'][at]:.3g} µm in Zemax."
+    )
+
+
+def section_html(raycrafter: dict, table: str, figure_html: Callable[[str, str, str], str]) -> str:
+    """The callout, the plots and the verdict table of the curved image."""
+    figures = "\n".join(
+        figure_html("raycrafter_analysis", raycrafter["figs"][name], caption)
+        for name, caption in FIGURES.items()
+        if name in raycrafter["figs"]
+    )
+    return (
+        '  <div class="callout"><strong class="h">RayCrafter fails on this file as authored'
+        "</strong>\n  <p>The image surface is curved. RayCrafter's image is flat, so away from "
+        f'the axis its results are not Zemax\'s (<a href="{ISSUE}">raycrafter #191</a>).'
+        f"{worst_spot(raycrafter[SYSTEM])}</p></div>\n"
+        "  <h3>The image curved, as in the file</h3>\n"
+        f'  <div class="pair">\n{figures}\n  </div>\n{table}\n'
+    )

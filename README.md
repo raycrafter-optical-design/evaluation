@@ -71,6 +71,7 @@ evaluation_tools/
   pages/                   comparison.py (verdicts from tolerances), zemax_run.py (verdicts and
                            plots against our own Zemax run), zemax_run_cases.py (rows only some
                            designs have), rows.py, tolerances.py, bespoke_page.py, generic_page.py,
+                           raycrafter_curved.py (RayCrafter failing on a curved image),
                            raycrafter_page.py, landing.py, redirects.py, upstream_links.py,
                            page_wrapper.html
 

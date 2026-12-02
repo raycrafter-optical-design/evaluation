@@ -18,13 +18,15 @@ import numpy as np
 
 from evaluation_tools.designs import load_json
 from evaluation_tools.differences import largest, worst_absolute, worst_relative_percent
-from evaluation_tools.pages import tolerances, zemax_run_cases
+from evaluation_tools.pages import raycrafter_curved, tolerances, zemax_run_cases
 from evaluation_tools.pages.comparison import STATUS_CLASS, STATUS_LABEL, tally_counts, tally_html
 from evaluation_tools.pages.rows import failed, largest_of, row
 
 COMPARISON = "zemax_comparison.json"
 REPOSITORY = "https://github.com/raycrafter-optical-design/evaluation/blob/main"
 GALVO_SYSTEMS = ("as_authored", "as_authored_flat_image")
+IMPORT_AS_AUTHORED = "Import of the file as authored, with its tilted galvo"
+CURVED = "field_sweep"  # the system with the file's curved image
 FIELD_SYSTEMS = ("field_sweep", "field_sweep_flat_image", "own_fields")
 SYSTEM_TITLES = {
     "as_authored": ("As authored", "The file untouched, at every galvo angle"),
@@ -506,12 +508,24 @@ def seidel_rows(field_systems: list[dict]) -> list[dict]:
 
 
 # --------------------------------------------------------------------- RayCrafter ---
-def raycrafter_rows(results: dict, optiland: dict) -> list[dict]:
-    """The verdict rows of RayCrafter, for whichever systems it was compared on."""
-    system = next(name for name in ("field_sweep_flat_image", "own_fields") if name in results)
+def raycrafter_rows(results: dict, optiland: dict, system: str = "") -> list[dict]:
+    """The verdict rows of RayCrafter, for whichever systems it was compared on; or, with
+    ``system``, for that system with fields alone."""
+    alone = bool(system)
+    system = system or next(
+        name for name in ("field_sweep_flat_image", "own_fields") if name in results
+    )
     sweep = results[system]
     rows: list[dict] = []
-    if "as_authored_flat_image" in results:
+    if results.get("as_authored_import_refused") and not alone:
+        rows.append(
+            failed(
+                IMPORT_AS_AUTHORED,
+                "refused",
+                results["as_authored_import_refused"],
+            )
+        )
+    if "as_authored_flat_image" in results and not alone:
         rows += galvo_rows(results["as_authored_flat_image"]["angles"])
     rows += [
         row(
@@ -861,6 +875,23 @@ def raycrafter_html(
             [],
         )
     rows = zemax_run_cases.with_notes(raycrafter_rows(raycrafter, optiland), row_notes or {})
+    curved_rows = (
+        raycrafter_curved.labelled(raycrafter_rows(raycrafter, optiland, CURVED))
+        if CURVED in raycrafter
+        else []
+    )
+    if curved_rows:  # the refusal is of the file as authored: it belongs above, with the curve
+        refused = [entry for entry in rows if entry["label"] == IMPORT_AS_AUTHORED]
+        curved_rows = refused + curved_rows
+        rows = [entry for entry in rows if entry not in refused]
+    curved = (
+        raycrafter_curved.section_html(raycrafter, table_html(curved_rows), figure_html)
+        if curved_rows
+        else ""
+    )
+    flat_heading = (
+        "\n  <h3>With the image made flat (not the file as authored)</h3>" if curved else ""
+    )
     commit = raycrafter["versions"]["raycrafter_commit"]
     link = f"https://github.com/raycrafter-optical-design/raycrafter/commit/{commit}"
     galvo = (
@@ -875,11 +906,12 @@ def raycrafter_html(
   <h2>RayCrafter against Zemax</h2>
   <div class="callout warn"><strong class="h">This is RayCrafter's development branch</strong>
   <p>Tested at commit <a href="{link}">{commit[:8]}</a> of <code>dev</code>, not the release on PyPI.</p></div>
-  <p>RayCrafter's image plane is flat, so it is compared on a system with a flat image.{galvo}</p>
+{curved}{flat_heading}
+  <p>RayCrafter's image plane is flat, so the rows below are on a system with a flat image.{galvo}</p>
 {table_html(rows)}
   <details><summary>What RayCrafter said when it imported the file</summary><ul>{notes}</ul></details>
 </section>""",
-        rows,
+        curved_rows + rows,
     )
 
 
