@@ -724,9 +724,10 @@ def set_paraxial_opd_mode(run: Run, mode: int) -> list[int]:
         raise RuntimeError("the system has no Paraxial surface")
     for number in surfaces:
         cell = run.oss.LDE.GetSurfaceAt(number).GetSurfaceCell(column)
-        cell.DoubleValue = float(mode)
-        if int(round(cell.DoubleValue)) != mode:
-            raise RuntimeError(f"surface {number}: the OPD mode is {cell.DoubleValue}, not {mode}")
+        # The OPD mode is an integer cell: setting DoubleValue raises "Expected Double, got 'Integer'".
+        cell.IntegerValue = int(mode)
+        if int(cell.IntegerValue) != mode:
+            raise RuntimeError(f"surface {number}: the OPD mode is {cell.IntegerValue}, not {mode}")
     return surfaces
 
 

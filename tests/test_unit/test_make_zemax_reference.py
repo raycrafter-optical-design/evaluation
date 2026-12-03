@@ -508,19 +508,30 @@ def test_paraxial_opd_mode_zero_is_a_system_of_its_own_where_asked_for():
 
 
 class FakeCell:
-    """A cell of the Lens Data Editor that keeps what it is given (or refuses it)."""
+    """An integer cell of the Lens Data Editor (the paraxial OPD mode) that keeps what it is
+    given (or refuses it). Like Zemax, it refuses a double: "Expected Double, got 'Integer'"."""
 
     def __init__(self, value, accepts=True):
         self.value, self.accepts = value, accepts
 
     @property
-    def DoubleValue(self):  # noqa: N802  (Zemax's name)
+    def IntegerValue(self):  # noqa: N802  (Zemax's name)
         return self.value
+
+    @IntegerValue.setter
+    def IntegerValue(self, value):  # noqa: N802
+        if not isinstance(value, int):
+            raise TypeError("Expected Integer")
+        if self.accepts:
+            self.value = value
+
+    @property
+    def DoubleValue(self):  # noqa: N802
+        raise TypeError("Expected Double, got 'Integer'")
 
     @DoubleValue.setter
     def DoubleValue(self, value):  # noqa: N802
-        if self.accepts:
-            self.value = value
+        raise TypeError("Expected Double, got 'Integer'")
 
 
 def fake_editor_run(surfaces):
@@ -536,20 +547,20 @@ def fake_editor_run(surfaces):
 
 
 def test_every_paraxial_surface_is_set_to_the_opd_mode():
-    cells = [FakeCell(1.0), FakeCell(1.0)]
+    cells = [FakeCell(1), FakeCell(1)]
     run = fake_editor_run(
-        [("Standard", FakeCell(5.0)), ("Paraxial", cells[0]), ("Paraxial", cells[1])]
+        [("Standard", FakeCell(5)), ("Paraxial", cells[0]), ("Paraxial", cells[1])]
     )
     assert reference.set_paraxial_opd_mode(run, 0) == [1, 2]
-    assert [cell.value for cell in cells] == [0.0, 0.0]
+    assert [cell.value for cell in cells] == [0, 0]
 
 
 def test_a_paraxial_surface_that_keeps_its_mode_stops_the_step():
-    run = fake_editor_run([("Paraxial", FakeCell(1.0, accepts=False))])
+    run = fake_editor_run([("Paraxial", FakeCell(1, accepts=False))])
     with pytest.raises(RuntimeError, match="not 0"):
         reference.set_paraxial_opd_mode(run, 0)
     with pytest.raises(RuntimeError, match="no Paraxial surface"):
-        reference.set_paraxial_opd_mode(fake_editor_run([("Standard", FakeCell(0.0))]), 0)
+        reference.set_paraxial_opd_mode(fake_editor_run([("Standard", FakeCell(0))]), 0)
 
 
 def test_an_earlier_run_is_set_aside_whole_and_nothing_is_deleted(tmp_path):
