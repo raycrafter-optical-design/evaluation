@@ -362,3 +362,50 @@ def test_ray_aiming_is_a_system_of_its_own_for_each_setting_asked_for():
 
 def test_real_image_heights_have_a_unit():
     assert zemax_settings.FIELD_UNITS["RealImageHeight"] == "mm"
+
+
+class FakeCatalogues:
+    """Zemax's material catalogues, as far as add_glass_catalogues uses them."""
+
+    def __init__(self, in_use: list[str], available: list[str]) -> None:
+        self.in_use, self.available = list(in_use), available
+
+    def GetCatalogsInUse(self) -> list[str]:  # noqa: N802 - Zemax's name
+        return list(self.in_use)
+
+    def AddCatalog(self, name: str) -> None:  # noqa: N802 - Zemax's name
+        if name in self.available:
+            self.in_use.append(name)
+
+
+def fake_run(added: list[str], catalogues: FakeCatalogues) -> SimpleNamespace:
+    run = SimpleNamespace(
+        settings={"glass_catalogues_added": added} if added else {},
+        oss=SimpleNamespace(SystemData=SimpleNamespace(MaterialCatalogs=catalogues)),
+        warnings=[],
+    )
+    run.warn = run.warnings.append
+    return run
+
+
+def test_glass_catalogues_are_added_once_and_said_so():
+    # US08964096-2 names SCHOTT only, with Hikari and Hoya glasses.
+    catalogues = FakeCatalogues(["SCHOTT"], ["HIKARI", "HOYA"])
+    run = fake_run(["HIKARI", "HOYA"], catalogues)
+    reference.add_glass_catalogues(run)
+    reference.add_glass_catalogues(run)  # every system opens the file again
+    assert catalogues.in_use == ["SCHOTT", "HIKARI", "HOYA"]
+    assert len(run.warnings) == 1 and "HIKARI, HOYA added to the file's SCHOTT" in run.warnings[0]
+
+
+def test_a_catalogue_zemax_cannot_add_stops_the_design():
+    run = fake_run(["NOSUCH"], FakeCatalogues(["SCHOTT"], []))
+    with pytest.raises(SystemExit, match="NOSUCH"):
+        reference.add_glass_catalogues(run)
+
+
+def test_nothing_is_added_unless_asked():
+    catalogues = FakeCatalogues(["SCHOTT"], ["HIKARI"])
+    run = fake_run([], catalogues)
+    reference.add_glass_catalogues(run)
+    assert catalogues.in_use == ["SCHOTT"] and run.warnings == []

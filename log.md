@@ -205,3 +205,10 @@ angle of `as_authored`; no field sweep was added to the Zemax run. **Why:** the 
 breaks the symmetry that lets fields stand in for the galvo (its `zemax_analyses.md`), and the
 file as authored is what the pages compare first. `compare_raycrafter` now runs without a field
 system.
+
+## 2026-12-03: Zemax may be given glass catalogues a file does not name
+**Decision:** a design's `zemax_analyses.json` may list `glass_catalogues_added`; the Zemax script
+loads them beside the file's GCAT line, and `run.json` warns that it did. **Why:** US08964096-2
+names Hikari, Hoya and CDGM glasses but only the SCHOTT catalogue, so Zemax had no index for them
+and the run stopped. The glasses and geometry stay the file's; only where Zemax looks changes.
+Optiland already searches every catalogue. Rejected: editing the file's GCAT line (it is ground truth).

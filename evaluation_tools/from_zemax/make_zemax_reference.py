@@ -33,7 +33,7 @@ A design is analysed as one or more *systems*, each in a folder of its own. Desi
 ``own_fields_ray_aiming_off``, ``_paraxial``, ``_real``
     Where asked for (``own_fields.also_ray_aiming``): as ``own_fields``, with Zemax's ray aiming set
     through Zemax and the system saved as ``system.zmx`` (raycrafter #204). ``surfaces.csv`` of
-    every system has the paraxial marginal ray's height at each surface (operand PMGY) beside the
+    every system has the paraxial marginal ray's height at each surface (operand PARY) beside the
     real rays' reach.
 
 Designs made in RayCrafter (``designs/from_raycrafter/``) have:
@@ -345,12 +345,44 @@ def open_design(run: Run, source: Path) -> dict[str, Any]:
     run.oss.load(source)
     if run.oss.LDE.NumberOfSurfaces < 3:
         raise SystemExit(f"Zemax did not load {source}: it has no surfaces.")
+    add_glass_catalogues(run)
     system = read_system(run)
     system["flagged_ignored_in_file"] = ignored_surfaces(source.read_bytes())
     check_glasses(system["surfaces"], system["flagged_ignored_in_file"])
     if not system["wavelengths_um"][run.wavelength - 1]["primary"]:
         raise SystemExit(f"Wavelength {run.wavelength} is not the primary one in {source.name}.")
     return system
+
+
+def add_glass_catalogues(run: Run) -> None:
+    """Load the glass catalogues the design's settings add (``glass_catalogues_added``) beside
+    those the file names on its GCAT line.
+
+    Zemax looks a glass up only in the catalogues the file names. A file that names its glasses
+    but not their makers' catalogues (US08964096-2: SCHOTT only, with Hikari, Hoya and CDGM
+    glasses) has no index for them, and is stopped by ``check_glasses``. Optiland searches every
+    catalogue. The glasses and the geometry are the file's; only where Zemax looks is changed,
+    and ``run.json`` says so.
+    """
+    added = run.settings.get("glass_catalogues_added", [])
+    if not added:
+        return
+    catalogues = run.oss.SystemData.MaterialCatalogs
+    in_use = list(catalogues.GetCatalogsInUse())
+    named_in_file = [name for name in in_use if name not in added]
+    for name in added:
+        if name not in in_use:
+            catalogues.AddCatalog(name)
+    in_use = list(catalogues.GetCatalogsInUse())
+    missing = [name for name in added if name not in in_use]
+    if missing:
+        raise SystemExit(f"Zemax could not add the glass catalogues {missing}.")
+    message = (
+        f"Glass catalogues {', '.join(added)} added to the file's {', '.join(named_in_file)}, "
+        "so that Zemax finds every glass the file names"
+    )
+    if message not in run.warnings:
+        run.warn(message)
 
 
 def surface_rows(run: Run, hx: float, hy: float, label: dict[str, Any]) -> list[dict[str, Any]]:
@@ -365,7 +397,9 @@ def surface_rows(run: Run, hx: float, hy: float, label: dict[str, Any]) -> list[
         row.update({f"global_{name}": plain(value) for name, value in zip(names, matrix)})
         row["paraxial_marginal_y_mm"] = run.attempt(
             f"surface {number} paraxial marginal ray",
-            lambda number=number: run.operand("PMGY", number, run.wavelength),
+            # PARY: the paraxial ray's y at the surface, for field (Hx, Hy) = (0, 0) and pupil
+            # (Px, Py) = (0, 1), the on-axis marginal ray. (OpticStudio has no PMGY operand.)
+            lambda number=number: run.operand("PARY", number, run.wavelength, 0.0, 0.0, 0.0, 1.0),
         )
         row.update(dict.fromkeys(EXTENT_COLUMNS + CHIEF_COLUMNS))
         traced = run.attempt(
