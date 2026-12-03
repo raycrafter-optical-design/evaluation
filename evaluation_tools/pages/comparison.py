@@ -217,9 +217,14 @@ def drilldown_html(table_of: Callable[[list[dict]], str], rows: list[dict]) -> s
     table_of : callable
         Makes the HTML table of the rows it is given.
     rows : list of dict
-        The verdict rows, each with a ``result``.
+        The verdict rows, each with a ``result``, and a ``raycrafter_result`` where RayCrafter
+        is compared too. A row is shown outside the drill-down if either tool does not match.
     """
-    open_rows = [row for row in rows if row["result"] != "match"]
+    open_rows = [
+        row
+        for row in rows
+        if row["result"] != "match" or row.get("raycrafter_result", "match") != "match"
+    ]
     if open_rows:
         visible = '  <p class="src">Not matching: partial and fail rows.</p>\n' + table_of(
             open_rows

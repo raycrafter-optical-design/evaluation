@@ -156,7 +156,8 @@ def glance_html(entries: list[dict]) -> str:
         ]
         if not members:
             continue
-        sections.append(f'    <tr class="group-row"><th colspan="2">{html.escape(title)}</th></tr>')
+        heading = html.escape(f"Made in RayCrafter: {title}")
+        sections.append(f'    <tr class="group-row"><th colspan="2">{heading}</th></tr>')
         sections += [glance_row_html(entry) for entry in members]
     return (
         '<section id="at-a-glance">\n  <h2>At a glance</h2>\n'

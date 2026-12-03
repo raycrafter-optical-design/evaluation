@@ -132,8 +132,8 @@ footer { padding-top: 2rem; color: var(--muted); font-size: 13px; }
 .callout.ok { border-left-color: var(--ok); }
 .src { font-size: 12px; color: var(--muted); display: block; font-weight: 400; }
 /* Landing page */
-/* The introduction runs the full width of the design cards below it, not a narrow column. */
-#about > p { max-width: none; }
+/* The landing page's text runs the full width of the table and cards below it, not a narrow column. */
+#about > p, #at-a-glance > p, #designs > p, #raycrafter-designs > p { max-width: none; }
 .cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 1rem; margin: 1.2rem 0; }
 .card { background: var(--surface); border: 1px solid var(--rule); border-radius: 6px; padding: 1.1rem 1.3rem; }
 .card h3 { margin: 0 0 .4rem; }
@@ -142,6 +142,7 @@ footer { padding-top: 2rem; color: var(--muted); font-size: 13px; }
 .card .tally { margin: .8rem 0 0; }
 /* At a glance: one light per comparison row, green match, amber partial, red fail. */
 table.glance td { vertical-align: middle; }
+table.glance td:first-child { width: 28%; }
 table.glance tr.group-row th { background: var(--bg); color: var(--ink); font-size: 12.5px; padding-top: 1rem; }
 .glance-row { display: flex; flex-wrap: wrap; align-items: center; gap: .3rem .7rem; padding: .15rem 0; }
 .tool-label { font: 600 11px/1 var(--font-display); letter-spacing: .06em; text-transform: uppercase; color: var(--muted); min-width: 5.8rem; }
