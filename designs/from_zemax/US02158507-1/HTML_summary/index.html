@@ -33,7 +33,7 @@
   <p class="lede">A two-lens objective with its stop on the front surface and Zemax's real ray aiming on, compared with our own Zemax run as written and with ray aiming off (<a href="https://github.com/raycrafter-optical-design/raycrafter/issues/204">raycrafter #204</a>). As expected, aiming makes no difference in Zemax: RMS spot 9.64 and 9.68 µm at 10 degrees. Optiland and RayCrafter place every surface and chief ray as Zemax does, but Optiland takes BK7 and K50 from Sumita's catalogue though the file names Schott's (issue 32), so its BK7 is 0.00047 from Zemax's and its RMS spot up to 17 %. RayCrafter's RMS spot is up to 35 % from Zemax's and its focal length 0.07 % long, which a glass difference of the same kind would explain (not checked).</p>
   <div class="meta">
     <span>optiland <b>0.6.3</b></span>
-    <span>RayCrafter dev <b>c57cb19a</b></span>
+    <span>RayCrafter dev <b>d5d3377b</b></span>
     <span>λ <b>0.486133, 0.587562, 0.656273 µm</b></span>
     <span>Zemax <b>OpticStudio (not yet run)</b> (file)</span>
     <span>EPD <b>2.032 mm</b></span>
@@ -76,7 +76,7 @@
 <section id="verdict-raycrafter">
   <h2>RayCrafter against Zemax</h2>
   <div class="callout warn"><strong class="h">This is RayCrafter's development branch</strong>
-  <p>Tested at commit <a href="https://github.com/raycrafter-optical-design/raycrafter/commit/c57cb19aca967fd7ead9e135c53acdd9ac7c197f">c57cb19a</a> of <code>dev</code>, not the release on PyPI.</p></div>
+  <p>Tested at commit <a href="https://github.com/raycrafter-optical-design/raycrafter/commit/d5d3377b40443593cb14b1a34265eae860570e5e">d5d3377b</a> of <code>dev</code>, not the release on PyPI.</p></div>
 
   <p>The rows below are on a system with a flat image.</p>
   <div class="tally"><div><b style="color:var(--ok)">1</b><span>matching</span></div><div><b style="color:var(--warn)">3</b><span>partial</span></div><div><b style="color:var(--bad)">2</b><span>failing</span></div></div>

@@ -254,3 +254,14 @@ def test_a_fan_zemax_stops_entirely_pairs_nothing():
     pupil = np.linspace(-1, 1, 5)
     ours, theirs = compare_raycrafter.shared_pupil_fan(pupil, pupil, pupil, np.full(5, np.nan))
     assert ours.size == 0 and theirs.size == 0
+
+
+def test_only_angles_where_zemax_stops_rays_take_its_listings(tmp_path):
+    # twinkle_excitation: the 2 mm aperture stops rays at every angle; the scan lens, at none.
+    path = tmp_path / "rays_at_image.csv"
+    path.write_text(
+        "configuration,galvo_angle_deg,vignetteCode,ErrorCode\n"
+        "1,-2.0,0,0\n1,-2.0,1,0\n2,0.0,0,0\n2,0.0,0,0\n3,2.0,0,\n"
+    )
+    assert compare_raycrafter.angles_with_stopped_rays(path) == {-2.0}
+    assert compare_raycrafter.angles_with_stopped_rays(tmp_path / "missing.csv") == set()

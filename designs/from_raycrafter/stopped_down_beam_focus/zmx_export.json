@@ -2,10 +2,10 @@
  "raycrafter": "stopped_down_beam_focus.raycrafter",
  "raycrafter_sha256": "c26a3f2e9d1040a75741fa2a35116d9e54466f12640a774ae6cabc67178efad3",
  "zmx": "stopped_down_beam_focus.zmx",
- "zmx_sha256": "0db836677526ee515d85f645f31c60c37f8162c1052abb74aedce021332cbeab",
+ "zmx_sha256": "e00ddb47418913220e31ebc388f1b20a232e625914e287556ba2a5b570c8f6c3",
  "versions": {
   "optiland": "0.6.3",
-  "raycrafter": "0.0.8.dev92+gb0c649ec7",
-  "raycrafter_commit": "b0c649ec7a71ed3a386f34645fb981dcd5b8b2a0"
+  "raycrafter": "0.0.9.dev63+gd5d3377b4",
+  "raycrafter_commit": "d5d3377b40443593cb14b1a34265eae860570e5e"
  }
 }

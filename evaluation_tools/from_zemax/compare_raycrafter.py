@@ -584,12 +584,50 @@ def compare_authored_galvo(bench: Bench, design_dir: Path) -> dict:
             "of the axis from Zemax's chief rays at the galvo angles in order: the scan is "
             "turned the other way"
         }
+    rows = [
+        galvo_angle_row(bench, summary, index, angle, seen[angle])
+        for index, angle in zip(beams, angles)
+    ]
+    stopped_at = angles_with_stopped_rays(folder / "rays_at_image.csv")
+    for row in rows:
+        if row["galvo_angle_deg"] in stopped_at:
+            with_apertures(row, zemax.galvo_folder(design_dir, row["galvo_angle_deg"]))
+    return {"angles": rows}
+
+
+def angles_with_stopped_rays(path: Path) -> set[float]:
+    """The galvo angles at which Zemax's apertures stop any of its rays (``rays_at_image.csv``).
+
+    Only there do the operands of ``configurations.csv`` count light that does not get through;
+    elsewhere they are kept, being of the same quadrature as RayCrafter's numbers (the scan
+    lens matches to 1e-8), where a spot diagram's own rays are a coarser sample.
+    """
+    if not path.exists():
+        return set()
     return {
-        "angles": [
-            galvo_angle_row(bench, summary, index, angle, seen[angle])
-            for index, angle in zip(beams, angles)
-        ]
+        float(row["galvo_angle_deg"])
+        for row in zemax.read_table(path)
+        if any(
+            row.get(code, 0) and not math.isnan(row[code]) for code in ("vignetteCode", "ErrorCode")
+        )
     }
+
+
+def with_apertures(row: dict, details: Path) -> None:
+    """Zemax's RMS spot and wavefront at a galvo angle where its apertures stop rays, from that
+    angle's own listings.
+
+    ``configurations.csv`` counts every ray, those the apertures stop as well
+    (twinkle_excitation: 270 of 331 at surface 1's 2 mm aperture); ``spot.txt`` and
+    ``wavefront_map.txt`` count only the light that gets through, as RayCrafter does
+    (evaluation #70). Zemax writes them at the detailed angles only; elsewhere its number is
+    left out (NaN), and the row compares the detailed angles.
+    """
+    spot, wavefront = details / "spot.txt", details / "wavefront_map.txt"
+    row["rms_spot_mm"]["zemax"] = zemax.spot_rms_mm(spot) if spot.exists() else math.nan
+    row["rms_wavefront_waves"]["zemax"] = (
+        zemax.wavefront_map_rms_waves(wavefront) if wavefront.exists() else math.nan
+    )
 
 
 def compare_galvo(bench: Bench, design_dir: Path) -> dict:

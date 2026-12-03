@@ -2,10 +2,10 @@
  "raycrafter": "250mm_TL_achro_obj_at_infinity.raycrafter",
  "raycrafter_sha256": "892652369f629a1e6cf939bd9abcee1d52dad5d9cc4ccefae52c20ebe3d2c17f",
  "zmx": "250mm_TL_achro_obj_at_infinity.zmx",
- "zmx_sha256": "8c1c4b96243a51e9817f6e21c9e7544289f99e20314299fb13a9dbc6037ddf55",
+ "zmx_sha256": "2b20019a7d5dc7bf33b2fe732491c4f14e55788389cabff165b229d623023908",
  "versions": {
   "optiland": "0.6.3",
-  "raycrafter": "0.0.8.dev50+gac2138412",
-  "raycrafter_commit": "ac2138412ff612f175eae51cd8f129b31eb8a633"
+  "raycrafter": "0.0.9.dev63+gd5d3377b4",
+  "raycrafter_commit": "d5d3377b40443593cb14b1a34265eae860570e5e"
  }
 }

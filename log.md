@@ -212,3 +212,12 @@ loads them beside the file's GCAT line, and `run.json` warns that it did. **Why:
 names Hikari, Hoya and CDGM glasses but only the SCHOTT catalogue, so Zemax had no index for them
 and the run stopped. The glasses and geometry stay the file's; only where Zemax looks changes.
 Optiland already searches every catalogue. Rejected: editing the file's GCAT line (it is ground truth).
+
+## 2026-12-03: A galvo scan's RMS spot and wavefront come from Zemax's per-angle listings
+**Decision:** for a design compared as authored at its galvo angles, Zemax's RMS spot and RMS
+wavefront are read from each angle's `spot.txt` and `wavefront_map.txt`, not from
+`configurations.csv`, at the angles where Zemax's apertures stop rays; angles without
+listings are then left out of those rows. Elsewhere `configurations.csv` is kept: a spot
+diagram's own rays are a coarser sample (the scan lens went from 1e-8 to 4 %). **Why:** the
+operands in `configurations.csv` count rays the apertures stop (twinkle_excitation: 270 of 331
+at a 2 mm aperture), which RayCrafter rightly does not (evaluation #70).

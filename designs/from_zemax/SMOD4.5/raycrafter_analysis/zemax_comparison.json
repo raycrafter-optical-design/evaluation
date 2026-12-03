@@ -1,8 +1,8 @@
 {
  "versions": {
   "optiland": "0.6.3",
-  "raycrafter": "0.0.9.dev56+gc57cb19ac",
-  "raycrafter_commit": "c57cb19aca967fd7ead9e135c53acdd9ac7c197f"
+  "raycrafter": "0.0.9.dev63+gd5d3377b4",
+  "raycrafter_commit": "d5d3377b40443593cb14b1a34265eae860570e5e"
  },
  "raycrafter_branch": "dev (not the release on PyPI)",
  "import_notes": [

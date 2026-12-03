@@ -2,6 +2,8 @@
 
 import re
 
+import pytest
+
 from evaluation_tools.from_zemax.zemax_text import (
     apply_pickups,
     configuration_values,
@@ -94,3 +96,17 @@ def test_surfaces_are_renumbered_after_insertion():
     expanded = expand_surface_tilts(SYNTHETIC)
     numbers = [int(n) for n in re.findall(r"(?m)^SURF (\d+)", expanded)]
     assert numbers == list(range(len(numbers)))
+
+
+def test_rms_spot_and_wavefront_are_read_from_zemax_listings(tmp_path):
+    # As Zemax writes them for twinkle_excitation at 0 degrees (evaluation #70).
+    from evaluation_tools.from_zemax import zemax_reference
+
+    spot = tmp_path / "spot.txt"
+    spot.write_text("Reference  : Centroid\nRMS Spot Radius   :\t  4.59553363E-02 µm\n", "utf-8")
+    assert zemax_reference.spot_rms_mm(spot) == pytest.approx(4.59553363e-5)
+    spot.write_text("RMS Spot Radius   :\t  1.5E-02 mm\n", "utf-8")
+    assert zemax_reference.spot_rms_mm(spot) == pytest.approx(0.015)
+    wavefront = tmp_path / "wavefront_map.txt"
+    wavefront.write_text("Peak to valley = 0.0169 waves, RMS = 0.0045 waves.\n", "utf-8")
+    assert zemax_reference.wavefront_map_rms_waves(wavefront) == 0.0045

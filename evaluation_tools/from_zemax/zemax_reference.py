@@ -122,3 +122,24 @@ def field_folder(design_dir: Path, system: str, field: float, unit: str = "deg")
 def galvo_folder(design_dir: Path, angle_deg: float, system: str = "as_authored") -> Path:
     """The folder of one galvo angle's analyses."""
     return reference_folder(design_dir) / system / f"galvo_{angle_label(angle_deg)}_deg"
+
+
+def spot_rms_mm(path: Path) -> float:
+    """The RMS spot radius of a ``spot.txt`` (Zemax's Spot Diagram listing), in mm.
+
+    Unlike ``configurations.csv``, it counts only the rays that get through the apertures
+    (twinkle_excitation: surface 1's 2 mm aperture stops 270 of 331 rays; evaluation #70).
+    """
+    match = re.search(r"RMS Spot Radius\s*:\s*([-+0-9.Ee]+)\s*(µm|mm)", path.read_text("utf-8"))
+    if not match:
+        raise ValueError(f"no RMS spot radius in {path}")
+    value = float(match.group(1))
+    return value / 1000 if match.group(2) == "µm" else value
+
+
+def wavefront_map_rms_waves(path: Path) -> float:
+    """The RMS of a ``wavefront_map.txt`` (Zemax's Wavefront Map listing), in waves."""
+    match = re.search(r"RMS\s*=\s*([-+0-9.Ee]+)\s*waves", path.read_text("utf-8"))
+    if not match:
+        raise ValueError(f"no RMS wavefront in {path}")
+    return float(match.group(1))
