@@ -1,0 +1,17 @@
+{
+ "name": "immersion_ideal_lens_into_water",
+ "title": "Ideal lens focusing into water",
+ "summary": "An ideal (paraxial) lens of f = 50 mm with water behind it, under a collimated 10 mm beam at 550 nm.",
+ "tests": "RayCrafter, like Optiland, takes the focal length of an ideal lens as its power in air, so it\nfocuses n f = 66.73 mm behind the lens in water. Does Zemax's paraxial surface do the same?",
+ "raycrafter_issues": [
+  202
+ ],
+ "raycrafter_project": "immersion_ideal_lens_into_water.raycrafter",
+ "zmx": "immersion_ideal_lens_into_water.zmx",
+ "wavelengths_um": [
+  0.55
+ ],
+ "export_leaves_out": [
+  "- the exact dispersion of a medium or window material that Zemax does not hold under RayCrafter's name (it is a model glass: Zemax estimates its index at other wavelengths from the index and Abbe number at the d line)"
+ ]
+}

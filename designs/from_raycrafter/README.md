@@ -19,6 +19,15 @@ so the MTF must end at the cutoff of that light (about 343 cycles/mm), not of th
 434). It is an ordinary object-point design (compared like `simple_paraxial_microscope`, no hook in
 `cut_beam.py`) and was first run in Zemax on 2026-12-02: its cutoff is 347 cycles/mm, which both of RayCrafter's MTFs reproduce since raycrafter #174.
 
+`objective_at_infinity_ideal` and `objective_at_infinity_AC254-050-A` (added 2026-12-03, raycrafter
+#166) are finite objects imaged at infinity: RayCrafter measures their distortion on the leaving
+angles and ticks Afocal Image Space.
+
+`immersion_*` (added 2026-12-03, raycrafter #202, #183) put media and windows into the export: an
+ideal lens and an achromat into water, an object in water, a custom medium and a diamond window.
+`apodization_*` (raycrafter #140) are Gaussian beams written as Zemax's pupil apodization, with a
+uniform beam for contrast. For these, `zemax_analyses.md` gives RayCrafter's expected numbers.
+
 ```
 <name>/
   <name>.raycrafter        the design, as saved by RayCrafter

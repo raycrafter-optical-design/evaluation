@@ -115,3 +115,11 @@ curves both end within the frequencies asked for; the cutoff is the farther of t
 Where an aperture stops rays and the pupil patterns share too few points, rays are not paired.
 **Why:** read off a table that ends early, the row failed 20 designs by up to 636 % that said
 nothing about the cutoff; a clipped pupil's tangential cutoff is below RayCrafter's overall one.
+
+## 2026-12-03: Every Zemax check is a design here, run by script
+**Decision:** all checks for Zemax are designs in `designs/`, and `make_zemax_reference.py`
+(`--pending` for those not yet run) does every step: what was once read, set or saved by hand
+(apodization, Quick Focus, Zemax's own writing of a file) is part of the run. The `zemax_interop/`
+exchange folder is gone.
+**Why:** hand checklists in a folder outside any repository were slow, unrecorded and went stale.
+Rob decided.

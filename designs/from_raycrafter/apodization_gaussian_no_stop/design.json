@@ -1,0 +1,14 @@
+{
+ "name": "apodization_gaussian_no_stop",
+ "title": "Gaussian beam, no stop",
+ "summary": "A Thorlabs LA1509 singlet (f = 100 mm) at 550 nm under a 14 mm Gaussian beam that fills its edge (fill factor 1).",
+ "tests": "RayCrafter writes a Gaussian beam profile as Zemax's Gaussian pupil apodization, `GFAC G 1`\nwith G = 1 / F^2 for a fill factor F; the syntax is inferred, not copied from a Zemax file.\nDoes Zemax read it so, and then give RayCrafter's Strehl and MTF?",
+ "raycrafter_issues": [
+  140
+ ],
+ "raycrafter_project": "apodization_gaussian_no_stop.raycrafter",
+ "zmx": "apodization_gaussian_no_stop.zmx",
+ "wavelengths_um": [
+  0.55
+ ]
+}

@@ -11,9 +11,8 @@
  "wavelengths_um": [
   0.532
  ],
- "lede": "The asphere AL2550G, turned round, exported by RayCrafter and traced by Zemax. The surfaces are read as written. Not all matches: with large aberrations RayCrafter's RMS spot radius and wavefront differ from Zemax's.",
+ "lede": "The asphere AL2550G, turned round,, exported by RayCrafter and traced by Zemax. The surfaces are read as written. Rays and RMS spot radius match. Not all matches: with large aberrations RayCrafter's wavefront and field curvature differ.",
  "findings": [
-  "RMS spot radius: RayCrafter's rays are Zemax's, but its sum over 6 rings of rays is not converged where the aberration varies steeply across the pupil. The same rays summed finely give Zemax's number (see the spot rows).",
   "RMS wavefront of a strongly aberrated image: RayCrafter compares plane waves at the chief ray's image point (a reference sphere of infinite radius), Zemax uses a sphere at the exit pupil. The two agree near focus and part as the aberration grows. The same system measured on a sphere at the exit pupil (with Optiland) gives Zemax's number on the axis."
  ]
 }

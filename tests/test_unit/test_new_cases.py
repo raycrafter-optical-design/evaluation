@@ -5,7 +5,7 @@ import math
 import numpy as np
 import pytest
 
-from evaluation_tools.from_raycrafter.export_zmx import only_cosmetic
+from evaluation_tools.from_raycrafter.export_zmx import only_expected
 from evaluation_tools.from_zemax import zemax_reference
 from evaluation_tools.from_zemax.compare_raycrafter import carried_fan, shared_pupil_fan
 from evaluation_tools.from_zemax.zemax_text import drop_ignored_surfaces
@@ -82,6 +82,12 @@ def test_a_note_for_a_row_that_does_not_exist_is_an_error():
 
 def test_only_field_colours_may_be_left_out_of_an_export_without_a_warning():
     start = "A ZMX file cannot hold all of this design. Not stored in it:\n"
-    assert only_cosmetic(start + "  - the fields' colours\nSave a project file.")
-    assert not only_cosmetic(start + "  - the fields' colours\n  - the fields' offsets\n")
-    assert not only_cosmetic("Something else entirely")
+    assert only_expected(start + "  - the fields' colours\nSave a project file.")
+    assert not only_expected(start + "  - the fields' colours\n  - the fields' offsets\n")
+    assert not only_expected("Something else entirely")
+
+
+def test_what_a_design_expects_the_export_to_leave_out_is_not_passed_on():
+    message = "Not stored in it:\n  - a model glass's dispersion\nSave a project file."
+    assert not only_expected(message)
+    assert only_expected(message, ["- a model glass's dispersion"])

@@ -11,8 +11,6 @@
  "wavelengths_um": [
   0.532
  ],
- "lede": "The asphere AL2550G, exported by RayCrafter and traced by Zemax. The surfaces are read as written. Rays match; the RMS spot radius of the nanometre-sized spot on the axis differs by 5 %.",
- "findings": [
-  "RMS spot radius: RayCrafter's rays are Zemax's, but its sum over 6 rings of rays is not converged where the aberration varies steeply across the pupil. The same rays summed finely give Zemax's number (see the spot rows)."
- ]
+ "lede": "The asphere AL2550G, exported by RayCrafter and traced by Zemax. The surfaces are read as written. Rays and RMS spot radius match. Not all matches: the RMS wavefront against field is 0.0025 waves from Zemax's.",
+ "findings": []
 }

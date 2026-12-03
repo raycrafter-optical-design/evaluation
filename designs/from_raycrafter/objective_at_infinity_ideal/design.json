@@ -1,0 +1,14 @@
+{
+ "name": "objective_at_infinity_ideal",
+ "title": "Ideal objective, object imaged at infinity",
+ "summary": "An ideal (paraxial) lens of f = 10 mm with the object on its focal plane (object-space NA 0.25, 555 nm), object heights 0, 0.25 and 0.5 mm: every point leaves as a collimated beam.",
+ "tests": "Distortion of a finite object whose light leaves collimated, measured on the leaving angles (Afocal Image Space), as RayCrafter has done since #166: none, with a scale of -1/f = -0.1 per mm, wherever the image plane is.",
+ "raycrafter_issues": [
+  166
+ ],
+ "raycrafter_project": "objective_at_infinity_ideal.raycrafter",
+ "zmx": "objective_at_infinity_ideal.zmx",
+ "wavelengths_um": [
+  0.555
+ ]
+}

@@ -11,7 +11,7 @@
  "optiland_version": "0.6.3",
  "source": "",
  "analysis": "generic",
- "lede": "An ideal lens focusing a telecentric beam into a block of model glass, probably the sample chamber of a light-sheet microscope. Both tools trace the rays to within 3.3 nm of Zemax, the difference being the model glass's index. Off the axis Optiland's wavefront and MTF are wrong behind the ideal lens. Optiland's default wavefront refuses the telecentric system, and its distortion treats image heights as angles. RayCrafter (dev) gives no wavefront, MTF or field curvature with the image in glass.",
+ "lede": "An ideal lens focusing a telecentric beam into a block of model glass, probably the sample chamber of a light-sheet microscope. Both tools trace the rays to within 3.3 nm of Zemax, the difference being the model glass's index. Off the axis Optiland's wavefront and MTF are wrong behind the ideal lens. Optiland's default wavefront refuses the telecentric system, and its distortion treats image heights as angles. RayCrafter (dev) works with the image in glass: its wavefront and Strehl ratio match, its MTF is within 0.0055 of Zemax (partial).",
  "viewer": false,
  "not_working": [
   {
@@ -31,12 +31,6 @@
    "detail": "f-tan and f-theta come out exchanged, near enough, with no warning.",
    "cause": "heights in mm are taken as degrees (issue 27).",
    "issue": "27"
-  },
-  {
-   "what": "RayCrafter: no wavefront, PSF, Strehl ratio, MTF or field curvature.",
-   "detail": "It sees no focus behind the glass. Its one-wavelength MTF, which matched on the axis while it came from Optiland, is refused too since raycrafter #174.",
-   "cause": "it cannot yet put the image inside glass (raycrafter #181).",
-   "issue": ""
   }
  ],
  "row_notes": {

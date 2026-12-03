@@ -31,7 +31,7 @@
   <h1>Distortion of a finite object, defocused: RayCrafter (dev) against Zemax</h1>
   <p class="lede">Distortion of a finite object with the image 10 mm out of focus. Not all matches: ray-by-ray rows (how the cone is filled) and RMS wavefront (reference sphere).</p>
   <div class="meta">
-    <span>RayCrafter dev <b>ff5a8d20</b></span>
+    <span>RayCrafter dev <b>dcd35344</b></span>
     <span>Zemax <b>24.1.3</b></span>
     <span>λ <b>0.555 µm</b></span>
     <span>Zemax run <b>2026-12-02</b></span>
@@ -49,7 +49,7 @@
 <section id="verdict">
   <h2>RayCrafter against Zemax</h2>
   <div class="callout warn"><strong class="h">This is RayCrafter's development branch</strong>
-  <p>RayCrafter at commit <a href="https://github.com/raycrafter-optical-design/raycrafter/commit/ff5a8d20f9cfc97deb292f6e14f16fa8a1035f31">ff5a8d20</a> of
+  <p>RayCrafter at commit <a href="https://github.com/raycrafter-optical-design/raycrafter/commit/dcd35344dbc743803afd258f0d8aeb1989171a6b">dcd35344</a> of
   <code>dev</code>, not the release on PyPI. The <code>.zmx</code> was exported at
   <a href="https://github.com/raycrafter-optical-design/raycrafter/commit/03f1381590d417f0c90c91487c71e2ec0ca00d7d">03f13815</a>.</p></div>
   <p>RayCrafter opens the project itself; Zemax (OpticStudio
@@ -69,9 +69,9 @@
     <tr><td>Share of the pupil&#x27;s rays that get through the apertures<span class="src">Of each program&#x27;s own pupil pattern: at 0, Zemax 469 of 469 rays through, RayCrafter 127 of 127; at 5, Zemax 469 of 469 rays through, RayCrafter 127 of 127</span></td><td class="num">0 % points</td><td class="num">3 / 10 % points</td><td><span class="chip ok">Match</span></td></tr>
     <tr><td>Chief ray at the image, every field</td><td class="num">2.22e−15 mm</td><td class="num">1e−06 / 0.001 mm</td><td><span class="chip ok">Match</span></td></tr>
     <tr><td>Focal length</td><td class="num">0 %</td><td class="num">0.0001 / 0.1 %</td><td><span class="chip ok">Match</span></td></tr>
-    <tr><td>RMS spot radius, every field<span class="src">Zemax by Gaussian quadrature, RayCrafter from its spot diagram. Furthest apart at field 5: Zemax 675.67, RayCrafter 676.94 um. RayCrafter&#x27;s own rays, summed over the pupil by a 30 x 64 quadrature, give 676.94 um</span></td><td class="num">0.187 %</td><td class="num">0.1 / 2 %</td><td><span class="chip warn">Partial</span></td></tr>
+    <tr><td>RMS spot radius, every field<span class="src">Zemax by Gaussian quadrature, RayCrafter from its spot diagram. Furthest apart at field 5: Zemax 675.67, RayCrafter 676.94 um. RayCrafter&#x27;s own rays, summed over the pupil by a 30 x 64 quadrature, give 676.94 um</span></td><td class="num">0.1871 %</td><td class="num">0.1 / 2 %</td><td><span class="chip warn">Partial</span></td></tr>
     <tr><td>Ray fans, tangential and sagittal</td><td class="num">0.006129 mm</td><td class="num">1e−06 / 0.001 mm</td><td><span class="chip bad">Fail</span></td></tr>
-    <tr><td>RMS spot against focus, every field<span class="src">Where the two ranges overlap</span></td><td class="num">0.187 % of the largest</td><td class="num">0.1 / 2 % of the largest</td><td><span class="chip warn">Partial</span></td></tr>
+    <tr><td>RMS spot against focus, every field<span class="src">Where the two ranges overlap</span></td><td class="num">0.1871 % of the largest</td><td class="num">0.1 / 2 % of the largest</td><td><span class="chip warn">Partial</span></td></tr>
     <tr><td>RMS wavefront, every field</td><td class="num">3.07 waves</td><td class="num">0.001 / 0.01 waves</td><td><span class="chip bad">Fail</span></td></tr>
     <tr><td>Grid distortion, largest<span class="src">Zemax 0.158 %</span></td><td class="num">4.28e−07 percentage points</td><td class="num">0.005 / 0.05 percentage points</td><td><span class="chip ok">Match</span></td></tr>
     <tr><td>Distortion against object height</td><td class="num">1.56e−09 percentage points</td><td class="num">0.005 / 0.05 percentage points</td><td><span class="chip ok">Match</span></td></tr>
@@ -141,7 +141,7 @@ uv run python -m evaluation_tools.build_summary</pre>
 </section>
 
 
-<footer>Generated 2026-12-02 by <code>evaluation_tools/pages/raycrafter_page.py</code>. Zemax values come from our own Zemax run in <code>Zemax_reference_output/</code>.</footer>
+<footer>Generated 2026-12-03 by <code>evaluation_tools/pages/raycrafter_page.py</code>. Zemax values come from our own Zemax run in <code>Zemax_reference_output/</code>.</footer>
 </main>
 </div>
 

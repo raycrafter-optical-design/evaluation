@@ -1,14 +1,14 @@
 {
  "versions": {
   "optiland": "0.6.3",
-  "raycrafter": "0.0.8.dev116+gff5a8d20f",
-  "raycrafter_commit": "ff5a8d20f9cfc97deb292f6e14f16fa8a1035f31"
+  "raycrafter": "0.0.9.dev29+gdcd35344d",
+  "raycrafter_commit": "dcd35344dbc743803afd258f0d8aeb1989171a6b"
  },
  "raycrafter_branch": "dev (not the release on PyPI)",
  "import_notes": [
-  "3 lens(es) are not in the catalogue and were named \"Imported lens N\".",
-  "Surface 1 has a 20 mm round aperture in air. RayCrafter does not import that yet, so it was left out; none of the file's rays reach its edge.",
-  "Surface 16 has a 5 mm round aperture in air. RayCrafter does not import that yet, so it was left out; none of the file's rays reach its edge.",
+  "2 lens(es) are not in the catalogue and were named \"Imported lens N\".",
+  "Surface 1 has a 20 mm round aperture in air at or in front of the source plane, where RayCrafter's beams start, so it was left out.",
+  "Surface 16 has a 5 mm round aperture in air; it was imported as an aperture 5 mm across, and none of the file's rays reach its edge.",
   "The fold mirror at surface 10 (\"DICHROIC MIRROR\") has no aperture, only a semi-diameter of 22.8384 mm, at which Zemax does not block rays. It is round and was enlarged to 47.5 mm across so that none of the file's own rays is blocked."
  ],
  "own_fields": {
@@ -22,7 +22,7 @@
    "zemax": 125.5534129390363,
    "raycrafter": 124.82458992099332
   },
-  "chief_ray_height_worst_difference_mm": 0.0021725128610703415,
+  "chief_ray_height_worst_difference_mm": 0.0021725128610705635,
   "fields": [
    {
     "field_deg": 0.0,
@@ -30,15 +30,15 @@
    },
    {
     "field_deg": 4.0,
-    "ray_fan_worst_difference_mm": 0.0005088551587197898
+    "ray_fan_worst_difference_mm": 0.0005088551587202339
    },
    {
     "field_deg": 6.0,
-    "ray_fan_worst_difference_mm": 0.0007408812377933671
+    "ray_fan_worst_difference_mm": 0.000740881237792923
    },
    {
     "field_deg": 8.0,
-    "ray_fan_worst_difference_mm": 0.0016144353031899428
+    "ray_fan_worst_difference_mm": 0.0016144353031888325
    },
    {
     "field_deg": 12.0,
@@ -46,7 +46,7 @@
    },
    {
     "field_deg": -8.0,
-    "ray_fan_worst_difference_mm": 0.0016144353031901648
+    "ray_fan_worst_difference_mm": 0.0016144353031892766
    },
    {
     "field_deg": -10.0,
@@ -105,25 +105,25 @@
     8.907426591694422
    ],
    "raycrafter": [
-    1.3758212940681098,
-    1.3752502839232503,
-    1.37361950319324,
-    1.3711488495196542,
-    1.3681298350132687,
-    1.3648597913658662,
-    1.3616277629964397,
-    1.3587920622927125,
-    1.3569444548021508,
-    1.3570776749502753,
-    1.3605876997323585,
-    1.36894069411117,
-    1.3832105200168898,
-    1.405450778463021,
-    1.3137925074964028,
-    1.167265444255694,
-    1.008712934864075,
-    0.885466435634129,
-    0.21914682381846437,
+    1.375823584513187,
+    1.3752526005066965,
+    1.3736218866561953,
+    1.3711513086870568,
+    1.3681323253316464,
+    1.3648621959725795,
+    1.3616298967090317,
+    1.3587936796475482,
+    1.3569452820003638,
+    1.3570773715067135,
+    1.3605855172667682,
+    1.3689333457036466,
+    1.3831807417427255,
+    1.3929606021028713,
+    1.3090167690938699,
+    1.1967580909361644,
+    1.047398503486435,
+    0.8509009725230562,
+    0.2169284672767371,
     NaN,
     NaN
    ]
@@ -167,7 +167,7 @@
     1.0,
     1.0,
     1.0,
-    1.0,
+    0.9816666666666668,
     0.83,
     0.5566666666666666,
     0.32333333333333336,
@@ -178,23 +178,23 @@
    ],
    "relative_illumination": [
     1.0,
-    0.9941366702229453,
-    1.0461559148723218,
-    1.0969795388410393,
-    1.1720502294707864,
-    1.2455409923777878,
-    1.338081635376944,
-    1.4449034018940674,
-    1.420183028541412,
-    1.1849481884805315,
-    0.7664548607044273,
-    0.35507475178797576,
-    0.0747556548834181,
-    0.00706135432587161,
-    0.0014342933657831014,
-    0.0005690143096523065,
-    0.00025907123052190765,
-    0.0001081772792888775,
+    1.0180680173307655,
+    1.0495643018498793,
+    1.0844870351257563,
+    1.1796564139797365,
+    1.2834936605974998,
+    1.4078216168055442,
+    1.5461973778123876,
+    1.5557947028685493,
+    1.3028376071218226,
+    0.8257401883814642,
+    0.4129001062458132,
+    0.09138329135564859,
+    0.010008293882608366,
+    0.0022908248345247123,
+    0.0009437083730344652,
+    0.00043842379585870995,
+    0.00019487818695422928,
     0.0,
     0.0,
     0.0
@@ -202,7 +202,8 @@
    "blockers": [
     "Fold mirror (element 0)",
     "Imported lens 1 (element 1)",
-    "Imported lens 3 (element 4)"
+    "Window N-BK7 \u00d822 \u00d7 6.284 mm (element 4)",
+    "Aperture \u00d85 mm (element 6)"
    ],
    "zemax_share_through": {
     "0.0": 1.0,
