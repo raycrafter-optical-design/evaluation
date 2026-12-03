@@ -20,6 +20,12 @@ from evaluation_tools.from_raycrafter.export_record import RECORD_FILE
 from evaluation_tools.pages import tolerances
 from evaluation_tools.pages.comparison import tally_counts, verdicts
 from evaluation_tools.pages.cut_beam_rows import cut_beam_rows
+from evaluation_tools.pages.diffraction_rows import (
+    mtf_row_by_field,
+    strehl_explanation_html,
+    strehl_rows,
+)
+from evaluation_tools.pages.opd_probe_rows import opd_probe_rows
 from evaluation_tools.pages.output import write_page
 from evaluation_tools.pages.raycrafter_sections import (
     design_layout_html,
@@ -32,6 +38,8 @@ from evaluation_tools.pages.rows import (
     failed,
     first_order_row,
     largest_of,
+    not_compared_html,
+    not_given,
     row,
     spot_row,
     wavefront_row,
@@ -93,11 +101,6 @@ def declined_note(reasons: list[str], total: int) -> str:
     if not reasons:
         return ""
     return f"RayCrafter gives none for {len(reasons)} of {total}: “{reasons[0]}”"
-
-
-def not_given(label: str, note: str) -> dict:
-    """A row for something RayCrafter declines everywhere: no verdict, only the reason."""
-    return {"label": label, "difference": "none", "tolerance": "", "note": note, "result": None}
 
 
 def is_mtf_sampling_warning(text: str) -> bool:
@@ -174,7 +177,9 @@ def verdict_rows(results: dict) -> list[dict]:
     rows += first_order_rows(results["first_order"])
     rows += spot_rows(results)
     rows += wavefront_rows(results)
-    rows += mtf_rows(fields, results["afocal"])
+    rows += mtf_rows(fields, results["afocal"], unit)
+    if "per_ray_opd" in results:  # the ideal-lens probe (raycrafter #217)
+        rows += opd_probe_rows(results["per_ray_opd"])
     if "distortion" in results:
         rows += distortion_rows(results["distortion"], unit, results["afocal"])
     if "field_curvature" in results and "declined" not in results["field_curvature"]:
@@ -518,32 +523,39 @@ def own_rays_note(fields: list[dict]) -> str:
 
 
 def stopped_spot_row(fields: list[dict]) -> dict:
-    """RMS spot where rays are stopped, against Zemax's own surviving rays."""
-    pairs = [
-        {
-            "zemax": entry["zemax_own_rays_rms_spot_mm"],
-            "raycrafter": entry["rms_spot_mm"]["raycrafter"],
-        }
-        for entry in fields
-    ]
-    listed = "; ".join(
-        f"field {entry['field']:g}: Zemax's rays {1000 * pair['zemax']:.4g}, RayCrafter "
-        f"{1000 * pair['raycrafter']:.4g}, Zemax's operand "
-        f"{1000 * entry['rms_spot_mm']['zemax']:.4g}"
-        + (
-            f", RayCrafter's own rays summed finely {1000 * fine:.4g}"
-            if (fine := entry.get("raycrafter_fine_rms_spot_mm")) is not None
-            else ""
+    """RMS spot where rays are stopped, against Zemax's own surviving rays.
+
+    RayCrafter's value is of its own rays launched at Zemax's pupil points, so that both sums are
+    of the same rays; where a field has no such number, RayCrafter's spot diagram is used.
+    """
+    pairs, listed = [], []
+    for entry in fields:
+        same_points = entry.get("raycrafter_at_zemax_pupil_points")
+        ours = entry["rms_spot_mm"]["raycrafter"]
+        if same_points and same_points["rms_mm"] is not None:
+            ours = same_points["rms_mm"]
+        pairs.append({"zemax": entry["zemax_own_rays_rms_spot_mm"], "raycrafter": ours})
+        text = (
+            f"field {entry['field']:g}: Zemax's rays {1000 * pairs[-1]['zemax']:.4g}, RayCrafter "
+            f"{1000 * ours:.4g}"
         )
-        + " um"
-        for entry, pair in zip(fields, pairs)
-    )
+        if same_points and same_points["rms_mm"] is not None:
+            text += (
+                f" (launched at Zemax's pupil points; {same_points['disagree']} points through "
+                f"in one program only), RayCrafter's spot diagram "
+                f"{1000 * entry['rms_spot_mm']['raycrafter']:.4g}"
+            )
+        text += f", Zemax's operand {1000 * entry['rms_spot_mm']['zemax']:.4g}"
+        fine = entry.get("raycrafter_fine_rms_spot_mm")
+        if fine is not None:
+            text += f", RayCrafter's own rays summed finely {1000 * fine:.4g}"
+        listed.append(text + " um")
     return row(
         "RMS spot radius, fields with rays stopped, against Zemax's own rays",
         relative_percent(pairs),
         tolerances.CUT_BEAM_SIZE,
-        "Zemax's RMS operand counts the stopped rays too, so its rays that get through are used. "
-        + listed,
+        "Zemax's RMS operand counts the stopped rays too, so its rays that get through are used, "
+        "and RayCrafter's rays are launched at the same pupil points. " + "; ".join(listed),
     )
 
 
@@ -645,35 +657,60 @@ def wavefront_rows(results: dict) -> list[dict]:
                     ". ".join(notes),
                 )
             )
-    strehl = [entry["strehl"] for entry in fields if "not_run" not in entry["strehl"]]
-    both, reasons = compared(strehl)
-    if both:
-        rows.append(
-            row(
-                "Strehl ratio, every field",
-                worst_absolute(
-                    [strehl["raycrafter"] for strehl in both],
-                    [strehl["zemax"] for strehl in both],
-                ),
-                tolerances.STREHL,
-                " ".join(
-                    filter(
-                        None,
-                        [
-                            "Against Zemax's Huygens PSF, which prints three decimals.",
-                            declined_note(reasons, len(strehl)),
-                        ],
-                    )
-                ),
-            )
-        )
-    elif reasons:
-        rows.append(not_given("Strehl ratio", declined_note(reasons, len(strehl))))
+    rows += strehl_verdict_rows(fields, results["field_unit"])
     return rows
 
 
-def mtf_rows(fields: list[dict], afocal: bool) -> list[dict]:
-    """The two MTF plots, each against Zemax's FFT MTF."""
+def field_names(fields: list[dict], unit: str) -> list[str]:
+    """The fields' names for a page: ``2 deg``, ``0.5 mm``."""
+    return [f"{entry['field']:g} {unit}" for entry in fields]
+
+
+def strehl_verdict_rows(fields: list[dict], unit: str) -> list[dict]:
+    """The Strehl rows: those fields where Zemax's Huygens PSF is consistent with its own wavefront
+    are compared; the others are "not comparable" and explained (``strehl_explanation``)."""
+    chosen = [entry for entry in fields if "not_run" not in entry["strehl"]]
+    both, reasons = compared([entry["strehl"] for entry in chosen])
+    names = field_names(chosen, unit)
+    rows = strehl_rows(
+        [entry["strehl"] for entry in chosen],
+        names,
+        " ".join(
+            filter(
+                None,
+                [
+                    "RayCrafter's Strehl ratio on the pixel grid of Zemax's Huygens PSF, as Zemax "
+                    "reads its own (its largest pixel); Zemax's prints three decimals.",
+                    declined_note(reasons, len(chosen)),
+                ],
+            )
+        ),
+        "the section “Strehl ratio: Zemax's Huygens PSF disagrees with Zemax's own wavefront map”",
+    )
+    if not rows and reasons:
+        rows.append(not_given("Strehl ratio", declined_note(reasons, len(chosen))))
+    return rows
+
+
+def strehl_explanation(results: dict) -> str:
+    """The section that explains the not-comparable Strehl fields; "" if there are none."""
+    chosen = [
+        entry
+        for entry in results["fields"]
+        if "not_run" not in entry.get("strehl", {"not_run": ""})
+    ]
+    unit = results["field_unit"]
+    return strehl_explanation_html(
+        [entry["strehl"] for entry in chosen], field_names(chosen, unit), unit
+    )
+
+
+def mtf_rows(fields: list[dict], afocal: bool, unit: str = "deg") -> list[dict]:
+    """The two MTF plots, each against Zemax's FFT MTF.
+
+    A field whose difference would Fail, but where Zemax's own pupil mapping is uneven, is
+    Partial (``diffraction_rows.mtf_row_by_field``).
+    """
     if afocal:
         return []
     rows = []
@@ -685,9 +722,11 @@ def mtf_rows(fields: list[dict], afocal: bool) -> list[dict]:
         if not entries:
             continue
         numbers = [
-            entry
-            for entry in entries
-            if "tangential" in entry and entry["frequencies_compared"] > 0
+            (field, field[key])
+            for field in fields
+            if "not_run" not in field[key]
+            and "tangential" in field[key]
+            and field[key]["frequencies_compared"] > 0
         ]
         reasons = [entry["declined"] for entry in entries if "declined" in entry]
         unsure = {entry["not_comparable"] for entry in entries if "not_comparable" in entry}
@@ -695,20 +734,21 @@ def mtf_rows(fields: list[dict], afocal: bool) -> list[dict]:
         if not numbers:
             rows.append(not_given(label, note or "No frequency inside Zemax's range"))
             continue
-        worst = largest(
-            difference
-            for entry in numbers
-            for difference in (entry["tangential"], entry["sagittal"])
-        )
         rows.append(
-            row(
+            mtf_row_by_field(
                 label + ", every field",
-                worst,
-                tolerances.MTF,
+                [
+                    {
+                        "field": f"{field['field']:g} {unit}",
+                        "difference": max(entry["tangential"], entry["sagittal"]),
+                        "residual": field.get("pupil_mapping_residual", float("nan")),
+                    }
+                    for field, entry in numbers
+                ],
                 " ".join(filter(None, ["At RayCrafter's own frequencies.", note])),
             )
         )
-        cutoffs = [entry["cutoff_per_mm"] for entry in numbers if "cutoff_per_mm" in entry]
+        cutoffs = [entry["cutoff_per_mm"] for _, entry in numbers if "cutoff_per_mm" in entry]
         if cutoffs:
             rows.append(
                 row(
@@ -927,9 +967,10 @@ def body_html(design_dir: Path, design: dict, results: dict, rows: list[dict]) -
   So a difference may be in the export, in a calculation, or in what a quantity means. Each row is
   the largest difference over every field ({", ".join(labels)}).</p>
 {table_html(scored)}
-{not_given_html([entry for entry in rows if not entry["result"]])}
+{not_compared_html([entry for entry in rows if not entry["result"]])}
 </section>
 
+{strehl_explanation(results)}
 {"" if "layout_3d" in figures else straight_layout_html(design_dir)}{rays_html(results)}
 {plots_html(results, labels)}
 {zemax_layouts_html(design_dir, results)}<section id="lens-data">
@@ -962,17 +1003,6 @@ uv run python -m evaluation_tools.build_summary</pre>
   <p>{len(scored)} quantities compared.</p>
 </section>
 """
-
-
-def not_given_html(rows: list[dict]) -> str:
-    """What RayCrafter declines to give, with its own reasons."""
-    if not rows:
-        return ""
-    items = "".join(
-        f"<p><strong>{html.escape(entry['label'])}</strong>: {html.escape(entry['note'])}</p>"
-        for entry in rows
-    )
-    return f'  <div class="callout info"><strong class="h">Not compared</strong>{items}</div>'
 
 
 def build_design(design_dir: Path, write: bool = True) -> dict:

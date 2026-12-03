@@ -1,12 +1,13 @@
 {
  "versions": {
   "optiland": "0.6.3",
-  "raycrafter": "0.0.9.dev90+g891febba6",
-  "raycrafter_commit": "891febba62eb7d63cfe1cb2fb96fd6af7381904f"
+  "raycrafter": "0.0.9.dev109+gabb335d7b",
+  "raycrafter_commit": "abb335d7b768ac63ffcb3e2b01f0c963ef998d0d"
  },
  "raycrafter_branch": "dev (not the release on PyPI)",
  "import_notes": [
   "2 lens(es) are not in the catalogue and were named \"Imported lens N\".",
+  "Surface 17, the image surface, has a 5 mm round aperture. It was imported as the image's clear aperture: rays that reach the image outside it are stopped.",
   "Surface 1 has a 20 mm round aperture in air at or in front of the source plane, where RayCrafter's beams start, so it was left out.",
   "Surface 16 has a 5 mm round aperture in air; it was imported as an aperture 5 mm across, and none of the file's rays reach its edge.",
   "The fold mirror at surface 10 (\"DICHROIC MIRROR\") has no aperture, only a semi-diameter of 22.8384 mm, at which Zemax does not block rays. It is round and was enlarged to 47.5 mm across so that none of the file's own rays is blocked."
@@ -65,32 +66,32 @@
    {
     "field_deg": 6.0,
     "ray_fan_worst_difference_mm": 2.8199804861350763e-05,
-    "ray_fan_one_program_percent": 2.4390243902439024
+    "ray_fan_one_program_percent": 0.0
    },
    {
     "field_deg": 8.0,
     "with_apertures": {
-     "zemax_missing": [
-      "wavefront_map_grid.csv"
-     ],
+     "zemax_missing": [],
      "rms_spot_mm": {
-      "zemax": 1.3736372799999998,
-      "raycrafter": 1.3866223984669606
+      "zemax": 1.385429383252099,
+      "raycrafter": 1.3854293832193028,
+      "points_through_in_one_program_only": 0,
+      "raycrafter_spot_diagram": 1.3866223984669606
+     },
+     "zemax_spot_diagram_mm": 1.3736372799999998,
+     "rms_wavefront_waves": {
+      "zemax": 771.1653707911468,
+      "raycrafter": NaN
      }
     },
     "ray_fan_worst_difference_mm": 0.00015501732278844216,
-    "ray_fan_one_program_percent": 9.75609756097561
+    "ray_fan_one_program_percent": 2.4390243902439024
    },
    {
     "field_deg": 12.0,
     "with_apertures": {
-     "zemax_missing": [
-      "wavefront_map_grid.csv"
-     ],
-     "rms_spot_mm": {
-      "zemax": 0.0,
-      "raycrafter": NaN
-     }
+     "zemax_missing": [],
+     "no_light_in_zemax": true
     },
     "ray_fan_worst_difference_mm": NaN,
     "ray_fan_one_program_percent": 0.0
@@ -98,46 +99,62 @@
    {
     "field_deg": -8.0,
     "with_apertures": {
-     "zemax_missing": [
-      "wavefront_map_grid.csv"
-     ],
+     "zemax_missing": [],
      "rms_spot_mm": {
-      "zemax": 1.3736372799999998,
-      "raycrafter": 1.38662239846696
+      "zemax": 1.385429383252099,
+      "raycrafter": 1.385429383219303,
+      "points_through_in_one_program_only": 0,
+      "raycrafter_spot_diagram": 1.38662239846696
+     },
+     "zemax_spot_diagram_mm": 1.3736372799999998,
+     "rms_wavefront_waves": {
+      "zemax": 771.1653707911295,
+      "raycrafter": NaN
      }
     },
     "ray_fan_worst_difference_mm": 0.0001550173227986562,
-    "ray_fan_one_program_percent": 9.75609756097561
+    "ray_fan_one_program_percent": 2.4390243902439024
    },
    {
     "field_deg": -10.0,
     "with_apertures": {
-     "zemax_missing": [
-      "wavefront_map_grid.csv"
-     ],
+     "zemax_missing": [],
      "rms_spot_mm": {
-      "zemax": 0.821669706,
-      "raycrafter": 0.9896498234938973
+      "zemax": 0.9637196227149656,
+      "raycrafter": 0.9637196226274071,
+      "points_through_in_one_program_only": 0,
+      "raycrafter_spot_diagram": 0.9896498234938973
+     },
+     "zemax_spot_diagram_mm": 0.821669706,
+     "rms_wavefront_waves": {
+      "zemax": 527.848726957275,
+      "raycrafter": NaN
      }
     },
-    "ray_fan_worst_difference_mm": NaN,
-    "ray_fan_one_program_percent": 14.634146341463413
+    "ray_fan_worst_difference_mm": 6.160435866386926e-05,
+    "ray_fan_one_program_percent": 2.4390243902439024
    },
    {
     "field_deg": 10.0,
     "with_apertures": {
-     "zemax_missing": [
-      "wavefront_map_grid.csv"
-     ],
+     "zemax_missing": [],
      "rms_spot_mm": {
-      "zemax": 0.821669706,
-      "raycrafter": 0.9896498234938971
+      "zemax": 0.9637196227149656,
+      "raycrafter": 0.963719622627407,
+      "points_through_in_one_program_only": 0,
+      "raycrafter_spot_diagram": 0.9896498234938971
+     },
+     "zemax_spot_diagram_mm": 0.821669706,
+     "rms_wavefront_waves": {
+      "zemax": 527.8487269572727,
+      "raycrafter": NaN
      }
     },
-    "ray_fan_worst_difference_mm": NaN,
-    "ray_fan_one_program_percent": 14.634146341463413
+    "ray_fan_worst_difference_mm": 6.160435865787406e-05,
+    "ray_fan_one_program_percent": 2.4390243902439024
    }
   ],
+  "wavefront_unavailable": "No diffraction image: the image plane is far from any focus",
   "rms_spot_mm": {
    "field_deg": [
     0.0,
@@ -275,15 +292,15 @@
     1.0,
     1.0,
     1.0,
-    1.0,
-    1.0,
-    1.0,
-    1.0,
-    0.9816666666666668,
-    0.83,
-    0.5566666666666666,
-    0.32333333333333336,
-    0.14500000000000002,
+    0.9983333333333334,
+    0.9933333333333334,
+    0.9866666666666668,
+    0.9750000000000001,
+    0.9483333333333335,
+    0.78,
+    0.49,
+    0.24999999999999997,
+    0.08166666666666667,
     0.0,
     0.0,
     0.0
@@ -315,7 +332,8 @@
     "Fold mirror (element 0)",
     "Imported lens 1 (element 1)",
     "Window N-BK7 \u00d822 \u00d7 6.284 mm (element 4)",
-    "Aperture \u00d85 mm (element 6)"
+    "Aperture \u00d85 mm (element 6)",
+    "the image surface's aperture"
    ],
    "zemax_share_through": {
     "0.0": {
@@ -402,10 +420,10 @@
    "raycrafter_share_at_zemax_angles": {
     "0.0": 1.0,
     "4.0": 1.0,
-    "6.0": 1.0,
-    "8.0": 0.9666666666666668,
+    "6.0": 0.9933333333333334,
+    "8.0": 0.9283333333333335,
     "12.0": 0.0,
-    "10.0": 0.195
+    "10.0": 0.12333333333333334
    },
    "zemax_relative_illumination": {
     "field_deg": [

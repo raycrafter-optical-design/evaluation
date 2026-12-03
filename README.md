@@ -85,13 +85,21 @@ evaluation_tools/
                              RayCrafter's autofocus or Collimate run again
     folds.py                 what fold mirrors change: Zemax's surfaces along a straight path
     blocked_rays.py          pairing the rays where apertures stop some of them
-    spot_convergence.py      RayCrafter's own rays summed finely, to explain spot differences
+    spot_convergence.py      RayCrafter's own rays summed finely, to explain spot differences, and
+                             launched at Zemax's own pupil points where rays are stopped (#231)
+    strehl_evidence.py       RayCrafter's Strehl ratio on Zemax's Huygens pixel grid, and the evidence
+                             where Zemax's Huygens PSF disagrees with its own wavefront map (#84)
+    opd_probe.py             RayCrafter's per-ray phase against Zemax's OPD in its two Paraxial OPD
+                             modes: the ideal-lens probe (raycrafter #217)
     mtf_cutoff.py            where Zemax's MTF ends, if its table shows it
     overlays.py              units and axis limits of Zemax's points on RayCrafter's plots
   pages/                   comparison.py (verdicts from tolerances), zemax_run.py (verdict rows
                            against our own Zemax run), zemax_run_cases.py (rows only some
                            designs have), zemax_run_page.py (those rows as tables, with the
                            plots, as a page's block), rows.py, tolerances.py, bespoke_page.py, generic_page.py,
+                           diffraction_rows.py (MTF rows where Zemax's pupil mapping is uneven, #86;
+                           Strehl rows where its Huygens PSF disagrees with its wavefront map, #84),
+                           opd_probe_rows.py (the ideal-lens probe's rows),
                            raycrafter_curved.py (RayCrafter failing on a curved image),
                            raycrafter_page.py, raycrafter_sections.py, cut_beam_rows.py,
                            landing.py, redirects.py, upstream_links.py,

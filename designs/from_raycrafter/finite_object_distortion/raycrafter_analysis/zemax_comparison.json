@@ -1,8 +1,8 @@
 {
  "versions": {
   "optiland": "0.6.3",
-  "raycrafter": "0.0.9.dev90+g891febba6",
-  "raycrafter_commit": "891febba62eb7d63cfe1cb2fb96fd6af7381904f",
+  "raycrafter": "0.0.9.dev109+gabb335d7b",
+  "raycrafter_commit": "abb335d7b768ac63ffcb3e2b01f0c963ef998d0d",
   "zospy": "2.2.0",
   "opticstudio": "24.1.3"
  },
@@ -233,8 +233,12 @@
    },
    "strehl": {
     "zemax": 0.008,
-    "raycrafter": 0.008244217788364523
+    "pixel_um": 1.0,
+    "exit_pupil_position_mm": -70.68680454605735,
+    "raycrafter": 0.00815083939355483,
+    "raycrafter_peak": 0.008159737696819668
    },
+   "pupil_mapping_residual": 0.0018469588795947448,
    "mtf": {
     "tangential": 0.008036649839990473,
     "frequencies_compared": 87,
@@ -350,8 +354,12 @@
    },
    "strehl": {
     "zemax": 0.01,
-    "raycrafter": 0.010505940795455113
+    "pixel_um": 1.0,
+    "exit_pupil_position_mm": -70.68680454605735,
+    "raycrafter": 0.010335453529695207,
+    "raycrafter_peak": 0.01037165084221313
    },
+   "pupil_mapping_residual": 0.00360773461457862,
    "mtf": {
     "tangential": 0.007032940018699335,
     "frequencies_compared": 87,
@@ -464,8 +472,12 @@
    },
    "strehl": {
     "zemax": 0.015,
-    "raycrafter": 0.01550588269051639
+    "pixel_um": 1.0,
+    "exit_pupil_position_mm": -70.68680454605735,
+    "raycrafter": 0.015423387293754611,
+    "raycrafter_peak": 0.015432834887492388
    },
+   "pupil_mapping_residual": 0.00536553656093216,
    "mtf": {
     "tangential": 0.005961009498010816,
     "frequencies_compared": 87,
@@ -578,8 +590,12 @@
    },
    "strehl": {
     "zemax": 0.02,
-    "raycrafter": 0.020055883501703575
+    "pixel_um": 1.0,
+    "exit_pupil_position_mm": -70.68680454605735,
+    "raycrafter": 0.01991805941158168,
+    "raycrafter_peak": 0.020029953820521643
    },
+   "pupil_mapping_residual": 0.007117699002467906,
    "mtf": {
     "tangential": 0.006972247741289739,
     "frequencies_compared": 87,
@@ -689,8 +705,12 @@
    },
    "strehl": {
     "zemax": 0.033,
-    "raycrafter": 0.034080427425374225
+    "pixel_um": 1.0,
+    "exit_pupil_position_mm": -70.68680454605735,
+    "raycrafter": 0.03370458516336317,
+    "raycrafter_peak": 0.034571806496978066
    },
+   "pupil_mapping_residual": 0.00886159524271808,
    "mtf": {
     "tangential": 0.00778724425465277,
     "frequencies_compared": 86,
@@ -794,8 +814,12 @@
    },
    "strehl": {
     "zemax": 0.053,
-    "raycrafter": 0.053210414494787174
+    "pixel_um": 1.0,
+    "exit_pupil_position_mm": -70.68680454605735,
+    "raycrafter": 0.05265395952628063,
+    "raycrafter_peak": 0.053083186946809115
    },
+   "pupil_mapping_residual": 0.010594654721349893,
    "mtf": {
     "tangential": 0.006827957719572841,
     "frequencies_compared": 86,

@@ -24,6 +24,7 @@
   "huygens_image": "S_128x128",
   "huygens_image_delta_um": 0.05,
   "mtf_max_per_mm": 1600.0,
+  "huygens_mtf": true,
   "focus_range_mm": 0.02
  }
 }

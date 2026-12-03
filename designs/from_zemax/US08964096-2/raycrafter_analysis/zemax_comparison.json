@@ -1,8 +1,8 @@
 {
  "versions": {
   "optiland": "0.6.3",
-  "raycrafter": "0.0.9.dev90+g891febba6",
-  "raycrafter_commit": "891febba62eb7d63cfe1cb2fb96fd6af7381904f"
+  "raycrafter": "0.0.9.dev109+gabb335d7b",
+  "raycrafter_commit": "abb335d7b768ac63ffcb3e2b01f0c963ef998d0d"
  },
  "raycrafter_branch": "dev (not the release on PyPI)",
  "import_notes": [
@@ -10,7 +10,7 @@
   "The stop (surface 7) is in air, and the file gives it no aperture, so it blocks no light with aiming off; it was not imported as an element.",
   "The file's aperture is not an entrance pupil diameter; the beam is its paraxial entrance pupil, 34.24 mm across.",
   "Each field angle was loaded at the primary wavelength, and each other wavelength as an on-axis field.",
-  "The file has vignetting factors (VDY, VCX, VCY): Zemax shrinks those fields' pupils by them. RayCrafter does not read them; its lens rims clip the beams instead, so off-axis spots and the fraction of light through may differ from Zemax's (#204).",
+  "The file has vignetting factors (VDX, VDY, VCX, VCY, VAN): each beam's rays are taken from the same window of the pupil as Zemax takes, and sweeps over the field angle interpolate them. RayCrafter otherwise finds the light itself, so they only matter where the file's window is narrower than its apertures.",
   "The file has no ray aiming and its stop is behind the front of the first lens, so, as in Zemax, each beam has the file's entrance pupil diameter and is aimed at the centre of the paraxial entrance pupil; it is not aimed to fill the stop, so off-axis beams may be vignetted or miss the stop's centre (#204)."
  ],
  "figs": {
@@ -51,12 +51,12 @@
    },
    {
     "field_deg": 16.0,
-    "ray_fan_worst_difference_mm": 0.0039360841511907685,
-    "ray_fan_one_program_percent": 2.4390243902439024
+    "ray_fan_worst_difference_mm": 3.0207910839408214e-05,
+    "ray_fan_one_program_percent": 0.0
    },
    {
     "field_deg": 23.0,
-    "ray_fan_worst_difference_mm": 0.0061460575594576485,
+    "ray_fan_worst_difference_mm": 1.774647929764228e-05,
     "ray_fan_one_program_percent": 0.0
    }
   ],
@@ -109,26 +109,26 @@
    ],
    "raycrafter": [
     0.005068336130721285,
-    0.005852298432149744,
-    0.00783200779972371,
-    0.009240318338184984,
-    0.01143370480813532,
-    0.012124505903275407,
-    0.01248967644848613,
-    0.013576863773771366,
-    0.012275696317507804,
-    0.011732089391929339,
-    0.011112119976949886,
-    0.010533353904184745,
-    0.010741812044298709,
-    0.01129643622208314,
-    0.012965533742548616,
-    0.01477353248887447,
-    0.01778610881420341,
-    0.019627724958343144,
-    0.020074041657163526,
-    0.023139550829583005,
-    0.022729300123940883
+    0.0060493194967761,
+    0.008131245343657431,
+    0.010249825581781903,
+    0.011875801847641922,
+    0.012768340553555715,
+    0.012883018669473693,
+    0.01238843664139083,
+    0.011722190576965486,
+    0.011443254159384788,
+    0.012401959162020906,
+    0.014555474668083114,
+    0.017402046548994854,
+    0.02034988059698329,
+    0.023303529587751972,
+    0.0251620750718866,
+    0.026913789648250915,
+    0.028967211936876337,
+    0.03179689911782409,
+    0.03581237829204289,
+    0.041281085233899485
    ]
   },
   "rms_wavefront_waves": {
@@ -157,29 +157,29 @@
    ],
    "raycrafter": [
     0.4269842006579231,
-    0.4669960025184851,
-    0.6005060035202384,
-    0.7744794013315883,
-    0.9205664108947298,
-    1.0095576610182544,
-    1.0386707609907988,
-    1.0114714178732105,
-    0.9445736455884826,
-    0.8543606569041059,
-    0.7657454250130411,
-    0.7007970275461196,
-    0.6737652247755622,
-    0.6884399045721709,
-    0.7346875042669541,
-    0.8063073695391317,
-    0.9049493058094179,
-    1.0352761740531768,
-    1.2039759350700199,
-    1.4028435459948092,
-    1.5895630365834286
+    0.47796547141997175,
+    0.5972135808046468,
+    0.7268484781159208,
+    0.8309094912651621,
+    0.8916563703847241,
+    0.9050671121394304,
+    0.8795501364804333,
+    0.8350911410815931,
+    0.8030148506386836,
+    0.7995612308821968,
+    0.8378375489985561,
+    0.9026202280210431,
+    0.9723076355968794,
+    1.0297494889002756,
+    1.0982181258890602,
+    1.21931638753276,
+    1.4207358598001456,
+    1.7106619050197331,
+    2.0780397560156807,
+    2.5021338599531404
    ]
   },
-  "chief_ray_height_worst_difference_mm": 0.00616464971427888,
+  "chief_ray_height_worst_difference_mm": 2.605381802567308e-05,
   "chief_ray_left_out_fields": [],
   "chief_ray_one_program_blocks_fields": [],
   "other_wavelengths": []

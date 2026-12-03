@@ -309,7 +309,11 @@ def test_a_stopped_field_without_a_wavefront_map_is_named():
             entry["rms_wavefront_waves_through"] = {"zemax": 0.332, "raycrafter": 0.333}
         return entry
 
-    results = {"fields": [field(0.0, True), field(1.0, False)], "prescription": []}
+    results = {
+        "fields": [field(0.0, True), field(1.0, False)],
+        "prescription": [],
+        "field_unit": "deg",
+    }
     (row,) = [r for r in wavefront_rows(results) if r["label"] == "RMS wavefront, every field"]
     assert "Wavefront Map" in row["note"] and "At 1," in row["note"]
     assert row["result"] == "fail"  # the operand's 0.30 against 0.333 at the unmapped field

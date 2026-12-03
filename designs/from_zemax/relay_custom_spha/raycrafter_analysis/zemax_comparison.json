@@ -1,8 +1,8 @@
 {
  "versions": {
   "optiland": "0.6.3",
-  "raycrafter": "0.0.9.dev90+g891febba6",
-  "raycrafter_commit": "891febba62eb7d63cfe1cb2fb96fd6af7381904f"
+  "raycrafter": "0.0.9.dev109+gabb335d7b",
+  "raycrafter_commit": "abb335d7b768ac63ffcb3e2b01f0c963ef998d0d"
  },
  "raycrafter_branch": "dev (not the release on PyPI)",
  "import_notes": [
@@ -34,6 +34,9 @@
   },
   "f_number": {
    "zemax": 125.69985056822627,
+   "zemax_basis": "image_space",
+   "zemax_image_space": 125.69985056822627,
+   "zemax_working": 114.9517297281109,
    "raycrafter": 125.6999302561389
   },
   "fields": [

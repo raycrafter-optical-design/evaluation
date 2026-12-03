@@ -37,7 +37,7 @@
   <p class="lede">The galvo and scan lens of the TWINKLE excitation path on their own, compared with our own Zemax run. Optiland traces every ray at every galvo angle where Zemax does, to rounding error, and gives the same OPD. Its grid distortion and field curvature are wrong after the fold, and it refuses wavefronts with the galvo tilted. On the file as authored, with its galvo tilted, RayCrafter now keeps the scan line's bow (<a href="https://github.com/raycrafter-optical-design/raycrafter/issues/210">raycrafter #210</a>): its chief rays land within 1e-9 mm of Zemax's, and rays, distortion and field curvature agree across the field. Its RMS spot and RMS wavefront differ a little (Partial: up to 0.0008 waves in the galvo scan), as does its Strehl ratio (up to 0.008), and its MTF on the curved image (on a flat one it matches; the one-wavelength MTF, which failed, was fixed by <a href="https://github.com/raycrafter-optical-design/raycrafter/issues/174">raycrafter #174</a>). Its RMS spot radius against field agrees: the re-check of <a href="https://github.com/raycrafter-optical-design/raycrafter/issues/170">raycrafter #170</a>; the <a href="../../from_raycrafter/asphere_AL7560/HTML_summary/index.html">AL7560 asphere</a>, where it was 32 % high on the axis, now matches too.</p>
   <div class="meta">
     <span>optiland <b>0.6.3</b></span>
-    <span>RayCrafter dev <b>891febba</b></span>
+    <span>RayCrafter dev <b>abb335d7</b></span>
     <span>λ <b>0.92 µm</b></span>
     <span>Zemax <b>OpticStudio 22.2.1</b> (file)</span>
     <span>EPD <b>4.39 mm</b></span>
@@ -116,7 +116,7 @@
 <section id="verdict-raycrafter">
   <h2>RayCrafter against Zemax</h2>
   <div class="callout warn"><strong class="h">This is RayCrafter's development branch</strong>
-  <p>Tested at commit <a href="https://github.com/raycrafter-optical-design/raycrafter/commit/891febba62eb7d63cfe1cb2fb96fd6af7381904f">891febba</a> of <code>dev</code>, not the release on PyPI.</p></div>
+  <p>Tested at commit <a href="https://github.com/raycrafter-optical-design/raycrafter/commit/abb335d7b768ac63ffcb3e2b01f0c963ef998d0d">abb335d7</a> of <code>dev</code>, not the release on PyPI.</p></div>
   <div class="callout"><strong class="h">RayCrafter on this file as authored: nothing fails</strong>
   <p>The image surface is curved. See the table below (<a href="https://github.com/raycrafter-optical-design/raycrafter/issues/191">raycrafter #191</a>).</p></div>
   <h3>The image curved, as in the file</h3>
@@ -146,7 +146,7 @@
     <tr><td>Curved image, as in the file: Ray fan: pupil points with a ray in one program only, every field<span class="src">Light that one program lets through and the other stops: vignetting that differs</span></td><td class="num">0 %</td><td class="num">0 / 1 %</td><td><span class="chip ok">Match</span></td></tr>
     <tr><td>Curved image, as in the file: RMS spot against field</td><td class="num">0 %</td><td class="num">0.1 / 2 %</td><td><span class="chip ok">Match</span></td></tr>
     <tr><td>Curved image, as in the file: RMS wavefront against field</td><td class="num">0.000779 waves</td><td class="num">0.001 / 0.01 waves, or 1 % of Zemax&#x27;s if larger, to fail</td><td><span class="chip ok">Match</span></td></tr>
-    <tr><td>Curved image, as in the file: Strehl ratio, every field<span class="src">Against Zemax&#x27;s Huygens PSF, which prints three decimals and is itself a little above what Zemax&#x27;s own wavefront gives</span></td><td class="num">0.00351</td><td class="num">0.005 / 0.02</td><td><span class="chip ok">Match</span></td></tr>
+    <tr><td>Curved image, as in the file: Strehl ratio, every field<span class="src">RayCrafter&#x27;s Strehl ratio on the pixel grid of Zemax&#x27;s Huygens PSF, as Zemax reads its own (its largest pixel); Zemax&#x27;s prints three decimals</span></td><td class="num">0.003519</td><td class="num">0.005 / 0.02</td><td><span class="chip ok">Match</span></td></tr>
     <tr><td>Curved image, as in the file: MTF plot (one wavelength)</td><td class="num">0.007923</td><td class="num">0.005 / 0.02</td><td><span class="chip warn">Partial</span></td></tr>
     <tr><td>Curved image, as in the file: MTF plot (all wavelengths)</td><td class="num">0.007923</td><td class="num">0.005 / 0.02</td><td><span class="chip warn">Partial</span></td></tr>
     <tr><td>Curved image, as in the file: Distortion, f-tan and f-theta</td><td class="num">2.17e−08 percentage points</td><td class="num">0.005 / 0.05 percentage points</td><td><span class="chip ok">Match</span></td></tr>
@@ -166,7 +166,7 @@
     <tr><td>Galvo scan: RMS spot</td><td class="num">0.4369 %</td><td class="num">0.1 / 2 %</td><td><span class="chip warn">Partial</span></td></tr>
     <tr><td>Galvo scan: RMS wavefront</td><td class="num">0.001073 waves</td><td class="num">0.001 / 0.01 waves, or 1 % of Zemax&#x27;s if larger, to fail</td><td><span class="chip warn">Partial</span></td></tr>
     <tr><td>RMS wavefront against field</td><td class="num">0.001173 waves</td><td class="num">0.001 / 0.01 waves, or 1 % of Zemax&#x27;s if larger, to fail</td><td><span class="chip warn">Partial</span></td></tr>
-    <tr><td>Strehl ratio, every field<span class="src">Against Zemax&#x27;s Huygens PSF, which prints three decimals and is itself a little above what Zemax&#x27;s own wavefront gives</span></td><td class="num">0.007566</td><td class="num">0.005 / 0.02</td><td><span class="chip warn">Partial</span></td></tr>
+    <tr><td>Strehl ratio, every field<span class="src">RayCrafter&#x27;s Strehl ratio on the pixel grid of Zemax&#x27;s Huygens PSF, as Zemax reads its own (its largest pixel); Zemax&#x27;s prints three decimals</span></td><td class="num">0.007577</td><td class="num">0.005 / 0.02</td><td><span class="chip warn">Partial</span></td></tr>
   </tbody></table></div>
   <details class="drilldown"><summary>All 16 rows, matches included</summary>
   <div class="scroll"><table>
@@ -181,7 +181,7 @@
     <tr><td>Ray fan: pupil points with a ray in one program only, every field<span class="src">Light that one program lets through and the other stops: vignetting that differs</span></td><td class="num">0 %</td><td class="num">0 / 1 %</td><td><span class="chip ok">Match</span></td></tr>
     <tr><td>RMS spot against field</td><td class="num">0 %</td><td class="num">0.1 / 2 %</td><td><span class="chip ok">Match</span></td></tr>
     <tr><td>RMS wavefront against field</td><td class="num">0.001173 waves</td><td class="num">0.001 / 0.01 waves, or 1 % of Zemax&#x27;s if larger, to fail</td><td><span class="chip warn">Partial</span></td></tr>
-    <tr><td>Strehl ratio, every field<span class="src">Against Zemax&#x27;s Huygens PSF, which prints three decimals and is itself a little above what Zemax&#x27;s own wavefront gives</span></td><td class="num">0.007566</td><td class="num">0.005 / 0.02</td><td><span class="chip warn">Partial</span></td></tr>
+    <tr><td>Strehl ratio, every field<span class="src">RayCrafter&#x27;s Strehl ratio on the pixel grid of Zemax&#x27;s Huygens PSF, as Zemax reads its own (its largest pixel); Zemax&#x27;s prints three decimals</span></td><td class="num">0.007577</td><td class="num">0.005 / 0.02</td><td><span class="chip warn">Partial</span></td></tr>
     <tr><td>MTF plot (one wavelength)</td><td class="num">0.003281</td><td class="num">0.005 / 0.02</td><td><span class="chip ok">Match</span></td></tr>
     <tr><td>MTF plot (all wavelengths)</td><td class="num">0.003281</td><td class="num">0.005 / 0.02</td><td><span class="chip ok">Match</span></td></tr>
     <tr><td>Distortion, f-tan and f-theta</td><td class="num">2.06e−08 percentage points</td><td class="num">0.005 / 0.05 percentage points</td><td><span class="chip ok">Match</span></td></tr>
@@ -190,8 +190,10 @@
     <tr><td>Field curvature, change from the axis</td><td class="num">1.99e−05 mm</td><td class="num">0.01 / 0.1 mm</td><td><span class="chip ok">Match</span></td></tr>
   </tbody></table></div>
   </details>
+
   <details><summary>What RayCrafter said when it imported the file</summary><ul><li>3 lens(es) are not in the catalogue and were named &quot;Imported lens N&quot;.</li><li>The fold mirror at surface 4 has no aperture, only a semi-diameter of 3.13338 mm, at which Zemax does not block rays. It is round and was enlarged to 6.7 mm across so that none of the file&#x27;s own rays is blocked.</li></ul></details>
 </section>
+
 
 <section id="optiland-galvo">
   <h2>Optiland: galvo scan</h2>

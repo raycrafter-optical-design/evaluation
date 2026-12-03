@@ -1,8 +1,8 @@
 {
  "versions": {
   "optiland": "0.6.3",
-  "raycrafter": "0.0.9.dev90+g891febba6",
-  "raycrafter_commit": "891febba62eb7d63cfe1cb2fb96fd6af7381904f",
+  "raycrafter": "0.0.9.dev109+gabb335d7b",
+  "raycrafter_commit": "abb335d7b768ac63ffcb3e2b01f0c963ef998d0d",
   "zospy": "2.2.0",
   "opticstudio": "24.1.3"
  },
@@ -148,8 +148,8 @@
     "raycrafter": -1.7030248558149995e-14
    },
    "light_through": {
-    "zemax_rays_through": 469,
-    "zemax_rays_traced": 469,
+    "zemax_rays_through": 27937,
+    "zemax_rays_traced": 27937,
     "raycrafter_pattern_rays_through": 127,
     "raycrafter_pattern_size": 127,
     "raycrafter_pattern_refitted": false,
@@ -167,8 +167,8 @@
     "zemax": 0.0019319726677315921,
     "raycrafter": 0.0019319726677331289
    },
-   "zemax_own_rays_rms_spot_mm": 0.001990541584393517,
-   "zemax_ray_rings": 12,
+   "zemax_own_rays_rms_spot_mm": 0.0019329106209731604,
+   "zemax_ray_rings": 96,
    "raycrafter_fine_rms_spot_mm": 0.0019319726677333498,
    "raycrafter_fine_rms_pattern": "quadrature",
    "ray_fan_worst_difference_mm": 6.499184870834007e-14,
@@ -335,8 +335,25 @@
    },
    "strehl": {
     "zemax": 0.991,
-    "raycrafter": 0.9911595867590254
+    "pixel_um": 2.5,
+    "exit_pupil_position_mm": 39.059353741284696,
+    "raycrafter": 0.9911595867590309,
+    "raycrafter_peak": 0.9911595867590234,
+    "grid_difference_as_is": 0.005985296565155895,
+    "grid_difference_reversed": 0.005319148317021016,
+    "raycrafter_on_grid_reversed": 0.9911217682608,
+    "zemax_huygens_grid_peak": 0.990737272118,
+    "zemax_wavefront_map_strehl": 0.9911225379142123,
+    "same_wavefront_map_elsewhere": [
+     {
+      "design": "fold_one_up",
+      "zemax_huygens": 0.991,
+      "exit_pupil_position_mm": 39.059353741280525
+     }
+    ],
+    "zemax_fft_psf_peak": 0.99118998218
    },
+   "pupil_mapping_residual": 0.0012293071922194919,
    "mtf": {
     "tangential": 0.001261761073322737,
     "frequencies_compared": 100,
@@ -364,22 +381,22 @@
     "zemax": 65,
     "raycrafter": 65,
     "differ": 0,
-    "zemax_all_traced": 244
+    "zemax_all_traced": 14663
    },
    "chief_ray_mm": {
     "zemax": -3.0741535605821895,
     "raycrafter": -3.074153560582271
    },
    "light_through": {
-    "zemax_rays_through": 225,
-    "zemax_rays_traced": 469,
+    "zemax_rays_through": 13274,
+    "zemax_rays_traced": 27937,
     "raycrafter_pattern_rays_through": 62,
     "raycrafter_pattern_size": 127,
     "raycrafter_pattern_refitted": false,
     "zemax_share": {
-     "estimate": 0.48126446759259267,
-     "low": 0.4523292824074075,
-     "high": 0.5090422453703705
+     "estimate": 0.47540193722571855,
+     "low": 0.4719477994942371,
+     "high": 0.47887415944794076
     },
     "raycrafter_vignetting_share": 0.475
    },
@@ -390,8 +407,13 @@
     "zemax": 0.08557517175054098,
     "raycrafter": 0.03395916618496819
    },
-   "zemax_own_rays_rms_spot_mm": 0.03397912349939392,
-   "zemax_ray_rings": 12,
+   "zemax_own_rays_rms_spot_mm": 0.03356955794572585,
+   "zemax_ray_rings": 96,
+   "raycrafter_at_zemax_pupil_points": {
+    "rays_through": 13274,
+    "disagree": 0,
+    "rms_mm": 0.03356955794572798
+   },
    "raycrafter_fine_rms_spot_mm": 0.03357086099732836,
    "raycrafter_fine_rms_pattern": "grid",
    "ray_fan_worst_difference_mm": 8.436307208370408e-14,
@@ -562,8 +584,19 @@
    },
    "strehl": {
     "zemax": 0.157,
-    "raycrafter": 0.20121928297742603
+    "pixel_um": 4.0,
+    "exit_pupil_position_mm": 39.059353741284696,
+    "raycrafter": 0.23813462212804573,
+    "raycrafter_peak": 0.23828496850482733,
+    "grid_difference_as_is": 0.08288026696224837,
+    "grid_difference_reversed": 0.005543772227686539,
+    "raycrafter_on_grid_reversed": 0.15809470017235666,
+    "zemax_huygens_grid_peak": 0.156881009645,
+    "zemax_wavefront_map_strehl": 0.20938236980280478,
+    "same_wavefront_map_elsewhere": [],
+    "zemax_fft_psf_peak": 0.211007649119
    },
+   "pupil_mapping_residual": 0.009330655203683997,
    "mtf": {
     "tangential": 0.015319591450084935,
     "frequencies_compared": 100,

@@ -109,6 +109,79 @@ def fft_psf_strehl(path: Path) -> float | None:
     return float(found.group(1)) if found else None
 
 
+def huygens_pixel_um(path: Path) -> float:
+    """The pixel size (um) of a ``huygens_psf.txt``'s grid ("Data spacing is 4.000 um")."""
+    found = re.search(r"Data spacing is\s*([\d.]+)\s*µm", path.read_text(encoding="utf-8"))
+    if not found:
+        raise ValueError(f"no data spacing in {path}")
+    return float(found.group(1))
+
+
+def fft_psf_peak(path: Path) -> float:
+    """The largest value of an ``fft_psf_grid.csv`` (Zemax's FFT PSF), read as a Strehl ratio.
+
+    ``fft_psf.txt`` prints no Strehl ratio, and says only "Values are not normalized". The scale
+    is such that a diffraction-limited PSF peaks at 1: on the axis of every design with an FFT
+    PSF, where the wavefront is nearly perfect, the largest value is within 0.0002 of the peak
+    computed from Zemax's own Wavefront Map (``wavefront_map_strehl``), and equal to its
+    Huygens Strehl ratio to the three decimals that prints. What this cannot be is an exact
+    Strehl ratio: Zemax gives no unaberrated PSF of the same sampling to divide by, so the scale
+    is read off the axis, and the peak is a pixel of the 256 x 256 grid (2 um), which can sit
+    below the true peak: the tilted fields differ from the map's peak by 0.0007 on a Strehl of
+    0.09 and by 0.0016 on 0.21.
+    """
+    return float(np.nanmax(grid(path)))
+
+
+def wavefront_map_strehl(path: Path, padding: int = 512) -> float:
+    """The Strehl ratio of a ``wavefront_map_grid.csv`` (Zemax's Wavefront Map, in waves), the
+    peak of the diffraction image of the pupil with that phase and a uniform amplitude.
+
+    The map is referenced to the chief ray, so it keeps the tilt, and the peak is searched over
+    the image: the pupil is zero-padded to ``padding`` pixels square, and the largest value of
+    its FFT, divided by what a perfect wavefront gives, is the Strehl ratio. Points outside the
+    pupil are NaN. Raises ``ValueError`` where the map holds no light.
+    """
+    values = grid(path)
+    inside = np.isfinite(values)
+    if not inside.any():
+        raise ValueError(f"no wavefront in {path}")
+    amplitude = np.where(inside, np.exp(2j * np.pi * np.where(inside, values, 0.0)), 0.0)
+    image = np.abs(np.fft.fft2(amplitude, s=(padding, padding))) ** 2
+    return float(image.max() / inside.sum() ** 2)
+
+
+def wavefront_map_has_light(path: Path) -> bool:
+    """Whether a ``wavefront_map_grid.csv`` has any point inside the pupil (a field whose rays
+    are all stopped has a map of NaN only)."""
+    return bool(np.isfinite(grid(path)).any())
+
+
+def pupil_mapping_residual(rays: dict[str, np.ndarray]) -> float:
+    """How far Zemax's pupil mapping departs from a plane: the largest residual of a plane fit
+    of the direction cosines L and M at the image on the pupil coordinates (px, py), over half
+    the range of that cosine, for the rays that get through (evaluation #86).
+
+    Zemax's FFT MTF takes the pupil index as linear in the direction cosine, so a field where
+    this is over ``tolerances.PUPIL_MAPPING_UNEVEN`` (0.005) is one where that method is not
+    exact. Returns NaN if too few rays get through.
+    """
+    kept = (rays["vignetteCode"] == 0) & np.isfinite(rays["L"]) & np.isfinite(rays["M"])
+    if kept.sum() < 4:
+        return float("nan")
+    px, py = rays["px"][kept], rays["py"][kept]
+    matrix = np.column_stack([np.ones_like(px), px, py])
+    worst = 0.0
+    for name in ("L", "M"):
+        values = rays[name][kept]
+        half_range = (values.max() - values.min()) / 2
+        if half_range <= 0:
+            continue
+        coefficients, *_ = np.linalg.lstsq(matrix, values, rcond=None)
+        worst = max(worst, float(np.abs(values - matrix @ coefficients).max() / half_range))
+    return worst
+
+
 def seidel_totals(path: Path) -> np.ndarray:
     """Zemax's total S1 to S5 of a ``seidel.txt`` (six decimals)."""
     line = re.search(r"(?m)^TOT\s+(.*)$", path.read_text(encoding="utf-8")).group(1)

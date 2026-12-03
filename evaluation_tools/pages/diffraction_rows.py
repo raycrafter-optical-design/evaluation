@@ -1,0 +1,330 @@
+"""Verdict rows for the MTF and the Strehl ratio that depend on what Zemax's own output says about
+how far it can be trusted as a reference (evaluation #84 and #86).
+
+* **MTF** (``mtf_row_by_field``): Zemax's FFT MTF takes the pupil index as linear in the direction
+  cosine. Where Zemax's own rays at the image say that is not so (``pupil_mapping_residual``,
+  over ``tolerances.PUPIL_MAPPING_UNEVEN``), a difference beyond the Fail threshold is Partial,
+  with the cause and the number, until a Zemax Huygens MTF exists. The threshold is fixed: a
+  tolerance that grew with the departure would hide a difference the FFT method does not explain.
+* **Strehl ratio** (``strehl_rows``): at a field where Zemax reports a positive exit pupil
+  position and its Huygens PSF is reproduced by RayCrafter's with the reference sphere reversed,
+  the row is "not comparable", and the page explains why (``strehl_explanation_html``).
+"""
+
+from __future__ import annotations
+
+import html
+import math
+
+from evaluation_tools.differences import largest, worst_absolute
+from evaluation_tools.pages import tolerances
+from evaluation_tools.pages.rows import failed, row, status_of
+
+ORDER = {"match": 0, "partial": 1, "fail": 2}
+ISSUE_MTF = "https://github.com/raycrafter-optical-design/evaluation/issues/86"
+ISSUE_STREHL = "https://github.com/raycrafter-optical-design/evaluation/issues/84"
+UNEVEN_PUPIL_NOTE = (
+    "Partial, not Fail, at {fields}: Zemax's FFT MTF takes the pupil index as linear in the "
+    "direction cosine, and Zemax's own rays at the image depart from that by {residuals} (more "
+    f"than {tolerances.PUPIL_MAPPING_UNEVEN:g}; a plane fit of L and M on px, py, over half their "
+    "range). The difference from the FFT MTF there is {differences}. Zemax's Huygens MTF, which "
+    f"makes no such assumption, is the comparison to make (evaluation #86, {ISSUE_MTF}); it is "
+    "not in Zemax's output yet. Not a tolerance that grows with the departure: the difference "
+    "stays in the row"
+)
+
+
+def mtf_row_by_field(label: str, per_field: list[dict], note: str = "") -> dict:
+    """An MTF row, judged field by field.
+
+    Parameters
+    ----------
+    label : str
+        The row's label.
+    per_field : list of dict
+        For every field: ``field`` (its name, as the page shows it), ``difference`` (the largest
+        MTF difference from Zemax's FFT MTF, tangential or sagittal) and ``residual`` (Zemax's
+        ``pupil_mapping_residual`` there; NaN or absent if unknown).
+    note : str
+        The row's note.
+
+    Returns
+    -------
+    dict
+        A verdict row against ``tolerances.MTF`` whose result is the worst of its fields', where
+        a field that would Fail but has an uneven pupil mapping is Partial.
+    """
+    result = row(label, largest(entry["difference"] for entry in per_field), tolerances.MTF, note)
+    statuses, softened = [], []
+    for entry in per_field:
+        status = status_of(entry["difference"], tolerances.MTF)
+        residual = entry.get("residual", math.nan)
+        if (
+            status == "fail"
+            and math.isfinite(entry["difference"])  # no number at all stays a Fail
+            and residual > tolerances.PUPIL_MAPPING_UNEVEN
+        ):
+            status = "partial"
+            softened.append(entry)
+        statuses.append(status)
+    result["result"] = max(statuses, key=ORDER.__getitem__)
+    if softened:
+        explanation = UNEVEN_PUPIL_NOTE.format(
+            fields=", ".join(entry["field"] for entry in softened),
+            residuals=", ".join(f"{entry['residual']:.3f}" for entry in softened),
+            differences=", ".join(f"{entry['difference']:.3f}" for entry in softened),
+        )
+        result["note"] = ". ".join(part for part in (note.rstrip("."), explanation) if part)
+    return result
+
+
+# ------------------------------------------------------------------------- Strehl ---
+def strehl_is_inconsistent(strehl: dict) -> bool:
+    """Whether Zemax's Huygens PSF at a field disagrees with Zemax's own wavefront.
+
+    True where Zemax's reported exit pupil position is positive and RayCrafter's PSF with the
+    reference sphere reversed reproduces Zemax's Huygens grid to within
+    ``tolerances.STREHL_SIGN_GRID_AGREES``, and better than with the sphere as it is by
+    ``tolerances.STREHL_SIGN_RATIO``. (A positive position with a far pupil gives the same grid
+    either way: nothing to tell, so the field is compared.)
+    """
+    as_is = strehl.get("grid_difference_as_is")
+    reversed_sphere = strehl.get("grid_difference_reversed")
+    if as_is is None or reversed_sphere is None:
+        return False
+    return (
+        (strehl.get("exit_pupil_position_mm") or 0.0) > 0
+        and reversed_sphere <= tolerances.STREHL_SIGN_GRID_AGREES
+        and as_is >= tolerances.STREHL_SIGN_RATIO * reversed_sphere
+    )
+
+
+def strehl_rows(
+    strehl_by_field: list[dict],
+    field_names: list[str],
+    note: str,
+    section: str = "",
+    declined_fails: bool = False,
+) -> list[dict]:
+    """The Strehl rows of a design: one verdict row for the fields that can be compared, and a row
+    with no verdict, "not comparable", for those where Zemax's Huygens PSF disagrees with its own
+    wavefront.
+
+    Parameters
+    ----------
+    strehl_by_field : list of dict
+        ``zemax`` (Huygens Strehl ratio) and ``raycrafter`` for each field that has both; an entry
+        RayCrafter declined has ``declined`` instead. Entries from ``strehl_evidence``.
+    field_names : list of str
+        The fields' names for the page, in the same order.
+    note : str
+        The note of the verdict row.
+    section : str
+        Where on the page the explanation is (an anchor), for the not-comparable row's note.
+    declined_fails : bool
+        Whether a field RayCrafter gives no Strehl ratio at (``declined``) fails the row, as it does
+        where Zemax's file was made in Zemax and RayCrafter must read it; else the caller says.
+
+    Returns
+    -------
+    list of dict
+        Empty if no field has a number from both programs and none is inconsistent. Rows with a
+        ``result`` of None are not scored (see ``raycrafter_page.build_design``).
+    """
+    inconsistent = [i for i, entry in enumerate(strehl_by_field) if strehl_is_inconsistent(entry)]
+    rows = []
+    comparable = [
+        entry
+        for i, entry in enumerate(strehl_by_field)
+        if i not in inconsistent and "raycrafter" in entry and "zemax" in entry
+    ]
+    if comparable:
+        rows.append(
+            row(
+                "Strehl ratio, "
+                + (
+                    "fields where Zemax's Huygens PSF is consistent"
+                    if inconsistent
+                    else "every field"
+                ),
+                worst_absolute(
+                    [entry["raycrafter"] for entry in comparable],
+                    [entry["zemax"] for entry in comparable],
+                ),
+                tolerances.STREHL,
+                note,
+            )
+        )
+    declined = [entry["declined"] for entry in strehl_by_field if "declined" in entry]
+    if declined_fails and declined:
+        rows.append(
+            failed(
+                "Strehl ratio, fields RayCrafter gives none at",
+                "none",
+                f"RayCrafter gives none at {len(declined)} of {len(strehl_by_field)} fields: "
+                f"“{declined[0]}”",
+            )
+        )
+    if inconsistent:
+        shown = "; ".join(
+            f"at {field_names[i]}: Zemax {strehl_by_field[i]['zemax']:.3f}, RayCrafter "
+            f"{strehl_by_field[i]['raycrafter']:.3f}, Zemax's own wavefront map "
+            f"{strehl_by_field[i].get('zemax_wavefront_map_strehl', math.nan):.3f}"
+            for i in inconsistent
+        )
+        rows.append(
+            {
+                "label": "Strehl ratio, fields where Zemax's Huygens PSF disagrees with its "
+                "own wavefront map",
+                "difference": "not comparable",
+                "tolerance": "",
+                "note": (
+                    "Zemax reports a positive exit pupil position and its Huygens PSF is "
+                    "summed over the reference sphere of the opposite sign to its own wavefront "
+                    f"map; the whole explanation, with the numbers, is in {section or 'the section below'}"
+                    f" ({ISSUE_STREHL}). {shown}"
+                ),
+                "result": None,
+            }
+        )
+    return rows
+
+
+def _number(value: float | None, decimals: int = 3) -> str:
+    """A number for a table cell; a dash where there is none."""
+    if value is None or (isinstance(value, float) and math.isnan(value)):
+        return "–"
+    return f"{value:.{decimals}f}"
+
+
+def strehl_explanation_html(
+    strehl_by_field: list[dict],
+    field_names: list[str],
+    unit_label: str,
+    anchor_suffix: str = "",
+) -> str:
+    """The section that explains, for each field, why its Strehl ratio is not comparable.
+
+    Shows, as Rob's decision on evaluation #84 asks: both Strehl ratios (Zemax's Huygens and
+    RayCrafter's, on Zemax's pixel grid), the Strehl ratio of Zemax's own wavefront map (and the
+    peak of its FFT PSF where it ran one), the sign test, and the other designs whose wavefront
+    map is the same but whose Huygens Strehl ratio is not. Empty if no field is inconsistent.
+
+    Parameters
+    ----------
+    strehl_by_field : list of dict
+        As for ``strehl_rows``.
+    field_names : list of str
+        The fields' names for the page.
+    unit_label : str
+        What a field is ("deg" or "mm"), for the table's heading.
+    anchor_suffix : str
+        Added to the section's anchor, where a page has more than one such section.
+    """
+    chosen = [i for i, entry in enumerate(strehl_by_field) if strehl_is_inconsistent(entry)]
+    if not chosen:
+        return ""
+    lines = []
+    for i in chosen:
+        entry = strehl_by_field[i]
+        lines.append(
+            "    <tr>"
+            f"<td>{html.escape(field_names[i])}</td>"
+            f'<td class="num">{_number(entry["exit_pupil_position_mm"], 2)}</td>'
+            f'<td class="num">{_number(entry["zemax"])}</td>'
+            f'<td class="num">{_number(entry["raycrafter"])}</td>'
+            f'<td class="num">{_number(entry.get("zemax_wavefront_map_strehl"), 4)}</td>'
+            f'<td class="num">{_number(entry.get("zemax_fft_psf_peak"), 4)}</td>'
+            f'<td class="num">{_number(entry["grid_difference_as_is"], 4)}</td>'
+            f'<td class="num">{_number(entry["grid_difference_reversed"], 4)}</td>'
+            "</tr>"
+        )
+    twins = [
+        (field_names[i], twin)
+        for i in chosen
+        for twin in strehl_by_field[i].get("same_wavefront_map_elsewhere", [])
+    ]
+    twin_items = "".join(
+        f"<li>{html.escape(name)}: <strong>{html.escape(twin['design'])}</strong> has the same "
+        f"wavefront map, and Zemax's Huygens Strehl ratio {twin['zemax_huygens']:.3f}, with its "
+        f"exit pupil position at {twin['exit_pupil_position_mm']:+.2f} mm.</li>"
+        for name, twin in twins
+    )
+    twin_block = (
+        "  <p><strong>Same wavefront, a different Strehl ratio.</strong> Zemax's Wavefront Map "
+        "is the same, to 1e-6 waves, in these designs, and the Huygens Strehl ratio is not:</p>\n"
+        f"  <ul>{twin_items}</ul>\n"
+        if twin_items
+        else ""
+    )
+    checks = [
+        f"{name}: FFT PSF peak {entry['zemax_fft_psf_peak']:.4f}, wavefront map "
+        f"{entry['zemax_wavefront_map_strehl']:.4f}, Huygens {entry['zemax']:.3f}"
+        for name, entry in zip(field_names, strehl_by_field)
+        if not strehl_is_inconsistent(entry)
+        and "zemax_fft_psf_peak" in entry
+        and "zemax_wavefront_map_strehl" in entry
+    ]
+    scale_check = "; ".join(checks) if checks else "no such field here has an FFT PSF"
+    gaps = [
+        (field_names[i], abs(strehl_by_field[i]["raycrafter"] - strehl_by_field[i][key]), label)
+        for i in chosen
+        for key, label in (
+            ("zemax_wavefront_map_strehl", "Zemax's wavefront map"),
+            ("zemax_fft_psf_peak", "Zemax's FFT PSF"),
+        )
+        if key in strehl_by_field[i]
+    ]
+    map_agreement = (
+        "RayCrafter's differs from "
+        + ", ".join(f"{label} by {gap:.3f} at {name}" for name, gap, label in gaps)
+        if gaps
+        else "Zemax gave no wavefront map here to compare with"
+    )
+    return f"""<section id="strehl-not-comparable{anchor_suffix}">
+  <h2>Strehl ratio: Zemax's Huygens PSF disagrees with Zemax's own wavefront map</h2>
+  <div class="callout warn"><strong class="h">Not comparable at these fields</strong>
+  <p>Where Zemax reports the exit pupil at a positive position, its Huygens PSF is the diffraction
+  image of a different wavefront from the one in its own Wavefront Map, and the Strehl ratio it
+  prints is not that of the wavefront it reports. RayCrafter's Strehl ratio is of the wavefront
+  Zemax's map shows ({map_agreement}). So the two Strehl ratios cannot be compared at these
+  fields. This is an
+  inconsistency inside Zemax's output; we do not claim to know that Zemax's code is wrong.
+  Decision of the project's owner, <a href="{ISSUE_STREHL}">evaluation #84</a>: the page must say
+  so in full, and it does here.</p></div>
+  <p>RayCrafter's Strehl ratio is read on the pixel grid of Zemax's Huygens PSF (its largest
+  pixel, as Zemax reads it). The grid differences are the largest difference of relative intensity
+  over the 128 x 128 pixels, RayCrafter's PSF against Zemax's: once with the reference sphere of
+  the exit pupil as RayCrafter has it and as Zemax's own Wavefront Map and OPD have it, and once
+  with the sphere's radius reversed (the one change; RayCrafter does the sum). Where the reversed
+  sphere reproduces Zemax's grid and the right one does not, Zemax's Huygens PSF used the opposite
+  sign.</p>
+  <div class="scroll"><table>
+  <thead><tr><th>Field ({html.escape(unit_label)})</th>
+  <th class="num">Zemax exit pupil position (mm)</th>
+  <th class="num">Strehl, Zemax Huygens</th>
+  <th class="num">Strehl, RayCrafter (Zemax's grid)</th>
+  <th class="num">Strehl of Zemax's own wavefront map</th>
+  <th class="num">Peak of Zemax's FFT PSF</th>
+  <th class="num">Grid difference, sphere as it is</th>
+  <th class="num">Grid difference, sphere reversed</th></tr></thead>
+  <tbody>
+{chr(10).join(lines)}
+  </tbody></table></div>
+{twin_block}  <p><strong>Zemax's FFT PSF.</strong> Its text prints no Strehl ratio and its values are "not
+  normalized". Read as a Strehl ratio, the largest value of its grid is on the scale where a
+  perfect wavefront peaks at 1, as the fields where nothing tells the two signs apart show
+  (nearly diffraction limited, so that the wavefront map's own Strehl ratio is known):
+  {scale_check}. That scale is read off those fields, not computed: Zemax gives no unaberrated
+  PSF of the same sampling. The peak is a pixel of the 256 x 256 grid, so it can sit a little
+  below the true peak. Where a column shows a dash, Zemax was not asked for the FFT PSF there, or
+  for a wavefront map.</p>
+  <p><strong>What is and is not shown.</strong> Shown: Zemax's Huygens grid is reproduced by
+  RayCrafter with the sphere reversed, and by nothing else we tried. Not shown: why Zemax's
+  Huygens PSF uses the sign it does, and why the Strehl ratio of Zemax's wavefront map (or its FFT
+  PSF) differs from RayCrafter's by what the table gives (the programs sum the light differently:
+  Zemax's FFT takes plane waves, RayCrafter and Zemax's Huygens PSF sum the wavelets of the
+  reference sphere).</p>
+</section>
+
+"""

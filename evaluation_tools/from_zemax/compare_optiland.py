@@ -107,22 +107,36 @@ def ray_differences(
     }
 
 
-def area_weighted_rms(rays: dict[str, np.ndarray]) -> float:
-    """RMS spot radius (mm) about the centroid of hexapolar rays, each weighed by the area of
-    the pupil it stands for, every ray counted (as Zemax's operands do).
+def hexapolar_weights(px: np.ndarray, py: np.ndarray) -> np.ndarray:
+    """The share of the pupil's area that each point of a hexapolar pattern stands for.
 
     Ring k of n stands for the annulus from (k - 1/2)/n to (k + 1/2)/n, shared by its 6k rays;
-    the outer ring has half of one, the centre the disc inside 1/(2n). Good to about 1% for a
-    smooth spot, which is enough to tell whether two numbers of Zemax agree.
+    the outer ring has half of one, the centre the disc inside 1/(2n). The weights add up to 1.
     """
-    radius = np.hypot(rays["px"], rays["py"])
+    radius = np.hypot(px, py)
     rings = int(round(1 / np.min(radius[radius > 0])))
     ring = np.rint(radius * rings).astype(int)
     outer = np.minimum((ring + 0.5) / rings, 1.0) ** 2
     inner = np.maximum((ring - 0.5) / rings, 0.0) ** 2
     weight = (outer - inner) / np.maximum(6 * ring, 1)
-    weight = weight / weight.sum()
+    return weight / weight.sum()
+
+
+def area_weighted_rms(rays: dict[str, np.ndarray], keep: np.ndarray | None = None) -> float:
+    """RMS spot radius (mm) about the centroid of hexapolar rays, each weighed by the area of
+    the pupil it stands for (``hexapolar_weights``).
+
+    Every ray is counted (as Zemax's operands do) unless ``keep`` (a boolean for each ray) picks
+    those that get through. The weights are those of the whole pattern, so that a pattern whose
+    inner rings are stopped (a field where a rim cuts the middle of the cone) keeps its rings.
+    Good to about 1% for a smooth spot, which is enough to tell whether two numbers of Zemax
+    agree.
+    """
+    weight = hexapolar_weights(rays["px"], rays["py"])
     x, y = rays["X"], rays["Y"]
+    if keep is not None:
+        weight, x, y = weight[keep], x[keep], y[keep]
+        weight = weight / weight.sum()
     return float(np.sqrt(weight @ ((x - weight @ x) ** 2 + (y - weight @ y) ** 2)))
 
 

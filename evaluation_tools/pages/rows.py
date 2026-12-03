@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import html
 import math
 import re
 
@@ -171,3 +172,21 @@ def largest_of(entries: list[dict], key: str, skip_missing: bool = False) -> flo
     """The largest ``entry[key]`` of the entries that have it; NaN if none has, or if any is NaN
     (unless ``skip_missing``; see ``evaluation_tools.differences``)."""
     return largest((entry[key] for entry in entries if key in entry), skip_missing)
+
+
+def not_compared_html(rows: list[dict]) -> str:
+    """A callout for the rows that have no verdict (``result`` None), with their notes: what a
+    tool declines to give, or what cannot be compared."""
+    if not rows:
+        return ""
+    items = "".join(
+        f"<p><strong>{html.escape(entry['label'])}</strong>: {html.escape(entry['note'])}</p>"
+        for entry in rows
+    )
+    return f'  <div class="callout info"><strong class="h">Not compared</strong>{items}</div>'
+
+
+def not_given(label: str, note: str) -> dict:
+    """A row for something that gets no verdict, only the reason or the numbers: shown as "Not
+    compared" and not counted."""
+    return {"label": label, "difference": "none", "tolerance": "", "note": note, "result": None}

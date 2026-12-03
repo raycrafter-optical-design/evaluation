@@ -46,8 +46,12 @@ from raycrafter import Bench
 from evaluation_tools.designs import single_file
 from evaluation_tools.differences import largest_size, worst_absolute
 from evaluation_tools.from_raycrafter import folds
+from evaluation_tools.from_raycrafter.blocked_rays import through
+from evaluation_tools.from_raycrafter.spot_convergence import rms_spot_at_pupil_points
+from evaluation_tools.from_raycrafter.strehl_evidence import strehl_on_zemax_grid
 from evaluation_tools.from_zemax import zemax_reference as zemax
 from evaluation_tools.from_zemax.analyze_raycrafter import SETTINGS_FILE, widen_paraxial_lenses
+from evaluation_tools.from_zemax.compare_optiland import area_weighted_rms, hexapolar_weights
 from evaluation_tools.from_zemax.make_zemax_reference import FIELD_SCAN_POINTS
 from evaluation_tools.from_zemax.pupil_share import pupil_share
 from evaluation_tools.refraction import direction_before, sphere_normals
@@ -456,7 +460,9 @@ def compare_fields(bench: Bench, design_dir: Path, system: str | None = None) ->
         details = zemax.field_folder(design_dir, system, float(field), unit)
         entry: dict[str, Any] = {f"field_{unit}": float(field)}
         if float(number["field"]) in stopped_at_deg:
-            entry["with_apertures"] = spot_and_wavefront_with_apertures(bench, index, details)
+            entry["with_apertures"] = spot_and_wavefront_with_apertures(
+                bench, index, details, rays[number["field"]]
+            )
         fan = bench.ray_fan(index)
         if beyond_mm:
             pupil, theirs_mm = carried_fan(rays[number["field"]], float(field), beyond_mm)
@@ -472,6 +478,8 @@ def compare_fields(bench: Bench, design_dir: Path, system: str | None = None) ->
             fan.pupil, fan.tangential_error, pupil, theirs_um
         )
         if (details / "fft_mtf_curves.csv").exists():
+            # How uneven Zemax's own pupil mapping is, which its FFT MTF assumes is linear (#86).
+            entry["pupil_mapping_residual"] = zemax.pupil_mapping_residual(rays[number["field"]])
             theirs = zemax.curves(details / "fft_mtf_curves.csv")
             entry["mtf_worst_difference"] = compare_mtf(bench.mtf(index), theirs)
             if len(wavelengths_um) == 1:  # Zemax's MTF is of one wavelength
@@ -479,10 +487,10 @@ def compare_fields(bench: Bench, design_dir: Path, system: str | None = None) ->
                     bench.polychromatic_mtf(index), theirs
                 )
         if (details / "huygens_psf.txt").exists() and not refusal:
-            entry["strehl"] = {
-                "zemax_huygens": zemax.huygens_strehl(details / "huygens_psf.txt"),
-                "raycrafter": float(bench.psf(index).strehl),
-            }
+            # RayCrafter's PSF on Zemax's pixel grid, as Zemax reads its Strehl ratio (#84).
+            entry["strehl"] = strehl_on_zemax_grid(
+                bench, index, details, number["exit_pupil_position_mm"]
+            )
         result["fields"].append(entry)
     return result
 
@@ -500,24 +508,46 @@ def leave_out_stopped(scan: dict, scan_angles: np.ndarray, first_stopped_deg: fl
     scan["zemax"] = [math.nan if cut else value for value, cut in zip(scan["zemax"], beyond)]
 
 
-def spot_and_wavefront_with_apertures(bench: Bench, index: int, details: Path) -> dict:
-    """RMS spot and RMS wavefront at a field where Zemax's apertures stop rays, from that
-    field's own Spot Diagram (``spot.txt``) and Wavefront Map (``wavefront_map_grid.csv``).
+def spot_and_wavefront_with_apertures(
+    bench: Bench, index: int, details: Path, traced: dict[str, np.ndarray]
+) -> dict:
+    """RMS spot and RMS wavefront at a field where Zemax's apertures stop rays.
 
-    Both count only the light that gets through, as RayCrafter does. Where Zemax made none, the
-    name of the missing file is listed in ``zemax_missing`` and that quantity is left out.
+    Both count only the light that gets through, as RayCrafter does. The spot is compared with
+    Zemax's own rays that get through (``rays_at_image.csv``), which RayCrafter's rays are
+    launched at the pupil points of (raycrafter #231), not with Zemax's Spot Diagram: that one is
+    cut by the image surface's opening by a rule we cannot reproduce, and its operand is not.
+    The Spot Diagram's RMS is kept beside, as ``zemax_spot_diagram_mm``. The wavefront is
+    compared with Zemax's Wavefront Map (``wavefront_map_grid.csv``). Where Zemax made none, the
+    name of the missing file is listed in ``zemax_missing`` and that quantity is left out; a field
+    where Zemax's rays are all stopped has ``no_light_in_zemax``.
     """
     spot_path, map_path = details / "spot.txt", details / "wavefront_map_grid.csv"
     found: dict[str, Any] = {"zemax_missing": []}
-    if spot_path.exists():
+    kept = through(traced)
+    if kept.any():
+        at_points = rms_spot_at_pupil_points(
+            bench,
+            index,
+            traced["px"],
+            traced["py"],
+            hexapolar_weights(traced["px"], traced["py"]),
+            kept,
+        )
         found["rms_spot_mm"] = {
-            "zemax": zemax.spot_rms_mm(spot_path),
-            "raycrafter": float(bench.spots()[index].rms_radius),
+            "zemax": area_weighted_rms(traced, kept),
+            "raycrafter": at_points["rms_mm"] if at_points["rms_mm"] is not None else math.nan,
+            "points_through_in_one_program_only": at_points["disagree"],
+            "raycrafter_spot_diagram": float(bench.spots()[index].rms_radius),
         }
+        if spot_path.exists():
+            found["zemax_spot_diagram_mm"] = zemax.spot_rms_mm(spot_path)
     else:
-        found["zemax_missing"].append("spot.txt")
+        found["no_light_in_zemax"] = True
     psf_waves = bench.psf(index).rms_wavefront_waves
-    if map_path.exists():
+    if map_path.exists() and not zemax.wavefront_map_has_light(map_path):
+        found["no_light_in_zemax"] = True
+    elif map_path.exists():
         found["rms_wavefront_waves"] = {
             "zemax": zemax.wavefront_map_rms_waves(map_path),
             "raycrafter": float(psf_waves) if psf_waves is not None else math.nan,
