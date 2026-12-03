@@ -17,7 +17,6 @@
     <li><a href="#layout">System layout</a></li>
     <li><a href="#verdict-optiland">Optiland against Zemax</a></li>
     <li><a href="#verdict-raycrafter">RayCrafter against Zemax</a></li>
-    <li><a href="#zemax-run">How Zemax was run</a></li>
     <li><a href="#optiland-galvo">Optiland: galvo scan</a></li>
     <li><a href="#optiland-field-sweep">Optiland: field sweep, image curved as in the file</a></li>
     <li><a href="#optiland-field-sweep-flat-image">Optiland: field sweep, flat image</a></li>
@@ -26,6 +25,7 @@
     <li><a href="#stored-semi-diameters">Semi-diameters stored in the file</a></li>
     <li><a href="#semi-diameters">Semi-diameters, every automatic surface</a></li>
     <li><a href="#lens-data">Lens data</a></li>
+    <li><a href="#zemax-run">How Zemax was run</a></li>
     <li><a href="#reproduce">Reproduce</a></li>
   </ol>
 </nav>
@@ -196,23 +196,6 @@
   <details><summary>What RayCrafter said when it imported the file</summary><ul><li>3 lens(es) are not in the catalogue and were named &quot;Imported lens N&quot;.</li><li>The fold mirror at surface 4 has no aperture, only a semi-diameter of 3.13338 mm, at which Zemax does not block rays. It is round and was enlarged to 6.7 mm across so that none of the file&#x27;s own rays is blocked.</li></ul></details>
 </section>
 
-<section id="zemax-run">
-  <h2>How Zemax was run</h2>
-  <p>By <code>make_zemax_reference.py</code>, the same way for every design, on
-  2026-12-01.
-  What is asked for, and which tool each result tests, is in
-  <a href="https://github.com/raycrafter-optical-design/evaluation/blob/main/designs/from_zemax/twinkle_scan_lens/zemax_analyses.md">zemax_analyses.md</a>; every file is in
-  <a href="https://github.com/raycrafter-optical-design/evaluation/blob/main/designs/from_zemax/twinkle_scan_lens/Zemax_reference_output">Zemax_reference_output</a>.</p>
-  <div class="scroll"><table>
-  <thead><tr><th>System</th><th>What it is</th><th>Tests</th></tr></thead>
-  <tbody>
-    <tr><td>As authored</td><td>The file untouched, at every galvo angle</td><td>Optiland, RayCrafter</td></tr>
-    <tr><td>As authored, flat image</td><td>The same with a flat image surface</td><td>Optiland, RayCrafter (equivalent beams)</td></tr>
-    <tr><td>Field sweep, image curved as in the file</td><td>Galvo straight, the pupil on it, the beam tilted by Zemax fields</td><td>Optiland, RayCrafter</td></tr>
-    <tr><td>Field sweep, flat image</td><td>The same with a flat image surface</td><td>Optiland, RayCrafter</td></tr>
-  </tbody></table></div>
-</section>
-
 <section id="optiland-galvo">
   <h2>Optiland: galvo scan</h2>
   <p>The file exactly as authored. Open circles and black dots are Zemax, blue is Optiland.</p>
@@ -315,6 +298,23 @@
       <tr><td class="num">15</td><td>see Disatnce2 file</td><td>STANDARD</td><td class="num">-109.2</td><td class="num">-109.2</td><td class="num">-8.2</td><td class="mono">N-LAK22</td><td class="num">25.4 (fixed)</td><td class="num">25.4</td></tr>
       <tr><td class="num">16</td><td>AC508-200-B</td><td>STANDARD (stop)</td><td class="num">134</td><td class="num">134</td><td class="num">-93.9831</td><td class="mono"></td><td class="num">25.4 (fixed)</td><td class="num">25.4</td></tr>
       <tr><td class="num">17</td><td></td><td>STANDARD</td><td class="num">113.236</td><td class="num">113.236</td><td class="num">0</td><td class="mono"></td><td class="num">17.02</td><td class="num"></td></tr>
+  </tbody></table></div>
+</section>
+
+<section id="zemax-run">
+  <h2>How Zemax was run</h2>
+  <p>By <code>make_zemax_reference.py</code>, the same way for every design, on
+  2026-12-01.
+  What is asked for, and which tool each result tests, is in
+  <a href="https://github.com/raycrafter-optical-design/evaluation/blob/main/designs/from_zemax/twinkle_scan_lens/zemax_analyses.md">zemax_analyses.md</a>; every file is in
+  <a href="https://github.com/raycrafter-optical-design/evaluation/blob/main/designs/from_zemax/twinkle_scan_lens/Zemax_reference_output">Zemax_reference_output</a>.</p>
+  <div class="scroll"><table>
+  <thead><tr><th>System</th><th>What it is</th><th>Tests</th></tr></thead>
+  <tbody>
+    <tr><td>As authored</td><td>The file untouched, at every galvo angle</td><td>Optiland, RayCrafter</td></tr>
+    <tr><td>As authored, flat image</td><td>The same with a flat image surface</td><td>Optiland, RayCrafter (equivalent beams)</td></tr>
+    <tr><td>Field sweep, image curved as in the file</td><td>Galvo straight, the pupil on it, the beam tilted by Zemax fields</td><td>Optiland, RayCrafter</td></tr>
+    <tr><td>Field sweep, flat image</td><td>The same with a flat image surface</td><td>Optiland, RayCrafter</td></tr>
   </tbody></table></div>
 </section>
 

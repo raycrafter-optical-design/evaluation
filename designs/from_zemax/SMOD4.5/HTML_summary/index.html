@@ -159,20 +159,6 @@
   <details><summary>What RayCrafter said when it imported the file</summary><ul><li>Imported lens 1 has a 25.4 x 25.4 mm rectangular aperture; RayCrafter apertures are round, so the 25.4 mm circle inside it was used.</li><li>1 lens(es) are not in the catalogue and were named &quot;Imported lens N&quot;.</li><li>Each field angle was loaded at the primary wavelength, and each other wavelength as an on-axis field.</li><li>Paraxial f=+12.5 mm has no aperture in the file, so Zemax blocks no rays there. RayCrafter blocks rays outside the size the file draws it (20 mm across); some of the file&#x27;s rays reach 11.6 mm from the axis there, so RayCrafter blocks rays that Zemax lets through.</li><li>Surface 16 (&quot;enterance to flip cube&quot;) has a 38 mm round aperture in air; it was imported as an aperture 38 mm across, and none of the file&#x27;s rays reach its edge.</li><li>The file has Gaussian pupil apodization (factor 1): the beams are Gaussian, with a fill factor of 1.</li><li>Adjusted: Paraxial f=+12.5 mm widened from 20 to 50 mm: the file gives the ideal objective no aperture, so Zemax blocks no rays there, while RayCrafter would block them outside the 20 mm the file draws it</li></ul></details>
 </section>
 
-<section id="zemax-run">
-  <h2>How Zemax was run</h2>
-  <p>By <code>make_zemax_reference.py</code>, the same way for every design, on
-  2026-12-01.
-  What is asked for, and which tool each result tests, is in
-  <a href="https://github.com/raycrafter-optical-design/evaluation/blob/main/designs/from_zemax/SMOD4.5/zemax_analyses.md">zemax_analyses.md</a>; every file is in
-  <a href="https://github.com/raycrafter-optical-design/evaluation/blob/main/designs/from_zemax/SMOD4.5/Zemax_reference_output">Zemax_reference_output</a>.</p>
-  <div class="scroll"><table>
-  <thead><tr><th>System</th><th>What it is</th><th>Tests</th></tr></thead>
-  <tbody>
-    <tr><td>The file's own fields</td><td>The file untouched, at its own fields</td><td>Optiland, RayCrafter</td></tr>
-  </tbody></table></div>
-</section>
-
 <section id="optiland-own-fields">
   <h2>Optiland: the file's own fields</h2>
   <figure><div class="plate"><img src="../optiland_analysis/figs/zemax_own_fields_fields.png" alt="Against field angle. Blue: from Optiland&#x27;s rays and OPD with Zemax&#x27;s meaning. Orange: Optiland&#x27;s own analysis as it comes, where it differs."></div><figcaption>Against field angle. Blue: from Optiland&#x27;s rays and OPD with Zemax&#x27;s meaning. Orange: Optiland&#x27;s own analysis as it comes, where it differs.</figcaption></figure>
@@ -468,6 +454,20 @@
     <li><b>3. Ideal lens is not perfect off axis.</b> Its optical-path term is correct only for an on-axis point. This blocks RMS wavefront, Strehl, PSF and MTF for any design with a paraxial objective, and telecentric layouts fail outright. RayCrafter works around it for its own wavefront, Strehl and PSF, not for the MTF. <span class="chip bad">Open upstream</span> <span class="src">Upstream: <a href="https://github.com/optiland/optiland/issues/1248">#1248</a>, <a href="https://github.com/optiland/optiland/issues/1110">#1110</a> (exit pupil at infinity; closed after 0.6.3).</span></li>
     <li><b>4. Surface comments dropped on import.</b> Cosmetic; re-attached from the .ZMX for this page. <span class="chip warn">Worked around</span> <span class="src">Upstream: <a href="https://github.com/optiland/optiland/issues/1249">#1249</a> (filed as a feature request).</span></li>
   </ul>
+</section>
+
+<section id="zemax-run">
+  <h2>How Zemax was run</h2>
+  <p>By <code>make_zemax_reference.py</code>, the same way for every design, on
+  2026-12-01.
+  What is asked for, and which tool each result tests, is in
+  <a href="https://github.com/raycrafter-optical-design/evaluation/blob/main/designs/from_zemax/SMOD4.5/zemax_analyses.md">zemax_analyses.md</a>; every file is in
+  <a href="https://github.com/raycrafter-optical-design/evaluation/blob/main/designs/from_zemax/SMOD4.5/Zemax_reference_output">Zemax_reference_output</a>.</p>
+  <div class="scroll"><table>
+  <thead><tr><th>System</th><th>What it is</th><th>Tests</th></tr></thead>
+  <tbody>
+    <tr><td>The file's own fields</td><td>The file untouched, at its own fields</td><td>Optiland, RayCrafter</td></tr>
+  </tbody></table></div>
 </section>
 
 <section id="reproduce" style="border-bottom:0">

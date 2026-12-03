@@ -24,7 +24,7 @@ from evaluation_tools.pages.comparison import (
     verdict_rows_html,
     verdicts,
 )
-from evaluation_tools.pages.design_layout import move_layout_first
+from evaluation_tools.pages.design_layout import move_layout_first, move_section_before
 from evaluation_tools.pages.output import write_page
 from evaluation_tools.pages.upstream_links import link_upstream_issues
 
@@ -148,6 +148,6 @@ def build_design(design_dir: Path, write: bool = True) -> dict:
         .replace("$VERSIONS", versions_text(design, results, raycrafter))
         .replace("@@CHART_DATA@@", json.dumps(chart_data(results, digitised, raycrafter)))
     )
-    page = link_upstream_issues(page)
+    page = move_section_before(link_upstream_issues(page), "zemax-run", "reproduce")
     write_page((design_dir / "HTML_summary" / "index.html"), page)
     return entry

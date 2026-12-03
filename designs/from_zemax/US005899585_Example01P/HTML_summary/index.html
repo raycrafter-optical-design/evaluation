@@ -17,11 +17,11 @@
     <li><a href="#layout">System layout</a></li>
     <li><a href="#verdict-optiland">Optiland against Zemax</a></li>
     <li><a href="#verdict-raycrafter">RayCrafter against Zemax</a></li>
-    <li><a href="#zemax-run">How Zemax was run</a></li>
     <li><a href="#optiland-own-fields">Optiland: the file's own fields</a></li>
     <li><a href="#raycrafter-plots">RayCrafter: its own plots</a></li>
     <li><a href="#stored-semi-diameters">Semi-diameters stored in the file</a></li>
     <li><a href="#lens-data">Lens data</a></li>
+    <li><a href="#zemax-run">How Zemax was run</a></li>
     <li><a href="#reproduce">Reproduce</a></li>
   </ol>
 </nav>
@@ -139,20 +139,6 @@
   <details><summary>What RayCrafter said when it imported the file</summary><ul><li>The file has 3 configurations. Only configuration 1, the one its surfaces are saved in, was imported.</li><li>The file has a model glass (index 1.51633, Abbe number 64.1). Its index at other wavelengths is estimated from those two numbers, and may differ a little from Zemax&#x27;s.</li><li>The file has a model glass (index 1.70154, Abbe number 41.2). Its index at other wavelengths is estimated from those two numbers, and may differ a little from Zemax&#x27;s.</li><li>The file has a model glass (index 1.62299, Abbe number 58.2). Its index at other wavelengths is estimated from those two numbers, and may differ a little from Zemax&#x27;s.</li><li>The file has a model glass (index 1.76182, Abbe number 26.5). Its index at other wavelengths is estimated from those two numbers, and may differ a little from Zemax&#x27;s.</li><li>The file has a model glass (index 1.63854, Abbe number 55.4). Its index at other wavelengths is estimated from those two numbers, and may differ a little from Zemax&#x27;s.</li><li>The file has a model glass (index 1.66672, Abbe number 48.3). Its index at other wavelengths is estimated from those two numbers, and may differ a little from Zemax&#x27;s.</li><li>The file has a model glass (index 1.78472, Abbe number 25.7). Its index at other wavelengths is estimated from those two numbers, and may differ a little from Zemax&#x27;s.</li><li>The file has a model glass (index 1.58144, Abbe number 40.8). Its index at other wavelengths is estimated from those two numbers, and may differ a little from Zemax&#x27;s.</li><li>10 lens(es) are not in the catalogue and were named &quot;Imported lens N&quot;.</li><li>The file&#x27;s aperture is not an entrance pupil diameter; the beam is its paraxial entrance pupil, 8.548 mm across.</li><li>The file gives its fields as image heights, which were turned into beam angles: 15.12 mm is 28.476 deg, 21.6 mm is 38.306 deg.</li><li>Each field angle was loaded at the primary wavelength, and each other wavelength as an on-axis field.</li><li>Imported lens 1 has no aperture in the file, so Zemax blocks no rays there. RayCrafter blocks rays outside the size the file draws it (44.72 mm across); some of the file&#x27;s rays reach 23.0 mm from the axis there, so RayCrafter blocks rays that Zemax lets through.</li><li>Imported lens 2 has no aperture in the file, so Zemax blocks no rays there. RayCrafter blocks rays outside the size the file draws it (37.06 mm across); some of the file&#x27;s rays reach 19.4 mm from the axis there, so RayCrafter blocks rays that Zemax lets through.</li><li>Imported lens 3 has no aperture in the file, so Zemax blocks no rays there. RayCrafter blocks rays outside the size the file draws it (29.74 mm across); some of the file&#x27;s rays reach 15.0 mm from the axis there, so RayCrafter blocks rays that Zemax lets through.</li><li>Imported lens 4 has no aperture in the file, so Zemax blocks no rays there. RayCrafter blocks rays outside the size the file draws it (27.78 mm across); some of the file&#x27;s rays reach 15.0 mm from the axis there, so RayCrafter blocks rays that Zemax lets through.</li><li>Imported lens 8 has no aperture in the file, so Zemax blocks no rays there. RayCrafter blocks rays outside the size the file draws it (15.25 mm across); some of the file&#x27;s rays reach 8.3 mm from the axis there, so RayCrafter blocks rays that Zemax lets through.</li><li>The stop (surface 11) is in air and was imported as an aperture, the stop, 17.525 mm across (the stop&#x27;s size in the file).</li><li>The file&#x27;s real ray aiming is reproduced: each field is launched to fill the stop.</li></ul></details>
 </section>
 
-<section id="zemax-run">
-  <h2>How Zemax was run</h2>
-  <p>By <code>make_zemax_reference.py</code>, the same way for every design, on
-  2026-12-03.
-  What is asked for, and which tool each result tests, is in
-  <a href="https://github.com/raycrafter-optical-design/evaluation/blob/main/designs/from_zemax/US005899585_Example01P/zemax_analyses.md">zemax_analyses.md</a>; every file is in
-  <a href="https://github.com/raycrafter-optical-design/evaluation/blob/main/designs/from_zemax/US005899585_Example01P/Zemax_reference_output">Zemax_reference_output</a>.</p>
-  <div class="scroll"><table>
-  <thead><tr><th>System</th><th>What it is</th><th>Tests</th></tr></thead>
-  <tbody>
-    <tr><td>The file's own fields</td><td>The file untouched, at its own fields</td><td>Optiland, RayCrafter</td></tr>
-  </tbody></table></div>
-</section>
-
 <section id="optiland-own-fields">
   <h2>Optiland: the file's own fields</h2>
   <figure><div class="plate"><img src="../optiland_analysis/figs/zemax_own_fields_fields.png" alt="Against field angle. Blue: from Optiland&#x27;s rays and OPD with Zemax&#x27;s meaning. Orange: Optiland&#x27;s own analysis as it comes, where it differs."></div><figcaption>Against field angle. Blue: from Optiland&#x27;s rays and OPD with Zemax&#x27;s meaning. Orange: Optiland&#x27;s own analysis as it comes, where it differs.</figcaption></figure>
@@ -214,6 +200,20 @@
       <tr><td class="num">20</td><td></td><td>STANDARD</td><td class="num">-709.402</td><td class="num">-709.402</td><td class="num">2.77</td><td class="mono">___BLANK</td><td class="num">12.42 (fixed)</td><td class="num"></td></tr>
       <tr><td class="num">21</td><td></td><td>STANDARD</td><td class="num">-42.415</td><td class="num">-42.415</td><td class="num">37.7</td><td class="mono"></td><td class="num">12.42 (fixed)</td><td class="num"></td></tr>
       <tr><td class="num">22</td><td></td><td>STANDARD</td><td class="num">∞</td><td class="num">∞</td><td class="num">0</td><td class="mono"></td><td class="num">21.6 (fixed)</td><td class="num"></td></tr>
+  </tbody></table></div>
+</section>
+
+<section id="zemax-run">
+  <h2>How Zemax was run</h2>
+  <p>By <code>make_zemax_reference.py</code>, the same way for every design, on
+  2026-12-03.
+  What is asked for, and which tool each result tests, is in
+  <a href="https://github.com/raycrafter-optical-design/evaluation/blob/main/designs/from_zemax/US005899585_Example01P/zemax_analyses.md">zemax_analyses.md</a>; every file is in
+  <a href="https://github.com/raycrafter-optical-design/evaluation/blob/main/designs/from_zemax/US005899585_Example01P/Zemax_reference_output">Zemax_reference_output</a>.</p>
+  <div class="scroll"><table>
+  <thead><tr><th>System</th><th>What it is</th><th>Tests</th></tr></thead>
+  <tbody>
+    <tr><td>The file's own fields</td><td>The file untouched, at its own fields</td><td>Optiland, RayCrafter</td></tr>
   </tbody></table></div>
 </section>
 

@@ -39,3 +39,22 @@ def move_layout_first(body: str) -> str:
         cut = without.index(HEADER_END) + len(HEADER_END) + 1
         return without[:cut] + "\n" + block + without[cut:].lstrip("\n")
     return block + without
+
+
+def move_section_before(body: str, section_id: str, before_id: str) -> str:
+    """Move ``<section id="section_id">`` so that it comes just before ``<section id="before_id">``.
+
+    So that the sections of a page made from a template come in the same order as the pages made
+    in RayCrafter: the run's section on how Zemax was run goes before the reproduction. A page
+    without either section, or with a section that holds nested sections, is unchanged.
+    """
+    pattern = re.compile(rf'<section id="{re.escape(section_id)}"[^>]*>.*?</section>\n*', re.S)
+    match = pattern.search(body)
+    if match is None or match[0].count("<section") != 1:
+        return body
+    without = body[: match.start()] + body[match.end() :]
+    anchor = f'<section id="{before_id}"'
+    if without.count(anchor) != 1:
+        return body
+    cut = without.index(anchor)
+    return without[:cut] + match[0].rstrip("\n") + "\n\n" + without[cut:]

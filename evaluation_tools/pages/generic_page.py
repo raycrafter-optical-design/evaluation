@@ -28,7 +28,7 @@ from evaluation_tools.pages.comparison import (
     verdict_rows_html,
     verdicts,
 )
-from evaluation_tools.pages.design_layout import move_layout_first
+from evaluation_tools.pages.design_layout import move_layout_first, move_section_before
 from evaluation_tools.pages.output import write_page
 from evaluation_tools.pages.upstream_links import link_upstream_issues, upstream_links_html
 
@@ -181,6 +181,7 @@ def build_design(design_dir: Path, write: bool = True) -> dict:
         .replace("@@LENS_ROWS@@", lens_rows_html(results))
         .replace("@@SD_ROWS@@", semi_diameter_rows_html(results))
     )
+    body = move_section_before(body, "zemax-run", "reproduce")
     frame = FRAME_PATH.read_text(encoding="utf-8")
     page = (
         frame.replace("@@TITLE@@", html.escape(design["title"]))

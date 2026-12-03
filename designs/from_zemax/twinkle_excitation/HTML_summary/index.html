@@ -17,7 +17,6 @@
     <li><a href="#layout">System layout</a></li>
     <li><a href="#verdict-optiland">Optiland against Zemax</a></li>
     <li><a href="#verdict-raycrafter">RayCrafter against Zemax</a></li>
-    <li><a href="#zemax-run">How Zemax was run</a></li>
     <li><a href="#optiland-galvo">Optiland: galvo scan</a></li>
     <li><a href="#stored-semi-diameters">Semi-diameters stored in the file</a></li>
     <li><a href="#cmp-scan">Zemax angle scan: PSF width and focus shift</a></li>
@@ -25,6 +24,7 @@
     <li><a href="#issues">Optiland issues found</a></li>
     <li><a href="#semi-diameters">Semi-diameters, every automatic surface</a></li>
     <li><a href="#lens-data">Lens data</a></li>
+    <li><a href="#zemax-run">How Zemax was run</a></li>
     <li><a href="#reproduce">Reproduce</a></li>
   </ol>
 </nav>
@@ -122,20 +122,6 @@
 
 
   <details><summary>What RayCrafter said when it imported the file</summary><ul><li>5 lens(es) are not in the catalogue and were named &quot;Imported lens N&quot;.</li><li>Surface 1 (&quot;MEASURED: ~2.0mm beam&quot;) has a 2 mm round aperture in air at or in front of the source plane, narrower than the 4.39 mm beam. It clips the beam as it enters, so the beams were made 2 mm wide, as in Zemax.</li><li>The file&#x27;s 22 configurations turn the scanning mirror (surface 3) from -10 to 10 degrees; each angle became a field.</li><li>The scanning mirror&#x27;s beams pivot at the middle of its face; each beam also leaves a little sideways (in x), up to 7.11 degrees about the axis, as the mirror turns about an axis across its tilt; RayCrafter beams tilt in y only, so each keeps its angle to the axis but was turned into y. But the outline of another fold mirror after the mirror is not round about the axis, so results for the turned beams are approximate.</li><li>The scanning mirror is drawn and clips the beams at rest, not turned to each angle.</li><li>Surface 36 (&quot;Target is 2*2.5mm&quot;) has a 20 mm round aperture in air; it was imported as an aperture 20 mm across, and none of the file&#x27;s rays reach its edge.</li><li>The fold mirror at surface 4 has no aperture, only a semi-diameter of 3.1042 mm, at which Zemax does not block rays. It is round, 6.2084 mm across, which the file&#x27;s rays fit in.</li><li>The file&#x27;s stop is on this fold mirror (surface 21). Its beam is set by an entrance pupil diameter, with every field on axis at infinity and ray aiming off, so the stop&#x27;s place changes no ray; the stop is now on the first surface after the object.</li><li>Surfaces 34 and 35 (&quot;dichroic&quot;): a flat plate 1.1 mm thick, tilted 45 degrees about x and decentred -0.37 mm by SCBD and tilted back. It was imported untilted: the light on it is collimated (marginal rays within 0.031 degrees of the chief ray), so a flat plate adds no aberration (a tilted one would add at most 1.1e-05 waves of astigmatism, at most 49 degrees incidence) and only shifts each beam sideways by 0.365 mm, which RayCrafter does not model; the file&#x27;s own axis leaves its beams 0.78 mm off the axis behind the plate, which is not modelled either.</li></ul></details>
-</section>
-
-<section id="zemax-run">
-  <h2>How Zemax was run</h2>
-  <p>By <code>make_zemax_reference.py</code>, the same way for every design, on
-  2026-12-01.
-  What is asked for, and which tool each result tests, is in
-  <a href="https://github.com/raycrafter-optical-design/evaluation/blob/main/designs/from_zemax/twinkle_excitation/zemax_analyses.md">zemax_analyses.md</a>; every file is in
-  <a href="https://github.com/raycrafter-optical-design/evaluation/blob/main/designs/from_zemax/twinkle_excitation/Zemax_reference_output">Zemax_reference_output</a>.</p>
-  <div class="scroll"><table>
-  <thead><tr><th>System</th><th>What it is</th><th>Tests</th></tr></thead>
-  <tbody>
-    <tr><td>As authored</td><td>The file untouched, at every galvo angle</td><td>Optiland, RayCrafter</td></tr>
-  </tbody></table></div>
 </section>
 
 <section id="optiland-galvo">
@@ -260,6 +246,20 @@
       <tr><td class="num">37</td><td></td><td>PARAXIAL</td><td class="num">∞</td><td class="num">∞</td><td class="num">7.2</td><td class="mono"></td><td class="num">10.903</td><td class="num"></td></tr>
       <tr><td class="num">38</td><td></td><td>STANDARD</td><td class="num">∞</td><td class="num">∞</td><td class="num">0.0071</td><td class="mono"></td><td class="num">0.146</td><td class="num"></td></tr>
       <tr><td class="num">39</td><td></td><td>STANDARD</td><td class="num">∞</td><td class="num">∞</td><td class="num">0</td><td class="mono"></td><td class="num">0.14</td><td class="num"></td></tr>
+  </tbody></table></div>
+</section>
+
+<section id="zemax-run">
+  <h2>How Zemax was run</h2>
+  <p>By <code>make_zemax_reference.py</code>, the same way for every design, on
+  2026-12-01.
+  What is asked for, and which tool each result tests, is in
+  <a href="https://github.com/raycrafter-optical-design/evaluation/blob/main/designs/from_zemax/twinkle_excitation/zemax_analyses.md">zemax_analyses.md</a>; every file is in
+  <a href="https://github.com/raycrafter-optical-design/evaluation/blob/main/designs/from_zemax/twinkle_excitation/Zemax_reference_output">Zemax_reference_output</a>.</p>
+  <div class="scroll"><table>
+  <thead><tr><th>System</th><th>What it is</th><th>Tests</th></tr></thead>
+  <tbody>
+    <tr><td>As authored</td><td>The file untouched, at every galvo angle</td><td>Optiland, RayCrafter</td></tr>
   </tbody></table></div>
 </section>
 
