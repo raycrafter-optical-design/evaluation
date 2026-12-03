@@ -1,0 +1,18 @@
+{
+ "name": "4f_scan_system",
+ "title": "4f scan system (RayCrafter's example)",
+ "summary": "RayCrafter's Help > Examples > 4f scan system: a scanner, a Plossl scan lens of two AC254-100-A and an ACT508-250-A tube lens turned round, with a 4 mm beam at 555 nm and fields 0, 2.5 and 5 degrees. The light leaves collimated.",
+ "tests": "Grid distortion of a system whose output is collimated (raycrafter #124): RayCrafter measures it on the leaving angles and ticks Afocal Image Space, so Zemax should give the same, not the 558 % RayCrafter once gave on the image plane.",
+ "raycrafter_issues": [
+  124
+ ],
+ "raycrafter_project": "4f_scan_system.raycrafter",
+ "zmx": "4f_scan_system.zmx",
+ "wavelengths_um": [
+  0.555
+ ],
+ "export_leaves_out": [
+  "- which lenses form an assembly (they come back as separate lenses)",
+  "- the back aperture mark"
+ ]
+}
