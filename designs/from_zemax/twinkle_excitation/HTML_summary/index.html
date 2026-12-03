@@ -31,11 +31,12 @@
 
 <main>
 <header class="top">
-  <p class="eyebrow">Optiland vs Zemax</p>
-  <h1>TWINKLE excitation path: Optiland against Zemax</h1>
-  <p class="lede">The full excitation path of the TWINKLE two-photon microscope, compared with our own Zemax run at all 22 galvo angles: galvo, relay, scan lens, tube lens, three fold mirrors, a tilted dichroic plate and an ideal objective. With our preparation of the file, Optiland traces every ray as Zemax does (to 1e-13 mm), stops the same rays at the 1 mm aperture, and gives Zemax's RMS spot through focus. It refuses the wavefront, so the PSF, Strehl ratio and widths the authors judged the design by cannot be compared. RayCrafter (dev) refuses the file.</p>
+  <p class="eyebrow">Optiland and RayCrafter (dev) vs Zemax</p>
+  <h1>TWINKLE excitation path: Optiland and RayCrafter (dev) against Zemax</h1>
+  <p class="lede">The full excitation path of the TWINKLE two-photon microscope, compared with our own Zemax run at all 22 galvo angles: galvo, relay, scan lens, tube lens, three fold mirrors, a tilted dichroic plate and an ideal objective. With our preparation of the file, Optiland traces every ray as Zemax does (to 1e-13 mm), stops the same rays at the 1 mm aperture, and gives Zemax's RMS spot through focus. It refuses the wavefront, so the PSF, Strehl ratio and widths the authors judged the design by cannot be compared. RayCrafter (dev) now loads the file as authored, one beam per galvo angle. Its chief rays land within about 1 µm of Zemax's distance from the axis, but it gives no chief ray at -10 degrees, and its RMS spot and RMS wavefront are well below Zemax's at every angle (up to 60 % and 0.042 waves apart).</p>
   <div class="meta">
     <span>optiland <b>0.6.3</b></span>
+    <span>RayCrafter dev <b>c57cb19a</b></span>
     <span>λ <b>0.92 µm</b></span>
     <span>Zemax <b>OpticStudio 22.2.1</b> (file)</span>
     <span>EPD <b>4.39 mm</b></span>
@@ -45,7 +46,7 @@
   </div>
 </header>
 
-<section id="not-working" style="padding-block:1.4rem .4rem;border-bottom:0"><div class="callout"><strong class="h">Not working on this page</strong><ul><li><b>Wavefront, PSF, Strehl and FWHM.</b> Optiland refuses to compute them on tilted or multi-fold systems, so Zemax's PSF plots cannot be compared. <i>Cause: Optiland's paraxial engine (issue 8; upstream roadmap #865).</i> <span class="src">Upstream: <a href="https://github.com/optiland/optiland/issues/865">#865</a> (roadmap, with our comment), <a href="https://github.com/optiland/optiland/issues/1210">#1210</a>.</span></li><li><b>Optiland's 3D viewer.</b> Shows only the first leg of the path and misplaces elements. <i>Cause: not located (issue 10).</i> <span class="src">Upstream: not yet filed.</span></li><li><b>Galvo angles and tilted surfaces on import.</b> Only configuration 1 loads and the tilted dichroic is ignored unless our workaround rewrites the file first. Anything loading these files without the workaround is silently wrong. <i>Cause: Optiland's Zemax reader silently drops them (issues 5 to 7).</i> <span class="src">Upstream: <a href="https://github.com/optiland/optiland/issues/1247">#1247</a>.</span></li></ul></div></section>
+<section id="not-working" style="padding-block:1.4rem .4rem;border-bottom:0"><div class="callout"><strong class="h">Not working on this page</strong><ul><li><b>RayCrafter: the galvo scan as authored.</b> At -10 degrees no chief ray reaches the image. At every other angle the RMS spot is about half of Zemax's and the RMS wavefront several times smaller (0.006 against 0.046 waves at 6 degrees); the chief ray's distance from the axis agrees to about 1 µm, but not its x (the scan line's bow, as on the scan lens page). <i>Cause: Not located. RayCrafter's import notes say it draws the scanning mirror at rest (so it clips the beams there), turns each beam into y, and imports the tilted dichroic plate untilted. See <a href="https://github.com/raycrafter-optical-design/raycrafter/issues/175">raycrafter #175</a> and <a href="https://github.com/raycrafter-optical-design/raycrafter/issues/210">raycrafter #210</a>.</i> </li><li><b>Wavefront, PSF, Strehl and FWHM.</b> Optiland refuses to compute them on tilted or multi-fold systems, so Zemax's PSF plots cannot be compared. <i>Cause: Optiland's paraxial engine (issue 8; upstream roadmap #865).</i> <span class="src">Upstream: <a href="https://github.com/optiland/optiland/issues/865">#865</a> (roadmap, with our comment), <a href="https://github.com/optiland/optiland/issues/1210">#1210</a>.</span></li><li><b>Optiland's 3D viewer.</b> Shows only the first leg of the path and misplaces elements. <i>Cause: not located (issue 10).</i> <span class="src">Upstream: not yet filed.</span></li><li><b>Galvo angles and tilted surfaces on import.</b> Only configuration 1 loads and the tilted dichroic is ignored unless our workaround rewrites the file first. Anything loading these files without the workaround is silently wrong. <i>Cause: Optiland's Zemax reader silently drops them (issues 5 to 7).</i> <span class="src">Upstream: <a href="https://github.com/optiland/optiland/issues/1247">#1247</a>.</span></li></ul></div></section>
 
 <section id="verdict-optiland">
   <h2>Optiland against Zemax</h2>
@@ -73,7 +74,21 @@
 
 <section id="verdict-raycrafter">
   <h2>RayCrafter against Zemax</h2>
-  <p>Not compared: RayCrafter's development branch refuses this file (see the box at the top of the page).</p>
+  <div class="callout warn"><strong class="h">This is RayCrafter's development branch</strong>
+  <p>Tested at commit <a href="https://github.com/raycrafter-optical-design/raycrafter/commit/c57cb19aca967fd7ead9e135c53acdd9ac7c197f">c57cb19a</a> of <code>dev</code>, not the release on PyPI.</p></div>
+  <h3>The file as authored</h3>
+  <div class="tally"><div><b style="color:var(--ok)">0</b><span>matching</span></div><div><b style="color:var(--warn)">0</b><span>partial</span></div><div><b style="color:var(--bad)">4</b><span>failing</span></div></div>
+  <div class="scroll"><table>
+  <thead><tr><th>Quantity</th><th class="num">Largest difference from Zemax</th><th class="num">Match / partial within</th><th>Result</th></tr></thead>
+  <tbody>
+    <tr><td>As authored: galvo scan: distance of the chief ray from the axis<span class="src">The file as authored: each galvo angle imported as a beam, on the curved image</span></td><td class="num">none mm</td><td class="num">1e−06 / 0.001 mm</td><td><span class="chip bad">Fail</span></td></tr>
+    <tr><td>As authored: galvo scan: where the chief ray lands (x and y)<span class="src">Distance between the two programs&#x27; chief rays on the image</span></td><td class="num">none mm</td><td class="num">1e−06 / 0.001 mm</td><td><span class="chip bad">Fail</span></td></tr>
+    <tr><td>As authored: galvo scan: RMS spot</td><td class="num">59.98 %</td><td class="num">0.1 / 2 %</td><td><span class="chip bad">Fail</span></td></tr>
+    <tr><td>As authored: galvo scan: RMS wavefront</td><td class="num">0.04161 waves</td><td class="num">0.001 / 0.01 waves</td><td><span class="chip bad">Fail</span></td></tr>
+  </tbody></table></div>
+
+
+  <details><summary>What RayCrafter said when it imported the file</summary><ul><li>5 lens(es) are not in the catalogue and were named &quot;Imported lens N&quot;.</li><li>Surface 1 (&quot;MEASURED: ~2.0mm beam&quot;) has a 2 mm round aperture in air at or in front of the source plane, narrower than the 4.39 mm beam. It clips the beam as it enters, so the beams were made 2 mm wide, as in Zemax.</li><li>The file&#x27;s 22 configurations turn the scanning mirror (surface 3) from -10 to 10 degrees; each angle became a field.</li><li>The scanning mirror&#x27;s beams pivot at the middle of its face; each beam also leaves a little sideways (in x), up to 7.11 degrees about the axis, as the mirror turns about an axis across its tilt; RayCrafter beams tilt in y only, so each keeps its angle to the axis but was turned into y. But the outline of another fold mirror after the mirror is not round about the axis, so results for the turned beams are approximate.</li><li>The scanning mirror is drawn and clips the beams at rest, not turned to each angle.</li><li>Surface 36 (&quot;Target is 2*2.5mm&quot;) has a 20 mm round aperture in air; it was imported as an aperture 20 mm across, and none of the file&#x27;s rays reach its edge.</li><li>The fold mirror at surface 4 has no aperture, only a semi-diameter of 3.1042 mm, at which Zemax does not block rays. It is round, 6.2084 mm across, which the file&#x27;s rays fit in.</li><li>The file&#x27;s stop is on this fold mirror (surface 21). Its beam is set by an entrance pupil diameter, with every field on axis at infinity and ray aiming off, so the stop&#x27;s place changes no ray; the stop is now on the first surface after the object.</li><li>Surfaces 34 and 35 (&quot;dichroic&quot;): a flat plate 1.1 mm thick, tilted 45 degrees about x and decentred -0.37 mm by SCBD and tilted back. It was imported untilted: the light on it is collimated (marginal rays within 0.031 degrees of the chief ray), so a flat plate adds no aberration (a tilted one would add at most 1.1e-05 waves of astigmatism, at most 49 degrees incidence) and only shifts each beam sideways by 0.365 mm, which RayCrafter does not model; the file&#x27;s own axis leaves its beams 0.78 mm off the axis behind the plate, which is not modelled either.</li></ul></details>
 </section>
 
 <section id="zemax-run">
@@ -85,7 +100,7 @@
   <div class="scroll"><table>
   <thead><tr><th>System</th><th>What it is</th><th>Tests</th></tr></thead>
   <tbody>
-    <tr><td>As authored</td><td>The file untouched, at every galvo angle</td><td>Optiland</td></tr>
+    <tr><td>As authored</td><td>The file untouched, at every galvo angle</td><td>Optiland, RayCrafter</td></tr>
   </tbody></table></div>
 </section>
 

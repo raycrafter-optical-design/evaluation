@@ -700,9 +700,13 @@ def main(design_dir: Path) -> None:
         "versions": versions(),
         "raycrafter_branch": "dev (not the release on PyPI)",
         "import_notes": notes,
-        system_of(design_dir): compare_fields(bench, design_dir),
-        "figs": overlay_figures(bench, design_dir, output),
+        "figs": {},
     }
+    # A design Zemax was run on only as authored, at its galvo angles (twinkle_excitation, whose
+    # tilted plate rules out a field sweep), has no fields to compare: only the galvo scan.
+    if (zemax.reference_folder(design_dir) / system_of(design_dir)).exists():
+        results[system_of(design_dir)] = compare_fields(bench, design_dir)
+        results["figs"] = overlay_figures(bench, design_dir, output)
     curved = curved_system_of(design_dir)
     if curved:
         bench, curved_notes = open_bench(design_dir, curved)

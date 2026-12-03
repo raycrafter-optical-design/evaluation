@@ -26,10 +26,10 @@ No field sweep: the tilted plate breaks the symmetry, so fields could not stand 
 |---|---|---|---|---|---|
 | A1 | Index of each glass, what the configurations drive | `system.json` | | yes | no |
 | A2 | Position and orientation of each surface | `surfaces.csv` | Galvo, three folds, tilted plate (issues 5 to 7) | yes | no |
-| B1 | Chief ray at the image: position, direction, path | `configurations.csv` | Scan position and linearity | **main test** | no |
+| B1 | Chief ray at the image: position, direction, path | `configurations.csv` | Scan position and linearity | **main test** | yes (as authored) |
 | B2 | 331 rays with OPD | `rays_at_image.csv` | Ray by ray; OPD is refused by Optiland (issue 8) | positions | no |
 | B3 | How far rays reach on each surface, the back aperture (36) among them | `surfaces.csv` | Against the authors' stored values too | yes | no |
-| C1 | RMS spot and RMS wavefront against galvo angle | `configurations.csv` | | spot | no |
+| C1 | RMS spot and RMS wavefront against galvo angle | `configurations.csv` | | spot | yes |
 | C2 | RMS spot and RMS wavefront through focus | `galvo_*/rms_*_vs_focus*` | Focus offset against angle, the authors' first curve | spot | no |
 | C3 | Huygens PSF with Strehl ratio | `galvo_*/huygens_psf*` | Squared, the authors' radial width | refused | no |
 | C4 | Wavefront map, Zernikes, fans | `galvo_*/` | Where the aberration comes from | refused | no |
@@ -39,10 +39,12 @@ The detailed angles are the even ones from -10 to 10 degrees.
 Surface 1 has a circular aperture of 1 mm radius, smaller than the 2.195 mm beam: a ray outside it
 has `vignetteCode` 1 but is traced on. Comparisons say which rays are counted.
 
-## Not compared with RayCrafter
+## RayCrafter
 
-`dev` refuses the file: tilted galvo (raycrafter #168) and tilted plate (raycrafter #151). Equivalent
-beams would not do, because of the plate.
+`dev` once refused the file (tilted galvo, raycrafter #168; tilted plate, #151). Since #205 to #207 it
+loads it, one beam per galvo angle, and is compared with `as_authored` at each angle: chief ray, RMS
+spot and RMS wavefront (`configurations.csv`). There is no field sweep: equivalent beams would not do,
+because of the plate.
 
 ## Left out, and why
 

@@ -514,8 +514,10 @@ def raycrafter_rows(results: dict, optiland: dict, system: str = "") -> list[dic
     not among them: it is shown apart, first (``authored_galvo_rows``)."""
     alone = bool(system)
     system = system or next(
-        name for name in ("field_sweep_flat_image", "own_fields") if name in results
+        (name for name in ("field_sweep_flat_image", "own_fields") if name in results), ""
     )
+    if not system:  # Zemax was run only as authored: the galvo scan is all there is
+        return []
     sweep = results[system]
     rows: list[dict] = []
     if "as_authored_flat_image" in results and not alone:
@@ -946,6 +948,11 @@ def raycrafter_html(
             else " Here, as an extra comparison, the galvo scan is given ordinary beams at the "
             "equivalent angles; the scan of the file as authored is above."
         )
+    flat_rows = (
+        f"  <p>The rows below are on a system with a flat image.{galvo}</p>\n{table_html(rows)}"
+        if rows
+        else ""
+    )
     notes = "".join(f"<li>{html.escape(n)}</li>" for n in raycrafter["import_notes"])
     return (
         f"""<section id="verdict-raycrafter">
@@ -953,8 +960,7 @@ def raycrafter_html(
   <div class="callout warn"><strong class="h">This is RayCrafter's development branch</strong>
   <p>Tested at commit <a href="{link}">{commit[:8]}</a> of <code>dev</code>, not the release on PyPI.</p></div>
 {authored}{flat_heading}
-  <p>The rows below are on a system with a flat image.{galvo}</p>
-{table_html(rows)}
+{flat_rows}
   <details><summary>What RayCrafter said when it imported the file</summary><ul>{notes}</ul></details>
 </section>""",
         authored_rows + rows,
@@ -1008,7 +1014,7 @@ def build(design_dir: Path) -> dict | None:
 
 {optiland_figures_html(optiland["figs"])}
 
-{raycrafter_figures_html(raycrafter["figs"], system) if raycrafter else ""}
+{raycrafter_figures_html(raycrafter["figs"], system) if raycrafter and raycrafter["figs"] else ""}
 """
     result = {
         "html": body,

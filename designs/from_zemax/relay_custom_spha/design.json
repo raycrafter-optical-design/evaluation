@@ -11,9 +11,15 @@
  "optiland_version": "0.6.3",
  "source": "",
  "analysis": "generic",
- "lede": "Two groups of plano-convex lenses relaying a collimated 15 mm beam, to see how much spherical aberration they add. With the ignored surfaces taken out, Optiland traces every ray where Zemax does, to rounding error. Its default wavefront is 2.4 waves out here; its plane reference (afocal=True) matches Zemax but for the sign. RayCrafter (dev) agrees on focal length and ray fan, and gives no wavefront.",
+ "lede": "Two groups of plano-convex lenses relaying a collimated 15 mm beam, to see how much spherical aberration they add. With the ignored surfaces taken out, Optiland traces every ray where Zemax does, to rounding error. Its default wavefront is 2.4 waves out here; its plane reference (afocal=True) matches Zemax but for the sign. RayCrafter (dev) agrees on focal length, but its ray fan is now the wrong way round (<a href=\"https://github.com/raycrafter-optical-design/raycrafter/issues/212\">raycrafter #212</a>), and it gives no wavefront.",
  "viewer": false,
  "not_working": [
+  {
+   "what": "RayCrafter: the ray fan.",
+   "detail": "Reversed: +7.488 mm at the pupil's edge where Zemax has -7.488 mm, so 14.98 mm apart. It matched to 1e-8 mm before RayCrafter's import began filling the stop with every field (raycrafter #204).",
+   "cause": "The pupil coordinate seems to be taken at the stop, an inverted image of the entrance pupil here (<a href=\"https://github.com/raycrafter-optical-design/raycrafter/issues/212\">raycrafter #212</a>).",
+   "issue": ""
+  },
   {
    "what": "Optiland: surfaces set to be ignored are traced.",
    "detail": "The file's two doublets are ignored in Zemax. Without our workaround Optiland traces them, with no warning, and the rays are wrong.",

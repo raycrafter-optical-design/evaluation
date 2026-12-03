@@ -1,8 +1,8 @@
 {
  "versions": {
   "optiland": "0.6.3",
-  "raycrafter": "0.0.9.dev39+ge04508609",
-  "raycrafter_commit": "e045086093d700e6da6a97e9cc454fa7265f1200"
+  "raycrafter": "0.0.9.dev56+gc57cb19ac",
+  "raycrafter_commit": "c57cb19aca967fd7ead9e135c53acdd9ac7c197f"
  },
  "raycrafter_branch": "dev (not the release on PyPI)",
  "import_notes": [
@@ -587,11 +587,11 @@
     },
     "rms_spot_mm": {
      "zemax": 0.00861697786090068,
-     "raycrafter": 0.008461619315965778
+     "raycrafter": 0.008616977862157819
     },
     "rms_wavefront_waves": {
      "zemax": 0.05669397937167861,
-     "raycrafter": 0.053942161268962285
+     "raycrafter": 0.05590600479413699
     }
    },
    {
@@ -612,11 +612,11 @@
     },
     "rms_spot_mm": {
      "zemax": 0.005184745602900211,
-     "raycrafter": 0.005149407354301896
+     "raycrafter": 0.005184745603322393
     },
     "rms_wavefront_waves": {
      "zemax": 0.03637103816835919,
-     "raycrafter": 0.03554846626660161
+     "raycrafter": 0.036080925828466885
     }
    },
    {
@@ -637,11 +637,11 @@
     },
     "rms_spot_mm": {
      "zemax": 0.00556733238195426,
-     "raycrafter": 0.005565263181535745
+     "raycrafter": 0.005567332381864023
     },
     "rms_wavefront_waves": {
      "zemax": 0.03227252648842748,
-     "raycrafter": 0.032272372642798676
+     "raycrafter": 0.03226297973641069
     }
    },
    {
@@ -662,11 +662,11 @@
     },
     "rms_spot_mm": {
      "zemax": 0.007976174774565732,
-     "raycrafter": 0.007961476441362712
+     "raycrafter": 0.007976174775044503
     },
     "rms_wavefront_waves": {
      "zemax": 0.0403445095846221,
-     "raycrafter": 0.040416039888298665
+     "raycrafter": 0.04048205984969543
     }
    },
    {
@@ -687,11 +687,11 @@
     },
     "rms_spot_mm": {
      "zemax": 0.010412548100926617,
-     "raycrafter": 0.010392973230289166
+     "raycrafter": 0.01041254810025282
     },
     "rms_wavefront_waves": {
      "zemax": 0.0509120527197719,
-     "raycrafter": 0.0510264402309714
+     "raycrafter": 0.05117437832579967
     }
    },
    {
@@ -712,11 +712,11 @@
     },
     "rms_spot_mm": {
      "zemax": 0.012399810016696525,
-     "raycrafter": 0.012384155038759446
+     "raycrafter": 0.012399810017040892
     },
     "rms_wavefront_waves": {
      "zemax": 0.06008239053997631,
-     "raycrafter": 0.06033457889693991
+     "raycrafter": 0.06047009019411741
     }
    },
    {
@@ -737,11 +737,11 @@
     },
     "rms_spot_mm": {
      "zemax": 0.013837080255253952,
-     "raycrafter": 0.013828647618421664
+     "raycrafter": 0.013837080255618266
     },
     "rms_wavefront_waves": {
      "zemax": 0.06684216893244385,
-     "raycrafter": 0.06726107010308686
+     "raycrafter": 0.06733817247272804
     }
    },
    {
@@ -762,11 +762,11 @@
     },
     "rms_spot_mm": {
      "zemax": 0.014701878010758661,
-     "raycrafter": 0.01469954982920729
+     "raycrafter": 0.014701878010741588
     },
     "rms_wavefront_waves": {
      "zemax": 0.07093493310518315,
-     "raycrafter": 0.07148190349087284
+     "raycrafter": 0.0715037036004734
     }
    },
    {
@@ -812,11 +812,11 @@
     },
     "rms_spot_mm": {
      "zemax": 0.014701878010758573,
-     "raycrafter": 0.014699549829207317
+     "raycrafter": 0.014701878010741616
     },
     "rms_wavefront_waves": {
      "zemax": 0.07093493310779568,
-     "raycrafter": 0.07148190349114275
+     "raycrafter": 0.07150370360062887
     }
    },
    {
@@ -837,11 +837,11 @@
     },
     "rms_spot_mm": {
      "zemax": 0.013837080255253948,
-     "raycrafter": 0.01382864761842167
+     "raycrafter": 0.013837080255618245
     },
     "rms_wavefront_waves": {
      "zemax": 0.06684216893411092,
-     "raycrafter": 0.06726107010306741
+     "raycrafter": 0.06733817247286873
     }
    },
    {
@@ -862,11 +862,11 @@
     },
     "rms_spot_mm": {
      "zemax": 0.012399810016696588,
-     "raycrafter": 0.012384155038759493
+     "raycrafter": 0.012399810017040911
     },
     "rms_wavefront_waves": {
      "zemax": 0.06008239053907296,
-     "raycrafter": 0.06033457889683696
+     "raycrafter": 0.060470090194148715
     }
    },
    {
@@ -887,11 +887,11 @@
     },
     "rms_spot_mm": {
      "zemax": 0.010412548100926592,
-     "raycrafter": 0.010392973230289126
+     "raycrafter": 0.010412548100252845
     },
     "rms_wavefront_waves": {
      "zemax": 0.05091205272169754,
-     "raycrafter": 0.051026440231026544
+     "raycrafter": 0.05117437832572918
     }
    },
    {
@@ -912,11 +912,11 @@
     },
     "rms_spot_mm": {
      "zemax": 0.007976174774565718,
-     "raycrafter": 0.00796147644136264
+     "raycrafter": 0.00797617477504471
     },
     "rms_wavefront_waves": {
      "zemax": 0.04034450958597471,
-     "raycrafter": 0.04041603988867604
+     "raycrafter": 0.04048205984991201
     }
    },
    {
@@ -937,11 +937,11 @@
     },
     "rms_spot_mm": {
      "zemax": 0.005567332381954285,
-     "raycrafter": 0.005565263181535753
+     "raycrafter": 0.005567332381864007
     },
     "rms_wavefront_waves": {
      "zemax": 0.03227252648829244,
-     "raycrafter": 0.03227237264337694
+     "raycrafter": 0.032262979736408376
     }
    },
    {
@@ -962,11 +962,11 @@
     },
     "rms_spot_mm": {
      "zemax": 0.005184745602900218,
-     "raycrafter": 0.005149407354301938
+     "raycrafter": 0.005184745603322562
     },
     "rms_wavefront_waves": {
      "zemax": 0.036371038168927235,
-     "raycrafter": 0.035548466266665454
+     "raycrafter": 0.03608092582866565
     }
    },
    {
@@ -987,11 +987,11 @@
     },
     "rms_spot_mm": {
      "zemax": 0.008616977860900325,
-     "raycrafter": 0.008461619315965473
+     "raycrafter": 0.008616977862157886
     },
     "rms_wavefront_waves": {
      "zemax": 0.05669397937356747,
-     "raycrafter": 0.053942161269377585
+     "raycrafter": 0.055906004795123324
     }
    }
   ],
@@ -999,7 +999,6 @@
    "3 lens(es) are not in the catalogue and were named \"Imported lens N\".",
    "The file's 18 configurations turn the scanning mirror (surface 3) from -8 to 8 degrees; each angle became a field.",
    "The scanning mirror's beams pivot at the middle of its face; each beam also leaves a little sideways (in x), up to 5.68 degrees about the axis, as the mirror turns about an axis across its tilt; RayCrafter beams tilt in y only, so each keeps its angle to the axis but was turned into y. With round lenses after the mirror, spots, MTF and wavefronts are the same, turned about the axis; image positions (distortion, the bow of the scan line) are not.",
-   "Each beam is 4.39 mm wide in the source plane, so a tilted one is a little narrower across itself in y than the mirror's round beam (up to 1.9% here): its spot and wavefront error come out slightly smaller.",
    "The scanning mirror is drawn and clips the beams at rest, not turned to each angle.",
    "The fold mirror at surface 4 has no aperture, only a semi-diameter of 2.22785 mm, at which Zemax does not block rays. It is round and was enlarged to 6.6 mm across so that none of the file's own rays is blocked."
   ]
