@@ -86,9 +86,10 @@ evaluation_tools/
     spot_convergence.py      RayCrafter's own rays summed finely, to explain spot differences
     mtf_cutoff.py            where Zemax's MTF ends, if its table shows it
     overlays.py              units and axis limits of Zemax's points on RayCrafter's plots
-  pages/                   comparison.py (verdicts from tolerances), zemax_run.py (verdicts and
-                           plots against our own Zemax run), zemax_run_cases.py (rows only some
-                           designs have), rows.py, tolerances.py, bespoke_page.py, generic_page.py,
+  pages/                   comparison.py (verdicts from tolerances), zemax_run.py (verdict rows
+                           against our own Zemax run), zemax_run_cases.py (rows only some
+                           designs have), zemax_run_page.py (those rows as tables, with the
+                           plots, as a page's block), rows.py, tolerances.py, bespoke_page.py, generic_page.py,
                            raycrafter_curved.py (RayCrafter failing on a curved image),
                            raycrafter_page.py, raycrafter_sections.py, cut_beam_rows.py,
                            landing.py, redirects.py, upstream_links.py,

@@ -18,7 +18,7 @@ from datetime import date
 from pathlib import Path
 
 from evaluation_tools.designs import load_json
-from evaluation_tools.pages import zemax_run
+from evaluation_tools.pages import zemax_run_page
 from evaluation_tools.pages.comparison import (
     evaluate_rows,
     format_value,
@@ -154,7 +154,7 @@ def build_design(design_dir: Path, write: bool = True) -> dict:
     documents = {"results.json": results}
     rows = evaluate_rows(comparison_file, documents)
     counts = tally_counts(rows)
-    run = zemax_run.build(design_dir)
+    run = zemax_run_page.build(design_dir)
     entry = {
         "design": design,
         "counts": counts,
