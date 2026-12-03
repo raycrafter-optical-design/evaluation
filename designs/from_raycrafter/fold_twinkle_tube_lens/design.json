@@ -1,5 +1,6 @@
 {
  "name": "fold_twinkle_tube_lens",
+ "group": "folds",
  "title": "TWINKLE tube lens, exported by RayCrafter",
  "summary": "The TWINKLE tube lens imported into RayCrafter with its fold mirror and curved image and exported again: 0, 0.5 and 1 degree at 920 nm.",
  "tests": "A fold out of the side plane and a curved image, read and written again by RayCrafter. The mirror clips the beam off axis.",

@@ -14,9 +14,9 @@
 <nav class="rail" aria-label="Contents">
   <p><a href="../../../../index.html">All designs</a></p>
   <ol>
+    <li><a href="#layout">The design</a></li>
     <li><a href="#tested">What is tested</a></li>
     <li><a href="#verdict">RayCrafter against Zemax</a></li>
-    <li><a href="#layout">The design</a></li>
     <li><a href="#rays">Rays</a></li>
     <li><a href="#plots">RayCrafter's own plots</a></li>
     <li><a href="#lens-data">Lens data</a></li>
@@ -40,6 +40,13 @@
 
 
 
+<section id="layout">
+  <h2>The design</h2>
+  <p>RayCrafter&#x27;s Help &gt; Examples &gt; 4f scan system: a scanner, a Plossl scan lens of two AC254-100-A and an ACT508-250-A tube lens turned round, with a 4 mm beam at 555 nm and fields 0, 2.5 and 5 degrees. The light leaves collimated.</p>
+
+  <figure><div class="plate"><img src="../raycrafter_analysis/figs/layout.png" alt="RayCrafter&#x27;s own ray diagram."></div><figcaption>RayCrafter&#x27;s own ray diagram.</figcaption></figure>
+</section>
+
 <section id="tested">
   <h2>What is tested</h2>
   <p>Grid distortion of a system whose output is collimated (raycrafter #124): RayCrafter measures it on the leaving angles and ticks Afocal Image Space, so Zemax should give the same, not the 558 % RayCrafter once gave on the image plane.</p>
@@ -57,6 +64,8 @@
   So a difference may be in the export, in a calculation, or in what a quantity means. Each row is
   the largest difference over every field (0°, 2.5°, 5°).</p>
   <div class="tally"><div><b style="color:var(--ok)">15</b><span>matching</span></div><div><b style="color:var(--warn)">0</b><span>partial</span></div><div><b style="color:var(--bad)">0</b><span>failing</span></div></div>
+  <p class="src">Every row matches Zemax.</p>
+  <details class="drilldown"><summary>All 15 rows, matches included</summary>
   <div class="scroll"><table>
   <thead><tr><th>Quantity</th><th class="num">Largest difference from Zemax</th><th class="num">Match / partial within</th><th>Result</th></tr></thead>
   <tbody>
@@ -76,14 +85,8 @@
     <tr><td>Distortion, f-tan<span class="src">At the largest field: Zemax -0.2416 %, RayCrafter -0.2416 %</span></td><td class="num">2.42e−09 percentage points</td><td class="num">0.005 / 0.05 percentage points</td><td><span class="chip ok">Match</span></td></tr>
     <tr><td>Distortion, f-theta<span class="src">At the largest field: Zemax 0.01238 %, RayCrafter 0.01238 %. For collimated output the two define f-theta differently: Zemax as tan(leaving angle) / (m x entering angle) - 1, RayCrafter as leaving angle / (m x entering angle) - 1. Zemax&#x27;s own rays give both numbers (raycrafter #211)</span></td><td class="num">1.17e−10 percentage points</td><td class="num">0.005 / 0.05 percentage points</td><td><span class="chip ok">Match</span></td></tr>
   </tbody></table></div>
+  </details>
 
-</section>
-
-<section id="layout">
-  <h2>The design</h2>
-  <p>RayCrafter&#x27;s Help &gt; Examples &gt; 4f scan system: a scanner, a Plossl scan lens of two AC254-100-A and an ACT508-250-A tube lens turned round, with a 4 mm beam at 555 nm and fields 0, 2.5 and 5 degrees. The light leaves collimated.</p>
-  <figure><div class="plate"><img src="../raycrafter_analysis/figs/layout.png" alt="RayCrafter's ray diagram"></div>
-    <figcaption>RayCrafter's own ray diagram.</figcaption></figure>
 </section>
 
 <section id="rays">

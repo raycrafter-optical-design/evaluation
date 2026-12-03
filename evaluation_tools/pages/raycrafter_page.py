@@ -22,13 +22,14 @@ from evaluation_tools.pages.comparison import tally_counts, verdicts
 from evaluation_tools.pages.cut_beam_rows import cut_beam_rows
 from evaluation_tools.pages.output import write_page
 from evaluation_tools.pages.raycrafter_sections import (
+    design_layout_html,
     not_working_html,
     straight_layout_html,
     tested_html,
     zemax_layouts_html,
 )
-from evaluation_tools.pages.rows import failed, spot_row, wavefront_row
-from evaluation_tools.pages.zemax_run import figure_html, largest_of, row, table_html
+from evaluation_tools.pages.rows import failed, largest_of, row, spot_row, wavefront_row
+from evaluation_tools.pages.zemax_run_page import figure_html, run_when, table_html
 
 FRAME_PATH = Path(__file__).with_name("page_wrapper.html")
 REPOSITORY = "https://github.com/raycrafter-optical-design/evaluation/blob/main"
@@ -904,11 +905,12 @@ def body_html(design_dir: Path, design: dict, results: dict, rows: list[dict]) -
     commit = results["versions"]["raycrafter_commit"]
     export_commit = record["versions"]["raycrafter_commit"]
     folder = f"{REPOSITORY}/designs/from_raycrafter/{design_dir.name}"
+    when = run_when(design_dir) or results["zemax_run"]
     unit = "°" if results["field_unit"] == "deg" else " mm"
     labels = [f"{entry['field']:g}{unit}" for entry in results["fields"]]
     figures = results["figs"]
     scored = [entry for entry in rows if entry["result"]]
-    return f"""{tested_html(design)}<section id="verdict">
+    return f"""{design_layout_html(design_dir, design, results)}{tested_html(design)}<section id="verdict">
   <h2>RayCrafter against Zemax</h2>
   <div class="callout warn"><strong class="h">This is RayCrafter's development branch</strong>
   <p>RayCrafter at commit <a href="{RAYCRAFTER}/commit/{commit}">{commit[:8]}</a> of
@@ -920,13 +922,6 @@ def body_html(design_dir: Path, design: dict, results: dict, rows: list[dict]) -
   the largest difference over every field ({", ".join(labels)}).</p>
 {table_html(scored)}
 {not_given_html([entry for entry in rows if not entry["result"]])}
-</section>
-
-<section id="layout">
-  <h2>The design</h2>
-  <p>{html.escape(design["summary"])}</p>
-  <figure><div class="plate"><img src="../raycrafter_analysis/{figures["layout"]}" alt="RayCrafter's ray diagram"></div>
-    <figcaption>RayCrafter's own ray diagram.</figcaption></figure>
 </section>
 
 {"" if "layout_3d" in figures else straight_layout_html(design_dir)}{rays_html(results)}
@@ -945,7 +940,7 @@ def body_html(design_dir: Path, design: dict, results: dict, rows: list[dict]) -
 <section id="zemax-run">
   <h2>How Zemax was run</h2>
   <p>By <code>make_zemax_reference.py</code>, the same way for every design, on
-  {html.escape(results["zemax_run"])}, on <code>{html.escape(record["zmx"])}</code> exactly as
+  {html.escape(when)}, on <code>{html.escape(record["zmx"])}</code> exactly as
   exported ({len(results["zemax_failed_steps"])} failed steps). <code>zmx_export.json</code> ties
   that file to the project, and the run refuses a file that does not fit it. What is asked for, and
   why: <a href="{folder}/zemax_analyses.md">zemax_analyses.md</a>; every file:
@@ -1002,7 +997,7 @@ def build_design(design_dir: Path, write: bool = True) -> dict:
         f"RayCrafter dev <b>{versions['raycrafter_commit'][:8]}</b>",
         f"Zemax <b>{html.escape(versions['opticstudio'])}</b>",
         f"λ <b>{', '.join(f'{w:g}' for w in design['wavelengths_um'])} µm</b>",
-        f"Zemax run <b>{html.escape(results['zemax_run'])}</b>",
+        f"Zemax run <b>{html.escape(run_when(design_dir) or results['zemax_run'])}</b>",
     ]
     frame = FRAME_PATH.read_text(encoding="utf-8")
     frame = re.sub(

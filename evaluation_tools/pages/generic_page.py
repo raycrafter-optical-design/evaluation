@@ -18,15 +18,17 @@ from datetime import date
 from pathlib import Path
 
 from evaluation_tools.designs import load_json
-from evaluation_tools.pages import zemax_run
+from evaluation_tools.pages import zemax_run_page
 from evaluation_tools.pages.comparison import (
     evaluate_rows,
     format_value,
     tally_counts,
     tally_html,
+    template_verdicts_drilldown,
     verdict_rows_html,
     verdicts,
 )
+from evaluation_tools.pages.design_layout import move_layout_first, move_section_before
 from evaluation_tools.pages.output import write_page
 from evaluation_tools.pages.upstream_links import link_upstream_issues, upstream_links_html
 
@@ -130,8 +132,9 @@ def meta_html(design: dict, results: dict, run: dict | None) -> str:
         f"Zemax <b>{html.escape(design['zemax_version'])}</b>" + (" (file)" if run else ""),
         f"EPD <b>{results['EPD_mm']:g} mm</b>",
         f"fields <b>{fields}{unit}</b>",
-        "run <b>$GENERATED</b>",
     ]
+    if run and run["when"]:
+        parts.append(f"Zemax run <b>{html.escape(run['when'])}</b>")
     if run:
         versions = run["versions"]
         if "raycrafter_commit" in versions:
@@ -151,7 +154,7 @@ def build_design(design_dir: Path, write: bool = True) -> dict:
     documents = {"results.json": results}
     rows = evaluate_rows(comparison_file, documents)
     counts = tally_counts(rows)
-    run = zemax_run.build(design_dir)
+    run = zemax_run_page.build(design_dir)
     entry = {
         "design": design,
         "counts": counts,
@@ -166,7 +169,10 @@ def build_design(design_dir: Path, write: bool = True) -> dict:
     if not write:
         return entry
 
-    body = (design_dir / "HTML_summary" / "template.html").read_text(encoding="utf-8")
+    body = move_layout_first(
+        (design_dir / "HTML_summary" / "template.html").read_text(encoding="utf-8")
+    )
+    body = template_verdicts_drilldown(body, rows)
     body = (
         body.replace("@@ZEMAX_RUN@@", run["html"] if run else "")
         .replace("@@TALLY@@", tally_html(counts))
@@ -175,6 +181,7 @@ def build_design(design_dir: Path, write: bool = True) -> dict:
         .replace("@@LENS_ROWS@@", lens_rows_html(results))
         .replace("@@SD_ROWS@@", semi_diameter_rows_html(results))
     )
+    body = move_section_before(body, "zemax-run", "reproduce")
     frame = FRAME_PATH.read_text(encoding="utf-8")
     page = (
         frame.replace("@@TITLE@@", html.escape(design["title"]))

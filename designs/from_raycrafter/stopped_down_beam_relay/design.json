@@ -1,5 +1,6 @@
 {
  "name": "stopped_down_beam_relay",
+ "group": "stops_clipping",
  "title": "Stopped-down relay: Collimate",
  "summary": "A 10 mm beam at 555 nm cut to 1.001 mm by an aperture in front of two ideal 100 mm lenses, saved at the 200 mm gap RayCrafter's Collimate found. It once set that gap to 0 mm (raycrafter #193).",
  "raycrafter_project": "stopped_down_beam_relay.raycrafter",

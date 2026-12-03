@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import math
+import re
 
 import numpy as np
 
@@ -121,6 +122,14 @@ def wavefront_row(
 def failed(label: str, what: str, note: str) -> dict:
     """A row for something the tool does not do at all."""
     return {"label": label, "difference": what, "tolerance": "", "note": note, "result": "fail"}
+
+
+def failure_phrase(difference: str, note: str = "") -> str:
+    """How a failing row reads in a "Not working on this page" item: "differs by 3 waves" if the
+    row has a number, else "gives no number" with the row's note (the reason) in brackets."""
+    if re.match(r"[-−+]?\.?\d", difference):
+        return f"differs by {difference}"
+    return f"gives no number ({note})" if note else "gives no number"
 
 
 def largest_of(entries: list[dict], key: str, skip_missing: bool = False) -> float:

@@ -14,9 +14,9 @@
 <nav class="rail" aria-label="Contents">
   <p><a href="../../../../index.html">All designs</a></p>
   <ol>
+    <li><a href="#layout">The design</a></li>
     <li><a href="#tested">What is tested</a></li>
     <li><a href="#verdict">RayCrafter against Zemax</a></li>
-    <li><a href="#layout">The design</a></li>
     <li><a href="#rays">Rays</a></li>
     <li><a href="#plots">RayCrafter's own plots</a></li>
     <li><a href="#folded-layout">The folded layout</a></li>
@@ -41,6 +41,13 @@
 
 
 
+<section id="layout">
+  <h2>The design</h2>
+  <p>Two Thorlabs AC254-100-A with a 4 mm beam at 555 nm, 0 and 2 degrees, and a rectangular mirror turning towards -x and an elliptical one at 35 degrees turning up.</p>
+  <figure><div class="plate"><img src="../Zemax_layouts/view_x0_y0.png" alt="Zemax: seen from the side (z right, y up)."></div><figcaption>Zemax: seen from the side (z right, y up).</figcaption></figure>
+  <figure><div class="plate"><img src="../raycrafter_analysis/figs/layout.png" alt="RayCrafter&#x27;s own ray diagram."></div><figcaption>RayCrafter&#x27;s own ray diagram.</figcaption></figure>
+</section>
+
 <section id="tested">
   <h2>What is tested</h2>
   <p>RayCrafter&#x27;s ZMX export of a folded design (coordinate breaks, mirror and outline): Zemax must trace it to the same rays.</p>
@@ -58,6 +65,16 @@
   So a difference may be in the export, in a calculation, or in what a quantity means. Each row is
   the largest difference over every field (0°, 2°).</p>
   <div class="tally"><div><b style="color:var(--ok)">23</b><span>matching</span></div><div><b style="color:var(--warn)">4</b><span>partial</span></div><div><b style="color:var(--bad)">0</b><span>failing</span></div></div>
+  <p class="src">Not matching: partial and fail rows.</p>
+  <div class="scroll"><table>
+  <thead><tr><th>Quantity</th><th class="num">Largest difference from Zemax</th><th class="num">Match / partial within</th><th>Result</th></tr></thead>
+  <tbody>
+    <tr><td>RMS spot radius, fields with rays stopped, against Zemax&#x27;s own rays<span class="src">Zemax&#x27;s RMS operand counts the stopped rays too, so its rays that get through are used. field 2: Zemax&#x27;s rays 51.92, RayCrafter 50.94, Zemax&#x27;s operand 85.58, RayCrafter&#x27;s own rays summed finely 52.54 um</span></td><td class="num">1.883 %</td><td class="num">1 / 2 %</td><td><span class="chip warn">Partial</span></td></tr>
+    <tr><td>RMS wavefront, fields with rays stopped, against Zemax&#x27;s Wavefront Map<span class="src">At fields 2, where Zemax&#x27;s apertures stop rays, Zemax&#x27;s Wavefront Map (piston and tilt removed) of the rays that get through: its RMS operand counts the stopped rays too (evaluation #72)</span></td><td class="num">0.006129 waves</td><td class="num">0.001 / 0.01 waves, or 1 % of Zemax&#x27;s if larger, to fail</td><td><span class="chip warn">Partial</span></td></tr>
+    <tr><td>MTF (one wavelength), every field<span class="src">At RayCrafter&#x27;s own frequencies.</span></td><td class="num">0.01228</td><td class="num">0.005 / 0.02</td><td><span class="chip warn">Partial</span></td></tr>
+    <tr><td>MTF (all wavelengths), every field<span class="src">At RayCrafter&#x27;s own frequencies.</span></td><td class="num">0.01228</td><td class="num">0.005 / 0.02</td><td><span class="chip warn">Partial</span></td></tr>
+  </tbody></table></div>
+  <details class="drilldown"><summary>All 27 rows, matches included</summary>
   <div class="scroll"><table>
   <thead><tr><th>Quantity</th><th class="num">Largest difference from Zemax</th><th class="num">Match / partial within</th><th>Result</th></tr></thead>
   <tbody>
@@ -89,14 +106,8 @@
     <tr><td>Field curvature, change from the axis<span class="src">At 0, 1, 2°, the angles RayCrafter plots</span></td><td class="num">0.002344 mm</td><td class="num">0.01 / 0.1 mm</td><td><span class="chip ok">Match</span></td></tr>
     <tr><td>Field curvature<span class="src">RayCrafter takes the best focus of a whole fan, Zemax that of rays near the chief ray, so they differ with spherical aberration. Where rays are stopped, RayCrafter&#x27;s fan loses them; Zemax&#x27;s rays near the chief ray do not see apertures</span></td><td class="num">0.002344 mm</td><td class="num">0.01 / 0.1 mm</td><td><span class="chip ok">Match</span></td></tr>
   </tbody></table></div>
+  </details>
   <div class="callout info"><strong class="h">Not compared</strong><p><strong>RMS spot against field</strong>: Some rays are stopped, and Zemax&#x27;s RMS operands count them all the same, so there is no number of Zemax&#x27;s to compare with</p><p><strong>RMS wavefront against field</strong>: Some rays are stopped, and Zemax&#x27;s RMS operands count them all the same, so there is no number of Zemax&#x27;s to compare with</p></div>
-</section>
-
-<section id="layout">
-  <h2>The design</h2>
-  <p>Two Thorlabs AC254-100-A with a 4 mm beam at 555 nm, 0 and 2 degrees, and a rectangular mirror turning towards -x and an elliptical one at 35 degrees turning up.</p>
-  <figure><div class="plate"><img src="../raycrafter_analysis/figs/layout.png" alt="RayCrafter's ray diagram"></div>
-    <figcaption>RayCrafter's own ray diagram.</figcaption></figure>
 </section>
 
 <section id="rays">
@@ -131,11 +142,10 @@
   <h2>The folded layout</h2>
   <figure><div class="plate"><img src="../raycrafter_analysis/figs/layout_3d.png" alt="RayCrafter&#x27;s 3D scene from the side, the end and above."></div><figcaption>RayCrafter&#x27;s 3D scene from the side, the end and above.</figcaption></figure>
   <div class="pair">
-  <figure><div class="plate"><img src="../Zemax_layouts/view_x0_y0.png" alt="Zemax: seen from the side (z right, y up)."></div><figcaption>Zemax: seen from the side (z right, y up).</figcaption></figure>
   <figure><div class="plate"><img src="../Zemax_layouts/view_x0_y90.png" alt="Zemax: seen from the end (x left, y up)."></div><figcaption>Zemax: seen from the end (x left, y up).</figcaption></figure>
+  <figure><div class="plate"><img src="../Zemax_layouts/view_x90_y0.png" alt="Zemax: seen from above (y right, z down)."></div><figcaption>Zemax: seen from above (y right, z down).</figcaption></figure>
   </div>
   <div class="pair">
-  <figure><div class="plate"><img src="../Zemax_layouts/view_x90_y0.png" alt="Zemax: seen from above (y right, z down)."></div><figcaption>Zemax: seen from above (y right, z down).</figcaption></figure>
   <figure><div class="plate"><img src="../Zemax_layouts/view_oblique.png" alt="Zemax: seen obliquely."></div><figcaption>Zemax: seen obliquely.</figcaption></figure>
   </div>
 </section>

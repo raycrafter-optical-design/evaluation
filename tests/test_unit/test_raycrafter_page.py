@@ -10,7 +10,7 @@ from evaluation_tools.from_raycrafter.compare_zemax import (
     rays_on_image,
     shared_rays,
 )
-from evaluation_tools.pages.landing import card_html
+from evaluation_tools.pages.landing import glance_row_html
 from evaluation_tools.pages.raycrafter_page import (
     own_rays_note,
     relative_percent,
@@ -145,19 +145,24 @@ def test_what_raycrafter_declines_has_no_verdict_but_its_reason():
     assert "too aberrated" in strehl["note"]
 
 
-def test_cards_of_designs_made_in_raycrafter_show_only_raycrafter():
+def test_rows_of_designs_made_in_raycrafter_show_only_raycrafter():
     design = {"title": "Lens", "summary": "A lens."}
     counts = {"match": 3, "partial": 1, "fail": 0}
-    card = card_html(
+    card = glance_row_html(
         {"design": design, "kind": FROM_RAYCRAFTER, "dir_name": "lens", "raycrafter_counts": counts}
     )
     assert "Optiland" not in card and "RayCrafter" in card and "href" in card
-    waiting = card_html({"design": design, "kind": FROM_RAYCRAFTER, "dir_name": "lens"})
+    waiting = glance_row_html({"design": design, "kind": FROM_RAYCRAFTER, "dir_name": "lens"})
     assert "href" not in waiting and "Zemax not run yet" in waiting
-    from_zemax = card_html(
+    from_zemax = glance_row_html(
         {"design": design, "kind": FROM_ZEMAX, "dir_name": "lens", "counts": counts}
     )
     assert "Optiland" in from_zemax
+    # The counts are coloured as the chips are, and a zero is muted; the summary is in the row.
+    assert '<span class="count ok">3 match</span>' in from_zemax
+    assert '<span class="count warn">1 partial</span>' in from_zemax
+    assert '<span class="count none">0 fail</span>' in from_zemax
+    assert "A lens." in from_zemax
 
 
 def test_rays_that_cannot_be_paired_are_said_so_and_not_scored():

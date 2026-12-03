@@ -84,7 +84,8 @@ td.mono { font-family: var(--font-mono); font-size: 12.5px; }
 .finding .k { font-size: 13px; color: var(--muted); margin-top: .35rem; }
 figure { margin: 1.2rem 0 1.6rem; }
 figure .plate { background: var(--plate); border: 1px solid var(--rule); border-radius: 6px; padding: .6rem; }
-figure img { display: block; width: 100%; height: auto; }
+/* A diagram is at most this tall: a wide one is shown in a typical size, not the full page. */
+figure img { display: block; width: 100%; height: auto; max-height: 460px; object-fit: contain; }
 figcaption { font-size: 13px; color: var(--muted); margin-top: .55rem; max-width: 75ch; }
 .two { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 1rem; }
 .two figure { margin: .6rem 0; }
@@ -96,6 +97,9 @@ figcaption { font-size: 13px; color: var(--muted); margin-top: .55rem; max-width
 details { border: 1px dashed var(--bad); border-radius: 6px; padding: .7rem 1rem; margin: 1rem 0; background: var(--surface); }
 details summary { cursor: pointer; font: 600 14px/1.4 var(--font-display); color: var(--bad); }
 details figure { opacity: .9; }
+/* A full verdict table, closed by default: the partial and fail rows are shown outside it. */
+details.drilldown { border: 1px solid var(--rule); border-radius: 6px; padding: .6rem 1rem; margin: .8rem 0; background: var(--surface); }
+details.drilldown summary { color: var(--accent); }
 code, kbd { font-family: var(--font-mono); font-size: .9em; background: var(--code-bg); padding: .08em .35em; border-radius: 3px; }
 pre { font: 13px/1.5 var(--font-mono); background: var(--code-bg); padding: 1rem; border-radius: 6px; overflow-x: auto; }
 #viewer { position: relative; width: 100%; aspect-ratio: 16 / 9; max-width: 100%; border: 1px solid var(--rule); border-radius: 6px; overflow: hidden; background: #dfe7ec; }
@@ -128,11 +132,17 @@ footer { padding-top: 2rem; color: var(--muted); font-size: 13px; }
 .callout.ok { border-left-color: var(--ok); }
 .src { font-size: 12px; color: var(--muted); display: block; font-weight: 400; }
 /* Landing page */
-.cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 1rem; margin: 1.2rem 0; }
-.card { background: var(--surface); border: 1px solid var(--rule); border-radius: 6px; padding: 1.1rem 1.3rem; }
-.card h3 { margin: 0 0 .4rem; }
-.card h3 a { text-decoration: none; }
-.card p { margin: .4rem 0; color: var(--muted); font-size: 14px; }
-.card .tally { margin: .8rem 0 0; }
-.card .tally div { min-width: 0; padding: .4rem .7rem; }
-.card .tally b { font-size: 1.2rem; }
+/* The landing page's text runs the full width of the table, not a narrow column. */
+#about > p, #at-a-glance > p { max-width: none; }
+/* At a glance: each tool's counts, coloured as the chips are: match, partial, fail. */
+table.glance td { vertical-align: middle; }
+table.glance td:first-child { width: 42%; }
+table.glance tr.group-row th { background: var(--bg); color: var(--ink); font-size: 12.5px; padding-top: 1rem; }
+table.glance td .src { margin-top: .15rem; }
+.glance-row { display: flex; flex-wrap: wrap; align-items: baseline; gap: .1rem 1rem; padding: .15rem 0; font-variant-numeric: tabular-nums; }
+.tool-label { font: 600 11px/1 var(--font-display); letter-spacing: .06em; text-transform: uppercase; color: var(--muted); min-width: 5.8rem; }
+.count { font-weight: 600; }
+.count.ok { color: var(--ok); }
+.count.warn { color: var(--warn); }
+.count.bad { color: var(--bad); }
+.count.none { color: var(--muted); font-weight: 400; }

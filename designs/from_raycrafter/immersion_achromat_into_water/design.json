@@ -1,5 +1,6 @@
 {
  "name": "immersion_achromat_into_water",
+ "group": "immersion",
  "title": "Achromat focusing into water",
  "summary": "A Thorlabs AC254-050-A with water from its back face to the image, under a collimated 10 mm beam at 550 nm.",
  "tests": "Water written as a model glass against a real lens face.",

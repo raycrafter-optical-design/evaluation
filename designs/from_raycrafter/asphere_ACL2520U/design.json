@@ -1,5 +1,6 @@
 {
  "name": "asphere_ACL2520U",
+ "group": "aspheres",
  "title": "Asphere ACL2520U",
  "summary": "Thorlabs ACL2520U-A conic condenser, the right way round, under a collimated 18 mm beam at 587.6 nm, 0 and 1 degree, image at RayCrafter's autofocus.",
  "tests": "RayCrafter's ZMX export of an asphere (it writes the PARM lines itself), and the rays through it traced by both programs.",

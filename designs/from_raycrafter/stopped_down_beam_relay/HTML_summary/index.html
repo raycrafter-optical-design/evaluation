@@ -14,8 +14,8 @@
 <nav class="rail" aria-label="Contents">
   <p><a href="../../../../index.html">All designs</a></p>
   <ol>
-    <li><a href="#verdict">RayCrafter against Zemax</a></li>
     <li><a href="#layout">The design</a></li>
+    <li><a href="#verdict">RayCrafter against Zemax</a></li>
     <li><a href="#rays">Rays</a></li>
     <li><a href="#lens-data">Lens data</a></li>
     <li><a href="#zemax-run">How Zemax was run</a></li>
@@ -38,6 +38,13 @@
 
 
 
+<section id="layout">
+  <h2>The design</h2>
+  <p>A 10 mm beam at 555 nm cut to 1.001 mm by an aperture in front of two ideal 100 mm lenses, saved at the 200 mm gap RayCrafter&#x27;s Collimate found. It once set that gap to 0 mm (raycrafter #193).</p>
+
+  <figure><div class="plate"><img src="../raycrafter_analysis/figs/layout.png" alt="RayCrafter&#x27;s own ray diagram."></div><figcaption>RayCrafter&#x27;s own ray diagram.</figcaption></figure>
+</section>
+
 <section id="verdict">
   <h2>RayCrafter against Zemax</h2>
   <div class="callout warn"><strong class="h">This is RayCrafter's development branch</strong>
@@ -49,6 +56,8 @@
   So a difference may be in the export, in a calculation, or in what a quantity means. Each row is
   the largest difference over every field (0°).</p>
   <div class="tally"><div><b style="color:var(--ok)">8</b><span>matching</span></div><div><b style="color:var(--warn)">0</b><span>partial</span></div><div><b style="color:var(--bad)">0</b><span>failing</span></div></div>
+  <p class="src">Every row matches Zemax.</p>
+  <details class="drilldown"><summary>All 8 rows, matches included</summary>
   <div class="scroll"><table>
   <thead><tr><th>Quantity</th><th class="num">Largest difference from Zemax</th><th class="num">Match / partial within</th><th>Result</th></tr></thead>
   <tbody>
@@ -61,14 +70,8 @@
     <tr><td>Divergence at the gap RayCrafter&#x27;s Collimate found<span class="src">Zemax 5.408471e-13, RayCrafter 3.538276e-13. The exported file is saved at that gap, so Zemax&#x27;s rays must leave it collimated</span></td><td class="num">1.87e−13 µrad</td><td class="num">1 / 50 µrad</td><td><span class="chip ok">Match</span></td></tr>
     <tr><td>Collimate, run again: the gap<span class="src">Zemax 200, RayCrafter 200. Against the gap in the file that Zemax traced</span></td><td class="num">0 mm</td><td class="num">0.0001 / 0.001 mm</td><td><span class="chip ok">Match</span></td></tr>
   </tbody></table></div>
+  </details>
 
-</section>
-
-<section id="layout">
-  <h2>The design</h2>
-  <p>A 10 mm beam at 555 nm cut to 1.001 mm by an aperture in front of two ideal 100 mm lenses, saved at the 200 mm gap RayCrafter&#x27;s Collimate found. It once set that gap to 0 mm (raycrafter #193).</p>
-  <figure><div class="plate"><img src="../raycrafter_analysis/figs/layout.png" alt="RayCrafter's ray diagram"></div>
-    <figcaption>RayCrafter's own ray diagram.</figcaption></figure>
 </section>
 
 <section id="rays">

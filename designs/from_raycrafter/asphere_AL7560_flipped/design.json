@@ -1,5 +1,6 @@
 {
  "name": "asphere_AL7560_flipped",
+ "group": "aspheres",
  "title": "Asphere AL7560, turned round",
  "summary": "Thorlabs AL7560, with high-order terms below 1e-16, turned round, under a collimated 30 mm beam at 587.6 nm, 0 and 1 degree, image at RayCrafter's autofocus.",
  "tests": "RayCrafter's ZMX export of an asphere (it writes the PARM lines itself), and the rays through it traced by both programs. Turned round, so the radius and every coefficient change sign, and the spherical aberration is large: no wave-based quantity is asked for. The RMS spot radius also re-checks the fix of #170.",

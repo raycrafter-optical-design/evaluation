@@ -1,5 +1,6 @@
 {
  "name": "fold_out_of_plane",
+ "group": "folds",
  "title": "Two folds, out of plane",
  "summary": "Two Thorlabs AC254-100-A with a 4 mm beam at 555 nm, 0 and 2 degrees, and a rectangular mirror turning towards -x and an elliptical one at 35 degrees turning up.",
  "tests": "RayCrafter's ZMX export of a folded design (coordinate breaks, mirror and outline): Zemax must trace it to the same rays.",

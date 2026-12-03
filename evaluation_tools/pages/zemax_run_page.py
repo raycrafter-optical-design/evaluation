@@ -1,0 +1,359 @@
+"""The block of a page that compares with our own Zemax run: tables, figures and ``build``.
+
+The verdict rows are made in ``zemax_run.py`` (and ``zemax_run_cases.py``); this module lays them
+out as HTML for each tool, adds the figures, and returns the block and the counts for the landing
+page.
+"""
+
+from __future__ import annotations
+
+import html
+from pathlib import Path
+
+from evaluation_tools.designs import load_json
+from evaluation_tools.pages import raycrafter_curved, zemax_run_cases
+from evaluation_tools.pages.comparison import (
+    STATUS_CLASS,
+    STATUS_LABEL,
+    drilldown_html,
+    tally_counts,
+    tally_html,
+    verdicts,
+)
+from evaluation_tools.pages.rows import failure_phrase
+from evaluation_tools.pages.zemax_run import (
+    COMPARISON,
+    CURVED,
+    FIELD_SYSTEMS,
+    GALVO_SYSTEMS,
+    REPOSITORY,
+    SYSTEM_TITLES,
+    authored_galvo_rows,
+    is_blocked_in_both,
+    named_angles,
+    optiland_rows,
+    raycrafter_rows,
+)
+
+
+# ------------------------------------------------------------------------- HTML ---
+def table_html(rows: list[dict]) -> str:
+    """A tool's tally, then its verdict table: the rows that do not match, then every row in a
+    drill-down (see ``comparison.drilldown_html``)."""
+    tally = f'  <div class="tally">{tally_html(tally_counts(rows))}</div>\n'
+    return tally + drilldown_html(verdict_table_of, rows)
+
+
+def verdict_table_of(rows: list[dict]) -> str:
+    """The verdict table of some rows of a tool's comparison with our own Zemax run."""
+    lines = []
+    for entry in rows:
+        note = f'<span class="src">{html.escape(entry["note"])}</span>' if entry["note"] else ""
+        chip = (
+            f'<span class="chip {STATUS_CLASS[entry["result"]]}">'
+            f"{STATUS_LABEL[entry['result']]}</span>"
+        )
+        lines.append(
+            f'    <tr><td>{html.escape(entry["label"])}{note}</td><td class="num">'
+            f'{html.escape(entry["difference"])}</td><td class="num">'
+            f"{html.escape(entry['tolerance'])}</td><td>{chip}</td></tr>"
+        )
+    return (
+        '  <div class="scroll"><table>\n  <thead><tr><th>Quantity</th>'
+        '<th class="num">Largest difference from Zemax</th>'
+        '<th class="num">Match / partial within</th><th>Result</th></tr></thead>\n  <tbody>\n'
+        + "\n".join(lines)
+        + "\n  </tbody></table></div>"
+    )
+
+
+def figure_html(folder: str, path: str, caption: str) -> str:
+    """One figure on a white plate; the caption says what is drawn."""
+    return (
+        f'  <figure><div class="plate"><img src="../{folder}/{html.escape(path)}" '
+        f'alt="{html.escape(caption)}"></div><figcaption>{html.escape(caption)}</figcaption></figure>'
+    )
+
+
+def optiland_figures_html(figures: dict[str, str]) -> str:
+    """Optiland's plots: the galvo scan, then each system with fields."""
+    folder = "optiland_analysis"
+    parts = []
+    if "galvo" in figures:
+        parts += [
+            '<section id="optiland-galvo">\n  <h2>Optiland: galvo scan</h2>\n'
+            "  <p>The file exactly as authored. Open circles and black dots are Zemax, blue is "
+            "Optiland.</p>",
+            figure_html(
+                folder,
+                figures["galvo"],
+                "Chief-ray position, its departure from a straight line, RMS spot, and the worst "
+                "distance of any ray from Zemax's, against galvo angle.",
+            ),
+            figure_html(
+                folder,
+                figures["galvo_spots"],
+                "Spot diagrams about their centroids: Zemax above, Optiland below. Same rays, "
+                "so the RMS here counts every ray alike.",
+            ),
+            "</section>",
+        ]
+    for system in FIELD_SYSTEMS:
+        if f"{system}_fields" not in figures:
+            continue
+        title = SYSTEM_TITLES[system][0]
+        parts += [
+            f'<section id="optiland-{system.replace("_", "-")}">\n'
+            f"  <h2>Optiland: {title[0].lower()}{title[1:]}</h2>",
+            figure_html(
+                folder,
+                figures[f"{system}_fields"],
+                "Against field angle. Blue: from Optiland's rays and OPD with Zemax's meaning. "
+                "Orange: Optiland's own analysis as it comes, where it differs.",
+            ),
+        ]
+        if f"{system}_diffraction" in figures:
+            parts.append(
+                figure_html(
+                    folder,
+                    figures[f"{system}_diffraction"],
+                    "MTF and a section of the Huygens PSF (scaled to its peak) at three fields.",
+                )
+            )
+        parts.append("</section>")
+    if "own_fields_afocal" in figures:
+        parts += [
+            '<section id="optiland-afocal">\n  <h2>Optiland: afocal image space</h2>',
+            figure_html(
+                folder,
+                figures["own_fields_afocal"],
+                "OPD of Zemax's rays against their distance from the pupil's centre: Optiland's "
+                "default reference sphere, and its plane reference with the sign turned.",
+            ),
+            "</section>",
+        ]
+    return "\n".join(parts)
+
+
+RAYCRAFTER_CAPTIONS = {
+    "galvo_scan": "Galvo scan with beams at the equivalent angles.",
+    "rms_vs_field": "RMS spot radius against field angle.",
+    "wavefront_vs_field": "Strehl ratio and RMS wavefront against field angle.",
+    "distortion": "Distortion, f-tan and f-theta.",
+    "field_curvature": (
+        "Field curvature. Zemax's sign is turned only after an odd number of mirrors, which "
+        "reverses its z (the legend says where)."
+    ),
+    "vignetting": "Light through, and relative illumination, against field angle.",
+    "ray_fan": "Ray fan, last field.",
+    "mtf_field_1": "MTF (one wavelength), first field.",
+    "mtf_field_2": "MTF (one wavelength), second field.",
+    "mtf_field_3": "MTF (one wavelength), middle field.",
+    "colour_mtf_field_3": "MTF (all wavelengths), middle field.",
+    "colour_mtf_field_5": "MTF (all wavelengths), last field.",
+}
+
+
+def raycrafter_figures_html(figures: dict[str, str], system: str) -> str:
+    """RayCrafter's plots with Zemax's points over them."""
+    folder = "raycrafter_analysis"
+    shown = [
+        figure_html(folder, figures[name], text)
+        for name, text in RAYCRAFTER_CAPTIONS.items()
+        if name in figures
+    ]
+    pairs = [
+        '  <div class="pair">\n' + "\n".join(shown[i : i + 2]) + "\n  </div>"
+        for i in range(0, len(shown), 2)
+    ]
+    where = "flat-image systems" if system == "field_sweep_flat_image" else "file's own fields"
+    return (
+        '<section id="raycrafter-plots">\n  <h2>RayCrafter: its own plots</h2>\n'
+        "  <p>What RayCrafter's window and report draw, with Zemax's points over them (open "
+        f"markers), on the {where}.</p>\n" + "\n".join(pairs) + "\n</section>"
+    )
+
+
+def systems_html(systems: list[str], raycrafter: dict) -> str:
+    """The table of how Zemax was run: which systems, and which tool each tests."""
+    rows = []
+    for system in systems:
+        title, what = SYSTEM_TITLES[system]
+        tools = "Optiland" + (", RayCrafter" if system in raycrafter else "")
+        if system == "as_authored_flat_image" and system in raycrafter:
+            tools = "Optiland, RayCrafter (equivalent beams)"
+        rows.append(f"    <tr><td>{title}</td><td>{what}</td><td>{tools}</td></tr>")
+    return (
+        '  <div class="scroll"><table>\n'
+        "  <thead><tr><th>System</th><th>What it is</th><th>Tests</th></tr></thead>\n  <tbody>\n"
+        + "\n".join(rows)
+        + "\n  </tbody></table></div>"
+    )
+
+
+def left_out_note_html(raycrafter: dict) -> str:
+    """A paragraph naming the galvo angles left out of the chief-ray rows because both programs
+    block the chief ray there; empty if there are none."""
+    angles = raycrafter.get("as_authored", {}).get("angles", [])
+    left_out = [angle["galvo_angle_deg"] for angle in angles if is_blocked_in_both(angle)]
+    if not left_out:
+        return ""
+    return (
+        f'  <p class="src">{html.escape(named_angles(left_out, "deg"))}: both programs block the '
+        "chief ray (Zemax vignettes it, RayCrafter gives none), so those angles are left out of "
+        "the chief-ray rows above.</p>\n"
+    )
+
+
+def raycrafter_html(
+    raycrafter: dict | None, optiland: dict, row_notes: dict[str, str] | None = None
+) -> tuple[str, list[dict]]:
+    """RayCrafter's section, and its rows; a short note where it was not compared."""
+    if raycrafter is None:
+        return (
+            '<section id="verdict-raycrafter">\n  <h2>RayCrafter against Zemax</h2>\n'
+            "  <p>Not compared: RayCrafter's development branch refuses this file (see the box "
+            "at the top of the page).</p>\n</section>",
+            [],
+        )
+    # The file as authored comes first, apart from any adjusted system: its galvo scan, and
+    # its curved image where it has one. Notes are checked against every row at once.
+    galvo_count = len(authored_galvo_rows(raycrafter))
+    noted = zemax_run_cases.with_notes(
+        authored_galvo_rows(raycrafter) + raycrafter_rows(raycrafter, optiland), row_notes or {}
+    )
+    authored_rows, rows = noted[:galvo_count], noted[galvo_count:]
+    curved_rows = (
+        raycrafter_curved.labelled(raycrafter_rows(raycrafter, optiland, CURVED))
+        if CURVED in raycrafter
+        else []
+    )
+    if curved_rows:
+        authored_rows += curved_rows
+        authored = raycrafter_curved.section_html(
+            raycrafter, authored_rows, table_html(authored_rows), figure_html
+        )
+    elif authored_rows:
+        authored = f"  <h3>The file as authored</h3>\n{table_html(authored_rows)}\n"
+    else:
+        authored = ""
+    authored += left_out_note_html(raycrafter)
+    flat_heading = (
+        "\n  <h3>With the image made flat (not the file as authored)</h3>" if curved_rows else ""
+    )
+    commit = raycrafter["versions"]["raycrafter_commit"]
+    link = f"https://github.com/raycrafter-optical-design/raycrafter/commit/{commit}"
+    galvo = ""
+    if "as_authored_flat_image" in raycrafter:
+        galvo = (
+            " Its import refuses a tilted galvo (raycrafter #168), so for the galvo scan it is "
+            "given ordinary beams at the equivalent angles."
+            if raycrafter.get("as_authored_import_refused")
+            else " Here, as an extra comparison, the galvo scan is given ordinary beams at the "
+            "equivalent angles; the scan of the file as authored is above."
+        )
+    flat_rows = (
+        f"  <p>The rows below are on a system with a flat image.{galvo}</p>\n{table_html(rows)}"
+        if rows
+        else ""
+    )
+    notes = "".join(f"<li>{html.escape(n)}</li>" for n in raycrafter["import_notes"])
+    return (
+        f"""<section id="verdict-raycrafter">
+  <h2>RayCrafter against Zemax</h2>
+  <div class="callout warn"><strong class="h">This is RayCrafter's development branch</strong>
+  <p>Tested at commit <a href="{link}">{commit[:8]}</a> of <code>dev</code>, not the release on PyPI.</p></div>
+{authored}{flat_heading}
+{flat_rows}
+  <details><summary>What RayCrafter said when it imported the file</summary><ul>{notes}</ul></details>
+</section>""",
+        authored_rows + rows,
+    )
+
+
+def failing_rows(rows: list[dict]) -> list[dict]:
+    """The label and what is wrong (``rows.failure_phrase``) of each failing row, for a page's "Not working" box."""
+    return [
+        {"label": entry["label"], "what": failure_phrase(entry["difference"], entry["note"])}
+        for entry in rows
+        if entry["result"] == "fail"
+    ]
+
+
+def run_when(design_dir: Path) -> str:
+    """When Zemax was run on a design, from its ``run.json``: the date, and the time where the
+    record has one (runs made before the time was recorded have the date only); "" if none."""
+    path = design_dir / "Zemax_reference_output" / "run.json"
+    if not path.exists():
+        return ""
+    record = load_json(path)
+    return f"{record['date']} {record['time']}" if "time" in record else record["date"]
+
+
+def build(design_dir: Path) -> dict | None:
+    """The block of a page, and the counts for the landing page; None if there is no Zemax run.
+
+    Returns
+    -------
+    dict or None
+        ``html``, ``counts`` (Optiland), ``raycrafter_counts`` (absent if RayCrafter was not
+        compared), ``rows`` and ``raycrafter_rows`` (the rows behind the counts, see
+        ``comparison.verdicts``), ``failing`` (the failing rows of each tool, with their
+        differences) and ``versions``.
+    """
+    optiland_path = design_dir / "optiland_analysis" / COMPARISON
+    raycrafter_path = design_dir / "raycrafter_analysis" / COMPARISON
+    if not optiland_path.exists():
+        return None
+    optiland = load_json(optiland_path)
+    raycrafter = load_json(raycrafter_path) if raycrafter_path.exists() else None
+    design = load_json(design_dir / "design.json")
+    row_notes = design.get("row_notes", {})
+    ours = zemax_run_cases.with_notes(optiland_rows(optiland), row_notes.get("optiland", {}))
+    theirs_html, theirs = raycrafter_html(raycrafter, optiland, row_notes.get("raycrafter", {}))
+    shown = (*GALVO_SYSTEMS, *FIELD_SYSTEMS, "own_fields_afocal")
+    systems = [s for s in shown if s in optiland]
+    compared = raycrafter or {}
+    folder = f"{REPOSITORY}/designs/from_zemax/{design_dir.name}"
+    when = run_when(design_dir) or optiland["zemax_run"]
+    system = next((s for s in ("field_sweep_flat_image", "own_fields") if s in compared), "")
+    body = f"""<section id="verdict-optiland">
+  <h2>Optiland against Zemax</h2>
+  <p>Optiland {html.escape(optiland["versions"]["optiland"])}, as released, with the file
+  preparation and patches listed under "Optiland issues found". Nothing here uses RayCrafter. Each
+  row is the largest difference from our own Zemax run (OpticStudio
+  {html.escape(optiland["versions"]["opticstudio"])}) over every galvo angle or field of every
+  system below.</p>
+{table_html(ours)}
+</section>
+
+{theirs_html}
+
+<section id="zemax-run">
+  <h2>How Zemax was run</h2>
+  <p>By <code>make_zemax_reference.py</code>, the same way for every design, on
+  {when}.
+  What is asked for, and which tool each result tests, is in
+  <a href="{folder}/zemax_analyses.md">zemax_analyses.md</a>; every file is in
+  <a href="{folder}/Zemax_reference_output">Zemax_reference_output</a>.</p>
+{systems_html(systems, compared)}
+</section>
+
+{optiland_figures_html(optiland["figs"])}
+
+{raycrafter_figures_html(raycrafter["figs"], system) if raycrafter and raycrafter["figs"] else ""}
+"""
+    result = {
+        "html": body,
+        "counts": tally_counts(ours),
+        "rows": verdicts(ours),
+        "failing": {"Optiland": failing_rows(ours)},
+        "versions": {"opticstudio": optiland["versions"]["opticstudio"]},
+        "when": run_when(design_dir),
+    }
+    if raycrafter:
+        result["raycrafter_counts"] = tally_counts(theirs)
+        result["raycrafter_rows"] = verdicts(theirs)
+        result["failing"]["RayCrafter"] = failing_rows(theirs)
+        result["versions"]["raycrafter_commit"] = raycrafter["versions"]["raycrafter_commit"]
+    return result

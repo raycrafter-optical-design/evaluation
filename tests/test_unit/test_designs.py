@@ -8,7 +8,7 @@ from evaluation_tools.designs import (
     design_folders,
     single_file,
 )
-from evaluation_tools.pages.landing import NONE_YET, build_landing
+from evaluation_tools.pages.landing import build_landing
 from evaluation_tools.pages.redirects import MOVED_FROM_ZEMAX, write_redirects
 
 
@@ -60,9 +60,9 @@ def test_the_landing_page_lists_each_kind_under_its_own_heading(tmp_path):
     page = (tmp_path / "index.html").read_text(encoding="utf-8")
 
     assert 'href="designs/from_zemax/a_design/HTML_summary/index.html"' in page
-    zemax_section, raycrafter_section = page.split('<section id="raycrafter-designs">')
-    assert "A design" in zemax_section
-    assert NONE_YET in raycrafter_section
+    assert "A design" in page and "Made in Zemax" in page
+    assert '<tr class="group-row"><th colspan="2">Made in RayCrafter' not in page
+    assert 'class="card"' not in page
 
 
 def test_each_old_page_address_sends_the_reader_to_the_page_that_now_exists(tmp_path):

@@ -1,5 +1,6 @@
 {
  "name": "immersion_object_under_coverslip",
+ "group": "immersion",
  "title": "Object in water under a coverslip",
  "summary": "An object point in water (object-space NA 0.03 = n sin theta) under a 0.17 mm N-BK7 coverslip, imaged by a Thorlabs AC254-050-A at 550 nm.",
  "tests": "An object in a medium: Zemax's surface 0 glass, and what Zemax takes object-space NA to be there.",

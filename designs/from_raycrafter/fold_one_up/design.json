@@ -1,5 +1,6 @@
 {
  "name": "fold_one_up",
+ "group": "folds",
  "title": "One fold mirror, up",
  "summary": "Two Thorlabs AC254-100-A with a 4 mm beam at 555 nm, 0 and 2 degrees, and a rectangular 25 x 40 mm mirror that turns the light up.",
  "tests": "RayCrafter's ZMX export of a folded design (coordinate breaks, mirror and outline): Zemax must trace it to the same rays.",

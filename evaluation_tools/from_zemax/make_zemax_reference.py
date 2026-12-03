@@ -881,6 +881,7 @@ def do_design(zos: Any, oss: Any, design_dir: Path, settings: dict[str, Any], ou
         "zmx": settings["zmx"],
         "zmx_sha256": hashlib.sha256(source.read_bytes()).hexdigest(),
         "date": datetime.date.today().isoformat(),
+        "time": datetime.datetime.now().strftime("%H:%M"),
         "versions": software_versions(zos),
         "settings": settings,
         "failed_steps": run.failed,

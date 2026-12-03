@@ -1,5 +1,6 @@
 {
  "name": "asphere_AL2550G_flipped",
+ "group": "aspheres",
  "title": "Asphere AL2550G, turned round",
  "summary": "Thorlabs AL2550G-A, turned round, under a collimated 12 mm beam at 532 nm, 0 and 1 degree, image at RayCrafter's autofocus.",
  "tests": "RayCrafter's ZMX export of an asphere (it writes the PARM lines itself), and the rays through it traced by both programs. Turned round, so the radius and every coefficient change sign, and the spherical aberration is large: no wave-based quantity is asked for.",

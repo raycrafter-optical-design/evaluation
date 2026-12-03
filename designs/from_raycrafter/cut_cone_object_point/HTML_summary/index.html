@@ -14,9 +14,9 @@
 <nav class="rail" aria-label="Contents">
   <p><a href="../../../../index.html">All designs</a></p>
   <ol>
+    <li><a href="#layout">The design</a></li>
     <li><a href="#tested">What is tested</a></li>
     <li><a href="#verdict">RayCrafter against Zemax</a></li>
-    <li><a href="#layout">The design</a></li>
     <li><a href="#rays">Rays</a></li>
     <li><a href="#plots">RayCrafter's own plots</a></li>
     <li><a href="#lens-data">Lens data</a></li>
@@ -40,6 +40,13 @@
 
 <section style="border-bottom:0;padding-bottom:0"><div class="callout"><strong class="h">Not working on this page</strong><ul><li>RMS spot radius, fields with rays stopped, against Zemax&#x27;s own rays: differs by 21.74 %</li><li>Strehl ratio, every field: differs by 0.03944</li></ul><p>RMS spot radius: RayCrafter keeps its 6-ring pattern while 19 or more rays get through; the outermost ring through is at 0.67 of the pupil radius and light gets through to 0.79, where the aberration is largest. Its own rays summed finely give a spot about 30 % larger (see the spot row). Zemax&#x27;s 10 rings stop at 0.70, so the number it is compared with is short too.</p><p>Strehl ratio and RMS wavefront of a cut cone off the axis: raycrafter #198.</p></div></section>
 
+<section id="layout">
+  <h2>The design</h2>
+  <p>An object point on axis, and one at 1 mm, each with an object-space NA of 0.04 at 555 nm, imaged by a Thorlabs AC254-100-A 400 mm away. The lens rim passes NA 0.0317, 79 % of the cone&#x27;s diameter. RayCrafter once gave the MTF the cutoff of the whole cone (raycrafter #142, #174).</p>
+
+  <figure><div class="plate"><img src="../raycrafter_analysis/figs/layout.png" alt="RayCrafter&#x27;s own ray diagram."></div><figcaption>RayCrafter&#x27;s own ray diagram.</figcaption></figure>
+</section>
+
 <section id="tested">
   <h2>What is tested</h2>
   <p>The MTF of an object point whose cone a lens rim cuts: it must end at the cutoff of the light that gets through, not of the whole cone.</p>
@@ -57,6 +64,16 @@
   So a difference may be in the export, in a calculation, or in what a quantity means. Each row is
   the largest difference over every field (0 mm, 1 mm).</p>
   <div class="tally"><div><b style="color:var(--ok)">13</b><span>matching</span></div><div><b style="color:var(--warn)">2</b><span>partial</span></div><div><b style="color:var(--bad)">2</b><span>failing</span></div></div>
+  <p class="src">Not matching: partial and fail rows.</p>
+  <div class="scroll"><table>
+  <thead><tr><th>Quantity</th><th class="num">Largest difference from Zemax</th><th class="num">Match / partial within</th><th>Result</th></tr></thead>
+  <tbody>
+    <tr><td>RMS spot radius, fields with rays stopped, against Zemax&#x27;s own rays<span class="src">Zemax&#x27;s RMS operand counts the stopped rays too, so its rays that get through are used. field 0: Zemax&#x27;s rays 11.54, RayCrafter 14.03, Zemax&#x27;s operand 34.28, RayCrafter&#x27;s own rays summed finely 14.17 um; field 1: Zemax&#x27;s rays 11.6, RayCrafter 14.12, Zemax&#x27;s operand 34.46, RayCrafter&#x27;s own rays summed finely 14.26 um</span></td><td class="num">21.74 %</td><td class="num">1 / 2 %</td><td><span class="chip bad">Fail</span></td></tr>
+    <tr><td>Strehl ratio, every field<span class="src">Against Zemax&#x27;s Huygens PSF, which prints three decimals.</span></td><td class="num">0.03944</td><td class="num">0.005 / 0.02</td><td><span class="chip bad">Fail</span></td></tr>
+    <tr><td>MTF (one wavelength), every field<span class="src">At RayCrafter&#x27;s own frequencies.</span></td><td class="num">0.007434</td><td class="num">0.005 / 0.02</td><td><span class="chip warn">Partial</span></td></tr>
+    <tr><td>MTF (all wavelengths), every field<span class="src">At RayCrafter&#x27;s own frequencies.</span></td><td class="num">0.007434</td><td class="num">0.005 / 0.02</td><td><span class="chip warn">Partial</span></td></tr>
+  </tbody></table></div>
+  <details class="drilldown"><summary>All 17 rows, matches included</summary>
   <div class="scroll"><table>
   <thead><tr><th>Quantity</th><th class="num">Largest difference from Zemax</th><th class="num">Match / partial within</th><th>Result</th></tr></thead>
   <tbody>
@@ -78,14 +95,8 @@
     <tr><td>Grid distortion, largest<span class="src">Zemax 1.8e-05 %</span></td><td class="num">4.58e−07 percentage points</td><td class="num">0.005 / 0.05 percentage points</td><td><span class="chip ok">Match</span></td></tr>
     <tr><td>Distortion against object height</td><td class="num">4.1e−13 percentage points</td><td class="num">0.005 / 0.05 percentage points</td><td><span class="chip ok">Match</span></td></tr>
   </tbody></table></div>
+  </details>
   <div class="callout info"><strong class="h">Not compared</strong><p><strong>Rays at the image, ray by ray</strong>: Not compared at these fields: an aperture stops part of the light, and the two pupil patterns do not have the same points among what is left (or RayCrafter has fitted its pattern to the opening). The share of light through is scored below. at 0, Zemax 169 of 331 rays through, RayCrafter 61 of 127; at 1, Zemax 169 of 331 rays through, RayCrafter 61 of 127</p><p><strong>RMS spot against focus</strong>: Some rays are stopped, and Zemax&#x27;s RMS operands count them all the same, so there is no number of Zemax&#x27;s to compare with</p></div>
-</section>
-
-<section id="layout">
-  <h2>The design</h2>
-  <p>An object point on axis, and one at 1 mm, each with an object-space NA of 0.04 at 555 nm, imaged by a Thorlabs AC254-100-A 400 mm away. The lens rim passes NA 0.0317, 79 % of the cone&#x27;s diameter. RayCrafter once gave the MTF the cutoff of the whole cone (raycrafter #142, #174).</p>
-  <figure><div class="plate"><img src="../raycrafter_analysis/figs/layout.png" alt="RayCrafter's ray diagram"></div>
-    <figcaption>RayCrafter's own ray diagram.</figcaption></figure>
 </section>
 
 <section id="rays">

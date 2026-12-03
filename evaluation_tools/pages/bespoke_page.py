@@ -13,16 +13,18 @@ from datetime import date
 from pathlib import Path
 
 from evaluation_tools.designs import load_json
-from evaluation_tools.pages import zemax_run
+from evaluation_tools.pages import zemax_run_page
 from evaluation_tools.pages.comparison import (
     evaluate_rows,
     format_value,
     tallies_html,
     tally_counts,
+    template_verdicts_drilldown,
     verdict_head_html,
     verdict_rows_html,
     verdicts,
 )
+from evaluation_tools.pages.design_layout import move_layout_first, move_section_before
 from evaluation_tools.pages.output import write_page
 from evaluation_tools.pages.upstream_links import link_upstream_issues
 
@@ -53,6 +55,28 @@ def lens_rows_html(rows: list[dict]) -> str:
             + "</tr>"
         )
     return "\n".join(out)
+
+
+def not_working_html(failing: dict[str, list[dict]]) -> str:
+    """The box at the top of the page: every failing row of each tool, from the verdicts.
+
+    ``failing`` maps a tool's name to its failing rows (``zemax_run_page.failing_rows``). Empty
+    if nothing fails.
+    """
+    items = "".join(
+        f"<li>{tool}: {html.escape(entry['label'])}, {html.escape(entry['what'])}</li>"
+        for tool, entries in failing.items()
+        for entry in entries
+    )
+    if not items:
+        return ""
+    return (
+        '<section id="not-working" style="padding-block:1.4rem .4rem;border-bottom:0">'
+        '<div class="callout"><strong class="h">Not working on this page</strong>'
+        f"<ul>{items}</ul>"
+        '<p class="src">Every failing row of the tables below, against our own Zemax run.</p>'
+        "</div></section>\n\n"
+    )
 
 
 def versions_text(design: dict, results: dict, raycrafter_results: dict | None) -> str:
@@ -121,7 +145,7 @@ def build_design(design_dir: Path, write: bool = True) -> dict:
         counts_by_tool["RayCrafter"] = entry["raycrafter_counts"]
         adjustments = "".join(f"<li>{html.escape(line)}</li>" for line in raycrafter["adjustments"])
 
-    run = zemax_run.build(design_dir)
+    run = zemax_run_page.build(design_dir)
     if run:  # our own Zemax run replaces the verdicts read off the authors' plots
         entry["counts"], entry["rows"] = run["counts"], run["rows"]
         if "raycrafter_counts" in run:
@@ -129,7 +153,13 @@ def build_design(design_dir: Path, write: bool = True) -> dict:
             entry["raycrafter_rows"] = run["raycrafter_rows"]
     if not write:
         return entry
-    template = (design_dir / "HTML_summary" / "template.html").read_text(encoding="utf-8")
+    template = move_layout_first(
+        (design_dir / "HTML_summary" / "template.html").read_text(encoding="utf-8")
+    )
+    template = template_verdicts_drilldown(template, rows)
+    if run:  # the box of what fails comes straight after the header, above the layout
+        box = not_working_html(run["failing"])
+        template = template.replace("</header>\n", "</header>\n\n" + box, 1)
     page = (
         template.replace("@@ZEMAX_RUN@@", run["html"] if run else "")
         .replace("@@TITLE@@", html.escape(design["name"]))
@@ -139,9 +169,10 @@ def build_design(design_dir: Path, write: bool = True) -> dict:
         .replace("@@RAYCRAFTER_ADJUSTMENTS@@", adjustments)
         .replace("$LENS_ROWS", lens_rows_html(results["lens_table"]))
         .replace("$GENERATED", date.today().isoformat())
+        .replace("$ZEMAX_RUN_WHEN", html.escape(run["when"]) if run else "date not recorded")
         .replace("$VERSIONS", versions_text(design, results, raycrafter))
         .replace("@@CHART_DATA@@", json.dumps(chart_data(results, digitised, raycrafter)))
     )
-    page = link_upstream_issues(page)
+    page = move_section_before(link_upstream_issues(page), "zemax-run", "reproduce")
     write_page((design_dir / "HTML_summary" / "index.html"), page)
     return entry

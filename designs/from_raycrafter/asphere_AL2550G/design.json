@@ -1,5 +1,6 @@
 {
  "name": "asphere_AL2550G",
+ "group": "aspheres",
  "title": "Asphere AL2550G",
  "summary": "Thorlabs AL2550G-A, the right way round, under a collimated 18 mm beam at 532 nm, 0 and 1 degree, image at RayCrafter's autofocus.",
  "tests": "RayCrafter's ZMX export of an asphere (it writes the PARM lines itself), and the rays through it traced by both programs.",

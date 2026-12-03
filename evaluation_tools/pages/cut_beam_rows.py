@@ -4,7 +4,7 @@ from __future__ import annotations
 
 from evaluation_tools.differences import worst_absolute, worst_relative_percent
 from evaluation_tools.pages import tolerances
-from evaluation_tools.pages.zemax_run import row
+from evaluation_tools.pages.rows import row
 
 
 def cut_beam_rows(cut: dict) -> list[dict]:

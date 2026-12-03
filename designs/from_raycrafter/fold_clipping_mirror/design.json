@@ -1,5 +1,6 @@
 {
  "name": "fold_clipping_mirror",
+ "group": "folds",
  "title": "A mirror that clips the beam",
  "summary": "Two Thorlabs AC254-100-A with a 4 mm beam at 555 nm, 0 and 2 degrees, and an elliptical mirror too small for the 2 degree beam.",
  "tests": "RayCrafter's ZMX export of a folded design (coordinate breaks, mirror and outline): Zemax must trace it to the same rays. Here the mirror blocks part of one beam: the same rays must get through.",

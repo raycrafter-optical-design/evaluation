@@ -1,5 +1,6 @@
 {
  "name": "apodization_gaussian_filled_stop",
+ "group": "apodization",
  "title": "Gaussian beam filling a stop",
  "summary": "A Thorlabs LA1509 singlet (f = 100 mm) at 550 nm with an 11 mm stop in front, filled by a Gaussian beam (fill factor 1).",
  "tests": "RayCrafter writes a Gaussian beam profile as Zemax's Gaussian pupil apodization, `GFAC G 1`\nwith G = 1 / F^2 for a fill factor F; the syntax is inferred, not copied from a Zemax file.\nDoes Zemax read it so, and then give RayCrafter's Strehl and MTF?",

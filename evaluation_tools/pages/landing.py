@@ -7,10 +7,21 @@ from datetime import date
 from pathlib import Path
 
 from evaluation_tools.designs import FROM_RAYCRAFTER, FROM_ZEMAX
-from evaluation_tools.pages.comparison import tallies_html
+from evaluation_tools.pages.comparison import STATUS_CLASS
 from evaluation_tools.pages.output import write_page
 
-NONE_YET = '    <p class="src">None yet.</p>'
+# The groups of the designs made in RayCrafter, in the order the page shows them. Each design
+# names its group in its design.json ("group"); this gives the heading for each key.
+RAYCRAFTER_GROUPS = {
+    "singlets_achromats": "Singlets and achromats at infinity",
+    "aspheres": "Aspheres",
+    "folds": "Folds",
+    "immersion": "Immersion: media and coverslips",
+    "apodization": "Apodization: Gaussian and uniform beams",
+    "telescopes_afocal": "Telescopes and afocal systems",
+    "finite_objects": "Finite objects and distortion",
+    "stops_clipping": "Stops and clipping",
+}
 
 
 LANDING_TEMPLATE = """<!doctype html>
@@ -64,21 +75,7 @@ and each one lists where it stands upstream in
   analyses of each tool with a README listing every file, and the generated page in <code>HTML_summary/</code>.</p>
 </section>
 
-<section id="designs">
-  <h2>Made in Zemax</h2>
-  <p>Can Optiland, and RayCrafter, read the Zemax file and give what Zemax gives?</p>
-  <div class="cards">
-@@ZEMAX_CARDS@@
-  </div>
-</section>
-
-<section id="raycrafter-designs">
-  <h2>Made in RayCrafter</h2>
-  <p>Does the Zemax file RayCrafter exports give, in Zemax, what RayCrafter says it should?</p>
-  <div class="cards">
-@@RAYCRAFTER_CARDS@@
-  </div>
-</section>
+@@GLANCE@@
 
 <footer>Generated @@DATE@@ by <code>evaluation_tools/build_summary.py</code>.
 <a href="https://github.com/raycrafter-optical-design/evaluation">Source on GitHub</a>.</footer>
@@ -89,37 +86,85 @@ and each one lists where it stands upstream in
 """
 
 
-def card_html(entry: dict) -> str:
-    """One design card for the landing page.
+def page_link(entry: dict) -> str:
+    """The path of a design's page, from the repository root."""
+    return f"designs/{entry['kind']}/{entry['dir_name']}/HTML_summary/index.html"
 
-    Parameters
-    ----------
-    entry : dict
-        A built design: ``design`` (its design.json), ``kind`` (``FROM_ZEMAX`` or
-        ``FROM_RAYCRAFTER``), ``dir_name``, ``counts`` (Optiland's; designs made in Zemax only)
-        and, where RayCrafter was compared, ``raycrafter_counts``. A design made in RayCrafter
-        without counts has no page yet, so no link.
+
+def counts_html(tool: str, counts: dict[str, int]) -> str:
+    """One tool's counts, each coloured as its chip is: "11 match", "3 partial", "5 fail".
+
+    A count of zero is muted. The words are written as well as coloured, so the view does not
+    rest on colour alone.
     """
-    design = entry["design"]
-    title = html.escape(design["title"])
-    summary = f"      <p>{html.escape(design['summary'])}</p>\n"
-    if entry["kind"] == FROM_RAYCRAFTER:
-        if "raycrafter_counts" not in entry:
-            return f'    <div class="card"><h3>{title}</h3>\n{summary}      <p>Zemax not run yet.</p></div>'
-        counts_by_tool = {"RayCrafter": entry["raycrafter_counts"]}
-        status = ""
-    else:
-        counts_by_tool = {"Optiland": entry["counts"]}
-        if "raycrafter_counts" in entry:
-            counts_by_tool["RayCrafter"] = entry["raycrafter_counts"]
-        status = (
-            f"      <p>RayCrafter: {html.escape(design.get('raycrafter', 'not yet tried'))}</p>\n"
-        )
-    link = f"designs/{entry['kind']}/{entry['dir_name']}/HTML_summary/index.html"
+    parts = [
+        f'<span class="count {STATUS_CLASS[status] if counts[status] else "none"}">'
+        f"{counts[status]} {status}</span>"
+        for status in ("match", "partial", "fail")
+    ]
     return (
-        f'    <div class="card"><h3><a href="{html.escape(link)}">{title}</a></h3>\n'
-        f"{summary}{status}      {tallies_html(counts_by_tool)}</div>"
+        f'<div class="glance-row"><span class="tool-label">{tool}</span>'
+        + "".join(parts)
+        + "</div>"
     )
+
+
+def glance_row_html(entry: dict) -> str:
+    """One design's row: its title, linked to its page, with its one-line summary under it, and
+    each tool's counts."""
+    title = html.escape(entry["design"]["title"])
+    summary = html.escape(entry["design"]["summary"])
+    if entry["kind"] == FROM_RAYCRAFTER and "raycrafter_counts" not in entry:
+        counts = '<span class="src">Zemax not run yet.</span>'
+        link = f"<b>{title}</b>"
+    else:
+        counts = ""
+        if entry["kind"] == FROM_ZEMAX:
+            counts += counts_html("Optiland", entry["counts"])
+        if "raycrafter_counts" in entry:
+            counts += counts_html("RayCrafter", entry["raycrafter_counts"])
+        link = f'<a href="{html.escape(page_link(entry))}">{title}</a>'
+    return f'    <tr><td>{link}<span class="src">{summary}</span></td><td>{counts}</td></tr>'
+
+
+def glance_html(entries: list[dict]) -> str:
+    """Every design in one table: title and summary, and each tool's counts. The designs made in
+    RayCrafter are under group headings (``RAYCRAFTER_GROUPS``), "Other" last."""
+    sections = [group_row_html("Made in Zemax")]
+    sections += [glance_row_html(entry) for entry in entries if entry["kind"] == FROM_ZEMAX]
+    for key, title in [*RAYCRAFTER_GROUPS.items(), (None, "Other")]:
+        members = [
+            entry
+            for entry in entries
+            if entry["kind"] == FROM_RAYCRAFTER and group_key(entry) == key
+        ]
+        if not members:
+            continue
+        sections.append(group_row_html(f"Made in RayCrafter: {title}"))
+        sections += [glance_row_html(entry) for entry in members]
+    return (
+        '<section id="at-a-glance">\n  <h2>At a glance</h2>\n'
+        "  <p>Made in Zemax: can Optiland, and RayCrafter, read the Zemax file and give what Zemax\n"
+        "  gives? Made in RayCrafter: does the Zemax file RayCrafter exports give, in Zemax, what\n"
+        "  RayCrafter says it should? Those are grouped by what each design tests. The counts are of\n"
+        "  the rows of each tool's comparison with Zemax, as in the table on the design's page; each\n"
+        "  title links to that page.</p>\n"
+        '  <div class="scroll"><table class="glance">\n'
+        "  <thead><tr><th>Design</th><th>Against Zemax</th></tr></thead>\n  <tbody>\n"
+        + "\n".join(sections)
+        + "\n  </tbody></table></div>\n</section>"
+    )
+
+
+def group_row_html(heading: str) -> str:
+    """A heading row spanning the table."""
+    return f'    <tr class="group-row"><th colspan="2">{html.escape(heading)}</th></tr>'
+
+
+def group_key(entry: dict) -> str | None:
+    """The group a design belongs to, or None if its ``design.json`` names no listed group."""
+    group = entry["design"].get("group")
+    return group if group in RAYCRAFTER_GROUPS else None
 
 
 def build_landing(entries: list[dict], root: Path) -> None:
@@ -128,18 +173,14 @@ def build_landing(entries: list[dict], root: Path) -> None:
     Parameters
     ----------
     entries : list of dict
-        Built designs, as for ``card_html``.
+        Built designs: ``design`` (its design.json), ``kind``, ``dir_name``, ``counts`` (Optiland's;
+        designs made in Zemax only) and, where RayCrafter was compared, ``raycrafter_counts``.
+        A design made in RayCrafter without counts has no page yet, so no link.
     root : pathlib.Path
         The repository root.
     """
 
-    def cards(kind: str) -> str:
-        found = [card_html(entry) for entry in entries if entry["kind"] == kind]
-        return "\n".join(found) if found else NONE_YET
-
-    page = (
-        LANDING_TEMPLATE.replace("@@ZEMAX_CARDS@@", cards(FROM_ZEMAX))
-        .replace("@@RAYCRAFTER_CARDS@@", cards(FROM_RAYCRAFTER))
-        .replace("@@DATE@@", date.today().isoformat())
+    page = LANDING_TEMPLATE.replace("@@GLANCE@@", glance_html(entries)).replace(
+        "@@DATE@@", date.today().isoformat()
     )
     write_page((root / "index.html"), page)
