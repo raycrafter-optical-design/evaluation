@@ -13,6 +13,7 @@ from evaluation_tools.from_raycrafter.folds import (
     layouts_problem,
     zemax_layouts,
 )
+from evaluation_tools.pages.rows import failure_phrase
 from evaluation_tools.pages.zemax_run_page import figure_html
 
 ISSUES = "https://github.com/raycrafter-optical-design/raycrafter/issues"
@@ -49,7 +50,8 @@ def not_working_html(design: dict, rows: list[dict]) -> str:
     if not failing:
         return ""
     items = "".join(
-        f"<li>{html.escape(entry['label'])}: differs by {html.escape(str(entry['difference']))}</li>"
+        f"<li>{html.escape(entry['label'])}: "
+        f"{html.escape(failure_phrase(str(entry['difference']), entry.get('note', '')))}</li>"
         for entry in failing
     )
     findings = "".join(f"<p>{html.escape(text)}</p>" for text in design.get("findings", []))
@@ -87,14 +89,14 @@ def design_layout_html(design_dir: Path, design: dict, results: dict) -> str:
 """
 
 
-# The views worth showing of a design that is not folded: from the end and from above, a
-# system that is the same all round its axis gives circles, or the side view again.
-STRAIGHT_VIEWS = (SIDE_VIEW, "view_oblique")
+# The view worth showing of a design that is not folded, besides the side view at the top of the
+# page: obliquely (from the end or from above, a system the same all round its axis gives circles).
+STRAIGHT_VIEWS = ("view_oblique",)
 
 
 def straight_layout_html(design_dir: Path) -> str:
-    """Zemax's pictures of a design that is not folded, from the side and obliquely, to set
-    beside RayCrafter's ray diagram; empty if there are none.
+    """Zemax's oblique picture of a design that is not folded (the side view is at the top of the
+    page), to set beside RayCrafter's ray diagram; empty if there are none.
 
     Pictures of another export are never shown: a note says so instead.
     """
@@ -120,8 +122,8 @@ def straight_layout_html(design_dir: Path) -> str:
         return ""
     return f"""<section id="zemax-layout">
   <h2>Zemax's layout</h2>
-  <p>The exported <code>.zmx</code> as Zemax draws it, to set beside RayCrafter's ray diagram
-  above.</p>
+  <p>The exported <code>.zmx</code> as Zemax draws it, obliquely (the side view is at the top of
+  the page).</p>
   <div class="pair">
 {chr(10).join(views)}
   </div>

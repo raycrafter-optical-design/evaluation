@@ -20,6 +20,7 @@ from evaluation_tools.pages.comparison import (
     tally_html,
     verdicts,
 )
+from evaluation_tools.pages.rows import failure_phrase
 from evaluation_tools.pages.zemax_run import (
     COMPARISON,
     CURVED,
@@ -251,9 +252,9 @@ def raycrafter_html(
 
 
 def failing_rows(rows: list[dict]) -> list[dict]:
-    """The label and largest difference of each failing row, for a page's "Not working" box."""
+    """The label and what is wrong (``rows.failure_phrase``) of each failing row, for a page's "Not working" box."""
     return [
-        {"label": entry["label"], "difference": entry["difference"]}
+        {"label": entry["label"], "what": failure_phrase(entry["difference"], entry["note"])}
         for entry in rows
         if entry["result"] == "fail"
     ]

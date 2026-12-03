@@ -105,13 +105,16 @@ def test_the_not_working_box_lists_every_failing_row_of_each_tool():
     failing = {
         "Optiland": zemax_run_page.failing_rows(
             [
-                {"label": "A <x>", "result": "fail", "difference": "3 waves"},
-                {"label": "B", "result": "match", "difference": "0"},
+                {"label": "A <x>", "result": "fail", "difference": "3 waves", "note": ""},
+                {"label": "G", "result": "fail", "difference": "fails", "note": "boom"},
+                {"label": "B", "result": "match", "difference": "0", "note": ""},
             ]
         ),
         "RayCrafter": [],
     }
     box = not_working_html(failing)
     assert "Not working on this page" in box and "A &lt;x&gt;" in box and "3 waves" in box
+    assert "G, gives no number (boom)" in box
+    assert "differs by fails" not in box
     assert "B" not in box.split("<ul>")[1].split("</ul>")[0]
     assert not_working_html({"Optiland": [], "RayCrafter": []}) == ""

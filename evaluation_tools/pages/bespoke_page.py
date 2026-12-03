@@ -64,8 +64,7 @@ def not_working_html(failing: dict[str, list[dict]]) -> str:
     if nothing fails.
     """
     items = "".join(
-        f"<li>{tool}: {html.escape(entry['label'])}, differs by "
-        f"{html.escape(str(entry['difference']))}</li>"
+        f"<li>{tool}: {html.escape(entry['label'])}, {html.escape(entry['what'])}</li>"
         for tool, entries in failing.items()
         for entry in entries
     )

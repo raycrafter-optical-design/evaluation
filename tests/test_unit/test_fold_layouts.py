@@ -112,7 +112,7 @@ def test_only_the_saved_views_are_shown(tmp_path) -> None:
     assert "view_x0_y0" not in html_text.split("views not saved")[1]
 
 
-def test_a_straight_design_shows_zemaxs_side_and_oblique_views(tmp_path) -> None:
+def test_a_straight_design_shows_the_oblique_view_and_not_the_side_view_again(tmp_path) -> None:
     zmx = tmp_path / "a.zmx"
     zmx.write_text("same\n", encoding="utf-8")
     views = ["view_x0_y0", "view_x0_y90", "view_x90_y0", "view_oblique"]
@@ -122,7 +122,7 @@ def test_a_straight_design_shows_zemaxs_side_and_oblique_views(tmp_path) -> None
 
     html_text = straight_layout_html(tmp_path)
 
-    assert "view_x0_y0.png" in html_text and "view_oblique.png" in html_text
+    assert "view_oblique.png" in html_text and "view_x0_y0.png" not in html_text
     assert "view_x0_y90.png" not in html_text and "view_x90_y0.png" not in html_text
     assert zemax_layouts_html(tmp_path, {"figs": {}}) == ""  # not the folded section as well
 
