@@ -7,7 +7,7 @@ from datetime import date
 from pathlib import Path
 
 from evaluation_tools.designs import FROM_RAYCRAFTER, FROM_ZEMAX
-from evaluation_tools.pages.comparison import tallies_html
+from evaluation_tools.pages.comparison import STATUS_CLASS, STATUS_LABEL, tallies_html
 from evaluation_tools.pages.output import write_page
 
 NONE_YET = '    <p class="src">None yet.</p>'
@@ -77,6 +77,8 @@ and each one lists where it stands upstream in
   analyses of each tool with a README listing every file, and the generated page in <code>HTML_summary/</code>.</p>
 </section>
 
+@@GLANCE@@
+
 <section id="designs">
   <h2>Made in Zemax</h2>
   <p>Can Optiland, and RayCrafter, read the Zemax file and give what Zemax gives?</p>
@@ -99,6 +101,73 @@ and each one lists where it stands upstream in
 </body>
 </html>
 """
+
+
+def page_link(entry: dict) -> str:
+    """The path of a design's page, from the repository root."""
+    return f"designs/{entry['kind']}/{entry['dir_name']}/HTML_summary/index.html"
+
+
+def lights_html(tool: str, rows: list[dict], counts: dict[str, int]) -> str:
+    """One tool's traffic lights: a light for each row of its comparison, in the table's order.
+
+    The counts are written beside the lights as well, so the view does not rest on colour alone.
+    """
+    lights = "".join(
+        f'<span class="light {STATUS_CLASS[row["result"]]}" '
+        f'title="{html.escape(row["label"])}: {STATUS_LABEL[row["result"]]}"></span>'
+        for row in rows
+    )
+    summary = f"{counts['match']} match, {counts['partial']} partial, {counts['fail']} fail"
+    return (
+        f'<div class="glance-row"><span class="tool-label">{tool}</span>'
+        f'<span class="lights" role="img" aria-label="{tool}: {summary}">{lights}</span>'
+        f'<span class="src">{summary}</span></div>'
+    )
+
+
+def glance_row_html(entry: dict) -> str:
+    """One design's row of the traffic-light view: its title, linked to its page, and its lights."""
+    title = html.escape(entry["design"]["title"])
+    if entry["kind"] == FROM_RAYCRAFTER and "raycrafter_counts" not in entry:
+        lights = '<span class="src">Zemax not run yet.</span>'
+    else:
+        lights = ""
+        if entry["kind"] == FROM_ZEMAX:
+            lights += lights_html("Optiland", entry.get("rows", []), entry["counts"])
+        if "raycrafter_counts" in entry:
+            lights += lights_html(
+                "RayCrafter", entry.get("raycrafter_rows", []), entry["raycrafter_counts"]
+            )
+    link = html.escape(page_link(entry))
+    return f'    <tr><td><a href="{link}">{title}</a></td><td>{lights}</td></tr>'
+
+
+def glance_html(entries: list[dict]) -> str:
+    """The traffic-light view of every design: two columns, title and lights, the designs made in
+    RayCrafter under the same group headings as below."""
+    sections = ['    <tr class="group-row"><th colspan="2">Made in Zemax</th></tr>']
+    sections += [glance_row_html(entry) for entry in entries if entry["kind"] == FROM_ZEMAX]
+    for key, title in [*RAYCRAFTER_GROUPS.items(), (None, "Other")]:
+        members = [
+            entry
+            for entry in entries
+            if entry["kind"] == FROM_RAYCRAFTER and group_key(entry) == key
+        ]
+        if not members:
+            continue
+        sections.append(f'    <tr class="group-row"><th colspan="2">{html.escape(title)}</th></tr>')
+        sections += [glance_row_html(entry) for entry in members]
+    return (
+        '<section id="at-a-glance">\n  <h2>At a glance</h2>\n'
+        "  <p>One light for each row of a design's comparison with Zemax, in the order of its table:\n"
+        "  green matches, amber is partial, red fails. The counts are beside the lights. Each title\n"
+        "  links to the design's page; the cards below it are the same designs, with their tallies.</p>\n"
+        '  <div class="scroll"><table class="glance">\n'
+        "  <thead><tr><th>Design</th><th>Lights</th></tr></thead>\n  <tbody>\n"
+        + "\n".join(sections)
+        + "\n  </tbody></table></div>\n</section>"
+    )
 
 
 def card_html(entry: dict) -> str:
@@ -127,7 +196,7 @@ def card_html(entry: dict) -> str:
         status = (
             f"      <p>RayCrafter: {html.escape(design.get('raycrafter', 'not yet tried'))}</p>\n"
         )
-    link = f"designs/{entry['kind']}/{entry['dir_name']}/HTML_summary/index.html"
+    link = page_link(entry)
     return (
         f'    <div class="card"><h3><a href="{html.escape(link)}">{title}</a></h3>\n'
         f"{summary}{status}      {tallies_html(counts_by_tool)}</div>"
@@ -176,6 +245,7 @@ def build_landing(entries: list[dict], root: Path) -> None:
 
     page = (
         LANDING_TEMPLATE.replace("@@ZEMAX_CARDS@@", cards(FROM_ZEMAX))
+        .replace("@@GLANCE@@", glance_html(entries))
         .replace("@@RAYCRAFTER_CARDS@@", raycrafter_groups_html(entries))
         .replace("@@DATE@@", date.today().isoformat())
     )

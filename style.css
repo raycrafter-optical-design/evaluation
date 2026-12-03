@@ -140,5 +140,16 @@ footer { padding-top: 2rem; color: var(--muted); font-size: 13px; }
 .card h3 a { text-decoration: none; }
 .card p { margin: .4rem 0; color: var(--muted); font-size: 14px; }
 .card .tally { margin: .8rem 0 0; }
+/* At a glance: one light per comparison row, green match, amber partial, red fail. */
+table.glance td { vertical-align: middle; }
+table.glance tr.group-row th { background: var(--bg); color: var(--ink); font-size: 12.5px; padding-top: 1rem; }
+.glance-row { display: flex; flex-wrap: wrap; align-items: center; gap: .3rem .7rem; padding: .15rem 0; }
+.tool-label { font: 600 11px/1 var(--font-display); letter-spacing: .06em; text-transform: uppercase; color: var(--muted); min-width: 5.8rem; }
+.lights { display: inline-flex; flex-wrap: wrap; gap: 5px; }
+.light { display: inline-block; width: 12px; height: 12px; border-radius: 50%; }
+.light.ok { background: var(--ok); }
+.light.warn { background: var(--warn); }
+.light.bad { background: var(--bad); }
+.glance-row .src { display: inline; }
 .card .tally div { min-width: 0; padding: .4rem .7rem; }
 .card .tally b { font-size: 1.2rem; }
