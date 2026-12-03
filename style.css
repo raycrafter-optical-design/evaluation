@@ -84,7 +84,8 @@ td.mono { font-family: var(--font-mono); font-size: 12.5px; }
 .finding .k { font-size: 13px; color: var(--muted); margin-top: .35rem; }
 figure { margin: 1.2rem 0 1.6rem; }
 figure .plate { background: var(--plate); border: 1px solid var(--rule); border-radius: 6px; padding: .6rem; }
-figure img { display: block; width: 100%; height: auto; }
+/* A diagram is at most this tall: a wide one is shown in a typical size, not the full page. */
+figure img { display: block; width: 100%; height: auto; max-height: 460px; object-fit: contain; }
 figcaption { font-size: 13px; color: var(--muted); margin-top: .55rem; max-width: 75ch; }
 .two { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 1rem; }
 .two figure { margin: .6rem 0; }
