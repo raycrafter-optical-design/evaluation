@@ -130,3 +130,9 @@ semi-diameter (mm), which is what Zemax reports; the run warns and the export te
 stop differs. It is no longer skipped.
 **Why:** PR #61 skipped it, saying Zemax has no value of its own, which hid an 11.0 (a diameter)
 where Zemax read 5.5. The stop size decides what a Gaussian fill factor means (raycrafter #140).
+
+## 2026-12-03: Agents may file RayCrafter issues themselves
+**Decision:** agents file RayCrafter issues and comments directly; Optiland and other outside
+projects are still filed only by the human coder. **Why:** RayCrafter is our own project, so a
+draft-and-hand-over step only slows it; reports to outside projects cost credibility if wrong.
+Rob decided.
