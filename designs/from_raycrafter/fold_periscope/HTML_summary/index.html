@@ -38,7 +38,7 @@
   </div>
 </header>
 
-<section style="border-bottom:0;padding-bottom:0"><div class="callout"><strong class="h">Not working on this page</strong><ul><li>MTF (one wavelength), every field: differs by 0.1185</li><li>MTF (all wavelengths), every field: differs by 0.1185</li><li>Field curvature, change from the axis: differs by 1.843 mm</li><li>Field curvature: differs by 1.518 mm</li></ul><p>Where the mirror clips a field, RayCrafter&#x27;s MTF (the same calculation for one wavelength and for all since raycrafter #174) and, with the small mirror, its Strehl ratio part from Zemax&#x27;s. The cause is not yet established (compare #198).</p><p>Field curvature where rays are stopped: RayCrafter takes the best focus of the rays that get through, Zemax of rays near the chief ray, whatever stops the others.</p><p>RMS spot where rays are stopped: RayCrafter keeps its 6-ring pattern while 19 or more rays get through, so its outermost ring can stop short of the opening&#x27;s edge.</p></div></section>
+<section style="border-bottom:0;padding-bottom:0"><div class="callout"><strong class="h">Not working on this page</strong><ul><li>RMS wavefront, fields with rays stopped, against Zemax&#x27;s Wavefront Map: differs by 0.04475 waves</li><li>MTF (one wavelength), every field: differs by 0.1185</li><li>MTF (all wavelengths), every field: differs by 0.1185</li><li>Field curvature, change from the axis: differs by 1.843 mm</li><li>Field curvature: differs by 1.518 mm</li></ul><p>Where the mirror clips a field, RayCrafter&#x27;s MTF (the same calculation for one wavelength and for all since raycrafter #174) and, with the small mirror, its Strehl ratio part from Zemax&#x27;s. The cause is not yet established (compare #198).</p><p>Field curvature where rays are stopped: RayCrafter takes the best focus of the rays that get through, Zemax of rays near the chief ray, whatever stops the others.</p><p>RMS spot where rays are stopped: RayCrafter keeps its 6-ring pattern while 19 or more rays get through, so its outermost ring can stop short of the opening&#x27;s edge.</p></div></section>
 
 <section id="tested">
   <h2>What is tested</h2>
@@ -56,7 +56,7 @@
   24.1.3) the <code>.zmx</code> RayCrafter exported from it.
   So a difference may be in the export, in a calculation, or in what a quantity means. Each row is
   the largest difference over every field (0°, 2°).</p>
-  <div class="tally"><div><b style="color:var(--ok)">19</b><span>matching</span></div><div><b style="color:var(--warn)">2</b><span>partial</span></div><div><b style="color:var(--bad)">4</b><span>failing</span></div></div>
+  <div class="tally"><div><b style="color:var(--ok)">19</b><span>matching</span></div><div><b style="color:var(--warn)">2</b><span>partial</span></div><div><b style="color:var(--bad)">5</b><span>failing</span></div></div>
   <div class="scroll"><table>
   <thead><tr><th>Quantity</th><th class="num">Largest difference from Zemax</th><th class="num">Match / partial within</th><th>Result</th></tr></thead>
   <tbody>
@@ -71,10 +71,11 @@
     <tr><td>Chief ray at the image, every field</td><td class="num">4.8e−14 mm</td><td class="num">1e−06 / 0.001 mm</td><td><span class="chip ok">Match</span></td></tr>
     <tr><td>Rays stopped by apertures and mirrors<span class="src">Of the pupil points both trace, Zemax / RayCrafter stop: 40 / 40 of 127. Counted are points stopped by one program and not the other</span></td><td class="num">0 %</td><td class="num">0 / 1 %</td><td><span class="chip ok">Match</span></td></tr>
     <tr><td>Focal length and f-number</td><td class="num">4.44e−14 %</td><td class="num">0.0001 / 0.1 %</td><td><span class="chip ok">Match</span></td></tr>
-    <tr><td>RMS spot radius, fields with no ray stopped<span class="src">Zemax by Gaussian quadrature, RayCrafter from its spot diagram</span></td><td class="num">1.98e−10 %</td><td class="num">0.1 / 2 %</td><td><span class="chip ok">Match</span></td></tr>
+    <tr><td>RMS spot radius, fields with no ray stopped<span class="src">Zemax by Gaussian quadrature, RayCrafter from its spot diagram</span></td><td class="num">0 %</td><td class="num">0.1 / 2 %</td><td><span class="chip ok">Match</span></td></tr>
     <tr><td>RMS spot radius, fields with rays stopped, against Zemax&#x27;s own rays<span class="src">Zemax&#x27;s RMS operand counts the stopped rays too, so its rays that get through are used. field 2: Zemax&#x27;s rays 51.92, RayCrafter 50.94, Zemax&#x27;s operand 85.58, RayCrafter&#x27;s own rays summed finely 52.54 um</span></td><td class="num">1.883 %</td><td class="num">1 / 2 %</td><td><span class="chip warn">Partial</span></td></tr>
     <tr><td>Ray fans, tangential and sagittal</td><td class="num">6.57e−14 mm</td><td class="num">1e−06 / 0.001 mm</td><td><span class="chip ok">Match</span></td></tr>
     <tr><td>RMS spot against focus, fields with no ray stopped<span class="src">Where the two ranges overlap</span></td><td class="num">0.02802 % of the largest</td><td class="num">0.1 / 2 % of the largest</td><td><span class="chip ok">Match</span></td></tr>
+    <tr><td>RMS wavefront, fields with rays stopped, against Zemax&#x27;s Wavefront Map<span class="src">At fields 2, where Zemax&#x27;s apertures stop rays, Zemax&#x27;s Wavefront Map (piston and tilt removed) of the rays that get through: its RMS operand counts the stopped rays too (evaluation #72)</span></td><td class="num">0.04475 waves</td><td class="num">0.001 / 0.01 waves, or 1 % of Zemax&#x27;s if larger, to fail</td><td><span class="chip bad">Fail</span></td></tr>
     <tr><td>Strehl ratio, every field<span class="src">Against Zemax&#x27;s Huygens PSF, which prints three decimals.</span></td><td class="num">0.006839</td><td class="num">0.005 / 0.02</td><td><span class="chip warn">Partial</span></td></tr>
     <tr><td>MTF (one wavelength), every field<span class="src">At RayCrafter&#x27;s own frequencies.</span></td><td class="num">0.1185</td><td class="num">0.005 / 0.02</td><td><span class="chip bad">Fail</span></td></tr>
     <tr><td>MTF (one wavelength), cutoff frequency, every field<span class="src">Of the fields where Zemax&#x27;s table reaches beyond the cutoff. Cycles/mm, RayCrafter then Zemax: 85 and 84; 86 and 86</span></td><td class="num">0.831 %</td><td class="num">2 / 5 %</td><td><span class="chip ok">Match</span></td></tr>
@@ -156,7 +157,7 @@
 uv run python -m evaluation_tools.from_raycrafter.export_zmx --check fold_periscope
 uv run python -m evaluation_tools.from_raycrafter.compare_zemax fold_periscope
 uv run python -m evaluation_tools.build_summary</pre>
-  <p>25 quantities compared.</p>
+  <p>26 quantities compared.</p>
 </section>
 
 

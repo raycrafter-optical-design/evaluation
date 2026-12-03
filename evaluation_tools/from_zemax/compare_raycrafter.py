@@ -315,6 +315,12 @@ def compare_fields(bench: Bench, design_dir: Path, system: str | None = None) ->
                     wavefront.strehl[wavefront_row], wavefront.angles_deg
                 ),
             }
+    rays = zemax.rays_by(folder / "rays_at_image.csv", "field")
+    stopped_at_deg = {
+        float(row["field"]): abs(float(angle))
+        for row, angle in zip(numbers, angles)
+        if (rays[row["field"]]["vignetteCode"] != 0).any()
+    }
     result["other_wavelengths"] = []
     for number, value in enumerate(wavelengths_um, start=1):
         path = folder / f"field_scan_wavelength_{number}.csv"
@@ -338,6 +344,13 @@ def compare_fields(bench: Bench, design_dir: Path, system: str | None = None) ->
                 ).tolist(),
             }
         result["other_wavelengths"].append(entry)
+    if stopped_at_deg and scanned:
+        first_stopped_deg = min(stopped_at_deg.values())
+        for scan_result in [result, *result["other_wavelengths"]]:
+            for key in ("rms_spot_mm", "rms_wavefront_waves"):
+                if key in scan_result:
+                    leave_out_stopped(scan_result[key], scan_angles, first_stopped_deg)
+        result["first_angle_with_stopped_rays_deg"] = first_stopped_deg
 
     if (folder / "field_curvature_distortion_f_tan_curves.csv").exists():
         f_tan = zemax.curves(folder / "field_curvature_distortion_f_tan_curves.csv")
@@ -380,10 +393,11 @@ def compare_fields(bench: Bench, design_dir: Path, system: str | None = None) ->
         result["vignetting"] = compare_vignetting(bench, indices[0], folder, largest)
 
     beyond_mm = settings_of(design_dir).get("image_beyond_zemax_mm", {}).get("value")
-    rays = zemax.rays_by(folder / "rays_at_image.csv", "field")
     for index, number, field in zip(indices, numbers, fields):
         details = zemax.field_folder(design_dir, system, float(field), unit)
         entry: dict[str, Any] = {f"field_{unit}": float(field)}
+        if float(number["field"]) in stopped_at_deg:
+            entry["with_apertures"] = spot_and_wavefront_with_apertures(bench, index, details)
         fan = bench.ray_fan(index)
         if beyond_mm:
             pupil, theirs_mm = carried_fan(rays[number["field"]], float(field), beyond_mm)
@@ -412,6 +426,46 @@ def compare_fields(bench: Bench, design_dir: Path, system: str | None = None) ->
             }
         result["fields"].append(entry)
     return result
+
+
+def leave_out_stopped(scan: dict, scan_angles: np.ndarray, first_stopped_deg: float) -> None:
+    """Take Zemax's scan values out (NaN) from the first field where its apertures stop rays.
+
+    Zemax's RMS operands count the stopped rays as well (evaluation #72), so beyond that field
+    they are not the light RayCrafter counts. The operand's own numbers are kept, as
+    ``zemax_operand_counts_stopped_rays``, and the page shows them. The fields themselves are
+    compared with Zemax's Spot Diagram and Wavefront Map (``spot_and_wavefront_with_apertures``).
+    """
+    scan["zemax_operand_counts_stopped_rays"] = list(scan["zemax"])
+    beyond = np.abs(scan_angles) >= first_stopped_deg - 1e-9
+    scan["zemax"] = [math.nan if cut else value for value, cut in zip(scan["zemax"], beyond)]
+
+
+def spot_and_wavefront_with_apertures(bench: Bench, index: int, details: Path) -> dict:
+    """RMS spot and RMS wavefront at a field where Zemax's apertures stop rays, from that
+    field's own Spot Diagram (``spot.txt``) and Wavefront Map (``wavefront_map_grid.csv``).
+
+    Both count only the light that gets through, as RayCrafter does. Where Zemax made none, the
+    name of the missing file is listed in ``zemax_missing`` and that quantity is left out.
+    """
+    spot_path, map_path = details / "spot.txt", details / "wavefront_map_grid.csv"
+    found: dict[str, Any] = {"zemax_missing": []}
+    if spot_path.exists():
+        found["rms_spot_mm"] = {
+            "zemax": zemax.spot_rms_mm(spot_path),
+            "raycrafter": float(bench.spots()[index].rms_radius),
+        }
+    else:
+        found["zemax_missing"].append("spot.txt")
+    psf_waves = bench.psf(index).rms_wavefront_waves
+    if map_path.exists():
+        found["rms_wavefront_waves"] = {
+            "zemax": zemax.wavefront_map_rms_waves(map_path),
+            "raycrafter": float(psf_waves) if psf_waves is not None else math.nan,
+        }
+    else:
+        found["zemax_missing"].append("wavefront_map_grid.csv")
+    return found
 
 
 def carried_fan(

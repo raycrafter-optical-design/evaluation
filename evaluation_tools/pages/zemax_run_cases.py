@@ -8,9 +8,9 @@ from __future__ import annotations
 
 import math
 
-from evaluation_tools.differences import largest, worst_absolute, worst_relative_percent
+from evaluation_tools.differences import largest
 from evaluation_tools.pages import tolerances
-from evaluation_tools.pages.rows import failed, largest_of, number, row
+from evaluation_tools.pages.rows import failed, largest_of, number, row, spot_row, wavefront_row
 
 HEIGHTS_AS_DEGREES = "Fields given as heights in mm are taken as degrees (issue 27)"
 
@@ -66,25 +66,19 @@ def unscanned_field_rows(field_systems: list[dict]) -> list[dict]:
     if not fields:
         return []
     rows = [
-        row(
+        spot_row(
             "RMS spot of every field, from Optiland's rays",
-            worst_relative_percent(
-                [field["rms_spot_optiland_mm"] for field in fields],
-                [field["zemax_rms_spot_operand_mm"] for field in fields],
-            ),
-            tolerances.RMS_SPOT,
+            [field["rms_spot_optiland_mm"] for field in fields],
+            [field["zemax_rms_spot_operand_mm"] for field in fields],
             "With the pupil averaging Zemax uses (Gaussian quadrature)",
         )
     ]
     if any("rms_wavefront_optiland_opd_waves" in field for field in fields):
         rows.append(
-            row(
+            wavefront_row(
                 "RMS wavefront of every field, from Optiland's OPD",
-                worst_absolute(
-                    [field["rms_wavefront_optiland_opd_waves"] for field in fields],
-                    [field["rms_wavefront_zemax_waves"] for field in fields],
-                ),
-                tolerances.WAVES,
+                [field["rms_wavefront_optiland_opd_waves"] for field in fields],
+                [field["rms_wavefront_zemax_waves"] for field in fields],
                 "Piston and tilt removed, as Zemax does",
             )
         )
@@ -131,10 +125,10 @@ def afocal_rows(afocal: dict) -> list[dict]:
             ),
         ]
     rows.append(
-        row(
+        wavefront_row(
             "Afocal: RMS wavefront, from Optiland's OPD",
-            abs(afocal["rms_wavefront_optiland_waves"] - afocal["rms_wavefront_zemax_waves"]),
-            tolerances.WAVES,
+            [afocal["rms_wavefront_optiland_waves"]],
+            [afocal["rms_wavefront_zemax_waves"]],
             "Piston and tilt removed",
         )
     )

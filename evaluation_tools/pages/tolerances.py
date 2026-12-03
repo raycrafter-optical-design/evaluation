@@ -25,12 +25,21 @@ class Tolerance:
         The unit of the difference, as the page shows it.
     reason : str
         Why these numbers, for a reader who asks.
+    floor : float
+        A difference of at most this (in the unit of the values compared, not of ``unit``)
+        counts as a match whatever its size relative to Zemax's value; 0 for none.
+    fail_fraction : float
+        The share of Zemax's own value that a difference may reach before it fails, if that is
+        more than ``partial``: a row fails only beyond ``max(partial, fail_fraction * |Zemax|)``.
+        The match threshold is unchanged. 0 for none.
     """
 
     match: float
     partial: float
     unit: str
     reason: str
+    floor: float = 0.0
+    fail_fraction: float = 0.0
 
 
 # ----------------------------------------------------------- the system itself ---
@@ -87,8 +96,19 @@ PUPIL_PATTERN_SHARE = Tolerance(
 )
 
 # ------------------------------------------------------------- spots and focus ---
+# Evaluation #65 (Rob's decision, 2026-12-03): RMS spot rows: differences under 15 nm count as a
+# match whatever the percentage. immersion_ideal_lens_into_water: Zemax gives 9.3 nm for a lens
+# that is ideal, RayCrafter 0; a percentage of two near-zero sizes says nothing. 15 nm is a
+# thousandth of a wavelength of visible light, far below anything a spot is used for. The floor
+# is in mm, the unit the spot rows compare in (``rows.spot_row``).
 RMS_SPOT = Tolerance(
-    0.1, 2, "%", "Pupil sampling alone moves an RMS spot by about 0.1%; 2% is visible on a plot."
+    0.1,
+    2,
+    "%",
+    "Pupil sampling alone moves an RMS spot by about 0.1%; 2% is visible on a plot. A difference "
+    "under 15 nm is a match whatever the percentage: of two spots that small, a percentage says "
+    "nothing (evaluation #65).",
+    floor=1.5e-5,
 )
 RMS_SPOT_THROUGH_FOCUS = Tolerance(
     0.1, 2, "% of the largest", "As RMS_SPOT, relative to the largest spot so that focus counts."
@@ -116,6 +136,21 @@ COLLIMATED_DIVERGENCE = Tolerance(
 # ----------------------------------------------------------- wavefront and PSF ---
 WAVES = Tolerance(
     1e-3, 1e-2, "waves", "λ/1000 is rounding; λ/100 is well below the λ/14 of a diffraction limit."
+)
+# Evaluation #74 (Rob's decision, 2026-12-03): the flat 0.01 waves failed wavefronts of tens of
+# waves on differences of about 1 % (100mm_TL_biconvex: 0.21 waves of 23; asphere_Edmund67248_
+# flipped: 1.1 of 72). Such wavefronts are sensitive to sampling and give no diffraction image
+# anyway. A row now fails only beyond max(0.01 waves, 1 % of Zemax's value); the match threshold
+# is unchanged, so those rows become Partial, not Match. One tolerance for the quantity, so
+# Optiland's RMS wavefront rows use it too (``rows.wavefront_row``). OPD and Zernike rows keep WAVES.
+RMS_WAVEFRONT = Tolerance(
+    1e-3,
+    1e-2,
+    "waves",
+    "λ/1000 is rounding. A row fails only beyond the larger of λ/100 and 1 % of Zemax's value: "
+    "wavefronts of tens of waves are sensitive to sampling and give no diffraction image "
+    "(evaluation #74).",
+    fail_fraction=0.01,
 )
 STREHL = Tolerance(5e-3, 2e-2, "", "Zemax's Huygens PSF prints the Strehl ratio to 3 decimals.")
 MTF = Tolerance(5e-3, 2e-2, "", "MTF curves are read off sampled grids; 0.02 is visible on a plot.")

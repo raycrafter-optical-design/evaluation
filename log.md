@@ -222,3 +222,15 @@ listings are then left out of those rows. Elsewhere `configurations.csv` is kept
 diagram's own rays are a coarser sample (the scan lens went from 1e-8 to 4 %). **Why:** the
 operands in `configurations.csv` count rays the apertures stop (twinkle_excitation: 270 of 331
 at a 2 mm aperture), which RayCrafter rightly does not (evaluation #70).
+
+## 2026-12-03: RMS wavefront fail threshold, RMS spot floor, stopped rays in the field rows
+**Decision:** (#74) RMS wavefront rows, both tools, fail only beyond max(0.01 waves, 1 % of Zemax's
+value) at each point; match threshold unchanged, so large wavefronts become Partial
+(`tolerances.RMS_WAVEFRONT`, `rows.wavefront_row`; OPD and Zernike rows keep `WAVES`). (#65) RMS
+spot rows (mm): a difference under 15 nm is a match (`RMS_SPOT.floor`, `rows.spot_row`); the
+through-focus and divergence rows keep the percentage only. (#72) Where Zemax's apertures stop
+rays, RMS spot and wavefront of those fields are compared with Zemax's `spot.txt` and
+`wavefront_map_grid.csv`; a field scan's Zemax values are left out from the first such field.
+**Why:** Rob's decisions on those issues. Wavefronts of tens of waves are sampling-sensitive; two
+near-zero spots have no meaningful percentage; Zemax's operands count stopped rays, RayCrafter's
+do not. Operands are kept at unstopped fields (a spot diagram's own rays are a coarser sample).

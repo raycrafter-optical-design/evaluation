@@ -27,7 +27,7 @@ from evaluation_tools.pages.raycrafter_sections import (
     tested_html,
     zemax_layouts_html,
 )
-from evaluation_tools.pages.rows import failed
+from evaluation_tools.pages.rows import failed, spot_row, wavefront_row
 from evaluation_tools.pages.zemax_run import figure_html, largest_of, row, table_html
 
 FRAME_PATH = Path(__file__).with_name("page_wrapper.html")
@@ -36,6 +36,11 @@ RAYCRAFTER = "https://github.com/raycrafter-optical-design/raycrafter"
 OPERANDS_IGNORE_APERTURES = (
     "Some rays are stopped, and Zemax's RMS operands count them all the same, so there is no "
     "number of Zemax's to compare with"
+)
+WAVEFRONT_MAP_NOTE = (
+    "At fields {fields}, where Zemax's apertures stop rays, Zemax's Wavefront Map (piston and "
+    "tilt removed) of the rays that get through: its RMS operand counts the stopped rays too "
+    "(evaluation #72)"
 )
 AFOCAL_RAYS = (
     " With Afocal Image Space ticked Zemax's trace ends on the exit pupil, so its rays are carried"
@@ -418,10 +423,10 @@ def spot_rows(results: dict) -> list[dict]:
     rows = []
     if clear:
         rows.append(
-            row(
+            spot_row(
                 f"RMS spot radius, {which}",
-                relative_percent([entry["rms_spot_mm"] for entry in clear]),
-                tolerances.RMS_SPOT,
+                [entry["rms_spot_mm"]["raycrafter"] for entry in clear],
+                [entry["rms_spot_mm"]["zemax"] for entry in clear],
                 "Zemax by Gaussian quadrature, RayCrafter from its spot diagram"
                 + own_rays_note(clear),
             )
@@ -456,15 +461,11 @@ def spot_rows(results: dict) -> list[dict]:
     if scan and stopped:
         rows.append(not_given("RMS spot against field", OPERANDS_IGNORE_APERTURES))
     elif scan:
-        pairs = [
-            {"zemax": zemax, "raycrafter": ours}
-            for zemax, ours in zip(scan["zemax"], scan["raycrafter"], strict=True)
-        ]
         rows.append(
-            row(
+            spot_row(
                 "RMS spot against field",
-                relative_percent(pairs),
-                tolerances.RMS_SPOT,
+                scan["raycrafter"],
+                scan["zemax"],
                 "From the axis to the largest field, 21 angles",
             )
         )
@@ -555,12 +556,29 @@ def wavefront_scan_row(scan: dict, paraxial: bool) -> dict:
             ". The design has an ideal (paraxial) lens, whose optical path each program works "
             "out in its own way"
         )
-    return row(
+    return wavefront_row(
         "RMS wavefront against field",
-        worst_absolute([ours for _, ours in pairs], [zemax for zemax, _ in pairs]),
-        tolerances.WAVES,
+        [ours for _, ours in pairs],
+        [zemax for zemax, _ in pairs],
         note,
     )
+
+
+def stopped_wavefront_rows(fields: list[dict]) -> list[dict]:
+    """RMS wavefront of the fields where rays are stopped, against Zemax's Wavefront Map of the
+    rays that get through (evaluation #72); none if Zemax made no map at those fields."""
+    stopped = [entry for entry in fields if "rms_wavefront_waves_through" in entry]
+    if not stopped:
+        return []
+    pairs = [entry["rms_wavefront_waves_through"] for entry in stopped]
+    return [
+        wavefront_row(
+            "RMS wavefront, fields with rays stopped, against Zemax's Wavefront Map",
+            [pair["raycrafter"] for pair in pairs],
+            [pair["zemax"] for pair in pairs],
+            WAVEFRONT_MAP_NOTE.format(fields=", ".join(f"{entry['field']:g}" for entry in stopped)),
+        )
+    ]
 
 
 def wavefront_rows(results: dict) -> list[dict]:
@@ -570,18 +588,27 @@ def wavefront_rows(results: dict) -> list[dict]:
     scan = results.get("scan", {}).get("rms_wavefront_waves")
     if scan and any(stops_rays(entry) for entry in fields):
         rows.append(not_given("RMS wavefront against field", OPERANDS_IGNORE_APERTURES))
+        rows += stopped_wavefront_rows(fields)
     elif scan:
         rows.append(wavefront_scan_row(scan, has_paraxial_lens(results["prescription"])))
     else:
-        pairs = [entry["rms_wavefront_waves"] for entry in fields if "rms_wavefront_waves" in entry]
+        pairs = [
+            entry["rms_wavefront_waves_through"]
+            if stops_rays(entry) and "rms_wavefront_waves_through" in entry
+            else entry["rms_wavefront_waves"]
+            for entry in fields
+            if "rms_wavefront_waves" in entry
+        ]
+        listed = [entry["field"] for entry in fields if stops_rays(entry)]
         if pairs:
             rows.append(
-                row(
+                wavefront_row(
                     "RMS wavefront, every field",
-                    worst_absolute(
-                        [pair["raycrafter"] for pair in pairs], [pair["zemax"] for pair in pairs]
-                    ),
-                    tolerances.WAVES,
+                    [pair["raycrafter"] for pair in pairs],
+                    [pair["zemax"] for pair in pairs],
+                    WAVEFRONT_MAP_NOTE.format(fields=", ".join(f"{field:g}" for field in listed))
+                    if listed and any("rms_wavefront_waves_through" in f for f in fields)
+                    else "",
                 )
             )
     strehl = [entry["strehl"] for entry in fields if "not_run" not in entry["strehl"]]

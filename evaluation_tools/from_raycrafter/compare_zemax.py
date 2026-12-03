@@ -532,6 +532,19 @@ class Comparison:
                 "zemax": number["rms_wavefront_centroid_waves"],
                 "raycrafter": psf.rms_wavefront_waves,
             }
+        # Where apertures stop rays, Zemax's RMS wavefront operand counts them too (evaluation
+        # #72): its own Wavefront Map, of the rays that get through, is what RayCrafter's is
+        # compared with, where Zemax made one.
+        wavefront_map = self.details(index) / "wavefront_map_grid.csv"
+        if (
+            not through(traced).all()
+            and wavefront_map.exists()
+            and np.isfinite(psf.rms_wavefront_waves)
+        ):
+            result["rms_wavefront_waves_through"] = {
+                "zemax": zemax.wavefront_map_rms_waves(wavefront_map),
+                "raycrafter": psf.rms_wavefront_waves,
+            }
         result["strehl"] = self.strehl(index, psf)
         result["mtf"] = self.zemax_mtf(index, self.bench.mtf)
         result["all_wavelengths_mtf"] = self.zemax_mtf(index, self.bench.polychromatic_mtf)

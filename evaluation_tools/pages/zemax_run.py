@@ -26,7 +26,7 @@ from evaluation_tools.pages.comparison import (
     tally_html,
     verdicts,
 )
-from evaluation_tools.pages.rows import failed, largest_of, row
+from evaluation_tools.pages.rows import failed, joined, largest_of, row, spot_row, wavefront_row
 
 COMPARISON = "zemax_comparison.json"
 REPOSITORY = "https://github.com/raycrafter-optical-design/evaluation/blob/main"
@@ -48,9 +48,15 @@ SYSTEM_TITLES = {
         'The same file with "Afocal Image Space" ticked: a plane reference for the wavefront',
     ),
 }
-ZEMAX_COUNTS_STOPPED_RAYS = (
+ZEMAX_COUNTS_STOPPED_RAYS_GENERAL = (
     "Zemax's RMS counts the rays the apertures stop as well; RayCrafter's counts the light that "
     "gets through. They differ where the beam is clipped"
+)
+ZEMAX_COUNTS_STOPPED_RAYS = (
+    "Zemax's RMS operand counts the rays its apertures stop as well; RayCrafter's counts the "
+    "light that gets through (evaluation #72). From the first field where Zemax stops rays "
+    "({first:.4g} deg) the scan is left out, and the fields are compared with Zemax's own "
+    "{quantity} of the rays that get through: {fields}"
 )
 STREHL_NOTE = (
     "Against Zemax's Huygens PSF, which prints three decimals and is itself a little above what "
@@ -181,15 +187,12 @@ def ray_rows(results: dict, beams: list[dict], other_wavelengths: list[dict]) ->
         beam for beam in beams if not math.isnan(beam.get("rms_spot_same_rays_zemax_mm", math.nan))
     ]
     rows.append(
-        row(
+        spot_row(
             "RMS spot of the same rays",
-            worst_relative_percent(
-                [beam["rms_spot_same_rays_optiland_mm"] for beam in traced],
-                [beam["rms_spot_same_rays_zemax_mm"] for beam in traced],
-                skip_missing=True,
-            ),
-            tolerances.RMS_SPOT,
+            [beam["rms_spot_same_rays_optiland_mm"] for beam in traced],
+            [beam["rms_spot_same_rays_zemax_mm"] for beam in traced],
             "The rays that get through, every one counted alike",
+            skip_missing=True,
         )
     )
     return rows
@@ -303,38 +306,31 @@ def optiland_spot_rows(field_systems: list[dict], fields: list[dict]) -> list[di
         return rows
     if trusted:
         rows += [
-            row(
+            spot_row(
                 "RMS spot against field, from Optiland's rays",
-                largest(
-                    worst_relative_percent(scan["optiland_rays"], scan["zemax"], skip_missing=True)
-                    for scan in scans
-                ),
-                tolerances.RMS_SPOT,
+                joined(scans, "optiland_rays"),
+                joined(scans, "zemax"),
                 "With the pupil averaging Zemax uses (Gaussian quadrature)",
+                skip_missing=True,
             ),
-            row(
+            spot_row(
                 "RMS spot against field, RmsSpotSizeVsField as it comes",
-                largest(
-                    worst_relative_percent(scan["optiland_own"], scan["zemax"], skip_missing=True)
-                    for scan in scans
-                ),
-                tolerances.RMS_SPOT,
+                joined(scans, "optiland_own"),
+                joined(scans, "zemax"),
                 "Equal weights on hexapolar rings count the pupil's edge too much, and only the "
                 "rays that get through count",
+                skip_missing=True,
             ),
         ]
     else:
         rows.append(
-            row(
+            spot_row(
                 "RMS spot of every field, against Zemax's own rays",
-                worst_relative_percent(
-                    [field["rms_spot_same_rays_optiland_mm"] for field in fields],
-                    [field["rms_spot_same_rays_zemax_mm"] for field in fields],
-                    skip_missing=True,
-                ),
-                tolerances.RMS_SPOT,
+                [field["rms_spot_same_rays_optiland_mm"] for field in fields],
+                [field["rms_spot_same_rays_zemax_mm"] for field in fields],
                 f"Zemax's RMS operand differs from Zemax's own rays by up to {100 * gap:.0f}% "
                 "here, so it is not used",
+                skip_missing=True,
             )
         )
     return rows
@@ -351,13 +347,10 @@ def optiland_wavefront_rows(field_systems: list[dict], other_wavelengths: list[d
     if not scans:
         return []
     rows = [
-        row(
+        wavefront_row(
             "RMS wavefront against field, from Optiland's OPD",
-            largest(
-                worst_absolute(scan["optiland_piston_and_tilt_removed"], scan["zemax"])
-                for scan in scans
-            ),
-            tolerances.WAVES,
+            joined(scans, "optiland_piston_and_tilt_removed"),
+            joined(scans, "zemax"),
             "Piston and tilt removed, as Zemax does"
             + (", every wavelength" if other_wavelengths else ""),
         )
@@ -374,12 +367,10 @@ def optiland_wavefront_rows(field_systems: list[dict], other_wavelengths: list[d
     as_it_comes = [scan for scan in scans if "optiland_own" in scan]
     if as_it_comes:
         rows.append(
-            row(
+            wavefront_row(
                 "RMS wavefront against field, RmsWavefrontErrorVsField as it comes",
-                largest(
-                    worst_absolute(scan["optiland_own"], scan["zemax"]) for scan in as_it_comes
-                ),
-                tolerances.WAVES,
+                joined(as_it_comes, "optiland_own"),
+                joined(as_it_comes, "zemax"),
                 "A different meaning: piston and tilt are kept",
             )
         )
@@ -585,38 +576,69 @@ def raycrafter_spot_and_wavefront_rows(sweep: dict, optiland_fields: list[dict])
     other_wavelengths = sweep.get("other_wavelengths", [])
     note = "Every wavelength" if other_wavelengths else ""
     if "vignetting" in sweep:
-        note = ZEMAX_COUNTS_STOPPED_RAYS
+        note = ZEMAX_COUNTS_STOPPED_RAYS_GENERAL
     rows = []
     trusted, _ = zemax_trusted(optiland_fields)
     # Otherwise Zemax's RMS operand disagrees with Zemax's own rays, and there is nothing to
     # score RayCrafter's curve against; the page says so beside the Optiland row.
     if trusted and "rms_spot_mm" in sweep:
         spot_scans = [sweep["rms_spot_mm"]] + [w["rms_spot_mm"] for w in other_wavelengths]
+        ours, theirs, listing_note = with_stopped_fields(sweep, "rms_spot_mm", spot_scans)
         rows.append(
-            row(
+            spot_row(
                 "RMS spot against field",
-                largest(
-                    worst_relative_percent(scan["raycrafter"], scan["zemax"], skip_missing=True)
-                    for scan in spot_scans
-                ),
-                tolerances.RMS_SPOT,
-                note,
+                ours,
+                theirs,
+                listing_note or note,
+                skip_missing=True,
             )
         )
     if "rms_wavefront_waves" in sweep:
         wavefront_scans = [sweep["rms_wavefront_waves"]]
         wavefront_scans += [w["rms_wavefront_waves"] for w in other_wavelengths]
+        ours, theirs, listing_note = with_stopped_fields(
+            sweep, "rms_wavefront_waves", wavefront_scans
+        )
         rows.append(
-            row(
-                "RMS wavefront against field",
-                largest(
-                    worst_absolute(scan["raycrafter"], scan["zemax"]) for scan in wavefront_scans
-                ),
-                tolerances.WAVES,
-                note,
-            )
+            wavefront_row("RMS wavefront against field", ours, theirs, listing_note or note)
         )
     return rows
+
+
+def with_stopped_fields(
+    sweep: dict, key: str, scans: list[dict]
+) -> tuple[np.ndarray, np.ndarray, str]:
+    """RayCrafter's and Zemax's values of an RMS scan, with the fields where Zemax's apertures
+    stop rays added from Zemax's own Spot Diagram or Wavefront Map (evaluation #72).
+
+    Beyond the first such field the scan's Zemax values are already left out (NaN) by
+    ``compare_raycrafter.leave_out_stopped``. Returns RayCrafter's values, Zemax's, and the
+    note that says so ("" if no field has stopped rays). A stopped field with no listing from
+    Zemax is named in the note, and compared on nothing: ``zemax_analyses.json`` has to ask for
+    that listing (the note says which).
+    """
+    ours, theirs = joined(scans, "raycrafter"), joined(scans, "zemax")
+    stopped = [field for field in sweep["fields"] if "with_apertures" in field]
+    if not stopped:
+        return ours, theirs, ""
+    unit = sweep["field_unit"]
+    named = [f"{field[f'field_{unit}']:g}" for field in stopped]
+    pairs = [field["with_apertures"][key] for field in stopped if key in field["with_apertures"]]
+    missing = sorted(
+        {name for field in stopped for name in field["with_apertures"]["zemax_missing"]}
+        & {"rms_spot_mm": {"spot.txt"}, "rms_wavefront_waves": {"wavefront_map_grid.csv"}}[key]
+    )
+    quantity = "Spot Diagram" if key == "rms_spot_mm" else "Wavefront Map (piston and tilt removed)"
+    note = ZEMAX_COUNTS_STOPPED_RAYS.format(
+        first=sweep["first_angle_with_stopped_rays_deg"],
+        quantity=quantity,
+        fields=f"{', '.join(named)} {unit}",
+    )
+    if missing:
+        note += f". Zemax made no {', '.join(missing)} there, so those fields are not compared"
+    ours = np.concatenate([ours, [pair["raycrafter"] for pair in pairs]])
+    theirs = np.concatenate([theirs, [pair["zemax"] for pair in pairs]])
+    return ours, theirs, note
 
 
 def raycrafter_diffraction_rows(fields: list[dict]) -> list[dict]:
@@ -758,16 +780,8 @@ def galvo_rows(
             tolerances.RAY_POSITION,
             note,
         ),
-        row(
-            f"{label}: RMS spot",
-            worst_relative_percent(*pair("rms_spot_mm"), skip_missing=True),
-            tolerances.RMS_SPOT,
-        ),
-        row(
-            f"{label}: RMS wavefront",
-            worst_absolute(*pair("rms_wavefront_waves")),
-            tolerances.WAVES,
-        ),
+        spot_row(f"{label}: RMS spot", *pair("rms_spot_mm"), skip_missing=True),
+        wavefront_row(f"{label}: RMS wavefront", *pair("rms_wavefront_waves")),
     ]
 
 
