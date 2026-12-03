@@ -13,6 +13,6 @@
  ],
  "lede": "A Thorlabs AC254-050-A turned to work as an objective, exported by RayCrafter and traced by Zemax. Not all matches: Zemax stops 18 % of its rays at the stop and RayCrafter none, because the exported file does not make Zemax aim its rays as RayCrafter does.",
  "findings": [
-  "Light through the stop: in every field Zemax stops its outer ring of 60 rays (271 of 331 through), RayCrafter none. The exported file has ray aiming off, so Zemax aims at the paraxial entrance pupil and, with the lens's pupil aberration, its rim rays reach the 4.0 mm stop at 4.0103 mm; RayCrafter fills the stop exactly. The export should make Zemax do what RayCrafter does, so this needs a new export from RayCrafter."
+  "Light through the stop: in every field Zemax stops its outer ring of 60 rays (271 of 331 through), RayCrafter none. The exported file has ray aiming off, so Zemax aims at the paraxial entrance pupil and, with the lens's pupil aberration, its rim rays reach the 4.0 mm stop at 4.0103 mm; RayCrafter fills the stop exactly. The export should make Zemax do what RayCrafter does, so this needs a new export from RayCrafter (raycrafter #204)."
  ]
 }
