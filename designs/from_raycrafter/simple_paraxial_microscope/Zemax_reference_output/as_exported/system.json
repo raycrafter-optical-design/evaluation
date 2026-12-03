@@ -3,6 +3,7 @@
  "aperture_type": "ObjectSpaceNA",
  "aperture_value": 0.25,
  "apodization": "Uniform",
+ "apodization_factor": 0.0,
  "field_type": "ObjectHeight",
  "field_normalization": "Radial",
  "fields": [
@@ -55,6 +56,8 @@
    "is_stop": false,
    "semi_diameter_solve": "Automatic",
    "aperture_type": "None",
+   "ignored": "False",
+   "material_solve": "Fixed",
    "index": 1.0
   },
   {
@@ -71,6 +74,8 @@
    "is_stop": true,
    "semi_diameter_solve": "Fixed",
    "aperture_type": "CircularAperture",
+   "ignored": "False",
+   "material_solve": "Fixed",
    "index": 1.0
   },
   {
@@ -87,6 +92,8 @@
    "is_stop": false,
    "semi_diameter_solve": "Fixed",
    "aperture_type": "CircularAperture",
+   "ignored": "False",
+   "material_solve": "Fixed",
    "index": 1.0
   },
   {
@@ -103,7 +110,10 @@
    "is_stop": false,
    "semi_diameter_solve": "Automatic",
    "aperture_type": "None",
+   "ignored": "False",
+   "material_solve": "Fixed",
    "index": 1.0
   }
- ]
+ ],
+ "flagged_ignored_in_file": []
 }

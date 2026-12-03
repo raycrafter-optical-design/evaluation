@@ -1,8 +1,8 @@
 {
  "design": "fold_clipping_mirror",
  "zmx": "fold_clipping_mirror.zmx",
- "zmx_sha256": "97491f6919c92007b2e181a734fc1f233f7bc39d7b87cddc86d09ee14b5acfaf",
- "date": "2026-12-02",
+ "zmx_sha256": "5d28a5d5e3af130f4a6aa957b214c641000740fc69ab46edba211292611b8f3e",
+ "date": "2026-12-03",
  "versions": {
   "zospy": "2.2.0",
   "opticstudio": "24.1.3"
@@ -42,11 +42,11 @@
   "raycrafter": "fold_clipping_mirror.raycrafter",
   "raycrafter_sha256": "93c50373eb9cf4c156b91bb556eb42403a8616d816e143fd8bb8c29e1972f2f5",
   "zmx": "fold_clipping_mirror.zmx",
-  "zmx_sha256": "97491f6919c92007b2e181a734fc1f233f7bc39d7b87cddc86d09ee14b5acfaf",
+  "zmx_sha256": "5d28a5d5e3af130f4a6aa957b214c641000740fc69ab46edba211292611b8f3e",
   "versions": {
    "optiland": "0.6.3",
-   "raycrafter": "0.0.8.dev112+g03f138159",
-   "raycrafter_commit": "03f1381590d417f0c90c91487c71e2ec0ca00d7d"
+   "raycrafter": "0.0.9.dev63+gd5d3377b4",
+   "raycrafter_commit": "d5d3377b40443593cb14b1a34265eae860570e5e"
   }
  }
 }

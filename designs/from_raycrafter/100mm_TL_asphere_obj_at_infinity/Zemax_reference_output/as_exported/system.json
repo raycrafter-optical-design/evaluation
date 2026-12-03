@@ -3,6 +3,7 @@
  "aperture_type": "EntrancePupilDiameter",
  "aperture_value": 40.0,
  "apodization": "Uniform",
+ "apodization_factor": 0.0,
  "field_type": "Angle",
  "field_normalization": "Radial",
  "fields": [
@@ -59,6 +60,8 @@
    "is_stop": false,
    "semi_diameter_solve": "Automatic",
    "aperture_type": "None",
+   "ignored": "False",
+   "material_solve": "Fixed",
    "index": 1.0
   },
   {
@@ -75,6 +78,8 @@
    "is_stop": true,
    "semi_diameter_solve": "Fixed",
    "aperture_type": "CircularAperture",
+   "ignored": "False",
+   "material_solve": "Fixed",
    "index": 1.5182740250316704
   },
   {
@@ -91,6 +96,8 @@
    "is_stop": false,
    "semi_diameter_solve": "Fixed",
    "aperture_type": "CircularAperture",
+   "ignored": "False",
+   "material_solve": "Fixed",
    "index": 1.0
   },
   {
@@ -107,7 +114,10 @@
    "is_stop": false,
    "semi_diameter_solve": "Automatic",
    "aperture_type": "None",
+   "ignored": "False",
+   "material_solve": "Fixed",
    "index": 1.0
   }
- ]
+ ],
+ "flagged_ignored_in_file": []
 }

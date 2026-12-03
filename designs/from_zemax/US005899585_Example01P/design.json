@@ -11,13 +11,13 @@
  "optiland_version": "0.6.3",
  "source": "Reiley's patent-lens collection (MIT licence), via the lens_vault",
  "analysis": "generic",
- "lede": "A photographic prime to 21.6 mm image height with a floating stop in air behind the sixth lens and Zemax's real ray aiming on, compared with our own Zemax run as written and with ray aiming off (<a href=\"https://github.com/raycrafter-optical-design/raycrafter/issues/204\">raycrafter #204</a>). Neither tool matches Zemax off axis. Optiland reads the floating stop at half its size (issue 16), so its beam is half as wide and nearly every number fails. RayCrafter has Zemax's focal length to 2e-6 and its on-axis spot, but it blocks rays at the drawn edges of five lenses where the file sets no aperture: at 21.6 mm its RMS spot is 120 µm against Zemax's 394 µm (216 µm with aiming off), and its f-number is 2 % high. So this design cannot say whether RayCrafter's filled stop is real aiming.",
+ "lede": "A photographic prime to 21.6 mm image height with a floating stop in air behind the sixth lens and Zemax's real ray aiming on, compared with our own Zemax run as written and with ray aiming off (<a href=\"https://github.com/raycrafter-optical-design/raycrafter/issues/204\">raycrafter #204</a>). Neither tool matches Zemax off axis. Optiland reads the floating stop at half its size (issue 16), so its beam is half as wide and nearly every number fails. RayCrafter has Zemax's focal length to 2e-6 and fills the stop as Zemax's real aiming does: against Zemax's spot diagrams its RMS spot is within 0.6 % at 15.12 mm and 12 % low at 21.6 mm (120 against 137 µm). Zemax's RMS spot operand, which the rows use, counts the rays its apertures stop; its spot diagram counts only the light that gets through, as RayCrafter does. Its rows fail against that operand (394 µm at 21.6 mm), and its f-number is 2 % high. It also blocks rays at the drawn edges of five lenses where the file sets no aperture.",
  "viewer": false,
  "not_working": [
   {
    "what": "RayCrafter: off-axis spot and wavefront.",
-   "detail": "At 21.6 mm its RMS spot is 120 µm and its RMS wavefront 2.0 waves, against Zemax's 394 µm and 6.85 waves; Zemax with ray aiming off gives 216 µm, so it matches neither. Its field angles also come out 0.008 deg from Zemax's at 21.6 mm.",
-   "cause": "It blocks rays at the drawn size of five lenses that have no aperture in the file, which Zemax lets through (its import notes say so). Whether its filled stop copies real aiming cannot be told apart from that here (<a href=\"https://github.com/raycrafter-optical-design/raycrafter/issues/204\">raycrafter #204</a>).",
+   "detail": "Against Zemax's spot diagrams its RMS spot is within 0.6 % at 15.12 mm and 12 % low at 21.6 mm (120 against 137 µm). The rows compare with Zemax's RMS operand, which counts the rays its apertures stop (394 µm at 21.6 mm), so they fail by far more. Its field angles also come out 0.008 deg from Zemax's at 21.6 mm.",
+   "cause": "At 21.6 mm: it blocks rays at the drawn size of five lenses that have no aperture in the file, which Zemax lets through (its import notes say so). The rows: Zemax's operand and RayCrafter count different light (<a href=\"https://github.com/raycrafter-optical-design/raycrafter/issues/204\">raycrafter #204</a>).",
    "issue": ""
   },
   {

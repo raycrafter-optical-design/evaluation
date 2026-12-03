@@ -254,3 +254,36 @@ def test_a_fan_zemax_stops_entirely_pairs_nothing():
     pupil = np.linspace(-1, 1, 5)
     ours, theirs = compare_raycrafter.shared_pupil_fan(pupil, pupil, pupil, np.full(5, np.nan))
     assert ours.size == 0 and theirs.size == 0
+
+
+def test_only_angles_where_zemax_stops_rays_take_its_listings(tmp_path):
+    # twinkle_excitation: the 2 mm aperture stops rays at every angle; the scan lens, at none.
+    path = tmp_path / "rays_at_image.csv"
+    path.write_text(
+        "configuration,galvo_angle_deg,vignetteCode,ErrorCode\n"
+        "1,-2.0,0,0\n1,-2.0,1,0\n2,0.0,0,0\n2,0.0,0,0\n3,2.0,0,\n"
+    )
+    assert compare_raycrafter.angles_with_stopped_rays(path) == {-2.0}
+    assert compare_raycrafter.angles_with_stopped_rays(tmp_path / "missing.csv") == set()
+
+
+def test_galvo_rows_say_when_zemax_numbers_are_its_listings():
+    # twinkle_excitation: Zemax's RMS spot and wavefront from its Spot Diagram and Wavefront Map,
+    # made at every other angle only; the row says so, and how many angles it compares.
+    def angle(degrees, zemax_spot_mm):
+        return {
+            "galvo_angle_deg": degrees,
+            "chief_distance_from_axis_mm": {"raycrafter": 0.3, "zemax": 0.3},
+            "rms_spot_mm": {"raycrafter": 0.01, "zemax": zemax_spot_mm},
+            "rms_wavefront_waves": {"raycrafter": 0.05, "zemax": zemax_spot_mm * 5},
+            "zemax_from_listings": True,
+        }
+
+    angles = [angle(-1.0, math.nan), angle(0.0, 0.01), angle(1.0, math.nan)]
+    rows = authored_galvo_rows({"as_authored": {"angles": angles}})
+    noted = {row["label"]: row["note"] for row in rows if "Zemax's" in row["note"]}
+    assert set(noted) == {
+        "As authored: galvo scan: RMS spot",
+        "As authored: galvo scan: RMS wavefront",
+    }
+    assert all("Compared at 1 of 3 angles" in note for note in noted.values())

@@ -1,0 +1,18 @@
+RMS Spot Radius vs. Field
+
+File : finite_object_distortion.zmx
+Title: 
+Date : 02/12/2026
+
+
+RMS units are in µm.
+Reference: Centroid.
+Field units are in Millimeters.
+Field is oriented along the +y direction.
+
+       Field	   0.5550
+     0.00000	  22.0546 
+     1.25000	  21.0352 
+     2.50000	  18.1380 
+     3.75000	  14.1674 
+     5.00000	  12.1968 

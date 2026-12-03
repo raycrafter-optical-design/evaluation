@@ -2,10 +2,10 @@
  "raycrafter": "keplerian_telescope.raycrafter",
  "raycrafter_sha256": "c1cf5ea5aa04836c3b5b9fd1afc6b1fc120c7bd2528257cf94a1b5ce6903ad5b",
  "zmx": "keplerian_telescope.zmx",
- "zmx_sha256": "6488154e3d5a3d207be6167b9a0c223dd1061433a8035ade23ec8b80849b6557",
+ "zmx_sha256": "0caa85d34cd4471343a0f9ef46d5bdd301a1e2aec696ef790385fd1f9fecd2bb",
  "versions": {
   "optiland": "0.6.3",
-  "raycrafter": "0.0.8.dev50+gac2138412",
-  "raycrafter_commit": "ac2138412ff612f175eae51cd8f129b31eb8a633"
+  "raycrafter": "0.0.9.dev63+gd5d3377b4",
+  "raycrafter_commit": "d5d3377b40443593cb14b1a34265eae860570e5e"
  }
 }

@@ -1,0 +1,113 @@
+{
+ "status": "",
+ "aperture_type": "EntrancePupilDiameter",
+ "aperture_value": 40.0,
+ "apodization": "Uniform",
+ "field_type": "Angle",
+ "field_normalization": "Radial",
+ "fields": [
+  {
+   "x": 0.0,
+   "y": 0.0
+  },
+  {
+   "x": 0.0,
+   "y": 0.5
+  },
+  {
+   "x": 0.0,
+   "y": 1.0
+  },
+  {
+   "x": 0.0,
+   "y": 2.0
+  }
+ ],
+ "wavelengths_um": [
+  {
+   "wavelength": 0.555,
+   "primary": true
+  }
+ ],
+ "afocal_image_space": false,
+ "ray_aiming": "Off",
+ "opd_reference": "ExitPupil",
+ "configurations": [
+  {
+   "operand": "MOFF",
+   "parameters": [
+    0,
+    0
+   ],
+   "values": [
+    ""
+   ]
+  }
+ ],
+ "surfaces": [
+  {
+   "surface": 0,
+   "type": "Standard",
+   "comment": "",
+   "radius_mm": null,
+   "thickness_mm": null,
+   "conic": 0.0,
+   "material": "",
+   "material_catalogue": "AMTIR.AGF",
+   "coating": "",
+   "semi_diameter_mm": null,
+   "is_stop": false,
+   "semi_diameter_solve": "Automatic",
+   "aperture_type": "None",
+   "index": 1.0
+  },
+  {
+   "surface": 1,
+   "type": "Even Asphere",
+   "comment": "",
+   "radius_mm": 51.12,
+   "thickness_mm": 10.0,
+   "conic": -0.575,
+   "material": "N-BK7",
+   "material_catalogue": "SCHOTT.AGF",
+   "coating": "",
+   "semi_diameter_mm": 25.0,
+   "is_stop": true,
+   "semi_diameter_solve": "Fixed",
+   "aperture_type": "CircularAperture",
+   "index": 1.5182740250316704
+  },
+  {
+   "surface": 2,
+   "type": "Standard",
+   "comment": "",
+   "radius_mm": null,
+   "thickness_mm": 91.88594512751854,
+   "conic": 0.0,
+   "material": "",
+   "material_catalogue": "AMTIR.AGF",
+   "coating": "",
+   "semi_diameter_mm": 25.0,
+   "is_stop": false,
+   "semi_diameter_solve": "Fixed",
+   "aperture_type": "CircularAperture",
+   "index": 1.0
+  },
+  {
+   "surface": 3,
+   "type": "Standard",
+   "comment": "",
+   "radius_mm": null,
+   "thickness_mm": null,
+   "conic": 0.0,
+   "material": "",
+   "material_catalogue": "AMTIR.AGF",
+   "coating": "",
+   "semi_diameter_mm": 3.3899849802144217,
+   "is_stop": false,
+   "semi_diameter_solve": "Automatic",
+   "aperture_type": "None",
+   "index": 1.0
+  }
+ ]
+}

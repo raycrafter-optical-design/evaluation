@@ -3,6 +3,7 @@
  "aperture_type": "ObjectSpaceNA",
  "aperture_value": 0.04,
  "apodization": "Uniform",
+ "apodization_factor": 0.0,
  "field_type": "ObjectHeight",
  "field_normalization": "Radial",
  "fields": [

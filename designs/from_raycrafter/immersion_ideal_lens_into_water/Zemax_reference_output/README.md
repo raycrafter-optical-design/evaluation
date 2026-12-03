@@ -25,12 +25,15 @@ Steps that failed: 0. Warnings: 0 (see `run.json`).
 | `as_exported/rays_at_image.csv` |
 | `as_exported/rms_spot_vs_focus.txt` |
 | `as_exported/rms_spot_vs_focus_curves.csv` |
+| `as_exported/saved_by_zemax.ZDA` |
 | `as_exported/saved_by_zemax.zmx` |
 | `as_exported/seidel.txt` |
 | `as_exported/surfaces.csv` |
 | `as_exported/system.json` |
 | `as_exported_quick_focus/fields.csv` |
 | `as_exported_quick_focus/quick_focus.json` |
+| `as_exported_quick_focus/system.ZDA` |
 | `as_exported_quick_focus/system.json` |
 | `as_exported_quick_focus/system.zmx` |
 | `run.json` |
+| `run.log` |

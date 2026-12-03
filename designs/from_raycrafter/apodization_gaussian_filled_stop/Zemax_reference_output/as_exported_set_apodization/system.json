@@ -19,7 +19,7 @@
   }
  ],
  "afocal_image_space": false,
- "ray_aiming": "Off",
+ "ray_aiming": "Real",
  "opd_reference": "ExitPupil",
  "configurations": [
   {
@@ -116,7 +116,7 @@
    "material": "",
    "material_catalogue": "AMTIR.AGF",
    "coating": "",
-   "semi_diameter_mm": 0.00839125563943277,
+   "semi_diameter_mm": 0.008391255639268458,
    "is_stop": false,
    "semi_diameter_solve": "Automatic",
    "aperture_type": "None",

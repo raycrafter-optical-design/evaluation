@@ -1,0 +1,11 @@
+{
+ "raycrafter": "Galilean_telescope.raycrafter",
+ "raycrafter_sha256": "1b9979cda2fa0ae8c4cfed87c77a079aeb2f31753936f578918a09ffbb62927e",
+ "zmx": "Galilean_telescope.zmx",
+ "zmx_sha256": "38b7f018c07b61388844cd6abb9cf5578aeb1f6079dcb2c113226d0f61a9a6ba",
+ "versions": {
+  "optiland": "0.6.3",
+  "raycrafter": "0.0.8.dev50+gac2138412",
+  "raycrafter_commit": "ac2138412ff612f175eae51cd8f129b31eb8a633"
+ }
+}

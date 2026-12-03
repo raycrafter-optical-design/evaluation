@@ -2,10 +2,10 @@
  "raycrafter": "immersion_object_under_coverslip.raycrafter",
  "raycrafter_sha256": "df87039b7a80e86fd5d12dec7878300bb03b4c6aaeb12d5eaeeac1f4b169ebb9",
  "zmx": "immersion_object_under_coverslip.zmx",
- "zmx_sha256": "051a9f75697b4198bec0ba4f2d2a6deacde195a0401982c1ab4dad59ad46affa",
+ "zmx_sha256": "f4dfaaa1bb86a3446c79deeb0d0ed48c522b63d77889bff8c26bb7c49e6d02b5",
  "versions": {
   "optiland": "0.6.3",
-  "raycrafter": "0.0.9.dev29+gdcd35344d",
-  "raycrafter_commit": "dcd35344dbc743803afd258f0d8aeb1989171a6b"
+  "raycrafter": "0.0.9.dev63+gd5d3377b4",
+  "raycrafter_commit": "d5d3377b40443593cb14b1a34265eae860570e5e"
  }
 }

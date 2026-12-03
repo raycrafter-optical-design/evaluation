@@ -16,7 +16,13 @@ Field Unpolarized       :	On
 Convert thin film phase to ray equivalent :	On 
 J/E Conversion Method   :	X Axis Reference  
 Glass Catalogs          : 	SCHOTT INFRARED MISC HIKARI 
-Ray Aiming              :	Off
+Ray Aiming              :	Real Reference, Cache On
+Robust Ray Aiming       :	On
+X Pupil Shift           :               0
+Y Pupil Shift           :               0
+Z Pupil Shift           :               0
+X Pupil Compress        :               0
+Y Pupil Compress        :               0
 Apodization             : 	Uniform, factor = 	   0.00000E+00
 Reference OPD           :	Exit Pupil  
 Paraxial Rays Setting   :	Ignore Coordinate Breaks  
@@ -34,7 +40,7 @@ Back Focal Length       :	        43.41297
 Total Track             :	            61.5
 Image Space F/#         :	        5.364121
 Paraxial Working F/#    :	           10000
-Working F/#             :	        347.4087
+Working F/#             :	        350.1042
 Image Space NA          :	               0
 Object Space NA         :	      0.07952239
 Stop Radius             :	               4
@@ -42,9 +48,9 @@ Paraxial Image Height   :	    1.379615e+17
 Paraxial Magnification  :	    4.598717e+16
 Entrance Pupil Diameter :	        9.347478
 Entrance Pupil Position :	        8.579974
-Exit Pupil Diameter     :	               8
-Exit Pupil Diameter-X   :               8
-Exit Pupil Diameter-Y   :               8
+Exit Pupil Diameter     :	        8.000001
+Exit Pupil Diameter-X   :        8.000001
+Exit Pupil Diameter-Y   :        8.000001
 Exit Pupil Position     :	           -49.5
 Field Type              : 	Object height in Millimeters
 Maximum Radial Field    :	               3
@@ -90,7 +96,7 @@ Surf       	Type        	Radius        	Thickness           	Glass      	  Clear
    2	 STANDARD	         -22.28	            2.5	                 SF10	          25.4	             0	          25.4	              0	 
    3	 STANDARD	        -291.07	            0.5	                     	          25.4	             0	          25.4	              0	 
  STO	 STANDARD	       Infinity	           49.5	                     	             8	             0	             8	              0	 
- IMA	 STANDARD	       Infinity	               	                     	      13.65885	             0	      13.65885	              0	 
+ IMA	 STANDARD	       Infinity	               	                     	      13.65804	             0	      13.65804	              0	 
  
 
 
@@ -232,9 +238,9 @@ F/# calculations consider vignetting factors and ignore surface apertures.
 
      Wavelength:	     	    0.555000    	
 #	            Field       	Tan       	Sag
-1	           0.0000 mm:	 347.4087 	 347.4087
-2	           1.5000 mm:	 333.0059 	 336.6829
-3	           3.0000 mm:	 296.2383 	 308.7523
+1	           0.0000 mm:	 350.1042 	 350.1042
+2	           1.5000 mm:	 335.1553 	 339.2151
+3	           3.0000 mm:	 297.1398 	 310.8748
  
 CARDINAL POINTS:
 

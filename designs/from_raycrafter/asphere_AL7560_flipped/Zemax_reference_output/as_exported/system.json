@@ -3,6 +3,7 @@
  "aperture_type": "EntrancePupilDiameter",
  "aperture_value": 30.0,
  "apodization": "Uniform",
+ "apodization_factor": 0.0,
  "field_type": "Angle",
  "field_normalization": "Radial",
  "fields": [

@@ -1,8 +1,8 @@
 {
  "design": "asphere_Edmund67248_flipped",
  "zmx": "asphere_Edmund67248_flipped.zmx",
- "zmx_sha256": "09d426530b434cfb7e743f3bdcbdae4bfd4a7f9dcc6009f5596215b085f852aa",
- "date": "2026-12-02",
+ "zmx_sha256": "744202014baeab54a22e1d41f1b997242ed49ff5787b925ad4db792ac21deb3d",
+ "date": "2026-12-03",
  "versions": {
   "zospy": "2.2.0",
   "opticstudio": "24.1.3"
@@ -50,11 +50,11 @@
   "raycrafter": "asphere_Edmund67248_flipped.raycrafter",
   "raycrafter_sha256": "b95dbf9cc7bbfbe63d5ec25e4edfd690c5acc217e64649a6f0cb6b1831b71fda",
   "zmx": "asphere_Edmund67248_flipped.zmx",
-  "zmx_sha256": "09d426530b434cfb7e743f3bdcbdae4bfd4a7f9dcc6009f5596215b085f852aa",
+  "zmx_sha256": "744202014baeab54a22e1d41f1b997242ed49ff5787b925ad4db792ac21deb3d",
   "versions": {
    "optiland": "0.6.3",
-   "raycrafter": "0.0.8.dev112+g03f138159",
-   "raycrafter_commit": "03f1381590d417f0c90c91487c71e2ec0ca00d7d"
+   "raycrafter": "0.0.9.dev63+gd5d3377b4",
+   "raycrafter_commit": "d5d3377b40443593cb14b1a34265eae860570e5e"
   }
  }
 }

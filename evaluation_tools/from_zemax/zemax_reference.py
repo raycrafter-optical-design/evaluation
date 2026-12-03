@@ -122,3 +122,58 @@ def field_folder(design_dir: Path, system: str, field: float, unit: str = "deg")
 def galvo_folder(design_dir: Path, angle_deg: float, system: str = "as_authored") -> Path:
     """The folder of one galvo angle's analyses."""
     return reference_folder(design_dir) / system / f"galvo_{angle_label(angle_deg)}_deg"
+
+
+def spot_rms_mm(path: Path) -> float:
+    """The RMS spot radius of a ``spot.txt`` (Zemax's Spot Diagram listing), in mm.
+
+    Unlike ``configurations.csv``, it counts only the rays that get through the apertures
+    (twinkle_excitation: surface 1's 2 mm aperture stops 270 of 331 rays; evaluation #70).
+    """
+    match = re.search(r"RMS Spot Radius\s*:\s*([-+0-9.Ee]+)\s*(µm|mm)", path.read_text("utf-8"))
+    if not match:
+        raise ValueError(f"no RMS spot radius in {path}")
+    value = float(match.group(1))
+    return value / 1000 if match.group(2) == "µm" else value
+
+
+def without_piston_and_tilt(
+    opd: np.ndarray, px: np.ndarray, py: np.ndarray, weight: np.ndarray | None = None
+) -> np.ndarray:
+    """What is left of an OPD once the best plane (piston and tilt) is taken from it.
+
+    Its RMS is what Zemax calls the RMS wavefront referenced to the centroid.
+    """
+    root = np.ones_like(px) if weight is None else np.sqrt(weight)
+    matrix = np.stack([np.ones_like(px), px, py], axis=1)
+    coefficients, *_ = np.linalg.lstsq(matrix * root[:, None], opd * root, rcond=None)
+    return opd - matrix @ coefficients
+
+
+def grid_header(path: Path, key: str) -> str:
+    """One header value of a ``*_grid.csv``."""
+    with path.open(encoding="utf-8") as stream:
+        for line in stream:
+            if line.startswith(f"# {key}:"):
+                return line.split(":", 1)[1].strip()
+    raise KeyError(key)
+
+
+def wavefront_map_rms_waves(path: Path) -> float:
+    """The RMS of a ``wavefront_map_grid.csv`` (Zemax's Wavefront Map), piston and tilt removed,
+    in waves.
+
+    The map is referenced to the chief ray, and the RMS its listing prints (four decimals) keeps
+    the tilt. Taking the best plane out gives the centroid reference of Zemax's RMS operands,
+    and of RayCrafter's RMS wavefront (mean and tilt removed). Every point inside the pupil
+    weighs alike, as the points are evenly spaced over it; points outside it are NaN.
+    """
+    values = grid(path)
+    if not np.isfinite(values).any():
+        raise ValueError(f"no wavefront in {path}")
+    rows, columns = np.indices(values.shape)
+    px = float(grid_header(path, "min_x")) + columns * float(grid_header(path, "dx"))
+    py = float(grid_header(path, "min_y")) + rows * float(grid_header(path, "dy"))
+    inside = np.isfinite(values)
+    residual = without_piston_and_tilt(values[inside], px[inside], py[inside])
+    return float(np.sqrt(np.mean(residual**2)))

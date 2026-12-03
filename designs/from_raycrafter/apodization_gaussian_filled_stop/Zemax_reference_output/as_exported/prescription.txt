@@ -15,7 +15,13 @@ Field Unpolarized       :	On
 Convert thin film phase to ray equivalent :	On 
 J/E Conversion Method   :	X Axis Reference  
 Glass Catalogs          : 	SCHOTT INFRARED MISC 
-Ray Aiming              :	Off
+Ray Aiming              :	Real Reference, Cache On
+Robust Ray Aiming       :	On
+X Pupil Shift           :               0
+Y Pupil Shift           :               0
+Z Pupil Shift           :               0
+X Pupil Compress        :               0
+Y Pupil Compress        :               0
 Apodization             : 	Gaussian, factor = 	   1.00000E+00
 Reference OPD           :	Exit Pupil  
 Paraxial Rays Setting   :	Ignore Coordinate Breaks  

@@ -149,3 +149,30 @@ def raycrafter_refusal_rows(sweep: dict) -> list[dict]:
     if "field_curvature_unavailable" in sweep:
         rows.append(failed("Field curvature", "none", sweep["field_curvature_unavailable"]))
     return rows
+
+
+def note_listing_angles(rows: list[dict], angles: list[dict]) -> None:
+    """Say on the RMS rows of a galvo scan where Zemax's numbers come from, if they come from
+    its Spot Diagram and Wavefront Map at each angle (``compare_raycrafter.with_apertures``).
+
+    Those count only the light through the apertures, as RayCrafter does, where Zemax's RMS
+    operands count stopped rays too; but Zemax makes them only at the detailed angles, so the
+    others are left out of these rows, and the note says how many.
+    """
+    listed = [angle for angle in angles if angle.get("zemax_from_listings")]
+    if not listed:
+        return
+    for key, word in (("rms_spot_mm", "RMS spot"), ("rms_wavefront_waves", "RMS wavefront")):
+        compared = sum(not math.isnan(angle[key]["zemax"]) for angle in angles)
+        source = (
+            "Spot Diagram" if key == "rms_spot_mm" else "Wavefront Map (piston and tilt removed)"
+        )
+        note = (
+            f"Zemax's {source} at each angle, as its apertures stop rays there: it counts only "
+            f"the light that gets through, as RayCrafter does, where its RMS operand counts the "
+            f"stopped rays too (evaluation #70). Compared at {compared} of {len(angles)} angles: "
+            "Zemax makes it only at the detailed ones"
+        )
+        for verdict in rows:
+            if verdict["label"].endswith(f": {word}"):
+                verdict["note"] = f"{verdict['note']}. {note}" if verdict["note"] else note

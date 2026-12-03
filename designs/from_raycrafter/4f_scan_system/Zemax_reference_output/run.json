@@ -1,7 +1,7 @@
 {
  "design": "4f_scan_system",
  "zmx": "4f_scan_system.zmx",
- "zmx_sha256": "09f9788d1a3245f364ba6af5dab0545df846001593bac902654b96d845f04fe4",
+ "zmx_sha256": "7803b0295e69158630c56295352706b358d871a1cd8c2c2688388ccb9538b1de",
  "date": "2026-12-03",
  "versions": {
   "zospy": "2.2.0",
@@ -40,11 +40,11 @@
   "raycrafter": "4f_scan_system.raycrafter",
   "raycrafter_sha256": "9f751ae7cd0c0722abb098ff8e37fae5afd8cbf92c9bf33b2e87a497fbd8e54f",
   "zmx": "4f_scan_system.zmx",
-  "zmx_sha256": "09f9788d1a3245f364ba6af5dab0545df846001593bac902654b96d845f04fe4",
+  "zmx_sha256": "7803b0295e69158630c56295352706b358d871a1cd8c2c2688388ccb9538b1de",
   "versions": {
    "optiland": "0.6.3",
-   "raycrafter": "0.0.9.dev39+ge04508609",
-   "raycrafter_commit": "e045086093d700e6da6a97e9cc454fa7265f1200"
+   "raycrafter": "0.0.9.dev63+gd5d3377b4",
+   "raycrafter_commit": "d5d3377b40443593cb14b1a34265eae860570e5e"
   }
  }
 }

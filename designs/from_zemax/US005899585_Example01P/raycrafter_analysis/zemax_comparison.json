@@ -1,8 +1,8 @@
 {
  "versions": {
   "optiland": "0.6.3",
-  "raycrafter": "0.0.9.dev56+gc57cb19ac",
-  "raycrafter_commit": "c57cb19aca967fd7ead9e135c53acdd9ac7c197f"
+  "raycrafter": "0.0.9.dev63+gd5d3377b4",
+  "raycrafter_commit": "d5d3377b40443593cb14b1a34265eae860570e5e"
  },
  "raycrafter_branch": "dev (not the release on PyPI)",
  "import_notes": [
@@ -16,7 +16,7 @@
   "The file has a model glass (index 1.78472, Abbe number 25.7). Its index at other wavelengths is estimated from those two numbers, and may differ a little from Zemax's.",
   "The file has a model glass (index 1.58144, Abbe number 40.8). Its index at other wavelengths is estimated from those two numbers, and may differ a little from Zemax's.",
   "10 lens(es) are not in the catalogue and were named \"Imported lens N\".",
-  "The file's aperture is not an entrance pupil diameter; the beam was set to 10 mm.",
+  "The file's aperture is not an entrance pupil diameter; the beam is its paraxial entrance pupil, 8.548 mm across.",
   "The file gives its fields as image heights, which were turned into beam angles: 15.12 mm is 28.476 deg, 21.6 mm is 38.306 deg.",
   "Each field angle was loaded at the primary wavelength, and each other wavelength as an on-axis field.",
   "Imported lens 1 has no aperture in the file, so Zemax blocks no rays there. RayCrafter blocks rays outside the size the file draws it (44.72 mm across); some of the file's rays reach 23.0 mm from the axis there, so RayCrafter blocks rays that Zemax lets through.",

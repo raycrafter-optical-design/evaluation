@@ -1,0 +1,22 @@
+Listing of Spot Diagram Data
+
+File : objective_at_infinity_ideal.zmx
+Title: 
+Date : 03/12/2026
+
+
+Object height in Millimeters
+Image units: Degrees
+Reference  : Centroid
+Reference  : Centroid
+Surface    : Image
+Wavelength : Monochromatic at 0.555 µm
+
+                              	X                	Y
+Field coordinate  :	  0.00000000E+00	  5.00000000E-01
+Image coordinate  :	  5.51159790E-35	 -4.99583957E-02
+RMS Spot Radius   :	  2.18416938E-11 µr
+RMS Spot X Size   :	  1.49217956E-11 µr
+RMS Spot Y Size   :	  1.59499091E-11 µr
+Max Spot Radius   :	  6.69921356E-11 µr
+

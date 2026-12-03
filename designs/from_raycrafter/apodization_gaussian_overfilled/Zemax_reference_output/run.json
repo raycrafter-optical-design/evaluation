@@ -1,7 +1,7 @@
 {
  "design": "apodization_gaussian_overfilled",
  "zmx": "apodization_gaussian_overfilled.zmx",
- "zmx_sha256": "8e304e65fdf054358acc4cfbad4692d77d2373ab84241cf99c8fab2aa65f6353",
+ "zmx_sha256": "2b6e64d5cd3896827b406b1c86d9300801b0c4e84c088899eb28c4a8a1c4f2cb",
  "date": "2026-12-03",
  "versions": {
   "zospy": "2.2.0",
@@ -52,11 +52,11 @@
   "raycrafter": "apodization_gaussian_overfilled.raycrafter",
   "raycrafter_sha256": "da7464a3c1fb8b3ee09db74efffd0b8ab266a62e161cbb87e1cd70070bbe9983",
   "zmx": "apodization_gaussian_overfilled.zmx",
-  "zmx_sha256": "8e304e65fdf054358acc4cfbad4692d77d2373ab84241cf99c8fab2aa65f6353",
+  "zmx_sha256": "2b6e64d5cd3896827b406b1c86d9300801b0c4e84c088899eb28c4a8a1c4f2cb",
   "versions": {
    "optiland": "0.6.3",
-   "raycrafter": "0.0.9.dev29+gdcd35344d",
-   "raycrafter_commit": "dcd35344dbc743803afd258f0d8aeb1989171a6b"
+   "raycrafter": "0.0.9.dev63+gd5d3377b4",
+   "raycrafter_commit": "d5d3377b40443593cb14b1a34265eae860570e5e"
   }
  }
 }

@@ -1,8 +1,8 @@
 {
  "versions": {
   "optiland": "0.6.3",
-  "raycrafter": "0.0.9.dev56+gc57cb19ac",
-  "raycrafter_commit": "c57cb19aca967fd7ead9e135c53acdd9ac7c197f"
+  "raycrafter": "0.0.9.dev63+gd5d3377b4",
+  "raycrafter_commit": "d5d3377b40443593cb14b1a34265eae860570e5e"
  },
  "raycrafter_branch": "dev (not the release on PyPI)",
  "import_notes": [
@@ -13,7 +13,7 @@
   "Surface 14 (\"AC254-100-A\") has a 25.4 mm round aperture in air; it was imported as an aperture 25.4 mm across, and none of the file's rays reach its edge.",
   "The stop (surface 15) is in air and was imported as an aperture, the stop, 14.9849 mm across (the file sets no aperture there, so this is the pupil of the file's aperture (twice the on-axis marginal ray's height there)).",
   "The image plane was moved back 1 mm, to be 1 mm behind the last aperture.",
-  "The file has no ray aiming, which RayCrafter does not have: each field is launched to fill the stop, as with real aiming. Off-axis spots and vignetting may differ a little where the stop is far from the paraxial pupil (#204).",
+  "The file has no ray aiming, but its object is not at infinity or its file is folded, which RayCrafter cannot aim at the paraxial pupil: each field is launched to fill the stop, as with real aiming. Off-axis spots and vignetting may differ where the stop is far from the paraxial pupil (#204).",
   "Compared: Zemax's rays carried on 1 mm: the file's stop is in air and is also its image; RayCrafter imports the stop as an aperture and puts its image 1 mm behind it, so Zemax's rays are carried that far in straight lines before the ray fan is compared"
  ],
  "figs": {

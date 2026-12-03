@@ -1,7 +1,7 @@
 {
  "design": "objective_at_infinity_AC254-050-A",
  "zmx": "objective_at_infinity_AC254-050-A.zmx",
- "zmx_sha256": "b5b8d84c5df9113486b3890d1fec73c01743c50b4b86d7efb8b448c0ff66297b",
+ "zmx_sha256": "5476a6540155ef9d7ef2eeefb51fb67eea64a537f029eeabd4da80262365c757",
  "date": "2026-12-03",
  "versions": {
   "zospy": "2.2.0",
@@ -35,19 +35,16 @@
   }
  },
  "failed_steps": [],
- "warnings": [
-  "as_exported field 2: operands and ray trace disagree on the chief ray: [(0.0, 0.0), (-1.4810597135302428, 1.6145365662634248e-05)]",
-  "as_exported field 3: operands and ray trace disagree on the chief ray: [(0.0, 0.0), (-2.963535884241775, 0.0001289518621603314)]"
- ],
+ "warnings": [],
  "zmx_export": {
   "raycrafter": "objective_at_infinity_AC254-050-A.raycrafter",
   "raycrafter_sha256": "d93311208835d2fdf35d13d560ff4c719281044678ce45067f3a5ca603cefa2d",
   "zmx": "objective_at_infinity_AC254-050-A.zmx",
-  "zmx_sha256": "b5b8d84c5df9113486b3890d1fec73c01743c50b4b86d7efb8b448c0ff66297b",
+  "zmx_sha256": "5476a6540155ef9d7ef2eeefb51fb67eea64a537f029eeabd4da80262365c757",
   "versions": {
    "optiland": "0.6.3",
-   "raycrafter": "0.0.9.dev29+gdcd35344d",
-   "raycrafter_commit": "dcd35344dbc743803afd258f0d8aeb1989171a6b"
+   "raycrafter": "0.0.9.dev63+gd5d3377b4",
+   "raycrafter_commit": "d5d3377b40443593cb14b1a34265eae860570e5e"
   }
  }
 }

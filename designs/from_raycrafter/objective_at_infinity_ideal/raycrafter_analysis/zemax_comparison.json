@@ -1,19 +1,16 @@
 {
  "versions": {
   "optiland": "0.6.3",
-  "raycrafter": "0.0.9.dev56+gc57cb19ac",
-  "raycrafter_commit": "c57cb19aca967fd7ead9e135c53acdd9ac7c197f",
+  "raycrafter": "0.0.9.dev63+gd5d3377b4",
+  "raycrafter_commit": "d5d3377b40443593cb14b1a34265eae860570e5e",
   "zospy": "2.2.0",
   "opticstudio": "24.1.3"
  },
  "raycrafter_branch": "dev (not the release on PyPI)",
  "zemax_run": "2026-12-03",
- "zemax_warnings": [
-  "as_exported field 2: operands and ray trace disagree on the chief ray: [(0.0, 0.0), (-1.2500000000000002, -2.220446049250313e-16)]",
-  "as_exported field 3: operands and ray trace disagree on the chief ray: [(0.0, 0.0), (-2.5, -4.440892098500626e-16)]"
- ],
+ "zemax_warnings": [],
  "zemax_failed_steps": [],
- "zmx_sha256": "d8344bfb56908de8dd5398fc62da66c045a9684730d2672c009209b61cce1cfa",
+ "zmx_sha256": "efc72405a320aa708cb6dc3e707f47c7f18e0d1ee2e8ed1cf887bfcf1a0da30f",
  "field_unit": "mm",
  "afocal": true,
  "prescription": {

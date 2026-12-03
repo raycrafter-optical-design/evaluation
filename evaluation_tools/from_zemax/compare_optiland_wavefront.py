@@ -97,16 +97,6 @@ def wavefront_strategy(
     return "chief_ray", None
 
 
-def without_piston_and_tilt(
-    opd: np.ndarray, px: np.ndarray, py: np.ndarray, weight: np.ndarray | None = None
-) -> np.ndarray:
-    """What is left of an OPD once the best plane (piston and tilt) is taken from it."""
-    root = np.ones_like(px) if weight is None else np.sqrt(weight)
-    matrix = np.stack([np.ones_like(px), px, py], axis=1)
-    coefficients, *_ = np.linalg.lstsq(matrix * root[:, None], opd * root, rcond=None)
-    return opd - matrix @ coefficients
-
-
 def rms_wavefront(
     op: Any,
     hy: float,
@@ -117,7 +107,7 @@ def rms_wavefront(
     """RMS of Optiland's OPD (waves), piston and tilt removed (Zemax's "centroid")."""
     px, py, weight = QUADRATURE["px"], QUADRATURE["py"], QUADRATURE["weight"]
     opd = same_ray_opd(op, hy, QUADRATURE, wavelength, strategy, afocal)
-    return float(np.sqrt(weight @ without_piston_and_tilt(opd, px, py, weight) ** 2))
+    return float(np.sqrt(weight @ zemax.without_piston_and_tilt(opd, px, py, weight) ** 2))
 
 
 def compare_diffraction(
@@ -212,7 +202,7 @@ def compare_huygens(
 ) -> float | dict:
     """Optiland's Huygens Strehl ratio, or its error; the PSFs are kept for the figure."""
     zemax_psf = zemax.grid(details / "huygens_psf_grid.csv")
-    pitch_mm = float(_grid_header(details / "huygens_psf_grid.csv", "dx")) / 1000
+    pitch_mm = float(zemax.grid_header(details / "huygens_psf_grid.csv", "dx")) / 1000
     # Zemax's grid has an even number of points with the chief ray on one of them. An odd number
     # puts it on a point in Optiland too, whose points span the whole width, edge to edge.
     size = len(zemax_psf)
@@ -231,12 +221,3 @@ def compare_huygens(
         return psf
     data["psf"][field] = (zemax_psf, to_np(psf.psf) / 100, pitch_mm * 1000)
     return float(psf.strehl_ratio())
-
-
-def _grid_header(path: Path, key: str) -> str:
-    """One header value of a ``*_grid.csv``."""
-    with path.open(encoding="utf-8") as stream:
-        for line in stream:
-            if line.startswith(f"# {key}:"):
-                return line.split(":", 1)[1].strip()
-    raise KeyError(key)
