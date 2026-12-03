@@ -49,6 +49,7 @@ from evaluation_tools.from_raycrafter import folds
 from evaluation_tools.from_zemax import zemax_reference as zemax
 from evaluation_tools.from_zemax.analyze_raycrafter import SETTINGS_FILE, widen_paraxial_lenses
 from evaluation_tools.from_zemax.make_zemax_reference import FIELD_SCAN_POINTS
+from evaluation_tools.from_zemax.pupil_share import pupil_share
 from evaluation_tools.refraction import direction_before, sphere_normals
 from evaluation_tools.versions import versions
 
@@ -582,25 +583,81 @@ def one_program_percent(
 def compare_vignetting(bench: Bench, index: int, folder: Path, largest: float) -> dict:
     """RayCrafter's share of light through, and relative illumination, with Zemax's.
 
-    Zemax's share is of its own hexapolar rays, the image surface's aperture counted.
+    Zemax's share is of its own hexapolar rays that get through to the last surface, with the
+    range its rings allow (``pupil_share``), the image surface's aperture counted (it is in
+    ``surfaces.csv`` but not in ``rays_at_image.csv``, see ``through_image_aperture``). RayCrafter's
+    is its vignetting analysis at each of Zemax's angles (not read off its curve, which falls
+    from 98 % to 0 over 3 degrees at twinkle_collection: 20 % out where interpolated).
     """
     result = bench.vignetting(index, max_angle_deg=largest, points=FIELD_SCAN_POINTS)
-    shares = {}
-    for row in zemax.read_table(folder / "surfaces.csv"):
-        if row["surface"] == max(r["surface"] for r in zemax.read_table(folder / "surfaces.csv")):
-            shares[row["field"]] = 1 - row["vignetted"] / row["rays"]
+    surfaces = zemax.read_table(folder / "surfaces.csv")
+    last_surface = max(row["surface"] for row in surfaces)
     fields = {row["field"]: row["field_y_deg"] for row in zemax.read_table(folder / "fields.csv")}
+    rays = zemax.rays_by(folder / "rays_at_image.csv", "field")
     curve = next(iter(zemax.curves(folder / "relative_illumination_curves.csv").values()))
+    shares: dict[str, dict[str, float | None]] = {}
+    before_image_aperture: dict[str, dict[str, float | None]] = {}
+    ours: dict[str, float] = {}
+    for row in surfaces:
+        angle_deg = fields[row["field"]]
+        if row["surface"] != last_surface or angle_deg < 0:
+            continue
+        field_rays = rays[row["field"]]
+        through = field_rays["vignetteCode"] == 0
+        counted = int(row["rays"] - row["vignetted"])
+        with_aperture, aperture_radius_mm = through_image_aperture(field_rays, through, counted)
+        key = str(angle_deg)
+        shares[key] = {
+            **pupil_share_dict(field_rays, with_aperture),
+            "rays_through": counted,
+            "rays_traced": int(row["rays"]),
+            "image_aperture_radius_mm": aperture_radius_mm,
+        }
+        before_image_aperture[key] = pupil_share_dict(field_rays, through)
+        swung = bench.vignetting(index, max_angle_deg=max(angle_deg, 1e-6), points=2)
+        ours[key] = float(swung.transmitted[-1])
     return {
         "angles_deg": result.angles_deg.tolist(),
         "transmitted": np.asarray(result.transmitted).tolist(),
         "relative_illumination": np.asarray(result.relative_illumination).tolist(),
         "blockers": [blocker.name for blocker in result.blockers],
-        "zemax_share_through": {
-            str(fields[field]): share for field, share in shares.items() if fields[field] >= 0
-        },
+        "zemax_share_through": shares,
+        "zemax_share_before_image_aperture": before_image_aperture,
+        "raycrafter_share_at_zemax_angles": ours,
         "zemax_relative_illumination": {"field_deg": curve[0].tolist(), "value": curve[1].tolist()},
     }
+
+
+def through_image_aperture(
+    rays: dict[str, np.ndarray], through: np.ndarray, counted: int
+) -> tuple[np.ndarray, float | None]:
+    """Which of Zemax's rays get through its last surface, its own aperture included.
+
+    ``rays_at_image.csv`` flags the rays an aperture before the image surface stops, but not
+    the image surface's own (twinkle_collection: a 2.5 mm radius, 97 rays at -10 deg), which
+    ``surfaces.csv`` counts. ``counted`` is the number of rays through in ``surfaces.csv``. If
+    fewer of the rays that ``through`` flags get through than ``counted``, the image surface's
+    round aperture, about the axis, stopped the rest: those farthest from the axis.
+
+    Returns the rays through, and the aperture's radius (mm: midway between the last ray
+    through and the first stopped), None where the counts agree.
+    """
+    surplus = int(through.sum()) - counted
+    if surplus <= 0:
+        return through, None
+    radius_mm = np.hypot(rays["X"], rays["Y"])
+    order = np.argsort(np.where(through, radius_mm, np.inf))  # the rays through, nearest first
+    kept = np.zeros(through.size, dtype=bool)
+    kept[order[:counted]] = True
+    last_kept, first_stopped = radius_mm[order[counted - 1]], radius_mm[order[counted]]
+    return kept, float((last_kept + first_stopped) / 2)
+
+
+def pupil_share_dict(rays: dict[str, np.ndarray], through: np.ndarray) -> dict[str, float | None]:
+    """The share of the pupil that gets through, as ``pupil_share`` finds it from one field's
+    rays: ``estimate``, ``low`` and ``high``."""
+    found = pupil_share(rays["px"], rays["py"], through)
+    return {"estimate": found.estimate, "low": found.low, "high": found.high}
 
 
 def galvo_angle_row(

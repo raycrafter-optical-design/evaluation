@@ -96,7 +96,13 @@
     "zemax_rays_traced": 331,
     "raycrafter_pattern_rays_through": 61,
     "raycrafter_pattern_size": 127,
-    "raycrafter_pattern_refitted": false
+    "raycrafter_pattern_refitted": false,
+    "zemax_share": {
+     "estimate": 0.5625000000000001,
+     "low": 0.4925000000000001,
+     "high": 0.6425000000000001
+    },
+    "raycrafter_vignetting_share": 0.6250000000000001
    },
    "rms_spot_mm": {
     "zemax": 0.03428325036674393,
@@ -171,7 +177,13 @@
     "zemax_rays_traced": 331,
     "raycrafter_pattern_rays_through": 61,
     "raycrafter_pattern_size": 127,
-    "raycrafter_pattern_refitted": false
+    "raycrafter_pattern_refitted": false,
+    "zemax_share": {
+     "estimate": 0.5625000000000001,
+     "low": 0.4925000000000001,
+     "high": 0.6425000000000001
+    },
+    "raycrafter_vignetting_share": 0.6250000000000001
    },
    "rms_spot_mm": {
     "zemax": 0.03446088841713694,

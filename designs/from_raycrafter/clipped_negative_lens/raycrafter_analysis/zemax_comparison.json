@@ -89,6 +89,14 @@
   "zemax_rays_through": 8911,
   "zemax_rays_traced": 30301,
   "raycrafter_rays_through": 37,
+  "light_share": {
+   "zemax_share": {
+    "estimate": 0.29702500000000004,
+    "low": 0.291625,
+    "high": 0.30252500000000004
+   },
+   "raycrafter_vignetting_share": 0.29500000000000004
+  },
   "radius_mm": {
    "zemax": 64.28261012495362,
    "raycrafter": 59.20090307141254

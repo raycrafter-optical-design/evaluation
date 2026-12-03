@@ -372,3 +372,16 @@ def test_only_the_chief_ray_of_each_angle_counts_as_blocked(monkeypatch, tmp_pat
     monkeypatch.setattr(compare_raycrafter.zemax, "read_table", lambda path: rows)
     (tmp_path / "rays.csv").write_text("")
     assert compare_raycrafter.angles_with_blocked_chief_ray(tmp_path / "rays.csv") == {10.0}
+
+
+def test_the_image_surfaces_own_aperture_stops_the_rays_farthest_from_the_axis():
+    # twinkle_collection: rays_at_image.csv lacks the image surface's 2.5 mm aperture, which
+    # surfaces.csv counts, so the surplus rays through are the outermost.
+    radius = np.array([0.5, 1.0, 2.0, 2.4, 2.6, 3.0])
+    rays = {"X": radius, "Y": np.zeros(6)}
+    through = np.array([True, True, True, True, True, False])
+    kept, aperture_mm = compare_raycrafter.through_image_aperture(rays, through, counted=4)
+    assert kept.tolist() == [True, True, True, True, False, False]
+    assert aperture_mm == pytest.approx(2.5)
+    same, none = compare_raycrafter.through_image_aperture(rays, through, counted=5)
+    assert same is through and none is None

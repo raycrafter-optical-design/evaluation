@@ -172,6 +172,8 @@ def test_rays_that_cannot_be_paired_are_said_so_and_not_scored():
         "raycrafter_pattern_rays_through": 61,
         "raycrafter_pattern_size": 127,
         "raycrafter_pattern_refitted": True,
+        "zemax_share": {"estimate": 0.5625, "low": 0.4925, "high": 0.6425},
+        "raycrafter_vignetting_share": 0.625,
     }
     rows = verdict_rows(results)
     unpaired = next(row for row in rows if row["label"] == "Rays at the image, ray by ray")
@@ -221,42 +223,54 @@ def test_the_own_rays_note_says_which_pupil_pattern_the_fine_spot_used():
     assert "quadrature" not in own_rays_note([field])
 
 
-def light_through(zemax_through: int, raycrafter_through: int) -> dict:
-    """One field's light through, as compare_zemax writes it (Zemax 331 rays, RayCrafter 127)."""
+def light_through(zemax_share: tuple[float, float], raycrafter_share: float) -> dict:
+    """One field's light through, as compare_zemax writes it: Zemax's 331 rays (its share and the
+    range its rings allow: low, high) and RayCrafter's vignetting share."""
+    low, high = zemax_share
     return {
-        "zemax_rays_through": zemax_through,
+        "zemax_rays_through": 165,
         "zemax_rays_traced": 331,
-        "raycrafter_pattern_rays_through": raycrafter_through,
+        "raycrafter_pattern_rays_through": 64,
         "raycrafter_pattern_size": 127,
         "raycrafter_pattern_refitted": False,
+        "zemax_share": {"estimate": (low + high) / 2, "low": low, "high": high},
+        "raycrafter_vignetting_share": raycrafter_share,
     }
 
 
-def test_an_aperture_that_raycrafter_lacks_fails_even_where_rays_are_not_paired():
+def share_row_of(results: dict) -> dict:
+    return next(
+        row for row in verdict_rows(results) if row["label"].startswith("Share of the pupil's rays")
+    )
+
+
+def unpaired_results(light: dict) -> dict:
     results = minimal_results(False, [])
     field = results["fields"][0]
     field["rays_paired"] = False
     for key in ("rays_compared", "ray_position_worst_difference_mm", "ray_slope_worst_difference"):
         del field[key]
-    field["light_through"] = light_through(165, 127)  # half of Zemax's light stopped, none of ours
-    rows = verdict_rows(results)
-    share = next(row for row in rows if row["label"].startswith("Share of the pupil's rays"))
-    assert share["result"] == "fail"
-    field["light_through"] = light_through(165, 64)
-    rows = verdict_rows(results)
-    share = next(row for row in rows if row["label"].startswith("Share of the pupil's rays"))
-    assert share["result"] == "match"
+    field["light_through"] = light
+    return results
 
 
-def test_zemaxs_rim_rays_stopped_at_the_stop_count_against_the_share():
-    # objective_at_infinity_AC254-050-A: with ray aiming off, Zemax overfills the 4.0 mm stop
-    # (its rim rays reach 4.0103 mm) and stops its outer ring of 60 rays; RayCrafter fills the
-    # stop exactly. The export does not make Zemax do what RayCrafter does: a Fail.
-    results = minimal_results(False, [])
-    results["fields"][0]["light_through"] = light_through(271, 127)
-    rows = verdict_rows(results)
-    share = next(row for row in rows if row["label"].startswith("Share of the pupil's rays"))
-    assert share["result"] == "fail"
+def test_an_aperture_that_raycrafter_lacks_fails_even_where_rays_are_not_paired():
+    # Half of Zemax's light is stopped (to within its rings), none of RayCrafter's.
+    assert share_row_of(unpaired_results(light_through((0.45, 0.55), 1.0)))["result"] == "fail"
+
+
+def test_a_share_anywhere_in_the_range_zemaxs_rings_allow_matches():
+    # evaluation #59: cut_cone_object_point, Zemax's 10 rings allow 49 % to 64 %; the counts of
+    # the two patterns (51.1 and 48.0 %) were a 3 point difference and only a partial match.
+    row = share_row_of(unpaired_results(light_through((0.4925, 0.6425), 0.625)))
+    assert row["result"] == "match"
+    assert row["difference"].startswith("0 ")
+
+
+def test_a_share_just_outside_the_range_is_not_a_match():
+    row = share_row_of(unpaired_results(light_through((0.49, 0.64), 0.65)))  # 1 point outside
+    assert row["result"] == "partial"
+    assert share_row_of(unpaired_results(light_through((0.49, 0.64), 0.70)))["result"] == "fail"
 
 
 def test_fields_that_pair_are_scored_when_another_field_does_not():
@@ -266,7 +280,7 @@ def test_fields_that_pair_are_scored_when_another_field_does_not():
     unpaired = dict(paired) | {"field": 5.0, "rays_paired": False}
     for key in ("rays_compared", "ray_position_worst_difference_mm", "ray_slope_worst_difference"):
         del unpaired[key]
-    unpaired["light_through"] = light_through(165, 64)
+    unpaired["light_through"] = light_through((0.49, 0.64), 0.55)
     results["fields"].append(unpaired)
     rows = verdict_rows(results)
     labels = {row["label"]: row["result"] for row in rows}

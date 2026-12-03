@@ -318,10 +318,24 @@ def unpaired_rays_row(fields: list[dict]) -> dict:
     )
 
 
+def share_note(entry: dict) -> str:
+    """How much light gets through at a field, in both programs: RayCrafter's vignetting
+    analysis and the range Zemax's rings of rays allow."""
+    light = entry["light_through"]
+    bounds = light["zemax_share"]
+    return (
+        f"at {entry['field']:g}, RayCrafter {100 * light['raycrafter_vignetting_share']:.1f} %, "
+        f"Zemax {100 * bounds['low']:.1f} to {100 * bounds['high']:.1f} % "
+        f"({light['zemax_rays_through']} of {light['zemax_rays_traced']} rays through)"
+    )
+
+
 def light_through_rows(fields: list[dict]) -> list[dict]:
     """The share of the pupil's light that gets through, in both programs, every field.
 
     Scored whether or not the rays pair, so that an aperture one program lacks cannot go unseen.
+    RayCrafter's share is its own vignetting analysis; Zemax's share is only known to within the
+    gap between two rings of its hexapolar pupil, so a share anywhere in that range matches.
     """
     entries = [entry for entry in fields if "light_through" in entry]
     if not entries:
@@ -329,17 +343,18 @@ def light_through_rows(fields: list[dict]) -> list[dict]:
     differences = []
     for entry in entries:
         light = entry["light_through"]
-        zemax = 100 * light["zemax_rays_through"] / light["zemax_rays_traced"]
-        raycrafter = (
-            100 * light["raycrafter_pattern_rays_through"] / light["raycrafter_pattern_size"]
-        )
-        differences.append(abs(zemax - raycrafter))
-    note = "Of each program's own pupil pattern: " + "; ".join(map(light_through_note, entries))
+        bounds = light["zemax_share"]
+        share = light["raycrafter_vignetting_share"]
+        differences.append(100 * max(bounds["low"] - share, share - bounds["high"], 0.0))
+    note = (
+        "RayCrafter's vignetting analysis against the range that Zemax's rings of rays allow: "
+        + "; ".join(map(share_note, entries))
+    )
     return [
         row(
             "Share of the pupil's rays that get through the apertures",
             largest(differences),
-            tolerances.PUPIL_PATTERN_SHARE,
+            tolerances.PUPIL_SHARE_OUTSIDE_BOUNDS,
             note,
         )
     ]

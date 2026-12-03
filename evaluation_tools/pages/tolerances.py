@@ -86,13 +86,16 @@ RAY_SLOPE = Tolerance(1e-8, 1e-5, "", "Slopes (dx/dz, dy/dz) of the same rays.")
 BLOCKED_RAYS = Tolerance(
     0, 1, "%", "Every ray stopped by one tool and not the other is a real difference in apertures."
 )
-PUPIL_PATTERN_SHARE = Tolerance(
-    3,
-    10,
+PUPIL_SHARE_OUTSIDE_BOUNDS = Tolerance(
+    0.5,
+    2,
     "% points",
-    "The share of each program's own pupil pattern that gets through (127 points against Zemax's "
-    "331): sampling an opening's edge moves it by a few points of 127, about 1% each; 10% is an "
-    "aperture that one program has and the other lacks.",
+    "RayCrafter's share of the light through (its vignetting analysis, rays weighed by area) "
+    "against the range that Zemax's rings of rays allow: a hexapolar grid fixes a cut only to "
+    "within a ring step, which is the difference between 1 % (100 rings) and 15 % (10 rings). "
+    "The difference is how far RayCrafter's share lies outside that range, so any value inside "
+    "it is a match. 0.5 points is the sampling of RayCrafter's own share (600 rays); 2 is a "
+    "share that Zemax's grid does not allow (evaluation #59).",
 )
 
 # ------------------------------------------------------------- spots and focus ---
@@ -172,10 +175,6 @@ FIELD_CURVATURE = Tolerance(
     1e-2, 0.1, "mm", "Each tool finds the focus of a fan its own way; 10 µm is within that."
 )
 SEIDEL = Tolerance(1e-6, 1e-5, "mm", "Zemax prints Seidel coefficients to six decimals.")
-LIGHT_THROUGH = Tolerance(
-    0.01, 0.05, "", "Share of the light through, from sampled rays: 1% is sampling."
-)
-
 # Zemax writes infinity as a large number (an exit pupil of a telecentric system: diameter 3e9,
 # position 1e10 mm); beyond this, and infinite in the tool, the two agree.
 ZEMAX_INFINITY = 1e8

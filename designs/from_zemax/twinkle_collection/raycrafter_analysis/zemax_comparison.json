@@ -315,12 +315,94 @@
     "Aperture \u00d85 mm (element 6)"
    ],
    "zemax_share_through": {
+    "0.0": {
+     "estimate": 1.0,
+     "low": 1.0,
+     "high": 1.0,
+     "rays_through": 1261,
+     "rays_traced": 1261,
+     "image_aperture_radius_mm": null
+    },
+    "4.0": {
+     "estimate": 1.0,
+     "low": 1.0,
+     "high": 1.0,
+     "rays_through": 1261,
+     "rays_traced": 1261,
+     "image_aperture_radius_mm": null
+    },
+    "6.0": {
+     "estimate": 0.9921822916666667,
+     "low": 0.9838489583333334,
+     "high": 1.0,
+     "rays_through": 1242,
+     "rays_traced": 1261,
+     "image_aperture_radius_mm": 2.5052561498444677
+    },
+    "8.0": {
+     "estimate": 0.9236458333333334,
+     "low": 0.8994791666666667,
+     "high": 0.9469791666666667,
+     "rays_through": 1139,
+     "rays_traced": 1261,
+     "image_aperture_radius_mm": 2.495434804225331
+    },
+    "12.0": {
+     "estimate": 0.0,
+     "low": 0.0,
+     "high": 0.0,
+     "rays_through": 0,
+     "rays_traced": 1261,
+     "image_aperture_radius_mm": null
+    },
+    "10.0": {
+     "estimate": 0.1291666666666667,
+     "low": 0.10083333333333337,
+     "high": 0.16083333333333338,
+     "rays_through": 155,
+     "rays_traced": 1261,
+     "image_aperture_radius_mm": 2.497225814536006
+    }
+   },
+   "zemax_share_before_image_aperture": {
+    "0.0": {
+     "estimate": 1.0,
+     "low": 1.0,
+     "high": 1.0
+    },
+    "4.0": {
+     "estimate": 1.0,
+     "low": 1.0,
+     "high": 1.0
+    },
+    "6.0": {
+     "estimate": 1.0,
+     "low": 1.0,
+     "high": 1.0
+    },
+    "8.0": {
+     "estimate": 0.965546875,
+     "low": 0.955546875,
+     "high": 0.9751302083333334
+    },
+    "12.0": {
+     "estimate": 0.0,
+     "low": 0.0,
+     "high": 0.0
+    },
+    "10.0": {
+     "estimate": 0.20156250000000003,
+     "low": 0.17656250000000004,
+     "high": 0.22656250000000003
+    }
+   },
+   "raycrafter_share_at_zemax_angles": {
     "0.0": 1.0,
     "4.0": 1.0,
-    "6.0": 0.9849325931800159,
-    "8.0": 0.9032513877874703,
+    "6.0": 1.0,
+    "8.0": 0.9650000000000001,
     "12.0": 0.0,
-    "10.0": 0.12291831879460746
+    "10.0": 0.195
    },
    "zemax_relative_illumination": {
     "field_deg": [

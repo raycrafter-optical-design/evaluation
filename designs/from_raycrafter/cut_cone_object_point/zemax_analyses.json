@@ -14,7 +14,7 @@
   "aperture_value": 0.04
  },
  "sampling": {
-  "ray_rings": 10,
+  "ray_rings": 96,
   "fft_pupil": "S_256x256",
   "wavefront_map": "S_64x64",
   "huygens_pupil": "S_128x128",

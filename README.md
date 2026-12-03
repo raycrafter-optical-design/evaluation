@@ -72,6 +72,8 @@ evaluation_tools/
     zemax_rays.py            that run's ray traces and numbers of one field or configuration
     save_zemax_layouts.py    pictures of Zemax's 3D layout, by a person on the Zemax PC
     zemax_reference.py       reads that run
+    pupil_share.py           the share of a hexapolar pupil that gets through, with the range its
+                             rings allow (evaluation #59)
     compare_optiland.py, compare_raycrafter.py   each tool against that run
     compare_optiland_wavefront.py, compare_optiland_afocal.py   Optiland's wavefront, PSF and
                              MTF, and its plane reference against Zemax's afocal image space

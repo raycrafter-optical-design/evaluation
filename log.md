@@ -247,3 +247,31 @@ lands, distance from the axis, chief ray at the image), and the row and the page
 **Why:** (1) paraxial_excitation_chamber read -0.0843 mm in both programs as a 0.169 mm difference.
 (2) An angle with no chief ray in either program is not a disagreement, but the failure must stay
 prominent where the programs differ, so the left-out angles are named, not dropped silently.
+
+## 2026-12-03: Share of the light through is scored against the range Zemax's rings allow (#59)
+**Decision:** the rows "Share of the pupil's rays that get through the apertures" (from_raycrafter,
+every design with a stopped ray, and the stopped-down and clipped designs) and "Share of the
+light that gets through" (twinkle_collection) compare RayCrafter's own vignetting analysis
+(`Bench.vignetting`, rays weighed by area, at the field's angle) with Zemax's share, which has a
+range: `from_zemax/pupil_share.py` gives the area of the cells of Zemax's hexapolar grid whose rays get
+through, and the share if every cell on the edge (a ray through with a stopped neighbour, or the
+reverse) lies half a ring step further either way. The difference is how far RayCrafter's share
+lies outside that range, so any value inside matches; tolerance 0.5 / 2 points
+(`tolerances.PUPIL_SHARE_OUTSIDE_BOUNDS`). The old counts (127-ray pattern against Zemax's
+331 or 469) stay in the JSON. For twinkle_collection RayCrafter's share is evaluated at each of
+Zemax's angles (it was read off a curve falling from 98 to 0 % in 3 degrees) and Zemax's counts the
+image surface's own 2.5 mm aperture, which `rays_at_image.csv` lacks and `surfaces.csv` has (found
+from the count in `surfaces.csv`; the page also gives Zemax's range without it).
+**Why:** Rob prefers tight thresholds. Counting the rays of two coarse grids differs by whole rings
+(cut_cone_object_point: 51.1 against 48.0 %, a 3 point partial, when both grids allow 49 to 64 %
+and RayCrafter's own share is 62.5 %). Zemax's reference has no denser trace than 331 or 469 rays
+for these designs, so its share is a range of 3 to 15 points wide; only clipped_negative_lens
+(30301 rays, 1.1 points) and the stopped_down_beam_* designs (30301 rays) pin it down. The
+range is the honest statement of what Zemax's run says. A request for a Zemax run with more
+rings is in `zemax_analyses.json` (`ray_rings` 96, 27001 rays per field, as clipped_negative_lens has
+100): cut_cone_object_point, fold_clipping_mirror, fold_one_up, fold_one_away, fold_out_of_plane,
+fold_periscope and fold_twinkle_tube_lens. Zemax has not been re-run; the files in
+`Zemax_reference_output/` are untouched. The range then narrows to about 1.5 points.
+**Verdicts:** cut_cone_object_point partial to match; clipped_negative_lens and stopped_down_beam_*
+gain a row (match); fold_* and twinkle_tube_lens stay match; twinkle_collection stays fail (a
+detector aperture RayCrafter leaves out, raycrafter #22: 19.5 against 10 to 16 % at 10 deg).

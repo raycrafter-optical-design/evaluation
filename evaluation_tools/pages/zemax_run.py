@@ -880,19 +880,36 @@ def mtf_row(found: list[dict], label: str, extra: str) -> dict:
 
 
 def vignetting_row(vignetting: dict) -> dict:
-    """The share of light through, RayCrafter's against Zemax's at Zemax's fields."""
-    angles_deg = np.array(vignetting["angles_deg"])
-    transmitted = np.array(vignetting["transmitted"])
-    differences = [
-        abs(float(np.interp(float(field_deg), angles_deg, transmitted)) - zemax_share)
-        for field_deg, zemax_share in vignetting["zemax_share_through"].items()
-    ]
+    """The share of light through, RayCrafter's against Zemax's at Zemax's angles.
+
+    The difference is how far RayCrafter's share lies outside the range that Zemax's rings of rays
+    allow (evaluation #59), so any share inside it matches. Zemax's counts the image surface's
+    aperture, which RayCrafter leaves out where it is in air (raycrafter #22); the note gives
+    Zemax's range without it where the two differ.
+    """
+    ours = vignetting["raycrafter_share_at_zemax_angles"]
+    differences, notes = [], []
+    for angle_deg, zemax_share in vignetting["zemax_share_through"].items():
+        gap = max(zemax_share["low"] - ours[angle_deg], ours[angle_deg] - zemax_share["high"], 0.0)
+        differences.append(100 * gap)
+        if gap > 0 or zemax_share["image_aperture_radius_mm"]:
+            before = vignetting["zemax_share_before_image_aperture"][angle_deg]
+            notes.append(
+                f"at {float(angle_deg):g} deg RayCrafter {100 * ours[angle_deg]:.1f} %, Zemax "
+                f"{100 * zemax_share['low']:.1f} to {100 * zemax_share['high']:.1f} % "
+                f"({100 * before['low']:.1f} to {100 * before['high']:.1f} % before the image "
+                "surface's aperture)"
+            )
+    note = (
+        "RayCrafter's vignetting analysis against the range that Zemax's rings of rays allow, "
+        "its image surface's aperture counted. RayCrafter leaves out apertures in air, the "
+        "detector's among them (raycrafter #22)"
+    )
     return row(
         "Share of the light that gets through",
         largest(differences),
-        tolerances.LIGHT_THROUGH,
-        "Against Zemax's own rays. RayCrafter leaves out apertures in air, the detector's among "
-        "them (raycrafter #22)",
+        tolerances.PUPIL_SHARE_OUTSIDE_BOUNDS,
+        note + (". Where they differ: " + "; ".join(notes) if notes else ""),
     )
 
 
