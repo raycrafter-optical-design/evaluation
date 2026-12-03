@@ -1,5 +1,6 @@
 """Tests for comparing RayCrafter's import of a galvo scan with Zemax's configurations."""
 
+import json
 import math
 from types import SimpleNamespace
 
@@ -138,3 +139,51 @@ def test_the_galvo_scan_as_authored_is_scored_and_a_refusal_fails():
     (refused,) = authored_galvo_rows({"as_authored_import_refused": "a tilted galvo"})
     assert refused["result"] == "fail" and refused["difference"] == "refused"
     assert authored_galvo_rows({}) == []
+
+
+def test_angles_with_no_chief_ray_fail_and_the_rest_still_show():
+    # twinkle_excitation: RayCrafter gives no chief ray at -10 and +10 deg; the page said "none mm".
+    def angle(degrees, ours_mm):
+        return {
+            "galvo_angle_deg": degrees,
+            "chief_distance_from_axis_mm": {"raycrafter": ours_mm, "zemax": 0.3},
+            "chief_position_mm": {"raycrafter": [0.0, ours_mm], "zemax": [0.0, 0.3]},
+            "rms_spot_mm": {"raycrafter": 0.01, "zemax": 0.01},
+            "rms_wavefront_waves": {"raycrafter": 0.05, "zemax": 0.05},
+        }
+
+    angles = [angle(-10.0, math.nan), angle(0.0, 0.3008), angle(10.0, math.nan)]
+    rows = authored_galvo_rows(
+        {"as_authored_import_refused": "", "as_authored": {"angles": angles}}
+    )
+    chief = [row for row in rows if "chief ray" in row["label"]]
+    assert len(chief) == 2
+    for row in chief:
+        assert row["result"] == "fail"
+        assert "none" not in row["difference"] and "0.0008" in row["difference"]
+        assert "-10, 10 degrees" in row["note"]
+    assert all("curved" not in row["note"] for row in rows)  # this design has no curved image
+
+
+def test_a_design_with_only_the_authored_scan_records_a_refusal(monkeypatch, tmp_path):
+    # With no field system, the file is opened only where a refusal becomes a Fail row.
+    monkeypatch.setattr(compare_raycrafter.zemax, "reference_folder", lambda design_dir: tmp_path)
+    (tmp_path / compare_raycrafter.AUTHORED_GALVO_SYSTEM).mkdir()
+    (tmp_path / "file.zmx").write_text("")
+    monkeypatch.setattr(
+        compare_raycrafter, "system_of", lambda design_dir: "field_sweep_flat_image"
+    )
+    monkeypatch.setattr(compare_raycrafter, "versions", lambda: {})
+
+    def refuse(design_dir, system=None):
+        raise ValueError("a tilted galvo")
+
+    class RefusingBench:
+        def load_zmx(self, path):
+            raise ValueError("a tilted galvo")
+
+    monkeypatch.setattr(compare_raycrafter, "open_bench", refuse)
+    monkeypatch.setattr(compare_raycrafter, "Bench", lambda empty: RefusingBench())
+    compare_raycrafter.main(tmp_path)
+    written = json.loads((tmp_path / "raycrafter_analysis" / "zemax_comparison.json").read_text())
+    assert written["as_authored_import_refused"] == "a tilted galvo"

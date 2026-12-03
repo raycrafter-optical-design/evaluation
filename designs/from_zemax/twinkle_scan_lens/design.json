@@ -19,7 +19,7 @@
  "not_working": [
   {
    "what": "RayCrafter: where the galvo scan lands, on the file as authored.",
-   "detail": "Its import now takes the tilted galvo, one beam per angle. Each chief ray lands at the right distance from the axis but up to 1.92 mm away from Zemax's: Zemax's scan line is bowed in x and RayCrafter's is straight. The RMS spot (1.8 %) and RMS wavefront match only partly; its import notes say its tilted beams are up to 1.9 % narrower than the mirror's.",
+   "detail": "Its import now takes the tilted galvo, one beam per angle. Each chief ray lands at the right distance from the axis but up to 1.92 mm away from Zemax's: Zemax's scan line is bowed in x and RayCrafter's is straight. The RMS spot and RMS wavefront match, since its beams are round across themselves (raycrafter #208).",
    "cause": "RayCrafter's import turns each beam into y, keeping its angle to the axis; it says so in its import notes. A tilted beam and the scan's bow are not modelled (<a href=\"https://github.com/raycrafter-optical-design/raycrafter/issues/210\">raycrafter #210</a>).",
    "issue": ""
   },

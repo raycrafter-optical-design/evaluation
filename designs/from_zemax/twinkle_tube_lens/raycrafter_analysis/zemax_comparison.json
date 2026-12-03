@@ -1,8 +1,8 @@
 {
  "versions": {
   "optiland": "0.6.3",
-  "raycrafter": "0.0.9.dev39+ge04508609",
-  "raycrafter_commit": "e045086093d700e6da6a97e9cc454fa7265f1200"
+  "raycrafter": "0.0.9.dev56+gc57cb19ac",
+  "raycrafter_commit": "c57cb19aca967fd7ead9e135c53acdd9ac7c197f"
  },
  "raycrafter_branch": "dev (not the release on PyPI)",
  "import_notes": [
@@ -587,11 +587,11 @@
     },
     "rms_spot_mm": {
      "zemax": 0.0056486449160298435,
-     "raycrafter": 0.005644880552156316
+     "raycrafter": 0.005648644914254771
     },
     "rms_wavefront_waves": {
      "zemax": 0.007338877863935749,
-     "raycrafter": 0.007284980049185745
+     "raycrafter": 0.007295345672476978
     }
    },
    {
@@ -612,11 +612,11 @@
     },
     "rms_spot_mm": {
      "zemax": 0.001413111029710917,
-     "raycrafter": 0.0014128876444531027
+     "raycrafter": 0.0014131110298036386
     },
     "rms_wavefront_waves": {
      "zemax": 0.0018402804451072136,
-     "raycrafter": 0.0018337869780377177
+     "raycrafter": 0.0018344248912153345
     }
    },
    {
@@ -662,11 +662,11 @@
     },
     "rms_spot_mm": {
      "zemax": 0.0014131110297107138,
-     "raycrafter": 0.001412887644452938
+     "raycrafter": 0.0014131110298036922
     },
     "rms_wavefront_waves": {
      "zemax": 0.0018402804422759406,
-     "raycrafter": 0.0018337869786649852
+     "raycrafter": 0.0018344248913886143
     }
    },
    {
@@ -687,11 +687,11 @@
     },
     "rms_spot_mm": {
      "zemax": 0.005648644916029898,
-     "raycrafter": 0.005644880552156504
+     "raycrafter": 0.005648644914254615
     },
     "rms_wavefront_waves": {
      "zemax": 0.007338877870558428,
-     "raycrafter": 0.007284980049336875
+     "raycrafter": 0.0072953456720183975
     }
    }
   ],
@@ -699,7 +699,6 @@
    "2 lens(es) are not in the catalogue and were named \"Imported lens N\".",
    "The file's 6 configurations turn the scanning mirror (surface 3) from -2 to 2 degrees; each angle became a field.",
    "The scanning mirror's beams pivot at the middle of its face; each beam also leaves a little sideways (in x), up to 1.41 degrees about the axis, as the mirror turns about an axis across its tilt; RayCrafter beams tilt in y only, so each keeps its angle to the axis but was turned into y. With round lenses after the mirror, spots, MTF and wavefronts are the same, turned about the axis; image positions (distortion, the bow of the scan line) are not.",
-   "Each beam is 4.39 mm wide in the source plane, so a tilted one is a little narrower across itself in y than the mirror's round beam (up to 0.1% here): its spot and wavefront error come out slightly smaller.",
    "The scanning mirror is drawn and clips the beams at rest, not turned to each angle.",
    "The fold mirror at surface 4 has no aperture, only a semi-diameter of 2.195 mm, at which Zemax does not block rays. It is round and was enlarged to 6.6 mm across so that none of the file's own rays is blocked."
   ]

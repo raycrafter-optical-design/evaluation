@@ -514,8 +514,10 @@ def raycrafter_rows(results: dict, optiland: dict, system: str = "") -> list[dic
     not among them: it is shown apart, first (``authored_galvo_rows``)."""
     alone = bool(system)
     system = system or next(
-        name for name in ("field_sweep_flat_image", "own_fields") if name in results
+        (name for name in ("field_sweep_flat_image", "own_fields") if name in results), ""
     )
+    if not system:  # Zemax was run only as authored: the galvo scan is all there is
+        return []
     sweep = results[system]
     rows: list[dict] = []
     if "as_authored_flat_image" in results and not alone:
@@ -664,16 +666,35 @@ def authored_galvo_rows(results: dict) -> list[dict]:
     if "angles" not in authored:
         return []
     label = "As authored: galvo scan"
+    image = ", on the curved image" if "field_sweep" in results else ""
+    angles = authored["angles"]
+    # Angles at which RayCrafter gives no chief ray are a failure of their own: the chief-ray rows
+    # are scored on the other angles, so that their differences still show, and marked Fail.
+    missing = [angle for angle in angles if not has_chief_ray(angle)]
+    reached = [angle for angle in angles if has_chief_ray(angle)] or angles
     rows = galvo_rows(
-        authored["angles"],
-        label,
-        "The file as authored: each galvo angle imported as a beam, on the curved image",
+        angles, label, f"The file as authored: each galvo angle imported as a beam{image}"
     )
-    if all("chief_position_mm" in angle for angle in authored["angles"]):
+    rows[0] = galvo_rows(reached, label, rows[0]["note"])[0]
+    if all("chief_position_mm" in angle for angle in angles):
         # Where the chief ray lands, x and y, not only how far from the axis: a scan turned
         # about the axis, or a bow of the scan line that is lost, shows here.
-        rows.insert(1, chief_position_row(authored["angles"], label))
+        rows.insert(1, chief_position_row(reached, label))
+    if missing:
+        named = ", ".join(f"{angle['galvo_angle_deg']:g}" for angle in missing)
+        for chief_row in (row for row in rows if "chief ray" in row["label"]):
+            chief_row["result"] = "fail"
+            chief_row["note"] += (
+                f". RayCrafter gives no chief ray at {named} degrees; the difference is over the "
+                "other angles"
+            )
     return rows
+
+
+def has_chief_ray(angle: dict) -> bool:
+    """Whether RayCrafter gave a chief ray at this galvo angle (NaN where none reached the
+    image)."""
+    return not math.isnan(angle["chief_distance_from_axis_mm"]["raycrafter"])
 
 
 def chief_position_row(angles: list[dict], label: str) -> dict:
@@ -946,6 +967,11 @@ def raycrafter_html(
             else " Here, as an extra comparison, the galvo scan is given ordinary beams at the "
             "equivalent angles; the scan of the file as authored is above."
         )
+    flat_rows = (
+        f"  <p>The rows below are on a system with a flat image.{galvo}</p>\n{table_html(rows)}"
+        if rows
+        else ""
+    )
     notes = "".join(f"<li>{html.escape(n)}</li>" for n in raycrafter["import_notes"])
     return (
         f"""<section id="verdict-raycrafter">
@@ -953,8 +979,7 @@ def raycrafter_html(
   <div class="callout warn"><strong class="h">This is RayCrafter's development branch</strong>
   <p>Tested at commit <a href="{link}">{commit[:8]}</a> of <code>dev</code>, not the release on PyPI.</p></div>
 {authored}{flat_heading}
-  <p>The rows below are on a system with a flat image.{galvo}</p>
-{table_html(rows)}
+{flat_rows}
   <details><summary>What RayCrafter said when it imported the file</summary><ul>{notes}</ul></details>
 </section>""",
         authored_rows + rows,
@@ -1008,7 +1033,7 @@ def build(design_dir: Path) -> dict | None:
 
 {optiland_figures_html(optiland["figs"])}
 
-{raycrafter_figures_html(raycrafter["figs"], system) if raycrafter else ""}
+{raycrafter_figures_html(raycrafter["figs"], system) if raycrafter and raycrafter["figs"] else ""}
 """
     result = {
         "html": body,

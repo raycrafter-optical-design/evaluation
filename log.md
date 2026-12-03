@@ -198,3 +198,10 @@ failed by 0.088 for that alone. At the right angles RayCrafter agrees with Zemax
 tan(leaving angle) / (m x entering angle), RayCrafter the angle; Zemax's own rays give both
 numbers. Converting one to the other here would hide what a Zemax user sees. Raised as
 raycrafter #211.
+
+## 2026-12-03: TWINKLE excitation is compared with RayCrafter as authored only
+**Decision:** with RayCrafter importing the file (#205 to #207), it is compared at each galvo
+angle of `as_authored`; no field sweep was added to the Zemax run. **Why:** the tilted plate
+breaks the symmetry that lets fields stand in for the galvo (its `zemax_analyses.md`), and the
+file as authored is what the pages compare first. `compare_raycrafter` now runs without a field
+system.

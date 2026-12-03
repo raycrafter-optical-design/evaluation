@@ -1,8 +1,8 @@
 {
  "versions": {
   "optiland": "0.6.3",
-  "raycrafter": "0.0.9.dev39+ge04508609",
-  "raycrafter_commit": "e045086093d700e6da6a97e9cc454fa7265f1200"
+  "raycrafter": "0.0.9.dev56+gc57cb19ac",
+  "raycrafter_commit": "c57cb19aca967fd7ead9e135c53acdd9ac7c197f"
  },
  "raycrafter_branch": "dev (not the release on PyPI)",
  "import_notes": [
@@ -11,8 +11,9 @@
   "Surface 14 is curved but has air on both sides; ignored.",
   "Surface 7 has a 25.4 mm round aperture in air; it was imported as an aperture 25.4 mm across, and none of the file's rays reach its edge.",
   "Surface 14 (\"AC254-100-A\") has a 25.4 mm round aperture in air; it was imported as an aperture 25.4 mm across, and none of the file's rays reach its edge.",
-  "The stop (surface 15) is in air and was imported as an aperture, the stop, 14.99 mm across (the file sets no aperture there, so this is its semi-diameter, rounded up to block none of the file's rays; a wider beam would be clipped here).",
+  "The stop (surface 15) is in air and was imported as an aperture, the stop, 14.9849 mm across (the file sets no aperture there, so this is the pupil of the file's aperture (twice the on-axis marginal ray's height there)).",
   "The image plane was moved back 1 mm, to be 1 mm behind the last aperture.",
+  "The file has no ray aiming, which RayCrafter does not have: each field is launched to fill the stop, as with real aiming. Off-axis spots and vignetting may differ a little where the stop is far from the paraxial pupil (#204).",
   "Compared: Zemax's rays carried on 1 mm: the file's stop is in air and is also its image; RayCrafter imports the stop as an aperture and puts its image 1 mm behind it, so Zemax's rays are carried that far in straight lines before the ray fan is compared"
  ],
  "own_fields": {
@@ -24,13 +25,13 @@
   },
   "f_number": {
    "zemax": 125.69985056822627,
-   "raycrafter": 125.6999302561389
+   "raycrafter": 125.70244767579231
   },
   "chief_ray_height_worst_difference_mm": 0.0,
   "fields": [
    {
     "field_deg": 0.0,
-    "ray_fan_worst_difference_mm": 1.4192091946085839e-08
+    "ray_fan_worst_difference_mm": 14.976015004065811
    }
   ],
   "wavefront_unavailable": "No diffraction image: the image plane is far from any focus",
