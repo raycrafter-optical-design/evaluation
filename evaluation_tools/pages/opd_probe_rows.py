@@ -34,15 +34,15 @@ def opd_probe_rows(probe: dict) -> list[dict]:
     degree = probe["polynomial_degree"]
     other = {key: value for key, value in check.items() if int(key) != degree}
     fit = "; ".join(
-        f"with the polynomial RayCrafter fits to the arriving slopes at degree {key} instead of "
-        f"{degree} (a diagnostic, not what RayCrafter does): {_listed(values)}"
+        f"over all rays, with the polynomial RayCrafter fits to the arriving slopes at degree "
+        f"{key} instead of {degree} (a diagnostic, not what RayCrafter does): {_listed(values)}"
         for key, values in other.items()
     )
     base = (
         "RayCrafter's phase at Zemax's own pupil points (its phase is minus Zemax's opd, both "
         "about the chief ray), the root-mean-square difference over the rays that get through in "
-        f"waves, at each field in turn. Zemax's OPD there is {waves} waves rms. At degree "
-        f"{degree}: {{values}}. {fit}"
+        f"waves, at each field in turn. Zemax's OPD over all rays is {waves} waves rms. Here, at "
+        f"degree {degree}: {{values}}. {fit[:1].upper() + fit[1:]}"
     )
     rows = []
     for measure, label, tolerance in (

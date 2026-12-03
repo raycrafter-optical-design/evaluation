@@ -317,3 +317,14 @@ def test_a_stopped_field_without_a_wavefront_map_is_named():
     (row,) = [r for r in wavefront_rows(results) if r["label"] == "RMS wavefront, every field"]
     assert "Wavefront Map" in row["note"] and "At 1," in row["note"]
     assert row["result"] == "fail"  # the operand's 0.30 against 0.333 at the unmapped field
+
+
+def test_the_findings_of_a_page_keep_their_links():
+    # design.json's findings, like its lede, are the design's own HTML: a link to an issue must
+    # be a link, not its escaped text
+    from evaluation_tools.pages.raycrafter_sections import not_working_html
+
+    link = '<a href="https://github.com/raycrafter-optical-design/raycrafter/issues/217">#217</a>'
+    failing = [{"label": "Row", "difference": "1", "note": "", "result": "fail"}]
+    box = not_working_html({"findings": [f"See {link}."]}, failing)
+    assert link in box and "&lt;a" not in box

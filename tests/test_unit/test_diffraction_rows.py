@@ -9,6 +9,7 @@ from evaluation_tools.pages import tolerances
 from evaluation_tools.pages.diffraction_rows import (
     mtf_row_by_field,
     strehl_explanation_html,
+    strehl_fails,
     strehl_is_inconsistent,
     strehl_rows,
 )
@@ -44,6 +45,26 @@ def test_the_threshold_is_fixed_not_a_tolerance_that_grows_with_the_departure():
     assert mtf_row_by_field("MTF", [mtf_field("a", 0.5, just_under)])["result"] == "fail"
     # and a larger residual never turns a match, or a Partial, into anything else
     assert mtf_row_by_field("MTF", [mtf_field("a", 0.001, 0.5)])["result"] == "match"
+
+
+def test_an_uneven_pupil_mapping_does_not_soften_a_field_whose_strehl_ratio_fails_too():
+    # fold_SMOD45 at 10 deg: MTF 0.097 off, residual 0.092, and the Strehl ratio 0.351 against
+    # 0.308. The FFT method is the explanation only where the wavefront agrees (evaluation #86).
+    smod_10 = mtf_field("10 deg", 0.097, 0.092) | {"strehl_fails": True}
+    smod_7 = mtf_field("7 deg", 0.026, 0.075) | {"strehl_fails": False}
+    result = mtf_row_by_field("MTF", [smod_7, smod_10])
+    assert result["result"] == "fail"
+    assert "Fail, not Partial, at 10 deg" in result["note"]
+    assert "Partial, not Fail, at 7 deg" in result["note"]
+
+
+def test_a_strehl_ratio_fails_only_where_it_is_compared():
+    assert strehl_fails({"zemax": 0.308, "raycrafter": 0.351})
+    assert not strehl_fails({"zemax": 0.308, "raycrafter": 0.31})
+    assert not strehl_fails({"zemax": 0.5, "declined": "too aberrated"})
+    assert not strehl_fails({})
+    # a not-comparable field (Zemax's Huygens PSF of the opposite sphere) is no evidence
+    assert not strehl_fails(strehl(0.157, 0.238, 39.06, 0.083, 0.0055))
 
 
 def test_an_mtf_field_without_a_number_or_a_residual_fails():
@@ -123,3 +144,13 @@ def test_the_explanation_shows_both_strehl_ratios_the_map_the_sign_test_and_the_
     assert "disagrees with Zemax's own wavefront map" in text
     assert "0.9912" in text  # the scale of the FFT PSF, read off the on-axis field
     assert strehl_explanation_html([on_axis], ["0 deg"], "deg") == ""
+
+
+def test_the_explanation_says_where_raycrafter_is_far_from_zemax_s_own_map():
+    # fold_clipping_mirror at 2 deg: RayCrafter 0.238, Zemax's wavefront map 0.209
+    clipped = strehl(0.157, 0.238, 39.06, 0.083, 0.0055)
+    clipped["zemax_wavefront_map_strehl"] = 0.209
+    text = strehl_explanation_html([clipped], ["2 deg"], "deg")
+    assert "0.029" in text and "a difference of RayCrafter's own" in text
+    # and no field of the page checks the FFT PSF's scale: said, not implied
+    assert "not checked here" in text

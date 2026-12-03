@@ -18,7 +18,7 @@ import numpy as np
 
 from evaluation_tools.differences import largest, worst_absolute, worst_relative_percent
 from evaluation_tools.pages import tolerances, zemax_run_cases
-from evaluation_tools.pages.diffraction_rows import mtf_row_by_field, strehl_rows
+from evaluation_tools.pages.diffraction_rows import mtf_row_by_field, strehl_fails, strehl_rows
 from evaluation_tools.pages.rows import (
     failed,
     first_order_row,
@@ -897,13 +897,15 @@ def galvo_rows(
 def mtf_row(found: list[dict], key: str, label: str, extra: str, unit: str = "deg") -> dict:
     """One MTF row from the fields that have ``key``; failing if some fields have no MTF at all
     (their entry says why, as "none"). A field whose difference would Fail, where Zemax's own
-    pupil mapping is uneven, is Partial (``diffraction_rows.mtf_row_by_field``)."""
+    pupil mapping is uneven, is Partial unless its Strehl ratio fails too
+    (``diffraction_rows.mtf_row_by_field``)."""
     missing = [field for field in found if "none" in field[key]]
     per_field = [
         {
             "field": f"{field[f'field_{unit}']:g} {unit}",
             "difference": largest(field[key].values()),
             "residual": field.get("pupil_mapping_residual", float("nan")),
+            "strehl_fails": strehl_fails(field.get("strehl", {})),
         }
         for field in found
         if "none" not in field[key]
@@ -922,8 +924,8 @@ def vignetting_row(vignetting: dict) -> dict:
 
     The difference is how far RayCrafter's share lies outside the range that Zemax's rings of rays
     allow (evaluation #59), so any share inside it matches. Zemax's counts the image surface's
-    own aperture, which RayCrafter's import drops without a note (raycrafter #225); the note
-    gives Zemax's range without it where the two differ.
+    own aperture, which RayCrafter imports as the image's clear opening where it is round and
+    centred (raycrafter #225; its import notes say so); the note gives Zemax's range without it.
     """
     ours = vignetting["raycrafter_share_at_zemax_angles"]
     differences, notes = [], []
@@ -946,12 +948,18 @@ def vignetting_row(vignetting: dict) -> dict:
         share["image_aperture_radius_mm"] for share in vignetting["zemax_share_through"].values()
     ):
         note += (
-            ". The file has an aperture on the image surface, which RayCrafter's import drops "
-            "without a note (raycrafter #225)"
+            ". The file has an aperture on the image surface; RayCrafter's share counts it where "
+            "its import took it as the image's clear opening (the import notes say whether it "
+            "did; raycrafter #225)"
         )
     return row(
         "Share of the light that gets through",
         largest(differences),
         tolerances.PUPIL_SHARE_OUTSIDE_BOUNDS,
-        note + (". Where they differ: " + "; ".join(notes) if notes else ""),
+        note
+        + (
+            ". Where they differ, or the image surface's aperture stops light: " + "; ".join(notes)
+            if notes
+            else ""
+        ),
     )

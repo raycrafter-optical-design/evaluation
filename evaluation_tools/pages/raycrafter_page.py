@@ -23,6 +23,7 @@ from evaluation_tools.pages.cut_beam_rows import cut_beam_rows
 from evaluation_tools.pages.diffraction_rows import (
     mtf_row_by_field,
     strehl_explanation_html,
+    strehl_fails,
     strehl_rows,
 )
 from evaluation_tools.pages.opd_probe_rows import opd_probe_rows
@@ -709,7 +710,7 @@ def mtf_rows(fields: list[dict], afocal: bool, unit: str = "deg") -> list[dict]:
     """The two MTF plots, each against Zemax's FFT MTF.
 
     A field whose difference would Fail, but where Zemax's own pupil mapping is uneven, is
-    Partial (``diffraction_rows.mtf_row_by_field``).
+    Partial, unless its Strehl ratio fails too (``diffraction_rows.mtf_row_by_field``).
     """
     if afocal:
         return []
@@ -742,6 +743,7 @@ def mtf_rows(fields: list[dict], afocal: bool, unit: str = "deg") -> list[dict]:
                         "field": f"{field['field']:g} {unit}",
                         "difference": max(entry["tangential"], entry["sagittal"]),
                         "residual": field.get("pupil_mapping_residual", float("nan")),
+                        "strehl_fails": strehl_fails(field.get("strehl", {})),
                     }
                     for field, entry in numbers
                 ],
@@ -1050,7 +1052,9 @@ def build_design(design_dir: Path, write: bool = True) -> dict:
     page = (
         frame.replace("@@TITLE@@", html.escape(design["title"]))
         .replace("@@TOOLS@@", "RayCrafter (dev)")
-        .replace("@@LEDE@@", html.escape(design.get("lede", design["summary"])))
+        # The lede is the design's own HTML (links to issues), as on the pages of designs made
+        # in Zemax (``generic_page``).
+        .replace("@@LEDE@@", design.get("lede", design["summary"]))
         .replace("@@META@@", "\n".join(f"    <span>{part}</span>" for part in meta))
         .replace("@@NAV@@", navigation)
         .replace("@@NOT_WORKING@@", not_working_html(design, rows))

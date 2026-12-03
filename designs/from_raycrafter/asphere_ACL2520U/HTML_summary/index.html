@@ -29,7 +29,7 @@
 <header class="top">
   <p class="eyebrow">RayCrafter (dev) vs Zemax</p>
   <h1>Asphere ACL2520U: RayCrafter (dev) against Zemax</h1>
-  <p class="lede">The asphere ACL2520U, exported by RayCrafter and traced by Zemax. The surfaces are read as written, and the glass now agrees (&lt;a href=&quot;https://github.com/raycrafter-optical-design/raycrafter/issues/216&quot;&gt;raycrafter #216&lt;/a&gt;): rays, RMS spot radius, field curvature and focal length match. Not all matches: RMS spot against focus and RMS wavefront (0.0023 waves) are Partial, and so is the MTF, which differs by 0.06 at 1 deg (where the Strehl ratio is 0.009): Zemax&#x27;s FFT MTF assumes the pupil index is linear in the direction cosine, which its own rays here do not obey (evaluation #86), so the row is Partial until Zemax&#x27;s Huygens MTF is run.</p>
+  <p class="lede">The asphere ACL2520U, exported by RayCrafter and traced by Zemax. The surfaces are read as written, and the glass now agrees (<a href="https://github.com/raycrafter-optical-design/raycrafter/issues/216">raycrafter #216</a>): rays, RMS spot radius, field curvature and focal length match. Not all matches: RMS spot against focus and RMS wavefront (0.0023 waves) are Partial, and so is the MTF, which differs by 0.06 at 1 deg (where the Strehl ratio is 0.009): Zemax's FFT MTF assumes the pupil index is linear in the direction cosine, which its own rays here do not obey (evaluation #86), so the row is Partial until Zemax's Huygens MTF is run.</p>
   <div class="meta">
     <span>RayCrafter dev <b>abb335d7</b></span>
     <span>Zemax <b>24.1.3</b></span>

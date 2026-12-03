@@ -6,6 +6,9 @@ how far it can be trusted as a reference (evaluation #84 and #86).
   over ``tolerances.PUPIL_MAPPING_UNEVEN``), a difference beyond the Fail threshold is Partial,
   with the cause and the number, until a Zemax Huygens MTF exists. The threshold is fixed: a
   tolerance that grew with the departure would hide a difference the FFT method does not explain.
+  Nor is a field softened where its Strehl ratio fails too: the evidence that the FFT method is
+  the cause (evaluation #86, raycrafter #199) is a wavefront that agrees, and a Strehl ratio that
+  fails says it does not (fold_SMOD45 and SMOD4.5 at 10 deg).
 * **Strehl ratio** (``strehl_rows``): at a field where Zemax reports a positive exit pupil
   position and its Huygens PSF is reproduced by RayCrafter's with the reference sphere reversed,
   the row is "not comparable", and the page explains why (``strehl_explanation_html``).
@@ -32,6 +35,11 @@ UNEVEN_PUPIL_NOTE = (
     "not in Zemax's output yet. Not a tolerance that grows with the departure: the difference "
     "stays in the row"
 )
+STREHL_FAILS_NOTE = (
+    "Fail, not Partial, at {fields}, although Zemax's pupil mapping is uneven there too "
+    "({residuals}): the Strehl ratio fails at the same field, so the wavefront itself differs and "
+    "Zemax's FFT method does not explain the MTF difference ({differences})"
+)
 
 
 def mtf_row_by_field(label: str, per_field: list[dict], note: str = "") -> dict:
@@ -44,7 +52,8 @@ def mtf_row_by_field(label: str, per_field: list[dict], note: str = "") -> dict:
     per_field : list of dict
         For every field: ``field`` (its name, as the page shows it), ``difference`` (the largest
         MTF difference from Zemax's FFT MTF, tangential or sagittal) and ``residual`` (Zemax's
-        ``pupil_mapping_residual`` there; NaN or absent if unknown).
+        ``pupil_mapping_residual`` there; NaN or absent if unknown), and ``strehl_fails``
+        (``strehl_fails``: True where the field's Strehl ratio fails; absent counts as False).
     note : str
         The row's note.
 
@@ -52,10 +61,11 @@ def mtf_row_by_field(label: str, per_field: list[dict], note: str = "") -> dict:
     -------
     dict
         A verdict row against ``tolerances.MTF`` whose result is the worst of its fields', where
-        a field that would Fail but has an uneven pupil mapping is Partial.
+        a field that would Fail but has an uneven pupil mapping is Partial, unless its Strehl
+        ratio fails too.
     """
     result = row(label, largest(entry["difference"] for entry in per_field), tolerances.MTF, note)
-    statuses, softened = [], []
+    statuses, softened, kept = [], [], []
     for entry in per_field:
         status = status_of(entry["difference"], tolerances.MTF)
         residual = entry.get("residual", math.nan)
@@ -64,18 +74,35 @@ def mtf_row_by_field(label: str, per_field: list[dict], note: str = "") -> dict:
             and math.isfinite(entry["difference"])  # no number at all stays a Fail
             and residual > tolerances.PUPIL_MAPPING_UNEVEN
         ):
-            status = "partial"
-            softened.append(entry)
+            if entry.get("strehl_fails", False):
+                kept.append(entry)
+            else:
+                status = "partial"
+                softened.append(entry)
         statuses.append(status)
     result["result"] = max(statuses, key=ORDER.__getitem__)
-    if softened:
-        explanation = UNEVEN_PUPIL_NOTE.format(
-            fields=", ".join(entry["field"] for entry in softened),
-            residuals=", ".join(f"{entry['residual']:.3f}" for entry in softened),
-            differences=", ".join(f"{entry['difference']:.3f}" for entry in softened),
+    explanations = [
+        template.format(
+            fields=", ".join(entry["field"] for entry in entries),
+            residuals=", ".join(f"{entry['residual']:.3f}" for entry in entries),
+            differences=", ".join(f"{entry['difference']:.3f}" for entry in entries),
         )
-        result["note"] = ". ".join(part for part in (note.rstrip("."), explanation) if part)
+        for template, entries in ((UNEVEN_PUPIL_NOTE, softened), (STREHL_FAILS_NOTE, kept))
+        if entries
+    ]
+    if explanations:
+        result["note"] = ". ".join(part for part in (note.rstrip("."), *explanations) if part)
     return result
+
+
+def strehl_fails(strehl: dict) -> bool:
+    """Whether a field's Strehl ratio fails against Zemax's Huygens PSF: both numbers there,
+    the field not one where Zemax's Huygens PSF disagrees with its own wavefront map
+    (``strehl_is_inconsistent``), and the difference beyond ``tolerances.STREHL``'s Partial."""
+    if "zemax" not in strehl or "raycrafter" not in strehl or strehl_is_inconsistent(strehl):
+        return False
+    difference = abs(strehl["raycrafter"] - strehl["zemax"])
+    return math.isfinite(difference) and status_of(difference, tolerances.STREHL) == "fail"
 
 
 # ------------------------------------------------------------------------- Strehl ---
@@ -179,9 +206,10 @@ def strehl_rows(
                 "difference": "not comparable",
                 "tolerance": "",
                 "note": (
-                    "Zemax reports a positive exit pupil position and its Huygens PSF is "
-                    "summed over the reference sphere of the opposite sign to its own wavefront "
-                    f"map; the whole explanation, with the numbers, is in {section or 'the section below'}"
+                    "Zemax reports a positive exit pupil position, and its Huygens PSF is "
+                    "reproduced by RayCrafter's summed over the reference sphere of the opposite "
+                    "sign to the one of Zemax's own wavefront map; the whole explanation, with the "
+                    f"numbers, is in {section or 'the section below'}"
                     f" ({ISSUE_STREHL}). {shown}"
                 ),
                 "result": None,
@@ -265,7 +293,12 @@ def strehl_explanation_html(
         and "zemax_fft_psf_peak" in entry
         and "zemax_wavefront_map_strehl" in entry
     ]
-    scale_check = "; ".join(checks) if checks else "no such field here has an FFT PSF"
+    scale_check = (
+        "; ".join(checks)
+        if checks
+        else "no field of this page is one, so the scale is not checked here (on the folded "
+        "designs' pages it is checked on the axis)"
+    )
     gaps = [
         (field_names[i], abs(strehl_by_field[i]["raycrafter"] - strehl_by_field[i][key]), label)
         for i in chosen
@@ -276,18 +309,26 @@ def strehl_explanation_html(
         if key in strehl_by_field[i]
     ]
     map_agreement = (
-        "RayCrafter's differs from "
+        "it differs from "
         + ", ".join(f"{label} by {gap:.3f} at {name}" for name, gap, label in gaps)
         if gaps
         else "Zemax gave no wavefront map here to compare with"
     )
+    unexplained = sorted({name for name, gap, _ in gaps if gap > tolerances.STREHL.partial})
+    if unexplained:
+        map_agreement += (
+            f"; at {', '.join(unexplained)} that is more than the Strehl ratio's Fail limit of "
+            f"{tolerances.STREHL.partial:g}: a difference of RayCrafter's own, which nothing here "
+            "explains and which these fields' not being compared leaves unscored"
+        )
     return f"""<section id="strehl-not-comparable{anchor_suffix}">
   <h2>Strehl ratio: Zemax's Huygens PSF disagrees with Zemax's own wavefront map</h2>
   <div class="callout warn"><strong class="h">Not comparable at these fields</strong>
   <p>Where Zemax reports the exit pupil at a positive position, its Huygens PSF is the diffraction
   image of a different wavefront from the one in its own Wavefront Map, and the Strehl ratio it
-  prints is not that of the wavefront it reports. RayCrafter's Strehl ratio is of the wavefront
-  Zemax's map shows ({map_agreement}). So the two Strehl ratios cannot be compared at these
+  prints is not that of the wavefront it reports. RayCrafter's Strehl ratio is computed from the
+  wavefront Zemax's map shows, summed over the reference sphere of the sign that map and Zemax's
+  OPD use ({map_agreement}). So the two Strehl ratios cannot be compared at these
   fields. This is an
   inconsistency inside Zemax's output; we do not claim to know that Zemax's code is wrong.
   Decision of the project's owner, <a href="{ISSUE_STREHL}">evaluation #84</a>: the page must say
