@@ -108,7 +108,8 @@ designs/from_raycrafter/<name>/   (designs/from_raycrafter/README.md has more)
   design.json, zemax_analyses.md/.json   as above; the settings also say what Zemax should read
   Zemax_reference_output/  what Zemax gives for that .zmx; ground truth, never edited
   superseded/              older exports, each with the Zemax output that belongs to it
-  Zemax_layouts/           folded designs: Zemax's 3D layout as pictures (save_zemax_layouts.py)
+  Zemax_layouts/           Zemax's 3D layout as pictures (save_zemax_layouts.py); every view of a
+                           folded design, the side and oblique views of a straight one
   raycrafter_layout.png    folded designs: RayCrafter's picture of the same
   thorlabs_file/           clipped_negative_lens only: Zemax on the vendor's file of the lens
   raycrafter_analysis/     RayCrafter against that output (README.md lists the files)

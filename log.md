@@ -130,3 +130,14 @@ semi-diameter (mm), which is what Zemax reports; the run warns and the export te
 stop differs. It is no longer skipped.
 **Why:** PR #61 skipped it, saying Zemax has no value of its own, which hid an 11.0 (a diameter)
 where Zemax read 5.5. The stop size decides what a Gaussian fill factor means (raycrafter #140).
+
+## 2026-12-03: The galvo scan as authored is compared, now that RayCrafter imports it
+**Decision:** where RayCrafter imports a design's tilted galvo (raycrafter #168, pin 9dc0701),
+each galvo angle's beam is compared with Zemax's configuration at that angle on the file's own
+image, and these rows come first. A refused import, or beams that cannot be paired, is a Fail.
+**Why:** the refusal was the page's only as-authored RayCrafter result; dropping it without a
+comparison in its place would have hidden the file as authored.
+
+## 2026-12-03: Zemax's pictures of a straight design: side and oblique views only
+**Decision:** a design that is not folded shows Zemax's side and oblique views under RayCrafter's
+ray diagram. **Why:** the end and top views of a system symmetric about its axis add nothing.

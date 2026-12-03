@@ -435,9 +435,21 @@ def beam_numbers(run: Run, hx: float, hy: float, wavelength: int | None = None) 
     return row
 
 
-def check_same_ray(run: Run, label: str, numbers: dict[str, Any], rays: list[dict]) -> None:
-    """Warn if the chief ray of the operands is not the centre ray of the pupil grid."""
-    pairs = [(numbers["chief_x_mm"], rays[0]["X"]), (numbers["chief_y_mm"], rays[0]["Y"])]
+def check_same_ray(
+    run: Run, label: str, numbers: dict[str, Any], rays: list[dict], afocal: bool = False
+) -> None:
+    """Warn if the chief ray of the operands is not the centre ray of the pupil grid.
+
+    With Afocal Image Space ticked, Zemax's ray trace ends on the exit pupil (``Z`` is its
+    distance from the image surface), where the chief ray crosses the axis, while the operands
+    give the image surface. The traced ray is then carried on to the image surface before the two
+    are compared (raycrafter #203). Otherwise ``Z`` is the sag of the image and is left alone.
+    """
+    x_mm, y_mm = rays[0]["X"], rays[0]["Y"]
+    if afocal and None not in (x_mm, y_mm) and rays[0].get("N"):
+        to_image_mm = -rays[0]["Z"] / rays[0]["N"]
+        x_mm, y_mm = x_mm + to_image_mm * rays[0]["L"], y_mm + to_image_mm * rays[0]["M"]
+    pairs = [(numbers["chief_x_mm"], x_mm), (numbers["chief_y_mm"], y_mm)]
     if any(a is None or b is None or abs(a - b) > 1e-7 for a, b in pairs):
         run.warn(f"{label}: operands and ray trace disagree on the chief ray: {pairs}")
 
@@ -813,7 +825,8 @@ def do_fields(run: Run, name: str, system: dict[str, Any]) -> None:
             lambda hx=hx, hy=hy: trace_pupil(run, hx, hy, "Image"),
         )
         if traced:
-            check_same_ray(run, f"{name} field {number}", row, traced)
+            afocal = bool(system["afocal_image_space"])
+            check_same_ray(run, f"{name} field {number}", row, traced, afocal)
             rays += [{**label, **ray} for ray in traced]
     run.attempt(f"{name} numbers", lambda: run.write_csv(f"{name}/fields.csv", numbers))
     run.attempt(f"{name} rays", lambda: run.write_csv(f"{name}/rays_at_image.csv", rays))

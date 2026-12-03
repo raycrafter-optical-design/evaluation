@@ -76,11 +76,11 @@ and each one lists where it stands upstream in
     <div class="card"><h3><a href="designs/from_zemax/twinkle_scan_lens/HTML_summary/index.html">TWINKLE scan lens (alone)</a></h3>
       <p>Galvo, relay and the scan lens on their own, as a component check of the excitation path. 18 galvo angles in the file.</p>
       <p>RayCrafter: dev branch traces the curved image</p>
-      <p class="tally-name">Optiland</p><div class="tally"><div><b style="color:var(--ok)">15</b><span>matching</span></div><div><b style="color:var(--warn)">2</b><span>partial</span></div><div><b style="color:var(--bad)">5</b><span>failing</span></div></div><p class="tally-name">RayCrafter</p><div class="tally"><div><b style="color:var(--ok)">19</b><span>matching</span></div><div><b style="color:var(--warn)">8</b><span>partial</span></div><div><b style="color:var(--bad)">1</b><span>failing</span></div></div></div>
+      <p class="tally-name">Optiland</p><div class="tally"><div><b style="color:var(--ok)">15</b><span>matching</span></div><div><b style="color:var(--warn)">2</b><span>partial</span></div><div><b style="color:var(--bad)">5</b><span>failing</span></div></div><p class="tally-name">RayCrafter</p><div class="tally"><div><b style="color:var(--ok)">20</b><span>matching</span></div><div><b style="color:var(--warn)">10</b><span>partial</span></div><div><b style="color:var(--bad)">0</b><span>failing</span></div></div></div>
     <div class="card"><h3><a href="designs/from_zemax/twinkle_tube_lens/HTML_summary/index.html">TWINKLE tube lens (alone)</a></h3>
       <p>The tube-lens doublet pair on its own, as a component check of the excitation path. 6 configurations in the file.</p>
       <p>RayCrafter: dev branch traces the curved image</p>
-      <p class="tally-name">Optiland</p><div class="tally"><div><b style="color:var(--ok)">17</b><span>matching</span></div><div><b style="color:var(--warn)">1</b><span>partial</span></div><div><b style="color:var(--bad)">4</b><span>failing</span></div></div><p class="tally-name">RayCrafter</p><div class="tally"><div><b style="color:var(--ok)">23</b><span>matching</span></div><div><b style="color:var(--warn)">4</b><span>partial</span></div><div><b style="color:var(--bad)">0</b><span>failing</span></div></div></div>
+      <p class="tally-name">Optiland</p><div class="tally"><div><b style="color:var(--ok)">17</b><span>matching</span></div><div><b style="color:var(--warn)">1</b><span>partial</span></div><div><b style="color:var(--bad)">4</b><span>failing</span></div></div><p class="tally-name">RayCrafter</p><div class="tally"><div><b style="color:var(--ok)">26</b><span>matching</span></div><div><b style="color:var(--warn)">4</b><span>partial</span></div><div><b style="color:var(--bad)">0</b><span>failing</span></div></div></div>
   </div>
 </section>
 
@@ -103,18 +103,18 @@ and each one lists where it stands upstream in
     <div class="card"><h3><a href="designs/from_raycrafter/Galilean_telescope/HTML_summary/index.html">Galilean telescope with an eye</a></h3>
       <p>ACT508-300-A objective, LC2679 negative eyepiece and an ideal 17 mm eye lens, with a 50 mm beam at 555 nm and fields 0 and 1.5 degrees.</p>
       <p class="tally-name">RayCrafter</p><div class="tally"><div><b style="color:var(--ok)">17</b><span>matching</span></div><div><b style="color:var(--warn)">3</b><span>partial</span></div><div><b style="color:var(--bad)">2</b><span>failing</span></div></div></div>
-    <div class="card"><h3>Gaussian beam filling a stop</h3>
+    <div class="card"><h3><a href="designs/from_raycrafter/apodization_gaussian_filled_stop/HTML_summary/index.html">Gaussian beam filling a stop</a></h3>
       <p>A Thorlabs LA1509 singlet (f = 100 mm) at 550 nm with an 11 mm stop in front, filled by a Gaussian beam (fill factor 1).</p>
-      <p>Zemax not run yet.</p></div>
-    <div class="card"><h3>Gaussian beam, no stop</h3>
+      <p class="tally-name">RayCrafter</p><div class="tally"><div><b style="color:var(--ok)">15</b><span>matching</span></div><div><b style="color:var(--warn)">3</b><span>partial</span></div><div><b style="color:var(--bad)">0</b><span>failing</span></div></div></div>
+    <div class="card"><h3><a href="designs/from_raycrafter/apodization_gaussian_no_stop/HTML_summary/index.html">Gaussian beam, no stop</a></h3>
       <p>A Thorlabs LA1509 singlet (f = 100 mm) at 550 nm under a 14 mm Gaussian beam that fills its edge (fill factor 1).</p>
-      <p>Zemax not run yet.</p></div>
-    <div class="card"><h3>Gaussian beam overfilling its edge</h3>
+      <p class="tally-name">RayCrafter</p><div class="tally"><div><b style="color:var(--ok)">17</b><span>matching</span></div><div><b style="color:var(--warn)">1</b><span>partial</span></div><div><b style="color:var(--bad)">0</b><span>failing</span></div></div></div>
+    <div class="card"><h3><a href="designs/from_raycrafter/apodization_gaussian_overfilled/HTML_summary/index.html">Gaussian beam overfilling its edge</a></h3>
       <p>A Thorlabs LA1509 singlet (f = 100 mm) at 550 nm under a 14 mm beam cut from a Gaussian twice as wide (fill factor 2, written `GFAC 0.25 1`: it shows which number Zemax takes as the factor).</p>
-      <p>Zemax not run yet.</p></div>
-    <div class="card"><h3>Uniform beam, the contrast</h3>
+      <p class="tally-name">RayCrafter</p><div class="tally"><div><b style="color:var(--ok)">17</b><span>matching</span></div><div><b style="color:var(--warn)">1</b><span>partial</span></div><div><b style="color:var(--bad)">0</b><span>failing</span></div></div></div>
+    <div class="card"><h3><a href="designs/from_raycrafter/apodization_uniform/HTML_summary/index.html">Uniform beam, the contrast</a></h3>
       <p>A Thorlabs LA1509 singlet (f = 100 mm) at 550 nm under a uniform 14 mm beam.</p>
-      <p>Zemax not run yet.</p></div>
+      <p class="tally-name">RayCrafter</p><div class="tally"><div><b style="color:var(--ok)">17</b><span>matching</span></div><div><b style="color:var(--warn)">1</b><span>partial</span></div><div><b style="color:var(--bad)">0</b><span>failing</span></div></div></div>
     <div class="card"><h3><a href="designs/from_raycrafter/asphere_ACL2520U/HTML_summary/index.html">Asphere ACL2520U</a></h3>
       <p>Thorlabs ACL2520U-A conic condenser, the right way round, under a collimated 18 mm beam at 587.6 nm, 0 and 1 degree, image at RayCrafter&#x27;s autofocus.</p>
       <p class="tally-name">RayCrafter</p><div class="tally"><div><b style="color:var(--ok)">10</b><span>matching</span></div><div><b style="color:var(--warn)">4</b><span>partial</span></div><div><b style="color:var(--bad)">10</b><span>failing</span></div></div></div>
@@ -172,30 +172,30 @@ and each one lists where it stands upstream in
     <div class="card"><h3><a href="designs/from_raycrafter/fold_twinkle_tube_lens/HTML_summary/index.html">TWINKLE tube lens, exported by RayCrafter</a></h3>
       <p>The TWINKLE tube lens imported into RayCrafter with its fold mirror and curved image and exported again: 0, 0.5 and 1 degree at 920 nm.</p>
       <p class="tally-name">RayCrafter</p><div class="tally"><div><b style="color:var(--ok)">24</b><span>matching</span></div><div><b style="color:var(--warn)">2</b><span>partial</span></div><div><b style="color:var(--bad)">0</b><span>failing</span></div></div></div>
-    <div class="card"><h3>Achromat focusing into water</h3>
+    <div class="card"><h3><a href="designs/from_raycrafter/immersion_achromat_into_water/HTML_summary/index.html">Achromat focusing into water</a></h3>
       <p>A Thorlabs AC254-050-A with water from its back face to the image, under a collimated 10 mm beam at 550 nm.</p>
-      <p>Zemax not run yet.</p></div>
-    <div class="card"><h3>Custom medium and a diamond window</h3>
+      <p class="tally-name">RayCrafter</p><div class="tally"><div><b style="color:var(--ok)">14</b><span>matching</span></div><div><b style="color:var(--warn)">3</b><span>partial</span></div><div><b style="color:var(--bad)">1</b><span>failing</span></div></div></div>
+    <div class="card"><h3><a href="designs/from_raycrafter/immersion_diamond_window/HTML_summary/index.html">Custom medium and a diamond window</a></h3>
       <p>A Thorlabs AC254-100-A, a custom medium (n_d 1.45, V_d 60) up to a 3 mm diamond window, then air to the image, under a collimated 8 mm beam at 550 nm.</p>
-      <p>Zemax not run yet.</p></div>
-    <div class="card"><h3>Ideal lens focusing into water</h3>
+      <p class="tally-name">RayCrafter</p><div class="tally"><div><b style="color:var(--ok)">14</b><span>matching</span></div><div><b style="color:var(--warn)">4</b><span>partial</span></div><div><b style="color:var(--bad)">0</b><span>failing</span></div></div></div>
+    <div class="card"><h3><a href="designs/from_raycrafter/immersion_ideal_lens_into_water/HTML_summary/index.html">Ideal lens focusing into water</a></h3>
       <p>An ideal (paraxial) lens of f = 50 mm with water behind it, under a collimated 10 mm beam at 550 nm.</p>
-      <p>Zemax not run yet.</p></div>
-    <div class="card"><h3>Object in water under a coverslip</h3>
+      <p class="tally-name">RayCrafter</p><div class="tally"><div><b style="color:var(--ok)">13</b><span>matching</span></div><div><b style="color:var(--warn)">3</b><span>partial</span></div><div><b style="color:var(--bad)">2</b><span>failing</span></div></div></div>
+    <div class="card"><h3><a href="designs/from_raycrafter/immersion_object_under_coverslip/HTML_summary/index.html">Object in water under a coverslip</a></h3>
       <p>An object point in water (object-space NA 0.03 = n sin theta) under a 0.17 mm N-BK7 coverslip, imaged by a Thorlabs AC254-050-A at 550 nm.</p>
-      <p>Zemax not run yet.</p></div>
+      <p class="tally-name">RayCrafter</p><div class="tally"><div><b style="color:var(--ok)">15</b><span>matching</span></div><div><b style="color:var(--warn)">3</b><span>partial</span></div><div><b style="color:var(--bad)">0</b><span>failing</span></div></div></div>
     <div class="card"><h3><a href="designs/from_raycrafter/keplerian_telescope/HTML_summary/index.html">Keplerian telescope with an eye</a></h3>
       <p>ACT508-300-A objective, AC254-030-A eyepiece and an ideal 17 mm eye lens, with a 50 mm beam at 555 nm and fields 0 and 1.5 degrees.</p>
       <p class="tally-name">RayCrafter</p><div class="tally"><div><b style="color:var(--ok)">17</b><span>matching</span></div><div><b style="color:var(--warn)">3</b><span>partial</span></div><div><b style="color:var(--bad)">2</b><span>failing</span></div></div></div>
     <div class="card"><h3><a href="designs/from_raycrafter/keplerian_telescope_no_eye/HTML_summary/index.html">Keplerian telescope without an eye</a></h3>
       <p>ACT508-300-A objective and AC254-030-A eyepiece, collimated in and out, with a 50 mm beam at 555 nm and fields 0 and 1.5 degrees.</p>
       <p class="tally-name">RayCrafter</p><div class="tally"><div><b style="color:var(--ok)">11</b><span>matching</span></div><div><b style="color:var(--warn)">2</b><span>partial</span></div><div><b style="color:var(--bad)">2</b><span>failing</span></div></div></div>
-    <div class="card"><h3>AC254-050-A as an objective at infinity</h3>
+    <div class="card"><h3><a href="designs/from_raycrafter/objective_at_infinity_AC254-050-A/HTML_summary/index.html">AC254-050-A as an objective at infinity</a></h3>
       <p>A Thorlabs AC254-050-A turned to work as an objective: the object on its front focal plane (555 nm), an 8 mm stop 0.5 mm behind it that the fields fill, object heights 0, 1.5 and 3 mm. Every point leaves collimated.</p>
-      <p>Zemax not run yet.</p></div>
-    <div class="card"><h3>Ideal objective, object imaged at infinity</h3>
+      <p class="tally-name">RayCrafter</p><div class="tally"><div><b style="color:var(--ok)">7</b><span>matching</span></div><div><b style="color:var(--warn)">2</b><span>partial</span></div><div><b style="color:var(--bad)">2</b><span>failing</span></div></div></div>
+    <div class="card"><h3><a href="designs/from_raycrafter/objective_at_infinity_ideal/HTML_summary/index.html">Ideal objective, object imaged at infinity</a></h3>
       <p>An ideal (paraxial) lens of f = 10 mm with the object on its focal plane (object-space NA 0.25, 555 nm), object heights 0, 0.25 and 0.5 mm: every point leaves as a collimated beam.</p>
-      <p>Zemax not run yet.</p></div>
+      <p class="tally-name">RayCrafter</p><div class="tally"><div><b style="color:var(--ok)">10</b><span>matching</span></div><div><b style="color:var(--warn)">0</b><span>partial</span></div><div><b style="color:var(--bad)">2</b><span>failing</span></div></div></div>
     <div class="card"><h3><a href="designs/from_raycrafter/simple_paraxial_microscope/HTML_summary/index.html">Ideal-lens microscope</a></h3>
       <p>Ideal 10 mm objective and 200 mm tube lens, object points at 0, 0.5 and 1 mm, NA 0.25, 555 nm: 20x.</p>
       <p class="tally-name">RayCrafter</p><div class="tally"><div><b style="color:var(--ok)">13</b><span>matching</span></div><div><b style="color:var(--warn)">3</b><span>partial</span></div><div><b style="color:var(--bad)">1</b><span>failing</span></div></div></div>

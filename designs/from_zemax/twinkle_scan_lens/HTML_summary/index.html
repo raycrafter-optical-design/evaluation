@@ -37,7 +37,7 @@
   <p class="lede">The galvo and scan lens of the TWINKLE excitation path on their own, compared with our own Zemax run. Optiland traces every ray at every galvo angle where Zemax does, to rounding error, and gives the same OPD. Its grid distortion and field curvature are wrong after the fold, and it refuses wavefronts with the galvo tilted. RayCrafter (dev) now traces the curved image of the file and agrees on rays, distortion and wavefront; its field curvature matches only partly, as does its MTF on the curved image (on a flat one it matches; the one-wavelength MTF, which failed, was fixed by raycrafter #174). Its RMS spot radius against field also agrees: the re-check of <a href="https://github.com/raycrafter-optical-design/raycrafter/issues/170">raycrafter #170</a>. That does not hold for every lens: on the <a href="../../from_raycrafter/asphere_AL7560/HTML_summary/index.html">AL7560 asphere</a> it is 32 % high on the axis.</p>
   <div class="meta">
     <span>optiland <b>0.6.3</b></span>
-    <span>RayCrafter dev <b>dcd35344</b></span>
+    <span>RayCrafter dev <b>9dc0701d</b></span>
     <span>λ <b>0.92 µm</b></span>
     <span>Zemax <b>OpticStudio 22.2.1</b> (file)</span>
     <span>EPD <b>4.39 mm</b></span>
@@ -88,19 +88,18 @@
 <section id="verdict-raycrafter">
   <h2>RayCrafter against Zemax</h2>
   <div class="callout warn"><strong class="h">This is RayCrafter's development branch</strong>
-  <p>Tested at commit <a href="https://github.com/raycrafter-optical-design/raycrafter/commit/dcd35344dbc743803afd258f0d8aeb1989171a6b">dcd35344</a> of <code>dev</code>, not the release on PyPI.</p></div>
-  <div class="callout"><strong class="h">RayCrafter on this file as authored: failures</strong>
-  <p>The image surface is curved. Failing: Import of the file as authored, with its tilted galvo. See the table below (<a href="https://github.com/raycrafter-optical-design/raycrafter/issues/191">raycrafter #191</a>).</p></div>
+  <p>Tested at commit <a href="https://github.com/raycrafter-optical-design/raycrafter/commit/9dc0701d0bae0554f53e84c02acf5905b6771f73">9dc0701d</a> of <code>dev</code>, not the release on PyPI.</p></div>
+  <div class="callout"><strong class="h">RayCrafter on this file as authored: nothing fails</strong>
+  <p>The image surface is curved. See the table below (<a href="https://github.com/raycrafter-optical-design/raycrafter/issues/191">raycrafter #191</a>).</p></div>
   <h3>The image curved, as in the file</h3>
   <div class="pair">
   <figure><div class="plate"><img src="../raycrafter_analysis/figs/curved_rms_vs_field.png" alt="Curved image: RMS spot radius against field angle."></div><figcaption>Curved image: RMS spot radius against field angle.</figcaption></figure>
   <figure><div class="plate"><img src="../raycrafter_analysis/figs/curved_wavefront_vs_field.png" alt="Curved image: Strehl ratio and RMS wavefront against field angle."></div><figcaption>Curved image: Strehl ratio and RMS wavefront against field angle.</figcaption></figure>
   </div>
-  <div class="tally"><div><b style="color:var(--ok)">9</b><span>matching</span></div><div><b style="color:var(--warn)">3</b><span>partial</span></div><div><b style="color:var(--bad)">1</b><span>failing</span></div></div>
+  <div class="tally"><div><b style="color:var(--ok)">9</b><span>matching</span></div><div><b style="color:var(--warn)">3</b><span>partial</span></div><div><b style="color:var(--bad)">0</b><span>failing</span></div></div>
   <div class="scroll"><table>
   <thead><tr><th>Quantity</th><th class="num">Largest difference from Zemax</th><th class="num">Match / partial within</th><th>Result</th></tr></thead>
   <tbody>
-    <tr><td>Import of the file as authored, with its tilted galvo<span class="src">Could not load just_scanlens.ZMX: Surface 3 is a second coordinate break (tilted 7 degrees about x) between the break at surface 2 and its mirror. RayCrafter can only fold the path (a flat mirror between two breaks with the same tilt); a tilt of the mirror itself, as for a scanning mirror, is not supported.</span></td><td class="num">refused</td><td class="num"></td><td><span class="chip bad">Fail</span></td></tr>
     <tr><td>Curved image, as in the file: Focal length and f-number</td><td class="num">4.44e−14 %</td><td class="num">0.0001 / 0.1 %</td><td><span class="chip ok">Match</span></td></tr>
     <tr><td>Curved image, as in the file: Chief ray at the image, every field<span class="src">Fields where no ray gets through are left out</span></td><td class="num">2.13e−14 mm</td><td class="num">1e−06 / 0.001 mm</td><td><span class="chip ok">Match</span></td></tr>
     <tr><td>Curved image, as in the file: Ray fan (tangential), every field<span class="src">Fields where no ray gets through are left out</span></td><td class="num">2.66e−14 mm</td><td class="num">1e−06 / 0.001 mm</td><td><span class="chip ok">Match</span></td></tr>
@@ -117,10 +116,13 @@
 
   <h3>With the image made flat (not the file as authored)</h3>
   <p>The rows below are on a system with a flat image. Its import refuses a tilted galvo (raycrafter #168), so for the galvo scan it is given ordinary beams at the equivalent angles.</p>
-  <div class="tally"><div><b style="color:var(--ok)">10</b><span>matching</span></div><div><b style="color:var(--warn)">5</b><span>partial</span></div><div><b style="color:var(--bad)">0</b><span>failing</span></div></div>
+  <div class="tally"><div><b style="color:var(--ok)">11</b><span>matching</span></div><div><b style="color:var(--warn)">7</b><span>partial</span></div><div><b style="color:var(--bad)">0</b><span>failing</span></div></div>
   <div class="scroll"><table>
   <thead><tr><th>Quantity</th><th class="num">Largest difference from Zemax</th><th class="num">Match / partial within</th><th>Result</th></tr></thead>
   <tbody>
+    <tr><td>As authored: galvo scan: distance of the chief ray from the axis<span class="src">The file as authored: each galvo angle imported as a beam, on the curved image</span></td><td class="num">7.66e−10 mm</td><td class="num">1e−06 / 0.001 mm</td><td><span class="chip ok">Match</span></td></tr>
+    <tr><td>As authored: galvo scan: RMS spot</td><td class="num">1.803 %</td><td class="num">0.1 / 2 %</td><td><span class="chip warn">Partial</span></td></tr>
+    <tr><td>As authored: galvo scan: RMS wavefront</td><td class="num">0.002752 waves</td><td class="num">0.001 / 0.01 waves</td><td><span class="chip warn">Partial</span></td></tr>
     <tr><td>Galvo scan: distance of the chief ray from the axis<span class="src">Beams at the equivalent angles</span></td><td class="num">2.93e−13 mm</td><td class="num">1e−06 / 0.001 mm</td><td><span class="chip ok">Match</span></td></tr>
     <tr><td>Galvo scan: RMS spot</td><td class="num">0.4369 %</td><td class="num">0.1 / 2 %</td><td><span class="chip warn">Partial</span></td></tr>
     <tr><td>Galvo scan: RMS wavefront</td><td class="num">0.001214 waves</td><td class="num">0.001 / 0.01 waves</td><td><span class="chip warn">Partial</span></td></tr>
@@ -149,7 +151,7 @@
   <div class="scroll"><table>
   <thead><tr><th>System</th><th>What it is</th><th>Tests</th></tr></thead>
   <tbody>
-    <tr><td>As authored</td><td>The file untouched, at every galvo angle</td><td>Optiland</td></tr>
+    <tr><td>As authored</td><td>The file untouched, at every galvo angle</td><td>Optiland, RayCrafter</td></tr>
     <tr><td>As authored, flat image</td><td>The same with a flat image surface</td><td>Optiland, RayCrafter (equivalent beams)</td></tr>
     <tr><td>Field sweep, image curved as in the file</td><td>Galvo straight, the pupil on it, the beam tilted by Zemax fields</td><td>Optiland, RayCrafter</td></tr>
     <tr><td>Field sweep, flat image</td><td>The same with a flat image surface</td><td>Optiland, RayCrafter</td></tr>

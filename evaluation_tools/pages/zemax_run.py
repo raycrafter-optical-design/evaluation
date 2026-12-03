@@ -517,14 +517,8 @@ def raycrafter_rows(results: dict, optiland: dict, system: str = "") -> list[dic
     )
     sweep = results[system]
     rows: list[dict] = []
-    if results.get("as_authored_import_refused") and not alone:
-        rows.append(
-            failed(
-                IMPORT_AS_AUTHORED,
-                "refused",
-                results["as_authored_import_refused"],
-            )
-        )
+    if not alone:  # first: the file as authored, its image curved
+        rows += authored_galvo_rows(results)
     if "as_authored_flat_image" in results and not alone:
         rows += galvo_rows(results["as_authored_flat_image"]["angles"])
     rows += [
@@ -659,8 +653,31 @@ def raycrafter_distortion_rows(sweep: dict) -> list[dict]:
     ]
 
 
-def galvo_rows(angles: list[dict]) -> list[dict]:
-    """RayCrafter's rows for the galvo scan, given equivalent beams."""
+def authored_galvo_rows(results: dict) -> list[dict]:
+    """RayCrafter's rows for the galvo scan of the file as authored: failing if its import
+    refused the file or its beams could not be paired with the galvo angles; none if the
+    design has no such scan."""
+    if results.get("as_authored_import_refused"):
+        return [failed(IMPORT_AS_AUTHORED, "refused", results["as_authored_import_refused"])]
+    authored = results.get("as_authored", {})
+    if "not_compared" in authored:
+        return [failed(IMPORT_AS_AUTHORED, "not compared", authored["not_compared"])]
+    if "angles" not in authored:
+        return []
+    return galvo_rows(
+        authored["angles"],
+        "As authored: galvo scan",
+        "The file as authored: each galvo angle imported as a beam, on the curved image",
+    )
+
+
+def galvo_rows(
+    angles: list[dict],
+    label: str = "Galvo scan",
+    note: str = "Beams at the equivalent angles",
+) -> list[dict]:
+    """RayCrafter's rows for a galvo scan, each galvo angle beside Zemax's: by default the
+    scan on a flat image, given equivalent beams."""
 
     def pair(key: str) -> tuple[list[float], list[float]]:
         return [angle[key]["raycrafter"] for angle in angles], [
@@ -669,18 +686,18 @@ def galvo_rows(angles: list[dict]) -> list[dict]:
 
     return [
         row(
-            "Galvo scan: distance of the chief ray from the axis",
+            f"{label}: distance of the chief ray from the axis",
             worst_absolute(*pair("chief_distance_from_axis_mm")),
             tolerances.RAY_POSITION,
-            "Beams at the equivalent angles",
+            note,
         ),
         row(
-            "Galvo scan: RMS spot",
+            f"{label}: RMS spot",
             worst_relative_percent(*pair("rms_spot_mm"), skip_missing=True),
             tolerances.RMS_SPOT,
         ),
         row(
-            "Galvo scan: RMS wavefront",
+            f"{label}: RMS wavefront",
             worst_absolute(*pair("rms_wavefront_waves")),
             tolerances.WAVES,
         ),

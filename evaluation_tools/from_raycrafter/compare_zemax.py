@@ -123,17 +123,35 @@ def radius_of(rays: dict[str, np.ndarray]) -> np.ndarray:
 
 
 # -------------------------------------------------------------- the prescription ---
+def element_faces(element: dict) -> list[dict[str, Any]]:
+    """The faces of an element that the project does not list surface by surface.
+
+    A window is a flat plate: its front, its ``thickness_mm`` of ``material``, and its back.
+    Anything else (an aperture, an ideal lens) is one surface.
+    """
+    if element["type"] == "window":
+        return [
+            {
+                "radius_mm": None,
+                "thickness_after_mm": element["thickness_mm"],
+                "material_after": element["material"],
+                "conic": 0.0,
+            },
+            {"radius_mm": None, "thickness_after_mm": 0.0, "material_after": "air", "conic": 0.0},
+        ]
+    return [{"radius_mm": None, "thickness_after_mm": 0.0, "material_after": "air", "conic": 0.0}]
+
+
 def project_surfaces(project: dict) -> list[dict[str, Any]]:
     """The design's surfaces in the order of the light, as the project file holds them.
 
-    A flipped lens is turned round; gaps are between an element's back and the next one's front.
+    A flipped lens is turned round; gaps are between an element's back and the next one's front,
+    in the element's ``medium_after``.
     """
     rows: list[dict[str, Any]] = []
     elements = project["elements"]
     for number, element in enumerate(elements):
-        own = element.get("surfaces") or [
-            {"radius_mm": None, "thickness_after_mm": 0.0, "material_after": "air", "conic": 0.0}
-        ]
+        own = element.get("surfaces") or element_faces(element)
         # An aperture in air has no part, only the diameter of its opening.
         diameter = element.get("part", element)
         diameter = diameter.get("clear_diameter_mm", diameter.get("diameter_mm"))
@@ -148,13 +166,14 @@ def project_surfaces(project: dict) -> list[dict[str, Any]]:
         last = number == len(elements) - 1
         next_z = project["image_z_mm"] if last else elements[number + 1]["front_z_mm"]
         thicknesses.append(next_z - back)
-        materials.append("air")
+        # The medium behind the element (water, a model glass), air unless the design says.
+        materials.append(element.get("medium_after") or "air")
         for radius, thickness, material, conic in zip(radii, thicknesses, materials, conics):
             rows.append(
                 {
                     "radius_mm": radius,
                     "thickness_mm": thickness,
-                    "material": "" if material == "air" else material,
+                    "material": "" if material.lower() == "air" else material,
                     "conic": conic,
                     "semi_diameter_mm": diameter / 2,
                 }

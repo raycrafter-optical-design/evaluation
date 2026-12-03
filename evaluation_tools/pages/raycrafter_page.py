@@ -23,6 +23,7 @@ from evaluation_tools.pages.cut_beam_rows import cut_beam_rows
 from evaluation_tools.pages.output import write_page
 from evaluation_tools.pages.raycrafter_sections import (
     not_working_html,
+    straight_layout_html,
     tested_html,
     zemax_layouts_html,
 )
@@ -872,7 +873,7 @@ def body_html(design_dir: Path, design: dict, results: dict, rows: list[dict]) -
     <figcaption>RayCrafter's own ray diagram.</figcaption></figure>
 </section>
 
-{rays_html(results)}
+{"" if "layout_3d" in figures else straight_layout_html(design_dir)}{rays_html(results)}
 {plots_html(results, labels)}
 {zemax_layouts_html(design_dir, results)}<section id="lens-data">
   <h2>Lens data</h2>

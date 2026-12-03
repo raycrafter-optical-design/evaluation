@@ -143,3 +143,41 @@ def test_a_field_with_no_drawn_ray_at_the_image_still_gets_a_spot_diagram():
     figure = comparison.spots_figure()
     assert len(figure.axes[0].lines) == 2
     compare_zemax.plt.close(figure)
+
+
+def test_a_lens_into_water_has_the_water_as_a_glass():
+    # immersion_achromat_into_water: water from the lens's back face to the image. Zemax holds
+    # it as a model glass (___BLANK); RayCrafter as the lens's medium_after (raycrafter #183).
+    project, system = one_lens_and_a_mirror()
+    project["elements"] = project["elements"][:1]
+    project["elements"][0]["medium_after"] = "WATER"
+    system["surfaces"] = [
+        system["surfaces"][0],
+        system["surfaces"][1],
+        {**system["surfaces"][2], "material": "___BLANK", "index": 1.3334},
+        system["surfaces"][4],
+    ]
+    assert [row["material"] for row in compare_zemax.project_surfaces(project)] == [
+        "N-BK7",
+        "WATER",
+    ]
+    pairs = compare_zemax.pair_glass_indices([1.5168, 1.3334], project, system)
+    assert [pair["glass"] for pair in pairs] == ["N-BK7", "___BLANK"]
+
+
+def test_a_window_is_a_plate_with_two_faces():
+    # immersion_diamond_window: a 3 mm diamond window in air, 10 mm in front of the image.
+    window = {
+        "type": "window",
+        "front_z_mm": 5.0,
+        "diameter_mm": 25.4,
+        "thickness_mm": 3.0,
+        "material": "DIAMOND",
+        "medium_after": "air",
+    }
+    rows = compare_zemax.project_surfaces({"elements": [window], "image_z_mm": 18.0})
+    assert [(row["thickness_mm"], row["material"]) for row in rows] == [
+        (3.0, "DIAMOND"),
+        (10.0, ""),
+    ]
+    assert rows[0]["semi_diameter_mm"] == 12.7
