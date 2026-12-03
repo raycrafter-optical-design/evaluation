@@ -703,9 +703,9 @@ for fold in (False, True):
 
 ## 25. B270 is a four-decimal table, 1.1e-4 off Zemax's index — CONFIRMED against Zemax
 
-**Tracked in:** no issue yet.
+**Tracked in:** [#80](https://github.com/raycrafter-optical-design/evaluation/issues/80)
 
-**Upstream:** not searched yet.
+**Upstream:** not filed (Rob to search first). Reproduction: [`repro_material_b270_four_digit_table.py`](repro_material_b270_four_digit_table.py), run `python upstream/repro_material_b270_four_digit_table.py` (Optiland 0.6.3: -8.1e-5 at 0.5876 µm, -1.1e-4 at 0.546074 µm). RayCrafter ships Zemax's formula (raycrafter#216).
 
 **Symptom:** at 0.546074 um, `Material("B270")` gives 1.525100 and Zemax (SCHOTT catalogue, OpticStudio 2024 R1.03) 1.525209. On the TWINKLE collection optics, where the aspheric condenser is B270, rays at the detector move by up to 0.011 mm and the focal length by 0.6% (2296.77 against 2310.18 mm).
 
@@ -770,6 +770,22 @@ for fold in (False, True):
 **Upstream:** not filed.
 
 **Symptom:** `US08964096-2` (ray aiming off, stop in air at surface 7, image-space F/# 1.5): Optiland's focal length, f-number and exit pupil match Zemax's to 4e-6, and every glass index to 3e-6, but its rays at the image are up to 0.155 mm from Zemax's, its RMS spot up to 83 % off, and its RMS wavefront 1.7 waves. Not yet narrowed down (vignetting, pupil, or aiming).
+
+## 34. `Material("SF3")` resolves to LASF35 (n_d 2.02, not 1.74), with only a warning — CONFIRMED
+
+**Tracked in:** [#79](https://github.com/raycrafter-optical-design/evaluation/issues/79)
+
+**Upstream:** not filed (Rob to search first). Reproduction: [`repro_material_sf3_nearest_name.py`](repro_material_sf3_nearest_name.py), run `python upstream/repro_material_sf3_nearest_name.py`.
+
+**Symptom:** the database has no `SF3`, so `Material("SF3")` takes the nearest name, `LASF35`. The default `match_policy="warn"` emits an `OptilandMaterialWarning`; only `"strict"` raises. Code that reads glass names from a file shows the warning to nobody. RayCrafter now refuses unknown names (raycrafter#213, #216).
+
+## 35. `RealImageHeightField` ignores robust ray aiming: the chief ray misses the requested height — CONFIRMED
+
+**Tracked in:** [#81](https://github.com/raycrafter-optical-design/evaluation/issues/81)
+
+**Upstream:** not filed (Rob to search first). Reproduction: [`repro_real_image_height_robust_aiming.py`](repro_real_image_height_robust_aiming.py), run `python upstream/repro_real_image_height_robust_aiming.py`.
+
+**Symptom:** the field angle is solved with a chief ray through the paraxial entrance pupil centre. With `set_aiming("robust")` the traced chief ray goes through the stop centre, so with pupil aberration a requested 6 mm lands at 6.0163 mm (singlet, stop 20 mm behind). RayCrafter re-solves the angle itself (raycrafter#204).
 
 ## Meanings that differ from Zemax's (not bugs), found with the TWINKLE designs
 
