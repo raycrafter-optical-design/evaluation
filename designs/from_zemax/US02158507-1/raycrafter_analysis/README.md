@@ -1,0 +1,9 @@
+# RayCrafter analysis: US02158507-1
+
+RayCrafter (its `dev` branch, at the commit pinned in `pyproject.toml` and recorded in the results; not the release on PyPI) against our own Zemax run of the file as written (`own_fields`). Regenerate with
+`uv run python -m evaluation_tools.from_zemax.compare_raycrafter designs/from_zemax/US02158507-1`.
+
+| File | What it is |
+|---|---|
+| `zemax_comparison.json` | Versions, import notes, the field angles of both programs, and every number beside Zemax's |
+| `figs/rms_vs_field.png`, `figs/wavefront_vs_field.png` | RayCrafter's own plots, with Zemax's points over them |

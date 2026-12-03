@@ -55,6 +55,7 @@ zemax_evidence/
 evaluation_tools/
   designs.py               where designs are, by kind
   versions.py              the Optiland and RayCrafter versions that made a result
+  refraction.py            undoing a refraction: a ray's direction before a surface, from Zemax's after it
   build_summary.py         builds every page, the landing page and the redirects
   reference_guard.py       pre-commit hook: Zemax reference output is only ever added to
   from_zemax/              designs made in Zemax:

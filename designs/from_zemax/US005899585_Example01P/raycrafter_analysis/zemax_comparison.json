@@ -1,0 +1,194 @@
+{
+ "versions": {
+  "optiland": "0.6.3",
+  "raycrafter": "0.0.9.dev56+gc57cb19ac",
+  "raycrafter_commit": "c57cb19aca967fd7ead9e135c53acdd9ac7c197f"
+ },
+ "raycrafter_branch": "dev (not the release on PyPI)",
+ "import_notes": [
+  "The file has 3 configurations. Only configuration 1, the one its surfaces are saved in, was imported.",
+  "The file has a model glass (index 1.51633, Abbe number 64.1). Its index at other wavelengths is estimated from those two numbers, and may differ a little from Zemax's.",
+  "The file has a model glass (index 1.70154, Abbe number 41.2). Its index at other wavelengths is estimated from those two numbers, and may differ a little from Zemax's.",
+  "The file has a model glass (index 1.62299, Abbe number 58.2). Its index at other wavelengths is estimated from those two numbers, and may differ a little from Zemax's.",
+  "The file has a model glass (index 1.76182, Abbe number 26.5). Its index at other wavelengths is estimated from those two numbers, and may differ a little from Zemax's.",
+  "The file has a model glass (index 1.63854, Abbe number 55.4). Its index at other wavelengths is estimated from those two numbers, and may differ a little from Zemax's.",
+  "The file has a model glass (index 1.66672, Abbe number 48.3). Its index at other wavelengths is estimated from those two numbers, and may differ a little from Zemax's.",
+  "The file has a model glass (index 1.78472, Abbe number 25.7). Its index at other wavelengths is estimated from those two numbers, and may differ a little from Zemax's.",
+  "The file has a model glass (index 1.58144, Abbe number 40.8). Its index at other wavelengths is estimated from those two numbers, and may differ a little from Zemax's.",
+  "10 lens(es) are not in the catalogue and were named \"Imported lens N\".",
+  "The file's aperture is not an entrance pupil diameter; the beam was set to 10 mm.",
+  "The file gives its fields as image heights, which were turned into beam angles: 15.12 mm is 28.476 deg, 21.6 mm is 38.306 deg.",
+  "Each field angle was loaded at the primary wavelength, and each other wavelength as an on-axis field.",
+  "Imported lens 1 has no aperture in the file, so Zemax blocks no rays there. RayCrafter blocks rays outside the size the file draws it (44.72 mm across); some of the file's rays reach 23.0 mm from the axis there, so RayCrafter blocks rays that Zemax lets through.",
+  "Imported lens 2 has no aperture in the file, so Zemax blocks no rays there. RayCrafter blocks rays outside the size the file draws it (37.06 mm across); some of the file's rays reach 19.4 mm from the axis there, so RayCrafter blocks rays that Zemax lets through.",
+  "Imported lens 3 has no aperture in the file, so Zemax blocks no rays there. RayCrafter blocks rays outside the size the file draws it (29.74 mm across); some of the file's rays reach 15.0 mm from the axis there, so RayCrafter blocks rays that Zemax lets through.",
+  "Imported lens 4 has no aperture in the file, so Zemax blocks no rays there. RayCrafter blocks rays outside the size the file draws it (27.78 mm across); some of the file's rays reach 15.0 mm from the axis there, so RayCrafter blocks rays that Zemax lets through.",
+  "Imported lens 8 has no aperture in the file, so Zemax blocks no rays there. RayCrafter blocks rays outside the size the file draws it (15.25 mm across); some of the file's rays reach 8.3 mm from the axis there, so RayCrafter blocks rays that Zemax lets through.",
+  "The stop (surface 11) is in air and was imported as an aperture, the stop, 17.525 mm across (the stop's size in the file).",
+  "The file's real ray aiming is reproduced: each field is launched to fill the stop."
+ ],
+ "figs": {
+  "rms_vs_field": "figs/rms_vs_field.png",
+  "wavefront_vs_field": "figs/wavefront_vs_field.png",
+  "ray_fan": "figs/ray_fan.png"
+ },
+ "own_fields": {
+  "system": "own_fields",
+  "field_unit": "mm",
+  "field_angle_deg": {
+   "zemax": [
+    0.0,
+    28.475846919721224,
+    38.29821671950095
+   ],
+   "raycrafter": [
+    0.0,
+    28.476090394,
+    38.306079644
+   ]
+  },
+  "effective_focal_length_mm": {
+   "zemax": 28.9688735943883,
+   "raycrafter": 28.968918538807447
+  },
+  "f_number": {
+   "zemax": 3.38896839311338,
+   "raycrafter": 3.4568870184503497
+  },
+  "chief_ray_height_worst_difference_mm": 0.00591764697506747,
+  "fields": [
+   {
+    "field_mm": 0.0,
+    "ray_fan_worst_difference_mm": 4.327131023273978e-06
+   },
+   {
+    "field_mm": 15.12,
+    "ray_fan_worst_difference_mm": 2.0031108267204445e-05
+   },
+   {
+    "field_mm": 21.6,
+    "ray_fan_worst_difference_mm": 0.0005536137900641336
+   }
+  ],
+  "rms_spot_mm": {
+   "field_deg": [
+    0.0,
+    2.261154618300131,
+    4.515287806195075,
+    6.755508078991992,
+    8.975177889262667,
+    11.168026212949236,
+    13.328245217272373,
+    15.450567750404263,
+    17.530323806515334,
+    19.56347553586734,
+    21.546631648723796,
+    23.47704310129709,
+    25.352582694092884,
+    27.171711644488195,
+    28.93343633947517,
+    30.637258379648912,
+    32.2831207530004,
+    33.87135259026779,
+    35.402614510036386,
+    36.87784610841784,
+    38.29821671950095
+   ],
+   "zemax": [
+    0.01501962006925363,
+    0.015028517501656456,
+    0.015085815175248153,
+    0.015290465610430017,
+    0.01582654932261126,
+    0.016972782990287625,
+    0.019078496800441127,
+    0.022502664815891853,
+    0.027563738994080628,
+    0.03454525042314453,
+    0.04373947649354852,
+    0.055489862656290044,
+    0.07021915593733409,
+    0.08844956986404597,
+    0.11082364963781119,
+    0.13813236543253868,
+    0.17135637482914848,
+    0.2117285065763796,
+    0.26083124281627146,
+    0.3207551696426178,
+    0.3943716356436651
+   ],
+   "raycrafter": [
+    0.015017534216883116,
+    0.015027791116419633,
+    0.015096978952886494,
+    0.01534867618381398,
+    0.016009250599613757,
+    0.017409154925330725,
+    0.019931552497357865,
+    0.023932297140103625,
+    0.027946379683379218,
+    0.030849106889541233,
+    NaN,
+    0.03834210381762965,
+    0.04322609606976038,
+    0.04642514724007604,
+    0.0597733281136557,
+    0.06718879984664058,
+    0.08473759728602817,
+    0.09403878767290723,
+    0.09286883464737328,
+    0.10297734460350547,
+    0.11979186967491859
+   ]
+  },
+  "rms_wavefront_waves": {
+   "zemax": [
+    0.7777933248282697,
+    0.7752093331435621,
+    0.76725372938861,
+    0.753421087814751,
+    0.7332653738395024,
+    0.7071724391928795,
+    0.677863450570827,
+    0.6530773478159371,
+    0.649238416768635,
+    0.6925535574803632,
+    0.8105358592587795,
+    1.0187857638853035,
+    1.3203134532278102,
+    1.714006893472933,
+    2.1993390357293294,
+    2.776493185836108,
+    3.4448638183177436,
+    4.201033514660995,
+    5.036061954063166,
+    5.931311844950959,
+    6.851362116225685
+   ],
+   "raycrafter": [
+    0.7738391577000064,
+    0.7710617135157443,
+    0.7624951248814246,
+    0.7475505113949273,
+    0.7257229505082968,
+    0.700462734407969,
+    0.6690740891046558,
+    0.6432419548888891,
+    0.6254181006897521,
+    0.6123695413588356,
+    NaN,
+    0.6454960041869903,
+    0.7124163351756602,
+    0.8106672974551693,
+    0.9433916845541633,
+    1.0531935743426661,
+    1.1400253833020757,
+    1.2741834008100608,
+    1.4613220893327643,
+    1.7013056595953728,
+    2.0084231381249977
+   ]
+  },
+  "other_wavelengths": []
+ }
+}

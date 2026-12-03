@@ -49,6 +49,7 @@ from evaluation_tools.from_raycrafter.spot_convergence import fine_rms_spot
 from evaluation_tools.from_zemax import zemax_reference as zemax
 from evaluation_tools.from_zemax.compare_optiland import area_weighted_rms
 from evaluation_tools.from_zemax.zemax_settings import FIELD_UNITS, angle_label
+from evaluation_tools.refraction import direction_before, sphere_normals
 from evaluation_tools.versions import versions
 
 SYSTEM = "as_exported"
@@ -313,15 +314,8 @@ def directions_before_image(rays: dict[str, np.ndarray], system: dict) -> np.nda
     ratio = abs(system["surfaces"][-1]["index"]) / image_space_index(system)  # n_after / n_before
     if ratio == 1.0:
         return after
-    radius_mm = system["surfaces"][-1]["radius_mm"]
-    normal = np.zeros_like(after)
-    normal[:, 2] = 1.0
-    if radius_mm is not None:  # a sphere whose centre is at z = radius, Z the sag
-        normal = np.column_stack([-rays["X"], -rays["Y"], radius_mm - rays["Z"]]) / radius_mm
-        normal /= np.linalg.norm(normal, axis=1, keepdims=True)
-    cosine_after = np.sum(after * normal, axis=1, keepdims=True)
-    cosine_before = np.sqrt(1 - ratio**2 * (1 - cosine_after**2))
-    return ratio * after + (np.sign(cosine_after) * cosine_before - ratio * cosine_after) * normal
+    normal = sphere_normals(rays["X"], rays["Y"], system["surfaces"][-1]["radius_mm"])
+    return direction_before(after, normal, ratio)
 
 
 def geometric_slopes(rays: dict[str, np.ndarray], system: dict) -> tuple[np.ndarray, np.ndarray]:

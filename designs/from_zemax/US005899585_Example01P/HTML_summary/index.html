@@ -14,6 +14,11 @@
 <nav class="rail" aria-label="Contents">
   <p><a href="../../../../index.html">All designs</a></p>
   <ol>
+    <li><a href="#verdict-optiland">Optiland against Zemax</a></li>
+    <li><a href="#verdict-raycrafter">RayCrafter against Zemax</a></li>
+    <li><a href="#zemax-run">How Zemax was run</a></li>
+    <li><a href="#optiland-own-fields">Optiland: the file's own fields</a></li>
+    <li><a href="#raycrafter-plots">RayCrafter: its own plots</a></li>
     <li><a href="#layout">System layout</a></li>
     <li><a href="#stored-semi-diameters">Semi-diameters stored in the file</a></li>
     <li><a href="#lens-data">Lens data</a></li>
@@ -23,25 +28,104 @@
 
 <main>
 <header class="top">
-  <p class="eyebrow">Optiland vs Zemax</p>
-  <h1>US 5,899,585, example 1 (wide-angle photographic lens, ray aiming real): Optiland against Zemax</h1>
+  <p class="eyebrow">Optiland and RayCrafter (dev) vs Zemax</p>
+  <h1>US 5,899,585, example 1 (wide-angle photographic lens, ray aiming real): Optiland and RayCrafter (dev) against Zemax</h1>
   <p class="lede">A photographic prime to 21.6 mm image height with a floating stop in air behind the sixth lens, and Zemax's real ray aiming on. Checks that RayCrafter's fields fill the stop as real aiming does (raycrafter #204). The file's aperture is Float By Stop Size, so the stop sets the beam and there is no paraxial pupil to disagree about.</p>
   <div class="meta">
     <span>optiland <b>0.6.3</b></span>
+    <span>RayCrafter dev <b>c57cb19a</b></span>
     <span>λ <b>0.486133, 0.587562, 0.656273 µm</b></span>
-    <span>Zemax <b>OpticStudio (not yet run)</b></span>
+    <span>Zemax <b>OpticStudio (not yet run)</b> (file)</span>
     <span>EPD <b>8.7625 mm</b></span>
     <span>fields <b>0, 15.12, 21.6 mm</b></span>
     <span>run <b>2026-12-03</b></span>
+    <span>Zemax <b>24.1.3</b> (our run)</span>
   </div>
 </header>
 
 
 
+<section id="verdict-optiland">
+  <h2>Optiland against Zemax</h2>
+  <p>Optiland 0.6.3, as released, with the file
+  preparation and patches listed under "Optiland issues found". Nothing here uses RayCrafter. Each
+  row is the largest difference from our own Zemax run (OpticStudio
+  24.1.3) over every galvo angle or field of every
+  system below.</p>
+  <div class="tally"><div><b style="color:var(--ok)">1</b><span>matching</span></div><div><b style="color:var(--warn)">1</b><span>partial</span></div><div><b style="color:var(--bad)">13</b><span>failing</span></div></div>
+  <div class="scroll"><table>
+  <thead><tr><th>Quantity</th><th class="num">Largest difference from Zemax</th><th class="num">Match / partial within</th><th>Result</th></tr></thead>
+  <tbody>
+    <tr><td>Refractive index of each glass<span class="src">1.52,64.1, 1.70,41.2, 1.62,58.2, 1.76,26.5, 1.64,55.4, 1.67,48.3, 1.78,25.7, 1.58,40.8. Optiland&#x27;s data for 1.52,64.1, 1.58,40.8, 1.62,58.2, 1.64,55.4, 1.67,48.3, 1.70,41.2, 1.76,26.5, 1.78,25.7 differ from Zemax&#x27;s</span></td><td class="num">5.89e−06</td><td class="num">1e−06 / 0.0001</td><td><span class="chip warn">Partial</span></td></tr>
+    <tr><td>Position of every surface</td><td class="num">0 mm</td><td class="num">1e−09 / 1e−06 mm</td><td><span class="chip ok">Match</span></td></tr>
+    <tr><td>Rays at the image, ray by ray<span class="src">The rays Zemax traced, every galvo angle or field</span></td><td class="num">2.077 mm</td><td class="num">1e−06 / 0.001 mm</td><td><span class="chip bad">Fail</span></td></tr>
+    <tr><td>Ray directions at the image<span class="src">Direction cosines. Zemax&#x27;s are reversed after an odd number of mirrors</span></td><td class="num">0.07636</td><td class="num">1e−09 / 1e−06</td><td><span class="chip bad">Fail</span></td></tr>
+    <tr><td>Largest ray radius on every surface</td><td class="num">5.594 mm</td><td class="num">1e−06 / 0.001 mm</td><td><span class="chip bad">Fail</span></td></tr>
+    <tr><td>Rays stopped by apertures, ray by ray<span class="src">188 of 993 rays stopped by one tool and not the other</span></td><td class="num">18.93 %</td><td class="num">0 / 1 %</td><td><span class="chip bad">Fail</span></td></tr>
+    <tr><td>RMS spot of the same rays<span class="src">The rays that get through, every one counted alike</span></td><td class="num">94.5 %</td><td class="num">0.1 / 2 %</td><td><span class="chip bad">Fail</span></td></tr>
+    <tr><td>Focal length, f-number, exit pupil<span class="src">Sizes; Optiland&#x27;s signs may differ after a mirror</span></td><td class="num">50 %</td><td class="num">0.0001 / 0.1 %</td><td><span class="chip bad">Fail</span></td></tr>
+    <tr><td>OPD of every ray</td><td class="num">2291 waves</td><td class="num">0.001 / 0.01 waves</td><td><span class="chip bad">Fail</span></td></tr>
+    <tr><td>Zernike coefficients (37 standard)</td><td class="num">1132 waves</td><td class="num">0.001 / 0.01 waves</td><td><span class="chip bad">Fail</span></td></tr>
+    <tr><td>RMS spot against field, from Optiland&#x27;s rays<span class="src">With the pupil averaging Zemax uses (Gaussian quadrature)</span></td><td class="num">96.53 %</td><td class="num">0.1 / 2 %</td><td><span class="chip bad">Fail</span></td></tr>
+    <tr><td>RMS spot against field, RmsSpotSizeVsField as it comes<span class="src">Equal weights on hexapolar rings count the pupil&#x27;s edge too much, and only the rays that get through count</span></td><td class="num">95.5 %</td><td class="num">0.1 / 2 %</td><td><span class="chip bad">Fail</span></td></tr>
+    <tr><td>RMS wavefront against field, from Optiland&#x27;s OPD<span class="src">Piston and tilt removed, as Zemax does</span></td><td class="num">6.705 waves</td><td class="num">0.001 / 0.01 waves</td><td><span class="chip bad">Fail</span></td></tr>
+    <tr><td>RMS wavefront against field, RmsWavefrontErrorVsField as it comes<span class="src">A different meaning: piston and tilt are kept</span></td><td class="num">1165 waves</td><td class="num">0.001 / 0.01 waves</td><td><span class="chip bad">Fail</span></td></tr>
+    <tr><td>Seidel coefficients, sizes<span class="src">Zemax prints six decimals. Optiland&#x27;s signs may be opposite</span></td><td class="num">0.3021 mm</td><td class="num">1e−06 / 1e−05 mm</td><td><span class="chip bad">Fail</span></td></tr>
+  </tbody></table></div>
+</section>
+
+<section id="verdict-raycrafter">
+  <h2>RayCrafter against Zemax</h2>
+  <div class="callout warn"><strong class="h">This is RayCrafter's development branch</strong>
+  <p>Tested at commit <a href="https://github.com/raycrafter-optical-design/raycrafter/commit/c57cb19aca967fd7ead9e135c53acdd9ac7c197f">c57cb19a</a> of <code>dev</code>, not the release on PyPI.</p></div>
+
+  <p>The rows below are on a system with a flat image.</p>
+  <div class="tally"><div><b style="color:var(--ok)">0</b><span>matching</span></div><div><b style="color:var(--warn)">1</b><span>partial</span></div><div><b style="color:var(--bad)">4</b><span>failing</span></div></div>
+  <div class="scroll"><table>
+  <thead><tr><th>Quantity</th><th class="num">Largest difference from Zemax</th><th class="num">Match / partial within</th><th>Result</th></tr></thead>
+  <tbody>
+    <tr><td>Focal length and f-number</td><td class="num">2.004 %</td><td class="num">0.0001 / 0.1 %</td><td><span class="chip bad">Fail</span></td></tr>
+    <tr><td>Chief ray at the image, every field<span class="src">Fields where no ray gets through are left out</span></td><td class="num">0.005918 mm</td><td class="num">1e−06 / 0.001 mm</td><td><span class="chip bad">Fail</span></td></tr>
+    <tr><td>Ray fan (tangential), every field<span class="src">Fields where no ray gets through are left out</span></td><td class="num">0.000554 mm</td><td class="num">1e−06 / 0.001 mm</td><td><span class="chip warn">Partial</span></td></tr>
+    <tr><td>RMS spot against field</td><td class="num">69.62 %</td><td class="num">0.1 / 2 %</td><td><span class="chip bad">Fail</span></td></tr>
+    <tr><td>RMS wavefront against field</td><td class="num">none waves</td><td class="num">0.001 / 0.01 waves</td><td><span class="chip bad">Fail</span></td></tr>
+  </tbody></table></div>
+  <details><summary>What RayCrafter said when it imported the file</summary><ul><li>The file has 3 configurations. Only configuration 1, the one its surfaces are saved in, was imported.</li><li>The file has a model glass (index 1.51633, Abbe number 64.1). Its index at other wavelengths is estimated from those two numbers, and may differ a little from Zemax&#x27;s.</li><li>The file has a model glass (index 1.70154, Abbe number 41.2). Its index at other wavelengths is estimated from those two numbers, and may differ a little from Zemax&#x27;s.</li><li>The file has a model glass (index 1.62299, Abbe number 58.2). Its index at other wavelengths is estimated from those two numbers, and may differ a little from Zemax&#x27;s.</li><li>The file has a model glass (index 1.76182, Abbe number 26.5). Its index at other wavelengths is estimated from those two numbers, and may differ a little from Zemax&#x27;s.</li><li>The file has a model glass (index 1.63854, Abbe number 55.4). Its index at other wavelengths is estimated from those two numbers, and may differ a little from Zemax&#x27;s.</li><li>The file has a model glass (index 1.66672, Abbe number 48.3). Its index at other wavelengths is estimated from those two numbers, and may differ a little from Zemax&#x27;s.</li><li>The file has a model glass (index 1.78472, Abbe number 25.7). Its index at other wavelengths is estimated from those two numbers, and may differ a little from Zemax&#x27;s.</li><li>The file has a model glass (index 1.58144, Abbe number 40.8). Its index at other wavelengths is estimated from those two numbers, and may differ a little from Zemax&#x27;s.</li><li>10 lens(es) are not in the catalogue and were named &quot;Imported lens N&quot;.</li><li>The file&#x27;s aperture is not an entrance pupil diameter; the beam was set to 10 mm.</li><li>The file gives its fields as image heights, which were turned into beam angles: 15.12 mm is 28.476 deg, 21.6 mm is 38.306 deg.</li><li>Each field angle was loaded at the primary wavelength, and each other wavelength as an on-axis field.</li><li>Imported lens 1 has no aperture in the file, so Zemax blocks no rays there. RayCrafter blocks rays outside the size the file draws it (44.72 mm across); some of the file&#x27;s rays reach 23.0 mm from the axis there, so RayCrafter blocks rays that Zemax lets through.</li><li>Imported lens 2 has no aperture in the file, so Zemax blocks no rays there. RayCrafter blocks rays outside the size the file draws it (37.06 mm across); some of the file&#x27;s rays reach 19.4 mm from the axis there, so RayCrafter blocks rays that Zemax lets through.</li><li>Imported lens 3 has no aperture in the file, so Zemax blocks no rays there. RayCrafter blocks rays outside the size the file draws it (29.74 mm across); some of the file&#x27;s rays reach 15.0 mm from the axis there, so RayCrafter blocks rays that Zemax lets through.</li><li>Imported lens 4 has no aperture in the file, so Zemax blocks no rays there. RayCrafter blocks rays outside the size the file draws it (27.78 mm across); some of the file&#x27;s rays reach 15.0 mm from the axis there, so RayCrafter blocks rays that Zemax lets through.</li><li>Imported lens 8 has no aperture in the file, so Zemax blocks no rays there. RayCrafter blocks rays outside the size the file draws it (15.25 mm across); some of the file&#x27;s rays reach 8.3 mm from the axis there, so RayCrafter blocks rays that Zemax lets through.</li><li>The stop (surface 11) is in air and was imported as an aperture, the stop, 17.525 mm across (the stop&#x27;s size in the file).</li><li>The file&#x27;s real ray aiming is reproduced: each field is launched to fill the stop.</li></ul></details>
+</section>
+
+<section id="zemax-run">
+  <h2>How Zemax was run</h2>
+  <p>By <code>make_zemax_reference.py</code>, the same way for every design, on 2026-12-03.
+  What is asked for, and which tool each result tests, is in
+  <a href="https://github.com/raycrafter-optical-design/evaluation/blob/main/designs/from_zemax/US005899585_Example01P/zemax_analyses.md">zemax_analyses.md</a>; every file is in
+  <a href="https://github.com/raycrafter-optical-design/evaluation/blob/main/designs/from_zemax/US005899585_Example01P/Zemax_reference_output">Zemax_reference_output</a>.</p>
+  <div class="scroll"><table>
+  <thead><tr><th>System</th><th>What it is</th><th>Tests</th></tr></thead>
+  <tbody>
+    <tr><td>The file's own fields</td><td>The file untouched, at its own fields</td><td>Optiland, RayCrafter</td></tr>
+  </tbody></table></div>
+</section>
+
+<section id="optiland-own-fields">
+  <h2>Optiland: the file's own fields</h2>
+  <figure><div class="plate"><img src="../optiland_analysis/figs/zemax_own_fields_fields.png" alt="Against field angle. Blue: from Optiland&#x27;s rays and OPD with Zemax&#x27;s meaning. Orange: Optiland&#x27;s own analysis as it comes, where it differs."></div><figcaption>Against field angle. Blue: from Optiland&#x27;s rays and OPD with Zemax&#x27;s meaning. Orange: Optiland&#x27;s own analysis as it comes, where it differs.</figcaption></figure>
+</section>
+
+<section id="raycrafter-plots">
+  <h2>RayCrafter: its own plots</h2>
+  <p>What RayCrafter's window and report draw, with Zemax's points over them (open markers), on the file's own fields.</p>
+  <div class="pair">
+  <figure><div class="plate"><img src="../raycrafter_analysis/figs/rms_vs_field.png" alt="RMS spot radius against field angle."></div><figcaption>RMS spot radius against field angle.</figcaption></figure>
+  <figure><div class="plate"><img src="../raycrafter_analysis/figs/wavefront_vs_field.png" alt="Strehl ratio and RMS wavefront against field angle."></div><figcaption>Strehl ratio and RMS wavefront against field angle.</figcaption></figure>
+  </div>
+  <div class="pair">
+  <figure><div class="plate"><img src="../raycrafter_analysis/figs/ray_fan.png" alt="Ray fan, last field."></div><figcaption>Ray fan, last field.</figcaption></figure>
+  </div>
+</section>
 
 <section id="layout">
   <div class="title-row"><h2>System layout</h2></div>
-  <p>Drawn from Optiland's surface positions and rays. Zemax has not been run on this design yet: the comparison with our own Zemax run, and with RayCrafter, comes after it.</p>
+  <p>Drawn from Optiland's surface positions and rays. The comparison with our own Zemax run is above.</p>
   <figure><div class="plate"><img src="../optiland_analysis/figs/layout.png" alt="Ray paths through the system"></div>
     <figcaption>Light travels from left to right.</figcaption></figure>
   <figure><div class="plate"><img src="../optiland_analysis/figs/spots.png" alt="Optiland spot diagrams"></div>
@@ -100,7 +184,7 @@ uv run python -m evaluation_tools.build_summary                    # regenerates
 </section>
 
 
-<footer>Generated 2026-12-03 with optiland 0.6.3 by <code>evaluation_tools/pages/generic_page.py</code>. Zemax values come from the <code>.ZMX</code> file and the plots in <code>Authors_reference_output/</code>.</footer>
+<footer>Generated 2026-12-03 with optiland 0.6.3 by <code>evaluation_tools/pages/generic_page.py</code>. Zemax values come from our own Zemax run in <code>Zemax_reference_output/</code>, and for the stored semi-diameters from the <code>.ZMX</code> file.</footer>
 </main>
 </div>
 

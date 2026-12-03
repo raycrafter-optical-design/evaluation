@@ -4,6 +4,7 @@ import json
 import math
 from types import SimpleNamespace
 
+import numpy as np
 import pytest
 
 from evaluation_tools.from_zemax import compare_raycrafter
@@ -187,3 +188,32 @@ def test_a_design_with_only_the_authored_scan_records_a_refusal(monkeypatch, tmp
     compare_raycrafter.main(tmp_path)
     written = json.loads((tmp_path / "raycrafter_analysis" / "zemax_comparison.json").read_text())
     assert written["as_authored_import_refused"] == "a tilted galvo"
+
+
+def test_wavelengths_are_matched_to_within_rounding():
+    # RayCrafter keeps 587.562 nm for Zemax's 587.5618.
+    assert compare_raycrafter.nearest_row([486.133, 587.562, 656.273], 587.5618) == 1
+    with pytest.raises(ValueError):
+        compare_raycrafter.nearest_row([486.133, 656.273], 587.5618)
+
+
+def test_the_nearest_field_is_taken_and_a_far_one_refused():
+    # US005899585_Example01P: real image heights give 38.306 deg in RayCrafter, 38.298 in Zemax.
+    def beam(angle_deg, wavelength_nm):
+        return SimpleNamespace(angle_deg=angle_deg, wavelength_nm=wavelength_nm)
+
+    bench = SimpleNamespace(fields=[beam(0.0, 587.562), beam(38.306, 587.562), beam(0.0, 486.133)])
+    assert compare_raycrafter.field_index(bench, 38.298, 587.5618) == 1
+    with pytest.raises(ValueError):
+        compare_raycrafter.field_index(bench, 30.0, 587.5618)
+
+
+def test_a_vignetted_fan_is_interpolated_where_no_pupil_point_is_shared():
+    # US08964096-2 at 16 deg: Zemax samples only the open part of the pupil, at its own points.
+    ours_pupil = np.array([-1.0, -0.5, 0.0, 0.5, 1.0])
+    ours_mm = 0.001 * ours_pupil
+    theirs_pupil = np.array([-0.92, -0.3, 0.3, 0.92])
+    theirs_um = theirs_pupil  # the same line, in um
+    ours, theirs = compare_raycrafter.shared_pupil_fan(ours_pupil, ours_mm, theirs_pupil, theirs_um)
+    assert len(ours) == 3  # -0.5, 0 and 0.5 lie inside Zemax's range
+    assert np.allclose(ours, theirs)
