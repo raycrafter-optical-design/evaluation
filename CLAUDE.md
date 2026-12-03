@@ -149,6 +149,9 @@ person you are working with in this session; they approve what needs approval.
   and pull requests.
 - **Ask the human** before merging a pull request, adding or removing a design, changing Pages
   or repository settings, or deleting anything published (including Claude Artifacts).
+  Exception: a `/zemax-loop` session (the skill in `2026_RayCrafter/.claude/skills/zemax-loop/`)
+  has the human's standing approval to merge pull requests into `main` once tests pass and the
+  round's single review has been answered.
 - **Hand off.** At the end of substantial work, post a short comment on the issue: what was
   done, what was tried and rejected (and why), what is left, and the test results. The other
   person picks up from there.
