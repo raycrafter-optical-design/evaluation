@@ -156,3 +156,27 @@ angular-magnification row. **Why:** no beam comes in, so there is no angular mag
 **Decision:** only for that aperture type. **Why:** the rim is aimed exactly at the stop's edge,
 where rounding decides; with another aperture type a real aperture between the last two rings
 would show only on the rim, so it still counts.
+
+## 2026-12-03: The as-authored galvo scan is scored on where the chief ray lands, and never re-paired
+**Decision:** beams are paired with galvo angles in order of angle only; if a pair reaches opposite
+sides of the axis the scan is a Fail, not turned round. A row compares the chief ray's x and y.
+**Why:** turning the pairing round to fit, with only distances from the axis compared, would hide a
+scan turned the wrong way. The x-y row shows TWINKLE's lost scan bow (1.92 mm), which the distance
+row cannot.
+**Supersedes:** in part, 2026-12-03 "The galvo scan as authored is compared".
+
+## 2026-12-03: Zemax's ray directions at the image are after the image surface
+**Decision:** the refraction into the image surface's own material is undone by Snell's law at
+that surface (flat or spherical) before slopes are taken, here and in `cut_beam`. An afocal design
+whose image space is not the image surface's material is refused until it is checked in Zemax.
+**Why:** a review found the "n times geometric" reading right only for a flat image in air, which
+is every file so far (results unchanged); a curved image in water would have been wrong.
+**Supersedes:** 2026-12-03 "Zemax's ray slopes in a medium are made geometric before comparing".
+
+## 2026-12-03: Zemax's rim ring counts again in the light-through share
+**Decision:** the Float By Stop Size exclusion is removed; objective_at_infinity_AC254-050-A
+fails again. **Why:** it was not rounding. The export has ray aiming off, so Zemax aims at the
+paraxial pupil and its rim rays reach 4.0103 mm on a 4.0 mm stop, while RayCrafter fills the stop
+exactly. The export must make Zemax do what RayCrafter does; RayCrafter should re-export.
+**Supersedes:** 2026-12-03 "With Float By Stop Size, Zemax's rim ring is left out of the
+light-through share".

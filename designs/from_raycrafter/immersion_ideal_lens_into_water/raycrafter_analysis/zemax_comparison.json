@@ -29,7 +29,7 @@
     "semi_diameter_mm": 12.7
    }
   ],
-  "glasses_agree": false,
+  "glasses_agree": true,
   "curvature_worst_difference_per_mm": 0.0,
   "thickness_worst_difference_mm": 0.0,
   "conic_worst_difference": 0.0,

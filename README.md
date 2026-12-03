@@ -63,6 +63,7 @@ evaluation_tools/
     zemax_settings.py        what that run does for each design
     zemax_glass.py           that run's glass index tables and ignored surfaces
     zemax_windows.py         that run's analysis windows and the files they become
+    zemax_rays.py            that run's ray traces and numbers of one field or configuration
     save_zemax_layouts.py    pictures of Zemax's 3D layout, by a person on the Zemax PC
     zemax_reference.py       reads that run
     compare_optiland.py, compare_raycrafter.py   each tool against that run

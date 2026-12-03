@@ -324,17 +324,12 @@ def light_through_rows(fields: list[dict]) -> list[dict]:
     differences = []
     for entry in entries:
         light = entry["light_through"]
-        zemax = 100 * zemax_share_inside_rim(light)
+        zemax = 100 * light["zemax_rays_through"] / light["zemax_rays_traced"]
         raycrafter = (
             100 * light["raycrafter_pattern_rays_through"] / light["raycrafter_pattern_size"]
         )
         differences.append(abs(zemax - raycrafter))
     note = "Of each program's own pupil pattern: " + "; ".join(map(light_through_note, entries))
-    if "zemax_rim_rays_traced" in entries[0]["light_through"]:
-        note += (
-            ". Zemax's outermost ring is left out: with Float By Stop Size it is aimed exactly at "
-            "the stop's edge, where rounding decides whether a ray gets through"
-        )
     return [
         row(
             "Share of the pupil's rays that get through the apertures",
@@ -343,14 +338,6 @@ def light_through_rows(fields: list[dict]) -> list[dict]:
             note,
         )
     ]
-
-
-def zemax_share_inside_rim(light: dict) -> float:
-    """The share of Zemax's rays that get through, without the ring at the stop's edge where
-    ``light`` counts it apart (a design whose aperture is Float By Stop Size)."""
-    traced = light["zemax_rays_traced"] - light.get("zemax_rim_rays_traced", 0)
-    through = light["zemax_rays_through"] - light.get("zemax_rim_rays_through", 0)
-    return through / traced
 
 
 def chief_ray_row(fields: list[dict]) -> dict:

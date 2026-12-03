@@ -34,8 +34,11 @@ def rays_through_a_small_opening() -> dict[str, np.ndarray]:
     }
 
 
+IN_AIR = {"surfaces": [{"index": 1.0}, {"index": 1.0, "radius_mm": None}]}
+
+
 def test_statistics_of_the_rays_that_get_through():
-    result = ray_statistics(rays_through_a_small_opening())
+    result = ray_statistics(rays_through_a_small_opening(), IN_AIR)
 
     assert result["rays_through"] == 331
     assert result["radius_mm"] == pytest.approx(0.1)
@@ -49,7 +52,7 @@ def test_too_few_rays_are_refused():
     rays["vignetteCode"][1:] = 1.0
 
     with pytest.raises(ValueError, match="only 1"):
-        ray_statistics(rays)
+        ray_statistics(rays, IN_AIR)
 
 
 def comparison_with_stub_bench(entrance_pupil_mm: float, **system) -> CutBeamComparison:

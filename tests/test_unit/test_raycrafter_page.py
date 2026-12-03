@@ -248,23 +248,15 @@ def test_an_aperture_that_raycrafter_lacks_fails_even_where_rays_are_not_paired(
     assert share["result"] == "match"
 
 
-def test_zemaxs_rim_rays_at_the_edge_of_a_float_by_stop_size_stop_are_left_out():
-    # objective_at_infinity_AC254-050-A: Zemax stops exactly its outer ring of 60 rays, aimed at
-    # the stop's edge; every ray inside it gets through, as all of RayCrafter's do.
+def test_zemaxs_rim_rays_stopped_at_the_stop_count_against_the_share():
+    # objective_at_infinity_AC254-050-A: with ray aiming off, Zemax overfills the 4.0 mm stop
+    # (its rim rays reach 4.0103 mm) and stops its outer ring of 60 rays; RayCrafter fills the
+    # stop exactly. The export does not make Zemax do what RayCrafter does: a Fail.
     results = minimal_results(False, [])
-    field = results["fields"][0]
-    rim = {"zemax_rim_rays_traced": 60, "zemax_rim_rays_through": 0}
-    field["light_through"] = light_through(271, 127) | rim
-
-    def share():
-        rows = verdict_rows(results)
-        return next(row for row in rows if row["label"].startswith("Share of the pupil's rays"))
-
-    assert share()["result"] == "match" and "outermost ring is left out" in share()["note"]
-    field["light_through"] = light_through(271, 127)  # another aperture type: the rim counts
-    assert share()["result"] == "fail"
-    field["light_through"] = light_through(200, 127) | rim  # rays inside the rim stopped too
-    assert share()["result"] == "fail"
+    results["fields"][0]["light_through"] = light_through(271, 127)
+    rows = verdict_rows(results)
+    share = next(row for row in rows if row["label"].startswith("Share of the pupil's rays"))
+    assert share["result"] == "fail"
 
 
 def test_fields_that_pair_are_scored_when_another_field_does_not():

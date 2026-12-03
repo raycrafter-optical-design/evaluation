@@ -30,7 +30,7 @@
 <header class="top">
   <p class="eyebrow">RayCrafter (dev) vs Zemax</p>
   <h1>AC254-050-A as an objective at infinity: RayCrafter (dev) against Zemax</h1>
-  <p class="lede">A Thorlabs AC254-050-A turned to work as an objective: the object on its front focal plane (555 nm), an 8 mm stop 0.5 mm behind it that the fields fill, object heights 0, 1.5 and 3 mm. Every point leaves collimated.</p>
+  <p class="lede">A Thorlabs AC254-050-A turned to work as an objective, exported by RayCrafter and traced by Zemax. Not all matches: Zemax stops 18 % of its rays at the stop and RayCrafter none, because the exported file does not make Zemax aim its rays as RayCrafter does.</p>
   <div class="meta">
     <span>RayCrafter dev <b>e0450860</b></span>
     <span>Zemax <b>24.1.3</b></span>
@@ -39,7 +39,7 @@
   </div>
 </header>
 
-
+<section style="border-bottom:0;padding-bottom:0"><div class="callout"><strong class="h">Not working on this page</strong><ul><li>Share of the pupil&#x27;s rays that get through the apertures: differs by 18.13 % points</li></ul><p>Light through the stop: in every field Zemax stops its outer ring of 60 rays (271 of 331 through), RayCrafter none. The exported file has ray aiming off, so Zemax aims at the paraxial entrance pupil and, with the lens&#x27;s pupil aberration, its rim rays reach the 4.0 mm stop at 4.0103 mm; RayCrafter fills the stop exactly. The export should make Zemax do what RayCrafter does, so this needs a new export from RayCrafter.</p></div></section>
 
 <section id="tested">
   <h2>What is tested</h2>
@@ -57,7 +57,7 @@
   24.1.3) the <code>.zmx</code> RayCrafter exported from it.
   So a difference may be in the export, in a calculation, or in what a quantity means. Each row is
   the largest difference over every field (0 mm, 1.5 mm, 3 mm).</p>
-  <div class="tally"><div><b style="color:var(--ok)">9</b><span>matching</span></div><div><b style="color:var(--warn)">2</b><span>partial</span></div><div><b style="color:var(--bad)">0</b><span>failing</span></div></div>
+  <div class="tally"><div><b style="color:var(--ok)">8</b><span>matching</span></div><div><b style="color:var(--warn)">2</b><span>partial</span></div><div><b style="color:var(--bad)">1</b><span>failing</span></div></div>
   <div class="scroll"><table>
   <thead><tr><th>Quantity</th><th class="num">Largest difference from Zemax</th><th class="num">Match / partial within</th><th>Result</th></tr></thead>
   <tbody>
@@ -65,7 +65,7 @@
     <tr><td>Surfaces: thicknesses, gaps and semi-diameters<span class="src">The project file against the lens data Zemax holds</span></td><td class="num">0 mm</td><td class="num">1e−09 / 1e−06 mm</td><td><span class="chip ok">Match</span></td></tr>
     <tr><td>Surfaces: curvatures and conics<span class="src">Curvature in 1/mm</span></td><td class="num">0</td><td class="num">1e−12 / 1e−09</td><td><span class="chip ok">Match</span></td></tr>
     <tr><td>Refractive index of each glass<span class="src">N-BAF10, SF10</span></td><td class="num">0</td><td class="num">1e−06 / 0.0001</td><td><span class="chip ok">Match</span></td></tr>
-    <tr><td>Share of the pupil&#x27;s rays that get through the apertures<span class="src">Of each program&#x27;s own pupil pattern: at 0, Zemax 271 of 331 rays through, RayCrafter 127 of 127; at 1.5, Zemax 271 of 331 rays through, RayCrafter 127 of 127; at 3, Zemax 271 of 331 rays through, RayCrafter 127 of 127. Zemax&#x27;s outermost ring is left out: with Float By Stop Size it is aimed exactly at the stop&#x27;s edge, where rounding decides whether a ray gets through</span></td><td class="num">0 % points</td><td class="num">3 / 10 % points</td><td><span class="chip ok">Match</span></td></tr>
+    <tr><td>Share of the pupil&#x27;s rays that get through the apertures<span class="src">Of each program&#x27;s own pupil pattern: at 0, Zemax 271 of 331 rays through, RayCrafter 127 of 127; at 1.5, Zemax 271 of 331 rays through, RayCrafter 127 of 127; at 3, Zemax 271 of 331 rays through, RayCrafter 127 of 127</span></td><td class="num">18.13 % points</td><td class="num">3 / 10 % points</td><td><span class="chip bad">Fail</span></td></tr>
     <tr><td>Chief ray at the image, every field</td><td class="num">0.000129 mm</td><td class="num">1e−06 / 0.001 mm</td><td><span class="chip warn">Partial</span></td></tr>
     <tr><td>Focal length</td><td class="num">3.33e−14 %</td><td class="num">0.0001 / 0.1 %</td><td><span class="chip ok">Match</span></td></tr>
     <tr><td>Divergence of the leaving light, every field<span class="src">RayCrafter: RMS angle to the mean direction. Zemax: its RMS spot radius, which is an angle when the image space is afocal</span></td><td class="num">0.6185 %</td><td class="num">0.1 / 2 %</td><td><span class="chip warn">Partial</span></td></tr>

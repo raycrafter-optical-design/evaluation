@@ -147,14 +147,20 @@ def test_a_field_with_no_drawn_ray_at_the_image_still_gets_a_spot_diagram():
 
 def test_a_lens_into_water_has_the_water_as_a_glass():
     # immersion_achromat_into_water: water from the lens's back face to the image. Zemax holds
-    # it as a model glass (___BLANK); RayCrafter as the lens's medium_after (raycrafter #183).
+    # it as a model glass named by its numbers (1.33,55.8); RayCrafter as the lens's
+    # medium_after (raycrafter #183).
     project, system = one_lens_and_a_mirror()
     project["elements"] = project["elements"][:1]
     project["elements"][0]["medium_after"] = "WATER"
     system["surfaces"] = [
         system["surfaces"][0],
         system["surfaces"][1],
-        {**system["surfaces"][2], "material": "___BLANK", "index": 1.3334},
+        {
+            **system["surfaces"][2],
+            "material": "1.33,55.8",
+            "material_solve": "MaterialModel",
+            "index": 1.3334,
+        },
         system["surfaces"][4],
     ]
     assert [row["material"] for row in compare_zemax.project_surfaces(project)] == [
@@ -162,7 +168,17 @@ def test_a_lens_into_water_has_the_water_as_a_glass():
         "WATER",
     ]
     pairs = compare_zemax.pair_glass_indices([1.5168, 1.3334], project, system)
-    assert [pair["glass"] for pair in pairs] == ["N-BK7", "___BLANK"]
+    assert [pair["glass"] for pair in pairs] == ["N-BK7", "1.33,55.8"]
+
+
+def test_a_model_glass_is_not_called_a_different_glass_by_its_name():
+    # Zemax names a model glass by its numbers; its index is checked in the glass rows instead.
+    model = {"material": "1.33,55.8", "material_solve": "MaterialModel"}
+    assert compare_zemax.glass_names_agree({"material": "WATER"}, model)
+    assert not compare_zemax.glass_names_agree({"material": ""}, model)  # air, not water
+    catalogue = {"material": "N-BK7", "material_solve": "Fixed"}
+    assert compare_zemax.glass_names_agree({"material": "N-BK7"}, catalogue)
+    assert not compare_zemax.glass_names_agree({"material": "N-SF5"}, catalogue)
 
 
 def test_a_window_is_a_plate_with_two_faces():
@@ -183,23 +199,53 @@ def test_a_window_is_a_plate_with_two_faces():
     assert rows[0]["semi_diameter_mm"] == 12.7
 
 
+def image_in_air_behind(index: float, radius_mm: float | None = None) -> dict:
+    """A ``system.json`` with a medium of this index in front of an image surface in air."""
+    return {"surfaces": [{"index": index}, {"index": 1.0, "radius_mm": radius_mm}]}
+
+
 def test_zemaxs_direction_cosines_in_water_give_the_geometric_slope():
-    # Zemax gives n times the geometric L and M in the image space (immersion_*_into_water).
+    # Zemax gives the direction after the image surface, in its own material (air): on a flat
+    # image Snell's law makes L and M n times the geometric ones (immersion_*_into_water).
     slope, water = 0.0749, 1.3347
     sine = slope / np.sqrt(1 + slope**2)
     optical = water * sine
     rays = {
+        "X": np.array([0.0]),
+        "Y": np.array([0.0]),
+        "Z": np.array([0.0]),
         "L": np.array([optical]),
         "M": np.array([0.0]),
         "N": np.array([np.sqrt(1 - optical**2)]),
     }
-    slope_x, slope_y = compare_zemax.geometric_slopes(rays, water)
+    slope_x, slope_y = compare_zemax.geometric_slopes(rays, image_in_air_behind(water))
     assert slope_x[0] == pytest.approx(slope, abs=1e-12) and slope_y[0] == 0.0
-    in_air = compare_zemax.geometric_slopes(rays, 1.0)[0][0]
+    in_air = compare_zemax.geometric_slopes(rays, image_in_air_behind(1.0))[0][0]
     assert in_air == pytest.approx(rays["L"][0] / rays["N"][0])
 
 
-def afocal_comparison(kind, angular_magnification):
+def test_on_a_curved_image_the_refraction_is_undone_about_its_normal():
+    # A ray along the normal of a curved image is not bent, whatever the media.
+    radius_mm, x_mm = 50.0, 10.0
+    sag_mm = radius_mm - np.sqrt(radius_mm**2 - x_mm**2)
+    normal = np.array([-x_mm, 0.0, radius_mm - sag_mm]) / radius_mm
+    rays = {
+        "X": np.array([x_mm]),
+        "Y": np.array([0.0]),
+        "Z": np.array([sag_mm]),
+        "L": np.array([normal[0]]),
+        "M": np.array([0.0]),
+        "N": np.array([normal[2]]),
+    }
+    system = image_in_air_behind(1.3347, radius_mm)
+    direction = compare_zemax.directions_before_image(rays, system)[0]
+    assert direction == pytest.approx(normal, abs=1e-12)
+    flat = compare_zemax.directions_before_image(rays, image_in_air_behind(1.3347))[0]
+    assert flat[0] == pytest.approx(normal[0] / 1.3347)  # on a flat image it would be bent
+
+
+def afocal_comparison(kind: str, angular_magnification: float) -> compare_zemax.Comparison:
+    """An afocal comparison of one field of ``kind``, RayCrafter giving this magnification."""
     comparison = object.__new__(compare_zemax.Comparison)
     comparison.afocal = True
     comparison.numbers = [
@@ -224,3 +270,12 @@ def test_an_objective_at_infinity_is_compared_by_its_focal_length():
     assert first == {"effective_focal_length_mm": {"zemax": 50.141, "raycrafter": 50.141}}
     telescope = afocal_comparison("beam", -9.99).first_order()
     assert telescope["angular_magnification"]["raycrafter"] == -9.99
+
+
+def test_the_afocal_row_is_chosen_by_the_design_not_by_raycrafters_answer():
+    # An objective for which RayCrafter wrongly gives a magnification is still compared by its
+    # focal length; a telescope for which it gives none still has the magnification row.
+    objective = afocal_comparison("object_point", 1.0).first_order()
+    assert "effective_focal_length_mm" in objective
+    telescope = afocal_comparison("beam", float("nan")).first_order()
+    assert telescope["angular_magnification"]["raycrafter"] is None

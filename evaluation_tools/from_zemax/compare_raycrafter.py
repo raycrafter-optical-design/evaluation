@@ -82,14 +82,29 @@ def curved_system_of(design_dir: Path) -> str | None:
     return CURVED_SYSTEM if both else None
 
 
-def import_refusal(design_dir: Path) -> str:
-    """Why RayCrafter refuses the galvo scan's file as authored; empty if it loads it."""
+def authored_galvo_results(design_dir: Path) -> dict:
+    """The galvo scan of the file as authored, for ``zemax_comparison.json``.
+
+    Returns ``as_authored_import_refused`` (why RayCrafter refuses the file; empty if it
+    loads it) and, if it loads, the comparison under ``as_authored``. Anything that goes wrong
+    in the comparison is recorded there as ``not_compared``, a Fail row on the page, so that
+    one failure does not stop the analysis and leave the old results standing.
+    """
     authored = single_file(design_dir, ".zmx").resolve()
+    bench = Bench(empty=True)
     try:
-        Bench(empty=True).load_zmx(authored)
+        notes = list(bench.load_zmx(authored))
     except ValueError as error:
-        return str(error).replace(str(authored), authored.name)  # no paths of this machine
-    return ""
+        return {"as_authored_import_refused": str(error).replace(str(authored), authored.name)}
+    try:
+        comparison = compare_authored_galvo(bench, design_dir)
+    except Exception as error:  # noqa: BLE001 - any failure is shown as a Fail row
+        message = str(error).replace(str(authored), authored.name)  # no paths of this machine
+        comparison = {"not_compared": f"{type(error).__name__}: {message}"}
+    return {
+        "as_authored_import_refused": "",
+        AUTHORED_GALVO_SYSTEM: {**comparison, "import_notes": notes},
+    }
 
 
 def settings_of(design_dir: Path) -> dict:
@@ -411,14 +426,21 @@ def compare_vignetting(bench: Bench, index: int, folder: Path, largest: float) -
     }
 
 
-def galvo_angle_row(bench: Bench, index: int, angle: float, theirs: dict) -> dict:
-    """RayCrafter's beam ``index`` beside Zemax's numbers (``theirs``) at galvo ``angle``."""
-    summary = bench.summary()
+def galvo_angle_row(bench: Bench, summary: Any, index: int, angle: float, theirs: dict) -> dict:
+    """RayCrafter's beam ``index`` beside Zemax's numbers (``theirs``) at galvo ``angle``.
+
+    ``summary`` is ``bench.summary()``, computed once by the caller for every angle.
+    """
+    chief_x_mm, chief_y_mm = summary.chief_ray_image_mm[index]
     return {
         "galvo_angle_deg": angle,
         "chief_distance_from_axis_mm": {
             "zemax": math.hypot(theirs["chief_x_mm"], theirs["chief_y_mm"]),
-            "raycrafter": math.hypot(*summary.chief_ray_image_mm[index]),
+            "raycrafter": math.hypot(chief_x_mm, chief_y_mm),
+        },
+        "chief_position_mm": {
+            "zemax": [theirs["chief_x_mm"], theirs["chief_y_mm"]],
+            "raycrafter": [float(chief_x_mm), float(chief_y_mm)],
         },
         "rms_spot_mm": {
             "zemax": theirs["rms_spot_centroid_mm"],
@@ -431,14 +453,27 @@ def galvo_angle_row(bench: Bench, index: int, angle: float, theirs: dict) -> dic
     }
 
 
+def scan_sides_disagree(ours_mm: np.ndarray, theirs_mm: np.ndarray) -> bool:
+    """Whether paired chief rays reach opposite sides of the axis along the scan.
+
+    The scan direction is the image coordinate (x or y) that Zemax's chief rays spread over
+    most. Points within 1 µm of the axis on that coordinate are not counted.
+    """
+    along = int(np.argmax(np.ptp(theirs_mm, axis=0)))
+    ours, theirs = ours_mm[:, along], theirs_mm[:, along]
+    counted = (np.abs(ours) > 1e-3) & (np.abs(theirs) > 1e-3)
+    return bool(np.any(np.sign(ours[counted]) != np.sign(theirs[counted])))
+
+
 def compare_authored_galvo(bench: Bench, design_dir: Path) -> dict:
     """The galvo scan as authored: each beam RayCrafter's import made of a galvo angle beside
     Zemax's configuration at that angle, on the file's own (curved) image.
 
     RayCrafter records no galvo angle for its beams. Its import makes one per angle of the
     file's configurations, and as the galvo turns the beam turns the same way, so the beams in
-    order of their angle are the galvo angles in order. Which end is which is taken from the side
-    of the axis each program's chief ray reaches at the first angle.
+    order of their angle are paired with the galvo angles in order. The pairing is never turned
+    round to fit: if a paired beam reaches the other side of the axis from Zemax's at any angle
+    (a galvo turned the wrong way, say), the scan is not compared and that is the failure.
     """
     folder = zemax.reference_folder(design_dir) / AUTHORED_GALVO_SYSTEM
     seen: dict[float, dict] = {}
@@ -451,12 +486,19 @@ def compare_authored_galvo(bench: Bench, design_dir: Path) -> dict:
             "not_compared": f"RayCrafter made {len(beams)} beams of the file's "
             f"{len(angles)} galvo angles, so they cannot be paired"
         }
-    chiefs = bench.summary().chief_ray_image_mm
-    if (chiefs[beams[0]][1] > 0) != (seen[angles[0]]["chief_y_mm"] > 0):
-        beams.reverse()
+    summary = bench.summary()
+    ours = np.array([summary.chief_ray_image_mm[index] for index in beams], dtype=float)
+    theirs = np.array([[seen[a]["chief_x_mm"], seen[a]["chief_y_mm"]] for a in angles])
+    if scan_sides_disagree(ours, theirs):
+        return {
+            "not_compared": "RayCrafter's beams, in order of their angle, reach the other side "
+            "of the axis from Zemax's chief rays at the galvo angles in order: the scan is "
+            "turned the other way"
+        }
     return {
         "angles": [
-            galvo_angle_row(bench, index, angle, seen[angle]) for index, angle in zip(beams, angles)
+            galvo_angle_row(bench, summary, index, angle, seen[angle])
+            for index, angle in zip(beams, angles)
         ]
     }
 
@@ -471,9 +513,10 @@ def compare_galvo(bench: Bench, design_dir: Path) -> dict:
     bench.set_field(0, angle_deg=equivalent_angle_deg(angles[0]))
     for angle in angles[1:]:
         bench.add_field(angle_deg=equivalent_angle_deg(angle))
+    summary = bench.summary()
     rows = [
         {
-            **galvo_angle_row(bench, index, angle, seen[angle]),
+            **galvo_angle_row(bench, summary, index, angle, seen[angle]),
             "equivalent_angle_deg": equivalent_angle_deg(angle),
         }
         for index, angle in enumerate(angles)
@@ -667,13 +710,7 @@ def main(design_dir: Path) -> None:
         results[curved]["import_notes"] = curved_notes
         results["figs"] |= overlay_figures(bench, design_dir, output, curved, prefix="curved_")
     if (zemax.reference_folder(design_dir) / AUTHORED_GALVO_SYSTEM).exists():
-        refusal = import_refusal(design_dir)
-        results["as_authored_import_refused"] = refusal
-        if not refusal:
-            bench = Bench(empty=True)
-            notes = bench.load_zmx(single_file(design_dir, ".zmx").resolve())
-            authored = compare_authored_galvo(bench, design_dir)
-            results[AUTHORED_GALVO_SYSTEM] = {**authored, "import_notes": list(notes)}
+        results |= authored_galvo_results(design_dir)
     if (zemax.reference_folder(design_dir) / GALVO_SYSTEM).exists():
         bench, _ = open_bench(design_dir)
         results[GALVO_SYSTEM] = compare_galvo(bench, design_dir)
