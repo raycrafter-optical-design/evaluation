@@ -2,8 +2,15 @@
 
 Kept as the evidence for [raycrafter #124](https://github.com/raycrafter-optical-design/raycrafter/issues/124):
 grid distortion of a system whose output is collimated. Moved here on 2026-12-03 from the
-retired `zemax_interop/round_03` exchange folder, unchanged. It is not a design of this
-repository: nothing here is run or compared by its tools.
+retired `zemax_interop/round_03` exchange folder. It is not a design of this repository:
+nothing here is run or compared by its tools. The same system is now the design
+[`designs/from_raycrafter/4f_scan_system/`](../../designs/from_raycrafter/4f_scan_system/), run by
+`make_zemax_reference.py` and compared on its page.
+
+The files are as they were, but for one change: in the eight `*.txt` files the folder of each path
+on the Zemax PC (`C:\Users\...`) was taken out, leaving the file names, as
+`make_zemax_reference.py` does with its own output (`zemax_settings.without_folder`). Nothing else,
+numbers included, was changed; the files are still UTF-16, as Zemax wrote them.
 
 The 4f scan example, its stop at the scanner (the first surface), exported by RayCrafter `dev`
 e8c80b4 and opened in OpticStudio 2024 R1.03 through its API. Grid distortion: 11 x 11 grid,
