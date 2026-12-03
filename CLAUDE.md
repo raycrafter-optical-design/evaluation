@@ -22,8 +22,9 @@ Each thing is written once, so that nothing can drift between this repository an
   around, and links here.
 - **Who files reports.** For Optiland, and any other outside project, the human coder files
   every report (issues, pull requests and comments); agents search for existing reports and draft
-  the text, but never post it. For RayCrafter, agents may file issues and comments themselves,
-  after searching for an existing one, and give the human the link.
+  the text, but never post it. In our own repos (RayCrafter and this `evaluation` repo), agents may
+  file, comment on, edit and close issues and comment on PRs themselves, after searching for an
+  existing one, and give the human the link.
 - If we find an issue in Optiland (or other upstreams) that has a fairly easy clear fix, you may
   flag as such and suggest we file a PR. Do not act on this until a plan is confirmed.
 - **Preparing Zemax files** (tilts, pickups, configurations, unfolding) is done here
