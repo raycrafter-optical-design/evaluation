@@ -177,6 +177,53 @@ def test_a_file_zemax_reads_differently_gives_a_warning(tmp_path, monkeypatch):
     assert "afocal_image_space is True" in run.warnings[0]
 
 
+def test_the_stop_size_of_a_float_by_stop_size_design_is_checked(tmp_path, monkeypatch):
+    # Zemax reports the stop's semi-diameter as the aperture value: a diameter is a mistake.
+    settings = exported_settings(aperture_type="FloatByStopSize", aperture_value=11.0)
+    system = system_as_read(aperture_type="FloatByStopSize", aperture_value=5.5)
+    run, _ = run_as_exported(tmp_path, monkeypatch, settings, system)
+    assert run.warnings == ["as_exported: aperture_value is 5.5; the design says 11.0"]
+
+    settings = exported_settings(aperture_type="FloatByStopSize", aperture_value=5.5)
+    run, _ = run_as_exported(tmp_path, monkeypatch, settings, system)
+    assert run.warnings == []
+
+
+def test_an_apodization_is_compared_without_crashing_on_an_odd_factor():
+    gaussian = {"type": "Gaussian", "factor": 1.0}
+    assert reference.apodization_is(("Gaussian", 1.0), gaussian)
+    assert not reference.apodization_is(("Gaussian", 0.5), gaussian)
+    assert not reference.apodization_is(("Gaussian", None), gaussian)  # NaN, as plain() gives it
+    assert not reference.apodization_is(("Gaussian", "odd"), gaussian)
+    assert not reference.apodization_is(("Uniform", 1.0), gaussian)
+    assert reference.apodization_is(("Uniform", None), {"type": "Uniform"})
+
+
+def test_the_readme_lists_the_files_zemax_writes_on_its_own(tmp_path):
+    run = reference.Run(None, None, tmp_path, exported_settings())
+    run.path("as_exported/saved_by_zemax.zmx").write_text("", encoding="utf-8")
+    (tmp_path / "as_exported/saved_by_zemax.ZDA").write_text("", encoding="utf-8")  # by Zemax
+    summary = {"zmx": "design.zmx", "versions": {"opticstudio": "x"}, "date": "2026-12-03"}
+    reference.write_readme(run, "design", summary)
+    readme = (tmp_path / "README.md").read_text(encoding="utf-8")
+    assert "| `as_exported/saved_by_zemax.ZDA` |" in readme
+    assert "| `as_exported/saved_by_zemax.zmx` |" in readme
+    assert "| `README.md` |" not in readme
+
+
+def test_a_design_that_cannot_be_loaded_does_not_stop_the_others(monkeypatch):
+    def load(folder):
+        if folder.name == "stale":
+            raise SystemExit("the export does not fit its record. Nothing was analysed.")
+        return {"zmx": f"{folder.name}.zmx"}
+
+    monkeypatch.setattr(reference, "find_design", lambda name: reference.Path(name))
+    monkeypatch.setattr(reference, "load_settings", load)
+    plans, stopped = reference.load_plans(["a", "stale", "b"])
+    assert [folder.name for folder, _ in plans] == ["a", "b"]
+    assert stopped == ["stale"]
+
+
 def test_settings_may_differ_by_field_and_skip_analyses():
     sampling = exported_settings()["sampling"] | {
         "huygens_image_delta_um": [0.25, 3.0],

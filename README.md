@@ -45,7 +45,7 @@ upstream/
   optiland_issues_found.md every Optiland problem found: symptom, cause, repro, upstream link
   upstream_issues.json     where each of those stands upstream (read by the pages)
   repro_*.py               short stand-alone reproductions, for upstream reports
-  sf_glasses/              the SF5, SF10 and SF11 report and patch (open upstream)
+  sf_glasses/              the patch of the SF5, SF10 and SF11 fix (issue 17; open upstream)
   zemax_evidence/          files as OpticStudio saved them, for the ZMX writer problems
 
 evaluation_tools/

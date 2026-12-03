@@ -116,3 +116,30 @@ def test_only_the_rays_of_the_spot_diagram_are_paired_with_zemaxs():
         drawn=np.array([True, False, True]),
     )
     assert compare_zemax.drawn_rays(spot)[:, :2].tolist() == [[1.0, 10.0], [3.0, 30.0]]
+
+
+def test_a_field_with_no_drawn_ray_at_the_image_still_gets_a_spot_diagram():
+    # Only quadrature rays reach the image (raycrafter #170 keeps both in one array).
+    blocked = SimpleNamespace(
+        position_x=np.array([0.1]),
+        position_y=np.array([0.2]),
+        slope_x=np.zeros(1),
+        slope_y=np.zeros(1),
+        drawn=np.array([False]),
+    )
+    bench = SimpleNamespace(
+        spots=lambda: [blocked],
+        summary=lambda: SimpleNamespace(chief_ray_image_mm=[(0.0, 0.5)]),
+    )
+    zemax_rays = {
+        "X": np.array([0.0, 0.001]),
+        "Y": np.array([0.5, 0.501]),
+        "vignetteCode": np.array([0, 0]),
+    }
+    comparison = object.__new__(compare_zemax.Comparison)
+    comparison.bench, comparison.afocal, comparison.unit = bench, False, "mm"
+    comparison.numbers, comparison.field_values = [{"field": 1}], [0.5]
+    comparison.rays = {1: zemax_rays}
+    figure = comparison.spots_figure()
+    assert len(figure.axes[0].lines) == 2
+    compare_zemax.plt.close(figure)

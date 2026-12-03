@@ -10,7 +10,7 @@
    0.55
   ],
   "aperture_type": "FloatByStopSize",
-  "aperture_value": 11.0,
+  "aperture_value": 5.5,
   "apodization": {
    "type": "Gaussian",
    "factor": 1.0

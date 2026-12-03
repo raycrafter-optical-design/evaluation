@@ -597,6 +597,7 @@ def check_as_expected(run: Run, system: dict[str, Any]) -> None:
         "afocal_image_space": system["afocal_image_space"],
         "wavelengths_um": [each["wavelength"] for each in system["wavelengths_um"]],
         "aperture_type": system["aperture_type"],
+        # With "Float By Stop Size", Zemax reports the stop's semi-diameter (mm) here.
         "aperture_value": system["aperture_value"],
     }
     if "apodization" in expected:
@@ -612,8 +613,6 @@ def check_as_expected(run: Run, system: dict[str, Any]) -> None:
                 f"the design says {wanted}"
             )
     for key, value in found.items():
-        if key == "aperture_value" and expected["aperture_type"] == "FloatByStopSize":
-            continue  # the stop's own size says it; Zemax has no aperture value of its own
         if key == "fields_y" or key == "wavelengths_um":
             same = len(value) == len(expected[key]) and all(
                 math.isclose(a, b, abs_tol=1e-9) for a, b in zip(value, expected[key])
@@ -704,6 +703,24 @@ def do_float_by_stop_size(run: Run, source: Path, name: str) -> None:
     run.attempt(f"{name} numbers", lambda: run.write_csv(f"{name}/fields.csv", rows))
 
 
+def apodization_is(held: tuple[str, Any], wanted: dict[str, Any]) -> bool:
+    """Whether Zemax's apodization (type, factor) is the design's; the factor only if it gives one.
+
+    Parameters
+    ----------
+    held : tuple
+        The type as text and the factor as ``plain`` gives it (None for NaN, text if not a number).
+    wanted : dict
+        The design's ``apodization``: ``type`` and, optionally, ``factor``.
+    """
+    kind, factor = held
+    if kind != wanted["type"]:
+        return False
+    if "factor" not in wanted:
+        return True
+    return isinstance(factor, float) and math.isclose(factor, wanted["factor"], abs_tol=1e-9)
+
+
 def do_set_apodization(run: Run, source: Path, name: str) -> None:
     """The exported file with the design's apodization set through Zemax itself, saved as
     ``system.zmx``: how Zemax writes it, and its numbers however it read the export's line
@@ -717,7 +734,7 @@ def do_set_apodization(run: Run, source: Path, name: str) -> None:
     if "factor" in wanted:
         aperture.ApodizationFactor = float(wanted["factor"])
     held = str(aperture.ApodizationType), plain(aperture.ApodizationFactor)
-    if held[0] != wanted["type"] or abs(held[1] - wanted.get("factor", held[1])) > 1e-9:
+    if not apodization_is(held, wanted):
         raise RuntimeError(f"the apodization is {held}, not {wanted}")
     run.oss.update_status()
     run.oss.save_as(run.path(f"{name}/system.zmx").resolve())
@@ -832,6 +849,19 @@ def software_versions(zos: Any) -> dict[str, str]:
     return versions
 
 
+def files_in(folder: Path) -> list[str]:
+    """Every file in ``folder`` but its README, as sorted relative paths with ``/``.
+
+    Zemax writes files of its own beside those asked for (a ``.ZDA`` beside every saved
+    ``.zmx``), so the README lists what is there, not only what was asked for.
+    """
+    return sorted(
+        path.relative_to(folder).as_posix()
+        for path in folder.rglob("*")
+        if path.is_file() and path.relative_to(folder).as_posix() != "README.md"
+    )
+
+
 def write_readme(run: Run, design: str, summary: dict[str, Any]) -> None:
     """Write the README of the output folder: where it came from, and every file."""
     lines = [
@@ -850,7 +880,7 @@ def write_readme(run: Run, design: str, summary: dict[str, Any]) -> None:
         "",
         "| File |",
         "|---|",
-        *[f"| `{name}` |" for name in sorted(run.written)],
+        *[f"| `{name}` |" for name in files_in(run.output)],
         "",
     ]
     (run.output / "README.md").write_text("\n".join(lines), encoding="utf-8", newline="\n")
@@ -947,6 +977,28 @@ def run_design(zos: Any, oss: Any, design_dir: Path, settings: dict[str, Any]) -
     return len(run.failed)
 
 
+def load_plans(names: list[str]) -> tuple[list[tuple[Path, dict[str, Any]]], list[str]]:
+    """Find each design and load its settings; a design that cannot be is logged and set aside.
+
+    Returns
+    -------
+    plans : list of (pathlib.Path, dict)
+        The design folders and their settings.
+    stopped : list of str
+        The names of the designs that cannot be analysed (no folder, no ``.zmx``, or an export
+        that does not fit its record), so that the others are still run.
+    """
+    plans, stopped = [], []
+    for name in names:
+        try:
+            folder = find_design(name)
+            plans.append((folder, load_settings(folder)))
+        except SystemExit as error:
+            LOG.error("%s: %s", name, error)
+            stopped.append(name)
+    return plans, stopped
+
+
 def main() -> int:
     """Run the command line."""
     parser = argparse.ArgumentParser(description=__doc__.split("\n")[0])
@@ -974,26 +1026,30 @@ def main() -> int:
     if not options.designs:
         parser.error("name at least one design, or use --pending or --check")
 
-    folders = [find_design(name) for name in options.designs]
-    plans = [(folder, load_settings(folder)) for folder in folders]
+    plans, stopped = load_plans(options.designs)
     if options.list:
         for design_dir, settings in plans:
             list_plan(design_dir, settings)
-        return 0
+        if stopped:
+            LOG.info("Cannot be analysed: %s", ", ".join(stopped))
+        return 1 if stopped else 0
     for design_dir, _ in plans:
         if (design_dir / OUTPUT_FOLDER / "run.json").exists() and not options.overwrite:
             raise SystemExit(f"{design_dir.name} has been run. Use --overwrite to replace it.")
 
+    if not plans:
+        raise SystemExit(f"No design can be analysed: {', '.join(stopped)}")
     zos, oss = connect()
     failures = 0
-    stopped = []
+    designs_run = 0
     for design_dir, settings in plans:
         try:
             failures += run_design(zos, oss, design_dir, settings)
+            designs_run += 1
         except SystemExit as error:  # this design cannot be analysed; the others still can
             LOG.error("%s: %s", design_dir.name, error)
             stopped.append(design_dir.name)
-    LOG.info("Designs run: %d. Failed steps: %d.", len(plans) - len(stopped), failures)
+    LOG.info("Designs run: %d. Failed steps: %d.", designs_run, failures)
     if stopped:
         LOG.info("Not analysed: %s", ", ".join(stopped))
     try:

@@ -533,9 +533,50 @@ for name in ("SF5", "SF10"):
 
 **On main** (cd0a756, 2026-12-01) it is worse: the Zemax reader no longer substitutes N-SF5 (PR #942) but cannot find SF5 either, so a file with `GCAT SCHOTT`, `GLAS SF5` and no index data, such as Thorlabs' for AC254-100-A, raises `ValueError`.
 
+```python
+import tempfile
+from pathlib import Path
+
+from optiland.fileio import load_zemax_file
+
+ZMX = """VERS 190513 80 123457
+MODE SEQ
+UNIT MM
+ENPD 5
+GCAT SCHOTT
+FTYP 0 0 1 1 0 0 0
+XFLN 0
+YFLN 0
+WAVM 1 0.5876 1
+PWAV 1
+SURF 0
+  CURV 0.0
+  DISZ INFINITY
+SURF 1
+  STOP
+  CURV 0.02
+  DISZ 4
+  GLAS SF5
+SURF 2
+  CURV -0.01
+  DISZ 40
+SURF 3
+  CURV 0.0
+  DISZ 0
+"""
+
+with tempfile.TemporaryDirectory() as folder:
+    path = Path(folder) / "sf5.zmx"
+    path.write_text(ZMX)
+    optic = load_zemax_file(str(path))
+    print(optic.surfaces[1].material_post.n(0.5875618))
+```
+
+On main this raises `ValueError: Surface 1: glass SF5 is not in the GCAT catalogs ['schott'] and the file gives no nd/vd to model it from.` Expected: 1.67270 (with the fix: 1.672697).
+
 **Cause:** `database/catalog_nk.csv` and `catalog-nk.yml` list the name SF5 for catalogue `SCHOTT` against `glass/schott/N-SF5.yml` (likewise SF10 and SF11). The correct files are shipped, listed under `SCHOTT-SF`, where `Material("SF5", reference="SCHOTT-SF")` finds them.
 
-**Fix:** point the three `SCHOTT` rows at `SF5.yml`, `SF10.yml` and `SF11.yml`. Tested against main; see the PR. SF11 has not been compared with Zemax.
+**Fix:** point the three `SCHOTT` rows at `SF5.yml`, `SF10.yml` and `SF11.yml`. Tested against main; see the PR. SF11 has not been compared with Zemax. The patch of the PR is in [`sf_glasses/`](sf_glasses/).
 
 ## 18. A ray that cannot be placed on an even asphere counts as transmitted — CONFIRMED, fixed on main
 

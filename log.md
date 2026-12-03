@@ -123,3 +123,10 @@ nothing about the cutoff; a clipped pupil's tangential cutoff is below RayCrafte
 exchange folder is gone.
 **Why:** hand checklists in a folder outside any repository were slow, unrecorded and went stale.
 Rob decided.
+
+## 2026-12-03: A "Float By Stop Size" design's aperture_value is the stop's semi-diameter
+**Decision:** for these designs `aperture_value` in `zemax_analyses.json` is the stop's
+semi-diameter (mm), which is what Zemax reports; the run warns and the export test fails if the
+stop differs. It is no longer skipped.
+**Why:** PR #61 skipped it, saying Zemax has no value of its own, which hid an 11.0 (a diameter)
+where Zemax read 5.5. The stop size decides what a Gaussian fill factor means (raycrafter #140).
