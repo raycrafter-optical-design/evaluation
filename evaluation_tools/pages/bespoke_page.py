@@ -21,6 +21,7 @@ from evaluation_tools.pages.comparison import (
     tally_counts,
     verdict_head_html,
     verdict_rows_html,
+    verdicts,
 )
 from evaluation_tools.pages.output import write_page
 from evaluation_tools.pages.upstream_links import link_upstream_issues
@@ -90,8 +91,11 @@ def chart_data(results: dict, zemax_digitised: dict, raycrafter_results: dict | 
     }
 
 
-def build_design(design_dir: Path) -> dict:
-    """Write ``HTML_summary/index.html`` for one design and return its landing-page entry."""
+def build_design(design_dir: Path, write: bool = True) -> dict:
+    """Write ``HTML_summary/index.html`` for one design and return its landing-page entry.
+
+    With ``write=False`` nothing is written: only the entry is returned (``scoreboard.py``).
+    """
     design = load_json(design_dir / "design.json")
     results = load_json(design_dir / "optiland_analysis" / "results.json")
     digitised = load_json(design_dir / "Authors_reference_output" / "zemax_digitised.json")
@@ -103,19 +107,28 @@ def build_design(design_dir: Path) -> dict:
         documents["raycrafter_results.json"] = raycrafter
     rows = evaluate_rows(comparison_file, documents)
     counts = tally_counts(rows)
-    entry = {"design": design, "counts": counts, "dir_name": design_dir.name}
+    entry = {
+        "design": design,
+        "counts": counts,
+        "rows": verdicts(rows),
+        "dir_name": design_dir.name,
+    }
     counts_by_tool = {"Optiland": counts}
     adjustments = ""
     if raycrafter is not None:
         entry["raycrafter_counts"] = tally_counts(rows, "raycrafter_result")
+        entry["raycrafter_rows"] = verdicts(rows, "raycrafter_result")
         counts_by_tool["RayCrafter"] = entry["raycrafter_counts"]
         adjustments = "".join(f"<li>{html.escape(line)}</li>" for line in raycrafter["adjustments"])
 
     run = zemax_run.build(design_dir)
     if run:  # our own Zemax run replaces the verdicts read off the authors' plots
-        entry["counts"] = run["counts"]
+        entry["counts"], entry["rows"] = run["counts"], run["rows"]
         if "raycrafter_counts" in run:
             entry["raycrafter_counts"] = run["raycrafter_counts"]
+            entry["raycrafter_rows"] = run["raycrafter_rows"]
+    if not write:
+        return entry
     template = (design_dir / "HTML_summary" / "template.html").read_text(encoding="utf-8")
     page = (
         template.replace("@@ZEMAX_RUN@@", run["html"] if run else "")

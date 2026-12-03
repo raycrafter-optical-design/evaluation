@@ -18,7 +18,7 @@ from evaluation_tools.designs import load_json
 from evaluation_tools.differences import largest, worst_absolute, worst_relative_percent
 from evaluation_tools.from_raycrafter.export_record import RECORD_FILE
 from evaluation_tools.pages import tolerances
-from evaluation_tools.pages.comparison import tally_counts
+from evaluation_tools.pages.comparison import tally_counts, verdicts
 from evaluation_tools.pages.cut_beam_rows import cut_beam_rows
 from evaluation_tools.pages.output import write_page
 from evaluation_tools.pages.raycrafter_sections import (
@@ -920,14 +920,16 @@ def not_given_html(rows: list[dict]) -> str:
     return f'  <div class="callout info"><strong class="h">Not compared</strong>{items}</div>'
 
 
-def build_design(design_dir: Path) -> dict:
+def build_design(design_dir: Path, write: bool = True) -> dict:
     """Write ``HTML_summary/index.html`` for one design made in RayCrafter.
+
+    With ``write=False`` nothing is written: only the entry is returned (``scoreboard.py``).
 
     Returns
     -------
     dict
-        Its entry for the landing page, with ``raycrafter_counts`` only. A design that Zemax has
-        not been run on has no counts and no page.
+        Its entry for the landing page, with ``raycrafter_counts`` and ``raycrafter_rows`` only.
+        A design that Zemax has not been run on has no counts and no page.
     """
     design = load_json(design_dir / "design.json")
     entry = {"design": design, "dir_name": design_dir.name}
@@ -936,6 +938,10 @@ def build_design(design_dir: Path) -> dict:
         return entry
     results = load_json(path)
     rows = verdict_rows(results)
+    scored = [row for row in rows if row["result"]]
+    entry |= {"raycrafter_counts": tally_counts(scored), "raycrafter_rows": verdicts(scored)}
+    if not write:
+        return entry
     body = body_html(design_dir, design, results, rows)
     versions = results["versions"]
     meta = [
@@ -969,5 +975,4 @@ def build_design(design_dir: Path) -> dict:
     page = page.replace("$GENERATED", date.today().isoformat())
     (design_dir / "HTML_summary").mkdir(exist_ok=True)
     write_page((design_dir / "HTML_summary" / "index.html"), page)
-    scored = [entry for entry in rows if entry["result"]]
-    return entry | {"raycrafter_counts": tally_counts(scored)}
+    return entry
