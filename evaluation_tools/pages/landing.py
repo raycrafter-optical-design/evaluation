@@ -12,6 +12,19 @@ from evaluation_tools.pages.output import write_page
 
 NONE_YET = '    <p class="src">None yet.</p>'
 
+# The groups of the designs made in RayCrafter, in the order the page shows them. Each design
+# names its group in its design.json ("group"); this gives the heading for each key.
+RAYCRAFTER_GROUPS = {
+    "singlets_achromats": "Singlets and achromats at infinity",
+    "aspheres": "Aspheres",
+    "folds": "Folds",
+    "immersion": "Immersion: media and coverslips",
+    "apodization": "Apodization: Gaussian and uniform beams",
+    "telescopes_afocal": "Telescopes and afocal systems",
+    "finite_objects": "Finite objects and distortion",
+    "stops_clipping": "Stops and clipping",
+}
+
 
 LANDING_TEMPLATE = """<!doctype html>
 <html lang="en">
@@ -74,10 +87,9 @@ and each one lists where it stands upstream in
 
 <section id="raycrafter-designs">
   <h2>Made in RayCrafter</h2>
-  <p>Does the Zemax file RayCrafter exports give, in Zemax, what RayCrafter says it should?</p>
-  <div class="cards">
+  <p>Does the Zemax file RayCrafter exports give, in Zemax, what RayCrafter says it should?
+  Grouped by what each design tests.</p>
 @@RAYCRAFTER_CARDS@@
-  </div>
 </section>
 
 <footer>Generated @@DATE@@ by <code>evaluation_tools/build_summary.py</code>.
@@ -122,6 +134,31 @@ def card_html(entry: dict) -> str:
     )
 
 
+def group_key(entry: dict) -> str | None:
+    """The group a design belongs to, or None if its ``design.json`` names no listed group."""
+    group = entry["design"].get("group")
+    return group if group in RAYCRAFTER_GROUPS else None
+
+
+def raycrafter_groups_html(entries: list[dict]) -> str:
+    """The designs made in RayCrafter, under a heading for each group (``RAYCRAFTER_GROUPS``).
+
+    A design with no listed group is under "Other", at the end.
+    """
+    found = [entry for entry in entries if entry["kind"] == FROM_RAYCRAFTER]
+    sections = []
+    for key, title in [*RAYCRAFTER_GROUPS.items(), (None, "Other")]:
+        members = [entry for entry in found if group_key(entry) == key]
+        if not members:
+            continue
+        cards = "\n".join(card_html(entry) for entry in members)
+        sections.append(
+            f'  <h3 class="group">{html.escape(title)}</h3>\n'
+            f'  <div class="cards">\n{cards}\n  </div>'
+        )
+    return "\n".join(sections) if sections else NONE_YET
+
+
 def build_landing(entries: list[dict], root: Path) -> None:
     """Write ``index.html`` in the repository root, with the designs of each kind together.
 
@@ -139,7 +176,7 @@ def build_landing(entries: list[dict], root: Path) -> None:
 
     page = (
         LANDING_TEMPLATE.replace("@@ZEMAX_CARDS@@", cards(FROM_ZEMAX))
-        .replace("@@RAYCRAFTER_CARDS@@", cards(FROM_RAYCRAFTER))
+        .replace("@@RAYCRAFTER_CARDS@@", raycrafter_groups_html(entries))
         .replace("@@DATE@@", date.today().isoformat())
     )
     write_page((root / "index.html"), page)

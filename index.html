@@ -98,38 +98,22 @@ and each one lists where it stands upstream in
 
 <section id="raycrafter-designs">
   <h2>Made in RayCrafter</h2>
-  <p>Does the Zemax file RayCrafter exports give, in Zemax, what RayCrafter says it should?</p>
+  <p>Does the Zemax file RayCrafter exports give, in Zemax, what RayCrafter says it should?
+  Grouped by what each design tests.</p>
+  <h3 class="group">Singlets and achromats at infinity</h3>
   <div class="cards">
-    <div class="card"><h3><a href="designs/from_raycrafter/100mm_TL_asphere_obj_at_infinity/HTML_summary/index.html">100 mm asphere, object at infinity</a></h3>
-      <p>Thorlabs AL50100-A asphere with a 40 mm collimated beam at 555 nm and four fields to 2 degrees.</p>
-      <p class="tally-name">RayCrafter</p><div class="tally"><div><b style="color:var(--ok)">18</b><span>matching</span></div><div><b style="color:var(--warn)">4</b><span>partial</span></div><div><b style="color:var(--bad)">0</b><span>failing</span></div></div></div>
     <div class="card"><h3><a href="designs/from_raycrafter/100mm_TL_biconvex_obj_at_infinity/HTML_summary/index.html">100 mm biconvex singlet, object at infinity</a></h3>
       <p>Thorlabs LB1630-A biconvex singlet with a 40 mm collimated beam at 555 nm and four fields to 2 degrees.</p>
       <p class="tally-name">RayCrafter</p><div class="tally"><div><b style="color:var(--ok)">16</b><span>matching</span></div><div><b style="color:var(--warn)">1</b><span>partial</span></div><div><b style="color:var(--bad)">2</b><span>failing</span></div></div></div>
     <div class="card"><h3><a href="designs/from_raycrafter/250mm_TL_achro_obj_at_infinity/HTML_summary/index.html">250 mm achromat, object at infinity</a></h3>
       <p>Thorlabs ACT508-250-A achromat with a 40 mm collimated beam at 555 nm and four fields to 2 degrees.</p>
       <p class="tally-name">RayCrafter</p><div class="tally"><div><b style="color:var(--ok)">18</b><span>matching</span></div><div><b style="color:var(--warn)">4</b><span>partial</span></div><div><b style="color:var(--bad)">0</b><span>failing</span></div></div></div>
-    <div class="card"><h3><a href="designs/from_raycrafter/4f_scan_system/HTML_summary/index.html">4f scan system (RayCrafter&#x27;s example)</a></h3>
-      <p>RayCrafter&#x27;s Help &gt; Examples &gt; 4f scan system: a scanner, a Plossl scan lens of two AC254-100-A and an ACT508-250-A tube lens turned round, with a 4 mm beam at 555 nm and fields 0, 2.5 and 5 degrees. The light leaves collimated.</p>
-      <p class="tally-name">RayCrafter</p><div class="tally"><div><b style="color:var(--ok)">14</b><span>matching</span></div><div><b style="color:var(--warn)">1</b><span>partial</span></div><div><b style="color:var(--bad)">0</b><span>failing</span></div></div></div>
-    <div class="card"><h3><a href="designs/from_raycrafter/Galilean_beam_expander/HTML_summary/index.html">Galilean beam expander</a></h3>
-      <p>LC1715 and LA1708 singlets (N-BK7), collimated in and out, with a 2.5 mm beam at 632.8 nm on axis.</p>
-      <p class="tally-name">RayCrafter</p><div class="tally"><div><b style="color:var(--ok)">11</b><span>matching</span></div><div><b style="color:var(--warn)">0</b><span>partial</span></div><div><b style="color:var(--bad)">0</b><span>failing</span></div></div></div>
-    <div class="card"><h3><a href="designs/from_raycrafter/Galilean_telescope/HTML_summary/index.html">Galilean telescope with an eye</a></h3>
-      <p>ACT508-300-A objective, LC2679 negative eyepiece and an ideal 17 mm eye lens, with a 50 mm beam at 555 nm and fields 0 and 1.5 degrees.</p>
-      <p class="tally-name">RayCrafter</p><div class="tally"><div><b style="color:var(--ok)">17</b><span>matching</span></div><div><b style="color:var(--warn)">3</b><span>partial</span></div><div><b style="color:var(--bad)">2</b><span>failing</span></div></div></div>
-    <div class="card"><h3><a href="designs/from_raycrafter/apodization_gaussian_filled_stop/HTML_summary/index.html">Gaussian beam filling a stop</a></h3>
-      <p>A Thorlabs LA1509 singlet (f = 100 mm) at 550 nm with an 11 mm stop in front, filled by a Gaussian beam (fill factor 1).</p>
-      <p class="tally-name">RayCrafter</p><div class="tally"><div><b style="color:var(--ok)">15</b><span>matching</span></div><div><b style="color:var(--warn)">3</b><span>partial</span></div><div><b style="color:var(--bad)">0</b><span>failing</span></div></div></div>
-    <div class="card"><h3><a href="designs/from_raycrafter/apodization_gaussian_no_stop/HTML_summary/index.html">Gaussian beam, no stop</a></h3>
-      <p>A Thorlabs LA1509 singlet (f = 100 mm) at 550 nm under a 14 mm Gaussian beam that fills its edge (fill factor 1).</p>
-      <p class="tally-name">RayCrafter</p><div class="tally"><div><b style="color:var(--ok)">17</b><span>matching</span></div><div><b style="color:var(--warn)">1</b><span>partial</span></div><div><b style="color:var(--bad)">0</b><span>failing</span></div></div></div>
-    <div class="card"><h3><a href="designs/from_raycrafter/apodization_gaussian_overfilled/HTML_summary/index.html">Gaussian beam overfilling its edge</a></h3>
-      <p>A Thorlabs LA1509 singlet (f = 100 mm) at 550 nm under a 14 mm beam cut from a Gaussian twice as wide (fill factor 2, written `GFAC 0.25 1`: it shows which number Zemax takes as the factor).</p>
-      <p class="tally-name">RayCrafter</p><div class="tally"><div><b style="color:var(--ok)">17</b><span>matching</span></div><div><b style="color:var(--warn)">1</b><span>partial</span></div><div><b style="color:var(--bad)">0</b><span>failing</span></div></div></div>
-    <div class="card"><h3><a href="designs/from_raycrafter/apodization_uniform/HTML_summary/index.html">Uniform beam, the contrast</a></h3>
-      <p>A Thorlabs LA1509 singlet (f = 100 mm) at 550 nm under a uniform 14 mm beam.</p>
-      <p class="tally-name">RayCrafter</p><div class="tally"><div><b style="color:var(--ok)">17</b><span>matching</span></div><div><b style="color:var(--warn)">1</b><span>partial</span></div><div><b style="color:var(--bad)">0</b><span>failing</span></div></div></div>
+  </div>
+  <h3 class="group">Aspheres</h3>
+  <div class="cards">
+    <div class="card"><h3><a href="designs/from_raycrafter/100mm_TL_asphere_obj_at_infinity/HTML_summary/index.html">100 mm asphere, object at infinity</a></h3>
+      <p>Thorlabs AL50100-A asphere with a 40 mm collimated beam at 555 nm and four fields to 2 degrees.</p>
+      <p class="tally-name">RayCrafter</p><div class="tally"><div><b style="color:var(--ok)">18</b><span>matching</span></div><div><b style="color:var(--warn)">4</b><span>partial</span></div><div><b style="color:var(--bad)">0</b><span>failing</span></div></div></div>
     <div class="card"><h3><a href="designs/from_raycrafter/asphere_ACL2520U/HTML_summary/index.html">Asphere ACL2520U</a></h3>
       <p>Thorlabs ACL2520U-A conic condenser, the right way round, under a collimated 18 mm beam at 587.6 nm, 0 and 1 degree, image at RayCrafter&#x27;s autofocus.</p>
       <p class="tally-name">RayCrafter</p><div class="tally"><div><b style="color:var(--ok)">10</b><span>matching</span></div><div><b style="color:var(--warn)">4</b><span>partial</span></div><div><b style="color:var(--bad)">10</b><span>failing</span></div></div></div>
@@ -154,18 +138,9 @@ and each one lists where it stands upstream in
     <div class="card"><h3><a href="designs/from_raycrafter/asphere_Edmund67248_flipped/HTML_summary/index.html">Asphere Edmund67248, turned round</a></h3>
       <p>Edmund 67248 (f/0.75), turned round, under a collimated 20 mm beam at 587.6 nm, 0 and 1 degree, image at RayCrafter&#x27;s autofocus.</p>
       <p class="tally-name">RayCrafter</p><div class="tally"><div><b style="color:var(--ok)">17</b><span>matching</span></div><div><b style="color:var(--warn)">0</b><span>partial</span></div><div><b style="color:var(--bad)">2</b><span>failing</span></div></div></div>
-    <div class="card"><h3><a href="designs/from_raycrafter/clipped_negative_lens/HTML_summary/index.html">Negative lens under a wide beam</a></h3>
-      <p>Thorlabs ACN127-020-A (12.7 mm) under a collimated 20 mm beam at 587.6 nm.</p>
-      <p class="tally-name">RayCrafter</p><div class="tally"><div><b style="color:var(--ok)">6</b><span>matching</span></div><div><b style="color:var(--warn)">0</b><span>partial</span></div><div><b style="color:var(--bad)">3</b><span>failing</span></div></div></div>
-    <div class="card"><h3><a href="designs/from_raycrafter/cut_cone_object_point/HTML_summary/index.html">Cut-cone object point: MTF</a></h3>
-      <p>An object point on axis, and one at 1 mm, each with an object-space NA of 0.04 at 555 nm, imaged by a Thorlabs AC254-100-A 400 mm away. The lens rim passes NA 0.0317, 79 % of the cone&#x27;s diameter. RayCrafter once gave the MTF the cutoff of the whole cone (raycrafter #142, #174).</p>
-      <p class="tally-name">RayCrafter</p><div class="tally"><div><b style="color:var(--ok)">10</b><span>matching</span></div><div><b style="color:var(--warn)">4</b><span>partial</span></div><div><b style="color:var(--bad)">3</b><span>failing</span></div></div></div>
-    <div class="card"><h3><a href="designs/from_raycrafter/finite_object_distortion/HTML_summary/index.html">Distortion of a finite object</a></h3>
-      <p>Two Thorlabs achromats imaging a finite object 95 mm away (object-space NA 0.05, 555 nm), object heights 0 to 5 mm.</p>
-      <p class="tally-name">RayCrafter</p><div class="tally"><div><b style="color:var(--ok)">10</b><span>matching</span></div><div><b style="color:var(--warn)">7</b><span>partial</span></div><div><b style="color:var(--bad)">1</b><span>failing</span></div></div></div>
-    <div class="card"><h3><a href="designs/from_raycrafter/finite_object_distortion_defocused/HTML_summary/index.html">Distortion of a finite object, defocused</a></h3>
-      <p>The finite-object system with the image 53.9 mm behind the last lens, 10 mm from the earlier design.</p>
-      <p class="tally-name">RayCrafter</p><div class="tally"><div><b style="color:var(--ok)">9</b><span>matching</span></div><div><b style="color:var(--warn)">2</b><span>partial</span></div><div><b style="color:var(--bad)">4</b><span>failing</span></div></div></div>
+  </div>
+  <h3 class="group">Folds</h3>
+  <div class="cards">
     <div class="card"><h3><a href="designs/from_raycrafter/fold_SMOD45/HTML_summary/index.html">SMOD4.5 folded, exported by RayCrafter</a></h3>
       <p>SMOD4.5 imported into RayCrafter with its fold mirror and exported again: five angles at 850 nm. The ideal objective is widened to 50 mm.</p>
       <p class="tally-name">RayCrafter</p><div class="tally"><div><b style="color:var(--ok)">19</b><span>matching</span></div><div><b style="color:var(--warn)">2</b><span>partial</span></div><div><b style="color:var(--bad)">3</b><span>failing</span></div></div></div>
@@ -187,6 +162,9 @@ and each one lists where it stands upstream in
     <div class="card"><h3><a href="designs/from_raycrafter/fold_twinkle_tube_lens/HTML_summary/index.html">TWINKLE tube lens, exported by RayCrafter</a></h3>
       <p>The TWINKLE tube lens imported into RayCrafter with its fold mirror and curved image and exported again: 0, 0.5 and 1 degree at 920 nm.</p>
       <p class="tally-name">RayCrafter</p><div class="tally"><div><b style="color:var(--ok)">24</b><span>matching</span></div><div><b style="color:var(--warn)">2</b><span>partial</span></div><div><b style="color:var(--bad)">0</b><span>failing</span></div></div></div>
+  </div>
+  <h3 class="group">Immersion: media and coverslips</h3>
+  <div class="cards">
     <div class="card"><h3><a href="designs/from_raycrafter/immersion_achromat_into_water/HTML_summary/index.html">Achromat focusing into water</a></h3>
       <p>A Thorlabs AC254-050-A with water from its back face to the image, under a collimated 10 mm beam at 550 nm.</p>
       <p class="tally-name">RayCrafter</p><div class="tally"><div><b style="color:var(--ok)">14</b><span>matching</span></div><div><b style="color:var(--warn)">4</b><span>partial</span></div><div><b style="color:var(--bad)">0</b><span>failing</span></div></div></div>
@@ -199,12 +177,48 @@ and each one lists where it stands upstream in
     <div class="card"><h3><a href="designs/from_raycrafter/immersion_object_under_coverslip/HTML_summary/index.html">Object in water under a coverslip</a></h3>
       <p>An object point in water (object-space NA 0.03 = n sin theta) under a 0.17 mm N-BK7 coverslip, imaged by a Thorlabs AC254-050-A at 550 nm.</p>
       <p class="tally-name">RayCrafter</p><div class="tally"><div><b style="color:var(--ok)">15</b><span>matching</span></div><div><b style="color:var(--warn)">3</b><span>partial</span></div><div><b style="color:var(--bad)">0</b><span>failing</span></div></div></div>
+  </div>
+  <h3 class="group">Apodization: Gaussian and uniform beams</h3>
+  <div class="cards">
+    <div class="card"><h3><a href="designs/from_raycrafter/apodization_gaussian_filled_stop/HTML_summary/index.html">Gaussian beam filling a stop</a></h3>
+      <p>A Thorlabs LA1509 singlet (f = 100 mm) at 550 nm with an 11 mm stop in front, filled by a Gaussian beam (fill factor 1).</p>
+      <p class="tally-name">RayCrafter</p><div class="tally"><div><b style="color:var(--ok)">15</b><span>matching</span></div><div><b style="color:var(--warn)">3</b><span>partial</span></div><div><b style="color:var(--bad)">0</b><span>failing</span></div></div></div>
+    <div class="card"><h3><a href="designs/from_raycrafter/apodization_gaussian_no_stop/HTML_summary/index.html">Gaussian beam, no stop</a></h3>
+      <p>A Thorlabs LA1509 singlet (f = 100 mm) at 550 nm under a 14 mm Gaussian beam that fills its edge (fill factor 1).</p>
+      <p class="tally-name">RayCrafter</p><div class="tally"><div><b style="color:var(--ok)">17</b><span>matching</span></div><div><b style="color:var(--warn)">1</b><span>partial</span></div><div><b style="color:var(--bad)">0</b><span>failing</span></div></div></div>
+    <div class="card"><h3><a href="designs/from_raycrafter/apodization_gaussian_overfilled/HTML_summary/index.html">Gaussian beam overfilling its edge</a></h3>
+      <p>A Thorlabs LA1509 singlet (f = 100 mm) at 550 nm under a 14 mm beam cut from a Gaussian twice as wide (fill factor 2, written `GFAC 0.25 1`: it shows which number Zemax takes as the factor).</p>
+      <p class="tally-name">RayCrafter</p><div class="tally"><div><b style="color:var(--ok)">17</b><span>matching</span></div><div><b style="color:var(--warn)">1</b><span>partial</span></div><div><b style="color:var(--bad)">0</b><span>failing</span></div></div></div>
+    <div class="card"><h3><a href="designs/from_raycrafter/apodization_uniform/HTML_summary/index.html">Uniform beam, the contrast</a></h3>
+      <p>A Thorlabs LA1509 singlet (f = 100 mm) at 550 nm under a uniform 14 mm beam.</p>
+      <p class="tally-name">RayCrafter</p><div class="tally"><div><b style="color:var(--ok)">17</b><span>matching</span></div><div><b style="color:var(--warn)">1</b><span>partial</span></div><div><b style="color:var(--bad)">0</b><span>failing</span></div></div></div>
+  </div>
+  <h3 class="group">Telescopes and afocal systems</h3>
+  <div class="cards">
+    <div class="card"><h3><a href="designs/from_raycrafter/4f_scan_system/HTML_summary/index.html">4f scan system (RayCrafter&#x27;s example)</a></h3>
+      <p>RayCrafter&#x27;s Help &gt; Examples &gt; 4f scan system: a scanner, a Plossl scan lens of two AC254-100-A and an ACT508-250-A tube lens turned round, with a 4 mm beam at 555 nm and fields 0, 2.5 and 5 degrees. The light leaves collimated.</p>
+      <p class="tally-name">RayCrafter</p><div class="tally"><div><b style="color:var(--ok)">14</b><span>matching</span></div><div><b style="color:var(--warn)">1</b><span>partial</span></div><div><b style="color:var(--bad)">0</b><span>failing</span></div></div></div>
+    <div class="card"><h3><a href="designs/from_raycrafter/Galilean_beam_expander/HTML_summary/index.html">Galilean beam expander</a></h3>
+      <p>LC1715 and LA1708 singlets (N-BK7), collimated in and out, with a 2.5 mm beam at 632.8 nm on axis.</p>
+      <p class="tally-name">RayCrafter</p><div class="tally"><div><b style="color:var(--ok)">11</b><span>matching</span></div><div><b style="color:var(--warn)">0</b><span>partial</span></div><div><b style="color:var(--bad)">0</b><span>failing</span></div></div></div>
+    <div class="card"><h3><a href="designs/from_raycrafter/Galilean_telescope/HTML_summary/index.html">Galilean telescope with an eye</a></h3>
+      <p>ACT508-300-A objective, LC2679 negative eyepiece and an ideal 17 mm eye lens, with a 50 mm beam at 555 nm and fields 0 and 1.5 degrees.</p>
+      <p class="tally-name">RayCrafter</p><div class="tally"><div><b style="color:var(--ok)">17</b><span>matching</span></div><div><b style="color:var(--warn)">3</b><span>partial</span></div><div><b style="color:var(--bad)">2</b><span>failing</span></div></div></div>
     <div class="card"><h3><a href="designs/from_raycrafter/keplerian_telescope/HTML_summary/index.html">Keplerian telescope with an eye</a></h3>
       <p>ACT508-300-A objective, AC254-030-A eyepiece and an ideal 17 mm eye lens, with a 50 mm beam at 555 nm and fields 0 and 1.5 degrees.</p>
       <p class="tally-name">RayCrafter</p><div class="tally"><div><b style="color:var(--ok)">17</b><span>matching</span></div><div><b style="color:var(--warn)">3</b><span>partial</span></div><div><b style="color:var(--bad)">2</b><span>failing</span></div></div></div>
     <div class="card"><h3><a href="designs/from_raycrafter/keplerian_telescope_no_eye/HTML_summary/index.html">Keplerian telescope without an eye</a></h3>
       <p>ACT508-300-A objective and AC254-030-A eyepiece, collimated in and out, with a 50 mm beam at 555 nm and fields 0 and 1.5 degrees.</p>
       <p class="tally-name">RayCrafter</p><div class="tally"><div><b style="color:var(--ok)">11</b><span>matching</span></div><div><b style="color:var(--warn)">2</b><span>partial</span></div><div><b style="color:var(--bad)">2</b><span>failing</span></div></div></div>
+  </div>
+  <h3 class="group">Finite objects and distortion</h3>
+  <div class="cards">
+    <div class="card"><h3><a href="designs/from_raycrafter/finite_object_distortion/HTML_summary/index.html">Distortion of a finite object</a></h3>
+      <p>Two Thorlabs achromats imaging a finite object 95 mm away (object-space NA 0.05, 555 nm), object heights 0 to 5 mm.</p>
+      <p class="tally-name">RayCrafter</p><div class="tally"><div><b style="color:var(--ok)">10</b><span>matching</span></div><div><b style="color:var(--warn)">7</b><span>partial</span></div><div><b style="color:var(--bad)">1</b><span>failing</span></div></div></div>
+    <div class="card"><h3><a href="designs/from_raycrafter/finite_object_distortion_defocused/HTML_summary/index.html">Distortion of a finite object, defocused</a></h3>
+      <p>The finite-object system with the image 53.9 mm behind the last lens, 10 mm from the earlier design.</p>
+      <p class="tally-name">RayCrafter</p><div class="tally"><div><b style="color:var(--ok)">9</b><span>matching</span></div><div><b style="color:var(--warn)">2</b><span>partial</span></div><div><b style="color:var(--bad)">4</b><span>failing</span></div></div></div>
     <div class="card"><h3><a href="designs/from_raycrafter/objective_at_infinity_AC254-050-A/HTML_summary/index.html">AC254-050-A as an objective at infinity</a></h3>
       <p>A Thorlabs AC254-050-A turned to work as an objective: the object on its front focal plane (555 nm), an 8 mm stop 0.5 mm behind it that the fields fill, object heights 0, 1.5 and 3 mm. Every point leaves collimated.</p>
       <p class="tally-name">RayCrafter</p><div class="tally"><div><b style="color:var(--ok)">11</b><span>matching</span></div><div><b style="color:var(--warn)">2</b><span>partial</span></div><div><b style="color:var(--bad)">0</b><span>failing</span></div></div></div>
@@ -214,6 +228,15 @@ and each one lists where it stands upstream in
     <div class="card"><h3><a href="designs/from_raycrafter/simple_paraxial_microscope/HTML_summary/index.html">Ideal-lens microscope</a></h3>
       <p>Ideal 10 mm objective and 200 mm tube lens, object points at 0, 0.5 and 1 mm, NA 0.25, 555 nm: 20x.</p>
       <p class="tally-name">RayCrafter</p><div class="tally"><div><b style="color:var(--ok)">13</b><span>matching</span></div><div><b style="color:var(--warn)">3</b><span>partial</span></div><div><b style="color:var(--bad)">1</b><span>failing</span></div></div></div>
+  </div>
+  <h3 class="group">Stops and clipping</h3>
+  <div class="cards">
+    <div class="card"><h3><a href="designs/from_raycrafter/clipped_negative_lens/HTML_summary/index.html">Negative lens under a wide beam</a></h3>
+      <p>Thorlabs ACN127-020-A (12.7 mm) under a collimated 20 mm beam at 587.6 nm.</p>
+      <p class="tally-name">RayCrafter</p><div class="tally"><div><b style="color:var(--ok)">6</b><span>matching</span></div><div><b style="color:var(--warn)">0</b><span>partial</span></div><div><b style="color:var(--bad)">3</b><span>failing</span></div></div></div>
+    <div class="card"><h3><a href="designs/from_raycrafter/cut_cone_object_point/HTML_summary/index.html">Cut-cone object point: MTF</a></h3>
+      <p>An object point on axis, and one at 1 mm, each with an object-space NA of 0.04 at 555 nm, imaged by a Thorlabs AC254-100-A 400 mm away. The lens rim passes NA 0.0317, 79 % of the cone&#x27;s diameter. RayCrafter once gave the MTF the cutoff of the whole cone (raycrafter #142, #174).</p>
+      <p class="tally-name">RayCrafter</p><div class="tally"><div><b style="color:var(--ok)">10</b><span>matching</span></div><div><b style="color:var(--warn)">4</b><span>partial</span></div><div><b style="color:var(--bad)">3</b><span>failing</span></div></div></div>
     <div class="card"><h3><a href="designs/from_raycrafter/stopped_down_beam_focus/HTML_summary/index.html">Stopped-down beam: autofocus</a></h3>
       <p>A 10 mm beam at 555 nm cut to 1.001 mm by an aperture 5 mm in front of an ideal 50 mm lens, with the image plane 10 mm behind the focus. RayCrafter&#x27;s autofocus once sent it 1 mm behind the lens (raycrafter #129).</p>
       <p class="tally-name">RayCrafter</p><div class="tally"><div><b style="color:var(--ok)">8</b><span>matching</span></div><div><b style="color:var(--warn)">0</b><span>partial</span></div><div><b style="color:var(--bad)">0</b><span>failing</span></div></div></div>

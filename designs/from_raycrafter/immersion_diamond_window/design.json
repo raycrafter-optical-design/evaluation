@@ -1,5 +1,6 @@
 {
  "name": "immersion_diamond_window",
+ "group": "immersion",
  "title": "Custom medium and a diamond window",
  "summary": "A Thorlabs AC254-100-A, a custom medium (n_d 1.45, V_d 60) up to a 3 mm diamond window, then air to the image, under a collimated 8 mm beam at 550 nm.",
  "tests": "A custom medium and diamond written as model glasses.",

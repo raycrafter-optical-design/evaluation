@@ -1,5 +1,6 @@
 {
  "name": "250mm_TL_achro_obj_at_infinity",
+ "group": "singlets_achromats",
  "title": "250 mm achromat, object at infinity",
  "summary": "Thorlabs ACT508-250-A achromat with a 40 mm collimated beam at 555 nm and four fields to 2 degrees.",
  "raycrafter_project": "250mm_TL_achro_obj_at_infinity.raycrafter",
