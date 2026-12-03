@@ -224,6 +224,19 @@ def test_a_design_that_cannot_be_loaded_does_not_stop_the_others(monkeypatch):
     assert stopped == ["stale"]
 
 
+def test_an_afocal_chief_ray_is_compared_on_the_image_surface():
+    # objective_at_infinity_ideal, field 3: the trace ends on the exit pupil 50 mm before the
+    # image, on the axis; carried on, it reaches the operands' -2.5 mm (raycrafter #203).
+    cosine = 1 / math.sqrt(1 + 0.05**2)  # the ray leaves at tan(angle) = 2.5 mm / 50 mm
+    ray = {"X": 0.0, "Y": -4.4e-16, "Z": -50.0, "L": 0.0, "M": -0.05 * cosine, "N": cosine}
+    numbers = {"chief_x_mm": 0.0, "chief_y_mm": -2.5}
+    run = reference.Run(None, None, None, exported_settings())
+    reference.check_same_ray(run, "field 3", numbers, [ray], afocal=True)
+    assert run.warnings == []
+    reference.check_same_ray(run, "field 3", numbers, [ray], afocal=False)  # Z is then a sag
+    assert len(run.warnings) == 1
+
+
 def test_settings_may_differ_by_field_and_skip_analyses():
     sampling = exported_settings()["sampling"] | {
         "huygens_image_delta_um": [0.25, 3.0],

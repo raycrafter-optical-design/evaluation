@@ -26,6 +26,7 @@ from evaluation_tools.from_raycrafter.compare_zemax import (
     ZEMAX,
     Comparison,
     compare_prescription,
+    directions_before_image,
     glass_indices,
     plain,
     rays_on_image,
@@ -48,13 +49,16 @@ def ring_weights(px: np.ndarray, py: np.ndarray) -> np.ndarray:
     return np.where(radius > radius.max() - 1e-9, 0.5, 1.0)
 
 
-def ray_statistics(rays: dict[str, np.ndarray]) -> dict[str, float]:
+def ray_statistics(rays: dict[str, np.ndarray], system: dict) -> dict[str, float]:
     """What Zemax's rays that get through say about the light behind the last surface.
 
     Parameters
     ----------
     rays : dict of numpy.ndarray
         The columns of one field's rays (``zemax_reference.rays_by``).
+    system : dict
+        Zemax's ``system.json``: the media either side of the image, for the rays' directions
+        in front of it (``directions_before_image``).
 
     Returns
     -------
@@ -75,9 +79,9 @@ def ray_statistics(rays: dict[str, np.ndarray]) -> dict[str, float]:
 
     x, y = rays_on_image(kept)
     x, y = x - mean(x), y - mean(y)
-    slope_x, slope_y = kept["L"] / kept["N"], kept["M"] / kept["N"]
+    directions = directions_before_image(kept, system)
+    slope_x, slope_y = directions[:, 0] / directions[:, 2], directions[:, 1] / directions[:, 2]
     slope_x, slope_y = slope_x - mean(slope_x), slope_y - mean(slope_y)
-    directions = np.column_stack([kept["L"], kept["M"], kept["N"]])
     along = np.average(directions, axis=0, weights=weights)
     sines = np.linalg.norm(np.cross(directions, along / np.linalg.norm(along)), axis=1)
     spread = mean(slope_x**2 + slope_y**2)
@@ -97,7 +101,7 @@ class CutBeamComparison(Comparison):
     def __init__(self, design_dir: Path, settings: dict[str, Any]) -> None:
         super().__init__(design_dir)
         self.settings = settings
-        self.theirs = ray_statistics(self.rays[self.numbers[0]["field"]])
+        self.theirs = ray_statistics(self.rays[self.numbers[0]["field"]], self.system)
 
     def results(self) -> dict[str, Any]:
         """Every number, beside Zemax's."""

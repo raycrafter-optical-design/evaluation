@@ -131,6 +131,56 @@ stop differs. It is no longer skipped.
 **Why:** PR #61 skipped it, saying Zemax has no value of its own, which hid an 11.0 (a diameter)
 where Zemax read 5.5. The stop size decides what a Gaussian fill factor means (raycrafter #140).
 
+## 2026-12-03: The galvo scan as authored is compared, now that RayCrafter imports it
+**Decision:** where RayCrafter imports a design's tilted galvo (raycrafter #168, pin 9dc0701),
+each galvo angle's beam is compared with Zemax's configuration at that angle on the file's own
+image, and these rows come first. A refused import, or beams that cannot be paired, is a Fail.
+**Why:** the refusal was the page's only as-authored RayCrafter result; dropping it without a
+comparison in its place would have hidden the file as authored.
+
+## 2026-12-03: Zemax's pictures of a straight design: side and oblique views only
+**Decision:** a design that is not folded shows Zemax's side and oblique views under RayCrafter's
+ray diagram. **Why:** the end and top views of a system symmetric about its axis add nothing.
+
+## 2026-12-03: Zemax's ray slopes in a medium are made geometric before comparing
+**Decision:** Zemax's L and M at the image are divided by the image-space index before slopes
+are taken. **Why:** Zemax gives optical direction cosines (n times the geometric ones); its own
+ray heights in water give RayCrafter's slope to 2e-7, its L/N is 1.337 times larger.
+
+## 2026-12-03: An objective at infinity is scored by its focal length
+**Decision:** an afocal design whose fields are object points gets a focal-length row, not an
+angular-magnification row. **Why:** no beam comes in, so there is no angular magnification
+(RayCrafter gives NaN); the focal length agrees exactly in both programs.
+
+## 2026-12-03: With Float By Stop Size, Zemax's rim ring is left out of the light-through share
+**Decision:** only for that aperture type. **Why:** the rim is aimed exactly at the stop's edge,
+where rounding decides; with another aperture type a real aperture between the last two rings
+would show only on the rim, so it still counts.
+
+## 2026-12-03: The as-authored galvo scan is scored on where the chief ray lands, and never re-paired
+**Decision:** beams are paired with galvo angles in order of angle only; if a pair reaches opposite
+sides of the axis the scan is a Fail, not turned round. A row compares the chief ray's x and y.
+**Why:** turning the pairing round to fit, with only distances from the axis compared, would hide a
+scan turned the wrong way. The x-y row shows TWINKLE's lost scan bow (1.92 mm), which the distance
+row cannot.
+**Supersedes:** in part, 2026-12-03 "The galvo scan as authored is compared".
+
+## 2026-12-03: Zemax's ray directions at the image are after the image surface
+**Decision:** the refraction into the image surface's own material is undone by Snell's law at
+that surface (flat or spherical) before slopes are taken, here and in `cut_beam`. An afocal design
+whose image space is not the image surface's material is refused until it is checked in Zemax.
+**Why:** a review found the "n times geometric" reading right only for a flat image in air, which
+is every file so far (results unchanged); a curved image in water would have been wrong.
+**Supersedes:** 2026-12-03 "Zemax's ray slopes in a medium are made geometric before comparing".
+
+## 2026-12-03: Zemax's rim ring counts again in the light-through share
+**Decision:** the Float By Stop Size exclusion is removed; objective_at_infinity_AC254-050-A
+fails again. **Why:** it was not rounding. The export has ray aiming off, so Zemax aims at the
+paraxial pupil and its rim rays reach 4.0103 mm on a 4.0 mm stop, while RayCrafter fills the stop
+exactly. The export must make Zemax do what RayCrafter does; RayCrafter should re-export.
+**Supersedes:** 2026-12-03 "With Float By Stop Size, Zemax's rim ring is left out of the
+light-through share".
+
 ## 2026-12-03: Agents may file RayCrafter issues themselves
 **Decision:** agents file RayCrafter issues and comments directly; Optiland and other outside
 projects are still filed only by the human coder. **Why:** RayCrafter is our own project, so a

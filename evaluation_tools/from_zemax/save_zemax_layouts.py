@@ -7,7 +7,7 @@
 Run by a person on the Windows PC that has OpticStudio 2024 R1 or later::
 
     uv run save_zemax_layouts.py fold_one_up fold_periscope
-    uv run save_zemax_layouts.py            # every folded design made in RayCrafter
+    uv run save_zemax_layouts.py            # every folded design made in RayCrafter (name others)
 
 Writes ``Zemax_layouts/`` in each design's folder: one ``.png`` per view and ``layouts.json``,
 which records the file drawn, the views saved and what Zemax holds as each mirror's

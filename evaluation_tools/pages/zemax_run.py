@@ -510,21 +510,14 @@ def seidel_rows(field_systems: list[dict]) -> list[dict]:
 # --------------------------------------------------------------------- RayCrafter ---
 def raycrafter_rows(results: dict, optiland: dict, system: str = "") -> list[dict]:
     """The verdict rows of RayCrafter, for whichever systems it was compared on; or, with
-    ``system``, for that system with fields alone."""
+    ``system``, for that system with fields alone. The galvo scan of the file as authored is
+    not among them: it is shown apart, first (``authored_galvo_rows``)."""
     alone = bool(system)
     system = system or next(
         name for name in ("field_sweep_flat_image", "own_fields") if name in results
     )
     sweep = results[system]
     rows: list[dict] = []
-    if results.get("as_authored_import_refused") and not alone:
-        rows.append(
-            failed(
-                IMPORT_AS_AUTHORED,
-                "refused",
-                results["as_authored_import_refused"],
-            )
-        )
     if "as_authored_flat_image" in results and not alone:
         rows += galvo_rows(results["as_authored_flat_image"]["angles"])
     rows += [
@@ -659,8 +652,52 @@ def raycrafter_distortion_rows(sweep: dict) -> list[dict]:
     ]
 
 
-def galvo_rows(angles: list[dict]) -> list[dict]:
-    """RayCrafter's rows for the galvo scan, given equivalent beams."""
+def authored_galvo_rows(results: dict) -> list[dict]:
+    """RayCrafter's rows for the galvo scan of the file as authored: failing if its import
+    refused the file or its beams could not be paired with the galvo angles; none if the
+    design has no such scan."""
+    if results.get("as_authored_import_refused"):
+        return [failed(IMPORT_AS_AUTHORED, "refused", results["as_authored_import_refused"])]
+    authored = results.get("as_authored", {})
+    if "not_compared" in authored:
+        return [failed(IMPORT_AS_AUTHORED, "not compared", authored["not_compared"])]
+    if "angles" not in authored:
+        return []
+    label = "As authored: galvo scan"
+    rows = galvo_rows(
+        authored["angles"],
+        label,
+        "The file as authored: each galvo angle imported as a beam, on the curved image",
+    )
+    if all("chief_position_mm" in angle for angle in authored["angles"]):
+        # Where the chief ray lands, x and y, not only how far from the axis: a scan turned
+        # about the axis, or a bow of the scan line that is lost, shows here.
+        rows.insert(1, chief_position_row(authored["angles"], label))
+    return rows
+
+
+def chief_position_row(angles: list[dict], label: str) -> dict:
+    """The largest distance between RayCrafter's and Zemax's chief ray on the image, over the
+    galvo angles."""
+    distances_mm = [
+        math.dist(angle["chief_position_mm"]["raycrafter"], angle["chief_position_mm"]["zemax"])
+        for angle in angles
+    ]
+    return row(
+        f"{label}: where the chief ray lands (x and y)",
+        largest(distances_mm),
+        tolerances.RAY_POSITION,
+        "Distance between the two programs' chief rays on the image",
+    )
+
+
+def galvo_rows(
+    angles: list[dict],
+    label: str = "Galvo scan",
+    note: str = "Beams at the equivalent angles",
+) -> list[dict]:
+    """RayCrafter's rows for a galvo scan, each galvo angle beside Zemax's: by default the
+    scan on a flat image, given equivalent beams."""
 
     def pair(key: str) -> tuple[list[float], list[float]]:
         return [angle[key]["raycrafter"] for angle in angles], [
@@ -669,18 +706,18 @@ def galvo_rows(angles: list[dict]) -> list[dict]:
 
     return [
         row(
-            "Galvo scan: distance of the chief ray from the axis",
+            f"{label}: distance of the chief ray from the axis",
             worst_absolute(*pair("chief_distance_from_axis_mm")),
             tolerances.RAY_POSITION,
-            "Beams at the equivalent angles",
+            note,
         ),
         row(
-            "Galvo scan: RMS spot",
+            f"{label}: RMS spot",
             worst_relative_percent(*pair("rms_spot_mm"), skip_missing=True),
             tolerances.RMS_SPOT,
         ),
         row(
-            "Galvo scan: RMS wavefront",
+            f"{label}: RMS wavefront",
             worst_absolute(*pair("rms_wavefront_waves")),
             tolerances.WAVES,
         ),
@@ -874,46 +911,53 @@ def raycrafter_html(
             "at the top of the page).</p>\n</section>",
             [],
         )
-    rows = zemax_run_cases.with_notes(raycrafter_rows(raycrafter, optiland), row_notes or {})
+    # The file as authored comes first, apart from any adjusted system: its galvo scan, and
+    # its curved image where it has one. Notes are checked against every row at once.
+    galvo_count = len(authored_galvo_rows(raycrafter))
+    noted = zemax_run_cases.with_notes(
+        authored_galvo_rows(raycrafter) + raycrafter_rows(raycrafter, optiland), row_notes or {}
+    )
+    authored_rows, rows = noted[:galvo_count], noted[galvo_count:]
     curved_rows = (
         raycrafter_curved.labelled(raycrafter_rows(raycrafter, optiland, CURVED))
         if CURVED in raycrafter
         else []
     )
-    if curved_rows:  # the refusal is of the file as authored: it belongs above, with the curve
-        refused = [entry for entry in rows if entry["label"] == IMPORT_AS_AUTHORED]
-        curved_rows = refused + curved_rows
-        rows = [entry for entry in rows if entry not in refused]
-    curved = (
-        raycrafter_curved.section_html(
-            raycrafter, curved_rows, table_html(curved_rows), figure_html
+    if curved_rows:
+        authored_rows += curved_rows
+        authored = raycrafter_curved.section_html(
+            raycrafter, authored_rows, table_html(authored_rows), figure_html
         )
-        if curved_rows
-        else ""
-    )
+    elif authored_rows:
+        authored = f"  <h3>The file as authored</h3>\n{table_html(authored_rows)}\n"
+    else:
+        authored = ""
     flat_heading = (
-        "\n  <h3>With the image made flat (not the file as authored)</h3>" if curved else ""
+        "\n  <h3>With the image made flat (not the file as authored)</h3>" if curved_rows else ""
     )
     commit = raycrafter["versions"]["raycrafter_commit"]
     link = f"https://github.com/raycrafter-optical-design/raycrafter/commit/{commit}"
-    galvo = (
-        " Its import refuses a tilted galvo (raycrafter #168), so for the galvo scan it is given "
-        "ordinary beams at the equivalent angles."
-        if "as_authored_flat_image" in raycrafter
-        else ""
-    )
+    galvo = ""
+    if "as_authored_flat_image" in raycrafter:
+        galvo = (
+            " Its import refuses a tilted galvo (raycrafter #168), so for the galvo scan it is "
+            "given ordinary beams at the equivalent angles."
+            if raycrafter.get("as_authored_import_refused")
+            else " Here, as an extra comparison, the galvo scan is given ordinary beams at the "
+            "equivalent angles; the scan of the file as authored is above."
+        )
     notes = "".join(f"<li>{html.escape(n)}</li>" for n in raycrafter["import_notes"])
     return (
         f"""<section id="verdict-raycrafter">
   <h2>RayCrafter against Zemax</h2>
   <div class="callout warn"><strong class="h">This is RayCrafter's development branch</strong>
   <p>Tested at commit <a href="{link}">{commit[:8]}</a> of <code>dev</code>, not the release on PyPI.</p></div>
-{curved}{flat_heading}
+{authored}{flat_heading}
   <p>The rows below are on a system with a flat image.{galvo}</p>
 {table_html(rows)}
   <details><summary>What RayCrafter said when it imported the file</summary><ul>{notes}</ul></details>
 </section>""",
-        curved_rows + rows,
+        authored_rows + rows,
     )
 
 

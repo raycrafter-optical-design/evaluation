@@ -1,0 +1,220 @@
+{
+ "versions": {
+  "optiland": "0.6.3",
+  "raycrafter": "0.0.9.dev39+ge04508609",
+  "raycrafter_commit": "e045086093d700e6da6a97e9cc454fa7265f1200",
+  "zospy": "2.2.0",
+  "opticstudio": "24.1.3"
+ },
+ "raycrafter_branch": "dev (not the release on PyPI)",
+ "zemax_run": "2026-12-03",
+ "zemax_warnings": [],
+ "zemax_failed_steps": [],
+ "zmx_sha256": "32826f7aac8b591e7ad59cfc429bc58ad65de2e9717cb35935cae7c5ce6fab60",
+ "field_unit": "deg",
+ "afocal": false,
+ "prescription": {
+  "surfaces": [
+   {
+    "surface": 2,
+    "type": "Standard",
+    "is_stop": false,
+    "zemax_index": 1.5185223876207927,
+    "zemax_catalogue": "SCHOTT.AGF",
+    "zemax_radius_mm": 51.510000000000005,
+    "radius_mm": 51.510000000000005,
+    "thickness_mm": 3.59,
+    "material": "N-BK7",
+    "conic": 0.0,
+    "semi_diameter_mm": 12.7
+   },
+   {
+    "surface": 3,
+    "type": "Standard",
+    "is_stop": false,
+    "zemax_index": 1.0,
+    "zemax_catalogue": "AMTIR.AGF",
+    "zemax_radius_mm": null,
+    "radius_mm": null,
+    "thickness_mm": 96.68342515166395,
+    "material": "",
+    "conic": 0.0,
+    "semi_diameter_mm": 12.7
+   }
+  ],
+  "glasses_agree": true,
+  "curvature_worst_difference_per_mm": 0.0,
+  "thickness_worst_difference_mm": 0.0,
+  "conic_worst_difference": 0.0,
+  "semi_diameter_worst_difference_mm": 0.0
+ },
+ "glasses": [
+  {
+   "glass": "N-BK7",
+   "zemax": 1.5185223876207927,
+   "raycrafter": 1.5185223876207927
+  }
+ ],
+ "first_order": {
+  "effective_focal_length_mm": {
+   "zemax": 99.33997302671999,
+   "raycrafter": 99.33997302672002
+  },
+  "f_number": {
+   "zemax": 7.0957123590514275,
+   "raycrafter": 7.09571235905143
+  }
+ },
+ "fields": [
+  {
+   "field": 0.0,
+   "rays_paired": true,
+   "rays_stopped": {
+    "points": 19,
+    "zemax": 0,
+    "raycrafter": 0,
+    "differ": 0,
+    "zemax_all_traced": 0
+   },
+   "chief_ray_mm": {
+    "zemax": 0.0,
+    "raycrafter": 0.0
+   },
+   "light_through": {
+    "zemax_rays_through": 1261,
+    "zemax_rays_traced": 1261,
+    "raycrafter_pattern_rays_through": 127,
+    "raycrafter_pattern_size": 127,
+    "raycrafter_pattern_refitted": false
+   },
+   "rays_compared": 19,
+   "ray_position_worst_difference_mm": 2.5121479338940403e-15,
+   "ray_slope_worst_difference": 7.632783294297951e-17,
+   "rms_spot_mm": {
+    "zemax": 0.0056623758404252275,
+    "raycrafter": 0.005662375840424936
+   },
+   "zemax_own_rays_rms_spot_mm": 0.0072373396122047216,
+   "zemax_ray_rings": 20,
+   "raycrafter_fine_rms_spot_mm": 0.00566237582889873,
+   "raycrafter_fine_rms_pattern": "quadrature",
+   "ray_fan_worst_difference_mm": 5.329070518200751e-15,
+   "through_focus": {
+    "offset_mm": [
+     -0.48,
+     -0.43999999999999995,
+     -0.4,
+     -0.36,
+     -0.31999999999999995,
+     -0.28,
+     -0.24,
+     -0.19999999999999996,
+     -0.16000000000000003,
+     -0.12,
+     -0.07999999999999996,
+     -0.040000000000000036,
+     0.0,
+     0.040000000000000036,
+     0.08000000000000007,
+     0.1200000000000001,
+     0.15999999999999992,
+     0.19999999999999996,
+     0.24,
+     0.28,
+     0.32000000000000006,
+     0.3600000000000001,
+     0.40000000000000013,
+     0.43999999999999995,
+     0.48
+    ],
+    "zemax_mm": [
+     0.020705475387399017,
+     0.019114450527843656,
+     0.01753615731022628,
+     0.01597436989996846,
+     0.014434447009062799,
+     0.012924206493177501,
+     0.011455394046628707,
+     0.010046197206565518,
+     0.0087255481276122,
+     0.007540118580351586,
+     0.006563586866085845,
+     0.005900596847435118,
+     0.005662375828896733,
+     0.005900596848099253,
+     0.006563586867280217,
+     0.007540118581910972,
+     0.008725548129408891,
+     0.010046197208516214,
+     0.011455394048681844,
+     0.012924206495300109,
+     0.014434447011234945,
+     0.015974369902176423,
+     0.017536157312461262,
+     0.019114450530099015,
+     0.020705475389670637
+    ],
+    "raycrafter_mm": [
+     0.020705494965868973,
+     0.019114487487688948,
+     0.017536157315146413,
+     0.015974433576076613,
+     0.01443450380940898,
+     0.012924287280352753,
+     0.011455565515718557,
+     0.010046197214074078,
+     0.008725939427708664,
+     0.007540515565263664,
+     0.006564204255107683,
+     0.005901853092583231,
+     0.005662375840424963,
+     0.005901853092582685,
+     0.006564204255106722,
+     0.00754051556526239,
+     0.008725939427707196,
+     0.010046197214072487,
+     0.011455565515716883,
+     0.012924287280351025,
+     0.014434503809407216,
+     0.01597443357607482,
+     0.017536157315144595,
+     0.01911448748768711,
+     0.020705494965867124
+    ]
+   },
+   "rms_wavefront_waves": {
+    "zemax": 0.10419156848719038,
+    "raycrafter": 0.11043433830585397
+   },
+   "strehl": {
+    "zemax": 0.646,
+    "raycrafter": 0.6442295159035079
+   },
+   "mtf": {
+    "tangential": 0.0016810042748530707,
+    "frequencies_compared": 100,
+    "sagittal": 0.0016810042748531262,
+    "cutoff_per_mm": {
+     "zemax": 255.31638061480368,
+     "raycrafter": 257.81003705588705
+    }
+   },
+   "all_wavelengths_mtf": {
+    "tangential": 0.0016810042748530707,
+    "frequencies_compared": 100,
+    "sagittal": 0.0016810042748531262,
+    "cutoff_per_mm": {
+     "zemax": 255.31638061480368,
+     "raycrafter": 257.81003705588705
+    }
+   }
+  }
+ ],
+ "figs": {
+  "layout": "figs/layout.png",
+  "spots": "figs/spots.png",
+  "ray_differences": "figs/ray_differences.png",
+  "mtf_field_1": "figs/mtf_field_1.png",
+  "colour_mtf_field_1": "figs/colour_mtf_field_1.png"
+ }
+}

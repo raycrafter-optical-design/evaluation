@@ -5,7 +5,7 @@ import json
 from evaluation_tools.from_raycrafter import folds
 from evaluation_tools.from_raycrafter.export_record import fingerprint
 from evaluation_tools.pages.raycrafter_page import mirror_rows
-from evaluation_tools.pages.raycrafter_sections import zemax_layouts_html
+from evaluation_tools.pages.raycrafter_sections import straight_layout_html, zemax_layouts_html
 from tests.test_unit.test_folds import PROJECT, folded_system
 
 FIGS = {"figs": {"layout_3d": "x.png"}}
@@ -108,6 +108,25 @@ def test_only_the_saved_views_are_shown(tmp_path) -> None:
     assert "view_x0_y0.png" in html_text
     assert "view_oblique.png" not in html_text
     assert "views not saved" in html_text
+
+
+def test_a_straight_design_shows_zemaxs_side_and_oblique_views(tmp_path) -> None:
+    zmx = tmp_path / "a.zmx"
+    zmx.write_text("same\n", encoding="utf-8")
+    views = ["view_x0_y0", "view_x0_y90", "view_x90_y0", "view_oblique"]
+    write_layouts(tmp_path, {"zmx": "a.zmx", "zmx_sha256": fingerprint(zmx), "views_saved": views})
+    for name in views:
+        (tmp_path / folds.LAYOUTS_FOLDER / f"{name}.png").write_bytes(b"png")
+
+    html_text = straight_layout_html(tmp_path)
+
+    assert "view_x0_y0.png" in html_text and "view_oblique.png" in html_text
+    assert "view_x0_y90.png" not in html_text and "view_x90_y0.png" not in html_text
+    assert zemax_layouts_html(tmp_path, {"figs": {}}) == ""  # not the folded section as well
+
+
+def test_a_straight_design_without_pictures_has_no_section(tmp_path) -> None:
+    assert straight_layout_html(tmp_path) == ""
 
 
 def test_a_gap_the_exporter_put_on_the_mirror_goes_to_the_surface_in_front() -> None:

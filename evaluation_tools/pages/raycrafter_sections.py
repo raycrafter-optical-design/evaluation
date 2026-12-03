@@ -59,9 +59,52 @@ def not_working_html(design: dict, rows: list[dict]) -> str:
     )
 
 
+# The views worth showing of a design that is not folded: from the end and from above, a
+# system that is the same all round its axis gives circles, or the side view again.
+STRAIGHT_VIEWS = ("view_x0_y0", "view_oblique")
+
+
+def straight_layout_html(design_dir: Path) -> str:
+    """Zemax's pictures of a design that is not folded, from the side and obliquely, to set
+    beside RayCrafter's ray diagram; empty if there are none.
+
+    Pictures of another export are never shown: a note says so instead.
+    """
+    problem = layouts_problem(design_dir)
+    if problem == MISSING_LAYOUTS:
+        return ""
+    if problem:
+        return f"""<section id="zemax-layout">
+  <h2>Zemax's layout</h2>
+  <div class="callout"><strong class="h">Zemax's pictures not shown</strong>
+  <p>{html.escape(problem)} ({RECORD_FILE}). Run <code>save_zemax_layouts.py</code> again.</p></div>
+</section>
+
+"""
+    layouts = zemax_layouts(design_dir)
+    views = [
+        figure_html(LAYOUTS_FOLDER, f"{name}.png", VIEW_CAPTIONS[name])
+        for name in STRAIGHT_VIEWS
+        if name in layouts.get("views_saved", VIEW_CAPTIONS)
+        and (design_dir / LAYOUTS_FOLDER / f"{name}.png").is_file()
+    ]
+    if not views:
+        return ""
+    return f"""<section id="zemax-layout">
+  <h2>Zemax's layout</h2>
+  <p>The exported <code>.zmx</code> as Zemax draws it, to set beside RayCrafter's ray diagram
+  above.</p>
+  <div class="pair">
+{chr(10).join(views)}
+  </div>
+</section>
+
+"""
+
+
 def zemax_layouts_html(design_dir: Path, results: dict) -> str:
     """Zemax's 3D layout beside RayCrafter's own, for a folded design whose pictures are of the
-    present export.
+    present export (a design that is not folded: ``straight_layout_html``).
 
     Pictures of another export are never shown: a note says so instead. Only the views that
     ``layouts.json`` lists as saved, and that are in the folder, are shown; a note names the rest.
