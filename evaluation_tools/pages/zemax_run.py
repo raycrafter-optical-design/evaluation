@@ -19,7 +19,13 @@ import numpy as np
 from evaluation_tools.designs import load_json
 from evaluation_tools.differences import largest, worst_absolute, worst_relative_percent
 from evaluation_tools.pages import raycrafter_curved, tolerances, zemax_run_cases
-from evaluation_tools.pages.comparison import STATUS_CLASS, STATUS_LABEL, tally_counts, tally_html
+from evaluation_tools.pages.comparison import (
+    STATUS_CLASS,
+    STATUS_LABEL,
+    tally_counts,
+    tally_html,
+    verdicts,
+)
 from evaluation_tools.pages.rows import failed, largest_of, row
 
 COMPARISON = "zemax_comparison.json"
@@ -1012,7 +1018,8 @@ def build(design_dir: Path) -> dict | None:
     -------
     dict or None
         ``html``, ``counts`` (Optiland), ``raycrafter_counts`` (absent if RayCrafter was not
-        compared) and ``versions``.
+        compared), ``rows`` and ``raycrafter_rows`` (the rows behind the counts, see
+        ``comparison.verdicts``) and ``versions``.
     """
     optiland_path = design_dir / "optiland_analysis" / COMPARISON
     raycrafter_path = design_dir / "raycrafter_analysis" / COMPARISON
@@ -1057,9 +1064,11 @@ def build(design_dir: Path) -> dict | None:
     result = {
         "html": body,
         "counts": tally_counts(ours),
+        "rows": verdicts(ours),
         "versions": {"opticstudio": optiland["versions"]["opticstudio"]},
     }
     if raycrafter:
         result["raycrafter_counts"] = tally_counts(theirs)
+        result["raycrafter_rows"] = verdicts(theirs)
         result["versions"]["raycrafter_commit"] = raycrafter["versions"]["raycrafter_commit"]
     return result

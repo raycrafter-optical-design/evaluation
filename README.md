@@ -57,6 +57,7 @@ evaluation_tools/
   versions.py              the Optiland and RayCrafter versions that made a result
   refraction.py            undoing a refraction: a ray's direction before a surface, from Zemax's after it
   build_summary.py         builds every page, the landing page and the redirects
+  scoreboard.py            prints the landing page's counts and every row that does not match
   reference_guard.py       pre-commit hook: Zemax reference output is only ever added to
   from_zemax/              designs made in Zemax:
     load_system.py           Zemax file to Optiland, with the local Optiland patches
@@ -141,6 +142,7 @@ uv run python -m evaluation_tools.from_raycrafter.compare_zemax   # designs made
 uv run python -m evaluation_tools.from_raycrafter.export_zmx            # .zmx of designs made in RayCrafter
 uv run python -m evaluation_tools.from_raycrafter.export_zmx --check    # only check that they are current
 uv run python -m evaluation_tools.build_summary                # all pages
+uv run python -m evaluation_tools.scoreboard                   # counts and non-matching rows, as text
 python3 -m http.server                                         # preview at http://localhost:8000
 ```
 
