@@ -143,11 +143,6 @@ def element_faces(element: dict) -> list[dict[str, Any]]:
     return [{"radius_mm": None, "thickness_after_mm": 0.0, "material_after": "air", "conic": 0.0}]
 
 
-def is_open_aperture(element: dict) -> bool:
-    """Whether an element is an aperture with no opening size: it stops no light."""
-    return element.get("type") == "aperture" and element.get("diameter_mm") is None
-
-
 def project_surfaces(project: dict) -> list[dict[str, Any]]:
     """The design's surfaces in the order of the light, as the project file holds them.
 
@@ -157,7 +152,7 @@ def project_surfaces(project: dict) -> list[dict[str, Any]]:
     in front of it.
     """
     rows: list[dict[str, Any]] = []
-    elements = [element for element in project["elements"] if not is_open_aperture(element)]
+    elements = [element for element in project["elements"] if not folds.is_open_aperture(element)]
     for number, element in enumerate(elements):
         own = element.get("surfaces") or element_faces(element)
         # An aperture in air has no part, only the diameter of its opening.
@@ -610,6 +605,8 @@ class Comparison:
         # is read at this field's own angle, as RayCrafter defines it (an object point's is that
         # of its chief ray). Its last point is that angle; on the axis, its first.
         state = self.bench.state()
+        # The sweep swings field 0 out to one side and reads its first wavelength: this assumes
+        # a design symmetric about the axis, at one wavelength, as afocal ones here are.
         angle_deg = abs(chief_ray_angle_deg(state, state.fields[index]))
         largest = angle_deg or abs(chief_ray_angle_deg(state, state.fields[-1])) or 1.0
         sweep = self.bench.wavefront_vs_field(0, max_angle_deg=largest, points=2)

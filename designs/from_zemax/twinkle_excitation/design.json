@@ -6,17 +6,17 @@
  "wavelengths_um": [
   0.92
  ],
- "raycrafter": "the dev branch refuses it: tilted galvos (raycrafter #168, #151)",
+ "raycrafter": "the dev branch loads it as authored, one beam per galvo angle; its galvo scan fails (see below)",
  "zemax_version": "OpticStudio 22.2.1",
  "optiland_version": "0.6.3",
  "source": "https://github.com/BrainCOGS/Microscope/tree/b9e40b9a5b3840203f54d78f5532f09e14fbfb07/zemax",
  "analysis": "generic",
- "lede": "The full excitation path of the TWINKLE two-photon microscope, compared with our own Zemax run at all 22 galvo angles: galvo, relay, scan lens, tube lens, three fold mirrors, a tilted dichroic plate and an ideal objective. With our preparation of the file, Optiland traces every ray as Zemax does (to 1e-13 mm), stops the same rays at the 1 mm aperture, and gives Zemax's RMS spot through focus. It refuses the wavefront, so the PSF, Strehl ratio and widths the authors judged the design by cannot be compared. RayCrafter (dev) now loads the file as authored, one beam per galvo angle. Its chief rays land within about 1 µm of Zemax's distance from the axis, but it gives no chief ray at -10 degrees, and its RMS spot and RMS wavefront are well below Zemax's at every angle (up to 60 % and 0.042 waves apart).",
+ "lede": "The full excitation path of the TWINKLE two-photon microscope, compared with our own Zemax run at all 22 galvo angles: galvo, relay, scan lens, tube lens, three fold mirrors, a tilted dichroic plate and an ideal objective. With our preparation of the file, Optiland traces every ray as Zemax does (to 1e-13 mm), stops the same rays at the 1 mm aperture, and gives Zemax's RMS spot through focus. It refuses the wavefront, so the PSF, Strehl ratio and widths the authors judged the design by cannot be compared. RayCrafter (dev) now loads the file as authored, one beam per galvo angle. Its chief rays land within about 1 µm of Zemax's distance from the axis, but it gives no chief ray at either end of the scan (-10 and +10 degrees), and its RMS spot and RMS wavefront are well below Zemax's at every angle (up to 60 % and 0.042 waves apart).",
  "viewer": false,
  "not_working": [
   {
    "what": "RayCrafter: the galvo scan as authored.",
-   "detail": "At -10 degrees no chief ray reaches the image. At every other angle the RMS spot is about half of Zemax's and the RMS wavefront several times smaller (0.006 against 0.046 waves at 6 degrees); the chief ray's distance from the axis agrees to about 1 µm, but not its x (the scan line's bow, as on the scan lens page).",
+   "detail": "At -10 and +10 degrees, the two ends of the scan, no chief ray reaches the image. At every other angle the RMS spot is about half of Zemax's and the RMS wavefront several times smaller (0.006 against 0.046 waves at 6 degrees); the chief ray's distance from the axis agrees to about 1 µm, but not its x (the scan line's bow, as on the scan lens page).",
    "cause": "Not located. RayCrafter's import notes say it draws the scanning mirror at rest (so it clips the beams there), turns each beam into y, and imports the tilted dichroic plate untilted. See <a href=\"https://github.com/raycrafter-optical-design/raycrafter/issues/175\">raycrafter #175</a> and <a href=\"https://github.com/raycrafter-optical-design/raycrafter/issues/210\">raycrafter #210</a>.",
    "issue": ""
   },

@@ -43,12 +43,27 @@ def parity(system: dict) -> int:
     return -1 if mirrors % 2 else 1
 
 
+def is_open_aperture(element: dict) -> bool:
+    """Whether an element is an aperture with no opening size: it stops no light."""
+    return element.get("type") == "aperture" and element.get("diameter_mm") is None
+
+
+def first_element(project: dict) -> dict:
+    """The project's first element that is neither a mirror nor an open aperture (one with no
+    diameter, which the export leaves out of the file)."""
+    return next(
+        element
+        for element in project["elements"]
+        if element["type"] != MIRROR_TYPE and not is_open_aperture(element)
+    )
+
+
 def is_source_stop(surface: dict, project: dict) -> bool:
     """Whether Zemax's first surface only marks where the beam starts: a flat stop in air as far
     in front of the first element as the project's source is."""
     if "source_z_mm" not in project:
         return False
-    first = next(e for e in project["elements"] if e["type"] != MIRROR_TYPE)
+    first = first_element(project)
     gap_mm = first["front_z_mm"] - project["source_z_mm"]
     return (
         surface["is_stop"]
@@ -148,7 +163,7 @@ def compare_mirrors(
     surfaces, theirs, _ = straight_path(system, project)
     if len(ours) != len(theirs):
         raise ValueError(f"{len(ours)} mirrors in the project and {len(theirs)} in Zemax")
-    first_lens = next(e for e in project["elements"] if e["type"] != MIRROR_TYPE)
+    first_lens = first_element(project)
     positions = [
         abs((mine["front_z_mm"] - first_lens["front_z_mm"]) - (their["z_mm"] - surfaces[0]["z_mm"]))
         for mine, their in zip(ours, theirs)

@@ -6,7 +6,7 @@ from types import SimpleNamespace
 import numpy as np
 import pytest
 
-from evaluation_tools.from_raycrafter import compare_zemax
+from evaluation_tools.from_raycrafter import compare_zemax, folds
 from evaluation_tools.from_zemax import zemax_reference
 from evaluation_tools.from_zemax.compare_optiland import quadrature_pupil
 from evaluation_tools.from_zemax.compare_raycrafter import equivalent_angle_deg
@@ -321,3 +321,14 @@ def test_a_collimated_output_has_the_strehl_ratio_of_each_fields_own_angle(monke
 
     assert ours == [1.0, 0.95, 0.9]
     assert swept_to == [5.0, 2.5, 5.0]
+
+
+def test_an_open_aperture_is_not_the_first_element_of_the_folds():
+    # An open aperture before the first lens is left out of the file, so it is not the first lens.
+    project = {
+        "elements": [
+            {"type": "aperture", "diameter_mm": None, "front_z_mm": 0.0},
+            {"type": "lens", "front_z_mm": 5.0},
+        ]
+    }
+    assert folds.first_element(project)["type"] == "lens"

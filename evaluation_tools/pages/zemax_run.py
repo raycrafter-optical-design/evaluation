@@ -666,16 +666,35 @@ def authored_galvo_rows(results: dict) -> list[dict]:
     if "angles" not in authored:
         return []
     label = "As authored: galvo scan"
+    image = ", on the curved image" if "field_sweep" in results else ""
+    angles = authored["angles"]
+    # Angles at which RayCrafter gives no chief ray are a failure of their own: the chief-ray rows
+    # are scored on the other angles, so that their differences still show, and marked Fail.
+    missing = [angle for angle in angles if not has_chief_ray(angle)]
+    reached = [angle for angle in angles if has_chief_ray(angle)] or angles
     rows = galvo_rows(
-        authored["angles"],
-        label,
-        "The file as authored: each galvo angle imported as a beam, on the curved image",
+        angles, label, f"The file as authored: each galvo angle imported as a beam{image}"
     )
-    if all("chief_position_mm" in angle for angle in authored["angles"]):
+    rows[0] = galvo_rows(reached, label, rows[0]["note"])[0]
+    if all("chief_position_mm" in angle for angle in angles):
         # Where the chief ray lands, x and y, not only how far from the axis: a scan turned
         # about the axis, or a bow of the scan line that is lost, shows here.
-        rows.insert(1, chief_position_row(authored["angles"], label))
+        rows.insert(1, chief_position_row(reached, label))
+    if missing:
+        named = ", ".join(f"{angle['galvo_angle_deg']:g}" for angle in missing)
+        for chief_row in (row for row in rows if "chief ray" in row["label"]):
+            chief_row["result"] = "fail"
+            chief_row["note"] += (
+                f". RayCrafter gives no chief ray at {named} degrees; the difference is over the "
+                "other angles"
+            )
     return rows
+
+
+def has_chief_ray(angle: dict) -> bool:
+    """Whether RayCrafter gave a chief ray at this galvo angle (NaN where none reached the
+    image)."""
+    return not math.isnan(angle["chief_distance_from_axis_mm"]["raycrafter"])
 
 
 def chief_position_row(angles: list[dict], label: str) -> dict:

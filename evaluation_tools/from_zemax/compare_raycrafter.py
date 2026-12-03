@@ -695,16 +695,17 @@ def main(design_dir: Path) -> None:
     warnings.filterwarnings("ignore")
     output = design_dir / "raycrafter_analysis"
     output.mkdir(exist_ok=True)
-    bench, notes = open_bench(design_dir)
     results: dict[str, Any] = {
         "versions": versions(),
         "raycrafter_branch": "dev (not the release on PyPI)",
-        "import_notes": notes,
+        "import_notes": [],
         "figs": {},
     }
     # A design Zemax was run on only as authored, at its galvo angles (twinkle_excitation, whose
-    # tilted plate rules out a field sweep), has no fields to compare: only the galvo scan.
+    # tilted plate rules out a field sweep), has no fields to compare: only the galvo scan. Its
+    # file is then opened only by authored_galvo_results, which records a refusal as a Fail row.
     if (zemax.reference_folder(design_dir) / system_of(design_dir)).exists():
+        bench, results["import_notes"] = open_bench(design_dir)
         results[system_of(design_dir)] = compare_fields(bench, design_dir)
         results["figs"] = overlay_figures(bench, design_dir, output)
     curved = curved_system_of(design_dir)
@@ -715,6 +716,8 @@ def main(design_dir: Path) -> None:
         results["figs"] |= overlay_figures(bench, design_dir, output, curved, prefix="curved_")
     if (zemax.reference_folder(design_dir) / AUTHORED_GALVO_SYSTEM).exists():
         results |= authored_galvo_results(design_dir)
+        if not results["import_notes"]:
+            results["import_notes"] = results.get(AUTHORED_GALVO_SYSTEM, {}).get("import_notes", [])
     if (zemax.reference_folder(design_dir) / GALVO_SYSTEM).exists():
         bench, _ = open_bench(design_dir)
         results[GALVO_SYSTEM] = compare_galvo(bench, design_dir)
