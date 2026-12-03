@@ -22,6 +22,7 @@ from evaluation_tools.pages import raycrafter_curved, tolerances, zemax_run_case
 from evaluation_tools.pages.comparison import (
     STATUS_CLASS,
     STATUS_LABEL,
+    drilldown_html,
     tally_counts,
     tally_html,
     verdicts,
@@ -803,7 +804,14 @@ def vignetting_row(vignetting: dict) -> dict:
 
 # ------------------------------------------------------------------------- HTML ---
 def table_html(rows: list[dict]) -> str:
-    """A tool's tally and verdict table."""
+    """A tool's tally, then its verdict table: the rows that do not match, then every row in a
+    drill-down (see ``comparison.drilldown_html``)."""
+    tally = f'  <div class="tally">{tally_html(tally_counts(rows))}</div>\n'
+    return tally + drilldown_html(verdict_table_of, rows)
+
+
+def verdict_table_of(rows: list[dict]) -> str:
+    """The verdict table of some rows of a tool's comparison with our own Zemax run."""
     lines = []
     for entry in rows:
         note = f'<span class="src">{html.escape(entry["note"])}</span>' if entry["note"] else ""
@@ -817,7 +825,6 @@ def table_html(rows: list[dict]) -> str:
             f"{html.escape(entry['tolerance'])}</td><td>{chip}</td></tr>"
         )
     return (
-        f'  <div class="tally">{tally_html(tally_counts(rows))}</div>\n'
         '  <div class="scroll"><table>\n  <thead><tr><th>Quantity</th>'
         '<th class="num">Largest difference from Zemax</th>'
         '<th class="num">Match / partial within</th><th>Result</th></tr></thead>\n  <tbody>\n'

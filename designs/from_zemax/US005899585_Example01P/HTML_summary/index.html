@@ -62,6 +62,26 @@
   24.1.3) over every galvo angle or field of every
   system below.</p>
   <div class="tally"><div><b style="color:var(--ok)">1</b><span>matching</span></div><div><b style="color:var(--warn)">1</b><span>partial</span></div><div><b style="color:var(--bad)">13</b><span>failing</span></div></div>
+  <p class="src">Not matching: partial and fail rows.</p>
+  <div class="scroll"><table>
+  <thead><tr><th>Quantity</th><th class="num">Largest difference from Zemax</th><th class="num">Match / partial within</th><th>Result</th></tr></thead>
+  <tbody>
+    <tr><td>Refractive index of each glass<span class="src">1.52,64.1, 1.70,41.2, 1.62,58.2, 1.76,26.5, 1.64,55.4, 1.67,48.3, 1.78,25.7, 1.58,40.8. Optiland&#x27;s data for 1.52,64.1, 1.58,40.8, 1.62,58.2, 1.64,55.4, 1.67,48.3, 1.70,41.2, 1.76,26.5, 1.78,25.7 differ from Zemax&#x27;s</span></td><td class="num">5.89e−06</td><td class="num">1e−06 / 0.0001</td><td><span class="chip warn">Partial</span></td></tr>
+    <tr><td>Rays at the image, ray by ray<span class="src">The rays Zemax traced, every galvo angle or field</span></td><td class="num">2.077 mm</td><td class="num">1e−06 / 0.001 mm</td><td><span class="chip bad">Fail</span></td></tr>
+    <tr><td>Ray directions at the image<span class="src">Direction cosines. Zemax&#x27;s are reversed after an odd number of mirrors</span></td><td class="num">0.07636</td><td class="num">1e−09 / 1e−06</td><td><span class="chip bad">Fail</span></td></tr>
+    <tr><td>Largest ray radius on every surface</td><td class="num">5.594 mm</td><td class="num">1e−06 / 0.001 mm</td><td><span class="chip bad">Fail</span></td></tr>
+    <tr><td>Rays stopped by apertures, ray by ray<span class="src">188 of 993 rays stopped by one tool and not the other</span></td><td class="num">18.93 %</td><td class="num">0 / 1 %</td><td><span class="chip bad">Fail</span></td></tr>
+    <tr><td>RMS spot of the same rays<span class="src">The rays that get through, every one counted alike</span></td><td class="num">94.5 %</td><td class="num">0.1 / 2 %</td><td><span class="chip bad">Fail</span></td></tr>
+    <tr><td>Focal length, f-number, exit pupil<span class="src">Sizes; Optiland&#x27;s signs may differ after a mirror</span></td><td class="num">50 %</td><td class="num">0.0001 / 0.1 %</td><td><span class="chip bad">Fail</span></td></tr>
+    <tr><td>OPD of every ray</td><td class="num">2291 waves</td><td class="num">0.001 / 0.01 waves</td><td><span class="chip bad">Fail</span></td></tr>
+    <tr><td>Zernike coefficients (37 standard)</td><td class="num">1132 waves</td><td class="num">0.001 / 0.01 waves</td><td><span class="chip bad">Fail</span></td></tr>
+    <tr><td>RMS spot against field, from Optiland&#x27;s rays<span class="src">With the pupil averaging Zemax uses (Gaussian quadrature)</span></td><td class="num">96.53 %</td><td class="num">0.1 / 2 %</td><td><span class="chip bad">Fail</span></td></tr>
+    <tr><td>RMS spot against field, RmsSpotSizeVsField as it comes<span class="src">Equal weights on hexapolar rings count the pupil&#x27;s edge too much, and only the rays that get through count</span></td><td class="num">95.5 %</td><td class="num">0.1 / 2 %</td><td><span class="chip bad">Fail</span></td></tr>
+    <tr><td>RMS wavefront against field, from Optiland&#x27;s OPD<span class="src">Piston and tilt removed, as Zemax does</span></td><td class="num">6.705 waves</td><td class="num">0.001 / 0.01 waves</td><td><span class="chip bad">Fail</span></td></tr>
+    <tr><td>RMS wavefront against field, RmsWavefrontErrorVsField as it comes<span class="src">A different meaning: piston and tilt are kept</span></td><td class="num">1165 waves</td><td class="num">0.001 / 0.01 waves</td><td><span class="chip bad">Fail</span></td></tr>
+    <tr><td>Seidel coefficients, sizes<span class="src">Zemax prints six decimals. Optiland&#x27;s signs may be opposite</span></td><td class="num">0.3021 mm</td><td class="num">1e−06 / 1e−05 mm</td><td><span class="chip bad">Fail</span></td></tr>
+  </tbody></table></div>
+  <details class="drilldown"><summary>All 15 rows, matches included</summary>
   <div class="scroll"><table>
   <thead><tr><th>Quantity</th><th class="num">Largest difference from Zemax</th><th class="num">Match / partial within</th><th>Result</th></tr></thead>
   <tbody>
@@ -81,6 +101,7 @@
     <tr><td>RMS wavefront against field, RmsWavefrontErrorVsField as it comes<span class="src">A different meaning: piston and tilt are kept</span></td><td class="num">1165 waves</td><td class="num">0.001 / 0.01 waves</td><td><span class="chip bad">Fail</span></td></tr>
     <tr><td>Seidel coefficients, sizes<span class="src">Zemax prints six decimals. Optiland&#x27;s signs may be opposite</span></td><td class="num">0.3021 mm</td><td class="num">1e−06 / 1e−05 mm</td><td><span class="chip bad">Fail</span></td></tr>
   </tbody></table></div>
+  </details>
 </section>
 
 <section id="verdict-raycrafter">
@@ -90,6 +111,7 @@
 
   <p>The rows below are on a system with a flat image.</p>
   <div class="tally"><div><b style="color:var(--ok)">0</b><span>matching</span></div><div><b style="color:var(--warn)">1</b><span>partial</span></div><div><b style="color:var(--bad)">6</b><span>failing</span></div></div>
+  <p class="src">Not matching: partial and fail rows.</p>
   <div class="scroll"><table>
   <thead><tr><th>Quantity</th><th class="num">Largest difference from Zemax</th><th class="num">Match / partial within</th><th>Result</th></tr></thead>
   <tbody>
@@ -101,6 +123,19 @@
     <tr><td>RMS spot against field</td><td class="num">69.62 %</td><td class="num">0.1 / 2 %</td><td><span class="chip bad">Fail</span></td></tr>
     <tr><td>RMS wavefront against field</td><td class="num">none waves</td><td class="num">0.001 / 0.01 waves</td><td><span class="chip bad">Fail</span></td></tr>
   </tbody></table></div>
+  <details class="drilldown"><summary>All 7 rows, matches included</summary>
+  <div class="scroll"><table>
+  <thead><tr><th>Quantity</th><th class="num">Largest difference from Zemax</th><th class="num">Match / partial within</th><th>Result</th></tr></thead>
+  <tbody>
+    <tr><td>Focal length and f-number</td><td class="num">2.004 %</td><td class="num">0.0001 / 0.1 %</td><td><span class="chip bad">Fail</span></td></tr>
+    <tr><td>Chief ray at the image, every field<span class="src">Fields where no ray gets through are left out</span></td><td class="num">0.005918 mm</td><td class="num">1e−06 / 0.001 mm</td><td><span class="chip bad">Fail</span></td></tr>
+    <tr><td>Ray fan (tangential), every field<span class="src">Fields where no ray gets through are left out</span></td><td class="num">0.000554 mm</td><td class="num">1e−06 / 0.001 mm</td><td><span class="chip warn">Partial</span></td></tr>
+    <tr><td>Ray fan: pupil points with a ray in one program only, every field<span class="src">Light that one program lets through and the other stops: vignetting that differs</span></td><td class="num">2.439 %</td><td class="num">0 / 1 %</td><td><span class="chip bad">Fail</span></td></tr>
+    <tr><td>Beam angle of each field (fields given as image heights)<span class="src">Zemax&#x27;s is its chief ray&#x27;s direction in object space</span></td><td class="num">0.007863 deg</td><td class="num">1e−06 / 0.001 deg</td><td><span class="chip bad">Fail</span></td></tr>
+    <tr><td>RMS spot against field</td><td class="num">69.62 %</td><td class="num">0.1 / 2 %</td><td><span class="chip bad">Fail</span></td></tr>
+    <tr><td>RMS wavefront against field</td><td class="num">none waves</td><td class="num">0.001 / 0.01 waves</td><td><span class="chip bad">Fail</span></td></tr>
+  </tbody></table></div>
+  </details>
   <details><summary>What RayCrafter said when it imported the file</summary><ul><li>The file has 3 configurations. Only configuration 1, the one its surfaces are saved in, was imported.</li><li>The file has a model glass (index 1.51633, Abbe number 64.1). Its index at other wavelengths is estimated from those two numbers, and may differ a little from Zemax&#x27;s.</li><li>The file has a model glass (index 1.70154, Abbe number 41.2). Its index at other wavelengths is estimated from those two numbers, and may differ a little from Zemax&#x27;s.</li><li>The file has a model glass (index 1.62299, Abbe number 58.2). Its index at other wavelengths is estimated from those two numbers, and may differ a little from Zemax&#x27;s.</li><li>The file has a model glass (index 1.76182, Abbe number 26.5). Its index at other wavelengths is estimated from those two numbers, and may differ a little from Zemax&#x27;s.</li><li>The file has a model glass (index 1.63854, Abbe number 55.4). Its index at other wavelengths is estimated from those two numbers, and may differ a little from Zemax&#x27;s.</li><li>The file has a model glass (index 1.66672, Abbe number 48.3). Its index at other wavelengths is estimated from those two numbers, and may differ a little from Zemax&#x27;s.</li><li>The file has a model glass (index 1.78472, Abbe number 25.7). Its index at other wavelengths is estimated from those two numbers, and may differ a little from Zemax&#x27;s.</li><li>The file has a model glass (index 1.58144, Abbe number 40.8). Its index at other wavelengths is estimated from those two numbers, and may differ a little from Zemax&#x27;s.</li><li>10 lens(es) are not in the catalogue and were named &quot;Imported lens N&quot;.</li><li>The file&#x27;s aperture is not an entrance pupil diameter; the beam is its paraxial entrance pupil, 8.548 mm across.</li><li>The file gives its fields as image heights, which were turned into beam angles: 15.12 mm is 28.476 deg, 21.6 mm is 38.306 deg.</li><li>Each field angle was loaded at the primary wavelength, and each other wavelength as an on-axis field.</li><li>Imported lens 1 has no aperture in the file, so Zemax blocks no rays there. RayCrafter blocks rays outside the size the file draws it (44.72 mm across); some of the file&#x27;s rays reach 23.0 mm from the axis there, so RayCrafter blocks rays that Zemax lets through.</li><li>Imported lens 2 has no aperture in the file, so Zemax blocks no rays there. RayCrafter blocks rays outside the size the file draws it (37.06 mm across); some of the file&#x27;s rays reach 19.4 mm from the axis there, so RayCrafter blocks rays that Zemax lets through.</li><li>Imported lens 3 has no aperture in the file, so Zemax blocks no rays there. RayCrafter blocks rays outside the size the file draws it (29.74 mm across); some of the file&#x27;s rays reach 15.0 mm from the axis there, so RayCrafter blocks rays that Zemax lets through.</li><li>Imported lens 4 has no aperture in the file, so Zemax blocks no rays there. RayCrafter blocks rays outside the size the file draws it (27.78 mm across); some of the file&#x27;s rays reach 15.0 mm from the axis there, so RayCrafter blocks rays that Zemax lets through.</li><li>Imported lens 8 has no aperture in the file, so Zemax blocks no rays there. RayCrafter blocks rays outside the size the file draws it (15.25 mm across); some of the file&#x27;s rays reach 8.3 mm from the axis there, so RayCrafter blocks rays that Zemax lets through.</li><li>The stop (surface 11) is in air and was imported as an aperture, the stop, 17.525 mm across (the stop&#x27;s size in the file).</li><li>The file&#x27;s real ray aiming is reproduced: each field is launched to fill the stop.</li></ul></details>
 </section>
 
@@ -139,11 +174,14 @@
   <h2>Semi-diameters stored in the file</h2>
   <p>Zemax stores, for every surface whose semi-diameter is automatic, the largest ray radius it computed. We re-trace the file in Optiland and take the largest local ray radius. Status is computed from the tolerances in <code>comparison.json</code>: match within 0.5%, partial within 5%.</p>
   <div class="tally"><div><b style="color:var(--ok)">0</b><span>matching</span></div><div><b style="color:var(--warn)">0</b><span>partial</span></div><div><b style="color:var(--bad)">0</b><span>failing</span></div></div>
+    <p class="src">Every row matches Zemax.</p>
+  <details class="drilldown"><summary>All 0 rows, matches included</summary>
   <div class="scroll"><table>
   <thead><tr><th>Quantity</th><th class="num">Zemax</th><th class="num">Optiland</th><th class="num">Difference</th><th>Result</th></tr></thead>
   <tbody>
 
   </tbody></table></div>
+  </details>
 
 </section>
 

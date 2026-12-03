@@ -57,6 +57,16 @@
   So a difference may be in the export, in a calculation, or in what a quantity means. Each row is
   the largest difference over every field (0°, 1.5°).</p>
   <div class="tally"><div><b style="color:var(--ok)">11</b><span>matching</span></div><div><b style="color:var(--warn)">2</b><span>partial</span></div><div><b style="color:var(--bad)">2</b><span>failing</span></div></div>
+  <p class="src">Not matching: partial and fail rows.</p>
+  <div class="scroll"><table>
+  <thead><tr><th>Quantity</th><th class="num">Largest difference from Zemax</th><th class="num">Match / partial within</th><th>Result</th></tr></thead>
+  <tbody>
+    <tr><td>Angular magnification (size)<span class="src">Zemax&#x27;s from its paraxial pupils, RayCrafter&#x27;s from real rays; RayCrafter&#x27;s sign says whether the image is inverted</span></td><td class="num">0.000334 %</td><td class="num">0.0001 / 0.1 %</td><td><span class="chip warn">Partial</span></td></tr>
+    <tr><td>Divergence of the leaving light, every field<span class="src">RayCrafter: RMS angle to the mean direction. Zemax: its RMS spot radius, which is an angle when the image space is afocal</span></td><td class="num">0.7172 %</td><td class="num">0.1 / 2 %</td><td><span class="chip warn">Partial</span></td></tr>
+    <tr><td>RMS wavefront against field<span class="src">Piston and tilt removed; at the largest field, Zemax 8.329 and RayCrafter 8.349 waves</span></td><td class="num">0.04688 waves</td><td class="num">0.001 / 0.01 waves</td><td><span class="chip bad">Fail</span></td></tr>
+    <tr><td>Distortion, f-theta<span class="src">At the largest field: Zemax 7.533 %, RayCrafter 4.823 %. For collimated output the two define f-theta differently: Zemax as tan(leaving angle) / (m x entering angle) - 1, RayCrafter as leaving angle / (m x entering angle) - 1. Zemax&#x27;s own rays give both numbers (raycrafter #211)</span></td><td class="num">2.71 percentage points</td><td class="num">0.005 / 0.05 percentage points</td><td><span class="chip bad">Fail</span></td></tr>
+  </tbody></table></div>
+  <details class="drilldown"><summary>All 15 rows, matches included</summary>
   <div class="scroll"><table>
   <thead><tr><th>Quantity</th><th class="num">Largest difference from Zemax</th><th class="num">Match / partial within</th><th>Result</th></tr></thead>
   <tbody>
@@ -76,6 +86,7 @@
     <tr><td>Distortion, f-tan<span class="src">At the largest field: Zemax 7.508 %, RayCrafter 7.508 %</span></td><td class="num">8.09e−08 percentage points</td><td class="num">0.005 / 0.05 percentage points</td><td><span class="chip ok">Match</span></td></tr>
     <tr><td>Distortion, f-theta<span class="src">At the largest field: Zemax 7.533 %, RayCrafter 4.823 %. For collimated output the two define f-theta differently: Zemax as tan(leaving angle) / (m x entering angle) - 1, RayCrafter as leaving angle / (m x entering angle) - 1. Zemax&#x27;s own rays give both numbers (raycrafter #211)</span></td><td class="num">2.71 percentage points</td><td class="num">0.005 / 0.05 percentage points</td><td><span class="chip bad">Fail</span></td></tr>
   </tbody></table></div>
+  </details>
 
 </section>
 

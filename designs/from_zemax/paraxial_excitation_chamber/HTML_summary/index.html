@@ -63,6 +63,26 @@
   24.1.3) over every galvo angle or field of every
   system below.</p>
   <div class="tally"><div><b style="color:var(--ok)">9</b><span>matching</span></div><div><b style="color:var(--warn)">3</b><span>partial</span></div><div><b style="color:var(--bad)">11</b><span>failing</span></div></div>
+  <p class="src">Not matching: partial and fail rows.</p>
+  <div class="scroll"><table>
+  <thead><tr><th>Quantity</th><th class="num">Largest difference from Zemax</th><th class="num">Match / partial within</th><th>Result</th></tr></thead>
+  <tbody>
+    <tr><td>Refractive index of each glass<span class="src">1.56,64.2. Optiland&#x27;s data for 1.56,64.2 differ from Zemax&#x27;s</span></td><td class="num">1.76e−06</td><td class="num">1e−06 / 0.0001</td><td><span class="chip warn">Partial</span></td></tr>
+    <tr><td>Rays at the image, ray by ray<span class="src">The rays Zemax traced, every galvo angle or field</span></td><td class="num">3.26e−06 mm</td><td class="num">1e−06 / 0.001 mm</td><td><span class="chip warn">Partial</span></td></tr>
+    <tr><td>Largest ray radius on every surface</td><td class="num">3.26e−06 mm</td><td class="num">1e−06 / 0.001 mm</td><td><span class="chip warn">Partial</span></td></tr>
+    <tr><td>Wavefront, PSF and MTF as they come<span class="src">ValueError: No valid ray samples found for chief-ray wavefront. The wavefront, PSF and MTF rows below are with strategy=&#x27;centroid&#x27;, and OPD and Zernikes without piston and tilt; on the axis the OPD is then 0.000173 waves from Zemax&#x27;s</span></td><td class="num">refused</td><td class="num"></td><td><span class="chip bad">Fail</span></td></tr>
+    <tr><td>OPD of every ray<span class="src">On the axis 0.0002 waves; the figure is the 5 mm field (issue 3)</span></td><td class="num">12.38 waves</td><td class="num">0.001 / 0.01 waves</td><td><span class="chip bad">Fail</span></td></tr>
+    <tr><td>Zernike coefficients (37 standard)<span class="src">On the axis 0.0001 waves; the figure is the 5 mm field (issue 3)</span></td><td class="num">2.669 waves</td><td class="num">0.001 / 0.01 waves</td><td><span class="chip bad">Fail</span></td></tr>
+    <tr><td>RMS spot against field, RmsSpotSizeVsField as it comes<span class="src">Equal weights on hexapolar rings count the pupil&#x27;s edge too much, and only the rays that get through count</span></td><td class="num">16.4 %</td><td class="num">0.1 / 2 %</td><td><span class="chip bad">Fail</span></td></tr>
+    <tr><td>RMS wavefront against field, from Optiland&#x27;s OPD<span class="src">Piston and tilt removed, as Zemax does</span></td><td class="num">3.418 waves</td><td class="num">0.001 / 0.01 waves</td><td><span class="chip bad">Fail</span></td></tr>
+    <tr><td>RMS wavefront against field, RmsWavefrontErrorVsField as it comes<span class="src">ValueError: No valid ray samples found for chief-ray wavefront.</span></td><td class="num">refused</td><td class="num"></td><td><span class="chip bad">Fail</span></td></tr>
+    <tr><td>Strehl ratio, FFTPSF, glass absorption divided out<span class="src">Against Zemax&#x27;s Huygens PSF, which prints three decimals and is itself a little above what Zemax&#x27;s own wavefront gives. On the axis 0.453 against 0.448; the figure is the 5 mm field</span></td><td class="num">0.4337</td><td class="num">0.005 / 0.02</td><td><span class="chip bad">Fail</span></td></tr>
+    <tr><td>Strehl ratio, FFTPSF as it comes<span class="src">A different meaning: light absorbed by the glass counts as lost</span></td><td class="num">0.4337</td><td class="num">0.005 / 0.02</td><td><span class="chip bad">Fail</span></td></tr>
+    <tr><td>MTF, tangential and sagittal, every field<span class="src">On the axis within 0.0024; the figure is the 5 mm field</span></td><td class="num">0.8567</td><td class="num">0.005 / 0.02</td><td><span class="chip bad">Fail</span></td></tr>
+    <tr><td>Distortion, f-tan and f-theta<span class="src">Fields given as heights in mm are taken as degrees (issue 27)</span></td><td class="num">0.3325 percentage points</td><td class="num">0.005 / 0.05 percentage points</td><td><span class="chip bad">Fail</span></td></tr>
+    <tr><td>Grid distortion, largest<span class="src">Fields given as heights in mm are taken as degrees (issue 27)</span></td><td class="num">0.127 percentage points</td><td class="num">0.005 / 0.05 percentage points</td><td><span class="chip bad">Fail</span></td></tr>
+  </tbody></table></div>
+  <details class="drilldown"><summary>All 23 rows, matches included</summary>
   <div class="scroll"><table>
   <thead><tr><th>Quantity</th><th class="num">Largest difference from Zemax</th><th class="num">Match / partial within</th><th>Result</th></tr></thead>
   <tbody>
@@ -90,6 +110,7 @@
     <tr><td>Field curvature, FieldCurvature as it comes<span class="src">At the edge of the field</span></td><td class="num">2.18e−05 mm</td><td class="num">0.01 / 0.1 mm</td><td><span class="chip ok">Match</span></td></tr>
     <tr><td>Field curvature, from Optiland&#x27;s rays<span class="src">Near-axis rays of each beam, in the image surface&#x27;s own axes</span></td><td class="num">2.18e−05 mm</td><td class="num">0.01 / 0.1 mm</td><td><span class="chip ok">Match</span></td></tr>
   </tbody></table></div>
+  </details>
 </section>
 
 <section id="verdict-raycrafter">
@@ -99,6 +120,16 @@
 
   <p>The rows below are on a system with a flat image.</p>
   <div class="tally"><div><b style="color:var(--ok)">10</b><span>matching</span></div><div><b style="color:var(--warn)">4</b><span>partial</span></div><div><b style="color:var(--bad)">0</b><span>failing</span></div></div>
+  <p class="src">Not matching: partial and fail rows.</p>
+  <div class="scroll"><table>
+  <thead><tr><th>Quantity</th><th class="num">Largest difference from Zemax</th><th class="num">Match / partial within</th><th>Result</th></tr></thead>
+  <tbody>
+    <tr><td>Ray fan (tangential), every field<span class="src">Fields where no ray gets through are left out. The model glass&#x27;s index differs (issue 31)</span></td><td class="num">3.26e−06 mm</td><td class="num">1e−06 / 0.001 mm</td><td><span class="chip warn">Partial</span></td></tr>
+    <tr><td>MTF plot (one wavelength)</td><td class="num">0.00551</td><td class="num">0.005 / 0.02</td><td><span class="chip warn">Partial</span></td></tr>
+    <tr><td>MTF plot (all wavelengths)</td><td class="num">0.00551</td><td class="num">0.005 / 0.02</td><td><span class="chip warn">Partial</span></td></tr>
+    <tr><td>Field curvature<span class="src">RayCrafter takes the best focus of a whole fan, Zemax that of rays near the chief ray. Signs are opposite by convention</span></td><td class="num">0.08623 mm</td><td class="num">0.01 / 0.1 mm</td><td><span class="chip warn">Partial</span></td></tr>
+  </tbody></table></div>
+  <details class="drilldown"><summary>All 14 rows, matches included</summary>
   <div class="scroll"><table>
   <thead><tr><th>Quantity</th><th class="num">Largest difference from Zemax</th><th class="num">Match / partial within</th><th>Result</th></tr></thead>
   <tbody>
@@ -117,6 +148,7 @@
     <tr><td>Field curvature<span class="src">RayCrafter takes the best focus of a whole fan, Zemax that of rays near the chief ray. Signs are opposite by convention</span></td><td class="num">0.08623 mm</td><td class="num">0.01 / 0.1 mm</td><td><span class="chip warn">Partial</span></td></tr>
     <tr><td>Field curvature, change from the axis</td><td class="num">1.68e−12 mm</td><td class="num">0.01 / 0.1 mm</td><td><span class="chip ok">Match</span></td></tr>
   </tbody></table></div>
+  </details>
   <details><summary>What RayCrafter said when it imported the file</summary><ul><li>The file has a model glass (index 1.56, Abbe number 64.1673). Its index at other wavelengths is estimated from those two numbers, and may differ a little from Zemax&#x27;s. Its partial dispersion offset (-0.0009) is not used.</li><li>The file gives its fields as image heights, which were turned into beam angles: 5 mm is 5.711 deg.</li><li>Surface 3 is a flat face with Custom (nd 1.56, Vd 64.1673) behind it and no lens of its own; it was imported as an aperture 60 mm across (the file&#x27;s aperture there) that holds the medium.</li></ul></details>
 </section>
 
@@ -174,6 +206,8 @@
   <h2>Semi-diameters stored in the file</h2>
   <p>Zemax stores, for every surface whose semi-diameter is automatic, the largest ray radius it computed. We re-trace the file in Optiland and take the largest local ray radius. Status is computed from the tolerances in <code>comparison.json</code>: match within 0.5%, partial within 5%.</p>
   <div class="tally"><div><b style="color:var(--ok)">3</b><span>matching</span></div><div><b style="color:var(--warn)">0</b><span>partial</span></div><div><b style="color:var(--bad)">0</b><span>failing</span></div></div>
+    <p class="src">Every row matches Zemax.</p>
+  <details class="drilldown"><summary>All 3 rows, matches included</summary>
   <div class="scroll"><table>
   <thead><tr><th>Quantity</th><th class="num">Zemax</th><th class="num">Optiland</th><th class="num">Difference</th><th>Result</th></tr></thead>
   <tbody>
@@ -181,6 +215,7 @@
     <tr><td>Semi-diameter, surface 2 (mm)<span class="src">Zemax: DIAM stored in the .ZMX (computed by Zemax)</span></td><td class="num">12.5000</td><td class="num">12.5000</td><td class="num">0.00%</td><td><span class="chip ok">Match</span></td></tr>
     <tr><td>Semi-diameter, surface 4 (mm)<span class="src">Zemax: DIAM stored in the .ZMX (computed by Zemax)</span></td><td class="num">5.0063</td><td class="num">5.0063</td><td class="num">0.00%</td><td><span class="chip ok">Match</span></td></tr>
   </tbody></table></div>
+  </details>
 
 </section>
 

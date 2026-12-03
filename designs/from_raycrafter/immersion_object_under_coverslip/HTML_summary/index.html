@@ -64,6 +64,15 @@
   So a difference may be in the export, in a calculation, or in what a quantity means. Each row is
   the largest difference over every field (0 mm).</p>
   <div class="tally"><div><b style="color:var(--ok)">15</b><span>matching</span></div><div><b style="color:var(--warn)">3</b><span>partial</span></div><div><b style="color:var(--bad)">0</b><span>failing</span></div></div>
+  <p class="src">Not matching: partial and fail rows.</p>
+  <div class="scroll"><table>
+  <thead><tr><th>Quantity</th><th class="num">Largest difference from Zemax</th><th class="num">Match / partial within</th><th>Result</th></tr></thead>
+  <tbody>
+    <tr><td>Rays at the image, ray by ray: slope<span class="src">dx/dz and dy/dz</span></td><td class="num">2.62e−06</td><td class="num">1e−08 / 1e−05</td><td><span class="chip warn">Partial</span></td></tr>
+    <tr><td>Ray fans, tangential and sagittal</td><td class="num">1.98e−06 mm</td><td class="num">1e−06 / 0.001 mm</td><td><span class="chip warn">Partial</span></td></tr>
+    <tr><td>RMS wavefront, every field</td><td class="num">0.002014 waves</td><td class="num">0.001 / 0.01 waves</td><td><span class="chip warn">Partial</span></td></tr>
+  </tbody></table></div>
+  <details class="drilldown"><summary>All 18 rows, matches included</summary>
   <div class="scroll"><table>
   <thead><tr><th>Quantity</th><th class="num">Largest difference from Zemax</th><th class="num">Match / partial within</th><th>Result</th></tr></thead>
   <tbody>
@@ -86,6 +95,7 @@
     <tr><td>MTF (all wavelengths), every field<span class="src">At RayCrafter&#x27;s own frequencies.</span></td><td class="num">0.004555</td><td class="num">0.005 / 0.02</td><td><span class="chip ok">Match</span></td></tr>
     <tr><td>MTF (all wavelengths), cutoff frequency, every field<span class="src">Of the fields where Zemax&#x27;s table reaches beyond the cutoff. Cycles/mm, RayCrafter then Zemax: 101 and 100</span></td><td class="num">0.7345 %</td><td class="num">2 / 5 %</td><td><span class="chip ok">Match</span></td></tr>
   </tbody></table></div>
+  </details>
 
 </section>
 

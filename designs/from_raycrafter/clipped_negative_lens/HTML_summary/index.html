@@ -64,6 +64,15 @@
   So a difference may be in the export, in a calculation, or in what a quantity means. Each row is
   the largest difference over every field (0°).</p>
   <div class="tally"><div><b style="color:var(--ok)">6</b><span>matching</span></div><div><b style="color:var(--warn)">0</b><span>partial</span></div><div><b style="color:var(--bad)">3</b><span>failing</span></div></div>
+  <p class="src">Not matching: partial and fail rows.</p>
+  <div class="scroll"><table>
+  <thead><tr><th>Quantity</th><th class="num">Largest difference from Zemax</th><th class="num">Match / partial within</th><th>Result</th></tr></thead>
+  <tbody>
+    <tr><td>Radius of the light at the image<span class="src">Zemax 64.283, RayCrafter 59.201. Zemax: 8911 of 30301 rays get through. RayCrafter: 37 rays of its spot pattern</span></td><td class="num">7.905 %</td><td class="num">1 / 2 %</td><td><span class="chip bad">Fail</span></td></tr>
+    <tr><td>RMS spot radius<span class="src">Zemax 44.816, RayCrafter 41.379. Zemax: 8911 of 30301 rays get through. RayCrafter: 37 rays of its spot pattern</span></td><td class="num">7.669 %</td><td class="num">1 / 2 %</td><td><span class="chip bad">Fail</span></td></tr>
+    <tr><td>Divergence behind the lens<span class="src">Zemax 1.9197e+05, RayCrafter 1.7814e+05. Zemax: 8911 of 30301 rays get through. RayCrafter: 37 rays of its spot pattern</span></td><td class="num">7.203 %</td><td class="num">1 / 2 %</td><td><span class="chip bad">Fail</span></td></tr>
+  </tbody></table></div>
+  <details class="drilldown"><summary>All 9 rows, matches included</summary>
   <div class="scroll"><table>
   <thead><tr><th>Quantity</th><th class="num">Largest difference from Zemax</th><th class="num">Match / partial within</th><th>Result</th></tr></thead>
   <tbody>
@@ -77,6 +86,7 @@
     <tr><td>RMS spot radius<span class="src">Zemax 44.816, RayCrafter 41.379. Zemax: 8911 of 30301 rays get through. RayCrafter: 37 rays of its spot pattern</span></td><td class="num">7.669 %</td><td class="num">1 / 2 %</td><td><span class="chip bad">Fail</span></td></tr>
     <tr><td>Divergence behind the lens<span class="src">Zemax 1.9197e+05, RayCrafter 1.7814e+05. Zemax: 8911 of 30301 rays get through. RayCrafter: 37 rays of its spot pattern</span></td><td class="num">7.203 %</td><td class="num">1 / 2 %</td><td><span class="chip bad">Fail</span></td></tr>
   </tbody></table></div>
+  </details>
   <div class="callout info"><strong class="h">Not compared</strong><p><strong>f-number (recorded, not scored: raycrafter #5)</strong>: RayCrafter f/1.860, of the light that gets through. Zemax: image space f/1.004, working f/1.004, both of the whole 20 mm beam: it ignores apertures. With Float By Stop Size: image space f/1.582, working f/1.576</p></div>
 </section>
 

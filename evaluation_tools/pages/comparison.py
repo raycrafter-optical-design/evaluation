@@ -9,6 +9,8 @@ from __future__ import annotations
 
 import html
 import math
+import re
+from collections.abc import Callable
 
 STATUS_LABEL = {"match": "Match", "partial": "Partial", "fail": "Fail"}
 STATUS_CLASS = {"match": "ok", "partial": "warn", "fail": "bad"}
@@ -151,10 +153,12 @@ def _tool_cell_html(text: str, difference: str, status: str) -> str:
     )
 
 
-def verdict_rows_html(rows: list[dict]) -> str:
+def verdict_rows_html(rows: list[dict], both: bool | None = None) -> str:
     """The table body of the verdict table: one column for each tool where RayCrafter is
-    compared too, else Optiland's values, difference and result."""
-    both = has_raycrafter(rows)
+    compared too, else Optiland's values, difference and result. ``both`` says so for a part
+    of a table (default: as the rows say)."""
+    if both is None:
+        both = has_raycrafter(rows)
     lines = []
     for row in rows:
         source = row.get("zemax_source", "")
@@ -198,6 +202,62 @@ def verdicts(rows: list[dict], key: str = "result") -> list[dict]:
     RayCrafter), so that ``scoreboard.py`` can name the rows behind the counts.
     """
     return [{"label": row["label"], "result": row[key]} for row in rows if key in row]
+
+
+def drilldown_html(table_of: Callable[[list[dict]], str], rows: list[dict]) -> str:
+    """A verdict table with its partial and fail rows always visible, and every row in a
+    drill-down, closed by default.
+
+    A failure is never hidden (CLAUDE.md, "Failures must be prominent"): the rows that do not
+    match come first, outside any drill-down. The whole table, matches included, is in a
+    ``<details>`` that the reader opens for the detail.
+
+    Parameters
+    ----------
+    table_of : callable
+        Makes the HTML table of the rows it is given.
+    rows : list of dict
+        The verdict rows, each with a ``result``.
+    """
+    open_rows = [row for row in rows if row["result"] != "match"]
+    if open_rows:
+        visible = '  <p class="src">Not matching: partial and fail rows.</p>\n' + table_of(
+            open_rows
+        )
+    else:
+        visible = '  <p class="src">Every row matches Zemax.</p>'
+    return (
+        f"{visible}\n"
+        f'  <details class="drilldown"><summary>All {len(rows)} rows, matches included</summary>\n'
+        f"{table_of(rows)}\n  </details>"
+    )
+
+
+# A verdict table written into a design's template: its header, then the rows to fill in.
+TEMPLATE_VERDICT_TABLE = re.compile(
+    r'<div class="scroll"><table>\s*(<thead>.*?</thead>)\s*<tbody>\s*@@VERDICT_ROWS@@\s*'
+    r"</tbody></table></div>",
+    flags=re.S,
+)
+
+
+def template_verdicts_drilldown(body: str, rows: list[dict]) -> str:
+    """Put the verdict table of a template (``@@VERDICT_ROWS@@``) in its drill-down form; a
+    template with no such table is returned unchanged. The header is kept as the template
+    wrote it (``@@VERDICT_HEAD@@`` is filled in later)."""
+    both = has_raycrafter(rows)
+
+    def block(match: re.Match[str]) -> str:
+        head = match[1]
+        return drilldown_html(
+            lambda part: (
+                f'  <div class="scroll"><table>\n  {head}\n  <tbody>\n'
+                f"{verdict_rows_html(part, both)}\n  </tbody></table></div>"
+            ),
+            rows,
+        )
+
+    return TEMPLATE_VERDICT_TABLE.sub(block, body)
 
 
 def tally_html(counts: dict[str, int]) -> str:

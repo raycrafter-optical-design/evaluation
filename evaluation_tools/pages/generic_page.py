@@ -24,6 +24,7 @@ from evaluation_tools.pages.comparison import (
     format_value,
     tally_counts,
     tally_html,
+    template_verdicts_drilldown,
     verdict_rows_html,
     verdicts,
 )
@@ -171,6 +172,7 @@ def build_design(design_dir: Path, write: bool = True) -> dict:
     body = move_layout_first(
         (design_dir / "HTML_summary" / "template.html").read_text(encoding="utf-8")
     )
+    body = template_verdicts_drilldown(body, rows)
     body = (
         body.replace("@@ZEMAX_RUN@@", run["html"] if run else "")
         .replace("@@TALLY@@", tally_html(counts))

@@ -19,6 +19,7 @@ from evaluation_tools.pages.comparison import (
     format_value,
     tallies_html,
     tally_counts,
+    template_verdicts_drilldown,
     verdict_head_html,
     verdict_rows_html,
     verdicts,
@@ -133,6 +134,7 @@ def build_design(design_dir: Path, write: bool = True) -> dict:
     template = move_layout_first(
         (design_dir / "HTML_summary" / "template.html").read_text(encoding="utf-8")
     )
+    template = template_verdicts_drilldown(template, rows)
     page = (
         template.replace("@@ZEMAX_RUN@@", run["html"] if run else "")
         .replace("@@TITLE@@", html.escape(design["name"]))
