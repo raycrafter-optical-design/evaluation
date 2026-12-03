@@ -32,6 +32,43 @@ from evaluation_tools.pages.landing import build_landing
 from evaluation_tools.pages.redirects import write_redirects
 
 
+def build_entries(root: Path = REPO_ROOT, write: bool = True) -> list[dict]:
+    """Build every design and return its landing-page entry, with ``kind`` added.
+
+    Parameters
+    ----------
+    root : pathlib.Path
+        The repository root.
+    write : bool
+        Write each design's ``HTML_summary/index.html``. ``scoreboard.py`` passes False, to read
+        the verdicts without touching the pages.
+
+    Returns
+    -------
+    list of dict
+        The entries, designs made in Zemax first, as ``pages/landing.card_html`` takes them.
+    """
+    entries = []
+    for design_dir in design_folders(FROM_ZEMAX, root):
+        # A design with "analysis": "generic" was analysed by from_zemax/analyze_zmx.py.
+        generic = load_json(design_dir / "design.json").get("analysis") == "generic"
+        build_design = generic_page.build_design if generic else bespoke_page.build_design
+        entry = build_design(design_dir, write=write)
+        entries.append(entry | {"kind": FROM_ZEMAX})
+        if write:
+            print("wrote", design_dir / "HTML_summary" / "index.html")
+    for design_dir in design_folders(FROM_RAYCRAFTER, root):
+        entry = raycrafter_page.build_design(design_dir, write=write)
+        entries.append(entry | {"kind": FROM_RAYCRAFTER})
+        if not write:
+            continue
+        if "raycrafter_counts" in entry:
+            print("wrote", design_dir / "HTML_summary" / "index.html")
+        else:
+            print(f"{design_dir.name}: no comparison with Zemax yet; no page", file=sys.stderr)
+    return entries
+
+
 def main(root: Path = REPO_ROOT) -> None:
     """Rebuild every design page, the landing page and the redirects.
 
@@ -40,21 +77,7 @@ def main(root: Path = REPO_ROOT) -> None:
     root : pathlib.Path
         The repository root.
     """
-    entries = []
-    for design_dir in design_folders(FROM_ZEMAX, root):
-        # A design with "analysis": "generic" was analysed by from_zemax/analyze_zmx.py.
-        generic = load_json(design_dir / "design.json").get("analysis") == "generic"
-        build_design = generic_page.build_design if generic else bespoke_page.build_design
-        entry = build_design(design_dir)
-        entries.append(entry | {"kind": FROM_ZEMAX})
-        print("wrote", design_dir / "HTML_summary" / "index.html")
-    for design_dir in design_folders(FROM_RAYCRAFTER, root):
-        entry = raycrafter_page.build_design(design_dir)
-        entries.append(entry | {"kind": FROM_RAYCRAFTER})
-        if "raycrafter_counts" in entry:
-            print("wrote", design_dir / "HTML_summary" / "index.html")
-        else:
-            print(f"{design_dir.name}: no comparison with Zemax yet; no page", file=sys.stderr)
+    entries = build_entries(root)
     build_landing(entries, root)
     print("wrote", root / "index.html")
     for path in write_redirects(root):

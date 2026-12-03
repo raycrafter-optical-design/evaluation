@@ -25,6 +25,7 @@ from evaluation_tools.pages.comparison import (
     tally_counts,
     tally_html,
     verdict_rows_html,
+    verdicts,
 )
 from evaluation_tools.pages.output import write_page
 from evaluation_tools.pages.upstream_links import link_upstream_issues, upstream_links_html
@@ -139,8 +140,11 @@ def meta_html(design: dict, results: dict, run: dict | None) -> str:
     return "\n".join(f"    <span>{part}</span>" for part in parts)
 
 
-def build_design(design_dir: Path) -> dict:
-    """Write ``HTML_summary/index.html`` for one generic design; return its landing entry."""
+def build_design(design_dir: Path, write: bool = True) -> dict:
+    """Write ``HTML_summary/index.html`` for one generic design; return its landing entry.
+
+    With ``write=False`` nothing is written: only the entry is returned (``scoreboard.py``).
+    """
     design = load_json(design_dir / "design.json")
     results = load_json(design_dir / "optiland_analysis" / "results.json")
     comparison_file = load_json(design_dir / "comparison.json")
@@ -148,6 +152,19 @@ def build_design(design_dir: Path) -> dict:
     rows = evaluate_rows(comparison_file, documents)
     counts = tally_counts(rows)
     run = zemax_run.build(design_dir)
+    entry = {
+        "design": design,
+        "counts": counts,
+        "rows": verdicts(rows),
+        "dir_name": design_dir.name,
+    }
+    if run:
+        entry["counts"], entry["rows"] = run["counts"], run["rows"]
+        if "raycrafter_counts" in run:
+            entry["raycrafter_counts"] = run["raycrafter_counts"]
+            entry["raycrafter_rows"] = run["raycrafter_rows"]
+    if not write:
+        return entry
 
     body = (design_dir / "HTML_summary" / "template.html").read_text(encoding="utf-8")
     body = (
@@ -177,9 +194,4 @@ def build_design(design_dir: Path) -> dict:
     page = page.replace("$GENERATED", date.today().isoformat())
     page = link_upstream_issues(page)
     write_page((design_dir / "HTML_summary" / "index.html"), page)
-    entry = {"design": design, "counts": counts, "dir_name": design_dir.name}
-    if run:
-        entry["counts"] = run["counts"]
-        if "raycrafter_counts" in run:
-            entry["raycrafter_counts"] = run["raycrafter_counts"]
     return entry

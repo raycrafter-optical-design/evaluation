@@ -191,6 +191,15 @@ def tally_counts(rows: list[dict], key: str = "result") -> dict[str, int]:
     return counts
 
 
+def verdicts(rows: list[dict], key: str = "result") -> list[dict]:
+    """The label and status of each row that has ``key``, as counted by ``tally_counts``.
+
+    Kept in each design's landing-page entry (``rows`` for Optiland, ``raycrafter_rows`` for
+    RayCrafter), so that ``scoreboard.py`` can name the rows behind the counts.
+    """
+    return [{"label": row["label"], "result": row[key]} for row in rows if key in row]
+
+
 def tally_html(counts: dict[str, int]) -> str:
     """The three tally boxes."""
     labels = {"match": "matching", "partial": "partial", "fail": "failing"}
