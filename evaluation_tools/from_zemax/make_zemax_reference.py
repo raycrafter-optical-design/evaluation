@@ -110,6 +110,7 @@ from evaluation_tools.from_zemax.zemax_settings import (  # noqa: E402
     load_settings,
     pending_designs,
     planned_systems,
+    set_old_run_aside,
     wavelength_number,
 )
 from evaluation_tools.from_zemax.zemax_windows import (  # noqa: E402
@@ -978,6 +979,7 @@ def connect() -> tuple[Any, Any]:
 def run_design(zos: Any, oss: Any, design_dir: Path, settings: dict[str, Any]) -> int:
     """Do one design in a temporary folder, log it and copy it; return how many steps failed."""
     destination = design_dir / OUTPUT_FOLDER
+    finished = False
     with tempfile.TemporaryDirectory(ignore_cleanup_errors=True) as temporary:
         output = Path(temporary)
         handler = logging.FileHandler(output / "run.log", mode="w", encoding="utf-8")
@@ -986,6 +988,7 @@ def run_design(zos: Any, oss: Any, design_dir: Path, settings: dict[str, Any]) -
         try:
             LOG.info("%s with %s", design_dir.name, software_versions(zos))
             run = do_design(zos, oss, design_dir, settings, output)
+            finished = True
             LOG.info("%s: %d files written.", design_dir.name, len(run.written))
             for step in run.failed:
                 LOG.info("  FAILED: %s", step)
@@ -996,7 +999,12 @@ def run_design(zos: Any, oss: Any, design_dir: Path, settings: dict[str, Any]) -
         finally:
             LOG.removeHandler(handler)
             handler.close()
-            copy_output(output, destination)
+            if finished:  # ground truth is only added to: an earlier run is set aside, not replaced
+                aside = set_old_run_aside(design_dir)
+                if aside:
+                    LOG.info("%s: the earlier run is now in %s", design_dir.name, aside)
+            if finished or not (destination / "run.json").exists():
+                copy_output(output, destination)  # a run that stopped keeps an earlier one intact
         new = {path.relative_to(output) for path in output.rglob("*")}
         for path in sorted(p for p in destination.rglob("*") if p.is_file()):
             if path.relative_to(destination) not in new:
@@ -1037,7 +1045,11 @@ def main() -> int:
         action="store_true",
         help="every design not yet run, or run with other settings",
     )
-    parser.add_argument("--overwrite", action="store_true", help="replace an earlier run")
+    parser.add_argument(
+        "--overwrite",
+        action="store_true",
+        help="run again; the earlier run is moved to superseded/",
+    )
     options = parser.parse_args()
     logging.basicConfig(level=logging.WARNING, format="%(message)s", stream=sys.stdout)
     logging.getLogger().handlers[0].setLevel(logging.INFO)  # tracebacks go to run.log only
@@ -1051,7 +1063,7 @@ def main() -> int:
         if options.designs or options.overwrite:
             parser.error("--pending takes no design names and no --overwrite")
         options.designs = pending_designs()
-        options.overwrite = True  # a pending design may have an older run, made with other settings
+        options.overwrite = True  # a pending design may have an older run: set aside, not replaced
         if not options.designs:
             LOG.info("Every design has been run.")
             return 0

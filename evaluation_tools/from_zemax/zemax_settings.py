@@ -139,6 +139,33 @@ def pending_reason(design_dir: Path) -> str | None:
     return "settings changed since the run: " + "; ".join(changed) if changed else None
 
 
+def set_old_run_aside(design_dir: Path) -> Path | None:
+    """Move an existing ``Zemax_reference_output/`` to ``superseded/<date>_settings_changed/``
+    (``<date>`` is the old run's own; ``_2``, ``_3`` ... if that name is taken), as
+    ``export_zmx.py`` does for an old export. Nothing is deleted or copied: the whole folder is
+    renamed, so the new run is written to a folder that does not yet exist.
+
+    Returns
+    -------
+    pathlib.Path or None
+        The folder the old run is in now; None if the design has no run.
+    """
+    old = design_dir / OUTPUT_FOLDER
+    run_path = old / "run.json"
+    if not run_path.exists():
+        return None
+    date = json.loads(run_path.read_text(encoding="utf-8")).get("date", "undated")
+    superseded = design_dir / "superseded"
+    name, number = f"{date}_settings_changed", 1
+    while (superseded / name).exists():
+        number += 1
+        name = f"{date}_settings_changed_{number}"
+    destination = superseded / name
+    destination.mkdir(parents=True)
+    old.rename(destination / OUTPUT_FOLDER)
+    return destination
+
+
 def pending_designs(parents: list[Path] = DESIGNS) -> list[str]:
     """The designs that say what Zemax is to do (``zemax_analyses.json``) and have no run, or
     whose run was made with other settings (``pending_reason``)."""

@@ -36,9 +36,9 @@ uv run make_zemax_reference.py --pending
 It runs every design that has settings and no `Zemax_reference_output/run.json`, and every design
 whose `run.json` records other settings than those now in `zemax_analyses.json` (more rings, an
 analysis added): `--list` says why for each ("settings changed since the run: ..."), and the run
-replaces that design's old output. A design that cannot be analysed is named at the end and does
-not stop the others. Nothing is done by hand. (Committing a replaced output needs
-`SKIP=reference-output-unchanged`, with the reason in the commit message: a person has re-run it.)
+moves that design's old output to `superseded/<date>_settings_changed/` (nothing is deleted) before
+writing the new run. A design that cannot be analysed is named at the end and does
+not stop the others. Nothing is done by hand. The same happens with `--overwrite`.
 
 ## Designs made in RayCrafter
 
@@ -73,8 +73,7 @@ says (aperture, fields, wavelength, afocal image space). That is a result: keep 
   analysed, on purpose. Find the catalogue that has it, or say so; do not substitute another glass.
 - **Connection or licence error**: send the output. It needs a licence that allows the ZOS-API.
 - **Any other `FAILED`**: send `run.log`. Usually one name to correct.
-- To run again: add `--overwrite`. Files of the earlier run with the same name are replaced; any
-  that are left over are listed.
+- To run again: add `--overwrite`. The earlier run is first moved to `superseded/`.
 
 ## A new design
 

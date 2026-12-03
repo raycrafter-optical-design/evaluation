@@ -550,3 +550,39 @@ def test_a_paraxial_surface_that_keeps_its_mode_stops_the_step():
         reference.set_paraxial_opd_mode(run, 0)
     with pytest.raises(RuntimeError, match="no Paraxial surface"):
         reference.set_paraxial_opd_mode(fake_editor_run([("Standard", FakeCell(0.0))]), 0)
+
+
+def test_an_earlier_run_is_set_aside_whole_and_nothing_is_deleted(tmp_path):
+    output = tmp_path / zemax_settings.OUTPUT_FOLDER
+    (output / "as_exported" / "field_+0_deg").mkdir(parents=True)
+    (output / "run.json").write_text(json.dumps({"date": "2026-12-03"}), encoding="utf-8")
+    (output / "as_exported" / "field_+0_deg" / "spot.txt").write_text("old spot")
+
+    first = zemax_settings.set_old_run_aside(tmp_path)
+
+    assert first == tmp_path / "superseded" / "2026-12-03_settings_changed"
+    assert not output.exists()  # the new run is written to a folder that does not exist yet
+    kept = first / zemax_settings.OUTPUT_FOLDER
+    assert (kept / "as_exported" / "field_+0_deg" / "spot.txt").read_text() == "old spot"
+    assert json.loads((kept / "run.json").read_text()) == {"date": "2026-12-03"}
+
+    # A second run of the same date does not take the first one's place.
+    output.mkdir()
+    (output / "run.json").write_text(json.dumps({"date": "2026-12-03"}), encoding="utf-8")
+    second = zemax_settings.set_old_run_aside(tmp_path)
+    assert second.name == "2026-12-03_settings_changed_2"
+    assert (first / zemax_settings.OUTPUT_FOLDER / "run.json").exists()
+    assert (second / zemax_settings.OUTPUT_FOLDER / "run.json").exists()
+
+
+def test_a_design_with_no_run_has_nothing_to_set_aside(tmp_path):
+    assert zemax_settings.set_old_run_aside(tmp_path) is None
+    assert not (tmp_path / "superseded").exists()
+
+
+def test_superseded_runs_are_not_designs_and_are_not_pending(tmp_path):
+    write_design(tmp_path / "a", {"zmx": "a.zmx"}, {"zmx": "a.zmx"})
+    old = tmp_path / "a" / "superseded" / "2026-12-03_settings_changed"
+    old.mkdir(parents=True)
+    (old / zemax_settings.SETTINGS_FILE).write_text("{}", encoding="utf-8")
+    assert zemax_settings.pending_designs([tmp_path]) == []
