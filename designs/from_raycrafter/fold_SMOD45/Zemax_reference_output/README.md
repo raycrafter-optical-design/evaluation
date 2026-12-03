@@ -10,6 +10,8 @@ Steps that failed: 0. Warnings: 0 (see `run.json`).
 |---|
 | `as_exported/field_+0_deg/fft_mtf.txt` |
 | `as_exported/field_+0_deg/fft_mtf_curves.csv` |
+| `as_exported/field_+0_deg/huygens_mtf.txt` |
+| `as_exported/field_+0_deg/huygens_mtf_curves.csv` |
 | `as_exported/field_+0_deg/huygens_psf.txt` |
 | `as_exported/field_+0_deg/huygens_psf_grid.csv` |
 | `as_exported/field_+0_deg/opd_fan.txt` |
@@ -22,6 +24,8 @@ Steps that failed: 0. Warnings: 0 (see `run.json`).
 | `as_exported/field_+0_deg/zernike_standard.txt` |
 | `as_exported/field_+10_deg/fft_mtf.txt` |
 | `as_exported/field_+10_deg/fft_mtf_curves.csv` |
+| `as_exported/field_+10_deg/huygens_mtf.txt` |
+| `as_exported/field_+10_deg/huygens_mtf_curves.csv` |
 | `as_exported/field_+10_deg/huygens_psf.txt` |
 | `as_exported/field_+10_deg/huygens_psf_grid.csv` |
 | `as_exported/field_+10_deg/opd_fan.txt` |
@@ -34,6 +38,8 @@ Steps that failed: 0. Warnings: 0 (see `run.json`).
 | `as_exported/field_+10_deg/zernike_standard.txt` |
 | `as_exported/field_+5_deg/fft_mtf.txt` |
 | `as_exported/field_+5_deg/fft_mtf_curves.csv` |
+| `as_exported/field_+5_deg/huygens_mtf.txt` |
+| `as_exported/field_+5_deg/huygens_mtf_curves.csv` |
 | `as_exported/field_+5_deg/huygens_psf.txt` |
 | `as_exported/field_+5_deg/huygens_psf_grid.csv` |
 | `as_exported/field_+5_deg/opd_fan.txt` |
@@ -46,6 +52,8 @@ Steps that failed: 0. Warnings: 0 (see `run.json`).
 | `as_exported/field_+5_deg/zernike_standard.txt` |
 | `as_exported/field_+6p5_deg/fft_mtf.txt` |
 | `as_exported/field_+6p5_deg/fft_mtf_curves.csv` |
+| `as_exported/field_+6p5_deg/huygens_mtf.txt` |
+| `as_exported/field_+6p5_deg/huygens_mtf_curves.csv` |
 | `as_exported/field_+6p5_deg/huygens_psf.txt` |
 | `as_exported/field_+6p5_deg/huygens_psf_grid.csv` |
 | `as_exported/field_+6p5_deg/opd_fan.txt` |
@@ -58,6 +66,8 @@ Steps that failed: 0. Warnings: 0 (see `run.json`).
 | `as_exported/field_+6p5_deg/zernike_standard.txt` |
 | `as_exported/field_+7_deg/fft_mtf.txt` |
 | `as_exported/field_+7_deg/fft_mtf_curves.csv` |
+| `as_exported/field_+7_deg/huygens_mtf.txt` |
+| `as_exported/field_+7_deg/huygens_mtf_curves.csv` |
 | `as_exported/field_+7_deg/huygens_psf.txt` |
 | `as_exported/field_+7_deg/huygens_psf_grid.csv` |
 | `as_exported/field_+7_deg/opd_fan.txt` |
