@@ -120,6 +120,11 @@ BEST_FOCUS = Tolerance(1e-4, 1e-3, "mm", "0.1 µm is within the focus steps Zema
 FIRST_ORDER = Tolerance(
     1e-4, 0.1, "%", "Paraxial quantities have no sampling error; only rounding should differ."
 )
+# Evaluation (Rob's decision, 2026-12-03): the f-number is a gross statistic of a system, and a
+# difference in its second decimal place is acceptable as Partial. Every design, both tools. The
+# match and relative partial thresholds are those of FIRST_ORDER; ``rows.first_order_row`` also
+# scores the f-number Partial where its absolute difference is below this.
+F_NUMBER_ABSOLUTE_PARTIAL = 0.01
 
 CUT_BEAM_SIZE = Tolerance(
     1,

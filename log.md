@@ -284,3 +284,8 @@ against 10 to 16 % at 10 deg).
 Review of #75: the 0.13 % is a definition difference. RayCrafter's f-number is EFL over its
 traced entrance beam; Zemax's own trace gives that as 3.4568 (surfaces.csv, on-axis marginal ray at
 surface 1), within 2e-5 of RayCrafter's. Kept as a Fail: neither of Zemax's f-numbers is RayCrafter's.
+
+## 2026-12-03: f-number within 0.01 is Partial (Rob's decision)
+**Decision:** the f-number is a gross statistic of a system, and a difference in its second decimal place is acceptable. In every f-number row (RayCrafter on designs from Zemax and from RayCrafter, Optiland's "Focal length, f-number, exit pupil"), the f-number is Match or Partial within the existing relative thresholds, Partial as well where its absolute difference from Zemax's is under 0.01, Fail otherwise. A row that combines it with other quantities takes the worst verdict. Focal length and exit pupil tolerances are unchanged. One rule for every design (`rows.first_order_row`, `tolerances.F_NUMBER_ABSOLUTE_PARTIAL`).
+**Why:** Rob's decision: the second decimal of a gross statistic is acceptable. The row's note explains the Working F/# basis: RayCrafter's f-number is the focal length over the real beam it traces through the stop (Zemax's own trace of it gives 3.4568 against RayCrafter's 3.4569 on US005899585_Example01P); Zemax's Working F/# comes from the real marginal ray's angle at the image; the two differ by a few thousandths when the pupil is aberrated.
+**Verdicts:** US005899585_Example01P, RayCrafter, "Focal length and f-number": Fail to Partial (3.457 against 3.4523). No other verdict in either column changed (scoreboard before and after).

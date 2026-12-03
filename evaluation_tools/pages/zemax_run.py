@@ -18,7 +18,15 @@ import numpy as np
 
 from evaluation_tools.differences import largest, worst_absolute, worst_relative_percent
 from evaluation_tools.pages import tolerances, zemax_run_cases
-from evaluation_tools.pages.rows import failed, joined, largest_of, row, spot_row, wavefront_row
+from evaluation_tools.pages.rows import (
+    failed,
+    first_order_row,
+    joined,
+    largest_of,
+    row,
+    spot_row,
+    wavefront_row,
+)
 
 COMPARISON = "zemax_comparison.json"
 REPOSITORY = "https://github.com/raycrafter-optical-design/evaluation/blob/main"
@@ -257,7 +265,8 @@ def galvo_focus_rows(galvo: list[dict]) -> list[dict]:
 
 def first_order_rows(field_systems: list[dict]) -> list[dict]:
     """Focal length, f-number and exit pupil, by size."""
-    sizes, set_aside = [], []
+    pairs: dict[str, tuple[list, list]] = {}  # name: (Optiland's values, Zemax's), every system
+    set_aside = []
     for system in field_systems:
         for name, entry in system["first_order"].items():
             if isinstance(entry["optiland"], dict):  # a dict is an error Optiland raised
@@ -266,11 +275,13 @@ def first_order_rows(field_systems: list[dict]) -> list[dict]:
             if why:
                 set_aside.append(why)
                 continue
-            sizes.append(worst_relative_percent([entry["optiland"]], [entry["zemax"]]))
+            ours, theirs = pairs.setdefault(name, ([], []))
+            ours.append(entry["optiland"])
+            theirs.append(entry["zemax"])
     note = "Sizes; Optiland's signs may differ after a mirror"
     if set_aside:
         note += ". " + "; ".join(dict.fromkeys(set_aside))
-    return [row("Focal length, f-number, exit pupil", largest(sizes), tolerances.FIRST_ORDER, note)]
+    return [first_order_row("Focal length, f-number, exit pupil", pairs, note)]
 
 
 def optiland_spot_rows(field_systems: list[dict], fields: list[dict]) -> list[dict]:
@@ -499,8 +510,11 @@ def seidel_rows(field_systems: list[dict]) -> list[dict]:
 # --------------------------------------------------------------------- RayCrafter ---
 F_NUMBER_WORKING_NOTE = (
     "Zemax's ray aiming is real, so the fields fill the stop: the f-number is compared with "
-    "Zemax's Working F/# (rays traced through the stop), not its Image Space F/# (paraxial "
-    "entrance pupil)"
+    "Zemax's Working F/# (from the real marginal ray's angle at the image), not its Image Space "
+    "F/# (paraxial entrance pupil). RayCrafter's f-number is the focal length over the real beam "
+    "it traces through the stop; Zemax's own trace of that beam gives the same (3.4568 against "
+    "RayCrafter's 3.4569 on US005899585_Example01P). The two definitions differ by a few "
+    "thousandths when the pupil is aberrated"
 )
 
 
@@ -519,13 +533,12 @@ def raycrafter_rows(results: dict, optiland: dict, system: str = "") -> list[dic
     if "as_authored_flat_image" in results and not alone:
         rows += galvo_rows(results["as_authored_flat_image"]["angles"])
     rows += [
-        row(
+        first_order_row(
             "Focal length and f-number",
-            largest(
-                worst_relative_percent([sweep[key]["raycrafter"]], [sweep[key]["zemax"]])
+            {
+                key: ([sweep[key]["raycrafter"]], [sweep[key]["zemax"]])
                 for key in ("effective_focal_length_mm", "f_number")
-            ),
-            tolerances.FIRST_ORDER,
+            },
             F_NUMBER_WORKING_NOTE if sweep["f_number"].get("zemax_basis") == "working" else "",
         ),
         chief_ray_at_image_row(sweep),

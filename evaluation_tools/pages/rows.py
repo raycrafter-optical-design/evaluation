@@ -48,6 +48,41 @@ def row(label: str, difference: float, tolerance: Tolerance, note: str = "") -> 
     }
 
 
+F_NUMBER_NOTE = (
+    "f-number: Partial where it differs from Zemax's by under "
+    f"{tolerances.F_NUMBER_ABSOLUTE_PARTIAL:g}, a gross statistic (Rob's decision, 2026-12-03)"
+)
+
+
+def first_order_row(label: str, pairs: dict[str, tuple[object, object]], note: str = "") -> dict:
+    """A first-order row from ``{name: (tool's value, Zemax's value)}``: the largest relative
+    difference, against ``FIRST_ORDER``, except that the ``"f_number"`` pair is Partial, not Fail,
+    where its absolute difference is under ``F_NUMBER_ABSOLUTE_PARTIAL``. The row's verdict is the
+    worst of its quantities; the note says so where the absolute rule changed it."""
+    tolerance = tolerances.FIRST_ORDER
+    percent = {name: worst_relative_percent(*pair) for name, pair in pairs.items()}
+    result = row(label, largest(percent.values()), tolerance, note)
+    if "f_number" not in pairs:
+        return result
+    others = [value for name, value in percent.items() if name != "f_number"]
+    f_percent = percent["f_number"]
+    f_status = status_of(f_percent, tolerance)
+    if (
+        f_status == "fail"
+        and worst_absolute(*pairs["f_number"]) < tolerances.F_NUMBER_ABSOLUTE_PARTIAL
+    ):
+        f_status = "partial"
+    order = {"match": 0, "partial": 1, "fail": 2}
+    statuses = [status_of(value, tolerance) for value in others] + [f_status]
+    if math.isnan(largest(others + [0.0])):
+        statuses.append("fail")
+    final = max(statuses, key=order.__getitem__)
+    if final != result["result"]:
+        result["result"] = final
+        result["note"] = _sentences(note, F_NUMBER_NOTE)
+    return result
+
+
 def joined(scans: list[dict], key: str) -> np.ndarray:
     """The values under ``key`` of every scan, one after the other, as one array."""
     return np.concatenate([np.asarray(scan[key], dtype=float).ravel() for scan in scans])

@@ -28,7 +28,14 @@ from evaluation_tools.pages.raycrafter_sections import (
     tested_html,
     zemax_layouts_html,
 )
-from evaluation_tools.pages.rows import failed, largest_of, row, spot_row, wavefront_row
+from evaluation_tools.pages.rows import (
+    failed,
+    first_order_row,
+    largest_of,
+    row,
+    spot_row,
+    wavefront_row,
+)
 from evaluation_tools.pages.zemax_run_page import figure_html, run_when, table_html
 
 FRAME_PATH = Path(__file__).with_name("page_wrapper.html")
@@ -412,10 +419,9 @@ def first_order_rows(first: dict) -> list[dict]:
             )
         ]
     return [
-        row(
+        first_order_row(
             "Focal length" + (" and f-number" if "f_number" in first else ""),
-            relative_percent(list(first.values())),
-            tolerances.FIRST_ORDER,
+            {name: ([pair["raycrafter"]], [pair["zemax"]]) for name, pair in first.items()},
         )
     ]
 

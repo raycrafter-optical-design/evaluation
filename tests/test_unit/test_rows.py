@@ -2,7 +2,7 @@
 
 from __future__ import annotations
 
-from evaluation_tools.pages.rows import spot_row, wavefront_row
+from evaluation_tools.pages.rows import first_order_row, spot_row, wavefront_row
 
 
 def test_spot_under_the_floor_is_a_match_whatever_the_percentage():
@@ -43,3 +43,47 @@ def test_wavefront_threshold_is_per_point():
 
 def test_missing_wavefront_fails():
     assert wavefront_row("w", [float("nan")], [1.0])["result"] == "fail"
+
+
+def f_number_row(f_ours, f_zemax, focal_ours=50.0, focal_zemax=50.0):
+    return first_order_row(
+        "Focal length and f-number",
+        {
+            "effective_focal_length_mm": ([focal_ours], [focal_zemax]),
+            "f_number": ([f_ours], [f_zemax]),
+        },
+    )
+
+
+def test_f_number_within_a_hundredth_is_partial_not_fail():
+    # US005899585_Example01P: 3.457 against Zemax's 3.4523 (0.13 %)
+    result = f_number_row(3.457, 3.4523)
+    assert result["result"] == "partial"
+    assert "0.01" in result["note"]
+
+
+def test_f_number_beyond_a_hundredth_and_the_relative_limit_fails():
+    assert f_number_row(3.47, 3.4523)["result"] == "fail"
+
+
+def test_f_number_relative_rule_is_unchanged_for_large_values():
+    assert f_number_row(100.05, 100.0)["result"] == "partial"  # 0.05 %, absolute 0.05
+    assert f_number_row(100.5, 100.0)["result"] == "fail"
+
+
+def test_f_number_exact_match_stays_a_match():
+    assert f_number_row(3.4523, 3.4523)["result"] == "match"
+
+
+def test_row_is_the_worse_of_focal_length_and_f_number():
+    assert f_number_row(3.457, 3.4523, focal_ours=50.2)["result"] == "fail"
+    assert f_number_row(3.457, 3.4523, focal_ours=float("nan"))["result"] == "fail"
+
+
+def test_missing_f_number_fails():
+    assert f_number_row(float("nan"), 3.4523)["result"] == "fail"
+
+
+def test_row_without_f_number_is_scored_as_before():
+    result = first_order_row("Focal length", {"effective_focal_length_mm": ([50.04], [50.0])})
+    assert result["result"] == "partial"
