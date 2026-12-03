@@ -692,8 +692,9 @@ def distortion_rows(distortion: dict, unit: str, afocal: bool) -> list[dict]:
                 f"At the largest field: Zemax {edge['zemax']:.4g} %, RayCrafter "
                 f"{edge['raycrafter']:.4g} %"
                 + (
-                    ". For collimated output the two programs may define f-theta differently "
-                    "(leaving angle or its tangent); not yet resolved"
+                    ". For collimated output the two define f-theta differently: Zemax as "
+                    "tan(leaving angle) / (m x entering angle) - 1, RayCrafter as leaving angle / "
+                    "(m x entering angle) - 1. Zemax's own rays give both numbers (raycrafter #211)"
                     if afocal and kind == "f_theta"
                     else ""
                 ),
