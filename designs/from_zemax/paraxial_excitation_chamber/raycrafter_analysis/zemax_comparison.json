@@ -1,15 +1,14 @@
 {
  "versions": {
   "optiland": "0.6.3",
-  "raycrafter": "0.0.8.dev116+gff5a8d20f",
-  "raycrafter_commit": "ff5a8d20f9cfc97deb292f6e14f16fa8a1035f31"
+  "raycrafter": "0.0.9.dev29+gdcd35344d",
+  "raycrafter_commit": "dcd35344dbc743803afd258f0d8aeb1989171a6b"
  },
  "raycrafter_branch": "dev (not the release on PyPI)",
  "import_notes": [
   "The file has a model glass (index 1.56, Abbe number 64.1673). Its index at other wavelengths is estimated from those two numbers, and may differ a little from Zemax's. Its partial dispersion offset (-0.0009) is not used.",
-  "The image is inside the glass behind surface 3. RayCrafter cannot put the image inside glass yet, so the glass was given a flat back face at the image plane: rays meet the image where they do in Zemax. Moving the image plane away from the glass puts it in air.",
-  "1 lens(es) are not in the catalogue and were named \"Imported lens N\".",
-  "The file gives its fields as image heights, which were turned into beam angles: 5 mm is 5.711 deg."
+  "The file gives its fields as image heights, which were turned into beam angles: 5 mm is 5.711 deg.",
+  "Surface 3 is a flat face with Custom (nd 1.56, Vd 64.1673) behind it and no lens of its own; it was imported as an aperture 60 mm across (the file's aperture there) that holds the medium."
  ],
  "own_fields": {
   "system": "own_fields",
@@ -28,24 +27,35 @@
     "field_mm": 0.0,
     "ray_fan_worst_difference_mm": 3.2592705792033883e-06,
     "mtf_worst_difference": {
-     "none": "No diffraction image: the image plane is far from any focus, or the output is collimated"
+     "tangential": 0.005509953068215834,
+     "sagittal": 0.005509953068215834
     },
     "all_wavelengths_mtf_worst_difference": {
-     "none": "No diffraction image: the image plane is far from any focus, or the output is collimated"
+     "tangential": 0.005509953068215834,
+     "sagittal": 0.005509953068215834
+    },
+    "strehl": {
+     "zemax_huygens": 0.448,
+     "raycrafter": 0.4526492975519911
     }
    },
    {
     "field_mm": 5.0,
     "ray_fan_worst_difference_mm": 3.2592705796474775e-06,
     "mtf_worst_difference": {
-     "none": "No diffraction image: the image plane is far from any focus, or the output is collimated"
+     "tangential": 0.005509953069252477,
+     "sagittal": 0.005509953069785967
     },
     "all_wavelengths_mtf_worst_difference": {
-     "none": "No diffraction image: the image plane is far from any focus, or the output is collimated"
+     "tangential": 0.005509953069252477,
+     "sagittal": 0.005509953069785967
+    },
+    "strehl": {
+     "zemax_huygens": 0.448,
+     "raycrafter": 0.4526492975445487
     }
    }
   ],
-  "wavefront_unavailable": "No diffraction image: the image plane is far from any focus",
   "rms_spot_mm": {
    "field_deg": [
     0.0,
@@ -94,27 +104,107 @@
     0.003148600473308729
    ],
    "raycrafter": [
-    0.003146690915424531,
-    0.0031466909154245514,
-    0.0031466909154245493,
-    0.0031466909154245363,
-    0.003146690915424543,
-    0.003146690915424533,
-    0.0031466909154245735,
-    0.0031466909154245566,
-    0.003146690915424547,
-    0.003146690915424529,
-    0.0031466909154245297,
-    0.0031466909154245636,
-    0.003146690915424565,
-    0.003146690915424521,
-    0.0031466909154245644,
-    0.003146690915424542,
-    0.003146690915424576,
-    0.003146690915424539,
-    0.003146690915424533,
-    0.0031466909154245198,
-    0.0031466909154245354
+    0.003148599972052889,
+    0.0031485999720528837,
+    0.0031485999720528906,
+    0.0031485999720528876,
+    0.0031485999720528685,
+    0.003148599972052898,
+    0.0031485999720528564,
+    0.003148599972052859,
+    0.0031485999720528607,
+    0.0031485999720528754,
+    0.0031485999720528898,
+    0.003148599972052867,
+    0.003148599972052861,
+    0.003148599972052903,
+    0.0031485999720528533,
+    0.0031485999720528767,
+    0.003148599972052914,
+    0.003148599972052866,
+    0.0031485999720528924,
+    0.003148599972052886,
+    0.003148599972052917
+   ]
+  },
+  "rms_wavefront_waves": {
+   "zemax": [
+    0.14577740670996828,
+    0.14577740670995168,
+    0.14577740670995734,
+    0.1457774067099521,
+    0.14577740670994735,
+    0.14577740670994277,
+    0.14577740670995182,
+    0.14577740670994258,
+    0.14577740670996625,
+    0.14577740670993816,
+    0.14577740670995074,
+    0.1457774067099529,
+    0.14577740670996117,
+    0.14577740670993536,
+    0.14577740670998146,
+    0.14577740670995537,
+    0.1457774067099561,
+    0.14577740670995096,
+    0.145777406709964,
+    0.1457774067099956,
+    0.1457774067099525
+   ],
+   "raycrafter": [
+    0.14654004389098196,
+    0.14654004389296088,
+    0.14654004389324193,
+    0.14654004388573036,
+    0.14654004388897565,
+    0.1465400438928817,
+    0.14654004389038489,
+    0.14654004389115136,
+    0.1465400438910709,
+    0.14654004389111336,
+    0.146540043888226,
+    0.14654004389279884,
+    0.14654004389050831,
+    0.14654004389431147,
+    0.14654004389296305,
+    0.14654004389170752,
+    0.1465400438920704,
+    0.1465400438890907,
+    0.1465400438924537,
+    0.14654004389294387,
+    0.14654004389104497
+   ]
+  },
+  "strehl": {
+   "zemax_from_rms_wavefront": [
+    0.4321606373224572,
+    0.4321606373224442,
+    0.43216063732232823,
+    0.4321606373224391,
+    0.4321606373224573
+   ],
+   "raycrafter": [
+    0.4497944563342018,
+    0.4497944563267354,
+    0.44979445632537707,
+    0.44979445636241894,
+    0.44979445634618637,
+    0.4497944563252803,
+    0.44979445633836274,
+    0.4497944563341822,
+    0.44979445633549286,
+    0.4497944563385284,
+    0.44979445634839144,
+    0.44979445632640014,
+    0.4497944563387035,
+    0.44979445632132226,
+    0.4497944563270436,
+    0.44979445633375076,
+    0.4497944563335204,
+    0.44979445634832826,
+    0.44979445633747456,
+    0.44979445632693066,
+    0.4497944563353456
    ]
   },
   "other_wavelengths": [],
@@ -126,13 +216,26 @@
    "zemax": 0.0,
    "raycrafter": 3.98309510298336e-14
   },
-  "field_curvature_unavailable": "No focus: the light comes to none behind the last element"
+  "field_curvature": {
+   "tangential": {
+    "worst_difference_mm": 0.08623325338760576,
+    "worst_difference_from_axis_mm": 1.6778726845412262e-12
+   },
+   "sagittal": {
+    "worst_difference_mm": 0.08623325338592788,
+    "worst_difference_from_axis_mm": 0.0
+   }
+  }
  },
  "figs": {
   "rms_vs_field": "figs/rms_vs_field.png",
+  "wavefront_vs_field": "figs/wavefront_vs_field.png",
   "distortion": "figs/distortion.png",
+  "field_curvature": "figs/field_curvature.png",
   "mtf_field_1": "figs/mtf_field_1.png",
+  "colour_mtf_field_1": "figs/colour_mtf_field_1.png",
   "mtf_field_2": "figs/mtf_field_2.png",
+  "colour_mtf_field_2": "figs/colour_mtf_field_2.png",
   "ray_fan": "figs/ray_fan.png"
  }
 }

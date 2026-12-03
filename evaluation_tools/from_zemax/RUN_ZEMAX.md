@@ -26,6 +26,16 @@ At the end it lists every step that failed and every warning; both are also in `
 tracebacks are in `run.log`. One failed step does not stop the rest. Wait for Dropbox again, then
 hand over the folder. Nothing needs reading off by hand.
 
+## Everything not yet run
+
+```
+uv run make_zemax_reference.py --pending --list     # which designs, and what for (no Zemax needed)
+uv run make_zemax_reference.py --pending
+```
+
+It runs every design that has settings and no `Zemax_reference_output/run.json`. A design that
+cannot be analysed is named at the end and does not stop the others. Nothing is done by hand.
+
 ## Designs made in RayCrafter
 
 The same command; the name is enough. Their `.zmx` were exported on another PC and need no RayCrafter
@@ -74,6 +84,9 @@ Write its `zemax_analyses.md` (what and why) and `zemax_analyses.json` (settings
 | `field_sweep` | leave out if the file has its own fields. `configuration` with the galvo straight, `galvo_surface`, `set_thickness_mm`, `stop_surface`, `fields_y_deg`, `also_flat_image` |
 | `as_exported` | designs made in RayCrafter, instead of the three above: the field type, fields, aperture, wavelengths and afocal setting Zemax should find in the file. `also_float_by_stop_size` records the f-numbers again with that aperture type |
 | `own_fields` | for a file with its own fields: `field_type`, `fields_y`; `also_afocal` repeats it with "Afocal Image Space" ticked |
+| `as_exported.apodization` | the apodization Zemax should find, `type` and `factor`; `also_set_apodization` repeats the analyses with it set through Zemax |
+| `as_exported.also_quick_focus` | Zemax's Quick Focus, and the thickness it gives |
+| `sampling.mtf_diffraction_limit` | a second FFT MTF with Zemax's diffraction limit |
 | `index_wavelengths_um` | wavelengths at which the index after every surface is tabulated (with `own_fields`); a model glass is also tabulated with its dPgF set to 0 |
 | `sampling` | rings of rays, pupil and image sampling, MTF range, focus range. Optional: `skip` (names of analyses), `zernike_pupil`. `huygens_image_delta_um` may be a list, one for each field |
 

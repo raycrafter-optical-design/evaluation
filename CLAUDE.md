@@ -187,9 +187,12 @@ by hand to a `Zemax_reference_output/`.
 Before work that needs Zemax, **ask whether Zemax can be run on this machine**, as that decides
 the workflow.
 
-- **If not:** a person runs it, at present on another PC without an agent. Exchange files through
-  `zemax_interop/` in the project folder above this repository (mirrored by Dropbox; its
-  `README.md` explains the layout), and give a short checklist of what to read off.
+- **If not:** a person runs it, at present on another PC without an agent, which sees this
+  repository through Dropbox. Make the check a design here, merged into `main`, and give the one
+  command to run. There is no exchange folder outside the repository.
+- **Everything is scripted.** Never ask a person to read, set or save something in OpticStudio by
+  hand: if a check needs a step the script lacks, add it to the script. (Pictures of the 3D layout
+  are `save_zemax_layouts.py`.)
 - Never say a file works in Zemax unless a person, or a run of Zemax itself, has shown it.
   Reloading a file in Optiland proves little: its reader and writer can share a mistake.
 

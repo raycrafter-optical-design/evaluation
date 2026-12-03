@@ -1,0 +1,102 @@
+{
+  "format": "raycrafter-project",
+  "format_version": 22,
+  "written_by": "RayCrafter 0.0.9.dev29+gdcd35344d",
+  "elements": [
+    {
+      "type": "window",
+      "front_z_mm": 51.0,
+      "diameter_mm": 22.0,
+      "thickness_mm": 0.17,
+      "material": "N-BK7",
+      "coating": "Uncoated",
+      "medium_after": "air",
+      "label": "",
+      "assembly": null,
+      "locked_to_next": false,
+      "is_stop": false,
+      "is_back_aperture": false
+    },
+    {
+      "type": "lens",
+      "part": {
+        "vendor": "Thorlabs",
+        "part_number": "AC254-050-A",
+        "mount_type": null,
+        "clear_diameter_mm": 25.4
+      },
+      "front_z_mm": 146.17000000000002,
+      "flipped": false,
+      "surfaces": [
+        {
+          "radius_mm": 33.34000000000005,
+          "thickness_after_mm": 9.0,
+          "material_after": "N-BAF10",
+          "conic": 0.0,
+          "aspheric_coefficients": [],
+          "semi_aperture_mm": null,
+          "is_own_stop": false
+        },
+        {
+          "radius_mm": -22.27999999999998,
+          "thickness_after_mm": 2.5,
+          "material_after": "SF10",
+          "conic": 0.0,
+          "aspheric_coefficients": [],
+          "semi_aperture_mm": null,
+          "is_own_stop": false
+        },
+        {
+          "radius_mm": -291.07000000000244,
+          "thickness_after_mm": 43.22018758686,
+          "material_after": "air",
+          "conic": 0.0,
+          "aspheric_coefficients": [],
+          "semi_aperture_mm": null,
+          "is_own_stop": false
+        }
+      ],
+      "medium_after": "air",
+      "label": "",
+      "assembly": null,
+      "locked_to_next": false,
+      "is_stop": false,
+      "is_back_aperture": false
+    }
+  ],
+  "assemblies": [],
+  "next_assembly": 1,
+  "fields": [
+    {
+      "kind": "object_point",
+      "height_x_mm": 0.0,
+      "height_y_mm": -0.0,
+      "numerical_aperture": 0.03,
+      "wavelength_nm": 550.0,
+      "colour": null
+    }
+  ],
+  "selected_field": 0,
+  "image_z_mm": 255.38453787707073,
+  "image_tangential_radius_mm": null,
+  "image_sagittal_radius_mm": null,
+  "image_gap_locked": false,
+  "source_z_mm": 50.0,
+  "source_gap_locked": false,
+  "rays_per_field": 5,
+  "colour_rule": "wavelength",
+  "detector": null,
+  "fields_fill_stop": false,
+  "scan_mirror": {
+    "enabled": false,
+    "minor_diameter_mm": 10.0,
+    "thickness_mm": 0.0,
+    "max_scan_angle_deg": 5.0,
+    "angle_count": 3
+  },
+  "beam_profile": "uniform",
+  "gaussian_fill_factor": 1.0,
+  "source_medium": "WATER",
+  "imported_from": null,
+  "named_designs": []
+}

@@ -2,11 +2,12 @@
 
 import json
 import math
+from types import SimpleNamespace
 
 import pytest
 
 from evaluation_tools.from_zemax import make_zemax_reference as reference
-from evaluation_tools.from_zemax import zemax_settings
+from evaluation_tools.from_zemax import zemax_settings, zemax_windows
 
 
 def test_hexapolar_pupil_has_the_centre_first_and_stays_inside():
@@ -142,7 +143,9 @@ def run_as_exported(tmp_path, monkeypatch, settings, system):
     monkeypatch.setattr(reference, "beam_numbers", lambda *_: dict(numbers))
     monkeypatch.setattr(reference, "trace_pupil", lambda *_: [dict(ray)])
     monkeypatch.setattr(reference, "surface_rows", lambda run, hx, hy, label: [dict(label)])
-    monkeypatch.setattr(reference, "run_analysis", lambda run, name, *_: analyses.append(name))
+    for module in (reference, zemax_windows):  # the prescription, and every other analysis
+        monkeypatch.setattr(module, "run_analysis", lambda run, name, *_: analyses.append(name))
+    monkeypatch.setattr(reference, "save_as_zemax_writes_it", lambda *_: None)
     reference.do_own_fields(run, tmp_path / "design.zmx", "as_exported")
     return run, analyses
 
@@ -224,3 +227,62 @@ def test_float_by_stop_size_is_a_system_of_its_own_only_where_asked_for():
         "as_exported_float_by_stop_size",
     ]
     assert zemax_settings.planned_systems({"as_exported": {}}) == ["as_exported"]
+
+
+def test_pending_designs_are_those_with_settings_and_no_run(tmp_path):
+    for name, has_settings, was_run in [
+        ("b", True, False),
+        ("a", True, False),
+        ("done", True, True),
+        ("draft", False, False),
+    ]:
+        folder = tmp_path / name
+        (folder / zemax_settings.OUTPUT_FOLDER).mkdir(parents=True)
+        if has_settings:
+            (folder / zemax_settings.SETTINGS_FILE).write_text("{}", encoding="utf-8")
+        if was_run:
+            (folder / zemax_settings.OUTPUT_FOLDER / "run.json").write_text("{}", encoding="utf-8")
+    assert zemax_settings.pending_designs([tmp_path]) == ["a", "b"]
+
+
+def test_the_new_changed_systems_are_planned_where_asked_for():
+    settings = {"as_exported": {"also_set_apodization": True, "also_quick_focus": True}}
+    assert zemax_settings.planned_systems(settings) == [
+        "as_exported",
+        zemax_settings.SET_APODIZATION,
+        zemax_settings.QUICK_FOCUS,
+    ]
+
+
+def test_the_diffraction_limit_is_a_second_mtf_where_asked_for():
+    sampling = {
+        "fft_pupil": "S_64x64",
+        "wavefront_map": "S_64x64",
+        "mtf_max_per_mm": 0.0,
+        "huygens_pupil": "S_64x64",
+        "huygens_image": "S_64x64",
+        "huygens_image_delta_um": 0.0,
+    }
+    names = [each[0] for each in zemax_settings.beam_analyses(sampling, 1)]
+    assert "fft_mtf_with_limit" not in names
+    sampling["mtf_diffraction_limit"] = True
+    added = zemax_settings.beam_analyses(sampling, 1)[-1]
+    assert added[0] == "fft_mtf_with_limit" and added[2]["ShowDiffractionLimit"] is True
+
+
+def test_every_curve_of_a_plot_is_written_a_point_per_row(tmp_path):
+    axis = SimpleNamespace(Data=[0.0, 1.0])
+    values = SimpleNamespace(Data=[2.0, float("nan"), 4.0, 5.0], Rows=2, Cols=2)
+    series = SimpleNamespace(
+        XData=axis, YData=values, SeriesLabels=["T", "S"], Description="field", XLabel="x"
+    )
+    results = SimpleNamespace(NumberOfDataSeries=1, GetDataSeries=lambda index: series)
+    run = reference.Run(None, None, tmp_path, exported_settings())
+    zemax_windows.write_curves(run, "plot", results)
+    lines = (tmp_path / "plot_curves.csv").read_text().splitlines()
+    assert lines[1:] == [
+        "0,field,T,x,0.0,2.0",
+        "0,field,T,x,1.0,4.0",
+        "0,field,S,x,0.0,",
+        "0,field,S,x,1.0,5.0",
+    ]

@@ -54,8 +54,16 @@ def test_the_zemax_settings_say_what_the_export_says(design_dir):
     assert [float(value) for value in lines["YFLN"]] == expected["fields_y"]
     assert (lines["FTYP"][6] == "1") == expected["afocal_image_space"]
     assert expected["field_type"] == {"0": "Angle", "1": "ObjectHeight"}[lines["FTYP"][0]]
-    keyword = {"EntrancePupilDiameter": "ENPD", "ObjectSpaceNA": "OBNA"}[expected["aperture_type"]]
-    assert float(lines[keyword][0]) == expected["aperture_value"]
+    if expected["aperture_type"] == "FloatByStopSize":
+        assert "FLOA" in lines
+    else:
+        keyword = {"EntrancePupilDiameter": "ENPD", "ObjectSpaceNA": "OBNA"}
+        assert float(lines[keyword[expected["aperture_type"]]][0]) == expected["aperture_value"]
+    apodization = expected.get("apodization")
+    if apodization:  # GFAC: factor, then type (0 uniform, 1 Gaussian)
+        factor, kind = (float(value) for value in lines.get("GFAC", ["0", "0"]))
+        assert (kind == 1) == (apodization["type"] == "Gaussian")
+        assert factor == apodization.get("factor", 0)
     wavelengths = [line.split()[2] for line in zmx.splitlines() if line.startswith("WAVM")]
     assert len(wavelengths) == len(expected["wavelengths_um"])
     for found, wanted in zip(wavelengths, expected["wavelengths_um"]):

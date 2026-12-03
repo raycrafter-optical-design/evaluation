@@ -263,6 +263,16 @@ def glass_indices(bench: Bench, project: dict, system: dict) -> list[dict[str, A
 
 
 # ------------------------------------------------------------------ one design ---
+def drawn_rays(spot: Any) -> np.ndarray:
+    """``(n, 4)``: x, y (mm), dx/dz, dy/dz at the image of the rays of RayCrafter's spot diagram.
+
+    Its ray arrays also hold the quadrature rays its numbers come from (raycrafter #170), which
+    are at none of the pattern's points.
+    """
+    every = np.column_stack([spot.position_x, spot.position_y, spot.slope_x, spot.slope_y])
+    return every[spot.drawn]
+
+
 class Comparison:
     """One design: RayCrafter's bench, Zemax's folder, and what the two are asked.
 
@@ -377,20 +387,17 @@ class Comparison:
         paired = can_pair(
             pairs, pattern_size, len(spot.x), spot.pattern_rays_through, through(traced)
         )
+        ours = drawn_rays(spot)
         if paired:
             mine, theirs, counts = pair_survivors(
                 pairs,
                 pattern_size,
-                np.column_stack([spot.position_x, spot.position_y, spot.slope_x, spot.slope_y]),
+                ours,
                 np.column_stack([x, y, slope_x, slope_y]),
                 through(traced),
             )
-            position = np.hypot(
-                spot.position_x[mine] - x[theirs], spot.position_y[mine] - y[theirs]
-            )
-            slope = np.hypot(
-                spot.slope_x[mine] - slope_x[theirs], spot.slope_y[mine] - slope_y[theirs]
-            )
+            position = np.hypot(ours[mine, 0] - x[theirs], ours[mine, 1] - y[theirs])
+            slope = np.hypot(ours[mine, 2] - slope_x[theirs], ours[mine, 3] - slope_y[theirs])
         else:
             counts = {"raycrafter": pattern_size - spot.pattern_rays_through}
         chief = self.bench.summary().chief_ray_image_mm[index]
@@ -706,7 +713,7 @@ class Comparison:
         for axes in all_axes.flat[count:]:
             axes.set_axis_off()
         for index, axes in enumerate(all_axes.flat[:count]):
-            spot = self.bench.spots()[index]
+            drawn_x, drawn_y = drawn_rays(self.bench.spots()[index])[:, :2].T
             rays = self.rays[self.numbers[index]["field"]]
             x, y = rays_on_image(rays, self.afocal)
             kept = through(rays)
@@ -717,8 +724,8 @@ class Comparison:
                 label="Zemax",
             )
             axes.plot(
-                1000 * (spot.position_x - spot.position_x[0]),
-                1000 * (spot.position_y - spot.position_y[0]),
+                1000 * (drawn_x - drawn_x[0]),
+                1000 * (drawn_y - drawn_y[0]),
                 ".",
                 color="#2a78d6",
                 ms=4,

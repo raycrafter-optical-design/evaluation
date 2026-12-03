@@ -1,0 +1,27 @@
+{
+ "zmx": "objective_at_infinity_AC254-050-A.zmx",
+ "as_exported": {
+  "field_type": "ObjectHeight",
+  "fields_y": [
+   0.0,
+   1.5,
+   3.0
+  ],
+  "afocal_image_space": true,
+  "wavelengths_um": [
+   0.555
+  ],
+  "aperture_type": "FloatByStopSize",
+  "aperture_value": 4.0
+ },
+ "sampling": {
+  "ray_rings": 10,
+  "fft_pupil": "S_256x256",
+  "wavefront_map": "S_64x64",
+  "huygens_pupil": "S_128x128",
+  "huygens_image": "S_128x128",
+  "huygens_image_delta_um": 0.0,
+  "mtf_max_per_mm": 0.0,
+  "focus_range_mm": 10.0
+ }
+}

@@ -1,6 +1,7 @@
 """Tests for the comparisons with Zemax, on cases with known answers."""
 
 import math
+from types import SimpleNamespace
 
 import numpy as np
 import pytest
@@ -103,3 +104,15 @@ def test_a_glass_is_paired_by_position_even_if_its_index_is_near_one():
     # RayCrafter's index after each surface between object and image: lens front, back, mirror.
     pairs = compare_zemax.pair_glass_indices([1.005, 1.0, 1.0], project, system)
     assert pairs == [{"glass": "N-BK7", "zemax": 1.5168, "raycrafter": 1.005}]
+
+
+def test_only_the_rays_of_the_spot_diagram_are_paired_with_zemaxs():
+    values = np.array([1.0, 2.0, 3.0])
+    spot = SimpleNamespace(
+        position_x=values,
+        position_y=10 * values,
+        slope_x=values,
+        slope_y=values,
+        drawn=np.array([True, False, True]),
+    )
+    assert compare_zemax.drawn_rays(spot)[:, :2].tolist() == [[1.0, 10.0], [3.0, 30.0]]

@@ -45,6 +45,8 @@ upstream/
   optiland_issues_found.md every Optiland problem found: symptom, cause, repro, upstream link
   upstream_issues.json     where each of those stands upstream (read by the pages)
   repro_*.py               short stand-alone reproductions, for upstream reports
+  sf_glasses/              the SF5, SF10 and SF11 report and patch (open upstream)
+  zemax_evidence/          files as OpticStudio saved them, for the ZMX writer problems
 
 evaluation_tools/
   designs.py               where designs are, by kind
@@ -60,6 +62,7 @@ evaluation_tools/
     make_zemax_reference.py  runs Zemax, by a person on the Zemax PC (RUN_ZEMAX.md says how)
     zemax_settings.py        what that run does for each design
     zemax_glass.py           that run's glass index tables and ignored surfaces
+    zemax_windows.py         that run's analysis windows and the files they become
     save_zemax_layouts.py    pictures of Zemax's 3D layout, by a person on the Zemax PC
     zemax_reference.py       reads that run
     compare_optiland.py, compare_raycrafter.py   each tool against that run
@@ -106,6 +109,8 @@ designs/from_raycrafter/<name>/   (designs/from_raycrafter/README.md has more)
   Zemax_reference_output/  what Zemax gives for that .zmx; ground truth, never edited
   superseded/              older exports, each with the Zemax output that belongs to it
   Zemax_layouts/           folded designs: Zemax's 3D layout as pictures (save_zemax_layouts.py)
+  raycrafter_layout.png    folded designs: RayCrafter's picture of the same
+  thorlabs_file/           clipped_negative_lens only: Zemax on the vendor's file of the lens
   raycrafter_analysis/     RayCrafter against that output (README.md lists the files)
   HTML_summary/index.html  generated page
 

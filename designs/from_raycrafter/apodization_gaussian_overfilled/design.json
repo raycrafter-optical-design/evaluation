@@ -1,0 +1,14 @@
+{
+ "name": "apodization_gaussian_overfilled",
+ "title": "Gaussian beam overfilling its edge",
+ "summary": "A Thorlabs LA1509 singlet (f = 100 mm) at 550 nm under a 14 mm beam cut from a Gaussian twice as wide (fill factor 2, written `GFAC 0.25 1`: it shows which number Zemax takes as the factor).",
+ "tests": "RayCrafter writes a Gaussian beam profile as Zemax's Gaussian pupil apodization, `GFAC G 1`\nwith G = 1 / F^2 for a fill factor F; the syntax is inferred, not copied from a Zemax file.\nDoes Zemax read it so, and then give RayCrafter's Strehl and MTF?",
+ "raycrafter_issues": [
+  140
+ ],
+ "raycrafter_project": "apodization_gaussian_overfilled.raycrafter",
+ "zmx": "apodization_gaussian_overfilled.zmx",
+ "wavelengths_um": [
+  0.55
+ ]
+}

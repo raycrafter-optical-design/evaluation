@@ -18,6 +18,8 @@ DESIGNS = [REPO_ROOT / "designs" / kind for kind in ("from_zemax", "from_raycraf
 OUTPUT_FOLDER = "Zemax_reference_output"
 SETTINGS_FILE = "zemax_analyses.json"
 FLOAT_BY_STOP = "as_exported_float_by_stop_size"
+SET_APODIZATION = "as_exported_set_apodization"
+QUICK_FOCUS = "as_exported_quick_focus"
 PRIMARY = 1  # wavelength number, unless the settings name another; see ``wavelength_number``
 FIELD_UNITS = {
     "Angle": "deg",
@@ -95,6 +97,16 @@ def load_settings(design_dir: Path) -> dict[str, Any]:
     return settings
 
 
+def pending_designs(parents: list[Path] = DESIGNS) -> list[str]:
+    """The designs that say what Zemax is to do (``zemax_analyses.json``) and have no run."""
+    return sorted(
+        path.parent.name
+        for parent in parents
+        for path in parent.glob(f"*/{SETTINGS_FILE}")
+        if not (path.parent / OUTPUT_FOLDER / "run.json").exists()
+    )
+
+
 def planned_systems(settings: dict[str, Any]) -> list[str]:
     """The names of the systems the settings ask for, in the order they are done."""
     names = []
@@ -111,8 +123,13 @@ def planned_systems(settings: dict[str, Any]) -> list[str]:
             names.append(name)
     if settings.get("own_fields", {}).get("also_afocal"):
         names.append("own_fields_afocal")
-    if settings.get("as_exported", {}).get("also_float_by_stop_size"):
-        names.append(FLOAT_BY_STOP)
+    for key, name in (
+        ("also_float_by_stop_size", FLOAT_BY_STOP),
+        ("also_set_apodization", SET_APODIZATION),
+        ("also_quick_focus", QUICK_FOCUS),
+    ):
+        if settings.get("as_exported", {}).get(key):
+            names.append(name)
     return names
 
 
@@ -167,6 +184,9 @@ def beam_analyses(sampling: dict[str, Any], field: int) -> list[tuple[str, str, 
     ]
     if sampling.get("focus_at_each_beam"):
         analyses += focus_analyses(sampling)
+    if sampling.get("mtf_diffraction_limit"):
+        limit = {**one, **pupil, "MaximumFrequency": sampling["mtf_max_per_mm"]}
+        analyses.append(("fft_mtf_with_limit", "FftMtf", {**limit, "ShowDiffractionLimit": True}))
     return without_skipped(analyses, sampling)
 
 
@@ -235,6 +255,13 @@ def list_plan(design_dir: Path, settings: dict[str, Any]) -> None:
         if name == FLOAT_BY_STOP:
             print('    aperture type "Float By Stop Size": prescription, first-order numbers')
             continue
+        if name == QUICK_FOCUS:
+            print("    Quick Focus (spot size radial, centroid): thickness, first-order numbers")
+            continue
+        if name == SET_APODIZATION:
+            print("    apodization set to", settings["as_exported"]["apodization"], end="")
+            print(": everything done for as_exported")
+            continue
         if name.startswith("as_authored"):
             print("    numbers, rays and surfaces: every configuration")
             values, unit = settings["as_authored"]["detailed_angles_deg"], "deg"
@@ -247,6 +274,8 @@ def list_plan(design_dir: Path, settings: dict[str, Any]) -> None:
                 values, unit = settings["field_sweep"]["fields_y_deg"], "deg"
         print("    at", ", ".join(f"{value:g}" for value in values), f"{unit}:", end=" ")
         print(", ".join(a[0] for a in beam_analyses(sampling, 1)))
+    if "as_exported" in settings:
+        print("  as_exported/saved_by_zemax.zmx: the export as Zemax writes it")
     if "index_wavelengths_um" in settings:
         listed = ", ".join(f"{value:g}" for value in settings["index_wavelengths_um"])
         print(f"  glass indices at {listed} um")

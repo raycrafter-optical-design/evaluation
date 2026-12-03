@@ -74,8 +74,8 @@ def footprint_numbers(bench: Bench, element_index: int, angles_deg: list[float])
     rim_y = np.concatenate([each.rim_y for each in back.field_footprints])
     primary = range(len(angles_deg))  # the first wavelength's fields come first
     spots = bench.spots()
-    x = np.concatenate([spots[number].position_x for number in primary])
-    y = np.concatenate([spots[number].position_y for number in primary])
+    x = np.concatenate([spots[number].drawn_position_x for number in primary])
+    y = np.concatenate([spots[number].drawn_position_y for number in primary])
     chief = bench.summary().chief_ray_image_mm
     return {
         "back_aperture_x_max_abs_mm": float(np.nanmax(np.abs(rim_x))),

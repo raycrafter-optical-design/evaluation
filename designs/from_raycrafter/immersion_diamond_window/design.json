@@ -1,0 +1,18 @@
+{
+ "name": "immersion_diamond_window",
+ "title": "Custom medium and a diamond window",
+ "summary": "A Thorlabs AC254-100-A, a custom medium (n_d 1.45, V_d 60) up to a 3 mm diamond window, then air to the image, under a collimated 8 mm beam at 550 nm.",
+ "tests": "A custom medium and diamond written as model glasses.",
+ "raycrafter_issues": [
+  202,
+  183
+ ],
+ "raycrafter_project": "immersion_diamond_window.raycrafter",
+ "zmx": "immersion_diamond_window.zmx",
+ "wavelengths_um": [
+  0.55
+ ],
+ "export_leaves_out": [
+  "- the exact dispersion of a medium or window material that Zemax does not hold under RayCrafter's name (it is a model glass: Zemax estimates its index at other wavelengths from the index and Abbe number at the d line)"
+ ]
+}

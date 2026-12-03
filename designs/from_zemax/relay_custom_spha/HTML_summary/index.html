@@ -34,12 +34,12 @@
   <p class="lede">Two groups of plano-convex lenses relaying a collimated 15 mm beam, to see how much spherical aberration they add. With the ignored surfaces taken out, Optiland traces every ray where Zemax does, to rounding error. Its default wavefront is 2.4 waves out here; its plane reference (afocal=True) matches Zemax but for the sign. RayCrafter (dev) agrees on focal length and ray fan, and gives no wavefront.</p>
   <div class="meta">
     <span>optiland <b>0.6.3</b></span>
-    <span>RayCrafter dev <b>ff5a8d20</b></span>
+    <span>RayCrafter dev <b>dcd35344</b></span>
     <span>λ <b>0.587562 µm</b></span>
     <span>Zemax <b>OpticStudio 24.1.3</b> (file)</span>
     <span>EPD <b>15 mm</b></span>
     <span>fields <b>0°</b></span>
-    <span>run <b>2026-12-02</b></span>
+    <span>run <b>2026-12-03</b></span>
     <span>Zemax <b>24.1.3</b> (our run)</span>
   </div>
 </header>
@@ -80,7 +80,7 @@
 <section id="verdict-raycrafter">
   <h2>RayCrafter against Zemax</h2>
   <div class="callout warn"><strong class="h">This is RayCrafter's development branch</strong>
-  <p>Tested at commit <a href="https://github.com/raycrafter-optical-design/raycrafter/commit/ff5a8d20f9cfc97deb292f6e14f16fa8a1035f31">ff5a8d20</a> of <code>dev</code>, not the release on PyPI.</p></div>
+  <p>Tested at commit <a href="https://github.com/raycrafter-optical-design/raycrafter/commit/dcd35344dbc743803afd258f0d8aeb1989171a6b">dcd35344</a> of <code>dev</code>, not the release on PyPI.</p></div>
 
   <p>The rows below are on a system with a flat image.</p>
   <div class="tally"><div><b style="color:var(--ok)">3</b><span>matching</span></div><div><b style="color:var(--warn)">0</b><span>partial</span></div><div><b style="color:var(--bad)">1</b><span>failing</span></div></div>
@@ -92,7 +92,7 @@
     <tr><td>Ray fan (tangential), every field<span class="src">Fields where no ray gets through are left out. Zemax&#x27;s rays carried 1 mm on, to RayCrafter&#x27;s image</span></td><td class="num">1.42e−08 mm</td><td class="num">1e−06 / 0.001 mm</td><td><span class="chip ok">Match</span></td></tr>
     <tr><td>Wavefront, PSF and Strehl<span class="src">No diffraction image: the image plane is far from any focus</span></td><td class="num">none</td><td class="num"></td><td><span class="chip bad">Fail</span></td></tr>
   </tbody></table></div>
-  <details><summary>What RayCrafter said when it imported the file</summary><ul><li>Left out the surfaces Zemax is set to ignore: 5, 6, 12, 13.</li><li>Surface 7 is curved but has air on both sides; ignored.</li><li>Surface 14 is curved but has air on both sides; ignored.</li><li>Surface 7 has a 25.4 mm round aperture in air. RayCrafter does not import that yet, so it was left out; none of the file&#x27;s rays reach its edge.</li><li>Surface 14 (&quot;AC254-100-A&quot;) has a 25.4 mm round aperture in air. RayCrafter does not import that yet, so it was left out; none of the file&#x27;s rays reach its edge.</li><li>The stop (surface 15) is in air and was imported as an aperture, the stop, 14.99 mm across (the file sets no aperture there, so this is its semi-diameter, rounded up to block none of the file&#x27;s rays; a wider beam would be clipped here).</li><li>The image plane was moved back 1 mm, to be 1 mm behind that aperture.</li><li>Compared: Zemax&#x27;s rays carried on 1 mm: the file&#x27;s stop is in air and is also its image; RayCrafter imports the stop as an aperture and puts its image 1 mm behind it, so Zemax&#x27;s rays are carried that far in straight lines before the ray fan is compared</li></ul></details>
+  <details><summary>What RayCrafter said when it imported the file</summary><ul><li>Left out the surfaces Zemax is set to ignore: 5, 6, 12, 13.</li><li>Surface 7 is curved but has air on both sides; ignored.</li><li>Surface 14 is curved but has air on both sides; ignored.</li><li>Surface 7 has a 25.4 mm round aperture in air; it was imported as an aperture 25.4 mm across, and none of the file&#x27;s rays reach its edge.</li><li>Surface 14 (&quot;AC254-100-A&quot;) has a 25.4 mm round aperture in air; it was imported as an aperture 25.4 mm across, and none of the file&#x27;s rays reach its edge.</li><li>The stop (surface 15) is in air and was imported as an aperture, the stop, 14.99 mm across (the file sets no aperture there, so this is its semi-diameter, rounded up to block none of the file&#x27;s rays; a wider beam would be clipped here).</li><li>The image plane was moved back 1 mm, to be 1 mm behind the last aperture.</li><li>Compared: Zemax&#x27;s rays carried on 1 mm: the file&#x27;s stop is in air and is also its image; RayCrafter imports the stop as an aperture and puts its image 1 mm behind it, so Zemax&#x27;s rays are carried that far in straight lines before the ray fan is compared</li></ul></details>
 </section>
 
 <section id="zemax-run">
@@ -188,7 +188,7 @@ uv run python -m evaluation_tools.build_summary                    # regenerates
 </section>
 
 
-<footer>Generated 2026-12-02 with optiland 0.6.3 by <code>evaluation_tools/pages/generic_page.py</code>. Zemax values come from our own Zemax run in <code>Zemax_reference_output/</code>, and for the stored semi-diameters from the <code>.ZMX</code> file.</footer>
+<footer>Generated 2026-12-03 with optiland 0.6.3 by <code>evaluation_tools/pages/generic_page.py</code>. Zemax values come from our own Zemax run in <code>Zemax_reference_output/</code>, and for the stored semi-diameters from the <code>.ZMX</code> file.</footer>
 </main>
 </div>
 

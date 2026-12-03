@@ -14,7 +14,6 @@
  "lede": "A relay with a mirror small enough to clip the field off axis. In Zemax the mirrors sit where RayCrafter puts them, with the same outlines, and stop the same rays; the unclipped field matches. Not all matches where the mirror clips: MTF and Strehl ratio and field curvature differ.",
  "findings": [
   "Where the mirror clips a field, RayCrafter's MTF (the same calculation for one wavelength and for all since raycrafter #174) and, with the small mirror, its Strehl ratio part from Zemax's. The cause is not yet established (compare #198).",
-  "Field curvature where rays are stopped: RayCrafter takes the best focus of the rays that get through, Zemax of rays near the chief ray, whatever stops the others.",
-  "RMS spot where rays are stopped: RayCrafter keeps its 6-ring pattern while 19 or more rays get through, so its outermost ring can stop short of the opening's edge."
+  "Field curvature where rays are stopped: RayCrafter takes the best focus of the rays that get through, Zemax of rays near the chief ray, whatever stops the others."
  ]
 }

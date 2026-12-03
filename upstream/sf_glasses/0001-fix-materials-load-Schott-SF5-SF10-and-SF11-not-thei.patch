@@ -1,0 +1,179 @@
+From 5a32adb9826942a588e1beca21c20cee2cacf3bb Mon Sep 17 00:00:00 2001
+From: Rob Campbell <git@raacampbell.com>
+Date: Tue, 1 Dec 2026 13:38:08 +0000
+Subject: [PATCH] fix(materials): load Schott SF5, SF10 and SF11, not their N-
+ successors
+
+---
+ optiland/database/catalog-nk.yml                | 12 ++++++------
+ optiland/database/catalog_nk.csv                |  6 +++---
+ optiland/fileio/codev/writer/glass_names.py     |  4 ++--
+ optiland/samples/microscopes.py                 |  2 +-
+ tests/test_fileio/test_codev_writer.py          |  9 +++++++--
+ tests/test_fileio/test_zemax_agf.py             |  6 ++----
+ .../test_fileio/test_zemax_glass_resolution.py  | 17 +++++++++++------
+ 7 files changed, 32 insertions(+), 24 deletions(-)
+
+diff --git a/optiland/database/catalog-nk.yml b/optiland/database/catalog-nk.yml
+index c18453e..05e9966 100644
+--- a/optiland/database/catalog-nk.yml
++++ b/optiland/database/catalog-nk.yml
+@@ -4870,8 +4870,8 @@
+       info: "glass/SF5.html"
+       content:
+         - PAGE: SCHOTT
+-          name: "N-SF5 (SCHOTT)"
+-          data: "glass/schott/N-SF5.yml"
++          name: "SF5 (SCHOTT)"
++          data: "glass/schott/SF5.yml"
+           info: "glass/SCHOTT.html"
+         - PAGE: HIKARI
+           name: "J-SF5 (HIKARI)"
+@@ -4890,8 +4890,8 @@
+       info: "glass/SF10.html"
+       content:
+         - PAGE: SCHOTT
+-          name: "N-SF10 (SCHOTT)"
+-          data: "glass/schott/N-SF10.yml"
++          name: "SF10 (SCHOTT)"
++          data: "glass/schott/SF10.yml"
+           info: "glass/SCHOTT.html"
+         - PAGE: HIKARI
+           name: "J-SF10 (HIKARI)"
+@@ -4910,8 +4910,8 @@
+       info: "glass/SF11.html"
+       content:
+         - PAGE: SCHOTT
+-          name: "N-SF11 (SCHOTT)"
+-          data: "glass/schott/N-SF11.yml"
++          name: "SF11 (SCHOTT)"
++          data: "glass/schott/SF11.yml"
+           info: "glass/SCHOTT.html"
+         - PAGE: HIKARI
+           name: "J-SF11 (HIKARI)"
+diff --git a/optiland/database/catalog_nk.csv b/optiland/database/catalog_nk.csv
+index 1a55326..96d4578 100644
+--- a/optiland/database/catalog_nk.csv
++++ b/optiland/database/catalog_nk.csv
+@@ -1119,15 +1119,15 @@ glass,BAK1,BAK1,HIKARI,J-BAK1 (HIKARI),glass/hikari/J-BAK1.yml,0.365015,2.05809,
+ glass,BAK1,BAK1,CDGM,H-BAK8 (CDGM),glass/cdgm/H-BAK8.yml,0.302,2.325,H-BAK8
+ glass,FK51A,FK51A,SCHOTT,N-FK51A (SCHOTT),glass/schott/N-FK51A.yml,0.29,2.5,N-FK51A
+ glass,LASF9,LASF9,SCHOTT,N-LASF9 (SCHOTT),glass/schott/N-LASF9.yml,0.37,2.5,N-LASF9
+-glass,SF5,SF5,SCHOTT,N-SF5 (SCHOTT),glass/schott/N-SF5.yml,0.37,2.5,N-SF5
++glass,SF5,SF5,SCHOTT,SF5 (SCHOTT),glass/schott/SF5.yml,0.35,2.5,SF5
+ glass,SF5,SF5,HIKARI,J-SF5 (HIKARI),glass/hikari/J-SF5.yml,0.388865,2.05809,J-SF5
+ glass,SF5,SF5,CDGM,ZF2 (CDGM),glass/cdgm/ZF2.yml,0.365,1.014,ZF2
+ glass,SF5,SF5,HOYA,E-FD5 (HOYA),glass/hoya/E-FD5.yml,0.36501,1.01398,E-FD5
+-glass,SF10,SF10,SCHOTT,N-SF10 (SCHOTT),glass/schott/N-SF10.yml,0.38,2.5,N-SF10
++glass,SF10,SF10,SCHOTT,SF10 (SCHOTT),glass/schott/SF10.yml,0.38,2.5,SF10
+ glass,SF10,SF10,HIKARI,J-SF10 (HIKARI),glass/hikari/J-SF10.yml,0.388865,2.05809,J-SF10
+ glass,SF10,SF10,CDGM,ZF4 (CDGM),glass/cdgm/ZF4.yml,0.4047,1.014,ZF4
+ glass,SF10,SF10,HOYA,E-FD10 (HOYA),glass/hoya/E-FD10.yml,0.37,1.01398,E-FD10
+-glass,SF11,SF11,SCHOTT,N-SF11 (SCHOTT),glass/schott/N-SF11.yml,0.37,2.5,N-SF11
++glass,SF11,SF11,SCHOTT,SF11 (SCHOTT),glass/schott/SF11.yml,0.39,2.5,SF11
+ glass,SF11,SF11,HIKARI,J-SF11 (HIKARI),glass/hikari/J-SF11.yml,0.388865,2.05809,J-SF11
+ glass,SF11,SF11,CDGM,ZF13 (CDGM),glass/cdgm/ZF13.yml,0.4047,1.014,ZF13
+ glass,SF11,SF11,SUMITA,K-SFLD11 (SUMITA),glass/sumita/K-SFLD11.yml,0.4,1.55,K-SFLD11
+diff --git a/optiland/fileio/codev/writer/glass_names.py b/optiland/fileio/codev/writer/glass_names.py
+index a8758f5..3503cca 100644
+--- a/optiland/fileio/codev/writer/glass_names.py
++++ b/optiland/fileio/codev/writer/glass_names.py
+@@ -6,8 +6,8 @@ token CODE V expects on a surface line (``<NAME>_<CATALOG>``, for example
+ 
+ The name is derived from ``material_data["filename"]`` and never from
+ ``Material.name`` or ``Material.reference``: both are the user's search
+-string, so ``Material("SF5", "schott")`` is named ``SF5`` although it resolves
+-to the glass ``N-SF5``.
++string, so ``Material("BK7", "schott")`` is named ``BK7`` although it resolves
++to the glass ``N-BK7``.
+ """
+ 
+ from __future__ import annotations
+diff --git a/optiland/samples/microscopes.py b/optiland/samples/microscopes.py
+index dcb6b99..3cde631 100644
+--- a/optiland/samples/microscopes.py
++++ b/optiland/samples/microscopes.py
+@@ -22,7 +22,7 @@ class Objective60x(optic.Optic):
+             index=6,
+             thickness=74.8,
+             radius=-57.646,
+-            material=("SF5", "schott"),
++            material=("N-SF5", "schott"),
+         )
+         self.surfaces.add(index=7, thickness=77.0, radius=196.614, material="N-FK51")
+         self.surfaces.add(index=8, thickness=4.4, radius=-129.243)
+diff --git a/tests/test_fileio/test_codev_writer.py b/tests/test_fileio/test_codev_writer.py
+index f3b7c5c..036926d 100644
+--- a/tests/test_fileio/test_codev_writer.py
++++ b/tests/test_fileio/test_codev_writer.py
+@@ -1003,7 +1003,7 @@ class TestGlassNames:
+             (("N-BK7", "schott"), "NBK7_SCHOTT"),
+             (("N-SF11",), "NSF11_SCHOTT"),
+             (("BK7",), "NBK7_SCHOTT"),
+-            (("SF5", "schott"), "NSF5_SCHOTT"),
++            (("N-SF5", "schott"), "NSF5_SCHOTT"),
+             (("LAC9", "hoya"), "LAC9_HOYA"),
+             (("S-BSL7", "ohara"), "SBSL7_OHARA"),
+             (("H-K9L", "cdgm"), "HK9L_CDGM"),
+@@ -1018,7 +1018,12 @@ class TestGlassNames:
+ 
+     @pytest.mark.parametrize(
+         "args",
+-        [("SK16", "hikari"), ("LITHOTEC-CAF2", "schott"), ("S-APL", "ohara")],
++        [
++            ("SK16", "hikari"),
++            ("LITHOTEC-CAF2", "schott"),
++            ("S-APL", "ohara"),
++            ("SF5", "schott"),
++        ],
+     )
+     def test_unnamed_materials_use_private_glass_and_warn(self, args, set_test_backend):
+         from optiland.fileio.codev.writer.glass_names import codev_glass_name
+diff --git a/tests/test_fileio/test_zemax_agf.py b/tests/test_fileio/test_zemax_agf.py
+index d79590e..c699eb7 100644
+--- a/tests/test_fileio/test_zemax_agf.py
++++ b/tests/test_fileio/test_zemax_agf.py
+@@ -123,10 +123,8 @@ def test_environment_variable(tmp_path, monkeypatch, set_test_backend):
+         _glass(load_zemax_file(_zmx(tmp_path, "GLAS SF5 0 0"))), AGFMaterial
+     )
+     # An explicit empty list switches the AGF lookup off.
+-    with pytest.warns(OptilandMaterialWarning, match="SF5 is not in the GCAT"):
+-        load_zemax_file(
+-            _zmx(tmp_path, "GLAS SF5 0 0 1.6727 32.2 0 0 0 0 0 0"), agf_dirs=[]
+-        )
++    optic = load_zemax_file(_zmx(tmp_path, "GLAS SF5 0 0"), agf_dirs=[])
++    assert isinstance(_glass(optic), Material)
+ 
+ 
+ def test_first_folder_wins(tmp_path, set_test_backend):
+diff --git a/tests/test_fileio/test_zemax_glass_resolution.py b/tests/test_fileio/test_zemax_glass_resolution.py
+index c717c25..bb3f103 100644
+--- a/tests/test_fileio/test_zemax_glass_resolution.py
++++ b/tests/test_fileio/test_zemax_glass_resolution.py
+@@ -122,12 +122,17 @@ class TestNoFuzzyMatch:
+         assert type(glass) is AbbeMaterial
+         assert_allclose(_nd(glass), 1.57082, atol=1e-6)
+ 
+-    def test_sf5_is_not_its_lead_free_replacement(self, tmp_path, set_test_backend):
+-        # Fuzzy search turned SF5 into N-SF5 (nd 1.67271), a different glass.
+-        with pytest.warns(OptilandMaterialWarning, match="SF5 is not in the GCAT"):
+-            glass = _glass(_load(tmp_path, "GLAS SF5 0 0 1.67270 32.21 0 0 0 0 0 0"))
+-        assert type(glass) is AbbeMaterial
+-        assert_allclose(_nd(glass), 1.67270, atol=1e-6)
++    @pytest.mark.parametrize(
++        "name, nd", [("SF5", 1.67270), ("SF10", 1.72825), ("SF11", 1.78472)]
++    )
++    def test_old_glass_is_not_its_lead_free_replacement(
++        self, tmp_path, set_test_backend, name, nd
++    ):
++        # N-SF5, N-SF10 and N-SF11 are different glasses. The files of many stock
++        # lenses give no nd/vd, so the name alone has to find the old glass.
++        glass = _glass(_load(tmp_path, f"GLAS {name} 0 0"))
++        assert _catalog_file(glass) == f"glass/schott/{name}.yml"
++        assert_allclose(_nd(glass), nd, atol=1e-5)
+ 
+     def test_no_gcat_models_every_glass(self, tmp_path, set_test_backend):
+         with pytest.warns(OptilandMaterialWarning, match="N-BK7 is not in the GCAT"):
+-- 
+2.39.5 (Apple Git-154)
+

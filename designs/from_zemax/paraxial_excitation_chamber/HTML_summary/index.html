@@ -31,20 +31,20 @@
 <header class="top">
   <p class="eyebrow">Optiland and RayCrafter (dev) vs Zemax</p>
   <h1>Paraxial excitation into a 30 mm block: Optiland and RayCrafter (dev) against Zemax</h1>
-  <p class="lede">An ideal lens focusing a telecentric beam into a block of model glass, probably the sample chamber of a light-sheet microscope. Both tools trace the rays to within 3.3 nm of Zemax, the difference being the model glass's index. Off the axis Optiland's wavefront and MTF are wrong behind the ideal lens. Optiland's default wavefront refuses the telecentric system, and its distortion treats image heights as angles. RayCrafter (dev) gives no wavefront, MTF or field curvature with the image in glass.</p>
+  <p class="lede">An ideal lens focusing a telecentric beam into a block of model glass, probably the sample chamber of a light-sheet microscope. Both tools trace the rays to within 3.3 nm of Zemax, the difference being the model glass's index. Off the axis Optiland's wavefront and MTF are wrong behind the ideal lens. Optiland's default wavefront refuses the telecentric system, and its distortion treats image heights as angles. RayCrafter (dev) works with the image in glass: its wavefront and Strehl ratio match, its MTF is within 0.0055 of Zemax (partial).</p>
   <div class="meta">
     <span>optiland <b>0.6.3</b></span>
-    <span>RayCrafter dev <b>ff5a8d20</b></span>
+    <span>RayCrafter dev <b>dcd35344</b></span>
     <span>λ <b>0.587 µm</b></span>
     <span>Zemax <b>OpticStudio 24.1.3</b> (file)</span>
     <span>EPD <b>15 mm</b></span>
     <span>fields <b>0, 5 mm</b></span>
-    <span>run <b>2026-12-02</b></span>
+    <span>run <b>2026-12-03</b></span>
     <span>Zemax <b>24.1.3</b> (our run)</span>
   </div>
 </header>
 
-<section id="not-working" style="padding-block:1.4rem .4rem;border-bottom:0"><div class="callout"><strong class="h">Not working on this page</strong><ul><li><b>Optiland: wavefront or MTF off the axis, behind the ideal lens.</b> On the axis Optiland's wavefront, Strehl and MTF match Zemax. At 5 mm the MTF is out by up to 0.86. <i>Cause: Optiland's paraxial lens gets the off-axis optical path wrong (issue 3).</i> <span class="src">Upstream: <a href="https://github.com/optiland/optiland/issues/1248">#1248</a>, <a href="https://github.com/optiland/optiland/issues/1110">#1110</a> (exit pupil at infinity; closed after 0.6.3).</span></li><li><b>Optiland: wavefront, PSF and MTF with the exit pupil at infinity.</b> Refused with the default reference. strategy='centroid' runs. <i>Cause: reference sphere of infinite radius (issue 3; reported upstream as #1110, closed after 0.6.3, not tried here).</i> <span class="src">Upstream: <a href="https://github.com/optiland/optiland/issues/1248">#1248</a>, <a href="https://github.com/optiland/optiland/issues/1110">#1110</a> (exit pupil at infinity; closed after 0.6.3).</span></li><li><b>Optiland: distortion and grid distortion with fields given as heights.</b> f-tan and f-theta come out exchanged, near enough, with no warning. <i>Cause: heights in mm are taken as degrees (issue 27).</i> <span class="src">Upstream: not yet filed.</span></li><li><b>RayCrafter: no wavefront, PSF, Strehl ratio, MTF or field curvature.</b> It sees no focus behind the glass. Its one-wavelength MTF, which matched on the axis while it came from Optiland, is refused too since raycrafter #174. <i>Cause: it cannot yet put the image inside glass (raycrafter #181).</i> </li></ul></div></section>
+<section id="not-working" style="padding-block:1.4rem .4rem;border-bottom:0"><div class="callout"><strong class="h">Not working on this page</strong><ul><li><b>Optiland: wavefront or MTF off the axis, behind the ideal lens.</b> On the axis Optiland's wavefront, Strehl and MTF match Zemax. At 5 mm the MTF is out by up to 0.86. <i>Cause: Optiland's paraxial lens gets the off-axis optical path wrong (issue 3).</i> <span class="src">Upstream: <a href="https://github.com/optiland/optiland/issues/1248">#1248</a>, <a href="https://github.com/optiland/optiland/issues/1110">#1110</a> (exit pupil at infinity; closed after 0.6.3).</span></li><li><b>Optiland: wavefront, PSF and MTF with the exit pupil at infinity.</b> Refused with the default reference. strategy='centroid' runs. <i>Cause: reference sphere of infinite radius (issue 3; reported upstream as #1110, closed after 0.6.3, not tried here).</i> <span class="src">Upstream: <a href="https://github.com/optiland/optiland/issues/1248">#1248</a>, <a href="https://github.com/optiland/optiland/issues/1110">#1110</a> (exit pupil at infinity; closed after 0.6.3).</span></li><li><b>Optiland: distortion and grid distortion with fields given as heights.</b> f-tan and f-theta come out exchanged, near enough, with no warning. <i>Cause: heights in mm are taken as degrees (issue 27).</i> <span class="src">Upstream: not yet filed.</span></li></ul></div></section>
 
 <section id="verdict-optiland">
   <h2>Optiland against Zemax</h2>
@@ -86,25 +86,27 @@
 <section id="verdict-raycrafter">
   <h2>RayCrafter against Zemax</h2>
   <div class="callout warn"><strong class="h">This is RayCrafter's development branch</strong>
-  <p>Tested at commit <a href="https://github.com/raycrafter-optical-design/raycrafter/commit/ff5a8d20f9cfc97deb292f6e14f16fa8a1035f31">ff5a8d20</a> of <code>dev</code>, not the release on PyPI.</p></div>
+  <p>Tested at commit <a href="https://github.com/raycrafter-optical-design/raycrafter/commit/dcd35344dbc743803afd258f0d8aeb1989171a6b">dcd35344</a> of <code>dev</code>, not the release on PyPI.</p></div>
 
   <p>The rows below are on a system with a flat image.</p>
-  <div class="tally"><div><b style="color:var(--ok)">5</b><span>matching</span></div><div><b style="color:var(--warn)">1</b><span>partial</span></div><div><b style="color:var(--bad)">4</b><span>failing</span></div></div>
+  <div class="tally"><div><b style="color:var(--ok)">8</b><span>matching</span></div><div><b style="color:var(--warn)">4</b><span>partial</span></div><div><b style="color:var(--bad)">0</b><span>failing</span></div></div>
   <div class="scroll"><table>
   <thead><tr><th>Quantity</th><th class="num">Largest difference from Zemax</th><th class="num">Match / partial within</th><th>Result</th></tr></thead>
   <tbody>
     <tr><td>Focal length and f-number</td><td class="num">0 %</td><td class="num">0.0001 / 0.1 %</td><td><span class="chip ok">Match</span></td></tr>
     <tr><td>Chief ray at the image, every field<span class="src">Fields where no ray gets through are left out</span></td><td class="num">4.4e−10 mm</td><td class="num">1e−06 / 0.001 mm</td><td><span class="chip ok">Match</span></td></tr>
     <tr><td>Ray fan (tangential), every field<span class="src">Fields where no ray gets through are left out. The model glass&#x27;s index differs (issue 31)</span></td><td class="num">3.26e−06 mm</td><td class="num">1e−06 / 0.001 mm</td><td><span class="chip warn">Partial</span></td></tr>
-    <tr><td>Wavefront, PSF and Strehl<span class="src">No diffraction image: the image plane is far from any focus</span></td><td class="num">none</td><td class="num"></td><td><span class="chip bad">Fail</span></td></tr>
-    <tr><td>Field curvature<span class="src">No focus: the light comes to none behind the last element</span></td><td class="num">none</td><td class="num"></td><td><span class="chip bad">Fail</span></td></tr>
-    <tr><td>RMS spot against field</td><td class="num">0.06065 %</td><td class="num">0.1 / 2 %</td><td><span class="chip ok">Match</span></td></tr>
-    <tr><td>MTF plot (one wavelength)<span class="src">None at all for 2 of 2 fields.</span></td><td class="num">none</td><td class="num">0.005 / 0.02</td><td><span class="chip bad">Fail</span></td></tr>
-    <tr><td>MTF plot (all wavelengths)<span class="src">None at all for 2 of 2 fields.</span></td><td class="num">none</td><td class="num">0.005 / 0.02</td><td><span class="chip bad">Fail</span></td></tr>
+    <tr><td>RMS spot against field</td><td class="num">1.59e−05 %</td><td class="num">0.1 / 2 %</td><td><span class="chip ok">Match</span></td></tr>
+    <tr><td>RMS wavefront against field</td><td class="num">0.000763 waves</td><td class="num">0.001 / 0.01 waves</td><td><span class="chip ok">Match</span></td></tr>
+    <tr><td>Strehl ratio, every field<span class="src">Against Zemax&#x27;s Huygens PSF, which prints three decimals and is itself a little above what Zemax&#x27;s own wavefront gives</span></td><td class="num">0.004649</td><td class="num">0.005 / 0.02</td><td><span class="chip ok">Match</span></td></tr>
+    <tr><td>MTF plot (one wavelength)</td><td class="num">0.00551</td><td class="num">0.005 / 0.02</td><td><span class="chip warn">Partial</span></td></tr>
+    <tr><td>MTF plot (all wavelengths)</td><td class="num">0.00551</td><td class="num">0.005 / 0.02</td><td><span class="chip warn">Partial</span></td></tr>
     <tr><td>Distortion, f-tan and f-theta</td><td class="num">2.95e−05 percentage points</td><td class="num">0.005 / 0.05 percentage points</td><td><span class="chip ok">Match</span></td></tr>
     <tr><td>Grid distortion, largest</td><td class="num">3.98e−14 percentage points</td><td class="num">0.005 / 0.05 percentage points</td><td><span class="chip ok">Match</span></td></tr>
+    <tr><td>Field curvature<span class="src">RayCrafter takes the best focus of a whole fan, Zemax that of rays near the chief ray. Signs are opposite by convention</span></td><td class="num">0.08623 mm</td><td class="num">0.01 / 0.1 mm</td><td><span class="chip warn">Partial</span></td></tr>
+    <tr><td>Field curvature, change from the axis</td><td class="num">1.68e−12 mm</td><td class="num">0.01 / 0.1 mm</td><td><span class="chip ok">Match</span></td></tr>
   </tbody></table></div>
-  <details><summary>What RayCrafter said when it imported the file</summary><ul><li>The file has a model glass (index 1.56, Abbe number 64.1673). Its index at other wavelengths is estimated from those two numbers, and may differ a little from Zemax&#x27;s. Its partial dispersion offset (-0.0009) is not used.</li><li>The image is inside the glass behind surface 3. RayCrafter cannot put the image inside glass yet, so the glass was given a flat back face at the image plane: rays meet the image where they do in Zemax. Moving the image plane away from the glass puts it in air.</li><li>1 lens(es) are not in the catalogue and were named &quot;Imported lens N&quot;.</li><li>The file gives its fields as image heights, which were turned into beam angles: 5 mm is 5.711 deg.</li></ul></details>
+  <details><summary>What RayCrafter said when it imported the file</summary><ul><li>The file has a model glass (index 1.56, Abbe number 64.1673). Its index at other wavelengths is estimated from those two numbers, and may differ a little from Zemax&#x27;s. Its partial dispersion offset (-0.0009) is not used.</li><li>The file gives its fields as image heights, which were turned into beam angles: 5 mm is 5.711 deg.</li><li>Surface 3 is a flat face with Custom (nd 1.56, Vd 64.1673) behind it and no lens of its own; it was imported as an aperture 60 mm across (the file&#x27;s aperture there) that holds the medium.</li></ul></details>
 </section>
 
 <section id="zemax-run">
@@ -131,7 +133,11 @@
   <p>What RayCrafter's window and report draw, with Zemax's points over them (open markers), on the file's own fields.</p>
   <div class="pair">
   <figure><div class="plate"><img src="../raycrafter_analysis/figs/rms_vs_field.png" alt="RMS spot radius against field angle."></div><figcaption>RMS spot radius against field angle.</figcaption></figure>
+  <figure><div class="plate"><img src="../raycrafter_analysis/figs/wavefront_vs_field.png" alt="Strehl ratio and RMS wavefront against field angle."></div><figcaption>Strehl ratio and RMS wavefront against field angle.</figcaption></figure>
+  </div>
+  <div class="pair">
   <figure><div class="plate"><img src="../raycrafter_analysis/figs/distortion.png" alt="Distortion, f-tan and f-theta."></div><figcaption>Distortion, f-tan and f-theta.</figcaption></figure>
+  <figure><div class="plate"><img src="../raycrafter_analysis/figs/field_curvature.png" alt="Field curvature. Zemax&#x27;s sign is turned to RayCrafter&#x27;s convention."></div><figcaption>Field curvature. Zemax&#x27;s sign is turned to RayCrafter&#x27;s convention.</figcaption></figure>
   </div>
   <div class="pair">
   <figure><div class="plate"><img src="../raycrafter_analysis/figs/ray_fan.png" alt="Ray fan, last field."></div><figcaption>Ray fan, last field.</figcaption></figure>
@@ -201,7 +207,7 @@ uv run python -m evaluation_tools.build_summary                    # regenerates
 </section>
 
 
-<footer>Generated 2026-12-02 with optiland 0.6.3 by <code>evaluation_tools/pages/generic_page.py</code>. Zemax values come from our own Zemax run in <code>Zemax_reference_output/</code>, and for the stored semi-diameters from the <code>.ZMX</code> file.</footer>
+<footer>Generated 2026-12-03 with optiland 0.6.3 by <code>evaluation_tools/pages/generic_page.py</code>. Zemax values come from our own Zemax run in <code>Zemax_reference_output/</code>, and for the stored semi-diameters from the <code>.ZMX</code> file.</footer>
 </main>
 </div>
 

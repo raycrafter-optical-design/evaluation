@@ -1,0 +1,17 @@
+{
+ "name": "immersion_object_under_coverslip",
+ "title": "Object in water under a coverslip",
+ "summary": "An object point in water (object-space NA 0.03 = n sin theta) under a 0.17 mm N-BK7 coverslip, imaged by a Thorlabs AC254-050-A at 550 nm.",
+ "tests": "An object in a medium: Zemax's surface 0 glass, and what Zemax takes object-space NA to be there.",
+ "raycrafter_issues": [
+  202
+ ],
+ "raycrafter_project": "immersion_object_under_coverslip.raycrafter",
+ "zmx": "immersion_object_under_coverslip.zmx",
+ "wavelengths_um": [
+  0.55
+ ],
+ "export_leaves_out": [
+  "- the exact dispersion of a medium or window material that Zemax does not hold under RayCrafter's name (it is a model glass: Zemax estimates its index at other wavelengths from the index and Abbe number at the d line)"
+ ]
+}

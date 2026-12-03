@@ -1,0 +1,18 @@
+{
+ "name": "immersion_achromat_into_water",
+ "title": "Achromat focusing into water",
+ "summary": "A Thorlabs AC254-050-A with water from its back face to the image, under a collimated 10 mm beam at 550 nm.",
+ "tests": "Water written as a model glass against a real lens face.",
+ "raycrafter_issues": [
+  202,
+  183
+ ],
+ "raycrafter_project": "immersion_achromat_into_water.raycrafter",
+ "zmx": "immersion_achromat_into_water.zmx",
+ "wavelengths_um": [
+  0.55
+ ],
+ "export_leaves_out": [
+  "- the exact dispersion of a medium or window material that Zemax does not hold under RayCrafter's name (it is a model glass: Zemax estimates its index at other wavelengths from the index and Abbe number at the d line)"
+ ]
+}

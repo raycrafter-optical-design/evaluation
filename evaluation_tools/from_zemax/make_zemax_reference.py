@@ -9,6 +9,7 @@ Run by a person on the Windows PC that has OpticStudio (see ``RUN_ZEMAX.md`` in 
     uv run make_zemax_reference.py --check                    # connect, print versions, stop
     uv run make_zemax_reference.py twinkle_scan_lens --list   # what it would do (no Zemax needed)
     uv run make_zemax_reference.py twinkle_scan_lens          # the real run
+    uv run make_zemax_reference.py --pending                  # every design not yet run
 
 What to do for a design is in its ``zemax_analyses.json``; why is in ``zemax_analyses.md``.
 
@@ -37,6 +38,12 @@ Designs made in RayCrafter (``designs/from_raycrafter/``) have:
     Nothing is run unless the file fits the record of its export (``export_record.py``).
 ``as_exported_float_by_stop_size``
     Where asked for, the same with the aperture type "Float By Stop Size": first-order numbers.
+``as_exported_set_apodization``
+    Where asked for, the same with the design's apodization set through Zemax itself.
+``as_exported_quick_focus``
+    Where asked for, the same after Zemax's Quick Focus: where Zemax puts the focus.
+
+``as_exported/saved_by_zemax.zmx`` is the export as Zemax writes it again, unchanged.
 
 The changed systems are saved as ``system.zmx``: that file, not a copy of the change, is what
 Optiland and RayCrafter load.
@@ -75,6 +82,8 @@ from evaluation_tools.from_zemax.zemax_settings import (  # noqa: E402
     FIELD_UNITS,
     FLOAT_BY_STOP,
     OUTPUT_FOLDER,
+    QUICK_FOCUS,
+    SET_APODIZATION,
     angle_label,
     beam_analyses,
     chosen_configurations,
@@ -83,9 +92,14 @@ from evaluation_tools.from_zemax.zemax_settings import (  # noqa: E402
     hexapolar_pupil,
     list_plan,
     load_settings,
+    pending_designs,
     planned_systems,
     wavelength_number,
-    without_folder,
+)
+from evaluation_tools.from_zemax.zemax_windows import (  # noqa: E402
+    plain,
+    run_analysis,
+    write_analyses,
 )
 
 LOG = logging.getLogger("make_zemax_reference")
@@ -135,15 +149,6 @@ NOT_GLASSES = ("", "-", None, "MIRROR")
 # --------------------------------------------------------------------------------------------
 # Plain helpers (no Zemax)
 # --------------------------------------------------------------------------------------------
-
-
-def plain(value: Any) -> Any:
-    """A .NET value as something JSON and CSV can hold; numbers that are not finite are None."""
-    if isinstance(value, float):
-        return value if math.isfinite(value) else None
-    if isinstance(value, (bool, int, str)) or value is None:
-        return value
-    return str(value)
 
 
 # --------------------------------------------------------------------------------------------
@@ -298,6 +303,7 @@ def read_system(run: Run) -> dict[str, Any]:
         "aperture_type": read_cell(lambda: str(data.Aperture.ApertureType)),
         "aperture_value": read_cell(lambda: data.Aperture.ApertureValue),
         "apodization": read_cell(lambda: str(data.Aperture.ApodizationType)),
+        "apodization_factor": read_cell(lambda: plain(data.Aperture.ApodizationFactor)),
         "field_type": read_cell(lambda: str(data.Fields.GetFieldType())),
         "field_normalization": read_cell(lambda: str(data.Fields.Normalization)),
         "fields": [
@@ -434,131 +440,6 @@ def check_same_ray(run: Run, label: str, numbers: dict[str, Any], rays: list[dic
     pairs = [(numbers["chief_x_mm"], rays[0]["X"]), (numbers["chief_y_mm"], rays[0]["Y"])]
     if any(a is None or b is None or abs(a - b) > 1e-7 for a, b in pairs):
         run.warn(f"{label}: operands and ray trace disagree on the chief ray: {pairs}")
-
-
-# --------------------------------------------------------------------------------------------
-# Analysis windows
-# --------------------------------------------------------------------------------------------
-
-
-def set_setting(settings: Any, name: str, value: Any) -> None:
-    """Set one setting of an analysis.
-
-    ``Field``, ``Wavelength`` and ``Surface`` take a number (``"all"`` for every field). Text is a
-    member of the setting's own enumeration. A setting this version does not have is an error,
-    so nothing runs with a setting silently missing.
-    """
-    if not hasattr(settings, name):
-        raise AttributeError(f"the analysis has no setting {name!r}")
-    current = getattr(settings, name)
-    if name == "Field":
-        current.UseAllFields() if value == "all" else current.SetFieldNumber(value)
-    elif name == "Wavelength":
-        current.SetWavelengthNumber(value)
-    elif isinstance(value, str):
-        setattr(settings, name, getattr(type(current), value))
-    else:
-        setattr(settings, name, value)
-
-
-def run_analysis(run: Run, relative: str, analysis_name: str, values: dict[str, Any]) -> None:
-    """Run one analysis window; write its text, and its curves and grids if it has any.
-
-    Files: ``<relative>.txt``, ``<relative>_curves.csv``, ``<relative>_grid.csv``.
-    """
-    kind = getattr(run.zos.ZOSAPI.Analysis.AnalysisIDM, analysis_name)
-    analysis = run.oss.Analyses.New_Analysis_SettingsFirst(kind)
-    try:
-        settings = analysis.GetSettings()
-        for name, value in values.items():
-            set_setting(settings, name, value)
-        analysis.ApplyAndWaitForCompletion()
-        results = analysis.GetResults()
-        for i in range(results.NumberOfMessages):
-            run.warn(f"{relative}: Zemax says {results.GetMessageAt(i).Text!r}")
-        write_text(run, relative, results)
-        write_curves(run, relative, results)
-        write_grid(run, relative, results)
-    finally:
-        analysis.Close()
-
-
-def write_text(run: Run, relative: str, results: Any) -> None:
-    """Write the text of an analysis as UTF-8 (Zemax writes UTF-16), without its folder."""
-    path = run.path(f"{relative}.txt")
-    if not results.GetTextFile(str(path.resolve())):
-        run.warn(f"{relative}: Zemax reports that the text was not written")
-    raw = path.read_bytes()
-    if raw.startswith((b"\xff\xfe", b"\xfe\xff")):
-        text = raw.decode("utf-16")
-    else:
-        text = raw.decode("utf-8-sig", errors="replace")
-    text = without_folder(text.replace("\r\n", "\n"))
-    path.write_text(text, encoding="utf-8", newline="\n")
-
-
-def write_curves(run: Run, relative: str, results: Any) -> None:
-    """Write every curve of a plot, in full precision, one point per row."""
-    import numpy as np
-
-    rows = []
-    for index in range(results.NumberOfDataSeries):
-        series = results.GetDataSeries(index)
-        x = np.array(list(series.XData.Data), dtype=float)
-        y = np.array(list(series.YData.Data), dtype=float)
-        y = y.reshape(series.YData.Rows, series.YData.Cols)
-        for column, label in enumerate(series.SeriesLabels):
-            for point, x_value in enumerate(x):
-                rows.append(
-                    {
-                        "plot": index,
-                        "description": series.Description,
-                        "curve": label,
-                        "x_label": series.XLabel,
-                        "x": plain(float(x_value)),
-                        "y": plain(float(y[point, column])),
-                    }
-                )
-    if rows:
-        run.write_csv(f"{relative}_curves.csv", rows)
-
-
-def write_grid(run: Run, relative: str, results: Any) -> None:
-    """Write the first grid of a map: lines starting ``#`` give its axes, then one line per row."""
-    import numpy as np
-
-    if results.NumberOfDataGrids == 0:
-        return
-    grid = results.GetDataGrid(0)
-    values = np.array(grid.Values, dtype=float)
-    header = {
-        "description": grid.Description,
-        "x_label": grid.XLabel,
-        "y_label": grid.YLabel,
-        "value_label": grid.ValueLabel,
-        "min_x": grid.MinX,
-        "min_y": grid.MinY,
-        "dx": grid.Dx,
-        "dy": grid.Dy,
-        "nx": grid.Nx,
-        "ny": grid.Ny,
-    }
-    with run.path(f"{relative}_grid.csv").open("w", newline="\n", encoding="utf-8") as stream:
-        for key, value in header.items():
-            stream.write(f"# {key}: {value}\n")
-        for row in values:
-            stream.write(",".join(f"{value:.12g}" for value in row) + "\n")
-
-
-def write_analyses(run: Run, folder: str, analyses: list[tuple[str, str, dict[str, Any]]]) -> None:
-    """Run a list of analyses into a folder."""
-    for name, zemax_name, values in analyses:
-        relative = f"{folder}/{name}"
-        run.attempt(
-            f"{relative} ({zemax_name})",
-            lambda r=relative, z=zemax_name, v=values: run_analysis(run, r, z, v),
-        )
-        LOG.info("  %s", relative)
 
 
 # --------------------------------------------------------------------------------------------
@@ -718,7 +599,21 @@ def check_as_expected(run: Run, system: dict[str, Any]) -> None:
         "aperture_type": system["aperture_type"],
         "aperture_value": system["aperture_value"],
     }
+    if "apodization" in expected:
+        wanted = expected["apodization"]
+        factor = system["apodization_factor"]
+        same = system["apodization"] == wanted["type"] and (
+            "factor" not in wanted
+            or (isinstance(factor, float) and math.isclose(factor, wanted["factor"], rel_tol=1e-9))
+        )
+        if not same:
+            run.warn(
+                f"as_exported: apodization is {system['apodization']}, factor {factor}; "
+                f"the design says {wanted}"
+            )
     for key, value in found.items():
+        if key == "aperture_value" and expected["aperture_type"] == "FloatByStopSize":
+            continue  # the stop's own size says it; Zemax has no aperture value of its own
         if key == "fields_y" or key == "wavelengths_um":
             same = len(value) == len(expected[key]) and all(
                 math.isclose(a, b, abs_tol=1e-9) for a, b in zip(value, expected[key])
@@ -745,8 +640,16 @@ def do_own_fields(run: Run, source: Path, name: str) -> None:
         lambda: run_analysis(run, f"{name}/prescription", "PrescriptionDataSettings", {}),
     )
     do_surfaces_and_fields(run, name, system)
-    if name == "own_fields" and "index_wavelengths_um" in run.settings:
+    if name == "as_exported":  # the lines Zemax writes for what it read
+        run.attempt(f"{name} saved by Zemax", lambda: save_as_zemax_writes_it(run, source, name))
+    if "index_wavelengths_um" in run.settings and name in ("own_fields", "as_exported"):
         run.attempt(f"{name} glass indices", lambda: write_glass_indices(run, source, name))
+
+
+def save_as_zemax_writes_it(run: Run, source: Path, name: str) -> None:
+    """Load the file again and save it unchanged, as ``saved_by_zemax.zmx``."""
+    run.oss.load(source)
+    run.oss.save_as(run.path(f"{name}/saved_by_zemax.zmx").resolve())
 
 
 def do_surfaces_and_fields(run: Run, name: str, system: dict[str, Any]) -> None:
@@ -794,6 +697,61 @@ def do_float_by_stop_size(run: Run, source: Path, name: str) -> None:
         f"{name} prescription",
         lambda: run_analysis(run, f"{name}/prescription", "PrescriptionDataSettings", {}),
     )
+    rows = [
+        {"field": number, **beam_numbers(run, hx, hy)}
+        for number, (_, _, hx, hy) in enumerate(normalised_fields(system), start=1)
+    ]
+    run.attempt(f"{name} numbers", lambda: run.write_csv(f"{name}/fields.csv", rows))
+
+
+def do_set_apodization(run: Run, source: Path, name: str) -> None:
+    """The exported file with the design's apodization set through Zemax itself, saved as
+    ``system.zmx``: how Zemax writes it, and its numbers however it read the export's line
+    (raycrafter #140)."""
+    LOG.info("==== %s", name)
+    wanted = run.settings["as_exported"]["apodization"]
+    open_design(run, source)
+    aperture = run.oss.SystemData.Aperture
+    kinds = run.zos.ZOSAPI.SystemData.ZemaxApodizationType
+    aperture.ApodizationType = getattr(kinds, wanted["type"])
+    if "factor" in wanted:
+        aperture.ApodizationFactor = float(wanted["factor"])
+    held = str(aperture.ApodizationType), plain(aperture.ApodizationFactor)
+    if held[0] != wanted["type"] or abs(held[1] - wanted.get("factor", held[1])) > 1e-9:
+        raise RuntimeError(f"the apodization is {held}, not {wanted}")
+    run.oss.update_status()
+    run.oss.save_as(run.path(f"{name}/system.zmx").resolve())
+    system = read_system(run)
+    run.write_json(f"{name}/system.json", system)
+    do_fields(run, name, system)
+
+
+def quick_focus(run: Run) -> None:
+    """Zemax's Quick Focus: smallest RMS spot radius about the centroid, by the last thickness."""
+    tool = run.oss.Tools.OpenQuickFocus()
+    try:
+        tool.Criterion = run.zos.ZOSAPI.Tools.General.QuickFocusCriterion.SpotSizeRadial
+        tool.UseCentroid = True
+        tool.RunAndWaitForCompletion()
+    finally:
+        tool.Close()
+
+
+def do_quick_focus(run: Run, source: Path, name: str) -> None:
+    """The exported file after Quick Focus, saved as ``system.zmx``: where Zemax puts the
+    focus (``quick_focus.json``), and the first-order and whole-beam numbers there."""
+    LOG.info("==== %s", name)
+    open_design(run, source)
+    surface = run.oss.LDE.NumberOfSurfaces - 2  # the one whose thickness reaches the image
+    before = plain(run.oss.LDE.GetSurfaceAt(surface).Thickness)
+    quick_focus(run)
+    after = plain(run.oss.LDE.GetSurfaceAt(surface).Thickness)
+    run.oss.update_status()
+    run.oss.save_as(run.path(f"{name}/system.zmx").resolve())
+    system = read_system(run)
+    run.write_json(f"{name}/system.json", system)
+    found = {"surface": surface, "thickness_before_mm": before, "thickness_after_mm": after}
+    run.write_json(f"{name}/quick_focus.json", found)
     rows = [
         {"field": number, **beam_numbers(run, hx, hy)}
         for number, (_, _, hx, hy) in enumerate(normalised_fields(system), start=1)
@@ -926,6 +884,8 @@ def do_design(zos: Any, oss: Any, design_dir: Path, settings: dict[str, Any], ou
         "as_exported": lambda: do_own_fields(run, source, "as_exported"),
         "own_fields_afocal": lambda: do_own_fields_afocal(run, source, "own_fields_afocal"),
         FLOAT_BY_STOP: lambda: do_float_by_stop_size(run, source, FLOAT_BY_STOP),
+        SET_APODIZATION: lambda: do_set_apodization(run, source, SET_APODIZATION),
+        QUICK_FOCUS: lambda: do_quick_focus(run, source, QUICK_FOCUS),
     }
     for name in planned_systems(settings):
         run.attempt(f"system {name}", steps[name])
@@ -993,6 +953,7 @@ def main() -> int:
     parser.add_argument("designs", nargs="*", help="design folders, e.g. twinkle_scan_lens")
     parser.add_argument("--check", action="store_true", help="only connect and print versions")
     parser.add_argument("--list", action="store_true", help="show what would be done; no Zemax")
+    parser.add_argument("--pending", action="store_true", help="every design not yet run")
     parser.add_argument("--overwrite", action="store_true", help="replace an earlier run")
     options = parser.parse_args()
     logging.basicConfig(level=logging.WARNING, format="%(message)s", stream=sys.stdout)
@@ -1003,8 +964,15 @@ def main() -> int:
         zos, _ = connect()
         LOG.info("Connected: %s. Nothing was loaded or written.", software_versions(zos))
         return 0
+    if options.pending:
+        if options.designs or options.overwrite:
+            parser.error("--pending takes no design names and no --overwrite")
+        options.designs = pending_designs()
+        if not options.designs:
+            LOG.info("Every design has been run.")
+            return 0
     if not options.designs:
-        parser.error("name at least one design, or use --check")
+        parser.error("name at least one design, or use --pending or --check")
 
     folders = [find_design(name) for name in options.designs]
     plans = [(folder, load_settings(folder)) for folder in folders]
@@ -1018,13 +986,21 @@ def main() -> int:
 
     zos, oss = connect()
     failures = 0
+    stopped = []
     for design_dir, settings in plans:
-        failures += run_design(zos, oss, design_dir, settings)
+        try:
+            failures += run_design(zos, oss, design_dir, settings)
+        except SystemExit as error:  # this design cannot be analysed; the others still can
+            LOG.error("%s: %s", design_dir.name, error)
+            stopped.append(design_dir.name)
+    LOG.info("Designs run: %d. Failed steps: %d.", len(plans) - len(stopped), failures)
+    if stopped:
+        LOG.info("Not analysed: %s", ", ".join(stopped))
     try:
         zos.disconnect()
     except Exception as error:  # noqa: BLE001
         LOG.info("disconnect: %s", error)
-    return 1 if failures else 0
+    return 1 if failures or stopped else 0
 
 
 if __name__ == "__main__":

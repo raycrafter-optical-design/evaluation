@@ -104,11 +104,8 @@ class CutBeamComparison(Comparison):
         project = load_json(self.design_dir / self.record["raycrafter"])
         number, spot = self.numbers[0], self.bench.spots()[0]
         collimation = self.bench.collimation(0)
-        ours_radius = float(
-            np.hypot(
-                spot.position_x - spot.position_x.mean(), spot.position_y - spot.position_y.mean()
-            ).max()
-        )
+        drawn_x, drawn_y = spot.drawn_position_x, spot.drawn_position_y
+        ours_radius = float(np.hypot(drawn_x - drawn_x.mean(), drawn_y - drawn_y.mean()).max())
 
         def pair(key: str, ours: float) -> dict[str, float | None]:
             return {"zemax": plain(self.theirs[key]), "raycrafter": plain(ours)}
@@ -256,8 +253,8 @@ class CutBeamComparison(Comparison):
         spots, axes = plt.subplots(figsize=(4.5, 4.5))
         axes.plot(1000 * x, 1000 * y, **{**ZEMAX, "ms": 3}, label="Zemax")
         axes.plot(
-            1000 * spot.position_x,
-            1000 * spot.position_y,
+            1000 * spot.drawn_position_x,
+            1000 * spot.drawn_position_y,
             ".",
             color="#2a78d6",
             ms=4,

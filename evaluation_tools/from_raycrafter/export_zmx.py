@@ -46,7 +46,13 @@ NUMBER_TOLERANCE = 1e-10  # relative; another platform rounds the last digits di
 
 
 def export_text(project: Path) -> str:
-    """What RayCrafter writes as the ``.zmx`` of a project, with plain line endings."""
+    """What RayCrafter writes as the ``.zmx`` of a project, with plain line endings.
+
+    RayCrafter's warning of what the file leaves out is passed on, unless it lists only what is
+    cosmetic or what the project's ``design.json`` expects (``export_leaves_out``).
+    """
+    description = project.parent / "design.json"
+    expected = load_json(description).get("export_leaves_out", []) if description.exists() else []
     bench = Bench(empty=True)
     bench.load_project(project)
     with tempfile.TemporaryDirectory() as folder:
@@ -55,15 +61,17 @@ def export_text(project: Path) -> str:
             warnings.simplefilter("always")
             bench.save_zmx(exported)
         for warning in raised:
-            if not only_cosmetic(str(warning.message)):
+            if not only_expected(str(warning.message), expected):
                 warnings.warn(warning.message, warning.category, stacklevel=2)
         return exported.read_text(encoding="utf-8")  # reading makes line endings plain
 
 
-def only_cosmetic(message: str) -> bool:
-    """Whether a warning of RayCrafter's export lists nothing but cosmetic things left out."""
+def only_expected(message: str, expected: list[str] | None = None) -> bool:
+    """Whether a warning of RayCrafter's export lists nothing left out but what is cosmetic, or
+    what the design says it expects to be."""
     left_out = [line.strip() for line in message.splitlines() if line.strip().startswith("- ")]
-    return bool(left_out) and all(item in COSMETIC_LEFT_OUT for item in left_out)
+    allowed = COSMETIC_LEFT_OUT + (expected or [])
+    return bool(left_out) and all(item in allowed for item in left_out)
 
 
 def same_export(first: str, second: str) -> bool:

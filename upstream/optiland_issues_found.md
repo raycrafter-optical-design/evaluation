@@ -422,6 +422,8 @@ with tempfile.TemporaryDirectory() as folder:
 
 **Cause:** `fileio/zemax/writer/encoder.py`, `_encode_diameter`, writes `DIAM <value>` alone (unchanged on main, checked 2026-12-01). Zemax writes `DIAM 12.7 1 0 0 1 ""` for a fixed semi-diameter, where the 1 after the value marks it as fixed.
 
+**Zemax's own files:** [`zemax_evidence/`](zemax_evidence/).
+
 **Fix, verified in Zemax:** `DIAM 12.7 1 0 0 1 ""`, tried together with `MEMA 12.7 0 0 0 1 ""` (the mechanical semi-diameter). Zemax kept the value as fixed. Whether `MEMA` is needed was not tested. Easy enough to offer as a PR.
 
 **A surface with only a physical aperture** gets `CLAP` and no `DIAM`. Zemax keeps the aperture, makes the clear semi-diameter automatic and sets the mechanical semi-diameter to the aperture's radius; the layout looked right.

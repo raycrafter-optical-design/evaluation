@@ -1,0 +1,14 @@
+{
+ "name": "objective_at_infinity_AC254-050-A",
+ "title": "AC254-050-A as an objective at infinity",
+ "summary": "A Thorlabs AC254-050-A turned to work as an objective: the object on its front focal plane (555 nm), an 8 mm stop 0.5 mm behind it that the fields fill, object heights 0, 1.5 and 3 mm. Every point leaves collimated.",
+ "tests": "Distortion of a finite object imaged at infinity, measured on the leaving angles (Afocal Image Space, #166), on a real lens. RayCrafter's value agrees, by reversibility, with its beam distortion of the lens turned round.",
+ "raycrafter_issues": [
+  166
+ ],
+ "raycrafter_project": "objective_at_infinity_AC254-050-A.raycrafter",
+ "zmx": "objective_at_infinity_AC254-050-A.zmx",
+ "wavelengths_um": [
+  0.555
+ ]
+}

@@ -1,0 +1,91 @@
+{
+  "format": "raycrafter-project",
+  "format_version": 22,
+  "written_by": "RayCrafter 0.0.9.dev29+gdcd35344d",
+  "elements": [
+    {
+      "type": "aperture",
+      "front_z_mm": 120.0,
+      "diameter_mm": 11.0,
+      "medium_after": "air",
+      "label": "",
+      "assembly": null,
+      "locked_to_next": false,
+      "is_stop": true,
+      "is_back_aperture": false
+    },
+    {
+      "type": "lens",
+      "part": {
+        "vendor": "Thorlabs",
+        "part_number": "LA1509",
+        "mount_type": null,
+        "clear_diameter_mm": 25.4
+      },
+      "front_z_mm": 130.0,
+      "flipped": false,
+      "surfaces": [
+        {
+          "radius_mm": 51.510000000000005,
+          "thickness_after_mm": 3.59,
+          "material_after": "N-BK7",
+          "conic": 0.0,
+          "aspheric_coefficients": [],
+          "semi_aperture_mm": null,
+          "is_own_stop": false
+        },
+        {
+          "radius_mm": null,
+          "thickness_after_mm": 96.66324169394925,
+          "material_after": "air",
+          "conic": 0.0,
+          "aspheric_coefficients": [],
+          "semi_aperture_mm": null,
+          "is_own_stop": false
+        }
+      ],
+      "medium_after": "air",
+      "label": "",
+      "assembly": null,
+      "locked_to_next": false,
+      "is_stop": false,
+      "is_back_aperture": false
+    }
+  ],
+  "assemblies": [],
+  "next_assembly": 1,
+  "fields": [
+    {
+      "kind": "beam",
+      "diameter_mm": 14.0,
+      "angle_deg": 0.0,
+      "vergence_dioptres": 0.0,
+      "offset_mm": 0.0,
+      "wavelength_nm": 550.0,
+      "colour": null
+    }
+  ],
+  "selected_field": 0,
+  "image_z_mm": 230.38571757730267,
+  "image_tangential_radius_mm": null,
+  "image_sagittal_radius_mm": null,
+  "image_gap_locked": false,
+  "source_z_mm": 100.0,
+  "source_gap_locked": false,
+  "rays_per_field": 5,
+  "colour_rule": "wavelength",
+  "detector": null,
+  "fields_fill_stop": true,
+  "scan_mirror": {
+    "enabled": false,
+    "minor_diameter_mm": 10.0,
+    "thickness_mm": 0.0,
+    "max_scan_angle_deg": 5.0,
+    "angle_count": 3
+  },
+  "beam_profile": "gaussian",
+  "gaussian_fill_factor": 1.0,
+  "source_medium": "air",
+  "imported_from": null,
+  "named_designs": []
+}
