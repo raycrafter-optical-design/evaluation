@@ -14,9 +14,9 @@
 <nav class="rail" aria-label="Contents">
   <p><a href="../../../../index.html">All designs</a></p>
   <ol>
+    <li><a href="#layout">The design</a></li>
     <li><a href="#tested">What is tested</a></li>
     <li><a href="#verdict">RayCrafter against Zemax</a></li>
-    <li><a href="#layout">The design</a></li>
     <li><a href="#rays">Rays</a></li>
     <li><a href="#plots">RayCrafter's own plots</a></li>
     <li><a href="#lens-data">Lens data</a></li>
@@ -39,6 +39,13 @@
 </header>
 
 
+
+<section id="layout">
+  <h2>The design</h2>
+  <p>A Thorlabs LA1509 singlet (f = 100 mm) at 550 nm with an 11 mm stop in front, filled by a Gaussian beam (fill factor 1).</p>
+
+  <figure><div class="plate"><img src="../raycrafter_analysis/figs/layout.png" alt="RayCrafter&#x27;s own ray diagram."></div><figcaption>RayCrafter&#x27;s own ray diagram.</figcaption></figure>
+</section>
 
 <section id="tested">
   <h2>What is tested</h2>
@@ -82,13 +89,6 @@ Does Zemax read it so, and then give RayCrafter&#x27;s Strehl and MTF?</p>
     <tr><td>MTF (all wavelengths), cutoff frequency, every field<span class="src">Of the fields where Zemax&#x27;s table reaches beyond the cutoff. Cycles/mm, RayCrafter then Zemax: 202 and 200</span></td><td class="num">0.9883 %</td><td class="num">2 / 5 %</td><td><span class="chip ok">Match</span></td></tr>
   </tbody></table></div>
 
-</section>
-
-<section id="layout">
-  <h2>The design</h2>
-  <p>A Thorlabs LA1509 singlet (f = 100 mm) at 550 nm with an 11 mm stop in front, filled by a Gaussian beam (fill factor 1).</p>
-  <figure><div class="plate"><img src="../raycrafter_analysis/figs/layout.png" alt="RayCrafter's ray diagram"></div>
-    <figcaption>RayCrafter's own ray diagram.</figcaption></figure>
 </section>
 
 <section id="rays">

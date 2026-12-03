@@ -14,13 +14,13 @@
 <nav class="rail" aria-label="Contents">
   <p><a href="../../../../index.html">All designs</a></p>
   <ol>
+    <li><a href="#layout">System layout</a></li>
     <li><a href="#verdict-optiland">Optiland against Zemax</a></li>
     <li><a href="#verdict-raycrafter">RayCrafter against Zemax</a></li>
     <li><a href="#zemax-run">How Zemax was run</a></li>
     <li><a href="#optiland-galvo">Optiland: galvo scan</a></li>
     <li><a href="#stored-semi-diameters">Semi-diameters stored in the file</a></li>
     <li><a href="#cmp-scan">Zemax angle scan: PSF width and focus shift</a></li>
-    <li><a href="#layout">System layout</a></li>
     <li><a href="#spots">Spots and scan linearity</a></li>
     <li><a href="#issues">Optiland issues found</a></li>
     <li><a href="#semi-diameters">Semi-diameters, every automatic surface</a></li>
@@ -47,6 +47,20 @@
 </header>
 
 <section id="not-working" style="padding-block:1.4rem .4rem;border-bottom:0"><div class="callout"><strong class="h">Not working on this page</strong><ul><li><b>RayCrafter: the ends of the galvo scan, and its bow.</b> At -10 and +10 degrees no chief ray reaches the image. The chief ray's distance from the axis agrees to about 1 µm, but not its x (the scan line's bow, as on the scan lens page). The RMS spot is 5 % from Zemax's at 10 degrees; the RMS wavefront up to 0.004 waves (0.0114 against 0.0075 at -8 degrees, Zemax's wavefront map with piston and tilt removed). Both are compared at the 11 detailed angles only. <i>Cause: RayCrafter keeps the rims of the 2-inch tube lenses (AC508-750 pair, 25.4 mm), which stop the chief ray at 26.9 mm from the axis; the file sets no aperture there, so Zemax lets it through (<a href="https://github.com/raycrafter-optical-design/raycrafter/issues/214">raycrafter #214</a>, <a href="https://github.com/raycrafter-optical-design/evaluation/issues/70">evaluation #70</a>). The bow: RayCrafter turns each beam into y (<a href="https://github.com/raycrafter-optical-design/raycrafter/issues/210">raycrafter #210</a>).</i> </li><li><b>Wavefront, PSF, Strehl and FWHM.</b> Optiland refuses to compute them on tilted or multi-fold systems, so Zemax's PSF plots cannot be compared. <i>Cause: Optiland's paraxial engine (issue 8; upstream roadmap #865).</i> <span class="src">Upstream: <a href="https://github.com/optiland/optiland/issues/865">#865</a> (roadmap, with our comment), <a href="https://github.com/optiland/optiland/issues/1210">#1210</a>.</span></li><li><b>Optiland's 3D viewer.</b> Shows only the first leg of the path and misplaces elements. <i>Cause: not located (issue 10).</i> <span class="src">Upstream: not yet filed.</span></li><li><b>Galvo angles and tilted surfaces on import.</b> Only configuration 1 loads and the tilted dichroic is ignored unless our workaround rewrites the file first. Anything loading these files without the workaround is silently wrong. <i>Cause: Optiland's Zemax reader silently drops them (issues 5 to 7).</i> <span class="src">Upstream: <a href="https://github.com/optiland/optiland/issues/1247">#1247</a>.</span></li></ul></div></section>
+
+<section id="layout">
+  <div class="title-row"><h2>System layout</h2><span class="chip ok">Works</span></div>
+  <p>Drawn by this repository from Optiland's surface positions, sags and ray coordinates (Optiland's own <code>draw</code> fails on folds, issue 9). Glass is filled between surfaces, thick black lines are mirrors, the brown arrow-line is the ideal objective and the dashed line is the image plane. Everything is projected onto the plane of the folds.</p>
+  <figure><div class="plate"><img src="../optiland_analysis/figs/layout.png" alt="Ray paths projected onto the plane of the system"></div>
+    <figcaption>Source and galvo at top left, relay and scan lens (two doublet groups) down to the first fold, the long leg to the second fold, then the tube-lens pair, the last fold and the dichroic, and the ideal objective (brown) at top right. Galvo angles −10°, 0° and +10°. The authors supplied no Zemax layout of the whole path (only a close-up of the focus), so this is checked against the element order and spacings in the ZMX, not against a Zemax drawing.</figcaption></figure>
+
+  <details style="border-color:var(--rule)">
+    <summary style="color:var(--ink)">Show Optiland's own 3D viewer (incomplete for this system)</summary>
+    <figure><div class="plate"><img src="../optiland_analysis/figs/layout_3d.png" alt="Optiland 3D viewer render showing only the first leg of the ray path"></div>
+      <figcaption>Optiland's VTK viewer. The rays stop at the galvo mirror and some elements are misplaced (issue 8 in <code>upstream/optiland_issues_found.md</code>). The projected layout above, drawn from the same ray coordinates, shows the whole path.</figcaption></figure>
+  </details>
+
+</section>
 
 <section id="verdict-optiland">
   <h2>Optiland against Zemax</h2>
@@ -144,20 +158,6 @@
   </div>
   <p>On axis the two-photon radial FWHM is 0.77 µm and the axial FWHM 5.1 µm; both grow to 1.35 and 7.8 µm at ±10°. Focus moves by about ±0.4 µm.</p>
   <div class="callout"><strong class="h">Optiland cannot reproduce this</strong><p>FFT PSF, wavefront and Strehl all raise <code>UnsupportedParaxialGeometryError</code> on this file (issue 8). There is no number to compare. Real rays do give a geometric picture below: the RMS spot radius is 0.05 to 0.33 µm, inside the 0.90 µm Airy radius at every angle, so the design is diffraction-limited on this evidence. That is a prediction to check against the Zemax widths once a PSF can be computed, not a match.</p></div>
-</section>
-
-<section id="layout">
-  <div class="title-row"><h2>System layout</h2><span class="chip ok">Works</span></div>
-  <p>Drawn by this repository from Optiland's surface positions, sags and ray coordinates (Optiland's own <code>draw</code> fails on folds, issue 9). Glass is filled between surfaces, thick black lines are mirrors, the brown arrow-line is the ideal objective and the dashed line is the image plane. Everything is projected onto the plane of the folds.</p>
-  <figure><div class="plate"><img src="../optiland_analysis/figs/layout.png" alt="Ray paths projected onto the plane of the system"></div>
-    <figcaption>Source and galvo at top left, relay and scan lens (two doublet groups) down to the first fold, the long leg to the second fold, then the tube-lens pair, the last fold and the dichroic, and the ideal objective (brown) at top right. Galvo angles −10°, 0° and +10°. The authors supplied no Zemax layout of the whole path (only a close-up of the focus), so this is checked against the element order and spacings in the ZMX, not against a Zemax drawing.</figcaption></figure>
-
-  <details style="border-color:var(--rule)">
-    <summary style="color:var(--ink)">Show Optiland's own 3D viewer (incomplete for this system)</summary>
-    <figure><div class="plate"><img src="../optiland_analysis/figs/layout_3d.png" alt="Optiland 3D viewer render showing only the first leg of the ray path"></div>
-      <figcaption>Optiland's VTK viewer. The rays stop at the galvo mirror and some elements are misplaced (issue 8 in <code>upstream/optiland_issues_found.md</code>). The projected layout above, drawn from the same ray coordinates, shows the whole path.</figcaption></figure>
-  </details>
-
 </section>
 
 <section id="spots">

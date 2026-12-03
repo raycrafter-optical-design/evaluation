@@ -14,9 +14,9 @@
 <nav class="rail" aria-label="Contents">
   <p><a href="../../../../index.html">All designs</a></p>
   <ol>
+    <li><a href="#layout">The design</a></li>
     <li><a href="#tested">What is tested</a></li>
     <li><a href="#verdict">RayCrafter against Zemax</a></li>
-    <li><a href="#layout">The design</a></li>
     <li><a href="#rays">Rays</a></li>
     <li><a href="#plots">RayCrafter's own plots</a></li>
     <li><a href="#folded-layout">The folded layout</a></li>
@@ -40,6 +40,13 @@
 </header>
 
 
+
+<section id="layout">
+  <h2>The design</h2>
+  <p>The TWINKLE tube lens imported into RayCrafter with its fold mirror and curved image and exported again: 0, 0.5 and 1 degree at 920 nm.</p>
+  <figure><div class="plate"><img src="../Zemax_layouts/view_x0_y0.png" alt="Zemax: seen from the side (z right, y up)."></div><figcaption>Zemax: seen from the side (z right, y up).</figcaption></figure>
+  <figure><div class="plate"><img src="../raycrafter_analysis/figs/layout.png" alt="RayCrafter&#x27;s own ray diagram."></div><figcaption>RayCrafter&#x27;s own ray diagram.</figcaption></figure>
+</section>
 
 <section id="tested">
   <h2>What is tested</h2>
@@ -89,13 +96,6 @@
     <tr><td>Field curvature<span class="src">RayCrafter takes the best focus of a whole fan, Zemax that of rays near the chief ray, so they differ with spherical aberration. Where rays are stopped, RayCrafter&#x27;s fan loses them; Zemax&#x27;s rays near the chief ray do not see apertures</span></td><td class="num">0.06789 mm</td><td class="num">0.01 / 0.1 mm</td><td><span class="chip warn">Partial</span></td></tr>
   </tbody></table></div>
   <div class="callout info"><strong class="h">Not compared</strong><p><strong>RMS spot against field</strong>: Some rays are stopped, and Zemax&#x27;s RMS operands count them all the same, so there is no number of Zemax&#x27;s to compare with</p><p><strong>RMS wavefront against field</strong>: Some rays are stopped, and Zemax&#x27;s RMS operands count them all the same, so there is no number of Zemax&#x27;s to compare with</p></div>
-</section>
-
-<section id="layout">
-  <h2>The design</h2>
-  <p>The TWINKLE tube lens imported into RayCrafter with its fold mirror and curved image and exported again: 0, 0.5 and 1 degree at 920 nm.</p>
-  <figure><div class="plate"><img src="../raycrafter_analysis/figs/layout.png" alt="RayCrafter's ray diagram"></div>
-    <figcaption>RayCrafter's own ray diagram.</figcaption></figure>
 </section>
 
 <section id="rays">

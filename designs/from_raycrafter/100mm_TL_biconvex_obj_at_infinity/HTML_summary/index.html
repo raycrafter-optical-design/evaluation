@@ -14,8 +14,8 @@
 <nav class="rail" aria-label="Contents">
   <p><a href="../../../../index.html">All designs</a></p>
   <ol>
-    <li><a href="#verdict">RayCrafter against Zemax</a></li>
     <li><a href="#layout">The design</a></li>
+    <li><a href="#verdict">RayCrafter against Zemax</a></li>
     <li><a href="#rays">Rays</a></li>
     <li><a href="#plots">RayCrafter's own plots</a></li>
     <li><a href="#lens-data">Lens data</a></li>
@@ -38,6 +38,13 @@
 </header>
 
 <section style="border-bottom:0;padding-bottom:0"><div class="callout"><strong class="h">Not working on this page</strong><ul><li>RMS wavefront against field: differs by 0.214 waves</li><li>Field curvature: differs by 4.346 mm</li></ul></div></section>
+
+<section id="layout">
+  <h2>The design</h2>
+  <p>Thorlabs LB1630-A biconvex singlet with a 40 mm collimated beam at 555 nm and four fields to 2 degrees.</p>
+
+  <figure><div class="plate"><img src="../raycrafter_analysis/figs/layout.png" alt="RayCrafter&#x27;s own ray diagram."></div><figcaption>RayCrafter&#x27;s own ray diagram.</figcaption></figure>
+</section>
 
 <section id="verdict">
   <h2>RayCrafter against Zemax</h2>
@@ -74,13 +81,6 @@
     <tr><td>Field curvature<span class="src">RayCrafter takes the best focus of a whole fan, Zemax that of rays near the chief ray, so they differ with spherical aberration</span></td><td class="num">4.346 mm</td><td class="num">0.01 / 0.1 mm</td><td><span class="chip bad">Fail</span></td></tr>
   </tbody></table></div>
   <div class="callout info"><strong class="h">Not compared</strong><p><strong>MTF (one wavelength)</strong>: RayCrafter gives none for 4 of 4: “The aberrations at 555 nm are too large for a diffraction MTF: see the spot diagram”</p><p><strong>MTF (all wavelengths)</strong>: RayCrafter gives none for 4 of 4: “The aberrations at 555 nm are too large for a diffraction MTF: see the spot diagram”</p></div>
-</section>
-
-<section id="layout">
-  <h2>The design</h2>
-  <p>Thorlabs LB1630-A biconvex singlet with a 40 mm collimated beam at 555 nm and four fields to 2 degrees.</p>
-  <figure><div class="plate"><img src="../raycrafter_analysis/figs/layout.png" alt="RayCrafter's ray diagram"></div>
-    <figcaption>RayCrafter's own ray diagram.</figcaption></figure>
 </section>
 
 <section id="rays">

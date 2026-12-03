@@ -14,9 +14,9 @@
 <nav class="rail" aria-label="Contents">
   <p><a href="../../../../index.html">All designs</a></p>
   <ol>
+    <li><a href="#layout">The design</a></li>
     <li><a href="#tested">What is tested</a></li>
     <li><a href="#verdict">RayCrafter against Zemax</a></li>
-    <li><a href="#layout">The design</a></li>
     <li><a href="#rays">Rays</a></li>
     <li><a href="#plots">RayCrafter's own plots</a></li>
     <li><a href="#lens-data">Lens data</a></li>
@@ -39,6 +39,13 @@
 </header>
 
 <section style="border-bottom:0;padding-bottom:0"><div class="callout"><strong class="h">Not working on this page</strong><ul><li>Rays at the image, ray by ray: position: differs by 0.001445 mm</li><li>Rays at the image, ray by ray: slope: differs by 8.45e−05</li><li>Ray fans, tangential and sagittal: differs by 0.001459 mm</li><li>RMS wavefront against field: differs by 0.8029 waves</li><li>Field curvature: differs by 4.684 mm</li></ul><p>Glass: RayCrafter&#x27;s index for B270 is 8e-5 below that of Zemax&#x27;s SCHOTT catalogue, which the exported file names. This moves the focal length by 0.015 %, and with it the rays, MTF and Strehl ratio.</p><p>RMS wavefront of a strongly aberrated image: RayCrafter compares plane waves at the chief ray&#x27;s image point (a reference sphere of infinite radius), Zemax uses a sphere at the exit pupil. The two agree near focus and part as the aberration grows. The same system measured on a sphere at the exit pupil (with Optiland) gives Zemax&#x27;s number on the axis.</p></div></section>
+
+<section id="layout">
+  <h2>The design</h2>
+  <p>Thorlabs ACL2520U-A conic condenser, turned round, under a collimated 12 mm beam at 587.6 nm, 0 and 1 degree, image at RayCrafter&#x27;s autofocus.</p>
+
+  <figure><div class="plate"><img src="../raycrafter_analysis/figs/layout.png" alt="RayCrafter&#x27;s own ray diagram."></div><figcaption>RayCrafter&#x27;s own ray diagram.</figcaption></figure>
+</section>
 
 <section id="tested">
   <h2>What is tested</h2>
@@ -81,13 +88,6 @@
     <tr><td>Field curvature<span class="src">RayCrafter takes the best focus of a whole fan, Zemax that of rays near the chief ray, so they differ with spherical aberration</span></td><td class="num">4.684 mm</td><td class="num">0.01 / 0.1 mm</td><td><span class="chip bad">Fail</span></td></tr>
   </tbody></table></div>
 
-</section>
-
-<section id="layout">
-  <h2>The design</h2>
-  <p>Thorlabs ACL2520U-A conic condenser, turned round, under a collimated 12 mm beam at 587.6 nm, 0 and 1 degree, image at RayCrafter&#x27;s autofocus.</p>
-  <figure><div class="plate"><img src="../raycrafter_analysis/figs/layout.png" alt="RayCrafter's ray diagram"></div>
-    <figcaption>RayCrafter's own ray diagram.</figcaption></figure>
 </section>
 
 <section id="rays">

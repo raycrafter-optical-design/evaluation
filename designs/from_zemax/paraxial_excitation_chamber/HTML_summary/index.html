@@ -14,12 +14,12 @@
 <nav class="rail" aria-label="Contents">
   <p><a href="../../../../index.html">All designs</a></p>
   <ol>
+    <li><a href="#layout">System layout</a></li>
     <li><a href="#verdict-optiland">Optiland against Zemax</a></li>
     <li><a href="#verdict-raycrafter">RayCrafter against Zemax</a></li>
     <li><a href="#zemax-run">How Zemax was run</a></li>
     <li><a href="#optiland-own-fields">Optiland: the file's own fields</a></li>
     <li><a href="#raycrafter-plots">RayCrafter: its own plots</a></li>
-    <li><a href="#layout">System layout</a></li>
     <li><a href="#issues">Optiland issues found</a></li>
     <li><a href="#stored-semi-diameters">Semi-diameters stored in the file</a></li>
     <li><a href="#lens-data">Lens data</a></li>
@@ -45,6 +45,15 @@
 </header>
 
 <section id="not-working" style="padding-block:1.4rem .4rem;border-bottom:0"><div class="callout"><strong class="h">Not working on this page</strong><ul><li><b>Optiland: wavefront or MTF off the axis, behind the ideal lens.</b> On the axis Optiland's wavefront, Strehl and MTF match Zemax. At 5 mm the MTF is out by up to 0.86. <i>Cause: Optiland's paraxial lens gets the off-axis optical path wrong (issue 3).</i> <span class="src">Upstream: <a href="https://github.com/optiland/optiland/issues/1248">#1248</a>, <a href="https://github.com/optiland/optiland/issues/1110">#1110</a> (exit pupil at infinity; closed after 0.6.3).</span></li><li><b>Optiland: wavefront, PSF and MTF with the exit pupil at infinity.</b> Refused with the default reference. strategy='centroid' runs. <i>Cause: reference sphere of infinite radius (issue 3; reported upstream as #1110, closed after 0.6.3, not tried here).</i> <span class="src">Upstream: <a href="https://github.com/optiland/optiland/issues/1248">#1248</a>, <a href="https://github.com/optiland/optiland/issues/1110">#1110</a> (exit pupil at infinity; closed after 0.6.3).</span></li><li><b>Optiland: distortion and grid distortion with fields given as heights.</b> f-tan and f-theta come out exchanged, near enough, with no warning. <i>Cause: heights in mm are taken as degrees (issue 27).</i> <span class="src">Upstream: not yet filed.</span></li></ul></div></section>
+
+<section id="layout">
+  <div class="title-row"><h2>System layout</h2><span class="chip ok">Works</span></div>
+  <p>Drawn from Optiland's surface positions and rays: the stop, the ideal lens 50 mm behind it, then the block of model glass up to the image.</p>
+  <figure><div class="plate"><img src="../optiland_analysis/figs/layout.png" alt="Ray paths through the system"></div>
+    <figcaption>Light travels from left to right. The position of every surface is compared with Zemax in the first table.</figcaption></figure>
+  <figure><div class="plate"><img src="../optiland_analysis/figs/spots.png" alt="Optiland spot diagrams"></div>
+    <figcaption>Optiland's spot diagrams at the file's own fields.</figcaption></figure>
+</section>
 
 <section id="verdict-optiland">
   <h2>Optiland against Zemax</h2>
@@ -150,16 +159,6 @@
   <figure><div class="plate"><img src="../raycrafter_analysis/figs/mtf_field_2.png" alt="MTF (one wavelength), second field."></div><figcaption>MTF (one wavelength), second field.</figcaption></figure>
   </div>
 </section>
-
-<section id="layout">
-  <div class="title-row"><h2>System layout</h2><span class="chip ok">Works</span></div>
-  <p>Drawn from Optiland's surface positions and rays: the stop, the ideal lens 50 mm behind it, then the block of model glass up to the image.</p>
-  <figure><div class="plate"><img src="../optiland_analysis/figs/layout.png" alt="Ray paths through the system"></div>
-    <figcaption>Light travels from left to right. The position of every surface is compared with Zemax in the first table.</figcaption></figure>
-  <figure><div class="plate"><img src="../optiland_analysis/figs/spots.png" alt="Optiland spot diagrams"></div>
-    <figcaption>Optiland's spot diagrams at the file's own fields.</figcaption></figure>
-</section>
-
 
 <section id="issues">
   <h2>Optiland issues found</h2>

@@ -14,8 +14,8 @@
 <nav class="rail" aria-label="Contents">
   <p><a href="../../../../index.html">All designs</a></p>
   <ol>
-    <li><a href="#verdict">RayCrafter against Zemax</a></li>
     <li><a href="#layout">The design</a></li>
+    <li><a href="#verdict">RayCrafter against Zemax</a></li>
     <li><a href="#rays">Rays</a></li>
     <li><a href="#lens-data">Lens data</a></li>
     <li><a href="#zemax-run">How Zemax was run</a></li>
@@ -37,6 +37,13 @@
 </header>
 
 
+
+<section id="layout">
+  <h2>The design</h2>
+  <p>A 10 mm beam at 555 nm cut to 1.001 mm by an aperture 5 mm in front of an ideal 50 mm lens, with the image plane 10 mm behind the focus. RayCrafter&#x27;s autofocus once sent it 1 mm behind the lens (raycrafter #129).</p>
+
+  <figure><div class="plate"><img src="../raycrafter_analysis/figs/layout.png" alt="RayCrafter&#x27;s own ray diagram."></div><figcaption>RayCrafter&#x27;s own ray diagram.</figcaption></figure>
+</section>
 
 <section id="verdict">
   <h2>RayCrafter against Zemax</h2>
@@ -62,13 +69,6 @@
     <tr><td>Autofocus: where the image plane goes<span class="src">Zemax 150, RayCrafter 150. Zemax: where the RMS spot of its rays is smallest</span></td><td class="num">0 mm</td><td class="num">0.0001 / 0.001 mm</td><td><span class="chip ok">Match</span></td></tr>
   </tbody></table></div>
 
-</section>
-
-<section id="layout">
-  <h2>The design</h2>
-  <p>A 10 mm beam at 555 nm cut to 1.001 mm by an aperture 5 mm in front of an ideal 50 mm lens, with the image plane 10 mm behind the focus. RayCrafter&#x27;s autofocus once sent it 1 mm behind the lens (raycrafter #129).</p>
-  <figure><div class="plate"><img src="../raycrafter_analysis/figs/layout.png" alt="RayCrafter's ray diagram"></div>
-    <figcaption>RayCrafter's own ray diagram.</figcaption></figure>
 </section>
 
 <section id="rays">

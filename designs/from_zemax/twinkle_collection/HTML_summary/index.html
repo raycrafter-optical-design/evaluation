@@ -14,6 +14,7 @@
 <nav class="rail" aria-label="Contents">
   <p><a href="../../../../index.html">All designs</a></p>
   <ol>
+    <li><a href="#layout">System layout</a></li>
     <li><a href="#verdict-optiland">Optiland against Zemax</a></li>
     <li><a href="#verdict-raycrafter">RayCrafter against Zemax</a></li>
     <li><a href="#zemax-run">How Zemax was run</a></li>
@@ -21,7 +22,6 @@
     <li><a href="#raycrafter-plots">RayCrafter: its own plots</a></li>
     <li><a href="#stored-semi-diameters">Semi-diameters stored in the file</a></li>
     <li><a href="#cmp-ri">Relative illumination: the authors' Zemax plot</a></li>
-    <li><a href="#layout">System layout</a></li>
     <li><a href="#spots">Spots on the detector</a></li>
     <li><a href="#issues">Optiland issues found</a></li>
     <li><a href="#semi-diameters">Semi-diameters, every automatic surface</a></li>
@@ -48,6 +48,27 @@
 </header>
 
 <section id="not-working" style="padding-block:1.4rem .4rem;border-bottom:0"><div class="callout"><strong class="h">Not working on this page</strong><ul><li><b>RayCrafter: which rays get through at the edge of the field.</b> In the tangential ray fan, up to 15 % of the pupil has a ray in one program and not the other: at -10 and +10 degrees RayCrafter's fan has no ray at all, where Zemax passes a few at one edge; at -8 and +8 degrees they differ at 10 % of the pupil. <i>Cause: Not located. Its import notes say it leaves out apertures in air, the detector's among them.</i> </li></ul></div></section>
+
+<section id="layout">
+  <div class="title-row"><h2>System layout</h2><span class="chip ok">Works</span></div>
+  <p>Drawn by this repository from Optiland's surface positions, sags and ray coordinates (Optiland's own <code>draw</code> fails on folds, issue 9). Glass is filled between surfaces, thick black lines are mirrors, the brown arrow-line is the ideal objective and the dashed line is the image plane. Everything is projected onto the plane of the folds.</p>
+  <figure><div class="plate"><img src="../optiland_analysis/figs/layout.png" alt="Ray paths projected onto the plane of the system"></div>
+    <figcaption>Optiland geometry, rays for the extreme and central fields, projected onto the plane of the folds.</figcaption></figure>
+  <figure><div class="plate"><img src="../Authors_reference_output/collection_vector.png" alt="Zemax layout of the collection optics"></div><figcaption>Zemax's own layout (<code>collection_vector.eps</code>, rendered). Same element order as the drawing above: stop, 45° fold mirror, two achromat pairs, dichroic mirror, filter, condenser, detector. Checked by eye; we did not compare coordinates.</figcaption></figure>
+
+  <h3>Interactive 3D</h3>
+  <div id="viewer" aria-label="3D model of the optical system">
+    <img src="../optiland_analysis/figs/layout_3d.png" alt="Static 3D render of the optical system from optiland's VTK viewer" id="viewer-fallback">
+    <span class="hint" id="viewer-hint">Loading 3D model…</span>
+  </div>
+  <div class="viewer-bar">
+    <button type="button" id="view-iso">Isometric</button>
+    <button type="button" id="view-side">Side (YZ)</button>
+    <button type="button" id="view-top">Top (XZ)</button>
+  </div>
+  <p style="font-size:13px;color:var(--muted)">The scene from Optiland's own VTK 3D viewer, rendered offscreen and exported as glTF. Drag to rotate, scroll to zoom, right-drag to pan.</p>
+
+</section>
 
 <section id="verdict-optiland">
   <h2>Optiland against Zemax</h2>
@@ -146,27 +167,6 @@
     <figure><div class="plate"><img src="../optiland_analysis/figs/relative_illumination.png" alt="Zemax relative illumination (digitised) and the Optiland pupil fraction"></div><figcaption>Zemax points (read from the SVG vertices, digitised) and the Optiland pupil fraction.</figcaption></figure>
   </div>
   <p>Zemax falls through 50% at 9.06° and reaches zero at 10.71°. Optiland's pupil fraction does the same at 8.96° and 10.65°, within 0.1°. The mean absolute difference over the 21 Zemax points is 0.033, about the size of Zemax's own ripple. Note the beam is already clipped at 8°: the 2.5 mm detector aperture and the 12.7 mm condenser limit the field, not the 25 mm lenses.</p>
-</section>
-
-<section id="layout">
-  <div class="title-row"><h2>System layout</h2><span class="chip ok">Works</span></div>
-  <p>Drawn by this repository from Optiland's surface positions, sags and ray coordinates (Optiland's own <code>draw</code> fails on folds, issue 9). Glass is filled between surfaces, thick black lines are mirrors, the brown arrow-line is the ideal objective and the dashed line is the image plane. Everything is projected onto the plane of the folds.</p>
-  <figure><div class="plate"><img src="../optiland_analysis/figs/layout.png" alt="Ray paths projected onto the plane of the system"></div>
-    <figcaption>Optiland geometry, rays for the extreme and central fields, projected onto the plane of the folds.</figcaption></figure>
-  <figure><div class="plate"><img src="../Authors_reference_output/collection_vector.png" alt="Zemax layout of the collection optics"></div><figcaption>Zemax's own layout (<code>collection_vector.eps</code>, rendered). Same element order as the drawing above: stop, 45° fold mirror, two achromat pairs, dichroic mirror, filter, condenser, detector. Checked by eye; we did not compare coordinates.</figcaption></figure>
-
-  <h3>Interactive 3D</h3>
-  <div id="viewer" aria-label="3D model of the optical system">
-    <img src="../optiland_analysis/figs/layout_3d.png" alt="Static 3D render of the optical system from optiland's VTK viewer" id="viewer-fallback">
-    <span class="hint" id="viewer-hint">Loading 3D model…</span>
-  </div>
-  <div class="viewer-bar">
-    <button type="button" id="view-iso">Isometric</button>
-    <button type="button" id="view-side">Side (YZ)</button>
-    <button type="button" id="view-top">Top (XZ)</button>
-  </div>
-  <p style="font-size:13px;color:var(--muted)">The scene from Optiland's own VTK 3D viewer, rendered offscreen and exported as glTF. Drag to rotate, scroll to zoom, right-drag to pan.</p>
-
 </section>
 
 <section id="spots">

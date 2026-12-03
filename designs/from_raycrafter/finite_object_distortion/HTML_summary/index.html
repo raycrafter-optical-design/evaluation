@@ -14,9 +14,9 @@
 <nav class="rail" aria-label="Contents">
   <p><a href="../../../../index.html">All designs</a></p>
   <ol>
+    <li><a href="#layout">The design</a></li>
     <li><a href="#tested">What is tested</a></li>
     <li><a href="#verdict">RayCrafter against Zemax</a></li>
-    <li><a href="#layout">The design</a></li>
     <li><a href="#rays">Rays</a></li>
     <li><a href="#plots">RayCrafter's own plots</a></li>
     <li><a href="#lens-data">Lens data</a></li>
@@ -39,6 +39,13 @@
 </header>
 
 <section style="border-bottom:0;padding-bottom:0"><div class="callout"><strong class="h">Not working on this page</strong><ul><li>Rays at the image, ray by ray: slope: differs by 0.000545</li></ul><p>Rays: with an Object Space NA, Zemax aims each point&#x27;s rays at one flat disc at the first lens; RayCrafter fills a cone of that NA about each point&#x27;s chief ray, evenly in the sine of the angle. So the same pupil coordinates are not the same ray (on the axis only the edge ring is). Aimed at Zemax&#x27;s disc, rays traced through RayCrafter&#x27;s system land where Zemax&#x27;s do, to 0.04 um.</p></div></section>
+
+<section id="layout">
+  <h2>The design</h2>
+  <p>Two Thorlabs achromats imaging a finite object 95 mm away (object-space NA 0.05, 555 nm), object heights 0 to 5 mm.</p>
+
+  <figure><div class="plate"><img src="../raycrafter_analysis/figs/layout.png" alt="RayCrafter&#x27;s own ray diagram."></div><figcaption>RayCrafter&#x27;s own ray diagram.</figcaption></figure>
+</section>
 
 <section id="tested">
   <h2>What is tested</h2>
@@ -80,13 +87,6 @@
     <tr><td>Distortion against object height</td><td class="num">1.49e−09 percentage points</td><td class="num">0.005 / 0.05 percentage points</td><td><span class="chip ok">Match</span></td></tr>
   </tbody></table></div>
 
-</section>
-
-<section id="layout">
-  <h2>The design</h2>
-  <p>Two Thorlabs achromats imaging a finite object 95 mm away (object-space NA 0.05, 555 nm), object heights 0 to 5 mm.</p>
-  <figure><div class="plate"><img src="../raycrafter_analysis/figs/layout.png" alt="RayCrafter's ray diagram"></div>
-    <figcaption>RayCrafter's own ray diagram.</figcaption></figure>
 </section>
 
 <section id="rays">

@@ -52,6 +52,26 @@
   </div>
 </header>
 
+<section id="layout">
+  <div class="title-row"><h2>System layout and 3D model</h2><span class="chip ok">Works</span></div>
+  <p class="req">Requirement: 3D viewer of the model</p>
+  <p>The import kept all 21 surfaces: the coordinate breaks, the 45° mirror, the PBS cube and the paraxial objective. Thicknesses, radii, glasses, fields and wavelengths match the Zemax file.</p>
+  <figure><div class="plate"><img src="../optiland_analysis/figs/layout_yz.png" alt="2D layout of the scan system in the YZ plane showing the scan lens, PBS cube, tube lens, fold mirror and objective, with rays for five scan angles"></div>
+    <figcaption>optiland's 2D layout (YZ plane), five scan angles at 0.85 µm. The beam goes up at the fold mirror at z ≈ 493 mm, into the objective and to focus at y ≈ 168 mm.</figcaption></figure>
+
+  <h3>Interactive 3D</h3>
+  <div id="viewer" aria-label="3D model of the optical system">
+    <img src="../optiland_analysis/figs/layout_3d.png" alt="Static 3D render of the optical system from optiland's VTK viewer" id="viewer-fallback">
+    <span class="hint" id="viewer-hint">Loading 3D model…</span>
+  </div>
+  <div class="viewer-bar">
+    <button type="button" id="view-iso">Isometric</button>
+    <button type="button" id="view-side">Side (YZ)</button>
+    <button type="button" id="view-top">Top (XZ)</button>
+  </div>
+  <p class="prose" style="font-size:13px;color:var(--muted)">This is the scene from optiland's own VTK 3D viewer: all fields, all wavelengths, ring of 12 rays. It was rendered offscreen and exported as glTF; lens meshes were reduced to 3% of their vertices to keep the file at a few MB. Drag to rotate, scroll to zoom, right-drag to pan.</p>
+</section>
+
 <section id="verdict-optiland">
   <h2>Optiland against Zemax</h2>
   <p>Optiland 0.6.3, as released, with the file
@@ -246,26 +266,6 @@
     <div class="finding"><div class="v">1.14 <small>mm</small></div><div class="k">Beam walk on the back aperture at 10° scan (0.85 µm)</div></div>
     <div class="finding"><div class="v">6.8°</div><div class="k">Scan angle where RMS spot passes the Airy radius (0.85 µm)</div></div>
   </div>
-</section>
-
-<section id="layout">
-  <div class="title-row"><h2>System layout and 3D model</h2><span class="chip ok">Works</span></div>
-  <p class="req">Requirement: 3D viewer of the model</p>
-  <p>The import kept all 21 surfaces: the coordinate breaks, the 45° mirror, the PBS cube and the paraxial objective. Thicknesses, radii, glasses, fields and wavelengths match the Zemax file.</p>
-  <figure><div class="plate"><img src="../optiland_analysis/figs/layout_yz.png" alt="2D layout of the scan system in the YZ plane showing the scan lens, PBS cube, tube lens, fold mirror and objective, with rays for five scan angles"></div>
-    <figcaption>optiland's 2D layout (YZ plane), five scan angles at 0.85 µm. The beam goes up at the fold mirror at z ≈ 493 mm, into the objective and to focus at y ≈ 168 mm.</figcaption></figure>
-
-  <h3>Interactive 3D</h3>
-  <div id="viewer" aria-label="3D model of the optical system">
-    <img src="../optiland_analysis/figs/layout_3d.png" alt="Static 3D render of the optical system from optiland's VTK viewer" id="viewer-fallback">
-    <span class="hint" id="viewer-hint">Loading 3D model…</span>
-  </div>
-  <div class="viewer-bar">
-    <button type="button" id="view-iso">Isometric</button>
-    <button type="button" id="view-side">Side (YZ)</button>
-    <button type="button" id="view-top">Top (XZ)</button>
-  </div>
-  <p class="prose" style="font-size:13px;color:var(--muted)">This is the scene from optiland's own VTK 3D viewer: all fields, all wavelengths, ring of 12 rays. It was rendered offscreen and exported as glTF; lens meshes were reduced to 3% of their vertices to keep the file at a few MB. Drag to rotate, scroll to zoom, right-drag to pan.</p>
 </section>
 
 <section id="back-aperture">

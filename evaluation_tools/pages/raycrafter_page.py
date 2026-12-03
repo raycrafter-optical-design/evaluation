@@ -22,6 +22,7 @@ from evaluation_tools.pages.comparison import tally_counts, verdicts
 from evaluation_tools.pages.cut_beam_rows import cut_beam_rows
 from evaluation_tools.pages.output import write_page
 from evaluation_tools.pages.raycrafter_sections import (
+    design_layout_html,
     not_working_html,
     straight_layout_html,
     tested_html,
@@ -855,7 +856,7 @@ def body_html(design_dir: Path, design: dict, results: dict, rows: list[dict]) -
     labels = [f"{entry['field']:g}{unit}" for entry in results["fields"]]
     figures = results["figs"]
     scored = [entry for entry in rows if entry["result"]]
-    return f"""{tested_html(design)}<section id="verdict">
+    return f"""{design_layout_html(design_dir, design, results)}{tested_html(design)}<section id="verdict">
   <h2>RayCrafter against Zemax</h2>
   <div class="callout warn"><strong class="h">This is RayCrafter's development branch</strong>
   <p>RayCrafter at commit <a href="{RAYCRAFTER}/commit/{commit}">{commit[:8]}</a> of
@@ -867,13 +868,6 @@ def body_html(design_dir: Path, design: dict, results: dict, rows: list[dict]) -
   the largest difference over every field ({", ".join(labels)}).</p>
 {table_html(scored)}
 {not_given_html([entry for entry in rows if not entry["result"]])}
-</section>
-
-<section id="layout">
-  <h2>The design</h2>
-  <p>{html.escape(design["summary"])}</p>
-  <figure><div class="plate"><img src="../raycrafter_analysis/{figures["layout"]}" alt="RayCrafter's ray diagram"></div>
-    <figcaption>RayCrafter's own ray diagram.</figcaption></figure>
 </section>
 
 {"" if "layout_3d" in figures else straight_layout_html(design_dir)}{rays_html(results)}

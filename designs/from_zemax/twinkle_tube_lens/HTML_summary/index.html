@@ -14,6 +14,7 @@
 <nav class="rail" aria-label="Contents">
   <p><a href="../../../../index.html">All designs</a></p>
   <ol>
+    <li><a href="#layout">System layout</a></li>
     <li><a href="#verdict-optiland">Optiland against Zemax</a></li>
     <li><a href="#verdict-raycrafter">RayCrafter against Zemax</a></li>
     <li><a href="#zemax-run">How Zemax was run</a></li>
@@ -21,7 +22,6 @@
     <li><a href="#optiland-field-sweep">Optiland: field sweep, image curved as in the file</a></li>
     <li><a href="#optiland-field-sweep-flat-image">Optiland: field sweep, flat image</a></li>
     <li><a href="#raycrafter-plots">RayCrafter: its own plots</a></li>
-    <li><a href="#layout">System layout</a></li>
     <li><a href="#issues">Optiland issues found</a></li>
     <li><a href="#stored-semi-diameters">Semi-diameters stored in the file</a></li>
     <li><a href="#semi-diameters">Semi-diameters, every automatic surface</a></li>
@@ -48,6 +48,26 @@
 </header>
 
 <section id="not-working" style="padding-block:1.4rem .4rem;border-bottom:0"><div class="callout"><strong class="h">Not working on this page</strong><ul><li><b>RayCrafter: where the galvo scan lands, on the file as authored.</b> Its import now takes the tilted galvo, one beam per angle. Each chief ray lands at the right distance from the axis but up to 0.46 mm away from Zemax's: Zemax's scan line is bowed in x and RayCrafter's is straight. RMS spot and wavefront match. <i>Cause: RayCrafter's import turns each beam into y, keeping its angle to the axis; it says so in its import notes. A tilted beam and the scan's bow are not modelled (<a href="https://github.com/raycrafter-optical-design/raycrafter/issues/210">raycrafter #210</a>).</i> </li><li><b>Optiland: wavefront, PSF and Strehl with the galvo tilted.</b> Refused. With the galvo straight they run, and the OPD agrees with Zemax. <i>Cause: Optiland's paraxial engine (issue 8; upstream roadmap #865).</i> <span class="src">Upstream: <a href="https://github.com/optiland/optiland/issues/865">#865</a> (roadmap, with our comment), <a href="https://github.com/optiland/optiland/issues/1210">#1210</a>.</span></li><li><b>Optiland: grid distortion and field curvature after the fold.</b> About 100% and 0, with no warning. The rays they are made from are right. <i>Cause: both read global axes (issue 24).</i> <span class="src">Upstream: not yet filed.</span></li><li><b>Optiland: galvo angles and tilted surfaces on import.</b> Only configuration 1 loads and the tilted dichroic is ignored unless our workaround rewrites the file first. Anything loading these files without the workaround is silently wrong. <i>Cause: Optiland's Zemax reader silently drops them (issues 5 to 7).</i> <span class="src">Upstream: <a href="https://github.com/optiland/optiland/issues/1247">#1247</a>.</span></li></ul></div></section>
+
+<section id="layout">
+  <div class="title-row"><h2>System layout</h2><span class="chip ok">Works</span></div>
+  <p>Drawn by this repository from Optiland's surface positions, sags and ray coordinates (Optiland's own <code>draw</code> fails on folds, issue 9). Glass is filled between surfaces, thick black lines are mirrors, the brown arrow-line is the ideal objective and the dashed line is the image plane. Everything is projected onto the plane of the folds.</p>
+  <figure><div class="plate"><img src="../optiland_analysis/figs/layout.png" alt="Ray paths projected onto the plane of the system"></div>
+    <figcaption>Beam enters from below, turns at the 45° galvo mirror and passes the tube-lens pair to focus on the right. The position of every surface is compared with Zemax in the first table.</figcaption></figure>
+
+  <h3>Interactive 3D</h3>
+  <div id="viewer" aria-label="3D model of the optical system">
+    <img src="../optiland_analysis/figs/layout_3d.png" alt="Static 3D render of the optical system from optiland's VTK viewer" id="viewer-fallback">
+    <span class="hint" id="viewer-hint">Loading 3D model…</span>
+  </div>
+  <div class="viewer-bar">
+    <button type="button" id="view-iso">Isometric</button>
+    <button type="button" id="view-side">Side (YZ)</button>
+    <button type="button" id="view-top">Top (XZ)</button>
+  </div>
+  <p style="font-size:13px;color:var(--muted)">The scene from Optiland's own VTK 3D viewer, rendered offscreen and exported as glTF. Drag to rotate, scroll to zoom, right-drag to pan.</p>
+
+</section>
 
 <section id="verdict-optiland">
   <h2>Optiland against Zemax</h2>
@@ -201,26 +221,6 @@
   <div class="pair">
   <figure><div class="plate"><img src="../raycrafter_analysis/figs/colour_mtf_field_5.png" alt="MTF (all wavelengths), last field."></div><figcaption>MTF (all wavelengths), last field.</figcaption></figure>
   </div>
-</section>
-
-<section id="layout">
-  <div class="title-row"><h2>System layout</h2><span class="chip ok">Works</span></div>
-  <p>Drawn by this repository from Optiland's surface positions, sags and ray coordinates (Optiland's own <code>draw</code> fails on folds, issue 9). Glass is filled between surfaces, thick black lines are mirrors, the brown arrow-line is the ideal objective and the dashed line is the image plane. Everything is projected onto the plane of the folds.</p>
-  <figure><div class="plate"><img src="../optiland_analysis/figs/layout.png" alt="Ray paths projected onto the plane of the system"></div>
-    <figcaption>Beam enters from below, turns at the 45° galvo mirror and passes the tube-lens pair to focus on the right. The position of every surface is compared with Zemax in the first table.</figcaption></figure>
-
-  <h3>Interactive 3D</h3>
-  <div id="viewer" aria-label="3D model of the optical system">
-    <img src="../optiland_analysis/figs/layout_3d.png" alt="Static 3D render of the optical system from optiland's VTK viewer" id="viewer-fallback">
-    <span class="hint" id="viewer-hint">Loading 3D model…</span>
-  </div>
-  <div class="viewer-bar">
-    <button type="button" id="view-iso">Isometric</button>
-    <button type="button" id="view-side">Side (YZ)</button>
-    <button type="button" id="view-top">Top (XZ)</button>
-  </div>
-  <p style="font-size:13px;color:var(--muted)">The scene from Optiland's own VTK 3D viewer, rendered offscreen and exported as glTF. Drag to rotate, scroll to zoom, right-drag to pan.</p>
-
 </section>
 
 <section id="issues">

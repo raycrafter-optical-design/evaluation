@@ -14,12 +14,12 @@
 <nav class="rail" aria-label="Contents">
   <p><a href="../../../../index.html">All designs</a></p>
   <ol>
+    <li><a href="#layout">System layout</a></li>
     <li><a href="#verdict-optiland">Optiland against Zemax</a></li>
     <li><a href="#verdict-raycrafter">RayCrafter against Zemax</a></li>
     <li><a href="#zemax-run">How Zemax was run</a></li>
     <li><a href="#optiland-own-fields">Optiland: the file's own fields</a></li>
     <li><a href="#raycrafter-plots">RayCrafter: its own plots</a></li>
-    <li><a href="#layout">System layout</a></li>
     <li><a href="#stored-semi-diameters">Semi-diameters stored in the file</a></li>
     <li><a href="#lens-data">Lens data</a></li>
     <li><a href="#reproduce">Reproduce</a></li>
@@ -44,6 +44,15 @@
 </header>
 
 <section id="not-working" style="padding-block:1.4rem .4rem;border-bottom:0"><div class="callout"><strong class="h">Not working on this page</strong><ul><li><b>RayCrafter: off-axis spot and wavefront.</b> Against Zemax's spot diagrams its RMS spot is within 0.6 % at 15.12 mm and 12 % low at 21.6 mm (120 against 137 µm). The rows compare with Zemax's RMS operand, which counts the rays its apertures stop (394 µm at 21.6 mm), so they fail by far more. Its field angles also come out 0.008 deg from Zemax's at 21.6 mm. <i>Cause: At 21.6 mm: it blocks rays at the drawn size of five lenses that have no aperture in the file, which Zemax lets through (its import notes say so). The rows: Zemax's operand and RayCrafter count different light (<a href="https://github.com/raycrafter-optical-design/raycrafter/issues/204">raycrafter #204</a>).</i> </li><li><b>RayCrafter: f-number 2 % high.</b> 3.457 against Zemax's 3.389; the focal length matches to 2e-6. <i>Cause: Not located. The file's aperture is Float By Stop Size; RayCrafter set the beam to 10 mm and fills the stop.</i> </li><li><b>Optiland: the floating stop at half its size.</b> Its exit pupil is 8.57 mm across against Zemax's 17.14 mm, so its rays, spots, wavefront and Seidel sums all fail. <i>Cause: Optiland reads a floating stop's semi-diameter as its diameter (issue 16; fixed on Optiland's main branch, not in the release we use).</i> </li></ul></div></section>
+
+<section id="layout">
+  <div class="title-row"><h2>System layout</h2></div>
+  <p>Drawn from Optiland's surface positions and rays. The comparison with our own Zemax run is above.</p>
+  <figure><div class="plate"><img src="../optiland_analysis/figs/layout.png" alt="Ray paths through the system"></div>
+    <figcaption>Light travels from left to right.</figcaption></figure>
+  <figure><div class="plate"><img src="../optiland_analysis/figs/spots.png" alt="Optiland spot diagrams"></div>
+    <figcaption>Optiland's spot diagrams at the file's own fields.</figcaption></figure>
+</section>
 
 <section id="verdict-optiland">
   <h2>Optiland against Zemax</h2>
@@ -124,15 +133,6 @@
   <div class="pair">
   <figure><div class="plate"><img src="../raycrafter_analysis/figs/ray_fan.png" alt="Ray fan, last field."></div><figcaption>Ray fan, last field.</figcaption></figure>
   </div>
-</section>
-
-<section id="layout">
-  <div class="title-row"><h2>System layout</h2></div>
-  <p>Drawn from Optiland's surface positions and rays. The comparison with our own Zemax run is above.</p>
-  <figure><div class="plate"><img src="../optiland_analysis/figs/layout.png" alt="Ray paths through the system"></div>
-    <figcaption>Light travels from left to right.</figcaption></figure>
-  <figure><div class="plate"><img src="../optiland_analysis/figs/spots.png" alt="Optiland spot diagrams"></div>
-    <figcaption>Optiland's spot diagrams at the file's own fields.</figcaption></figure>
 </section>
 
 <section id="stored-semi-diameters">

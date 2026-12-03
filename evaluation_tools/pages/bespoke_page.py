@@ -23,6 +23,7 @@ from evaluation_tools.pages.comparison import (
     verdict_rows_html,
     verdicts,
 )
+from evaluation_tools.pages.design_layout import move_layout_first
 from evaluation_tools.pages.output import write_page
 from evaluation_tools.pages.upstream_links import link_upstream_issues
 
@@ -129,7 +130,9 @@ def build_design(design_dir: Path, write: bool = True) -> dict:
             entry["raycrafter_rows"] = run["raycrafter_rows"]
     if not write:
         return entry
-    template = (design_dir / "HTML_summary" / "template.html").read_text(encoding="utf-8")
+    template = move_layout_first(
+        (design_dir / "HTML_summary" / "template.html").read_text(encoding="utf-8")
+    )
     page = (
         template.replace("@@ZEMAX_RUN@@", run["html"] if run else "")
         .replace("@@TITLE@@", html.escape(design["name"]))

@@ -14,12 +14,12 @@
 <nav class="rail" aria-label="Contents">
   <p><a href="../../../../index.html">All designs</a></p>
   <ol>
+    <li><a href="#layout">System layout</a></li>
     <li><a href="#verdict-optiland">Optiland against Zemax</a></li>
     <li><a href="#verdict-raycrafter">RayCrafter against Zemax</a></li>
     <li><a href="#zemax-run">How Zemax was run</a></li>
     <li><a href="#optiland-own-fields">Optiland: the file's own fields</a></li>
     <li><a href="#raycrafter-plots">RayCrafter: its own plots</a></li>
-    <li><a href="#layout">System layout</a></li>
     <li><a href="#stored-semi-diameters">Semi-diameters stored in the file</a></li>
     <li><a href="#lens-data">Lens data</a></li>
     <li><a href="#reproduce">Reproduce</a></li>
@@ -44,6 +44,15 @@
 </header>
 
 <section id="not-working" style="padding-block:1.4rem .4rem;border-bottom:0"><div class="callout"><strong class="h">Not working on this page</strong><ul><li><b>RayCrafter: RMS spot and ray fan.</b> RMS spot against field up to 35 % from Zemax's (10.07 against 9.64 µm at 10 degrees), the ray fan 1.2 µm apart, the focal length 0.07 % long. <i>Cause: Not located. A focal length that differs points to the glass data, as for Optiland, but RayCrafter's indices are not compared here.</i> </li><li><b>Optiland: glass indices and the spots that follow.</b> Indices up to 0.00047 from Zemax's; RMS spot up to 17 %, ray directions 0.00067, OPD 0.03 waves. <i>Cause: Optiland's Zemax reader takes BK7 and K50 from Sumita's catalogue, though the file names only Schott's (issue 32).</i> </li></ul></div></section>
+
+<section id="layout">
+  <div class="title-row"><h2>System layout</h2></div>
+  <p>Drawn from Optiland's surface positions and rays. The comparison with our own Zemax run is above.</p>
+  <figure><div class="plate"><img src="../optiland_analysis/figs/layout.png" alt="Ray paths through the system"></div>
+    <figcaption>Light travels from left to right.</figcaption></figure>
+  <figure><div class="plate"><img src="../optiland_analysis/figs/spots.png" alt="Optiland spot diagrams"></div>
+    <figcaption>Optiland's spot diagrams at the file's own fields.</figcaption></figure>
+</section>
 
 <section id="verdict-optiland">
   <h2>Optiland against Zemax</h2>
@@ -119,15 +128,6 @@
   <figure><div class="plate"><img src="../raycrafter_analysis/figs/rms_vs_field.png" alt="RMS spot radius against field angle."></div><figcaption>RMS spot radius against field angle.</figcaption></figure>
   <figure><div class="plate"><img src="../raycrafter_analysis/figs/wavefront_vs_field.png" alt="Strehl ratio and RMS wavefront against field angle."></div><figcaption>Strehl ratio and RMS wavefront against field angle.</figcaption></figure>
   </div>
-</section>
-
-<section id="layout">
-  <div class="title-row"><h2>System layout</h2></div>
-  <p>Drawn from Optiland's surface positions and rays. The comparison with our own Zemax run is above.</p>
-  <figure><div class="plate"><img src="../optiland_analysis/figs/layout.png" alt="Ray paths through the system"></div>
-    <figcaption>Light travels from left to right.</figcaption></figure>
-  <figure><div class="plate"><img src="../optiland_analysis/figs/spots.png" alt="Optiland spot diagrams"></div>
-    <figcaption>Optiland's spot diagrams at the file's own fields.</figcaption></figure>
 </section>
 
 <section id="stored-semi-diameters">

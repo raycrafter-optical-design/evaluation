@@ -27,6 +27,7 @@ from evaluation_tools.pages.comparison import (
     verdict_rows_html,
     verdicts,
 )
+from evaluation_tools.pages.design_layout import move_layout_first
 from evaluation_tools.pages.output import write_page
 from evaluation_tools.pages.upstream_links import link_upstream_issues, upstream_links_html
 
@@ -167,7 +168,9 @@ def build_design(design_dir: Path, write: bool = True) -> dict:
     if not write:
         return entry
 
-    body = (design_dir / "HTML_summary" / "template.html").read_text(encoding="utf-8")
+    body = move_layout_first(
+        (design_dir / "HTML_summary" / "template.html").read_text(encoding="utf-8")
+    )
     body = (
         body.replace("@@ZEMAX_RUN@@", run["html"] if run else "")
         .replace("@@TALLY@@", tally_html(counts))

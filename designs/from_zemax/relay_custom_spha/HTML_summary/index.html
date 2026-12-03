@@ -14,12 +14,12 @@
 <nav class="rail" aria-label="Contents">
   <p><a href="../../../../index.html">All designs</a></p>
   <ol>
+    <li><a href="#layout">System layout</a></li>
     <li><a href="#verdict-optiland">Optiland against Zemax</a></li>
     <li><a href="#verdict-raycrafter">RayCrafter against Zemax</a></li>
     <li><a href="#zemax-run">How Zemax was run</a></li>
     <li><a href="#optiland-afocal">Optiland: afocal image space</a></li>
     <li><a href="#raycrafter-plots">RayCrafter: its own plots</a></li>
-    <li><a href="#layout">System layout</a></li>
     <li><a href="#issues">Optiland issues found</a></li>
     <li><a href="#stored-semi-diameters">Semi-diameters stored in the file</a></li>
     <li><a href="#lens-data">Lens data</a></li>
@@ -45,6 +45,15 @@
 </header>
 
 <section id="not-working" style="padding-block:1.4rem .4rem;border-bottom:0"><div class="callout"><strong class="h">Not working on this page</strong><ul><li><b>RayCrafter: the ray fan.</b> Reversed: +7.488 mm at the pupil's edge where Zemax has -7.488 mm, so 14.98 mm apart. It matched to 1e-8 mm before RayCrafter's import began filling the stop with every field (raycrafter #204). <i>Cause: The pupil coordinate seems to be taken at the stop, an inverted image of the entrance pupil here (<a href="https://github.com/raycrafter-optical-design/raycrafter/issues/212">raycrafter #212</a>).</i> </li><li><b>Optiland: surfaces set to be ignored are traced.</b> The file's two doublets are ignored in Zemax. Without our workaround Optiland traces them, with no warning, and the rays are wrong. <i>Cause: Optiland's Zemax reader does not read the flag (issue 28).</i> <span class="src">Upstream: not yet filed.</span></li><li><b>Optiland: the default wavefront with the exit pupil at the image.</b> OPD and Zernike coefficients differ from Zemax's by up to 2.4 and 0.8 waves. <i>Cause: not located; the reference sphere's radius is all but zero here (issue 30).</i> <span class="src">Upstream: not yet filed.</span></li><li><b>Optiland: the sign of the afocal wavefront.</b> With afocal=True the OPD and Zernikes are Zemax's with the opposite sign. <i>Cause: not located (issue 29).</i> <span class="src">Upstream: not yet filed.</span></li><li><b>RayCrafter: no wavefront, PSF or Strehl ratio.</b> It sees neither a focus nor a collimated output. Its RMS spot is not compared, as its image is 1 mm behind Zemax's. <i>Cause: its test for a collimated output (below 1 mrad) is not met by this beam as far as it reports.</i> </li></ul></div></section>
+
+<section id="layout">
+  <div class="title-row"><h2>System layout</h2><span class="chip ok">Works</span></div>
+  <p>Drawn from Optiland's surface positions and rays, with the four surfaces Zemax ignores taken out.</p>
+  <figure><div class="plate"><img src="../optiland_analysis/figs/layout.png" alt="Ray paths through the system"></div>
+    <figcaption>Light travels from left to right. The position of every surface is compared with Zemax in the first table.</figcaption></figure>
+  <figure><div class="plate"><img src="../optiland_analysis/figs/spots.png" alt="Optiland spot diagrams"></div>
+    <figcaption>Optiland's spot diagrams at the file's own fields.</figcaption></figure>
+</section>
 
 <section id="verdict-optiland">
   <h2>Optiland against Zemax</h2>
@@ -123,16 +132,6 @@
   <figure><div class="plate"><img src="../raycrafter_analysis/figs/ray_fan.png" alt="Ray fan, last field."></div><figcaption>Ray fan, last field.</figcaption></figure>
   </div>
 </section>
-
-<section id="layout">
-  <div class="title-row"><h2>System layout</h2><span class="chip ok">Works</span></div>
-  <p>Drawn from Optiland's surface positions and rays, with the four surfaces Zemax ignores taken out.</p>
-  <figure><div class="plate"><img src="../optiland_analysis/figs/layout.png" alt="Ray paths through the system"></div>
-    <figcaption>Light travels from left to right. The position of every surface is compared with Zemax in the first table.</figcaption></figure>
-  <figure><div class="plate"><img src="../optiland_analysis/figs/spots.png" alt="Optiland spot diagrams"></div>
-    <figcaption>Optiland's spot diagrams at the file's own fields.</figcaption></figure>
-</section>
-
 
 <section id="issues">
   <h2>Optiland issues found</h2>
