@@ -385,6 +385,9 @@ def test_the_image_surfaces_own_aperture_stops_the_rays_farthest_from_the_axis()
     assert aperture_mm == pytest.approx(2.5)
     same, none = compare_raycrafter.through_image_aperture(rays, through, counted=5)
     assert same is through and none is None
+    # Every ray stopped at the image surface: nothing through, and no radius between two rays.
+    stopped, no_radius = compare_raycrafter.through_image_aperture(rays, through, counted=0)
+    assert not stopped.any() and no_radius is None
 
 
 def test_f_number_is_zemax_working_where_ray_aiming_is_real():

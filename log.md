@@ -268,14 +268,19 @@ and RayCrafter's own share is 62.5 %). Zemax's reference has no denser trace tha
 for these designs, so its share is a range of 3 to 15 points wide; only clipped_negative_lens
 (30301 rays, 1.1 points) and the stopped_down_beam_* designs (30301 rays) pin it down. The
 range is the honest statement of what Zemax's run says. A request for a Zemax run with more
-rings is in `zemax_analyses.json` (`ray_rings` 96, 27001 rays per field, as clipped_negative_lens has
+rings is in `zemax_analyses.json` (`ray_rings` 96, 27937 rays per field, as clipped_negative_lens has
 100): cut_cone_object_point, fold_clipping_mirror, fold_one_up, fold_one_away, fold_out_of_plane,
 fold_periscope and fold_twinkle_tube_lens. Zemax has not been re-run; the files in
-`Zemax_reference_output/` are untouched. The range then narrows to about 1.5 points.
+`Zemax_reference_output/` are untouched. The range then narrows to about 1 point
+(clipped_negative_lens, 100 rings: 1.1).
 **Verdicts:** cut_cone_object_point partial to match; clipped_negative_lens and stopped_down_beam_*
 gain a row (match); fold_* and twinkle_tube_lens stay match; twinkle_collection stays fail (a
-detector aperture RayCrafter leaves out, raycrafter #22: 19.5 against 10 to 16 % at 10 deg).
+aperture on the image surface that RayCrafter's import drops without a note, raycrafter #225: 19.5
+against 10 to 16 % at 10 deg).
 
 ## 2026-12-03: f-number against Zemax's Working F/# where real aiming fills the stop
 **Decision:** for a design made in Zemax, RayCrafter's f-number is compared with Zemax's traced "Working F/#" when Zemax's ray aiming is real and the stop is behind the first surface; otherwise with "Image Space F/#". Both are recorded in `zemax_comparison.json`.
 **Why:** "Image Space F/#" comes from the paraxial entrance pupil. With real aiming the fields fill the stop, RayCrafter's beam is the traced one, and only the Working F/# describes it (US005899585_Example01P: RayCrafter 3.457, Working 3.4523, Image Space 3.389). With the stop at the front (US02158507-1) real aiming changes nothing, so the paraxial number is still the like-for-like one. The row still fails there (0.13 % against a 0.1 % limit); the tolerance was not touched.
+Review of #75: the 0.13 % is a definition difference. RayCrafter's f-number is EFL over its
+traced entrance beam; Zemax's own trace gives that as 3.4568 (surfaces.csv, on-axis marginal ray at
+surface 1), within 2e-5 of RayCrafter's. Kept as a Fail: neither of Zemax's f-numbers is RayCrafter's.

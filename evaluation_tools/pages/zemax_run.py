@@ -892,8 +892,8 @@ def vignetting_row(vignetting: dict) -> dict:
 
     The difference is how far RayCrafter's share lies outside the range that Zemax's rings of rays
     allow (evaluation #59), so any share inside it matches. Zemax's counts the image surface's
-    aperture, which RayCrafter leaves out where it is in air (raycrafter #22); the note gives
-    Zemax's range without it where the two differ.
+    own aperture, which RayCrafter's import drops without a note (raycrafter #225); the note
+    gives Zemax's range without it where the two differ.
     """
     ours = vignetting["raycrafter_share_at_zemax_angles"]
     differences, notes = [], []
@@ -910,9 +910,15 @@ def vignetting_row(vignetting: dict) -> dict:
             )
     note = (
         "RayCrafter's vignetting analysis against the range that Zemax's rings of rays allow, "
-        "its image surface's aperture counted. RayCrafter leaves out apertures in air, the "
-        "detector's among them (raycrafter #22)"
+        "its image surface's aperture counted"
     )
+    if any(
+        share["image_aperture_radius_mm"] for share in vignetting["zemax_share_through"].values()
+    ):
+        note += (
+            ". The file has an aperture on the image surface, which RayCrafter's import drops "
+            "without a note (raycrafter #225)"
+        )
     return row(
         "Share of the light that gets through",
         largest(differences),

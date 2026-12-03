@@ -627,6 +627,13 @@ def compare_vignetting(bench: Bench, index: int, folder: Path, largest: float) -
         if row["surface"] != last_surface or angle_deg < 0:
             continue
         field_rays = rays[row["field"]]
+        # ``surfaces.csv`` counts only the rays whose trace did not fail; the image surface's
+        # aperture is found from the difference of the counts, so the rays must be the same.
+        if field_rays["px"].size != int(row["rays"]):
+            raise ValueError(
+                f"field {row['field']}: {field_rays['px'].size} rays in rays_at_image.csv, "
+                f"{int(row['rays'])} traced in surfaces.csv; they must be the same rays"
+            )
         through = field_rays["vignetteCode"] == 0
         counted = int(row["rays"] - row["vignetted"])
         with_aperture, aperture_radius_mm = through_image_aperture(field_rays, through, counted)
@@ -669,6 +676,8 @@ def through_image_aperture(
     surplus = int(through.sum()) - counted
     if surplus <= 0:
         return through, None
+    if counted == 0:  # every ray stopped there: no radius between two rays to give
+        return np.zeros(through.size, dtype=bool), None
     radius_mm = np.hypot(rays["X"], rays["Y"])
     order = np.argsort(np.where(through, radius_mm, np.inf))  # the rays through, nearest first
     kept = np.zeros(through.size, dtype=bool)

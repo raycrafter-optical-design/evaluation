@@ -11,13 +11,19 @@
  "optiland_version": "0.6.3",
  "source": "https://github.com/BrainCOGS/Microscope/tree/b9e40b9a5b3840203f54d78f5532f09e14fbfb07/zemax",
  "analysis": "generic",
- "lede": "The fluorescence collection optics of the TWINKLE microscope, compared with our own Zemax run at its eight fields: a fold mirror, an achromat pair, a dichroic, a filter, an aspheric condenser and a 2.5 mm detector aperture. Optiland differs from Zemax by up to 0.01 mm at the detector, and 0.6% in focal length, from one cause: its data for the condenser's B270 glass differ from Zemax's by 1.1e-4. With Zemax's index, Optiland's rays agree to 3e-7 mm. RayCrafter now has Zemax's glass data (<a href=\"https://github.com/raycrafter-optical-design/raycrafter/issues/216\">raycrafter #216</a>): its focal length and its chief rays (to 2e-8 mm) agree. What differs is where rays are stopped, from 8 degrees out: its RMS spot there is up to 20 % from Zemax's spot diagram, and its share of the light through up to 3.4 points. Both stop the same rays as Zemax, to 4 in 10088, except RayCrafter, which leaves out the detector aperture.",
+ "lede": "The fluorescence collection optics of the TWINKLE microscope, compared with our own Zemax run at its eight fields: a fold mirror, an achromat pair, a dichroic, a filter, an aspheric condenser and a 2.5 mm detector aperture. Optiland differs from Zemax by up to 0.01 mm at the detector, and 0.6% in focal length, from one cause: its data for the condenser's B270 glass differ from Zemax's by 1.1e-4. With Zemax's index, Optiland's rays agree to 3e-7 mm. RayCrafter now has Zemax's glass data (<a href=\"https://github.com/raycrafter-optical-design/raycrafter/issues/216\">raycrafter #216</a>): its focal length and its chief rays (to 2e-8 mm) agree. What differs is where rays are stopped, from 8 degrees out: its RMS spot there is up to 20 % from Zemax's spot diagram, and its share of the light through up to 3.4 points outside the range Zemax's rays allow (19.5 % against 10.1 to 16.1 % at 10 degrees). RayCrafter imports the 5 mm aperture 1 mm in front of the image, but drops the image surface's own 2.5 mm aperture without a note (<a href=\"https://github.com/raycrafter-optical-design/raycrafter/issues/225\">raycrafter #225</a>); Zemax's range without that aperture holds RayCrafter's share at every field. Optiland stops the same rays as Zemax, to 4 in 10088.",
  "viewer": true,
  "not_working": [
   {
+   "what": "RayCrafter: the light through, and the RMS spot, from 8 degrees out.",
+   "detail": "Its share of the light through is 96.7 % at 8 degrees against Zemax's 89.9 to 94.7 %, and 19.5 % at 10 degrees against 10.1 to 16.1 %; its RMS spot is up to 20 % from Zemax's spot diagram there (probably the same cause, as the light the aperture stops is the edge of the spot; not checked).",
+   "cause": "RayCrafter's import drops the aperture on the file's image surface (2.5 mm radius) without a note (<a href=\"https://github.com/raycrafter-optical-design/raycrafter/issues/225\">raycrafter #225</a>). Without it Zemax's share would be 95.6 to 97.5 % and 17.7 to 22.7 %, which holds RayCrafter's.",
+   "issue": ""
+  },
+  {
    "what": "RayCrafter: which rays get through at the edge of the field.",
    "detail": "In the tangential ray fan, up to 15 % of the pupil has a ray in one program and not the other: at -10 and +10 degrees RayCrafter's fan has no ray at all, where Zemax passes a few at one edge; at -8 and +8 degrees they differ at 10 % of the pupil.",
-   "cause": "Not located. Its import notes say it leaves out apertures in air, the detector's among them.",
+   "cause": "Not located. Not the image surface's own aperture, which RayCrafter drops (<a href=\"https://github.com/raycrafter-optical-design/raycrafter/issues/225\">raycrafter #225</a>): Zemax's ray listing, which the fan is compared with, does not count it either.",
    "issue": ""
   }
  ]

@@ -614,16 +614,28 @@ def wavefront_rows(results: dict) -> list[dict]:
             for entry in fields
             if "rms_wavefront_waves" in entry
         ]
-        listed = [entry["field"] for entry in fields if stops_rays(entry)]
+        stopped = [
+            entry for entry in fields if stops_rays(entry) and "rms_wavefront_waves" in entry
+        ]
+        mapped = [entry["field"] for entry in stopped if "rms_wavefront_waves_through" in entry]
+        unmapped = [
+            entry["field"] for entry in stopped if "rms_wavefront_waves_through" not in entry
+        ]
+        notes = []
+        if mapped:
+            notes.append(WAVEFRONT_MAP_NOTE.format(fields=", ".join(f"{f:g}" for f in mapped)))
+        if unmapped:
+            notes.append(
+                f"At {', '.join(f'{f:g}' for f in unmapped)}, where rays are stopped too, Zemax "
+                "made no Wavefront Map, so its RMS operand, which counts the stopped rays, is used"
+            )
         if pairs:
             rows.append(
                 wavefront_row(
                     "RMS wavefront, every field",
                     [pair["raycrafter"] for pair in pairs],
                     [pair["zemax"] for pair in pairs],
-                    WAVEFRONT_MAP_NOTE.format(fields=", ".join(f"{field:g}" for field in listed))
-                    if listed and any("rms_wavefront_waves_through" in f for f in fields)
-                    else "",
+                    ". ".join(notes),
                 )
             )
     strehl = [entry["strehl"] for entry in fields if "not_run" not in entry["strehl"]]

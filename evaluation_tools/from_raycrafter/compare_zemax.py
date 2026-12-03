@@ -347,10 +347,15 @@ def light_share(bench: Bench, index: int, traced: dict[str, np.ndarray]) -> dict
     the area of the pupil it stands for) at the field's angle. Zemax's is the share of the area
     of its hexapolar pupil whose rays get through, with the bounds that the rings of rays allow
     (``from_zemax.pupil_share``): where Zemax traced many rings the bounds are narrow.
+
+    The field's angle is that of its chief ray, as RayCrafter defines it (``chief_ray_angle_deg``:
+    for an object point, the line from it to the first lens). RayCrafter's sweep swings a field
+    to positive angles only, so a field below the axis (or an object point above it) is read at
+    the same angle on the other side, which assumes apertures symmetric about the axis.
     """
     zemax_share = pupil_share(traced["px"], traced["py"], through(traced))
-    field = bench.fields[index]
-    angle_deg = 0.0 if field.kind == "object_point" else field.angle_deg
+    state = bench.state()
+    angle_deg = abs(chief_ray_angle_deg(state, state.fields[index]))
     # An angle of exactly 0 is not accepted as a range to swing the field over.
     swung = bench.vignetting(index, max_angle_deg=max(angle_deg, 1e-6), points=2)
     return {

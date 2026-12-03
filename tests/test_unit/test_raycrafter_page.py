@@ -286,3 +286,25 @@ def test_fields_that_pair_are_scored_when_another_field_does_not():
     labels = {row["label"]: row["result"] for row in rows}
     assert labels["Rays at the image, ray by ray: position"] == "fail"
     assert labels["Rays at the image, ray by ray"] is None  # the unpaired field, not compared
+
+
+def test_a_stopped_field_without_a_wavefront_map_is_named():
+    # evaluation #72: where Zemax made no Wavefront Map at a field with rays stopped, its RMS
+    # operand (which counts the stopped rays) is all there is, and the row says so.
+    from evaluation_tools.pages.raycrafter_page import wavefront_rows
+
+    def field(name: float, mapped: bool) -> dict:
+        entry = {
+            "field": name,
+            "rays_stopped": {"zemax_all_traced": 3, "raycrafter": 2},
+            "rms_wavefront_waves": {"zemax": 0.30, "raycrafter": 0.333},
+            "strehl": {"not_run": "no"},
+        }
+        if mapped:
+            entry["rms_wavefront_waves_through"] = {"zemax": 0.332, "raycrafter": 0.333}
+        return entry
+
+    results = {"fields": [field(0.0, True), field(1.0, False)], "prescription": []}
+    (row,) = [r for r in wavefront_rows(results) if r["label"] == "RMS wavefront, every field"]
+    assert "Wavefront Map" in row["note"] and "At 1," in row["note"]
+    assert row["result"] == "fail"  # the operand's 0.30 against 0.333 at the unmapped field
