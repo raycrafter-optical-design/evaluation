@@ -1,0 +1,60 @@
+Listing of Aberration Coefficient Data
+
+File : stopped_down_beam_relay.zmx
+Title: 
+Date : 03/12/2026
+
+
+Wavelength                      :	        0.5550 µm
+Chief Ray Slope, Object Space   :	        0.0000
+Chief Ray Slope, Image Space    :	        0.0000
+Marginal Ray Slope, Object Space:	        0.0000
+Marginal Ray Slope, Image Space :	        0.0000
+Petzval radius                  : 	        Infinity 
+Optical Invariant               :	        0.0000
+Surface 2 is an unsupported type and may invalidate the results.
+Surface 3 is an unsupported type and may invalidate the results.
+
+Seidel Aberration Coefficients:
+
+Surf	 SPHA  S1	    COMA  S2	    ASTI  S3	    FCUR  S4	    DIST  S5	    CLA (CL)	    CTR (CT)
+  1	   -0.000000	   -0.000000	   -0.000000	   -0.000000	    0.000000	   -0.000000	   -0.000000	
+STO	    0.000000	    0.000000	    0.000000	    0.000000	    0.000000	    0.000000	    0.000000	
+  3	    0.000000	    0.000000	    0.000000	    0.000000	    0.000000	    0.000000	    0.000000	
+IMA	    0.000000	    0.000000	    0.000000	    0.000000	    0.000000	    0.000000	    0.000000	
+TOT	    0.000000	    0.000000	    0.000000	    0.000000	    0.000000	    0.000000	    0.000000	
+
+Seidel Aberration Coefficients in Waves:
+
+Surf	    W040	        W131	        W222	       W220P	        W311	        W020	        W111
+  1	   -0.000000	   -0.000000	   -0.000000	   -0.000000	    0.000000	   -0.000000	   -0.000000	
+STO	    0.000000	    0.000000	    0.000000	    0.000000	    0.000000	    0.000000	    0.000000	
+  3	    0.000000	    0.000000	    0.000000	    0.000000	    0.000000	    0.000000	    0.000000	
+IMA	    0.000000	    0.000000	    0.000000	    0.000000	    0.000000	    0.000000	    0.000000	
+TOT	    0.000000	    0.000000	    0.000000	    0.000000	    0.000000	    0.000000	    0.000000	
+
+Transverse Aberration Coefficients:
+
+Surf	    TSPH	        TSCO	        TTCO	        TAST	        TPFC	        TSFC	        TTFC	        TDIS	        TAXC	        TLAC
+  1	    Infinity	    Infinity	    Infinity	    Infinity	    Infinity	    Infinity	    Infinity	    Infinity	    Infinity	    Infinity	
+STO	    Infinity	    Infinity	    Infinity	    Infinity	    Infinity	    Infinity	    Infinity	    Infinity	    Infinity	    Infinity	
+  3	    Infinity	    Infinity	    Infinity	    Infinity	    Infinity	    Infinity	    Infinity	    Infinity	    Infinity	    Infinity	
+IMA	    Infinity	    Infinity	    Infinity	    Infinity	    Infinity	    Infinity	    Infinity	    Infinity	    Infinity	    Infinity	
+TOT	    Infinity	    Infinity	    Infinity	    Infinity	    Infinity	    Infinity	    Infinity	    Infinity	    Infinity	    Infinity	
+
+Longitudinal Aberration Coefficients:
+
+Surf	    LSPH	        LSCO	        LTCO	        LAST	        LPFC	        LSFC	        LTFC	        LDIS	        LAXC	        LLAC
+  1	    Infinity	    Infinity	    Infinity	    Infinity	    Infinity	    Infinity	    Infinity	    Infinity	    Infinity	    Infinity	
+STO	    Infinity	    Infinity	    Infinity	    Infinity	    Infinity	    Infinity	    Infinity	    Infinity	    Infinity	    Infinity	
+  3	    Infinity	    Infinity	    Infinity	    Infinity	    Infinity	    Infinity	    Infinity	    Infinity	    Infinity	    Infinity	
+IMA	    Infinity	    Infinity	    Infinity	    Infinity	    Infinity	    Infinity	    Infinity	    Infinity	    Infinity	    Infinity	
+TOT	    Infinity	    Infinity	    Infinity	    Infinity	    Infinity	    Infinity	    Infinity	    Infinity	    Infinity	    Infinity	
+
+Wavefront Aberration Coefficient Summary:
+
+	        W040	        W131	        W222	       W220P	        W311	        W020	        W111
+TOT	      0.0000	      0.0000	      0.0000	      0.0000	      0.0000	      0.0000	      0.0000
+
+	       W220S	       W220M	       W220T
+TOT	      0.0000	      0.0000	      0.0000

@@ -1,0 +1,61 @@
+{
+ "design": "stopped_down_beam_relay",
+ "zmx": "stopped_down_beam_relay.zmx",
+ "zmx_sha256": "6ad2a273608500ff05d4844c1a2494744a1187c40c1a54419b74a449cd0b5630",
+ "date": "2026-12-03",
+ "versions": {
+  "zospy": "2.2.0",
+  "opticstudio": "24.1.3"
+ },
+ "settings": {
+  "zmx": "stopped_down_beam_relay.zmx",
+  "as_exported": {
+   "field_type": "Angle",
+   "fields_y": [
+    0
+   ],
+   "afocal_image_space": true,
+   "wavelengths_um": [
+    0.555
+   ],
+   "aperture_type": "EntrancePupilDiameter",
+   "aperture_value": 10.0
+  },
+  "sampling": {
+   "ray_rings": 100,
+   "fft_pupil": "S_256x256",
+   "skip": [
+    "field_curvature_distortion_f_tan",
+    "field_curvature_distortion_f_theta",
+    "grid_distortion",
+    "rms_spot_vs_field",
+    "rms_wavefront_vs_field",
+    "strehl_vs_field"
+   ],
+   "wavefront_map": "S_64x64",
+   "huygens_pupil": "S_128x128",
+   "huygens_image": "S_128x128",
+   "huygens_image_delta_um": 0.0,
+   "mtf_max_per_mm": 0.0,
+   "focus_range_mm": 0.5
+  },
+  "cut_beam": {
+   "solve": "collimate",
+   "gap_after_element": 1,
+   "from_gap_mm": 190.0
+  }
+ },
+ "failed_steps": [],
+ "warnings": [],
+ "zmx_export": {
+  "raycrafter": "stopped_down_beam_relay.raycrafter",
+  "raycrafter_sha256": "1d099084f99e360b1e487e7190346007512401e10accd02b00ea533ac8f6365d",
+  "zmx": "stopped_down_beam_relay.zmx",
+  "zmx_sha256": "6ad2a273608500ff05d4844c1a2494744a1187c40c1a54419b74a449cd0b5630",
+  "versions": {
+   "optiland": "0.6.3",
+   "raycrafter": "0.0.9.dev63+gd5d3377b4",
+   "raycrafter_commit": "d5d3377b40443593cb14b1a34265eae860570e5e"
+  }
+ }
+}
