@@ -1,0 +1,17 @@
+{
+ "name": "US005899585_Example01P",
+ "title": "US 5,899,585, example 1 (wide-angle photographic lens, ray aiming real)",
+ "summary": "A photographic prime to 21.6 mm image height with a floating stop in air behind the sixth lens, and Zemax's real ray aiming on. Checks that RayCrafter's fields fill the stop as real aiming does (raycrafter #204).",
+ "zmx": "US005899585_Example01P.zmx",
+ "wavelengths_um": [
+  0.5875618
+ ],
+ "raycrafter": "dev branch; see the page",
+ "zemax_version": "OpticStudio (not yet run)",
+ "optiland_version": "0.6.3",
+ "source": "Reiley's patent-lens collection (MIT licence), via the lens_vault",
+ "analysis": "generic",
+ "lede": "A photographic prime to 21.6 mm image height with a floating stop in air behind the sixth lens, and Zemax's real ray aiming on. Checks that RayCrafter's fields fill the stop as real aiming does (raycrafter #204). The file's aperture is Float By Stop Size, so the stop sets the beam and there is no paraxial pupil to disagree about.",
+ "viewer": false,
+ "not_working": []
+}

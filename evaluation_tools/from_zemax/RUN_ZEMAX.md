@@ -83,7 +83,7 @@ Write its `zemax_analyses.md` (what and why) and `zemax_analyses.json` (settings
 | `as_authored.detailed_angles_deg` | the angles that get maps, PSF and MTF |
 | `field_sweep` | leave out if the file has its own fields. `configuration` with the galvo straight, `galvo_surface`, `set_thickness_mm`, `stop_surface`, `fields_y_deg`, `also_flat_image` |
 | `as_exported` | designs made in RayCrafter, instead of the three above: the field type, fields, aperture, wavelengths and afocal setting Zemax should find in the file. `also_float_by_stop_size` records the f-numbers again with that aperture type |
-| `own_fields` | for a file with its own fields: `field_type`, `fields_y`; `also_afocal` repeats it with "Afocal Image Space" ticked |
+| `own_fields` | for a file with its own fields: `field_type`, `fields_y`; `also_afocal` repeats it with "Afocal Image Space" ticked; `also_ray_aiming`, a list of `"off"`, `"paraxial"` and `"real"`, repeats it with each ray aiming |
 | `as_exported.apodization` | the apodization Zemax should find, `type` and `factor`; `also_set_apodization` repeats the analyses with it set through Zemax |
 | `as_exported.also_quick_focus` | Zemax's Quick Focus, and the thickness it gives |
 | `sampling.mtf_diffraction_limit` | a second FFT MTF with Zemax's diffraction limit |
