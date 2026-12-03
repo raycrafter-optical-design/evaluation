@@ -31,10 +31,10 @@
   <h1>A mirror that clips the beam: RayCrafter (dev) against Zemax</h1>
   <p class="lede">A relay with a mirror small enough to clip the field off axis. In Zemax the mirrors sit where RayCrafter puts them, with the same outlines, and stop the same rays; the unclipped field matches. Not all matches where the mirror clips: MTF and Strehl ratio and field curvature differ.</p>
   <div class="meta">
-    <span>RayCrafter dev <b>c57cb19a</b></span>
+    <span>RayCrafter dev <b>d5d3377b</b></span>
     <span>Zemax <b>24.1.3</b></span>
     <span>λ <b>0.555 µm</b></span>
-    <span>Zemax run <b>2026-12-02</b></span>
+    <span>Zemax run <b>2026-12-03</b></span>
   </div>
 </header>
 
@@ -49,14 +49,14 @@
 <section id="verdict">
   <h2>RayCrafter against Zemax</h2>
   <div class="callout warn"><strong class="h">This is RayCrafter's development branch</strong>
-  <p>RayCrafter at commit <a href="https://github.com/raycrafter-optical-design/raycrafter/commit/c57cb19aca967fd7ead9e135c53acdd9ac7c197f">c57cb19a</a> of
+  <p>RayCrafter at commit <a href="https://github.com/raycrafter-optical-design/raycrafter/commit/d5d3377b40443593cb14b1a34265eae860570e5e">d5d3377b</a> of
   <code>dev</code>, not the release on PyPI. The <code>.zmx</code> was exported at
   <a href="https://github.com/raycrafter-optical-design/raycrafter/commit/d5d3377b40443593cb14b1a34265eae860570e5e">d5d3377b</a>.</p></div>
   <p>RayCrafter opens the project itself; Zemax (OpticStudio
   24.1.3) the <code>.zmx</code> RayCrafter exported from it.
   So a difference may be in the export, in a calculation, or in what a quantity means. Each row is
   the largest difference over every field (0°, 2°).</p>
-  <div class="tally"><div><b style="color:var(--ok)">21</b><span>matching</span></div><div><b style="color:var(--warn)">0</b><span>partial</span></div><div><b style="color:var(--bad)">5</b><span>failing</span></div></div>
+  <div class="tally"><div><b style="color:var(--ok)">20</b><span>matching</span></div><div><b style="color:var(--warn)">0</b><span>partial</span></div><div><b style="color:var(--bad)">5</b><span>failing</span></div></div>
   <div class="scroll"><table>
   <thead><tr><th>Quantity</th><th class="num">Largest difference from Zemax</th><th class="num">Match / partial within</th><th>Result</th></tr></thead>
   <tbody>
@@ -65,7 +65,6 @@
     <tr><td>Surfaces: curvatures and conics<span class="src">Curvature in 1/mm</span></td><td class="num">0</td><td class="num">1e−12 / 1e−09</td><td><span class="chip ok">Match</span></td></tr>
     <tr><td>Refractive index of each glass<span class="src">N-BK7, SF5</span></td><td class="num">0</td><td class="num">1e−06 / 0.0001</td><td><span class="chip ok">Match</span></td></tr>
     <tr><td>Fold mirrors (1): distance along the light</td><td class="num">0 mm</td><td class="num">1e−09 / 1e−06 mm</td><td><span class="chip ok">Match</span></td></tr>
-    <tr><td>Fold mirrors: half widths of the outline<span class="src">Against the apertures Zemax holds (Zemax_layouts/layouts.json)</span></td><td class="num">0 mm</td><td class="num">1e−09 / 1e−06 mm</td><td><span class="chip ok">Match</span></td></tr>
     <tr><td>Rays at the image, ray by ray: position<span class="src">The rays that both programs trace and get through: 127 at 0, 62 at 2</span></td><td class="num">8.17e−14 mm</td><td class="num">1e−06 / 0.001 mm</td><td><span class="chip ok">Match</span></td></tr>
     <tr><td>Rays at the image, ray by ray: slope<span class="src">dx/dz and dy/dz</span></td><td class="num">5.09e−16</td><td class="num">1e−08 / 1e−05</td><td><span class="chip ok">Match</span></td></tr>
     <tr><td>Share of the pupil&#x27;s rays that get through the apertures<span class="src">Of each program&#x27;s own pupil pattern: at 0, Zemax 469 of 469 rays through, RayCrafter 127 of 127; at 2, Zemax 225 of 469 rays through, RayCrafter 62 of 127</span></td><td class="num">0.8445 % points</td><td class="num">3 / 10 % points</td><td><span class="chip ok">Match</span></td></tr>
@@ -87,7 +86,7 @@
     <tr><td>Field curvature, change from the axis<span class="src">At 0, 1, 2°, the angles RayCrafter plots</span></td><td class="num">2.512 mm</td><td class="num">0.01 / 0.1 mm</td><td><span class="chip bad">Fail</span></td></tr>
     <tr><td>Field curvature<span class="src">RayCrafter takes the best focus of a whole fan, Zemax that of rays near the chief ray, so they differ with spherical aberration. Where rays are stopped, RayCrafter&#x27;s fan loses them; Zemax&#x27;s rays near the chief ray do not see apertures</span></td><td class="num">2.186 mm</td><td class="num">0.01 / 0.1 mm</td><td><span class="chip bad">Fail</span></td></tr>
   </tbody></table></div>
-  <div class="callout info"><strong class="h">Not compared</strong><p><strong>RMS spot against field</strong>: Some rays are stopped, and Zemax&#x27;s RMS operands count them all the same, so there is no number of Zemax&#x27;s to compare with</p><p><strong>RMS wavefront against field</strong>: Some rays are stopped, and Zemax&#x27;s RMS operands count them all the same, so there is no number of Zemax&#x27;s to compare with</p></div>
+  <div class="callout info"><strong class="h">Not compared</strong><p><strong>Fold mirrors: half widths of the outline</strong>: Not compared: no Zemax_layouts/layouts.json</p><p><strong>RMS spot against field</strong>: Some rays are stopped, and Zemax&#x27;s RMS operands count them all the same, so there is no number of Zemax&#x27;s to compare with</p><p><strong>RMS wavefront against field</strong>: Some rays are stopped, and Zemax&#x27;s RMS operands count them all the same, so there is no number of Zemax&#x27;s to compare with</p></div>
 </section>
 
 <section id="layout">
@@ -144,7 +143,7 @@
 <section id="zemax-run">
   <h2>How Zemax was run</h2>
   <p>By <code>make_zemax_reference.py</code>, the same way for every design, on
-  2026-12-02, on <code>fold_clipping_mirror.zmx</code> exactly as
+  2026-12-03, on <code>fold_clipping_mirror.zmx</code> exactly as
   exported (0 failed steps). <code>zmx_export.json</code> ties
   that file to the project, and the run refuses a file that does not fit it. What is asked for, and
   why: <a href="https://github.com/raycrafter-optical-design/evaluation/blob/main/designs/from_raycrafter/fold_clipping_mirror/zemax_analyses.md">zemax_analyses.md</a>; every file:
@@ -157,7 +156,7 @@
 uv run python -m evaluation_tools.from_raycrafter.export_zmx --check fold_clipping_mirror
 uv run python -m evaluation_tools.from_raycrafter.compare_zemax fold_clipping_mirror
 uv run python -m evaluation_tools.build_summary</pre>
-  <p>26 quantities compared.</p>
+  <p>25 quantities compared.</p>
 </section>
 
 

@@ -1,19 +1,16 @@
 {
  "versions": {
   "optiland": "0.6.3",
-  "raycrafter": "0.0.9.dev56+gc57cb19ac",
-  "raycrafter_commit": "c57cb19aca967fd7ead9e135c53acdd9ac7c197f",
+  "raycrafter": "0.0.9.dev63+gd5d3377b4",
+  "raycrafter_commit": "d5d3377b40443593cb14b1a34265eae860570e5e",
   "zospy": "2.2.0",
   "opticstudio": "24.1.3"
  },
  "raycrafter_branch": "dev (not the release on PyPI)",
  "zemax_run": "2026-12-03",
- "zemax_warnings": [
-  "as_exported field 2: operands and ray trace disagree on the chief ray: [(0.0, 0.0), (-1.4810597135302428, 1.6145365662634248e-05)]",
-  "as_exported field 3: operands and ray trace disagree on the chief ray: [(0.0, 0.0), (-2.963535884241775, 0.0001289518621603314)]"
- ],
+ "zemax_warnings": [],
  "zemax_failed_steps": [],
- "zmx_sha256": "b5b8d84c5df9113486b3890d1fec73c01743c50b4b86d7efb8b448c0ff66297b",
+ "zmx_sha256": "5476a6540155ef9d7ef2eeefb51fb67eea64a537f029eeabd4da80262365c757",
  "field_unit": "mm",
  "afocal": true,
  "prescription": {
@@ -98,28 +95,34 @@
  "fields": [
   {
    "field": 0.0,
-   "rays_paired": false,
+   "rays_paired": true,
    "rays_stopped": {
+    "points": 19,
+    "zemax": 0,
     "raycrafter": 0,
-    "zemax_all_traced": 60
+    "differ": 0,
+    "zemax_all_traced": 0
    },
    "chief_ray_mm": {
     "zemax": 0.0,
     "raycrafter": 0.0
    },
    "light_through": {
-    "zemax_rays_through": 271,
+    "zemax_rays_through": 331,
     "zemax_rays_traced": 331,
     "raycrafter_pattern_rays_through": 127,
     "raycrafter_pattern_size": 127,
     "raycrafter_pattern_refitted": false
    },
+   "rays_compared": 19,
+   "ray_position_worst_difference_mm": 7.575648817992331e-05,
+   "ray_slope_worst_difference": 8.576344706070702e-08,
    "divergence_urad": {
-    "zemax": 718.2728645095926,
+    "zemax": 713.8737378291719,
     "raycrafter": 713.8306965275023
    },
    "strehl": {
-    "zemax": 0.06,
+    "zemax": 0.062,
     "raycrafter": 0.06211537882994617
    },
    "mtf": {
@@ -131,24 +134,30 @@
   },
   {
    "field": 1.5,
-   "rays_paired": false,
+   "rays_paired": true,
    "rays_stopped": {
+    "points": 19,
+    "zemax": 0,
     "raycrafter": 0,
-    "zemax_all_traced": 60
+    "differ": 0,
+    "zemax_all_traced": 0
    },
    "chief_ray_mm": {
-    "zemax": -1.4810597135302428,
+    "zemax": -1.4810758123615622,
     "raycrafter": -1.4810758471737495
    },
    "light_through": {
-    "zemax_rays_through": 271,
+    "zemax_rays_through": 331,
     "zemax_rays_traced": 331,
     "raycrafter_pattern_rays_through": 127,
     "raycrafter_pattern_size": 127,
     "raycrafter_pattern_refitted": false
    },
+   "rays_compared": 19,
+   "ray_position_worst_difference_mm": 7.672498069322131e-05,
+   "ray_slope_worst_difference": 1.0795212444097979e-07,
    "divergence_urad": {
-    "zemax": 764.2670140571404,
+    "zemax": 760.4112795792701,
     "raycrafter": 760.2076867375087
    },
    "strehl": {
@@ -164,24 +173,30 @@
   },
   {
    "field": 3.0,
-   "rays_paired": false,
+   "rays_paired": true,
    "rays_stopped": {
+    "points": 19,
+    "zemax": 0,
     "raycrafter": 0,
-    "zemax_all_traced": 60
+    "differ": 0,
+    "zemax_all_traced": 0
    },
    "chief_ray_mm": {
-    "zemax": -2.963535884241775,
+    "zemax": -2.9636644283509024,
     "raycrafter": -2.9636644393760796
    },
    "light_through": {
-    "zemax_rays_through": 271,
+    "zemax_rays_through": 331,
     "zemax_rays_traced": 331,
     "raycrafter_pattern_rays_through": 127,
     "raycrafter_pattern_size": 127,
     "raycrafter_pattern_refitted": false
    },
+   "rays_compared": 19,
+   "ray_position_worst_difference_mm": 7.756744801667992e-05,
+   "ray_slope_worst_difference": 1.3291813184129753e-07,
    "divergence_urad": {
-    "zemax": 896.6951291899538,
+    "zemax": 894.4872238432505,
     "raycrafter": 893.7584580482325
    },
    "strehl": {
@@ -201,12 +216,12 @@
    "zemax": 0.0681,
    "raycrafter": 0.06808316207368634
   },
-  "height_worst_difference_percent": 1.3814897054514885e-05
+  "height_worst_difference_percent": 9.976942537057165e-08
  },
  "figs": {
   "layout": "figs/layout.png",
   "spots": "figs/spots.png",
-  "stopped_rays": "figs/stopped_rays.png",
+  "ray_differences": "figs/ray_differences.png",
   "height_distortion": "figs/height_distortion.png"
  }
 }
