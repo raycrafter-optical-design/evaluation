@@ -33,7 +33,7 @@
   <p class="lede">A two-lens objective with its stop on the front surface and Zemax's real ray aiming on, compared with our own Zemax run as written and with ray aiming off (<a href="https://github.com/raycrafter-optical-design/raycrafter/issues/204">raycrafter #204</a>). As expected, aiming makes no difference in Zemax: RMS spot 9.64 and 9.68 µm at 10 degrees. Optiland and RayCrafter place every surface and chief ray as Zemax does, but Optiland takes BK7 and K50 from Sumita's catalogue though the file names Schott's (issue 32), so its BK7 is 0.00047 from Zemax's and its RMS spot up to 17 %. RayCrafter now has Zemax's glass data (<a href="https://github.com/raycrafter-optical-design/raycrafter/issues/216">raycrafter #216</a>): its focal length and f-number match to 3e-9, its RMS spot is within 0.8 % of Zemax's and its RMS wavefront within 0.0012 waves (Partial).</p>
   <div class="meta">
     <span>optiland <b>0.6.3</b></span>
-    <span>RayCrafter dev <b>891febba</b></span>
+    <span>RayCrafter dev <b>abb335d7</b></span>
     <span>λ <b>0.486133, 0.587562, 0.656273 µm</b></span>
     <span>Zemax <b>OpticStudio (not yet run)</b> (file)</span>
     <span>EPD <b>2.032 mm</b></span>
@@ -105,7 +105,7 @@
 <section id="verdict-raycrafter">
   <h2>RayCrafter against Zemax</h2>
   <div class="callout warn"><strong class="h">This is RayCrafter's development branch</strong>
-  <p>Tested at commit <a href="https://github.com/raycrafter-optical-design/raycrafter/commit/891febba62eb7d63cfe1cb2fb96fd6af7381904f">891febba</a> of <code>dev</code>, not the release on PyPI.</p></div>
+  <p>Tested at commit <a href="https://github.com/raycrafter-optical-design/raycrafter/commit/abb335d7b768ac63ffcb3e2b01f0c963ef998d0d">abb335d7</a> of <code>dev</code>, not the release on PyPI.</p></div>
 
   <p>The rows below are on a system with a flat image.</p>
   <div class="tally"><div><b style="color:var(--ok)">3</b><span>matching</span></div><div><b style="color:var(--warn)">3</b><span>partial</span></div><div><b style="color:var(--bad)">0</b><span>failing</span></div></div>
@@ -129,8 +129,10 @@
     <tr><td>RMS wavefront against field</td><td class="num">0.001207 waves</td><td class="num">0.001 / 0.01 waves, or 1 % of Zemax&#x27;s if larger, to fail</td><td><span class="chip warn">Partial</span></td></tr>
   </tbody></table></div>
   </details>
+
   <details><summary>What RayCrafter said when it imported the file</summary><ul><li>2 lens(es) are not in the catalogue and were named &quot;Imported lens N&quot;.</li><li>Each field angle was loaded at the primary wavelength, and each other wavelength as an on-axis field.</li><li>The file has Zemax&#x27;s ray aiming on (real), which makes no difference here: the stop is at the front, so the beams have the file&#x27;s pupil as it is.</li></ul></details>
 </section>
+
 
 <section id="optiland-own-fields">
   <h2>Optiland: the file's own fields</h2>

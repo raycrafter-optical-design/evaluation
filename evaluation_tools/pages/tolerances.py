@@ -120,6 +120,11 @@ BEST_FOCUS = Tolerance(1e-4, 1e-3, "mm", "0.1 µm is within the focus steps Zema
 FIRST_ORDER = Tolerance(
     1e-4, 0.1, "%", "Paraxial quantities have no sampling error; only rounding should differ."
 )
+# Evaluation (Rob's decision, 2026-12-03): the f-number is a gross statistic of a system, and a
+# difference in its second decimal place is acceptable as Partial. Every design, both tools. The
+# match and relative partial thresholds are those of FIRST_ORDER; ``rows.first_order_row`` also
+# scores the f-number Partial where its absolute difference is below this.
+F_NUMBER_ABSOLUTE_PARTIAL = 0.01
 
 CUT_BEAM_SIZE = Tolerance(
     1,
@@ -157,6 +162,36 @@ RMS_WAVEFRONT = Tolerance(
 )
 STREHL = Tolerance(5e-3, 2e-2, "", "Zemax's Huygens PSF prints the Strehl ratio to 3 decimals.")
 MTF = Tolerance(5e-3, 2e-2, "", "MTF curves are read off sampled grids; 0.02 is visible on a plot.")
+# The phase RayCrafter gives each ray against Zemax's OPD of the same ray (the ideal-lens probe,
+# raycrafter #217). Tangential fans agree to 1e-5 waves where the path through an ideal lens does
+# not matter; the sagittal fan and all rays carry 0.02 waves at SMOD4.5's 10 deg.
+OPD_PER_RAY_TANGENTIAL = Tolerance(
+    1e-4,
+    2e-2,
+    "waves",
+    "A fan in the plane of the field is path-independent through an ideal lens, and agrees to "
+    "1e-5 waves on SMOD4.5 (raycrafter #217); a difference over 1e-4 is not the path question.",
+)
+OPD_PER_RAY = Tolerance(
+    5e-3,
+    2e-2,
+    "waves",
+    "The per-ray phase of the sagittal fan and of all rays, where the path through an ideal lens "
+    "matters: 0.02 waves is what SMOD4.5 leaves at 10 deg (raycrafter #217).",
+)
+# Zemax's FFT MTF takes the pupil index as linear in the direction cosine (evaluation #86). Where
+# its own rays say that is not so, the FFT MTF is itself an approximation, and a difference from
+# it is Partial, not Fail, until a Zemax Huygens MTF (which makes no such assumption) is
+# available. A fixed threshold on Zemax's own rays, not a tolerance that grows with the
+# departure: a difference beyond what the FFT method explains must stay visible. Not applied where
+# the field's Strehl ratio fails too (``diffraction_rows.strehl_fails``): the wavefront then differs.
+PUPIL_MAPPING_UNEVEN = 0.005
+# Strehl ratio: where Zemax's reported exit pupil position is positive, its Huygens PSF is read as
+# summed over the reference sphere of the opposite sign (evaluation #84) if RayCrafter's PSF with
+# that sphere reversed reproduces Zemax's grid better than with the right sign by this factor
+# (seen: 10 to 30), and to within STREHL_SIGN_GRID_AGREES of the largest difference over the grid.
+STREHL_SIGN_RATIO = 3.0
+STREHL_SIGN_GRID_AGREES = 0.01
 MTF_CUTOFF = Tolerance(
     2,
     5,

@@ -29,9 +29,9 @@
 <header class="top">
   <p class="eyebrow">RayCrafter (dev) vs Zemax</p>
   <h1>Distortion of a finite object: RayCrafter (dev) against Zemax</h1>
-  <p class="lede">Distortion of an object at a finite distance. Since RayCrafter launches the rays of a finite object as Zemax does, to the entrance pupil (&lt;a href=&quot;https://github.com/raycrafter-optical-design/raycrafter/issues/220&quot;&gt;raycrafter #220&lt;/a&gt;), the rays now match ray by ray (to 1e-16 in slope). Not all matches: the RMS wavefront (up to 0.0024 waves, of 0.47 to 0.87) and the MTF, where the Strehl ratio is 0.01 to 0.05, differ a little (Partial).</p>
+  <p class="lede">Distortion of an object at a finite distance. Since RayCrafter launches the rays of a finite object as Zemax does, to the entrance pupil (<a href="https://github.com/raycrafter-optical-design/raycrafter/issues/220">raycrafter #220</a>), the rays now match ray by ray (to 1e-16 in slope). Not all matches: the RMS wavefront (up to 0.0024 waves, of 0.47 to 0.87) and the MTF, where the Strehl ratio is 0.01 to 0.05, differ a little (Partial).</p>
   <div class="meta">
-    <span>RayCrafter dev <b>891febba</b></span>
+    <span>RayCrafter dev <b>abb335d7</b></span>
     <span>Zemax <b>24.1.3</b></span>
     <span>λ <b>0.555 µm</b></span>
     <span>Zemax run <b>2026-12-03</b></span>
@@ -56,7 +56,7 @@
 <section id="verdict">
   <h2>RayCrafter against Zemax</h2>
   <div class="callout warn"><strong class="h">This is RayCrafter's development branch</strong>
-  <p>RayCrafter at commit <a href="https://github.com/raycrafter-optical-design/raycrafter/commit/891febba62eb7d63cfe1cb2fb96fd6af7381904f">891febba</a> of
+  <p>RayCrafter at commit <a href="https://github.com/raycrafter-optical-design/raycrafter/commit/abb335d7b768ac63ffcb3e2b01f0c963ef998d0d">abb335d7</a> of
   <code>dev</code>, not the release on PyPI. The <code>.zmx</code> was exported at
   <a href="https://github.com/raycrafter-optical-design/raycrafter/commit/d5d3377b40443593cb14b1a34265eae860570e5e">d5d3377b</a>.</p></div>
   <p>RayCrafter opens the project itself; Zemax (OpticStudio
@@ -89,7 +89,7 @@
     <tr><td>Ray fans, tangential and sagittal</td><td class="num">1.38e−14 mm</td><td class="num">1e−06 / 0.001 mm</td><td><span class="chip ok">Match</span></td></tr>
     <tr><td>RMS spot against focus, every field<span class="src">Where the two ranges overlap</span></td><td class="num">0.009999 % of the largest</td><td class="num">0.1 / 2 % of the largest</td><td><span class="chip ok">Match</span></td></tr>
     <tr><td>RMS wavefront, every field</td><td class="num">0.002354 waves</td><td class="num">0.001 / 0.01 waves, or 1 % of Zemax&#x27;s if larger, to fail</td><td><span class="chip warn">Partial</span></td></tr>
-    <tr><td>Strehl ratio, every field<span class="src">Against Zemax&#x27;s Huygens PSF, which prints three decimals.</span></td><td class="num">0.00108</td><td class="num">0.005 / 0.02</td><td><span class="chip ok">Match</span></td></tr>
+    <tr><td>Strehl ratio, every field<span class="src">RayCrafter&#x27;s Strehl ratio on the pixel grid of Zemax&#x27;s Huygens PSF, as Zemax reads its own (its largest pixel); Zemax&#x27;s prints three decimals.</span></td><td class="num">0.000705</td><td class="num">0.005 / 0.02</td><td><span class="chip ok">Match</span></td></tr>
     <tr><td>MTF (one wavelength), every field<span class="src">At RayCrafter&#x27;s own frequencies.</span></td><td class="num">0.01271</td><td class="num">0.005 / 0.02</td><td><span class="chip warn">Partial</span></td></tr>
     <tr><td>MTF (all wavelengths), every field<span class="src">At RayCrafter&#x27;s own frequencies.</span></td><td class="num">0.01271</td><td class="num">0.005 / 0.02</td><td><span class="chip warn">Partial</span></td></tr>
     <tr><td>Grid distortion, largest<span class="src">Zemax 0.1508 %</span></td><td class="num">2.64e−07 percentage points</td><td class="num">0.005 / 0.05 percentage points</td><td><span class="chip ok">Match</span></td></tr>
@@ -98,6 +98,7 @@
   </details>
 
 </section>
+
 
 <section id="rays">
   <h2>Rays</h2>

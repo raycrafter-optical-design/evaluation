@@ -20,7 +20,8 @@ from evaluation_tools.pages.comparison import (
     tally_html,
     verdicts,
 )
-from evaluation_tools.pages.rows import failure_phrase
+from evaluation_tools.pages.diffraction_rows import strehl_explanation_html
+from evaluation_tools.pages.rows import failure_phrase, not_compared_html
 from evaluation_tools.pages.zemax_run import (
     COMPARISON,
     CURVED,
@@ -205,6 +206,26 @@ def left_out_note_html(raycrafter: dict) -> str:
     )
 
 
+def strehl_sections_html(raycrafter: dict) -> str:
+    """The explanation of the Strehl fields that are not comparable, for each system that has
+    some (``diffraction_rows.strehl_explanation_html``); empty if none."""
+    systems = [s for s in ("field_sweep_flat_image", "own_fields", CURVED) if s in raycrafter]
+    sections = []
+    for number, system in enumerate(systems):
+        sweep = raycrafter[system]
+        unit = sweep.get("field_unit", "deg")
+        fields = [field for field in sweep.get("fields", []) if "strehl" in field]
+        section = strehl_explanation_html(
+            [field["strehl"] for field in fields],
+            [f"{field[f'field_{unit}']:g} {unit}" for field in fields],
+            unit,
+            anchor_suffix=f"-{system}" if len(systems) > 1 else "",
+        )
+        if section:
+            sections.append(section)
+    return "\n".join(sections)
+
+
 def raycrafter_html(
     raycrafter: dict | None, optiland: dict, row_notes: dict[str, str] | None = None
 ) -> tuple[str, list[dict]]:
@@ -223,11 +244,17 @@ def raycrafter_html(
         authored_galvo_rows(raycrafter) + raycrafter_rows(raycrafter, optiland), row_notes or {}
     )
     authored_rows, rows = noted[:galvo_count], noted[galvo_count:]
-    curved_rows = (
+    # Rows with no verdict (not comparable) are listed apart and explained, not counted.
+    unscored = [entry for entry in authored_rows + rows if not entry["result"]]
+    authored_rows = [entry for entry in authored_rows if entry["result"]]
+    rows = [entry for entry in rows if entry["result"]]
+    curved_all = (
         raycrafter_curved.labelled(raycrafter_rows(raycrafter, optiland, CURVED))
         if CURVED in raycrafter
         else []
     )
+    unscored += [entry for entry in curved_all if not entry["result"]]
+    curved_rows = [entry for entry in curved_all if entry["result"]]
     if curved_rows:
         authored_rows += curved_rows
         authored = raycrafter_curved.section_html(
@@ -265,8 +292,10 @@ def raycrafter_html(
   <p>Tested at commit <a href="{link}">{commit[:8]}</a> of <code>dev</code>, not the release on PyPI.</p></div>
 {authored}{flat_heading}
 {flat_rows}
+{not_compared_html(unscored)}
   <details><summary>What RayCrafter said when it imported the file</summary><ul>{notes}</ul></details>
-</section>""",
+</section>
+{strehl_sections_html(raycrafter)}""",
         authored_rows + rows,
     )
 

@@ -35,7 +35,7 @@ from raycrafter.core.optic_builder import build_optic
 
 from evaluation_tools.designs import load_json
 from evaluation_tools.differences import largest, largest_size, worst_absolute
-from evaluation_tools.from_raycrafter import folds
+from evaluation_tools.from_raycrafter import folds, opd_probe
 from evaluation_tools.from_raycrafter.blocked_rays import can_pair, pair_survivors, through
 from evaluation_tools.from_raycrafter.export_record import (
     RECORD_FILE,
@@ -45,9 +45,13 @@ from evaluation_tools.from_raycrafter.export_record import (
 )
 from evaluation_tools.from_raycrafter.mtf_cutoff import zemax_cutoff_per_mm
 from evaluation_tools.from_raycrafter.overlays import per_mm, widen_to_include
-from evaluation_tools.from_raycrafter.spot_convergence import fine_rms_spot
+from evaluation_tools.from_raycrafter.spot_convergence import (
+    fine_rms_spot,
+    rms_spot_at_pupil_points,
+)
+from evaluation_tools.from_raycrafter.strehl_evidence import strehl_on_zemax_grid
 from evaluation_tools.from_zemax import zemax_reference as zemax
-from evaluation_tools.from_zemax.compare_optiland import area_weighted_rms
+from evaluation_tools.from_zemax.compare_optiland import area_weighted_rms, hexapolar_weights
 from evaluation_tools.from_zemax.pupil_share import pupil_share
 from evaluation_tools.from_zemax.zemax_settings import FIELD_UNITS, angle_label
 from evaluation_tools.refraction import direction_before, sphere_normals
@@ -70,6 +74,11 @@ def worst(ours: Any, theirs: Any) -> float:
 def plain(value: Any) -> float | None:
     """A number for JSON; None where there is none."""
     return None if value is None or not np.isfinite(value) else float(value)
+
+
+def stops_rays_at(spot: Any, traced: dict[str, np.ndarray], pattern_size: int) -> bool:
+    """Whether an aperture stops any ray of a field, in either program."""
+    return bool((~through(traced)).any() or spot.pattern_rays_through != pattern_size)
 
 
 def declined(reason: str) -> dict[str, str]:
@@ -435,6 +444,9 @@ class Comparison:
             "first_order": self.first_order(),
             "fields": self.field_results(),
         }
+        probed = opd_probe.probe(self.bench, self.design_dir)
+        if probed is not None:  # the ideal-lens probe (raycrafter #217)
+            result["per_ray_opd"] = probed
         mirrors = folds.project_mirrors(project)
         if mirrors:
             layouts = folds.zemax_layouts(self.design_dir)
@@ -549,10 +561,19 @@ class Comparison:
                 "raycrafter": spot.rms_radius,
             }
             # From Zemax's own traced rays that get through: its operand ignores apertures.
-            result["zemax_own_rays_rms_spot_mm"] = area_weighted_rms(
-                {name: values[kept] for name, values in traced.items()}
-            )
+            result["zemax_own_rays_rms_spot_mm"] = area_weighted_rms(traced, kept)
             result["zemax_ray_rings"] = int(round(1 / np.min(radius_of(traced))))
+            if stops_rays_at(spot, traced, pattern_size):
+                # The same rays in both programs: RayCrafter's launched at Zemax's pupil points
+                # (raycrafter #231); Zemax's hexapolar rings do not meet a rim that cuts the cone.
+                result["raycrafter_at_zemax_pupil_points"] = rms_spot_at_pupil_points(
+                    self.bench,
+                    index,
+                    traced["px"],
+                    traced["py"],
+                    hexapolar_weights(traced["px"], traced["py"]),
+                    through(traced),
+                )
             fine = fine_rms_spot(self.bench, index)
             result["raycrafter_fine_rms_spot_mm"], result["raycrafter_fine_rms_pattern"] = fine
             result["ray_fan_worst_difference_mm"] = self.ray_fan(index)
@@ -576,6 +597,8 @@ class Comparison:
                 "raycrafter": psf.rms_wavefront_waves,
             }
         result["strehl"] = self.strehl(index, psf)
+        # How uneven Zemax's own pupil mapping is, which its FFT MTF assumes is linear (#86).
+        result["pupil_mapping_residual"] = zemax.pupil_mapping_residual(traced)
         result["mtf"] = self.zemax_mtf(index, self.bench.mtf)
         result["all_wavelengths_mtf"] = self.zemax_mtf(index, self.bench.polychromatic_mtf)
         return result
@@ -635,9 +658,13 @@ class Comparison:
             return {"not_run": "Zemax was not asked for a Huygens PSF"}
         theirs = zemax.huygens_strehl(path)
         if not self.afocal:
-            if not np.isfinite(psf.strehl):
-                return declined(psf.unavailable_reason) | {"zemax": theirs}
-            return {"zemax": theirs, "raycrafter": float(psf.strehl)}
+            # RayCrafter's PSF on Zemax's pixel grid, as Zemax reads its Strehl ratio (#84).
+            return strehl_on_zemax_grid(
+                self.bench,
+                index,
+                self.details(index),
+                self.numbers[index]["exit_pupil_position_mm"],
+            )
         # The light leaves collimated: RayCrafter gives it only against field angle, so the sweep
         # is read at this field's own angle, as RayCrafter defines it (an object point's is that
         # of its chief ray). Its last point is that angle; on the axis, its first.

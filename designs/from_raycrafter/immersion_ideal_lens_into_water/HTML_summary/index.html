@@ -31,7 +31,7 @@
   <h1>Ideal lens focusing into water: RayCrafter (dev) against Zemax</h1>
   <p class="lede">An ideal (paraxial) lens of f = 50 mm with water behind it, under a collimated 10 mm beam at 550 nm.</p>
   <div class="meta">
-    <span>RayCrafter dev <b>891febba</b></span>
+    <span>RayCrafter dev <b>abb335d7</b></span>
     <span>Zemax <b>24.1.3</b></span>
     <span>λ <b>0.55 µm</b></span>
     <span>Zemax run <b>2026-12-03</b></span>
@@ -57,7 +57,7 @@ focuses n f = 66.73 mm behind the lens in water. Does Zemax&#x27;s paraxial surf
 <section id="verdict">
   <h2>RayCrafter against Zemax</h2>
   <div class="callout warn"><strong class="h">This is RayCrafter's development branch</strong>
-  <p>RayCrafter at commit <a href="https://github.com/raycrafter-optical-design/raycrafter/commit/891febba62eb7d63cfe1cb2fb96fd6af7381904f">891febba</a> of
+  <p>RayCrafter at commit <a href="https://github.com/raycrafter-optical-design/raycrafter/commit/abb335d7b768ac63ffcb3e2b01f0c963ef998d0d">abb335d7</a> of
   <code>dev</code>, not the release on PyPI. The <code>.zmx</code> was exported at
   <a href="https://github.com/raycrafter-optical-design/raycrafter/commit/d5d3377b40443593cb14b1a34265eae860570e5e">d5d3377b</a>.</p></div>
   <p>RayCrafter opens the project itself; Zemax (OpticStudio
@@ -91,7 +91,7 @@ focuses n f = 66.73 mm behind the lens in water. Does Zemax&#x27;s paraxial surf
     <tr><td>Ray fans, tangential and sagittal</td><td class="num">1.32e−05 mm</td><td class="num">1e−06 / 0.001 mm</td><td><span class="chip warn">Partial</span></td></tr>
     <tr><td>RMS spot against focus, every field<span class="src">Where the two ranges overlap</span></td><td class="num">0.03687 % of the largest</td><td class="num">0.1 / 2 % of the largest</td><td><span class="chip ok">Match</span></td></tr>
     <tr><td>RMS wavefront, every field</td><td class="num">0.000344 waves</td><td class="num">0.001 / 0.01 waves, or 1 % of Zemax&#x27;s if larger, to fail</td><td><span class="chip ok">Match</span></td></tr>
-    <tr><td>Strehl ratio, every field<span class="src">Against Zemax&#x27;s Huygens PSF, which prints three decimals.</span></td><td class="num">2.53e−14</td><td class="num">0.005 / 0.02</td><td><span class="chip ok">Match</span></td></tr>
+    <tr><td>Strehl ratio, every field<span class="src">RayCrafter&#x27;s Strehl ratio on the pixel grid of Zemax&#x27;s Huygens PSF, as Zemax reads its own (its largest pixel); Zemax&#x27;s prints three decimals.</span></td><td class="num">2.53e−14</td><td class="num">0.005 / 0.02</td><td><span class="chip ok">Match</span></td></tr>
     <tr><td>MTF (one wavelength), every field<span class="src">At RayCrafter&#x27;s own frequencies.</span></td><td class="num">0.001356</td><td class="num">0.005 / 0.02</td><td><span class="chip ok">Match</span></td></tr>
     <tr><td>MTF (one wavelength), cutoff frequency, every field<span class="src">Of the fields where Zemax&#x27;s table reaches beyond the cutoff. Cycles/mm, RayCrafter then Zemax: 363 and 360</span></td><td class="num">0.7846 %</td><td class="num">2 / 5 %</td><td><span class="chip ok">Match</span></td></tr>
     <tr><td>MTF (all wavelengths), every field<span class="src">At RayCrafter&#x27;s own frequencies.</span></td><td class="num">0.001356</td><td class="num">0.005 / 0.02</td><td><span class="chip ok">Match</span></td></tr>
@@ -100,6 +100,7 @@ focuses n f = 66.73 mm behind the lens in water. Does Zemax&#x27;s paraxial surf
   </details>
 
 </section>
+
 
 <section id="rays">
   <h2>Rays</h2>

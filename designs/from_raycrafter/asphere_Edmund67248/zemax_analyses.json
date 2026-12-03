@@ -24,6 +24,7 @@
    0.233
   ],
   "mtf_max_per_mm": 2060.0,
+  "huygens_mtf": true,
   "focus_range_mm": 0.1
  }
 }

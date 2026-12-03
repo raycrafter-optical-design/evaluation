@@ -1,8 +1,8 @@
 {
  "versions": {
   "optiland": "0.6.3",
-  "raycrafter": "0.0.9.dev90+g891febba6",
-  "raycrafter_commit": "891febba62eb7d63cfe1cb2fb96fd6af7381904f",
+  "raycrafter": "0.0.9.dev109+gabb335d7b",
+  "raycrafter_commit": "abb335d7b768ac63ffcb3e2b01f0c963ef998d0d",
   "zospy": "2.2.0",
   "opticstudio": "24.1.3"
  },
@@ -459,8 +459,24 @@
    },
    "strehl": {
     "zemax": 0.997,
-    "raycrafter": 0.9971710399972631
+    "pixel_um": 0.05,
+    "exit_pupil_position_mm": 76.35448526311743,
+    "raycrafter": 0.997171039997272,
+    "raycrafter_peak": 0.9971710399972631,
+    "grid_difference_as_is": 0.0038927258801066955,
+    "grid_difference_reversed": 0.003894726358512568,
+    "raycrafter_on_grid_reversed": 0.9971709273786894,
+    "zemax_huygens_grid_peak": 0.997250259314,
+    "zemax_wavefront_map_strehl": 0.9971993708845722,
+    "same_wavefront_map_elsewhere": [
+     {
+      "design": "SMOD4.5",
+      "zemax_huygens": 0.997,
+      "exit_pupil_position_mm": 76.3544852630937
+     }
+    ]
    },
+   "pupil_mapping_residual": 0.06757861515544149,
    "mtf": {
     "tangential": 0.001859023833964052,
     "frequencies_compared": 93,
@@ -674,8 +690,24 @@
    },
    "strehl": {
     "zemax": 0.936,
-    "raycrafter": 0.9362107859111674
+    "pixel_um": 0.05,
+    "exit_pupil_position_mm": 76.35448526311743,
+    "raycrafter": 0.9346094111504282,
+    "raycrafter_peak": 0.9362102309232253,
+    "grid_difference_as_is": 0.006106535682303016,
+    "grid_difference_reversed": 0.006129338215183411,
+    "raycrafter_on_grid_reversed": 0.9346011669407683,
+    "zemax_huygens_grid_peak": 0.936193920413,
+    "zemax_wavefront_map_strehl": 0.9334692388526392,
+    "same_wavefront_map_elsewhere": [
+     {
+      "design": "SMOD4.5",
+      "zemax_huygens": 0.943,
+      "exit_pupil_position_mm": 76.3544852630937
+     }
+    ]
    },
+   "pupil_mapping_residual": 0.06957538963676183,
    "mtf": {
     "tangential": 0.007905280050939933,
     "frequencies_compared": 93,
@@ -889,8 +921,24 @@
    },
    "strehl": {
     "zemax": 0.835,
-    "raycrafter": 0.8367453311905546
+    "pixel_um": 0.05,
+    "exit_pupil_position_mm": 76.35448526311743,
+    "raycrafter": 0.8367439525597578,
+    "raycrafter_peak": 0.8367440020107806,
+    "grid_difference_as_is": 0.004476934265351562,
+    "grid_difference_reversed": 0.004498306916152245,
+    "raycrafter_on_grid_reversed": 0.836724761038877,
+    "zemax_huygens_grid_peak": 0.835397772356,
+    "zemax_wavefront_map_strehl": 0.8372009819084836,
+    "same_wavefront_map_elsewhere": [
+     {
+      "design": "SMOD4.5",
+      "zemax_huygens": 0.843,
+      "exit_pupil_position_mm": 76.3544852630937
+     }
+    ]
    },
+   "pupil_mapping_residual": 0.07334479776041182,
    "mtf": {
     "tangential": 0.01960419863922891,
     "frequencies_compared": 93,
@@ -1104,8 +1152,24 @@
    },
    "strehl": {
     "zemax": 0.784,
-    "raycrafter": 0.7877717761131727
+    "pixel_um": 0.05,
+    "exit_pupil_position_mm": 76.35448526311743,
+    "raycrafter": 0.7872186929544546,
+    "raycrafter_peak": 0.78777011187167,
+    "grid_difference_as_is": 0.004901850572370581,
+    "grid_difference_reversed": 0.00489111987834967,
+    "raycrafter_on_grid_reversed": 0.787192121828222,
+    "zemax_huygens_grid_peak": 0.783502843431,
+    "zemax_wavefront_map_strehl": 0.784545598802205,
+    "same_wavefront_map_elsewhere": [
+     {
+      "design": "SMOD4.5",
+      "zemax_huygens": 0.793,
+      "exit_pupil_position_mm": 76.3544852630937
+     }
+    ]
    },
+   "pupil_mapping_residual": 0.07510931663229013,
    "mtf": {
     "tangential": 0.02562171173469907,
     "frequencies_compared": 93,
@@ -1319,8 +1383,24 @@
    },
    "strehl": {
     "zemax": 0.308,
-    "raycrafter": 0.35075265417620866
+    "pixel_um": 0.05,
+    "exit_pupil_position_mm": 76.35448526311743,
+    "raycrafter": 0.3505369025170156,
+    "raycrafter_peak": 0.35074977723890893,
+    "grid_difference_as_is": 0.042176479370817865,
+    "grid_difference_reversed": 0.04210349720220996,
+    "raycrafter_on_grid_reversed": 0.35046750265916166,
+    "zemax_huygens_grid_peak": 0.308433260293,
+    "zemax_wavefront_map_strehl": 0.30787064500913613,
+    "same_wavefront_map_elsewhere": [
+     {
+      "design": "SMOD4.5",
+      "zemax_huygens": 0.328,
+      "exit_pupil_position_mm": 76.3544852630937
+     }
+    ]
    },
+   "pupil_mapping_residual": 0.09219051380145933,
    "mtf": {
     "tangential": 0.08561954630611454,
     "frequencies_compared": 93,

@@ -45,7 +45,8 @@ def tested_html(design: dict) -> str:
 
 def not_working_html(design: dict, rows: list[dict]) -> str:
     """The box at the top of a page: every failing row, and what is known about the failures
-    (``findings`` in ``design.json``). Empty if nothing fails."""
+    (``findings`` in ``design.json``, the design's own HTML, as its lede is, so that links in it
+    are links). Empty if nothing fails."""
     failing = [entry for entry in rows if entry["result"] == "fail"]
     if not failing:
         return ""
@@ -54,7 +55,7 @@ def not_working_html(design: dict, rows: list[dict]) -> str:
         f"{html.escape(failure_phrase(str(entry['difference']), entry.get('note', '')))}</li>"
         for entry in failing
     )
-    findings = "".join(f"<p>{html.escape(text)}</p>" for text in design.get("findings", []))
+    findings = "".join(f"<p>{text}</p>" for text in design.get("findings", []))
     return (
         '<section style="border-bottom:0;padding-bottom:0">'
         '<div class="callout"><strong class="h">Not working on this page</strong>'

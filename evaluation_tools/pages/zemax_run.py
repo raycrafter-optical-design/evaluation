@@ -18,7 +18,16 @@ import numpy as np
 
 from evaluation_tools.differences import largest, worst_absolute, worst_relative_percent
 from evaluation_tools.pages import tolerances, zemax_run_cases
-from evaluation_tools.pages.rows import failed, joined, largest_of, row, spot_row, wavefront_row
+from evaluation_tools.pages.diffraction_rows import mtf_row_by_field, strehl_fails, strehl_rows
+from evaluation_tools.pages.rows import (
+    failed,
+    first_order_row,
+    joined,
+    largest_of,
+    row,
+    spot_row,
+    wavefront_row,
+)
 
 COMPARISON = "zemax_comparison.json"
 REPOSITORY = "https://github.com/raycrafter-optical-design/evaluation/blob/main"
@@ -48,7 +57,16 @@ ZEMAX_COUNTS_STOPPED_RAYS = (
     "Zemax's RMS operand counts the rays its apertures stop as well; RayCrafter's counts the "
     "light that gets through (evaluation #72). From the first field where Zemax stops rays "
     "({first:.4g} deg) the scan is left out, and the fields are compared with Zemax's own "
-    "{quantity} of the rays that get through: {fields}"
+    "{quantity}: {fields}"
+)
+SPOT_OF_OWN_RAYS = (
+    "traced rays that get through (rays_at_image.csv), RayCrafter's launched at the same pupil "
+    "points (raycrafter #231); not its Spot Diagram, which is cut by the image surface's opening "
+    "by a rule we cannot reproduce"
+)
+RAYCRAFTER_STREHL_NOTE = (
+    "RayCrafter's Strehl ratio on the pixel grid of Zemax's Huygens PSF, as Zemax reads its own "
+    "(its largest pixel); Zemax's prints three decimals"
 )
 STREHL_NOTE = (
     "Against Zemax's Huygens PSF, which prints three decimals and is itself a little above what "
@@ -257,7 +275,8 @@ def galvo_focus_rows(galvo: list[dict]) -> list[dict]:
 
 def first_order_rows(field_systems: list[dict]) -> list[dict]:
     """Focal length, f-number and exit pupil, by size."""
-    sizes, set_aside = [], []
+    pairs: dict[str, tuple[list, list]] = {}  # name: (Optiland's values, Zemax's), every system
+    set_aside = []
     for system in field_systems:
         for name, entry in system["first_order"].items():
             if isinstance(entry["optiland"], dict):  # a dict is an error Optiland raised
@@ -266,11 +285,13 @@ def first_order_rows(field_systems: list[dict]) -> list[dict]:
             if why:
                 set_aside.append(why)
                 continue
-            sizes.append(worst_relative_percent([entry["optiland"]], [entry["zemax"]]))
+            ours, theirs = pairs.setdefault(name, ([], []))
+            ours.append(entry["optiland"])
+            theirs.append(entry["zemax"])
     note = "Sizes; Optiland's signs may differ after a mirror"
     if set_aside:
         note += ". " + "; ".join(dict.fromkeys(set_aside))
-    return [row("Focal length, f-number, exit pupil", largest(sizes), tolerances.FIRST_ORDER, note)]
+    return [first_order_row("Focal length, f-number, exit pupil", pairs, note)]
 
 
 def optiland_spot_rows(field_systems: list[dict], fields: list[dict]) -> list[dict]:
@@ -499,8 +520,11 @@ def seidel_rows(field_systems: list[dict]) -> list[dict]:
 # --------------------------------------------------------------------- RayCrafter ---
 F_NUMBER_WORKING_NOTE = (
     "Zemax's ray aiming is real, so the fields fill the stop: the f-number is compared with "
-    "Zemax's Working F/# (rays traced through the stop), not its Image Space F/# (paraxial "
-    "entrance pupil)"
+    "Zemax's Working F/# (from the real marginal ray's angle at the image), not its Image Space "
+    "F/# (paraxial entrance pupil). RayCrafter's f-number is the focal length over the real beam "
+    "it traces through the stop; Zemax's own trace of that beam gives the same (3.4568 against "
+    "RayCrafter's 3.4569 on US005899585_Example01P). The two definitions differ by a few "
+    "thousandths when the pupil is aberrated"
 )
 
 
@@ -519,13 +543,12 @@ def raycrafter_rows(results: dict, optiland: dict, system: str = "") -> list[dic
     if "as_authored_flat_image" in results and not alone:
         rows += galvo_rows(results["as_authored_flat_image"]["angles"])
     rows += [
-        row(
+        first_order_row(
             "Focal length and f-number",
-            largest(
-                worst_relative_percent([sweep[key]["raycrafter"]], [sweep[key]["zemax"]])
+            {
+                key: ([sweep[key]["raycrafter"]], [sweep[key]["zemax"]])
                 for key in ("effective_focal_length_mm", "f_number")
-            ),
-            tolerances.FIRST_ORDER,
+            },
             F_NUMBER_WORKING_NOTE if sweep["f_number"].get("zemax_basis") == "working" else "",
         ),
         chief_ray_at_image_row(sweep),
@@ -558,7 +581,7 @@ def raycrafter_rows(results: dict, optiland: dict, system: str = "") -> list[dic
     optiland_fields = optiland[system]["fields"] if system in optiland else []
     rows += zemax_run_cases.raycrafter_refusal_rows(sweep)
     rows += raycrafter_spot_and_wavefront_rows(sweep, optiland_fields)
-    rows += raycrafter_diffraction_rows(sweep["fields"])
+    rows += raycrafter_diffraction_rows(sweep["fields"], sweep["field_unit"])
     if "distortion_worst_difference_percent" in sweep:
         rows += raycrafter_distortion_rows(sweep)
     if "vignetting" in sweep:
@@ -623,7 +646,11 @@ def with_stopped_fields(
         {name for field in stopped for name in field["with_apertures"]["zemax_missing"]}
         & {"rms_spot_mm": {"spot.txt"}, "rms_wavefront_waves": {"wavefront_map_grid.csv"}}[key]
     )
-    quantity = "Spot Diagram" if key == "rms_spot_mm" else "Wavefront Map (piston and tilt removed)"
+    quantity = (
+        SPOT_OF_OWN_RAYS
+        if key == "rms_spot_mm"
+        else "Wavefront Map (piston and tilt removed) of the rays that get through"
+    )
     note = ZEMAX_COUNTS_STOPPED_RAYS.format(
         first=sweep["first_angle_with_stopped_rays_deg"],
         quantity=quantity,
@@ -631,34 +658,49 @@ def with_stopped_fields(
     )
     if missing:
         note += f". Zemax made no {', '.join(missing)} there, so those fields are not compared"
+    stopped_found = [(field[f"field_{unit}"], field["with_apertures"]) for field in stopped]
+    dark = [f"{value:g}" for value, found in stopped_found if found.get("no_light_in_zemax")]
+    if dark:
+        note += f". No ray gets through in Zemax at {', '.join(dark)} {unit}: not compared"
+    if key == "rms_spot_mm":
+        diagrams = [
+            f"{value:g} {unit}: Zemax {1000 * found['zemax_spot_diagram_mm']:.4g}, "
+            f"RayCrafter {1000 * found['rms_spot_mm']['raycrafter_spot_diagram']:.4g}"
+            for value, found in stopped_found
+            if "zemax_spot_diagram_mm" in found
+        ]
+        if diagrams:
+            note += ". The Spot Diagrams (um) for reference: " + "; ".join(diagrams)
     ours = np.concatenate([ours, [pair["raycrafter"] for pair in pairs]])
     theirs = np.concatenate([theirs, [pair["zemax"] for pair in pairs]])
     return ours, theirs, note
 
 
-def raycrafter_diffraction_rows(fields: list[dict]) -> list[dict]:
-    """Strehl ratio and the two MTF plots, every field."""
+def raycrafter_diffraction_rows(fields: list[dict], unit: str = "deg") -> list[dict]:
+    """Strehl ratio and the two MTF plots, every field.
+
+    The Strehl ratio is RayCrafter's on Zemax's pixel grid; a field where Zemax's Huygens PSF
+    disagrees with its own wavefront map is "not comparable" (``diffraction_rows``). An MTF
+    difference that would Fail where Zemax's own pupil mapping is uneven is Partial.
+    """
     rows = []
-    with_strehl = [field["strehl"] for field in fields if "strehl" in field]
+    with_strehl = [field for field in fields if "strehl" in field]
     if with_strehl:
-        rows.append(
-            row(
-                "Strehl ratio, every field",
-                worst_absolute(
-                    [strehl["raycrafter"] for strehl in with_strehl],
-                    [strehl["zemax_huygens"] for strehl in with_strehl],
-                ),
-                tolerances.STREHL,
-                STREHL_NOTE,
-            )
+        rows += strehl_rows(
+            [field["strehl"] for field in with_strehl],
+            [f"{field[f'field_{unit}']:g} {unit}" for field in with_strehl],
+            RAYCRAFTER_STREHL_NOTE,
+            "the section “Strehl ratio: Zemax's Huygens PSF disagrees with Zemax's own "
+            "wavefront map”",
+            declined_fails=True,
         )
     for key, label, extra in (
         ("mtf_worst_difference", "MTF plot (one wavelength)", ""),
         ("all_wavelengths_mtf_worst_difference", "MTF plot (all wavelengths)", ""),
     ):
-        found = [field[key] for field in fields if key in field]
+        found = [field for field in fields if key in field]
         if found:
-            rows.append(mtf_row(found, label, extra))
+            rows.append(mtf_row(found, key, label, extra, unit))
     return rows
 
 
@@ -852,14 +894,26 @@ def galvo_rows(
     ]
 
 
-def mtf_row(found: list[dict], label: str, extra: str) -> dict:
-    """One MTF row; failing if some fields have no MTF at all (their entry says why, as "none")."""
-    missing = [entry for entry in found if "none" in entry]
-    differences = [value for entry in found if "none" not in entry for value in entry.values()]
+def mtf_row(found: list[dict], key: str, label: str, extra: str, unit: str = "deg") -> dict:
+    """One MTF row from the fields that have ``key``; failing if some fields have no MTF at all
+    (their entry says why, as "none"). A field whose difference would Fail, where Zemax's own
+    pupil mapping is uneven, is Partial unless its Strehl ratio fails too
+    (``diffraction_rows.mtf_row_by_field``)."""
+    missing = [field for field in found if "none" in field[key]]
+    per_field = [
+        {
+            "field": f"{field[f'field_{unit}']:g} {unit}",
+            "difference": largest(field[key].values()),
+            "residual": field.get("pupil_mapping_residual", float("nan")),
+            "strehl_fails": strehl_fails(field.get("strehl", {})),
+        }
+        for field in found
+        if "none" not in field[key]
+    ]
     note = extra
     if missing:
         note = f"{note} None at all for {len(missing)} of {len(found)} fields.".strip()
-    result = row(label, largest(differences), tolerances.MTF, note)
+    result = mtf_row_by_field(label, per_field, note)
     if missing:
         result["result"] = "fail"
     return result
@@ -870,8 +924,8 @@ def vignetting_row(vignetting: dict) -> dict:
 
     The difference is how far RayCrafter's share lies outside the range that Zemax's rings of rays
     allow (evaluation #59), so any share inside it matches. Zemax's counts the image surface's
-    own aperture, which RayCrafter's import drops without a note (raycrafter #225); the note
-    gives Zemax's range without it where the two differ.
+    own aperture, which RayCrafter imports as the image's clear opening where it is round and
+    centred (raycrafter #225; its import notes say so); the note gives Zemax's range without it.
     """
     ours = vignetting["raycrafter_share_at_zemax_angles"]
     differences, notes = [], []
@@ -894,12 +948,18 @@ def vignetting_row(vignetting: dict) -> dict:
         share["image_aperture_radius_mm"] for share in vignetting["zemax_share_through"].values()
     ):
         note += (
-            ". The file has an aperture on the image surface, which RayCrafter's import drops "
-            "without a note (raycrafter #225)"
+            ". The file has an aperture on the image surface; RayCrafter's share counts it where "
+            "its import took it as the image's clear opening (the import notes say whether it "
+            "did; raycrafter #225)"
         )
     return row(
         "Share of the light that gets through",
         largest(differences),
         tolerances.PUPIL_SHARE_OUTSIDE_BOUNDS,
-        note + (". Where they differ: " + "; ".join(notes) if notes else ""),
+        note
+        + (
+            ". Where they differ, or the image surface's aperture stops light: " + "; ".join(notes)
+            if notes
+            else ""
+        ),
     )

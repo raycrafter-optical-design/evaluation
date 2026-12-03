@@ -76,3 +76,56 @@ def fine_rms_spot(bench: Bench, field_index: int) -> tuple[float | None, str]:
     x, y = np.asarray(rays.x, dtype=float)[kept], np.asarray(rays.y, dtype=float)[kept]
     rms_mm = float(np.sqrt(weight @ ((x - weight @ x) ** 2 + (y - weight @ y) ** 2)))
     return rms_mm, name
+
+
+def rms_spot_at_pupil_points(
+    bench: Bench,
+    field_index: int,
+    pupil_x: np.ndarray,
+    pupil_y: np.ndarray,
+    weight: np.ndarray,
+    zemax_through: np.ndarray,
+) -> dict[str, float | int | None]:
+    """RMS spot radius (mm) of RayCrafter's rays launched at another program's pupil points.
+
+    Zemax's own rays are a hexapolar pattern whose rings do not meet a rim that cuts the cone at a
+    ring, so a spot summed finely over the pupil is of different rays than Zemax's. Launching
+    RayCrafter's rays at Zemax's points (``px``, ``py`` of ``rays_at_image.csv``, in the pupil's
+    own units) makes the two sums of the same rays (evaluation #84, raycrafter #231).
+
+    Parameters
+    ----------
+    bench : Bench
+        RayCrafter with the design loaded.
+    field_index : int
+        The field.
+    pupil_x, pupil_y : numpy.ndarray
+        Zemax's pupil coordinates, one for each of its rays.
+    weight : numpy.ndarray
+        The share of the pupil each point stands for (``compare_optiland.hexapolar_weights``).
+    zemax_through : numpy.ndarray of bool
+        Which of Zemax's rays get through.
+
+    Returns
+    -------
+    dict
+        ``rms_mm`` about the weighted centroid, of the rays that get through in both programs
+        (None if there are none), ``rays_through`` (RayCrafter's count), and ``disagree``, the
+        points that get through in one program only.
+    """
+    state = bench.state()
+    optic = build_optic(state)
+    light = state.fields[field_index]
+    rays = trace_rays(optic, launch_rays(state, light, optic, pupil_x, pupil_y))
+    ours = np.asarray(transmitted(rays), dtype=bool)
+    both = ours & zemax_through
+    found: dict[str, float | int | None] = {
+        "rays_through": int(ours.sum()),
+        "disagree": int((ours != zemax_through).sum()),
+        "rms_mm": None,
+    }
+    if both.any():
+        share = weight[both] / weight[both].sum()
+        x, y = np.asarray(rays.x, dtype=float)[both], np.asarray(rays.y, dtype=float)[both]
+        found["rms_mm"] = float(np.sqrt(share @ ((x - share @ x) ** 2 + (y - share @ y) ** 2)))
+    return found

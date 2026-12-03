@@ -29,12 +29,12 @@
 <header class="top">
   <p class="eyebrow">RayCrafter (dev) vs Zemax</p>
   <h1>Negative lens under a wide beam: RayCrafter (dev) against Zemax</h1>
-  <p class="lede">A beam wider than a negative lens passes: RayCrafter clips it at the same diameter as Zemax, and now every row matches. The light at the image, its RMS spot radius and its divergence are within 0.5 % of Zemax&#x27;s (&lt;a href=&quot;https://github.com/raycrafter-optical-design/raycrafter/issues/4&quot;&gt;raycrafter #4&lt;/a&gt;).</p>
+  <p class="lede">A beam wider than a negative lens passes: RayCrafter clips it at the same diameter as Zemax, and now every row matches. The light at the image, its RMS spot radius and its divergence are within 0.5 % of Zemax's (<a href="https://github.com/raycrafter-optical-design/raycrafter/issues/4">raycrafter #4</a>).</p>
   <div class="meta">
-    <span>RayCrafter dev <b>891febba</b></span>
+    <span>RayCrafter dev <b>abb335d7</b></span>
     <span>Zemax <b>24.1.3</b></span>
     <span>λ <b>0.5876 µm</b></span>
-    <span>Zemax run <b>2026-12-03</b></span>
+    <span>Zemax run <b>2026-12-03 21:18</b></span>
   </div>
 </header>
 
@@ -56,7 +56,7 @@
 <section id="verdict">
   <h2>RayCrafter against Zemax</h2>
   <div class="callout warn"><strong class="h">This is RayCrafter's development branch</strong>
-  <p>RayCrafter at commit <a href="https://github.com/raycrafter-optical-design/raycrafter/commit/891febba62eb7d63cfe1cb2fb96fd6af7381904f">891febba</a> of
+  <p>RayCrafter at commit <a href="https://github.com/raycrafter-optical-design/raycrafter/commit/abb335d7b768ac63ffcb3e2b01f0c963ef998d0d">abb335d7</a> of
   <code>dev</code>, not the release on PyPI. The <code>.zmx</code> was exported at
   <a href="https://github.com/raycrafter-optical-design/raycrafter/commit/d5d3377b40443593cb14b1a34265eae860570e5e">d5d3377b</a>.</p></div>
   <p>RayCrafter opens the project itself; Zemax (OpticStudio
@@ -83,6 +83,7 @@
   </details>
   <div class="callout info"><strong class="h">Not compared</strong><p><strong>f-number (recorded, not scored: raycrafter #5)</strong>: RayCrafter f/1.860, of the light that gets through. Zemax: image space f/1.004, working f/1.004, both of the whole 20 mm beam: it ignores apertures. With Float By Stop Size: image space f/1.582, working f/1.576</p></div>
 </section>
+
 
 <section id="rays">
   <h2>Rays</h2>
@@ -113,7 +114,7 @@
 <section id="zemax-run">
   <h2>How Zemax was run</h2>
   <p>By <code>make_zemax_reference.py</code>, the same way for every design, on
-  2026-12-03, on <code>clipped_negative_lens.zmx</code> exactly as
+  2026-12-03 21:18, on <code>clipped_negative_lens.zmx</code> exactly as
   exported (0 failed steps). <code>zmx_export.json</code> ties
   that file to the project, and the run refuses a file that does not fit it. What is asked for, and
   why: <a href="https://github.com/raycrafter-optical-design/evaluation/blob/main/designs/from_raycrafter/clipped_negative_lens/zemax_analyses.md">zemax_analyses.md</a>; every file:

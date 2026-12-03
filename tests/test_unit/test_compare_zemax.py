@@ -53,6 +53,21 @@ def test_area_weighted_rms_of_a_uniform_disc():
     assert area_weighted_rms(rays) == pytest.approx(math.sqrt(0.5), rel=2e-3)
 
 
+def test_area_weights_keep_their_rings_where_the_middle_of_the_pupil_is_stopped():
+    # twinkle_collection at 10 deg: a rim stops the inner rings, and the weights of the rays left
+    # were taken from the nearest ring, as if the pattern had two rings (raycrafter #231).
+    from evaluation_tools.from_zemax.compare_optiland import area_weighted_rms
+    from evaluation_tools.from_zemax.zemax_settings import hexapolar_pupil
+
+    px, py = (np.array(v) for v in hexapolar_pupil(40))
+    rays = {"px": px, "py": py, "X": px, "Y": py}
+    outer = np.hypot(px, py) > 0.5  # the middle is stopped
+    # r^2 averaged over the annulus from 0.5 to 1 of a uniform disc: (1 - 0.5^4) / 4 over
+    # (1 - 0.5^2) / 2 = 0.625; the centroid is on the axis.
+    expected = math.sqrt(0.625)
+    assert area_weighted_rms(rays, outer) == pytest.approx(expected, rel=1e-2)
+
+
 def one_lens_and_a_mirror() -> tuple[dict, dict]:
     """A project of a one-glass lens and a mirror, and Zemax's system.json of the straight path."""
     lens = {

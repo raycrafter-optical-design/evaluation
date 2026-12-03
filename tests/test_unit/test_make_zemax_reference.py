@@ -478,6 +478,47 @@ def test_the_fft_psf_is_asked_for_only_where_the_settings_say_so():
     assert (values["SampleSize"], values["OutputSize"]) == ("PsfS_512x512", "PsfS_1024x1024")
 
 
+def test_the_huygens_mtf_is_asked_for_only_where_the_settings_say_so():
+    # evaluation #86: Zemax's FFT MTF assumes the pupil index is linear in the direction cosine;
+    # the Huygens MTF does not, and is asked for where the design's own rays say that is untrue.
+    sampling = {
+        "fft_pupil": "S_256x256",
+        "wavefront_map": "S_64x64",
+        "mtf_max_per_mm": 100.0,
+        "huygens_pupil": "S_128x128",
+        "huygens_image": "S_64x64",
+        "huygens_image_delta_um": 4.0,
+    }
+    assert "huygens_mtf" not in [each[0] for each in zemax_settings.beam_analyses(sampling, 1)]
+    sampling["huygens_mtf"] = True
+    named = {
+        name: (kind, values) for name, kind, values in zemax_settings.beam_analyses(sampling, 2)
+    }
+    kind, values = named["huygens_mtf"]
+    assert kind == "HuygensMtf"
+    assert values == {
+        "Field": 2,
+        "Wavelength": 1,
+        "PupilSampleSize": "S_128x128",
+        "ImageSampleSize": "S_64x64",
+        "ImageDelta": 5.0,  # Nyquist at 100 cycles/mm is a 5 um pixel
+        "MaximumFrequency": 100.0,
+    }
+    sampling["huygens_mtf_image_delta_um"] = [2.0, 3.0]
+    values = {name: v for name, _, v in zemax_settings.beam_analyses(sampling, 2)}["huygens_mtf"]
+    assert values["ImageDelta"] == 3.0
+
+
+def test_the_fft_psf_peak_is_read_from_its_grid(tmp_path):
+    from evaluation_tools.from_zemax import zemax_reference
+
+    grid = tmp_path / "fft_psf_grid.csv"
+    grid.write_text(
+        "# description: Values are not normalized.\n0.1,0.9\n0.25,0.5\n", encoding="utf-8"
+    )
+    assert zemax_reference.fft_psf_peak(grid) == pytest.approx(0.9)
+
+
 def test_the_fft_psf_strehl_is_read_from_its_text(tmp_path):
     from evaluation_tools.from_zemax import zemax_reference
 

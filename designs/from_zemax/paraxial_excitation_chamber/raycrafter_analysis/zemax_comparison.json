@@ -1,8 +1,8 @@
 {
  "versions": {
   "optiland": "0.6.3",
-  "raycrafter": "0.0.9.dev90+g891febba6",
-  "raycrafter_commit": "891febba62eb7d63cfe1cb2fb96fd6af7381904f"
+  "raycrafter": "0.0.9.dev109+gabb335d7b",
+  "raycrafter_commit": "abb335d7b768ac63ffcb3e2b01f0c963ef998d0d"
  },
  "raycrafter_branch": "dev (not the release on PyPI)",
  "import_notes": [
@@ -50,6 +50,7 @@
     "field_mm": 0.0,
     "ray_fan_worst_difference_mm": 3.2592705792033883e-06,
     "ray_fan_one_program_percent": 0.0,
+    "pupil_mapping_residual": 0.002995942654728038,
     "mtf_worst_difference": {
      "tangential": 0.005509953068215834,
      "sagittal": 0.005509953068215834
@@ -59,14 +60,30 @@
      "sagittal": 0.005509953068215834
     },
     "strehl": {
-     "zemax_huygens": 0.448,
-     "raycrafter": 0.4526492975519911
+     "zemax": 0.448,
+     "pixel_um": 0.25,
+     "exit_pupil_position_mm": 10000000000.0,
+     "raycrafter": 0.4526492975519911,
+     "raycrafter_peak": 0.4526492975519911,
+     "grid_difference_as_is": 0.005010411056991126,
+     "grid_difference_reversed": 0.005010411056991126,
+     "raycrafter_on_grid_reversed": 0.4526492975519911,
+     "zemax_huygens_grid_peak": 0.447638886495,
+     "zemax_wavefront_map_strehl": 0.45159797425193315,
+     "same_wavefront_map_elsewhere": [
+      {
+       "design": "paraxial_excitation_chamber",
+       "zemax_huygens": 0.448,
+       "exit_pupil_position_mm": 10000000000.0
+      }
+     ]
     }
    },
    {
     "field_mm": 5.0,
     "ray_fan_worst_difference_mm": 3.2592705796474775e-06,
     "ray_fan_one_program_percent": 0.0,
+    "pupil_mapping_residual": 0.0029959426547282253,
     "mtf_worst_difference": {
      "tangential": 0.0055099530690995435,
      "sagittal": 0.0055099530691852805
@@ -76,8 +93,23 @@
      "sagittal": 0.0055099530691852805
     },
     "strehl": {
-     "zemax_huygens": 0.448,
-     "raycrafter": 0.452649297547221
+     "zemax": 0.448,
+     "pixel_um": 0.25,
+     "exit_pupil_position_mm": 10000000000.0,
+     "raycrafter": 0.45264929754722144,
+     "raycrafter_peak": 0.452649297547221,
+     "grid_difference_as_is": 0.005010411052221442,
+     "grid_difference_reversed": 0.005010411052221442,
+     "raycrafter_on_grid_reversed": 0.45264929754722144,
+     "zemax_huygens_grid_peak": 0.447638886495,
+     "zemax_wavefront_map_strehl": 0.45159797425211884,
+     "same_wavefront_map_elsewhere": [
+      {
+       "design": "paraxial_excitation_chamber",
+       "zemax_huygens": 0.448,
+       "exit_pupil_position_mm": 10000000000.0
+      }
+     ]
     }
    }
   ],

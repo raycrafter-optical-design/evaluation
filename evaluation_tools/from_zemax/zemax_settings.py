@@ -259,6 +259,8 @@ def beam_analyses(sampling: dict[str, Any], field: int) -> list[tuple[str, str, 
     ]
     if sampling.get("fft_psf"):
         analyses.append(fft_psf_analysis(sampling, one))
+    if sampling.get("huygens_mtf"):
+        analyses.append(huygens_mtf_analysis(sampling, one, field))
     if sampling.get("focus_at_each_beam"):
         analyses += focus_analyses(sampling)
     if sampling.get("mtf_diffraction_limit"):
@@ -267,10 +269,38 @@ def beam_analyses(sampling: dict[str, Any], field: int) -> list[tuple[str, str, 
     return without_skipped(analyses, sampling)
 
 
+def huygens_mtf_analysis(
+    sampling: dict[str, Any], one: dict[str, Any], field: int
+) -> tuple[str, str, dict[str, Any]]:
+    """Zemax's Huygens MTF, which makes no assumption that the pupil index is linear in the
+    direction cosine (evaluation #86), as ``huygens_mtf.txt`` and ``huygens_mtf_curves.csv``.
+
+    It is asked for where Zemax's FFT MTF is itself an approximation: a design whose own rays
+    depart from a plane in (px, py) by over 0.005 (``zemax_reference.pupil_mapping_residual``).
+    The pupil and image sampling are the Huygens PSF's; the image pixel is set so that its Nyquist
+    frequency reaches ``mtf_max_per_mm`` (``huygens_mtf_image_delta_um`` overrides it, as a number
+    or one for each field).
+    """
+    nyquist_delta_um = 1000.0 / (2.0 * sampling["mtf_max_per_mm"])
+    delta = for_field(sampling.get("huygens_mtf_image_delta_um", nyquist_delta_um), field)
+    return (
+        "huygens_mtf",
+        "HuygensMtf",
+        {
+            **one,
+            "PupilSampleSize": sampling["huygens_pupil"],
+            "ImageSampleSize": sampling["huygens_image"],
+            "ImageDelta": delta,
+            "MaximumFrequency": sampling["mtf_max_per_mm"],
+        },
+    )
+
+
 def fft_psf_analysis(
     sampling: dict[str, Any], one: dict[str, Any]
 ) -> tuple[str, str, dict[str, Any]]:
-    """Zemax's FFT PSF, built from the wavefront map, whose text gives its Strehl ratio.
+    """Zemax's FFT PSF, built from the wavefront map. Its text prints no Strehl ratio and says the
+    values are not normalised; ``zemax_reference.fft_psf_peak`` reads the grid's largest value.
 
     ``sampling.fft_psf`` is true (pupil and image samplings are ``fft_pupil``) or a dictionary
     with ``pupil`` and ``image`` samplings (Zemax's ``S_256x256`` names); the image sampling must

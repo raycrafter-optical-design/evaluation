@@ -1,8 +1,8 @@
 {
  "versions": {
   "optiland": "0.6.3",
-  "raycrafter": "0.0.9.dev90+g891febba6",
-  "raycrafter_commit": "891febba62eb7d63cfe1cb2fb96fd6af7381904f",
+  "raycrafter": "0.0.9.dev109+gabb335d7b",
+  "raycrafter_commit": "abb335d7b768ac63ffcb3e2b01f0c963ef998d0d",
   "zospy": "2.2.0",
   "opticstudio": "24.1.3"
  },
@@ -234,8 +234,12 @@
    },
    "strehl": {
     "zemax": 0.208,
-    "raycrafter": 0.2102514902469666
+    "pixel_um": 0.25,
+    "exit_pupil_position_mm": -17.000054660524242,
+    "raycrafter": 0.2102514902469666,
+    "raycrafter_peak": 0.2102514902469666
    },
+   "pupil_mapping_residual": 0.002842053519396689,
    "mtf": {
     "tangential": 0.0078748438007792,
     "frequencies_compared": 38,
@@ -391,9 +395,12 @@
     ]
    },
    "strehl": {
-    "declined": "The aberrations are too large for a diffraction calculation: far below the diffraction limit. The spot diagram is the better guide",
-    "zemax": 0.0
+    "zemax": 0.0,
+    "pixel_um": 3.0,
+    "exit_pupil_position_mm": -17.000054660524242,
+    "declined": "The aberrations are too large for a diffraction calculation: far below the diffraction limit. The spot diagram is the better guide"
    },
+   "pupil_mapping_residual": 0.027883398675801547,
    "mtf": {
     "declined": "The aberrations at 555 nm are too large for a diffraction MTF: see the spot diagram"
    },
