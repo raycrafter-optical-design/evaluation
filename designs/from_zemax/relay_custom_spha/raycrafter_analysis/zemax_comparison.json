@@ -38,7 +38,6 @@
    "zemax": 125.69985056822627,
    "raycrafter": 125.70244767579231
   },
-  "chief_ray_height_worst_difference_mm": 0.0,
   "fields": [
    {
     "field_deg": 0.0,
@@ -47,6 +46,9 @@
    }
   ],
   "wavefront_unavailable": "No diffraction image: the image plane is far from any focus",
+  "chief_ray_height_worst_difference_mm": 0.0,
+  "chief_ray_left_out_fields": [],
+  "chief_ray_one_program_blocks_fields": [],
   "other_wavelengths": []
  }
 }

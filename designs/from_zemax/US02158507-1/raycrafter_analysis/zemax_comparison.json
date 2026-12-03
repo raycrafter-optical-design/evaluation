@@ -37,7 +37,6 @@
    "zemax": 11.858194200816085,
    "raycrafter": 11.866861320717957
   },
-  "chief_ray_height_worst_difference_mm": 3.1296784799295096e-05,
   "fields": [
    {
     "field_deg": 0.0,
@@ -174,6 +173,9 @@
     0.13727524747477196
    ]
   },
+  "chief_ray_height_worst_difference_mm": 3.1296784799295096e-05,
+  "chief_ray_left_out_fields": [],
+  "chief_ray_one_program_blocks_fields": [],
   "other_wavelengths": []
  }
 }

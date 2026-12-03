@@ -287,3 +287,88 @@ def test_galvo_rows_say_when_zemax_numbers_are_its_listings():
         "As authored: galvo scan: RMS wavefront",
     }
     assert all("Compared at 1 of 3 angles" in note for note in noted.values())
+
+
+# ---------------------------------------------------------------- field curvature sign ---
+def system_with_mirrors(count: int) -> dict:
+    """The part of Zemax's ``system.json`` that gives the mirror parity."""
+    surfaces = [{"material": "MIRROR"}] * count + [{"material": ""}]
+    return {"surfaces": surfaces}
+
+
+@pytest.mark.parametrize("mirrors, sign", [(0, 1), (1, -1), (2, 1), (3, -1)])
+def test_zemax_field_curvature_is_turned_only_after_an_odd_number_of_mirrors(mirrors, sign):
+    # paraxial_excitation_chamber (no mirror): -0.0843 mm in both programs, read as 0.169 when
+    # the sign was turned for every design. TWINKLE (one mirror) needs it.
+    assert compare_raycrafter.field_curvature_sign(system_with_mirrors(mirrors)) == sign
+
+
+# ------------------------------------------------------------ chief ray blocked in both ---
+def galvo_angle(angle: float, raycrafter_distance: float, zemax_blocks: bool) -> dict:
+    """One galvo angle of the results, matching to the micrometre where RayCrafter has a ray."""
+    return {
+        "galvo_angle_deg": angle,
+        "zemax_blocks_chief_ray": zemax_blocks,
+        "chief_distance_from_axis_mm": {"raycrafter": raycrafter_distance, "zemax": 0.46},
+        "chief_position_mm": {"raycrafter": [0.0, -0.46], "zemax": [0.0, -0.46]},
+        "rms_spot_mm": {"raycrafter": 0.01, "zemax": 0.01},
+        "rms_wavefront_waves": {"raycrafter": 0.05, "zemax": 0.05},
+    }
+
+
+def chief_rows(angles: list[dict]) -> list[dict]:
+    rows = authored_galvo_rows(
+        {"as_authored_import_refused": "", "as_authored": {"angles": angles}}
+    )
+    return [row for row in rows if "chief ray" in row["label"]]
+
+
+def test_an_angle_blocked_in_both_programs_is_left_out_and_said_so():
+    angles = [
+        galvo_angle(-10.0, math.nan, True),
+        galvo_angle(0.0, 0.46, False),
+        galvo_angle(10.0, math.nan, True),
+    ]
+    rows = chief_rows(angles)
+    assert len(rows) == 2
+    for row in rows:
+        assert row["result"] == "match"
+        assert "±10°: both programs block the chief ray" in row["note"]
+        assert "left out" in row["note"]
+
+
+def test_an_angle_blocked_in_one_program_only_stays_a_failure():
+    missing_in_raycrafter = [galvo_angle(0.0, 0.46, False), galvo_angle(10.0, math.nan, False)]
+    assert {row["result"] for row in chief_rows(missing_in_raycrafter)} == {"fail"}
+    blocked_in_zemax = [galvo_angle(0.0, 0.46, False), galvo_angle(10.0, 0.46, True)]
+    assert {row["result"] for row in chief_rows(blocked_in_zemax)} == {"fail"}
+
+
+def test_a_field_sweep_leaves_out_fields_blocked_in_both_and_fails_on_one():
+    from evaluation_tools.pages.zemax_run import chief_ray_at_image_row
+
+    summary = SimpleNamespace(chief_ray_image_mm=[(0.0, 1.0), (0.0, math.nan), (0.0, 3.0)])
+    numbers = [
+        {"field": f, "field_y_deg": f, "chief_y_mm": h} for f, h in ((1, 1.0), (2, 2.0), (3, 3.0))
+    ]
+    unblocked = {"px": np.array([0.0]), "py": np.array([0.0]), "vignetteCode": np.array([0.0])}
+    blocked = {**unblocked, "vignetteCode": np.array([1.0])}
+
+    def compared(rays: dict) -> dict:
+        found = compare_raycrafter.chief_ray_comparison(summary, [0, 1, 2], numbers, rays, "deg")
+        return chief_ray_at_image_row({**found, "field_unit": "deg"})
+
+    both = compared({1: unblocked, 2: blocked, 3: unblocked})
+    assert both["result"] == "match" and "left out" in both["note"]
+    one = compared({1: unblocked, 2: unblocked, 3: unblocked})
+    assert one["result"] == "fail"
+
+
+def test_only_the_chief_ray_of_each_angle_counts_as_blocked(monkeypatch, tmp_path):
+    def ray(angle, px, py, code):
+        return {"galvo_angle_deg": angle, "px": px, "py": py, "vignetteCode": code, "ErrorCode": 0}
+
+    rows = [ray(10.0, 0.0, 0.0, 1.0), ray(5.0, 0.0, 0.0, 0.0), ray(5.0, 0.1, 0.0, 1.0)]
+    monkeypatch.setattr(compare_raycrafter.zemax, "read_table", lambda path: rows)
+    (tmp_path / "rays.csv").write_text("")
+    assert compare_raycrafter.angles_with_blocked_chief_ray(tmp_path / "rays.csv") == {10.0}

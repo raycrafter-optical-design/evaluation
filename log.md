@@ -234,3 +234,16 @@ rays, RMS spot and wavefront of those fields are compared with Zemax's `spot.txt
 **Why:** Rob's decisions on those issues. Wavefronts of tens of waves are sampling-sensitive; two
 near-zero spots have no meaningful percentage; Zemax's operands count stopped rays, RayCrafter's
 do not. Operands are kept at unstopped fields (a spot diagram's own rays are a coarser sample).
+
+## 2026-12-03: Field curvature sign by mirror parity; chief rays blocked in both programs left out
+**Decision:** (1) `from_zemax/compare_raycrafter.py` turned Zemax's field curvature sign for every
+design (`ours = -shift`), which is right only after an odd number of mirrors (TWINKLE). It now uses
+`folds.parity` of Zemax's `system.json`, as `from_raycrafter/compare_zemax.py` does; the plot's
+"sign turned" label shows only where it is turned. (2) Rob: where **both** programs block the chief
+ray at a field or galvo angle (Zemax: `vignetteCode != 0` for the chief ray, pupil 0, 0, in
+`rays_at_image.csv`; RayCrafter: no chief ray), that angle is left out of the chief-ray rows (where it
+lands, distance from the axis, chief ray at the image), and the row and the page say so
+(twinkle_excitation at +-10 deg). Where only **one** program blocks it the row stays a Fail.
+**Why:** (1) paraxial_excitation_chamber read -0.0843 mm in both programs as a 0.169 mm difference.
+(2) An angle with no chief ray in either program is not a disagreement, but the failure must stay
+prominent where the programs differ, so the left-out angles are named, not dropped silently.

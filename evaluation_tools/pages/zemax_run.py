@@ -528,12 +528,7 @@ def raycrafter_rows(results: dict, optiland: dict, system: str = "") -> list[dic
             ),
             tolerances.FIRST_ORDER,
         ),
-        row(
-            "Chief ray at the image, every field",
-            sweep["chief_ray_height_worst_difference_mm"],
-            tolerances.RAY_POSITION,
-            "Fields where no ray gets through are left out",
-        ),
+        chief_ray_at_image_row(sweep),
         row(
             "Ray fan (tangential), every field",
             largest_of(sweep["fields"], "ray_fan_worst_difference_mm", skip_missing=True),
@@ -701,6 +696,49 @@ def raycrafter_distortion_rows(sweep: dict) -> list[dict]:
     ]
 
 
+def chief_ray_at_image_row(sweep: dict) -> dict:
+    """The chief ray's height at the image over a system's fields.
+
+    Fields where both programs block the chief ray are left out, and the note says so. A field
+    where only one program blocks it makes the row a Fail.
+    """
+    unit = sweep.get("field_unit", "deg")
+    left_out = sweep.get("chief_ray_left_out_fields", [])
+    one_blocks = [
+        field
+        for field in sweep.get("chief_ray_one_program_blocks_fields", [])
+        if field not in left_out
+    ]
+    note = "Fields where both programs block the chief ray are left out"
+    if left_out:
+        note = f"{named_angles(left_out, unit)}: both programs block the chief ray; left out"
+    verdict = row(
+        "Chief ray at the image, every field",
+        sweep["chief_ray_height_worst_difference_mm"],
+        tolerances.RAY_POSITION,
+        note,
+    )
+    if one_blocks:
+        verdict["result"] = "fail"
+        verdict["note"] += (
+            f". Only one program blocks the chief ray at {named_angles(one_blocks, unit)}: "
+            "a failure"
+        )
+    return verdict
+
+
+def named_angles(values: list[float], unit: str) -> str:
+    """Fields or angles for a note, as ``+-10 deg`` where they come in a pair."""
+    suffix = "°" if unit == "deg" else " mm"
+    sizes = sorted({abs(value) for value in values})
+    return ", ".join(
+        f"±{size:g}{suffix}"
+        if {size, -size} <= set(values)
+        else ", ".join(f"{v:g}{suffix}" for v in values if abs(v) == size)
+        for size in sizes
+    )
+
+
 def authored_galvo_rows(results: dict) -> list[dict]:
     """RayCrafter's rows for the galvo scan of the file as authored: failing if its import
     refused the file or its beams could not be paired with the galvo angles; none if the
@@ -717,7 +755,15 @@ def authored_galvo_rows(results: dict) -> list[dict]:
     angles = authored["angles"]
     # Angles at which RayCrafter gives no chief ray are a failure of their own: the chief-ray rows
     # are scored on the other angles, so that their differences still show, and marked Fail.
-    missing = [angle for angle in angles if not has_chief_ray(angle)]
+    left_out = [angle for angle in angles if is_blocked_in_both(angle)]
+    missing = [
+        angle for angle in angles if not has_chief_ray(angle) and not is_blocked_in_both(angle)
+    ]
+    zemax_only = [
+        angle
+        for angle in angles
+        if has_chief_ray(angle) and angle.get("zemax_blocks_chief_ray", False)
+    ]
     reached = [angle for angle in angles if has_chief_ray(angle)] or angles
     rows = galvo_rows(
         angles, label, f"The file as authored: each galvo angle imported as a beam{image}"
@@ -727,16 +773,51 @@ def authored_galvo_rows(results: dict) -> list[dict]:
         # Where the chief ray lands, x and y, not only how far from the axis: a scan turned
         # about the axis, or a bow of the scan line that is lost, shows here.
         rows.insert(1, chief_position_row(reached, label))
+    chief_rows = [row for row in rows if "chief ray" in row["label"]]
+    if left_out:
+        named = named_angles([angle["galvo_angle_deg"] for angle in left_out], "deg")
+        for chief_row in chief_rows:
+            chief_row["note"] += (
+                f". {named}: both programs block the chief ray (Zemax vignettes it, RayCrafter "
+                "gives none); left out"
+            )
     if missing:
         named = ", ".join(f"{angle['galvo_angle_deg']:g}" for angle in missing)
-        for chief_row in (row for row in rows if "chief ray" in row["label"]):
+        for chief_row in chief_rows:
             chief_row["result"] = "fail"
             chief_row["note"] += (
                 f". RayCrafter gives no chief ray at {named} degrees; the difference is over the "
                 "other angles"
             )
+    if zemax_only:
+        named = ", ".join(f"{angle['galvo_angle_deg']:g}" for angle in zemax_only)
+        for chief_row in chief_rows:
+            chief_row["result"] = "fail"
+            chief_row["note"] += (
+                f". Zemax blocks the chief ray at {named} degrees and RayCrafter does not"
+            )
     zemax_run_cases.note_listing_angles(rows, angles)
     return rows
+
+
+def left_out_note_html(raycrafter: dict) -> str:
+    """A paragraph naming the galvo angles left out of the chief-ray rows because both programs
+    block the chief ray there; empty if there are none."""
+    angles = raycrafter.get("as_authored", {}).get("angles", [])
+    left_out = [angle["galvo_angle_deg"] for angle in angles if is_blocked_in_both(angle)]
+    if not left_out:
+        return ""
+    return (
+        f'  <p class="src">{html.escape(named_angles(left_out, "deg"))}: both programs block the '
+        "chief ray (Zemax vignettes it, RayCrafter gives none), so those angles are left out of "
+        "the chief-ray rows above.</p>\n"
+    )
+
+
+def is_blocked_in_both(angle: dict) -> bool:
+    """Whether neither program has a chief ray at this galvo angle: Zemax vignettes it and
+    RayCrafter gives none. Such an angle is left out of the chief-ray rows."""
+    return angle.get("zemax_blocks_chief_ray", False) and not has_chief_ray(angle)
 
 
 def has_chief_ray(angle: dict) -> bool:
@@ -993,6 +1074,7 @@ def raycrafter_html(
         authored = f"  <h3>The file as authored</h3>\n{table_html(authored_rows)}\n"
     else:
         authored = ""
+    authored += left_out_note_html(raycrafter)
     flat_heading = (
         "\n  <h3>With the image made flat (not the file as authored)</h3>" if curved_rows else ""
     )

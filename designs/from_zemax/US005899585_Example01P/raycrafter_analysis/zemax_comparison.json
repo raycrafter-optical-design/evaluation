@@ -55,7 +55,6 @@
    "zemax": 3.38896839311338,
    "raycrafter": 3.4568870184503497
   },
-  "chief_ray_height_worst_difference_mm": 0.00591764697506747,
   "fields": [
    {
     "field_mm": 0.0,
@@ -260,6 +259,9 @@
     6.851362116225685
    ]
   },
+  "chief_ray_height_worst_difference_mm": 0.00591764697506747,
+  "chief_ray_left_out_fields": [],
+  "chief_ray_one_program_blocks_fields": [],
   "other_wavelengths": [],
   "first_angle_with_stopped_rays_deg": 28.475846919721224
  }

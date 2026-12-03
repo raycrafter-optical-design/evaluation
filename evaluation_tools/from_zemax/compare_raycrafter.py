@@ -241,6 +241,32 @@ def compare_mtf(result: Any, theirs: dict) -> dict:
     return differences
 
 
+def chief_ray_comparison(
+    summary: Any, indices: list[int], numbers: list[dict], rays: dict, unit: str
+) -> dict:
+    """The chief ray's height at the image, every field, RayCrafter's against Zemax's.
+
+    A field where both programs block the chief ray (RayCrafter gives none, Zemax's chief ray
+    is vignetted) is left out, and named in ``chief_ray_left_out_fields``. A field where only
+    one blocks it is a failure: ``chief_ray_one_program_blocks_fields`` names them, and a
+    missing RayCrafter height there makes the difference NaN.
+    """
+    ours = np.array([abs(summary.chief_ray_image_mm[index][1]) for index in indices], dtype=float)
+    theirs = np.array([abs(row["chief_y_mm"]) for row in numbers], dtype=float)
+    blocked = np.array([zemax_blocks_chief_ray(rays[row["field"]]) for row in numbers])
+    ours_missing = np.isnan(ours)
+    left_out = ours_missing & blocked
+    kept = ~left_out
+    fields = [row[f"field_y_{unit}"] for row in numbers]
+    return {
+        "chief_ray_height_worst_difference_mm": worst_absolute(ours[kept], theirs[kept]),
+        "chief_ray_left_out_fields": [f for f, flag in zip(fields, left_out) if flag],
+        "chief_ray_one_program_blocks_fields": [
+            f for f, flag in zip(fields, ours_missing ^ blocked) if flag
+        ],
+    }
+
+
 def compare_fields(bench: Bench, design_dir: Path, system: str | None = None) -> dict:
     """Every quantity Zemax was asked for, on a system with fields (default: ``system_of``)."""
     system = system or system_of(design_dir)
@@ -273,12 +299,6 @@ def compare_fields(bench: Bench, design_dir: Path, system: str | None = None) ->
             "zemax": numbers[0]["image_space_f_number"],
             "raycrafter": summary.f_number,
         },
-        # Where no light gets through, RayCrafter has no chief ray; those fields are left out.
-        "chief_ray_height_worst_difference_mm": worst_absolute(
-            [abs(summary.chief_ray_image_mm[index][1]) for index in indices],
-            [abs(row["chief_y_mm"]) for row in numbers],
-            skip_missing=True,
-        ),
         "fields": [],
     }
     # Why RayCrafter gives no wavefront at all, if it does not: Zemax gives one for every field.
@@ -332,6 +352,7 @@ def compare_fields(bench: Bench, design_dir: Path, system: str | None = None) ->
         for row, angle in zip(numbers, angles)
         if (rays[row["field"]]["vignetteCode"] != 0).any()
     }
+    result.update(chief_ray_comparison(summary, indices, numbers, rays, unit))
     result["other_wavelengths"] = []
     for number, value in enumerate(wavelengths_um, start=1):
         path = folder / f"field_scan_wavelength_{number}.csv"
@@ -582,7 +603,14 @@ def compare_vignetting(bench: Bench, index: int, folder: Path, largest: float) -
     }
 
 
-def galvo_angle_row(bench: Bench, summary: Any, index: int, angle: float, theirs: dict) -> dict:
+def galvo_angle_row(
+    bench: Bench,
+    summary: Any,
+    index: int,
+    angle: float,
+    theirs: dict,
+    zemax_blocks_chief_ray: bool = False,
+) -> dict:
     """RayCrafter's beam ``index`` beside Zemax's numbers (``theirs``) at galvo ``angle``.
 
     ``summary`` is ``bench.summary()``, computed once by the caller for every angle.
@@ -590,6 +618,7 @@ def galvo_angle_row(bench: Bench, summary: Any, index: int, angle: float, theirs
     chief_x_mm, chief_y_mm = summary.chief_ray_image_mm[index]
     return {
         "galvo_angle_deg": angle,
+        "zemax_blocks_chief_ray": zemax_blocks_chief_ray,
         "chief_distance_from_axis_mm": {
             "zemax": math.hypot(theirs["chief_x_mm"], theirs["chief_y_mm"]),
             "raycrafter": math.hypot(chief_x_mm, chief_y_mm),
@@ -651,8 +680,9 @@ def compare_authored_galvo(bench: Bench, design_dir: Path) -> dict:
             "of the axis from Zemax's chief rays at the galvo angles in order: the scan is "
             "turned the other way"
         }
+    chief_blocked_at = angles_with_blocked_chief_ray(folder / "rays_at_image.csv")
     rows = [
-        galvo_angle_row(bench, summary, index, angle, seen[angle])
+        galvo_angle_row(bench, summary, index, angle, seen[angle], angle in chief_blocked_at)
         for index, angle in zip(beams, angles)
     ]
     stopped_at = angles_with_stopped_rays(folder / "rays_at_image.csv")
@@ -660,6 +690,31 @@ def compare_authored_galvo(bench: Bench, design_dir: Path) -> dict:
         if row["galvo_angle_deg"] in stopped_at:
             with_apertures(row, zemax.galvo_folder(design_dir, row["galvo_angle_deg"]))
     return {"angles": rows}
+
+
+def zemax_blocks_chief_ray(rays: dict) -> bool:
+    """Whether Zemax vignetted or failed the chief ray (pupil 0, 0) of one field's rays."""
+    chief = (rays["px"] == 0) & (rays["py"] == 0)
+    return bool((rays["vignetteCode"][chief] != 0).any())
+
+
+def chief_ray_blocked(vignette_code: Any, error_code: Any = 0) -> bool:
+    """Whether Zemax's trace of a chief ray failed or was vignetted (a code other than 0)."""
+    return any(code and not math.isnan(code) for code in (vignette_code, error_code))
+
+
+def angles_with_blocked_chief_ray(path: Path) -> set[float]:
+    """The galvo angles at which Zemax blocks the chief ray (the ray at pupil 0, 0 of
+    ``rays_at_image.csv``): vignetted or failed."""
+    if not path.exists():
+        return set()
+    return {
+        float(row["galvo_angle_deg"])
+        for row in zemax.read_table(path)
+        if row["px"] == 0
+        and row["py"] == 0
+        and chief_ray_blocked(row.get("vignetteCode", 0), row.get("ErrorCode", 0))
+    }
 
 
 def angles_with_stopped_rays(path: Path) -> set[float]:

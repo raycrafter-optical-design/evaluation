@@ -42,7 +42,6 @@
    "zemax": 3.3333333333333335,
    "raycrafter": 3.3333333333333335
   },
-  "chief_ray_height_worst_difference_mm": 4.403810649478146e-10,
   "fields": [
    {
     "field_mm": 0.0,
@@ -230,6 +229,9 @@
     0.4497944563353456
    ]
   },
+  "chief_ray_height_worst_difference_mm": 4.403810649478146e-10,
+  "chief_ray_left_out_fields": [],
+  "chief_ray_one_program_blocks_fields": [],
   "other_wavelengths": [],
   "distortion_worst_difference_percent": {
    "f_tan": 4.258676320949036e-14,
@@ -241,11 +243,11 @@
   },
   "field_curvature": {
    "tangential": {
-    "worst_difference_mm": 0.08623325338760576,
-    "worst_difference_from_axis_mm": 1.6778726845412262e-12
+    "worst_difference_mm": 0.08244047945415553,
+    "worst_difference_from_axis_mm": 1.6789143859885503e-12
    },
    "sagittal": {
-    "worst_difference_mm": 0.08623325338592788,
+    "worst_difference_mm": 0.08244047945247662,
     "worst_difference_from_axis_mm": 0.0
    }
   }

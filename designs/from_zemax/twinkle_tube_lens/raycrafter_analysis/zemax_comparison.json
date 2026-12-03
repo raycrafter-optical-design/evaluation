@@ -59,7 +59,6 @@
    "zemax": 86.29260492213169,
    "raycrafter": 86.2926049221316
   },
-  "chief_ray_height_worst_difference_mm": 1.0658141036401503e-14,
   "fields": [
    {
     "field_deg": 0.0,
@@ -298,6 +297,9 @@
     0.9999573044568476
    ]
   },
+  "chief_ray_height_worst_difference_mm": 1.0658141036401503e-14,
+  "chief_ray_left_out_fields": [],
+  "chief_ray_one_program_blocks_fields": [],
   "other_wavelengths": [],
   "distortion_worst_difference_percent": {
    "f_tan": 8.154705784333555e-10,
@@ -345,7 +347,6 @@
    "zemax": 86.29260492213169,
    "raycrafter": 86.2926049221316
   },
-  "chief_ray_height_worst_difference_mm": 1.0658141036401503e-14,
   "fields": [
    {
     "field_deg": 0.0,
@@ -584,6 +585,9 @@
     0.998015180433322
    ]
   },
+  "chief_ray_height_worst_difference_mm": 1.0658141036401503e-14,
+  "chief_ray_left_out_fields": [],
+  "chief_ray_one_program_blocks_fields": [],
   "other_wavelengths": [],
   "distortion_worst_difference_percent": {
    "f_tan": 3.12429293016208e-09,
@@ -613,6 +617,7 @@
   "angles": [
    {
     "galvo_angle_deg": -2.0,
+    "zemax_blocks_chief_ray": false,
     "chief_distance_from_axis_mm": {
      "zemax": 18.653557395093234,
      "raycrafter": 18.653557392185885
@@ -638,6 +643,7 @@
    },
    {
     "galvo_angle_deg": -1.0,
+    "zemax_blocks_chief_ray": false,
     "chief_distance_from_axis_mm": {
      "zemax": 9.344343675784655,
      "raycrafter": 9.34434367610068
@@ -663,6 +669,7 @@
    },
    {
     "galvo_angle_deg": 0.0,
+    "zemax_blocks_chief_ray": false,
     "chief_distance_from_axis_mm": {
      "zemax": 0.0,
      "raycrafter": 0.0
@@ -688,6 +695,7 @@
    },
    {
     "galvo_angle_deg": 1.0,
+    "zemax_blocks_chief_ray": false,
     "chief_distance_from_axis_mm": {
      "zemax": 9.344343675784655,
      "raycrafter": 9.34434367610068
@@ -713,6 +721,7 @@
    },
    {
     "galvo_angle_deg": 2.0,
+    "zemax_blocks_chief_ray": false,
     "chief_distance_from_axis_mm": {
      "zemax": 18.653557395093234,
      "raycrafter": 18.653557392185885
@@ -749,6 +758,7 @@
   "angles": [
    {
     "galvo_angle_deg": 0.0,
+    "zemax_blocks_chief_ray": false,
     "chief_distance_from_axis_mm": {
      "zemax": 0.0,
      "raycrafter": 0.0
@@ -775,6 +785,7 @@
    },
    {
     "galvo_angle_deg": 1.0,
+    "zemax_blocks_chief_ray": false,
     "chief_distance_from_axis_mm": {
      "zemax": 9.349908071701586,
      "raycrafter": 9.349908071700478
@@ -801,6 +812,7 @@
    },
    {
     "galvo_angle_deg": 2.0,
+    "zemax_blocks_chief_ray": false,
     "chief_distance_from_axis_mm": {
      "zemax": 18.698108308582675,
      "raycrafter": 18.698108308581997

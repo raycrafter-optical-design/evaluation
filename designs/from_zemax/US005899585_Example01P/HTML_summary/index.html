@@ -85,7 +85,7 @@
   <thead><tr><th>Quantity</th><th class="num">Largest difference from Zemax</th><th class="num">Match / partial within</th><th>Result</th></tr></thead>
   <tbody>
     <tr><td>Focal length and f-number</td><td class="num">2.004 %</td><td class="num">0.0001 / 0.1 %</td><td><span class="chip bad">Fail</span></td></tr>
-    <tr><td>Chief ray at the image, every field<span class="src">Fields where no ray gets through are left out</span></td><td class="num">0.005918 mm</td><td class="num">1e−06 / 0.001 mm</td><td><span class="chip bad">Fail</span></td></tr>
+    <tr><td>Chief ray at the image, every field<span class="src">Fields where both programs block the chief ray are left out</span></td><td class="num">0.005918 mm</td><td class="num">1e−06 / 0.001 mm</td><td><span class="chip bad">Fail</span></td></tr>
     <tr><td>Ray fan (tangential), every field<span class="src">Fields where no ray gets through are left out</span></td><td class="num">0.000554 mm</td><td class="num">1e−06 / 0.001 mm</td><td><span class="chip warn">Partial</span></td></tr>
     <tr><td>Ray fan: pupil points with a ray in one program only, every field<span class="src">Light that one program lets through and the other stops: vignetting that differs</span></td><td class="num">2.439 %</td><td class="num">0 / 1 %</td><td><span class="chip bad">Fail</span></td></tr>
     <tr><td>Beam angle of each field (fields given as image heights)<span class="src">Zemax&#x27;s is its chief ray&#x27;s direction in object space</span></td><td class="num">0.007863 deg</td><td class="num">1e−06 / 0.001 deg</td><td><span class="chip bad">Fail</span></td></tr>
