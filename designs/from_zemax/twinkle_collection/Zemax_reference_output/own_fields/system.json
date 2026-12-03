@@ -3,6 +3,7 @@
  "aperture_type": "EntrancePupilDiameter",
  "aperture_value": 18.4,
  "apodization": "Uniform",
+ "apodization_factor": 0.0,
  "field_type": "Angle",
  "field_normalization": "Rectangular",
  "fields": [
@@ -75,6 +76,8 @@
    "is_stop": false,
    "semi_diameter_solve": "Automatic",
    "aperture_type": "None",
+   "ignored": "False",
+   "material_solve": "Fixed",
    "index": 1.0
   },
   {
@@ -91,6 +94,8 @@
    "is_stop": true,
    "semi_diameter_solve": "Fixed",
    "aperture_type": "CircularAperture",
+   "ignored": "False",
+   "material_solve": "Fixed",
    "index": 1.0
   },
   {
@@ -107,6 +112,8 @@
    "is_stop": false,
    "semi_diameter_solve": "Automatic",
    "aperture_type": "None",
+   "ignored": "False",
+   "material_solve": "Fixed",
    "index": 1.0
   },
   {
@@ -123,6 +130,8 @@
    "is_stop": false,
    "semi_diameter_solve": "Fixed",
    "aperture_type": "FloatingAperture",
+   "ignored": "False",
+   "material_solve": "Fixed",
    "index": 1.0
   },
   {
@@ -139,6 +148,8 @@
    "is_stop": false,
    "semi_diameter_solve": "Automatic",
    "aperture_type": "None",
+   "ignored": "False",
+   "material_solve": "Fixed",
    "index": 1.0
   },
   {
@@ -155,6 +166,8 @@
    "is_stop": false,
    "semi_diameter_solve": "Fixed",
    "aperture_type": "FloatingAperture",
+   "ignored": "False",
+   "material_solve": "Fixed",
    "index": 1.5187219714708264
   },
   {
@@ -171,6 +184,8 @@
    "is_stop": false,
    "semi_diameter_solve": "Fixed",
    "aperture_type": "FloatingAperture",
+   "ignored": "False",
+   "material_solve": "Fixed",
    "index": 1.0
   },
   {
@@ -187,6 +202,8 @@
    "is_stop": false,
    "semi_diameter_solve": "Fixed",
    "aperture_type": "FloatingAperture",
+   "ignored": "False",
+   "material_solve": "Fixed",
    "index": 1.5187219714708264
   },
   {
@@ -203,6 +220,8 @@
    "is_stop": false,
    "semi_diameter_solve": "Fixed",
    "aperture_type": "FloatingAperture",
+   "ignored": "False",
+   "material_solve": "Fixed",
    "index": 1.0
   },
   {
@@ -219,6 +238,8 @@
    "is_stop": false,
    "semi_diameter_solve": "Automatic",
    "aperture_type": "None",
+   "ignored": "False",
+   "material_solve": "Fixed",
    "index": 1.0
   },
   {
@@ -235,6 +256,8 @@
    "is_stop": false,
    "semi_diameter_solve": "Automatic",
    "aperture_type": "None",
+   "ignored": "False",
+   "material_solve": "Fixed",
    "index": 1.0
   },
   {
@@ -251,6 +274,8 @@
    "is_stop": false,
    "semi_diameter_solve": "Automatic",
    "aperture_type": "None",
+   "ignored": "False",
+   "material_solve": "Fixed",
    "index": 1.0
   },
   {
@@ -267,6 +292,8 @@
    "is_stop": false,
    "semi_diameter_solve": "Fixed",
    "aperture_type": "FloatingAperture",
+   "ignored": "False",
+   "material_solve": "Fixed",
    "index": 1.5187219714708264
   },
   {
@@ -283,6 +310,8 @@
    "is_stop": false,
    "semi_diameter_solve": "Fixed",
    "aperture_type": "CircularAperture",
+   "ignored": "False",
+   "material_solve": "Fixed",
    "index": 1.0
   },
   {
@@ -299,6 +328,8 @@
    "is_stop": false,
    "semi_diameter_solve": "Fixed",
    "aperture_type": "FloatingAperture",
+   "ignored": "False",
+   "material_solve": "Fixed",
    "index": 1.5252087934342382
   },
   {
@@ -315,6 +346,8 @@
    "is_stop": false,
    "semi_diameter_solve": "Fixed",
    "aperture_type": "FloatingAperture",
+   "ignored": "False",
+   "material_solve": "Fixed",
    "index": 1.0
   },
   {
@@ -331,6 +364,8 @@
    "is_stop": false,
    "semi_diameter_solve": "Fixed",
    "aperture_type": "CircularAperture",
+   "ignored": "False",
+   "material_solve": "Fixed",
    "index": 1.0
   },
   {
@@ -347,7 +382,10 @@
    "is_stop": false,
    "semi_diameter_solve": "Automatic",
    "aperture_type": "CircularAperture",
+   "ignored": "False",
+   "material_solve": "Fixed",
    "index": 1.0
   }
- ]
+ ],
+ "flagged_ignored_in_file": []
 }

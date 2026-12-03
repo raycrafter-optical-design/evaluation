@@ -3,6 +3,7 @@
  "zmx": "fold_periscope.zmx",
  "zmx_sha256": "c1c6bb0fbf3a95550823081e29850305ff89412d430bc527b17ba6c92cc3b7a4",
  "date": "2026-12-03",
+ "time": "21:30",
  "versions": {
   "zospy": "2.2.0",
   "opticstudio": "24.1.3"
@@ -23,7 +24,7 @@
    "aperture_value": 4.0
   },
   "sampling": {
-   "ray_rings": 12,
+   "ray_rings": 96,
    "fft_pupil": "S_256x256",
    "wavefront_map": "S_64x64",
    "huygens_pupil": "S_128x128",
@@ -33,10 +34,14 @@
     4.0
    ],
    "mtf_max_per_mm": 100.0,
-   "focus_range_mm": 3.0
+   "focus_range_mm": 3.0,
+   "fft_psf": true
   }
  },
- "failed_steps": [],
+ "failed_steps": [
+  "as_exported/field_+0_deg/fft_psf (FftPsf)",
+  "as_exported/field_+2_deg/fft_psf (FftPsf)"
+ ],
  "warnings": [],
  "zmx_export": {
   "raycrafter": "fold_periscope.raycrafter",

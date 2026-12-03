@@ -3,6 +3,7 @@
  "zmx": "clipped_negative_lens.zmx",
  "zmx_sha256": "74c3a9b29996bbe0bff995fa44bace845997359f7da25b6d35a812902a264938",
  "date": "2026-12-03",
+ "time": "21:18",
  "versions": {
   "zospy": "2.2.0",
   "opticstudio": "24.1.3"
@@ -38,7 +39,6 @@
     "rms_spot_vs_field",
     "rms_wavefront_vs_field",
     "strehl_vs_field",
-    "wavefront_map",
     "zernike_standard",
     "opd_fan",
     "huygens_psf",

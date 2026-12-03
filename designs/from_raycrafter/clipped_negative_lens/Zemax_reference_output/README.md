@@ -11,6 +11,8 @@ Steps that failed: 0. Warnings: 0 (see `run.json`).
 | `as_exported/field_+0_deg/ray_fan.txt` |
 | `as_exported/field_+0_deg/ray_fan_curves.csv` |
 | `as_exported/field_+0_deg/spot.txt` |
+| `as_exported/field_+0_deg/wavefront_map.txt` |
+| `as_exported/field_+0_deg/wavefront_map_grid.csv` |
 | `as_exported/fields.csv` |
 | `as_exported/prescription.txt` |
 | `as_exported/rays_at_image.csv` |
