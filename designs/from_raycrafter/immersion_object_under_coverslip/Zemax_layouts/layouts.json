@@ -1,0 +1,37 @@
+{
+ "zmx": "immersion_object_under_coverslip.zmx",
+ "zmx_sha256": "051a9f75697b4198bec0ba4f2d2a6deacde195a0401982c1ab4dad59ad46affa",
+ "versions": {
+  "zospy": "2.2.0",
+  "opticstudio": "24.1.3"
+ },
+ "views_rotation_deg": {
+  "view_x0_y0": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "view_x0_y90": [
+   0.0,
+   90.0,
+   0.0
+  ],
+  "view_x90_y0": [
+   90.0,
+   0.0,
+   0.0
+  ],
+  "view_oblique": [
+   30.0,
+   -45.0,
+   0.0
+  ]
+ },
+ "mirrors": [],
+ "views_saved": [
+  "view_x0_y0",
+  "view_x0_y90",
+  "view_x90_y0",
+  "view_oblique"
+ ]
+}

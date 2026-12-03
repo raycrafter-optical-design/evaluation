@@ -248,6 +248,17 @@ def test_an_aperture_that_raycrafter_lacks_fails_even_where_rays_are_not_paired(
     assert share["result"] == "match"
 
 
+def test_zemaxs_rim_rays_stopped_at_the_stop_count_against_the_share():
+    # objective_at_infinity_AC254-050-A: with ray aiming off, Zemax overfills the 4.0 mm stop
+    # (its rim rays reach 4.0103 mm) and stops its outer ring of 60 rays; RayCrafter fills the
+    # stop exactly. The export does not make Zemax do what RayCrafter does: a Fail.
+    results = minimal_results(False, [])
+    results["fields"][0]["light_through"] = light_through(271, 127)
+    rows = verdict_rows(results)
+    share = next(row for row in rows if row["label"].startswith("Share of the pupil's rays"))
+    assert share["result"] == "fail"
+
+
 def test_fields_that_pair_are_scored_when_another_field_does_not():
     results = minimal_results(False, [])
     paired = results["fields"][0]

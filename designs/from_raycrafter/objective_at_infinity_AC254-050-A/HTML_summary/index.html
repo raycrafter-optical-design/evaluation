@@ -1,0 +1,155 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>AC254-050-A as an objective at infinity against Zemax</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@500;600;700&family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="../../../../style.css">
+</head>
+<body>
+<div class="wrap">
+<nav class="rail" aria-label="Contents">
+  <p><a href="../../../../index.html">All designs</a></p>
+  <ol>
+    <li><a href="#tested">What is tested</a></li>
+    <li><a href="#verdict">RayCrafter against Zemax</a></li>
+    <li><a href="#layout">The design</a></li>
+    <li><a href="#zemax-layout">Zemax's layout</a></li>
+    <li><a href="#rays">Rays</a></li>
+    <li><a href="#plots">RayCrafter's own plots</a></li>
+    <li><a href="#lens-data">Lens data</a></li>
+    <li><a href="#zemax-run">How Zemax was run</a></li>
+    <li><a href="#reproduce">Reproduce</a></li>
+  </ol>
+</nav>
+
+<main>
+<header class="top">
+  <p class="eyebrow">RayCrafter (dev) vs Zemax</p>
+  <h1>AC254-050-A as an objective at infinity: RayCrafter (dev) against Zemax</h1>
+  <p class="lede">A Thorlabs AC254-050-A turned to work as an objective, exported by RayCrafter and traced by Zemax. Not all matches: Zemax stops 18 % of its rays at the stop and RayCrafter none, because the exported file does not make Zemax aim its rays as RayCrafter does.</p>
+  <div class="meta">
+    <span>RayCrafter dev <b>e0450860</b></span>
+    <span>Zemax <b>24.1.3</b></span>
+    <span>λ <b>0.555 µm</b></span>
+    <span>Zemax run <b>2026-12-03</b></span>
+  </div>
+</header>
+
+<section style="border-bottom:0;padding-bottom:0"><div class="callout"><strong class="h">Not working on this page</strong><ul><li>Share of the pupil&#x27;s rays that get through the apertures: differs by 18.13 % points</li></ul><p>Light through the stop: in every field Zemax stops its outer ring of 60 rays (271 of 331 through), RayCrafter none. The exported file has ray aiming off, so Zemax aims at the paraxial entrance pupil and, with the lens&#x27;s pupil aberration, its rim rays reach the 4.0 mm stop at 4.0103 mm; RayCrafter fills the stop exactly. The export should make Zemax do what RayCrafter does, so this needs a new export from RayCrafter (raycrafter #204).</p></div></section>
+
+<section id="tested">
+  <h2>What is tested</h2>
+  <p>Distortion of a finite object imaged at infinity, measured on the leaving angles (Afocal Image Space, #166), on a real lens. RayCrafter&#x27;s value agrees, by reversibility, with its beam distortion of the lens turned round.</p>
+  <p>Issue: <a href="https://github.com/raycrafter-optical-design/raycrafter/issues/166">raycrafter #166</a>.</p>
+</section>
+
+<section id="verdict">
+  <h2>RayCrafter against Zemax</h2>
+  <div class="callout warn"><strong class="h">This is RayCrafter's development branch</strong>
+  <p>RayCrafter at commit <a href="https://github.com/raycrafter-optical-design/raycrafter/commit/e045086093d700e6da6a97e9cc454fa7265f1200">e0450860</a> of
+  <code>dev</code>, not the release on PyPI. The <code>.zmx</code> was exported at
+  <a href="https://github.com/raycrafter-optical-design/raycrafter/commit/dcd35344dbc743803afd258f0d8aeb1989171a6b">dcd35344</a>.</p></div>
+  <p>RayCrafter opens the project itself; Zemax (OpticStudio
+  24.1.3) the <code>.zmx</code> RayCrafter exported from it.
+  So a difference may be in the export, in a calculation, or in what a quantity means. Each row is
+  the largest difference over every field (0 mm, 1.5 mm, 3 mm).</p>
+  <div class="tally"><div><b style="color:var(--ok)">8</b><span>matching</span></div><div><b style="color:var(--warn)">2</b><span>partial</span></div><div><b style="color:var(--bad)">1</b><span>failing</span></div></div>
+  <div class="scroll"><table>
+  <thead><tr><th>Quantity</th><th class="num">Largest difference from Zemax</th><th class="num">Match / partial within</th><th>Result</th></tr></thead>
+  <tbody>
+    <tr><td>Zemax reads the aperture, fields, wavelength and afocal setting that were meant<span class="src">as_exported field 2: operands and ray trace disagree on the chief ray: [(0.0, 0.0), (-1.4810597135302428, 1.6145365662634248e-05)]; as_exported field 3: operands and ray trace disagree on the chief ray: [(0.0, 0.0), (-2.963535884241775, 0.0001289518621603314)]. Explained: with Afocal Image Space Zemax&#x27;s ray trace ends on the exit pupil, not the image; carried on to the image, the rays agree (see Rays)</span></td><td class="num">0 warnings</td><td class="num">0 / 0 warnings</td><td><span class="chip ok">Match</span></td></tr>
+    <tr><td>Surfaces: thicknesses, gaps and semi-diameters<span class="src">The project file against the lens data Zemax holds</span></td><td class="num">0 mm</td><td class="num">1e−09 / 1e−06 mm</td><td><span class="chip ok">Match</span></td></tr>
+    <tr><td>Surfaces: curvatures and conics<span class="src">Curvature in 1/mm</span></td><td class="num">0</td><td class="num">1e−12 / 1e−09</td><td><span class="chip ok">Match</span></td></tr>
+    <tr><td>Refractive index of each glass<span class="src">N-BAF10, SF10</span></td><td class="num">0</td><td class="num">1e−06 / 0.0001</td><td><span class="chip ok">Match</span></td></tr>
+    <tr><td>Share of the pupil&#x27;s rays that get through the apertures<span class="src">Of each program&#x27;s own pupil pattern: at 0, Zemax 271 of 331 rays through, RayCrafter 127 of 127; at 1.5, Zemax 271 of 331 rays through, RayCrafter 127 of 127; at 3, Zemax 271 of 331 rays through, RayCrafter 127 of 127</span></td><td class="num">18.13 % points</td><td class="num">3 / 10 % points</td><td><span class="chip bad">Fail</span></td></tr>
+    <tr><td>Chief ray at the image, every field</td><td class="num">0.000129 mm</td><td class="num">1e−06 / 0.001 mm</td><td><span class="chip warn">Partial</span></td></tr>
+    <tr><td>Focal length</td><td class="num">3.33e−14 %</td><td class="num">0.0001 / 0.1 %</td><td><span class="chip ok">Match</span></td></tr>
+    <tr><td>Divergence of the leaving light, every field<span class="src">RayCrafter: RMS angle to the mean direction. Zemax: its RMS spot radius, which is an angle when the image space is afocal</span></td><td class="num">0.6185 %</td><td class="num">0.1 / 2 %</td><td><span class="chip warn">Partial</span></td></tr>
+    <tr><td>Strehl ratio, every field<span class="src">Against Zemax&#x27;s Huygens PSF, which prints three decimals.</span></td><td class="num">0.00432</td><td class="num">0.005 / 0.02</td><td><span class="chip ok">Match</span></td></tr>
+    <tr><td>Grid distortion, largest<span class="src">Zemax 0.0681 %, on the leaving angles</span></td><td class="num">1.68e−05 percentage points</td><td class="num">0.005 / 0.05 percentage points</td><td><span class="chip ok">Match</span></td></tr>
+    <tr><td>Distortion against object height</td><td class="num">1.38e−05 percentage points</td><td class="num">0.005 / 0.05 percentage points</td><td><span class="chip ok">Match</span></td></tr>
+  </tbody></table></div>
+  <div class="callout info"><strong class="h">Not compared</strong><p><strong>Rays at the image, ray by ray</strong>: Not compared at these fields: an aperture stops part of the light, and the two pupil patterns do not have the same points among what is left (or RayCrafter has fitted its pattern to the opening). The share of light through is scored below. at 0, Zemax 271 of 331 rays through, RayCrafter 127 of 127; at 1.5, Zemax 271 of 331 rays through, RayCrafter 127 of 127; at 3, Zemax 271 of 331 rays through, RayCrafter 127 of 127</p></div>
+</section>
+
+<section id="layout">
+  <h2>The design</h2>
+  <p>A Thorlabs AC254-050-A turned to work as an objective: the object on its front focal plane (555 nm), an 8 mm stop 0.5 mm behind it that the fields fill, object heights 0, 1.5 and 3 mm. Every point leaves collimated.</p>
+  <figure><div class="plate"><img src="../raycrafter_analysis/figs/layout.png" alt="RayCrafter's ray diagram"></div>
+    <figcaption>RayCrafter's own ray diagram.</figcaption></figure>
+</section>
+
+<section id="zemax-layout">
+  <h2>Zemax's layout</h2>
+  <p>The exported <code>.zmx</code> as Zemax draws it, to set beside RayCrafter's ray diagram
+  above.</p>
+  <div class="pair">
+  <figure><div class="plate"><img src="../Zemax_layouts/view_x0_y0.png" alt="Zemax: seen from the side (z right, y up)."></div><figcaption>Zemax: seen from the side (z right, y up).</figcaption></figure>
+  <figure><div class="plate"><img src="../Zemax_layouts/view_oblique.png" alt="Zemax: seen obliquely."></div><figcaption>Zemax: seen obliquely.</figcaption></figure>
+  </div>
+</section>
+
+<section id="rays">
+  <h2>Rays</h2>
+  <p>At every field an aperture or rim stops part of the beam. Zemax's dense hexapolar pupil and RayCrafter's
+  pattern do not have the same points among those that get through,
+  so the rays are not paired. The share of the pupil that gets through is scored
+  instead. With Afocal Image Space ticked Zemax's trace ends on the exit pupil, so its rays are carried on to the image plane.</p>
+  <figure><div class="plate"><img src="../raycrafter_analysis/figs/spots.png" alt="Spot diagrams about the chief ray: Zemax&#x27;s rays (open circles) and RayCrafter&#x27;s (dots)."></div><figcaption>Spot diagrams about the chief ray: Zemax&#x27;s rays (open circles) and RayCrafter&#x27;s (dots).</figcaption></figure>
+</section>
+
+<section id="plots">
+  <h2>RayCrafter's own plots</h2>
+  <p>What RayCrafter's window and report draw, with Zemax's points over them (open markers).</p>
+  <p>Some rays are stopped. Zemax's RMS spot and RMS wavefront against field count them all the same, so those two plots do not compare like with like where they are.</p>
+  <div class="pair">
+  <figure><div class="plate"><img src="../raycrafter_analysis/figs/stopped_rays.png" alt="The pupil of each field: the rays Zemax lets through and those it stops."></div><figcaption>The pupil of each field: the rays Zemax lets through and those it stops.</figcaption></figure>
+  <figure><div class="plate"><img src="../raycrafter_analysis/figs/height_distortion.png" alt="Distortion against object height."></div><figcaption>Distortion against object height.</figcaption></figure>
+  </div>
+</section>
+
+<section id="lens-data">
+  <h2>Lens data</h2>
+  <p>The radius and thickness in the project file beside the radius Zemax holds, with Zemax's
+  catalogue and index for each glass.</p>
+  <div class="scroll"><table>
+  <thead><tr><th class="num">Zemax #</th><th>Type</th><th class="num">Radius, RayCrafter (mm)</th><th class="num">Radius, Zemax (mm)</th><th class="num">Thickness (mm)</th><th>Glass</th><th class="num">Semi-diameter (mm)</th></tr></thead>
+  <tbody>
+      <tr><td class="num">1</td><td>Standard</td><td class="num">33.34</td><td class="num">33.34</td><td class="num">9</td><td class="mono">N-BAF10 <span class="src">SCHOTT, n = 1.672617</span></td><td class="num">12.7</td></tr>
+      <tr><td class="num">2</td><td>Standard</td><td class="num">-22.28</td><td class="num">-22.28</td><td class="num">2.5</td><td class="mono">SF10 <span class="src">SCHOTT, n = 1.732869</span></td><td class="num">12.7</td></tr>
+      <tr><td class="num">3</td><td>Standard</td><td class="num">-291.07</td><td class="num">-291.07</td><td class="num">0.5</td><td class="mono"></td><td class="num">12.7</td></tr>
+      <tr><td class="num">4</td><td>Standard (stop)</td><td class="num">∞</td><td class="num">∞</td><td class="num">49.5</td><td class="mono"></td><td class="num">4</td></tr>
+  </tbody></table></div>
+</section>
+
+<section id="zemax-run">
+  <h2>How Zemax was run</h2>
+  <p>By <code>make_zemax_reference.py</code>, the same way for every design, on
+  2026-12-03, on <code>objective_at_infinity_AC254-050-A.zmx</code> exactly as
+  exported (0 failed steps). <code>zmx_export.json</code> ties
+  that file to the project, and the run refuses a file that does not fit it. What is asked for, and
+  why: <a href="https://github.com/raycrafter-optical-design/evaluation/blob/main/designs/from_raycrafter/objective_at_infinity_AC254-050-A/zemax_analyses.md">zemax_analyses.md</a>; every file:
+  <a href="https://github.com/raycrafter-optical-design/evaluation/blob/main/designs/from_raycrafter/objective_at_infinity_AC254-050-A/Zemax_reference_output">Zemax_reference_output</a>.</p>
+</section>
+
+<section id="reproduce" style="border-bottom:0">
+  <h2>Reproduce</h2>
+<pre>export UV_PROJECT_ENVIRONMENT=~/uv_venvs/evaluation_mac
+uv run python -m evaluation_tools.from_raycrafter.export_zmx --check objective_at_infinity_AC254-050-A
+uv run python -m evaluation_tools.from_raycrafter.compare_zemax objective_at_infinity_AC254-050-A
+uv run python -m evaluation_tools.build_summary</pre>
+  <p>11 quantities compared.</p>
+</section>
+
+
+<footer>Generated 2026-12-03 by <code>evaluation_tools/pages/raycrafter_page.py</code>. Zemax values come from our own Zemax run in <code>Zemax_reference_output/</code>.</footer>
+</main>
+</div>
+
+
+</body>
+</html>

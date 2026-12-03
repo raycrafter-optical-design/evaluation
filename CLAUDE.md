@@ -20,8 +20,10 @@ Each thing is written once, so that nothing can drift between this repository an
 - **One description per problem:** what was found, with a reproduction and the upstream link, goes
   in `upstream/optiland_issues_found.md`. RayCrafter's `optiland_fix.md` lists only what RayCrafter works
   around, and links here.
-- **The human coder always files reports upstream** (Optiland or any other project: issues, pull requests
-  and comments). Agents search for existing reports and draft the text, but never post it.
+- **Who files reports.** For Optiland, and any other outside project, the human coder files
+  every report (issues, pull requests and comments); agents search for existing reports and draft
+  the text, but never post it. For RayCrafter, agents may file issues and comments themselves,
+  after searching for an existing one, and give the human the link.
 - If we find an issue in Optiland (or other upstreams) that has a fairly easy clear fix, you may
   flag as such and suggest we file a PR. Do not act on this until a plan is confirmed.
 - **Preparing Zemax files** (tilts, pickups, configurations, unfolding) is done here
@@ -172,7 +174,7 @@ by the other person, or by a fresh coding-agent session that did not write the c
 - **Suggest it once.** If the human declines, go ahead without one. Fixes made in answer to a
   review do not need another review: check them yourself (tests, and a before-and-after of the
   verdicts) and say what changed in the pull request.
-- **Every upstream report is still checked before the human coder files it.** Someone who did not
+- **Every Optiland (or other outside) report is still checked before the human coder files it.** Someone who did not
   write it runs the reproduction from scratch, against the released Optiland, and checks that it
   shows what the report says. A wrong report costs us credibility upstream.
 

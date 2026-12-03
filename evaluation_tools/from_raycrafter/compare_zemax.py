@@ -123,17 +123,35 @@ def radius_of(rays: dict[str, np.ndarray]) -> np.ndarray:
 
 
 # -------------------------------------------------------------- the prescription ---
+def element_faces(element: dict) -> list[dict[str, Any]]:
+    """The faces of an element that the project does not list surface by surface.
+
+    A window is a flat plate: its front, its ``thickness_mm`` of ``material``, and its back.
+    Anything else (an aperture, an ideal lens) is one surface.
+    """
+    if element["type"] == "window":
+        return [
+            {
+                "radius_mm": None,
+                "thickness_after_mm": element["thickness_mm"],
+                "material_after": element["material"],
+                "conic": 0.0,
+            },
+            {"radius_mm": None, "thickness_after_mm": 0.0, "material_after": "air", "conic": 0.0},
+        ]
+    return [{"radius_mm": None, "thickness_after_mm": 0.0, "material_after": "air", "conic": 0.0}]
+
+
 def project_surfaces(project: dict) -> list[dict[str, Any]]:
     """The design's surfaces in the order of the light, as the project file holds them.
 
-    A flipped lens is turned round; gaps are between an element's back and the next one's front.
+    A flipped lens is turned round; gaps are between an element's back and the next one's front,
+    in the element's ``medium_after``.
     """
     rows: list[dict[str, Any]] = []
     elements = project["elements"]
     for number, element in enumerate(elements):
-        own = element.get("surfaces") or [
-            {"radius_mm": None, "thickness_after_mm": 0.0, "material_after": "air", "conic": 0.0}
-        ]
+        own = element.get("surfaces") or element_faces(element)
         # An aperture in air has no part, only the diameter of its opening.
         diameter = element.get("part", element)
         diameter = diameter.get("clear_diameter_mm", diameter.get("diameter_mm"))
@@ -148,18 +166,31 @@ def project_surfaces(project: dict) -> list[dict[str, Any]]:
         last = number == len(elements) - 1
         next_z = project["image_z_mm"] if last else elements[number + 1]["front_z_mm"]
         thicknesses.append(next_z - back)
-        materials.append("air")
+        # The medium behind the element (water, a model glass), air unless the design says.
+        materials.append(element.get("medium_after") or "air")
         for radius, thickness, material, conic in zip(radii, thicknesses, materials, conics):
             rows.append(
                 {
                     "radius_mm": radius,
                     "thickness_mm": thickness,
-                    "material": "" if material == "air" else material,
+                    "material": "" if material.lower() == "air" else material,
                     "conic": conic,
                     "semi_diameter_mm": diameter / 2,
                 }
             )
     return rows
+
+
+def glass_names_agree(ours: dict, theirs: dict) -> bool:
+    """Whether a surface's glass has the same name in the project and in Zemax.
+
+    Zemax writes a model glass (water, or one given by its index and Abbe number) as numbers
+    such as ``1.33,55.8``, never the project's name, so for one of those only whether there is
+    a glass at all is checked here; its index is compared in the glass rows.
+    """
+    if theirs.get("material_solve") == "MaterialModel":
+        return bool(ours["material"]) == bool(theirs["material"])
+    return ours["material"] == theirs["material"]
 
 
 def compare_prescription(project: dict, system: dict) -> dict:
@@ -194,7 +225,7 @@ def compare_prescription(project: dict, system: dict) -> dict:
             }
             for row in rows
         ],
-        "glasses_agree": all(r["raycrafter"]["material"] == r["zemax"]["material"] for r in rows),
+        "glasses_agree": all(glass_names_agree(r["raycrafter"], r["zemax"]) for r in rows),
         "curvature_worst_difference_per_mm": max(
             image_difference,
             *(
@@ -263,6 +294,44 @@ def glass_indices(bench: Bench, project: dict, system: dict) -> list[dict[str, A
 
 
 # ------------------------------------------------------------------ one design ---
+def directions_before_image(rays: dict[str, np.ndarray], system: dict) -> np.ndarray:
+    """``(n, 3)``: the unit direction of each of Zemax's rays in the medium in front of the image.
+
+    Zemax gives a ray's direction cosines after the surface it ends on, so at the image they are
+    in the image surface's own material (air in every file so far), after refraction into it.
+    That refraction is undone here, by Snell's law at the image surface (flat, or a sphere of
+    the image's radius; a conic image is taken as its sphere). In water before a flat image in
+    air this makes L and M 1/1.337 of Zemax's, which its own ray heights confirm
+    (immersion_*_into_water). With the same medium on both sides it changes nothing.
+    """
+    # N from L and M, so that the direction is of unit length however Zemax rounded it.
+    along_z = np.sign(rays["N"]) * np.sqrt(1 - rays["L"] ** 2 - rays["M"] ** 2)
+    after = np.column_stack([rays["L"], rays["M"], along_z]).astype(float)
+    ratio = abs(system["surfaces"][-1]["index"]) / image_space_index(system)  # n_after / n_before
+    if ratio == 1.0:
+        return after
+    radius_mm = system["surfaces"][-1]["radius_mm"]
+    normal = np.zeros_like(after)
+    normal[:, 2] = 1.0
+    if radius_mm is not None:  # a sphere whose centre is at z = radius, Z the sag
+        normal = np.column_stack([-rays["X"], -rays["Y"], radius_mm - rays["Z"]]) / radius_mm
+        normal /= np.linalg.norm(normal, axis=1, keepdims=True)
+    cosine_after = np.sum(after * normal, axis=1, keepdims=True)
+    cosine_before = np.sqrt(1 - ratio**2 * (1 - cosine_after**2))
+    return ratio * after + (np.sign(cosine_after) * cosine_before - ratio * cosine_after) * normal
+
+
+def geometric_slopes(rays: dict[str, np.ndarray], system: dict) -> tuple[np.ndarray, np.ndarray]:
+    """dx/dz and dy/dz of Zemax's rays in front of the image (``directions_before_image``)."""
+    direction = directions_before_image(rays, system)
+    return direction[:, 0] / direction[:, 2], direction[:, 1] / direction[:, 2]
+
+
+def image_space_index(system: dict) -> float:
+    """The refractive index Zemax holds in front of the image (a mirror's is -1, so its size)."""
+    return abs(system["surfaces"][-2]["index"])
+
+
 def drawn_rays(spot: Any) -> np.ndarray:
     """``(n, 4)``: x, y (mm), dx/dz, dy/dz at the image of the rays of RayCrafter's spot diagram.
 
@@ -292,6 +361,12 @@ class Comparison:
         self.rays = zemax.rays_by(self.folder / "rays_at_image.csv", "field")
         self.unit = FIELD_UNITS[self.system["field_type"]]
         self.afocal = bool(self.system["afocal_image_space"])
+        if self.afocal and abs(self.system["surfaces"][-1]["index"]) != image_space_index(
+            self.system
+        ):
+            # rays_on_image carries an afocal trace on from the exit pupil by its L/N; which
+            # medium Zemax's L and M are then in has not been checked (see the log).
+            raise ValueError("afocal image space in a medium other than the image surface's")
         self.parity = folds.parity(self.system)  # of Zemax's z at the image
         self.field_values = [row[f"field_y_{self.unit}"] for row in self.numbers]
         self.largest = max(self.field_values)
@@ -350,11 +425,25 @@ class Comparison:
     def first_order(self) -> dict[str, Any]:
         """Focal length and f-number, or the angular magnification of an afocal system."""
         summary, first = self.bench.summary(), self.numbers[0]
-        if self.afocal:
+        # Which row is decided by the design alone, never by what RayCrafter returns: an
+        # afocal system fed beams has an angular magnification; one whose every field is an
+        # object point (an objective) has none. RayCrafter's missing value stays missing.
+        objective = all(field.kind == "object_point" for field in self.bench.fields)
+        if self.afocal and not objective:
+            ours = plain(self.bench.collimation(0).angular_magnification)
             # Zemax's, near the axis: the pupils' sizes (the beam shrinks as the angle grows).
             magnification = first["entrance_pupil_diameter_mm"] / first["exit_pupil_diameter_mm"]
-            ours = self.bench.collimation(0).angular_magnification
-            return {"angular_magnification": {"zemax": magnification, "raycrafter": plain(ours)}}
+            return {"angular_magnification": {"zemax": magnification, "raycrafter": ours}}
+        if self.afocal:
+            # An object at a finite distance, imaged at infinity (an objective): there is no
+            # angular magnification, as no beam comes in. The focal length is the first-order
+            # number of such a system (raycrafter #166).
+            return {
+                "effective_focal_length_mm": {
+                    "zemax": first["effective_focal_length_mm"],
+                    "raycrafter": summary.effective_focal_length_mm,
+                }
+            }
         result = {
             "effective_focal_length_mm": {
                 "zemax": first["effective_focal_length_mm"],
@@ -380,8 +469,8 @@ class Comparison:
         traced = self.rays[number["field"]]
         x, y = rays_on_image(traced, self.afocal)
         their_rings = self.run["settings"]["sampling"]["ray_rings"]
-        slope_x = self.parity * traced["L"] / traced["N"]
-        slope_y = self.parity * traced["M"] / traced["N"]
+        slope_x, slope_y = geometric_slopes(traced, self.system)
+        slope_x, slope_y = self.parity * slope_x, self.parity * slope_y
         pairs = shared_rays(SPOT_RINGS, their_rings)
         pattern_size = 1 + 3 * SPOT_RINGS * (SPOT_RINGS + 1)
         paired = can_pair(

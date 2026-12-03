@@ -1,0 +1,140 @@
+"""Tests for comparing RayCrafter's import of a galvo scan with Zemax's configurations."""
+
+import math
+from types import SimpleNamespace
+
+import pytest
+
+from evaluation_tools.from_zemax import compare_raycrafter
+from evaluation_tools.pages.zemax_run import authored_galvo_rows
+
+
+def stub_bench(
+    beam_angles_deg: list[float], chief_y_mm: list[float], chief_x_mm: list[float] | None = None
+) -> SimpleNamespace:
+    """A bench whose beams are given in no particular order, as RayCrafter may list them."""
+    chief_x_mm = chief_x_mm or [0.0] * len(chief_y_mm)
+    return SimpleNamespace(
+        fields=[SimpleNamespace(angle_deg=angle) for angle in beam_angles_deg],
+        summary=lambda: SimpleNamespace(
+            chief_ray_image_mm=list(zip(chief_x_mm, chief_y_mm)),
+            rms_spot_radius_um=[abs(y) for y in chief_y_mm],  # a number to tell beams apart
+        ),
+        psf=lambda index: SimpleNamespace(rms_wavefront_waves=0.05),
+    )
+
+
+def zemax_configurations(monkeypatch: pytest.MonkeyPatch, rows: list[dict]) -> None:
+    """Have the comparison read these rows as Zemax's ``configurations.csv``."""
+    monkeypatch.setattr(compare_raycrafter.zemax, "read_table", lambda path: rows)
+    monkeypatch.setattr(compare_raycrafter.zemax, "reference_folder", lambda design_dir: design_dir)
+
+
+def configuration(angle: float, chief_y_mm: float, chief_x_mm: float = 0.0) -> dict:
+    """One row of Zemax's ``configurations.csv``: a galvo angle and where its chief ray lands."""
+    return {
+        "galvo_angle_deg": angle,
+        "chief_x_mm": chief_x_mm,
+        "chief_y_mm": chief_y_mm,
+        "rms_spot_centroid_mm": abs(chief_y_mm) / 1000,
+        "rms_wavefront_centroid_waves": 0.05,
+    }
+
+
+def test_each_galvo_angle_is_paired_with_the_beam_in_the_same_order(monkeypatch, tmp_path):
+    # RayCrafter lists its beams in no order; the file repeats one angle (the first is Zemax's).
+    zemax_configurations(
+        monkeypatch,
+        [configuration(7.0, 17.0), configuration(-8.0, -19.4), configuration(8.0, 19.4)]
+        + [configuration(-7.0, -17.0), configuration(7.0, 99.0)],
+    )
+    bench = stub_bench([11.3, -11.3, 9.9, -9.9], [19.4, -19.4, 17.0, -17.0])
+
+    result = compare_raycrafter.compare_authored_galvo(bench, tmp_path)
+
+    positions = [row["chief_position_mm"] for row in result["angles"]]
+    assert [row["galvo_angle_deg"] for row in result["angles"]] == [-8.0, -7.0, 7.0, 8.0]
+    assert all(pair["zemax"] == pair["raycrafter"] for pair in positions)
+
+
+def test_a_scan_turned_the_other_way_is_not_paired_round_to_fit(monkeypatch, tmp_path):
+    # Zemax's galvo at +8 deg sends the beam below the axis, RayCrafter's highest beam above
+    # it. Distances from the axis agree either way, so turning the pairing round would hide it.
+    zemax_configurations(monkeypatch, [configuration(-8.0, 19.4), configuration(8.0, -19.4)])
+    result = compare_raycrafter.compare_authored_galvo(
+        stub_bench([-11.3, 11.3], [-19.4, 19.4]), tmp_path
+    )
+    assert "other side of the axis" in result["not_compared"]
+
+
+def test_a_scan_in_x_is_checked_along_x(monkeypatch, tmp_path):
+    zemax_configurations(
+        monkeypatch, [configuration(-8.0, 1e-13, -19.4), configuration(8.0, -1e-13, 19.4)]
+    )
+    turned = stub_bench([-11.3, 11.3], [0.0, 0.0], [19.4, -19.4])
+    assert "not_compared" in compare_raycrafter.compare_authored_galvo(turned, tmp_path)
+    same = stub_bench([-11.3, 11.3], [0.0, 0.0], [-19.4, 19.4])
+    assert "angles" in compare_raycrafter.compare_authored_galvo(same, tmp_path)
+
+
+def test_a_lost_bow_of_the_scan_line_fails_though_distances_match():
+    # twinkle_scan_lens: Zemax's chief ray at -8 deg lands at x = -1.92 mm, RayCrafter's on the
+    # y axis at the same distance from the axis.
+    distance = math.hypot(1.92, 19.3)
+    angle = {
+        "chief_distance_from_axis_mm": {"raycrafter": distance, "zemax": distance},
+        "chief_position_mm": {"raycrafter": [0.0, -distance], "zemax": [-1.92, -19.3]},
+        "rms_spot_mm": {"raycrafter": 0.01, "zemax": 0.01},
+        "rms_wavefront_waves": {"raycrafter": 0.05, "zemax": 0.05},
+    }
+    rows = authored_galvo_rows(
+        {"as_authored_import_refused": "", "as_authored": {"angles": [angle]}}
+    )
+    results = {row["label"].split(": ")[-1]: row["result"] for row in rows}
+    assert results["distance of the chief ray from the axis"] == "match"
+    assert results["where the chief ray lands (x and y)"] == "fail"
+
+
+def test_a_failure_while_comparing_the_scan_is_a_failing_row(monkeypatch, tmp_path):
+    # Any error in the comparison is recorded, so the rest of the analysis still runs.
+    (tmp_path / "file.zmx").write_text("")
+
+    class LoadingBench:
+        def load_zmx(self, path):
+            return ["a note"]
+
+    def broken(bench, design_dir):
+        raise RuntimeError("no PSF for a tilted beam")
+
+    monkeypatch.setattr(compare_raycrafter, "Bench", lambda empty: LoadingBench())
+    monkeypatch.setattr(compare_raycrafter, "compare_authored_galvo", broken)
+    results = compare_raycrafter.authored_galvo_results(tmp_path)
+    assert results["as_authored_import_refused"] == ""
+    assert "no PSF for a tilted beam" in results["as_authored"]["not_compared"]
+    (row,) = authored_galvo_rows(results)
+    assert row["result"] == "fail"
+
+
+def test_beams_that_cannot_be_paired_are_a_failing_row(monkeypatch, tmp_path):
+    zemax_configurations(monkeypatch, [configuration(-8.0, 19.4), configuration(8.0, -19.4)])
+    result = compare_raycrafter.compare_authored_galvo(stub_bench([1.0], [5.0]), tmp_path)
+    assert "cannot be paired" in result["not_compared"]
+    (row,) = authored_galvo_rows({"as_authored_import_refused": "", "as_authored": result})
+    assert row["result"] == "fail"
+
+
+def test_the_galvo_scan_as_authored_is_scored_and_a_refusal_fails():
+    angle = {
+        "chief_distance_from_axis_mm": {"raycrafter": 1.0, "zemax": 1.0},
+        "rms_spot_mm": {"raycrafter": 0.02, "zemax": 0.01},  # twice Zemax's
+        "rms_wavefront_waves": {"raycrafter": 0.05, "zemax": 0.05},
+    }
+    rows = authored_galvo_rows(
+        {"as_authored_import_refused": "", "as_authored": {"angles": [angle]}}
+    )
+    assert [row["label"].split(":")[0] for row in rows] == ["As authored"] * 3
+    assert [row["result"] for row in rows] == ["match", "fail", "match"]
+
+    (refused,) = authored_galvo_rows({"as_authored_import_refused": "a tilted galvo"})
+    assert refused["result"] == "fail" and refused["difference"] == "refused"
+    assert authored_galvo_rows({}) == []

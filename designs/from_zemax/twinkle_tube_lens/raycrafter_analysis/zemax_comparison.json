@@ -1,8 +1,8 @@
 {
  "versions": {
   "optiland": "0.6.3",
-  "raycrafter": "0.0.9.dev29+gdcd35344d",
-  "raycrafter_commit": "dcd35344dbc743803afd258f0d8aeb1989171a6b"
+  "raycrafter": "0.0.9.dev39+ge04508609",
+  "raycrafter_commit": "e045086093d700e6da6a97e9cc454fa7265f1200"
  },
  "raycrafter_branch": "dev (not the release on PyPI)",
  "import_notes": [
@@ -567,14 +567,160 @@
   ]
  },
  "as_authored_import_refused": "",
+ "as_authored": {
+  "angles": [
+   {
+    "galvo_angle_deg": -2.0,
+    "chief_distance_from_axis_mm": {
+     "zemax": 18.653557395093234,
+     "raycrafter": 18.653557392185885
+    },
+    "chief_position_mm": {
+     "zemax": [
+      -0.46046657877408503,
+      -18.6478731769033
+     ],
+     "raycrafter": [
+      -1.1422009676525938e-15,
+      -18.653557392185885
+     ]
+    },
+    "rms_spot_mm": {
+     "zemax": 0.0056486449160298435,
+     "raycrafter": 0.005644880552156316
+    },
+    "rms_wavefront_waves": {
+     "zemax": 0.007338877863935749,
+     "raycrafter": 0.007284980049185745
+    }
+   },
+   {
+    "galvo_angle_deg": -1.0,
+    "chief_distance_from_axis_mm": {
+     "zemax": 9.344343675784655,
+     "raycrafter": 9.34434367610068
+    },
+    "chief_position_mm": {
+     "zemax": [
+      -0.1153246635205853,
+      -9.343632000092926
+     ],
+     "raycrafter": [
+      -5.721760286534757e-16,
+      -9.34434367610068
+     ]
+    },
+    "rms_spot_mm": {
+     "zemax": 0.001413111029710917,
+     "raycrafter": 0.0014128876444531027
+    },
+    "rms_wavefront_waves": {
+     "zemax": 0.0018402804451072136,
+     "raycrafter": 0.0018337869780377177
+    }
+   },
+   {
+    "galvo_angle_deg": 0.0,
+    "chief_distance_from_axis_mm": {
+     "zemax": 0.0,
+     "raycrafter": 0.0
+    },
+    "chief_position_mm": {
+     "zemax": [
+      0.0,
+      0.0
+     ],
+     "raycrafter": [
+      0.0,
+      0.0
+     ]
+    },
+    "rms_spot_mm": {
+     "zemax": 2.1461465423643483e-05,
+     "raycrafter": 2.1461465422777748e-05
+    },
+    "rms_wavefront_waves": {
+     "zemax": 2.4678068582056707e-05,
+     "raycrafter": 2.4709080291125995e-05
+    }
+   },
+   {
+    "galvo_angle_deg": 1.0,
+    "chief_distance_from_axis_mm": {
+     "zemax": 9.344343675784655,
+     "raycrafter": 9.34434367610068
+    },
+    "chief_position_mm": {
+     "zemax": [
+      -0.1153246635205853,
+      9.343632000092926
+     ],
+     "raycrafter": [
+      5.721760286534757e-16,
+      9.34434367610068
+     ]
+    },
+    "rms_spot_mm": {
+     "zemax": 0.0014131110297107138,
+     "raycrafter": 0.001412887644452938
+    },
+    "rms_wavefront_waves": {
+     "zemax": 0.0018402804422759406,
+     "raycrafter": 0.0018337869786649852
+    }
+   },
+   {
+    "galvo_angle_deg": 2.0,
+    "chief_distance_from_axis_mm": {
+     "zemax": 18.653557395093234,
+     "raycrafter": 18.653557392185885
+    },
+    "chief_position_mm": {
+     "zemax": [
+      -0.46046657877408503,
+      18.6478731769033
+     ],
+     "raycrafter": [
+      1.1422009676525938e-15,
+      18.653557392185885
+     ]
+    },
+    "rms_spot_mm": {
+     "zemax": 0.005648644916029898,
+     "raycrafter": 0.005644880552156504
+    },
+    "rms_wavefront_waves": {
+     "zemax": 0.007338877870558428,
+     "raycrafter": 0.007284980049336875
+    }
+   }
+  ],
+  "import_notes": [
+   "2 lens(es) are not in the catalogue and were named \"Imported lens N\".",
+   "The file's 6 configurations turn the scanning mirror (surface 3) from -2 to 2 degrees; each angle became a field.",
+   "The scanning mirror's beams pivot at the middle of its face; each beam also leaves a little sideways (in x), up to 1.41 degrees about the axis, as the mirror turns about an axis across its tilt; RayCrafter beams tilt in y only, so each keeps its angle to the axis but was turned into y. With round lenses after the mirror, spots, MTF and wavefronts are the same, turned about the axis; image positions (distortion, the bow of the scan line) are not.",
+   "Each beam is 4.39 mm wide in the source plane, so a tilted one is a little narrower across itself in y than the mirror's round beam (up to 0.1% here): its spot and wavefront error come out slightly smaller.",
+   "The scanning mirror is drawn and clips the beams at rest, not turned to each angle.",
+   "The fold mirror at surface 4 has no aperture, only a semi-diameter of 2.195 mm, at which Zemax does not block rays. It is round and was enlarged to 6.6 mm across so that none of the file's own rays is blocked."
+  ]
+ },
  "as_authored_flat_image": {
   "angles": [
    {
     "galvo_angle_deg": 0.0,
-    "equivalent_angle_deg": 0.0,
     "chief_distance_from_axis_mm": {
      "zemax": 0.0,
      "raycrafter": 0.0
+    },
+    "chief_position_mm": {
+     "zemax": [
+      0.0,
+      0.0
+     ],
+     "raycrafter": [
+      0.0,
+      0.0
+     ]
     },
     "rms_spot_mm": {
      "zemax": 2.1461465426786243e-05,
@@ -583,14 +729,24 @@
     "rms_wavefront_waves": {
      "zemax": 2.4678082098340638e-05,
      "raycrafter": 2.4709075116854103e-05
-    }
+    },
+    "equivalent_angle_deg": 0.0
    },
    {
     "galvo_angle_deg": 1.0,
-    "equivalent_angle_deg": 1.414177660951948,
     "chief_distance_from_axis_mm": {
      "zemax": 9.349908071701586,
      "raycrafter": 9.349908071700478
+    },
+    "chief_position_mm": {
+     "zemax": [
+      -0.11539333737388957,
+      9.349195972219226
+     ],
+     "raycrafter": [
+      5.725167496164997e-16,
+      9.349908071700478
+     ]
     },
     "rms_spot_mm": {
      "zemax": 0.00021214384832489577,
@@ -599,14 +755,24 @@
     "rms_wavefront_waves": {
      "zemax": 0.00026612158298971723,
      "raycrafter": 0.0002649189853828425
-    }
+    },
+    "equivalent_angle_deg": 1.414177660951948
    },
    {
     "galvo_angle_deg": 2.0,
-    "equivalent_angle_deg": 2.82813986744283,
     "chief_distance_from_axis_mm": {
      "zemax": 18.698108308582675,
      "raycrafter": 18.698108308581997
+    },
+    "chief_position_mm": {
+     "zemax": [
+      -0.46156632646731266,
+      18.69241051458479
+     ],
+     "raycrafter": [
+      1.1449289245107738e-15,
+      18.698108308581997
+     ]
     },
     "rms_spot_mm": {
      "zemax": 0.0007888576258502718,
@@ -615,7 +781,8 @@
     "rms_wavefront_waves": {
      "zemax": 0.00107329529156987,
      "raycrafter": 0.0010693491694571387
-    }
+    },
+    "equivalent_angle_deg": 2.82813986744283
    }
   ]
  }
