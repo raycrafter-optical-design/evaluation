@@ -186,3 +186,15 @@ light-through share".
 projects are still filed only by the human coder. **Why:** RayCrafter is our own project, so a
 draft-and-hand-over step only slows it; reports to outside projects cost credibility if wrong.
 Rob decided.
+
+## 2026-12-03: A collimated output's Strehl ratio is read at each field's own angle
+**Decision:** RayCrafter's Strehl-against-field sweep is read at the field's angle as RayCrafter
+defines it (`chief_ray_angle_deg`; an object point's chief ray), not at the largest field.
+**Why:** every off-axis field was given the largest field's value; 4f_scan_system's 2.5 deg field
+failed by 0.088 for that alone. At the right angles RayCrafter agrees with Zemax to 0.0033.
+
+## 2026-12-03: f-theta of a collimated output: verdict kept, cause stated
+**Decision:** the f-theta row keeps its verdict; its note gives the cause. **Why:** Zemax uses
+tan(leaving angle) / (m x entering angle), RayCrafter the angle; Zemax's own rays give both
+numbers. Converting one to the other here would hide what a Zemax user sees. Raised as
+raycrafter #211.
