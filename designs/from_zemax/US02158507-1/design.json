@@ -6,12 +6,25 @@
  "wavelengths_um": [
   0.5875618
  ],
- "raycrafter": "dev branch; see the page",
+ "raycrafter": "compared with our Zemax run; spots apart",
  "zemax_version": "OpticStudio (not yet run)",
  "optiland_version": "0.6.3",
  "source": "Reiley's patent-lens collection (MIT licence), via the lens_vault",
  "analysis": "generic",
- "lede": "A two-lens objective with its stop on the front surface and Zemax's real ray aiming on. With the stop at the front, aiming is expected to make no difference (the run checks this): RayCrafter does not fill the stop here and uses the file's entrance pupil as it is (raycrafter #204). Run again with ray aiming off. The stop is the first lens's front surface, so aiming can only confirm the file's pupil.",
+ "lede": "A two-lens objective with its stop on the front surface and Zemax's real ray aiming on, compared with our own Zemax run as written and with ray aiming off (<a href=\"https://github.com/raycrafter-optical-design/raycrafter/issues/204\">raycrafter #204</a>). As expected, aiming makes no difference in Zemax: RMS spot 9.64 and 9.68 µm at 10 degrees. Optiland and RayCrafter place every surface and chief ray as Zemax does, but Optiland's indices of these older Schott glasses (K50, BASF2, BK7) differ from Zemax's by up to 0.00047, and its RMS spot by up to 17 %. RayCrafter's RMS spot is up to 35 % from Zemax's and its focal length 0.07 % long, which a glass difference of the same kind would explain (not checked).",
  "viewer": false,
- "not_working": []
+ "not_working": [
+  {
+   "what": "RayCrafter: RMS spot and ray fan.",
+   "detail": "RMS spot against field up to 35 % from Zemax's (10.07 against 9.64 µm at 10 degrees), the ray fan 1.2 µm apart, the focal length 0.07 % long.",
+   "cause": "Not located. A focal length that differs points to the glass data, as for Optiland, but RayCrafter's indices are not compared here.",
+   "issue": ""
+  },
+  {
+   "what": "Optiland: glass indices and the spots that follow.",
+   "detail": "Indices up to 0.00047 from Zemax's; RMS spot up to 17 %, ray directions 0.00067, OPD 0.03 waves.",
+   "cause": "Optiland's data for these older Schott glasses is not Zemax's catalogue.",
+   "issue": ""
+  }
+ ]
 }

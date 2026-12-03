@@ -30,7 +30,7 @@
 <header class="top">
   <p class="eyebrow">Optiland and RayCrafter (dev) vs Zemax</p>
   <h1>US 5,899,585, example 1 (wide-angle photographic lens, ray aiming real): Optiland and RayCrafter (dev) against Zemax</h1>
-  <p class="lede">A photographic prime to 21.6 mm image height with a floating stop in air behind the sixth lens, and Zemax's real ray aiming on. Checks that RayCrafter's fields fill the stop as real aiming does (raycrafter #204). The file's aperture is Float By Stop Size, so the stop sets the beam and there is no paraxial pupil to disagree about.</p>
+  <p class="lede">A photographic prime to 21.6 mm image height with a floating stop in air behind the sixth lens and Zemax's real ray aiming on, compared with our own Zemax run as written and with ray aiming off (<a href="https://github.com/raycrafter-optical-design/raycrafter/issues/204">raycrafter #204</a>). Neither tool matches Zemax off axis. Optiland reads the floating stop at half its size (issue 16), so its beam is half as wide and nearly every number fails. RayCrafter has Zemax's focal length to 2e-6 and its on-axis spot, but it blocks rays at the drawn edges of five lenses where the file sets no aperture: at 21.6 mm its RMS spot is 120 µm against Zemax's 394 µm (216 µm with aiming off), and its f-number is 2 % high. So this design cannot say whether RayCrafter's filled stop is real aiming.</p>
   <div class="meta">
     <span>optiland <b>0.6.3</b></span>
     <span>RayCrafter dev <b>c57cb19a</b></span>
@@ -43,7 +43,7 @@
   </div>
 </header>
 
-
+<section id="not-working" style="padding-block:1.4rem .4rem;border-bottom:0"><div class="callout"><strong class="h">Not working on this page</strong><ul><li><b>RayCrafter: off-axis spot and wavefront.</b> At 21.6 mm its RMS spot is 120 µm and its RMS wavefront 2.0 waves, against Zemax's 394 µm and 6.85 waves; Zemax with ray aiming off gives 216 µm, so it matches neither. Its field angles also come out 0.008 deg from Zemax's at 21.6 mm. <i>Cause: It blocks rays at the drawn size of five lenses that have no aperture in the file, which Zemax lets through (its import notes say so). Whether its filled stop copies real aiming cannot be told apart from that here (<a href="https://github.com/raycrafter-optical-design/raycrafter/issues/204">raycrafter #204</a>).</i> </li><li><b>RayCrafter: f-number 2 % high.</b> 3.457 against Zemax's 3.389; the focal length matches to 2e-6. <i>Cause: Not located. The file's aperture is Float By Stop Size; RayCrafter set the beam to 10 mm and fills the stop.</i> </li><li><b>Optiland: the floating stop at half its size.</b> Its exit pupil is 8.57 mm across against Zemax's 17.14 mm, so its rays, spots, wavefront and Seidel sums all fail. <i>Cause: Optiland reads a floating stop's semi-diameter as its diameter (issue 16; fixed on Optiland's main branch, not in the release we use).</i> </li></ul></div></section>
 
 <section id="verdict-optiland">
   <h2>Optiland against Zemax</h2>
