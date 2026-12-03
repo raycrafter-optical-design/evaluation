@@ -130,8 +130,9 @@ def meta_html(design: dict, results: dict, run: dict | None) -> str:
         f"Zemax <b>{html.escape(design['zemax_version'])}</b>" + (" (file)" if run else ""),
         f"EPD <b>{results['EPD_mm']:g} mm</b>",
         f"fields <b>{fields}{unit}</b>",
-        "run <b>$GENERATED</b>",
     ]
+    if run and run["when"]:
+        parts.append(f"Zemax run <b>{html.escape(run['when'])}</b>")
     if run:
         versions = run["versions"]
         if "raycrafter_commit" in versions:

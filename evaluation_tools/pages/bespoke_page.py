@@ -139,6 +139,7 @@ def build_design(design_dir: Path, write: bool = True) -> dict:
         .replace("@@RAYCRAFTER_ADJUSTMENTS@@", adjustments)
         .replace("$LENS_ROWS", lens_rows_html(results["lens_table"]))
         .replace("$GENERATED", date.today().isoformat())
+        .replace("$ZEMAX_RUN_WHEN", html.escape(run["when"]) if run else "date not recorded")
         .replace("$VERSIONS", versions_text(design, results, raycrafter))
         .replace("@@CHART_DATA@@", json.dumps(chart_data(results, digitised, raycrafter)))
     )
