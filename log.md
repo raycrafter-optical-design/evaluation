@@ -141,3 +141,18 @@ comparison in its place would have hidden the file as authored.
 ## 2026-12-03: Zemax's pictures of a straight design: side and oblique views only
 **Decision:** a design that is not folded shows Zemax's side and oblique views under RayCrafter's
 ray diagram. **Why:** the end and top views of a system symmetric about its axis add nothing.
+
+## 2026-12-03: Zemax's ray slopes in a medium are made geometric before comparing
+**Decision:** Zemax's L and M at the image are divided by the image-space index before slopes
+are taken. **Why:** Zemax gives optical direction cosines (n times the geometric ones); its own
+ray heights in water give RayCrafter's slope to 2e-7, its L/N is 1.337 times larger.
+
+## 2026-12-03: An objective at infinity is scored by its focal length
+**Decision:** an afocal design whose fields are object points gets a focal-length row, not an
+angular-magnification row. **Why:** no beam comes in, so there is no angular magnification
+(RayCrafter gives NaN); the focal length agrees exactly in both programs.
+
+## 2026-12-03: With Float By Stop Size, Zemax's rim ring is left out of the light-through share
+**Decision:** only for that aperture type. **Why:** the rim is aimed exactly at the stop's edge,
+where rounding decides; with another aperture type a real aperture between the last two rings
+would show only on the rim, so it still counts.

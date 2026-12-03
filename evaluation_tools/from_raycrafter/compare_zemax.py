@@ -282,6 +282,24 @@ def glass_indices(bench: Bench, project: dict, system: dict) -> list[dict[str, A
 
 
 # ------------------------------------------------------------------ one design ---
+def geometric_slopes(rays: dict[str, np.ndarray], index: float) -> tuple[np.ndarray, np.ndarray]:
+    """dx/dz and dy/dz of Zemax's rays in a medium of refractive ``index``.
+
+    Zemax's ray trace gives the optical direction cosines in the image space: L and M are n
+    times the geometric ones (N makes the vector of unit length). In water L/N is then 1.337
+    times the true slope, which Zemax's own ray heights show (immersion_*_into_water). In air
+    (n = 1) this is L/N.
+    """
+    sine_x, sine_y = rays["L"] / index, rays["M"] / index
+    cosine_z = np.sqrt(1 - sine_x**2 - sine_y**2)
+    return sine_x / cosine_z, sine_y / cosine_z
+
+
+def image_space_index(system: dict) -> float:
+    """The refractive index Zemax holds in front of the image (a mirror's is -1, so its size)."""
+    return abs(system["surfaces"][-2]["index"])
+
+
 def drawn_rays(spot: Any) -> np.ndarray:
     """``(n, 4)``: x, y (mm), dx/dz, dy/dz at the image of the rays of RayCrafter's spot diagram.
 
@@ -369,11 +387,21 @@ class Comparison:
     def first_order(self) -> dict[str, Any]:
         """Focal length and f-number, or the angular magnification of an afocal system."""
         summary, first = self.bench.summary(), self.numbers[0]
-        if self.afocal:
+        ours = plain(self.bench.collimation(0).angular_magnification) if self.afocal else None
+        if self.afocal and (ours is not None or self.bench.fields[0].kind != "object_point"):
             # Zemax's, near the axis: the pupils' sizes (the beam shrinks as the angle grows).
             magnification = first["entrance_pupil_diameter_mm"] / first["exit_pupil_diameter_mm"]
-            ours = self.bench.collimation(0).angular_magnification
-            return {"angular_magnification": {"zemax": magnification, "raycrafter": plain(ours)}}
+            return {"angular_magnification": {"zemax": magnification, "raycrafter": ours}}
+        if self.afocal:
+            # An object at a finite distance, imaged at infinity (an objective): there is no
+            # angular magnification, as no beam comes in. The focal length is the first-order
+            # number of such a system (raycrafter #166).
+            return {
+                "effective_focal_length_mm": {
+                    "zemax": first["effective_focal_length_mm"],
+                    "raycrafter": summary.effective_focal_length_mm,
+                }
+            }
         result = {
             "effective_focal_length_mm": {
                 "zemax": first["effective_focal_length_mm"],
@@ -399,8 +427,8 @@ class Comparison:
         traced = self.rays[number["field"]]
         x, y = rays_on_image(traced, self.afocal)
         their_rings = self.run["settings"]["sampling"]["ray_rings"]
-        slope_x = self.parity * traced["L"] / traced["N"]
-        slope_y = self.parity * traced["M"] / traced["N"]
+        slope_x, slope_y = geometric_slopes(traced, image_space_index(self.system))
+        slope_x, slope_y = self.parity * slope_x, self.parity * slope_y
         pairs = shared_rays(SPOT_RINGS, their_rings)
         pattern_size = 1 + 3 * SPOT_RINGS * (SPOT_RINGS + 1)
         paired = can_pair(
@@ -436,6 +464,13 @@ class Comparison:
             "raycrafter_pattern_size": pattern_size,
             "raycrafter_pattern_refitted": bool(spot.pattern_rays_through != len(spot.x)),
         }
+        if self.system["aperture_type"] == "FloatByStopSize":
+            # The pupil is the stop itself, so Zemax's outermost ring is aimed exactly at the
+            # stop's edge, where rounding decides whether a ray gets through. Those rays are
+            # counted apart, so that the share can be scored without them.
+            rim = np.hypot(traced["px"], traced["py"]) > 1 - 1e-9
+            result["light_through"]["zemax_rim_rays_traced"] = int(rim.sum())
+            result["light_through"]["zemax_rim_rays_through"] = int((rim & through(traced)).sum())
         if paired and len(mine):  # a field where no ray gets through in both has none to score
             result["rays_compared"] = len(mine)
             result["ray_position_worst_difference_mm"] = float(position.max())

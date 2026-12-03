@@ -181,3 +181,46 @@ def test_a_window_is_a_plate_with_two_faces():
         (10.0, ""),
     ]
     assert rows[0]["semi_diameter_mm"] == 12.7
+
+
+def test_zemaxs_direction_cosines_in_water_give_the_geometric_slope():
+    # Zemax gives n times the geometric L and M in the image space (immersion_*_into_water).
+    slope, water = 0.0749, 1.3347
+    sine = slope / np.sqrt(1 + slope**2)
+    optical = water * sine
+    rays = {
+        "L": np.array([optical]),
+        "M": np.array([0.0]),
+        "N": np.array([np.sqrt(1 - optical**2)]),
+    }
+    slope_x, slope_y = compare_zemax.geometric_slopes(rays, water)
+    assert slope_x[0] == pytest.approx(slope, abs=1e-12) and slope_y[0] == 0.0
+    in_air = compare_zemax.geometric_slopes(rays, 1.0)[0][0]
+    assert in_air == pytest.approx(rays["L"][0] / rays["N"][0])
+
+
+def afocal_comparison(kind, angular_magnification):
+    comparison = object.__new__(compare_zemax.Comparison)
+    comparison.afocal = True
+    comparison.numbers = [
+        {
+            "effective_focal_length_mm": 50.141,
+            "entrance_pupil_diameter_mm": 8.0,
+            "exit_pupil_diameter_mm": 6.8,
+        }
+    ]
+    comparison.bench = SimpleNamespace(
+        summary=lambda: SimpleNamespace(effective_focal_length_mm=50.141),
+        collimation=lambda index: SimpleNamespace(angular_magnification=angular_magnification),
+        fields=[SimpleNamespace(kind=kind)],
+    )
+    return comparison
+
+
+def test_an_objective_at_infinity_is_compared_by_its_focal_length():
+    # An object point on the focal plane, imaged at infinity: no beam comes in, so there is no
+    # angular magnification (RayCrafter gives NaN); the focal length is compared instead.
+    first = afocal_comparison("object_point", float("nan")).first_order()
+    assert first == {"effective_focal_length_mm": {"zemax": 50.141, "raycrafter": 50.141}}
+    telescope = afocal_comparison("beam", -9.99).first_order()
+    assert telescope["angular_magnification"]["raycrafter"] == -9.99

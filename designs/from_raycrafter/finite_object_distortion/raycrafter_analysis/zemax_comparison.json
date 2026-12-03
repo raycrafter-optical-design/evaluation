@@ -1,8 +1,8 @@
 {
  "versions": {
   "optiland": "0.6.3",
-  "raycrafter": "0.0.9.dev36+g9dc0701d0",
-  "raycrafter_commit": "9dc0701d0bae0554f53e84c02acf5905b6771f73",
+  "raycrafter": "0.0.9.dev39+ge04508609",
+  "raycrafter_commit": "e045086093d700e6da6a97e9cc454fa7265f1200",
   "zospy": "2.2.0",
   "opticstudio": "24.1.3"
  },
@@ -152,7 +152,7 @@
    },
    "rays_compared": 127,
    "ray_position_worst_difference_mm": 1.4572729707356777e-05,
-   "ray_slope_worst_difference": 4.483185942433243e-05,
+   "ray_slope_worst_difference": 4.483185942433937e-05,
    "rms_spot_mm": {
     "zemax": 0.022054603389268356,
     "raycrafter": 0.022050767652618746
@@ -263,7 +263,7 @@
    },
    "rays_compared": 127,
    "ray_position_worst_difference_mm": 2.731541382727798e-05,
-   "ray_slope_worst_difference": 6.27411393060856e-05,
+   "ray_slope_worst_difference": 6.274113930607172e-05,
    "rms_spot_mm": {
     "zemax": 0.02139958943475884,
     "raycrafter": 0.021394815365871366
@@ -374,7 +374,7 @@
    },
    "rays_compared": 127,
    "ray_position_worst_difference_mm": 8.906460345059486e-05,
-   "ray_slope_worst_difference": 0.00014803311188754664,
+   "ray_slope_worst_difference": 0.00014803311188753276,
    "rms_spot_mm": {
     "zemax": 0.019494699089365946,
     "raycrafter": 0.019487384893114513
@@ -482,7 +482,7 @@
    },
    "rays_compared": 127,
    "ray_position_worst_difference_mm": 0.0002036511686451803,
-   "ray_slope_worst_difference": 0.0002563667057963598,
+   "ray_slope_worst_difference": 0.0002563667057963459,
    "rms_spot_mm": {
     "zemax": 0.01658801523340238,
     "raycrafter": 0.016579194206342265
@@ -590,7 +590,7 @@
    },
    "rays_compared": 127,
    "ray_position_worst_difference_mm": 0.00039318888761785686,
-   "ray_slope_worst_difference": 0.0003883134032268837,
+   "ray_slope_worst_difference": 0.0003883134032269392,
    "rms_spot_mm": {
     "zemax": 0.01344128385661324,
     "raycrafter": 0.013445859090668913
@@ -695,7 +695,7 @@
    },
    "rays_compared": 127,
    "ray_position_worst_difference_mm": 0.0006834548119818429,
-   "ray_slope_worst_difference": 0.0005445249794815837,
+   "ray_slope_worst_difference": 0.0005445249794816184,
    "rms_spot_mm": {
     "zemax": 0.01219680262653941,
     "raycrafter": 0.01226908708853853
