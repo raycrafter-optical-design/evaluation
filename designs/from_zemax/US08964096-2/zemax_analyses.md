@@ -39,8 +39,9 @@ RayCrafter's values now (dev, hexapolar pupil, primary wavelength). A pass is ea
 | 16 | 14.532 | 44.1 | 0.682 |
 | 23 | 21.273 | 112.6 | 0.406 |
 
-Optiland with paraxial aiming and the file's own pupil (Zemax's RAIM 0) gives, for comparison,
-chief y 0 / 14.5329 / 21.2776 mm and RMS 6.0 / 6.9 / 9.5 um with nearly all rays through, so
-Zemax run as written is expected to be much better than RayCrafter's filled stop at the edge
-fields. If Zemax's `own_fields` agrees with that and `own_fields_ray_aiming_real` agrees with the
-table, the rule is right.
+Optiland on the file as written (`optiland_analysis/results.json`) gives, for comparison,
+chief y 0 / 14.5329 / 21.2776 mm, RMS 5.37 / 27.9 / 92.2 um and fractions through 1.00 / 0.93 /
+0.75. Its RMS and fraction need not be defined as RayCrafter's above, so they are a rough guide
+only, and do not by themselves say whether Zemax as written is far from a filled stop. The test is Zemax
+itself: if `own_fields_ray_aiming_real` agrees with the table, RayCrafter's rule copies real
+aiming; `own_fields` shows how far that is from the file as written.

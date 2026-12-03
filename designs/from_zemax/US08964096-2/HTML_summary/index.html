@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>US 8,964,096, example 2 (F/1.5 photographic lens, ray aiming off) against Zemax</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@500;600;700&family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="../../../../style.css">
+</head>
+<body>
+<div class="wrap">
+<nav class="rail" aria-label="Contents">
+  <p><a href="../../../../index.html">All designs</a></p>
+  <ol>
+    <li><a href="#layout">System layout</a></li>
+    <li><a href="#stored-semi-diameters">Semi-diameters stored in the file</a></li>
+    <li><a href="#lens-data">Lens data</a></li>
+    <li><a href="#reproduce">Reproduce</a></li>
+  </ol>
+</nav>
+
+<main>
+<header class="top">
+  <p class="eyebrow">Optiland vs Zemax</p>
+  <h1>US 8,964,096, example 2 (F/1.5 photographic lens, ray aiming off): Optiland against Zemax</h1>
+  <p class="lede">An F/1.5 photographic prime to 23 degrees, with its stop in air in the middle and Zemax's ray aiming off, so it aims at the paraxial pupil. Run again with ray aiming real. Tests how far real aiming, which RayCrafter's filled stop copies, is from Zemax's own paraxial aiming (raycrafter #204). The aperture is an image-space F/#, so the pupil is set by the marginal ray, not the stop's drawn size.</p>
+  <div class="meta">
+    <span>optiland <b>0.6.3</b></span>
+    <span>λ <b>0.486133, 0.587562, 0.656273 µm</b></span>
+    <span>Zemax <b>OpticStudio (not yet run)</b></span>
+    <span>EPD <b>1.5 mm</b></span>
+    <span>fields <b>0, 16, 23°</b></span>
+    <span>run <b>2026-12-03</b></span>
+  </div>
+</header>
+
+
+
+
+<section id="layout">
+  <div class="title-row"><h2>System layout</h2></div>
+  <p>Drawn from Optiland's surface positions and rays. Zemax has not been run on this design yet: the comparison with our own Zemax run, and with RayCrafter, comes after it.</p>
+  <figure><div class="plate"><img src="../optiland_analysis/figs/layout.png" alt="Ray paths through the system"></div>
+    <figcaption>Light travels from left to right.</figcaption></figure>
+  <figure><div class="plate"><img src="../optiland_analysis/figs/spots.png" alt="Optiland spot diagrams"></div>
+    <figcaption>Optiland's spot diagrams at the file's own fields.</figcaption></figure>
+</section>
+
+<section id="stored-semi-diameters">
+  <h2>Semi-diameters stored in the file</h2>
+  <p>Zemax stores, for every surface whose semi-diameter is automatic, the largest ray radius it computed. We re-trace the file in Optiland and take the largest local ray radius. Status is computed from the tolerances in <code>comparison.json</code>: match within 0.5%, partial within 5%.</p>
+  <div class="tally"><div><b style="color:var(--ok)">2</b><span>matching</span></div><div><b style="color:var(--warn)">0</b><span>partial</span></div><div><b style="color:var(--bad)">0</b><span>failing</span></div></div>
+  <div class="scroll"><table>
+  <thead><tr><th>Quantity</th><th class="num">Zemax</th><th class="num">Optiland</th><th class="num">Difference</th><th>Result</th></tr></thead>
+  <tbody>
+    <tr><td>Semi-diameter, surface 7 (mm)<span class="src">Zemax: DIAM stored in the .ZMX (computed by Zemax)</span></td><td class="num">11.8209</td><td class="num">11.8209</td><td class="num">0.00%</td><td><span class="chip ok">Match</span></td></tr>
+    <tr><td>Semi-diameter, surface 16 (mm)<span class="src">Zemax: DIAM stored in the .ZMX (computed by Zemax)</span></td><td class="num">21.2815</td><td class="num">21.3556</td><td class="num">0.35%</td><td><span class="chip ok">Match</span></td></tr>
+  </tbody></table></div>
+
+</section>
+
+<section id="lens-data">
+  <h2>Lens data</h2>
+  <p>Prescription as stored in the Zemax file. The Optiland radius is read back from the loaded model, so a difference would show an import error.</p>
+  <div class="scroll"><table>
+  <thead><tr><th class="num">Zemax #</th><th>Comment</th><th>Type</th><th class="num">Radius, Zemax (mm)</th><th class="num">Radius, Optiland (mm)</th><th class="num">Thickness (mm)</th><th>Glass</th><th class="num">Semi-diameter (mm)</th><th class="num">Clear aperture (mm)</th></tr></thead>
+  <tbody>
+      <tr><td class="num">0</td><td></td><td>STANDARD</td><td class="num">∞</td><td class="num">∞</td><td class="num">∞</td><td class="mono"></td><td class="num">0</td><td class="num"></td></tr>
+      <tr><td class="num">1</td><td></td><td>STANDARD</td><td class="num">57.429</td><td class="num">57.429</td><td class="num">5.744</td><td class="mono">LASFN8</td><td class="num">24 (fixed)</td><td class="num">24</td></tr>
+      <tr><td class="num">2</td><td></td><td>STANDARD</td><td class="num">582.707</td><td class="num">582.707</td><td class="num">0.1</td><td class="mono"></td><td class="num">24 (fixed)</td><td class="num">24</td></tr>
+      <tr><td class="num">3</td><td></td><td>STANDARD</td><td class="num">24.497</td><td class="num">24.497</td><td class="num">4.861</td><td class="mono">E-LASFH9</td><td class="num">17.5 (fixed)</td><td class="num">17.5</td></tr>
+      <tr><td class="num">4</td><td></td><td>EVENASPH</td><td class="num">42.17</td><td class="num">42.17</td><td class="num">1.5</td><td class="mono"></td><td class="num">17.5 (fixed)</td><td class="num">17.5</td></tr>
+      <tr><td class="num">5</td><td></td><td>STANDARD</td><td class="num">78.28</td><td class="num">78.28</td><td class="num">1.6</td><td class="mono">H-LAFL5</td><td class="num">17.5 (fixed)</td><td class="num">17.5</td></tr>
+      <tr><td class="num">6</td><td></td><td>STANDARD</td><td class="num">17.331</td><td class="num">17.331</td><td class="num">9.946</td><td class="mono"></td><td class="num">14 (fixed)</td><td class="num">14</td></tr>
+      <tr><td class="num">7</td><td></td><td>STANDARD (stop)</td><td class="num">∞</td><td class="num">∞</td><td class="num">7.607</td><td class="mono"></td><td class="num">11.821</td><td class="num"></td></tr>
+      <tr><td class="num">8</td><td></td><td>STANDARD</td><td class="num">-21.793</td><td class="num">-21.793</td><td class="num">1.8</td><td class="mono">SFL57</td><td class="num">14 (fixed)</td><td class="num">14</td></tr>
+      <tr><td class="num">9</td><td></td><td>STANDARD</td><td class="num">125.879</td><td class="num">125.879</td><td class="num">5.803</td><td class="mono">LASFN8</td><td class="num">16 (fixed)</td><td class="num">16</td></tr>
+      <tr><td class="num">10</td><td></td><td>STANDARD</td><td class="num">-35.453</td><td class="num">-35.453</td><td class="num">0.2</td><td class="mono"></td><td class="num">16 (fixed)</td><td class="num">16</td></tr>
+      <tr><td class="num">11</td><td></td><td>STANDARD</td><td class="num">757.383</td><td class="num">757.383</td><td class="num">4.5</td><td class="mono">TAFD35</td><td class="num">16 (fixed)</td><td class="num">16</td></tr>
+      <tr><td class="num">12</td><td></td><td>EVENASPH</td><td class="num">-87.538</td><td class="num">-87.538</td><td class="num">0.5</td><td class="mono"></td><td class="num">16 (fixed)</td><td class="num">16</td></tr>
+      <tr><td class="num">13</td><td></td><td>STANDARD</td><td class="num">-205.395</td><td class="num">-205.395</td><td class="num">5.445</td><td class="mono">TAFD35</td><td class="num">16 (fixed)</td><td class="num">16</td></tr>
+      <tr><td class="num">14</td><td></td><td>STANDARD</td><td class="num">-30.329</td><td class="num">-30.329</td><td class="num">1</td><td class="mono">J-SF14</td><td class="num">16 (fixed)</td><td class="num">16</td></tr>
+      <tr><td class="num">15</td><td></td><td>STANDARD</td><td class="num">-41.912</td><td class="num">-41.912</td><td class="num">37.1845</td><td class="mono"></td><td class="num">16 (fixed)</td><td class="num">16</td></tr>
+      <tr><td class="num">16</td><td></td><td>STANDARD</td><td class="num">∞</td><td class="num">∞</td><td class="num">0</td><td class="mono"></td><td class="num">21.282</td><td class="num"></td></tr>
+  </tbody></table></div>
+</section>
+
+<section id="reproduce" style="border-bottom:0">
+  <h2>Reproduce</h2>
+<pre>export UV_PROJECT_ENVIRONMENT=~/uv_venvs/evaluation_mac
+uv run python -m evaluation_tools.from_zemax.analyze_zmx designs/from_zemax/US08964096-2
+uv run python -m evaluation_tools.build_summary                    # regenerates all HTML</pre>
+</section>
+
+
+<footer>Generated 2026-12-03 with optiland 0.6.3 by <code>evaluation_tools/pages/generic_page.py</code>. Zemax values come from the <code>.ZMX</code> file and the plots in <code>Authors_reference_output/</code>.</footer>
+</main>
+</div>
+
+
+</body>
+</html>

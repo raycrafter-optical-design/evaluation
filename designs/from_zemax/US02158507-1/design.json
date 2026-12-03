@@ -1,7 +1,7 @@
 {
  "name": "US02158507-1",
  "title": "US 2,158,507 (small objective, stop at the front lens, ray aiming real)",
- "summary": "A two-lens objective with its stop on the front surface and Zemax's real ray aiming on. Aiming makes no difference with the stop at the front: RayCrafter does not fill the stop here and uses the file's entrance pupil as it is (raycrafter #204). Run again with ray aiming off.",
+ "summary": "A two-lens objective with its stop on the front surface and Zemax's real ray aiming on. With the stop at the front, aiming is expected to make no difference (the run checks this): RayCrafter does not fill the stop here and uses the file's entrance pupil as it is (raycrafter #204). Run again with ray aiming off.",
  "zmx": "US02158507-1.zmx",
  "wavelengths_um": [
   0.5875618
@@ -11,7 +11,7 @@
  "optiland_version": "0.6.3",
  "source": "Reiley's patent-lens collection (MIT licence), via the lens_vault",
  "analysis": "generic",
- "lede": "A two-lens objective with its stop on the front surface and Zemax's real ray aiming on. Aiming makes no difference with the stop at the front: RayCrafter does not fill the stop here and uses the file's entrance pupil as it is (raycrafter #204). Run again with ray aiming off. The stop is the first lens's front surface, so aiming can only confirm the file's pupil.",
+ "lede": "A two-lens objective with its stop on the front surface and Zemax's real ray aiming on. With the stop at the front, aiming is expected to make no difference (the run checks this): RayCrafter does not fill the stop here and uses the file's entrance pupil as it is (raycrafter #204). Run again with ray aiming off. The stop is the first lens's front surface, so aiming can only confirm the file's pupil.",
  "viewer": false,
  "not_working": []
 }
