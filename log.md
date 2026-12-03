@@ -215,7 +215,8 @@ Optiland already searches every catalogue. Rejected: editing the file's GCAT lin
 
 ## 2026-12-03: A galvo scan's RMS spot and wavefront come from Zemax's per-angle listings
 **Decision:** for a design compared as authored at its galvo angles, Zemax's RMS spot and RMS
-wavefront are read from each angle's `spot.txt` and `wavefront_map.txt`, not from
+wavefront are read from each angle's `spot.txt` and `wavefront_map_grid.csv` (its RMS with
+piston and tilt removed, the centroid reference of the operand and of RayCrafter), not from
 `configurations.csv`, at the angles where Zemax's apertures stop rays; angles without
 listings are then left out of those rows. Elsewhere `configurations.csv` is kept: a spot
 diagram's own rays are a coarser sample (the scan lens went from 1e-8 to 4 %). **Why:** the

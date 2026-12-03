@@ -713,6 +713,7 @@ def authored_galvo_rows(results: dict) -> list[dict]:
                 f". RayCrafter gives no chief ray at {named} degrees; the difference is over the "
                 "other angles"
             )
+    zemax_run_cases.note_listing_angles(rows, angles)
     return rows
 
 

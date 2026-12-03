@@ -40,7 +40,6 @@ from evaluation_tools.from_zemax.compare_optiland_wavefront import (
     same_ray_opd,
     trace,
     wavefront_strategy,
-    without_piston_and_tilt,
 )
 from evaluation_tools.from_zemax.load_system import load
 from evaluation_tools.from_zemax.make_zemax_reference import FIELD_SCAN_POINTS
@@ -360,7 +359,7 @@ def compare_fields(design_dir: Path, system: str, source: Path, work: Path) -> t
             opd = same_ray_opd(op, hy, traced, strategy=strategy)
             difference = opd - traced["opd"]
             if refusal:  # another reference point: only what is left without piston and tilt
-                difference = without_piston_and_tilt(difference, traced["px"], traced["py"])
+                difference = zemax.without_piston_and_tilt(difference, traced["px"], traced["py"])
             row["opd_worst_difference_waves"] = float(np.max(np.abs(difference)))
             row["rms_wavefront_zemax_waves"] = number["rms_wavefront_centroid_waves"]
             row["rms_wavefront_optiland_opd_waves"] = rms_wavefront(op, hy, strategy=strategy)

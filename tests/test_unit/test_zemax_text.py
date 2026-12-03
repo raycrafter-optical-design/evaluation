@@ -2,6 +2,7 @@
 
 import re
 
+import numpy as np
 import pytest
 
 from evaluation_tools.from_zemax.zemax_text import (
@@ -107,6 +108,21 @@ def test_rms_spot_and_wavefront_are_read_from_zemax_listings(tmp_path):
     assert zemax_reference.spot_rms_mm(spot) == pytest.approx(4.59553363e-5)
     spot.write_text("RMS Spot Radius   :\t  1.5E-02 mm\n", "utf-8")
     assert zemax_reference.spot_rms_mm(spot) == pytest.approx(0.015)
-    wavefront = tmp_path / "wavefront_map.txt"
-    wavefront.write_text("Peak to valley = 0.0169 waves, RMS = 0.0045 waves.\n", "utf-8")
-    assert zemax_reference.wavefront_map_rms_waves(wavefront) == 0.0045
+
+
+def test_wavefront_map_rms_leaves_out_piston_and_tilt(tmp_path):
+    # A checkerboard of +-0.01 waves plus a plane, on a 4 x 4 pupil inside a 6 x 6 grid whose
+    # border is NaN (outside the pupil). The plane is what the map's chief-ray reference keeps
+    # and Zemax's centroid RMS, like RayCrafter's, leaves out: the RMS is the checkerboard's.
+    from evaluation_tools.from_zemax import zemax_reference
+
+    pupil = np.linspace(-1, 1, 4)
+    checkerboard = 0.01 * (-1.0) ** np.add.outer(np.arange(4), np.arange(4))
+    values = np.full((6, 6), np.nan)
+    values[1:5, 1:5] = checkerboard + 0.5 + 0.2 * pupil[None, :] - 0.3 * pupil[:, None]
+    step = 2 / 3
+    header = f"# min_x: {-1 - step}\n# min_y: {-1 - step}\n# dx: {step}\n# dy: {step}\n"
+    rows = "\n".join(",".join(f"{value:.12g}" for value in row) for row in values)
+    path = tmp_path / "wavefront_map_grid.csv"
+    path.write_text(header + rows + "\n", "utf-8")
+    assert zemax_reference.wavefront_map_rms_waves(path) == pytest.approx(0.01, rel=1e-9)

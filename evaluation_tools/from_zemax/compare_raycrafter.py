@@ -615,19 +615,22 @@ def angles_with_stopped_rays(path: Path) -> set[float]:
 
 def with_apertures(row: dict, details: Path) -> None:
     """Zemax's RMS spot and wavefront at a galvo angle where its apertures stop rays, from that
-    angle's own listings.
+    angle's own Spot Diagram and Wavefront Map.
 
     ``configurations.csv`` counts every ray, those the apertures stop as well
     (twinkle_excitation: 270 of 331 at surface 1's 2 mm aperture); ``spot.txt`` and
-    ``wavefront_map.txt`` count only the light that gets through, as RayCrafter does
-    (evaluation #70). Zemax writes them at the detailed angles only; elsewhere its number is
-    left out (NaN), and the row compares the detailed angles.
+    ``wavefront_map_grid.csv`` count only the light that gets through, as RayCrafter does
+    (evaluation #70). The map's RMS is taken with piston and tilt removed, the centroid
+    reference of the operand it stands in for. Zemax makes them at the detailed angles only;
+    elsewhere its number is left out (NaN), and the row compares the detailed angles.
+    ``zemax_from_listings`` tells the page so.
     """
-    spot, wavefront = details / "spot.txt", details / "wavefront_map.txt"
+    spot, wavefront = details / "spot.txt", details / "wavefront_map_grid.csv"
     row["rms_spot_mm"]["zemax"] = zemax.spot_rms_mm(spot) if spot.exists() else math.nan
     row["rms_wavefront_waves"]["zemax"] = (
         zemax.wavefront_map_rms_waves(wavefront) if wavefront.exists() else math.nan
     )
+    row["zemax_from_listings"] = True
 
 
 def compare_galvo(bench: Bench, design_dir: Path) -> dict:
