@@ -1,0 +1,413 @@
+{
+  "system": {
+    "aperture_type": "EntrancePupilDiameter",
+    "aperture_value": 4.0,
+    "afocal_image_space": false,
+    "field_type": "Angle",
+    "fields": [
+      {
+        "x": 0.0,
+        "y": 0.0
+      },
+      {
+        "x": 0.0,
+        "y": 2.5
+      },
+      {
+        "x": 0.0,
+        "y": 5.0
+      }
+    ],
+    "wavelengths_um": [
+      {
+        "wavelength": 0.555,
+        "primary": true
+      }
+    ]
+  },
+  "surfaces": [
+    {
+      "surface": 0,
+      "type": "Standard",
+      "comment": "",
+      "radius_mm": null,
+      "thickness_mm": null,
+      "material": "",
+      "semi_diameter_mm": null,
+      "mechanical_semi_diameter_mm": null,
+      "is_stop": false,
+      "semi_diameter_solve": "Automatic"
+    },
+    {
+      "surface": 1,
+      "type": "Standard",
+      "comment": "",
+      "radius_mm": null,
+      "thickness_mm": 46.21351210013255,
+      "material": "",
+      "semi_diameter_mm": 2.0,
+      "mechanical_semi_diameter_mm": 2.0,
+      "is_stop": true,
+      "semi_diameter_solve": "Automatic"
+    },
+    {
+      "surface": 2,
+      "type": "Standard",
+      "comment": "",
+      "radius_mm": 128.22999999999936,
+      "thickness_mm": 2.5,
+      "material": "SF5",
+      "semi_diameter_mm": 12.7,
+      "mechanical_semi_diameter_mm": 12.7,
+      "is_stop": false,
+      "semi_diameter_solve": "Fixed"
+    },
+    {
+      "surface": 3,
+      "type": "Standard",
+      "comment": "",
+      "radius_mm": 45.70999999999993,
+      "thickness_mm": 4.0,
+      "material": "N-BK7",
+      "semi_diameter_mm": 12.7,
+      "mechanical_semi_diameter_mm": 12.7,
+      "is_stop": false,
+      "semi_diameter_solve": "Fixed"
+    },
+    {
+      "surface": 4,
+      "type": "Standard",
+      "comment": "",
+      "radius_mm": -62.749999999999936,
+      "thickness_mm": 1.0,
+      "material": "",
+      "semi_diameter_mm": 12.7,
+      "mechanical_semi_diameter_mm": 12.7,
+      "is_stop": false,
+      "semi_diameter_solve": "Fixed"
+    },
+    {
+      "surface": 5,
+      "type": "Standard",
+      "comment": "",
+      "radius_mm": 62.749999999999936,
+      "thickness_mm": 4.0,
+      "material": "N-BK7",
+      "semi_diameter_mm": 12.7,
+      "mechanical_semi_diameter_mm": 12.7,
+      "is_stop": false,
+      "semi_diameter_solve": "Fixed"
+    },
+    {
+      "surface": 6,
+      "type": "Standard",
+      "comment": "",
+      "radius_mm": -45.70999999999993,
+      "thickness_mm": 2.5,
+      "material": "SF5",
+      "semi_diameter_mm": 12.7,
+      "mechanical_semi_diameter_mm": 12.7,
+      "is_stop": false,
+      "semi_diameter_solve": "Fixed"
+    },
+    {
+      "surface": 7,
+      "type": "Standard",
+      "comment": "",
+      "radius_mm": -128.22999999999936,
+      "thickness_mm": 287.4855663140584,
+      "material": "",
+      "semi_diameter_mm": 12.7,
+      "mechanical_semi_diameter_mm": 12.7,
+      "is_stop": false,
+      "semi_diameter_solve": "Fixed"
+    },
+    {
+      "surface": 8,
+      "type": "Standard",
+      "comment": "",
+      "radius_mm": 538.0773000407753,
+      "thickness_mm": 6.0,
+      "material": "N-SF2",
+      "semi_diameter_mm": 25.4,
+      "mechanical_semi_diameter_mm": 25.4,
+      "is_stop": false,
+      "semi_diameter_solve": "Fixed"
+    },
+    {
+      "surface": 9,
+      "type": "Standard",
+      "comment": "",
+      "radius_mm": 115.98006560237954,
+      "thickness_mm": 9.3,
+      "material": "N-BK7",
+      "semi_diameter_mm": 25.4,
+      "mechanical_semi_diameter_mm": 25.4,
+      "is_stop": false,
+      "semi_diameter_solve": "Fixed"
+    },
+    {
+      "surface": 10,
+      "type": "Standard",
+      "comment": "",
+      "radius_mm": -131.19796800446684,
+      "thickness_mm": 249.74526964236384,
+      "material": "",
+      "semi_diameter_mm": 25.4,
+      "mechanical_semi_diameter_mm": 25.4,
+      "is_stop": false,
+      "semi_diameter_solve": "Fixed"
+    },
+    {
+      "surface": 11,
+      "type": "Standard",
+      "comment": "",
+      "radius_mm": null,
+      "thickness_mm": null,
+      "material": "",
+      "semi_diameter_mm": 9.899929332610327,
+      "mechanical_semi_diameter_mm": 9.899929332610327,
+      "is_stop": false,
+      "semi_diameter_solve": "Automatic"
+    }
+  ],
+  "effective_focal_length_mm": 219131.0121541515,
+  "image_space_f_number": 54782.75303853788,
+  "working_f_number": 10000.0,
+  "paraxial_magnification": 0.0,
+  "total_track_mm": 612.7443480565548,
+  "ray_heights_at_image": [
+    {
+      "field": 1,
+      "x": 0.0,
+      "y": 0.0,
+      "lower_y_mm": 9.81136569520167,
+      "chief_y_mm": 0.0,
+      "upper_y_mm": -9.81136569520167
+    },
+    {
+      "field": 2,
+      "x": 0.0,
+      "y": 2.5,
+      "lower_y_mm": 9.77611874364056,
+      "chief_y_mm": -0.02134778919811353,
+      "upper_y_mm": -9.828264785167477
+    },
+    {
+      "field": 3,
+      "x": 0.0,
+      "y": 5.0,
+      "lower_y_mm": 9.648562053001907,
+      "chief_y_mm": -0.11719993336408319,
+      "upper_y_mm": -9.899929332610327
+    }
+  ],
+  "variants": {
+    "afocal_image_space": {
+      "system": {
+        "aperture_type": "EntrancePupilDiameter",
+        "aperture_value": 4.0,
+        "afocal_image_space": true,
+        "field_type": "Angle",
+        "fields": [
+          {
+            "x": 0.0,
+            "y": 0.0
+          },
+          {
+            "x": 0.0,
+            "y": 2.5
+          },
+          {
+            "x": 0.0,
+            "y": 5.0
+          }
+        ],
+        "wavelengths_um": [
+          {
+            "wavelength": 0.555,
+            "primary": true
+          }
+        ]
+      },
+      "surfaces": [
+        {
+          "surface": 0,
+          "type": "Standard",
+          "comment": "",
+          "radius_mm": null,
+          "thickness_mm": null,
+          "material": "",
+          "semi_diameter_mm": null,
+          "mechanical_semi_diameter_mm": null,
+          "is_stop": false,
+          "semi_diameter_solve": "Automatic"
+        },
+        {
+          "surface": 1,
+          "type": "Standard",
+          "comment": "",
+          "radius_mm": null,
+          "thickness_mm": 46.21351210013255,
+          "material": "",
+          "semi_diameter_mm": 2.0,
+          "mechanical_semi_diameter_mm": 2.0,
+          "is_stop": true,
+          "semi_diameter_solve": "Automatic"
+        },
+        {
+          "surface": 2,
+          "type": "Standard",
+          "comment": "",
+          "radius_mm": 128.22999999999936,
+          "thickness_mm": 2.5,
+          "material": "SF5",
+          "semi_diameter_mm": 12.7,
+          "mechanical_semi_diameter_mm": 12.7,
+          "is_stop": false,
+          "semi_diameter_solve": "Fixed"
+        },
+        {
+          "surface": 3,
+          "type": "Standard",
+          "comment": "",
+          "radius_mm": 45.70999999999993,
+          "thickness_mm": 4.0,
+          "material": "N-BK7",
+          "semi_diameter_mm": 12.7,
+          "mechanical_semi_diameter_mm": 12.7,
+          "is_stop": false,
+          "semi_diameter_solve": "Fixed"
+        },
+        {
+          "surface": 4,
+          "type": "Standard",
+          "comment": "",
+          "radius_mm": -62.749999999999936,
+          "thickness_mm": 1.0,
+          "material": "",
+          "semi_diameter_mm": 12.7,
+          "mechanical_semi_diameter_mm": 12.7,
+          "is_stop": false,
+          "semi_diameter_solve": "Fixed"
+        },
+        {
+          "surface": 5,
+          "type": "Standard",
+          "comment": "",
+          "radius_mm": 62.749999999999936,
+          "thickness_mm": 4.0,
+          "material": "N-BK7",
+          "semi_diameter_mm": 12.7,
+          "mechanical_semi_diameter_mm": 12.7,
+          "is_stop": false,
+          "semi_diameter_solve": "Fixed"
+        },
+        {
+          "surface": 6,
+          "type": "Standard",
+          "comment": "",
+          "radius_mm": -45.70999999999993,
+          "thickness_mm": 2.5,
+          "material": "SF5",
+          "semi_diameter_mm": 12.7,
+          "mechanical_semi_diameter_mm": 12.7,
+          "is_stop": false,
+          "semi_diameter_solve": "Fixed"
+        },
+        {
+          "surface": 7,
+          "type": "Standard",
+          "comment": "",
+          "radius_mm": -128.22999999999936,
+          "thickness_mm": 287.4855663140584,
+          "material": "",
+          "semi_diameter_mm": 12.7,
+          "mechanical_semi_diameter_mm": 12.7,
+          "is_stop": false,
+          "semi_diameter_solve": "Fixed"
+        },
+        {
+          "surface": 8,
+          "type": "Standard",
+          "comment": "",
+          "radius_mm": 538.0773000407753,
+          "thickness_mm": 6.0,
+          "material": "N-SF2",
+          "semi_diameter_mm": 25.4,
+          "mechanical_semi_diameter_mm": 25.4,
+          "is_stop": false,
+          "semi_diameter_solve": "Fixed"
+        },
+        {
+          "surface": 9,
+          "type": "Standard",
+          "comment": "",
+          "radius_mm": 115.98006560237954,
+          "thickness_mm": 9.3,
+          "material": "N-BK7",
+          "semi_diameter_mm": 25.4,
+          "mechanical_semi_diameter_mm": 25.4,
+          "is_stop": false,
+          "semi_diameter_solve": "Fixed"
+        },
+        {
+          "surface": 10,
+          "type": "Standard",
+          "comment": "",
+          "radius_mm": -131.19796800446684,
+          "thickness_mm": 249.74526964236384,
+          "material": "",
+          "semi_diameter_mm": 25.4,
+          "mechanical_semi_diameter_mm": 25.4,
+          "is_stop": false,
+          "semi_diameter_solve": "Fixed"
+        },
+        {
+          "surface": 11,
+          "type": "Standard",
+          "comment": "",
+          "radius_mm": null,
+          "thickness_mm": null,
+          "material": "",
+          "semi_diameter_mm": 9.899929332610327,
+          "mechanical_semi_diameter_mm": 9.899929332610327,
+          "is_stop": false,
+          "semi_diameter_solve": "Automatic"
+        }
+      ],
+      "effective_focal_length_mm": 219131.0121541515,
+      "image_space_f_number": 54782.75303853788,
+      "working_f_number": 10000.0,
+      "paraxial_magnification": 0.0,
+      "total_track_mm": 612.7443480565548,
+      "ray_heights_at_image": [
+        {
+          "field": 1,
+          "x": 0.0,
+          "y": 0.0,
+          "lower_y_mm": 9.81136569520167,
+          "chief_y_mm": 0.0,
+          "upper_y_mm": -9.81136569520167
+        },
+        {
+          "field": 2,
+          "x": 0.0,
+          "y": 2.5,
+          "lower_y_mm": 9.77611874364056,
+          "chief_y_mm": -0.02134778919811353,
+          "upper_y_mm": -9.828264785167477
+        },
+        {
+          "field": 3,
+          "x": 0.0,
+          "y": 5.0,
+          "lower_y_mm": 9.648562053001907,
+          "chief_y_mm": -0.11719993336408319,
+          "upper_y_mm": -9.899929332610327
+        }
+      ]
+    }
+  },
+  "failed_steps": []
+}

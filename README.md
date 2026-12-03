@@ -48,6 +48,10 @@ upstream/
   sf_glasses/              the patch of the SF5, SF10 and SF11 fix (issue 17; open upstream)
   zemax_evidence/          files as OpticStudio saved them, for the ZMX writer problems
 
+zemax_evidence/
+  raycrafter_124_4f_scan/  Zemax's output that closed raycrafter #124 (afocal grid distortion),
+                           kept from the retired zemax_interop/ folder; not a design, not run
+
 evaluation_tools/
   designs.py               where designs are, by kind
   versions.py              the Optiland and RayCrafter versions that made a result
