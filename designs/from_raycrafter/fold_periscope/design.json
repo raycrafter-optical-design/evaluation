@@ -1,5 +1,6 @@
 {
  "name": "fold_periscope",
+ "group": "folds",
  "title": "Periscope",
  "summary": "Two Thorlabs AC254-100-A with a 4 mm beam at 555 nm, 0 and 2 degrees, and two round 50 mm mirrors forming a periscope.",
  "tests": "RayCrafter's ZMX export of a folded design (coordinate breaks, mirror and outline): Zemax must trace it to the same rays.",

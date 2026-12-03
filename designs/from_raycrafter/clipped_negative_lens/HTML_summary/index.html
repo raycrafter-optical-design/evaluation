@@ -14,9 +14,9 @@
 <nav class="rail" aria-label="Contents">
   <p><a href="../../../../index.html">All designs</a></p>
   <ol>
+    <li><a href="#layout">The design</a></li>
     <li><a href="#tested">What is tested</a></li>
     <li><a href="#verdict">RayCrafter against Zemax</a></li>
-    <li><a href="#layout">The design</a></li>
     <li><a href="#rays">Rays</a></li>
     <li><a href="#plots">The entrance pupil</a></li>
     <li><a href="#lens-data">Lens data</a></li>
@@ -40,6 +40,13 @@
 
 <section style="border-bottom:0;padding-bottom:0"><div class="callout"><strong class="h">Not working on this page</strong><ul><li>Radius of the light at the image: differs by 7.905 %</li><li>RMS spot radius: differs by 7.669 %</li><li>Divergence behind the lens: differs by 7.203 %</li></ul><p>The radius of the light at the image is 8 % small: only 37 of the 127 rays of RayCrafter&#x27;s spot diagram get through, the outermost at 0.50 of the pupil radius, while light gets through to 0.54. The pattern is refitted to the opening only when fewer than 19 rays get through. RMS spot radius (41.4 against 44.8 um) and divergence are 7 to 8 % small too.</p><p>f-number (recorded, not scored): RayCrafter gives that of the light that gets through; Zemax&#x27;s ignores apertures unless the system aperture is Float By Stop Size.</p></div></section>
 
+<section id="layout">
+  <h2>The design</h2>
+  <p>Thorlabs ACN127-020-A (12.7 mm) under a collimated 20 mm beam at 587.6 nm.</p>
+
+  <figure><div class="plate"><img src="../raycrafter_analysis/figs/layout.png" alt="RayCrafter&#x27;s own ray diagram."></div><figcaption>RayCrafter&#x27;s own ray diagram.</figcaption></figure>
+</section>
+
 <section id="tested">
   <h2>What is tested</h2>
   <p>RayCrafter blocks rays outside the clear aperture at every surface, so a negative lens clips more at its back surface than at its front. Which rays does Zemax let through, and what f-number does it report?</p>
@@ -57,6 +64,15 @@
   So a difference may be in the export, in a calculation, or in what a quantity means. Each row is
   the largest difference over every field (0°).</p>
   <div class="tally"><div><b style="color:var(--ok)">6</b><span>matching</span></div><div><b style="color:var(--warn)">0</b><span>partial</span></div><div><b style="color:var(--bad)">3</b><span>failing</span></div></div>
+  <p class="src">Not matching: partial and fail rows.</p>
+  <div class="scroll"><table>
+  <thead><tr><th>Quantity</th><th class="num">Largest difference from Zemax</th><th class="num">Match / partial within</th><th>Result</th></tr></thead>
+  <tbody>
+    <tr><td>Radius of the light at the image<span class="src">Zemax 64.283, RayCrafter 59.201. Zemax: 8911 of 30301 rays get through. RayCrafter: 37 rays of its spot pattern</span></td><td class="num">7.905 %</td><td class="num">1 / 2 %</td><td><span class="chip bad">Fail</span></td></tr>
+    <tr><td>RMS spot radius<span class="src">Zemax 44.816, RayCrafter 41.379. Zemax: 8911 of 30301 rays get through. RayCrafter: 37 rays of its spot pattern</span></td><td class="num">7.669 %</td><td class="num">1 / 2 %</td><td><span class="chip bad">Fail</span></td></tr>
+    <tr><td>Divergence behind the lens<span class="src">Zemax 1.9197e+05, RayCrafter 1.7814e+05. Zemax: 8911 of 30301 rays get through. RayCrafter: 37 rays of its spot pattern</span></td><td class="num">7.203 %</td><td class="num">1 / 2 %</td><td><span class="chip bad">Fail</span></td></tr>
+  </tbody></table></div>
+  <details class="drilldown"><summary>All 9 rows, matches included</summary>
   <div class="scroll"><table>
   <thead><tr><th>Quantity</th><th class="num">Largest difference from Zemax</th><th class="num">Match / partial within</th><th>Result</th></tr></thead>
   <tbody>
@@ -70,14 +86,8 @@
     <tr><td>RMS spot radius<span class="src">Zemax 44.816, RayCrafter 41.379. Zemax: 8911 of 30301 rays get through. RayCrafter: 37 rays of its spot pattern</span></td><td class="num">7.669 %</td><td class="num">1 / 2 %</td><td><span class="chip bad">Fail</span></td></tr>
     <tr><td>Divergence behind the lens<span class="src">Zemax 1.9197e+05, RayCrafter 1.7814e+05. Zemax: 8911 of 30301 rays get through. RayCrafter: 37 rays of its spot pattern</span></td><td class="num">7.203 %</td><td class="num">1 / 2 %</td><td><span class="chip bad">Fail</span></td></tr>
   </tbody></table></div>
+  </details>
   <div class="callout info"><strong class="h">Not compared</strong><p><strong>f-number (recorded, not scored: raycrafter #5)</strong>: RayCrafter f/1.860, of the light that gets through. Zemax: image space f/1.004, working f/1.004, both of the whole 20 mm beam: it ignores apertures. With Float By Stop Size: image space f/1.582, working f/1.576</p></div>
-</section>
-
-<section id="layout">
-  <h2>The design</h2>
-  <p>Thorlabs ACN127-020-A (12.7 mm) under a collimated 20 mm beam at 587.6 nm.</p>
-  <figure><div class="plate"><img src="../raycrafter_analysis/figs/layout.png" alt="RayCrafter's ray diagram"></div>
-    <figcaption>RayCrafter's own ray diagram.</figcaption></figure>
 </section>
 
 <section id="rays">

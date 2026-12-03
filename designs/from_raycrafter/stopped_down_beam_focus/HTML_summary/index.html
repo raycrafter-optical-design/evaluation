@@ -14,8 +14,8 @@
 <nav class="rail" aria-label="Contents">
   <p><a href="../../../../index.html">All designs</a></p>
   <ol>
-    <li><a href="#verdict">RayCrafter against Zemax</a></li>
     <li><a href="#layout">The design</a></li>
+    <li><a href="#verdict">RayCrafter against Zemax</a></li>
     <li><a href="#rays">Rays</a></li>
     <li><a href="#lens-data">Lens data</a></li>
     <li><a href="#zemax-run">How Zemax was run</a></li>
@@ -38,6 +38,13 @@
 
 
 
+<section id="layout">
+  <h2>The design</h2>
+  <p>A 10 mm beam at 555 nm cut to 1.001 mm by an aperture 5 mm in front of an ideal 50 mm lens, with the image plane 10 mm behind the focus. RayCrafter&#x27;s autofocus once sent it 1 mm behind the lens (raycrafter #129).</p>
+
+  <figure><div class="plate"><img src="../raycrafter_analysis/figs/layout.png" alt="RayCrafter&#x27;s own ray diagram."></div><figcaption>RayCrafter&#x27;s own ray diagram.</figcaption></figure>
+</section>
+
 <section id="verdict">
   <h2>RayCrafter against Zemax</h2>
   <div class="callout warn"><strong class="h">This is RayCrafter's development branch</strong>
@@ -49,6 +56,8 @@
   So a difference may be in the export, in a calculation, or in what a quantity means. Each row is
   the largest difference over every field (0°).</p>
   <div class="tally"><div><b style="color:var(--ok)">8</b><span>matching</span></div><div><b style="color:var(--warn)">0</b><span>partial</span></div><div><b style="color:var(--bad)">0</b><span>failing</span></div></div>
+  <p class="src">Every row matches Zemax.</p>
+  <details class="drilldown"><summary>All 8 rows, matches included</summary>
   <div class="scroll"><table>
   <thead><tr><th>Quantity</th><th class="num">Largest difference from Zemax</th><th class="num">Match / partial within</th><th>Result</th></tr></thead>
   <tbody>
@@ -61,14 +70,8 @@
     <tr><td>Divergence behind the lens<span class="src">Zemax 7094.3, RayCrafter 7039.1. Zemax: 331 of 30301 rays get through. RayCrafter: 127 rays of a pattern fitted to the opening</span></td><td class="num">0.7785 %</td><td class="num">1 / 2 %</td><td><span class="chip ok">Match</span></td></tr>
     <tr><td>Autofocus: where the image plane goes<span class="src">Zemax 150, RayCrafter 150. Zemax: where the RMS spot of its rays is smallest</span></td><td class="num">0 mm</td><td class="num">0.0001 / 0.001 mm</td><td><span class="chip ok">Match</span></td></tr>
   </tbody></table></div>
+  </details>
 
-</section>
-
-<section id="layout">
-  <h2>The design</h2>
-  <p>A 10 mm beam at 555 nm cut to 1.001 mm by an aperture 5 mm in front of an ideal 50 mm lens, with the image plane 10 mm behind the focus. RayCrafter&#x27;s autofocus once sent it 1 mm behind the lens (raycrafter #129).</p>
-  <figure><div class="plate"><img src="../raycrafter_analysis/figs/layout.png" alt="RayCrafter's ray diagram"></div>
-    <figcaption>RayCrafter's own ray diagram.</figcaption></figure>
 </section>
 
 <section id="rays">

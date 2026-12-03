@@ -1,5 +1,6 @@
 {
  "name": "cut_cone_object_point",
+ "group": "stops_clipping",
  "title": "Cut-cone object point: MTF",
  "summary": "An object point on axis, and one at 1 mm, each with an object-space NA of 0.04 at 555 nm, imaged by a Thorlabs AC254-100-A 400 mm away. The lens rim passes NA 0.0317, 79 % of the cone's diameter. RayCrafter once gave the MTF the cutoff of the whole cone (raycrafter #142, #174).",
  "raycrafter_project": "cut_cone_object_point.raycrafter",

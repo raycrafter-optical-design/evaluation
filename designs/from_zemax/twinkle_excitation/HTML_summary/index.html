@@ -14,17 +14,17 @@
 <nav class="rail" aria-label="Contents">
   <p><a href="../../../../index.html">All designs</a></p>
   <ol>
+    <li><a href="#layout">System layout</a></li>
     <li><a href="#verdict-optiland">Optiland against Zemax</a></li>
     <li><a href="#verdict-raycrafter">RayCrafter against Zemax</a></li>
-    <li><a href="#zemax-run">How Zemax was run</a></li>
     <li><a href="#optiland-galvo">Optiland: galvo scan</a></li>
     <li><a href="#stored-semi-diameters">Semi-diameters stored in the file</a></li>
     <li><a href="#cmp-scan">Zemax angle scan: PSF width and focus shift</a></li>
-    <li><a href="#layout">System layout</a></li>
     <li><a href="#spots">Spots and scan linearity</a></li>
     <li><a href="#issues">Optiland issues found</a></li>
     <li><a href="#semi-diameters">Semi-diameters, every automatic surface</a></li>
     <li><a href="#lens-data">Lens data</a></li>
+    <li><a href="#zemax-run">How Zemax was run</a></li>
     <li><a href="#reproduce">Reproduce</a></li>
   </ol>
 </nav>
@@ -41,12 +41,26 @@
     <span>Zemax <b>OpticStudio 22.2.1</b> (file)</span>
     <span>EPD <b>4.39 mm</b></span>
     <span>fields <b>0°</b></span>
-    <span>run <b>2026-12-03</b></span>
+    <span>Zemax run <b>2026-12-01</b></span>
     <span>Zemax <b>24.1.3</b> (our run)</span>
   </div>
 </header>
 
 <section id="not-working" style="padding-block:1.4rem .4rem;border-bottom:0"><div class="callout"><strong class="h">Not working on this page</strong><ul><li><b>RayCrafter: the ends of the galvo scan, and its bow.</b> At -10 and +10 degrees no chief ray reaches the image. The chief ray's distance from the axis agrees to about 1 µm, but not its x (the scan line's bow, as on the scan lens page). The RMS spot is 5 % from Zemax's at 10 degrees; the RMS wavefront up to 0.004 waves (0.0114 against 0.0075 at -8 degrees, Zemax's wavefront map with piston and tilt removed). Both are compared at the 11 detailed angles only. <i>Cause: RayCrafter keeps the rims of the 2-inch tube lenses (AC508-750 pair, 25.4 mm), which stop the chief ray at 26.9 mm from the axis; the file sets no aperture there, so Zemax lets it through (<a href="https://github.com/raycrafter-optical-design/raycrafter/issues/214">raycrafter #214</a>, <a href="https://github.com/raycrafter-optical-design/evaluation/issues/70">evaluation #70</a>). The bow: RayCrafter turns each beam into y (<a href="https://github.com/raycrafter-optical-design/raycrafter/issues/210">raycrafter #210</a>).</i> </li><li><b>Wavefront, PSF, Strehl and FWHM.</b> Optiland refuses to compute them on tilted or multi-fold systems, so Zemax's PSF plots cannot be compared. <i>Cause: Optiland's paraxial engine (issue 8; upstream roadmap #865).</i> <span class="src">Upstream: <a href="https://github.com/optiland/optiland/issues/865">#865</a> (roadmap, with our comment), <a href="https://github.com/optiland/optiland/issues/1210">#1210</a>.</span></li><li><b>Optiland's 3D viewer.</b> Shows only the first leg of the path and misplaces elements. <i>Cause: not located (issue 10).</i> <span class="src">Upstream: not yet filed.</span></li><li><b>Galvo angles and tilted surfaces on import.</b> Only configuration 1 loads and the tilted dichroic is ignored unless our workaround rewrites the file first. Anything loading these files without the workaround is silently wrong. <i>Cause: Optiland's Zemax reader silently drops them (issues 5 to 7).</i> <span class="src">Upstream: <a href="https://github.com/optiland/optiland/issues/1247">#1247</a>.</span></li></ul></div></section>
+
+<section id="layout">
+  <div class="title-row"><h2>System layout</h2><span class="chip ok">Works</span></div>
+  <p>Drawn by this repository from Optiland's surface positions, sags and ray coordinates (Optiland's own <code>draw</code> fails on folds, issue 9). Glass is filled between surfaces, thick black lines are mirrors, the brown arrow-line is the ideal objective and the dashed line is the image plane. Everything is projected onto the plane of the folds.</p>
+  <figure><div class="plate"><img src="../optiland_analysis/figs/layout.png" alt="Ray paths projected onto the plane of the system"></div>
+    <figcaption>Source and galvo at top left, relay and scan lens (two doublet groups) down to the first fold, the long leg to the second fold, then the tube-lens pair, the last fold and the dichroic, and the ideal objective (brown) at top right. Galvo angles −10°, 0° and +10°. The authors supplied no Zemax layout of the whole path (only a close-up of the focus), so this is checked against the element order and spacings in the ZMX, not against a Zemax drawing.</figcaption></figure>
+
+  <details style="border-color:var(--rule)">
+    <summary style="color:var(--ink)">Show Optiland's own 3D viewer (incomplete for this system)</summary>
+    <figure><div class="plate"><img src="../optiland_analysis/figs/layout_3d.png" alt="Optiland 3D viewer render showing only the first leg of the ray path"></div>
+      <figcaption>Optiland's VTK viewer. The rays stop at the galvo mirror and some elements are misplaced (issue 8 in <code>upstream/optiland_issues_found.md</code>). The projected layout above, drawn from the same ray coordinates, shows the whole path.</figcaption></figure>
+  </details>
+
+</section>
 
 <section id="verdict-optiland">
   <h2>Optiland against Zemax</h2>
@@ -56,6 +70,13 @@
   24.1.3) over every galvo angle or field of every
   system below.</p>
   <div class="tally"><div><b style="color:var(--ok)">9</b><span>matching</span></div><div><b style="color:var(--warn)">0</b><span>partial</span></div><div><b style="color:var(--bad)">1</b><span>failing</span></div></div>
+  <p class="src">Not matching: partial and fail rows.</p>
+  <div class="scroll"><table>
+  <thead><tr><th>Quantity</th><th class="num">Largest difference from Zemax</th><th class="num">Match / partial within</th><th>Result</th></tr></thead>
+  <tbody>
+    <tr><td>Wavefront with the galvo tilted<span class="src">22 of 22 configurations: UnsupportedParaxialGeometryError (issue 8)</span></td><td class="num">refused</td><td class="num"></td><td><span class="chip bad">Fail</span></td></tr>
+  </tbody></table></div>
+  <details class="drilldown"><summary>All 10 rows, matches included</summary>
   <div class="scroll"><table>
   <thead><tr><th>Quantity</th><th class="num">Largest difference from Zemax</th><th class="num">Match / partial within</th><th>Result</th></tr></thead>
   <tbody>
@@ -70,6 +91,7 @@
     <tr><td>RMS spot through focus, every galvo angle<span class="src">Every ray counted, as in Zemax&#x27;s RMS analyses</span></td><td class="num">9.7e−09 %</td><td class="num">0.1 / 2 %</td><td><span class="chip ok">Match</span></td></tr>
     <tr><td>Best focus, every galvo angle</td><td class="num">0 mm</td><td class="num">0.0001 / 0.001 mm</td><td><span class="chip ok">Match</span></td></tr>
   </tbody></table></div>
+  </details>
 </section>
 
 <section id="verdict-raycrafter">
@@ -78,6 +100,7 @@
   <p>Tested at commit <a href="https://github.com/raycrafter-optical-design/raycrafter/commit/d5d3377b40443593cb14b1a34265eae860570e5e">d5d3377b</a> of <code>dev</code>, not the release on PyPI.</p></div>
   <h3>The file as authored</h3>
   <div class="tally"><div><b style="color:var(--ok)">0</b><span>matching</span></div><div><b style="color:var(--warn)">1</b><span>partial</span></div><div><b style="color:var(--bad)">3</b><span>failing</span></div></div>
+  <p class="src">Not matching: partial and fail rows.</p>
   <div class="scroll"><table>
   <thead><tr><th>Quantity</th><th class="num">Largest difference from Zemax</th><th class="num">Match / partial within</th><th>Result</th></tr></thead>
   <tbody>
@@ -86,22 +109,19 @@
     <tr><td>As authored: galvo scan: RMS spot<span class="src">Zemax&#x27;s Spot Diagram at each angle, as its apertures stop rays there: it counts only the light that gets through, as RayCrafter does, where its RMS operand counts the stopped rays too (evaluation #70). Compared at 11 of 20 angles: Zemax makes it only at the detailed ones</span></td><td class="num">4.647 %</td><td class="num">0.1 / 2 %</td><td><span class="chip bad">Fail</span></td></tr>
     <tr><td>As authored: galvo scan: RMS wavefront<span class="src">Zemax&#x27;s Wavefront Map (piston and tilt removed) at each angle, as its apertures stop rays there: it counts only the light that gets through, as RayCrafter does, where its RMS operand counts the stopped rays too (evaluation #70). Compared at 11 of 20 angles: Zemax makes it only at the detailed ones</span></td><td class="num">0.003978 waves</td><td class="num">0.001 / 0.01 waves</td><td><span class="chip warn">Partial</span></td></tr>
   </tbody></table></div>
+  <details class="drilldown"><summary>All 4 rows, matches included</summary>
+  <div class="scroll"><table>
+  <thead><tr><th>Quantity</th><th class="num">Largest difference from Zemax</th><th class="num">Match / partial within</th><th>Result</th></tr></thead>
+  <tbody>
+    <tr><td>As authored: galvo scan: distance of the chief ray from the axis<span class="src">The file as authored: each galvo angle imported as a beam. RayCrafter gives no chief ray at -10, 10 degrees; the difference is over the other angles</span></td><td class="num">0.000804 mm</td><td class="num">1e−06 / 0.001 mm</td><td><span class="chip bad">Fail</span></td></tr>
+    <tr><td>As authored: galvo scan: where the chief ray lands (x and y)<span class="src">Distance between the two programs&#x27; chief rays on the image. RayCrafter gives no chief ray at -10, 10 degrees; the difference is over the other angles</span></td><td class="num">0.04633 mm</td><td class="num">1e−06 / 0.001 mm</td><td><span class="chip bad">Fail</span></td></tr>
+    <tr><td>As authored: galvo scan: RMS spot<span class="src">Zemax&#x27;s Spot Diagram at each angle, as its apertures stop rays there: it counts only the light that gets through, as RayCrafter does, where its RMS operand counts the stopped rays too (evaluation #70). Compared at 11 of 20 angles: Zemax makes it only at the detailed ones</span></td><td class="num">4.647 %</td><td class="num">0.1 / 2 %</td><td><span class="chip bad">Fail</span></td></tr>
+    <tr><td>As authored: galvo scan: RMS wavefront<span class="src">Zemax&#x27;s Wavefront Map (piston and tilt removed) at each angle, as its apertures stop rays there: it counts only the light that gets through, as RayCrafter does, where its RMS operand counts the stopped rays too (evaluation #70). Compared at 11 of 20 angles: Zemax makes it only at the detailed ones</span></td><td class="num">0.003978 waves</td><td class="num">0.001 / 0.01 waves</td><td><span class="chip warn">Partial</span></td></tr>
+  </tbody></table></div>
+  </details>
 
 
   <details><summary>What RayCrafter said when it imported the file</summary><ul><li>5 lens(es) are not in the catalogue and were named &quot;Imported lens N&quot;.</li><li>Surface 1 (&quot;MEASURED: ~2.0mm beam&quot;) has a 2 mm round aperture in air at or in front of the source plane, narrower than the 4.39 mm beam. It clips the beam as it enters, so the beams were made 2 mm wide, as in Zemax.</li><li>The file&#x27;s 22 configurations turn the scanning mirror (surface 3) from -10 to 10 degrees; each angle became a field.</li><li>The scanning mirror&#x27;s beams pivot at the middle of its face; each beam also leaves a little sideways (in x), up to 7.11 degrees about the axis, as the mirror turns about an axis across its tilt; RayCrafter beams tilt in y only, so each keeps its angle to the axis but was turned into y. But the outline of another fold mirror after the mirror is not round about the axis, so results for the turned beams are approximate.</li><li>The scanning mirror is drawn and clips the beams at rest, not turned to each angle.</li><li>Surface 36 (&quot;Target is 2*2.5mm&quot;) has a 20 mm round aperture in air; it was imported as an aperture 20 mm across, and none of the file&#x27;s rays reach its edge.</li><li>The fold mirror at surface 4 has no aperture, only a semi-diameter of 3.1042 mm, at which Zemax does not block rays. It is round, 6.2084 mm across, which the file&#x27;s rays fit in.</li><li>The file&#x27;s stop is on this fold mirror (surface 21). Its beam is set by an entrance pupil diameter, with every field on axis at infinity and ray aiming off, so the stop&#x27;s place changes no ray; the stop is now on the first surface after the object.</li><li>Surfaces 34 and 35 (&quot;dichroic&quot;): a flat plate 1.1 mm thick, tilted 45 degrees about x and decentred -0.37 mm by SCBD and tilted back. It was imported untilted: the light on it is collimated (marginal rays within 0.031 degrees of the chief ray), so a flat plate adds no aberration (a tilted one would add at most 1.1e-05 waves of astigmatism, at most 49 degrees incidence) and only shifts each beam sideways by 0.365 mm, which RayCrafter does not model; the file&#x27;s own axis leaves its beams 0.78 mm off the axis behind the plate, which is not modelled either.</li></ul></details>
-</section>
-
-<section id="zemax-run">
-  <h2>How Zemax was run</h2>
-  <p>By <code>make_zemax_reference.py</code>, the same way for every design, on 2026-12-01.
-  What is asked for, and which tool each result tests, is in
-  <a href="https://github.com/raycrafter-optical-design/evaluation/blob/main/designs/from_zemax/twinkle_excitation/zemax_analyses.md">zemax_analyses.md</a>; every file is in
-  <a href="https://github.com/raycrafter-optical-design/evaluation/blob/main/designs/from_zemax/twinkle_excitation/Zemax_reference_output">Zemax_reference_output</a>.</p>
-  <div class="scroll"><table>
-  <thead><tr><th>System</th><th>What it is</th><th>Tests</th></tr></thead>
-  <tbody>
-    <tr><td>As authored</td><td>The file untouched, at every galvo angle</td><td>Optiland, RayCrafter</td></tr>
-  </tbody></table></div>
 </section>
 
 <section id="optiland-galvo">
@@ -117,6 +137,8 @@
   <h2>Semi-diameters stored in the file</h2>
   <p>An older check, from the authors' Zemax (22.2.1). Zemax stores, for every surface whose semi-diameter is automatic, the largest ray radius it computed. We re-trace the same file in Optiland (all fields and wavelengths, 40-ring hexapolar pupil) and take the largest local ray radius. Those values come from the file itself, so they are exact Zemax output, not read off a plot. Status is computed from the tolerances in <code>comparison.json</code>: match within 0.5%, partial within 5%.</p>
   <div class="tally"><div><b style="color:var(--ok)">10</b><span>matching</span></div><div><b style="color:var(--warn)">0</b><span>partial</span></div><div><b style="color:var(--bad)">0</b><span>failing</span></div></div>
+    <p class="src">Every row matches Zemax.</p>
+  <details class="drilldown"><summary>All 10 rows, matches included</summary>
   <div class="scroll"><table>
   <thead><tr><th>Quantity</th><th class="num">Zemax</th><th class="num">Optiland</th><th class="num">Difference</th><th>Result</th></tr></thead>
   <tbody>
@@ -131,6 +153,7 @@
     <tr><td>Semi-diameter, surface 38 (mm)<span class="src">Zemax: DIAM stored in the .ZMX (computed by Zemax)</span></td><td class="num">0.1461</td><td class="num">0.1461</td><td class="num">0.00%</td><td><span class="chip ok">Match</span></td></tr>
     <tr><td>Semi-diameter, surface 39 (mm)<span class="src">Zemax: DIAM stored in the .ZMX (computed by Zemax)</span></td><td class="num">0.1404</td><td class="num">0.1404</td><td class="num">0.00%</td><td><span class="chip ok">Match</span></td></tr>
   </tbody></table></div>
+  </details>
 
 </section>
 
@@ -143,20 +166,6 @@
   </div>
   <p>On axis the two-photon radial FWHM is 0.77 µm and the axial FWHM 5.1 µm; both grow to 1.35 and 7.8 µm at ±10°. Focus moves by about ±0.4 µm.</p>
   <div class="callout"><strong class="h">Optiland cannot reproduce this</strong><p>FFT PSF, wavefront and Strehl all raise <code>UnsupportedParaxialGeometryError</code> on this file (issue 8). There is no number to compare. Real rays do give a geometric picture below: the RMS spot radius is 0.05 to 0.33 µm, inside the 0.90 µm Airy radius at every angle, so the design is diffraction-limited on this evidence. That is a prediction to check against the Zemax widths once a PSF can be computed, not a match.</p></div>
-</section>
-
-<section id="layout">
-  <div class="title-row"><h2>System layout</h2><span class="chip ok">Works</span></div>
-  <p>Drawn by this repository from Optiland's surface positions, sags and ray coordinates (Optiland's own <code>draw</code> fails on folds, issue 9). Glass is filled between surfaces, thick black lines are mirrors, the brown arrow-line is the ideal objective and the dashed line is the image plane. Everything is projected onto the plane of the folds.</p>
-  <figure><div class="plate"><img src="../optiland_analysis/figs/layout.png" alt="Ray paths projected onto the plane of the system"></div>
-    <figcaption>Source and galvo at top left, relay and scan lens (two doublet groups) down to the first fold, the long leg to the second fold, then the tube-lens pair, the last fold and the dichroic, and the ideal objective (brown) at top right. Galvo angles −10°, 0° and +10°. The authors supplied no Zemax layout of the whole path (only a close-up of the focus), so this is checked against the element order and spacings in the ZMX, not against a Zemax drawing.</figcaption></figure>
-
-  <details style="border-color:var(--rule)">
-    <summary style="color:var(--ink)">Show Optiland's own 3D viewer (incomplete for this system)</summary>
-    <figure><div class="plate"><img src="../optiland_analysis/figs/layout_3d.png" alt="Optiland 3D viewer render showing only the first leg of the ray path"></div>
-      <figcaption>Optiland's VTK viewer. The rays stop at the galvo mirror and some elements are misplaced (issue 8 in <code>upstream/optiland_issues_found.md</code>). The projected layout above, drawn from the same ray coordinates, shows the whole path.</figcaption></figure>
-  </details>
-
 </section>
 
 <section id="spots">
@@ -237,6 +246,20 @@
       <tr><td class="num">37</td><td></td><td>PARAXIAL</td><td class="num">∞</td><td class="num">∞</td><td class="num">7.2</td><td class="mono"></td><td class="num">10.903</td><td class="num"></td></tr>
       <tr><td class="num">38</td><td></td><td>STANDARD</td><td class="num">∞</td><td class="num">∞</td><td class="num">0.0071</td><td class="mono"></td><td class="num">0.146</td><td class="num"></td></tr>
       <tr><td class="num">39</td><td></td><td>STANDARD</td><td class="num">∞</td><td class="num">∞</td><td class="num">0</td><td class="mono"></td><td class="num">0.14</td><td class="num"></td></tr>
+  </tbody></table></div>
+</section>
+
+<section id="zemax-run">
+  <h2>How Zemax was run</h2>
+  <p>By <code>make_zemax_reference.py</code>, the same way for every design, on
+  2026-12-01.
+  What is asked for, and which tool each result tests, is in
+  <a href="https://github.com/raycrafter-optical-design/evaluation/blob/main/designs/from_zemax/twinkle_excitation/zemax_analyses.md">zemax_analyses.md</a>; every file is in
+  <a href="https://github.com/raycrafter-optical-design/evaluation/blob/main/designs/from_zemax/twinkle_excitation/Zemax_reference_output">Zemax_reference_output</a>.</p>
+  <div class="scroll"><table>
+  <thead><tr><th>System</th><th>What it is</th><th>Tests</th></tr></thead>
+  <tbody>
+    <tr><td>As authored</td><td>The file untouched, at every galvo angle</td><td>Optiland, RayCrafter</td></tr>
   </tbody></table></div>
 </section>
 

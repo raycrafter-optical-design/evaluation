@@ -14,9 +14,9 @@
 <nav class="rail" aria-label="Contents">
   <p><a href="../../../../index.html">All designs</a></p>
   <ol>
+    <li><a href="#layout">The design</a></li>
     <li><a href="#tested">What is tested</a></li>
     <li><a href="#verdict">RayCrafter against Zemax</a></li>
-    <li><a href="#layout">The design</a></li>
     <li><a href="#rays">Rays</a></li>
     <li><a href="#plots">RayCrafter's own plots</a></li>
     <li><a href="#lens-data">Lens data</a></li>
@@ -40,6 +40,13 @@
 
 <section style="border-bottom:0;padding-bottom:0"><div class="callout"><strong class="h">Not working on this page</strong><ul><li>RMS wavefront against field: differs by 0.6569 waves</li><li>Field curvature: differs by 9.265 mm</li></ul><p>RMS wavefront of a strongly aberrated image: RayCrafter compares plane waves at the chief ray&#x27;s image point (a reference sphere of infinite radius), Zemax uses a sphere at the exit pupil. The two agree near focus and part as the aberration grows. The same system measured on a sphere at the exit pupil (with Optiland) gives Zemax&#x27;s number on the axis.</p></div></section>
 
+<section id="layout">
+  <h2>The design</h2>
+  <p>Thorlabs AL7560, with high-order terms below 1e-16, turned round, under a collimated 30 mm beam at 587.6 nm, 0 and 1 degree, image at RayCrafter&#x27;s autofocus.</p>
+
+  <figure><div class="plate"><img src="../raycrafter_analysis/figs/layout.png" alt="RayCrafter&#x27;s own ray diagram."></div><figcaption>RayCrafter&#x27;s own ray diagram.</figcaption></figure>
+</section>
+
 <section id="tested">
   <h2>What is tested</h2>
   <p>RayCrafter&#x27;s ZMX export of an asphere (it writes the PARM lines itself), and the rays through it traced by both programs. Turned round, so the radius and every coefficient change sign, and the spherical aberration is large: no wave-based quantity is asked for. The RMS spot radius also re-checks the fix of #170.</p>
@@ -57,6 +64,14 @@
   So a difference may be in the export, in a calculation, or in what a quantity means. Each row is
   the largest difference over every field (0°, 1°).</p>
   <div class="tally"><div><b style="color:var(--ok)">17</b><span>matching</span></div><div><b style="color:var(--warn)">0</b><span>partial</span></div><div><b style="color:var(--bad)">2</b><span>failing</span></div></div>
+  <p class="src">Not matching: partial and fail rows.</p>
+  <div class="scroll"><table>
+  <thead><tr><th>Quantity</th><th class="num">Largest difference from Zemax</th><th class="num">Match / partial within</th><th>Result</th></tr></thead>
+  <tbody>
+    <tr><td>RMS wavefront against field<span class="src">Piston and tilt removed; at the largest field, Zemax 56.65 and RayCrafter 57.3 waves</span></td><td class="num">0.6569 waves</td><td class="num">0.001 / 0.01 waves</td><td><span class="chip bad">Fail</span></td></tr>
+    <tr><td>Field curvature<span class="src">RayCrafter takes the best focus of a whole fan, Zemax that of rays near the chief ray, so they differ with spherical aberration</span></td><td class="num">9.265 mm</td><td class="num">0.01 / 0.1 mm</td><td><span class="chip bad">Fail</span></td></tr>
+  </tbody></table></div>
+  <details class="drilldown"><summary>All 19 rows, matches included</summary>
   <div class="scroll"><table>
   <thead><tr><th>Quantity</th><th class="num">Largest difference from Zemax</th><th class="num">Match / partial within</th><th>Result</th></tr></thead>
   <tbody>
@@ -80,14 +95,8 @@
     <tr><td>Field curvature, change from the axis<span class="src">At 0, 1°, the angles RayCrafter plots</span></td><td class="num">0.001536 mm</td><td class="num">0.01 / 0.1 mm</td><td><span class="chip ok">Match</span></td></tr>
     <tr><td>Field curvature<span class="src">RayCrafter takes the best focus of a whole fan, Zemax that of rays near the chief ray, so they differ with spherical aberration</span></td><td class="num">9.265 mm</td><td class="num">0.01 / 0.1 mm</td><td><span class="chip bad">Fail</span></td></tr>
   </tbody></table></div>
+  </details>
 
-</section>
-
-<section id="layout">
-  <h2>The design</h2>
-  <p>Thorlabs AL7560, with high-order terms below 1e-16, turned round, under a collimated 30 mm beam at 587.6 nm, 0 and 1 degree, image at RayCrafter&#x27;s autofocus.</p>
-  <figure><div class="plate"><img src="../raycrafter_analysis/figs/layout.png" alt="RayCrafter's ray diagram"></div>
-    <figcaption>RayCrafter's own ray diagram.</figcaption></figure>
 </section>
 
 <section id="rays">

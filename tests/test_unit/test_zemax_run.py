@@ -27,7 +27,11 @@ def test_table_has_every_row_and_its_status():
     ]
     page = zemax_run.table_html(rows)
     assert "good &lt;one&gt;" in page and "a note" in page
-    assert page.count("<tr><td>") == 2
+    # The fail row is shown outside the drill-down; the drill-down holds every row.
+    visible, drill_down = page.split("<details", 1)
+    assert "bad" in visible and "good" not in visible.split("Not matching")[1]
+    assert drill_down.count("<tr><td>") == 2
+    assert page.count("<tr><td>") == 3
     assert ">Match</span>" in page and ">Fail</span>" in page
     assert "0.1 / 1 mm" in page
 

@@ -1,5 +1,6 @@
 {
  "name": "finite_object_distortion",
+ "group": "finite_objects",
  "title": "Distortion of a finite object",
  "summary": "Two Thorlabs achromats imaging a finite object 95 mm away (object-space NA 0.05, 555 nm), object heights 0 to 5 mm.",
  "tests": "The distortion of a finite object, where RayCrafter and Optiland's default (f-tan) disagree by almost a factor of two. Chief-ray heights, the distortion curve and the grid.",

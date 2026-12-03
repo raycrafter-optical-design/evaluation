@@ -14,9 +14,9 @@
 <nav class="rail" aria-label="Contents">
   <p><a href="../../../../index.html">All designs</a></p>
   <ol>
+    <li><a href="#layout">The design</a></li>
     <li><a href="#tested">What is tested</a></li>
     <li><a href="#verdict">RayCrafter against Zemax</a></li>
-    <li><a href="#layout">The design</a></li>
     <li><a href="#rays">Rays</a></li>
     <li><a href="#plots">RayCrafter's own plots</a></li>
     <li><a href="#folded-layout">The folded layout</a></li>
@@ -41,6 +41,13 @@
 
 <section style="border-bottom:0;padding-bottom:0"><div class="callout"><strong class="h">Not working on this page</strong><ul><li>Strehl ratio, every field: differs by 0.03283</li><li>MTF (one wavelength), every field: differs by 0.06073</li><li>MTF (all wavelengths), every field: differs by 0.06073</li><li>Field curvature, change from the axis: differs by 2.512 mm</li><li>Field curvature: differs by 2.186 mm</li></ul><p>Where the mirror clips a field, RayCrafter&#x27;s MTF (the same calculation for one wavelength and for all since raycrafter #174) and, with the small mirror, its Strehl ratio part from Zemax&#x27;s. The cause is not yet established (compare #198).</p><p>Field curvature where rays are stopped: RayCrafter takes the best focus of the rays that get through, Zemax of rays near the chief ray, whatever stops the others.</p></div></section>
 
+<section id="layout">
+  <h2>The design</h2>
+  <p>Two Thorlabs AC254-100-A with a 4 mm beam at 555 nm, 0 and 2 degrees, and an elliptical mirror too small for the 2 degree beam.</p>
+  <figure><div class="plate"><img src="../Zemax_layouts/view_x0_y0.png" alt="Zemax: seen from the side (z right, y up)."></div><figcaption>Zemax: seen from the side (z right, y up).</figcaption></figure>
+  <figure><div class="plate"><img src="../raycrafter_analysis/figs/layout.png" alt="RayCrafter&#x27;s own ray diagram."></div><figcaption>RayCrafter&#x27;s own ray diagram.</figcaption></figure>
+</section>
+
 <section id="tested">
   <h2>What is tested</h2>
   <p>RayCrafter&#x27;s ZMX export of a folded design (coordinate breaks, mirror and outline): Zemax must trace it to the same rays. Here the mirror blocks part of one beam: the same rays must get through.</p>
@@ -58,6 +65,17 @@
   So a difference may be in the export, in a calculation, or in what a quantity means. Each row is
   the largest difference over every field (0°, 2°).</p>
   <div class="tally"><div><b style="color:var(--ok)">21</b><span>matching</span></div><div><b style="color:var(--warn)">0</b><span>partial</span></div><div><b style="color:var(--bad)">5</b><span>failing</span></div></div>
+  <p class="src">Not matching: partial and fail rows.</p>
+  <div class="scroll"><table>
+  <thead><tr><th>Quantity</th><th class="num">Largest difference from Zemax</th><th class="num">Match / partial within</th><th>Result</th></tr></thead>
+  <tbody>
+    <tr><td>Strehl ratio, every field<span class="src">Against Zemax&#x27;s Huygens PSF, which prints three decimals.</span></td><td class="num">0.03283</td><td class="num">0.005 / 0.02</td><td><span class="chip bad">Fail</span></td></tr>
+    <tr><td>MTF (one wavelength), every field<span class="src">At RayCrafter&#x27;s own frequencies.</span></td><td class="num">0.06073</td><td class="num">0.005 / 0.02</td><td><span class="chip bad">Fail</span></td></tr>
+    <tr><td>MTF (all wavelengths), every field<span class="src">At RayCrafter&#x27;s own frequencies.</span></td><td class="num">0.06073</td><td class="num">0.005 / 0.02</td><td><span class="chip bad">Fail</span></td></tr>
+    <tr><td>Field curvature, change from the axis<span class="src">At 0, 1, 2°, the angles RayCrafter plots</span></td><td class="num">2.512 mm</td><td class="num">0.01 / 0.1 mm</td><td><span class="chip bad">Fail</span></td></tr>
+    <tr><td>Field curvature<span class="src">RayCrafter takes the best focus of a whole fan, Zemax that of rays near the chief ray, so they differ with spherical aberration. Where rays are stopped, RayCrafter&#x27;s fan loses them; Zemax&#x27;s rays near the chief ray do not see apertures</span></td><td class="num">2.186 mm</td><td class="num">0.01 / 0.1 mm</td><td><span class="chip bad">Fail</span></td></tr>
+  </tbody></table></div>
+  <details class="drilldown"><summary>All 26 rows, matches included</summary>
   <div class="scroll"><table>
   <thead><tr><th>Quantity</th><th class="num">Largest difference from Zemax</th><th class="num">Match / partial within</th><th>Result</th></tr></thead>
   <tbody>
@@ -88,14 +106,8 @@
     <tr><td>Field curvature, change from the axis<span class="src">At 0, 1, 2°, the angles RayCrafter plots</span></td><td class="num">2.512 mm</td><td class="num">0.01 / 0.1 mm</td><td><span class="chip bad">Fail</span></td></tr>
     <tr><td>Field curvature<span class="src">RayCrafter takes the best focus of a whole fan, Zemax that of rays near the chief ray, so they differ with spherical aberration. Where rays are stopped, RayCrafter&#x27;s fan loses them; Zemax&#x27;s rays near the chief ray do not see apertures</span></td><td class="num">2.186 mm</td><td class="num">0.01 / 0.1 mm</td><td><span class="chip bad">Fail</span></td></tr>
   </tbody></table></div>
+  </details>
   <div class="callout info"><strong class="h">Not compared</strong><p><strong>RMS spot against field</strong>: Some rays are stopped, and Zemax&#x27;s RMS operands count them all the same, so there is no number of Zemax&#x27;s to compare with</p><p><strong>RMS wavefront against field</strong>: Some rays are stopped, and Zemax&#x27;s RMS operands count them all the same, so there is no number of Zemax&#x27;s to compare with</p></div>
-</section>
-
-<section id="layout">
-  <h2>The design</h2>
-  <p>Two Thorlabs AC254-100-A with a 4 mm beam at 555 nm, 0 and 2 degrees, and an elliptical mirror too small for the 2 degree beam.</p>
-  <figure><div class="plate"><img src="../raycrafter_analysis/figs/layout.png" alt="RayCrafter's ray diagram"></div>
-    <figcaption>RayCrafter's own ray diagram.</figcaption></figure>
 </section>
 
 <section id="rays">

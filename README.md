@@ -92,6 +92,7 @@ evaluation_tools/
                            raycrafter_curved.py (RayCrafter failing on a curved image),
                            raycrafter_page.py, raycrafter_sections.py, cut_beam_rows.py,
                            landing.py, redirects.py, upstream_links.py,
+                           design_layout.py (moves a page's layout section to its top),
                            page_wrapper.html
 
 designs/from_zemax/<name>/

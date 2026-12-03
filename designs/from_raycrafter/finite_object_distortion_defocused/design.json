@@ -1,5 +1,6 @@
 {
  "name": "finite_object_distortion_defocused",
+ "group": "finite_objects",
  "title": "Distortion of a finite object, defocused",
  "summary": "The finite-object system with the image 53.9 mm behind the last lens, 10 mm from the earlier design.",
  "tests": "RayCrafter's undistorted reference. If it used the paraxial magnification, a defocused image would show about +13 % distortion.",

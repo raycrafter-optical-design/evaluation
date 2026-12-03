@@ -59,6 +59,34 @@ def not_working_html(design: dict, rows: list[dict]) -> str:
     )
 
 
+def zemax_side_view_html(design_dir: Path) -> str:
+    """Zemax's picture of the exported design seen from the side; "" if none of the present export
+    is saved (see ``layouts_problem``)."""
+    layouts = zemax_layouts(design_dir)
+    name = "view_x0_y0"
+    if layouts is None or name not in layouts.get("views_saved", VIEW_CAPTIONS):
+        return ""
+    if not (design_dir / LAYOUTS_FOLDER / f"{name}.png").is_file():
+        return ""
+    return figure_html(LAYOUTS_FOLDER, f"{name}.png", VIEW_CAPTIONS[name])
+
+
+def design_layout_html(design_dir: Path, design: dict, results: dict) -> str:
+    """The top of a page made in RayCrafter: Zemax's side view of the exported design, above
+    RayCrafter's own ray diagram of it, so the reader sees what is tested before the verdict."""
+    ours = figure_html(
+        "raycrafter_analysis", results["figs"]["layout"], "RayCrafter's own ray diagram."
+    )
+    return f"""<section id="layout">
+  <h2>The design</h2>
+  <p>{html.escape(design["summary"])}</p>
+{zemax_side_view_html(design_dir)}
+{ours}
+</section>
+
+"""
+
+
 # The views worth showing of a design that is not folded: from the end and from above, a
 # system that is the same all round its axis gives circles, or the side view again.
 STRAIGHT_VIEWS = ("view_x0_y0", "view_oblique")

@@ -19,10 +19,12 @@ from evaluation_tools.pages.comparison import (
     format_value,
     tallies_html,
     tally_counts,
+    template_verdicts_drilldown,
     verdict_head_html,
     verdict_rows_html,
     verdicts,
 )
+from evaluation_tools.pages.design_layout import move_layout_first, move_section_before
 from evaluation_tools.pages.output import write_page
 from evaluation_tools.pages.upstream_links import link_upstream_issues
 
@@ -129,7 +131,10 @@ def build_design(design_dir: Path, write: bool = True) -> dict:
             entry["raycrafter_rows"] = run["raycrafter_rows"]
     if not write:
         return entry
-    template = (design_dir / "HTML_summary" / "template.html").read_text(encoding="utf-8")
+    template = move_layout_first(
+        (design_dir / "HTML_summary" / "template.html").read_text(encoding="utf-8")
+    )
+    template = template_verdicts_drilldown(template, rows)
     page = (
         template.replace("@@ZEMAX_RUN@@", run["html"] if run else "")
         .replace("@@TITLE@@", html.escape(design["name"]))
@@ -139,9 +144,10 @@ def build_design(design_dir: Path, write: bool = True) -> dict:
         .replace("@@RAYCRAFTER_ADJUSTMENTS@@", adjustments)
         .replace("$LENS_ROWS", lens_rows_html(results["lens_table"]))
         .replace("$GENERATED", date.today().isoformat())
+        .replace("$ZEMAX_RUN_WHEN", html.escape(run["when"]) if run else "date not recorded")
         .replace("$VERSIONS", versions_text(design, results, raycrafter))
         .replace("@@CHART_DATA@@", json.dumps(chart_data(results, digitised, raycrafter)))
     )
-    page = link_upstream_issues(page)
+    page = move_section_before(link_upstream_issues(page), "zemax-run", "reproduce")
     write_page((design_dir / "HTML_summary" / "index.html"), page)
     return entry

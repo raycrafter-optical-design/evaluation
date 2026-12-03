@@ -22,6 +22,7 @@ from evaluation_tools.pages import raycrafter_curved, tolerances, zemax_run_case
 from evaluation_tools.pages.comparison import (
     STATUS_CLASS,
     STATUS_LABEL,
+    drilldown_html,
     tally_counts,
     tally_html,
     verdicts,
@@ -803,7 +804,14 @@ def vignetting_row(vignetting: dict) -> dict:
 
 # ------------------------------------------------------------------------- HTML ---
 def table_html(rows: list[dict]) -> str:
-    """A tool's tally and verdict table."""
+    """A tool's tally, then its verdict table: the rows that do not match, then every row in a
+    drill-down (see ``comparison.drilldown_html``)."""
+    tally = f'  <div class="tally">{tally_html(tally_counts(rows))}</div>\n'
+    return tally + drilldown_html(verdict_table_of, rows)
+
+
+def verdict_table_of(rows: list[dict]) -> str:
+    """The verdict table of some rows of a tool's comparison with our own Zemax run."""
     lines = []
     for entry in rows:
         note = f'<span class="src">{html.escape(entry["note"])}</span>' if entry["note"] else ""
@@ -817,7 +825,6 @@ def table_html(rows: list[dict]) -> str:
             f"{html.escape(entry['tolerance'])}</td><td>{chip}</td></tr>"
         )
     return (
-        f'  <div class="tally">{tally_html(tally_counts(rows))}</div>\n'
         '  <div class="scroll"><table>\n  <thead><tr><th>Quantity</th>'
         '<th class="num">Largest difference from Zemax</th>'
         '<th class="num">Match / partial within</th><th>Result</th></tr></thead>\n  <tbody>\n'
@@ -1012,6 +1019,16 @@ def raycrafter_html(
     )
 
 
+def run_when(design_dir: Path) -> str:
+    """When Zemax was run on a design, from its ``run.json``: the date, and the time where the
+    record has one (runs made before the time was recorded have the date only); "" if none."""
+    path = design_dir / "Zemax_reference_output" / "run.json"
+    if not path.exists():
+        return ""
+    record = load_json(path)
+    return f"{record['date']} {record['time']}" if "time" in record else record["date"]
+
+
 def build(design_dir: Path) -> dict | None:
     """The block of a page, and the counts for the landing page; None if there is no Zemax run.
 
@@ -1036,6 +1053,7 @@ def build(design_dir: Path) -> dict | None:
     systems = [s for s in shown if s in optiland]
     compared = raycrafter or {}
     folder = f"{REPOSITORY}/designs/from_zemax/{design_dir.name}"
+    when = run_when(design_dir) or optiland["zemax_run"]
     system = next((s for s in ("field_sweep_flat_image", "own_fields") if s in compared), "")
     body = f"""<section id="verdict-optiland">
   <h2>Optiland against Zemax</h2>
@@ -1051,7 +1069,8 @@ def build(design_dir: Path) -> dict | None:
 
 <section id="zemax-run">
   <h2>How Zemax was run</h2>
-  <p>By <code>make_zemax_reference.py</code>, the same way for every design, on {optiland["zemax_run"]}.
+  <p>By <code>make_zemax_reference.py</code>, the same way for every design, on
+  {when}.
   What is asked for, and which tool each result tests, is in
   <a href="{folder}/zemax_analyses.md">zemax_analyses.md</a>; every file is in
   <a href="{folder}/Zemax_reference_output">Zemax_reference_output</a>.</p>
@@ -1067,6 +1086,7 @@ def build(design_dir: Path) -> dict | None:
         "counts": tally_counts(ours),
         "rows": verdicts(ours),
         "versions": {"opticstudio": optiland["versions"]["opticstudio"]},
+        "when": run_when(design_dir),
     }
     if raycrafter:
         result["raycrafter_counts"] = tally_counts(theirs)

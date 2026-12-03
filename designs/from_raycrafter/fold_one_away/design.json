@@ -1,5 +1,6 @@
 {
  "name": "fold_one_away",
+ "group": "folds",
  "title": "One fold mirror behind the lenses",
  "summary": "Two Thorlabs AC254-100-A with a 4 mm beam at 555 nm, 0 and 2 degrees, and an elliptical 38.1 mm mirror behind the second lens that turns the light towards +x.",
  "tests": "RayCrafter's ZMX export of a folded design (coordinate breaks, mirror and outline): Zemax must trace it to the same rays.",
