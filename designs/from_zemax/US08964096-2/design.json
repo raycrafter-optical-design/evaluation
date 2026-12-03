@@ -1,0 +1,17 @@
+{
+ "name": "US08964096-2",
+ "title": "US 8,964,096, example 2 (F/1.5 photographic lens, ray aiming off)",
+ "summary": "An F/1.5 photographic prime to 23 degrees, with its stop in air in the middle and Zemax's ray aiming off, so it aims at the paraxial pupil. Run again with ray aiming real. Tests how far real aiming, which RayCrafter's filled stop copies, is from Zemax's own paraxial aiming (raycrafter #204).",
+ "zmx": "US08964096-2.zmx",
+ "wavelengths_um": [
+  0.5875618
+ ],
+ "raycrafter": "dev branch; see the page",
+ "zemax_version": "OpticStudio (not yet run)",
+ "optiland_version": "0.6.3",
+ "source": "Reiley's patent-lens collection (MIT licence), via the lens_vault",
+ "analysis": "generic",
+ "lede": "An F/1.5 photographic prime to 23 degrees, with its stop in air in the middle and Zemax's ray aiming off, so it aims at the paraxial pupil. Run again with ray aiming real. Tests how far real aiming, which RayCrafter's filled stop copies, is from Zemax's own paraxial aiming (raycrafter #204). The aperture is an image-space F/#, so the pupil is set by the marginal ray, not the stop's drawn size.",
+ "viewer": false,
+ "not_working": []
+}

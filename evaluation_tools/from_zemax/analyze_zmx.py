@@ -34,7 +34,7 @@ from evaluation_tools.from_zemax.draw_layout import draw_layout
 from evaluation_tools.from_zemax.export_3d import export_3d
 from evaluation_tools.from_zemax.load_system import load
 from evaluation_tools.from_zemax.optiland_output import image_na, local_xy, save, to_np
-from evaluation_tools.from_zemax.zemax_glass import ignored_surfaces
+from evaluation_tools.from_zemax.zemax_glass import ignored_surfaces, zmx_text
 from evaluation_tools.from_zemax.zemax_text import configuration_values, galvo_surface_index
 
 COLOURS = ["#1f77b4", "#2ca02c", "#d62728", "#9467bd", "#ff7f0e"]
@@ -559,7 +559,7 @@ def main(design_dir: Path) -> None:
     warnings.filterwarnings("ignore")
     optiland_output.configure(design_dir)
     work_dir, zmx_path = optiland_output.OUT, optiland_output.ZMX_SOURCE
-    text = zmx_path.read_text(encoding="utf-16")
+    text = zmx_text(zmx_path.read_bytes())
     zemax_surfaces = traced_zemax_surfaces(text)
     design = json.loads((design_dir / "design.json").read_text(encoding="utf-8"))
 

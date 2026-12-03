@@ -346,3 +346,19 @@ def test_every_curve_of_a_plot_is_written_a_point_per_row(tmp_path):
         "0,field,S,x,0.0,",
         "0,field,S,x,1.0,5.0",
     ]
+
+
+def test_ray_aiming_is_a_system_of_its_own_for_each_setting_asked_for():
+    settings = {"own_fields": {"also_ray_aiming": ["real", "paraxial"]}}
+    assert zemax_settings.planned_systems(settings) == [
+        "own_fields",
+        "own_fields_ray_aiming_real",
+        "own_fields_ray_aiming_paraxial",
+    ]
+    assert zemax_settings.planned_systems({"own_fields": {}}) == ["own_fields"]
+    with pytest.raises(SystemExit, match="not one of"):
+        zemax_settings.planned_systems({"own_fields": {"also_ray_aiming": ["fast"]}})
+
+
+def test_real_image_heights_have_a_unit():
+    assert zemax_settings.FIELD_UNITS["RealImageHeight"] == "mm"
