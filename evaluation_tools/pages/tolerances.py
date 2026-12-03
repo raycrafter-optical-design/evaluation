@@ -180,11 +180,12 @@ OPD_PER_RAY = Tolerance(
     "matters: 0.02 waves is what SMOD4.5 leaves at 10 deg (raycrafter #217).",
 )
 # Zemax's FFT MTF takes the pupil index as linear in the direction cosine (evaluation #86). Where
-# its own rays say that is not so, the FFT MTF is itself an approximation, and a difference from
-# it is Partial, not Fail, until a Zemax Huygens MTF (which makes no such assumption) is
-# available. A fixed threshold on Zemax's own rays, not a tolerance that grows with the
-# departure: a difference beyond what the FFT method explains must stay visible. Not applied where
-# the field's Strehl ratio fails too (``diffraction_rows.strehl_fails``): the wavefront then differs.
+# its own rays say that is not so (residual above this), the FFT MTF is itself an approximation,
+# and RayCrafter's MTF is compared with Zemax's Huygens MTF, which makes no such assumption, with
+# the MTF tolerances below (no new tolerance). Only for a design without a Huygens MTF is a
+# difference from the FFT MTF Partial, not Fail, as an interim rule (not applied where the field's
+# Strehl ratio fails too, ``diffraction_rows.strehl_fails``). A fixed threshold on Zemax's own rays,
+# not one that grows with the departure.
 PUPIL_MAPPING_UNEVEN = 0.005
 # Strehl ratio: where Zemax's reported exit pupil position is positive, its Huygens PSF is read as
 # summed over the reference sphere of the opposite sign (evaluation #84) if RayCrafter's PSF with

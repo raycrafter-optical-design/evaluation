@@ -486,6 +486,15 @@ def compare_fields(bench: Bench, design_dir: Path, system: str | None = None) ->
                 entry["all_wavelengths_mtf_worst_difference"] = compare_mtf(
                     bench.polychromatic_mtf(index), theirs
                 )
+            if (details / "huygens_mtf_curves.csv").exists():
+                # Zemax's Huygens MTF makes no assumption about the pupil mapping (#86).
+                huygens = zemax.curves(details / "huygens_mtf_curves.csv")
+                entry["huygens_mtf_worst_difference"] = compare_mtf(bench.mtf(index), huygens)
+                entry["zemax_fft_vs_huygens_mtf"] = zemax.fft_huygens_difference(theirs, huygens)
+                if len(wavelengths_um) == 1:
+                    entry["huygens_all_wavelengths_mtf_worst_difference"] = compare_mtf(
+                        bench.polychromatic_mtf(index), huygens
+                    )
         if (details / "huygens_psf.txt").exists() and not refusal:
             # RayCrafter's PSF on Zemax's pixel grid, as Zemax reads its Strehl ratio (#84).
             entry["strehl"] = strehl_on_zemax_grid(

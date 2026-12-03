@@ -613,7 +613,17 @@ class Comparison:
         for warning in self.run["warnings"]:
             if warning.startswith(folder) and "Sampling too low" in warning:
                 return {"not_comparable": "Zemax says its sampling is too low at this field"}
-        return self.mtf(ours(index), zemax.curves(curves))
+        result = self.mtf(ours(index), zemax.curves(curves))
+        # Zemax's Huygens MTF, where it was asked for: it makes no assumption about the pupil
+        # mapping, so it is the comparison where that mapping is uneven (#86).
+        huygens_path = self.details(index) / "huygens_mtf_curves.csv"
+        if huygens_path.exists() and "tangential" in result:
+            huygens = zemax.curves(huygens_path)
+            result["huygens"] = self.mtf(ours(index), huygens)
+            result["zemax_fft_vs_huygens"] = zemax.fft_huygens_difference(
+                zemax.curves(curves), huygens
+            )
+        return result
 
     def ray_fan(self, index: int) -> float:
         """Worst difference (mm) of both ray fans; Zemax's are in um."""

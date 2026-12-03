@@ -63,6 +63,14 @@
      "tangential": 0.008896116335681492,
      "sagittal": 0.008896116335774085
     },
+    "huygens_mtf_worst_difference": {
+     "tangential": 0.07346353776063141,
+     "sagittal": 0.073463537761009
+    },
+    "zemax_fft_vs_huygens_mtf": {
+     "tangential": 0.07600661135394826,
+     "sagittal": 0.07600661135398123
+    },
     "strehl": {
      "zemax": 0.997,
      "pixel_um": 0.05,
@@ -91,6 +99,14 @@
     "mtf_worst_difference": {
      "tangential": 0.013025681737009853,
      "sagittal": 0.01257493040913954
+    },
+    "huygens_mtf_worst_difference": {
+     "tangential": 0.08160199207517738,
+     "sagittal": 0.0811397271186367
+    },
+    "zemax_fft_vs_huygens_mtf": {
+     "tangential": 0.08047166968746555,
+     "sagittal": 0.08118701937414008
     },
     "strehl": {
      "zemax": 0.943,
@@ -121,6 +137,14 @@
      "tangential": 0.026864180153254258,
      "sagittal": 0.023951403825036244
     },
+    "huygens_mtf_worst_difference": {
+     "tangential": 0.09192171588993492,
+     "sagittal": 0.0923887392270365
+    },
+    "zemax_fft_vs_huygens_mtf": {
+     "tangential": 0.08539940920082045,
+     "sagittal": 0.08629021896838118
+    },
     "strehl": {
      "zemax": 0.843,
      "pixel_um": 0.05,
@@ -150,6 +174,14 @@
      "tangential": 0.034830734366848304,
      "sagittal": 0.03183363465893341
     },
+    "huygens_mtf_worst_difference": {
+     "tangential": 0.09709457705895308,
+     "sagittal": 0.09860717247094186
+    },
+    "zemax_fft_vs_huygens_mtf": {
+     "tangential": 0.08793275494796582,
+     "sagittal": 0.08889192532219503
+    },
     "strehl": {
      "zemax": 0.793,
      "pixel_um": 0.05,
@@ -178,6 +210,14 @@
     "mtf_worst_difference": {
      "tangential": 0.10483225464909507,
      "sagittal": 0.11889080971686641
+    },
+    "huygens_mtf_worst_difference": {
+     "tangential": 0.1503463534920887,
+     "sagittal": 0.17417478861802227
+    },
+    "zemax_fft_vs_huygens_mtf": {
+     "tangential": 0.11649975064498042,
+     "sagittal": 0.1168302583218348
     },
     "strehl": {
      "zemax": 0.328,

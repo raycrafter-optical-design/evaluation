@@ -706,11 +706,25 @@ def strehl_explanation(results: dict) -> str:
     )
 
 
+def huygens_numbers(entry: dict) -> dict:
+    """The Huygens MTF entries of one field's ``mtf_row_by_field`` input, if Zemax gave a Huygens
+    MTF for it and there is a number: RayCrafter's worst difference from it and how far Zemax's
+    own FFT and Huygens MTFs differ."""
+    huygens = entry.get("huygens")
+    if huygens is None or "tangential" not in huygens or huygens["frequencies_compared"] <= 0:
+        return {}
+    return {
+        "huygens_difference": max(huygens["tangential"], huygens["sagittal"]),
+        "fft_vs_huygens": max(entry["zemax_fft_vs_huygens"].values()),
+    }
+
+
 def mtf_rows(fields: list[dict], afocal: bool, unit: str = "deg") -> list[dict]:
     """The two MTF plots, each against Zemax's FFT MTF.
 
-    A field whose difference would Fail, but where Zemax's own pupil mapping is uneven, is
-    Partial, unless its Strehl ratio fails too (``diffraction_rows.mtf_row_by_field``).
+    Where Zemax's own pupil mapping is uneven, a field is compared with Zemax's Huygens MTF if
+    there is one; else a difference that would Fail is Partial, unless its Strehl ratio fails
+    too (``diffraction_rows.mtf_row_by_field``).
     """
     if afocal:
         return []
@@ -744,6 +758,7 @@ def mtf_rows(fields: list[dict], afocal: bool, unit: str = "deg") -> list[dict]:
                         "difference": max(entry["tangential"], entry["sagittal"]),
                         "residual": field.get("pupil_mapping_residual", float("nan")),
                         "strehl_fails": strehl_fails(field.get("strehl", {})),
+                        **huygens_numbers(entry),
                     }
                     for field, entry in numbers
                 ],

@@ -3,12 +3,13 @@ how far it can be trusted as a reference (evaluation #84 and #86).
 
 * **MTF** (``mtf_row_by_field``): Zemax's FFT MTF takes the pupil index as linear in the direction
   cosine. Where Zemax's own rays at the image say that is not so (``pupil_mapping_residual``,
-  over ``tolerances.PUPIL_MAPPING_UNEVEN``), a difference beyond the Fail threshold is Partial,
-  with the cause and the number, until a Zemax Huygens MTF exists. The threshold is fixed: a
-  tolerance that grew with the departure would hide a difference the FFT method does not explain.
-  Nor is a field softened where its Strehl ratio fails too: the evidence that the FFT method is
-  the cause (evaluation #86, raycrafter #199) is a wavefront that agrees, and a Strehl ratio that
-  fails says it does not (fold_SMOD45 and SMOD4.5 at 10 deg).
+  over ``tolerances.PUPIL_MAPPING_UNEVEN``) and Zemax's Huygens MTF exists (it makes no such
+  assumption), RayCrafter's MTF is compared with the Huygens MTF, with the same tolerances; the
+  FFT difference stays in the note beside it. Where the pupil mapping is uneven and there is no
+  Huygens MTF, the interim rule holds: a difference beyond the Fail threshold is Partial, with the
+  cause and the number. That threshold is fixed: a tolerance that grew with the departure would
+  hide a difference the FFT method does not explain. Nor is such a field softened where its
+  Strehl ratio fails too (evaluation #86, raycrafter #199: the wavefront then differs).
 * **Strehl ratio** (``strehl_rows``): at a field where Zemax reports a positive exit pupil
   position and its Huygens PSF is reproduced by RayCrafter's with the reference sphere reversed,
   the row is "not comparable", and the page explains why (``strehl_explanation_html``).
@@ -26,13 +27,25 @@ from evaluation_tools.pages.rows import failed, row, status_of
 ORDER = {"match": 0, "partial": 1, "fail": 2}
 ISSUE_MTF = "https://github.com/raycrafter-optical-design/evaluation/issues/86"
 ISSUE_STREHL = "https://github.com/raycrafter-optical-design/evaluation/issues/84"
+HUYGENS_NOTE = (
+    "Against Zemax's Huygens MTF, not its FFT MTF, at {fields}: the FFT MTF takes the pupil "
+    "index as linear in the direction cosine, and Zemax's own rays at the image depart from "
+    f"that by {{residuals}} (more than {tolerances.PUPIL_MAPPING_UNEVEN:g}; a plane fit of L and "
+    "M on px, py, over half their range), while the Huygens MTF makes no such assumption "
+    f"(evaluation #86, {ISSUE_MTF}). The difference from the Huygens MTF there is "
+    "{differences}; from the FFT MTF, which is not scored there, {fft_differences}"
+)
+OWN_DIFFERENCE_NOTE = (
+    "Zemax's own FFT and Huygens MTFs differ from each other by {differences} at {fields} "
+    "(largest of the two azimuths)"
+)
 UNEVEN_PUPIL_NOTE = (
     "Partial, not Fail, at {fields}: Zemax's FFT MTF takes the pupil index as linear in the "
     "direction cosine, and Zemax's own rays at the image depart from that by {residuals} (more "
     f"than {tolerances.PUPIL_MAPPING_UNEVEN:g}; a plane fit of L and M on px, py, over half their "
     "range). The difference from the FFT MTF there is {differences}. Zemax's Huygens MTF, which "
-    f"makes no such assumption, is the comparison to make (evaluation #86, {ISSUE_MTF}); it is "
-    "not in Zemax's output yet. Not a tolerance that grows with the departure: the difference "
+    f"makes no such assumption, is the comparison to make (evaluation #86, {ISSUE_MTF}); it was "
+    "not run for this design. Not a tolerance that grows with the departure: the difference "
     "stays in the row"
 )
 STREHL_FAILS_NOTE = (
@@ -40,6 +53,11 @@ STREHL_FAILS_NOTE = (
     "({residuals}): the Strehl ratio fails at the same field, so the wavefront itself differs and "
     "Zemax's FFT method does not explain the MTF difference ({differences})"
 )
+
+
+def _numbers(entries: list[dict], key: str) -> str:
+    """The ``key`` of each entry to three decimals, comma-separated."""
+    return ", ".join(f"{entry[key]:.3f}" for entry in entries)
 
 
 def mtf_row_by_field(label: str, per_field: list[dict], note: str = "") -> dict:
@@ -52,44 +70,70 @@ def mtf_row_by_field(label: str, per_field: list[dict], note: str = "") -> dict:
     per_field : list of dict
         For every field: ``field`` (its name, as the page shows it), ``difference`` (the largest
         MTF difference from Zemax's FFT MTF, tangential or sagittal) and ``residual`` (Zemax's
-        ``pupil_mapping_residual`` there; NaN or absent if unknown), and ``strehl_fails``
-        (``strehl_fails``: True where the field's Strehl ratio fails; absent counts as False).
+        ``pupil_mapping_residual`` there; NaN or absent if unknown). Where Zemax's Huygens MTF
+        exists: ``huygens_difference`` (the same against the Huygens MTF) and ``fft_vs_huygens``
+        (how far Zemax's own two MTFs differ). ``strehl_fails`` (``strehl_fails``: True where the
+        field's Strehl ratio fails; absent counts as False) matters only without a Huygens MTF.
     note : str
         The row's note.
 
     Returns
     -------
     dict
-        A verdict row against ``tolerances.MTF`` whose result is the worst of its fields', where
-        a field that would Fail but has an uneven pupil mapping is Partial, unless its Strehl
-        ratio fails too.
+        A verdict row against ``tolerances.MTF`` whose result is the worst of its fields'. At a
+        field with an uneven pupil mapping the Huygens MTF is the comparison when there is one;
+        without it, a field that would Fail is Partial, unless its Strehl ratio fails too.
     """
-    result = row(label, largest(entry["difference"] for entry in per_field), tolerances.MTF, note)
-    statuses, softened, kept = [], [], []
+    scored, statuses, huygens_used, softened, kept = [], [], [], [], []
     for entry in per_field:
-        status = status_of(entry["difference"], tolerances.MTF)
+        difference = entry["difference"]
         residual = entry.get("residual", math.nan)
+        uneven = residual > tolerances.PUPIL_MAPPING_UNEVEN
+        huygens = entry.get("huygens_difference")
+        if uneven and huygens is not None:
+            difference = huygens
+            huygens_used.append(entry)
+        status = status_of(difference, tolerances.MTF)
         if (
             status == "fail"
-            and math.isfinite(entry["difference"])  # no number at all stays a Fail
-            and residual > tolerances.PUPIL_MAPPING_UNEVEN
+            and uneven
+            and huygens is None
+            and math.isfinite(difference)  # no number at all stays a Fail
         ):
             if entry.get("strehl_fails", False):
                 kept.append(entry)
             else:
                 status = "partial"
                 softened.append(entry)
+        scored.append(difference)
         statuses.append(status)
+    result = row(label, largest(scored), tolerances.MTF, note)
     result["result"] = max(statuses, key=ORDER.__getitem__)
+    own = [entry for entry in per_field if entry.get("fft_vs_huygens") is not None]
+    huygens_text = HUYGENS_NOTE.format(
+        fields=", ".join(entry["field"] for entry in huygens_used),
+        residuals=_numbers(huygens_used, "residual"),
+        differences=_numbers(huygens_used, "huygens_difference"),
+        fft_differences=_numbers(huygens_used, "difference"),
+    )
     explanations = [
         template.format(
             fields=", ".join(entry["field"] for entry in entries),
-            residuals=", ".join(f"{entry['residual']:.3f}" for entry in entries),
-            differences=", ".join(f"{entry['difference']:.3f}" for entry in entries),
+            residuals=_numbers(entries, "residual"),
+            differences=_numbers(entries, "difference"),
         )
         for template, entries in ((UNEVEN_PUPIL_NOTE, softened), (STREHL_FAILS_NOTE, kept))
         if entries
     ]
+    if huygens_used:
+        explanations.insert(0, huygens_text)
+    if own:
+        explanations.append(
+            OWN_DIFFERENCE_NOTE.format(
+                fields=", ".join(entry["field"] for entry in own),
+                differences=_numbers(own, "fft_vs_huygens"),
+            )
+        )
     if explanations:
         result["note"] = ". ".join(part for part in (note.rstrip("."), *explanations) if part)
     return result

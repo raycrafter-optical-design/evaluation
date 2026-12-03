@@ -154,3 +154,37 @@ def test_the_explanation_says_where_raycrafter_is_far_from_zemax_s_own_map():
     assert "0.029" in text and "a difference of RayCrafter's own" in text
     # and no field of the page checks the FFT PSF's scale: said, not implied
     assert "not checked here" in text
+
+
+def huygens_field(name: str, fft: float, huygens: float, residual: float, own: float) -> dict:
+    return mtf_field(name, fft, residual) | {"huygens_difference": huygens, "fft_vs_huygens": own}
+
+
+def test_an_uneven_field_with_a_huygens_mtf_is_scored_against_the_huygens_mtf():
+    # asphere_ACL2520U at 1 deg: 0.060 from the FFT MTF (Partial) but 0.178 from the Huygens MTF
+    result = mtf_row_by_field("MTF", [huygens_field("1 deg", 0.060, 0.178, 0.024, 0.210)])
+    assert result["result"] == "fail"
+    assert result["difference"].startswith("0.17")
+    # both numbers stay visible, and so does how far Zemax's own two MTFs differ
+    assert "0.178" in result["note"] and "0.060" in result["note"] and "0.210" in result["note"]
+    assert "Huygens MTF, not its FFT MTF" in result["note"]
+
+
+def test_a_huygens_mtf_that_agrees_makes_a_field_a_match_whatever_the_fft_difference():
+    result = mtf_row_by_field("MTF", [huygens_field("1 deg", 0.5, 0.001, 0.05, 0.5)])
+    assert result["result"] == "match"
+
+
+def test_the_huygens_mtf_is_not_used_where_the_pupil_mapping_is_even():
+    # the FFT MTF is the comparison at an even field; Zemax's own difference is still reported
+    result = mtf_row_by_field("MTF", [huygens_field("0 deg", 0.001, 0.5, 0.002, 0.5)])
+    assert result["result"] == "match"
+    assert "0.500" in result["note"]
+    assert "not its FFT MTF" not in result["note"]
+
+
+def test_the_strehl_guard_and_the_partial_stopgap_apply_only_without_a_huygens_mtf():
+    uneven = mtf_field("7 deg", 0.026, 0.075)
+    assert mtf_row_by_field("MTF", [uneven])["result"] == "partial"
+    assert mtf_row_by_field("MTF", [uneven | {"huygens_difference": 0.03}])["result"] == "fail"
+    assert mtf_row_by_field("MTF", [uneven | {"huygens_difference": 0.0}])["result"] == "match"

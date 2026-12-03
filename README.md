@@ -97,7 +97,7 @@ evaluation_tools/
                            against our own Zemax run), zemax_run_cases.py (rows only some
                            designs have), zemax_run_page.py (those rows as tables, with the
                            plots, as a page's block), rows.py, tolerances.py, bespoke_page.py, generic_page.py,
-                           diffraction_rows.py (MTF rows where Zemax's pupil mapping is uneven, #86;
+                           diffraction_rows.py (MTF rows against Zemax's Huygens MTF where its pupil mapping is uneven, #86;
                            Strehl rows where its Huygens PSF disagrees with its wavefront map, #84),
                            opd_probe_rows.py (the ideal-lens probe's rows),
                            raycrafter_curved.py (RayCrafter failing on a curved image),

@@ -96,3 +96,18 @@ def test_rays_that_are_stopped_do_not_count_in_the_pupil_mapping():
 
 def math_is_nan(value: float) -> bool:
     return value != value
+
+
+def test_zemax_own_fft_and_huygens_mtf_difference_is_the_largest_per_direction():
+    frequency = np.array([0.0, 10.0, 20.0, 30.0])
+    fft = {
+        "Tangential": (frequency, np.array([1.0, 0.9, 0.8, 0.7])),
+        "Sagittal": (frequency, np.array([1.0, 0.9, 0.8, 0.7])),
+    }
+    huygens = {
+        "Tangential": (frequency[:3], np.array([1.0, 0.8, 0.7])),  # ends at 20: 30 is left out
+        "Sagittal": (frequency[:3], np.array([1.0, 0.9, 0.8])),
+    }
+    result = zemax.fft_huygens_difference(fft, huygens)
+    assert result["tangential"] == pytest.approx(0.1)
+    assert result["sagittal"] == pytest.approx(0.0, abs=1e-12)
