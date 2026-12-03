@@ -30,16 +30,16 @@
 <header class="top">
   <p class="eyebrow">RayCrafter (dev) vs Zemax</p>
   <h1>SMOD4.5 folded, exported by RayCrafter: RayCrafter (dev) against Zemax</h1>
-  <p class="lede">A folded Zemax design read by RayCrafter and exported again. The mirror, rays and spots are as in Zemax. Not all matches: at 10 deg RayCrafter&#x27;s MTF and Strehl ratio part from Zemax&#x27;s.</p>
+  <p class="lede">A folded Zemax design read by RayCrafter and exported again. The mirror, rays, spots and field curvature are as in Zemax. Not all matches: the RMS wavefront at large fields (0.0107 waves, 6 % low at the largest), and at 10 deg RayCrafter&#x27;s MTF and Strehl ratio part from Zemax&#x27;s.</p>
   <div class="meta">
-    <span>RayCrafter dev <b>d5d3377b</b></span>
+    <span>RayCrafter dev <b>891febba</b></span>
     <span>Zemax <b>24.1.3</b></span>
     <span>λ <b>0.85 µm</b></span>
     <span>Zemax run <b>2026-12-03</b></span>
   </div>
 </header>
 
-<section style="border-bottom:0;padding-bottom:0"><div class="callout"><strong class="h">Not working on this page</strong><ul><li>Strehl ratio, every field: differs by 0.05342</li><li>MTF (one wavelength), every field: differs by 0.1285</li><li>MTF (all wavelengths), every field: differs by 0.1285</li></ul><p>The one-wavelength MTF, which was wrong off the axis, is fixed (raycrafter #174). Both MTF plots, now one calculation, are within 0.04 of Zemax&#x27;s to 7 deg and 0.13 off at 10 deg, where the Strehl ratio is 0.36 against 0.31. The cause is not yet established.</p></div></section>
+<section style="border-bottom:0;padding-bottom:0"><div class="callout"><strong class="h">Not working on this page</strong><ul><li>RMS wavefront against field: differs by 0.01071 waves</li><li>Strehl ratio, every field: differs by 0.04275</li><li>MTF (one wavelength), every field: differs by 0.0965</li><li>MTF (all wavelengths), every field: differs by 0.0965</li></ul><p>RayCrafter now measures the phase about the exit pupil&#x27;s sphere (&lt;a href=&quot;https://github.com/raycrafter-optical-design/raycrafter/issues/199&quot;&gt;raycrafter #199&lt;/a&gt;): the RMS wavefront on the axis agrees (0.0084 against 0.0085 waves, where it was 0.0118), and the Strehl ratio and MTF are closer. Both MTF plots are within 0.026 of Zemax&#x27;s to 7 deg and 0.097 off at 10 deg, where the Strehl ratio is 0.351 against 0.308. The RMS wavefront is 5 to 6 % below Zemax&#x27;s at the largest fields (0.126 against 0.133 waves, worst difference 0.0107 waves), which fails the row. The cause is not yet established.</p></div></section>
 
 <section id="tested">
   <h2>What is tested</h2>
@@ -50,14 +50,14 @@
 <section id="verdict">
   <h2>RayCrafter against Zemax</h2>
   <div class="callout warn"><strong class="h">This is RayCrafter's development branch</strong>
-  <p>RayCrafter at commit <a href="https://github.com/raycrafter-optical-design/raycrafter/commit/d5d3377b40443593cb14b1a34265eae860570e5e">d5d3377b</a> of
+  <p>RayCrafter at commit <a href="https://github.com/raycrafter-optical-design/raycrafter/commit/891febba62eb7d63cfe1cb2fb96fd6af7381904f">891febba</a> of
   <code>dev</code>, not the release on PyPI. The <code>.zmx</code> was exported at
   <a href="https://github.com/raycrafter-optical-design/raycrafter/commit/d5d3377b40443593cb14b1a34265eae860570e5e">d5d3377b</a>.</p></div>
   <p>RayCrafter opens the project itself; Zemax (OpticStudio
   24.1.3) the <code>.zmx</code> RayCrafter exported from it.
   So a difference may be in the export, in a calculation, or in what a quantity means. Each row is
   the largest difference over every field (0°, 5°, 6.5°, 7°, 10°).</p>
-  <div class="tally"><div><b style="color:var(--ok)">19</b><span>matching</span></div><div><b style="color:var(--warn)">2</b><span>partial</span></div><div><b style="color:var(--bad)">3</b><span>failing</span></div></div>
+  <div class="tally"><div><b style="color:var(--ok)">19</b><span>matching</span></div><div><b style="color:var(--warn)">1</b><span>partial</span></div><div><b style="color:var(--bad)">4</b><span>failing</span></div></div>
   <div class="scroll"><table>
   <thead><tr><th>Quantity</th><th class="num">Largest difference from Zemax</th><th class="num">Match / partial within</th><th>Result</th></tr></thead>
   <tbody>
@@ -76,15 +76,15 @@
     <tr><td>Ray fans, tangential and sagittal</td><td class="num">7.19e−15 mm</td><td class="num">1e−06 / 0.001 mm</td><td><span class="chip ok">Match</span></td></tr>
     <tr><td>RMS spot against focus, every field<span class="src">Where the two ranges overlap</span></td><td class="num">1.872 % of the largest</td><td class="num">0.1 / 2 % of the largest</td><td><span class="chip warn">Partial</span></td></tr>
     <tr><td>RMS spot against field<span class="src">From the axis to the largest field, 21 angles</span></td><td class="num">0 %</td><td class="num">0.1 / 2 %</td><td><span class="chip ok">Match</span></td></tr>
-    <tr><td>RMS wavefront against field<span class="src">Piston and tilt removed; at the largest field, Zemax 0.1666 and RayCrafter 0.1581 waves. The design has an ideal (paraxial) lens, whose optical path each program works out in its own way</span></td><td class="num">0.008509 waves</td><td class="num">0.001 / 0.01 waves, or 1 % of Zemax&#x27;s if larger, to fail</td><td><span class="chip warn">Partial</span></td></tr>
-    <tr><td>Strehl ratio, every field<span class="src">Against Zemax&#x27;s Huygens PSF, which prints three decimals.</span></td><td class="num">0.05342</td><td class="num">0.005 / 0.02</td><td><span class="chip bad">Fail</span></td></tr>
-    <tr><td>MTF (one wavelength), every field<span class="src">At RayCrafter&#x27;s own frequencies.</span></td><td class="num">0.1285</td><td class="num">0.005 / 0.02</td><td><span class="chip bad">Fail</span></td></tr>
-    <tr><td>MTF (all wavelengths), every field<span class="src">At RayCrafter&#x27;s own frequencies.</span></td><td class="num">0.1285</td><td class="num">0.005 / 0.02</td><td><span class="chip bad">Fail</span></td></tr>
+    <tr><td>RMS wavefront against field<span class="src">Piston and tilt removed; at the largest field, Zemax 0.1666 and RayCrafter 0.1559 waves. The design has an ideal (paraxial) lens, whose optical path each program works out in its own way</span></td><td class="num">0.01071 waves</td><td class="num">0.001 / 0.01 waves, or 1 % of Zemax&#x27;s if larger, to fail</td><td><span class="chip bad">Fail</span></td></tr>
+    <tr><td>Strehl ratio, every field<span class="src">Against Zemax&#x27;s Huygens PSF, which prints three decimals.</span></td><td class="num">0.04275</td><td class="num">0.005 / 0.02</td><td><span class="chip bad">Fail</span></td></tr>
+    <tr><td>MTF (one wavelength), every field<span class="src">At RayCrafter&#x27;s own frequencies.</span></td><td class="num">0.0965</td><td class="num">0.005 / 0.02</td><td><span class="chip bad">Fail</span></td></tr>
+    <tr><td>MTF (all wavelengths), every field<span class="src">At RayCrafter&#x27;s own frequencies.</span></td><td class="num">0.0965</td><td class="num">0.005 / 0.02</td><td><span class="chip bad">Fail</span></td></tr>
     <tr><td>Grid distortion, largest<span class="src">Zemax 1.751 %</span></td><td class="num">4.9e−07 percentage points</td><td class="num">0.005 / 0.05 percentage points</td><td><span class="chip ok">Match</span></td></tr>
     <tr><td>Distortion, f-tan<span class="src">At the largest field: Zemax -1.751 %, RayCrafter -1.751 %</span></td><td class="num">1.96e−08 percentage points</td><td class="num">0.005 / 0.05 percentage points</td><td><span class="chip ok">Match</span></td></tr>
     <tr><td>Distortion, f-theta<span class="src">At the largest field: Zemax -0.7413 %, RayCrafter -0.7413 %</span></td><td class="num">9.48e−09 percentage points</td><td class="num">0.005 / 0.05 percentage points</td><td><span class="chip ok">Match</span></td></tr>
-    <tr><td>Field curvature, change from the axis<span class="src">At 0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10°, the angles RayCrafter plots</span></td><td class="num">1.83e−05 mm</td><td class="num">0.01 / 0.1 mm</td><td><span class="chip ok">Match</span></td></tr>
-    <tr><td>Field curvature<span class="src">RayCrafter takes the best focus of a whole fan, Zemax that of rays near the chief ray, so they differ with spherical aberration</span></td><td class="num">0.000578 mm</td><td class="num">0.01 / 0.1 mm</td><td><span class="chip ok">Match</span></td></tr>
+    <tr><td>Field curvature, change from the axis<span class="src">At 0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10°, the angles RayCrafter plots</span></td><td class="num">1.71e−06 mm</td><td class="num">0.01 / 0.1 mm</td><td><span class="chip ok">Match</span></td></tr>
+    <tr><td>Field curvature<span class="src">RayCrafter takes the best focus of a whole fan, Zemax that of rays near the chief ray, so they differ with spherical aberration</span></td><td class="num">1.71e−06 mm</td><td class="num">0.01 / 0.1 mm</td><td><span class="chip ok">Match</span></td></tr>
   </tbody></table></div>
 
 </section>

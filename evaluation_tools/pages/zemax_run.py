@@ -505,6 +505,13 @@ def seidel_rows(field_systems: list[dict]) -> list[dict]:
 
 
 # --------------------------------------------------------------------- RayCrafter ---
+F_NUMBER_WORKING_NOTE = (
+    "Zemax's ray aiming is real, so the fields fill the stop: the f-number is compared with "
+    "Zemax's Working F/# (rays traced through the stop), not its Image Space F/# (paraxial "
+    "entrance pupil)"
+)
+
+
 def raycrafter_rows(results: dict, optiland: dict, system: str = "") -> list[dict]:
     """The verdict rows of RayCrafter, for whichever systems it was compared on; or, with
     ``system``, for that system with fields alone. The galvo scan of the file as authored is
@@ -527,6 +534,7 @@ def raycrafter_rows(results: dict, optiland: dict, system: str = "") -> list[dic
                 for key in ("effective_focal_length_mm", "f_number")
             ),
             tolerances.FIRST_ORDER,
+            F_NUMBER_WORKING_NOTE if sweep["f_number"].get("zemax_basis") == "working" else "",
         ),
         chief_ray_at_image_row(sweep),
         row(

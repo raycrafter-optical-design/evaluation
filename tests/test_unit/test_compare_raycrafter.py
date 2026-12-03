@@ -385,3 +385,20 @@ def test_the_image_surfaces_own_aperture_stops_the_rays_farthest_from_the_axis()
     assert aperture_mm == pytest.approx(2.5)
     same, none = compare_raycrafter.through_image_aperture(rays, through, counted=5)
     assert same is through and none is None
+
+
+def test_f_number_is_zemax_working_where_ray_aiming_is_real():
+    from evaluation_tools.from_zemax.compare_raycrafter import zemax_f_number
+
+    numbers = {"image_space_f_number": 3.389, "working_f_number": 3.452}
+    interior_stop = {"ray_aiming": "Real", "surfaces": [{"surface": 11, "is_stop": True}]}
+    real = zemax_f_number(interior_stop, numbers, 3.457)
+    assert real["zemax"] == 3.452
+    assert real["zemax_basis"] == "working"
+    assert real["zemax_image_space"] == 3.389
+    off = zemax_f_number({**interior_stop, "ray_aiming": "Off"}, numbers, 3.457)
+    assert off["zemax"] == 3.389
+    assert off["zemax_basis"] == "image_space"
+    front_stop = {"ray_aiming": "Real", "surfaces": [{"surface": 1, "is_stop": True}]}
+    assert zemax_f_number(front_stop, numbers, 3.457)["zemax"] == 3.389
+    assert zemax_f_number({}, {"image_space_f_number": 2.0}, 2.0)["zemax"] == 2.0

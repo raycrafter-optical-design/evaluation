@@ -268,6 +268,33 @@ def chief_ray_comparison(
     }
 
 
+def zemax_f_number(description: dict, first_field: dict, raycrafter_f_number: float) -> dict:
+    """The f-number to compare RayCrafter's with, and which of Zemax's two it is.
+
+    Zemax's "Image Space F/#" comes from the paraxial entrance pupil. Where its ray aiming is
+    real, the fields fill the stop, and RayCrafter's beam is the traced one; then Zemax's
+    "Working F/#", from rays traced through the stop, is the like-for-like number. That needs the
+    stop to be behind the first surface: with the stop at the front, real aiming changes nothing
+    and RayCrafter's beam is the paraxial one. With aiming off or paraxial the image-space number
+    is used. The same rule for every design (evaluation #74); both of Zemax's numbers are
+    recorded.
+    """
+    image_space = first_field["image_space_f_number"]
+    working = first_field.get("working_f_number")
+    stop_surface = next(
+        (each["surface"] for each in description.get("surfaces", []) if each.get("is_stop")), 1
+    )
+    fills_stop = str(description.get("ray_aiming", "")).lower() == "real" and stop_surface > 1
+    use_working = fills_stop and working is not None
+    return {
+        "zemax": working if use_working else image_space,
+        "zemax_basis": "working" if use_working else "image_space",
+        "zemax_image_space": image_space,
+        "zemax_working": working,
+        "raycrafter": raycrafter_f_number,
+    }
+
+
 def compare_fields(bench: Bench, design_dir: Path, system: str | None = None) -> dict:
     """Every quantity Zemax was asked for, on a system with fields (default: ``system_of``)."""
     system = system or system_of(design_dir)
@@ -296,10 +323,7 @@ def compare_fields(bench: Bench, design_dir: Path, system: str | None = None) ->
             "zemax": numbers[0]["effective_focal_length_mm"],
             "raycrafter": summary.effective_focal_length_mm,
         },
-        "f_number": {
-            "zemax": numbers[0]["image_space_f_number"],
-            "raycrafter": summary.f_number,
-        },
+        "f_number": zemax_f_number(description, numbers[0], summary.f_number),
         "fields": [],
     }
     # Why RayCrafter gives no wavefront at all, if it does not: Zemax gives one for every field.

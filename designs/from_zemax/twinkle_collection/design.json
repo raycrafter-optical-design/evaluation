@@ -11,7 +11,7 @@
  "optiland_version": "0.6.3",
  "source": "https://github.com/BrainCOGS/Microscope/tree/b9e40b9a5b3840203f54d78f5532f09e14fbfb07/zemax",
  "analysis": "generic",
- "lede": "The fluorescence collection optics of the TWINKLE microscope, compared with our own Zemax run at its eight fields: a fold mirror, an achromat pair, a dichroic, a filter, an aspheric condenser and a 2.5 mm detector aperture. Optiland and RayCrafter differ from Zemax by up to 0.01 mm at the detector, and 0.6% in focal length, all from one cause: their data for the condenser's B270 glass differ from Zemax's by 1.1e-4. With Zemax's index, Optiland's rays agree to 3e-7 mm. Both stop the same rays as Zemax, to 4 in 10088, except RayCrafter, which leaves out the detector aperture.",
+ "lede": "The fluorescence collection optics of the TWINKLE microscope, compared with our own Zemax run at its eight fields: a fold mirror, an achromat pair, a dichroic, a filter, an aspheric condenser and a 2.5 mm detector aperture. Optiland differs from Zemax by up to 0.01 mm at the detector, and 0.6% in focal length, from one cause: its data for the condenser's B270 glass differ from Zemax's by 1.1e-4. With Zemax's index, Optiland's rays agree to 3e-7 mm. RayCrafter now has Zemax's glass data (<a href=\"https://github.com/raycrafter-optical-design/raycrafter/issues/216\">raycrafter #216</a>): its focal length and its chief rays (to 2e-8 mm) agree. What differs is where rays are stopped, from 8 degrees out: its RMS spot there is up to 20 % from Zemax's spot diagram, and its share of the light through up to 3.4 points. Both stop the same rays as Zemax, to 4 in 10088, except RayCrafter, which leaves out the detector aperture.",
  "viewer": true,
  "not_working": [
   {

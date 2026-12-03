@@ -275,3 +275,7 @@ fold_periscope and fold_twinkle_tube_lens. Zemax has not been re-run; the files 
 **Verdicts:** cut_cone_object_point partial to match; clipped_negative_lens and stopped_down_beam_*
 gain a row (match); fold_* and twinkle_tube_lens stay match; twinkle_collection stays fail (a
 detector aperture RayCrafter leaves out, raycrafter #22: 19.5 against 10 to 16 % at 10 deg).
+
+## 2026-12-03: f-number against Zemax's Working F/# where real aiming fills the stop
+**Decision:** for a design made in Zemax, RayCrafter's f-number is compared with Zemax's traced "Working F/#" when Zemax's ray aiming is real and the stop is behind the first surface; otherwise with "Image Space F/#". Both are recorded in `zemax_comparison.json`.
+**Why:** "Image Space F/#" comes from the paraxial entrance pupil. With real aiming the fields fill the stop, RayCrafter's beam is the traced one, and only the Working F/# describes it (US005899585_Example01P: RayCrafter 3.457, Working 3.4523, Image Space 3.389). With the stop at the front (US02158507-1) real aiming changes nothing, so the paraxial number is still the like-for-like one. The row still fails there (0.13 % against a 0.1 % limit); the tolerance was not touched.

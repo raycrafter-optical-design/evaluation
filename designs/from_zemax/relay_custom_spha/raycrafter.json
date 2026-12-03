@@ -1,6 +1,0 @@
-{
- "image_beyond_zemax_mm": {
-  "value": 1.0,
-  "why": "the file's stop is in air and is also its image; RayCrafter imports the stop as an aperture and puts its image 1 mm behind it, so Zemax's rays are carried that far in straight lines before the ray fan is compared"
- }
-}

@@ -12,9 +12,9 @@
  "wavelengths_um": [
   0.5876
  ],
- "lede": "A beam wider than a negative lens passes: RayCrafter clips it at the same diameter as Zemax. Not all matches: the light at the image, its RMS spot radius and its divergence are 7 to 8 % small.",
+ "lede": "A beam wider than a negative lens passes: RayCrafter clips it at the same diameter as Zemax, and now every row matches. The light at the image, its RMS spot radius and its divergence are within 0.5 % of Zemax's (<a href=\"https://github.com/raycrafter-optical-design/raycrafter/issues/4\">raycrafter #4</a>).",
  "findings": [
-  "The radius of the light at the image is 8 % small: only 37 of the 127 rays of RayCrafter's spot diagram get through, the outermost at 0.50 of the pupil radius, while light gets through to 0.54. The pattern is refitted to the opening only when fewer than 19 rays get through. RMS spot radius (41.4 against 44.8 um) and divergence are 7 to 8 % small too.",
+  "RayCrafter fits its spot pattern to the lens's round opening whenever the opening is round, not only when fewer than 19 rays get through (<a href=\"https://github.com/raycrafter-optical-design/raycrafter/issues/4\">raycrafter #4</a>). All 127 rays of its spot diagram now get through the opening; the radius of the light at the image is 64.54 mm against Zemax's 64.28 mm, the RMS spot radius 44.99 against 44.82 um, and the divergence 0.4 % high.",
   "f-number (recorded, not scored): RayCrafter gives that of the light that gets through; Zemax's ignores apertures unless the system aperture is Float By Stop Size."
  ]
 }

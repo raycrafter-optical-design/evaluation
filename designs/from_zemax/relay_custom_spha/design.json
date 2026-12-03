@@ -11,15 +11,9 @@
  "optiland_version": "0.6.3",
  "source": "",
  "analysis": "generic",
- "lede": "Two groups of plano-convex lenses relaying a collimated 15 mm beam, to see how much spherical aberration they add. With the ignored surfaces taken out, Optiland traces every ray where Zemax does, to rounding error. Its default wavefront is 2.4 waves out here; its plane reference (afocal=True) matches Zemax but for the sign. RayCrafter (dev) agrees on focal length, but its ray fan is now the wrong way round (<a href=\"https://github.com/raycrafter-optical-design/raycrafter/issues/212\">raycrafter #212</a>), and it gives no wavefront.",
+ "lede": "Two groups of plano-convex lenses relaying a collimated 15 mm beam, to see how much spherical aberration they add. With the ignored surfaces taken out, Optiland traces every ray where Zemax does, to rounding error. Its default wavefront is 2.4 waves out here; its plane reference (afocal=True) matches Zemax but for the sign. RayCrafter (dev) agrees on the focal length and, since the pupil coordinates of an inverted stop are taken at the entrance pupil (<a href=\"https://github.com/raycrafter-optical-design/raycrafter/issues/212\">raycrafter #212</a>), on the ray fan (1e-8 mm; it was 14.98 mm apart, reversed), and its image is now where Zemax's is. It gives no wavefront.",
  "viewer": false,
  "not_working": [
-  {
-   "what": "RayCrafter: the ray fan.",
-   "detail": "Reversed: +7.488 mm at the pupil's edge where Zemax has -7.488 mm, so 14.98 mm apart. It matched to 1e-8 mm before RayCrafter's import began filling the stop with every field (raycrafter #204).",
-   "cause": "The pupil coordinate seems to be taken at the stop, an inverted image of the entrance pupil here (<a href=\"https://github.com/raycrafter-optical-design/raycrafter/issues/212\">raycrafter #212</a>).",
-   "issue": ""
-  },
   {
    "what": "Optiland: surfaces set to be ignored are traced.",
    "detail": "The file's two doublets are ignored in Zemax. Without our workaround Optiland traces them, with no warning, and the rays are wrong.",
@@ -40,7 +34,7 @@
   },
   {
    "what": "RayCrafter: no wavefront, PSF or Strehl ratio.",
-   "detail": "It sees neither a focus nor a collimated output. Its RMS spot is not compared, as its image is 1 mm behind Zemax's.",
+   "detail": "It sees neither a focus nor a collimated output.",
    "cause": "its test for a collimated output (below 1 mrad) is not met by this beam as far as it reports.",
    "issue": ""
   }
@@ -50,8 +44,6 @@
    "OPD of every ray": "Default reference sphere, exit pupil at the image (issue 30); see the afocal rows",
    "RMS wavefront of every field, from Optiland's OPD": "8.35 against 7.66 waves (issue 30)"
   },
-  "raycrafter": {
-   "Ray fan (tangential), every field": "Zemax's rays carried 1 mm on, to RayCrafter's image"
-  }
+  "raycrafter": {}
  }
 }

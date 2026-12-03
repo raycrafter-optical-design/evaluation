@@ -29,16 +29,16 @@
 <header class="top">
   <p class="eyebrow">RayCrafter (dev) vs Zemax</p>
   <h1>Asphere Edmund67248: RayCrafter (dev) against Zemax</h1>
-  <p class="lede">The asphere Edmund 67248, exported by RayCrafter and traced by Zemax. The surfaces are read as written. Rays and RMS spot radius match. Not all matches: the MTF differs by 0.022.</p>
+  <p class="lede">The asphere Edmund 67248, exported by RayCrafter and traced by Zemax. The surfaces are read as written. Rays, RMS spot radius and field curvature match. Not all matches: the MTF at 1 deg differs by 0.022 (Fail, against a limit of 0.02) and the RMS wavefront by 0.0021 waves.</p>
   <div class="meta">
-    <span>RayCrafter dev <b>d5d3377b</b></span>
+    <span>RayCrafter dev <b>891febba</b></span>
     <span>Zemax <b>24.1.3</b></span>
     <span>λ <b>0.5876 µm</b></span>
     <span>Zemax run <b>2026-12-03</b></span>
   </div>
 </header>
 
-<section style="border-bottom:0;padding-bottom:0"><div class="callout"><strong class="h">Not working on this page</strong><ul><li>MTF (one wavelength), every field: differs by 0.02246</li><li>MTF (all wavelengths), every field: differs by 0.02246</li></ul><p>RMS wavefront of a strongly aberrated image: RayCrafter compares plane waves at the chief ray&#x27;s image point (a reference sphere of infinite radius), Zemax uses a sphere at the exit pupil. The two agree near focus and part as the aberration grows. The same system measured on a sphere at the exit pupil (with Optiland) gives Zemax&#x27;s number on the axis.</p></div></section>
+<section style="border-bottom:0;padding-bottom:0"><div class="callout"><strong class="h">Not working on this page</strong><ul><li>MTF (one wavelength), every field: differs by 0.02237</li><li>MTF (all wavelengths), every field: differs by 0.02237</li></ul><p>RMS wavefront of a strongly aberrated image: RayCrafter now measures the phase about a sphere at the exit pupil, as Zemax does (&lt;a href=&quot;https://github.com/raycrafter-optical-design/raycrafter/issues/199&quot;&gt;raycrafter #199&lt;/a&gt;), so the two agree to 0.0021 waves of Zemax&#x27;s 1.16 waves at the largest field; the difference is still more than the match threshold of 0.001 waves, so the row is Partial.</p></div></section>
 
 <section id="tested">
   <h2>What is tested</h2>
@@ -49,7 +49,7 @@
 <section id="verdict">
   <h2>RayCrafter against Zemax</h2>
   <div class="callout warn"><strong class="h">This is RayCrafter's development branch</strong>
-  <p>RayCrafter at commit <a href="https://github.com/raycrafter-optical-design/raycrafter/commit/d5d3377b40443593cb14b1a34265eae860570e5e">d5d3377b</a> of
+  <p>RayCrafter at commit <a href="https://github.com/raycrafter-optical-design/raycrafter/commit/891febba62eb7d63cfe1cb2fb96fd6af7381904f">891febba</a> of
   <code>dev</code>, not the release on PyPI. The <code>.zmx</code> was exported at
   <a href="https://github.com/raycrafter-optical-design/raycrafter/commit/d5d3377b40443593cb14b1a34265eae860570e5e">d5d3377b</a>.</p></div>
   <p>RayCrafter opens the project itself; Zemax (OpticStudio
@@ -73,17 +73,17 @@
     <tr><td>Ray fans, tangential and sagittal</td><td class="num">2.91e−07 mm</td><td class="num">1e−06 / 0.001 mm</td><td><span class="chip ok">Match</span></td></tr>
     <tr><td>RMS spot against focus, every field<span class="src">Where the two ranges overlap</span></td><td class="num">0.4418 % of the largest</td><td class="num">0.1 / 2 % of the largest</td><td><span class="chip warn">Partial</span></td></tr>
     <tr><td>RMS spot against field<span class="src">From the axis to the largest field, 21 angles</span></td><td class="num">0 %</td><td class="num">0.1 / 2 %</td><td><span class="chip ok">Match</span></td></tr>
-    <tr><td>RMS wavefront against field<span class="src">Piston and tilt removed; at the largest field, Zemax 1.155 and RayCrafter 1.154 waves</span></td><td class="num">0.002009 waves</td><td class="num">0.001 / 0.01 waves, or 1 % of Zemax&#x27;s if larger, to fail</td><td><span class="chip warn">Partial</span></td></tr>
-    <tr><td>Strehl ratio, every field<span class="src">Against Zemax&#x27;s Huygens PSF, which prints three decimals.</span></td><td class="num">0.001427</td><td class="num">0.005 / 0.02</td><td><span class="chip ok">Match</span></td></tr>
-    <tr><td>MTF (one wavelength), every field<span class="src">At RayCrafter&#x27;s own frequencies.</span></td><td class="num">0.02246</td><td class="num">0.005 / 0.02</td><td><span class="chip bad">Fail</span></td></tr>
+    <tr><td>RMS wavefront against field<span class="src">Piston and tilt removed; at the largest field, Zemax 1.155 and RayCrafter 1.154 waves</span></td><td class="num">0.002052 waves</td><td class="num">0.001 / 0.01 waves, or 1 % of Zemax&#x27;s if larger, to fail</td><td><span class="chip warn">Partial</span></td></tr>
+    <tr><td>Strehl ratio, every field<span class="src">Against Zemax&#x27;s Huygens PSF, which prints three decimals.</span></td><td class="num">0.00143</td><td class="num">0.005 / 0.02</td><td><span class="chip ok">Match</span></td></tr>
+    <tr><td>MTF (one wavelength), every field<span class="src">At RayCrafter&#x27;s own frequencies.</span></td><td class="num">0.02237</td><td class="num">0.005 / 0.02</td><td><span class="chip bad">Fail</span></td></tr>
     <tr><td>MTF (one wavelength), cutoff frequency, every field<span class="src">Of the fields where Zemax&#x27;s table reaches beyond the cutoff. Cycles/mm, RayCrafter then Zemax: 2056 and 2040; 2056 and 2041</span></td><td class="num">0.7555 %</td><td class="num">2 / 5 %</td><td><span class="chip ok">Match</span></td></tr>
-    <tr><td>MTF (all wavelengths), every field<span class="src">At RayCrafter&#x27;s own frequencies.</span></td><td class="num">0.02246</td><td class="num">0.005 / 0.02</td><td><span class="chip bad">Fail</span></td></tr>
+    <tr><td>MTF (all wavelengths), every field<span class="src">At RayCrafter&#x27;s own frequencies.</span></td><td class="num">0.02237</td><td class="num">0.005 / 0.02</td><td><span class="chip bad">Fail</span></td></tr>
     <tr><td>MTF (all wavelengths), cutoff frequency, every field<span class="src">Of the fields where Zemax&#x27;s table reaches beyond the cutoff. Cycles/mm, RayCrafter then Zemax: 2056 and 2040; 2056 and 2041</span></td><td class="num">0.7555 %</td><td class="num">2 / 5 %</td><td><span class="chip ok">Match</span></td></tr>
     <tr><td>Grid distortion, largest<span class="src">Zemax 0.0039 %</span></td><td class="num">2.75e−07 percentage points</td><td class="num">0.005 / 0.05 percentage points</td><td><span class="chip ok">Match</span></td></tr>
     <tr><td>Distortion, f-tan<span class="src">At the largest field: Zemax -0.0039 %, RayCrafter -0.0039 %</span></td><td class="num">3.97e−11 percentage points</td><td class="num">0.005 / 0.05 percentage points</td><td><span class="chip ok">Match</span></td></tr>
     <tr><td>Distortion, f-theta<span class="src">At the largest field: Zemax 0.006255 %, RayCrafter 0.006255 %</span></td><td class="num">6.2e−11 percentage points</td><td class="num">0.005 / 0.05 percentage points</td><td><span class="chip ok">Match</span></td></tr>
-    <tr><td>Field curvature, change from the axis<span class="src">At 0, 1°, the angles RayCrafter plots</span></td><td class="num">0.000481 mm</td><td class="num">0.01 / 0.1 mm</td><td><span class="chip ok">Match</span></td></tr>
-    <tr><td>Field curvature<span class="src">RayCrafter takes the best focus of a whole fan, Zemax that of rays near the chief ray, so they differ with spherical aberration</span></td><td class="num">0.009949 mm</td><td class="num">0.01 / 0.1 mm</td><td><span class="chip ok">Match</span></td></tr>
+    <tr><td>Field curvature, change from the axis<span class="src">At 0, 1°, the angles RayCrafter plots</span></td><td class="num">6.81e−05 mm</td><td class="num">0.01 / 0.1 mm</td><td><span class="chip ok">Match</span></td></tr>
+    <tr><td>Field curvature<span class="src">RayCrafter takes the best focus of a whole fan, Zemax that of rays near the chief ray, so they differ with spherical aberration</span></td><td class="num">6.81e−05 mm</td><td class="num">0.01 / 0.1 mm</td><td><span class="chip ok">Match</span></td></tr>
   </tbody></table></div>
 
 </section>
