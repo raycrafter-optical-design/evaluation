@@ -180,3 +180,9 @@ paraxial pupil and its rim rays reach 4.0103 mm on a 4.0 mm stop, while RayCraft
 exactly. The export must make Zemax do what RayCrafter does; RayCrafter should re-export.
 **Supersedes:** 2026-12-03 "With Float By Stop Size, Zemax's rim ring is left out of the
 light-through share".
+
+## 2026-12-03: Agents may file RayCrafter issues themselves
+**Decision:** agents file RayCrafter issues and comments directly; Optiland and other outside
+projects are still filed only by the human coder. **Why:** RayCrafter is our own project, so a
+draft-and-hand-over step only slows it; reports to outside projects cost credibility if wrong.
+Rob decided.
