@@ -22,7 +22,7 @@ from optiland import backend as be
 from optiland.fileio import load_zemax_file
 from optiland.interactions.thin_lens_interaction_model import ThinLensInteractionModel
 
-from evaluation_tools.from_zemax.zemax_glass import ignored_surfaces
+from evaluation_tools.from_zemax.zemax_glass import ignored_surfaces, zmx_text
 from evaluation_tools.from_zemax.zemax_text import (
     drop_ignored_surfaces,
     expand_surface_tilts,
@@ -170,7 +170,7 @@ def prepare_zmx(
     preparation is written only once. Parameters are as for ``load``.
     """
     stem = zmx_source.stem
-    text = zmx_source.read_text(encoding="utf-16")
+    text = zmx_text(zmx_source.read_bytes())  # UTF-16 from Zemax; the lens_vault files are ASCII
     if galvo_angle_deg is not None:
         text = set_galvo_angle(text, galvo_angle_deg)
     text = expand_surface_tilts(text)

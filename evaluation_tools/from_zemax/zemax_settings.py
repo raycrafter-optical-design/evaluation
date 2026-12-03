@@ -20,11 +20,14 @@ SETTINGS_FILE = "zemax_analyses.json"
 FLOAT_BY_STOP = "as_exported_float_by_stop_size"
 SET_APODIZATION = "as_exported_set_apodization"
 QUICK_FOCUS = "as_exported_quick_focus"
+RAY_AIMING = "own_fields_ray_aiming_"  # followed by the setting: off, paraxial or real
+RAY_AIMING_SETTINGS = ("off", "paraxial", "real")  # Zemax's RayAimingMethod, in lower case
 PRIMARY = 1  # wavelength number, unless the settings name another; see ``wavelength_number``
 FIELD_UNITS = {
     "Angle": "deg",
     "ObjectHeight": "mm",
     "ParaxialImageHeight": "mm",
+    "RealImageHeight": "mm",
 }  # by Zemax's name of the field type
 
 
@@ -123,6 +126,10 @@ def planned_systems(settings: dict[str, Any]) -> list[str]:
             names.append(name)
     if settings.get("own_fields", {}).get("also_afocal"):
         names.append("own_fields_afocal")
+    for setting in settings.get("own_fields", {}).get("also_ray_aiming", []):
+        if setting not in RAY_AIMING_SETTINGS:
+            raise SystemExit(f"also_ray_aiming: {setting!r} is not one of {RAY_AIMING_SETTINGS}.")
+        names.append(RAY_AIMING + setting)
     for key, name in (
         ("also_float_by_stop_size", FLOAT_BY_STOP),
         ("also_set_apodization", SET_APODIZATION),
@@ -252,6 +259,10 @@ def list_plan(design_dir: Path, settings: dict[str, Any]) -> None:
     sampling = settings["sampling"]
     for name in planned_systems(settings):
         print(f"  {name}")
+        if name.startswith(RAY_AIMING):
+            print(f"    ray aiming set to {name.removeprefix(RAY_AIMING)} through Zemax: ", end="")
+            print("everything done for own_fields")
+            continue
         if name == FLOAT_BY_STOP:
             print('    aperture type "Float By Stop Size": prescription, first-order numbers')
             continue

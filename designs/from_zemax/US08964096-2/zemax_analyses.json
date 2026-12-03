@@ -1,0 +1,34 @@
+{
+ "zmx": "US08964096-2.zmx",
+ "own_fields": {
+  "field_type": "Angle",
+  "fields_y": [
+   0,
+   16,
+   23
+  ],
+  "also_ray_aiming": [
+   "real"
+  ]
+ },
+ "sampling": {
+  "wavelength": 2,
+  "ray_rings": 10,
+  "fft_pupil": "S_64x64",
+  "wavefront_map": "S_64x64",
+  "huygens_pupil": "S_32x32",
+  "huygens_image": "S_32x32",
+  "huygens_image_delta_um": 1.0,
+  "mtf_max_per_mm": 10.0,
+  "focus_range_mm": 1.0,
+  "skip": [
+   "field_curvature_distortion_f_tan",
+   "field_curvature_distortion_f_theta",
+   "grid_distortion",
+   "strehl_vs_field",
+   "rms_spot_vs_focus",
+   "fft_mtf",
+   "huygens_psf"
+  ]
+ }
+}

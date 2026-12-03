@@ -1,0 +1,38 @@
+@@ZEMAX_RUN@@
+<section id="layout">
+  <div class="title-row"><h2>System layout</h2></div>
+  <p>Drawn from Optiland's surface positions and rays. Zemax has not been run on this design yet: the comparison with our own Zemax run, and with RayCrafter, comes after it.</p>
+  <figure><div class="plate"><img src="../optiland_analysis/figs/layout.png" alt="Ray paths through the system"></div>
+    <figcaption>Light travels from left to right.</figcaption></figure>
+  <figure><div class="plate"><img src="../optiland_analysis/figs/spots.png" alt="Optiland spot diagrams"></div>
+    <figcaption>Optiland's spot diagrams at the file's own fields.</figcaption></figure>
+</section>
+
+<section id="stored-semi-diameters">
+  <h2>Semi-diameters stored in the file</h2>
+  <p>Zemax stores, for every surface whose semi-diameter is automatic, the largest ray radius it computed. We re-trace the file in Optiland and take the largest local ray radius. Status is computed from the tolerances in <code>comparison.json</code>: match within 0.5%, partial within 5%.</p>
+  <div class="tally">@@TALLY@@</div>
+  <div class="scroll"><table>
+  <thead><tr><th>Quantity</th><th class="num">Zemax</th><th class="num">Optiland</th><th class="num">Difference</th><th>Result</th></tr></thead>
+  <tbody>
+@@VERDICT_ROWS@@
+  </tbody></table></div>
+  @@EXCLUDED@@
+</section>
+
+<section id="lens-data">
+  <h2>Lens data</h2>
+  <p>Prescription as stored in the Zemax file. The Optiland radius is read back from the loaded model, so a difference would show an import error.</p>
+  <div class="scroll"><table>
+  <thead><tr><th class="num">Zemax #</th><th>Comment</th><th>Type</th><th class="num">Radius, Zemax (mm)</th><th class="num">Radius, Optiland (mm)</th><th class="num">Thickness (mm)</th><th>Glass</th><th class="num">Semi-diameter (mm)</th><th class="num">Clear aperture (mm)</th></tr></thead>
+  <tbody>
+@@LENS_ROWS@@
+  </tbody></table></div>
+</section>
+
+<section id="reproduce" style="border-bottom:0">
+  <h2>Reproduce</h2>
+<pre>export UV_PROJECT_ENVIRONMENT=~/uv_venvs/evaluation_mac
+uv run python -m evaluation_tools.from_zemax.analyze_zmx designs/from_zemax/US02158507-1
+uv run python -m evaluation_tools.build_summary                    # regenerates all HTML</pre>
+</section>

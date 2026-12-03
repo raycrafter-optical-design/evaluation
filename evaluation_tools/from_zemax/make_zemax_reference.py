@@ -30,6 +30,11 @@ A design is analysed as one or more *systems*, each in a folder of its own. Desi
 ``own_fields_afocal``
     As ``own_fields``, with "Afocal Image Space" ticked, so that the wavefront of a nearly
     collimated output is measured from a plane.
+``own_fields_ray_aiming_off``, ``_paraxial``, ``_real``
+    Where asked for (``own_fields.also_ray_aiming``): as ``own_fields``, with Zemax's ray aiming set
+    through Zemax and the system saved as ``system.zmx`` (raycrafter #204). ``surfaces.csv`` of
+    every system has the paraxial marginal ray's height at each surface (operand PMGY) beside the
+    real rays' reach.
 
 Designs made in RayCrafter (``designs/from_raycrafter/``) have:
 
@@ -89,6 +94,7 @@ from evaluation_tools.from_zemax.zemax_settings import (  # noqa: E402
     FLOAT_BY_STOP,
     OUTPUT_FOLDER,
     QUICK_FOCUS,
+    RAY_AIMING,
     SET_APODIZATION,
     angle_label,
     beam_analyses,
@@ -357,6 +363,10 @@ def surface_rows(run: Run, hx: float, hy: float, label: dict[str, Any]) -> list[
         matrix = list(run.oss.LDE.GetGlobalMatrix(number))[1:13]
         names = [f"r{i}{j}" for i in (1, 2, 3) for j in (1, 2, 3)] + ["x_mm", "y_mm", "z_mm"]
         row.update({f"global_{name}": plain(value) for name, value in zip(names, matrix)})
+        row["paraxial_marginal_y_mm"] = run.attempt(
+            f"surface {number} paraxial marginal ray",
+            lambda number=number: run.operand("PMGY", number, run.wavelength),
+        )
         row.update(dict.fromkeys(EXTENT_COLUMNS + CHIEF_COLUMNS))
         traced = run.attempt(
             f"surface {number} rays, {', '.join(f'{k} {v}' for k, v in label.items())}",
@@ -559,6 +569,25 @@ def do_own_fields_afocal(run: Run, source: Path, name: str) -> None:
     run.oss.SystemData.Aperture.AFocalImageSpace = True
     if not run.oss.SystemData.Aperture.AFocalImageSpace:
         raise RuntimeError("Afocal Image Space was not ticked")
+    run.oss.update_status()
+    run.oss.save_as(run.path(f"{name}/system.zmx").resolve())
+    system = read_system(run)
+    run.write_json(f"{name}/system.json", system)
+    do_surfaces_and_fields(run, name, system)
+
+
+def do_ray_aiming(run: Run, source: Path, name: str) -> None:
+    """The file at its own fields with ray aiming set through Zemax (off, paraxial or real),
+    saved as ``system.zmx``, which also shows how Zemax writes that setting (the RAIM line;
+    raycrafter #204). Everything done for ``own_fields`` is done again."""
+    LOG.info("==== %s", name)
+    open_design(run, source)
+    method = getattr(
+        run.zos.ZOSAPI.SystemData.RayAimingMethod, name.removeprefix(RAY_AIMING).capitalize()
+    )
+    run.oss.SystemData.RayAiming.RayAiming = method
+    if str(run.oss.SystemData.RayAiming.RayAiming) != str(method):
+        raise RuntimeError(f"ray aiming is {run.oss.SystemData.RayAiming.RayAiming}")
     run.oss.update_status()
     run.oss.save_as(run.path(f"{name}/system.zmx").resolve())
     system = read_system(run)
@@ -805,6 +834,10 @@ def do_design(zos: Any, oss: Any, design_dir: Path, settings: dict[str, Any], ou
         SET_APODIZATION: lambda: do_set_apodization(run, source, SET_APODIZATION),
         QUICK_FOCUS: lambda: do_quick_focus(run, source, QUICK_FOCUS),
     }
+    for setting in settings.get("own_fields", {}).get("also_ray_aiming", []):
+        steps[RAY_AIMING + setting] = lambda name=RAY_AIMING + setting: do_ray_aiming(
+            run, source, name
+        )
     for name in planned_systems(settings):
         run.attempt(f"system {name}", steps[name])
 
