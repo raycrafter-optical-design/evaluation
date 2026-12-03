@@ -20,6 +20,7 @@ SETTINGS_FILE = "zemax_analyses.json"
 FLOAT_BY_STOP = "as_exported_float_by_stop_size"
 SET_APODIZATION = "as_exported_set_apodization"
 QUICK_FOCUS = "as_exported_quick_focus"
+PARAXIAL_OPD_MODE_0 = "as_exported_paraxial_opd_mode_0"
 RAY_AIMING = "own_fields_ray_aiming_"  # followed by the setting: off, paraxial or real
 RAY_AIMING_SETTINGS = ("off", "paraxial", "real")  # Zemax's RayAimingMethod, in lower case
 PRIMARY = 1  # wavelength number, unless the settings name another; see ``wavelength_number``
@@ -100,13 +101,79 @@ def load_settings(design_dir: Path) -> dict[str, Any]:
     return settings
 
 
+def settings_changed(current: dict[str, Any], used: dict[str, Any], prefix: str = "") -> list[str]:
+    """The paths (``sampling.ray_rings``) where two settings dictionaries differ."""
+    paths = []
+    for key in sorted(set(current) | set(used)):
+        here, there = current.get(key), used.get(key)
+        if isinstance(here, dict) and isinstance(there, dict):
+            paths += settings_changed(here, there, f"{prefix}{key}.")
+        elif isinstance(here, list) and isinstance(there, list):
+            added = [item for item in here if item not in there]
+            removed = [item for item in there if item not in here]
+            if added or removed or here != there:
+                paths.append(f"{prefix}{key}: added {added}, removed {removed}")
+        elif here != there:
+            paths.append(f"{prefix}{key}: {there!r} -> {here!r}")
+    return paths
+
+
+def pending_reason(design_dir: Path) -> str | None:
+    """Why a design is waiting for Zemax, or None if its run was made with its present settings.
+
+    A design is pending if it has settings and no ``run.json``, or if the settings that made its
+    ``run.json`` (recorded there) differ from those in ``zemax_analyses.json``: asking for more
+    (finer rings, another analysis) is done by editing the settings, and the next run replaces
+    the old output. A ``run.json`` that records no settings is taken as current.
+    """
+    settings_path = design_dir / SETTINGS_FILE
+    if not settings_path.exists():
+        return None
+    run_path = design_dir / OUTPUT_FOLDER / "run.json"
+    if not run_path.exists():
+        return "no run yet"
+    used = json.loads(run_path.read_text(encoding="utf-8")).get("settings")
+    if used is None:
+        return None
+    changed = settings_changed(json.loads(settings_path.read_text(encoding="utf-8")), used)
+    return "settings changed since the run: " + "; ".join(changed) if changed else None
+
+
+def set_old_run_aside(design_dir: Path) -> Path | None:
+    """Move an existing ``Zemax_reference_output/`` to ``superseded/<date>_settings_changed/``
+    (``<date>`` is the old run's own; ``_2``, ``_3`` ... if that name is taken), as
+    ``export_zmx.py`` does for an old export. Nothing is deleted or copied: the whole folder is
+    renamed, so the new run is written to a folder that does not yet exist.
+
+    Returns
+    -------
+    pathlib.Path or None
+        The folder the old run is in now; None if the design has no run.
+    """
+    old = design_dir / OUTPUT_FOLDER
+    run_path = old / "run.json"
+    if not run_path.exists():
+        return None
+    date = json.loads(run_path.read_text(encoding="utf-8")).get("date", "undated")
+    superseded = design_dir / "superseded"
+    name, number = f"{date}_settings_changed", 1
+    while (superseded / name).exists():
+        number += 1
+        name = f"{date}_settings_changed_{number}"
+    destination = superseded / name
+    destination.mkdir(parents=True)
+    old.rename(destination / OUTPUT_FOLDER)
+    return destination
+
+
 def pending_designs(parents: list[Path] = DESIGNS) -> list[str]:
-    """The designs that say what Zemax is to do (``zemax_analyses.json``) and have no run."""
+    """The designs that say what Zemax is to do (``zemax_analyses.json``) and have no run, or
+    whose run was made with other settings (``pending_reason``)."""
     return sorted(
         path.parent.name
         for parent in parents
         for path in parent.glob(f"*/{SETTINGS_FILE}")
-        if not (path.parent / OUTPUT_FOLDER / "run.json").exists()
+        if pending_reason(path.parent) is not None
     )
 
 
@@ -134,6 +201,7 @@ def planned_systems(settings: dict[str, Any]) -> list[str]:
         ("also_float_by_stop_size", FLOAT_BY_STOP),
         ("also_set_apodization", SET_APODIZATION),
         ("also_quick_focus", QUICK_FOCUS),
+        ("also_paraxial_opd_mode_0", PARAXIAL_OPD_MODE_0),
     ):
         if settings.get("as_exported", {}).get(key):
             names.append(name)
@@ -189,12 +257,29 @@ def beam_analyses(sampling: dict[str, Any], field: int) -> list[tuple[str, str, 
             },
         ),
     ]
+    if sampling.get("fft_psf"):
+        analyses.append(fft_psf_analysis(sampling, one))
     if sampling.get("focus_at_each_beam"):
         analyses += focus_analyses(sampling)
     if sampling.get("mtf_diffraction_limit"):
         limit = {**one, **pupil, "MaximumFrequency": sampling["mtf_max_per_mm"]}
         analyses.append(("fft_mtf_with_limit", "FftMtf", {**limit, "ShowDiffractionLimit": True}))
     return without_skipped(analyses, sampling)
+
+
+def fft_psf_analysis(
+    sampling: dict[str, Any], one: dict[str, Any]
+) -> tuple[str, str, dict[str, Any]]:
+    """Zemax's FFT PSF, built from the wavefront map, whose text gives its Strehl ratio.
+
+    ``sampling.fft_psf`` is true (pupil and image samplings are ``fft_pupil``) or a dictionary
+    with ``pupil`` and ``image`` samplings (Zemax's ``S_256x256`` names); the image sampling must
+    not be smaller than the pupil's. The image delta is left to Zemax.
+    """
+    asked = sampling["fft_psf"] if isinstance(sampling["fft_psf"], dict) else {}
+    pupil = asked.get("pupil", sampling["fft_pupil"])
+    image = asked.get("image", pupil)
+    return ("fft_psf", "FftPsf", {**one, "SampleSize": pupil, "OutputSize": image})
 
 
 def rms_settings(sampling: dict[str, Any]) -> dict[str, Any]:
@@ -257,6 +342,11 @@ def list_plan(design_dir: Path, settings: dict[str, Any]) -> None:
     """Print what would be done, without Zemax."""
     print(f"{design_dir.name}: {settings['zmx']} -> {design_dir / OUTPUT_FOLDER}")
     sampling = settings["sampling"]
+    reason = pending_reason(design_dir)
+    if reason:
+        print(f"  why: {reason}")
+    if sampling.get("sagittal_fan_points"):
+        print(f"  sagittal fan: {sampling['sagittal_fan_points']} rays at each field")
     if settings.get("glass_catalogues_added"):
         print("  glass catalogues added:", ", ".join(settings["glass_catalogues_added"]))
     for name in planned_systems(settings):
@@ -267,6 +357,10 @@ def list_plan(design_dir: Path, settings: dict[str, Any]) -> None:
             continue
         if name == FLOAT_BY_STOP:
             print('    aperture type "Float By Stop Size": prescription, first-order numbers')
+            continue
+        if name == PARAXIAL_OPD_MODE_0:
+            print("    every Paraxial surface set to OPD mode 0 through Zemax: ", end="")
+            print("everything done for as_exported")
             continue
         if name == QUICK_FOCUS:
             print("    Quick Focus (spot size radial, centroid): thickness, first-order numbers")

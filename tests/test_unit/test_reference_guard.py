@@ -55,3 +55,34 @@ def test_moving_reference_output_into_superseded_is_allowed_but_elsewhere_is_not
     git(tmp_path, "mv", superseded, "designs/from_zemax/a_design/spot.txt")
     git(tmp_path, "add", "-A")
     assert reference_problems(staged_changes(tmp_path)) == [f"moved: {REFERENCE}"]
+
+
+def test_a_new_run_over_an_old_one_is_allowed_if_the_old_one_is_kept_in_superseded(tmp_path):
+    from evaluation_tools.reference_guard import kept_in_superseded
+
+    reference = make_repo_with_reference(tmp_path)
+    kept = reference.parent.parent / "superseded" / "2026-12-03_settings_changed"
+    copy = kept / "Zemax_reference_output" / "spot.txt"
+    copy.parent.mkdir(parents=True)
+    copy.write_text(reference.read_text(encoding="utf-8"), encoding="utf-8")
+    reference.write_text("RMS radius 9.999\n", encoding="utf-8")
+    git(tmp_path, "add", ".")
+
+    changes = staged_changes(tmp_path)
+    assert reference_problems(changes) == [f"modified: {REFERENCE}"]
+    assert reference_problems(changes, kept_in_superseded(tmp_path, changes)) == []
+
+
+def test_a_new_run_is_refused_if_the_kept_copy_is_not_the_old_content(tmp_path):
+    from evaluation_tools.reference_guard import kept_in_superseded
+
+    reference = make_repo_with_reference(tmp_path)
+    copy = reference.parent.parent / "superseded" / "x" / "Zemax_reference_output" / "spot.txt"
+    copy.parent.mkdir(parents=True)
+    copy.write_text("something else\n", encoding="utf-8")
+    reference.write_text("RMS radius 9.999\n", encoding="utf-8")
+    git(tmp_path, "add", ".")
+    changes = staged_changes(tmp_path)
+    assert reference_problems(changes, kept_in_superseded(tmp_path, changes)) == [
+        f"modified: {REFERENCE}"
+    ]

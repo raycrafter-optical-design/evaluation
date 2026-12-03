@@ -102,6 +102,13 @@ def huygens_strehl(path: Path) -> float:
     return float(re.search(r"Strehl ratio:\s*([\d.]+)", path.read_text(encoding="utf-8")).group(1))
 
 
+def fft_psf_strehl(path: Path) -> float | None:
+    """The Strehl ratio of an ``fft_psf.txt``, or None where Zemax gives none (the aberrations
+    are then too large for it)."""
+    found = re.search(r"(?i)Strehl ratio:\s*([\d.]+)", path.read_text(encoding="utf-8"))
+    return float(found.group(1)) if found else None
+
+
 def seidel_totals(path: Path) -> np.ndarray:
     """Zemax's total S1 to S5 of a ``seidel.txt`` (six decimals)."""
     line = re.search(r"(?m)^TOT\s+(.*)$", path.read_text(encoding="utf-8")).group(1)

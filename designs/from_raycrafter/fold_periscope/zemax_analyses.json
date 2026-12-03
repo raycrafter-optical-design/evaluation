@@ -24,6 +24,7 @@
    4.0
   ],
   "mtf_max_per_mm": 100.0,
-  "focus_range_mm": 3.0
+  "focus_range_mm": 3.0,
+  "fft_psf": true
  }
 }

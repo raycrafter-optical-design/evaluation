@@ -47,6 +47,9 @@ Designs made in RayCrafter (``designs/from_raycrafter/``) have:
     Where asked for, the same with the design's apodization set through Zemax itself.
 ``as_exported_quick_focus``
     Where asked for, the same after Zemax's Quick Focus: where Zemax puts the focus.
+``as_exported_paraxial_opd_mode_0``
+    Where asked for, the same with every Paraxial surface set to OPD mode 0 (the export writes
+    mode 1, "integrates the actual phase"): raycrafter #217.
 
 ``as_exported/saved_by_zemax.zmx`` is the export as Zemax writes it again, unchanged.
 
@@ -87,12 +90,14 @@ from evaluation_tools.from_zemax.zemax_rays import (  # noqa: E402
     beam_numbers,
     check_same_ray,
     extent,
+    sagittal_fan,
     trace_pupil,
 )
 from evaluation_tools.from_zemax.zemax_settings import (  # noqa: E402
     FIELD_UNITS,
     FLOAT_BY_STOP,
     OUTPUT_FOLDER,
+    PARAXIAL_OPD_MODE_0,
     QUICK_FOCUS,
     RAY_AIMING,
     SET_APODIZATION,
@@ -105,6 +110,7 @@ from evaluation_tools.from_zemax.zemax_settings import (  # noqa: E402
     load_settings,
     pending_designs,
     planned_systems,
+    set_old_run_aside,
     wavelength_number,
 )
 from evaluation_tools.from_zemax.zemax_windows import (  # noqa: E402
@@ -694,6 +700,51 @@ def do_set_apodization(run: Run, source: Path, name: str) -> None:
     do_fields(run, name, system)
 
 
+def paraxial_surfaces(run: Run) -> list[int]:
+    """The numbers of the surfaces of type Paraxial."""
+    return [
+        number
+        for number in range(run.oss.LDE.NumberOfSurfaces)
+        if str(run.oss.LDE.GetSurfaceAt(number).TypeName) == "Paraxial"
+    ]
+
+
+def set_paraxial_opd_mode(run: Run, mode: int) -> list[int]:
+    """Set the OPD mode (the second parameter, ``PARM 2``: 0 or 1) of every Paraxial surface,
+    and check each took it; return their numbers.
+
+    Raises
+    ------
+    RuntimeError
+        If the system has no Paraxial surface, or one did not take the mode.
+    """
+    column = run.zos.ZOSAPI.Editors.LDE.SurfaceColumn.Par2
+    surfaces = paraxial_surfaces(run)
+    if not surfaces:
+        raise RuntimeError("the system has no Paraxial surface")
+    for number in surfaces:
+        cell = run.oss.LDE.GetSurfaceAt(number).GetSurfaceCell(column)
+        cell.DoubleValue = float(mode)
+        if int(round(cell.DoubleValue)) != mode:
+            raise RuntimeError(f"surface {number}: the OPD mode is {cell.DoubleValue}, not {mode}")
+    return surfaces
+
+
+def do_paraxial_opd_mode_0(run: Run, source: Path, name: str) -> None:
+    """The exported file with every Paraxial surface in OPD mode 0, saved as ``system.zmx``
+    (its ``PARM 2 0``); everything done for ``as_exported`` is done again (raycrafter #217).
+    ``paraxial_opd_mode.json`` says which surfaces were set."""
+    LOG.info("==== %s", name)
+    open_design(run, source)
+    surfaces = set_paraxial_opd_mode(run, 0)
+    run.oss.update_status()
+    run.oss.save_as(run.path(f"{name}/system.zmx").resolve())
+    run.write_json(f"{name}/paraxial_opd_mode.json", {"surfaces": surfaces, "opd_mode": 0})
+    system = read_system(run)
+    run.write_json(f"{name}/system.json", system)
+    do_surfaces_and_fields(run, name, system)
+
+
 def quick_focus(run: Run) -> None:
     """Zemax's Quick Focus: smallest RMS spot radius about the centroid, by the last thickness."""
     tool = run.oss.Tools.OpenQuickFocus()
@@ -750,6 +801,22 @@ def trace_fields(run: Run, name: str, system: dict[str, Any], wavelength: int) -
     run.attempt(relative, lambda: run.write_csv(relative, rays))
 
 
+def trace_sagittal_fans(run: Run, name: str, system: dict[str, Any], points: int) -> None:
+    """The rays of a sagittal-only fan (``px`` from -1 to 1, ``py`` = 0) of every field at the
+    image, with each ray's OPD: ``rays_at_image_sagittal_fan.csv``."""
+    unit = FIELD_UNITS[system["field_type"]]
+    rays: list[dict[str, Any]] = []
+    for number, (x, y, hx, hy) in enumerate(normalised_fields(system), start=1):
+        label = {"field": number, f"field_x_{unit}": x, f"field_y_{unit}": y}
+        traced = run.attempt(
+            f"{name} field {number} sagittal fan",
+            lambda hx=hx, hy=hy: trace_pupil(run, hx, hy, "Image", pupil=sagittal_fan(points)),
+        )
+        rays += [{**label, **ray} for ray in traced or []]
+    relative = f"{name}/rays_at_image_sagittal_fan.csv"
+    run.attempt(relative, lambda: run.write_csv(relative, rays))
+
+
 def do_fields(run: Run, name: str, system: dict[str, Any]) -> None:
     """Everything that is done at each field of the loaded system, and over its fields."""
     unit = FIELD_UNITS[system["field_type"]]
@@ -769,6 +836,9 @@ def do_fields(run: Run, name: str, system: dict[str, Any]) -> None:
             rays += [{**label, **ray} for ray in traced]
     run.attempt(f"{name} numbers", lambda: run.write_csv(f"{name}/fields.csv", numbers))
     run.attempt(f"{name} rays", lambda: run.write_csv(f"{name}/rays_at_image.csv", rays))
+    fan_points = run.settings["sampling"].get("sagittal_fan_points")
+    if fan_points:
+        trace_sagittal_fans(run, name, system, fan_points)
 
     largest = max(abs(row[f"field_y_{unit}"]) for row in numbers)
     if largest > 0:  # otherwise there is only the axis, and nothing to scan
@@ -868,6 +938,7 @@ def do_design(zos: Any, oss: Any, design_dir: Path, settings: dict[str, Any], ou
         FLOAT_BY_STOP: lambda: do_float_by_stop_size(run, source, FLOAT_BY_STOP),
         SET_APODIZATION: lambda: do_set_apodization(run, source, SET_APODIZATION),
         QUICK_FOCUS: lambda: do_quick_focus(run, source, QUICK_FOCUS),
+        PARAXIAL_OPD_MODE_0: lambda: do_paraxial_opd_mode_0(run, source, PARAXIAL_OPD_MODE_0),
     }
     for setting in settings.get("own_fields", {}).get("also_ray_aiming", []):
         steps[RAY_AIMING + setting] = lambda name=RAY_AIMING + setting: do_ray_aiming(
@@ -908,6 +979,7 @@ def connect() -> tuple[Any, Any]:
 def run_design(zos: Any, oss: Any, design_dir: Path, settings: dict[str, Any]) -> int:
     """Do one design in a temporary folder, log it and copy it; return how many steps failed."""
     destination = design_dir / OUTPUT_FOLDER
+    finished = False
     with tempfile.TemporaryDirectory(ignore_cleanup_errors=True) as temporary:
         output = Path(temporary)
         handler = logging.FileHandler(output / "run.log", mode="w", encoding="utf-8")
@@ -916,6 +988,7 @@ def run_design(zos: Any, oss: Any, design_dir: Path, settings: dict[str, Any]) -
         try:
             LOG.info("%s with %s", design_dir.name, software_versions(zos))
             run = do_design(zos, oss, design_dir, settings, output)
+            finished = True
             LOG.info("%s: %d files written.", design_dir.name, len(run.written))
             for step in run.failed:
                 LOG.info("  FAILED: %s", step)
@@ -926,7 +999,12 @@ def run_design(zos: Any, oss: Any, design_dir: Path, settings: dict[str, Any]) -
         finally:
             LOG.removeHandler(handler)
             handler.close()
-            copy_output(output, destination)
+            if finished:  # ground truth is only added to: an earlier run is set aside, not replaced
+                aside = set_old_run_aside(design_dir)
+                if aside:
+                    LOG.info("%s: the earlier run is now in %s", design_dir.name, aside)
+            if finished or not (destination / "run.json").exists():
+                copy_output(output, destination)  # a run that stopped keeps an earlier one intact
         new = {path.relative_to(output) for path in output.rglob("*")}
         for path in sorted(p for p in destination.rglob("*") if p.is_file()):
             if path.relative_to(destination) not in new:
@@ -962,8 +1040,16 @@ def main() -> int:
     parser.add_argument("designs", nargs="*", help="design folders, e.g. twinkle_scan_lens")
     parser.add_argument("--check", action="store_true", help="only connect and print versions")
     parser.add_argument("--list", action="store_true", help="show what would be done; no Zemax")
-    parser.add_argument("--pending", action="store_true", help="every design not yet run")
-    parser.add_argument("--overwrite", action="store_true", help="replace an earlier run")
+    parser.add_argument(
+        "--pending",
+        action="store_true",
+        help="every design not yet run, or run with other settings",
+    )
+    parser.add_argument(
+        "--overwrite",
+        action="store_true",
+        help="run again; the earlier run is moved to superseded/",
+    )
     options = parser.parse_args()
     logging.basicConfig(level=logging.WARNING, format="%(message)s", stream=sys.stdout)
     logging.getLogger().handlers[0].setLevel(logging.INFO)  # tracebacks go to run.log only
@@ -977,6 +1063,7 @@ def main() -> int:
         if options.designs or options.overwrite:
             parser.error("--pending takes no design names and no --overwrite")
         options.designs = pending_designs()
+        options.overwrite = True  # a pending design may have an older run: set aside, not replaced
         if not options.designs:
             LOG.info("Every design has been run.")
             return 0

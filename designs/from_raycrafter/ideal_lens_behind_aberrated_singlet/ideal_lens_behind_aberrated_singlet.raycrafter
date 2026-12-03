@@ -1,0 +1,127 @@
+{
+  "format": "raycrafter-project",
+  "format_version": 24,
+  "written_by": "RayCrafter 0.0.9.dev90+g891febba6",
+  "elements": [
+    {
+      "type": "lens",
+      "part": {
+        "vendor": "Thorlabs",
+        "part_number": "LB1811-B",
+        "mount_type": null,
+        "clear_diameter_mm": 25.4
+      },
+      "front_z_mm": 100.0,
+      "flipped": false,
+      "surfaces": [
+        {
+          "radius_mm": 34.86,
+          "thickness_after_mm": 6.79,
+          "material_after": "N-BK7",
+          "conic": 0.0,
+          "aspheric_coefficients": [],
+          "semi_aperture_mm": null,
+          "is_own_stop": false
+        },
+        {
+          "radius_mm": -34.86,
+          "thickness_after_mm": 28.399308706547227,
+          "material_after": "air",
+          "conic": 0.0,
+          "aspheric_coefficients": [],
+          "semi_aperture_mm": null,
+          "is_own_stop": false
+        }
+      ],
+      "medium_after": "air",
+      "label": "",
+      "assembly": null,
+      "locked_to_next": false,
+      "is_stop": false,
+      "is_back_aperture": false
+    },
+    {
+      "type": "paraxial",
+      "part": {
+        "vendor": null,
+        "part_number": "Paraxial f=+12.5 mm",
+        "mount_type": null,
+        "clear_diameter_mm": 25.0
+      },
+      "front_z_mm": 110.0,
+      "focal_length_mm": 12.5,
+      "medium_after": "air",
+      "label": "",
+      "assembly": null,
+      "locked_to_next": false,
+      "is_stop": false,
+      "is_back_aperture": false
+    }
+  ],
+  "assemblies": [],
+  "next_assembly": 1,
+  "fields": [
+    {
+      "kind": "beam",
+      "diameter_mm": 20.0,
+      "angle_deg": 0.0,
+      "vergence_dioptres": 0.0,
+      "offset_mm": 0.0,
+      "wavelength_nm": 555.0,
+      "colour": null,
+      "round_across_beam": false,
+      "angle_x_deg": 0.0,
+      "offset_x_mm": 0.0
+    },
+    {
+      "kind": "beam",
+      "diameter_mm": 20.0,
+      "angle_deg": 5.0,
+      "vergence_dioptres": 0.0,
+      "offset_mm": 0.0,
+      "wavelength_nm": 555.0,
+      "colour": null,
+      "round_across_beam": false,
+      "angle_x_deg": 0.0,
+      "offset_x_mm": 0.0
+    },
+    {
+      "kind": "beam",
+      "diameter_mm": 20.0,
+      "angle_deg": 10.0,
+      "vergence_dioptres": 0.0,
+      "offset_mm": 0.0,
+      "wavelength_nm": 555.0,
+      "colour": null,
+      "round_across_beam": false,
+      "angle_x_deg": 0.0,
+      "offset_x_mm": 0.0
+    }
+  ],
+  "selected_field": 0,
+  "image_z_mm": 118.45775635549037,
+  "image_tangential_radius_mm": null,
+  "image_sagittal_radius_mm": null,
+  "image_gap_locked": false,
+  "source_z_mm": 100.0,
+  "source_gap_locked": true,
+  "rays_per_field": 5,
+  "colour_rule": "wavelength",
+  "detector": null,
+  "fields_fill_stop": false,
+  "stop_fill_fraction": 1.0,
+  "scan_mirror": {
+    "enabled": false,
+    "minor_diameter_mm": 10.0,
+    "thickness_mm": 0.0,
+    "max_scan_angle_deg": 5.0,
+    "laser_diameter_mm": 4.0,
+    "angle_count": 3,
+    "underfilled": false
+  },
+  "beam_profile": "uniform",
+  "gaussian_fill_factor": 1.0,
+  "source_medium": "air",
+  "imported_from": null,
+  "named_designs": []
+}

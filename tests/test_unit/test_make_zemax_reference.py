@@ -420,3 +420,169 @@ def test_a_catalogue_the_file_names_already_is_not_said_to_be_added():
         "Glass catalogues HOYA added to the file's SCHOTT, so that Zemax "
         "finds every glass the file names"
     ]
+
+
+def write_design(folder, settings, run_settings=None):
+    """A design folder with settings, and a run made with ``run_settings`` if they are given."""
+    (folder / zemax_settings.OUTPUT_FOLDER).mkdir(parents=True)
+    (folder / zemax_settings.SETTINGS_FILE).write_text(json.dumps(settings), encoding="utf-8")
+    if run_settings is not None:
+        run = {"settings": run_settings}
+        (folder / zemax_settings.OUTPUT_FOLDER / "run.json").write_text(json.dumps(run))
+
+
+def test_a_design_is_pending_again_when_its_settings_ask_for_more_than_its_run_had(tmp_path):
+    old = {"zmx": "a.zmx", "sampling": {"ray_rings": 12, "skip": ["wavefront_map", "seidel"]}}
+    new = {"zmx": "a.zmx", "sampling": {"ray_rings": 96, "skip": ["seidel"], "fft_psf": True}}
+    write_design(tmp_path / "changed", new, old)
+    write_design(tmp_path / "current", new, new)
+    write_design(tmp_path / "unrecorded", new, None)  # no run.json at all
+    (tmp_path / "unrecorded" / zemax_settings.OUTPUT_FOLDER / "run.json").write_text("{}")
+    assert zemax_settings.pending_designs([tmp_path]) == ["changed"]
+    reason = zemax_settings.pending_reason(tmp_path / "changed")
+    assert "sampling.ray_rings: 12 -> 96" in reason
+    assert "sampling.fft_psf: None -> True" in reason
+    assert "removed ['wavefront_map']" in reason
+    assert zemax_settings.pending_reason(tmp_path / "current") is None
+
+
+def test_a_design_with_no_run_says_so(tmp_path):
+    write_design(tmp_path / "new", {"zmx": "a.zmx"})
+    assert zemax_settings.pending_reason(tmp_path / "new") == "no run yet"
+
+
+def test_the_fft_psf_is_asked_for_only_where_the_settings_say_so():
+    sampling = {
+        "fft_pupil": "S_256x256",
+        "wavefront_map": "S_64x64",
+        "mtf_max_per_mm": 0.0,
+        "huygens_pupil": "S_64x64",
+        "huygens_image": "S_64x64",
+        "huygens_image_delta_um": 0.0,
+    }
+    assert "fft_psf" not in [each[0] for each in zemax_settings.beam_analyses(sampling, 1)]
+    sampling["fft_psf"] = True
+    named = {
+        name: (kind, values) for name, kind, values in zemax_settings.beam_analyses(sampling, 2)
+    }
+    kind, values = named["fft_psf"]
+    assert kind == "FftPsf"
+    assert values == {
+        "Field": 2,
+        "Wavelength": 1,
+        "SampleSize": "S_256x256",
+        "OutputSize": "S_256x256",
+    }
+    sampling["fft_psf"] = {"pupil": "S_512x512", "image": "S_1024x1024"}
+    values = {name: v for name, _, v in zemax_settings.beam_analyses(sampling, 1)}["fft_psf"]
+    assert (values["SampleSize"], values["OutputSize"]) == ("S_512x512", "S_1024x1024")
+
+
+def test_the_fft_psf_strehl_is_read_from_its_text(tmp_path):
+    from evaluation_tools.from_zemax import zemax_reference
+
+    text = tmp_path / "fft_psf.txt"
+    text.write_text("FFT PSF\nPeak Intensity: 1\nStrehl ratio:       0.091\n", encoding="utf-8")
+    assert zemax_reference.fft_psf_strehl(text) == pytest.approx(0.091)
+    text.write_text("FFT PSF\nno ratio given\n", encoding="utf-8")
+    assert zemax_reference.fft_psf_strehl(text) is None
+
+
+def test_a_sagittal_fan_is_a_line_in_x_with_the_chief_ray_first():
+    from evaluation_tools.from_zemax import zemax_rays
+
+    px, py = zemax_rays.sagittal_fan(5)
+    assert px == [0.0, -1.0, -0.5, 0.0, 0.5, 1.0]
+    assert py == [0.0] * 6
+    for bad in (4, 1):
+        with pytest.raises(ValueError, match="odd number"):
+            zemax_rays.sagittal_fan(bad)
+
+
+def test_paraxial_opd_mode_zero_is_a_system_of_its_own_where_asked_for():
+    settings = {"as_exported": {"also_paraxial_opd_mode_0": True}}
+    assert zemax_settings.planned_systems(settings) == [
+        "as_exported",
+        zemax_settings.PARAXIAL_OPD_MODE_0,
+    ]
+
+
+class FakeCell:
+    """A cell of the Lens Data Editor that keeps what it is given (or refuses it)."""
+
+    def __init__(self, value, accepts=True):
+        self.value, self.accepts = value, accepts
+
+    @property
+    def DoubleValue(self):  # noqa: N802  (Zemax's name)
+        return self.value
+
+    @DoubleValue.setter
+    def DoubleValue(self, value):  # noqa: N802
+        if self.accepts:
+            self.value = value
+
+
+def fake_editor_run(surfaces):
+    """A run whose Lens Data Editor has these surfaces: (type name, Par2 cell) pairs."""
+    rows = [
+        SimpleNamespace(TypeName=kind, GetSurfaceCell=lambda column, cell=cell: cell)
+        for kind, cell in surfaces
+    ]
+    editor = SimpleNamespace(NumberOfSurfaces=len(rows), GetSurfaceAt=lambda number: rows[number])
+    columns = SimpleNamespace(Par2="Par2")
+    zosapi = SimpleNamespace(Editors=SimpleNamespace(LDE=SimpleNamespace(SurfaceColumn=columns)))
+    return SimpleNamespace(oss=SimpleNamespace(LDE=editor), zos=SimpleNamespace(ZOSAPI=zosapi))
+
+
+def test_every_paraxial_surface_is_set_to_the_opd_mode():
+    cells = [FakeCell(1.0), FakeCell(1.0)]
+    run = fake_editor_run(
+        [("Standard", FakeCell(5.0)), ("Paraxial", cells[0]), ("Paraxial", cells[1])]
+    )
+    assert reference.set_paraxial_opd_mode(run, 0) == [1, 2]
+    assert [cell.value for cell in cells] == [0.0, 0.0]
+
+
+def test_a_paraxial_surface_that_keeps_its_mode_stops_the_step():
+    run = fake_editor_run([("Paraxial", FakeCell(1.0, accepts=False))])
+    with pytest.raises(RuntimeError, match="not 0"):
+        reference.set_paraxial_opd_mode(run, 0)
+    with pytest.raises(RuntimeError, match="no Paraxial surface"):
+        reference.set_paraxial_opd_mode(fake_editor_run([("Standard", FakeCell(0.0))]), 0)
+
+
+def test_an_earlier_run_is_set_aside_whole_and_nothing_is_deleted(tmp_path):
+    output = tmp_path / zemax_settings.OUTPUT_FOLDER
+    (output / "as_exported" / "field_+0_deg").mkdir(parents=True)
+    (output / "run.json").write_text(json.dumps({"date": "2026-12-03"}), encoding="utf-8")
+    (output / "as_exported" / "field_+0_deg" / "spot.txt").write_text("old spot")
+
+    first = zemax_settings.set_old_run_aside(tmp_path)
+
+    assert first == tmp_path / "superseded" / "2026-12-03_settings_changed"
+    assert not output.exists()  # the new run is written to a folder that does not exist yet
+    kept = first / zemax_settings.OUTPUT_FOLDER
+    assert (kept / "as_exported" / "field_+0_deg" / "spot.txt").read_text() == "old spot"
+    assert json.loads((kept / "run.json").read_text()) == {"date": "2026-12-03"}
+
+    # A second run of the same date does not take the first one's place.
+    output.mkdir()
+    (output / "run.json").write_text(json.dumps({"date": "2026-12-03"}), encoding="utf-8")
+    second = zemax_settings.set_old_run_aside(tmp_path)
+    assert second.name == "2026-12-03_settings_changed_2"
+    assert (first / zemax_settings.OUTPUT_FOLDER / "run.json").exists()
+    assert (second / zemax_settings.OUTPUT_FOLDER / "run.json").exists()
+
+
+def test_a_design_with_no_run_has_nothing_to_set_aside(tmp_path):
+    assert zemax_settings.set_old_run_aside(tmp_path) is None
+    assert not (tmp_path / "superseded").exists()
+
+
+def test_superseded_runs_are_not_designs_and_are_not_pending(tmp_path):
+    write_design(tmp_path / "a", {"zmx": "a.zmx"}, {"zmx": "a.zmx"})
+    old = tmp_path / "a" / "superseded" / "2026-12-03_settings_changed"
+    old.mkdir(parents=True)
+    (old / zemax_settings.SETTINGS_FILE).write_text("{}", encoding="utf-8")
+    assert zemax_settings.pending_designs([tmp_path]) == []
