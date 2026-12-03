@@ -257,6 +257,8 @@ def list_plan(design_dir: Path, settings: dict[str, Any]) -> None:
     """Print what would be done, without Zemax."""
     print(f"{design_dir.name}: {settings['zmx']} -> {design_dir / OUTPUT_FOLDER}")
     sampling = settings["sampling"]
+    if settings.get("glass_catalogues_added"):
+        print("  glass catalogues added:", ", ".join(settings["glass_catalogues_added"]))
     for name in planned_systems(settings):
         print(f"  {name}")
         if name.startswith(RAY_AIMING):

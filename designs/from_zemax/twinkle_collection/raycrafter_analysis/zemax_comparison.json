@@ -11,9 +11,35 @@
   "Surface 16 has a 5 mm round aperture in air; it was imported as an aperture 5 mm across, and none of the file's rays reach its edge.",
   "The fold mirror at surface 10 (\"DICHROIC MIRROR\") has no aperture, only a semi-diameter of 22.8384 mm, at which Zemax does not block rays. It is round and was enlarged to 47.5 mm across so that none of the file's own rays is blocked."
  ],
+ "figs": {
+  "rms_vs_field": "figs/rms_vs_field.png",
+  "vignetting": "figs/vignetting.png"
+ },
  "own_fields": {
   "system": "own_fields",
   "field_unit": "deg",
+  "field_angle_deg": {
+   "zemax": [
+    0.0,
+    4.0,
+    6.0,
+    8.0,
+    12.0,
+    -8.0,
+    -10.0,
+    10.0
+   ],
+   "raycrafter": [
+    0.0,
+    4.0,
+    6.0,
+    8.0,
+    12.0,
+    -8.0,
+    -10.0,
+    10.0
+   ]
+  },
   "effective_focal_length_mm": {
    "zemax": 2310.1827980782678,
    "raycrafter": 2296.772454546277
@@ -26,35 +52,43 @@
   "fields": [
    {
     "field_deg": 0.0,
-    "ray_fan_worst_difference_mm": 0.00041353884838835064
+    "ray_fan_worst_difference_mm": 0.00041353884838835064,
+    "ray_fan_one_program_percent": 0.0
    },
    {
     "field_deg": 4.0,
-    "ray_fan_worst_difference_mm": 0.0005088551587202339
+    "ray_fan_worst_difference_mm": 0.0005088551587202339,
+    "ray_fan_one_program_percent": 0.0
    },
    {
     "field_deg": 6.0,
-    "ray_fan_worst_difference_mm": 0.000740881237792923
+    "ray_fan_worst_difference_mm": 0.000740881237792923,
+    "ray_fan_one_program_percent": 2.4390243902439024
    },
    {
     "field_deg": 8.0,
-    "ray_fan_worst_difference_mm": 0.0016144353031888325
+    "ray_fan_worst_difference_mm": 0.0016144353031888325,
+    "ray_fan_one_program_percent": 9.75609756097561
    },
    {
     "field_deg": 12.0,
-    "ray_fan_worst_difference_mm": NaN
+    "ray_fan_worst_difference_mm": NaN,
+    "ray_fan_one_program_percent": 0.0
    },
    {
     "field_deg": -8.0,
-    "ray_fan_worst_difference_mm": 0.0016144353031892766
+    "ray_fan_worst_difference_mm": 0.0016144353031892766,
+    "ray_fan_one_program_percent": 9.75609756097561
    },
    {
     "field_deg": -10.0,
-    "ray_fan_worst_difference_mm": NaN
+    "ray_fan_worst_difference_mm": NaN,
+    "ray_fan_one_program_percent": 14.634146341463413
    },
    {
     "field_deg": 10.0,
-    "ray_fan_worst_difference_mm": NaN
+    "ray_fan_worst_difference_mm": NaN,
+    "ray_fan_one_program_percent": 14.634146341463413
    }
   ],
   "rms_spot_mm": {
@@ -320,9 +354,5 @@
     ]
    }
   }
- },
- "figs": {
-  "rms_vs_field": "figs/rms_vs_field.png",
-  "vignetting": "figs/vignetting.png"
  }
 }

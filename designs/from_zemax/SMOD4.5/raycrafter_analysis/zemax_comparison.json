@@ -14,9 +14,34 @@
   "The file has Gaussian pupil apodization (factor 1): the beams are Gaussian, with a fill factor of 1.",
   "Adjusted: Paraxial f=+12.5 mm widened from 20 to 50 mm: the file gives the ideal objective no aperture, so Zemax blocks no rays there, while RayCrafter would block them outside the 20 mm the file draws it"
  ],
+ "figs": {
+  "rms_vs_field": "figs/rms_vs_field.png",
+  "wavefront_vs_field": "figs/wavefront_vs_field.png",
+  "distortion": "figs/distortion.png",
+  "field_curvature": "figs/field_curvature.png",
+  "mtf_field_1": "figs/mtf_field_1.png",
+  "mtf_field_3": "figs/mtf_field_3.png",
+  "mtf_field_5": "figs/mtf_field_5.png"
+ },
  "own_fields": {
   "system": "own_fields",
   "field_unit": "deg",
+  "field_angle_deg": {
+   "zemax": [
+    0.0,
+    5.0,
+    6.5,
+    7.0,
+    10.0
+   ],
+   "raycrafter": [
+    0.0,
+    5.0,
+    6.5,
+    7.0,
+    10.0
+   ]
+  },
   "effective_focal_length_mm": {
    "zemax": -2.7295027149431355,
    "raycrafter": -2.729502714943134
@@ -30,6 +55,7 @@
    {
     "field_deg": 0.0,
     "ray_fan_worst_difference_mm": 3.552713678800501e-15,
+    "ray_fan_one_program_percent": 0.0,
     "mtf_worst_difference": {
      "tangential": 0.008231740390206022,
      "sagittal": 0.008231740390587744
@@ -42,6 +68,7 @@
    {
     "field_deg": 5.0,
     "ray_fan_worst_difference_mm": 5.2735593669694936e-15,
+    "ray_fan_one_program_percent": 0.0,
     "mtf_worst_difference": {
      "tangential": 0.013666294364721776,
      "sagittal": 0.015936094153883917
@@ -54,6 +81,7 @@
    {
     "field_deg": 6.5,
     "ray_fan_worst_difference_mm": 4.107825191113079e-15,
+    "ray_fan_one_program_percent": 0.0,
     "mtf_worst_difference": {
      "tangential": 0.030731796763887154,
      "sagittal": 0.03403836271645372
@@ -66,6 +94,7 @@
    {
     "field_deg": 7.0,
     "ray_fan_worst_difference_mm": 3.9968028886505635e-15,
+    "ray_fan_one_program_percent": 0.0,
     "mtf_worst_difference": {
      "tangential": 0.040394585611733924,
      "sagittal": 0.04477000923101371
@@ -78,6 +107,7 @@
    {
     "field_deg": 10.0,
     "ray_fan_worst_difference_mm": 3.1086244689504383e-15,
+    "ray_fan_one_program_percent": 0.0,
     "mtf_worst_difference": {
      "tangential": 0.13358152495098424,
      "sagittal": 0.1519181025764176
@@ -457,14 +487,5 @@
     "worst_difference_from_axis_mm": 2.6413814819491697e-06
    }
   }
- },
- "figs": {
-  "rms_vs_field": "figs/rms_vs_field.png",
-  "wavefront_vs_field": "figs/wavefront_vs_field.png",
-  "distortion": "figs/distortion.png",
-  "field_curvature": "figs/field_curvature.png",
-  "mtf_field_1": "figs/mtf_field_1.png",
-  "mtf_field_3": "figs/mtf_field_3.png",
-  "mtf_field_5": "figs/mtf_field_5.png"
  }
 }

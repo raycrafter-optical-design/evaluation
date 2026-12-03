@@ -4,6 +4,7 @@ import json
 import math
 from types import SimpleNamespace
 
+import numpy as np
 import pytest
 
 from evaluation_tools.from_zemax import compare_raycrafter
@@ -187,3 +188,69 @@ def test_a_design_with_only_the_authored_scan_records_a_refusal(monkeypatch, tmp
     compare_raycrafter.main(tmp_path)
     written = json.loads((tmp_path / "raycrafter_analysis" / "zemax_comparison.json").read_text())
     assert written["as_authored_import_refused"] == "a tilted galvo"
+
+
+def test_wavelengths_are_matched_to_within_rounding():
+    # RayCrafter keeps 587.562 nm for Zemax's 587.5618.
+    assert compare_raycrafter.nearest_row([486.133, 587.562, 656.273], 587.5618) == 1
+    with pytest.raises(ValueError):
+        compare_raycrafter.nearest_row([486.133, 656.273], 587.5618)
+
+
+def test_the_nearest_field_is_taken_and_a_far_one_refused():
+    # US005899585_Example01P: real image heights give 38.306 deg in RayCrafter, 38.298 in Zemax.
+    def beam(angle_deg, wavelength_nm):
+        return SimpleNamespace(angle_deg=angle_deg, wavelength_nm=wavelength_nm)
+
+    bench = SimpleNamespace(fields=[beam(0.0, 587.562), beam(38.306, 587.562), beam(0.0, 486.133)])
+    assert compare_raycrafter.field_index(bench, 38.298, 587.5618, within_deg=0.1) == 1
+    with pytest.raises(ValueError):
+        compare_raycrafter.field_index(bench, 30.0, 587.5618, within_deg=0.1)
+    with pytest.raises(ValueError):  # fields in degrees must be RayCrafter's exactly
+        compare_raycrafter.field_index(bench, 38.298, 587.5618)
+
+
+def test_a_vignetted_fan_is_interpolated_where_no_pupil_point_is_shared():
+    # US08964096-2 at 16 deg: Zemax samples only the open part of the pupil, at its own points.
+    ours_pupil = np.array([-1.0, -0.5, 0.0, 0.5, 1.0])
+    ours_mm = 0.001 * ours_pupil
+    theirs_pupil = np.array([-0.92, -0.3, 0.3, 0.92])
+    theirs_um = theirs_pupil  # the same line, in um
+    ours, theirs = compare_raycrafter.shared_pupil_fan(ours_pupil, ours_mm, theirs_pupil, theirs_um)
+    assert len(ours) == 3  # -0.5, 0 and 0.5 lie inside Zemax's range
+    assert np.allclose(ours, theirs)
+
+
+def test_one_shared_pupil_point_does_not_decide_the_fan():
+    # Zemax's vignetted fan happens to start at -1.0, RayCrafter's first point: one point shared.
+    ours_pupil = np.linspace(-1, 1, 9)
+    ours_mm = 0.001 * ours_pupil
+    theirs_pupil = np.array([-1.0, -0.6, -0.2, 0.2, 0.6])
+    ours, theirs = compare_raycrafter.shared_pupil_fan(
+        ours_pupil, ours_mm, theirs_pupil, theirs_pupil
+    )
+    assert len(ours) > 1 and np.allclose(ours, theirs)
+
+
+def test_rays_in_one_program_only_are_counted():
+    # RayCrafter has rays over the whole pupil; Zemax's are vignetted above 0.6 and in a gap.
+    ours_pupil = np.linspace(-1, 1, 11)
+    ours_mm = 0.001 * ours_pupil
+    # Zemax writes every pupil point and leaves the error blank (NaN) where a ray is stopped.
+    theirs_pupil = np.linspace(-1, 1, 11)
+    theirs_um = np.where((theirs_pupil > -0.7) & (theirs_pupil < 0.1), np.nan, theirs_pupil)
+    theirs_um[theirs_pupil > 0.7] = np.nan  # traced: -1, -0.8, 0.2, 0.4, 0.6 (and nothing between)
+    percent = compare_raycrafter.one_program_percent(ours_pupil, ours_mm, theirs_pupil, theirs_um)
+    assert percent > 0
+    every = np.linspace(-1, 1, 21)
+    assert compare_raycrafter.one_program_percent(ours_pupil, ours_mm, every, every) == 0.0
+    # One missing point (the centre of a carried-on fan) is not vignetting.
+    no_centre = np.delete(every, 10)
+    assert compare_raycrafter.one_program_percent(ours_pupil, ours_mm, no_centre, no_centre) == 0.0
+
+
+def test_a_fan_zemax_stops_entirely_pairs_nothing():
+    # twinkle_collection at 12 deg: every point of Zemax's fan is blank.
+    pupil = np.linspace(-1, 1, 5)
+    ours, theirs = compare_raycrafter.shared_pupil_fan(pupil, pupil, pupil, np.full(5, np.nan))
+    assert ours.size == 0 and theirs.size == 0

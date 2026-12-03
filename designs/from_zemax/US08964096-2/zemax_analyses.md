@@ -12,6 +12,12 @@ sets real aiming through Zemax. RayCrafter (dev, #204) fills the stop, which is 
 it should match `own_fields_ray_aiming_real`, and may differ from `own_fields`: that difference is
 the point of running both.
 
+**Glass catalogues.** The file's GCAT line names only SCHOTT, but its glasses are also Hikari
+(E-LASFH9, J-SF14), Hoya (TAFD35), CDGM (H-LAFL5) and perhaps Sumita (LASFN8), so Zemax finds no
+index for them and the first run stopped. `glass_catalogues_added` in `zemax_analyses.json` has
+Zemax load those catalogues too; the glasses and geometry are the file's, and `run.json` warns
+that catalogues were added. `system.json` records the catalogue each glass was taken from.
+
 ## What Zemax is asked for
 
 Beyond the usual `own_fields` set (see `RUN_ZEMAX.md`), the run records what #204 needs:
@@ -22,7 +28,7 @@ Beyond the usual `own_fields` set (see `RUN_ZEMAX.md`), the run records what #20
 | RMS spot about the centroid, per field | `fields.csv`: `rms_spot_centroid_mm` (about the chief ray: `rms_spot_chief_mm`) |
 | RMS wavefront, per field | `fields.csv`: `rms_wavefront_centroid_waves`, `rms_wavefront_chief_waves` |
 | Fraction of rays through (vignetting), per field | `rays_at_image.csv`: `ErrorCode`, `vignetteCode` per pupil point; `surfaces.csv`: `rays`, `vignetted` |
-| Height of the on-axis marginal ray at the stop surface | `surfaces.csv`, field 1, the stop's row: `max_radius_mm` (real rays, full pupil) and `paraxial_marginal_y_mm` (operand PMGY) |
+| Height of the on-axis marginal ray at the stop surface | `surfaces.csv`, field 1, the stop's row: `max_radius_mm` (real rays, full pupil) and `paraxial_marginal_y_mm` (operand PARY) |
 
 Ray aiming is set through Zemax, never by hand, in the system `own_fields_ray_aiming_real` (`system.zmx` is saved, and
 `system.json` records `ray_aiming`).

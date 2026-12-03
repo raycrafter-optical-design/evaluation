@@ -544,6 +544,25 @@ def raycrafter_rows(results: dict, optiland: dict, system: str = "") -> list[dic
             "Fields where no ray gets through are left out",
         ),
     ]
+    if any("ray_fan_one_program_percent" in field for field in sweep["fields"]):
+        rows.append(
+            row(
+                "Ray fan: pupil points with a ray in one program only, every field",
+                largest_of(sweep["fields"], "ray_fan_one_program_percent"),
+                tolerances.BLOCKED_RAYS,
+                "Light that one program lets through and the other stops: vignetting that differs",
+            )
+        )
+    if "field_angle_deg" in sweep and sweep.get("field_unit") != "deg":
+        angles = sweep["field_angle_deg"]
+        rows.append(
+            row(
+                "Beam angle of each field (fields given as image heights)",
+                worst_absolute(angles["raycrafter"], angles["zemax"]),
+                tolerances.FIELD_ANGLE,
+                "Zemax's is its chief ray's direction in object space",
+            )
+        )
     optiland_fields = optiland[system]["fields"] if system in optiland else []
     rows += zemax_run_cases.raycrafter_refusal_rows(sweep)
     rows += raycrafter_spot_and_wavefront_rows(sweep, optiland_fields)

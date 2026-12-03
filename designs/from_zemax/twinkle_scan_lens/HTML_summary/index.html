@@ -96,7 +96,7 @@
   <figure><div class="plate"><img src="../raycrafter_analysis/figs/curved_rms_vs_field.png" alt="Curved image: RMS spot radius against field angle."></div><figcaption>Curved image: RMS spot radius against field angle.</figcaption></figure>
   <figure><div class="plate"><img src="../raycrafter_analysis/figs/curved_wavefront_vs_field.png" alt="Curved image: Strehl ratio and RMS wavefront against field angle."></div><figcaption>Curved image: Strehl ratio and RMS wavefront against field angle.</figcaption></figure>
   </div>
-  <div class="tally"><div><b style="color:var(--ok)">12</b><span>matching</span></div><div><b style="color:var(--warn)">3</b><span>partial</span></div><div><b style="color:var(--bad)">1</b><span>failing</span></div></div>
+  <div class="tally"><div><b style="color:var(--ok)">13</b><span>matching</span></div><div><b style="color:var(--warn)">3</b><span>partial</span></div><div><b style="color:var(--bad)">1</b><span>failing</span></div></div>
   <div class="scroll"><table>
   <thead><tr><th>Quantity</th><th class="num">Largest difference from Zemax</th><th class="num">Match / partial within</th><th>Result</th></tr></thead>
   <tbody>
@@ -107,6 +107,7 @@
     <tr><td>Curved image, as in the file: Focal length and f-number</td><td class="num">4.44e−14 %</td><td class="num">0.0001 / 0.1 %</td><td><span class="chip ok">Match</span></td></tr>
     <tr><td>Curved image, as in the file: Chief ray at the image, every field<span class="src">Fields where no ray gets through are left out</span></td><td class="num">2.13e−14 mm</td><td class="num">1e−06 / 0.001 mm</td><td><span class="chip ok">Match</span></td></tr>
     <tr><td>Curved image, as in the file: Ray fan (tangential), every field<span class="src">Fields where no ray gets through are left out</span></td><td class="num">2.66e−14 mm</td><td class="num">1e−06 / 0.001 mm</td><td><span class="chip ok">Match</span></td></tr>
+    <tr><td>Curved image, as in the file: Ray fan: pupil points with a ray in one program only, every field<span class="src">Light that one program lets through and the other stops: vignetting that differs</span></td><td class="num">0 %</td><td class="num">0 / 1 %</td><td><span class="chip ok">Match</span></td></tr>
     <tr><td>Curved image, as in the file: RMS spot against field</td><td class="num">3.64e−10 %</td><td class="num">0.1 / 2 %</td><td><span class="chip ok">Match</span></td></tr>
     <tr><td>Curved image, as in the file: RMS wavefront against field</td><td class="num">0.000797 waves</td><td class="num">0.001 / 0.01 waves</td><td><span class="chip ok">Match</span></td></tr>
     <tr><td>Curved image, as in the file: Strehl ratio, every field<span class="src">Against Zemax&#x27;s Huygens PSF, which prints three decimals and is itself a little above what Zemax&#x27;s own wavefront gives</span></td><td class="num">0.003712</td><td class="num">0.005 / 0.02</td><td><span class="chip ok">Match</span></td></tr>
@@ -120,7 +121,7 @@
 
   <h3>With the image made flat (not the file as authored)</h3>
   <p>The rows below are on a system with a flat image. Here, as an extra comparison, the galvo scan is given ordinary beams at the equivalent angles; the scan of the file as authored is above.</p>
-  <div class="tally"><div><b style="color:var(--ok)">10</b><span>matching</span></div><div><b style="color:var(--warn)">5</b><span>partial</span></div><div><b style="color:var(--bad)">0</b><span>failing</span></div></div>
+  <div class="tally"><div><b style="color:var(--ok)">11</b><span>matching</span></div><div><b style="color:var(--warn)">5</b><span>partial</span></div><div><b style="color:var(--bad)">0</b><span>failing</span></div></div>
   <div class="scroll"><table>
   <thead><tr><th>Quantity</th><th class="num">Largest difference from Zemax</th><th class="num">Match / partial within</th><th>Result</th></tr></thead>
   <tbody>
@@ -130,6 +131,7 @@
     <tr><td>Focal length and f-number</td><td class="num">4.44e−14 %</td><td class="num">0.0001 / 0.1 %</td><td><span class="chip ok">Match</span></td></tr>
     <tr><td>Chief ray at the image, every field<span class="src">Fields where no ray gets through are left out</span></td><td class="num">2.13e−14 mm</td><td class="num">1e−06 / 0.001 mm</td><td><span class="chip ok">Match</span></td></tr>
     <tr><td>Ray fan (tangential), every field<span class="src">Fields where no ray gets through are left out</span></td><td class="num">2.66e−14 mm</td><td class="num">1e−06 / 0.001 mm</td><td><span class="chip ok">Match</span></td></tr>
+    <tr><td>Ray fan: pupil points with a ray in one program only, every field<span class="src">Light that one program lets through and the other stops: vignetting that differs</span></td><td class="num">0 %</td><td class="num">0 / 1 %</td><td><span class="chip ok">Match</span></td></tr>
     <tr><td>RMS spot against field</td><td class="num">4.23e−11 %</td><td class="num">0.1 / 2 %</td><td><span class="chip ok">Match</span></td></tr>
     <tr><td>RMS wavefront against field</td><td class="num">0.001039 waves</td><td class="num">0.001 / 0.01 waves</td><td><span class="chip warn">Partial</span></td></tr>
     <tr><td>Strehl ratio, every field<span class="src">Against Zemax&#x27;s Huygens PSF, which prints three decimals and is itself a little above what Zemax&#x27;s own wavefront gives</span></td><td class="num">0.008317</td><td class="num">0.005 / 0.02</td><td><span class="chip warn">Partial</span></td></tr>

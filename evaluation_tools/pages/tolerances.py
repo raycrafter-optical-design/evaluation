@@ -63,6 +63,13 @@ RAY_POSITION = Tolerance(
     "mm",
     "The same rays through the same surfaces: 1 nm is rounding, 1 µm is still far below a pixel.",
 )
+FIELD_ANGLE = Tolerance(
+    1e-6,
+    1e-3,
+    "deg",
+    "The beam angle a field given as an image height becomes; 1e-3 deg moves a 20 mm field by "
+    "less than 1 µm at f = 50 mm.",
+)
 RAY_DIRECTION = Tolerance(
     1e-9, 1e-6, "", "Direction cosines of the same rays; anything above rounding is a mistake."
 )

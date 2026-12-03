@@ -10,9 +10,30 @@
   "The file gives its fields as image heights, which were turned into beam angles: 5 mm is 5.711 deg.",
   "Surface 3 is a flat face with Custom (nd 1.56, Vd 64.1673) behind it and no lens of its own; it was imported as an aperture 60 mm across (the file's aperture there) that holds the medium."
  ],
+ "figs": {
+  "rms_vs_field": "figs/rms_vs_field.png",
+  "wavefront_vs_field": "figs/wavefront_vs_field.png",
+  "distortion": "figs/distortion.png",
+  "field_curvature": "figs/field_curvature.png",
+  "mtf_field_1": "figs/mtf_field_1.png",
+  "colour_mtf_field_1": "figs/colour_mtf_field_1.png",
+  "mtf_field_2": "figs/mtf_field_2.png",
+  "colour_mtf_field_2": "figs/colour_mtf_field_2.png",
+  "ray_fan": "figs/ray_fan.png"
+ },
  "own_fields": {
   "system": "own_fields",
   "field_unit": "mm",
+  "field_angle_deg": {
+   "zemax": [
+    0.0,
+    5.710593137499643
+   ],
+   "raycrafter": [
+    0.0,
+    5.710593137
+   ]
+  },
   "effective_focal_length_mm": {
    "zemax": 50.0,
    "raycrafter": 50.0
@@ -26,6 +47,7 @@
    {
     "field_mm": 0.0,
     "ray_fan_worst_difference_mm": 3.2592705792033883e-06,
+    "ray_fan_one_program_percent": 0.0,
     "mtf_worst_difference": {
      "tangential": 0.005509953068215834,
      "sagittal": 0.005509953068215834
@@ -42,6 +64,7 @@
    {
     "field_mm": 5.0,
     "ray_fan_worst_difference_mm": 3.2592705796474775e-06,
+    "ray_fan_one_program_percent": 0.0,
     "mtf_worst_difference": {
      "tangential": 0.005509953069252477,
      "sagittal": 0.005509953069785967
@@ -226,16 +249,5 @@
     "worst_difference_from_axis_mm": 0.0
    }
   }
- },
- "figs": {
-  "rms_vs_field": "figs/rms_vs_field.png",
-  "wavefront_vs_field": "figs/wavefront_vs_field.png",
-  "distortion": "figs/distortion.png",
-  "field_curvature": "figs/field_curvature.png",
-  "mtf_field_1": "figs/mtf_field_1.png",
-  "colour_mtf_field_1": "figs/colour_mtf_field_1.png",
-  "mtf_field_2": "figs/mtf_field_2.png",
-  "colour_mtf_field_2": "figs/colour_mtf_field_2.png",
-  "ray_fan": "figs/ray_fan.png"
  }
 }

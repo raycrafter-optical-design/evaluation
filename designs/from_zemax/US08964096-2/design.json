@@ -6,12 +6,25 @@
  "wavelengths_um": [
   0.5875618
  ],
- "raycrafter": "dev branch; see the page",
+ "raycrafter": "compared with our Zemax run; fails off axis (#204)",
  "zemax_version": "OpticStudio (not yet run)",
  "optiland_version": "0.6.3",
  "source": "Reiley's patent-lens collection (MIT licence), via the lens_vault",
  "analysis": "generic",
- "lede": "An F/1.5 photographic prime to 23 degrees, with its stop in air in the middle and Zemax's ray aiming off, so it aims at the paraxial pupil. Run again with ray aiming real. Tests how far real aiming, which RayCrafter's filled stop copies, is from Zemax's own paraxial aiming (raycrafter #204). The aperture is an image-space F/#, so the pupil is set by the marginal ray, not the stop's drawn size.",
+ "lede": "An F/1.5 photographic prime to 23 degrees with its stop in air in the middle and Zemax's ray aiming off, compared with our own Zemax run as written and with real ray aiming (<a href=\"https://github.com/raycrafter-optical-design/raycrafter/issues/204\">raycrafter #204</a>). Its glasses are Hikari, Hoya, CDGM and Sumita as well as Schott, but the file lists only the Schott catalogue, so Zemax was told to load the others; every index then matches Optiland's to 1e-5. RayCrafter fills the stop, which it takes to be real aiming, but at 23 degrees its RMS spot is 109 µm, against Zemax's 41 µm as written and 69 µm with real aiming: it matches neither. Its focal length and f-number match to 0.002 %. Optiland's first order matches too, but its rays at the image are up to 0.155 mm from Zemax's and its RMS spot up to 83 % off.",
  "viewer": false,
- "not_working": []
+ "not_working": [
+  {
+   "what": "RayCrafter: off-axis spot, wavefront and ray fan.",
+   "detail": "At 23 degrees its RMS spot is 109 µm against Zemax's 41 µm as written and 69 µm with real ray aiming; its RMS wavefront is up to 6.5 waves apart and its ray fan 0.057 mm.",
+   "cause": "Its filled stop does not give Zemax's real aiming here, nor the file's aiming (<a href=\"https://github.com/raycrafter-optical-design/raycrafter/issues/204\">raycrafter #204</a>). Not located further.",
+   "issue": ""
+  },
+  {
+   "what": "Optiland: rays and spots off axis.",
+   "detail": "Rays at the image up to 0.155 mm from Zemax's, RMS spot up to 83 %, RMS wavefront 1.7 waves, though its focal length, f-number and pupils match.",
+   "cause": "Not located (issue 33).",
+   "issue": ""
+  }
+ ]
 }

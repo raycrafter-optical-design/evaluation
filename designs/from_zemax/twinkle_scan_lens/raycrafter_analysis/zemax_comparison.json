@@ -9,9 +9,48 @@
   "3 lens(es) are not in the catalogue and were named \"Imported lens N\".",
   "The fold mirror at surface 4 has no aperture, only a semi-diameter of 3.13338 mm, at which Zemax does not block rays. It is round and was enlarged to 6.7 mm across so that none of the file's own rays is blocked."
  ],
+ "figs": {
+  "rms_vs_field": "figs/rms_vs_field.png",
+  "wavefront_vs_field": "figs/wavefront_vs_field.png",
+  "distortion": "figs/distortion.png",
+  "field_curvature": "figs/field_curvature.png",
+  "mtf_field_1": "figs/mtf_field_1.png",
+  "colour_mtf_field_1": "figs/colour_mtf_field_1.png",
+  "mtf_field_3": "figs/mtf_field_3.png",
+  "colour_mtf_field_3": "figs/colour_mtf_field_3.png",
+  "mtf_field_5": "figs/mtf_field_5.png",
+  "colour_mtf_field_5": "figs/colour_mtf_field_5.png",
+  "curved_rms_vs_field": "figs/curved_rms_vs_field.png",
+  "curved_wavefront_vs_field": "figs/curved_wavefront_vs_field.png",
+  "curved_distortion": "figs/curved_distortion.png",
+  "curved_field_curvature": "figs/curved_field_curvature.png",
+  "curved_mtf_field_1": "figs/curved_mtf_field_1.png",
+  "curved_colour_mtf_field_1": "figs/curved_colour_mtf_field_1.png",
+  "curved_mtf_field_3": "figs/curved_mtf_field_3.png",
+  "curved_colour_mtf_field_3": "figs/curved_colour_mtf_field_3.png",
+  "curved_mtf_field_5": "figs/curved_mtf_field_5.png",
+  "curved_colour_mtf_field_5": "figs/curved_colour_mtf_field_5.png",
+  "galvo_scan": "figs/galvo_scan.png"
+ },
  "field_sweep_flat_image": {
   "system": "field_sweep_flat_image",
   "field_unit": "deg",
+  "field_angle_deg": {
+   "zemax": [
+    0.0,
+    2.75,
+    5.5,
+    8.25,
+    11.0
+   ],
+   "raycrafter": [
+    0.0,
+    2.75,
+    5.5,
+    8.25,
+    11.0
+   ]
+  },
   "effective_focal_length_mm": {
    "zemax": 99.26773323060509,
    "raycrafter": 99.26773323060505
@@ -25,6 +64,7 @@
    {
     "field_deg": 0.0,
     "ray_fan_worst_difference_mm": 7.77503061932805e-15,
+    "ray_fan_one_program_percent": 0.0,
     "mtf_worst_difference": {
      "tangential": 0.0019380771480928538,
      "sagittal": 0.0019436632035673695
@@ -41,6 +81,7 @@
    {
     "field_deg": 2.75,
     "ray_fan_worst_difference_mm": 1.0658141036401503e-14,
+    "ray_fan_one_program_percent": 0.0,
     "mtf_worst_difference": {
      "tangential": 0.0019301793073584483,
      "sagittal": 0.001983055962829716
@@ -57,6 +98,7 @@
    {
     "field_deg": 5.5,
     "ray_fan_worst_difference_mm": 2.6645352591003757e-14,
+    "ray_fan_one_program_percent": 0.0,
     "mtf_worst_difference": {
      "tangential": 0.0017192704897405764,
      "sagittal": 0.002014689926179647
@@ -73,6 +115,7 @@
    {
     "field_deg": 8.25,
     "ray_fan_worst_difference_mm": 2.1316282072803006e-14,
+    "ray_fan_one_program_percent": 0.0,
     "mtf_worst_difference": {
      "tangential": 0.0017589037302135901,
      "sagittal": 0.002301282936396476
@@ -89,6 +132,7 @@
    {
     "field_deg": 11.0,
     "ray_fan_worst_difference_mm": 2.4868995751603507e-14,
+    "ray_fan_one_program_percent": 0.0,
     "mtf_worst_difference": {
      "tangential": 0.0016238572561933506,
      "sagittal": 0.002618032631519107
@@ -274,32 +318,25 @@
    }
   }
  },
- "figs": {
-  "rms_vs_field": "figs/rms_vs_field.png",
-  "wavefront_vs_field": "figs/wavefront_vs_field.png",
-  "distortion": "figs/distortion.png",
-  "field_curvature": "figs/field_curvature.png",
-  "mtf_field_1": "figs/mtf_field_1.png",
-  "colour_mtf_field_1": "figs/colour_mtf_field_1.png",
-  "mtf_field_3": "figs/mtf_field_3.png",
-  "colour_mtf_field_3": "figs/colour_mtf_field_3.png",
-  "mtf_field_5": "figs/mtf_field_5.png",
-  "colour_mtf_field_5": "figs/colour_mtf_field_5.png",
-  "curved_rms_vs_field": "figs/curved_rms_vs_field.png",
-  "curved_wavefront_vs_field": "figs/curved_wavefront_vs_field.png",
-  "curved_distortion": "figs/curved_distortion.png",
-  "curved_field_curvature": "figs/curved_field_curvature.png",
-  "curved_mtf_field_1": "figs/curved_mtf_field_1.png",
-  "curved_colour_mtf_field_1": "figs/curved_colour_mtf_field_1.png",
-  "curved_mtf_field_3": "figs/curved_mtf_field_3.png",
-  "curved_colour_mtf_field_3": "figs/curved_colour_mtf_field_3.png",
-  "curved_mtf_field_5": "figs/curved_mtf_field_5.png",
-  "curved_colour_mtf_field_5": "figs/curved_colour_mtf_field_5.png",
-  "galvo_scan": "figs/galvo_scan.png"
- },
  "field_sweep": {
   "system": "field_sweep",
   "field_unit": "deg",
+  "field_angle_deg": {
+   "zemax": [
+    0.0,
+    2.75,
+    5.5,
+    8.25,
+    11.0
+   ],
+   "raycrafter": [
+    0.0,
+    2.75,
+    5.5,
+    8.25,
+    11.0
+   ]
+  },
   "effective_focal_length_mm": {
    "zemax": 99.26773323060509,
    "raycrafter": 99.26773323060505
@@ -313,6 +350,7 @@
    {
     "field_deg": 0.0,
     "ray_fan_worst_difference_mm": 7.566863802210833e-15,
+    "ray_fan_one_program_percent": 0.0,
     "mtf_worst_difference": {
      "tangential": 0.0019380771710856282,
      "sagittal": 0.0019436632273640009
@@ -329,6 +367,7 @@
    {
     "field_deg": 2.75,
     "ray_fan_worst_difference_mm": 9.769962616701378e-15,
+    "ray_fan_one_program_percent": 0.0,
     "mtf_worst_difference": {
      "tangential": 0.002082899424738882,
      "sagittal": 0.001829751312157124
@@ -345,6 +384,7 @@
    {
     "field_deg": 5.5,
     "ray_fan_worst_difference_mm": 2.6645352591003757e-14,
+    "ray_fan_one_program_percent": 0.0,
     "mtf_worst_difference": {
      "tangential": 0.0030473641420608044,
      "sagittal": 0.0014681376197418494
@@ -361,6 +401,7 @@
    {
     "field_deg": 8.25,
     "ray_fan_worst_difference_mm": 2.1316282072803006e-14,
+    "ray_fan_one_program_percent": 0.0,
     "mtf_worst_difference": {
      "tangential": 0.005651149549343093,
      "sagittal": 0.0013654141373450335
@@ -377,6 +418,7 @@
    {
     "field_deg": 11.0,
     "ray_fan_worst_difference_mm": 2.4868995751603507e-14,
+    "ray_fan_one_program_percent": 0.0,
     "mtf_worst_difference": {
      "tangential": 0.007929166656399228,
      "sagittal": 0.001440026860685839

@@ -13,5 +13,12 @@
  "analysis": "generic",
  "lede": "The fluorescence collection optics of the TWINKLE microscope, compared with our own Zemax run at its eight fields: a fold mirror, an achromat pair, a dichroic, a filter, an aspheric condenser and a 2.5 mm detector aperture. Optiland and RayCrafter differ from Zemax by up to 0.01 mm at the detector, and 0.6% in focal length, all from one cause: their data for the condenser's B270 glass differ from Zemax's by 1.1e-4. With Zemax's index, Optiland's rays agree to 3e-7 mm. Both stop the same rays as Zemax, to 4 in 10088, except RayCrafter, which leaves out the detector aperture.",
  "viewer": true,
- "not_working": []
+ "not_working": [
+  {
+   "what": "RayCrafter: which rays get through at the edge of the field.",
+   "detail": "In the tangential ray fan, up to 15 % of the pupil has a ray in one program and not the other: at -10 and +10 degrees RayCrafter's fan has no ray at all, where Zemax passes a few at one edge; at -8 and +8 degrees they differ at 10 % of the pupil.",
+   "cause": "Not located. Its import notes say it leaves out apertures in air, the detector's among them.",
+   "issue": ""
+  }
+ ]
 }
