@@ -712,8 +712,12 @@ class Comparison:
         )
         for axes in all_axes.flat[count:]:
             axes.set_axis_off()
+        chiefs_mm = self.bench.summary().chief_ray_image_mm
         for index, axes in enumerate(all_axes.flat[:count]):
+            # About RayCrafter's chief ray, not its first drawn ray: a field may have no drawn
+            # ray at the image, or a first one that is not the chief ray.
             drawn_x, drawn_y = drawn_rays(self.bench.spots()[index])[:, :2].T
+            chief_x_mm, chief_y_mm = chiefs_mm[index][0], chiefs_mm[index][1]
             rays = self.rays[self.numbers[index]["field"]]
             x, y = rays_on_image(rays, self.afocal)
             kept = through(rays)
@@ -724,8 +728,8 @@ class Comparison:
                 label="Zemax",
             )
             axes.plot(
-                1000 * (drawn_x - drawn_x[0]),
-                1000 * (drawn_y - drawn_y[0]),
+                1000 * (drawn_x - chief_x_mm),
+                1000 * (drawn_y - chief_y_mm),
                 ".",
                 color="#2a78d6",
                 ms=4,
