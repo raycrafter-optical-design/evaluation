@@ -3,7 +3,7 @@
  "zmx": "fold_periscope.zmx",
  "zmx_sha256": "c1c6bb0fbf3a95550823081e29850305ff89412d430bc527b17ba6c92cc3b7a4",
  "date": "2026-12-03",
- "time": "21:30",
+ "time": "22:28",
  "versions": {
   "zospy": "2.2.0",
   "opticstudio": "24.1.3"
@@ -38,10 +38,7 @@
    "fft_psf": true
   }
  },
- "failed_steps": [
-  "as_exported/field_+0_deg/fft_psf (FftPsf)",
-  "as_exported/field_+2_deg/fft_psf (FftPsf)"
- ],
+ "failed_steps": [],
  "warnings": [],
  "zmx_export": {
   "raycrafter": "fold_periscope.raycrafter",

@@ -4,7 +4,7 @@ Written by `evaluation_tools/from_zemax/make_zemax_reference.py` from `ideal_len
 
 Text files are Zemax's own, as UTF-8 and without the folder of the file. `_curves.csv` and `_grid.csv` are the same plots in full precision. Lengths are in mm unless the column says otherwise; `opd` is in waves; `ErrorCode` and `vignetteCode` are 0 for a ray that gets through.
 
-Steps that failed: 1. Warnings: 1 (see `run.json`).
+Steps that failed: 0. Warnings: 3 (see `run.json`).
 
 | File |
 |---|
@@ -67,5 +67,64 @@ Steps that failed: 1. Warnings: 1 (see `run.json`).
 | `as_exported/strehl_vs_field_curves.csv` |
 | `as_exported/surfaces.csv` |
 | `as_exported/system.json` |
+| `as_exported_paraxial_opd_mode_0/field_+0_deg/fft_mtf.txt` |
+| `as_exported_paraxial_opd_mode_0/field_+0_deg/fft_mtf_curves.csv` |
+| `as_exported_paraxial_opd_mode_0/field_+0_deg/huygens_psf.txt` |
+| `as_exported_paraxial_opd_mode_0/field_+0_deg/huygens_psf_grid.csv` |
+| `as_exported_paraxial_opd_mode_0/field_+0_deg/opd_fan.txt` |
+| `as_exported_paraxial_opd_mode_0/field_+0_deg/opd_fan_curves.csv` |
+| `as_exported_paraxial_opd_mode_0/field_+0_deg/ray_fan.txt` |
+| `as_exported_paraxial_opd_mode_0/field_+0_deg/ray_fan_curves.csv` |
+| `as_exported_paraxial_opd_mode_0/field_+0_deg/spot.txt` |
+| `as_exported_paraxial_opd_mode_0/field_+0_deg/wavefront_map.txt` |
+| `as_exported_paraxial_opd_mode_0/field_+0_deg/wavefront_map_grid.csv` |
+| `as_exported_paraxial_opd_mode_0/field_+0_deg/zernike_standard.txt` |
+| `as_exported_paraxial_opd_mode_0/field_+10_deg/fft_mtf.txt` |
+| `as_exported_paraxial_opd_mode_0/field_+10_deg/fft_mtf_curves.csv` |
+| `as_exported_paraxial_opd_mode_0/field_+10_deg/huygens_psf.txt` |
+| `as_exported_paraxial_opd_mode_0/field_+10_deg/huygens_psf_grid.csv` |
+| `as_exported_paraxial_opd_mode_0/field_+10_deg/opd_fan.txt` |
+| `as_exported_paraxial_opd_mode_0/field_+10_deg/opd_fan_curves.csv` |
+| `as_exported_paraxial_opd_mode_0/field_+10_deg/ray_fan.txt` |
+| `as_exported_paraxial_opd_mode_0/field_+10_deg/ray_fan_curves.csv` |
+| `as_exported_paraxial_opd_mode_0/field_+10_deg/spot.txt` |
+| `as_exported_paraxial_opd_mode_0/field_+10_deg/wavefront_map.txt` |
+| `as_exported_paraxial_opd_mode_0/field_+10_deg/wavefront_map_grid.csv` |
+| `as_exported_paraxial_opd_mode_0/field_+10_deg/zernike_standard.txt` |
+| `as_exported_paraxial_opd_mode_0/field_+5_deg/fft_mtf.txt` |
+| `as_exported_paraxial_opd_mode_0/field_+5_deg/fft_mtf_curves.csv` |
+| `as_exported_paraxial_opd_mode_0/field_+5_deg/huygens_psf.txt` |
+| `as_exported_paraxial_opd_mode_0/field_+5_deg/huygens_psf_grid.csv` |
+| `as_exported_paraxial_opd_mode_0/field_+5_deg/opd_fan.txt` |
+| `as_exported_paraxial_opd_mode_0/field_+5_deg/opd_fan_curves.csv` |
+| `as_exported_paraxial_opd_mode_0/field_+5_deg/ray_fan.txt` |
+| `as_exported_paraxial_opd_mode_0/field_+5_deg/ray_fan_curves.csv` |
+| `as_exported_paraxial_opd_mode_0/field_+5_deg/spot.txt` |
+| `as_exported_paraxial_opd_mode_0/field_+5_deg/wavefront_map.txt` |
+| `as_exported_paraxial_opd_mode_0/field_+5_deg/wavefront_map_grid.csv` |
+| `as_exported_paraxial_opd_mode_0/field_+5_deg/zernike_standard.txt` |
+| `as_exported_paraxial_opd_mode_0/field_curvature_distortion_f_tan.txt` |
+| `as_exported_paraxial_opd_mode_0/field_curvature_distortion_f_tan_curves.csv` |
+| `as_exported_paraxial_opd_mode_0/field_curvature_distortion_f_theta.txt` |
+| `as_exported_paraxial_opd_mode_0/field_curvature_distortion_f_theta_curves.csv` |
+| `as_exported_paraxial_opd_mode_0/field_scan.csv` |
+| `as_exported_paraxial_opd_mode_0/fields.csv` |
+| `as_exported_paraxial_opd_mode_0/grid_distortion.txt` |
+| `as_exported_paraxial_opd_mode_0/paraxial_opd_mode.json` |
+| `as_exported_paraxial_opd_mode_0/rays_at_image.csv` |
+| `as_exported_paraxial_opd_mode_0/rays_at_image_sagittal_fan.csv` |
+| `as_exported_paraxial_opd_mode_0/rms_spot_vs_field.txt` |
+| `as_exported_paraxial_opd_mode_0/rms_spot_vs_field_curves.csv` |
+| `as_exported_paraxial_opd_mode_0/rms_spot_vs_focus.txt` |
+| `as_exported_paraxial_opd_mode_0/rms_spot_vs_focus_curves.csv` |
+| `as_exported_paraxial_opd_mode_0/rms_wavefront_vs_field.txt` |
+| `as_exported_paraxial_opd_mode_0/rms_wavefront_vs_field_curves.csv` |
+| `as_exported_paraxial_opd_mode_0/seidel.txt` |
+| `as_exported_paraxial_opd_mode_0/strehl_vs_field.txt` |
+| `as_exported_paraxial_opd_mode_0/strehl_vs_field_curves.csv` |
+| `as_exported_paraxial_opd_mode_0/surfaces.csv` |
+| `as_exported_paraxial_opd_mode_0/system.ZDA` |
+| `as_exported_paraxial_opd_mode_0/system.json` |
+| `as_exported_paraxial_opd_mode_0/system.zmx` |
 | `run.json` |
 | `run.log` |

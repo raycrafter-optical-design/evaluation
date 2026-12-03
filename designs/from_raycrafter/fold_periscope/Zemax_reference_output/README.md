@@ -4,12 +4,14 @@ Written by `evaluation_tools/from_zemax/make_zemax_reference.py` from `fold_peri
 
 Text files are Zemax's own, as UTF-8 and without the folder of the file. `_curves.csv` and `_grid.csv` are the same plots in full precision. Lengths are in mm unless the column says otherwise; `opd` is in waves; `ErrorCode` and `vignetteCode` are 0 for a ray that gets through.
 
-Steps that failed: 2. Warnings: 0 (see `run.json`).
+Steps that failed: 0. Warnings: 0 (see `run.json`).
 
 | File |
 |---|
 | `as_exported/field_+0_deg/fft_mtf.txt` |
 | `as_exported/field_+0_deg/fft_mtf_curves.csv` |
+| `as_exported/field_+0_deg/fft_psf.txt` |
+| `as_exported/field_+0_deg/fft_psf_grid.csv` |
 | `as_exported/field_+0_deg/huygens_psf.txt` |
 | `as_exported/field_+0_deg/huygens_psf_grid.csv` |
 | `as_exported/field_+0_deg/opd_fan.txt` |
@@ -22,6 +24,8 @@ Steps that failed: 2. Warnings: 0 (see `run.json`).
 | `as_exported/field_+0_deg/zernike_standard.txt` |
 | `as_exported/field_+2_deg/fft_mtf.txt` |
 | `as_exported/field_+2_deg/fft_mtf_curves.csv` |
+| `as_exported/field_+2_deg/fft_psf.txt` |
+| `as_exported/field_+2_deg/fft_psf_grid.csv` |
 | `as_exported/field_+2_deg/huygens_psf.txt` |
 | `as_exported/field_+2_deg/huygens_psf_grid.csv` |
 | `as_exported/field_+2_deg/opd_fan.txt` |

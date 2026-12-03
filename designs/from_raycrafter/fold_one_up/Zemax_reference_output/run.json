@@ -3,7 +3,7 @@
  "zmx": "fold_one_up.zmx",
  "zmx_sha256": "c5ca4449fc0bb0839883cd3edcaa75a03d5a6a69245b1e258eb0cd239a338a6e",
  "date": "2026-12-03",
- "time": "21:25",
+ "time": "22:21",
  "versions": {
   "zospy": "2.2.0",
   "opticstudio": "24.1.3"
@@ -38,10 +38,7 @@
    "fft_psf": true
   }
  },
- "failed_steps": [
-  "as_exported/field_+0_deg/fft_psf (FftPsf)",
-  "as_exported/field_+2_deg/fft_psf (FftPsf)"
- ],
+ "failed_steps": [],
  "warnings": [],
  "zmx_export": {
   "raycrafter": "fold_one_up.raycrafter",

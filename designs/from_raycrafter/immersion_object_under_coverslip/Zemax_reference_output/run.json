@@ -3,7 +3,7 @@
  "zmx": "immersion_object_under_coverslip.zmx",
  "zmx_sha256": "f4dfaaa1bb86a3446c79deeb0d0ed48c522b63d77889bff8c26bb7c49e6d02b5",
  "date": "2026-12-03",
- "time": "21:33",
+ "time": "22:25",
  "versions": {
   "zospy": "2.2.0",
   "opticstudio": "24.1.3"
@@ -42,9 +42,7 @@
    "fft_psf": true
   }
  },
- "failed_steps": [
-  "as_exported/field_+0_mm/fft_psf (FftPsf)"
- ],
+ "failed_steps": [],
  "warnings": [],
  "zmx_export": {
   "raycrafter": "immersion_object_under_coverslip.raycrafter",
