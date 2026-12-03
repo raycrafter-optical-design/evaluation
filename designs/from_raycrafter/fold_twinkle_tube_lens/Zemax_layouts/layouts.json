@@ -1,0 +1,45 @@
+{
+ "zmx": "fold_twinkle_tube_lens.zmx",
+ "zmx_sha256": "39f0950404741ed2c1d6a42466dd7c2667a045a57b301c5254703df18ddcc956",
+ "versions": {
+  "zospy": "2.2.0",
+  "opticstudio": "24.1.3"
+ },
+ "views_rotation_deg": {
+  "view_x0_y0": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "view_x0_y90": [
+   0.0,
+   90.0,
+   0.0
+  ],
+  "view_x90_y0": [
+   90.0,
+   0.0,
+   0.0
+  ],
+  "view_oblique": [
+   30.0,
+   -45.0,
+   0.0
+  ]
+ },
+ "mirrors": [
+  {
+   "surface": 3,
+   "semi_diameter_mm": 3.3,
+   "aperture_type": "CircularAperture",
+   "MinimumRadius": 0.0,
+   "MaximumRadius": 3.3
+  }
+ ],
+ "views_saved": [
+  "view_x0_y0",
+  "view_x0_y90",
+  "view_x90_y0",
+  "view_oblique"
+ ]
+}

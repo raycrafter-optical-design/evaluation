@@ -1,0 +1,52 @@
+{
+ "zmx": "fold_periscope.zmx",
+ "zmx_sha256": "c1c6bb0fbf3a95550823081e29850305ff89412d430bc527b17ba6c92cc3b7a4",
+ "versions": {
+  "zospy": "2.2.0",
+  "opticstudio": "24.1.3"
+ },
+ "views_rotation_deg": {
+  "view_x0_y0": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "view_x0_y90": [
+   0.0,
+   90.0,
+   0.0
+  ],
+  "view_x90_y0": [
+   90.0,
+   0.0,
+   0.0
+  ],
+  "view_oblique": [
+   30.0,
+   -45.0,
+   0.0
+  ]
+ },
+ "mirrors": [
+  {
+   "surface": 5,
+   "semi_diameter_mm": 25.0,
+   "aperture_type": "CircularAperture",
+   "MinimumRadius": 0.0,
+   "MaximumRadius": 25.0
+  },
+  {
+   "surface": 8,
+   "semi_diameter_mm": 25.0,
+   "aperture_type": "CircularAperture",
+   "MinimumRadius": 0.0,
+   "MaximumRadius": 25.0
+  }
+ ],
+ "views_saved": [
+  "view_x0_y0",
+  "view_x0_y90",
+  "view_x90_y0",
+  "view_oblique"
+ ]
+}

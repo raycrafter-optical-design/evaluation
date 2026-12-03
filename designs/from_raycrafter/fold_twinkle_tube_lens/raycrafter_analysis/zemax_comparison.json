@@ -796,7 +796,9 @@
  "mirrors": {
   "count": 1,
   "position_worst_difference_mm": 0.0,
-  "outline_not_compared": "no Zemax_layouts/layouts.json"
+  "outline_no_aperture": [],
+  "outline_missing_surfaces": [],
+  "outline_worst_difference_mm": 0.0
  },
  "scan": {
   "field_deg": [

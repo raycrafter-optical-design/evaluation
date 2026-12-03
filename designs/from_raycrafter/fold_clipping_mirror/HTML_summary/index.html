@@ -19,6 +19,7 @@
     <li><a href="#layout">The design</a></li>
     <li><a href="#rays">Rays</a></li>
     <li><a href="#plots">RayCrafter's own plots</a></li>
+    <li><a href="#folded-layout">The folded layout</a></li>
     <li><a href="#lens-data">Lens data</a></li>
     <li><a href="#zemax-run">How Zemax was run</a></li>
     <li><a href="#reproduce">Reproduce</a></li>
@@ -56,7 +57,7 @@
   24.1.3) the <code>.zmx</code> RayCrafter exported from it.
   So a difference may be in the export, in a calculation, or in what a quantity means. Each row is
   the largest difference over every field (0°, 2°).</p>
-  <div class="tally"><div><b style="color:var(--ok)">20</b><span>matching</span></div><div><b style="color:var(--warn)">1</b><span>partial</span></div><div><b style="color:var(--bad)">5</b><span>failing</span></div></div>
+  <div class="tally"><div><b style="color:var(--ok)">21</b><span>matching</span></div><div><b style="color:var(--warn)">1</b><span>partial</span></div><div><b style="color:var(--bad)">5</b><span>failing</span></div></div>
   <div class="scroll"><table>
   <thead><tr><th>Quantity</th><th class="num">Largest difference from Zemax</th><th class="num">Match / partial within</th><th>Result</th></tr></thead>
   <tbody>
@@ -65,6 +66,7 @@
     <tr><td>Surfaces: curvatures and conics<span class="src">Curvature in 1/mm</span></td><td class="num">0</td><td class="num">1e−12 / 1e−09</td><td><span class="chip ok">Match</span></td></tr>
     <tr><td>Refractive index of each glass<span class="src">N-BK7, SF5</span></td><td class="num">0</td><td class="num">1e−06 / 0.0001</td><td><span class="chip ok">Match</span></td></tr>
     <tr><td>Fold mirrors (1): distance along the light</td><td class="num">0 mm</td><td class="num">1e−09 / 1e−06 mm</td><td><span class="chip ok">Match</span></td></tr>
+    <tr><td>Fold mirrors: half widths of the outline<span class="src">Against the apertures Zemax holds (Zemax_layouts/layouts.json)</span></td><td class="num">0 mm</td><td class="num">1e−09 / 1e−06 mm</td><td><span class="chip ok">Match</span></td></tr>
     <tr><td>Rays at the image, ray by ray: position<span class="src">The rays that both programs trace and get through: 127 at 0, 62 at 2</span></td><td class="num">8.17e−14 mm</td><td class="num">1e−06 / 0.001 mm</td><td><span class="chip ok">Match</span></td></tr>
     <tr><td>Rays at the image, ray by ray: slope<span class="src">dx/dz and dy/dz</span></td><td class="num">5.09e−16</td><td class="num">1e−08 / 1e−05</td><td><span class="chip ok">Match</span></td></tr>
     <tr><td>Share of the pupil&#x27;s rays that get through the apertures<span class="src">Of each program&#x27;s own pupil pattern: at 0, Zemax 469 of 469 rays through, RayCrafter 127 of 127; at 2, Zemax 225 of 469 rays through, RayCrafter 62 of 127</span></td><td class="num">0.8445 % points</td><td class="num">3 / 10 % points</td><td><span class="chip ok">Match</span></td></tr>
@@ -87,7 +89,7 @@
     <tr><td>Field curvature, change from the axis<span class="src">At 0, 1, 2°, the angles RayCrafter plots</span></td><td class="num">2.512 mm</td><td class="num">0.01 / 0.1 mm</td><td><span class="chip bad">Fail</span></td></tr>
     <tr><td>Field curvature<span class="src">RayCrafter takes the best focus of a whole fan, Zemax that of rays near the chief ray, so they differ with spherical aberration. Where rays are stopped, RayCrafter&#x27;s fan loses them; Zemax&#x27;s rays near the chief ray do not see apertures</span></td><td class="num">2.186 mm</td><td class="num">0.01 / 0.1 mm</td><td><span class="chip bad">Fail</span></td></tr>
   </tbody></table></div>
-  <div class="callout info"><strong class="h">Not compared</strong><p><strong>Fold mirrors: half widths of the outline</strong>: Not compared: no Zemax_layouts/layouts.json</p><p><strong>RMS spot against field</strong>: Some rays are stopped, and Zemax&#x27;s RMS operands count them all the same, so there is no number of Zemax&#x27;s to compare with</p><p><strong>RMS wavefront against field</strong>: Some rays are stopped, and Zemax&#x27;s RMS operands count them all the same, so there is no number of Zemax&#x27;s to compare with</p></div>
+  <div class="callout info"><strong class="h">Not compared</strong><p><strong>RMS spot against field</strong>: Some rays are stopped, and Zemax&#x27;s RMS operands count them all the same, so there is no number of Zemax&#x27;s to compare with</p><p><strong>RMS wavefront against field</strong>: Some rays are stopped, and Zemax&#x27;s RMS operands count them all the same, so there is no number of Zemax&#x27;s to compare with</p></div>
 </section>
 
 <section id="layout">
@@ -125,6 +127,19 @@
   </div>
 </section>
 
+<section id="folded-layout">
+  <h2>The folded layout</h2>
+  <figure><div class="plate"><img src="../raycrafter_analysis/figs/layout_3d.png" alt="RayCrafter&#x27;s 3D scene from the side, the end and above."></div><figcaption>RayCrafter&#x27;s 3D scene from the side, the end and above.</figcaption></figure>
+  <div class="pair">
+  <figure><div class="plate"><img src="../Zemax_layouts/view_x0_y0.png" alt="Zemax: seen from the side (z right, y up)."></div><figcaption>Zemax: seen from the side (z right, y up).</figcaption></figure>
+  <figure><div class="plate"><img src="../Zemax_layouts/view_x0_y90.png" alt="Zemax: seen from the end (x left, y up)."></div><figcaption>Zemax: seen from the end (x left, y up).</figcaption></figure>
+  </div>
+  <div class="pair">
+  <figure><div class="plate"><img src="../Zemax_layouts/view_x90_y0.png" alt="Zemax: seen from above (y right, z down)."></div><figcaption>Zemax: seen from above (y right, z down).</figcaption></figure>
+  <figure><div class="plate"><img src="../Zemax_layouts/view_oblique.png" alt="Zemax: seen obliquely."></div><figcaption>Zemax: seen obliquely.</figcaption></figure>
+  </div>
+</section>
+
 <section id="lens-data">
   <h2>Lens data</h2>
   <p>The radius and thickness in the project file beside the radius Zemax holds, with Zemax's
@@ -157,7 +172,7 @@
 uv run python -m evaluation_tools.from_raycrafter.export_zmx --check fold_clipping_mirror
 uv run python -m evaluation_tools.from_raycrafter.compare_zemax fold_clipping_mirror
 uv run python -m evaluation_tools.build_summary</pre>
-  <p>26 quantities compared.</p>
+  <p>27 quantities compared.</p>
 </section>
 
 

@@ -45,6 +45,7 @@ from raycrafter import Bench
 
 from evaluation_tools.designs import single_file
 from evaluation_tools.differences import largest_size, worst_absolute
+from evaluation_tools.from_raycrafter import folds
 from evaluation_tools.from_zemax import zemax_reference as zemax
 from evaluation_tools.from_zemax.analyze_raycrafter import SETTINGS_FILE, widen_paraxial_lenses
 from evaluation_tools.from_zemax.make_zemax_reference import FIELD_SCAN_POINTS
@@ -57,6 +58,16 @@ GALVO_SYSTEM = "as_authored_flat_image"
 AUTHORED_GALVO_SYSTEM = "as_authored"
 ZEMAX = {"color": "#1a1a1a", "ls": "none", "marker": "o", "ms": 6, "mfc": "none", "zorder": 10}
 ZEMAX_SECOND = {**ZEMAX, "marker": "s"}
+
+
+def field_curvature_sign(description: dict) -> int:
+    """Factor that turns Zemax's field curvature shift into RayCrafter's sign.
+
+    RayCrafter measures the focus along the light, Zemax along its own z at the image, which runs
+    against the light after an odd number of mirrors (``folds.parity``). So the sign is turned
+    only then, not for every system.
+    """
+    return folds.parity(description)
 
 
 def equivalent_angle_deg(galvo_deg: float) -> float:
@@ -362,8 +373,10 @@ def compare_fields(bench: Bench, design_dir: Path, system: str | None = None) ->
         def zemax_at(angles_deg: np.ndarray, curve: tuple) -> np.ndarray:
             return np.interp(angles_deg, to_angle(curve[0]), curve[1])
 
+        sign = field_curvature_sign(description)
+
         def curvature_difference(shift: np.ndarray, name: str) -> dict:
-            ours = -shift[inside]  # RayCrafter: focus from the image plane; Zemax: the other way
+            ours = sign * shift[inside]
             theirs = zemax_at(curvature.angles[inside], f_tan[name])
             return {
                 "worst_difference_mm": worst(ours, theirs),
@@ -732,6 +745,9 @@ def overlay_figures(
     unit = zemax.field_unit(numbers)
     fields, angles = beam_angles_deg(folder)
     to_angle = angle_of_field(folder)
+    curvature_sign = field_curvature_sign(
+        json.loads((folder / "system.json").read_text(encoding="utf-8"))
+    )
     figures = {}
 
     def finish(figure: Any, name: str, axes: Any) -> None:
@@ -781,10 +797,10 @@ def overlay_figures(
             for name, mark in (("Tan Shift", ZEMAX), ("Sag Shift", ZEMAX_SECOND)):
                 x, y = f_tan[name]
                 x = to_angle(x)
-                points = (-y, x) if "mm" in axes.get_xlabel() else (x, -y)
-                axes.plot(
-                    points[0][::10], points[1][::10], **mark, label=f"Zemax, {name} (sign turned)"
-                )
+                y = curvature_sign * y
+                points = (y, x) if "mm" in axes.get_xlabel() else (x, y)
+                turned = " (sign turned)" if curvature_sign < 0 else ""
+                axes.plot(points[0][::10], points[1][::10], **mark, label=f"Zemax, {name}{turned}")
             finish(figure, "field_curvature", axes)
 
     if (folder / "relative_illumination_curves.csv").exists():
