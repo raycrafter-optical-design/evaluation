@@ -52,6 +52,7 @@ from evaluation_tools.from_raycrafter.strehl_evidence import strehl_on_zemax_gri
 from evaluation_tools.from_zemax import zemax_reference as zemax
 from evaluation_tools.from_zemax.analyze_raycrafter import SETTINGS_FILE, widen_paraxial_lenses
 from evaluation_tools.from_zemax.compare_optiland import area_weighted_rms, hexapolar_weights
+from evaluation_tools.from_zemax.huygens_trust import huygens_mtf_untrusted_reason
 from evaluation_tools.from_zemax.make_zemax_reference import FIELD_SCAN_POINTS
 from evaluation_tools.from_zemax.pupil_share import pupil_share
 from evaluation_tools.refraction import direction_before, sphere_normals
@@ -491,6 +492,13 @@ def compare_fields(bench: Bench, design_dir: Path, system: str | None = None) ->
                 huygens = zemax.curves(details / "huygens_mtf_curves.csv")
                 entry["huygens_mtf_worst_difference"] = compare_mtf(bench.mtf(index), huygens)
                 entry["zemax_fft_vs_huygens_mtf"] = zemax.fft_huygens_difference(theirs, huygens)
+                reason = huygens_mtf_untrusted_reason(
+                    run["settings"]["sampling"],
+                    int(number["field"]),
+                    rays[number["field"]],
+                )
+                if reason:
+                    entry["huygens_mtf_untrusted"] = reason
                 if len(wavelengths_um) == 1:
                     entry["huygens_all_wavelengths_mtf_worst_difference"] = compare_mtf(
                         bench.polychromatic_mtf(index), huygens

@@ -52,6 +52,7 @@ from evaluation_tools.from_raycrafter.spot_convergence import (
 from evaluation_tools.from_raycrafter.strehl_evidence import strehl_on_zemax_grid
 from evaluation_tools.from_zemax import zemax_reference as zemax
 from evaluation_tools.from_zemax.compare_optiland import area_weighted_rms, hexapolar_weights
+from evaluation_tools.from_zemax.huygens_trust import huygens_mtf_untrusted_reason
 from evaluation_tools.from_zemax.pupil_share import pupil_share
 from evaluation_tools.from_zemax.zemax_settings import FIELD_UNITS, angle_label
 from evaluation_tools.refraction import direction_before, sphere_normals
@@ -620,6 +621,13 @@ class Comparison:
         if huygens_path.exists() and "tangential" in result:
             huygens = zemax.curves(huygens_path)
             result["huygens"] = self.mtf(ours(index), huygens)
+            reason = huygens_mtf_untrusted_reason(
+                self.run["settings"]["sampling"],
+                int(self.numbers[index]["field"]),
+                self.rays[self.numbers[index]["field"]],
+            )
+            if reason:
+                result["huygens_untrusted"] = reason
             result["zemax_fft_vs_huygens"] = zemax.fft_huygens_difference(
                 zemax.curves(curves), huygens
             )

@@ -72,6 +72,7 @@ evaluation_tools/
     zemax_rays.py            that run's ray traces and numbers of one field or configuration
     save_zemax_layouts.py    pictures of Zemax's 3D layout, by a person on the Zemax PC
     zemax_reference.py       reads that run
+    huygens_trust.py         whether a Huygens MTF's grid (window, frequency step) is fine enough to score (#86)
     pupil_share.py           the share of a hexapolar pupil that gets through, with the range its
                              rings allow (evaluation #59)
     compare_optiland.py, compare_raycrafter.py   each tool against that run

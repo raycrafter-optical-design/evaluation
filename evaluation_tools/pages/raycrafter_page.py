@@ -709,14 +709,20 @@ def strehl_explanation(results: dict) -> str:
 def huygens_numbers(entry: dict) -> dict:
     """The Huygens MTF entries of one field's ``mtf_row_by_field`` input, if Zemax gave a Huygens
     MTF for it and there is a number: RayCrafter's worst difference from it and how far Zemax's
-    own FFT and Huygens MTFs differ."""
+    own FFT and Huygens MTFs differ. A Huygens MTF whose grid is too coarse or too small
+    (``huygens_trust``) is not scored: its difference and the reason are kept for the note
+    (``huygens_untrusted_difference``, ``huygens_untrusted``)."""
     huygens = entry.get("huygens")
     if huygens is None or "tangential" not in huygens or huygens["frequencies_compared"] <= 0:
         return {}
-    return {
-        "huygens_difference": max(huygens["tangential"], huygens["sagittal"]),
-        "fft_vs_huygens": max(entry["zemax_fft_vs_huygens"].values()),
-    }
+    numbers = {"fft_vs_huygens": max(entry["zemax_fft_vs_huygens"].values())}
+    difference = max(huygens["tangential"], huygens["sagittal"])
+    if "huygens_untrusted" in entry:
+        return numbers | {
+            "huygens_untrusted_difference": difference,
+            "huygens_untrusted": entry["huygens_untrusted"],
+        }
+    return numbers | {"huygens_difference": difference}
 
 
 def mtf_rows(fields: list[dict], afocal: bool, unit: str = "deg") -> list[dict]:

@@ -30,7 +30,7 @@ the beams on the back aperture, RMS wavefront and Strehl ratio against field at 
 | C2 | Strehl ratio against field; Huygens PSF | `strehl_vs_field*`, `field_*/huygens_psf*` | | yes | **plot** |
 | C3 | Distortion, grid distortion, field curvature | `field_curvature_distortion_*`, `grid_distortion*` | Issue 24 | yes | **plot** |
 | C4 | MTF | `field_*/fft_mtf*` | raycrafter #169 | yes | **plot** |
-| C4b | Huygens MTF | `field_*/huygens_mtf*` | evaluation #86: Zemax's FFT MTF assumes the pupil index is linear in the direction cosine, which its rays here (residual 0.07 to 0.09) do not obey; RayCrafter's MTF is compared with this one instead, and the FFT difference stays in the note | no | **plot** |
+| C4b | Huygens MTF (first run too coarse; rerun pending) | `field_*/huygens_mtf*` | evaluation #86: Zemax's FFT MTF assumes the pupil index is linear in the direction cosine, which its rays here (residual 0.07 to 0.09) do not obey; RayCrafter's MTF is compared with this one instead once its grid is fine enough (`huygens_trust.py`; the first run's step was 25 cycles/mm); the FFT difference stays in the note | no | **plot** |
 | C5 | Wavefront map, Zernikes, ray and OPD fans | `field_*/` | | yes | ray fan |
 | C6 | RMS spot against focus, +/-0.02 mm | `rms_spot_vs_focus*` | | yes | **plot** |
 | C7 | Seidel coefficients | `seidel.txt` | | yes | no |

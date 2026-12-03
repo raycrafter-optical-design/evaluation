@@ -6,10 +6,12 @@ how far it can be trusted as a reference (evaluation #84 and #86).
   over ``tolerances.PUPIL_MAPPING_UNEVEN``) and Zemax's Huygens MTF exists (it makes no such
   assumption), RayCrafter's MTF is compared with the Huygens MTF, with the same tolerances; the
   FFT difference stays in the note beside it. Where the pupil mapping is uneven and there is no
-  Huygens MTF, the interim rule holds: a difference beyond the Fail threshold is Partial, with the
-  cause and the number. That threshold is fixed: a tolerance that grew with the departure would
-  hide a difference the FFT method does not explain. Nor is such a field softened where its
-  Strehl ratio fails too (evaluation #86, raycrafter #199: the wavefront then differs).
+  Huygens MTF, or one whose grid is too coarse or too small (``huygens_trust``: a window under
+  twice the spot, a frequency step over 10 cycles/mm), the interim rule holds: a difference
+  beyond the Fail threshold is Partial, with the cause and the number. That threshold is fixed: a
+  tolerance that grew with the departure would hide a difference the FFT method does not
+  explain. Nor is such a field softened where its Strehl ratio fails too (evaluation #86,
+  raycrafter #199: the wavefront then differs).
 * **Strehl ratio** (``strehl_rows``): at a field where Zemax reports a positive exit pupil
   position and its Huygens PSF is reproduced by RayCrafter's with the reference sphere reversed,
   the row is "not comparable", and the page explains why (``strehl_explanation_html``).
@@ -35,6 +37,12 @@ HUYGENS_NOTE = (
     f"(evaluation #86, {ISSUE_MTF}). The difference from the Huygens MTF there is "
     "{differences}; from the FFT MTF, which is not scored there, {fft_differences}"
 )
+UNTRUSTED_HUYGENS_NOTE = (
+    "Zemax's Huygens MTF is not scored at {fields}: {reasons}. A Huygens MTF is the transform of "
+    "its PSF on a window of that size and has a value only every 1/window; the differences from "
+    "it there ({differences}) are shown, not judged, until a run with a finer grid "
+    "(evaluation #86)"
+)
 OWN_DIFFERENCE_NOTE = (
     "Zemax's own FFT and Huygens MTFs differ from each other by {differences} at {fields} "
     "(largest of the two azimuths)"
@@ -44,8 +52,8 @@ UNEVEN_PUPIL_NOTE = (
     "direction cosine, and Zemax's own rays at the image depart from that by {residuals} (more "
     f"than {tolerances.PUPIL_MAPPING_UNEVEN:g}; a plane fit of L and M on px, py, over half their "
     "range). The difference from the FFT MTF there is {differences}. Zemax's Huygens MTF, which "
-    f"makes no such assumption, is the comparison to make (evaluation #86, {ISSUE_MTF}); it was "
-    "not run for this design. Not a tolerance that grows with the departure: the difference "
+    f"makes no such assumption, is the comparison to make (evaluation #86, {ISSUE_MTF}); it is "
+    "not available here as a trusted reference. Not a tolerance that grows with the departure: the difference "
     "stays in the row"
 )
 STREHL_FAILS_NOTE = (
@@ -74,6 +82,8 @@ def mtf_row_by_field(label: str, per_field: list[dict], note: str = "") -> dict:
         exists: ``huygens_difference`` (the same against the Huygens MTF) and ``fft_vs_huygens``
         (how far Zemax's own two MTFs differ). ``strehl_fails`` (``strehl_fails``: True where the
         field's Strehl ratio fails; absent counts as False) matters only without a Huygens MTF.
+        ``huygens_untrusted`` (why the field's Huygens MTF is too coarse to be a reference) and
+        ``huygens_untrusted_difference`` put it in the note without scoring it.
     note : str
         The row's note.
 
@@ -125,6 +135,17 @@ def mtf_row_by_field(label: str, per_field: list[dict], note: str = "") -> dict:
         for template, entries in ((UNEVEN_PUPIL_NOTE, softened), (STREHL_FAILS_NOTE, kept))
         if entries
     ]
+    untrusted = [entry for entry in per_field if entry.get("huygens_untrusted")]
+    if untrusted:
+        explanations.append(
+            UNTRUSTED_HUYGENS_NOTE.format(
+                fields=", ".join(entry["field"] for entry in untrusted),
+                reasons="; ".join(
+                    f"{entry['field']}: {entry['huygens_untrusted']}" for entry in untrusted
+                ),
+                differences=_numbers(untrusted, "huygens_untrusted_difference"),
+            )
+        )
     if huygens_used:
         explanations.insert(0, huygens_text)
     if own:

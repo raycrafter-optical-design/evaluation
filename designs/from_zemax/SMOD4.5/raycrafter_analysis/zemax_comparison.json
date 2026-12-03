@@ -71,6 +71,7 @@
      "tangential": 0.07600661135394826,
      "sagittal": 0.07600661135398123
     },
+    "huygens_mtf_untrusted": "its frequency step is 25.0 cycles/mm (over 10)",
     "strehl": {
      "zemax": 0.997,
      "pixel_um": 0.05,
@@ -108,6 +109,7 @@
      "tangential": 0.08047166968746555,
      "sagittal": 0.08118701937414008
     },
+    "huygens_mtf_untrusted": "its frequency step is 25.0 cycles/mm (over 10)",
     "strehl": {
      "zemax": 0.943,
      "pixel_um": 0.05,
@@ -145,6 +147,7 @@
      "tangential": 0.08539940920082045,
      "sagittal": 0.08629021896838118
     },
+    "huygens_mtf_untrusted": "its frequency step is 25.0 cycles/mm (over 10)",
     "strehl": {
      "zemax": 0.843,
      "pixel_um": 0.05,
@@ -182,6 +185,7 @@
      "tangential": 0.08793275494796582,
      "sagittal": 0.08889192532219503
     },
+    "huygens_mtf_untrusted": "its frequency step is 25.0 cycles/mm (over 10)",
     "strehl": {
      "zemax": 0.793,
      "pixel_um": 0.05,
@@ -219,6 +223,7 @@
      "tangential": 0.11649975064498042,
      "sagittal": 0.1168302583218348
     },
+    "huygens_mtf_untrusted": "its frequency step is 25.0 cycles/mm (over 10)",
     "strehl": {
      "zemax": 0.328,
      "pixel_um": 0.05,

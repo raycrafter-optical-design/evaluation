@@ -486,6 +486,7 @@
      "frequencies_compared": 93,
      "sagittal": 0.13720123342598645
     },
+    "huygens_untrusted": "its frequency step is 21.9 cycles/mm (over 10)",
     "zemax_fft_vs_huygens": {
      "tangential": 0.13658105525849562,
      "sagittal": 0.13658105525858766
@@ -500,6 +501,7 @@
      "frequencies_compared": 93,
      "sagittal": 0.13720123342598645
     },
+    "huygens_untrusted": "its frequency step is 21.9 cycles/mm (over 10)",
     "zemax_fft_vs_huygens": {
      "tangential": 0.13658105525849562,
      "sagittal": 0.13658105525858766
@@ -735,6 +737,7 @@
      "frequencies_compared": 93,
      "sagittal": 0.14062537566865208
     },
+    "huygens_untrusted": "its frequency step is 21.9 cycles/mm (over 10)",
     "zemax_fft_vs_huygens": {
      "tangential": 0.13505233419570095,
      "sagittal": 0.13805696916925825
@@ -749,6 +752,7 @@
      "frequencies_compared": 93,
      "sagittal": 0.14062537566865208
     },
+    "huygens_untrusted": "its frequency step is 21.9 cycles/mm (over 10)",
     "zemax_fft_vs_huygens": {
      "tangential": 0.13505233419570095,
      "sagittal": 0.13805696916925825
@@ -984,6 +988,7 @@
      "frequencies_compared": 93,
      "sagittal": 0.1446626541875512
     },
+    "huygens_untrusted": "its frequency step is 21.9 cycles/mm (over 10)",
     "zemax_fft_vs_huygens": {
      "tangential": 0.1341536344984482,
      "sagittal": 0.13835809233546126
@@ -998,6 +1003,7 @@
      "frequencies_compared": 93,
      "sagittal": 0.1446626541875512
     },
+    "huygens_untrusted": "its frequency step is 21.9 cycles/mm (over 10)",
     "zemax_fft_vs_huygens": {
      "tangential": 0.1341536344984482,
      "sagittal": 0.13835809233546126
@@ -1233,6 +1239,7 @@
      "frequencies_compared": 93,
      "sagittal": 0.147293929307574
     },
+    "huygens_untrusted": "its frequency step is 21.9 cycles/mm (over 10)",
     "zemax_fft_vs_huygens": {
      "tangential": 0.1345299915882876,
      "sagittal": 0.13899530740396804
@@ -1247,6 +1254,7 @@
      "frequencies_compared": 93,
      "sagittal": 0.147293929307574
     },
+    "huygens_untrusted": "its frequency step is 21.9 cycles/mm (over 10)",
     "zemax_fft_vs_huygens": {
      "tangential": 0.1345299915882876,
      "sagittal": 0.13899530740396804
@@ -1482,6 +1490,7 @@
      "frequencies_compared": 93,
      "sagittal": 0.19331865501119627
     },
+    "huygens_untrusted": "its frequency step is 21.9 cycles/mm (over 10)",
     "zemax_fft_vs_huygens": {
      "tangential": 0.1546127761551337,
      "sagittal": 0.15466056662656524
@@ -1496,6 +1505,7 @@
      "frequencies_compared": 93,
      "sagittal": 0.19331865501119627
     },
+    "huygens_untrusted": "its frequency step is 21.9 cycles/mm (over 10)",
     "zemax_fft_vs_huygens": {
      "tangential": 0.1546127761551337,
      "sagittal": 0.15466056662656524

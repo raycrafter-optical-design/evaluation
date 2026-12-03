@@ -92,6 +92,7 @@ Write its `zemax_analyses.md` (what and why) and `zemax_analyses.json` (settings
 | `as_exported.also_quick_focus` | Zemax's Quick Focus, and the thickness it gives |
 | `as_exported.also_paraxial_opd_mode_0` | repeats everything with every Paraxial surface set to OPD mode 0 through the ZOS-API (the export has mode 1; raycrafter #217) |
 | `sampling.huygens_mtf` | Zemax's Huygens MTF at each beam (evaluation #86), for a design where Zemax's FFT MTF is itself an approximation: its own rays depart from a plane in (px, py) by over 0.005. Pupil and image sampling as the Huygens PSF's; the image pixel is that of Nyquist at `mtf_max_per_mm` unless `huygens_mtf_image_delta_um` says |
+| `sampling.huygens_mtf_pupil`, `huygens_mtf_image` | the Huygens MTF's own pupil and image sampling (default: the Huygens PSF's). The MTF is the transform of the PSF on a window of image samples x pixel, so its frequency step is 1/window: `huygens_trust.py` scores it only for a step of at most 10 cycles/mm and a window of at least twice the spot (#86) |
 | `sampling.fft_psf` | Zemax's FFT PSF at each beam (its text has no Strehl ratio; the grid's largest value is it, `zemax_reference.fft_psf_peak`): `true` (pupil and image sampled as `fft_pupil`) or `{"pupil": ..., "image": ...}` (evaluation #84) |
 | `sampling.sagittal_fan_points` | an odd number: a sagittal-only fan of rays at the image, with OPD, at each field (`rays_at_image_sagittal_fan.csv`) |
 | `sampling.mtf_diffraction_limit` | a second FFT MTF with Zemax's diffraction limit |

@@ -291,6 +291,7 @@
       "raycrafter": 1608.4589906935119
      }
     },
+    "huygens_untrusted": "its frequency step is 25.2 cycles/mm (over 10)",
     "zemax_fft_vs_huygens": {
      "tangential": 0.03199361996141559,
      "sagittal": 0.031993619961415476
@@ -313,6 +314,7 @@
       "raycrafter": 1608.4589906935119
      }
     },
+    "huygens_untrusted": "its frequency step is 25.2 cycles/mm (over 10)",
     "zemax_fft_vs_huygens": {
      "tangential": 0.03199361996141559,
      "sagittal": 0.031993619961415476
@@ -540,6 +542,7 @@
      "frequencies_compared": 100,
      "sagittal": 0.10282571206293467
     },
+    "huygens_untrusted": "its frequency step is 25.2 cycles/mm (over 10) and its image window is 39.8 um against a geometric spot 55.3 um across (under 2 times)",
     "zemax_fft_vs_huygens": {
      "tangential": 0.20963573514389727,
      "sagittal": 0.13085136733787778
@@ -558,6 +561,7 @@
      "frequencies_compared": 100,
      "sagittal": 0.10282571206293467
     },
+    "huygens_untrusted": "its frequency step is 25.2 cycles/mm (over 10) and its image window is 39.8 um against a geometric spot 55.3 um across (under 2 times)",
     "zemax_fft_vs_huygens": {
      "tangential": 0.20963573514389727,
      "sagittal": 0.13085136733787778

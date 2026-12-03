@@ -897,14 +897,20 @@ def galvo_rows(
 def huygens_numbers(field: dict, key: str) -> dict:
     """The Huygens MTF entries of one field's ``mtf_row_by_field`` input, if Zemax gave a Huygens
     MTF for it: RayCrafter's worst difference from it (the ``key`` with ``huygens_`` before it)
-    and how far Zemax's own FFT and Huygens MTFs differ."""
+    and how far Zemax's own FFT and Huygens MTFs differ. A Huygens MTF whose grid is too coarse
+    or too small (``huygens_trust``) is not scored: its difference and the reason are kept for
+    the note (``huygens_untrusted_difference``, ``huygens_untrusted``)."""
     huygens = field.get(f"huygens_{key}")
     if huygens is None or "none" in huygens:
         return {}
-    return {
-        "huygens_difference": largest(huygens.values()),
-        "fft_vs_huygens": largest(field["zemax_fft_vs_huygens_mtf"].values()),
-    }
+    numbers = {"fft_vs_huygens": largest(field["zemax_fft_vs_huygens_mtf"].values())}
+    difference = largest(huygens.values())
+    if "huygens_mtf_untrusted" in field:
+        return numbers | {
+            "huygens_untrusted_difference": difference,
+            "huygens_untrusted": field["huygens_mtf_untrusted"],
+        }
+    return numbers | {"huygens_difference": difference}
 
 
 def mtf_row(found: list[dict], key: str, label: str, extra: str, unit: str = "deg") -> dict:

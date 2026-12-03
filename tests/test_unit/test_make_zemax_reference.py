@@ -638,3 +638,22 @@ def test_superseded_runs_are_not_designs_and_are_not_pending(tmp_path):
     old.mkdir(parents=True)
     (old / zemax_settings.SETTINGS_FILE).write_text("{}", encoding="utf-8")
     assert zemax_settings.pending_designs([tmp_path]) == []
+
+
+def test_the_huygens_mtf_can_have_its_own_sampling_and_its_window_is_known():
+    # evaluation #86: an MTF is the transform of a PSF on a window; the PSF's is too small
+    sampling = {
+        "mtf_max_per_mm": 1000.0,
+        "huygens_pupil": "S_128x128",
+        "huygens_image": "S_128x128",
+        "huygens_image_delta_um": 0.05,
+        "huygens_mtf": True,
+    }
+    assert zemax_settings.huygens_mtf_grid(sampling, 1) == ("S_128x128", "S_128x128", 0.5)
+    window_um, step = zemax_settings.huygens_mtf_window_um(sampling, 1)
+    assert window_um == pytest.approx(64.0) and step == pytest.approx(1000 / 64)
+    sampling |= {"huygens_mtf_pupil": "S_256x256", "huygens_mtf_image": "S_512x512"}
+    assert zemax_settings.huygens_mtf_grid(sampling, 1) == ("S_256x256", "S_512x512", 0.5)
+    assert zemax_settings.huygens_mtf_window_um(sampling, 1)[0] == pytest.approx(256.0)
+    sampling["huygens_mtf_image_delta_um"] = [0.4, 0.2]  # one for each field
+    assert zemax_settings.huygens_mtf_window_um(sampling, 2)[0] == pytest.approx(102.4)
