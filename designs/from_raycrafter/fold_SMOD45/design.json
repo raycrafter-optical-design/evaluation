@@ -12,8 +12,8 @@
  "wavelengths_um": [
   0.85
  ],
- "lede": "A folded Zemax design read by RayCrafter and exported again. The mirror, rays and spots are as in Zemax. Not all matches: at 10 deg RayCrafter's MTF and Strehl ratio part from Zemax's.",
+ "lede": "A folded Zemax design read by RayCrafter and exported again. The mirror, rays, spots and field curvature are as in Zemax. Not all matches: the RMS wavefront at large fields (0.0107 waves, 6 % low at the largest), and at 10 deg RayCrafter's MTF and Strehl ratio part from Zemax's.",
  "findings": [
-  "The one-wavelength MTF, which was wrong off the axis, is fixed (raycrafter #174). Both MTF plots, now one calculation, are within 0.04 of Zemax's to 7 deg and 0.13 off at 10 deg, where the Strehl ratio is 0.36 against 0.31. The cause is not yet established."
+  "RayCrafter now measures the phase about the exit pupil's sphere (<a href=\"https://github.com/raycrafter-optical-design/raycrafter/issues/199\">raycrafter #199</a>): the RMS wavefront on the axis agrees (0.0084 against 0.0085 waves, where it was 0.0118), and the Strehl ratio and MTF are closer. Both MTF plots are within 0.026 of Zemax's to 7 deg and 0.097 off at 10 deg, where the Strehl ratio is 0.351 against 0.308. The RMS wavefront is below Zemax's at every field, by 1 % on the axis, growing to 5.2 % at 9 deg (0.126 against 0.133 waves) and 6.4 % at 10 deg (0.156 against 0.167 waves, a difference of 0.0107 waves), which fails the row. The cause is not yet established."
  ]
 }

@@ -31,7 +31,7 @@
   <h1>Gaussian beam filling a stop: RayCrafter (dev) against Zemax</h1>
   <p class="lede">A Thorlabs LA1509 singlet (f = 100 mm) at 550 nm with an 11 mm stop in front, filled by a Gaussian beam (fill factor 1).</p>
   <div class="meta">
-    <span>RayCrafter dev <b>d5d3377b</b></span>
+    <span>RayCrafter dev <b>891febba</b></span>
     <span>Zemax <b>24.1.3</b></span>
     <span>λ <b>0.55 µm</b></span>
     <span>Zemax run <b>2026-12-03</b></span>
@@ -58,7 +58,7 @@ Does Zemax read it so, and then give RayCrafter&#x27;s Strehl and MTF?</p>
 <section id="verdict">
   <h2>RayCrafter against Zemax</h2>
   <div class="callout warn"><strong class="h">This is RayCrafter's development branch</strong>
-  <p>RayCrafter at commit <a href="https://github.com/raycrafter-optical-design/raycrafter/commit/d5d3377b40443593cb14b1a34265eae860570e5e">d5d3377b</a> of
+  <p>RayCrafter at commit <a href="https://github.com/raycrafter-optical-design/raycrafter/commit/891febba62eb7d63cfe1cb2fb96fd6af7381904f">891febba</a> of
   <code>dev</code>, not the release on PyPI. The <code>.zmx</code> was exported at
   <a href="https://github.com/raycrafter-optical-design/raycrafter/commit/d5d3377b40443593cb14b1a34265eae860570e5e">d5d3377b</a>.</p></div>
   <p>RayCrafter opens the project itself; Zemax (OpticStudio
@@ -72,7 +72,7 @@ Does Zemax read it so, and then give RayCrafter&#x27;s Strehl and MTF?</p>
   <tbody>
     <tr><td>Rays at the image, ray by ray: slope<span class="src">dx/dz and dy/dz</span></td><td class="num">1.13e−06</td><td class="num">1e−08 / 1e−05</td><td><span class="chip warn">Partial</span></td></tr>
     <tr><td>Focal length and f-number</td><td class="num">0.002 %</td><td class="num">0.0001 / 0.1 %</td><td><span class="chip warn">Partial</span></td></tr>
-    <tr><td>RMS wavefront, every field</td><td class="num">0.002371 waves</td><td class="num">0.001 / 0.01 waves</td><td><span class="chip warn">Partial</span></td></tr>
+    <tr><td>RMS wavefront, every field</td><td class="num">0.00236 waves</td><td class="num">0.001 / 0.01 waves, or 1 % of Zemax&#x27;s if larger, to fail</td><td><span class="chip warn">Partial</span></td></tr>
   </tbody></table></div>
   <details class="drilldown"><summary>All 18 rows, matches included</summary>
   <div class="scroll"><table>
@@ -84,17 +84,17 @@ Does Zemax read it so, and then give RayCrafter&#x27;s Strehl and MTF?</p>
     <tr><td>Refractive index of each glass<span class="src">N-BK7</span></td><td class="num">0</td><td class="num">1e−06 / 0.0001</td><td><span class="chip ok">Match</span></td></tr>
     <tr><td>Rays at the image, ray by ray: position<span class="src">The rays that both programs trace and get through: 19 at 0</span></td><td class="num">9.09e−07 mm</td><td class="num">1e−06 / 0.001 mm</td><td><span class="chip ok">Match</span></td></tr>
     <tr><td>Rays at the image, ray by ray: slope<span class="src">dx/dz and dy/dz</span></td><td class="num">1.13e−06</td><td class="num">1e−08 / 1e−05</td><td><span class="chip warn">Partial</span></td></tr>
-    <tr><td>Share of the pupil&#x27;s rays that get through the apertures<span class="src">Of each program&#x27;s own pupil pattern: at 0, Zemax 1261 of 1261 rays through, RayCrafter 127 of 127</span></td><td class="num">0 % points</td><td class="num">3 / 10 % points</td><td><span class="chip ok">Match</span></td></tr>
+    <tr><td>Share of the pupil&#x27;s rays that get through the apertures<span class="src">RayCrafter&#x27;s vignetting analysis against the range that Zemax&#x27;s rings of rays allow: at 0, RayCrafter 100.0 %, Zemax 100.0 to 100.0 % (1261 of 1261 rays through)</span></td><td class="num">0 % points</td><td class="num">0.5 / 2 % points</td><td><span class="chip ok">Match</span></td></tr>
     <tr><td>Chief ray at the image, every field</td><td class="num">0 mm</td><td class="num">1e−06 / 0.001 mm</td><td><span class="chip ok">Match</span></td></tr>
     <tr><td>Focal length and f-number</td><td class="num">0.002 %</td><td class="num">0.0001 / 0.1 %</td><td><span class="chip warn">Partial</span></td></tr>
-    <tr><td>RMS spot radius, every field<span class="src">Zemax by Gaussian quadrature, RayCrafter from its spot diagram</span></td><td class="num">0.006026 %</td><td class="num">0.1 / 2 %</td><td><span class="chip ok">Match</span></td></tr>
+    <tr><td>RMS spot radius, every field<span class="src">Zemax by Gaussian quadrature, RayCrafter from its spot diagram</span></td><td class="num">0 %</td><td class="num">0.1 / 2 %</td><td><span class="chip ok">Match</span></td></tr>
     <tr><td>Ray fans, tangential and sagittal</td><td class="num">9.09e−07 mm</td><td class="num">1e−06 / 0.001 mm</td><td><span class="chip ok">Match</span></td></tr>
     <tr><td>RMS spot against focus, every field<span class="src">Where the two ranges overlap</span></td><td class="num">0.01239 % of the largest</td><td class="num">0.1 / 2 % of the largest</td><td><span class="chip ok">Match</span></td></tr>
-    <tr><td>RMS wavefront, every field</td><td class="num">0.002371 waves</td><td class="num">0.001 / 0.01 waves</td><td><span class="chip warn">Partial</span></td></tr>
-    <tr><td>Strehl ratio, every field<span class="src">Against Zemax&#x27;s Huygens PSF, which prints three decimals.</span></td><td class="num">0.000117</td><td class="num">0.005 / 0.02</td><td><span class="chip ok">Match</span></td></tr>
-    <tr><td>MTF (one wavelength), every field<span class="src">At RayCrafter&#x27;s own frequencies.</span></td><td class="num">0.00122</td><td class="num">0.005 / 0.02</td><td><span class="chip ok">Match</span></td></tr>
+    <tr><td>RMS wavefront, every field</td><td class="num">0.00236 waves</td><td class="num">0.001 / 0.01 waves, or 1 % of Zemax&#x27;s if larger, to fail</td><td><span class="chip warn">Partial</span></td></tr>
+    <tr><td>Strehl ratio, every field<span class="src">Against Zemax&#x27;s Huygens PSF, which prints three decimals.</span></td><td class="num">0.000197</td><td class="num">0.005 / 0.02</td><td><span class="chip ok">Match</span></td></tr>
+    <tr><td>MTF (one wavelength), every field<span class="src">At RayCrafter&#x27;s own frequencies.</span></td><td class="num">0.001246</td><td class="num">0.005 / 0.02</td><td><span class="chip ok">Match</span></td></tr>
     <tr><td>MTF (one wavelength), cutoff frequency, every field<span class="src">Of the fields where Zemax&#x27;s table reaches beyond the cutoff. Cycles/mm, RayCrafter then Zemax: 202 and 200</span></td><td class="num">0.9883 %</td><td class="num">2 / 5 %</td><td><span class="chip ok">Match</span></td></tr>
-    <tr><td>MTF (all wavelengths), every field<span class="src">At RayCrafter&#x27;s own frequencies.</span></td><td class="num">0.00122</td><td class="num">0.005 / 0.02</td><td><span class="chip ok">Match</span></td></tr>
+    <tr><td>MTF (all wavelengths), every field<span class="src">At RayCrafter&#x27;s own frequencies.</span></td><td class="num">0.001246</td><td class="num">0.005 / 0.02</td><td><span class="chip ok">Match</span></td></tr>
     <tr><td>MTF (all wavelengths), cutoff frequency, every field<span class="src">Of the fields where Zemax&#x27;s table reaches beyond the cutoff. Cycles/mm, RayCrafter then Zemax: 202 and 200</span></td><td class="num">0.9883 %</td><td class="num">2 / 5 %</td><td><span class="chip ok">Match</span></td></tr>
   </tbody></table></div>
   </details>

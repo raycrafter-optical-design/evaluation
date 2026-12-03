@@ -17,8 +17,8 @@
   "- which lenses form an assembly (they come back as separate lenses)",
   "- the back aperture mark"
  ],
- "lede": "RayCrafter's own 4f scan system example, exported by RayCrafter and traced by Zemax. Distortion, the question of raycrafter #124, agrees: -0.2416 % (f-tan and grid) at 5 degrees in both, measured on the leaving angles. So do the rays, the angular magnification and the wavefront. f-theta distortion matches only partly, because Zemax defines it differently for a collimated output (raycrafter #211).",
+ "lede": "RayCrafter's own 4f scan system example, exported by RayCrafter and traced by Zemax. Distortion, the question of raycrafter #124, agrees: -0.2416 % (f-tan and grid) at 5 degrees in both, measured on the leaving angles. So do f-theta distortion (0.0124 % in both, since <a href=\"https://github.com/raycrafter-optical-design/raycrafter/issues/211\">raycrafter #211</a>), the rays, the angular magnification and the wavefront. Every row matches.",
  "findings": [
-  "f-theta distortion: Zemax 0.0124 % at 5 degrees, RayCrafter 0.0018 %. For a collimated output Zemax takes the tangent of the leaving angle, RayCrafter the angle; Zemax's own rays give both numbers (raycrafter #211)."
+  "f-theta distortion: for a collimated output Zemax takes the tangent of the leaving angle against the magnification times the angle; RayCrafter now does the same (<a href=\"https://github.com/raycrafter-optical-design/raycrafter/issues/211\">raycrafter #211</a>), and agrees with Zemax's 0.0124 % at 5 degrees to 1e-10 %."
  ]
 }

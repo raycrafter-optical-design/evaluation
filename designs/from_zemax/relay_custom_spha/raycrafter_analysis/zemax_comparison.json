@@ -1,20 +1,18 @@
 {
  "versions": {
   "optiland": "0.6.3",
-  "raycrafter": "0.0.9.dev63+gd5d3377b4",
-  "raycrafter_commit": "d5d3377b40443593cb14b1a34265eae860570e5e"
+  "raycrafter": "0.0.9.dev90+g891febba6",
+  "raycrafter_commit": "891febba62eb7d63cfe1cb2fb96fd6af7381904f"
  },
  "raycrafter_branch": "dev (not the release on PyPI)",
  "import_notes": [
   "Left out the surfaces Zemax is set to ignore: 5, 6, 12, 13.",
   "Surface 7 is curved but has air on both sides; ignored.",
   "Surface 14 is curved but has air on both sides; ignored.",
+  "The stop (surface 15) is in air, and the file gives it no aperture, so it blocks no light with aiming off; it was not imported as an element.",
   "Surface 7 has a 25.4 mm round aperture in air; it was imported as an aperture 25.4 mm across, and none of the file's rays reach its edge.",
   "Surface 14 (\"AC254-100-A\") has a 25.4 mm round aperture in air; it was imported as an aperture 25.4 mm across, and none of the file's rays reach its edge.",
-  "The stop (surface 15) is in air and was imported as an aperture, the stop, 14.9849 mm across (the file sets no aperture there, so this is the pupil of the file's aperture (twice the on-axis marginal ray's height there)).",
-  "The image plane was moved back 1 mm, to be 1 mm behind the last aperture.",
-  "The file has no ray aiming, but its object is not at infinity or its file is folded, which RayCrafter cannot aim at the paraxial pupil: each field is launched to fill the stop, as with real aiming. Off-axis spots and vignetting may differ where the stop is far from the paraxial pupil (#204).",
-  "Compared: Zemax's rays carried on 1 mm: the file's stop is in air and is also its image; RayCrafter imports the stop as an aperture and puts its image 1 mm behind it, so Zemax's rays are carried that far in straight lines before the ray fan is compared"
+  "The file has no ray aiming and its stop is behind the front of the first lens, so, as in Zemax, each beam has the file's entrance pupil diameter and is aimed at the centre of the paraxial entrance pupil; it is not aimed to fill the stop, so off-axis beams may be vignetted or miss the stop's centre (#204)."
  ],
  "figs": {
   "ray_fan": "figs/ray_fan.png"
@@ -36,17 +34,19 @@
   },
   "f_number": {
    "zemax": 125.69985056822627,
-   "raycrafter": 125.70244767579231
+   "raycrafter": 125.6999302561389
   },
-  "chief_ray_height_worst_difference_mm": 0.0,
   "fields": [
    {
     "field_deg": 0.0,
-    "ray_fan_worst_difference_mm": 14.976015004065811,
+    "ray_fan_worst_difference_mm": 1.1636950958404668e-08,
     "ray_fan_one_program_percent": 0.0
    }
   ],
   "wavefront_unavailable": "No diffraction image: the image plane is far from any focus",
+  "chief_ray_height_worst_difference_mm": 0.0,
+  "chief_ray_left_out_fields": [],
+  "chief_ray_one_program_blocks_fields": [],
   "other_wavelengths": []
  }
 }

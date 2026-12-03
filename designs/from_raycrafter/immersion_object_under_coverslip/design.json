@@ -12,6 +12,7 @@
  "wavelengths_um": [
   0.55
  ],
+ "lede": "An object point in water under a coverslip, exported by RayCrafter and traced by Zemax. Rays, spots and the RMS wavefront match (0.03445 against 0.03442 waves). Not all matches: the Strehl ratio is 0.954 against Zemax's 0.961 (Partial). RayCrafter's is what the RMS wavefront both programs agree on gives, exp(-(2π × 0.0344)²) = 0.954; Zemax's Huygens PSF puts its own Strehl ratio above that.",
  "export_leaves_out": [
   "- the exact dispersion of a medium or window material that Zemax does not hold under RayCrafter's name (it is a model glass: Zemax estimates its index at other wavelengths from the index and Abbe number at the d line)"
  ]

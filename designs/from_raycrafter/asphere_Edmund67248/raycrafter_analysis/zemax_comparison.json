@@ -1,8 +1,8 @@
 {
  "versions": {
   "optiland": "0.6.3",
-  "raycrafter": "0.0.9.dev63+gd5d3377b4",
-  "raycrafter_commit": "d5d3377b40443593cb14b1a34265eae860570e5e",
+  "raycrafter": "0.0.9.dev90+g891febba6",
+  "raycrafter_commit": "891febba62eb7d63cfe1cb2fb96fd6af7381904f",
   "zospy": "2.2.0",
   "opticstudio": "24.1.3"
  },
@@ -85,7 +85,13 @@
     "zemax_rays_traced": 469,
     "raycrafter_pattern_rays_through": 127,
     "raycrafter_pattern_size": 127,
-    "raycrafter_pattern_refitted": false
+    "raycrafter_pattern_refitted": false,
+    "zemax_share": {
+     "estimate": 1.0,
+     "low": 1.0,
+     "high": 1.0
+    },
+    "raycrafter_vignetting_share": 1.0
    },
    "rays_compared": 127,
    "ray_position_worst_difference_mm": 2.4741787777998282e-14,
@@ -262,21 +268,21 @@
    },
    "strehl": {
     "zemax": 0.895,
-    "raycrafter": 0.8964273544474043
+    "raycrafter": 0.8964299700573468
    },
    "mtf": {
-    "tangential": 0.001430174824339478,
+    "tangential": 0.0014301221558312982,
     "frequencies_compared": 100,
-    "sagittal": 0.001430174824339464,
+    "sagittal": 0.001430122155831312,
     "cutoff_per_mm": {
      "zemax": 2040.2047562678003,
      "raycrafter": 2055.6194067076017
     }
    },
    "all_wavelengths_mtf": {
-    "tangential": 0.001430174824339478,
+    "tangential": 0.0014301221558312982,
     "frequencies_compared": 100,
-    "sagittal": 0.001430174824339464,
+    "sagittal": 0.001430122155831312,
     "cutoff_per_mm": {
      "zemax": 2040.2047562678003,
      "raycrafter": 2055.6194067076017
@@ -302,7 +308,13 @@
     "zemax_rays_traced": 469,
     "raycrafter_pattern_rays_through": 127,
     "raycrafter_pattern_size": 127,
-    "raycrafter_pattern_refitted": false
+    "raycrafter_pattern_refitted": false,
+    "zemax_share": {
+     "estimate": 1.0,
+     "low": 1.0,
+     "high": 1.0
+    },
+    "raycrafter_vignetting_share": 1.0
    },
    "rays_compared": 127,
    "ray_position_worst_difference_mm": 4.69377940959248e-08,
@@ -479,21 +491,21 @@
    },
    "strehl": {
     "zemax": 0.033,
-    "raycrafter": 0.03336203456650011
+    "raycrafter": 0.033399905470343105
    },
    "mtf": {
-    "tangential": 0.018673919655263382,
+    "tangential": 0.01838740517537607,
     "frequencies_compared": 100,
-    "sagittal": 0.022459907076840896,
+    "sagittal": 0.022374125453066093,
     "cutoff_per_mm": {
      "zemax": 2041.0177683982238,
      "raycrafter": 2056.423221715434
     }
    },
    "all_wavelengths_mtf": {
-    "tangential": 0.018673919655263382,
+    "tangential": 0.01838740517537607,
     "frequencies_compared": 100,
-    "sagittal": 0.022459907076840896,
+    "sagittal": 0.022374125453066093,
     "cutoff_per_mm": {
      "zemax": 2041.0177683982238,
      "raycrafter": 2056.423221715434
@@ -550,27 +562,27 @@
     1.1552860492007169
    ],
    "raycrafter": [
-    0.052601147171211914,
-    0.055459051650530264,
-    0.0639593545577536,
-    0.07796160581986807,
-    0.0973676430464104,
-    0.1221414923951441,
-    0.1522827054049583,
-    0.18780322745331035,
-    0.22872171258577617,
-    0.27719362225991206,
-    0.32949722730111186,
-    0.3872736029673176,
-    0.4505308621911384,
-    0.5192721078414055,
-    0.5935041474522439,
-    0.6732271887593938,
-    0.7584473007295005,
-    0.8491637761979818,
-    0.945382355330606,
-    1.0471046787136966,
-    1.1543307868966652
+    0.05260049234336979,
+    0.055458355012853795,
+    0.06395818970852733,
+    0.07795885614615906,
+    0.09736161580685819,
+    0.12213012002755609,
+    0.15226363949782665,
+    0.1877738363487245,
+    0.2286790257929399,
+    0.27712772410883363,
+    0.3294088957314299,
+    0.38715824032772356,
+    0.45038325888636893,
+    0.5190863789755291,
+    0.5932736737921825,
+    0.672944549101279,
+    0.7581042138999202,
+    0.8487510364492583,
+    0.9448897747312806,
+    1.0465210238702707,
+    1.1536437183905244
    ]
   },
   "rms_spot_mm": {
@@ -644,12 +656,12 @@
    1.0
   ],
   "tangential": {
-   "worst_difference_mm": 0.009948504394724946,
-   "worst_difference_from_axis_mm": 6.560684653235914e-05
+   "worst_difference_mm": 6.813003994165026e-05,
+   "worst_difference_from_axis_mm": 6.813004033750375e-05
   },
   "sagittal": {
-   "worst_difference_mm": 0.009948504394724946,
-   "worst_difference_from_axis_mm": 0.0004814424839829053
+   "worst_difference_mm": 5.7614111398374135e-11,
+   "worst_difference_from_axis_mm": 5.8009964887251186e-11
   }
  },
  "figs": {

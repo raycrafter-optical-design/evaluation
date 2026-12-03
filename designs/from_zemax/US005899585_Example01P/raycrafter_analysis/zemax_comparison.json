@@ -1,8 +1,8 @@
 {
  "versions": {
   "optiland": "0.6.3",
-  "raycrafter": "0.0.9.dev63+gd5d3377b4",
-  "raycrafter_commit": "d5d3377b40443593cb14b1a34265eae860570e5e"
+  "raycrafter": "0.0.9.dev90+g891febba6",
+  "raycrafter_commit": "891febba62eb7d63cfe1cb2fb96fd6af7381904f"
  },
  "raycrafter_branch": "dev (not the release on PyPI)",
  "import_notes": [
@@ -25,6 +25,7 @@
   "Imported lens 4 has no aperture in the file, so Zemax blocks no rays there. RayCrafter blocks rays outside the size the file draws it (27.78 mm across); some of the file's rays reach 15.0 mm from the axis there, so RayCrafter blocks rays that Zemax lets through.",
   "Imported lens 8 has no aperture in the file, so Zemax blocks no rays there. RayCrafter blocks rays outside the size the file draws it (15.25 mm across); some of the file's rays reach 8.3 mm from the axis there, so RayCrafter blocks rays that Zemax lets through.",
   "The stop (surface 11) is in air and was imported as an aperture, the stop, 17.525 mm across (the stop's size in the file).",
+  "The chief rays of the fields given as image heights were aimed through the stop, as the file's real ray aiming does, so their angles differ from those above: 15.12 mm is 28.4758 deg (Optiland: 28.4761), 21.6 mm is 38.2982 deg (Optiland: 38.3061).",
   "The file's real ray aiming is reproduced: each field is launched to fill the stop."
  ],
  "figs": {
@@ -43,8 +44,8 @@
    ],
    "raycrafter": [
     0.0,
-    28.476090394,
-    38.306079644
+    28.475836881,
+    38.298210303
    ]
   },
   "effective_focal_length_mm": {
@@ -52,10 +53,12 @@
    "raycrafter": 28.968918538807447
   },
   "f_number": {
-   "zemax": 3.38896839311338,
+   "zemax": 3.4523329589685545,
+   "zemax_basis": "working",
+   "zemax_image_space": 3.38896839311338,
+   "zemax_working": 3.4523329589685545,
    "raycrafter": 3.4568870184503497
   },
-  "chief_ray_height_worst_difference_mm": 0.00591764697506747,
   "fields": [
    {
     "field_mm": 0.0,
@@ -64,12 +67,34 @@
    },
    {
     "field_mm": 15.12,
-    "ray_fan_worst_difference_mm": 0.0002727368933399532,
+    "with_apertures": {
+     "zemax_missing": [],
+     "rms_spot_mm": {
+      "zemax": 0.0601312807,
+      "raycrafter": 0.055985853237353465
+     },
+     "rms_wavefront_waves": {
+      "zemax": 1.0110918778938773,
+      "raycrafter": 1.006216260429889
+     }
+    },
+    "ray_fan_worst_difference_mm": 0.0002784555567121316,
     "ray_fan_one_program_percent": 0.0
    },
    {
     "field_mm": 21.6,
-    "ray_fan_worst_difference_mm": 0.0005536137900641336,
+    "with_apertures": {
+     "zemax_missing": [],
+     "rms_spot_mm": {
+      "zemax": 0.136840997,
+      "raycrafter": 0.11979175691104856
+     },
+     "rms_wavefront_waves": {
+      "zemax": 2.323095291256788,
+      "raycrafter": 2.4605256998548866
+     }
+    },
+    "ray_fan_worst_difference_mm": 0.0005163439821880833,
     "ray_fan_one_program_percent": 2.4390243902439024
    }
   ],
@@ -112,13 +137,13 @@
     0.055489862656290044,
     0.07021915593733409,
     0.08844956986404597,
-    0.11082364963781119,
-    0.13813236543253868,
-    0.17135637482914848,
-    0.2117285065763796,
-    0.26083124281627146,
-    0.3207551696426178,
-    0.3943716356436651
+    NaN,
+    NaN,
+    NaN,
+    NaN,
+    NaN,
+    NaN,
+    NaN
    ],
    "raycrafter": [
     0.015017534216883116,
@@ -137,15 +162,84 @@
     0.04642514724007604,
     0.0597733281136557,
     0.06718879984664058,
-    0.08473759728602817,
+    0.08019742097837747,
     0.09403878767290723,
     0.09286883464737328,
     0.10297734460350547,
     0.11979186967491859
+   ],
+   "zemax_operand_counts_stopped_rays": [
+    0.01501962006925363,
+    0.015028517501656456,
+    0.015085815175248153,
+    0.015290465610430017,
+    0.01582654932261126,
+    0.016972782990287625,
+    0.019078496800441127,
+    0.022502664815891853,
+    0.027563738994080628,
+    0.03454525042314453,
+    0.04373947649354852,
+    0.055489862656290044,
+    0.07021915593733409,
+    0.08844956986404597,
+    0.11082364963781119,
+    0.13813236543253868,
+    0.17135637482914848,
+    0.2117285065763796,
+    0.26083124281627146,
+    0.3207551696426178,
+    0.3943716356436651
    ]
   },
   "rms_wavefront_waves": {
    "zemax": [
+    0.7777933248282697,
+    0.7752093331435621,
+    0.76725372938861,
+    0.753421087814751,
+    0.7332653738395024,
+    0.7071724391928795,
+    0.677863450570827,
+    0.6530773478159371,
+    0.649238416768635,
+    0.6925535574803632,
+    0.8105358592587795,
+    1.0187857638853035,
+    1.3203134532278102,
+    1.714006893472933,
+    NaN,
+    NaN,
+    NaN,
+    NaN,
+    NaN,
+    NaN,
+    NaN
+   ],
+   "raycrafter": [
+    0.7724759659738847,
+    0.7696963962342668,
+    0.7611108233279593,
+    0.7461047956492809,
+    0.7274011634917421,
+    0.699026582523816,
+    0.6687936942761007,
+    0.647360557937093,
+    0.6370697904057001,
+    0.63297469527014,
+    NaN,
+    0.6940224685458021,
+    0.7800546097468661,
+    0.898550005623285,
+    1.054146735005692,
+    1.1968211143528247,
+    1.3226911778834367,
+    1.5045218730167456,
+    1.7481915340372356,
+    2.0568484368822264,
+    2.4605281071457465
+   ],
+   "zemax_operand_counts_stopped_rays": [
     0.7777933248282697,
     0.7752093331435621,
     0.76725372938861,
@@ -167,31 +261,12 @@
     5.036061954063166,
     5.931311844950959,
     6.851362116225685
-   ],
-   "raycrafter": [
-    0.7738391577000064,
-    0.7710617135157443,
-    0.7624951248814246,
-    0.7475505113949273,
-    0.7257229505082968,
-    0.700462734407969,
-    0.6690740891046558,
-    0.6432419548888891,
-    0.6254181006897521,
-    0.6123695413588356,
-    NaN,
-    0.6454960041869903,
-    0.7124163351756602,
-    0.8106672974551693,
-    0.9433916845541633,
-    1.0531935743426661,
-    1.1400253833020757,
-    1.2741834008100608,
-    1.4613220893327643,
-    1.7013056595953728,
-    2.0084231381249977
    ]
   },
-  "other_wavelengths": []
+  "chief_ray_height_worst_difference_mm": 1.1833881430334259e-08,
+  "chief_ray_left_out_fields": [],
+  "chief_ray_one_program_blocks_fields": [],
+  "other_wavelengths": [],
+  "first_angle_with_stopped_rays_deg": 28.475846919721224
  }
 }

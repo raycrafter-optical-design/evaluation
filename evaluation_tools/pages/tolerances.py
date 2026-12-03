@@ -25,12 +25,21 @@ class Tolerance:
         The unit of the difference, as the page shows it.
     reason : str
         Why these numbers, for a reader who asks.
+    floor : float
+        A difference of at most this (in the unit of the values compared, not of ``unit``)
+        counts as a match whatever its size relative to Zemax's value; 0 for none.
+    fail_fraction : float
+        The share of Zemax's own value that a difference may reach before it fails, if that is
+        more than ``partial``: a row fails only beyond ``max(partial, fail_fraction * |Zemax|)``.
+        The match threshold is unchanged. 0 for none.
     """
 
     match: float
     partial: float
     unit: str
     reason: str
+    floor: float = 0.0
+    fail_fraction: float = 0.0
 
 
 # ----------------------------------------------------------- the system itself ---
@@ -77,18 +86,32 @@ RAY_SLOPE = Tolerance(1e-8, 1e-5, "", "Slopes (dx/dz, dy/dz) of the same rays.")
 BLOCKED_RAYS = Tolerance(
     0, 1, "%", "Every ray stopped by one tool and not the other is a real difference in apertures."
 )
-PUPIL_PATTERN_SHARE = Tolerance(
-    3,
-    10,
+PUPIL_SHARE_OUTSIDE_BOUNDS = Tolerance(
+    0.5,
+    2,
     "% points",
-    "The share of each program's own pupil pattern that gets through (127 points against Zemax's "
-    "331): sampling an opening's edge moves it by a few points of 127, about 1% each; 10% is an "
-    "aperture that one program has and the other lacks.",
+    "RayCrafter's share of the light through (its vignetting analysis, rays weighed by area) "
+    "against the range that Zemax's rings of rays allow: a hexapolar grid fixes a cut only to "
+    "within a ring step, which is the difference between 1 % (100 rings) and 15 % (10 rings). "
+    "The difference is how far RayCrafter's share lies outside that range, so any value inside "
+    "it is a match. 0.5 points is the sampling of RayCrafter's own share (600 rays); 2 is a "
+    "share that Zemax's grid does not allow (evaluation #59).",
 )
 
 # ------------------------------------------------------------- spots and focus ---
+# Evaluation #65 (Rob's decision, 2026-12-03): RMS spot rows: differences under 15 nm count as a
+# match whatever the percentage. immersion_ideal_lens_into_water: Zemax gives 9.3 nm for a lens
+# that is ideal, RayCrafter 0; a percentage of two near-zero sizes says nothing. 15 nm is a
+# thousandth of a wavelength of visible light, far below anything a spot is used for. The floor
+# is in mm, the unit the spot rows compare in (``rows.spot_row``).
 RMS_SPOT = Tolerance(
-    0.1, 2, "%", "Pupil sampling alone moves an RMS spot by about 0.1%; 2% is visible on a plot."
+    0.1,
+    2,
+    "%",
+    "Pupil sampling alone moves an RMS spot by about 0.1%; 2% is visible on a plot. A difference "
+    "under 15 nm is a match whatever the percentage: of two spots that small, a percentage says "
+    "nothing (evaluation #65).",
+    floor=1.5e-5,
 )
 RMS_SPOT_THROUGH_FOCUS = Tolerance(
     0.1, 2, "% of the largest", "As RMS_SPOT, relative to the largest spot so that focus counts."
@@ -117,6 +140,21 @@ COLLIMATED_DIVERGENCE = Tolerance(
 WAVES = Tolerance(
     1e-3, 1e-2, "waves", "λ/1000 is rounding; λ/100 is well below the λ/14 of a diffraction limit."
 )
+# Evaluation #74 (Rob's decision, 2026-12-03): the flat 0.01 waves failed wavefronts of tens of
+# waves on differences of about 1 % (100mm_TL_biconvex: 0.21 waves of 23; asphere_Edmund67248_
+# flipped: 1.1 of 72). Such wavefronts are sensitive to sampling and give no diffraction image
+# anyway. A row now fails only beyond max(0.01 waves, 1 % of Zemax's value); the match threshold
+# is unchanged, so those rows become Partial, not Match. One tolerance for the quantity, so
+# Optiland's RMS wavefront rows use it too (``rows.wavefront_row``). OPD and Zernike rows keep WAVES.
+RMS_WAVEFRONT = Tolerance(
+    1e-3,
+    1e-2,
+    "waves",
+    "λ/1000 is rounding. A row fails only beyond the larger of λ/100 and 1 % of Zemax's value: "
+    "wavefronts of tens of waves are sensitive to sampling and give no diffraction image "
+    "(evaluation #74).",
+    fail_fraction=0.01,
+)
 STREHL = Tolerance(5e-3, 2e-2, "", "Zemax's Huygens PSF prints the Strehl ratio to 3 decimals.")
 MTF = Tolerance(5e-3, 2e-2, "", "MTF curves are read off sampled grids; 0.02 is visible on a plot.")
 MTF_CUTOFF = Tolerance(
@@ -137,10 +175,6 @@ FIELD_CURVATURE = Tolerance(
     1e-2, 0.1, "mm", "Each tool finds the focus of a fan its own way; 10 µm is within that."
 )
 SEIDEL = Tolerance(1e-6, 1e-5, "mm", "Zemax prints Seidel coefficients to six decimals.")
-LIGHT_THROUGH = Tolerance(
-    0.01, 0.05, "", "Share of the light through, from sampled rays: 1% is sampling."
-)
-
 # Zemax writes infinity as a large number (an exit pupil of a telecentric system: diameter 3e9,
 # position 1e10 mm); beyond this, and infinite in the tool, the two agree.
 ZEMAX_INFINITY = 1e8

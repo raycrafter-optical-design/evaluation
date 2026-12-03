@@ -12,8 +12,8 @@
  "wavelengths_um": [
   0.555
  ],
- "lede": "Distortion of an object at a finite distance. Not all matches: RayCrafter and Zemax spread the rays of an object point's cone differently, so the ray-by-ray slope row fails.",
+ "lede": "Distortion of an object at a finite distance. Since RayCrafter launches the rays of a finite object as Zemax does, to the entrance pupil (<a href=\"https://github.com/raycrafter-optical-design/raycrafter/issues/220\">raycrafter #220</a>), the rays now match ray by ray (to 1e-16 in slope). Not all matches: the RMS wavefront (up to 0.0024 waves, of 0.47 to 0.87) and the MTF, where the Strehl ratio is 0.01 to 0.05, differ a little (Partial).",
  "findings": [
-  "Rays: with an Object Space NA, Zemax aims each point's rays at one flat disc at the first lens; RayCrafter fills a cone of that NA about each point's chief ray, evenly in the sine of the angle. So the same pupil coordinates are not the same ray (on the axis only the edge ring is). Aimed at Zemax's disc, rays traced through RayCrafter's system land where Zemax's do, to 0.04 um."
+  "Rays: with an Object Space NA, Zemax aims each point's rays at one flat disc at the first lens, and RayCrafter now does the same (<a href=\"https://github.com/raycrafter-optical-design/raycrafter/issues/220\">raycrafter #220</a>), so the same pupil coordinates are the same ray. The ray-by-ray rows match."
  ]
 }

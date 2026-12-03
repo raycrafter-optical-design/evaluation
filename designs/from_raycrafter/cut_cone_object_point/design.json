@@ -8,7 +8,7 @@
  "wavelengths_um": [
   0.555
  ],
- "lede": "An object point whose cone of NA 0.04 is cut by the rim of a 25.4 mm lens to NA 0.032. The MTF now ends at the cutoff of the light that gets through, as Zemax's does (raycrafter #142, #174). Not all matches: the RMS spot radius, RMS wavefront and Strehl ratio differ.",
+ "lede": "An object point whose cone of NA 0.04 is cut by the rim of a 25.4 mm lens to NA 0.032. The MTF now ends at the cutoff of the light that gets through, as Zemax's does (raycrafter #142, #174). Not all matches: the RMS spot radius of the fields with rays stopped and the Strehl ratio differ (the wavefront of the rays that get through matches).",
  "raycrafter_issues": [
   142,
   174

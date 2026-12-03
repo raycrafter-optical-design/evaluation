@@ -99,6 +99,39 @@ def test_every_tolerance_has_a_reason_and_partial_is_no_stricter_than_match():
         assert tolerance.partial >= tolerance.match >= 0
 
 
+def vignetting_for(raycrafter: float, low: float, high: float, aperture_mm: float | None = None):
+    """The ``vignetting`` results of one angle (10 deg), as compare_raycrafter writes them."""
+    return {
+        "zemax_share_through": {
+            "10.0": {
+                "estimate": (low + high) / 2,
+                "low": low,
+                "high": high,
+                "rays_through": 155,
+                "rays_traced": 1261,
+                "image_aperture_radius_mm": aperture_mm,
+            }
+        },
+        "zemax_share_before_image_aperture": {"10.0": {"estimate": 0.2, "low": 0.18, "high": 0.22}},
+        "raycrafter_share_at_zemax_angles": {"10.0": raycrafter},
+    }
+
+
+def test_a_share_of_light_through_inside_zemaxs_range_matches_whatever_the_counts():
+    # evaluation #59: twinkle_collection at 10 deg. The range comes from Zemax's 20 rings.
+    assert zemax_run.vignetting_row(vignetting_for(0.19, 0.18, 0.22))["result"] == "match"
+
+
+def test_a_share_outside_zemaxs_range_fails_and_the_note_gives_both_ranges():
+    found = zemax_run.vignetting_row(vignetting_for(0.195, 0.10, 0.16, aperture_mm=2.5))
+    assert found["result"] == "fail"
+    assert "19.5 %" in found["note"] and "10.0 to 16.0 %" in found["note"]
+    assert "18.0 to 22.0 % before the image surface's aperture" in found["note"]
+    assert "raycrafter #225" in found["note"]  # the image surface's aperture RayCrafter drops
+    inside = zemax_run.vignetting_row(vignetting_for(0.19, 0.18, 0.22))
+    assert "#225" not in inside["note"]  # no image-surface aperture in that file
+
+
 def test_the_not_working_box_lists_every_failing_row_of_each_tool():
     from evaluation_tools.pages.bespoke_page import not_working_html
 

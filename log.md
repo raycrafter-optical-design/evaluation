@@ -222,3 +222,65 @@ listings are then left out of those rows. Elsewhere `configurations.csv` is kept
 diagram's own rays are a coarser sample (the scan lens went from 1e-8 to 4 %). **Why:** the
 operands in `configurations.csv` count rays the apertures stop (twinkle_excitation: 270 of 331
 at a 2 mm aperture), which RayCrafter rightly does not (evaluation #70).
+
+## 2026-12-03: RMS wavefront fail threshold, RMS spot floor, stopped rays in the field rows
+**Decision:** (#74) RMS wavefront rows, both tools, fail only beyond max(0.01 waves, 1 % of Zemax's
+value) at each point; match threshold unchanged, so large wavefronts become Partial
+(`tolerances.RMS_WAVEFRONT`, `rows.wavefront_row`; OPD and Zernike rows keep `WAVES`). (#65) RMS
+spot rows (mm): a difference under 15 nm is a match (`RMS_SPOT.floor`, `rows.spot_row`); the
+through-focus and divergence rows keep the percentage only. (#72) Where Zemax's apertures stop
+rays, RMS spot and wavefront of those fields are compared with Zemax's `spot.txt` and
+`wavefront_map_grid.csv`; a field scan's Zemax values are left out from the first such field.
+**Why:** Rob's decisions on those issues. Wavefronts of tens of waves are sampling-sensitive; two
+near-zero spots have no meaningful percentage; Zemax's operands count stopped rays, RayCrafter's
+do not. Operands are kept at unstopped fields (a spot diagram's own rays are a coarser sample).
+
+## 2026-12-03: Field curvature sign by mirror parity; chief rays blocked in both programs left out
+**Decision:** (1) `from_zemax/compare_raycrafter.py` turned Zemax's field curvature sign for every
+design (`ours = -shift`), which is right only after an odd number of mirrors (TWINKLE). It now uses
+`folds.parity` of Zemax's `system.json`, as `from_raycrafter/compare_zemax.py` does; the plot's
+"sign turned" label shows only where it is turned. (2) Rob: where **both** programs block the chief
+ray at a field or galvo angle (Zemax: `vignetteCode != 0` for the chief ray, pupil 0, 0, in
+`rays_at_image.csv`; RayCrafter: no chief ray), that angle is left out of the chief-ray rows (where it
+lands, distance from the axis, chief ray at the image), and the row and the page say so
+(twinkle_excitation at +-10 deg). Where only **one** program blocks it the row stays a Fail.
+**Why:** (1) paraxial_excitation_chamber read -0.0843 mm in both programs as a 0.169 mm difference.
+(2) An angle with no chief ray in either program is not a disagreement, but the failure must stay
+prominent where the programs differ, so the left-out angles are named, not dropped silently.
+
+## 2026-12-03: Share of the light through is scored against the range Zemax's rings allow (#59)
+**Decision:** the rows "Share of the pupil's rays that get through the apertures" (from_raycrafter,
+every design with a stopped ray, and the stopped-down and clipped designs) and "Share of the
+light that gets through" (twinkle_collection) compare RayCrafter's own vignetting analysis
+(`Bench.vignetting`, rays weighed by area, at the field's angle) with Zemax's share, which has a
+range: `from_zemax/pupil_share.py` gives the area of the cells of Zemax's hexapolar grid whose rays get
+through, and the share if every cell on the edge (a ray through with a stopped neighbour, or the
+reverse) lies half a ring step further either way. The difference is how far RayCrafter's share
+lies outside that range, so any value inside matches; tolerance 0.5 / 2 points
+(`tolerances.PUPIL_SHARE_OUTSIDE_BOUNDS`). The old counts (127-ray pattern against Zemax's
+331 or 469) stay in the JSON. For twinkle_collection RayCrafter's share is evaluated at each of
+Zemax's angles (it was read off a curve falling from 98 to 0 % in 3 degrees) and Zemax's counts the
+image surface's own 2.5 mm aperture, which `rays_at_image.csv` lacks and `surfaces.csv` has (found
+from the count in `surfaces.csv`; the page also gives Zemax's range without it).
+**Why:** Rob prefers tight thresholds. Counting the rays of two coarse grids differs by whole rings
+(cut_cone_object_point: 51.1 against 48.0 %, a 3 point partial, when both grids allow 49 to 64 %
+and RayCrafter's own share is 62.5 %). Zemax's reference has no denser trace than 331 or 469 rays
+for these designs, so its share is a range of 3 to 15 points wide; only clipped_negative_lens
+(30301 rays, 1.1 points) and the stopped_down_beam_* designs (30301 rays) pin it down. The
+range is the honest statement of what Zemax's run says. A request for a Zemax run with more
+rings is in `zemax_analyses.json` (`ray_rings` 96, 27937 rays per field, as clipped_negative_lens has
+100): cut_cone_object_point, fold_clipping_mirror, fold_one_up, fold_one_away, fold_out_of_plane,
+fold_periscope and fold_twinkle_tube_lens. Zemax has not been re-run; the files in
+`Zemax_reference_output/` are untouched. The range then narrows to about 1 point
+(clipped_negative_lens, 100 rings: 1.1).
+**Verdicts:** cut_cone_object_point partial to match; clipped_negative_lens and stopped_down_beam_*
+gain a row (match); fold_* and twinkle_tube_lens stay match; twinkle_collection stays fail (a
+aperture on the image surface that RayCrafter's import drops without a note, raycrafter #225: 19.5
+against 10 to 16 % at 10 deg).
+
+## 2026-12-03: f-number against Zemax's Working F/# where real aiming fills the stop
+**Decision:** for a design made in Zemax, RayCrafter's f-number is compared with Zemax's traced "Working F/#" when Zemax's ray aiming is real and the stop is behind the first surface; otherwise with "Image Space F/#". Both are recorded in `zemax_comparison.json`.
+**Why:** "Image Space F/#" comes from the paraxial entrance pupil. With real aiming the fields fill the stop, RayCrafter's beam is the traced one, and only the Working F/# describes it (US005899585_Example01P: RayCrafter 3.457, Working 3.4523, Image Space 3.389). With the stop at the front (US02158507-1) real aiming changes nothing, so the paraxial number is still the like-for-like one. The row still fails there (0.13 % against a 0.1 % limit); the tolerance was not touched.
+Review of #75: the 0.13 % is a definition difference. RayCrafter's f-number is EFL over its
+traced entrance beam; Zemax's own trace gives that as 3.4568 (surfaces.csv, on-axis marginal ray at
+surface 1), within 2e-5 of RayCrafter's. Kept as a Fail: neither of Zemax's f-numbers is RayCrafter's.

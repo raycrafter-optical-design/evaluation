@@ -1,8 +1,8 @@
 {
  "versions": {
   "optiland": "0.6.3",
-  "raycrafter": "0.0.9.dev63+gd5d3377b4",
-  "raycrafter_commit": "d5d3377b40443593cb14b1a34265eae860570e5e",
+  "raycrafter": "0.0.9.dev90+g891febba6",
+  "raycrafter_commit": "891febba62eb7d63cfe1cb2fb96fd6af7381904f",
   "zospy": "2.2.0",
   "opticstudio": "24.1.3"
  },
@@ -85,7 +85,13 @@
     "zemax_rays_traced": 469,
     "raycrafter_pattern_rays_through": 127,
     "raycrafter_pattern_size": 127,
-    "raycrafter_pattern_refitted": false
+    "raycrafter_pattern_refitted": false,
+    "zemax_share": {
+     "estimate": 1.0,
+     "low": 1.0,
+     "high": 1.0
+    },
+    "raycrafter_vignetting_share": 1.0
    },
    "rays_compared": 127,
    "ray_position_worst_difference_mm": 1.507288760336424e-14,
@@ -145,7 +151,13 @@
     "zemax_rays_traced": 469,
     "raycrafter_pattern_rays_through": 127,
     "raycrafter_pattern_size": 127,
-    "raycrafter_pattern_refitted": false
+    "raycrafter_pattern_refitted": false,
+    "zemax_share": {
+     "estimate": 1.0,
+     "low": 1.0,
+     "high": 1.0
+    },
+    "raycrafter_vignetting_share": 1.0
    },
    "rays_compared": 127,
    "ray_position_worst_difference_mm": 6.801496255093298e-09,
@@ -236,27 +248,27 @@
     56.64540328651934
    ],
    "raycrafter": [
-    57.30679408679067,
-    57.306782869061955,
-    57.30674921716171,
-    57.306693333149354,
-    57.30661522859883,
-    57.3065140559168,
-    57.30639082765181,
-    57.30624521092414,
-    57.306077588738866,
-    57.30588712974031,
-    57.30567420918988,
-    57.305439331047126,
-    57.30518217614764,
-    57.30490277463845,
-    57.304601510916264,
-    57.30427793806624,
-    57.303931739331055,
-    57.30356379976041,
-    57.30317380336674,
-    57.30276214827952,
-    57.30232787729758
+    56.683922239139136,
+    56.68390715257627,
+    56.68386189463007,
+    56.683786676020674,
+    56.68368151073834,
+    56.68354552305882,
+    56.683379766213896,
+    56.683183899684465,
+    56.68295832589611,
+    56.68270218913854,
+    56.68241588531114,
+    56.682099944515166,
+    56.68175404458323,
+    56.681378226165066,
+    56.68097289807062,
+    56.68053760798082,
+    56.68007203934108,
+    56.679577122053466,
+    56.67905254223561,
+    56.678498727069325,
+    56.67791469919548
    ]
   },
   "rms_spot_mm": {
@@ -330,12 +342,12 @@
    1.0
   ],
   "tangential": {
-   "worst_difference_mm": 9.26517445437769,
-   "worst_difference_from_axis_mm": 0.0015364159536709054
+   "worst_difference_mm": 0.000124505904052441,
+   "worst_difference_from_axis_mm": 0.0001245059041217189
   },
   "sagittal": {
-   "worst_difference_mm": 9.26517445437769,
-   "worst_difference_from_axis_mm": 0.000610962549209719
+   "worst_difference_mm": 4.572226508514632e-08,
+   "worst_difference_from_axis_mm": 4.572219580722958e-08
   }
  },
  "figs": {

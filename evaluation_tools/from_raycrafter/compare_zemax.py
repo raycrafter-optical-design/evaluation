@@ -48,6 +48,7 @@ from evaluation_tools.from_raycrafter.overlays import per_mm, widen_to_include
 from evaluation_tools.from_raycrafter.spot_convergence import fine_rms_spot
 from evaluation_tools.from_zemax import zemax_reference as zemax
 from evaluation_tools.from_zemax.compare_optiland import area_weighted_rms
+from evaluation_tools.from_zemax.pupil_share import pupil_share
 from evaluation_tools.from_zemax.zemax_settings import FIELD_UNITS, angle_label
 from evaluation_tools.refraction import direction_before, sphere_normals
 from evaluation_tools.versions import versions
@@ -339,6 +340,34 @@ def drawn_rays(spot: Any) -> np.ndarray:
     return every[spot.drawn]
 
 
+def light_share(bench: Bench, index: int, traced: dict[str, np.ndarray]) -> dict[str, Any]:
+    """The share of one field's light that gets through, in both programs (evaluation #59).
+
+    RayCrafter's is its own vignetting analysis (``Bench.vignetting``: many rays, each weighed by
+    the area of the pupil it stands for) at the field's angle. Zemax's is the share of the area
+    of its hexapolar pupil whose rays get through, with the bounds that the rings of rays allow
+    (``from_zemax.pupil_share``): where Zemax traced many rings the bounds are narrow.
+
+    The field's angle is that of its chief ray, as RayCrafter defines it (``chief_ray_angle_deg``:
+    for an object point, the line from it to the first lens). RayCrafter's sweep swings a field
+    to positive angles only, so a field below the axis (or an object point above it) is read at
+    the same angle on the other side, which assumes apertures symmetric about the axis.
+    """
+    zemax_share = pupil_share(traced["px"], traced["py"], through(traced))
+    state = bench.state()
+    angle_deg = abs(chief_ray_angle_deg(state, state.fields[index]))
+    # An angle of exactly 0 is not accepted as a range to swing the field over.
+    swung = bench.vignetting(index, max_angle_deg=max(angle_deg, 1e-6), points=2)
+    return {
+        "zemax_share": {
+            "estimate": zemax_share.estimate,
+            "low": zemax_share.low,
+            "high": zemax_share.high,
+        },
+        "raycrafter_vignetting_share": float(swung.transmitted[-1]),
+    }
+
+
 class Comparison:
     """One design: RayCrafter's bench, Zemax's folder, and what the two are asked.
 
@@ -502,6 +531,7 @@ class Comparison:
             "raycrafter_pattern_rays_through": int(spot.pattern_rays_through),
             "raycrafter_pattern_size": pattern_size,
             "raycrafter_pattern_refitted": bool(spot.pattern_rays_through != len(spot.x)),
+            **light_share(self.bench, index, traced),
         }
         if paired and len(mine):  # a field where no ray gets through in both has none to score
             result["rays_compared"] = len(mine)
@@ -530,6 +560,19 @@ class Comparison:
         if not self.swept and np.isfinite(psf.rms_wavefront_waves):
             result["rms_wavefront_waves"] = {
                 "zemax": number["rms_wavefront_centroid_waves"],
+                "raycrafter": psf.rms_wavefront_waves,
+            }
+        # Where apertures stop rays, Zemax's RMS wavefront operand counts them too (evaluation
+        # #72): its own Wavefront Map, of the rays that get through, is what RayCrafter's is
+        # compared with, where Zemax made one.
+        wavefront_map = self.details(index) / "wavefront_map_grid.csv"
+        if (
+            not through(traced).all()
+            and wavefront_map.exists()
+            and np.isfinite(psf.rms_wavefront_waves)
+        ):
+            result["rms_wavefront_waves_through"] = {
+                "zemax": zemax.wavefront_map_rms_waves(wavefront_map),
                 "raycrafter": psf.rms_wavefront_waves,
             }
         result["strehl"] = self.strehl(index, psf)

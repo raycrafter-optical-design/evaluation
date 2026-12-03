@@ -29,6 +29,8 @@ from evaluation_tools.pages.zemax_run import (
     REPOSITORY,
     SYSTEM_TITLES,
     authored_galvo_rows,
+    is_blocked_in_both,
+    named_angles,
     optiland_rows,
     raycrafter_rows,
 )
@@ -138,7 +140,10 @@ RAYCRAFTER_CAPTIONS = {
     "rms_vs_field": "RMS spot radius against field angle.",
     "wavefront_vs_field": "Strehl ratio and RMS wavefront against field angle.",
     "distortion": "Distortion, f-tan and f-theta.",
-    "field_curvature": "Field curvature. Zemax's sign is turned to RayCrafter's convention.",
+    "field_curvature": (
+        "Field curvature. Zemax's sign is turned only after an odd number of mirrors, which "
+        "reverses its z (the legend says where)."
+    ),
     "vignetting": "Light through, and relative illumination, against field angle.",
     "ray_fan": "Ray fan, last field.",
     "mtf_field_1": "MTF (one wavelength), first field.",
@@ -186,6 +191,20 @@ def systems_html(systems: list[str], raycrafter: dict) -> str:
     )
 
 
+def left_out_note_html(raycrafter: dict) -> str:
+    """A paragraph naming the galvo angles left out of the chief-ray rows because both programs
+    block the chief ray there; empty if there are none."""
+    angles = raycrafter.get("as_authored", {}).get("angles", [])
+    left_out = [angle["galvo_angle_deg"] for angle in angles if is_blocked_in_both(angle)]
+    if not left_out:
+        return ""
+    return (
+        f'  <p class="src">{html.escape(named_angles(left_out, "deg"))}: both programs block the '
+        "chief ray (Zemax vignettes it, RayCrafter gives none), so those angles are left out of "
+        "the chief-ray rows above.</p>\n"
+    )
+
+
 def raycrafter_html(
     raycrafter: dict | None, optiland: dict, row_notes: dict[str, str] | None = None
 ) -> tuple[str, list[dict]]:
@@ -218,6 +237,7 @@ def raycrafter_html(
         authored = f"  <h3>The file as authored</h3>\n{table_html(authored_rows)}\n"
     else:
         authored = ""
+    authored += left_out_note_html(raycrafter)
     flat_heading = (
         "\n  <h3>With the image made flat (not the file as authored)</h3>" if curved_rows else ""
     )

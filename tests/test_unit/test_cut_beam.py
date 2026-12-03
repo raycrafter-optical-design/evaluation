@@ -95,6 +95,10 @@ def cut_for(solve: str = "none", afocal: bool = False) -> dict:
         "raycrafter_rays_through": 3,
         "radius_mm": pair,
         "divergence_urad": pair,
+        "light_share": {
+            "zemax_share": {"estimate": 0.3, "low": 0.29, "high": 0.31},
+            "raycrafter_vignetting_share": 0.295,
+        },
         "entrance": {
             "beam_diameter_mm": 35.0,
             "zemax_diameter_between_mm": [1.0, 2.0],
@@ -126,3 +130,20 @@ def test_stopped_rays_figure_is_on_the_page():
 
     assert "figs/stopped_rays.png" in plots_html(results, [])
     assert plots_html({"cut_beam": {}, "figs": {}}, []) == ""
+
+
+def share_row_of(raycrafter_share: float) -> dict:
+    cut = cut_for()
+    cut["light_share"]["raycrafter_vignetting_share"] = raycrafter_share
+    return next(
+        entry
+        for entry in cut_beam_rows(cut)
+        if entry["label"] == "Share of the pupil's rays that get through the apertures"
+    )
+
+
+def test_share_of_light_through_matches_anywhere_in_zemaxs_range_and_fails_outside_it():
+    assert share_row_of(0.2905)["result"] == "match"  # 0.29 to 0.31 is what Zemax's rings allow
+    assert share_row_of(0.3095)["result"] == "match"
+    assert share_row_of(0.315)["result"] == "partial"  # 0.5 points outside
+    assert share_row_of(0.40)["result"] == "fail"

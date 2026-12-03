@@ -33,7 +33,10 @@ def cut_beam_rows(cut: dict) -> list[dict]:
             f"Zemax {pair['zemax']:.7g}, RayCrafter {pair['raycrafter']:.7g}. {note}",
         )
 
-    rows = [relative("Radius of the light at the image", "radius_mm")]
+    rows = [
+        light_share_row(cut["light_share"]),
+        relative("Radius of the light at the image", "radius_mm"),
+    ]
     if cut["solve"] == "none":
         # An afocal design has no RMS spot radius.
         if "rms_spot_mm" in cut:
@@ -67,6 +70,18 @@ def cut_beam_rows(cut: dict) -> list[dict]:
         ),
     ]
     return rows
+
+
+def light_share_row(share: dict) -> dict:
+    """RayCrafter's vignetting share against the range Zemax's rings of rays allow."""
+    bounds, ours = share["zemax_share"], share["raycrafter_vignetting_share"]
+    return row(
+        "Share of the pupil's rays that get through the apertures",
+        100 * max(bounds["low"] - ours, ours - bounds["high"], 0.0),
+        tolerances.PUPIL_SHARE_OUTSIDE_BOUNDS,
+        f"RayCrafter's vignetting analysis {100 * ours:.2f} %; Zemax's rays allow "
+        f"{100 * bounds['low']:.2f} to {100 * bounds['high']:.2f} %",
+    )
 
 
 def entrance_rows(entrance: dict) -> list[dict]:

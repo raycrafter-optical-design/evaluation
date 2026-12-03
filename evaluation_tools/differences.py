@@ -74,6 +74,22 @@ def _paired(
     return ours_array, theirs_array, tool_missing
 
 
+def paired_values(
+    ours: object, theirs: object, skip_missing: bool = False
+) -> tuple[np.ndarray, np.ndarray] | None:
+    """The paired values that are compared, as two flat arrays; None where the result is NaN.
+
+    The same points as ``worst_absolute`` and ``worst_relative_percent`` use: Zemax's NaNs are
+    left out; a tool that lacks a number Zemax has, or nothing left to compare, gives None. For
+    rows whose verdict depends on each point's own size, which one largest difference cannot
+    show.
+    """
+    ours_array, theirs_array, tool_missing = _paired(ours, theirs, skip_missing)
+    if tool_missing or ours_array.size == 0:
+        return None
+    return ours_array, theirs_array
+
+
 def worst_absolute(ours: object, theirs: object, skip_missing: bool = False) -> float:
     """Largest absolute difference of paired values (``theirs`` is Zemax's).
 

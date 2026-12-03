@@ -45,9 +45,11 @@ from raycrafter import Bench
 
 from evaluation_tools.designs import single_file
 from evaluation_tools.differences import largest_size, worst_absolute
+from evaluation_tools.from_raycrafter import folds
 from evaluation_tools.from_zemax import zemax_reference as zemax
 from evaluation_tools.from_zemax.analyze_raycrafter import SETTINGS_FILE, widen_paraxial_lenses
 from evaluation_tools.from_zemax.make_zemax_reference import FIELD_SCAN_POINTS
+from evaluation_tools.from_zemax.pupil_share import pupil_share
 from evaluation_tools.refraction import direction_before, sphere_normals
 from evaluation_tools.versions import versions
 
@@ -57,6 +59,16 @@ GALVO_SYSTEM = "as_authored_flat_image"
 AUTHORED_GALVO_SYSTEM = "as_authored"
 ZEMAX = {"color": "#1a1a1a", "ls": "none", "marker": "o", "ms": 6, "mfc": "none", "zorder": 10}
 ZEMAX_SECOND = {**ZEMAX, "marker": "s"}
+
+
+def field_curvature_sign(description: dict) -> int:
+    """Factor that turns Zemax's field curvature shift into RayCrafter's sign.
+
+    RayCrafter measures the focus along the light, Zemax along its own z at the image, which runs
+    against the light after an odd number of mirrors (``folds.parity``). So the sign is turned
+    only then, not for every system.
+    """
+    return folds.parity(description)
 
 
 def equivalent_angle_deg(galvo_deg: float) -> float:
@@ -230,6 +242,59 @@ def compare_mtf(result: Any, theirs: dict) -> dict:
     return differences
 
 
+def chief_ray_comparison(
+    summary: Any, indices: list[int], numbers: list[dict], rays: dict, unit: str
+) -> dict:
+    """The chief ray's height at the image, every field, RayCrafter's against Zemax's.
+
+    A field where both programs block the chief ray (RayCrafter gives none, Zemax's chief ray
+    is vignetted) is left out, and named in ``chief_ray_left_out_fields``. A field where only
+    one blocks it is a failure: ``chief_ray_one_program_blocks_fields`` names them, and a
+    missing RayCrafter height there makes the difference NaN.
+    """
+    ours = np.array([abs(summary.chief_ray_image_mm[index][1]) for index in indices], dtype=float)
+    theirs = np.array([abs(row["chief_y_mm"]) for row in numbers], dtype=float)
+    blocked = np.array([zemax_blocks_chief_ray(rays[row["field"]]) for row in numbers])
+    ours_missing = np.isnan(ours)
+    left_out = ours_missing & blocked
+    kept = ~left_out
+    fields = [row[f"field_y_{unit}"] for row in numbers]
+    return {
+        "chief_ray_height_worst_difference_mm": worst_absolute(ours[kept], theirs[kept]),
+        "chief_ray_left_out_fields": [f for f, flag in zip(fields, left_out) if flag],
+        "chief_ray_one_program_blocks_fields": [
+            f for f, flag in zip(fields, ours_missing ^ blocked) if flag
+        ],
+    }
+
+
+def zemax_f_number(description: dict, first_field: dict, raycrafter_f_number: float) -> dict:
+    """The f-number to compare RayCrafter's with, and which of Zemax's two it is.
+
+    Zemax's "Image Space F/#" comes from the paraxial entrance pupil. Where its ray aiming is
+    real, the fields fill the stop, and RayCrafter's beam is the traced one; then Zemax's
+    "Working F/#", from rays traced through the stop, is the like-for-like number. That needs the
+    stop to be behind the first surface: with the stop at the front, real aiming changes nothing
+    and RayCrafter's beam is the paraxial one. With aiming off or paraxial the image-space number
+    is used. The same rule for every design (evaluation #74); both of Zemax's numbers are
+    recorded.
+    """
+    image_space = first_field["image_space_f_number"]
+    working = first_field.get("working_f_number")
+    stop_surface = next(
+        (each["surface"] for each in description.get("surfaces", []) if each.get("is_stop")), 1
+    )
+    fills_stop = str(description.get("ray_aiming", "")).lower() == "real" and stop_surface > 1
+    use_working = fills_stop and working is not None
+    return {
+        "zemax": working if use_working else image_space,
+        "zemax_basis": "working" if use_working else "image_space",
+        "zemax_image_space": image_space,
+        "zemax_working": working,
+        "raycrafter": raycrafter_f_number,
+    }
+
+
 def compare_fields(bench: Bench, design_dir: Path, system: str | None = None) -> dict:
     """Every quantity Zemax was asked for, on a system with fields (default: ``system_of``)."""
     system = system or system_of(design_dir)
@@ -258,16 +323,7 @@ def compare_fields(bench: Bench, design_dir: Path, system: str | None = None) ->
             "zemax": numbers[0]["effective_focal_length_mm"],
             "raycrafter": summary.effective_focal_length_mm,
         },
-        "f_number": {
-            "zemax": numbers[0]["image_space_f_number"],
-            "raycrafter": summary.f_number,
-        },
-        # Where no light gets through, RayCrafter has no chief ray; those fields are left out.
-        "chief_ray_height_worst_difference_mm": worst_absolute(
-            [abs(summary.chief_ray_image_mm[index][1]) for index in indices],
-            [abs(row["chief_y_mm"]) for row in numbers],
-            skip_missing=True,
-        ),
+        "f_number": zemax_f_number(description, numbers[0], summary.f_number),
         "fields": [],
     }
     # Why RayCrafter gives no wavefront at all, if it does not: Zemax gives one for every field.
@@ -315,6 +371,13 @@ def compare_fields(bench: Bench, design_dir: Path, system: str | None = None) ->
                     wavefront.strehl[wavefront_row], wavefront.angles_deg
                 ),
             }
+    rays = zemax.rays_by(folder / "rays_at_image.csv", "field")
+    stopped_at_deg = {
+        float(row["field"]): abs(float(angle))
+        for row, angle in zip(numbers, angles)
+        if (rays[row["field"]]["vignetteCode"] != 0).any()
+    }
+    result.update(chief_ray_comparison(summary, indices, numbers, rays, unit))
     result["other_wavelengths"] = []
     for number, value in enumerate(wavelengths_um, start=1):
         path = folder / f"field_scan_wavelength_{number}.csv"
@@ -338,6 +401,13 @@ def compare_fields(bench: Bench, design_dir: Path, system: str | None = None) ->
                 ).tolist(),
             }
         result["other_wavelengths"].append(entry)
+    if stopped_at_deg and scanned:
+        first_stopped_deg = min(stopped_at_deg.values())
+        for scan_result in [result, *result["other_wavelengths"]]:
+            for key in ("rms_spot_mm", "rms_wavefront_waves"):
+                if key in scan_result:
+                    leave_out_stopped(scan_result[key], scan_angles, first_stopped_deg)
+        result["first_angle_with_stopped_rays_deg"] = first_stopped_deg
 
     if (folder / "field_curvature_distortion_f_tan_curves.csv").exists():
         f_tan = zemax.curves(folder / "field_curvature_distortion_f_tan_curves.csv")
@@ -349,8 +419,10 @@ def compare_fields(bench: Bench, design_dir: Path, system: str | None = None) ->
         def zemax_at(angles_deg: np.ndarray, curve: tuple) -> np.ndarray:
             return np.interp(angles_deg, to_angle(curve[0]), curve[1])
 
+        sign = field_curvature_sign(description)
+
         def curvature_difference(shift: np.ndarray, name: str) -> dict:
-            ours = -shift[inside]  # RayCrafter: focus from the image plane; Zemax: the other way
+            ours = sign * shift[inside]
             theirs = zemax_at(curvature.angles[inside], f_tan[name])
             return {
                 "worst_difference_mm": worst(ours, theirs),
@@ -380,10 +452,11 @@ def compare_fields(bench: Bench, design_dir: Path, system: str | None = None) ->
         result["vignetting"] = compare_vignetting(bench, indices[0], folder, largest)
 
     beyond_mm = settings_of(design_dir).get("image_beyond_zemax_mm", {}).get("value")
-    rays = zemax.rays_by(folder / "rays_at_image.csv", "field")
     for index, number, field in zip(indices, numbers, fields):
         details = zemax.field_folder(design_dir, system, float(field), unit)
         entry: dict[str, Any] = {f"field_{unit}": float(field)}
+        if float(number["field"]) in stopped_at_deg:
+            entry["with_apertures"] = spot_and_wavefront_with_apertures(bench, index, details)
         fan = bench.ray_fan(index)
         if beyond_mm:
             pupil, theirs_mm = carried_fan(rays[number["field"]], float(field), beyond_mm)
@@ -412,6 +485,46 @@ def compare_fields(bench: Bench, design_dir: Path, system: str | None = None) ->
             }
         result["fields"].append(entry)
     return result
+
+
+def leave_out_stopped(scan: dict, scan_angles: np.ndarray, first_stopped_deg: float) -> None:
+    """Take Zemax's scan values out (NaN) from the first field where its apertures stop rays.
+
+    Zemax's RMS operands count the stopped rays as well (evaluation #72), so beyond that field
+    they are not the light RayCrafter counts. The operand's own numbers are kept, as
+    ``zemax_operand_counts_stopped_rays``, and the page shows them. The fields themselves are
+    compared with Zemax's Spot Diagram and Wavefront Map (``spot_and_wavefront_with_apertures``).
+    """
+    scan["zemax_operand_counts_stopped_rays"] = list(scan["zemax"])
+    beyond = np.abs(scan_angles) >= first_stopped_deg - 1e-9
+    scan["zemax"] = [math.nan if cut else value for value, cut in zip(scan["zemax"], beyond)]
+
+
+def spot_and_wavefront_with_apertures(bench: Bench, index: int, details: Path) -> dict:
+    """RMS spot and RMS wavefront at a field where Zemax's apertures stop rays, from that
+    field's own Spot Diagram (``spot.txt``) and Wavefront Map (``wavefront_map_grid.csv``).
+
+    Both count only the light that gets through, as RayCrafter does. Where Zemax made none, the
+    name of the missing file is listed in ``zemax_missing`` and that quantity is left out.
+    """
+    spot_path, map_path = details / "spot.txt", details / "wavefront_map_grid.csv"
+    found: dict[str, Any] = {"zemax_missing": []}
+    if spot_path.exists():
+        found["rms_spot_mm"] = {
+            "zemax": zemax.spot_rms_mm(spot_path),
+            "raycrafter": float(bench.spots()[index].rms_radius),
+        }
+    else:
+        found["zemax_missing"].append("spot.txt")
+    psf_waves = bench.psf(index).rms_wavefront_waves
+    if map_path.exists():
+        found["rms_wavefront_waves"] = {
+            "zemax": zemax.wavefront_map_rms_waves(map_path),
+            "raycrafter": float(psf_waves) if psf_waves is not None else math.nan,
+        }
+    else:
+        found["zemax_missing"].append("wavefront_map_grid.csv")
+    return found
 
 
 def carried_fan(
@@ -494,28 +607,100 @@ def one_program_percent(
 def compare_vignetting(bench: Bench, index: int, folder: Path, largest: float) -> dict:
     """RayCrafter's share of light through, and relative illumination, with Zemax's.
 
-    Zemax's share is of its own hexapolar rays, the image surface's aperture counted.
+    Zemax's share is of its own hexapolar rays that get through to the last surface, with the
+    range its rings allow (``pupil_share``), the image surface's aperture counted (it is in
+    ``surfaces.csv`` but not in ``rays_at_image.csv``, see ``through_image_aperture``). RayCrafter's
+    is its vignetting analysis at each of Zemax's angles (not read off its curve, which falls
+    from 98 % to 0 over 3 degrees at twinkle_collection: 20 % out where interpolated).
     """
     result = bench.vignetting(index, max_angle_deg=largest, points=FIELD_SCAN_POINTS)
-    shares = {}
-    for row in zemax.read_table(folder / "surfaces.csv"):
-        if row["surface"] == max(r["surface"] for r in zemax.read_table(folder / "surfaces.csv")):
-            shares[row["field"]] = 1 - row["vignetted"] / row["rays"]
+    surfaces = zemax.read_table(folder / "surfaces.csv")
+    last_surface = max(row["surface"] for row in surfaces)
     fields = {row["field"]: row["field_y_deg"] for row in zemax.read_table(folder / "fields.csv")}
+    rays = zemax.rays_by(folder / "rays_at_image.csv", "field")
     curve = next(iter(zemax.curves(folder / "relative_illumination_curves.csv").values()))
+    shares: dict[str, dict[str, float | None]] = {}
+    before_image_aperture: dict[str, dict[str, float | None]] = {}
+    ours: dict[str, float] = {}
+    for row in surfaces:
+        angle_deg = fields[row["field"]]
+        if row["surface"] != last_surface or angle_deg < 0:
+            continue
+        field_rays = rays[row["field"]]
+        # ``surfaces.csv`` counts only the rays whose trace did not fail; the image surface's
+        # aperture is found from the difference of the counts, so the rays must be the same.
+        if field_rays["px"].size != int(row["rays"]):
+            raise ValueError(
+                f"field {row['field']}: {field_rays['px'].size} rays in rays_at_image.csv, "
+                f"{int(row['rays'])} traced in surfaces.csv; they must be the same rays"
+            )
+        through = field_rays["vignetteCode"] == 0
+        counted = int(row["rays"] - row["vignetted"])
+        with_aperture, aperture_radius_mm = through_image_aperture(field_rays, through, counted)
+        key = str(angle_deg)
+        shares[key] = {
+            **pupil_share_dict(field_rays, with_aperture),
+            "rays_through": counted,
+            "rays_traced": int(row["rays"]),
+            "image_aperture_radius_mm": aperture_radius_mm,
+        }
+        before_image_aperture[key] = pupil_share_dict(field_rays, through)
+        swung = bench.vignetting(index, max_angle_deg=max(angle_deg, 1e-6), points=2)
+        ours[key] = float(swung.transmitted[-1])
     return {
         "angles_deg": result.angles_deg.tolist(),
         "transmitted": np.asarray(result.transmitted).tolist(),
         "relative_illumination": np.asarray(result.relative_illumination).tolist(),
         "blockers": [blocker.name for blocker in result.blockers],
-        "zemax_share_through": {
-            str(fields[field]): share for field, share in shares.items() if fields[field] >= 0
-        },
+        "zemax_share_through": shares,
+        "zemax_share_before_image_aperture": before_image_aperture,
+        "raycrafter_share_at_zemax_angles": ours,
         "zemax_relative_illumination": {"field_deg": curve[0].tolist(), "value": curve[1].tolist()},
     }
 
 
-def galvo_angle_row(bench: Bench, summary: Any, index: int, angle: float, theirs: dict) -> dict:
+def through_image_aperture(
+    rays: dict[str, np.ndarray], through: np.ndarray, counted: int
+) -> tuple[np.ndarray, float | None]:
+    """Which of Zemax's rays get through its last surface, its own aperture included.
+
+    ``rays_at_image.csv`` flags the rays an aperture before the image surface stops, but not
+    the image surface's own (twinkle_collection: a 2.5 mm radius, 97 rays at -10 deg), which
+    ``surfaces.csv`` counts. ``counted`` is the number of rays through in ``surfaces.csv``. If
+    fewer of the rays that ``through`` flags get through than ``counted``, the image surface's
+    round aperture, about the axis, stopped the rest: those farthest from the axis.
+
+    Returns the rays through, and the aperture's radius (mm: midway between the last ray
+    through and the first stopped), None where the counts agree.
+    """
+    surplus = int(through.sum()) - counted
+    if surplus <= 0:
+        return through, None
+    if counted == 0:  # every ray stopped there: no radius between two rays to give
+        return np.zeros(through.size, dtype=bool), None
+    radius_mm = np.hypot(rays["X"], rays["Y"])
+    order = np.argsort(np.where(through, radius_mm, np.inf))  # the rays through, nearest first
+    kept = np.zeros(through.size, dtype=bool)
+    kept[order[:counted]] = True
+    last_kept, first_stopped = radius_mm[order[counted - 1]], radius_mm[order[counted]]
+    return kept, float((last_kept + first_stopped) / 2)
+
+
+def pupil_share_dict(rays: dict[str, np.ndarray], through: np.ndarray) -> dict[str, float | None]:
+    """The share of the pupil that gets through, as ``pupil_share`` finds it from one field's
+    rays: ``estimate``, ``low`` and ``high``."""
+    found = pupil_share(rays["px"], rays["py"], through)
+    return {"estimate": found.estimate, "low": found.low, "high": found.high}
+
+
+def galvo_angle_row(
+    bench: Bench,
+    summary: Any,
+    index: int,
+    angle: float,
+    theirs: dict,
+    zemax_blocks_chief_ray: bool = False,
+) -> dict:
     """RayCrafter's beam ``index`` beside Zemax's numbers (``theirs``) at galvo ``angle``.
 
     ``summary`` is ``bench.summary()``, computed once by the caller for every angle.
@@ -523,6 +708,7 @@ def galvo_angle_row(bench: Bench, summary: Any, index: int, angle: float, theirs
     chief_x_mm, chief_y_mm = summary.chief_ray_image_mm[index]
     return {
         "galvo_angle_deg": angle,
+        "zemax_blocks_chief_ray": zemax_blocks_chief_ray,
         "chief_distance_from_axis_mm": {
             "zemax": math.hypot(theirs["chief_x_mm"], theirs["chief_y_mm"]),
             "raycrafter": math.hypot(chief_x_mm, chief_y_mm),
@@ -584,8 +770,9 @@ def compare_authored_galvo(bench: Bench, design_dir: Path) -> dict:
             "of the axis from Zemax's chief rays at the galvo angles in order: the scan is "
             "turned the other way"
         }
+    chief_blocked_at = angles_with_blocked_chief_ray(folder / "rays_at_image.csv")
     rows = [
-        galvo_angle_row(bench, summary, index, angle, seen[angle])
+        galvo_angle_row(bench, summary, index, angle, seen[angle], angle in chief_blocked_at)
         for index, angle in zip(beams, angles)
     ]
     stopped_at = angles_with_stopped_rays(folder / "rays_at_image.csv")
@@ -593,6 +780,31 @@ def compare_authored_galvo(bench: Bench, design_dir: Path) -> dict:
         if row["galvo_angle_deg"] in stopped_at:
             with_apertures(row, zemax.galvo_folder(design_dir, row["galvo_angle_deg"]))
     return {"angles": rows}
+
+
+def zemax_blocks_chief_ray(rays: dict) -> bool:
+    """Whether Zemax vignetted or failed the chief ray (pupil 0, 0) of one field's rays."""
+    chief = (rays["px"] == 0) & (rays["py"] == 0)
+    return bool((rays["vignetteCode"][chief] != 0).any())
+
+
+def chief_ray_blocked(vignette_code: Any, error_code: Any = 0) -> bool:
+    """Whether Zemax's trace of a chief ray failed or was vignetted (a code other than 0)."""
+    return any(code and not math.isnan(code) for code in (vignette_code, error_code))
+
+
+def angles_with_blocked_chief_ray(path: Path) -> set[float]:
+    """The galvo angles at which Zemax blocks the chief ray (the ray at pupil 0, 0 of
+    ``rays_at_image.csv``): vignetted or failed."""
+    if not path.exists():
+        return set()
+    return {
+        float(row["galvo_angle_deg"])
+        for row in zemax.read_table(path)
+        if row["px"] == 0
+        and row["py"] == 0
+        and chief_ray_blocked(row.get("vignetteCode", 0), row.get("ErrorCode", 0))
+    }
 
 
 def angles_with_stopped_rays(path: Path) -> set[float]:
@@ -678,6 +890,9 @@ def overlay_figures(
     unit = zemax.field_unit(numbers)
     fields, angles = beam_angles_deg(folder)
     to_angle = angle_of_field(folder)
+    curvature_sign = field_curvature_sign(
+        json.loads((folder / "system.json").read_text(encoding="utf-8"))
+    )
     figures = {}
 
     def finish(figure: Any, name: str, axes: Any) -> None:
@@ -727,10 +942,10 @@ def overlay_figures(
             for name, mark in (("Tan Shift", ZEMAX), ("Sag Shift", ZEMAX_SECOND)):
                 x, y = f_tan[name]
                 x = to_angle(x)
-                points = (-y, x) if "mm" in axes.get_xlabel() else (x, -y)
-                axes.plot(
-                    points[0][::10], points[1][::10], **mark, label=f"Zemax, {name} (sign turned)"
-                )
+                y = curvature_sign * y
+                points = (y, x) if "mm" in axes.get_xlabel() else (x, y)
+                turned = " (sign turned)" if curvature_sign < 0 else ""
+                axes.plot(points[0][::10], points[1][::10], **mark, label=f"Zemax, {name}{turned}")
             finish(figure, "field_curvature", axes)
 
     if (folder / "relative_illumination_curves.csv").exists():

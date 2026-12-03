@@ -34,10 +34,10 @@
 <header class="top">
   <p class="eyebrow">Optiland and RayCrafter (dev) vs Zemax</p>
   <h1>TWINKLE scan lens (alone): Optiland and RayCrafter (dev) against Zemax</h1>
-  <p class="lede">The galvo and scan lens of the TWINKLE excitation path on their own, compared with our own Zemax run. Optiland traces every ray at every galvo angle where Zemax does, to rounding error, and gives the same OPD. Its grid distortion and field curvature are wrong after the fold, and it refuses wavefronts with the galvo tilted. On the file as authored, with its galvo tilted, RayCrafter's scan line is straight where Zemax's is bowed, so its chief rays land up to 1.92 mm from Zemax's. RayCrafter (dev) now traces the curved image of the file and, across the field, agrees on rays, distortion and wavefront; its field curvature matches only partly, as does its MTF on the curved image (on a flat one it matches; the one-wavelength MTF, which failed, was fixed by raycrafter #174). Its RMS spot radius against field also agrees: the re-check of <a href="https://github.com/raycrafter-optical-design/raycrafter/issues/170">raycrafter #170</a>. That does not hold for every lens: on the <a href="../../from_raycrafter/asphere_AL7560/HTML_summary/index.html">AL7560 asphere</a> it is 32 % high on the axis.</p>
+  <p class="lede">The galvo and scan lens of the TWINKLE excitation path on their own, compared with our own Zemax run. Optiland traces every ray at every galvo angle where Zemax does, to rounding error, and gives the same OPD. Its grid distortion and field curvature are wrong after the fold, and it refuses wavefronts with the galvo tilted. On the file as authored, with its galvo tilted, RayCrafter now keeps the scan line's bow (<a href="https://github.com/raycrafter-optical-design/raycrafter/issues/210">raycrafter #210</a>): its chief rays land within 1e-9 mm of Zemax's, and rays, distortion and field curvature agree across the field. Its RMS spot and RMS wavefront differ a little (Partial: up to 0.0008 waves in the galvo scan), as does its Strehl ratio (up to 0.008), and its MTF on the curved image (on a flat one it matches; the one-wavelength MTF, which failed, was fixed by <a href="https://github.com/raycrafter-optical-design/raycrafter/issues/174">raycrafter #174</a>). Its RMS spot radius against field agrees: the re-check of <a href="https://github.com/raycrafter-optical-design/raycrafter/issues/170">raycrafter #170</a>; the <a href="../../from_raycrafter/asphere_AL7560/HTML_summary/index.html">AL7560 asphere</a>, where it was 32 % high on the axis, now matches too.</p>
   <div class="meta">
     <span>optiland <b>0.6.3</b></span>
-    <span>RayCrafter dev <b>d5d3377b</b></span>
+    <span>RayCrafter dev <b>891febba</b></span>
     <span>λ <b>0.92 µm</b></span>
     <span>Zemax <b>OpticStudio 22.2.1</b> (file)</span>
     <span>EPD <b>4.39 mm</b></span>
@@ -47,7 +47,7 @@
   </div>
 </header>
 
-<section id="not-working" style="padding-block:1.4rem .4rem;border-bottom:0"><div class="callout"><strong class="h">Not working on this page</strong><ul><li><b>RayCrafter: where the galvo scan lands, on the file as authored.</b> Its import now takes the tilted galvo, one beam per angle. Each chief ray lands at the right distance from the axis but up to 1.92 mm away from Zemax's: Zemax's scan line is bowed in x and RayCrafter's is straight. The RMS spot and RMS wavefront match, since its beams are round across themselves (raycrafter #208). <i>Cause: RayCrafter's import turns each beam into y, keeping its angle to the axis; it says so in its import notes. A tilted beam and the scan's bow are not modelled (<a href="https://github.com/raycrafter-optical-design/raycrafter/issues/210">raycrafter #210</a>).</i> </li><li><b>Optiland: wavefront, PSF and Strehl with the galvo tilted.</b> Refused. With the galvo straight they run, and the OPD agrees with Zemax. <i>Cause: Optiland's paraxial engine (issue 8; upstream roadmap #865).</i> <span class="src">Upstream: <a href="https://github.com/optiland/optiland/issues/865">#865</a> (roadmap, with our comment), <a href="https://github.com/optiland/optiland/issues/1210">#1210</a>.</span></li><li><b>Optiland: grid distortion and field curvature after the fold.</b> About 100% and 0, with no warning. The rays they are made from are right. <i>Cause: both read global axes (issue 24).</i> <span class="src">Upstream: not yet filed.</span></li><li><b>Optiland: 3D viewer.</b> Shows only the first leg of the path and misplaces elements. <i>Cause: not located (issue 10).</i> <span class="src">Upstream: not yet filed.</span></li><li><b>Optiland: galvo angles and tilted surfaces on import.</b> Only configuration 1 loads and the tilted dichroic is ignored unless our workaround rewrites the file first. Anything loading these files without the workaround is silently wrong. <i>Cause: Optiland's Zemax reader silently drops them (issues 5 to 7).</i> <span class="src">Upstream: <a href="https://github.com/optiland/optiland/issues/1247">#1247</a>.</span></li></ul></div></section>
+<section id="not-working" style="padding-block:1.4rem .4rem;border-bottom:0"><div class="callout"><strong class="h">Not working on this page</strong><ul><li><b>Optiland: wavefront, PSF and Strehl with the galvo tilted.</b> Refused. With the galvo straight they run, and the OPD agrees with Zemax. <i>Cause: Optiland's paraxial engine (issue 8; upstream roadmap #865).</i> <span class="src">Upstream: <a href="https://github.com/optiland/optiland/issues/865">#865</a> (roadmap, with our comment), <a href="https://github.com/optiland/optiland/issues/1210">#1210</a>.</span></li><li><b>Optiland: grid distortion and field curvature after the fold.</b> About 100% and 0, with no warning. The rays they are made from are right. <i>Cause: both read global axes (issue 24).</i> <span class="src">Upstream: not yet filed.</span></li><li><b>Optiland: 3D viewer.</b> Shows only the first leg of the path and misplaces elements. <i>Cause: not located (issue 10).</i> <span class="src">Upstream: not yet filed.</span></li><li><b>Optiland: galvo angles and tilted surfaces on import.</b> Only configuration 1 loads and the tilted dichroic is ignored unless our workaround rewrites the file first. Anything loading these files without the workaround is silently wrong. <i>Cause: Optiland's Zemax reader silently drops them (issues 5 to 7).</i> <span class="src">Upstream: <a href="https://github.com/optiland/optiland/issues/1247">#1247</a>.</span></li></ul></div></section>
 
 <section id="layout">
   <div class="title-row"><h2>System layout</h2><span class="chip ok">Works</span></div>
@@ -77,7 +77,7 @@
   <tbody>
     <tr><td>Wavefront with the galvo tilted<span class="src">34 of 36 configurations: UnsupportedParaxialGeometryError (issue 8)</span></td><td class="num">refused</td><td class="num"></td><td><span class="chip bad">Fail</span></td></tr>
     <tr><td>RMS spot against field, RmsSpotSizeVsField as it comes<span class="src">Equal weights on hexapolar rings count the pupil&#x27;s edge too much, and only the rays that get through count</span></td><td class="num">5.275 %</td><td class="num">0.1 / 2 %</td><td><span class="chip bad">Fail</span></td></tr>
-    <tr><td>RMS wavefront against field, RmsWavefrontErrorVsField as it comes<span class="src">A different meaning: piston and tilt are kept</span></td><td class="num">0.116 waves</td><td class="num">0.001 / 0.01 waves</td><td><span class="chip bad">Fail</span></td></tr>
+    <tr><td>RMS wavefront against field, RmsWavefrontErrorVsField as it comes<span class="src">A different meaning: piston and tilt are kept</span></td><td class="num">0.116 waves</td><td class="num">0.001 / 0.01 waves, or 1 % of Zemax&#x27;s if larger, to fail</td><td><span class="chip bad">Fail</span></td></tr>
     <tr><td>Strehl ratio, FFTPSF, glass absorption divided out<span class="src">Against Zemax&#x27;s Huygens PSF, which prints three decimals and is itself a little above what Zemax&#x27;s own wavefront gives</span></td><td class="num">0.008091</td><td class="num">0.005 / 0.02</td><td><span class="chip warn">Partial</span></td></tr>
     <tr><td>Strehl ratio, FFTPSF as it comes<span class="src">A different meaning: light absorbed by the glass counts as lost</span></td><td class="num">0.01238</td><td class="num">0.005 / 0.02</td><td><span class="chip warn">Partial</span></td></tr>
     <tr><td>Grid distortion, largest<span class="src">After a fold, x is read in global axes (issue 24)</span></td><td class="num">103.7 percentage points</td><td class="num">0.005 / 0.05 percentage points</td><td><span class="chip bad">Fail</span></td></tr>
@@ -92,15 +92,15 @@
     <tr><td>Rays at the image, ray by ray<span class="src">The rays Zemax traced, every galvo angle or field</span></td><td class="num">6.4e−14 mm</td><td class="num">1e−06 / 0.001 mm</td><td><span class="chip ok">Match</span></td></tr>
     <tr><td>Ray directions at the image<span class="src">Direction cosines. Zemax&#x27;s are reversed after an odd number of mirrors</span></td><td class="num">3.89e−15</td><td class="num">1e−09 / 1e−06</td><td><span class="chip ok">Match</span></td></tr>
     <tr><td>Largest ray radius on every surface</td><td class="num">4.26e−14 mm</td><td class="num">1e−06 / 0.001 mm</td><td><span class="chip ok">Match</span></td></tr>
-    <tr><td>RMS spot of the same rays<span class="src">The rays that get through, every one counted alike</span></td><td class="num">2.18e−11 %</td><td class="num">0.1 / 2 %</td><td><span class="chip ok">Match</span></td></tr>
+    <tr><td>RMS spot of the same rays<span class="src">The rays that get through, every one counted alike</span></td><td class="num">0 %</td><td class="num">0.1 / 2 %</td><td><span class="chip ok">Match</span></td></tr>
     <tr><td>Wavefront with the galvo tilted<span class="src">34 of 36 configurations: UnsupportedParaxialGeometryError (issue 8)</span></td><td class="num">refused</td><td class="num"></td><td><span class="chip bad">Fail</span></td></tr>
     <tr><td>Focal length, f-number, exit pupil<span class="src">Sizes; Optiland&#x27;s signs may differ after a mirror</span></td><td class="num">2.52e−05 %</td><td class="num">0.0001 / 0.1 %</td><td><span class="chip ok">Match</span></td></tr>
     <tr><td>OPD of every ray</td><td class="num">2.96e−08 waves</td><td class="num">0.001 / 0.01 waves</td><td><span class="chip ok">Match</span></td></tr>
     <tr><td>Zernike coefficients (37 standard)</td><td class="num">9.44e−09 waves</td><td class="num">0.001 / 0.01 waves</td><td><span class="chip ok">Match</span></td></tr>
-    <tr><td>RMS spot against field, from Optiland&#x27;s rays<span class="src">With the pupil averaging Zemax uses (Gaussian quadrature)</span></td><td class="num">3.81e−11 %</td><td class="num">0.1 / 2 %</td><td><span class="chip ok">Match</span></td></tr>
+    <tr><td>RMS spot against field, from Optiland&#x27;s rays<span class="src">With the pupil averaging Zemax uses (Gaussian quadrature)</span></td><td class="num">0 %</td><td class="num">0.1 / 2 %</td><td><span class="chip ok">Match</span></td></tr>
     <tr><td>RMS spot against field, RmsSpotSizeVsField as it comes<span class="src">Equal weights on hexapolar rings count the pupil&#x27;s edge too much, and only the rays that get through count</span></td><td class="num">5.275 %</td><td class="num">0.1 / 2 %</td><td><span class="chip bad">Fail</span></td></tr>
-    <tr><td>RMS wavefront against field, from Optiland&#x27;s OPD<span class="src">Piston and tilt removed, as Zemax does</span></td><td class="num">4.19e−07 waves</td><td class="num">0.001 / 0.01 waves</td><td><span class="chip ok">Match</span></td></tr>
-    <tr><td>RMS wavefront against field, RmsWavefrontErrorVsField as it comes<span class="src">A different meaning: piston and tilt are kept</span></td><td class="num">0.116 waves</td><td class="num">0.001 / 0.01 waves</td><td><span class="chip bad">Fail</span></td></tr>
+    <tr><td>RMS wavefront against field, from Optiland&#x27;s OPD<span class="src">Piston and tilt removed, as Zemax does</span></td><td class="num">4.19e−07 waves</td><td class="num">0.001 / 0.01 waves, or 1 % of Zemax&#x27;s if larger, to fail</td><td><span class="chip ok">Match</span></td></tr>
+    <tr><td>RMS wavefront against field, RmsWavefrontErrorVsField as it comes<span class="src">A different meaning: piston and tilt are kept</span></td><td class="num">0.116 waves</td><td class="num">0.001 / 0.01 waves, or 1 % of Zemax&#x27;s if larger, to fail</td><td><span class="chip bad">Fail</span></td></tr>
     <tr><td>Strehl ratio, FFTPSF, glass absorption divided out<span class="src">Against Zemax&#x27;s Huygens PSF, which prints three decimals and is itself a little above what Zemax&#x27;s own wavefront gives</span></td><td class="num">0.008091</td><td class="num">0.005 / 0.02</td><td><span class="chip warn">Partial</span></td></tr>
     <tr><td>Strehl ratio, FFTPSF as it comes<span class="src">A different meaning: light absorbed by the glass counts as lost</span></td><td class="num">0.01238</td><td class="num">0.005 / 0.02</td><td><span class="chip warn">Partial</span></td></tr>
     <tr><td>MTF, tangential and sagittal, every field</td><td class="num">0.002867</td><td class="num">0.005 / 0.02</td><td><span class="chip ok">Match</span></td></tr>
@@ -116,60 +116,57 @@
 <section id="verdict-raycrafter">
   <h2>RayCrafter against Zemax</h2>
   <div class="callout warn"><strong class="h">This is RayCrafter's development branch</strong>
-  <p>Tested at commit <a href="https://github.com/raycrafter-optical-design/raycrafter/commit/d5d3377b40443593cb14b1a34265eae860570e5e">d5d3377b</a> of <code>dev</code>, not the release on PyPI.</p></div>
-  <div class="callout"><strong class="h">RayCrafter on this file as authored: failures</strong>
-  <p>The image surface is curved. Failing: As authored: galvo scan: where the chief ray lands (x and y). See the table below (<a href="https://github.com/raycrafter-optical-design/raycrafter/issues/191">raycrafter #191</a>).</p></div>
+  <p>Tested at commit <a href="https://github.com/raycrafter-optical-design/raycrafter/commit/891febba62eb7d63cfe1cb2fb96fd6af7381904f">891febba</a> of <code>dev</code>, not the release on PyPI.</p></div>
+  <div class="callout"><strong class="h">RayCrafter on this file as authored: nothing fails</strong>
+  <p>The image surface is curved. See the table below (<a href="https://github.com/raycrafter-optical-design/raycrafter/issues/191">raycrafter #191</a>).</p></div>
   <h3>The image curved, as in the file</h3>
   <div class="pair">
   <figure><div class="plate"><img src="../raycrafter_analysis/figs/curved_rms_vs_field.png" alt="Curved image: RMS spot radius against field angle."></div><figcaption>Curved image: RMS spot radius against field angle.</figcaption></figure>
   <figure><div class="plate"><img src="../raycrafter_analysis/figs/curved_wavefront_vs_field.png" alt="Curved image: Strehl ratio and RMS wavefront against field angle."></div><figcaption>Curved image: Strehl ratio and RMS wavefront against field angle.</figcaption></figure>
   </div>
-  <div class="tally"><div><b style="color:var(--ok)">13</b><span>matching</span></div><div><b style="color:var(--warn)">3</b><span>partial</span></div><div><b style="color:var(--bad)">1</b><span>failing</span></div></div>
+  <div class="tally"><div><b style="color:var(--ok)">15</b><span>matching</span></div><div><b style="color:var(--warn)">2</b><span>partial</span></div><div><b style="color:var(--bad)">0</b><span>failing</span></div></div>
   <p class="src">Not matching: partial and fail rows.</p>
   <div class="scroll"><table>
   <thead><tr><th>Quantity</th><th class="num">Largest difference from Zemax</th><th class="num">Match / partial within</th><th>Result</th></tr></thead>
   <tbody>
-    <tr><td>As authored: galvo scan: where the chief ray lands (x and y)<span class="src">Distance between the two programs&#x27; chief rays on the image</span></td><td class="num">1.92 mm</td><td class="num">1e−06 / 0.001 mm</td><td><span class="chip bad">Fail</span></td></tr>
-    <tr><td>Curved image, as in the file: MTF plot (one wavelength)</td><td class="num">0.007929</td><td class="num">0.005 / 0.02</td><td><span class="chip warn">Partial</span></td></tr>
-    <tr><td>Curved image, as in the file: MTF plot (all wavelengths)</td><td class="num">0.007929</td><td class="num">0.005 / 0.02</td><td><span class="chip warn">Partial</span></td></tr>
-    <tr><td>Curved image, as in the file: Field curvature<span class="src">RayCrafter takes the best focus of a whole fan, Zemax that of rays near the chief ray. Signs are opposite by convention</span></td><td class="num">0.02457 mm</td><td class="num">0.01 / 0.1 mm</td><td><span class="chip warn">Partial</span></td></tr>
+    <tr><td>Curved image, as in the file: MTF plot (one wavelength)</td><td class="num">0.007923</td><td class="num">0.005 / 0.02</td><td><span class="chip warn">Partial</span></td></tr>
+    <tr><td>Curved image, as in the file: MTF plot (all wavelengths)</td><td class="num">0.007923</td><td class="num">0.005 / 0.02</td><td><span class="chip warn">Partial</span></td></tr>
   </tbody></table></div>
   <details class="drilldown"><summary>All 17 rows, matches included</summary>
   <div class="scroll"><table>
   <thead><tr><th>Quantity</th><th class="num">Largest difference from Zemax</th><th class="num">Match / partial within</th><th>Result</th></tr></thead>
   <tbody>
-    <tr><td>As authored: galvo scan: distance of the chief ray from the axis<span class="src">The file as authored: each galvo angle imported as a beam, on the curved image</span></td><td class="num">7.66e−10 mm</td><td class="num">1e−06 / 0.001 mm</td><td><span class="chip ok">Match</span></td></tr>
-    <tr><td>As authored: galvo scan: where the chief ray lands (x and y)<span class="src">Distance between the two programs&#x27; chief rays on the image</span></td><td class="num">1.92 mm</td><td class="num">1e−06 / 0.001 mm</td><td><span class="chip bad">Fail</span></td></tr>
-    <tr><td>As authored: galvo scan: RMS spot</td><td class="num">1.46e−08 %</td><td class="num">0.1 / 2 %</td><td><span class="chip ok">Match</span></td></tr>
-    <tr><td>As authored: galvo scan: RMS wavefront</td><td class="num">0.000788 waves</td><td class="num">0.001 / 0.01 waves</td><td><span class="chip ok">Match</span></td></tr>
+    <tr><td>As authored: galvo scan: distance of the chief ray from the axis<span class="src">The file as authored: each galvo angle imported as a beam, on the curved image</span></td><td class="num">7.79e−10 mm</td><td class="num">1e−06 / 0.001 mm</td><td><span class="chip ok">Match</span></td></tr>
+    <tr><td>As authored: galvo scan: where the chief ray lands (x and y)<span class="src">Distance between the two programs&#x27; chief rays on the image</span></td><td class="num">9.37e−10 mm</td><td class="num">1e−06 / 0.001 mm</td><td><span class="chip ok">Match</span></td></tr>
+    <tr><td>As authored: galvo scan: RMS spot</td><td class="num">0 %</td><td class="num">0.1 / 2 %</td><td><span class="chip ok">Match</span></td></tr>
+    <tr><td>As authored: galvo scan: RMS wavefront</td><td class="num">0.000818 waves</td><td class="num">0.001 / 0.01 waves, or 1 % of Zemax&#x27;s if larger, to fail</td><td><span class="chip ok">Match</span></td></tr>
     <tr><td>Curved image, as in the file: Focal length and f-number</td><td class="num">4.44e−14 %</td><td class="num">0.0001 / 0.1 %</td><td><span class="chip ok">Match</span></td></tr>
-    <tr><td>Curved image, as in the file: Chief ray at the image, every field<span class="src">Fields where no ray gets through are left out</span></td><td class="num">2.13e−14 mm</td><td class="num">1e−06 / 0.001 mm</td><td><span class="chip ok">Match</span></td></tr>
+    <tr><td>Curved image, as in the file: Chief ray at the image, every field<span class="src">Fields where both programs block the chief ray are left out</span></td><td class="num">2.13e−14 mm</td><td class="num">1e−06 / 0.001 mm</td><td><span class="chip ok">Match</span></td></tr>
     <tr><td>Curved image, as in the file: Ray fan (tangential), every field<span class="src">Fields where no ray gets through are left out</span></td><td class="num">2.66e−14 mm</td><td class="num">1e−06 / 0.001 mm</td><td><span class="chip ok">Match</span></td></tr>
     <tr><td>Curved image, as in the file: Ray fan: pupil points with a ray in one program only, every field<span class="src">Light that one program lets through and the other stops: vignetting that differs</span></td><td class="num">0 %</td><td class="num">0 / 1 %</td><td><span class="chip ok">Match</span></td></tr>
-    <tr><td>Curved image, as in the file: RMS spot against field</td><td class="num">3.64e−10 %</td><td class="num">0.1 / 2 %</td><td><span class="chip ok">Match</span></td></tr>
-    <tr><td>Curved image, as in the file: RMS wavefront against field</td><td class="num">0.000797 waves</td><td class="num">0.001 / 0.01 waves</td><td><span class="chip ok">Match</span></td></tr>
-    <tr><td>Curved image, as in the file: Strehl ratio, every field<span class="src">Against Zemax&#x27;s Huygens PSF, which prints three decimals and is itself a little above what Zemax&#x27;s own wavefront gives</span></td><td class="num">0.003712</td><td class="num">0.005 / 0.02</td><td><span class="chip ok">Match</span></td></tr>
-    <tr><td>Curved image, as in the file: MTF plot (one wavelength)</td><td class="num">0.007929</td><td class="num">0.005 / 0.02</td><td><span class="chip warn">Partial</span></td></tr>
-    <tr><td>Curved image, as in the file: MTF plot (all wavelengths)</td><td class="num">0.007929</td><td class="num">0.005 / 0.02</td><td><span class="chip warn">Partial</span></td></tr>
+    <tr><td>Curved image, as in the file: RMS spot against field</td><td class="num">0 %</td><td class="num">0.1 / 2 %</td><td><span class="chip ok">Match</span></td></tr>
+    <tr><td>Curved image, as in the file: RMS wavefront against field</td><td class="num">0.000779 waves</td><td class="num">0.001 / 0.01 waves, or 1 % of Zemax&#x27;s if larger, to fail</td><td><span class="chip ok">Match</span></td></tr>
+    <tr><td>Curved image, as in the file: Strehl ratio, every field<span class="src">Against Zemax&#x27;s Huygens PSF, which prints three decimals and is itself a little above what Zemax&#x27;s own wavefront gives</span></td><td class="num">0.00351</td><td class="num">0.005 / 0.02</td><td><span class="chip ok">Match</span></td></tr>
+    <tr><td>Curved image, as in the file: MTF plot (one wavelength)</td><td class="num">0.007923</td><td class="num">0.005 / 0.02</td><td><span class="chip warn">Partial</span></td></tr>
+    <tr><td>Curved image, as in the file: MTF plot (all wavelengths)</td><td class="num">0.007923</td><td class="num">0.005 / 0.02</td><td><span class="chip warn">Partial</span></td></tr>
     <tr><td>Curved image, as in the file: Distortion, f-tan and f-theta</td><td class="num">2.17e−08 percentage points</td><td class="num">0.005 / 0.05 percentage points</td><td><span class="chip ok">Match</span></td></tr>
     <tr><td>Curved image, as in the file: Grid distortion, largest</td><td class="num">2.97e−05 percentage points</td><td class="num">0.005 / 0.05 percentage points</td><td><span class="chip ok">Match</span></td></tr>
-    <tr><td>Curved image, as in the file: Field curvature<span class="src">RayCrafter takes the best focus of a whole fan, Zemax that of rays near the chief ray. Signs are opposite by convention</span></td><td class="num">0.02457 mm</td><td class="num">0.01 / 0.1 mm</td><td><span class="chip warn">Partial</span></td></tr>
-    <tr><td>Curved image, as in the file: Field curvature, change from the axis</td><td class="num">0.003603 mm</td><td class="num">0.01 / 0.1 mm</td><td><span class="chip ok">Match</span></td></tr>
+    <tr><td>Curved image, as in the file: Field curvature<span class="src">RayCrafter takes the best focus of a whole fan, Zemax that of rays near the chief ray. Signs are opposite by convention</span></td><td class="num">0.000512 mm</td><td class="num">0.01 / 0.1 mm</td><td><span class="chip ok">Match</span></td></tr>
+    <tr><td>Curved image, as in the file: Field curvature, change from the axis</td><td class="num">0.000512 mm</td><td class="num">0.01 / 0.1 mm</td><td><span class="chip ok">Match</span></td></tr>
   </tbody></table></div>
   </details>
 
   <h3>With the image made flat (not the file as authored)</h3>
   <p>The rows below are on a system with a flat image. Here, as an extra comparison, the galvo scan is given ordinary beams at the equivalent angles; the scan of the file as authored is above.</p>
-  <div class="tally"><div><b style="color:var(--ok)">11</b><span>matching</span></div><div><b style="color:var(--warn)">5</b><span>partial</span></div><div><b style="color:var(--bad)">0</b><span>failing</span></div></div>
+  <div class="tally"><div><b style="color:var(--ok)">12</b><span>matching</span></div><div><b style="color:var(--warn)">4</b><span>partial</span></div><div><b style="color:var(--bad)">0</b><span>failing</span></div></div>
   <p class="src">Not matching: partial and fail rows.</p>
   <div class="scroll"><table>
   <thead><tr><th>Quantity</th><th class="num">Largest difference from Zemax</th><th class="num">Match / partial within</th><th>Result</th></tr></thead>
   <tbody>
     <tr><td>Galvo scan: RMS spot</td><td class="num">0.4369 %</td><td class="num">0.1 / 2 %</td><td><span class="chip warn">Partial</span></td></tr>
-    <tr><td>Galvo scan: RMS wavefront</td><td class="num">0.001214 waves</td><td class="num">0.001 / 0.01 waves</td><td><span class="chip warn">Partial</span></td></tr>
-    <tr><td>RMS wavefront against field</td><td class="num">0.001039 waves</td><td class="num">0.001 / 0.01 waves</td><td><span class="chip warn">Partial</span></td></tr>
-    <tr><td>Strehl ratio, every field<span class="src">Against Zemax&#x27;s Huygens PSF, which prints three decimals and is itself a little above what Zemax&#x27;s own wavefront gives</span></td><td class="num">0.008317</td><td class="num">0.005 / 0.02</td><td><span class="chip warn">Partial</span></td></tr>
-    <tr><td>Field curvature<span class="src">RayCrafter takes the best focus of a whole fan, Zemax that of rays near the chief ray. Signs are opposite by convention</span></td><td class="num">0.02421 mm</td><td class="num">0.01 / 0.1 mm</td><td><span class="chip warn">Partial</span></td></tr>
+    <tr><td>Galvo scan: RMS wavefront</td><td class="num">0.001073 waves</td><td class="num">0.001 / 0.01 waves, or 1 % of Zemax&#x27;s if larger, to fail</td><td><span class="chip warn">Partial</span></td></tr>
+    <tr><td>RMS wavefront against field</td><td class="num">0.001173 waves</td><td class="num">0.001 / 0.01 waves, or 1 % of Zemax&#x27;s if larger, to fail</td><td><span class="chip warn">Partial</span></td></tr>
+    <tr><td>Strehl ratio, every field<span class="src">Against Zemax&#x27;s Huygens PSF, which prints three decimals and is itself a little above what Zemax&#x27;s own wavefront gives</span></td><td class="num">0.007566</td><td class="num">0.005 / 0.02</td><td><span class="chip warn">Partial</span></td></tr>
   </tbody></table></div>
   <details class="drilldown"><summary>All 16 rows, matches included</summary>
   <div class="scroll"><table>
@@ -177,20 +174,20 @@
   <tbody>
     <tr><td>Galvo scan: distance of the chief ray from the axis<span class="src">Beams at the equivalent angles</span></td><td class="num">2.93e−13 mm</td><td class="num">1e−06 / 0.001 mm</td><td><span class="chip ok">Match</span></td></tr>
     <tr><td>Galvo scan: RMS spot</td><td class="num">0.4369 %</td><td class="num">0.1 / 2 %</td><td><span class="chip warn">Partial</span></td></tr>
-    <tr><td>Galvo scan: RMS wavefront</td><td class="num">0.001214 waves</td><td class="num">0.001 / 0.01 waves</td><td><span class="chip warn">Partial</span></td></tr>
+    <tr><td>Galvo scan: RMS wavefront</td><td class="num">0.001073 waves</td><td class="num">0.001 / 0.01 waves, or 1 % of Zemax&#x27;s if larger, to fail</td><td><span class="chip warn">Partial</span></td></tr>
     <tr><td>Focal length and f-number</td><td class="num">4.44e−14 %</td><td class="num">0.0001 / 0.1 %</td><td><span class="chip ok">Match</span></td></tr>
-    <tr><td>Chief ray at the image, every field<span class="src">Fields where no ray gets through are left out</span></td><td class="num">2.13e−14 mm</td><td class="num">1e−06 / 0.001 mm</td><td><span class="chip ok">Match</span></td></tr>
+    <tr><td>Chief ray at the image, every field<span class="src">Fields where both programs block the chief ray are left out</span></td><td class="num">2.13e−14 mm</td><td class="num">1e−06 / 0.001 mm</td><td><span class="chip ok">Match</span></td></tr>
     <tr><td>Ray fan (tangential), every field<span class="src">Fields where no ray gets through are left out</span></td><td class="num">2.66e−14 mm</td><td class="num">1e−06 / 0.001 mm</td><td><span class="chip ok">Match</span></td></tr>
     <tr><td>Ray fan: pupil points with a ray in one program only, every field<span class="src">Light that one program lets through and the other stops: vignetting that differs</span></td><td class="num">0 %</td><td class="num">0 / 1 %</td><td><span class="chip ok">Match</span></td></tr>
-    <tr><td>RMS spot against field</td><td class="num">4.23e−11 %</td><td class="num">0.1 / 2 %</td><td><span class="chip ok">Match</span></td></tr>
-    <tr><td>RMS wavefront against field</td><td class="num">0.001039 waves</td><td class="num">0.001 / 0.01 waves</td><td><span class="chip warn">Partial</span></td></tr>
-    <tr><td>Strehl ratio, every field<span class="src">Against Zemax&#x27;s Huygens PSF, which prints three decimals and is itself a little above what Zemax&#x27;s own wavefront gives</span></td><td class="num">0.008317</td><td class="num">0.005 / 0.02</td><td><span class="chip warn">Partial</span></td></tr>
-    <tr><td>MTF plot (one wavelength)</td><td class="num">0.002618</td><td class="num">0.005 / 0.02</td><td><span class="chip ok">Match</span></td></tr>
-    <tr><td>MTF plot (all wavelengths)</td><td class="num">0.002618</td><td class="num">0.005 / 0.02</td><td><span class="chip ok">Match</span></td></tr>
+    <tr><td>RMS spot against field</td><td class="num">0 %</td><td class="num">0.1 / 2 %</td><td><span class="chip ok">Match</span></td></tr>
+    <tr><td>RMS wavefront against field</td><td class="num">0.001173 waves</td><td class="num">0.001 / 0.01 waves, or 1 % of Zemax&#x27;s if larger, to fail</td><td><span class="chip warn">Partial</span></td></tr>
+    <tr><td>Strehl ratio, every field<span class="src">Against Zemax&#x27;s Huygens PSF, which prints three decimals and is itself a little above what Zemax&#x27;s own wavefront gives</span></td><td class="num">0.007566</td><td class="num">0.005 / 0.02</td><td><span class="chip warn">Partial</span></td></tr>
+    <tr><td>MTF plot (one wavelength)</td><td class="num">0.003281</td><td class="num">0.005 / 0.02</td><td><span class="chip ok">Match</span></td></tr>
+    <tr><td>MTF plot (all wavelengths)</td><td class="num">0.003281</td><td class="num">0.005 / 0.02</td><td><span class="chip ok">Match</span></td></tr>
     <tr><td>Distortion, f-tan and f-theta</td><td class="num">2.06e−08 percentage points</td><td class="num">0.005 / 0.05 percentage points</td><td><span class="chip ok">Match</span></td></tr>
     <tr><td>Grid distortion, largest</td><td class="num">3e−05 percentage points</td><td class="num">0.005 / 0.05 percentage points</td><td><span class="chip ok">Match</span></td></tr>
-    <tr><td>Field curvature<span class="src">RayCrafter takes the best focus of a whole fan, Zemax that of rays near the chief ray. Signs are opposite by convention</span></td><td class="num">0.02421 mm</td><td class="num">0.01 / 0.1 mm</td><td><span class="chip warn">Partial</span></td></tr>
-    <tr><td>Field curvature, change from the axis</td><td class="num">0.002649 mm</td><td class="num">0.01 / 0.1 mm</td><td><span class="chip ok">Match</span></td></tr>
+    <tr><td>Field curvature<span class="src">RayCrafter takes the best focus of a whole fan, Zemax that of rays near the chief ray. Signs are opposite by convention</span></td><td class="num">1.99e−05 mm</td><td class="num">0.01 / 0.1 mm</td><td><span class="chip ok">Match</span></td></tr>
+    <tr><td>Field curvature, change from the axis</td><td class="num">1.99e−05 mm</td><td class="num">0.01 / 0.1 mm</td><td><span class="chip ok">Match</span></td></tr>
   </tbody></table></div>
   </details>
   <details><summary>What RayCrafter said when it imported the file</summary><ul><li>3 lens(es) are not in the catalogue and were named &quot;Imported lens N&quot;.</li><li>The fold mirror at surface 4 has no aperture, only a semi-diameter of 3.13338 mm, at which Zemax does not block rays. It is round and was enlarged to 6.7 mm across so that none of the file&#x27;s own rays is blocked.</li></ul></details>
@@ -225,7 +222,7 @@
   <figure><div class="plate"><img src="../raycrafter_analysis/figs/distortion.png" alt="Distortion, f-tan and f-theta."></div><figcaption>Distortion, f-tan and f-theta.</figcaption></figure>
   </div>
   <div class="pair">
-  <figure><div class="plate"><img src="../raycrafter_analysis/figs/field_curvature.png" alt="Field curvature. Zemax&#x27;s sign is turned to RayCrafter&#x27;s convention."></div><figcaption>Field curvature. Zemax&#x27;s sign is turned to RayCrafter&#x27;s convention.</figcaption></figure>
+  <figure><div class="plate"><img src="../raycrafter_analysis/figs/field_curvature.png" alt="Field curvature. Zemax&#x27;s sign is turned only after an odd number of mirrors, which reverses its z (the legend says where)."></div><figcaption>Field curvature. Zemax&#x27;s sign is turned only after an odd number of mirrors, which reverses its z (the legend says where).</figcaption></figure>
   <figure><div class="plate"><img src="../raycrafter_analysis/figs/mtf_field_1.png" alt="MTF (one wavelength), first field."></div><figcaption>MTF (one wavelength), first field.</figcaption></figure>
   </div>
   <div class="pair">

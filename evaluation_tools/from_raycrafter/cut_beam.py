@@ -28,6 +28,7 @@ from evaluation_tools.from_raycrafter.compare_zemax import (
     compare_prescription,
     directions_before_image,
     glass_indices,
+    light_share,
     plain,
     rays_on_image,
 )
@@ -119,6 +120,7 @@ class CutBeamComparison(Comparison):
             "zemax_rays_through": self.theirs["rays_through"],
             "zemax_rays_traced": len(self.rays[number["field"]]["px"]),
             "raycrafter_rays_through": len(spot.x),
+            "light_share": light_share(self.bench, 0, self.rays[number["field"]]),
             "radius_mm": pair("radius_mm", ours_radius),
             "divergence_urad": pair("divergence_urad", collimation.divergence_urad),
         }
