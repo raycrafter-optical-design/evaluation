@@ -28,7 +28,6 @@
   },
   "skip": [
    "opd_fan",
-   "wavefront_map",
    "zernike_standard",
    "fft_mtf",
    "huygens_psf",

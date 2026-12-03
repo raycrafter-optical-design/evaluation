@@ -43,3 +43,7 @@ Wavefront, Zernikes, MTF, PSF, Strehl, field curvature and distortion: there is 
 - RayCrafter `dev` loads the file without its two apertures in air (surfaces 1 and 16). Surface 16 is the detector
   aperture, so its vignetting will differ for that reason alone (raycrafter #22).
 - If Zemax has no B270 the script stops before analysing anything.
+
+## Wavefront maps
+
+`wavefront_map` (64 x 64) is no longer in `sampling.skip`: a map at each of the eight fields. **Pass:** `field_*/wavefront_map.txt` and `_grid.csv` exist for each field (a field the map cannot be made for, from heavy vignetting, is a failed step in `run.json`, which is itself the answer).

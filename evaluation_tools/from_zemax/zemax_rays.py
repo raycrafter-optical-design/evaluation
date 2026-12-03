@@ -53,14 +53,33 @@ BEAM_OPERANDS = [
 QUADRATURE_RINGS = 6
 
 
+def sagittal_fan(points: int) -> tuple[list[float], list[float]]:
+    """Pupil points of a sagittal-only fan: ``px`` from -1 to 1 in ``points`` steps, ``py`` = 0.
+
+    The first ray is the chief ray (the centre), as in ``hexapolar_pupil``; the rest follow from
+    -1 upwards. ``points`` is odd, so that the centre is one of the fan's own points.
+    """
+    if points < 3 or points % 2 == 0:
+        raise ValueError(f"a sagittal fan needs an odd number of points of 3 or more, not {points}")
+    xs = [-1.0 + 2.0 * step / (points - 1) for step in range(points)]
+    xs[points // 2] = 0.0  # exactly, not by rounding
+    return [0.0, *xs], [0.0] * (points + 1)
+
+
 def trace_pupil(
-    run: Run, hx: float, hy: float, surface: int | str, wavelength: int | None = None
+    run: Run,
+    hx: float,
+    hy: float,
+    surface: int | str,
+    wavelength: int | None = None,
+    pupil: tuple[list[float], list[float]] | None = None,
 ) -> list[dict[str, Any]]:
-    """Trace the standard pupil grid of one field to a surface (its own axes), at the
-    wavelength analysed unless another is given."""
+    """Trace a pupil grid of one field to a surface (its own axes), at the wavelength analysed
+    unless another is given. The grid is the standard hexapolar one unless ``pupil`` (``px``,
+    ``py``) is given."""
     from zospy.tools.batch_raytrace import BatchRayTraceNormUnpol
 
-    px, py = hexapolar_pupil(run.settings["sampling"]["ray_rings"])
+    px, py = pupil or hexapolar_pupil(run.settings["sampling"]["ray_rings"])
     result = BatchRayTraceNormUnpol(
         hx=[hx] * len(px),
         hy=[hy] * len(px),

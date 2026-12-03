@@ -32,6 +32,10 @@ ideal lens and an achromat into water, an object in water, a custom medium and a
 `apodization_*` (raycrafter #140) are Gaussian beams written as Zemax's pupil apodization, with a
 uniform beam for contrast. For these, `zemax_analyses.md` gives RayCrafter's expected numbers.
 
+`ideal_lens_behind_aberrated_singlet` (added 2026-12-03, raycrafter #217) is a probe: an ideal
+f = 12.5 mm lens at F/0.6 behind a spherically aberrated singlet, to see what path Zemax's
+Paraxial surface adds (OPD mode 1, and mode 0 set by `make_zemax_reference.py`).
+
 ```
 <name>/
   <name>.raycrafter        the design, as saved by RayCrafter

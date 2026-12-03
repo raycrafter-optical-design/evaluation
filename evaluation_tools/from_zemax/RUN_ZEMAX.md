@@ -33,8 +33,12 @@ uv run make_zemax_reference.py --pending --list     # which designs, and what fo
 uv run make_zemax_reference.py --pending
 ```
 
-It runs every design that has settings and no `Zemax_reference_output/run.json`. A design that
-cannot be analysed is named at the end and does not stop the others. Nothing is done by hand.
+It runs every design that has settings and no `Zemax_reference_output/run.json`, and every design
+whose `run.json` records other settings than those now in `zemax_analyses.json` (more rings, an
+analysis added): `--list` says why for each ("settings changed since the run: ..."), and the run
+replaces that design's old output. A design that cannot be analysed is named at the end and does
+not stop the others. Nothing is done by hand. (Committing a replaced output needs
+`SKIP=reference-output-unchanged`, with the reason in the commit message: a person has re-run it.)
 
 ## Designs made in RayCrafter
 
@@ -87,6 +91,9 @@ Write its `zemax_analyses.md` (what and why) and `zemax_analyses.json` (settings
 | `glass_catalogues_added` | catalogues Zemax loads beside those on the file's GCAT line, where the file names glasses from catalogues it does not list (a warning in `run.json` says so) |
 | `as_exported.apodization` | the apodization Zemax should find, `type` and `factor`; `also_set_apodization` repeats the analyses with it set through Zemax |
 | `as_exported.also_quick_focus` | Zemax's Quick Focus, and the thickness it gives |
+| `as_exported.also_paraxial_opd_mode_0` | repeats everything with every Paraxial surface set to OPD mode 0 through the ZOS-API (the export has mode 1; raycrafter #217) |
+| `sampling.fft_psf` | Zemax's FFT PSF and its Strehl ratio at each beam: `true` (pupil and image sampled as `fft_pupil`) or `{"pupil": ..., "image": ...}` (evaluation #84) |
+| `sampling.sagittal_fan_points` | an odd number: a sagittal-only fan of rays at the image, with OPD, at each field (`rays_at_image_sagittal_fan.csv`) |
 | `sampling.mtf_diffraction_limit` | a second FFT MTF with Zemax's diffraction limit |
 | `index_wavelengths_um` | wavelengths at which the index after every surface is tabulated (with `own_fields`); a model glass is also tabulated with its dPgF set to 0 |
 | `sampling` | rings of rays, pupil and image sampling, MTF range, focus range. Optional: `skip` (names of analyses), `zernike_pupil`. `huygens_image_delta_um` may be a list, one for each field |

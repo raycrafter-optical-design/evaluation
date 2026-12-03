@@ -35,3 +35,12 @@ Water is on surface 0: n_d 1.3334, V_d 55.76.
 The export says it cannot hold the exact dispersion of a model glass (`export_leaves_out` in
 `design.json`): Zemax estimates it from n_d and V_d, which near 550 nm should be well inside the
 limits.
+
+## FFT PSF and its Strehl ratio ([evaluation #84](https://github.com/raycrafter-optical-design/evaluation/issues/84))
+
+Zemax's FFT PSF (built from the wavefront map, 256 x 256 pupil and image) is now also saved at each
+beam, `field_*/fft_psf.txt`, beside the Huygens PSF, with its Strehl ratio in the text.
+As fold_one_up: Zemax has the exit pupil at a positive position.
+**Pass:** the run has `fft_psf.txt` (and `_grid.csv`) at every field, with a Strehl ratio. Nothing
+is compared by pass or fail: the question is whether Zemax's FFT Strehl agrees with RayCrafter's (and
+with the Strehl of Zemax's own wavefront map) where Zemax's Huygens PSF does not.
