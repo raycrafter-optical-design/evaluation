@@ -7,6 +7,9 @@ such file is modified or deleted. Two things are still allowed:
 - **New files**, e.g. a first Zemax run of a design, or analyses added to its settings.
 - **Moves into** ``superseded/``, which ``export_zmx.py`` makes when a newer RayCrafter writes a
   different ``.zmx`` (the old Zemax output then belongs to the old file).
+- **A new run over an old one**, if the old file is staged unchanged in
+  ``<design>/superseded/<name>/<path>``: ``make_zemax_reference.py`` copies the old run there
+  first when the settings changed, so nothing is lost.
 
 When a person has deliberately re-run Zemax over an existing output, skip the hook for that one
 commit and say why in the commit message::
@@ -57,13 +60,45 @@ def staged_changes(repo: Path) -> list[list[str]]:
     return changes
 
 
-def reference_problems(changes: list[list[str]]) -> list[str]:
+def blob(repo: Path, revision: str) -> str | None:
+    """The id of a file's content at ``revision`` (``HEAD:path`` or ``:path`` for the index)."""
+    found = subprocess.run(
+        ["git", "rev-parse", "--verify", "-q", revision],
+        cwd=repo,
+        capture_output=True,
+        text=True,
+    )
+    return found.stdout.strip() or None
+
+
+def kept_in_superseded(repo: Path, changes: list[list[str]]) -> set[str]:
+    """Reference files that are changed or deleted but whose old content is staged, unchanged,
+    as a new file under ``<design>/superseded/<name>/`` (the old run, set aside)."""
+    added = [paths[0] for status, *paths in changes if status[0] == "A"]
+    kept = set()
+    for new_path in added:
+        before, found, after = new_path.partition("/superseded/")
+        if not found or "/" not in after:
+            continue
+        old_path = f"{before}/{after.split('/', 1)[1]}"
+        if blob(repo, f"HEAD:{old_path}") and blob(repo, f"HEAD:{old_path}") == blob(
+            repo, f":{new_path}"
+        ):
+            kept.add(old_path)
+    return kept
+
+
+def reference_problems(
+    changes: list[list[str]], kept: set[str] | frozenset[str] = frozenset()
+) -> list[str]:
     """One line for each staged change that alters existing reference output; empty if none.
 
     Parameters
     ----------
     changes : list of list of str
         As returned by ``staged_changes``.
+    kept : set of str
+        Paths whose old content is staged under ``superseded/`` (``kept_in_superseded``).
     """
     problems = []
     for status, *paths in changes:
@@ -72,6 +107,8 @@ def reference_problems(changes: list[list[str]]) -> list[str]:
             continue
         kind = status[0]
         if kind in "AC":
+            continue
+        if kind in "MD" and old_path in kept:
             continue
         if kind == "R" and SUPERSEDED_FOLDER.search(paths[1]):
             continue
@@ -82,16 +119,14 @@ def reference_problems(changes: list[list[str]]) -> list[str]:
 
 def main() -> int:
     """Check the staged changes; print what is wrong and return 1 if any reference output changed."""
-    problems = reference_problems(staged_changes(Path.cwd()))
+    changes = staged_changes(Path.cwd())
+    problems = reference_problems(changes, kept_in_superseded(Path.cwd(), changes))
     if not problems:
         return 0
     print("Zemax reference output is ground truth and is never edited (CLAUDE.md, Rules):")
     for problem in problems:
         print(f"  {problem}")
-    print(
-        "If a person deliberately re-ran Zemax over it, commit with "
-        "SKIP=reference-output-unchanged and say why in the commit message."
-    )
+    print("A new run goes beside the old one: make_zemax_reference.py sets the old one aside.")
     return 1
 
 

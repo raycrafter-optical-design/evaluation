@@ -10,6 +10,8 @@ Steps that failed: 0. Warnings: 0 (see `run.json`).
 |---|
 | `as_exported/field_+0_deg/fft_mtf.txt` |
 | `as_exported/field_+0_deg/fft_mtf_curves.csv` |
+| `as_exported/field_+0_deg/fft_psf.txt` |
+| `as_exported/field_+0_deg/fft_psf_grid.csv` |
 | `as_exported/field_+0_deg/huygens_psf.txt` |
 | `as_exported/field_+0_deg/huygens_psf_grid.csv` |
 | `as_exported/field_+0_deg/opd_fan.txt` |
@@ -22,6 +24,8 @@ Steps that failed: 0. Warnings: 0 (see `run.json`).
 | `as_exported/field_+0_deg/zernike_standard.txt` |
 | `as_exported/field_+2_deg/fft_mtf.txt` |
 | `as_exported/field_+2_deg/fft_mtf_curves.csv` |
+| `as_exported/field_+2_deg/fft_psf.txt` |
+| `as_exported/field_+2_deg/fft_psf_grid.csv` |
 | `as_exported/field_+2_deg/huygens_psf.txt` |
 | `as_exported/field_+2_deg/huygens_psf_grid.csv` |
 | `as_exported/field_+2_deg/opd_fan.txt` |

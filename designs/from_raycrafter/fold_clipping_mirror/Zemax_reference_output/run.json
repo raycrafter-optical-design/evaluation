@@ -3,6 +3,7 @@
  "zmx": "fold_clipping_mirror.zmx",
  "zmx_sha256": "5d28a5d5e3af130f4a6aa957b214c641000740fc69ab46edba211292611b8f3e",
  "date": "2026-12-03",
+ "time": "22:25",
  "versions": {
   "zospy": "2.2.0",
   "opticstudio": "24.1.3"
@@ -23,7 +24,7 @@
    "aperture_value": 4.0
   },
   "sampling": {
-   "ray_rings": 12,
+   "ray_rings": 96,
    "fft_pupil": "S_256x256",
    "wavefront_map": "S_64x64",
    "huygens_pupil": "S_128x128",
@@ -33,7 +34,8 @@
     4.0
    ],
    "mtf_max_per_mm": 100.0,
-   "focus_range_mm": 3.0
+   "focus_range_mm": 3.0,
+   "fft_psf": true
   }
  },
  "failed_steps": [],

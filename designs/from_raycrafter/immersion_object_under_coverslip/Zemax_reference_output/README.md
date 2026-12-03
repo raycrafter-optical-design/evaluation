@@ -10,6 +10,8 @@ Steps that failed: 0. Warnings: 0 (see `run.json`).
 |---|
 | `as_exported/field_+0_mm/fft_mtf.txt` |
 | `as_exported/field_+0_mm/fft_mtf_curves.csv` |
+| `as_exported/field_+0_mm/fft_psf.txt` |
+| `as_exported/field_+0_mm/fft_psf_grid.csv` |
 | `as_exported/field_+0_mm/huygens_psf.txt` |
 | `as_exported/field_+0_mm/huygens_psf_grid.csv` |
 | `as_exported/field_+0_mm/opd_fan.txt` |

@@ -1,0 +1,15 @@
+{
+ "name": "ideal_lens_behind_aberrated_singlet",
+ "group": "ideal_lens",
+ "title": "Ideal lens at F/0.6 behind an aberrated singlet",
+ "summary": "An ideal (paraxial) lens of f = 12.5 mm, 25 mm wide, 3.2 mm behind a Thorlabs LB1811-B bi-convex singlet (f = 35 mm, N-BK7), with a 20 mm collimated beam at 555 nm and fields 0, 5 and 10 degrees. The singlet's spherical aberration reaches the ideal lens as a wavefront of 18 waves rms; the system is F/0.52.",
+ "tests": "The path RayCrafter adds across an ideal lens when the light arriving at it is aberrated, against Zemax's Paraxial surface in OPD mode 1 (what the export writes) and mode 0, on the per-ray OPD, a sagittal-only fan, the wavefront map and the RMS wavefront against field (raycrafter #217).",
+ "raycrafter_issues": [
+  217
+ ],
+ "raycrafter_project": "ideal_lens_behind_aberrated_singlet.raycrafter",
+ "zmx": "ideal_lens_behind_aberrated_singlet.zmx",
+ "wavelengths_um": [
+  0.555
+ ]
+}

@@ -28,6 +28,7 @@
    "rms_spot_vs_field",
    "rms_wavefront_vs_field",
    "strehl_vs_field"
-  ]
+  ],
+  "fft_psf": true
  }
 }

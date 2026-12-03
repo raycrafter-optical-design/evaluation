@@ -19,6 +19,7 @@ RAYCRAFTER_GROUPS = {
     "immersion": "Immersion: media and coverslips",
     "apodization": "Apodization: Gaussian and uniform beams",
     "telescopes_afocal": "Telescopes and afocal systems",
+    "ideal_lens": "Ideal lens: the path across a paraxial surface",
     "finite_objects": "Finite objects and distortion",
     "stops_clipping": "Stops and clipping",
 }
