@@ -28,8 +28,8 @@ from evaluation_tools.pages.raycrafter_sections import (
     tested_html,
     zemax_layouts_html,
 )
-from evaluation_tools.pages.rows import failed
-from evaluation_tools.pages.zemax_run import figure_html, largest_of, row, run_when, table_html
+from evaluation_tools.pages.rows import failed, largest_of, row
+from evaluation_tools.pages.zemax_run_page import figure_html, run_when, table_html
 
 FRAME_PATH = Path(__file__).with_name("page_wrapper.html")
 REPOSITORY = "https://github.com/raycrafter-optical-design/evaluation/blob/main"

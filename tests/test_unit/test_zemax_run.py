@@ -2,7 +2,7 @@
 
 import math
 
-from evaluation_tools.pages import rows, tolerances, zemax_run
+from evaluation_tools.pages import rows, tolerances, zemax_run, zemax_run_page
 from evaluation_tools.pages.tolerances import Tolerance
 
 TENTH_AND_ONE = Tolerance(0.1, 1.0, "mm", "for the tests")
@@ -17,15 +17,15 @@ def test_status_is_computed_from_the_tolerances():
 
 
 def test_a_missing_run_gives_no_block(tmp_path):
-    assert zemax_run.build(tmp_path) is None
+    assert zemax_run_page.build(tmp_path) is None
 
 
 def test_table_has_every_row_and_its_status():
-    rows = [
-        zemax_run.row("good <one>", 0.0, TENTH_AND_ONE),
-        zemax_run.row("bad", 5.0, TENTH_AND_ONE, "a note"),
+    table_rows = [
+        rows.row("good <one>", 0.0, TENTH_AND_ONE),
+        rows.row("bad", 5.0, TENTH_AND_ONE, "a note"),
     ]
-    page = zemax_run.table_html(rows)
+    page = zemax_run_page.table_html(table_rows)
     assert "good &lt;one&gt;" in page and "a note" in page
     # The fail row is shown outside the drill-down; the drill-down holds every row.
     visible, drill_down = page.split("<details", 1)
@@ -54,14 +54,14 @@ def test_a_glass_whose_data_differ_is_named():
 
 def test_one_field_without_a_number_fails_the_row_wherever_it_is():
     fields = [{"opd": 0.0001}, {"opd": math.nan}, {"opd": 0.0002}]
-    worst = zemax_run.largest_of(fields, "opd")
+    worst = rows.largest_of(fields, "opd")
     assert math.isnan(worst)
-    assert zemax_run.row("OPD", worst, tolerances.WAVES)["result"] == "fail"
+    assert rows.row("OPD", worst, tolerances.WAVES)["result"] == "fail"
 
 
 def test_fields_with_no_light_can_be_left_out_where_the_row_says_so():
     fields = [{"fan": 0.0001}, {"fan": math.nan}]
-    assert zemax_run.largest_of(fields, "fan", skip_missing=True) == 0.0001
+    assert rows.largest_of(fields, "fan", skip_missing=True) == 0.0001
 
 
 def test_a_wavefront_scan_without_optilands_own_numbers_gives_one_row():
@@ -97,3 +97,21 @@ def test_every_tolerance_has_a_reason_and_partial_is_no_stricter_than_match():
     for tolerance in named:
         assert tolerance.reason
         assert tolerance.partial >= tolerance.match >= 0
+
+
+def test_the_not_working_box_lists_every_failing_row_of_each_tool():
+    from evaluation_tools.pages.bespoke_page import not_working_html
+
+    failing = {
+        "Optiland": zemax_run_page.failing_rows(
+            [
+                {"label": "A <x>", "result": "fail", "difference": "3 waves"},
+                {"label": "B", "result": "match", "difference": "0"},
+            ]
+        ),
+        "RayCrafter": [],
+    }
+    box = not_working_html(failing)
+    assert "Not working on this page" in box and "A &lt;x&gt;" in box and "3 waves" in box
+    assert "B" not in box.split("<ul>")[1].split("</ul>")[0]
+    assert not_working_html({"Optiland": [], "RayCrafter": []}) == ""

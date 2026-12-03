@@ -13,11 +13,12 @@ from evaluation_tools.from_raycrafter.folds import (
     layouts_problem,
     zemax_layouts,
 )
-from evaluation_tools.pages.zemax_run import figure_html
+from evaluation_tools.pages.zemax_run_page import figure_html
 
 ISSUES = "https://github.com/raycrafter-optical-design/raycrafter/issues"
+SIDE_VIEW = "view_x0_y0"  # shown at the top of every page made in RayCrafter
 VIEW_CAPTIONS = {
-    "view_x0_y0": "Zemax: seen from the side (z right, y up).",
+    SIDE_VIEW: "Zemax: seen from the side (z right, y up).",
     "view_x0_y90": "Zemax: seen from the end (x left, y up).",
     "view_x90_y0": "Zemax: seen from above (y right, z down).",
     "view_oblique": "Zemax: seen obliquely.",
@@ -63,12 +64,11 @@ def zemax_side_view_html(design_dir: Path) -> str:
     """Zemax's picture of the exported design seen from the side; "" if none of the present export
     is saved (see ``layouts_problem``)."""
     layouts = zemax_layouts(design_dir)
-    name = "view_x0_y0"
-    if layouts is None or name not in layouts.get("views_saved", VIEW_CAPTIONS):
+    if layouts is None or SIDE_VIEW not in layouts.get("views_saved", VIEW_CAPTIONS):
         return ""
-    if not (design_dir / LAYOUTS_FOLDER / f"{name}.png").is_file():
+    if not (design_dir / LAYOUTS_FOLDER / f"{SIDE_VIEW}.png").is_file():
         return ""
-    return figure_html(LAYOUTS_FOLDER, f"{name}.png", VIEW_CAPTIONS[name])
+    return figure_html(LAYOUTS_FOLDER, f"{SIDE_VIEW}.png", VIEW_CAPTIONS[SIDE_VIEW])
 
 
 def design_layout_html(design_dir: Path, design: dict, results: dict) -> str:
@@ -89,7 +89,7 @@ def design_layout_html(design_dir: Path, design: dict, results: dict) -> str:
 
 # The views worth showing of a design that is not folded: from the end and from above, a
 # system that is the same all round its axis gives circles, or the side view again.
-STRAIGHT_VIEWS = ("view_x0_y0", "view_oblique")
+STRAIGHT_VIEWS = (SIDE_VIEW, "view_oblique")
 
 
 def straight_layout_html(design_dir: Path) -> str:
@@ -157,7 +157,12 @@ def zemax_layouts_html(design_dir: Path, results: dict) -> str:
         if name in VIEW_CAPTIONS and (design_dir / LAYOUTS_FOLDER / f"{name}.png").is_file()
     ]
     missing = [name for name in VIEW_CAPTIONS if name not in saved]
-    views = [figure_html(LAYOUTS_FOLDER, f"{name}.png", VIEW_CAPTIONS[name]) for name in saved]
+    # The side view is at the top of the page ("The design"); showing it again here would repeat it.
+    views = [
+        figure_html(LAYOUTS_FOLDER, f"{name}.png", VIEW_CAPTIONS[name])
+        for name in saved
+        if name != SIDE_VIEW
+    ]
     note = (
         '  <div class="callout"><strong class="h">Zemax views not saved</strong>'
         f"<p>{html.escape(', '.join(missing))}</p></div>\n"

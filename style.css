@@ -132,25 +132,17 @@ footer { padding-top: 2rem; color: var(--muted); font-size: 13px; }
 .callout.ok { border-left-color: var(--ok); }
 .src { font-size: 12px; color: var(--muted); display: block; font-weight: 400; }
 /* Landing page */
-/* The landing page's text runs the full width of the table and cards below it, not a narrow column. */
-#about > p, #at-a-glance > p, #designs > p, #raycrafter-designs > p { max-width: none; }
-.cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 1rem; margin: 1.2rem 0; }
-.card { background: var(--surface); border: 1px solid var(--rule); border-radius: 6px; padding: 1.1rem 1.3rem; }
-.card h3 { margin: 0 0 .4rem; }
-.card h3 a { text-decoration: none; }
-.card p { margin: .4rem 0; color: var(--muted); font-size: 14px; }
-.card .tally { margin: .8rem 0 0; }
-/* At a glance: one light per comparison row, green match, amber partial, red fail. */
+/* The landing page's text runs the full width of the table, not a narrow column. */
+#about > p, #at-a-glance > p { max-width: none; }
+/* At a glance: each tool's counts, coloured as the chips are: match, partial, fail. */
 table.glance td { vertical-align: middle; }
-table.glance td:first-child { width: 28%; }
+table.glance td:first-child { width: 42%; }
 table.glance tr.group-row th { background: var(--bg); color: var(--ink); font-size: 12.5px; padding-top: 1rem; }
-.glance-row { display: flex; flex-wrap: wrap; align-items: center; gap: .3rem .7rem; padding: .15rem 0; }
+table.glance td .src { margin-top: .15rem; }
+.glance-row { display: flex; flex-wrap: wrap; align-items: baseline; gap: .1rem 1rem; padding: .15rem 0; font-variant-numeric: tabular-nums; }
 .tool-label { font: 600 11px/1 var(--font-display); letter-spacing: .06em; text-transform: uppercase; color: var(--muted); min-width: 5.8rem; }
-.lights { display: inline-flex; flex-wrap: wrap; gap: 5px; }
-.light { display: inline-block; width: 12px; height: 12px; border-radius: 50%; }
-.light.ok { background: var(--ok); }
-.light.warn { background: var(--warn); }
-.light.bad { background: var(--bad); }
-.glance-row .src { display: inline; }
-.card .tally div { min-width: 0; padding: .4rem .7rem; }
-.card .tally b { font-size: 1.2rem; }
+.count { font-weight: 600; }
+.count.ok { color: var(--ok); }
+.count.warn { color: var(--warn); }
+.count.bad { color: var(--bad); }
+.count.none { color: var(--muted); font-weight: 400; }

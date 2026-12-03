@@ -105,9 +105,11 @@ def test_only_the_saved_views_are_shown(tmp_path) -> None:
 
     html_text = zemax_layouts_html(tmp_path, FIGS)
 
-    assert "view_x0_y0.png" in html_text
+    # The side view is at the top of the page, so it is not shown a second time here.
+    assert "view_x0_y0.png" not in html_text
     assert "view_oblique.png" not in html_text
     assert "views not saved" in html_text
+    assert "view_x0_y0" not in html_text.split("views not saved")[1]
 
 
 def test_a_straight_design_shows_zemaxs_side_and_oblique_views(tmp_path) -> None:

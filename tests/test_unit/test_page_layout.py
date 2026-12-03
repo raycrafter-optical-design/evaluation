@@ -64,21 +64,23 @@ def test_layout_section_moves_after_the_header():
     assert reordered.index('id="zemax-run"') < reordered.index('id="reproduce"')
 
 
-def test_glance_has_a_light_per_row_and_the_counts():
+def test_glance_has_coloured_counts_and_no_lights():
     zemax_design = {
         "kind": FROM_ZEMAX,
         "dir_name": "a",
-        "design": {"title": "Made in Zemax"},
+        "design": {"title": "Made in Zemax", "summary": "S."},
         "rows": [{"label": "x", "result": "match"}, {"label": "y", "result": "fail"}],
         "counts": {"match": 1, "partial": 0, "fail": 1},
     }
     raycrafter_design = {
         "kind": FROM_RAYCRAFTER,
         "dir_name": "b",
-        "design": {"title": "Not run", "group": "folds"},
+        "design": {"title": "Not run", "summary": "T.", "group": "folds"},
         "counts": {"match": 0, "partial": 0, "fail": 0},
     }
     page = glance_html([zemax_design, raycrafter_design])
-    assert page.count('class="light ok"') == 1 and page.count('class="light bad"') == 1
-    assert "1 match, 0 partial, 1 fail" in page
+    assert "light" not in page
+    assert '<span class="count ok">1 match</span>' in page
+    assert '<span class="count none">0 partial</span>' in page
+    assert '<span class="count bad">1 fail</span>' in page
     assert "Made in RayCrafter: Folds" in page and "Zemax not run yet." in page
