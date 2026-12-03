@@ -470,12 +470,12 @@ def test_the_fft_psf_is_asked_for_only_where_the_settings_say_so():
     assert values == {
         "Field": 2,
         "Wavelength": 1,
-        "SampleSize": "S_256x256",
-        "OutputSize": "S_256x256",
+        "SampleSize": "PsfS_256x256",
+        "OutputSize": "PsfS_256x256",
     }
     sampling["fft_psf"] = {"pupil": "S_512x512", "image": "S_1024x1024"}
     values = {name: v for name, _, v in zemax_settings.beam_analyses(sampling, 1)}["fft_psf"]
-    assert (values["SampleSize"], values["OutputSize"]) == ("S_512x512", "S_1024x1024")
+    assert (values["SampleSize"], values["OutputSize"]) == ("PsfS_512x512", "PsfS_1024x1024")
 
 
 def test_the_fft_psf_strehl_is_read_from_its_text(tmp_path):

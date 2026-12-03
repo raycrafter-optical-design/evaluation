@@ -279,7 +279,17 @@ def fft_psf_analysis(
     asked = sampling["fft_psf"] if isinstance(sampling["fft_psf"], dict) else {}
     pupil = asked.get("pupil", sampling["fft_pupil"])
     image = asked.get("image", pupil)
-    return ("fft_psf", "FftPsf", {**one, "SampleSize": pupil, "OutputSize": image})
+    # The FFT PSF's samplings are Zemax's PsfSampling (PsfS_256x256), not SampleSizes (S_256x256).
+    return (
+        "fft_psf",
+        "FftPsf",
+        {**one, "SampleSize": psf_sampling(pupil), "OutputSize": psf_sampling(image)},
+    )
+
+
+def psf_sampling(name: str) -> str:
+    """Zemax's PsfSampling name for a SampleSizes name: ``S_256x256`` -> ``PsfS_256x256``."""
+    return name if name.startswith("PsfS_") else "Psf" + name
 
 
 def rms_settings(sampling: dict[str, Any]) -> dict[str, Any]:
