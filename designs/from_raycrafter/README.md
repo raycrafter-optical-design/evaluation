@@ -23,6 +23,10 @@ so the MTF must end at the cutoff of that light (about 343 cycles/mm), not of th
 #166) are finite objects imaged at infinity: RayCrafter measures their distortion on the leaving
 angles and ticks Afocal Image Space.
 
+`4f_scan_system` (added 2026-12-03, raycrafter #124) is RayCrafter's own example, saved from
+Help > Examples: a collimated output whose distortion RayCrafter measures on the leaving angles.
+Zemax's run of an earlier export, by hand, is kept in `zemax_evidence/raycrafter_124_4f_scan/`.
+
 `immersion_*` (added 2026-12-03, raycrafter #202, #183) put media and windows into the export: an
 ideal lens and an achromat into water, an object in water, a custom medium and a diamond window.
 `apodization_*` (raycrafter #140) are Gaussian beams written as Zemax's pupil apodization, with a

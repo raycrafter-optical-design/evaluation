@@ -181,6 +181,23 @@ def test_a_model_glass_is_not_called_a_different_glass_by_its_name():
     assert not compare_zemax.glass_names_agree({"material": "N-SF5"}, catalogue)
 
 
+def test_an_open_aperture_is_no_surface():
+    # 4f_scan_system: the back aperture is marked by an aperture of no size, which the export
+    # leaves out; its gap joins the lens's gap to the image.
+    lens = {
+        "type": "lens",
+        "front_z_mm": 0.0,
+        "part": {"clear_diameter_mm": 10.0},
+        "surfaces": [
+            {"radius_mm": 50.0, "thickness_after_mm": 3.0, "material_after": "N-BK7"},
+            {"radius_mm": None, "thickness_after_mm": 0.0, "material_after": "air"},
+        ],
+    }
+    mark = {"type": "aperture", "front_z_mm": 40.0, "diameter_mm": None, "medium_after": "air"}
+    rows = compare_zemax.project_surfaces({"elements": [lens, mark], "image_z_mm": 41.0})
+    assert [row["thickness_mm"] for row in rows] == [3.0, 38.0]
+
+
 def test_a_window_is_a_plate_with_two_faces():
     # immersion_diamond_window: a 3 mm diamond window in air, 10 mm in front of the image.
     window = {
@@ -279,3 +296,28 @@ def test_the_afocal_row_is_chosen_by_the_design_not_by_raycrafters_answer():
     assert "effective_focal_length_mm" in objective
     telescope = afocal_comparison("beam", float("nan")).first_order()
     assert telescope["angular_magnification"]["raycrafter"] is None
+
+
+def test_a_collimated_output_has_the_strehl_ratio_of_each_fields_own_angle(monkeypatch, tmp_path):
+    # 4f_scan_system: fields at 0, 2.5 and 5 deg. The field at 2.5 deg was once given the Strehl
+    # ratio at 5 deg, the end of a sweep from 0 to the largest field.
+    (tmp_path / "huygens_psf.txt").write_text("")
+    fields = [SimpleNamespace(angle=angle) for angle in (0.0, 2.5, 5.0)]
+    state = SimpleNamespace(fields=fields)
+    swept_to = []
+
+    def wavefront_vs_field(index, max_angle_deg, points):
+        swept_to.append(max_angle_deg)
+        return SimpleNamespace(strehl=[[1.0, 1 - max_angle_deg / 50]], notes=[""])
+
+    comparison = object.__new__(compare_zemax.Comparison)
+    comparison.afocal = True
+    comparison.details = lambda index: tmp_path
+    comparison.bench = SimpleNamespace(state=lambda: state, wavefront_vs_field=wavefront_vs_field)
+    monkeypatch.setattr(compare_zemax.zemax, "huygens_strehl", lambda path: 0.9)
+    monkeypatch.setattr(compare_zemax, "chief_ray_angle_deg", lambda state, field: -field.angle)
+
+    ours = [comparison.strehl(index, None)["raycrafter"] for index in range(3)]
+
+    assert ours == [1.0, 0.95, 0.9]
+    assert swept_to == [5.0, 2.5, 5.0]

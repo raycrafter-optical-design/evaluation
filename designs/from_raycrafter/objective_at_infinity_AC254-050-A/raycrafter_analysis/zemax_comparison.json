@@ -153,7 +153,7 @@
    },
    "strehl": {
     "zemax": 0.047,
-    "raycrafter": 0.0426799362566046
+    "raycrafter": 0.04696180455262042
    },
    "mtf": {
     "declined": "No MTF: the output is collimated"
@@ -186,7 +186,7 @@
    },
    "strehl": {
     "zemax": 0.039,
-    "raycrafter": 0.0426799362566046
+    "raycrafter": 0.039155092773973214
    },
    "mtf": {
     "declined": "No MTF: the output is collimated"

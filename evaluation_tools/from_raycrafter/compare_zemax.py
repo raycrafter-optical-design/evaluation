@@ -30,6 +30,7 @@ matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 import numpy as np
 from raycrafter import Bench
+from raycrafter.core.fields import chief_ray_angle_deg
 from raycrafter.core.optic_builder import build_optic
 
 from evaluation_tools.designs import load_json
@@ -142,14 +143,21 @@ def element_faces(element: dict) -> list[dict[str, Any]]:
     return [{"radius_mm": None, "thickness_after_mm": 0.0, "material_after": "air", "conic": 0.0}]
 
 
+def is_open_aperture(element: dict) -> bool:
+    """Whether an element is an aperture with no opening size: it stops no light."""
+    return element.get("type") == "aperture" and element.get("diameter_mm") is None
+
+
 def project_surfaces(project: dict) -> list[dict[str, Any]]:
     """The design's surfaces in the order of the light, as the project file holds them.
 
     A flipped lens is turned round; gaps are between an element's back and the next one's front,
-    in the element's ``medium_after``.
+    in the element's ``medium_after``. An open aperture (no diameter, such as a mark of where the
+    back aperture is) is no surface in the export, so it is left out and its gap joins the one
+    in front of it.
     """
     rows: list[dict[str, Any]] = []
-    elements = project["elements"]
+    elements = [element for element in project["elements"] if not is_open_aperture(element)]
     for number, element in enumerate(elements):
         own = element.get("surfaces") or element_faces(element)
         # An aperture in air has no part, only the diameter of its opening.
@@ -598,10 +606,14 @@ class Comparison:
             if not np.isfinite(psf.strehl):
                 return declined(psf.unavailable_reason) | {"zemax": theirs}
             return {"zemax": theirs, "raycrafter": float(psf.strehl)}
-        # The light leaves collimated: RayCrafter gives it against field angle.
-        largest = self.largest or 1.0
+        # The light leaves collimated: RayCrafter gives it only against field angle, so the sweep
+        # is read at this field's own angle, as RayCrafter defines it (an object point's is that
+        # of its chief ray). Its last point is that angle; on the axis, its first.
+        state = self.bench.state()
+        angle_deg = abs(chief_ray_angle_deg(state, state.fields[index]))
+        largest = angle_deg or abs(chief_ray_angle_deg(state, state.fields[-1])) or 1.0
         sweep = self.bench.wavefront_vs_field(0, max_angle_deg=largest, points=2)
-        ours = float(sweep.strehl[0][0 if self.field_values[index] == 0 else -1])
+        ours = float(sweep.strehl[0][-1 if angle_deg else 0])
         if not np.isfinite(ours):
             return declined(sweep.notes[-1]) | {"zemax": theirs}
         return {"zemax": theirs, "raycrafter": ours}
