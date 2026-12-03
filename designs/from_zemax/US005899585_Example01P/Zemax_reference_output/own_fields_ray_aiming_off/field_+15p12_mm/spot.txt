@@ -1,0 +1,22 @@
+Listing of Spot Diagram Data
+
+File : system.zmx
+Title: US 5,899,585 Example 1 (Canon EF28-80mm f3.5-5.6 II)
+Date : 03/12/2026
+Configuration 1 of 3
+
+Real Image height in Millimeters
+Image units: Millimeters
+Reference  : Centroid
+Reference  : Centroid
+Surface    : Image
+Wavelength : Monochromatic at 0.58756 µm
+
+                              	X                	Y
+Field coordinate  :	  0.00000000E+00	  1.51200000E+01
+Image coordinate  :	 -6.47255758E-20	  1.51376451E+01
+RMS Spot Radius   :	  5.94730771E+01 µm
+RMS Spot X Size   :	  3.11818349E+01 µm
+RMS Spot Y Size   :	  5.06432629E+01 µm
+Max Spot Radius   :	  2.18887050E+02 µm
+

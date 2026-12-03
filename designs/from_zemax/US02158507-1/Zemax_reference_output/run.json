@@ -1,0 +1,46 @@
+{
+ "design": "US02158507-1",
+ "zmx": "US02158507-1.zmx",
+ "zmx_sha256": "f103bd4422044d23c3e76808d6ecc6d9f18f61296086cde88f476ea14ceee340",
+ "date": "2026-12-03",
+ "versions": {
+  "zospy": "2.2.0",
+  "opticstudio": "24.1.3"
+ },
+ "settings": {
+  "zmx": "US02158507-1.zmx",
+  "own_fields": {
+   "field_type": "Angle",
+   "fields_y": [
+    0,
+    7,
+    10
+   ],
+   "also_ray_aiming": [
+    "off"
+   ]
+  },
+  "sampling": {
+   "wavelength": 2,
+   "ray_rings": 10,
+   "fft_pupil": "S_64x64",
+   "wavefront_map": "S_64x64",
+   "huygens_pupil": "S_32x32",
+   "huygens_image": "S_32x32",
+   "huygens_image_delta_um": 1.0,
+   "mtf_max_per_mm": 10.0,
+   "focus_range_mm": 1.0,
+   "skip": [
+    "field_curvature_distortion_f_tan",
+    "field_curvature_distortion_f_theta",
+    "grid_distortion",
+    "strehl_vs_field",
+    "rms_spot_vs_focus",
+    "fft_mtf",
+    "huygens_psf"
+   ]
+  }
+ },
+ "failed_steps": [],
+ "warnings": []
+}

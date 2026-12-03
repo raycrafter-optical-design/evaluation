@@ -368,12 +368,12 @@ def add_glass_catalogues(run: Run) -> None:
     if not added:
         return
     catalogues = run.oss.SystemData.MaterialCatalogs
-    in_use = list(catalogues.GetCatalogsInUse())
+    in_use = [name for name in catalogues.GetCatalogsInUse() if name]  # Zemax pads with blanks
     named_in_file = [name for name in in_use if name not in added]
     for name in added:
         if name not in in_use:
             catalogues.AddCatalog(name)
-    in_use = list(catalogues.GetCatalogsInUse())
+    in_use = [name for name in catalogues.GetCatalogsInUse() if name]
     missing = [name for name in added if name not in in_use]
     if missing:
         raise SystemExit(f"Zemax could not add the glass catalogues {missing}.")

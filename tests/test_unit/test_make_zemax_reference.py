@@ -390,12 +390,14 @@ def fake_run(added: list[str], catalogues: FakeCatalogues) -> SimpleNamespace:
 
 def test_glass_catalogues_are_added_once_and_said_so():
     # US08964096-2 names SCHOTT only, with Hikari and Hoya glasses.
-    catalogues = FakeCatalogues(["SCHOTT"], ["HIKARI", "HOYA"])
+    catalogues = FakeCatalogues(["SCHOTT", ""], ["HIKARI", "HOYA"])  # Zemax pads with blanks
     run = fake_run(["HIKARI", "HOYA"], catalogues)
     reference.add_glass_catalogues(run)
     reference.add_glass_catalogues(run)  # every system opens the file again
-    assert catalogues.in_use == ["SCHOTT", "HIKARI", "HOYA"]
-    assert len(run.warnings) == 1 and "HIKARI, HOYA added to the file's SCHOTT" in run.warnings[0]
+    assert catalogues.in_use == ["SCHOTT", "", "HIKARI", "HOYA"]
+    assert (
+        len(run.warnings) == 1 and "HIKARI, HOYA added to the file's SCHOTT, so" in run.warnings[0]
+    )
 
 
 def test_a_catalogue_zemax_cannot_add_stops_the_design():
