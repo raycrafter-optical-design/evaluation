@@ -10,11 +10,14 @@ from __future__ import annotations
 import numpy as np
 
 
-def sphere_normals(x_mm: np.ndarray, y_mm: np.ndarray, radius_mm: float | None) -> np.ndarray:
+def sphere_normals(
+    x_mm: np.ndarray, y_mm: np.ndarray, radius_mm: float | None, z_mm: np.ndarray | None = None
+) -> np.ndarray:
     """``(n, 3)``: unit normals, pointing along +z on the axis, of a surface at its vertex.
 
     Flat where ``radius_mm`` is None; otherwise the sphere of that radius whose centre is at
-    z = radius (a conic is taken as its sphere). The point's z is the sphere's sag.
+    z = radius (a conic is taken as its sphere). The point's z is ``z_mm`` where given (Zemax's
+    own, at the image), or else the sphere's sag.
     """
     x_mm, y_mm = np.asarray(x_mm, dtype=float), np.asarray(y_mm, dtype=float)
     normal = np.zeros((x_mm.size, 3))
@@ -23,6 +26,8 @@ def sphere_normals(x_mm: np.ndarray, y_mm: np.ndarray, radius_mm: float | None) 
         return normal
     height_squared = x_mm**2 + y_mm**2
     sag_mm = radius_mm - np.sign(radius_mm) * np.sqrt(radius_mm**2 - height_squared)
+    if z_mm is not None:
+        sag_mm = np.asarray(z_mm, dtype=float)
     normal = np.column_stack([-x_mm, -y_mm, radius_mm - sag_mm]) / radius_mm
     return normal / np.linalg.norm(normal, axis=1, keepdims=True)
 

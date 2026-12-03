@@ -10,3 +10,4 @@ Optiland as released (the version is in `results.json`) on the file, and against
 | `figs/layout.png`, `figs/layout_3d.png` | The layout, flat and in 3D |
 | `figs/spots.png`, `figs/rms_spot.png` | Spot diagrams, and RMS spot against field |
 | `zemax_comparison.json` | Optiland beside our own Zemax run of the file as written, number by number |
+| `figs/zemax_own_fields_fields.png` | Optiland beside Zemax at each field (written by `compare_optiland`) |

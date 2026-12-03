@@ -368,18 +368,19 @@ def add_glass_catalogues(run: Run) -> None:
     if not added:
         return
     catalogues = run.oss.SystemData.MaterialCatalogs
-    in_use = [name for name in catalogues.GetCatalogsInUse() if name]  # Zemax pads with blanks
-    named_in_file = [name for name in in_use if name not in added]
-    for name in added:
-        if name not in in_use:
-            catalogues.AddCatalog(name)
+    named_in_file = [name for name in catalogues.GetCatalogsInUse() if name]  # Zemax pads blanks
+    newly_added = [name for name in added if name not in named_in_file]
+    for name in newly_added:
+        catalogues.AddCatalog(name)
     in_use = [name for name in catalogues.GetCatalogsInUse() if name]
     missing = [name for name in added if name not in in_use]
     if missing:
         raise SystemExit(f"Zemax could not add the glass catalogues {missing}.")
+    if not newly_added:
+        return
     message = (
-        f"Glass catalogues {', '.join(added)} added to the file's {', '.join(named_in_file)}, "
-        "so that Zemax finds every glass the file names"
+        f"Glass catalogues {', '.join(newly_added)} added to the file's "
+        f"{', '.join(named_in_file) or 'none'}, so that Zemax finds every glass the file names"
     )
     if message not in run.warnings:
         run.warn(message)

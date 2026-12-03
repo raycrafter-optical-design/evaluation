@@ -23,7 +23,7 @@
   {
    "what": "Optiland: rays and spots off axis.",
    "detail": "Rays at the image up to 0.155 mm from Zemax's, RMS spot up to 83 %, RMS wavefront 1.7 waves, though its focal length, f-number and pupils match.",
-   "cause": "Not located.",
+   "cause": "Not located (issue 33).",
    "issue": ""
   }
  ]

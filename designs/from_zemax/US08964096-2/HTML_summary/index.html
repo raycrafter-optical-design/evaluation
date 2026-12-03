@@ -43,7 +43,7 @@
   </div>
 </header>
 
-<section id="not-working" style="padding-block:1.4rem .4rem;border-bottom:0"><div class="callout"><strong class="h">Not working on this page</strong><ul><li><b>RayCrafter: off-axis spot, wavefront and ray fan.</b> At 23 degrees its RMS spot is 109 µm against Zemax's 41 µm as written and 69 µm with real ray aiming; its RMS wavefront is up to 6.5 waves apart and its ray fan 0.057 mm. <i>Cause: Its filled stop does not give Zemax's real aiming here, nor the file's aiming (<a href="https://github.com/raycrafter-optical-design/raycrafter/issues/204">raycrafter #204</a>). Not located further.</i> </li><li><b>Optiland: rays and spots off axis.</b> Rays at the image up to 0.155 mm from Zemax's, RMS spot up to 83 %, RMS wavefront 1.7 waves, though its focal length, f-number and pupils match. <i>Cause: Not located.</i> </li></ul></div></section>
+<section id="not-working" style="padding-block:1.4rem .4rem;border-bottom:0"><div class="callout"><strong class="h">Not working on this page</strong><ul><li><b>RayCrafter: off-axis spot, wavefront and ray fan.</b> At 23 degrees its RMS spot is 109 µm against Zemax's 41 µm as written and 69 µm with real ray aiming; its RMS wavefront is up to 6.5 waves apart and its ray fan 0.057 mm. <i>Cause: Its filled stop does not give Zemax's real aiming here, nor the file's aiming (<a href="https://github.com/raycrafter-optical-design/raycrafter/issues/204">raycrafter #204</a>). Not located further.</i> </li><li><b>Optiland: rays and spots off axis.</b> Rays at the image up to 0.155 mm from Zemax's, RMS spot up to 83 %, RMS wavefront 1.7 waves, though its focal length, f-number and pupils match. <i>Cause: Not located (issue 33).</i> </li></ul></div></section>
 
 <section id="verdict-optiland">
   <h2>Optiland against Zemax</h2>
@@ -79,13 +79,14 @@
   <p>Tested at commit <a href="https://github.com/raycrafter-optical-design/raycrafter/commit/c57cb19aca967fd7ead9e135c53acdd9ac7c197f">c57cb19a</a> of <code>dev</code>, not the release on PyPI.</p></div>
 
   <p>The rows below are on a system with a flat image.</p>
-  <div class="tally"><div><b style="color:var(--ok)">0</b><span>matching</span></div><div><b style="color:var(--warn)">1</b><span>partial</span></div><div><b style="color:var(--bad)">4</b><span>failing</span></div></div>
+  <div class="tally"><div><b style="color:var(--ok)">0</b><span>matching</span></div><div><b style="color:var(--warn)">1</b><span>partial</span></div><div><b style="color:var(--bad)">5</b><span>failing</span></div></div>
   <div class="scroll"><table>
   <thead><tr><th>Quantity</th><th class="num">Largest difference from Zemax</th><th class="num">Match / partial within</th><th>Result</th></tr></thead>
   <tbody>
     <tr><td>Focal length and f-number</td><td class="num">0.002108 %</td><td class="num">0.0001 / 0.1 %</td><td><span class="chip warn">Partial</span></td></tr>
     <tr><td>Chief ray at the image, every field<span class="src">Fields where no ray gets through are left out</span></td><td class="num">0.003296 mm</td><td class="num">1e−06 / 0.001 mm</td><td><span class="chip bad">Fail</span></td></tr>
     <tr><td>Ray fan (tangential), every field<span class="src">Fields where no ray gets through are left out</span></td><td class="num">0.05728 mm</td><td class="num">1e−06 / 0.001 mm</td><td><span class="chip bad">Fail</span></td></tr>
+    <tr><td>Ray fan: pupil points with a ray in one program only, every field<span class="src">Light that one program lets through and the other stops: vignetting that differs</span></td><td class="num">7.317 %</td><td class="num">0 / 1 %</td><td><span class="chip bad">Fail</span></td></tr>
     <tr><td>RMS spot against field</td><td class="num">164.9 %</td><td class="num">0.1 / 2 %</td><td><span class="chip bad">Fail</span></td></tr>
     <tr><td>RMS wavefront against field</td><td class="num">6.457 waves</td><td class="num">0.001 / 0.01 waves</td><td><span class="chip bad">Fail</span></td></tr>
   </tbody></table></div>

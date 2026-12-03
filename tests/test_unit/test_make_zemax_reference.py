@@ -411,3 +411,12 @@ def test_nothing_is_added_unless_asked():
     run = fake_run([], catalogues)
     reference.add_glass_catalogues(run)
     assert catalogues.in_use == ["SCHOTT"] and run.warnings == []
+
+
+def test_a_catalogue_the_file_names_already_is_not_said_to_be_added():
+    run = fake_run(["SCHOTT", "HOYA"], FakeCatalogues(["SCHOTT"], ["HOYA"]))
+    reference.add_glass_catalogues(run)
+    assert run.warnings == [
+        "Glass catalogues HOYA added to the file's SCHOTT, so that Zemax "
+        "finds every glass the file names"
+    ]

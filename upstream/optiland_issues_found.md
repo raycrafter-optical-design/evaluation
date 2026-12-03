@@ -759,6 +759,18 @@ for fold in (False, True):
 
 **Symptom, writing:** the writer saves it as `GLAS MODEL ...` with nd and Vd recomputed; see #47.
 
+## 32. The Zemax reader takes a glass from another maker's catalogue than the file names — found, not yet reduced to a repro
+
+**Upstream:** not filed.
+
+**Symptom:** `US02158507-1` lists only the SCHOTT catalogue (`GCAT SCHOTT`) and names `BK7`, `K50` and `BASF2`. Optiland 0.6.3's `load_zemax_file` takes `BK7` from Sumita (`glass/sumita/K-BK7.yml`), `K50` from Sumita (`K-PBK50.yml`) and `BASF2` from Schott (`N-BASF2.yml`). At 587.56 nm its BK7 is 1.51633 against Zemax's 1.51680 (SCHOTT catalogue), and its K50 is 7e-5 off. `Material("BK7")` alone gives Schott's N-BK7 (1.5168), so the reader picks differently from a plain lookup. The RMS spot then differs by up to 17 %. **Expected:** a glass looked up first in the catalogues the file's `GCAT` line names.
+
+## 33. Rays off axis differ in an F/1.5 prime with its stop in the middle — cause not located
+
+**Upstream:** not filed.
+
+**Symptom:** `US08964096-2` (ray aiming off, stop in air at surface 7, image-space F/# 1.5): Optiland's focal length, f-number and exit pupil match Zemax's to 4e-6, and every glass index to 3e-6, but its rays at the image are up to 0.155 mm from Zemax's, its RMS spot up to 83 % off, and its RMS wavefront 1.7 waves. Not yet narrowed down (vignetting, pupil, or aiming).
+
 ## Meanings that differ from Zemax's (not bugs), found with the TWINKLE designs
 
 - **RMS wavefront:** `OPD.rms()` and `RmsWavefrontErrorVsField` keep piston and tilt, and weigh hexapolar rays equally. Zemax's default removes piston and tilt. On the scan lens axis: 0.157 against 0.0730 waves. From Optiland's OPD, with Zemax's meaning: 0.0730.

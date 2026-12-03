@@ -11,7 +11,7 @@
  "optiland_version": "0.6.3",
  "source": "Reiley's patent-lens collection (MIT licence), via the lens_vault",
  "analysis": "generic",
- "lede": "A two-lens objective with its stop on the front surface and Zemax's real ray aiming on, compared with our own Zemax run as written and with ray aiming off (<a href=\"https://github.com/raycrafter-optical-design/raycrafter/issues/204\">raycrafter #204</a>). As expected, aiming makes no difference in Zemax: RMS spot 9.64 and 9.68 µm at 10 degrees. Optiland and RayCrafter place every surface and chief ray as Zemax does, but Optiland's indices of these older Schott glasses (K50, BASF2, BK7) differ from Zemax's by up to 0.00047, and its RMS spot by up to 17 %. RayCrafter's RMS spot is up to 35 % from Zemax's and its focal length 0.07 % long, which a glass difference of the same kind would explain (not checked).",
+ "lede": "A two-lens objective with its stop on the front surface and Zemax's real ray aiming on, compared with our own Zemax run as written and with ray aiming off (<a href=\"https://github.com/raycrafter-optical-design/raycrafter/issues/204\">raycrafter #204</a>). As expected, aiming makes no difference in Zemax: RMS spot 9.64 and 9.68 µm at 10 degrees. Optiland and RayCrafter place every surface and chief ray as Zemax does, but Optiland takes BK7 and K50 from Sumita's catalogue though the file names Schott's (issue 32), so its BK7 is 0.00047 from Zemax's and its RMS spot up to 17 %. RayCrafter's RMS spot is up to 35 % from Zemax's and its focal length 0.07 % long, which a glass difference of the same kind would explain (not checked).",
  "viewer": false,
  "not_working": [
   {
@@ -23,7 +23,7 @@
   {
    "what": "Optiland: glass indices and the spots that follow.",
    "detail": "Indices up to 0.00047 from Zemax's; RMS spot up to 17 %, ray directions 0.00067, OPD 0.03 waves.",
-   "cause": "Optiland's data for these older Schott glasses is not Zemax's catalogue.",
+   "cause": "Optiland's Zemax reader takes BK7 and K50 from Sumita's catalogue, though the file names only Schott's (issue 32).",
    "issue": ""
   }
  ]

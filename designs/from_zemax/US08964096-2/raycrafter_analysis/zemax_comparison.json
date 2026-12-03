@@ -43,15 +43,18 @@
   "fields": [
    {
     "field_deg": 0.0,
-    "ray_fan_worst_difference_mm": 0.00015738605823756302
+    "ray_fan_worst_difference_mm": 0.00015738605823756302,
+    "ray_fan_one_program_percent": 0.0
    },
    {
     "field_deg": 16.0,
-    "ray_fan_worst_difference_mm": 0.029040013884808105
+    "ray_fan_worst_difference_mm": 0.029040013884808105,
+    "ray_fan_one_program_percent": 2.4390243902439024
    },
    {
     "field_deg": 23.0,
-    "ray_fan_worst_difference_mm": 0.05728471171640291
+    "ray_fan_worst_difference_mm": 0.05728471171640291,
+    "ray_fan_one_program_percent": 7.317073170731707
    }
   ],
   "rms_spot_mm": {

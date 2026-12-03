@@ -134,8 +134,9 @@ def open_bench(design_dir: Path, system: str | None = None) -> tuple[Bench, list
 def beam_angles_deg(folder: Path) -> tuple[np.ndarray, np.ndarray]:
     """Zemax's fields as it gives them (degrees or mm), and each one's beam angle (degrees).
 
-    RayCrafter turns image heights into beam angles. Zemax's are the chief ray's direction at
-    the first surface.
+    RayCrafter turns image heights into beam angles. Zemax's are the chief ray's direction in
+    object space: Zemax gives it after the first surface, so where that surface is glass the
+    refraction into it is undone (a plain sphere only; anything else is refused).
     """
     numbers = zemax.read_table(folder / "fields.csv")
     fields = zemax.field_values(numbers)
@@ -151,11 +152,18 @@ def beam_angles_deg(folder: Path) -> tuple[np.ndarray, np.ndarray]:
     # (US005899585_Example01P) the refraction into it is undone, for the angle in object space.
     system = json.loads((folder / "system.json").read_text(encoding="utf-8"))
     index_of = {surface["surface"]: abs(surface["index"]) for surface in system["surfaces"]}
+    front = next(surface for surface in system["surfaces"] if surface["surface"] == first)
+    plain_sphere = front["type"] == "Standard" and not front.get("conic")
+    if index_of[first] != index_of[first - 1] and not plain_sphere:
+        raise NotImplementedError(
+            f"the refraction at surface {first} ({front['type']}, conic {front.get('conic')}) "
+            "cannot be undone for the field angles: only a plain sphere is"
+        )
     after = np.array([[r["chief_L"], r["chief_M"], r["chief_N"]] for r in chief], dtype=float)
     normal = sphere_normals(
         [r["chief_X"] for r in chief],
         [r["chief_Y"] for r in chief],
-        next(s["radius_mm"] for s in system["surfaces"] if s["surface"] == first),
+        front["radius_mm"],
     )
     before = direction_before(after, normal, index_of[first] / index_of[first - 1])
     return fields, np.degrees(np.arctan2(before[:, 1], before[:, 2]))
@@ -183,21 +191,23 @@ def nearest_row(wavelengths_nm: Any, wavelength_nm: float) -> int:
     return int(np.argmin(distances_nm))
 
 
-def field_index(bench: Bench, angle_deg: float, wavelength_nm: float) -> int:
+def field_index(
+    bench: Bench, angle_deg: float, wavelength_nm: float, within_deg: float = 1e-6
+) -> int:
     """The bench's field nearest this angle at this wavelength (an import makes one for each
     pair).
 
-    Fields given as real image heights become angles that need not be Zemax's: 0.008 deg apart
-    at 21.6 mm in US005899585_Example01P (raycrafter #204). That is no reason to stop: both
-    angles are kept (``field_angle_deg``), and where the chief rays land is compared. Only a
-    field more than 0.1 deg from any of RayCrafter's is taken as missing.
+    A field in degrees must be RayCrafter's to ``within_deg`` (1e-6 deg). Fields given as image
+    heights become angles that need not be Zemax's: 0.008 deg apart at 21.6 mm in
+    US005899585_Example01P (raycrafter #204). That is no reason to stop, so they are taken
+    ``within_deg`` = 0.1 deg; both angles are kept (``field_angle_deg``) and scored on the page.
     """
     candidates = [
         (abs(field.angle_deg - angle_deg), index)
         for index, field in enumerate(bench.fields)
         if abs(field.wavelength_nm - wavelength_nm) < 1e-3  # an import rounds them
     ]
-    if not candidates or min(candidates)[0] > 0.1:
+    if not candidates or min(candidates)[0] > within_deg:
         raise ValueError(f"RayCrafter has no field at {angle_deg} deg and {wavelength_nm} nm")
     return min(candidates)[1]
 
@@ -233,7 +243,8 @@ def compare_fields(bench: Bench, design_dir: Path, system: str | None = None) ->
     unit = zemax.field_unit(numbers)
     fields, angles = beam_angles_deg(folder)
     to_angle = angle_of_field(folder)
-    indices = [field_index(bench, angle, primary_nm) for angle in angles]
+    within_deg = 1e-6 if unit == "deg" else 0.1  # see field_index
+    indices = [field_index(bench, angle, primary_nm, within_deg) for angle in angles]
     summary = bench.summary()
 
     result: dict[str, Any] = {
@@ -288,7 +299,7 @@ def compare_fields(bench: Bench, design_dir: Path, system: str | None = None) ->
             "raycrafter": at_zemax_fields(rms.rms_radius[primary_row], rms.angles_deg),
         }
     wavefront = None
-    if wavefront_asked and not refusal:
+    if wavefront_asked and scanned and not refusal:  # its curve is read from the field scan
         wavefront = bench.wavefront_vs_field(indices[0], max_angle_deg=largest, points=points)
         wavefront_row = nearest_row(wavefront.wavelengths_nm, primary_nm)
         result["rms_wavefront_waves"] = {
@@ -376,15 +387,17 @@ def compare_fields(bench: Bench, design_dir: Path, system: str | None = None) ->
         fan = bench.ray_fan(index)
         if beyond_mm:
             pupil, theirs_mm = carried_fan(rays[number["field"]], float(field), beyond_mm)
-            ours_mm, theirs_mm = shared_pupil_fan(
-                fan.pupil, fan.tangential_error, pupil, 1000 * theirs_mm
-            )
+            theirs_um = 1000 * theirs_mm
         else:
             fans = zemax.curves(details / "ray_fan_curves.csv")
-            tangential = next(c for name, c in fans.items() if name.startswith("Tangential"))
-            ours_mm, theirs_mm = shared_pupil_fan(fan.pupil, fan.tangential_error, *tangential)
-        # Rays the apertures stop have no error in RayCrafter's fan; they are left out.
+            pupil, theirs_um = next(c for n, c in fans.items() if n.startswith("Tangential"))
+        ours_mm, theirs_mm = shared_pupil_fan(fan.pupil, fan.tangential_error, pupil, theirs_um)
+        # Rays the apertures stop have no error in RayCrafter's fan; they are left out here,
+        # and counted, with Zemax's, as rays in one program only.
         entry["ray_fan_worst_difference_mm"] = worst_absolute(ours_mm, theirs_mm, skip_missing=True)
+        entry["ray_fan_one_program_percent"] = one_program_percent(
+            fan.pupil, fan.tangential_error, pupil, theirs_um
+        )
         if (details / "fft_mtf_curves.csv").exists():
             theirs = zemax.curves(details / "fft_mtf_curves.csv")
             entry["mtf_worst_difference"] = compare_mtf(bench.mtf(index), theirs)
@@ -421,27 +434,61 @@ def carried_fan(
 def shared_pupil_fan(
     our_pupil: np.ndarray, our_error_mm: np.ndarray, pupil: np.ndarray, error_um: np.ndarray
 ) -> tuple[np.ndarray, np.ndarray]:
-    """Both ray fans (mm) at the pupil points that RayCrafter and Zemax both give.
+    """Both ray fans (mm), paired at RayCrafter's pupil points where Zemax has a ray.
 
-    Interpolating between Zemax's points adds a few nm of its own on a curved fan, which is
-    more than the tolerance for the same rays.
+    Where most of RayCrafter's points are also Zemax's, only those shared points are compared:
+    interpolating between Zemax's points adds a few nm of its own on a curved fan, more than
+    the tolerance for the same rays. Otherwise (a vignetted fan, which Zemax samples only over
+    its open part, at points of its own: US08964096-2 at 16 deg) Zemax's fan is interpolated at
+    RayCrafter's points where it has rays on both sides (``zemax_covers``). Points where only
+    one program has a ray are counted apart, by ``one_program_percent``.
     """
     our_pupil, pupil = np.asarray(our_pupil, dtype=float), np.asarray(pupil, dtype=float)
+    our_error_mm = np.asarray(our_error_mm, dtype=float)
+    error_um = np.asarray(error_um, dtype=float)
+    traced = np.isfinite(error_um)  # Zemax leaves the error blank where a ray is stopped
+    pupil, error_um = pupil[traced], error_um[traced]
+    if pupil.size == 0:  # no ray through in Zemax (twinkle_collection at 12 deg): nothing paired
+        return np.array([]), np.array([])
     distance = np.abs(np.subtract.outer(our_pupil, pupil))
     nearest = np.argmin(distance, axis=1)
     shared = distance[np.arange(len(nearest)), nearest] < 1e-9
-    if shared.any():
-        return np.asarray(our_error_mm)[shared], np.asarray(error_um)[nearest[shared]] / 1000
-    # A vignetted fan: Zemax samples only the open part of the pupil, at points of its own
-    # (US08964096-2 at 16 deg), so no point is shared. Zemax's fan is then interpolated at
-    # RayCrafter's points inside its range; a few nm of interpolation error is far below the
-    # differences a vignetted fan shows.
-    order = np.argsort(pupil)
-    inside = (our_pupil >= pupil[order][0]) & (our_pupil <= pupil[order][-1])
-    if not inside.any():
+    if shared.sum() * 2 > len(our_pupil):
+        return our_error_mm[shared], error_um[nearest[shared]] / 1000
+    covered = zemax_covers(our_pupil, pupil)
+    if not covered.any():
         raise ValueError("RayCrafter's and Zemax's ray fans cover no common part of the pupil")
-    theirs_um = np.interp(our_pupil[inside], pupil[order], np.asarray(error_um)[order])
-    return np.asarray(our_error_mm)[inside], theirs_um / 1000
+    order = np.argsort(pupil)
+    theirs_um = np.interp(our_pupil[covered], pupil[order], error_um[order])
+    return our_error_mm[covered], theirs_um / 1000
+
+
+def zemax_covers(our_pupil: np.ndarray, pupil: np.ndarray) -> np.ndarray:
+    """Whether Zemax's fan has rays at each of RayCrafter's pupil points: inside its range, and
+    not inside a gap between its points wider than 2.5 of its usual step (a vignetted part;
+    one missing point, such as the centre of a fan carried on from rays along x, is not)."""
+    our_pupil, ordered = np.asarray(our_pupil, dtype=float), np.sort(np.asarray(pupil, float))
+    if ordered.size < 2:
+        return (
+            np.isclose(our_pupil, ordered[0]) if ordered.size else np.zeros(our_pupil.shape, bool)
+        )
+    widest_step = 2.5 * np.median(np.diff(ordered))
+    after = np.clip(np.searchsorted(ordered, our_pupil), 1, ordered.size - 1)
+    gap = ordered[after] - ordered[after - 1]
+    inside = (our_pupil >= ordered[0] - 1e-9) & (our_pupil <= ordered[-1] + 1e-9)
+    return inside & (gap <= widest_step + 1e-12)
+
+
+def one_program_percent(
+    our_pupil: np.ndarray, our_error_mm: np.ndarray, pupil: np.ndarray, error_um: np.ndarray
+) -> float:
+    """Of RayCrafter's fan points, the share (%) where only one program has a ray: RayCrafter
+    passes light where Zemax's fan has none, or the reverse. A vignetted fan that differs is a
+    real difference, which the paired errors alone would not show."""
+    ours_has = np.isfinite(np.asarray(our_error_mm, dtype=float))
+    traced = np.isfinite(np.asarray(error_um, dtype=float))  # blank where Zemax stops a ray
+    theirs_has = zemax_covers(our_pupil, np.asarray(pupil, dtype=float)[traced])
+    return float(100 * np.mean(ours_has != theirs_has))
 
 
 def compare_vignetting(bench: Bench, index: int, folder: Path, largest: float) -> dict:
@@ -608,7 +655,7 @@ def overlay_figures(
         finish(figure, "rms_vs_field", axes)
 
     has_wavefront = not bench.psf(first).unavailable_reason
-    if (folder / "rms_wavefront_vs_field.txt").exists() and has_wavefront:
+    if (folder / "rms_wavefront_vs_field.txt").exists() and has_wavefront and scanned:
         figure = bench.plot("wavefront_vs_field", first)
         for axes in figure.axes:
             if "rms" in axes.get_ylabel().lower() or "wave" in axes.get_ylabel().lower():
@@ -658,8 +705,12 @@ def overlay_figures(
         details = zemax.field_folder(design_dir, system, float(fields[number]), unit)
         if not (details / "fft_mtf_curves.csv").exists():
             continue
-        index = [k for k, f in enumerate(bench.fields) if abs(f.angle_deg - angles[number]) < 1e-6]
-        index = index[0]
+        # The nearest field, as in field_index (image heights give angles a little apart); on a
+        # tie the first, which is at the primary wavelength.
+        index = min(
+            range(len(bench.fields)),
+            key=lambda k: (abs(bench.fields[k].angle_deg - angles[number]), k),
+        )
         theirs = zemax.curves(details / "fft_mtf_curves.csv")
         one_wavelength = len({round(f.wavelength_nm, 6) for f in bench.fields}) == 1
         has_colour = one_wavelength and len(bench.polychromatic_mtf(index).frequency) > 0
@@ -685,7 +736,10 @@ def overlay_figures(
             pupil, error_um = next(c for name, c in fans.items() if name.startswith("Tangential"))
             error_mm, label = error_um / 1000, "Zemax, tangential"
         figure = bench.plot(
-            "ray_fan", field_index(bench, angles[-1], bench.fields[0].wavelength_nm)
+            "ray_fan",
+            field_index(
+                bench, angles[-1], bench.fields[0].wavelength_nm, 1e-6 if unit == "deg" else 0.1
+            ),
         )
         axes = figure.axes[0]
         scale = micrometres_or_millimetres(axes)

@@ -314,7 +314,7 @@ def directions_before_image(rays: dict[str, np.ndarray], system: dict) -> np.nda
     ratio = abs(system["surfaces"][-1]["index"]) / image_space_index(system)  # n_after / n_before
     if ratio == 1.0:
         return after
-    normal = sphere_normals(rays["X"], rays["Y"], system["surfaces"][-1]["radius_mm"])
+    normal = sphere_normals(rays["X"], rays["Y"], system["surfaces"][-1]["radius_mm"], rays["Z"])
     return direction_before(after, normal, ratio)
 
 

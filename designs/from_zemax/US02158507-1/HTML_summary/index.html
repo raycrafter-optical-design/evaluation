@@ -30,7 +30,7 @@
 <header class="top">
   <p class="eyebrow">Optiland and RayCrafter (dev) vs Zemax</p>
   <h1>US 2,158,507 (small objective, stop at the front lens, ray aiming real): Optiland and RayCrafter (dev) against Zemax</h1>
-  <p class="lede">A two-lens objective with its stop on the front surface and Zemax's real ray aiming on, compared with our own Zemax run as written and with ray aiming off (<a href="https://github.com/raycrafter-optical-design/raycrafter/issues/204">raycrafter #204</a>). As expected, aiming makes no difference in Zemax: RMS spot 9.64 and 9.68 µm at 10 degrees. Optiland and RayCrafter place every surface and chief ray as Zemax does, but Optiland's indices of these older Schott glasses (K50, BASF2, BK7) differ from Zemax's by up to 0.00047, and its RMS spot by up to 17 %. RayCrafter's RMS spot is up to 35 % from Zemax's and its focal length 0.07 % long, which a glass difference of the same kind would explain (not checked).</p>
+  <p class="lede">A two-lens objective with its stop on the front surface and Zemax's real ray aiming on, compared with our own Zemax run as written and with ray aiming off (<a href="https://github.com/raycrafter-optical-design/raycrafter/issues/204">raycrafter #204</a>). As expected, aiming makes no difference in Zemax: RMS spot 9.64 and 9.68 µm at 10 degrees. Optiland and RayCrafter place every surface and chief ray as Zemax does, but Optiland takes BK7 and K50 from Sumita's catalogue though the file names Schott's (issue 32), so its BK7 is 0.00047 from Zemax's and its RMS spot up to 17 %. RayCrafter's RMS spot is up to 35 % from Zemax's and its focal length 0.07 % long, which a glass difference of the same kind would explain (not checked).</p>
   <div class="meta">
     <span>optiland <b>0.6.3</b></span>
     <span>RayCrafter dev <b>c57cb19a</b></span>
@@ -43,7 +43,7 @@
   </div>
 </header>
 
-<section id="not-working" style="padding-block:1.4rem .4rem;border-bottom:0"><div class="callout"><strong class="h">Not working on this page</strong><ul><li><b>RayCrafter: RMS spot and ray fan.</b> RMS spot against field up to 35 % from Zemax's (10.07 against 9.64 µm at 10 degrees), the ray fan 1.2 µm apart, the focal length 0.07 % long. <i>Cause: Not located. A focal length that differs points to the glass data, as for Optiland, but RayCrafter's indices are not compared here.</i> </li><li><b>Optiland: glass indices and the spots that follow.</b> Indices up to 0.00047 from Zemax's; RMS spot up to 17 %, ray directions 0.00067, OPD 0.03 waves. <i>Cause: Optiland's data for these older Schott glasses is not Zemax's catalogue.</i> </li></ul></div></section>
+<section id="not-working" style="padding-block:1.4rem .4rem;border-bottom:0"><div class="callout"><strong class="h">Not working on this page</strong><ul><li><b>RayCrafter: RMS spot and ray fan.</b> RMS spot against field up to 35 % from Zemax's (10.07 against 9.64 µm at 10 degrees), the ray fan 1.2 µm apart, the focal length 0.07 % long. <i>Cause: Not located. A focal length that differs points to the glass data, as for Optiland, but RayCrafter's indices are not compared here.</i> </li><li><b>Optiland: glass indices and the spots that follow.</b> Indices up to 0.00047 from Zemax's; RMS spot up to 17 %, ray directions 0.00067, OPD 0.03 waves. <i>Cause: Optiland's Zemax reader takes BK7 and K50 from Sumita's catalogue, though the file names only Schott's (issue 32).</i> </li></ul></div></section>
 
 <section id="verdict-optiland">
   <h2>Optiland against Zemax</h2>
@@ -79,13 +79,14 @@
   <p>Tested at commit <a href="https://github.com/raycrafter-optical-design/raycrafter/commit/c57cb19aca967fd7ead9e135c53acdd9ac7c197f">c57cb19a</a> of <code>dev</code>, not the release on PyPI.</p></div>
 
   <p>The rows below are on a system with a flat image.</p>
-  <div class="tally"><div><b style="color:var(--ok)">0</b><span>matching</span></div><div><b style="color:var(--warn)">3</b><span>partial</span></div><div><b style="color:var(--bad)">2</b><span>failing</span></div></div>
+  <div class="tally"><div><b style="color:var(--ok)">1</b><span>matching</span></div><div><b style="color:var(--warn)">3</b><span>partial</span></div><div><b style="color:var(--bad)">2</b><span>failing</span></div></div>
   <div class="scroll"><table>
   <thead><tr><th>Quantity</th><th class="num">Largest difference from Zemax</th><th class="num">Match / partial within</th><th>Result</th></tr></thead>
   <tbody>
     <tr><td>Focal length and f-number</td><td class="num">0.07309 %</td><td class="num">0.0001 / 0.1 %</td><td><span class="chip warn">Partial</span></td></tr>
     <tr><td>Chief ray at the image, every field<span class="src">Fields where no ray gets through are left out</span></td><td class="num">3.13e−05 mm</td><td class="num">1e−06 / 0.001 mm</td><td><span class="chip warn">Partial</span></td></tr>
     <tr><td>Ray fan (tangential), every field<span class="src">Fields where no ray gets through are left out</span></td><td class="num">0.001241 mm</td><td class="num">1e−06 / 0.001 mm</td><td><span class="chip bad">Fail</span></td></tr>
+    <tr><td>Ray fan: pupil points with a ray in one program only, every field<span class="src">Light that one program lets through and the other stops: vignetting that differs</span></td><td class="num">0 %</td><td class="num">0 / 1 %</td><td><span class="chip ok">Match</span></td></tr>
     <tr><td>RMS spot against field</td><td class="num">34.68 %</td><td class="num">0.1 / 2 %</td><td><span class="chip bad">Fail</span></td></tr>
     <tr><td>RMS wavefront against field</td><td class="num">0.004373 waves</td><td class="num">0.001 / 0.01 waves</td><td><span class="chip warn">Partial</span></td></tr>
   </tbody></table></div>

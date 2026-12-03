@@ -16,9 +16,20 @@
   "The file has no ray aiming, which RayCrafter does not have: each field is launched to fill the stop, as with real aiming. Off-axis spots and vignetting may differ a little where the stop is far from the paraxial pupil (#204).",
   "Compared: Zemax's rays carried on 1 mm: the file's stop is in air and is also its image; RayCrafter imports the stop as an aperture and puts its image 1 mm behind it, so Zemax's rays are carried that far in straight lines before the ray fan is compared"
  ],
+ "figs": {
+  "ray_fan": "figs/ray_fan.png"
+ },
  "own_fields": {
   "system": "own_fields",
   "field_unit": "deg",
+  "field_angle_deg": {
+   "zemax": [
+    0.0
+   ],
+   "raycrafter": [
+    0.0
+   ]
+  },
   "effective_focal_length_mm": {
    "zemax": -1885.497758523394,
    "raycrafter": -1885.4989538420834
@@ -31,13 +42,11 @@
   "fields": [
    {
     "field_deg": 0.0,
-    "ray_fan_worst_difference_mm": 14.976015004065811
+    "ray_fan_worst_difference_mm": 14.976015004065811,
+    "ray_fan_one_program_percent": 0.0
    }
   ],
   "wavefront_unavailable": "No diffraction image: the image plane is far from any focus",
   "other_wavelengths": []
- },
- "figs": {
-  "ray_fan": "figs/ray_fan.png"
  }
 }
