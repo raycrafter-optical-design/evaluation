@@ -50,9 +50,15 @@ def row(label: str, difference: float, tolerance: Tolerance, note: str = "") -> 
     }
 
 
+# What the evaluation does to Zemax's Wavefront Map (``zemax_reference.wavefront_map_rms_waves``),
+# and why its number is not in RayCrafter's convention (raycrafter #243, review of round 8).
 WAVEFRONT_MAP_PLANE_NOTE = (
-    "The evaluation fits a plane over the pupil to Zemax's map (piston and tilt, in Zemax's "
-    "pupil coordinates and Zernike convention) and takes it out; this is not Zemax's RMS operand"
+    "Zemax's map keeps the tilt; the evaluation takes out a least-squares plane (piston and "
+    "tilt) in the map's normalised pupil coordinates, every point of the map alike. That is not "
+    "Zemax's RMS operand, nor RayCrafter's convention: for a focused (or not collimated) output "
+    "both take the tilt out in the rays' direction cosines; on the focused designs compared in "
+    "raycrafter #243 a plane in pupil coordinates was 1.5 to 8 % from Zemax's operand, so part "
+    "of a difference here can be the convention and not the rays"
 )
 F_NUMBER_NOTE = (
     "f-number: Partial where it differs from Zemax's by under "

@@ -57,6 +57,10 @@ from evaluation_tools.from_zemax.analyze_raycrafter import SETTINGS_FILE, widen_
 from evaluation_tools.from_zemax.compare_optiland import area_weighted_rms, hexapolar_weights
 from evaluation_tools.from_zemax.extra_fields import read_extra_fields, stopped
 from evaluation_tools.from_zemax.huygens_trust import huygens_mtf_untrusted_reason
+from evaluation_tools.from_zemax.image_height_angles import (
+    chief_ray_angles_deg,
+    stopped_at_pupil_points,
+)
 from evaluation_tools.from_zemax.make_zemax_reference import FIELD_SCAN_POINTS
 from evaluation_tools.from_zemax.pupil_share import pupil_share
 from evaluation_tools.mtf_plot import plot_zemax_mtf
@@ -192,14 +196,26 @@ def beam_angles_deg(folder: Path) -> tuple[np.ndarray, np.ndarray]:
     return fields, np.degrees(np.arctan2(before[:, 1], before[:, 2]))
 
 
-def angle_of_field(folder: Path) -> Callable[[np.ndarray], np.ndarray]:
+def angle_of_field(
+    folder: Path, bench: Bench | None = None, field_index: int = 0
+) -> Callable[[np.ndarray], np.ndarray]:
     """What turns Zemax's field axis (degrees, or image heights in mm) into beam angles.
 
-    A paraxial image height goes as the tangent of the angle, so the largest field fixes it.
+    A paraxial image height goes as the tangent of the angle, so the largest field fixes it. A
+    real image height does not (distortion): it is the angle at which RayCrafter's chief ray of
+    field ``field_index``, swung as its field sweeps swing it, lands on the height
+    (``image_height_angles``), so ``bench`` is needed. The tangent rule put US005899585's 8.0 mm
+    at 16.30 deg against 15.63, and compared its scans up to 0.7 deg apart.
     """
     fields, angles = beam_angles_deg(folder)
     if np.array_equal(fields, angles):
         return lambda x: np.asarray(x, dtype=float)
+    description = json.loads((folder / "system.json").read_text(encoding="utf-8"))
+    if description.get("field_type") == "RealImageHeight":
+        if bench is None:
+            raise ValueError("a real image height needs RayCrafter's chief ray for its angle")
+        largest_deg = float(np.max(np.abs(angles)))
+        return lambda x: chief_ray_angles_deg(bench, field_index, x, largest_deg)
     largest = int(np.argmax(np.abs(fields)))
     slope = math.tan(math.radians(angles[largest])) / fields[largest]
     return lambda x: np.degrees(np.arctan(slope * np.asarray(x, dtype=float)))
@@ -318,9 +334,9 @@ def compare_fields(bench: Bench, design_dir: Path, system: str | None = None) ->
     numbers = zemax.read_table(folder / "fields.csv")
     unit = zemax.field_unit(numbers)
     fields, angles = beam_angles_deg(folder)
-    to_angle = angle_of_field(folder)
     within_deg = 1e-6 if unit == "deg" else 0.1  # see field_index
     indices = [field_index(bench, angle, primary_nm, within_deg) for angle in angles]
+    to_angle = angle_of_field(folder, bench, indices[0])
     summary = bench.summary()
 
     result: dict[str, Any] = {
@@ -588,13 +604,19 @@ def extra_field_entries(
 ) -> list[dict]:
     """Zemax's extra detailed fields, each with its angle, the rays its apertures stop, and the
     light RayCrafter's vignetting analysis transmits at that angle (the share of Zemax's hexapolar
-    rays that get through is known to within the gap between two rings, ``pupil_share``)."""
+    rays that get through is known to within the gap between two rings, ``pupil_share``).
+
+    RayCrafter's rays are also traced at Zemax's own pupil points at that angle
+    (``stopped_at_pupil_points``): the rays one program stops and the other lets through are
+    then of the very same rays, which says where each begins to stop rays more finely than the
+    two programs' different pupil samplings can."""
     entries = []
     for extra, angle in zip(extras, angles_deg):
         rays = extra["rays"]
         kept = rays["vignetteCode"] == 0
         share = pupil_share(rays["px"], rays["py"], kept)
         swung = bench.vignetting(index, max_angle_deg=max(abs(float(angle)), 1e-6), points=2)
+        ours_stopped = stopped_at_pupil_points(bench, index, float(angle), rays["px"], rays["py"])
         entries.append(
             {
                 "extra_field": extra["number"],
@@ -604,6 +626,8 @@ def extra_field_entries(
                 "zemax_rays_traced": len(rays["px"]),
                 "zemax_share": {"estimate": share.estimate, "low": share.low, "high": share.high},
                 "raycrafter_vignetting_share": float(swung.transmitted[-1]),
+                "raycrafter_rays_stopped_at_zemax_points": int(ours_stopped.sum()),
+                "rays_stopped_in_one_program_only": int((ours_stopped == kept).sum()),
             }
         )
     return entries
@@ -1123,7 +1147,6 @@ def overlay_figures(
     numbers = zemax.read_table(folder / "fields.csv")
     unit = zemax.field_unit(numbers)
     fields, angles = beam_angles_deg(folder)
-    to_angle = angle_of_field(folder)
     curvature_sign = field_curvature_sign(
         json.loads((folder / "system.json").read_text(encoding="utf-8"))
     )
@@ -1134,6 +1157,7 @@ def overlay_figures(
         figures[prefix + name] = save(figure, output, prefix + name)
 
     first = int(np.argmin([abs(field.angle_deg) for field in bench.fields]))
+    to_angle = angle_of_field(folder, bench, first)
     if scanned:
         scan = zemax.read_table(folder / "field_scan.csv")
         angle = to_angle(zemax.column(scan, f"field_y_{unit}"))

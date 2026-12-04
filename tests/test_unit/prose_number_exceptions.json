@@ -9,7 +9,8 @@
   },
   "US005899585_Example01P": {
     "47.5": "the earlier scan cut's result, quoted as history of why the cut moved (evaluation #72)",
-    "4.1901": "height of Zemax's on-axis marginal ray at surface 1, from Zemax_reference_output surfaces.csv"
+    "4.1901": "height of Zemax's on-axis marginal ray at surface 1, from Zemax_reference_output surfaces.csv",
+    "16.30": "degrees, the angle the old paraxial tangent rule gave 8.0 mm, quoted as the history of the scan's misalignment (review of round 8)"
   },
   "paraxial_excitation_chamber": {
     "1.52": "the refractive index in the file's name, quoted against the glass's n_d"

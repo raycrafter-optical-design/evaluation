@@ -610,9 +610,10 @@ def raycrafter_rows(results: dict, optiland: dict, system: str = "") -> list[dic
     return rows
 
 
-def zemax_onset_of_stopping(extras: list[dict], raycrafter_first_deg: float | None) -> str:
+def zemax_onset_of_stopping(extras: list[dict], cut_deg: float | None) -> str:
     """Where Zemax starts stopping rays, from the extra fields in order of angle: between the
-    last field with none stopped and the first with some, against RayCrafter's first angle."""
+    last field with none stopped and the first with some; whether RayCrafter, traced at Zemax's
+    own pupil points, stops the same rays; and where the scans are cut."""
     ordered = sorted(extras, key=lambda entry: entry["angle_deg"])
     first = next((i for i, entry in enumerate(ordered) if entry["zemax_rays_stopped"]), None)
     if first is None:
@@ -625,17 +626,22 @@ def zemax_onset_of_stopping(extras: list[dict], raycrafter_first_deg: float | No
     if first:
         clear = ordered[first - 1]
         text += f", none at {clear['angle_deg']:.2f} deg ({clear['zemax_rays_traced']} traced)"
-    if raycrafter_first_deg is not None:
+    one_program = [entry.get("rays_stopped_in_one_program_only") for entry in ordered]
+    if None not in one_program:
         text += (
-            f"; RayCrafter's vignetting analysis first loses light at "
-            f"{raycrafter_first_deg:.2f} deg"
+            ". RayCrafter, traced at Zemax's own pupil points at each of these angles, stops "
+            + (
+                "the very same rays at every one"
+                if not any(one_program)
+                else f"{sum(one_program)} rays that Zemax does not, or the reverse"
+            )
         )
+    if cut_deg is not None:
+        text += f". The scans are compared below {cut_deg:.2f} deg"
     return text + ". "
 
 
-def extra_fields_row(
-    extras: list[dict], unit: str, raycrafter_first_deg: float | None = None
-) -> dict:
+def extra_fields_row(extras: list[dict], unit: str, cut_deg: float | None = None) -> dict:
     """The share of light through at the extra detailed fields Zemax was also run at
     (raycrafter #176), RayCrafter's vignetting analysis at the same angle against the range that
     Zemax's rings of rays allow, as for the fields of the file. The rays' own listing, so an
@@ -655,7 +661,7 @@ def extra_fields_row(
         largest(differences),
         tolerances.PUPIL_SHARE_OUTSIDE_BOUNDS,
         "Fields Zemax was also run at, which are not in the file. "
-        + zemax_onset_of_stopping(extras, raycrafter_first_deg)
+        + zemax_onset_of_stopping(extras, cut_deg)
         + "; ".join(listed),
     )
 
