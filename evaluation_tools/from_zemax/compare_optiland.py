@@ -529,8 +529,15 @@ def compare_distortion(op: Any, folder: Path, data: dict) -> dict:
     for kind, name in (("f-tan", "f_tan"), ("f-theta", "f_theta")):
         curve = zemax.curves(folder / f"field_curvature_distortion_{name}_curves.csv")
         angles, zemax_percent = curve["Distortion"]
+        # At the primary wavelength, as Zemax's plot is: the analysis's default is every
+        # wavelength, and its first is not the primary one in every file.
         ours = to_np(
-            analysis.Distortion(op, num_points=len(angles), distortion_type=kind).data[0]
+            analysis.Distortion(
+                op,
+                wavelengths=[op.primary_wavelength],
+                num_points=len(angles),
+                distortion_type=kind,
+            ).data[0]
         ).ravel()
         data[f"distortion_{name}"] = (angles, zemax_percent, ours)
         result[name] = {
@@ -562,7 +569,11 @@ def compare_field_curvature(op: Any, folder: Path, data: dict, largest: float) -
     curve = zemax.curves(folder / "field_curvature_distortion_f_tan_curves.csv")
     angles, zemax_tangential = curve["Tan Shift"]
     _, zemax_sagittal = curve["Sag Shift"]
-    own = analysis.FieldCurvature(op, num_points=len(angles)).data[0]
+    # At the primary wavelength, as Zemax's plot is (the default's first wavelength is not the
+    # primary one in every file: organgrinder_75mm_scan_lens's 0.78 um shifted it by 0.12 mm).
+    own = analysis.FieldCurvature(
+        op, wavelengths=[op.primary_wavelength], num_points=len(angles)
+    ).data[0]
     tangential, sagittal = [], []
     for angle in angles:
         shifts = []

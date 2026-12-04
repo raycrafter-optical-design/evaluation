@@ -1,13 +1,13 @@
 {
  "versions": {
   "optiland": "0.6.3",
-  "raycrafter": "0.0.9.dev135+g019088097",
-  "raycrafter_commit": "01908809786a4e7c8d274635e5119b12dfd65b12",
+  "raycrafter": "0.0.9.dev146+g33785fbc4",
+  "raycrafter_commit": "33785fbc4adbcd848a2175610a32f2bbe0e3b71b",
   "zospy": "2.2.0",
   "opticstudio": "24.1.3"
  },
  "raycrafter_branch": "dev (not the release on PyPI)",
- "zemax_run": "2026-12-03",
+ "zemax_run": "2026-12-04",
  "zemax_warnings": [],
  "zemax_failed_steps": [],
  "zmx_sha256": "7803b0295e69158630c56295352706b358d871a1cd8c2c2688388ccb9538b1de",
@@ -435,13 +435,65 @@
      2
     ]
    },
-   "not_run": "no Zemax run yet"
+   "zemax": {
+    "x_min_mm": -9.487725,
+    "x_max_mm": 9.487725,
+    "y_min_mm": -9.487725,
+    "y_max_mm": 13.83222,
+    "max_radius_mm": 13.83222,
+    "surface": 8
+   },
+   "zemax_source": "the Footprint Diagram's printed numbers",
+   "zemax_printed": {
+    "x_min_mm": -9.487725,
+    "x_max_mm": 9.487725,
+    "y_min_mm": -9.487725,
+    "y_max_mm": 13.83222,
+    "max_radius_mm": 13.83222,
+    "surface": 8
+   },
+   "raycrafter_compared": {
+    "x_min_mm": -9.487724754090184,
+    "x_max_mm": 9.487724754090184,
+    "y_min_mm": -9.487724754090184,
+    "y_max_mm": 13.832215646795476,
+    "max_radius_mm": 13.832215646795476
+   },
+   "differences_mm": {
+    "x_min_mm": 2.459098151774697e-07,
+    "x_max_mm": -2.459098151774697e-07,
+    "y_min_mm": 2.459098151774697e-07,
+    "y_max_mm": -4.353204523965815e-06,
+    "max_radius_mm": -4.353204523965815e-06
+   },
+   "rim_rays": {
+    "rays_paired": 363,
+    "rim_rays_reaching": [
+     {
+      "field": 1,
+      "raycrafter": 121,
+      "zemax": 121
+     },
+     {
+      "field": 2,
+      "raycrafter": 121,
+      "zemax": 121
+     },
+     {
+      "field": 3,
+      "raycrafter": 121,
+      "zemax": 121
+     }
+    ],
+    "worst_difference_mm": 7.768388458966725e-14
+   }
   }
  ],
  "figs": {
   "layout": "figs/layout.png",
   "spots": "figs/spots.png",
   "ray_differences": "figs/ray_differences.png",
+  "footprint_surface_8": "figs/footprint_surface_8.png",
   "wavefront_vs_field": "figs/wavefront_vs_field.png",
   "distortion": "figs/distortion.png"
  }

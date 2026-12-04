@@ -593,7 +593,32 @@ def raycrafter_rows(results: dict, optiland: dict, system: str = "") -> list[dic
         rows += raycrafter_distortion_rows(sweep)
     if "vignetting" in sweep:
         rows.append(vignetting_row(sweep["vignetting"]))
+    if "extra_fields" in sweep:
+        rows.append(extra_fields_row(sweep["extra_fields"], sweep["field_unit"]))
     return rows
+
+
+def extra_fields_row(extras: list[dict], unit: str) -> dict:
+    """The share of light through at the extra detailed fields Zemax was also run at
+    (raycrafter #176), RayCrafter's vignetting analysis at the same angle against the range that
+    Zemax's rings of rays allow, as for the fields of the file. The rays' own listing, so an
+    aperture on the image surface (not flagged on its rays) is not counted here."""
+    differences, listed = [], []
+    for entry in extras:
+        share = entry["zemax_share"]
+        ours = entry["raycrafter_vignetting_share"]
+        differences.append(100 * max(share["low"] - ours, ours - share["high"], 0.0))
+        listed.append(
+            f"{entry[f'field_{unit}']:g} {unit} ({entry['angle_deg']:.2f} deg): RayCrafter "
+            f"{100 * ours:.1f} %, Zemax {100 * share['low']:.1f} to {100 * share['high']:.1f} % "
+            f"({entry['zemax_rays_stopped']} of {entry['zemax_rays_traced']} rays stopped)"
+        )
+    return row(
+        "Extra fields: share of the light that gets through",
+        largest(differences),
+        tolerances.PUPIL_SHARE_OUTSIDE_BOUNDS,
+        "Fields Zemax was also run at, which are not in the file; " + "; ".join(listed),
+    )
 
 
 def raycrafter_spot_and_wavefront_rows(sweep: dict, optiland_fields: list[dict]) -> list[dict]:

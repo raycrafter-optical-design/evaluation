@@ -19,12 +19,19 @@ HUYGENS_MARKS = (
 )
 
 
+GEOMETRIC_MARKS = (
+    ("Tangential", {"color": ZEMAX_COLOUR, "ls": "none", "marker": "^", "ms": 5, "mfc": "none"}),
+    ("Sagittal", {"color": ZEMAX_COLOUR, "ls": "none", "marker": "v", "ms": 5, "mfc": "none"}),
+)
+
+
 def plot_zemax_mtf(
     axes: Any,
     fft_curves: dict,
     huygens_curves: dict | None = None,
     every: int = 15,
     huygens_every: int = 7,
+    geometric_curves: dict | None = None,
 ) -> None:
     """Draw Zemax's MTF curves on ``axes``.
 
@@ -41,6 +48,9 @@ def plot_zemax_mtf(
         Draw every this-many points of the FFT curves (they are finely spaced), and
         ``huygens_every`` of the Huygens curves (a point every few cycles/mm), starting at the
         fourth so that the two sets of marks do not sit on one another.
+    geometric_curves : dict, optional
+        The same of ``geometric_mtf_curves.csv`` (rays only, no diffraction); drawn with every
+        point (it is on a coarse grid) as triangles.
     """
     prefix = "Zemax FFT" if huygens_curves else "Zemax"
     for name, marks in FFT_MARKS:
@@ -54,3 +64,6 @@ def plot_zemax_mtf(
             **marks,
             label=f"Zemax Huygens, {name.lower()}",
         )
+    for name, marks in GEOMETRIC_MARKS if geometric_curves else ():
+        frequency, values = geometric_curves[name]
+        axes.plot(frequency, values, **marks, label=f"Zemax Geometric, {name.lower()}")

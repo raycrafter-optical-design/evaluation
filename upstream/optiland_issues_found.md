@@ -96,6 +96,8 @@ These are consistent with Zemax (0.475 mm semi-diameter) and with the unfolded m
 
 **Tracked in:** [#22](https://github.com/raycrafter-optical-design/evaluation/issues/22)
 
+**Seen again** (`scan_and_tube_lens_20240508`, Zemax run 6): after its 45 degree fold Optiland 0.6.3 puts the exit pupil 94.83 mm from the image and 99.89 mm across; unfolded it gives Zemax's 5.74 and 8.21 mm. The design's first-order row fails (1553 %), its distortion analyses give no number, and the wrong reference sphere adds to its OPD rows.
+
 **Upstream:** [#1210](https://github.com/optiland/optiland/issues/1210).
 
 **Symptom:** paraxial quantities differ between the folded file and an optically identical unfolded version. The unfolded version replaces the flat mirror with a dummy plane and makes the thicknesses after it positive (`unfold_text()` in `load_system.py`). This holds with or without the issue-1 patch, because the paraxial tracer has its own path.
@@ -134,6 +136,8 @@ for unf in (False, True):
 **Seen again** (`paraxial_excitation_chamber`, against OpticStudio 24.1.3): behind a paraxial lens, telecentric, the wavefront on axis agrees with Zemax to 2e-4 waves; at a 5 mm image height Optiland (0.6.3, `strategy="centroid"`) gives 3.56 waves RMS against Zemax's 0.146. The default strategy refuses the system (exit pupil at infinity), which is also upstream [#1110](https://github.com/optiland/optiland/issues/1110), closed 2026-11-10, after 0.6.3; not tried on `main` here.
 
 **Tracked in:** [#12](https://github.com/raycrafter-optical-design/evaluation/issues/12)
+
+**Seen again** (`scan_and_tube_lens_20240508`, Zemax run 6, ideal 12.5 mm objective at NA 0.58, behind a fold so issue 2 also applies): Optiland's OPD differs from Zemax's by 0.05 waves on axis and 12.7, 26.2, 40.4 and 86.1 waves at 1, 2, 3 and 6 deg; RMS wavefront 8.50 against 0.0665 waves and Strehl 0.0017 against 0.797 at 6 deg.
 
 **Upstream:** [#1248](https://github.com/optiland/optiland/issues/1248), taken by the maintainer (2026-11-26); our proposed fix posted there 2026-11-29.
 

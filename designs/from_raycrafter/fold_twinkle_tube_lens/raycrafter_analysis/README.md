@@ -10,6 +10,7 @@ RayCrafter (its `dev` branch, at the commit recorded in the results; not the rel
 | `figs/ray_differences.png` | Rays both traced: worst difference at the image |
 | `figs/layout_3d.png` | RayCrafter's 3D scene from three sides |
 | `figs/stopped_rays.png` | The pupil: which rays get through |
+| `figs/footprint_surface_5.png` | RayCrafter's own plot, with Zemax's points over it |
 | `figs/rms_vs_field.png` | RayCrafter's own plot, with Zemax's points over it |
 | `figs/wavefront_vs_field.png` | RayCrafter's own plot, with Zemax's points over it |
 | `figs/distortion.png` | RayCrafter's own plot, with Zemax's points over it |
