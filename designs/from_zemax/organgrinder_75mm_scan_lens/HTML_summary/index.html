@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>75 mm scan lens for the OrganGrinder against Zemax</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@500;600;700&family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="../../../../style.css">
+</head>
+<body>
+<div class="wrap">
+<nav class="rail" aria-label="Contents">
+  <p><a href="../../../../index.html">All designs</a></p>
+  <ol>
+    <li><a href="#layout">System layout</a></li>
+    <li><a href="#stored-semi-diameters">Semi-diameters stored in the file</a></li>
+    <li><a href="#lens-data">Lens data</a></li>
+    <li><a href="#reproduce">Reproduce</a></li>
+  </ol>
+</nav>
+
+<main>
+<header class="top">
+  <p class="eyebrow">Optiland vs Zemax</p>
+  <h1>75 mm scan lens for the OrganGrinder: Optiland against Zemax</h1>
+  <p class="lede">Design added. A scan lens (the file's lens comments name LC1120-B, LB1106-B and an ACT508-200-B pair) for a 5.5 mm beam at 0.92 um, with the stop at the first surface. It is the simple case: spherical surfaces, no tilts or fold mirror, no configurations, and three fields (0, 5 and 11 degrees) in the file. Zemax has not been run on it yet, so no row has a verdict from Zemax. Optiland loads the file and agrees with the semi-diameters Zemax stored (2.75 and 13.883 mm). It gives an effective focal length of 73.36 mm (the file's name says 75 mm), f/13.34, an RMS spot of 2.1, 4.4 and 8.2 um at the three fields (Airy radius 15 um) and an on-axis Strehl ratio of 0.98. RayCrafter (dev) loads it without notes, reads the three wavelengths, and its chief rays at the image (0, 6.37748 and 13.81237 mm) are Optiland's to 1e-12 mm.</p>
+  <div class="meta">
+    <span>optiland <b>0.6.3</b></span>
+    <span>λ <b>0.78, 0.92, 1.064 µm</b></span>
+    <span>Zemax <b>OpticStudio (not yet run)</b></span>
+    <span>EPD <b>5.5 mm</b></span>
+    <span>fields <b>0, 5, 11°</b></span>
+  </div>
+</header>
+
+
+
+<section id="layout">
+  <div class="title-row"><h2>System layout</h2></div>
+  <p>Drawn from Optiland's surface positions and rays. The comparison with our own Zemax run is above.</p>
+  <figure><div class="plate"><img src="../optiland_analysis/figs/layout.png" alt="Ray paths through the system"></div>
+    <figcaption>Light travels from left to right.</figcaption></figure>
+  <figure><div class="plate"><img src="../optiland_analysis/figs/spots.png" alt="Optiland spot diagrams"></div>
+    <figcaption>Optiland's spot diagrams at the file's own fields.</figcaption></figure>
+</section>
+
+
+<section id="stored-semi-diameters">
+  <h2>Semi-diameters stored in the file</h2>
+  <p>Zemax stores, for every surface whose semi-diameter is automatic, the largest ray radius it computed. We re-trace the file in Optiland and take the largest local ray radius. Status is computed from the tolerances in <code>comparison.json</code>: match within 0.5%, partial within 5%.</p>
+  <div class="tally"><div><b style="color:var(--ok)">2</b><span>matching</span></div><div><b style="color:var(--warn)">0</b><span>partial</span></div><div><b style="color:var(--bad)">0</b><span>failing</span></div></div>
+    <p class="src">Every row matches Zemax.</p>
+  <details class="drilldown"><summary>All 2 rows, matches included</summary>
+  <div class="scroll"><table>
+  <thead><tr><th>Quantity</th><th class="num">Zemax</th><th class="num">Optiland</th><th class="num">Difference</th><th>Result</th></tr></thead>
+  <tbody>
+    <tr><td><a class="row-link" href="#stored-semi-diameters">Semi-diameter, surface 1 (mm)</a><span class="src">Zemax: DIAM stored in the .ZMX (computed by Zemax)</span></td><td class="num">2.7500</td><td class="num">2.7500</td><td class="num">0.00%</td><td><span class="chip ok">Match</span></td></tr>
+    <tr><td><a class="row-link" href="#stored-semi-diameters">Semi-diameter, surface 12 (mm)</a><span class="src">Zemax: DIAM stored in the .ZMX (computed by Zemax)</span></td><td class="num">13.8830</td><td class="num">13.8830</td><td class="num">0.00%</td><td><span class="chip ok">Match</span></td></tr>
+  </tbody></table></div>
+  </details>
+
+</section>
+
+<section id="lens-data">
+  <h2>Lens data</h2>
+  <p>Prescription as stored in the Zemax file. The Optiland radius is read back from the loaded model, so a difference would show an import error.</p>
+  <div class="scroll"><table>
+  <thead><tr><th class="num">Zemax #</th><th>Comment</th><th>Type</th><th class="num">Radius, Zemax (mm)</th><th class="num">Radius, Optiland (mm)</th><th class="num">Thickness (mm)</th><th>Glass</th><th class="num">Semi-diameter (mm)</th><th class="num">Clear aperture (mm)</th></tr></thead>
+  <tbody>
+      <tr><td class="num">0</td><td></td><td>STANDARD</td><td class="num">∞</td><td class="num">∞</td><td class="num">∞</td><td class="mono"></td><td class="num">0</td><td class="num"></td></tr>
+      <tr><td class="num">1</td><td></td><td>STANDARD (stop)</td><td class="num">∞</td><td class="num">∞</td><td class="num">18</td><td class="mono"></td><td class="num">2.75</td><td class="num"></td></tr>
+      <tr><td class="num">2</td><td></td><td>STANDARD</td><td class="num">∞</td><td class="num">∞</td><td class="num">4</td><td class="mono">N-BK7</td><td class="num">12.7 (fixed)</td><td class="num">12.7</td></tr>
+      <tr><td class="num">3</td><td>LC1120-B</td><td>STANDARD</td><td class="num">51.46</td><td class="num">51.46</td><td class="num">30.1</td><td class="mono"></td><td class="num">12.7 (fixed)</td><td class="num">12.7</td></tr>
+      <tr><td class="num">4</td><td>LB1106-B</td><td>STANDARD</td><td class="num">127.37</td><td class="num">127.37</td><td class="num">8.12</td><td class="mono">N-BK7</td><td class="num">25.4 (fixed)</td><td class="num">25.4</td></tr>
+      <tr><td class="num">5</td><td>not too critical</td><td>STANDARD</td><td class="num">-127.37</td><td class="num">-127.37</td><td class="num">2</td><td class="mono"></td><td class="num">25.4 (fixed)</td><td class="num">25.4</td></tr>
+      <tr><td class="num">6</td><td></td><td>STANDARD</td><td class="num">422.363</td><td class="num">422.363</td><td class="num">5</td><td class="mono">N-SF57</td><td class="num">25.4 (fixed)</td><td class="num">25.4</td></tr>
+      <tr><td class="num">7</td><td></td><td>STANDARD</td><td class="num">118.656</td><td class="num">118.656</td><td class="num">8.2</td><td class="mono">N-SK2</td><td class="num">25.4 (fixed)</td><td class="num">25.4</td></tr>
+      <tr><td class="num">8</td><td>ACT508-200-B</td><td>STANDARD</td><td class="num">-121.012</td><td class="num">-121.012</td><td class="num">1.12</td><td class="mono"></td><td class="num">25.4 (fixed)</td><td class="num">25.4</td></tr>
+      <tr><td class="num">9</td><td>ACT508-200-B</td><td>STANDARD</td><td class="num">121.012</td><td class="num">121.012</td><td class="num">8.2</td><td class="mono">N-SK2</td><td class="num">25.4 (fixed)</td><td class="num">25.4</td></tr>
+      <tr><td class="num">10</td><td></td><td>STANDARD</td><td class="num">-118.656</td><td class="num">-118.656</td><td class="num">5</td><td class="mono">N-SF57</td><td class="num">25.4 (fixed)</td><td class="num">25.4</td></tr>
+      <tr><td class="num">11</td><td></td><td>STANDARD</td><td class="num">-422.363</td><td class="num">-422.363</td><td class="num">88</td><td class="mono"></td><td class="num">25.4 (fixed)</td><td class="num">25.4</td></tr>
+      <tr><td class="num">12</td><td></td><td>STANDARD</td><td class="num">∞</td><td class="num">∞</td><td class="num">0</td><td class="mono"></td><td class="num">13.883</td><td class="num"></td></tr>
+  </tbody></table></div>
+</section>
+
+<section id="reproduce" style="border-bottom:0">
+  <h2>Reproduce</h2>
+<pre>uv run python -m evaluation_tools.from_zemax.analyze_zmx designs/from_zemax/organgrinder_75mm_scan_lens
+uv run python -m evaluation_tools.from_zemax.compare_optiland designs/from_zemax/organgrinder_75mm_scan_lens     # needs Zemax_reference_output/
+uv run python -m evaluation_tools.from_zemax.compare_raycrafter designs/from_zemax/organgrinder_75mm_scan_lens
+uv run python -m evaluation_tools.build_summary                    # regenerates all HTML</pre>
+</section>
+
+
+<footer>Generated 2026-12-04 with optiland 0.6.3 by <code>evaluation_tools/pages/generic_page.py</code>. Zemax values come from the <code>.ZMX</code> file and the plots in <code>Authors_reference_output/</code>.</footer>
+</main>
+</div>
+
+
+</body>
+</html>
