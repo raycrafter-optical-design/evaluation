@@ -571,7 +571,12 @@ def raycrafter_rows(results: dict, optiland: dict, system: str = "") -> list[dic
                 "Ray fan: pupil points with a ray in one program only, every field",
                 largest_of(sweep["fields"], "ray_fan_one_program_percent"),
                 tolerances.BLOCKED_RAYS,
-                "Light that one program lets through and the other stops: vignetting that differs",
+                "Light that one program lets through and the other stops: vignetting that differs. "
+                "Zemax draws a tangential fan point only if the ray one step lower in the pupil "
+                "also gets through, so its window really starts one to two steps below its "
+                "first point and ends up to one step above its last; a point where the edge may "
+                "be is undecided and not counted (raycrafter #258); the sagittal fan is not compared "
+                "(no vignetted sagittal reference to show Zemax does the same)",
             )
         )
     if "field_angle_deg" in sweep and sweep.get("field_unit") != "deg":

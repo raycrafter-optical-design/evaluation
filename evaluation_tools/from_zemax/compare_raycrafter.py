@@ -756,16 +756,55 @@ def zemax_covers(our_pupil: np.ndarray, pupil: np.ndarray) -> np.ndarray:
     return inside & (gap <= widest_step + 1e-12)
 
 
+def zemax_decides(our_pupil: np.ndarray, pupil: np.ndarray) -> tuple[np.ndarray, np.ndarray]:
+    """Where Zemax's tangential fan is open and where it is blocked, at RayCrafter's points.
+
+    Zemax draws a tangential fan point only if the rays at that point and at the one a step
+    lower in the pupil both get through (raycrafter #258, verified on 11 fans of
+    twinkle_collection and US005899585_Example01P). Its window therefore loses the first open
+    point at the low end and keeps the last at the high end. For first and last drawn points
+    ``f`` and ``l`` and step ``s``, the true window starts in ``(f - 2 s, f - s]`` and ends in
+    ``[l, l + s)``: Zemax's rays at ``f - 2 s`` and ``l + s`` are stopped, or it would have
+    drawn ``f - s`` and ``l + s``. So a point ``p`` is open if ``f - s <= p <= l``, blocked if
+    ``p <= f - 2 s`` or ``p >= l + s``, and undecided strictly between. Gaps inside the window
+    are decided as in ``zemax_covers``. The lowest point of the pupil, which has none below
+    it, Zemax draws if its ray gets through (every unvignetted fan starts at -1).
+
+    Returns
+    -------
+    zemax_open, zemax_blocked : numpy.ndarray of bool
+        Both False where undecided.
+    """
+    our_pupil, ordered = np.asarray(our_pupil, dtype=float), np.sort(np.asarray(pupil, float))
+    covered = zemax_covers(our_pupil, ordered)
+    if ordered.size < 2:  # no step to measure: no allowance at the edges
+        return covered, ~covered
+    step = np.median(np.diff(ordered))
+    first, last, tol = ordered[0], ordered[-1], 1e-9
+    zemax_open = covered | ((our_pupil >= first - step - tol) & (our_pupil < first - tol))
+    undecided = ((our_pupil > first - 2 * step + tol) & (our_pupil < first - step - tol)) | (
+        (our_pupil > last + tol) & (our_pupil < last + step - tol)
+    )
+    return zemax_open, ~zemax_open & ~undecided
+
+
 def one_program_percent(
     our_pupil: np.ndarray, our_error_mm: np.ndarray, pupil: np.ndarray, error_um: np.ndarray
 ) -> float:
     """Of RayCrafter's fan points, the share (%) where only one program has a ray: RayCrafter
     passes light where Zemax's fan has none, or the reverse. A vignetted fan that differs is a
-    real difference, which the paired errors alone would not show."""
+    real difference, which the paired errors alone would not show.
+
+    Points within one step of the end of Zemax's window are undecided and not counted (see
+    ``zemax_decides``). That rule is of the tangential fan, the only one compared here; no
+    vignetted sagittal fan exists among the references to show that Zemax's sagittal fan does
+    the same, so it is not assumed.
+    """
     ours_has = np.isfinite(np.asarray(our_error_mm, dtype=float))
     traced = np.isfinite(np.asarray(error_um, dtype=float))  # blank where Zemax stops a ray
-    theirs_has = zemax_covers(our_pupil, np.asarray(pupil, dtype=float)[traced])
-    return float(100 * np.mean(ours_has != theirs_has))
+    zemax_open, zemax_blocked = zemax_decides(our_pupil, np.asarray(pupil, dtype=float)[traced])
+    one_only = (ours_has & zemax_blocked) | (~ours_has & zemax_open)
+    return float(100 * np.mean(one_only))
 
 
 def compare_vignetting(bench: Bench, index: int, folder: Path, largest: float) -> dict:

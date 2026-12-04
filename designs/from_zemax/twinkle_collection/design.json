@@ -21,9 +21,9 @@
    "issue": ""
   },
   {
-   "what": "RayCrafter: which rays get through at the edge of the field.",
-   "detail": "In the tangential ray fan, one of the 41 points (2.4 % of the pupil) has a ray in one program and not the other at -10, -8, 8 and 10 degrees; it was up to 15 % before the fan changes of raycrafter #228 (a fan drawn against a blocked chief ray, and the rays outside the image surface's opening left out, as Zemax does). The rays both programs pass agree to 0.16 um (Partial).",
-   "cause": "The remaining point of each fan lies within 0.02 of the pupil where Zemax's window ends (Zemax's +8 and -8 degree windows are not mirror images), so it is a rim effect; it is not traced further without Zemax's per-surface vignetting. The cause of the earlier, larger difference (a fan drawn against a blocked chief ray, <a href=\"https://github.com/raycrafter-optical-design/raycrafter/issues/228\">raycrafter #228</a>, closed) is fixed.",
+   "what": "RayCrafter: the ray fan at the edge of the field differs from Zemax's by up to 0.16 um (Partial).",
+   "detail": "The pupil points with a ray in one program only, 2.4 % of the pupil at -10, -8, 8 and 10 degrees before, are now a Match: Zemax draws a tangential fan point only if the ray one step (0.02) lower in the pupil also gets through, so it drops the first open point at the low end of a vignetted window and RayCrafter's windows are right (checked on eight fans, and on all 5044 hexapolar rays of the +-8 and +-10 degree fields, stopped status against Zemax's vignetteCode: no mismatch). It was up to 15 % before the fan changes of raycrafter #228.",
+   "cause": "The 0.16 um is the comparison, not the rays: where Zemax's fan has no point at RayCrafter's pupil points its error is interpolated, and the same rays agree to 0.00017 um at +-8 and 4e-7 um at +-10 degrees (<a href=\"https://github.com/raycrafter-optical-design/raycrafter/issues/258\">raycrafter #258</a>).",
    "issue": ""
   }
  ]
