@@ -18,7 +18,7 @@ in Zemax.
 A planar stop 5 mm in radius at the first surface (so the pupil coordinates map straight onto
 it), a 10 degree field with VDY = -0.2 and VCY = 0.2: Zemax's rays at py = -1, 0, 1 meet the stop
 at y = -5, -1, +3 mm; Optiland 0.6.3 gives -3.2, 0, +3.2 mm and main -4, 0, +4 mm (and
-with the patch in upstream/patches/zemax_vignetting_decenter.master.diff, Zemax's).
+with the patch in upstream/patches/zemax_vignetting_decenter.master.patch, Zemax's).
 """
 
 import tempfile

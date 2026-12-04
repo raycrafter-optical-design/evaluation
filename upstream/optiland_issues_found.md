@@ -505,11 +505,11 @@ with tempfile.TemporaryDirectory() as folder:
     print([line for line in path.read_text().splitlines() if "DIAM" in line])  # 6, not 3
 ```
 
-## 17. The glass names SF5, SF10 and SF11 give the data of their N- successors — CONFIRMED against Zemax
+## 17. The glass names SF5, SF10 and SF11 give the data of their N- successors — CONFIRMED against Zemax, fixed on main
 
 **Tracked in:** [#16](https://github.com/raycrafter-optical-design/evaluation/issues/16)
 
-**Upstream:** [#1261](https://github.com/optiland/optiland/issues/1261), fix in [PR #1262](https://github.com/optiland/optiland/pull/1262) (open, 2026-12-01).
+**Upstream:** [#1261](https://github.com/optiland/optiland/issues/1261), fix in [PR #1262](https://github.com/optiland/optiland/pull/1262), merged into main 2026-12-01 (2dfdd340), unreleased.
 
 **Symptom:** `Material("SF5")`, also with `reference="schott"`, loads `N-SF5.yml`, a different glass from Schott's SF5. The same holds for SF10. Zemax files that name the old glasses (e.g. Thorlabs AC254-100-A) therefore trace slightly differently from Zemax. Index given minus the correct one:
 
@@ -622,11 +622,11 @@ On main this raises `ValueError: Surface 1: glass SF5 is not in the GCAT catalog
 
 **Workaround:** RayCrafter, `core/zmx_import.py`, "what Optiland does not read".
 
-## 22. `Material(name)` takes about 4 ms on every call — CONFIRMED
+## 22. `Material(name)` takes about 4 ms on every call — CONFIRMED, fixed on main
 
 **Tracked in:** [#13](https://github.com/raycrafter-optical-design/evaluation/issues/13)
 
-**Upstream:** [#1250](https://github.com/optiland/optiland/issues/1250) (ours); [PR #1256](https://github.com/optiland/optiland/pull/1256) by another user, open (2026-12-01).
+**Upstream:** [#1250](https://github.com/optiland/optiland/issues/1250) (ours); [PR #1256](https://github.com/optiland/optiland/pull/1256) by another user, merged into main 2026-12-02 (32648e81), unreleased: 0.14 ms per call there, against 2.9 ms on 0.6.3.
 
 **Symptom:** every call searches the catalogue and re-reads the glass's YAML file; rebuilding a system from names is dominated by it.
 
@@ -692,7 +692,7 @@ The reproductions, the Zemax numbers and a draft report are in issue #44.
 
 **Cause:** `optiland/aberrations/third_order.py`, `_get_conic_term`, uses only the conic constant K. To fourth order in r an r^4 coefficient A4 acts as a conic constant K + 8 A4 / C^3. With that, US08964096-2 agrees with Zemax to 1e-5 in size (the signs of all five are opposite: Zemax's convention against Optiland's) and twinkle_collection to 5e-4 (still a fail at the 1e-5 tolerance; there the floating apertures also differ). SMOD4.5's Seidel rows are not an asphere effect (paraxial engine after a fold, thin lens).
 
-**Repro:** [`repro_seidel_ignores_asphere_terms.py`](repro_seidel_ignores_asphere_terms.py): the asphere gives the sphere's sums on 0.6.3 and main, and the conic's with the patch ([`patches/seidel_asphere_terms.master.patch`](patches/seidel_asphere_terms.master.patch), `.0.6.3.patch`).
+**Repro:** [`repro_seidel_ignores_asphere_terms.py`](repro_seidel_ignores_asphere_terms.py): the asphere gives the sphere's sums on 0.6.3 and main, and the conic's with the patch. On main, whose paraxial curvature includes an r^2 term (#1131), the patch also accounts for it: the term is A4 + (1 + K)(c^3 - c'^3) / 8, c the base and c' the paraxial curvature ([`patches/seidel_asphere_terms.master.patch`](patches/seidel_asphere_terms.master.patch), `.0.6.3.patch`).
 
 ## 28. The Zemax reader traces surfaces that are set to be ignored — CONFIRMED against Zemax
 
@@ -825,7 +825,7 @@ Also: the *Seidel coefficients, sizes* row fails because of the r^4 term (entry 
 
 **Symptom:** `Material(name)` sorts the candidates with pandas' default (unstable) `sort_values("similarity_score")`, so with equal scores the winner depends on NumPy's sort on that machine: `F2` is CDGM's on macOS arm64 and Schott's on Linux x86-64 (RayCrafter's CI caught it).
 
-**Repro:** [`repro_material_ties_unstable_sort.py`](repro_material_ties_unstable_sort.py). Fix: `kind="stable"` ([`patches/material_ties_stable_sort.master.patch`](patches/material_ties_stable_sort.master.patch), `.0.6.3.patch`).
+**Repro:** [`repro_material_ties_unstable_sort.py`](repro_material_ties_unstable_sort.py): `F2` as it comes, with the sort forced to quicksort, and forced to a stable sort (macOS arm64: CDGM, CDGM, Schott; with the patch the first is Schott). Fix: `kind="stable"` ([`patches/material_ties_stable_sort.master.patch`](patches/material_ties_stable_sort.master.patch), `.0.6.3.patch`).
 
 ## 41. Robust ray aiming crashes (TypeError) when the aperture is `float_by_stop_size` — CONFIRMED
 

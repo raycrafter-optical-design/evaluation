@@ -30,11 +30,15 @@ Each thing is written once, so that nothing can drift between this repository an
   headed "Read this first", before any history. It has five numbered parts, always in this order:
   1. *What happened*, in two or three sentences.
   2. *What to file, and where*: a new Optiland issue, a comment on an existing one (name the
-     issue and give search terms to find it), or a PR. For a PR: the exact diff against the
-     pinned version and against `main` (`upstream/patches/<name>.master.patch` and
-     `<name>.0.6.3.patch`, each checked with `git apply --check` / `patch -p1`), the test that
-     fails without it and passes with it, and the PR title and body. If a PR is not
-     appropriate (cause not located, or the fix is the maintainers' choice), say so.
+     issue and give search terms to find it), or a PR. Always give the search terms and say
+     that the human coder searches upstream (open and closed issues and PRs) for a duplicate
+     before filing. For a PR: the exact diff against the pinned version and against `main`
+     (`upstream/patches/<name>.master.patch` and `<name>.<pinned version>.patch`, each checked
+     with `git apply --check` / `patch -p1`), the commit of `main` it was made against, the
+     test that fails without it and passes with it, and the PR title and body. If a PR is not
+     appropriate (cause not located, or the fix is the maintainers' choice), say so. Before
+     handing over, check that `main` has not moved past it (fetch it: a PR may have been
+     merged since).
   3. *Ready to paste*: the title and body, complete (or "nothing to file" with the upstream link).
   4. *Reproduction*: a minimal stand-alone `upstream/repro_*.py` that needs only Optiland, with its
      output on the pinned version and on `main`, and with the diff applied where there is one.
