@@ -1,8 +1,8 @@
 {
  "versions": {
   "optiland": "0.6.3",
-  "raycrafter": "0.0.9.dev117+gf066206be",
-  "raycrafter_commit": "f066206be3a8e84659e472292e7302cff159da4d",
+  "raycrafter": "0.0.9.dev135+g019088097",
+  "raycrafter_commit": "01908809786a4e7c8d274635e5119b12dfd65b12",
   "zospy": "2.2.0",
   "opticstudio": "24.1.3"
  },
@@ -57,7 +57,7 @@
    "field": 0.0,
    "rays_paired": true,
    "rays_stopped": {
-    "points": 19,
+    "points": 1261,
     "zemax": 0,
     "raycrafter": 0,
     "differ": 0,
@@ -70,8 +70,8 @@
    "light_through": {
     "zemax_rays_through": 1261,
     "zemax_rays_traced": 1261,
-    "raycrafter_pattern_rays_through": 127,
-    "raycrafter_pattern_size": 127,
+    "raycrafter_pattern_rays_through": 1261,
+    "raycrafter_pattern_size": 1261,
     "raycrafter_pattern_refitted": false,
     "zemax_share": {
      "estimate": 1.0,
@@ -80,9 +80,9 @@
     },
     "raycrafter_vignetting_share": 1.0
    },
-   "rays_compared": 19,
-   "ray_position_worst_difference_mm": 1.3168305361534768e-05,
-   "ray_slope_worst_difference": 1.9732478971461266e-07,
+   "rays_compared": 1261,
+   "ray_position_worst_difference_mm": 1.3168305362883513e-05,
+   "ray_slope_worst_difference": 1.9732478973194312e-07,
    "rms_spot_mm": {
     "zemax": 9.311398017189299e-06,
     "raycrafter": 7.812642681033709e-16
@@ -183,24 +183,25 @@
     "zemax": 1.0,
     "pixel_um": 0.244,
     "exit_pupil_position_mm": -83.33346481596313,
-    "raycrafter": 0.9999999999999747,
-    "raycrafter_peak": 0.9999999999999747,
+    "raycrafter": 0.9999999999999913,
+    "raycrafter_peak": 0.9999999999999913,
     "zemax_wavefront_map_strehl": 0.9999953801112551
    },
    "pupil_mapping_residual": 0.0008414453050456383,
+   "pupil_density_spread": 1.0106257117405797,
    "mtf": {
-    "tangential": 0.0013561035542199174,
+    "tangential": 0.0016264733191691527,
     "frequencies_compared": 100,
-    "sagittal": 0.0013561035542199174,
+    "sagittal": 0.001626473319169125,
     "cutoff_per_mm": {
      "zemax": 359.7968947603542,
      "raycrafter": 362.6199814351635
     }
    },
    "all_wavelengths_mtf": {
-    "tangential": 0.0013561035542199174,
+    "tangential": 0.0016264733191691527,
     "frequencies_compared": 100,
-    "sagittal": 0.0013561035542199174,
+    "sagittal": 0.001626473319169125,
     "cutoff_per_mm": {
      "zemax": 359.7968947603542,
      "raycrafter": 362.6199814351635

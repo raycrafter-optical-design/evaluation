@@ -34,7 +34,7 @@
   <h1>One fold mirror behind the lenses: RayCrafter (dev) against Zemax</h1>
   <p class="lede">A relay with one mirror turning the light sideways. In Zemax the mirrors sit where RayCrafter puts them, with the same outlines, and stop the same rays; the unclipped field matches. Not all matches where the mirror clips: the MTF and the RMS wavefront of the clipped field differ a little (Partial). The RMS spot of the clipped field now matches Zemax's own rays, and its Strehl ratio is not compared: Zemax's Huygens PSF (0.077) disagrees with Zemax's own wavefront map (0.091), which RayCrafter's PSF gives (0.090).</p>
   <div class="meta">
-    <span>RayCrafter dev <b>f066206b</b></span>
+    <span>RayCrafter dev <b>01908809</b></span>
     <span>Zemax <b>24.1.3</b></span>
     <span>λ <b>0.555 µm</b></span>
     <span>Zemax run <b>2026-12-03 22:23</b></span>
@@ -59,7 +59,7 @@
 <section id="verdict">
   <h2>RayCrafter against Zemax</h2>
   <div class="callout warn"><strong class="h">This is RayCrafter's development branch</strong>
-  <p>RayCrafter at commit <a href="https://github.com/raycrafter-optical-design/raycrafter/commit/f066206be3a8e84659e472292e7302cff159da4d">f066206b</a> of
+  <p>RayCrafter at commit <a href="https://github.com/raycrafter-optical-design/raycrafter/commit/01908809786a4e7c8d274635e5119b12dfd65b12">01908809</a> of
   <code>dev</code>, not the release on PyPI. The <code>.zmx</code> was exported at
   <a href="https://github.com/raycrafter-optical-design/raycrafter/commit/d5d3377b40443593cb14b1a34265eae860570e5e">d5d3377b</a>.</p></div>
   <p>RayCrafter opens the project itself; Zemax (OpticStudio
@@ -72,8 +72,8 @@
   <thead><tr><th>Quantity</th><th class="num">Largest difference from Zemax</th><th class="num">Match / partial within</th><th>Result</th></tr></thead>
   <tbody>
     <tr><td><a class="row-link" href="#fig-wavefront_vs_field">RMS wavefront, fields with rays stopped, against Zemax&#x27;s Wavefront Map</a><span class="src">At fields 2, where Zemax&#x27;s apertures stop rays, Zemax&#x27;s Wavefront Map (piston and tilt removed) of the rays that get through: its RMS operand counts the stopped rays too (evaluation #72)</span></td><td class="num">0.006129 waves</td><td class="num">0.001 / 0.01 waves, or 1 % of Zemax&#x27;s if larger, to fail</td><td><span class="chip warn">Partial</span></td></tr>
-    <tr><td><a class="row-link" href="#fig-mtf_field_1">MTF (one wavelength), every field</a><span class="src">At RayCrafter&#x27;s own frequencies.</span></td><td class="num">0.01228</td><td class="num">0.005 / 0.02</td><td><span class="chip warn">Partial</span></td></tr>
-    <tr><td><a class="row-link" href="#fig-colour_mtf_field_1">MTF (all wavelengths), every field</a><span class="src">At RayCrafter&#x27;s own frequencies.</span></td><td class="num">0.01228</td><td class="num">0.005 / 0.02</td><td><span class="chip warn">Partial</span></td></tr>
+    <tr><td><a class="row-link" href="#fig-mtf_field_1">MTF (one wavelength), every field</a><span class="src">At RayCrafter&#x27;s own frequencies.</span></td><td class="num">0.0101</td><td class="num">0.005 / 0.02</td><td><span class="chip warn">Partial</span></td></tr>
+    <tr><td><a class="row-link" href="#fig-colour_mtf_field_1">MTF (all wavelengths), every field</a><span class="src">At RayCrafter&#x27;s own frequencies.</span></td><td class="num">0.0101</td><td class="num">0.005 / 0.02</td><td><span class="chip warn">Partial</span></td></tr>
   </tbody></table></div>
   <details class="drilldown"><summary>All 27 rows, matches included</summary>
   <div class="scroll"><table>
@@ -85,21 +85,21 @@
     <tr><td><a class="row-link" href="#lens-data">Refractive index of each glass</a><span class="src">N-BK7, SF5</span></td><td class="num">0</td><td class="num">1e−06 / 0.0001</td><td><span class="chip ok">Match</span></td></tr>
     <tr><td><a class="row-link" href="#fig-layout_3d">Fold mirrors (1): distance along the light</a></td><td class="num">0 mm</td><td class="num">1e−09 / 1e−06 mm</td><td><span class="chip ok">Match</span></td></tr>
     <tr><td><a class="row-link" href="#fig-layout_3d">Fold mirrors: half widths of the outline</a><span class="src">Against the apertures Zemax holds (Zemax_layouts/layouts.json)</span></td><td class="num">0 mm</td><td class="num">1e−09 / 1e−06 mm</td><td><span class="chip ok">Match</span></td></tr>
-    <tr><td><a class="row-link" href="#fig-ray_differences">Rays at the image, ray by ray: position</a><span class="src">The rays that both programs trace and get through: 127 at 0, 87 at 2</span></td><td class="num">4.35e−14 mm</td><td class="num">1e−06 / 0.001 mm</td><td><span class="chip ok">Match</span></td></tr>
-    <tr><td><a class="row-link" href="#fig-ray_differences">Rays at the image, ray by ray: slope</a><span class="src">dx/dz and dy/dz</span></td><td class="num">4.04e−16</td><td class="num">1e−08 / 1e−05</td><td><span class="chip ok">Match</span></td></tr>
+    <tr><td><a class="row-link" href="#fig-ray_differences">Rays at the image, ray by ray: position</a><span class="src">The rays that both programs trace and get through: 27937 at 0, 19797 at 2</span></td><td class="num">1.11e−13 mm</td><td class="num">1e−06 / 0.001 mm</td><td><span class="chip ok">Match</span></td></tr>
+    <tr><td><a class="row-link" href="#fig-ray_differences">Rays at the image, ray by ray: slope</a><span class="src">dx/dz and dy/dz</span></td><td class="num">7.19e−16</td><td class="num">1e−08 / 1e−05</td><td><span class="chip ok">Match</span></td></tr>
     <tr><td><a class="row-link" href="#fig-stopped_rays">Share of the pupil&#x27;s rays that get through the apertures</a><span class="src">RayCrafter&#x27;s vignetting analysis against the range that Zemax&#x27;s rings of rays allow: at 0, RayCrafter 100.0 %, Zemax 100.0 to 100.0 % (27937 of 27937 rays through); at 2, RayCrafter 71.0 %, Zemax 70.7 to 71.3 % (19797 of 27937 rays through)</span></td><td class="num">0 % points</td><td class="num">0.5 / 2 % points</td><td><span class="chip ok">Match</span></td></tr>
     <tr><td><a class="row-link" href="#fig-ray_differences">Chief ray at the image, every field</a></td><td class="num">3.2e−14 mm</td><td class="num">1e−06 / 0.001 mm</td><td><span class="chip ok">Match</span></td></tr>
-    <tr><td><a class="row-link" href="#fig-stopped_rays">Rays stopped by apertures and mirrors</a><span class="src">Of the pupil points both trace, Zemax / RayCrafter stop: 40 / 40 of 127. Counted are points stopped by one program and not the other</span></td><td class="num">0 %</td><td class="num">0 / 1 %</td><td><span class="chip ok">Match</span></td></tr>
+    <tr><td><a class="row-link" href="#fig-stopped_rays">Rays stopped by apertures and mirrors</a><span class="src">Of the pupil points both trace, Zemax / RayCrafter stop: 8140 / 8140 of 27937. Counted are points stopped by one program and not the other</span></td><td class="num">0 %</td><td class="num">0 / 1 %</td><td><span class="chip ok">Match</span></td></tr>
     <tr><td><a class="row-link" href="#numbers">Focal length and f-number</a><span class="src">Compares Zemax&#x27;s image-space F/# with RayCrafter&#x27;s f-number, which is the focal length over the diameter of the beam that gets through; for an unclipped beam that is the same quantity, so the two agree to rounding (they differ only where a rim clips the beam, as on clipped_negative_lens, where it is recorded, not scored)</span></td><td class="num">4.44e−14 %</td><td class="num">0.0001 / 0.1 %</td><td><span class="chip ok">Match</span></td></tr>
     <tr><td><a class="row-link" href="#fig-rms_vs_field">RMS spot radius, fields with no ray stopped</a><span class="src">Zemax by Gaussian quadrature, RayCrafter from its spot diagram</span></td><td class="num">0 %</td><td class="num">0.1 / 2 %</td><td><span class="chip ok">Match</span></td></tr>
     <tr><td><a class="row-link" href="#fig-rms_vs_field">RMS spot radius, fields with rays stopped, against Zemax&#x27;s own rays</a><span class="src">Zemax&#x27;s RMS operand counts the stopped rays too, so its rays that get through are used, and RayCrafter&#x27;s rays are launched at the same pupil points. field 2: Zemax&#x27;s rays 52.53, RayCrafter 52.53 (launched at Zemax&#x27;s pupil points; 0 points through in one program only), RayCrafter&#x27;s spot diagram 50.94, Zemax&#x27;s operand 85.58, RayCrafter&#x27;s own rays summed finely 52.54 um</span></td><td class="num">1.44e−13 %</td><td class="num">1 / 2 %</td><td><span class="chip ok">Match</span></td></tr>
     <tr><td><a class="row-link" href="#fig-ray_differences">Ray fans, tangential and sagittal</a></td><td class="num">6.04e−14 mm</td><td class="num">1e−06 / 0.001 mm</td><td><span class="chip ok">Match</span></td></tr>
     <tr><td><a class="row-link" href="#fig-rms_vs_field">RMS spot against focus, fields with no ray stopped</a><span class="src">Where the two ranges overlap</span></td><td class="num">0.02802 % of the largest</td><td class="num">0.1 / 2 % of the largest</td><td><span class="chip ok">Match</span></td></tr>
     <tr><td><a class="row-link" href="#fig-wavefront_vs_field">RMS wavefront, fields with rays stopped, against Zemax&#x27;s Wavefront Map</a><span class="src">At fields 2, where Zemax&#x27;s apertures stop rays, Zemax&#x27;s Wavefront Map (piston and tilt removed) of the rays that get through: its RMS operand counts the stopped rays too (evaluation #72)</span></td><td class="num">0.006129 waves</td><td class="num">0.001 / 0.01 waves, or 1 % of Zemax&#x27;s if larger, to fail</td><td><span class="chip warn">Partial</span></td></tr>
-    <tr><td><a class="row-link" href="#fig-wavefront_vs_field">Strehl ratio, fields where Zemax&#x27;s Huygens PSF is consistent</a><span class="src">RayCrafter&#x27;s Strehl ratio on the pixel grid of Zemax&#x27;s Huygens PSF, as Zemax reads its own (its largest pixel); Zemax&#x27;s prints three decimals.</span></td><td class="num">0.00016</td><td class="num">0.005 / 0.02</td><td><span class="chip ok">Match</span></td></tr>
-    <tr><td><a class="row-link" href="#fig-mtf_field_1">MTF (one wavelength), every field</a><span class="src">At RayCrafter&#x27;s own frequencies.</span></td><td class="num">0.01228</td><td class="num">0.005 / 0.02</td><td><span class="chip warn">Partial</span></td></tr>
+    <tr><td><a class="row-link" href="#fig-wavefront_vs_field">Strehl ratio, fields where Zemax&#x27;s Huygens PSF is consistent</a><span class="src">RayCrafter&#x27;s Strehl ratio on the pixel grid of Zemax&#x27;s Huygens PSF, as Zemax reads its own (its largest pixel); Zemax&#x27;s prints three decimals.</span></td><td class="num">0.000176</td><td class="num">0.005 / 0.02</td><td><span class="chip ok">Match</span></td></tr>
+    <tr><td><a class="row-link" href="#fig-mtf_field_1">MTF (one wavelength), every field</a><span class="src">At RayCrafter&#x27;s own frequencies.</span></td><td class="num">0.0101</td><td class="num">0.005 / 0.02</td><td><span class="chip warn">Partial</span></td></tr>
     <tr><td><a class="row-link" href="#fig-mtf_field_1">MTF (one wavelength), cutoff frequency, every field</a><span class="src">Of the fields where Zemax&#x27;s table reaches beyond the cutoff. Cycles/mm, RayCrafter then Zemax: 85 and 84; 86 and 86</span></td><td class="num">0.831 %</td><td class="num">2 / 5 %</td><td><span class="chip ok">Match</span></td></tr>
-    <tr><td><a class="row-link" href="#fig-colour_mtf_field_1">MTF (all wavelengths), every field</a><span class="src">At RayCrafter&#x27;s own frequencies.</span></td><td class="num">0.01228</td><td class="num">0.005 / 0.02</td><td><span class="chip warn">Partial</span></td></tr>
+    <tr><td><a class="row-link" href="#fig-colour_mtf_field_1">MTF (all wavelengths), every field</a><span class="src">At RayCrafter&#x27;s own frequencies.</span></td><td class="num">0.0101</td><td class="num">0.005 / 0.02</td><td><span class="chip warn">Partial</span></td></tr>
     <tr><td><a class="row-link" href="#fig-colour_mtf_field_1">MTF (all wavelengths), cutoff frequency, every field</a><span class="src">Of the fields where Zemax&#x27;s table reaches beyond the cutoff. Cycles/mm, RayCrafter then Zemax: 85 and 84; 86 and 86</span></td><td class="num">0.831 %</td><td class="num">2 / 5 %</td><td><span class="chip ok">Match</span></td></tr>
     <tr><td><a class="row-link" href="#fig-distortion">Grid distortion, largest</a><span class="src">Zemax 4.316 %</span></td><td class="num">3.12e−05 percentage points</td><td class="num">0.005 / 0.05 percentage points</td><td><span class="chip ok">Match</span></td></tr>
     <tr><td><a class="row-link" href="#fig-distortion">Distortion, f-tan</a><span class="src">At the largest field: Zemax 4.316 %, RayCrafter 4.316 %</span></td><td class="num">4.82e−08 percentage points</td><td class="num">0.005 / 0.05 percentage points</td><td><span class="chip ok">Match</span></td></tr>
@@ -108,7 +108,7 @@
     <tr><td><a class="row-link" href="#fig-field_curvature">Field curvature</a><span class="src">RayCrafter takes the best focus of a whole fan, Zemax that of rays near the chief ray, so they differ with spherical aberration. Where rays are stopped, RayCrafter&#x27;s fan loses them; Zemax&#x27;s rays near the chief ray do not see apertures</span></td><td class="num">0.002344 mm</td><td class="num">0.01 / 0.1 mm</td><td><span class="chip ok">Match</span></td></tr>
   </tbody></table></div>
   </details>
-  <div class="callout info"><strong class="h">Not compared</strong><p><strong>RMS spot against field</strong>: Some rays are stopped, and Zemax&#x27;s RMS operands count them all the same, so there is no number of Zemax&#x27;s to compare with</p><p><strong>RMS wavefront against field</strong>: Some rays are stopped, and Zemax&#x27;s RMS operands count them all the same, so there is no number of Zemax&#x27;s to compare with</p><p><strong>Strehl ratio, fields where Zemax&#x27;s Huygens PSF disagrees with its own wavefront map</strong>: Zemax reports a positive exit pupil position, and its Huygens PSF is reproduced by RayCrafter&#x27;s summed over the reference sphere of the opposite sign to the one of Zemax&#x27;s own wavefront map; the whole explanation, with the numbers, is in the section “Strehl ratio: Zemax&#x27;s Huygens PSF disagrees with Zemax&#x27;s own wavefront map” (https://github.com/raycrafter-optical-design/evaluation/issues/84). at 2 deg: Zemax 0.077, RayCrafter 0.090, Zemax&#x27;s own wavefront map 0.091</p></div>
+  <div class="callout info"><strong class="h">Not compared</strong><p><strong>RMS spot against field</strong>: Some rays are stopped, and Zemax&#x27;s RMS operands count them all the same, so there is no number of Zemax&#x27;s to compare with</p><p><strong>RMS wavefront against field</strong>: Some rays are stopped, and Zemax&#x27;s RMS operands count them all the same, so there is no number of Zemax&#x27;s to compare with</p><p><strong>Strehl ratio, fields where Zemax&#x27;s Huygens PSF disagrees with its own wavefront map</strong>: Zemax reports a positive exit pupil position, and its Huygens PSF is reproduced by RayCrafter&#x27;s summed over the reference sphere of the opposite sign to the one of Zemax&#x27;s own wavefront map; the whole explanation, with the numbers, is in the section “Strehl ratio: Zemax&#x27;s Huygens PSF disagrees with Zemax&#x27;s own wavefront map” (https://github.com/raycrafter-optical-design/evaluation/issues/84). at 2 deg: Zemax 0.077, RayCrafter 0.088, Zemax&#x27;s own wavefront map 0.091</p></div>
 </section>
 
 <section id="strehl-not-comparable">
@@ -118,7 +118,7 @@
   image of a different wavefront from the one in its own Wavefront Map, and the Strehl ratio it
   prints is not that of the wavefront it reports. RayCrafter's Strehl ratio is computed from the
   wavefront Zemax's map shows, summed over the reference sphere of the sign that map and Zemax's
-  OPD use (it differs from Zemax's wavefront map by 0.001 at 2 deg, Zemax's FFT PSF by 0.001 at 2 deg). So the two Strehl ratios cannot be compared at these
+  OPD use (it differs from Zemax's wavefront map by 0.003 at 2 deg, Zemax's FFT PSF by 0.002 at 2 deg). So the two Strehl ratios cannot be compared at these
   fields. This is an
   inconsistency inside Zemax's output; we do not claim to know that Zemax's code is wrong.
   Decision of the project's owner, <a href="https://github.com/raycrafter-optical-design/evaluation/issues/84">evaluation #84</a>: the page must say
@@ -140,7 +140,7 @@
   <th class="num">Grid difference, sphere as it is</th>
   <th class="num">Grid difference, sphere reversed</th></tr></thead>
   <tbody>
-    <tr><td>2 deg</td><td class="num">39.06</td><td class="num">0.077</td><td class="num">0.090</td><td class="num">0.0913</td><td class="num">0.0906</td><td class="num">0.0353</td><td class="num">0.0033</td></tr>
+    <tr><td>2 deg</td><td class="num">39.06</td><td class="num">0.077</td><td class="num">0.088</td><td class="num">0.0913</td><td class="num">0.0906</td><td class="num">0.0348</td><td class="num">0.0038</td></tr>
   </tbody></table></div>
   <p><strong>Same wavefront, a different Strehl ratio.</strong> Zemax's Wavefront Map is the same, to 1e-6 waves, in these designs, and the Huygens Strehl ratio is not:</p>
   <ul><li>2 deg: <strong>fold_one_up</strong> has the same wavefront map, and Zemax's Huygens Strehl ratio 0.077, with its exit pupil position at +39.06 mm.</li><li>2 deg: <strong>fold_out_of_plane</strong> has the same wavefront map, and Zemax's Huygens Strehl ratio 0.089, with its exit pupil position at -39.06 mm.</li><li>2 deg: <strong>fold_periscope</strong> has the same wavefront map, and Zemax's Huygens Strehl ratio 0.089, with its exit pupil position at -39.06 mm.</li></ul>
@@ -201,6 +201,7 @@
   </div>
 </section>
 
+
 <section id="numbers">
   <h2>The numbers behind the rows</h2>
   <p>For the rows that have no plot of their own. Zemax's values are from our own run;
@@ -220,8 +221,8 @@
   <th class="num">Worst ray position difference (mm)</th>
   <th class="num">Worst ray slope difference</th></tr></thead>
   <tbody>
-      <tr><td class="num">0°</td><td class="num">0</td><td class="num">0</td><td class="num">100</td><td class="num">100</td><td class="num">0.001932</td><td class="num">0.001932</td><td class="num">0.991</td><td class="num">0.9912</td><td class="num">3.685e-14</td><td class="num">2.571e-16</td></tr>
-      <tr><td class="num">2°</td><td class="num">-3.074</td><td class="num">-3.074</td><td class="num">71.01</td><td class="num">71</td><td class="num">0.08558</td><td class="num">0.05094</td><td class="num">0.077</td><td class="num">0.08999</td><td class="num">4.347e-14</td><td class="num">4.039e-16</td></tr>
+      <tr><td class="num">0°</td><td class="num">0</td><td class="num">0</td><td class="num">100</td><td class="num">100</td><td class="num">0.001932</td><td class="num">0.001932</td><td class="num">0.991</td><td class="num">0.9912</td><td class="num">5.397e-14</td><td class="num">4.598e-16</td></tr>
+      <tr><td class="num">2°</td><td class="num">-3.074</td><td class="num">-3.074</td><td class="num">71.01</td><td class="num">71</td><td class="num">0.08558</td><td class="num">0.05094</td><td class="num">0.077</td><td class="num">0.08818</td><td class="num">1.109e-13</td><td class="num">7.192e-16</td></tr>
   </tbody></table></div>
 </section>
 
