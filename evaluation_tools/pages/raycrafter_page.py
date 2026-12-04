@@ -65,7 +65,7 @@ AFOCAL_RAYS = (
     " on to the image plane."
 )
 SPOTS_CAPTION = (
-    "Spot diagrams about the chief ray: Zemax's rays (open circles) and RayCrafter's (dots)."
+    "Spot diagrams about the chief ray: Zemax's rays (red dots) and RayCrafter's (blue dots)."
 )
 RAY_DIFFERENCES_CAPTION = (
     "The rays both programs trace: worst difference at the image, against field."
@@ -896,7 +896,7 @@ def figures_html(figures: dict[str, str], field_labels: list[str]) -> str:
 def rays_html(results: dict) -> str:
     """The section on the rays: paired one by one, or for a stopped-down design only shown."""
     figures = results["figs"]
-    spots = figure_html("raycrafter_analysis", figures["spots"], SPOTS_CAPTION)
+    spots = figure_html("raycrafter_analysis", figures["spots"], SPOTS_CAPTION, wide=True)
     if "cut_beam" in results:
         ours = (
             "RayCrafter fits its pattern to the opening when few of its rays get through"

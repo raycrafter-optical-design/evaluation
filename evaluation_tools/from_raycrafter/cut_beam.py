@@ -23,7 +23,6 @@ import numpy as np
 from evaluation_tools.designs import load_json
 from evaluation_tools.from_raycrafter.compare_zemax import (
     OUTPUT,
-    ZEMAX,
     Comparison,
     compare_prescription,
     directions_before_image,
@@ -34,7 +33,7 @@ from evaluation_tools.from_raycrafter.compare_zemax import (
 )
 from evaluation_tools.from_zemax import zemax_reference as zemax
 from evaluation_tools.from_zemax.zemax_settings import FLOAT_BY_STOP
-from evaluation_tools.plot_style import RAYCRAFTER_MARKS
+from evaluation_tools.plot_style import RAYCRAFTER_SPOT_MARKS, ZEMAX_SPOT_MARKS
 from evaluation_tools.versions import versions
 
 SETTINGS_KEY = "cut_beam"
@@ -258,17 +257,17 @@ class CutBeamComparison(Comparison):
         x, y = rays_on_image({name: values[through] for name, values in rays.items()})
         spot = self.bench.spots()[0]
         spots, axes = plt.subplots(figsize=(4.5, 4.5))
-        axes.plot(1000 * x, 1000 * y, **{**ZEMAX, "ms": 4, "mew": 0.9}, label="Zemax")
+        axes.plot(1000 * x, 1000 * y, **ZEMAX_SPOT_MARKS, label="Zemax")
         axes.plot(
             1000 * spot.drawn_position_x,
             1000 * spot.drawn_position_y,
-            **{**RAYCRAFTER_MARKS, "ms": 3},
+            **RAYCRAFTER_SPOT_MARKS,
             label="RayCrafter",
         )
         axes.set_xlabel("x (µm)")
         axes.set_ylabel("y (µm)")
         axes.set_aspect("equal", adjustable="datalim")
-        axes.legend(fontsize=8)
+        axes.legend(fontsize=8, markerscale=2.5)
         spots.tight_layout()
         saved = {}
         figures = [("layout", self.bench.plot("ray_diagram")), ("spots", spots)]

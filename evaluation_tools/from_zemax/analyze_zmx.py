@@ -36,7 +36,7 @@ from evaluation_tools.from_zemax.load_system import load
 from evaluation_tools.from_zemax.optiland_output import image_na, local_xy, save, to_np
 from evaluation_tools.from_zemax.zemax_glass import ignored_surfaces, zmx_text
 from evaluation_tools.from_zemax.zemax_text import configuration_values, galvo_surface_index
-from evaluation_tools.plot_style import OPTILAND_COLOUR, ZEMAX_COLOUR
+from evaluation_tools.plot_style import OPTILAND_COLOUR, OPTILAND_SPOT_MARKS, ZEMAX_COLOUR
 
 SD_TOLERANCE = 0.005  # relative; a match
 SD_PARTIAL = 1.05  # largest ratio still counted as partial
@@ -215,17 +215,23 @@ def spot_figure(
         ax.axis("off")
     for ax, (label, (x, y, rms_um)) in zip(axes.ravel(), centred.items()):
         ax.axis("on")
-        ax.scatter(x, y, s=4, color=OPTILAND_COLOUR, marker="^")
+        ax.plot(x, y, **OPTILAND_SPOT_MARKS, label="Optiland")
         ax.add_patch(plt.Circle((0, 0), radius_um, fill=False, ls="--", color="k", lw=0.8))
         ax.set_xlim(-extent, extent)
         ax.set_ylim(-extent, extent)
         ax.set_aspect("equal")
         ax.set_title(f"{label}\nRMS {rms_um:.3g} µm", fontsize=8)
         ax.tick_params(labelsize=6)
+    fig.legend(
+        *axes.ravel()[0].get_legend_handles_labels(),
+        loc="lower center",
+        fontsize=8,
+        markerscale=2.5,
+    )
     fig.suptitle(
         f"{title} (dashed circle: {reference['label']} {radius_um:.4g} µm; axes in µm)", fontsize=9
     )
-    fig.tight_layout()
+    fig.tight_layout(rect=(0, 0.4 / (2.7 * rows), 1, 1))  # room for the legend
     results["figs"][name] = save(fig, name)
 
 

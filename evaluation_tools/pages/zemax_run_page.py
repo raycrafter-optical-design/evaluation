@@ -70,11 +70,16 @@ def verdict_table_of(rows: list[dict], tool: str = "raycrafter") -> str:
     )
 
 
-def figure_html(folder: str, path: str, caption: str) -> str:
-    """One figure on a white plate; the caption says what is drawn."""
+def figure_html(folder: str, path: str, caption: str, wide: bool = False) -> str:
+    """One figure on a white plate; the caption says what is drawn.
+
+    A ``wide`` figure (the spot comparison) is 50% wider than one of a pair, see ``style.css``.
+    """
     stem = Path(path).stem
+    wide_class = ' class="wide"' if wide else ""
     return (
-        f'  <figure id="fig-{html.escape(stem)}"><div class="plate"><img src="../{folder}/{html.escape(path)}" '
+        f'  <figure id="fig-{html.escape(stem)}"{wide_class}><div class="plate">'
+        f'<img src="../{folder}/{html.escape(path)}" '
         f'alt="{html.escape(caption)}"></div><figcaption>{html.escape(caption)}</figcaption></figure>'
     )
 
@@ -97,8 +102,9 @@ def optiland_figures_html(figures: dict[str, str]) -> str:
             figure_html(
                 folder,
                 figures["galvo_spots"],
-                "Spot diagrams about their centroids: Zemax above, Optiland below. Same rays, "
-                "so the RMS here counts every ray alike.",
+                "Spot diagrams about their centroids: Zemax (red dots) above, Optiland (amber dots) "
+                "below. Same rays, so the RMS here counts every ray alike.",
+                wide=True,
             ),
             "</section>",
         ]
