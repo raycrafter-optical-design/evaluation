@@ -10,7 +10,15 @@ import math
 
 from evaluation_tools.differences import largest
 from evaluation_tools.pages import tolerances
-from evaluation_tools.pages.rows import failed, largest_of, number, row, spot_row, wavefront_row
+from evaluation_tools.pages.rows import (
+    WAVEFRONT_MAP_PLANE_NOTE,
+    failed,
+    largest_of,
+    number,
+    row,
+    spot_row,
+    wavefront_row,
+)
 
 HEIGHTS_AS_DEGREES = "Fields given as heights in mm are taken as degrees (issue 27)"
 
@@ -165,7 +173,8 @@ def wavefront_map_rows(sweep: dict) -> list[dict]:
         f"({sweep['psf_declined_rms_given']}) and Zemax made neither, so the RMS is compared "
         "with Zemax's Wavefront Map (piston and tilt removed) at "
         + ", ".join(f"{field[f'field_{unit}']:g}" for field in mapped)
-        + f" {unit}"
+        + f" {unit}. "
+        + WAVEFRONT_MAP_PLANE_NOTE
     )
     return [
         wavefront_row(
@@ -198,6 +207,7 @@ def note_listing_angles(rows: list[dict], angles: list[dict]) -> None:
             f"the light that gets through, as RayCrafter does, where its RMS operand counts the "
             f"stopped rays too (evaluation #70). Compared at {compared} of {len(angles)} angles: "
             "Zemax makes it only at the detailed ones"
+            + (". " + WAVEFRONT_MAP_PLANE_NOTE if key == "rms_wavefront_waves" else "")
         )
         for verdict in rows:
             if verdict["label"].endswith(f": {word}"):

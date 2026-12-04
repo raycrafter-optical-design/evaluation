@@ -50,6 +50,10 @@ def row(label: str, difference: float, tolerance: Tolerance, note: str = "") -> 
     }
 
 
+WAVEFRONT_MAP_PLANE_NOTE = (
+    "The evaluation fits a plane over the pupil to Zemax's map (piston and tilt, in Zemax's "
+    "pupil coordinates and Zernike convention) and takes it out; this is not Zemax's RMS operand"
+)
 F_NUMBER_NOTE = (
     "f-number: Partial where it differs from Zemax's by under "
     f"{tolerances.F_NUMBER_ABSOLUTE_PARTIAL:g}, a gross statistic (Rob's decision, 2026-12-03)"

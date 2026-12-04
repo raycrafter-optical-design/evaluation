@@ -39,6 +39,7 @@ from evaluation_tools.pages.raycrafter_sections import (
     zemax_layouts_html,
 )
 from evaluation_tools.pages.rows import (
+    WAVEFRONT_MAP_PLANE_NOTE,
     failed,
     first_order_row,
     largest_of,
@@ -60,7 +61,7 @@ OPERANDS_IGNORE_APERTURES = (
 WAVEFRONT_MAP_NOTE = (
     "At fields {fields}, where Zemax's apertures stop rays, Zemax's Wavefront Map (piston and "
     "tilt removed) of the rays that get through: its RMS operand counts the stopped rays too "
-    "(evaluation #72)"
+    "(evaluation #72). " + WAVEFRONT_MAP_PLANE_NOTE
 )
 AFOCAL_RAYS = (
     " With Afocal Image Space ticked Zemax's trace ends on the exit pupil, so its rays are carried"

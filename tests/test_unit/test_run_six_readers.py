@@ -24,9 +24,22 @@ def test_keplerian_extra_fields_are_the_two_angles_with_their_rays():
     assert stopped(extras[0]["rays"]) == 0
 
 
-def test_us005899585_extra_fields_are_the_heights_16_to_21_mm():
+def test_us005899585_extra_fields_are_the_heights_7p4_to_13p9_mm():
+    """Run 7: 15 to 27 degrees, where Zemax begins to stop rays (none at 8.0 mm, five at 8.3)."""
     extras = read_extra_fields(US)
-    assert [extra["field"] for extra in extras] == [16.0, 17.0, 18.0, 19.0, 20.0, 21.0]
+    assert [extra["field"] for extra in extras] == [
+        7.4,
+        7.7,
+        8.0,
+        8.3,
+        8.6,
+        8.9,
+        9.5,
+        10.5,
+        12.2,
+        13.9,
+    ]
+    assert [stopped(extra["rays"]) for extra in extras][:5] == [0, 0, 0, 5, 7]
 
 
 def test_a_folder_without_extra_fields_gives_none():

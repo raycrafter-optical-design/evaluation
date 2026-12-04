@@ -118,7 +118,7 @@
 <section id="verdict-raycrafter">
   <h2>RayCrafter against Zemax</h2>
   <div class="callout warn"><strong class="h">This is RayCrafter's development branch</strong>
-  <p>Tested at commit <a href="https://github.com/raycrafter-optical-design/raycrafter/commit/33785fbc4adbcd848a2175610a32f2bbe0e3b71b">33785fbc</a> of <code>dev</code>, not the release on PyPI.</p></div>
+  <p>Tested at commit <a href="https://github.com/raycrafter-optical-design/raycrafter/commit/5ecb2efda7f1c6ef7b6a72fac061fb37b540c36f">5ecb2efd</a> of <code>dev</code>, not the release on PyPI.</p></div>
 
   <p>The rows below are on a system with a flat image.</p>
   <div class="tally"><div><b style="color:var(--ok)">8</b><span>matching</span></div><div><b style="color:var(--warn)">0</b><span>partial</span></div><div><b style="color:var(--bad)">3</b><span>failing</span></div></div>
@@ -136,7 +136,7 @@
   <tbody>
     <tr><td><a class="row-link" href="#verdict-optiland">Focal length and f-number</a></td><td class="num">5.55e−14 %</td><td class="num">0.0001 / 0.1 %</td><td><span class="chip ok">Match</span></td></tr>
     <tr><td><a class="row-link" href="#spots">Chief ray at the image, every field</a><span class="src">Fields where both programs block the chief ray are left out</span></td><td class="num">3.5e−15 mm</td><td class="num">1e−06 / 0.001 mm</td><td><span class="chip ok">Match</span></td></tr>
-    <tr><td><a class="row-link" href="#verdict-optiland">Ray fan (tangential), every field</a><span class="src">Fields where no ray gets through are left out</span></td><td class="num">5.27e−15 mm</td><td class="num">1e−06 / 0.001 mm</td><td><span class="chip ok">Match</span></td></tr>
+    <tr><td><a class="row-link" href="#verdict-optiland">Ray fan (tangential), every field</a><span class="src">Fields where no ray gets through are left out</span></td><td class="num">7.05e−15 mm</td><td class="num">1e−06 / 0.001 mm</td><td><span class="chip ok">Match</span></td></tr>
     <tr><td><a class="row-link" href="#verdict-optiland">Ray fan: pupil points with a ray in one program only, every field</a><span class="src">Light that one program lets through and the other stops: vignetting that differs. Zemax draws a tangential fan point only if the ray one step lower in the pupil also gets through, so its window really starts one to two steps below its first point and ends up to one step above its last; a point where the edge may be is undecided and not counted (raycrafter #258); the sagittal fan is not compared (no vignetted sagittal reference to show Zemax does the same)</span></td><td class="num">0 %</td><td class="num">0 / 1 %</td><td><span class="chip ok">Match</span></td></tr>
     <tr><td><a class="row-link" href="#fig-wavefront_vs_field">RMS wavefront against field</a><span class="src">Every wavelength</span></td><td class="num">0.01854 waves</td><td class="num">0.001 / 0.01 waves, or 1 % of Zemax&#x27;s if larger, to fail</td><td><span class="chip bad">Fail</span></td></tr>
     <tr><td><a class="row-link" href="#fig-wavefront_vs_field">Strehl ratio, every field</a><span class="src">RayCrafter&#x27;s Strehl ratio on the pixel grid of Zemax&#x27;s Huygens PSF, as Zemax reads its own (its largest pixel); Zemax&#x27;s prints three decimals. RayCrafter&#x27;s PSF weights each ray by sqrt(J), J being how far its part of the pupil spreads over direction cosine, so that energy is conserved (raycrafter #236); Zemax&#x27;s Huygens PSF gives every ray the same amplitude. With every ray at the same amplitude RayCrafter&#x27;s Strehl ratio is 0.8461 at 6.5 deg (0.0031 from Zemax&#x27;s 0.843, against 0.0117 as it is); 0.7995 at 7 deg (0.0065 from Zemax&#x27;s 0.793, against 0.0179 as it is); 0.3705 at 10 deg (0.0425 from Zemax&#x27;s 0.328, against 0.0761 as it is). The row scores RayCrafter as it is</span></td><td class="num">0.07613</td><td class="num">0.005 / 0.02</td><td><span class="chip bad">Fail</span></td></tr>
@@ -488,7 +488,7 @@ uv run python -m evaluation_tools.build_summary                # regenerates all
   <p><code>load_system.py</code> holds the thin-lens patch and the unfolding step. <code>analyze_smod45.py</code> runs every Optiland analysis, <code>analyze_raycrafter.py</code> asks RayCrafter (pinned in <code>pyproject.toml</code>) for its numbers, and <code>build_summary.py</code> writes this page.</p>
 </section>
 
-<footer>Generated 2026-12-04. Optiland 0.6.3; RayCrafter 0.0.9.dev146+g33785fbc4 (commit 33785fbc4a, with Optiland 0.6.3). Zemax values come from the exported plots in <code>Authors_reference_output/</code>.</footer>
+<footer>Generated 2026-12-04. Optiland 0.6.3; RayCrafter 0.0.9.dev164+g5ecb2efda (commit 5ecb2efda7, with Optiland 0.6.3). Zemax values come from the exported plots in <code>Authors_reference_output/</code>.</footer>
 </main>
 </div>
 
