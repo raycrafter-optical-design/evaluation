@@ -68,6 +68,8 @@ evaluation_tools/
   strehl_plot.py           Strehl ratio against field with each of Zemax's own numbers (Huygens PSF, Wavefront Map,
                            FFT PSF peak), the band between them, and RayCrafter's; drawn only where they differ
                            by more than the fail limit
+  psf_plot.py              RayCrafter's PSF against Zemax's Huygens PSF: a section along y through each peak, scaled to
+                           it, with the peak's offset and width; shown, not scored
   zemax_spread.py          where Zemax's own two MTFs (and Strehl numbers) differ, and where RayCrafter sits against
                            the band: the numbers the plots, notes and the page box use (no verdicts, no tolerances)
   reference_guard.py       pre-commit hook: Zemax reference output is only ever added to
@@ -93,6 +95,7 @@ evaluation_tools/
     pupil_share.py           the share of a hexapolar pupil that gets through, with the range its
                              rings allow (evaluation #59)
     compare_optiland.py, compare_raycrafter.py   each tool against that run
+    psf_sections.py          RayCrafter's PSF on Zemax's Huygens pixel grid, field by field, for psf_plot.py
     compare_optiland_wavefront.py, compare_optiland_afocal.py   Optiland's wavefront, PSF and
                              MTF, and its plane reference against Zemax's afocal image space
   from_raycrafter/         designs made in RayCrafter:
@@ -125,6 +128,7 @@ evaluation_tools/
                            opd_probe_rows.py (the ideal-lens probe's rows),
                            footprint_section.py (the footprint diagram's rows and figures),
                            raycrafter_curved.py (RayCrafter failing on a curved image),
+                           psf_caption.py (the words under RayCrafter's PSF figure, and the link from Optiland's),
                            raycrafter_page.py, raycrafter_sections.py, cut_beam_rows.py,
                            row_links.py (each verdict row's label links to the plot or table it comes from),
                            zemax_spread.py (the "Zemax disagrees with itself" box under a page's lede, its section

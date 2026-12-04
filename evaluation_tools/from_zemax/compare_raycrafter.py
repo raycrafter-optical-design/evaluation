@@ -63,6 +63,7 @@ from evaluation_tools.from_zemax.image_height_angles import (
     stopped_at_pupil_points,
 )
 from evaluation_tools.from_zemax.make_zemax_reference import FIELD_SCAN_POINTS
+from evaluation_tools.from_zemax.psf_sections import FieldToDraw, psf_section_results
 from evaluation_tools.from_zemax.pupil_share import pupil_share
 from evaluation_tools.mtf_plot import plot_zemax_mtf
 from evaluation_tools.plot_style import RAYCRAFTER_COLOUR, ZEMAX_MARKS
@@ -1280,6 +1281,37 @@ def overlay_figures(
     return figures
 
 
+def psf_section_figures(
+    bench: Bench, design_dir: Path, output: Path, system: str, prefix: str = ""
+) -> tuple[dict[str, str], list[dict]]:
+    """RayCrafter's PSF against Zemax's Huygens PSF at the fields Zemax made one for: the figure
+    and the numbers behind it (``psf_sections.psf_section_results``)."""
+    folder = zemax.reference_folder(design_dir) / system
+    numbers = zemax.read_table(folder / "fields.csv")
+    unit = zemax.field_unit(numbers)
+    fields, angles = beam_angles_deg(folder)
+    to_draw = []
+    for number in range(len(numbers)):
+        details = zemax.field_folder(design_dir, system, float(fields[number]), unit)
+        if not (details / "huygens_psf_grid.csv").exists():
+            continue
+        # The nearest field, as in overlay_figures; on a tie the first (the primary wavelength).
+        index = min(
+            range(len(bench.fields)),
+            key=lambda k: (abs(bench.fields[k].angle_deg - angles[number]), k),
+        )
+        label = f"{fields[number]:g}{'°' if unit == 'deg' else ' mm'}"
+        to_draw.append(FieldToDraw(label, index, details))
+    figures, psf_numbers = psf_section_results(
+        bench,
+        to_draw,
+        f"{design_dir.name}: RayCrafter's PSF and Zemax's Huygens PSF, a section through the peak",
+        output,
+        prefix + "psf_section",
+    )
+    return figures, psf_numbers
+
+
 def micrometres_or_millimetres(axes: Any) -> float:
     """What to multiply a value in mm by, to draw it on these axes."""
     label = axes.get_ylabel()
@@ -1338,6 +1370,10 @@ def main(design_dir: Path) -> None:
         results[system_of(design_dir)] = compare_fields(bench, design_dir)
         results["figs"] = overlay_figures(bench, design_dir, output)
         sweep = results[system_of(design_dir)]
+        psf_figures, sweep["psf_sections"] = psf_section_figures(
+            bench, design_dir, output, system_of(design_dir)
+        )
+        results["figs"] |= psf_figures
         results["figs"] |= strehl_spread_figure(
             [
                 (field[f"field_{sweep['field_unit']}"], field["strehl"])
@@ -1354,6 +1390,10 @@ def main(design_dir: Path) -> None:
         results[curved] = compare_fields(bench, design_dir, curved)
         results[curved]["import_notes"] = curved_notes
         results["figs"] |= overlay_figures(bench, design_dir, output, curved, prefix="curved_")
+        psf_figures, results[curved]["psf_sections"] = psf_section_figures(
+            bench, design_dir, output, curved, "curved_"
+        )
+        results["figs"] |= psf_figures
     if (zemax.reference_folder(design_dir) / AUTHORED_GALVO_SYSTEM).exists():
         results |= authored_galvo_results(design_dir)
         if not results["import_notes"]:

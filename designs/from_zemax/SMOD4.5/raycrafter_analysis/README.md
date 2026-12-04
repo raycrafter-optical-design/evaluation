@@ -9,3 +9,5 @@ Regenerate with
 | File | What it is |
 |---|---|
 | `raycrafter_results.json` | Versions used, adjustments made, RayCrafter's import notes, the footprint numbers Zemax prints (`zemax_comparison`), and RMS wavefront and Strehl ratio against scan angle (`wavefront`) |
+| `zemax_comparison.json` | RayCrafter's numbers against Zemax's for the page's plots, with `psf_sections` (where RayCrafter's and Zemax's PSF peaks are, how wide, their Strehl ratios) |
+| `figs/psf_section.png` | RayCrafter's PSF against Zemax's Huygens PSF: a section through the peak at each field (not scored) |

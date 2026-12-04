@@ -15,7 +15,8 @@
   "field_curvature": "figs/field_curvature.png",
   "mtf_field_1": "figs/mtf_field_1.png",
   "mtf_field_2": "figs/mtf_field_2.png",
-  "mtf_field_3": "figs/mtf_field_3.png"
+  "mtf_field_3": "figs/mtf_field_3.png",
+  "psf_section": "figs/psf_section.png"
  },
  "own_fields": {
   "system": "own_fields",
@@ -277,6 +278,65 @@
     "worst_difference_mm": 7.933870375405327e-06,
     "worst_difference_from_axis_mm": 7.933870821263955e-06
    }
-  }
+  },
+  "psf_sections": [
+   {
+    "field": "0\u00b0",
+    "pixel_um": 1.0,
+    "zemax": {
+     "peak_offset_um": 0.0,
+     "fwhm_um": 12.740513613024612,
+     "strehl": 0.989113820222
+    },
+    "raycrafter": {
+     "peak_offset_um": 1.711632596154298e-14,
+     "fwhm_um": 12.659641925038342,
+     "strehl": 0.9888239724040301
+    },
+    "raycrafter_equal_amplitude": {
+     "peak_offset_um": -3.251374144420972e-14,
+     "fwhm_um": 12.6581273601571
+    },
+    "raycrafter_declined": null
+   },
+   {
+    "field": "5\u00b0",
+    "pixel_um": 1.0,
+    "zemax": {
+     "peak_offset_um": 2.719506415454067,
+     "fwhm_um": 12.788776414717402,
+     "strehl": 0.959920422196
+    },
+    "raycrafter": {
+     "peak_offset_um": 2.754703942732358,
+     "fwhm_um": 12.707280064277201,
+     "strehl": 0.9591393006424866
+    },
+    "raycrafter_equal_amplitude": {
+     "peak_offset_um": 2.7554426323997587,
+     "fwhm_um": 12.705865966593748
+    },
+    "raycrafter_declined": null
+   },
+   {
+    "field": "11\u00b0",
+    "pixel_um": 1.0,
+    "zemax": {
+     "peak_offset_um": 5.113968357775515,
+     "fwhm_um": 12.37811923222283,
+     "strehl": 0.851252545116
+    },
+    "raycrafter": {
+     "peak_offset_um": 5.182462603729701,
+     "fwhm_um": 12.30396876144814,
+     "strehl": 0.8474596434910485
+    },
+    "raycrafter_equal_amplitude": {
+     "peak_offset_um": 5.181753193945879,
+     "fwhm_um": 12.303718537829496
+    },
+    "raycrafter_declined": null
+   }
+  ]
  }
 }

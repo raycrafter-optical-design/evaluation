@@ -137,7 +137,7 @@
 <section id="optiland-own-fields">
   <h2>Optiland: the file's own fields</h2>
   <figure id="fig-zemax_own_fields_fields"><div class="plate"><img src="../optiland_analysis/figs/zemax_own_fields_fields.png" alt="Against field angle. Blue: from Optiland&#x27;s rays and OPD with Zemax&#x27;s meaning. Orange: Optiland&#x27;s own analysis as it comes, where it differs."></div><figcaption>Against field angle. Blue: from Optiland&#x27;s rays and OPD with Zemax&#x27;s meaning. Orange: Optiland&#x27;s own analysis as it comes, where it differs.</figcaption></figure>
-  <figure id="fig-zemax_own_fields_diffraction"><div class="plate"><img src="../optiland_analysis/figs/zemax_own_fields_diffraction.png" alt="MTF and a section of the Huygens PSF (scaled to its peak) at three fields."></div><figcaption>MTF and a section of the Huygens PSF (scaled to its peak) at three fields.</figcaption></figure>
+  <figure id="fig-zemax_own_fields_diffraction"><div class="plate"><img src="../optiland_analysis/figs/zemax_own_fields_diffraction.png" alt="Optiland only (not RayCrafter): MTF and a section of the Huygens PSF (scaled to its peak) at three fields."></div><figcaption>Optiland only (not RayCrafter): MTF and a section of Optiland&#x27;s Huygens PSF (scaled to its peak) at three fields, against Zemax&#x27;s. RayCrafter's PSF against the same Zemax PSF is in <a href="#fig-psf_section">its own figure</a>.</figcaption></figure>
 </section>
 
 <section id="raycrafter-plots">
@@ -157,6 +157,9 @@
   </div>
   <div class="pair">
   <figure id="fig-mtf_field_3"><div class="plate"><img src="../raycrafter_analysis/figs/mtf_field_3.png" alt="MTF (one wavelength), middle field."></div><figcaption>MTF (one wavelength), middle field.</figcaption></figure>
+  </div>
+  <div class="pair">
+  <figure id="fig-psf_section" class="wide"><div class="plate"><img src="../raycrafter_analysis/figs/psf_section.png" alt="RayCrafter&#x27;s PSF against Zemax&#x27;s Huygens PSF, a section through each peak."></div><figcaption>RayCrafter&#x27;s PSF against Zemax&#x27;s Huygens PSF: a section along y through each peak, scaled to its peak, in µm from the chief ray&#x27;s image. RayCrafter&#x27;s PSF is on Zemax&#x27;s own pixel grid (Bench.psf with pixel_um) and both are centred on the chief ray&#x27;s image (Zemax&#x27;s &quot;Center coordinates&quot; in the Huygens PSF header are its chief ray&#x27;s). The dashed line is RayCrafter with every ray at the same amplitude, as Zemax&#x27;s Huygens PSF sums them: it shows why RayCrafter&#x27;s own PSF, which weights the rays to conserve energy, can be a little wider; it is not a PSF a user gets. Peak positions agree to within 0.07 µm (a Zemax pixel is 1 µm) and the FWHM to within 0.6 % (0.6 % with equal amplitudes). Not scored: the Strehl ratio rows already score the height of the peak; position and width are shown for the eye.</figcaption></figure>
   </div>
 </section>
 

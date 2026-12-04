@@ -49,9 +49,14 @@ def verdict_html(rows: list[dict]) -> str:
 
 
 def section_html(
-    raycrafter: dict, rows: list[dict], table: str, figure_html: Callable[[str, str, str], str]
+    raycrafter: dict,
+    rows: list[dict],
+    table: str,
+    figure_html: Callable[[str, str, str], str],
+    psf_figure: str = "",
 ) -> str:
-    """The callout, the plots and the verdict table of the curved image."""
+    """The callout, the plots and the verdict table of the curved image; ``psf_figure`` is the
+    HTML of its PSF figure, drawn wide after the plots."""
     figures = "\n".join(
         figure_html("raycrafter_analysis", raycrafter["figs"][name], caption)
         for name, caption in FIGURES.items()
@@ -63,5 +68,7 @@ def section_html(
         f'  <div class="callout">{verdict_html(rows)} See the table below '
         f'(<a href="{ISSUE}">raycrafter #191</a>).{spot}</p></div>\n'
         '  <h3 id="curved-image">The image curved, as in the file</h3>\n'
-        f'  <div class="pair">\n{figures}\n  </div>\n{table}\n'
+        f'  <div class="pair">\n{figures}\n  </div>\n'
+        + (f'  <div class="pair">\n{psf_figure}\n  </div>\n' if psf_figure else "")
+        + f"{table}\n"
     )
