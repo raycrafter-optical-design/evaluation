@@ -702,7 +702,12 @@ def strehl_explanation(results: dict) -> str:
     ]
     unit = results["field_unit"]
     return strehl_explanation_html(
-        [entry["strehl"] for entry in chosen], field_names(chosen, unit), unit
+        [
+            {**entry["strehl"], "pupil_mapping_residual": entry.get("pupil_mapping_residual")}
+            for entry in chosen
+        ],
+        field_names(chosen, unit),
+        unit,
     )
 
 

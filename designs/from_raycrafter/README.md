@@ -36,6 +36,12 @@ uniform beam for contrast. For these, `zemax_analyses.md` gives RayCrafter's exp
 f = 12.5 mm lens at F/0.6 behind a spherically aberrated singlet, to see what path Zemax's
 Paraxial surface adds (OPD mode 1, and mode 0 set by `make_zemax_reference.py`).
 
+`fold_periscope_clipping_mirror` (added 2026-12-04, raycrafter #198) is `fold_periscope` with the
+second mirror replaced by the elliptical mirror of `fold_clipping_mirror`, at the same distance from
+the first lens. It clips the same 2 degree beam (RayCrafter's Strehl 0.2383, 0.4748 of the light
+through) with an even number of mirrors, so that Zemax's Huygens PSF has the sign of its own map;
+the run says whether RayCrafter's Huygens sum is right for a cut beam. Not yet run in Zemax.
+
 ```
 <name>/
   <name>.raycrafter        the design, as saved by RayCrafter

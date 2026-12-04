@@ -73,10 +73,12 @@ def trace_pupil(
     surface: int | str,
     wavelength: int | None = None,
     pupil: tuple[list[float], list[float]] | None = None,
+    opd_mode: str | None = None,
 ) -> list[dict[str, Any]]:
     """Trace a pupil grid of one field to a surface (its own axes), at the wavelength analysed
     unless another is given. The grid is the standard hexapolar one unless ``pupil`` (``px``,
-    ``py``) is given."""
+    ``py``) is given. The OPD is asked for at the image only, unless ``opd_mode`` (a zospy
+    ``opd_mode`` name) says otherwise."""
     from zospy.tools.batch_raytrace import BatchRayTraceNormUnpol
 
     px, py = pupil or hexapolar_pupil(run.settings["sampling"]["ray_rings"])
@@ -87,7 +89,7 @@ def trace_pupil(
         py=py,
         wavelength=run.wavelength if wavelength is None else wavelength,
         surface=surface,
-        opd_mode="CurrentAndChief" if surface == "Image" else "None",
+        opd_mode=opd_mode or ("CurrentAndChief" if surface == "Image" else "None"),
     ).run(run.oss)
     table = result.data
     rows = []
@@ -97,6 +99,81 @@ def trace_pupil(
             value = table[column].iloc[i]
             row[column] = plain(value.item() if hasattr(value, "item") else value)
         rows.append(row)
+    return rows
+
+
+PARAXIAL_SURFACE_COLUMNS = [
+    "px",
+    "py",
+    "X",
+    "Y",
+    "Z",
+    "L_before",
+    "M_before",
+    "N_before",
+    "L_after",
+    "M_after",
+    "N_after",
+    "opd_at_surface",
+    "path_before_mm",
+    "path_after_mm",
+    "ErrorCode",
+    "vignetteCode",
+]
+
+
+def rays_at_surface(
+    run: Run, hx: float, hy: float, surface: int, wavelength: int | None = None
+) -> list[dict[str, Any]]:
+    """Every ray of the standard pupil grid of one field at a surface, with the direction it
+    arrives with and the direction it leaves with, and the optical path up to the surface and
+    through it (raycrafter #233, the phase Zemax's Paraxial surface adds).
+
+    ``X``, ``Y``, ``Z`` are the ray's point on the surface (its own axes); ``L_before`` ... are
+    the direction cosines after the surface before it (the light arriving), ``L_after`` ... after
+    the surface itself. ``path_before_mm`` and ``path_after_mm`` are Zemax's own ``OPTH``
+    operand, the optical path from the object to each of the two surfaces, for the same pupil
+    point: the geometric part of their difference is the distance between the two points, and
+    what is left is the phase the surface adds. ``opd_at_surface`` is whatever the batch ray
+    trace gives as OPD at the surface (``opd_mode`` ``CurrentAndChief``): Zemax may give it only
+    at the image, and then it is not the phase and is kept only to show that.
+
+    Parameters
+    ----------
+    surface : int
+        The surface (a Paraxial one); the one before it must not be the object.
+    """
+    wave = run.wavelength if wavelength is None else wavelength
+    after = trace_pupil(run, hx, hy, surface, wavelength, opd_mode="CurrentAndChief")
+    before = trace_pupil(run, hx, hy, surface - 1, wavelength)
+    if len(after) != len(before):
+        raise RuntimeError(f"surface {surface}: {len(after)} rays after it, {len(before)} before")
+    rows = []
+    for ray_after, ray_before in zip(after, before):
+        path_before, path_after = (
+            run.operand("OPTH", at, wave, hx, hy, ray_after["px"], ray_after["py"])
+            for at in (surface - 1, surface)
+        )
+        rows.append(
+            {
+                "px": ray_after["px"],
+                "py": ray_after["py"],
+                "X": ray_after["X"],
+                "Y": ray_after["Y"],
+                "Z": ray_after["Z"],
+                "L_before": ray_before["L"],
+                "M_before": ray_before["M"],
+                "N_before": ray_before["N"],
+                "L_after": ray_after["L"],
+                "M_after": ray_after["M"],
+                "N_after": ray_after["N"],
+                "opd_at_surface": ray_after["opd"],
+                "path_before_mm": path_before,
+                "path_after_mm": path_after,
+                "ErrorCode": max(ray_after["ErrorCode"], ray_before["ErrorCode"]),
+                "vignetteCode": ray_after["vignetteCode"] or ray_before["vignetteCode"],
+            }
+        )
     return rows
 
 

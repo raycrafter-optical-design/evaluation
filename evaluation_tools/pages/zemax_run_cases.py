@@ -145,6 +145,38 @@ def raycrafter_refusal_rows(sweep: dict) -> list[dict]:
     return rows
 
 
+def wavefront_map_rows(sweep: dict) -> list[dict]:
+    """RMS wavefront at every field against the RMS of Zemax's Wavefront Map, for a design where
+    RayCrafter gives no PSF or Strehl ratio (an output far from focus, raycrafter #218) and
+    Zemax made none either: the RMS is all there is to compare, and the PSF's refusal is said.
+
+    A row only where ``compare_raycrafter`` recorded it (``psf_declined_rms_given``). Fields
+    where Zemax's rays are all stopped have no map and are left out.
+    """
+    if "psf_declined_rms_given" not in sweep:
+        return []
+    unit = sweep["field_unit"]
+    mapped = [field for field in sweep["fields"] if "rms_wavefront_map_waves" in field]
+    if not mapped:
+        return []
+    pairs = [field["rms_wavefront_map_waves"] for field in mapped]
+    note = (
+        "RayCrafter gives the RMS wavefront but no PSF or Strehl ratio "
+        f"({sweep['psf_declined_rms_given']}) and Zemax made neither, so the RMS is compared "
+        "with Zemax's Wavefront Map (piston and tilt removed) at "
+        + ", ".join(f"{field[f'field_{unit}']:g}" for field in mapped)
+        + f" {unit}"
+    )
+    return [
+        wavefront_row(
+            "RMS wavefront against Zemax's Wavefront Map, every field",
+            [pair["raycrafter"] for pair in pairs],
+            [pair["zemax"] for pair in pairs],
+            note,
+        )
+    ]
+
+
 def note_listing_angles(rows: list[dict], angles: list[dict]) -> None:
     """Say on the RMS rows of a galvo scan where Zemax's numbers come from, if they come from
     its Spot Diagram and Wavefront Map at each angle (``compare_raycrafter.with_apertures``).

@@ -581,6 +581,7 @@ def raycrafter_rows(results: dict, optiland: dict, system: str = "") -> list[dic
     optiland_fields = optiland[system]["fields"] if system in optiland else []
     rows += zemax_run_cases.raycrafter_refusal_rows(sweep)
     rows += raycrafter_spot_and_wavefront_rows(sweep, optiland_fields)
+    rows += zemax_run_cases.wavefront_map_rows(sweep)
     rows += raycrafter_diffraction_rows(sweep["fields"], sweep["field_unit"])
     if "distortion_worst_difference_percent" in sweep:
         rows += raycrafter_distortion_rows(sweep)

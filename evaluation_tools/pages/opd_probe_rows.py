@@ -31,18 +31,19 @@ def opd_probe_rows(probe: dict) -> list[dict]:
     fields = probe["fields"]
     check = probe["degree_check"]
     waves = _listed([field["zemax_opd_rms_waves"] for field in fields], 3)
-    degree = probe["polynomial_degree"]
-    other = {key: value for key, value in check.items() if int(key) != degree}
+    limit = probe["highest_polynomial_degree"]
     fit = "; ".join(
-        f"over all rays, with the polynomial RayCrafter fits to the arriving slopes at degree "
-        f"{key} instead of {degree} (a diagnostic, not what RayCrafter does): {_listed(values)}"
-        for key, values in other.items()
+        f"with the polynomial limited to degree {degree} instead of {limit} (a diagnostic, not "
+        f"what RayCrafter does), all rays {_listed(found['all_rays'])} and the tangential fan "
+        f"{_listed(found['tangential_fan'])}"
+        for degree, found in check.items()
     )
     base = (
         "RayCrafter's phase at Zemax's own pupil points (its phase is minus Zemax's opd, both "
         "about the chief ray), the root-mean-square difference over the rays that get through in "
-        f"waves, at each field in turn. Zemax's OPD over all rays is {waves} waves rms. Here, at "
-        f"degree {degree}: {{values}}. {fit[:1].upper() + fit[1:]}"
+        f"waves, at each field in turn. Zemax's OPD over all rays is {waves} waves rms. Here, "
+        f"with the slope polynomial RayCrafter chooses (the lowest degree that follows the slopes, "
+        f"up to {limit}): {{values}}. The fit's share: {fit}"
     )
     rows = []
     for measure, label, tolerance in (

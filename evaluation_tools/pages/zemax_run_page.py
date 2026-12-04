@@ -216,7 +216,10 @@ def strehl_sections_html(raycrafter: dict) -> str:
         unit = sweep.get("field_unit", "deg")
         fields = [field for field in sweep.get("fields", []) if "strehl" in field]
         section = strehl_explanation_html(
-            [field["strehl"] for field in fields],
+            [
+                {**field["strehl"], "pupil_mapping_residual": field.get("pupil_mapping_residual")}
+                for field in fields
+            ],
             [f"{field[f'field_{unit}']:g} {unit}" for field in fields],
             unit,
             anchor_suffix=f"-{system}" if len(systems) > 1 else "",

@@ -1,8 +1,8 @@
 {
  "versions": {
   "optiland": "0.6.3",
-  "raycrafter": "0.0.9.dev109+gabb335d7b",
-  "raycrafter_commit": "abb335d7b768ac63ffcb3e2b01f0c963ef998d0d"
+  "raycrafter": "0.0.9.dev115+ga2f0adf69",
+  "raycrafter_commit": "a2f0adf694492fb1fff9a64bca20e7673909de97"
  },
  "raycrafter_branch": "dev (not the release on PyPI)",
  "import_notes": [
@@ -43,10 +43,14 @@
    {
     "field_deg": 0.0,
     "ray_fan_worst_difference_mm": 1.1636950958404668e-08,
-    "ray_fan_one_program_percent": 0.0
+    "ray_fan_one_program_percent": 0.0,
+    "rms_wavefront_map_waves": {
+     "zemax": 7.612633666771183,
+     "raycrafter": 7.651114846879799
+    }
    }
   ],
-  "wavefront_unavailable": "No diffraction image: the image plane is far from any focus",
+  "psf_declined_rms_given": "No diffraction image: the image plane is far from any focus, so the wavefront changes too fast across the pupil for a diffraction calculation. The RMS wavefront error is given; the spot diagram is the better guide",
   "chief_ray_height_worst_difference_mm": 0.0,
   "chief_ray_left_out_fields": [],
   "chief_ray_one_program_blocks_fields": [],

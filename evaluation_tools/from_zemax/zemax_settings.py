@@ -411,6 +411,11 @@ def list_plan(design_dir: Path, settings: dict[str, Any]) -> None:
         print(f"  why: {reason}")
     if sampling.get("sagittal_fan_points"):
         print(f"  sagittal fan: {sampling['sagittal_fan_points']} rays at each field")
+    if sampling.get("rays_at_paraxial_surface"):
+        print(
+            "  rays at each Paraxial surface: position, direction before and after, and the "
+            "optical path to it and through it, for the pupil points of rays_at_image.csv"
+        )
     if settings.get("glass_catalogues_added"):
         print("  glass catalogues added:", ", ".join(settings["glass_catalogues_added"]))
     for name in planned_systems(settings):

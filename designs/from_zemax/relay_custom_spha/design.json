@@ -11,7 +11,7 @@
  "optiland_version": "0.6.3",
  "source": "",
  "analysis": "generic",
- "lede": "Two groups of plano-convex lenses relaying a collimated 15 mm beam, to see how much spherical aberration they add. With the ignored surfaces taken out, Optiland traces every ray where Zemax does, to rounding error. Its default wavefront is 2.4 waves out here; its plane reference (afocal=True) matches Zemax but for the sign. RayCrafter (dev) agrees on the focal length and, since the pupil coordinates of an inverted stop are taken at the entrance pupil (<a href=\"https://github.com/raycrafter-optical-design/raycrafter/issues/212\">raycrafter #212</a>), on the ray fan (1e-8 mm; it was 14.98 mm apart, reversed), and its image is now where Zemax's is. It gives no wavefront.",
+ "lede": "Two groups of plano-convex lenses relaying a collimated 15 mm beam, to see how much spherical aberration they add. With the ignored surfaces taken out, Optiland traces every ray where Zemax does, to rounding error. Its default wavefront is 2.4 waves out here; its plane reference (afocal=True) matches Zemax but for the sign. RayCrafter (dev) agrees on the focal length and, since the pupil coordinates of an inverted stop are taken at the entrance pupil (<a href=\"https://github.com/raycrafter-optical-design/raycrafter/issues/212\">raycrafter #212</a>), on the ray fan (1e-8 mm; it was 14.98 mm apart, reversed), and its image is now where Zemax's is. With raycrafter #218 (a2f0adf) it gives the RMS wavefront of this nearly collimated output, 7.651 waves against 7.613 in Zemax's Wavefront Map (0.5 %, Partial), once the exit pupil of the pivoted beam is taken where Zemax has it (on the image plane); it gives no PSF or Strehl ratio, which Zemax did not make either (<a href=\"https://github.com/raycrafter-optical-design/raycrafter/issues/218\">raycrafter #218</a>).",
  "viewer": false,
  "not_working": [
   {
@@ -31,12 +31,6 @@
    "detail": "With afocal=True the OPD and Zernikes are Zemax's with the opposite sign.",
    "cause": "not located (issue 29).",
    "issue": "29"
-  },
-  {
-   "what": "RayCrafter: no wavefront, PSF or Strehl ratio.",
-   "detail": "It sees neither a focus nor a collimated output.",
-   "cause": "its test for a collimated output (below 1 mrad) is not met by this beam as far as it reports.",
-   "issue": ""
   }
  ],
  "row_notes": {

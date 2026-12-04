@@ -1,0 +1,20 @@
+{
+ "name": "fold_periscope_clipping_mirror",
+ "group": "folds",
+ "title": "A periscope whose second mirror clips the beam",
+ "summary": "Two Thorlabs AC254-100-A with a 4 mm beam at 555 nm, 0 and 2 degrees, and two mirrors forming a periscope: a round 50 mm one and then the elliptical mirror of fold_clipping_mirror, too small for the 2 degree beam, at the same distance from the first lens.",
+ "tests": "Whether Zemax's Huygens PSF of a cut beam agrees with RayCrafter's once the mirror count is even, so that Zemax reports a negative exit pupil position and its Huygens sphere has the right sign (raycrafter #198, evaluation #84). Prediction: Huygens Strehl near 0.24, wavefront map and FFT PSF near 0.21. Also the export of a folded design: Zemax must trace the same rays.",
+ "raycrafter_issues": [
+  159,
+  198
+ ],
+ "raycrafter_project": "fold_periscope_clipping_mirror.raycrafter",
+ "zmx": "fold_periscope_clipping_mirror.zmx",
+ "wavelengths_um": [
+  0.555
+ ],
+ "lede": "Added to settle raycrafter #198: fold_clipping_mirror has one mirror, so Zemax reports its exit pupil at a positive position and its Huygens PSF sums over the reference sphere of the opposite sign, which cannot be compared. Here a second mirror, the round one of fold_periscope, makes the number of mirrors even, and the clipping mirror is the one of fold_clipping_mirror at the same distance from the first lens (RayCrafter's Strehl ratio of the 2 degree field is 0.2383 in both, with 0.4748 of the light through). Not yet run in Zemax. RayCrafter predicts a Huygens Strehl ratio near 0.24; Zemax's wavefront map and FFT PSF, which take the pupil index as linear in the direction cosines, near 0.21.",
+ "findings": [
+  "Not yet run in Zemax: the Zemax run is pending (see zemax_analyses.md for what counts as a pass)."
+ ]
+}

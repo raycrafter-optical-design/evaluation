@@ -146,14 +146,30 @@ def test_the_explanation_shows_both_strehl_ratios_the_map_the_sign_test_and_the_
     assert strehl_explanation_html([on_axis], ["0 deg"], "deg") == ""
 
 
-def test_the_explanation_says_where_raycrafter_is_far_from_zemax_s_own_map():
-    # fold_clipping_mirror at 2 deg: RayCrafter 0.238, Zemax's wavefront map 0.209
+def clipped_field(residual: float | None) -> dict:
+    """fold_clipping_mirror at 2 deg: RayCrafter 0.238, Zemax's wavefront map 0.209."""
     clipped = strehl(0.157, 0.238, 39.06, 0.083, 0.0055)
     clipped["zemax_wavefront_map_strehl"] = 0.209
-    text = strehl_explanation_html([clipped], ["2 deg"], "deg")
-    assert "0.029" in text and "a difference of RayCrafter's own" in text
-    # and no field of the page checks the FFT PSF's scale: said, not implied
-    assert "not checked here" in text
+    if residual is not None:
+        clipped["pupil_mapping_residual"] = residual
+    return clipped
+
+
+def test_a_gap_to_zemax_s_map_is_explained_where_the_pupil_index_is_not_linear():
+    # Zemax's plane-fit residual of 0.0093 is over 0.005: its map and FFT PSF assume linear index
+    text = strehl_explanation_html([clipped_field(0.0093)], ["2 deg"], "deg")
+    assert (
+        "0.029" in text and "Huygens integral" in text and "linear in the direction cosines" in text
+    )
+    assert "0.0093" in text and "issues/198" in text
+    assert "nothing here" not in text and "not checked here" in text
+
+
+def test_a_gap_to_zemax_s_map_stays_unexplained_where_nothing_explains_it():
+    for residual in (None, 0.001):
+        text = strehl_explanation_html([clipped_field(residual)], ["2 deg"], "deg")
+        assert "0.029" in text and "a difference of RayCrafter's own" in text
+        assert "Huygens integral" not in text
 
 
 def huygens_field(name: str, fft: float, huygens: float, residual: float, own: float) -> dict:

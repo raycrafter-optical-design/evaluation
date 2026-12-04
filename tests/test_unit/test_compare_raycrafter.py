@@ -405,3 +405,57 @@ def test_f_number_is_zemax_working_where_ray_aiming_is_real():
     front_stop = {"ray_aiming": "Real", "surfaces": [{"surface": 1, "is_stop": True}]}
     assert zemax_f_number(front_stop, numbers, 3.457)["zemax"] == 3.389
     assert zemax_f_number({}, {"image_space_f_number": 2.0}, 2.0)["zemax"] == 2.0
+
+
+def design_with_zemax_output(tmp_path, *, with_strehl: bool):
+    """A design folder whose Zemax run has one field's wavefront map (and a Huygens PSF if asked)."""
+    folder = tmp_path / "Zemax_reference_output" / "own_fields"
+    (folder / "field_+0_deg").mkdir(parents=True)
+    if with_strehl:
+        (folder / "field_+0_deg" / "huygens_psf.txt").write_text("Strehl ratio: 0.5\n")
+    return tmp_path
+
+
+def psf_bench(rms_waves: float | None) -> SimpleNamespace:
+    """A bench that declines the PSF and gives only the RMS wavefront (or none)."""
+    return SimpleNamespace(
+        psf=lambda index: SimpleNamespace(
+            rms_wavefront_waves=rms_waves, unavailable_reason="No diffraction image: far from focus"
+        )
+    )
+
+
+@pytest.mark.parametrize(
+    ("rms_waves", "zemax_made_psf", "given"),
+    [
+        (7.6, False, True),  # PSF declined, RMS given, Zemax made no PSF: compare the RMS
+        (7.6, True, False),  # Zemax made a Huygens PSF: the refusal is a Fail row
+        (None, False, False),  # no RMS either
+        (math.nan, False, False),
+    ],
+)
+def test_a_psf_refusal_is_not_no_wavefront_where_the_rms_is_given(
+    tmp_path, rms_waves, zemax_made_psf, given
+):
+    design = design_with_zemax_output(tmp_path, with_strehl=zemax_made_psf)
+
+    found = compare_raycrafter.rms_wavefront_is_given(psf_bench(rms_waves), 0, design, "own_fields")
+
+    assert found is given
+
+
+def test_the_rms_wavefront_is_compared_with_the_map_of_zemax(monkeypatch, tmp_path):
+    path = tmp_path / "wavefront_map_grid.csv"
+    path.write_text("")
+    monkeypatch.setattr(compare_raycrafter.zemax, "wavefront_map_has_light", lambda p: True)
+    monkeypatch.setattr(compare_raycrafter.zemax, "wavefront_map_rms_waves", lambda p: 7.613)
+
+    found = compare_raycrafter.rms_wavefront_against_map(psf_bench(7.642), 0, path)
+
+    assert found == {"zemax": 7.613, "raycrafter": 7.642}
+
+
+def test_no_comparison_with_the_map_where_zemax_made_none(tmp_path):
+    missing = tmp_path / "a.csv"
+
+    assert compare_raycrafter.rms_wavefront_against_map(psf_bench(1.0), 0, missing) == {}

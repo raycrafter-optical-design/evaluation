@@ -657,3 +657,69 @@ def test_the_huygens_mtf_can_have_its_own_sampling_and_its_window_is_known():
     assert zemax_settings.huygens_mtf_window_um(sampling, 1)[0] == pytest.approx(256.0)
     sampling["huygens_mtf_image_delta_um"] = [0.4, 0.2]  # one for each field
     assert zemax_settings.huygens_mtf_window_um(sampling, 2)[0] == pytest.approx(102.4)
+
+
+def test_rays_at_a_paraxial_surface_pair_the_direction_before_with_the_point_and_path(monkeypatch):
+    from evaluation_tools.from_zemax import zemax_rays
+
+    def fake_trace(run, hx, hy, surface, wavelength=None, pupil=None, opd_mode=None):
+        # one ray per pupil point; the surface number goes into the direction so the two differ
+        rays = [
+            {"px": 0.0, "py": 0.0},
+            {"px": 0.5, "py": 0.0},
+        ]
+        return [
+            {
+                **ray,
+                "X": 1.0 * surface,
+                "Y": 2.0,
+                "Z": 0.0,
+                "L": 0.01 * surface,
+                "M": 0.0,
+                "N": 1.0,
+                "opd": 0.5 if opd_mode else 0.0,
+                "ErrorCode": 0,
+                "vignetteCode": 0,
+            }
+            for ray in rays
+        ]
+
+    asked = []
+
+    def operand(name, surface, wave, hx, hy, px, py):
+        asked.append((name, surface, wave, hx, hy, px, py))
+        return 10.0 * surface + px
+
+    monkeypatch.setattr(zemax_rays, "trace_pupil", fake_trace)
+    run = SimpleNamespace(wavelength=1, operand=operand, settings={"sampling": {"ray_rings": 1}})
+
+    rows = zemax_rays.rays_at_surface(run, 0.0, 0.1, surface=3)
+
+    assert [row["px"] for row in rows] == [0.0, 0.5]
+    assert rows[0]["X"] == 3.0  # the point on the surface itself
+    assert rows[0]["L_before"] == pytest.approx(0.02)  # after surface 2: what arrives at 3
+    assert rows[0]["L_after"] == pytest.approx(0.03)
+    assert rows[1]["path_before_mm"] == pytest.approx(20.5)
+    assert rows[1]["path_after_mm"] == pytest.approx(30.5)
+    assert rows[0]["opd_at_surface"] == 0.5
+    assert ("OPTH", 2, 1, 0.0, 0.1, 0.5, 0.0) in asked and (
+        "OPTH",
+        3,
+        1,
+        0.0,
+        0.1,
+        0.5,
+        0.0,
+    ) in asked
+    assert set(rows[0]) == set(zemax_rays.PARAXIAL_SURFACE_COLUMNS)
+
+
+def test_the_plan_lists_the_rays_at_paraxial_surfaces_where_asked(capsys):
+    design = zemax_settings.find_design("ideal_lens_behind_aberrated_singlet")
+    settings = zemax_settings.load_settings(design)
+    settings["sampling"].pop("rays_at_paraxial_surface", None)
+    zemax_settings.list_plan(design, settings)
+    assert "rays at each Paraxial surface" not in capsys.readouterr().out
+    settings["sampling"]["rays_at_paraxial_surface"] = True
+    zemax_settings.list_plan(design, settings)
+    assert "rays at each Paraxial surface" in capsys.readouterr().out

@@ -29,6 +29,7 @@ from evaluation_tools.pages.rows import failed, row, status_of
 ORDER = {"match": 0, "partial": 1, "fail": 2}
 ISSUE_MTF = "https://github.com/raycrafter-optical-design/evaluation/issues/86"
 ISSUE_STREHL = "https://github.com/raycrafter-optical-design/evaluation/issues/84"
+ISSUE_CUT_BEAM = "https://github.com/raycrafter-optical-design/raycrafter/issues/198"
 HUYGENS_NOTE = (
     "Against Zemax's Huygens MTF, not its FFT MTF, at {fields}: the FFT MTF takes the pupil "
     "index as linear in the direction cosine, and Zemax's own rays at the image depart from "
@@ -379,7 +380,25 @@ def strehl_explanation_html(
         if gaps
         else "Zemax gave no wavefront map here to compare with"
     )
-    unexplained = sorted({name for name, gap, _ in gaps if gap > tolerances.STREHL.partial})
+    apart = sorted({name for name, gap, _ in gaps if gap > tolerances.STREHL.partial})
+    residual_of = {field_names[i]: strehl_by_field[i].get("pupil_mapping_residual") for i in chosen}
+    linear_index_violated = [
+        name for name in apart if (residual_of[name] or 0) > tolerances.PUPIL_MAPPING_UNEVEN
+    ]
+    unexplained = [name for name in apart if name not in linear_index_violated]
+    if linear_index_violated:
+        residuals = ", ".join(f"{residual_of[name]:.4f}" for name in linear_index_violated)
+        map_agreement += (
+            f"; at {', '.join(linear_index_violated)} that is more than the Strehl ratio's Fail "
+            f"limit of {tolerances.STREHL.partial:g}, and it is not an error of RayCrafter's: "
+            "RayCrafter's sum is the Huygens integral over the reference sphere, while Zemax's "
+            "Wavefront Map and FFT PSF take the pupil index as linear in the direction cosines, "
+            "which this beam does not satisfy (the plane-fit residual of Zemax's own direction "
+            f"cosines is {residuals}, against the limit {tolerances.PUPIL_MAPPING_UNEVEN:g}). "
+            "The geometric models themselves differ by about this much: RayCrafter's own sum "
+            "changes with the radius of the reference sphere for a beam cut this far from the "
+            f'stop (<a href="{ISSUE_CUT_BEAM}">raycrafter #198</a>). Not scored'
+        )
     if unexplained:
         map_agreement += (
             f"; at {', '.join(unexplained)} that is more than the Strehl ratio's Fail limit of "

@@ -336,8 +336,14 @@ def compare_fields(bench: Bench, design_dir: Path, system: str | None = None) ->
     first_details = zemax.field_folder(design_dir, system, float(fields[0]), unit)
     zemax_has_wavefront = wavefront_asked or (first_details / "wavefront_map.txt").exists()
     refusal = bench.psf(indices[0]).unavailable_reason if zemax_has_wavefront else ""
-    if refusal:
+    rms_given = bool(refusal) and rms_wavefront_is_given(bench, indices[0], design_dir, system)
+    if refusal and not rms_given:
         result["wavefront_unavailable"] = refusal
+    elif rms_given:
+        # RayCrafter gives the RMS wavefront but no PSF or Strehl ratio (an output far from
+        # focus, raycrafter #218), and Zemax made no Huygens PSF or Strehl ratio either: nothing
+        # is missing but the PSF itself, which is recorded, and the RMS is compared field by field.
+        result["psf_declined_rms_given"] = refusal
 
     scanned = (folder / "field_scan.csv").exists()
     if scanned:
@@ -503,6 +509,12 @@ def compare_fields(bench: Bench, design_dir: Path, system: str | None = None) ->
                     entry["huygens_all_wavelengths_mtf_worst_difference"] = compare_mtf(
                         bench.polychromatic_mtf(index), huygens
                     )
+        if rms_given:
+            against_map = rms_wavefront_against_map(
+                bench, index, details / "wavefront_map_grid.csv"
+            )
+            if against_map:
+                entry["rms_wavefront_map_waves"] = against_map
         if (details / "huygens_psf.txt").exists() and not refusal:
             # RayCrafter's PSF on Zemax's pixel grid, as Zemax reads its Strehl ratio (#84).
             entry["strehl"] = strehl_on_zemax_grid(
@@ -510,6 +522,37 @@ def compare_fields(bench: Bench, design_dir: Path, system: str | None = None) ->
             )
         result["fields"].append(entry)
     return result
+
+
+def rms_wavefront_is_given(bench: Bench, index: int, design_dir: Path, system: str) -> bool:
+    """Whether RayCrafter gives a finite RMS wavefront where it declines the PSF, and Zemax made
+    no Huygens PSF or Strehl ratio to hold that against.
+
+    Then the PSF refusal does not mean "no wavefront": the RMS is compared with Zemax's
+    Wavefront Map instead (``rms_wavefront_against_map``). Where Zemax did make a Huygens PSF or
+    a Strehl-against-field curve, RayCrafter's refusal is a Fail row as before.
+    """
+    folder = zemax.reference_folder(design_dir) / system
+    zemax_made_psf = (folder / "strehl_vs_field_curves.csv").exists() or any(
+        folder.glob("field_*/huygens_psf.txt")
+    )
+    rms = bench.psf(index).rms_wavefront_waves
+    return not zemax_made_psf and rms is not None and math.isfinite(float(rms))
+
+
+def rms_wavefront_against_map(bench: Bench, index: int, map_path: Path) -> dict:
+    """RayCrafter's RMS wavefront (waves) and that of Zemax's Wavefront Map at one field.
+
+    Zemax's is of ``wavefront_map_grid.csv`` with piston and tilt removed, over the rays that get
+    through. Empty where Zemax made no map or none of its rays get through.
+    """
+    if not map_path.exists() or not zemax.wavefront_map_has_light(map_path):
+        return {}
+    ours = bench.psf(index).rms_wavefront_waves
+    return {
+        "zemax": zemax.wavefront_map_rms_waves(map_path),
+        "raycrafter": math.nan if ours is None else float(ours),
+    }
 
 
 def leave_out_stopped(scan: dict, scan_angles: np.ndarray, first_stopped_deg: float) -> None:
@@ -561,14 +604,10 @@ def spot_and_wavefront_with_apertures(
             found["zemax_spot_diagram_mm"] = zemax.spot_rms_mm(spot_path)
     else:
         found["no_light_in_zemax"] = True
-    psf_waves = bench.psf(index).rms_wavefront_waves
     if map_path.exists() and not zemax.wavefront_map_has_light(map_path):
         found["no_light_in_zemax"] = True
     elif map_path.exists():
-        found["rms_wavefront_waves"] = {
-            "zemax": zemax.wavefront_map_rms_waves(map_path),
-            "raycrafter": float(psf_waves) if psf_waves is not None else math.nan,
-        }
+        found["rms_wavefront_waves"] = rms_wavefront_against_map(bench, index, map_path)
     else:
         found["zemax_missing"].append("wavefront_map_grid.csv")
     return found

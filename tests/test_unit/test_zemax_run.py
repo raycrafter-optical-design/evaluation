@@ -2,7 +2,7 @@
 
 import math
 
-from evaluation_tools.pages import rows, tolerances, zemax_run, zemax_run_page
+from evaluation_tools.pages import rows, tolerances, zemax_run, zemax_run_cases, zemax_run_page
 from evaluation_tools.pages.tolerances import Tolerance
 
 TENTH_AND_ONE = Tolerance(0.1, 1.0, "mm", "for the tests")
@@ -151,3 +151,28 @@ def test_the_not_working_box_lists_every_failing_row_of_each_tool():
     assert "differs by fails" not in box
     assert "B" not in box.split("<ul>")[1].split("</ul>")[0]
     assert not_working_html({"Optiland": [], "RayCrafter": []}) == ""
+
+
+def test_a_declined_psf_with_the_rms_given_is_compared_with_zemax_map_not_failed():
+    sweep = {
+        "field_unit": "deg",
+        "psf_declined_rms_given": "No diffraction image: far from focus",
+        "fields": [
+            {"field_deg": 0.0, "rms_wavefront_map_waves": {"zemax": 303.0, "raycrafter": 310.0}},
+            {"field_deg": 4.0, "rms_wavefront_map_waves": {"zemax": 409.0, "raycrafter": 377.0}},
+            {"field_deg": 12.0},  # no map: Zemax's rays are all stopped
+        ],
+    }
+
+    rows = zemax_run_cases.wavefront_map_rows(sweep)
+
+    assert [verdict["label"] for verdict in rows] == [
+        "RMS wavefront against Zemax's Wavefront Map, every field"
+    ]
+    assert rows[0]["result"] == "fail"  # 32 waves of 409 is beyond 1 %
+    assert "0, 4 deg" in rows[0]["note"]
+    assert zemax_run_cases.raycrafter_refusal_rows(sweep) == []
+
+
+def test_no_map_row_where_the_psf_was_not_declined():
+    assert zemax_run_cases.wavefront_map_rows({"field_unit": "deg", "fields": []}) == []
