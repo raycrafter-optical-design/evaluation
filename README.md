@@ -69,7 +69,8 @@ evaluation_tools/
     load_system.py           Zemax file to Optiland, with the local Optiland patches
     zemax_text.py            fixes to the .ZMX text before Optiland reads it
     analyze_zmx.py           generic Optiland analysis; analyze_smod45.py is SMOD4.5's own
-    analyze_raycrafter.py    RayCrafter's numbers (RayCrafter does the calculating)
+    analyze_raycrafter.py    RayCrafter's numbers for a design with a raycrafter.json (SMOD4.5's bespoke page;
+                             RayCrafter does the calculating); any other design is skipped with a message
     optiland_output.py, export_3d.py, draw_layout.py, digitise_svg.py   output and figures
     make_zemax_reference.py  runs Zemax, by a person on the Zemax PC (RUN_ZEMAX.md says how)
     duplicate_fields.py      which fields a file repeats (skipped in every analysis)
