@@ -107,7 +107,7 @@ class CutBeamComparison(Comparison):
     def results(self) -> dict[str, Any]:
         """Every number, beside Zemax's."""
         project = load_json(self.design_dir / self.record["raycrafter"])
-        number, spot = self.numbers[0], self.bench.spots()[0]
+        number, spot = self.numbers[0], self.spots()[0]
         collimation = self.bench.collimation(0)
         drawn_x, drawn_y = spot.drawn_position_x, spot.drawn_position_y
         ours_radius = float(np.hypot(drawn_x - drawn_x.mean(), drawn_y - drawn_y.mean()).max())
@@ -255,7 +255,7 @@ class CutBeamComparison(Comparison):
         rays = self.rays[self.numbers[0]["field"]]
         through = rays["vignetteCode"] == 0
         x, y = rays_on_image({name: values[through] for name, values in rays.items()})
-        spot = self.bench.spots()[0]
+        spot = self.spots()[0]
         spots, axes = plt.subplots(figsize=(4.5, 4.5))
         axes.plot(1000 * x, 1000 * y, **ZEMAX_SPOT_MARKS, label="Zemax")
         axes.plot(

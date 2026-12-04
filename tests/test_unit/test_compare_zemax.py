@@ -143,7 +143,7 @@ def test_a_field_with_no_drawn_ray_at_the_image_still_gets_a_spot_diagram():
         drawn=np.array([False]),
     )
     bench = SimpleNamespace(
-        spots=lambda: [blocked],
+        spots=lambda rings: [blocked],
         summary=lambda: SimpleNamespace(chief_ray_image_mm=[(0.0, 0.5)]),
     )
     zemax_rays = {
@@ -153,6 +153,7 @@ def test_a_field_with_no_drawn_ray_at_the_image_still_gets_a_spot_diagram():
     }
     comparison = object.__new__(compare_zemax.Comparison)
     comparison.bench, comparison.afocal, comparison.unit = bench, False, "mm"
+    comparison.run = {"settings": {"sampling": {"ray_rings": 10}}}
     comparison.numbers, comparison.field_values = [{"field": 1}], [0.5]
     comparison.rays = {1: zemax_rays}
     figure = comparison.spots_figure()
@@ -347,3 +348,12 @@ def test_an_open_aperture_is_not_the_first_element_of_the_folds():
         ]
     }
     assert folds.first_element(project)["type"] == "lens"
+
+
+def test_raycrafter_draws_as_many_rings_as_zemax_ran():
+    asked = []
+    comparison = object.__new__(compare_zemax.Comparison)
+    comparison.run = {"settings": {"sampling": {"ray_rings": 10}}}
+    comparison.bench = SimpleNamespace(spots=lambda rings: asked.append(rings) or ["spot"])
+    assert comparison.spots() == ["spot"]
+    assert asked == [10]

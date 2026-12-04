@@ -67,7 +67,6 @@ from evaluation_tools.versions import versions
 SYSTEM = "as_exported"
 OUTPUT = "raycrafter_analysis"
 COMPARISON = "zemax_comparison.json"
-SPOT_RINGS = 6  # of RayCrafter's spot diagram
 ZEMAX = ZEMAX_MARKS
 ZEMAX_SECOND = {**ZEMAX, "marker": "s"}
 
@@ -91,33 +90,6 @@ def stops_rays_at(spot: Any, traced: dict[str, np.ndarray], pattern_size: int) -
 def declined(reason: str) -> dict[str, str]:
     """How a quantity RayCrafter does not give is recorded, with its own reason."""
     return {"declined": reason or "no reason given"}
-
-
-def hexapolar_index(ring: int, step: int) -> int:
-    """Where a point is in a hexapolar pupil: the centre first, then ``6 r`` points on ring ``r``,
-    the first at +x. Both programs' grids are in this order."""
-    return 0 if ring == 0 else 1 + 3 * ring * (ring - 1) + step
-
-
-def shared_rays(our_rings: int, their_rings: int) -> list[tuple[int, int]]:
-    """Index pairs of the rays that two hexapolar grids have in common.
-
-    Rings of ``r / our_rings`` and ``s / their_rings`` of the same radius, at the angles both have.
-    """
-    pairs = [(0, 0)]
-    for ring in range(1, our_rings + 1):
-        if ring * their_rings % our_rings:
-            continue
-        other = ring * their_rings // our_rings
-        common = 6 * math.gcd(ring, other)  # points at the same angles on both rings
-        pairs += [
-            (
-                hexapolar_index(ring, k * 6 * ring // common),
-                hexapolar_index(other, k * 6 * other // common),
-            )
-            for k in range(common)
-        ]
-    return pairs
 
 
 def rays_on_image(
@@ -502,6 +474,14 @@ class Comparison:
             }
         return result
 
+    def zemax_rings(self) -> int:
+        """The hexapolar rings of Zemax's spot diagram, as the run was made."""
+        return int(self.run["settings"]["sampling"]["ray_rings"])
+
+    def spots(self) -> list[Any]:
+        """RayCrafter's spots, drawn with as many rings as Zemax's, so the rays pair one to one."""
+        return self.bench.spots(rings=self.zemax_rings())
+
     def field_results(self) -> list[dict[str, Any]]:
         """``one_field`` of every field, worked out once (each costs several analyses)."""
         if self._field_results is None:
@@ -510,14 +490,15 @@ class Comparison:
 
     def one_field(self, index: int) -> dict[str, Any]:
         """Rays, spot, fans, wavefront, Strehl ratio and MTF of one field."""
-        number, spot = self.numbers[index], self.bench.spots()[index]
+        number, spot = self.numbers[index], self.spots()[index]
         traced = self.rays[number["field"]]
         x, y = rays_on_image(traced, self.afocal)
-        their_rings = self.run["settings"]["sampling"]["ray_rings"]
+        their_rings = self.zemax_rings()
         slope_x, slope_y = geometric_slopes(traced, self.system)
         slope_x, slope_y = self.parity * slope_x, self.parity * slope_y
-        pairs = shared_rays(SPOT_RINGS, their_rings)
-        pattern_size = 1 + 3 * SPOT_RINGS * (SPOT_RINGS + 1)
+        # RayCrafter draws Zemax's own hexapolar grid (same rings, same order), so ray i is ray i.
+        pattern_size = 1 + 3 * their_rings * (their_rings + 1)
+        pairs = [(point, point) for point in range(pattern_size)]
         paired = can_pair(
             pairs, pattern_size, len(spot.x), spot.pattern_rays_through, through(traced)
         )
@@ -902,7 +883,7 @@ class Comparison:
         for index, axes in enumerate(all_axes.flat[:count]):
             # About RayCrafter's chief ray, not its first drawn ray: a field may have no drawn
             # ray at the image, or a first one that is not the chief ray.
-            drawn_x, drawn_y = drawn_rays(self.bench.spots()[index])[:, :2].T
+            drawn_x, drawn_y = drawn_rays(self.spots()[index])[:, :2].T
             chief_x_mm, chief_y_mm = chiefs_mm[index][0], chiefs_mm[index][1]
             rays = self.rays[self.numbers[index]["field"]]
             x, y = rays_on_image(rays, self.afocal)
