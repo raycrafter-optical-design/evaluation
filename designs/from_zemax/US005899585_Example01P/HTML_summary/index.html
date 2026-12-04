@@ -34,12 +34,12 @@
   <p class="lede">A photographic prime to 21.6 mm image height with a floating stop in air behind the sixth lens and Zemax's real ray aiming on, compared with our own Zemax run as written and with ray aiming off (<a href="https://github.com/raycrafter-optical-design/raycrafter/issues/204">raycrafter #204</a>). Neither tool matches Zemax off axis. Optiland reads the floating stop at half its size (issue 16), so its beam is half as wide and nearly every number fails. RayCrafter has Zemax's focal length to 2e-6 and fills the stop as Zemax's real aiming does, so its chief rays now agree with Zemax's to 1e-8 mm and its field angles to 3e-8 deg. At the two detailed fields, 15.12 and 21.6 mm, where Zemax's RMS spot operand counts rays its apertures stop, RayCrafter's spot, launched at the pupil points of Zemax's own rays that get through (raycrafter #231), agrees with them to 0.01 % (55.7 and 133.5 µm); its own Spot Diagram is 7 % and 12 % low there (shown, not scored: Zemax's Spot Diagram is cut by the image surface's opening by a rule we cannot reproduce). The RMS spot against field still fails, on numbers that compare like with like: Zemax's RMS operand counts the rays its apertures stop, so the scan is compared only below 16.3 degrees, where RayCrafter's vignetting analysis first shows stopped rays (<a href="https://github.com/raycrafter-optical-design/evaluation/issues/72">evaluation #72</a>; it used to be cut at 28.5 degrees, the first detailed field where Zemax's own rays are stopped, which compared RayCrafter's light that gets through with Zemax's stopped rays too and gave 47.5 %). Below 16.3 degrees RayCrafter's spot grows away from Zemax's, from 0.4 % at 6.8 degrees to 6.4 % at 15.5 degrees (23.9 against 22.5 µm), a gap we have not explained. Its RMS wavefront is within 0.0091 waves of Zemax's in that range, but against Zemax's Wavefront Map at the two detailed fields it is 1.006 against 1.011 waves at 15.12 mm and 2.46 against 2.32 waves at 21.6 mm (0.137 waves, 5.9 %: Fail). It now gives a spot and a wavefront at every angle of the sweep, 21.5 degrees included (<a href="https://github.com/raycrafter-optical-design/raycrafter/issues/242">raycrafter #242</a>), and the file's floating apertures are imported (<a href="https://github.com/raycrafter-optical-design/raycrafter/issues/223">raycrafter #223</a>), but Zemax's operand still counts the rays its apertures stop beyond 16.3 degrees, so that part of the scan is not compared. Its f-number is 0.13 % high against Zemax's Working F/# (3.457 against 3.452, 0.005 apart: Partial, as the second decimal of a gross statistic is acceptable, Rob's decision of 2026-12-03; Zemax's Image Space F/# of 3.389 comes from the paraxial entrance pupil, which the traced beam of real aiming is not). That 0.13 % is a difference of definition: RayCrafter's f-number is the focal length over the width of the beam it traces in, and Zemax's own trace gives 3.4568 for that (28.969 mm over twice the 4.1901 mm height of its on-axis marginal ray at the first surface), within 2e-5 of RayCrafter's 3.4569; the Working F/# comes instead from the marginal ray's angle at the image. Zemax applies a floating aperture at every surface of the file (a DIAM line whose second word is 1), so it blocks rays at those sizes, as RayCrafter does.</p>
   <div class="meta">
     <span>optiland <b>0.6.3</b></span>
-    <span>RayCrafter dev <b>01908809</b></span>
+    <span>RayCrafter dev <b>33785fbc</b></span>
     <span>λ <b>0.486133, 0.587562, 0.656273 µm</b></span>
     <span>Zemax <b>OpticStudio (not yet run)</b> (file)</span>
     <span>EPD <b>8.7625 mm</b></span>
     <span>fields <b>0, 15.12, 21.6 mm</b></span>
-    <span>Zemax run <b>2026-12-03</b></span>
+    <span>Zemax run <b>2026-12-04 13:30</b></span>
     <span>Zemax <b>24.1.3</b> (our run)</span>
   </div>
 </header>
@@ -110,10 +110,10 @@
 <section id="verdict-raycrafter">
   <h2>RayCrafter against Zemax</h2>
   <div class="callout warn"><strong class="h">This is RayCrafter's development branch</strong>
-  <p>Tested at commit <a href="https://github.com/raycrafter-optical-design/raycrafter/commit/01908809786a4e7c8d274635e5119b12dfd65b12">01908809</a> of <code>dev</code>, not the release on PyPI.</p></div>
+  <p>Tested at commit <a href="https://github.com/raycrafter-optical-design/raycrafter/commit/33785fbc4adbcd848a2175610a32f2bbe0e3b71b">33785fbc</a> of <code>dev</code>, not the release on PyPI.</p></div>
 
   <p>The rows below are on a system with a flat image.</p>
-  <div class="tally"><div><b style="color:var(--ok)">2</b><span>matching</span></div><div><b style="color:var(--warn)">2</b><span>partial</span></div><div><b style="color:var(--bad)">3</b><span>failing</span></div></div>
+  <div class="tally"><div><b style="color:var(--ok)">3</b><span>matching</span></div><div><b style="color:var(--warn)">2</b><span>partial</span></div><div><b style="color:var(--bad)">3</b><span>failing</span></div></div>
   <p class="src">Not matching: partial and fail rows.</p>
   <div class="scroll"><table>
   <thead><tr><th>Quantity</th><th class="num">Largest difference from Zemax</th><th class="num">Match / partial within</th><th>Result</th></tr></thead>
@@ -124,7 +124,7 @@
     <tr><td><a class="row-link" href="#fig-rms_vs_field">RMS spot against field</a><span class="src">Zemax&#x27;s RMS operand counts the rays its apertures stop as well; RayCrafter&#x27;s counts the light that gets through (evaluation #72). From the first angle where either program stops rays (16.28 deg, by RayCrafter&#x27;s vignetting analysis) the scan is left out, and the fields are compared with Zemax&#x27;s own traced rays that get through (rays_at_image.csv), RayCrafter&#x27;s launched at the same pupil points (raycrafter #231); not its Spot Diagram, which is cut by the image surface&#x27;s opening by a rule we cannot reproduce: 15.12, 21.6 mm. The Spot Diagrams (um) for reference: 15.12 mm: Zemax 60.13, RayCrafter 55.99; 21.6 mm: Zemax 136.8, RayCrafter 119.8</span></td><td class="num">6.377 %</td><td class="num">0.1 / 2 %</td><td><span class="chip bad">Fail</span></td></tr>
     <tr><td><a class="row-link" href="#fig-wavefront_vs_field">RMS wavefront against field</a><span class="src">Zemax&#x27;s RMS operand counts the rays its apertures stop as well; RayCrafter&#x27;s counts the light that gets through (evaluation #72). From the first angle where either program stops rays (16.28 deg, by RayCrafter&#x27;s vignetting analysis) the scan is left out, and the fields are compared with Zemax&#x27;s own Wavefront Map (piston and tilt removed) of the rays that get through: 15.12, 21.6 mm</span></td><td class="num">0.1376 waves</td><td class="num">0.001 / 0.01 waves, or 1 % of Zemax&#x27;s if larger, to fail</td><td><span class="chip bad">Fail</span></td></tr>
   </tbody></table></div>
-  <details class="drilldown"><summary>All 7 rows, matches included</summary>
+  <details class="drilldown"><summary>All 8 rows, matches included</summary>
   <div class="scroll"><table>
   <thead><tr><th>Quantity</th><th class="num">Largest difference from Zemax</th><th class="num">Match / partial within</th><th>Result</th></tr></thead>
   <tbody>
@@ -135,6 +135,7 @@
     <tr><td><a class="row-link" href="#verdict-optiland">Beam angle of each field (fields given as image heights)</a><span class="src">Zemax&#x27;s is its chief ray&#x27;s direction in object space</span></td><td class="num">3.17e−08 deg</td><td class="num">1e−06 / 0.001 deg</td><td><span class="chip ok">Match</span></td></tr>
     <tr><td><a class="row-link" href="#fig-rms_vs_field">RMS spot against field</a><span class="src">Zemax&#x27;s RMS operand counts the rays its apertures stop as well; RayCrafter&#x27;s counts the light that gets through (evaluation #72). From the first angle where either program stops rays (16.28 deg, by RayCrafter&#x27;s vignetting analysis) the scan is left out, and the fields are compared with Zemax&#x27;s own traced rays that get through (rays_at_image.csv), RayCrafter&#x27;s launched at the same pupil points (raycrafter #231); not its Spot Diagram, which is cut by the image surface&#x27;s opening by a rule we cannot reproduce: 15.12, 21.6 mm. The Spot Diagrams (um) for reference: 15.12 mm: Zemax 60.13, RayCrafter 55.99; 21.6 mm: Zemax 136.8, RayCrafter 119.8</span></td><td class="num">6.377 %</td><td class="num">0.1 / 2 %</td><td><span class="chip bad">Fail</span></td></tr>
     <tr><td><a class="row-link" href="#fig-wavefront_vs_field">RMS wavefront against field</a><span class="src">Zemax&#x27;s RMS operand counts the rays its apertures stop as well; RayCrafter&#x27;s counts the light that gets through (evaluation #72). From the first angle where either program stops rays (16.28 deg, by RayCrafter&#x27;s vignetting analysis) the scan is left out, and the fields are compared with Zemax&#x27;s own Wavefront Map (piston and tilt removed) of the rays that get through: 15.12, 21.6 mm</span></td><td class="num">0.1376 waves</td><td class="num">0.001 / 0.01 waves, or 1 % of Zemax&#x27;s if larger, to fail</td><td><span class="chip bad">Fail</span></td></tr>
+    <tr><td><a class="row-link" href="#fig-zemax_own_fields_fields">Extra fields: share of the light that gets through</a><span class="src">Fields Zemax was also run at, which are not in the file; 16 mm (30.33 deg): RayCrafter 90.2 %, Zemax 85.3 to 95.3 % (44 of 331 rays stopped); 17 mm (31.86 deg): RayCrafter 85.2 %, Zemax 81.0 to 93.0 % (57 of 331 rays stopped); 18 mm (33.35 deg): RayCrafter 79.8 %, Zemax 73.5 to 86.2 % (82 of 331 rays stopped); 19 mm (34.79 deg): RayCrafter 74.0 %, Zemax 66.3 to 79.3 % (104 of 331 rays stopped); 20 mm (36.17 deg): RayCrafter 67.5 %, Zemax 60.2 to 74.2 % (123 of 331 rays stopped); 21 mm (37.52 deg): RayCrafter 61.2 %, Zemax 53.4 to 68.0 % (145 of 331 rays stopped)</span></td><td class="num">0 % points</td><td class="num">0.5 / 2 % points</td><td><span class="chip ok">Match</span></td></tr>
   </tbody></table></div>
   </details>
 
@@ -220,7 +221,7 @@
 <section id="zemax-run">
   <h2>How Zemax was run</h2>
   <p>By <code>make_zemax_reference.py</code>, the same way for every design, on
-  2026-12-03.
+  2026-12-04 13:30.
   What is asked for, and which tool each result tests, is in
   <a href="https://github.com/raycrafter-optical-design/evaluation/blob/main/designs/from_zemax/US005899585_Example01P/zemax_analyses.md">zemax_analyses.md</a>; every file is in
   <a href="https://github.com/raycrafter-optical-design/evaluation/blob/main/designs/from_zemax/US005899585_Example01P/Zemax_reference_output">Zemax_reference_output</a>.</p>

@@ -37,7 +37,8 @@
   "asphere_ACL2520U": {
     "0.31": "pixel size of Zemax's Huygens MTF run, from Zemax's run settings and output",
     "512": "samples of Zemax's Huygens MTF run, from Zemax's run settings and output",
-    "6.3": "frequency step of Zemax's Huygens MTF run, worked out from its window"
+    "6.3": "frequency step of Zemax's Huygens MTF run, worked out from its window",
+    "0.062": "the 1 deg Huygens MTF difference of run 5 (pupil 128 x 128), history; run 6's finer pupil gives 0.053"
   },
   "asphere_Edmund67248": {
     "124": "window of Zemax's Huygens MTF run, from Zemax's run settings and output",
@@ -71,14 +72,5 @@
   },
   "objective_at_infinity_AC254-050-A": {
     "18": "share of rays Zemax stopped before the export wrote ray aiming: history of the earlier run"
-  },
-  "organgrinder_75mm_scan_lens": {
-    "75": "the focal length in the file's name, quoted against Optiland's 73.36 mm",
-    "1e-12": "RayCrafter's chief rays at the image against Optiland's: RayCrafter's load check when the design was added (no Zemax run, so no table holds it); re-checked at the 0190880 pin"
-  },
-  "scan_and_tube_lens_20240508": {
-    "45": "the 45 degree fold mirror, a design parameter",
-    "41.4": "the fold mirror's aperture RayCrafter makes on import (the file gives only a semi-diameter): RayCrafter's load check when the design was added (no Zemax run, so no table holds it); re-checked at the 0190880 pin",
-    "1e-12": "RayCrafter's chief rays at the image against Optiland's: RayCrafter's load check when the design was added (no Zemax run, so no table holds it); re-checked at the 0190880 pin"
   }
 }

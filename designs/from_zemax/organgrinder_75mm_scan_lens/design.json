@@ -6,9 +6,9 @@
  "wavelengths_um": [
   0.92
  ],
- "raycrafter": "design added; loads, and its chief rays equal Optiland's; not yet compared with a Zemax run",
- "lede": "Design added. A scan lens (the file's lens comments name LC1120-B, LB1106-B and an ACT508-200-B pair) for a 5.5 mm beam at 0.92 um, with the stop at the first surface. It is the simple case: spherical surfaces, no tilts or fold mirror, no configurations, and three fields (0, 5 and 11 degrees) in the file. Zemax has not been run on it yet, so no row has a verdict from Zemax. Optiland loads the file and agrees with the semi-diameters Zemax stored (2.75 and 13.883 mm). It gives an effective focal length of 73.36 mm (the file's name says 75 mm), f/13.34, an RMS spot of 2.1, 4.4 and 8.2 um at the three fields (Airy radius 15 um) and an on-axis Strehl ratio of 0.98. RayCrafter (dev) loads it without notes, reads the three wavelengths, and its chief rays at the image (0, 6.37748 and 13.81237 mm) are Optiland's to 1e-12 mm.",
- "zemax_version": "OpticStudio (not yet run)",
+ "raycrafter": "compared with our Zemax run: 12 rows match, none partial or fail",
+ "lede": "A scan lens (the file's lens comments name LC1120-B, LB1106-B and an ACT508-200-B pair) for a 5.5 mm beam at 0.92 um, with the stop at the first surface: spherical surfaces, no tilts or fold mirror, one configuration, fields at 0, 5 and 11 degrees. Compared with our own Zemax run. RayCrafter (dev) matches on every row: focal length 73.36 mm and f/13.34 to rounding, its rays, chief rays, RMS spot and distortion to rounding, its Strehl ratios on Zemax's pixel grid within 0.0035, its MTF within 0.002, and its RMS wavefront against field within 0.001 waves (largest difference 0.00095 waves, so just inside the match limit). Optiland traces the same rays to rounding and gives the same OPD and Zernike coefficients, but its RMS spot against field is 55.1 % away (it weights the rings of the pupil equally, Zemax does not) and its RMS wavefront against field differs by up to 0.082 waves (it keeps piston and tilt); its Strehl ratios, distortion and field curvature (0.121 mm at the edge) are Partial or Fail, as on the other designs with those causes.",
+ "zemax_version": "OpticStudio 22.2.1",
  "optiland_version": "0.6.3",
  "analysis": "generic",
  "viewer": false,
