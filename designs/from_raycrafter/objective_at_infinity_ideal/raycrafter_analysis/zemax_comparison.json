@@ -79,7 +79,8 @@
    },
    "strehl": {
     "zemax": 1.0,
-    "raycrafter": 0.9999999999999698
+    "raycrafter": 0.9999999999999698,
+    "raycrafter_equal_amplitude": 0.9999999999999696
    },
    "pupil_mapping_residual": 0.7600196998581237,
    "pupil_density_spread": 878992.5398979312,
@@ -126,7 +127,8 @@
    },
    "strehl": {
     "zemax": 1.0,
-    "raycrafter": 0.9999999999999714
+    "raycrafter": 0.9999999999999714,
+    "raycrafter_equal_amplitude": 0.9999999999999696
    },
    "pupil_mapping_residual": 1.3125,
    "pupil_density_spread": Infinity,
@@ -173,7 +175,8 @@
    },
    "strehl": {
     "zemax": 1.0,
-    "raycrafter": 0.9999999999999707
+    "raycrafter": 0.9999999999999707,
+    "raycrafter_equal_amplitude": 0.9999999999999696
    },
    "pupil_mapping_residual": 2.375,
    "pupil_density_spread": Infinity,

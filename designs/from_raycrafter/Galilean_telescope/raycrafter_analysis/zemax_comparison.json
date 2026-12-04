@@ -220,6 +220,7 @@
     "exit_pupil_position_mm": 13.374781825463993,
     "raycrafter": 0.17074205747978757,
     "raycrafter_peak": 0.17074205747978757,
+    "raycrafter_equal_amplitude": 0.17137557402982992,
     "grid_difference_as_is": 0.0020748851127875834,
     "grid_difference_reversed": 0.0019306714391589264,
     "raycrafter_on_grid_reversed": 0.16673650092784106,

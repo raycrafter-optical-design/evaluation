@@ -266,6 +266,7 @@
     "exit_pupil_position_mm": -400.00000000000006,
     "raycrafter": 0.9999999999999973,
     "raycrafter_peak": 0.9999999999999973,
+    "raycrafter_equal_amplitude": 0.9999999999999747,
     "zemax_wavefront_map_strehl": 0.9999999999999288
    },
    "pupil_mapping_residual": 2.2497684640020317e-05,
@@ -491,6 +492,7 @@
     "exit_pupil_position_mm": -400.00000000000006,
     "raycrafter": 0.9999999999999982,
     "raycrafter_peak": 0.9999999999999982,
+    "raycrafter_equal_amplitude": 0.9999999999999747,
     "zemax_wavefront_map_strehl": 0.9999999999999354
    },
    "pupil_mapping_residual": 0.0003292620359835502,
@@ -716,6 +718,7 @@
     "exit_pupil_position_mm": -400.00000000000006,
     "raycrafter": 1.000000000000004,
     "raycrafter_peak": 1.000000000000004,
+    "raycrafter_equal_amplitude": 0.9999999999999747,
     "zemax_wavefront_map_strehl": 0.9999999999999488
    },
    "pupil_mapping_residual": 0.0006344897063890707,

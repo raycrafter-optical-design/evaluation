@@ -198,6 +198,7 @@
     "exit_pupil_position_mm": -141.96141553519237,
     "raycrafter": 0.43858553514802967,
     "raycrafter_peak": 0.43858553514802967,
+    "raycrafter_equal_amplitude": 0.4370001960212198,
     "zemax_wavefront_map_strehl": 0.4355057181153982
    },
    "pupil_mapping_residual": 0.0018448096140861881,

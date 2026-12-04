@@ -129,7 +129,8 @@
    },
    "strehl": {
     "zemax": 0.999,
-    "raycrafter": 0.9992335814911661
+    "raycrafter": 0.9992335814911661,
+    "raycrafter_equal_amplitude": 0.9992335816455237
    },
    "pupil_mapping_residual": 1.0480785231943723,
    "pupil_density_spread": 74.05672882535342,
