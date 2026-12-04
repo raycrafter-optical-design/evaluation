@@ -107,6 +107,8 @@ evaluation_tools/
     mtf_cutoff.py            where Zemax's MTF ends, if its table shows it
     footprint_comparison.py  RayCrafter's Bench.footprint_diagram against Zemax's Footprint Diagram (raycrafter #238)
     overlays.py              units and axis limits of Zemax's points on RayCrafter's plots
+    wavefront_map_fit.py     RayCrafter's own wavefront map fitted (piston and tilt over the pupil) as Zemax's
+                             Wavefront Map is, for the rows that compare the two (raycrafter #243)
   pages/                   comparison.py (verdicts from tolerances), zemax_run.py (verdict rows
                            against our own Zemax run), zemax_run_cases.py (rows only some
                            designs have), zemax_run_page.py (those rows as tables, with the

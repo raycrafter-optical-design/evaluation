@@ -58,7 +58,10 @@ WAVEFRONT_MAP_PLANE_NOTE = (
     "2026-12-04). RayCrafter's reported RMS wavefront and Zemax's RMS operand, which take the "
     "tilt out in direction cosines on a focused image, are a different convention (on the "
     "focused designs of #243 a plane in pupil coordinates was 1.5 to 8 % from Zemax's operand), "
-    "so they are not what is compared here"
+    "so they are not what is compared here. RayCrafter's map is 65 x 65 rays over the part of "
+    "the pupil that gets light, Zemax's 64 x 64 over the whole pupil, so a difference of about "
+    "1 % can be the sampling (US005899585 at 15.12 mm: 0.993 waves at 65 rays across, 1.003 at "
+    "129 and 1.008 at 257, against Zemax's 1.011)"
 )
 F_NUMBER_NOTE = (
     "f-number: Partial where it differs from Zemax's by under "
