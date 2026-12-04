@@ -10,7 +10,10 @@ sets up the fields Zemax's plots use, asks RayCrafter for the numbers and writes
 ``<design>/raycrafter_analysis/raycrafter_results.json``, with the versions used.
 
 How a design must be adjusted for RayCrafter is in ``<design>/raycrafter.json``, each
-adjustment with its reason, and is repeated in the results.
+adjustment with its reason, and is repeated in the results. Only designs with that file (at
+present SMOD4.5, whose bespoke page reads ``raycrafter_results.json``) are analysed here; every
+other design made in Zemax gets its RayCrafter numbers from ``compare_raycrafter`` alone, and for
+those this module says so and writes nothing.
 """
 
 from __future__ import annotations
@@ -141,8 +144,16 @@ def analyze(zmx_source: Path, settings: dict) -> dict:
 
 
 def main(design_dir: Path) -> None:
-    """Analyse the one Zemax file of ``design_dir`` and write the results."""
-    settings = json.loads((design_dir / SETTINGS_FILE).read_text(encoding="utf-8"))
+    """Analyse the one Zemax file of ``design_dir`` and write the results; if the design has no
+    ``raycrafter.json``, say that it needs no analysis here and write nothing."""
+    settings_path = design_dir / SETTINGS_FILE
+    if not settings_path.exists():
+        print(
+            f"skipped {design_dir}: no {SETTINGS_FILE}, so nothing to analyse here; its "
+            "RayCrafter numbers come from evaluation_tools.from_zemax.compare_raycrafter"
+        )
+        return
+    settings = json.loads(settings_path.read_text(encoding="utf-8"))
     results = analyze(single_file(design_dir, ".zmx"), settings)
     folder = design_dir / RESULTS_FOLDER
     folder.mkdir(exist_ok=True)

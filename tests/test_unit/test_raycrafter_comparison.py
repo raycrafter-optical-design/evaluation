@@ -108,3 +108,12 @@ def test_a_curved_image_raycrafter_cannot_trace_is_shown_as_a_failure():
     assert rows[0]["label"] == "Curved image, as in the file: RMS spot"
     assert "failures" in page and "Failing: RMS spot." in page
     assert "At 11° the RMS spot is 22 µm in RayCrafter and 7.5 µm in Zemax" in page
+
+
+def test_analyze_raycrafter_skips_a_design_without_raycrafter_json(tmp_path, capsys):
+    from evaluation_tools.from_zemax import analyze_raycrafter
+
+    analyze_raycrafter.main(tmp_path)
+
+    assert "skipped" in capsys.readouterr().out
+    assert not (tmp_path / analyze_raycrafter.RESULTS_FOLDER).exists()
