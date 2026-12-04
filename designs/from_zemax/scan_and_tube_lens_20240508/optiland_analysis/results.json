@@ -1,0 +1,356 @@
+{
+ "versions": {
+  "optiland": "0.6.3"
+ },
+ "figs": {
+  "layout": "figs/layout.png",
+  "rms_spot": "figs/rms_spot.png",
+  "spots": "figs/spots.png",
+  "layout_3d_png": "figs/layout_3d.png"
+ },
+ "zmx": "20240508_scan_and_tube_lens.ZMX",
+ "wavelengths_um": [
+  0.8,
+  0.95,
+  1.0,
+  1.04
+ ],
+ "primary_um": 0.8,
+ "fields_deg": [
+  0.0,
+  1.0,
+  2.0,
+  3.0,
+  6.0
+ ],
+ "field_unit": "deg",
+ "EPD_mm": 6.0,
+ "surfaces_zemax": 17,
+ "surfaces_optiland": 17,
+ "lens_table": [
+  {
+   "zemax": 0,
+   "comment": "",
+   "type": "STANDARD",
+   "radius_mm": null,
+   "thickness_mm": null,
+   "glass": "",
+   "diam_mm": 0.0,
+   "diam_is_automatic": true,
+   "clear_aperture_mm": null,
+   "is_stop": false,
+   "optiland_radius_mm": null,
+   "is_mirror": false
+  },
+  {
+   "zemax": 1,
+   "comment": "",
+   "type": "STANDARD",
+   "radius_mm": null,
+   "thickness_mm": 56.0,
+   "glass": "",
+   "diam_mm": 2.0,
+   "diam_is_automatic": false,
+   "clear_aperture_mm": null,
+   "is_stop": true,
+   "optiland_radius_mm": null,
+   "is_mirror": false
+  },
+  {
+   "zemax": 2,
+   "comment": "",
+   "type": "STANDARD",
+   "radius_mm": 280.54999999999995,
+   "thickness_mm": 2.0,
+   "glass": "N-SF6HT",
+   "diam_mm": 25.4,
+   "diam_is_automatic": false,
+   "clear_aperture_mm": 25.4,
+   "is_stop": false,
+   "optiland_radius_mm": 280.54999999999995,
+   "is_mirror": false
+  },
+  {
+   "zemax": 3,
+   "comment": "",
+   "type": "STANDARD",
+   "radius_mm": 55.98000000000003,
+   "thickness_mm": 13.0,
+   "glass": "N-LAK22",
+   "diam_mm": 25.4,
+   "diam_is_automatic": false,
+   "clear_aperture_mm": 25.4,
+   "is_stop": false,
+   "optiland_radius_mm": 55.98000000000003,
+   "is_mirror": false
+  },
+  {
+   "zemax": 4,
+   "comment": "AC508-100-B",
+   "type": "STANDARD",
+   "radius_mm": -65.77000000000008,
+   "thickness_mm": 2.0,
+   "glass": "",
+   "diam_mm": 25.4,
+   "diam_is_automatic": false,
+   "clear_aperture_mm": 25.4,
+   "is_stop": false,
+   "optiland_radius_mm": -65.77000000000008,
+   "is_mirror": false
+  },
+  {
+   "zemax": 5,
+   "comment": "LE1015-B",
+   "type": "STANDARD",
+   "radius_mm": 65.16000000000017,
+   "thickness_mm": 6.18,
+   "glass": "N-BK7",
+   "diam_mm": 25.4,
+   "diam_is_automatic": false,
+   "clear_aperture_mm": 25.4,
+   "is_stop": false,
+   "optiland_radius_mm": 65.16000000000017,
+   "is_mirror": false
+  },
+  {
+   "zemax": 6,
+   "comment": "",
+   "type": "STANDARD",
+   "radius_mm": 171.60000000000082,
+   "thickness_mm": 60.3,
+   "glass": "",
+   "diam_mm": 25.4,
+   "diam_is_automatic": false,
+   "clear_aperture_mm": 25.4,
+   "is_stop": false,
+   "optiland_radius_mm": 171.60000000000082,
+   "is_mirror": false
+  },
+  {
+   "zemax": 7,
+   "comment": "",
+   "type": "STANDARD",
+   "radius_mm": null,
+   "thickness_mm": 190.3,
+   "glass": "",
+   "diam_mm": 7.023385211081131,
+   "diam_is_automatic": true,
+   "clear_aperture_mm": null,
+   "is_stop": false,
+   "optiland_radius_mm": null,
+   "is_mirror": false
+  },
+  {
+   "zemax": 8,
+   "comment": "",
+   "type": "STANDARD",
+   "radius_mm": -2290.9236287944564,
+   "thickness_mm": 5.999999658711522,
+   "glass": "N-SF5",
+   "diam_mm": 25.4,
+   "diam_is_automatic": false,
+   "clear_aperture_mm": 25.4,
+   "is_stop": false,
+   "optiland_radius_mm": -2290.9236287944564,
+   "is_mirror": false
+  },
+  {
+   "zemax": 9,
+   "comment": "",
+   "type": "STANDARD",
+   "radius_mm": 152.80553073613,
+   "thickness_mm": 7.999992746960276,
+   "glass": "N-SK2",
+   "diam_mm": 25.4,
+   "diam_is_automatic": false,
+   "clear_aperture_mm": 25.4,
+   "is_stop": false,
+   "optiland_radius_mm": 152.80553073613,
+   "is_mirror": false
+  },
+  {
+   "zemax": 10,
+   "comment": "ACT508-400-B",
+   "type": "STANDARD",
+   "radius_mm": -189.7672698241987,
+   "thickness_mm": 1.0,
+   "glass": "",
+   "diam_mm": 25.4,
+   "diam_is_automatic": false,
+   "clear_aperture_mm": 25.4,
+   "is_stop": false,
+   "optiland_radius_mm": -189.7672698241987,
+   "is_mirror": false
+  },
+  {
+   "zemax": 11,
+   "comment": "ACT508-400-B",
+   "type": "STANDARD",
+   "radius_mm": 189.7672698241987,
+   "thickness_mm": 7.999992746960276,
+   "glass": "N-SK2",
+   "diam_mm": 25.4,
+   "diam_is_automatic": false,
+   "clear_aperture_mm": 25.4,
+   "is_stop": false,
+   "optiland_radius_mm": 189.7672698241987,
+   "is_mirror": false
+  },
+  {
+   "zemax": 12,
+   "comment": "",
+   "type": "STANDARD",
+   "radius_mm": -152.80553073613,
+   "thickness_mm": 5.999999658711522,
+   "glass": "N-SF5",
+   "diam_mm": 25.4,
+   "diam_is_automatic": false,
+   "clear_aperture_mm": 25.4,
+   "is_stop": false,
+   "optiland_radius_mm": -152.80553073613,
+   "is_mirror": false
+  },
+  {
+   "zemax": 13,
+   "comment": "",
+   "type": "STANDARD",
+   "radius_mm": 2290.9236287944564,
+   "thickness_mm": 53.33,
+   "glass": "",
+   "diam_mm": 25.4,
+   "diam_is_automatic": false,
+   "clear_aperture_mm": 25.4,
+   "is_stop": false,
+   "optiland_radius_mm": 2290.9236287944564,
+   "is_mirror": false
+  },
+  {
+   "zemax": 15,
+   "comment": "",
+   "type": "STANDARD",
+   "radius_mm": null,
+   "thickness_mm": 0.0,
+   "glass": "MIRROR",
+   "diam_mm": 19.68747488694271,
+   "diam_is_automatic": true,
+   "clear_aperture_mm": null,
+   "is_stop": false,
+   "optiland_radius_mm": null,
+   "is_mirror": true
+  },
+  {
+   "zemax": 17,
+   "comment": "",
+   "type": "PARAXIAL",
+   "radius_mm": null,
+   "thickness_mm": -12.5,
+   "glass": "",
+   "diam_mm": 10.0,
+   "diam_is_automatic": false,
+   "clear_aperture_mm": null,
+   "is_stop": false,
+   "optiland_radius_mm": null,
+   "is_mirror": false
+  },
+  {
+   "zemax": 18,
+   "comment": "",
+   "type": "STANDARD",
+   "radius_mm": null,
+   "thickness_mm": 0.0,
+   "glass": "",
+   "diam_mm": 0.44009384978209987,
+   "diam_is_automatic": true,
+   "clear_aperture_mm": null,
+   "is_stop": false,
+   "optiland_radius_mm": null,
+   "is_mirror": false
+  }
+ ],
+ "wavefront": {
+  "works": true,
+  "on_axis_strehl": 0.9284019310591358
+ },
+ "EFL_mm": -4.194252717534851,
+ "semi_diameter_check": [
+  {
+   "excluded_reason": null,
+   "zemax_surface": 7,
+   "optiland_surface": 7,
+   "comment": "",
+   "zemax_mm": 7.023385211081131,
+   "optiland_mm": 7.025717438031588
+  },
+  {
+   "excluded_reason": null,
+   "zemax_surface": 15,
+   "optiland_surface": 14,
+   "comment": "",
+   "zemax_mm": 19.68747488694271,
+   "optiland_mm": 19.687474886942677
+  },
+  {
+   "excluded_reason": null,
+   "zemax_surface": 18,
+   "optiland_surface": 16,
+   "comment": "",
+   "zemax_mm": 0.44009384978209987,
+   "optiland_mm": 0.44054556238017417
+  }
+ ],
+ "transmission_vs_field": {
+  "field_deg": [
+   0.0,
+   1.0,
+   2.0,
+   3.0,
+   6.0
+  ],
+  "fraction": [
+   1.0,
+   1.0,
+   1.0,
+   1.0,
+   1.0
+  ]
+ },
+ "spot_reference": {
+  "kind": "airy",
+  "label": "Airy radius",
+  "radius_um": 0.8385006360984596,
+  "image_NA": 0.5819912102519829
+ },
+ "field_scan": [
+  {
+   "field_deg": 0.0,
+   "rms_um": 0.38085415598573213,
+   "chief_y_mm": 0.0,
+   "rays_reaching_image": 1801
+  },
+  {
+   "field_deg": 1.0,
+   "rms_um": 0.38214698378067197,
+   "chief_y_mm": -0.07320081526557942,
+   "rays_reaching_image": 1801
+  },
+  {
+   "field_deg": 2.0,
+   "rms_um": 0.38711031218724773,
+   "chief_y_mm": -0.14638719312040394,
+   "rays_reaching_image": 1801
+  },
+  {
+   "field_deg": 3.0,
+   "rms_um": 0.39891399130684974,
+   "chief_y_mm": -0.2195450173152267,
+   "rays_reaching_image": 1801
+  },
+  {
+   "field_deg": 6.0,
+   "rms_um": 0.5262516762310422,
+   "chief_y_mm": -0.4387180253850147,
+   "rays_reaching_image": 1801
+  }
+ ],
+ "glb": "model.glb"
+}

@@ -133,7 +133,7 @@ def system_as_read(**changes):
     return system | changes
 
 
-def run_as_exported(tmp_path, monkeypatch, settings, system):
+def run_as_exported(tmp_path, monkeypatch, settings, system, name="as_exported"):
     """Run ``do_own_fields`` on an exported design with every question to Zemax answered by a stand-in."""
     run = reference.Run(None, None, tmp_path, settings)
     ray = {"px": 0.0, "py": 0.0, "X": 1.0, "Y": 2.0}
@@ -146,7 +146,7 @@ def run_as_exported(tmp_path, monkeypatch, settings, system):
     for module in (reference, zemax_windows):  # the prescription, and every other analysis
         monkeypatch.setattr(module, "run_analysis", lambda run, name, *_: analyses.append(name))
     monkeypatch.setattr(reference, "save_as_zemax_writes_it", lambda *_: None)
-    reference.do_own_fields(run, tmp_path / "design.zmx", "as_exported")
+    reference.do_own_fields(run, tmp_path / "design.zmx", name)
     return run, analyses
 
 
@@ -768,3 +768,34 @@ def test_the_plan_lists_the_rays_at_paraxial_surfaces_where_asked(capsys):
     settings["sampling"]["rays_at_paraxial_surface"] = True
     zemax_settings.list_plan(design, settings)
     assert "rays at each Paraxial surface" in capsys.readouterr().out
+
+
+def test_a_field_the_file_repeats_is_skipped_and_recorded(tmp_path, monkeypatch):
+    # Rob's decision (scan_and_tube_lens_20240508): a repeated field is a mistake in the file;
+    # it stays there, but no analysis takes it into account.
+    file_fields = [{"x": 0.0, "y": y} for y in (0.0, 1.0, 6.0, 0.0, 0.0)]
+    settings = exported_settings(field_type="Angle", fields_y=[0, 1, 6]) | {
+        "own_fields": {"fields_y": [0, 1, 6]}
+    }
+    system = system_as_read(field_type="Angle", fields=file_fields)
+    for name in ("as_exported", "own_fields"):
+        out = tmp_path / name
+        out.mkdir()
+        run, analyses = run_as_exported(out, monkeypatch, settings, system, name)
+        assert run.failed == [] and run.warnings == []
+        rows = (out / name / "fields.csv").read_text().splitlines()
+        assert len(rows) == 1 + 3
+        assert [row.split(",")[0] for row in rows[1:]] == ["1", "2", "3"]
+        folders = {a.split("/")[1] for a in analyses if a.split("/")[1].endswith("_deg")}
+        assert len(folders) == 3
+        assert run.duplicate_fields_skipped == [
+            {"field": 4, "x": 0.0, "y": 0.0, "same_as": 1},
+            {"field": 5, "x": 0.0, "y": 0.0, "same_as": 1},
+        ]
+        assert len(system["fields"]) == 5  # the file's own list is untouched
+
+
+def test_distinct_field_numbers_keep_file_numbers():
+    from evaluation_tools.from_zemax.duplicate_fields import distinct_field_numbers
+
+    assert distinct_field_numbers([(0, 0), (0, 1), (0, 0), (1, 0), (0, 1)]) == [1, 2, 4]

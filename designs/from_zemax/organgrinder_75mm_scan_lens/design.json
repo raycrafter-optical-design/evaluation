@@ -1,0 +1,17 @@
+{
+ "name": "organgrinder_75mm_scan_lens",
+ "title": "75 mm scan lens for the OrganGrinder",
+ "summary": "A collimated 5.5 mm beam at 0.92 um through a negative lens, a plano-convex lens, a doublet pair and a long run to a flat image: effective focal length 73.4 mm, f/13.3, fields 0, 5 and 11 degrees. No tilts, no mirror, one configuration.",
+ "zmx": "75mm_scan_lens_for_organgrinder.ZMX",
+ "wavelengths_um": [
+  0.92
+ ],
+ "raycrafter": "design added; loads, and its chief rays equal Optiland's; not yet compared with a Zemax run",
+ "lede": "Design added. A scan lens (the file's lens comments name LC1120-B, LB1106-B and an ACT508-200-B pair) for a 5.5 mm beam at 0.92 um, with the stop at the first surface. It is the simple case: spherical surfaces, no tilts or fold mirror, no configurations, and three fields (0, 5 and 11 degrees) in the file. Zemax has not been run on it yet, so no row has a verdict from Zemax. Optiland loads the file and agrees with the semi-diameters Zemax stored (2.75 and 13.883 mm). It gives an effective focal length of 73.36 mm (the file's name says 75 mm), f/13.34, an RMS spot of 2.1, 4.4 and 8.2 um at the three fields (Airy radius 15 um) and an on-axis Strehl ratio of 0.98. RayCrafter (dev) loads it without notes, reads the three wavelengths, and its chief rays at the image (0, 6.37748 and 13.81237 mm) are Optiland's to 1e-12 mm.",
+ "zemax_version": "OpticStudio (not yet run)",
+ "optiland_version": "0.6.3",
+ "analysis": "generic",
+ "viewer": false,
+ "not_working": [],
+ "source": "Supplied by Rob Campbell (rezemaxdesigns folder); not published elsewhere"
+}

@@ -31,6 +31,7 @@ import numpy as np
 
 from evaluation_tools.from_zemax import digitise_svg, optiland_output
 from evaluation_tools.from_zemax.draw_layout import draw_layout
+from evaluation_tools.from_zemax.duplicate_fields import distinct_field_numbers
 from evaluation_tools.from_zemax.export_3d import export_3d
 from evaluation_tools.from_zemax.load_system import load
 from evaluation_tools.from_zemax.optiland_output import image_na, local_xy, save, to_np
@@ -97,8 +98,11 @@ def tilt_configurations(text: str) -> list[float]:
 
 # ------------------------------------------------------------------- tracing ---
 def field_fractions(op) -> tuple[list[float], list[float]]:
-    """Field angles (deg) in the file and their normalised Hy coordinates for ``op.trace``."""
-    angles = [float(f.y) for f in op.fields.fields]
+    """Distinct field angles (deg) in the file and their normalised Hy for ``op.trace``."""
+    # A field that repeats an earlier one is a mistake in the file and is skipped (Rob, 2026-12-04).
+    fields = op.fields.fields
+    kept = distinct_field_numbers([(float(f.x), float(f.y)) for f in fields])
+    angles = [float(fields[number - 1].y) for number in kept]
     largest = max(abs(a) for a in angles) or 1.0
     return angles, [a / largest for a in angles]
 

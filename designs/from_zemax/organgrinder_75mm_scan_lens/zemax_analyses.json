@@ -1,0 +1,27 @@
+{
+ "zmx": "75mm_scan_lens_for_organgrinder.ZMX",
+ "own_fields": {
+  "field_type": "Angle",
+  "fields_y": [
+   0,
+   5,
+   11
+  ]
+ },
+ "index_wavelengths_um": [
+  0.78,
+  0.92,
+  1.064
+ ],
+ "sampling": {
+  "wavelength": 2,
+  "ray_rings": 10,
+  "fft_pupil": "S_256x256",
+  "wavefront_map": "S_64x64",
+  "huygens_pupil": "S_128x128",
+  "huygens_image": "S_128x128",
+  "huygens_image_delta_um": 1.0,
+  "mtf_max_per_mm": 80.0,
+  "focus_range_mm": 2.0
+ }
+}

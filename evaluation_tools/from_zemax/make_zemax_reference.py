@@ -82,6 +82,10 @@ from typing import Any
 sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
 
 from evaluation_tools.from_raycrafter.export_record import RECORD_FILE  # noqa: E402
+from evaluation_tools.from_zemax.duplicate_fields import (  # noqa: E402
+    distinct_field_numbers,
+    skipped_duplicates,
+)
 from evaluation_tools.from_zemax.zemax_footprint import trace_footprints  # noqa: E402
 from evaluation_tools.from_zemax.zemax_glass import (  # noqa: E402
     ignored_surfaces,
@@ -133,6 +137,18 @@ CHIEF_COLUMNS = ["chief_X", "chief_Y", "chief_L", "chief_M", "chief_N"]  # trace
 NOT_GLASSES = ("", "-", None, "MIRROR")
 
 
+def numbered_fields(system: dict[str, Any]) -> list[tuple[int, tuple[float, float, float, float]]]:
+    """``(file's field number, (x, y, Hx, Hy))`` of each distinct field.
+
+    A field that repeats an earlier one (same x and y, hence same type) is left out: Rob's
+    decision, see ``duplicate_fields``. The number stays the file's, as Zemax's field analyses
+    are asked for by it. Normalisation is by the largest field of the whole file.
+    """
+    fields = normalised_fields(system)
+    kept = distinct_field_numbers([(f["x"], f["y"]) for f in system["fields"]])
+    return [(number, fields[number - 1]) for number in kept]
+
+
 # --------------------------------------------------------------------------------------------
 # Plain helpers (no Zemax)
 # --------------------------------------------------------------------------------------------
@@ -163,6 +179,7 @@ class Run:
         self.failed: list[str] = []
         self.warnings: list[str] = []
         self.written: list[str] = []
+        self.duplicate_fields_skipped: list[dict[str, Any]] = []
 
     def attempt(self, step: str, function: Callable[[], Any]) -> Any:
         """Run ``function``; on failure log the traceback, note ``step`` and return None."""
@@ -534,7 +551,7 @@ def check_as_expected(run: Run, system: dict[str, Any]) -> None:
     expected = run.settings["as_exported"]
     found = {
         "field_type": system["field_type"],
-        "fields_y": [field["y"] for field in system["fields"]],
+        "fields_y": [field["y"] for _, field in numbered_fields_of_file(system)],
         "afocal_image_space": system["afocal_image_space"],
         "wavelengths_um": [each["wavelength"] for each in system["wavelengths_um"]],
         "aperture_type": system["aperture_type"],
@@ -566,13 +583,27 @@ def check_as_expected(run: Run, system: dict[str, Any]) -> None:
             run.warn(f"as_exported: {key} is {value}; the design says {expected[key]}")
 
 
+def numbered_fields_of_file(system: dict[str, Any]) -> list[tuple[int, dict[str, float]]]:
+    """``(number, field)`` of each distinct field of the file (``fields_y`` lists these)."""
+    return [(number, system["fields"][number - 1]) for number, _ in numbered_fields(system)]
+
+
+def note_duplicate_fields(run: Run, system: dict[str, Any]) -> None:
+    """Keep the file's repeated fields for ``run.json``; they are skipped in the analyses."""
+    skipped = skipped_duplicates([(f["x"], f["y"]) for f in system["fields"]])
+    for each in skipped:
+        if each not in run.duplicate_fields_skipped:
+            run.duplicate_fields_skipped.append(each)
+            LOG.info("field %d repeats field %d: skipped", each["field"], each["same_as"])
+
+
 def do_own_fields(run: Run, source: Path, name: str) -> None:
     """The file untouched, at its own fields; an exported one is checked to be as expected."""
     LOG.info("==== %s", name)
     system = open_design(run, source)
     if name == "as_exported":
         check_as_expected(run, system)
-    elif [field["y"] for field in system["fields"]] != run.settings[name]["fields_y"]:
+    elif [f["y"] for _, f in numbered_fields_of_file(system)] != run.settings[name]["fields_y"]:
         run.warn(f"{name}: the fields are {system['fields']}")
     run.write_json(f"{name}/system.json", system)
     run.attempt(
@@ -595,7 +626,7 @@ def save_as_zemax_writes_it(run: Run, source: Path, name: str) -> None:
 def do_surfaces_and_fields(run: Run, name: str, system: dict[str, Any]) -> None:
     """How far the rays of each field reach on each surface, then everything over the fields."""
     surfaces: list[dict[str, Any]] = []
-    for number, (_, y, hx, hy) in enumerate(normalised_fields(system), start=1):
+    for number, (_, y, hx, hy) in numbered_fields(system):
         label = {"field": number, f"field_y_{FIELD_UNITS[system['field_type']]}": y}
         located = run.attempt(
             f"{name} field {number} surfaces",
@@ -658,7 +689,7 @@ def do_float_by_stop_size(run: Run, source: Path, name: str) -> None:
     )
     rows = [
         {"field": number, **beam_numbers(run, hx, hy)}
-        for number, (_, _, hx, hy) in enumerate(normalised_fields(system), start=1)
+        for number, (_, _, hx, hy) in numbered_fields(system)
     ]
     run.attempt(f"{name} numbers", lambda: run.write_csv(f"{name}/fields.csv", rows))
 
@@ -777,7 +808,7 @@ def do_quick_focus(run: Run, source: Path, name: str) -> None:
     run.write_json(f"{name}/quick_focus.json", found)
     rows = [
         {"field": number, **beam_numbers(run, hx, hy)}
-        for number, (_, _, hx, hy) in enumerate(normalised_fields(system), start=1)
+        for number, (_, _, hx, hy) in numbered_fields(system)
     ]
     run.attempt(f"{name} numbers", lambda: run.write_csv(f"{name}/fields.csv", rows))
 
@@ -795,7 +826,7 @@ def scan_fields(run: Run, relative: str, largest: float, unit: str, wavelength: 
 def trace_fields(run: Run, name: str, system: dict[str, Any], wavelength: int) -> None:
     """The rays of every field at the image, at one wavelength."""
     rays: list[dict[str, Any]] = []
-    for number, (_, _, hx, hy) in enumerate(normalised_fields(system), start=1):
+    for number, (_, _, hx, hy) in numbered_fields(system):
         traced = run.attempt(
             f"{name} field {number} wavelength {wavelength} rays",
             lambda hx=hx, hy=hy: trace_pupil(run, hx, hy, "Image", wavelength),
@@ -810,7 +841,7 @@ def trace_sagittal_fans(run: Run, name: str, system: dict[str, Any], points: int
     image, with each ray's OPD: ``rays_at_image_sagittal_fan.csv``."""
     unit = FIELD_UNITS[system["field_type"]]
     rays: list[dict[str, Any]] = []
-    for number, (x, y, hx, hy) in enumerate(normalised_fields(system), start=1):
+    for number, (x, y, hx, hy) in numbered_fields(system):
         label = {"field": number, f"field_x_{unit}": x, f"field_y_{unit}": y}
         traced = run.attempt(
             f"{name} field {number} sagittal fan",
@@ -859,7 +890,7 @@ def trace_paraxial_surfaces(run: Run, name: str, system: dict[str, Any]) -> None
     unit = FIELD_UNITS[system["field_type"]]
     for surface in paraxial_surfaces(run):
         rays: list[dict[str, Any]] = []
-        for number, (x, y, hx, hy) in enumerate(normalised_fields(system), start=1):
+        for number, (x, y, hx, hy) in numbered_fields(system):
             label = {"field": number, f"field_x_{unit}": x, f"field_y_{unit}": y}
             traced = run.attempt(
                 f"{name} field {number} rays at surface {surface}",
@@ -873,9 +904,10 @@ def trace_paraxial_surfaces(run: Run, name: str, system: dict[str, Any]) -> None
 def do_fields(run: Run, name: str, system: dict[str, Any]) -> None:
     """Everything that is done at each field of the loaded system, and over its fields."""
     unit = FIELD_UNITS[system["field_type"]]
+    note_duplicate_fields(run, system)
     numbers: list[dict[str, Any]] = []
     rays: list[dict[str, Any]] = []
-    for number, (x, y, hx, hy) in enumerate(normalised_fields(system), start=1):
+    for number, (x, y, hx, hy) in numbered_fields(system):
         label = {"field": number, f"field_x_{unit}": x, f"field_y_{unit}": y}
         row = {**label, **beam_numbers(run, hx, hy)}
         numbers.append(row)
@@ -908,7 +940,7 @@ def do_fields(run: Run, name: str, system: dict[str, Any]) -> None:
         trace_fields(run, name, system, wave)
 
     write_analyses(run, name, field_analyses(run.settings["sampling"]))
-    for number, (_, y, _, _) in enumerate(normalised_fields(system), start=1):
+    for number, (_, y, _, _) in numbered_fields(system):
         folder = f"{name}/field_{angle_label(y)}_{unit}"
         write_analyses(run, folder, beam_analyses(run.settings["sampling"], number))
 
@@ -1016,6 +1048,7 @@ def do_design(zos: Any, oss: Any, design_dir: Path, settings: dict[str, Any], ou
         "settings": settings,
         "failed_steps": run.failed,
         "warnings": run.warnings,
+        "duplicate_fields_skipped": run.duplicate_fields_skipped,
     }
     if "as_exported" in settings:  # which export, from which design and RayCrafter
         record = json.loads((design_dir / RECORD_FILE).read_text(encoding="utf-8"))
