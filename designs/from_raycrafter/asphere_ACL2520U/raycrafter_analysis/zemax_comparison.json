@@ -302,6 +302,22 @@
      "tangential": 0.004458145795907503,
      "sagittal": 0.004458145795910987
     },
+    "zemax_two_methods": {
+     "tangential": {
+      "frequency_per_mm": 70.0,
+      "zemax_fft": 0.5325632791430023,
+      "zemax_huygens": 0.557086083645302,
+      "raycrafter": 0.5496059139253479,
+      "gap": 0.02452280450229971
+     },
+     "sagittal": {
+      "frequency_per_mm": 70.0,
+      "zemax_fft": 0.5325632791430023,
+      "zemax_huygens": 0.5570860836453015,
+      "raycrafter": 0.549605913925348,
+      "gap": 0.024522804502299267
+     }
+    },
     "geometric": {
      "tangential": 0.12593456920393117,
      "frequencies_compared": 100,
@@ -336,6 +352,22 @@
     "outside_zemax_range": {
      "tangential": 0.004458145795907503,
      "sagittal": 0.004458145795910987
+    },
+    "zemax_two_methods": {
+     "tangential": {
+      "frequency_per_mm": 70.0,
+      "zemax_fft": 0.5325632791430023,
+      "zemax_huygens": 0.557086083645302,
+      "raycrafter": 0.5496059139253479,
+      "gap": 0.02452280450229971
+     },
+     "sagittal": {
+      "frequency_per_mm": 70.0,
+      "zemax_fft": 0.5325632791430023,
+      "zemax_huygens": 0.5570860836453015,
+      "raycrafter": 0.549605913925348,
+      "gap": 0.024522804502299267
+     }
     },
     "geometric": {
      "tangential": 0.12593456920393117,
@@ -584,6 +616,22 @@
      "tangential": 0.013665505598647126,
      "sagittal": 0.03264917323085578
     },
+    "zemax_two_methods": {
+     "tangential": {
+      "frequency_per_mm": 16.153846153846153,
+      "zemax_fft": 0.49543588805831157,
+      "zemax_huygens": 0.567242106944035,
+      "raycrafter": 0.5384983936466167,
+      "gap": 0.07180621888572342
+     },
+     "sagittal": {
+      "frequency_per_mm": 32.30769230769231,
+      "zemax_fft": 0.36107820850761807,
+      "zemax_huygens": 0.46048265912590264,
+      "raycrafter": 0.41212651738308553,
+      "gap": 0.09940445061828457
+     }
+    },
     "geometric": {
      "tangential": 0.07452546440337102,
      "frequencies_compared": 100,
@@ -618,6 +666,22 @@
     "outside_zemax_range": {
      "tangential": 0.013665505598647126,
      "sagittal": 0.03264917323085578
+    },
+    "zemax_two_methods": {
+     "tangential": {
+      "frequency_per_mm": 16.153846153846153,
+      "zemax_fft": 0.49543588805831157,
+      "zemax_huygens": 0.567242106944035,
+      "raycrafter": 0.5384983936466167,
+      "gap": 0.07180621888572342
+     },
+     "sagittal": {
+      "frequency_per_mm": 32.30769230769231,
+      "zemax_fft": 0.36107820850761807,
+      "zemax_huygens": 0.46048265912590264,
+      "raycrafter": 0.41212651738308553,
+      "gap": 0.09940445061828457
+     }
     },
     "geometric": {
      "tangential": 0.07452546440337102,

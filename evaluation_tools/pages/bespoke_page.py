@@ -13,7 +13,7 @@ from datetime import date
 from pathlib import Path
 
 from evaluation_tools.designs import load_json
-from evaluation_tools.pages import zemax_run_page
+from evaluation_tools.pages import zemax_run_page, zemax_spread
 from evaluation_tools.pages.comparison import (
     evaluate_rows,
     format_value,
@@ -176,6 +176,8 @@ def build_design(design_dir: Path, write: bool = True) -> dict:
         if "raycrafter_counts" in run:
             entry["raycrafter_counts"] = run["raycrafter_counts"]
             entry["raycrafter_rows"] = run["raycrafter_rows"]
+        if "zemax_spread" in run:
+            entry["zemax_spread"] = run["zemax_spread"]["landing"]
     if not write:
         return entry
     template = move_layout_first(
@@ -199,5 +201,7 @@ def build_design(design_dir: Path, write: bool = True) -> dict:
         .replace("@@CHART_DATA@@", json.dumps(chart_data(results, digitised, raycrafter)))
     )
     page = move_section_before(link_upstream_issues(page), "zemax-run", "reproduce")
+    if run and "zemax_spread" in run:
+        page = zemax_spread.insert_callout(page, run["zemax_spread"]["callout"])
     write_page((design_dir / "HTML_summary" / "index.html"), page)
     return entry

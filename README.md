@@ -63,7 +63,13 @@ evaluation_tools/
   prose_check.py           checks a design's hand-written text against its numbers (a number no table or
                            analysis file holds; a closed issue called open); run by tests/test_unit/test_design_prose.py,
                            with its exceptions (each with a reason) in tests/test_unit/prose_number_exceptions.json
-  mtf_plot.py              Zemax's FFT and Huygens MTF curves over RayCrafter's MTF plot
+  mtf_plot.py              Zemax's FFT and Huygens MTF curves over RayCrafter's MTF plot, the band between them
+                           shaded and its width against the fail limit in the legend
+  strehl_plot.py           Strehl ratio against field with each of Zemax's own numbers (Huygens PSF, Wavefront Map,
+                           FFT PSF peak), the band between them, and RayCrafter's; drawn only where they differ
+                           by more than the fail limit
+  zemax_spread.py          where Zemax's own two MTFs (and Strehl numbers) differ, and where RayCrafter sits against
+                           the band: the numbers the plots, notes and the page box use (no verdicts, no tolerances)
   reference_guard.py       pre-commit hook: Zemax reference output is only ever added to
   from_zemax/              designs made in Zemax:
     load_system.py           Zemax file to Optiland, with the local Optiland patches
@@ -121,6 +127,9 @@ evaluation_tools/
                            raycrafter_curved.py (RayCrafter failing on a curved image),
                            raycrafter_page.py, raycrafter_sections.py, cut_beam_rows.py,
                            row_links.py (each verdict row's label links to the plot or table it comes from),
+                           zemax_spread.py (the "Zemax disagrees with itself" box under a page's lede, its section
+                           "Zemax against itself", the extra sentence in the MTF, Strehl and RMS wavefront rows' notes
+                           and the landing page's one-line note; verdicts and tolerances untouched),
                            landing.py, redirects.py, upstream_links.py,
                            design_layout.py (moves a page's layout section to its top),
                            page_wrapper.html

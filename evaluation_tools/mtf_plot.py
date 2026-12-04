@@ -4,12 +4,19 @@ Zemax's FFT MTF is drawn as open circles (tangential) and squares (sagittal), as
 Huygens MTF, where the run has one, as crosses (tangential) and plus signs (sagittal), in the same
 red. Both are drawn because they weight the pupil differently where its ray density in direction
 cosine varies, and then neither is a reference for RayCrafter (``pages/diffraction_rows.py``).
+
+Where there is a Huygens MTF the band between the two Zemax curves is shaded, each curve is also
+drawn as a thin line, and a note on the plot gives how far apart they are against the fail limit
+(``tolerances.MTF.partial``), so that "matching Zemax" is seen to be a range, not a line.
 """
 
 from __future__ import annotations
 
 from typing import Any
 
+import numpy as np
+
+from evaluation_tools.pages.tolerances import MTF
 from evaluation_tools.plot_style import ZEMAX_COLOUR, ZEMAX_MARKS
 
 FFT_MARKS = (("Tangential", ZEMAX_MARKS), ("Sagittal", {**ZEMAX_MARKS, "marker": "s"}))
@@ -23,6 +30,28 @@ GEOMETRIC_MARKS = (
     ("Tangential", {"color": ZEMAX_COLOUR, "ls": "none", "marker": "^", "ms": 5, "mfc": "none"}),
     ("Sagittal", {"color": ZEMAX_COLOUR, "ls": "none", "marker": "v", "ms": 5, "mfc": "none"}),
 )
+
+
+def zemax_band(fft_curves: dict, huygens_curves: dict, name: str) -> tuple:
+    """The band between Zemax's FFT and Huygens MTF of one azimuth, on the FFT frequencies up to
+    the highest the Huygens MTF reaches: ``(frequency, lower, upper)``."""
+    fft_frequency, fft_values = fft_curves[name]
+    huygens_frequency, huygens_values = huygens_curves[name]
+    inside = fft_frequency <= huygens_frequency[-1]
+    huygens = np.interp(fft_frequency[inside], huygens_frequency, huygens_values)
+    fft = fft_values[inside]
+    return fft_frequency[inside], np.minimum(fft, huygens), np.maximum(fft, huygens)
+
+
+def widest_gap(fft_curves: dict, huygens_curves: dict) -> float:
+    """The largest distance between Zemax's two MTF curves over both azimuths."""
+    gaps = [
+        (upper - lower).max()
+        for _, lower, upper in (
+            zemax_band(fft_curves, huygens_curves, name) for name in ("Tangential", "Sagittal")
+        )
+    ]
+    return float(max(gaps))
 
 
 def plot_zemax_mtf(
@@ -53,11 +82,19 @@ def plot_zemax_mtf(
         point (it is on a coarse grid) as triangles.
     """
     prefix = "Zemax FFT" if huygens_curves else "Zemax"
+    if huygens_curves:
+        _draw_band(axes, fft_curves, huygens_curves)
+        for line in axes.get_lines():  # RayCrafter's own curves, named so the legend says whose
+            if line.get_label() in ("tangential", "sagittal"):
+                line.set_label(f"RayCrafter, {line.get_label()}")
     for name, marks in FFT_MARKS:
         frequency, values = fft_curves[name]
+        if huygens_curves:
+            axes.plot(frequency, values, color=ZEMAX_COLOUR, lw=0.8, alpha=0.7, zorder=8)
         axes.plot(frequency[::every], values[::every], **marks, label=f"{prefix}, {name.lower()}")
     for name, marks in HUYGENS_MARKS if huygens_curves else ():
         frequency, values = huygens_curves[name]
+        axes.plot(frequency, values, color=ZEMAX_COLOUR, lw=0.8, ls="--", alpha=0.7, zorder=8)
         axes.plot(
             frequency[3::huygens_every],
             values[3::huygens_every],
@@ -67,3 +104,28 @@ def plot_zemax_mtf(
     for name, marks in GEOMETRIC_MARKS if geometric_curves else ():
         frequency, values = geometric_curves[name]
         axes.plot(frequency, values, **marks, label=f"Zemax Geometric, {name.lower()}")
+
+
+def _draw_band(axes: Any, fft_curves: dict, huygens_curves: dict) -> None:
+    """Shade the band between Zemax's two MTFs (both azimuths, one legend entry that says how wide
+    it is against the fail limit)."""
+    gap = widest_gap(fft_curves, huygens_curves)
+    verdict = (
+        f"more than the {MTF.partial:g} fail limit" if gap > MTF.partial else "within the limit"
+    )
+    for position, name in enumerate(("Tangential", "Sagittal")):
+        frequency, lower, upper = zemax_band(fft_curves, huygens_curves, name)
+        axes.fill_between(
+            frequency,
+            lower,
+            upper,
+            color=ZEMAX_COLOUR,
+            alpha=0.15,
+            lw=0,
+            zorder=1,
+            label=(
+                f"Band between Zemax FFT and Huygens:\nup to {gap:.3f} apart, {verdict}"
+                if position == 0
+                else None
+            ),
+        )

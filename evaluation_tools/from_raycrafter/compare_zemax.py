@@ -80,7 +80,9 @@ from evaluation_tools.plot_style import (
     ZEMAX_SPOT_MARKS,
 )
 from evaluation_tools.refraction import direction_before, sphere_normals
+from evaluation_tools.strehl_plot import strehl_spread_figure
 from evaluation_tools.versions import versions
+from evaluation_tools.zemax_spread import mtf_two_methods
 
 SYSTEM = "as_exported"
 OUTPUT = "raycrafter_analysis"
@@ -714,6 +716,10 @@ class Comparison:
             result["outside_zemax_range"] = zemax.outside_zemax_range(
                 ours(index), zemax.curves(curves), huygens
             )
+            # Both Zemax numbers and RayCrafter's where they differ most, for the notes.
+            result["zemax_two_methods"] = mtf_two_methods(
+                ours(index), zemax.curves(curves), huygens
+            )
         # Zemax's Geometric MTF (rays only, no diffraction), where it was asked for (raycrafter
         # #176): stated beside RayCrafter's, not scored.
         geometric_path = self.details(index) / "geometric_mtf_curves.csv"
@@ -1176,6 +1182,8 @@ def write_readme(design_dir: Path, figures: dict[str, str]) -> None:
         "layout_3d": "RayCrafter's 3D scene from three sides",
         "stopped_rays": "The pupil: which rays get through",
         "height_distortion": "Distortion against object height, both programs",
+        "strehl_zemax_spread": "Strehl ratio against field: each of Zemax's own numbers, the band "
+        "between them, and RayCrafter's",
     }
     plot = "RayCrafter's own plot, with Zemax's points over it"
     lines += [f"| `{figures[name]}` | {other.get(name, plot)} |" for name in rest]
@@ -1201,6 +1209,17 @@ def compare_design(design_dir: Path) -> Path:
     (design_dir / OUTPUT).mkdir(exist_ok=True)
     results = comparison.results()
     results["figs"] = comparison.figures()
+    # Where Zemax's own Strehl numbers disagree, a plot of all of them with RayCrafter's.
+    results["figs"] |= strehl_spread_figure(
+        [
+            (field["field"], field["strehl"])
+            for field in results["fields"]
+            if isinstance(field.get("strehl"), dict)
+        ],
+        results["field_unit"],
+        f"{design_dir.name}: Strehl ratio, every Zemax number",
+        design_dir / OUTPUT,
+    )
     path = design_dir / OUTPUT / COMPARISON
     path.write_text(json.dumps(results, indent=1) + "\n", encoding="utf-8")
     write_readme(design_dir, results["figs"])

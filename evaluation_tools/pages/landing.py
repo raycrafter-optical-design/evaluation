@@ -125,7 +125,16 @@ def glance_row_html(entry: dict) -> str:
         if "raycrafter_counts" in entry:
             counts += counts_html("RayCrafter", entry["raycrafter_counts"])
         link = f'<a href="{html.escape(page_link(entry))}">{title}</a>'
-    return f'    <tr><td>{link}<span class="src">{summary}</span></td><td>{counts}</td></tr>'
+    spread = ""
+    if entry.get("zemax_spread"):
+        spread = (
+            '<span class="src"><strong>'
+            f'<a href="{html.escape(page_link(entry))}#zemax-disagrees">'
+            f"{html.escape(entry['zemax_spread'])}</a></strong></span>"
+        )
+    return (
+        f'    <tr><td>{link}<span class="src">{summary}</span>{spread}</td><td>{counts}</td></tr>'
+    )
 
 
 def glance_html(entries: list[dict]) -> str:

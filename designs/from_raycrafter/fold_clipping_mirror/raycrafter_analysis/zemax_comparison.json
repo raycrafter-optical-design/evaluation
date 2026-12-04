@@ -805,6 +805,7 @@
   "mtf_field_1": "figs/mtf_field_1.png",
   "colour_mtf_field_1": "figs/colour_mtf_field_1.png",
   "mtf_field_2": "figs/mtf_field_2.png",
-  "colour_mtf_field_2": "figs/colour_mtf_field_2.png"
+  "colour_mtf_field_2": "figs/colour_mtf_field_2.png",
+  "strehl_zemax_spread": "figs/strehl_zemax_spread.png"
  }
 }

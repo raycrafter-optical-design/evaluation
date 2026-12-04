@@ -67,7 +67,9 @@ from evaluation_tools.from_zemax.pupil_share import pupil_share
 from evaluation_tools.mtf_plot import plot_zemax_mtf
 from evaluation_tools.plot_style import RAYCRAFTER_COLOUR, ZEMAX_MARKS
 from evaluation_tools.refraction import direction_before, sphere_normals
+from evaluation_tools.strehl_plot import strehl_spread_figure
 from evaluation_tools.versions import versions
+from evaluation_tools.zemax_spread import mtf_two_methods
 
 SYSTEM = "field_sweep_flat_image"
 CURVED_SYSTEM = "field_sweep"  # the same with the image curved, as the file has it
@@ -543,6 +545,8 @@ def compare_fields(bench: Bench, design_dir: Path, system: str | None = None) ->
                 entry["huygens_mtf_outside_zemax_range"] = zemax.outside_zemax_range(
                     bench.mtf(index), theirs, huygens
                 )
+                # Both Zemax numbers and RayCrafter's where they differ most, for the notes.
+                entry["zemax_two_methods_mtf"] = mtf_two_methods(bench.mtf(index), theirs, huygens)
                 reason = huygens_mtf_untrusted_reason(
                     run["settings"]["sampling"],
                     int(number["field"]),
@@ -1333,6 +1337,17 @@ def main(design_dir: Path) -> None:
         bench, results["import_notes"] = open_bench(design_dir)
         results[system_of(design_dir)] = compare_fields(bench, design_dir)
         results["figs"] = overlay_figures(bench, design_dir, output)
+        sweep = results[system_of(design_dir)]
+        results["figs"] |= strehl_spread_figure(
+            [
+                (field[f"field_{sweep['field_unit']}"], field["strehl"])
+                for field in sweep["fields"]
+                if isinstance(field.get("strehl"), dict)
+            ],
+            sweep["field_unit"],
+            f"{design_dir.name}: Strehl ratio, every Zemax number",
+            output,
+        )
     curved = curved_system_of(design_dir)
     if curved:
         bench, curved_notes = open_bench(design_dir, curved)
