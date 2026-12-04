@@ -48,8 +48,10 @@ from evaluation_tools.from_zemax.zemax_settings import planned_systems
 from evaluation_tools.plot_style import (
     OPTILAND_COLOUR,
     OPTILAND_SECOND_COLOUR,
+    OPTILAND_SPOT_MARKS,
     ZEMAX_COLOUR,
     ZEMAX_MARKS,
+    ZEMAX_SPOT_MARKS,
 )
 
 SECOND_COLOUR = OPTILAND_SECOND_COLOUR
@@ -672,12 +674,11 @@ def spots_figure(design_dir: Path, source: Path, work: Path, angles: list[float]
         spots.append(((traced["X"], traced["Y"]), local_xy(op, len(op.surfaces) - 1)))
     extent = 1150 * max(np.max(np.abs(v - v.mean())) for pair in spots for s in pair for v in s)
     for index, (angle, pair) in enumerate(zip(angles, spots)):
-        for row, ((x, y), colour, marker) in enumerate(
-            zip(pair, (ZEMAX_COLOUR, OPTILAND_COLOUR), ("o", "^"))
+        for row, ((x, y), marks, label) in enumerate(
+            zip(pair, (ZEMAX_SPOT_MARKS, OPTILAND_SPOT_MARKS), ("Zemax", "Optiland"))
         ):
             ax = axes[row, index]
-            filled = {"facecolors": "none", "edgecolors": colour} if row == 0 else {"color": colour}
-            ax.scatter(1000 * (x - x.mean()), 1000 * (y - y.mean()), s=5, marker=marker, **filled)
+            ax.plot(1000 * (x - x.mean()), 1000 * (y - y.mean()), **marks, label=label)
             ax.set_xlim(-extent, extent)
             ax.set_ylim(-extent, extent)
             ax.set_aspect("equal")
@@ -686,7 +687,12 @@ def spots_figure(design_dir: Path, source: Path, work: Path, angles: list[float]
             ax.set_title(f"{angle:+g}°, RMS {rms:.4g} µm", fontsize=8)
     axes[0, 0].set_ylabel("Zemax (µm)")
     axes[1, 0].set_ylabel("Optiland (µm)")
-    figure.tight_layout()
+    # One legend naming both colours, below the panels.
+    handles = [axes[0, 0].lines[0], axes[1, 0].lines[0]]
+    figure.legend(
+        handles, ["Zemax", "Optiland"], loc="lower center", ncol=2, fontsize=8, markerscale=2.5
+    )
+    figure.tight_layout(rect=(0, 0.06, 1, 1))
     return save(figure, "zemax_galvo_spots")
 
 

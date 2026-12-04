@@ -36,7 +36,7 @@ from evaluation_tools.from_zemax import optiland_output
 from evaluation_tools.from_zemax.export_3d import export_3d
 from evaluation_tools.from_zemax.load_system import load
 from evaluation_tools.from_zemax.optiland_output import image_na, local_xy, save, to_np
-from evaluation_tools.plot_style import OPTILAND_COLOUR
+from evaluation_tools.plot_style import OPTILAND_COLOUR, OPTILAND_SPOT_MARKS
 
 # Optiland's index of the objective's back aperture (Zemax surface 21, a paraxial lens of
 # f = 12.5 mm). Optiland folds Zemax's two coordinate breaks into their neighbours, so its
@@ -508,6 +508,32 @@ def strehl_vs_field(
     }
 
 
+def optiland_dots_only(figure: Any) -> None:
+    """Redraw Optiland's own spot diagram in the site's one colour for Optiland.
+
+    Optiland colours the rays by wavelength. The site's only colour code is the program, so
+    every ray becomes an amber dot and the wavelength legend is replaced by one entry.
+    """
+    from matplotlib.lines import Line2D
+    from matplotlib.path import Path as MarkerPath
+
+    for axes in figure.axes:
+        for collection in axes.collections:
+            collection.set_paths([MarkerPath.unit_circle()])
+            # A unit circle has radius 1, twice a scatter marker's 0.5: halve the diameter.
+            collection.set_sizes([(OPTILAND_SPOT_MARKS["ms"] / 2) ** 2])
+            collection.set_facecolor(OPTILAND_SPOT_MARKS["color"])
+            collection.set_edgecolor("none")
+            collection.set_alpha(OPTILAND_SPOT_MARKS["alpha"])
+        legend = axes.get_legend()
+        if legend is not None:
+            legend.remove()
+    for legend in figure.legends:
+        legend.remove()
+    handle = Line2D([], [], **OPTILAND_SPOT_MARKS, label="Optiland (all wavelengths)")
+    figure.legend(handles=[handle], loc="lower center", markerscale=2.5)
+
+
 def builtin_views(op: Any, results: dict) -> None:
     """Optiland's own plots as they come: field curvature, distortion, grid distortion, spots."""
     from optiland.analysis import Distortion, FieldCurvature, GridDistortion, SpotDiagram
@@ -530,6 +556,7 @@ def builtin_views(op: Any, results: dict) -> None:
 
     spots = SpotDiagram(op, fields="all", wavelengths="all", num_rings=8)
     figure, _ = spots.view(figsize=(16, 4), add_airy_disk=True, show=False)
+    optiland_dots_only(figure)
     results["figs"]["spots"] = save(figure, "spots")
 
 
