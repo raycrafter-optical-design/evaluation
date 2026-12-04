@@ -417,24 +417,47 @@ def grid_header(path: Path, key: str) -> str:
     raise KeyError(key)
 
 
+def map_rms_waves(values: np.ndarray, px: np.ndarray, py: np.ndarray) -> float:
+    """The RMS (waves) of a wavefront map's points once the best plane is taken from them.
+
+    The one fit both programs' maps go through (raycrafter #243, Rob's decision of 2026-12-04):
+    a least-squares plane (piston and tilt) over the pupil coordinates, every point that has a
+    value weighing alike. NaN marks a point with no light.
+
+    Parameters
+    ----------
+    values : numpy.ndarray
+        The map, in waves, one row per pupil y and one column per pupil x.
+    px, py : numpy.ndarray
+        The pupil x of each column and the pupil y of each row (any evenly spaced coordinates:
+        a plane stays a plane under a scale and a shift, so the residual does not depend on them).
+    """
+    grid_x, grid_y = np.meshgrid(px, py)
+    inside = np.isfinite(values)
+    if not inside.any():
+        raise ValueError("no wavefront in the map")
+    residual = without_piston_and_tilt(values[inside], grid_x[inside], grid_y[inside])
+    return float(np.sqrt(np.mean(residual**2)))
+
+
 def wavefront_map_rms_waves(path: Path) -> float:
     """The RMS of a ``wavefront_map_grid.csv`` (Zemax's Wavefront Map), piston and tilt removed,
-    in waves.
+    in waves, by ``map_rms_waves``.
 
     The map is referenced to the chief ray, and the RMS its listing prints (four decimals) keeps
-    the tilt. The best plane in the map's normalised pupil coordinates is taken out. That is the
-    convention of Zemax's RMS operand for a collimated output only: for a focused one Zemax's
-    operand, and RayCrafter's RMS wavefront, take the tilt out in the rays' direction cosines,
-    and a plane in pupil coordinates was 1.5 to 8 % from Zemax's operand (raycrafter #243); the
-    map alone has no cosines to do that with. Every point inside the pupil weighs alike, as the
-    points are evenly spaced over it; points outside it are NaN.
+    the tilt. RayCrafter's own map is fitted the same way (``wavefront_map_fit``), so the two
+    numbers are of one convention; neither is Zemax's RMS operand or RayCrafter's reported RMS
+    wavefront for a focused image, which take the tilt out in the rays' direction cosines
+    (raycrafter #243; the map alone has no cosines to do that with). Every point inside the pupil
+    weighs alike, as the points are evenly spaced over it; points outside it are NaN.
     """
     values = grid(path)
     if not np.isfinite(values).any():
         raise ValueError(f"no wavefront in {path}")
-    rows, columns = np.indices(values.shape)
-    px = float(grid_header(path, "min_x")) + columns * float(grid_header(path, "dx"))
-    py = float(grid_header(path, "min_y")) + rows * float(grid_header(path, "dy"))
-    inside = np.isfinite(values)
-    residual = without_piston_and_tilt(values[inside], px[inside], py[inside])
-    return float(np.sqrt(np.mean(residual**2)))
+    px = float(grid_header(path, "min_x")) + np.arange(values.shape[1]) * float(
+        grid_header(path, "dx")
+    )
+    py = float(grid_header(path, "min_y")) + np.arange(values.shape[0]) * float(
+        grid_header(path, "dy")
+    )
+    return map_rms_waves(values, px, py)

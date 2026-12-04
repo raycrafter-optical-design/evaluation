@@ -449,10 +449,12 @@ def test_the_rms_wavefront_is_compared_with_the_map_of_zemax(monkeypatch, tmp_pa
     path.write_text("")
     monkeypatch.setattr(compare_raycrafter.zemax, "wavefront_map_has_light", lambda p: True)
     monkeypatch.setattr(compare_raycrafter.zemax, "wavefront_map_rms_waves", lambda p: 7.613)
+    monkeypatch.setattr(compare_raycrafter, "raycrafter_map_rms_waves", lambda bench, i: 7.620)
 
     found = compare_raycrafter.rms_wavefront_against_map(psf_bench(7.642), 0, path)
 
-    assert found == {"zemax": 7.613, "raycrafter": 7.642}
+    # RayCrafter's number is that of its own map, fitted as Zemax's; its reported one is beside
+    assert found == {"zemax": 7.613, "raycrafter": 7.620, "raycrafter_reported": 7.642}
 
 
 def test_no_comparison_with_the_map_where_zemax_made_none(tmp_path):

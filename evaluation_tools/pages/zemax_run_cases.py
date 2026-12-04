@@ -15,6 +15,7 @@ from evaluation_tools.pages.rows import (
     failed,
     largest_of,
     number,
+    reported_wavefront_note,
     row,
     spot_row,
     wavefront_row,
@@ -176,6 +177,11 @@ def wavefront_map_rows(sweep: dict) -> list[dict]:
         + f" {unit}. "
         + WAVEFRONT_MAP_PLANE_NOTE
     )
+    reported = reported_wavefront_note(
+        pairs, [f"{field[f'field_{unit}']:g} {unit}" for field in mapped]
+    )
+    if reported:
+        note += ". " + reported
     return [
         wavefront_row(
             "RMS wavefront against Zemax's Wavefront Map, every field",
@@ -202,12 +208,21 @@ def note_listing_angles(rows: list[dict], angles: list[dict]) -> None:
         source = (
             "Spot Diagram" if key == "rms_spot_mm" else "Wavefront Map (piston and tilt removed)"
         )
+        wavefront_reported = ""
+        if key == "rms_wavefront_waves":
+            shown = [angle for angle in listed if not math.isnan(angle[key]["zemax"])]
+            text = reported_wavefront_note(
+                [angle[key] for angle in shown],
+                [f"{angle['galvo_angle_deg']:g} deg" for angle in shown],
+            )
+            wavefront_reported = ". " + text if text else ""
         note = (
             f"Zemax's {source} at each angle, as its apertures stop rays there: it counts only "
             f"the light that gets through, as RayCrafter does, where its RMS operand counts the "
             f"stopped rays too (evaluation #70). Compared at {compared} of {len(angles)} angles: "
             "Zemax makes it only at the detailed ones"
             + (". " + WAVEFRONT_MAP_PLANE_NOTE if key == "rms_wavefront_waves" else "")
+            + wavefront_reported
         )
         for verdict in rows:
             if verdict["label"].endswith(f": {word}"):
