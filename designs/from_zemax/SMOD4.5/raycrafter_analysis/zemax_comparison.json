@@ -1,8 +1,8 @@
 {
  "versions": {
   "optiland": "0.6.3",
-  "raycrafter": "0.0.9.dev135+g019088097",
-  "raycrafter_commit": "01908809786a4e7c8d274635e5119b12dfd65b12"
+  "raycrafter": "0.0.9.dev146+g33785fbc4",
+  "raycrafter_commit": "33785fbc4adbcd848a2175610a32f2bbe0e3b71b"
  },
  "raycrafter_branch": "dev (not the release on PyPI)",
  "import_notes": [
@@ -65,12 +65,12 @@
      "sagittal": 0.04010544964726481
     },
     "huygens_mtf_worst_difference": {
-     "tangential": 0.04684214560276845,
-     "sagittal": 0.046842145603016694
+     "tangential": 0.049027185657200656,
+     "sagittal": 0.049027185657419925
     },
     "zemax_fft_vs_huygens_mtf": {
-     "tangential": 0.07833356064611141,
-     "sagittal": 0.0783335606461486
+     "tangential": 0.08055812383289895,
+     "sagittal": 0.0805581238329166
     },
     "huygens_mtf_outside_zemax_range": {
      "tangential": 0.011122356769591002,
@@ -108,16 +108,16 @@
      "sagittal": 0.03953822790298034
     },
     "huygens_mtf_worst_difference": {
-     "tangential": 0.05047495806566482,
-     "sagittal": 0.05079833428912184
+     "tangential": 0.0530576660825538,
+     "sagittal": 0.05330131207263655
     },
     "zemax_fft_vs_huygens_mtf": {
-     "tangential": 0.08286892524258205,
-     "sagittal": 0.08351383457071604
+     "tangential": 0.0855351866369346,
+     "sagittal": 0.08608465859792425
     },
     "huygens_mtf_outside_zemax_range": {
-     "tangential": 0.014611832614698506,
-     "sagittal": 0.01487711993596269
+     "tangential": 0.015652929300556617,
+     "sagittal": 0.015549188956088145
     },
     "strehl": {
      "zemax": 0.943,
@@ -151,16 +151,16 @@
      "sagittal": 0.039069247751170294
     },
     "huygens_mtf_worst_difference": {
-     "tangential": 0.0551352879945487,
-     "sagittal": 0.05757260348111737
+     "tangential": 0.05808260435725654,
+     "sagittal": 0.06039056593327652
     },
     "zemax_fft_vs_huygens_mtf": {
-     "tangential": 0.08774323682058871,
-     "sagittal": 0.08874871312226695
+     "tangential": 0.09080399504246917,
+     "sagittal": 0.09168700790677442
     },
     "huygens_mtf_outside_zemax_range": {
-     "tangential": 0.020909054205072997,
-     "sagittal": 0.022325393630178547
+     "tangential": 0.02243599999116469,
+     "sagittal": 0.023107746848515742
     },
     "strehl": {
      "zemax": 0.843,
@@ -194,16 +194,16 @@
      "sagittal": 0.04020482686577326
     },
     "huygens_mtf_worst_difference": {
-     "tangential": 0.057618181660716083,
-     "sagittal": 0.06166097398920789
+     "tangential": 0.060695417886296066,
+     "sagittal": 0.06462427707509977
     },
     "zemax_fft_vs_huygens_mtf": {
-     "tangential": 0.09026315081705027,
-     "sagittal": 0.09131750952868756
+     "tangential": 0.09346142142298308,
+     "sagittal": 0.09440634856404806
     },
     "huygens_mtf_outside_zemax_range": {
-     "tangential": 0.024277534445284132,
-     "sagittal": 0.027141135650796733
+     "tangential": 0.02590848643592525,
+     "sagittal": 0.027497111307090705
     },
     "strehl": {
      "zemax": 0.793,
@@ -237,16 +237,16 @@
      "sagittal": 0.08527332775598179
     },
     "huygens_mtf_worst_difference": {
-     "tangential": 0.08597754842550026,
-     "sagittal": 0.11616318702989636
+     "tangential": 0.08970303009660169,
+     "sagittal": 0.12016500706607725
     },
     "zemax_fft_vs_huygens_mtf": {
-     "tangential": 0.11900991462360422,
-     "sagittal": 0.11932979657681819
+     "tangential": 0.12311177096975146,
+     "sagittal": 0.12358259189513443
     },
     "huygens_mtf_outside_zemax_range": {
-     "tangential": 0.05780068356107035,
-     "sagittal": 0.08100298217959007
+     "tangential": 0.05969626247094845,
+     "sagittal": 0.08206557341425483
     },
     "strehl": {
      "zemax": 0.328,

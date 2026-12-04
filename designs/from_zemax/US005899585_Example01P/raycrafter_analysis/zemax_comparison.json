@@ -1,8 +1,8 @@
 {
  "versions": {
   "optiland": "0.6.3",
-  "raycrafter": "0.0.9.dev135+g019088097",
-  "raycrafter_commit": "01908809786a4e7c8d274635e5119b12dfd65b12"
+  "raycrafter": "0.0.9.dev146+g33785fbc4",
+  "raycrafter_commit": "33785fbc4adbcd848a2175610a32f2bbe0e3b71b"
  },
  "raycrafter_branch": "dev (not the release on PyPI)",
  "import_notes": [
@@ -264,6 +264,86 @@
     6.851362116225685
    ]
   },
+  "extra_fields": [
+   {
+    "extra_field": 1,
+    "field_mm": 16.0,
+    "angle_deg": 30.32611244362246,
+    "zemax_rays_stopped": 44,
+    "zemax_rays_traced": 331,
+    "zemax_share": {
+     "estimate": 0.9045833333333332,
+     "low": 0.8529166666666665,
+     "high": 0.9529166666666665
+    },
+    "raycrafter_vignetting_share": 0.9016666666666667
+   },
+   {
+    "extra_field": 2,
+    "field_mm": 17.0,
+    "angle_deg": 31.861968997452717,
+    "zemax_rays_stopped": 57,
+    "zemax_rays_traced": 331,
+    "zemax_share": {
+     "estimate": 0.8714999999999999,
+     "low": 0.8098333333333333,
+     "high": 0.9298333333333333
+    },
+    "raycrafter_vignetting_share": 0.8516666666666668
+   },
+   {
+    "extra_field": 3,
+    "field_mm": 18.0,
+    "angle_deg": 33.34831082426141,
+    "zemax_rays_stopped": 82,
+    "zemax_rays_traced": 331,
+    "zemax_share": {
+     "estimate": 0.7984166666666666,
+     "low": 0.7350833333333332,
+     "high": 0.8617499999999999
+    },
+    "raycrafter_vignetting_share": 0.7983333333333335
+   },
+   {
+    "extra_field": 4,
+    "field_mm": 19.0,
+    "angle_deg": 34.785589573846146,
+    "zemax_rays_stopped": 104,
+    "zemax_rays_traced": 331,
+    "zemax_share": {
+     "estimate": 0.7284999999999999,
+     "low": 0.6635,
+     "high": 0.7934999999999999
+    },
+    "raycrafter_vignetting_share": 0.7400000000000001
+   },
+   {
+    "extra_field": 5,
+    "field_mm": 20.0,
+    "angle_deg": 36.17447453380045,
+    "zemax_rays_stopped": 123,
+    "zemax_rays_traced": 331,
+    "zemax_share": {
+     "estimate": 0.6719999999999999,
+     "low": 0.6019999999999999,
+     "high": 0.742
+    },
+    "raycrafter_vignetting_share": 0.675
+   },
+   {
+    "extra_field": 6,
+    "field_mm": 21.0,
+    "angle_deg": 37.51581820368339,
+    "zemax_rays_stopped": 145,
+    "zemax_rays_traced": 331,
+    "zemax_share": {
+     "estimate": 0.6054999999999999,
+     "low": 0.5338333333333333,
+     "high": 0.6804999999999999
+    },
+    "raycrafter_vignetting_share": 0.6116666666666667
+   }
+  ],
   "chief_ray_height_worst_difference_mm": 1.1598716653793417e-08,
   "chief_ray_left_out_fields": [],
   "chief_ray_one_program_blocks_fields": [],
