@@ -19,7 +19,8 @@
   "colour_mtf_field_1": "figs/colour_mtf_field_1.png",
   "mtf_field_2": "figs/mtf_field_2.png",
   "colour_mtf_field_2": "figs/colour_mtf_field_2.png",
-  "ray_fan": "figs/ray_fan.png"
+  "ray_fan": "figs/ray_fan.png",
+  "psf_section": "figs/psf_section.png"
  },
  "own_fields": {
   "system": "own_fields",
@@ -289,6 +290,46 @@
     "worst_difference_mm": 2.345346139520643e-15,
     "worst_difference_from_axis_mm": 0.0
    }
-  }
+  },
+  "psf_sections": [
+   {
+    "field": "0 mm",
+    "pixel_um": 0.25,
+    "zemax": {
+     "peak_offset_um": 0.0,
+     "fwhm_um": 1.802874057363161,
+     "strehl": 0.447638886495
+    },
+    "raycrafter": {
+     "peak_offset_um": 5.3171772939677036e-15,
+     "fwhm_um": 1.795922845735185,
+     "strehl": 0.4502441529223594
+    },
+    "raycrafter_equal_amplitude": {
+     "peak_offset_um": 1.5355928339558377e-15,
+     "fwhm_um": 1.7933453146327518
+    },
+    "raycrafter_declined": null
+   },
+   {
+    "field": "5 mm",
+    "pixel_um": 0.25,
+    "zemax": {
+     "peak_offset_um": 0.0,
+     "fwhm_um": 1.802874057363161,
+     "strehl": 0.447638886495
+    },
+    "raycrafter": {
+     "peak_offset_um": -8.658183668834459e-12,
+     "fwhm_um": 1.795922845726115,
+     "strehl": 0.4502441529098667
+    },
+    "raycrafter_equal_amplitude": {
+     "peak_offset_um": -8.663116772354501e-12,
+     "fwhm_um": 1.7933453146237326
+    },
+    "raycrafter_declined": null
+   }
+  ]
  }
 }

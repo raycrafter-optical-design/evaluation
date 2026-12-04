@@ -20,6 +20,7 @@
   "colour_mtf_field_3": "figs/colour_mtf_field_3.png",
   "mtf_field_5": "figs/mtf_field_5.png",
   "colour_mtf_field_5": "figs/colour_mtf_field_5.png",
+  "psf_section": "figs/psf_section.png",
   "curved_rms_vs_field": "figs/curved_rms_vs_field.png",
   "curved_wavefront_vs_field": "figs/curved_wavefront_vs_field.png",
   "curved_distortion": "figs/curved_distortion.png",
@@ -30,6 +31,7 @@
   "curved_colour_mtf_field_3": "figs/curved_colour_mtf_field_3.png",
   "curved_mtf_field_5": "figs/curved_mtf_field_5.png",
   "curved_colour_mtf_field_5": "figs/curved_colour_mtf_field_5.png",
+  "curved_psf_section": "figs/curved_psf_section.png",
   "galvo_scan": "figs/galvo_scan.png"
  },
  "field_sweep_flat_image": {
@@ -387,7 +389,104 @@
     "worst_difference_mm": 1.992554489471665e-05,
     "worst_difference_from_axis_mm": 1.9925544924359606e-05
    }
-  }
+  },
+  "psf_sections": [
+   {
+    "field": "0\u00b0",
+    "pixel_um": 1.0,
+    "zemax": {
+     "peak_offset_um": 0.0,
+     "fwhm_um": 21.71593701517413,
+     "strehl": 0.811640155017
+    },
+    "raycrafter": {
+     "peak_offset_um": -2.253249444983521e-11,
+     "fwhm_um": 21.597132119116317,
+     "strehl": 0.8072985652083673
+    },
+    "raycrafter_equal_amplitude": {
+     "peak_offset_um": -2.2807324720024954e-11,
+     "fwhm_um": 21.597307388586685
+    },
+    "raycrafter_declined": null
+   },
+   {
+    "field": "2.75\u00b0",
+    "pixel_um": 1.0,
+    "zemax": {
+     "peak_offset_um": -0.04152939251317192,
+     "fwhm_um": 21.643431211908343,
+     "strehl": 0.800383202736
+    },
+    "raycrafter": {
+     "peak_offset_um": -0.04184271679477233,
+     "fwhm_um": 21.524775790829413,
+     "strehl": 0.7958225405086391
+    },
+    "raycrafter_equal_amplitude": {
+     "peak_offset_um": -0.04197374045747527,
+     "fwhm_um": 21.524937468895917
+    },
+    "raycrafter_declined": null
+   },
+   {
+    "field": "5.5\u00b0",
+    "pixel_um": 1.0,
+    "zemax": {
+     "peak_offset_um": -0.07485339352787598,
+     "fwhm_um": 21.40817882590438,
+     "strehl": 0.764507016059
+    },
+    "raycrafter": {
+     "peak_offset_um": -0.07533840553799255,
+     "fwhm_um": 21.28976403778629,
+     "strehl": 0.7593003477194286
+    },
+    "raycrafter_equal_amplitude": {
+     "peak_offset_um": -0.07564762643485362,
+     "fwhm_um": 21.289881499676248
+    },
+    "raycrafter_declined": null
+   },
+   {
+    "field": "8.25\u00b0",
+    "pixel_um": 1.0,
+    "zemax": {
+     "peak_offset_um": -0.0873679679351365,
+     "fwhm_um": 20.964737544550587,
+     "strehl": 0.69940789243
+    },
+    "raycrafter": {
+     "peak_offset_um": -0.08772592619586886,
+     "fwhm_um": 20.84593771530644,
+     "strehl": 0.6932156504027475
+    },
+    "raycrafter_equal_amplitude": {
+     "peak_offset_um": -0.08828344369506536,
+     "fwhm_um": 20.84596863619919
+    },
+    "raycrafter_declined": null
+   },
+   {
+    "field": "11\u00b0",
+    "pixel_um": 1.0,
+    "zemax": {
+     "peak_offset_um": -0.05503315408818125,
+     "fwhm_um": 20.269134971710354,
+     "strehl": 0.602651384506
+    },
+    "raycrafter": {
+     "peak_offset_um": -0.054785351481772805,
+     "fwhm_um": 20.14785142545769,
+     "strehl": 0.5954201053176461
+    },
+    "raycrafter_equal_amplitude": {
+     "peak_offset_um": -0.05558992543404095,
+     "fwhm_um": 20.147731685041855
+    },
+    "raycrafter_declined": null
+   }
+  ]
  },
  "field_sweep": {
   "system": "field_sweep",
@@ -748,6 +847,103 @@
   "import_notes": [
    "3 lens(es) are not in the catalogue and were named \"Imported lens N\".",
    "The fold mirror at surface 4 has no aperture, only a semi-diameter of 3.13338 mm, at which Zemax does not block rays. It is round and was enlarged to 6.7 mm across so that none of the file's own rays is blocked."
+  ],
+  "psf_sections": [
+   {
+    "field": "0\u00b0",
+    "pixel_um": 1.0,
+    "zemax": {
+     "peak_offset_um": 0.0,
+     "fwhm_um": 21.719002878710548,
+     "strehl": 0.808609296962
+    },
+    "raycrafter": {
+     "peak_offset_um": -2.9247638543101706e-11,
+     "fwhm_um": 21.59713211911913,
+     "strehl": 0.8072985652649021
+    },
+    "raycrafter_equal_amplitude": {
+     "peak_offset_um": -2.9179454988002946e-11,
+     "fwhm_um": 21.597307388589606
+    },
+    "raycrafter_declined": null
+   },
+   {
+    "field": "2.75\u00b0",
+    "pixel_um": 1.0,
+    "zemax": {
+     "peak_offset_um": -0.04170521453195749,
+     "fwhm_um": 21.63807961955526,
+     "strehl": 0.836321234568
+    },
+    "raycrafter": {
+     "peak_offset_um": -0.04201159464500416,
+     "fwhm_um": 21.49772671667967,
+     "strehl": 0.8324812953029312
+    },
+    "raycrafter_equal_amplitude": {
+     "peak_offset_um": -0.042127491843939886,
+     "fwhm_um": 21.49788275021242
+    },
+    "raycrafter_declined": null
+   },
+   {
+    "field": "5.5\u00b0",
+    "pixel_um": 1.0,
+    "zemax": {
+     "peak_offset_um": -0.07596983313394799,
+     "fwhm_um": 21.496242195187534,
+     "strehl": 0.89979728617
+    },
+    "raycrafter": {
+     "peak_offset_um": -0.07643602789206029,
+     "fwhm_um": 21.29282477768762,
+     "strehl": 0.8973682184998624
+    },
+    "raycrafter_equal_amplitude": {
+     "peak_offset_um": -0.0765995072793499,
+     "fwhm_um": 21.292925223729995
+    },
+    "raycrafter_declined": null
+   },
+   {
+    "field": "8.25\u00b0",
+    "pixel_um": 1.0,
+    "zemax": {
+     "peak_offset_um": -0.09032932505803218,
+     "fwhm_um": 21.560609827305505,
+     "strehl": 0.958518136521
+    },
+    "raycrafter": {
+     "peak_offset_um": -0.09089872963807469,
+     "fwhm_um": 21.253953439652282,
+     "strehl": 0.9576679324462967
+    },
+    "raycrafter_equal_amplitude": {
+     "peak_offset_um": -0.09080708080804728,
+     "fwhm_um": 21.25395852183921
+    },
+    "raycrafter_declined": null
+   },
+   {
+    "field": "11\u00b0",
+    "pixel_um": 1.0,
+    "zemax": {
+     "peak_offset_um": -0.06447854135443155,
+     "fwhm_um": 22.46875917430705,
+     "strehl": 0.910690832548
+    },
+    "raycrafter": {
+     "peak_offset_um": -0.06604877683195892,
+     "fwhm_um": 22.00532166154614,
+     "strehl": 0.9091360542206697
+    },
+    "raycrafter_equal_amplitude": {
+     "peak_offset_um": -0.0646003937181104,
+     "fwhm_um": 22.005106983128066
+    },
+    "raycrafter_declined": null
+   }
   ]
  },
  "as_authored_import_refused": "",

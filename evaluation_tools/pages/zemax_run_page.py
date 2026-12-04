@@ -21,6 +21,11 @@ from evaluation_tools.pages.comparison import (
     verdicts,
 )
 from evaluation_tools.pages.diffraction_rows import strehl_explanation_html
+from evaluation_tools.pages.psf_caption import (
+    has_ideal_lens,
+    optiland_caption,
+)
+from evaluation_tools.pages.psf_caption import raycrafter_caption as raycrafter_psf_caption
 from evaluation_tools.pages.row_links import link_label
 from evaluation_tools.pages.rows import failure_phrase, not_compared_html
 from evaluation_tools.pages.zemax_run import (
@@ -70,22 +75,34 @@ def verdict_table_of(rows: list[dict], tool: str = "raycrafter") -> str:
     )
 
 
-def figure_html(folder: str, path: str, caption: str, wide: bool = False) -> str:
+def figure_html(
+    folder: str, path: str, caption: str, wide: bool = False, caption_html: str | None = None
+) -> str:
     """One figure on a white plate; the caption says what is drawn.
 
     A ``wide`` figure (the spot comparison) is 50% wider than one of a pair, see ``style.css``.
+    ``caption_html``, where given, is the caption's HTML (links in it); ``caption`` is then only
+    the plain text of the image's alt attribute.
     """
     stem = Path(path).stem
     wide_class = ' class="wide"' if wide else ""
     return (
         f'  <figure id="fig-{html.escape(stem)}"{wide_class}><div class="plate">'
         f'<img src="../{folder}/{html.escape(path)}" '
-        f'alt="{html.escape(caption)}"></div><figcaption>{html.escape(caption)}</figcaption></figure>'
+        f'alt="{html.escape(caption)}"></div><figcaption>'
+        f"{html.escape(caption) if caption_html is None else caption_html}</figcaption></figure>"
     )
 
 
-def optiland_figures_html(figures: dict[str, str]) -> str:
-    """Optiland's plots: the galvo scan, then each system with fields."""
+def optiland_figures_html(
+    figures: dict[str, str], ideal_lens: bool = False, raycrafter_psf: dict[str, str] | None = None
+) -> str:
+    """Optiland's plots: the galvo scan, then each system with fields.
+
+    ``ideal_lens`` says whether the design has a paraxial surface; ``raycrafter_psf`` maps a
+    system to the id of RayCrafter's PSF figure of the same system, for the diffraction
+    figure's caption to link to.
+    """
     folder = "optiland_analysis"
     parts = []
     if "galvo" in figures:
@@ -127,7 +144,9 @@ def optiland_figures_html(figures: dict[str, str]) -> str:
                 figure_html(
                     folder,
                     figures[f"{system}_diffraction"],
-                    "MTF and a section of the Huygens PSF (scaled to its peak) at three fields.",
+                    "Optiland only (not RayCrafter): MTF and a section of the Huygens PSF "
+                    "(scaled to its peak) at three fields.",
+                    caption_html=optiland_caption(ideal_lens, (raycrafter_psf or {}).get(system)),
                 )
             )
         parts.append("</section>")
@@ -164,8 +183,22 @@ RAYCRAFTER_CAPTIONS = {
 }
 
 
-def raycrafter_figures_html(figures: dict[str, str], system: str) -> str:
-    """RayCrafter's plots with Zemax's points over them."""
+def psf_figure_html(figures: dict[str, str], name: str, sections: list[dict]) -> str:
+    """RayCrafter's PSF figure ``name`` (wide, with its caption), or "" if there is none."""
+    if name not in figures:
+        return ""
+    return figure_html(
+        "raycrafter_analysis",
+        figures[name],
+        "RayCrafter's PSF against Zemax's Huygens PSF, a section through each peak.",
+        wide=True,
+        caption_html=html.escape(raycrafter_psf_caption(sections)),
+    )
+
+
+def raycrafter_figures_html(figures: dict[str, str], system: str, sections: list[dict]) -> str:
+    """RayCrafter's plots with Zemax's points over them; ``sections`` are the numbers of the
+    system's PSF figure."""
     folder = "raycrafter_analysis"
     shown = [
         figure_html(folder, figures[name], text)
@@ -176,6 +209,12 @@ def raycrafter_figures_html(figures: dict[str, str], system: str) -> str:
         '  <div class="pair">\n' + "\n".join(shown[i : i + 2]) + "\n  </div>"
         for i in range(0, len(shown), 2)
     ]
+    if "psf_section" in figures:
+        pairs.append(
+            '  <div class="pair">\n'
+            + psf_figure_html(figures, "psf_section", sections)
+            + "\n  </div>"
+        )
     where = "flat-image systems" if system == "field_sweep_flat_image" else "file's own fields"
     return (
         '<section id="raycrafter-plots">\n  <h2>RayCrafter: its own plots</h2>\n'
@@ -281,7 +320,13 @@ def raycrafter_html(
     if curved_rows:
         authored_rows += curved_rows
         authored = raycrafter_curved.section_html(
-            raycrafter, authored_rows, table_html(authored_rows), figure_html
+            raycrafter,
+            authored_rows,
+            table_html(authored_rows),
+            figure_html,
+            psf_figure_html(
+                raycrafter["figs"], "curved_psf_section", psf_sections_of(raycrafter, CURVED)
+            ),
         )
     elif authored_rows:
         authored = f"  <h3>The file as authored</h3>\n{table_html(authored_rows)}\n"
@@ -344,6 +389,23 @@ def run_when(design_dir: Path) -> str:
     return f"{record['date']} {record['time']}" if "time" in record else record["date"]
 
 
+def psf_sections_of(raycrafter: dict, system: str) -> list[dict]:
+    """The numbers of RayCrafter's PSF figure of one system (empty if it has none)."""
+    return raycrafter.get(system, {}).get("psf_sections", [])
+
+
+def psf_figure_ids(raycrafter: dict) -> dict[str, str]:
+    """The id of RayCrafter's PSF figure of each system that has one, for Optiland's caption to
+    link to: the curved image has its own, the other systems share the one of the page."""
+    figures = raycrafter.get("figs", {})
+    ids = {}
+    for system in FIELD_SYSTEMS:
+        name = "curved_psf_section" if system == CURVED else "psf_section"
+        if name in figures and raycrafter.get(system, {}).get("psf_sections"):
+            ids[system] = f"fig-{name}"
+    return ids
+
+
 def build(design_dir: Path) -> dict | None:
     """The block of a page, and the counts for the landing page; None if there is no Zemax run.
 
@@ -375,6 +437,11 @@ def build(design_dir: Path) -> dict | None:
     folder = f"{REPOSITORY}/designs/from_zemax/{design_dir.name}"
     when = run_when(design_dir) or optiland["zemax_run"]
     system = next((s for s in ("field_sweep_flat_image", "own_fields") if s in compared), "")
+    raycrafter_plots = (
+        raycrafter_figures_html(raycrafter["figs"], system, psf_sections_of(compared, system))
+        if raycrafter and raycrafter["figs"]
+        else ""
+    )
     body = f"""<section id="verdict-optiland">
   <h2>Optiland against Zemax</h2>
   <p>Optiland {html.escape(optiland["versions"]["optiland"])}, as released, with the file
@@ -397,9 +464,9 @@ def build(design_dir: Path) -> dict | None:
 {systems_html(systems, compared)}
 </section>
 
-{optiland_figures_html(optiland["figs"])}
+{optiland_figures_html(optiland["figs"], has_ideal_lens(design_dir), psf_figure_ids(compared))}
 
-{raycrafter_figures_html(raycrafter["figs"], system) if raycrafter and raycrafter["figs"] else ""}
+{raycrafter_plots}
 """
     result = {
         "html": body,
