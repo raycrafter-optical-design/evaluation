@@ -6,6 +6,9 @@ common forms of colour blindness; the markers differ as well (Zemax an open circ
 filled diamond, Optiland a filled triangle), and the lightness differs too, so that a
 black-and-white print still tells them apart. Use these constants, never a hex code, for a
 program's data in a figure.
+
+Spot diagrams are the exception to the marker shapes: there every program is a small filled dot
+(``spot_marks``) and only the colour tells them apart.
 """
 
 from __future__ import annotations
@@ -28,3 +31,17 @@ ZEMAX_MARKS = {
 }
 RAYCRAFTER_MARKS = {"color": RAYCRAFTER_COLOUR, "ls": "none", "marker": "D", "ms": 4, "zorder": 5}
 OPTILAND_MARKS = {"color": OPTILAND_COLOUR, "ls": "none", "marker": "^", "ms": 5, "zorder": 6}
+
+
+def spot_marks(colour: str) -> dict:
+    """Matplotlib keyword arguments of one program's points in a spot diagram.
+
+    Every program's rays are the same small filled dot, a little transparent so that dots of
+    two programs on top of each other both show; the colour alone says which program.
+    """
+    return {"color": colour, "ls": "none", "marker": "o", "ms": 3.5, "alpha": 0.75, "mew": 0}
+
+
+ZEMAX_SPOT_MARKS = spot_marks(ZEMAX_COLOUR)
+RAYCRAFTER_SPOT_MARKS = spot_marks(RAYCRAFTER_COLOUR)
+OPTILAND_SPOT_MARKS = spot_marks(OPTILAND_COLOUR)

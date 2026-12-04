@@ -123,6 +123,9 @@ footer { padding-top: 2rem; color: var(--muted); font-size: 13px; }
 .tally-name + .tally { margin-top: .4rem; }
 .pair { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 1rem; margin: 1rem 0; }
 .pair figure { margin: 0; min-width: 0; }
+/* The spot comparison: a row to itself, 50% wider than one of a pair (its neighbour wraps below). */
+.pair figure.wide { grid-column: 1 / -1; width: calc(0.75 * (100% - 1rem)); min-width: min(100%, 450px); }
+.pair figure.wide img { max-height: none; }
 .chart { background: var(--surface); border: 1px solid var(--rule); border-radius: 6px; padding: .6rem; margin: 1rem 0; }
 .chart svg { display: block; width: 100%; height: auto; }
 .legend { display: flex; flex-wrap: wrap; gap: .4rem 1.2rem; font-size: 13px; margin: .2rem .4rem .6rem; color: var(--muted); }

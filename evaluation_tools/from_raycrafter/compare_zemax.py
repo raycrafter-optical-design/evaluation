@@ -55,7 +55,12 @@ from evaluation_tools.from_zemax.compare_optiland import area_weighted_rms, hexa
 from evaluation_tools.from_zemax.huygens_trust import huygens_mtf_untrusted_reason
 from evaluation_tools.from_zemax.pupil_share import pupil_share
 from evaluation_tools.from_zemax.zemax_settings import FIELD_UNITS, angle_label
-from evaluation_tools.plot_style import RAYCRAFTER_COLOUR, RAYCRAFTER_MARKS, ZEMAX_MARKS
+from evaluation_tools.plot_style import (
+    RAYCRAFTER_COLOUR,
+    RAYCRAFTER_SPOT_MARKS,
+    ZEMAX_MARKS,
+    ZEMAX_SPOT_MARKS,
+)
 from evaluation_tools.refraction import direction_before, sphere_normals
 from evaluation_tools.versions import versions
 
@@ -905,13 +910,13 @@ class Comparison:
             axes.plot(
                 1000 * (x[kept] - x[0]),
                 1000 * (y[kept] - y[0]),
-                **{**ZEMAX, "ms": 4, "mew": 0.9},
+                **ZEMAX_SPOT_MARKS,
                 label="Zemax",
             )
             axes.plot(
                 1000 * (drawn_x - chief_x_mm),
                 1000 * (drawn_y - chief_y_mm),
-                **{**RAYCRAFTER_MARKS, "ms": 3},
+                **RAYCRAFTER_SPOT_MARKS,
                 label="RayCrafter",
             )
             axes.set_title(f"{self.field_values[index]:g} {self.unit}", fontsize=10)
@@ -920,8 +925,12 @@ class Comparison:
             axes.grid(color="#e5e5e5", lw=0.8)
         for first in all_axes[:, 0]:
             first.set_ylabel("y (µm)")
-        all_axes[0][0].legend(fontsize=8, markerscale=1.5)
-        figure.tight_layout()
+        # One legend below all panels, so it covers no dots; it names every colour drawn.
+        handles, labels = all_axes[0][0].get_legend_handles_labels()
+        figure.legend(
+            handles, labels, loc="lower center", ncol=len(labels), fontsize=10, markerscale=2.5
+        )
+        figure.tight_layout(rect=(0, 0.5 / (3.6 * rows) + 0.02, 1, 1))
         return figure
 
     def stopped_figure(self) -> Any:
