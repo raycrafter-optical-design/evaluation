@@ -25,6 +25,7 @@ from evaluation_tools.pages.rows import (
     first_order_row,
     joined,
     largest_of,
+    reported_wavefront_note,
     row,
     spot_row,
     wavefront_row,
@@ -740,6 +741,16 @@ def with_stopped_fields(
     )
     if key == "rms_wavefront_waves":
         note += ". " + WAVEFRONT_MAP_PLANE_NOTE
+        reported = reported_wavefront_note(
+            pairs,
+            [
+                f"{field[f'field_{unit}']:g} {unit}"
+                for field in stopped
+                if key in field["with_apertures"]
+            ],
+        )
+        if reported:
+            note += ". " + reported
     if missing:
         note += f". Zemax made no {', '.join(missing)} there, so those fields are not compared"
     stopped_found = [(field[f"field_{unit}"], field["with_apertures"]) for field in stopped]

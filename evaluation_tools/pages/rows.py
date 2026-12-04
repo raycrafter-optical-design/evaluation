@@ -50,15 +50,20 @@ def row(label: str, difference: float, tolerance: Tolerance, note: str = "") -> 
     }
 
 
-# What the evaluation does to Zemax's Wavefront Map (``zemax_reference.wavefront_map_rms_waves``),
-# and why its number is not in RayCrafter's convention (raycrafter #243, review of round 8).
+# What the evaluation does to the two Wavefront Maps (``zemax_reference.map_rms_waves``).
 WAVEFRONT_MAP_PLANE_NOTE = (
-    "Zemax's map keeps the tilt; the evaluation takes out a least-squares plane (piston and "
-    "tilt) in the map's normalised pupil coordinates, every point of the map alike. That is not "
-    "Zemax's RMS operand, nor RayCrafter's convention: for a focused (or not collimated) output "
-    "both take the tilt out in the rays' direction cosines; on the focused designs compared in "
-    "raycrafter #243 a plane in pupil coordinates was 1.5 to 8 % from Zemax's operand, so part "
-    "of a difference here can be the convention and not the rays"
+    "Both numbers are fitted the same way: the evaluation takes a least-squares plane (piston "
+    "and tilt) out of Zemax's Wavefront Map and out of RayCrafter's own wavefront map over the "
+    "pupil, every point that got through alike (raycrafter #243, Rob's decision of "
+    "2026-12-04). RayCrafter's reported RMS wavefront and Zemax's RMS operand, which take the "
+    "tilt out in direction cosines on a focused image, are a different convention (on the "
+    "focused designs of #243 a plane in pupil coordinates was 1.5 to 8 % from Zemax's operand), "
+    "so they are not what is compared here. RayCrafter's map is traced with 513 rays across "
+    "the part of the pupil that gets light, where its RMS has converged (its window's 65 were "
+    "1.6 % low on US005899585 at 15.12 mm). Zemax's map is 64 x 64, and on a field whose rays "
+    "are stopped where the wavefront is steep its RMS depends on where its grid falls: on "
+    "US005899585 at 15.12 and 21.6 mm a 64 x 64 grid moved by under a step changes the RMS by "
+    "0.9 % (one standard deviation), so differences of that size can be Zemax's sampling"
 )
 F_NUMBER_NOTE = (
     "f-number: Partial where it differs from Zemax's by under "
@@ -226,3 +231,18 @@ def not_given(label: str, note: str) -> dict:
     """A row for something that gets no verdict, only the reason or the numbers: shown as "Not
     compared" and not counted."""
     return {"label": label, "difference": "none", "tolerance": "", "note": note, "result": None}
+
+
+def reported_wavefront_note(pairs: list[dict], labels: list[str] | None = None) -> str:
+    """For information, RayCrafter's own reported RMS wavefront (its tilt convention) beside the
+    fitted number a row scores, from the pairs' ``raycrafter_reported``; "" where none has it."""
+    reported = [pair.get("raycrafter_reported") for pair in pairs]
+    if not any(value is not None and math.isfinite(value) for value in reported):
+        return ""
+    names = labels or [f"{index + 1}" for index in range(len(pairs))]
+    listed = ", ".join(
+        f"{name}: {value:.4g} (fitted {pair['raycrafter']:.4g})"
+        for name, value, pair in zip(names, reported, pairs)
+        if value is not None and math.isfinite(value)
+    )
+    return f"RayCrafter's own reported RMS wavefront, for information (waves): {listed}"

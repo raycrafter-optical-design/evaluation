@@ -587,7 +587,8 @@
    },
    "rms_wavefront_waves_through": {
     "zemax": 0.20701170948487022,
-    "raycrafter": 0.2080899672996149
+    "raycrafter": 0.2059656955960772,
+    "raycrafter_reported": 0.2080899672996149
    },
    "strehl": {
     "zemax": 0.157,

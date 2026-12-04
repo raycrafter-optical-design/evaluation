@@ -52,6 +52,7 @@ from evaluation_tools.from_raycrafter.spot_convergence import (
     rms_spot_at_pupil_points,
 )
 from evaluation_tools.from_raycrafter.strehl_evidence import strehl_on_zemax_grid
+from evaluation_tools.from_raycrafter.wavefront_map_fit import raycrafter_map_rms_waves
 from evaluation_tools.from_zemax import zemax_reference as zemax
 from evaluation_tools.from_zemax.analyze_raycrafter import SETTINGS_FILE, widen_paraxial_lenses
 from evaluation_tools.from_zemax.compare_optiland import area_weighted_rms, hexapolar_weights
@@ -585,17 +586,20 @@ def rms_wavefront_is_given(bench: Bench, index: int, design_dir: Path, system: s
 
 
 def rms_wavefront_against_map(bench: Bench, index: int, map_path: Path) -> dict:
-    """RayCrafter's RMS wavefront (waves) and that of Zemax's Wavefront Map at one field.
+    """RMS wavefront (waves) of Zemax's Wavefront Map and of RayCrafter's own wavefront map at
+    one field, both with the same fit: piston and tilt over the pupil, over the rays that get
+    through (raycrafter #243, Rob's decision of 2026-12-04).
 
-    Zemax's is of ``wavefront_map_grid.csv`` with piston and tilt removed, over the rays that get
-    through. Empty where Zemax made no map or none of its rays get through.
+    ``raycrafter_reported`` is RayCrafter's own RMS wavefront (its convention, for information).
+    Empty where Zemax made no map or none of its rays get through.
     """
     if not map_path.exists() or not zemax.wavefront_map_has_light(map_path):
         return {}
-    ours = bench.psf(index).rms_wavefront_waves
+    reported = bench.psf(index).rms_wavefront_waves
     return {
         "zemax": zemax.wavefront_map_rms_waves(map_path),
-        "raycrafter": math.nan if ours is None else float(ours),
+        "raycrafter": raycrafter_map_rms_waves(bench, index),
+        "raycrafter_reported": math.nan if reported is None else float(reported),
     }
 
 
@@ -1034,9 +1038,11 @@ def compare_authored_galvo(bench: Bench, design_dir: Path) -> dict:
         for index, angle in zip(beams, angles)
     ]
     stopped_at = angles_with_stopped_rays(folder / "rays_at_image.csv")
-    for row in rows:
+    for row, index in zip(rows, beams):
         if row["galvo_angle_deg"] in stopped_at:
-            with_apertures(row, zemax.galvo_folder(design_dir, row["galvo_angle_deg"]))
+            with_apertures(
+                row, zemax.galvo_folder(design_dir, row["galvo_angle_deg"]), bench, index
+            )
     return {"angles": rows}
 
 
@@ -1083,23 +1089,28 @@ def angles_with_stopped_rays(path: Path) -> set[float]:
     }
 
 
-def with_apertures(row: dict, details: Path) -> None:
+def with_apertures(row: dict, details: Path, bench: Bench, index: int) -> None:
     """Zemax's RMS spot and wavefront at a galvo angle where its apertures stop rays, from that
     angle's own Spot Diagram and Wavefront Map.
 
     ``configurations.csv`` counts every ray, those the apertures stop as well
     (twinkle_excitation: 270 of 331 at surface 1's 2 mm aperture); ``spot.txt`` and
     ``wavefront_map_grid.csv`` count only the light that gets through, as RayCrafter does
-    (evaluation #70). The map's RMS is taken with piston and tilt removed, the centroid
-    reference of the operand it stands in for. Zemax makes them at the detailed angles only;
-    elsewhere its number is left out (NaN), and the row compares the detailed angles.
+    (evaluation #70). The map's RMS is taken with piston and tilt removed over the pupil, and
+    RayCrafter's RMS wavefront is that of its own wavefront map, fitted the same way
+    (``wavefront_map_fit``; its reported number is kept as ``raycrafter_reported``). Zemax makes
+    them at the detailed angles only; elsewhere its number is left out (NaN), and the row
+    compares the detailed angles.
     ``zemax_from_listings`` tells the page so.
     """
     spot, wavefront = details / "spot.txt", details / "wavefront_map_grid.csv"
     row["rms_spot_mm"]["zemax"] = zemax.spot_rms_mm(spot) if spot.exists() else math.nan
-    row["rms_wavefront_waves"]["zemax"] = (
-        zemax.wavefront_map_rms_waves(wavefront) if wavefront.exists() else math.nan
-    )
+    if wavefront.exists():
+        row["rms_wavefront_waves"]["zemax"] = zemax.wavefront_map_rms_waves(wavefront)
+        row["rms_wavefront_waves"]["raycrafter_reported"] = row["rms_wavefront_waves"]["raycrafter"]
+        row["rms_wavefront_waves"]["raycrafter"] = raycrafter_map_rms_waves(bench, index)
+    else:
+        row["rms_wavefront_waves"]["zemax"] = math.nan
     row["zemax_from_listings"] = True
 
 

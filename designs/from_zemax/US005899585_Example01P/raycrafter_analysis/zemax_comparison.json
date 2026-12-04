@@ -73,7 +73,8 @@
      "zemax_spot_diagram_mm": 0.0601312807,
      "rms_wavefront_waves": {
       "zemax": 1.0110918778938773,
-      "raycrafter": 1.0062838441565876
+      "raycrafter": 1.0088623679328912,
+      "raycrafter_reported": 1.0062838441565876
      }
     },
     "ray_fan_worst_difference_mm": 1.4603940282076344e-07,
@@ -92,7 +93,8 @@
      "zemax_spot_diagram_mm": 0.136840997,
      "rms_wavefront_waves": {
       "zemax": 2.323095291256788,
-      "raycrafter": 2.4606959815612335
+      "raycrafter": 2.327092220024536,
+      "raycrafter_reported": 2.4606959815612335
      }
     },
     "ray_fan_worst_difference_mm": 1.8057949446870225e-07,

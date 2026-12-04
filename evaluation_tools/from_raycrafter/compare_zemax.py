@@ -65,6 +65,7 @@ from evaluation_tools.from_raycrafter.strehl_evidence import (
     equal_amplitude_rays,
     strehl_on_zemax_grid,
 )
+from evaluation_tools.from_raycrafter.wavefront_map_fit import raycrafter_map_rms_waves
 from evaluation_tools.from_zemax import zemax_reference as zemax
 from evaluation_tools.from_zemax.compare_optiland import area_weighted_rms, hexapolar_weights
 from evaluation_tools.from_zemax.extra_fields import read_extra_fields
@@ -660,8 +661,8 @@ class Comparison:
                 "raycrafter": psf.rms_wavefront_waves,
             }
         # Where apertures stop rays, Zemax's RMS wavefront operand counts them too (evaluation
-        # #72): its own Wavefront Map, of the rays that get through, is what RayCrafter's is
-        # compared with, where Zemax made one.
+        # #72): its own Wavefront Map, of the rays that get through, is what RayCrafter's own
+        # wavefront map, fitted the same way, is compared with, where Zemax made one.
         wavefront_map = self.details(index) / "wavefront_map_grid.csv"
         if (
             not through(traced).all()
@@ -670,7 +671,8 @@ class Comparison:
         ):
             result["rms_wavefront_waves_through"] = {
                 "zemax": zemax.wavefront_map_rms_waves(wavefront_map),
-                "raycrafter": psf.rms_wavefront_waves,
+                "raycrafter": raycrafter_map_rms_waves(self.bench, index),
+                "raycrafter_reported": psf.rms_wavefront_waves,
             }
         result["strehl"] = self.strehl(index, psf)
         # How uneven Zemax's own pupil mapping is, which its FFT MTF assumes is linear (#86).

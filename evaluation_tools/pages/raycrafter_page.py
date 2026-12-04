@@ -45,6 +45,7 @@ from evaluation_tools.pages.rows import (
     largest_of,
     not_compared_html,
     not_given,
+    reported_wavefront_note,
     row,
     spot_row,
     wavefront_row,
@@ -616,6 +617,12 @@ def wavefront_scan_row(scan: dict, paraxial: bool) -> dict:
     )
 
 
+def _reported_after(pairs: list[dict], labels: list[str]) -> str:
+    """``reported_wavefront_note`` as a sentence to follow a note (empty if there is none)."""
+    text = reported_wavefront_note(pairs, labels)
+    return ". " + text if text else ""
+
+
 def stopped_wavefront_rows(fields: list[dict]) -> list[dict]:
     """RMS wavefront of the fields where rays are stopped, against Zemax's Wavefront Map of the
     rays that get through (evaluation #72); none if Zemax made no map at those fields."""
@@ -628,7 +635,8 @@ def stopped_wavefront_rows(fields: list[dict]) -> list[dict]:
             "RMS wavefront, fields with rays stopped, against Zemax's Wavefront Map",
             [pair["raycrafter"] for pair in pairs],
             [pair["zemax"] for pair in pairs],
-            WAVEFRONT_MAP_NOTE.format(fields=", ".join(f"{entry['field']:g}" for entry in stopped)),
+            WAVEFRONT_MAP_NOTE.format(fields=", ".join(f"{entry['field']:g}" for entry in stopped))
+            + _reported_after(pairs, [f"{entry['field']:g}" for entry in stopped]),
         )
     ]
 
@@ -661,6 +669,14 @@ def wavefront_rows(results: dict) -> list[dict]:
         notes = []
         if mapped:
             notes.append(WAVEFRONT_MAP_NOTE.format(fields=", ".join(f"{f:g}" for f in mapped)))
+            through_pairs = [
+                entry["rms_wavefront_waves_through"]
+                for entry in stopped
+                if "rms_wavefront_waves_through" in entry
+            ]
+            reported = reported_wavefront_note(through_pairs, [f"{f:g}" for f in mapped])
+            if reported:
+                notes.append(reported)
         if unmapped:
             notes.append(
                 f"At {', '.join(f'{f:g}' for f in unmapped)}, where rays are stopped too, Zemax "
