@@ -90,9 +90,7 @@
    },
    "f_number": {
     "zemax": 3.38896839311338,
-    "optiland": {
-     "error": "TypeError: only 0-dimensional arrays can be converted to Python scalars"
-    }
+    "optiland": 6.777942462691636
    },
    "exit_pupil_diameter_mm": {
     "zemax": 17.144421268408237,
@@ -162,7 +160,7 @@
     "opd_worst_difference_waves": 2290.9435115475444,
     "rms_wavefront_zemax_waves": 6.851362116225685,
     "rms_wavefront_optiland_opd_waves": 0.14663601983909821,
-    "zernike_worst_difference_waves": 1131.999518918309
+    "zernike_worst_difference_waves": 1131.9995189183091
    }
   ],
   "scan": {

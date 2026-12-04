@@ -1,0 +1,18 @@
+diff --git a/optiland/rays/ray_aiming/initialization.py b/optiland/rays/ray_aiming/initialization.py
+index 561aec3c..661f3f80 100644
+--- a/optiland/rays/ray_aiming/initialization.py
++++ b/optiland/rays/ray_aiming/initialization.py
+@@ -51,7 +51,12 @@ class FloatByStopStrategy(StopSizeStrategy):
+             return (surface.aperture.x_max + surface.aperture.y_max) / 2.0
+ 
+         # Fallback to semi_aperture attribute
+-        return float(surface.semi_aperture)
++        if surface.semi_aperture is not None:
++            return float(surface.semi_aperture)
++
++        # float_by_stop_size without an aperture object on the stop: the stop's
++        # size is the aperture value, a diameter.
++        return float(self.optic.aperture.value) / 2.0
+ 
+ 
+ class ParaxialReferenceStrategy(StopSizeStrategy):

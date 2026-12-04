@@ -25,8 +25,27 @@ Each thing is written once, so that nothing can drift between this repository an
   the text, but never post it. In our own repos (RayCrafter and this `evaluation` repo), agents may
   file, comment on, edit and close issues and comment on PRs themselves, after searching for an
   existing one, and give the human the link.
-- If we find an issue in Optiland (or other upstreams) that has a fairly easy clear fix, you may
-  flag as such and suggest we file a PR. Do not act on this until a plan is confirmed.
+- **Every distinct Optiland problem has an evaluation issue labelled `Upstream`, and that issue
+  is ready for the human coder to act on without reading anything else.** Put a box at the top,
+  headed "Read this first", before any history. It has five numbered parts, always in this order:
+  1. *What happened*, in two or three sentences.
+  2. *What to file, and where*: a new Optiland issue, a comment on an existing one (name the
+     issue and give search terms to find it), or a PR. For a PR: the exact diff against the
+     pinned version and against `main` (`upstream/patches/<name>.master.patch` and
+     `<name>.0.6.3.patch`, each checked with `git apply --check` / `patch -p1`), the test that
+     fails without it and passes with it, and the PR title and body. If a PR is not
+     appropriate (cause not located, or the fix is the maintainers' choice), say so.
+  3. *Ready to paste*: the title and body, complete (or "nothing to file" with the upstream link).
+  4. *Reproduction*: a minimal stand-alone `upstream/repro_*.py` that needs only Optiland, with its
+     output on the pinned version and on `main`, and with the diff applied where there is one.
+  5. *Affects*: the evaluation designs and rows it touches (the verdict labels), and what
+     RayCrafter does about it (the raycrafter issue or the `optiland_fix.md` entry).
+  Update an existing issue rather than opening a duplicate, and keep `upstream/optiland_issues_found.md`
+  in step: one entry per problem, with the issue link. Re-run every repro from scratch before the
+  issue is handed over (the output in the box must be what the script prints).
+- If we find an issue in Optiland (or other upstreams) that has a fairly easy clear fix, flag it as
+  a PR in part 2 and prepare the diff and test (in a scratch copy of Optiland, never in the
+  evaluation's own code). Do not file it: the human coder does, after the check described below.
 - **Preparing Zemax files** (tilts, pickups, configurations, unfolding) is done here
   (`from_zemax/load_system.prepare_zmx`) until RayCrafter needs it; then it moves there and is deleted here.
 
@@ -90,7 +109,8 @@ Optiland problems and their reproductions, and `log.md` the decisions.
   `build_summary.py` and commit the result. CI does not build anything.
 - **Optiland** is pinned to the same minor version as RayCrafter. Local patches to Optiland live
   only in `from_zemax/load_system.py`, each with a comment linking the upstream issue. Every problem found
-  goes in `upstream/optiland_issues_found.md`, with a stand-alone `upstream/repro_*.py` where useful.
+  goes in `upstream/optiland_issues_found.md`, with a stand-alone `upstream/repro_*.py` for every
+  problem (see "Who files reports").
 - **Always use the latest RayCrafter.** It is a moving target, so results from an older version
   are of little use. Before running or publishing any RayCrafter analysis, move the pin in
   `pyproject.toml` to the latest commit of the branch RayCrafter is developed on (currently

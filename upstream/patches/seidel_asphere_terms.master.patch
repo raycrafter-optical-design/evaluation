@@ -1,0 +1,111 @@
+diff --git a/optiland/aberrations/third_order.py b/optiland/aberrations/third_order.py
+index e1c7a7df..65a0e8d3 100644
+--- a/optiland/aberrations/third_order.py
++++ b/optiland/aberrations/third_order.py
+@@ -11,6 +11,8 @@ from typing import TYPE_CHECKING, Any
+ 
+ import optiland.backend as be
+ from optiland._epoch import epoch_memo
++from optiland.geometries.even_asphere import EvenAsphere
++from optiland.geometries.odd_asphere import OddAsphere
+ 
+ if TYPE_CHECKING:
+     from collections.abc import Callable
+@@ -19,6 +21,14 @@ if TYPE_CHECKING:
+     from optiland.optic.context import OpticDataContext
+ 
+ 
++def _quartic_coefficient(geometry: Any) -> float:
++    """The coefficient of r^4 in the sag of an even asphere (0 for other geometries)."""
++    if isinstance(geometry, EvenAsphere) and not isinstance(geometry, OddAsphere):
++        coefficients = geometry.coefficients
++        return coefficients[1] if len(coefficients) > 1 else 0.0
++    return 0.0
++
++
+ class ThirdOrderAberrations:
+     """Third-order (Seidel) wavefront aberration coefficients.
+ 
+@@ -128,10 +138,13 @@ class ThirdOrderAberrations:
+ 
+     def _get_conic_term(self, k: int, p_ya: int, p_yb: int) -> float:
+         dn = self._n[k] - self._n[k - 1]
++        # To fourth order in r the sag of an even asphere is that of a conic of
++        # constant K plus A4 r^4, and a conic is (1 + K) C^3 r^4 / 8: an r^4 term A4
++        # therefore acts as a conic constant K + 8 A4 / C^3, in the same formula and
++        # also where C is 0.
+         S_conic = (
+             dn
+-            * self._K[k]
+-            * (self._C[k] ** 3)
++            * (self._K[k] * (self._C[k] ** 3) + 8 * self._A4[k])
+             * (self._ya[k] ** p_ya)
+             * (self._yb[k] ** p_yb)
+         )
+@@ -200,6 +213,12 @@ class ThirdOrderAberrations:
+         self._yb, self._ub = self._optic.paraxial.chief_ray()
+         self._hp = self._inv / (self._n[-1] * self._ua[-1])
+         self._K = self._optic.surfaces.conic
++        self._A4 = be.array(
++            [
++                _quartic_coefficient(getattr(surface, "geometry", None))
++                for surface in self._optic.surfaces
++            ]
++        )
+ 
+         i_list, ip_list, B_list, Bp_list = [], [], [], []
+         for k in range(1, self._N - 1):
+diff --git a/tests/test_aberrations.py b/tests/test_aberrations.py
+index 1a141ba4..a8c85e16 100644
+--- a/tests/test_aberrations.py
++++ b/tests/test_aberrations.py
+@@ -492,3 +492,49 @@ class TestChromaticRayHeightIndex:
+             f"{short} and {long} um. Before the ray-height fix this was "
+             f"reported as exactly zero."
+         )
++
++
++class TestAsphereSeidels:
++    """The r^4 term of an even asphere enters the Seidel sums like a conic constant."""
++
++    @staticmethod
++    def _singlet(front: str) -> Optic:
++        radius, quartic = 40.0, -2.0e-6
++        lens = Optic()
++        lens.surfaces.add(index=0, radius=be.inf, thickness=be.inf)
++        lens.surfaces.add(index=1, thickness=20.0, is_stop=True)
++        if front == "asphere":
++            lens.surfaces.add(
++                index=2,
++                surface_type="even_asphere",
++                radius=radius,
++                thickness=4.0,
++                material="N-BK7",
++                coefficients=[0.0, quartic],
++            )
++        else:
++            # The conic with the same sag to fourth order: (1 + K) C^3 / 8 = A4 + C^3 / 8.
++            conic = 8 * quartic * radius**3 if front == "conic" else 0.0
++            lens.surfaces.add(
++                index=2, radius=radius, conic=conic, thickness=4.0, material="N-BK7"
++            )
++        lens.surfaces.add(index=3, radius=-radius, thickness=60.0)
++        lens.surfaces.add(index=4)
++        lens.set_aperture(aperture_type="EPD", value=10.0)
++        lens.fields.set_type(field_type="angle")
++        lens.fields.add(y=0)
++        lens.fields.add(y=5)
++        lens.wavelengths.add(value=0.5875618, is_primary=True)
++        lens.updater.update_paraxial()
++        lens.updater.image_solve()
++        return lens
++
++    def test_asphere_matches_the_conic_of_equal_fourth_order_sag(self, set_test_backend):
++        asphere = self._singlet("asphere").aberrations.seidels()
++        conic = self._singlet("conic").aberrations.seidels()
++        assert_allclose(asphere, conic, rtol=1e-9)
++
++    def test_asphere_differs_from_the_sphere(self, set_test_backend):
++        asphere = self._singlet("asphere").aberrations.seidels()
++        sphere = self._singlet("sphere").aberrations.seidels()
++        assert not be.allclose(asphere[0], sphere[0])

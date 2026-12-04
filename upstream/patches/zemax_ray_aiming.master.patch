@@ -1,0 +1,136 @@
+diff --git a/optiland/fileio/zemax/model.py b/optiland/fileio/zemax/model.py
+index 30d5bd5b..fccb9aff 100644
+--- a/optiland/fileio/zemax/model.py
++++ b/optiland/fileio/zemax/model.py
+@@ -31,6 +31,8 @@ class ZemaxDataModel:
+         surfaces: Mapping from surface index to a raw operand dict used by
+             the encoder / converter.
+         glass_catalogs: List of Zemax glass catalog names (GCAT operand).
++        ray_aiming: Ray aiming mode of the file (RAIM operand): ``"off"``,
++            ``"paraxial"`` or ``"real"``; ``None`` if the file has none.
+         mode: Optical mode string; always ``"Sequential"`` for v1.
+     """
+ 
+@@ -42,6 +44,7 @@ class ZemaxDataModel:
+     )
+     surfaces: dict[int, dict[str, Any]] = field(default_factory=dict)
+     glass_catalogs: list[str] | None = None
++    ray_aiming: str | None = None
+     mode: str = "Sequential"
+ 
+     def to_dict(self) -> dict[str, Any]:
+@@ -60,4 +63,6 @@ class ZemaxDataModel:
+         }
+         if self.glass_catalogs is not None:
+             result["glass_catalogs"] = self.glass_catalogs
++        if self.ray_aiming is not None:
++            result["ray_aiming"] = self.ray_aiming
+         return result
+diff --git a/optiland/fileio/zemax/reader/converter.py b/optiland/fileio/zemax/reader/converter.py
+index 2e8ccd83..c602209a 100644
+--- a/optiland/fileio/zemax/reader/converter.py
++++ b/optiland/fileio/zemax/reader/converter.py
+@@ -90,6 +90,7 @@ class ZemaxToOpticConverter(BaseOpticReader):
+         self._configure_aperture()
+         self._configure_fields()
+         self._configure_wavelengths()
++        self._configure_ray_aiming()
+         return self.optic
+ 
+     # ------------------------------------------------------------------
+@@ -311,6 +312,11 @@ class ZemaxToOpticConverter(BaseOpticReader):
+             else:
+                 raise ValueError("No valid aperture type found in aperture_data.")
+ 
++    def _configure_ray_aiming(self) -> None:
++        """Use real ray aiming (Optiland's robust aimer) where the file asks for it."""
++        if self.data.get("ray_aiming") == "real":
++            self.optic.ray_tracer.set_aiming("robust")
++
+     def _configure_fields(self) -> None:
+         """Configure the field group on the optic."""
+         self.optic.fields.set_type(field_type=self.data["fields"]["type"])
+diff --git a/optiland/fileio/zemax/reader/parser.py b/optiland/fileio/zemax/reader/parser.py
+index 671c0e57..5f9c101f 100644
+--- a/optiland/fileio/zemax/reader/parser.py
++++ b/optiland/fileio/zemax/reader/parser.py
+@@ -89,6 +89,7 @@ class ZemaxDataParser:
+             "DIAM": self._read_diameter,
+             "MODE": self._read_mode,
+             "GCAT": self._read_glass_catalog,
++            "RAIM": self._read_ray_aiming,
+             "FWGN": self._read_field_weights,
+             "VDXN": self._read_vignette_decenter_x,
+             "VDYN": self._read_vignette_decenter_y,
+@@ -503,6 +504,12 @@ class ZemaxDataParser:
+         if data[1] != "SEQ":
+             raise ValueError("Only sequential mode is supported.")
+ 
++    def _read_ray_aiming(self, data: list[str]) -> None:
++        # RAIM <?> <mode> ...: mode 0 is off, 1 paraxial and 2 real ray aiming.
++        modes = {"0": "off", "1": "paraxial", "2": "real"}
++        if len(data) > 2 and data[2] in modes:
++            self.data_model.ray_aiming = modes[data[2]]
++
+     def _read_glass_catalog(self, data: list[str]) -> None:
+         self.data_model.glass_catalogs = data[1:]
+ 
+diff --git a/tests/test_fileio/test_zemax_ray_aiming.py b/tests/test_fileio/test_zemax_ray_aiming.py
+new file mode 100644
+index 00000000..9fc878b6
+--- /dev/null
++++ b/tests/test_fileio/test_zemax_ray_aiming.py
+@@ -0,0 +1,53 @@
++"""The Zemax reader uses real ray aiming where the file (RAIM) asks for it."""
++
++from __future__ import annotations
++
++import pytest
++
++from optiland.fileio import load_zemax_file
++
++ZMX = """VERS 140730 64 26155
++MODE SEQ
++UNIT MM X W X CM MR CPMM
++ENPD 10
++RAIM 0 {aiming} 1 1 0 0 0 0 0
++WAVM 1 0.5875618 1
++PWAV 1
++FTYP 0 0 2 1 0 0 0
++XFLN 0 0
++YFLN 0 10
++VDXN 0 0
++VDYN 0 -0.2
++VCXN 0 0
++VCYN 0 0.2
++VANN 0 0
++SURF 0
++  TYPE STANDARD
++  CURV 0.0 0 0 0 0 ""
++  DISZ INFINITY
++SURF 1
++  TYPE STANDARD
++  CURV 0.0 0 0 0 0 ""
++  DISZ 50
++  DIAM 5 1 0 0 1 ""
++  STOP
++SURF 2
++  TYPE STANDARD
++  CURV 0.0 0 0 0 0 ""
++  DISZ 0
++  DIAM 20 1 0 0 1 ""
++"""
++
++
++def _load(tmp_path, aiming):
++    path = tmp_path / "window.zmx"
++    path.write_text(ZMX.format(aiming=aiming))
++    return load_zemax_file(str(path))
++
++
++@pytest.mark.parametrize(
++    ("aiming", "mode"), [(0, "paraxial"), (1, "paraxial"), (2, "robust")]
++)
++def test_real_ray_aiming_of_the_file_is_used(set_test_backend, tmp_path, aiming, mode):
++    optic = _load(tmp_path, aiming=aiming)
++    assert optic.ray_tracer.ray_aiming_config["mode"] == mode

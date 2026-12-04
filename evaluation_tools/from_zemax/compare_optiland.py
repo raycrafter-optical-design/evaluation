@@ -337,19 +337,19 @@ def compare_fields(design_dir: Path, system: str, source: Path, work: Path) -> t
         "first_order": {
             "effective_focal_length_mm": {
                 "zemax": first["effective_focal_length_mm"],
-                "optiland": attempt(lambda: float(to_np(op.paraxial.f2()))),
+                "optiland": attempt(lambda: float(to_np(op.paraxial.f2()).ravel()[0])),
             },
             "f_number": {
                 "zemax": first["image_space_f_number"],
-                "optiland": attempt(lambda: float(to_np(op.paraxial.FNO()))),
+                "optiland": attempt(lambda: float(to_np(op.paraxial.FNO()).ravel()[0])),
             },
             "exit_pupil_diameter_mm": {
                 "zemax": first["exit_pupil_diameter_mm"],
-                "optiland": attempt(lambda: float(to_np(op.paraxial.XPD()))),
+                "optiland": attempt(lambda: float(to_np(op.paraxial.XPD()).ravel()[0])),
             },
             "exit_pupil_position_mm": {
                 "zemax": first["exit_pupil_position_mm"],
-                "optiland": attempt(lambda: float(to_np(op.paraxial.XPL()))),
+                "optiland": attempt(lambda: float(to_np(op.paraxial.XPL()).ravel()[0])),
             },
         },
         "fields": [],

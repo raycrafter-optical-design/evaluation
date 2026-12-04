@@ -1,0 +1,13 @@
+diff --git a/optiland/fileio/zemax/writer/exporter.py b/optiland/fileio/zemax/writer/exporter.py
+index 98196399..504e2f4d 100644
+--- a/optiland/fileio/zemax/writer/exporter.py
++++ b/optiland/fileio/zemax/writer/exporter.py
+@@ -41,7 +41,7 @@ def save_zemax_file(optic: Optic, filepath: str) -> None:
+     """
+     model = OpticToZemaxConverter(optic).convert()
+     lines = ZemaxFileEncoder(model).encode()
+-    with open(filepath, "w", encoding="utf-8") as fh:
++    with open(filepath, "w", encoding="utf-16") as fh:
+         fh.write("\n".join(lines))
+ 
+ 

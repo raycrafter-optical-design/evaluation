@@ -305,3 +305,20 @@ Supersedes the open pull request for evaluation #83 (f-number within 0.01 is Par
 **Decision:** the #86 rule (an MTF Fail is Partial where Zemax's pupil-mapping residual is over 0.005) does not apply at a field whose Strehl ratio fails too (`diffraction_rows.strehl_fails`; a "not comparable" field is no evidence either way). fold_SMOD45 at 10 deg (MTF 0.097, Strehl 0.351 against 0.308) and SMOD4.5 at 10 deg (MTF 0.119) are Fail again; the aspheres, the folds at 2 deg and fold_SMOD45/SMOD4.5 at 7 deg stay Partial.
 **Why:** #86's evidence that Zemax's FFT method is the cause is a wavefront that agrees (RMS and Strehl); raycrafter #199 found the 10 deg difference is not the FFT method. The residual alone does not predict an MTF difference (fold_SMOD45's is 0.068 on the axis, where the MTF agrees to 0.002), so without this guard any MTF difference of those designs would be Partial.
 **Supersedes:** item (3) of "Round 2: Strehl read on Zemax's grid ..." (same date), in part.
+
+## 2026-12-04: Audit of the Optiland column; every Upstream issue starts with what to file
+**Decision:** every Optiland problem has one `Upstream` issue that opens with a box: what happened,
+exactly what to file and where (issue, comment or PR, with the diffs against 0.6.3 and `main`, the
+test, title and body), the ready-to-paste text, a stand-alone `upstream/repro_*.py` run on both
+versions, and the rows and RayCrafter response. PR diffs are in `upstream/patches/` (`.patch`, so
+the whitespace hooks leave them alone). Rob files; agents only draft and never post to Optiland.
+**Why:** the Optiland column was 76/15/77 and most of its failures had no stated cause. US08964096-2
+(0/2/12) turned out to be four separate causes (vignetting decenter, rim-overlap roots, a `MAZH`
+solve, glass data) plus an asphere term in the Seidel sums; the reader also ignores `RAIM`. Found
+by putting Zemax's value in one at a time until all 331 rays agreed to 1.4e-7 mm.
+**Also:** `float(optic.paraxial.FNO())` raised for a floating stop on NumPy 2.5, which made the
+US005899585 f-number row an error, not a verdict; it now reads `float(np.ravel(x)[0])`. #18 (fixed
+semi-diameter flag) was downgraded: on `main` the writer treats `semi_aperture` as automatic on
+purpose. Checked on `main` cd0a7569: grid distortion after a fold is fixed (optiland#1217), field
+curvature is not; strict GCAT resolution (optiland#942) makes names missing from Optiland's database a
+1.5 / 40 glass, which lowers two columns if upgraded as it is.

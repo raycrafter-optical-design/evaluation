@@ -1,0 +1,101 @@
+diff --git a/optiland/fileio/zemax/reader/parser.py b/optiland/fileio/zemax/reader/parser.py
+index 671c0e57..ed74f734 100644
+--- a/optiland/fileio/zemax/reader/parser.py
++++ b/optiland/fileio/zemax/reader/parser.py
+@@ -40,6 +40,9 @@ from optiland.physical_apertures import (
+ # Fraunhofer d-line (um), used to evaluate a candidate glass's index for
+ # comparison against the Nd recorded on a GLAS line.
+ _WL_D = 0.5875618
++# How close (in nd, and in vd / 100) a catalog glass must be to the nd/vd on a GLAS line
++# for the line to count as saying which catalog the glass came from.
++_LINE_AGREEMENT = 2e-3
+ 
+ # A six-digit MIL glass number, e.g. 517642 or 517.642: nd 1.517, vd 64.2.
+ _MIL_NUMBER = re.compile(r"(\d{3})\.?(\d{3})")
+@@ -486,7 +489,17 @@ class ZemaxDataParser:
+             except Exception:
+                 return float("inf")
+ 
+-        return min(candidates, key=_distance)
++        # nd = 1.5, vd = 40 is what OpticStudio writes on the GLAS line of a catalog
++        # glass it was not asked to compute (the lens_vault files have it on every
++        # glass). Such a line says nothing about the glass, so it only decides between
++        # candidates that agree with it; otherwise the first catalog in GCAT order
++        # wins, as in OpticStudio.
++        agreeing = [
++            candidate
++            for candidate in candidates
++            if _distance(candidate) < _LINE_AGREEMENT**2
++        ]
++        return min(agreeing, key=_distance) if agreeing else candidates[0]
+ 
+     def _read_stop(self, data: list[str]) -> None:
+         self._current_surf_data["is_stop"] = True
+diff --git a/tests/test_fileio/test_zemax_glass_catalog_order.py b/tests/test_fileio/test_zemax_glass_catalog_order.py
+new file mode 100644
+index 00000000..058c2ec1
+--- /dev/null
++++ b/tests/test_fileio/test_zemax_glass_catalog_order.py
+@@ -0,0 +1,62 @@
++"""A catalog glass named in several GCAT catalogs comes from the first one, as in Zemax,
++unless the nd/vd on the GLAS line say otherwise."""
++
++from __future__ import annotations
++
++import pytest
++
++import optiland.backend as be
++from optiland.fileio import load_zemax_file
++
++from ..utils import assert_allclose
++
++ZMX = """VERS 140730 64 26155
++MODE SEQ
++UNIT MM X W X CM MR CPMM
++ENPD 10
++GCAT SCHOTT SUMITA
++WAVM 1 0.5875618 1
++PWAV 1
++FTYP 0 0 1 1 0 0 0
++YFLN 0 0
++SURF 0
++  TYPE STANDARD
++  CURV 0.0 0 0 0 0 ""
++  DISZ INFINITY
++SURF 1
++  TYPE STANDARD
++  CURV 1.0E-2 0 0 0 0 ""
++  DISZ 4
++  GLAS BK7 0 0 {nd} {vd} 0 0 0 0 0 0
++  DIAM 6 1 0 0 1 ""
++  STOP
++SURF 2
++  TYPE STANDARD
++  CURV -1.0E-2 0 0 0 0 ""
++  DISZ 90
++  DIAM 6 1 0 0 1 ""
++SURF 3
++  TYPE STANDARD
++  CURV 0.0 0 0 0 0 ""
++  DISZ 0
++  DIAM 1 0 0 0 1 ""
++"""
++
++SCHOTT_BK7_ND = 1.5168000  # SCHOTT BK7 (N-BK7), SUMITA K-BK7 is 1.5163299
++
++
++def _index_of_first_glass(tmp_path, nd, vd):
++    path = tmp_path / "bk7.zmx"
++    path.write_text(ZMX.format(nd=nd, vd=vd))
++    optic = load_zemax_file(str(path))
++    return float(be.to_numpy(optic.surfaces[1].material_post.n(0.5875618)).ravel()[0])
++
++
++def test_placeholder_nd_vd_do_not_pick_a_later_catalog(set_test_backend, tmp_path):
++    # 1.5 / 40 is what OpticStudio writes for a catalog glass it did not compute.
++    assert_allclose(_index_of_first_glass(tmp_path, 1.5, 40.0), SCHOTT_BK7_ND, atol=1e-5)
++
++
++def test_nd_vd_that_agree_with_a_later_catalog_still_decide(set_test_backend, tmp_path):
++    # K-BK7 (SUMITA, second in GCAT): nd 1.51633, vd 64.07.
++    assert_allclose(_index_of_first_glass(tmp_path, 1.51633, 64.07), 1.5163299, atol=1e-5)

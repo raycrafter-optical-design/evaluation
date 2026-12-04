@@ -19,6 +19,7 @@
     <li><a href="#verdict-raycrafter">RayCrafter against Zemax</a></li>
     <li><a href="#optiland-own-fields">Optiland: the file's own fields</a></li>
     <li><a href="#raycrafter-plots">RayCrafter: its own plots</a></li>
+    <li><a href="#issues">Optiland issues found</a></li>
     <li><a href="#stored-semi-diameters">Semi-diameters stored in the file</a></li>
     <li><a href="#lens-data">Lens data</a></li>
     <li><a href="#zemax-run">How Zemax was run</a></li>
@@ -72,7 +73,7 @@
     <tr><td>Largest ray radius on every surface</td><td class="num">5.594 mm</td><td class="num">1e−06 / 0.001 mm</td><td><span class="chip bad">Fail</span></td></tr>
     <tr><td>Rays stopped by apertures, ray by ray<span class="src">188 of 993 rays stopped by one tool and not the other</span></td><td class="num">18.93 %</td><td class="num">0 / 1 %</td><td><span class="chip bad">Fail</span></td></tr>
     <tr><td>RMS spot of the same rays<span class="src">The rays that get through, every one counted alike</span></td><td class="num">94.5 %</td><td class="num">0.1 / 2 %</td><td><span class="chip bad">Fail</span></td></tr>
-    <tr><td>Focal length, f-number, exit pupil<span class="src">Sizes; Optiland&#x27;s signs may differ after a mirror</span></td><td class="num">50 %</td><td class="num">0.0001 / 0.1 %</td><td><span class="chip bad">Fail</span></td></tr>
+    <tr><td>Focal length, f-number, exit pupil<span class="src">Sizes; Optiland&#x27;s signs may differ after a mirror</span></td><td class="num">100 %</td><td class="num">0.0001 / 0.1 %</td><td><span class="chip bad">Fail</span></td></tr>
     <tr><td>OPD of every ray</td><td class="num">2291 waves</td><td class="num">0.001 / 0.01 waves</td><td><span class="chip bad">Fail</span></td></tr>
     <tr><td>Zernike coefficients (37 standard)</td><td class="num">1132 waves</td><td class="num">0.001 / 0.01 waves</td><td><span class="chip bad">Fail</span></td></tr>
     <tr><td>RMS spot against field, from Optiland&#x27;s rays<span class="src">With the pupil averaging Zemax uses (Gaussian quadrature)</span></td><td class="num">96.53 %</td><td class="num">0.1 / 2 %</td><td><span class="chip bad">Fail</span></td></tr>
@@ -92,7 +93,7 @@
     <tr><td>Largest ray radius on every surface</td><td class="num">5.594 mm</td><td class="num">1e−06 / 0.001 mm</td><td><span class="chip bad">Fail</span></td></tr>
     <tr><td>Rays stopped by apertures, ray by ray<span class="src">188 of 993 rays stopped by one tool and not the other</span></td><td class="num">18.93 %</td><td class="num">0 / 1 %</td><td><span class="chip bad">Fail</span></td></tr>
     <tr><td>RMS spot of the same rays<span class="src">The rays that get through, every one counted alike</span></td><td class="num">94.5 %</td><td class="num">0.1 / 2 %</td><td><span class="chip bad">Fail</span></td></tr>
-    <tr><td>Focal length, f-number, exit pupil<span class="src">Sizes; Optiland&#x27;s signs may differ after a mirror</span></td><td class="num">50 %</td><td class="num">0.0001 / 0.1 %</td><td><span class="chip bad">Fail</span></td></tr>
+    <tr><td>Focal length, f-number, exit pupil<span class="src">Sizes; Optiland&#x27;s signs may differ after a mirror</span></td><td class="num">100 %</td><td class="num">0.0001 / 0.1 %</td><td><span class="chip bad">Fail</span></td></tr>
     <tr><td>OPD of every ray</td><td class="num">2291 waves</td><td class="num">0.001 / 0.01 waves</td><td><span class="chip bad">Fail</span></td></tr>
     <tr><td>Zernike coefficients (37 standard)</td><td class="num">1132 waves</td><td class="num">0.001 / 0.01 waves</td><td><span class="chip bad">Fail</span></td></tr>
     <tr><td>RMS spot against field, from Optiland&#x27;s rays<span class="src">With the pupil averaging Zemax uses (Gaussian quadrature)</span></td><td class="num">96.53 %</td><td class="num">0.1 / 2 %</td><td><span class="chip bad">Fail</span></td></tr>
@@ -155,6 +156,17 @@
   <div class="pair">
   <figure><div class="plate"><img src="../raycrafter_analysis/figs/ray_fan.png" alt="Ray fan, last field."></div><figcaption>Ray fan, last field.</figcaption></figure>
   </div>
+</section>
+
+<section id="issues">
+  <h2>Optiland issues found</h2>
+  <p>Full details are in <code>upstream/optiland_issues_found.md</code>. Causes found by putting Zemax's value in one at a time.</p>
+  <ul class="issue-list">
+    <li><b>16. A floating stop is read at half its size.</b> The exit pupil is 8.57 against 17.14 mm and the f-number 6.78 against 3.389. Fixed on main. <span class="chip warn">Fixed on main</span> <span class="src">Upstream: not yet filed.</span></li>
+    <li><b>38. Ray aiming of the file (RAIM) ignored.</b> The file uses real ray aiming. <span class="chip bad">Open</span> <span class="src">Upstream: not yet filed.</span></li>
+    <li><b>41. Robust aiming fails with a floating stop.</b> So real aiming cannot be set by hand either. <span class="chip bad">Open</span> <span class="src">Upstream: not yet filed.</span></li>
+    <li><b>39. f-number and entrance pupil are arrays for a floating stop.</b> Made this row an error before the comparison code was changed. <span class="chip warn">Evaluation fixed</span> <span class="src">Upstream: not yet filed.</span></li>
+  </ul>
 </section>
 
 <section id="stored-semi-diameters">
@@ -226,7 +238,7 @@ uv run python -m evaluation_tools.build_summary                    # regenerates
 </section>
 
 
-<footer>Generated 2026-12-03 with optiland 0.6.3 by <code>evaluation_tools/pages/generic_page.py</code>. Zemax values come from our own Zemax run in <code>Zemax_reference_output/</code>, and for the stored semi-diameters from the <code>.ZMX</code> file.</footer>
+<footer>Generated 2026-12-04 with optiland 0.6.3 by <code>evaluation_tools/pages/generic_page.py</code>. Zemax values come from our own Zemax run in <code>Zemax_reference_output/</code>, and for the stored semi-diameters from the <code>.ZMX</code> file.</footer>
 </main>
 </div>
 

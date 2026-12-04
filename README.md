@@ -44,7 +44,8 @@ log.md                     decision log: what was decided and why
 upstream/
   optiland_issues_found.md every Optiland problem found: symptom, cause, repro, upstream link
   upstream_issues.json     where each of those stands upstream (read by the pages)
-  repro_*.py               short stand-alone reproductions, for upstream reports
+  repro_*.py               short stand-alone reproductions, one per problem, run against the pinned Optiland
+  patches/                 diffs for upstream pull requests: <name>.master.patch (with tests) and <name>.0.6.3.patch
   sf_glasses/              the patch of the SF5, SF10 and SF11 fix (issue 17; open upstream)
   zemax_evidence/          files as OpticStudio saved them, for the ZMX writer problems
 

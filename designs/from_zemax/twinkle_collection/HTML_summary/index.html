@@ -207,6 +207,8 @@
   <p>Full details are in <code>upstream/optiland_issues_found.md</code> (issues 5 to 10 are new with these designs).</p>
   <ul class="issue-list">
     <li><b>9. 2D layout mangles folded systems.</b> This page draws its own projection. <span class="chip warn">Worked around</span> <span class="src">Upstream: not yet filed.</span></li>
+    <li><b>25. B270 is a four-decimal table.</b> 8.1e-5 to 1.1e-4 below Zemax's index. <span class="chip bad">Open</span> <span class="src">Upstream: not yet filed.</span></li>
+    <li><b>26. Seidel sums ignore the asphere's r<sup>4</sup> term.</b> With it the sizes agree to 5e-4. <span class="chip bad">Open</span> <span class="src">Upstream: not yet filed.</span></li>
       </ul>
 </section>
 
@@ -267,7 +269,7 @@ uv run python -m evaluation_tools.build_summary                    # regenerates
 </section>
 
 
-<footer>Generated 2026-12-03 with optiland 0.6.3 by <code>evaluation_tools/pages/generic_page.py</code>. Zemax values come from our own Zemax run in <code>Zemax_reference_output/</code>, and for the stored semi-diameters from the <code>.ZMX</code> file.</footer>
+<footer>Generated 2026-12-04 with optiland 0.6.3 by <code>evaluation_tools/pages/generic_page.py</code>. Zemax values come from our own Zemax run in <code>Zemax_reference_output/</code>, and for the stored semi-diameters from the <code>.ZMX</code> file.</footer>
 </main>
 </div>
 

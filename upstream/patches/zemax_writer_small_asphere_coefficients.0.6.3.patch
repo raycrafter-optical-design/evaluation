@@ -1,0 +1,13 @@
+diff --git a/optiland/fileio/zemax/writer/encoder.py b/optiland/fileio/zemax/writer/encoder.py
+index 050e62d5..f0c1fbcb 100644
+--- a/optiland/fileio/zemax/writer/encoder.py
++++ b/optiland/fileio/zemax/writer/encoder.py
+@@ -323,7 +323,7 @@ class ZemaxFileEncoder:
+             key = f"PARM_{i}"
+             if key in raw:
+                 val = float(raw[key])
+-                if abs(val) > 1e-16:
++                if val != 0.0:
+                     lines.append(f"  PARM {i} {_fmt(val)}")
+ 
+     def _encode_glas(self, glas: dict[str, Any]) -> str:

@@ -19,6 +19,7 @@
     <li><a href="#verdict-raycrafter">RayCrafter against Zemax</a></li>
     <li><a href="#optiland-own-fields">Optiland: the file's own fields</a></li>
     <li><a href="#raycrafter-plots">RayCrafter: its own plots</a></li>
+    <li><a href="#issues">Optiland issues found</a></li>
     <li><a href="#stored-semi-diameters">Semi-diameters stored in the file</a></li>
     <li><a href="#lens-data">Lens data</a></li>
     <li><a href="#zemax-run">How Zemax was run</a></li>
@@ -148,6 +149,15 @@
   </div>
 </section>
 
+<section id="issues">
+  <h2>Optiland issues found</h2>
+  <p>Full details are in <code>upstream/optiland_issues_found.md</code>. Causes found by putting Zemax's value in one at a time.</p>
+  <ul class="issue-list">
+    <li><b>38. Ray aiming of the file (RAIM) ignored.</b> The file uses real ray aiming; with it set by hand the rays agree to 2e-8 mm. <span class="chip bad">Open</span> <span class="src">Upstream: not yet filed.</span></li>
+    <li><b>32. Glass catalogue chosen by a placeholder nd/vd.</b> BK7 is Sumita's K-BK7, 4.7e-4 below Zemax's Schott BK7. <span class="chip bad">Open</span> <span class="src">Upstream: <a href="https://github.com/optiland/optiland/pull/942">#942</a> (strict GCAT resolution on main (related)), <a href="https://github.com/optiland/optiland/pull/952">#952</a> (AGF catalogues (related)).</span></li>
+  </ul>
+</section>
+
 <section id="stored-semi-diameters">
   <h2>Semi-diameters stored in the file</h2>
   <p>Zemax stores, for every surface whose semi-diameter is automatic, the largest ray radius it computed. We re-trace the file in Optiland and take the largest local ray radius. Status is computed from the tolerances in <code>comparison.json</code>: match within 0.5%, partial within 5%.</p>
@@ -201,7 +211,7 @@ uv run python -m evaluation_tools.build_summary                    # regenerates
 </section>
 
 
-<footer>Generated 2026-12-03 with optiland 0.6.3 by <code>evaluation_tools/pages/generic_page.py</code>. Zemax values come from our own Zemax run in <code>Zemax_reference_output/</code>, and for the stored semi-diameters from the <code>.ZMX</code> file.</footer>
+<footer>Generated 2026-12-04 with optiland 0.6.3 by <code>evaluation_tools/pages/generic_page.py</code>. Zemax values come from our own Zemax run in <code>Zemax_reference_output/</code>, and for the stored semi-diameters from the <code>.ZMX</code> file.</footer>
 </main>
 </div>
 
