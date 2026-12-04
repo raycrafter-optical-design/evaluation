@@ -301,6 +301,15 @@
     "outside_zemax_range": {
      "tangential": 0.004458145795907503,
      "sagittal": 0.004458145795910987
+    },
+    "geometric": {
+     "tangential": 0.12593456920393117,
+     "frequencies_compared": 100,
+     "sagittal": 0.12593456920393117,
+     "cutoff_per_mm": {
+      "zemax": 1588.804331419272,
+      "raycrafter": 1608.4589906935119
+     }
     }
    },
    "all_wavelengths_mtf": {
@@ -327,6 +336,15 @@
     "outside_zemax_range": {
      "tangential": 0.004458145795907503,
      "sagittal": 0.004458145795910987
+    },
+    "geometric": {
+     "tangential": 0.12593456920393117,
+     "frequencies_compared": 100,
+     "sagittal": 0.12593456920393117,
+     "cutoff_per_mm": {
+      "zemax": 1588.804331419272,
+      "raycrafter": 1608.4589906935119
+     }
     }
    }
   },
@@ -565,6 +583,15 @@
     "outside_zemax_range": {
      "tangential": 0.013665505598647126,
      "sagittal": 0.03264917323085578
+    },
+    "geometric": {
+     "tangential": 0.07452546440337102,
+     "frequencies_compared": 100,
+     "sagittal": 0.08154720901942114,
+     "cutoff_per_mm": {
+      "zemax": 1582.1669835977043,
+      "raycrafter": 1609.2179553824735
+     }
     }
    },
    "all_wavelengths_mtf": {
@@ -591,6 +618,15 @@
     "outside_zemax_range": {
      "tangential": 0.013665505598647126,
      "sagittal": 0.03264917323085578
+    },
+    "geometric": {
+     "tangential": 0.07452546440337102,
+     "frequencies_compared": 100,
+     "sagittal": 0.08154720901942114,
+     "cutoff_per_mm": {
+      "zemax": 1582.1669835977043,
+      "raycrafter": 1609.2179553824735
+     }
     }
    }
   }

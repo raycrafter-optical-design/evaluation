@@ -314,6 +314,66 @@
    "raycrafter": 7.5326340853549105
   }
  },
+ "extra_fields": [
+  {
+   "field": 0.75,
+   "extra_field": 1,
+   "chief_ray_mm": {
+    "zemax": -0.039965955956824395,
+    "raycrafter": -0.03996595595677066
+   },
+   "rays_stopped": {
+    "zemax": 0
+   },
+   "light_through": {
+    "zemax_rays_through": 331,
+    "zemax_rays_traced": 331,
+    "zemax_share": {
+     "estimate": 1.0,
+     "low": 1.0,
+     "high": 1.0
+    },
+    "raycrafter_vignetting_share": 1.0
+   },
+   "divergence_urad": {
+    "zemax": 2809.6583394348036,
+    "raycrafter": 2805.7421689383773
+   },
+   "rms_wavefront_waves": {
+    "zemax": 2.3187363941223023,
+    "raycrafter": 2.343962961186104
+   }
+  },
+  {
+   "field": 1.2,
+   "extra_field": 2,
+   "chief_ray_mm": {
+    "zemax": -0.15478124776115543,
+    "raycrafter": -0.15478124776119007
+   },
+   "rays_stopped": {
+    "zemax": 0
+   },
+   "light_through": {
+    "zemax_rays_through": 331,
+    "zemax_rays_traced": 331,
+    "zemax_share": {
+     "estimate": 1.0,
+     "low": 1.0,
+     "high": 1.0
+    },
+    "raycrafter_vignetting_share": 1.0
+   },
+   "divergence_urad": {
+    "zemax": 6897.934478704322,
+    "raycrafter": 6871.739541641385
+   },
+   "rms_wavefront_waves": {
+    "zemax": 5.701847225948728,
+    "raycrafter": 5.748723384292103
+   }
+  }
+ ],
  "footprints": [
   {
    "surface": 4,

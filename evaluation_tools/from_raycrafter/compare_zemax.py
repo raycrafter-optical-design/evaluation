@@ -490,7 +490,6 @@ class Comparison:
     def one_extra_field(self, extra: dict[str, Any], index: int) -> dict[str, Any]:
         """One extra field, with RayCrafter's numbers from the field added at ``index``."""
         number, traced = extra["numbers"], extra["rays"]
-        psf = self.bench.psf(index)
         entry: dict[str, Any] = {
             "field": extra["field"],
             "extra_field": extra["number"],
@@ -515,10 +514,15 @@ class Comparison:
                 "zemax": number["rms_spot_centroid_mm"],
                 "raycrafter": self.bench.spots(rings=self.zemax_rings())[index].rms_radius,
             }
-        if np.isfinite(psf.rms_wavefront_waves):
+        # As the field scan does (``field_scan``): RayCrafter's wavefront-against-field curve at
+        # this angle, from the first field, which is the one RMS wavefront Zemax's operand gives.
+        swept = self.bench.wavefront_vs_field(
+            0, max_angle_deg=max(abs(extra["field"]), 1e-6), points=2
+        )
+        if np.isfinite(swept.rms_waves[0][-1]):
             entry["rms_wavefront_waves"] = {
                 "zemax": number["rms_wavefront_centroid_waves"],
-                "raycrafter": psf.rms_wavefront_waves,
+                "raycrafter": float(swept.rms_waves[0][-1]),
             }
         return entry
 
