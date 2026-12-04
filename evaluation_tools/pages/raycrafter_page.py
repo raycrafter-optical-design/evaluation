@@ -11,6 +11,7 @@ import html
 import re
 from datetime import date
 from pathlib import Path
+from typing import Callable
 
 import numpy as np
 
@@ -181,7 +182,9 @@ def verdict_rows(results: dict) -> list[dict]:
     rows += spot_rows(results)
     rows += wavefront_rows(results)
     rows += mtf_rows(fields, results["afocal"], unit)
-    rows += extra_field_rows(results.get("extra_fields", []), results["afocal"])
+    rows += extra_field_rows(
+        results.get("extra_fields", []), results["afocal"], results.get("scan", {})
+    )
     rows += footprint_rows(results.get("footprints", []))
     if "per_ray_opd" in results:  # the ideal-lens probe (raycrafter #217)
         rows += opd_probe_rows(results["per_ray_opd"])
@@ -675,10 +678,16 @@ def wavefront_rows(results: dict) -> list[dict]:
     return rows
 
 
-def extra_field_rows(extras: list[dict], afocal: bool) -> list[dict]:
+def extra_field_rows(extras: list[dict], afocal: bool, scan: dict | None = None) -> list[dict]:
     """The fields Zemax was also run at (``extra_fields``, raycrafter #176), scored like the
     file's own: the chief ray, the RMS spot (divergence if afocal), the RMS wavefront and the
-    share of the light through. Each row's note names the fields."""
+    share of the light through. Each row's note names the fields.
+
+    An extra field at an angle of the field scan (``scan``) has, for the RMS spot and the RMS
+    wavefront, the very numbers of that scan point in both programs (the same Zemax operand at
+    the same angle, the same RayCrafter curve), which the scan's row already scores: those are
+    listed, not scored again (keplerian_telescope_no_eye's 0.75 and 1.2 deg, log 2026-12-04).
+    """
     if not extras:
         return []
     where = ", ".join(f"{entry['field']:g}" for entry in extras)
@@ -705,21 +714,25 @@ def extra_field_rows(extras: list[dict], afocal: bool) -> list[dict]:
         )
     else:
         rows.append(
-            spot_row(
+            unless_scanned(
+                spot_row,
                 "Extra fields: RMS spot radius",
-                [entry["rms_spot_mm"]["raycrafter"] for entry in extras],
-                [entry["rms_spot_mm"]["zemax"] for entry in extras],
-                note,
+                [entry for entry in extras if "rms_spot_mm" in entry],
+                "rms_spot_mm",
+                scan or {},
+                "RMS spot against field",
             )
         )
-    waves = [entry["rms_wavefront_waves"] for entry in extras if "rms_wavefront_waves" in entry]
+    waves = [entry for entry in extras if "rms_wavefront_waves" in entry]
     if waves:
         rows.append(
-            wavefront_row(
+            unless_scanned(
+                wavefront_row,
                 "Extra fields: RMS wavefront",
-                [pair["raycrafter"] for pair in waves],
-                [pair["zemax"] for pair in waves],
-                note,
+                waves,
+                "rms_wavefront_waves",
+                scan or {},
+                "RMS wavefront against field",
             )
         )
     rows += [
@@ -727,6 +740,46 @@ def extra_field_rows(extras: list[dict], afocal: bool) -> list[dict]:
         for each in light_through_rows(extras)
     ]
     return rows
+
+
+def unless_scanned(
+    make_row: Callable[..., dict],
+    label: str,
+    entries: list[dict],
+    key: str,
+    scan: dict,
+    scan_label: str,
+) -> dict:
+    """A row of ``key`` (``{"zemax", "raycrafter"}`` of each entry) over the extra fields that are
+    not points of the field scan; those that are are named in the note, and if every one is, the
+    row is "Not compared" with the numbers."""
+    scanned_deg = np.asarray(scan.get("field_deg", []) if key in scan else [], dtype=float)
+    repeated = [entry for entry in entries if np.isclose(scanned_deg, entry["field"]).any()]
+    scored = [entry for entry in entries if entry not in repeated]
+    repeat_note = ""
+    if repeated:
+        angles = ", ".join(f"{entry['field']:g}" for entry in repeated)
+        numbers = "; ".join(
+            f"{entry['field']:g}: RayCrafter {entry[key]['raycrafter']:.4g}, "
+            f"Zemax {entry[key]['zemax']:.4g}"
+            for entry in repeated
+        )
+        repeat_note = (
+            f"At {angles} the numbers are those of the field scan's points at the same angles "
+            f"(the same Zemax operand, the same RayCrafter curve), scored in the row "
+            f'"{scan_label}", so not counted again here ({numbers})'
+        )
+    if not scored:
+        return not_given(label, repeat_note)
+    where = ", ".join(f"{entry['field']:g}" for entry in scored)
+    return make_row(
+        label,
+        [entry[key]["raycrafter"] for entry in scored],
+        [entry[key]["zemax"] for entry in scored],
+        ". ".join(
+            filter(None, [f"At the extra fields {where}, which are not in the file", repeat_note])
+        ),
+    )
 
 
 def replace_label(entry: dict, label: str) -> dict:

@@ -49,3 +49,34 @@ def test_geometric_mtf_curves_are_read_and_drawn():
     labels = [line.get_label() for line in axes.lines]
     assert "Zemax Geometric, tangential" in labels
     assert np.isfinite(values).all()
+
+
+def extra(angle: float, zemax_waves: float, raycrafter_waves: float) -> dict:
+    """An extra field's entry as compare_zemax writes it (afocal, nothing stopped)."""
+    share = {"estimate": 1.0, "low": 1.0, "high": 1.0}
+    return {
+        "field": angle,
+        "chief_ray_mm": {"zemax": 0.1, "raycrafter": 0.1},
+        "divergence_urad": {"zemax": 100.0, "raycrafter": 100.0},
+        "light_through": {
+            "zemax_share": share,
+            "raycrafter_vignetting_share": 1.0,
+            "zemax_rays_through": 331,
+            "zemax_rays_traced": 331,
+        },
+        "rms_wavefront_waves": {"zemax": zemax_waves, "raycrafter": raycrafter_waves},
+    }
+
+
+def test_an_extra_field_on_the_field_scan_is_not_scored_twice():
+    from evaluation_tools.pages.raycrafter_page import extra_field_rows
+
+    scan = {"field_deg": [0.0, 0.75, 1.5], "rms_wavefront_waves": {}}
+    on_scan = extra_field_rows([extra(0.75, 2.3187, 2.3440)], afocal=True, scan=scan)
+    wavefront = next(entry for entry in on_scan if entry["label"] == "Extra fields: RMS wavefront")
+    assert wavefront["result"] is None  # "Not compared": the scan's row scores that point
+    assert "RMS wavefront against field" in wavefront["note"] and "2.344" in wavefront["note"]
+
+    off_scan = extra_field_rows([extra(1.2, 5.7018, 5.7487)], afocal=True, scan=scan)
+    wavefront = next(entry for entry in off_scan if entry["label"] == "Extra fields: RMS wavefront")
+    assert wavefront["result"] == "partial"  # 0.047 waves, under 1 % of 5.70

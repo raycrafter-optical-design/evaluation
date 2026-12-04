@@ -106,7 +106,7 @@
     "opd_worst_difference_waves": 0.04023719356284072,
     "rms_wavefront_zemax_waves": 0.42706149841643937,
     "rms_wavefront_optiland_opd_waves": 0.4223674536945548,
-    "zernike_worst_difference_waves": 0.02194699787522758
+    "zernike_worst_difference_waves": 0.021946997875228913
    },
    {
     "field_deg": 16.0,
@@ -126,7 +126,7 @@
     "opd_worst_difference_waves": 9.046356542682739,
     "rms_wavefront_zemax_waves": 1.0395655630176497,
     "rms_wavefront_optiland_opd_waves": 0.785795892393639,
-    "zernike_worst_difference_waves": 0.6168265054560059
+    "zernike_worst_difference_waves": 0.616826505456006
    },
    {
     "field_deg": 23.0,
@@ -146,7 +146,7 @@
     "opd_worst_difference_waves": 25.450945269625247,
     "rms_wavefront_zemax_waves": 2.528406371066301,
     "rms_wavefront_optiland_opd_waves": 3.128331229724668,
-    "zernike_worst_difference_waves": 2.2606108702684895
+    "zernike_worst_difference_waves": 2.2606108702685055
    }
   ],
   "scan": {

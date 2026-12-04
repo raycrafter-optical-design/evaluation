@@ -334,13 +334,13 @@
   "distortion": {
    "f_tan": {
     "zemax_at_edge_percent": -3.1392208494317813,
-    "optiland_at_edge_percent": -3.1462503738205463,
-    "worst_difference_percent": 0.007029524388765029
+    "optiland_at_edge_percent": -3.1392208496097735,
+    "worst_difference_percent": 3.37167516129e-10
    },
    "f_theta": {
     "zemax_at_edge_percent": -1.931355186505534,
-    "optiland_at_edge_percent": -1.9384723699159343,
-    "worst_difference_percent": 0.007117183410400241
+    "optiland_at_edge_percent": -1.9313551866857386,
+    "worst_difference_percent": 2.767858164887116e-10
    },
    "grid": {
     "zemax_largest_percent": 3.139221,
@@ -355,8 +355,8 @@
     -0.2227141398346069
    ],
    "optiland_own_at_edge_mm": [
-    -0.03746566252863026,
-    -0.34374174467690616
+    0.08236678157075875,
+    -0.22271414192339037
    ],
    "optiland_rays_at_edge_mm": [
     0.08236677552214729,
