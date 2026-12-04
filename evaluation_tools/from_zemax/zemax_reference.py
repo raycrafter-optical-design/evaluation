@@ -8,6 +8,7 @@ from __future__ import annotations
 import csv
 import re
 from pathlib import Path
+from typing import Any
 
 import numpy as np
 
@@ -180,6 +181,159 @@ def pupil_mapping_residual(rays: dict[str, np.ndarray]) -> float:
         coefficients, *_ = np.linalg.lstsq(matrix, values, rcond=None)
         worst = max(worst, float(np.abs(values - matrix @ coefficients).max() / half_range))
     return worst
+
+
+# Zemax's Footprint Diagram text (OpticStudio's "Listing of Footprint Data"; one written by Zemax is
+# in designs/from_raycrafter/clipped_negative_lens/thorlabs_file/Zemax_reference_output/) prints
+# "Ray X Minimum     =\t -6.521473E-03" and so on, and "Maximum Radius". The short forms are read
+# too.
+FOOTPRINT_LABELS = {
+    "x_min_mm": r"Ray X Min(?:imum)?",
+    "x_max_mm": r"Ray X Max(?:imum)?",
+    "y_min_mm": r"Ray Y Min(?:imum)?",
+    "y_max_mm": r"Ray Y Max(?:imum)?",
+    "max_radius_mm": r"Max(?:imum)? Radius",
+}
+
+
+def footprint_text_numbers(path: Path) -> dict[str, float]:
+    """The numbers Zemax prints on its Footprint Diagram, from ``footprint_surface_<n>.txt``.
+
+    Keys: ``x_min_mm``, ``x_max_mm``, ``y_min_mm``, ``y_max_mm``, ``max_radius_mm``
+    (``FOOTPRINT_LABELS``), ``surface`` (the ``Surface: 18`` line) where it prints one and, if it
+    prints one, ``aperture_diameter_mm`` (``Aperture Diameter: 20.0000``). Raises ``ValueError``
+    if a ray limit or the largest radius is missing, so that a text of another layout is not half
+    read.
+    """
+    text = path.read_text(encoding="utf-8")
+    number = r"\s*[=:]?\s*(-?\d+(?:\.\d*)?(?:[eE][-+]?\d+)?)"
+    found: dict[str, float] = {}
+    for key, label in FOOTPRINT_LABELS.items():
+        match = re.search(label + number, text)
+        if match is None:
+            raise ValueError(f"{path}: no {label!r}")
+        found[key] = float(match.group(1))
+    surface = re.search(r"(?m)^Surface\s*:?\s*(\d+)", text)
+    if surface is not None:
+        found["surface"] = int(surface.group(1))
+    diameter = re.search(r"Aperture Diameter" + number, text)
+    if diameter is not None:
+        found["aperture_diameter_mm"] = float(diameter.group(1))
+    return found
+
+
+FOOTPRINT_RAY_COLUMNS = ("field", "px", "py", "X", "Y", "ErrorCode", "vignetteCode")
+
+
+def footprint_rim_rays(path: Path) -> dict[int, dict[str, np.ndarray]]:
+    """The rim rays of ``footprint_rim_rays_surface_<n>.csv``, for each field (numbered from 1)."""
+    groups: dict[int, list[dict[str, float]]] = {}
+    for row in read_table(path):
+        groups.setdefault(int(row["field"]), []).append(row)
+    return {
+        field: {name: column(rows, name) for name in FOOTPRINT_RAY_COLUMNS}
+        for field, rows in groups.items()
+    }
+
+
+def reaches_surface(rays: dict[str, np.ndarray], surface: int) -> np.ndarray:
+    """Which rim rays reach ``surface``: traced without error and not stopped before it
+    (a ``vignetteCode`` of 0, or of the surface itself, a ray its own aperture cuts off)."""
+    return (
+        (rays["ErrorCode"] == 0)
+        & np.isin(rays["vignetteCode"], (0, surface))
+        & np.isfinite(rays["X"])
+        & np.isfinite(rays["Y"])
+    )
+
+
+def footprint_rim_extent(
+    fields: dict[int, dict[str, np.ndarray]], surface: int
+) -> dict[str, float]:
+    """The ray limits and largest radius of the rim rays of all fields at a surface, from
+    ``footprint_rim_rays``, those that reach it (``reaches_surface``). Empty if none do."""
+    x = np.concatenate([rays["X"][reaches_surface(rays, surface)] for rays in fields.values()])
+    y = np.concatenate([rays["Y"][reaches_surface(rays, surface)] for rays in fields.values()])
+    if not x.size:
+        return {}
+    return {
+        "x_min_mm": float(x.min()),
+        "x_max_mm": float(x.max()),
+        "y_min_mm": float(y.min()),
+        "y_max_mm": float(y.max()),
+        "max_radius_mm": float(np.hypot(x, y).max()),
+    }
+
+
+def pupil_density_spread(rays: dict[str, np.ndarray], neighbours: int = 9) -> float:
+    """How unevenly Zemax's rays fill the direction-cosine disc: the largest over the smallest
+    ``|J|`` of the rays that get through, ``J = d(L, M) / d(px, py)`` (evaluation #86).
+
+    ``J`` is the area of direction-cosine space (the pupil's angular spectrum) that a unit of the
+    pupil's area is sent to. The density of rays in direction cosine, which the Huygens MTF
+    weights the pupil by, is ``1 / J``. Where the spread is large, the pupil's weighting is what
+    separates Zemax's two MTF methods (the FFT MTF weights it by ``J^0``, the Huygens MTF by
+    ``J^-1``, and an energy-conserving one by ``J^-1/2``).
+
+    ``J`` of each ray is taken from the plane that a least-squares fit puts through it and its
+    nearest neighbours (``neighbours`` rays in all, itself included): it needs no function to be
+    chosen, and agrees with the Jacobian of a degree-6 polynomial fit of the whole pupil to a few
+    percent on the designs here. The spread of a perfect lens or a quadratic wavefront is 1.
+
+    Returns NaN if fewer than ``neighbours`` rays get through.
+    """
+    from scipy.spatial import cKDTree
+
+    kept = (rays["vignetteCode"] == 0) & np.isfinite(rays["L"]) & np.isfinite(rays["M"])
+    if kept.sum() < neighbours:
+        return float("nan")
+    pupil = np.column_stack([rays["px"][kept], rays["py"][kept]])
+    _, nearest = cKDTree(pupil).query(pupil, k=neighbours)
+    offsets = pupil[nearest] - pupil[:, None, :]  # (n, k, 2): neighbours about each ray
+    design = np.concatenate([np.ones(offsets.shape[:2] + (1,)), offsets], axis=2)  # (n, k, 3)
+    pseudo_inverse = np.linalg.pinv(design)  # (n, 3, k)
+    slopes_l = np.einsum("nik,nk->ni", pseudo_inverse, rays["L"][kept][nearest])[:, 1:]
+    slopes_m = np.einsum("nik,nk->ni", pseudo_inverse, rays["M"][kept][nearest])[:, 1:]
+    jacobian = np.abs(slopes_l[:, 0] * slopes_m[:, 1] - slopes_l[:, 1] * slopes_m[:, 0])
+    if jacobian.min() <= 0:
+        return float("inf")
+    return float(jacobian.max() / jacobian.min())
+
+
+def outside_zemax_range(ours: Any, fft_curves: dict, huygens_curves: dict) -> dict[str, float]:
+    """How far RayCrafter's MTF lies outside the band between Zemax's FFT and Huygens MTFs
+    (each azimuth, at RayCrafter's own frequencies up to the highest both Zemax curves reach).
+
+    The comparison is at RayCrafter's frequencies, where Zemax's finer curves are interpolated,
+    as ``Comparison.mtf`` does: the other way round, a coarse curve interpolated onto Zemax's
+    frequencies is wrong where the MTF falls steeply, and makes a gap that is not there.
+
+    Parameters
+    ----------
+    ours : object
+        RayCrafter's MTF: ``frequency``, ``tangential`` and ``sagittal``.
+    fft_curves, huygens_curves : dict
+        ``curves()`` of ``fft_mtf_curves.csv`` and ``huygens_mtf_curves.csv``.
+
+    Returns
+    -------
+    dict
+        ``{"tangential": ..., "sagittal": ...}``: the largest amount by which RayCrafter is above
+        the higher or below the lower of Zemax's two curves; 0 where it lies between them
+        everywhere.
+    """
+    gaps = {}
+    for name in ("tangential", "sagittal"):
+        fft_frequency, fft_values = fft_curves[name.capitalize()]
+        huygens_frequency, huygens_values = huygens_curves[name.capitalize()]
+        highest = min(fft_frequency[-1], huygens_frequency[-1])
+        inside = ours.frequency <= highest
+        mine = getattr(ours, name)[inside]
+        first = np.interp(ours.frequency[inside], fft_frequency, fft_values)
+        second = np.interp(ours.frequency[inside], huygens_frequency, huygens_values)
+        low, high = np.minimum(first, second), np.maximum(first, second)
+        gaps[name] = float(np.maximum(np.maximum(low - mine, mine - high), 0.0).max())
+    return gaps
 
 
 def fft_huygens_difference(fft_curves: dict, huygens_curves: dict) -> dict[str, float]:

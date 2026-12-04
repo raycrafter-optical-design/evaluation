@@ -26,7 +26,17 @@
   "mtf_max_per_mm": 1400.0,
   "huygens_mtf": true,
   "focus_range_mm": 0.02,
-  "huygens_mtf_pupil": "S_256x256",
+  "huygens_mtf_pupil": "S_512x512",
   "huygens_mtf_image": "S_512x512"
- }
+ },
+ "footprint": [
+  {
+   "surface": 18,
+   "label": "SMOD objective, back aperture",
+   "raycrafter": {
+    "element": 6,
+    "surface": 0
+   }
+  }
+ ]
 }

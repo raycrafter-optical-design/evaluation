@@ -55,6 +55,7 @@ from evaluation_tools.from_zemax.compare_optiland import area_weighted_rms, hexa
 from evaluation_tools.from_zemax.huygens_trust import huygens_mtf_untrusted_reason
 from evaluation_tools.from_zemax.make_zemax_reference import FIELD_SCAN_POINTS
 from evaluation_tools.from_zemax.pupil_share import pupil_share
+from evaluation_tools.mtf_plot import plot_zemax_mtf
 from evaluation_tools.plot_style import RAYCRAFTER_COLOUR, ZEMAX_MARKS
 from evaluation_tools.refraction import direction_before, sphere_normals
 from evaluation_tools.versions import versions
@@ -413,13 +414,20 @@ def compare_fields(bench: Bench, design_dir: Path, system: str | None = None) ->
                 ).tolist(),
             }
         result["other_wavelengths"].append(entry)
-    if stopped_at_deg and scanned:
-        first_stopped_deg = min(stopped_at_deg.values())
+    first_stopped_deg = None
+    if scanned:
+        first_stopped_deg = first_angle_with_stopped_rays(
+            stopped_at_deg, bench, indices[0], largest, points
+        )
+    if first_stopped_deg is not None:
         for scan_result in [result, *result["other_wavelengths"]]:
             for key in ("rms_spot_mm", "rms_wavefront_waves"):
                 if key in scan_result:
                     leave_out_stopped(scan_result[key], scan_angles, first_stopped_deg)
         result["first_angle_with_stopped_rays_deg"] = first_stopped_deg
+        result["first_angle_with_stopped_rays_found_by"] = first_stopped_deg_found_by(
+            stopped_at_deg, first_stopped_deg
+        )
 
     if (folder / "field_curvature_distortion_f_tan_curves.csv").exists():
         f_tan = zemax.curves(folder / "field_curvature_distortion_f_tan_curves.csv")
@@ -488,6 +496,7 @@ def compare_fields(bench: Bench, design_dir: Path, system: str | None = None) ->
         if (details / "fft_mtf_curves.csv").exists():
             # How uneven Zemax's own pupil mapping is, which its FFT MTF assumes is linear (#86).
             entry["pupil_mapping_residual"] = zemax.pupil_mapping_residual(rays[number["field"]])
+            entry["pupil_density_spread"] = zemax.pupil_density_spread(rays[number["field"]])
             theirs = zemax.curves(details / "fft_mtf_curves.csv")
             entry["mtf_worst_difference"] = compare_mtf(bench.mtf(index), theirs)
             if len(wavelengths_um) == 1:  # Zemax's MTF is of one wavelength
@@ -499,6 +508,9 @@ def compare_fields(bench: Bench, design_dir: Path, system: str | None = None) ->
                 huygens = zemax.curves(details / "huygens_mtf_curves.csv")
                 entry["huygens_mtf_worst_difference"] = compare_mtf(bench.mtf(index), huygens)
                 entry["zemax_fft_vs_huygens_mtf"] = zemax.fft_huygens_difference(theirs, huygens)
+                entry["huygens_mtf_outside_zemax_range"] = zemax.outside_zemax_range(
+                    bench.mtf(index), theirs, huygens
+                )
                 reason = huygens_mtf_untrusted_reason(
                     run["settings"]["sampling"],
                     int(number["field"]),
@@ -554,6 +566,35 @@ def rms_wavefront_against_map(bench: Bench, index: int, map_path: Path) -> dict:
         "zemax": zemax.wavefront_map_rms_waves(map_path),
         "raycrafter": math.nan if ours is None else float(ours),
     }
+
+
+def first_angle_with_stopped_rays(
+    stopped_at_deg: dict[float, float], bench: Bench, index: int, largest_deg: float, points: int
+) -> float | None:
+    """The smallest angle (deg) at which either program stops rays; None if neither does.
+
+    Zemax's RMS operands count the rays its apertures stop (evaluation #72), so a scan is only
+    like for like below that angle. Zemax's own rays are listed at its detailed fields only
+    (``stopped_at_deg``), which can lie well beyond the angle where vignetting starts
+    (US005899585: 28.5 deg against about 18 to 20 deg, where the scan's spot was 47.5 % off).
+    RayCrafter's vignetting analysis of the same apertures is therefore also used, on the scan's
+    own grid: the first angle where it transmits less than all the light launched.
+    """
+    candidates = list(stopped_at_deg.values())
+    swept = bench.vignetting(index, max_angle_deg=largest_deg, points=points)
+    transmitted = np.asarray(swept.transmitted, dtype=float)
+    angles_deg = np.asarray(swept.angles_deg, dtype=float)
+    clipped = np.flatnonzero(transmitted < 1 - 1e-6)
+    if clipped.size:
+        candidates.append(float(angles_deg[clipped[0]]))
+    return min(candidates) if candidates else None
+
+
+def first_stopped_deg_found_by(stopped_at_deg: dict[float, float], first_deg: float) -> str:
+    """Which program's rays set ``first_angle_with_stopped_rays_deg``: Zemax's own rays at a
+    detailed field, or RayCrafter's vignetting analysis (the smaller angle)."""
+    zemax_first = min(stopped_at_deg.values()) if stopped_at_deg else math.inf
+    return "zemax" if math.isclose(zemax_first, first_deg) else "raycrafter"
 
 
 def leave_out_stopped(scan: dict, scan_angles: np.ndarray, first_stopped_deg: float) -> None:
@@ -1055,15 +1096,18 @@ def overlay_figures(
             key=lambda k: (abs(bench.fields[k].angle_deg - angles[number]), k),
         )
         theirs = zemax.curves(details / "fft_mtf_curves.csv")
+        huygens = (
+            zemax.curves(details / "huygens_mtf_curves.csv")
+            if (details / "huygens_mtf_curves.csv").exists()
+            else None
+        )
         one_wavelength = len({round(f.wavelength_nm, 6) for f in bench.fields}) == 1
         has_colour = one_wavelength and len(bench.polychromatic_mtf(index).frequency) > 0
         for kind in ("mtf", "colour_mtf") if has_colour else ("mtf",):
             figure = bench.plot(kind, index)
             axes = figure.axes[0]
             limit = axes.get_xlim()
-            for name, mark in (("Tangential", ZEMAX), ("Sagittal", ZEMAX_SECOND)):
-                x, y = theirs[name]
-                axes.plot(x[::15], y[::15], **mark, label=f"Zemax, {name.lower()}")
+            plot_zemax_mtf(axes, theirs, huygens)
             axes.set_xlim(limit if limit[1] > 2 else (0, theirs["Tangential"][0][-1]))
             finish(figure, f"{kind}_field_{number + 1}", axes)
     # Where there is little against field to draw, the ray fan says what the rays do.

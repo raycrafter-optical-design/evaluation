@@ -19,6 +19,7 @@ from pathlib import Path
 
 from evaluation_tools.designs import load_json
 from evaluation_tools.pages import zemax_run_page
+from evaluation_tools.pages.bespoke_page import not_working_html as bespoke_not_working_html
 from evaluation_tools.pages.comparison import (
     evaluate_rows,
     format_value,
@@ -94,20 +95,37 @@ def lens_rows_html(results: dict) -> str:
     return "\n".join(lines)
 
 
-def not_working_html(design: dict) -> str:
-    """Prominent box at the top of the page listing what does not work, from design.json."""
+def not_working_html(design: dict, failing: dict[str, list[dict]] | None) -> str:
+    """The box at the top of the page.
+
+    The "Not working" box is the failing rows of every table (``failing``, from the verdicts), as
+    it is on every page: it cannot disagree with them. What is known about the failures, written
+    by hand in ``design.json`` (``not_working``: what, detail, cause, issue), follows in a box of
+    its own, "What we know about them". Without a Zemax run (``failing`` None) the hand-written
+    list alone is shown, as the old box.
+    """
     items = design.get("not_working", [])
-    if not items:
-        return ""
     lis = "".join(
         f"<li><b>{item['what']}</b> {item['detail']} <i>Cause: {item['cause']}</i> "
         f"{upstream_links_html(item['issue']) if item['issue'] else ''}</li>"
         for item in items
     )
+    if failing is None:
+        if not lis:
+            return ""
+        return (
+            '<section id="not-working" style="padding-block:1.4rem .4rem;border-bottom:0">'
+            '<div class="callout"><strong class="h">Not working on this page</strong>'
+            f"<ul>{lis}</ul></div></section>"
+        )
+    box = bespoke_not_working_html(failing)
+    if not lis:
+        return box
+    style = "padding-block:0 .4rem;border-bottom:0"
     return (
-        '<section id="not-working" style="padding-block:1.4rem .4rem;border-bottom:0">'
-        '<div class="callout"><strong class="h">Not working on this page</strong>'
-        f"<ul>{lis}</ul></div></section>"
+        f"{box}"
+        f'<section id="known-causes" style="{style}"><div class="callout info">'
+        f'<strong class="h">What we know about them</strong><ul>{lis}</ul></div></section>'
     )
 
 
@@ -193,7 +211,7 @@ def build_design(design_dir: Path, write: bool = True) -> dict:
         .replace("@@LEDE@@", design["lede"])
         .replace("@@META@@", meta_html(design, results, run))
         .replace("@@NAV@@", navigation_html(body))
-        .replace("@@NOT_WORKING@@", not_working_html(design))
+        .replace("@@NOT_WORKING@@", not_working_html(design, run["failing"] if run else None))
         .replace("@@BODY@@", body)
     )
     if 'id="viewer"' not in body:  # drop the 3D viewer script when the page has no viewer

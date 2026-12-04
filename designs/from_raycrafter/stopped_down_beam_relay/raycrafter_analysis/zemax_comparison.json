@@ -1,8 +1,8 @@
 {
  "versions": {
   "optiland": "0.6.3",
-  "raycrafter": "0.0.9.dev117+gf066206be",
-  "raycrafter_commit": "f066206be3a8e84659e472292e7302cff159da4d",
+  "raycrafter": "0.0.9.dev135+g019088097",
+  "raycrafter_commit": "01908809786a4e7c8d274635e5119b12dfd65b12",
   "zospy": "2.2.0",
   "opticstudio": "24.1.3"
  },
@@ -77,7 +77,7 @@
   "solve": "collimate",
   "zemax_rays_through": 331,
   "zemax_rays_traced": 30301,
-  "raycrafter_rays_through": 127,
+  "raycrafter_rays_through": 331,
   "light_share": {
    "zemax_share": {
     "estimate": 0.011024999999999997,

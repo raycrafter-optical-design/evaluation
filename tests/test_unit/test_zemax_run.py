@@ -176,3 +176,21 @@ def test_a_declined_psf_with_the_rms_given_is_compared_with_zemax_map_not_failed
 
 def test_no_map_row_where_the_psf_was_not_declined():
     assert zemax_run_cases.wavefront_map_rows({"field_unit": "deg", "fields": []}) == []
+
+
+def test_the_not_working_box_of_a_generic_page_is_the_rows_and_the_causes_follow():
+    from evaluation_tools.pages.generic_page import not_working_html
+
+    design = {
+        "not_working": [{"what": "A cause.", "detail": "Details.", "cause": "Known.", "issue": ""}]
+    }
+    failing = {"RayCrafter": [{"label": "RMS spot against field", "what": "differs by 6 %"}]}
+
+    page = not_working_html(design, failing)
+    box, known = page.split('id="known-causes"')
+
+    assert "RMS spot against field" in box and "differs by 6 %" in box
+    assert "A cause." not in box  # the hand-written text is not in the box of rows
+    assert "A cause." in known
+    # no failing row: no box of rows, whatever the hand-written text says
+    assert 'id="not-working"' not in not_working_html(design, {"RayCrafter": []})

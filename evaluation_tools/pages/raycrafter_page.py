@@ -21,11 +21,12 @@ from evaluation_tools.pages import tolerances
 from evaluation_tools.pages.comparison import tally_counts, verdicts
 from evaluation_tools.pages.cut_beam_rows import cut_beam_rows
 from evaluation_tools.pages.diffraction_rows import (
-    mtf_row_by_field,
+    mtf_rows_by_field,
     strehl_explanation_html,
     strehl_fails,
     strehl_rows,
 )
+from evaluation_tools.pages.footprint_section import footprint_figures_html, footprint_rows
 from evaluation_tools.pages.opd_probe_rows import opd_probe_rows
 from evaluation_tools.pages.output import write_page
 from evaluation_tools.pages.raycrafter_sections import (
@@ -180,6 +181,7 @@ def verdict_rows(results: dict) -> list[dict]:
     rows += spot_rows(results)
     rows += wavefront_rows(results)
     rows += mtf_rows(fields, results["afocal"], unit)
+    rows += footprint_rows(results.get("footprints", []))
     if "per_ray_opd" in results:  # the ideal-lens probe (raycrafter #217)
         rows += opd_probe_rows(results["per_ray_opd"])
     if "distortion" in results:
@@ -731,6 +733,8 @@ def huygens_numbers(entry: dict) -> dict:
     if huygens is None or "tangential" not in huygens or huygens["frequencies_compared"] <= 0:
         return {}
     numbers = {"fft_vs_huygens": max(entry["zemax_fft_vs_huygens"].values())}
+    if "outside_zemax_range" in entry:
+        numbers["outside_range"] = max(entry["outside_zemax_range"].values())
     difference = max(huygens["tangential"], huygens["sagittal"])
     if "huygens_untrusted" in entry:
         return numbers | {
@@ -770,21 +774,20 @@ def mtf_rows(fields: list[dict], afocal: bool, unit: str = "deg") -> list[dict]:
         if not numbers:
             rows.append(not_given(label, note or "No frequency inside Zemax's range"))
             continue
-        rows.append(
-            mtf_row_by_field(
-                label + ", every field",
-                [
-                    {
-                        "field": f"{field['field']:g} {unit}",
-                        "difference": max(entry["tangential"], entry["sagittal"]),
-                        "residual": field.get("pupil_mapping_residual", float("nan")),
-                        "strehl_fails": strehl_fails(field.get("strehl", {})),
-                        **huygens_numbers(entry),
-                    }
-                    for field, entry in numbers
-                ],
-                " ".join(filter(None, ["At RayCrafter's own frequencies.", note])),
-            )
+        rows += mtf_rows_by_field(
+            label + ", every field",
+            [
+                {
+                    "field": f"{field['field']:g} {unit}",
+                    "difference": max(entry["tangential"], entry["sagittal"]),
+                    "residual": field.get("pupil_mapping_residual", float("nan")),
+                    "strehl_fails": strehl_fails(field.get("strehl", {})),
+                    "density_spread": field.get("pupil_density_spread", float("nan")),
+                    **huygens_numbers(entry),
+                }
+                for field, entry in numbers
+            ],
+            " ".join(filter(None, ["At RayCrafter's own frequencies.", note])),
         )
         cutoffs = [entry["cutoff_per_mm"] for _, entry in numbers if "cutoff_per_mm" in entry]
         if cutoffs:
@@ -1011,7 +1014,8 @@ def body_html(design_dir: Path, design: dict, results: dict, rows: list[dict]) -
 {strehl_explanation(results)}
 {"" if "layout_3d" in figures else straight_layout_html(design_dir)}{rays_html(results)}
 {plots_html(results, labels)}
-{zemax_layouts_html(design_dir, results)}{numbers_html(results)}<section id="lens-data">
+{footprint_figures_html(results.get("footprints", []), figures)}{zemax_layouts_html(design_dir, results)}
+{numbers_html(results)}<section id="lens-data">
   <h2>Lens data</h2>
   <p>The radius and thickness in the project file beside the radius Zemax holds, with Zemax's
   catalogue and index for each glass.</p>

@@ -27,7 +27,8 @@ def plain(value: Any) -> Any:
 def set_setting(settings: Any, name: str, value: Any) -> None:
     """Set one setting of an analysis.
 
-    ``Field``, ``Wavelength`` and ``Surface`` take a number (``"all"`` for every field). Text is a
+    ``Field`` and ``Wavelength`` take a number (``"all"`` for every one), and ``Surface`` a number
+    (set through ``SetSurfaceNumber`` where the setting is an object that has it). Text is a
     member of the setting's own enumeration. A setting this version does not have is an error,
     so nothing runs with a setting silently missing.
     """
@@ -37,7 +38,11 @@ def set_setting(settings: Any, name: str, value: Any) -> None:
     if name == "Field":
         current.UseAllFields() if value == "all" else current.SetFieldNumber(value)
     elif name == "Wavelength":
-        current.SetWavelengthNumber(value)
+        current.UseAllWavelengths() if value == "all" else current.SetWavelengthNumber(value)
+    elif name == "Surface" and hasattr(current, "SetSurfaceNumber"):
+        current.SetSurfaceNumber(
+            value
+        )  # the Footprint Diagram's surface is an object, not a number
     elif isinstance(value, str):
         setattr(settings, name, getattr(type(current), value))
     else:

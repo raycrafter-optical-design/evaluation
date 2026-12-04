@@ -15,5 +15,6 @@
  ],
  "export_leaves_out": [
   "- the exact dispersion of a medium or window material that Zemax does not hold under RayCrafter's name (it is a model glass: Zemax estimates its index at other wavelengths from the index and Abbe number at the d line)"
- ]
+ ],
+ "lede": "A custom medium and a diamond window, exported by RayCrafter and traced by Zemax. Zemax's model-glass formula is RayCrafter's since <a href=\"https://github.com/raycrafter-optical-design/raycrafter/issues/240\">raycrafter #240</a>, so dispersion is not what is left. The rays, fans and slopes now match (7.79e-08 mm and 5.9e-17; they were Partial before). The one Partial row is the index of diamond: the export writes it as a model glass of n_d 2.42 and V_d 55.3, Zemax's index of it at the design's wavelength is 2.4229571 and RayCrafter's 2.4229513, 5.8e-06 apart (<a href=\"https://github.com/raycrafter-optical-design/raycrafter/issues/241\">raycrafter #241</a>, open)."
 }

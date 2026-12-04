@@ -1,8 +1,8 @@
 {
  "versions": {
   "optiland": "0.6.3",
-  "raycrafter": "0.0.9.dev117+gf066206be",
-  "raycrafter_commit": "f066206be3a8e84659e472292e7302cff159da4d",
+  "raycrafter": "0.0.9.dev135+g019088097",
+  "raycrafter_commit": "01908809786a4e7c8d274635e5119b12dfd65b12",
   "zospy": "2.2.0",
   "opticstudio": "24.1.3"
  },
@@ -47,7 +47,7 @@
    "field": 0.0,
    "rays_paired": true,
    "rays_stopped": {
-    "points": 19,
+    "points": 331,
     "zemax": 0,
     "raycrafter": 0,
     "differ": 0,
@@ -60,8 +60,8 @@
    "light_through": {
     "zemax_rays_through": 331,
     "zemax_rays_traced": 331,
-    "raycrafter_pattern_rays_through": 127,
-    "raycrafter_pattern_size": 127,
+    "raycrafter_pattern_rays_through": 331,
+    "raycrafter_pattern_size": 331,
     "raycrafter_pattern_refitted": false,
     "zemax_share": {
      "estimate": 1.0,
@@ -70,18 +70,20 @@
     },
     "raycrafter_vignetting_share": 1.0
    },
-   "rays_compared": 19,
-   "ray_position_worst_difference_mm": 3.3893637946200144e-15,
-   "ray_slope_worst_difference": 5.551115123125783e-17,
+   "rays_compared": 331,
+   "ray_position_worst_difference_mm": 3.4684476073050936e-15,
+   "ray_slope_worst_difference": 7.636567207590431e-17,
    "divergence_urad": {
     "zemax": 2.2983756541818938e-11,
     "raycrafter": 2.1204645097889395e-11
    },
    "strehl": {
     "zemax": 1.0,
-    "raycrafter": 0.9999999999999696
+    "raycrafter": 0.9999999999999698,
+    "raycrafter_equal_amplitude": 0.9999999999999696
    },
    "pupil_mapping_residual": 0.7600196998581237,
+   "pupil_density_spread": 878992.5398979312,
    "mtf": {
     "declined": "No MTF: the output is collimated"
    },
@@ -93,7 +95,7 @@
    "field": 0.25,
    "rays_paired": true,
    "rays_stopped": {
-    "points": 19,
+    "points": 331,
     "zemax": 0,
     "raycrafter": 0,
     "differ": 0,
@@ -106,8 +108,8 @@
    "light_through": {
     "zemax_rays_through": 331,
     "zemax_rays_traced": 331,
-    "raycrafter_pattern_rays_through": 127,
-    "raycrafter_pattern_size": 127,
+    "raycrafter_pattern_rays_through": 331,
+    "raycrafter_pattern_size": 331,
     "raycrafter_pattern_refitted": false,
     "zemax_share": {
      "estimate": 1.0,
@@ -116,18 +118,20 @@
     },
     "raycrafter_vignetting_share": 1.0
    },
-   "rays_compared": 19,
-   "ray_position_worst_difference_mm": 2.8435583831733384e-15,
-   "ray_slope_worst_difference": 7.249732973174093e-17,
+   "rays_compared": 331,
+   "ray_position_worst_difference_mm": 5.0937342108501144e-15,
+   "ray_slope_worst_difference": 9.992007221626408e-17,
    "divergence_urad": {
     "zemax": 1.7947221126429065e-11,
     "raycrafter": 3.821134798975383e-11
    },
    "strehl": {
     "zemax": 1.0,
-    "raycrafter": 0.9999999999999696
+    "raycrafter": 0.9999999999999714,
+    "raycrafter_equal_amplitude": 0.9999999999999696
    },
    "pupil_mapping_residual": 1.3125,
+   "pupil_density_spread": Infinity,
    "mtf": {
     "declined": "No MTF: the output is collimated"
    },
@@ -139,7 +143,7 @@
    "field": 0.5,
    "rays_paired": true,
    "rays_stopped": {
-    "points": 19,
+    "points": 331,
     "zemax": 0,
     "raycrafter": 0,
     "differ": 0,
@@ -152,8 +156,8 @@
    "light_through": {
     "zemax_rays_through": 331,
     "zemax_rays_traced": 331,
-    "raycrafter_pattern_rays_through": 127,
-    "raycrafter_pattern_size": 127,
+    "raycrafter_pattern_rays_through": 331,
+    "raycrafter_pattern_size": 331,
     "raycrafter_pattern_refitted": false,
     "zemax_share": {
      "estimate": 1.0,
@@ -162,18 +166,20 @@
     },
     "raycrafter_vignetting_share": 1.0
    },
-   "rays_compared": 19,
-   "ray_position_worst_difference_mm": 3.794299872214038e-15,
-   "ray_slope_worst_difference": 6.834017936133213e-17,
+   "rays_compared": 331,
+   "ray_position_worst_difference_mm": 5.687116766346677e-15,
+   "ray_slope_worst_difference": 1.0087920413118927e-16,
    "divergence_urad": {
     "zemax": 1.6886138341379474e-11,
     "raycrafter": 7.852593705130835e-11
    },
    "strehl": {
     "zemax": 1.0,
-    "raycrafter": 0.9999999999999696
+    "raycrafter": 0.9999999999999707,
+    "raycrafter_equal_amplitude": 0.9999999999999696
    },
    "pupil_mapping_residual": 2.375,
+   "pupil_density_spread": Infinity,
    "mtf": {
     "declined": "No MTF: the output is collimated"
    },

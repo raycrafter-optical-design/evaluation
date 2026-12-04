@@ -121,6 +121,9 @@ Optiland problems and their reproductions, and `log.md` the decisions.
   `dev`; check `git log origin/dev`), not only when something breaks.
 - **A newer RayCrafter** means a new commit in `pyproject.toml`, re-run analyses and rebuilt
   pages, committed together. Never commit results made from an unpinned checkout.
+  Re-read the prose (`lede`, `not_working`, `findings`, `template.html`) of every design whose
+  verdicts moved: `tests/test_unit/test_design_prose.py` catches a stale number or a closed issue
+  called open, not a changed story.
 - **Adding a design made in Zemax:** make `designs/from_zemax/<name>/`, drop in the ZMX/ZDA
   (Zemax output that came with it goes in `Authors_reference_output/`), write
   `zemax_analyses.md` and `.json`, have a person run `make_zemax_reference.py`, write

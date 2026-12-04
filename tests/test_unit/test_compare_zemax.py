@@ -6,7 +6,7 @@ from types import SimpleNamespace
 import numpy as np
 import pytest
 
-from evaluation_tools.from_raycrafter import compare_zemax, folds
+from evaluation_tools.from_raycrafter import blocked_rays, compare_zemax, folds
 from evaluation_tools.from_zemax import zemax_reference
 from evaluation_tools.from_zemax.compare_optiland import quadrature_pupil
 from evaluation_tools.from_zemax.compare_raycrafter import equivalent_angle_deg
@@ -141,18 +141,23 @@ def test_a_field_with_no_drawn_ray_at_the_image_still_gets_a_spot_diagram():
         slope_x=np.zeros(1),
         slope_y=np.zeros(1),
         drawn=np.array([False]),
+        x=np.empty(0),
+        pattern_rays_through=0,
     )
     bench = SimpleNamespace(
-        spots=lambda: [blocked],
+        spots=lambda rings: [blocked],
         summary=lambda: SimpleNamespace(chief_ray_image_mm=[(0.0, 0.5)]),
     )
     zemax_rays = {
         "X": np.array([0.0, 0.001]),
         "Y": np.array([0.5, 0.501]),
         "vignetteCode": np.array([0, 0]),
+        "px": np.array([0.0, 0.1]),
+        "py": np.array([0.0, 0.0]),
     }
     comparison = object.__new__(compare_zemax.Comparison)
     comparison.bench, comparison.afocal, comparison.unit = bench, False, "mm"
+    comparison.run = {"settings": {"sampling": {"ray_rings": 10}}}
     comparison.numbers, comparison.field_values = [{"field": 1}], [0.5]
     comparison.rays = {1: zemax_rays}
     figure = comparison.spots_figure()
@@ -332,10 +337,12 @@ def test_a_collimated_output_has_the_strehl_ratio_of_each_fields_own_angle(monke
     monkeypatch.setattr(compare_zemax.zemax, "huygens_strehl", lambda path: 0.9)
     monkeypatch.setattr(compare_zemax, "chief_ray_angle_deg", lambda state, field: -field.angle)
 
-    ours = [comparison.strehl(index, None)["raycrafter"] for index in range(3)]
+    results = [comparison.strehl(index, None) for index in range(3)]
 
-    assert ours == [1.0, 0.95, 0.9]
-    assert swept_to == [5.0, 2.5, 5.0]
+    assert [result["raycrafter"] for result in results] == [1.0, 0.95, 0.9]
+    # each field swept twice: as it is, and with Zemax's equal-amplitude rays (evidence only)
+    assert swept_to == [5.0, 5.0, 2.5, 2.5, 5.0, 5.0]
+    assert [result["raycrafter_equal_amplitude"] for result in results] == [1.0, 0.95, 0.9]
 
 
 def test_an_open_aperture_is_not_the_first_element_of_the_folds():
@@ -347,3 +354,31 @@ def test_an_open_aperture_is_not_the_first_element_of_the_folds():
         ]
     }
     assert folds.first_element(project)["type"] == "lens"
+
+
+def test_raycrafter_draws_as_many_rings_as_zemax_ran():
+    asked = []
+    comparison = object.__new__(compare_zemax.Comparison)
+    comparison.run = {"settings": {"sampling": {"ray_rings": 10}}}
+    comparison.bench = SimpleNamespace(spots=lambda rings: asked.append(rings) or ["spot"])
+    assert comparison.spots() == ["spot"]
+    assert asked == [10]
+
+
+def test_hexapolar_ring_and_place_of_each_point():
+    rings = 30
+    expected_ring = [0] + [ring for ring in range(1, rings + 1) for _ in range(6 * ring)]
+    expected_place = [0] + [place for ring in range(1, rings + 1) for place in range(6 * ring)]
+    ring, place = blocked_rays.ring_and_place(np.arange(len(expected_ring)))
+    assert ring.tolist() == expected_ring
+    assert place.tolist() == expected_place
+
+
+@pytest.mark.parametrize("rings, drawn_rings", [(10, 10), (12, 12), (20, 10), (96, 12), (100, 11)])
+def test_coarse_pattern_is_a_hexapolar_pattern_of_at_most_twelve_rings(rings, drawn_rings):
+    chosen = blocked_rays.coarse_pattern(rings)
+    ring, _ = blocked_rays.ring_and_place(np.arange(len(chosen)))
+    assert len(chosen) == 1 + 3 * rings * (rings + 1)
+    assert chosen.sum() == 1 + 3 * drawn_rings * (drawn_rings + 1)
+    assert chosen[0]  # the chief ray is always drawn
+    assert ring[chosen].max() <= rings

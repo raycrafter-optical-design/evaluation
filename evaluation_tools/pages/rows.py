@@ -10,6 +10,7 @@ import numpy as np
 
 from evaluation_tools.differences import (
     largest,
+    missing_in_tool,
     paired_values,
     worst_absolute,
     worst_relative_percent,
@@ -104,6 +105,10 @@ def spot_row(
     note says so where the floor changed the verdict.
     """
     tolerance = tolerances.RMS_SPOT
+    missing, compared = missing_in_tool(ours, theirs)
+    if missing and not skip_missing and missing < compared:
+        found = spot_row(label, ours, theirs, note, skip_missing=True)
+        return with_missing_points(found, missing, compared)
     pair = paired_values(ours, theirs, skip_missing)
     if pair is None:
         return row(label, float("nan"), tolerance, note)
@@ -132,6 +137,10 @@ def wavefront_row(
     point between that and the (larger) fail threshold makes the row Partial.
     """
     tolerance = tolerances.RMS_WAVEFRONT
+    missing, compared = missing_in_tool(ours, theirs)
+    if missing and not skip_missing and missing < compared:
+        found = wavefront_row(label, ours, theirs, note, skip_missing=True)
+        return with_missing_points(found, missing, compared)
     difference = worst_absolute(ours, theirs, skip_missing)
     result = row(label, difference, tolerance, note)
     pair = paired_values(ours, theirs, skip_missing)
@@ -152,6 +161,23 @@ def wavefront_row(
             f"The difference is over {number(tolerance.partial)} waves but within "
             f"{number(100 * tolerance.fail_fraction)} % of Zemax's value, so it is not a fail",
         )
+    return result
+
+
+def with_missing_points(found: dict, missing: int, compared: int) -> dict:
+    """A row worked out on the points where the tool has a number, now a Fail because it has
+    none at ``missing`` of the ``compared`` points Zemax has: the difference it shows is that at
+    the other points, and says so."""
+    result = dict(found)
+    result["result"] = "fail"
+    result["difference"] = (
+        f"{found['difference']} at the other points; none at {missing} of {compared}"
+    )
+    result["note"] = _sentences(
+        found["note"],
+        f"The tool gives no number at {missing} of {compared} points Zemax has, which fails the "
+        "row; the difference shown is the largest at the other points",
+    )
     return result
 
 

@@ -72,6 +72,23 @@ RAY_POSITION = Tolerance(
     "mm",
     "The same rays through the same surfaces: 1 nm is rounding, 1 µm is still far below a pixel.",
 )
+# A footprint diagram's ray limits and largest radius (raycrafter #238), as a share of the largest
+# radius Zemax prints. Both programs find a limit from rays on a ring round the rim of the pupil, so
+# it is that of the ring's rays, not of the rim's true extreme. RayCrafter's ring is 120 rays with a
+# ray on each axis; Zemax's Footprint Diagram text does not say how many it uses. A ring of 60 or
+# more rays (a hexapolar grid of 10 rings has 60 on its last) misses an extreme by at most
+# 1 - cos(3 deg) = 0.14 % of the radius, so that is the Partial limit. Zemax prints seven
+# significant figures (-6.521473E-03), so its rounding is far below the Match limit of 0.01 %: that
+# is where the two rings pick the same extreme ray (a beam whose extreme lies on an axis, where both
+# rings have a ray).
+FOOTPRINT_EXTENT = Tolerance(
+    0.01,
+    0.15,
+    "% of the largest radius",
+    "Zemax prints seven significant figures; 0.01 % is where both programs' rings of rays pick "
+    "the same extreme ray. A ring of 60 rays or more round the rim misses a limit by at most "
+    "1 - cos(3 deg) = 0.14 % of the radius, in either program.",
+)
 FIELD_ANGLE = Tolerance(
     1e-6,
     1e-3,
@@ -196,6 +213,31 @@ OPD_PER_RAY = Tolerance(
 # Strehl ratio fails too, ``diffraction_rows.strehl_fails``). A fixed threshold on Zemax's own rays,
 # not one that grows with the departure.
 PUPIL_MAPPING_UNEVEN = 0.005
+# Zemax's two MTF methods weight the pupil differently, in terms of J = d(L, M) / d(px, py), the
+# area of direction-cosine space a unit of the pupil goes to: its FFT MTF gives the pupil index as
+# linear in the cosines (a weight J^0), its Huygens MTF gives every ray the same amplitude (J^-1),
+# and conservation of energy gives J^-1/2, which RayCrafter's MTF now follows (raycrafter #236).
+# A correct RayCrafter therefore lies between the two Zemax curves, and where they are far apart
+# no Zemax curve is a reference. The row is "not comparable" (shown with all three curves and the
+# numbers, not scored) at a field where BOTH of these hold, RayCrafter lies between the two
+# Zemax curves (within MTF.partial of the band they span: outside it is scored as any difference),
+# and the field's Strehl ratio does not fail (``diffraction_rows.strehl_fails``: the band can be
+# 0.15 wide, so a wavefront error could leave RayCrafter's MTF inside it; the Strehl ratio sees it):
+#  * MTF_METHODS_APART: Zemax's two MTFs differ by more than twice the MTF fail limit. A
+#    RayCrafter halfway between them (the energy weighting is the geometric mean) is then outside
+#    the limit of both, so a Fail against either says nothing about RayCrafter. Below it a
+#    correct RayCrafter could still be within the limit of both, and the row is scored.
+#  * PUPIL_DENSITY_SPREAD: the spread (largest over smallest J over the pupil, from Zemax's own
+#    rays, ``zemax_reference.pupil_density_spread``) is above this, so that the weighting can
+#    explain a gap of MTF_METHODS_APART. The one case where the weighting is shown to be the whole
+#    cause is the SMOD objective's axis (ideal lens at NA 0.636; a J^-1 weighting reproduces
+#    Zemax's Huygens MTF to 0.004, review of round 4): there the two methods differ by 0.146 at a
+#    spread of 2.7, 0.145 per unit of the log of the spread. A gap of 0.04 then needs a spread of
+#    exp(0.04 / 0.145) = 1.32; below 1.3 the weighting cannot be what separates the methods, and
+#    the difference is RayCrafter's or another effect of Zemax's (the aspheres at 1 deg: spread
+#    1.2, methods 0.04 to 0.11 apart, weighting explains about half), so those rows are scored.
+MTF_METHODS_APART = 2 * MTF.partial
+PUPIL_DENSITY_SPREAD = 1.3
 # Strehl ratio: where Zemax's reported exit pupil position is positive, its Huygens PSF is read as
 # summed over the reference sphere of the opposite sign (evaluation #84) if RayCrafter's PSF with
 # that sphere reversed reproduces Zemax's grid better than with the right sign by this factor

@@ -18,7 +18,7 @@ import numpy as np
 
 from evaluation_tools.differences import largest, worst_absolute, worst_relative_percent
 from evaluation_tools.pages import tolerances, zemax_run_cases
-from evaluation_tools.pages.diffraction_rows import mtf_row_by_field, strehl_fails, strehl_rows
+from evaluation_tools.pages.diffraction_rows import mtf_rows_by_field, strehl_fails, strehl_rows
 from evaluation_tools.pages.rows import (
     failed,
     first_order_row,
@@ -55,10 +55,16 @@ ZEMAX_COUNTS_STOPPED_RAYS_GENERAL = (
 )
 ZEMAX_COUNTS_STOPPED_RAYS = (
     "Zemax's RMS operand counts the rays its apertures stop as well; RayCrafter's counts the "
-    "light that gets through (evaluation #72). From the first field where Zemax stops rays "
-    "({first:.4g} deg) the scan is left out, and the fields are compared with Zemax's own "
-    "{quantity}: {fields}"
+    "light that gets through (evaluation #72). From the first angle where either program stops "
+    "rays ({first:.4g} deg, by {found_by}) the scan is left out, and the fields are compared "
+    "with Zemax's own {quantity}: {fields}"
 )
+SCAN_CUT_WITHOUT_FIELDS = (
+    "From the first angle where either program stops rays ({first:.4g} deg, by {found_by}) the "
+    "scan is left out: Zemax's RMS operand counts the rays its apertures stop as well, and "
+    "RayCrafter's counts the light that gets through (evaluation #72)"
+)
+FOUND_BY = {"zemax": "Zemax's own rays", "raycrafter": "RayCrafter's vignetting analysis"}
 SPOT_OF_OWN_RAYS = (
     "traced rays that get through (rays_at_image.csv), RayCrafter's launched at the same pupil "
     "points (raycrafter #231); not its Spot Diagram, which is cut by the image surface's opening "
@@ -638,8 +644,12 @@ def with_stopped_fields(
     """
     ours, theirs = joined(scans, "raycrafter"), joined(scans, "zemax")
     stopped = [field for field in sweep["fields"] if "with_apertures" in field]
+    found_by = FOUND_BY[sweep.get("first_angle_with_stopped_rays_found_by", "zemax")]
     if not stopped:
-        return ours, theirs, ""
+        if "first_angle_with_stopped_rays_deg" not in sweep:
+            return ours, theirs, ""
+        first = sweep["first_angle_with_stopped_rays_deg"]
+        return ours, theirs, SCAN_CUT_WITHOUT_FIELDS.format(first=first, found_by=found_by)
     unit = sweep["field_unit"]
     named = [f"{field[f'field_{unit}']:g}" for field in stopped]
     pairs = [field["with_apertures"][key] for field in stopped if key in field["with_apertures"]]
@@ -654,6 +664,7 @@ def with_stopped_fields(
     )
     note = ZEMAX_COUNTS_STOPPED_RAYS.format(
         first=sweep["first_angle_with_stopped_rays_deg"],
+        found_by=found_by,
         quantity=quantity,
         fields=f"{', '.join(named)} {unit}",
     )
@@ -701,7 +712,7 @@ def raycrafter_diffraction_rows(fields: list[dict], unit: str = "deg") -> list[d
     ):
         found = [field for field in fields if key in field]
         if found:
-            rows.append(mtf_row(found, key, label, extra, unit))
+            rows += mtf_rows(found, key, label, extra, unit)
     return rows
 
 
@@ -905,6 +916,8 @@ def huygens_numbers(field: dict, key: str) -> dict:
     if huygens is None or "none" in huygens:
         return {}
     numbers = {"fft_vs_huygens": largest(field["zemax_fft_vs_huygens_mtf"].values())}
+    if "huygens_mtf_outside_zemax_range" in field:
+        numbers["outside_range"] = largest(field["huygens_mtf_outside_zemax_range"].values())
     difference = largest(huygens.values())
     if "huygens_mtf_untrusted" in field:
         return numbers | {
@@ -914,11 +927,13 @@ def huygens_numbers(field: dict, key: str) -> dict:
     return numbers | {"huygens_difference": difference}
 
 
-def mtf_row(found: list[dict], key: str, label: str, extra: str, unit: str = "deg") -> dict:
-    """One MTF row from the fields that have ``key``; failing if some fields have no MTF at all
+def mtf_rows(found: list[dict], key: str, label: str, extra: str, unit: str = "deg") -> list[dict]:
+    """The MTF rows from the fields that have ``key``; failing if some fields have no MTF at all
     (their entry says why, as "none"). Where Zemax's own pupil mapping is uneven, the field is
     compared with Zemax's Huygens MTF if there is one, else a difference that would Fail is
-    Partial unless its Strehl ratio fails too (``diffraction_rows.mtf_row_by_field``)."""
+    Partial unless its Strehl ratio fails too, and a field where Zemax's FFT and Huygens MTFs
+    weight the pupil differently is "not comparable" in a row of its own
+    (``diffraction_rows.mtf_rows_by_field``)."""
     missing = [field for field in found if "none" in field[key]]
     per_field = [
         {
@@ -926,6 +941,7 @@ def mtf_row(found: list[dict], key: str, label: str, extra: str, unit: str = "de
             "difference": largest(field[key].values()),
             "residual": field.get("pupil_mapping_residual", float("nan")),
             "strehl_fails": strehl_fails(field.get("strehl", {})),
+            "density_spread": field.get("pupil_density_spread", float("nan")),
             **huygens_numbers(field, key),
         }
         for field in found
@@ -934,10 +950,10 @@ def mtf_row(found: list[dict], key: str, label: str, extra: str, unit: str = "de
     note = extra
     if missing:
         note = f"{note} None at all for {len(missing)} of {len(found)} fields.".strip()
-    result = mtf_row_by_field(label, per_field, note)
+    rows = mtf_rows_by_field(label, per_field, note)
     if missing:
-        result["result"] = "fail"
-    return result
+        rows[0]["result"] = "fail"
+    return rows
 
 
 def vignetting_row(vignetting: dict) -> dict:
