@@ -129,18 +129,23 @@ def compare_surface(design_dir: Path, bench: Bench, entry: dict[str, Any]) -> di
     theirs_rim = zemax.footprint_rim_rays(rim_path) if rim_path.exists() else {}
     rim_numbers = zemax.footprint_rim_extent(theirs_rim, surface) if theirs_rim else {}
     printed = zemax.footprint_text_numbers(text_path) if text_path.exists() else {}
-    if printed and not (theirs_rim and stopped_before(theirs_rim, surface)):
+    other_surface = printed.get("surface", surface) != surface
+    if printed and not other_surface and not (theirs_rim and stopped_before(theirs_rim, surface)):
         result["zemax"], result["zemax_source"] = printed, "the Footprint Diagram's printed numbers"
         compared_with = ours_numbers
     else:
         result["zemax"] = rim_numbers
         compared_with = rim_extent_of(ours)
-        result["zemax_source"] = "its rim rays traced to the surface, the ones that reach it" + (
-            " (some rim rays are stopped before it, and Zemax's printed numbers do not "
-            "say whether they count those)"
-            if printed
-            else " (no Footprint Diagram text)"
-        )
+        if other_surface:
+            why = f" (Zemax's Footprint Diagram text is of surface {printed['surface']}, not {surface})"
+        elif printed:
+            why = (
+                " (some rim rays are stopped before it, and Zemax's printed numbers do not "
+                "say whether they count those)"
+            )
+        else:
+            why = " (no Footprint Diagram text)"
+        result["zemax_source"] = "its rim rays traced to the surface, the ones that reach it" + why
     if printed:
         result["zemax_printed"] = printed
     if ours is None or not result["zemax"]:

@@ -3,6 +3,7 @@ RayCrafter's (raycrafter #238), on fakes: no Zemax is needed."""
 
 import json
 import math
+from pathlib import Path
 from types import SimpleNamespace
 
 import numpy as np
@@ -29,7 +30,7 @@ class FakeAnalysis:
     """A Zemax analysis window that writes the text of a footprint diagram."""
 
     def __init__(self, text: str) -> None:
-        self.text, self.settings = text, SimpleNamespace(Surface=FakeSurfaceSetting())
+        self.text, self.settings = text, FakeSettingsFile()
 
     def GetSettings(self):
         return self.settings
@@ -57,33 +58,31 @@ class FakeAnalysis:
         pass
 
 
-class FakeSurfaceSetting:
-    """The Footprint Diagram's surface is an object set by ``SetSurfaceNumber``."""
+class FakeSettingsFile:
+    """The ZOS-API has no settings object for the Footprint Diagram (``IAS_``): its settings go
+    through the settings file, ``SaveTo``, ``ModifySettings`` and ``LoadFrom``."""
 
-    def __init__(self) -> None:
-        self.number = None
+    def __init__(self, refuse: str = "") -> None:
+        self.codes, self.saved, self.loaded, self.refuse = {}, None, None, refuse
 
-    def SetSurfaceNumber(self, number):
-        self.number = number
+    def SaveTo(self, path):
+        self.saved = path
+        return True
 
+    def ModifySettings(self, path, code, value):
+        if code == self.refuse or path != self.saved:
+            return False
+        self.codes[code] = value
+        return True
 
-class FakeFieldSetting:
-    def __init__(self) -> None:
-        self.all = False
-
-    def UseAllFields(self):
-        self.all = True
-
-
-class FakeWavelengthSetting:
-    def __init__(self) -> None:
-        self.number = None
-
-    def SetWavelengthNumber(self, number):
-        self.number = number
+    def LoadFrom(self, path):
+        self.loaded = path
+        return True
 
 
-def fake_footprint_run(tmp_path, text: str, analyses: tuple[str, ...] = ("FootprintDiagram",)):
+def fake_footprint_run(
+    tmp_path, text: str, analyses: tuple[str, ...] = ("FootprintSettings",), refuse: str = ""
+):
     made = []
 
     class AnalysisIDM:
@@ -94,8 +93,7 @@ def fake_footprint_run(tmp_path, text: str, analyses: tuple[str, ...] = ("Footpr
 
     def new_analysis(kind):
         analysis = FakeAnalysis(text)
-        analysis.settings.Field = FakeFieldSetting()
-        analysis.settings.Wavelength = FakeWavelengthSetting()
+        analysis.settings.refuse = refuse
         made.append((kind, analysis))
         return analysis
 
@@ -105,12 +103,32 @@ def fake_footprint_run(tmp_path, text: str, analyses: tuple[str, ...] = ("Footpr
     return run, made
 
 
-FOOTPRINT_TEXT = """Footprint Diagram
-Surface 18: Back aperture
-Ray X Min =   -10.3417 Ray X Max =    10.3417
-Ray Y Min =   -11.5586 Ray Y Max =    10.3130
-Max Radius=    11.5586 Wavelength= All
+# The layout of the text Zemax writes (see REAL_FOOTPRINT_TEXT), with the SMOD authors' numbers.
+FOOTPRINT_TEXT = """Listing of Footprint Data
+
+File : C:\\design.zmx
+Title: fold
+Date : 04/12/2026
+
+
+Surface: 18
+Ray X Minimum     =\t -1.034170E+01
+Ray X Maximum     =\t  1.034170E+01
+Ray Y Minimum     =\t -1.155860E+01
+Ray Y Maximum     =\t  1.031300E+01
+Maximum Radius    =\t  1.155860E+01
+Ray X Center      =\t  0.000000E+00
+Ray Y Center      =\t -6.228000E-01
+Ray X Half Width  =\t  1.034170E+01
+Ray Y Half Width  =\t  1.093580E+01
+Wavelength        =\t      0.5876 µm
 """
+# A Footprint Diagram text written by Zemax itself (UTF-16, as OpticStudio saves it).
+REAL_FOOTPRINT_TEXT = (
+    Path(__file__).parents[2]
+    / "designs/from_raycrafter/clipped_negative_lens/thorlabs_file/Zemax_reference_output"
+    / "r03_03_acn127_thorlabs_footprint.txt"
+)
 
 
 def fake_rim_trace(run, hx, hy, surface, wavelength=None, pupil=None, opd_mode=None):
@@ -146,11 +164,12 @@ def test_footprint_of_a_surface_is_run_with_all_fields_and_its_rim_rays_written(
 
     assert not run.failed
     ((kind, analysis),) = made
-    assert kind == "FootprintDiagram"
-    assert analysis.settings.Surface.number == 18
-    assert analysis.settings.Field.all and analysis.settings.Wavelength.number == 1
+    assert kind == "FootprintSettings"
+    codes = analysis.settings.codes
+    assert codes == {"FOO_SURFACE": "18", "FOO_FIELD": "0", "FOO_WAVELENGTH": "1"}
+    assert analysis.settings.loaded == analysis.settings.saved
     text = (tmp_path / "as_exported" / "footprint_surface_18.txt").read_text()
-    assert "Ray X Min" in text
+    assert "Ray X Minimum" in text
     rim = (tmp_path / "as_exported" / "footprint_rim_rays_surface_18.csv").read_text().splitlines()
     assert rim[0].startswith("field,field_y_deg,px,py,X,Y")
     assert len(rim) == 1 + 2 * (zemax_footprint.FOOTPRINT_RIM_RAYS + 1)  # the ring closes
@@ -171,12 +190,8 @@ def test_the_rim_pupil_is_a_closed_ring_on_the_unit_circle_with_a_ray_on_each_ax
 def test_the_footprint_analysis_name_is_the_first_this_opticstudio_has(tmp_path):
     from evaluation_tools.from_zemax import zemax_footprint
 
-    run, _ = fake_footprint_run(tmp_path, FOOTPRINT_TEXT, analyses=("Footprint",))
-    assert zemax_footprint.footprint_analysis_name(run) == "Footprint"
-    run, _ = fake_footprint_run(
-        tmp_path, FOOTPRINT_TEXT, analyses=("Footprint", "FootprintDiagram")
-    )
-    assert zemax_footprint.footprint_analysis_name(run) == "FootprintDiagram"
+    run, _ = fake_footprint_run(tmp_path, FOOTPRINT_TEXT, analyses=("FootprintSettings",))
+    assert zemax_footprint.footprint_analysis_name(run) == "FootprintSettings"
     run, _ = fake_footprint_run(tmp_path, FOOTPRINT_TEXT, analyses=("StandardSpot",))
     with pytest.raises(AttributeError, match="Footprint"):
         zemax_footprint.footprint_analysis_name(run)
@@ -189,6 +204,24 @@ def test_an_opticstudio_without_the_analysis_still_gives_the_rim_rays(tmp_path, 
     run, made = fake_footprint_run(tmp_path, FOOTPRINT_TEXT, analyses=("StandardSpot",))
     zemax_footprint.trace_footprints(run, "as_exported", [(0.0, 0.0, 0.0, 0.0)], "deg")
     assert not made and len(run.failed) == 1 and "Footprint Diagram of surface 18" in run.failed[0]
+    assert (tmp_path / "as_exported" / "footprint_rim_rays_surface_18.csv").exists()
+
+
+def test_a_settings_code_zemax_refuses_fails_the_step_and_writes_no_text(
+    tmp_path, monkeypatch, caplog
+):
+    import logging
+
+    from evaluation_tools.from_zemax import zemax_footprint
+
+    caplog.set_level(logging.DEBUG)
+
+    monkeypatch.setattr(zemax_footprint, "trace_pupil", fake_rim_trace)
+    run, _ = fake_footprint_run(tmp_path, FOOTPRINT_TEXT, refuse="FOO_SURFACE")
+    zemax_footprint.trace_footprints(run, "as_exported", [(0.0, 0.0, 0.0, 0.0)], "deg")
+    assert len(run.failed) == 1 and "Footprint Diagram of surface 18" in run.failed[0]
+    assert "Zemax refused FOO_SURFACE = 18" in caplog.text
+    assert not (tmp_path / "as_exported" / "footprint_surface_18.txt").exists()
     assert (tmp_path / "as_exported" / "footprint_rim_rays_surface_18.csv").exists()
 
 
@@ -223,8 +256,20 @@ def test_the_printed_footprint_numbers_are_read(tmp_path):
         "y_min_mm": -11.5586,
         "y_max_mm": 10.313,
         "max_radius_mm": 11.5586,
+        "surface": 18,
         "aperture_diameter_mm": 20.0,
     }
+
+
+def test_a_footprint_text_written_by_zemax_is_read(tmp_path):
+    """The reader against Zemax's own text (the run turns it from UTF-16 to UTF-8)."""
+    path = tmp_path / "footprint.txt"
+    path.write_text(REAL_FOOTPRINT_TEXT.read_text(encoding="utf-16"), encoding="utf-8")
+    numbers = zemax.footprint_text_numbers(path)
+    assert numbers["surface"] == 4
+    assert numbers["x_min_mm"] == -6.521473e-03 and numbers["x_max_mm"] == 6.521473e-03
+    assert numbers["y_min_mm"] == -6.521473e-03 and numbers["y_max_mm"] == 6.521473e-03
+    assert numbers["max_radius_mm"] == 6.521473e-03
 
 
 def test_a_footprint_text_of_another_layout_is_an_error_not_half_read(tmp_path):
@@ -541,3 +586,19 @@ def test_the_figure_is_drawn_only_for_a_surface_zemax_has_rim_rays_for(tmp_path)
     axes = figures["footprint_surface_18"].axes[0]
     labels = [line.get_label() for line in axes.get_lines()]
     assert "Zemax" in labels and "RayCrafter (outline)" in labels
+
+
+def test_a_printed_footprint_of_another_surface_is_not_scored(tmp_path):
+    """If Zemax's settings did not take, its text is of another surface: the rim rays, traced to
+    the surface asked for, are compared instead."""
+    from evaluation_tools.from_raycrafter import footprint_comparison as comparison
+
+    x, y = the_pupil_ring(0.0, 5.0)
+    bench = bench_with(fake_result([FakeFootprint(0, x, y)]))
+    printed = FOOTPRINT_TEXT.replace("Surface: 18", "Surface: 3")
+    entry = comparison.compare_surface(
+        comparison_folder(tmp_path, printed, rim_rays_of(0.0, 5.0)), bench, ENTRY
+    )
+    assert "text is of surface 3, not 18" in entry["zemax_source"]
+    assert entry["zemax_printed"]["surface"] == 3
+    assert max(abs(v) for v in entry["differences_mm"].values()) < 1e-9

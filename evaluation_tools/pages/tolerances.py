@@ -77,14 +77,17 @@ RAY_POSITION = Tolerance(
 # it is that of the ring's rays, not of the rim's true extreme. RayCrafter's ring is 120 rays with a
 # ray on each axis; Zemax's Footprint Diagram text does not say how many it uses. A ring of 60 or
 # more rays (a hexapolar grid of 10 rings has 60 on its last) misses an extreme by at most
-# 1 - cos(3 deg) = 0.14 % of the radius, so that is the Partial limit; 0.01 % is the four decimals
-# Zemax prints on a radius of half a millimetre or more.
+# 1 - cos(3 deg) = 0.14 % of the radius, so that is the Partial limit. Zemax prints seven
+# significant figures (-6.521473E-03), so its rounding is far below the Match limit of 0.01 %: that
+# is where the two rings pick the same extreme ray (a beam whose extreme lies on an axis, where both
+# rings have a ray).
 FOOTPRINT_EXTENT = Tolerance(
     0.01,
     0.15,
     "% of the largest radius",
-    "Zemax prints four decimals (0.01 % of a 0.5 mm radius); a ring of 60 rays or more round the "
-    "rim misses a limit by at most 1 - cos(3 deg) = 0.14 % of the radius, in either program.",
+    "Zemax prints seven significant figures; 0.01 % is where both programs' rings of rays pick "
+    "the same extreme ray. A ring of 60 rays or more round the rim misses a limit by at most "
+    "1 - cos(3 deg) = 0.14 % of the radius, in either program.",
 )
 FIELD_ANGLE = Tolerance(
     1e-6,

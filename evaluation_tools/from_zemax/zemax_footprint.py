@@ -5,11 +5,13 @@ For each surface a design's settings name (``"footprint"``: a list of ``{"surfac
 run writes two things, in the folder of the system (``as_exported``):
 
 ``footprint_surface_<n>.txt``
-    Zemax's own Footprint Diagram analysis, all fields, as text: the printed ``Ray X Min`` and
-    ``Max``, ``Ray Y Min`` and ``Max`` and ``Max Radius``, the numbers RayCrafter's
-    ``Bench.footprint_diagram`` prints too. Zemax's ZOS-API name for the analysis and its settings
-    are tried in turn (``ANALYSIS_NAMES``); if this version of OpticStudio has none, the step is
-    logged as failed and the run goes on.
+    Zemax's own Footprint Diagram analysis, all fields, as text: the printed ``Ray X Minimum``
+    and ``Maximum``, ``Ray Y Minimum`` and ``Maximum`` and ``Maximum Radius``, the numbers
+    RayCrafter's ``Bench.footprint_diagram`` prints too. In the ZOS-API the analysis is
+    ``AnalysisIDM.FootprintSettings`` and has no settings object of its own (ZOSPy 2.1 lists no
+    ``IAS_Footprint``), so its surface, field and wavelength are set as a ZPL macro does: in its
+    settings file, with ``ModifySettings`` and the ``FOO_`` codes (``FOOTPRINT_CODES``). If a code
+    is refused, the step is logged as failed and the run goes on.
 ``footprint_rim_rays_surface_<n>.csv``
     The rays round the rim of each field's pupil, traced to the surface by a batch ray trace, with
     their points on it. These are the rays a footprint diagram draws (Zemax's "rays along the
@@ -27,7 +29,7 @@ import math
 from typing import TYPE_CHECKING, Any
 
 from evaluation_tools.from_zemax.zemax_rays import trace_pupil
-from evaluation_tools.from_zemax.zemax_windows import run_analysis
+from evaluation_tools.from_zemax.zemax_windows import write_text
 
 if TYPE_CHECKING:
     from evaluation_tools.from_zemax.make_zemax_reference import Run
@@ -35,8 +37,11 @@ if TYPE_CHECKING:
 # Rays round the rim of one field's pupil: RayCrafter's ``BACK_APERTURE_RIM_RAYS``, a multiple of
 # 4 so that the rim's extremes (the four points on the axes) are among them.
 FOOTPRINT_RIM_RAYS = 120
-# Zemax's name for the analysis in ``ZOSAPI.Analysis.AnalysisIDM``: the first this version has.
-ANALYSIS_NAMES = ("FootprintDiagram", "Footprint")
+# Zemax's name for the analysis in ``ZOSAPI.Analysis.AnalysisIDM`` (ZOSPy 2.1's stubs: value 70).
+ANALYSIS_NAMES = ("FootprintSettings",)
+# The Footprint Diagram's settings-file codes (OpticStudio's MODIFYSETTINGS list): the surface, the
+# field (0: all of them) and the wavelength number.
+FOOTPRINT_CODES = {"surface": "FOO_SURFACE", "field": "FOO_FIELD", "wavelength": "FOO_WAVELENGTH"}
 
 
 def rim_pupil(count: int = FOOTPRINT_RIM_RAYS) -> tuple[list[float], list[float]]:
@@ -62,6 +67,40 @@ def footprint_analysis_name(run: Run) -> str:
         if hasattr(analyses, name):
             return name
     raise AttributeError(f"AnalysisIDM has none of {ANALYSIS_NAMES}")
+
+
+def run_footprint_analysis(run: Run, relative: str, surface: int) -> None:
+    """Zemax's Footprint Diagram of ``surface``, every field, the run's wavelength, written as
+    ``<relative>.txt``.
+
+    The settings go through the analysis's settings file (``FOOTPRINT_CODES``), as for any
+    analysis the ZOS-API gives no settings object; a code Zemax refuses is an error, so that the
+    text of another surface is never written under this one's name.
+    """
+    import tempfile
+    from pathlib import Path
+
+    kind = getattr(run.zos.ZOSAPI.Analysis.AnalysisIDM, footprint_analysis_name(run))
+    analysis = run.oss.Analyses.New_Analysis_SettingsFirst(kind)
+    try:
+        settings = analysis.GetSettings()
+        with tempfile.TemporaryDirectory() as folder:
+            config = str(Path(folder) / "FOO.CFG")
+            if not settings.SaveTo(config):
+                raise RuntimeError("Zemax did not save the Footprint Diagram's settings file")
+            values = {"surface": surface, "field": 0, "wavelength": run.wavelength}
+            for key, value in values.items():
+                if not settings.ModifySettings(config, FOOTPRINT_CODES[key], str(value)):
+                    raise RuntimeError(f"Zemax refused {FOOTPRINT_CODES[key]} = {value}")
+            if not settings.LoadFrom(config):
+                raise RuntimeError("Zemax did not load the Footprint Diagram's settings file")
+        analysis.ApplyAndWaitForCompletion()
+        results = analysis.GetResults()
+        for i in range(results.NumberOfMessages):
+            run.warn(f"{relative}: Zemax says {results.GetMessageAt(i).Text!r}")
+        write_text(run, relative, results)
+    finally:
+        analysis.Close()
 
 
 def trace_footprint_rim(
@@ -101,11 +140,8 @@ def trace_footprints(
         analysis = f"{name}/footprint_surface_{surface}"
         run.attempt(
             f"{analysis} (the Footprint Diagram of surface {surface})",
-            lambda analysis=analysis, surface=surface: run_analysis(
-                run,
-                analysis,
-                footprint_analysis_name(run),
-                {"Surface": surface, "Field": "all", "Wavelength": run.wavelength},
+            lambda analysis=analysis, surface=surface: run_footprint_analysis(
+                run, analysis, surface
             ),
         )
         relative = f"{name}/footprint_rim_rays_surface_{surface}.csv"

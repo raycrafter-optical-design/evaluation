@@ -183,31 +183,39 @@ def pupil_mapping_residual(rays: dict[str, np.ndarray]) -> float:
     return worst
 
 
+# Zemax's Footprint Diagram text (OpticStudio's "Listing of Footprint Data"; one written by Zemax is
+# in designs/from_raycrafter/clipped_negative_lens/thorlabs_file/Zemax_reference_output/) prints
+# "Ray X Minimum     =\t -6.521473E-03" and so on, and "Maximum Radius". The short forms are read
+# too.
 FOOTPRINT_LABELS = {
-    "x_min_mm": "Ray X Min",
-    "x_max_mm": "Ray X Max",
-    "y_min_mm": "Ray Y Min",
-    "y_max_mm": "Ray Y Max",
-    "max_radius_mm": "Max Radius",
+    "x_min_mm": r"Ray X Min(?:imum)?",
+    "x_max_mm": r"Ray X Max(?:imum)?",
+    "y_min_mm": r"Ray Y Min(?:imum)?",
+    "y_max_mm": r"Ray Y Max(?:imum)?",
+    "max_radius_mm": r"Max(?:imum)? Radius",
 }
 
 
 def footprint_text_numbers(path: Path) -> dict[str, float]:
     """The numbers Zemax prints on its Footprint Diagram, from ``footprint_surface_<n>.txt``.
 
-    Keys: ``x_min_mm``, ``x_max_mm``, ``y_min_mm``, ``y_max_mm``, ``max_radius_mm`` (the text
-    reads ``Ray X Min = -10.3417 Ray X Max = 10.3417`` and so on) and, if it prints one,
-    ``aperture_diameter_mm`` (``Aperture Diameter: 20.0000``). Raises ``ValueError`` if a ray
-    limit or the largest radius is missing, so that a text of another layout is not half read.
+    Keys: ``x_min_mm``, ``x_max_mm``, ``y_min_mm``, ``y_max_mm``, ``max_radius_mm``
+    (``FOOTPRINT_LABELS``), ``surface`` (the ``Surface: 18`` line) where it prints one and, if it
+    prints one, ``aperture_diameter_mm`` (``Aperture Diameter: 20.0000``). Raises ``ValueError``
+    if a ray limit or the largest radius is missing, so that a text of another layout is not half
+    read.
     """
     text = path.read_text(encoding="utf-8")
     number = r"\s*[=:]?\s*(-?\d+(?:\.\d*)?(?:[eE][-+]?\d+)?)"
-    found = {}
+    found: dict[str, float] = {}
     for key, label in FOOTPRINT_LABELS.items():
-        match = re.search(re.escape(label) + number, text)
+        match = re.search(label + number, text)
         if match is None:
             raise ValueError(f"{path}: no {label!r}")
         found[key] = float(match.group(1))
+    surface = re.search(r"(?m)^Surface\s*:?\s*(\d+)", text)
+    if surface is not None:
+        found["surface"] = int(surface.group(1))
     diameter = re.search(r"Aperture Diameter" + number, text)
     if diameter is not None:
         found["aperture_diameter_mm"] = float(diameter.group(1))
