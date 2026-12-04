@@ -3,7 +3,7 @@
  "zmx": "US005899585_Example01P.zmx",
  "zmx_sha256": "78cc9ed0e4d12d2276c1b70d6770f1736151ffdf53aed713f566d64233047f4d",
  "date": "2026-12-04",
- "time": "13:30",
+ "time": "17:27",
  "versions": {
   "zospy": "2.2.0",
   "opticstudio": "24.1.3"
@@ -43,14 +43,18 @@
   },
   "extra_fields": {
    "fields_y": [
-    16.0,
-    17.0,
-    18.0,
-    19.0,
-    20.0,
-    21.0
+    7.4,
+    7.7,
+    8.0,
+    8.3,
+    8.6,
+    8.9,
+    9.5,
+    10.5,
+    12.2,
+    13.9
    ],
-   "reason": "raycrafter #176 run 6: where Zemax starts stopping rays"
+   "reason": "raycrafter #176 item 4: where Zemax starts stopping rays, at 15 to 27 deg (these image heights, mm; finest near RayCrafter's first stopped angle, 16.28 deg, 8.0 mm). Run 6 asked for 16 to 21 mm by mistake (30 to 37.5 deg, all beyond the first stopped field)"
   }
  },
  "failed_steps": [],
