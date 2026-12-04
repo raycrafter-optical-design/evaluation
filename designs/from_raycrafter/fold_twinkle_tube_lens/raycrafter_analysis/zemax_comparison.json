@@ -1,13 +1,13 @@
 {
  "versions": {
   "optiland": "0.6.3",
-  "raycrafter": "0.0.9.dev135+g019088097",
-  "raycrafter_commit": "01908809786a4e7c8d274635e5119b12dfd65b12",
+  "raycrafter": "0.0.9.dev146+g33785fbc4",
+  "raycrafter_commit": "33785fbc4adbcd848a2175610a32f2bbe0e3b71b",
   "zospy": "2.2.0",
   "opticstudio": "24.1.3"
  },
  "raycrafter_branch": "dev (not the release on PyPI)",
- "zemax_run": "2026-12-03",
+ "zemax_run": "2026-12-04",
  "zemax_warnings": [],
  "zemax_failed_steps": [],
  "zmx_sha256": "39f0950404741ed2c1d6a42466dd7c2667a045a57b301c5254703df18ddcc956",
@@ -1044,7 +1044,57 @@
      2
     ]
    },
-   "not_run": "no Zemax run yet"
+   "zemax": {
+    "x_min_mm": -2.1950000000000007,
+    "x_max_mm": 2.1950000000000007,
+    "y_min_mm": -2.195,
+    "y_max_mm": 2.1950316051928884,
+    "max_radius_mm": 2.1950316051928884
+   },
+   "zemax_source": "its rim rays traced to the surface, the ones that reach it (some rim rays are stopped before it, and Zemax's printed numbers do not say whether they count those)",
+   "zemax_printed": {
+    "x_min_mm": -2.195,
+    "x_max_mm": 2.195,
+    "y_min_mm": -2.195,
+    "y_max_mm": 2.195032,
+    "max_radius_mm": 2.195032,
+    "surface": 5
+   },
+   "raycrafter_compared": {
+    "x_min_mm": -2.1950000000000065,
+    "x_max_mm": 2.1950000000000065,
+    "y_min_mm": -2.195,
+    "y_max_mm": 2.19503160519289,
+    "max_radius_mm": 2.19503160519289
+   },
+   "differences_mm": {
+    "x_min_mm": -5.773159728050814e-15,
+    "x_max_mm": 5.773159728050814e-15,
+    "y_min_mm": 0.0,
+    "y_max_mm": 1.7763568394002505e-15,
+    "max_radius_mm": 1.7763568394002505e-15
+   },
+   "rim_rays": {
+    "rays_paired": 121,
+    "rim_rays_reaching": [
+     {
+      "field": 1,
+      "raycrafter": 121,
+      "zemax": 121
+     },
+     {
+      "field": 2,
+      "raycrafter": 57,
+      "zemax": 57
+     },
+     {
+      "field": 3,
+      "raycrafter": 43,
+      "zemax": 43
+     }
+    ],
+    "worst_difference_mm": 1.067893742893049e-14
+   }
   }
  ],
  "figs": {
@@ -1053,6 +1103,7 @@
   "ray_differences": "figs/ray_differences.png",
   "layout_3d": "figs/layout_3d.png",
   "stopped_rays": "figs/stopped_rays.png",
+  "footprint_surface_5": "figs/footprint_surface_5.png",
   "rms_vs_field": "figs/rms_vs_field.png",
   "wavefront_vs_field": "figs/wavefront_vs_field.png",
   "distortion": "figs/distortion.png",

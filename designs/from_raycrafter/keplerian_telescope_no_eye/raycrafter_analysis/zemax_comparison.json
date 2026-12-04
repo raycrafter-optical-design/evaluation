@@ -1,13 +1,13 @@
 {
  "versions": {
   "optiland": "0.6.3",
-  "raycrafter": "0.0.9.dev135+g019088097",
-  "raycrafter_commit": "01908809786a4e7c8d274635e5119b12dfd65b12",
+  "raycrafter": "0.0.9.dev146+g33785fbc4",
+  "raycrafter_commit": "33785fbc4adbcd848a2175610a32f2bbe0e3b71b",
   "zospy": "2.2.0",
   "opticstudio": "24.1.3"
  },
  "raycrafter_branch": "dev (not the release on PyPI)",
- "zemax_run": "2026-12-03",
+ "zemax_run": "2026-12-04",
  "zemax_warnings": [],
  "zemax_failed_steps": [],
  "zmx_sha256": "3a7fae0efba532a6ffebde7541f31ceaf7837452b327ff66060355174730857b",
@@ -336,13 +336,60 @@
      1
     ]
    },
-   "not_run": "no Zemax run yet"
+   "zemax": {
+    "x_min_mm": -2.602749,
+    "x_max_mm": 2.602749,
+    "y_min_mm": -2.425903,
+    "y_max_mm": 11.36949,
+    "max_radius_mm": 11.36949,
+    "surface": 4
+   },
+   "zemax_source": "the Footprint Diagram's printed numbers",
+   "zemax_printed": {
+    "x_min_mm": -2.602749,
+    "x_max_mm": 2.602749,
+    "y_min_mm": -2.425903,
+    "y_max_mm": 11.36949,
+    "max_radius_mm": 11.36949,
+    "surface": 4
+   },
+   "raycrafter_compared": {
+    "x_min_mm": -2.6019677463130684,
+    "x_max_mm": 2.6019677463130684,
+    "y_min_mm": -2.42590254876378,
+    "y_max_mm": 11.36949014196659,
+    "max_radius_mm": 11.36949014196659
+   },
+   "differences_mm": {
+    "x_min_mm": 0.0007812536869318265,
+    "x_max_mm": -0.0007812536869318265,
+    "y_min_mm": 4.5123621994491714e-07,
+    "y_max_mm": 1.4196658959519937e-07,
+    "max_radius_mm": 1.4196658959519937e-07
+   },
+   "rim_rays": {
+    "rays_paired": 242,
+    "rim_rays_reaching": [
+     {
+      "field": 1,
+      "raycrafter": 121,
+      "zemax": 121
+     },
+     {
+      "field": 2,
+      "raycrafter": 121,
+      "zemax": 121
+     }
+    ],
+    "worst_difference_mm": 2.1694576064434907e-13
+   }
   }
  ],
  "figs": {
   "layout": "figs/layout.png",
   "spots": "figs/spots.png",
   "ray_differences": "figs/ray_differences.png",
+  "footprint_surface_4": "figs/footprint_surface_4.png",
   "wavefront_vs_field": "figs/wavefront_vs_field.png",
   "distortion": "figs/distortion.png"
  }
