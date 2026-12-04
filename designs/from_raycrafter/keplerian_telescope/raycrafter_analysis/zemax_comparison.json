@@ -1,8 +1,8 @@
 {
  "versions": {
   "optiland": "0.6.3",
-  "raycrafter": "0.0.9.dev117+gf066206be",
-  "raycrafter_commit": "f066206be3a8e84659e472292e7302cff159da4d",
+  "raycrafter": "0.0.9.dev135+g019088097",
+  "raycrafter_commit": "01908809786a4e7c8d274635e5119b12dfd65b12",
   "zospy": "2.2.0",
   "opticstudio": "24.1.3"
  },
@@ -150,7 +150,7 @@
    "field": 0.0,
    "rays_paired": true,
    "rays_stopped": {
-    "points": 19,
+    "points": 331,
     "zemax": 0,
     "raycrafter": 0,
     "differ": 0,
@@ -163,8 +163,8 @@
    "light_through": {
     "zemax_rays_through": 331,
     "zemax_rays_traced": 331,
-    "raycrafter_pattern_rays_through": 127,
-    "raycrafter_pattern_size": 127,
+    "raycrafter_pattern_rays_through": 331,
+    "raycrafter_pattern_size": 331,
     "raycrafter_pattern_refitted": false,
     "zemax_share": {
      "estimate": 1.0,
@@ -173,9 +173,9 @@
     },
     "raycrafter_vignetting_share": 1.0
    },
-   "rays_compared": 19,
-   "ray_position_worst_difference_mm": 2.341096836642906e-14,
-   "ray_slope_worst_difference": 1.0364998172830568e-15,
+   "rays_compared": 331,
+   "ray_position_worst_difference_mm": 4.59766397549109e-14,
+   "ray_slope_worst_difference": 2.195422607853009e-15,
    "rms_spot_mm": {
     "zemax": 0.004355613624642021,
     "raycrafter": 0.004355613624627134
@@ -236,27 +236,29 @@
     "zemax": 0.208,
     "pixel_um": 0.25,
     "exit_pupil_position_mm": -17.000054660524242,
-    "raycrafter": 0.21009384023396735,
-    "raycrafter_peak": 0.21009384023396693,
+    "raycrafter": 0.20715264492538402,
+    "raycrafter_peak": 0.20715264492538346,
+    "raycrafter_equal_amplitude": 0.21009384023396735,
     "zemax_wavefront_map_strehl": 0.20836150580106905
    },
    "pupil_mapping_residual": 0.002842053519396689,
+   "pupil_density_spread": 1.036584384756459,
    "mtf": {
-    "tangential": 0.00803528093912978,
+    "tangential": 0.0056977954723992155,
     "frequencies_compared": 38,
-    "sagittal": 0.008035280939129794
+    "sagittal": 0.0056977954723992155
    },
    "all_wavelengths_mtf": {
-    "tangential": 0.00803528093912978,
+    "tangential": 0.0056977954723992155,
     "frequencies_compared": 38,
-    "sagittal": 0.008035280939129794
+    "sagittal": 0.0056977954723992155
    }
   },
   {
    "field": 1.5,
    "rays_paired": true,
    "rays_stopped": {
-    "points": 19,
+    "points": 331,
     "zemax": 0,
     "raycrafter": 0,
     "differ": 0,
@@ -269,8 +271,8 @@
    "light_through": {
     "zemax_rays_through": 331,
     "zemax_rays_traced": 331,
-    "raycrafter_pattern_rays_through": 127,
-    "raycrafter_pattern_size": 127,
+    "raycrafter_pattern_rays_through": 331,
+    "raycrafter_pattern_size": 331,
     "raycrafter_pattern_refitted": false,
     "zemax_share": {
      "estimate": 1.0,
@@ -279,12 +281,12 @@
     },
     "raycrafter_vignetting_share": 1.0
    },
-   "rays_compared": 19,
-   "ray_position_worst_difference_mm": 6.311693569372731e-14,
-   "ray_slope_worst_difference": 2.0413773016074613e-14,
+   "rays_compared": 331,
+   "ray_position_worst_difference_mm": 7.978294707660494e-14,
+   "ray_slope_worst_difference": 2.873180132934245e-14,
    "rms_spot_mm": {
     "zemax": 0.17593697516794393,
-    "raycrafter": 0.17593697718515172
+    "raycrafter": 0.17593697718515178
    },
    "zemax_own_rays_rms_spot_mm": 0.17643300579014512,
    "zemax_ray_rings": 10,
@@ -402,6 +404,7 @@
     "declined": "The aberrations are too large for a diffraction calculation: far below the diffraction limit. The spot diagram is the better guide"
    },
    "pupil_mapping_residual": 0.027883398675801547,
+   "pupil_density_spread": 1.2254602421237415,
    "mtf": {
     "declined": "The aberrations at 555 nm are too large for a diffraction MTF: see the spot diagram"
    },

@@ -1,0 +1,84 @@
+{
+  "_how": "Numbers in a design's hand-written text that no analysis file or table cell of the design holds, by design, each with the reason. test_design_prose.py fails for any other such number (it is probably stale) and for an entry that is no longer needed.",
+  "SMOD4.5": {
+    "493": "z of the fold mirror in the layout figure's caption: read off Zemax's file",
+    "168": "y of the focus in the layout figure's caption: read off Zemax's file",
+    "20.6": "footprint 4.5 mm x 250/54 on the axis: arithmetic from the design's beam",
+    "0.4751": "the Zemax file's image semi-diameter (surface data, not an analysis result)",
+    "2026": "OpticStudio's release year in the page's text, a name"
+  },
+  "US005899585_Example01P": {
+    "47.5": "the earlier scan cut's result, quoted as history of why the cut moved (evaluation #72)",
+    "4.1901": "height of Zemax's on-axis marginal ray at surface 1, from Zemax_reference_output surfaces.csv"
+  },
+  "paraxial_excitation_chamber": {
+    "1.52": "the refractive index in the file's name, quoted against the glass's n_d"
+  },
+  "relay_custom_spha": {
+    "0.087": "Zernike 11 of the afocal wavefront in Optiland's analysis, a number of the template's explanation",
+    "14.98": "the ray fan's old error, quoted as history of the fix (raycrafter #212)",
+    "28": "Optiland issue number (list numbering of the issues' headings, not a result)",
+    "29": "Optiland issue number (list numbering of the issues' headings, not a result)",
+    "30": "Optiland issue number (list numbering of the issues' headings, not a result)"
+  },
+  "twinkle_collection": {
+    "22.2": "OpticStudio's version of the authors' older check, a name",
+    "45": "the 45 degree fold mirror, a design parameter",
+    "8.1e-5": "B270's index difference from Zemax's, in the template's issue note (raycrafter #216); the analysis holds 1.1e-4 only"
+  },
+  "twinkle_excitation": {
+    "22.2": "OpticStudio's version of the authors' older check, a name",
+    "45.7": "the chief ray's movement in um per degree of galvo angle, a fit in the template made for the explanation"
+  },
+  "twinkle_tube_lens": {
+    "22.2": "OpticStudio's version of the authors' older check, a name",
+    "32": "the old RMS spot's error (32 %) quoted as history of raycrafter #170"
+  },
+  "asphere_ACL2520U": {
+    "0.31": "pixel size of Zemax's Huygens MTF run, from Zemax's run settings and output",
+    "512": "samples of Zemax's Huygens MTF run, from Zemax's run settings and output",
+    "6.3": "frequency step of Zemax's Huygens MTF run, worked out from its window"
+  },
+  "asphere_Edmund67248": {
+    "124": "window of Zemax's Huygens MTF run, from Zemax's run settings and output",
+    "512": "samples of Zemax's Huygens MTF run, from Zemax's run settings and output",
+    "58": "frequency step of Zemax's Huygens MTF run, worked out from its window",
+    "67248": "the lens's part number"
+  },
+  "asphere_Edmund67248_flipped": {
+    "67248": "the lens's part number"
+  },
+  "clipped_negative_lens": {
+    "19": "the number of rays in the raycrafter #4 spot pattern's rule, a count in RayCrafter, not a result"
+  },
+  "cut_cone_object_point": {
+    "0.032": "the cut cone's NA, a design parameter worked out from the lens rim",
+    "0.70": "the pupil radius the first, 10-ring Zemax run reached: history of the second run",
+    "11.5": "the first, 10-ring Zemax run's spot (um), quoted as history of the second run",
+    "25.4": "the lens's diameter in mm, a design parameter"
+  },
+  "fold_SMOD45": {
+    "0.042": "Strehl of Zemax's Huygens grid for either sign of the reference sphere, from Zemax's run output, not in the comparison JSON",
+    "0.8247": "tan of the ray angle over the pupil radius, from Zemax's own rays (review of round 4)",
+    "183": "window of Zemax's Huygens MTF run, from Zemax's run settings and output",
+    "512": "samples of Zemax's Huygens MTF run, from Zemax's run settings and output"
+  },
+  "fold_clipping_mirror": {
+    "0.0097": "plane-fit residual of Zemax's pupil mapping, from Zemax's run output, not in the comparison JSON"
+  },
+  "fold_periscope_clipping_mirror": {
+    "0.157": "Zemax's Huygens Strehl of fold_clipping_mirror (one mirror), a number of another design"
+  },
+  "objective_at_infinity_AC254-050-A": {
+    "18": "share of rays Zemax stopped before the export wrote ray aiming: history of the earlier run"
+  },
+  "organgrinder_75mm_scan_lens": {
+    "75": "the focal length in the file's name, quoted against Optiland's 73.36 mm",
+    "1e-12": "RayCrafter's chief rays at the image against Optiland's: RayCrafter's load check when the design was added (no Zemax run, so no table holds it); re-checked at the 0190880 pin"
+  },
+  "scan_and_tube_lens_20240508": {
+    "45": "the 45 degree fold mirror, a design parameter",
+    "41.4": "the fold mirror's aperture RayCrafter makes on import (the file gives only a semi-diameter): RayCrafter's load check when the design was added (no Zemax run, so no table holds it); re-checked at the 0190880 pin",
+    "1e-12": "RayCrafter's chief rays at the image against Optiland's: RayCrafter's load check when the design was added (no Zemax run, so no table holds it); re-checked at the 0190880 pin"
+  }
+}

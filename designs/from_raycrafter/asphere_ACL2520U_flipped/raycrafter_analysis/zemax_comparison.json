@@ -1,8 +1,8 @@
 {
  "versions": {
   "optiland": "0.6.3",
-  "raycrafter": "0.0.9.dev117+gf066206be",
-  "raycrafter_commit": "f066206be3a8e84659e472292e7302cff159da4d",
+  "raycrafter": "0.0.9.dev135+g019088097",
+  "raycrafter_commit": "01908809786a4e7c8d274635e5119b12dfd65b12",
   "zospy": "2.2.0",
   "opticstudio": "24.1.3"
  },
@@ -70,7 +70,7 @@
    "field": 0.0,
    "rays_paired": true,
    "rays_stopped": {
-    "points": 127,
+    "points": 469,
     "zemax": 0,
     "raycrafter": 0,
     "differ": 0,
@@ -83,8 +83,8 @@
    "light_through": {
     "zemax_rays_through": 469,
     "zemax_rays_traced": 469,
-    "raycrafter_pattern_rays_through": 127,
-    "raycrafter_pattern_size": 127,
+    "raycrafter_pattern_rays_through": 469,
+    "raycrafter_pattern_size": 469,
     "raycrafter_pattern_refitted": false,
     "zemax_share": {
      "estimate": 1.0,
@@ -93,12 +93,12 @@
     },
     "raycrafter_vignetting_share": 1.0
    },
-   "rays_compared": 127,
-   "ray_position_worst_difference_mm": 1.130466570252318e-14,
-   "ray_slope_worst_difference": 5.495323605393213e-16,
+   "rays_compared": 469,
+   "ray_position_worst_difference_mm": 2.3471603771696437e-08,
+   "ray_slope_worst_difference": 6.804363002006077e-16,
    "rms_spot_mm": {
     "zemax": 0.4043629128781377,
-    "raycrafter": 0.4043629128781393
+    "raycrafter": 0.40436291287813925
    },
    "zemax_own_rays_rms_spot_mm": 0.423225462023784,
    "zemax_ray_rings": 12,
@@ -126,6 +126,7 @@
     "not_run": "Zemax was not asked for a Huygens PSF"
    },
    "pupil_mapping_residual": 0.06432457698172961,
+   "pupil_density_spread": 2.1575040382601793,
    "mtf": {
     "not_run": "Zemax was not asked for an MTF"
    },
@@ -137,7 +138,7 @@
    "field": 1.0,
    "rays_paired": true,
    "rays_stopped": {
-    "points": 127,
+    "points": 469,
     "zemax": 0,
     "raycrafter": 0,
     "differ": 0,
@@ -150,8 +151,8 @@
    "light_through": {
     "zemax_rays_through": 469,
     "zemax_rays_traced": 469,
-    "raycrafter_pattern_rays_through": 127,
-    "raycrafter_pattern_size": 127,
+    "raycrafter_pattern_rays_through": 469,
+    "raycrafter_pattern_size": 469,
     "raycrafter_pattern_refitted": false,
     "zemax_share": {
      "estimate": 1.0,
@@ -160,9 +161,9 @@
     },
     "raycrafter_vignetting_share": 1.0
    },
-   "rays_compared": 127,
-   "ray_position_worst_difference_mm": 1.3118581776438987e-09,
-   "ray_slope_worst_difference": 4.8143156128332976e-12,
+   "rays_compared": 469,
+   "ray_position_worst_difference_mm": 1.0852835893734423e-08,
+   "ray_slope_worst_difference": 1.9391872997376764e-10,
    "rms_spot_mm": {
     "zemax": 0.4044026332134091,
     "raycrafter": 0.4044026330168875
@@ -193,6 +194,7 @@
     "not_run": "Zemax was not asked for a Huygens PSF"
    },
    "pupil_mapping_residual": 0.06730213762353031,
+   "pupil_density_spread": 2.1809006452197526,
    "mtf": {
     "not_run": "Zemax was not asked for an MTF"
    },

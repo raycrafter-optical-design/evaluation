@@ -177,6 +177,17 @@ def pending_designs(parents: list[Path] = DESIGNS) -> list[str]:
     )
 
 
+def designs_without_layouts(parents: list[Path] = DESIGNS) -> list[str]:
+    """The folded designs made in RayCrafter (``fold_*``) that have no ``Zemax_layouts/layouts.json``:
+    ``save_zemax_layouts.py`` is the Zemax step for them, apart from the reference run."""
+    return sorted(
+        path.name
+        for parent in parents
+        for path in parent.glob("fold_*")
+        if path.is_dir() and not (path / "Zemax_layouts" / "layouts.json").exists()
+    )
+
+
 def planned_systems(settings: dict[str, Any]) -> list[str]:
     """The names of the systems the settings ask for, in the order they are done."""
     names = []
@@ -261,6 +272,11 @@ def beam_analyses(sampling: dict[str, Any], field: int) -> list[tuple[str, str, 
         analyses.append(fft_psf_analysis(sampling, one))
     if sampling.get("huygens_mtf"):
         analyses.append(huygens_mtf_analysis(sampling, one, field))
+    if sampling.get("geometric_mtf"):
+        # Zemax's Geometric MTF (a ray-count transform with no diffraction): the method RayCrafter's
+        # MTF is nearest where the spot is many Airy radii (evaluation #86, raycrafter #176).
+        geometric = {**one, "MaximumFrequency": sampling["mtf_max_per_mm"]}
+        analyses.append(("geometric_mtf", "GeometricMtf", geometric))
     if sampling.get("focus_at_each_beam"):
         analyses += focus_analyses(sampling)
     if sampling.get("mtf_diffraction_limit"):
@@ -415,6 +431,18 @@ def list_plan(design_dir: Path, settings: dict[str, Any]) -> None:
         print(
             "  rays at each Paraxial surface: position, direction before and after, and the "
             "optical path to it and through it, for the pupil points of rays_at_image.csv"
+        )
+    if settings.get("extra_fields"):
+        extra = settings["extra_fields"]
+        print(
+            f"  extra fields {', '.join(f'{v:g}' for v in extra['fields_y'])} (not added to the "
+            "file): the numbers and rays of each, as extra_fields.csv and "
+            "rays_at_image_extra_fields.csv"
+        )
+    for entry in settings.get("footprint", []):
+        print(
+            f"  footprint diagram at surface {entry['surface']} ({entry['label']}): Zemax's "
+            "Footprint Diagram text and the rim rays traced to it, in as_exported"
         )
     if settings.get("glass_catalogues_added"):
         print("  glass catalogues added:", ", ".join(settings["glass_catalogues_added"]))

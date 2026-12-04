@@ -11,6 +11,7 @@ from evaluation_tools.pages.diffraction_rows import (
     CUT_BEAM_TEST_DESIGN,
     cut_beam_test_text,
     mtf_row_by_field,
+    mtf_rows_by_field,
     strehl_explanation_html,
     strehl_fails,
     strehl_is_inconsistent,
@@ -226,3 +227,112 @@ def test_the_cut_beam_test_is_quoted_from_its_own_file_and_only_for_its_own_beam
     text = cut_beam_test_text(tmp_path)
     assert all(number in text for number in ("0.240", "0.238", "0.209", "0.211"))
     assert CUT_BEAM_TEST_DESIGN in text and "for that beam" in text
+
+
+def bracket_field(
+    name: str,
+    apart: float,
+    spread: float,
+    outside: float = 0.0,
+    fft: float = 0.07,
+    huygens: float | None = None,
+) -> dict:
+    """A field whose Zemax FFT and Huygens MTFs are ``apart``, with the pupil's ray density
+    varying ``spread`` times, RayCrafter ``fft`` from the FFT MTF, ``huygens`` from the Huygens
+    MTF (the rest of ``apart``, if not given) and ``outside`` the band between them."""
+    return {
+        "field": name,
+        "difference": fft,
+        "huygens_difference": apart - fft if huygens is None else huygens,
+        "fft_vs_huygens": apart,
+        "density_spread": spread,
+        "outside_range": outside,
+        "residual": 0.05,
+    }
+
+
+def test_two_zemax_mtfs_far_apart_by_a_uneven_pupil_density_are_not_comparable_with_numbers():
+    # The SMOD objective's axis after raycrafter #236: methods 0.146 apart, density spread 2.7,
+    # RayCrafter between them.
+    rows = mtf_rows_by_field("MTF, every field", [bracket_field("0 deg", 0.146, 2.7)])
+    assert len(rows) == 1  # nothing left to score
+    (row,) = rows
+    assert row["result"] is None and row["difference"] == "not comparable"
+    for text in ("0 deg", "0.146", "2.70", "0.070", "0.076", "J^-1/2", "fail limit"):
+        assert text in row["note"]
+
+
+def test_the_other_fields_of_the_row_are_still_scored():
+    rows = mtf_rows_by_field(
+        "MTF, every field",
+        [bracket_field("0 deg", 0.146, 2.7), bracket_field("1 deg", 0.001, 1.01, fft=0.0005)],
+    )
+    assert [row["result"] for row in rows] == ["match", None]
+    assert rows[0]["label"] == "MTF, other fields"
+    assert "1 deg" not in rows[1]["note"].split("At each field:")[1]
+
+
+def test_a_row_with_no_field_left_out_is_the_scored_row_unchanged():
+    field = bracket_field("1 deg", 0.001, 1.01, fft=0.0005)
+    (row,) = mtf_rows_by_field("MTF, every field", [field])
+    assert row == mtf_row_by_field("MTF, every field", [field])
+
+
+def test_the_aspheres_at_one_degree_stay_scored_whatever_the_gap_between_zemax_methods():
+    # ACL2520U at 1 deg: methods 0.11 apart but the density spread is 1.2, below what the
+    # weighting needs to explain a gap of 0.04 (tolerances.PUPIL_DENSITY_SPREAD).
+    rows = mtf_rows_by_field("MTF, every field", [bracket_field("1 deg", 0.110, 1.23, fft=0.05)])
+    assert [row["result"] for row in rows] == ["fail"]
+
+
+def test_methods_less_than_twice_the_fail_limit_apart_are_scored_even_at_a_high_spread():
+    # a RayCrafter halfway between them could still be inside the fail limit of both
+    apart = tolerances.MTF_METHODS_APART * 0.9
+    rows = mtf_rows_by_field("MTF, every field", [bracket_field("0 deg", apart, 3.0, fft=0.02)])
+    assert [row["result"] for row in rows] == ["partial"]
+
+
+def test_a_real_error_outside_the_band_of_zemax_curves_is_scored_not_hidden():
+    rows = mtf_rows_by_field(
+        "MTF, every field", [bracket_field("0 deg", 0.146, 2.7, outside=0.3, fft=0.4, huygens=0.5)]
+    )
+    assert [row["result"] for row in rows] == ["fail"]
+
+
+def test_a_missing_number_never_turns_a_field_into_not_comparable():
+    for missing in ("density_spread", "outside_range", "huygens_difference"):
+        field = bracket_field("0 deg", 0.146, 2.7)
+        del field[missing]
+        assert mtf_rows_by_field("MTF, every field", [field])[0]["result"] is not None
+
+
+def test_a_field_whose_strehl_ratio_fails_is_scored_even_between_the_zemax_curves():
+    # A wavefront error can leave RayCrafter's MTF inside a band 0.15 wide; the Strehl ratio of
+    # the same field sees it (fold_SMOD45 at 10 deg: 0.356 against Zemax's 0.308).
+    field = bracket_field("10 deg", 0.146, 2.7) | {"strehl_fails": True}
+    rows = mtf_rows_by_field("MTF, every field", [field])
+    assert [row["result"] for row in rows] == ["fail"]
+    assert (
+        "Strehl ratio does not fail"
+        in mtf_rows_by_field("MTF, every field", [bracket_field("0 deg", 0.146, 2.7)])[0]["note"]
+    )
+
+
+def test_a_strehl_ratio_off_by_more_than_the_match_shows_the_equal_amplitude_number():
+    # asphere_AL2550G at 1 deg with the dev 0190880 pin: the shift from the f066206 pin is the
+    # energy-conserving weighting of raycrafter #236 (0.32273 with every ray equal, as before).
+    fields = [
+        {"zemax": 1.0, "raycrafter": 0.9999992, "raycrafter_equal_amplitude": 0.9999992},
+        {"zemax": 0.327, "raycrafter": 0.320825, "raycrafter_equal_amplitude": 0.322729},
+    ]
+    (row,) = strehl_rows(fields, ["0 deg", "1 deg"], "note")
+    assert row["result"] == "partial"
+    assert "0.3227 at 1 deg (0.0043 from Zemax's 0.327, against 0.0062 as it is)" in row["note"]
+    assert "0 deg" not in row["note"]  # a field that matches is not listed
+    assert "scores RayCrafter as it is" in row["note"]
+
+
+def test_a_matching_strehl_row_has_no_equal_amplitude_note():
+    fields = [{"zemax": 0.5, "raycrafter": 0.501, "raycrafter_equal_amplitude": 0.5}]
+    (row,) = strehl_rows(fields, ["0 deg"], "note")
+    assert row["result"] == "match" and row["note"] == "note"

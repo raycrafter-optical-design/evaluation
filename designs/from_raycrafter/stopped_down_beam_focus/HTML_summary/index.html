@@ -30,7 +30,7 @@
   <h1>Stopped-down beam: autofocus: RayCrafter (dev) against Zemax</h1>
   <p class="lede">A beam cut to a tenth of its width, once sent by RayCrafter's autofocus to 1 mm behind the lens. Run again, autofocus now agrees with Zemax (150 mm). The size of the light agrees to within 0.8 %; it was 2.5 to 3 % small until RayCrafter searched the edge of the opening more finely (raycrafter #197).</p>
   <div class="meta">
-    <span>RayCrafter dev <b>f066206b</b></span>
+    <span>RayCrafter dev <b>01908809</b></span>
     <span>Zemax <b>24.1.3</b></span>
     <span>λ <b>0.555 µm</b></span>
     <span>Zemax run <b>2026-12-03</b></span>
@@ -49,7 +49,7 @@
 <section id="verdict">
   <h2>RayCrafter against Zemax</h2>
   <div class="callout warn"><strong class="h">This is RayCrafter's development branch</strong>
-  <p>RayCrafter at commit <a href="https://github.com/raycrafter-optical-design/raycrafter/commit/f066206be3a8e84659e472292e7302cff159da4d">f066206b</a> of
+  <p>RayCrafter at commit <a href="https://github.com/raycrafter-optical-design/raycrafter/commit/01908809786a4e7c8d274635e5119b12dfd65b12">01908809</a> of
   <code>dev</code>, not the release on PyPI. The <code>.zmx</code> was exported at
   <a href="https://github.com/raycrafter-optical-design/raycrafter/commit/d5d3377b40443593cb14b1a34265eae860570e5e">d5d3377b</a>.</p></div>
   <p>RayCrafter opens the project itself; Zemax (OpticStudio
@@ -67,9 +67,9 @@
     <tr><td><a class="row-link" href="#lens-data">Surfaces: curvatures and conics</a><span class="src">Curvature in 1/mm</span></td><td class="num">0</td><td class="num">1e−12 / 1e−09</td><td><span class="chip ok">Match</span></td></tr>
     <tr><td><a class="row-link" href="#numbers">Focal length</a></td><td class="num">0 %</td><td class="num">0.0001 / 0.1 %</td><td><span class="chip ok">Match</span></td></tr>
     <tr><td><a class="row-link" href="#fig-spots">Share of the pupil&#x27;s rays that get through the apertures</a><span class="src">RayCrafter&#x27;s vignetting analysis 1.00 %; Zemax&#x27;s rays allow 1.00 to 1.21 %</span></td><td class="num">0.0025 % points</td><td class="num">0.5 / 2 % points</td><td><span class="chip ok">Match</span></td></tr>
-    <tr><td><a class="row-link" href="#fig-spots">Radius of the light at the image</a><span class="src">Zemax 0.1, RayCrafter 0.099551. Zemax: 331 of 30301 rays get through. RayCrafter: 127 rays of a pattern fitted to the opening</span></td><td class="num">0.4495 %</td><td class="num">1 / 2 %</td><td><span class="chip ok">Match</span></td></tr>
-    <tr><td><a class="row-link" href="#fig-spots">RMS spot radius</a><span class="src">Zemax 0.070945, RayCrafter 0.070393. Zemax: 331 of 30301 rays get through. RayCrafter: 127 rays of a pattern fitted to the opening</span></td><td class="num">0.7786 %</td><td class="num">1 / 2 %</td><td><span class="chip ok">Match</span></td></tr>
-    <tr><td><a class="row-link" href="#fig-spots">Divergence behind the lens</a><span class="src">Zemax 7094.3, RayCrafter 7039.1. Zemax: 331 of 30301 rays get through. RayCrafter: 127 rays of a pattern fitted to the opening</span></td><td class="num">0.7785 %</td><td class="num">1 / 2 %</td><td><span class="chip ok">Match</span></td></tr>
+    <tr><td><a class="row-link" href="#fig-spots">Radius of the light at the image</a><span class="src">Zemax 0.1, RayCrafter 0.099551. Zemax: 331 of 30301 rays get through. RayCrafter: 331 rays of a pattern fitted to the opening</span></td><td class="num">0.4495 %</td><td class="num">1 / 2 %</td><td><span class="chip ok">Match</span></td></tr>
+    <tr><td><a class="row-link" href="#fig-spots">RMS spot radius</a><span class="src">Zemax 0.070945, RayCrafter 0.070393. Zemax: 331 of 30301 rays get through. RayCrafter: 331 rays of a pattern fitted to the opening</span></td><td class="num">0.7786 %</td><td class="num">1 / 2 %</td><td><span class="chip ok">Match</span></td></tr>
+    <tr><td><a class="row-link" href="#fig-spots">Divergence behind the lens</a><span class="src">Zemax 7094.3, RayCrafter 7039.1. Zemax: 331 of 30301 rays get through. RayCrafter: 331 rays of a pattern fitted to the opening</span></td><td class="num">0.7785 %</td><td class="num">1 / 2 %</td><td><span class="chip ok">Match</span></td></tr>
     <tr><td><a class="row-link" href="#fig-layout">Autofocus: where the image plane goes</a><span class="src">Zemax 150, RayCrafter 150. Zemax: where the RMS spot of its rays is smallest</span></td><td class="num">0 mm</td><td class="num">0.0001 / 0.001 mm</td><td><span class="chip ok">Match</span></td></tr>
   </tbody></table></div>
   </details>
@@ -84,6 +84,7 @@
   paired.</p>
   <figure id="fig-spots" class="wide"><div class="plate"><img src="../raycrafter_analysis/figs/spots.png" alt="Spot diagrams about the chief ray: Zemax&#x27;s rays (red dots) and RayCrafter&#x27;s (blue dots)."></div><figcaption>Spot diagrams about the chief ray: Zemax&#x27;s rays (red dots) and RayCrafter&#x27;s (blue dots).</figcaption></figure>
 </section>
+
 
 
 <section id="numbers">

@@ -86,6 +86,7 @@ from evaluation_tools.from_zemax.duplicate_fields import (  # noqa: E402
     distinct_field_numbers,
     skipped_duplicates,
 )
+from evaluation_tools.from_zemax.zemax_footprint import trace_footprints  # noqa: E402
 from evaluation_tools.from_zemax.zemax_glass import (  # noqa: E402
     ignored_surfaces,
     write_glass_indices,
@@ -109,6 +110,7 @@ from evaluation_tools.from_zemax.zemax_settings import (  # noqa: E402
     angle_label,
     beam_analyses,
     chosen_configurations,
+    designs_without_layouts,
     field_analyses,
     find_design,
     list_plan,
@@ -850,6 +852,37 @@ def trace_sagittal_fans(run: Run, name: str, system: dict[str, Any], points: int
     run.attempt(relative, lambda: run.write_csv(relative, rays))
 
 
+def trace_extra_fields(run: Run, name: str, system: dict[str, Any], heights: list[float]) -> None:
+    """The numbers and rays at field heights that are not fields of the file, in the file's own
+    field unit and along y: ``extra_fields.csv`` and ``rays_at_image_extra_fields.csv``.
+
+    The field is the normalised ``Hy`` of Zemax's own ray trace, so none is added to the file and
+    the file's fields, and every other output, stay as they are.
+    """
+    unit = FIELD_UNITS[system["field_type"]]
+    largest = max(math.hypot(f["x"], f["y"]) for f in system["fields"]) or 1.0
+    numbers: list[dict[str, Any]] = []
+    rays: list[dict[str, Any]] = []
+    for number, height in enumerate(heights, start=1):
+        hy = height / largest
+        label = {"extra_field": number, f"field_x_{unit}": 0.0, f"field_y_{unit}": height}
+        row = run.attempt(
+            f"{name} extra field {height:g} numbers", lambda hy=hy: beam_numbers(run, 0.0, hy)
+        )
+        if row:
+            numbers.append({**label, **row})
+        traced = run.attempt(
+            f"{name} extra field {height:g} rays",
+            lambda hy=hy: trace_pupil(run, 0.0, hy, "Image"),
+        )
+        rays += [{**label, **ray} for ray in traced or []]
+    run.attempt(f"{name} extra fields", lambda: run.write_csv(f"{name}/extra_fields.csv", numbers))
+    run.attempt(
+        f"{name} extra field rays",
+        lambda: run.write_csv(f"{name}/rays_at_image_extra_fields.csv", rays),
+    )
+
+
 def trace_paraxial_surfaces(run: Run, name: str, system: dict[str, Any]) -> None:
     """The rays of every field at each Paraxial surface (the pupil grid of ``rays_at_image.csv``),
     with the direction before and after the surface and the optical path to it and through it:
@@ -893,6 +926,10 @@ def do_fields(run: Run, name: str, system: dict[str, Any]) -> None:
         trace_sagittal_fans(run, name, system, fan_points)
     if run.settings["sampling"].get("rays_at_paraxial_surface"):
         trace_paraxial_surfaces(run, name, system)
+    if name in ("as_exported", "own_fields") and run.settings.get("extra_fields"):
+        trace_extra_fields(run, name, system, run.settings["extra_fields"]["fields_y"])
+    if name == "as_exported" and run.settings.get("footprint"):
+        trace_footprints(run, name, normalised_fields(system), unit)
 
     largest = max(abs(row[f"field_y_{unit}"]) for row in numbers)
     if largest > 0:  # otherwise there is only the axis, and nothing to scan
@@ -1119,6 +1156,12 @@ def main() -> int:
             parser.error("--pending takes no design names and no --overwrite")
         options.designs = pending_designs()
         options.overwrite = True  # a pending design may have an older run: set aside, not replaced
+        layouts = designs_without_layouts()
+        if layouts:
+            print(
+                "Also, the layout pictures (not part of the reference run), in this folder: "
+                f"uv run save_zemax_layouts.py {' '.join(layouts)}"
+            )
         if not options.designs:
             LOG.info("Every design has been run.")
             return 0

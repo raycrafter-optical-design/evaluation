@@ -60,6 +60,10 @@ evaluation_tools/
   refraction.py            undoing a refraction: a ray's direction before a surface, from Zemax's after it
   build_summary.py         builds every page, the landing page and the redirects
   scoreboard.py            prints the landing page's counts and every row that does not match
+  prose_check.py           checks a design's hand-written text against its numbers (a number no table or
+                           analysis file holds; a closed issue called open); run by tests/test_unit/test_design_prose.py,
+                           with its exceptions (each with a reason) in tests/test_unit/prose_number_exceptions.json
+  mtf_plot.py              Zemax's FFT and Huygens MTF curves over RayCrafter's MTF plot
   reference_guard.py       pre-commit hook: Zemax reference output is only ever added to
   from_zemax/              designs made in Zemax:
     load_system.py           Zemax file to Optiland, with the local Optiland patches
@@ -73,6 +77,7 @@ evaluation_tools/
     zemax_glass.py           that run's glass index tables and ignored surfaces
     zemax_windows.py         that run's analysis windows and the files they become
     zemax_rays.py            that run's ray traces and numbers of one field or configuration
+    zemax_footprint.py       that run's Footprint Diagram text and rim rays at the surfaces a design names
     save_zemax_layouts.py    pictures of Zemax's 3D layout, by a person on the Zemax PC
     zemax_reference.py       reads that run
     huygens_trust.py         whether a Huygens MTF's grid (window, frequency step) is fine enough to score (#86)
@@ -96,14 +101,17 @@ evaluation_tools/
     opd_probe.py             RayCrafter's per-ray phase against Zemax's OPD in its two Paraxial OPD
                              modes: the ideal-lens probe (raycrafter #217)
     mtf_cutoff.py            where Zemax's MTF ends, if its table shows it
+    footprint_comparison.py  RayCrafter's Bench.footprint_diagram against Zemax's Footprint Diagram (raycrafter #238)
     overlays.py              units and axis limits of Zemax's points on RayCrafter's plots
   pages/                   comparison.py (verdicts from tolerances), zemax_run.py (verdict rows
                            against our own Zemax run), zemax_run_cases.py (rows only some
                            designs have), zemax_run_page.py (those rows as tables, with the
                            plots, as a page's block), rows.py, tolerances.py, bespoke_page.py, generic_page.py,
-                           diffraction_rows.py (MTF rows against Zemax's Huygens MTF where its pupil mapping is uneven, #86;
+                           diffraction_rows.py (MTF rows against Zemax's Huygens MTF where its pupil mapping is uneven, #86,
+                           and "not comparable" where Zemax's two MTF methods weight the pupil differently;
                            Strehl rows where its Huygens PSF disagrees with its wavefront map, #84),
                            opd_probe_rows.py (the ideal-lens probe's rows),
+                           footprint_section.py (the footprint diagram's rows and figures),
                            raycrafter_curved.py (RayCrafter failing on a curved image),
                            raycrafter_page.py, raycrafter_sections.py, cut_beam_rows.py,
                            row_links.py (each verdict row's label links to the plot or table it comes from),

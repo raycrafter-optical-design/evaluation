@@ -23,5 +23,15 @@
   "huygens_image_delta_um": 4.0,
   "mtf_max_per_mm": 13.0,
   "focus_range_mm": 30.0
- }
+ },
+ "footprint": [
+  {
+   "surface": 5,
+   "label": "first tube lens, front, the stop",
+   "raycrafter": {
+    "element": 1,
+    "surface": 0
+   }
+  }
+ ]
 }

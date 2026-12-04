@@ -1,0 +1,85 @@
+"""The Zemax steps added for the run-6 list (raycrafter #176): extra fields, the Geometric MTF,
+bigger Huygens MTF pupils, and the layouts of folded designs that have none."""
+
+import json
+
+import pytest
+
+from evaluation_tools.from_zemax import make_zemax_reference as reference
+from evaluation_tools.from_zemax import zemax_settings
+from evaluation_tools.from_zemax.zemax_settings import beam_analyses
+
+SAMPLING = {
+    "fft_pupil": "S_64x64",
+    "wavefront_map": "S_64x64",
+    "huygens_pupil": "S_64x64",
+    "huygens_image": "S_64x64",
+    "huygens_image_delta_um": 1.0,
+    "mtf_max_per_mm": 100.0,
+}
+
+
+def test_the_geometric_mtf_is_asked_for_only_when_the_settings_say_so():
+    names = [analysis[0] for analysis in beam_analyses(SAMPLING, 2)]
+    assert "geometric_mtf" not in names
+    asked = [analysis for analysis in beam_analyses({**SAMPLING, "geometric_mtf": True}, 2)]
+    (geometric,) = [analysis for analysis in asked if analysis[0] == "geometric_mtf"]
+    assert geometric[1] == "GeometricMtf"
+    assert geometric[2] == {"Field": 2, "Wavelength": 1, "MaximumFrequency": 100.0}
+
+
+def test_a_larger_huygens_mtf_pupil_keeps_the_pixel_of_the_mtfs_nyquist():
+    sampling = {**SAMPLING, "huygens_mtf": True, "huygens_mtf_pupil": "S_512x512"}
+    pupil, image, delta = zemax_settings.huygens_mtf_grid(sampling, 1)
+    assert (pupil, image, delta) == ("S_512x512", "S_64x64", 5.0)
+
+
+class FakeRun:
+    """What ``trace_extra_fields`` needs of a run: a log, a writer and the ray trace."""
+
+    def __init__(self):
+        self.written = {}
+        self.failed = []
+
+    def attempt(self, step, function):
+        return function()
+
+    def write_csv(self, relative, rows):
+        self.written[relative] = rows
+
+
+def test_extra_fields_are_traced_at_normalised_heights_without_adding_fields(monkeypatch):
+    traced_at = []
+
+    def fake_trace(run, hx, hy, surface, wavelength=None, pupil=None, opd_mode=None):
+        traced_at.append((hx, hy))
+        return [{"px": 0.0, "py": 0.0, "X": 0.0, "Y": hy}]
+
+    monkeypatch.setattr(reference, "trace_pupil", fake_trace)
+    monkeypatch.setattr(reference, "beam_numbers", lambda run, hx, hy: {"hy": hy})
+    system = {"field_type": "RealImageHeight", "fields": [{"x": 0, "y": 0}, {"x": 0, "y": 21.6}]}
+    run = FakeRun()
+
+    reference.trace_extra_fields(run, "own_fields", system, [10.8, 21.0])
+
+    assert traced_at == [(0.0, 0.5), (0.0, pytest.approx(21.0 / 21.6))]
+    numbers = run.written["own_fields/extra_fields.csv"]
+    assert [row["field_y_mm"] for row in numbers] == [10.8, 21.0]
+    assert numbers[0]["extra_field"] == 1 and numbers[0]["hy"] == 0.5
+    rays = run.written["own_fields/rays_at_image_extra_fields.csv"]
+    assert len(rays) == 2 and rays[1]["extra_field"] == 2
+
+
+def test_the_plan_names_the_extra_fields(capsys):
+    design = zemax_settings.find_design("keplerian_telescope_no_eye")
+    zemax_settings.list_plan(design, zemax_settings.load_settings(design))
+    assert "extra fields 0.75, 1.2" in capsys.readouterr().out
+
+
+def test_folded_designs_without_layouts_are_the_ones_listed(tmp_path):
+    for name, has in (("fold_a", True), ("fold_b", False), ("not_folded", False)):
+        folder = tmp_path / name
+        (folder / "Zemax_layouts").mkdir(parents=True)
+        if has:
+            (folder / "Zemax_layouts" / "layouts.json").write_text(json.dumps({}))
+    assert zemax_settings.designs_without_layouts([tmp_path]) == ["fold_b"]

@@ -459,3 +459,28 @@ def test_no_comparison_with_the_map_where_zemax_made_none(tmp_path):
     missing = tmp_path / "a.csv"
 
     assert compare_raycrafter.rms_wavefront_against_map(psf_bench(1.0), 0, missing) == {}
+
+
+def test_a_scan_is_cut_at_the_first_angle_where_either_program_stops_rays():
+    angles = np.linspace(0.0, 20.0, 11)
+    transmitted = np.array([1, 1, 1, 1, 1, 1, 0.99, 0.9, 0.5, 0.1, 0.0])  # clipped from 12 deg
+
+    class Bench:
+        def vignetting(self, index, max_angle_deg, points):
+            return SimpleNamespace(angles_deg=angles, transmitted=transmitted)
+
+    first = compare_raycrafter.first_angle_with_stopped_rays
+    # RayCrafter stops rays at 12 deg, Zemax's own listed rays only at 16 deg (a detailed field)
+    assert first({16.0: 16.0}, Bench(), 0, 20.0, 11) == 12.0
+    # Zemax's own rays at a detailed field are stopped sooner than RayCrafter's analysis shows
+    assert first({8.0: 8.0}, Bench(), 0, 20.0, 11) == 8.0
+    assert compare_raycrafter.first_stopped_deg_found_by({16.0: 16.0}, 12.0) == "raycrafter"
+    assert compare_raycrafter.first_stopped_deg_found_by({8.0: 8.0}, 8.0) == "zemax"
+
+
+def test_a_scan_nobody_stops_rays_in_is_not_cut():
+    class Bench:
+        def vignetting(self, index, max_angle_deg, points):
+            return SimpleNamespace(angles_deg=np.arange(3.0), transmitted=np.ones(3))
+
+    assert compare_raycrafter.first_angle_with_stopped_rays({}, Bench(), 0, 2.0, 3) is None

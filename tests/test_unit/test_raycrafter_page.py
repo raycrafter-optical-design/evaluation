@@ -5,10 +5,8 @@ import pytest
 
 from evaluation_tools.designs import FROM_RAYCRAFTER, FROM_ZEMAX
 from evaluation_tools.from_raycrafter.compare_zemax import (
-    hexapolar_index,
     project_surfaces,
     rays_on_image,
-    shared_rays,
 )
 from evaluation_tools.pages.landing import glance_row_html
 from evaluation_tools.pages.raycrafter_page import (
@@ -16,30 +14,6 @@ from evaluation_tools.pages.raycrafter_page import (
     relative_percent,
     verdict_rows,
 )
-
-
-def hexapolar_points(rings: int) -> np.ndarray:
-    """Pupil points of a hexapolar grid, centre first, each ring from +x counter-clockwise."""
-    points = [(0.0, 0.0)]
-    for ring in range(1, rings + 1):
-        angles = 2 * np.pi * np.arange(6 * ring) / (6 * ring)
-        points += [(ring / rings * np.cos(a), ring / rings * np.sin(a)) for a in angles]
-    return np.array(points)
-
-
-def test_paired_rays_are_at_the_same_pupil_point():
-    ours, theirs = hexapolar_points(6), hexapolar_points(10)
-    pairs = shared_rays(6, 10)
-    assert len(pairs) == 1 + 6 + 12  # centre, every 60° at radius 0.5 and every 30° at 1
-    for mine, their in pairs:
-        assert ours[mine] == pytest.approx(theirs[their], abs=1e-12)
-
-
-def test_hexapolar_index_counts_the_rings_before():
-    assert hexapolar_index(0, 0) == 0
-    assert hexapolar_index(1, 0) == 1
-    assert hexapolar_index(2, 0) == 7
-    assert hexapolar_index(3, 5) == 19 + 5
 
 
 def test_rays_ending_on_the_exit_pupil_are_carried_to_the_image():

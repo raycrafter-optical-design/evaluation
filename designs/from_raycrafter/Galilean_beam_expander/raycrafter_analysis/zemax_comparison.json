@@ -1,8 +1,8 @@
 {
  "versions": {
   "optiland": "0.6.3",
-  "raycrafter": "0.0.9.dev117+gf066206be",
-  "raycrafter_commit": "f066206be3a8e84659e472292e7302cff159da4d",
+  "raycrafter": "0.0.9.dev135+g019088097",
+  "raycrafter_commit": "01908809786a4e7c8d274635e5119b12dfd65b12",
   "zospy": "2.2.0",
   "opticstudio": "24.1.3"
  },
@@ -97,7 +97,7 @@
    "field": 0.0,
    "rays_paired": true,
    "rays_stopped": {
-    "points": 19,
+    "points": 331,
     "zemax": 0,
     "raycrafter": 0,
     "differ": 0,
@@ -110,8 +110,8 @@
    "light_through": {
     "zemax_rays_through": 331,
     "zemax_rays_traced": 331,
-    "raycrafter_pattern_rays_through": 127,
-    "raycrafter_pattern_size": 127,
+    "raycrafter_pattern_rays_through": 331,
+    "raycrafter_pattern_size": 331,
     "raycrafter_pattern_refitted": false,
     "zemax_share": {
      "estimate": 1.0,
@@ -120,18 +120,20 @@
     },
     "raycrafter_vignetting_share": 1.0
    },
-   "rays_compared": 19,
-   "ray_position_worst_difference_mm": 3.552713678800501e-15,
-   "ray_slope_worst_difference": 1.2143911455757958e-17,
+   "rays_compared": 331,
+   "ray_position_worst_difference_mm": 6.951095629092365e-15,
+   "ray_slope_worst_difference": 1.609388137763222e-17,
    "divergence_urad": {
     "zemax": 2.3448561942761112,
     "raycrafter": 2.3448561942707733
    },
    "strehl": {
     "zemax": 0.999,
-    "raycrafter": 0.9992335816455237
+    "raycrafter": 0.9992335814911661,
+    "raycrafter_equal_amplitude": 0.9992335816455237
    },
    "pupil_mapping_residual": 1.0480785231943723,
+   "pupil_density_spread": 74.05672882535342,
    "mtf": {
     "declined": "No MTF: the output is collimated"
    },

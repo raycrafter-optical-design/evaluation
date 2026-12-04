@@ -30,9 +30,9 @@
 <header class="top">
   <p class="eyebrow">RayCrafter (dev) vs Zemax</p>
   <h1>Achromat focusing into water: RayCrafter (dev) against Zemax</h1>
-  <p class="lede">A Thorlabs AC254-050-A with water from its back face to the image, under a collimated 10 mm beam at 550 nm.</p>
+  <p class="lede">A Thorlabs AC254-050-A focusing into water, exported by RayCrafter and traced by Zemax. Zemax's model-glass formula is RayCrafter's since <a href="https://github.com/raycrafter-optical-design/raycrafter/issues/240">raycrafter #240</a>, so dispersion is not what is left. What is left comes from one number: the export writes water as a model glass of n_d 1.33 and V_d 55.8, and Zemax's index of it at the design's wavelength is 1.3346798 where RayCrafter's is 1.3346833, 3.52e-06 apart (<a href="https://github.com/raycrafter-optical-design/raycrafter/issues/241">raycrafter #241</a>, open). That is the Partial of the index row, and it moves the rays by 1.4e-05 mm and their slopes by 2.3e-07, over the Match limits and far under the Partial ones.</p>
   <div class="meta">
-    <span>RayCrafter dev <b>f066206b</b></span>
+    <span>RayCrafter dev <b>01908809</b></span>
     <span>Zemax <b>24.1.3</b></span>
     <span>λ <b>0.55 µm</b></span>
     <span>Zemax run <b>2026-12-03</b></span>
@@ -57,7 +57,7 @@
 <section id="verdict">
   <h2>RayCrafter against Zemax</h2>
   <div class="callout warn"><strong class="h">This is RayCrafter's development branch</strong>
-  <p>RayCrafter at commit <a href="https://github.com/raycrafter-optical-design/raycrafter/commit/f066206be3a8e84659e472292e7302cff159da4d">f066206b</a> of
+  <p>RayCrafter at commit <a href="https://github.com/raycrafter-optical-design/raycrafter/commit/01908809786a4e7c8d274635e5119b12dfd65b12">01908809</a> of
   <code>dev</code>, not the release on PyPI. The <code>.zmx</code> was exported at
   <a href="https://github.com/raycrafter-optical-design/raycrafter/commit/d5d3377b40443593cb14b1a34265eae860570e5e">d5d3377b</a>.</p></div>
   <p>RayCrafter opens the project itself; Zemax (OpticStudio
@@ -70,7 +70,7 @@
   <thead><tr><th>Quantity</th><th class="num">Largest difference from Zemax</th><th class="num">Match / partial within</th><th>Result</th></tr></thead>
   <tbody>
     <tr><td><a class="row-link" href="#lens-data">Refractive index of each glass</a><span class="src">1.33,55.8, N-BAF10, SF10. Different data: 1.33,55.8 (Zemax 1.3346798, RayCrafter 1.3346833)</span></td><td class="num">3.52e−06</td><td class="num">1e−06 / 0.0001</td><td><span class="chip warn">Partial</span></td></tr>
-    <tr><td><a class="row-link" href="#fig-ray_differences">Rays at the image, ray by ray: position</a><span class="src">The rays that both programs trace and get through: 19 at 0</span></td><td class="num">1.4e−05 mm</td><td class="num">1e−06 / 0.001 mm</td><td><span class="chip warn">Partial</span></td></tr>
+    <tr><td><a class="row-link" href="#fig-ray_differences">Rays at the image, ray by ray: position</a><span class="src">The rays that both programs trace and get through: 1261 at 0</span></td><td class="num">1.4e−05 mm</td><td class="num">1e−06 / 0.001 mm</td><td><span class="chip warn">Partial</span></td></tr>
     <tr><td><a class="row-link" href="#fig-ray_differences">Rays at the image, ray by ray: slope</a><span class="src">dx/dz and dy/dz</span></td><td class="num">2.29e−07</td><td class="num">1e−08 / 1e−05</td><td><span class="chip warn">Partial</span></td></tr>
     <tr><td><a class="row-link" href="#fig-ray_differences">Ray fans, tangential and sagittal</a></td><td class="num">1.4e−05 mm</td><td class="num">1e−06 / 0.001 mm</td><td><span class="chip warn">Partial</span></td></tr>
   </tbody></table></div>
@@ -82,7 +82,7 @@
     <tr><td><a class="row-link" href="#lens-data">Surfaces: thicknesses, gaps and semi-diameters</a><span class="src">The project file against the lens data Zemax holds</span></td><td class="num">0 mm</td><td class="num">1e−09 / 1e−06 mm</td><td><span class="chip ok">Match</span></td></tr>
     <tr><td><a class="row-link" href="#lens-data">Surfaces: curvatures and conics</a><span class="src">Curvature in 1/mm</span></td><td class="num">0</td><td class="num">1e−12 / 1e−09</td><td><span class="chip ok">Match</span></td></tr>
     <tr><td><a class="row-link" href="#lens-data">Refractive index of each glass</a><span class="src">1.33,55.8, N-BAF10, SF10. Different data: 1.33,55.8 (Zemax 1.3346798, RayCrafter 1.3346833)</span></td><td class="num">3.52e−06</td><td class="num">1e−06 / 0.0001</td><td><span class="chip warn">Partial</span></td></tr>
-    <tr><td><a class="row-link" href="#fig-ray_differences">Rays at the image, ray by ray: position</a><span class="src">The rays that both programs trace and get through: 19 at 0</span></td><td class="num">1.4e−05 mm</td><td class="num">1e−06 / 0.001 mm</td><td><span class="chip warn">Partial</span></td></tr>
+    <tr><td><a class="row-link" href="#fig-ray_differences">Rays at the image, ray by ray: position</a><span class="src">The rays that both programs trace and get through: 1261 at 0</span></td><td class="num">1.4e−05 mm</td><td class="num">1e−06 / 0.001 mm</td><td><span class="chip warn">Partial</span></td></tr>
     <tr><td><a class="row-link" href="#fig-ray_differences">Rays at the image, ray by ray: slope</a><span class="src">dx/dz and dy/dz</span></td><td class="num">2.29e−07</td><td class="num">1e−08 / 1e−05</td><td><span class="chip warn">Partial</span></td></tr>
     <tr><td><a class="row-link" href="#fig-spots">Share of the pupil&#x27;s rays that get through the apertures</a><span class="src">RayCrafter&#x27;s vignetting analysis against the range that Zemax&#x27;s rings of rays allow: at 0, RayCrafter 100.0 %, Zemax 100.0 to 100.0 % (1261 of 1261 rays through)</span></td><td class="num">0 % points</td><td class="num">0.5 / 2 % points</td><td><span class="chip ok">Match</span></td></tr>
     <tr><td><a class="row-link" href="#fig-ray_differences">Chief ray at the image, every field</a></td><td class="num">0 mm</td><td class="num">1e−06 / 0.001 mm</td><td><span class="chip ok">Match</span></td></tr>
@@ -91,10 +91,10 @@
     <tr><td><a class="row-link" href="#fig-ray_differences">Ray fans, tangential and sagittal</a></td><td class="num">1.4e−05 mm</td><td class="num">1e−06 / 0.001 mm</td><td><span class="chip warn">Partial</span></td></tr>
     <tr><td><a class="row-link" href="#fig-spots">RMS spot against focus, every field</a><span class="src">Where the two ranges overlap</span></td><td class="num">0.04095 % of the largest</td><td class="num">0.1 / 2 % of the largest</td><td><span class="chip ok">Match</span></td></tr>
     <tr><td><a class="row-link" href="#numbers">RMS wavefront, every field</a></td><td class="num">0.000273 waves</td><td class="num">0.001 / 0.01 waves, or 1 % of Zemax&#x27;s if larger, to fail</td><td><span class="chip ok">Match</span></td></tr>
-    <tr><td><a class="row-link" href="#numbers">Strehl ratio, every field</a><span class="src">RayCrafter&#x27;s Strehl ratio on the pixel grid of Zemax&#x27;s Huygens PSF, as Zemax reads its own (its largest pixel); Zemax&#x27;s prints three decimals.</span></td><td class="num">0.000324</td><td class="num">0.005 / 0.02</td><td><span class="chip ok">Match</span></td></tr>
-    <tr><td><a class="row-link" href="#fig-mtf_field_1">MTF (one wavelength), every field</a><span class="src">At RayCrafter&#x27;s own frequencies.</span></td><td class="num">0.001266</td><td class="num">0.005 / 0.02</td><td><span class="chip ok">Match</span></td></tr>
+    <tr><td><a class="row-link" href="#numbers">Strehl ratio, every field</a><span class="src">RayCrafter&#x27;s Strehl ratio on the pixel grid of Zemax&#x27;s Huygens PSF, as Zemax reads its own (its largest pixel); Zemax&#x27;s prints three decimals.</span></td><td class="num">0.000329</td><td class="num">0.005 / 0.02</td><td><span class="chip ok">Match</span></td></tr>
+    <tr><td><a class="row-link" href="#fig-mtf_field_1">MTF (one wavelength), every field</a><span class="src">At RayCrafter&#x27;s own frequencies.</span></td><td class="num">0.001437</td><td class="num">0.005 / 0.02</td><td><span class="chip ok">Match</span></td></tr>
     <tr><td><a class="row-link" href="#fig-mtf_field_1">MTF (one wavelength), cutoff frequency, every field</a><span class="src">Of the fields where Zemax&#x27;s table reaches beyond the cutoff. Cycles/mm, RayCrafter then Zemax: 345 and 343</span></td><td class="num">0.7285 %</td><td class="num">2 / 5 %</td><td><span class="chip ok">Match</span></td></tr>
-    <tr><td><a class="row-link" href="#fig-colour_mtf_field_1">MTF (all wavelengths), every field</a><span class="src">At RayCrafter&#x27;s own frequencies.</span></td><td class="num">0.001266</td><td class="num">0.005 / 0.02</td><td><span class="chip ok">Match</span></td></tr>
+    <tr><td><a class="row-link" href="#fig-colour_mtf_field_1">MTF (all wavelengths), every field</a><span class="src">At RayCrafter&#x27;s own frequencies.</span></td><td class="num">0.001437</td><td class="num">0.005 / 0.02</td><td><span class="chip ok">Match</span></td></tr>
     <tr><td><a class="row-link" href="#fig-colour_mtf_field_1">MTF (all wavelengths), cutoff frequency, every field</a><span class="src">Of the fields where Zemax&#x27;s table reaches beyond the cutoff. Cycles/mm, RayCrafter then Zemax: 345 and 343</span></td><td class="num">0.7285 %</td><td class="num">2 / 5 %</td><td><span class="chip ok">Match</span></td></tr>
   </tbody></table></div>
   </details>
@@ -121,6 +121,7 @@
   <figure id="fig-colour_mtf_field_1"><div class="plate"><img src="../raycrafter_analysis/figs/colour_mtf_field_1.png" alt="MTF (all wavelengths) at 0°."></div><figcaption>MTF (all wavelengths) at 0°.</figcaption></figure>
   </div>
 </section>
+
 
 <section id="numbers">
   <h2>The numbers behind the rows</h2>

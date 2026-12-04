@@ -80,3 +80,7 @@ the Huygens image ask Zemax for its own range: their units change when the image
 - **Coatings and transmission:** the export has no coatings.
 - **Flat-image and field-sweep versions** (as for the designs made in Zemax): the image is already
   flat, and the file has its own fields.
+
+## Footprint diagram ([raycrafter #238](https://github.com/raycrafter-optical-design/raycrafter/issues/238))
+
+Zemax's Footprint Diagram (all fields, the primary wavelength) at surface 8, the front of the tube lens (element 2), as `as_exported/footprint_surface_8.txt` (Ray X and Y Min and Max, Max Radius), and the rays round the rim of each field's pupil traced to it (`footprint_rim_rays_surface_8.csv`, the same 121 pupil points as RayCrafter's `Bench.footprint_diagram`). The scanned beams (0, 2.5, 5 degrees) pivot at the scanner and walk across the tube lens by about 14 mm: the footprint shows whether the scan stays inside the lens, the main thing a 4f scan system has to do. Tests `Bench.footprint_diagram`. Only the surfaces named in `zemax_analyses.json` (`footprint`) are done; a fold mirror cannot be (RayCrafter's footprint declines a tilted face), nor can a design whose cut beam is compared ray by ray (`cut_beam`).
