@@ -1,6 +1,6 @@
 # Zemax reference output: 4f_scan_system
 
-Written by `evaluation_tools/from_zemax/make_zemax_reference.py` from `4f_scan_system.zmx` with OpticStudio 24.1.3 on 2026-12-03. Ground truth: do not edit. What each analysis is for is in `../zemax_analyses.md`.
+Written by `evaluation_tools/from_zemax/make_zemax_reference.py` from `4f_scan_system.zmx` with OpticStudio 24.1.3 on 2026-12-04. Ground truth: do not edit. What each analysis is for is in `../zemax_analyses.md`.
 
 Text files are Zemax's own, as UTF-8 and without the folder of the file. `_curves.csv` and `_grid.csv` are the same plots in full precision. Lengths are in mm unless the column says otherwise; `opd` is in waves; `ErrorCode` and `vignetteCode` are 0 for a ray that gets through.
 
@@ -50,6 +50,8 @@ Steps that failed: 0. Warnings: 0 (see `run.json`).
 | `as_exported/field_curvature_distortion_f_theta_curves.csv` |
 | `as_exported/field_scan.csv` |
 | `as_exported/fields.csv` |
+| `as_exported/footprint_rim_rays_surface_8.csv` |
+| `as_exported/footprint_surface_8.txt` |
 | `as_exported/grid_distortion.txt` |
 | `as_exported/prescription.txt` |
 | `as_exported/rays_at_image.csv` |

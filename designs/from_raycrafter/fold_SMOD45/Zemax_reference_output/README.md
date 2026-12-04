@@ -84,6 +84,8 @@ Steps that failed: 0. Warnings: 0 (see `run.json`).
 | `as_exported/field_curvature_distortion_f_theta_curves.csv` |
 | `as_exported/field_scan.csv` |
 | `as_exported/fields.csv` |
+| `as_exported/footprint_rim_rays_surface_18.csv` |
+| `as_exported/footprint_surface_18.txt` |
 | `as_exported/grid_distortion.txt` |
 | `as_exported/prescription.txt` |
 | `as_exported/rays_at_image.csv` |

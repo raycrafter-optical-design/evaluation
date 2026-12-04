@@ -1,0 +1,18 @@
+RMS Spot Radius vs. Field
+
+File : fold_SMOD45.zmx
+Title: 
+Date : 04/12/2026
+
+
+RMS units are in µm.
+Reference: Centroid.
+Field units are in degrees.
+Field is oriented along the +y direction.
+
+       Field	   0.8500
+     0.00000	   0.1531 
+     2.50000	   0.2241 
+     5.00000	   0.4406 
+     7.50000	   0.8102 
+    10.00000	   1.3458 

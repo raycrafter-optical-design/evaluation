@@ -1,0 +1,52 @@
+{
+ "zmx": "fold_periscope_clipping_mirror.zmx",
+ "zmx_sha256": "f8483bd6d4015e115471c38fe82f50ea7fcf7fe42daa7b9d43ac732a0d0c7f0b",
+ "versions": {
+  "zospy": "2.2.0",
+  "opticstudio": "24.1.3"
+ },
+ "views_rotation_deg": {
+  "view_x0_y0": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "view_x0_y90": [
+   0.0,
+   90.0,
+   0.0
+  ],
+  "view_x90_y0": [
+   90.0,
+   0.0,
+   0.0
+  ],
+  "view_oblique": [
+   30.0,
+   -45.0,
+   0.0
+  ]
+ },
+ "mirrors": [
+  {
+   "surface": 5,
+   "semi_diameter_mm": 25.0,
+   "aperture_type": "CircularAperture",
+   "MinimumRadius": 0.0,
+   "MaximumRadius": 25.0
+  },
+  {
+   "surface": 8,
+   "semi_diameter_mm": 14.142135623730951,
+   "aperture_type": "EllipticalAperture",
+   "XHalfWidth": 10.0,
+   "YHalfWidth": 14.142135623730951
+  }
+ ],
+ "views_saved": [
+  "view_x0_y0",
+  "view_x0_y90",
+  "view_x90_y0",
+  "view_oblique"
+ ]
+}

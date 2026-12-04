@@ -1,0 +1,65 @@
+{
+ "design": "scan_and_tube_lens_20240508",
+ "zmx": "20240508_scan_and_tube_lens.ZMX",
+ "zmx_sha256": "55273d22c16a2883ca4fd734079b5d6ff1bb921dc1e5f37e0ba3834b26836c3f",
+ "date": "2026-12-04",
+ "time": "14:21",
+ "versions": {
+  "zospy": "2.2.0",
+  "opticstudio": "24.1.3"
+ },
+ "settings": {
+  "zmx": "20240508_scan_and_tube_lens.ZMX",
+  "own_fields": {
+   "field_type": "Angle",
+   "fields_y": [
+    0,
+    1,
+    2,
+    3,
+    6
+   ]
+  },
+  "index_wavelengths_um": [
+   0.8,
+   0.95,
+   1.0,
+   1.04
+  ],
+  "sampling": {
+   "ray_rings": 10,
+   "fft_pupil": "S_256x256",
+   "wavefront_map": "S_64x64",
+   "huygens_pupil": "S_256x256",
+   "huygens_image": "S_128x128",
+   "huygens_image_delta_um": 0.25,
+   "mtf_max_per_mm": 1500.0,
+   "huygens_mtf": true,
+   "huygens_mtf_pupil": "S_1024x1024",
+   "huygens_mtf_image": "S_1024x1024",
+   "focus_range_mm": 0.01
+  }
+ },
+ "failed_steps": [],
+ "warnings": [],
+ "duplicate_fields_skipped": [
+  {
+   "field": 6,
+   "x": 0.0,
+   "y": 0.0,
+   "same_as": 1
+  },
+  {
+   "field": 7,
+   "x": 0.0,
+   "y": 0.0,
+   "same_as": 1
+  },
+  {
+   "field": 8,
+   "x": 0.0,
+   "y": 0.0,
+   "same_as": 1
+  }
+ ]
+}

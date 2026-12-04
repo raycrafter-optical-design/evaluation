@@ -1,6 +1,6 @@
 # Zemax reference output: keplerian_telescope_no_eye
 
-Written by `evaluation_tools/from_zemax/make_zemax_reference.py` from `keplerian_telescope_no_eye.zmx` with OpticStudio 24.1.3 on 2026-12-03. Ground truth: do not edit. What each analysis is for is in `../zemax_analyses.md`.
+Written by `evaluation_tools/from_zemax/make_zemax_reference.py` from `keplerian_telescope_no_eye.zmx` with OpticStudio 24.1.3 on 2026-12-04. Ground truth: do not edit. What each analysis is for is in `../zemax_analyses.md`.
 
 Text files are Zemax's own, as UTF-8 and without the folder of the file. `_curves.csv` and `_grid.csv` are the same plots in full precision. Lengths are in mm unless the column says otherwise; `opd` is in waves; `ErrorCode` and `vignetteCode` are 0 for a ray that gets through.
 
@@ -8,6 +8,7 @@ Steps that failed: 0. Warnings: 0 (see `run.json`).
 
 | File |
 |---|
+| `as_exported/extra_fields.csv` |
 | `as_exported/field_+0_deg/fft_mtf.txt` |
 | `as_exported/field_+0_deg/fft_mtf_curves.csv` |
 | `as_exported/field_+0_deg/huygens_psf.txt` |
@@ -38,9 +39,12 @@ Steps that failed: 0. Warnings: 0 (see `run.json`).
 | `as_exported/field_curvature_distortion_f_theta_curves.csv` |
 | `as_exported/field_scan.csv` |
 | `as_exported/fields.csv` |
+| `as_exported/footprint_rim_rays_surface_4.csv` |
+| `as_exported/footprint_surface_4.txt` |
 | `as_exported/grid_distortion.txt` |
 | `as_exported/prescription.txt` |
 | `as_exported/rays_at_image.csv` |
+| `as_exported/rays_at_image_extra_fields.csv` |
 | `as_exported/rms_spot_vs_field.txt` |
 | `as_exported/rms_spot_vs_field_curves.csv` |
 | `as_exported/rms_spot_vs_focus.txt` |
