@@ -87,3 +87,31 @@ def test_missing_f_number_fails():
 def test_row_without_f_number_is_scored_as_before():
     result = first_order_row("Focal length", {"effective_focal_length_mm": ([50.04], [50.0])})
     assert result["result"] == "partial"
+
+
+def test_one_missing_point_still_shows_the_difference_at_the_others():
+    nan = float("nan")
+    wavefront = wavefront_row("w", [1.001, nan, 2.0], [1.0, 1.0, 2.0])
+    spot = spot_row("spot", [1.01, nan, 2.0], [1.0, 1.0, 2.0])
+
+    assert wavefront["result"] == "fail"
+    assert wavefront["difference"].startswith("0.001 waves at the other points")
+    assert "none at 1 of 3" in wavefront["difference"]
+    assert spot["result"] == "fail"
+    assert spot["difference"].startswith("1 % at the other points")
+    assert "no number at 1 of 3 points" in spot["note"]
+
+
+def test_a_row_with_no_number_at_any_point_is_still_none():
+    nan = float("nan")
+
+    assert wavefront_row("w", [nan, nan], [1.0, 1.0])["difference"] == "none waves"
+    assert spot_row("spot", [nan], [1.0])["difference"] == "none %"
+
+
+def test_a_point_zemax_has_no_number_for_is_not_a_missing_point():
+    nan = float("nan")
+    result = wavefront_row("w", [1.0, 5.0], [1.0, nan])
+
+    assert result["result"] == "match"
+    assert "other points" not in result["difference"]

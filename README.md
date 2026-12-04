@@ -60,6 +60,9 @@ evaluation_tools/
   refraction.py            undoing a refraction: a ray's direction before a surface, from Zemax's after it
   build_summary.py         builds every page, the landing page and the redirects
   scoreboard.py            prints the landing page's counts and every row that does not match
+  prose_check.py           checks a design's hand-written text against its numbers (a number no table or
+                           analysis file holds; a closed issue called open); run by tests/test_unit/test_design_prose.py,
+                           with its exceptions (each with a reason) in tests/test_unit/prose_number_exceptions.json
   reference_guard.py       pre-commit hook: Zemax reference output is only ever added to
   from_zemax/              designs made in Zemax:
     load_system.py           Zemax file to Optiland, with the local Optiland patches

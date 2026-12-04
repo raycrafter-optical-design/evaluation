@@ -10,6 +10,10 @@ treat a missing value the same way:
   tolerance. A tool that gives nothing at some fields must not score a match on the others.
 - With nothing left to compare at all, the result is NaN as well.
 
+A row that fails for that reason still shows the largest difference at the points where both
+programs have a number (``rows.with_missing_points``), so that one missing point does not hide
+the others.
+
 A row may pass ``skip_missing=True`` only where the tool rightly gives no number, e.g. at a field
 where no light gets through; its note on the page must then say that such fields are left out.
 
@@ -88,6 +92,13 @@ def paired_values(
     if tool_missing or ours_array.size == 0:
         return None
     return ours_array, theirs_array
+
+
+def missing_in_tool(ours: object, theirs: object) -> tuple[int, int]:
+    """How many of the points Zemax has a number for the tool has none for, and how many points
+    Zemax has: ``(missing, compared)``."""
+    ours_array, theirs_array, _ = _paired(ours, theirs, False)
+    return int((~np.isfinite(ours_array)).sum()), int(ours_array.size)
 
 
 def worst_absolute(ours: object, theirs: object, skip_missing: bool = False) -> float:

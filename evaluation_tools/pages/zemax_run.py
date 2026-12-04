@@ -55,10 +55,16 @@ ZEMAX_COUNTS_STOPPED_RAYS_GENERAL = (
 )
 ZEMAX_COUNTS_STOPPED_RAYS = (
     "Zemax's RMS operand counts the rays its apertures stop as well; RayCrafter's counts the "
-    "light that gets through (evaluation #72). From the first field where Zemax stops rays "
-    "({first:.4g} deg) the scan is left out, and the fields are compared with Zemax's own "
-    "{quantity}: {fields}"
+    "light that gets through (evaluation #72). From the first angle where either program stops "
+    "rays ({first:.4g} deg, by {found_by}) the scan is left out, and the fields are compared "
+    "with Zemax's own {quantity}: {fields}"
 )
+SCAN_CUT_WITHOUT_FIELDS = (
+    "From the first angle where either program stops rays ({first:.4g} deg, by {found_by}) the "
+    "scan is left out: Zemax's RMS operand counts the rays its apertures stop as well, and "
+    "RayCrafter's counts the light that gets through (evaluation #72)"
+)
+FOUND_BY = {"zemax": "Zemax's own rays", "raycrafter": "RayCrafter's vignetting analysis"}
 SPOT_OF_OWN_RAYS = (
     "traced rays that get through (rays_at_image.csv), RayCrafter's launched at the same pupil "
     "points (raycrafter #231); not its Spot Diagram, which is cut by the image surface's opening "
@@ -638,8 +644,12 @@ def with_stopped_fields(
     """
     ours, theirs = joined(scans, "raycrafter"), joined(scans, "zemax")
     stopped = [field for field in sweep["fields"] if "with_apertures" in field]
+    found_by = FOUND_BY[sweep.get("first_angle_with_stopped_rays_found_by", "zemax")]
     if not stopped:
-        return ours, theirs, ""
+        if "first_angle_with_stopped_rays_deg" not in sweep:
+            return ours, theirs, ""
+        first = sweep["first_angle_with_stopped_rays_deg"]
+        return ours, theirs, SCAN_CUT_WITHOUT_FIELDS.format(first=first, found_by=found_by)
     unit = sweep["field_unit"]
     named = [f"{field[f'field_{unit}']:g}" for field in stopped]
     pairs = [field["with_apertures"][key] for field in stopped if key in field["with_apertures"]]
@@ -654,6 +664,7 @@ def with_stopped_fields(
     )
     note = ZEMAX_COUNTS_STOPPED_RAYS.format(
         first=sweep["first_angle_with_stopped_rays_deg"],
+        found_by=found_by,
         quantity=quantity,
         fields=f"{', '.join(named)} {unit}",
     )

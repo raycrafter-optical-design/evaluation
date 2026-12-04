@@ -15,9 +15,9 @@
  "viewer": false,
  "not_working": [
   {
-   "what": "RayCrafter: RMS spot off axis.",
-   "detail": "Its chief rays and tangential ray fan agree with Zemax's to about 6 µm, and only 2 % of the fan's pupil differs in which rays get through, but its RMS spot is about half of Zemax's off axis (12.9 against 29.9 µm at 16 degrees, 22.7 against 45.7 µm at 23, from Zemax's spot diagrams).",
-   "cause": "Not located: the fan agrees, so the difference is across the pupil (the sagittal rays, or the shape of the vignetted pupil). <a href=\"https://github.com/raycrafter-optical-design/raycrafter/issues/204\">raycrafter #204</a>.",
+   "what": "RayCrafter: small differences left (every row Partial).",
+   "detail": "RMS spot against field up to 1.6 % from Zemax's (0.30 µm; 41.3 µm in both at 23 degrees), RMS wavefront up to 0.006 waves, chief rays and tangential ray fan about 0.03 µm, no pupil point with a ray in one program only.",
+   "cause": "Not located; they are at the level of rounding in the two programs' own rays. The RMS spot was about half of Zemax's off axis before <a href=\"https://github.com/raycrafter-optical-design/raycrafter/issues/204\">raycrafter #204</a> aimed at the file's entrance pupil.",
    "issue": ""
   },
   {

@@ -413,13 +413,20 @@ def compare_fields(bench: Bench, design_dir: Path, system: str | None = None) ->
                 ).tolist(),
             }
         result["other_wavelengths"].append(entry)
-    if stopped_at_deg and scanned:
-        first_stopped_deg = min(stopped_at_deg.values())
+    first_stopped_deg = None
+    if scanned:
+        first_stopped_deg = first_angle_with_stopped_rays(
+            stopped_at_deg, bench, indices[0], largest, points
+        )
+    if first_stopped_deg is not None:
         for scan_result in [result, *result["other_wavelengths"]]:
             for key in ("rms_spot_mm", "rms_wavefront_waves"):
                 if key in scan_result:
                     leave_out_stopped(scan_result[key], scan_angles, first_stopped_deg)
         result["first_angle_with_stopped_rays_deg"] = first_stopped_deg
+        result["first_angle_with_stopped_rays_found_by"] = first_stopped_deg_found_by(
+            stopped_at_deg, first_stopped_deg
+        )
 
     if (folder / "field_curvature_distortion_f_tan_curves.csv").exists():
         f_tan = zemax.curves(folder / "field_curvature_distortion_f_tan_curves.csv")
@@ -554,6 +561,35 @@ def rms_wavefront_against_map(bench: Bench, index: int, map_path: Path) -> dict:
         "zemax": zemax.wavefront_map_rms_waves(map_path),
         "raycrafter": math.nan if ours is None else float(ours),
     }
+
+
+def first_angle_with_stopped_rays(
+    stopped_at_deg: dict[float, float], bench: Bench, index: int, largest_deg: float, points: int
+) -> float | None:
+    """The smallest angle (deg) at which either program stops rays; None if neither does.
+
+    Zemax's RMS operands count the rays its apertures stop (evaluation #72), so a scan is only
+    like for like below that angle. Zemax's own rays are listed at its detailed fields only
+    (``stopped_at_deg``), which can lie well beyond the angle where vignetting starts
+    (US005899585: 28.5 deg against about 18 to 20 deg, where the scan's spot was 47.5 % off).
+    RayCrafter's vignetting analysis of the same apertures is therefore also used, on the scan's
+    own grid: the first angle where it transmits less than all the light launched.
+    """
+    candidates = list(stopped_at_deg.values())
+    swept = bench.vignetting(index, max_angle_deg=largest_deg, points=points)
+    transmitted = np.asarray(swept.transmitted, dtype=float)
+    angles_deg = np.asarray(swept.angles_deg, dtype=float)
+    clipped = np.flatnonzero(transmitted < 1 - 1e-6)
+    if clipped.size:
+        candidates.append(float(angles_deg[clipped[0]]))
+    return min(candidates) if candidates else None
+
+
+def first_stopped_deg_found_by(stopped_at_deg: dict[float, float], first_deg: float) -> str:
+    """Which program's rays set ``first_angle_with_stopped_rays_deg``: Zemax's own rays at a
+    detailed field, or RayCrafter's vignetting analysis (the smaller angle)."""
+    zemax_first = min(stopped_at_deg.values()) if stopped_at_deg else math.inf
+    return "zemax" if math.isclose(zemax_first, first_deg) else "raycrafter"
 
 
 def leave_out_stopped(scan: dict, scan_angles: np.ndarray, first_stopped_deg: float) -> None:
