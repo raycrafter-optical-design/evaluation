@@ -495,7 +495,7 @@ def compare_fields(bench: Bench, design_dir: Path, system: str | None = None) ->
                     bench.polychromatic_mtf(index), theirs
                 )
             if (details / "huygens_mtf_curves.csv").exists():
-                # Zemax's Huygens MTF makes no assumption about the pupil mapping (#86).
+                # Zemax's Huygens MTF follows the rays' directions, not a linear mapping (#86).
                 huygens = zemax.curves(details / "huygens_mtf_curves.csv")
                 entry["huygens_mtf_worst_difference"] = compare_mtf(bench.mtf(index), huygens)
                 entry["zemax_fft_vs_huygens_mtf"] = zemax.fft_huygens_difference(theirs, huygens)
