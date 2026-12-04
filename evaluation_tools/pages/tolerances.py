@@ -219,8 +219,10 @@ PUPIL_MAPPING_UNEVEN = 0.005
 # and conservation of energy gives J^-1/2, which RayCrafter's MTF now follows (raycrafter #236).
 # A correct RayCrafter therefore lies between the two Zemax curves, and where they are far apart
 # no Zemax curve is a reference. The row is "not comparable" (shown with all three curves and the
-# numbers, not scored) at a field where BOTH of these hold, and RayCrafter lies between the two
-# Zemax curves (within MTF.partial of the band they span: outside it is scored as any difference):
+# numbers, not scored) at a field where BOTH of these hold, RayCrafter lies between the two
+# Zemax curves (within MTF.partial of the band they span: outside it is scored as any difference),
+# and the field's Strehl ratio does not fail (``diffraction_rows.strehl_fails``: the band can be
+# 0.15 wide, so a wavefront error could leave RayCrafter's MTF inside it; the Strehl ratio sees it):
 #  * MTF_METHODS_APART: Zemax's two MTFs differ by more than twice the MTF fail limit. A
 #    RayCrafter halfway between them (the energy weighting is the geometric mean) is then outside
 #    the limit of both, so a Fail against either says nothing about RayCrafter. Below it a

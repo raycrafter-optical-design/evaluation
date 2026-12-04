@@ -98,8 +98,11 @@ NOT_COMPARABLE_NOTE = (
     "two. The rule: the two Zemax MTFs differ by more than {apart:g} (twice the fail limit, so "
     "that a RayCrafter halfway between them is outside the limit of both) and the pupil's ray "
     "density, from Zemax's own rays, varies by more than {spread:g} times (below that the "
-    "weighting cannot account for a gap of {apart:g}), and RayCrafter lies between the two curves "
-    "(outside them it is scored). All three curves are in the MTF plots. At each field: {fields_text}"
+    "weighting cannot account for a gap of {apart:g}), RayCrafter lies between the two curves "
+    "or within the fail limit of them (outside that it is scored), and the field's Strehl ratio "
+    "does not fail (a wavefront that differs is scored: an error that kept RayCrafter's MTF "
+    "between two curves this far apart would show there). All three curves are in the MTF "
+    "plots. At each field: {fields_text}"
 )
 FIELD_NOT_COMPARABLE_TEXT = (
     "{field}: Zemax's FFT and Huygens MTFs differ by {apart:.3f}; ray density varies "
@@ -238,6 +241,9 @@ def weights_the_pupil_differently(entry: dict) -> bool:
     """Whether Zemax's two MTF methods at a field weight the pupil so differently that neither is
     a reference, and RayCrafter's MTF lies between them (``tolerances.MTF_METHODS_APART``,
     ``tolerances.PUPIL_DENSITY_SPREAD``). False where a number is missing: the field is scored.
+    False too where the field's Strehl ratio fails (``strehl_fails``), as for the #86 rule: the
+    band between the two curves can be 0.15 wide, and a wavefront error that left RayCrafter's
+    MTF inside it is seen in the Strehl ratio.
 
     Parameters
     ----------
@@ -253,6 +259,7 @@ def weights_the_pupil_differently(entry: dict) -> bool:
         entry["fft_vs_huygens"] > tolerances.MTF_METHODS_APART
         and entry["density_spread"] > tolerances.PUPIL_DENSITY_SPREAD
         and entry["outside_range"] <= tolerances.MTF.partial
+        and not entry.get("strehl_fails", False)
     )
 
 
@@ -379,22 +386,20 @@ def strehl_rows(
         if i not in inconsistent and "raycrafter" in entry and "zemax" in entry
     ]
     if comparable:
-        rows.append(
-            row(
-                "Strehl ratio, "
-                + (
-                    "fields where Zemax's Huygens PSF is consistent"
-                    if inconsistent
-                    else "every field"
-                ),
-                worst_absolute(
-                    [entry["raycrafter"] for entry in comparable],
-                    [entry["zemax"] for entry in comparable],
-                ),
-                tolerances.STREHL,
-                note,
-            )
+        verdict = row(
+            "Strehl ratio, "
+            + ("fields where Zemax's Huygens PSF is consistent" if inconsistent else "every field"),
+            worst_absolute(
+                [entry["raycrafter"] for entry in comparable],
+                [entry["zemax"] for entry in comparable],
+            ),
+            tolerances.STREHL,
+            note,
         )
+        weighting = equal_amplitude_note(strehl_by_field, field_names, inconsistent)
+        if verdict["result"] != "match" and weighting:
+            verdict["note"] = ". ".join(part for part in (note.rstrip("."), weighting) if part)
+        rows.append(verdict)
     declined = [entry["declined"] for entry in strehl_by_field if "declined" in entry]
     if declined_fails and declined:
         rows.append(
@@ -429,6 +434,37 @@ def strehl_rows(
             }
         )
     return rows
+
+
+# RayCrafter's PSF conserves energy (raycrafter #236); Zemax's Huygens PSF gives every ray the same
+# amplitude. The number with RayCrafter's rays weighted as Zemax's are is shown, never scored.
+EQUAL_AMPLITUDE_NOTE = (
+    "RayCrafter's PSF weights each ray by sqrt(J), J being how far its part of the pupil spreads "
+    "over direction cosine, so that energy is conserved (raycrafter #236); Zemax's Huygens PSF "
+    "gives every ray the same amplitude. With every ray at the same amplitude RayCrafter's "
+    "Strehl ratio is {fields}. The row scores RayCrafter as it is"
+)
+
+
+def equal_amplitude_note(
+    strehl_by_field: list[dict], field_names: list[str], left_out: list[int]
+) -> str:
+    """The Strehl ratio RayCrafter gives with its rays weighted as Zemax's Huygens PSF weights
+    them (``raycrafter_equal_amplitude``, from ``strehl_evidence.equal_amplitude_rays``), with its
+    difference from Zemax's, at each scored field that is not a Match; empty if there is none."""
+    shown = []
+    for i, entry in enumerate(strehl_by_field):
+        equal = entry.get("raycrafter_equal_amplitude")
+        if i in left_out or equal is None or "raycrafter" not in entry or "zemax" not in entry:
+            continue
+        if status_of(abs(entry["raycrafter"] - entry["zemax"]), tolerances.STREHL) == "match":
+            continue
+        shown.append(
+            f"{equal:.4f} at {field_names[i]} ({abs(equal - entry['zemax']):.4f} from Zemax's "
+            f"{entry['zemax']:.3f}, against {abs(entry['raycrafter'] - entry['zemax']):.4f} "
+            "as it is)"
+        )
+    return EQUAL_AMPLITUDE_NOTE.format(fields="; ".join(shown)) if shown else ""
 
 
 def _number(value: float | None, decimals: int = 3) -> str:

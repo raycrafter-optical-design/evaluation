@@ -304,3 +304,35 @@ def test_a_missing_number_never_turns_a_field_into_not_comparable():
         field = bracket_field("0 deg", 0.146, 2.7)
         del field[missing]
         assert mtf_rows_by_field("MTF, every field", [field])[0]["result"] is not None
+
+
+def test_a_field_whose_strehl_ratio_fails_is_scored_even_between_the_zemax_curves():
+    # A wavefront error can leave RayCrafter's MTF inside a band 0.15 wide; the Strehl ratio of
+    # the same field sees it (fold_SMOD45 at 10 deg: 0.356 against Zemax's 0.308).
+    field = bracket_field("10 deg", 0.146, 2.7) | {"strehl_fails": True}
+    rows = mtf_rows_by_field("MTF, every field", [field])
+    assert [row["result"] for row in rows] == ["fail"]
+    assert (
+        "Strehl ratio does not fail"
+        in mtf_rows_by_field("MTF, every field", [bracket_field("0 deg", 0.146, 2.7)])[0]["note"]
+    )
+
+
+def test_a_strehl_ratio_off_by_more_than_the_match_shows_the_equal_amplitude_number():
+    # asphere_AL2550G at 1 deg with the dev 0190880 pin: the shift from the f066206 pin is the
+    # energy-conserving weighting of raycrafter #236 (0.32273 with every ray equal, as before).
+    fields = [
+        {"zemax": 1.0, "raycrafter": 0.9999992, "raycrafter_equal_amplitude": 0.9999992},
+        {"zemax": 0.327, "raycrafter": 0.320825, "raycrafter_equal_amplitude": 0.322729},
+    ]
+    (row,) = strehl_rows(fields, ["0 deg", "1 deg"], "note")
+    assert row["result"] == "partial"
+    assert "0.3227 at 1 deg (0.0043 from Zemax's 0.327, against 0.0062 as it is)" in row["note"]
+    assert "0 deg" not in row["note"]  # a field that matches is not listed
+    assert "scores RayCrafter as it is" in row["note"]
+
+
+def test_a_matching_strehl_row_has_no_equal_amplitude_note():
+    fields = [{"zemax": 0.5, "raycrafter": 0.501, "raycrafter_equal_amplitude": 0.5}]
+    (row,) = strehl_rows(fields, ["0 deg"], "note")
+    assert row["result"] == "match" and row["note"] == "note"

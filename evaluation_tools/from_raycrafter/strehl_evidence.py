@@ -49,6 +49,25 @@ def reversed_reference_sphere() -> Iterator[None]:
         wavefront._exit_pupil_to_image_mm = original
 
 
+@contextmanager
+def equal_amplitude_rays() -> Iterator[None]:
+    """Make RayCrafter's PSF give every ray the same amplitude, as Zemax's Huygens PSF does.
+
+    Since raycrafter #236 RayCrafter weights each ray's wave in the PSF sum by sqrt(J), J being
+    how far its cell of the pupil spreads over direction cosine, so that energy is conserved
+    (``raycrafter.core.pupil_density.psf_weight_factor``). Zemax's Huygens PSF sums every ray
+    with the same amplitude (review of round 4). This sets that one factor to 1 for the duration
+    of the ``with`` block, so the sum is otherwise RayCrafter's own: the number it gives is
+    evidence of what the weighting accounts for, never a verdict.
+    """
+    original = wavefront.psf_weight_factor
+    wavefront.psf_weight_factor = lambda jacobian, cosine_n: np.ones_like(jacobian)
+    try:
+        yield
+    finally:
+        wavefront.psf_weight_factor = original
+
+
 def centred(grid: np.ndarray, shape: tuple[int, int]) -> np.ndarray:
     """The middle ``shape`` of a bigger grid, about the pixel of the chief ray (index ``N // 2``,
     as in RayCrafter's grid and in Zemax's, whatever its size)."""
@@ -95,8 +114,10 @@ def strehl_on_zemax_grid(
     dict
         ``zemax`` (its printed Huygens Strehl ratio), ``raycrafter`` (the largest pixel of
         RayCrafter's PSF on Zemax's grid), ``raycrafter_peak`` (RayCrafter's own peak),
-        ``pixel_um``, ``exit_pupil_position_mm``, and, where RayCrafter's PSF and Zemax's grid are
-        both there, ``grid_difference_as_is`` and ``grid_difference_reversed`` (the sign test) with
+        ``raycrafter_equal_amplitude`` (the like-for-like number with every ray at the same
+        amplitude, as Zemax's Huygens PSF sums them: ``equal_amplitude_rays``), ``pixel_um``,
+        ``exit_pupil_position_mm``, and, where RayCrafter's PSF and Zemax's grid are both there,
+        ``grid_difference_as_is`` and ``grid_difference_reversed`` (the sign test) with
         ``raycrafter_on_grid_reversed``. Where Zemax made them, at either sign of its exit pupil
         position: ``zemax_wavefront_map_strehl`` and ``zemax_fft_psf_peak``.
         ``same_wavefront_map_elsewhere`` (positive exit pupil position only) lists other designs' fields with
@@ -119,6 +140,11 @@ def strehl_on_zemax_grid(
         # what RayCrafter's grid shows: RayCrafter's own peak is the like-for-like number.
         result["raycrafter"] = result["raycrafter_peak"]
         result["raycrafter_grid_too_small"] = True
+    with equal_amplitude_rays():
+        equal = bench.psf(index, pixel_um=result["pixel_um"])
+    result["raycrafter_equal_amplitude"] = float(
+        equal.strehl if result.get("raycrafter_grid_too_small") else equal.strehl_on_grid
+    )
     if exit_pupil_mm is None or exit_pupil_mm <= 0:
         # Where Zemax's sphere has the sign of its own map, its Huygens PSF is compared; the
         # map's and the FFT PSF's Strehl ratios are kept as evidence about a cut beam (#198).

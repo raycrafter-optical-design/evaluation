@@ -60,7 +60,10 @@ from evaluation_tools.from_raycrafter.spot_convergence import (
     fine_rms_spot,
     rms_spot_at_pupil_points,
 )
-from evaluation_tools.from_raycrafter.strehl_evidence import strehl_on_zemax_grid
+from evaluation_tools.from_raycrafter.strehl_evidence import (
+    equal_amplitude_rays,
+    strehl_on_zemax_grid,
+)
 from evaluation_tools.from_zemax import zemax_reference as zemax
 from evaluation_tools.from_zemax.compare_optiland import area_weighted_rms, hexapolar_weights
 from evaluation_tools.from_zemax.huygens_trust import huygens_mtf_untrusted_reason
@@ -707,7 +710,13 @@ class Comparison:
         ours = float(sweep.strehl[0][-1 if angle_deg else 0])
         if not np.isfinite(ours):
             return declined(sweep.notes[-1]) | {"zemax": theirs}
-        return {"zemax": theirs, "raycrafter": ours}
+        with equal_amplitude_rays():  # as Zemax's Huygens PSF sums them: evidence only
+            equal = self.bench.wavefront_vs_field(0, max_angle_deg=largest, points=2)
+        return {
+            "zemax": theirs,
+            "raycrafter": ours,
+            "raycrafter_equal_amplitude": float(equal.strehl[0][-1 if angle_deg else 0]),
+        }
 
     def mtf(self, ours: Any, theirs: dict) -> dict[str, Any]:
         """Worst difference of an MTF at RayCrafter's frequencies, as far as Zemax's go."""
