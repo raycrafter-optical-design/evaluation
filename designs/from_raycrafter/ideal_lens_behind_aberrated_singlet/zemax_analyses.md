@@ -2,8 +2,10 @@
 
 What Zemax is asked for and why. The settings are in `zemax_analyses.json`. A person runs
 `evaluation_tools/from_zemax/make_zemax_reference.py` (`RUN_ZEMAX.md` beside it), which writes
-`Zemax_reference_output/`. Run on 2026-12-03 (the first run); **run again** with `rays_at_paraxial_surface` (A7 below) for
-[raycrafter #233](https://github.com/raycrafter-optical-design/raycrafter/issues/233).
+`Zemax_reference_output/`. Run on 2026-12-03 and **again on 2026-12-04** (Zemax run 5) with `rays_at_paraxial_surface` (A7 below), which
+wrote `rays_at_paraxial_surface_3.csv` for both systems: 4921 rays at each of the three fields, no error
+codes, `opd_at_surface` present. It is data for
+[raycrafter #233](https://github.com/raycrafter-optical-design/raycrafter/issues/233); nothing is scored from it here.
 **Design added** for the probe asked for in
 [raycrafter #217](https://github.com/raycrafter-optical-design/raycrafter/issues/217).
 

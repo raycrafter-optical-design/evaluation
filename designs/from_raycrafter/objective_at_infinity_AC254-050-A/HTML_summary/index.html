@@ -32,7 +32,7 @@
   <h1>AC254-050-A as an objective at infinity: RayCrafter (dev) against Zemax</h1>
   <p class="lede">A Thorlabs AC254-050-A turned to work as an objective, exported by RayCrafter and traced by Zemax. Since RayCrafter d5d3377 the export writes ray aiming (raycrafter #204), so Zemax fills the stop as RayCrafter does: every ray gets through in both programs, where Zemax stopped 18 % of its rays before. Ray by ray the two now agree to 0.08 µm in position and 1.3e-7 in slope at every field (Partial), consistent with RayCrafter aiming on purpose: it aims its outermost rays 2e-5 of the stop's radius inside the rim (0.08 µm at this stop's 4 mm radius) so that none is blocked there.</p>
   <div class="meta">
-    <span>RayCrafter dev <b>a2f0adf6</b></span>
+    <span>RayCrafter dev <b>f066206b</b></span>
     <span>Zemax <b>24.1.3</b></span>
     <span>λ <b>0.555 µm</b></span>
     <span>Zemax run <b>2026-12-03</b></span>
@@ -57,7 +57,7 @@
 <section id="verdict">
   <h2>RayCrafter against Zemax</h2>
   <div class="callout warn"><strong class="h">This is RayCrafter's development branch</strong>
-  <p>RayCrafter at commit <a href="https://github.com/raycrafter-optical-design/raycrafter/commit/a2f0adf694492fb1fff9a64bca20e7673909de97">a2f0adf6</a> of
+  <p>RayCrafter at commit <a href="https://github.com/raycrafter-optical-design/raycrafter/commit/f066206be3a8e84659e472292e7302cff159da4d">f066206b</a> of
   <code>dev</code>, not the release on PyPI. The <code>.zmx</code> was exported at
   <a href="https://github.com/raycrafter-optical-design/raycrafter/commit/d5d3377b40443593cb14b1a34265eae860570e5e">d5d3377b</a>.</p></div>
   <p>RayCrafter opens the project itself; Zemax (OpticStudio

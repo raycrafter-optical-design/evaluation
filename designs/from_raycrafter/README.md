@@ -40,7 +40,8 @@ Paraxial surface adds (OPD mode 1, and mode 0 set by `make_zemax_reference.py`).
 second mirror replaced by the elliptical mirror of `fold_clipping_mirror`, at the same distance from
 the first lens. It clips the same 2 degree beam (RayCrafter's Strehl 0.2383, 0.4748 of the light
 through) with an even number of mirrors, so that Zemax's Huygens PSF has the sign of its own map;
-the run says whether RayCrafter's Huygens sum is right for a cut beam. Not yet run in Zemax.
+the run (2026-12-04) shows that RayCrafter's Huygens sum is right for a cut beam: Zemax's Huygens
+Strehl is 0.240 against RayCrafter's 0.238, where its map and FFT PSF give 0.21.
 
 ```
 <name>/

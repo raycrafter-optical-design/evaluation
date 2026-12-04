@@ -3,9 +3,13 @@ how far it can be trusted as a reference (evaluation #84 and #86).
 
 * **MTF** (``mtf_row_by_field``): Zemax's FFT MTF takes the pupil index as linear in the direction
   cosine. Where Zemax's own rays at the image say that is not so (``pupil_mapping_residual``,
-  over ``tolerances.PUPIL_MAPPING_UNEVEN``) and Zemax's Huygens MTF exists (it makes no such
-  assumption), RayCrafter's MTF is compared with the Huygens MTF, with the same tolerances; the
-  FFT difference stays in the note beside it. Where the pupil mapping is uneven and there is no
+  over ``tolerances.PUPIL_MAPPING_UNEVEN``) and Zemax's Huygens MTF exists (it follows the rays'
+  directions), RayCrafter's MTF is compared with the Huygens MTF, with the same tolerances; the
+  FFT difference stays in the note beside it. The Huygens MTF is not exact either: it gives each
+  ray of its uniform pupil grid the same amplitude, so it weights the pupil by the density of
+  rays in direction cosine, where conservation of energy gives the square root of it (log,
+  2026-12-04, review of round 4). Where that density varies strongly (a high-NA ideal lens) the
+  difference from it overstates RayCrafter's; the note says so. Where the pupil mapping is uneven and there is no
   Huygens MTF, or one whose grid is too coarse or too small (``huygens_trust``: a window under
   twice the spot, a frequency step over 10 cycles/mm), the interim rule holds: a difference
   beyond the Fail threshold is Partial, with the cause and the number. That threshold is fixed: a
@@ -20,8 +24,11 @@ how far it can be trusted as a reference (evaluation #84 and #86).
 from __future__ import annotations
 
 import html
+import json
 import math
+from pathlib import Path
 
+from evaluation_tools.designs import REPO_ROOT
 from evaluation_tools.differences import largest, worst_absolute
 from evaluation_tools.pages import tolerances
 from evaluation_tools.pages.rows import failed, row, status_of
@@ -30,11 +37,23 @@ ORDER = {"match": 0, "partial": 1, "fail": 2}
 ISSUE_MTF = "https://github.com/raycrafter-optical-design/evaluation/issues/86"
 ISSUE_STREHL = "https://github.com/raycrafter-optical-design/evaluation/issues/84"
 ISSUE_CUT_BEAM = "https://github.com/raycrafter-optical-design/raycrafter/issues/198"
+# The design made to test the cut-beam Strehl ratio with Zemax's Huygens sphere of the right sign
+# (raycrafter #198), its field that is cut, and where its page is.
+DESIGNS_FOLDER = REPO_ROOT / "designs" / "from_raycrafter"
+CUT_BEAM_TEST_DESIGN = "fold_periscope_clipping_mirror"
+CUT_BEAM_TEST_FIELD = 1
+CUT_BEAM_TEST_PAGE = (
+    "https://raycrafter-optical-design.github.io/evaluation/designs/from_raycrafter/"
+    f"{CUT_BEAM_TEST_DESIGN}/HTML_summary/"
+)
 HUYGENS_NOTE = (
     "Against Zemax's Huygens MTF, not its FFT MTF, at {fields}: the FFT MTF takes the pupil "
     "index as linear in the direction cosine, and Zemax's own rays at the image depart from "
     f"that by {{residuals}} (more than {tolerances.PUPIL_MAPPING_UNEVEN:g}; a plane fit of L and "
-    "M on px, py, over half their range), while the Huygens MTF makes no such assumption "
+    "M on px, py, over half their range), while the Huygens MTF follows the rays' own "
+    "directions. It is not exact either: it gives every ray of its pupil grid the same "
+    "amplitude, so where the density of rays in direction cosine varies across the pupil it "
+    "weights the pupil by that density, where conservation of energy gives its square root "
     f"(evaluation #86, {ISSUE_MTF}). The difference from the Huygens MTF there is "
     "{differences}; from the FFT MTF, which is not scored there, {fft_differences}"
 )
@@ -62,6 +81,35 @@ STREHL_FAILS_NOTE = (
     "({residuals}): the Strehl ratio fails at the same field, so the wavefront itself differs and "
     "Zemax's FFT method does not explain the MTF difference ({differences})"
 )
+
+
+def cut_beam_test_text(designs_folder: Path = DESIGNS_FOLDER) -> str:
+    """What the cut-beam test design (``CUT_BEAM_TEST_DESIGN``) found, from its own comparison
+    file: its Huygens Strehl ratio against RayCrafter's, and Zemax's Wavefront Map and FFT PSF.
+
+    It is evidence for one design, the one it copies (fold_clipping_mirror), so the text says
+    which design showed it rather than that every cut beam is explained. Empty if the file or
+    the numbers are not there.
+    """
+    path = designs_folder / CUT_BEAM_TEST_DESIGN / "raycrafter_analysis" / "zemax_comparison.json"
+    if not path.exists():
+        return ""
+    fields = json.loads(path.read_text(encoding="utf-8")).get("fields", [])
+    strehl = (
+        fields[CUT_BEAM_TEST_FIELD].get("strehl", {}) if len(fields) > CUT_BEAM_TEST_FIELD else {}
+    )
+    keys = ("zemax", "raycrafter", "zemax_wavefront_map_strehl", "zemax_fft_psf_peak")
+    if not all(key in strehl for key in keys):
+        return ""
+    return (
+        f'A design made to test this, <a href="{CUT_BEAM_TEST_PAGE}">{CUT_BEAM_TEST_DESIGN}</a> '
+        "(fold_clipping_mirror's optics with a second mirror, so that Zemax's exit pupil "
+        "position is negative and its Huygens PSF has the sign of its own map), gives a Huygens "
+        f"Strehl ratio of {strehl['zemax']:.3f} against RayCrafter's {strehl['raycrafter']:.3f}, "
+        f"while its Wavefront Map ({strehl['zemax_wavefront_map_strehl']:.3f}) and FFT PSF "
+        f"({strehl['zemax_fft_psf_peak']:.3f}) stay where they are with one mirror: for that "
+        "beam, RayCrafter's sum is the Huygens integral that Zemax's own Huygens PSF reproduces."
+    )
 
 
 def _numbers(entries: list[dict], key: str) -> str:
@@ -390,17 +438,15 @@ def strehl_explanation_html(
         residuals = ", ".join(f"{residual_of[name]:.4f}" for name in linear_index_violated)
         map_agreement += (
             f"; at {', '.join(linear_index_violated)} that is more than the Strehl ratio's Fail "
-            f"limit of {tolerances.STREHL.partial:g}. A likely cause, not yet confirmed by "
-            "Zemax: RayCrafter's sum is the Huygens integral over the reference sphere, while "
-            "Zemax's Wavefront Map and FFT PSF take the pupil index as linear in the direction "
-            "cosines, which this beam does not satisfy (the plane-fit residual of Zemax's own "
-            f"direction cosines is {residuals}, against the limit "
-            f"{tolerances.PUPIL_MAPPING_UNEVEN:g}). The geometric models themselves differ by "
-            "about this much: RayCrafter's own sum changes with the radius of the reference "
-            "sphere for a beam cut this far from the stop. Zemax's own Huygens PSF, summed over "
-            "the sphere of the right sign, would settle it; until then it may still be a "
-            f'difference of RayCrafter\'s (<a href="{ISSUE_CUT_BEAM}">raycrafter #198</a>). '
-            "Not scored"
+            f"limit of {tolerances.STREHL.partial:g}. RayCrafter's sum is the Huygens integral "
+            "over the reference sphere, while the Wavefront Map and FFT PSF take the pupil index "
+            "as linear in the direction cosines, which this beam does not satisfy (the plane-fit "
+            f"residual of Zemax's own direction cosines is {residuals}, against the limit "
+            f"{tolerances.PUPIL_MAPPING_UNEVEN:g}), so the gap is expected to be the difference "
+            "between those two models, not an error of RayCrafter's sum "
+            f'(<a href="{ISSUE_CUT_BEAM}">raycrafter #198</a>). '
+            + cut_beam_test_text()
+            + " Not scored"
         )
     if unexplained:
         map_agreement += (

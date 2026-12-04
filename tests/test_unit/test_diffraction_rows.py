@@ -3,10 +3,13 @@ Zemax's Huygens PSF disagrees with its own wavefront map (evaluation #84)."""
 
 from __future__ import annotations
 
+import json
 import math
 
 from evaluation_tools.pages import tolerances
 from evaluation_tools.pages.diffraction_rows import (
+    CUT_BEAM_TEST_DESIGN,
+    cut_beam_test_text,
     mtf_row_by_field,
     strehl_explanation_html,
     strehl_fails,
@@ -204,3 +207,22 @@ def test_the_strehl_guard_and_the_partial_stopgap_apply_only_without_a_huygens_m
     assert mtf_row_by_field("MTF", [uneven])["result"] == "partial"
     assert mtf_row_by_field("MTF", [uneven | {"huygens_difference": 0.03}])["result"] == "fail"
     assert mtf_row_by_field("MTF", [uneven | {"huygens_difference": 0.0}])["result"] == "match"
+
+
+def test_the_cut_beam_test_is_quoted_from_its_own_file_and_only_for_its_own_beam(tmp_path):
+    # The confirmation came from one design; the generic text must read its numbers from that
+    # design's comparison file and say whose beam it was, not claim it for every cut beam.
+    assert cut_beam_test_text(tmp_path) == ""
+    folder = tmp_path / CUT_BEAM_TEST_DESIGN / "raycrafter_analysis"
+    folder.mkdir(parents=True)
+    strehl = {
+        "zemax": 0.24,
+        "raycrafter": 0.2381,
+        "zemax_wavefront_map_strehl": 0.2094,
+        "zemax_fft_psf_peak": 0.2110,
+    }
+    fields = [{}, {"strehl": strehl}]
+    (folder / "zemax_comparison.json").write_text(json.dumps({"fields": fields}))
+    text = cut_beam_test_text(tmp_path)
+    assert all(number in text for number in ("0.240", "0.238", "0.209", "0.211"))
+    assert CUT_BEAM_TEST_DESIGN in text and "for that beam" in text

@@ -34,7 +34,7 @@
   <p class="lede">A photographic prime to 21.6 mm image height with a floating stop in air behind the sixth lens and Zemax's real ray aiming on, compared with our own Zemax run as written and with ray aiming off (<a href="https://github.com/raycrafter-optical-design/raycrafter/issues/204">raycrafter #204</a>). Neither tool matches Zemax off axis. Optiland reads the floating stop at half its size (issue 16), so its beam is half as wide and nearly every number fails. RayCrafter has Zemax's focal length to 2e-6 and fills the stop as Zemax's real aiming does, so its chief rays now agree with Zemax's to 1e-8 mm and its field angles to 1e-5 deg. At the two detailed fields, 15.12 and 21.6 mm, where Zemax's RMS spot operand counts rays its apertures stop, RayCrafter's spot, launched at the pupil points of Zemax's own rays that get through (raycrafter #231), agrees with them to 0.01 % (55.7 and 133.5 µm); its own Spot Diagram is 7 % and 12 % low there (shown, not scored: Zemax's Spot Diagram is cut by the image surface's opening by a rule we cannot reproduce). The RMS spot against field still fails: from 19.6 degrees RayCrafter's spot is smaller than Zemax's operand (30.8 against 34.5 µm, and 46.4 against 88.4 µm, 47.5 % off, at 27.2 degrees), and it gives no spot at 21.5 degrees. RayCrafter gives no RMS wavefront at the stopped fields where Zemax has a wavefront map (Fail). Its f-number is 0.13 % high against Zemax's Working F/# (3.457 against 3.452, 0.005 apart: Partial, as the second decimal of a gross statistic is acceptable, Rob's decision of 2026-12-03; Zemax's Image Space F/# of 3.389 comes from the paraxial entrance pupil, which the traced beam of real aiming is not). That 0.13 % is a difference of definition: RayCrafter's f-number is the focal length over the width of the beam it traces in, and Zemax's own trace gives 3.4568 for that (28.969 mm over twice the 4.1901 mm height of its on-axis marginal ray at the first surface), within 2e-5 of RayCrafter's 3.4569; the Working F/# comes instead from the marginal ray's angle at the image. Zemax applies a floating aperture at every surface of the file (a DIAM line whose second word is 1), so it blocks rays at those sizes, as RayCrafter does.</p>
   <div class="meta">
     <span>optiland <b>0.6.3</b></span>
-    <span>RayCrafter dev <b>a2f0adf6</b></span>
+    <span>RayCrafter dev <b>f066206b</b></span>
     <span>λ <b>0.486133, 0.587562, 0.656273 µm</b></span>
     <span>Zemax <b>OpticStudio (not yet run)</b> (file)</span>
     <span>EPD <b>8.7625 mm</b></span>
@@ -108,7 +108,7 @@
 <section id="verdict-raycrafter">
   <h2>RayCrafter against Zemax</h2>
   <div class="callout warn"><strong class="h">This is RayCrafter's development branch</strong>
-  <p>Tested at commit <a href="https://github.com/raycrafter-optical-design/raycrafter/commit/a2f0adf694492fb1fff9a64bca20e7673909de97">a2f0adf6</a> of <code>dev</code>, not the release on PyPI.</p></div>
+  <p>Tested at commit <a href="https://github.com/raycrafter-optical-design/raycrafter/commit/f066206be3a8e84659e472292e7302cff159da4d">f066206b</a> of <code>dev</code>, not the release on PyPI.</p></div>
 
   <p>The rows below are on a system with a flat image.</p>
   <div class="tally"><div><b style="color:var(--ok)">1</b><span>matching</span></div><div><b style="color:var(--warn)">3</b><span>partial</span></div><div><b style="color:var(--bad)">3</b><span>failing</span></div></div>

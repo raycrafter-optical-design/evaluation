@@ -97,8 +97,9 @@ def strehl_on_zemax_grid(
         RayCrafter's PSF on Zemax's grid), ``raycrafter_peak`` (RayCrafter's own peak),
         ``pixel_um``, ``exit_pupil_position_mm``, and, where RayCrafter's PSF and Zemax's grid are
         both there, ``grid_difference_as_is`` and ``grid_difference_reversed`` (the sign test) with
-        ``raycrafter_on_grid_reversed``. Where Zemax made them: ``zemax_wavefront_map_strehl`` and
-        ``zemax_fft_psf_peak``. ``same_wavefront_map_elsewhere`` lists other designs' fields with
+        ``raycrafter_on_grid_reversed``. Where Zemax made them, at either sign of its exit pupil
+        position: ``zemax_wavefront_map_strehl`` and ``zemax_fft_psf_peak``.
+        ``same_wavefront_map_elsewhere`` (positive exit pupil position only) lists other designs' fields with
         this wavefront map. Where RayCrafter gives no PSF, ``declined`` is its reason.
     """
     huygens = details / "huygens_psf.txt"
@@ -119,6 +120,9 @@ def strehl_on_zemax_grid(
         result["raycrafter"] = result["raycrafter_peak"]
         result["raycrafter_grid_too_small"] = True
     if exit_pupil_mm is None or exit_pupil_mm <= 0:
+        # Where Zemax's sphere has the sign of its own map, its Huygens PSF is compared; the
+        # map's and the FFT PSF's Strehl ratios are kept as evidence about a cut beam (#198).
+        result.update(_zemax_own_strehl_ratios(details))
         return result
     # The sign test, for the fields Zemax reports a positive exit pupil position for.
     result["grid_difference_as_is"] = grid_difference(psf.intensity, theirs)
@@ -127,14 +131,24 @@ def strehl_on_zemax_grid(
     result["grid_difference_reversed"] = grid_difference(flipped.intensity, theirs)
     result["raycrafter_on_grid_reversed"] = float(flipped.strehl_on_grid)
     result["zemax_huygens_grid_peak"] = float(theirs.max())
+    result.update(_zemax_own_strehl_ratios(details))
     own_map = details / "wavefront_map_grid.csv"
     if own_map.exists() and zemax.wavefront_map_has_light(own_map):
-        result["zemax_wavefront_map_strehl"] = zemax.wavefront_map_strehl(own_map)
         result["same_wavefront_map_elsewhere"] = same_wavefront_map(own_map, huygens)
+    return result
+
+
+def _zemax_own_strehl_ratios(details: Path) -> dict[str, float]:
+    """The Strehl ratio of Zemax's Wavefront Map (``zemax_wavefront_map_strehl``) and the peak of
+    its FFT PSF (``zemax_fft_psf_peak``) at a field, each only if Zemax made it."""
+    ratios: dict[str, float] = {}
+    own_map = details / "wavefront_map_grid.csv"
+    if own_map.exists() and zemax.wavefront_map_has_light(own_map):
+        ratios["zemax_wavefront_map_strehl"] = zemax.wavefront_map_strehl(own_map)
     fft_grid = details / "fft_psf_grid.csv"
     if fft_grid.exists():
-        result["zemax_fft_psf_peak"] = zemax.fft_psf_peak(fft_grid)
-    return result
+        ratios["zemax_fft_psf_peak"] = zemax.fft_psf_peak(fft_grid)
+    return ratios
 
 
 @lru_cache(maxsize=None)

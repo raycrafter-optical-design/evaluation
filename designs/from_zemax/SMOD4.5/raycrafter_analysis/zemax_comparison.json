@@ -1,8 +1,8 @@
 {
  "versions": {
   "optiland": "0.6.3",
-  "raycrafter": "0.0.9.dev115+ga2f0adf69",
-  "raycrafter_commit": "a2f0adf694492fb1fff9a64bca20e7673909de97"
+  "raycrafter": "0.0.9.dev117+gf066206be",
+  "raycrafter_commit": "f066206be3a8e84659e472292e7302cff159da4d"
  },
  "raycrafter_branch": "dev (not the release on PyPI)",
  "import_notes": [
@@ -64,14 +64,13 @@
      "sagittal": 0.008896116335774085
     },
     "huygens_mtf_worst_difference": {
-     "tangential": 0.07346353776063141,
-     "sagittal": 0.073463537761009
+     "tangential": 0.07579565782433939,
+     "sagittal": 0.07579565782471986
     },
     "zemax_fft_vs_huygens_mtf": {
-     "tangential": 0.07600661135394826,
-     "sagittal": 0.07600661135398123
+     "tangential": 0.07833356064611141,
+     "sagittal": 0.0783335606461486
     },
-    "huygens_mtf_untrusted": "its frequency step is 25.0 cycles/mm (over 10)",
     "strehl": {
      "zemax": 0.997,
      "pixel_um": 0.05,
@@ -102,14 +101,13 @@
      "sagittal": 0.012517235707497687
     },
     "huygens_mtf_worst_difference": {
-     "tangential": 0.08158939361695428,
-     "sagittal": 0.08108731538776315
+     "tangential": 0.0839122541392403,
+     "sagittal": 0.08340976152333746
     },
     "zemax_fft_vs_huygens_mtf": {
-     "tangential": 0.08047166968746555,
-     "sagittal": 0.08118701937414008
+     "tangential": 0.08286892524258205,
+     "sagittal": 0.08351383457071604
     },
-    "huygens_mtf_untrusted": "its frequency step is 25.0 cycles/mm (over 10)",
     "strehl": {
      "zemax": 0.943,
      "pixel_um": 0.05,
@@ -140,14 +138,13 @@
      "sagittal": 0.023720917787167894
     },
     "huygens_mtf_worst_difference": {
-     "tangential": 0.09188028732943665,
-     "sagittal": 0.09220984095821938
+     "tangential": 0.09421150926416366,
+     "sagittal": 0.09453077824621714
     },
     "zemax_fft_vs_huygens_mtf": {
-     "tangential": 0.08539940920082045,
-     "sagittal": 0.08629021896838118
+     "tangential": 0.08774323682058871,
+     "sagittal": 0.08874871312226695
     },
-    "huygens_mtf_untrusted": "its frequency step is 25.0 cycles/mm (over 10)",
     "strehl": {
      "zemax": 0.843,
      "pixel_um": 0.05,
@@ -178,14 +175,13 @@
      "sagittal": 0.031504317686060435
     },
     "huygens_mtf_worst_difference": {
-     "tangential": 0.09703633412032264,
-     "sagittal": 0.0983540355255943
+     "tangential": 0.09936995435571827,
+     "sagittal": 0.10067857101388522
     },
     "zemax_fft_vs_huygens_mtf": {
-     "tangential": 0.08793275494796582,
-     "sagittal": 0.08889192532219503
+     "tangential": 0.09026315081705027,
+     "sagittal": 0.09131750952868756
     },
-    "huygens_mtf_untrusted": "its frequency step is 25.0 cycles/mm (over 10)",
     "strehl": {
      "zemax": 0.793,
      "pixel_um": 0.05,
@@ -216,14 +212,13 @@
      "sagittal": 0.11762949332686332
     },
     "huygens_mtf_worst_difference": {
-     "tangential": 0.15009557280036157,
-     "sagittal": 0.17298152413775458
+     "tangential": 0.15240179429346923,
+     "sagittal": 0.17533376247093668
     },
     "zemax_fft_vs_huygens_mtf": {
-     "tangential": 0.11649975064498042,
-     "sagittal": 0.1168302583218348
+     "tangential": 0.11900991462360422,
+     "sagittal": 0.11932979657681819
     },
-    "huygens_mtf_untrusted": "its frequency step is 25.0 cycles/mm (over 10)",
     "strehl": {
      "zemax": 0.328,
      "pixel_um": 0.05,

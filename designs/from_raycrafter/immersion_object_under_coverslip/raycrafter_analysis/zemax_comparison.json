@@ -1,8 +1,8 @@
 {
  "versions": {
   "optiland": "0.6.3",
-  "raycrafter": "0.0.9.dev115+ga2f0adf69",
-  "raycrafter_commit": "a2f0adf694492fb1fff9a64bca20e7673909de97",
+  "raycrafter": "0.0.9.dev117+gf066206be",
+  "raycrafter_commit": "f066206be3a8e84659e472292e7302cff159da4d",
   "zospy": "2.2.0",
   "opticstudio": "24.1.3"
  },
@@ -326,8 +326,8 @@
     "raycrafter_on_grid_reversed": 0.9615774810913262,
     "zemax_huygens_grid_peak": 0.960985537229,
     "zemax_wavefront_map_strehl": 0.9540322907120871,
-    "same_wavefront_map_elsewhere": [],
-    "zemax_fft_psf_peak": 0.95434796438
+    "zemax_fft_psf_peak": 0.95434796438,
+    "same_wavefront_map_elsewhere": []
    },
    "pupil_mapping_residual": 0.002780469379017415,
    "mtf": {
