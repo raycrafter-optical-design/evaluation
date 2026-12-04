@@ -57,9 +57,9 @@ def test_designs_with_the_same_wavefront_map_and_another_strehl_ratio_are_listed
     ]
 
 
-def test_the_polynomial_degree_of_the_ideal_lens_path_is_set_and_restored():
+def test_the_highest_polynomial_degree_of_the_ideal_lens_path_is_set_and_restored():
     degree = ideal_lens_path.POLYNOMIAL_DEGREE
-    with opd_probe.polynomial_degree(degree + 6):
+    with opd_probe.highest_polynomial_degree(degree + 6):
         assert ideal_lens_path.POLYNOMIAL_DEGREE == degree + 6
     assert ideal_lens_path.POLYNOMIAL_DEGREE == degree
 

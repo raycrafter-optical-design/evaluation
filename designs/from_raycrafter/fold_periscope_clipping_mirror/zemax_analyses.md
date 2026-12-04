@@ -1,0 +1,50 @@
+# Zemax analyses: A periscope whose second mirror clips the beam
+
+What Zemax is asked for and why. The settings are in `zemax_analyses.json`. A person runs
+`evaluation_tools/from_zemax/make_zemax_reference.py` (`RUN_ZEMAX.md` beside it), which writes
+`Zemax_reference_output/`. Not yet run. **Design added** for
+[raycrafter #198](https://github.com/raycrafter-optical-design/raycrafter/issues/198).
+
+## The design
+
+Two Thorlabs AC254-100-A with a 4 mm beam at 555 nm, 0 and 2 degrees. Between them a periscope:
+the round 50 mm mirror of `fold_periscope` (at z = 250 mm), then the elliptical mirror of
+`fold_clipping_mirror` (20 mm, at z = 380 mm, 280 mm from the first lens as there), too small for
+the 2 degree beam. RayCrafter gives the same Strehl ratio at 2 degrees as for
+`fold_clipping_mirror` (0.2383) and lets 0.4748 of the light through, as there.
+
+## What is tested ([raycrafter #198](https://github.com/raycrafter-optical-design/raycrafter/issues/198))
+
+`fold_clipping_mirror` has one mirror. Zemax reports its exit pupil at +39 mm and its Huygens PSF
+(Strehl 0.157) is the sum over the reference sphere of the opposite sign to the one its own
+Wavefront Map (0.209) and FFT PSF (0.211) use, so that row is not comparable
+([evaluation #84](https://github.com/raycrafter-optical-design/evaluation/issues/84)). Two
+mirrors give a negative exit pupil position, where Zemax's Huygens PSF has the sign of its map
+(`fold_periscope`: RayCrafter agrees to 0.003). RayCrafter's own sum over the reference sphere
+gives 0.238 for the cut beam, 0.03 above Zemax's map and FFT PSF, which take the pupil index as
+linear in the direction cosines (this beam departs from that by 0.0093, against 0.005). The run
+asks which is right.
+
+## What is run
+
+The usual analyses of `fold_clipping_mirror`, as exported: Huygens PSF and FFT PSF at each field,
+wavefront map, MTF, spot, ray fans and rays at the image.
+
+## What counts as a pass
+
+At 2 degrees (the clipped field):
+
+- **Prediction (RayCrafter's sum is the Huygens answer):** Zemax's Huygens Strehl ratio is near
+  0.238, within 0.02 (the Strehl ratio's Fail limit), and its exit pupil position is negative.
+  Then RayCrafter's 0.238 stands, the 0.03 gap to the map and FFT PSF is theirs, and the row is
+  scored (comparable). Zemax's wavefront map and FFT PSF should be near 0.21 (0.2094 and 0.2110
+  with one mirror).
+- **Otherwise:** a Huygens Strehl ratio near 0.21 (within 0.02 of Zemax's own map) means the
+  Huygens sum of RayCrafter is 0.03 too high on a cut beam, and raycrafter #198 is open again.
+- The unclipped field (0 degrees) and everything else compare as for `fold_periscope`: rays,
+  RMS spot and fans to numerical noise, MTF and RMS wavefront of the clipped field Partial as for
+  `fold_clipping_mirror` unless Zemax's FFT MTF is the cause.
+
+## Left out
+
+Chromatic analyses (one wavelength) and coatings (none).

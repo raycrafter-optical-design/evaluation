@@ -269,6 +269,33 @@ def beam_analyses(sampling: dict[str, Any], field: int) -> list[tuple[str, str, 
     return without_skipped(analyses, sampling)
 
 
+def huygens_mtf_grid(sampling: dict[str, Any], field: int) -> tuple[str, str, float]:
+    """The pupil sampling, image sampling and image pixel (um) of a field's Huygens MTF.
+
+    The sampling defaults to the Huygens PSF's (``huygens_pupil``, ``huygens_image``);
+    ``huygens_mtf_pupil`` and ``huygens_mtf_image`` set the MTF's own, so that a larger image
+    for the MTF leaves the PSF (and the Strehl ratio read from it) as it was. The pixel is that
+    of Nyquist at ``mtf_max_per_mm`` unless ``huygens_mtf_image_delta_um`` says otherwise (a
+    number or one for each field).
+    """
+    nyquist_delta_um = 1000.0 / (2.0 * sampling["mtf_max_per_mm"])
+    return (
+        sampling.get("huygens_mtf_pupil", sampling["huygens_pupil"]),
+        sampling.get("huygens_mtf_image", sampling["huygens_image"]),
+        for_field(sampling.get("huygens_mtf_image_delta_um", nyquist_delta_um), field),
+    )
+
+
+def huygens_mtf_window_um(sampling: dict[str, Any], field: int) -> tuple[float, float]:
+    """The image window (um) a field's Huygens MTF is made on, and its frequency step
+    (cycles/mm): the MTF is the transform of the PSF on that window, so it has a value every
+    ``1 / window`` and sees nothing of light beyond the window."""
+    _, image, delta_um = huygens_mtf_grid(sampling, field)
+    pixels = int(image.removeprefix("S_").split("x")[0])
+    window_um = pixels * delta_um
+    return window_um, 1000.0 / window_um
+
+
 def huygens_mtf_analysis(
     sampling: dict[str, Any], one: dict[str, Any], field: int
 ) -> tuple[str, str, dict[str, Any]]:
@@ -277,19 +304,16 @@ def huygens_mtf_analysis(
 
     It is asked for where Zemax's FFT MTF is itself an approximation: a design whose own rays
     depart from a plane in (px, py) by over 0.005 (``zemax_reference.pupil_mapping_residual``).
-    The pupil and image sampling are the Huygens PSF's; the image pixel is set so that its Nyquist
-    frequency reaches ``mtf_max_per_mm`` (``huygens_mtf_image_delta_um`` overrides it, as a number
-    or one for each field).
+    Its grid is ``huygens_mtf_grid``.
     """
-    nyquist_delta_um = 1000.0 / (2.0 * sampling["mtf_max_per_mm"])
-    delta = for_field(sampling.get("huygens_mtf_image_delta_um", nyquist_delta_um), field)
+    pupil, image, delta = huygens_mtf_grid(sampling, field)
     return (
         "huygens_mtf",
         "HuygensMtf",
         {
             **one,
-            "PupilSampleSize": sampling["huygens_pupil"],
-            "ImageSampleSize": sampling["huygens_image"],
+            "PupilSampleSize": pupil,
+            "ImageSampleSize": image,
             "ImageDelta": delta,
             "MaximumFrequency": sampling["mtf_max_per_mm"],
         },
@@ -387,6 +411,11 @@ def list_plan(design_dir: Path, settings: dict[str, Any]) -> None:
         print(f"  why: {reason}")
     if sampling.get("sagittal_fan_points"):
         print(f"  sagittal fan: {sampling['sagittal_fan_points']} rays at each field")
+    if sampling.get("rays_at_paraxial_surface"):
+        print(
+            "  rays at each Paraxial surface: position, direction before and after, and the "
+            "optical path to it and through it, for the pupil points of rays_at_image.csv"
+        )
     if settings.get("glass_catalogues_added"):
         print("  glass catalogues added:", ", ".join(settings["glass_catalogues_added"]))
     for name in planned_systems(settings):

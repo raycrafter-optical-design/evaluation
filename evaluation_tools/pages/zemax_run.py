@@ -581,6 +581,7 @@ def raycrafter_rows(results: dict, optiland: dict, system: str = "") -> list[dic
     optiland_fields = optiland[system]["fields"] if system in optiland else []
     rows += zemax_run_cases.raycrafter_refusal_rows(sweep)
     rows += raycrafter_spot_and_wavefront_rows(sweep, optiland_fields)
+    rows += zemax_run_cases.wavefront_map_rows(sweep)
     rows += raycrafter_diffraction_rows(sweep["fields"], sweep["field_unit"])
     if "distortion_worst_difference_percent" in sweep:
         rows += raycrafter_distortion_rows(sweep)
@@ -894,11 +895,30 @@ def galvo_rows(
     ]
 
 
+def huygens_numbers(field: dict, key: str) -> dict:
+    """The Huygens MTF entries of one field's ``mtf_row_by_field`` input, if Zemax gave a Huygens
+    MTF for it: RayCrafter's worst difference from it (the ``key`` with ``huygens_`` before it)
+    and how far Zemax's own FFT and Huygens MTFs differ. A Huygens MTF whose grid is too coarse
+    or too small (``huygens_trust``) is not scored: its difference and the reason are kept for
+    the note (``huygens_untrusted_difference``, ``huygens_untrusted``)."""
+    huygens = field.get(f"huygens_{key}")
+    if huygens is None or "none" in huygens:
+        return {}
+    numbers = {"fft_vs_huygens": largest(field["zemax_fft_vs_huygens_mtf"].values())}
+    difference = largest(huygens.values())
+    if "huygens_mtf_untrusted" in field:
+        return numbers | {
+            "huygens_untrusted_difference": difference,
+            "huygens_untrusted": field["huygens_mtf_untrusted"],
+        }
+    return numbers | {"huygens_difference": difference}
+
+
 def mtf_row(found: list[dict], key: str, label: str, extra: str, unit: str = "deg") -> dict:
     """One MTF row from the fields that have ``key``; failing if some fields have no MTF at all
-    (their entry says why, as "none"). A field whose difference would Fail, where Zemax's own
-    pupil mapping is uneven, is Partial unless its Strehl ratio fails too
-    (``diffraction_rows.mtf_row_by_field``)."""
+    (their entry says why, as "none"). Where Zemax's own pupil mapping is uneven, the field is
+    compared with Zemax's Huygens MTF if there is one, else a difference that would Fail is
+    Partial unless its Strehl ratio fails too (``diffraction_rows.mtf_row_by_field``)."""
     missing = [field for field in found if "none" in field[key]]
     per_field = [
         {
@@ -906,6 +926,7 @@ def mtf_row(found: list[dict], key: str, label: str, extra: str, unit: str = "de
             "difference": largest(field[key].values()),
             "residual": field.get("pupil_mapping_residual", float("nan")),
             "strehl_fails": strehl_fails(field.get("strehl", {})),
+            **huygens_numbers(field, key),
         }
         for field in found
         if "none" not in field[key]
