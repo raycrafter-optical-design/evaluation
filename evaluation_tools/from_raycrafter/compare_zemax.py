@@ -58,6 +58,7 @@ from evaluation_tools.from_raycrafter.mtf_cutoff import zemax_cutoff_per_mm
 from evaluation_tools.from_raycrafter.overlays import per_mm, widen_to_include
 from evaluation_tools.from_raycrafter.spot_convergence import (
     fine_rms_spot,
+    ray_fan_at_pupil_points,
     rms_spot_at_pupil_points,
 )
 from evaluation_tools.from_raycrafter.strehl_evidence import (
@@ -728,9 +729,26 @@ class Comparison:
             ("Sagittal", fan.sagittal_error),
         ):
             pupil, values = next(curve for key, curve in fans.items() if key.startswith(name))
-            # Zemax's points are 0.02 apart and RayCrafter's 0.05: compare where both have one.
-            at = [int(np.argmin(np.abs(pupil - p))) for p in fan.pupil]
-            both = np.abs(pupil[at] - fan.pupil) < 1e-6
+            traced = np.isfinite(values)  # Zemax leaves the error blank where a ray is stopped
+            try:
+                # RayCrafter's rays at Zemax's own pupil points: the same rays, nothing interpolated
+                # (evaluation #111). Zemax's points are 0.02 apart and RayCrafter's 0.05.
+                ours = ray_fan_at_pupil_points(
+                    self.bench, index, pupil, sagittal=name == "Sagittal"
+                )
+                differences.append(
+                    worst_absolute(ours[traced], values[traced] / 1000, skip_missing=True)
+                )
+                continue
+            except ValueError:
+                pass  # vignetting factors turn the fan: pair only the points both have
+            ours_pupil = (
+                fan.pupil
+                if fan.sagittal_pupil is None or name == "Tangential"
+                else (fan.sagittal_pupil)
+            )
+            at = [int(np.argmin(np.abs(pupil - p))) for p in ours_pupil]
+            both = np.abs(pupil[at] - ours_pupil) < 1e-6
             # Rays the apertures stop have no error in RayCrafter's fan; they are left out.
             differences.append(
                 worst_absolute(errors[both], values[at][both] / 1000, skip_missing=True)

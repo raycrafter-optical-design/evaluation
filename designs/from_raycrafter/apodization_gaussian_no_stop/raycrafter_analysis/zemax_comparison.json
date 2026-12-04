@@ -104,7 +104,7 @@
    "zemax_ray_rings": 20,
    "raycrafter_fine_rms_spot_mm": 0.00566237582889873,
    "raycrafter_fine_rms_pattern": "quadrature",
-   "ray_fan_worst_difference_mm": 5.329070518200751e-15,
+   "ray_fan_worst_difference_mm": 7.105427357601002e-15,
    "through_focus": {
     "offset_mm": [
      -0.48,

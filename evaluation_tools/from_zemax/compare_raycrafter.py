@@ -47,7 +47,10 @@ from evaluation_tools.designs import single_file
 from evaluation_tools.differences import largest_size, worst_absolute
 from evaluation_tools.from_raycrafter import folds
 from evaluation_tools.from_raycrafter.blocked_rays import through
-from evaluation_tools.from_raycrafter.spot_convergence import rms_spot_at_pupil_points
+from evaluation_tools.from_raycrafter.spot_convergence import (
+    ray_fan_at_pupil_points,
+    rms_spot_at_pupil_points,
+)
 from evaluation_tools.from_raycrafter.strehl_evidence import strehl_on_zemax_grid
 from evaluation_tools.from_zemax import zemax_reference as zemax
 from evaluation_tools.from_zemax.analyze_raycrafter import SETTINGS_FILE, widen_paraxial_lenses
@@ -496,7 +499,9 @@ def compare_fields(bench: Bench, design_dir: Path, system: str | None = None) ->
         else:
             fans = zemax.curves(details / "ray_fan_curves.csv")
             pupil, theirs_um = next(c for n, c in fans.items() if n.startswith("Tangential"))
-        ours_mm, theirs_mm = shared_pupil_fan(fan.pupil, fan.tangential_error, pupil, theirs_um)
+        ours_mm, theirs_mm = paired_fans(
+            bench, index, fan, pupil, theirs_um, carried=bool(beyond_mm)
+        )
         # Rays the apertures stop have no error in RayCrafter's fan; they are left out here,
         # and counted, with Zemax's, as rays in one program only.
         entry["ray_fan_worst_difference_mm"] = worst_absolute(ours_mm, theirs_mm, skip_missing=True)
@@ -706,6 +711,32 @@ def carried_fan(
     pupil = rays["px"][along_x]
     order = np.argsort(pupil)
     return pupil[order], position[order]
+
+
+def paired_fans(
+    bench: Bench, index: int, fan: Any, pupil: np.ndarray, error_um: np.ndarray, carried: bool
+) -> tuple[np.ndarray, np.ndarray]:
+    """Both tangential ray fans (mm) at the same pupil points: Zemax's own.
+
+    RayCrafter's rays are traced at the pupil points of Zemax's fan (``ray_fan_at_pupil_points``),
+    so every point is of the same ray in both programs and nothing is interpolated (evaluation
+    #111: interpolating a vignetted fan gave 0.16 um where the same rays agree to 0.0002 um).
+    Points where Zemax left the error blank (a stopped ray) are dropped.
+
+    Interpolation (``shared_pupil_fan``) remains in two places where the rays cannot be traced at
+    Zemax's points: a fan carried on to a moved image (``carried``), whose points are those of
+    rays Zemax traced along x to another image, and a field whose vignetting factors turn the fan
+    out of the pupil's y direction.
+    """
+    if not carried:
+        try:
+            ours_mm = ray_fan_at_pupil_points(bench, index, pupil)
+        except ValueError:
+            pass
+        else:
+            traced = np.isfinite(np.asarray(error_um, dtype=float))
+            return ours_mm[traced], np.asarray(error_um, dtype=float)[traced] / 1000
+    return shared_pupil_fan(fan.pupil, fan.tangential_error, pupil, error_um)
 
 
 def shared_pupil_fan(

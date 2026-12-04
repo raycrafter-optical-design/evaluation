@@ -125,7 +125,7 @@
    },
    {
     "field_deg": 2.0,
-    "ray_fan_worst_difference_mm": 4.440892098500626e-15,
+    "ray_fan_worst_difference_mm": 5.329070518200751e-15,
     "ray_fan_one_program_percent": 0.0,
     "pupil_mapping_residual": 0.06370431900168405,
     "pupil_density_spread": 2.188328005616066,
@@ -162,7 +162,7 @@
    },
    {
     "field_deg": 3.0,
-    "ray_fan_worst_difference_mm": 3.885780586188048e-15,
+    "ray_fan_worst_difference_mm": 4.773959005888173e-15,
     "ray_fan_one_program_percent": 0.0,
     "pupil_mapping_residual": 0.06874730934019632,
     "pupil_density_spread": 2.234630463130687,

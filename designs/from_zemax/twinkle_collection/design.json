@@ -19,12 +19,6 @@
    "detail": "310 against 303 waves at 0 degrees, 380 against 409 at 4, 554 against 569 at 6, 763 against 771 at 8, 576 against 528 at 10. RayCrafter gives no PSF or Strehl ratio ('the image plane is far from any focus'), and Zemax made none either.",
    "cause": "Partly Zemax's 64 x 64 map grid meeting a phase step of about 1700 waves where rays stop meeting the reference sphere, not the per-ray phase (which agrees to 0.006 waves rms); at 10 degrees Zemax's chief ray is blocked, so the reference differs (<a href=\"https://github.com/raycrafter-optical-design/raycrafter/issues/218\">raycrafter #218</a>, <a href=\"https://github.com/raycrafter-optical-design/raycrafter/issues/235\">raycrafter #235</a>).",
    "issue": ""
-  },
-  {
-   "what": "RayCrafter: the ray fan at the edge of the field differs from Zemax's by up to 0.16 um (Partial).",
-   "detail": "The pupil points with a ray in one program only, 2.4 % of the pupil at -10, -8, 8 and 10 degrees before, are now a Match: Zemax draws a tangential fan point only if the ray one step (0.02) lower in the pupil also gets through, so it drops the first open point at the low end of a vignetted window and RayCrafter's windows are right (checked on eight fans, and on all 5044 hexapolar rays of the +-8 and +-10 degree fields, stopped status against Zemax's vignetteCode: no mismatch). It was up to 15 % before the fan changes of raycrafter #228.",
-   "cause": "The 0.16 um is the comparison, not the rays: where Zemax's fan has no point at RayCrafter's pupil points its error is interpolated, and the same rays agree to 0.00017 um at +-8 and 4e-7 um at +-10 degrees (<a href=\"https://github.com/raycrafter-optical-design/raycrafter/issues/258\">raycrafter #258</a>).",
-   "issue": ""
   }
  ]
 }

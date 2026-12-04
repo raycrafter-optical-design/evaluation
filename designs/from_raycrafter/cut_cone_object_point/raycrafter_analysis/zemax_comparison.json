@@ -117,7 +117,7 @@
    },
    "raycrafter_fine_rms_spot_mm": 0.014171682712154621,
    "raycrafter_fine_rms_pattern": "grid",
-   "ray_fan_worst_difference_mm": 2.220446049250313e-14,
+   "ray_fan_worst_difference_mm": 2.6645352591003757e-14,
    "through_focus": {
     "offset_mm": [
      -0.40000000000000036,
@@ -210,7 +210,7 @@
    },
    "raycrafter_fine_rms_spot_mm": 0.014258925843017243,
    "raycrafter_fine_rms_pattern": "grid",
-   "ray_fan_worst_difference_mm": 3.6692870963861424e-14,
+   "ray_fan_worst_difference_mm": 4.1466829969749597e-14,
    "through_focus": {
     "offset_mm": [
      -0.40000000000000036,

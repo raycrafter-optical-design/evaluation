@@ -24,8 +24,6 @@
   "twinkle_collection": {
     "22.2": "OpticStudio's version of the authors' older check, a name",
     "45": "the 45 degree fold mirror, a design parameter",
-    "5044": "hexapolar rays of the +-8 and +-10 degree fields, stopped status against Zemax's vignetteCode: RayCrafter's own check (raycrafter #258)",
-    "0.00017": "um, the same rays' fan error difference at +-8 degrees, raycrafter #258's own check; the analysis pairs at RayCrafter's points",
     "8.1e-5": "B270's index difference from Zemax's, in the template's issue note (raycrafter #216); the analysis holds 1.1e-4 only"
   },
   "twinkle_excitation": {
@@ -35,6 +33,9 @@
   "twinkle_tube_lens": {
     "22.2": "OpticStudio's version of the authors' older check, a name",
     "32": "the old RMS spot's error (32 %) quoted as history of raycrafter #170"
+  },
+  "asphere_ACL2520U_flipped": {
+    "1e-16": "B270's index difference from Zemax's, in the findings (raycrafter #216); no analysis file holds it"
   },
   "asphere_ACL2520U": {
     "0.31": "pixel size of Zemax's Huygens MTF run, from Zemax's run settings and output",

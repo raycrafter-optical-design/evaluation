@@ -171,7 +171,7 @@
    "zemax_ray_rings": 96,
    "raycrafter_fine_rms_spot_mm": 0.0019319726677332447,
    "raycrafter_fine_rms_pattern": "quadrature",
-   "ray_fan_worst_difference_mm": 4.4486549860556224e-14,
+   "ray_fan_worst_difference_mm": 6.269420746440879e-14,
    "through_focus": {
     "offset_mm": [
      -3.0,
@@ -407,7 +407,7 @@
    },
    "raycrafter_fine_rms_spot_mm": 0.05254024344257288,
    "raycrafter_fine_rms_pattern": "grid",
-   "ray_fan_worst_difference_mm": 6.572520305780927e-14,
+   "ray_fan_worst_difference_mm": 7.105427357601002e-14,
    "through_focus": {
     "offset_mm": [
      -3.0,

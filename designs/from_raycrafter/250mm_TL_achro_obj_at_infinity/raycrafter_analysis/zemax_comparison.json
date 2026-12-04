@@ -122,7 +122,7 @@
    "zemax_ray_rings": 10,
    "raycrafter_fine_rms_spot_mm": 0.0029652866681513963,
    "raycrafter_fine_rms_pattern": "quadrature",
-   "ray_fan_worst_difference_mm": 1.4210854715202004e-14,
+   "ray_fan_worst_difference_mm": 2.842170943040401e-14,
    "through_focus": {
     "offset_mm": [
      -0.48,
@@ -230,7 +230,7 @@
    "zemax_ray_rings": 10,
    "raycrafter_fine_rms_spot_mm": 0.005168651301055848,
    "raycrafter_fine_rms_pattern": "quadrature",
-   "ray_fan_worst_difference_mm": 2.3092638912203256e-14,
+   "ray_fan_worst_difference_mm": 4.75175454539567e-14,
    "through_focus": {
     "offset_mm": [
      -0.56,
@@ -455,7 +455,7 @@
    "zemax_ray_rings": 10,
    "raycrafter_fine_rms_spot_mm": 0.029291948261264997,
    "raycrafter_fine_rms_pattern": "quadrature",
-   "ray_fan_worst_difference_mm": 2.1316282072803006e-14,
+   "ray_fan_worst_difference_mm": 4.440892098500626e-14,
    "through_focus": {
     "offset_mm": [
      -0.8799999999999999,

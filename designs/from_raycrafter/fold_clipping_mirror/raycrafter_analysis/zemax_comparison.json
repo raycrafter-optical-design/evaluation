@@ -423,7 +423,7 @@
    },
    "raycrafter_fine_rms_spot_mm": 0.03357086099732836,
    "raycrafter_fine_rms_pattern": "grid",
-   "ray_fan_worst_difference_mm": 8.436307208370408e-14,
+   "ray_fan_worst_difference_mm": 1.3322676295501878e-13,
    "through_focus": {
     "offset_mm": [
      -3.0,

@@ -552,3 +552,42 @@ def test_a_window_one_point_off_at_either_end_is_still_a_difference(window, one_
     ours_error = np.where(inside, 0.0, np.nan)
     percent = compare_raycrafter.one_program_percent(ours_pupil, ours_error, pupil, error_um)
     assert percent == pytest.approx(100 * one_program_points / 41)
+
+
+@pytest.mark.parametrize(
+    "field_folder, interpolated_um",
+    [("field_+8_deg", 0.155), ("field_-8_deg", 0.155), ("field_+10_deg", 0.0616)],
+)
+def test_a_vignetted_fan_is_traced_at_zemaxs_points_not_interpolated(field_folder, interpolated_um):
+    # evaluation #111: twinkle_collection's vignetted fans, interpolated at RayCrafter's 41
+    # points, differ from Zemax's by 0.16 and 0.06 um; the same rays traced at Zemax's own
+    # points agree to 0.0002 um (raycrafter #258).
+    from pathlib import Path
+
+    from evaluation_tools.differences import worst_absolute
+
+    design = Path(__file__).parents[2] / "designs" / "from_zemax" / "twinkle_collection"
+    bench, _ = compare_raycrafter.open_bench(design)
+    angle = float(field_folder.removeprefix("field_").removesuffix("_deg"))
+    index = compare_raycrafter.field_index(bench, angle, bench.state().fields[0].wavelength_nm)
+    pupil, error_um = _real_tangential_fan("twinkle_collection", field_folder)
+    fan = bench.ray_fan(index)
+
+    ours_mm, theirs_mm = compare_raycrafter.paired_fans(
+        bench, index, fan, pupil, error_um, carried=False
+    )
+    interpolated = compare_raycrafter.shared_pupil_fan(
+        fan.pupil, fan.tangential_error, pupil, error_um
+    )
+
+    assert len(ours_mm) == np.isfinite(error_um).sum() >= 16  # every point Zemax drew
+    assert worst_absolute(ours_mm, theirs_mm) * 1000 < 0.001  # um
+    assert worst_absolute(*interpolated) * 1000 == pytest.approx(interpolated_um, rel=0.02)
+
+
+def test_a_fan_carried_to_a_moved_image_is_still_interpolated():
+    pupil = np.linspace(-1, 1, 11)
+    ours, theirs = compare_raycrafter.paired_fans(
+        None, 0, SimpleNamespace(pupil=pupil, tangential_error=0.001 * pupil), pupil, pupil, True
+    )
+    assert len(ours) == 11 and np.allclose(ours, theirs)

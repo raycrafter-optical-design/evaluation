@@ -8,10 +8,11 @@ from __future__ import annotations
 
 import numpy as np
 from raycrafter import Bench
-from raycrafter.core.analysis import transmitted
+from raycrafter.core.analysis import BeamField, transmitted
 from raycrafter.core.beam_profile import ray_weights
+from raycrafter.core.image_surface import inside_image_aperture
 from raycrafter.core.optic_builder import build_optic
-from raycrafter.core.ray_launch import launch_rays, trace_rays
+from raycrafter.core.ray_launch import launch_rays, trace_rays, vignetted_pupil
 
 RADII = 30  # Gauss-Legendre in the square of the pupil radius (equal areas)
 SPOKES = 64  # even steps round the pupil
@@ -129,3 +130,70 @@ def rms_spot_at_pupil_points(
         x, y = np.asarray(rays.x, dtype=float)[both], np.asarray(rays.y, dtype=float)[both]
         found["rms_mm"] = float(np.sqrt(share @ ((x - share @ x) ** 2 + (y - share @ y) ** 2)))
     return found
+
+
+def ray_fan_at_pupil_points(
+    bench: Bench, field_index: int, pupil: np.ndarray, sagittal: bool = False
+) -> np.ndarray:
+    """RayCrafter's tangential (or sagittal) ray fan (mm) traced at another program's pupil points.
+
+    ``Bench.ray_fan`` traces 41 points of its own, 0.05 apart. Zemax's fan has points of its own
+    (0.02 apart, and over the open part of a vignetted pupil only), so pairing them by
+    interpolating one fan onto the other adds an error of the interpolation, 0.16 um on a curved
+    vignetted fan where the same rays agree to 0.0002 um (evaluation #111, raycrafter #258).
+    Tracing RayCrafter's rays at Zemax's points pairs the same rays.
+
+    The error is as ``raycrafter.core.analysis.compute_ray_fan`` has it: the ray's image-plane y
+    (x for the sagittal fan) minus the chief ray's (the ray at the middle of the fan's window,
+    which counts even where an aperture stops it), NaN where the ray is stopped or lands outside the image opening.
+
+    Parameters
+    ----------
+    bench : Bench
+        RayCrafter with the design loaded.
+    field_index : int
+        The field.
+    pupil : numpy.ndarray
+        Pupil y (x for the sagittal fan) of each point, as the fan's axis in Zemax's plot (and ``RayFanResult.pupil``):
+        the actual place in the pupil, after the field's vignetting factors.
+
+    sagittal : bool
+        The fan along pupil x, with the error in image x.
+
+    Returns
+    -------
+    numpy.ndarray
+        The error (mm) at each point of ``pupil``.
+
+    Raises
+    ------
+    ValueError
+        If the vignetting factors turn the fan out of the y direction, or squash it to a point,
+        so that the fan's points cannot be reached from its axis alone.
+    """
+    state = bench.state()
+    light = state.fields[field_index]
+    pupil = np.asarray(pupil, dtype=float)
+    along, across = np.array([0.0, 1.0]), np.zeros(2)  # the fan's two ends in nominal pupil
+    pupil_x, pupil_y = (along, across) if sagittal else (across, along)
+    if isinstance(light, BeamField):  # an object point has no vignetting factors
+        pupil_x, pupil_y = vignetted_pupil(light, pupil_x, pupil_y)
+    (start, end), (off_start, off_end) = (pupil_x, pupil_y) if sagittal else (pupil_y, pupil_x)
+    slope = end - start
+    if abs(slope) < 1e-12 or abs(off_end - off_start) > 1e-12:
+        raise ValueError("the field's vignetting factors do not keep the fan along its pupil axis")
+    nominal = np.concatenate([[0.0], (pupil - start) / slope])  # the chief ray first
+    optic = build_optic(state)
+    nominal_x, nominal_y = (
+        (nominal, np.zeros_like(nominal))
+        if sagittal
+        else (
+            np.zeros_like(nominal),
+            nominal,
+        )
+    )
+    rays = trace_rays(optic, launch_rays(state, light, optic, nominal_x, nominal_y))
+    x, y = np.asarray(rays.x, dtype=float), np.asarray(rays.y, dtype=float)
+    through = np.asarray(transmitted(rays), dtype=bool) & inside_image_aperture(state, x, y)
+    position = x if sagittal else y
+    return np.where(through, position, np.nan)[1:] - position[0]

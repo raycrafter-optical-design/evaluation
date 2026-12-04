@@ -76,7 +76,7 @@
       "raycrafter": 1.0062838441565876
      }
     },
-    "ray_fan_worst_difference_mm": 0.00026167548675815056,
+    "ray_fan_worst_difference_mm": 1.4603940282076344e-07,
     "ray_fan_one_program_percent": 0.0
    },
    {
@@ -95,7 +95,7 @@
       "raycrafter": 2.4606959815612335
      }
     },
-    "ray_fan_worst_difference_mm": 0.0004895672560183972,
+    "ray_fan_worst_difference_mm": 1.8057949446870225e-07,
     "ray_fan_one_program_percent": 0.0
    }
   ],
