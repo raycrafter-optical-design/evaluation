@@ -1,6 +1,6 @@
 # Zemax reference output: ideal_lens_behind_aberrated_singlet
 
-Written by `evaluation_tools/from_zemax/make_zemax_reference.py` from `ideal_lens_behind_aberrated_singlet.zmx` with OpticStudio 24.1.3 on 2026-12-03. Ground truth: do not edit. What each analysis is for is in `../zemax_analyses.md`.
+Written by `evaluation_tools/from_zemax/make_zemax_reference.py` from `ideal_lens_behind_aberrated_singlet.zmx` with OpticStudio 24.1.3 on 2026-12-04. Ground truth: do not edit. What each analysis is for is in `../zemax_analyses.md`.
 
 Text files are Zemax's own, as UTF-8 and without the folder of the file. `_curves.csv` and `_grid.csv` are the same plots in full precision. Lengths are in mm unless the column says otherwise; `opd` is in waves; `ErrorCode` and `vignetteCode` are 0 for a ray that gets through.
 
@@ -54,6 +54,7 @@ Steps that failed: 0. Warnings: 3 (see `run.json`).
 | `as_exported/prescription.txt` |
 | `as_exported/rays_at_image.csv` |
 | `as_exported/rays_at_image_sagittal_fan.csv` |
+| `as_exported/rays_at_paraxial_surface_3.csv` |
 | `as_exported/rms_spot_vs_field.txt` |
 | `as_exported/rms_spot_vs_field_curves.csv` |
 | `as_exported/rms_spot_vs_focus.txt` |
@@ -113,6 +114,7 @@ Steps that failed: 0. Warnings: 3 (see `run.json`).
 | `as_exported_paraxial_opd_mode_0/paraxial_opd_mode.json` |
 | `as_exported_paraxial_opd_mode_0/rays_at_image.csv` |
 | `as_exported_paraxial_opd_mode_0/rays_at_image_sagittal_fan.csv` |
+| `as_exported_paraxial_opd_mode_0/rays_at_paraxial_surface_3.csv` |
 | `as_exported_paraxial_opd_mode_0/rms_spot_vs_field.txt` |
 | `as_exported_paraxial_opd_mode_0/rms_spot_vs_field_curves.csv` |
 | `as_exported_paraxial_opd_mode_0/rms_spot_vs_focus.txt` |
