@@ -26,6 +26,7 @@ from evaluation_tools.pages.comparison import (
 )
 from evaluation_tools.pages.design_layout import move_layout_first, move_section_before
 from evaluation_tools.pages.output import write_page
+from evaluation_tools.pages.row_links import link_label
 from evaluation_tools.pages.upstream_links import link_upstream_issues
 
 
@@ -64,7 +65,8 @@ def not_working_html(failing: dict[str, list[dict]]) -> str:
     if nothing fails.
     """
     items = "".join(
-        f"<li>{tool}: {html.escape(entry['label'])}, {html.escape(entry['what'])}</li>"
+        f"<li>{tool}: {link_label(html.escape(entry['label']), entry['label'], tool.lower())}, "
+        f"{html.escape(entry['what'])}</li>"
         for tool, entries in failing.items()
         for entry in entries
     )

@@ -18,6 +18,7 @@ from evaluation_tools.from_zemax import zemax_reference as zemax
 from evaluation_tools.from_zemax.compare_optiland_wavefront import rms_wavefront, same_ray_opd
 from evaluation_tools.from_zemax.load_system import load
 from evaluation_tools.from_zemax.optiland_output import save, to_np
+from evaluation_tools.plot_style import OPTILAND_COLOUR, OPTILAND_SECOND_COLOUR, ZEMAX_MARKS
 
 SYSTEM = "own_fields_afocal"
 
@@ -66,21 +67,25 @@ def figure(rays: dict[str, np.ndarray], default: np.ndarray, afocal: np.ndarray)
     radius = np.hypot(rays["px"], rays["py"])
     order = np.argsort(radius)
     figure_, axes = plt.subplots(1, 2, figsize=(10, 3.8))
-    axes[0].plot(radius[order], default[order], color="#c2410c", lw=2, label="Optiland, default")
     axes[0].plot(
-        radius[order], -afocal[order], color="#2a78d6", lw=2, label="Optiland, afocal, sign turned"
+        radius[order], default[order], color=OPTILAND_COLOUR, lw=2, label="Optiland, default"
+    )
+    axes[0].plot(
+        radius[order],
+        -afocal[order],
+        color=OPTILAND_SECOND_COLOUR,
+        lw=2,
+        ls="--",
+        label="Optiland, afocal, sign turned",
     )
     axes[0].plot(
         radius[order][::12],
         rays["opd"][order][::12],
-        color="#1a1a1a",
-        ls="none",
-        marker="o",
-        mfc="none",
+        **ZEMAX_MARKS,
         label="Zemax, afocal",
     )
     axes[0].set_ylabel("OPD (waves)")
-    axes[1].plot(radius[order], (default - rays["opd"])[order], color="#c2410c", lw=2)
+    axes[1].plot(radius[order], (default - rays["opd"])[order], color=OPTILAND_COLOUR, lw=2)
     axes[1].set_ylabel("Optiland default - Zemax (waves)")
     for ax in axes:
         ax.set_xlabel("Pupil radius")

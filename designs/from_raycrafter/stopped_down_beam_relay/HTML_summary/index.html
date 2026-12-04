@@ -17,6 +17,7 @@
     <li><a href="#layout">The design</a></li>
     <li><a href="#verdict">RayCrafter against Zemax</a></li>
     <li><a href="#rays">Rays</a></li>
+    <li><a href="#numbers">The numbers behind the rows</a></li>
     <li><a href="#lens-data">Lens data</a></li>
     <li><a href="#zemax-run">How Zemax was run</a></li>
     <li><a href="#reproduce">Reproduce</a></li>
@@ -42,7 +43,7 @@
   <h2>The design</h2>
   <p>A 10 mm beam at 555 nm cut to 1.001 mm by an aperture in front of two ideal 100 mm lenses, saved at the 200 mm gap RayCrafter&#x27;s Collimate found. It once set that gap to 0 mm (raycrafter #193).</p>
 
-  <figure><div class="plate"><img src="../raycrafter_analysis/figs/layout.png" alt="RayCrafter&#x27;s own ray diagram."></div><figcaption>RayCrafter&#x27;s own ray diagram.</figcaption></figure>
+  <figure id="fig-layout"><div class="plate"><img src="../raycrafter_analysis/figs/layout.png" alt="RayCrafter&#x27;s own ray diagram."></div><figcaption>RayCrafter&#x27;s own ray diagram.</figcaption></figure>
 </section>
 
 <section id="verdict">
@@ -61,14 +62,14 @@
   <div class="scroll"><table>
   <thead><tr><th>Quantity</th><th class="num">Largest difference from Zemax</th><th class="num">Match / partial within</th><th>Result</th></tr></thead>
   <tbody>
-    <tr><td>Zemax reads the aperture, fields, wavelength and afocal setting that were meant</td><td class="num">0 warnings</td><td class="num">0 / 0 warnings</td><td><span class="chip ok">Match</span></td></tr>
-    <tr><td>Surfaces: thicknesses, gaps and semi-diameters<span class="src">The project file against the lens data Zemax holds</span></td><td class="num">0 mm</td><td class="num">1e−09 / 1e−06 mm</td><td><span class="chip ok">Match</span></td></tr>
-    <tr><td>Surfaces: curvatures and conics<span class="src">Curvature in 1/mm</span></td><td class="num">0</td><td class="num">1e−12 / 1e−09</td><td><span class="chip ok">Match</span></td></tr>
-    <tr><td>Angular magnification (size)<span class="src">Zemax&#x27;s from its paraxial pupils, RayCrafter&#x27;s from real rays; RayCrafter&#x27;s sign says whether the image is inverted</span></td><td class="num">0 %</td><td class="num">0.0001 / 0.1 %</td><td><span class="chip ok">Match</span></td></tr>
-    <tr><td>Share of the pupil&#x27;s rays that get through the apertures<span class="src">RayCrafter&#x27;s vignetting analysis 1.00 %; Zemax&#x27;s rays allow 1.00 to 1.21 %</span></td><td class="num">0.0025 % points</td><td class="num">0.5 / 2 % points</td><td><span class="chip ok">Match</span></td></tr>
-    <tr><td>Radius of the light at the image<span class="src">Zemax 0.5, RayCrafter 0.49775. Zemax: 331 of 30301 rays get through. RayCrafter: 127 rays of a pattern fitted to the opening</span></td><td class="num">0.4495 %</td><td class="num">1 / 2 %</td><td><span class="chip ok">Match</span></td></tr>
-    <tr><td>Divergence at the gap RayCrafter&#x27;s Collimate found<span class="src">Zemax 5.408471e-13, RayCrafter 3.538276e-13. The exported file is saved at that gap, so Zemax&#x27;s rays must leave it collimated</span></td><td class="num">1.87e−13 µrad</td><td class="num">1 / 50 µrad</td><td><span class="chip ok">Match</span></td></tr>
-    <tr><td>Collimate, run again: the gap<span class="src">Zemax 200, RayCrafter 200. Against the gap in the file that Zemax traced</span></td><td class="num">0 mm</td><td class="num">0.0001 / 0.001 mm</td><td><span class="chip ok">Match</span></td></tr>
+    <tr><td><a class="row-link" href="#zemax-run">Zemax reads the aperture, fields, wavelength and afocal setting that were meant</a></td><td class="num">0 warnings</td><td class="num">0 / 0 warnings</td><td><span class="chip ok">Match</span></td></tr>
+    <tr><td><a class="row-link" href="#lens-data">Surfaces: thicknesses, gaps and semi-diameters</a><span class="src">The project file against the lens data Zemax holds</span></td><td class="num">0 mm</td><td class="num">1e−09 / 1e−06 mm</td><td><span class="chip ok">Match</span></td></tr>
+    <tr><td><a class="row-link" href="#lens-data">Surfaces: curvatures and conics</a><span class="src">Curvature in 1/mm</span></td><td class="num">0</td><td class="num">1e−12 / 1e−09</td><td><span class="chip ok">Match</span></td></tr>
+    <tr><td><a class="row-link" href="#numbers">Angular magnification (size)</a><span class="src">Zemax&#x27;s from its paraxial pupils, RayCrafter&#x27;s from real rays; RayCrafter&#x27;s sign says whether the image is inverted</span></td><td class="num">0 %</td><td class="num">0.0001 / 0.1 %</td><td><span class="chip ok">Match</span></td></tr>
+    <tr><td><a class="row-link" href="#fig-spots">Share of the pupil&#x27;s rays that get through the apertures</a><span class="src">RayCrafter&#x27;s vignetting analysis 1.00 %; Zemax&#x27;s rays allow 1.00 to 1.21 %</span></td><td class="num">0.0025 % points</td><td class="num">0.5 / 2 % points</td><td><span class="chip ok">Match</span></td></tr>
+    <tr><td><a class="row-link" href="#fig-spots">Radius of the light at the image</a><span class="src">Zemax 0.5, RayCrafter 0.49775. Zemax: 331 of 30301 rays get through. RayCrafter: 127 rays of a pattern fitted to the opening</span></td><td class="num">0.4495 %</td><td class="num">1 / 2 %</td><td><span class="chip ok">Match</span></td></tr>
+    <tr><td><a class="row-link" href="#fig-spots">Divergence at the gap RayCrafter&#x27;s Collimate found</a><span class="src">Zemax 5.408471e-13, RayCrafter 3.538276e-13. The exported file is saved at that gap, so Zemax&#x27;s rays must leave it collimated</span></td><td class="num">1.87e−13 µrad</td><td class="num">1 / 50 µrad</td><td><span class="chip ok">Match</span></td></tr>
+    <tr><td><a class="row-link" href="#fig-layout">Collimate, run again: the gap</a><span class="src">Zemax 200, RayCrafter 200. Against the gap in the file that Zemax traced</span></td><td class="num">0 mm</td><td class="num">0.0001 / 0.001 mm</td><td><span class="chip ok">Match</span></td></tr>
   </tbody></table></div>
   </details>
 
@@ -80,9 +81,31 @@
   <p>An aperture stops all but a small part of the beam. Zemax traces a dense hexapolar pupil, of
   which only the middle gets through; RayCrafter fits its pattern to the opening. The rays are therefore not
   paired. With Afocal Image Space ticked Zemax's trace ends on the exit pupil, so its rays are carried on to the image plane.</p>
-  <figure><div class="plate"><img src="../raycrafter_analysis/figs/spots.png" alt="Spot diagrams about the chief ray: Zemax&#x27;s rays (open circles) and RayCrafter&#x27;s (dots)."></div><figcaption>Spot diagrams about the chief ray: Zemax&#x27;s rays (open circles) and RayCrafter&#x27;s (dots).</figcaption></figure>
+  <figure id="fig-spots"><div class="plate"><img src="../raycrafter_analysis/figs/spots.png" alt="Spot diagrams about the chief ray: Zemax&#x27;s rays (open circles) and RayCrafter&#x27;s (dots)."></div><figcaption>Spot diagrams about the chief ray: Zemax&#x27;s rays (open circles) and RayCrafter&#x27;s (dots).</figcaption></figure>
 </section>
 
+
+<section id="numbers">
+  <h2>The numbers behind the rows</h2>
+  <p>For the rows that have no plot of their own. Zemax's values are from our own run;
+  RayCrafter's from its analysis of the project.</p>
+  <div class="scroll"><table>
+  <thead><tr><th>First order</th><th class="num">Zemax</th><th class="num">RayCrafter</th></tr></thead>
+  <tbody>
+      <tr><td>angular magnification</td><td class="num">1</td><td class="num">-1</td></tr>
+  </tbody></table></div>
+  <div class="scroll"><table id="numbers-fields">
+  <thead><tr><th class="num">Field</th><th class="num">Chief ray, Zemax (mm)</th>
+  <th class="num">Chief ray, RayCrafter (mm)</th><th class="num">Share through, Zemax (%)</th>
+  <th class="num">Share through, RayCrafter (%)</th><th class="num">RMS spot, Zemax (mm)</th>
+  <th class="num">RMS spot, RayCrafter (mm)</th>
+  <th class="num">Strehl, Zemax</th><th class="num">Strehl, RayCrafter</th>
+  <th class="num">Worst ray position difference (mm)</th>
+  <th class="num">Worst ray slope difference</th></tr></thead>
+  <tbody>
+      <tr><td class="num">0°</td><td class="num">none</td><td class="num">none</td><td class="num">none</td><td class="num">none</td><td class="num">none</td><td class="num">none</td><td class="num">none</td><td class="num">none</td><td class="num">none</td><td class="num">none</td></tr>
+  </tbody></table></div>
+</section>
 
 <section id="lens-data">
   <h2>Lens data</h2>

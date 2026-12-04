@@ -62,6 +62,6 @@ def section_html(
     return (
         f'  <div class="callout">{verdict_html(rows)} See the table below '
         f'(<a href="{ISSUE}">raycrafter #191</a>).{spot}</p></div>\n'
-        "  <h3>The image curved, as in the file</h3>\n"
+        '  <h3 id="curved-image">The image curved, as in the file</h3>\n'
         f'  <div class="pair">\n{figures}\n  </div>\n{table}\n'
     )

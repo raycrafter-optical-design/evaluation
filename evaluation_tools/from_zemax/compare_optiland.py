@@ -45,11 +45,17 @@ from evaluation_tools.from_zemax.load_system import load
 from evaluation_tools.from_zemax.make_zemax_reference import FIELD_SCAN_POINTS
 from evaluation_tools.from_zemax.optiland_output import local_xy, save, to_np
 from evaluation_tools.from_zemax.zemax_settings import planned_systems
+from evaluation_tools.plot_style import (
+    OPTILAND_COLOUR,
+    OPTILAND_SECOND_COLOUR,
+    ZEMAX_COLOUR,
+    ZEMAX_MARKS,
+)
 
-ZEMAX_COLOUR, OPTILAND_COLOUR, SECOND_COLOUR = "#1a1a1a", "#2a78d6", "#c2410c"
+SECOND_COLOUR = OPTILAND_SECOND_COLOUR
 # The systems with fields of their own, compared field by field.
 FIELD_SYSTEMS = ("field_sweep", "field_sweep_flat_image", "own_fields")
-ZEMAX_MARK = {"color": ZEMAX_COLOUR, "ls": "none", "marker": "o", "ms": 6, "mfc": "none"}
+ZEMAX_MARK = ZEMAX_MARKS
 OPTILAND_LINE = {"color": OPTILAND_COLOUR, "lw": 2}
 
 
@@ -666,9 +672,12 @@ def spots_figure(design_dir: Path, source: Path, work: Path, angles: list[float]
         spots.append(((traced["X"], traced["Y"]), local_xy(op, len(op.surfaces) - 1)))
     extent = 1150 * max(np.max(np.abs(v - v.mean())) for pair in spots for s in pair for v in s)
     for index, (angle, pair) in enumerate(zip(angles, spots)):
-        for row, ((x, y), colour) in enumerate(zip(pair, (ZEMAX_COLOUR, OPTILAND_COLOUR))):
+        for row, ((x, y), colour, marker) in enumerate(
+            zip(pair, (ZEMAX_COLOUR, OPTILAND_COLOUR), ("o", "^"))
+        ):
             ax = axes[row, index]
-            ax.scatter(1000 * (x - x.mean()), 1000 * (y - y.mean()), s=3, color=colour)
+            filled = {"facecolors": "none", "edgecolors": colour} if row == 0 else {"color": colour}
+            ax.scatter(1000 * (x - x.mean()), 1000 * (y - y.mean()), s=5, marker=marker, **filled)
             ax.set_xlim(-extent, extent)
             ax.set_ylim(-extent, extent)
             ax.set_aspect("equal")

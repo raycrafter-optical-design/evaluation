@@ -31,6 +31,7 @@ from evaluation_tools.pages.output import write_page
 from evaluation_tools.pages.raycrafter_sections import (
     design_layout_html,
     not_working_html,
+    numbers_html,
     straight_layout_html,
     tested_html,
     zemax_layouts_html,
@@ -411,6 +412,14 @@ def paired_ray_rows(fields: list[dict], prescription: dict) -> list[dict]:
     ]
 
 
+F_NUMBER_EXPLANATION = (
+    "Compares Zemax's image-space F/# with RayCrafter's f-number, which is the focal length "
+    "over the diameter of the beam that gets through; for an unclipped beam that is the same "
+    "quantity, so the two agree to rounding (they differ only where a rim clips the beam, as on "
+    "clipped_negative_lens, where it is recorded, not scored)"
+)
+
+
 def first_order_rows(first: dict) -> list[dict]:
     """Focal length and f-number, or angular magnification."""
     if "angular_magnification" in first:
@@ -428,6 +437,7 @@ def first_order_rows(first: dict) -> list[dict]:
         first_order_row(
             "Focal length" + (" and f-number" if "f_number" in first else ""),
             {name: ([pair["raycrafter"]], [pair["zemax"]]) for name, pair in first.items()},
+            F_NUMBER_EXPLANATION if "f_number" in first else "",
         )
     ]
 
@@ -1001,7 +1011,7 @@ def body_html(design_dir: Path, design: dict, results: dict, rows: list[dict]) -
 {strehl_explanation(results)}
 {"" if "layout_3d" in figures else straight_layout_html(design_dir)}{rays_html(results)}
 {plots_html(results, labels)}
-{zemax_layouts_html(design_dir, results)}<section id="lens-data">
+{zemax_layouts_html(design_dir, results)}{numbers_html(results)}<section id="lens-data">
   <h2>Lens data</h2>
   <p>The radius and thickness in the project file beside the radius Zemax holds, with Zemax's
   catalogue and index for each glass.</p>

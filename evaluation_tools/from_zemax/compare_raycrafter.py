@@ -55,6 +55,7 @@ from evaluation_tools.from_zemax.compare_optiland import area_weighted_rms, hexa
 from evaluation_tools.from_zemax.huygens_trust import huygens_mtf_untrusted_reason
 from evaluation_tools.from_zemax.make_zemax_reference import FIELD_SCAN_POINTS
 from evaluation_tools.from_zemax.pupil_share import pupil_share
+from evaluation_tools.plot_style import RAYCRAFTER_COLOUR, ZEMAX_MARKS
 from evaluation_tools.refraction import direction_before, sphere_normals
 from evaluation_tools.versions import versions
 
@@ -62,7 +63,7 @@ SYSTEM = "field_sweep_flat_image"
 CURVED_SYSTEM = "field_sweep"  # the same with the image curved, as the file has it
 GALVO_SYSTEM = "as_authored_flat_image"
 AUTHORED_GALVO_SYSTEM = "as_authored"
-ZEMAX = {"color": "#1a1a1a", "ls": "none", "marker": "o", "ms": 6, "mfc": "none", "zorder": 10}
+ZEMAX = ZEMAX_MARKS
 ZEMAX_SECOND = {**ZEMAX, "marker": "s"}
 
 
@@ -1108,7 +1109,7 @@ def galvo_figure(galvo: dict, output: Path) -> str:
         )
         for row in rows
     ]
-    axes[0].semilogy(angle, np.maximum(difference, 1e-16), "o", color="#2a78d6")
+    axes[0].semilogy(angle, np.maximum(difference, 1e-16), "o", color=RAYCRAFTER_COLOUR)
     axes[0].set_title("Chief ray: |RayCrafter - Zemax|", fontsize=10)
     axes[0].set_ylabel("Distance from the axis (mm)")
     for ax, key, scale, label in (
@@ -1117,7 +1118,7 @@ def galvo_figure(galvo: dict, output: Path) -> str:
     ):
         ours = [scale * row[key]["raycrafter"] for row in rows]
         theirs = [scale * row[key]["zemax"] for row in rows]
-        ax.plot(angle, ours, color="#2a78d6", lw=2, label="RayCrafter (equivalent beams)")
+        ax.plot(angle, ours, color=RAYCRAFTER_COLOUR, lw=2, label="RayCrafter (equivalent beams)")
         ax.plot(angle, theirs, **ZEMAX, label="Zemax")
         ax.set_ylabel(label)
         ax.set_ylim(bottom=0)

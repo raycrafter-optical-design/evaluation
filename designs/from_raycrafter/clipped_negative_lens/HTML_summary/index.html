@@ -19,6 +19,7 @@
     <li><a href="#verdict">RayCrafter against Zemax</a></li>
     <li><a href="#rays">Rays</a></li>
     <li><a href="#plots">The entrance pupil</a></li>
+    <li><a href="#numbers">The numbers behind the rows</a></li>
     <li><a href="#lens-data">Lens data</a></li>
     <li><a href="#zemax-run">How Zemax was run</a></li>
     <li><a href="#reproduce">Reproduce</a></li>
@@ -44,7 +45,7 @@
   <h2>The design</h2>
   <p>Thorlabs ACN127-020-A (12.7 mm) under a collimated 20 mm beam at 587.6 nm.</p>
 
-  <figure><div class="plate"><img src="../raycrafter_analysis/figs/layout.png" alt="RayCrafter&#x27;s own ray diagram."></div><figcaption>RayCrafter&#x27;s own ray diagram.</figcaption></figure>
+  <figure id="fig-layout"><div class="plate"><img src="../raycrafter_analysis/figs/layout.png" alt="RayCrafter&#x27;s own ray diagram."></div><figcaption>RayCrafter&#x27;s own ray diagram.</figcaption></figure>
 </section>
 
 <section id="tested">
@@ -69,16 +70,16 @@
   <div class="scroll"><table>
   <thead><tr><th>Quantity</th><th class="num">Largest difference from Zemax</th><th class="num">Match / partial within</th><th>Result</th></tr></thead>
   <tbody>
-    <tr><td>Zemax reads the aperture, fields, wavelength and afocal setting that were meant</td><td class="num">0 warnings</td><td class="num">0 / 0 warnings</td><td><span class="chip ok">Match</span></td></tr>
-    <tr><td>Surfaces: thicknesses, gaps and semi-diameters<span class="src">The project file against the lens data Zemax holds</span></td><td class="num">0 mm</td><td class="num">1e−09 / 1e−06 mm</td><td><span class="chip ok">Match</span></td></tr>
-    <tr><td>Surfaces: curvatures and conics<span class="src">Curvature in 1/mm</span></td><td class="num">0</td><td class="num">1e−12 / 1e−09</td><td><span class="chip ok">Match</span></td></tr>
-    <tr><td>Refractive index of each glass<span class="src">N-BAF10, N-SF6HT</span></td><td class="num">2.22e−16</td><td class="num">1e−06 / 0.0001</td><td><span class="chip ok">Match</span></td></tr>
-    <tr><td>Focal length</td><td class="num">3.33e−14 %</td><td class="num">0.0001 / 0.1 %</td><td><span class="chip ok">Match</span></td></tr>
-    <tr><td>Diameter of the entrance beam that gets through<span class="src">Zemax: between 10.8 and 11 mm (its rings of rays); RayCrafter 10.8 mm. The difference is how far RayCrafter&#x27;s lies outside</span></td><td class="num">1.78e−15 mm</td><td class="num">1e−06 / 0.001 mm</td><td><span class="chip ok">Match</span></td></tr>
-    <tr><td>Share of the pupil&#x27;s rays that get through the apertures<span class="src">RayCrafter&#x27;s vignetting analysis 29.50 %; Zemax&#x27;s rays allow 29.16 to 30.25 %</span></td><td class="num">0 % points</td><td class="num">0.5 / 2 % points</td><td><span class="chip ok">Match</span></td></tr>
-    <tr><td>Radius of the light at the image<span class="src">Zemax 64.283, RayCrafter 64.542. Zemax: 8911 of 30301 rays get through. RayCrafter: 127 rays of its spot pattern</span></td><td class="num">0.4037 %</td><td class="num">1 / 2 %</td><td><span class="chip ok">Match</span></td></tr>
-    <tr><td>RMS spot radius<span class="src">Zemax 44.816, RayCrafter 44.989. Zemax: 8911 of 30301 rays get through. RayCrafter: 127 rays of its spot pattern</span></td><td class="num">0.3867 %</td><td class="num">1 / 2 %</td><td><span class="chip ok">Match</span></td></tr>
-    <tr><td>Divergence behind the lens<span class="src">Zemax 1.9197e+05, RayCrafter 1.9267e+05. Zemax: 8911 of 30301 rays get through. RayCrafter: 127 rays of its spot pattern</span></td><td class="num">0.3682 %</td><td class="num">1 / 2 %</td><td><span class="chip ok">Match</span></td></tr>
+    <tr><td><a class="row-link" href="#zemax-run">Zemax reads the aperture, fields, wavelength and afocal setting that were meant</a></td><td class="num">0 warnings</td><td class="num">0 / 0 warnings</td><td><span class="chip ok">Match</span></td></tr>
+    <tr><td><a class="row-link" href="#lens-data">Surfaces: thicknesses, gaps and semi-diameters</a><span class="src">The project file against the lens data Zemax holds</span></td><td class="num">0 mm</td><td class="num">1e−09 / 1e−06 mm</td><td><span class="chip ok">Match</span></td></tr>
+    <tr><td><a class="row-link" href="#lens-data">Surfaces: curvatures and conics</a><span class="src">Curvature in 1/mm</span></td><td class="num">0</td><td class="num">1e−12 / 1e−09</td><td><span class="chip ok">Match</span></td></tr>
+    <tr><td><a class="row-link" href="#lens-data">Refractive index of each glass</a><span class="src">N-BAF10, N-SF6HT</span></td><td class="num">2.22e−16</td><td class="num">1e−06 / 0.0001</td><td><span class="chip ok">Match</span></td></tr>
+    <tr><td><a class="row-link" href="#numbers">Focal length</a></td><td class="num">3.33e−14 %</td><td class="num">0.0001 / 0.1 %</td><td><span class="chip ok">Match</span></td></tr>
+    <tr><td><a class="row-link" href="#fig-stopped_rays">Diameter of the entrance beam that gets through</a><span class="src">Zemax: between 10.8 and 11 mm (its rings of rays); RayCrafter 10.8 mm. The difference is how far RayCrafter&#x27;s lies outside</span></td><td class="num">1.78e−15 mm</td><td class="num">1e−06 / 0.001 mm</td><td><span class="chip ok">Match</span></td></tr>
+    <tr><td><a class="row-link" href="#fig-stopped_rays">Share of the pupil&#x27;s rays that get through the apertures</a><span class="src">RayCrafter&#x27;s vignetting analysis 29.50 %; Zemax&#x27;s rays allow 29.16 to 30.25 %</span></td><td class="num">0 % points</td><td class="num">0.5 / 2 % points</td><td><span class="chip ok">Match</span></td></tr>
+    <tr><td><a class="row-link" href="#fig-spots">Radius of the light at the image</a><span class="src">Zemax 64.283, RayCrafter 64.542. Zemax: 8911 of 30301 rays get through. RayCrafter: 127 rays of its spot pattern</span></td><td class="num">0.4037 %</td><td class="num">1 / 2 %</td><td><span class="chip ok">Match</span></td></tr>
+    <tr><td><a class="row-link" href="#fig-spots">RMS spot radius</a><span class="src">Zemax 44.816, RayCrafter 44.989. Zemax: 8911 of 30301 rays get through. RayCrafter: 127 rays of its spot pattern</span></td><td class="num">0.3867 %</td><td class="num">1 / 2 %</td><td><span class="chip ok">Match</span></td></tr>
+    <tr><td><a class="row-link" href="#fig-spots">Divergence behind the lens</a><span class="src">Zemax 1.9197e+05, RayCrafter 1.9267e+05. Zemax: 8911 of 30301 rays get through. RayCrafter: 127 rays of its spot pattern</span></td><td class="num">0.3682 %</td><td class="num">1 / 2 %</td><td><span class="chip ok">Match</span></td></tr>
   </tbody></table></div>
   </details>
   <div class="callout info"><strong class="h">Not compared</strong><p><strong>f-number (recorded, not scored: raycrafter #5)</strong>: RayCrafter f/1.860, of the light that gets through. Zemax: image space f/1.004, working f/1.004, both of the whole 20 mm beam: it ignores apertures. With Float By Stop Size: image space f/1.582, working f/1.576</p></div>
@@ -90,12 +91,34 @@
   <p>An aperture stops all but a small part of the beam. Zemax traces a dense hexapolar pupil, of
   which only the middle gets through; RayCrafter fits its pattern to the opening when few of its rays get through. The rays are therefore not
   paired.</p>
-  <figure><div class="plate"><img src="../raycrafter_analysis/figs/spots.png" alt="Spot diagrams about the chief ray: Zemax&#x27;s rays (open circles) and RayCrafter&#x27;s (dots)."></div><figcaption>Spot diagrams about the chief ray: Zemax&#x27;s rays (open circles) and RayCrafter&#x27;s (dots).</figcaption></figure>
+  <figure id="fig-spots"><div class="plate"><img src="../raycrafter_analysis/figs/spots.png" alt="Spot diagrams about the chief ray: Zemax&#x27;s rays (open circles) and RayCrafter&#x27;s (dots)."></div><figcaption>Spot diagrams about the chief ray: Zemax&#x27;s rays (open circles) and RayCrafter&#x27;s (dots).</figcaption></figure>
 </section>
 
 <section id="plots">
   <h2>The entrance pupil</h2>
-  <figure><div class="plate"><img src="../raycrafter_analysis/figs/stopped_rays.png" alt="The entrance pupil: the rays Zemax lets through and those it stops, and the edge of the light RayCrafter lets through."></div><figcaption>The entrance pupil: the rays Zemax lets through and those it stops, and the edge of the light RayCrafter lets through.</figcaption></figure>
+  <figure id="fig-stopped_rays"><div class="plate"><img src="../raycrafter_analysis/figs/stopped_rays.png" alt="The entrance pupil: the rays Zemax lets through and those it stops, and the edge of the light RayCrafter lets through."></div><figcaption>The entrance pupil: the rays Zemax lets through and those it stops, and the edge of the light RayCrafter lets through.</figcaption></figure>
+</section>
+
+<section id="numbers">
+  <h2>The numbers behind the rows</h2>
+  <p>For the rows that have no plot of their own. Zemax's values are from our own run;
+  RayCrafter's from its analysis of the project.</p>
+  <div class="scroll"><table>
+  <thead><tr><th>First order</th><th class="num">Zemax</th><th class="num">RayCrafter</th></tr></thead>
+  <tbody>
+      <tr><td>effective focal length mm</td><td class="num">-20.09</td><td class="num">-20.09</td></tr>
+  </tbody></table></div>
+  <div class="scroll"><table id="numbers-fields">
+  <thead><tr><th class="num">Field</th><th class="num">Chief ray, Zemax (mm)</th>
+  <th class="num">Chief ray, RayCrafter (mm)</th><th class="num">Share through, Zemax (%)</th>
+  <th class="num">Share through, RayCrafter (%)</th><th class="num">RMS spot, Zemax (mm)</th>
+  <th class="num">RMS spot, RayCrafter (mm)</th>
+  <th class="num">Strehl, Zemax</th><th class="num">Strehl, RayCrafter</th>
+  <th class="num">Worst ray position difference (mm)</th>
+  <th class="num">Worst ray slope difference</th></tr></thead>
+  <tbody>
+      <tr><td class="num">0°</td><td class="num">none</td><td class="num">none</td><td class="num">none</td><td class="num">none</td><td class="num">none</td><td class="num">none</td><td class="num">none</td><td class="num">none</td><td class="num">none</td><td class="num">none</td></tr>
+  </tbody></table></div>
 </section>
 
 <section id="lens-data">

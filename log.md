@@ -332,3 +332,7 @@ semi-diameter flag) was downgraded: on `main` the writer treats `semi_aperture` 
 purpose. Checked on `main` cd0a7569: grid distortion after a fold is fixed (optiland#1217), field
 curvature is not; strict GCAT resolution (optiland#942) makes names missing from Optiland's database a
 1.5 / 40 glass, which lowers two columns if upgraded as it is.
+
+## 2026-12-04: One colour per program, and verdict rows link to their plots
+**Decision:** On every plot Zemax is red (open circle), RayCrafter blue (filled diamond) and Optiland amber (filled triangle), set in `evaluation_tools/plot_style.py`. Every verdict row's label links to the plot or table it is computed from (`pages/row_links.py`; figures have ids `fig-<file name>`); a test checks every built page.
+**Why:** Rob (raycrafter #160): the two programs' spots were too alike, and the reader could not click through from a verdict to its data. Okabe-Ito colours stay apart under colour blindness; the markers differ too. Rows whose plot is not drawn link to the numbers table (RayCrafter pages) or the verdict table.

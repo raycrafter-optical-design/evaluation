@@ -13,6 +13,7 @@ from evaluation_tools.from_raycrafter.folds import (
     layouts_problem,
     zemax_layouts,
 )
+from evaluation_tools.pages.row_links import link_label
 from evaluation_tools.pages.rows import failure_phrase
 from evaluation_tools.pages.zemax_run_page import figure_html
 
@@ -51,7 +52,7 @@ def not_working_html(design: dict, rows: list[dict]) -> str:
     if not failing:
         return ""
     items = "".join(
-        f"<li>{html.escape(entry['label'])}: "
+        f"<li>{link_label(html.escape(entry['label']), entry['label'])}: "
         f"{html.escape(failure_phrase(str(entry['difference']), entry.get('note', '')))}</li>"
         for entry in failing
     )
@@ -61,6 +62,67 @@ def not_working_html(design: dict, rows: list[dict]) -> str:
         '<div class="callout"><strong class="h">Not working on this page</strong>'
         f"<ul>{items}</ul>{findings}</div></section>"
     )
+
+
+def _cell(value: object) -> str:
+    """A table cell for a number, or "none" where the analysis gave none."""
+    shown = f"{value:.4g}" if isinstance(value, int | float) else "none"
+    return f'<td class="num">{shown}</td>'
+
+
+def _pair_cells(pair: dict | None) -> str:
+    """Two table cells: Zemax's value, then RayCrafter's."""
+    pair = pair or {}
+    return _cell(pair.get("zemax")) + _cell(pair.get("raycrafter"))
+
+
+def numbers_html(results: dict) -> str:
+    """The numbers behind the rows that have no plot: first-order quantities, then each field's
+    chief ray, share of the pupil through, RMS spot and worst ray differences."""
+    unit = "°" if results["field_unit"] == "deg" else " mm"
+    first = "".join(
+        f"      <tr><td>{html.escape(name.replace('_', ' '))}</td>{_pair_cells(pair)}</tr>\n"
+        for name, pair in results["first_order"].items()
+        if isinstance(pair, dict) and "zemax" in pair
+    )
+    fields = []
+    for entry in results["fields"]:
+        through = entry.get("light_through", {})
+        share = through.get("zemax_share", {}).get("estimate")
+        ours = through.get("raycrafter_vignetting_share")
+        fields.append(
+            f'      <tr><td class="num">{entry["field"]:g}{unit}</td>'
+            + _pair_cells(entry.get("chief_ray_mm"))
+            + _cell(None if share is None else 100 * share)
+            + _cell(None if ours is None else 100 * ours)
+            + _pair_cells(entry.get("rms_spot_mm"))
+            + _pair_cells(entry.get("strehl"))
+            + _cell(entry.get("ray_position_worst_difference_mm"))
+            + _cell(entry.get("ray_slope_worst_difference"))
+            + "</tr>"
+        )
+    return f"""<section id="numbers">
+  <h2>The numbers behind the rows</h2>
+  <p>For the rows that have no plot of their own. Zemax's values are from our own run;
+  RayCrafter's from its analysis of the project.</p>
+  <div class="scroll"><table>
+  <thead><tr><th>First order</th><th class="num">Zemax</th><th class="num">RayCrafter</th></tr></thead>
+  <tbody>
+{first}  </tbody></table></div>
+  <div class="scroll"><table id="numbers-fields">
+  <thead><tr><th class="num">Field</th><th class="num">Chief ray, Zemax (mm)</th>
+  <th class="num">Chief ray, RayCrafter (mm)</th><th class="num">Share through, Zemax (%)</th>
+  <th class="num">Share through, RayCrafter (%)</th><th class="num">RMS spot, Zemax (mm)</th>
+  <th class="num">RMS spot, RayCrafter (mm)</th>
+  <th class="num">Strehl, Zemax</th><th class="num">Strehl, RayCrafter</th>
+  <th class="num">Worst ray position difference (mm)</th>
+  <th class="num">Worst ray slope difference</th></tr></thead>
+  <tbody>
+{chr(10).join(fields)}
+  </tbody></table></div>
+</section>
+
+"""
 
 
 def zemax_side_view_html(design_dir: Path) -> str:

@@ -147,7 +147,7 @@ def test_the_not_working_box_lists_every_failing_row_of_each_tool():
     }
     box = not_working_html(failing)
     assert "Not working on this page" in box and "A &lt;x&gt;" in box and "3 waves" in box
-    assert "G, gives no number (boom)" in box
+    assert ">G</a>, gives no number (boom)" in box
     assert "differs by fails" not in box
     assert "B" not in box.split("<ul>")[1].split("</ul>")[0]
     assert not_working_html({"Optiland": [], "RayCrafter": []}) == ""
