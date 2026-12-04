@@ -19,7 +19,13 @@ from pathlib import Path
 
 from evaluation_tools.designs import load_json
 from evaluation_tools.pages import zemax_run_page
-from evaluation_tools.pages.bespoke_page import not_working_html as bespoke_not_working_html
+from evaluation_tools.pages.bespoke_page import (
+    known_causes_html,
+    known_causes_items,
+)
+from evaluation_tools.pages.bespoke_page import (
+    not_working_html as bespoke_not_working_html,
+)
 from evaluation_tools.pages.comparison import (
     evaluate_rows,
     format_value,
@@ -31,7 +37,7 @@ from evaluation_tools.pages.comparison import (
 )
 from evaluation_tools.pages.design_layout import move_layout_first, move_section_before
 from evaluation_tools.pages.output import write_page
-from evaluation_tools.pages.upstream_links import link_upstream_issues, upstream_links_html
+from evaluation_tools.pages.upstream_links import link_upstream_issues
 
 FRAME_PATH = Path(__file__).with_name("page_wrapper.html")
 AUTHORS_SOURCE = (
@@ -104,13 +110,8 @@ def not_working_html(design: dict, failing: dict[str, list[dict]] | None) -> str
     its own, "What we know about them". Without a Zemax run (``failing`` None) the hand-written
     list alone is shown, as the old box.
     """
-    items = design.get("not_working", [])
-    lis = "".join(
-        f"<li><b>{item['what']}</b> {item['detail']} <i>Cause: {item['cause']}</i> "
-        f"{upstream_links_html(item['issue']) if item['issue'] else ''}</li>"
-        for item in items
-    )
     if failing is None:
+        lis = known_causes_items(design)
         if not lis:
             return ""
         return (
@@ -118,15 +119,7 @@ def not_working_html(design: dict, failing: dict[str, list[dict]] | None) -> str
             '<div class="callout"><strong class="h">Not working on this page</strong>'
             f"<ul>{lis}</ul></div></section>"
         )
-    box = bespoke_not_working_html(failing)
-    if not lis:
-        return box
-    style = "padding-block:0 .4rem;border-bottom:0"
-    return (
-        f"{box}"
-        f'<section id="known-causes" style="{style}"><div class="callout info">'
-        f'<strong class="h">What we know about them</strong><ul>{lis}</ul></div></section>'
-    )
+    return bespoke_not_working_html(failing) + known_causes_html(design)
 
 
 def navigation_html(body: str) -> str:

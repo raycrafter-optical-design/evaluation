@@ -1,8 +1,8 @@
 {
  "versions": {
   "optiland": "0.6.3",
-  "raycrafter": "0.0.9.dev146+g33785fbc4",
-  "raycrafter_commit": "33785fbc4adbcd848a2175610a32f2bbe0e3b71b"
+  "raycrafter": "0.0.9.dev164+g5ecb2efda",
+  "raycrafter_commit": "5ecb2efda7f1c6ef7b6a72fac061fb37b540c36f"
  },
  "raycrafter_branch": "dev (not the release on PyPI)",
  "import_notes": [
@@ -76,7 +76,7 @@
       "raycrafter": 1.0062838441565876
      }
     },
-    "ray_fan_worst_difference_mm": 0.00026167548675815056,
+    "ray_fan_worst_difference_mm": 1.4603940282076344e-07,
     "ray_fan_one_program_percent": 0.0
    },
    {
@@ -95,32 +95,32 @@
       "raycrafter": 2.4606959815612335
      }
     },
-    "ray_fan_worst_difference_mm": 0.0004895672560183972,
+    "ray_fan_worst_difference_mm": 1.8057949446870225e-07,
     "ray_fan_one_program_percent": 0.0
    }
   ],
   "rms_spot_mm": {
    "field_deg": [
     0.0,
-    2.261154618300131,
-    4.515287806195075,
-    6.755508078991992,
-    8.975177889262667,
-    11.168026212949236,
-    13.328245217272373,
-    15.450567750404263,
-    17.530323806515334,
-    19.56347553586734,
-    21.546631648723796,
-    23.47704310129709,
-    25.352582694092884,
-    27.171711644488195,
-    28.93343633947517,
-    30.637258379648912,
-    32.2831207530004,
-    33.87135259026779,
-    35.402614510036386,
-    36.87784610841784,
+    2.136481318360188,
+    4.270055452792116,
+    6.3977863207929815,
+    8.516680675249415,
+    10.62366114446839,
+    12.71554133146155,
+    14.789003839444344,
+    16.840582231886316,
+    18.86664808861134,
+    20.863404474638504,
+    22.826887263364625,
+    24.752975831849657,
+    26.637414614648172,
+    28.47584686852186,
+    30.263861663005102,
+    31.997054570932505,
+    33.671101785060145,
+    35.28184639422812,
+    36.82539438444443,
     38.29821671950095
    ],
    "zemax": [
@@ -148,25 +148,25 @@
    ],
    "raycrafter": [
     0.015019609482435073,
-    0.015029939162305708,
-    0.015099350526857739,
-    0.015351425107077033,
-    0.01601252616551306,
-    0.017413069749091764,
-    0.019936159384162558,
-    0.02393759231353498,
-    0.02698616457617856,
-    0.030854995509657597,
-    0.03710021404301763,
-    0.03834793608830338,
-    0.043231815417954934,
-    0.04643026595840211,
-    0.05977906451434793,
-    0.06719441827321128,
-    0.08020432285109932,
-    0.09404703498131753,
-    0.09287658226740136,
-    0.10298572113410494,
+    0.015028530089684109,
+    0.015085923533548148,
+    0.015290772392328284,
+    0.01582715633966386,
+    0.016973770810889115,
+    0.01907984519040535,
+    0.02250393205244542,
+    0.024951256582825158,
+    0.028467522349229016,
+    0.03407395677640106,
+    0.04140274497901112,
+    0.03987479278503356,
+    0.042993784697773804,
+    0.05599566408296251,
+    0.06363150996256339,
+    0.07139630988186645,
+    0.09145920791633877,
+    0.09103569632156863,
+    0.10721509523521268,
     0.11980136678153577
    ],
    "zemax_operand_counts_stopped_rays": [
@@ -219,25 +219,25 @@
    ],
    "raycrafter": [
     0.7726609454568909,
-    0.7698814309358831,
-    0.7612960442214426,
-    0.7462904424783939,
-    0.727587763359575,
-    0.6992152570283239,
-    0.6689853475991456,
-    0.6475550013046653,
-    0.6372629674797959,
-    0.6331595019683164,
-    0.6496131994787037,
-    0.6941642637082007,
-    0.7801672483483648,
-    0.8986344191610489,
-    1.054207529818798,
-    1.1968903883730133,
-    1.3227819527434366,
-    1.5046328846689772,
-    1.7483295908760057,
-    2.0570491654434857,
+    0.7701820376622553,
+    0.7625323077446401,
+    0.7491528672730031,
+    0.7294821380158251,
+    0.7067117423691618,
+    0.6773412988472846,
+    0.6523005554575795,
+    0.6413688572331785,
+    0.6318025805765266,
+    0.6412892305416602,
+    0.6739480956091343,
+    0.7474852508772979,
+    0.8611083465452263,
+    1.0152653487759973,
+    1.166234807907887,
+    1.30052498301989,
+    1.4772623174930828,
+    1.7216151048525732,
+    2.0473204117154555,
     2.460695993378558
    ],
    "zemax_operand_counts_stopped_rays": [
@@ -267,88 +267,160 @@
   "extra_fields": [
    {
     "extra_field": 1,
-    "field_mm": 16.0,
-    "angle_deg": 30.32611244362246,
-    "zemax_rays_stopped": 44,
+    "field_mm": 7.4,
+    "angle_deg": 14.483119624766804,
+    "zemax_rays_stopped": 0,
     "zemax_rays_traced": 331,
     "zemax_share": {
-     "estimate": 0.9045833333333332,
-     "low": 0.8529166666666665,
-     "high": 0.9529166666666665
+     "estimate": 1.0,
+     "low": 1.0,
+     "high": 1.0
     },
-    "raycrafter_vignetting_share": 0.9016666666666667
+    "raycrafter_vignetting_share": 1.0,
+    "raycrafter_rays_stopped_at_zemax_points": 0,
+    "rays_stopped_in_one_program_only": 0
    },
    {
     "extra_field": 2,
-    "field_mm": 17.0,
-    "angle_deg": 31.861968997452717,
-    "zemax_rays_stopped": 57,
+    "field_mm": 7.7,
+    "angle_deg": 15.056259156647789,
+    "zemax_rays_stopped": 0,
     "zemax_rays_traced": 331,
     "zemax_share": {
-     "estimate": 0.8714999999999999,
-     "low": 0.8098333333333333,
-     "high": 0.9298333333333333
+     "estimate": 1.0,
+     "low": 1.0,
+     "high": 1.0
     },
-    "raycrafter_vignetting_share": 0.8516666666666668
+    "raycrafter_vignetting_share": 1.0,
+    "raycrafter_rays_stopped_at_zemax_points": 0,
+    "rays_stopped_in_one_program_only": 0
    },
    {
     "extra_field": 3,
-    "field_mm": 18.0,
-    "angle_deg": 33.34831082426141,
-    "zemax_rays_stopped": 82,
+    "field_mm": 8.0,
+    "angle_deg": 15.627675501668513,
+    "zemax_rays_stopped": 0,
     "zemax_rays_traced": 331,
     "zemax_share": {
-     "estimate": 0.7984166666666666,
-     "low": 0.7350833333333332,
-     "high": 0.8617499999999999
+     "estimate": 1.0,
+     "low": 1.0,
+     "high": 1.0
     },
-    "raycrafter_vignetting_share": 0.7983333333333335
+    "raycrafter_vignetting_share": 1.0,
+    "raycrafter_rays_stopped_at_zemax_points": 0,
+    "rays_stopped_in_one_program_only": 0
    },
    {
     "extra_field": 4,
-    "field_mm": 19.0,
-    "angle_deg": 34.785589573846146,
-    "zemax_rays_stopped": 104,
+    "field_mm": 8.3,
+    "angle_deg": 16.197291732472657,
+    "zemax_rays_stopped": 5,
     "zemax_rays_traced": 331,
     "zemax_share": {
-     "estimate": 0.7284999999999999,
-     "low": 0.6635,
-     "high": 0.7934999999999999
+     "estimate": 0.9918750000000001,
+     "low": 0.981875,
+     "high": 1.0
     },
-    "raycrafter_vignetting_share": 0.7400000000000001
+    "raycrafter_vignetting_share": 0.9983333333333334,
+    "raycrafter_rays_stopped_at_zemax_points": 5,
+    "rays_stopped_in_one_program_only": 0
    },
    {
     "extra_field": 5,
-    "field_mm": 20.0,
-    "angle_deg": 36.17447453380045,
-    "zemax_rays_stopped": 123,
+    "field_mm": 8.6,
+    "angle_deg": 16.765029929992846,
+    "zemax_rays_stopped": 7,
     "zemax_rays_traced": 331,
     "zemax_share": {
-     "estimate": 0.6719999999999999,
-     "low": 0.6019999999999999,
-     "high": 0.742
+     "estimate": 0.9886250000000001,
+     "low": 0.9752916666666668,
+     "high": 1.0
     },
-    "raycrafter_vignetting_share": 0.675
+    "raycrafter_vignetting_share": 0.9983333333333334,
+    "raycrafter_rays_stopped_at_zemax_points": 7,
+    "rays_stopped_in_one_program_only": 0
    },
    {
     "extra_field": 6,
-    "field_mm": 21.0,
-    "angle_deg": 37.51581820368339,
-    "zemax_rays_stopped": 145,
+    "field_mm": 8.9,
+    "angle_deg": 17.330811172732716,
+    "zemax_rays_stopped": 9,
     "zemax_rays_traced": 331,
     "zemax_share": {
-     "estimate": 0.6054999999999999,
-     "low": 0.5338333333333333,
-     "high": 0.6804999999999999
+     "estimate": 0.9853750000000001,
+     "low": 0.9687083333333334,
+     "high": 1.0
     },
-    "raycrafter_vignetting_share": 0.6116666666666667
+    "raycrafter_vignetting_share": 0.9966666666666668,
+    "raycrafter_rays_stopped_at_zemax_points": 9,
+    "rays_stopped_in_one_program_only": 0
+   },
+   {
+    "extra_field": 7,
+    "field_mm": 9.5,
+    "angle_deg": 18.45618205531521,
+    "zemax_rays_stopped": 11,
+    "zemax_rays_traced": 331,
+    "zemax_share": {
+     "estimate": 0.9821250000000001,
+     "low": 0.9621250000000001,
+     "high": 1.0
+    },
+    "raycrafter_vignetting_share": 0.9933333333333334,
+    "raycrafter_rays_stopped_at_zemax_points": 11,
+    "rays_stopped_in_one_program_only": 0
+   },
+   {
+    "extra_field": 8,
+    "field_mm": 10.5,
+    "angle_deg": 20.311915181632788,
+    "zemax_rays_stopped": 15,
+    "zemax_rays_traced": 331,
+    "zemax_share": {
+     "estimate": 0.975625,
+     "low": 0.9489583333333333,
+     "high": 1.0
+    },
+    "raycrafter_vignetting_share": 0.9816666666666668,
+    "raycrafter_rays_stopped_at_zemax_points": 15,
+    "rays_stopped_in_one_program_only": 0
+   },
+   {
+    "extra_field": 9,
+    "field_mm": 12.2,
+    "angle_deg": 23.40166796978837,
+    "zemax_rays_stopped": 19,
+    "zemax_rays_traced": 331,
+    "zemax_share": {
+     "estimate": 0.969125,
+     "low": 0.9357916666666667,
+     "high": 1.0
+    },
+    "raycrafter_vignetting_share": 0.9666666666666668,
+    "raycrafter_rays_stopped_at_zemax_points": 19,
+    "rays_stopped_in_one_program_only": 0
+   },
+   {
+    "extra_field": 10,
+    "field_mm": 13.9,
+    "angle_deg": 26.395637564005884,
+    "zemax_rays_stopped": 31,
+    "zemax_rays_traced": 331,
+    "zemax_share": {
+     "estimate": 0.9325416666666666,
+     "low": 0.8975416666666666,
+     "high": 0.9658749999999999
+    },
+    "raycrafter_vignetting_share": 0.9433333333333334,
+    "raycrafter_rays_stopped_at_zemax_points": 31,
+    "rays_stopped_in_one_program_only": 0
    }
   ],
   "chief_ray_height_worst_difference_mm": 1.1598716653793417e-08,
   "chief_ray_left_out_fields": [],
   "chief_ray_one_program_blocks_fields": [],
   "other_wavelengths": [],
-  "first_angle_with_stopped_rays_deg": 16.276742105787903,
-  "first_angle_with_stopped_rays_found_by": "raycrafter"
+  "first_angle_with_stopped_rays_deg": 16.197291732472657,
+  "first_angle_with_stopped_rays_found_by": "zemax"
  }
 }

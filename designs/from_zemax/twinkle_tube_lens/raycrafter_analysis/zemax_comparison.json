@@ -1,8 +1,8 @@
 {
  "versions": {
   "optiland": "0.6.3",
-  "raycrafter": "0.0.9.dev146+g33785fbc4",
-  "raycrafter_commit": "33785fbc4adbcd848a2175610a32f2bbe0e3b71b"
+  "raycrafter": "0.0.9.dev164+g5ecb2efda",
+  "raycrafter_commit": "5ecb2efda7f1c6ef7b6a72fac061fb37b540c36f"
  },
  "raycrafter_branch": "dev (not the release on PyPI)",
  "import_notes": [
@@ -65,7 +65,7 @@
   "fields": [
    {
     "field_deg": 0.0,
-    "ray_fan_worst_difference_mm": 4.218847493575595e-15,
+    "ray_fan_worst_difference_mm": 9.325873406851315e-15,
     "ray_fan_one_program_percent": 0.0,
     "pupil_mapping_residual": 6.216418059089534e-06,
     "pupil_density_spread": 1.000081065541807,
@@ -105,7 +105,7 @@
    },
    {
     "field_deg": 0.7,
-    "ray_fan_worst_difference_mm": 1.0658141036401503e-14,
+    "ray_fan_worst_difference_mm": 1.4210854715202004e-14,
     "ray_fan_one_program_percent": 0.0,
     "pupil_mapping_residual": 3.2849740959671634e-05,
     "pupil_density_spread": 1.0002117104237007,
@@ -134,7 +134,7 @@
    },
    {
     "field_deg": 1.4,
-    "ray_fan_worst_difference_mm": 1.0658141036401503e-14,
+    "ray_fan_worst_difference_mm": 1.7763568394002505e-14,
     "ray_fan_one_program_percent": 0.0,
     "pupil_mapping_residual": 5.9507000380805465e-05,
     "pupil_density_spread": 1.0004029127594485,
@@ -192,7 +192,7 @@
    },
    {
     "field_deg": 2.8,
-    "ray_fan_worst_difference_mm": 3.197442310920451e-14,
+    "ray_fan_worst_difference_mm": 3.552713678800501e-14,
     "ray_fan_one_program_percent": 0.0,
     "pupil_mapping_residual": 0.00011300833443310022,
     "pupil_density_spread": 1.0008071920739054,
@@ -427,7 +427,7 @@
   "fields": [
    {
     "field_deg": 0.0,
-    "ray_fan_worst_difference_mm": 4.5954125074199655e-15,
+    "ray_fan_worst_difference_mm": 9.92125964173994e-15,
     "ray_fan_one_program_percent": 0.0,
     "pupil_mapping_residual": 6.216418059089534e-06,
     "pupil_density_spread": 1.000081065541807,
@@ -467,7 +467,7 @@
    },
    {
     "field_deg": 0.7,
-    "ray_fan_worst_difference_mm": 8.881784197001252e-15,
+    "ray_fan_worst_difference_mm": 1.5987211554602254e-14,
     "ray_fan_one_program_percent": 0.0,
     "pupil_mapping_residual": 3.2849740959671634e-05,
     "pupil_density_spread": 1.0002117104237007,
@@ -496,7 +496,7 @@
    },
    {
     "field_deg": 1.4,
-    "ray_fan_worst_difference_mm": 1.0658141036401503e-14,
+    "ray_fan_worst_difference_mm": 1.9539925233402755e-14,
     "ray_fan_one_program_percent": 0.0,
     "pupil_mapping_residual": 5.9507000380805465e-05,
     "pupil_density_spread": 1.0004029127594485,

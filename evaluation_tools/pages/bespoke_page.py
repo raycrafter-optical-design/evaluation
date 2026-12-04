@@ -27,7 +27,7 @@ from evaluation_tools.pages.comparison import (
 from evaluation_tools.pages.design_layout import move_layout_first, move_section_before
 from evaluation_tools.pages.output import write_page
 from evaluation_tools.pages.row_links import link_label
-from evaluation_tools.pages.upstream_links import link_upstream_issues
+from evaluation_tools.pages.upstream_links import link_upstream_issues, upstream_links_html
 
 
 def lens_rows_html(rows: list[dict]) -> str:
@@ -78,6 +78,29 @@ def not_working_html(failing: dict[str, list[dict]]) -> str:
         f"<ul>{items}</ul>"
         '<p class="src">Every failing row of the tables below, against our own Zemax run.</p>'
         "</div></section>\n\n"
+    )
+
+
+def known_causes_items(design: dict) -> str:
+    """The list items of what is known about the failures, written by hand in ``design.json``
+    (``not_working``: what, detail, cause, issue); empty if there are none."""
+    return "".join(
+        f"<li><b>{item['what']}</b> {item['detail']} <i>Cause: {item['cause']}</i> "
+        f"{upstream_links_html(item['issue']) if item['issue'] else ''}</li>"
+        for item in design.get("not_working", [])
+    )
+
+
+def known_causes_html(design: dict) -> str:
+    """The box "What we know about them" below the "Not working" box (``known_causes_items``);
+    empty if the design has nothing written."""
+    items = known_causes_items(design)
+    if not items:
+        return ""
+    style = "padding-block:0 .4rem;border-bottom:0"
+    return (
+        f'<section id="known-causes" style="{style}"><div class="callout info">'
+        f'<strong class="h">What we know about them</strong><ul>{items}</ul></div></section>'
     )
 
 
@@ -160,7 +183,7 @@ def build_design(design_dir: Path, write: bool = True) -> dict:
     )
     template = template_verdicts_drilldown(template, rows)
     if run:  # the box of what fails comes straight after the header, above the layout
-        box = not_working_html(run["failing"])
+        box = not_working_html(run["failing"]) + known_causes_html(design)
         template = template.replace("</header>\n", "</header>\n\n" + box, 1)
     page = (
         template.replace("@@ZEMAX_RUN@@", run["html"] if run else "")

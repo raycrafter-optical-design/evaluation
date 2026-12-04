@@ -32,7 +32,7 @@
   <h1>AC254-050-A as an objective at infinity: RayCrafter (dev) against Zemax</h1>
   <p class="lede">A Thorlabs AC254-050-A turned to work as an objective, exported by RayCrafter and traced by Zemax. Since RayCrafter d5d3377 the export writes ray aiming (<a href="https://github.com/raycrafter-optical-design/raycrafter/issues/204">raycrafter #204</a>), so Zemax fills the stop as RayCrafter does: every ray gets through in both programs, where Zemax stopped 18 % of its rays before. Ray by ray the two now agree to 4.06e-07 mm in position and 6.65e-10 in slope at every field (Match). RayCrafter aims its outermost rays 1e-7 of the stop's radius inside the rim so that none is blocked there (<a href="https://github.com/raycrafter-optical-design/raycrafter/issues/239">raycrafter #239</a>; it was 2e-5, 0.08 µm at this stop's 4 mm radius, which was the whole of the earlier Partial).</p>
   <div class="meta">
-    <span>RayCrafter dev <b>33785fbc</b></span>
+    <span>RayCrafter dev <b>5ecb2efd</b></span>
     <span>Zemax <b>24.1.3</b></span>
     <span>λ <b>0.555 µm</b></span>
     <span>Zemax run <b>2026-12-03</b></span>
@@ -57,7 +57,7 @@
 <section id="verdict">
   <h2>RayCrafter against Zemax</h2>
   <div class="callout warn"><strong class="h">This is RayCrafter's development branch</strong>
-  <p>RayCrafter at commit <a href="https://github.com/raycrafter-optical-design/raycrafter/commit/33785fbc4adbcd848a2175610a32f2bbe0e3b71b">33785fbc</a> of
+  <p>RayCrafter at commit <a href="https://github.com/raycrafter-optical-design/raycrafter/commit/5ecb2efda7f1c6ef7b6a72fac061fb37b540c36f">5ecb2efd</a> of
   <code>dev</code>, not the release on PyPI. The <code>.zmx</code> was exported at
   <a href="https://github.com/raycrafter-optical-design/raycrafter/commit/d5d3377b40443593cb14b1a34265eae860570e5e">d5d3377b</a>.</p></div>
   <p>RayCrafter opens the project itself; Zemax (OpticStudio
@@ -80,7 +80,7 @@
     <tr><td><a class="row-link" href="#fig-ray_differences">Chief ray at the image, every field</a></td><td class="num">3.48e−08 mm</td><td class="num">1e−06 / 0.001 mm</td><td><span class="chip ok">Match</span></td></tr>
     <tr><td><a class="row-link" href="#numbers">Focal length</a></td><td class="num">3.33e−14 %</td><td class="num">0.0001 / 0.1 %</td><td><span class="chip ok">Match</span></td></tr>
     <tr><td><a class="row-link" href="#fig-spots">Divergence of the leaving light, every field</a><span class="src">RayCrafter: RMS angle to the mean direction. Zemax: its RMS spot radius, which is an angle when the image space is afocal</span></td><td class="num">0.07626 %</td><td class="num">0.1 / 2 %</td><td><span class="chip ok">Match</span></td></tr>
-    <tr><td><a class="row-link" href="#numbers">Strehl ratio, every field</a><span class="src">RayCrafter&#x27;s Strehl ratio on the pixel grid of Zemax&#x27;s Huygens PSF, as Zemax reads its own (its largest pixel); Zemax&#x27;s prints three decimals.</span></td><td class="num">0.001495</td><td class="num">0.005 / 0.02</td><td><span class="chip ok">Match</span></td></tr>
+    <tr><td><a class="row-link" href="#numbers">Strehl ratio, every field</a><span class="src">RayCrafter&#x27;s Strehl ratio on the pixel grid of Zemax&#x27;s Huygens PSF, as Zemax reads its own (its largest pixel); Zemax&#x27;s prints three decimals.</span></td><td class="num">0.001494</td><td class="num">0.005 / 0.02</td><td><span class="chip ok">Match</span></td></tr>
     <tr><td><a class="row-link" href="#fig-height_distortion">Grid distortion, largest</a><span class="src">Zemax 0.0681 %, on the leaving angles</span></td><td class="num">1.68e−05 percentage points</td><td class="num">0.005 / 0.05 percentage points</td><td><span class="chip ok">Match</span></td></tr>
     <tr><td><a class="row-link" href="#fig-height_distortion">Distortion against object height</a></td><td class="num">3.22e−09 percentage points</td><td class="num">0.005 / 0.05 percentage points</td><td><span class="chip ok">Match</span></td></tr>
   </tbody></table></div>

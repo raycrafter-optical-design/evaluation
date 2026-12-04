@@ -32,7 +32,7 @@
   <h1>Distortion of a finite object, defocused: RayCrafter (dev) against Zemax</h1>
   <p class="lede">Distortion of a finite object with the image 10 mm out of focus. Rays match ray by ray since RayCrafter launches them as Zemax does (<a href="https://github.com/raycrafter-optical-design/raycrafter/issues/220">raycrafter #220</a>). Not all matches: RMS wavefront, which is 0.024 waves from Zemax's 20.0 (0.1 %).</p>
   <div class="meta">
-    <span>RayCrafter dev <b>33785fbc</b></span>
+    <span>RayCrafter dev <b>5ecb2efd</b></span>
     <span>Zemax <b>24.1.3</b></span>
     <span>λ <b>0.555 µm</b></span>
     <span>Zemax run <b>2026-12-03</b></span>
@@ -57,7 +57,7 @@
 <section id="verdict">
   <h2>RayCrafter against Zemax</h2>
   <div class="callout warn"><strong class="h">This is RayCrafter's development branch</strong>
-  <p>RayCrafter at commit <a href="https://github.com/raycrafter-optical-design/raycrafter/commit/33785fbc4adbcd848a2175610a32f2bbe0e3b71b">33785fbc</a> of
+  <p>RayCrafter at commit <a href="https://github.com/raycrafter-optical-design/raycrafter/commit/5ecb2efda7f1c6ef7b6a72fac061fb37b540c36f">5ecb2efd</a> of
   <code>dev</code>, not the release on PyPI. The <code>.zmx</code> was exported at
   <a href="https://github.com/raycrafter-optical-design/raycrafter/commit/d5d3377b40443593cb14b1a34265eae860570e5e">d5d3377b</a>.</p></div>
   <p>RayCrafter opens the project itself; Zemax (OpticStudio
@@ -85,7 +85,7 @@
     <tr><td><a class="row-link" href="#fig-ray_differences">Chief ray at the image, every field</a></td><td class="num">2.66e−15 mm</td><td class="num">1e−06 / 0.001 mm</td><td><span class="chip ok">Match</span></td></tr>
     <tr><td><a class="row-link" href="#numbers">Focal length</a></td><td class="num">0 %</td><td class="num">0.0001 / 0.1 %</td><td><span class="chip ok">Match</span></td></tr>
     <tr><td><a class="row-link" href="#fig-spots">RMS spot radius, every field</a><span class="src">Zemax by Gaussian quadrature, RayCrafter from its spot diagram</span></td><td class="num">0 %</td><td class="num">0.1 / 2 %</td><td><span class="chip ok">Match</span></td></tr>
-    <tr><td><a class="row-link" href="#fig-ray_differences">Ray fans, tangential and sagittal</a></td><td class="num">1.6e−14 mm</td><td class="num">1e−06 / 0.001 mm</td><td><span class="chip ok">Match</span></td></tr>
+    <tr><td><a class="row-link" href="#fig-ray_differences">Ray fans, tangential and sagittal</a></td><td class="num">1.64e−14 mm</td><td class="num">1e−06 / 0.001 mm</td><td><span class="chip ok">Match</span></td></tr>
     <tr><td><a class="row-link" href="#fig-spots">RMS spot against focus, every field</a><span class="src">Where the two ranges overlap</span></td><td class="num">0.02452 % of the largest</td><td class="num">0.1 / 2 % of the largest</td><td><span class="chip ok">Match</span></td></tr>
     <tr><td><a class="row-link" href="#numbers">RMS wavefront, every field</a><span class="src">The difference is over 0.01 waves but within 1 % of Zemax&#x27;s value, so it is not a fail</span></td><td class="num">0.02433 waves</td><td class="num">0.001 / 0.01 waves, or 1 % of Zemax&#x27;s if larger, to fail</td><td><span class="chip warn">Partial</span></td></tr>
     <tr><td><a class="row-link" href="#fig-height_distortion">Grid distortion, largest</a><span class="src">Zemax 0.158 %</span></td><td class="num">4.28e−07 percentage points</td><td class="num">0.005 / 0.05 percentage points</td><td><span class="chip ok">Match</span></td></tr>

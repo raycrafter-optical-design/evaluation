@@ -33,7 +33,7 @@
   <p class="lede">A scan lens (the file's lens comments name LC1120-B, LB1106-B and an ACT508-200-B pair) for a 5.5 mm beam at 0.92 um, with the stop at the first surface: spherical surfaces, no tilts or fold mirror, one configuration, fields at 0, 5 and 11 degrees. Compared with our own Zemax run. RayCrafter (dev) matches on every row: focal length 73.36 mm and f/13.34 to rounding, its rays, chief rays, RMS spot and distortion to rounding, its Strehl ratios on Zemax's pixel grid within 0.0035, its MTF within 0.002, and its RMS wavefront against field within 0.001 waves (largest difference 0.00095 waves, so just inside the match limit). Optiland traces the same rays to rounding and gives the same OPD and Zernike coefficients, but its RMS spot against field is 55.1 % away (it weights the rings of the pupil equally, Zemax does not) and its RMS wavefront against field differs by up to 0.082 waves (it keeps piston and tilt); its Strehl ratios (0.0098 from Zemax's Huygens PSF with the glass's absorption divided out) and its largest grid distortion (3.100 % against 3.139 %) are Partial. Its distortion and field curvature analyses match Zemax at the primary wavelength, 0.92 um (until round 6's review they were read at the file's first wavelength, 0.78 um, which put its field curvature 0.12 mm off).</p>
   <div class="meta">
     <span>optiland <b>0.6.3</b></span>
-    <span>RayCrafter dev <b>33785fbc</b></span>
+    <span>RayCrafter dev <b>5ecb2efd</b></span>
     <span>λ <b>0.78, 0.92, 1.064 µm</b></span>
     <span>Zemax <b>OpticStudio 22.2.1</b> (file)</span>
     <span>EPD <b>5.5 mm</b></span>
@@ -106,7 +106,7 @@
 <section id="verdict-raycrafter">
   <h2>RayCrafter against Zemax</h2>
   <div class="callout warn"><strong class="h">This is RayCrafter's development branch</strong>
-  <p>Tested at commit <a href="https://github.com/raycrafter-optical-design/raycrafter/commit/33785fbc4adbcd848a2175610a32f2bbe0e3b71b">33785fbc</a> of <code>dev</code>, not the release on PyPI.</p></div>
+  <p>Tested at commit <a href="https://github.com/raycrafter-optical-design/raycrafter/commit/5ecb2efda7f1c6ef7b6a72fac061fb37b540c36f">5ecb2efd</a> of <code>dev</code>, not the release on PyPI.</p></div>
 
   <p>The rows below are on a system with a flat image.</p>
   <div class="tally"><div><b style="color:var(--ok)">12</b><span>matching</span></div><div><b style="color:var(--warn)">0</b><span>partial</span></div><div><b style="color:var(--bad)">0</b><span>failing</span></div></div>
@@ -117,7 +117,7 @@
   <tbody>
     <tr><td><a class="row-link" href="#verdict-optiland">Focal length and f-number</a></td><td class="num">4.22e−13 %</td><td class="num">0.0001 / 0.1 %</td><td><span class="chip ok">Match</span></td></tr>
     <tr><td><a class="row-link" href="#verdict-optiland">Chief ray at the image, every field</a><span class="src">Fields where both programs block the chief ray are left out</span></td><td class="num">7.82e−14 mm</td><td class="num">1e−06 / 0.001 mm</td><td><span class="chip ok">Match</span></td></tr>
-    <tr><td><a class="row-link" href="#verdict-optiland">Ray fan (tangential), every field</a><span class="src">Fields where no ray gets through are left out</span></td><td class="num">3.02e−14 mm</td><td class="num">1e−06 / 0.001 mm</td><td><span class="chip ok">Match</span></td></tr>
+    <tr><td><a class="row-link" href="#verdict-optiland">Ray fan (tangential), every field</a><span class="src">Fields where no ray gets through are left out</span></td><td class="num">3.91e−14 mm</td><td class="num">1e−06 / 0.001 mm</td><td><span class="chip ok">Match</span></td></tr>
     <tr><td><a class="row-link" href="#verdict-optiland">Ray fan: pupil points with a ray in one program only, every field</a><span class="src">Light that one program lets through and the other stops: vignetting that differs. Zemax draws a tangential fan point only if the ray one step lower in the pupil also gets through, so its window really starts one to two steps below its first point and ends up to one step above its last; a point where the edge may be is undecided and not counted (raycrafter #258); the sagittal fan is not compared (no vignetted sagittal reference to show Zemax does the same)</span></td><td class="num">0 %</td><td class="num">0 / 1 %</td><td><span class="chip ok">Match</span></td></tr>
     <tr><td><a class="row-link" href="#fig-rms_vs_field">RMS spot against field</a></td><td class="num">0 %</td><td class="num">0.1 / 2 %</td><td><span class="chip ok">Match</span></td></tr>
     <tr><td><a class="row-link" href="#fig-wavefront_vs_field">RMS wavefront against field</a></td><td class="num">0.000954 waves</td><td class="num">0.001 / 0.01 waves, or 1 % of Zemax&#x27;s if larger, to fail</td><td><span class="chip ok">Match</span></td></tr>

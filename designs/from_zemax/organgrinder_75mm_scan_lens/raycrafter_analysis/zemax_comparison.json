@@ -1,8 +1,8 @@
 {
  "versions": {
   "optiland": "0.6.3",
-  "raycrafter": "0.0.9.dev146+g33785fbc4",
-  "raycrafter_commit": "33785fbc4adbcd848a2175610a32f2bbe0e3b71b"
+  "raycrafter": "0.0.9.dev164+g5ecb2efda",
+  "raycrafter_commit": "5ecb2efda7f1c6ef7b6a72fac061fb37b540c36f"
  },
  "raycrafter_branch": "dev (not the release on PyPI)",
  "import_notes": [
@@ -46,7 +46,7 @@
   "fields": [
    {
     "field_deg": 0.0,
-    "ray_fan_worst_difference_mm": 2.5757174171303632e-14,
+    "ray_fan_worst_difference_mm": 2.4868995751603507e-14,
     "ray_fan_one_program_percent": 0.0,
     "pupil_mapping_residual": 0.00018162411466802157,
     "pupil_density_spread": 1.0023704023940816,
@@ -66,7 +66,7 @@
    },
    {
     "field_deg": 5.0,
-    "ray_fan_worst_difference_mm": 1.9539925233402755e-14,
+    "ray_fan_worst_difference_mm": 3.6415315207705135e-14,
     "ray_fan_one_program_percent": 0.0,
     "pupil_mapping_residual": 0.0005116851172831178,
     "pupil_density_spread": 1.003677614806053,
@@ -86,7 +86,7 @@
    },
    {
     "field_deg": 11.0,
-    "ray_fan_worst_difference_mm": 3.019806626980426e-14,
+    "ray_fan_worst_difference_mm": 3.907985046680551e-14,
     "ray_fan_one_program_percent": 0.0,
     "pupil_mapping_residual": 0.00097791877100676,
     "pupil_density_spread": 1.0050735732501104,

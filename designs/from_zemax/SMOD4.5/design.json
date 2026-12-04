@@ -17,5 +17,13 @@
   7,
   10
  ],
- "raycrafter": "compared, on the folded file with the ideal objective widened"
+ "raycrafter": "compared, on the folded file with the ideal objective widened",
+ "not_working": [
+  {
+   "what": "RayCrafter: RMS wavefront against field, Strehl ratio and one-wavelength MTF off axis.",
+   "detail": "The RMS wavefront differs from Zemax's by up to 0.01854 waves (every wavelength); the Strehl ratio by up to 0.0761 at 10 deg (0.0425 with every ray at the same amplitude, as in Zemax's Huygens PSF); the MTF by up to 0.120 from Zemax's Huygens MTF at 10 deg.",
+   "cause": "In part known. RMS wavefront: RayCrafter weights it by the file's Gaussian apodization and Zemax does not (<a href=\"https://github.com/raycrafter-optical-design/raycrafter/issues/244\">raycrafter #244</a>, which names this row); the rest grows with field angle, as on fold_SMOD45 (<a href=\"https://github.com/raycrafter-optical-design/raycrafter/issues/199\">raycrafter #199</a>). Strehl ratio and MTF: the ideal objective follows the tangent law, so the density of rays in direction cosine varies across the pupil, and RayCrafter's energy-conserving weighting of the pupil, Zemax's Huygens weighting (every ray alike) and its FFT weighting (even) all differ (<a href=\"https://github.com/raycrafter-optical-design/raycrafter/issues/236\">raycrafter #236</a>, <a href=\"https://github.com/raycrafter-optical-design/evaluation/issues/86\">evaluation #86</a>); what is left at 10 deg is open in <a href=\"https://github.com/raycrafter-optical-design/raycrafter/issues/199\">raycrafter #199</a>.",
+   "issue": ""
+  }
+ ]
 }

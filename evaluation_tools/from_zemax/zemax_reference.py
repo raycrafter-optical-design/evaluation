@@ -422,9 +422,12 @@ def wavefront_map_rms_waves(path: Path) -> float:
     in waves.
 
     The map is referenced to the chief ray, and the RMS its listing prints (four decimals) keeps
-    the tilt. Taking the best plane out gives the centroid reference of Zemax's RMS operands,
-    and of RayCrafter's RMS wavefront (mean and tilt removed). Every point inside the pupil
-    weighs alike, as the points are evenly spaced over it; points outside it are NaN.
+    the tilt. The best plane in the map's normalised pupil coordinates is taken out. That is the
+    convention of Zemax's RMS operand for a collimated output only: for a focused one Zemax's
+    operand, and RayCrafter's RMS wavefront, take the tilt out in the rays' direction cosines,
+    and a plane in pupil coordinates was 1.5 to 8 % from Zemax's operand (raycrafter #243); the
+    map alone has no cosines to do that with. Every point inside the pupil weighs alike, as the
+    points are evenly spaced over it; points outside it are NaN.
     """
     values = grid(path)
     if not np.isfinite(values).any():
