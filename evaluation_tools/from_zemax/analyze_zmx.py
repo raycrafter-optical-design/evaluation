@@ -581,7 +581,7 @@ def main(design_dir: Path) -> None:
         "wavefront": probe_wavefront(op, primary),
     }
     try:
-        results["EFL_mm"] = float(to_np(op.paraxial.f2()))
+        results["EFL_mm"] = float(to_np(op.paraxial.f2()).ravel()[0])
     except Exception as error:  # noqa: BLE001 - recorded as a finding, not a crash
         results["EFL_mm"] = None
         results["paraxial_error"] = str(error).splitlines()[0][:200]

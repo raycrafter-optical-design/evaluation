@@ -315,3 +315,20 @@ Supersedes the open pull request for evaluation #83 (f-number within 0.01 is Par
 **Decision:** (1) Pin moved to RayCrafter `a2f0adf` (raycrafter #218 wavefront far from focus and pivot exit pupil, #233 converged ideal-lens slope fit, #198 cut-beam tests). (2) `compare_raycrafter` no longer sets `wavefront_unavailable` when RayCrafter declines the PSF but gives a finite RMS wavefront and Zemax made no Huygens PSF or Strehl-against-field curve for the design: the RMS wavefront is compared with the RMS of Zemax's Wavefront Map at every field with a map (a row of its own, the usual wavefront tolerance); the PSF refusal stays in the note. Where Zemax did make a PSF or Strehl, a refusal is a Fail row as before. (3) `OPD_PER_RAY_TANGENTIAL` match limit 1e-4 to 1e-3 waves (lambda/1000, the rounding level of the RMS wavefront rows). (4) fold_clipping_mirror's Strehl row stays not scored; the page gives the likely cause (the Huygens integral against Zemax's linear-index map and FFT), marked not yet confirmed, instead of "not yet explained" (review: the two-mirror run is the test, so the page must not call it settled).
 **Why:** (2) raycrafter #218's handoff: RayCrafter's RMS agrees with Zemax's map to 0.4 % (relay) and 0.7 to 7 % (twinkle_collection), and Zemax gives no Strehl there, so "no wavefront" was wrong. (3) The 1e-4 was set when the fit had degree 4 on lightly aberrated SMOD4.5 (1e-5). The probe's tangential fan is path-independent, so what is left is the fit: it falls with the degree allowed (0.0026, 0.0005, 0.00028 waves at 10 deg for limits 10, 12, 16; `degree_check` in the probe's JSON) and never reaches the path-sized 0.03 to 0.24 of the other fans. It was a stale limit, not a code slip; the sagittal and all-ray limits are untouched. (4) raycrafter #198's handoff: Zemax's own plane-fit residual is 0.0093 (limit 0.005), RayCrafter's sum is the Huygens integral, the geometric models vary 0.19 to 0.24 with the sphere radius; a two-mirror clipping design (design added: `fold_periscope_clipping_mirror`) tests the Huygens sign.
 **Rejected:** a looser tangential limit than lambda/1000 (nothing needs it); comparing the Huygens Strehl of fold_clipping_mirror (Zemax's sphere sign, evaluation #84).
+
+## 2026-12-04: Audit of the Optiland column; every Upstream issue starts with what to file
+**Decision:** every Optiland problem has one `Upstream` issue that opens with a box: what happened,
+exactly what to file and where (issue, comment or PR, with the diffs against 0.6.3 and `main`, the
+test, title and body), the ready-to-paste text, a stand-alone `upstream/repro_*.py` run on both
+versions, and the rows and RayCrafter response. PR diffs are in `upstream/patches/` (`.patch`, so
+the whitespace hooks leave them alone). Rob files; agents only draft and never post to Optiland.
+**Why:** the Optiland column was 76/15/77 and most of its failures had no stated cause. US08964096-2
+(0/2/12) turned out to be four separate causes (vignetting decenter, rim-overlap roots, a `MAZH`
+solve, glass data) plus an asphere term in the Seidel sums; the reader also ignores `RAIM`. Found
+by putting Zemax's value in one at a time until all 331 rays agreed to 1.4e-7 mm.
+**Also:** `float(optic.paraxial.FNO())` raised for a floating stop on NumPy 2.5, which made the
+US005899585 f-number row an error, not a verdict; it now reads `float(np.ravel(x)[0])`. #18 (fixed
+semi-diameter flag) was downgraded: on `main` the writer treats `semi_aperture` as automatic on
+purpose. Checked on `main` cd0a7569: grid distortion after a fold is fixed (optiland#1217), field
+curvature is not; strict GCAT resolution (optiland#942) makes names missing from Optiland's database a
+1.5 / 40 glass, which lowers two columns if upgraded as it is.

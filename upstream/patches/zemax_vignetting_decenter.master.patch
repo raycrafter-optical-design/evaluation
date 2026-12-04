@@ -1,0 +1,283 @@
+diff --git a/optiland/fields/field.py b/optiland/fields/field.py
+index b01a2644..df13207b 100644
+--- a/optiland/fields/field.py
++++ b/optiland/fields/field.py
+@@ -19,6 +19,9 @@ class Field:
+             ``1 - vx``.
+         vy (float): The vignette factor in the y-direction, applied to the
+             pupil y coordinate in the same way.
++        dx (float): The vignetting decenter in the x-direction (Zemax VDX): the
++            normalized pupil x coordinate is shifted by ``dx`` after it is scaled.
++        dy (float): The vignetting decenter in the y-direction (Zemax VDY).
+         weight (float): The relative importance scalar for this field.
+             Non-negative; 0.0 means excluded from weighted contexts.
+ 
+@@ -31,11 +34,15 @@ class Field:
+         vignette_factor_x: float = 0.0,
+         vignette_factor_y: float = 0.0,
+         weight: float = 1.0,
++        vignette_decenter_x: float = 0.0,
++        vignette_decenter_y: float = 0.0,
+     ) -> None:
+         self.x = x
+         self.y = y
+         self.vx = vignette_factor_x
+         self.vy = vignette_factor_y
++        self.dx = vignette_decenter_x
++        self.dy = vignette_decenter_y
+         self.weight = weight  # uses the validated setter
+ 
+     @property
+@@ -56,13 +63,17 @@ class Field:
+             A dictionary representation of the field.
+ 
+         """
+-        return {
++        field_dict = {
+             "x": self.x,
+             "y": self.y,
+             "vx": self.vx,
+             "vy": self.vy,
+             "weight": self.weight,
+         }
++        if self.dx or self.dy:
++            field_dict["dx"] = self.dx
++            field_dict["dy"] = self.dy
++        return field_dict
+ 
+     @classmethod
+     def from_dict(cls, field_dict: dict) -> Field:
+@@ -81,4 +92,6 @@ class Field:
+             field_dict.get("vx", 0.0),
+             field_dict.get("vy", 0.0),
+             field_dict.get("weight", 1.0),
++            field_dict.get("dx", 0.0),
++            field_dict.get("dy", 0.0),
+         )
+diff --git a/optiland/fields/field_group.py b/optiland/fields/field_group.py
+index 621835ff..f145fa87 100644
+--- a/optiland/fields/field_group.py
++++ b/optiland/fields/field_group.py
+@@ -116,6 +116,38 @@ class FieldGroup:
+         """be.ndarray: Vignetting factors in y for each field."""
+         return be.array([field.vy for field in self.fields])
+ 
++    @property
++    def dx(self):
++        """be.ndarray: Vignetting decenters in x for each field."""
++        return be.array([field.dx for field in self.fields])
++
++    @property
++    def dy(self):
++        """be.ndarray: Vignetting decenters in y for each field."""
++        return be.array([field.dy for field in self.fields])
++
++    def get_vig_decenter(self, Hx, Hy):
++        """Returns the vignetting decenters ``(dx, dy)`` of the nearest defined field.
++
++        Args:
++            Hx (float): The normalized x component of the field.
++            Hy (float): The normalized y component of the field.
++
++        Returns:
++            tuple: The x and y vignetting decenters.
++        """
++        max_field = self.max_field
++        if max_field == 0:
++            x_fields = self.x_fields
++            y_fields = self.y_fields
++        else:
++            x_fields = self.x_fields / max_field
++            y_fields = self.y_fields / max_field
++        fields = be.stack((x_fields, y_fields), axis=-1)
++        d_data = be.stack((self.dx, self.dy), axis=-1)
++        result = be.nearest_nd_interpolator(fields, d_data, Hx, Hy)
++        return result[..., 0], result[..., 1]
++
+     def get_vig_factor(self, Hx, Hy):
+         """Calculates the vignetting factors for a given field position.
+ 
+@@ -151,8 +183,9 @@ class FieldGroup:
+         """Maps normalized pupil coordinates onto the vignetted pupil.
+ 
+         Each pupil coordinate is compressed by ``(1 - v)``, where ``v`` is the
+-        vignetting factor of the nearest defined field. This is the single
+-        place where vignetting is applied, so every ray aimer and every trace
++        vignetting factor of the nearest defined field, then shifted by the
++        field's vignetting decenter (Zemax: ``p' = VD + (1 - VC) p``). This is the
++        single place where vignetting is applied, so every ray aimer and every trace
+         entry point sees the same pupil. When no field is vignetted, the
+         inputs are returned unchanged.
+ 
+@@ -166,10 +199,13 @@ class FieldGroup:
+             tuple: The vignetted ``(Px, Py)``.
+ 
+         """
+-        if not any(field.vx or field.vy for field in self.fields):
++        if not any(
++            field.vx or field.vy or field.dx or field.dy for field in self.fields
++        ):
+             return Px, Py
+         vx, vy = self.get_vig_factor(Hx, Hy)
+-        return Px * (1 - vx), Py * (1 - vy)
++        dx, dy = self.get_vig_decenter(Hx, Hy)
++        return dx + Px * (1 - vx), dy + Py * (1 - vy)
+ 
+     def get_field_coords(self) -> list[tuple[ScalarOrArray, ScalarOrArray]]:
+         """Returns the coordinates of the fields.
+@@ -203,6 +239,8 @@ class FieldGroup:
+         vx: float = 0.0,
+         vy: float = 0.0,
+         weight: float = 1.0,
++        dx: float = 0.0,
++        dy: float = 0.0,
+     ):
+         """Add a field to the list of fields.
+ 
+@@ -218,9 +256,13 @@ class FieldGroup:
+                 weight of 0.0 means this field is excluded from optimization
+                 and weighted analysis but is still present in standalone
+                 analysis outputs. Negative values raise ValueError.
++            dx: The x vignetting decenter of the field (Zemax VDX).
++                Defaults to 0.0.
++            dy: The y vignetting decenter of the field (Zemax VDY).
++                Defaults to 0.0.
+ 
+         """
+-        new_field = Field(x, y, vx, vy, weight)
++        new_field = Field(x, y, vx, vy, weight, dx, dy)
+         self.fields.append(new_field)
+ 
+     def set_type(self, field_type: str) -> None:
+diff --git a/optiland/fileio/zemax/reader/converter.py b/optiland/fileio/zemax/reader/converter.py
+index 2e8ccd83..39ab3b19 100644
+--- a/optiland/fileio/zemax/reader/converter.py
++++ b/optiland/fileio/zemax/reader/converter.py
+@@ -325,13 +325,8 @@ class ZemaxToOpticConverter(BaseOpticReader):
+             vig_x = [0.0] * len(field_x)
+             vig_y = [0.0] * len(field_y)
+ 
+-        try:
+-            dx = self.data["fields"]["vignette_decenter_x"]
+-            dy = self.data["fields"]["vignette_decenter_y"]
+-            if any(dx) or any(dy):
+-                print("Warning: Vignette decentering is not supported.")
+-        except KeyError:
+-            pass
++        dx = self.data["fields"].get("vignette_decenter_x", [0.0] * len(field_x))
++        dy = self.data["fields"].get("vignette_decenter_y", [0.0] * len(field_y))
+ 
+         weights = self.data["fields"].get("weights", [1.0] * len(field_x))
+         for k in range(len(field_x)):
+@@ -341,6 +336,8 @@ class ZemaxToOpticConverter(BaseOpticReader):
+                 vx=vig_x[k],
+                 vy=vig_y[k],
+                 weight=weights[k],
++                dx=dx[k],
++                dy=dy[k],
+             )
+ 
+     def _configure_wavelengths(self) -> None:
+diff --git a/optiland/fileio/zemax/writer/formatter.py b/optiland/fileio/zemax/writer/formatter.py
+index 969637bc..2fc2d845 100644
+--- a/optiland/fileio/zemax/writer/formatter.py
++++ b/optiland/fileio/zemax/writer/formatter.py
+@@ -140,8 +140,8 @@ class OpticToZemaxConverter:
+             "weights": [1.0] * n,
+             "vignette_compress_x": vcx,
+             "vignette_compress_y": vcy,
+-            "vignette_decenter_x": [0.0] * n,
+-            "vignette_decenter_y": [0.0] * n,
++            "vignette_decenter_x": [float(f.dx) for f in fields],
++            "vignette_decenter_y": [float(f.dy) for f in fields],
+             "vignette_tangent_angle": [0.0] * n,
+         }
+ 
+diff --git a/tests/test_fileio/test_zemax_reader.py b/tests/test_fileio/test_zemax_reader.py
+index 9ad928ca..d18bf764 100644
+--- a/tests/test_fileio/test_zemax_reader.py
++++ b/tests/test_fileio/test_zemax_reader.py
+@@ -413,7 +413,7 @@ class TestZemaxToOpticConverterExtended:
+                 {"type": "unsupported_surface_type"}
+             )
+ 
+-    def test_configure_fields_vignette_warning(self, capsys):
++    def test_configure_fields_keeps_the_vignette_decenter(self):
+         zemax_data = {
+             "surfaces": {},
+             "aperture": {"EPD": 10},
+@@ -429,8 +429,8 @@ class TestZemaxToOpticConverterExtended:
+         converter = ZemaxToOpticConverter(zemax_data)
+         converter.optic = Optic()
+         converter._configure_fields()
+-        captured = capsys.readouterr()
+-        assert "Warning: Vignette decentering is not supported." in captured.out
++        assert converter.optic.fields[0].dx == 0.1
++        assert converter.optic.fields[0].dy == 0.0
+ 
+     def test_configure_surfaces_coordinate_break(self):
+         zemax_data = {
+diff --git a/tests/test_fileio/test_zemax_vignetting_decenter.py b/tests/test_fileio/test_zemax_vignetting_decenter.py
+new file mode 100644
+index 00000000..c5d7f33f
+--- /dev/null
++++ b/tests/test_fileio/test_zemax_vignetting_decenter.py
+@@ -0,0 +1,58 @@
++"""The Zemax reader keeps a field's vignetting decenter (VDX, VDY)."""
++
++from __future__ import annotations
++
++import numpy as np
++
++import optiland.backend as be
++from optiland.fileio import load_zemax_file
++
++from ..utils import assert_allclose
++
++ZMX = """VERS 140730 64 26155
++MODE SEQ
++UNIT MM X W X CM MR CPMM
++ENPD 10
++RAIM 0 {aiming} 1 1 0 0 0 0 0
++WAVM 1 0.5875618 1
++PWAV 1
++FTYP 0 0 2 1 0 0 0
++XFLN 0 0
++YFLN 0 10
++VDXN 0 0
++VDYN 0 -0.2
++VCXN 0 0
++VCYN 0 0.2
++VANN 0 0
++SURF 0
++  TYPE STANDARD
++  CURV 0.0 0 0 0 0 ""
++  DISZ INFINITY
++SURF 1
++  TYPE STANDARD
++  CURV 0.0 0 0 0 0 ""
++  DISZ 50
++  DIAM 5 1 0 0 1 ""
++  STOP
++SURF 2
++  TYPE STANDARD
++  CURV 0.0 0 0 0 0 ""
++  DISZ 0
++  DIAM 20 1 0 0 1 ""
++"""
++
++
++def _load(tmp_path, aiming):
++    path = tmp_path / "window.zmx"
++    path.write_text(ZMX.format(aiming=aiming))
++    return load_zemax_file(str(path))
++
++
++def test_the_vignetting_decenter_moves_the_pupil_window(set_test_backend, tmp_path):
++    optic = _load(tmp_path, aiming=0)
++    stop_heights = []
++    for pupil_y in (-1.0, 0.0, 1.0):
++        optic.trace_generic(Hx=0.0, Hy=1.0, Px=0.0, Py=pupil_y, wavelength=0.5875618)
++        stop_heights.append(float(be.to_numpy(optic.surfaces[1].y).ravel()[0]))
++    # Zemax: py' = VDY + (1 - VCY) py, on a stop of radius 5 mm.
++    assert_allclose(np.array(stop_heights), [-5.0, -1.0, 3.0], atol=1e-9)

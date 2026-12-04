@@ -1,0 +1,128 @@
+diff --git a/optiland/analysis/field_curvature.py b/optiland/analysis/field_curvature.py
+index 0d4f13a8..2932bfcc 100644
+--- a/optiland/analysis/field_curvature.py
++++ b/optiland/analysis/field_curvature.py
+@@ -13,6 +13,7 @@ import matplotlib.pyplot as plt
+ import numpy as np
+ 
+ import optiland.backend as be
++from optiland.rays import RealRays
+ 
+ from .base import BaseAnalysis
+ 
+@@ -115,6 +116,30 @@ class FieldCurvature(BaseAnalysis):
+             plt.show()
+         return current_fig, ax
+ 
++    def _image_surface_rays(self):
++        """The rays of the last trace at the image surface, in that surface's own axes.
++
++        Traced coordinates are stored in the global frame. After a fold mirror the
++        image surface is rotated, global z no longer runs along the axis and the
++        parabasal intersections below would be found in the wrong plane.
++
++        Returns:
++            tuple: ``(x, y, z, L, M, N)``, each of shape ``(num rays,)``.
++        """
++        surfaces = self.optic.surfaces
++        rays = RealRays(
++            surfaces.x[-1, :],
++            surfaces.y[-1, :],
++            surfaces.z[-1, :],
++            surfaces.L[-1, :],
++            surfaces.M[-1, :],
++            surfaces.N[-1, :],
++            be.ones_like(surfaces.x[-1, :]),
++            be.ones_like(surfaces.x[-1, :]),
++        )
++        self.optic.image_surface.geometry.cs.localize(rays)
++        return rays.x, rays.y, rays.z, rays.L, rays.M, rays.N
++
+     def _generate_data(self):
+         """Generates field curvature data for each wavelength by calculating the
+             tangential and sagittal intersections.
+@@ -154,17 +179,13 @@ class FieldCurvature(BaseAnalysis):
+ 
+         self.optic.trace_generic(Hx, Hy, Px, Py, wavelength=wavelength)
+ 
+-        M1 = self.optic.surfaces.M[-1, ::2]
+-        N1 = self.optic.surfaces.N[-1, ::2]
+-
+-        M2 = self.optic.surfaces.M[-1, 1::2]
+-        N2 = self.optic.surfaces.N[-1, 1::2]
++        _, y, z, _, M, N = self._image_surface_rays()
+ 
+-        y01 = self.optic.surfaces.y[-1, ::2]
+-        z01 = self.optic.surfaces.z[-1, ::2]
++        M1, N1 = M[::2], N[::2]
++        M2, N2 = M[1::2], N[1::2]
+ 
+-        y02 = self.optic.surfaces.y[-1, 1::2]
+-        z02 = self.optic.surfaces.z[-1, 1::2]
++        y01, z01 = y[::2], z[::2]
++        y02, z02 = y[1::2], z[1::2]
+ 
+         t1 = (M2 * z01 - M2 * z02 - N2 * y01 + N2 * y02) / (M1 * N2 - M2 * N1)
+ 
+@@ -190,17 +211,13 @@ class FieldCurvature(BaseAnalysis):
+ 
+         self.optic.trace_generic(Hx, Hy, Px, Py, wavelength=wavelength)
+ 
+-        L1 = self.optic.surfaces.L[-1, ::2]
+-        N1 = self.optic.surfaces.N[-1, ::2]
+-
+-        L2 = self.optic.surfaces.L[-1, 1::2]
+-        N2 = self.optic.surfaces.N[-1, 1::2]
++        x, _, z, L, _, N = self._image_surface_rays()
+ 
+-        x01 = self.optic.surfaces.x[-1, ::2]
+-        z01 = self.optic.surfaces.z[-1, ::2]
++        L1, N1 = L[::2], N[::2]
++        L2, N2 = L[1::2], N[1::2]
+ 
+-        x02 = self.optic.surfaces.x[-1, 1::2]
+-        z02 = self.optic.surfaces.z[-1, 1::2]
++        x01, z01 = x[::2], z[::2]
++        x02, z02 = x[1::2], z[1::2]
+ 
+         t2 = (L2 * z01 - L2 * z02 - N2 * x01 + N2 * x02) / (L1 * N2 - L2 * N1)
+ 
+diff --git a/tests/test_analysis.py b/tests/test_analysis.py
+index 18529d29..6df43733 100644
+--- a/tests/test_analysis.py
++++ b/tests/test_analysis.py
+@@ -590,6 +590,34 @@ class TestTelescopeTripletGridDistortion:
+         plt.close(fig)
+ 
+ 
++def _singlet_with_optional_fold(fold: bool) -> Optic:
++    """One lens imaging onto a plane, with and without a 45 degree fold mirror."""
++    optic = Optic()
++    optic.surfaces.add(index=0, thickness=np.inf)
++    optic.surfaces.add(index=1, x=0, y=0, z=0, is_stop=True)
++    optic.surfaces.add(index=2, z=10, radius=60, material="N-BK7")
++    optic.surfaces.add(index=3, z=14, radius=-60)
++    if fold:
++        optic.surfaces.add(index=4, z=30, ry=np.pi / 4, material="mirror")
++        optic.surfaces.add(index=5, z=30, x=-41.5, ry=-np.pi / 2)
++    else:
++        optic.surfaces.add(index=4, z=71.5)
++    optic.set_aperture(aperture_type="EPD", value=5)
++    optic.fields.set_type(field_type="angle")
++    optic.fields.add(y=0)
++    optic.fields.add(y=5)
++    optic.wavelengths.add(value=0.587, is_primary=True)
++    return optic
++
++
++class TestFieldCurvatureAfterAFold:
++    def test_a_fold_mirror_does_not_change_the_field_curvature(self, set_test_backend):
++        plain = analysis.FieldCurvature(_singlet_with_optional_fold(False))
++        folded = analysis.FieldCurvature(_singlet_with_optional_fold(True))
++        for plain_curve, folded_curve in zip(plain.data[0], folded.data[0]):
++            assert_allclose(folded_curve, plain_curve, atol=1e-6)
++
++
+ class TestTelescopeTripletFieldCurvature:
+     def test_field_curvature_init(self, set_test_backend, telescope_objective):
+         field_curvature = analysis.FieldCurvature(telescope_objective)

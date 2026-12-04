@@ -19,6 +19,7 @@
     <li><a href="#verdict-raycrafter">RayCrafter against Zemax</a></li>
     <li><a href="#optiland-own-fields">Optiland: the file's own fields</a></li>
     <li><a href="#raycrafter-plots">RayCrafter: its own plots</a></li>
+    <li><a href="#issues">Optiland issues found</a></li>
     <li><a href="#stored-semi-diameters">Semi-diameters stored in the file</a></li>
     <li><a href="#lens-data">Lens data</a></li>
     <li><a href="#zemax-run">How Zemax was run</a></li>
@@ -149,6 +150,19 @@
   <figure><div class="plate"><img src="../raycrafter_analysis/figs/rms_vs_field.png" alt="RMS spot radius against field angle."></div><figcaption>RMS spot radius against field angle.</figcaption></figure>
   <figure><div class="plate"><img src="../raycrafter_analysis/figs/wavefront_vs_field.png" alt="Strehl ratio and RMS wavefront against field angle."></div><figcaption>Strehl ratio and RMS wavefront against field angle.</figcaption></figure>
   </div>
+</section>
+
+<section id="issues">
+  <h2>Optiland issues found</h2>
+  <p>Full details are in <code>upstream/optiland_issues_found.md</code>. Causes found by putting Zemax's value in one at a time.</p>
+  <ul class="issue-list">
+    <li><b>36. Field vignetting decenter ignored.</b> The file moves each field's pupil window (VDX, VDY); Optiland drops it and 0.6.3 also compresses it twice. At 23 degrees 143 of 331 rays pass, against 331 in Zemax. <span class="chip bad">Open</span> <span class="src">Upstream: <a href="https://github.com/optiland/optiland/pull/937">PR #937</a> (double compression fixed on main; decenter not).</span></li>
+    <li><b>42. Rays are lost where lens rims overlap.</b> 9 of 331 rays at 16 degrees take the far side of a sphere. <span class="chip bad">Open</span> <span class="src">Upstream: not yet filed.</span></li>
+    <li><b>37. Thickness solve ignored.</b> The image distance has a marginal-ray solve that Zemax re-solves (9.1e-5 mm). <span class="chip bad">Open</span> <span class="src">Upstream: not yet filed.</span></li>
+    <li><b>32. Glass catalogue chosen by a placeholder nd/vd.</b> LASFN8 is 3.3e-6 off. <span class="chip bad">Open</span> <span class="src">Upstream: <a href="https://github.com/optiland/optiland/pull/942">#942</a> (strict GCAT resolution on main (related)), <a href="https://github.com/optiland/optiland/pull/952">#952</a> (AGF catalogues (related)).</span></li>
+    <li><b>26. Seidel sums ignore the asphere's r<sup>4</sup> term.</b> With it the sizes agree to 1e-5. <span class="chip bad">Open</span> <span class="src">Upstream: not yet filed.</span></li>
+    <li><b>33. Overview.</b> These four causes, put in one at a time, bring every ray to within 1.4e-7 mm. <span class="chip warn">Explained</span> <span class="src">Upstream: not yet filed.</span></li>
+  </ul>
 </section>
 
 <section id="stored-semi-diameters">

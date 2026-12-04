@@ -1,0 +1,57 @@
+diff --git a/optiland/rays/ray_aiming/initialization.py b/optiland/rays/ray_aiming/initialization.py
+index 561aec3c..661f3f80 100644
+--- a/optiland/rays/ray_aiming/initialization.py
++++ b/optiland/rays/ray_aiming/initialization.py
+@@ -51,7 +51,12 @@ class FloatByStopStrategy(StopSizeStrategy):
+             return (surface.aperture.x_max + surface.aperture.y_max) / 2.0
+ 
+         # Fallback to semi_aperture attribute
+-        return float(surface.semi_aperture)
++        if surface.semi_aperture is not None:
++            return float(surface.semi_aperture)
++
++        # float_by_stop_size without an aperture object on the stop: the stop's
++        # size is the aperture value, a diameter.
++        return float(self.optic.aperture.value) / 2.0
+ 
+ 
+ class ParaxialReferenceStrategy(StopSizeStrategy):
+diff --git a/tests/test_ray_aiming_float_by_stop_size.py b/tests/test_ray_aiming_float_by_stop_size.py
+new file mode 100644
+index 00000000..85516643
+--- /dev/null
++++ b/tests/test_ray_aiming_float_by_stop_size.py
+@@ -0,0 +1,33 @@
++"""Robust ray aiming works with a float_by_stop_size aperture."""
++
++from __future__ import annotations
++
++import numpy as np
++
++import optiland.backend as be
++from optiland.optic import Optic
++
++
++def _singlet():
++    optic = Optic()
++    optic.surfaces.add(index=0, radius=np.inf, thickness=np.inf)
++    optic.surfaces.add(
++        index=1, radius=50.0, thickness=4.0, material="N-BK7", is_stop=True
++    )
++    optic.surfaces.add(index=2, radius=-50.0, thickness=90.0)
++    optic.surfaces.add(index=3)
++    optic.set_aperture("float_by_stop_size", 10.0)
++    optic.fields.set_type("angle")
++    optic.fields.add(y=0.0)
++    optic.fields.add(y=5.0)
++    optic.wavelengths.add(0.55, is_primary=True)
++    return optic
++
++
++def test_robust_aiming_reaches_the_edge_of_the_stop(set_test_backend):
++    optic = _singlet()
++    optic.ray_tracer.set_aiming("robust")
++    rays = optic.trace_generic(Hx=0.0, Hy=1.0, Px=0.0, Py=1.0, wavelength=0.55)
++    stop_y = float(be.to_numpy(optic.surfaces[1].y).ravel()[0])
++    assert abs(stop_y - 5.0) < 1e-6
++    assert float(be.to_numpy(rays.i).ravel()[0]) > 0

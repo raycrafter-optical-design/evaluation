@@ -589,9 +589,9 @@ def main(design_dir: Path) -> None:
     results["wavelengths_um"] = wavelengths_um(unfolded)
     results["primary_um"] = unfolded.wavelengths.primary_wavelength.value
     results["fields_deg"] = [float(field.y) for field in unfolded.fields.fields]
-    results["EPD"] = float(to_np(unfolded.paraxial.EPD()))
-    results["EFL"] = float(to_np(unfolded.paraxial.f2()))
-    results["FNO"] = float(to_np(unfolded.paraxial.FNO()))
+    results["EPD"] = float(to_np(unfolded.paraxial.EPD()).ravel()[0])
+    results["EFL"] = float(to_np(unfolded.paraxial.f2()).ravel()[0])
+    results["FNO"] = float(to_np(unfolded.paraxial.FNO()).ravel()[0])
     results["lens_table"] = lens_table(folded)
     results["fold_check"] = fold_check(folded, unfolded, results["primary_um"])
 

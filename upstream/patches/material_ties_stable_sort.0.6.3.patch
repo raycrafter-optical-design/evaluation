@@ -1,0 +1,10 @@
+diff --git a/optiland/materials/_material_matching.py b/optiland/materials/_material_matching.py
+index c6401616..4d919b00 100644
+--- a/optiland/materials/_material_matching.py
++++ b/optiland/materials/_material_matching.py
+@@ -250,4 +250,4 @@ def _find_matches(
+         axis=1,
+     )
+ 
+-    return dfi.sort_values("similarity_score").reset_index(drop=True)
++    return dfi.sort_values("similarity_score", kind="stable").reset_index(drop=True)
