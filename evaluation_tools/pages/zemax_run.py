@@ -573,8 +573,9 @@ def raycrafter_rows(results: dict, optiland: dict, system: str = "") -> list[dic
                 tolerances.BLOCKED_RAYS,
                 "Light that one program lets through and the other stops: vignetting that differs. "
                 "Zemax draws a tangential fan point only if the ray one step lower in the pupil "
-                "also gets through, so a point within one step of the end of its window is "
-                "undecided and not counted (raycrafter #258); the sagittal fan is not compared "
+                "also gets through, so its window really starts one to two steps below its "
+                "first point and ends up to one step above its last; a point where the edge may "
+                "be is undecided and not counted (raycrafter #258); the sagittal fan is not compared "
                 "(no vignetted sagittal reference to show Zemax does the same)",
             )
         )

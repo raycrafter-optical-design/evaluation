@@ -488,12 +488,13 @@ def test_a_scan_nobody_stops_rays_in_is_not_cut():
 
 def test_points_within_a_step_of_the_end_of_a_zemax_window_are_undecided():
     # Zemax draws point k only if k and k - 1 get through (raycrafter #258): first drawn f = 0,
-    # last l = 1, step 0.1. Open from f - s to l; blocked below f - 2 s and above l + s.
+    # last l = 1, step 0.1. The true window starts in (f - 2 s, f - s] and ends in [l, l + s):
+    # open from f - s to l, blocked at and beyond f - 2 s and l + s, undecided strictly between.
     drawn = np.round(np.arange(0, 1.0001, 0.1), 10)
-    ours = np.array([-0.25, -0.15, -0.1, 0.0, 0.5, 1.0, 1.05, 1.1, 1.15])
+    ours = np.array([-0.25, -0.2, -0.15, -0.1, -0.05, 0.0, 0.5, 1.0, 1.05, 1.1, 1.15])
     zemax_open, zemax_blocked = compare_raycrafter.zemax_decides(ours, drawn)
-    assert list(zemax_open) == [False, False, True, True, True, True, False, False, False]
-    assert list(zemax_blocked) == [True, False, False, False, False, False, False, False, True]
+    assert list(zemax_open) == [0, 0, 0, 1, 1, 1, 1, 1, 0, 0, 0]
+    assert list(zemax_blocked) == [1, 1, 0, 0, 0, 0, 0, 0, 0, 1, 1]
 
 
 def _real_tangential_fan(design: str, field_folder: str) -> tuple[np.ndarray, np.ndarray]:
@@ -530,9 +531,24 @@ def test_the_edge_points_of_vignetted_fans_in_the_real_references_are_not_a_diff
     assert compare_raycrafter.one_program_percent(ours_pupil, ours_error, pupil, error_um) == 0.0
 
 
-def test_a_window_that_is_really_wider_than_zemax_draws_is_still_a_difference():
+@pytest.mark.parametrize(
+    "window, one_program_points",
+    [
+        ((0.45, 0.78), 0),  # RayCrafter's window: 0.45 is undecided (true edge in (0.44, 0.46])
+        ((0.40, 0.78), 1),  # 0.40 is below f - 2 s = 0.44: Zemax stops that ray
+        ((0.45, 0.80), 1),  # 0.80 = l + s: had Zemax's ray there got through, it would be drawn
+        ((0.50, 0.78), 0),  # 0.45 blocked in RayCrafter, undecided in Zemax
+        ((0.55, 0.78), 1),  # 0.50 is between f - s = 0.46 and l: Zemax's ray gets through
+        ((0.45, 0.75), 0),  # 0.78 is not one of RayCrafter's points
+        ((0.45, 0.70), 1),  # 0.75 is inside Zemax's drawn window
+    ],
+)
+def test_a_window_one_point_off_at_either_end_is_still_a_difference(window, one_program_points):
+    # twinkle_collection at +10 deg: Zemax draws 0.48 to 0.78 in steps of 0.02, so its window
+    # starts in (0.44, 0.46] and ends in [0.78, 0.80); RayCrafter's fan has 41 points (0.05).
     pupil, error_um = _real_tangential_fan("twinkle_collection", "field_+10_deg")
-    ours_pupil = np.round(np.arange(-1, 1.0001, 0.01), 10)
-    wide = (ours_pupil >= 0.30) & (ours_pupil <= 0.780)  # Zemax draws 0.48 to 0.78
-    ours_error = np.where(wide, 0.0, np.nan)
-    assert compare_raycrafter.one_program_percent(ours_pupil, ours_error, pupil, error_um) > 5
+    ours_pupil = np.round(np.linspace(-1, 1, 41), 10)
+    inside = (ours_pupil >= window[0] - 1e-9) & (ours_pupil <= window[1] + 1e-9)
+    ours_error = np.where(inside, 0.0, np.nan)
+    percent = compare_raycrafter.one_program_percent(ours_pupil, ours_error, pupil, error_um)
+    assert percent == pytest.approx(100 * one_program_points / 41)

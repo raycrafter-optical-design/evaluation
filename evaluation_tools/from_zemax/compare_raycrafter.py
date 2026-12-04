@@ -763,9 +763,12 @@ def zemax_decides(our_pupil: np.ndarray, pupil: np.ndarray) -> tuple[np.ndarray,
     lower in the pupil both get through (raycrafter #258, verified on 11 fans of
     twinkle_collection and US005899585_Example01P). Its window therefore loses the first open
     point at the low end and keeps the last at the high end. For first and last drawn points
-    ``f`` and ``l`` and step ``s``, a point ``p`` is open if ``f - s <= p <= l`` and blocked if
-    ``p < f - 2 s`` or ``p > l + s``; between, the true edge is somewhere in the step and the
-    point is undecided. Gaps inside the window are decided as in ``zemax_covers``.
+    ``f`` and ``l`` and step ``s``, the true window starts in ``(f - 2 s, f - s]`` and ends in
+    ``[l, l + s)``: Zemax's rays at ``f - 2 s`` and ``l + s`` are stopped, or it would have
+    drawn ``f - s`` and ``l + s``. So a point ``p`` is open if ``f - s <= p <= l``, blocked if
+    ``p <= f - 2 s`` or ``p >= l + s``, and undecided strictly between. Gaps inside the window
+    are decided as in ``zemax_covers``. The lowest point of the pupil, which has none below
+    it, Zemax draws if its ray gets through (every unvignetted fan starts at -1).
 
     Returns
     -------
@@ -778,11 +781,9 @@ def zemax_decides(our_pupil: np.ndarray, pupil: np.ndarray) -> tuple[np.ndarray,
         return covered, ~covered
     step = np.median(np.diff(ordered))
     first, last, tol = ordered[0], ordered[-1], 1e-9
-    below = our_pupil < first - tol
-    above = our_pupil > last + tol
-    zemax_open = covered | (below & (our_pupil >= first - step - tol))
-    undecided = (below & ~zemax_open & (our_pupil >= first - 2 * step - tol)) | (
-        above & (our_pupil <= last + step + tol)
+    zemax_open = covered | ((our_pupil >= first - step - tol) & (our_pupil < first - tol))
+    undecided = ((our_pupil > first - 2 * step + tol) & (our_pupil < first - step - tol)) | (
+        (our_pupil > last + tol) & (our_pupil < last + step - tol)
     )
     return zemax_open, ~zemax_open & ~undecided
 
