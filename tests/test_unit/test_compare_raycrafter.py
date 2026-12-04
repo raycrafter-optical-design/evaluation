@@ -484,3 +484,55 @@ def test_a_scan_nobody_stops_rays_in_is_not_cut():
             return SimpleNamespace(angles_deg=np.arange(3.0), transmitted=np.ones(3))
 
     assert compare_raycrafter.first_angle_with_stopped_rays({}, Bench(), 0, 2.0, 3) is None
+
+
+def test_points_within_a_step_of_the_end_of_a_zemax_window_are_undecided():
+    # Zemax draws point k only if k and k - 1 get through (raycrafter #258): first drawn f = 0,
+    # last l = 1, step 0.1. Open from f - s to l; blocked below f - 2 s and above l + s.
+    drawn = np.round(np.arange(0, 1.0001, 0.1), 10)
+    ours = np.array([-0.25, -0.15, -0.1, 0.0, 0.5, 1.0, 1.05, 1.1, 1.15])
+    zemax_open, zemax_blocked = compare_raycrafter.zemax_decides(ours, drawn)
+    assert list(zemax_open) == [False, False, True, True, True, True, False, False, False]
+    assert list(zemax_blocked) == [True, False, False, False, False, False, False, False, True]
+
+
+def _real_tangential_fan(design: str, field_folder: str) -> tuple[np.ndarray, np.ndarray]:
+    from pathlib import Path
+
+    from evaluation_tools.from_zemax import zemax_reference as zemax
+
+    folder = Path(__file__).parents[2] / "designs" / "from_zemax" / design
+    details = folder / "Zemax_reference_output" / "own_fields" / field_folder
+    fans = zemax.curves(details / "ray_fan_curves.csv")
+    return next(c for n, c in fans.items() if n.startswith("Tangential"))
+
+
+@pytest.mark.parametrize(
+    "design, field_folder, true_window",
+    [
+        # RayCrafter's fine-scan windows (raycrafter #258), which differ from the drawn windows
+        # by under one step at the low end and the filter or image opening at the other.
+        ("twinkle_collection", "field_+8_deg", (-0.856, 0.894)),
+        ("twinkle_collection", "field_-8_deg", (-0.894, 0.857)),
+        ("twinkle_collection", "field_+10_deg", (0.4505, 0.780)),
+        ("twinkle_collection", "field_-10_deg", (-0.780, -0.4505)),
+        ("US005899585_Example01P", "field_+21p6_mm", (-0.4186, 0.7032)),
+    ],
+)
+def test_the_edge_points_of_vignetted_fans_in_the_real_references_are_not_a_difference(
+    design, field_folder, true_window
+):
+    pupil, error_um = _real_tangential_fan(design, field_folder)
+    ours_pupil = np.round(np.arange(-1, 1.0001, 0.01), 10)
+    ours_error = np.where(
+        (ours_pupil >= true_window[0]) & (ours_pupil <= true_window[1]), 0.0, np.nan
+    )
+    assert compare_raycrafter.one_program_percent(ours_pupil, ours_error, pupil, error_um) == 0.0
+
+
+def test_a_window_that_is_really_wider_than_zemax_draws_is_still_a_difference():
+    pupil, error_um = _real_tangential_fan("twinkle_collection", "field_+10_deg")
+    ours_pupil = np.round(np.arange(-1, 1.0001, 0.01), 10)
+    wide = (ours_pupil >= 0.30) & (ours_pupil <= 0.780)  # Zemax draws 0.48 to 0.78
+    ours_error = np.where(wide, 0.0, np.nan)
+    assert compare_raycrafter.one_program_percent(ours_pupil, ours_error, pupil, error_um) > 5
