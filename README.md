@@ -56,6 +56,7 @@ zemax_evidence/
 evaluation_tools/
   designs.py               where designs are, by kind
   versions.py              the Optiland and RayCrafter versions that made a result
+  plot_style.py            one colour and marker per program (Zemax red, RayCrafter blue, Optiland amber) on every plot
   refraction.py            undoing a refraction: a ray's direction before a surface, from Zemax's after it
   build_summary.py         builds every page, the landing page and the redirects
   scoreboard.py            prints the landing page's counts and every row that does not match
@@ -104,6 +105,7 @@ evaluation_tools/
                            opd_probe_rows.py (the ideal-lens probe's rows),
                            raycrafter_curved.py (RayCrafter failing on a curved image),
                            raycrafter_page.py, raycrafter_sections.py, cut_beam_rows.py,
+                           row_links.py (each verdict row's label links to the plot or table it comes from),
                            landing.py, redirects.py, upstream_links.py,
                            design_layout.py (moves a page's layout section to its top),
                            page_wrapper.html

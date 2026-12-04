@@ -55,6 +55,7 @@ from evaluation_tools.from_zemax.compare_optiland import area_weighted_rms, hexa
 from evaluation_tools.from_zemax.huygens_trust import huygens_mtf_untrusted_reason
 from evaluation_tools.from_zemax.pupil_share import pupil_share
 from evaluation_tools.from_zemax.zemax_settings import FIELD_UNITS, angle_label
+from evaluation_tools.plot_style import RAYCRAFTER_COLOUR, RAYCRAFTER_MARKS, ZEMAX_MARKS
 from evaluation_tools.refraction import direction_before, sphere_normals
 from evaluation_tools.versions import versions
 
@@ -62,7 +63,7 @@ SYSTEM = "as_exported"
 OUTPUT = "raycrafter_analysis"
 COMPARISON = "zemax_comparison.json"
 SPOT_RINGS = 6  # of RayCrafter's spot diagram
-ZEMAX = {"color": "#1a1a1a", "ls": "none", "marker": "o", "ms": 6, "mfc": "none", "zorder": 10}
+ZEMAX = ZEMAX_MARKS
 ZEMAX_SECOND = {**ZEMAX, "marker": "s"}
 
 
@@ -904,15 +905,13 @@ class Comparison:
             axes.plot(
                 1000 * (x[kept] - x[0]),
                 1000 * (y[kept] - y[0]),
-                **{**ZEMAX, "ms": 3},
+                **{**ZEMAX, "ms": 4, "mew": 0.9},
                 label="Zemax",
             )
             axes.plot(
                 1000 * (drawn_x - chief_x_mm),
                 1000 * (drawn_y - chief_y_mm),
-                ".",
-                color="#2a78d6",
-                ms=4,
+                **{**RAYCRAFTER_MARKS, "ms": 3},
                 label="RayCrafter",
             )
             axes.set_title(f"{self.field_values[index]:g} {self.unit}", fontsize=10)
@@ -921,7 +920,7 @@ class Comparison:
             axes.grid(color="#e5e5e5", lw=0.8)
         for first in all_axes[:, 0]:
             first.set_ylabel("y (µm)")
-        all_axes[0][0].legend(fontsize=8)
+        all_axes[0][0].legend(fontsize=8, markerscale=1.5)
         figure.tight_layout()
         return figure
 
@@ -952,7 +951,12 @@ class Comparison:
         """Distortion against object height: RayCrafter's curve and Zemax's points."""
         ours = self.bench.distortion()
         figure, axes = plt.subplots(figsize=(6.5, 3.8))
-        axes.plot(ours.heights, ours.height_distortion_percent, color="#2a78d6", label="RayCrafter")
+        axes.plot(
+            ours.heights,
+            ours.height_distortion_percent,
+            color=RAYCRAFTER_COLOUR,
+            label="RayCrafter",
+        )
         x, y = self.zemax_curve("f_tan", "Distortion")
         axes.plot(x[::5], y[::5], **ZEMAX, label="Zemax")
         axes.set_xlabel("Object height (mm)")

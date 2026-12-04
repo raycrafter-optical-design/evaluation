@@ -36,8 +36,8 @@ from evaluation_tools.from_zemax.load_system import load
 from evaluation_tools.from_zemax.optiland_output import image_na, local_xy, save, to_np
 from evaluation_tools.from_zemax.zemax_glass import ignored_surfaces, zmx_text
 from evaluation_tools.from_zemax.zemax_text import configuration_values, galvo_surface_index
+from evaluation_tools.plot_style import OPTILAND_COLOUR, ZEMAX_COLOUR
 
-COLOURS = ["#1f77b4", "#2ca02c", "#d62728", "#9467bd", "#ff7f0e"]
 SD_TOLERANCE = 0.005  # relative; a match
 SD_PARTIAL = 1.05  # largest ratio still counted as partial
 
@@ -215,7 +215,7 @@ def spot_figure(
         ax.axis("off")
     for ax, (label, (x, y, rms_um)) in zip(axes.ravel(), centred.items()):
         ax.axis("on")
-        ax.scatter(x, y, s=2, color=COLOURS[0])
+        ax.scatter(x, y, s=4, color=OPTILAND_COLOUR, marker="^")
         ax.add_patch(plt.Circle((0, 0), radius_um, fill=False, ls="--", color="k", lw=0.8))
         ax.set_xlim(-extent, extent)
         ax.set_ylim(-extent, extent)
@@ -233,13 +233,13 @@ def relative_illumination_figure(data: dict, results: dict) -> None:
     """Zemax relative illumination (digitised) against Optiland's unvignetted pupil fraction."""
     fig, ax = plt.subplots(figsize=(7.5, 4))
     ax.plot(
-        data["field_deg"], data["zemax_ri"], "-", color=COLOURS[0], label="Zemax RI (digitised)"
+        data["field_deg"], data["zemax_ri"], "-", color=ZEMAX_COLOUR, label="Zemax RI (digitised)"
     )
     ax.plot(
         data["fine_field_deg"],
         data["fine_fraction"],
         "--",
-        color=COLOURS[2],
+        color=OPTILAND_COLOUR,
         label="Optiland: fraction of pupil rays inside all apertures",
     )
     ax.set_xlabel("Field angle (deg)")
@@ -259,7 +259,7 @@ def zemax_scan_figure(curves: dict, results: dict) -> None:
         ("axial_fwhm_um", "Axial FWHM, 2-photon (µm)", 5.0),
     ]
     for ax, (key, label, target) in zip(axes, series):
-        ax.plot(curves["angle_deg"], curves[key], "o", ms=4, color=COLOURS[0])
+        ax.plot(curves["angle_deg"], curves[key], "o", ms=4, color=ZEMAX_COLOUR)
         if target:
             ax.axhline(target, color="k", ls="--", lw=1)
         ax.set_ylabel(label, fontsize=8)
@@ -276,7 +276,7 @@ def rms_figure(
 ) -> None:
     """RMS spot radius against scan angle or field, with a reference radius."""
     fig, ax = plt.subplots(figsize=(7.5, 4))
-    ax.plot(angles, rms_um, "o-", color=COLOURS[0], label="RMS spot radius (geometric)")
+    ax.plot(angles, rms_um, "^-", color=OPTILAND_COLOUR, label="RMS spot radius (geometric)")
     ax.axhline(
         reference["radius_um"],
         color="k",
@@ -295,7 +295,7 @@ def rms_figure(
 def chief_ray_figure(angles: list[float], position_mm: list[float], results: dict) -> None:
     """Chief-ray position on the image plane against galvo angle, with a straight-line fit."""
     fig, ax = plt.subplots(figsize=(7.5, 4))
-    ax.plot(angles, np.array(position_mm) * 1e3, "o", color=COLOURS[0], label="Optiland")
+    ax.plot(angles, np.array(position_mm) * 1e3, "^", color=OPTILAND_COLOUR, label="Optiland")
     slope, offset = np.polyfit(angles, np.array(position_mm) * 1e3, 1)
     ax.plot(
         angles,

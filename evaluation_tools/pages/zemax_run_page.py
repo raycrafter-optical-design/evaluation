@@ -21,6 +21,7 @@ from evaluation_tools.pages.comparison import (
     verdicts,
 )
 from evaluation_tools.pages.diffraction_rows import strehl_explanation_html
+from evaluation_tools.pages.row_links import link_label
 from evaluation_tools.pages.rows import failure_phrase, not_compared_html
 from evaluation_tools.pages.zemax_run import (
     COMPARISON,
@@ -38,15 +39,16 @@ from evaluation_tools.pages.zemax_run import (
 
 
 # ------------------------------------------------------------------------- HTML ---
-def table_html(rows: list[dict]) -> str:
+def table_html(rows: list[dict], tool: str = "raycrafter") -> str:
     """A tool's tally, then its verdict table: the rows that do not match, then every row in a
     drill-down (see ``comparison.drilldown_html``)."""
     tally = f'  <div class="tally">{tally_html(tally_counts(rows))}</div>\n'
-    return tally + drilldown_html(verdict_table_of, rows)
+    return tally + drilldown_html(lambda part: verdict_table_of(part, tool), rows)
 
 
-def verdict_table_of(rows: list[dict]) -> str:
-    """The verdict table of some rows of a tool's comparison with our own Zemax run."""
+def verdict_table_of(rows: list[dict], tool: str = "raycrafter") -> str:
+    """The verdict table of some rows of a tool's comparison with our own Zemax run. Each label
+    links to the plot or table the row comes from (``row_links``)."""
     lines = []
     for entry in rows:
         note = f'<span class="src">{html.escape(entry["note"])}</span>' if entry["note"] else ""
@@ -55,7 +57,7 @@ def verdict_table_of(rows: list[dict]) -> str:
             f"{STATUS_LABEL[entry['result']]}</span>"
         )
         lines.append(
-            f'    <tr><td>{html.escape(entry["label"])}{note}</td><td class="num">'
+            f'    <tr><td>{link_label(html.escape(entry["label"]), entry["label"], tool)}{note}</td><td class="num">'
             f'{html.escape(entry["difference"])}</td><td class="num">'
             f"{html.escape(entry['tolerance'])}</td><td>{chip}</td></tr>"
         )
@@ -70,8 +72,9 @@ def verdict_table_of(rows: list[dict]) -> str:
 
 def figure_html(folder: str, path: str, caption: str) -> str:
     """One figure on a white plate; the caption says what is drawn."""
+    stem = Path(path).stem
     return (
-        f'  <figure><div class="plate"><img src="../{folder}/{html.escape(path)}" '
+        f'  <figure id="fig-{html.escape(stem)}"><div class="plate"><img src="../{folder}/{html.escape(path)}" '
         f'alt="{html.escape(caption)}"></div><figcaption>{html.escape(caption)}</figcaption></figure>'
     )
 
@@ -356,7 +359,7 @@ def build(design_dir: Path) -> dict | None:
   row is the largest difference from our own Zemax run (OpticStudio
   {html.escape(optiland["versions"]["opticstudio"])}) over every galvo angle or field of every
   system below.</p>
-{table_html(ours)}
+{table_html(ours, "optiland")}
 </section>
 
 {theirs_html}

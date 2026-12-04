@@ -12,6 +12,8 @@ import math
 import re
 from collections.abc import Callable
 
+from evaluation_tools.pages.row_links import link_label
+
 STATUS_LABEL = {"match": "Match", "partial": "Partial", "fail": "Fail"}
 STATUS_CLASS = {"match": "ok", "partial": "warn", "fail": "bad"}
 
@@ -162,7 +164,7 @@ def verdict_rows_html(rows: list[dict], both: bool | None = None) -> str:
     lines = []
     for row in rows:
         source = row.get("zemax_source", "")
-        label = html.escape(row["label"])
+        label = link_label(html.escape(row["label"]), row["label"])
         if source:
             label += f'<span class="src">Zemax: {html.escape(source)}</span>'
         start = f'    <tr><td>{label}</td><td class="num">{row["zemax_text"]}</td>'

@@ -34,6 +34,7 @@ from evaluation_tools.from_raycrafter.compare_zemax import (
 )
 from evaluation_tools.from_zemax import zemax_reference as zemax
 from evaluation_tools.from_zemax.zemax_settings import FLOAT_BY_STOP
+from evaluation_tools.plot_style import RAYCRAFTER_MARKS
 from evaluation_tools.versions import versions
 
 SETTINGS_KEY = "cut_beam"
@@ -257,13 +258,11 @@ class CutBeamComparison(Comparison):
         x, y = rays_on_image({name: values[through] for name, values in rays.items()})
         spot = self.bench.spots()[0]
         spots, axes = plt.subplots(figsize=(4.5, 4.5))
-        axes.plot(1000 * x, 1000 * y, **{**ZEMAX, "ms": 3}, label="Zemax")
+        axes.plot(1000 * x, 1000 * y, **{**ZEMAX, "ms": 4, "mew": 0.9}, label="Zemax")
         axes.plot(
             1000 * spot.drawn_position_x,
             1000 * spot.drawn_position_y,
-            ".",
-            color="#2a78d6",
-            ms=4,
+            **{**RAYCRAFTER_MARKS, "ms": 3},
             label="RayCrafter",
         )
         axes.set_xlabel("x (µm)")

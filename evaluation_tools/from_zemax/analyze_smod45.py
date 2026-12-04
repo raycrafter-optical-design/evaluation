@@ -36,6 +36,7 @@ from evaluation_tools.from_zemax import optiland_output
 from evaluation_tools.from_zemax.export_3d import export_3d
 from evaluation_tools.from_zemax.load_system import load
 from evaluation_tools.from_zemax.optiland_output import image_na, local_xy, save, to_np
+from evaluation_tools.plot_style import OPTILAND_COLOUR
 
 # Optiland's index of the objective's back aperture (Zemax surface 21, a paraxial lens of
 # f = 12.5 mm). Optiland folds Zemax's two coordinate breaks into their neighbours, so its
@@ -356,9 +357,15 @@ def focal_plane_fov(op: Any, results: dict) -> None:
 
     figure, axes = plt.subplots(figsize=(6.5, 6))
     for line in range(steps):
-        axes.plot(landing_um[line, :, 0], landing_um[line, :, 1], "-", color="#1f77b4", lw=0.8)
-        axes.plot(landing_um[:, line, 0], landing_um[:, line, 1], "-", color="#1f77b4", lw=0.8)
-    axes.plot(landing_um[..., 0].ravel(), landing_um[..., 1].ravel(), ".", color="#1f77b4", ms=3)
+        axes.plot(
+            landing_um[line, :, 0], landing_um[line, :, 1], "-", color=OPTILAND_COLOUR, lw=0.8
+        )
+        axes.plot(
+            landing_um[:, line, 0], landing_um[:, line, 1], "-", color=OPTILAND_COLOUR, lw=0.8
+        )
+    axes.plot(
+        landing_um[..., 0].ravel(), landing_um[..., 1].ravel(), ".", color=OPTILAND_COLOUR, ms=3
+    )
     axes.set_aspect("equal")
     axes.set_xlabel("x (µm)")
     axes.set_ylabel("y (µm)")
