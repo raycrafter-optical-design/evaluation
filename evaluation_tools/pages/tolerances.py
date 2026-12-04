@@ -166,10 +166,11 @@ MTF = Tolerance(5e-3, 2e-2, "", "MTF curves are read off sampled grids; 0.02 is 
 # raycrafter #217). Tangential fans are path-independent through an ideal lens, so what is left is
 # the polynomial RayCrafter fits to the arriving slopes (raycrafter #233): 1e-5 waves where the
 # light is little aberrated (SMOD4.5) and 3e-4 where it carries 18 waves of spherical aberration
-# (the probe at 10 deg: 0.0006, 0.0001 and 0.00028 waves with the degree limited to 10, 12 and the
-# 16 RayCrafter allows, so it is the fit's convergence, falling with the degree). The match limit
-# was 1e-4, set before that fit existed; it is now lambda/1000, the rounding level of the RMS
-# wavefront rows, which the fit stays under. The sagittal fan and all rays carry 0.02 waves at
+# (the probe at 10 deg: 0.0026, 0.0005 and 0.00028 waves with the degree limited to 10, 12 and the
+# 16 RayCrafter allows, so it is the fit's convergence, falling with the degree; RayCrafter's own
+# fit tolerance, SLOPE_TOLERANCE_MM 1e-7 mm, is 2e-4 waves). The match limit was 1e-4, set before
+# that fit existed; it is now lambda/1000, the rounding level of the RMS wavefront rows, which
+# the fit stays under. The sagittal fan and all rays carry 0.02 waves at
 # SMOD4.5's 10 deg and 0.03 to 0.24 in the probe (the path, not the fit).
 OPD_PER_RAY_TANGENTIAL = Tolerance(
     1e-3,

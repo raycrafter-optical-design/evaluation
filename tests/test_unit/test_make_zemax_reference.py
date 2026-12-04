@@ -690,13 +690,24 @@ def test_rays_at_a_paraxial_surface_pair_the_direction_before_with_the_point_and
         asked.append((name, surface, wave, hx, hy, px, py))
         return 10.0 * surface + px
 
+    def attempt(step, function):
+        try:
+            return function()
+        except RuntimeError:
+            failed.append(step)
+            return None
+
+    failed = []
     monkeypatch.setattr(zemax_rays, "trace_pupil", fake_trace)
-    run = SimpleNamespace(wavelength=1, operand=operand, settings={"sampling": {"ray_rings": 1}})
+    run = SimpleNamespace(
+        wavelength=1, operand=operand, attempt=attempt, settings={"sampling": {"ray_rings": 1}}
+    )
 
     rows = zemax_rays.rays_at_surface(run, 0.0, 0.1, surface=3)
 
     assert [row["px"] for row in rows] == [0.0, 0.5]
     assert rows[0]["X"] == 3.0  # the point on the surface itself
+    assert rows[0]["X_before"] == 2.0  # and on the surface before it, for the geometric gap
     assert rows[0]["L_before"] == pytest.approx(0.02)  # after surface 2: what arrives at 3
     assert rows[0]["L_after"] == pytest.approx(0.03)
     assert rows[1]["path_before_mm"] == pytest.approx(20.5)
@@ -712,6 +723,40 @@ def test_rays_at_a_paraxial_surface_pair_the_direction_before_with_the_point_and
         0.0,
     ) in asked
     assert set(rows[0]) == set(zemax_rays.PARAXIAL_SURFACE_COLUMNS)
+    assert not failed
+
+
+def test_rays_at_a_paraxial_surface_are_kept_if_zemax_refuses_an_opd_there(monkeypatch):
+    # The ZOS-API may give an OPD only at the image; the points, directions and paths must survive
+    from evaluation_tools.from_zemax import zemax_rays
+
+    def fake_trace(run, hx, hy, surface, wavelength=None, pupil=None, opd_mode=None):
+        if opd_mode:
+            raise RuntimeError("OPD only at the image")
+        return [
+            {"px": 0.0, "py": 0.0, "X": 0.0, "Y": 0.0, "Z": 0.0, "L": 0.0, "M": 0.0, "N": 1.0}
+            | {"opd": 0.0, "ErrorCode": 0, "vignetteCode": 0}
+        ]
+
+    failed = []
+
+    def attempt(step, function):
+        try:
+            return function()
+        except RuntimeError:
+            failed.append(step)
+            return None
+
+    monkeypatch.setattr(zemax_rays, "trace_pupil", fake_trace)
+    run = SimpleNamespace(
+        wavelength=1,
+        operand=lambda *args: 1.0,
+        attempt=attempt,
+        settings={"sampling": {"ray_rings": 1}},
+    )
+    rows = zemax_rays.rays_at_surface(run, 0.0, 0.0, surface=3)
+    assert len(rows) == 1 and rows[0]["opd_at_surface"] is None
+    assert rows[0]["path_after_mm"] == 1.0 and len(failed) == 1
 
 
 def test_the_plan_lists_the_rays_at_paraxial_surfaces_where_asked(capsys):

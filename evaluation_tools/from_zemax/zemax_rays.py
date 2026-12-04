@@ -108,6 +108,9 @@ PARAXIAL_SURFACE_COLUMNS = [
     "X",
     "Y",
     "Z",
+    "X_before",
+    "Y_before",
+    "Z_before",
     "L_before",
     "M_before",
     "N_before",
@@ -129,14 +132,17 @@ def rays_at_surface(
     arrives with and the direction it leaves with, and the optical path up to the surface and
     through it (raycrafter #233, the phase Zemax's Paraxial surface adds).
 
-    ``X``, ``Y``, ``Z`` are the ray's point on the surface (its own axes); ``L_before`` ... are
-    the direction cosines after the surface before it (the light arriving), ``L_after`` ... after
-    the surface itself. ``path_before_mm`` and ``path_after_mm`` are Zemax's own ``OPTH``
-    operand, the optical path from the object to each of the two surfaces, for the same pupil
-    point: the geometric part of their difference is the distance between the two points, and
-    what is left is the phase the surface adds. ``opd_at_surface`` is whatever the batch ray
-    trace gives as OPD at the surface (``opd_mode`` ``CurrentAndChief``): Zemax may give it only
-    at the image, and then it is not the phase and is kept only to show that.
+    ``X``, ``Y``, ``Z`` are the ray's point on the surface (its own axes) and ``X_before`` ...
+    its point on the surface before it (that surface's axes); ``L_before`` ... are the direction
+    cosines after the surface before it (the light arriving), ``L_after`` ... after the surface
+    itself. ``path_before_mm`` and ``path_after_mm`` are Zemax's own ``OPTH`` operand, the
+    optical path from the object to each of the two surfaces, for the same pupil point: the
+    geometric part of their difference is the distance between the two points, and what is left
+    is the phase the surface adds. ``opd_at_surface`` is whatever the batch ray trace gives as OPD
+    at the surface (``opd_mode`` ``CurrentAndChief``): Zemax may give it only at the image, and
+    then it is not the phase and is kept only to show that. That trace is a step of its own
+    (``run.attempt``), so that if Zemax refuses an OPD short of the image the rest is still
+    written, with ``opd_at_surface`` empty (None).
 
     Parameters
     ----------
@@ -144,12 +150,17 @@ def rays_at_surface(
         The surface (a Paraxial one); the one before it must not be the object.
     """
     wave = run.wavelength if wavelength is None else wavelength
-    after = trace_pupil(run, hx, hy, surface, wavelength, opd_mode="CurrentAndChief")
+    after = trace_pupil(run, hx, hy, surface, wavelength)
     before = trace_pupil(run, hx, hy, surface - 1, wavelength)
     if len(after) != len(before):
         raise RuntimeError(f"surface {surface}: {len(after)} rays after it, {len(before)} before")
+    with_opd = run.attempt(
+        f"surface {surface}: the batch trace's OPD there",
+        lambda: trace_pupil(run, hx, hy, surface, wavelength, opd_mode="CurrentAndChief"),
+    )
+    opds = [ray["opd"] for ray in with_opd] if with_opd else [None] * len(after)
     rows = []
-    for ray_after, ray_before in zip(after, before):
+    for ray_after, ray_before, opd in zip(after, before, opds):
         path_before, path_after = (
             run.operand("OPTH", at, wave, hx, hy, ray_after["px"], ray_after["py"])
             for at in (surface - 1, surface)
@@ -161,13 +172,16 @@ def rays_at_surface(
                 "X": ray_after["X"],
                 "Y": ray_after["Y"],
                 "Z": ray_after["Z"],
+                "X_before": ray_before["X"],
+                "Y_before": ray_before["Y"],
+                "Z_before": ray_before["Z"],
                 "L_before": ray_before["L"],
                 "M_before": ray_before["M"],
                 "N_before": ray_before["N"],
                 "L_after": ray_after["L"],
                 "M_after": ray_after["M"],
                 "N_after": ray_after["N"],
-                "opd_at_surface": ray_after["opd"],
+                "opd_at_surface": opd,
                 "path_before_mm": path_before,
                 "path_after_mm": path_after,
                 "ErrorCode": max(ray_after["ErrorCode"], ray_before["ErrorCode"]),

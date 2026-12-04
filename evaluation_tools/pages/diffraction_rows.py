@@ -390,14 +390,17 @@ def strehl_explanation_html(
         residuals = ", ".join(f"{residual_of[name]:.4f}" for name in linear_index_violated)
         map_agreement += (
             f"; at {', '.join(linear_index_violated)} that is more than the Strehl ratio's Fail "
-            f"limit of {tolerances.STREHL.partial:g}, and it is not an error of RayCrafter's: "
-            "RayCrafter's sum is the Huygens integral over the reference sphere, while Zemax's "
-            "Wavefront Map and FFT PSF take the pupil index as linear in the direction cosines, "
-            "which this beam does not satisfy (the plane-fit residual of Zemax's own direction "
-            f"cosines is {residuals}, against the limit {tolerances.PUPIL_MAPPING_UNEVEN:g}). "
-            "The geometric models themselves differ by about this much: RayCrafter's own sum "
-            "changes with the radius of the reference sphere for a beam cut this far from the "
-            f'stop (<a href="{ISSUE_CUT_BEAM}">raycrafter #198</a>). Not scored'
+            f"limit of {tolerances.STREHL.partial:g}. A likely cause, not yet confirmed by "
+            "Zemax: RayCrafter's sum is the Huygens integral over the reference sphere, while "
+            "Zemax's Wavefront Map and FFT PSF take the pupil index as linear in the direction "
+            "cosines, which this beam does not satisfy (the plane-fit residual of Zemax's own "
+            f"direction cosines is {residuals}, against the limit "
+            f"{tolerances.PUPIL_MAPPING_UNEVEN:g}). The geometric models themselves differ by "
+            "about this much: RayCrafter's own sum changes with the radius of the reference "
+            "sphere for a beam cut this far from the stop. Zemax's own Huygens PSF, summed over "
+            "the sphere of the right sign, would settle it; until then it may still be a "
+            f'difference of RayCrafter\'s (<a href="{ISSUE_CUT_BEAM}">raycrafter #198</a>). '
+            "Not scored"
         )
     if unexplained:
         map_agreement += (

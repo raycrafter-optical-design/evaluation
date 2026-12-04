@@ -42,7 +42,7 @@ Two systems, each with every analysis of a normal `as_exported` run:
 | A4 | Wavefront map, 128 x 128 | `field_*/wavefront_map*` |
 | A5 | RMS wavefront against field | `rms_wavefront_vs_field*`, `field_scan.csv` |
 | A6 | Spot, ray fan, Zernikes, FFT MTF, Huygens PSF, field curvature, Seidel | as usual |
-| A7 | The rays at the Paraxial surface itself, the same 4921 pupil points as A1: the point on the surface, the direction cosines arriving and leaving, and Zemax's optical path (`OPTH`) up to the surface before it and to it (the phase it adds is their difference less the geometric gap), and the OPD of the batch ray trace there (kept to show whether Zemax gives one at a surface) | `rays_at_paraxial_surface_<n>.csv` |
+| A7 | The rays at the Paraxial surface itself, the same 4921 pupil points as A1: the point on the surface and on the surface before it, the direction cosines arriving and leaving, and Zemax's optical path (`OPTH`) up to the surface before it and to it (the phase it adds is their difference less the geometric gap), and the OPD of the batch ray trace there (kept to show whether Zemax gives one at a surface; a separate step, so a refusal leaves it empty and the rest written) | `rays_at_paraxial_surface_<n>.csv` |
 
 ## What A7 is for ([raycrafter #233](https://github.com/raycrafter-optical-design/raycrafter/issues/233))
 
