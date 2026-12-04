@@ -20,10 +20,13 @@
   "ray_rings": 10,
   "fft_pupil": "S_256x256",
   "wavefront_map": "S_64x64",
-  "huygens_pupil": "S_128x128",
+  "huygens_pupil": "S_256x256",
   "huygens_image": "S_128x128",
   "huygens_image_delta_um": 0.25,
   "mtf_max_per_mm": 1500.0,
+  "huygens_mtf": true,
+  "huygens_mtf_pupil": "S_1024x1024",
+  "huygens_mtf_image": "S_1024x1024",
   "focus_range_mm": 0.01
  }
 }
