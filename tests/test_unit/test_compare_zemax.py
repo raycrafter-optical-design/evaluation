@@ -337,10 +337,12 @@ def test_a_collimated_output_has_the_strehl_ratio_of_each_fields_own_angle(monke
     monkeypatch.setattr(compare_zemax.zemax, "huygens_strehl", lambda path: 0.9)
     monkeypatch.setattr(compare_zemax, "chief_ray_angle_deg", lambda state, field: -field.angle)
 
-    ours = [comparison.strehl(index, None)["raycrafter"] for index in range(3)]
+    results = [comparison.strehl(index, None) for index in range(3)]
 
-    assert ours == [1.0, 0.95, 0.9]
-    assert swept_to == [5.0, 2.5, 5.0]
+    assert [result["raycrafter"] for result in results] == [1.0, 0.95, 0.9]
+    # each field swept twice: as it is, and with Zemax's equal-amplitude rays (evidence only)
+    assert swept_to == [5.0, 5.0, 2.5, 2.5, 5.0, 5.0]
+    assert [result["raycrafter_equal_amplitude"] for result in results] == [1.0, 0.95, 0.9]
 
 
 def test_an_open_aperture_is_not_the_first_element_of_the_folds():

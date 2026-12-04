@@ -17,6 +17,18 @@ def test_the_reversed_sphere_flips_only_the_sign_of_the_pupil_distance_and_is_un
     assert wavefront._exit_pupil_to_image_mm(None) == 30.0
 
 
+def test_equal_amplitude_rays_set_only_the_psf_weight_to_one_and_are_undone():
+    # raycrafter #236 weights each ray by sqrt(J); Zemax's Huygens PSF by 1.
+    jacobian, cosine_n = np.array([0.5, 2.0]), np.array([0.9, 0.8])
+    before = wavefront.psf_weight_factor(jacobian, cosine_n)
+    assert before == pytest.approx(np.sqrt(jacobian))
+    with strehl_evidence.equal_amplitude_rays():
+        assert (wavefront.psf_weight_factor(jacobian, cosine_n) == 1.0).all()
+        mtf_factor = wavefront.cosine_amplitude_factor(jacobian, cosine_n)
+        assert mtf_factor == pytest.approx(1 / np.sqrt(jacobian))  # the MTF is untouched
+    assert wavefront.psf_weight_factor(jacobian, cosine_n) == pytest.approx(before)
+
+
 def test_a_bigger_zemax_grid_is_compared_over_the_middle_about_the_chief_ray_pixel():
     theirs = np.zeros((256, 256))
     theirs[128, 128] = 0.5  # the chief ray's pixel, index N // 2
