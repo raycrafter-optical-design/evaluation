@@ -68,6 +68,7 @@ evaluation_tools/
     analyze_raycrafter.py    RayCrafter's numbers (RayCrafter does the calculating)
     optiland_output.py, export_3d.py, draw_layout.py, digitise_svg.py   output and figures
     make_zemax_reference.py  runs Zemax, by a person on the Zemax PC (RUN_ZEMAX.md says how)
+    duplicate_fields.py      which fields a file repeats (skipped in every analysis)
     zemax_settings.py        what that run does for each design
     zemax_glass.py           that run's glass index tables and ignored surfaces
     zemax_windows.py         that run's analysis windows and the files they become
