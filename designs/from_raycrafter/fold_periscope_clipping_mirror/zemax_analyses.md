@@ -2,7 +2,7 @@
 
 What Zemax is asked for and why. The settings are in `zemax_analyses.json`. A person runs
 `evaluation_tools/from_zemax/make_zemax_reference.py` (`RUN_ZEMAX.md` beside it), which writes
-`Zemax_reference_output/`. Not yet run. **Design added** for
+`Zemax_reference_output/`. Run on 2026-12-04 (Zemax run 5, no failed steps); **passed**, see "What counts as a pass". **Design added** for
 [raycrafter #198](https://github.com/raycrafter-optical-design/raycrafter/issues/198).
 
 ## The design
@@ -44,6 +44,17 @@ At 2 degrees (the clipped field):
 - The unclipped field (0 degrees) and everything else compare as for `fold_periscope`: rays,
   RMS spot and fans to numerical noise, MTF and RMS wavefront of the clipped field Partial as for
   `fold_clipping_mirror` unless Zemax's FFT MTF is the cause.
+
+### Result (2026-12-04)
+
+At 2 degrees Zemax's Huygens Strehl ratio is 0.240 with its exit pupil position at -39.06 mm;
+RayCrafter's is 0.2381 on Zemax's grid (difference 0.0019): the prediction holds, the row is
+scored and is a Match. Zemax's wavefront map (0.2094) and FFT PSF (0.2110) are the same as with
+one mirror (`fold_clipping_mirror`), so the 0.03 between them and RayCrafter's value is the
+difference between the Huygens integral and the linear-index model, as predicted; raycrafter #198
+is not reopened. Rays, RMS spot and fans agree to 1e-13 mm; the MTF (0.015) and the RMS wavefront
+against Zemax's map (0.0011 waves) of the clipped field are Partial, as for `fold_clipping_mirror`.
+The 3D layout pictures (`save_zemax_layouts.py`) have not been saved.
 
 ## Left out
 

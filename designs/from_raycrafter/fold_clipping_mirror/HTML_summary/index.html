@@ -32,9 +32,9 @@
 <header class="top">
   <p class="eyebrow">RayCrafter (dev) vs Zemax</p>
   <h1>A mirror that clips the beam: RayCrafter (dev) against Zemax</h1>
-  <p class="lede">A relay with a mirror small enough to clip the field off axis. In Zemax the mirrors sit where RayCrafter puts them, with the same outlines, and stop the same rays; the unclipped field matches. Not all matches where the mirror clips: the MTF and the RMS wavefront of the clipped field differ a little (Partial). The Strehl ratio of the clipped field is not compared: Zemax's Huygens PSF (0.157) disagrees with Zemax's own wavefront map (0.209) and FFT PSF (0.211); RayCrafter's is 0.238, 0.03 from those.</p>
+  <p class="lede">A relay with a mirror small enough to clip the field off axis. In Zemax the mirrors sit where RayCrafter puts them, with the same outlines, and stop the same rays; the unclipped field matches. Not all matches where the mirror clips: the MTF and the RMS wavefront of the clipped field differ a little (Partial). The Strehl ratio of the clipped field is not compared: Zemax's Huygens PSF (0.157) disagrees with Zemax's own wavefront map (0.209) and FFT PSF (0.211); RayCrafter's is 0.238, 0.03 from those; the two-mirror design <a href="../../fold_periscope_clipping_mirror/HTML_summary/">fold_periscope_clipping_mirror</a> shows why: Zemax's Huygens PSF with the right sign gives 0.240.</p>
   <div class="meta">
-    <span>RayCrafter dev <b>a2f0adf6</b></span>
+    <span>RayCrafter dev <b>f066206b</b></span>
     <span>Zemax <b>24.1.3</b></span>
     <span>λ <b>0.555 µm</b></span>
     <span>Zemax run <b>2026-12-03 22:25</b></span>
@@ -59,7 +59,7 @@
 <section id="verdict">
   <h2>RayCrafter against Zemax</h2>
   <div class="callout warn"><strong class="h">This is RayCrafter's development branch</strong>
-  <p>RayCrafter at commit <a href="https://github.com/raycrafter-optical-design/raycrafter/commit/a2f0adf694492fb1fff9a64bca20e7673909de97">a2f0adf6</a> of
+  <p>RayCrafter at commit <a href="https://github.com/raycrafter-optical-design/raycrafter/commit/f066206be3a8e84659e472292e7302cff159da4d">f066206b</a> of
   <code>dev</code>, not the release on PyPI. The <code>.zmx</code> was exported at
   <a href="https://github.com/raycrafter-optical-design/raycrafter/commit/d5d3377b40443593cb14b1a34265eae860570e5e">d5d3377b</a>.</p></div>
   <p>RayCrafter opens the project itself; Zemax (OpticStudio
@@ -118,7 +118,7 @@
   image of a different wavefront from the one in its own Wavefront Map, and the Strehl ratio it
   prints is not that of the wavefront it reports. RayCrafter's Strehl ratio is computed from the
   wavefront Zemax's map shows, summed over the reference sphere of the sign that map and Zemax's
-  OPD use (it differs from Zemax's wavefront map by 0.029 at 2 deg, Zemax's FFT PSF by 0.027 at 2 deg; at 2 deg that is more than the Strehl ratio's Fail limit of 0.02. A likely cause, not yet confirmed by Zemax: RayCrafter's sum is the Huygens integral over the reference sphere, while Zemax's Wavefront Map and FFT PSF take the pupil index as linear in the direction cosines, which this beam does not satisfy (the plane-fit residual of Zemax's own direction cosines is 0.0093, against the limit 0.005). The geometric models themselves differ by about this much: RayCrafter's own sum changes with the radius of the reference sphere for a beam cut this far from the stop. Zemax's own Huygens PSF, summed over the sphere of the right sign, would settle it; until then it may still be a difference of RayCrafter's (<a href="https://github.com/raycrafter-optical-design/raycrafter/issues/198">raycrafter #198</a>). Not scored). So the two Strehl ratios cannot be compared at these
+  OPD use (it differs from Zemax's wavefront map by 0.029 at 2 deg, Zemax's FFT PSF by 0.027 at 2 deg; at 2 deg that is more than the Strehl ratio's Fail limit of 0.02. The cause is confirmed by a second Zemax design, <a href="https://raycrafter-optical-design.github.io/evaluation/designs/from_raycrafter/fold_periscope_clipping_mirror/HTML_summary/">fold_periscope_clipping_mirror</a>: the same optics with two mirrors, so that Zemax's exit pupil position is negative and its Huygens PSF has the right sign, gives a Huygens Strehl ratio of 0.240 against RayCrafter's 0.238, while Zemax's Wavefront Map (0.209) and FFT PSF (0.211) are what they are with one mirror. RayCrafter's sum is the Huygens integral over the reference sphere, which Zemax's own Huygens PSF reproduces; the Wavefront Map and FFT PSF take the pupil index as linear in the direction cosines, which this beam does not satisfy (the plane-fit residual of Zemax's own direction cosines is 0.0093, against the limit 0.005), and the gap is the difference between those two models, not an error of RayCrafter's sum (<a href="https://github.com/raycrafter-optical-design/raycrafter/issues/198">raycrafter #198</a>). Not scored). So the two Strehl ratios cannot be compared at these
   fields. This is an
   inconsistency inside Zemax's output; we do not claim to know that Zemax's code is wrong.
   Decision of the project's owner, <a href="https://github.com/raycrafter-optical-design/evaluation/issues/84">evaluation #84</a>: the page must say
@@ -142,6 +142,8 @@
   <tbody>
     <tr><td>2 deg</td><td class="num">39.06</td><td class="num">0.157</td><td class="num">0.238</td><td class="num">0.2094</td><td class="num">0.2110</td><td class="num">0.0829</td><td class="num">0.0055</td></tr>
   </tbody></table></div>
+  <p><strong>Same wavefront, a different Strehl ratio.</strong> Zemax's Wavefront Map is the same, to 1e-6 waves, in these designs, and the Huygens Strehl ratio is not:</p>
+  <ul><li>2 deg: <strong>fold_periscope_clipping_mirror</strong> has the same wavefront map, and Zemax's Huygens Strehl ratio 0.240, with its exit pupil position at -39.06 mm.</li></ul>
   <p><strong>Zemax's FFT PSF.</strong> Its text prints no Strehl ratio and its values are "not
   normalized". Read as a Strehl ratio, the largest value of its grid is on the scale where a
   perfect wavefront peaks at 1, as the fields where nothing tells the two signs apart show

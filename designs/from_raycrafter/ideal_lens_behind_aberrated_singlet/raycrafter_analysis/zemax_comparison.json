@@ -1,13 +1,13 @@
 {
  "versions": {
   "optiland": "0.6.3",
-  "raycrafter": "0.0.9.dev115+ga2f0adf69",
-  "raycrafter_commit": "a2f0adf694492fb1fff9a64bca20e7673909de97",
+  "raycrafter": "0.0.9.dev117+gf066206be",
+  "raycrafter_commit": "f066206be3a8e84659e472292e7302cff159da4d",
   "zospy": "2.2.0",
   "opticstudio": "24.1.3"
  },
  "raycrafter_branch": "dev (not the release on PyPI)",
- "zemax_run": "2026-12-03",
+ "zemax_run": "2026-12-04",
  "zemax_warnings": [
   "as_exported/field_+10_deg/fft_mtf: Zemax says 'Sampling too low, data inaccurate!'",
   "as_exported_paraxial_opd_mode_0/field_+5_deg/fft_mtf: Zemax says 'Sampling too low, data inaccurate!'",

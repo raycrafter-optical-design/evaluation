@@ -1,8 +1,8 @@
 {
  "versions": {
   "optiland": "0.6.3",
-  "raycrafter": "0.0.9.dev115+ga2f0adf69",
-  "raycrafter_commit": "a2f0adf694492fb1fff9a64bca20e7673909de97"
+  "raycrafter": "0.0.9.dev117+gf066206be",
+  "raycrafter_commit": "f066206be3a8e84659e472292e7302cff159da4d"
  },
  "adjustments": [
   "Paraxial f=+12.5 mm widened from 20 to 50 mm: the file gives the ideal objective no aperture, so Zemax blocks no rays there, while RayCrafter would block them outside the 20 mm the file draws it"

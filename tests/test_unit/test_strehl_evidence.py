@@ -78,3 +78,21 @@ def test_the_difference_is_over_the_rays_that_get_through_in_both_programs():
     )
     tangential = np.abs(theirs["px"]) < 1e-12
     assert opd_probe._difference(ours, theirs, tangential) == 0.0
+
+
+def test_zemax_own_strehl_ratios_are_kept_for_whichever_files_the_field_has(tmp_path):
+    """They are the evidence for a cut beam at a negative exit pupil position too (raycrafter
+    #198, fold_periscope_clipping_mirror), where the Huygens PSF is compared and not explained."""
+    wave = np.zeros((8, 8))
+    wave[2:6, 2:6] = np.nan  # a map with a hole in it still has light
+    wave[0, :] = 0.0
+    map_path = write_field(tmp_path, "periscope", "field_+2_deg", wave, 0.24, -39.06)
+    folder = map_path.parent
+    assert strehl_evidence._zemax_own_strehl_ratios(folder).keys() == {"zemax_wavefront_map_strehl"}
+    np.savetxt(folder / "fft_psf_grid.csv", np.array([[0.1, 0.2], [0.21, 0.05]]), delimiter=",")
+    ratios = strehl_evidence._zemax_own_strehl_ratios(folder)
+    assert ratios["zemax_fft_psf_peak"] == pytest.approx(0.21)
+    assert 0.0 < ratios["zemax_wavefront_map_strehl"] <= 1.0
+    empty = tmp_path / "no_files"
+    empty.mkdir()
+    assert strehl_evidence._zemax_own_strehl_ratios(empty) == {}

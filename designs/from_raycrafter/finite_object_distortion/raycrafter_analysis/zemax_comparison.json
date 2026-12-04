@@ -1,8 +1,8 @@
 {
  "versions": {
   "optiland": "0.6.3",
-  "raycrafter": "0.0.9.dev115+ga2f0adf69",
-  "raycrafter_commit": "a2f0adf694492fb1fff9a64bca20e7673909de97",
+  "raycrafter": "0.0.9.dev117+gf066206be",
+  "raycrafter_commit": "f066206be3a8e84659e472292e7302cff159da4d",
   "zospy": "2.2.0",
   "opticstudio": "24.1.3"
  },
@@ -236,7 +236,8 @@
     "pixel_um": 1.0,
     "exit_pupil_position_mm": -70.68680454605735,
     "raycrafter": 0.00815083939355483,
-    "raycrafter_peak": 0.008159737696819668
+    "raycrafter_peak": 0.008159737696819668,
+    "zemax_wavefront_map_strehl": 0.008125616006375737
    },
    "pupil_mapping_residual": 0.0018469588795947448,
    "mtf": {
@@ -357,7 +358,8 @@
     "pixel_um": 1.0,
     "exit_pupil_position_mm": -70.68680454605735,
     "raycrafter": 0.010335453529695207,
-    "raycrafter_peak": 0.01037165084221313
+    "raycrafter_peak": 0.01037165084221313,
+    "zemax_wavefront_map_strehl": 0.010342810682671542
    },
    "pupil_mapping_residual": 0.00360773461457862,
    "mtf": {
@@ -475,7 +477,8 @@
     "pixel_um": 1.0,
     "exit_pupil_position_mm": -70.68680454605735,
     "raycrafter": 0.015423387293754611,
-    "raycrafter_peak": 0.015432834887492388
+    "raycrafter_peak": 0.015432834887492388,
+    "zemax_wavefront_map_strehl": 0.015371693470874458
    },
    "pupil_mapping_residual": 0.00536553656093216,
    "mtf": {
@@ -593,7 +596,8 @@
     "pixel_um": 1.0,
     "exit_pupil_position_mm": -70.68680454605735,
     "raycrafter": 0.01991805941158168,
-    "raycrafter_peak": 0.020029953820521643
+    "raycrafter_peak": 0.020029953820521643,
+    "zemax_wavefront_map_strehl": 0.020253951418905167
    },
    "pupil_mapping_residual": 0.007117699002467906,
    "mtf": {
@@ -708,7 +712,8 @@
     "pixel_um": 1.0,
     "exit_pupil_position_mm": -70.68680454605735,
     "raycrafter": 0.03370458516336317,
-    "raycrafter_peak": 0.034571806496978066
+    "raycrafter_peak": 0.034571806496978066,
+    "zemax_wavefront_map_strehl": 0.03474091293907719
    },
    "pupil_mapping_residual": 0.00886159524271808,
    "mtf": {
@@ -817,7 +822,8 @@
     "pixel_um": 1.0,
     "exit_pupil_position_mm": -70.68680454605735,
     "raycrafter": 0.05265395952628063,
-    "raycrafter_peak": 0.053083186946809115
+    "raycrafter_peak": 0.053083186946809115,
+    "zemax_wavefront_map_strehl": 0.05286552360939343
    },
    "pupil_mapping_residual": 0.010594654721349893,
    "mtf": {

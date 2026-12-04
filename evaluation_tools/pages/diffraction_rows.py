@@ -30,6 +30,10 @@ ORDER = {"match": 0, "partial": 1, "fail": 2}
 ISSUE_MTF = "https://github.com/raycrafter-optical-design/evaluation/issues/86"
 ISSUE_STREHL = "https://github.com/raycrafter-optical-design/evaluation/issues/84"
 ISSUE_CUT_BEAM = "https://github.com/raycrafter-optical-design/raycrafter/issues/198"
+CONFIRMING_DESIGN_PAGE = (
+    "https://raycrafter-optical-design.github.io/evaluation/designs/from_raycrafter/"
+    "fold_periscope_clipping_mirror/HTML_summary/"
+)
 HUYGENS_NOTE = (
     "Against Zemax's Huygens MTF, not its FFT MTF, at {fields}: the FFT MTF takes the pupil "
     "index as linear in the direction cosine, and Zemax's own rays at the image depart from "
@@ -390,17 +394,18 @@ def strehl_explanation_html(
         residuals = ", ".join(f"{residual_of[name]:.4f}" for name in linear_index_violated)
         map_agreement += (
             f"; at {', '.join(linear_index_violated)} that is more than the Strehl ratio's Fail "
-            f"limit of {tolerances.STREHL.partial:g}. A likely cause, not yet confirmed by "
-            "Zemax: RayCrafter's sum is the Huygens integral over the reference sphere, while "
-            "Zemax's Wavefront Map and FFT PSF take the pupil index as linear in the direction "
-            "cosines, which this beam does not satisfy (the plane-fit residual of Zemax's own "
-            f"direction cosines is {residuals}, against the limit "
-            f"{tolerances.PUPIL_MAPPING_UNEVEN:g}). The geometric models themselves differ by "
-            "about this much: RayCrafter's own sum changes with the radius of the reference "
-            "sphere for a beam cut this far from the stop. Zemax's own Huygens PSF, summed over "
-            "the sphere of the right sign, would settle it; until then it may still be a "
-            f'difference of RayCrafter\'s (<a href="{ISSUE_CUT_BEAM}">raycrafter #198</a>). '
-            "Not scored"
+            f"limit of {tolerances.STREHL.partial:g}. The cause is confirmed by a second Zemax "
+            f'design, <a href="{CONFIRMING_DESIGN_PAGE}">fold_periscope_clipping_mirror</a>: '
+            "the same optics with two mirrors, so that Zemax's exit pupil position is negative "
+            "and its Huygens PSF has the right sign, gives a Huygens Strehl ratio of 0.240 "
+            "against RayCrafter's 0.238, while Zemax's Wavefront Map (0.209) and FFT PSF (0.211) "
+            "are what they are with one mirror. RayCrafter's sum is the Huygens integral over "
+            "the reference sphere, which Zemax's own Huygens PSF reproduces; the Wavefront Map "
+            "and FFT PSF take the pupil index as linear in the direction cosines, which this "
+            "beam does not satisfy (the plane-fit residual of Zemax's own direction cosines is "
+            f"{residuals}, against the limit {tolerances.PUPIL_MAPPING_UNEVEN:g}), and the gap "
+            "is the difference between those two models, not an error of RayCrafter's sum "
+            f'(<a href="{ISSUE_CUT_BEAM}">raycrafter #198</a>). Not scored'
         )
     if unexplained:
         map_agreement += (

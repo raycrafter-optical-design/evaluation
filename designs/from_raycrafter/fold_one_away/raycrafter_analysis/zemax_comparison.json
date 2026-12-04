@@ -1,8 +1,8 @@
 {
  "versions": {
   "optiland": "0.6.3",
-  "raycrafter": "0.0.9.dev115+ga2f0adf69",
-  "raycrafter_commit": "a2f0adf694492fb1fff9a64bca20e7673909de97",
+  "raycrafter": "0.0.9.dev117+gf066206be",
+  "raycrafter_commit": "f066206be3a8e84659e472292e7302cff159da4d",
   "zospy": "2.2.0",
   "opticstudio": "24.1.3"
  },
@@ -344,14 +344,14 @@
     "raycrafter_on_grid_reversed": 0.9911217682300857,
     "zemax_huygens_grid_peak": 0.990737272125,
     "zemax_wavefront_map_strehl": 0.9911284401784409,
+    "zemax_fft_psf_peak": 0.991189982162,
     "same_wavefront_map_elsewhere": [
      {
       "design": "fold_periscope",
       "zemax_huygens": 0.991,
       "exit_pupil_position_mm": -39.05935374128012
      }
-    ],
-    "zemax_fft_psf_peak": 0.991189982162
+    ]
    },
    "pupil_mapping_residual": 0.0012293071922221364,
    "mtf": {
@@ -593,6 +593,7 @@
     "raycrafter_on_grid_reversed": 0.07793136009410476,
     "zemax_huygens_grid_peak": 0.0768586977105,
     "zemax_wavefront_map_strehl": 0.09129212378314465,
+    "zemax_fft_psf_peak": 0.0905977547655,
     "same_wavefront_map_elsewhere": [
      {
       "design": "fold_one_up",
@@ -609,8 +610,7 @@
       "zemax_huygens": 0.089,
       "exit_pupil_position_mm": -39.05935374128012
      }
-    ],
-    "zemax_fft_psf_peak": 0.0905977547655
+    ]
    },
    "pupil_mapping_residual": 0.009729199410330116,
    "mtf": {

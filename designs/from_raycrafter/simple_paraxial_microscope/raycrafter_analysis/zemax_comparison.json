@@ -1,8 +1,8 @@
 {
  "versions": {
   "optiland": "0.6.3",
-  "raycrafter": "0.0.9.dev115+ga2f0adf69",
-  "raycrafter_commit": "a2f0adf694492fb1fff9a64bca20e7673909de97",
+  "raycrafter": "0.0.9.dev117+gf066206be",
+  "raycrafter_commit": "f066206be3a8e84659e472292e7302cff159da4d",
   "zospy": "2.2.0",
   "opticstudio": "24.1.3"
  },
@@ -265,7 +265,8 @@
     "pixel_um": 2.0,
     "exit_pupil_position_mm": -400.00000000000006,
     "raycrafter": 0.9999999999999747,
-    "raycrafter_peak": 0.9999999999999747
+    "raycrafter_peak": 0.9999999999999747,
+    "zemax_wavefront_map_strehl": 0.9999999999999288
    },
    "pupil_mapping_residual": 2.2497684640020317e-05,
    "mtf": {
@@ -488,7 +489,8 @@
     "pixel_um": 2.0,
     "exit_pupil_position_mm": -400.00000000000006,
     "raycrafter": 0.9999999999999747,
-    "raycrafter_peak": 0.9999999999999747
+    "raycrafter_peak": 0.9999999999999747,
+    "zemax_wavefront_map_strehl": 0.9999999999999354
    },
    "pupil_mapping_residual": 0.0003292620359835502,
    "mtf": {
@@ -711,7 +713,8 @@
     "pixel_um": 2.0,
     "exit_pupil_position_mm": -400.00000000000006,
     "raycrafter": 0.9999999999999747,
-    "raycrafter_peak": 0.9999999999999747
+    "raycrafter_peak": 0.9999999999999747,
+    "zemax_wavefront_map_strehl": 0.9999999999999488
    },
    "pupil_mapping_residual": 0.0006344897063890707,
    "mtf": {
