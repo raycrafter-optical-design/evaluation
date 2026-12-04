@@ -450,6 +450,18 @@ def wavefront_map_rms_waves(path: Path) -> float:
     wavefront for a focused image, which take the tilt out in the rays' direction cosines
     (raycrafter #243; the map alone has no cosines to do that with). Every point inside the pupil
     weighs alike, as the points are evenly spaced over it; points outside it are NaN.
+
+    Where the points are (review of round 9; it does not change this RMS, which no scale or
+    shift of either axis does). The chief ray is point ``n // 2`` of each axis (Zemax's listing:
+    "Center point is: Col 33, Row 32" of 64, the row counted from the top), so the header's
+    ``min_x`` of -1 with ``dx`` of 2/63 is not where the points lie. The map is, by all the
+    evidence, drawn in exit-pupil coordinates (the window's Use Exit Pupil is left at Zemax's
+    default; not checked in Zemax itself): on US005899585, registering it against RayCrafter's
+    wavefront in entrance-pupil fractions gives a scale of 0.99 along x at every field and
+    0.99, 0.88 and 0.69 along y at 0, 15.12 and 21.6 mm. So RayCrafter traced at these grid
+    coordinates, as entrance-pupil fractions, meets other rays (round 9 found 2.3 % on the axis
+    that way), while ray fans and spots, whose pupil coordinates are the entrance pupil's in
+    both programs, pair exactly.
     """
     values = grid(path)
     if not np.isfinite(values).any():
