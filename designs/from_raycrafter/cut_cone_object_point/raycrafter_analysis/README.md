@@ -13,3 +13,4 @@ RayCrafter (its `dev` branch, at the commit recorded in the results; not the rel
 | `figs/colour_mtf_field_1.png` | RayCrafter's own plot, with Zemax's points over it |
 | `figs/mtf_field_2.png` | RayCrafter's own plot, with Zemax's points over it |
 | `figs/colour_mtf_field_2.png` | RayCrafter's own plot, with Zemax's points over it |
+| `figs/strehl_zemax_spread.png` | Strehl ratio against field: each of Zemax's own numbers, the band between them, and RayCrafter's |

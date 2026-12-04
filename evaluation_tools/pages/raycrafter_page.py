@@ -18,7 +18,7 @@ import numpy as np
 from evaluation_tools.designs import load_json
 from evaluation_tools.differences import largest, worst_absolute, worst_relative_percent
 from evaluation_tools.from_raycrafter.export_record import RECORD_FILE
-from evaluation_tools.pages import tolerances
+from evaluation_tools.pages import tolerances, zemax_spread
 from evaluation_tools.pages.comparison import tally_counts, verdicts
 from evaluation_tools.pages.cut_beam_rows import cut_beam_rows
 from evaluation_tools.pages.diffraction_rows import (
@@ -1212,12 +1212,17 @@ def build_design(design_dir: Path, write: bool = True) -> dict:
     if not path.exists():
         return entry
     results = load_json(path)
-    rows = verdict_rows(results)
+    rows = zemax_spread.annotate_rows(verdict_rows(results), zemax_spread.summarise(results))
     scored = [row for row in rows if row["result"]]
     entry |= {"raycrafter_counts": tally_counts(scored), "raycrafter_rows": verdicts(scored)}
+    spread = zemax_spread.parts_for(results, rows)
+    if spread:
+        entry["zemax_spread"] = spread["landing"]
     if not write:
         return entry
     body = body_html(design_dir, design, results, rows)
+    if spread:
+        body = zemax_spread.insert_section(body, spread["section"])
     versions = results["versions"]
     meta = [
         f"RayCrafter dev <b>{versions['raycrafter_commit'][:8]}</b>",
@@ -1249,6 +1254,8 @@ def build_design(design_dir: Path, write: bool = True) -> dict:
         .replace("@@BODY@@", body)
     )
     page = re.sub(r"<!--VIEWER-->.*?<!--/VIEWER-->", "", page, flags=re.S)
+    if spread:
+        page = zemax_spread.insert_callout(page, spread["callout"])
     page = page.replace("$GENERATED", date.today().isoformat())
     (design_dir / "HTML_summary").mkdir(exist_ok=True)
     write_page((design_dir / "HTML_summary" / "index.html"), page)

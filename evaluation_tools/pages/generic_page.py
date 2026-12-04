@@ -18,7 +18,7 @@ from datetime import date
 from pathlib import Path
 
 from evaluation_tools.designs import load_json
-from evaluation_tools.pages import zemax_run_page
+from evaluation_tools.pages import zemax_run_page, zemax_spread
 from evaluation_tools.pages.bespoke_page import (
     known_causes_html,
     known_causes_items,
@@ -177,6 +177,8 @@ def build_design(design_dir: Path, write: bool = True) -> dict:
         if "raycrafter_counts" in run:
             entry["raycrafter_counts"] = run["raycrafter_counts"]
             entry["raycrafter_rows"] = run["raycrafter_rows"]
+        if "zemax_spread" in run:
+            entry["zemax_spread"] = run["zemax_spread"]["landing"]
     if not write:
         return entry
 
@@ -207,6 +209,8 @@ def build_design(design_dir: Path, write: bool = True) -> dict:
         .replace("@@NOT_WORKING@@", not_working_html(design, run["failing"] if run else None))
         .replace("@@BODY@@", body)
     )
+    if run and "zemax_spread" in run:
+        page = zemax_spread.insert_callout(page, run["zemax_spread"]["callout"])
     if 'id="viewer"' not in body:  # drop the 3D viewer script when the page has no viewer
         page = re.sub(r"<!--VIEWER-->.*?<!--/VIEWER-->", "", page, flags=re.S)
     page = page.replace("$GENERATED", date.today().isoformat())

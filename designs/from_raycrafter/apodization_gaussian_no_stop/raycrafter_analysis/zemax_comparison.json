@@ -228,6 +228,7 @@
   "spots": "figs/spots.png",
   "ray_differences": "figs/ray_differences.png",
   "mtf_field_1": "figs/mtf_field_1.png",
-  "colour_mtf_field_1": "figs/colour_mtf_field_1.png"
+  "colour_mtf_field_1": "figs/colour_mtf_field_1.png",
+  "strehl_zemax_spread": "figs/strehl_zemax_spread.png"
  }
 }

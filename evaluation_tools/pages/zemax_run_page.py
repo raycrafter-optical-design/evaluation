@@ -11,7 +11,7 @@ import html
 from pathlib import Path
 
 from evaluation_tools.designs import load_json
-from evaluation_tools.pages import raycrafter_curved, zemax_run_cases
+from evaluation_tools.pages import raycrafter_curved, zemax_run_cases, zemax_spread
 from evaluation_tools.pages.comparison import (
     STATUS_CLASS,
     STATUS_LABEL,
@@ -240,20 +240,28 @@ def strehl_sections_html(raycrafter: dict) -> str:
 
 def raycrafter_html(
     raycrafter: dict | None, optiland: dict, row_notes: dict[str, str] | None = None
-) -> tuple[str, list[dict]]:
-    """RayCrafter's section, and its rows; a short note where it was not compared."""
+) -> tuple[str, list[dict], dict | None]:
+    """RayCrafter's section, its rows, and the "Zemax disagrees with itself" parts of the page
+    (``zemax_spread.parts_for``; None if the design is not affected); a short note where it was
+    not compared."""
     if raycrafter is None:
         return (
             '<section id="verdict-raycrafter">\n  <h2>RayCrafter against Zemax</h2>\n'
             "  <p>Not compared: RayCrafter's development branch refuses this file (see the box "
             "at the top of the page).</p>\n</section>",
             [],
+            None,
         )
+    spread_summary = zemax_spread.summarise(raycrafter)
     # The file as authored comes first, apart from any adjusted system: its galvo scan, and
     # its curved image where it has one. Notes are checked against every row at once.
     galvo_count = len(authored_galvo_rows(raycrafter))
     noted = zemax_run_cases.with_notes(
-        authored_galvo_rows(raycrafter) + raycrafter_rows(raycrafter, optiland), row_notes or {}
+        zemax_spread.annotate_rows(
+            authored_galvo_rows(raycrafter) + raycrafter_rows(raycrafter, optiland),
+            spread_summary,
+        ),
+        row_notes or {},
     )
     authored_rows, rows = noted[:galvo_count], noted[galvo_count:]
     # Rows with no verdict (not comparable) are listed apart and explained, not counted.
@@ -261,7 +269,10 @@ def raycrafter_html(
     authored_rows = [entry for entry in authored_rows if entry["result"]]
     rows = [entry for entry in rows if entry["result"]]
     curved_all = (
-        raycrafter_curved.labelled(raycrafter_rows(raycrafter, optiland, CURVED))
+        zemax_spread.annotate_rows(
+            raycrafter_curved.labelled(raycrafter_rows(raycrafter, optiland, CURVED)),
+            spread_summary,
+        )
         if CURVED in raycrafter
         else []
     )
@@ -297,6 +308,7 @@ def raycrafter_html(
         else ""
     )
     notes = "".join(f"<li>{html.escape(n)}</li>" for n in raycrafter["import_notes"])
+    spread = zemax_spread.parts_for(raycrafter, [*authored_rows, *rows, *unscored])
     return (
         f"""<section id="verdict-raycrafter">
   <h2>RayCrafter against Zemax</h2>
@@ -309,6 +321,7 @@ def raycrafter_html(
 </section>
 {strehl_sections_html(raycrafter)}""",
         authored_rows + rows,
+        spread,
     )
 
 
@@ -351,7 +364,11 @@ def build(design_dir: Path) -> dict | None:
     design = load_json(design_dir / "design.json")
     row_notes = design.get("row_notes", {})
     ours = zemax_run_cases.with_notes(optiland_rows(optiland), row_notes.get("optiland", {}))
-    theirs_html, theirs = raycrafter_html(raycrafter, optiland, row_notes.get("raycrafter", {}))
+    theirs_html, theirs, spread = raycrafter_html(
+        raycrafter, optiland, row_notes.get("raycrafter", {})
+    )
+    if spread:
+        theirs_html += "\n" + spread["section"]
     shown = (*GALVO_SYSTEMS, *FIELD_SYSTEMS, "own_fields_afocal")
     systems = [s for s in shown if s in optiland]
     compared = raycrafter or {}
@@ -392,6 +409,8 @@ def build(design_dir: Path) -> dict | None:
         "versions": {"opticstudio": optiland["versions"]["opticstudio"]},
         "when": run_when(design_dir),
     }
+    if spread:
+        result["zemax_spread"] = spread
     if raycrafter:
         result["raycrafter_counts"] = tally_counts(theirs)
         result["raycrafter_rows"] = verdicts(theirs)
