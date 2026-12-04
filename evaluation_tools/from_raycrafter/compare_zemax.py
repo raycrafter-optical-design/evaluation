@@ -36,12 +36,23 @@ from raycrafter.core.optic_builder import build_optic
 from evaluation_tools.designs import load_json
 from evaluation_tools.differences import largest, largest_size, worst_absolute
 from evaluation_tools.from_raycrafter import folds, opd_probe
-from evaluation_tools.from_raycrafter.blocked_rays import can_pair, pair_survivors, through
+from evaluation_tools.from_raycrafter.blocked_rays import (
+    can_pair,
+    coarse_pattern,
+    pair_survivors,
+    place_survivors,
+    through,
+)
 from evaluation_tools.from_raycrafter.export_record import (
     RECORD_FILE,
     design_folders_made_in_raycrafter,
     record_problems,
     zemax_output_is_stale,
+)
+from evaluation_tools.from_raycrafter.footprint_comparison import (
+    compare_footprints,
+    footprint_entries,
+    footprint_figures,
 )
 from evaluation_tools.from_raycrafter.mtf_cutoff import zemax_cutoff_per_mm
 from evaluation_tools.from_raycrafter.overlays import per_mm, widen_to_include
@@ -55,6 +66,7 @@ from evaluation_tools.from_zemax.compare_optiland import area_weighted_rms, hexa
 from evaluation_tools.from_zemax.huygens_trust import huygens_mtf_untrusted_reason
 from evaluation_tools.from_zemax.pupil_share import pupil_share
 from evaluation_tools.from_zemax.zemax_settings import FIELD_UNITS, angle_label
+from evaluation_tools.mtf_plot import plot_zemax_mtf
 from evaluation_tools.plot_style import (
     RAYCRAFTER_COLOUR,
     RAYCRAFTER_SPOT_MARKS,
@@ -318,6 +330,10 @@ def image_space_index(system: dict) -> float:
     return abs(system["surfaces"][-2]["index"])
 
 
+# Placing RayCrafter's survivors among Zemax's points costs the product of the two counts.
+MAX_PLACING = 50_000_000
+
+
 def drawn_rays(spot: Any) -> np.ndarray:
     """``(n, 4)``: x, y (mm), dx/dz, dy/dz at the image of the rays of RayCrafter's spot diagram.
 
@@ -437,6 +453,9 @@ class Comparison:
             result["distortion"] = self.distortion()
         if self.swept and not self.afocal:
             result["field_curvature"] = self.field_curvature()
+        footprints = compare_footprints(self.design_dir, self.bench)
+        if footprints:  # surfaces the settings ask Zemax's Footprint Diagram for (raycrafter #238)
+            result["footprints"] = footprints
         return result
 
     def first_order(self) -> dict[str, Any]:
@@ -587,6 +606,7 @@ class Comparison:
         result["strehl"] = self.strehl(index, psf)
         # How uneven Zemax's own pupil mapping is, which its FFT MTF assumes is linear (#86).
         result["pupil_mapping_residual"] = zemax.pupil_mapping_residual(traced)
+        result["pupil_density_spread"] = zemax.pupil_density_spread(traced)
         result["mtf"] = self.zemax_mtf(index, self.bench.mtf)
         result["all_wavelengths_mtf"] = self.zemax_mtf(index, self.bench.polychromatic_mtf)
         return result
@@ -617,6 +637,11 @@ class Comparison:
                 result["huygens_untrusted"] = reason
             result["zemax_fft_vs_huygens"] = zemax.fft_huygens_difference(
                 zemax.curves(curves), huygens
+            )
+            # Whether RayCrafter lies between Zemax's two curves, which weight the pupil
+            # differently where its ray density in direction cosine varies (#86).
+            result["outside_zemax_range"] = zemax.outside_zemax_range(
+                ours(index), zemax.curves(curves), huygens
             )
         return result
 
@@ -795,6 +820,11 @@ class Comparison:
             save(folds.layout_views(self.bench), "layout_3d")
         if any(not through(rays).all() for rays in self.rays.values()):
             save(self.stopped_figure(), "stopped_rays")
+        footprints = footprint_figures(
+            self.design_dir, self.bench, footprint_entries(self.design_dir)
+        )
+        for name, figure in footprints.items():
+            save(figure, name)
         if self.unit == "mm" and self.scan:
             save(self.height_distortion_figure(), "height_distortion")
         if self.swept:
@@ -854,6 +884,8 @@ class Comparison:
         if not path.exists():
             return
         theirs = zemax.curves(path)
+        huygens_path = self.details(index) / "huygens_mtf_curves.csv"
+        huygens = zemax.curves(huygens_path) if huygens_path.exists() else None
         for kind, result in (
             ("mtf", self.bench.mtf(index)),
             ("colour_mtf", self.bench.polychromatic_mtf(index)),
@@ -862,12 +894,53 @@ class Comparison:
                 continue
             figure = self.bench.plot(kind, index)
             axes = figure.axes[0]
-            for name, mark in (("Tangential", ZEMAX), ("Sagittal", ZEMAX_SECOND)):
-                x, y = theirs[name]
-                axes.plot(x[::15], y[::15], **mark, label=f"Zemax, {name.lower()}")
+            plot_zemax_mtf(axes, theirs, huygens)
             axes.set_xlim(0, theirs["Tangential"][0][-1])
             axes.legend(fontsize=8)
             save(figure, f"{kind}_field_{index + 1}")
+
+    def drawn_points(self, index: int) -> tuple[np.ndarray, np.ndarray, np.ndarray]:
+        """The rays one field's spot figure draws, the same pupil points in both programs.
+
+        Zemax's rings can be many (96 rings are 28 000 dots a field, which hide each other), so
+        only the points of a coarser hexapolar pattern of at most ``DRAWN_RINGS`` rings are
+        drawn. Both programs' rays are chosen by their point of Zemax's pattern, so the same
+        pupil points are drawn in each. The numbers and the rows use every ray.
+
+        Returns
+        -------
+        drawn_x, drawn_y : numpy.ndarray
+            RayCrafter's drawn rays at the image (mm, absolute).
+        kept : numpy.ndarray of bool
+            Which of Zemax's rays are drawn: those that get through at a drawn point.
+        """
+        rings = self.zemax_rings()
+        pattern_size = 1 + 3 * rings * (rings + 1)
+        coarse = coarse_pattern(rings)
+        traced = self.rays[self.numbers[index]["field"]]
+        spot = self.spots()[index]
+        ours = drawn_rays(spot)
+        zemax_kept = through(traced) & coarse[: len(traced["px"])]
+        if not len(ours):
+            return ours[:, 0], ours[:, 1], zemax_kept
+        if len(ours) == pattern_size:
+            point_of_ray = np.arange(pattern_size)
+        elif spot.pattern_rays_through != len(spot.x) or pattern_size * len(ours) > MAX_PLACING:
+            # A refitted pattern has no points of Zemax's, and placing a huge one is too slow:
+            # draw about as many of RayCrafter's rays, evenly through its own order.
+            every = max(1, round(len(ours) / max(1, coarse.sum())))
+            return ours[::every, 0], ours[::every, 1], zemax_kept
+        else:
+            # Some of RayCrafter's points are stopped: find which ones got through.
+            pairs = [(point, point) for point in range(pattern_size)]
+            x, y = rays_on_image(traced, self.afocal)
+            slope_x, slope_y = geometric_slopes(traced, self.system)
+            theirs = np.column_stack([x, y, self.parity * slope_x, self.parity * slope_y])
+            point_of_ray = np.array(
+                place_survivors(pairs, pattern_size, ours, theirs, through(traced)), dtype=int
+            )
+        drawn = coarse[point_of_ray]
+        return ours[drawn, 0], ours[drawn, 1], zemax_kept
 
     def spots_figure(self) -> Any:
         """Spot diagrams about the chief ray: RayCrafter's rays and Zemax's on the image plane."""
@@ -883,11 +956,10 @@ class Comparison:
         for index, axes in enumerate(all_axes.flat[:count]):
             # About RayCrafter's chief ray, not its first drawn ray: a field may have no drawn
             # ray at the image, or a first one that is not the chief ray.
-            drawn_x, drawn_y = drawn_rays(self.spots()[index])[:, :2].T
+            drawn_x, drawn_y, kept = self.drawn_points(index)
             chief_x_mm, chief_y_mm = chiefs_mm[index][0], chiefs_mm[index][1]
             rays = self.rays[self.numbers[index]["field"]]
             x, y = rays_on_image(rays, self.afocal)
-            kept = through(rays)
             axes.plot(
                 1000 * (x[kept] - x[0]),
                 1000 * (y[kept] - y[0]),

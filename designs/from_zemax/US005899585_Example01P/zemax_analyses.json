@@ -30,5 +30,16 @@
    "fft_mtf",
    "huygens_psf"
   ]
+ },
+ "extra_fields": {
+  "fields_y": [
+   16.0,
+   17.0,
+   18.0,
+   19.0,
+   20.0,
+   21.0
+  ],
+  "reason": "raycrafter #176 run 6: where Zemax starts stopping rays"
  }
 }

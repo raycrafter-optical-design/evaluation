@@ -55,6 +55,7 @@ from evaluation_tools.from_zemax.compare_optiland import area_weighted_rms, hexa
 from evaluation_tools.from_zemax.huygens_trust import huygens_mtf_untrusted_reason
 from evaluation_tools.from_zemax.make_zemax_reference import FIELD_SCAN_POINTS
 from evaluation_tools.from_zemax.pupil_share import pupil_share
+from evaluation_tools.mtf_plot import plot_zemax_mtf
 from evaluation_tools.plot_style import RAYCRAFTER_COLOUR, ZEMAX_MARKS
 from evaluation_tools.refraction import direction_before, sphere_normals
 from evaluation_tools.versions import versions
@@ -495,6 +496,7 @@ def compare_fields(bench: Bench, design_dir: Path, system: str | None = None) ->
         if (details / "fft_mtf_curves.csv").exists():
             # How uneven Zemax's own pupil mapping is, which its FFT MTF assumes is linear (#86).
             entry["pupil_mapping_residual"] = zemax.pupil_mapping_residual(rays[number["field"]])
+            entry["pupil_density_spread"] = zemax.pupil_density_spread(rays[number["field"]])
             theirs = zemax.curves(details / "fft_mtf_curves.csv")
             entry["mtf_worst_difference"] = compare_mtf(bench.mtf(index), theirs)
             if len(wavelengths_um) == 1:  # Zemax's MTF is of one wavelength
@@ -506,6 +508,9 @@ def compare_fields(bench: Bench, design_dir: Path, system: str | None = None) ->
                 huygens = zemax.curves(details / "huygens_mtf_curves.csv")
                 entry["huygens_mtf_worst_difference"] = compare_mtf(bench.mtf(index), huygens)
                 entry["zemax_fft_vs_huygens_mtf"] = zemax.fft_huygens_difference(theirs, huygens)
+                entry["huygens_mtf_outside_zemax_range"] = zemax.outside_zemax_range(
+                    bench.mtf(index), theirs, huygens
+                )
                 reason = huygens_mtf_untrusted_reason(
                     run["settings"]["sampling"],
                     int(number["field"]),
@@ -1091,15 +1096,18 @@ def overlay_figures(
             key=lambda k: (abs(bench.fields[k].angle_deg - angles[number]), k),
         )
         theirs = zemax.curves(details / "fft_mtf_curves.csv")
+        huygens = (
+            zemax.curves(details / "huygens_mtf_curves.csv")
+            if (details / "huygens_mtf_curves.csv").exists()
+            else None
+        )
         one_wavelength = len({round(f.wavelength_nm, 6) for f in bench.fields}) == 1
         has_colour = one_wavelength and len(bench.polychromatic_mtf(index).frequency) > 0
         for kind in ("mtf", "colour_mtf") if has_colour else ("mtf",):
             figure = bench.plot(kind, index)
             axes = figure.axes[0]
             limit = axes.get_xlim()
-            for name, mark in (("Tangential", ZEMAX), ("Sagittal", ZEMAX_SECOND)):
-                x, y = theirs[name]
-                axes.plot(x[::15], y[::15], **mark, label=f"Zemax, {name.lower()}")
+            plot_zemax_mtf(axes, theirs, huygens)
             axes.set_xlim(limit if limit[1] > 2 else (0, theirs["Tangential"][0][-1]))
             finish(figure, f"{kind}_field_{number + 1}", axes)
     # Where there is little against field to draw, the ray fan says what the rays do.

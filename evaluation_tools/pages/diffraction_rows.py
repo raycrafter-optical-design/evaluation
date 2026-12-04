@@ -16,6 +16,12 @@ how far it can be trusted as a reference (evaluation #84 and #86).
   tolerance that grew with the departure would hide a difference the FFT method does not
   explain. Nor is such a field softened where its Strehl ratio fails too (evaluation #86,
   raycrafter #199: the wavefront then differs).
+  Where Zemax's FFT and Huygens MTFs differ by more than twice the fail limit and the pupil's
+  ray density in direction cosine varies by more than ``tolerances.PUPIL_DENSITY_SPREAD``, the
+  two methods weight the pupil differently and neither is a reference (a correct, energy-conserving
+  RayCrafter lies between them): ``mtf_rows_by_field`` leaves such a field out of the scored row
+  and gives it a row of its own, "not comparable", with all the numbers, unless RayCrafter lies
+  outside the band between the two curves (that is scored as any difference).
 * **Strehl ratio** (``strehl_rows``): at a field where Zemax reports a positive exit pupil
   position and its Huygens PSF is reproduced by RayCrafter's with the reference sphere reversed,
   the row is "not comparable", and the page explains why (``strehl_explanation_html``).
@@ -80,6 +86,25 @@ STREHL_FAILS_NOTE = (
     "Fail, not Partial, at {fields}, although Zemax's pupil mapping is uneven there too "
     "({residuals}): the Strehl ratio fails at the same field, so the wavefront itself differs and "
     "Zemax's FFT method does not explain the MTF difference ({differences})"
+)
+
+
+NOT_COMPARABLE_NOTE = (
+    "Not scored at {fields}: Zemax's FFT and Huygens MTFs weight the pupil differently, so neither "
+    "is a reference. The FFT MTF takes the pupil as evenly bright in direction cosine (a weight "
+    "J^0, J being the area of direction-cosine space that a unit of the pupil goes to), the "
+    "Huygens MTF gives every ray the same amplitude (J^-1), and conservation of energy gives "
+    "J^-1/2, which RayCrafter now follows (raycrafter #236); a correct RayCrafter lies between the "
+    "two. The rule: the two Zemax MTFs differ by more than {apart:g} (twice the fail limit, so "
+    "that a RayCrafter halfway between them is outside the limit of both) and the pupil's ray "
+    "density, from Zemax's own rays, varies by more than {spread:g} times (below that the "
+    "weighting cannot account for a gap of {apart:g}), and RayCrafter lies between the two curves "
+    "(outside them it is scored). All three curves are in the MTF plots. At each field: {fields_text}"
+)
+FIELD_NOT_COMPARABLE_TEXT = (
+    "{field}: Zemax's FFT and Huygens MTFs differ by {apart:.3f}; ray density varies "
+    "{spread:.2f} times; RayCrafter differs from the FFT MTF by {fft:.3f} and from the Huygens "
+    "MTF by {huygens:.3f}, {outside:.3f} outside the band between them"
 )
 
 
@@ -207,6 +232,80 @@ def mtf_row_by_field(label: str, per_field: list[dict], note: str = "") -> dict:
     if explanations:
         result["note"] = ". ".join(part for part in (note.rstrip("."), *explanations) if part)
     return result
+
+
+def weights_the_pupil_differently(entry: dict) -> bool:
+    """Whether Zemax's two MTF methods at a field weight the pupil so differently that neither is
+    a reference, and RayCrafter's MTF lies between them (``tolerances.MTF_METHODS_APART``,
+    ``tolerances.PUPIL_DENSITY_SPREAD``). False where a number is missing: the field is scored.
+
+    Parameters
+    ----------
+    entry : dict
+        A field of ``mtf_row_by_field``'s input. Needs ``fft_vs_huygens``, ``huygens_difference``
+        (a trusted Huygens MTF), ``density_spread`` and ``outside_range`` (how far RayCrafter's
+        MTF lies outside the band between Zemax's two curves).
+    """
+    needed = ("fft_vs_huygens", "huygens_difference", "density_spread", "outside_range")
+    if any(not math.isfinite(entry.get(key, math.nan)) for key in needed):
+        return False
+    return (
+        entry["fft_vs_huygens"] > tolerances.MTF_METHODS_APART
+        and entry["density_spread"] > tolerances.PUPIL_DENSITY_SPREAD
+        and entry["outside_range"] <= tolerances.MTF.partial
+    )
+
+
+def mtf_rows_by_field(label: str, per_field: list[dict], note: str = "") -> list[dict]:
+    """The MTF rows of one plot: the scored row (``mtf_row_by_field``) for the fields that Zemax's
+    two MTFs can judge, and a "not comparable" row, with no verdict, for those where they weight
+    the pupil differently (``weights_the_pupil_differently``).
+
+    Parameters
+    ----------
+    label, per_field, note
+        As ``mtf_row_by_field``; a field may also hold ``density_spread`` and ``outside_range``.
+
+    Returns
+    -------
+    list of dict
+        The scored row (absent if every field is not comparable), then the not-comparable row
+        (absent if none is). Where no field is left out the scored row is as it always was.
+    """
+    apart = [entry for entry in per_field if weights_the_pupil_differently(entry)]
+    scored = [entry for entry in per_field if entry not in apart]
+    rows = []
+    if scored:
+        scored_label = label if not apart else label.replace(", every field", ", other fields")
+        rows.append(mtf_row_by_field(scored_label, scored, note))
+    if apart:
+        fields_text = "; ".join(
+            FIELD_NOT_COMPARABLE_TEXT.format(
+                field=entry["field"],
+                apart=entry["fft_vs_huygens"],
+                spread=entry["density_spread"],
+                fft=entry["difference"],
+                huygens=entry["huygens_difference"],
+                outside=entry["outside_range"],
+            )
+            for entry in apart
+        )
+        rows.append(
+            {
+                "label": label.replace(", every field", "")
+                + ", fields where Zemax's two MTF methods weight the pupil differently",
+                "difference": "not comparable",
+                "tolerance": "",
+                "note": NOT_COMPARABLE_NOTE.format(
+                    fields=", ".join(entry["field"] for entry in apart),
+                    apart=tolerances.MTF_METHODS_APART,
+                    spread=tolerances.PUPIL_DENSITY_SPREAD,
+                    fields_text=fields_text,
+                ),
+                "result": None,
+            }
+        )
+    return rows
 
 
 def strehl_fails(strehl: dict) -> bool:

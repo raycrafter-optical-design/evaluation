@@ -159,3 +159,47 @@ def pair_survivors(
         "differ": differ,
     }
     return mine, others, counts
+
+
+# A spot figure draws at most this many rings of the hexapolar pattern: Zemax's 96 rings are
+# 28 000 dots per field, which hide each other and make the page heavy.
+DRAWN_RINGS = 12
+
+
+def ring_and_place(point: np.ndarray) -> tuple[np.ndarray, np.ndarray]:
+    """The ring of a hexapolar pattern that each point is on, and its place along that ring.
+
+    Ring ``k`` holds ``6 k`` points after the ``1 + 3 k (k - 1)`` of the rings inside it; point 0
+    is the centre (ring 0).
+
+    Parameters
+    ----------
+    point : numpy.ndarray of int
+        Indices into the pattern.
+
+    Returns
+    -------
+    ring, place : numpy.ndarray of int
+    """
+    point = np.asarray(point, dtype=int)
+    # 1 + 3 k (k + 1) points lie within ring k; invert for the smallest k that holds the point.
+    ring = np.ceil((-3 + np.sqrt(9 + 12 * np.maximum(point, 0))) / 6).astype(int)
+    ring = np.where(point <= 0, 0, ring)
+    place = point - (1 + 3 * ring * (ring - 1))
+    return ring, np.where(ring == 0, 0, place)
+
+
+def coarse_pattern(rings: int, max_rings: int = DRAWN_RINGS) -> np.ndarray:
+    """Which points of a hexapolar pattern of ``rings`` rings make one of at most ``max_rings``.
+
+    Every ``step``-th ring, and on it every ``step``-th point, so that the drawn points are a
+    hexapolar pattern themselves, at the same pupil points in both programs.
+
+    Returns
+    -------
+    numpy.ndarray of bool
+        One entry per point of the full pattern.
+    """
+    step = max(1, -(-rings // max_rings))  # ceil
+    ring, place = ring_and_place(np.arange(1 + 3 * rings * (rings + 1)))
+    return (ring % step == 0) & (place % step == 0)

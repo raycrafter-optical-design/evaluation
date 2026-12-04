@@ -22,5 +22,22 @@
   "huygens_image_delta_um": 0.0,
   "mtf_max_per_mm": 0.0,
   "focus_range_mm": 10.0
+ },
+ "footprint": [
+  {
+   "surface": 4,
+   "label": "eyepiece, front",
+   "raycrafter": {
+    "element": 1,
+    "surface": 0
+   }
+  }
+ ],
+ "extra_fields": {
+  "fields_y": [
+   0.75,
+   1.2
+  ],
+  "reason": "raycrafter #176 run 6: RMS wavefront at intermediate angles"
  }
 }

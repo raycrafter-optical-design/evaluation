@@ -33,6 +33,7 @@ OPTILAND_DIFFRACTION_PLOTS = (
 # Optiland, sections to fall back on). Candidates are id prefixes.
 Rule = tuple[str, tuple[str, ...], tuple[str, ...], tuple[str, ...]]
 RULES: list[Rule] = [
+    (r"^Footprint at surface", ("fig-footprint_surface_",), (), ("footprint",)),
     (r"Zemax reads", (), (), ("zemax-run",)),
     (r"^Curved image.*(RMS spot)", ("fig-curved_rms_vs_field",), (), ("curved-image",)),
     (

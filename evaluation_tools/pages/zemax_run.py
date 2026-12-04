@@ -18,7 +18,7 @@ import numpy as np
 
 from evaluation_tools.differences import largest, worst_absolute, worst_relative_percent
 from evaluation_tools.pages import tolerances, zemax_run_cases
-from evaluation_tools.pages.diffraction_rows import mtf_row_by_field, strehl_fails, strehl_rows
+from evaluation_tools.pages.diffraction_rows import mtf_rows_by_field, strehl_fails, strehl_rows
 from evaluation_tools.pages.rows import (
     failed,
     first_order_row,
@@ -712,7 +712,7 @@ def raycrafter_diffraction_rows(fields: list[dict], unit: str = "deg") -> list[d
     ):
         found = [field for field in fields if key in field]
         if found:
-            rows.append(mtf_row(found, key, label, extra, unit))
+            rows += mtf_rows(found, key, label, extra, unit)
     return rows
 
 
@@ -916,6 +916,8 @@ def huygens_numbers(field: dict, key: str) -> dict:
     if huygens is None or "none" in huygens:
         return {}
     numbers = {"fft_vs_huygens": largest(field["zemax_fft_vs_huygens_mtf"].values())}
+    if "huygens_mtf_outside_zemax_range" in field:
+        numbers["outside_range"] = largest(field["huygens_mtf_outside_zemax_range"].values())
     difference = largest(huygens.values())
     if "huygens_mtf_untrusted" in field:
         return numbers | {
@@ -925,11 +927,13 @@ def huygens_numbers(field: dict, key: str) -> dict:
     return numbers | {"huygens_difference": difference}
 
 
-def mtf_row(found: list[dict], key: str, label: str, extra: str, unit: str = "deg") -> dict:
-    """One MTF row from the fields that have ``key``; failing if some fields have no MTF at all
+def mtf_rows(found: list[dict], key: str, label: str, extra: str, unit: str = "deg") -> list[dict]:
+    """The MTF rows from the fields that have ``key``; failing if some fields have no MTF at all
     (their entry says why, as "none"). Where Zemax's own pupil mapping is uneven, the field is
     compared with Zemax's Huygens MTF if there is one, else a difference that would Fail is
-    Partial unless its Strehl ratio fails too (``diffraction_rows.mtf_row_by_field``)."""
+    Partial unless its Strehl ratio fails too, and a field where Zemax's FFT and Huygens MTFs
+    weight the pupil differently is "not comparable" in a row of its own
+    (``diffraction_rows.mtf_rows_by_field``)."""
     missing = [field for field in found if "none" in field[key]]
     per_field = [
         {
@@ -937,6 +941,7 @@ def mtf_row(found: list[dict], key: str, label: str, extra: str, unit: str = "de
             "difference": largest(field[key].values()),
             "residual": field.get("pupil_mapping_residual", float("nan")),
             "strehl_fails": strehl_fails(field.get("strehl", {})),
+            "density_spread": field.get("pupil_density_spread", float("nan")),
             **huygens_numbers(field, key),
         }
         for field in found
@@ -945,10 +950,10 @@ def mtf_row(found: list[dict], key: str, label: str, extra: str, unit: str = "de
     note = extra
     if missing:
         note = f"{note} None at all for {len(missing)} of {len(found)} fields.".strip()
-    result = mtf_row_by_field(label, per_field, note)
+    rows = mtf_rows_by_field(label, per_field, note)
     if missing:
-        result["result"] = "fail"
-    return result
+        rows[0]["result"] = "fail"
+    return rows
 
 
 def vignetting_row(vignetting: dict) -> dict:
