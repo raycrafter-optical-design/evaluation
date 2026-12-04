@@ -1,0 +1,705 @@
+System/Prescription Data
+
+File : 20260930 SMOD4.5_54SL_250TL.ZMX
+Title: LSM04-BB THORLABS SWEDEN AB
+Date : 03/12/2026
+
+
+GENERAL LENS DATA:
+
+Surfaces                : 	              22
+Stop                    : 	               1
+System Aperture         : 	Entrance Pupil Diameter = 	4.5
+Clear Semi Diameter Margin    : 	Millimeters             = 	2.5 
+Fast Semi-Diameters     :	On 
+Field Unpolarized       :	On
+Convert thin film phase to ray equivalent :	On 
+J/E Conversion Method   :	X Axis Reference  
+Glass Catalogs          : 	SCHOTT 
+Ray Aiming              :	Off
+Apodization             : 	Gaussian, factor = 	   1.00000E+00
+Reference OPD           :	Exit Pupil  
+Paraxial Rays Setting   :	Ignore Coordinate Breaks  
+Method to Compute F/#   :	Tracing Rays  
+Method to Compute Huygens Integral   : Force Planar
+Print Coordinate Breaks :	On
+Multi-Threading         :	On
+OPD Modulo 2 Pi         :	Off
+Temperature (C)         : 	    2.00000E+01
+Pressure (ATM)          : 	    1.00000E+00
+Adjust Index Data To Environment  :	Off
+Effective Focal Length  :	       -2.729503	(in air at system temperature and pressure)
+Effective Focal Length  :	       -2.729503	(in image space)
+Back Focal Length       :	       -167.5404
+Total Track             :	          492.68
+Image Space F/#         :	       0.6065562
+Paraxial Working F/#    :	       0.6065562
+Working F/#             :	       0.7856511
+Image Space NA          :	       0.6360734
+Object Space NA         :	        2.25e-10
+Stop Radius             :	            2.25
+Paraxial Image Height   :	        0.481285
+Paraxial Magnification  :	               0
+Entrance Pupil Diameter :	             4.5
+Entrance Pupil Position :	               0
+Exit Pupil Diameter     :	        125.8826
+Exit Pupil Position     :	        76.35449
+Field Type              : 	Angle in degrees
+Maximum Radial Field    :	              10
+Primary Wavelength [µm] :	            0.85
+Angular Magnification   :	      0.03574791
+Lens Units              :	   Millimeters
+Source Units            :	   Watts 
+Analysis Units          :	   Watts/cm^2 
+Afocal Mode Units       :	   milliradians
+MTF Units               :	   cycles/millimeter 
+Include Calculated Data in Session File  :	On 
+Include Calculated Data in Session File  :	On 
+ 
+Fields          : 5
+Field Type              : 	Angle in degrees
+ #  	   X-Value     	  Y-Value     	   Weight
+ 1 	      0.000000 	      0.000000 	      1.000000
+ 2 	      0.000000 	      5.000000 	      1.000000
+ 3 	      0.000000 	      6.500000 	      1.000000
+ 4 	      0.000000 	      7.000000 	      1.000000
+ 5 	      0.000000 	     10.000000 	      1.000000
+ 
+Vignetting Factors
+ #     	VDX     	VDY     	VCX     	VCY     	VAN
+ 1 	 0.000000 	 0.000000 	 0.000000 	 0.000000 	 0.000000
+ 2 	 0.000000 	 0.000000 	 0.000000 	 0.000000 	 0.000000
+ 3 	 0.000000 	 0.000000 	 0.000000 	 0.000000 	 0.000000
+ 4 	 0.000000 	 0.000000 	 0.000000 	 0.000000 	 0.000000
+ 5 	 0.000000 	 0.000000 	 0.000000 	 0.000000 	 0.000000
+ 
+Wavelengths     : 3
+Units: µm
+ #       	Value       	Weight
+ 1 	      0.940000 	      1.000000
+ 2 	      0.850000 	      1.000000
+ 3 	      1.100000 	      1.000000
+ 
+Predicted coordinate ABCD matrix:
+A = 	      -2.729
+B = 	           0
+C = 	           0
+D = 	      -2.729
+ 
+SURFACE DATA SUMMARY:
+
+Surf       	Type        	Radius        	Thickness           	Glass      	  Clear Diam   	  Chip Zone  	  Mech Diam       	   Conic        	Comment
+ OBJ	 STANDARD	       Infinity	       Infinity	                     	             0	             0	             0	              0	 
+ STO	 STANDARD	       Infinity	              0	                     	             5	             0	             5	              0	 X-galvo
+   2	 STANDARD	       Infinity	           45.5	                     	             4	             0	             4	              0	 
+   3	 STANDARD	         291.07	              5	              N-SF6HT	          50.8	             0	          50.8	              0	 
+   4	 STANDARD	          93.11	             12	              N-LAK22	          50.8	             0	          50.8	              0	 
+   5	 STANDARD	          -51.8	              1	                     	          50.8	             0	          50.8	              0	 AC508-075-B
+   6	 STANDARD	          65.16	           6.18	                N-BK7	          50.8	             0	          50.8	              0	 LE1015-B
+   7	 STANDARD	          171.6	             68	                     	          50.8	             0	          50.8	              0	 
+   8	 STANDARD	       Infinity	           25.4	                N-SF1	          25.4	             0	          25.4	              0	 PBS255
+   9	 STANDARD	       Infinity	          206.5	                     	      26.76127	             0	      26.76127	              0	 
+  10	 STANDARD	      -2471.073	       6.000003	                N-SF5	          50.8	             0	          50.8	              0	 
+  11	 STANDARD	       192.8349	       6.000001	                N-SK2	          50.8	             0	          50.8	              0	 
+  12	 STANDARD	       -233.813	              2	                     	          50.8	             0	          50.8	              0	 ACT508-500-B
+  13	 STANDARD	        233.813	       6.000001	                N-SK2	          50.8	             0	          50.8	              0	 ACT508-500-B
+  14	 STANDARD	      -192.8349	       6.000003	                N-SF5	          50.8	             0	          50.8	              0	 
+  15	 STANDARD	       2471.073	           64.5	                     	          50.8	             0	          50.8	              0	 
+  16	 STANDARD	       Infinity	           32.6	                     	            38	             0	            38	              0	 enterance to flip cube
+  17	 COORDBRK	              -	              0	                     	             -	             -	             -	              -	 
+  18	 STANDARD	       Infinity	              0	               MIRROR	      46.78346	             0	      46.78346	              0	 
+  19	 COORDBRK	              -	         -24.54	                     	             -	             -	             -	              -	 
+  20	 STANDARD	       Infinity	         -130.5	                     	            32	             0	            32	              0	 underside of filp cube
+  21	 PARAXIAL	              -	          -12.5	                     	            20	             0	            20	              -	 Back aperture
+ IMA	 STANDARD	       Infinity	               	                     	     0.9501584	             0	     0.9501584	              0	 
+ 
+
+
+SURFACE DATA DETAIL:
+
+Surface OBJ STANDARD 
+
+Surface STO STANDARD X-galvo
+
+Surface   2 STANDARD 
+
+Surface   3 STANDARD 
+Coating                  : THORBSLAH64
+Aperture                 : Floating Aperture
+Maximum Radius           :             25.4
+
+Surface   4 STANDARD 
+Aperture                 : Floating Aperture
+Maximum Radius           :             25.4
+
+Surface   5 STANDARD AC508-075-B
+Coating                  : THORB
+Aperture                 : Floating Aperture
+Maximum Radius           :             25.4
+
+Surface   6 STANDARD LE1015-B
+Coating                  : THORB
+Aperture                 : Floating Aperture
+Maximum Radius           :             25.4
+
+Surface   7 STANDARD 
+Coating                  : THORB
+Aperture                 : Floating Aperture
+Maximum Radius           :             25.4
+
+Surface   8 STANDARD PBS255
+Aperture                 : Rectangular Aperture
+X Half Width             :             12.7
+Y Half Width             :             12.7
+
+Surface   9 STANDARD 
+Aperture                 : Rectangular Aperture
+X Half Width             :             12.7
+Y Half Width             :             12.7
+
+Surface  10 STANDARD 
+Coating                  : THORBSLAH64
+Aperture                 : Floating Aperture
+Maximum Radius           :             25.4
+
+Surface  11 STANDARD 
+Aperture                 : Floating Aperture
+Maximum Radius           :             25.4
+
+Surface  12 STANDARD ACT508-500-B
+Coating                  : THORB
+Aperture                 : Floating Aperture
+Maximum Radius           :             25.4
+
+Surface  13 STANDARD ACT508-500-B
+Coating                  : THORB
+Aperture                 : Floating Aperture
+Maximum Radius           :             25.4
+
+Surface  14 STANDARD 
+Aperture                 : Floating Aperture
+Maximum Radius           :             25.4
+
+Surface  15 STANDARD 
+Coating                  : THORBSLAH64
+Aperture                 : Floating Aperture
+Maximum Radius           :             25.4
+
+Surface  16 STANDARD enterance to flip cube
+Aperture                 : Circular Aperture
+Minimum Radius           :                0
+Maximum Radius           :               19
+
+Surface  17 COORDBRK 
+Decenter X               :                0
+Decenter Y               :                0
+Tilt About X             :               45
+Tilt About Y             :                0
+Tilt About Z             :                0
+Order                    : Decenter then tilt
+
+Surface  18 STANDARD 
+Mirror Substrate         : Curved, Thickness = 9.35669E-01
+Aperture                 : Rectangular Aperture
+X Half Width             :             17.5
+Y Half Width             :               24
+
+Surface  19 COORDBRK 
+Decenter X               :                0
+Decenter Y               :                0
+Tilt About X             :               45
+Tilt About Y             :               -0
+Tilt About Z             :                0
+Order                    : Decenter then tilt
+
+Surface  20 STANDARD underside of filp cube
+
+Surface  21 PARAXIAL Back aperture
+Focal length             :             12.5
+OPD Mode                 :                1
+
+Surface IMA STANDARD 
+Coating THORB(ENCRYPTED)
+
+Coating THORBSLAH64(ENCRYPTED)
+
+ 
+EDGE THICKNESS DATA:
+
+Surf        	 X-Edge        	 Y-Edge
+ STO 	      0.000000 	      0.000000
+   2 	     46.610374 	     46.610374
+   3 	      7.421102 	      7.421102
+   4 	      1.813624 	      1.813624
+   5 	     12.809354 	     12.809354
+   6 	      2.915794 	      2.915794
+   7 	     66.109752 	     66.109752
+   8 	     25.400000 	     25.400000
+   9 	    206.369454 	    206.369454
+  10 	      7.810698 	      7.810698
+  11 	      2.936108 	      2.936108
+  12 	      4.767488 	      4.767488
+  13 	      2.936108 	      2.936108
+  14 	      7.810698 	      7.810698
+  15 	     64.369454 	     64.369454
+  16 	     32.600000 	     32.600000
+  17 	      0.000000 	      0.000000
+  18 	      0.000000 	      0.000000
+  19 	    -24.540000 	    -24.540000
+  20 	   -130.500000 	   -130.500000
+  21 	    -12.500000 	    -12.500000
+ IMA 	      0.000000 	      0.000000
+ 
+SOLVE AND VARIABLE DATA:
+
+ Semi Diameter   1      : Fixed
+ Semi Diameter   2      : Fixed
+ Semi Diameter   3      : Fixed
+ Semi Diameter   4      : Fixed
+ Semi Diameter   5      : Fixed
+ Semi Diameter   6      : Fixed
+ Semi Diameter   7      : Fixed
+ Semi Diameter   8      : Fixed
+ Thickness of   9       : Variable
+ Semi Diameter  10      : Fixed
+ Semi Diameter  11      : Fixed
+ Thickness of  12       : Variable
+ Semi Diameter  12      : Fixed
+ Semi Diameter  13      : Fixed
+ Semi Diameter  14      : Fixed
+ Semi Diameter  15      : Fixed
+ Semi Diameter  16      : Fixed
+ Parameter  3 Surf  19  : Solve, Pickup from surface 17 scaled by 1, offset by 0
+ Semi Diameter  20      : Fixed
+ Semi Diameter  21      : Fixed
+ 
+INDEX OF REFRACTION DATA:
+
+System Temperature:   20.0000 Celsius
+System Pressure   :    1.0000 Atmospheres
+Absolute air index:    1.000270 at wavelength 0.850000 µm
+Index data is relative to air at the system temperature and pressure.
+Wavelengths are measured in air at the system temperature and pressure.
+ 
+Surf                 	 Glass 	   Temp      	Pres  	   0.94000000	   0.85000000	   1.10000000
+   0 	                       	  20.00 	    1.00  	  1.0000000000	  1.0000000000	  1.0000000000	
+   1 	                       	  20.00 	    1.00  	  1.0000000000	  1.0000000000	  1.0000000000	
+   2 	                       	  20.00 	    1.00  	  1.0000000000	  1.0000000000	  1.0000000000	
+   3 	               N-SF6HT 	  20.00 	    1.00  	  1.7775159768	  1.7815497400	  1.7722641771	        
+   4 	               N-LAK22 	  20.00 	    1.00  	  1.6395605600	  1.6414574891	  1.6368501486	        
+   5 	                       	  20.00 	    1.00  	  1.0000000000	  1.0000000000	  1.0000000000	
+   6 	                 N-BK7 	  20.00 	    1.00  	  1.5083733608	  1.5098401349	  1.5061670575	 step 0.5 available      
+   7 	                       	  20.00 	    1.00  	  1.0000000000	  1.0000000000	  1.0000000000	
+   8 	                 N-SF1 	  20.00 	    1.00  	  1.6957427104	  1.6989725635	  1.6914465420	        
+   9 	                       	  20.00 	    1.00  	  1.0000000000	  1.0000000000	  1.0000000000	
+  10 	                 N-SF5 	  20.00 	    1.00  	  1.6538155245	  1.6566859503	  1.6499375279	 step 0.5 available      
+  11 	                 N-SK2 	  20.00 	    1.00  	  1.5967891869	  1.5985136881	  1.5943418447	 step 0.5 available      
+  12 	                       	  20.00 	    1.00  	  1.0000000000	  1.0000000000	  1.0000000000	
+  13 	                 N-SK2 	  20.00 	    1.00  	  1.5967891869	  1.5985136881	  1.5943418447	 step 0.5 available      
+  14 	                 N-SF5 	  20.00 	    1.00  	  1.6538155245	  1.6566859503	  1.6499375279	 step 0.5 available      
+  15 	                       	  20.00 	    1.00  	  1.0000000000	  1.0000000000	  1.0000000000	
+  16 	                       	  20.00 	    1.00  	  1.0000000000	  1.0000000000	  1.0000000000	
+  17 	               <CRD BRK>        	        	  1.0000000000	  1.0000000000	  1.0000000000	
+  18 	                MIRROR 	  20.00 	    1.00  	  1.0000000000	  1.0000000000	  1.0000000000	
+  19 	               <CRD BRK>        	        	  1.0000000000	  1.0000000000	  1.0000000000	
+  20 	                       	  20.00 	    1.00  	  1.0000000000	  1.0000000000	  1.0000000000	
+  21 	                       	  20.00 	    1.00  	  1.0000000000	  1.0000000000	  1.0000000000	
+  22 	                       	  20.00 	    1.00  	  1.0000000000	  1.0000000000	  1.0000000000	
+ 
+THERMAL COEFFICIENT OF EXPANSION DATA:
+
+Surf                  	 Glass     	   TCE * 10E-6
+  0  	                         	  0.0000000000
+  1  	                         	  0.0000000000
+  2  	                         	  0.0000000000
+  3  	               N-SF6HT   	  9.0300000000	        
+  4  	               N-LAK22   	  6.6000000000	        
+  5  	                         	  0.0000000000
+  6  	                 N-BK7   	  7.1000000000	 step 0.5 available      
+  7  	                         	  0.0000000000
+  8  	                 N-SF1   	  9.1300000000	        
+  9  	                         	  0.0000000000
+ 10  	                 N-SF5   	  7.9400000000	 step 0.5 available      
+ 11  	                 N-SK2   	  6.0000000000	 step 0.5 available      
+ 12  	                         	  0.0000000000
+ 13  	                 N-SK2   	  6.0000000000	 step 0.5 available      
+ 14  	                 N-SF5   	  7.9400000000	 step 0.5 available      
+ 15  	                         	  0.0000000000
+ 16  	                         	  0.0000000000
+ 17 	               <CRD BRK>  	  0.0000000000
+ 18  	                MIRROR   	  0.0000000000
+ 19 	               <CRD BRK>  	  0.0000000000
+ 20  	                         	  0.0000000000
+ 21  	                         	  0.0000000000
+ 22  	                         	  0.0000000000
+ 
+GLOBAL VERTEX COORDINATES, ORIENTATIONS, AND ROTATION/OFFSET MATRICES:
+
+Reference Surface: 1
+
+Surf           	R11           	R12            	R13                 	X          	   Tilt X
+               	R21            	R22            	R23                 	Y          	   Tilt Y
+               	R31            	R32            	R33                 	Z          	   Tilt Z
+
+  1 	  1.0000000000 	  0.0000000000 	  0.0000000000 	  0.000000000E+00 	  0.000000000E+00 	X-galvo
+    	  0.0000000000 	  1.0000000000 	  0.0000000000 	  0.000000000E+00 	  0.000000000E+00
+    	  0.0000000000 	  0.0000000000 	  1.0000000000 	  0.000000000E+00 	  0.000000000E+00
+
+  2 	  1.0000000000 	  0.0000000000 	  0.0000000000 	  0.000000000E+00 	  0.000000000E+00 	
+    	  0.0000000000 	  1.0000000000 	  0.0000000000 	  0.000000000E+00 	  0.000000000E+00
+    	  0.0000000000 	  0.0000000000 	  1.0000000000 	  0.000000000E+00 	  0.000000000E+00
+
+  3 	  1.0000000000 	  0.0000000000 	  0.0000000000 	  0.000000000E+00 	  0.000000000E+00 	
+    	  0.0000000000 	  1.0000000000 	  0.0000000000 	  0.000000000E+00 	  0.000000000E+00
+    	  0.0000000000 	  0.0000000000 	  1.0000000000 	  4.550000000E+01 	  0.000000000E+00
+
+  4 	  1.0000000000 	  0.0000000000 	  0.0000000000 	  0.000000000E+00 	  0.000000000E+00 	
+    	  0.0000000000 	  1.0000000000 	  0.0000000000 	  0.000000000E+00 	  0.000000000E+00
+    	  0.0000000000 	  0.0000000000 	  1.0000000000 	  5.050000000E+01 	  0.000000000E+00
+
+  5 	  1.0000000000 	  0.0000000000 	  0.0000000000 	  0.000000000E+00 	  0.000000000E+00 	AC508-075-B
+    	  0.0000000000 	  1.0000000000 	  0.0000000000 	  0.000000000E+00 	  0.000000000E+00
+    	  0.0000000000 	  0.0000000000 	  1.0000000000 	  6.250000000E+01 	  0.000000000E+00
+
+  6 	  1.0000000000 	  0.0000000000 	  0.0000000000 	  0.000000000E+00 	  0.000000000E+00 	LE1015-B
+    	  0.0000000000 	  1.0000000000 	  0.0000000000 	  0.000000000E+00 	  0.000000000E+00
+    	  0.0000000000 	  0.0000000000 	  1.0000000000 	  6.350000000E+01 	  0.000000000E+00
+
+  7 	  1.0000000000 	  0.0000000000 	  0.0000000000 	  0.000000000E+00 	  0.000000000E+00 	
+    	  0.0000000000 	  1.0000000000 	  0.0000000000 	  0.000000000E+00 	  0.000000000E+00
+    	  0.0000000000 	  0.0000000000 	  1.0000000000 	  6.968000000E+01 	  0.000000000E+00
+
+  8 	  1.0000000000 	  0.0000000000 	  0.0000000000 	  0.000000000E+00 	  0.000000000E+00 	PBS255
+    	  0.0000000000 	  1.0000000000 	  0.0000000000 	  0.000000000E+00 	  0.000000000E+00
+    	  0.0000000000 	  0.0000000000 	  1.0000000000 	  1.376800000E+02 	  0.000000000E+00
+
+  9 	  1.0000000000 	  0.0000000000 	  0.0000000000 	  0.000000000E+00 	  0.000000000E+00 	
+    	  0.0000000000 	  1.0000000000 	  0.0000000000 	  0.000000000E+00 	  0.000000000E+00
+    	  0.0000000000 	  0.0000000000 	  1.0000000000 	  1.630800000E+02 	  0.000000000E+00
+
+ 10 	  1.0000000000 	  0.0000000000 	  0.0000000000 	  0.000000000E+00 	  0.000000000E+00 	
+    	  0.0000000000 	  1.0000000000 	  0.0000000000 	  0.000000000E+00 	  0.000000000E+00
+    	  0.0000000000 	  0.0000000000 	  1.0000000000 	  3.695800000E+02 	  0.000000000E+00
+
+ 11 	  1.0000000000 	  0.0000000000 	  0.0000000000 	  0.000000000E+00 	  0.000000000E+00 	
+    	  0.0000000000 	  1.0000000000 	  0.0000000000 	  0.000000000E+00 	  0.000000000E+00
+    	  0.0000000000 	  0.0000000000 	  1.0000000000 	  3.755800032E+02 	  0.000000000E+00
+
+ 12 	  1.0000000000 	  0.0000000000 	  0.0000000000 	  0.000000000E+00 	  0.000000000E+00 	ACT508-500-B
+    	  0.0000000000 	  1.0000000000 	  0.0000000000 	  0.000000000E+00 	  0.000000000E+00
+    	  0.0000000000 	  0.0000000000 	  1.0000000000 	  3.815800045E+02 	  0.000000000E+00
+
+ 13 	  1.0000000000 	  0.0000000000 	  0.0000000000 	  0.000000000E+00 	  0.000000000E+00 	ACT508-500-B
+    	  0.0000000000 	  1.0000000000 	  0.0000000000 	  0.000000000E+00 	  0.000000000E+00
+    	  0.0000000000 	  0.0000000000 	  1.0000000000 	  3.835800045E+02 	  0.000000000E+00
+
+ 14 	  1.0000000000 	  0.0000000000 	  0.0000000000 	  0.000000000E+00 	  0.000000000E+00 	
+    	  0.0000000000 	  1.0000000000 	  0.0000000000 	  0.000000000E+00 	  0.000000000E+00
+    	  0.0000000000 	  0.0000000000 	  1.0000000000 	  3.895800058E+02 	  0.000000000E+00
+
+ 15 	  1.0000000000 	  0.0000000000 	  0.0000000000 	  0.000000000E+00 	  0.000000000E+00 	
+    	  0.0000000000 	  1.0000000000 	  0.0000000000 	  0.000000000E+00 	  0.000000000E+00
+    	  0.0000000000 	  0.0000000000 	  1.0000000000 	  3.955800090E+02 	  0.000000000E+00
+
+ 16 	  1.0000000000 	  0.0000000000 	  0.0000000000 	  0.000000000E+00 	  0.000000000E+00 	enterance to flip cube
+    	  0.0000000000 	  1.0000000000 	  0.0000000000 	  0.000000000E+00 	  0.000000000E+00
+    	  0.0000000000 	  0.0000000000 	  1.0000000000 	  4.600800090E+02 	  0.000000000E+00
+
+ 17 	  1.0000000000 	  0.0000000000 	  0.0000000000 	  0.000000000E+00 	  4.500000000E+01 	
+    	  0.0000000000 	  0.7071067812 	 -0.7071067812 	  0.000000000E+00 	  0.000000000E+00
+    	  0.0000000000 	  0.7071067812 	  0.7071067812 	  4.926800090E+02 	  0.000000000E+00
+
+ 18 	  1.0000000000 	  0.0000000000 	  0.0000000000 	  0.000000000E+00 	  4.500000000E+01 	
+    	  0.0000000000 	  0.7071067812 	 -0.7071067812 	  0.000000000E+00 	  0.000000000E+00
+    	  0.0000000000 	  0.7071067812 	  0.7071067812 	  4.926800090E+02 	  0.000000000E+00
+
+ 19 	  1.0000000000 	  0.0000000000 	  0.0000000000 	  0.000000000E+00 	  9.000000000E+01 	
+    	  0.0000000000 	  0.0000000000 	 -1.0000000000 	  0.000000000E+00 	  0.000000000E+00
+    	  0.0000000000 	  1.0000000000 	  0.0000000000 	  4.926800090E+02 	  0.000000000E+00
+
+ 20 	  1.0000000000 	  0.0000000000 	  0.0000000000 	  0.000000000E+00 	  9.000000000E+01 	underside of filp cube
+    	  0.0000000000 	  0.0000000000 	 -1.0000000000 	  2.454000000E+01 	  0.000000000E+00
+    	  0.0000000000 	  1.0000000000 	  0.0000000000 	  4.926800090E+02 	  0.000000000E+00
+
+ 21 	  1.0000000000 	  0.0000000000 	  0.0000000000 	  0.000000000E+00 	  9.000000000E+01 	Back aperture
+    	  0.0000000000 	  0.0000000000 	 -1.0000000000 	  1.550400000E+02 	  0.000000000E+00
+    	  0.0000000000 	  1.0000000000 	  0.0000000000 	  4.926800090E+02 	  0.000000000E+00
+
+ 22 	  1.0000000000 	  0.0000000000 	  0.0000000000 	  0.000000000E+00 	  9.000000000E+01 	
+    	  0.0000000000 	  0.0000000000 	 -1.0000000000 	  1.675400000E+02 	  0.000000000E+00
+    	  0.0000000000 	  1.0000000000 	  0.0000000000 	  4.926800090E+02 	  0.000000000E+00
+
+ 
+GLOBAL SURFACE CENTER OF CURVATURE POINTS:
+
+Reference Surface: 1
+
+Surf             	X              	Y              	Z
+  1              	-              	-              	- 	X-galvo
+  2              	-              	-              	- 	
+  3 	  0.0000000000 	  0.0000000000 	336.5700000000 	
+  4 	  0.0000000000 	  0.0000000000 	143.6100000000 	
+  5 	  0.0000000000 	  0.0000000000 	 10.7000000000 	AC508-075-B
+  6 	  0.0000000000 	  0.0000000000 	128.6600000000 	LE1015-B
+  7 	  0.0000000000 	  0.0000000000 	241.2800000000 	
+  8              	-              	-              	- 	PBS255
+  9              	-              	-              	- 	
+ 10 	  0.0000000000 	  0.0000000000 	-2101.4934483797 	
+ 11 	  0.0000000000 	  0.0000000000 	568.4149302163 	
+ 12 	  0.0000000000 	  0.0000000000 	147.7669839919 	ACT508-500-B
+ 13 	  0.0000000000 	  0.0000000000 	617.3930250109 	ACT508-500-B
+ 14 	  0.0000000000 	  0.0000000000 	196.7450787864 	
+ 15 	  0.0000000000 	  0.0000000000 	2866.6534573825 	
+ 16              	-              	-              	- 	enterance to flip cube
+ 17              	-              	-              	- 	
+ 18              	-              	-              	- 	
+ 19              	-              	-              	- 	
+ 20              	-              	-              	- 	underside of filp cube
+ 21              	-              	-              	- 	Back aperture
+ 22              	-              	-              	- 	
+ 
+ELEMENT VOLUME DATA:
+
+For centered elements with plane or spherical circular faces, exact
+volumes are computed by assuming edges are squared up to the larger
+of the front and back radial aperture.
+
+For all other elements, approximate volumes are numerically integrated
+to 0.1% accuracy. Zero volume means the volume cannot be accurately computed.
+
+Single elements that are duplicated in the Lens Data Editor
+for ray tracing purposes may be listed more than once yielding
+incorrect total mass estimates.
+
+                            	 Volume cc   	Density g/cc       	Mass g
+Element surf   3 to 4   	     12.565387 	      3.369000 	     42.332787
+Element surf   4 to 5   	     14.176314 	      3.768000 	     53.416352
+Element surf   6 to 7   	      9.285982 	      2.510000 	     23.307815
+Element surf   8 to 9   	     16.387064 	      3.025000 	     49.570869
+Element surf  10 to 11  	     13.993487 	      2.858000 	     39.993385
+Element surf  11 to 12  	      9.059858 	      3.550000 	     32.162495
+Element surf  13 to 14  	      9.059858 	      3.550000 	     32.162495
+Element surf  14 to 15  	     13.993487 	      2.858000 	     39.993385
+Total Mass:                                           	    312.939583
+ 
+F/# DATA:
+
+F/# calculations consider vignetting factors and ignore surface apertures.
+
+     Wavelength:	     	    0.940000    	     	    0.850000    	     	    1.100000    	
+#	            Field       	Tan       	Sag      	Tan       	Sag      	Tan       	Sag
+1	          0.00 (deg):	   0.7866 	   0.7866	   0.7857 	   0.7857	   0.7879 	   0.7879
+2	          5.00 (deg):	   0.7856 	   0.7863	   0.7846 	   0.7853	   0.7869 	   0.7876
+3	          6.50 (deg):	   0.7849 	   0.7861	   0.7839 	   0.7851	   0.7861 	   0.7873
+4	          7.00 (deg):	   0.7846 	   0.7860	   0.7837 	   0.7850	   0.7858 	   0.7872
+5	         10.00 (deg):	   0.7832 	   0.7858	   0.7825 	   0.7850	   0.7841 	   0.7868
+ 
+CARDINAL POINTS:
+
+Object space positions are measured with respect to surface 1.
+Image space positions are measured with respect to the image surface.
+The index in both the object space and image space is considered.
+
+                                 	Object Space           	Image Space
+W = 	0.940000	
+Focal Length          : 	           2.735302 	           2.735302
+Focal Planes          : 	          -0.217029 	          -0.000722
+Principal Planes      : 	          -2.952331 	          -2.736024
+Anti-Principal Planes : 	           2.518273 	           2.734580
+Nodal Planes          : 	           2.518273 	           2.734580
+Anti-Nodal Planes     : 	          -2.952331 	          -2.736024
+
+W = 	0.850000	(Primary)
+Focal Length          : 	           2.729503 	           2.729503
+Focal Planes          : 	          -0.097574 	          -0.000397
+Principal Planes      : 	          -2.827077 	          -2.729900
+Anti-Principal Planes : 	           2.631929 	           2.729105
+Nodal Planes          : 	           2.631929 	           2.729105
+Anti-Nodal Planes     : 	          -2.827077 	          -2.729900
+
+W = 	1.100000	
+Focal Length          : 	           2.742842 	           2.742842
+Focal Planes          : 	          -0.408151 	          -0.001563
+Principal Planes      : 	          -3.150993 	          -2.744405
+Anti-Principal Planes : 	           2.334691 	           2.741279
+Nodal Planes          : 	           2.334691 	           2.741279
+Anti-Nodal Planes     : 	          -3.150993 	          -2.744405
+ 
+PHYSICAL OPTICS PROPAGATION SETTINGS SUMMARY:
+
+ OBJ STANDARD                    
+Use Rays To Propagate To Next Surface  : Off
+Recompute Pilot Beam                   : Off
+Do Not Rescale Beam Size Using Ray Data: Off
+Use Angular Spectrum Propagator        : Off
+Use X-Axis Reference                   : Off
+Output Pilot Radius                    : Best Fit
+ STO STANDARD             X-galvo
+Use Rays To Propagate To Next Surface  : Off
+Recompute Pilot Beam                   : Off
+Do Not Rescale Beam Size Using Ray Data: Off
+Use Angular Spectrum Propagator        : Off
+Use X-Axis Reference                   : Off
+Output Pilot Radius                    : Best Fit
+   2 STANDARD                    
+Use Rays To Propagate To Next Surface  : Off
+Recompute Pilot Beam                   : Off
+Do Not Rescale Beam Size Using Ray Data: Off
+Use Angular Spectrum Propagator        : Off
+Use X-Axis Reference                   : Off
+Output Pilot Radius                    : Best Fit
+   3 STANDARD                    
+Use Rays To Propagate To Next Surface  : Off
+Recompute Pilot Beam                   : Off
+Do Not Rescale Beam Size Using Ray Data: Off
+Use Angular Spectrum Propagator        : Off
+Use X-Axis Reference                   : Off
+Output Pilot Radius                    : Best Fit
+   4 STANDARD                    
+Use Rays To Propagate To Next Surface  : Off
+Recompute Pilot Beam                   : Off
+Do Not Rescale Beam Size Using Ray Data: Off
+Use Angular Spectrum Propagator        : Off
+Use X-Axis Reference                   : Off
+Output Pilot Radius                    : Best Fit
+   5 STANDARD         AC508-075-B
+Use Rays To Propagate To Next Surface  : Off
+Recompute Pilot Beam                   : Off
+Do Not Rescale Beam Size Using Ray Data: Off
+Use Angular Spectrum Propagator        : Off
+Use X-Axis Reference                   : Off
+Output Pilot Radius                    : Best Fit
+   6 STANDARD            LE1015-B
+Use Rays To Propagate To Next Surface  : Off
+Recompute Pilot Beam                   : Off
+Do Not Rescale Beam Size Using Ray Data: Off
+Use Angular Spectrum Propagator        : Off
+Use X-Axis Reference                   : Off
+Output Pilot Radius                    : Best Fit
+   7 STANDARD                    
+Use Rays To Propagate To Next Surface  : Off
+Recompute Pilot Beam                   : Off
+Do Not Rescale Beam Size Using Ray Data: Off
+Use Angular Spectrum Propagator        : Off
+Use X-Axis Reference                   : Off
+Output Pilot Radius                    : Best Fit
+   8 STANDARD              PBS255
+Use Rays To Propagate To Next Surface  : Off
+Recompute Pilot Beam                   : Off
+Do Not Rescale Beam Size Using Ray Data: Off
+Use Angular Spectrum Propagator        : Off
+Use X-Axis Reference                   : Off
+Output Pilot Radius                    : Best Fit
+   9 STANDARD                    
+Use Rays To Propagate To Next Surface  : Off
+Recompute Pilot Beam                   : Off
+Do Not Rescale Beam Size Using Ray Data: Off
+Use Angular Spectrum Propagator        : Off
+Use X-Axis Reference                   : Off
+Output Pilot Radius                    : Best Fit
+  10 STANDARD                    
+Use Rays To Propagate To Next Surface  : Off
+Recompute Pilot Beam                   : Off
+Do Not Rescale Beam Size Using Ray Data: Off
+Use Angular Spectrum Propagator        : Off
+Use X-Axis Reference                   : Off
+Output Pilot Radius                    : Best Fit
+  11 STANDARD                    
+Use Rays To Propagate To Next Surface  : Off
+Recompute Pilot Beam                   : Off
+Do Not Rescale Beam Size Using Ray Data: Off
+Use Angular Spectrum Propagator        : Off
+Use X-Axis Reference                   : Off
+Output Pilot Radius                    : Best Fit
+  12 STANDARD        ACT508-500-B
+Use Rays To Propagate To Next Surface  : Off
+Recompute Pilot Beam                   : Off
+Do Not Rescale Beam Size Using Ray Data: Off
+Use Angular Spectrum Propagator        : Off
+Use X-Axis Reference                   : Off
+Output Pilot Radius                    : Best Fit
+  13 STANDARD        ACT508-500-B
+Use Rays To Propagate To Next Surface  : Off
+Recompute Pilot Beam                   : Off
+Do Not Rescale Beam Size Using Ray Data: Off
+Use Angular Spectrum Propagator        : Off
+Use X-Axis Reference                   : Off
+Output Pilot Radius                    : Best Fit
+  14 STANDARD                    
+Use Rays To Propagate To Next Surface  : Off
+Recompute Pilot Beam                   : Off
+Do Not Rescale Beam Size Using Ray Data: Off
+Use Angular Spectrum Propagator        : Off
+Use X-Axis Reference                   : Off
+Output Pilot Radius                    : Best Fit
+  15 STANDARD                    
+Use Rays To Propagate To Next Surface  : Off
+Recompute Pilot Beam                   : Off
+Do Not Rescale Beam Size Using Ray Data: Off
+Use Angular Spectrum Propagator        : Off
+Use X-Axis Reference                   : Off
+Output Pilot Radius                    : Best Fit
+  16 STANDARDenterance to flip cube
+Use Rays To Propagate To Next Surface  : Off
+Recompute Pilot Beam                   : Off
+Do Not Rescale Beam Size Using Ray Data: Off
+Use Angular Spectrum Propagator        : Off
+Use X-Axis Reference                   : Off
+Output Pilot Radius                    : Best Fit
+  17 COORDBRK                    
+Use Rays To Propagate To Next Surface  : Off
+Recompute Pilot Beam                   : Off
+Do Not Rescale Beam Size Using Ray Data: Off
+Use Angular Spectrum Propagator        : Off
+Use X-Axis Reference                   : Off
+Output Pilot Radius                    : Best Fit
+  18 STANDARD                    
+Use Rays To Propagate To Next Surface  : Off
+Recompute Pilot Beam                   : Off
+Do Not Rescale Beam Size Using Ray Data: Off
+Use Angular Spectrum Propagator        : Off
+Use X-Axis Reference                   : Off
+Output Pilot Radius                    : Best Fit
+  19 COORDBRK                    
+Use Rays To Propagate To Next Surface  : Off
+Recompute Pilot Beam                   : Off
+Do Not Rescale Beam Size Using Ray Data: Off
+Use Angular Spectrum Propagator        : Off
+Use X-Axis Reference                   : Off
+Output Pilot Radius                    : Best Fit
+  20 STANDARDunderside of filp cube
+Use Rays To Propagate To Next Surface  : Off
+Recompute Pilot Beam                   : Off
+Do Not Rescale Beam Size Using Ray Data: Off
+Use Angular Spectrum Propagator        : Off
+Use X-Axis Reference                   : Off
+Output Pilot Radius                    : Best Fit
+  21 PARAXIAL       Back aperture
+Use Rays To Propagate To Next Surface  : Off
+Recompute Pilot Beam                   : Off
+Do Not Rescale Beam Size Using Ray Data: Off
+Use Angular Spectrum Propagator        : Off
+Use X-Axis Reference                   : Off
+Output Pilot Radius                    : Best Fit
+ IMA STANDARD                    
+Use Rays To Propagate To Next Surface  : Off
+Recompute Pilot Beam                   : Off
+Do Not Rescale Beam Size Using Ray Data: Off
+Use Angular Spectrum Propagator        : Off
+Use X-Axis Reference                   : Off
+Output Pilot Radius                    : Best Fit
+ 
+FILES USED:
+
+Zemax File
+  20260930 SMOD4.5_54SL_250TL.ZMX
+Session File
+  20260930 SMOD4.5_54SL_250TL.ZDA
+Glass Catalogs
+  SCHOTT.AGF
+Coating Data
+  COATING.DAT
+  THORBSLAH64.ZEC
+  THORB.ZEC
+ABg Data
+  ABG_DATA.DAT
