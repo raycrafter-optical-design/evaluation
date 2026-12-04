@@ -9,9 +9,10 @@ and saves every ray's OPD at the image (``rays_at_image.csv``) and for a sagitta
 both about the chief ray) and the root-mean-square difference is taken over the rays that get
 through, for every field and each Zemax mode.
 
-RayCrafter fits the slopes of the rays it traces, so its phase at a ray depends on which other
-rays are traced with it: the fan's points are traced together with the full set, never alone (a
-single line of rays does not fix a two-dimensional fit).
+RayCrafter fits the slopes of the rays it traces with a polynomial of the lowest degree that
+follows them (up to ``POLYNOMIAL_DEGREE``, raycrafter #233), so its phase at a ray depends on which
+other rays are traced with it, beyond the fit's tolerance: the fan's points are traced together
+with the full set, never alone (a single line of rays does not fix a two-dimensional fit).
 """
 
 from __future__ import annotations
@@ -31,14 +32,16 @@ MODE_1 = "as_exported"
 MODE_0 = "as_exported_paraxial_opd_mode_0"
 ALL_RAYS = "rays_at_image.csv"
 SAGITTAL_FAN = "rays_at_image_sagittal_fan.csv"
-CHECK_DEGREES = (4, 10)  # the degree RayCrafter uses, and one that fits strong aberration
+CHECK_DEGREES = (4, 10, 12)  # highest degrees allowed in the diagnostic: too low, then enough
 KEY_DIGITS = 9  # pupil coordinates are matched to this many decimals
 
 
 @contextmanager
-def polynomial_degree(degree: int) -> Iterator[None]:
-    """RayCrafter's ideal-lens path with the polynomial fitted to the arriving slopes of another
-    degree, for the ``with`` block: a diagnostic of how much of a difference is the fit."""
+def highest_polynomial_degree(degree: int) -> Iterator[None]:
+    """RayCrafter's ideal-lens path with the polynomial fitted to the arriving slopes allowed
+    only up to this degree, for the ``with`` block (RayCrafter takes the lowest degree that
+    follows the slopes, up to ``POLYNOMIAL_DEGREE``): a diagnostic of how much of a difference
+    is the fit."""
     original = ideal_lens_path.POLYNOMIAL_DEGREE
     ideal_lens_path.POLYNOMIAL_DEGREE = degree
     try:
@@ -100,9 +103,10 @@ def probe(bench: Bench, design_dir: Path) -> dict[str, Any] | None:
     dict
         ``fields`` (one entry per field: ``field``, ``zemax_opd_rms_waves``, ``mode_1`` and
         ``mode_0`` each with ``all_rays``, ``tangential_fan`` and ``sagittal_fan`` RMS differences
-        in waves, ``zemax_mode_1_minus_mode_0_rms_waves``), ``polynomial_degree`` (RayCrafter's)
-        and ``degree_check`` (for each of ``CHECK_DEGREES``, the RMS over all rays against mode 1
-        at every field: how much of the difference is the polynomial fit).
+        in waves, ``zemax_mode_1_minus_mode_0_rms_waves``), ``highest_polynomial_degree`` (RayCrafter's
+        limit, ``POLYNOMIAL_DEGREE``) and ``degree_check`` (for each of ``CHECK_DEGREES``, the
+        limit set to it: the RMS over ``all_rays`` and the ``tangential_fan`` against mode 1 at
+        every field, which shows how much of a difference is the polynomial fit).
     """
     reference = zemax.reference_folder(design_dir)
     if not (reference / MODE_1 / SAGITTAL_FAN).exists():
@@ -118,7 +122,7 @@ def probe(bench: Bench, design_dir: Path) -> dict[str, Any] | None:
     fields = list(rays[MODE_1]["full"])
     result: dict[str, Any] = {
         "fields": [],
-        "polynomial_degree": ideal_lens_path.POLYNOMIAL_DEGREE,
+        "highest_polynomial_degree": ideal_lens_path.POLYNOMIAL_DEGREE,
         "degree_check": {},
     }
     for index, field in enumerate(fields):
@@ -144,15 +148,13 @@ def probe(bench: Bench, design_dir: Path) -> dict[str, Any] | None:
             )
         result["fields"].append(entry)
     for degree in CHECK_DEGREES:
-        with polynomial_degree(degree):
-            result["degree_check"][str(degree)] = [
-                _difference(
-                    _traced_together(
-                        bench, index, rays[MODE_1]["full"][field], rays[MODE_1]["fan"][field]
-                    ),
-                    rays[MODE_1]["full"][field],
-                    np.ones(len(rays[MODE_1]["full"][field]["px"]), dtype=bool),
-                )
-                for index, field in enumerate(fields)
-            ]
+        with highest_polynomial_degree(degree):
+            result["degree_check"][str(degree)] = {"all_rays": [], "tangential_fan": []}
+            for index, field in enumerate(fields):
+                full, fan = rays[MODE_1]["full"][field], rays[MODE_1]["fan"][field]
+                ours = _traced_together(bench, index, full, fan)
+                everything = np.ones(len(full["px"]), dtype=bool)
+                found = result["degree_check"][str(degree)]
+                found["all_rays"].append(_difference(ours, full, everything))
+                found["tangential_fan"].append(_difference(ours, full, np.abs(full["px"]) < 1e-12))
     return result

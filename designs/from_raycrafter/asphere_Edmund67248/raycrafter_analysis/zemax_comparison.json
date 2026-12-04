@@ -1,8 +1,8 @@
 {
  "versions": {
   "optiland": "0.6.3",
-  "raycrafter": "0.0.9.dev109+gabb335d7b",
-  "raycrafter_commit": "abb335d7b768ac63ffcb3e2b01f0c963ef998d0d",
+  "raycrafter": "0.0.9.dev115+ga2f0adf69",
+  "raycrafter_commit": "a2f0adf694492fb1fff9a64bca20e7673909de97",
   "zospy": "2.2.0",
   "opticstudio": "24.1.3"
  },
@@ -281,6 +281,20 @@
     "cutoff_per_mm": {
      "zemax": 2040.2047562678003,
      "raycrafter": 2055.6194067076017
+    },
+    "huygens": {
+     "tangential": 0.006992825268005598,
+     "frequencies_compared": 100,
+     "sagittal": 0.006992825268005598,
+     "cutoff_per_mm": {
+      "zemax": 2054.896815792861,
+      "raycrafter": 2055.6194067076017
+     }
+    },
+    "huygens_untrusted": "its frequency step is 32.2 cycles/mm (over 10)",
+    "zemax_fft_vs_huygens": {
+     "tangential": 0.007340667725213246,
+     "sagittal": 0.007340667725213246
     }
    },
    "all_wavelengths_mtf": {
@@ -290,6 +304,20 @@
     "cutoff_per_mm": {
      "zemax": 2040.2047562678003,
      "raycrafter": 2055.6194067076017
+    },
+    "huygens": {
+     "tangential": 0.006992825268005598,
+     "frequencies_compared": 100,
+     "sagittal": 0.006992825268005598,
+     "cutoff_per_mm": {
+      "zemax": 2054.896815792861,
+      "raycrafter": 2055.6194067076017
+     }
+    },
+    "huygens_untrusted": "its frequency step is 32.2 cycles/mm (over 10)",
+    "zemax_fft_vs_huygens": {
+     "tangential": 0.007340667725213246,
+     "sagittal": 0.007340667725213246
     }
    }
   },
@@ -508,6 +536,16 @@
     "cutoff_per_mm": {
      "zemax": 2041.0177683982238,
      "raycrafter": 2056.423221715434
+    },
+    "huygens": {
+     "tangential": 0.07578896280385927,
+     "frequencies_compared": 100,
+     "sagittal": 0.04541552919360925
+    },
+    "huygens_untrusted": "its frequency step is 32.2 cycles/mm (over 10) and its image window is 31.1 um against a geometric spot 57.5 um across (under 2 times)",
+    "zemax_fft_vs_huygens": {
+     "tangential": 0.09967116924210917,
+     "sagittal": 0.06477119949207655
     }
    },
    "all_wavelengths_mtf": {
@@ -517,6 +555,16 @@
     "cutoff_per_mm": {
      "zemax": 2041.0177683982238,
      "raycrafter": 2056.423221715434
+    },
+    "huygens": {
+     "tangential": 0.07578896280385927,
+     "frequencies_compared": 100,
+     "sagittal": 0.04541552919360925
+    },
+    "huygens_untrusted": "its frequency step is 32.2 cycles/mm (over 10) and its image window is 31.1 um against a geometric spot 57.5 um across (under 2 times)",
+    "zemax_fft_vs_huygens": {
+     "tangential": 0.09967116924210917,
+     "sagittal": 0.06477119949207655
     }
    }
   }

@@ -1,8 +1,8 @@
 {
  "versions": {
   "optiland": "0.6.3",
-  "raycrafter": "0.0.9.dev109+gabb335d7b",
-  "raycrafter_commit": "abb335d7b768ac63ffcb3e2b01f0c963ef998d0d"
+  "raycrafter": "0.0.9.dev115+ga2f0adf69",
+  "raycrafter_commit": "a2f0adf694492fb1fff9a64bca20e7673909de97"
  },
  "raycrafter_branch": "dev (not the release on PyPI)",
  "import_notes": [
@@ -43,7 +43,7 @@
     },
     "rms_wavefront_waves": {
      "zemax": 0.012258240951589002,
-     "raycrafter": 0.01289096968751463
+     "raycrafter": 0.01290104995635712
     },
     "zemax_from_listings": true
    },
@@ -70,7 +70,7 @@
     },
     "rms_wavefront_waves": {
      "zemax": NaN,
-     "raycrafter": 0.013453371265190693
+     "raycrafter": 0.013271018972680777
     },
     "zemax_from_listings": true
    },
@@ -97,7 +97,7 @@
     },
     "rms_wavefront_waves": {
      "zemax": 0.007459413159882414,
-     "raycrafter": 0.00985136645266898
+     "raycrafter": 0.009466253799149985
     },
     "zemax_from_listings": true
    },
@@ -124,7 +124,7 @@
     },
     "rms_wavefront_waves": {
      "zemax": NaN,
-     "raycrafter": 0.006874273401590297
+     "raycrafter": 0.006560485982234157
     },
     "zemax_from_listings": true
    },
@@ -151,7 +151,7 @@
     },
     "rms_wavefront_waves": {
      "zemax": 0.003243092745677426,
-     "raycrafter": 0.004569897156195216
+     "raycrafter": 0.0043719904277699775
     },
     "zemax_from_listings": true
    },
@@ -178,7 +178,7 @@
     },
     "rms_wavefront_waves": {
      "zemax": NaN,
-     "raycrafter": 0.0029731769367942473
+     "raycrafter": 0.0028835648873524597
     },
     "zemax_from_listings": true
    },
@@ -205,7 +205,7 @@
     },
     "rms_wavefront_waves": {
      "zemax": 0.002917505117814195,
-     "raycrafter": 0.0025035011536308984
+     "raycrafter": 0.0024925371840611526
     },
     "zemax_from_listings": true
    },
@@ -232,7 +232,7 @@
     },
     "rms_wavefront_waves": {
      "zemax": 0.003972492174490547,
-     "raycrafter": 0.003769956592665275
+     "raycrafter": 0.0037728458839719576
     },
     "zemax_from_listings": true
    },
@@ -259,7 +259,7 @@
     },
     "rms_wavefront_waves": {
      "zemax": NaN,
-     "raycrafter": 0.0043028448900636574
+     "raycrafter": 0.0043032772639100365
     },
     "zemax_from_listings": true
    },
@@ -313,7 +313,7 @@
     },
     "rms_wavefront_waves": {
      "zemax": NaN,
-     "raycrafter": 0.004302844884320091
+     "raycrafter": 0.004303277258370697
     },
     "zemax_from_listings": true
    },
@@ -340,7 +340,7 @@
     },
     "rms_wavefront_waves": {
      "zemax": 0.004172282640732489,
-     "raycrafter": 0.0037699565891727883
+     "raycrafter": 0.003772845880383818
     },
     "zemax_from_listings": true
    },
@@ -367,7 +367,7 @@
     },
     "rms_wavefront_waves": {
      "zemax": NaN,
-     "raycrafter": 0.003032167706461104
+     "raycrafter": 0.003038694956236076
     },
     "zemax_from_listings": true
    },
@@ -394,7 +394,7 @@
     },
     "rms_wavefront_waves": {
      "zemax": 0.0032308992628594397,
-     "raycrafter": 0.0025035011546270963
+     "raycrafter": 0.0024925371849878774
     },
     "zemax_from_listings": true
    },
@@ -421,7 +421,7 @@
     },
     "rms_wavefront_waves": {
      "zemax": NaN,
-     "raycrafter": 0.002973176930399075
+     "raycrafter": 0.00288356488057356
     },
     "zemax_from_listings": true
    },
@@ -448,7 +448,7 @@
     },
     "rms_wavefront_waves": {
      "zemax": 0.0037246247751379353,
-     "raycrafter": 0.004569897158825562
+     "raycrafter": 0.0043719904302109616
     },
     "zemax_from_listings": true
    },
@@ -475,7 +475,7 @@
     },
     "rms_wavefront_waves": {
      "zemax": NaN,
-     "raycrafter": 0.006874273411455083
+     "raycrafter": 0.0065604859916571
     },
     "zemax_from_listings": true
    },
@@ -502,7 +502,7 @@
     },
     "rms_wavefront_waves": {
      "zemax": 0.007542358742849386,
-     "raycrafter": 0.009851366450831364
+     "raycrafter": 0.009466253797273269
     },
     "zemax_from_listings": true
    },
@@ -529,7 +529,7 @@
     },
     "rms_wavefront_waves": {
      "zemax": NaN,
-     "raycrafter": 0.013453371257333918
+     "raycrafter": 0.013271018964641114
     },
     "zemax_from_listings": true
    },
@@ -556,7 +556,7 @@
     },
     "rms_wavefront_waves": {
      "zemax": 0.014240045751090287,
-     "raycrafter": 0.012890969675782802
+     "raycrafter": 0.01290104994482152
     },
     "zemax_from_listings": true
    }

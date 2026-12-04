@@ -182,6 +182,30 @@ def pupil_mapping_residual(rays: dict[str, np.ndarray]) -> float:
     return worst
 
 
+def fft_huygens_difference(fft_curves: dict, huygens_curves: dict) -> dict[str, float]:
+    """How far Zemax's own FFT MTF and Huygens MTF of a field differ: the largest absolute
+    difference of each direction over the frequencies where both have a value (evaluation #86).
+
+    Parameters
+    ----------
+    fft_curves, huygens_curves : dict
+        ``curves()`` of ``fft_mtf_curves.csv`` and ``huygens_mtf_curves.csv``.
+
+    Returns
+    -------
+    dict
+        ``{"tangential": ..., "sagittal": ...}``.
+    """
+    differences = {}
+    for name in ("Tangential", "Sagittal"):
+        fft_frequency, fft_values = fft_curves[name]
+        huygens_frequency, huygens_values = huygens_curves[name]
+        inside = fft_frequency <= huygens_frequency[-1]
+        interpolated = np.interp(fft_frequency[inside], huygens_frequency, huygens_values)
+        differences[name.lower()] = float(np.abs(interpolated - fft_values[inside]).max())
+    return differences
+
+
 def seidel_totals(path: Path) -> np.ndarray:
     """Zemax's total S1 to S5 of a ``seidel.txt`` (six decimals)."""
     line = re.search(r"(?m)^TOT\s+(.*)$", path.read_text(encoding="utf-8")).group(1)

@@ -90,6 +90,7 @@ from evaluation_tools.from_zemax.zemax_rays import (  # noqa: E402
     beam_numbers,
     check_same_ray,
     extent,
+    rays_at_surface,
     sagittal_fan,
     trace_pupil,
 )
@@ -818,6 +819,24 @@ def trace_sagittal_fans(run: Run, name: str, system: dict[str, Any], points: int
     run.attempt(relative, lambda: run.write_csv(relative, rays))
 
 
+def trace_paraxial_surfaces(run: Run, name: str, system: dict[str, Any]) -> None:
+    """The rays of every field at each Paraxial surface (the pupil grid of ``rays_at_image.csv``),
+    with the direction before and after the surface and the optical path to it and through it:
+    ``rays_at_paraxial_surface_<n>.csv`` for surface ``n`` (raycrafter #233)."""
+    unit = FIELD_UNITS[system["field_type"]]
+    for surface in paraxial_surfaces(run):
+        rays: list[dict[str, Any]] = []
+        for number, (x, y, hx, hy) in enumerate(normalised_fields(system), start=1):
+            label = {"field": number, f"field_x_{unit}": x, f"field_y_{unit}": y}
+            traced = run.attempt(
+                f"{name} field {number} rays at surface {surface}",
+                lambda hx=hx, hy=hy, surface=surface: rays_at_surface(run, hx, hy, surface),
+            )
+            rays += [{**label, **ray} for ray in traced or []]
+        relative = f"{name}/rays_at_paraxial_surface_{surface}.csv"
+        run.attempt(relative, lambda relative=relative, rays=rays: run.write_csv(relative, rays))
+
+
 def do_fields(run: Run, name: str, system: dict[str, Any]) -> None:
     """Everything that is done at each field of the loaded system, and over its fields."""
     unit = FIELD_UNITS[system["field_type"]]
@@ -840,6 +859,8 @@ def do_fields(run: Run, name: str, system: dict[str, Any]) -> None:
     fan_points = run.settings["sampling"].get("sagittal_fan_points")
     if fan_points:
         trace_sagittal_fans(run, name, system, fan_points)
+    if run.settings["sampling"].get("rays_at_paraxial_surface"):
+        trace_paraxial_surfaces(run, name, system)
 
     largest = max(abs(row[f"field_y_{unit}"]) for row in numbers)
     if largest > 0:  # otherwise there is only the axis, and nothing to scan
