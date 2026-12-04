@@ -17,11 +17,14 @@ Read from the file on 2026-12-04 (Zemax has not been run on it). It is a sibling
   objective of focal length 12.5 mm and OPD mode 1, and an image 12.5 mm behind it.
 - One configuration; no pickups or solves. Optiland's loader needs the usual preparation (the
   tilts are `COORDBRK` surfaces already, so `prepare_zmx` only converts the encoding).
-- Fields: the file lists eight, with y angles 0, 1, 2, 3, 6, 0, 0 and 0 degrees, all weight 1. The last
-  three are copies of the on-axis field. Optiland and RayCrafter each take the five distinct angles
-  (RayCrafter reads the extra wavelengths as on-axis fields). `own_fields.fields_y` lists all eight,
-  as Zemax will; the run only warns if Zemax finds otherwise. The duplicates weight the on-axis field
-  four times in any average over fields and add three identical sets of output files.
+- Fields: the file lists eight, with y angles 0, 1, 2, 3, 6, 0, 0 and 0 degrees, all weight 1. The
+  last three repeat the on-axis field. Rob's decision (2026-12-04): the duplicates are a mistake;
+  they stay in the `.ZMX` but are ignored. `make_zemax_reference.py` skips a field that repeats an
+  earlier one (same x, y and type) in every analysis (no extra `field_*` folders, no double weight in
+  averages over fields) and lists the skipped file fields in `run.json` (`duplicate_fields_skipped`).
+  `own_fields.fields_y` lists the five distinct angles; the run's check accepts the file having
+  the duplicates. Optiland and RayCrafter likewise take the five (RayCrafter reads the extra
+  wavelengths as on-axis fields).
 - Wavelengths: 0.8 (primary), 0.95, 1.0 and 1.04 um in use; the file stores six.
 - It is very fast: f/0.70, image-side NA about 0.58 (Optiland), Airy radius 0.84 um, RMS spot 0.38
   um on axis and 0.53 um at 6 degrees, so the sampling is fine: MTF to 1500 cycles/mm, Huygens

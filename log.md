@@ -354,3 +354,7 @@ say so and the scoreboard counts only the stored semi-diameter rows (all Match).
 **Why:** the suite should run on every design Rob has. Odd things in the files are recorded in each
 `zemax_analyses.md`: the tube-lens file lists eight fields, three of them extra copies of the on-axis one;
 both files store six wavelengths and use three or four; the organgrinder lens is 73.4 mm, not 75.
+
+## 2026-12-04: A field the file repeats is skipped in every analysis (`scan_and_tube_lens_20240508`)
+**Decision:** a field that exactly repeats an earlier one (same x, y and type) is skipped for analyses: `make_zemax_reference.py` writes no `field_*` folder or row for it, the check of `fields_y` against the file lists the distinct fields only, averages and Optiland's field list (`analyze_zmx.field_fractions`) use the distinct ones, and `run.json` records the skipped file fields (`duplicate_fields_skipped`). The `.ZMX` is untouched; `own_fields.fields_y` of the design is the five angles 0, 1, 2, 3, 6 degrees. Field numbers stay the file's, as Zemax's field analyses are asked for by them.
+**Why:** Rob: "The duplicate fields will be a mistake. Leave them in the file but don't take the extras into account for analysis." One rule for every design, in `from_zemax/duplicate_fields.py`, so that a new design with a repeated field needs nothing extra.
