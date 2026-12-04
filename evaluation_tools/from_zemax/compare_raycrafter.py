@@ -52,6 +52,7 @@ from evaluation_tools.from_raycrafter.strehl_evidence import strehl_on_zemax_gri
 from evaluation_tools.from_zemax import zemax_reference as zemax
 from evaluation_tools.from_zemax.analyze_raycrafter import SETTINGS_FILE, widen_paraxial_lenses
 from evaluation_tools.from_zemax.compare_optiland import area_weighted_rms, hexapolar_weights
+from evaluation_tools.from_zemax.extra_fields import read_extra_fields, stopped
 from evaluation_tools.from_zemax.huygens_trust import huygens_mtf_untrusted_reason
 from evaluation_tools.from_zemax.make_zemax_reference import FIELD_SCAN_POINTS
 from evaluation_tools.from_zemax.pupil_share import pupil_share
@@ -390,6 +391,15 @@ def compare_fields(bench: Bench, design_dir: Path, system: str | None = None) ->
         for row, angle in zip(numbers, angles)
         if (rays[row["field"]]["vignetteCode"] != 0).any()
     }
+    extras = read_extra_fields(folder)
+    if extras:
+        # Zemax's extra detailed fields are detailed fields too: where its apertures stop rays
+        # is known at each (raycrafter #176), so the cut of the scans is found at finer steps.
+        extra_angles = to_angle([extra["field"] for extra in extras])
+        result["extra_fields"] = extra_field_entries(bench, indices[0], extras, extra_angles, unit)
+        for extra, angle in zip(extras, extra_angles):
+            if stopped(extra["rays"]):
+                stopped_at_deg[f"extra {extra['number']}"] = abs(float(angle))
     result.update(chief_ray_comparison(summary, indices, numbers, rays, unit))
     result["other_wavelengths"] = []
     for number, value in enumerate(wavelengths_um, start=1):
@@ -566,6 +576,32 @@ def rms_wavefront_against_map(bench: Bench, index: int, map_path: Path) -> dict:
         "zemax": zemax.wavefront_map_rms_waves(map_path),
         "raycrafter": math.nan if ours is None else float(ours),
     }
+
+
+def extra_field_entries(
+    bench: Bench, index: int, extras: list[dict], angles_deg: np.ndarray, unit: str
+) -> list[dict]:
+    """Zemax's extra detailed fields, each with its angle, the rays its apertures stop, and the
+    light RayCrafter's vignetting analysis transmits at that angle (the share of Zemax's hexapolar
+    rays that get through is known to within the gap between two rings, ``pupil_share``)."""
+    entries = []
+    for extra, angle in zip(extras, angles_deg):
+        rays = extra["rays"]
+        kept = rays["vignetteCode"] == 0
+        share = pupil_share(rays["px"], rays["py"], kept)
+        swung = bench.vignetting(index, max_angle_deg=max(abs(float(angle)), 1e-6), points=2)
+        entries.append(
+            {
+                "extra_field": extra["number"],
+                f"field_{unit}": extra["field"],
+                "angle_deg": float(angle),
+                "zemax_rays_stopped": stopped(rays),
+                "zemax_rays_traced": len(rays["px"]),
+                "zemax_share": {"estimate": share.estimate, "low": share.low, "high": share.high},
+                "raycrafter_vignetting_share": float(swung.transmitted[-1]),
+            }
+        )
+    return entries
 
 
 def first_angle_with_stopped_rays(

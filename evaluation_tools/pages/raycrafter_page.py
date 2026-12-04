@@ -181,6 +181,7 @@ def verdict_rows(results: dict) -> list[dict]:
     rows += spot_rows(results)
     rows += wavefront_rows(results)
     rows += mtf_rows(fields, results["afocal"], unit)
+    rows += extra_field_rows(results.get("extra_fields", []), results["afocal"])
     rows += footprint_rows(results.get("footprints", []))
     if "per_ray_opd" in results:  # the ideal-lens probe (raycrafter #217)
         rows += opd_probe_rows(results["per_ray_opd"])
@@ -674,6 +675,65 @@ def wavefront_rows(results: dict) -> list[dict]:
     return rows
 
 
+def extra_field_rows(extras: list[dict], afocal: bool) -> list[dict]:
+    """The fields Zemax was also run at (``extra_fields``, raycrafter #176), scored like the
+    file's own: the chief ray, the RMS spot (divergence if afocal), the RMS wavefront and the
+    share of the light through. Each row's note names the fields."""
+    if not extras:
+        return []
+    where = ", ".join(f"{entry['field']:g}" for entry in extras)
+    note = f"At the extra fields {where}, which are not in the file"
+    rows = [
+        row(
+            "Extra fields: chief ray at the image",
+            worst_absolute(
+                [entry["chief_ray_mm"]["raycrafter"] for entry in extras],
+                [entry["chief_ray_mm"]["zemax"] for entry in extras],
+            ),
+            tolerances.RAY_POSITION,
+            note,
+        )
+    ]
+    if afocal:
+        rows.append(
+            row(
+                "Extra fields: divergence of the leaving light",
+                relative_percent([entry["divergence_urad"] for entry in extras]),
+                tolerances.RMS_SPOT,
+                note,
+            )
+        )
+    else:
+        rows.append(
+            spot_row(
+                "Extra fields: RMS spot radius",
+                [entry["rms_spot_mm"]["raycrafter"] for entry in extras],
+                [entry["rms_spot_mm"]["zemax"] for entry in extras],
+                note,
+            )
+        )
+    waves = [entry["rms_wavefront_waves"] for entry in extras if "rms_wavefront_waves" in entry]
+    if waves:
+        rows.append(
+            wavefront_row(
+                "Extra fields: RMS wavefront",
+                [pair["raycrafter"] for pair in waves],
+                [pair["zemax"] for pair in waves],
+                note,
+            )
+        )
+    rows += [
+        replace_label(each, "Extra fields: share of the pupil's rays that get through")
+        for each in light_through_rows(extras)
+    ]
+    return rows
+
+
+def replace_label(entry: dict, label: str) -> dict:
+    """A row with another label."""
+    return {**entry, "label": label}
+
+
 def field_names(fields: list[dict], unit: str) -> list[str]:
     """The fields' names for a page: ``2 deg``, ``0.5 mm``."""
     return [f"{entry['field']:g} {unit}" for entry in fields]
@@ -771,6 +831,7 @@ def mtf_rows(fields: list[dict], afocal: bool, unit: str = "deg") -> list[dict]:
         reasons = [entry["declined"] for entry in entries if "declined" in entry]
         unsure = {entry["not_comparable"] for entry in entries if "not_comparable" in entry}
         note = " ".join(filter(None, [declined_note(reasons, len(entries)), *sorted(unsure)]))
+        note = " ".join(filter(None, [note, geometric_note(numbers, unit)]))
         if not numbers:
             rows.append(not_given(label, note or "No frequency inside Zemax's range"))
             continue
@@ -802,6 +863,23 @@ def mtf_rows(fields: list[dict], afocal: bool, unit: str = "deg") -> list[dict]:
                 )
             )
     return rows
+
+
+def geometric_note(numbers: list[tuple[dict, dict]], unit: str) -> str:
+    """Zemax's Geometric MTF (rays only, no diffraction) against RayCrafter's, at the fields where
+    the run has one: stated, not scored (it leaves diffraction out, so is not the MTF RayCrafter
+    gives)."""
+    found = [
+        f"{field['field']:g} {unit}: {max(entry['geometric']['tangential'], entry['geometric']['sagittal']):.3f}"
+        for field, entry in numbers
+        if "tangential" in entry.get("geometric", {})
+    ]
+    if not found:
+        return ""
+    return (
+        "Zemax's Geometric MTF (rays only, no diffraction; shown as triangles, not scored) "
+        "differs from RayCrafter's by " + "; ".join(found) + "."
+    )
 
 
 def distortion_rows(distortion: dict, unit: str, afocal: bool) -> list[dict]:

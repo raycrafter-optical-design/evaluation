@@ -101,6 +101,7 @@ def numbers_html(results: dict) -> str:
             + _cell(entry.get("ray_slope_worst_difference"))
             + "</tr>"
         )
+    extras = extra_fields_html(results.get("extra_fields", []), unit)
     return f"""<section id="numbers">
   <h2>The numbers behind the rows</h2>
   <p>For the rows that have no plot of their own. Zemax's values are from our own run;
@@ -120,8 +121,40 @@ def numbers_html(results: dict) -> str:
   <tbody>
 {chr(10).join(fields)}
   </tbody></table></div>
-</section>
+{extras}</section>
 
+"""
+
+
+def extra_fields_html(extras: list[dict], unit: str) -> str:
+    """A table of the extra fields Zemax was also run at (``extra_fields``): "" if none."""
+    if not extras:
+        return ""
+    body = []
+    for entry in extras:
+        light = entry.get("light_through", {})
+        share = light.get("zemax_share", {}).get("estimate")
+        ours = light.get("raycrafter_vignetting_share")
+        spot = entry.get("rms_spot_mm") or entry.get("divergence_urad")
+        body.append(
+            f'      <tr><td class="num">{entry["field"]:g}{unit}</td>'
+            + _pair_cells(entry.get("chief_ray_mm"))
+            + _cell(None if share is None else 100 * share)
+            + _cell(None if ours is None else 100 * ours)
+            + _pair_cells(spot)
+            + _pair_cells(entry.get("rms_wavefront_waves"))
+            + "</tr>"
+        )
+    return f"""  <p>The fields Zemax was also run at, which are not in the file:</p>
+  <div class="scroll"><table id="numbers-extra-fields">
+  <thead><tr><th class="num">Field</th><th class="num">Chief ray, Zemax (mm)</th>
+  <th class="num">Chief ray, RayCrafter (mm)</th><th class="num">Share through, Zemax (%)</th>
+  <th class="num">Share through, RayCrafter (%)</th><th class="num">RMS spot or divergence, Zemax</th>
+  <th class="num">RMS spot or divergence, RayCrafter</th>
+  <th class="num">RMS wavefront, Zemax (waves)</th><th class="num">RMS wavefront, RayCrafter (waves)</th></tr></thead>
+  <tbody>
+{chr(10).join(body)}
+  </tbody></table></div>
 """
 
 

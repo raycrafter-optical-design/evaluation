@@ -66,6 +66,7 @@ from evaluation_tools.from_raycrafter.strehl_evidence import (
 )
 from evaluation_tools.from_zemax import zemax_reference as zemax
 from evaluation_tools.from_zemax.compare_optiland import area_weighted_rms, hexapolar_weights
+from evaluation_tools.from_zemax.extra_fields import read_extra_fields
 from evaluation_tools.from_zemax.huygens_trust import huygens_mtf_untrusted_reason
 from evaluation_tools.from_zemax.pupil_share import pupil_share
 from evaluation_tools.from_zemax.zemax_settings import FIELD_UNITS, angle_label
@@ -456,10 +457,70 @@ class Comparison:
             result["distortion"] = self.distortion()
         if self.swept and not self.afocal:
             result["field_curvature"] = self.field_curvature()
+        extras = self.extra_fields()
+        if extras:  # Zemax's extra detailed fields (raycrafter #176)
+            result["extra_fields"] = extras
         footprints = compare_footprints(self.design_dir, self.bench)
         if footprints:  # surfaces the settings ask Zemax's Footprint Diagram for (raycrafter #238)
             result["footprints"] = footprints
         return result
+
+    def extra_fields(self) -> list[dict[str, Any]]:
+        """The fields Zemax was also run at (``extra_fields.csv``), each against RayCrafter's
+        number at a field of that angle added to the bench for the purpose.
+
+        Compared: the chief ray at the image, the RMS spot (or, for an afocal image space, the
+        divergence), the RMS wavefront and the share of the light that gets through. Only fields
+        that are angles are taken (an object height is not added to a bench this way).
+        """
+        extras = read_extra_fields(self.folder)
+        if not extras or self.unit != "deg":
+            return []
+        entries = []
+        before = len(self.bench.fields)
+        try:
+            for extra in extras:
+                self.bench.add_field(angle_deg=extra["field"])
+                index = len(self.bench.fields) - 1
+                entries.append(self.one_extra_field(extra, index))
+        finally:  # leave the bench as it was
+            self.bench.remove_fields(list(range(before, len(self.bench.fields))))
+        return entries
+
+    def one_extra_field(self, extra: dict[str, Any], index: int) -> dict[str, Any]:
+        """One extra field, with RayCrafter's numbers from the field added at ``index``."""
+        number, traced = extra["numbers"], extra["rays"]
+        psf = self.bench.psf(index)
+        entry: dict[str, Any] = {
+            "field": extra["field"],
+            "extra_field": extra["number"],
+            "chief_ray_mm": {
+                "zemax": number["chief_y_mm"],
+                "raycrafter": self.bench.summary().chief_ray_image_mm[index][1],
+            },
+            "rays_stopped": {"zemax": int((~through(traced)).sum())},
+            "light_through": {
+                "zemax_rays_through": int(through(traced).sum()),
+                "zemax_rays_traced": len(traced["px"]),
+                **light_share(self.bench, index, traced),
+            },
+        }
+        if self.afocal:
+            entry["divergence_urad"] = {
+                "zemax": 1000 * number["rms_spot_centroid_afocal_units"],
+                "raycrafter": self.bench.collimation(index).divergence_urad,
+            }
+        else:
+            entry["rms_spot_mm"] = {
+                "zemax": number["rms_spot_centroid_mm"],
+                "raycrafter": self.bench.spots(rings=self.zemax_rings())[index].rms_radius,
+            }
+        if np.isfinite(psf.rms_wavefront_waves):
+            entry["rms_wavefront_waves"] = {
+                "zemax": number["rms_wavefront_centroid_waves"],
+                "raycrafter": psf.rms_wavefront_waves,
+            }
+        return entry
 
     def first_order(self) -> dict[str, Any]:
         """Focal length and f-number, or the angular magnification of an afocal system."""
@@ -646,6 +707,11 @@ class Comparison:
             result["outside_zemax_range"] = zemax.outside_zemax_range(
                 ours(index), zemax.curves(curves), huygens
             )
+        # Zemax's Geometric MTF (rays only, no diffraction), where it was asked for (raycrafter
+        # #176): stated beside RayCrafter's, not scored.
+        geometric_path = self.details(index) / "geometric_mtf_curves.csv"
+        if geometric_path.exists() and "tangential" in result:
+            result["geometric"] = self.mtf(ours(index), zemax.curves(geometric_path))
         return result
 
     def ray_fan(self, index: int) -> float:
@@ -895,6 +961,8 @@ class Comparison:
         theirs = zemax.curves(path)
         huygens_path = self.details(index) / "huygens_mtf_curves.csv"
         huygens = zemax.curves(huygens_path) if huygens_path.exists() else None
+        geometric_path = self.details(index) / "geometric_mtf_curves.csv"
+        geometric = zemax.curves(geometric_path) if geometric_path.exists() else None
         for kind, result in (
             ("mtf", self.bench.mtf(index)),
             ("colour_mtf", self.bench.polychromatic_mtf(index)),
@@ -903,7 +971,7 @@ class Comparison:
                 continue
             figure = self.bench.plot(kind, index)
             axes = figure.axes[0]
-            plot_zemax_mtf(axes, theirs, huygens)
+            plot_zemax_mtf(axes, theirs, huygens, geometric_curves=geometric)
             axes.set_xlim(0, theirs["Tangential"][0][-1])
             axes.legend(fontsize=8)
             save(figure, f"{kind}_field_{index + 1}")
