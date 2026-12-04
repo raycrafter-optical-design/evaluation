@@ -183,7 +183,7 @@ def footprint_figures(
     """
     import matplotlib.pyplot as plt
 
-    from evaluation_tools.plot_style import RAYCRAFTER_COLOUR, RAYCRAFTER_MARKS, ZEMAX_MARKS
+    from evaluation_tools.plot_style import RAYCRAFTER_COLOUR, ZEMAX_MARKS
 
     figures = {}
     for entry in entries:
@@ -202,18 +202,24 @@ def footprint_figures(
         figure, axes = plt.subplots(figsize=(5.4, 5.4))
         for footprint in ours.footprints:
             field = footprint.field_index + 1
-            x, y = footprint.x[footprint.on_rim], footprint.y[footprint.on_rim]
-            axes.plot(x, y, color=RAYCRAFTER_COLOUR, lw=1.0)
-            axes.plot(x, y, **RAYCRAFTER_MARKS, label="RayCrafter" if field == 1 else None)
             rays = theirs.get(field)
-            if rays is not None:
+            if rays is not None:  # Zemax first, so RayCrafter's outline is drawn over it
                 kept = zemax.reaches_surface(rays, surface)
                 axes.plot(
                     rays["X"][kept],
                     rays["Y"][kept],
-                    **{**ZEMAX_MARKS, "ms": 5},
+                    **{**ZEMAX_MARKS, "ms": 6, "mew": 0.9},
                     label="Zemax" if field == 1 else None,
                 )
+            x, y = footprint.x[footprint.on_rim], footprint.y[footprint.on_rim]
+            axes.plot(
+                x,
+                y,
+                color=RAYCRAFTER_COLOUR,
+                lw=1.0,
+                zorder=11,
+                label="RayCrafter (outline)" if field == 1 else None,
+            )
         if ours.radius_mm:
             angle = np.linspace(0, 2 * np.pi, 361)
             axes.plot(

@@ -520,3 +520,24 @@ def test_each_chosen_surface_is_the_one_zemax_already_measured_at_its_own_rays()
                     assert ours == pytest.approx(float(row[key]), abs=1e-4), (design.name, key)
                 checked += 1
     assert checked >= 8
+
+
+def test_the_figure_is_drawn_only_for_a_surface_zemax_has_rim_rays_for(tmp_path):
+    import matplotlib
+
+    matplotlib.use("Agg")
+    from evaluation_tools.from_raycrafter import footprint_comparison as comparison
+
+    x, y = the_pupil_ring(1.0, 5.0)
+    bench = bench_with(fake_result([FakeFootprint(0, x, y)]))
+    entries = [ENTRY]
+    assert (
+        comparison.footprint_figures(comparison_folder(tmp_path / "a", None, None), bench, entries)
+        == {}
+    )
+    design = comparison_folder(tmp_path / "b", None, rim_rays_of(1.0, 5.0))
+    figures = comparison.footprint_figures(design, bench, entries)
+    assert list(figures) == ["footprint_surface_18"]
+    axes = figures["footprint_surface_18"].axes[0]
+    labels = [line.get_label() for line in axes.get_lines()]
+    assert "Zemax" in labels and "RayCrafter (outline)" in labels

@@ -20,7 +20,11 @@ HUYGENS_MARKS = (
 
 
 def plot_zemax_mtf(
-    axes: Any, fft_curves: dict, huygens_curves: dict | None = None, every: int = 15
+    axes: Any,
+    fft_curves: dict,
+    huygens_curves: dict | None = None,
+    every: int = 15,
+    huygens_every: int = 7,
 ) -> None:
     """Draw Zemax's MTF curves on ``axes``.
 
@@ -34,8 +38,9 @@ def plot_zemax_mtf(
     huygens_curves : dict, optional
         The same of ``huygens_mtf_curves.csv``; drawn if given.
     every : int
-        Draw every this-many points of the FFT curves (they are finely spaced); the Huygens
-        curves, a point every few cycles/mm, are drawn whole.
+        Draw every this-many points of the FFT curves (they are finely spaced), and
+        ``huygens_every`` of the Huygens curves (a point every few cycles/mm), starting at the
+        fourth so that the two sets of marks do not sit on one another.
     """
     prefix = "Zemax FFT" if huygens_curves else "Zemax"
     for name, marks in FFT_MARKS:
@@ -43,4 +48,9 @@ def plot_zemax_mtf(
         axes.plot(frequency[::every], values[::every], **marks, label=f"{prefix}, {name.lower()}")
     for name, marks in HUYGENS_MARKS if huygens_curves else ():
         frequency, values = huygens_curves[name]
-        axes.plot(frequency, values, **marks, label=f"Zemax Huygens, {name.lower()}")
+        axes.plot(
+            frequency[3::huygens_every],
+            values[3::huygens_every],
+            **marks,
+            label=f"Zemax Huygens, {name.lower()}",
+        )
