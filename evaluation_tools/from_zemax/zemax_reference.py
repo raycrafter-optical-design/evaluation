@@ -294,7 +294,11 @@ def pupil_density_spread(rays: dict[str, np.ndarray], neighbours: int = 9) -> fl
 
 def outside_zemax_range(ours: Any, fft_curves: dict, huygens_curves: dict) -> dict[str, float]:
     """How far RayCrafter's MTF lies outside the band between Zemax's FFT and Huygens MTFs
-    (each azimuth, at Zemax's FFT frequencies up to RayCrafter's highest and the Huygens curve's).
+    (each azimuth, at RayCrafter's own frequencies up to the highest both Zemax curves reach).
+
+    The comparison is at RayCrafter's frequencies, where Zemax's finer curves are interpolated,
+    as ``Comparison.mtf`` does: the other way round, a coarse curve interpolated onto Zemax's
+    frequencies is wrong where the MTF falls steeply, and makes a gap that is not there.
 
     Parameters
     ----------
@@ -314,10 +318,12 @@ def outside_zemax_range(ours: Any, fft_curves: dict, huygens_curves: dict) -> di
     for name in ("tangential", "sagittal"):
         fft_frequency, fft_values = fft_curves[name.capitalize()]
         huygens_frequency, huygens_values = huygens_curves[name.capitalize()]
-        inside = (fft_frequency <= huygens_frequency[-1]) & (fft_frequency <= ours.frequency[-1])
-        other = np.interp(fft_frequency[inside], huygens_frequency, huygens_values)
-        mine = np.interp(fft_frequency[inside], ours.frequency, getattr(ours, name))
-        low, high = np.minimum(fft_values[inside], other), np.maximum(fft_values[inside], other)
+        highest = min(fft_frequency[-1], huygens_frequency[-1])
+        inside = ours.frequency <= highest
+        mine = getattr(ours, name)[inside]
+        first = np.interp(ours.frequency[inside], fft_frequency, fft_values)
+        second = np.interp(ours.frequency[inside], huygens_frequency, huygens_values)
+        low, high = np.minimum(first, second), np.maximum(first, second)
         gaps[name] = float(np.maximum(np.maximum(low - mine, mine - high), 0.0).max())
     return gaps
 

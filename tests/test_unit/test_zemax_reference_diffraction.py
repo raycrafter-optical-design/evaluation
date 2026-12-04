@@ -184,3 +184,18 @@ def test_outside_zemax_range_is_zero_between_the_curves_and_the_gap_beyond_them(
     gaps = zemax.outside_zemax_range(above, fft, huygens)
     assert gaps["tangential"] == pytest.approx(0.03)
     assert gaps["sagittal"] == pytest.approx(0.1)
+
+
+def test_a_coarse_curve_on_a_steep_fall_is_not_outside_a_fine_one_it_equals():
+    """RayCrafter's MTF is sampled coarsely, Zemax's finely: the comparison is at RayCrafter's
+    frequencies, or the straight line between its first points would stand outside Zemax's
+    steeply falling curve (ACL2520U at 1 deg, where a gap of 0.07 appeared that was not there)."""
+    fine = np.linspace(0, 1600, 300)
+    steep = np.exp(-fine / 40)
+    coarse = np.linspace(0, 1600, 100)
+    curves = {name: (fine, steep) for name in ("Tangential", "Sagittal")}
+    ours = SimpleNamespace(
+        frequency=coarse, tangential=np.exp(-coarse / 40), sagittal=np.exp(-coarse / 40)
+    )
+    gaps = zemax.outside_zemax_range(ours, curves, curves)
+    assert max(gaps.values()) < 2e-3  # only the chords of the fine curve

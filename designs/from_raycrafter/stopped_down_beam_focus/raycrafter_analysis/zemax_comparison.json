@@ -64,7 +64,7 @@
   "solve": "autofocus",
   "zemax_rays_through": 331,
   "zemax_rays_traced": 30301,
-  "raycrafter_rays_through": 30301,
+  "raycrafter_rays_through": 331,
   "light_share": {
    "zemax_share": {
     "estimate": 0.011024999999999997,

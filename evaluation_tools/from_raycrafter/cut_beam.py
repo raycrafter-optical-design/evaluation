@@ -119,7 +119,7 @@ class CutBeamComparison(Comparison):
             "solve": self.settings["solve"],
             "zemax_rays_through": self.theirs["rays_through"],
             "zemax_rays_traced": len(self.rays[number["field"]]["px"]),
-            "raycrafter_rays_through": len(spot.x),
+            "raycrafter_rays_through": spot.pattern_rays_through,
             "light_share": light_share(self.bench, 0, self.rays[number["field"]]),
             "radius_mm": pair("radius_mm", ours_radius),
             "divergence_urad": pair("divergence_urad", collimation.divergence_urad),

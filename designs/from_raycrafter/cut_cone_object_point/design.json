@@ -8,7 +8,7 @@
  "wavelengths_um": [
   0.555
  ],
- "lede": "An object point whose cone of NA 0.04 is cut by the rim of a 25.4 mm lens to NA 0.032. The MTF now ends at the cutoff of the light that gets through, as Zemax's does (raycrafter #142, #174). The rest matches too: with Zemax's 96 rings of rays and RayCrafter launched at the same pupil points (<a href=\"https://github.com/raycrafter-optical-design/raycrafter/issues/231\">raycrafter #231</a>), the RMS spot radius of the fields with rays stopped agrees to 1e-11 %; and read on the pixel grid of Zemax's Huygens PSF, RayCrafter's Strehl ratio is 0.1334 against Zemax's 0.133 (the wavefront of the rays that get through matches). Only the MTF is Partial.",
+ "lede": "An object point whose cone of NA 0.04 is cut by the rim of a 25.4 mm lens to NA 0.032. The MTF now ends at the cutoff of the light that gets through, as Zemax's does (raycrafter #142, #174). The rest matches too: with Zemax's 96 rings of rays and RayCrafter launched at the same pupil points (<a href=\"https://github.com/raycrafter-optical-design/raycrafter/issues/231\">raycrafter #231</a>), the RMS spot radius of the fields with rays stopped agrees to 1e-11 %; and read on the pixel grid of Zemax's Huygens PSF, RayCrafter's Strehl ratio is 0.1336 against Zemax's 0.133 (the wavefront of the rays that get through matches). Only the MTF is Partial.",
  "raycrafter_issues": [
   142,
   174
@@ -16,6 +16,6 @@
  "tests": "The MTF of an object point whose cone a lens rim cuts: it must end at the cutoff of the light that gets through, not of the whole cone.",
  "findings": [
   "RMS spot radius: Zemax's RMS operand counts the stopped rays (34.3 um); its own rays that get through give 13.9 um, and RayCrafter's launched at those pupil points give the same. RayCrafter's own 6-ring spot diagram (14.0 um) and its rays summed finely (14.2 um) are within 2 % of that; the 10-ring pattern Zemax was first asked for stopped at 0.70 of the pupil radius and gave 11.5 um, a short number that the 96 rings of Zemax's second run no longer have (<a href=\"https://github.com/raycrafter-optical-design/raycrafter/issues/231\">raycrafter #231</a>).",
-  "Strehl ratio: RayCrafter's peak is not Zemax's number. Zemax's is its Huygens PSF's largest pixel (2 um); RayCrafter's on that grid gives 0.1334 against 0.133 at 1 mm, where its own peak, between pixels, is 0.172, which looked like a difference of 0.04 (<a href=\"https://github.com/raycrafter-optical-design/raycrafter/issues/198\">raycrafter #198</a>, <a href=\"https://github.com/raycrafter-optical-design/evaluation/issues/84\">evaluation #84</a>)."
+  "Strehl ratio: RayCrafter's peak is not Zemax's number. Zemax's is its Huygens PSF's largest pixel (2 um); RayCrafter's on that grid gives 0.1336 against 0.133 at 1 mm, where its own peak, between pixels, is 0.173, which looked like a difference of 0.04 (<a href=\"https://github.com/raycrafter-optical-design/raycrafter/issues/198\">raycrafter #198</a>, <a href=\"https://github.com/raycrafter-optical-design/evaluation/issues/84\">evaluation #84</a>)."
  ]
 }

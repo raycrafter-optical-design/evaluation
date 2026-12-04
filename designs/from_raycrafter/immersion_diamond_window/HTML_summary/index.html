@@ -30,7 +30,7 @@
 <header class="top">
   <p class="eyebrow">RayCrafter (dev) vs Zemax</p>
   <h1>Custom medium and a diamond window: RayCrafter (dev) against Zemax</h1>
-  <p class="lede">A Thorlabs AC254-100-A, a custom medium (n_d 1.45, V_d 60) up to a 3 mm diamond window, then air to the image, under a collimated 8 mm beam at 550 nm.</p>
+  <p class="lede">A custom medium and a diamond window, exported by RayCrafter and traced by Zemax. Zemax's model-glass formula is RayCrafter's since <a href="https://github.com/raycrafter-optical-design/raycrafter/issues/240">raycrafter #240</a>, so dispersion is not what is left. The rays, fans and slopes now match (7.79e-08 mm and 5.9e-17; they were Partial before). The one Partial row is the index of diamond: the export writes it as a model glass of n_d 2.42 and V_d 55.3, Zemax's index of it at the design's wavelength is 2.4229571 and RayCrafter's 2.4229513, 5.8e-06 apart (<a href="https://github.com/raycrafter-optical-design/raycrafter/issues/241">raycrafter #241</a>, open).</p>
   <div class="meta">
     <span>RayCrafter dev <b>01908809</b></span>
     <span>Zemax <b>24.1.3</b></span>

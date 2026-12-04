@@ -13,6 +13,6 @@
  "wavelengths_um": [
   0.555
  ],
- "lede": "A Thorlabs AC254-050-A turned to work as an objective, exported by RayCrafter and traced by Zemax. Since RayCrafter d5d3377 the export writes ray aiming (raycrafter #204), so Zemax fills the stop as RayCrafter does: every ray gets through in both programs, where Zemax stopped 18 % of its rays before. Ray by ray the two now agree to 0.08 µm in position and 1.3e-7 in slope at every field (Partial), consistent with RayCrafter aiming on purpose: it aims its outermost rays 2e-5 of the stop's radius inside the rim (0.08 µm at this stop's 4 mm radius) so that none is blocked there.",
+ "lede": "A Thorlabs AC254-050-A turned to work as an objective, exported by RayCrafter and traced by Zemax. Since RayCrafter d5d3377 the export writes ray aiming (<a href=\"https://github.com/raycrafter-optical-design/raycrafter/issues/204\">raycrafter #204</a>), so Zemax fills the stop as RayCrafter does: every ray gets through in both programs, where Zemax stopped 18 % of its rays before. Ray by ray the two now agree to 4.06e-07 mm in position and 6.65e-10 in slope at every field (Match). RayCrafter aims its outermost rays 1e-7 of the stop's radius inside the rim so that none is blocked there (<a href=\"https://github.com/raycrafter-optical-design/raycrafter/issues/239\">raycrafter #239</a>; it was 2e-5, 0.08 µm at this stop's 4 mm radius, which was the whole of the earlier Partial).",
  "findings": []
 }

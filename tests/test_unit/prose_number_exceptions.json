@@ -35,13 +35,11 @@
     "32": "the old RMS spot's error (32 %) quoted as history of raycrafter #170"
   },
   "asphere_ACL2520U": {
-    "0.039": "the review of round 4's recomputation (log 2026-12-04), made in a scratch session; not in a file",
     "0.31": "pixel size of Zemax's Huygens MTF run, from Zemax's run settings and output",
     "512": "samples of Zemax's Huygens MTF run, from Zemax's run settings and output",
     "6.3": "frequency step of Zemax's Huygens MTF run, worked out from its window"
   },
   "asphere_Edmund67248": {
-    "1.12": "the review of round 4's recomputation (log 2026-12-04), made in a scratch session; not in a file",
     "124": "window of Zemax's Huygens MTF run, from Zemax's run settings and output",
     "512": "samples of Zemax's Huygens MTF run, from Zemax's run settings and output",
     "58": "frequency step of Zemax's Huygens MTF run, worked out from its window",
@@ -61,9 +59,7 @@
   },
   "fold_SMOD45": {
     "0.042": "Strehl of Zemax's Huygens grid for either sign of the reference sphere, from Zemax's run output, not in the comparison JSON",
-    "0.155": "the coarse first Huygens run's MTF gap, quoted as history of the finer run",
     "0.8247": "tan of the ray angle over the pupil radius, from Zemax's own rays (review of round 4)",
-    "1.79": "the ray density across the pupil, from the review of round 4's scratch recomputation",
     "183": "window of Zemax's Huygens MTF run, from Zemax's run settings and output",
     "512": "samples of Zemax's Huygens MTF run, from Zemax's run settings and output"
   },

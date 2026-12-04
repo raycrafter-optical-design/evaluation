@@ -88,7 +88,7 @@
   "solve": "none",
   "zemax_rays_through": 8911,
   "zemax_rays_traced": 30301,
-  "raycrafter_rays_through": 30301,
+  "raycrafter_rays_through": 8911,
   "light_share": {
    "zemax_share": {
     "estimate": 0.29702500000000004,

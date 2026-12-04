@@ -492,8 +492,8 @@
      "sagittal": 0.14596949971297957
     },
     "outside_zemax_range": {
-     "tangential": 0.0066202946956746556,
-     "sagittal": 0.009939460392775004
+     "tangential": 0.005790389724503353,
+     "sagittal": 0.005790389724569189
     }
    },
    "all_wavelengths_mtf": {
@@ -510,8 +510,8 @@
      "sagittal": 0.14596949971297957
     },
     "outside_zemax_range": {
-     "tangential": 0.0066202946956746556,
-     "sagittal": 0.009939460392775004
+     "tangential": 0.005790389724503353,
+     "sagittal": 0.005790389724569189
     }
    }
   },
@@ -750,8 +750,8 @@
      "sagittal": 0.14788663716342276
     },
     "outside_zemax_range": {
-     "tangential": 0.006370500253326528,
-     "sagittal": 0.009771962242053695
+     "tangential": 0.005843736811408956,
+     "sagittal": 0.0067393377998119786
     }
    },
    "all_wavelengths_mtf": {
@@ -768,8 +768,8 @@
      "sagittal": 0.14788663716342276
     },
     "outside_zemax_range": {
-     "tangential": 0.006370500253326528,
-     "sagittal": 0.009771962242053695
+     "tangential": 0.005843736811408956,
+     "sagittal": 0.0067393377998119786
     }
    }
   },
@@ -1008,8 +1008,8 @@
      "sagittal": 0.1487501399974308
     },
     "outside_zemax_range": {
-     "tangential": 0.004492954567866442,
-     "sagittal": 0.009550381382867127
+     "tangential": 0.004517690715768963,
+     "sagittal": 0.008043495085135716
     }
    },
    "all_wavelengths_mtf": {
@@ -1026,8 +1026,8 @@
      "sagittal": 0.1487501399974308
     },
     "outside_zemax_range": {
-     "tangential": 0.004492954567866442,
-     "sagittal": 0.009550381382867127
+     "tangential": 0.004517690715768963,
+     "sagittal": 0.008043495085135716
     }
    }
   },
@@ -1266,8 +1266,8 @@
      "sagittal": 0.14952325059220362
     },
     "outside_zemax_range": {
-     "tangential": 0.003447972283463413,
-     "sagittal": 0.009763702529123619
+     "tangential": 0.0032715540797566,
+     "sagittal": 0.00958616684757696
     }
    },
    "all_wavelengths_mtf": {
@@ -1284,8 +1284,8 @@
      "sagittal": 0.14952325059220362
     },
     "outside_zemax_range": {
-     "tangential": 0.003447972283463413,
-     "sagittal": 0.009763702529123619
+     "tangential": 0.0032715540797566,
+     "sagittal": 0.00958616684757696
     }
    }
   },
@@ -1524,8 +1524,8 @@
      "sagittal": 0.16714296852996036
     },
     "outside_zemax_range": {
-     "tangential": 0.036541333052178326,
-     "sagittal": 0.05322208828199858
+     "tangential": 0.03650403602800256,
+     "sagittal": 0.053155140417195795
     }
    },
    "all_wavelengths_mtf": {
@@ -1542,8 +1542,8 @@
      "sagittal": 0.16714296852996036
     },
     "outside_zemax_range": {
-     "tangential": 0.036541333052178326,
-     "sagittal": 0.05322208828199858
+     "tangential": 0.03650403602800256,
+     "sagittal": 0.053155140417195795
     }
    }
   }

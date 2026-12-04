@@ -73,8 +73,8 @@
      "sagittal": 0.0783335606461486
     },
     "huygens_mtf_outside_zemax_range": {
-     "tangential": 0.011662337226635011,
-     "sagittal": 0.011662337226809538
+     "tangential": 0.011122356769591002,
+     "sagittal": 0.011122356769719843
     },
     "strehl": {
      "zemax": 0.997,
@@ -115,8 +115,8 @@
      "sagittal": 0.08351383457071604
     },
     "huygens_mtf_outside_zemax_range": {
-     "tangential": 0.015311259840636193,
-     "sagittal": 0.015111469679893297
+     "tangential": 0.014611832614698506,
+     "sagittal": 0.01487711993596269
     },
     "strehl": {
      "zemax": 0.943,
@@ -157,8 +157,8 @@
      "sagittal": 0.08874871312226695
     },
     "huygens_mtf_outside_zemax_range": {
-     "tangential": 0.02152675098599871,
-     "sagittal": 0.022710524333292292
+     "tangential": 0.020909054205072997,
+     "sagittal": 0.022325393630178547
     },
     "strehl": {
      "zemax": 0.843,
@@ -199,8 +199,8 @@
      "sagittal": 0.09131750952868756
     },
     "huygens_mtf_outside_zemax_range": {
-     "tangential": 0.025075238010219825,
-     "sagittal": 0.027267607309096054
+     "tangential": 0.024277534445284132,
+     "sagittal": 0.027141135650796733
     },
     "strehl": {
      "zemax": 0.793,
@@ -241,8 +241,8 @@
      "sagittal": 0.11932979657681819
     },
     "huygens_mtf_outside_zemax_range": {
-     "tangential": 0.05905702196445345,
-     "sagittal": 0.08124327733877121
+     "tangential": 0.05780068356107035,
+     "sagittal": 0.08100298217959007
     },
     "strehl": {
      "zemax": 0.328,
