@@ -105,3 +105,13 @@ def test_a_design_without_its_zemax_file_is_read_from_the_zemax_run(tmp_path):
     surfaces[1]["type"] = "Paraxial"
     (folder / "system.json").write_text(json.dumps({"surfaces": surfaces}), encoding="utf-8")
     assert psf_caption.has_ideal_lens(tmp_path)
+
+
+def test_the_rms_spot_rows_name_the_ignored_gaussian_beam():
+    # A Zemax file with a Gaussian beam read by Optiland, which drops it (evaluation #117)
+    dropped = [{"zemax_apodized": True, "optiland_apodized": False}]
+    assert "issue 117" in zemax_run_cases.apodization_ignored_note(dropped)
+    # The surrogate's system is given the beam by hand; an evenly lit file has nothing to say
+    for system in ({"zemax_apodized": True, "optiland_apodized": True}, {"zemax_apodized": False}):
+        assert zemax_run_cases.apodization_ignored_note([system]) == ""
+    assert zemax_run_cases.apodization_ignored_note([{}]) == ""  # an analysis from before
