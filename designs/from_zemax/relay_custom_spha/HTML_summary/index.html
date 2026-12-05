@@ -34,7 +34,7 @@
   <p class="lede">Two groups of plano-convex lenses relaying a collimated 15 mm beam. Optiland traces every ray as Zemax does, but its default wavefront is 2.4 waves out. RayCrafter (dev) agrees on focal length and ray fan (raycrafter #212); its wavefront agrees with Zemax's Wavefront Map node by node to 1e-5 waves rms (RMS 7.642 against 7.613, raycrafter #218, #235). It gives no PSF or Strehl ratio, nor did Zemax.</p><details class="more"><summary>More detail</summary>Two groups of plano-convex lenses relaying a collimated 15 mm beam, to see how much spherical aberration they add. With the ignored surfaces taken out, Optiland traces every ray where Zemax does, to rounding error. Its default wavefront is 2.4 waves out here; its plane reference (afocal=True) matches Zemax but for the sign. RayCrafter (dev) agrees on the focal length and, since the pupil coordinates of an inverted stop are taken at the entrance pupil (<a href="https://github.com/raycrafter-optical-design/raycrafter/issues/212">raycrafter #212</a>), on the ray fan (1e-8 mm; it was 14.98 mm apart, reversed), and its image is now where Zemax's is. With raycrafter #218 (a2f0adf) it gives the RMS wavefront of this nearly collimated output; its own wavefront map, fitted as Zemax's Wavefront Map is (piston and tilt over the pupil, raycrafter #243), gives 7.642 waves against 7.613 in Zemax's (0.4 %; Zemax's 64 x 64 map steps by 0.7 waves between nodes, so its own RMS is aliased, raycrafter #235). RayCrafter traced at Zemax's nodes and compared node by node, the RMS of the difference is 1e-5 waves (a Match). The number RayCrafter reports, with the tilt taken out its own way, is 7.651. The exit pupil of the pivoted beam is taken where Zemax has it (on the image plane). RayCrafter gives no PSF or Strehl ratio, which Zemax did not make either (<a href="https://github.com/raycrafter-optical-design/raycrafter/issues/218">raycrafter #218</a>).</details>
   <div class="meta">
     <span>optiland <b>0.6.3</b></span>
-    <span>RayCrafter dev <b>bcad38e1</b></span>
+    <span>RayCrafter dev <b>0f7bef6d</b></span>
     <span>λ <b>0.587562 µm</b></span>
     <span>Zemax <b>OpticStudio 24.1.3</b> (file)</span>
     <span>EPD <b>15 mm</b></span>
@@ -103,7 +103,7 @@
 <section id="verdict-raycrafter">
   <h2>RayCrafter against Zemax</h2>
   <div class="callout warn"><strong class="h">This is RayCrafter's development branch</strong>
-  <p>Tested at commit <a href="https://github.com/raycrafter-optical-design/raycrafter/commit/bcad38e18285c289b55d404b302afeab8c8e466e">bcad38e1</a> of <code>dev</code>, not the release on PyPI.</p></div>
+  <p>Tested at commit <a href="https://github.com/raycrafter-optical-design/raycrafter/commit/0f7bef6db7c6331134cc0dbcfaa8445361956daa">0f7bef6d</a> of <code>dev</code>, not the release on PyPI.</p></div>
 
   <p>The rows below are on a system with a flat image.</p>
   <div class="tally"><div><b style="color:var(--ok)">5</b><span>matching</span></div><div><b style="color:var(--warn)">0</b><span>partial</span></div><div><b style="color:var(--bad)">0</b><span>failing</span></div></div>
