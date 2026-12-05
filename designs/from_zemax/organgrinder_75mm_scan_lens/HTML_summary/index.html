@@ -33,7 +33,7 @@
   <p class="lede">A scan lens for a 5.5 mm beam at 0.92 um with the stop at the first surface: spherical surfaces, no tilts or fold, fields at 0, 5 and 11 degrees. RayCrafter (dev) matches Zemax on every row (focal length 73.36 mm, rays, spot, distortion, Strehl, MTF, RMS wavefront within 0.001 waves). Optiland traces the same rays but its RMS spot against field is 55.1 % off.</p><details class="more"><summary>More detail</summary>A scan lens (the file's lens comments name LC1120-B, LB1106-B and an ACT508-200-B pair) for a 5.5 mm beam at 0.92 um, with the stop at the first surface: spherical surfaces, no tilts or fold mirror, one configuration, fields at 0, 5 and 11 degrees. Compared with our own Zemax run. RayCrafter (dev) matches on every row: focal length 73.36 mm and f/13.34 to rounding, its rays, chief rays, RMS spot and distortion to rounding, its Strehl ratios on Zemax's pixel grid within 0.0035, its MTF within 0.002, and its RMS wavefront against field within 0.001 waves (largest difference 0.00095 waves, so just inside the match limit). Optiland traces the same rays to rounding and gives the same OPD and Zernike coefficients, but its RMS spot against field is 55.1 % away (it weights the rings of the pupil equally, Zemax does not) and its RMS wavefront against field differs by up to 0.082 waves (it keeps piston and tilt); its Strehl ratios (0.0098 from Zemax's Huygens PSF with the glass's absorption divided out) and its largest grid distortion (3.100 % against 3.139 %) are Partial. Its distortion and field curvature analyses match Zemax at the primary wavelength, 0.92 um (until round 6's review they were read at the file's first wavelength, 0.78 um, which put its field curvature 0.12 mm off).</details>
   <div class="meta">
     <span>optiland <b>0.6.3</b></span>
-    <span>RayCrafter dev <b>2109e068</b></span>
+    <span>RayCrafter dev <b>bcad38e1</b></span>
     <span>λ <b>0.78, 0.92, 1.064 µm</b></span>
     <span>Zemax <b>OpticStudio 22.2.1</b> (file)</span>
     <span>EPD <b>5.5 mm</b></span>
@@ -106,7 +106,7 @@
 <section id="verdict-raycrafter">
   <h2>RayCrafter against Zemax</h2>
   <div class="callout warn"><strong class="h">This is RayCrafter's development branch</strong>
-  <p>Tested at commit <a href="https://github.com/raycrafter-optical-design/raycrafter/commit/2109e068d24f116c99bbb141170997ed586b2154">2109e068</a> of <code>dev</code>, not the release on PyPI.</p></div>
+  <p>Tested at commit <a href="https://github.com/raycrafter-optical-design/raycrafter/commit/bcad38e18285c289b55d404b302afeab8c8e466e">bcad38e1</a> of <code>dev</code>, not the release on PyPI.</p></div>
 
   <p>The rows below are on a system with a flat image.</p>
   <div class="tally"><div><b style="color:var(--ok)">12</b><span>matching</span></div><div><b style="color:var(--warn)">0</b><span>partial</span></div><div><b style="color:var(--bad)">0</b><span>failing</span></div></div>

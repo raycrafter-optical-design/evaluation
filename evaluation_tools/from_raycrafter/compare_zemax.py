@@ -301,9 +301,26 @@ def pair_glass_indices(
 def glass_indices(bench: Bench, project: dict, system: dict) -> list[dict[str, Any]]:
     """The index of every glass at Zemax's primary wavelength: RayCrafter's and Zemax's."""
     wavelength_um = primary_wavelength_um(system)
-    surfaces = build_optic(bench.state()).surfaces.surfaces[1:-1]  # not object or image
+    optic_surfaces = build_optic(bench.state()).surfaces.surfaces
+    surfaces = optic_surfaces[1:-1]  # not object or image
     indices = [float(np.ravel(each.material_post.n(wavelength_um))[0]) for each in surfaces]
-    return pair_glass_indices(indices, project, system)
+    object_index = float(np.ravel(optic_surfaces[0].material_post.n(wavelength_um))[0])
+    return object_medium_row(system, object_index) + pair_glass_indices(indices, project, system)
+
+
+def object_medium_row(system: dict, raycrafter_index: float) -> list[dict[str, Any]]:
+    """The object's medium (Zemax's glass on surface 0) as a row beside RayCrafter's; empty if
+    Zemax has none (an object in air). Its index is part of what a design in water or oil tests."""
+    material = system["surfaces"][0]["material"]
+    if not material:
+        return []
+    return [
+        {
+            "glass": f"{material} (object medium)",
+            "zemax": system["surfaces"][0]["index"],
+            "raycrafter": raycrafter_index,
+        }
+    ]
 
 
 # ------------------------------------------------------------------ one design ---
@@ -369,13 +386,22 @@ def light_share(bench: Bench, index: int, traced: dict[str, np.ndarray]) -> dict
     state = bench.state()
     angle_deg = abs(chief_ray_angle_deg(state, state.fields[index]))
     # An angle of exactly 0 is not accepted as a range to swing the field over.
-    swung = bench.vignetting(index, max_angle_deg=max(angle_deg, 1e-6), points=2)
+    zemax_bounds = {
+        "estimate": zemax_share.estimate,
+        "low": zemax_share.low,
+        "high": zemax_share.high,
+    }
+    try:
+        swung = bench.vignetting(index, max_angle_deg=max(angle_deg, 1e-6), points=2)
+    except AssertionError as error:
+        # RayCrafter's vignetting fails with the evaluation plane in front of the stop (raycrafter
+        # #263): recorded as declined, not hidden, and not asked of the rows that need a number.
+        return {
+            "zemax_share": zemax_bounds,
+            "raycrafter_vignetting_declined": f"Bench.vignetting raised {type(error).__name__}",
+        }
     return {
-        "zemax_share": {
-            "estimate": zemax_share.estimate,
-            "low": zemax_share.low,
-            "high": zemax_share.high,
-        },
+        "zemax_share": zemax_bounds,
         "raycrafter_vignetting_share": float(swung.transmitted[-1]),
     }
 

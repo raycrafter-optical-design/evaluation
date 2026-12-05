@@ -450,3 +450,44 @@ def test_zemax_s_two_systems_are_set_side_by_side_without_a_verdict():
     (found,) = section.evaluation_plane_rows(entry)
     assert found["result"] is None
     assert "0.0038 and 0.0052" in found["note"] and "0.0014" in found["note"]
+
+
+def test_the_whole_system_wavefront_strehl_and_mtf_are_shown_but_not_scored():
+    # Zemax's Wavefront Map, FFT PSF and FFT MTF at a surface that is not the image leave out the
+    # defocus to the paraxial focus (review of round 12): those rows have no verdict, however far
+    # apart (here evaluation_plane_stop_behind on axis); the RMS spot keeps its verdict.
+    field = {
+        "field": 0.0,
+        "rms_spot_mm": {"zemax": 0.0025179, "raycrafter": 0.0025179},
+        "rms_wavefront_waves_through": {"zemax": 0.0044, "raycrafter": 0.0294},
+        "strehl": {"zemax": 0.9992, "raycrafter": 0.9662},
+        "mtf": {"not_run": "no table"},
+        "all_wavelengths_mtf": {"not_run": "no table"},
+    }
+    results = {"fields": [field], "afocal": False, "field_unit": "deg"}
+    rows = {each["label"]: each for each in section.whole_design_rows(results, "deg")}
+    assert rows["RMS spot radius, every field"]["result"] == "match"
+    for label in (
+        "RMS wavefront (Wavefront Map), every field",
+        "Strehl ratio, every field (Zemax's FFT PSF peak)",
+    ):
+        assert rows[label]["result"] is None
+        assert rows[label]["difference"] == "not comparable"
+        assert (
+            "paraxial focus" in rows[label]["note"] and "Largest difference" in rows[label]["note"]
+        )
+    cutoff = {"label": "MTF (one wavelength), cutoff frequency, every field", "result": "match"}
+    assert section.not_comparable(cutoff) == cutoff  # the cone, not the defocus
+
+
+def test_a_failed_vignetting_analysis_is_a_row_without_a_verdict():
+    from evaluation_tools.pages import raycrafter_page as page
+
+    fields = [
+        {"field": 0.0, "light_through": {"raycrafter_vignetting_declined": "raised X"}},
+        {"field": 0.25, "light_through": {"raycrafter_vignetting_declined": "raised X"}},
+    ]
+    (found,) = page.vignetting_declined_rows(fields)
+    assert found["result"] is None and "raycrafter #263" in found["note"]
+    assert page.light_through_rows(fields) == [found]  # not a KeyError
+    assert page.vignetting_declined_rows([{"field": 0.0, "light_through": {}}]) == []
