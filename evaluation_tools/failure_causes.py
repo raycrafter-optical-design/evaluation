@@ -74,7 +74,7 @@ CAUSES: dict[str, tuple[str, str]] = {
 # wins, in this order. Each is a phrase the notes already use for that cause.
 TEXT_RULES: list[tuple[str, str]] = [
     (DISAGREES, r"Zemax against itself|differ by (?:more than|up to)|pupil mapping|no trusted"),
-    (BLACKBOX, r"black-box|blackbox|surrogate|vendor's file"),
+    (BLACKBOX, r"black[- ]?box|surrogate|vendor's file"),
     (
         DEFINITION,
         r"different meaning|Working F/#|Image Space F/#|its own way|paraxial pupils|"

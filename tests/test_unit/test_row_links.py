@@ -67,3 +67,13 @@ def test_every_verdict_row_of_a_built_page_links_to_an_anchor_on_it(path):
         assert link[1] in ids, f"{match[1][:60]} links to #{link[1]}, which the page lacks"
     for target in re.findall(r'<a class="row-link" href="#([^"]+)"', page):
         assert target in ids
+
+
+def test_a_raycrafter_row_with_no_plot_links_to_raycrafters_table_not_optilands():
+    from evaluation_tools.pages.row_links import candidates
+
+    for label in ("Seidel coefficients", "Focal length and f-number"):
+        raycrafter = candidates(label, "raycrafter")
+        optiland = candidates(label, "optiland")
+        assert raycrafter.index("verdict-raycrafter") < raycrafter.index("verdict-optiland")
+        assert optiland.index("verdict-optiland") < optiland.index("verdict-raycrafter")

@@ -10,6 +10,7 @@
 <pre>export UV_PROJECT_ENVIRONMENT=~/uv_venvs/evaluation_mac
 # the surrogate, blackbox_files/surrogates_range/LSM54-850.json, is not in git (vendor data)
 uv run python -m evaluation_tools.blackbox.compare_zemax designs/blackbox/LSM54-850-in-system
+uv run python -m evaluation_tools.blackbox.raycrafter_comparison designs/blackbox/LSM54-850-in-system   # RayCrafter, from parts
 uv run python -m evaluation_tools.build_summary                    # regenerates all HTML</pre>
   <p>Zemax was run on the vendor's archive (<a href="https://www.thorlabs.com/item/LSM54-850">vendor page</a>; kept in the git-ignored <code>designs/blackbox/LSM54-850/vendor/</code>) by <code>make_zemax_reference.py</code>, with the lenses inserted. <code>pages/blackbox_page.py</code> writes this page. Generated $GENERATED.</p>
 </section>

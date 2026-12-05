@@ -195,6 +195,10 @@ def raycrafter_refusal_rows(sweep: dict) -> list[dict]:
         rows.append(failed("Wavefront, PSF and Strehl", "none", sweep["wavefront_unavailable"]))
     if "field_curvature_unavailable" in sweep:
         rows.append(failed("Field curvature", "none", sweep["field_curvature_unavailable"]))
+    if sweep.get(
+        "seidel_unavailable"
+    ):  # a black box: Zemax prints a table, RayCrafter says why not
+        rows.append(failed("Seidel coefficients", "none", sweep["seidel_unavailable"]))
     return rows
 
 

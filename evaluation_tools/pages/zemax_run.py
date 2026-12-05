@@ -64,8 +64,9 @@ ZEMAX_COUNTS_STOPPED_RAYS_GENERAL = (
 )
 ZEMAX_COUNTS_STOPPED_RAYS = (
     "Zemax's RMS operand counts the rays its apertures stop as well; RayCrafter's counts only "
-    "the light that gets through (evaluation #72). From {first:.4g} deg, where rays are first stopped (found "
-    "by {found_by}), the scan is left out and {fields} are compared with Zemax's own {quantity}"
+    "the light that gets through (evaluation #72)."
+    f"{DETAIL_MARK}From {{first:.4g}} deg, where rays are first stopped (found by {{found_by}}), the "
+    "scan is left out and {fields} are compared with Zemax's own {quantity}"
 )
 SCAN_CUT_WITHOUT_FIELDS = (
     "Zemax's RMS operand counts the rays its apertures stop as well; RayCrafter's counts only "

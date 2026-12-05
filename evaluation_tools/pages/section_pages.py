@@ -45,10 +45,10 @@ SECTION_LEDES = {
     ),
     BLACKBOX_KIND: (
         "A vendor's black-box lens, which only Zemax can trace, compared through a surrogate "
-        "fitted to rays through it. The counts are of the surrogate in Optiland, so they include "
-        "Optiland's own failings (such as its paraxial trace) as well as the surrogate's; "
-        "RayCrafter is not compared yet. The page has one sub-section for each black box, with "
-        "its designs under it."
+        "fitted to rays through it. RayCrafter builds each design from its surrogate parts; the "
+        "Surrogate counts are of the same surrogate in Optiland, so they include Optiland's own "
+        "failings (such as its paraxial trace). One sub-section for each black box, with its "
+        "designs under it."
     ),
 }
 
@@ -87,7 +87,14 @@ def tile_counts(kind: str, entries: list[dict]) -> list[tuple[str, dict[str, int
         return lines
     if kind == FROM_RAYCRAFTER:
         return [("RayCrafter", sum_counts(entries, "raycrafter_counts"))] if entries else []
-    return [("Surrogate", sum_counts(entries, "counts"))] if entries else []
+    if not entries:
+        return []
+    lines = (
+        [("RayCrafter", sum_counts(entries, "raycrafter_counts"))]
+        if any("raycrafter_counts" in entry for entry in entries)
+        else []
+    )
+    return lines + [("Surrogate", sum_counts(entries, "counts"))]
 
 
 def tile_note(kind: str, members: list[dict]) -> str:
@@ -104,7 +111,9 @@ def tile_note(kind: str, members: list[dict]) -> str:
     waiting = sum(1 for entry in members if "counts" not in entry)
     suffix = f"; {waiting} awaiting a Zemax run" if waiting else ""
     plural = "es" if boxes != 1 else ""
-    return f"{boxes} black box{plural}, tested through a surrogate in Optiland{suffix}."
+    return (
+        f"{boxes} black box{plural}, tested through a surrogate in RayCrafter and Optiland{suffix}."
+    )
 
 
 def tile_html(kind: str, entries: list[dict], root_prefix: str = "") -> str:
