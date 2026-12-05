@@ -369,13 +369,22 @@ def light_share(bench: Bench, index: int, traced: dict[str, np.ndarray]) -> dict
     state = bench.state()
     angle_deg = abs(chief_ray_angle_deg(state, state.fields[index]))
     # An angle of exactly 0 is not accepted as a range to swing the field over.
-    swung = bench.vignetting(index, max_angle_deg=max(angle_deg, 1e-6), points=2)
+    zemax_bounds = {
+        "estimate": zemax_share.estimate,
+        "low": zemax_share.low,
+        "high": zemax_share.high,
+    }
+    try:
+        swung = bench.vignetting(index, max_angle_deg=max(angle_deg, 1e-6), points=2)
+    except AssertionError as error:
+        # RayCrafter's vignetting fails with the evaluation plane in front of the stop (raycrafter
+        # #263): recorded as declined, not hidden, and not asked of the rows that need a number.
+        return {
+            "zemax_share": zemax_bounds,
+            "raycrafter_vignetting_declined": f"Bench.vignetting raised {type(error).__name__}",
+        }
     return {
-        "zemax_share": {
-            "estimate": zemax_share.estimate,
-            "low": zemax_share.low,
-            "high": zemax_share.high,
-        },
+        "zemax_share": zemax_bounds,
         "raycrafter_vignetting_share": float(swung.transmitted[-1]),
     }
 
