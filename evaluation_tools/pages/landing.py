@@ -107,7 +107,8 @@ def glance_row_html(entry: dict) -> str:
     title = html.escape(entry["design"]["title"])
     summary = html.escape(entry["design"]["summary"])
     if entry["kind"] == FROM_RAYCRAFTER and "raycrafter_counts" not in entry:
-        counts = '<span class="src">Zemax not run yet.</span>'
+        waiting = "Awaiting a Zemax run of the new export." if entry.get("new_export") else ""
+        counts = f'<span class="src">{waiting or "Zemax not run yet."}</span>'
         link = f"<b>{title}</b>"
     else:
         counts = ""

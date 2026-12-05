@@ -40,9 +40,11 @@ def set_setting(settings: Any, name: str, value: Any) -> None:
     elif name == "Wavelength":
         current.UseAllWavelengths() if value == "all" else current.SetWavelengthNumber(value)
     elif name == "Surface" and hasattr(current, "SetSurfaceNumber"):
-        current.SetSurfaceNumber(
-            value
-        )  # the Footprint Diagram's surface is an object, not a number
+        current.SetSurfaceNumber(value)  # an IAS_Surface object, not a number
+        if hasattr(current, "GetSurfaceNumber") and current.GetSurfaceNumber() != value:
+            raise RuntimeError(
+                f"the analysis's surface is {current.GetSurfaceNumber()}, not {value}"
+            )
     elif isinstance(value, str):
         setattr(settings, name, getattr(type(current), value))
     else:

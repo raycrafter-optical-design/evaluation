@@ -100,7 +100,8 @@ def make_run(tmp_path: Path, plane_mm: float, system: str = EVALUATION_PLANE) ->
                 "exit_pupil_position_mm": -1.0,
             }
         )
-        rays += [{"field": number, **ray} for ray in traced]
+        label = {"field": number, "field_x_deg": 0.0, "field_y_deg": angle}
+        rays += [{**label, **ray} for ray in traced]
     write_rows(output / system / "fields.csv", numbers)
     write_rows(output / system / "rays_at_image.csv", rays)
     return design

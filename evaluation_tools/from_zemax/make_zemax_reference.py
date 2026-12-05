@@ -790,15 +790,15 @@ def do_paraxial_opd_mode_0(run: Run, source: Path, name: str) -> None:
 
 
 def do_evaluation_plane(run: Run, source: Path, name: str) -> None:
-    """The exported file with a dummy surface at the evaluation plane made the image: every
-    surface behind it is deleted and Afocal Image Space set as the settings say; saved as
+    """The exported file with its image moved to the evaluation plane (a dummy surface put there,
+    every surface between it and the image deleted, ``cut_off_at``) and Afocal Image Space set as
+    the settings say; saved as
     ``system.zmx``, and everything done for ``as_exported`` is done again (raycrafter #245).
     ``evaluation_plane.json`` says where the plane is."""
     LOG.info("==== %s", name)
     open_design(run, source)
     plan = run.settings["evaluation_plane"]
-    surface = insert_plane_surface(run, plan)
-    cut_off_at(run, surface)
+    surface = cut_off_at(run, insert_plane_surface(run, plan))
     set_afocal(run, plan)
     run.oss.update_status()
     run.oss.save_as(run.path(f"{name}/system.zmx").resolve())

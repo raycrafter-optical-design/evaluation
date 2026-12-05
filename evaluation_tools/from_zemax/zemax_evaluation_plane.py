@@ -18,9 +18,11 @@ from the project and a test checks the settings against it. Both systems start t
 dummy surface is inserted in the gap (``insert_plane_surface``), scripted, never by hand.
 
 ``as_exported_evaluation_plane``
-    Every surface behind the dummy one is deleted, so that it is the image surface, and everything
-    done for ``as_exported`` is done again (``cut_off_at``). It is only possible where the stop is
-    in front of the plane: the stop is deleted otherwise.
+    Every surface between the dummy one and the image is deleted and the dummy's thickness set to
+    0, so that the image surface (made flat) is at the plane, and everything done for
+    ``as_exported`` is done again (``cut_off_at``). The image surface itself is kept: OpticStudio
+    always has one, so it is never asked to delete it. Only possible where the stop is in front
+    of the plane: the stop is deleted otherwise.
 ``as_exported_evaluation_plane_whole_design``
     The whole system is kept, with the dummy surface in it, and the analyses are taken there:
     rays traced to the surface (``rays_at_image.csv``, so the same readers do), and the
@@ -82,8 +84,17 @@ def split_gap(gap_mm: float, distance_mm: float) -> tuple[float, float]:
 
 
 def global_z_mm(run: Run, surface: int) -> float:
-    """The global z of a surface (the third of ``GetGlobalMatrix``'s position terms)."""
-    return float(list(run.oss.LDE.GetGlobalMatrix(surface))[12])
+    """The global z of a surface (the third of ``GetGlobalMatrix``'s position terms).
+
+    Raises
+    ------
+    RuntimeError
+        If Zemax says it could not work the matrix out.
+    """
+    matrix = list(run.oss.LDE.GetGlobalMatrix(surface))  # success, 9 rotation terms, x, y, z
+    if not matrix[0]:
+        raise RuntimeError(f"Zemax gives no global matrix for surface {surface}")
+    return float(matrix[12])
 
 
 def insert_plane_surface(run: Run, plan: dict[str, Any]) -> int:
@@ -110,14 +121,18 @@ def insert_plane_surface(run: Run, plan: dict[str, Any]) -> int:
         raise RuntimeError(f"surface {after} is followed by {previous.Material}, not air")
     in_front, behind = split_gap(float(previous.Thickness), float(plan["distance_mm"]))
     placed_after = global_z_mm(run, after)
+    next_z = global_z_mm(run, after + 1)
     new = lde.InsertNewSurfaceAt(after + 1)
     new.Comment = PLANE_COMMENT
     new.Thickness = behind
     lde.GetSurfaceAt(after).Thickness = in_front
     run.oss.update_status()
     found = global_z_mm(run, after + 1) - placed_after
-    if abs(found - plan["distance_mm"]) > POSITION_TOLERANCE_MM:
+    if abs(found - in_front) > POSITION_TOLERANCE_MM:
         raise RuntimeError(f"the plane is {found} mm behind surface {after}, not {in_front} mm")
+    moved = global_z_mm(run, after + 2) - next_z
+    if abs(moved) > POSITION_TOLERANCE_MM:
+        raise RuntimeError(f"inserting the plane moved the surface behind it by {moved} mm")
     return after + 1
 
 
@@ -129,23 +144,48 @@ def set_afocal(run: Run, plan: dict[str, Any]) -> None:
         raise RuntimeError(f"Afocal Image Space was not set to {wanted}")
 
 
-def cut_off_at(run: Run, surface: int) -> None:
-    """Delete every surface behind ``surface``, so that it is the image surface.
+def cut_off_at(run: Run, surface: int) -> int:
+    """Make the image surface lie at ``surface``: every surface between the two is deleted, the
+    thickness of ``surface`` set to 0, and the image made flat. The image surface is never asked
+    to be deleted (OpticStudio always keeps one).
+
+    Returns
+    -------
+    int
+        The image surface's number (``surface + 1``).
 
     Raises
     ------
     RuntimeError
-        If the stop is not in front of ``surface`` (cutting there would delete it), or the surface
-        is not the last one afterwards.
+        If the stop is not in front of ``surface`` (cutting there would delete it), the image
+        surface has an aperture (it would clip the beam at the plane), or the image is not where
+        the plane is afterwards.
     """
     lde = run.oss.LDE
     if lde.StopSurface >= surface:
         raise RuntimeError(f"the stop (surface {lde.StopSurface}) is not in front of the plane")
-    last = lde.NumberOfSurfaces - 1
-    if last > surface:
-        lde.RemoveSurfacesAt(surface + 1, last - surface)
-    if lde.NumberOfSurfaces - 1 != surface:
-        raise RuntimeError(f"the plane is surface {surface}, but the image is still {last}")
+    plane_z = global_z_mm(run, surface)
+    between = lde.NumberOfSurfaces - 2 - surface  # surfaces after the plane, not the image
+    if between > 0:
+        removed = lde.RemoveSurfacesAt(surface + 1, between)
+        if removed != between:
+            raise RuntimeError(
+                f"Zemax removed {removed} of the {between} surfaces behind the plane"
+            )
+    image_number = lde.NumberOfSurfaces - 1
+    if image_number != surface + 1:
+        raise RuntimeError(f"the image is surface {image_number}, not {surface + 1}")
+    lde.GetSurfaceAt(surface).Thickness = 0.0
+    image = lde.GetSurfaceAt(image_number)
+    image.Radius = float("inf")
+    aperture = str(image.ApertureData.CurrentType)
+    if aperture != "None":
+        raise RuntimeError(f"the image surface has an aperture ({aperture}): it would clip")
+    run.oss.update_status()
+    found = global_z_mm(run, image_number) - plane_z
+    if abs(found) > POSITION_TOLERANCE_MM or abs(image.Radius) < 1e9:
+        raise RuntimeError(f"the image is {found} mm from the plane, radius {image.Radius}")
+    return image_number
 
 
 def trace_plane_rays(

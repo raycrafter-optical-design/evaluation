@@ -442,7 +442,7 @@ def print_evaluation_plane_plan(name: str, settings: dict[str, Any]) -> None:
         f"(z = {plane['z_mm']:.4f} mm)"
     )
     if name == EVALUATION_PLANE:
-        print(f"    {where}, every surface behind it deleted, so that it is the image: ", end="")
+        print(f"    {where}, the image moved to it (the surfaces between deleted): ", end="")
         print("everything done for as_exported")
     else:
         print(f"    {where}, the whole system kept; rays traced to it, and ", end="")

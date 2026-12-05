@@ -1218,7 +1218,8 @@ def build_design(design_dir: Path, write: bool = True) -> dict:
     entry = {"design": design, "dir_name": design_dir.name}
     path = design_dir / "raycrafter_analysis" / "zemax_comparison.json"
     if not path.exists():
-        return entry
+        # an older export was run, and moved to superseded/ when RayCrafter wrote a new one
+        return entry | {"new_export": (design_dir / "superseded").is_dir()}
     results = load_json(path)
     rows = zemax_spread.annotate_rows(verdict_rows(results), zemax_spread.summarise(results))
     scored = [row for row in rows if row["result"]]

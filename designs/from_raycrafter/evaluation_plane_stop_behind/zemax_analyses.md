@@ -34,9 +34,11 @@ from the rays. Zemax's field curvature, distortion, Spot Diagram, fans and Huyge
 
 ## Look at first
 
-Whether the wavefront and FFT PSF at a surface in front of the stop are meaningful to Zemax (its
-reference sphere is taken at the exit pupil of the whole system). If its RMS wavefront at the plane
-is far from RayCrafter's, check the Wavefront Map's reference first.
+Whether the wavefront and FFT PSF at a surface in front of the stop are meaningful to Zemax (where
+it centres its reference sphere at a surface that is not the image is not documented; 4f_scan_system
+checks it). If its RMS wavefront at the plane is far from RayCrafter's, check the Wavefront Map's
+reference first. The stop behind the plane shows most in the MTF: aimed as a cut-off design would
+be (the 8 mm beam), the cone at the plane is two thirds as wide as the stopped one, and so is its MTF cutoff.
 
 ## Tolerances
 

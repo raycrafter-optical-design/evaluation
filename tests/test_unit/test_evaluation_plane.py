@@ -17,6 +17,7 @@ from evaluation_tools.from_raycrafter.spot_convergence import fine_rms_spot
 from evaluation_tools.from_zemax import make_zemax_reference as reference
 from evaluation_tools.from_zemax import zemax_evaluation_plane as plane_step
 from evaluation_tools.from_zemax import zemax_settings
+from evaluation_tools.from_zemax import zemax_windows as windows
 from evaluation_tools.pages import evaluation_plane_section as section
 
 sys.path.insert(0, str(Path(__file__).parent))
@@ -37,6 +38,8 @@ PLAN = {
 class FakeRow:
     def __init__(self, thickness: float, material: str = "") -> None:
         self.Thickness, self.Material, self.Comment = thickness, material, ""
+        self.Radius = -50.0  # a curved image is made flat at the plane
+        self.ApertureData = SimpleNamespace(CurrentType="None")
 
 
 class FakeLDE:
@@ -58,8 +61,10 @@ class FakeLDE:
         return self.rows[number]
 
     def RemoveSurfacesAt(self, number: int, count: int) -> int:
-        del self.rows[number : number + count]
-        return count
+        # OpticStudio always keeps its object and image surfaces
+        end = min(number + count, len(self.rows) - 1)
+        del self.rows[number:end]
+        return max(end - number, 0)
 
     def GetGlobalMatrix(self, number: int) -> tuple:
         z = sum(row.Thickness for row in self.rows[1:number])
@@ -114,13 +119,38 @@ def test_the_plan_must_say_where_and_what(tmp_path):
     plane_step.check_plan(PLAN)
 
 
-def test_cutting_off_deletes_everything_behind_the_plane_and_keeps_the_stop(tmp_path):
+def test_cutting_off_moves_the_image_to_the_plane_and_keeps_the_stop(tmp_path):
     lde = straight_lde()
     run = fake_run(lde, tmp_path)
     surface = plane_step.insert_plane_surface(run, {**PLAN, "after_surface": 3, "distance_mm": 30})
-    plane_step.cut_off_at(run, surface)
-    assert lde.NumberOfSurfaces - 1 == surface == 4
+    plane_z = lde.GetGlobalMatrix(surface)[12]
+    image = plane_step.cut_off_at(run, surface)
+    assert (surface, image, lde.NumberOfSurfaces - 1) == (4, 5, 5)
+    assert lde.GetGlobalMatrix(image)[12] == plane_z
+    assert lde.rows[image].Radius == float("inf")
     assert lde.StopSurface == 1
+
+
+def test_an_image_aperture_at_the_plane_is_refused(tmp_path):
+    lde = straight_lde()
+    lde.rows[-1].ApertureData.CurrentType = "CircularAperture"
+    run = fake_run(lde, tmp_path)
+    surface = plane_step.insert_plane_surface(run, {**PLAN, "after_surface": 3, "distance_mm": 30})
+    with pytest.raises(RuntimeError, match="aperture"):
+        plane_step.cut_off_at(run, surface)
+
+
+def test_a_surface_setting_zemax_does_not_take_is_an_error():
+    class Surface:
+        def SetSurfaceNumber(self, number):  # refused: stays on the image
+            self.number = -1
+
+        def GetSurfaceNumber(self):
+            return self.number
+
+    settings = SimpleNamespace(Surface=Surface())
+    with pytest.raises(RuntimeError, match="not 5"):
+        windows.set_setting(settings, "Surface", 5)
 
 
 def test_a_stop_behind_the_plane_cannot_be_cut_off(tmp_path):
@@ -146,7 +176,7 @@ def stand_ins(monkeypatch, run, calls):
     monkeypatch.setattr(reference, "open_design", lambda *_: system)
     monkeypatch.setattr(reference, "read_system", lambda _: system)
     monkeypatch.setattr(reference, "insert_plane_surface", lambda *_: 4)
-    monkeypatch.setattr(reference, "cut_off_at", lambda *_: calls.append("cut"))
+    monkeypatch.setattr(reference, "cut_off_at", lambda *_: calls.append("cut") or 5)
     monkeypatch.setattr(reference, "set_afocal", lambda *_: calls.append("afocal"))
     monkeypatch.setattr(
         reference, "do_surfaces_and_fields", lambda run, name, system: calls.append(name)
@@ -168,7 +198,7 @@ def test_the_truncated_system_is_cut_saved_and_analysed_like_as_exported(tmp_pat
     folder = tmp_path / "as_exported_evaluation_plane"
     assert (folder / "system.zmx").exists()
     saved = json.loads((folder / "evaluation_plane.json").read_text())
-    assert saved["surface"] == 4 and saved["z_mm"] == PLAN["z_mm"]
+    assert saved["surface"] == 5 and saved["z_mm"] == PLAN["z_mm"]  # the image, at the plane
 
 
 def test_the_whole_system_is_kept_and_analysed_at_the_surface(tmp_path, monkeypatch):
@@ -398,3 +428,25 @@ def test_with_the_stop_behind_the_plane_the_rays_are_not_those_of_a_cut_off_desi
     assert aimed[0] < 0.005  # a few um: near diffraction-limited at the focus
     # aimed by the whole design (stop behind the plane) the spot is not that of the cut-off design
     assert abs(alone[0] - aimed[0]) > 0.2 * aimed[0]
+
+
+def test_the_whole_system_spot_is_summed_alike_in_both_programs(tmp_path):
+    design = fake.make_run(tmp_path, PLANE_4F, fake.EVALUATION_PLANE_WHOLE)
+    plan = comparison.plane_plan(design)
+    results = comparison.WholeDesignComparison(design, fake.EVALUATION_PLANE_WHOLE, plan).results()
+    for field in results["fields"]:
+        spot = field["rms_spot_mm"]
+        # the same rays summed the same way; RayCrafter's own (finer) sum is up to 4 % away here
+        assert spot["raycrafter"] == pytest.approx(spot["zemax"], rel=1e-9)
+        assert spot["raycrafter_own_spot"] == pytest.approx(spot["zemax"], rel=0.05)
+    rows = {each["label"]: each["result"] for each in section.system_rows(results, "whole_design")}
+    assert rows["RMS spot radius, every field"] == "match"
+    assert rows["Rays at the plane, ray by ray: position"] == "match"
+
+
+def test_zemax_s_two_systems_are_set_side_by_side_without_a_verdict():
+    pairs = [{"field": "field_+0_deg", "truncated": 0.0038, "whole_design": 0.0052}]
+    entry = {"plan": PLAN, "zemax_systems_against_each_other": pairs}
+    (found,) = section.evaluation_plane_rows(entry)
+    assert found["result"] is None
+    assert "0.0038 and 0.0052" in found["note"] and "0.0014" in found["note"]

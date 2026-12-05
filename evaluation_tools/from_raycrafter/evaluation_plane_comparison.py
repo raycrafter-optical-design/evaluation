@@ -7,7 +7,7 @@ at that plane are ``Bench`` with ``bench.evaluation_plane = z``; here they are c
 Zemax's, in two ways, each a system of the Zemax run:
 
 ``truncated`` (``as_exported_evaluation_plane``)
-    Zemax's image surface moved to the plane: every surface behind it deleted. Possible where
+    Zemax's image surface moved to the plane: every surface between deleted. Possible where
     the stop is in front of the plane. Everything the image-plane comparison does is done, with
     ``Comparison`` itself.
 ``whole_design`` (``as_exported_evaluation_plane_whole_design``)
@@ -31,9 +31,10 @@ from raycrafter.core.evaluation_plane import cut_off, evaluation_z
 from evaluation_tools.designs import load_json
 from evaluation_tools.from_raycrafter.blocked_rays import through
 from evaluation_tools.from_raycrafter.compare_zemax import Comparison, declined
+from evaluation_tools.from_raycrafter.spot_convergence import rms_spot_at_pupil_points
 from evaluation_tools.from_raycrafter.wavefront_map_fit import raycrafter_map_rms_waves
 from evaluation_tools.from_zemax import zemax_reference as zemax
-from evaluation_tools.from_zemax.compare_optiland import area_weighted_rms
+from evaluation_tools.from_zemax.compare_optiland import area_weighted_rms, hexapolar_weights
 from evaluation_tools.from_zemax.zemax_settings import (
     EVALUATION_PLANE,
     EVALUATION_PLANE_WHOLE,
@@ -141,9 +142,29 @@ class WholeDesignComparison(PlaneComparison):
 
     def one_field(self, index: int) -> dict[str, Any]:
         """As ``Comparison.one_field``, with the wavefront from Zemax's Wavefront Map and the
-        Strehl ratio from its FFT PSF, the two numbers it gives at the plane."""
+        Strehl ratio from its FFT PSF, the two numbers it gives at the plane.
+
+        Zemax's RMS spot here is a sum over its 331 traced rays, which is up to about 1 % from a
+        fine one (0.75 % at 0.25 deg on evaluation_plane_stop_behind). RayCrafter's is summed the
+        same way, of its rays launched at Zemax's pupil points with the same weights, so that
+        only the rays can differ; its own spot's RMS is kept beside it.
+        """
         entry = super().one_field(index)
         entry.pop("rms_wavefront_waves", None)
+        traced = self.rays[self.numbers[index]["field"]]
+        same_rays = rms_spot_at_pupil_points(
+            self.bench,
+            index,
+            traced["px"],
+            traced["py"],
+            hexapolar_weights(traced["px"], traced["py"]),
+            through(traced),
+        )
+        if "rms_spot_mm" in entry and same_rays["rms_mm"] is not None:
+            entry["rms_spot_mm"] |= {
+                "raycrafter": same_rays["rms_mm"],
+                "raycrafter_own_spot": entry["rms_spot_mm"]["raycrafter"],
+            }
         psf = self.bench.psf(index)
         path = self.details(index) / "wavefront_map_grid.csv"
         if path.exists() and np.isfinite(psf.rms_wavefront_waves):
@@ -202,4 +223,30 @@ def compare_evaluation_plane(design_dir: Path) -> dict[str, Any] | None:
             continue
         comparison_class = WholeDesignComparison if kind == "whole_design" else PlaneComparison
         result[kind] = comparison_class(design_dir, system, plan).results()
+    both = zemax_systems_against_each_other(design_dir)
+    if both:
+        result["zemax_systems_against_each_other"] = both
     return result
+
+
+def zemax_systems_against_each_other(design_dir: Path) -> list[dict[str, Any]]:
+    """Zemax's Wavefront Map RMS at each field in the two systems, where both were run.
+
+    The image moved to the plane has the reference sphere Zemax uses at an image; the whole
+    system has whatever it uses at a surface that is not the image. A reference sphere centred
+    elsewhere (or a plane) shows as a difference here, whatever RayCrafter gives.
+    """
+    folder = zemax.reference_folder(design_dir)
+    truncated, whole = folder / EVALUATION_PLANE, folder / EVALUATION_PLANE_WHOLE
+    found = []
+    for field in sorted(path.name for path in truncated.glob("field_*") if path.is_dir()):
+        paths = [each / field / "wavefront_map_grid.csv" for each in (truncated, whole)]
+        if all(path.exists() for path in paths):
+            found.append(
+                {
+                    "field": field,
+                    "truncated": zemax.wavefront_map_rms_waves(paths[0]),
+                    "whole_design": zemax.wavefront_map_rms_waves(paths[1]),
+                }
+            )
+    return found

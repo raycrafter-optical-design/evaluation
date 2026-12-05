@@ -53,6 +53,8 @@ def evaluation_plane_rows(entry: dict | None) -> list[dict]:
         rows += [
             {**each, "label": f"{prefix}: {each['label']}"} for each in system_rows(system, kind)
         ]
+    if entry.get("zemax_systems_against_each_other"):
+        rows.append(zemax_systems_row(entry["zemax_systems_against_each_other"]))
     if "truncated" not in entry and any(kind in entry for kind in PREFIX):
         rows.append(
             not_given(
@@ -65,6 +67,19 @@ def evaluation_plane_rows(entry: dict | None) -> list[dict]:
             )
         )
     return rows
+
+
+def zemax_systems_row(pairs: list[dict]) -> dict:
+    """Zemax's two systems against each other: the check on its reference sphere at a surface
+    that is not the image. Not RayCrafter's, so not scored."""
+    worst = max(abs(pair["truncated"] - pair["whole_design"]) for pair in pairs)
+    listed = "; ".join(f"{pair['truncated']:.4f} and {pair['whole_design']:.4f}" for pair in pairs)
+    return not_given(
+        "Evaluation plane: Zemax's two systems against each other (Wavefront Map RMS)",
+        f"Image moved to the plane and whole system, by field: {listed} waves; largest "
+        f"difference {worst:.2g} waves. Beyond about 0.001 waves, Zemax's reference at a surface "
+        "that is not the image is suspect, and the whole-system rows with it",
+    )
 
 
 def system_rows(results: dict, kind: str) -> list[dict]:
@@ -106,8 +121,8 @@ def whole_design_rows(results: dict, unit: str) -> list[dict]:
             [entry["rms_spot_mm"]["raycrafter"] for entry in fields],
             [entry["rms_spot_mm"]["zemax"] for entry in fields],
             with_detail(
-                "Zemax's rays traced to the plane, weighted by the pupil area each stands for, "
-                "against RayCrafter's spot diagram",
+                "Zemax's rays traced to the plane, each weighted by the pupil area it stands "
+                "for, against RayCrafter's rays launched at the same pupil points, summed alike",
                 WHOLE_DESIGN_LIMITS,
             ),
         )
