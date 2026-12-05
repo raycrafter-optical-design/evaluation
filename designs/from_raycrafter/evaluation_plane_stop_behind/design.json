@@ -1,1 +1,19 @@
-{"name":"evaluation_plane_stop_behind","raycrafter_project":"evaluation_plane_stop_behind.raycrafter"}
+{
+ "name": "evaluation_plane_stop_behind",
+ "group": "stops_clipping",
+ "title": "Evaluation plane with the stop behind it",
+ "summary": "A Thorlabs AC254-200-A focuses a 0.55 um beam to a point at z = 250.3 mm; a 3 mm iris (the stop) sits behind that focus at z = 300 mm, and an AC254-080-A follows. Fields 0 and 0.25 degrees. RayCrafter's evaluation plane is at the focus, in front of the stop.",
+ "tests": "RayCrafter's evaluation plane with the stop behind the plane (raycrafter #245): RayCrafter aims the beam by the whole design, so the iris still sets the pupil. Zemax is run with the whole system and a dummy surface at the plane; it cannot be cut off there without losing the stop.",
+ "raycrafter_issues": [
+  245
+ ],
+ "raycrafter_project": "evaluation_plane_stop_behind.raycrafter",
+ "zmx": "evaluation_plane_stop_behind.zmx",
+ "wavelengths_um": [
+  0.55
+ ],
+ "export_leaves_out": [
+  "- the evaluation plane (the export does not carry it; `zemax_analyses.json` says where it is)"
+ ],
+ "lede": "A real-lens layout for the evaluation plane with the stop behind it (raycrafter #245). Zemax has not been run on it yet, so there is no comparison and no page."
+}

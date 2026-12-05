@@ -498,7 +498,9 @@ def spot_rows(results: dict) -> list[dict]:
             tolerances.RAY_POSITION,
         )
     )
-    focus = [entry["through_focus"] for entry in clear if "zemax_mm" in entry["through_focus"]]
+    focus = [
+        entry["through_focus"] for entry in clear if "zemax_mm" in entry.get("through_focus", {})
+    ]
     if stopped and not clear:
         rows.append(not_given("RMS spot against focus", OPERANDS_IGNORE_APERTURES))
     if focus:
