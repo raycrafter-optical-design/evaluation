@@ -24,6 +24,7 @@ import re
 from typing import Any
 
 from evaluation_tools.pages import tolerances
+from evaluation_tools.pages.rows import join_notes
 from evaluation_tools.zemax_spread import band_position, strehl_numbers, strehl_spread
 
 MTF_LIMIT = tolerances.MTF.partial
@@ -185,24 +186,6 @@ def where_over_all(outside_by: float, limit: float) -> str:
     return band_position(outside_by, 0.0, 0.0, limit)["where"] if outside_by else "inside"
 
 
-def mtf_field_text(field: dict) -> str:
-    """One field's MTF numbers in a sentence: both Zemax values and RayCrafter's where the two
-    Zemax MTFs differ most, and where RayCrafter sits against the band."""
-    mtf = field["mtf"]
-    widest = mtf["at_widest"]
-    position = band_position(
-        widest["raycrafter"], widest["zemax_fft"], widest["zemax_huygens"], MTF_LIMIT
-    )
-    return (
-        f"{field['label']}: at {widest['frequency_per_mm']:.0f} cycles/mm, where Zemax's two MTFs "
-        f"differ most ({mtf['azimuth']}), Zemax FFT {widest['zemax_fft']:.3f}, Zemax Huygens "
-        f"{widest['zemax_huygens']:.3f} (they differ by {widest['gap']:.3f}, "
-        f"{widest['gap'] / MTF_LIMIT:.1f} times the fail limit), RayCrafter "
-        f"{widest['raycrafter']:.3f}: {position_text(position, MTF_LIMIT)}; over all frequencies "
-        f"RayCrafter is at most {mtf['outside_range']:.3f} outside the band"
-    )
-
-
 def strehl_position(field: dict) -> dict:
     """Where RayCrafter's Strehl ratio is against the band of Zemax's own numbers at a field."""
     numbers = list(strehl_numbers(field["strehl"]).values())
@@ -210,50 +193,28 @@ def strehl_position(field: dict) -> dict:
     return band_position(value, min(numbers), max(numbers), STREHL_LIMIT)
 
 
-def strehl_field_text(field: dict) -> str:
-    """One field's Strehl numbers in a sentence: each Zemax number, their spread, RayCrafter's
-    value and where it sits."""
-    entry = field["strehl"]
-    numbers = strehl_numbers(entry)
-    shown = ", ".join(f"{label} {value:.3f}" for label, value in numbers.items())
-    spread = strehl_spread(entry)
-    verdict = "more than" if spread > STREHL_LIMIT else "within"
-    raycrafter = entry.get("raycrafter")
-    ours = (
-        f"RayCrafter {raycrafter:.3f}: {position_text(strehl_position(field), STREHL_LIMIT)}"
-        if raycrafter is not None
-        else "RayCrafter gives none"
-    )
-    return (
-        f"{field['label']}: {shown} (they differ by {spread:.4f}, {verdict} the fail limit of "
-        f"{STREHL_LIMIT:g}), {ours}"
-    )
-
-
 def mtf_note(summary: dict) -> str:
-    """The sentence added to a one-wavelength MTF row's note."""
-    texts = "; ".join(mtf_field_text(field) for field in summary["mtf_over"])
+    """The sentence added to a one-wavelength MTF row's note (the numbers per field are in the
+    section "Zemax against itself")."""
+    widest = max(field["mtf"]["fft_vs_huygens"] for field in summary["mtf_over"])
     return (
-        f"Zemax's own FFT and Huygens MTFs differ by more than the fail limit ({MTF_LIMIT:g}) at "
-        f"{', '.join(f['label'] for f in summary['mtf_over'])}, so matching Zemax is a band, not "
-        f"a line ({SECTION_ID}). {texts}"
+        f"Zemax's own FFT and Huygens MTFs differ by up to {widest:.3f} (fail limit "
+        f"{MTF_LIMIT:g}), so matching Zemax is a band, not a line (see Zemax against itself)"
     )
 
 
 def strehl_note(summary: dict) -> str:
-    """The sentence added to a Strehl ratio row's note: every field's Zemax numbers."""
-    texts = "; ".join(strehl_field_text(field) for field in summary["strehl_fields"])
+    """The sentence added to a Strehl ratio row's note (the numbers per field are in the section
+    "Zemax against itself")."""
     if summary["strehl_over"]:
-        lead = (
+        return (
             f"Zemax's own Strehl numbers differ by more than the fail limit ({STREHL_LIMIT:g}) at "
-            f"{', '.join(f['label'] for f in summary['strehl_over'])}"
+            f"{', '.join(f['label'] for f in summary['strehl_over'])}: see Zemax against itself"
         )
-    else:
-        lead = (
-            "Zemax's own Strehl numbers agree with each other at every field (within the fail "
-            f"limit of {STREHL_LIMIT:g}), so a difference here is not Zemax's own spread"
-        )
-    return f"{lead}. {texts}"
+    return (
+        "Zemax's own Strehl numbers agree with each other at every field (within "
+        f"{STREHL_LIMIT:g}), so a difference here is not Zemax's own spread"
+    )
 
 
 WAVEFRONT_NOTE = (
@@ -261,8 +222,8 @@ WAVEFRONT_NOTE = (
     "Zemax spread to show for this row: it compares that one number with RayCrafter's"
 )
 POINTER_NOTE = (
-    "Zemax's FFT and Huygens MTFs are of one wavelength: the numbers against the band are in the "
-    "note of the one-wavelength row and in the section on Zemax against itself"
+    "Zemax's FFT and Huygens MTFs are of one wavelength: see the one-wavelength row and Zemax "
+    "against itself"
 )
 
 
@@ -282,7 +243,7 @@ def annotate_rows(rows: list[dict], summary: dict | None) -> list[dict]:
     annotated = []
     for entry in rows:
         label, extra = entry["label"], ""
-        if entry.get("result") != "match":
+        if entry.get("result") not in ("match", None):  # a row with no verdict has its own text
             if is_mtf_row(label) and summary["mtf_over"]:
                 extra = mtf_note(summary) if "one wavelength" in label else POINTER_NOTE
             elif is_strehl_row(label) and summary["strehl_fields"]:
@@ -290,9 +251,7 @@ def annotate_rows(rows: list[dict], summary: dict | None) -> list[dict]:
             elif is_wavefront_row(label):
                 extra = WAVEFRONT_NOTE
         if extra:
-            entry = entry | {
-                "note": ". ".join(part for part in (entry["note"].rstrip("."), extra) if part)
-            }
+            entry = entry | {"note": join_notes(entry["note"], extra)}
         annotated.append(entry)
     return annotated
 
@@ -394,12 +353,11 @@ def callout_html(summary: dict, quantities: list[str], rows: list[dict]) -> str:
             for f in _worst_fields(summary)
         )
         items.append(
-            f"<li><strong>MTF.</strong> Zemax's FFT MTF and its Huygens MTF differ by up to "
+            f"<li><strong>MTF.</strong> Zemax's FFT and Huygens MTFs differ by up to "
             f"<strong>{widest:.3f}</strong> (at {html.escape(field['label'])}), "
             f"<strong>{widest / MTF_LIMIT:.1f} times</strong> our fail limit of {MTF_LIMIT:g}. "
-            f"Taking every frequency, RayCrafter's MTF is {html.escape(position)}, the band "
-            f"being the range between Zemax's two curves. Plots with both Zemax curves, the "
-            f"band and RayCrafter's: {links or 'in the section below'}.</li>"
+            f"Over all frequencies RayCrafter's MTF is {html.escape(position)}. "
+            f"Plots: {links or 'in the section below'}.</li>"
         )
     strehl_rows = [r for r in rows if is_strehl_row(r["label"]) and r.get("result") != "match"]
     if summary["strehl_fields"] and (strehl_rows or "strehl" in quantities):
@@ -434,12 +392,11 @@ def callout_html(summary: dict, quantities: list[str], rows: list[dict]) -> str:
     return f"""
   <div class="callout warn" id="{CALLOUT_ID}"><strong class="h">Zemax disagrees with itself here,
   so "matching Zemax" is not well defined</strong>
-  <p>Zemax's own two methods (FFT and Huygens) disagree with each other by more than our fail
-  limit. The rows below keep their verdicts, each against one Zemax number. Where RayCrafter lies
-  inside the band between Zemax's two numbers it is no further from either than they are from
-  each other; where it lies outside, it is further from both than Zemax's own methods are from
-  each other. Each row's note and <a href="#{SECTION_ID}">Zemax against itself</a> give both
-  Zemax numbers, their difference and RayCrafter's value.</p>
+  <p>Zemax's FFT and Huygens methods differ by more than our fail limit, so a single Zemax
+  number is not the whole truth. The rows below keep their verdicts, each against one number.
+  Inside the band between the two, RayCrafter is no further from either than they are from each
+  other; outside it, it is further from both. The numbers are in
+  <a href="#{SECTION_ID}">Zemax against itself</a>.</p>
   <ul>{"".join(items)}</ul></div>
 """
 

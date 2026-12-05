@@ -109,6 +109,12 @@ Optiland problems and their reproductions, and `log.md` the decisions.
   `template.html` may quote numbers; re-check them when the analysis is re-run. Status chips (match / partial /
   fail) are computed by `build_summary.py` from `comparison.json` tolerances.
 - **Descriptive file names** in `optiland_analysis/`, and keep its README.md listing every file.
+- **Keep page text short.** A row note, box paragraph, lede, finding or caption is at most 3 or 4
+  short sentences and 400 visible characters: what is compared, the result (key numbers only) and
+  the cause in one sentence with an issue link. Derivations, secondary numbers and method go behind
+  `<!--more-->` in a design's prose (`pages/concise.py`) or `DETAIL_MARK` in a generated row note
+  (`pages/rows.py`), shown collapsed as "More detail"; the verdict, key numbers and cause stay
+  visible. `tests/test_unit/test_note_length.py` fails on a longer block.
 - **Generated HTML is committed.** After changing analysis output or the template, run
   `build_summary.py` and commit the result. CI does not build anything.
 - **Optiland** is pinned to the same minor version as RayCrafter. Local patches to Optiland live

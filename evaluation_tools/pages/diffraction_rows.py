@@ -37,7 +37,14 @@ from pathlib import Path
 from evaluation_tools.designs import REPO_ROOT
 from evaluation_tools.differences import largest, worst_absolute
 from evaluation_tools.pages import tolerances
-from evaluation_tools.pages.rows import failed, row, status_of
+from evaluation_tools.pages.concise import MORE_MARK
+from evaluation_tools.pages.rows import (
+    DETAIL_MARK,
+    failed,
+    join_notes,
+    row,
+    status_of,
+)
 
 ORDER = {"match": 0, "partial": 1, "fail": 2}
 ISSUE_MTF = "https://github.com/raycrafter-optical-design/evaluation/issues/86"
@@ -52,57 +59,62 @@ CUT_BEAM_TEST_PAGE = (
     "https://raycrafter-optical-design.github.io/evaluation/designs/from_raycrafter/"
     f"{CUT_BEAM_TEST_DESIGN}/HTML_summary/"
 )
+RAYCRAFTER_STREHL_NOTE = (
+    "RayCrafter's Strehl ratio on the pixel grid of Zemax's Huygens PSF"
+    f"{DETAIL_MARK}Read as Zemax reads its own (its largest pixel); Zemax's prints three "
+    "decimals."
+)
 HUYGENS_NOTE = (
-    "Against Zemax's Huygens MTF, not its FFT MTF, at {fields}: the FFT MTF takes the pupil "
-    "index as linear in the direction cosine, and Zemax's own rays at the image depart from "
-    f"that by {{residuals}} (more than {tolerances.PUPIL_MAPPING_UNEVEN:g}; a plane fit of L and "
-    "M on px, py, over half their range), while the Huygens MTF follows the rays' own "
-    "directions. It is not exact either: it gives every ray of its pupil grid the same "
-    "amplitude, so where the density of rays in direction cosine varies across the pupil it "
-    "weights the pupil by that density, where conservation of energy gives its square root "
-    f"(evaluation #86, {ISSUE_MTF}). The difference from the Huygens MTF there is "
-    "{differences}; from the FFT MTF, which is not scored there, {fft_differences}"
+    "Against Zemax's Huygens MTF, not its FFT MTF, at {fields}, where Zemax's own rays do not "
+    "follow the pupil mapping the FFT MTF assumes (evaluation #86). Difference from the "
+    "Huygens MTF {differences}"
+    f"{DETAIL_MARK}The FFT MTF takes the pupil index as linear in the direction cosine; Zemax's "
+    "rays depart from that by {residuals}, from a plane fit of L and M on px, py, over half "
+    f"their range (limit "
+    f"{tolerances.PUPIL_MAPPING_UNEVEN:g}). The Huygens MTF follows the rays' own directions, "
+    "but gives every ray the same amplitude, so it weights the pupil by the density of rays in "
+    "direction cosine where conservation of energy gives its square root, so it is itself "
+    "approximate. The difference from the FFT MTF, not scored there, is {fft_differences} "
+    "({issue})"
 )
 UNTRUSTED_HUYGENS_NOTE = (
-    "Zemax's Huygens MTF is not scored at {fields}: {reasons}. A Huygens MTF is the transform of "
-    "its PSF on a window of that size and has a value only every 1/window; the differences from "
-    "it there ({differences}) are shown, not judged, until a run with a finer grid "
-    "(evaluation #86)"
+    "Zemax's Huygens MTF is not scored at {fields} ({reasons}); the differences from it "
+    f"({{differences}}) are shown, not judged (evaluation #86)"
+    f"{DETAIL_MARK}A Huygens MTF is the transform of its PSF on a window of that size and has a "
+    "value only every 1/window; it is judged once Zemax is run with a finer grid"
 )
 OWN_DIFFERENCE_NOTE = (
-    "Zemax's own FFT and Huygens MTFs differ from each other by {differences} at {fields} "
-    "(largest of the two azimuths)"
+    f"{DETAIL_MARK}Zemax's own FFT and Huygens MTFs differ from each other by {{differences}} "
+    "at {fields} (largest of the two azimuths)"
 )
 UNEVEN_PUPIL_NOTE = (
-    "Partial, not Fail, at {fields}: Zemax's FFT MTF takes the pupil index as linear in the "
-    "direction cosine, and Zemax's own rays at the image depart from that by {residuals} (more "
-    f"than {tolerances.PUPIL_MAPPING_UNEVEN:g}; a plane fit of L and M on px, py, over half their "
-    "range). The difference from the FFT MTF there is {differences}. Zemax's Huygens MTF, which "
-    f"makes no such assumption, is the comparison to make (evaluation #86, {ISSUE_MTF}); it is "
-    "not available here as a trusted reference. Not a tolerance that grows with the departure: the difference "
-    "stays in the row"
+    "Partial, not Fail, at {fields}: Zemax's FFT MTF assumes a pupil mapping that Zemax's own "
+    "rays do not follow; difference from it {differences}, and no trusted Huygens MTF to use "
+    "instead (evaluation #86)"
+    f"{DETAIL_MARK}Departure of the rays from it: {{residuals}}, from a plane fit of L and M "
+    f"on px, py, over half their range (limit {tolerances.PUPIL_MAPPING_UNEVEN:g}). The "
+    "tolerance does not grow with the departure: the difference stays in the row ({issue})"
 )
 STREHL_FAILS_NOTE = (
-    "Fail, not Partial, at {fields}, although Zemax's pupil mapping is uneven there too "
-    "({residuals}): the Strehl ratio fails at the same field, so the wavefront itself differs and "
-    "Zemax's FFT method does not explain the MTF difference ({differences})"
+    "Fail, not Partial, at {fields}: Zemax's pupil mapping is uneven there ({residuals}) but "
+    "the Strehl ratio fails too, so the wavefront differs and the FFT method does not explain "
+    "the MTF difference ({differences})"
 )
 
 
 NOT_COMPARABLE_NOTE = (
-    "Not scored at {fields}: Zemax's FFT and Huygens MTFs weight the pupil differently, so neither "
-    "is a reference. The FFT MTF takes the pupil as evenly bright in direction cosine (a weight "
+    "Not scored at {fields}: Zemax's FFT and Huygens MTFs weight the pupil differently (they "
+    "differ by {apart_range}), so neither is a reference. RayCrafter lies between them or "
+    "within the fail limit of them (raycrafter #236)"
+    f"{DETAIL_MARK}RayCrafter is at most {{outside:.3f}} outside the band, and the Strehl ratio "
+    "there is not failing. The FFT MTF takes the pupil as evenly bright in direction cosine (a weight "
     "J^0, J being the area of direction-cosine space that a unit of the pupil goes to), the "
     "Huygens MTF gives every ray the same amplitude (J^-1), and conservation of energy gives "
-    "J^-1/2, which RayCrafter now follows (raycrafter #236); a correct RayCrafter lies between the "
-    "two. The rule: the two Zemax MTFs differ by more than {apart:g} (twice the fail limit, so "
-    "that a RayCrafter halfway between them is outside the limit of both) and the pupil's ray "
-    "density, from Zemax's own rays, varies by more than {spread:g} times (below that the "
-    "weighting cannot account for a gap of {apart:g}), RayCrafter lies between the two curves "
-    "or within the fail limit of them (outside that it is scored), and the field's Strehl ratio "
-    "does not fail (a wavefront that differs is scored: an error that kept RayCrafter's MTF "
-    "between two curves this far apart would show there). All three curves are in the MTF "
-    "plots. At each field: {fields_text}"
+    "J^-1/2, which RayCrafter follows. The rule: the two Zemax MTFs differ by more than "
+    "{apart:g} (twice the fail limit) and the pupil's ray density, from Zemax's own rays, "
+    "varies by more than {spread:g} times; RayCrafter lies between the two curves or within the "
+    "fail limit of them (else it is scored); and the field's Strehl ratio does not fail. At "
+    "each field: {fields_text}"
 )
 FIELD_NOT_COMPARABLE_TEXT = (
     "{field}: Zemax's FFT and Huygens MTFs differ by {apart:.3f}; ray density varies "
@@ -138,6 +150,12 @@ def cut_beam_test_text(designs_folder: Path = DESIGNS_FOLDER) -> str:
         f"({strehl['zemax_fft_psf_peak']:.3f}) stay where they are with one mirror: for that "
         "beam, RayCrafter's sum is the Huygens integral that Zemax's own Huygens PSF reproduces."
     )
+
+
+def _range(values: list[float]) -> str:
+    """The smallest and largest of the values to three decimals ("0.081 to 0.086"; one if alike)."""
+    low, high = f"{min(values):.3f}", f"{max(values):.3f}"
+    return low if low == high else f"{low} to {high}"
 
 
 def _numbers(entries: list[dict], key: str) -> str:
@@ -202,12 +220,14 @@ def mtf_row_by_field(label: str, per_field: list[dict], note: str = "") -> dict:
         residuals=_numbers(huygens_used, "residual"),
         differences=_numbers(huygens_used, "huygens_difference"),
         fft_differences=_numbers(huygens_used, "difference"),
+        issue=ISSUE_MTF,
     )
     explanations = [
         template.format(
             fields=", ".join(entry["field"] for entry in entries),
             residuals=_numbers(entries, "residual"),
             differences=_numbers(entries, "difference"),
+            issue=ISSUE_MTF,
         )
         for template, entries in ((UNEVEN_PUPIL_NOTE, softened), (STREHL_FAILS_NOTE, kept))
         if entries
@@ -233,7 +253,7 @@ def mtf_row_by_field(label: str, per_field: list[dict], note: str = "") -> dict:
             )
         )
     if explanations:
-        result["note"] = ". ".join(part for part in (note.rstrip("."), *explanations) if part)
+        result["note"] = join_notes(note, *explanations)
     return result
 
 
@@ -306,6 +326,8 @@ def mtf_rows_by_field(label: str, per_field: list[dict], note: str = "") -> list
                 "note": NOT_COMPARABLE_NOTE.format(
                     fields=", ".join(entry["field"] for entry in apart),
                     apart=tolerances.MTF_METHODS_APART,
+                    apart_range=_range([entry["fft_vs_huygens"] for entry in apart]),
+                    outside=max(entry["outside_range"] for entry in apart),
                     spread=tolerances.PUPIL_DENSITY_SPREAD,
                     fields_text=fields_text,
                 ),
@@ -398,7 +420,7 @@ def strehl_rows(
         )
         weighting = equal_amplitude_note(strehl_by_field, field_names, inconsistent)
         if verdict["result"] != "match" and weighting:
-            verdict["note"] = ". ".join(part for part in (note.rstrip("."), weighting) if part)
+            verdict["note"] = join_notes(note, weighting)
         rows.append(verdict)
     declined = [entry["declined"] for entry in strehl_by_field if "declined" in entry]
     if declined_fails and declined:
@@ -424,11 +446,10 @@ def strehl_rows(
                 "difference": "not comparable",
                 "tolerance": "",
                 "note": (
-                    "Zemax reports a positive exit pupil position, and its Huygens PSF is "
-                    "reproduced by RayCrafter's summed over the reference sphere of the opposite "
-                    "sign to the one of Zemax's own wavefront map; the whole explanation, with the "
-                    f"numbers, is in {section or 'the section below'}"
-                    f" ({ISSUE_STREHL}). {shown}"
+                    "Zemax's Huygens PSF is summed over the reference sphere of the opposite sign "
+                    "to its own wavefront map's (its exit pupil position is positive), and "
+                    "RayCrafter's reproduces it that way round. Not scored (evaluation #84)"
+                    f"{DETAIL_MARK}The numbers are in {section or 'the section below'}. {shown}"
                 ),
                 "result": None,
             }
@@ -439,10 +460,10 @@ def strehl_rows(
 # RayCrafter's PSF conserves energy (raycrafter #236); Zemax's Huygens PSF gives every ray the same
 # amplitude. The number with RayCrafter's rays weighted as Zemax's are is shown, never scored.
 EQUAL_AMPLITUDE_NOTE = (
-    "RayCrafter's PSF weights each ray by sqrt(J), J being how far its part of the pupil spreads "
-    "over direction cosine, so that energy is conserved (raycrafter #236); Zemax's Huygens PSF "
-    "gives every ray the same amplitude. With every ray at the same amplitude RayCrafter's "
-    "Strehl ratio is {fields}. The row scores RayCrafter as it is"
+    "RayCrafter's PSF conserves energy, Zemax's Huygens PSF does not (raycrafter #236); "
+    "weighted as Zemax's, the worst field would be {worst}"
+    f"{DETAIL_MARK}The row scores RayCrafter as it is. Strehl ratio with every ray at the same "
+    "amplitude: {fields}"
 )
 
 
@@ -452,19 +473,23 @@ def equal_amplitude_note(
     """The Strehl ratio RayCrafter gives with its rays weighted as Zemax's Huygens PSF weights
     them (``raycrafter_equal_amplitude``, from ``strehl_evidence.equal_amplitude_rays``), with its
     difference from Zemax's, at each scored field that is not a Match; empty if there is none."""
-    shown = []
+    shown, worst_gap, worst = [], -1.0, ""
     for i, entry in enumerate(strehl_by_field):
         equal = entry.get("raycrafter_equal_amplitude")
         if i in left_out or equal is None or "raycrafter" not in entry or "zemax" not in entry:
             continue
-        if status_of(abs(entry["raycrafter"] - entry["zemax"]), tolerances.STREHL) == "match":
+        as_it_is = abs(entry["raycrafter"] - entry["zemax"])
+        if status_of(as_it_is, tolerances.STREHL) == "match":
             continue
+        gap = abs(equal - entry["zemax"])
         shown.append(
-            f"{equal:.4f} at {field_names[i]} ({abs(equal - entry['zemax']):.4f} from Zemax's "
-            f"{entry['zemax']:.3f}, against {abs(entry['raycrafter'] - entry['zemax']):.4f} "
-            "as it is)"
+            f"{equal:.4f} at {field_names[i]} ({gap:.4f} from Zemax's {entry['zemax']:.3f}, "
+            f"against {as_it_is:.4f} as it is)"
         )
-    return EQUAL_AMPLITUDE_NOTE.format(fields="; ".join(shown)) if shown else ""
+        if as_it_is > worst_gap:
+            worst_gap = as_it_is
+            worst = f"{field_names[i]}: {gap:.4f} from Zemax's, not {as_it_is:.4f}"
+    return EQUAL_AMPLITUDE_NOTE.format(worst=worst, fields="; ".join(shown)) if shown else ""
 
 
 def _number(value: float | None, decimals: int = 3) -> str:
@@ -569,10 +594,11 @@ def strehl_explanation_html(
         name for name in apart if (residual_of[name] or 0) > tolerances.PUPIL_MAPPING_UNEVEN
     ]
     unexplained = [name for name in apart if name not in linear_index_violated]
+    map_detail = ""
     if linear_index_violated:
         residuals = ", ".join(f"{residual_of[name]:.4f}" for name in linear_index_violated)
-        map_agreement += (
-            f"; at {', '.join(linear_index_violated)} that is more than the Strehl ratio's Fail "
+        map_detail += (
+            f"At {', '.join(linear_index_violated)} that is more than the Strehl ratio's Fail "
             f"limit of {tolerances.STREHL.partial:g}. RayCrafter's sum is the Huygens integral "
             "over the reference sphere, while the Wavefront Map and FFT PSF take the pupil index "
             "as linear in the direction cosines, which this beam does not satisfy (the plane-fit "
@@ -581,33 +607,30 @@ def strehl_explanation_html(
             "between those two models, not an error of RayCrafter's sum "
             f'(<a href="{ISSUE_CUT_BEAM}">raycrafter #198</a>). '
             + cut_beam_test_text()
-            + " Not scored"
+            + " Not scored. "
         )
     if unexplained:
-        map_agreement += (
-            f"; at {', '.join(unexplained)} that is more than the Strehl ratio's Fail limit of "
+        map_detail += (
+            f"At {', '.join(unexplained)} that is more than the Strehl ratio's Fail limit of "
             f"{tolerances.STREHL.partial:g}: a difference of RayCrafter's own, which nothing here "
             "explains and which these fields' not being compared leaves unscored"
         )
     return f"""<section id="strehl-not-comparable{anchor_suffix}">
   <h2>Strehl ratio: Zemax's Huygens PSF disagrees with Zemax's own wavefront map</h2>
   <div class="callout warn"><strong class="h">Not comparable at these fields</strong>
-  <p>Where Zemax reports the exit pupil at a positive position, its Huygens PSF is the diffraction
-  image of a different wavefront from the one in its own Wavefront Map, and the Strehl ratio it
-  prints is not that of the wavefront it reports. RayCrafter's Strehl ratio is computed from the
-  wavefront Zemax's map shows, summed over the reference sphere of the sign that map and Zemax's
-  OPD use ({map_agreement}). So the two Strehl ratios cannot be compared at these
-  fields. This is an
-  inconsistency inside Zemax's output; we do not claim to know that Zemax's code is wrong.
-  Decision of the project's owner, <a href="{ISSUE_STREHL}">evaluation #84</a>: the page must say
-  so in full, and it does here.</p></div>
-  <p>RayCrafter's Strehl ratio is read on the pixel grid of Zemax's Huygens PSF (its largest
-  pixel, as Zemax reads it). The grid differences are the largest difference of relative intensity
-  over the 128 x 128 pixels, RayCrafter's PSF against Zemax's: once with the reference sphere of
-  the exit pupil as RayCrafter has it and as Zemax's own Wavefront Map and OPD have it, and once
-  with the sphere's radius reversed (the one change; RayCrafter does the sum). Where the reversed
-  sphere reproduces Zemax's grid and the right one does not, Zemax's Huygens PSF used the opposite
-  sign.</p>
+  <p>At a positive exit pupil position Zemax's Huygens PSF is the image of a different wavefront
+  from its own Wavefront Map, so its Strehl ratio is not that of the wavefront it reports and
+  the two cannot be compared: an inconsistency in Zemax's output
+  (<a href="{ISSUE_STREHL}">evaluation #84</a>). RayCrafter's, from the map's wavefront
+  ({map_agreement}).{MORE_MARK}We
+  do not claim to know that Zemax's code is wrong. {map_detail}</p></div>
+  <p>Strehl ratios here are read on the pixel grid of Zemax's Huygens PSF. Where RayCrafter's
+  sum with the reference sphere reversed reproduces that grid and the sphere as it is does not,
+  Zemax's Huygens PSF used the opposite sign.{MORE_MARK}The grid differences are the largest
+  difference of relative intensity over the 128 x 128 pixels, RayCrafter's PSF against Zemax's:
+  once with the reference sphere of the exit pupil as RayCrafter has it and as Zemax's own
+  Wavefront Map and OPD have it, and once with the sphere's radius reversed (the one change;
+  RayCrafter does the sum).</p>
   <div class="scroll"><table>
   <thead><tr><th>Field ({html.escape(unit_label)})</th>
   <th class="num">Zemax exit pupil position (mm)</th>
@@ -621,18 +644,16 @@ def strehl_explanation_html(
 {chr(10).join(lines)}
   </tbody></table></div>
 {twin_block}  <p><strong>Zemax's FFT PSF.</strong> Its text prints no Strehl ratio and its values are "not
-  normalized". Read as a Strehl ratio, the largest value of its grid is on the scale where a
-  perfect wavefront peaks at 1, as the fields where nothing tells the two signs apart show
-  (nearly diffraction limited, so that the wavefront map's own Strehl ratio is known):
-  {scale_check}. That scale is read off those fields, not computed: Zemax gives no unaberrated
-  PSF of the same sampling. The peak is a pixel of the 256 x 256 grid, so it can sit a little
-  below the true peak. Where a column shows a dash, Zemax was not asked for the FFT PSF there, or
-  for a wavefront map.</p>
-  <p><strong>What is and is not shown.</strong> Shown: Zemax's Huygens grid is reproduced by
-  RayCrafter with the sphere reversed, and by nothing else we tried. Not shown: why Zemax's
-  Huygens PSF uses the sign it does, and why the Strehl ratio of Zemax's wavefront map (or its FFT
-  PSF) differs from RayCrafter's by what the table gives (the programs sum the light differently:
-  Zemax's FFT takes plane waves, RayCrafter and Zemax's Huygens PSF sum the wavelets of the
+  normalized", so its largest grid value is read as one, on the scale where a perfect wavefront
+  peaks at 1. A dash in the table means Zemax was not asked for the FFT PSF or a wavefront map
+  there.{MORE_MARK}That scale is read off the fields where nothing tells the two signs apart (nearly
+  diffraction limited, so the wavefront map's own Strehl ratio is known): {scale_check}. It is
+  not computed: Zemax gives no unaberrated PSF of the same sampling. The peak is a pixel of the
+  256 x 256 grid, so it can sit a little below the true peak.</p>
+  <p><strong>What is and is not shown.</strong> Zemax's Huygens grid is reproduced by RayCrafter
+  with the sphere reversed, and by nothing else we tried. Why Zemax's Huygens PSF uses that sign
+  is not shown, nor why the wavefront map's and FFT PSF's Strehl ratios differ from RayCrafter's
+  (Zemax's FFT takes plane waves, RayCrafter and Zemax's Huygens PSF sum the wavelets of the
   reference sphere).</p>
 </section>
 
