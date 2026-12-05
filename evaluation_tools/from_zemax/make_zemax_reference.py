@@ -86,6 +86,13 @@ from evaluation_tools.from_zemax.duplicate_fields import (  # noqa: E402
     distinct_field_numbers,
     skipped_duplicates,
 )
+from evaluation_tools.from_zemax.zemax_evaluation_plane import (  # noqa: E402
+    cut_off_at,
+    insert_plane_surface,
+    plane_field_analyses,
+    set_afocal,
+    trace_plane_rays,
+)
 from evaluation_tools.from_zemax.zemax_footprint import trace_footprints  # noqa: E402
 from evaluation_tools.from_zemax.zemax_glass import (  # noqa: E402
     ignored_surfaces,
@@ -100,6 +107,8 @@ from evaluation_tools.from_zemax.zemax_rays import (  # noqa: E402
     trace_pupil,
 )
 from evaluation_tools.from_zemax.zemax_settings import (  # noqa: E402
+    EVALUATION_PLANE,
+    EVALUATION_PLANE_WHOLE,
     FIELD_UNITS,
     FLOAT_BY_STOP,
     OUTPUT_FOLDER,
@@ -780,6 +789,48 @@ def do_paraxial_opd_mode_0(run: Run, source: Path, name: str) -> None:
     do_surfaces_and_fields(run, name, system)
 
 
+def do_evaluation_plane(run: Run, source: Path, name: str) -> None:
+    """The exported file with a dummy surface at the evaluation plane made the image: every
+    surface behind it is deleted and Afocal Image Space set as the settings say; saved as
+    ``system.zmx``, and everything done for ``as_exported`` is done again (raycrafter #245).
+    ``evaluation_plane.json`` says where the plane is."""
+    LOG.info("==== %s", name)
+    open_design(run, source)
+    plan = run.settings["evaluation_plane"]
+    surface = insert_plane_surface(run, plan)
+    cut_off_at(run, surface)
+    set_afocal(run, plan)
+    run.oss.update_status()
+    run.oss.save_as(run.path(f"{name}/system.zmx").resolve())
+    run.write_json(f"{name}/evaluation_plane.json", {**plan, "surface": surface})
+    system = read_system(run)
+    run.write_json(f"{name}/system.json", system)
+    do_surfaces_and_fields(run, name, system)
+
+
+def do_evaluation_plane_whole(run: Run, source: Path, name: str) -> None:
+    """The whole exported system with a dummy surface at the evaluation plane, analysed there:
+    the rays of every field traced to it (``rays_at_image.csv``) and the analyses that have a
+    ``Surface`` setting. The stop behind the plane still sets the pupil (raycrafter #245)."""
+    LOG.info("==== %s", name)
+    open_design(run, source)
+    plan = run.settings["evaluation_plane"]
+    surface = insert_plane_surface(run, plan)
+    set_afocal(run, plan)
+    run.oss.update_status()
+    run.oss.save_as(run.path(f"{name}/system.zmx").resolve())
+    run.write_json(f"{name}/evaluation_plane.json", {**plan, "surface": surface})
+    system = read_system(run)
+    run.write_json(f"{name}/system.json", system)
+    unit = FIELD_UNITS[system["field_type"]]
+    note_duplicate_fields(run, system)
+    fields = numbered_fields(system)
+    relative = f"{name}/rays_at_image.csv"
+    run.attempt(relative, lambda: trace_plane_rays(run, relative, surface, fields, unit))
+    folders = [(number, f"field_{angle_label(y)}_{unit}") for number, (_, y, _, _) in fields]
+    plane_field_analyses(run, name, surface, folders)
+
+
 def quick_focus(run: Run) -> None:
     """Zemax's Quick Focus: smallest RMS spot radius about the centroid, by the last thickness."""
     tool = run.oss.Tools.OpenQuickFocus()
@@ -1030,6 +1081,10 @@ def do_design(zos: Any, oss: Any, design_dir: Path, settings: dict[str, Any], ou
         SET_APODIZATION: lambda: do_set_apodization(run, source, SET_APODIZATION),
         QUICK_FOCUS: lambda: do_quick_focus(run, source, QUICK_FOCUS),
         PARAXIAL_OPD_MODE_0: lambda: do_paraxial_opd_mode_0(run, source, PARAXIAL_OPD_MODE_0),
+        EVALUATION_PLANE: lambda: do_evaluation_plane(run, source, EVALUATION_PLANE),
+        EVALUATION_PLANE_WHOLE: lambda: do_evaluation_plane_whole(
+            run, source, EVALUATION_PLANE_WHOLE
+        ),
     }
     for setting in settings.get("own_fields", {}).get("also_ray_aiming", []):
         steps[RAY_AIMING + setting] = lambda name=RAY_AIMING + setting: do_ray_aiming(
