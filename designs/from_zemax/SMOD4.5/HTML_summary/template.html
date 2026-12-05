@@ -44,7 +44,7 @@
 <header class="top">
   <p class="eyebrow">Optiland and RayCrafter vs Zemax</p>
   <h1>SMOD4.5: Optiland and RayCrafter against Zemax</h1>
-  <p class="lede">A galvo scan system (4.5 mm beam, 54 mm scan lens, 250 mm tube lens, 45° fold, ideal objective) compared with our own Zemax run. Both tools trace every ray as Zemax does. Optiland's wavefront is wrong off axis (12 waves). RayCrafter's is within 0.02 waves (raycrafter #140) but its one-wavelength MTF fails. Optiland's RMS spot is 44 % off: its reader ignores the file's Gaussian beam (issue 117).</p>
+  <p class="lede">A galvo scan system (4.5 mm beam, 54 mm scan lens, 250 mm tube lens, 45° fold, ideal objective) compared with our own Zemax run. Both tools trace every ray as Zemax does. Optiland's wavefront is wrong off axis (12 waves). RayCrafter's is only just within 0.01 waves; its one-wavelength MTF fails. Optiland's RMS spot is 44 % off: its reader ignores the file's Gaussian beam (issue 117).</p>
   <div class="meta">
     <span>optiland <b>0.6.3</b></span>
     <span>λ <b>0.85 (primary), 0.94, 1.10 µm</b></span>
@@ -79,7 +79,7 @@
 
 <section id="cmp-wfe">
   <div class="title-row"><h2>RMS wavefront error vs field</h2><span class="chip bad">Optiland: fail off axis</span><span class="chip warn">RayCrafter: close</span></div>
-  <p>Log scale: Zemax stays between 0.01 and 0.18 waves, Optiland rises to 33 to 44 waves (the ideal-lens artefact, issue 3). RayCrafter stays within 0.04 waves of this digitised plot; against our own Zemax run it is 0.02 waves apart, a Fail since it took up the file's Gaussian apodization (raycrafter #140).</p>
+  <p>Log scale: Zemax stays between 0.01 and 0.18 waves, Optiland rises to 33 to 44 waves (the ideal-lens artefact, issue 3). RayCrafter stays within 0.04 waves of this digitised plot; against our own Zemax run it is 0.0098 waves apart at 10°, a Partial just under the 0.01 fail limit; the gap grows with field (<a href="https://github.com/raycrafter-optical-design/raycrafter/issues/199">raycrafter #199</a>) and is wider than Zemax's own spread there (0.161 to 0.164).</p>
   <div class="chart"><div class="legend" id="leg2"></div><svg id="c2" viewBox="0 0 760 360" role="img" aria-label="RMS wavefront error versus field angle on a log axis"></svg></div>
   <p><strong>Zemax is self-consistent.</strong> Its Strehl and wavefront plots agree through the Maréchal relation: 0.18 waves gives exp(−(2π·0.18)²) = 0.28, the Zemax Strehl at 10° and 0.85 µm. So the Zemax plots are a usable target for a fix.</p>
   <p><strong>To check after a fix:</strong> the 1.10 µm Zemax curve dips to 0.05 waves near 6.5° and then rises, while Optiland's geometric spot for 1.10 µm is the largest of the three at every angle. Only a valid wavefront calculation will show whether those fit together.</p>
