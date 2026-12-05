@@ -15,10 +15,11 @@
   <p><a href="../../../../index.html">All designs</a></p>
   <ol>
     <li><a href="#layouts">Layout: Zemax and RayCrafter</a></li>
-    <li><a href="#raycrafter">RayCrafter against Zemax</a></li>
+    <li><a href="#verdict-raycrafter">RayCrafter against Zemax</a></li>
     <li><a href="#surrogate">What is compared</a></li>
     <li><a href="#verdict-optiland">Optiland against Zemax</a></li>
     <li><a href="#optiland-own-fields">Optiland: the file's own fields</a></li>
+    <li><a href="#raycrafter-plots">RayCrafter: its own plots</a></li>
     <li><a href="#zemax-run">How Zemax was run</a></li>
     <li><a href="#reproduce">Reproduce</a></li>
   </ol>
@@ -26,11 +27,12 @@
 
 <main>
 <header class="top">
-  <p class="eyebrow">a surrogate in Optiland vs Zemax</p>
-  <h1>Thorlabs SL50-2P2 scan lens (black box): a surrogate in Optiland against Zemax</h1>
-  <p class="lede">A vendor's black box, which only Zemax can trace. <b>RayCrafter cannot load it yet</b> (<a href="https://github.com/raycrafter-optical-design/raycrafter/issues/266">raycrafter #266</a>). In Optiland a surrogate fitted to rays through the box stands in for the vendor's file, which Optiland refuses. Its rays are within 9e-7 mm of Zemax's, and OPD, wavefront, Strehl ratio and MTF match. Fails: the paraxial numbers.</p><details class="more"><summary>More detail</summary>The surrogate (evaluation #29) maps a ray on a plane in front of the box to the ray leaving it and its optical path, per wavelength, with polynomials fitted to rays Zemax traced through the box. It is placed where Zemax puts the box, with Zemax's other surfaces, aperture, fields, wavelengths, and compared with our own Zemax run quantity by quantity, as a lens Optiland can read is. Rays, OPD, RMS wavefront and Strehl ratio are held to the limits of evaluation #33. The paraxial numbers fail because Optiland's paraxial tracer passes straight through the box (issue 45).</details>
+  <p class="eyebrow">RayCrafter and a surrogate in Optiland vs Zemax</p>
+  <h1>Thorlabs SL50-2P2 scan lens (black box): RayCrafter and a surrogate in Optiland against Zemax</h1>
+  <p class="lede">A vendor's black box that only Zemax can trace. In RayCrafter, as a part, its rays are within 1.08e-6 mm of Zemax's; wavefront, Strehl and MTF match; focal length is Partial (0.000119 %, limit 0.0001 %). Seidel sums: none for a box, not scored (Zemax warns its table is invalid). Optiland refuses the vendor's file, so a surrogate stands in; it fails the paraxial numbers (issue 45).</p><details class="more"><summary>More detail</summary>RayCrafter is given the box as a part (vendor Whitebox) and the system is built as a user would build it (<code>blackbox/raycrafter_bench.py</code>): the box's input plane is Zemax's surface 1, the beam is Zemax's entrance pupil, and the image plane is where Zemax has it. Its packaged surrogate is the one validated here (SHA-256 on the RayCrafter section). The surrogate (evaluation #29) maps a ray on a plane in front of the box to the ray leaving it and its optical path, per wavelength, with polynomials fitted to rays Zemax traced through the box. It is placed where Zemax puts the box, with Zemax's other surfaces, aperture, fields, wavelengths, and compared with our own Zemax run quantity by quantity, as a lens Optiland can read is. Rays, OPD, RMS wavefront and Strehl ratio are held to the limits of evaluation #33. The paraxial numbers fail because Optiland's paraxial tracer passes straight through the box (issue 45).</details>
   <div class="meta">
     <span>optiland <b>0.6.3</b></span>
+    <span>raycrafter <b>0f7bef6d</b> (dev)</span>
     <span>λ <b>0.8 µm</b> (primary)</span>
     <span>fields <b>0, 5, 9, 11.5°</b></span>
     <span>surrogate <b>0.68 to 1.6 µm</b></span>
@@ -42,17 +44,47 @@
 
 <section id="not-working" style="padding-block:1.4rem .4rem;border-bottom:0"><div class="callout"><strong class="h">Not working on this page</strong><ul><li>Optiland: <a class="row-link" href="#verdict-optiland">Import of the vendor&#x27;s file as authored</a>, gives no number (ValueError: Unsupported Zemax surface type: blackbox. Optiland has no black-box surface, so every row below is of the surrogate, not of this file)</li><li>Optiland: <a class="row-link" href="#verdict-optiland">Import of the vendor&#x27;s file as authored (SL50-2P2-Zemax-ZMX---Forward-Black-Box.zmx, the vendor&#x27;s loose download)</a>, gives no number (ValueError: Unsupported Zemax surface type: blackbox. Optiland has no black-box surface, so every row below is of the surrogate, not of this file)</li><li>Optiland: <a class="row-link" href="#verdict-optiland">Focal length, f-number, exit pupil</a>, gives no number (Sizes; Optiland&#x27;s signs may differ after a mirror)</li><li>Optiland: <a class="row-link" href="#fig-zemax_own_fields_fields">RMS spot against field, RmsSpotSizeVsField as it comes</a>, differs by 10.46 %</li><li>Optiland: <a class="row-link" href="#fig-zemax_own_fields_fields">RMS wavefront against field, RmsWavefrontErrorVsField as it comes</a>, differs by 0.04046 waves</li><li>Optiland: <a class="row-link" href="#verdict-optiland">Seidel coefficients, sizes</a>, gives no number (Zemax prints six decimals. Optiland&#x27;s signs may be opposite)</li></ul><p class="src">Every failing row of the tables below, against our own Zemax run.</p></div></section>
 
-<section id="known-causes" style="padding-block:0 .4rem;border-bottom:0"><div class="callout info"><strong class="h">What we know about them</strong><ul><li><b>RayCrafter: not compared.</b>  <i>Cause: RayCrafter cannot load a black box yet (<a href="https://github.com/raycrafter-optical-design/raycrafter/issues/266">raycrafter #266</a>).</i> </li><li><b>Optiland: focal length, f-number, exit pupil and Seidel coefficients.</b> No number (focal length -inf, Seidel NaN). Every real-ray quantity, which is what the surrogate is, agrees. <i>Cause: Optiland's paraxial tracer ignores a surface's interaction model (issue 45).</i> <span class="src">Upstream: not yet filed.</span><details class="more"><summary>More detail</summary>Optiland's paraxial tracer passes paraxial rays straight through a surface with a custom interaction model, so a black box (or any such surface) has no power in it.</details></li><li><b>Optiland: the vendor's file as authored.</b> Refused: <code>ValueError: Unsupported Zemax surface type: blackbox</code>. This page therefore compares the surrogate, not the file. <i>Cause: a black box is encrypted, so no reader outside Zemax can trace it; that is why the surrogate exists (evaluation #26).</i> <details class="more"><summary>More detail</summary>Both the lens file in the vendor's archive (read without Zemax, <code>from_zemax/zar_file.py</code>) and the vendor's loose download are refused.</details></li><li><b>Optiland: RMS spot and RMS wavefront as they come.</b> Differ, as on every page: RmsSpotSizeVsField weights hexapolar rings evenly, and RmsWavefrontErrorVsField keeps piston and tilt. Computed as Zemax does, from Optiland's own rays, both match. <i>Cause: different meanings, not errors (upstream/optiland_issues_found.md, "Meanings that differ").</i> </li></ul></div></section>
+<section id="known-causes" style="padding-block:0 .4rem;border-bottom:0"><div class="callout info"><strong class="h">What we know about them</strong><ul><li><b>Optiland: focal length, f-number, exit pupil and Seidel coefficients.</b> No number (focal length -inf, Seidel NaN). Every real-ray quantity, which is what the surrogate is, agrees. <i>Cause: Optiland's paraxial tracer ignores a surface's interaction model (issue 45).</i> <span class="src">Upstream: not yet filed.</span><details class="more"><summary>More detail</summary>Optiland's paraxial tracer passes paraxial rays straight through a surface with a custom interaction model, so a black box (or any such surface) has no power in it.</details></li><li><b>Optiland: the vendor's file as authored.</b> Refused: <code>ValueError: Unsupported Zemax surface type: blackbox</code>. This page therefore compares the surrogate, not the file. <i>Cause: a black box is encrypted, so no reader outside Zemax can trace it; that is why the surrogate exists (evaluation #26).</i> <details class="more"><summary>More detail</summary>Both the lens file in the vendor's archive (read without Zemax, <code>from_zemax/zar_file.py</code>) and the vendor's loose download are refused.</details></li><li><b>Optiland: RMS spot and RMS wavefront as they come.</b> Differ, as on every page: RmsSpotSizeVsField weights hexapolar rings evenly, and RmsWavefrontErrorVsField keeps piston and tilt. Computed as Zemax does, from Optiland's own rays, both match. <i>Cause: different meanings, not errors (upstream/optiland_issues_found.md, "Meanings that differ").</i> </li></ul></div></section>
 
 <section id="layouts">
   <h2>Layout: Zemax and RayCrafter</h2>
   <figure><div class="plate"><img src="../Zemax_layouts/cross_section.png" alt="Zemax's 2D layout of the black box, rays coloured by field"></div><figcaption>Zemax: the vendor's black box (Cross-Section, rays by field).</figcaption></figure>
-  <p><b>RayCrafter:</b> no layout. RayCrafter cannot load a black box yet (<a href="https://github.com/raycrafter-optical-design/raycrafter/issues/266">raycrafter #266</a>).</p>
+  <figure><div class="plate"><img src="../raycrafter_analysis/figs/layout.png" alt="RayCrafter's 2D layout of the same system, built from parts"></div><figcaption>RayCrafter: the same system built from parts (its ray diagram, drawn to Zemax's scale). RayCrafter draws the box as wide as the beam its surrogate was fitted to, not as Zemax's aperture.</figcaption></figure>
 </section>
 
-<section id="raycrafter">
+<section id="verdict-raycrafter">
   <h2>RayCrafter against Zemax</h2>
-  <p>Not compared: RayCrafter cannot load a black box yet (<a href="https://github.com/raycrafter-optical-design/raycrafter/issues/266">raycrafter #266</a>). When it can, its rows go here, before Optiland's, against the same Zemax run.</p>
+  <p>The design built in RayCrafter from parts, as a user would: the box from the catalogue (vendor Whitebox, <code>Thorlabs SL50-2P2</code>), any lenses behind it, and Zemax's beam, fields, wavelengths and image plane. Not the vendor's file, which RayCrafter cannot read. Rows are held to the limits of evaluation #33 for a surrogate.</p><details class="more"><summary>More detail</summary>Each row is the largest difference from our own Zemax run over every field below. RayCrafter's packaged surrogate is the one validated here: SHA-256 of its canonical JSON <code>075dca887c08</code>, the same as <code>SL50-2P2.json</code> (RayCrafter 0f7bef6d).</details>
+  <div class="callout warn"><strong class="h">This is RayCrafter's development branch</strong>
+  <p>Tested at commit <a href="https://github.com/raycrafter-optical-design/raycrafter/commit/0f7bef6db7c6331134cc0dbcfaa8445361956daa">0f7bef6d</a> of <code>dev</code>, not the release on PyPI.</p></div>
+
+  <div class="tally"><div><b style="color:var(--ok)">11</b><span>matching</span></div><div><b style="color:var(--warn)">1</b><span>partial</span></div><div><b style="color:var(--bad)">0</b><span>failing</span></div></div>
+  <p class="src">Not matching: partial and fail rows.</p>
+  <div class="scroll"><table>
+  <thead><tr><th>Quantity</th><th class="num">Largest difference from Zemax</th><th class="num">Match / partial within</th><th>Result</th></tr></thead>
+  <tbody>
+    <tr><td><a class="row-link" href="#verdict-raycrafter">Focal length and f-number</a><span class="src">Zemax 50.02337 mm, RayCrafter 50.02343 mm: the box&#x27;s first-order numbers are those of the fit, which is made to rays</span></td><td class="num">0.000119 %</td><td class="num">0.0001 / 0.1 %</td><td><span class="chip warn">Partial</span></td></tr>
+  </tbody></table></div>
+  <details class="drilldown"><summary>All 12 rows, matches included</summary>
+  <div class="scroll"><table>
+  <thead><tr><th>Quantity</th><th class="num">Largest difference from Zemax</th><th class="num">Match / partial within</th><th>Result</th></tr></thead>
+  <tbody>
+    <tr><td><a class="row-link" href="#verdict-raycrafter">Focal length and f-number</a><span class="src">Zemax 50.02337 mm, RayCrafter 50.02343 mm: the box&#x27;s first-order numbers are those of the fit, which is made to rays</span></td><td class="num">0.000119 %</td><td class="num">0.0001 / 0.1 %</td><td><span class="chip warn">Partial</span></td></tr>
+    <tr><td><a class="row-link" href="#verdict-raycrafter">Chief ray at the image, every field</a><span class="src">Fields where both programs block the chief ray are left out</span></td><td class="num">4.22e−07 mm</td><td class="num">0.0001 / 0.001 mm</td><td><span class="chip ok">Match</span></td></tr>
+    <tr><td><a class="row-link" href="#verdict-raycrafter">Ray fan (tangential), every field</a><span class="src">Fields where no ray gets through are left out</span></td><td class="num">1.08e−06 mm</td><td class="num">0.0001 / 0.001 mm</td><td><span class="chip ok">Match</span></td></tr>
+    <tr><td><a class="row-link" href="#verdict-raycrafter">Ray fan: pupil points with a ray in one program only, every field</a><span class="src">Light that one program lets through and the other stops: vignetting that differs. Zemax draws a tangential fan point only if the ray one step lower in the pupil also gets through, so its window really starts one to two steps below its first point and ends up to one step above its last; a point where the edge may be is undecided and not counted (<a href="https://github.com/raycrafter-optical-design/raycrafter/issues/258">raycrafter #258</a>); the sagittal fan is not compared (no vignetted sagittal reference to show Zemax does the same)</span></td><td class="num">0 %</td><td class="num">0 / 1 %</td><td><span class="chip ok">Match</span></td></tr>
+    <tr><td><a class="row-link" href="#fig-rms_vs_field">RMS spot against field</a><span class="src">Every wavelength. 105 of 105 values differ by under 100 nm, which counts as a match; as a percentage the largest difference would be 0.1483 %</span></td><td class="num">0 %</td><td class="num">0.1 / 2 %</td><td><span class="chip ok">Match</span></td></tr>
+    <tr><td><a class="row-link" href="#fig-wavefront_vs_field">RMS wavefront against field</a><span class="src">Every wavelength</span></td><td class="num">0.001196 waves</td><td class="num">0.01 / 0.02 waves, or 10 % of Zemax&#x27;s if larger, to fail</td><td><span class="chip ok">Match</span></td></tr>
+    <tr><td><a class="row-link" href="#fig-wavefront_vs_field">Strehl ratio, every field</a><span class="src">RayCrafter&#x27;s Strehl ratio on the pixel grid of Zemax&#x27;s Huygens PSF</span><details class="more"><summary>More detail</summary>Read as Zemax reads its own (its largest pixel); Zemax&#x27;s prints three decimals.</details></td><td class="num">0.001988</td><td class="num">0.02 / 0.05</td><td><span class="chip ok">Match</span></td></tr>
+    <tr><td><a class="row-link" href="#fig-mtf_field_1">MTF plot (one wavelength)</a></td><td class="num">0.001662</td><td class="num">0.005 / 0.02</td><td><span class="chip ok">Match</span></td></tr>
+    <tr><td><a class="row-link" href="#fig-distortion">Distortion, f-tan and f-theta</a></td><td class="num">0.000142 percentage points</td><td class="num">0.005 / 0.05 percentage points</td><td><span class="chip ok">Match</span></td></tr>
+    <tr><td><a class="row-link" href="#fig-distortion">Grid distortion, largest</a></td><td class="num">0.000124 percentage points</td><td class="num">0.005 / 0.05 percentage points</td><td><span class="chip ok">Match</span></td></tr>
+    <tr><td><a class="row-link" href="#fig-field_curvature">Field curvature</a><span class="src">RayCrafter takes the best focus of a whole fan, Zemax that of rays near the chief ray. Signs are opposite by convention</span></td><td class="num">5.48e−05 mm</td><td class="num">0.01 / 0.1 mm</td><td><span class="chip ok">Match</span></td></tr>
+    <tr><td><a class="row-link" href="#fig-field_curvature">Field curvature, change from the axis</a></td><td class="num">9.57e−05 mm</td><td class="num">0.01 / 0.1 mm</td><td><span class="chip ok">Match</span></td></tr>
+  </tbody></table></div>
+  </details>
+  <div class="callout info"><strong class="h">Not compared</strong><p><strong>Seidel coefficients</strong>: RayCrafter: Seidel coefficients need real surfaces: this design has a black box. Zemax&#x27;s own table warns: Surface 2 is an unsupported type and may invalidate the results.</p></div>
+  <details><summary>How the design was built in RayCrafter</summary><ul><li>Built from parts, as a user would: Thorlabs SL50-2P2 (vendor Whitebox) with its front at z = 37.837 mm.</li><li>Built from parts, as a user would: source plane at z = 0 mm, image plane at z = 115.116 mm.</li></ul></details>
 </section>
 
 <section id="surrogate">
@@ -109,10 +141,28 @@
 <section id="optiland-own-fields">
   <h2>Optiland: the file's own fields</h2>
   <figure id="fig-zemax_own_fields_fields"><div class="plate"><img src="../optiland_analysis/figs/zemax_own_fields_fields.png" alt="Against field angle. Blue: from Optiland&#x27;s rays and OPD with Zemax&#x27;s meaning. Orange: Optiland&#x27;s own analysis as it comes, where it differs."></div><figcaption>Against field angle. Blue: from Optiland&#x27;s rays and OPD with Zemax&#x27;s meaning. Orange: Optiland&#x27;s own analysis as it comes, where it differs.</figcaption></figure>
-  <figure id="fig-zemax_own_fields_diffraction"><div class="plate"><img src="../optiland_analysis/figs/zemax_own_fields_diffraction.png" alt="Optiland only (not RayCrafter): MTF and a section of the Huygens PSF (scaled to its peak) at three fields."></div><figcaption>Optiland only (not RayCrafter): MTF and a section of Optiland&#x27;s Huygens PSF (scaled to its peak) at three fields, against Zemax&#x27;s.</figcaption></figure>
+  <figure id="fig-zemax_own_fields_diffraction"><div class="plate"><img src="../optiland_analysis/figs/zemax_own_fields_diffraction.png" alt="Optiland only (not RayCrafter): MTF and a section of the Huygens PSF (scaled to its peak) at three fields."></div><figcaption>Optiland only (not RayCrafter): MTF and a section of Optiland&#x27;s Huygens PSF (scaled to its peak) at three fields, against Zemax&#x27;s. RayCrafter's PSF against the same Zemax PSF is in <a href="#fig-psf_section">its own figure</a>.</figcaption></figure>
 </section>
 
-
+<section id="raycrafter-plots">
+  <h2>RayCrafter: its own plots</h2>
+  <p>What RayCrafter's window and report draw, with Zemax's points over them (open markers), on the file's own fields.</p>
+  <div class="pair">
+  <figure id="fig-rms_vs_field"><div class="plate"><img src="../raycrafter_analysis/figs/rms_vs_field.png" alt="RMS spot radius against field angle."></div><figcaption>RMS spot radius against field angle.</figcaption></figure>
+  <figure id="fig-wavefront_vs_field"><div class="plate"><img src="../raycrafter_analysis/figs/wavefront_vs_field.png" alt="Strehl ratio and RMS wavefront against field angle."></div><figcaption>Strehl ratio and RMS wavefront against field angle.</figcaption></figure>
+  </div>
+  <div class="pair">
+  <figure id="fig-distortion"><div class="plate"><img src="../raycrafter_analysis/figs/distortion.png" alt="Distortion, f-tan and f-theta."></div><figcaption>Distortion, f-tan and f-theta.</figcaption></figure>
+  <figure id="fig-field_curvature"><div class="plate"><img src="../raycrafter_analysis/figs/field_curvature.png" alt="Field curvature. Zemax&#x27;s sign is turned only after an odd number of mirrors, which reverses its z (the legend says where)."></div><figcaption>Field curvature. Zemax&#x27;s sign is turned only after an odd number of mirrors, which reverses its z (the legend says where).</figcaption></figure>
+  </div>
+  <div class="pair">
+  <figure id="fig-mtf_field_1"><div class="plate"><img src="../raycrafter_analysis/figs/mtf_field_1.png" alt="MTF (one wavelength), first field."></div><figcaption>MTF (one wavelength), first field.</figcaption></figure>
+  <figure id="fig-mtf_field_3"><div class="plate"><img src="../raycrafter_analysis/figs/mtf_field_3.png" alt="MTF (one wavelength), middle field."></div><figcaption>MTF (one wavelength), middle field.</figcaption></figure>
+  </div>
+  <div class="pair">
+  <figure id="fig-psf_section" class="wide"><div class="plate"><img src="../raycrafter_analysis/figs/psf_section.png" alt="RayCrafter&#x27;s PSF against Zemax&#x27;s Huygens PSF: a section along y through each peak, scaled to its peak, in µm from the chief ray&#x27;s image. Peak positions agree to within 0.01 µm (a Zemax pixel is 1 µm) and the FWHM to within 0.7 %. Shown, not scored: the Strehl ratio rows score the height of the peak."></div><figcaption>RayCrafter&#x27;s PSF against Zemax&#x27;s Huygens PSF: a section along y through each peak, scaled to its peak, in µm from the chief ray&#x27;s image. Peak positions agree to within 0.01 µm (a Zemax pixel is 1 µm) and the FWHM to within 0.7 %. Shown, not scored: the Strehl ratio rows score the height of the peak.<details class="more"><summary>More detail</summary>RayCrafter&#x27;s PSF is on Zemax&#x27;s own pixel grid (Bench.psf with pixel_um) and both are centred on the chief ray&#x27;s image (Zemax&#x27;s &quot;Center coordinates&quot; in the Huygens PSF header are its chief ray&#x27;s). The dashed line is RayCrafter with every ray at the same amplitude, as Zemax&#x27;s Huygens PSF sums them: it shows why RayCrafter&#x27;s own PSF, which weights the rays to conserve energy, can be a little wider; it is not a PSF a user gets. With equal amplitudes the FWHM agrees to within 0.7 %.</details></figcaption></figure>
+  </div>
+</section>
 
 
 <section id="zemax-run">
@@ -125,7 +175,7 @@
   <div class="scroll"><table>
   <thead><tr><th>System</th><th>What it is</th><th>Tests</th></tr></thead>
   <tbody>
-    <tr><td>The file's own fields</td><td>The file untouched, at its own fields</td><td>Optiland</td></tr>
+    <tr><td>The file's own fields</td><td>The file untouched, at its own fields</td><td>Optiland, RayCrafter</td></tr>
   </tbody></table></div>
 </section>
 
@@ -134,6 +184,7 @@
 <pre>export UV_PROJECT_ENVIRONMENT=~/uv_venvs/evaluation_mac
 # the surrogate, blackbox_files/surrogates_range/SL50-2P2.json, is not in git (vendor data)
 uv run python -m evaluation_tools.blackbox.compare_zemax designs/blackbox/SL50-2P2
+uv run python -m evaluation_tools.blackbox.raycrafter_comparison designs/blackbox/SL50-2P2   # RayCrafter, from parts
 uv run python -m evaluation_tools.build_summary                    # regenerates all HTML</pre>
   <p>Zemax was run on the vendor's archive (<a href="https://www.thorlabs.com/item/SL50-2P2">vendor page</a>; kept in the design's git-ignored <code>vendor/</code>) by <code>make_zemax_reference.py</code>. <code>pages/blackbox_page.py</code> writes this page. Generated 2026-12-05.</p>
 </section>

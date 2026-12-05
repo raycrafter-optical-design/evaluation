@@ -129,6 +129,7 @@ RULES: list[Rule] = [
 
 # Where a row with no plot (or whose plot is not drawn) goes: the numbers, then the verdict.
 LAST_RESORT = ("numbers", "verdict-optiland", "verdict-raycrafter", "verdict", "summary")
+LAST_RESORT_RAYCRAFTER = ("numbers", "verdict-raycrafter", "verdict-optiland", "verdict", "summary")
 
 
 def link_label(label_html: str, label: str, tool: str = "") -> str:
@@ -149,6 +150,7 @@ def link_label(label_html: str, label: str, tool: str = "") -> str:
 
 def candidates(label: str, tool: str) -> list[str]:
     """The ids (or id prefixes) that a row might link to, best first."""
+    last_resort = LAST_RESORT_RAYCRAFTER if tool == "raycrafter" else LAST_RESORT
     for pattern, default_plots, optiland_plots, sections in RULES:
         if re.search(pattern, label):
             plots = (
@@ -156,8 +158,8 @@ def candidates(label: str, tool: str) -> list[str]:
                 if tool == "optiland"
                 else (*default_plots, *optiland_plots)
             )
-            return [*plots, *sections, *LAST_RESORT]
-    return list(LAST_RESORT)
+            return [*plots, *sections, *last_resort]
+    return list(last_resort)
 
 
 def page_ids(page: str) -> list[str]:

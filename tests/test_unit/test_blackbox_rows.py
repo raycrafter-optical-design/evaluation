@@ -130,15 +130,27 @@ def test_a_black_box_page_shows_the_layouts_then_raycrafter_then_optiland(tmp_pa
     page = blackbox_page.ordered_body(tmp_path, body)
     order = re.findall(r'<section id="([\w-]+)"', page)
     assert order == ["layouts", "raycrafter", "surrogate", "verdict-optiland"]
-    assert "refuses this file" not in page and "raycrafter #266" in page
+    assert "refuses this file" not in page and "Not compared yet" in page
     assert "save_zemax_layouts.py" in page  # no Zemax picture yet: how to make it
+    assert "raycrafter_comparison" in page  # nor RayCrafter's: how to make it
 
     (tmp_path / "Zemax_layouts").mkdir()
     (tmp_path / "Zemax_layouts" / "cross_section.png").write_bytes(b"png")
     assert '<img src="../Zemax_layouts/cross_section.png"' in blackbox_page.layouts_html(tmp_path)
 
-    # Once RayCrafter is compared, its own section moves up, above Optiland's
-    compared = body.replace(shared_note, '<section id="verdict-raycrafter"><h2>R</h2></section>\n')
+    # RayCrafter's layout goes under Zemax's, once it exists
+    (tmp_path / "raycrafter_analysis" / "figs").mkdir(parents=True)
+    (tmp_path / "raycrafter_analysis" / "figs" / "layout.png").write_bytes(b"png")
+    layouts = blackbox_page.layouts_html(tmp_path)
+    assert layouts.index("cross_section.png") < layouts.index("raycrafter_analysis/figs/layout.png")
+
+    # Once RayCrafter is compared, its own section moves up, above Optiland's, even with a row
+    # listed under "Not compared" in it (review of #139)
+    (tmp_path / "raycrafter_analysis" / "zemax_comparison.json").write_text("{}")
+    compared = body.replace(
+        shared_note,
+        '<section id="verdict-raycrafter"><h2>R</h2><strong>Not compared</strong></section>\n',
+    )
     order = re.findall(r'<section id="([\w-]+)"', blackbox_page.ordered_body(tmp_path, compared))
     assert order == ["layouts", "verdict-raycrafter", "surrogate", "verdict-optiland"]
 

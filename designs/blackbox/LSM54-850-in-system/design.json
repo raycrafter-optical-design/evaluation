@@ -3,17 +3,30 @@
  "title": "Thorlabs LSM54-850 black box in a scan microscope",
  "summary": "The LSM54-850 black box with a 250 mm tube lens and a 75 mm focusing lens behind it, whose rims clip the edge of the scan. Tests that the surrogate's rays leaving the box are right where other parts see them.",
  "black_box": "LSM54-850",
+ "raycrafter_lenses": [
+  {
+   "part_number": "ACT508-500-B",
+   "first_surface": 5,
+   "turned_round": true
+  },
+  {
+   "part_number": "ACT508-500-B",
+   "first_surface": 8,
+   "turned_round": false
+  },
+  {
+   "part_number": "AC508-075-B",
+   "first_surface": 11,
+   "turned_round": false
+  }
+ ],
  "zmx": "STN012326-S02.zmx",
  "zemax_version": "OpticStudio 24.1.3",
  "optiland_version": "0.6.3",
  "source": "https://www.thorlabs.com/item/LSM54-850",
- "raycrafter": "not run: RayCrafter cannot load a black box",
- "lede": "The LSM54-850 black box with two lenses added behind it by script. <b>RayCrafter cannot load it yet</b> (<a href=\"https://github.com/raycrafter-optical-design/raycrafter/issues/266\">raycrafter #266</a>). Optiland refuses the vendor's file, so the box's surrogate stands in for it: rays at the image agree to 7.37e-11 mm, and the tube lens blocks the same rays (0 of 993 differ). Fails: OPD, MTF and the paraxial numbers (issue 45), and Optiland's own RMS spot (issue 48).<!--more-->Evaluation #34. The vendor's file is not changed on disk: <code>make_zemax_reference.py</code> inserts the lenses (<code>inserted_surfaces</code> in <code>zemax_analyses.json</code>), and Optiland is built from Zemax's record of the result. The lenses are from SMOD4.5's file (an ACT508-500-B pair and an AC508-075-B), each with its rim. The OPD fails because Optiland's paraxial trace passes through the box, which puts its exit pupil, and so its reference sphere, in the wrong place; with this much aberration that matters.",
+ "raycrafter": "built from parts in RayCrafter and compared with our Zemax run",
+ "lede": "The LSM54-850 black box with two lenses added behind it. RayCrafter, built from parts: rays within 7.3e-11 mm of Zemax's, the same 46 of 331 stopped at 14.5 deg; only the MTF is partial (0.006). Seidel sums: none for a box, not scored (Zemax warns its table is invalid). Optiland refuses the vendor's file; its surrogate fails OPD, MTF and the paraxial numbers (issue 45), and RMS spot (issue 48).<!--more-->Evaluation #34. RayCrafter is given the box as a part (vendor Whitebox) and the lenses from its Thorlabs catalogue at Zemax's positions (<code>design.json</code>, <code>raycrafter_lenses</code>; <code>blackbox/raycrafter_bench.py</code>); the first ACT508-500-B is turned round, so the crown sides of the pair face. Its packaged surrogate is the one validated here (SHA-256 on the RayCrafter section). Evaluation #34. The vendor's file is not changed on disk: <code>make_zemax_reference.py</code> inserts the lenses (<code>inserted_surfaces</code> in <code>zemax_analyses.json</code>), and Optiland is built from Zemax's record of the result. The lenses are from SMOD4.5's file (an ACT508-500-B pair and an AC508-075-B), each with its rim. The OPD fails because Optiland's paraxial trace passes through the box, which puts its exit pupil, and so its reference sphere, in the wrong place; with this much aberration that matters.",
  "not_working": [
-  {
-   "what": "RayCrafter: not compared.",
-   "cause": "RayCrafter cannot load a black box yet (<a href=\"https://github.com/raycrafter-optical-design/raycrafter/issues/266\">raycrafter #266</a>)."
-  },
   {
    "what": "Optiland: OPD, Zernike coefficients, MTF and RMS wavefront.",
    "detail": "OPD up to 1.25 waves off; RMS wavefront within 10 %, so partial. With Zemax's exit pupil given to Optiland, the OPD agrees.<!--more-->Optiland's reference sphere runs from the image point to the paraxial exit pupil. Its paraxial trace passes straight through the box, so the exit pupil is in the wrong place. The box alone focuses almost perfectly and this does not show; here the focusing lens's spherical aberration makes it matter. Checked by giving Optiland Zemax's exit pupil (evaluation #119).",

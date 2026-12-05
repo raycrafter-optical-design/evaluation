@@ -54,12 +54,12 @@
     "pupil_mapping_residual": 0.002995942654728038,
     "pupil_density_spread": 1.0399965239027633,
     "mtf_worst_difference": {
-     "tangential": 0.004708018840514444,
-     "sagittal": 0.004708018840514444
+     "tangential": 0.004683008698523769,
+     "sagittal": 0.004683008698523769
     },
     "all_wavelengths_mtf_worst_difference": {
-     "tangential": 0.004708018840514444,
-     "sagittal": 0.004708018840514444
+     "tangential": 0.004683008698523769,
+     "sagittal": 0.004683008698523769
     },
     "strehl": {
      "zemax": 0.448,
@@ -89,12 +89,12 @@
     "pupil_mapping_residual": 0.0029959426547282253,
     "pupil_density_spread": 1.0399965239027635,
     "mtf_worst_difference": {
-     "tangential": 0.0047080188403585965,
-     "sagittal": 0.004708018841487416
+     "tangential": 0.004683008698279034,
+     "sagittal": 0.004683008699471747
     },
     "all_wavelengths_mtf_worst_difference": {
-     "tangential": 0.0047080188403585965,
-     "sagittal": 0.004708018841487416
+     "tangential": 0.004683008698279034,
+     "sagittal": 0.004683008699471747
     },
     "strehl": {
      "zemax": 0.448,

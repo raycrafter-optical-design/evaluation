@@ -405,6 +405,15 @@ def seidel_totals(path: Path) -> np.ndarray:
     return np.array([float(value) for value in line.split()[:5]])
 
 
+def seidel_warning(path: Path) -> str:
+    """Zemax's warnings in a ``seidel.txt`` that a surface it cannot handle "may invalidate the
+    results" (e.g. a black box), joined; "" if there are none."""
+    found = re.findall(
+        r"(?m)^(Surface \d+ is an unsupported type.*)$", path.read_text(encoding="utf-8")
+    )
+    return " ".join(line.strip() for line in found)
+
+
 def grid_distortion_percent(path: Path) -> np.ndarray:
     """Every point's distortion (percent) of a ``grid_distortion.txt``."""
     text = path.read_text(encoding="utf-8")

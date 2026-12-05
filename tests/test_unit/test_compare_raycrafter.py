@@ -615,3 +615,23 @@ def test_a_fan_carried_to_a_moved_image_is_still_interpolated():
         None, 0, SimpleNamespace(pupil=pupil, tangential_error=0.001 * pupil), pupil, pupil, True
     )
     assert len(ours) == 11 and np.allclose(ours, theirs)
+
+
+def test_an_mtf_is_compared_at_raycrafters_own_frequencies():
+    """A coarse RayCrafter curve on the true MTF is a match: a straight line drawn between its
+    points and read at Zemax's fine frequencies is not what RayCrafter gives (review of #139)."""
+    fine = np.linspace(0.0, 20.0, 101)
+    true = np.exp(-fine / 3.0)
+    coarse = np.linspace(0.0, 40.0, 10)  # several cycles/mm apart, past Zemax's last frequency
+    ours = SimpleNamespace(
+        frequency=coarse,
+        tangential=np.exp(-coarse / 3.0),
+        sagittal=np.exp(-coarse / 3.0),
+        unavailable_reason="",
+    )
+    theirs = {"Tangential": (fine, true), "Sagittal": (fine, true)}
+
+    found = compare_raycrafter.compare_mtf(ours, theirs)
+
+    assert found["tangential"] < 1e-3
+    assert found["sagittal"] < 1e-3

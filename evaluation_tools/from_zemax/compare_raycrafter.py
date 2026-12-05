@@ -262,15 +262,22 @@ def worst(ours: np.ndarray, theirs: np.ndarray) -> float:
 
 
 def compare_mtf(result: Any, theirs: dict) -> dict:
-    """Worst difference of an MTF up to RayCrafter's highest frequency, or why there is none."""
+    """Worst difference of an MTF at RayCrafter's own frequencies, as far as Zemax's curve goes
+    (as ``from_raycrafter/compare_zemax.py`` does), or why there is none.
+
+    Zemax's curves are finely sampled (a fraction of a cycle/mm); RayCrafter's has 101 points to
+    its cutoff, which on a strongly aberrated system is several cycles/mm apart. Drawing a
+    straight line between RayCrafter's points and reading it at Zemax's frequencies would score
+    the line, not RayCrafter (0.23 on LSM54-850-in-system, where its own points agree to 0.006).
+    """
     if not len(result.frequency):
         return {"none": result.unavailable_reason or "empty, with no reason given"}
     differences = {}
     for name in ("tangential", "sagittal"):
         frequency, values = theirs[name.capitalize()]
-        inside = frequency <= result.frequency[-1]
-        ours = np.interp(frequency[inside], result.frequency, getattr(result, name))
-        differences[name] = worst(ours, values[inside])
+        inside = result.frequency <= frequency[-1]
+        zemax_there = np.interp(result.frequency[inside], frequency, values)
+        differences[name] = worst(getattr(result, name)[inside], zemax_there)
     return differences
 
 

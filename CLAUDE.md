@@ -97,8 +97,10 @@ Which folder a design is in says what it is evidence for.
      Optiland.
 
   The failures still go in the "Not working on this page" box and the lede (see "Failures must
-  be prominent"). Until RayCrafter can load a surrogate (raycrafter #266), the page says so where
-  its plot and rows will go.
+  be prominent"). RayCrafter cannot read the vendor's file, so its side is built from parts, as a
+  user would (`blackbox/raycrafter_bench.py`: the box from its "Whitebox" catalogue entry, any
+  lenses behind it, Zemax's beam and image plane); anything a user could not do there is a Fail
+  row, not a workaround.
 
 
 # Layout

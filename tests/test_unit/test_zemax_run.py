@@ -194,3 +194,24 @@ def test_the_not_working_box_of_a_generic_page_is_the_rows_and_the_causes_follow
     assert "A cause." in known
     # no failing row: no box of rows, whatever the hand-written text says
     assert 'id="not-working"' not in not_working_html(design, {"RayCrafter": []})
+
+
+def test_a_black_boxs_missing_seidel_sums_are_a_failing_row_with_raycrafters_words():
+    message = "Seidel coefficients need real surfaces: this design has a black box"
+    rows_found = zemax_run_cases.raycrafter_refusal_rows({"seidel_unavailable": message})
+
+    assert [(row["label"], row["result"], row["note"]) for row in rows_found] == [
+        ("Seidel coefficients", "fail", message)
+    ]
+    assert zemax_run_cases.raycrafter_refusal_rows({"seidel_unavailable": ""}) == []
+
+
+def test_a_black_boxs_seidel_refusal_has_no_verdict_where_zemax_warns_its_table_is_invalid():
+    message = "Seidel coefficients need real surfaces: this design has a black box"
+    warning = "Surface 3 is an unsupported type and may invalidate the results."
+    (found,) = zemax_run_cases.raycrafter_refusal_rows(
+        {"seidel_unavailable": message, "zemax_seidel_warning": warning}
+    )
+
+    assert (found["result"], found["difference"]) == (None, "not comparable")
+    assert message in found["note"] and warning in found["note"]

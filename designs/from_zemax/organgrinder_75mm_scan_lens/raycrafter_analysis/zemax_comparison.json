@@ -52,8 +52,8 @@
     "pupil_mapping_residual": 0.00018162411466802157,
     "pupil_density_spread": 1.0023704023940816,
     "mtf_worst_difference": {
-     "tangential": 0.0014589861829474304,
-     "sagittal": 0.0014589861829474304
+     "tangential": 0.0014375830863536665,
+     "sagittal": 0.0014375830863536665
     },
     "strehl": {
      "zemax": 0.989,
@@ -72,8 +72,8 @@
     "pupil_mapping_residual": 0.0005116851172831178,
     "pupil_density_spread": 1.003677614806053,
     "mtf_worst_difference": {
-     "tangential": 0.0012904845363768958,
-     "sagittal": 0.0014089364395227788
+     "tangential": 0.0012701141410791927,
+     "sagittal": 0.0013720109854523654
     },
     "strehl": {
      "zemax": 0.96,
@@ -92,8 +92,8 @@
     "pupil_mapping_residual": 0.00097791877100676,
     "pupil_density_spread": 1.0050735732501104,
     "mtf_worst_difference": {
-     "tangential": 0.0014286136102814595,
-     "sagittal": 0.0015696885336662914
+     "tangential": 0.0014094584117890774,
+     "sagittal": 0.0015481599190995676
     },
     "strehl": {
      "zemax": 0.851,

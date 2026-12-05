@@ -294,11 +294,15 @@ def strehl_sections_html(raycrafter: dict) -> str:
 
 
 def raycrafter_html(
-    raycrafter: dict | None, optiland: dict, row_notes: dict[str, str] | None = None
+    raycrafter: dict | None,
+    optiland: dict,
+    row_notes: dict[str, str] | None = None,
+    intro: str = "",
 ) -> tuple[str, list[dict], dict | None]:
     """RayCrafter's section, its rows, and the "Zemax disagrees with itself" parts of the page
     (``zemax_spread.parts_for``; None if the design is not affected); a short note where it was
-    not compared."""
+    not compared. ``intro`` (HTML) goes under the heading, for a design RayCrafter is not given
+    as a file (a black box, built from parts), whose notes say how it was built."""
     if raycrafter is None:
         return (
             '<section id="verdict-raycrafter">\n  <h2>RayCrafter against Zemax</h2>\n'
@@ -363,22 +367,30 @@ def raycrafter_html(
             else " Here, as an extra comparison, the galvo scan is given ordinary beams at the "
             "equivalent angles; the scan of the file as authored is above."
         )
-    flat_rows = (
-        f"  <p>The rows below are on a system with a flat image.{galvo}</p>\n{table_html(rows)}"
-        if rows
-        else ""
+    # A black box is built from parts and every image is flat: nothing was made flat for it
+    lead = (
+        ""
+        if "surrogate" in raycrafter
+        else (f"  <p>The rows below are on a system with a flat image.{galvo}</p>\n")
     )
+    flat_rows = f"{lead}{table_html(rows)}" if rows else ""
     notes = "".join(f"<li>{html.escape(n)}</li>" for n in raycrafter["import_notes"])
+    intro_html = f"  {intro}\n" if intro else ""
+    notes_title = (
+        "How the design was built in RayCrafter"
+        if "surrogate" in raycrafter
+        else "What RayCrafter said when it imported the file"
+    )
     spread = zemax_spread.parts_for(raycrafter, [*authored_rows, *rows, *unscored])
     return (
         f"""<section id="verdict-raycrafter">
   <h2>RayCrafter against Zemax</h2>
-  <div class="callout warn"><strong class="h">This is RayCrafter's development branch</strong>
+{intro_html}  <div class="callout warn"><strong class="h">This is RayCrafter's development branch</strong>
   <p>Tested at commit <a href="{link}">{commit[:8]}</a> of <code>dev</code>, not the release on PyPI.</p></div>
 {authored}{flat_heading}
 {flat_rows}
 {not_compared_html(unscored)}
-  <details><summary>What RayCrafter said when it imported the file</summary><ul>{notes}</ul></details>
+  <details><summary>{notes_title}</summary><ul>{notes}</ul></details>
 </section>
 {strehl_sections_html(raycrafter)}""",
         authored_rows + rows,
@@ -425,13 +437,15 @@ def psf_figure_ids(raycrafter: dict) -> dict[str, str]:
 def build(
     design_dir: Path,
     optiland_intro: str | None = None,
+    raycrafter_intro: str = "",
     tolerance_overrides: dict[str, tolerances.Tolerance] | None = None,
 ) -> dict | None:
     """The block of a page, and the counts for the landing page; None if there is no Zemax run.
 
     ``optiland_intro`` replaces the paragraph that says what the Optiland column is (for a
-    black-box lens: a surrogate in Optiland, not the vendor's file), and
-    ``tolerance_overrides`` replaces some of the shared tolerances in its rows
+    black-box lens: a surrogate in Optiland, not the vendor's file), ``raycrafter_intro`` adds
+    one under RayCrafter's heading (a black box built in RayCrafter from parts), and
+    ``tolerance_overrides`` replaces some of the shared tolerances in the rows of both tools
     (``tolerances.SURROGATE``).
 
     Returns
@@ -452,9 +466,10 @@ def build(
     row_notes = design.get("row_notes", {})
     with tolerances.overridden(tolerance_overrides or {}):
         ours = zemax_run_cases.with_notes(optiland_rows(optiland), row_notes.get("optiland", {}))
-    theirs_html, theirs, spread = raycrafter_html(
-        raycrafter, optiland, row_notes.get("raycrafter", {})
-    )
+    with tolerances.overridden(tolerance_overrides or {}):
+        theirs_html, theirs, spread = raycrafter_html(
+            raycrafter, optiland, row_notes.get("raycrafter", {}), raycrafter_intro
+        )
     if spread:
         theirs_html += "\n" + spread["section"]
     shown = (*GALVO_SYSTEMS, *FIELD_SYSTEMS, "own_fields_afocal")

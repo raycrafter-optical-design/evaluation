@@ -1,14 +1,15 @@
 """Build the page of a black-box lens (``designs/blackbox/<lens>/``, evaluation #26).
 
 RayCrafter comes first (CLAUDE.md): at the top, Zemax's 2D layout of the box above RayCrafter's
-(``layouts_html``), then RayCrafter's comparison with Zemax (``raycrafter_html``), and only then
-the comparison of the lens's surrogate, in Optiland, with our own Zemax run of the vendor's black
-box (``optiland_analysis/zemax_comparison.json``, written by ``blackbox/compare_zemax.py``), in
-the shared page frame. Until RayCrafter can load a surrogate (raycrafter #266), its places say
-so. ``HTML_summary/template.html`` holds
-the design's own sections, with ``@@ZEMAX_RUN@@`` where the verdict tables and figures go and
-``$GENERATED`` for the date. ``design.json`` gives the title, summary, lede and the hand-written
-"What we know about them" list (``not_working``).
+(``layouts_html``, at one scale), then RayCrafter's comparison with Zemax
+(``raycrafter_analysis/zemax_comparison.json``, written by ``blackbox/raycrafter_comparison.py``:
+the design built in RayCrafter from parts), and only then the comparison of the lens's surrogate,
+in Optiland, with our own Zemax run of the vendor's black box
+(``optiland_analysis/zemax_comparison.json``, written by ``blackbox/compare_zemax.py``), in the
+shared page frame. Both tools' rows are held to the surrogate's limits (``tolerances.SURROGATE``).
+``HTML_summary/template.html`` holds the design's own sections, with ``@@ZEMAX_RUN@@`` where the
+verdict tables and figures go and ``$GENERATED`` for the date. ``design.json`` gives the title,
+summary, lede and the hand-written "What we know about them" list (``not_working``).
 """
 
 from __future__ import annotations
@@ -31,14 +32,13 @@ ZEMAX_SOURCE = (
 )
 COMPARISON = Path("optiland_analysis") / "zemax_comparison.json"
 ZEMAX_LAYOUT = Path("Zemax_layouts") / "cross_section.png"  # save_zemax_layouts.py
-RAYCRAFTER_ISSUE = "https://github.com/raycrafter-optical-design/raycrafter/issues/266"
-NOT_IN_RAYCRAFTER = (
-    f'RayCrafter cannot load a black box yet (<a href="{RAYCRAFTER_ISSUE}">raycrafter #266</a>)'
-)
+RAYCRAFTER_COMPARISON = Path("raycrafter_analysis") / "zemax_comparison.json"
+RAYCRAFTER_LAYOUT = Path("raycrafter_analysis") / "figs" / "layout.png"
 
 
 def layouts_html(design_dir: Path) -> str:
-    """Zemax's 2D layout of the box above RayCrafter's: what a reader looks at first."""
+    """Zemax's 2D layout of the box above RayCrafter's, at one scale: what a reader looks at
+    first."""
     if (design_dir / ZEMAX_LAYOUT).exists():
         settings = design_dir / "zemax_analyses.json"
         inserted = settings.exists() and "inserted_surfaces" in load_json(settings)
@@ -57,19 +57,52 @@ def layouts_html(design_dir: Path) -> str:
             "<code>evaluation_tools\\from_zemax\\</code>: <code>uv run save_zemax_layouts.py "
             f"{html.escape(design_dir.name)}</code>.</p>"
         )
+    if (design_dir / RAYCRAFTER_LAYOUT).exists():
+        raycrafter = (
+            f'<figure><div class="plate"><img src="../{RAYCRAFTER_LAYOUT.as_posix()}" '
+            'alt="RayCrafter\'s 2D layout of the same system, built from parts"></div>'
+            "<figcaption>RayCrafter: the same system built from parts (its ray diagram, "
+            "drawn to Zemax's scale). RayCrafter draws the box as wide as the beam its "
+            "surrogate was fitted to, not as Zemax's aperture.</figcaption></figure>"
+        )
+    else:
+        raycrafter = (
+            "<p><b>RayCrafter:</b> no layout yet: <code>uv run python -m "
+            "evaluation_tools.blackbox.raycrafter_comparison "
+            f"designs/blackbox/{html.escape(design_dir.name)}</code>.</p>"
+        )
     return (
         '<section id="layouts">\n  <h2>Layout: Zemax and RayCrafter</h2>\n  '
         + zemax
-        + f"\n  <p><b>RayCrafter:</b> no layout. {NOT_IN_RAYCRAFTER}.</p>\n</section>\n\n"
+        + "\n  "
+        + raycrafter
+        + "\n</section>\n\n"
     )
 
 
-def raycrafter_html() -> str:
-    """RayCrafter's comparison with Zemax: its place, until RayCrafter can load the box."""
+def raycrafter_html(design_dir: Path) -> str:
+    """RayCrafter's place on a page of a design it has not been compared on yet."""
     return (
         '<section id="raycrafter">\n  <h2>RayCrafter against Zemax</h2>\n'
-        f"  <p>Not compared: {NOT_IN_RAYCRAFTER}. When it can, its rows go here, before "
-        "Optiland's, against the same Zemax run.</p>\n</section>\n\n"
+        "  <p>Not compared yet. Its rows go here, before Optiland's, against the same Zemax run: "
+        "<code>uv run python -m evaluation_tools.blackbox.raycrafter_comparison "
+        f"designs/blackbox/{html.escape(design_dir.name)}</code>.</p>\n</section>\n\n"
+    )
+
+
+def raycrafter_intro(comparison: dict) -> str:
+    """What the RayCrafter column is on this page: the design built from parts, not the file."""
+    check = comparison["surrogate"]
+    commit = comparison["versions"]["raycrafter_commit"][:8]
+    return (
+        "<p>The design built in RayCrafter from parts, as a user would: the box from the "
+        f"catalogue (vendor Whitebox, <code>{html.escape(check['part_number'])}</code>), any "
+        "lenses behind it, and Zemax's beam, fields, wavelengths and image plane. Not the "
+        "vendor's file, which RayCrafter cannot read. Rows are held to the limits of evaluation "
+        f"#33 for a surrogate.{MORE_MARK}Each row is the largest difference from our own Zemax "
+        "run over every field below. RayCrafter's packaged surrogate is the one validated here: "
+        f"SHA-256 of its canonical JSON <code>{check['packaged_sha256'][:12]}</code>, the same "
+        f"as <code>{html.escape(check['validated_file'])}</code> (RayCrafter {commit}).</p>"
     )
 
 
@@ -103,13 +136,20 @@ def ordered_body(design_dir: Path, body: str) -> str:
     """
     generic = re.compile(r'<section id="verdict-raycrafter">.*?</section>\n*', re.S)
     match = generic.search(body)
-    compared = match is not None and "Not compared" not in match[0]
+    # Compared where RayCrafter's comparison exists; the section's text cannot tell, as a row
+    # with no verdict is listed under a "Not compared" heading inside it.
+    compared = match is not None and (design_dir / RAYCRAFTER_COMPARISON).exists()
     if compared:
         body = layouts_html(design_dir) + body
         body = move_section_before(body, "verdict-raycrafter", "surrogate")
     else:
-        body = layouts_html(design_dir) + raycrafter_html() + generic.sub("", body)
+        body = layouts_html(design_dir) + raycrafter_html(design_dir) + generic.sub("", body)
     return move_section_before(body, "zemax-run", "reproduce")
+
+
+def raycrafter_first(failing: dict[str, list[dict]]) -> dict[str, list[dict]]:
+    """The failing rows of each tool with RayCrafter's first, as the page's order asks."""
+    return dict(sorted(failing.items(), key=lambda item: item[0] != "RayCrafter"))
 
 
 def meta_html(design: dict, comparison: dict, run: dict) -> str:
@@ -119,6 +159,11 @@ def meta_html(design: dict, comparison: dict, run: dict) -> str:
     fields = ", ".join(f"{field['field_deg']:g}" for field in system["fields"])
     parts = [
         f"optiland <b>{html.escape(comparison['versions']['optiland'])}</b>",
+        *(
+            [f"raycrafter <b>{run['versions']['raycrafter_commit'][:8]}</b> (dev)"]
+            if "raycrafter_commit" in run["versions"]
+            else []
+        ),
         f"λ <b>{system['wavelength_um']:g} µm</b> (primary)",
         f"fields <b>{fields}°</b>",
         f"surrogate <b>{surrogate['wavelengths_um'][0]:g} to {surrogate['wavelengths_um'][1]:g} "
@@ -145,9 +190,13 @@ def build_design(design_dir: Path, write: bool = True) -> dict:
         zemax_run = (design_dir / "Zemax_reference_output" / "run.json").exists()
         return {"design": design, "dir_name": design_dir.name, "zemax_run": zemax_run}
     comparison = load_json(path)
+    raycrafter_path = design_dir / RAYCRAFTER_COMPARISON
     run = zemax_run_page.build(
         design_dir,
         optiland_intro=surrogate_intro(comparison),
+        raycrafter_intro=raycrafter_intro(load_json(raycrafter_path))
+        if raycrafter_path.exists()
+        else "",
         tolerance_overrides=tolerances.SURROGATE,
     )
     entry = {
@@ -156,6 +205,11 @@ def build_design(design_dir: Path, write: bool = True) -> dict:
         "rows": run["rows"],
         "dir_name": design_dir.name,
     }
+    if "raycrafter_counts" in run:
+        entry |= {
+            "raycrafter_counts": run["raycrafter_counts"],
+            "raycrafter_rows": run["raycrafter_rows"],
+        }
     if not write:
         return entry
 
@@ -167,12 +221,12 @@ def build_design(design_dir: Path, write: bool = True) -> dict:
     frame = FRAME_PATH.read_text(encoding="utf-8")
     page = (
         frame.replace("@@TITLE@@", html.escape(design["title"]))
-        .replace("@@TOOLS@@", "a surrogate in Optiland")
+        .replace("@@TOOLS@@", "RayCrafter and a surrogate in Optiland")
         .replace("@@ZEMAX_SOURCE@@", ZEMAX_SOURCE)
         .replace("@@LEDE@@", design["lede"])
         .replace("@@META@@", meta_html(design, comparison, run))
         .replace("@@NAV@@", navigation_html(body))
-        .replace("@@NOT_WORKING@@", not_working_html(design, run["failing"]))
+        .replace("@@NOT_WORKING@@", not_working_html(design, raycrafter_first(run["failing"])))
         .replace("@@BODY@@", body)
     )
     page = re.sub(r"<!--VIEWER-->.*?<!--/VIEWER-->", "", page, flags=re.S)  # no 3D viewer

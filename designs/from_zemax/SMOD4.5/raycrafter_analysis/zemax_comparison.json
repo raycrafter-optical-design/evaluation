@@ -63,12 +63,12 @@
     "pupil_mapping_residual": 0.06627853678744336,
     "pupil_density_spread": 2.547809258431795,
     "mtf_worst_difference": {
-     "tangential": 0.0401054572552694,
-     "sagittal": 0.0401054572554666
+     "tangential": 0.04008003882839925,
+     "sagittal": 0.04008003882862546
     },
     "huygens_mtf_worst_difference": {
-     "tangential": 0.049027224058201035,
-     "sagittal": 0.049027224058520336
+     "tangential": 0.049027910675264574,
+     "sagittal": 0.049027910675582875
     },
     "zemax_fft_vs_huygens_mtf": {
      "tangential": 0.08055812383289895,
@@ -122,12 +122,12 @@
     "pupil_mapping_residual": 0.06719165772051193,
     "pupil_density_spread": 2.5695568924791385,
     "mtf_worst_difference": {
-     "tangential": 0.03830474541876849,
-     "sagittal": 0.03953825439160916
+     "tangential": 0.038273180799172385,
+     "sagittal": 0.039520211408182154
     },
     "huygens_mtf_worst_difference": {
-     "tangential": 0.053057687561818945,
-     "sagittal": 0.05330133820765148
+     "tangential": 0.05304908353026583,
+     "sagittal": 0.05330125494808535
     },
     "zemax_fft_vs_huygens_mtf": {
      "tangential": 0.0855351866369346,
@@ -181,12 +181,12 @@
     "pupil_mapping_residual": 0.07093141362134898,
     "pupil_density_spread": 2.608008147528242,
     "mtf_worst_difference": {
-     "tangential": 0.03483570419649848,
-     "sagittal": 0.03906927128260529
+     "tangential": 0.03481192659879018,
+     "sagittal": 0.039045505989666496
     },
     "huygens_mtf_worst_difference": {
-     "tangential": 0.058082608656065626,
-     "sagittal": 0.06039057986371554
+     "tangential": 0.058061508180746624,
+     "sagittal": 0.06038876873006582
     },
     "zemax_fft_vs_huygens_mtf": {
      "tangential": 0.09080399504246917,
@@ -240,12 +240,12 @@
     "pupil_mapping_residual": 0.0726821972180153,
     "pupil_density_spread": 2.62615731610668,
     "mtf_worst_difference": {
-     "tangential": 0.0351823442458683,
-     "sagittal": 0.04020484031533325
+     "tangential": 0.035153538089495284,
+     "sagittal": 0.04017286677154372
     },
     "huygens_mtf_worst_difference": {
-     "tangential": 0.06069541335181139,
-     "sagittal": 0.06462428373716678
+     "tangential": 0.06067903947597564,
+     "sagittal": 0.06461329890748968
     },
     "zemax_fft_vs_huygens_mtf": {
      "tangential": 0.09346142142298308,
@@ -299,12 +299,12 @@
     "pupil_mapping_residual": 0.0896369393942401,
     "pupil_density_spread": 2.8191225372528783,
     "mtf_worst_difference": {
-     "tangential": 0.06282733420614417,
-     "sagittal": 0.0852732180729551
+     "tangential": 0.06271927658958035,
+     "sagittal": 0.08521852135681468
     },
     "huygens_mtf_worst_difference": {
-     "tangential": 0.08970297172876068,
-     "sagittal": 0.12016498340788673
+     "tangential": 0.08953530334553789,
+     "sagittal": 0.12008689482050061
     },
     "zemax_fft_vs_huygens_mtf": {
      "tangential": 0.12311177096975146,
