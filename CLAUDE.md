@@ -75,7 +75,7 @@ hidden, worked round or left to the reader to piece together.**
   saying the comparison used a flat image was not enough.
 
 
-# Two kinds of design
+# Kinds of design
 
 Which folder a design is in says what it is evidence for.
 
@@ -85,14 +85,17 @@ Which folder a design is in says what it is evidence for.
   must export it as a `.zmx` that Zemax traces to the numbers RayCrafter gives. A person runs
   Zemax (see "Running Zemax"), as reloading the export in RayCrafter or Optiland proves little.
   `from_raycrafter/compare_zemax.py` compares, `pages/raycrafter_page.py` writes the page.
+- **`designs/blackbox/<lens>/`: a vendor's black-box lens** (evaluation #26). Zemax traces it
+  without showing what is inside; a surrogate fitted to rays through it must give what Zemax gives.
+  The vendor's archive goes in the design's git-ignored `vendor/` and is never committed.
 
 
 # Layout
 
 The layout of the repository and of each design's folder is described once, in `README.md`
 ("Layout"). Read it before starting work, and keep it up to date in the same commit when you
-add, move or remove a file or module. In short: `designs/from_zemax/` and
-`designs/from_raycrafter/` hold the designs, `evaluation_tools/` the code, `upstream/` the
+add, move or remove a file or module. In short: `designs/from_zemax/`,
+`designs/from_raycrafter/` and `designs/blackbox/` hold the designs, `evaluation_tools/` the code, `upstream/` the
 Optiland problems and their reproductions, and `log.md` the decisions.
 
 

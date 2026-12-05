@@ -1,0 +1,162 @@
+"""The black box surrogate, on a synthetic lens whose answer is known."""
+
+import numpy as np
+import pytest
+
+from evaluation_tools.blackbox import surrogate_file
+from evaluation_tools.blackbox.fit_blackbox import box_length_mm, launched
+from evaluation_tools.blackbox.optiland_import import build_optic
+from evaluation_tools.blackbox.ray_transfer import Clipping, Invariants, RayTransfer
+
+RADIUS_MM, SINE = 5.0, 0.25
+FOCAL_MM, THICKNESS_MM, APERTURE_MM = 50.0, 10.0, 4.0
+
+
+def random_rays(count: int, seed: int) -> np.ndarray:
+    """Rays (n, 4) uniform over the domain."""
+    generator = np.random.default_rng(seed)
+    radius = np.sqrt(generator.random((count, 2))) * [RADIUS_MM, SINE]
+    angle = 2 * np.pi * generator.random((count, 2))
+    x, y = radius * np.cos(angle), radius * np.sin(angle)
+    return np.column_stack([x[:, 0], y[:, 0], x[:, 1], y[:, 1]])
+
+
+def thin_lens(rays: np.ndarray) -> tuple[np.ndarray, np.ndarray, np.ndarray]:
+    """A paraxial lens on the input plane, then ``THICKNESS_MM``, with an aperture behind it."""
+    r, d = rays[:, :2], rays[:, 2:]
+    d_out = d - r / FOCAL_MM
+    r_out = r + THICKNESS_MM * d_out
+    path = THICKNESS_MM - (r * r).sum(1) / (2 * FOCAL_MM)
+    blocked = np.hypot(*r_out.T) > APERTURE_MM
+    return np.hstack([r_out, d_out]), path, blocked
+
+
+def synthetic() -> surrogate_file.Surrogate:
+    """The surrogate fitted to the synthetic lens."""
+    invariants = Invariants(RADIUS_MM, SINE)
+    rays = random_rays(4000, 1)
+    out, path, blocked = thin_lens(rays)
+    transfer = RayTransfer(invariants, 2)
+    transfer.fit(rays[~blocked], out[~blocked], path[~blocked])
+    clipping = Clipping(invariants, 2)
+    clipping.fit(rays, blocked)
+    entry = surrogate_file.Wavelength(0.8, transfer, clipping, {})
+    return surrogate_file.Surrogate(
+        "synthetic", "full-prescription", {}, invariants, THICKNESS_MM, 0.0, 60.0, [entry]
+    )
+
+
+def test_a_written_file_traces_as_the_lens_does(tmp_path):
+    synthetic().write(tmp_path / "lens.json")
+    surrogate = surrogate_file.read(tmp_path / "lens.json")
+
+    rays = random_rays(2000, 2)
+    out, path, good = surrogate.trace(rays, 0.8)
+    expected_out, expected_path, blocked = thin_lens(rays)
+
+    assert np.mean(good == ~blocked) > 0.995
+    np.testing.assert_allclose(out[good], expected_out[good], atol=1e-10)
+    np.testing.assert_allclose(path[good], expected_path[good], atol=1e-10)
+    assert np.isnan(out[~good]).all()
+
+
+def test_paraxial_numbers_come_from_the_fit():
+    paraxial = synthetic().paraxial(0.8)
+
+    assert paraxial["effective_focal_length_mm"] == pytest.approx(FOCAL_MM)
+    # A thin lens on the input plane: both principal planes and its image of that plane are there
+    assert paraxial["rear_principal_plane_z_mm"] == pytest.approx(0.0, abs=1e-9)
+    assert paraxial["front_principal_plane_z_mm"] == pytest.approx(0.0, abs=1e-9)
+    assert paraxial["exit_pupil_z_mm"] == pytest.approx(0.0, abs=1e-9)
+
+
+def test_rays_outside_the_domain_are_not_extrapolated():
+    out, _, good = synthetic().trace(np.array([[RADIUS_MM * 1.01, 0.0, 0.0, 0.0]]), 0.8)
+
+    assert not good[0]
+    assert np.isnan(out).all()
+
+
+def test_a_wavelength_the_file_lacks_is_refused():
+    with pytest.raises(ValueError, match="no wavelength 0.9 um and cannot interpolate"):
+        synthetic().trace(random_rays(2, 3), 0.9)
+
+
+def test_another_file_is_refused(tmp_path):
+    (tmp_path / "other.json").write_text('{"format": "something"}', encoding="utf-8")
+
+    with pytest.raises(ValueError, match="not a blackbox-ray-transfer file"):
+        surrogate_file.read(tmp_path / "other.json")
+
+
+def test_box_length_from_the_same_ray_on_two_planes():
+    at_box = {"y": 3.0, "m": -0.04, "n": 0.9992, "error": 0}
+    after = {**at_box, "y": 3.0 - 0.04 / 0.9992 * 50.89}
+    probe = {"found": {"box surface": 2, "ray agreement": {"by_field_and_pupil": {}}}}
+    probe["found"]["ray agreement"]["by_field_and_pupil"] = {"2": [at_box], "3": [after]}
+
+    assert box_length_mm(probe) == pytest.approx(50.89)
+
+
+def test_launched_rays_follow_zemax_field_angles():
+    ray = launched(np.array([[0.0, 1.0, 0.5, 0.0]]), 4.0, 10.0)[0]
+
+    angle = np.radians(10.0)
+    np.testing.assert_allclose(ray, [2.0, 0.0, 0.0, np.sin(angle)], atol=1e-15)
+
+
+def test_optiland_traces_real_rays_through_the_surrogate():
+    surrogate = synthetic()
+    optic = build_optic(surrogate, 4.0, [0.0, 3.0], 0.8)
+
+    rays = optic.trace_generic(0.0, 1.0, np.array([0.0, 0.5]), np.array([0.5, 0.0]), 0.8)
+
+    slope = np.radians(3.0)
+    incoming = np.array([[0.0, 1.0, 0.0, np.sin(slope)], [1.0, 0.0, 0.0, np.sin(slope)]])
+    out, _, _ = thin_lens(incoming)
+    along = (surrogate.image_z_mm - THICKNESS_MM) / np.sqrt(1 - (out[:, 2:] ** 2).sum(1))
+    np.testing.assert_allclose(rays.x, out[:, 0] + along * out[:, 2], atol=1e-9)
+    np.testing.assert_allclose(rays.y, out[:, 1] + along * out[:, 3], atol=1e-9)
+    np.testing.assert_allclose(optic.surfaces.y[2], out[:, 1], atol=1e-9)
+
+
+def dispersive(count: int) -> surrogate_file.Surrogate:
+    """The synthetic surrogate at ``count`` wavelengths, its numbers varying as 1 / um²."""
+    surrogate = synthetic()
+    base = surrogate.wavelengths[0]
+    entries = []
+    for um in np.linspace(0.7, 1.1, count):
+        coefficients = {
+            key: value * (1 + 0.01 / um**2) for key, value in base.transfer.coefficients.items()
+        }
+        transfer = RayTransfer(surrogate.invariants, base.transfer.order, coefficients)
+        entries.append(surrogate_file.Wavelength(float(um), transfer, base.clipping, {}))
+    surrogate.wavelengths = entries
+    return surrogate
+
+
+def test_a_wavelength_between_the_files_own_is_interpolated():
+    surrogate = dispersive(surrogate_file.INTERPOLATION_FEWEST)
+
+    found = surrogate.at(0.913).transfer.coefficients["path"]
+
+    expected = synthetic().wavelengths[0].transfer.coefficients["path"] * (1 + 0.01 / 0.913**2)
+    np.testing.assert_allclose(found, expected, rtol=1e-8, atol=1e-10)
+
+
+@pytest.mark.parametrize("um", [0.65, 1.15])
+def test_nothing_is_extrapolated_in_wavelength(um):
+    with pytest.raises(ValueError, match="cannot interpolate"):
+        dispersive(surrogate_file.INTERPOLATION_FEWEST).at(um)
+
+
+def test_no_ray_is_blocked_far_from_every_blocked_ray_sampled():
+    invariants = Invariants(RADIUS_MM, SINE)
+    rays = random_rays(4000, 4)
+    clipping = Clipping(invariants, 2)
+    clipping.fit(rays, np.hypot(rays[:, 0], rays[:, 1]) > 4.0)
+    clipping.coefficients = np.eye(len(clipping.coefficients))[0]  # F = 1 everywhere
+
+    blocked = clipping.blocked(np.array([[0.1, 0.0, 0.0, 0.0], [4.5, 0.0, 0.0, 0.0]]))
+
+    assert list(blocked) == [False, True]

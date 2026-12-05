@@ -1,0 +1,348 @@
+# /// script
+# requires-python = ">=3.10,<3.14"
+# dependencies = ["zospy==2.2.0", "numpy"]
+# ///
+"""Find out what OpticStudio's API gives through a vendor black box (evaluation #26, #29).
+
+Run on the Windows PC that has OpticStudio::
+
+    uv run probe_blackbox.py                 # every .zar in the repository's blackbox_files/
+    uv run probe_blackbox.py --only SL50     # only archives whose name contains "SL50"
+
+For each archive it restores the files, loads the system and records:
+
+- the surfaces and system settings,
+- first-order and pupil operands,
+- whether rays traced from given positions and directions (what a surrogate would be sampled
+  with) agree with rays traced from field and pupil coordinates,
+- which surfaces report ray data, and what optical path and wavefront numbers come through,
+- which rays beyond the file's own fields and scanner position still get through,
+- how fast rays are traced.
+
+Nothing here reads or alters the contents of a black box: it only asks Zemax to trace through it.
+Every step is tried on its own, so one that fails is recorded and the run goes on. Results are
+written to ``probe_output/<archive>/probe.json``.
+"""
+
+from __future__ import annotations
+
+import argparse
+import json
+import math
+import sys
+import tempfile
+import time
+import traceback
+from collections.abc import Callable
+from pathlib import Path
+from typing import Any
+
+# This is run as a script, so the repository is not installed.
+sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
+
+from evaluation_tools.from_zemax.zemax_archive import (  # noqa: E402
+    black_box_folder,
+    black_boxes_for_zemax,
+    lens_file_in,
+    restore_archive,
+)
+
+OPERANDS = ["EFFL", "ISFN", "WFNO", "EPDI", "ENPP", "EXPD", "EXPP"]
+PUPIL_POINTS = [(0.0, 0.0), (0.0, 1.0), (0.0, -1.0), (1.0, 0.0), (0.0, 0.5), (0.7, 0.7)]
+# Rays launched at the surface before the box, well beyond the files' own fields and scanner
+# position, to see where the box stops passing them.
+DOMAIN_ANGLES_DEG = [0.0, 5.0, 10.0, 12.0, 15.0, 20.0, 25.0]
+DOMAIN_HEIGHTS_MM = [-15.0, -10.0, -5.0, -2.0, 0.0, 2.0, 5.0, 10.0, 15.0]
+TIMING_RAYS = 20000
+RAY_COLUMNS = ["ray", "error", "vignette", "x", "y", "z", "l", "m", "n"]
+RAY_COLUMNS += ["normal_l", "normal_m", "normal_n"]
+# A trace from position and direction gives no optical path
+NORMALISED_COLUMNS = [*RAY_COLUMNS, "opd", "intensity"]
+DIRECT_COLUMNS = [*RAY_COLUMNS, "intensity"]
+
+
+def plain(value: Any) -> Any:
+    """A .NET value as something JSON can hold; numbers that are not finite become None."""
+    if isinstance(value, float):
+        return value if math.isfinite(value) else None
+    if isinstance(value, (bool, int, str)) or value is None:
+        return value
+    return str(value)
+
+
+class Probe:
+    """One loaded archive: the connection, what was found and what failed."""
+
+    def __init__(self, zos: Any, oss: Any) -> None:
+        self.zos, self.oss = zos, oss
+        self.found: dict[str, Any] = {}
+        self.failed: dict[str, str] = {}
+
+    def attempt(self, step: str, function: Callable[[], Any]) -> Any:
+        """Run ``function`` and keep its result under ``step``; on failure keep the traceback."""
+        try:
+            result = function()
+        except Exception:  # noqa: BLE001  (OpticStudio raises .NET exceptions of many kinds)
+            print(f"    FAILED {step}")
+            self.failed[step] = traceback.format_exc()
+            return None
+        self.found[step] = result
+        print(f"    done {step}")
+        return result
+
+    def operand(self, name: str, int1: int = 0, int2: int = 0, *data: float) -> Any:
+        """The value of one merit function operand, without adding it to the merit function."""
+        kind = getattr(self.zos.ZOSAPI.Editors.MFE.MeritOperandType, name)
+        padded = [*data, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0][:6]
+        return plain(float(self.oss.MFE.GetOperandValue(kind, int1, int2, *padded)))
+
+    def trace(
+        self,
+        rays: list[tuple],
+        to_surface: int,
+        wavelength: int,
+        from_surface: int | None = None,
+    ) -> list[dict[str, Any]]:
+        """Batch trace unpolarized real rays.
+
+        With ``from_surface`` the rays are ``(x, y, z, l, m, n)`` in that surface's axes;
+        without it they are ``(hx, hy, px, py)`` and the OPD against the chief ray is asked for.
+        """
+        tool = self.oss.Tools.OpenBatchRayTrace()
+        try:
+            tools = self.zos.ZOSAPI.Tools.RayTrace
+            if from_surface is None:
+                batch = tool.CreateNormUnpol(len(rays), tools.RaysType.Real, to_surface)
+                for ray in rays:
+                    batch.AddRay(wavelength, *ray, tools.OPDMode.CurrentAndChief)
+            else:
+                batch = tool.CreateDirectUnpol(
+                    len(rays), tools.RaysType.Real, from_surface, to_surface
+                )
+                for ray in rays:
+                    batch.AddRay(wavelength, *ray)
+            tool.RunAndWaitForCompletion()
+            batch.StartReadingResults()
+            columns = NORMALISED_COLUMNS if from_surface is None else DIRECT_COLUMNS
+            results = []
+            for _ in rays:
+                values = list(batch.ReadNextResult())[1:]  # the first says whether there was one
+                results.append({key: plain(v) for key, v in zip(columns, values)})
+            return results
+        finally:
+            tool.Close()
+
+
+def load_system(probe: Probe, folder: Path) -> str:
+    """Load the restored lens file; return its name."""
+    source = lens_file_in(folder)
+    probe.oss.load(source)
+    return source.name
+
+
+def read_surfaces(probe: Probe) -> list[dict[str, Any]]:
+    """The Lens Data Editor, as far as it can be read."""
+    rows = []
+    for index in range(probe.oss.LDE.NumberOfSurfaces):
+        surface = probe.oss.LDE.GetSurfaceAt(index)
+        rows.append(
+            {
+                "surface": index,
+                "type": plain(surface.TypeName),
+                "comment": plain(surface.Comment),
+                "radius": plain(surface.Radius),
+                "thickness": plain(surface.Thickness),
+                "material": plain(surface.Material),
+                "semi_diameter": plain(surface.SemiDiameter),
+                "is_stop": plain(surface.IsStop),
+            }
+        )
+    return rows
+
+
+def read_settings(probe: Probe) -> dict[str, Any]:
+    """Aperture, fields and wavelengths."""
+    data = probe.oss.SystemData
+    fields = [data.Fields.GetField(i + 1) for i in range(data.Fields.NumberOfFields)]
+    waves = [
+        data.Wavelengths.GetWavelength(i + 1) for i in range(data.Wavelengths.NumberOfWavelengths)
+    ]
+    return {
+        "aperture_type": plain(data.Aperture.ApertureType),
+        "aperture_value": plain(data.Aperture.ApertureValue),
+        "afocal_image_space": plain(data.Aperture.AFocalImageSpace),
+        "ray_aiming": plain(data.RayAiming.RayAiming),
+        "field_type": plain(data.Fields.GetFieldType()),
+        "fields": [{"x": plain(f.X), "y": plain(f.Y)} for f in fields],
+        "wavelengths_um": [plain(w.Wavelength) for w in waves],
+        "primary_wavelength": next(i + 1 for i, w in enumerate(waves) if w.IsPrimary),
+    }
+
+
+def box_surface(surfaces: list[dict[str, Any]]) -> int:
+    """The index of the black box surface."""
+    found = [row["surface"] for row in surfaces if "black" in str(row["type"]).lower()]
+    if len(found) != 1:
+        raise RuntimeError(f"expected one black box surface, found {found}")
+    return found[0]
+
+
+def field_points(settings: dict[str, Any]) -> list[tuple[float, float]]:
+    """The file's fields as normalised coordinates (radial normalisation, fields along x and y)."""
+    largest = max(math.hypot(f["x"], f["y"]) for f in settings["fields"]) or 1.0
+    return [(f["x"] / largest, f["y"] / largest) for f in settings["fields"]]
+
+
+def ray_agreement(probe: Probe, box: int, settings: dict[str, Any]) -> dict[str, Any]:
+    """Trace the same rays by field and pupil, and from their own position and direction."""
+    image = probe.oss.LDE.NumberOfSurfaces - 1
+    wave = settings["primary_wavelength"]
+    rays = [(hx, hy, px, py) for hx, hy in field_points(settings) for px, py in PUPIL_POINTS]
+    at_launch = probe.trace(rays, box - 1, wave)
+    launched = [tuple(r[key] for key in ("x", "y", "z", "l", "m", "n")) for r in at_launch]
+    result: dict[str, Any] = {"by_field_and_pupil": {}, "from_position_and_direction": {}}
+    for surface in sorted({box, box + 1, image}):
+        by_field = probe.trace(rays, surface, wave)
+        direct = probe.trace(launched, surface, wave, from_surface=box - 1)
+        result["by_field_and_pupil"][surface] = by_field
+        result["from_position_and_direction"][surface] = direct
+        differences = [
+            abs(a[key] - b[key])
+            for a, b in zip(by_field, direct)
+            if a["error"] == 0 and b["error"] == 0
+            for key in ("x", "y", "l", "m")
+        ]
+        result[f"largest_difference_surface_{surface}"] = max(differences, default=None)
+        result[f"rays_compared_surface_{surface}"] = len(differences) // 4
+    result["rays"] = rays
+    result["launched"] = launched
+    return result
+
+
+def optical_path(probe: Probe, box: int, settings: dict[str, Any]) -> list[dict[str, Any]]:
+    """Zemax's optical path operand at the surfaces around the box, for a few rays."""
+    image = probe.oss.LDE.NumberOfSurfaces - 1
+    wave = settings["primary_wavelength"]
+    rows = []
+    for hx, hy in field_points(settings):
+        for px, py in PUPIL_POINTS:
+            row: dict[str, Any] = {"hx": hx, "hy": hy, "px": px, "py": py}
+            for surface in sorted({box - 1, box, box + 1, image}):
+                row[f"opth_{surface}"] = probe.operand("OPTH", surface, wave, hx, hy, px, py)
+            rows.append(row)
+    return rows
+
+
+def wavefront(probe: Probe, settings: dict[str, Any]) -> list[dict[str, Any]]:
+    """RMS spot and wavefront operands for each field."""
+    wave = settings["primary_wavelength"]
+    rows = []
+    for hx, hy in field_points(settings):
+        row: dict[str, Any] = {"hx": hx, "hy": hy}
+        for name in ("RSCE", "RWCE", "RWCH"):
+            row[name] = probe.operand(name, 6, wave, hx, hy)
+        rows.append(row)
+    return rows
+
+
+def zernike_text(probe: Probe, folder: Path) -> str:
+    """The Zernike Standard Coefficients window's text for the first field."""
+    ids = probe.zos.ZOSAPI.Analysis.AnalysisIDM
+    analysis = probe.oss.Analyses.New_Analysis(ids.ZernikeStandardCoefficients)
+    try:
+        analysis.ApplyAndWaitForCompletion()
+        target = folder / "zernike.txt"
+        analysis.GetResults().GetTextFile(str(target))
+        return target.read_text(encoding="utf-16")
+    finally:
+        analysis.Close()
+
+
+def accepted_domain(probe: Probe, box: int, settings: dict[str, Any]) -> list[dict[str, Any]]:
+    """Which meridional rays, beyond the file's own, get through to the surface after the box."""
+    rays, labels = [], []
+    for angle in DOMAIN_ANGLES_DEG:
+        for height in DOMAIN_HEIGHTS_MM:
+            radians = math.radians(angle)
+            rays.append((0.0, height, 0.0, 0.0, math.sin(radians), math.cos(radians)))
+            labels.append({"angle_deg": angle, "height_mm": height})
+    results = probe.trace(rays, box + 1, settings["primary_wavelength"], from_surface=box - 1)
+    return [{**label, **result} for label, result in zip(labels, results)]
+
+
+def timing(probe: Probe, box: int, settings: dict[str, Any]) -> dict[str, float]:
+    """How long a large batch takes."""
+    rays = [(0.0, 1e-4 * (i % 100), 0.0, 0.0, 0.0, 1.0) for i in range(TIMING_RAYS)]
+    start = time.perf_counter()
+    probe.trace(rays, box + 1, settings["primary_wavelength"], from_surface=box - 1)
+    return {"rays": TIMING_RAYS, "seconds": time.perf_counter() - start}
+
+
+def probe_archive(zos: Any, oss: Any, archive: Path, output: Path) -> int:
+    """Probe one archive, write ``probe.json`` and return how many steps failed."""
+    print(archive.name)
+    probe = Probe(zos, oss)
+    # The restored files stay in a temporary folder: Zemax must be able to write beside them
+    with tempfile.TemporaryDirectory(ignore_cleanup_errors=True) as temporary:
+        folder = Path(temporary) / "restored"
+        scratch = Path(temporary) / "scratch"
+        folder.mkdir()
+        scratch.mkdir()
+        restored = probe.attempt("restore", lambda: restore_archive(oss, archive, folder))
+        listed = (restored or {}).get("files_in_archive", [])
+        probe.attempt(
+            "black boxes", lambda: black_boxes_for_zemax(folder, black_box_folder(zos), listed)
+        )
+        if probe.attempt("load", lambda: load_system(probe, folder)) is not None:
+            surfaces = probe.attempt("surfaces", lambda: read_surfaces(probe))
+            settings = probe.attempt("settings", lambda: read_settings(probe))
+            for name in OPERANDS:
+                probe.attempt(f"operand {name}", lambda name=name: probe.operand(name, 0, 0))
+            box = surfaces and probe.attempt("box surface", lambda: box_surface(surfaces))
+            if box and settings:
+                probe.attempt("ray agreement", lambda: ray_agreement(probe, box, settings))
+                probe.attempt("optical path", lambda: optical_path(probe, box, settings))
+                probe.attempt("wavefront", lambda: wavefront(probe, settings))
+                probe.attempt("zernike text", lambda: zernike_text(probe, scratch))
+                probe.attempt("accepted domain", lambda: accepted_domain(probe, box, settings))
+                probe.attempt("timing", lambda: timing(probe, box, settings))
+        oss.new()  # let go of the files before the temporary folder is removed
+    destination = output / archive.stem
+    destination.mkdir(parents=True, exist_ok=True)
+    content = {"archive": archive.name, "found": probe.found, "failed": probe.failed}
+    (destination / "probe.json").write_text(json.dumps(content, indent=1), encoding="utf-8")
+    return len(probe.failed)
+
+
+def main() -> int:
+    """Probe every archive."""
+    parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
+    parser.add_argument(
+        "--files", type=Path, default=Path(__file__).resolve().parents[2] / "blackbox_files"
+    )
+    parser.add_argument("--only", help="only archives whose name contains this")
+    arguments = parser.parse_args()
+    archives = sorted(arguments.files.glob("*.zar"))
+    if arguments.only:
+        archives = [a for a in archives if arguments.only.lower() in a.name.lower()]
+    if not archives:
+        raise SystemExit(f"No .zar files to probe in {arguments.files}")
+    if sys.platform != "win32":
+        raise SystemExit("OpticStudio's API needs Windows: run this on the Zemax PC.")
+
+    import zospy
+
+    zos = zospy.ZOS()
+    oss = zos.connect("standalone")
+    versions = {"zospy": zospy.__version__, "opticstudio": str(zos.version)}
+    print(versions)
+    output = arguments.files / "probe_output"
+    output.mkdir(exist_ok=True)
+    (output / "versions.json").write_text(json.dumps(versions), encoding="utf-8")
+    failures = sum(probe_archive(zos, oss, archive, output) for archive in archives)
+    print(f"Finished: {len(archives)} archives, {failures} failed steps. Results in {output}")
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

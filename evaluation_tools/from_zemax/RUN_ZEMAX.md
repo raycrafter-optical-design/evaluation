@@ -62,6 +62,15 @@ over the `.zmx` in OpticStudio.
 A **warning** starting `as_exported:` means that Zemax read the file differently from what the design
 says (aperture, fields, wavelength, afocal image space). That is a result: keep it.
 
+## Black-box lenses
+
+The same command (`uv run make_zemax_reference.py SL50-2P2`). The vendor's archive (`.zar`) is
+not in git: if the script says it is missing, download it from the page it names and save it
+where it says (the design's `vendor/` folder). The script unpacks it with Zemax's own tool, which
+puts the black box (`.ZBB`) in the `BlackBoxes` folder of Zemax's data folder, and loads the lens
+file. A box of the same name already there is kept, not replaced: `run.json` records the size and
+SHA-256 of the box Zemax traced. If the archive's box is not there, nothing is analysed.
+
 ## Pictures of the layout
 
 `uv run save_zemax_layouts.py` saves Zemax's 3D layout of every folded design made in RayCrafter
@@ -81,7 +90,8 @@ Write its `zemax_analyses.md` (what and why) and `zemax_analyses.json` (settings
 
 | Key | What |
 |---|---|
-| `zmx` | the file |
+| `zmx` | the file; for a black-box lens, the lens file inside the archive |
+| `zar`, `zar_source` | black-box lenses: the vendor's archive (relative to the design, in the git-ignored `vendor/`) and the page it is downloaded from |
 | `as_authored.angle_surface` | the coordinate break the configurations turn (its tilt about x) |
 | `as_authored.detailed_angles_deg` | the angles that get maps, PSF and MTF |
 | `field_sweep` | leave out if the file has its own fields. `configuration` with the galvo straight, `galvo_surface`, `set_thickness_mm`, `stop_surface`, `fields_y_deg`, `also_flat_image` |
