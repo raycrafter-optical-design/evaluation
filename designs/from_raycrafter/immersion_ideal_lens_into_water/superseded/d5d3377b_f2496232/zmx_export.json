@@ -1,0 +1,11 @@
+{
+ "raycrafter": "immersion_ideal_lens_into_water.raycrafter",
+ "raycrafter_sha256": "655a7734fcee39cc5ae82c0cff2c721d1b6590f767de52ba246cbae9c1b7443e",
+ "zmx": "immersion_ideal_lens_into_water.zmx",
+ "zmx_sha256": "f24962322103f023777f3004e46376361a43cc088455c6e1171b7cbc69bba6f1",
+ "versions": {
+  "optiland": "0.6.3",
+  "raycrafter": "0.0.9.dev63+gd5d3377b4",
+  "raycrafter_commit": "d5d3377b40443593cb14b1a34265eae860570e5e"
+ }
+}
