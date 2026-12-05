@@ -347,3 +347,15 @@ def apodization_ignored_note(field_systems: list[dict]) -> str:
             "it and lights the pupil evenly (issue 117)"
         )
     return ""
+
+
+def apodization_unweighted_note(field_systems: list[dict]) -> str:
+    """The cause of the "as it comes" RMS spot row where both Zemax and Optiland have the
+    Gaussian beam (a black box's surrogate, given it by hand): Optiland's RMS spot does not weight
+    its rays by it (evaluation #133); else empty."""
+    if any(s.get("zemax_apodized") and s.get("optiland_apodized") for s in field_systems):
+        return (
+            "Zemax weights each ray by the Gaussian beam; Optiland's RMS spot counts every ray "
+            "alike (evaluation #133). Equal weights on hexapolar rings add a little"
+        )
+    return ""

@@ -497,3 +497,7 @@ Clipping by a later part tests where the surrogate puts the rays leaving the box
 ## 2026-12-05: No known-answer black box (#27)
 **Decision:** #27 (encrypt a lens we hold as a BBL, and check the surrogate against both) is closed as superseded; #26 is closed.
 **Why:** Rob. The surrogates are validated against Zemax's own rays through three real vendor boxes and one in a system, which is what #27 was for. Not covered: the surrogate against an open prescription in Optiland. A BBL may also need a hand step in OpticStudio, which the rules forbid.
+
+## 2026-12-05: Review of the black-box work: verdicts stand; the LSM boxes' "RMS spot as it comes" is #133's
+**Decision:** no verdict or tolerance changed (scoreboard identical). On LSM54-850 and LSM04-BB, "RMS spot against field, RmsSpotSizeVsField as it comes" (86 %, 88 %) is now put down to Optiland's unweighted RMS spot (#133), not ring weighting alone: a row note where both programs have the beam (`zemax_run_cases.apodization_unweighted_note`), and the pages' "Not working" items. LSM54-850-in-system's paraxial item gave "no number"; it is 806 mm against -16.14 mm. The black-box counts say they are of the surrogate in Optiland.
+**Why:** Optiland's own hexapolar rays weighted by the beam come within 6 % and 10 % of Zemax, so ring weighting is the small part. The in-system OPD fail (#119) was re-checked: given Zemax's exit pupil, 9e-5 waves. Surrogate fits, the in-system lenses (against RayCrafter's catalogue) and the four repros were checked and stand.

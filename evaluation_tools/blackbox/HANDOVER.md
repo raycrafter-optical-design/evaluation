@@ -22,7 +22,10 @@ Delete this file once the RayCrafter column is on all four black-box pages.
   `lenscatalog/data/whitebox.json.gz`). It was reviewed and the review answered (ccdd2c4).
 - **Optiland problems found** with black boxes: #117 (reader ignores GFAC), #118 (Strehl
   reference), #119 (paraxial trace ignores interaction models), #133 (RMS spot ignores
-  apodization). All were checked independently and are ready for Rob to file.
+  apodization). All were checked independently and are ready for Rob to file. The review of
+  the black-box work (2026-12-05, PR bb-review) re-ran the four repros on 0.6.3 (same output),
+  re-checked that the in-system OPD agrees given Zemax's exit pupil (9e-5 waves), and found that
+  #133, not ring weighting, is most of the "RMS spot as it comes" failure on the LSM boxes.
 
 
 ## Wait for
@@ -44,25 +47,36 @@ Delete this file once the RayCrafter column is on all four black-box pages.
    `surrogate` record in `whitebox.json.gz`) with `blackbox_files/surrogates_range/<lens>.json`
    (by content, e.g. a SHA-256 of the canonical JSON). If they differ, stop and say so: the page
    would otherwise validate a different fit. Record the hash in the results.
-   *Note:* `blackbox_files/` is git-ignored (`.git/info/exclude` in the `evaluation-blackbox`
-   clone) and exists only in that clone. Copy it across when the clones merge, or compare with
-   the surrogate's `source` record instead.
+   *Note:* `blackbox_files/` is not in git. It is in the main Dropbox clone of `evaluation`
+   (ignored there by `/blackbox_files/` in `.git/info/exclude`). In a worktree, symlink it (and
+   each `designs/blackbox/*/vendor/`) from that clone; a symlink is not matched by those
+   folder-only ignore patterns and shows as untracked, so never `git add -A`.
 3. **Build each design in RayCrafter from parts**, as a user would. RayCrafter cannot read the
    vendor's file (it holds an encrypted `.ZBB`), so do not try `Bench.load_zmx` on it (that is
    still Optiland's Fail row). Instead, write `evaluation_tools/blackbox/raycrafter_bench.py`:
-   - `Bench(empty=True)`, then `bench.add_lens("LSM54-850", front_z_mm=..., vendor="Whitebox")`
-     (check the exact part key with `search_lenses`). Place the box so its input plane is where
+   - `Bench(empty=True)`, then
+     `bench.add_lens("Thorlabs LSM54-850", front_z_mm=..., vendor="Whitebox")` (the part keys
+     are "Thorlabs LSM04-BB", "Thorlabs LSM54-850", "Thorlabs SL50-2P2"; check with
+     `search_lenses`). `add_lens` moves a lens to the nearest place with room, so check the
+     returned `front_z_mm` is the one asked for. Place the box so its input plane is where
      Zemax's surface 1 is, from `Zemax_reference_output/own_fields/system.json`, exactly as
      `surrogate_system.build_like_zemax` does for Optiland. The RayCrafter test helper
      `tests/test_unit/test_black_box_part.py::bench` shows the offsets
      (`surrogate.lens_front_z_mm`, `surrogate.image_z_mm`).
    - Beam diameter, field angles and wavelengths as in Zemax's run (`fields.csv`, `system.json`).
-     Gaussian beam profile with the file's `GFAC` (the runs record it; see #117 for the sigma).
+     Gaussian beam profile with the file's `GFAC` (the runs record it). RayCrafter's fill factor
+     is the 1/e^2 diameter over the edge's, so Zemax's amplitude exp(-G rho^2) is F = 1/sqrt(G):
+     F = 1 for `GFAC 1 1` (LSM54-850, LSM04-BB, in-system); SL50-2P2 is evenly lit.
    - Image plane where Zemax's image is.
-   - In LSM54-850-in-system, add ACT508-500-B twice (a pair, the second turned round) and
-     AC508-075-B at the positions in `zemax_analyses.json` (`inserted_surfaces`), and check the
-     radii against the catalogue's. The rims (25.4 mm) are what clip the scan: check RayCrafter
-     blocks the same rays (Zemax: 46 of 331 at 14.5 deg).
+   - In LSM54-850-in-system, add ACT508-500-B twice and AC508-075-B at the positions in
+     `zemax_analyses.json` (`inserted_surfaces`). The **first** ACT508-500-B is turned round
+     (its R = 2471 mm side towards the box), the second is as catalogued, so their crown sides
+     face; the AC508-075-B is as catalogued. The review checked these against RayCrafter's
+     Thorlabs catalogue: radii, thicknesses, glasses and 25.4 mm semi-diameters agree to every
+     digit. The rims are what clip the scan: check RayCrafter blocks the same rays (Zemax: 46 of
+     331 at 14.5 deg).
+   - RayCrafter refuses Seidel sums for a box (PR #267): that is a Fail row with its message,
+     as Optiland's is.
    Any step a user could not do in RayCrafter (a setting it lacks) is a Fail row, not a workaround
    ("Failures must be prominent").
 4. **Compare with the existing Zemax runs** (no new Zemax run is needed). Reuse
@@ -74,7 +88,10 @@ Delete this file once the RayCrafter column is on all four black-box pages.
 5. **Pages:** in `pages/blackbox_page.py`, fill `layouts_html` with RayCrafter's 2D layout
    (`Bench.plot`) under Zemax's at the same scale, and `raycrafter_html` with the rows. Remove
    `NOT_IN_RAYCRAFTER` and its mentions in each design's `lede` and `not_working` once all four
-   are done. RayCrafter's failures go in the "Not working" box and the lede.
+   are done, and "RayCrafter is not compared yet" in `pages/section_pages.py` (the black-box
+   intro). RayCrafter's failures go in the "Not working" box and the lede. The counts: the
+   black-box tile has only a "Surrogate" line (`section_pages.tile_counts`); add RayCrafter's
+   (`landing.py` and `scoreboard.py` already take a design's `raycrafter_counts`).
 6. **Expect** (from the Optiland comparison, not yet seen in RayCrafter): rays at the image to
    about 1e-6 mm; RayCrafter's own paraxial numbers come from the box's 2x2 matrix
    (`core/black_box_paraxial.py`, its workaround for #119), so the first-order rows that fail in

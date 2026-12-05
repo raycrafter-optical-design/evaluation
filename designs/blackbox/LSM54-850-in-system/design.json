@@ -22,13 +22,13 @@
   },
   {
    "what": "Optiland: focal length, f-number, exit pupil and Seidel coefficients.",
-   "detail": "No number (focal length -inf, Seidel NaN). Every real-ray quantity, which is what the surrogate is, agrees.<!--more-->Optiland's paraxial tracer passes paraxial rays straight through a surface with a custom interaction model, so a black box (or any such surface) has no power in it.",
+   "detail": "Wrong: focal length 806 mm against Zemax's -16.14 mm, and the Seidel sums 0.7564 mm off. Every real-ray quantity, which is what the surrogate is, agrees.<!--more-->Optiland's paraxial tracer passes paraxial rays straight through a surface with a custom interaction model, so the box has no power in it and only the inserted lenses count.",
    "cause": "Optiland's paraxial tracer ignores a surface's interaction model (issue 45).",
    "issue": "45"
   },
   {
    "what": "Optiland: RMS spot against field, RmsSpotSizeVsField as it comes.",
-   "detail": "38.28 % off. The same rays weighted by the beam, as Zemax weights them, match.<!--more-->Optiland gives each ray its intensity in the Gaussian beam but takes a plain mean of the ray positions; the spot is set by the focusing lens's spherical aberration, which is largest at the pupil's edge, where the beam is weak.",
+   "detail": "38.28 % off. Optiland counts every ray alike; Zemax weights each by the Gaussian beam. Weighted so, Optiland's own rays match.<!--more-->Optiland gives each ray its intensity in the Gaussian beam but takes a plain mean of the ray positions; the spot is set by the focusing lens's spherical aberration, which is largest at the pupil's edge, where the beam is weak.",
    "cause": "Optiland's RMS spot ignores the pupil apodization (issue 48).",
    "issue": "48"
   },
@@ -36,6 +36,12 @@
    "what": "Optiland: the vendor's file as authored.",
    "detail": "Refused: <code>ValueError: Unsupported Zemax surface type: blackbox</code>. This page therefore compares the surrogate, not the file.<!--more-->The lens file is read out of the vendor's archive without Zemax (<code>from_zemax/zar_file.py</code>).",
    "cause": "a black box is encrypted, so no reader outside Zemax can trace it; that is why the surrogate exists (evaluation #26).",
+   "issue": ""
+  },
+  {
+   "what": "Optiland: RMS wavefront as it comes.",
+   "detail": "Differs, as on every page: RmsWavefrontErrorVsField keeps piston and tilt. Computed as Zemax does, from Optiland's own OPD, it matches.",
+   "cause": "a different meaning, not an error (upstream/optiland_issues_found.md, \"Meanings that differ\").",
    "issue": ""
   }
  ]

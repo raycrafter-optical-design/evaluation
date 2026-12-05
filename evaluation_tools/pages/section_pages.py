@@ -45,8 +45,10 @@ SECTION_LEDES = {
     ),
     BLACKBOX_KIND: (
         "A vendor's black-box lens, which only Zemax can trace, compared through a surrogate "
-        "fitted to rays through it. The page has one sub-section for each black box, with its "
-        "designs under it."
+        "fitted to rays through it. The counts are of the surrogate in Optiland, so they include "
+        "Optiland's own failings (such as its paraxial trace) as well as the surrogate's; "
+        "RayCrafter is not compared yet. The page has one sub-section for each black box, with "
+        "its designs under it."
     ),
 }
 
@@ -101,7 +103,8 @@ def tile_note(kind: str, members: list[dict]) -> str:
     boxes = len({black_box_name(entry) for entry in members})
     waiting = sum(1 for entry in members if "counts" not in entry)
     suffix = f"; {waiting} awaiting a Zemax run" if waiting else ""
-    return f"{boxes} black box{'es' if boxes != 1 else ''}, tested through a surrogate{suffix}."
+    plural = "es" if boxes != 1 else ""
+    return f"{boxes} black box{plural}, tested through a surrogate in Optiland{suffix}."
 
 
 def tile_html(kind: str, entries: list[dict], root_prefix: str = "") -> str:

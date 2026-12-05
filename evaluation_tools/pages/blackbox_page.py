@@ -40,10 +40,15 @@ NOT_IN_RAYCRAFTER = (
 def layouts_html(design_dir: Path) -> str:
     """Zemax's 2D layout of the box above RayCrafter's: what a reader looks at first."""
     if (design_dir / ZEMAX_LAYOUT).exists():
+        settings = design_dir / "zemax_analyses.json"
+        inserted = settings.exists() and "inserted_surfaces" in load_json(settings)
+        what = "the vendor's black box" + (
+            ", with the lenses inserted behind it" if inserted else ""
+        )
         zemax = (
             f'<figure><div class="plate"><img src="../{ZEMAX_LAYOUT.as_posix()}" '
             'alt="Zemax\'s 2D layout of the black box, rays coloured by field"></div>'
-            "<figcaption>Zemax: the vendor's black box (Cross-Section, rays by field).</figcaption>"
+            f"<figcaption>Zemax: {what} (Cross-Section, rays by field).</figcaption>"
             "</figure>"
         )
     else:
