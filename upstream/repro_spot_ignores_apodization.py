@@ -52,4 +52,6 @@ rays = lens.trace(0, 0, WAVELENGTH_UM, num_rays=30, distribution="hexapolar")
 print(f"ray intensity, centre and rim: {float(np.max(rays.i)):.3f}, {float(np.min(rays.i)):.3f}")
 print(f"RMS spot, evenly lit:                  {evenly_lit * 1000:.3f} um")
 print(f"RMS spot, Gaussian beam (SpotDiagram): {rms_spot_mm() * 1000:.3f} um")
-print(f"RMS spot, Gaussian beam, rays weighted by intensity: {intensity_weighted_rms_mm() * 1000:.3f} um")
+print(
+    f"RMS spot, Gaussian beam, rays weighted by intensity: {intensity_weighted_rms_mm() * 1000:.3f} um"
+)
