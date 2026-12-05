@@ -144,6 +144,7 @@ evaluation_tools/
     optiland_import.py       the surrogate as a surface of a pure Optiland system (#32)
     surrogate_system.py      our Zemax run's system rebuilt in Optiland, the surrogate on the box (#33)
     compare_zemax.py         that system against our Zemax run, as compare_optiland does for a file
+    HANDOVER.md              what is left: RayCrafter on the black-box pages (delete when done)
                            (vendor files, samples and surrogates are in the git-ignored blackbox_files/)
   pages/                   comparison.py (verdicts from tolerances), zemax_run.py (verdict rows
                            against our own Zemax run), zemax_run_cases.py (rows only some
