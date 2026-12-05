@@ -73,7 +73,8 @@ AFOCAL_RAYS = (
     " on to the image plane."
 )
 SPOTS_CAPTION = (
-    "Spot diagrams about the chief ray: Zemax's rays (red dots) and RayCrafter's (blue dots)."
+    "Spot diagrams about the chief ray: Zemax's rays (red rings) and RayCrafter's (blue dots); "
+    "where they agree each dot sits in a ring."
 )
 RAY_DIFFERENCES_CAPTION = (
     "The rays both programs trace: worst difference at the image, against field."

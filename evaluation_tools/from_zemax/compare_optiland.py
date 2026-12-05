@@ -53,7 +53,7 @@ from evaluation_tools.plot_style import (
     OPTILAND_SPOT_MARKS,
     ZEMAX_COLOUR,
     ZEMAX_MARKS,
-    ZEMAX_SPOT_MARKS,
+    spot_marks,
 )
 
 SECOND_COLOUR = OPTILAND_SECOND_COLOUR
@@ -719,7 +719,7 @@ def spots_figure(design_dir: Path, source: Path, work: Path, angles: list[float]
     extent = 1150 * max(np.max(np.abs(v - v.mean())) for pair in spots for s in pair for v in s)
     for index, (angle, pair) in enumerate(zip(angles, spots)):
         for row, ((x, y), marks, label) in enumerate(
-            zip(pair, (ZEMAX_SPOT_MARKS, OPTILAND_SPOT_MARKS), ("Zemax", "Optiland"))
+            zip(pair, (spot_marks(ZEMAX_COLOUR), OPTILAND_SPOT_MARKS), ("Zemax", "Optiland"))
         ):
             ax = axes[row, index]
             ax.plot(1000 * (x - x.mean()), 1000 * (y - y.mean()), **marks, label=label)

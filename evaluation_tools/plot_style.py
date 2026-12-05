@@ -7,8 +7,9 @@ filled diamond, Optiland a filled triangle), and the lightness differs too, so t
 black-and-white print still tells them apart. Use these constants, never a hex code, for a
 program's data in a figure.
 
-Spot diagrams are the exception to the marker shapes: there every program is a small filled dot
-(``spot_marks``) and only the colour tells them apart.
+Spot diagrams are the exception to the marker shapes (``spot_marks``): Zemax is a hollow ring
+drawn underneath and the tool tested a small filled dot on top, so that agreement reads as a dot
+in each ring.
 """
 
 from __future__ import annotations
@@ -33,15 +34,35 @@ RAYCRAFTER_MARKS = {"color": RAYCRAFTER_COLOUR, "ls": "none", "marker": "D", "ms
 OPTILAND_MARKS = {"color": OPTILAND_COLOUR, "ls": "none", "marker": "^", "ms": 5, "zorder": 6}
 
 
-def spot_marks(colour: str) -> dict:
+def spot_marks(colour: str, reference: bool = False) -> dict:
     """Matplotlib keyword arguments of one program's points in a spot diagram.
 
-    Every program's rays are the same small filled dot, a little transparent so that dots of
-    two programs on top of each other both show; the colour alone says which program.
+    The tool being tested is a small filled dot, drawn on top. The reference (Zemax) is a larger
+    hollow ring, drawn underneath. Where the two agree, as RayCrafter's rays do to about 1e-9 mm,
+    each dot sits in a ring and both colours show; a disagreement leaves an empty ring or a
+    stray dot. Two filled dots of the same size would hide one another.
     """
-    return {"color": colour, "ls": "none", "marker": "o", "ms": 3.5, "alpha": 0.75, "mew": 0}
+    if reference:
+        return {
+            "color": colour,
+            "ls": "none",
+            "marker": "o",
+            "ms": 7,
+            "mfc": "none",
+            "mew": 0.6,
+            "zorder": 2,
+        }
+    return {
+        "color": colour,
+        "ls": "none",
+        "marker": "o",
+        "ms": 3,
+        "alpha": 0.9,
+        "mew": 0,
+        "zorder": 3,
+    }
 
 
-ZEMAX_SPOT_MARKS = spot_marks(ZEMAX_COLOUR)
+ZEMAX_SPOT_MARKS = spot_marks(ZEMAX_COLOUR, reference=True)
 RAYCRAFTER_SPOT_MARKS = spot_marks(RAYCRAFTER_COLOUR)
 OPTILAND_SPOT_MARKS = spot_marks(OPTILAND_COLOUR)
