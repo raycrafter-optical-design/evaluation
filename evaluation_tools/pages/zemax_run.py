@@ -346,6 +346,7 @@ def optiland_spot_rows(field_systems: list[dict], fields: list[dict]) -> list[di
                 joined(scans, "optiland_own"),
                 joined(scans, "zemax"),
                 unlit
+                or zemax_run_cases.apodization_unweighted_note(field_systems)
                 or "Equal weights on hexapolar rings count the pupil's edge too much, and only the "
                 "rays that get through count",
                 skip_missing=True,

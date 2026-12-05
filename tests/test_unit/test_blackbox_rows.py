@@ -153,6 +153,15 @@ def test_the_rms_spot_rows_name_the_ignored_gaussian_beam():
     assert zemax_run_cases.apodization_ignored_note([{}]) == ""  # an analysis from before
 
 
+def test_the_as_it_comes_spot_row_names_the_unweighted_rays_where_both_have_the_beam():
+    # A surrogate given the Gaussian beam: Optiland's own RMS spot still counts rays alike, which
+    # is most of the difference there (LSM54-850: 86 %, 6 % once weighted), not ring weights
+    both = [{"zemax_apodized": True, "optiland_apodized": True}]
+    assert "evaluation #133" in zemax_run_cases.apodization_unweighted_note(both)
+    for system in ({"zemax_apodized": True, "optiland_apodized": False}, {}):
+        assert zemax_run_cases.apodization_unweighted_note([system]) == ""
+
+
 def test_a_known_cause_needs_no_detail_or_issue():
     # "RayCrafter: not compared." on the black-box pages has neither, and stopped the build
     items = known_causes_items(

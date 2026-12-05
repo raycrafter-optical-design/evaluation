@@ -919,7 +919,7 @@ Also: the *Seidel coefficients, sizes* row fails because of the r^4 term (entry 
 
 **File:** `optiland/analysis/spot_diagram/core.py`, `SpotDiagram.rms_spot_radius`: `sqrt(mean(x**2 + y**2))`, unweighted, as is the centroid; `RmsSpotSizeVsField` uses it.
 
-**Symptom:** a singlet with a Gaussian beam (1/e^2 at the rim): RMS spot 82.341 µm with and without the apodization, 54.438 µm with the rays weighted by their intensity, as Zemax's `RSCE` weights them. On LSM54-850-in-system, "RMS spot against field, RmsSpotSizeVsField as it comes" fails by 38 %; the same rays weighted match.
+**Symptom:** a singlet with a Gaussian beam (1/e^2 at the rim): RMS spot 82.341 µm with and without the apodization, 54.438 µm with the rays weighted by their intensity, as Zemax's `RSCE` weights them. "RMS spot against field, RmsSpotSizeVsField as it comes" fails by 38 % on LSM54-850-in-system, 86 % on LSM54-850 and 88 % on LSM04-BB. Weighting Optiland's own hexapolar rays (10 rings) by the beam leaves 6.5 %, 6 % and 10 %, which is the ring weighting of "Meanings that differ"; weighted with Zemax's pupil sampling too, they match (the rows "from Optiland's rays").
 
 **Repro:** [`repro_spot_ignores_apodization.py`](repro_spot_ignores_apodization.py). No PR: whether the geometric RMS spot is weighted by the beam (and by absorption) is the maintainers' choice.
 

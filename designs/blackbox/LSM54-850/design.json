@@ -7,7 +7,7 @@
  "optiland_version": "0.6.3",
  "source": "https://www.thorlabs.com/item/LSM54-850",
  "raycrafter": "not run: RayCrafter cannot load a black box",
- "lede": "A vendor's black box, which only Zemax can trace. <b>RayCrafter cannot load it yet</b> (<a href=\"https://github.com/raycrafter-optical-design/raycrafter/issues/266\">raycrafter #266</a>). In Optiland a surrogate fitted to rays through the box stands in for the vendor's file, which Optiland refuses. Its rays are within 2e-10 mm of Zemax's, and OPD, wavefront, Strehl ratio and MTF match. Fails: the paraxial numbers and the Strehl ratio as it comes.<!--more-->The surrogate (evaluation #29) maps a ray on a plane in front of the box to the ray leaving it and its optical path, per wavelength, with polynomials fitted to rays Zemax traced through the box. It is placed where Zemax puts the box, with Zemax's other surfaces, aperture, fields, wavelengths and the file's Gaussian beam, and compared with our own Zemax run quantity by quantity, as a lens Optiland can read is. Rays, OPD, RMS wavefront and Strehl ratio are held to the limits of evaluation #33. The paraxial numbers fail because Optiland's paraxial tracer passes straight through the box (issue 45).",
+ "lede": "A vendor's black box, which only Zemax can trace. <b>RayCrafter cannot load it yet</b> (<a href=\"https://github.com/raycrafter-optical-design/raycrafter/issues/266\">raycrafter #266</a>). In Optiland a surrogate fitted to rays through the box stands in for the vendor's file, which Optiland refuses. Its rays are within 2e-10 mm of Zemax's, and OPD, wavefront, Strehl ratio and MTF match. Fails: the paraxial numbers, and Optiland's own RMS spot and Strehl ratio (issues 45, 48, 47).<!--more-->The surrogate (evaluation #29) maps a ray on a plane in front of the box to the ray leaving it and its optical path, per wavelength, with polynomials fitted to rays Zemax traced through the box. It is placed where Zemax puts the box, with Zemax's other surfaces, aperture, fields, wavelengths and the file's Gaussian beam, and compared with our own Zemax run quantity by quantity, as a lens Optiland can read is. Rays, OPD, RMS wavefront and Strehl ratio are held to the limits of evaluation #33. The paraxial numbers fail because Optiland's paraxial tracer passes straight through the box (issue 45).",
  "not_working": [
   {
    "what": "RayCrafter: not compared.",
@@ -32,9 +32,15 @@
    "issue": ""
   },
   {
-   "what": "Optiland: RMS spot and RMS wavefront as they come.",
-   "detail": "Differ, as on every page: RmsSpotSizeVsField weights hexapolar rings evenly, and RmsWavefrontErrorVsField keeps piston and tilt. Computed as Zemax does, from Optiland's own rays, both match.",
-   "cause": "different meanings, not errors (upstream/optiland_issues_found.md, \"Meanings that differ\").",
+   "what": "Optiland: RMS spot against field, RmsSpotSizeVsField as it comes.",
+   "detail": "86 % off. Optiland counts every ray alike; Zemax weights each by the Gaussian beam. Weighted so, Optiland's own rays match.<!--more-->Most of the difference is the weighting: the same hexapolar rays weighted by the beam come within a few percent of Zemax, the rest being equal weights on hexapolar rings, a different meaning (upstream/optiland_issues_found.md, \"Meanings that differ\").",
+   "cause": "Optiland's RMS spot ignores the pupil apodization (issue 48).",
+   "issue": "48"
+  },
+  {
+   "what": "Optiland: RMS wavefront as it comes.",
+   "detail": "Differs, as on every page: RmsWavefrontErrorVsField keeps piston and tilt. Computed as Zemax does, from Optiland's own OPD, it matches.",
+   "cause": "a different meaning, not an error (upstream/optiland_issues_found.md, \"Meanings that differ\").",
    "issue": ""
   }
  ]
