@@ -873,7 +873,7 @@ Also: the *Seidel coefficients, sizes* row fails because of the r^4 term (entry 
 
 ## 45. Paraxial calculations ignore a surface's interaction model — CONFIRMED (cause located)
 
-**Tracked in:** evaluation issue (PARAXIAL_ISSUE).
+**Tracked in:** [#119](https://github.com/raycrafter-optical-design/evaluation/issues/119).
 
 **Upstream:** not filed. No existing report found (searched "interact_paraxial_rays", "paraxial interaction model", "phase surface paraxial focal length"). Same on main 2dfdd34.
 
@@ -885,7 +885,7 @@ Also: the *Seidel coefficients, sizes* row fails because of the r^4 term (entry 
 
 ## 46. The Zemax reader ignores the pupil apodization (GFAC) — CONFIRMED, PR ready
 
-**Tracked in:** evaluation issue (GFAC_ISSUE).
+**Tracked in:** [#117](https://github.com/raycrafter-optical-design/evaluation/issues/117).
 
 **Upstream:** not filed. No existing report found (searched "GFAC", "apodization zemax"). Same on main 2dfdd34.
 
@@ -899,7 +899,7 @@ Also: the *Seidel coefficients, sizes* row fails because of the r^4 term (entry 
 
 ## 47. With an apodized pupil, the FFT PSF's Strehl ratio is against an evenly lit pupil — CONFIRMED (by design)
 
-**Tracked in:** evaluation issue (STREHL_ISSUE).
+**Tracked in:** [#118](https://github.com/raycrafter-optical-design/evaluation/issues/118).
 
 **Upstream:** not filed. No existing report found (searched "strehl apodization", "strehl normalization"). Same on main 2dfdd34.
 
