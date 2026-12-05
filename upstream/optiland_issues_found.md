@@ -891,7 +891,7 @@ Also: the *Seidel coefficients, sizes* row fails because of the r^4 term (entry 
 
 **File:** `optiland/fileio/zemax/reader/parser.py`: no `GFAC` entry in the operand table, so the line is skipped without a warning.
 
-**Symptom:** `GFAC 1 1` (Gaussian, factor 1: amplitude exp(-rho^2)) loads as an evenly lit pupil. On the repro's singlet the axial MTF at 50 /mm is 0.0668 as read and 0.0565 with the Gaussian. Of our designs made in Zemax, SMOD4.5 is apodized (`GFAC 1 1`); the black-box lenses LSM54-850 and LSM04-BB are too (rebuilt here with the apodization set by hand).
+**Symptom:** `GFAC 1 1` (Gaussian, factor 1: amplitude exp(-rho^2)) loads as an evenly lit pupil. On the repro's singlet the axial MTF at 50 /mm is 0.0668 as read and 0.0565 with the Gaussian. Of our designs made in Zemax, SMOD4.5 is apodized (`GFAC 1 1`): its two Optiland "RMS spot against field" rows fail by 44 % and 87 % against Zemax's operand, which weights each ray by intensity (#120). The black-box lenses LSM54-850 and LSM04-BB are apodized too (rebuilt here with the apodization set by hand).
 
 **Fix:** read `GFAC <factor> <type>`; type 1 becomes `GaussianApodization(sigma=1 / (2 sqrt(G)))` (Zemax's intensity exp(-2 G rho^2) equals Optiland's exp(-rho^2 / (2 sigma^2))); type 2 (cosine cubed) warns. Patches: [`patches/zemax_reader_apodization.master.patch`](patches/zemax_reader_apodization.master.patch) (against main 2dfdd34) and [`patches/zemax_reader_apodization.0.6.3.patch`](patches/zemax_reader_apodization.0.6.3.patch), with a test that fails without the fix.
 

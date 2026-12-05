@@ -332,19 +332,21 @@ def optiland_spot_rows(field_systems: list[dict], fields: list[dict]) -> list[di
     if not scans:
         return rows
     if trusted:
+        unlit = zemax_run_cases.apodization_ignored_note(field_systems)
         rows += [
             spot_row(
                 "RMS spot against field, from Optiland's rays",
                 joined(scans, "optiland_rays"),
                 joined(scans, "zemax"),
-                "With the pupil averaging Zemax uses (Gaussian quadrature)",
+                unlit or "With the pupil averaging Zemax uses (Gaussian quadrature)",
                 skip_missing=True,
             ),
             spot_row(
                 "RMS spot against field, RmsSpotSizeVsField as it comes",
                 joined(scans, "optiland_own"),
                 joined(scans, "zemax"),
-                "Equal weights on hexapolar rings count the pupil's edge too much, and only the "
+                unlit
+                or "Equal weights on hexapolar rings count the pupil's edge too much, and only the "
                 "rays that get through count",
                 skip_missing=True,
             ),

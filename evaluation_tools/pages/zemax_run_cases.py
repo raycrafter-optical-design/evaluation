@@ -336,3 +336,14 @@ def note_listing_angles(rows: list[dict], angles: list[dict]) -> None:
         for verdict in rows:
             if verdict["label"].endswith(f": {word}"):
                 verdict["note"] = join_notes(verdict["note"], note)
+
+
+def apodization_ignored_note(field_systems: list[dict]) -> str:
+    """The cause of the RMS spot rows where Zemax's file has a Gaussian beam and Optiland's system,
+    read from the file, has none (its reader ignores GFAC); else empty."""
+    if any(s.get("zemax_apodized") and not s.get("optiland_apodized") for s in field_systems):
+        return (
+            "Zemax weights each ray by the file's Gaussian beam (GFAC); Optiland's reader ignores "
+            "it and lights the pupil evenly (issue 117)"
+        )
+    return ""
