@@ -603,5 +603,12 @@
    1.07
   ],
   "sampled_wavelengths": 16
- }
+ },
+ "vendor_files": [
+  {
+   "file": "STN012326-S02.zmx",
+   "in_archive": true,
+   "refused": "ValueError: Unsupported Zemax surface type: blackbox"
+  }
+ ]
 }

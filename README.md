@@ -90,6 +90,7 @@ evaluation_tools/
                              ray lands there), and RayCrafter's rays at Zemax's pupil points at that angle
     zemax_settings.py        what that run does for each design
     zemax_archive.py         that run's opening of a vendor archive (.zar): unpacked, black boxes placed
+    zar_file.py              a vendor archive read without Zemax (its LZW), for Optiland
     zemax_glass.py           that run's glass index tables and ignored surfaces
     zemax_windows.py         that run's analysis windows and the files they become
     zemax_rays.py            that run's ray traces and numbers of one field or configuration
@@ -185,9 +186,8 @@ designs/from_raycrafter/<name>/   (designs/from_raycrafter/README.md has more)
   HTML_summary/index.html  generated page
 
 designs/blackbox/<lens>/   (a vendor's black-box lens, e.g. Thorlabs SL50-2P2)
-  vendor/                  the vendor's archive (.zar), and the lens file the Zemax run unpacked
-                           from it; git-ignored, never committed: where to download it is
-                           zar_source in zemax_analyses.json
+  vendor/                  the vendor's archive (.zar); git-ignored, never committed: where to
+                           download it is zar_source in zemax_analyses.json
   zemax_analyses.md/.json  as above; zar names the archive and zmx the lens file inside it
   Zemax_reference_output/  Zemax through the vendor's box; ground truth, never edited
   optiland_analysis/       the surrogate in Optiland against that output (README.md lists the files)

@@ -603,5 +603,12 @@
    1.38
   ],
   "sampled_wavelengths": 21
- }
+ },
+ "vendor_files": [
+  {
+   "file": "LSM04-BB Black Box.zmx",
+   "in_archive": true,
+   "refused": "ValueError: Unsupported Zemax surface type: blackbox"
+  }
+ ]
 }

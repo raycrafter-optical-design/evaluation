@@ -229,13 +229,6 @@ def opened_lens_file(
                 restored, black_box_folder(zos), record["files_in_archive"]
             )
             source = lens_file_in(restored, settings["zmx"])
-            # A copy beside the archive (git-ignored), for Optiland to be tried on the file as
-            # authored (``blackbox/compare_zemax.py``): it cannot be read out of the archive
-            # without Zemax.
-            kept = design_dir / "vendor" / source.name
-            if not kept.exists():
-                shutil.copyfile(source, kept)
-                record["lens_file_kept"] = f"vendor/{source.name}"
         except RuntimeError as error:
             oss.new()
             raise SystemExit(f"{archive.name}: {error}") from error

@@ -7,7 +7,7 @@
  "optiland_version": "0.6.3",
  "source": "https://www.thorlabs.com/item/LSM54-850",
  "raycrafter": "not run: RayCrafter cannot load a black box",
- "lede": "A vendor's black box, which only Zemax can trace, replaced in Optiland by a surrogate fitted to rays through it. <b>This is not the vendor's file</b>, which Optiland cannot read. The surrogate puts rays within 2e-10 mm of Zemax's and matches OPD, wavefront, Strehl ratio and MTF. Fails: the paraxial numbers and the Strehl ratio as it comes.<!--more-->The surrogate (evaluation #29) maps a ray on a plane in front of the box to the ray leaving it and its optical path, per wavelength, with polynomials fitted to rays Zemax traced through the box. It is placed where Zemax puts the box, with Zemax's other surfaces, aperture, fields, wavelengths and the file's Gaussian beam, and compared with our own Zemax run quantity by quantity, as a lens Optiland can read is. Rays, OPD, RMS wavefront and Strehl ratio are held to the limits of evaluation #33. The paraxial numbers fail because Optiland's paraxial tracer passes straight through the box (issue 45).",
+ "lede": "A vendor's black box, which only Zemax can trace, replaced in Optiland by a surrogate fitted to rays through it. <b>This is not the vendor's file</b>, which Optiland cannot read. The surrogate puts rays within 2e-10 mm of Zemax's and matches OPD, wavefront, Strehl ratio and MTF. Fails: the paraxial numbers, the Strehl ratio as it comes, and the vendor's file itself, which Optiland refuses.<!--more-->The surrogate (evaluation #29) maps a ray on a plane in front of the box to the ray leaving it and its optical path, per wavelength, with polynomials fitted to rays Zemax traced through the box. It is placed where Zemax puts the box, with Zemax's other surfaces, aperture, fields, wavelengths and the file's Gaussian beam, and compared with our own Zemax run quantity by quantity, as a lens Optiland can read is. Rays, OPD, RMS wavefront and Strehl ratio are held to the limits of evaluation #33. The paraxial numbers fail because Optiland's paraxial tracer passes straight through the box (issue 45).",
  "not_working": [
   {
    "what": "Optiland: focal length, f-number, exit pupil and Seidel coefficients.",
@@ -22,8 +22,8 @@
    "issue": "47"
   },
   {
-   "what": "Optiland: the vendor's file as authored, not yet loaded here.",
-   "detail": "The lens file is inside the vendor's archive, which only Zemax unpacks; the next Zemax run keeps a copy, and the row is added then. Like the SL50-2P2's, it has a black-box surface, which Optiland refuses.",
+   "what": "Optiland: the vendor's file as authored.",
+   "detail": "Refused: <code>ValueError: Unsupported Zemax surface type: blackbox</code>. This page therefore compares the surrogate, not the file.<!--more-->The lens file is read out of the vendor's archive without Zemax (<code>from_zemax/zar_file.py</code>).",
    "cause": "a black box is encrypted, so no reader outside Zemax can trace it; that is why the surrogate exists (evaluation #26).",
    "issue": ""
   },

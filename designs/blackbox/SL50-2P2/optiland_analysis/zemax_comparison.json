@@ -878,6 +878,11 @@
  },
  "vendor_files": [
   {
+   "file": "SL50-2P2_BB.ZMX",
+   "in_archive": true,
+   "refused": "ValueError: Unsupported Zemax surface type: blackbox"
+  },
+  {
    "file": "SL50-2P2-Zemax-ZMX---Forward-Black-Box.zmx",
    "in_archive": false,
    "refused": "ValueError: Unsupported Zemax surface type: blackbox"

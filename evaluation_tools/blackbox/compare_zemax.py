@@ -11,11 +11,11 @@ adds to the JSON:
 
 ``surrogate``
     Which surrogate file made the numbers (its name, SHA-256 and wavelengths).
-``vendor_file``
+``vendor_files``
     What Optiland does with the vendor's own lens file, the file as authored: it has no black-box
-    surface, so it is expected to refuse it. The files are the ``.zmx`` in the design's
-    git-ignored ``vendor/`` (``make_zemax_reference.py`` leaves a copy of the archive's there
-    when it unpacks it; a vendor's loose download may be there too); without one nothing is
+    surface, so it is expected to refuse it. The files are the lens file in the vendor's archive
+    (read without Zemax, ``from_zemax/zar_file.py``) and any loose ``.zmx`` the vendor offers, in
+    the design's git-ignored ``vendor/``. Without the archive (a fresh clone) nothing is
     recorded.
 """
 
@@ -24,12 +24,13 @@ from __future__ import annotations
 import argparse
 import hashlib
 import json
+import tempfile
 import warnings
 from pathlib import Path
 from typing import Any
 
 from evaluation_tools.blackbox import surrogate_file, surrogate_system
-from evaluation_tools.from_zemax import compare_optiland
+from evaluation_tools.from_zemax import compare_optiland, zar_file
 from evaluation_tools.from_zemax.zemax_settings import SETTINGS_FILE
 
 COMPARISON = Path("optiland_analysis") / "zemax_comparison.json"
@@ -42,28 +43,36 @@ def vendor_files_in_optiland(design_dir: Path) -> list[dict[str, Any]]:
     Returns
     -------
     list of dict
-        For each ``.zmx`` in ``vendor/`` (none if there is none): ``file`` (its name), whether it
-        is the one in the archive (``in_archive``), and ``refused`` (Optiland's message) or
-        ``loaded`` (True).
+        The archive's lens file first (if the archive is at hand), then each loose ``.zmx`` in
+        ``vendor/``: ``file`` (its name), whether it is the one in the archive (``in_archive``),
+        and ``refused`` (Optiland's message) or ``loaded`` (True).
     """
-    from optiland.fileio import load_zemax_file
-
     settings = json.loads((design_dir / SETTINGS_FILE).read_text(encoding="utf-8"))
     records = []
+    archive = design_dir / settings.get("zar", "")
+    if "zar" in settings and archive.is_file():
+        lens = zar_file.read_archive(archive)[settings["zmx"]]
+        with tempfile.TemporaryDirectory() as folder:
+            path = Path(folder) / settings["zmx"]
+            path.write_bytes(lens)
+            records.append({"file": path.name, "in_archive": True} | optiland_verdict(path))
     for path in sorted((design_dir / "vendor").glob("*")):
-        if path.suffix.lower() != ".zmx":
-            continue
-        record: dict[str, Any] = {"file": path.name, "in_archive": path.name == settings["zmx"]}
-        try:
-            with warnings.catch_warnings():
-                warnings.simplefilter("ignore")
-                load_zemax_file(str(path))
-        except Exception as error:  # noqa: BLE001 (any refusal is the result)
-            record["refused"] = f"{type(error).__name__}: {str(error).splitlines()[0][:160]}"
-        else:
-            record["loaded"] = True
-        records.append(record)
+        if path.suffix.lower() == ".zmx":
+            records.append({"file": path.name, "in_archive": False} | optiland_verdict(path))
     return records
+
+
+def optiland_verdict(path: Path) -> dict[str, Any]:
+    """``{"refused": message}`` if Optiland refuses the lens file, else ``{"loaded": True}``."""
+    from optiland.fileio import load_zemax_file
+
+    try:
+        with warnings.catch_warnings():
+            warnings.simplefilter("ignore")
+            load_zemax_file(str(path))
+    except Exception as error:  # noqa: BLE001 (any refusal is the result)
+        return {"refused": f"{type(error).__name__}: {str(error).splitlines()[0][:160]}"}
+    return {"loaded": True}
 
 
 def surrogate_record(path: Path) -> dict[str, Any]:

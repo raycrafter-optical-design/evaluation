@@ -69,8 +69,7 @@ not in git: if the script says it is missing, download it from the page it names
 where it says (the design's `vendor/` folder). The script unpacks it with Zemax's own tool, which
 puts the black box (`.ZBB`) in the `BlackBoxes` folder of Zemax's data folder, and loads the lens
 file. A box of the same name already there is kept, not replaced: `run.json` records the size and
-SHA-256 of the box Zemax traced. If the archive's box is not there, nothing is analysed. A copy of the lens
-file is left in `vendor/` (git-ignored), so that Optiland can be tried on the file as authored.
+SHA-256 of the box Zemax traced. If the archive's box is not there, nothing is analysed.
 
 ## Pictures of the layout
 
