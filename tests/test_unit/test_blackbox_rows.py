@@ -168,3 +168,18 @@ def test_a_black_box_not_yet_compared_is_listed_without_a_page(tmp_path):
     assert "counts" not in entry
     row = landing.glance_row_html(entry)
     assert "Zemax not run yet." in row and "href" not in row
+
+
+def test_a_known_cause_without_a_cause_names_the_design():
+    design = {"name": "box", "not_working": [{"what": "Spot."}]}
+    with pytest.raises(ValueError, match="box: not_working item 1 in design.json has no cause"):
+        known_causes_items(design)
+
+
+def test_a_black_box_run_in_zemax_but_not_compared_says_so(tmp_path):
+    design = {"name": "box-in-system", "title": "A box in a system", "summary": "Waiting."}
+    (tmp_path / "design.json").write_text(json.dumps(design), encoding="utf-8")
+    (tmp_path / "Zemax_reference_output").mkdir()
+    (tmp_path / "Zemax_reference_output" / "run.json").write_text("{}", encoding="utf-8")
+    entry = blackbox_page.build_design(tmp_path) | {"kind": BLACKBOX}
+    assert "Not compared with Zemax yet." in landing.glance_row_html(entry)

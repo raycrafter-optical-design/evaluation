@@ -25,6 +25,7 @@ from __future__ import annotations
 import argparse
 import hashlib
 import json
+import os
 import tempfile
 import warnings
 from pathlib import Path
@@ -88,7 +89,9 @@ def vendor_records(
     if earlier:
         return [record | {"kept_from_earlier_run": True} for record in earlier]
     settings = json.loads((design_dir / SETTINGS_FILE).read_text(encoding="utf-8"))
-    reason = f"the vendor's archive is not in {design_dir.name}/vendor/ (it is not in git)"
+    # The archive may be another design's (a box in a system uses its box's): name it as given
+    archive = os.path.normpath(Path(design_dir.name) / settings.get("zar", "vendor/"))
+    reason = f"the vendor's archive {archive} is not there (it is not in git)"
     return [{"file": settings.get("zmx", "?"), "in_archive": True, "not_checked": reason}]
 
 

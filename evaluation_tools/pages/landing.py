@@ -62,6 +62,8 @@ def glance_row_html(entry: dict) -> str:
     if is_waiting(entry):
         if entry.get("new_export"):
             waiting = "Awaiting a Zemax run of the new export."
+        elif entry.get("zemax_run"):
+            waiting = "Not compared with Zemax yet."
         else:
             waiting = "Zemax not run yet."
         counts = f'<span class="src">{waiting}</span>'

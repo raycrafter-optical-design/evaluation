@@ -113,3 +113,9 @@ def test_no_text_quotes_a_closed_issue_as_open(design_dir):
     assert not flagged, (
         f"{design_dir.name}: a closed issue is called open or not located: {flagged}"
     )
+
+
+def test_a_known_causes_issue_number_is_not_a_result(tmp_path):
+    design = {"not_working": [{"what": "Spot.", "cause": "A bug (issue 48).", "issue": "48"}]}
+    (tmp_path / "design.json").write_text(json.dumps(design), encoding="utf-8")
+    assert all(numbers_in(text) == [] for text in prose_of(tmp_path).values())

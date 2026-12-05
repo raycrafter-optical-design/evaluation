@@ -51,7 +51,10 @@ def prose_of(design_dir: Path) -> dict[str, str]:
     if "lede" in design:
         texts["lede"] = design["lede"]
     for index, item in enumerate(design.get("not_working", [])):
-        texts[f"not_working[{index}]"] = " ".join(str(value) for value in item.values())
+        # "issue" is the number of an issue in upstream/, a name and not a result
+        texts[f"not_working[{index}]"] = " ".join(
+            str(value) for key, value in item.items() if key != "issue"
+        )
     for index, finding in enumerate(design.get("findings", [])):
         texts[f"findings[{index}]"] = finding
     template = design_dir / "HTML_summary" / "template.html"
