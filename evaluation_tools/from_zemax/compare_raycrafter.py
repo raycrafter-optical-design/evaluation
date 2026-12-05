@@ -53,6 +53,7 @@ from evaluation_tools.from_raycrafter.spot_convergence import (
 )
 from evaluation_tools.from_raycrafter.strehl_evidence import strehl_on_zemax_grid
 from evaluation_tools.from_raycrafter.wavefront_map_fit import raycrafter_map_rms_waves
+from evaluation_tools.from_raycrafter.wavefront_map_nodes import map_is_too_coarse, node_comparison
 from evaluation_tools.from_zemax import zemax_reference as zemax
 from evaluation_tools.from_zemax.analyze_raycrafter import SETTINGS_FILE, widen_paraxial_lenses
 from evaluation_tools.from_zemax.compare_optiland import area_weighted_rms, hexapolar_weights
@@ -601,11 +602,16 @@ def rms_wavefront_against_map(bench: Bench, index: int, map_path: Path) -> dict:
     if not map_path.exists() or not zemax.wavefront_map_has_light(map_path):
         return {}
     reported = bench.psf(index).rms_wavefront_waves
-    return {
+    found = {
         "zemax": zemax.wavefront_map_rms_waves(map_path),
         "raycrafter": raycrafter_map_rms_waves(bench, index),
         "raycrafter_reported": math.nan if reported is None else float(reported),
     }
+    # Where Zemax's 64 x 64 map steps by about a wave or more between nodes its own RMS is
+    # aliased, so RayCrafter is also compared with it node by node (``wavefront_map_nodes``).
+    if map_is_too_coarse(zemax.grid(map_path)):
+        found["node_by_node"] = node_comparison(bench, index, map_path)
+    return found
 
 
 def extra_field_entries(
