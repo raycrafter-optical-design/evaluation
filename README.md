@@ -60,6 +60,8 @@ evaluation_tools/
   refraction.py            undoing a refraction: a ray's direction before a surface, from Zemax's after it
   build_summary.py         builds every page, the landing page and the redirects
   scoreboard.py            prints the landing page's counts and every row that does not match
+  note_length.py           finds text blocks on a page longer than 400 visible characters (outside <details>);
+                           run by tests/test_unit/test_note_length.py over every committed page
   prose_check.py           checks a design's hand-written text against its numbers (a number no table or
                            analysis file holds; a closed issue called open); run by tests/test_unit/test_design_prose.py,
                            with its exceptions (each with a reason) in tests/test_unit/prose_number_exceptions.json
@@ -129,6 +131,7 @@ evaluation_tools/
                            footprint_section.py (the footprint diagram's rows and figures),
                            raycrafter_curved.py (RayCrafter failing on a curved image),
                            psf_caption.py (the words under RayCrafter's PSF figure, and the link from Optiland's),
+                           concise.py (the <!--more--> marker: short visible prose, the rest collapsed as "More detail"),
                            raycrafter_page.py, raycrafter_sections.py, cut_beam_rows.py,
                            row_links.py (each verdict row's label links to the plot or table it comes from),
                            zemax_spread.py (the "Zemax disagrees with itself" box under a page's lede, its section

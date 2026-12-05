@@ -11,8 +11,10 @@ import math
 from evaluation_tools.differences import largest
 from evaluation_tools.pages import tolerances
 from evaluation_tools.pages.rows import (
+    DETAIL_MARK,
     WAVEFRONT_MAP_PLANE_NOTE,
     failed,
+    join_notes,
     largest_of,
     number,
     reported_wavefront_note,
@@ -169,19 +171,15 @@ def wavefront_map_rows(sweep: dict) -> list[dict]:
     if not mapped:
         return []
     pairs = [field["rms_wavefront_map_waves"] for field in mapped]
-    note = (
-        "RayCrafter gives the RMS wavefront but no PSF or Strehl ratio "
-        f"({sweep['psf_declined_rms_given']}) and Zemax made neither, so the RMS is compared "
-        "with Zemax's Wavefront Map (piston and tilt removed) at "
+    note = join_notes(
+        "RayCrafter gives the RMS wavefront but no PSF or Strehl ratio, and Zemax made neither, "
+        "so the RMS is compared with Zemax's Wavefront Map at "
         + ", ".join(f"{field[f'field_{unit}']:g}" for field in mapped)
-        + f" {unit}. "
-        + WAVEFRONT_MAP_PLANE_NOTE
+        + f" {unit}"
+        f"{DETAIL_MARK}Why RayCrafter gives no PSF: {sweep['psf_declined_rms_given']}",
+        WAVEFRONT_MAP_PLANE_NOTE,
+        reported_wavefront_note(pairs, [f"{field[f'field_{unit}']:g} {unit}" for field in mapped]),
     )
-    reported = reported_wavefront_note(
-        pairs, [f"{field[f'field_{unit}']:g} {unit}" for field in mapped]
-    )
-    if reported:
-        note += ". " + reported
     return [
         wavefront_row(
             "RMS wavefront against Zemax's Wavefront Map, every field",
@@ -208,22 +206,23 @@ def note_listing_angles(rows: list[dict], angles: list[dict]) -> None:
         source = (
             "Spot Diagram" if key == "rms_spot_mm" else "Wavefront Map (piston and tilt removed)"
         )
-        wavefront_reported = ""
+        wavefront_notes = []
         if key == "rms_wavefront_waves":
             shown = [angle for angle in listed if not math.isnan(angle[key]["zemax"])]
-            text = reported_wavefront_note(
-                [angle[key] for angle in shown],
-                [f"{angle['galvo_angle_deg']:g} deg" for angle in shown],
-            )
-            wavefront_reported = ". " + text if text else ""
-        note = (
-            f"Zemax's {source} at each angle, as its apertures stop rays there: it counts only "
-            f"the light that gets through, as RayCrafter does, where its RMS operand counts the "
-            f"stopped rays too (evaluation #70). Compared at {compared} of {len(angles)} angles: "
-            "Zemax makes it only at the detailed ones"
-            + (". " + WAVEFRONT_MAP_PLANE_NOTE if key == "rms_wavefront_waves" else "")
-            + wavefront_reported
+            wavefront_notes = [
+                WAVEFRONT_MAP_PLANE_NOTE,
+                reported_wavefront_note(
+                    [angle[key] for angle in shown],
+                    [f"{angle['galvo_angle_deg']:g} deg" for angle in shown],
+                ),
+            ]
+        note = join_notes(
+            f"Zemax's {source} at each angle, where its apertures stop rays: it counts only "
+            "the light that gets through, as RayCrafter does, which its RMS operand does not "
+            f"(evaluation #70). Compared at {compared} of {len(angles)} angles: Zemax makes it "
+            "only at the detailed ones",
+            *wavefront_notes,
         )
         for verdict in rows:
             if verdict["label"].endswith(f": {word}"):
-                verdict["note"] = f"{verdict['note']}. {note}" if verdict["note"] else note
+                verdict["note"] = join_notes(verdict["note"], note)

@@ -22,6 +22,7 @@ from evaluation_tools.pages import tolerances, zemax_spread
 from evaluation_tools.pages.comparison import tally_counts, verdicts
 from evaluation_tools.pages.cut_beam_rows import cut_beam_rows
 from evaluation_tools.pages.diffraction_rows import (
+    RAYCRAFTER_STREHL_NOTE,
     mtf_rows_by_field,
     strehl_explanation_html,
     strehl_fails,
@@ -39,9 +40,11 @@ from evaluation_tools.pages.raycrafter_sections import (
     zemax_layouts_html,
 )
 from evaluation_tools.pages.rows import (
+    DETAIL_MARK,
     WAVEFRONT_MAP_PLANE_NOTE,
     failed,
     first_order_row,
+    join_notes,
     largest_of,
     not_compared_html,
     not_given,
@@ -60,9 +63,8 @@ OPERANDS_IGNORE_APERTURES = (
     "number of Zemax's to compare with"
 )
 WAVEFRONT_MAP_NOTE = (
-    "At fields {fields}, where Zemax's apertures stop rays, Zemax's Wavefront Map (piston and "
-    "tilt removed) of the rays that get through: its RMS operand counts the stopped rays too "
-    "(evaluation #72). " + WAVEFRONT_MAP_PLANE_NOTE
+    "At fields {fields}, where Zemax's apertures stop rays, Zemax's Wavefront Map of the rays "
+    "that get through; its RMS operand counts the stopped rays too (evaluation #72)"
 )
 AFOCAL_RAYS = (
     " With Afocal Image Space ticked Zemax's trace ends on the exit pupil, so its rays are carried"
@@ -106,7 +108,7 @@ def declined_note(reasons: list[str], total: int) -> str:
     """Says how many RayCrafter declined, and why (its own words)."""
     if not reasons:
         return ""
-    return f"RayCrafter gives none for {len(reasons)} of {total}: “{reasons[0]}”"
+    return f"RayCrafter gives none for {len(reasons)} of {total}{DETAIL_MARK}Its reason: “{reasons[0]}”"
 
 
 def is_mtf_sampling_warning(text: str) -> bool:
@@ -335,9 +337,10 @@ def unpaired_rays_row(fields: list[dict]) -> dict:
     notes = "; ".join(light_through_note(entry) for entry in fields)
     return not_given(
         "Rays at the image, ray by ray",
-        "Not compared at these fields: an aperture stops part of the light, and the two pupil "
-        "patterns do not have the same points among what is left (or RayCrafter has fitted its "
-        f"pattern to the opening). The share of light through is scored below. {notes}",
+        "Not compared at these fields: an aperture stops part of the light, so the two pupil "
+        "patterns do not have the same points left. The share of light through is scored below."
+        f"{DETAIL_MARK}The patterns differ because the apertures cut them differently (or "
+        f"RayCrafter has fitted its pattern to the opening): {notes}",
     )
 
 
@@ -617,12 +620,6 @@ def wavefront_scan_row(scan: dict, paraxial: bool) -> dict:
     )
 
 
-def _reported_after(pairs: list[dict], labels: list[str]) -> str:
-    """``reported_wavefront_note`` as a sentence to follow a note (empty if there is none)."""
-    text = reported_wavefront_note(pairs, labels)
-    return ". " + text if text else ""
-
-
 def stopped_wavefront_rows(fields: list[dict]) -> list[dict]:
     """RMS wavefront of the fields where rays are stopped, against Zemax's Wavefront Map of the
     rays that get through (evaluation #72); none if Zemax made no map at those fields."""
@@ -635,8 +632,13 @@ def stopped_wavefront_rows(fields: list[dict]) -> list[dict]:
             "RMS wavefront, fields with rays stopped, against Zemax's Wavefront Map",
             [pair["raycrafter"] for pair in pairs],
             [pair["zemax"] for pair in pairs],
-            WAVEFRONT_MAP_NOTE.format(fields=", ".join(f"{entry['field']:g}" for entry in stopped))
-            + _reported_after(pairs, [f"{entry['field']:g}" for entry in stopped]),
+            join_notes(
+                WAVEFRONT_MAP_NOTE.format(
+                    fields=", ".join(f"{entry['field']:g}" for entry in stopped)
+                ),
+                WAVEFRONT_MAP_PLANE_NOTE,
+                reported_wavefront_note(pairs, [f"{entry['field']:g}" for entry in stopped]),
+            ),
         )
     ]
 
@@ -669,6 +671,7 @@ def wavefront_rows(results: dict) -> list[dict]:
         notes = []
         if mapped:
             notes.append(WAVEFRONT_MAP_NOTE.format(fields=", ".join(f"{f:g}" for f in mapped)))
+            notes.append(WAVEFRONT_MAP_PLANE_NOTE)
             through_pairs = [
                 entry["rms_wavefront_waves_through"]
                 for entry in stopped
@@ -688,7 +691,7 @@ def wavefront_rows(results: dict) -> list[dict]:
                     "RMS wavefront, every field",
                     [pair["raycrafter"] for pair in pairs],
                     [pair["zemax"] for pair in pairs],
-                    ". ".join(notes),
+                    join_notes(*notes),
                 )
             )
     rows += strehl_verdict_rows(fields, results["field_unit"])
@@ -818,15 +821,9 @@ def strehl_verdict_rows(fields: list[dict], unit: str) -> list[dict]:
     rows = strehl_rows(
         [entry["strehl"] for entry in chosen],
         names,
-        " ".join(
-            filter(
-                None,
-                [
-                    "RayCrafter's Strehl ratio on the pixel grid of Zemax's Huygens PSF, as Zemax "
-                    "reads its own (its largest pixel); Zemax's prints three decimals.",
-                    declined_note(reasons, len(chosen)),
-                ],
-            )
+        join_notes(
+            RAYCRAFTER_STREHL_NOTE,
+            declined_note(reasons, len(chosen)),
         ),
         "the section “Strehl ratio: Zemax's Huygens PSF disagrees with Zemax's own wavefront map”",
     )
@@ -900,8 +897,8 @@ def mtf_rows(fields: list[dict], afocal: bool, unit: str = "deg") -> list[dict]:
         ]
         reasons = [entry["declined"] for entry in entries if "declined" in entry]
         unsure = {entry["not_comparable"] for entry in entries if "not_comparable" in entry}
-        note = " ".join(filter(None, [declined_note(reasons, len(entries)), *sorted(unsure)]))
-        note = " ".join(filter(None, [note, geometric_note(numbers, unit)]))
+        note = join_notes(declined_note(reasons, len(entries)), *sorted(unsure))
+        note = join_notes(note, geometric_note(numbers, unit))
         if not numbers:
             rows.append(not_given(label, note or "No frequency inside Zemax's range"))
             continue
@@ -918,7 +915,7 @@ def mtf_rows(fields: list[dict], afocal: bool, unit: str = "deg") -> list[dict]:
                 }
                 for field, entry in numbers
             ],
-            " ".join(filter(None, ["At RayCrafter's own frequencies.", note])),
+            join_notes("At RayCrafter's own frequencies", note),
         )
         cutoffs = [entry["cutoff_per_mm"] for _, entry in numbers if "cutoff_per_mm" in entry]
         if cutoffs:
@@ -947,8 +944,8 @@ def geometric_note(numbers: list[tuple[dict, dict]], unit: str) -> str:
     if not found:
         return ""
     return (
-        "Zemax's Geometric MTF (rays only, no diffraction; shown as triangles, not scored) "
-        "differs from RayCrafter's by " + "; ".join(found) + "."
+        f"{DETAIL_MARK}Zemax's Geometric MTF (rays only, no diffraction; shown as triangles, "
+        "not scored) differs from RayCrafter's by " + "; ".join(found) + "."
     )
 
 

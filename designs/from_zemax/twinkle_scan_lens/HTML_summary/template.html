@@ -28,7 +28,7 @@
 
 <section id="stored-semi-diameters">
   <h2>Semi-diameters stored in the file</h2>
-  <p>An older check, from the authors' Zemax (22.2.1). Zemax stores, for every surface whose semi-diameter is automatic, the largest ray radius it computed. We re-trace the same file in Optiland (all fields and wavelengths, 40-ring hexapolar pupil) and take the largest local ray radius. Those values come from the file itself, so they are exact Zemax output, not read off a plot. Status is computed from the tolerances in <code>comparison.json</code>: match within 0.5%, partial within 5%.</p>
+  <p>An older check, from the authors' Zemax (22.2.1): Zemax stores the largest ray radius for every surface with an automatic semi-diameter, and we compare it with Optiland's trace of the same file. These are Zemax output, not read off a plot.</p>
   <div class="tally">@@TALLY@@</div>
   <div class="scroll"><table>
   <thead><tr><th>Quantity</th><th class="num">Zemax</th><th class="num">Optiland</th><th class="num">Difference</th><th>Result</th></tr></thead>

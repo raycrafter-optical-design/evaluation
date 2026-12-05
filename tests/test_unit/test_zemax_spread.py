@@ -226,16 +226,13 @@ def test_a_results_file_without_the_two_methods_has_no_mtf_record():
 def test_notes_give_both_zemax_values_and_where_raycrafter_sits():
     rows = page.annotate_rows(ROWS, page.summarise(RESULTS))
     mtf = rows[0]["note"]
-    assert "Zemax FFT 0.900, Zemax Huygens 0.750" in mtf
-    assert "they differ by 0.150, 7.5 times the fail limit" in mtf
-    assert "RayCrafter 0.820: inside the band, 0.070 from the nearer Zemax value" in mtf
-    assert "RayCrafter 0.500: outside the band by 0.250, more than the fail limit" in mtf
+    assert "differ by up to 0.150 (fail limit 0.02)" in mtf
+    assert "a band, not a line" in mtf
     assert "a note" in mtf  # what the row said before stays
     assert "one-wavelength row" in rows[1]["note"]
     strehl = rows[2]["note"]
     assert strehl.startswith("Strehl note. Zemax's own Strehl numbers differ by more than")
-    assert "Zemax Huygens PSF 0.328, Zemax Wavefront Map 0.308, Zemax FFT PSF peak 0.350" in strehl
-    assert "RayCrafter 0.404: outside the band by 0.054" in strehl
+    assert "see Zemax against itself" in strehl
     assert "one RMS wavefront number per field" in rows[3]["note"]
     assert rows[4]["note"] == "spot"  # a row of another quantity is left alone
     assert rows[5]["note"] == "fine"  # a match is left alone
@@ -269,7 +266,7 @@ def test_the_box_says_it_in_plain_words_with_the_size_against_the_limit():
     parts = page.parts_for(RESULTS, ROWS)
     box = " ".join(parts["callout"].split())  # the markup wraps its lines
     assert "Zemax disagrees with itself here" in box
-    assert "disagree with each other by more than our fail limit" in box
+    assert "differ by more than our fail limit" in box
     assert "up to <strong>0.150</strong>" in box and "7.5 times" in box
     assert 'href="#spread-mtf-field-2"' in box  # the plot it links to is one the section draws
     assert 'href="#spread-strehl"' in box
@@ -314,3 +311,13 @@ def test_the_landing_page_carries_the_note_beside_the_design():
     assert "a_design/HTML_summary/index.html#zemax-disagrees" in row
     assert "Zemax disagrees with itself" in row
     assert "Zemax disagrees" not in landing.glance_row_html(dict(entry, zemax_spread=""))
+
+
+def test_the_section_holds_both_zemax_values_and_where_raycrafter_sits_at_each_field():
+    # The rows' notes only point here (they were long); the numbers per field are in this table.
+    section = " ".join(page.parts_for(RESULTS, ROWS)["section"].split())
+    assert "0.900" in section and "0.750" in section
+    assert "0.150" in section
+    assert "inside the band, 0.070 from the nearer Zemax value" in section
+    assert "outside the band by 0.250, more than the fail limit" in section
+    assert "0.328" in section and "0.308" in section and "0.350" in section

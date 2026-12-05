@@ -18,11 +18,18 @@ import numpy as np
 
 from evaluation_tools.differences import largest, worst_absolute, worst_relative_percent
 from evaluation_tools.pages import tolerances, zemax_run_cases
-from evaluation_tools.pages.diffraction_rows import mtf_rows_by_field, strehl_fails, strehl_rows
+from evaluation_tools.pages.diffraction_rows import (
+    RAYCRAFTER_STREHL_NOTE,
+    mtf_rows_by_field,
+    strehl_fails,
+    strehl_rows,
+)
 from evaluation_tools.pages.rows import (
+    DETAIL_MARK,
     WAVEFRONT_MAP_PLANE_NOTE,
     failed,
     first_order_row,
+    join_notes,
     joined,
     largest_of,
     reported_wavefront_note,
@@ -56,25 +63,21 @@ ZEMAX_COUNTS_STOPPED_RAYS_GENERAL = (
     "gets through. They differ where the beam is clipped"
 )
 ZEMAX_COUNTS_STOPPED_RAYS = (
-    "Zemax's RMS operand counts the rays its apertures stop as well; RayCrafter's counts the "
-    "light that gets through (evaluation #72). From the first angle where either program stops "
-    "rays ({first:.4g} deg, by {found_by}) the scan is left out, and the fields are compared "
-    "with Zemax's own {quantity}: {fields}"
+    "Zemax's RMS operand counts the rays its apertures stop as well; RayCrafter's counts only "
+    "the light that gets through (evaluation #72). From {first:.4g} deg, where rays are first stopped (found "
+    "by {found_by}), the scan is left out and {fields} are compared with Zemax's own {quantity}"
 )
 SCAN_CUT_WITHOUT_FIELDS = (
-    "From the first angle where either program stops rays ({first:.4g} deg, by {found_by}) the "
-    "scan is left out: Zemax's RMS operand counts the rays its apertures stop as well, and "
-    "RayCrafter's counts the light that gets through (evaluation #72)"
+    "Zemax's RMS operand counts the rays its apertures stop as well; RayCrafter's counts only "
+    "the light that gets through (evaluation #72). From {first:.4g} deg, where rays are first stopped (found by "
+    "{found_by}), the scan is left out"
 )
 FOUND_BY = {"zemax": "Zemax's own rays", "raycrafter": "RayCrafter's vignetting analysis"}
-SPOT_OF_OWN_RAYS = (
-    "traced rays that get through (rays_at_image.csv), RayCrafter's launched at the same pupil "
-    "points (raycrafter #231); not its Spot Diagram, which is cut by the image surface's opening "
-    "by a rule we cannot reproduce"
-)
-RAYCRAFTER_STREHL_NOTE = (
-    "RayCrafter's Strehl ratio on the pixel grid of Zemax's Huygens PSF, as Zemax reads its own "
-    "(its largest pixel); Zemax's prints three decimals"
+SPOT_OF_OWN_RAYS = "spot of its traced rays that get through (raycrafter #231)"
+SPOT_OF_OWN_RAYS_DETAIL = (
+    f"{DETAIL_MARK}The rays are in rays_at_image.csv, RayCrafter's launched at the same pupil "
+    "points. Not its Spot Diagram, which is cut by the image surface's opening by a rule we "
+    "cannot reproduce."
 )
 STREHL_NOTE = (
     "Against Zemax's Huygens PSF, which prints three decimals and is itself a little above what "
@@ -527,12 +530,12 @@ def seidel_rows(field_systems: list[dict]) -> list[dict]:
 
 # --------------------------------------------------------------------- RayCrafter ---
 F_NUMBER_WORKING_NOTE = (
-    "Zemax's ray aiming is real, so the fields fill the stop: the f-number is compared with "
-    "Zemax's Working F/# (from the real marginal ray's angle at the image), not its Image Space "
-    "F/# (paraxial entrance pupil). RayCrafter's f-number is the focal length over the real beam "
-    "it traces through the stop; Zemax's own trace of that beam gives the same (3.4568 against "
-    "RayCrafter's 3.4569 on US005899585_Example01P). The two definitions differ by a few "
-    "thousandths when the pupil is aberrated"
+    "Compared with Zemax's Working F/# (from the real marginal ray at the image), not its "
+    "paraxial Image Space F/#, because Zemax's ray aiming is real and the fields fill the stop. "
+    "The two definitions differ by a few thousandths when the pupil is aberrated"
+    f"{DETAIL_MARK}RayCrafter's f-number is the focal length over the real beam it traces "
+    "through the stop; Zemax's own trace of that beam gives the same (3.4568 against "
+    "RayCrafter's 3.4569 on US005899585_Example01P)."
 )
 
 
@@ -729,9 +732,7 @@ def with_stopped_fields(
         & {"rms_spot_mm": {"spot.txt"}, "rms_wavefront_waves": {"wavefront_map_grid.csv"}}[key]
     )
     quantity = (
-        SPOT_OF_OWN_RAYS
-        if key == "rms_spot_mm"
-        else "Wavefront Map (piston and tilt removed) of the rays that get through"
+        SPOT_OF_OWN_RAYS if key == "rms_spot_mm" else "Wavefront Map of the rays that get through"
     )
     note = ZEMAX_COUNTS_STOPPED_RAYS.format(
         first=sweep["first_angle_with_stopped_rays_deg"],
@@ -739,24 +740,31 @@ def with_stopped_fields(
         quantity=quantity,
         fields=f"{', '.join(named)} {unit}",
     )
+    if key == "rms_spot_mm":
+        note = join_notes(note, SPOT_OF_OWN_RAYS_DETAIL)
     if key == "rms_wavefront_waves":
-        note += ". " + WAVEFRONT_MAP_PLANE_NOTE
-        reported = reported_wavefront_note(
-            pairs,
-            [
-                f"{field[f'field_{unit}']:g} {unit}"
-                for field in stopped
-                if key in field["with_apertures"]
-            ],
+        note = join_notes(
+            note,
+            WAVEFRONT_MAP_PLANE_NOTE,
+            reported_wavefront_note(
+                pairs,
+                [
+                    f"{field[f'field_{unit}']:g} {unit}"
+                    for field in stopped
+                    if key in field["with_apertures"]
+                ],
+            ),
         )
-        if reported:
-            note += ". " + reported
     if missing:
-        note += f". Zemax made no {', '.join(missing)} there, so those fields are not compared"
+        note = join_notes(
+            note, f"Zemax made no {', '.join(missing)} there, so those fields are not compared"
+        )
     stopped_found = [(field[f"field_{unit}"], field["with_apertures"]) for field in stopped]
     dark = [f"{value:g}" for value, found in stopped_found if found.get("no_light_in_zemax")]
     if dark:
-        note += f". No ray gets through in Zemax at {', '.join(dark)} {unit}: not compared"
+        note = join_notes(
+            note, f"No ray gets through in Zemax at {', '.join(dark)} {unit}: not compared"
+        )
     if key == "rms_spot_mm":
         diagrams = [
             f"{value:g} {unit}: Zemax {1000 * found['zemax_spot_diagram_mm']:.4g}, "
@@ -765,7 +773,9 @@ def with_stopped_fields(
             if "zemax_spot_diagram_mm" in found
         ]
         if diagrams:
-            note += ". The Spot Diagrams (um) for reference: " + "; ".join(diagrams)
+            note = join_notes(
+                note, f"{DETAIL_MARK}The Spot Diagrams (um) for reference: " + "; ".join(diagrams)
+            )
     ours = np.concatenate([ours, [pair["raycrafter"] for pair in pairs]])
     theirs = np.concatenate([theirs, [pair["zemax"] for pair in pairs]])
     return ours, theirs, note

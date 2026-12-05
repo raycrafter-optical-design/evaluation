@@ -234,7 +234,7 @@
    "optiland_mm": 2.1950000000000003
   },
   {
-   "excluded_reason": "The stored Zemax value (2.2278 mm) is close to the bare beam radius (2.195 mm), what a mirror at normal incidence would give, not the 1.414 x larger footprint on a 45 degree mirror. Every later surface agrees with Optiland to four digits, and the excitation file's value for the same mirror and beam (3.1042 mm) equals Optiland's 45 degree footprint. We think this stored value was not refreshed after the break was inserted; the cause is not established.",
+   "excluded_reason": "The stored Zemax value (2.2278 mm) is close to the bare beam radius (2.195 mm), what a mirror at normal incidence would give, not the 1.414 x larger footprint on a 45 degree mirror. Every later surface agrees to four digits; we think the value was not refreshed after the break was inserted, but the cause is not established.",
    "zemax_surface": 4,
    "optiland_surface": 2,
    "comment": "",

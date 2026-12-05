@@ -101,8 +101,8 @@ def test_the_caption_quotes_how_far_apart_the_peaks_and_widths_are() -> None:
 
     assert "within 0.02 µm" in text
     assert "within 5.0 %" in text
-    assert "0.0 % with equal amplitudes" in text
-    assert "Not scored" in text
+    assert "With equal amplitudes the FWHM agrees to within 0.0 %" in text
+    assert "Shown, not scored" in text
 
 
 def test_the_caption_names_the_fields_where_raycrafter_gives_no_psf() -> None:

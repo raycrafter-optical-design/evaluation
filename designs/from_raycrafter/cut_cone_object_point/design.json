@@ -8,7 +8,7 @@
  "wavelengths_um": [
   0.555
  ],
- "lede": "An object point whose cone of NA 0.04 is cut by the rim of a 25.4 mm lens to NA 0.032. The MTF now ends at the cutoff of the light that gets through, as Zemax's does (raycrafter #142, #174). The rest matches too: with Zemax's 96 rings of rays and RayCrafter launched at the same pupil points (<a href=\"https://github.com/raycrafter-optical-design/raycrafter/issues/231\">raycrafter #231</a>), the RMS spot radius of the fields with rays stopped agrees to 1e-11 %; and read on the pixel grid of Zemax's Huygens PSF, RayCrafter's Strehl ratio is 0.1336 against Zemax's 0.133 (the wavefront of the rays that get through matches). Only the MTF is Partial.",
+ "lede": "An object point whose cone of NA 0.04 is cut by the rim of a 25.4 mm lens to NA 0.032. RayCrafter matches Zemax: the MTF ends at the cutoff of the light that gets through (raycrafter #142, #174), the RMS spot radius agrees to 1e-11 % (raycrafter #231), and the Strehl ratio is 0.1336 against Zemax's 0.133. Only the MTF is Partial.<!--more-->An object point whose cone of NA 0.04 is cut by the rim of a 25.4 mm lens to NA 0.032. The MTF now ends at the cutoff of the light that gets through, as Zemax's does (raycrafter #142, #174). The rest matches too: with Zemax's 96 rings of rays and RayCrafter launched at the same pupil points (<a href=\"https://github.com/raycrafter-optical-design/raycrafter/issues/231\">raycrafter #231</a>), the RMS spot radius of the fields with rays stopped agrees to 1e-11 %; and read on the pixel grid of Zemax's Huygens PSF, RayCrafter's Strehl ratio is 0.1336 against Zemax's 0.133 (the wavefront of the rays that get through matches). Only the MTF is Partial.",
  "raycrafter_issues": [
   142,
   174

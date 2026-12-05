@@ -31,7 +31,7 @@
 <header class="top">
   <p class="eyebrow">RayCrafter (dev) vs Zemax</p>
   <h1>Object in water under a coverslip: RayCrafter (dev) against Zemax</h1>
-  <p class="lede">An object point in water under a coverslip, exported by RayCrafter and traced by Zemax. Rays, spots and the RMS wavefront match (0.03445 against 0.03442 waves). The Strehl ratio is not compared: RayCrafter's is 0.954, which is what the RMS wavefront both programs agree on gives, exp(-(2π × 0.0344)²) = 0.954, and what Zemax's own wavefront map (0.954) and FFT PSF (0.9543) give; Zemax's Huygens PSF gives 0.961, from a reference sphere of the opposite sign (its exit pupil position is +1.4 mm; evaluation #84). RayCrafter reproduces that Huygens grid to 0.002 with the sphere reversed.</p>
+  <p class="lede">An object point in water under a coverslip, exported by RayCrafter and traced by Zemax. Rays, spots and RMS wavefront match. The Strehl ratio is not compared: RayCrafter's 0.954 is what Zemax's own wavefront map gives, but Zemax's Huygens PSF gives 0.961 from a reference sphere of the opposite sign (evaluation #84).</p><details class="more"><summary>More detail</summary>An object point in water under a coverslip, exported by RayCrafter and traced by Zemax. Rays, spots and the RMS wavefront match (0.03445 against 0.03442 waves). The Strehl ratio is not compared: RayCrafter's is 0.954, which is what the RMS wavefront both programs agree on gives, exp(-(2π × 0.0344)²) = 0.954, and what Zemax's own wavefront map (0.954) and FFT PSF (0.9543) give; Zemax's Huygens PSF gives 0.961, from a reference sphere of the opposite sign (its exit pupil position is +1.4 mm; evaluation #84). RayCrafter reproduces that Huygens grid to 0.002 with the sphere reversed.</details>
   <div class="meta">
     <span>RayCrafter dev <b>5ecb2efd</b></span>
     <span>Zemax <b>24.1.3</b></span>
@@ -84,34 +84,31 @@
     <tr><td><a class="row-link" href="#fig-ray_differences">Ray fans, tangential and sagittal</a></td><td class="num">6.5e−08 mm</td><td class="num">1e−06 / 0.001 mm</td><td><span class="chip ok">Match</span></td></tr>
     <tr><td><a class="row-link" href="#fig-spots">RMS spot against focus, every field</a><span class="src">Where the two ranges overlap</span></td><td class="num">0.04584 % of the largest</td><td class="num">0.1 / 2 % of the largest</td><td><span class="chip ok">Match</span></td></tr>
     <tr><td><a class="row-link" href="#numbers">RMS wavefront, every field</a></td><td class="num">2.72e−05 waves</td><td class="num">0.001 / 0.01 waves, or 1 % of Zemax&#x27;s if larger, to fail</td><td><span class="chip ok">Match</span></td></tr>
-    <tr><td><a class="row-link" href="#fig-mtf_field_1">MTF (one wavelength), every field</a><span class="src">At RayCrafter&#x27;s own frequencies.</span></td><td class="num">0.002774</td><td class="num">0.005 / 0.02</td><td><span class="chip ok">Match</span></td></tr>
+    <tr><td><a class="row-link" href="#fig-mtf_field_1">MTF (one wavelength), every field</a><span class="src">At RayCrafter&#x27;s own frequencies</span></td><td class="num">0.002774</td><td class="num">0.005 / 0.02</td><td><span class="chip ok">Match</span></td></tr>
     <tr><td><a class="row-link" href="#fig-mtf_field_1">MTF (one wavelength), cutoff frequency, every field</a><span class="src">Of the fields where Zemax&#x27;s table reaches beyond the cutoff. Cycles/mm, RayCrafter then Zemax: 101 and 100</span></td><td class="num">0.7345 %</td><td class="num">2 / 5 %</td><td><span class="chip ok">Match</span></td></tr>
-    <tr><td><a class="row-link" href="#fig-colour_mtf_field_1">MTF (all wavelengths), every field</a><span class="src">At RayCrafter&#x27;s own frequencies.</span></td><td class="num">0.002774</td><td class="num">0.005 / 0.02</td><td><span class="chip ok">Match</span></td></tr>
+    <tr><td><a class="row-link" href="#fig-colour_mtf_field_1">MTF (all wavelengths), every field</a><span class="src">At RayCrafter&#x27;s own frequencies</span></td><td class="num">0.002774</td><td class="num">0.005 / 0.02</td><td><span class="chip ok">Match</span></td></tr>
     <tr><td><a class="row-link" href="#fig-colour_mtf_field_1">MTF (all wavelengths), cutoff frequency, every field</a><span class="src">Of the fields where Zemax&#x27;s table reaches beyond the cutoff. Cycles/mm, RayCrafter then Zemax: 101 and 100</span></td><td class="num">0.7345 %</td><td class="num">2 / 5 %</td><td><span class="chip ok">Match</span></td></tr>
   </tbody></table></div>
   </details>
-  <div class="callout info"><strong class="h">Not compared</strong><p><strong>Strehl ratio, fields where Zemax&#x27;s Huygens PSF disagrees with its own wavefront map</strong>: Zemax reports a positive exit pupil position, and its Huygens PSF is reproduced by RayCrafter&#x27;s summed over the reference sphere of the opposite sign to the one of Zemax&#x27;s own wavefront map; the whole explanation, with the numbers, is in the section “Strehl ratio: Zemax&#x27;s Huygens PSF disagrees with Zemax&#x27;s own wavefront map” (https://github.com/raycrafter-optical-design/evaluation/issues/84). at 0 mm: Zemax 0.961, RayCrafter 0.954, Zemax&#x27;s own wavefront map 0.954</p></div>
+  <div class="callout info"><strong class="h">Not compared</strong><p><strong>Strehl ratio, fields where Zemax&#x27;s Huygens PSF disagrees with its own wavefront map</strong>: Zemax&#x27;s Huygens PSF is summed over the reference sphere of the opposite sign to its own wavefront map&#x27;s (its exit pupil position is positive), and RayCrafter&#x27;s reproduces it that way round. Not scored (<a href="https://github.com/raycrafter-optical-design/evaluation/issues/84">evaluation #84</a>)<details class="more"><summary>More detail</summary>The numbers are in the section “Strehl ratio: Zemax&#x27;s Huygens PSF disagrees with Zemax&#x27;s own wavefront map”. at 0 mm: Zemax 0.961, RayCrafter 0.954, Zemax&#x27;s own wavefront map 0.954</details></p></div>
 </section>
 
 <section id="strehl-not-comparable">
   <h2>Strehl ratio: Zemax's Huygens PSF disagrees with Zemax's own wavefront map</h2>
   <div class="callout warn"><strong class="h">Not comparable at these fields</strong>
-  <p>Where Zemax reports the exit pupil at a positive position, its Huygens PSF is the diffraction
-  image of a different wavefront from the one in its own Wavefront Map, and the Strehl ratio it
-  prints is not that of the wavefront it reports. RayCrafter's Strehl ratio is computed from the
-  wavefront Zemax's map shows, summed over the reference sphere of the sign that map and Zemax's
-  OPD use (it differs from Zemax's wavefront map by 0.000 at 0 mm, Zemax's FFT PSF by 0.000 at 0 mm). So the two Strehl ratios cannot be compared at these
-  fields. This is an
-  inconsistency inside Zemax's output; we do not claim to know that Zemax's code is wrong.
-  Decision of the project's owner, <a href="https://github.com/raycrafter-optical-design/evaluation/issues/84">evaluation #84</a>: the page must say
-  so in full, and it does here.</p></div>
-  <p>RayCrafter's Strehl ratio is read on the pixel grid of Zemax's Huygens PSF (its largest
-  pixel, as Zemax reads it). The grid differences are the largest difference of relative intensity
-  over the 128 x 128 pixels, RayCrafter's PSF against Zemax's: once with the reference sphere of
-  the exit pupil as RayCrafter has it and as Zemax's own Wavefront Map and OPD have it, and once
-  with the sphere's radius reversed (the one change; RayCrafter does the sum). Where the reversed
-  sphere reproduces Zemax's grid and the right one does not, Zemax's Huygens PSF used the opposite
-  sign.</p>
+  <p>At a positive exit pupil position Zemax's Huygens PSF is the image of a different wavefront
+  from its own Wavefront Map, so its Strehl ratio is not that of the wavefront it reports and
+  the two cannot be compared: an inconsistency in Zemax's output
+  (<a href="https://github.com/raycrafter-optical-design/evaluation/issues/84">evaluation #84</a>). RayCrafter's, from the map's wavefront
+  (it differs from Zemax's wavefront map by 0.000 at 0 mm, Zemax's FFT PSF by 0.000 at 0 mm).</p><details class="more"><summary>More detail</summary>We
+  do not claim to know that Zemax's code is wrong.</details></div>
+  <p>Strehl ratios here are read on the pixel grid of Zemax's Huygens PSF. Where RayCrafter's
+  sum with the reference sphere reversed reproduces that grid and the sphere as it is does not,
+  Zemax's Huygens PSF used the opposite sign.</p><details class="more"><summary>More detail</summary>The grid differences are the largest
+  difference of relative intensity over the 128 x 128 pixels, RayCrafter's PSF against Zemax's:
+  once with the reference sphere of the exit pupil as RayCrafter has it and as Zemax's own
+  Wavefront Map and OPD have it, and once with the sphere's radius reversed (the one change;
+  RayCrafter does the sum).</details>
   <div class="scroll"><table>
   <thead><tr><th>Field (mm)</th>
   <th class="num">Zemax exit pupil position (mm)</th>
@@ -125,18 +122,16 @@
     <tr><td>0 mm</td><td class="num">1.42</td><td class="num">0.961</td><td class="num">0.954</td><td class="num">0.9540</td><td class="num">0.9543</td><td class="num">0.0587</td><td class="num">0.0024</td></tr>
   </tbody></table></div>
   <p><strong>Zemax's FFT PSF.</strong> Its text prints no Strehl ratio and its values are "not
-  normalized". Read as a Strehl ratio, the largest value of its grid is on the scale where a
-  perfect wavefront peaks at 1, as the fields where nothing tells the two signs apart show
-  (nearly diffraction limited, so that the wavefront map's own Strehl ratio is known):
-  no field of this page is one, so the scale is not checked here (on the folded designs' pages it is checked on the axis). That scale is read off those fields, not computed: Zemax gives no unaberrated
-  PSF of the same sampling. The peak is a pixel of the 256 x 256 grid, so it can sit a little
-  below the true peak. Where a column shows a dash, Zemax was not asked for the FFT PSF there, or
-  for a wavefront map.</p>
-  <p><strong>What is and is not shown.</strong> Shown: Zemax's Huygens grid is reproduced by
-  RayCrafter with the sphere reversed, and by nothing else we tried. Not shown: why Zemax's
-  Huygens PSF uses the sign it does, and why the Strehl ratio of Zemax's wavefront map (or its FFT
-  PSF) differs from RayCrafter's by what the table gives (the programs sum the light differently:
-  Zemax's FFT takes plane waves, RayCrafter and Zemax's Huygens PSF sum the wavelets of the
+  normalized", so its largest grid value is read as one, on the scale where a perfect wavefront
+  peaks at 1. A dash in the table means Zemax was not asked for the FFT PSF or a wavefront map
+  there.</p><details class="more"><summary>More detail</summary>That scale is read off the fields where nothing tells the two signs apart (nearly
+  diffraction limited, so the wavefront map's own Strehl ratio is known): no field of this page is one, so the scale is not checked here (on the folded designs' pages it is checked on the axis). It is
+  not computed: Zemax gives no unaberrated PSF of the same sampling. The peak is a pixel of the
+  256 x 256 grid, so it can sit a little below the true peak.</details>
+  <p><strong>What is and is not shown.</strong> Zemax's Huygens grid is reproduced by RayCrafter
+  with the sphere reversed, and by nothing else we tried. Why Zemax's Huygens PSF uses that sign
+  is not shown, nor why the wavefront map's and FFT PSF's Strehl ratios differ from RayCrafter's
+  (Zemax's FFT takes plane waves, RayCrafter and Zemax's Huygens PSF sum the wavelets of the
   reference sphere).</p>
 </section>
 
@@ -219,7 +214,7 @@ uv run python -m evaluation_tools.build_summary</pre>
 </section>
 
 
-<footer>Generated 2026-12-04 by <code>evaluation_tools/pages/raycrafter_page.py</code>. Zemax values come from our own Zemax run in <code>Zemax_reference_output/</code>.</footer>
+<footer>Generated 2026-12-05 by <code>evaluation_tools/pages/raycrafter_page.py</code>. Zemax values come from our own Zemax run in <code>Zemax_reference_output/</code>.</footer>
 </main>
 </div>
 
