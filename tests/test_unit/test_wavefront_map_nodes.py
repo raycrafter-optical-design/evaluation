@@ -72,3 +72,29 @@ def test_coarse_fields_get_a_node_row_scored_on_the_per_ray_tolerance():
     assert verdict["result"] == "match"
     sweep["fields"][1]["rms_wavefront_map_waves"]["node_by_node"]["rms_difference_waves"] = 0.03
     assert zemax_run_cases.wavefront_map_rows(sweep)[0]["result"] == "fail"
+
+
+def test_a_single_coarse_field_is_named_once_and_the_note_names_no_converged_rms():
+    pair = {
+        "zemax": 7.613,
+        "raycrafter": 7.642,
+        "node_by_node": {
+            "rms_difference_waves": 5.8e-6,
+            "nodes": 3001,
+            "nodes_missing_in_raycrafter": 0,
+            "worst_node_waves": 2.5e-5,
+            "x_spacing": 1.0,
+            "median_step_waves": 0.674,
+        },
+    }
+    sweep = {
+        "field_unit": "deg",
+        "psf_declined_rms_given": "far from focus",
+        "fields": [{"field_deg": 0.0, "rms_wavefront_map_waves": pair}],
+    }
+
+    (verdict,) = zemax_run_cases.wavefront_map_rows(sweep)
+
+    assert "5.8e-06 waves at 0 deg" in verdict["note"]
+    assert "5.8e-06 to 5.8e-06" not in verdict["note"]
+    assert "converged" not in verdict["note"]

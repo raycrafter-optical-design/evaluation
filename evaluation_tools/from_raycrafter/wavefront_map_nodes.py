@@ -13,9 +13,21 @@ the entrance pupil's radius; along x it is ``s`` times 1/31, ``s`` being the one
 module fits, since Zemax draws the map in exit-pupil coordinates and RayCrafter does not give
 them: ``fit_x_spacing`` searches for the ``s`` at which RayCrafter's phase and Zemax's agree
 over the nodes Zemax has. On twinkle_collection that is 1.67 at 4 deg, 1.98 at 6, 1.89 at 8 and
-2.89 at 10; with it the nodes agree to about 0.001 waves rms on wavefronts of 300 to 800 waves,
-so the fit has no room to hide a difference. The sign: Zemax's map is minus RayCrafter's phase
-(as ``opd_probe`` finds for Zemax's per-ray OPD).
+2.89 at 10; with it the nodes agree to about 0.001 waves rms on wavefronts of 300 to 800 waves.
+
+Can the fit hide a difference? (Review of round 10, twinkle_collection.) ``s`` is pinned to
+about 1e-6: moving it by 1e-5 raises the difference tenfold. A 0.05-wave error of the form
+px^2, py^2, px^2 py, px^4 or px^2 + py^2 added to RayCrafter's phase moves the fitted ``s`` by
+under 1e-5 and survives in the difference at 97 % or more; only a pure stretch along x would be
+taken up, which the ray-by-ray and fan rows at Zemax's own pupil points would show. ``s`` is
+also the exit pupil's aspect ratio: the spread of RayCrafter's marginal rays' direction
+cosines across the chief ray, along y over that along x, gives 1.6745, 1.9779, 1.8927 at 4, 6,
+8 deg (the fit 1.6729, 1.9757, 1.8910), but 0.87 at 10 deg, where the chief ray is blocked and
+Zemax's own rule is not known. That 0.1 % is too coarse to replace the fit (it leaves 1.3 to
+132 waves rms), so ``s`` stays fitted. Whether Zemax scales y instead where the exit pupil is
+wider than tall is not known; no coarse map has that yet, and a wrong spacing would show as a
+Fail, not hide one. The sign: Zemax's map is minus RayCrafter's phase (as ``opd_probe`` finds
+for Zemax's per-ray OPD).
 
 RayCrafter does the tracing (``raycrafter.core.wavefront.trace_pupil_points``); only the grid
 and the fit of ``s`` are ours.

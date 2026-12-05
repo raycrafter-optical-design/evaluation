@@ -15,9 +15,12 @@ pupil integrates with the edge of the light in its place (edge rays and rim tria
 ``trace_wavefronts(edge_rays=True)``), where the grid's staircase was up to 1.6 % off. Here that
 same trace is made with the tilt taken out in pupil coordinates (``tilt_in_pupil``, as for a
 collimated output), so the map's own default sampling is used: against the 513 rays across
-that rounds 9 used it is within 0.2 % on US005899585 at 15.12 and 21.6 mm (1.0109 against 1.0091
-and 2.329 against 2.327 waves) and 0.005 % on fold_periscope, inside the 0.9 % a 64 x 64 grid's
-own placing moves Zemax's RMS.
+that round 9 used it is within 0.2 % on US005899585 at 15.12 and 21.6 mm (1.0109 against 1.0091
+and 2.329 against 2.327 waves) and 0.05 % or less on the six fold designs with rays stopped
+(review of round 10, 513 across with edge rays too), inside the 0.9 % a 64 x 64 grid's own
+placing moves Zemax's RMS. Not on twinkle_collection, whose wavefront has a step (65 across is
+0.4 to 1.1 % from converged, raycrafter #235); its map is compared node by node
+(``wavefront_map_nodes``).
 """
 
 from __future__ import annotations

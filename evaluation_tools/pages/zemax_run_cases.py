@@ -203,6 +203,16 @@ def rms_map_row(mapped: list[dict], unit: str, declined: str) -> dict:
     )
 
 
+def _span(values: list[float], form: str) -> str:
+    """``values`` as "a to b", or as one number if they are all the same."""
+    low, high = min(values), max(values)
+    return (
+        format(low, form)
+        if format(low, form) == format(high, form)
+        else (f"{low:{form}} to {high:{form}}")
+    )
+
+
 def node_by_node_row(coarse: list[dict], unit: str, declined: str) -> dict:
     """The wavefront against Zemax's Wavefront Map node by node, where the map is too coarse
     for its own RMS to be compared (``wavefront_map_nodes``): RayCrafter traced at Zemax's
@@ -214,29 +224,29 @@ def node_by_node_row(coarse: list[dict], unit: str, declined: str) -> dict:
     missing = sum(node["nodes_missing_in_raycrafter"] for node in nodes)
     worst = largest([node["worst_node_waves"] for node in nodes])
     zemax_rms = ", ".join(f"{pair['zemax']:.4g}" for pair in pairs)
-    converged = ", ".join(f"{pair['raycrafter']:.4g}" for pair in pairs)
+    own_map = ", ".join(f"{pair['raycrafter']:.4g}" for pair in pairs)
     step = ", ".join(f"{node['median_step_waves']:.3g}" for node in nodes)
     spacing = ", ".join(f"{node['x_spacing']:.4f}" for node in nodes)
-    wavefront = [pair["zemax"] for pair in pairs]
     summary = (
         "RayCrafter traced at the nodes of Zemax's 64 x 64 Wavefront Map, the RMS of the "
-        f"difference after the same piston and tilt: {min(differences):.2g} to "
-        f"{max(differences):.2g} waves over {_fields_text(coarse, unit)}, worst node "
-        f"{worst:.2g}, of wavefronts of {min(wavefront):.3g} to {max(wavefront):.3g} waves rms. "
-        "The map steps by more than half a wave between nodes, so its own RMS is aliased "
-        "(raycrafter #235)"
+        f"difference after the same piston and tilt: {_span(differences, '.2g')} waves at "
+        f"{_fields_text(coarse, unit)} (worst node {worst:.2g}), on wavefronts of "
+        f"{_span([pair['zemax'] for pair in pairs], '.3g')} waves rms. The map steps by half a "
+        "wave or more between nodes, so its own RMS is undersampled (raycrafter #235)"
     )
     detail = (
-        f"{DETAIL_MARK}Zemax's map RMS is itself off its converged value by 0.1 to 3.5 % there "
-        "and moves by 0.6 to 1.9 % when the grid is shifted half a cell, so the RMS of the "
-        "map is not compared with RayCrafter's converged RMS (rule: the median step between "
-        "neighbouring lit nodes is half a wave or more; every other map is under 0.2). The "
-        f"RMS of Zemax's map and RayCrafter's converged one (waves, not scored): {zemax_rms} "
-        f"and {converged}. Median step between nodes (waves): {step}. Zemax draws the map in "
-        "exit-pupil coordinates, so RayCrafter's x spacing is fitted, one number a field "
-        f"(in 1/31 of the entrance pupil's radius per column: {spacing}); the centre node and "
-        "the y spacing of 1/31 are fixed, and RayCrafter's phase has Zemax's sign reversed, as "
-        f"for its per-ray OPD. Why RayCrafter gives no PSF: {declined}"
+        f"{DETAIL_MARK}Rule: the median step between neighbouring lit nodes is half a wave or "
+        "more (the sampling limit for a phase); every other map is under 0.2. The RMS of "
+        f"Zemax's map and of RayCrafter's own map (65 rays across), not scored: {zemax_rms} "
+        f"and {own_map} waves; median step (waves): {step}. Zemax's nodes are evenly spaced in "
+        "entrance-pupil fractions, 1/31 along y and an x spacing set by the exit pupil's "
+        "shape; that x spacing is fitted, one number a field (in units of 1/31: "
+        f"{spacing}). On twinkle_collection it is fixed to about 1e-6 (1e-5 off raises the "
+        "difference tenfold), agrees with the exit pupil's aspect ratio from RayCrafter's "
+        "marginal rays to 0.1 % at 4 to 8 deg (not at 10, where the chief ray is blocked), "
+        "and a 0.05-wave error added to RayCrafter's phase survives the fit (97 % or more), "
+        "so the fit cannot hide a difference (log, review of round 10). Zemax's map is minus "
+        f"RayCrafter's phase, as its per-ray OPD is. Why RayCrafter gives no PSF: {declined}"
     )
     if missing:
         summary += f"; RayCrafter has no number at {missing} of Zemax's nodes"
@@ -244,7 +254,7 @@ def node_by_node_row(coarse: list[dict], unit: str, declined: str) -> dict:
         "Wavefront against Zemax's Wavefront Map, node by node, every field",
         largest(differences),
         tolerances.OPD_PER_RAY,
-        join_notes(summary, detail, WAVEFRONT_MAP_PLANE_NOTE),
+        join_notes(summary, detail),
     )
 
 
