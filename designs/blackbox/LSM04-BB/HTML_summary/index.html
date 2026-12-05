@@ -14,9 +14,10 @@
 <nav class="rail" aria-label="Contents">
   <p><a href="../../../../index.html">All designs</a></p>
   <ol>
+    <li><a href="#layouts">Layout: Zemax and RayCrafter</a></li>
+    <li><a href="#raycrafter">RayCrafter against Zemax</a></li>
     <li><a href="#surrogate">What is compared</a></li>
     <li><a href="#verdict-optiland">Optiland against Zemax</a></li>
-    <li><a href="#verdict-raycrafter">RayCrafter against Zemax</a></li>
     <li><a href="#optiland-own-fields">Optiland: the file's own fields</a></li>
     <li><a href="#zemax-run">How Zemax was run</a></li>
     <li><a href="#reproduce">Reproduce</a></li>
@@ -42,6 +43,17 @@
 <section id="not-working" style="padding-block:1.4rem .4rem;border-bottom:0"><div class="callout"><strong class="h">Not working on this page</strong><ul><li>Optiland: <a class="row-link" href="#verdict-optiland">Import of the vendor&#x27;s file as authored</a>, gives no number (ValueError: Unsupported Zemax surface type: blackbox. Optiland has no black-box surface, so every row below is of the surrogate, not of this file)</li><li>Optiland: <a class="row-link" href="#verdict-optiland">Focal length, f-number, exit pupil</a>, gives no number (Sizes; Optiland&#x27;s signs may differ after a mirror)</li><li>Optiland: <a class="row-link" href="#fig-zemax_own_fields_fields">RMS spot against field, RmsSpotSizeVsField as it comes</a>, differs by 88.2 %</li><li>Optiland: <a class="row-link" href="#fig-zemax_own_fields_fields">RMS wavefront against field, RmsWavefrontErrorVsField as it comes</a>, differs by 0.0256 waves</li><li>Optiland: <a class="row-link" href="#fig-zemax_own_fields_fields">Strehl ratio, FFTPSF as it comes</a>, differs by 0.5985</li><li>Optiland: <a class="row-link" href="#verdict-optiland">Seidel coefficients, sizes</a>, gives no number (Zemax prints six decimals. Optiland&#x27;s signs may be opposite)</li></ul><p class="src">Every failing row of the tables below, against our own Zemax run.</p></div></section>
 
 <section id="known-causes" style="padding-block:0 .4rem;border-bottom:0"><div class="callout info"><strong class="h">What we know about them</strong><ul><li><b>Optiland: focal length, f-number, exit pupil and Seidel coefficients.</b> No number (focal length -inf, Seidel NaN). Every real-ray quantity, which is what the surrogate is, agrees. <i>Cause: Optiland's paraxial tracer ignores a surface's interaction model (issue 45).</i> <span class="src">Upstream: not yet filed.</span><details class="more"><summary>More detail</summary>Optiland's paraxial tracer passes paraxial rays straight through a surface with a custom interaction model, so a black box (or any such surface) has no power in it.</details></li><li><b>Optiland: Strehl ratio as it comes, with the file's Gaussian beam.</b> 0.598 below Zemax's. Optiland divides the peak by an evenly lit pupil's, Zemax by a perfect lens's with the same beam. With that divided out it matches. <i>Cause: a different normalisation of the FFT PSF (issue 47); Optiland's Zemax reader also ignores the beam altogether (issue 46), so here it is set by hand.</i> <span class="src">Upstream: not yet filed.</span></li><li><b>Optiland: the vendor's file as authored.</b> Refused: <code>ValueError: Unsupported Zemax surface type: blackbox</code>. This page therefore compares the surrogate, not the file. <i>Cause: a black box is encrypted, so no reader outside Zemax can trace it; that is why the surrogate exists (evaluation #26).</i> <details class="more"><summary>More detail</summary>The lens file is read out of the vendor's archive without Zemax (<code>from_zemax/zar_file.py</code>).</details></li><li><b>Optiland: RMS spot and RMS wavefront as they come.</b> Differ, as on every page: RmsSpotSizeVsField weights hexapolar rings evenly, and RmsWavefrontErrorVsField keeps piston and tilt. Computed as Zemax does, from Optiland's own rays, both match. <i>Cause: different meanings, not errors (upstream/optiland_issues_found.md, "Meanings that differ").</i> </li></ul></div></section>
+
+<section id="layouts">
+  <h2>Layout: Zemax and RayCrafter</h2>
+  <p>Zemax's 2D layout has not been saved yet. On the Zemax PC, in <code>evaluation_tools\from_zemax\</code>: <code>uv run save_zemax_layouts.py LSM04-BB</code>.</p>
+  <p><b>RayCrafter:</b> no layout. RayCrafter cannot load a black box yet (<a href="https://github.com/raycrafter-optical-design/raycrafter/issues/266">raycrafter #266</a>).</p>
+</section>
+
+<section id="raycrafter">
+  <h2>RayCrafter against Zemax</h2>
+  <p>Not compared: RayCrafter cannot load a black box yet (<a href="https://github.com/raycrafter-optical-design/raycrafter/issues/266">raycrafter #266</a>). When it can, its rows go here, before Optiland's, against the same Zemax run.</p>
+</section>
 
 <section id="surrogate">
   <h2>What is compared</h2>
@@ -69,7 +81,7 @@
   <thead><tr><th>Quantity</th><th class="num">Largest difference from Zemax</th><th class="num">Match / partial within</th><th>Result</th></tr></thead>
   <tbody>
     <tr><td><a class="row-link" href="#verdict-optiland">Import of the vendor&#x27;s file as authored</a><span class="src">ValueError: Unsupported Zemax surface type: blackbox. Optiland has no black-box surface, so every row below is of the surrogate, not of this file</span></td><td class="num">refused</td><td class="num"></td><td><span class="chip bad">Fail</span></td></tr>
-    <tr><td><a class="row-link" href="#verdict-optiland">Position of every surface</a></td><td class="num">7.11e−15 mm</td><td class="num">1e−06 / 0.001 mm</td><td><span class="chip ok">Match</span></td></tr>
+    <tr><td><a class="row-link" href="#layouts">Position of every surface</a></td><td class="num">7.11e−15 mm</td><td class="num">1e−06 / 0.001 mm</td><td><span class="chip ok">Match</span></td></tr>
     <tr><td><a class="row-link" href="#verdict-optiland">Rays at the image, ray by ray</a><span class="src">The rays Zemax traced, every galvo angle or field, every wavelength</span></td><td class="num">4.02e−08 mm</td><td class="num">0.0001 / 0.001 mm</td><td><span class="chip ok">Match</span></td></tr>
     <tr><td><a class="row-link" href="#verdict-optiland">Ray directions at the image</a><span class="src">Direction cosines. Zemax&#x27;s are reversed after an odd number of mirrors</span></td><td class="num">9.44e−10</td><td class="num">1e−06 / 1e−05</td><td><span class="chip ok">Match</span></td></tr>
     <tr><td><a class="row-link" href="#verdict-optiland">Largest ray radius on every surface</a></td><td class="num">3.57e−08 mm</td><td class="num">0.0001 / 0.001 mm</td><td><span class="chip ok">Match</span></td></tr>
@@ -91,11 +103,6 @@
     <tr><td><a class="row-link" href="#verdict-optiland">Seidel coefficients, sizes</a><span class="src">Zemax prints six decimals. Optiland&#x27;s signs may be opposite</span></td><td class="num">none mm</td><td class="num">1e−06 / 1e−05 mm</td><td><span class="chip bad">Fail</span></td></tr>
   </tbody></table></div>
   </details>
-</section>
-
-<section id="verdict-raycrafter">
-  <h2>RayCrafter against Zemax</h2>
-  <p>Not compared: RayCrafter's development branch refuses this file (see the box at the top of the page).</p>
 </section>
 
 <section id="optiland-own-fields">

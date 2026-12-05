@@ -16,6 +16,7 @@ from evaluation_tools.from_raycrafter.export_record import record_problems
 REPO_ROOT = Path(__file__).resolve().parents[2]
 # Black-box lenses (``blackbox``) are vendor files in Zemax, reproduced by a fitted surrogate.
 DESIGNS = [REPO_ROOT / "designs" / kind for kind in ("from_zemax", "from_raycrafter", "blackbox")]
+BLACK_BOX_DESIGNS = REPO_ROOT / "designs" / "blackbox"
 OUTPUT_FOLDER = "Zemax_reference_output"
 SETTINGS_FILE = "zemax_analyses.json"
 FLOAT_BY_STOP = "as_exported_float_by_stop_size"
@@ -185,13 +186,19 @@ def pending_designs(parents: list[Path] = DESIGNS) -> list[str]:
 
 
 def designs_without_layouts(parents: list[Path] = DESIGNS) -> list[str]:
-    """The folded designs made in RayCrafter (``fold_*``) that have no ``Zemax_layouts/layouts.json``:
-    ``save_zemax_layouts.py`` is the Zemax step for them, apart from the reference run."""
+    """The folded designs made in RayCrafter (``fold_*``) and the black-box lenses (``designs/
+    blackbox/``) that have no ``Zemax_layouts/layouts.json``: ``save_zemax_layouts.py`` is the
+    Zemax step for them, apart from the reference run."""
+    candidates = [path for parent in parents for path in parent.glob("fold_*")]
+    candidates += [
+        path for parent in parents if parent.name == "blackbox" for path in parent.glob("*")
+    ]
     return sorted(
         path.name
-        for parent in parents
-        for path in parent.glob("fold_*")
-        if path.is_dir() and not (path / "Zemax_layouts" / "layouts.json").exists()
+        for path in candidates
+        if path.is_dir()
+        and (path.name.startswith("fold_") or (path / "design.json").exists())
+        and not (path / "Zemax_layouts" / "layouts.json").exists()
     )
 
 

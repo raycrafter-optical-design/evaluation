@@ -101,7 +101,7 @@ evaluation_tools/
     zemax_rays.py            that run's ray traces and numbers of one field or configuration
     zemax_footprint.py       that run's Footprint Diagram text and rim rays at the surfaces a design names
     zemax_evaluation_plane.py  that run's dummy surface at an evaluation plane: the system cut off there, or analysed there (raycrafter #245)
-    save_zemax_layouts.py    pictures of Zemax's 3D layout, by a person on the Zemax PC
+    save_zemax_layouts.py    pictures of Zemax's layout (3D, or 2D for a black box), by a person on the Zemax PC
     zemax_reference.py       reads that run
     huygens_trust.py         whether a Huygens MTF's grid (window, frequency step) is fine enough to score (#86)
     pupil_share.py           the share of a hexapolar pupil that gets through, with the range its
@@ -189,7 +189,8 @@ designs/from_raycrafter/<name>/   (designs/from_raycrafter/README.md has more)
   Zemax_reference_output/  what Zemax gives for that .zmx; ground truth, never edited
   superseded/              older exports, each with the Zemax output that belongs to it
   Zemax_layouts/           Zemax's 3D layout as pictures (save_zemax_layouts.py); every view of a
-                           folded design, the side and oblique views of a straight one
+                           folded design, the side and oblique views of a straight one;
+                           a black box's 2D layout (cross_section.png), shown first on its page
   raycrafter_layout.png    folded designs: RayCrafter's picture of the same
   thorlabs_file/           clipped_negative_lens only: Zemax on the vendor's file of the lens
   raycrafter_analysis/     RayCrafter against that output (README.md lists the files)
