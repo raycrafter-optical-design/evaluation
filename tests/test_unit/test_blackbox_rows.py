@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import json
+import re
 
 import numpy as np
 import pytest
@@ -105,3 +106,30 @@ def test_a_design_without_its_zemax_file_is_read_from_the_zemax_run(tmp_path):
     surfaces[1]["type"] = "Paraxial"
     (folder / "system.json").write_text(json.dumps({"surfaces": surfaces}), encoding="utf-8")
     assert psf_caption.has_ideal_lens(tmp_path)
+
+
+def test_a_black_box_page_shows_the_layouts_then_raycrafter_then_optiland(tmp_path):
+    from evaluation_tools.pages import blackbox_page
+
+    shared_note = (
+        '<section id="verdict-raycrafter">\n  <h2>RayCrafter against Zemax</h2>\n'
+        "  <p>Not compared: RayCrafter's development branch refuses this file.</p>\n</section>\n"
+    )
+    body = (
+        '<section id="surrogate"><h2>What is compared</h2></section>\n'
+        '<section id="verdict-optiland"><h2>Optiland</h2></section>\n' + shared_note
+    )
+    page = blackbox_page.ordered_body(tmp_path, body)
+    order = re.findall(r'<section id="([\w-]+)"', page)
+    assert order == ["layouts", "raycrafter", "surrogate", "verdict-optiland"]
+    assert "refuses this file" not in page and "raycrafter #266" in page
+    assert "save_zemax_layouts.py" in page  # no Zemax picture yet: how to make it
+
+    (tmp_path / "Zemax_layouts").mkdir()
+    (tmp_path / "Zemax_layouts" / "cross_section.png").write_bytes(b"png")
+    assert '<img src="../Zemax_layouts/cross_section.png"' in blackbox_page.layouts_html(tmp_path)
+
+    # Once RayCrafter is compared, its own section moves up, above Optiland's
+    compared = body.replace(shared_note, '<section id="verdict-raycrafter"><h2>R</h2></section>\n')
+    order = re.findall(r'<section id="([\w-]+)"', blackbox_page.ordered_body(tmp_path, compared))
+    assert order == ["layouts", "verdict-raycrafter", "surrogate", "verdict-optiland"]

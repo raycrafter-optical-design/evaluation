@@ -7,8 +7,12 @@
  "optiland_version": "0.6.3",
  "source": "https://www.thorlabs.com/item/SL50-2P2",
  "raycrafter": "not run: RayCrafter cannot load a black box",
- "lede": "A vendor's black box, which only Zemax can trace, replaced in Optiland by a surrogate fitted to rays through it. <b>This is not the vendor's file</b>, which Optiland cannot read. The surrogate puts rays within 9e-7 mm of Zemax's and matches OPD, wavefront, Strehl ratio and MTF. Fails: the paraxial numbers, and the vendor's file itself, which Optiland refuses.<!--more-->The surrogate (evaluation #29) maps a ray on a plane in front of the box to the ray leaving it and its optical path, per wavelength, with polynomials fitted to rays Zemax traced through the box. It is placed where Zemax puts the box, with Zemax's other surfaces, aperture, fields, wavelengths, and compared with our own Zemax run quantity by quantity, as a lens Optiland can read is. Rays, OPD, RMS wavefront and Strehl ratio are held to the limits of evaluation #33. The paraxial numbers fail because Optiland's paraxial tracer passes straight through the box (issue 45).",
+ "lede": "A vendor's black box, which only Zemax can trace. <b>RayCrafter cannot load it yet</b> (<a href=\"https://github.com/raycrafter-optical-design/raycrafter/issues/266\">raycrafter #266</a>). In Optiland a surrogate fitted to rays through the box stands in for the vendor's file, which Optiland refuses. Its rays are within 9e-7 mm of Zemax's, and OPD, wavefront, Strehl ratio and MTF match. Fails: the paraxial numbers.<!--more-->The surrogate (evaluation #29) maps a ray on a plane in front of the box to the ray leaving it and its optical path, per wavelength, with polynomials fitted to rays Zemax traced through the box. It is placed where Zemax puts the box, with Zemax's other surfaces, aperture, fields, wavelengths, and compared with our own Zemax run quantity by quantity, as a lens Optiland can read is. Rays, OPD, RMS wavefront and Strehl ratio are held to the limits of evaluation #33. The paraxial numbers fail because Optiland's paraxial tracer passes straight through the box (issue 45).",
  "not_working": [
+  {
+   "what": "RayCrafter: not compared.",
+   "cause": "RayCrafter cannot load a black box yet (<a href=\"https://github.com/raycrafter-optical-design/raycrafter/issues/266\">raycrafter #266</a>)."
+  },
   {
    "what": "Optiland: focal length, f-number, exit pupil and Seidel coefficients.",
    "detail": "No number (focal length -inf, Seidel NaN). Every real-ray quantity, which is what the surrogate is, agrees.<!--more-->Optiland's paraxial tracer passes paraxial rays straight through a surface with a custom interaction model, so a black box (or any such surface) has no power in it.",
