@@ -34,6 +34,14 @@ STATUS_MEANING = {
     "accepted": "a maintainer acknowledged the report",
     "merged": "an upstream PR is merged, from our report or already there",
 }
+RATINGS = ("low", "medium", "high")
+# (value, label) of the sort menu; "number" is the order the page is written in.
+SORT_OPTIONS = (
+    ("number", "Problem number"),
+    ("found", "Date found (most recent first)"),
+    ("complexity", "Complexity (least complex first)"),
+    ("importance", "Importance (most important first)"),
+)
 OVERVIEW = "overview"
 DEFAULT_STATUS = "unfiled"
 EVALUATION_REPOSITORY = "https://github.com/raycrafter-optical-design/evaluation"
@@ -73,13 +81,17 @@ def parse_entries(markdown: str) -> list[dict]:
 
 
 def collect(upstream_folder: Path) -> list[dict]:
-    """The problems with their status, note and upstream links, overview entries left out.
+    """The problems with their status, note, ratings and upstream links, overview entries left out.
+
+    ``found`` (an ISO date), ``complexity`` and ``importance`` (each one of ``RATINGS``) are ""
+    where ``upstream_status.json`` gives none.
 
     Raises
     ------
     ValueError
-        If ``upstream_status.json`` gives a status that is not one of ``STATUSES``, or names a
-        problem that is not in the markdown file.
+        If ``upstream_status.json`` gives a status that is not one of ``STATUSES``, a rating that
+        is not one of ``RATINGS`` or a date that is not ISO, or names a problem that is not in the
+        markdown file.
     """
     statuses = json.loads((upstream_folder / "upstream_status.json").read_text("utf-8"))["statuses"]
     links = json.loads((upstream_folder / "upstream_issues.json").read_text("utf-8"))["links"]
@@ -97,11 +109,19 @@ def collect(upstream_folder: Path) -> list[dict]:
             continue
         if status not in STATUSES:
             raise ValueError(f"problem {entry['number']}: unknown status {status!r}")
+        for key in ("complexity", "importance"):
+            if record.get(key) and record[key] not in RATINGS:
+                raise ValueError(f"problem {entry['number']}: unknown {key} {record[key]!r}")
+        if record.get("found"):
+            date.fromisoformat(record["found"])
         problems.append(
             entry
             | {
                 "status": status,
                 "note": record.get("note", ""),
+                "found": record.get("found", ""),
+                "complexity": record.get("complexity", ""),
+                "importance": record.get("importance", ""),
                 "links": links.get(entry["number"], []),
             }
         )
@@ -131,6 +151,38 @@ def links_html(links: list[list[str]]) -> str:
     return ", ".join(f'<a href="{url}">{html.escape(label)}</a>' for label, url, _ in links)
 
 
+def ratings_html(problem: dict) -> str:
+    """The line under an unfiled problem saying what it is sorted by."""
+    parts = []
+    if problem["found"]:
+        parts.append(f"Found {problem['found']}")
+    for key in ("complexity", "importance"):
+        if problem[key]:
+            parts.append(f"{key} {problem[key]}")
+    return f'<span class="src">{" · ".join(parts)}</span>' if parts else ""
+
+
+def sort_keys_html(problem: dict) -> str:
+    """The ``data-`` attributes ``sort.js`` orders an unfiled row by; ratings as 1 (low) to 3."""
+    ranks = {
+        key: RATINGS.index(problem[key]) + 1 if problem[key] else ""
+        for key in ("complexity", "importance")
+    }
+    return (
+        f' data-sortable data-number="{problem["number"]}" data-found="{problem["found"]}"'
+        f' data-complexity="{ranks["complexity"]}" data-importance="{ranks["importance"]}"'
+    )
+
+
+def sort_menu_html() -> str:
+    """The menu that reorders the unfiled rows; hidden until ``sort.js`` runs."""
+    options = "".join(f'<option value="{value}">{label}</option>' for value, label in SORT_OPTIONS)
+    return (
+        '  <p class="sort-menu" hidden><label for="sort-unfiled">Sort unfiled issues by</label> '
+        f'<select id="sort-unfiled">{options}</select></p>'
+    )
+
+
 def row_html(problem: dict) -> str:
     """One problem's row: number, title with its note, status chip, upstream links, our issue."""
     issue = problem["issue"]
@@ -138,8 +190,12 @@ def row_html(problem: dict) -> str:
     anchor = f"{EVALUATION_REPOSITORY}/blob/main/upstream/optiland_issues_found.md"
     note = f'<span class="src">{html.escape(problem["note"])}</span>' if problem["note"] else ""
     status = problem["status"]
+    unfiled = status == DEFAULT_STATUS
+    if unfiled:
+        note += ratings_html(problem)
+    keys = sort_keys_html(problem) if unfiled else ""
     return (
-        f'    <tr id="problem-{problem["number"]}"><td class="num">{problem["number"]}</td>'
+        f'    <tr id="problem-{problem["number"]}"{keys}><td class="num">{problem["number"]}</td>'
         f'<td><a href="{anchor}">{html.escape(problem["title"])}</a>{note}</td>'
         f'<td><span class="chip {status}">{STATUS_LABEL[status]}</span></td>'
         f"<td>{links_html(problem['links'])}</td><td>{ours}</td></tr>"
@@ -153,10 +209,12 @@ def body_html(problems: list[dict]) -> str:
     return (
         '<section id="status">\n'
         f"{tally_html(problems)}\n"
+        f"{sort_menu_html()}\n"
         '  <div class="scroll"><table class="status-table">\n'
         '  <thead><tr><th class="num">No.</th><th>Problem</th><th>Status</th>'
         "<th>Upstream</th><th>Our issue</th></tr></thead>\n  <tbody>\n"
-        f"{rows}\n  </tbody></table></div>\n</section>"
+        f"{rows}\n  </tbody></table></div>\n"
+        '  <script src="sort.js"></script>\n</section>'
     )
 
 

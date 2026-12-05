@@ -51,6 +51,7 @@ upstream/
   optiland_issues_found.md every Optiland problem found: symptom, cause, repro, upstream link
   upstream_issues.json     where each of those stands upstream (read by the pages)
   upstream_status.json     each problem's status (unfiled, filed, accepted, merged) for upstream/index.html
+  sort.js                  sorts the unfiled rows of upstream/index.html
   repro_*.py               short stand-alone reproductions, one per problem, run against the pinned Optiland
   patches/                 diffs for upstream pull requests: <name>.master.patch (with tests) and <name>.0.6.3.patch
   sf_glasses/              the patch of the SF5, SF10 and SF11 fix (issue 17; open upstream)
