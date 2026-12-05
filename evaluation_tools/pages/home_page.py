@@ -2,8 +2,8 @@
 design with its counts, and the summary graphs in ``progress/``.
 
 The graphs are written by ``2026_RayCrafter/track_progress.py`` (outside this repository); it
-copies ``progress_normalised.png``, ``progress_totals.png`` and ``progress_by_design.png`` into
-``progress/`` here.
+copies ``progress_normalised.png`` and ``progress_totals.png`` into
+``progress/`` here (and one graph per design, ``progress/by_design/``, shown on its page).
 """
 
 from __future__ import annotations
@@ -33,15 +33,11 @@ def progress_html() -> str:
         'alt="Failing and partial rows as a share of all rows, and designs with no failing row or '
         'every row matching, over time, for RayCrafter and Optiland"></div>'
         "<figcaption>Normalised progress: share of rows, and designs passing.</figcaption></figure>\n"
-        '  <div class="pair">\n'
         '    <figure><div class="plate"><img src="progress/progress_totals.png" '
         'alt="Rows not matching Zemax over time, for RayCrafter and Optiland, and the number of '
         'designs compared"></div>'
         "<figcaption>Failing and partial rows over time, all designs.</figcaption></figure>\n"
-        '    <figure><div class="plate"><img src="progress/progress_by_design.png" '
-        'alt="Failing and partial rows of each design over time"></div>'
-        "<figcaption>The same, for each design.</figcaption></figure>\n"
-        "  </div>\n</section>"
+        "</section>"
     )
 
 

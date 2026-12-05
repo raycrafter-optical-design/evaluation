@@ -36,6 +36,7 @@ from evaluation_tools.pages.comparison import (
     verdicts,
 )
 from evaluation_tools.pages.design_layout import move_layout_first, move_section_before
+from evaluation_tools.pages.design_progress import insert_design_progress
 from evaluation_tools.pages.output import write_page
 from evaluation_tools.pages.upstream_links import link_upstream_issues
 
@@ -215,5 +216,6 @@ def build_design(design_dir: Path, write: bool = True) -> dict:
         page = re.sub(r"<!--VIEWER-->.*?<!--/VIEWER-->", "", page, flags=re.S)
     page = page.replace("$GENERATED", date.today().isoformat())
     page = link_upstream_issues(page)
+    page = insert_design_progress(page, design_dir)
     write_page((design_dir / "HTML_summary" / "index.html"), page)
     return entry

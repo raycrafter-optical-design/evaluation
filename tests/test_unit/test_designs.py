@@ -64,7 +64,7 @@ def test_the_landing_page_has_a_tile_for_each_kind_linking_to_its_section(tmp_pa
     assert "1 <small>design</small>" in page
     assert "None yet." in page
     assert "A design" not in page  # the designs are on the section pages
-    assert "progress/progress_totals.png" in page and "progress/progress_by_design.png" in page
+    assert "progress/progress_totals.png" in page and "progress_by_design" not in page
     assert "/pull/" not in page
 
 

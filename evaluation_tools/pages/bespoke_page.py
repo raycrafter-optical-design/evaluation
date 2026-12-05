@@ -26,6 +26,7 @@ from evaluation_tools.pages.comparison import (
 )
 from evaluation_tools.pages.concise import more_html, split_more
 from evaluation_tools.pages.design_layout import move_layout_first, move_section_before
+from evaluation_tools.pages.design_progress import insert_design_progress
 from evaluation_tools.pages.output import write_page
 from evaluation_tools.pages.row_links import link_label
 from evaluation_tools.pages.upstream_links import link_upstream_issues, upstream_links_html
@@ -206,5 +207,6 @@ def build_design(design_dir: Path, write: bool = True) -> dict:
     page = move_section_before(link_upstream_issues(page), "zemax-run", "reproduce")
     if run and "zemax_spread" in run:
         page = zemax_spread.insert_callout(page, run["zemax_spread"]["callout"])
+    page = insert_design_progress(page, design_dir)
     write_page((design_dir / "HTML_summary" / "index.html"), page)
     return entry

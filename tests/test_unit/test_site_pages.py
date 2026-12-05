@@ -9,6 +9,8 @@ import pytest
 from evaluation_tools import build_summary
 from evaluation_tools.designs import DESIGN_KINDS, FROM_RAYCRAFTER, FROM_ZEMAX, REPO_ROOT
 from evaluation_tools.pages import section_pages, site_frame, upstream_page
+from evaluation_tools.pages.design_progress import insert_design_progress
+from evaluation_tools.pages.output import write_page
 from evaluation_tools.pages.section_pages import BLACKBOX_KIND
 
 ENTRIES = [
@@ -131,7 +133,8 @@ def test_every_design_folder_with_a_page_is_in_a_section(committed_entries):
 def test_the_landing_page_has_no_pull_request_links_and_links_the_graphs():
     page = (REPO_ROOT / "index.html").read_text(encoding="utf-8")
     assert "/pull/" not in page and "github.com/optiland" not in page.split("</header>")[1]
-    for name in ("progress_normalised.png", "progress_totals.png", "progress_by_design.png"):
+    assert "progress_by_design" not in page  # each design's graph is on its own page
+    for name in ("progress_normalised.png", "progress_totals.png"):
         assert f'src="progress/{name}"' in page
         assert (REPO_ROOT / "progress" / name).exists()
 
@@ -188,3 +191,48 @@ def test_the_upstream_page_shows_each_status_with_its_links_and_counts():
     assert "https://github.com/optiland/optiland/pull/1262" in page  # a merged one's PR
     assert "https://github.com/optiland/optiland/issues/1258" in page  # a filed one's issue
     assert page.count('id="problem-') == sum(counts.values())
+
+
+# ------------------------------------------------------------ lightbox and design graph ---
+
+PAGE_DEPTHS = {
+    "index.html": 0,
+    "designs/from_zemax/index.html": 2,
+    "designs/from_raycrafter/index.html": 2,
+    "designs/blackbox/index.html": 2,
+    "upstream/index.html": 1,
+}
+
+
+def test_the_lightbox_is_on_every_page_type_and_its_files_exist():
+    assert (REPO_ROOT / "lightbox.js").is_file() and ".lightbox" in (
+        REPO_ROOT / "style.css"
+    ).read_text(encoding="utf-8")
+    pages = {name: depth for name, depth in PAGE_DEPTHS.items()}
+    for kind in DESIGN_KINDS:
+        for design_page in (REPO_ROOT / "designs" / kind).glob("*/HTML_summary/index.html"):
+            pages[design_page.relative_to(REPO_ROOT).as_posix()] = 4
+    assert len(pages) > 5
+    for name, depth in pages.items():
+        text = (REPO_ROOT / name).read_text(encoding="utf-8")
+        assert f'<script src="{"../" * depth}lightbox.js"></script>' in text, name
+
+
+def test_write_page_adds_the_lightbox_beside_the_stylesheet(tmp_path):
+    page = '<link rel="stylesheet" href="../../style.css"><body>x</body>'
+    write_page(tmp_path / "p.html", page)
+    assert '<script src="../../lightbox.js"></script>' in (tmp_path / "p.html").read_text()
+
+
+def test_a_design_page_shows_its_progress_graph_only_when_the_file_exists(tmp_path):
+    design_dir = tmp_path / "designs" / "from_zemax" / "a_design"
+    design_dir.mkdir(parents=True)
+    page = "<main><footer>f</footer></main>"
+    assert insert_design_progress(page, design_dir) == page
+
+    graph = tmp_path / "progress" / "by_design" / "a_design.png"
+    graph.parent.mkdir(parents=True)
+    graph.write_bytes(b"png")
+    shown = insert_design_progress(page, design_dir)
+    assert 'src="../../../../progress/by_design/a_design.png"' in shown
+    assert shown.index("Progress") < shown.index("<footer")
