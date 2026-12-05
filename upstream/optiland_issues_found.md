@@ -881,6 +881,8 @@ Also: the *Seidel coefficients, sizes* row fails because of the r^4 term (entry 
 
 **Symptom:** a flat surface with a phase profile that focuses at 100 mm: a real ray crosses the axis at 99.99995 mm, `paraxial.f2()` is -inf. The same for any custom `interaction_model`: the black-box surrogates (designs/blackbox/) get no focal length, f-number, exit pupil or Seidel sums, while every real-ray quantity matches Zemax.
 
+**Also the OPD (2026-12-05):** Optiland's reference sphere runs from the image point to the paraxial exit pupil, so a wrong exit pupil gives a wrong OPD wherever the focus is aberrated. In LSM54-850-in-system (the box plus a tube lens and a focusing lens, about 3 waves RMS of spherical aberration) Optiland puts the exit pupil 9.8 mm in front of the image, Zemax 74.7 mm: the OPD differs by up to 1.25 waves, and the Zernike, MTF and RMS wavefront rows follow. Given Zemax's exit pupil, Optiland's OPD of the same rays is within 0.0001 waves. The box alone focuses almost perfectly, so there it does not show.
+
 **Repro:** [`repro_paraxial_ignores_interaction_model.py`](repro_paraxial_ignores_interaction_model.py). No PR: the two places must agree, reverse traces need a convention for a model's paraxial step, and a grating's constant deflection does not fit a 2x2 matrix. The maintainers' choice.
 
 ## 46. The Zemax reader ignores the pupil apodization (GFAC) — CONFIRMED, PR ready
@@ -908,6 +910,18 @@ Also: the *Seidel coefficients, sizes* row fails because of the r^4 term (entry 
 **Symptom:** a perfect lens with a Gaussian beam, 1/e^2 at the rim, has Strehl ratio 0.4002 (the square of the mean amplitude, (1 - 1/e)^2 = 0.3996); Zemax gives 1, as it takes the perfect lens with the same beam. On the LSM black boxes, "Strehl ratio, FFTPSF as it comes" is 0.598 below Zemax's; divided by the apodized reference it matches to 0.006.
 
 **Repro:** [`repro_strehl_apodized_reference.py`](repro_strehl_apodized_reference.py). No PR: which reference a Strehl ratio uses is the maintainers' choice; the report asks for it to be stated, or an option.
+
+## 48. The RMS spot ignores the pupil apodization — CONFIRMED (cause located)
+
+**Tracked in:** [#133](https://github.com/raycrafter-optical-design/evaluation/issues/133).
+
+**Upstream:** not filed. No existing report found (searched "apodization spot", "rms spot intensity", "spot diagram weighted", "apodization rms"; #879, a weighted wavefront RMS, is related). Same on main 2dfdd34.
+
+**File:** `optiland/analysis/spot_diagram/core.py`, `SpotDiagram.rms_spot_radius`: `sqrt(mean(x**2 + y**2))`, unweighted, as is the centroid; `RmsSpotSizeVsField` uses it.
+
+**Symptom:** a singlet with a Gaussian beam (1/e^2 at the rim): RMS spot 82.341 µm with and without the apodization, 54.438 µm with the rays weighted by their intensity, as Zemax's `RSCE` weights them. On LSM54-850-in-system, "RMS spot against field, RmsSpotSizeVsField as it comes" fails by 38 %; the same rays weighted match.
+
+**Repro:** [`repro_spot_ignores_apodization.py`](repro_spot_ignores_apodization.py). No PR: whether the geometric RMS spot is weighted by the beam (and by absorption) is the maintainers' choice.
 
 ## Meanings that differ from Zemax's (not bugs), found with the TWINKLE designs
 

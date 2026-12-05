@@ -86,6 +86,7 @@ from typing import Any
 sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
 
 from evaluation_tools.from_raycrafter.export_record import RECORD_FILE  # noqa: E402
+from evaluation_tools.from_zemax import zemax_inserted_surfaces as inserted_surfaces  # noqa: E402
 from evaluation_tools.from_zemax.duplicate_fields import (  # noqa: E402
     distinct_field_numbers,
     skipped_duplicates,
@@ -106,10 +107,6 @@ from evaluation_tools.from_zemax.zemax_glass import (  # noqa: E402
     ignored_surfaces,
     write_glass_indices,
 )
-from evaluation_tools.from_zemax.zemax_inserted_surfaces import (  # noqa: E402
-    SETTING as INSERTED_SURFACES,
-)
-from evaluation_tools.from_zemax.zemax_inserted_surfaces import insert_surfaces  # noqa: E402
 from evaluation_tools.from_zemax.zemax_rays import (  # noqa: E402
     beam_numbers,
     check_same_ray,
@@ -393,13 +390,10 @@ def open_design(run: Run, source: Path) -> dict[str, Any]:
     if run.oss.LDE.NumberOfSurfaces < 3:
         raise SystemExit(f"Zemax did not load {source}: it has no surfaces.")
     add_glass_catalogues(run)
-    if INSERTED_SURFACES in run.settings:  # a black box inside a system (evaluation #34)
-        numbers = insert_surfaces(run, run.settings[INSERTED_SURFACES])
-        message = f"Surfaces {numbers} inserted into the file, as the settings ask"
-        if message not in run.warnings:
-            run.warn(message)
+    inserted_surfaces.apply(run)  # a black box inside a system (evaluation #34)
     system = read_system(run)
-    system["flagged_ignored_in_file"] = ignored_surfaces(source.read_bytes())
+    flagged = ignored_surfaces(source.read_bytes())  # numbered as in the file
+    system["flagged_ignored_in_file"] = inserted_surfaces.renumbered(flagged, run.settings)
     check_glasses(system["surfaces"], system["flagged_ignored_in_file"])
     if not system["wavelengths_um"][run.wavelength - 1]["primary"]:
         raise SystemExit(f"Wavelength {run.wavelength} is not the primary one in {source.name}.")
@@ -644,8 +638,10 @@ def do_own_fields(run: Run, source: Path, name: str) -> None:
 
 
 def save_as_zemax_writes_it(run: Run, source: Path, name: str) -> None:
-    """Load the file again and save it unchanged, as ``saved_by_zemax.zmx``."""
+    """Load the file again and save it unchanged (but for the surfaces the settings insert),
+    as ``saved_by_zemax.zmx``."""
     run.oss.load(source)
+    inserted_surfaces.apply(run)
     run.oss.save_as(run.path(f"{name}/saved_by_zemax.zmx").resolve())
 
 

@@ -19,7 +19,8 @@ out: air), ``comment`` and ``semi_diameter_mm``: the part's clear radius, fixed,
 aperture so that rays beyond it are blocked (left out: Zemax sizes the surface to the rays and
 blocks nothing). Every value is read back from Zemax after it is set. Zemax's run then
 records the whole system (``system.json``), from which ``blackbox/surrogate_system.py`` builds
-the same system in Optiland.
+the same system in Optiland. Every place that loads the lens file calls ``apply`` (or
+``insert_surfaces``) after it, so that each analysis, copy and picture is of the same system.
 
 ZOSPy is not imported here, so this can be tested anywhere.
 """
@@ -30,6 +31,8 @@ import math
 from typing import TYPE_CHECKING, Any
 
 if TYPE_CHECKING:
+    from collections.abc import Iterable
+
     from evaluation_tools.from_zemax.make_zemax_reference import Run
 
 SETTING = "inserted_surfaces"
@@ -52,7 +55,7 @@ def inserted_rows(plan: dict[str, Any]) -> list[dict[str, Any]]:
     Raises
     ------
     ValueError
-        If the entry lacks something, or has a key it does not know.
+        If the entry lacks something, has a key it does not know, or a value of the wrong type.
     """
     for key in ("after_surface", "thickness_mm", "surfaces"):
         if key not in plan:
@@ -66,16 +69,49 @@ def inserted_rows(plan: dict[str, Any]) -> list[dict[str, Any]]:
             raise ValueError(f"inserted surface {number}: unknown {sorted(unknown)}")
         if "thickness_mm" not in surface:
             raise ValueError(f"inserted surface {number} has no thickness_mm")
+        for key in ("radius_mm", "thickness_mm", "semi_diameter_mm"):
+            value = surface.get(key)
+            if value is not None and (
+                isinstance(value, bool) or not isinstance(value, int | float)
+            ):
+                raise ValueError(f"inserted surface {number}: {key} is {value!r}, not a number")
+        for key in ("material", "comment"):
+            if not isinstance(surface.get(key) or "", str):
+                raise ValueError(f"inserted surface {number}: {key} is not text")
+        semi_diameter = surface.get("semi_diameter_mm")
+        radius = surface.get("radius_mm")
         rows.append(
             {
-                "comment": surface.get("comment", ""),
-                "radius_mm": float(surface.get("radius_mm", math.inf)),
+                "comment": surface.get("comment") or "",
+                "radius_mm": math.inf if radius is None else float(radius),
                 "thickness_mm": float(surface["thickness_mm"]),
-                "material": surface.get("material", ""),
-                "semi_diameter_mm": surface.get("semi_diameter_mm"),
+                "material": surface.get("material") or "",
+                "semi_diameter_mm": None if semi_diameter is None else float(semi_diameter),
             }
         )
     return rows
+
+
+def apply(run: Run) -> list[int]:
+    """Insert the surfaces the design's settings ask for, if any, into the loaded file, and
+    say so in ``run.json``; return their numbers (none if the settings ask for none)."""
+    if SETTING not in run.settings:
+        return []
+    numbers = insert_surfaces(run.zos, run.oss, run.settings[SETTING])
+    message = f"Surfaces {numbers} inserted into the file, as the settings ask"
+    if message not in run.warnings:
+        run.warn(message)
+    return numbers
+
+
+def renumbered(surfaces: Iterable[int], settings: dict[str, Any]) -> list[int]:
+    """Surface numbers of the lens file as they are after the insertion: those behind
+    ``after_surface`` move back by the number of surfaces inserted."""
+    if SETTING not in settings:
+        return list(surfaces)
+    plan = settings[SETTING]
+    after, count = int(plan["after_surface"]), len(plan["surfaces"])
+    return [number + count if number > after else number for number in surfaces]
 
 
 def differs(found: float, wanted: float) -> bool:
@@ -85,8 +121,10 @@ def differs(found: float, wanted: float) -> bool:
     return abs(found - wanted) > TOLERANCE * max(1.0, abs(wanted))
 
 
-def insert_surfaces(run: Run, plan: dict[str, Any]) -> list[int]:
+def insert_surfaces(zos: Any, oss: Any, plan: dict[str, Any]) -> list[int]:
     """Insert the plan's surfaces behind ``after_surface`` and set its gap; return their numbers.
+
+    ``zos`` and ``oss`` are ZOSPy's connection and its optical system, with the file loaded.
 
     Raises
     ------
@@ -95,7 +133,7 @@ def insert_surfaces(run: Run, plan: dict[str, Any]) -> list[int]:
         not last afterwards.
     """
     rows = inserted_rows(plan)
-    lde = run.oss.LDE
+    lde = oss.LDE
     after = int(plan["after_surface"])
     image_before = lde.NumberOfSurfaces - 1
     if after >= image_before:
@@ -114,11 +152,11 @@ def insert_surfaces(run: Run, plan: dict[str, Any]) -> list[int]:
         surface.Material = row["material"]
         surface.Thickness = row["thickness_mm"]
         if row["semi_diameter_mm"] is not None:
-            set_floating_aperture(run, surface, float(row["semi_diameter_mm"]))
+            set_floating_aperture(zos, surface, row["semi_diameter_mm"])
         numbers.append(number)
-    run.oss.update_status()
+    oss.update_status()
 
-    check_inserted(run, rows, numbers)
+    check_inserted(oss, rows, numbers)
     if lde.NumberOfSurfaces - 1 != image_before + len(rows):
         raise RuntimeError("the image surface is not last after the insertion")
     if differs(float(lde.GetSurfaceAt(after).Thickness), float(plan["thickness_mm"])):
@@ -126,19 +164,19 @@ def insert_surfaces(run: Run, plan: dict[str, Any]) -> list[int]:
     return numbers
 
 
-def set_floating_aperture(run: Run, surface: Any, semi_diameter_mm: float) -> None:
+def set_floating_aperture(zos: Any, surface: Any, semi_diameter_mm: float) -> None:
     """Fix a surface's semi-diameter and block rays beyond it (Zemax's floating aperture)."""
     surface.SemiDiameterCell.MakeSolveFixed()
     surface.SemiDiameter = semi_diameter_mm
-    floating = run.zos.ZOSAPI.Editors.LDE.SurfaceApertureTypes.FloatingAperture
+    floating = zos.ZOSAPI.Editors.LDE.SurfaceApertureTypes.FloatingAperture
     surface.ApertureData.ChangeApertureTypeSettings(
         surface.ApertureData.CreateApertureTypeSettings(floating)
     )
 
 
-def check_inserted(run: Run, rows: list[dict[str, Any]], numbers: list[int]) -> None:
+def check_inserted(oss: Any, rows: list[dict[str, Any]], numbers: list[int]) -> None:
     """Read every inserted surface back from Zemax; stop at the first that differs."""
-    lde = run.oss.LDE
+    lde = oss.LDE
     for row, number in zip(rows, numbers, strict=True):
         surface = lde.GetSurfaceAt(number)
         problems = []
@@ -150,7 +188,7 @@ def check_inserted(run: Run, rows: list[dict[str, Any]], numbers: list[int]) -> 
         if str(material).upper() != row["material"].upper():
             problems.append(f"material {surface.Material!r}")
         if row["semi_diameter_mm"] is not None:
-            if differs(float(surface.SemiDiameter), float(row["semi_diameter_mm"])):
+            if differs(float(surface.SemiDiameter), row["semi_diameter_mm"]):
                 problems.append(f"semi-diameter {surface.SemiDiameter}")
             solve = str(surface.SemiDiameterCell.GetSolveData().Type)
             if solve != FIXED:

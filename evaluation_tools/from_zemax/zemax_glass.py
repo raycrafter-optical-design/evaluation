@@ -12,6 +12,8 @@ import tempfile
 from pathlib import Path
 from typing import Any
 
+from evaluation_tools.from_zemax import zemax_inserted_surfaces as inserted_surfaces
+
 _SURFACE = re.compile(r"^SURF\s+(\d+)")
 # GLAS ___BLANK 1 0 nd Vd dPgF ...: the last of these is the partial dispersion offset.
 _MODEL_GLASS_OFFSET = re.compile(r"^(\s*GLAS\s+___BLANK(?:\s+\S+){4}\s+)(\S+)", re.MULTILINE)
@@ -99,6 +101,8 @@ def write_glass_indices(run: Any, source: Path, folder: str) -> None:
             copy.write_bytes(content)
             try:
                 run.oss.load(copy.resolve())
+                # the indices of the glasses of lenses inserted behind a black box, too
+                inserted_surfaces.apply(run)
                 run.write_csv(f"{folder}/{name}.csv", glass_index_rows(run, wavelengths_um))
             finally:
                 run.oss.new()  # let go of the file
