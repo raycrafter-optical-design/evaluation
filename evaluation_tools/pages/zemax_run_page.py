@@ -20,6 +20,7 @@ from evaluation_tools.pages.comparison import (
     tally_html,
     verdicts,
 )
+from evaluation_tools.pages.concise import more_html, split_more
 from evaluation_tools.pages.diffraction_rows import strehl_explanation_html
 from evaluation_tools.pages.psf_caption import (
     has_ideal_lens,
@@ -27,7 +28,13 @@ from evaluation_tools.pages.psf_caption import (
 )
 from evaluation_tools.pages.psf_caption import raycrafter_caption as raycrafter_psf_caption
 from evaluation_tools.pages.row_links import link_label
-from evaluation_tools.pages.rows import failure_phrase, not_compared_html
+from evaluation_tools.pages.rows import (
+    detail_html,
+    failure_phrase,
+    linked,
+    not_compared_html,
+    summary_of,
+)
 from evaluation_tools.pages.zemax_run import (
     COMPARISON,
     CURVED,
@@ -56,7 +63,12 @@ def verdict_table_of(rows: list[dict], tool: str = "raycrafter") -> str:
     links to the plot or table the row comes from (``row_links``)."""
     lines = []
     for entry in rows:
-        note = f'<span class="src">{html.escape(entry["note"])}</span>' if entry["note"] else ""
+        note = (
+            f'<span class="src">{linked(summary_of(entry["note"]))}</span>'
+            f"{detail_html(entry['note'])}"
+            if entry["note"]
+            else ""
+        )
         chip = (
             f'<span class="chip {STATUS_CLASS[entry["result"]]}">'
             f"{STATUS_LABEL[entry['result']]}</span>"
@@ -86,11 +98,16 @@ def figure_html(
     """
     stem = Path(path).stem
     wide_class = ' class="wide"' if wide else ""
+    visible, more = split_more(caption)
+    shown = (
+        html.escape(visible) + more_html(html.escape(more))
+        if caption_html is None
+        else caption_html
+    )
     return (
         f'  <figure id="fig-{html.escape(stem)}"{wide_class}><div class="plate">'
         f'<img src="../{folder}/{html.escape(path)}" '
-        f'alt="{html.escape(caption)}"></div><figcaption>'
-        f"{html.escape(caption) if caption_html is None else caption_html}</figcaption></figure>"
+        f'alt="{html.escape(visible)}"></div><figcaption>{shown}</figcaption></figure>'
     )
 
 
@@ -190,9 +207,8 @@ def psf_figure_html(figures: dict[str, str], name: str, sections: list[dict]) ->
     return figure_html(
         "raycrafter_analysis",
         figures[name],
-        "RayCrafter's PSF against Zemax's Huygens PSF, a section through each peak.",
+        raycrafter_psf_caption(sections),
         wide=True,
-        caption_html=html.escape(raycrafter_psf_caption(sections)),
     )
 
 

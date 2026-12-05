@@ -1,7 +1,7 @@
 @@ZEMAX_RUN@@
 <section id="stored-semi-diameters">
   <h2>Semi-diameters stored in the file</h2>
-  <p>An older check, from the authors' Zemax (22.2.1). Zemax stores, for every surface whose semi-diameter is automatic, the largest ray radius it computed. We re-trace the same file in Optiland (all fields and wavelengths, 40-ring hexapolar pupil) and take the largest local ray radius. Those values come from the file itself, so they are exact Zemax output, not read off a plot. Status is computed from the tolerances in <code>comparison.json</code>: match within 0.5%, partial within 5%. Relative illumination is compared with the Zemax plot (see below).</p>
+  <p>An older check, from the authors' Zemax (22.2.1): Zemax stores the largest ray radius for every surface with an automatic semi-diameter, and we compare it with Optiland's trace of the same file. These are Zemax output, not read off a plot.</p>
   <div class="tally">@@TALLY@@</div>
   <div class="scroll"><table>
   <thead><tr><th>Quantity</th><th class="num">Zemax</th><th class="num">Optiland</th><th class="num">Difference</th><th>Result</th></tr></thead>
@@ -13,7 +13,7 @@
 
 <section id="cmp-ri">
   <div class="title-row"><h2>Relative illumination: the authors' Zemax plot</h2><span class="chip ok">Roll-off matches</span><span class="chip warn">Mean offset partial</span></div>
-  <p>Zemax's relative-illumination plot for field 0° to 12° at 0.546 µm. Optiland has no relative-illumination analysis, so we count the fraction of pupil rays that survive the apertures it imports from the Zemax file (it clips by zeroing a ray's intensity). That ignores the cos-law terms Zemax includes, which are a few per cent here. The Zemax curve ripples by about ±3% from its own sampling, so we compare where the curve falls through 50% and where it reaches zero, plus the mean difference.</p>
+  <p>Zemax's relative-illumination plot for field 0° to 12° at 0.546 µm. Optiland has no such analysis, so we count the fraction of pupil rays that survive the imported apertures, ignoring the cos-law terms (a few per cent).</p>
   <div class="pair">
     <figure><div class="plate"><img src="../Authors_reference_output/RelativeIllumination.png" alt="Zemax relative illumination against field"></div><figcaption>Zemax, as exported.</figcaption></figure>
     <figure><div class="plate"><img src="../optiland_analysis/figs/relative_illumination.png" alt="Zemax relative illumination (digitised) and the Optiland pupil fraction"></div><figcaption>Zemax points (read from the SVG vertices, digitised) and the Optiland pupil fraction.</figcaption></figure>

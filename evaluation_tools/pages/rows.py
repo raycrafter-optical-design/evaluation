@@ -50,20 +50,69 @@ def row(label: str, difference: float, tolerance: Tolerance, note: str = "") -> 
     }
 
 
+# A row note is short: what is compared, the result and the cause. What does not fit goes after
+# ``DETAIL_MARK`` and the page puts it in a collapsed "More detail" (``detail_html``).
+DETAIL_MARK = "\n\nMore detail: "
+
+
+def with_detail(summary: str, detail: str) -> str:
+    """A note of a short ``summary`` and, behind a collapsed "More detail", ``detail``."""
+    return f"{summary}{DETAIL_MARK}{detail}" if detail else summary
+
+
+def summary_of(note: str) -> str:
+    """The short part of a note (all of it where it has no detail)."""
+    return note.split(DETAIL_MARK, 1)[0]
+
+
+def detail_of(note: str) -> str:
+    """The detail part of a note ("" where it has none)."""
+    return note.split(DETAIL_MARK, 1)[1] if DETAIL_MARK in note else ""
+
+
+def join_notes(*notes: str) -> str:
+    """The notes as one: their short parts as sentences, their details together."""
+    summary = ". ".join(summary_of(note).rstrip(".") for note in notes if summary_of(note))
+    detail = " ".join(detail_of(note) for note in notes if detail_of(note))
+    return with_detail(summary, detail)
+
+
+ISSUE_REFERENCE = re.compile(r"\b(raycrafter|evaluation) #(\d+)")
+
+
+def linked(text: str) -> str:
+    """Some plain text as HTML, escaped, with each "raycrafter #N" and "evaluation #N" a link."""
+    return ISSUE_REFERENCE.sub(
+        lambda found: (
+            f'<a href="https://github.com/raycrafter-optical-design/{found[1]}/issues/{found[2]}">'
+            f"{found[0]}</a>"
+        ),
+        html.escape(text),
+    )
+
+
+def detail_html(note: str) -> str:
+    """The collapsed "More detail" of a note, as HTML ("" where it has none)."""
+    detail = detail_of(note)
+    if not detail:
+        return ""
+    return f'<details class="more"><summary>More detail</summary>{linked(detail)}</details>'
+
+
 # What the evaluation does to the two Wavefront Maps (``zemax_reference.map_rms_waves``).
 WAVEFRONT_MAP_PLANE_NOTE = (
-    "Both numbers are fitted the same way: the evaluation takes a least-squares plane (piston "
-    "and tilt) out of Zemax's Wavefront Map and out of RayCrafter's own wavefront map over the "
-    "pupil, every point that got through alike (raycrafter #243, Rob's decision of "
-    "2026-12-04). RayCrafter's reported RMS wavefront and Zemax's RMS operand, which take the "
-    "tilt out in direction cosines on a focused image, are a different convention (on the "
-    "focused designs of #243 a plane in pupil coordinates was 1.5 to 8 % from Zemax's operand), "
-    "so they are not what is compared here. RayCrafter's map is traced with 513 rays across "
-    "the part of the pupil that gets light, where its RMS has converged (its window's 65 were "
-    "1.6 % low on US005899585 at 15.12 mm). Zemax's map is 64 x 64, and on a field whose rays "
-    "are stopped where the wavefront is steep its RMS depends on where its grid falls: on "
-    "US005899585 at 15.12 and 21.6 mm a 64 x 64 grid moved by under a step changes the RMS by "
-    "0.9 % (one standard deviation), so differences of that size can be Zemax's sampling"
+    "Both numbers have the same plane (piston and tilt) removed (raycrafter #243)"
+    f"{DETAIL_MARK}The evaluation takes a least-squares plane out of Zemax's Wavefront Map and "
+    "out of RayCrafter's own wavefront map over the pupil, every point that got through alike "
+    "(Rob's decision of 2026-12-04). RayCrafter's reported RMS wavefront and Zemax's RMS "
+    "operand take the tilt out in direction cosines on a focused image, a different convention "
+    "(on the focused designs of #243 a plane in pupil coordinates was 1.5 to 8 % from Zemax's "
+    "operand), so they are not what is compared. RayCrafter's map is traced with 513 rays "
+    "across the part of the pupil that gets light, where its RMS has converged (its window's 65 "
+    "were 1.6 % low on US005899585 at 15.12 mm). Zemax's map is 64 x 64, and where rays are "
+    "stopped on a steep wavefront its RMS depends on where its grid falls: on US005899585 at "
+    "15.12 and 21.6 mm a 64 x 64 grid moved by under a step changes the RMS by 0.9 % (one "
+    "standard deviation), so differences of that size can be Zemax's sampling."
 )
 F_NUMBER_NOTE = (
     "f-number: Partial where it differs from Zemax's by under "
@@ -107,7 +156,7 @@ def joined(scans: list[dict], key: str) -> np.ndarray:
 
 def _sentences(*sentences: str) -> str:
     """The non-empty sentences, as one note."""
-    return ". ".join(sentence.rstrip(".") for sentence in sentences if sentence)
+    return join_notes(*sentences)
 
 
 def spot_row(
@@ -206,6 +255,7 @@ def failure_phrase(difference: str, note: str = "") -> str:
     row has a number, else "gives no number" with the row's note (the reason) in brackets."""
     if re.match(r"[-−+]?\.?\d", difference):
         return f"differs by {difference}"
+    note = summary_of(note)
     return f"gives no number ({note})" if note else "gives no number"
 
 
@@ -221,7 +271,8 @@ def not_compared_html(rows: list[dict]) -> str:
     if not rows:
         return ""
     items = "".join(
-        f"<p><strong>{html.escape(entry['label'])}</strong>: {html.escape(entry['note'])}</p>"
+        f"<p><strong>{html.escape(entry['label'])}</strong>: "
+        f"{linked(summary_of(entry['note']))}{detail_html(entry['note'])}</p>"
         for entry in rows
     )
     return f'  <div class="callout info"><strong class="h">Not compared</strong>{items}</div>'
@@ -235,7 +286,8 @@ def not_given(label: str, note: str) -> dict:
 
 def reported_wavefront_note(pairs: list[dict], labels: list[str] | None = None) -> str:
     """For information, RayCrafter's own reported RMS wavefront (its tilt convention) beside the
-    fitted number a row scores, from the pairs' ``raycrafter_reported``; "" where none has it."""
+    fitted number a row scores, from the pairs' ``raycrafter_reported``, as a note that is all
+    detail; "" where none has it."""
     reported = [pair.get("raycrafter_reported") for pair in pairs]
     if not any(value is not None and math.isfinite(value) for value in reported):
         return ""
@@ -245,4 +297,6 @@ def reported_wavefront_note(pairs: list[dict], labels: list[str] | None = None) 
         for name, value, pair in zip(names, reported, pairs)
         if value is not None and math.isfinite(value)
     )
-    return f"RayCrafter's own reported RMS wavefront, for information (waves): {listed}"
+    return (
+        f"{DETAIL_MARK}RayCrafter's own reported RMS wavefront, for information (waves): {listed}"
+    )

@@ -149,3 +149,7 @@ table.glance td .src { margin-top: .15rem; }
 .count.warn { color: var(--warn); }
 .count.bad { color: var(--bad); }
 .count.none { color: var(--muted); font-weight: 400; }
+
+/* A row note's or box's "More detail": collapsed, quieter than the red failure boxes */
+details.more { border: none; padding: 0; margin: .3rem 0 0; background: none; }
+details.more summary { color: var(--muted, inherit); font: 500 12px/1.4 var(--font-display); }

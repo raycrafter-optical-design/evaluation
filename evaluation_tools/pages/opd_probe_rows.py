@@ -5,7 +5,7 @@ from __future__ import annotations
 
 from evaluation_tools.differences import largest
 from evaluation_tools.pages import tolerances
-from evaluation_tools.pages.rows import not_given, row
+from evaluation_tools.pages.rows import DETAIL_MARK, not_given, row
 
 ISSUE = "https://github.com/raycrafter-optical-design/raycrafter/issues/217"
 
@@ -33,17 +33,18 @@ def opd_probe_rows(probe: dict) -> list[dict]:
     waves = _listed([field["zemax_opd_rms_waves"] for field in fields], 3)
     limit = probe["highest_polynomial_degree"]
     fit = "; ".join(
-        f"with the polynomial limited to degree {degree} instead of {limit} (a diagnostic, not "
-        f"what RayCrafter does), all rays {_listed(found['all_rays'])} and the tangential fan "
+        f"limited to degree {degree} instead of {limit} (a diagnostic, not what RayCrafter "
+        f"does), all rays {_listed(found['all_rays'])} and the tangential fan "
         f"{_listed(found['tangential_fan'])}"
         for degree, found in check.items()
     )
     base = (
-        "RayCrafter's phase at Zemax's own pupil points (its phase is minus Zemax's opd, both "
-        "about the chief ray), the root-mean-square difference over the rays that get through in "
-        f"waves, at each field in turn. Zemax's OPD over all rays is {waves} waves rms. Here, "
-        f"with the slope polynomial RayCrafter chooses (the lowest degree that follows the slopes, "
-        f"up to {limit}): {{values}}. The fit's share: {fit}"
+        "RayCrafter's phase at Zemax's own pupil points, rms difference from Zemax's OPD over "
+        f"the rays that get through, at each field (waves): {{values}}. Zemax's own OPD is "
+        f"{waves} waves rms (raycrafter #217)"
+        f"{DETAIL_MARK}RayCrafter's phase is minus Zemax's opd, both about the chief ray, with "
+        "the slope polynomial RayCrafter chooses (the lowest degree that follows the slopes, up "
+        f"to {limit}). The fit's share: {fit}"
     )
     rows = []
     for measure, label, tolerance in (
@@ -67,9 +68,8 @@ def opd_probe_rows(probe: dict) -> list[dict]:
             not_given(
                 "Per-ray OPD against Zemax's mode 0 (reported, no verdict)",
                 f"All rays, rms difference in waves at each field: {_listed(mode_0, 3)}. Zemax's "
-                f"own two modes differ from each other by {_listed(between, 3)} waves rms, so "
-                "RayCrafter's path is that of mode 1 and not of mode 0, to the number the mode 1 "
-                f"rows give. Reported on raycrafter #217 ({ISSUE}).",
+                f"own two modes differ by {_listed(between, 3)} waves rms, so RayCrafter's path "
+                f"is that of mode 1, not mode 0 (raycrafter #217, {ISSUE}).",
             )
         )
     return rows

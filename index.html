@@ -23,21 +23,12 @@
 
 <section id="about">
   <h2>What this is</h2>
-  <p>Designs are of two kinds. A design <b>made in Zemax</b> starts as a file exported from OpticStudio,
-  together with the plots and numbers Zemax produces for it (the reference). We load the same file into
-  Optiland, run the same analyses, and compare. A design <b>made in RayCrafter</b> starts as a RayCrafter
-  project: RayCrafter exports it as a Zemax file, a person opens that in OpticStudio, and the numbers
-  Zemax gives for it are compared with RayCrafter's own. Every page puts the verdict first (match,
-  partial or fail, computed from stated tolerances), then the evidence: the Zemax output next to ours.
-  Problems we find in Optiland are written up in
+  <p>Designs are of two kinds. <b>Made in Zemax:</b> an exported file with Zemax's own numbers for
+  it, which Optiland and RayCrafter are run against. <b>Made in RayCrafter:</b> a project exported
+  to Zemax, which a person runs. Each page gives the verdict first (match, partial or fail, from
+  stated tolerances), then the evidence. Optiland's problems and their upstream status are in
   <a href="https://github.com/raycrafter-optical-design/evaluation/blob/main/upstream/optiland_issues_found.md">
-  upstream/optiland_issues_found.md</a>,
-and each one lists where it stands upstream in
-<a href="https://github.com/optiland/optiland/issues">optiland/optiland</a> (so far
-<a href="https://github.com/optiland/optiland/issues/1210">#1210</a>,
-<a href="https://github.com/optiland/optiland/issues/1247">#1247</a>,
-<a href="https://github.com/optiland/optiland/issues/1248">#1248</a> and a comment on
-<a href="https://github.com/optiland/optiland/issues/865">#865</a>).</p>
+  upstream/optiland_issues_found.md</a>.</p>
   <p>RayCrafter is also run on made-in-Zemax designs it can load, and compared in its own column.
   What is tested is RayCrafter's development branch (<code>dev</code>), not the release on PyPI, so
   it may do things the release does not yet do.
@@ -126,7 +117,7 @@ and each one lists where it stands upstream in
   </tbody></table></div>
 </section>
 
-<footer>Generated 2026-12-04 by <code>evaluation_tools/build_summary.py</code>.
+<footer>Generated 2026-12-05 by <code>evaluation_tools/build_summary.py</code>.
 <a href="https://github.com/raycrafter-optical-design/evaluation">Source on GitHub</a>.</footer>
 </main>
 </div>

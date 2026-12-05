@@ -1,7 +1,7 @@
 @@ZEMAX_RUN@@
 <section id="stored-semi-diameters">
   <h2>Semi-diameters stored in the file</h2>
-  <p>An older check, from the authors' Zemax (22.2.1). Zemax stores, for every surface whose semi-diameter is automatic, the largest ray radius it computed. We re-trace the same file in Optiland (all fields and wavelengths, 40-ring hexapolar pupil) and take the largest local ray radius. Those values come from the file itself, so they are exact Zemax output, not read off a plot. Status is computed from the tolerances in <code>comparison.json</code>: match within 0.5%, partial within 5%.</p>
+  <p>An older check, from the authors' Zemax (22.2.1): Zemax stores the largest ray radius for every surface with an automatic semi-diameter, and we compare it with Optiland's trace of the same file. These are Zemax output, not read off a plot.</p>
   <div class="tally">@@TALLY@@</div>
   <div class="scroll"><table>
   <thead><tr><th>Quantity</th><th class="num">Zemax</th><th class="num">Optiland</th><th class="num">Difference</th><th>Result</th></tr></thead>
@@ -13,20 +13,20 @@
 
 <section id="cmp-scan">
   <div class="title-row"><h2>Zemax angle scan: PSF width and focus shift</h2><span class="chip bad">Blocked in Optiland</span></div>
-  <p>The TWINKLE authors scanned the galvo from −10° to +10° in 0.5° steps and, at each angle, a Huygens PSF through focus in 0.1 µm steps (MATLAB driving the Zemax API; script in <code>Authors_reference_output/</code>). They squared the PSF for two-photon excitation and measured radial FWHM, axial FWHM and the focus position. Values below are read from the vector markers of the MATLAB plot (digitised, not Zemax numeric output).</p>
+  <p>The TWINKLE authors scanned the galvo from −10° to +10° in 0.5° steps, with a Huygens PSF through focus at each angle (MATLAB driving the Zemax API), and measured the squared PSF's FWHM and focus position. Values are digitised from the vector markers of their plot, not Zemax numeric output.</p>
   <div class="pair">
     <figure><div class="plate"><img src="../Authors_reference_output/FieldCurvatureAndFWHM_vs_angle.png" alt="Zemax: field curvature, radial FWHM and axial FWHM against galvo angle"></div><figcaption>Zemax plot as supplied by the authors.</figcaption></figure>
     <figure><div class="plate"><img src="../optiland_analysis/figs/zemax_scan_curves.png" alt="The same three curves redrawn from the digitised markers"></div><figcaption>The same markers redrawn from the SVG vertices.</figcaption></figure>
   </div>
   <p>On axis the two-photon radial FWHM is 0.77 µm and the axial FWHM 5.1 µm; both grow to 1.35 and 7.8 µm at ±10°. Focus moves by about ±0.4 µm.</p>
-  <div class="callout"><strong class="h">Optiland cannot reproduce this</strong><p>FFT PSF, wavefront and Strehl all raise <code>UnsupportedParaxialGeometryError</code> on this file (issue 8). There is no number to compare. Real rays do give a geometric picture below: the RMS spot radius is 0.05 to 0.33 µm, inside the 0.90 µm Airy radius at every angle, so the design is diffraction-limited on this evidence. That is a prediction to check against the Zemax widths once a PSF can be computed, not a match.</p></div>
+  <div class="callout"><strong class="h">Optiland cannot reproduce this</strong><p>FFT PSF, wavefront and Strehl all raise UnsupportedParaxialGeometryError on this file (issue 8), so there is no number to compare. The real-ray RMS spot radius (0.05 to 0.33 µm) is inside the Airy radius at every angle, a prediction to check once a PSF can be computed, not a match.</p></div>
 </section>
 
 <section id="layout">
   <div class="title-row"><h2>System layout</h2><span class="chip ok">Works</span></div>
   <p>Drawn by this repository from Optiland's surface positions, sags and ray coordinates (Optiland's own <code>draw</code> fails on folds, issue 9). Glass is filled between surfaces, thick black lines are mirrors, the brown arrow-line is the ideal objective and the dashed line is the image plane. Everything is projected onto the plane of the folds.</p>
   <figure><div class="plate"><img src="../optiland_analysis/figs/layout.png" alt="Ray paths projected onto the plane of the system"></div>
-    <figcaption>Source and galvo at top left, relay and scan lens (two doublet groups) down to the first fold, the long leg to the second fold, then the tube-lens pair, the last fold and the dichroic, and the ideal objective (brown) at top right. Galvo angles −10°, 0° and +10°. The authors supplied no Zemax layout of the whole path (only a close-up of the focus), so this is checked against the element order and spacings in the ZMX, not against a Zemax drawing.</figcaption></figure>
+    <figcaption>Source and galvo at top left, relay and scan lens to the first fold, the long leg to the second fold, the tube-lens pair, the last fold and the dichroic, and the ideal objective (brown) at top right; galvo angles −10°, 0° and +10°. The authors supplied no Zemax layout of the whole path, so it is checked against the ZMX's element order and spacings.</figcaption></figure>
 
   <details style="border-color:var(--rule)">
     <summary style="color:var(--ink)">Show Optiland's own 3D viewer (incomplete for this system)</summary>

@@ -24,6 +24,7 @@ from evaluation_tools.pages.comparison import (
     verdict_rows_html,
     verdicts,
 )
+from evaluation_tools.pages.concise import more_html, split_more
 from evaluation_tools.pages.design_layout import move_layout_first, move_section_before
 from evaluation_tools.pages.output import write_page
 from evaluation_tools.pages.row_links import link_label
@@ -85,8 +86,10 @@ def known_causes_items(design: dict) -> str:
     """The list items of what is known about the failures, written by hand in ``design.json``
     (``not_working``: what, detail, cause, issue); empty if there are none."""
     return "".join(
-        f"<li><b>{item['what']}</b> {item['detail']} <i>Cause: {item['cause']}</i> "
-        f"{upstream_links_html(item['issue']) if item['issue'] else ''}</li>"
+        f"<li><b>{item['what']}</b> {split_more(item['detail'])[0]} "
+        f"<i>Cause: {item['cause']}</i> "
+        f"{upstream_links_html(item['issue']) if item['issue'] else ''}"
+        f"{more_html(split_more(item['detail'])[1])}</li>"
         for item in design.get("not_working", [])
     )
 

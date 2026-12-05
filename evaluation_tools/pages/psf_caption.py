@@ -9,6 +9,7 @@ from pathlib import Path
 
 from evaluation_tools.designs import single_file
 from evaluation_tools.from_zemax.zemax_glass import zmx_text
+from evaluation_tools.pages.concise import MORE_MARK
 
 OPTILAND_ISSUE = "https://github.com/raycrafter-optical-design/evaluation/issues/12"
 
@@ -43,15 +44,17 @@ def raycrafter_caption(sections: list[dict]) -> str:
     declined = [entry["field"] for entry in sections if not entry["raycrafter"]]
     text = (
         "RayCrafter's PSF against Zemax's Huygens PSF: a section along y through each peak, "
-        "scaled to its peak, in µm from the chief ray's image. RayCrafter's PSF is on Zemax's own "
-        "pixel grid (Bench.psf with pixel_um) and both are centred on the chief ray's image "
-        "(Zemax's \"Center coordinates\" in the Huygens PSF header are its chief ray's). The "
-        "dashed line is RayCrafter with every ray at the same amplitude, as Zemax's Huygens PSF "
-        "sums them: it shows why RayCrafter's own PSF, which weights the rays to conserve "
-        "energy, can be a little wider; it is not a PSF a user gets."
+        "scaled to its peak, in µm from the chief ray's image."
     )
     if declined:
         text += f" RayCrafter gives no PSF at {', '.join(declined)}."
+    detail = (
+        "RayCrafter's PSF is on Zemax's own pixel grid (Bench.psf with pixel_um) and both are "
+        "centred on the chief ray's image (Zemax's \"Center coordinates\" in the Huygens PSF "
+        "header are its chief ray's). The dashed line is RayCrafter with every ray at the same "
+        "amplitude, as Zemax's Huygens PSF sums them: it shows why RayCrafter's own PSF, which "
+        "weights the rays to conserve energy, can be a little wider; it is not a PSF a user gets."
+    )
     if with_ours:
         peak_gap = max(
             abs(entry["raycrafter"]["peak_offset_um"] - entry["zemax"]["peak_offset_um"])
@@ -60,12 +63,14 @@ def raycrafter_caption(sections: list[dict]) -> str:
         text += (
             f" Peak positions agree to within {peak_gap:.2f} µm (a Zemax pixel is "
             f"{with_ours[0]['pixel_um']:g} µm) and the FWHM to within "
-            f"{largest_percent_gap(with_ours, 'raycrafter'):.1f} % "
-            f"({largest_percent_gap(with_ours, 'raycrafter_equal_amplitude'):.1f} % with equal "
-            "amplitudes). Not scored: the Strehl ratio rows already score the height of the peak; "
-            "position and width are shown for the eye."
+            f"{largest_percent_gap(with_ours, 'raycrafter'):.1f} %. Shown, not scored: the Strehl "
+            "ratio rows score the height of the peak."
         )
-    return text
+        detail += (
+            f" With equal amplitudes the FWHM agrees to within "
+            f"{largest_percent_gap(with_ours, 'raycrafter_equal_amplitude'):.1f} %."
+        )
+    return f"{text}{MORE_MARK}{detail}"
 
 
 def optiland_caption(ideal_lens: bool, raycrafter_figure_id: str | None) -> str:

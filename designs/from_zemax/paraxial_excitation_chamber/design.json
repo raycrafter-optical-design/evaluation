@@ -11,7 +11,7 @@
  "optiland_version": "0.6.3",
  "source": "",
  "analysis": "generic",
- "lede": "An ideal lens focusing a telecentric beam into a block of model glass, probably the sample chamber of a light-sheet microscope. Both tools trace the rays to within 3.3 nm of Zemax, the difference being the model glass's index. Off the axis Optiland's wavefront and MTF are wrong behind the ideal lens. Optiland's default wavefront refuses the telecentric system, and its distortion treats image heights as angles. RayCrafter (dev) works with the image in glass: its wavefront and Strehl ratio match, its MTF is within 0.0055 of Zemax (partial).",
+ "lede": "An ideal lens focusing a telecentric beam into a block of model glass, probably a light-sheet sample chamber. Both tools trace the rays to within 3.3 nm of Zemax. Optiland's wavefront and MTF are wrong off axis behind the ideal lens. RayCrafter (dev) works with the image in glass: wavefront and Strehl match, MTF within 0.0055 (Partial).<!--more-->An ideal lens focusing a telecentric beam into a block of model glass, probably the sample chamber of a light-sheet microscope. Both tools trace the rays to within 3.3 nm of Zemax, the difference being the model glass's index. Off the axis Optiland's wavefront and MTF are wrong behind the ideal lens. Optiland's default wavefront refuses the telecentric system, and its distortion treats image heights as angles. RayCrafter (dev) works with the image in glass: its wavefront and Strehl ratio match, its MTF is within 0.0055 of Zemax (partial).",
  "viewer": false,
  "not_working": [
   {
