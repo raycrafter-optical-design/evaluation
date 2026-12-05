@@ -144,6 +144,14 @@ def test_a_design_is_opened_from_its_archive_and_zemax_lets_go(tmp_path):
     assert record["black_boxes"]["placed"] == []
     installed = data_folder / "BlackBoxes" / "Lens.ZBB"
     assert record["black_boxes"]["in_zemax"][0]["sha256"] == zemax_archive.sha256_of(installed)
+    # a copy of the lens file is left in vendor/ for Optiland, and never overwritten
+    assert (design / "vendor" / LENS_FILE).read_bytes() == b"lens"
+    assert record["lens_file_kept"] == f"vendor/{LENS_FILE}"
+    (design / "vendor" / LENS_FILE).write_bytes(b"kept")
+    with zemax_archive.opened_lens_file(zos, oss, design, settings) as (_, again):
+        pass
+    assert (design / "vendor" / LENS_FILE).read_bytes() == b"kept"
+    assert "lens_file_kept" not in again
 
 
 def test_a_design_without_an_archive_uses_its_own_file(tmp_path):

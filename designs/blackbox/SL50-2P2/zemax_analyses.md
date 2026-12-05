@@ -20,7 +20,8 @@ one surface of an Optiland system, must give what Zemax gives through the box it
 FFT MTF (to 100 cycles/mm, about the cutoff at this F-number) and Huygens PSF at each field, and
 RMS spot, RMS wavefront, Strehl ratio, field curvature and distortion against field.
 
-Not yet asked for: footprints (the script records them only for designs made in RayCrafter), and
-wavelengths other than the primary. On the LSM boxes Zemax's `RSCE`/`RWCE` operands disagree with
-its own traced rays by up to 30 % (cause not found), so the comparison is against Zemax's rays and
-analysis windows; this run gives a third opinion on that.
+Also asked for (second run, 2026-12-05): footprints at the stop and just after the box, and rays
+at the other wavelengths (`scan_wavelengths`). Zemax's `RSCE`/`RWCE` operands, which on the LSM
+boxes disagreed with its own traced rays by up to 30 %, are explained: those files have a Gaussian
+apodization (`GFAC 1 1`), and the operands weight each ray by it (RMS spot by intensity, RMS
+wavefront by amplitude). The comparison weights Optiland's rays the same way.

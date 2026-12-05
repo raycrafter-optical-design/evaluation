@@ -131,11 +131,14 @@ evaluation_tools/
     fit_blackbox.py          fits the samples, writes the surrogate file, reports the error
     optiland_import.py       the surrogate as a surface of a pure Optiland system (#32)
     compare_probe.py         that system against what Zemax gave through the box (#33)
+    surrogate_system.py      our Zemax run's system rebuilt in Optiland, the surrogate on the box (#33)
+    compare_zemax.py         that system against our Zemax run, as compare_optiland does for a file
                            (vendor files, samples and surrogates are in the git-ignored blackbox_files/)
   pages/                   comparison.py (verdicts from tolerances), zemax_run.py (verdict rows
                            against our own Zemax run), zemax_run_cases.py (rows only some
                            designs have), zemax_run_page.py (those rows as tables, with the
                            plots, as a page's block), rows.py, tolerances.py, bespoke_page.py, generic_page.py,
+                           blackbox_page.py (a black-box lens's page),
                            diffraction_rows.py (MTF rows against Zemax's Huygens MTF where its pupil mapping is uneven, #86,
                            and "not comparable" where Zemax's two MTF methods weight the pupil differently;
                            Strehl rows where its Huygens PSF disagrees with its wavefront map, #84),
@@ -182,10 +185,13 @@ designs/from_raycrafter/<name>/   (designs/from_raycrafter/README.md has more)
   HTML_summary/index.html  generated page
 
 designs/blackbox/<lens>/   (a vendor's black-box lens, e.g. Thorlabs SL50-2P2)
-  vendor/                  the vendor's archive (.zar); git-ignored, never committed: where to
-                           download it is zar_source in zemax_analyses.json
+  vendor/                  the vendor's archive (.zar), and the lens file the Zemax run unpacked
+                           from it; git-ignored, never committed: where to download it is
+                           zar_source in zemax_analyses.json
   zemax_analyses.md/.json  as above; zar names the archive and zmx the lens file inside it
   Zemax_reference_output/  Zemax through the vendor's box; ground truth, never edited
+  optiland_analysis/       the surrogate in Optiland against that output (README.md lists the files)
+  design.json, HTML_summary/  as above (the page is pages/blackbox_page.py's)
 
 designs/SMOD4.5/, designs/twinkle_excitation/
                            redirects only: the designs' old addresses, linked from Optiland's

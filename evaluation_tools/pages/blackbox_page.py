@@ -17,6 +17,7 @@ from pathlib import Path
 
 from evaluation_tools.designs import load_json
 from evaluation_tools.pages import tolerances, zemax_run_page
+from evaluation_tools.pages.concise import MORE_MARK
 from evaluation_tools.pages.design_layout import move_section_before
 from evaluation_tools.pages.generic_page import FRAME_PATH, navigation_html, not_working_html
 from evaluation_tools.pages.output import write_page
@@ -33,16 +34,17 @@ def surrogate_intro(comparison: dict) -> str:
     surrogate = comparison["surrogate"]
     low, high = surrogate["wavelengths_um"]
     return (
-        f"<p>The surrogate of the box ({surrogate['sampled_wavelengths']} wavelengths sampled "
-        f"from {low:g} to {high:g} µm, file <code>{html.escape(surrogate['file'])}</code>, "
-        f"SHA-256 <code>{surrogate['sha256'][:12]}</code>), as one surface of an Optiland "
-        f"{html.escape(comparison['versions']['optiland'])} system with Zemax's other surfaces, "
-        "aperture, fields, wavelengths and apodization. It is not the vendor's file, which "
-        "Optiland cannot read. Each row is the largest difference from our own Zemax run "
+        "<p>The surrogate of the box in Optiland "
+        f"{html.escape(comparison['versions']['optiland'])}, with Zemax's other surfaces, "
+        "aperture, fields, wavelengths and apodization; not the vendor's file, which Optiland "
+        "cannot read. Each row is the largest difference from our own Zemax run "
         f"(OpticStudio {html.escape(comparison['versions']['opticstudio'])}) over every field "
-        "below. Rays, OPD, RMS wavefront and Strehl ratio are held to the limits evaluation #33 "
-        "sets for a surrogate (shown in each row), not to the rounding-level limits of a tool "
-        "reading the same file; the other rows keep the shared limits.</p>"
+        f"below.{MORE_MARK}The surrogate: {surrogate['sampled_wavelengths']} wavelengths sampled "
+        f"from {low:g} to {high:g} µm, file <code>{html.escape(surrogate['file'])}</code>, "
+        f"SHA-256 <code>{surrogate['sha256'][:12]}</code>. Rays, OPD, RMS wavefront and Strehl "
+        "ratio are held to the limits evaluation #33 sets for a surrogate (shown in each row), "
+        "not to the rounding-level limits of a tool reading the same file; the other rows keep "
+        "the shared limits.</p>"
     )
 
 

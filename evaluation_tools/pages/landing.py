@@ -6,7 +6,7 @@ import html
 from datetime import date
 from pathlib import Path
 
-from evaluation_tools.designs import FROM_RAYCRAFTER, FROM_ZEMAX
+from evaluation_tools.designs import BLACKBOX, FROM_RAYCRAFTER, FROM_ZEMAX
 from evaluation_tools.pages.comparison import STATUS_CLASS
 from evaluation_tools.pages.output import write_page
 
@@ -50,12 +50,14 @@ LANDING_TEMPLATE = """<!doctype html>
 
 <section id="about">
   <h2>What this is</h2>
-  <p>Designs are of two kinds. <b>Made in Zemax:</b> an exported file with Zemax's own numbers for
+  <p>Designs are of three kinds. <b>Made in Zemax:</b> an exported file with Zemax's own numbers for
   it, which Optiland and RayCrafter are run against. <b>Made in RayCrafter:</b> a project exported
   to Zemax, which a person runs. Each page gives the verdict first (match, partial or fail, from
   stated tolerances), then the evidence. Optiland's problems and their upstream status are in
   <a href="https://github.com/raycrafter-optical-design/evaluation/blob/main/upstream/optiland_issues_found.md">
   upstream/optiland_issues_found.md</a>.</p>
+  <p><b>Black-box lenses</b> are a third kind: a vendor's lens that only Zemax can trace, compared
+  through a surrogate fitted to rays through it.</p>
   <p>RayCrafter is also run on made-in-Zemax designs it can load, and compared in its own column.
   What is tested is RayCrafter's development branch (<code>dev</code>), not the release on PyPI, so
   it may do things the release does not yet do.
@@ -113,6 +115,8 @@ def glance_row_html(entry: dict) -> str:
         counts = ""
         if entry["kind"] == FROM_ZEMAX:
             counts += counts_html("Optiland", entry["counts"])
+        if entry["kind"] == BLACKBOX:
+            counts += counts_html("Surrogate", entry["counts"])
         if "raycrafter_counts" in entry:
             counts += counts_html("RayCrafter", entry["raycrafter_counts"])
         link = f'<a href="{html.escape(page_link(entry))}">{title}</a>'
@@ -143,6 +147,10 @@ def glance_html(entries: list[dict]) -> str:
             continue
         sections.append(group_row_html(f"Made in RayCrafter: {title}"))
         sections += [glance_row_html(entry) for entry in members]
+    boxes = [entry for entry in entries if entry["kind"] == BLACKBOX]
+    if boxes:
+        sections.append(group_row_html("Black-box lenses: a surrogate in Optiland"))
+        sections += [glance_row_html(entry) for entry in boxes]
     return (
         '<section id="at-a-glance">\n  <h2>At a glance</h2>\n'
         "  <p>Made in Zemax: can Optiland, and RayCrafter, read the Zemax file and give what Zemax\n"

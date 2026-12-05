@@ -23,12 +23,14 @@
 
 <section id="about">
   <h2>What this is</h2>
-  <p>Designs are of two kinds. <b>Made in Zemax:</b> an exported file with Zemax's own numbers for
+  <p>Designs are of three kinds. <b>Made in Zemax:</b> an exported file with Zemax's own numbers for
   it, which Optiland and RayCrafter are run against. <b>Made in RayCrafter:</b> a project exported
   to Zemax, which a person runs. Each page gives the verdict first (match, partial or fail, from
   stated tolerances), then the evidence. Optiland's problems and their upstream status are in
   <a href="https://github.com/raycrafter-optical-design/evaluation/blob/main/upstream/optiland_issues_found.md">
   upstream/optiland_issues_found.md</a>.</p>
+  <p><b>Black-box lenses</b> are a third kind: a vendor's lens that only Zemax can trace, compared
+  through a surrogate fitted to rays through it.</p>
   <p>RayCrafter is also run on made-in-Zemax designs it can load, and compared in its own column.
   What is tested is RayCrafter's development branch (<code>dev</code>), not the release on PyPI, so
   it may do things the release does not yet do.
@@ -114,6 +116,10 @@
     <tr><td><a href="designs/from_raycrafter/cut_cone_object_point/HTML_summary/index.html">Cut-cone object point: MTF</a><span class="src">An object point on axis, and one at 1 mm, each with an object-space NA of 0.04 at 555 nm, imaged by a Thorlabs AC254-100-A 400 mm away. The lens rim passes NA 0.0317, 79 % of the cone&#x27;s diameter. RayCrafter once gave the MTF the cutoff of the whole cone (raycrafter #142, #174).</span></td><td><div class="glance-row"><span class="tool-label">RayCrafter</span><span class="count ok">15 match</span><span class="count warn">2 partial</span><span class="count none">0 fail</span></div></td></tr>
     <tr><td><a href="designs/from_raycrafter/stopped_down_beam_focus/HTML_summary/index.html">Stopped-down beam: autofocus</a><span class="src">A 10 mm beam at 555 nm cut to 1.001 mm by an aperture 5 mm in front of an ideal 50 mm lens, with the image plane 10 mm behind the focus. RayCrafter&#x27;s autofocus once sent it 1 mm behind the lens (raycrafter #129).</span></td><td><div class="glance-row"><span class="tool-label">RayCrafter</span><span class="count ok">9 match</span><span class="count none">0 partial</span><span class="count none">0 fail</span></div></td></tr>
     <tr><td><a href="designs/from_raycrafter/stopped_down_beam_relay/HTML_summary/index.html">Stopped-down relay: Collimate</a><span class="src">A 10 mm beam at 555 nm cut to 1.001 mm by an aperture in front of two ideal 100 mm lenses, saved at the 200 mm gap RayCrafter&#x27;s Collimate found. It once set that gap to 0 mm (raycrafter #193).</span></td><td><div class="glance-row"><span class="tool-label">RayCrafter</span><span class="count ok">8 match</span><span class="count none">0 partial</span><span class="count none">0 fail</span></div></td></tr>
+    <tr class="group-row"><th colspan="2">Black-box lenses: a surrogate in Optiland</th></tr>
+    <tr><td><a href="designs/blackbox/LSM04-BB/HTML_summary/index.html">Thorlabs LSM04-BB scan lens (black box)</a><span class="src">Thorlabs&#x27;s LSM04-BB broadband scan lens, as the vendor&#x27;s Zemax black box with a Gaussian beam. Compared through a surrogate fitted to rays through the box.</span></td><td><div class="glance-row"><span class="tool-label">Surrogate</span><span class="count ok">14 match</span><span class="count warn">1 partial</span><span class="count bad">5 fail</span></div></td></tr>
+    <tr><td><a href="designs/blackbox/LSM54-850/HTML_summary/index.html">Thorlabs LSM54-850 scan lens (black box)</a><span class="src">Thorlabs&#x27;s 54 mm scan lens for 850 nm, as the vendor&#x27;s Zemax black box with a Gaussian beam. Compared through a surrogate fitted to rays through the box.</span></td><td><div class="glance-row"><span class="tool-label">Surrogate</span><span class="count ok">14 match</span><span class="count warn">1 partial</span><span class="count bad">5 fail</span></div></td></tr>
+    <tr><td><a href="designs/blackbox/SL50-2P2/HTML_summary/index.html">Thorlabs SL50-2P2 scan lens (black box)</a><span class="src">Thorlabs&#x27;s 50 mm two-photon scan lens, as the vendor&#x27;s Zemax black box, 0.68 to 1.6 µm. Compared through a surrogate fitted to rays through the box.</span></td><td><div class="glance-row"><span class="tool-label">Surrogate</span><span class="count ok">15 match</span><span class="count warn">1 partial</span><span class="count bad">5 fail</span></div></td></tr>
   </tbody></table></div>
 </section>
 

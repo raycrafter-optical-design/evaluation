@@ -1,0 +1,15 @@
+<section id="surrogate">
+  <h2>What is compared</h2>
+  <p>Zemax traces the vendor's black box without showing what is inside it, and no other program can trace it. The surrogate is fitted to rays Zemax traced through the box: per wavelength, polynomials give the ray leaving the box and its optical path (<a href="https://github.com/raycrafter-optical-design/evaluation/issues/29">evaluation #29</a>).<!--more-->The format is <code>evaluation_tools/blackbox/FORMAT.md</code>; it also says where the box stops rays. It was fitted on the Zemax PC (<code>sample_blackbox.py</code>, <code>fit_blackbox.py</code>) and is not committed: it is made from the vendor's data. <code>surrogate_system.py</code> builds the system of our Zemax run in Optiland surface for surface, with the surrogate on the black-box surface, back-propagated from where Zemax puts it to the plane it was fitted on. <code>compare_zemax.py</code> then runs the same comparison as for a design made in Zemax (<a href="https://github.com/raycrafter-optical-design/evaluation/issues/33">evaluation #33</a>).</p>
+</section>
+
+@@ZEMAX_RUN@@
+
+<section id="reproduce" style="border-bottom:0">
+  <h2>Reproduce</h2>
+<pre>export UV_PROJECT_ENVIRONMENT=~/uv_venvs/evaluation_mac
+# the surrogate, blackbox_files/surrogates_range/LSM54-850.json, is not in git (vendor data)
+uv run python -m evaluation_tools.blackbox.compare_zemax designs/blackbox/LSM54-850
+uv run python -m evaluation_tools.build_summary                    # regenerates all HTML</pre>
+  <p>Zemax was run on the vendor's archive (<a href="https://www.thorlabs.com/item/LSM54-850">vendor page</a>; kept in the design's git-ignored <code>vendor/</code>) by <code>make_zemax_reference.py</code>. <code>pages/blackbox_page.py</code> writes this page. Generated $GENERATED.</p>
+</section>

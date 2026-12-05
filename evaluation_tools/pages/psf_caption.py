@@ -4,10 +4,12 @@
 from __future__ import annotations
 
 import html
+import json
 import re
 from pathlib import Path
 
 from evaluation_tools.designs import single_file
+from evaluation_tools.from_zemax import zemax_reference
 from evaluation_tools.from_zemax.zemax_glass import zmx_text
 from evaluation_tools.pages.concise import MORE_MARK
 
@@ -16,7 +18,15 @@ OPTILAND_ISSUE = "https://github.com/raycrafter-optical-design/evaluation/issues
 
 def has_ideal_lens(design_dir: Path) -> bool:
     """Whether the design's Zemax file has an ideal (paraxial) surface, the surface type whose
-    off-axis optical path Optiland gets wrong (evaluation #12)."""
+    off-axis optical path Optiland gets wrong (evaluation #12).
+
+    A black-box lens has no Zemax file in git (the vendor's is not committed), so the surface
+    types of our Zemax run are read instead.
+    """
+    if not list(design_dir.glob("*.[zZ][mM][xX]")):
+        description = zemax_reference.reference_folder(design_dir) / "own_fields" / "system.json"
+        surfaces = json.loads(description.read_text(encoding="utf-8"))["surfaces"]
+        return any(row["type"] == "Paraxial" for row in surfaces)
     text = zmx_text(single_file(design_dir, ".zmx").read_bytes())
     return re.search(r"(?m)^\s*TYPE\s+PARAXIAL\b", text) is not None
 
