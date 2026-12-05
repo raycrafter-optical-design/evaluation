@@ -133,3 +133,13 @@ def test_a_black_box_page_shows_the_layouts_then_raycrafter_then_optiland(tmp_pa
     compared = body.replace(shared_note, '<section id="verdict-raycrafter"><h2>R</h2></section>\n')
     order = re.findall(r'<section id="([\w-]+)"', blackbox_page.ordered_body(tmp_path, compared))
     assert order == ["layouts", "verdict-raycrafter", "surrogate", "verdict-optiland"]
+
+
+def test_the_rms_spot_rows_name_the_ignored_gaussian_beam():
+    # A Zemax file with a Gaussian beam read by Optiland, which drops it (evaluation #117)
+    dropped = [{"zemax_apodized": True, "optiland_apodized": False}]
+    assert "issue 117" in zemax_run_cases.apodization_ignored_note(dropped)
+    # The surrogate's system is given the beam by hand; an evenly lit file has nothing to say
+    for system in ({"zemax_apodized": True, "optiland_apodized": True}, {"zemax_apodized": False}):
+        assert zemax_run_cases.apodization_ignored_note([system]) == ""
+    assert zemax_run_cases.apodization_ignored_note([{}]) == ""  # an analysis from before
