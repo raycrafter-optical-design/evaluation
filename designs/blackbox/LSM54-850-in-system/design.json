@@ -8,15 +8,35 @@
  "optiland_version": "0.6.3",
  "source": "https://www.thorlabs.com/item/LSM54-850",
  "raycrafter": "not run: RayCrafter cannot load a black box",
- "lede": "The vendor's LSM54-850 black box, with a tube lens and a focusing lens added behind it by script. <b>RayCrafter cannot load it yet</b> (<a href=\"https://github.com/raycrafter-optical-design/raycrafter/issues/266\">raycrafter #266</a>). In Optiland the box's surrogate stands in for the vendor's file. The tube lens's rim clips the edge of the scan, so the surrogate must put the rays leaving the box where the box does.<!--more-->Evaluation #34. The vendor's file is not changed on disk: <code>make_zemax_reference.py</code> inserts the lenses (<code>inserted_surfaces</code> in <code>zemax_analyses.json</code>), and Optiland is built from Zemax's record of the result. The lenses are from SMOD4.5's file (an ACT508-500-B pair and an AC508-075-B), each with its rim.",
+ "lede": "The LSM54-850 black box with two lenses added behind it by script. <b>RayCrafter cannot load it yet</b> (<a href=\"https://github.com/raycrafter-optical-design/raycrafter/issues/266\">raycrafter #266</a>). Optiland refuses the vendor's file, so the box's surrogate stands in for it: rays at the image agree to 7.37e-11 mm, and the tube lens blocks the same rays (0 of 993 differ). Fails: OPD, MTF and the paraxial numbers (issue 45), and Optiland's own RMS spot (issue 48).<!--more-->Evaluation #34. The vendor's file is not changed on disk: <code>make_zemax_reference.py</code> inserts the lenses (<code>inserted_surfaces</code> in <code>zemax_analyses.json</code>), and Optiland is built from Zemax's record of the result. The lenses are from SMOD4.5's file (an ACT508-500-B pair and an AC508-075-B), each with its rim. The OPD fails because Optiland's paraxial trace passes through the box, which puts its exit pupil, and so its reference sphere, in the wrong place; with this much aberration that matters.",
  "not_working": [
   {
    "what": "RayCrafter: not compared.",
    "cause": "RayCrafter cannot load a black box yet (<a href=\"https://github.com/raycrafter-optical-design/raycrafter/issues/266\">raycrafter #266</a>)."
   },
   {
+   "what": "Optiland: OPD, Zernike coefficients, MTF and RMS wavefront.",
+   "detail": "OPD up to 1.25 waves off; RMS wavefront within 10 %, so partial. With Zemax's exit pupil given to Optiland, the OPD agrees.<!--more-->Optiland's reference sphere runs from the image point to the paraxial exit pupil. Its paraxial trace passes straight through the box, so the exit pupil is in the wrong place. The box alone focuses almost perfectly and this does not show; here the focusing lens's spherical aberration makes it matter. Checked by giving Optiland Zemax's exit pupil (evaluation #119).",
+   "cause": "Optiland's paraxial tracer ignores a surface's interaction model (issue 45).",
+   "issue": "45"
+  },
+  {
+   "what": "Optiland: focal length, f-number, exit pupil and Seidel coefficients.",
+   "detail": "No number (focal length -inf, Seidel NaN). Every real-ray quantity, which is what the surrogate is, agrees.<!--more-->Optiland's paraxial tracer passes paraxial rays straight through a surface with a custom interaction model, so a black box (or any such surface) has no power in it.",
+   "cause": "Optiland's paraxial tracer ignores a surface's interaction model (issue 45).",
+   "issue": "45"
+  },
+  {
+   "what": "Optiland: RMS spot against field, RmsSpotSizeVsField as it comes.",
+   "detail": "38.28 % off. The same rays weighted by the beam, as Zemax weights them, match.<!--more-->Optiland gives each ray its intensity in the Gaussian beam but takes a plain mean of the ray positions; the spot is set by the focusing lens's spherical aberration, which is largest at the pupil's edge, where the beam is weak.",
+   "cause": "Optiland's RMS spot ignores the pupil apodization (issue 48).",
+   "issue": "48"
+  },
+  {
    "what": "Optiland: the vendor's file as authored.",
-   "detail": "Refused: <code>ValueError: Unsupported Zemax surface type: blackbox</code>. This page therefore compares the surrogate, not the file."
+   "detail": "Refused: <code>ValueError: Unsupported Zemax surface type: blackbox</code>. This page therefore compares the surrogate, not the file.<!--more-->The lens file is read out of the vendor's archive without Zemax (<code>from_zemax/zar_file.py</code>).",
+   "cause": "a black box is encrypted, so no reader outside Zemax can trace it; that is why the surrogate exists (evaluation #26).",
+   "issue": ""
   }
  ]
 }

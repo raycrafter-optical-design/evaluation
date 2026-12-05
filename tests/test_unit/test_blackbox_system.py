@@ -161,7 +161,9 @@ def with_lens_behind_the_box(folder: Path, output_plane_z_mm: float = 10.0) -> P
 
 def test_a_lens_inserted_behind_the_box_is_built_from_zemaxs_record(tmp_path):
     folder = with_lens_behind_the_box(zemax_folder(tmp_path))
-    optic = surrogate_system.build_like_zemax(synthetic(), folder)  # the image has moved: fine
+    with pytest.raises(ValueError, match="image"):  # unless the design says lenses were added
+        surrogate_system.build_like_zemax(synthetic(), folder)
+    optic = surrogate_system.build_like_zemax(synthetic(), folder, lenses_inserted=True)
     front, back = optic.surfaces[5], optic.surfaces[6]
     assert float(front.geometry.radius) == 50.0 and np.isinf(float(back.geometry.radius))
     assert float(np.ravel(front.material_post.n(0.8))[0]) == pytest.approx(1.5108, abs=1e-3)
@@ -171,7 +173,9 @@ def test_a_lens_inserted_behind_the_box_is_built_from_zemaxs_record(tmp_path):
     moved.mkdir()
     with pytest.raises(ValueError, match="output plane"):
         surrogate_system.build_like_zemax(
-            synthetic(), with_lens_behind_the_box(zemax_folder(moved), output_plane_z_mm=11.0)
+            synthetic(),
+            with_lens_behind_the_box(zemax_folder(moved), output_plane_z_mm=11.0),
+            lenses_inserted=True,
         )
 
 

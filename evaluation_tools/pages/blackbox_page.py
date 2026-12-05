@@ -137,7 +137,8 @@ def build_design(design_dir: Path, write: bool = True) -> dict:
     design = load_json(design_dir / "design.json")
     path = design_dir / COMPARISON
     if not path.exists():
-        return {"design": design, "dir_name": design_dir.name}
+        zemax_run = (design_dir / "Zemax_reference_output" / "run.json").exists()
+        return {"design": design, "dir_name": design_dir.name, "zemax_run": zemax_run}
     comparison = load_json(path)
     run = zemax_run_page.build(
         design_dir,
@@ -153,7 +154,10 @@ def build_design(design_dir: Path, write: bool = True) -> dict:
     if not write:
         return entry
 
-    template = (design_dir / "HTML_summary" / "template.html").read_text(encoding="utf-8")
+    template_path = design_dir / "HTML_summary" / "template.html"
+    if not template_path.exists():
+        raise SystemExit(f"{template_path} is missing: a page needs its hand-written template")
+    template = template_path.read_text(encoding="utf-8")
     body = ordered_body(design_dir, template.replace("@@ZEMAX_RUN@@", run["html"]))
     frame = FRAME_PATH.read_text(encoding="utf-8")
     page = (

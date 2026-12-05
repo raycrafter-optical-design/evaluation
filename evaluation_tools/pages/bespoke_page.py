@@ -86,9 +86,21 @@ def not_working_html(failing: dict[str, list[dict]]) -> str:
 def known_causes_items(design: dict) -> str:
     """The list items of what is known about the failures, written by hand in ``design.json``
     (``not_working``: what and cause, with detail and issue where there are any); empty if
-    there are none."""
+    there are none.
+
+    Raises
+    ------
+    ValueError
+        If an item has no ``what`` or no ``cause``, naming the design.
+    """
     items = []
-    for item in design.get("not_working", []):
+    for number, item in enumerate(design.get("not_working", []), start=1):
+        missing = [key for key in ("what", "cause") if not item.get(key)]
+        if missing:
+            raise ValueError(
+                f"{design.get('name', '?')}: not_working item {number} in design.json has no "
+                f"{' or '.join(missing)}"
+            )
         shown, hidden = split_more(item.get("detail", ""))
         issue = item.get("issue")
         items.append(

@@ -34,6 +34,7 @@ from typing import Any
 sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
 
 from evaluation_tools.from_raycrafter.export_record import fingerprint  # noqa: E402
+from evaluation_tools.from_zemax import zemax_inserted_surfaces as inserted_surfaces  # noqa: E402
 from evaluation_tools.from_zemax.make_zemax_reference import (  # noqa: E402
     connect,
     copy_output,
@@ -156,6 +157,9 @@ def save_layouts(zos: Any, oss: Any, design_dir: Path) -> list[str]:
             "zmx_sha256": fingerprint(source),  # as the page checks it: line endings made plain
             "versions": software_versions(zos),
         }
+        if inserted_surfaces.SETTING in settings:  # a black box in a system: as Zemax ran it
+            plan = settings[inserted_surfaces.SETTING]
+            record["inserted_surfaces"] = inserted_surfaces.insert_surfaces(zos, oss, plan)
         if archive is None:
             record["views_rotation_deg"] = VIEWS
         else:

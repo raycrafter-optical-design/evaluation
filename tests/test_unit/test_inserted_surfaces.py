@@ -88,7 +88,7 @@ def stand_in_run() -> SimpleNamespace:
 
 def test_the_surfaces_go_in_front_of_the_image_as_the_settings_say():
     run = stand_in_run()
-    assert inserted.insert_surfaces(run, PLAN) == [3, 4, 5]
+    assert inserted.insert_surfaces(run.zos, run.oss, PLAN) == [3, 4, 5]
     rows = run.oss.LDE.rows
     assert len(rows) == 7 and rows[2].Thickness == 300.0
     assert (rows[3].Radius, rows[3].Material, rows[3].Thickness) == (100.0, "N-BK7", 5.0)
@@ -116,7 +116,7 @@ def test_a_value_zemax_did_not_take_stops_the_run():
     run = stand_in_run()
     run.oss.LDE = RefusingEditor()
     with pytest.raises(RuntimeError, match="inserted surface 3 reads back material"):
-        inserted.insert_surfaces(run, PLAN)
+        inserted.insert_surfaces(run.zos, run.oss, PLAN)
 
 
 def test_a_plan_that_is_not_clear_is_refused():
@@ -129,5 +129,24 @@ def test_a_plan_that_is_not_clear_is_refused():
     for surfaces in bad_surfaces:
         with pytest.raises(ValueError):
             inserted.inserted_rows(PLAN | {"surfaces": surfaces})
+    run = stand_in_run()
     with pytest.raises(RuntimeError, match="image"):
-        inserted.insert_surfaces(stand_in_run(), PLAN | {"after_surface": 3})
+        inserted.insert_surfaces(run.zos, run.oss, PLAN | {"after_surface": 3})
+
+
+def test_a_value_of_the_wrong_type_is_refused_clearly():
+    air = PLAN | {"surfaces": [{"thickness_mm": 1.0, "material": None}]}
+    assert inserted.inserted_rows(air)[0]["material"] == ""
+    for surface in (
+        {"thickness_mm": 1.0, "radius_mm": "50"},
+        {"thickness_mm": 1.0, "semi_diameter_mm": True},
+        {"thickness_mm": 1.0, "material": 5},
+    ):
+        with pytest.raises(ValueError, match="inserted surface 1"):
+            inserted.inserted_rows(PLAN | {"surfaces": [surface]})
+
+
+def test_surface_numbers_of_the_file_move_back_behind_the_insertion():
+    settings = {"inserted_surfaces": PLAN}
+    assert inserted.renumbered([1, 2, 3], settings) == [1, 2, 6]
+    assert inserted.renumbered([1, 2, 3], {}) == [1, 2, 3]

@@ -37,6 +37,7 @@ from optiland.physical_apertures import RadialAperture
 from evaluation_tools.blackbox import surrogate_file
 from evaluation_tools.blackbox.optiland_import import BlackBoxInteraction
 from evaluation_tools.from_zemax import zemax_reference
+from evaluation_tools.from_zemax.zemax_inserted_surfaces import SETTING
 
 REPO_ROOT = Path(__file__).resolve().parents[2]
 SURROGATES = REPO_ROOT / "blackbox_files" / "surrogates_range"
@@ -73,7 +74,9 @@ def surface_positions_mm(folder: Path) -> dict[int, float]:
     return positions
 
 
-def build_like_zemax(surrogate: surrogate_file.Surrogate, folder: Path) -> Optic:
+def build_like_zemax(
+    surrogate: surrogate_file.Surrogate, folder: Path, lenses_inserted: bool = False
+) -> Optic:
     """The system of one Zemax run folder in Optiland, with ``surrogate`` for its black box.
 
     Parameters
@@ -82,6 +85,9 @@ def build_like_zemax(surrogate: surrogate_file.Surrogate, folder: Path) -> Optic
         The fitted black box (``surrogate_file.read``).
     folder : pathlib.Path
         A system folder of ``Zemax_reference_output/`` (``own_fields``).
+    lenses_inserted : bool
+        True if the design inserted lenses behind the box (``inserted_surfaces``), so that the
+        image is no longer where the surrogate's file had it.
 
     Returns
     -------
@@ -109,7 +115,7 @@ def build_like_zemax(surrogate: surrogate_file.Surrogate, folder: Path) -> Optic
     # output plane (#34) the image has moved, so it is checked only for the box alone.
     input_z = z[1]
     expected = {"output plane": (z[box + 1] - input_z, surrogate.output_plane_z_mm)}
-    if numbers[-1] == box + 2:
+    if not lenses_inserted:
         expected["image"] = (z[numbers[-1]] - input_z, surrogate.image_z_mm)
     for name, (zemax_mm, surrogate_mm) in expected.items():
         if abs(zemax_mm - surrogate_mm) > GEOMETRY_TOLERANCE_MM:
@@ -223,6 +229,7 @@ def loader(surrogates: Path = SURROGATES) -> Any:
     def load(design_dir: Path, system: str) -> Optic:
         surrogate = surrogate_file.read(surrogate_path(design_dir, surrogates))
         folder = zemax_reference.reference_folder(design_dir) / system
-        return build_like_zemax(surrogate, folder)
+        settings = json.loads((design_dir / "zemax_analyses.json").read_text(encoding="utf-8"))
+        return build_like_zemax(surrogate, folder, lenses_inserted=SETTING in settings)
 
     return load
