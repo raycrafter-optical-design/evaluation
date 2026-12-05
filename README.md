@@ -42,10 +42,11 @@ This is the only description of the layout; `CLAUDE.md` holds the rules and poin
 
 ```
 lightbox.js                click-to-enlarge for every figure (loaded by every page)
-index.html, style.css      landing page (generated: three tiles and the summary graphs) and the shared style
+index.html, style.css      landing page (generated: four tiles and the summary graphs) and the shared style
 progress/                  progress_normalised.png, progress_totals.png: the landing page's graphs; by_design/<design>.png: one per
                            design, on its page (2026_RayCrafter/track_progress.py writes them)
 designs/<kind>/index.html  each kind's section page (generated); upstream/index.html: upstream issues page
+failures/                  index.html: "Failures by cause" (generated), figs/: its figures, tabs.js: its tool tabs
 log.md                     decision log: what was decided and why
 upstream/
   optiland_issues_found.md every Optiland problem found: symptom, cause, repro, upstream link
@@ -67,6 +68,8 @@ evaluation_tools/
   plot_style.py            one colour and marker per program (Zemax red, RayCrafter blue, Optiland amber) on every plot
   refraction.py            undoing a refraction: a ray's direction before a surface, from Zemax's after it
   build_summary.py         builds every page, the landing page and the redirects
+  failure_causes.py        the quantity and the cause of each partial or fail row, read from its note (rules and their test)
+  failures_plots.py        the figures of failures/index.html (pages/failures_page.py builds the page)
   scoreboard.py            prints the landing page's counts and every row that does not match
   note_length.py           finds text blocks on a page longer than 400 visible characters (outside <details>);
                            run by tests/test_unit/test_note_length.py over every committed page

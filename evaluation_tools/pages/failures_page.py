@@ -1,0 +1,259 @@
+"""The "Failures by cause" page, ``failures/index.html``.
+
+It lists every partial and fail row of the landing page's counts (the rows ``scoreboard.py``
+prints) and groups them by the quantity they are of and by what the data says they are due to
+(``failure_causes.py``). Three figures show the pattern (``failures_plots.py``): bars of rows by
+cause, a quantity-by-cause heat map and a design-by-quantity matrix; below them each cause has a
+collapsible list, a line for each row linked to its place on the design's page. RayCrafter is the
+main section; Optiland and the black-box surrogates are tabs (``failures/tabs.js``).
+
+No verdict is worked out here: the rows are those of the entries ``build_summary.build_entries``
+returns, and the causes are read from their notes.
+"""
+
+from __future__ import annotations
+
+import html
+from collections import Counter
+from datetime import date
+from pathlib import Path
+
+from evaluation_tools import failures_plots
+from evaluation_tools.failure_causes import CAUSES, NONE, cause_of, issue_url, quantity_of
+from evaluation_tools.pages import site_frame
+from evaluation_tools.pages.landing import page_link
+from evaluation_tools.pages.output import write_page
+from evaluation_tools.pages.row_links import page_ids, target_of
+
+
+def scoreboard():
+    """The ``scoreboard`` module, imported when needed: it imports ``build_summary``, which
+    imports this page's builder."""
+    from evaluation_tools import scoreboard as module
+
+    return module
+
+
+FIGURES = (
+    ("bars", "cause_bars", "Rows by cause"),
+    ("heat", "heat_map", "Quantity against cause"),
+    ("matrix", "design_matrix", "Design against quantity"),
+)
+LEDE = (
+    "Every partial and fail row, grouped by what it is of and what the data says it is due to. "
+    "A cause is only what a row's note already records; where it records none, the row is "
+    "listed under <b>No cause recorded</b>."
+)
+
+
+def difference_of(row: dict, tool: str) -> str:
+    """The key number of a row: its difference from Zemax, with its unit."""
+    if tool == "raycrafter" and "raycrafter_difference_text" in row:
+        return row["raycrafter_difference_text"]
+    return row.get("difference") or row.get("difference_text") or ""
+
+
+def collect(entries: list[dict], root: Path) -> list[dict]:
+    """One record for each row that does not match, of every tool.
+
+    Parameters
+    ----------
+    entries : list of dict
+        From ``build_summary.build_entries``.
+    root : pathlib.Path
+        The repository root, where the built design pages are read for each row's anchor.
+
+    Returns
+    -------
+    list of dict
+        ``tool``, ``design``, ``title``, ``kind``, ``label``, ``result``, ``quantity``, ``cause``,
+        ``issue``, ``difference`` and ``href`` (the row's place on its design's page).
+    """
+    records = []
+    for entry in entries:
+        scores = scoreboard().design_scores(entry)
+        page_path = root / page_link(entry)
+        ids = page_ids(page_path.read_text(encoding="utf-8")) if page_path.exists() else []
+        for tool, scored in scores["tools"].items():
+            for row in scored["rows"]:
+                cause, issue = cause_of(row)
+                anchor = target_of(
+                    row["label"], "raycrafter" if tool == "raycrafter" else "optiland", ids
+                )
+                records.append(
+                    {
+                        "tool": tool,
+                        "design": entry["dir_name"],
+                        "title": entry["design"]["title"],
+                        "kind": entry["kind"],
+                        "label": row["label"],
+                        "result": row["result"],
+                        "quantity": quantity_of(row["label"]),
+                        "cause": cause,
+                        "issue": issue,
+                        "difference": difference_of(row, tool),
+                        "href": f"../{page_link(entry)}" + (f"#{anchor}" if anchor else ""),
+                    }
+                )
+    return records
+
+
+def counts_by(records: list[dict], key: str) -> dict[str, dict[str, int]]:
+    """``{key value: {"fail": n, "partial": n}}`` over the records."""
+    table: dict[str, Counter] = {}
+    for record in records:
+        table.setdefault(record[key], Counter())[record["result"]] += 1
+    return {name: {"fail": c["fail"], "partial": c["partial"]} for name, c in table.items()}
+
+
+def cause_quantity_counts(records: list[dict]) -> dict[str, dict[str, dict[str, int]]]:
+    """``{quantity: {cause: {"fail": n, "partial": n}}}`` for a table of the counts."""
+    table: dict[str, dict[str, Counter]] = {}
+    for record in records:
+        cell = table.setdefault(record["quantity"], {}).setdefault(record["cause"], Counter())
+        cell[record["result"]] += 1
+    return {
+        quantity: {cause: {"fail": c["fail"], "partial": c["partial"]} for cause, c in row.items()}
+        for quantity, row in table.items()
+    }
+
+
+def row_html(record: dict, show_design: bool = True) -> str:
+    """One row of a cause's list: its verdict, design, quantity and key number, as one line."""
+    chip_class = "bad" if record["result"] == "fail" else "warn"
+    difference = f"Δ {html.escape(record['difference'])}" if record["difference"] else ""
+    return (
+        f'<li><span class="chip {chip_class}">{record["result"]}</span> '
+        f'<a href="{html.escape(record["href"])}">{html.escape(record["title"])}</a> '
+        f'<span class="src">{html.escape(record["label"])}</span> '
+        f'<span class="num">{difference}</span></li>'
+    )
+
+
+def cause_header_html(cause: str, issue: str, records: list[dict]) -> str:
+    """The heading of a cause's group: its name, counts and, for an issue, its link."""
+    fails = sum(r["result"] == "fail" for r in records)
+    partials = len(records) - fails
+    name = html.escape(CAUSES[cause][0])
+    if issue:
+        url = issue_url(issue)
+        prefix = "../" if url.startswith("upstream/") else ""
+        name += f': <a href="{prefix}{html.escape(url)}">{html.escape(issue)}</a>'
+    return (
+        f"<summary><b>{name}</b> "
+        f'<span class="count bad">{fails} fail</span> '
+        f'<span class="count warn">{partials} partial</span></summary>'
+    )
+
+
+def cause_lists_html(records: list[dict]) -> str:
+    """A collapsible list for each cause (each cited issue its own group), open only for "no
+    cause recorded"; failing rows first."""
+    groups: dict[tuple[str, str], list[dict]] = {}
+    for record in records:
+        groups.setdefault((record["cause"], record["issue"]), []).append(record)
+    order = list(CAUSES)
+    parts = []
+    for (cause, issue), group in sorted(
+        groups.items(), key=lambda g: (order.index(g[0][0]), g[0][1])
+    ):
+        group.sort(key=lambda r: (r["result"] != "fail", r["design"], r["label"]))
+        opened = " open" if cause == NONE else ""
+        items = "\n".join(row_html(record) for record in group)
+        parts.append(
+            f'<details class="cause"{opened}>{cause_header_html(cause, issue, group)}'
+            f'<ul class="rowlist">\n{items}\n</ul></details>'
+        )
+    return "\n".join(parts)
+
+
+def tool_section_html(tool: str, records: list[dict], figure_names: dict[str, str]) -> str:
+    """One tool's section: its three figures, then its lists by cause."""
+    name = dict(scoreboard().TOOLS)[tool]
+    fails = sum(r["result"] == "fail" for r in records)
+    partials = len(records) - fails
+    unexplained = sum(r["cause"] == NONE for r in records)
+    summary = (
+        f'<p class="failsummary"><span class="count bad">{fails} fail</span> '
+        f'<span class="count warn">{partials} partial</span>'
+        f" · <b>{unexplained}</b> with no cause recorded</p>"
+    )
+    figures = "".join(
+        f'<figure><div class="plate"><img src="figs/{figure_names[key]}" '
+        f'alt="{html.escape(title)}: {name}"></div></figure>'
+        for key, _function, title in FIGURES
+    )
+    return (
+        f'<section class="toolpane" id="tool-{tool}" data-tool="{tool}">'
+        f"<h2>{html.escape(name)}</h2>{summary}"
+        f'<div class="figgrid">{figures}</div>'
+        f"<h3>Rows by cause</h3>\n{cause_lists_html(records)}</section>"
+    )
+
+
+def build_figures(records: list[dict], folder: Path) -> dict[str, dict[str, str]]:
+    """Draw every figure of every tool that has rows, into ``folder``; return their file names,
+    ``{tool: {figure key: file name}}``."""
+    folder.mkdir(exist_ok=True)
+    names: dict[str, dict[str, str]] = {}
+    for tool, tool_name in scoreboard().TOOLS:
+        mine = [r for r in records if r["tool"] == tool]
+        if not mine:
+            continue
+        names[tool] = {}
+        for key, function, title in FIGURES:
+            file_name = f"{key}_{tool}.png"
+            getattr(failures_plots, function)(
+                mine, folder / file_name, f"{tool_name}: {title.lower()}"
+            )
+            names[tool][key] = file_name
+    return names
+
+
+def tile_html(records: list[dict]) -> str:
+    """The landing page's tile: RayCrafter's partial and fail rows and how many have no cause."""
+    mine = [r for r in records if r["tool"] == "raycrafter"]
+    fails = sum(r["result"] == "fail" for r in mine)
+    unexplained = sum(r["cause"] == NONE for r in mine)
+    return (
+        '<a class="tile" href="failures/index.html"><h2>Failures by cause</h2>'
+        f'<span class="n">{len(mine)} <small>rows</small></span>'
+        "<p>RayCrafter's partial and fail rows, by quantity and by what they are due to.</p>"
+        f'<div class="glance-row"><span class="tool-label">RayCrafter</span>'
+        f'<span class="count bad">{fails} fail</span>'
+        f'<span class="count warn">{len(mine) - fails} partial</span></div>'
+        f'<div class="glance-row"><span class="tool-label">No cause recorded</span>'
+        f'<span class="count bad">{unexplained} rows</span></div></a>'
+    )
+
+
+def build_failures_page(entries: list[dict], root: Path) -> Path:
+    """Write ``failures/index.html``, its figures and tabs script's page; return the page path."""
+    records = collect(entries, root)
+    folder = root / "failures"
+    figure_names = build_figures(records, folder / "figs")
+    tool_names = dict(scoreboard().TOOLS)
+    tabs = [tool for tool in tool_names if tool in figure_names]
+    bar = "".join(
+        f'<button type="button" class="tab" data-tool="{tool}">{tool_names[tool]} '
+        f"({sum(r['tool'] == tool for r in records)})</button>"
+        for tool in tabs
+    )
+    sections = "".join(
+        tool_section_html(tool, [r for r in records if r["tool"] == tool], figure_names[tool])
+        for tool in tabs
+    )
+    body = f'<div class="tabbar" role="tablist">{bar}</div>\n{sections}\n<script src="tabs.js"></script>'
+    page = site_frame.render_page(
+        key="failures",
+        depth=1,
+        title="Failures by cause",
+        eyebrow="RayCrafter evaluation",
+        heading="Failures by cause",
+        lede=LEDE,
+        body=body,
+        date=date.today().isoformat(),
+    )
+    path = folder / "index.html"
+    write_page(path, page)
+    return path
