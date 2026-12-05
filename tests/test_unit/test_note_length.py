@@ -30,7 +30,11 @@ PAGES = [
     for kind in DESIGN_KINDS
     for folder in design_folders(kind, REPO_ROOT)
     if (folder / "HTML_summary" / "index.html").exists()
-] + [REPO_ROOT / "index.html"]
+] + [
+    REPO_ROOT / "index.html",
+    REPO_ROOT / "upstream" / "index.html",
+    *(REPO_ROOT / "designs" / kind / "index.html" for kind in (*DESIGN_KINDS, "blackbox")),
+]
 
 
 def test_text_inside_details_does_not_count():

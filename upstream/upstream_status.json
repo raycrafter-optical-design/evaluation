@@ -1,0 +1,181 @@
+{
+ "description": "Where each numbered problem of upstream/optiland_issues_found.md stands, for the page upstream/index.html. status is one of unfiled (draft ready), filed (an upstream issue or PR is open), accepted (a maintainer acknowledged it), merged (an upstream PR fixing it is merged, whether from our report or already there); overview is not a report. The upstream links come from upstream_issues.json. A problem absent here counts as unfiled. Edit here; build_summary.py reads it.",
+ "statuses": {
+  "1": {
+   "status": "merged",
+   "note": "Real-ray path fixed on main (PR #1109); the paraxial path is open in #1210."
+  },
+  "2": {
+   "status": "filed",
+   "note": "Open in #1210."
+  },
+  "3": {
+   "status": "accepted",
+   "note": "#1248 taken by the maintainer (2026-11-26); our proposed fix is posted there."
+  },
+  "4": {
+   "status": "accepted",
+   "note": "#1249 (ours) is labelled good first issue; another user offered to take it. No PR yet."
+  },
+  "5": {
+   "status": "filed",
+   "note": "Covered by #1247."
+  },
+  "6": {
+   "status": "filed",
+   "note": "Covered by #1247."
+  },
+  "7": {
+   "status": "filed",
+   "note": "Covered by #1247."
+  },
+  "8": {
+   "status": "filed",
+   "note": "Roadmap #865 has our comment; also #1210."
+  },
+  "9": {
+   "status": "unfiled",
+   "note": "Draft ready; the evaluation issue says not to file yet."
+  },
+  "10": {
+   "status": "unfiled",
+   "note": "Draft ready; the evaluation issue says not to file yet."
+  },
+  "11": {
+   "status": "unfiled",
+   "note": "Draft ready (found in RayCrafter, 2026-11-29)."
+  },
+  "12": {
+   "status": "filed",
+   "note": "Open in #1258."
+  },
+  "13": {
+   "status": "merged",
+   "note": "Found already fixed on main (PR #1181, 2026-11-20); unreleased."
+  },
+  "14": {
+   "status": "unfiled",
+   "note": "Draft ready."
+  },
+  "15": {
+   "status": "unfiled",
+   "note": "Draft ready."
+  },
+  "16": {
+   "status": "merged",
+   "note": "Fixed on main, unreleased; no PR recorded here."
+  },
+  "17": {
+   "status": "merged",
+   "note": "Our report #1261; fixed by PR #1262 on main (2026-12-01), unreleased."
+  },
+  "18": {
+   "status": "merged",
+   "note": "Found already fixed on main (PR #1192, 2026-11-17); unreleased."
+  },
+  "19": {
+   "status": "unfiled",
+   "note": "Draft ready; easy PR."
+  },
+  "20": {
+   "status": "merged",
+   "note": "Found already fixed on main (PR #1131, 2026-11-10); unreleased."
+  },
+  "21": {
+   "status": "merged",
+   "note": "Fixed on main (#931/PR #954, #928/PRs #929, #1017); unreleased."
+  },
+  "22": {
+   "status": "merged",
+   "note": "Our issue #1250; fixed by another user's PR #1256 on main (2026-12-02), unreleased."
+  },
+  "23": {
+   "status": "unfiled",
+   "note": "The GCAT part is fixed on main; PARM 2 is not filed."
+  },
+  "24": {
+   "status": "unfiled",
+   "note": "GridDistortion after a fold is fixed on main (PR #1217); FieldCurvature is not."
+  },
+  "25": {
+   "status": "unfiled",
+   "note": "Draft ready; search upstream first."
+  },
+  "26": {
+   "status": "unfiled",
+   "note": "Draft ready; easy PR."
+  },
+  "27": {
+   "status": "unfiled",
+   "note": "Draft ready; checked on 0.6.3 and main (2026-12-01)."
+  },
+  "28": {
+   "status": "unfiled",
+   "note": "Draft ready; no existing report found (2026-12-02)."
+  },
+  "29": {
+   "status": "unfiled",
+   "note": "Draft ready; cause not located."
+  },
+  "30": {
+   "status": "unfiled",
+   "note": "Draft ready; cause not located."
+  },
+  "31": {
+   "status": "unfiled",
+   "note": "Draft ready; the write side is not yet checked in Zemax."
+  },
+  "32": {
+   "status": "unfiled",
+   "note": "Draft ready; PR diffs prepared."
+  },
+  "33": {
+   "status": "overview",
+   "note": "An overview of four separate problems; it has no report of its own."
+  },
+  "34": {
+   "status": "unfiled",
+   "note": "Draft ready; search upstream first."
+  },
+  "35": {
+   "status": "unfiled",
+   "note": "Draft ready; search upstream first."
+  },
+  "36": {
+   "status": "unfiled",
+   "note": "The double compression is fixed on main (PR #937); the decenter is not."
+  },
+  "37": {
+   "status": "unfiled",
+   "note": "Draft ready; related #1252 (warn on skipped keywords)."
+  },
+  "38": {
+   "status": "unfiled",
+   "note": "Draft ready; PR diffs prepared."
+  },
+  "39": {
+   "status": "unfiled",
+   "note": "Draft ready."
+  },
+  "40": {
+   "status": "unfiled",
+   "note": "Draft ready."
+  },
+  "41": {
+   "status": "unfiled",
+   "note": "Draft ready."
+  },
+  "42": {
+   "status": "unfiled",
+   "note": "Draft ready."
+  },
+  "43": {
+   "status": "merged",
+   "note": "Found already fixed on main; unreleased."
+  },
+  "44": {
+   "status": "unfiled",
+   "note": "Draft comment on #1248 ready; not posted."
+  }
+ }
+}
