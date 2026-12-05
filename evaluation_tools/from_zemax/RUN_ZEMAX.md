@@ -71,6 +71,10 @@ puts the black box (`.ZBB`) in the `BlackBoxes` folder of Zemax's data folder, a
 file. A box of the same name already there is kept, not replaced: `run.json` records the size and
 SHA-256 of the box Zemax traced. If the archive's box is not there, nothing is analysed.
 
+A black box inside a system (`LSM54-850-in-system`) uses its box's archive, in that design's
+`vendor/`. The script inserts the other lenses behind the box itself, from `inserted_surfaces`
+in the settings, and stops if Zemax does not take a value; nothing is done by hand.
+
 ## Pictures of the layout
 
 `uv run save_zemax_layouts.py` saves Zemax's 3D layout of every folded design made in RayCrafter,
@@ -93,6 +97,7 @@ Write its `zemax_analyses.md` (what and why) and `zemax_analyses.json` (settings
 |---|---|
 | `zmx` | the file; for a black-box lens, the lens file inside the archive |
 | `zar`, `zar_source` | black-box lenses: the vendor's archive (relative to the design, in the git-ignored `vendor/`) and the page it is downloaded from |
+| `inserted_surfaces` | `{after_surface, thickness_mm, surfaces}` (evaluation #34): surfaces inserted behind `after_surface` (in air), which is given the gap `thickness_mm`, each `{thickness_mm, radius_mm, material, comment, semi_diameter_mm}` (only `thickness_mm` needed; a semi-diameter is fixed, with a floating aperture). Every value is read back; `run.json` warns that the file was changed (`zemax_inserted_surfaces.py`) |
 | `as_authored.angle_surface` | the coordinate break the configurations turn (its tilt about x) |
 | `as_authored.detailed_angles_deg` | the angles that get maps, PSF and MTF |
 | `field_sweep` | leave out if the file has its own fields. `configuration` with the galvo straight, `galvo_surface`, `set_thickness_mm`, `stop_surface`, `fields_y_deg`, `also_flat_image` |

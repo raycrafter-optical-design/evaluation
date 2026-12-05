@@ -9,8 +9,16 @@ import numpy as np
 import pytest
 
 from evaluation_tools.blackbox import compare_zemax
+from evaluation_tools.designs import BLACKBOX
 from evaluation_tools.from_zemax import zemax_reference
-from evaluation_tools.pages import psf_caption, tolerances, zemax_run_cases
+from evaluation_tools.pages import (
+    blackbox_page,
+    landing,
+    psf_caption,
+    tolerances,
+    zemax_run_cases,
+)
+from evaluation_tools.pages.bespoke_page import known_causes_items
 
 
 def test_the_vendor_file_optiland_refuses_is_a_failing_row():
@@ -143,3 +151,20 @@ def test_the_rms_spot_rows_name_the_ignored_gaussian_beam():
     for system in ({"zemax_apodized": True, "optiland_apodized": True}, {"zemax_apodized": False}):
         assert zemax_run_cases.apodization_ignored_note([system]) == ""
     assert zemax_run_cases.apodization_ignored_note([{}]) == ""  # an analysis from before
+
+
+def test_a_known_cause_needs_no_detail_or_issue():
+    # "RayCrafter: not compared." on the black-box pages has neither, and stopped the build
+    items = known_causes_items(
+        {"not_working": [{"what": "RayCrafter: not compared.", "cause": "it cannot load it."}]}
+    )
+    assert items == ("<li><b>RayCrafter: not compared.</b>  <i>Cause: it cannot load it.</i> </li>")
+
+
+def test_a_black_box_not_yet_compared_is_listed_without_a_page(tmp_path):
+    design = {"name": "box-in-system", "title": "A box in a system", "summary": "Waiting."}
+    (tmp_path / "design.json").write_text(json.dumps(design), encoding="utf-8")
+    entry = blackbox_page.build_design(tmp_path) | {"kind": BLACKBOX}
+    assert "counts" not in entry
+    row = landing.glance_row_html(entry)
+    assert "Zemax not run yet." in row and "href" not in row

@@ -484,3 +484,12 @@ both files store six wavelengths and use three or four; the organgrinder lens is
 ## 2026-12-05: A black-box page puts the layouts and RayCrafter first
 **Decision:** a black-box page shows, in order: Zemax's 2D layout above RayCrafter's, RayCrafter against Zemax, then the surrogate in Optiland (`blackbox_page.ordered_body`; rule in CLAUDE.md). `save_zemax_layouts.py` saves a black box's Cross-Section, opened from the vendor's archive. Until RayCrafter can load a surrogate (raycrafter #266), its places say so, and the lede and "Not working" box start with it.
 **Why:** Rob: people look at the two layouts first and care most about them, and few expect a black box to work in Optiland. RayCrafter's own picture waits on raycrafter #266.
+
+## 2026-12-05: A black box in a system: lenses inserted by script, Optiland built from Zemax's record
+**Decision:** #34's design (`LSM54-850-in-system`) is the vendor's file with a tube lens and a
+focusing lens inserted behind the box by `make_zemax_reference.py` (`inserted_surfaces`), each
+with its rim as a floating aperture, so that the tube lens clips the edge of the scan. Optiland is
+built from Zemax's `system.json` of that run, with the box's surrogate (`black_box`).
+**Why:** a vendor's file may not be changed or committed, and nothing is set by hand in Zemax.
+Clipping by a later part tests where the surrogate puts the rays leaving the box (#34). An ideal
+(Paraxial) objective was rejected: its OPD mode is a known disagreement (raycrafter #217).

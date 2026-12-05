@@ -126,6 +126,55 @@ def test_a_floating_aperture_after_the_box_blocks_rays(tmp_path):
     assert 0 < reached.sum() < len(px)
 
 
+def with_lens_behind_the_box(folder: Path, output_plane_z_mm: float = 10.0) -> Path:
+    """The synthetic system with a glass lens inserted between the output plane and the image
+    (#34), as Zemax records it: front at 20 mm (radius 50 mm, N-BK7), back at 25 mm, image at
+    100 mm."""
+    description = json.loads((folder / "system.json").read_text(encoding="utf-8"))
+    image = description["surfaces"].pop()
+    lens = [
+        {
+            "surface": 5,
+            "type": "Standard",
+            "is_stop": False,
+            "radius_mm": 50.0,
+            "conic": 0.0,
+            "material": "N-BK7",
+            "material_catalogue": "SCHOTT.AGF",
+        },
+        {"surface": 6, "type": "Standard", "is_stop": False, "radius_mm": None, "material": ""},
+    ]
+    description["surfaces"] += [*lens, image | {"surface": 7}]
+    (folder / "system.json").write_text(json.dumps(description), encoding="utf-8")
+    positions = {**SURFACE_Z_MM, 4: output_plane_z_mm, 5: 20.0, 6: 25.0, 7: 100.0}
+    rows = [
+        {"field": field, "surface": number, "global_x_mm": 0, "global_y_mm": 0, "global_z_mm": z}
+        for field in (1, 2)
+        for number, z in positions.items()
+    ]
+    with (folder / "surfaces.csv").open("w", newline="", encoding="utf-8") as handle:
+        writer = csv.DictWriter(handle, list(rows[0]))
+        writer.writeheader()
+        writer.writerows(rows)
+    return folder
+
+
+def test_a_lens_inserted_behind_the_box_is_built_from_zemaxs_record(tmp_path):
+    folder = with_lens_behind_the_box(zemax_folder(tmp_path))
+    optic = surrogate_system.build_like_zemax(synthetic(), folder)  # the image has moved: fine
+    front, back = optic.surfaces[5], optic.surfaces[6]
+    assert float(front.geometry.radius) == 50.0 and np.isinf(float(back.geometry.radius))
+    assert float(np.ravel(front.material_post.n(0.8))[0]) == pytest.approx(1.5108, abs=1e-3)
+    assert float(optic.surfaces[4].thickness) == 10.0  # output plane to the lens
+
+    moved = tmp_path / "moved"
+    moved.mkdir()
+    with pytest.raises(ValueError, match="output plane"):
+        surrogate_system.build_like_zemax(
+            synthetic(), with_lens_behind_the_box(zemax_folder(moved), output_plane_z_mm=11.0)
+        )
+
+
 def test_an_aperture_whose_radii_are_not_recorded_is_refused(tmp_path):
     folder = zemax_folder(tmp_path, apertures={4: ("CircularAperture", 5.0)})
     with pytest.raises(ValueError, match="CircularAperture"):

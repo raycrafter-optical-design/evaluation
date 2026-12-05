@@ -46,14 +46,25 @@ def counts_html(tool: str, counts: dict[str, int]) -> str:
     )
 
 
+def is_waiting(entry: dict) -> bool:
+    """Whether a design has nothing compared yet, so no page: one made in RayCrafter that Zemax
+    has not been run on, or a black box whose surrogate has not been compared with Zemax."""
+    if entry["kind"] == FROM_RAYCRAFTER:
+        return "raycrafter_counts" not in entry
+    return entry["kind"] == BLACKBOX and "counts" not in entry
+
+
 def glance_row_html(entry: dict) -> str:
     """One design's row: its title, linked to its page, with its one-line summary under it, and
     each tool's counts."""
     title = html.escape(entry["design"]["title"])
     summary = html.escape(entry["design"]["summary"])
-    if entry["kind"] == FROM_RAYCRAFTER and "raycrafter_counts" not in entry:
-        waiting = "Awaiting a Zemax run of the new export." if entry.get("new_export") else ""
-        counts = f'<span class="src">{waiting or "Zemax not run yet."}</span>'
+    if is_waiting(entry):
+        if entry.get("new_export"):
+            waiting = "Awaiting a Zemax run of the new export."
+        else:
+            waiting = "Zemax not run yet."
+        counts = f'<span class="src">{waiting}</span>'
         link = f"<b>{title}</b>"
     else:
         counts = ""

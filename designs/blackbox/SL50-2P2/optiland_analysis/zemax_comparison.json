@@ -13,6 +13,8 @@
   "wavelength_um": 0.8,
   "field_unit": "deg",
   "folded": false,
+  "zemax_apodized": false,
+  "optiland_apodized": false,
   "glasses": [],
   "first_order": {
    "effective_focal_length_mm": {

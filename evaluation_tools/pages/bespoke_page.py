@@ -85,14 +85,19 @@ def not_working_html(failing: dict[str, list[dict]]) -> str:
 
 def known_causes_items(design: dict) -> str:
     """The list items of what is known about the failures, written by hand in ``design.json``
-    (``not_working``: what, detail, cause, issue); empty if there are none."""
-    return "".join(
-        f"<li><b>{item['what']}</b> {split_more(item['detail'])[0]} "
-        f"<i>Cause: {item['cause']}</i> "
-        f"{upstream_links_html(item['issue']) if item['issue'] else ''}"
-        f"{more_html(split_more(item['detail'])[1])}</li>"
-        for item in design.get("not_working", [])
-    )
+    (``not_working``: what and cause, with detail and issue where there are any); empty if
+    there are none."""
+    items = []
+    for item in design.get("not_working", []):
+        shown, hidden = split_more(item.get("detail", ""))
+        issue = item.get("issue")
+        items.append(
+            f"<li><b>{item['what']}</b> {shown} "
+            f"<i>Cause: {item['cause']}</i> "
+            f"{upstream_links_html(issue) if issue else ''}"
+            f"{more_html(hidden)}</li>"
+        )
+    return "".join(items)
 
 
 def known_causes_html(design: dict) -> str:
