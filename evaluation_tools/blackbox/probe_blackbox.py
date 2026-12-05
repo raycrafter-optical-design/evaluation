@@ -341,7 +341,7 @@ def main() -> int:
     (output / "versions.json").write_text(json.dumps(versions), encoding="utf-8")
     failures = sum(probe_archive(zos, oss, archive, output) for archive in archives)
     print(f"Finished: {len(archives)} archives, {failures} failed steps. Results in {output}")
-    return 0
+    return 1 if failures else 0
 
 
 if __name__ == "__main__":

@@ -20,10 +20,12 @@ import sys
 from pathlib import Path
 
 from evaluation_tools.build_summary import build_entries
-from evaluation_tools.designs import REPO_ROOT
+from evaluation_tools.designs import BLACKBOX, REPO_ROOT
 
 STATUSES = ("match", "partial", "fail")
-TOOLS = (("raycrafter", "RayCrafter"), ("optiland", "Optiland"))
+# A black-box lens's counts are of its surrogate (in Optiland), held to #33's limits, not of
+# Optiland as released, so they are kept apart from Optiland's
+TOOLS = (("raycrafter", "RayCrafter"), ("optiland", "Optiland"), ("surrogate", "Surrogate"))
 
 
 def design_scores(entry: dict) -> dict:
@@ -38,13 +40,13 @@ def design_scores(entry: dict) -> dict:
     -------
     dict
         ``design`` (the folder name), ``kind``, and for each tool that was compared with Zemax
-        (``optiland``, ``raycrafter``) its ``counts`` and the ``rows`` that do not match, each a
-        dict with ``label`` and ``result``. A design made in RayCrafter that Zemax has not been
-        run on has no tools.
+        (``optiland``, ``raycrafter``, or ``surrogate`` for a black-box lens) its ``counts``
+        and the ``rows`` that do not match, each a dict with ``label`` and ``result``. A design
+        made in RayCrafter that Zemax has not been run on has no tools.
     """
     scores = {"design": entry["dir_name"], "kind": entry["kind"], "tools": {}}
     sources = {
-        "optiland": ("counts", "rows"),
+        "surrogate" if entry["kind"] == BLACKBOX else "optiland": ("counts", "rows"),
         "raycrafter": ("raycrafter_counts", "raycrafter_rows"),
     }
     for tool, (counts_key, rows_key) in sources.items():
@@ -78,22 +80,28 @@ def report_text(all_scores: list[dict], list_optiland: bool = False) -> str:
     all_scores : list of dict
         From ``design_scores``.
     list_optiland : bool
-        List Optiland's non-matching rows too, not only RayCrafter's.
+        List the non-matching rows of Optiland and of the surrogates too, not only
+        RayCrafter's.
     """
     width = max((len(scores["design"]) for scores in all_scores), default=10)
-    header = f"{'design':<{width}}  {'kind':<15}  RayCrafter m/p/f   Optiland m/p/f"
+    header = f"{'design':<{width}}  {'kind':<15}" + "".join(
+        f"  {name + ' m/p/f':<17}" for _tool, name in TOOLS
+    )
+    header = header.rstrip()
     lines = [header, "-" * len(header)]
+
+    def line(design: str, kind: str, cells: list[str]) -> str:
+        return (f"{design:<{width}}  {kind:<15}" + "".join(f"  {c:<17}" for c in cells)).rstrip()
+
     for scores in all_scores:
         cells = []
         for tool, _name in TOOLS:
             compared = scores["tools"].get(tool)
             cells.append(counts_text(compared["counts"]) if compared else f"{'—':>11}")
-        lines.append(
-            f"{scores['design']:<{width}}  {scores['kind']:<15}  {cells[0]:<17}  {cells[1]}"
-        )
+        lines.append(line(scores["design"], scores["kind"], cells))
     lines.append("-" * len(header))
     total_cells = [counts_text(totals(all_scores, tool)) for tool, _name in TOOLS]
-    lines.append(f"{'total':<{width}}  {'':<15}  {total_cells[0]:<17}  {total_cells[1]}")
+    lines.append(line("total", "", total_cells))
 
     listed = TOOLS if list_optiland else TOOLS[:1]
     for tool, name in listed:

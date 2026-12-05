@@ -21,8 +21,16 @@ SURFACE_Z_MM = {1: 0.0, 2: 3.0, 3: 5.0, 4: 10.0, 5: 60.0}
 BOX = 3
 
 
-def zemax_folder(tmp_path: Path, apodization: str = "Uniform", image_z_mm: float = 60.0) -> Path:
-    """A system folder as ``make_zemax_reference.py`` writes it, for the synthetic lens."""
+def zemax_folder(
+    tmp_path: Path,
+    apodization: str = "Uniform",
+    image_z_mm: float = 60.0,
+    apertures: dict[int, tuple[str, float]] | None = None,
+) -> Path:
+    """A system folder as ``make_zemax_reference.py`` writes it, for the synthetic lens.
+
+    ``apertures`` maps a surface number to its Zemax aperture type and semi-diameter (mm).
+    """
     folder = tmp_path / "own_fields"
     folder.mkdir()
     types = {BOX: "Black Box Lens"}
@@ -30,6 +38,8 @@ def zemax_folder(tmp_path: Path, apodization: str = "Uniform", image_z_mm: float
         {"surface": number, "type": types.get(number, "Standard"), "is_stop": number == 1}
         for number in range(6)
     ]
+    for number, (kind, semi_diameter_mm) in (apertures or {}).items():
+        surfaces[number].update(aperture_type=kind, semi_diameter_mm=semi_diameter_mm)
     description = {
         "aperture_type": "EntrancePupilDiameter",
         "aperture_value": 4.0,
@@ -84,6 +94,42 @@ def test_the_box_traces_the_same_from_where_zemax_puts_it(tmp_path):
 def test_a_system_that_does_not_fit_the_surrogate_is_refused(tmp_path):
     with pytest.raises(ValueError, match="image"):
         surrogate_system.build_like_zemax(synthetic(), zemax_folder(tmp_path, image_z_mm=61.0))
+
+
+def passed(optic, hy: float, px: np.ndarray, py: np.ndarray) -> np.ndarray:
+    """Which rays of one field reach the last surface."""
+    optic.trace_generic(np.zeros_like(px), np.zeros_like(px) + hy, px, py, 0.8)
+    return optic.surfaces.intensity[-1] > 0
+
+
+def test_a_floating_aperture_after_the_box_blocks_rays(tmp_path):
+    radius = np.linspace(0, 1, 21)
+    px, py = radius, np.zeros_like(radius)
+    surrogate = synthetic()
+    open_dir, stopped_dir = tmp_path / "open", tmp_path / "stopped"
+    open_dir.mkdir()
+    stopped_dir.mkdir()
+    # The box's own aperture is the surrogate's clipping, so it is not added again
+    unclipped = surrogate_system.build_like_zemax(
+        surrogate, zemax_folder(open_dir, apertures={BOX: ("CircularAperture", 0.01)})
+    )
+    assert passed(unclipped, 0.0, px, py).all()
+
+    # A floating aperture on the output plane (surface 4) at the median ray height there
+    at_output_mm = np.abs(unclipped.surfaces.x[4])
+    limit_mm = float(np.median(at_output_mm))
+    stopped = surrogate_system.build_like_zemax(
+        surrogate, zemax_folder(stopped_dir, apertures={4: ("FloatingAperture", limit_mm)})
+    )
+    reached = passed(stopped, 0.0, px, py)
+    np.testing.assert_array_equal(reached, at_output_mm <= limit_mm)
+    assert 0 < reached.sum() < len(px)
+
+
+def test_an_aperture_whose_radii_are_not_recorded_is_refused(tmp_path):
+    folder = zemax_folder(tmp_path, apertures={4: ("CircularAperture", 5.0)})
+    with pytest.raises(ValueError, match="CircularAperture"):
+        surrogate_system.build_like_zemax(synthetic(), folder)
 
 
 def test_zemax_gaussian_apodization_becomes_the_same_intensity():

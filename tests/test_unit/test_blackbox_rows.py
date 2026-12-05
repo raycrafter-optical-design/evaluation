@@ -7,6 +7,7 @@ import json
 import numpy as np
 import pytest
 
+from evaluation_tools.blackbox import compare_zemax
 from evaluation_tools.from_zemax import zemax_reference
 from evaluation_tools.pages import psf_caption, tolerances, zemax_run_cases
 
@@ -24,6 +25,28 @@ def test_the_vendor_file_optiland_refuses_is_a_failing_row():
     assert "loose.zmx, the vendor's loose download" in loaded["label"]
     assert loaded["result"] == "fail"
     assert zemax_run_cases.vendor_file_rows({}) == []
+
+
+def test_the_vendor_file_stays_a_failing_row_without_the_archive(tmp_path):
+    (tmp_path / "zemax_analyses.json").write_text(
+        json.dumps({"zar": "vendor/lens.zar", "zmx": "Lens_BB.ZMX"}), encoding="utf-8"
+    )
+    refused = {"file": "Lens_BB.ZMX", "in_archive": True, "refused": "ValueError: blackbox"}
+
+    # The archive at hand: this run's records
+    assert compare_zemax.vendor_records(tmp_path, [refused], []) == [refused]
+
+    # A fresh clone: the earlier run's records are kept, and marked
+    kept = compare_zemax.vendor_records(tmp_path, [], [refused])
+    assert kept == [refused | {"kept_from_earlier_run": True}]
+    assert zemax_run_cases.vendor_file_rows({"vendor_files": kept})[0]["result"] == "fail"
+
+    # No earlier run either: a failing row that says the file was not checked
+    (record,) = compare_zemax.vendor_records(tmp_path, [], [])
+    assert record["file"] == "Lens_BB.ZMX" and "not_checked" in record
+    (row,) = zemax_run_cases.vendor_file_rows({"vendor_files": [record]})
+    assert row["result"] == "fail" and row["difference"] == "not checked"
+    assert "vendor/" in row["note"]
 
 
 def test_issue_24_is_named_only_where_the_light_meets_a_mirror():
@@ -53,10 +76,23 @@ def test_zemax_gaussian_apodization_weights_by_intensity():
     )
     for uniform in (
         {"apodization": "Uniform", "apodization_factor": 1.0},
+        {"apodization": "Uniform"},
         {"apodization": "Gaussian", "apodization_factor": 0.0},
-        {"apodization": "Gaussian", "apodization_factor": None},
     ):
         np.testing.assert_array_equal(zemax_reference.apodization_intensity(uniform, px, py), 1.0)
+
+
+def test_a_gaussian_apodization_without_its_factor_is_taken_from_the_file(tmp_path):
+    unrecorded = {"apodization": "Gaussian"}
+    with pytest.raises(ValueError, match="factor"):
+        zemax_reference.apodization_intensity(unrecorded, np.zeros(1), np.zeros(1))
+
+    zmx = tmp_path / "lens.zmx"
+    zmx.write_text("VERS 240103\nGFAC 0.5 1\nSURF 0\n", encoding="utf-16")  # as Zemax writes it
+    filled = zemax_reference.with_apodization_factor(unrecorded, zmx)
+    assert filled["apodization_factor"] == 0.5
+    recorded = {"apodization": "Gaussian", "apodization_factor": 1.0}
+    assert zemax_reference.with_apodization_factor(recorded, zmx) is recorded
 
 
 def test_a_design_without_its_zemax_file_is_read_from_the_zemax_run(tmp_path):

@@ -338,11 +338,14 @@ def compare_fields(
     """
     folder = zemax.reference_folder(design_dir) / system
     changed = folder / "system.zmx"
+    description = json.loads((folder / "system.json").read_text(encoding="utf-8"))
     if loader is not None:
         op = loader(design_dir, system)
     else:
-        op = load(changed if changed.exists() else source, work, suffix=f"_{system}")
-    description = json.loads((folder / "system.json").read_text(encoding="utf-8"))
+        lens_file = changed if changed.exists() else source
+        op = load(lens_file, work, suffix=f"_{system}")
+        # An older run may lack the Gaussian apodization's factor; the file has it
+        description = zemax.with_apodization_factor(description, lens_file)
     run = json.loads((zemax.reference_folder(design_dir) / "run.json").read_text(encoding="utf-8"))
     number_of = run["settings"]["sampling"].get("wavelength", 1)
     values = [w["wavelength"] for w in description["wavelengths_um"]]

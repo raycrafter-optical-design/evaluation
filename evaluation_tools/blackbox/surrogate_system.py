@@ -6,7 +6,9 @@ the same system in Optiland, surface for surface, with the surrogate (``surrogat
 on the black-box surface, so that ``from_zemax/compare_optiland.py`` can compare it with Zemax
 exactly as it compares a lens it can read.
 
-Every surface is flat and in air, as in the vendors' files: only the box bends light. The surfaces
+Every surface is flat and in air, as in the vendors' files: only the box bends light. A floating
+aperture on a surface other than the box is carried over (``surface_aperture``); the box's own
+aperture is part of the surrogate's clipping, which was fitted to the rays Zemax blocked. The surfaces
 between the box and the output plane do not exist in Optiland's sense (``optiland_import``); in
 Zemax the box surface's own ray data are also from inside the lens.
 
@@ -24,6 +26,7 @@ from typing import Any
 import numpy as np
 from optiland.apodization import GaussianApodization
 from optiland.optic import Optic
+from optiland.physical_apertures import RadialAperture
 
 from evaluation_tools.blackbox import surrogate_file
 from evaluation_tools.blackbox.optiland_import import BlackBoxInteraction
@@ -108,7 +111,10 @@ def build_like_zemax(surrogate: surrogate_file.Surrogate, folder: Path) -> Optic
         row = surfaces[index]
         following = numbers[index + 1] if index + 1 < len(numbers) else None
         thickness = z[following] - z[number] if following is not None else 0.0
-        optic.surfaces.add(index=index, thickness=thickness, is_stop=bool(row["is_stop"]))
+        aperture = None if number == box else surface_aperture(row)
+        optic.surfaces.add(
+            index=index, thickness=thickness, is_stop=bool(row["is_stop"]), aperture=aperture
+        )
         if number == box:
             surface = optic.surfaces[index]
             surface.interaction_model = BlackBoxInteraction(
@@ -128,6 +134,25 @@ def build_like_zemax(surrogate: surrogate_file.Surrogate, folder: Path) -> Optic
         optic.wavelengths.add(float(entry["wavelength"]), is_primary=bool(entry["primary"]))
     set_apodization(optic, description["apodization"], float(description["apodization_factor"]))
     return optic
+
+
+def surface_aperture(row: dict[str, Any]) -> RadialAperture | None:
+    """Optiland's aperture for a Zemax surface other than the black box (``system.json`` row).
+
+    A floating aperture blocks rays beyond the surface's semi-diameter. Any other kind has its
+    own radii, which ``system.json`` does not record, so it is refused rather than dropped.
+
+    Raises
+    ------
+    ValueError
+        If the surface has an aperture other than none or floating.
+    """
+    kind = row.get("aperture_type", "None")
+    if kind == "None":
+        return None
+    if kind == "FloatingAperture":
+        return RadialAperture(r_max=float(row["semi_diameter_mm"]))
+    raise ValueError(f"surface {row['surface']} has a {kind}, which is not rebuilt")
 
 
 def gaussian_sigma(factor: float) -> float:

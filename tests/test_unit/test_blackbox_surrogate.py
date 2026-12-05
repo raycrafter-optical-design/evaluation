@@ -4,7 +4,13 @@ import numpy as np
 import pytest
 
 from evaluation_tools.blackbox import surrogate_file
-from evaluation_tools.blackbox.fit_blackbox import box_length_mm, launched
+from evaluation_tools.blackbox.fit_blackbox import (
+    box_length_mm,
+    largest,
+    launched,
+    root_mean_square,
+    zemax_blocked,
+)
 from evaluation_tools.blackbox.optiland_import import build_optic
 from evaluation_tools.blackbox.ray_transfer import Clipping, Invariants, RayTransfer
 
@@ -160,3 +166,15 @@ def test_no_ray_is_blocked_far_from_every_blocked_ray_sampled():
     blocked = clipping.blocked(np.array([[0.1, 0.0, 0.0, 0.0], [4.5, 0.0, 0.0, 0.0]]))
 
     assert list(blocked) == [False, True]
+
+
+def test_a_vignetted_ray_counts_as_blocked():
+    # Zemax gives a ray vignetted by a surface aperture error 0 and that surface's number
+    data = {"w1_fit_error": np.array([0, 6, 0, 0]), "w1_fit_vignette": np.array([0, 0, 3, 0])}
+    np.testing.assert_array_equal(zemax_blocked(data, "w1_fit_"), [False, True, True, False])
+
+
+def test_error_summaries_of_no_rays_are_zero_not_a_crash():
+    assert largest(np.array([])) == 0.0 and root_mean_square(np.array([])) == 0.0
+    assert largest(np.array([1.0, 3.0])) == 3.0
+    assert root_mean_square(np.array([3.0, 4.0])) == pytest.approx(np.sqrt(12.5))

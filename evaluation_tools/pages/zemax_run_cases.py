@@ -77,7 +77,13 @@ def vendor_file_rows(results: dict) -> list[dict]:
         label = "Import of the vendor's file as authored"
         if not record["in_archive"]:
             label += f" ({record['file']}, the vendor's loose download)"
-        if "refused" in record:
+        if "not_checked" in record:
+            note = (
+                f"Not checked on this run: {record['not_checked']}. Optiland has no black-box "
+                "surface, so every row below is of the surrogate, not of this file"
+            )
+            rows.append(failed(label, "not checked", note))
+        elif "refused" in record:
             note = (
                 f"{record['refused']}. Optiland has no black-box surface, so every row below is "
                 "of the surrogate, not of this file"

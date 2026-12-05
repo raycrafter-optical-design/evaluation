@@ -15,8 +15,9 @@ adds to the JSON:
     What Optiland does with the vendor's own lens file, the file as authored: it has no black-box
     surface, so it is expected to refuse it. The files are the lens file in the vendor's archive
     (read without Zemax, ``from_zemax/zar_file.py``) and any loose ``.zmx`` the vendor offers, in
-    the design's git-ignored ``vendor/``. Without the archive (a fresh clone) nothing is
-    recorded.
+    the design's git-ignored ``vendor/``. Without the archive (a fresh clone) the earlier run's
+    records are kept (``vendor_records``), or, if there are none, a record that the file was not
+    checked: the failure of the file as authored must not drop off the page.
 """
 
 from __future__ import annotations
@@ -60,6 +61,35 @@ def vendor_files_in_optiland(design_dir: Path) -> list[dict[str, Any]]:
         if path.suffix.lower() == ".zmx":
             records.append({"file": path.name, "in_archive": False} | optiland_verdict(path))
     return records
+
+
+def vendor_records(
+    design_dir: Path, found: list[dict[str, Any]], earlier: list[dict[str, Any]]
+) -> list[dict[str, Any]]:
+    """The ``vendor_files`` to write: ``found`` by this run, unless the archive was not at hand.
+
+    Parameters
+    ----------
+    design_dir : pathlib.Path
+        The design folder (for the lens file's name in ``zemax_analyses.json``).
+    found : list of dict
+        ``vendor_files_in_optiland`` of this run.
+    earlier : list of dict
+        ``vendor_files`` of the comparison being replaced (empty if none).
+
+    Returns
+    -------
+    list of dict
+        ``found`` if it has the archive's lens file; otherwise the earlier records, each marked
+        ``kept_from_earlier_run``; otherwise one record of the lens file, ``not_checked``.
+    """
+    if any(record["in_archive"] for record in found):
+        return found
+    if earlier:
+        return [record | {"kept_from_earlier_run": True} for record in earlier]
+    settings = json.loads((design_dir / SETTINGS_FILE).read_text(encoding="utf-8"))
+    reason = f"the vendor's archive is not in {design_dir.name}/vendor/ (it is not in git)"
+    return [{"file": settings.get("zmx", "?"), "in_archive": True, "not_checked": reason}]
 
 
 def optiland_verdict(path: Path) -> dict[str, Any]:
@@ -121,13 +151,15 @@ def write_readme(design_dir: Path) -> None:
 def compare(design_dir: Path, surrogates: Path = surrogate_system.SURROGATES) -> Path:
     """Write the comparison of one black-box design; return the JSON's path."""
     surrogate = surrogate_system.surrogate_path(design_dir, surrogates)
-    compare_optiland.main(design_dir, loader=surrogate_system.loader(surrogates))
     path = design_dir / COMPARISON
+    earlier = []
+    if path.exists():
+        earlier = json.loads(path.read_text(encoding="utf-8")).get("vendor_files", [])
+    compare_optiland.main(design_dir, loader=surrogate_system.loader(surrogates))
     results = json.loads(path.read_text(encoding="utf-8"))
     results["surrogate"] = surrogate_record(surrogate)
-    vendor = vendor_files_in_optiland(design_dir)
-    if vendor:
-        results["vendor_files"] = vendor
+    found = vendor_files_in_optiland(design_dir)
+    results["vendor_files"] = vendor_records(design_dir, found, earlier)
     path.write_text(json.dumps(results, indent=1) + "\n", encoding="utf-8")
     write_readme(design_dir)
     return path

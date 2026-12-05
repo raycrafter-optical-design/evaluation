@@ -100,7 +100,9 @@ def random_rays(generator: np.random.Generator, count: int) -> np.ndarray:
 def trace_samples(probe: Probe, rays: np.ndarray, after: int, wave: int) -> dict[str, np.ndarray]:
     """Where each ray is at surface 1 and at ``after``, and the optical path between them.
 
-    Rays that Zemax could not trace have a non-zero ``error`` and NaN numbers.
+    Rays that Zemax could not trace have a non-zero ``error`` and NaN numbers. A ray that a
+    surface aperture vignetted keeps error 0 and its numbers, with that surface's number as
+    ``vignette``; ``fit_blackbox.zemax_blocked`` counts both as blocked.
     """
     starts, ends = [], []
     for first in range(0, len(rays), CHUNK):

@@ -66,7 +66,8 @@ def sampled_rays(data: Any, wave: int, name: str) -> tuple[np.ndarray, ...]:
     """Input rays (n, 4), output rays (n, 4), path (n,) and which were blocked (n,).
 
     The input ray of a blocked sample is not among Zemax's results, so it is rebuilt from the
-    normalised coordinates it was launched with (``launched``).
+    normalised coordinates it was launched with (``launched``). A ray is blocked if Zemax could
+    not trace it or if a surface aperture vignetted it (``zemax_blocked``).
     """
     prefix = f"w{wave}_{name}_"
     columns = [0, 1, 3, 4]  # x, y, l, m of x, y, z, l, m, n
@@ -74,8 +75,18 @@ def sampled_rays(data: Any, wave: int, name: str) -> tuple[np.ndarray, ...]:
         data[prefix + "input"][:, columns],
         data[prefix + "output"][:, columns],
         data[prefix + "path_mm"],
-        data[prefix + "error"] != 0,
+        zemax_blocked(data, prefix),
     )
+
+
+def zemax_blocked(data: Any, prefix: str) -> np.ndarray:
+    """Which of Zemax's rays (``<prefix>error``, ``<prefix>vignette``) did not get through.
+
+    Zemax's batch trace gives a ray that a surface aperture vignettes error 0 and the number of
+    that surface as its vignette code, so both are needed. (In the three Thorlabs files every
+    blocked ray had error 6 and none was vignetted, but another file may differ.)
+    """
+    return (data[prefix + "error"] != 0) | (data[prefix + "vignette"] != 0)
 
 
 def launched(normalised: np.ndarray, radius_mm: float, largest_deg: float) -> np.ndarray:
@@ -87,6 +98,17 @@ def launched(normalised: np.ndarray, radius_mm: float, largest_deg: float) -> np
     tangent = np.tan(normalised[:, :2] * math.radians(largest_deg))
     cos_z = 1.0 / np.sqrt(1.0 + (tangent**2).sum(1))
     return np.column_stack([radius_mm * normalised[:, 2:], tangent * cos_z[:, None]])
+
+
+def largest(values: np.ndarray) -> float:
+    """The largest of ``values``, or 0 if there are none (no ray traced by both: the count of
+    rays compared is reported beside it)."""
+    return float(values.max()) if values.size else 0.0
+
+
+def root_mean_square(values: np.ndarray) -> float:
+    """The root mean square of ``values``, or 0 if there are none."""
+    return float(np.sqrt(np.mean(values**2))) if values.size else 0.0
 
 
 def errors(
@@ -108,10 +130,11 @@ def errors(
         within = chosen[traced]
         result[region] = {
             "rays": int(chosen.sum()),
-            "image_rms_mm": float(np.sqrt(np.mean(miss[within] ** 2))),
-            "image_max_mm": float(miss[within].max()),
-            "path_rms_waves": float(np.sqrt(np.mean(waves[within] ** 2))),
-            "path_max_waves": float(np.abs(waves[within]).max()),
+            "rays_compared": int(within.sum()),
+            "image_rms_mm": root_mean_square(miss[within]),
+            "image_max_mm": largest(miss[within]),
+            "path_rms_waves": root_mean_square(waves[within]),
+            "path_max_waves": largest(np.abs(waves[within])),
             "rays_blocked": int(blocked[chosen].sum()),
             "rays_wrongly_passed_or_blocked": int(wrong[chosen].sum()),
         }
@@ -182,20 +205,22 @@ def reference_check(surrogate: Surrogate, info: dict[str, Any], data: Any) -> di
     radius = authored["aperture_value"] / 2.0
     largest = max(math.hypot(f["x"], f["y"]) for f in authored["fields"])
     to_image_mm = surrogate.image_z_mm - surrogate.output_plane_z_mm
-    result = {"rays": 0, "image_max_mm": 0.0, "rays_wrongly_passed_or_blocked": 0}
+    result = {"rays": 0, "rays_compared": 0, "image_max_mm": 0.0}
+    result["rays_wrongly_passed_or_blocked"] = 0
     for row in info["reference"]:
         prefix = f"reference_w{row['wavelength']}_f{row['field']}_"
         sine = math.sin(math.radians(row["hy"] * largest))
         zeros = np.zeros(len(pupil))
         rays = np.column_stack([radius * pupil, zeros, zeros + sine])
         out, _, good = surrogate.trace(rays, row["um"])
-        traced = data[prefix + "error"] == 0
+        traced = ~zemax_blocked(data, prefix)
         both = good & traced
         along = to_image_mm / np.sqrt(1 - (out[:, 2:] ** 2).sum(1))
         image = out[:, :2] + along[:, None] * out[:, 2:]
         miss = np.hypot(image[:, 0] - data[prefix + "x"], image[:, 1] - data[prefix + "y"])
         result["rays"] += len(pupil)
-        result["image_max_mm"] = max(result["image_max_mm"], float(miss[both].max()))
+        result["rays_compared"] += int(both.sum())
+        result["image_max_mm"] = max(result["image_max_mm"], largest(miss[both]))
         result["rays_wrongly_passed_or_blocked"] += int((good != traced).sum())
     return result
 

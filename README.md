@@ -131,7 +131,6 @@ evaluation_tools/
     surrogate_file.py        the surrogate file, written and read (#30); format in FORMAT.md
     fit_blackbox.py          fits the samples, writes the surrogate file, reports the error
     optiland_import.py       the surrogate as a surface of a pure Optiland system (#32)
-    compare_probe.py         that system against what Zemax gave through the box (#33)
     surrogate_system.py      our Zemax run's system rebuilt in Optiland, the surrogate on the box (#33)
     compare_zemax.py         that system against our Zemax run, as compare_optiland does for a file
                            (vendor files, samples and surrogates are in the git-ignored blackbox_files/)
