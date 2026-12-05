@@ -91,6 +91,7 @@ evaluation_tools/
     zemax_windows.py         that run's analysis windows and the files they become
     zemax_rays.py            that run's ray traces and numbers of one field or configuration
     zemax_footprint.py       that run's Footprint Diagram text and rim rays at the surfaces a design names
+    zemax_evaluation_plane.py  that run's dummy surface at an evaluation plane: the system cut off there, or analysed there (raycrafter #245)
     save_zemax_layouts.py    pictures of Zemax's 3D layout, by a person on the Zemax PC
     zemax_reference.py       reads that run
     huygens_trust.py         whether a Huygens MTF's grid (window, frequency step) is fine enough to score (#86)
@@ -117,6 +118,8 @@ evaluation_tools/
                              modes: the ideal-lens probe (raycrafter #217)
     mtf_cutoff.py            where Zemax's MTF ends, if its table shows it
     footprint_comparison.py  RayCrafter's Bench.footprint_diagram against Zemax's Footprint Diagram (raycrafter #238)
+    evaluation_plane_placement.py  which Zemax surface and gap an evaluation plane z is in (checked against the settings by a test)
+    evaluation_plane_comparison.py RayCrafter at its evaluation plane against Zemax's two systems there (raycrafter #245)
     overlays.py              units and axis limits of Zemax's points on RayCrafter's plots
     wavefront_map_fit.py     RayCrafter's own wavefront map fitted (piston and tilt over the pupil) as Zemax's
                              Wavefront Map is, for the rows that compare the two (raycrafter #243)
@@ -130,6 +133,7 @@ evaluation_tools/
                            Strehl rows where its Huygens PSF disagrees with its wavefront map, #84),
                            opd_probe_rows.py (the ideal-lens probe's rows),
                            footprint_section.py (the footprint diagram's rows and figures),
+                           evaluation_plane_section.py (the evaluation plane's rows),
                            raycrafter_curved.py (RayCrafter failing on a curved image),
                            psf_caption.py (the words under RayCrafter's PSF figure, and the link from Optiland's),
                            concise.py (the <!--more--> marker: short visible prose, the rest collapsed as "More detail"),

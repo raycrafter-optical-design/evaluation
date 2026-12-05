@@ -27,6 +27,11 @@ angles and ticks Afocal Image Space.
 Help > Examples: a collimated output whose distortion RayCrafter measures on the leaving angles.
 Zemax's run of an earlier export, by hand, is kept in `zemax_evidence/raycrafter_124_4f_scan/`.
 
+`evaluation_plane_stop_behind` (added 2026-12-05, raycrafter #245) is the evaluation plane with the stop
+behind it: an AC254-200-A, a 3 mm iris at z = 300 mm and an AC254-080-A, the plane at the focus
+(z = 250.32 mm) in front of the iris. `4f_scan_system` has a plane too, with the stop in front.
+Both are run in Zemax with a dummy surface at the plane (`evaluation_plane` in `zemax_analyses.json`).
+
 `immersion_*` (added 2026-12-03, raycrafter #202, #183) put media and windows into the export: an
 ideal lens and an achromat into water, an object in water, a custom medium and a diamond window.
 `apodization_*` (raycrafter #140) are Gaussian beams written as Zemax's pupil apodization, with a

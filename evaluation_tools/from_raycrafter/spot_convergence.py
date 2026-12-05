@@ -10,6 +10,7 @@ import numpy as np
 from raycrafter import Bench
 from raycrafter.core.analysis import BeamField, transmitted
 from raycrafter.core.beam_profile import ray_weights
+from raycrafter.core.evaluation_plane import evaluated_state
 from raycrafter.core.image_surface import inside_image_aperture
 from raycrafter.core.optic_builder import build_optic
 from raycrafter.core.ray_launch import launch_rays, trace_rays, vignetted_pupil
@@ -61,7 +62,7 @@ def fine_rms_spot(bench: Bench, field_index: int) -> tuple[float | None, str]:
     pattern : str
         ``"quadrature"`` or ``"grid"``: the pupil pattern the number comes from.
     """
-    state = bench.state()
+    state = evaluated_state(bench.state())
     light = state.fields[field_index]
     optic = build_optic(state)
     for name, pattern in (("quadrature", pupil_quadrature), ("grid", pupil_grid)):
@@ -114,7 +115,7 @@ def rms_spot_at_pupil_points(
         (None if there are none), ``rays_through`` (RayCrafter's count), and ``disagree``, the
         points that get through in one program only.
     """
-    state = bench.state()
+    state = evaluated_state(bench.state())
     optic = build_optic(state)
     light = state.fields[field_index]
     rays = trace_rays(optic, launch_rays(state, light, optic, pupil_x, pupil_y))
@@ -171,7 +172,7 @@ def ray_fan_at_pupil_points(
         If the vignetting factors turn the fan out of the y direction, or squash it to a point,
         so that the fan's points cannot be reached from its axis alone.
     """
-    state = bench.state()
+    state = evaluated_state(bench.state())
     light = state.fields[field_index]
     pupil = np.asarray(pupil, dtype=float)
     along, across = np.array([0.0, 1.0]), np.zeros(2)  # the fan's two ends in nominal pupil

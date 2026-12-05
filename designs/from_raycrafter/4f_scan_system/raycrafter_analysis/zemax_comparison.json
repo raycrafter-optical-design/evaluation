@@ -1,8 +1,8 @@
 {
  "versions": {
   "optiland": "0.6.3",
-  "raycrafter": "0.0.9.dev178+g2109e068d",
-  "raycrafter_commit": "2109e068d24f116c99bbb141170997ed586b2154",
+  "raycrafter": "0.0.9.dev180+gf3d17b8dd",
+  "raycrafter_commit": "f3d17b8dd69197250560bda4eedfb339083f8d8d",
   "zospy": "2.2.0",
   "opticstudio": "24.1.3"
  },
@@ -489,6 +489,22 @@
    }
   }
  ],
+ "evaluation_plane": {
+  "plan": {
+   "z_mm": 146.39717855819592,
+   "after_surface": 7,
+   "distance_mm": 46.18366645806337,
+   "afocal_image_space": false,
+   "truncated": true,
+   "whole_design": true
+  },
+  "truncated": {
+   "not_run": "no Zemax run yet"
+  },
+  "whole_design": {
+   "not_run": "no Zemax run yet"
+  }
+ },
  "figs": {
   "layout": "figs/layout.png",
   "spots": "figs/spots.png",

@@ -28,6 +28,7 @@ from evaluation_tools.pages.diffraction_rows import (
     strehl_fails,
     strehl_rows,
 )
+from evaluation_tools.pages.evaluation_plane_section import evaluation_plane_rows
 from evaluation_tools.pages.footprint_section import footprint_figures_html, footprint_rows
 from evaluation_tools.pages.opd_probe_rows import opd_probe_rows
 from evaluation_tools.pages.output import write_page
@@ -194,31 +195,39 @@ def verdict_rows(results: dict) -> list[dict]:
         rows += opd_probe_rows(results["per_ray_opd"])
     if "distortion" in results:
         rows += distortion_rows(results["distortion"], unit, results["afocal"])
-    if "field_curvature" in results and "declined" not in results["field_curvature"]:
-        curvature = [results["field_curvature"][name] for name in ("tangential", "sagittal")]
-        angles = results["field_curvature"]["angles_deg"]
-        rows += [
-            row(
-                "Field curvature, change from the axis",
-                largest_of(curvature, "worst_difference_from_axis_mm"),
-                tolerances.FIELD_CURVATURE,
-                f"At {', '.join(f'{angle:g}' for angle in angles)}°, the angles RayCrafter plots",
-            ),
-            row(
-                "Field curvature",
-                largest_of(curvature, "worst_difference_mm"),
-                tolerances.FIELD_CURVATURE,
-                "RayCrafter takes the best focus of a whole fan, Zemax that of rays near the chief "
-                "ray, so they differ with spherical aberration"
-                + (
-                    ". Where rays are stopped, RayCrafter's fan loses them; Zemax's rays near "
-                    "the chief ray do not see apertures"
-                    if any(stops_rays(entry) for entry in fields)
-                    else ""
-                ),
-            ),
-        ]
+    rows += field_curvature_rows(results)
+    rows += evaluation_plane_rows(results.get("evaluation_plane"))
     return rows
+
+
+def field_curvature_rows(results: dict) -> list[dict]:
+    """Field curvature, tangential and sagittal; none where RayCrafter gives none."""
+    if "field_curvature" not in results or "declined" in results["field_curvature"]:
+        return []
+    fields = results["fields"]
+    curvature = [results["field_curvature"][name] for name in ("tangential", "sagittal")]
+    angles = results["field_curvature"]["angles_deg"]
+    return [
+        row(
+            "Field curvature, change from the axis",
+            largest_of(curvature, "worst_difference_from_axis_mm"),
+            tolerances.FIELD_CURVATURE,
+            f"At {', '.join(f'{angle:g}' for angle in angles)}°, the angles RayCrafter plots",
+        ),
+        row(
+            "Field curvature",
+            largest_of(curvature, "worst_difference_mm"),
+            tolerances.FIELD_CURVATURE,
+            "RayCrafter takes the best focus of a whole fan, Zemax that of rays near the chief "
+            "ray, so they differ with spherical aberration"
+            + (
+                ". Where rays are stopped, RayCrafter's fan loses them; Zemax's rays near "
+                "the chief ray do not see apertures"
+                if any(stops_rays(entry) for entry in fields)
+                else ""
+            ),
+        ),
+    ]
 
 
 def glass_rows(glasses: list[dict]) -> list[dict]:
@@ -489,7 +498,9 @@ def spot_rows(results: dict) -> list[dict]:
             tolerances.RAY_POSITION,
         )
     )
-    focus = [entry["through_focus"] for entry in clear if "zemax_mm" in entry["through_focus"]]
+    focus = [
+        entry["through_focus"] for entry in clear if "zemax_mm" in entry.get("through_focus", {})
+    ]
     if stopped and not clear:
         rows.append(not_given("RMS spot against focus", OPERANDS_IGNORE_APERTURES))
     if focus:
@@ -1207,7 +1218,8 @@ def build_design(design_dir: Path, write: bool = True) -> dict:
     entry = {"design": design, "dir_name": design_dir.name}
     path = design_dir / "raycrafter_analysis" / "zemax_comparison.json"
     if not path.exists():
-        return entry
+        # an older export was run, and moved to superseded/ when RayCrafter wrote a new one
+        return entry | {"new_export": (design_dir / "superseded").is_dir()}
     results = load_json(path)
     rows = zemax_spread.annotate_rows(verdict_rows(results), zemax_spread.summarise(results))
     scored = [row for row in rows if row["result"]]

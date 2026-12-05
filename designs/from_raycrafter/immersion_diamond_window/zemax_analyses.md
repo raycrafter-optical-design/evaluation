@@ -32,8 +32,8 @@ near 96 c/mm.)
   `field_+0_deg/huygens_psf.txt`. MTF: `field_+0_deg/fft_mtf.txt`.
 - Glass indices against wavelength, where asked for: `as_exported/glass_indices.csv`.
 
-The custom medium is on surface 4: n_d 1.45, V_d 60. Diamond is on surface 5: n_d 2.4175, V_d 55.30.
+The custom medium is on surface 4: n_d 1.45, V_d 60, dPgF 0. Diamond is on surface 5: model glass n_d 2.41749, V_d 55.19, dPgF 0.0216 (fitted to RayCrafter's index, raycrafter #241).
 
 The export says it cannot hold the exact dispersion of a model glass (`export_leaves_out` in
-`design.json`): Zemax estimates it from n_d and V_d, which near 550 nm should be well inside the
+`design.json`): Zemax estimates it from n_d, V_d and dPgF, fitted so that Zemax's index at the design's wavelength is RayCrafter's (to about 1e-8), and which near 550 nm should be well inside the
 limits.

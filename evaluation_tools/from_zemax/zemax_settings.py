@@ -21,6 +21,10 @@ FLOAT_BY_STOP = "as_exported_float_by_stop_size"
 SET_APODIZATION = "as_exported_set_apodization"
 QUICK_FOCUS = "as_exported_quick_focus"
 PARAXIAL_OPD_MODE_0 = "as_exported_paraxial_opd_mode_0"
+# Evaluating at a plane inside the design (raycrafter #245): the image moved there, and the whole
+# system with the analyses taken at a dummy surface (``zemax_evaluation_plane.py``).
+EVALUATION_PLANE = "as_exported_evaluation_plane"
+EVALUATION_PLANE_WHOLE = "as_exported_evaluation_plane_whole_design"
 RAY_AIMING = "own_fields_ray_aiming_"  # followed by the setting: off, paraxial or real
 RAY_AIMING_SETTINGS = ("off", "paraxial", "real")  # Zemax's RayAimingMethod, in lower case
 PRIMARY = 1  # wavelength number, unless the settings name another; see ``wavelength_number``
@@ -216,6 +220,18 @@ def planned_systems(settings: dict[str, Any]) -> list[str]:
     ):
         if settings.get("as_exported", {}).get(key):
             names.append(name)
+    plane = settings.get("evaluation_plane")
+    if plane:
+        if "as_exported" not in settings:
+            raise SystemExit("evaluation_plane: only a design made in RayCrafter has one.")
+        names += [
+            name
+            for key, name in (
+                ("truncated", EVALUATION_PLANE),
+                ("whole_design", EVALUATION_PLANE_WHOLE),
+            )
+            if plane.get(key)
+        ]
     return names
 
 
@@ -418,6 +434,43 @@ def field_analyses(sampling: dict[str, Any]) -> list[tuple[str, str, dict[str, A
     return without_skipped(analyses, sampling)
 
 
+def print_evaluation_plane_plan(name: str, settings: dict[str, Any]) -> None:
+    """Say what the evaluation plane's two systems do (``--list``)."""
+    plane = settings["evaluation_plane"]
+    where = (
+        f"a dummy surface {plane['distance_mm']:.4f} mm behind surface {plane['after_surface']} "
+        f"(z = {plane['z_mm']:.4f} mm)"
+    )
+    if name == EVALUATION_PLANE:
+        print(f"    {where}, the image moved to it (the surfaces between deleted): ", end="")
+        print("everything done for as_exported")
+    else:
+        print(f"    {where}, the whole system kept; rays traced to it, and ", end="")
+        print(", ".join(a[0] for a in plane_beam_analyses(settings["sampling"], 1, 1)))
+
+
+def plane_beam_analyses(
+    sampling: dict[str, Any], field: int, surface: int
+) -> list[tuple[str, str, dict[str, Any]]]:
+    """The analyses of one beam at a surface that is not the image, in the whole system: those
+    whose ZOS-API settings have a ``Surface`` (Wavefront Map, FFT MTF, FFT PSF)."""
+    one = {"Field": field, "Wavelength": wavelength_number(sampling), "Surface": surface}
+    analyses = [
+        ("wavefront_map", "WavefrontMap", {**one, "Sampling": sampling["wavefront_map"]}),
+        (
+            "fft_mtf",
+            "FftMtf",
+            {
+                **one,
+                "SampleSize": sampling["fft_pupil"],
+                "MaximumFrequency": sampling["mtf_max_per_mm"],
+            },
+        ),
+        fft_psf_analysis({**sampling, "fft_psf": sampling.get("fft_psf") or True}, one),
+    ]
+    return without_skipped(analyses, sampling)
+
+
 def list_plan(design_dir: Path, settings: dict[str, Any]) -> None:
     """Print what would be done, without Zemax."""
     print(f"{design_dir.name}: {settings['zmx']} -> {design_dir / OUTPUT_FOLDER}")
@@ -461,6 +514,9 @@ def list_plan(design_dir: Path, settings: dict[str, Any]) -> None:
             continue
         if name == QUICK_FOCUS:
             print("    Quick Focus (spot size radial, centroid): thickness, first-order numbers")
+            continue
+        if name in (EVALUATION_PLANE, EVALUATION_PLANE_WHOLE):
+            print_evaluation_plane_plan(name, settings)
             continue
         if name == SET_APODIZATION:
             print("    apodization set to", settings["as_exported"]["apodization"], end="")
