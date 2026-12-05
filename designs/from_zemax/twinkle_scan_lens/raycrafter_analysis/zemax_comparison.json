@@ -72,12 +72,12 @@
     "pupil_mapping_residual": 1.0724425649917705e-05,
     "pupil_density_spread": 1.00013986451566,
     "mtf_worst_difference": {
-     "tangential": 0.0021064051706109477,
-     "sagittal": 0.002112021989215729
+     "tangential": 0.0020651306047766993,
+     "sagittal": 0.002069030310707598
     },
     "all_wavelengths_mtf_worst_difference": {
-     "tangential": 0.0021064051706109477,
-     "sagittal": 0.002112021989215729
+     "tangential": 0.0020651306047766993,
+     "sagittal": 0.002069030310707598
     },
     "strehl": {
      "zemax": 0.812,
@@ -107,12 +107,12 @@
     "pupil_mapping_residual": 0.00016971195538742045,
     "pupil_density_spread": 1.0002906351989216,
     "mtf_worst_difference": {
-     "tangential": 0.002101294124949804,
-     "sagittal": 0.002175674393353255
+     "tangential": 0.002059060196655804,
+     "sagittal": 0.0021257671020250557
     },
     "all_wavelengths_mtf_worst_difference": {
-     "tangential": 0.002101294124949804,
-     "sagittal": 0.002175674393353255
+     "tangential": 0.002059060196655804,
+     "sagittal": 0.0021257671020250557
     },
     "strehl": {
      "zemax": 0.8,
@@ -136,12 +136,12 @@
     "pupil_mapping_residual": 0.0003431575210042018,
     "pupil_density_spread": 1.0006560159088904,
     "mtf_worst_difference": {
-     "tangential": 0.0018963703273786048,
-     "sagittal": 0.0022892312771208845
+     "tangential": 0.0018500700267564674,
+     "sagittal": 0.0022306171864674984
     },
     "all_wavelengths_mtf_worst_difference": {
-     "tangential": 0.0018963703273786048,
-     "sagittal": 0.0022892312771208845
+     "tangential": 0.0018500700267564674,
+     "sagittal": 0.0022306171864674984
     },
     "strehl": {
      "zemax": 0.765,
@@ -165,12 +165,12 @@
     "pupil_mapping_residual": 0.0005252068373543429,
     "pupil_density_spread": 1.001343361816692,
     "mtf_worst_difference": {
-     "tangential": 0.0019358650635225572,
-     "sagittal": 0.0027311006612609767
+     "tangential": 0.0018851797110337465,
+     "sagittal": 0.0026415227850816736
     },
     "all_wavelengths_mtf_worst_difference": {
-     "tangential": 0.0019358650635225572,
-     "sagittal": 0.0027311006612609767
+     "tangential": 0.0018851797110337465,
+     "sagittal": 0.0026415227850816736
     },
     "strehl": {
      "zemax": 0.699,
@@ -194,12 +194,12 @@
     "pupil_mapping_residual": 0.0007235208723076063,
     "pupil_density_spread": 1.0025649690803344,
     "mtf_worst_difference": {
-     "tangential": 0.0017779986568458583,
-     "sagittal": 0.0032856551121260846
+     "tangential": 0.0017261150182179552,
+     "sagittal": 0.003143003509459341
     },
     "all_wavelengths_mtf_worst_difference": {
-     "tangential": 0.0017779986568458583,
-     "sagittal": 0.0032856551121260846
+     "tangential": 0.0017261150182179552,
+     "sagittal": 0.003143003509459341
     },
     "strehl": {
      "zemax": 0.603,
@@ -526,12 +526,12 @@
     "pupil_mapping_residual": 1.0724425649917705e-05,
     "pupil_density_spread": 1.00013986451566,
     "mtf_worst_difference": {
-     "tangential": 0.0021064051958383234,
-     "sagittal": 0.002112022015242465
+     "tangential": 0.0020651306264061753,
+     "sagittal": 0.0020690303335065274
     },
     "all_wavelengths_mtf_worst_difference": {
-     "tangential": 0.0021064051958383234,
-     "sagittal": 0.002112022015242465
+     "tangential": 0.0020651306264061753,
+     "sagittal": 0.0020690303335065274
     },
     "strehl": {
      "zemax": 0.809,
@@ -561,12 +561,12 @@
     "pupil_mapping_residual": 0.00016971195538742045,
     "pupil_density_spread": 1.0002906351989216,
     "mtf_worst_difference": {
-     "tangential": 0.0022125007499552707,
-     "sagittal": 0.0019774475602269415
+     "tangential": 0.0021852446468908493,
+     "sagittal": 0.0019455834608274047
     },
     "all_wavelengths_mtf_worst_difference": {
-     "tangential": 0.0022125007499552707,
-     "sagittal": 0.0019774475602269415
+     "tangential": 0.0021852446468908493,
+     "sagittal": 0.0019455834608274047
     },
     "strehl": {
      "zemax": 0.836,
@@ -590,12 +590,12 @@
     "pupil_mapping_residual": 0.0003431575210042018,
     "pupil_density_spread": 1.0006560159088904,
     "mtf_worst_difference": {
-     "tangential": 0.003052341656396146,
-     "sagittal": 0.0015624250657715888
+     "tangential": 0.003025968585884317,
+     "sagittal": 0.0015417673231096773
     },
     "all_wavelengths_mtf_worst_difference": {
-     "tangential": 0.003052341656396146,
-     "sagittal": 0.0015624250657715888
+     "tangential": 0.003025968585884317,
+     "sagittal": 0.0015417673231096773
     },
     "strehl": {
      "zemax": 0.9,
@@ -619,12 +619,12 @@
     "pupil_mapping_residual": 0.0005252068373543429,
     "pupil_density_spread": 1.001343361816692,
     "mtf_worst_difference": {
-     "tangential": 0.005651842629418896,
-     "sagittal": 0.001366068757810479
+     "tangential": 0.005627805465646618,
+     "sagittal": 0.0013284129974207581
     },
     "all_wavelengths_mtf_worst_difference": {
-     "tangential": 0.005651842629418896,
-     "sagittal": 0.001366068757810479
+     "tangential": 0.005627805465646618,
+     "sagittal": 0.0013284129974207581
     },
     "strehl": {
      "zemax": 0.959,
@@ -648,12 +648,12 @@
     "pupil_mapping_residual": 0.0007235208723076063,
     "pupil_density_spread": 1.0025649690803344,
     "mtf_worst_difference": {
-     "tangential": 0.007927256304336439,
-     "sagittal": 0.0014346935750061962
+     "tangential": 0.007911239256431224,
+     "sagittal": 0.0013995380752440528
     },
     "all_wavelengths_mtf_worst_difference": {
-     "tangential": 0.007927256304336439,
-     "sagittal": 0.0014346935750061962
+     "tangential": 0.007911239256431224,
+     "sagittal": 0.0013995380752440528
     },
     "strehl": {
      "zemax": 0.911,

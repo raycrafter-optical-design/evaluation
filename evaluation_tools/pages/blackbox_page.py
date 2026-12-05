@@ -136,7 +136,9 @@ def ordered_body(design_dir: Path, body: str) -> str:
     """
     generic = re.compile(r'<section id="verdict-raycrafter">.*?</section>\n*', re.S)
     match = generic.search(body)
-    compared = match is not None and "Not compared" not in match[0]
+    # Compared where RayCrafter's comparison exists; the section's text cannot tell, as a row
+    # with no verdict is listed under a "Not compared" heading inside it.
+    compared = match is not None and (design_dir / RAYCRAFTER_COMPARISON).exists()
     if compared:
         body = layouts_html(design_dir) + body
         body = move_section_before(body, "verdict-raycrafter", "surrogate")

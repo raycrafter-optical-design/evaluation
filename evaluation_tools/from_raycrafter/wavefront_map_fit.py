@@ -27,6 +27,7 @@ from __future__ import annotations
 
 import math
 from dataclasses import replace
+from typing import Any
 
 import numpy as np
 from raycrafter import Bench
@@ -45,6 +46,11 @@ def raycrafter_map_rms_waves(bench: Bench, index: int) -> float:
     coordinates, RayCrafter's in entrance-pupil fractions; where the two differ by a scale along
     each axis (as on US005899585, where Zemax's lit pupil is 0.69 times as tall at 21.6 mm) a
     plane in either gives the same RMS.
+
+    Every point of the map weighs alike (``evenly_lit``), as in the RMS taken of Zemax's map,
+    whose points carry no amplitude: RayCrafter's own RMS weights an apodised beam by its
+    amplitude (raycrafter #244), which on LSM54-850-in-system at 14.5 deg is 1.954 waves
+    against 1.830 with every point alike, and Zemax's map 1.837 (review of #139).
     """
     state = evaluated_state(replace(bench.state(), selected_field_index=index))
     (wave,) = trace_wavefronts(state, [state.selected_field], MAP_PIXELS, edge_rays=True)
@@ -52,5 +58,14 @@ def raycrafter_map_rms_waves(bench: Bench, index: int) -> float:
         return math.nan
     if wave.is_collimated and not wave.has_image:  # as ``wavefront_map._referenced``
         wave = wave.against_plane_wave()
-    rms = replace(wave, tilt_in_pupil=True).rms_waves
+    rms = replace(evenly_lit(wave), tilt_in_pupil=True).rms_waves
     return float(rms) if np.isfinite(rms) else math.nan
+
+
+def evenly_lit(wave: Any) -> Any:
+    """RayCrafter's traced wave (``PupilWave``) with every ray, and every ray of its rim, at
+    the same amplitude: what a map whose points all count alike integrates."""
+    rim = wave.rim
+    if rim is not None:
+        rim = replace(rim, amplitude=np.ones_like(rim.amplitude))
+    return replace(wave, amplitude=np.ones_like(wave.amplitude), rim=rim)

@@ -50,8 +50,8 @@
     "pupil_mapping_residual": 0.00013784354738704776,
     "pupil_density_spread": 1.0017939814331467,
     "mtf_worst_difference": {
-     "tangential": 0.0013322821408217056,
-     "sagittal": 0.00133228214082165
+     "tangential": 0.0012961534785990159,
+     "sagittal": 0.0012961534785990159
     },
     "strehl": {
      "zemax": 0.998,
@@ -70,8 +70,8 @@
     "pupil_mapping_residual": 0.0007167569337521113,
     "pupil_density_spread": 1.0047019477604198,
     "mtf_worst_difference": {
-     "tangential": 0.0013271255741797439,
-     "sagittal": 0.0013201729315014399
+     "tangential": 0.0012930129280119829,
+     "sagittal": 0.0012833629030934435
     },
     "strehl": {
      "zemax": 0.964,
@@ -90,8 +90,8 @@
     "pupil_mapping_residual": 0.0010816968624078837,
     "pupil_density_spread": 1.0069666435153641,
     "mtf_worst_difference": {
-     "tangential": 0.0019063590784663131,
-     "sagittal": 0.001858676519683633
+     "tangential": 0.001874669304180121,
+     "sagittal": 0.0018204172650286288
     },
     "strehl": {
      "zemax": 0.886,
@@ -477,6 +477,7 @@
    }
   },
   "seidel_unavailable": "Seidel coefficients need real surfaces: this design has a black box",
+  "zemax_seidel_warning": "Surface 4 is an unsupported type and may invalidate the results.",
   "blocked_rays": [],
   "psf_sections": [
    {

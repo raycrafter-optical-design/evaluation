@@ -15,7 +15,8 @@ It writes ``raycrafter_analysis/zemax_comparison.json`` and its figures, and add
     canonical JSON (``surrogate_check``). A difference stops the run: the page would otherwise
     validate a different fit.
 ``own_fields.seidel_unavailable``
-    What RayCrafter's Seidel plot says for a box (a Fail row: Zemax gives a table).
+    What RayCrafter's Seidel plot says for a box, and ``zemax_seidel_warning`` Zemax's own
+    warning that the box may invalidate its table (then the row has no verdict).
 ``own_fields.blocked_rays``
     For each field where Zemax's apertures stop rays: how many of its pupil points each program
     stops, and how many only one does.
@@ -225,6 +226,9 @@ def compare(design_dir: Path) -> Path:
     system = comparison.system_of(design_dir)
     sweep = comparison.compare_fields(bench, design_dir, system)
     sweep["seidel_unavailable"] = seidel_message(bench)
+    seidel_path = zemax.reference_folder(design_dir) / system / "seidel.txt"
+    if seidel_path.exists():
+        sweep["zemax_seidel_warning"] = zemax.seidel_warning(seidel_path)
     sweep["blocked_rays"] = blocked_ray_counts(bench, design_dir, sweep)
     results[system] = sweep
     results["figs"] = comparison.overlay_figures(bench, design_dir, output, system)

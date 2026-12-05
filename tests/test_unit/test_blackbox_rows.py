@@ -144,8 +144,13 @@ def test_a_black_box_page_shows_the_layouts_then_raycrafter_then_optiland(tmp_pa
     layouts = blackbox_page.layouts_html(tmp_path)
     assert layouts.index("cross_section.png") < layouts.index("raycrafter_analysis/figs/layout.png")
 
-    # Once RayCrafter is compared, its own section moves up, above Optiland's
-    compared = body.replace(shared_note, '<section id="verdict-raycrafter"><h2>R</h2></section>\n')
+    # Once RayCrafter is compared, its own section moves up, above Optiland's, even with a row
+    # listed under "Not compared" in it (review of #139)
+    (tmp_path / "raycrafter_analysis" / "zemax_comparison.json").write_text("{}")
+    compared = body.replace(
+        shared_note,
+        '<section id="verdict-raycrafter"><h2>R</h2><strong>Not compared</strong></section>\n',
+    )
     order = re.findall(r'<section id="([\w-]+)"', blackbox_page.ordered_body(tmp_path, compared))
     assert order == ["layouts", "verdict-raycrafter", "surrogate", "verdict-optiland"]
 

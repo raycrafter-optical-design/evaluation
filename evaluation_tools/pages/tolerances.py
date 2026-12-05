@@ -302,6 +302,15 @@ SURROGATE = {
     "SURFACE_POSITION": Tolerance(
         1e-6, 1e-3, "mm", "The surrogate's planes are placed from Zemax's surfaces: rounding."
     ),
+    # Review of #139: the shared limit is rounding, as paraxial numbers have no sampling error;
+    # a surrogate's come from the linear terms of its fit (raycrafter's 2x2 matrix of the box).
+    "FIRST_ORDER": Tolerance(
+        1e-3,
+        0.1,
+        "%",
+        "A surrogate's focal length comes from its fit: a direction error of 1e-6 (the limit "
+        "above) at 5 mm from the axis of a 50 mm lens moves it by 1e-3 %.",
+    ),
     "WAVES": Tolerance(
         1e-2,
         2e-2,

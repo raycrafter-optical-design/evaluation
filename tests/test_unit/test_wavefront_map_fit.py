@@ -1,6 +1,7 @@
 """RayCrafter's wavefront map is fitted as Zemax's is (raycrafter #243, Rob's decision of
 2026-12-04): a plane in pupil coordinates taken out of both maps."""
 
+from dataclasses import dataclass
 from pathlib import Path
 from types import SimpleNamespace
 
@@ -57,6 +58,8 @@ def test_raycrafters_map_is_traced_as_its_window_does_with_edge_rays(monkeypatch
         has_image=True,
         rms_waves=0.05,
         tilt_in_pupil=False,
+        amplitude=np.ones(3),
+        rim=None,
     )
     asked = with_traced(monkeypatch, wave)
     bench = SimpleNamespace(state=lambda: SimpleNamespace(selected_field="light"))
@@ -65,6 +68,26 @@ def test_raycrafters_map_is_traced_as_its_window_does_with_edge_rays(monkeypatch
 
     assert (asked.samples, asked.edge_rays) == (MAP_PIXELS, True)
     assert ours == 0.05
+
+
+@dataclass
+class Lit:
+    """The two things ``evenly_lit`` changes on a wave, and its rim."""
+
+    amplitude: np.ndarray
+    rim: "Lit | None" = None
+
+
+def test_every_point_of_raycrafters_map_weighs_alike_as_zemaxs():
+    # A Gaussian beam's amplitudes (raycrafter #244) are set to one, the rim's too, as in the
+    # RMS of Zemax's Wavefront Map (review of #139).
+    wave = Lit(np.array([1.0, 0.6, 0.37]), rim=Lit(np.array([0.37, 0.37])))
+
+    even = wavefront_map_fit.evenly_lit(wave)
+
+    assert even.amplitude.tolist() == [1.0, 1.0, 1.0]
+    assert even.rim.amplitude.tolist() == [1.0, 1.0]
+    assert wave.amplitude[1] == 0.6  # the traced wave itself is left as it was
 
 
 def test_no_map_is_nan(monkeypatch):

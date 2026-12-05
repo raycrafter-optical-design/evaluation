@@ -52,8 +52,8 @@
     "pupil_mapping_residual": 2.0794767508222952e-05,
     "pupil_density_spread": 1.0002792331444668,
     "mtf_worst_difference": {
-     "tangential": 0.0013049162732376163,
-     "sagittal": 0.0013049162732375885
+     "tangential": 0.0012770326232912632,
+     "sagittal": 0.0012770326232912632
     },
     "strehl": {
      "zemax": 0.997,
@@ -77,8 +77,8 @@
     "pupil_mapping_residual": 0.0004945570594881238,
     "pupil_density_spread": 1.003368070547013,
     "mtf_worst_difference": {
-     "tangential": 0.0014101399900821598,
-     "sagittal": 0.0011453580564458263
+     "tangential": 0.001371442713471338,
+     "sagittal": 0.0011208732063998014
     },
     "strehl": {
      "zemax": 0.986,
@@ -102,8 +102,8 @@
     "pupil_mapping_residual": 0.0007312728904394575,
     "pupil_density_spread": 1.0029399830720818,
     "mtf_worst_difference": {
-     "tangential": 0.0014810651156024757,
-     "sagittal": 0.0014041292056253818
+     "tangential": 0.0014632660122178287,
+     "sagittal": 0.001378448857825676
     },
     "strehl": {
      "zemax": 0.896,
@@ -127,8 +127,8 @@
     "pupil_mapping_residual": 0.004058130359829665,
     "pupil_density_spread": 1.0192410001654002,
     "mtf_worst_difference": {
-     "tangential": 0.0010791675600776082,
-     "sagittal": 0.0016875519113978554
+     "tangential": 0.0010488718483437978,
+     "sagittal": 0.0016617779929247734
     },
     "strehl": {
      "zemax": 0.898,
@@ -717,6 +717,7 @@
    }
   },
   "seidel_unavailable": "Seidel coefficients need real surfaces: this design has a black box",
+  "zemax_seidel_warning": "Surface 2 is an unsupported type and may invalidate the results.",
   "blocked_rays": [],
   "psf_sections": [
    {

@@ -195,11 +195,27 @@ def raycrafter_refusal_rows(sweep: dict) -> list[dict]:
         rows.append(failed("Wavefront, PSF and Strehl", "none", sweep["wavefront_unavailable"]))
     if "field_curvature_unavailable" in sweep:
         rows.append(failed("Field curvature", "none", sweep["field_curvature_unavailable"]))
-    if sweep.get(
-        "seidel_unavailable"
-    ):  # a black box: Zemax prints a table, RayCrafter says why not
-        rows.append(failed("Seidel coefficients", "none", sweep["seidel_unavailable"]))
+    if sweep.get("seidel_unavailable"):  # a black box: RayCrafter says why not
+        rows.append(
+            seidel_refusal_row(sweep["seidel_unavailable"], sweep.get("zemax_seidel_warning"))
+        )
     return rows
+
+
+def seidel_refusal_row(message: str, zemax_warning: str | None) -> dict:
+    """RayCrafter's refusal of Seidel sums: a Fail, unless Zemax's own table warns that a
+    surface it cannot handle may invalidate it. Then there is nothing to compare with, and the
+    row has no verdict (review of #139: on a black box Zemax's table gives the box astigmatism
+    and nothing else). RayCrafter's Seidel sums are not scored on any other page."""
+    if not zemax_warning:
+        return failed("Seidel coefficients", "none", message)
+    return {
+        "label": "Seidel coefficients",
+        "difference": "not comparable",
+        "tolerance": "",
+        "note": f"RayCrafter: {message}. Zemax's own table warns: {zemax_warning}",
+        "result": None,
+    }
 
 
 def wavefront_map_rows(sweep: dict) -> list[dict]:
