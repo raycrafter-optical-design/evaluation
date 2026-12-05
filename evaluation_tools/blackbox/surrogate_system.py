@@ -1,0 +1,162 @@
+"""A black-box design's Zemax system rebuilt in Optiland, with the surrogate for the box (#33).
+
+Zemax's own run of the design (``Zemax_reference_output/<system>/``) says where every surface is
+(``surfaces.csv``), and the aperture, fields and wavelengths (``system.json``). This module builds
+the same system in Optiland, surface for surface, with the surrogate (``surrogates/<lens>.json``)
+on the black-box surface, so that ``from_zemax/compare_optiland.py`` can compare it with Zemax
+exactly as it compares a lens it can read.
+
+Every surface is flat and in air, as in the vendors' files: only the box bends light. The surfaces
+between the box and the output plane do not exist in Optiland's sense (``optiland_import``); in
+Zemax the box surface's own ray data are also from inside the lens.
+
+Surrogates are not committed (they are fitted to vendor data): they are read from the git-ignored
+``blackbox_files/surrogates_range/`` unless another folder is given.
+"""
+
+from __future__ import annotations
+
+import csv
+import json
+from pathlib import Path
+from typing import Any
+
+import numpy as np
+from optiland.apodization import GaussianApodization
+from optiland.optic import Optic
+
+from evaluation_tools.blackbox import surrogate_file
+from evaluation_tools.blackbox.optiland_import import BlackBoxInteraction
+from evaluation_tools.from_zemax import zemax_reference
+
+REPO_ROOT = Path(__file__).resolve().parents[2]
+SURROGATES = REPO_ROOT / "blackbox_files" / "surrogates_range"
+BLACK_BOX = "Black Box Lens"
+GEOMETRY_TOLERANCE_MM = 1e-6  # the surrogate's planes against Zemax's surfaces
+
+
+def surrogate_path(design_dir: Path, folder: Path = SURROGATES) -> Path:
+    """The surrogate of a black-box design: ``<folder>/<design name>.json``."""
+    path = folder / f"{design_dir.name}.json"
+    if not path.exists():
+        raise SystemExit(
+            f"{path} is missing. Surrogates are fitted from samples on the Zemax PC "
+            "(evaluation_tools/blackbox/fit_blackbox.py) and are not in git."
+        )
+    return path
+
+
+def surface_positions_mm(folder: Path) -> dict[int, float]:
+    """Each surface's global z (mm) in Zemax's run, from the first field of ``surfaces.csv``."""
+    with (folder / "surfaces.csv").open(encoding="utf-8") as handle:
+        rows = list(csv.DictReader(handle))
+    first = rows[0]["field"]
+    positions = {
+        int(row["surface"]): float(row["global_z_mm"]) for row in rows if row["field"] == first
+    }
+    if any(abs(float(row["global_x_mm"])) + abs(float(row["global_y_mm"])) > 0 for row in rows):
+        raise ValueError("a surface is off the axis: only straight systems are rebuilt")
+    return positions
+
+
+def build_like_zemax(surrogate: surrogate_file.Surrogate, folder: Path) -> Optic:
+    """The system of one Zemax run folder in Optiland, with ``surrogate`` for its black box.
+
+    Parameters
+    ----------
+    surrogate : Surrogate
+        The fitted black box (``surrogate_file.read``).
+    folder : pathlib.Path
+        A system folder of ``Zemax_reference_output/`` (``own_fields``).
+
+    Returns
+    -------
+    optiland.optic.Optic
+        Surface ``i`` is Zemax's surface ``i``.
+
+    Raises
+    ------
+    ValueError
+        If the system has no black box, more than one, or its surfaces are not where the
+        surrogate was sampled (the input plane on the stop, the output plane after the box).
+    """
+    description = json.loads((folder / "system.json").read_text(encoding="utf-8"))
+    surfaces = zemax_reference.traced_surfaces(description)
+    boxes = [row["surface"] for row in surfaces if row["type"] == BLACK_BOX]
+    if len(boxes) != 1:
+        raise ValueError(f"expected one black box surface, found {boxes}")
+    box = boxes[0]
+    z = surface_positions_mm(folder)
+    numbers = [row["surface"] for row in surfaces]
+
+    # The surrogate's input plane is surface 1 of the file it was sampled from (the stop), and
+    # its output plane is the surface after the box.
+    input_z = z[1]
+    expected = {
+        "output plane": (z[box + 1] - input_z, surrogate.output_plane_z_mm),
+        "image": (z[numbers[-1]] - input_z, surrogate.image_z_mm),
+    }
+    for name, (zemax_mm, surrogate_mm) in expected.items():
+        if abs(zemax_mm - surrogate_mm) > GEOMETRY_TOLERANCE_MM:
+            raise ValueError(
+                f"the {name} is at {zemax_mm} mm in Zemax, {surrogate_mm} mm in the fit"
+            )
+
+    optic = Optic()
+    optic.surfaces.add(index=0, thickness=np.inf)
+    for index, number in enumerate(numbers[1:], start=1):
+        row = surfaces[index]
+        following = numbers[index + 1] if index + 1 < len(numbers) else None
+        thickness = z[following] - z[number] if following is not None else 0.0
+        optic.surfaces.add(index=index, thickness=thickness, is_stop=bool(row["is_stop"]))
+        if number == box:
+            surface = optic.surfaces[index]
+            surface.interaction_model = BlackBoxInteraction(
+                surface, surrogate, input_offset_mm=z[box] - input_z
+            )
+            surface.comment = f"black box surrogate: {surrogate.name}"
+
+    if description["aperture_type"] != "EntrancePupilDiameter":
+        raise ValueError(f"aperture type {description['aperture_type']} is not rebuilt")
+    optic.set_aperture("EPD", float(description["aperture_value"]))
+    if description["field_type"] != "Angle":
+        raise ValueError(f"field type {description['field_type']} is not rebuilt")
+    optic.fields.set_type("angle")
+    for field in description["fields"]:
+        optic.fields.add(x=float(field["x"]), y=float(field["y"]))
+    for entry in description["wavelengths_um"]:
+        optic.wavelengths.add(float(entry["wavelength"]), is_primary=bool(entry["primary"]))
+    set_apodization(optic, description["apodization"], float(description["apodization_factor"]))
+    return optic
+
+
+def gaussian_sigma(factor: float) -> float:
+    """Optiland's Gaussian ``sigma`` for Zemax's Gaussian apodization factor ``G``.
+
+    Zemax: amplitude ``exp(-G r**2)`` over the normalised pupil radius ``r``, so intensity
+    ``exp(-2 G r**2)`` (G = 1 puts the 1/e**2 intensity at the rim). Optiland: intensity
+    ``exp(-r**2 / (2 sigma**2))``. Equal when ``sigma = 1 / (2 sqrt(G))``.
+    """
+    if factor <= 0:
+        raise ValueError(f"a Gaussian apodization factor must be positive, not {factor}")
+    return 1.0 / (2.0 * np.sqrt(factor))
+
+
+def set_apodization(optic: Optic, kind: str, factor: float) -> None:
+    """Give ``optic`` Zemax's apodization (``system.json``): uniform or Gaussian."""
+    if kind == "Uniform":
+        return
+    if kind != "Gaussian":
+        raise ValueError(f"apodization {kind} is not rebuilt")
+    optic.updater.set_apodization(GaussianApodization(sigma=gaussian_sigma(factor)))
+
+
+def loader(surrogates: Path = SURROGATES) -> Any:
+    """A system loader for ``compare_optiland.main``: ``(design_dir, system) -> Optic``."""
+
+    def load(design_dir: Path, system: str) -> Optic:
+        surrogate = surrogate_file.read(surrogate_path(design_dir, surrogates))
+        folder = zemax_reference.reference_folder(design_dir) / system
+        return build_like_zemax(surrogate, folder)
+
+    return load

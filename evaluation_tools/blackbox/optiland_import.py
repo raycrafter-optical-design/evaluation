@@ -1,11 +1,14 @@
 """Put a black box surrogate into a pure Optiland system (evaluation #32).
 
-The lens is one Optiland surface: a flat plane at the surrogate's input plane whose
-*interaction model* is the surrogate. It hands on the emerging ray **referred back to its own
-plane** (the point from which a straight line gives the ray on the output plane), with the optical
-path reduced to match, so that Optiland's ordinary propagation to the next surface, an output
-plane in air, arrives at the right point with the right path. Paraxial rays are treated the same
-way, with the fit's on-axis matrix. No part of Optiland is patched.
+The lens is one Optiland surface: a flat plane whose *interaction model* is the surrogate. The
+plane is the surrogate's input plane, or a plane in air between it and the lens front (where
+Zemax puts its black-box surface): a ray arriving there is first followed back in a straight line
+to the input plane. The surface hands on the emerging ray **referred back to its own plane** (the
+point from which a straight line gives the ray on the output plane), with the optical path
+reduced to match, so that Optiland's ordinary propagation to the next surface, an output plane in
+air, arrives at the right point with the right path. Rays on the surfaces between this one and
+the output plane are therefore not where Zemax has them: they are inside the lens. Paraxial rays
+are treated the same way, with the fit's on-axis matrix. No part of Optiland is patched.
 
 Limits: the lens can only be traced forwards, and only at the surrogate's own wavelengths.
 """
@@ -27,17 +30,24 @@ class BlackBoxInteraction(BaseInteractionModel):
     nothing, becomes NaN.
     """
 
-    def __init__(self, parent_surface, surrogate: Surrogate) -> None:
+    def __init__(self, parent_surface, surrogate: Surrogate, input_offset_mm: float = 0.0) -> None:
+        """``input_offset_mm``: how far this surface is behind the input plane, in air (mm)."""
         super().__init__(parent_surface=parent_surface, is_reflective=False)
         self.surrogate = surrogate
+        self.input_offset_mm = float(input_offset_mm)
 
     def interact_real_rays(self, rays):
         """Replace each ray by the emerging one, referred to this surface's plane."""
-        length = self.surrogate.output_plane_z_mm
-        incoming = np.column_stack([rays.x, rays.y, rays.L, rays.M]).astype(float)
-        wavelengths = np.broadcast_to(np.asarray(rays.w, dtype=float), len(incoming))
+        offset = self.input_offset_mm
+        length = self.surrogate.output_plane_z_mm - offset  # from this plane to the output plane
         if np.any(np.asarray(rays.N)[np.isfinite(rays.N)] <= 0):
             raise ValueError("a black box surrogate can only be traced forwards")
+        # back, in a straight line in air, to the input plane, where the surrogate takes rays
+        back_x = np.asarray(rays.x) - offset * np.asarray(rays.L) / np.asarray(rays.N)
+        back_y = np.asarray(rays.y) - offset * np.asarray(rays.M) / np.asarray(rays.N)
+        rays.opd = rays.opd - offset / np.asarray(rays.N)
+        incoming = np.column_stack([back_x, back_y, rays.L, rays.M]).astype(float)
+        wavelengths = np.broadcast_to(np.asarray(rays.w, dtype=float), len(incoming))
         out = np.full_like(incoming, np.nan)
         path = np.full(len(incoming), np.nan)
         blocked = np.ones(len(incoming), bool)
@@ -59,8 +69,9 @@ class BlackBoxInteraction(BaseInteractionModel):
         """The fit's on-axis matrix, referred to this surface's plane in the same way."""
         um = float(np.ravel(rays.w)[0]) if np.size(rays.w) else rays.w
         (a, b), (c, d) = self.surrogate.at(um).transfer.paraxial_matrix()
-        length = self.surrogate.output_plane_z_mm
-        height, slope = rays.y, rays.u
+        offset = self.input_offset_mm
+        length = self.surrogate.output_plane_z_mm - offset
+        height, slope = rays.y - offset * rays.u, rays.u
         rays.u = c * height + d * slope
         rays.y = a * height + b * slope - length * rays.u
         return rays

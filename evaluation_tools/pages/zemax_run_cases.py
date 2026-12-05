@@ -52,6 +52,42 @@ def with_notes(rows: list[dict], notes: dict[str, str]) -> list[dict]:
     ]
 
 
+def grid_distortion_note(field_systems: list[dict]) -> str:
+    """Why Optiland's grid distortion differs from Zemax's, where its f-tan curve need not.
+
+    Issue 24 (global axes read after a fold) explains it only where the light meets a mirror. A
+    comparison written before ``folded`` was recorded is taken to be folded, as before.
+    """
+    if any(system.get("folded", True) for system in field_systems):
+        return "After a fold, x is read in global axes (issue 24)"
+    return (
+        "No fold here, so not issue 24. Optiland's f-tan distortion of the same rays is the row "
+        "above; the cause of this difference is not located"
+    )
+
+
+def vendor_file_rows(results: dict) -> list[dict]:
+    """A failing row for each vendor lens file Optiland refuses: a black-box lens's file as
+    authored, which the rest of the table replaces by a surrogate (``blackbox/compare_zemax.py``).
+    """
+    rows = []
+    for record in results.get("vendor_files", []):
+        label = "Import of the vendor's file as authored"
+        if not record["in_archive"]:
+            label += f" ({record['file']}, the vendor's loose download)"
+        if "refused" in record:
+            note = (
+                f"{record['refused']}. Optiland has no black-box surface, so every row below is "
+                "of the surrogate, not of this file"
+            )
+            rows.append(failed(label, "refused", note))
+        else:
+            rows.append(
+                failed(label, "loaded", "Loaded without the box it cannot trace: not compared")
+            )
+    return rows
+
+
 def refused_wavefront_rows(field_systems: list[dict]) -> list[dict]:
     """A failing row where Optiland's default wavefront reference refuses a system."""
     refused = [s for s in field_systems if "wavefront_default_refused" in s]

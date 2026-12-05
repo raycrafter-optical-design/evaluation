@@ -10,6 +10,9 @@ The rows of ``comparison.json`` (the older, per-design tables) carry their own t
 
 from __future__ import annotations
 
+import contextlib
+import sys
+from collections.abc import Iterator
 from dataclasses import dataclass
 
 
@@ -272,3 +275,76 @@ PUPIL_AT_IMAGE_MM = 1e-3
 # Where Zemax's RMS spot operand and Zemax's own rays differ by more than this share, the operand
 # is not used to score a tool: both numbers are Zemax's, so neither can be the reference.
 ZEMAX_SELF_AGREEMENT = 0.1
+
+
+# ------------------------------------------------ surrogates of black-box lenses ---
+# Evaluation #33 (Rob's issue, 2026-12): a surrogate fitted to rays through a vendor's black box
+# is not the same lens read from the same file, so rounding-level limits do not apply. #33 asks
+# for ray metrics within 1e-4 mm and, for wave metrics, Strehl within 0.02 and RMS wavefront within
+# 10 % or 0.01 waves (the M1 tolerances). The rows of a black-box page (``pages/blackbox_page.py``)
+# use these in place of the shared ones while they are built (``overridden``); the other
+# quantities keep the shared limits. Reviewed with the pull request that added them.
+SURROGATE = {
+    "RAY_POSITION": Tolerance(
+        1e-4,
+        1e-3,
+        "mm",
+        "Evaluation #33: a surrogate must place rays within 0.1 µm of Zemax's; 1 µm is still "
+        "below a pixel.",
+    ),
+    "RAY_DIRECTION": Tolerance(
+        1e-6,
+        1e-5,
+        "",
+        "Direction cosines: an error of 1e-6 moves a ray by 0.1 µm over 100 mm, the ray limit "
+        "of evaluation #33.",
+    ),
+    "SURFACE_POSITION": Tolerance(
+        1e-6, 1e-3, "mm", "The surrogate's planes are placed from Zemax's surfaces: rounding."
+    ),
+    "WAVES": Tolerance(
+        1e-2,
+        2e-2,
+        "waves",
+        "Evaluation #33: wave metrics within 0.01 waves; 0.02 is the per-ray limit used elsewhere.",
+    ),
+    "RMS_WAVEFRONT": Tolerance(
+        1e-2,
+        2e-2,
+        "waves",
+        "Evaluation #33: within 0.01 waves (or 10 % of Zemax's value, where larger, before it "
+        "fails).",
+        fail_fraction=0.1,
+    ),
+    "STREHL": Tolerance(
+        2e-2,
+        5e-2,
+        "",
+        "Evaluation #33: within 0.02 of Zemax's Huygens Strehl ratio.",
+    ),
+    "RMS_SPOT": Tolerance(
+        0.1,
+        2,
+        "%",
+        "As the shared RMS spot limit, with a floor of 0.1 µm, the ray limit of evaluation #33.",
+        floor=1e-4,
+    ),
+}
+
+
+@contextlib.contextmanager
+def overridden(replacements: dict[str, Tolerance]) -> Iterator[None]:
+    """Use ``replacements`` (name: tolerance) in place of this module's tolerances for a while.
+
+    The row builders read ``tolerances.NAME`` when they run, so rows built inside the ``with``
+    block use the replacements, and every other page keeps the shared ones.
+    """
+    module = sys.modules[__name__]
+    saved = {name: getattr(module, name) for name in replacements}
+    try:
+        for name, tolerance in replacements.items():
+            setattr(module, name, tolerance)
+        yield
+    finally:
+        for name, tolerance in saved.items():
+            setattr(module, name, tolerance)

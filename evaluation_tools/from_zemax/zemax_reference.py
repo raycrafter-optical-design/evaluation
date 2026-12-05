@@ -56,6 +56,20 @@ def traced_surfaces(description: dict) -> list[dict]:
     ]
 
 
+def apodization_intensity(description: dict, px: np.ndarray, py: np.ndarray) -> np.ndarray:
+    """The intensity Zemax's apodization (``system.json``) gives each normalised pupil point.
+
+    Gaussian with factor ``G``: amplitude ``exp(-G r**2)``, so intensity ``exp(-2 G r**2)``. It
+    is what Zemax's RMS spot operand weights each ray by (``RSCE``; checked against its own rays
+    on the black-box lenses and SMOD4.5, 2026-12-05). Uniform, or a run that did not record the
+    factor: 1 everywhere.
+    """
+    factor = description.get("apodization_factor") or 0.0
+    if description.get("apodization") != "Gaussian" or factor <= 0:
+        return np.ones_like(np.asarray(px, dtype=float))
+    return np.exp(-2.0 * float(factor) * (np.asarray(px) ** 2 + np.asarray(py) ** 2))
+
+
 def rays_by(path: Path, key: str) -> dict[float, dict[str, np.ndarray]]:
     """The rays of a ``rays_at_image.csv``, for each value of ``key``.
 

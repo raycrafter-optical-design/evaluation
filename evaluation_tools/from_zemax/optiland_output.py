@@ -25,10 +25,14 @@ ZMX_SOURCE = Path()
 plt.rcParams.update({"figure.dpi": 110, "savefig.dpi": 130, "font.size": 10})
 
 
-def configure(design_dir: Path) -> None:
-    """Point the module at ``design_dir``: its single .ZMX in, ``optiland_analysis/`` out."""
+def configure(design_dir: Path, has_zmx: bool = True) -> None:
+    """Point the module at ``design_dir``: its single .ZMX in, ``optiland_analysis/`` out.
+
+    A design whose Optiland system is built another way (a black-box lens, whose lens file is a
+    vendor's) has no .ZMX of its own: ``has_zmx=False`` leaves ``ZMX_SOURCE`` empty.
+    """
     global OUT, FIGS, ZMX_SOURCE
-    ZMX_SOURCE = single_file(design_dir, ".zmx")
+    ZMX_SOURCE = single_file(design_dir, ".zmx") if has_zmx else Path()
     OUT = design_dir / "optiland_analysis"
     FIGS = OUT / "figs"
 
