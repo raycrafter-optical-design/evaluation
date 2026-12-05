@@ -33,8 +33,8 @@ would mean that Zemax takes f as the distance to the focus in the medium.
   `field_+0_deg/huygens_psf.txt`. MTF: `field_+0_deg/fft_mtf.txt`.
 - Glass indices against wavelength, where asked for: `as_exported/glass_indices.csv`.
 
-Water is on surface 2: n_d 1.3334, V_d 55.76. Quick Focus: `as_exported_quick_focus/quick_focus.json`.
+Water is on surface 2: model glass n_d 1.33340, V_d 55.85, dPgF -0.0399 (fitted to RayCrafter's index, raycrafter #241). Quick Focus: `as_exported_quick_focus/quick_focus.json`.
 
 The export says it cannot hold the exact dispersion of a model glass (`export_leaves_out` in
-`design.json`): Zemax estimates it from n_d and V_d, which near 550 nm should be well inside the
+`design.json`): Zemax estimates it from n_d, V_d and dPgF, fitted so that Zemax's index at the design's wavelength is RayCrafter's (to about 1e-8), and which near 550 nm should be well inside the
 limits.

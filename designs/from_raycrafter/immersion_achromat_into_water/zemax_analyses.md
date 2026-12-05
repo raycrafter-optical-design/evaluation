@@ -30,8 +30,8 @@ MTF is tangential. Pass: Strehl within 0.01, MTF within 0.02, RMS spot radius wi
   `field_+0_deg/huygens_psf.txt`. MTF: `field_+0_deg/fft_mtf.txt`.
 - Glass indices against wavelength, where asked for: `as_exported/glass_indices.csv`.
 
-Water is on surface 4: n_d 1.3334, V_d 55.76.
+Water is on surface 4: model glass n_d 1.33340, V_d 55.85, dPgF -0.0399 (fitted to RayCrafter's index, raycrafter #241).
 
 The export says it cannot hold the exact dispersion of a model glass (`export_leaves_out` in
-`design.json`): Zemax estimates it from n_d and V_d, which near 550 nm should be well inside the
+`design.json`): Zemax estimates it from n_d, V_d and dPgF, fitted so that Zemax's index at the design's wavelength is RayCrafter's (to about 1e-8), and which near 550 nm should be well inside the
 limits.
