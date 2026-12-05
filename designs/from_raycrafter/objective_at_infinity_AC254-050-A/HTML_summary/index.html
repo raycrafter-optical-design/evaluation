@@ -32,7 +32,7 @@
   <h1>AC254-050-A as an objective at infinity: RayCrafter (dev) against Zemax</h1>
   <p class="lede">A Thorlabs AC254-050-A turned to work as an objective, exported by RayCrafter and traced by Zemax. Every ray gets through in both programs and agrees ray by ray to 4.06e-07 mm in position and 6.65e-10 in slope at every field (Match). The export writes ray aiming, so Zemax fills the stop as RayCrafter does (raycrafter #204).</p><details class="more"><summary>More detail</summary>A Thorlabs AC254-050-A turned to work as an objective, exported by RayCrafter and traced by Zemax. Since RayCrafter d5d3377 the export writes ray aiming (<a href="https://github.com/raycrafter-optical-design/raycrafter/issues/204">raycrafter #204</a>), so Zemax fills the stop as RayCrafter does: every ray gets through in both programs, where Zemax stopped 18 % of its rays before. Ray by ray the two now agree to 4.06e-07 mm in position and 6.65e-10 in slope at every field (Match). RayCrafter aims its outermost rays 1e-7 of the stop's radius inside the rim so that none is blocked there (<a href="https://github.com/raycrafter-optical-design/raycrafter/issues/239">raycrafter #239</a>; it was 2e-5, 0.08 µm at this stop's 4 mm radius, which was the whole of the earlier Partial).</details>
   <div class="meta">
-    <span>RayCrafter dev <b>2109e068</b></span>
+    <span>RayCrafter dev <b>f3d17b8d</b></span>
     <span>Zemax <b>24.1.3</b></span>
     <span>λ <b>0.555 µm</b></span>
     <span>Zemax run <b>2026-12-03</b></span>
@@ -57,7 +57,7 @@
 <section id="verdict">
   <h2>RayCrafter against Zemax</h2>
   <div class="callout warn"><strong class="h">This is RayCrafter's development branch</strong>
-  <p>RayCrafter at commit <a href="https://github.com/raycrafter-optical-design/raycrafter/commit/2109e068d24f116c99bbb141170997ed586b2154">2109e068</a> of
+  <p>RayCrafter at commit <a href="https://github.com/raycrafter-optical-design/raycrafter/commit/f3d17b8dd69197250560bda4eedfb339083f8d8d">f3d17b8d</a> of
   <code>dev</code>, not the release on PyPI. The <code>.zmx</code> was exported at
   <a href="https://github.com/raycrafter-optical-design/raycrafter/commit/d5d3377b40443593cb14b1a34265eae860570e5e">d5d3377b</a>.</p></div>
   <p>RayCrafter opens the project itself; Zemax (OpticStudio
