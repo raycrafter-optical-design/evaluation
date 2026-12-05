@@ -120,6 +120,7 @@ evaluation_tools/
     overlays.py              units and axis limits of Zemax's points on RayCrafter's plots
     wavefront_map_fit.py     RayCrafter's own wavefront map fitted (piston and tilt over the pupil) as Zemax's
                              Wavefront Map is, for the rows that compare the two (raycrafter #243)
+    wavefront_map_nodes.py   RayCrafter traced at the nodes of a coarse Zemax Wavefront Map, compared node by node (raycrafter #235)
   pages/                   comparison.py (verdicts from tolerances), zemax_run.py (verdict rows
                            against our own Zemax run), zemax_run_cases.py (rows only some
                            designs have), zemax_run_page.py (those rows as tables, with the

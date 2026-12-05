@@ -217,11 +217,12 @@ def node_by_node_row(coarse: list[dict], unit: str, declined: str) -> dict:
     converged = ", ".join(f"{pair['raycrafter']:.4g}" for pair in pairs)
     step = ", ".join(f"{node['median_step_waves']:.3g}" for node in nodes)
     spacing = ", ".join(f"{node['x_spacing']:.4f}" for node in nodes)
+    wavefront = [pair["zemax"] for pair in pairs]
     summary = (
-        "RayCrafter's wavefront traced at the nodes of Zemax's 64 x 64 Wavefront Map, the RMS "
-        "of the node-by-node difference after the same piston and tilt, at "
-        f"{_fields_text(coarse, unit)}: {', '.join(f'{value:.2g}' for value in differences)} "
-        f"waves, worst node {worst:.2g}, from wavefronts of {zemax_rms} waves rms. "
+        "RayCrafter traced at the nodes of Zemax's 64 x 64 Wavefront Map, the RMS of the "
+        f"difference after the same piston and tilt: {min(differences):.2g} to "
+        f"{max(differences):.2g} waves over {_fields_text(coarse, unit)}, worst node "
+        f"{worst:.2g}, of wavefronts of {min(wavefront):.3g} to {max(wavefront):.3g} waves rms. "
         "The map steps by more than half a wave between nodes, so its own RMS is aliased "
         "(raycrafter #235)"
     )
