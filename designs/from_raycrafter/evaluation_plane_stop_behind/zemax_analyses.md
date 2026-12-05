@@ -2,7 +2,7 @@
 
 What Zemax is asked for and why. The settings are in `zemax_analyses.json`. A person runs
 `evaluation_tools/from_zemax/make_zemax_reference.py` (`RUN_ZEMAX.md` beside it), which writes
-`Zemax_reference_output/`. Not run yet.
+`Zemax_reference_output/`. Run 8 (2026-12-05).
 
 ## The design
 
@@ -37,7 +37,9 @@ from the rays. Zemax's field curvature, distortion, Spot Diagram, fans and Huyge
 Whether the wavefront and FFT PSF at a surface in front of the stop are meaningful to Zemax (where
 it centres its reference sphere at a surface that is not the image is not documented; 4f_scan_system
 checks it). If its RMS wavefront at the plane is far from RayCrafter's, check the Wavefront Map's
-reference first. The stop behind the plane shows most in the MTF: aimed as a cut-off design would
+reference first. Run 8: Zemax's map at the plane leaves out the defocus to the paraxial focus
+(on axis 0.0044 waves, while its own rays there give 0.0295 and RayCrafter 0.0294), so the
+wavefront, Strehl and MTF rows at the plane are not scored (see 4f_scan_system). The stop behind the plane shows most in the MTF: aimed as a cut-off design would
 be (the 8 mm beam), the cone at the plane is two thirds as wide as the stopped one, and so is its MTF cutoff.
 
 ## Tolerances

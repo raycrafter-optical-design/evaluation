@@ -6,6 +6,10 @@ makes them (``from_raycrafter/evaluation_plane_comparison.py``): its image moved
 has the rows of the image-plane comparison, with the label said to be at the plane, and the same
 tolerances. Until Zemax has been run with the plane's settings each system has one row that says
 so, with no verdict.
+
+The whole system's wavefront, Strehl ratio and MTF are shown but not scored: at a surface that is
+not the image, Zemax's Wavefront Map, FFT PSF and FFT MTF leave out the defocus between that
+surface and the beam's paraxial focus (``NOT_COMPARABLE_DETAIL``; log.md, review of round 12).
 """
 
 from __future__ import annotations
@@ -29,6 +33,24 @@ PREFIX = {
 WHOLE_DESIGN_LIMITS = (
     "Zemax's Spot Diagram, ray fans, Huygens PSF and field operands have no Surface setting, so "
     "this system gives the rays, the Wavefront Map, the FFT MTF and the FFT PSF at the plane"
+)
+# Why the whole system's Wavefront Map, FFT PSF and FFT MTF are not RayCrafter's quantity at the
+# plane (review of round 12, from Zemax run 8; the numbers are those of the two designs).
+NOT_COMPARABLE_REASON = (
+    "not scored: at a surface that is not the image, Zemax's Wavefront Map, FFT PSF and FFT MTF "
+    "leave out the defocus between that surface and the paraxial focus, the same at every field; "
+    "RayCrafter's are at the plane itself"
+)
+NOT_COMPARABLE_DETAIL = (
+    "On 4f_scan_system Zemax ran both systems: the whole system's Wavefront Map equals that of "
+    "its image moved to the plane (which RayCrafter matches) once 0.0442 waves of rho^2 are "
+    "added, at all three fields, every other term alike to 1e-4 waves. On axis the whole "
+    "system's map has no rho^2 term on either design (0.0000 and 0.0004 waves), so it is "
+    "referred to the paraxial focus. On evaluation_plane_stop_behind, Zemax's own rays at the "
+    "plane (their optical paths, about a sphere centred on the chief ray) give 0.0295 waves RMS "
+    "on axis against RayCrafter's 0.0294 and Zemax's map's 0.0044; with that defocus put back, "
+    "Zemax's map at 0.25 deg gives 0.0226 against RayCrafter's 0.0219. The rays and RMS spot at "
+    "the plane need no reference sphere and are scored."
 )
 
 
@@ -77,8 +99,8 @@ def zemax_systems_row(pairs: list[dict]) -> dict:
     return not_given(
         "Evaluation plane: Zemax's two systems against each other (Wavefront Map RMS)",
         f"Image moved to the plane and whole system, by field: {listed} waves; largest "
-        f"difference {worst:.2g} waves. Beyond about 0.001 waves, Zemax's reference at a surface "
-        "that is not the image is suspect, and the whole-system rows with it",
+        f"difference {worst:.2g} waves. The whole system's map leaves out the defocus to the "
+        "paraxial focus, so its wavefront, Strehl and MTF rows are not scored",
     )
 
 
@@ -98,6 +120,7 @@ def system_rows(results: dict, kind: str) -> list[dict]:
     if unpaired:
         rows.append(page.unpaired_rays_row(unpaired))
     rows += page.stopped_rows(fields)
+    rows += page.vignetting_declined_rows(fields)
     if kind == "truncated":
         rows += page.spot_rows(results)
         rows += page.wavefront_rows(results)
@@ -127,13 +150,14 @@ def whole_design_rows(results: dict, unit: str) -> list[dict]:
             ),
         )
     ]
+    diffraction: list[dict] = []
     pairs = [
         entry["rms_wavefront_waves_through"]
         for entry in fields
         if "rms_wavefront_waves_through" in entry
     ]
     if pairs:
-        rows.append(
+        diffraction.append(
             wavefront_row(
                 "RMS wavefront (Wavefront Map), every field",
                 [pair["raycrafter"] for pair in pairs],
@@ -144,7 +168,7 @@ def whole_design_rows(results: dict, unit: str) -> list[dict]:
     strehl = [entry["strehl"] for entry in fields if "zemax" in entry["strehl"]]
     scored = [entry for entry in strehl if "raycrafter" in entry]
     if scored:
-        rows.append(
+        diffraction.append(
             row(
                 "Strehl ratio, every field (Zemax's FFT PSF peak)",
                 max(abs(entry["raycrafter"] - entry["zemax"]) for entry in scored),
@@ -154,8 +178,11 @@ def whole_design_rows(results: dict, unit: str) -> list[dict]:
             )
         )
     elif strehl:
-        rows.append(not_given("Strehl ratio", "RayCrafter gives no Strehl ratio at the plane"))
-    rows += page.mtf_rows(fields, results["afocal"], unit)
+        diffraction.append(
+            not_given("Strehl ratio", "RayCrafter gives no Strehl ratio at the plane")
+        )
+    diffraction += page.mtf_rows(fields, results["afocal"], unit)
+    rows += [not_comparable(each) for each in diffraction]
     naive = results.get("naive_cut")
     if naive:
         ours, cut = np.asarray(naive["rms_spot_mm"]), np.asarray(naive["rms_spot_naive_cut_mm"])
@@ -169,3 +196,21 @@ def whole_design_rows(results: dict, unit: str) -> list[dict]:
             )
         )
     return rows
+
+
+def not_comparable(entry: dict) -> dict:
+    """A whole-system wavefront, Strehl or MTF row, shown with its largest difference but with no
+    verdict (``NOT_COMPARABLE_REASON``); a row that already has none is left as it is, and so is
+    the MTF's cutoff frequency, which is set by the cone of light, not by the defocus."""
+    if entry["result"] is None or "cutoff" in entry["label"]:
+        return entry
+    return {
+        **entry,
+        "difference": "not comparable",
+        "tolerance": "",
+        "note": with_detail(
+            f"Largest difference {entry['difference']}, {NOT_COMPARABLE_REASON}",
+            NOT_COMPARABLE_DETAIL,
+        ),
+        "result": None,
+    }

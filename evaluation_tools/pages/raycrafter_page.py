@@ -372,9 +372,12 @@ def light_through_rows(fields: list[dict]) -> list[dict]:
     RayCrafter's share is its own vignetting analysis; Zemax's share is only known to within the
     gap between two rings of its hexapolar pupil, so a share anywhere in that range matches.
     """
-    entries = [entry for entry in fields if "light_through" in entry]
+    declined = vignetting_declined_rows(fields)
+    entries = [
+        entry for entry in fields if "raycrafter_vignetting_share" in entry.get("light_through", {})
+    ]
     if not entries:
-        return []
+        return declined
     differences = []
     for entry in entries:
         light = entry["light_through"]
@@ -391,6 +394,28 @@ def light_through_rows(fields: list[dict]) -> list[dict]:
             largest(differences),
             tolerances.PUPIL_SHARE_OUTSIDE_BOUNDS,
             note,
+        )
+    ] + declined
+
+
+def vignetting_declined_rows(fields: list[dict]) -> list[dict]:
+    """A row with no verdict for the fields where RayCrafter's vignetting analysis raised
+    (``light_through["raycrafter_vignetting_declined"]``): none if it raised nowhere."""
+    failed = [
+        entry
+        for entry in fields
+        if "raycrafter_vignetting_declined" in entry.get("light_through", {})
+    ]
+    if not failed:
+        return []
+    return [
+        not_given(
+            "Share of the pupil's rays that get through (RayCrafter's vignetting analysis)",
+            "RayCrafter's vignetting analysis fails with the evaluation plane in front of the "
+            "stop (raycrafter #263), so its share of light is not compared at "
+            + ", ".join(f"{entry['field']:g}" for entry in failed)
+            + f"{DETAIL_MARK}"
+            + failed[0]["light_through"]["raycrafter_vignetting_declined"],
         )
     ]
 
@@ -433,10 +458,14 @@ def paired_ray_rows(fields: list[dict], prescription: dict) -> list[dict]:
 
 
 F_NUMBER_EXPLANATION = (
-    "Compares Zemax's image-space F/# with RayCrafter's f-number, which is the focal length "
-    "over the diameter of the beam that gets through; for an unclipped beam that is the same "
-    "quantity, so the two agree to rounding (they differ only where a rim clips the beam, as on "
-    "clipped_negative_lens, where it is recorded, not scored)"
+    "Compares Zemax's Image Space F/# (focal length over its paraxial entrance pupil) with "
+    "RayCrafter's f-number (focal length over the real beam that gets through). They agree to "
+    "rounding unless the pupil is aberrated, as with a stop behind a focus, or a rim clips the "
+    "beam (clipped_negative_lens, recorded, not scored)"
+    f"{DETAIL_MARK}On evaluation_plane_stop_behind the iris is behind the first lens's focus: "
+    "Zemax's paraxial entrance pupil is 12.125 mm across, RayCrafter's real beam 12.097 mm, and "
+    "the rays both programs aim at the iris agree at the image to 2e-8 mm, so the 0.23 % is the "
+    "definition, as on US02158507-1 (log.md, 2026-12-03)."
 )
 
 
