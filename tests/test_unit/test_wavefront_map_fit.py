@@ -1,11 +1,12 @@
 """RayCrafter's wavefront map is fitted as Zemax's is (raycrafter #243, Rob's decision of
-2026-12-04): one function, ``zemax_reference.map_rms_waves``, on both maps."""
+2026-12-04): a plane in pupil coordinates taken out of both maps."""
 
 from pathlib import Path
 from types import SimpleNamespace
 
 import numpy as np
 import pytest
+from raycrafter.core.wavefront_map import MAP_PIXELS
 
 from evaluation_tools.from_raycrafter import wavefront_map_fit
 from evaluation_tools.from_zemax import compare_raycrafter
@@ -30,59 +31,48 @@ def test_a_plane_is_taken_out_and_the_pupil_coordinates_do_not_matter():
     assert rms < 0.3  # the tilt of 1.5 waves is not in it
 
 
-def fake_wave(opd_waves: np.ndarray, reason: str = "") -> SimpleNamespace:
-    """A stand-in for RayCrafter's ``PupilWave`` of a whole square grid, in waves of 1 mm."""
-    rows, columns = np.nonzero(np.isfinite(opd_waves))
-    return SimpleNamespace(
-        unavailable_reason=reason,
-        is_collimated=False,
-        has_image=True,
-        phase_mm=opd_waves[rows, columns],
-        wavelength_mm=1.0,
-        row=rows,
-        column=columns,
-    )
-
-
 def with_traced(monkeypatch, wave: SimpleNamespace) -> SimpleNamespace:
-    """Make ``raycrafter_map_rms_waves`` trace ``wave`` and record the rays across it asked for."""
-    asked = SimpleNamespace(samples=None)
+    """Make ``raycrafter_map_rms_waves`` trace ``wave``; record the rays across and edge rays."""
+    asked = SimpleNamespace(samples=None, edge_rays=None)
 
-    def trace(state, lights, samples):
-        asked.samples = samples
+    def trace(state, lights, samples, edge_rays=False):
+        asked.samples, asked.edge_rays = samples, edge_rays
         return [wave]
 
     monkeypatch.setattr(wavefront_map_fit, "trace_wavefronts", trace)
     monkeypatch.setattr(wavefront_map_fit, "evaluated_state", lambda state: state)
-    monkeypatch.setattr(wavefront_map_fit, "replace", lambda state, **kw: state)
+    monkeypatch.setattr(
+        wavefront_map_fit,
+        "replace",
+        lambda obj, **kw: obj if "selected_field_index" in kw else SimpleNamespace(**vars(obj)),
+    )
     return asked
 
 
-def test_raycrafters_map_goes_through_the_same_fit(monkeypatch):
-    axis = np.linspace(-1, 1, 9)
-    tilt = 2.0 * axis[None, :] + np.zeros((9, 1))
-    checker = 0.05 * (-1.0) ** np.add.outer(np.arange(9), np.arange(9))
-    asked = with_traced(monkeypatch, fake_wave(tilt + checker))
+def test_raycrafters_map_is_traced_as_its_window_does_with_edge_rays(monkeypatch):
+    # Round 10: RayCrafter's default (65 across, edge rays, #261) replaces 513 rays across.
+    wave = SimpleNamespace(
+        unavailable_reason="",
+        is_collimated=False,
+        has_image=True,
+        rms_waves=0.05,
+        tilt_in_pupil=False,
+    )
+    asked = with_traced(monkeypatch, wave)
     bench = SimpleNamespace(state=lambda: SimpleNamespace(selected_field="light"))
 
-    ours = wavefront_map_fit.raycrafter_map_rms_waves(bench, 0, samples_across=9)
+    ours = wavefront_map_fit.raycrafter_map_rms_waves(bench, 0)
 
-    assert asked.samples == 9
-    assert ours == pytest.approx(zemax.map_rms_waves(tilt + checker, axis, axis))
-    assert ours == pytest.approx(0.05, rel=0.1)
-
-
-def test_raycrafters_map_is_sampled_finer_than_its_window():
-    # Review of round 9: the window's 65 rays across were 1.6 % from converged on a vignetted
-    # field (US005899585 at 15.12 mm), more than the row's 1 % fail limit.
-    assert wavefront_map_fit.MAP_SAMPLES_ACROSS >= 513
+    assert (asked.samples, asked.edge_rays) == (MAP_PIXELS, True)
+    assert ours == 0.05
 
 
 def test_no_map_is_nan(monkeypatch):
-    with_traced(monkeypatch, fake_wave(np.full((3, 3), np.nan), reason="blocked"))
+    wave = SimpleNamespace(unavailable_reason="blocked")
+    with_traced(monkeypatch, wave)
     bench = SimpleNamespace(state=lambda: SimpleNamespace(selected_field="light"))
 
-    assert np.isnan(wavefront_map_fit.raycrafter_map_rms_waves(bench, 0, samples_across=3))
+    assert np.isnan(wavefront_map_fit.raycrafter_map_rms_waves(bench, 0))
 
 
 @pytest.fixture(scope="module")
@@ -117,16 +107,15 @@ def test_us005899585_at_21p6_mm_agrees_with_zemaxs_map_when_both_are_fitted_alik
     assert bench.psf(index).rms_wavefront_waves == pytest.approx(2.46, abs=0.01)
 
 
-def test_us005899585_at_15p12_mm_was_raycrafters_sampling(us005899585):
-    """Review of round 9: 0.9925 waves (1.8 % below Zemax's 1.0111) at the window's 65 rays
-    across, 1.0089 once converged (0.2 %, inside the 0.9 % that a 64 x 64 grid's own placing
-    moves the RMS of this field)."""
+def test_us005899585_at_15p12_mm_is_converged_with_the_default_sampling(us005899585):
+    """Round 9: 0.9925 waves (1.8 % below Zemax's 1.0111) at 65 rays across without edge rays,
+    1.0089 at 513. Round 10: the default 65 with edge rays (raycrafter #261) is 1.0109, within
+    0.3 % of the converged value, so the 513-ray trace is not needed."""
     bench, found = us005899585
     index, zemax_rms = found[15.12]
 
-    coarse = wavefront_map_fit.raycrafter_map_rms_waves(bench, index, samples_across=65)
     ours = wavefront_map_fit.raycrafter_map_rms_waves(bench, index)
 
     assert zemax_rms == pytest.approx(1.0111, abs=1e-4)
-    assert coarse == pytest.approx(0.9925, abs=1e-3)
+    assert ours == pytest.approx(1.0089, rel=3e-3)  # the converged value
     assert ours == pytest.approx(zemax_rms, rel=3e-3)

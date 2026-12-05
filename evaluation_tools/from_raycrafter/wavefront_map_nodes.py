@@ -86,7 +86,8 @@ def difference_rms_waves(ours: np.ndarray, theirs: np.ndarray) -> tuple[float, i
     missing = int((zemax_has & ~both).sum())
     if not both.any():
         return math.nan, missing
-    return zemax.map_rms_waves(np.where(both, ours - theirs, np.nan)), missing
+    rows, columns = np.arange(theirs.shape[0]), np.arange(theirs.shape[1])
+    return zemax.map_rms_waves(np.where(both, ours - theirs, np.nan), columns, rows), missing
 
 
 def fit_x_spacing(bench: Bench, index: int, theirs: np.ndarray) -> float:
