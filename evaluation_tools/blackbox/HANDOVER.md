@@ -16,10 +16,11 @@ Delete this file once the RayCrafter column is on all four black-box pages.
 - **The pages have no RayCrafter column yet.** Where RayCrafter's layout and rows will go, they
   say "RayCrafter cannot load a black box yet (raycrafter #266)" (`pages/blackbox_page.py`,
   `NOT_IN_RAYCRAFTER`, `layouts_html`, `raycrafter_html`).
-- **RayCrafter:** PR #267 (branch `black-box-part`, into `dev`) makes the three surrogates parts,
+- **RayCrafter:** PR #267, merged into `dev` as af5abd2 on 2026-12-05, makes the three surrogates parts,
   listed under the vendor "Whitebox" as "Thorlabs LSM04-BB", "Thorlabs LSM54-850" and
   "Thorlabs SL50-2P2" (`raycrafter/lenscatalog/whitebox.py`, packaged in
   `lenscatalog/data/whitebox.json.gz`). It was reviewed and the review answered (ccdd2c4).
+  The two GUI-width test failures on CI are raycrafter #262, not the black box.
 - **Optiland problems found** with black boxes: #117 (reader ignores GFAC), #118 (Strehl
   reference), #119 (paraxial trace ignores interaction models), #133 (RMS spot ignores
   apodization). All were checked independently and are ready for Rob to file. The review of
@@ -30,7 +31,7 @@ Delete this file once the RayCrafter column is on all four black-box pages.
 
 ## Wait for
 
-1. RayCrafter PR #267 merged into `dev`.
+1. ~~RayCrafter PR #267 merged into `dev`~~ (done, af5abd2).
 2. The black-box work merged into the main `evaluation` clone, and the other session (the
    `/zemax-loop`) finished, so that only one session moves the pin.
 
