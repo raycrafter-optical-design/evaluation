@@ -493,3 +493,7 @@ built from Zemax's `system.json` of that run, with the box's surrogate (`black_b
 **Why:** a vendor's file may not be changed or committed, and nothing is set by hand in Zemax.
 Clipping by a later part tests where the surrogate puts the rays leaving the box (#34). An ideal
 (Paraxial) objective was rejected: its OPD mode is a known disagreement (raycrafter #217).
+
+## 2026-12-05: No known-answer black box (#27)
+**Decision:** #27 (encrypt a lens we hold as a BBL, and check the surrogate against both) is closed as superseded; #26 is closed.
+**Why:** Rob. The surrogates are validated against Zemax's own rays through three real vendor boxes and one in a system, which is what #27 was for. Not covered: the surrogate against an open prescription in Optiland. A BBL may also need a hand step in OpticStudio, which the rules forbid.
