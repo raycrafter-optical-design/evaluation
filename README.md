@@ -102,6 +102,7 @@ evaluation_tools/
     zemax_rays.py            that run's ray traces and numbers of one field or configuration
     zemax_footprint.py       that run's Footprint Diagram text and rim rays at the surfaces a design names
     zemax_evaluation_plane.py  that run's dummy surface at an evaluation plane: the system cut off there, or analysed there (raycrafter #245)
+    zemax_inserted_surfaces.py  lenses inserted behind a black box before the run (a box in a system, evaluation #34)
     save_zemax_layouts.py    pictures of Zemax's layout (3D, or 2D for a black box), by a person on the Zemax PC
     zemax_reference.py       reads that run
     huygens_trust.py         whether a Huygens MTF's grid (window, frequency step) is fine enough to score (#86)
@@ -197,10 +198,13 @@ designs/from_raycrafter/<name>/   (designs/from_raycrafter/README.md has more)
   raycrafter_analysis/     RayCrafter against that output (README.md lists the files)
   HTML_summary/index.html  generated page
 
-designs/blackbox/<lens>/   (a vendor's black-box lens, e.g. Thorlabs SL50-2P2)
+designs/blackbox/<lens>/   (a vendor's black-box lens, e.g. Thorlabs SL50-2P2, or a system built
+                           round one, e.g. LSM54-850-in-system: design.json's black_box names the
+                           box, whose archive and surrogate it uses)
   vendor/                  the vendor's archive (.zar); git-ignored, never committed: where to
                            download it is zar_source in zemax_analyses.json
-  zemax_analyses.md/.json  as above; zar names the archive and zmx the lens file inside it
+  zemax_analyses.md/.json  as above; zar names the archive and zmx the lens file inside it;
+                           inserted_surfaces, the lenses added behind the box
   Zemax_reference_output/  Zemax through the vendor's box; ground truth, never edited
   optiland_analysis/       the surrogate in Optiland against that output (README.md lists the files)
   design.json, HTML_summary/  as above (the page is pages/blackbox_page.py's)

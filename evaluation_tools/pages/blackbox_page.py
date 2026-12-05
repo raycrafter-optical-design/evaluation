@@ -131,16 +131,13 @@ def build_design(design_dir: Path, write: bool = True) -> dict:
     """Write ``HTML_summary/index.html`` of one black-box lens; return its landing entry.
 
     With ``write=False`` nothing is written: only the entry is returned (``scoreboard.py``).
-
-    Raises
-    ------
-    SystemExit
-        If the design has no comparison yet.
+    A design whose surrogate has not been compared with Zemax yet (Zemax not run, or not
+    compared since) has no counts and no page: it is listed as waiting.
     """
     design = load_json(design_dir / "design.json")
     path = design_dir / COMPARISON
     if not path.exists():
-        raise SystemExit(f"{path} is missing: run evaluation_tools.blackbox.compare_zemax")
+        return {"design": design, "dir_name": design_dir.name}
     comparison = load_json(path)
     run = zemax_run_page.build(
         design_dir,

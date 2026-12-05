@@ -8,7 +8,7 @@ import pytest
 
 from evaluation_tools import build_summary
 from evaluation_tools.designs import DESIGN_KINDS, FROM_RAYCRAFTER, FROM_ZEMAX, REPO_ROOT
-from evaluation_tools.pages import section_pages, site_frame, upstream_page
+from evaluation_tools.pages import landing, section_pages, site_frame, upstream_page
 from evaluation_tools.pages.design_progress import insert_design_progress
 from evaluation_tools.pages.output import write_page
 from evaluation_tools.pages.section_pages import BLACKBOX_KIND
@@ -112,7 +112,7 @@ def test_every_design_is_listed_exactly_once_across_the_section_pages(committed_
     for entry in committed_entries:
         link = f'href="{entry["dir_name"]}/HTML_summary/index.html"'
         listed_on = [kind for kind, page in pages.items() if link in page]
-        if entry["kind"] == FROM_RAYCRAFTER and "raycrafter_counts" not in entry:
+        if landing.is_waiting(entry):
             continue  # no page yet, so no link; its title is listed
         assert listed_on == [entry["kind"]], entry["dir_name"]
         assert pages[entry["kind"]].count(link) == 1, entry["dir_name"]

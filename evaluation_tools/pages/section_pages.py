@@ -99,7 +99,9 @@ def tile_note(kind: str, members: list[dict]) -> str:
     if not members:
         return "None yet."
     boxes = len({black_box_name(entry) for entry in members})
-    return f"{boxes} black box{'es' if boxes != 1 else ''}, tested through a surrogate."
+    waiting = sum(1 for entry in members if "counts" not in entry)
+    suffix = f"; {waiting} awaiting a Zemax run" if waiting else ""
+    return f"{boxes} black box{'es' if boxes != 1 else ''}, tested through a surrogate{suffix}."
 
 
 def tile_html(kind: str, entries: list[dict], root_prefix: str = "") -> str:

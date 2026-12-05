@@ -106,6 +106,10 @@ from evaluation_tools.from_zemax.zemax_glass import (  # noqa: E402
     ignored_surfaces,
     write_glass_indices,
 )
+from evaluation_tools.from_zemax.zemax_inserted_surfaces import (  # noqa: E402
+    SETTING as INSERTED_SURFACES,
+)
+from evaluation_tools.from_zemax.zemax_inserted_surfaces import insert_surfaces  # noqa: E402
 from evaluation_tools.from_zemax.zemax_rays import (  # noqa: E402
     beam_numbers,
     check_same_ray,
@@ -389,6 +393,11 @@ def open_design(run: Run, source: Path) -> dict[str, Any]:
     if run.oss.LDE.NumberOfSurfaces < 3:
         raise SystemExit(f"Zemax did not load {source}: it has no surfaces.")
     add_glass_catalogues(run)
+    if INSERTED_SURFACES in run.settings:  # a black box inside a system (evaluation #34)
+        numbers = insert_surfaces(run, run.settings[INSERTED_SURFACES])
+        message = f"Surfaces {numbers} inserted into the file, as the settings ask"
+        if message not in run.warnings:
+            run.warn(message)
     system = read_system(run)
     system["flagged_ignored_in_file"] = ignored_surfaces(source.read_bytes())
     check_glasses(system["surfaces"], system["flagged_ignored_in_file"])

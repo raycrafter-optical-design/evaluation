@@ -6,14 +6,19 @@ the same system in Optiland, surface for surface, with the surrogate (``surrogat
 on the black-box surface, so that ``from_zemax/compare_optiland.py`` can compare it with Zemax
 exactly as it compares a lens it can read.
 
-Every surface is flat and in air, as in the vendors' files: only the box bends light. A floating
+In the vendors' files every surface is flat and in air: only the box bends light. A design with
+the box inside a system (#34) adds lenses to the vendor's file, by script, before Zemax runs
+(``from_zemax/zemax_inserted_surfaces.py``); their radii, conics and glasses are read from the
+same ``system.json`` (``surface_shape``). A floating
 aperture on a surface other than the box is carried over (``surface_aperture``); the box's own
 aperture is part of the surrogate's clipping, which was fitted to the rays Zemax blocked. The surfaces
 between the box and the output plane do not exist in Optiland's sense (``optiland_import``); in
 Zemax the box surface's own ray data are also from inside the lens.
 
 Surrogates are not committed (they are fitted to vendor data): they are read from the git-ignored
-``blackbox_files/surrogates_range/`` unless another folder is given.
+``blackbox_files/surrogates_range/`` unless another folder is given. A design uses the surrogate
+of its own name, or of the box its ``design.json`` names (``black_box``), so that a system built
+around a box uses that box's fit.
 """
 
 from __future__ import annotations
@@ -25,6 +30,7 @@ from typing import Any
 
 import numpy as np
 from optiland.apodization import GaussianApodization
+from optiland.materials import Material
 from optiland.optic import Optic
 from optiland.physical_apertures import RadialAperture
 
@@ -39,8 +45,13 @@ GEOMETRY_TOLERANCE_MM = 1e-6  # the surrogate's planes against Zemax's surfaces
 
 
 def surrogate_path(design_dir: Path, folder: Path = SURROGATES) -> Path:
-    """The surrogate of a black-box design: ``<folder>/<design name>.json``."""
-    path = folder / f"{design_dir.name}.json"
+    """The surrogate of a black-box design: ``<folder>/<name>.json``, where ``name`` is the
+    ``design.json``'s ``black_box`` if it has one, otherwise the design's own name."""
+    description = design_dir / "design.json"
+    name = design_dir.name
+    if description.exists():
+        name = json.loads(description.read_text(encoding="utf-8")).get("black_box") or name
+    path = folder / f"{name}.json"
     if not path.exists():
         raise SystemExit(
             f"{path} is missing. Surrogates are fitted from samples on the Zemax PC "
@@ -81,7 +92,8 @@ def build_like_zemax(surrogate: surrogate_file.Surrogate, folder: Path) -> Optic
     ------
     ValueError
         If the system has no black box, more than one, or its surfaces are not where the
-        surrogate was sampled (the input plane on the stop, the output plane after the box).
+        surrogate was sampled (the input plane on the stop, the output plane after the box,
+        and, for the box alone, the image).
     """
     description = json.loads((folder / "system.json").read_text(encoding="utf-8"))
     surfaces = zemax_reference.traced_surfaces(description)
@@ -93,12 +105,12 @@ def build_like_zemax(surrogate: surrogate_file.Surrogate, folder: Path) -> Optic
     numbers = [row["surface"] for row in surfaces]
 
     # The surrogate's input plane is surface 1 of the file it was sampled from (the stop), and
-    # its output plane is the surface after the box.
+    # its output plane is the surface after the box. Where lenses were inserted behind the
+    # output plane (#34) the image has moved, so it is checked only for the box alone.
     input_z = z[1]
-    expected = {
-        "output plane": (z[box + 1] - input_z, surrogate.output_plane_z_mm),
-        "image": (z[numbers[-1]] - input_z, surrogate.image_z_mm),
-    }
+    expected = {"output plane": (z[box + 1] - input_z, surrogate.output_plane_z_mm)}
+    if numbers[-1] == box + 2:
+        expected["image"] = (z[numbers[-1]] - input_z, surrogate.image_z_mm)
     for name, (zemax_mm, surrogate_mm) in expected.items():
         if abs(zemax_mm - surrogate_mm) > GEOMETRY_TOLERANCE_MM:
             raise ValueError(
@@ -113,7 +125,11 @@ def build_like_zemax(surrogate: surrogate_file.Surrogate, folder: Path) -> Optic
         thickness = z[following] - z[number] if following is not None else 0.0
         aperture = None if number == box else surface_aperture(row)
         optic.surfaces.add(
-            index=index, thickness=thickness, is_stop=bool(row["is_stop"]), aperture=aperture
+            index=index,
+            thickness=thickness,
+            is_stop=bool(row["is_stop"]),
+            aperture=aperture,
+            **surface_shape(row),
         )
         if number == box:
             surface = optic.surfaces[index]
@@ -134,6 +150,31 @@ def build_like_zemax(surrogate: surrogate_file.Surrogate, folder: Path) -> Optic
         optic.wavelengths.add(float(entry["wavelength"]), is_primary=bool(entry["primary"]))
     set_apodization(optic, description["apodization"], float(description["apodization_factor"]))
     return optic
+
+
+def surface_shape(row: dict[str, Any]) -> dict[str, Any]:
+    """Optiland's radius, conic and glass behind a Zemax surface (``system.json`` row).
+
+    A blank radius is flat and a blank material is air. A glass is looked up in the catalogue
+    Zemax found it in (``material_catalogue``, e.g. ``SCHOTT.AGF``).
+
+    Raises
+    ------
+    ValueError
+        If the surface is not a plain one (Standard) or the black box.
+    """
+    if row["type"] not in ("Standard", BLACK_BOX):
+        raise ValueError(f"surface {row['surface']} is a {row['type']}, which is not rebuilt")
+    radius = row.get("radius_mm")
+    shape: dict[str, Any] = {
+        "radius": np.inf if radius is None else float(radius),
+        "conic": float(row.get("conic") or 0.0),
+    }
+    glass = row.get("material") or ""
+    if glass:
+        catalogue = Path(row["material_catalogue"]).stem.lower()
+        shape["material"] = Material(glass, reference=catalogue)
+    return shape
 
 
 def surface_aperture(row: dict[str, Any]) -> RadialAperture | None:

@@ -71,16 +71,17 @@ def build_entries(root: Path = REPO_ROOT, write: bool = True) -> list[dict]:
         else:
             print(f"{design_dir.name}: no comparison with Zemax yet; no page", file=sys.stderr)
     for design_dir in design_folders(BLACKBOX, root):
-        if not (design_dir / blackbox_page.COMPARISON).exists():
-            # A lens whose surrogate has not been compared yet has nothing to show
-            print(
-                f"{design_dir.name}: no comparison of its surrogate yet; no page", file=sys.stderr
-            )
-            continue
         entry = blackbox_page.build_design(design_dir, write=write)
         entries.append(entry | {"kind": BLACKBOX})
-        if write:
+        if not write:
+            continue
+        if "counts" in entry:
             print("wrote", design_dir / "HTML_summary" / "index.html")
+        else:
+            print(
+                f"{design_dir.name}: surrogate not compared with Zemax yet; no page",
+                file=sys.stderr,
+            )
     return entries
 
 

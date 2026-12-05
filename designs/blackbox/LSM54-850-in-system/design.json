@@ -1,0 +1,22 @@
+{
+ "name": "LSM54-850-in-system",
+ "title": "Thorlabs LSM54-850 black box in a scan microscope",
+ "summary": "The LSM54-850 black box with a 250 mm tube lens and a 75 mm focusing lens behind it, whose rims clip the edge of the scan. Tests that the surrogate's rays leaving the box are right where other parts see them.",
+ "black_box": "LSM54-850",
+ "zmx": "STN012326-S02.zmx",
+ "zemax_version": "OpticStudio 24.1.3",
+ "optiland_version": "0.6.3",
+ "source": "https://www.thorlabs.com/item/LSM54-850",
+ "raycrafter": "not run: RayCrafter cannot load a black box",
+ "lede": "The vendor's LSM54-850 black box, with a tube lens and a focusing lens added behind it by script. <b>RayCrafter cannot load it yet</b> (<a href=\"https://github.com/raycrafter-optical-design/raycrafter/issues/266\">raycrafter #266</a>). In Optiland the box's surrogate stands in for the vendor's file. The tube lens's rim clips the edge of the scan, so the surrogate must put the rays leaving the box where the box does.<!--more-->Evaluation #34. The vendor's file is not changed on disk: <code>make_zemax_reference.py</code> inserts the lenses (<code>inserted_surfaces</code> in <code>zemax_analyses.json</code>), and Optiland is built from Zemax's record of the result. The lenses are from SMOD4.5's file (an ACT508-500-B pair and an AC508-075-B), each with its rim.",
+ "not_working": [
+  {
+   "what": "RayCrafter: not compared.",
+   "cause": "RayCrafter cannot load a black box yet (<a href=\"https://github.com/raycrafter-optical-design/raycrafter/issues/266\">raycrafter #266</a>)."
+  },
+  {
+   "what": "Optiland: the vendor's file as authored.",
+   "detail": "Refused: <code>ValueError: Unsupported Zemax surface type: blackbox</code>. This page therefore compares the surrogate, not the file."
+  }
+ ]
+}
