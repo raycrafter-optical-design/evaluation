@@ -88,6 +88,17 @@ Which folder a design is in says what it is evidence for.
 - **`designs/blackbox/<lens>/`: a vendor's black-box lens** (evaluation #26). Zemax traces it
   without showing what is inside; a surrogate fitted to rays through it must give what Zemax gives.
   The vendor's archive goes in the design's git-ignored `vendor/` and is never committed.
+  **A black-box page puts RayCrafter first**, in this order:
+  1. Near the top, the 2D layout plots from Zemax and from RayCrafter, one above the other, at
+     the same scale. People look at these first and care most about them.
+  2. RayCrafter's comparison with Zemax (its rows and stats).
+  3. After that, Optiland's comparison: the surrogate in Optiland, and the Fail row for the
+     vendor's file as authored. Black boxes are new, and few will expect them to work in
+     Optiland.
+
+  The failures still go in the "Not working on this page" box and the lede (see "Failures must
+  be prominent"). Until RayCrafter can load a surrogate (raycrafter #266), the page says so where
+  its plot and rows will go.
 
 
 # Layout
