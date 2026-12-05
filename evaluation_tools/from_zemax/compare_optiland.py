@@ -368,6 +368,10 @@ def compare_fields(
         "field_unit": unit,
         # whether the light meets a mirror: some notes (issue 24) apply only after a fold
         "folded": any(row.get("material") == "MIRROR" for row in description["surfaces"]),
+        # whether Zemax lights the pupil unevenly, and whether Optiland's system does too (its
+        # Zemax reader ignores GFAC, evaluation #117): the RMS spot rows' cause
+        "zemax_apodized": bool(np.any(zemax.apodization_intensity(description, [1.0], [0.0]) < 1)),
+        "optiland_apodized": getattr(op, "apodization", None) is not None,
         "glasses": compare_glasses(op, description["surfaces"]),
         "first_order": {
             "effective_focal_length_mm": {

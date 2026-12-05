@@ -2,12 +2,16 @@
 # requires-python = ">=3.10,<3.14"
 # dependencies = ["zospy==2.2.0", "numpy"]
 # ///
-"""Save pictures of Zemax's 3D layout of designs, for their pages.
+"""Save pictures of Zemax's layout of designs, for their pages.
 
 Run by a person on the Windows PC that has OpticStudio 2024 R1 or later::
 
-    uv run save_zemax_layouts.py fold_one_up fold_periscope
-    uv run save_zemax_layouts.py            # every folded design made in RayCrafter (name others)
+    uv run save_zemax_layouts.py fold_one_up fold_periscope SL50-2P2
+    uv run save_zemax_layouts.py            # every folded design and every black box
+
+A folded design gets Zemax's 3D layout from several sides. A black-box lens gets its 2D layout
+(Cross-Section), which its page shows first, above RayCrafter's (CLAUDE.md); it is opened from
+the vendor's archive in ``vendor/`` as the reference run opens it (``zemax_archive``).
 
 Writes ``Zemax_layouts/`` in each design's folder: one ``.png`` per view and ``layouts.json``,
 which records the file drawn, the views saved and what Zemax holds as each mirror's
@@ -35,7 +39,13 @@ from evaluation_tools.from_zemax.make_zemax_reference import (  # noqa: E402
     copy_output,
     software_versions,
 )
-from evaluation_tools.from_zemax.zemax_settings import DESIGNS, find_design, load_settings  # noqa: E402
+from evaluation_tools.from_zemax.zemax_archive import opened_lens_file  # noqa: E402
+from evaluation_tools.from_zemax.zemax_settings import (  # noqa: E402
+    BLACK_BOX_DESIGNS,
+    DESIGNS,
+    find_design,
+    load_settings,
+)
 
 LOG = logging.getLogger("save_zemax_layouts")
 
@@ -49,11 +59,14 @@ VIEWS = {
     "view_x90_y0": (90.0, 0.0, 0.0),
     "view_oblique": (30.0, -45.0, 0.0),
 }
+CROSS_SECTION = "cross_section"  # Zemax's 2D layout: a black box's view
 
 
-def folded_designs() -> list[str]:
-    """The names of the folded designs made in RayCrafter."""
-    return sorted(path.name for root in DESIGNS for path in root.glob("fold_*") if path.is_dir())
+def default_designs() -> list[str]:
+    """The names of the folded designs made in RayCrafter, and of every black-box lens."""
+    folded = [path.name for root in DESIGNS for path in root.glob("fold_*") if path.is_dir()]
+    boxes = [path.name for path in BLACK_BOX_DESIGNS.glob("*") if (path / "design.json").exists()]
+    return sorted(folded) + sorted(boxes)
 
 
 def mirror_apertures(oss: Any) -> list[dict[str, Any]]:
@@ -94,6 +107,27 @@ def save_view(oss: Any, angles: tuple[float, float, float], path: Path) -> None:
         raise RuntimeError(f"Zemax wrote no picture {path.name}")
 
 
+def save_cross_section(oss: Any, path: Path) -> None:
+    """Save Zemax's 2D layout (Cross-Section), rays coloured by field, as a picture."""
+    from zospy.analyses.systemviewers import CrossSection
+
+    CrossSection(number_of_rays=RAYS_PER_FIELD, color_rays_by="Fields", image_size=IMAGE_SIZE).run(
+        oss, image_output_file=path
+    )
+    if not path.exists() or path.stat().st_size == 0:
+        raise RuntimeError(f"Zemax wrote no picture {path.name}")
+
+
+def views_of(settings: dict[str, Any]) -> dict[str, Any]:
+    """The pictures to save of a design, by file name: 3D views, or a black box's 2D layout."""
+    if "zar" in settings:
+        return {CROSS_SECTION: save_cross_section}
+    return {
+        name: lambda oss, path, angles=angles: save_view(oss, angles, path)
+        for name, angles in VIEWS.items()
+    }
+
+
 def replace_output(output: Path, destination: Path) -> None:
     """Make ``destination`` hold what is in ``output`` and nothing older.
 
@@ -108,26 +142,33 @@ def replace_output(output: Path, destination: Path) -> None:
 
 def save_layouts(zos: Any, oss: Any, design_dir: Path) -> list[str]:
     """Save every view of one design; return what failed."""
-    source = design_dir / load_settings(design_dir)["zmx"]
+    settings = load_settings(design_dir)
+    views = views_of(settings)
     failed: list[str] = []
-    oss.load(source)
-    with tempfile.TemporaryDirectory(ignore_cleanup_errors=True) as temporary:
+    with (
+        opened_lens_file(zos, oss, design_dir, settings) as (source, archive),
+        tempfile.TemporaryDirectory(ignore_cleanup_errors=True) as temporary,
+    ):
+        oss.load(source)
         output = Path(temporary)
         record: dict[str, Any] = {
             "zmx": source.name,
             "zmx_sha256": fingerprint(source),  # as the page checks it: line endings made plain
             "versions": software_versions(zos),
-            "views_rotation_deg": VIEWS,
         }
+        if archive is None:
+            record["views_rotation_deg"] = VIEWS
+        else:
+            record["archive"] = archive  # the vendor's archive it came from, with its SHA-256
         try:
             record["mirrors"] = mirror_apertures(oss)
         except Exception:  # noqa: BLE001  (OpticStudio raises .NET exceptions of many kinds)
             LOG.error("FAILED mirror apertures\n%s", traceback.format_exc())
             failed.append("mirror apertures")
         record["views_saved"] = []
-        for name, angles in VIEWS.items():
+        for name, save in views.items():
             try:
-                save_view(oss, angles, (output / f"{name}.png").resolve())
+                save(oss, (output / f"{name}.png").resolve())
                 record["views_saved"].append(name)
                 LOG.info("  wrote %s.png", name)
             except Exception:  # noqa: BLE001
@@ -142,12 +183,14 @@ def save_layouts(zos: Any, oss: Any, design_dir: Path) -> list[str]:
 def main() -> int:
     """Run the command line."""
     parser = argparse.ArgumentParser(description=__doc__.split("\n")[0])
-    parser.add_argument("designs", nargs="*", help="design folders; every folded one if none")
+    parser.add_argument(
+        "designs", nargs="*", help="design folders; every folded one and every black box if none"
+    )
     options = parser.parse_args()
     logging.basicConfig(level=logging.WARNING, format="%(message)s", stream=sys.stdout)
     LOG.setLevel(logging.INFO)
 
-    folders = [find_design(name) for name in options.designs or folded_designs()]
+    folders = [find_design(name) for name in options.designs or default_designs()]
     zos, oss = connect()
     failures: dict[str, list[str]] = {}
     for design_dir in folders:

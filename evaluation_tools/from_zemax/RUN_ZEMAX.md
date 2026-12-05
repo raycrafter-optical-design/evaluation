@@ -73,8 +73,9 @@ SHA-256 of the box Zemax traced. If the archive's box is not there, nothing is a
 
 ## Pictures of the layout
 
-`uv run save_zemax_layouts.py` saves Zemax's 3D layout of every folded design made in RayCrafter
-(or of the designs named) to its `Zemax_layouts/`. It needs OpticStudio 2024 R1 or later.
+`uv run save_zemax_layouts.py` saves Zemax's 3D layout of every folded design made in RayCrafter,
+and the 2D layout (Cross-Section) of every black-box lens, opened from the vendor's archive in its
+`vendor/` (or of the designs named), to its `Zemax_layouts/`. It needs OpticStudio 2024 R1 or later.
 
 ## If something fails
 

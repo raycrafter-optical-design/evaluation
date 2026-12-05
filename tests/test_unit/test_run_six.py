@@ -83,3 +83,23 @@ def test_folded_designs_without_layouts_are_the_ones_listed(tmp_path):
         if has:
             (folder / "Zemax_layouts" / "layouts.json").write_text(json.dumps({}))
     assert zemax_settings.designs_without_layouts([tmp_path]) == ["fold_b"]
+
+
+def test_black_boxes_without_a_layout_are_listed_too(tmp_path):
+    boxes = tmp_path / "blackbox"
+    for name, has in (("box_a", True), ("box_b", False)):
+        folder = boxes / name
+        (folder / "Zemax_layouts").mkdir(parents=True)
+        (folder / "design.json").write_text("{}")
+        if has:
+            (folder / "Zemax_layouts" / "layouts.json").write_text(json.dumps({}))
+    (boxes / "no_design_yet").mkdir()
+    assert zemax_settings.designs_without_layouts([boxes]) == ["box_b"]
+
+
+def test_a_black_box_gets_zemax_s_2d_layout_and_a_folded_design_its_3d_views():
+    from evaluation_tools.from_zemax import save_zemax_layouts
+
+    assert list(save_zemax_layouts.views_of({"zar": "vendor/lens.zar"})) == ["cross_section"]
+    assert list(save_zemax_layouts.views_of({"zmx": "fold.zmx"})) == list(save_zemax_layouts.VIEWS)
+    assert {"SL50-2P2", "LSM54-850", "LSM04-BB"} <= set(save_zemax_layouts.default_designs())
