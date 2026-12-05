@@ -39,9 +39,10 @@ The Optiland problems found along the way, with reproductions and their upstream
 This is the only description of the layout; `CLAUDE.md` holds the rules and points here.
 
 ```
+lightbox.js                click-to-enlarge for every figure (loaded by every page)
 index.html, style.css      landing page (generated: three tiles and the summary graphs) and the shared style
-progress/                  progress_normalised.png, progress_totals.png, progress_by_design.png: the landing page's graphs
-                           (2026_RayCrafter/track_progress.py should write them here)
+progress/                  progress_normalised.png, progress_totals.png: the landing page's graphs; by_design/<design>.png: one per
+                           design, on its page (2026_RayCrafter/track_progress.py writes them)
 designs/<kind>/index.html  each kind's section page (generated); upstream/index.html: upstream issues page
 log.md                     decision log: what was decided and why
 upstream/
