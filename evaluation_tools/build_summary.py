@@ -30,6 +30,7 @@ from evaluation_tools.designs import (
     load_json,
 )
 from evaluation_tools.pages import bespoke_page, blackbox_page, generic_page, raycrafter_page
+from evaluation_tools.pages.failures_page import build_failures_page
 from evaluation_tools.pages.home_page import build_landing
 from evaluation_tools.pages.redirects import write_redirects
 from evaluation_tools.pages.section_pages import build_section_pages
@@ -96,7 +97,11 @@ def main(root: Path = REPO_ROOT) -> None:
     entries = build_entries(root)
     build_landing(entries, root)
     print("wrote", root / "index.html")
-    for path in [*build_section_pages(entries, root), build_upstream_page(root)]:
+    for path in [
+        *build_section_pages(entries, root),
+        build_upstream_page(root),
+        build_failures_page(entries, root),
+    ]:
         print("wrote", path)
     for path in write_redirects(root):
         print("wrote", path)

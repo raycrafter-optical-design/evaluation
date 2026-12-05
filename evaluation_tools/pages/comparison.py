@@ -197,13 +197,23 @@ def tally_counts(rows: list[dict], key: str = "result") -> dict[str, int]:
     return counts
 
 
+# What else a verdict keeps of its row, for the "Failures by cause" page (``pages/failures_page.py``).
+VERDICT_EXTRAS = ("difference", "tolerance", "note")
+
+
 def verdicts(rows: list[dict], key: str = "result") -> list[dict]:
     """The label and status of each row that has ``key``, as counted by ``tally_counts``.
 
     Kept in each design's landing-page entry (``rows`` for Optiland, ``raycrafter_rows`` for
-    RayCrafter), so that ``scoreboard.py`` can name the rows behind the counts.
+    RayCrafter), so that ``scoreboard.py`` can name the rows behind the counts, and the failures
+    page can group them by cause.
     """
-    return [{"label": row["label"], "result": row[key]} for row in rows if key in row]
+    return [
+        {"label": row["label"], "result": row[key]}
+        | {name: row[name] for name in VERDICT_EXTRAS if name in row}
+        for row in rows
+        if key in row
+    ]
 
 
 def drilldown_html(table_of: Callable[[list[dict]], str], rows: list[dict]) -> str:

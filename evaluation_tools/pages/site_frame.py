@@ -15,6 +15,7 @@ SITE_PAGES = (
     ("from_zemax", "From Zemax", "designs/from_zemax/index.html"),
     ("from_raycrafter", "From RayCrafter", "designs/from_raycrafter/index.html"),
     ("blackbox", "Black boxes", "designs/blackbox/index.html"),
+    ("failures", "Failures by cause", "failures/index.html"),
     ("upstream", "Upstream issues", "upstream/index.html"),
 )
 

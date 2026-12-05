@@ -11,7 +11,7 @@ from __future__ import annotations
 from datetime import date
 from pathlib import Path
 
-from evaluation_tools.pages import section_pages, site_frame
+from evaluation_tools.pages import failures_page, section_pages, site_frame
 from evaluation_tools.pages.output import write_page
 
 INTRO = (
@@ -54,6 +54,7 @@ def build_landing(entries: list[dict], root: Path) -> None:
         The repository root.
     """
     tiles = "".join(section_pages.tile_html(kind, entries) for kind in section_pages.SECTION_TITLES)
+    tiles += failures_page.tile_html(failures_page.collect(entries, root))
     body = (
         f'<section id="kinds">\n  <div class="tiles">{tiles}</div>\n'
         "  <p>Each page gives the verdict first (match, partial or fail, from stated tolerances), "
