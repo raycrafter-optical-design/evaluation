@@ -157,37 +157,94 @@ def raycrafter_refusal_rows(sweep: dict) -> list[dict]:
 
 
 def wavefront_map_rows(sweep: dict) -> list[dict]:
-    """RMS wavefront at every field against the RMS of Zemax's Wavefront Map, for a design where
+    """RMS wavefront at every field against Zemax's Wavefront Map, for a design where
     RayCrafter gives no PSF or Strehl ratio (an output far from focus, raycrafter #218) and
-    Zemax made none either: the RMS is all there is to compare, and the PSF's refusal is said.
+    Zemax made none either: the wavefront is all there is to compare, and the PSF's refusal
+    is said.
 
     A row only where ``compare_raycrafter`` recorded it (``psf_declined_rms_given``). Fields
-    where Zemax's rays are all stopped have no map and are left out.
+    where Zemax's rays are all stopped have no map and are left out. A field whose map is too
+    coarse for its own RMS (``wavefront_map_nodes``) is compared node by node
+    (``node_by_node_row``); the others by RMS.
     """
     if "psf_declined_rms_given" not in sweep:
         return []
     unit = sweep["field_unit"]
     mapped = [field for field in sweep["fields"] if "rms_wavefront_map_waves" in field]
-    if not mapped:
-        return []
+    coarse = [field for field in mapped if "node_by_node" in field["rms_wavefront_map_waves"]]
+    fine = [field for field in mapped if field not in coarse]
+    rows = []
+    if coarse:
+        rows.append(node_by_node_row(coarse, unit, sweep["psf_declined_rms_given"]))
+    if fine:
+        rows.append(rms_map_row(fine, unit, sweep["psf_declined_rms_given"]))
+    return rows
+
+
+def _fields_text(fields: list[dict], unit: str) -> str:
+    return ", ".join(f"{field[f'field_{unit}']:g}" for field in fields) + f" {unit}"
+
+
+def rms_map_row(mapped: list[dict], unit: str, declined: str) -> dict:
+    """RMS wavefront against the RMS of Zemax's Wavefront Map at the ``mapped`` fields."""
     pairs = [field["rms_wavefront_map_waves"] for field in mapped]
     note = join_notes(
         "RayCrafter gives the RMS wavefront but no PSF or Strehl ratio, and Zemax made neither, "
-        "so the RMS is compared with Zemax's Wavefront Map at "
-        + ", ".join(f"{field[f'field_{unit}']:g}" for field in mapped)
-        + f" {unit}"
-        f"{DETAIL_MARK}Why RayCrafter gives no PSF: {sweep['psf_declined_rms_given']}",
+        f"so the RMS is compared with Zemax's Wavefront Map at {_fields_text(mapped, unit)}"
+        f"{DETAIL_MARK}Why RayCrafter gives no PSF: {declined}",
         WAVEFRONT_MAP_PLANE_NOTE,
         reported_wavefront_note(pairs, [f"{field[f'field_{unit}']:g} {unit}" for field in mapped]),
     )
-    return [
-        wavefront_row(
-            "RMS wavefront against Zemax's Wavefront Map, every field",
-            [pair["raycrafter"] for pair in pairs],
-            [pair["zemax"] for pair in pairs],
-            note,
-        )
-    ]
+    return wavefront_row(
+        "RMS wavefront against Zemax's Wavefront Map, every field",
+        [pair["raycrafter"] for pair in pairs],
+        [pair["zemax"] for pair in pairs],
+        note,
+    )
+
+
+def node_by_node_row(coarse: list[dict], unit: str, declined: str) -> dict:
+    """The wavefront against Zemax's Wavefront Map node by node, where the map is too coarse
+    for its own RMS to be compared (``wavefront_map_nodes``): RayCrafter traced at Zemax's
+    nodes, the RMS of the difference after the same piston and tilt, against the per-ray phase
+    tolerance (the nodes are rays, as in the per-ray OPD rows)."""
+    nodes = [field["rms_wavefront_map_waves"]["node_by_node"] for field in coarse]
+    pairs = [field["rms_wavefront_map_waves"] for field in coarse]
+    differences = [node["rms_difference_waves"] for node in nodes]
+    missing = sum(node["nodes_missing_in_raycrafter"] for node in nodes)
+    worst = largest([node["worst_node_waves"] for node in nodes])
+    zemax_rms = ", ".join(f"{pair['zemax']:.4g}" for pair in pairs)
+    converged = ", ".join(f"{pair['raycrafter']:.4g}" for pair in pairs)
+    step = ", ".join(f"{node['median_step_waves']:.3g}" for node in nodes)
+    spacing = ", ".join(f"{node['x_spacing']:.4f}" for node in nodes)
+    summary = (
+        "RayCrafter's wavefront traced at the nodes of Zemax's 64 x 64 Wavefront Map, the RMS "
+        "of the node-by-node difference after the same piston and tilt, at "
+        f"{_fields_text(coarse, unit)}: {', '.join(f'{value:.2g}' for value in differences)} "
+        f"waves, worst node {worst:.2g}, from wavefronts of {zemax_rms} waves rms. "
+        "The map steps by more than half a wave between nodes, so its own RMS is aliased "
+        "(raycrafter #235)"
+    )
+    detail = (
+        f"{DETAIL_MARK}Zemax's map RMS is itself off its converged value by 0.1 to 3.5 % there "
+        "and moves by 0.6 to 1.9 % when the grid is shifted half a cell, so the RMS of the "
+        "map is not compared with RayCrafter's converged RMS (rule: the median step between "
+        "neighbouring lit nodes is half a wave or more; every other map is under 0.2). The "
+        f"RMS of Zemax's map and RayCrafter's converged one (waves, not scored): {zemax_rms} "
+        f"and {converged}. Median step between nodes (waves): {step}. Zemax draws the map in "
+        "exit-pupil coordinates, so RayCrafter's x spacing is fitted, one number a field "
+        f"(in 1/31 of the entrance pupil's radius per column: {spacing}); the centre node and "
+        "the y spacing of 1/31 are fixed, and RayCrafter's phase has Zemax's sign reversed, as "
+        f"for its per-ray OPD. Why RayCrafter gives no PSF: {declined}"
+    )
+    if missing:
+        summary += f"; RayCrafter has no number at {missing} of Zemax's nodes"
+    return row(
+        "Wavefront against Zemax's Wavefront Map, node by node, every field",
+        largest(differences),
+        tolerances.OPD_PER_RAY,
+        join_notes(summary, detail, WAVEFRONT_MAP_PLANE_NOTE),
+    )
 
 
 def note_listing_angles(rows: list[dict], angles: list[dict]) -> None:

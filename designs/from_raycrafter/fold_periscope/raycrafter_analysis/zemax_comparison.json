@@ -1,8 +1,8 @@
 {
  "versions": {
   "optiland": "0.6.3",
-  "raycrafter": "0.0.9.dev164+g5ecb2efda",
-  "raycrafter_commit": "5ecb2efda7f1c6ef7b6a72fac061fb37b540c36f",
+  "raycrafter": "0.0.9.dev178+g2109e068d",
+  "raycrafter_commit": "2109e068d24f116c99bbb141170997ed586b2154",
   "zospy": "2.2.0",
   "opticstudio": "24.1.3"
  },
@@ -572,7 +572,7 @@
    "rms_wavefront_waves_through": {
     "zemax": 0.3469257594275231,
     "raycrafter": 0.35069104045039184,
-    "raycrafter_reported": 0.35305460574584185
+    "raycrafter_reported": 0.3531938665993126
    },
    "strehl": {
     "zemax": 0.089,

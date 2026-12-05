@@ -1,0 +1,74 @@
+"""RayCrafter against Zemax's Wavefront Map node by node, where the map is too coarse for its
+own RMS (raycrafter #235)."""
+
+import math
+from pathlib import Path
+
+import numpy as np
+import pytest
+
+from evaluation_tools.from_raycrafter import wavefront_map_nodes as nodes
+from evaluation_tools.from_zemax import zemax_reference as zemax
+from evaluation_tools.pages import zemax_run_cases
+
+DESIGNS = Path(__file__).parents[2] / "designs" / "from_zemax"
+
+
+def test_the_median_step_separates_the_aliased_maps_from_the_others():
+    # Every map of the repository: the two designs with maps of 300 waves (twinkle_collection)
+    # and 7 waves (relay_custom_spha) are coarse, all others are not.
+    coarse, fine = set(), set()
+    for path in DESIGNS.glob("*/Zemax_reference_output/**/wavefront_map_grid.csv"):
+        values = zemax.grid(path)
+        if not np.isfinite(values).any():
+            continue
+        (coarse if nodes.map_is_too_coarse(values) else fine).add(
+            path.relative_to(DESIGNS).parts[0]
+        )
+    assert {"twinkle_collection", "relay_custom_spha"} <= coarse | fine
+    assert coarse == {"twinkle_collection", "relay_custom_spha"}
+    assert "US005899585_Example01P" in fine
+
+
+def test_the_node_difference_has_its_own_plane_taken_out_and_counts_missing_nodes():
+    axis = np.arange(8, dtype=float)
+    theirs = np.add.outer(axis, 2.0 * axis) + 0.5
+    ours = theirs + 3.0 + 0.1 * axis  # a piston and a tilt: nothing left
+    ours[0, 0] = np.nan  # no light in RayCrafter at a node Zemax has
+    theirs[7, 7] = np.nan  # Zemax has none: not counted as missing
+
+    rms, missing = nodes.difference_rms_waves(ours, theirs)
+
+    assert rms == pytest.approx(0.0, abs=1e-9)
+    assert missing == 1
+    assert math.isnan(nodes.difference_rms_waves(np.full((3, 3), np.nan), theirs[:3, :3])[0])
+
+
+def test_coarse_fields_get_a_node_row_scored_on_the_per_ray_tolerance():
+    def field(angle, difference):
+        pair = {
+            "zemax": 300.0,
+            "raycrafter": 310.0,
+            "node_by_node": {
+                "rms_difference_waves": difference,
+                "nodes": 1000,
+                "nodes_missing_in_raycrafter": 0,
+                "worst_node_waves": 10 * difference,
+                "x_spacing": 1.0,
+                "median_step_waves": 5.0,
+            },
+        }
+        return {"field_deg": angle, "rms_wavefront_map_waves": pair}
+
+    sweep = {
+        "field_unit": "deg",
+        "psf_declined_rms_given": "No diffraction image: far from focus",
+        "fields": [field(0.0, 0.0006), field(4.0, 0.0014)],
+    }
+
+    (verdict,) = zemax_run_cases.wavefront_map_rows(sweep)
+
+    assert verdict["label"].startswith("Wavefront against Zemax's Wavefront Map, node by node")
+    assert verdict["result"] == "match"
+    sweep["fields"][1]["rms_wavefront_map_waves"]["node_by_node"]["rms_difference_waves"] = 0.03
+    assert zemax_run_cases.wavefront_map_rows(sweep)[0]["result"] == "fail"

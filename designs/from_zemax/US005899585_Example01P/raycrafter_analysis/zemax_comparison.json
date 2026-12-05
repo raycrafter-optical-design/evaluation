@@ -1,8 +1,8 @@
 {
  "versions": {
   "optiland": "0.6.3",
-  "raycrafter": "0.0.9.dev164+g5ecb2efda",
-  "raycrafter_commit": "5ecb2efda7f1c6ef7b6a72fac061fb37b540c36f"
+  "raycrafter": "0.0.9.dev178+g2109e068d",
+  "raycrafter_commit": "2109e068d24f116c99bbb141170997ed586b2154"
  },
  "raycrafter_branch": "dev (not the release on PyPI)",
  "import_notes": [
@@ -74,7 +74,7 @@
      "rms_wavefront_waves": {
       "zemax": 1.0110918778938773,
       "raycrafter": 1.0088623679328912,
-      "raycrafter_reported": 1.0062838441565876
+      "raycrafter_reported": 1.0131331738357772
      }
     },
     "ray_fan_worst_difference_mm": 1.4603940282076344e-07,
@@ -94,7 +94,7 @@
      "rms_wavefront_waves": {
       "zemax": 2.323095291256788,
       "raycrafter": 2.327092220024536,
-      "raycrafter_reported": 2.4606959815612335
+      "raycrafter_reported": 2.4567299581627147
      }
     },
     "ray_fan_worst_difference_mm": 1.8057949446870225e-07,
@@ -423,6 +423,7 @@
   "chief_ray_one_program_blocks_fields": [],
   "other_wavelengths": [],
   "first_angle_with_stopped_rays_deg": 16.197291732472657,
-  "first_angle_with_stopped_rays_found_by": "zemax"
+  "first_angle_with_stopped_rays_found_by": "zemax",
+  "psf_sections": []
  }
 }

@@ -1,8 +1,8 @@
 {
  "versions": {
   "optiland": "0.6.3",
-  "raycrafter": "0.0.9.dev164+g5ecb2efda",
-  "raycrafter_commit": "5ecb2efda7f1c6ef7b6a72fac061fb37b540c36f"
+  "raycrafter": "0.0.9.dev178+g2109e068d",
+  "raycrafter_commit": "2109e068d24f116c99bbb141170997ed586b2154"
  },
  "raycrafter_branch": "dev (not the release on PyPI)",
  "import_notes": [
@@ -55,6 +55,7 @@
   "chief_ray_height_worst_difference_mm": 0.0,
   "chief_ray_left_out_fields": [],
   "chief_ray_one_program_blocks_fields": [],
-  "other_wavelengths": []
+  "other_wavelengths": [],
+  "psf_sections": []
  }
 }
