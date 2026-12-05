@@ -171,6 +171,9 @@ details.more summary { color: var(--muted, inherit); font: 500 12px/1.4 var(--fo
 .progress img { width: 100%; height: auto; display: block; }
 .progress .pair figure { margin: 0; }
 /* Status chips of the upstream issues page: unfiled, filed, accepted, merged */
+.sort-menu { display: flex; flex-wrap: wrap; align-items: center; gap: .5rem; font-size: 13.5px; }
+.sort-menu[hidden] { display: none; }
+.sort-menu select { font: inherit; color: var(--ink); background: var(--surface); border: 1px solid var(--rule); border-radius: 4px; padding: .3rem .5rem; }
 .chip.unfiled { color: var(--bad); background: var(--bad-bg); }
 .chip.filed { color: var(--warn); background: var(--warn-bg); }
 .chip.accepted { color: var(--accent); background: var(--code-bg); }

@@ -193,6 +193,38 @@ def test_the_upstream_page_shows_each_status_with_its_links_and_counts():
     assert page.count('id="problem-') == sum(counts.values())
 
 
+def test_every_unfiled_problem_is_rated_so_that_it_can_be_sorted():
+    for problem in upstream_page.collect(UPSTREAM):
+        if problem["status"] == "unfiled":
+            assert problem["found"] and problem["complexity"] and problem["importance"], problem
+
+
+def test_only_unfiled_rows_are_sortable_and_carry_their_ranks():
+    unfiled = {
+        "number": "3", "title": "T", "issue": "", "status": "unfiled", "note": "", "links": [],
+        "found": "2026-12-01", "complexity": "low", "importance": "high",
+    }  # fmt: skip
+    row = upstream_page.row_html(unfiled)
+    assert 'data-found="2026-12-01" data-complexity="1" data-importance="3"' in row
+    assert "Found 2026-12-01 · complexity low · importance high" in row
+    assert "data-sortable" not in upstream_page.row_html(unfiled | {"status": "filed"})
+
+    page = (UPSTREAM / "index.html").read_text(encoding="utf-8")
+    assert '<script src="sort.js"></script>' in page and (UPSTREAM / "sort.js").is_file()
+    for _, label in upstream_page.SORT_OPTIONS:
+        assert label in page
+
+
+def test_an_unknown_rating_is_refused(tmp_path):
+    (tmp_path / "optiland_issues_found.md").write_text("## 1. A — X\n")
+    (tmp_path / "upstream_issues.json").write_text('{"links": {}}')
+    (tmp_path / "upstream_status.json").write_text(
+        '{"statuses": {"1": {"status": "unfiled", "importance": "urgent"}}}'
+    )
+    with pytest.raises(ValueError):
+        upstream_page.collect(tmp_path)
+
+
 # ------------------------------------------------------------ lightbox and design graph ---
 
 PAGE_DEPTHS = {

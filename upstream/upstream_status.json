@@ -1,5 +1,5 @@
 {
- "description": "Where each numbered problem of upstream/optiland_issues_found.md stands, for the page upstream/index.html. status is one of unfiled (draft ready), filed (an upstream issue or PR is open), accepted (a maintainer acknowledged it), merged (an upstream PR fixing it is merged, whether from our report or already there); overview is not a report. The upstream links come from upstream_issues.json. A problem absent here counts as unfiled. Edit here; build_summary.py reads it.",
+ "description": "Where each numbered problem of upstream/optiland_issues_found.md stands, for the page upstream/index.html. status is one of unfiled (draft ready), filed (an upstream issue or PR is open), accepted (a maintainer acknowledged it), merged (an upstream PR fixing it is merged, whether from our report or already there); overview is not a report. The upstream links come from upstream_issues.json. A problem absent here counts as unfiled. An unfiled problem also has found (the date it was first written up), complexity (low, medium, high: the work left to file or fix it) and importance (low, medium, high: how far it can mislead a user), by which the page sorts. Edit here; build_summary.py reads it.",
  "statuses": {
   "1": {
    "status": "merged",
@@ -35,15 +35,24 @@
   },
   "9": {
    "status": "unfiled",
-   "note": "Draft ready; the evaluation issue says not to file yet."
+   "note": "Draft ready; the evaluation issue says not to file yet.",
+   "found": "2026-11-25",
+   "complexity": "high",
+   "importance": "low"
   },
   "10": {
    "status": "unfiled",
-   "note": "Draft ready; the evaluation issue says not to file yet."
+   "note": "Draft ready; the evaluation issue says not to file yet.",
+   "found": "2026-11-25",
+   "complexity": "high",
+   "importance": "low"
   },
   "11": {
    "status": "unfiled",
-   "note": "Draft ready (found in RayCrafter, 2026-11-29)."
+   "note": "Draft ready (found in RayCrafter, 2026-11-29).",
+   "found": "2026-11-29",
+   "complexity": "medium",
+   "importance": "low"
   },
   "12": {
    "status": "filed",
@@ -55,11 +64,17 @@
   },
   "14": {
    "status": "unfiled",
-   "note": "Draft ready."
+   "note": "Draft ready.",
+   "found": "2026-12-01",
+   "complexity": "low",
+   "importance": "low"
   },
   "15": {
    "status": "unfiled",
-   "note": "Draft ready."
+   "note": "Draft ready.",
+   "found": "2026-12-01",
+   "complexity": "low",
+   "importance": "low"
   },
   "16": {
    "status": "merged",
@@ -75,7 +90,10 @@
   },
   "19": {
    "status": "unfiled",
-   "note": "Draft ready; easy PR."
+   "note": "Draft ready; easy PR.",
+   "found": "2026-12-01",
+   "complexity": "low",
+   "importance": "high"
   },
   "20": {
    "status": "merged",
@@ -91,43 +109,73 @@
   },
   "23": {
    "status": "unfiled",
-   "note": "The GCAT part is fixed on main; PARM 2 is not filed."
+   "note": "The GCAT part is fixed on main; PARM 2 is not filed.",
+   "found": "2026-12-01",
+   "complexity": "low",
+   "importance": "medium"
   },
   "24": {
    "status": "unfiled",
-   "note": "GridDistortion after a fold is fixed on main (PR #1217); FieldCurvature is not."
+   "note": "GridDistortion after a fold is fixed on main (PR #1217); FieldCurvature is not.",
+   "found": "2026-12-01",
+   "complexity": "low",
+   "importance": "high"
   },
   "25": {
    "status": "unfiled",
-   "note": "Draft ready; search upstream first."
+   "note": "Draft ready; search upstream first.",
+   "found": "2026-12-02",
+   "complexity": "low",
+   "importance": "medium"
   },
   "26": {
    "status": "unfiled",
-   "note": "Draft ready; easy PR."
+   "note": "Draft ready; easy PR.",
+   "found": "2026-12-02",
+   "complexity": "low",
+   "importance": "high"
   },
   "27": {
    "status": "unfiled",
-   "note": "Draft ready; checked on 0.6.3 and main (2026-12-01)."
+   "note": "Draft ready; checked on 0.6.3 and main (2026-12-01).",
+   "found": "2026-12-02",
+   "complexity": "low",
+   "importance": "high"
   },
   "28": {
    "status": "unfiled",
-   "note": "Draft ready; no existing report found (2026-12-02)."
+   "note": "Draft ready; no existing report found (2026-12-02).",
+   "found": "2026-12-02",
+   "complexity": "low",
+   "importance": "high"
   },
   "29": {
    "status": "unfiled",
-   "note": "Draft ready; cause not located."
+   "note": "Draft ready; cause not located.",
+   "found": "2026-12-02",
+   "complexity": "high",
+   "importance": "medium"
   },
   "30": {
    "status": "unfiled",
-   "note": "Draft ready; cause not located."
+   "note": "Draft ready; cause not located.",
+   "found": "2026-12-02",
+   "complexity": "high",
+   "importance": "medium"
   },
   "31": {
    "status": "unfiled",
-   "note": "Draft ready; the write side is not yet checked in Zemax."
+   "note": "Draft ready; the write side is not yet checked in Zemax.",
+   "found": "2026-12-02",
+   "complexity": "medium",
+   "importance": "low"
   },
   "32": {
    "status": "unfiled",
-   "note": "Draft ready; PR diffs prepared."
+   "note": "Draft ready; PR diffs prepared.",
+   "found": "2026-12-03",
+   "complexity": "medium",
+   "importance": "high"
   },
   "33": {
    "status": "overview",
@@ -135,39 +183,66 @@
   },
   "34": {
    "status": "unfiled",
-   "note": "Draft ready; search upstream first."
+   "note": "Draft ready; search upstream first.",
+   "found": "2026-12-03",
+   "complexity": "medium",
+   "importance": "high"
   },
   "35": {
    "status": "unfiled",
-   "note": "Draft ready; search upstream first."
+   "note": "Draft ready; search upstream first.",
+   "found": "2026-12-03",
+   "complexity": "medium",
+   "importance": "medium"
   },
   "36": {
    "status": "unfiled",
-   "note": "The double compression is fixed on main (PR #937); the decenter is not."
+   "note": "The double compression is fixed on main (PR #937); the decenter is not.",
+   "found": "2026-12-04",
+   "complexity": "medium",
+   "importance": "high"
   },
   "37": {
    "status": "unfiled",
-   "note": "Draft ready; related #1252 (warn on skipped keywords)."
+   "note": "Draft ready; related #1252 (warn on skipped keywords).",
+   "found": "2026-12-04",
+   "complexity": "high",
+   "importance": "low"
   },
   "38": {
    "status": "unfiled",
-   "note": "Draft ready; PR diffs prepared."
+   "note": "Draft ready; PR diffs prepared.",
+   "found": "2026-12-04",
+   "complexity": "medium",
+   "importance": "high"
   },
   "39": {
    "status": "unfiled",
-   "note": "Draft ready."
+   "note": "Draft ready.",
+   "found": "2026-12-04",
+   "complexity": "low",
+   "importance": "low"
   },
   "40": {
    "status": "unfiled",
-   "note": "Draft ready."
+   "note": "Draft ready.",
+   "found": "2026-12-04",
+   "complexity": "low",
+   "importance": "high"
   },
   "41": {
    "status": "unfiled",
-   "note": "Draft ready."
+   "note": "Draft ready.",
+   "found": "2026-12-04",
+   "complexity": "low",
+   "importance": "medium"
   },
   "42": {
    "status": "unfiled",
-   "note": "Draft ready."
+   "note": "Draft ready.",
+   "found": "2026-12-04",
+   "complexity": "medium",
+   "importance": "high"
   },
   "43": {
    "status": "merged",
@@ -175,7 +250,31 @@
   },
   "44": {
    "status": "unfiled",
-   "note": "Draft comment on #1248 ready; not posted."
+   "note": "Draft comment on #1248 ready; not posted.",
+   "found": "2026-12-04",
+   "complexity": "low",
+   "importance": "medium"
+  },
+  "45": {
+   "status": "unfiled",
+   "note": "",
+   "found": "2026-12-05",
+   "complexity": "high",
+   "importance": "medium"
+  },
+  "46": {
+   "status": "unfiled",
+   "note": "",
+   "found": "2026-12-05",
+   "complexity": "low",
+   "importance": "high"
+  },
+  "47": {
+   "status": "unfiled",
+   "note": "",
+   "found": "2026-12-05",
+   "complexity": "medium",
+   "importance": "low"
   }
  }
 }
