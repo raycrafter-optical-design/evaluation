@@ -6,8 +6,9 @@ Usage (from the repository root)::
 
 For each design in ``designs/from_zemax/<name>/`` this fills ``HTML_summary/template.html`` from
 the design's result files (see ``pages/bespoke_page.py`` and ``pages/generic_page.py``) to give
-``HTML_summary/index.html``. It then writes ``index.html`` in the repository root, listing the
-designs by kind, and the redirect pages at the designs' old addresses. The output is committed,
+``HTML_summary/index.html``. It then writes ``index.html`` in the repository root (a tile for
+each kind of design), a page for each kind (``designs/<kind>/index.html``), the upstream issues
+page (``upstream/index.html``) and the redirect pages at the designs' old addresses. The output is committed,
 so GitHub Pages needs no build step.
 
 For each design in ``designs/from_raycrafter/<name>/`` it writes ``HTML_summary/index.html`` from
@@ -29,8 +30,10 @@ from evaluation_tools.designs import (
     load_json,
 )
 from evaluation_tools.pages import bespoke_page, blackbox_page, generic_page, raycrafter_page
-from evaluation_tools.pages.landing import build_landing
+from evaluation_tools.pages.home_page import build_landing
 from evaluation_tools.pages.redirects import write_redirects
+from evaluation_tools.pages.section_pages import build_section_pages
+from evaluation_tools.pages.upstream_page import build_upstream_page
 
 
 def build_entries(root: Path = REPO_ROOT, write: bool = True) -> list[dict]:
@@ -92,6 +95,8 @@ def main(root: Path = REPO_ROOT) -> None:
     entries = build_entries(root)
     build_landing(entries, root)
     print("wrote", root / "index.html")
+    for path in [*build_section_pages(entries, root), build_upstream_page(root)]:
+        print("wrote", path)
     for path in write_redirects(root):
         print("wrote", path)
 

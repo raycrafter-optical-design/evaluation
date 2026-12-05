@@ -450,11 +450,33 @@ def test_the_rms_wavefront_is_compared_with_the_map_of_zemax(monkeypatch, tmp_pa
     monkeypatch.setattr(compare_raycrafter.zemax, "wavefront_map_has_light", lambda p: True)
     monkeypatch.setattr(compare_raycrafter.zemax, "wavefront_map_rms_waves", lambda p: 7.613)
     monkeypatch.setattr(compare_raycrafter, "raycrafter_map_rms_waves", lambda bench, i: 7.620)
+    smooth = np.add.outer(np.arange(4.0), np.arange(4.0)) * 0.01  # steps of 0.01 wave
+    monkeypatch.setattr(compare_raycrafter.zemax, "grid", lambda p: smooth)
 
     found = compare_raycrafter.rms_wavefront_against_map(psf_bench(7.642), 0, path)
 
     # RayCrafter's number is that of its own map, fitted as Zemax's; its reported one is beside
     assert found == {"zemax": 7.613, "raycrafter": 7.620, "raycrafter_reported": 7.642}
+
+
+def test_a_map_that_steps_by_waves_between_nodes_is_also_compared_node_by_node(
+    monkeypatch, tmp_path
+):
+    path = tmp_path / "wavefront_map_grid.csv"
+    path.write_text("")
+    monkeypatch.setattr(compare_raycrafter.zemax, "wavefront_map_has_light", lambda p: True)
+    monkeypatch.setattr(compare_raycrafter.zemax, "wavefront_map_rms_waves", lambda p: 303.0)
+    monkeypatch.setattr(compare_raycrafter, "raycrafter_map_rms_waves", lambda bench, i: 310.0)
+    steep = np.add.outer(np.arange(4.0), np.arange(4.0)) * 5.0  # steps of 5 waves
+    monkeypatch.setattr(compare_raycrafter.zemax, "grid", lambda p: steep)
+    monkeypatch.setattr(
+        compare_raycrafter, "node_comparison", lambda bench, i, p: {"rms_difference_waves": 1e-3}
+    )
+
+    found = compare_raycrafter.rms_wavefront_against_map(psf_bench(309.0), 0, path)
+
+    assert found["node_by_node"] == {"rms_difference_waves": 1e-3}
+    assert found["zemax"] == 303.0 and found["raycrafter"] == 310.0
 
 
 def test_no_comparison_with_the_map_where_zemax_made_none(tmp_path):

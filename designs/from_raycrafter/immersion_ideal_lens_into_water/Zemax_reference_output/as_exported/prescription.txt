@@ -2,7 +2,7 @@ System/Prescription Data
 
 File : immersion_ideal_lens_into_water.zmx
 Title: 
-Date : 03/12/2026
+Date : 05/12/2026
 
 
 GENERAL LENS DATA:
@@ -29,11 +29,11 @@ Pressure (ATM)          : 	    1.00000E+00
 Adjust Index Data To Environment  :	Off
 Effective Focal Length  :	              50	(in air at system temperature and pressure)
 Effective Focal Length  :	              50	(in image space)
-Back Focal Length       :	   -0.0001316831
+Back Focal Length       :	    1.560898e-07
 Total Track             :	        86.73417
 Image Space F/#         :	               5
 Paraxial Working F/#    :	               5
-Working F/#             :	        5.014015
+Working F/#             :	        5.014014
 Image Space NA          :	      0.09950372
 Object Space NA         :	           5e-10
 Stop Radius             :	               5
@@ -42,7 +42,7 @@ Paraxial Magnification  :	               0
 Entrance Pupil Diameter :	              10
 Entrance Pupil Position :	               0
 Exit Pupil Diameter     :	        16.66667
-Exit Pupil Position     :	       -83.33346
+Exit Pupil Position     :	       -83.33333
 Field Type              : 	Angle in degrees
 Maximum Radial Field    :	               0
 Primary Wavelength [µm] :	            0.55
@@ -80,8 +80,8 @@ SURFACE DATA SUMMARY:
 Surf       	Type        	Radius        	Thickness           	Glass      	  Clear Diam   	  Chip Zone  	  Mech Diam       	   Conic        	Comment
  OBJ	 STANDARD	       Infinity	       Infinity	                     	             0	             0	             0	              0	 
  STO	 STANDARD	       Infinity	             20	                     	            10	             0	            10	              0	 
-   2	 PARAXIAL	              -	       66.73417	 1.333403, 55.760038	          25.4	             0	          25.4	              -	 RayCrafter medium
- IMA	 STANDARD	       Infinity	               	                     	  2.633661e-05	             0	  2.633661e-05	              0	 
+   2	 PARAXIAL	              -	       66.73417	 1.333399, 55.853821	          25.4	             0	          25.4	              -	 RayCrafter material WATER - RayCrafter medium
+ IMA	 STANDARD	       Infinity	               	                     	  3.121795e-08	             0	  3.121795e-08	              0	 RayCrafter material WATER
  
 
 
@@ -91,14 +91,14 @@ Surface OBJ STANDARD
 
 Surface STO STANDARD 
 
-Surface   2 PARAXIAL RayCrafter medium
+Surface   2 PARAXIAL RayCrafter material WATER - RayCrafter medium
 Focal length             :               50
 OPD Mode                 :                1
 Aperture                 : Circular Aperture
 Minimum Radius           :                0
 Maximum Radius           :             12.7
 
-Surface IMA STANDARD 
+Surface IMA STANDARD RayCrafter material WATER
  
 EDGE THICKNESS DATA:
 
@@ -122,7 +122,7 @@ Wavelengths are measured in air at the system temperature and pressure.
 Surf                 	 Glass 	   Temp      	Pres  	   0.55000000
    0 	                       	  20.00 	    1.00  	  1.0000000000	
    1 	                       	  20.00 	    1.00  	  1.0000000000	
-   2              	   <MODEL>	  20.00 	   1.00 	  1.3346798140	
+   2              	   <MODEL>	  20.00 	   1.00 	  1.3346833332	
    3 	                       	  20.00 	    1.00  	  1.0000000000	
  
 THERMAL COEFFICIENT OF EXPANSION DATA:
@@ -145,11 +145,11 @@ Surf           	R11           	R12            	R13                 	X          	
     	  0.0000000000 	  1.0000000000 	  0.0000000000 	  0.000000000E+00 	  0.000000000E+00
     	  0.0000000000 	  0.0000000000 	  1.0000000000 	  0.000000000E+00 	  0.000000000E+00
 
-  2 	  1.0000000000 	  0.0000000000 	  0.0000000000 	  0.000000000E+00 	  0.000000000E+00 	RayCrafter medium
+  2 	  1.0000000000 	  0.0000000000 	  0.0000000000 	  0.000000000E+00 	  0.000000000E+00 	RayCrafter material WATER - RayCrafter medium
     	  0.0000000000 	  1.0000000000 	  0.0000000000 	  0.000000000E+00 	  0.000000000E+00
     	  0.0000000000 	  0.0000000000 	  1.0000000000 	  2.000000000E+01 	  0.000000000E+00
 
-  3 	  1.0000000000 	  0.0000000000 	  0.0000000000 	  0.000000000E+00 	  0.000000000E+00 	
+  3 	  1.0000000000 	  0.0000000000 	  0.0000000000 	  0.000000000E+00 	  0.000000000E+00 	RayCrafter material WATER
     	  0.0000000000 	  1.0000000000 	  0.0000000000 	  0.000000000E+00 	  0.000000000E+00
     	  0.0000000000 	  0.0000000000 	  1.0000000000 	  8.673416645E+01 	  0.000000000E+00
 
@@ -160,8 +160,8 @@ Reference Surface: 1
 
 Surf             	X              	Y              	Z
   1              	-              	-              	- 	
-  2              	-              	-              	- 	RayCrafter medium
-  3              	-              	-              	- 	
+  2              	-              	-              	- 	RayCrafter material WATER - RayCrafter medium
+  3              	-              	-              	- 	RayCrafter material WATER
  
 ELEMENT VOLUME DATA:
 
@@ -197,11 +197,11 @@ The index in both the object space and image space is considered.
                                  	Object Space           	Image Space
 W = 	0.550000	(Primary)
 Focal Length          : 	         -50.000000 	          50.000000
-Focal Planes          : 	         -30.000000 	          -0.000132
-Principal Planes      : 	          20.000000 	         -50.000132
-Anti-Principal Planes : 	         -80.000000 	          49.999868
-Nodal Planes          : 	          20.000000 	         -50.000132
-Anti-Nodal Planes     : 	         -80.000000 	          49.999868
+Focal Planes          : 	         -30.000000 	           0.000000
+Principal Planes      : 	          20.000000 	         -50.000000
+Anti-Principal Planes : 	         -80.000000 	          50.000000
+Nodal Planes          : 	          20.000000 	         -50.000000
+Anti-Nodal Planes     : 	         -80.000000 	          50.000000
  
 PHYSICAL OPTICS PROPAGATION SETTINGS SUMMARY:
 
@@ -219,14 +219,14 @@ Do Not Rescale Beam Size Using Ray Data: Off
 Use Angular Spectrum Propagator        : Off
 Use X-Axis Reference                   : Off
 Output Pilot Radius                    : Best Fit
-   2 PARAXIAL   RayCrafter medium
+   2 PARAXIALRayCrafter material WA
 Use Rays To Propagate To Next Surface  : Off
 Recompute Pilot Beam                   : Off
 Do Not Rescale Beam Size Using Ray Data: Off
 Use Angular Spectrum Propagator        : Off
 Use X-Axis Reference                   : Off
 Output Pilot Radius                    : Best Fit
- IMA STANDARD                    
+ IMA STANDARDRayCrafter material WA
 Use Rays To Propagate To Next Surface  : Off
 Recompute Pilot Beam                   : Off
 Do Not Rescale Beam Size Using Ray Data: Off

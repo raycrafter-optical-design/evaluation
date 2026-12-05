@@ -1,8 +1,8 @@
 {
  "versions": {
   "optiland": "0.6.3",
-  "raycrafter": "0.0.9.dev164+g5ecb2efda",
-  "raycrafter_commit": "5ecb2efda7f1c6ef7b6a72fac061fb37b540c36f"
+  "raycrafter": "0.0.9.dev182+gbcad38e18",
+  "raycrafter_commit": "bcad38e18285c289b55d404b302afeab8c8e466e"
  },
  "raycrafter_branch": "dev (not the release on PyPI)",
  "import_notes": [
@@ -46,8 +46,16 @@
     "ray_fan_one_program_percent": 0.0,
     "rms_wavefront_map_waves": {
      "zemax": 7.612633666771183,
-     "raycrafter": 7.659251253800079,
-     "raycrafter_reported": 7.651114846879799
+     "raycrafter": 7.641508790673888,
+     "raycrafter_reported": 7.651114846879799,
+     "node_by_node": {
+      "rms_difference_waves": 5.847810171473435e-06,
+      "nodes": 3001,
+      "nodes_missing_in_raycrafter": 0,
+      "worst_node_waves": 2.5164197207772077e-05,
+      "x_spacing": 1.0000003191072802,
+      "median_step_waves": 0.6739449934600001
+     }
     }
    }
   ],
@@ -55,6 +63,7 @@
   "chief_ray_height_worst_difference_mm": 0.0,
   "chief_ray_left_out_fields": [],
   "chief_ray_one_program_blocks_fields": [],
-  "other_wavelengths": []
+  "other_wavelengths": [],
+  "psf_sections": []
  }
 }

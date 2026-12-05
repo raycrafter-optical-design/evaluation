@@ -30,12 +30,12 @@
 <header class="top">
   <p class="eyebrow">RayCrafter (dev) vs Zemax</p>
   <h1>Custom medium and a diamond window: RayCrafter (dev) against Zemax</h1>
-  <p class="lede">A custom medium and a diamond window, exported by RayCrafter and traced by Zemax. Rays, fans and slopes match (7.79e-08 mm). The one Partial row is the index of diamond: Zemax's is 2.4229571 and RayCrafter's 2.4229513, 5.8e-06 apart (raycrafter #241, open).</p><details class="more"><summary>More detail</summary>A custom medium and a diamond window, exported by RayCrafter and traced by Zemax. Zemax's model-glass formula is RayCrafter's since <a href="https://github.com/raycrafter-optical-design/raycrafter/issues/240">raycrafter #240</a>, so dispersion is not what is left. The rays, fans and slopes now match (7.79e-08 mm and 5.9e-17; they were Partial before). The one Partial row is the index of diamond: the export writes it as a model glass of n_d 2.42 and V_d 55.3, Zemax's index of it at the design's wavelength is 2.4229571 and RayCrafter's 2.4229513, 5.8e-06 apart (<a href="https://github.com/raycrafter-optical-design/raycrafter/issues/241">raycrafter #241</a>, open).</details>
+  <p class="lede">Zemax run on the new export: the custom medium and the diamond window, written as model glasses, have RayCrafter's index at the design's wavelength (differences 0 and 1e-8), and every row matches (<a href="https://github.com/raycrafter-optical-design/raycrafter/issues/241">raycrafter #241</a>).</p><details class="more"><summary>More detail</summary>Away from the design's wavelength the diamond's fit is looser and not scored: Zemax minus RayCrafter is 2e-5 at 0.4861 um, 1e-5 at 0.5876 um and -1e-3 at 0.92 um.</details>
   <div class="meta">
-    <span>RayCrafter dev <b>5ecb2efd</b></span>
+    <span>RayCrafter dev <b>bcad38e1</b></span>
     <span>Zemax <b>24.1.3</b></span>
     <span>λ <b>0.55 µm</b></span>
-    <span>Zemax run <b>2026-12-03</b></span>
+    <span>Zemax run <b>2026-12-05 10:07</b></span>
   </div>
 </header>
 
@@ -57,20 +57,15 @@
 <section id="verdict">
   <h2>RayCrafter against Zemax</h2>
   <div class="callout warn"><strong class="h">This is RayCrafter's development branch</strong>
-  <p>RayCrafter at commit <a href="https://github.com/raycrafter-optical-design/raycrafter/commit/5ecb2efda7f1c6ef7b6a72fac061fb37b540c36f">5ecb2efd</a> of
+  <p>RayCrafter at commit <a href="https://github.com/raycrafter-optical-design/raycrafter/commit/bcad38e18285c289b55d404b302afeab8c8e466e">bcad38e1</a> of
   <code>dev</code>, not the release on PyPI. The <code>.zmx</code> was exported at
-  <a href="https://github.com/raycrafter-optical-design/raycrafter/commit/d5d3377b40443593cb14b1a34265eae860570e5e">d5d3377b</a>.</p></div>
+  <a href="https://github.com/raycrafter-optical-design/raycrafter/commit/f3d17b8dd69197250560bda4eedfb339083f8d8d">f3d17b8d</a>.</p></div>
   <p>RayCrafter opens the project itself; Zemax (OpticStudio
   24.1.3) the <code>.zmx</code> RayCrafter exported from it.
   So a difference may be in the export, in a calculation, or in what a quantity means. Each row is
   the largest difference over every field (0°).</p>
-  <div class="tally"><div><b style="color:var(--ok)">17</b><span>matching</span></div><div><b style="color:var(--warn)">1</b><span>partial</span></div><div><b style="color:var(--bad)">0</b><span>failing</span></div></div>
-  <p class="src">Not matching: partial and fail rows.</p>
-  <div class="scroll"><table>
-  <thead><tr><th>Quantity</th><th class="num">Largest difference from Zemax</th><th class="num">Match / partial within</th><th>Result</th></tr></thead>
-  <tbody>
-    <tr><td><a class="row-link" href="#lens-data">Refractive index of each glass</a><span class="src">1.45,60.0, 2.42,55.3, N-BK7, SF5. Different data: 2.42,55.3 (Zemax 2.4229571, RayCrafter 2.4229513)</span></td><td class="num">5.8e−06</td><td class="num">1e−06 / 0.0001</td><td><span class="chip warn">Partial</span></td></tr>
-  </tbody></table></div>
+  <div class="tally"><div><b style="color:var(--ok)">18</b><span>matching</span></div><div><b style="color:var(--warn)">0</b><span>partial</span></div><div><b style="color:var(--bad)">0</b><span>failing</span></div></div>
+  <p class="src">Every row matches Zemax.</p>
   <details class="drilldown"><summary>All 18 rows, matches included</summary>
   <div class="scroll"><table>
   <thead><tr><th>Quantity</th><th class="num">Largest difference from Zemax</th><th class="num">Match / partial within</th><th>Result</th></tr></thead>
@@ -78,16 +73,16 @@
     <tr><td><a class="row-link" href="#zemax-run">Zemax reads the aperture, fields, wavelength and afocal setting that were meant</a></td><td class="num">0 warnings</td><td class="num">0 / 0 warnings</td><td><span class="chip ok">Match</span></td></tr>
     <tr><td><a class="row-link" href="#lens-data">Surfaces: thicknesses, gaps and semi-diameters</a><span class="src">The project file against the lens data Zemax holds</span></td><td class="num">0 mm</td><td class="num">1e−09 / 1e−06 mm</td><td><span class="chip ok">Match</span></td></tr>
     <tr><td><a class="row-link" href="#lens-data">Surfaces: curvatures and conics</a><span class="src">Curvature in 1/mm</span></td><td class="num">0</td><td class="num">1e−12 / 1e−09</td><td><span class="chip ok">Match</span></td></tr>
-    <tr><td><a class="row-link" href="#lens-data">Refractive index of each glass</a><span class="src">1.45,60.0, 2.42,55.3, N-BK7, SF5. Different data: 2.42,55.3 (Zemax 2.4229571, RayCrafter 2.4229513)</span></td><td class="num">5.8e−06</td><td class="num">1e−06 / 0.0001</td><td><span class="chip warn">Partial</span></td></tr>
-    <tr><td><a class="row-link" href="#fig-ray_differences">Rays at the image, ray by ray: position</a><span class="src">The rays that both programs trace and get through: 1261 at 0</span></td><td class="num">7.79e−08 mm</td><td class="num">1e−06 / 0.001 mm</td><td><span class="chip ok">Match</span></td></tr>
+    <tr><td><a class="row-link" href="#lens-data">Refractive index of each glass</a><span class="src">1.45,60.0, 2.42,55.2, N-BK7, SF5</span></td><td class="num">1.21e−08</td><td class="num">1e−06 / 0.0001</td><td><span class="chip ok">Match</span></td></tr>
+    <tr><td><a class="row-link" href="#fig-ray_differences">Rays at the image, ray by ray: position</a><span class="src">The rays that both programs trace and get through: 1261 at 0</span></td><td class="num">1.62e−10 mm</td><td class="num">1e−06 / 0.001 mm</td><td><span class="chip ok">Match</span></td></tr>
     <tr><td><a class="row-link" href="#fig-ray_differences">Rays at the image, ray by ray: slope</a><span class="src">dx/dz and dy/dz</span></td><td class="num">5.9e−17</td><td class="num">1e−08 / 1e−05</td><td><span class="chip ok">Match</span></td></tr>
     <tr><td><a class="row-link" href="#fig-spots">Share of the pupil&#x27;s rays that get through the apertures</a><span class="src">RayCrafter&#x27;s vignetting analysis against the range that Zemax&#x27;s rings of rays allow: at 0, RayCrafter 100.0 %, Zemax 100.0 to 100.0 % (1261 of 1261 rays through)</span></td><td class="num">0 % points</td><td class="num">0.5 / 2 % points</td><td><span class="chip ok">Match</span></td></tr>
     <tr><td><a class="row-link" href="#fig-ray_differences">Chief ray at the image, every field</a></td><td class="num">0 mm</td><td class="num">1e−06 / 0.001 mm</td><td><span class="chip ok">Match</span></td></tr>
-    <tr><td><a class="row-link" href="#numbers">Focal length and f-number</a><span class="src">Compares Zemax&#x27;s image-space F/# with RayCrafter&#x27;s f-number, which is the focal length over the diameter of the beam that gets through; for an unclipped beam that is the same quantity, so the two agree to rounding (they differ only where a rim clips the beam, as on clipped_negative_lens, where it is recorded, not scored)</span></td><td class="num">6.66e−14 %</td><td class="num">0.0001 / 0.1 %</td><td><span class="chip ok">Match</span></td></tr>
+    <tr><td><a class="row-link" href="#numbers">Focal length and f-number</a><span class="src">Compares Zemax&#x27;s Image Space F/# (focal length over its paraxial entrance pupil) with RayCrafter&#x27;s f-number (focal length over the real beam that gets through). They agree to rounding unless the pupil is aberrated, as with a stop behind a focus, or a rim clips the beam (clipped_negative_lens, recorded, not scored)</span><details class="more"><summary>More detail</summary>On evaluation_plane_stop_behind the iris is behind the first lens&#x27;s focus: Zemax&#x27;s paraxial entrance pupil is 12.125 mm across, RayCrafter&#x27;s real beam 12.097 mm, and the rays both programs aim at the iris agree at the image to 2e-8 mm, so the 0.23 % is the definition, as on US02158507-1 (log.md, 2026-12-03).</details></td><td class="num">6.66e−14 %</td><td class="num">0.0001 / 0.1 %</td><td><span class="chip ok">Match</span></td></tr>
     <tr><td><a class="row-link" href="#fig-spots">RMS spot radius, every field</a><span class="src">Zemax by Gaussian quadrature, RayCrafter from its spot diagram</span></td><td class="num">0 %</td><td class="num">0.1 / 2 %</td><td><span class="chip ok">Match</span></td></tr>
-    <tr><td><a class="row-link" href="#fig-ray_differences">Ray fans, tangential and sagittal</a></td><td class="num">7.79e−08 mm</td><td class="num">1e−06 / 0.001 mm</td><td><span class="chip ok">Match</span></td></tr>
-    <tr><td><a class="row-link" href="#fig-spots">RMS spot against focus, every field</a><span class="src">Where the two ranges overlap</span></td><td class="num">0.003097 % of the largest</td><td class="num">0.1 / 2 % of the largest</td><td><span class="chip ok">Match</span></td></tr>
-    <tr><td><a class="row-link" href="#numbers">RMS wavefront, every field</a></td><td class="num">1.45e−05 waves</td><td class="num">0.001 / 0.01 waves, or 1 % of Zemax&#x27;s if larger, to fail</td><td><span class="chip ok">Match</span></td></tr>
+    <tr><td><a class="row-link" href="#fig-ray_differences">Ray fans, tangential and sagittal</a></td><td class="num">1.62e−10 mm</td><td class="num">1e−06 / 0.001 mm</td><td><span class="chip ok">Match</span></td></tr>
+    <tr><td><a class="row-link" href="#fig-spots">RMS spot against focus, every field</a><span class="src">Where the two ranges overlap</span></td><td class="num">0.002949 % of the largest</td><td class="num">0.1 / 2 % of the largest</td><td><span class="chip ok">Match</span></td></tr>
+    <tr><td><a class="row-link" href="#numbers">RMS wavefront, every field</a></td><td class="num">1.41e−05 waves</td><td class="num">0.001 / 0.01 waves, or 1 % of Zemax&#x27;s if larger, to fail</td><td><span class="chip ok">Match</span></td></tr>
     <tr><td><a class="row-link" href="#numbers">Strehl ratio, every field</a><span class="src">RayCrafter&#x27;s Strehl ratio on the pixel grid of Zemax&#x27;s Huygens PSF</span><details class="more"><summary>More detail</summary>Read as Zemax reads its own (its largest pixel); Zemax&#x27;s prints three decimals.</details></td><td class="num">2.85e−05</td><td class="num">0.005 / 0.02</td><td><span class="chip ok">Match</span></td></tr>
     <tr><td><a class="row-link" href="#fig-mtf_field_1">MTF (one wavelength), every field</a><span class="src">At RayCrafter&#x27;s own frequencies</span></td><td class="num">0.001478</td><td class="num">0.005 / 0.02</td><td><span class="chip ok">Match</span></td></tr>
     <tr><td><a class="row-link" href="#fig-mtf_field_1">MTF (one wavelength), cutoff frequency, every field</a><span class="src">Of the fields where Zemax&#x27;s table reaches beyond the cutoff. Cycles/mm, RayCrafter then Zemax: 96 and 95</span></td><td class="num">0.736 %</td><td class="num">2 / 5 %</td><td><span class="chip ok">Match</span></td></tr>
@@ -139,7 +134,7 @@
   <th class="num">Worst ray position difference (mm)</th>
   <th class="num">Worst ray slope difference</th></tr></thead>
   <tbody>
-      <tr><td class="num">0°</td><td class="num">0</td><td class="num">0</td><td class="num">100</td><td class="num">100</td><td class="num">0.001294</td><td class="num">0.001294</td><td class="num">0.995</td><td class="num">0.995</td><td class="num">7.79e-08</td><td class="num">5.898e-17</td></tr>
+      <tr><td class="num">0°</td><td class="num">0</td><td class="num">0</td><td class="num">100</td><td class="num">100</td><td class="num">0.001294</td><td class="num">0.001294</td><td class="num">0.995</td><td class="num">0.995</td><td class="num">1.621e-10</td><td class="num">5.898e-17</td></tr>
   </tbody></table></div>
 </section>
 
@@ -153,7 +148,7 @@
       <tr><td class="num">2</td><td>Standard</td><td class="num">62.75</td><td class="num">62.75</td><td class="num">4</td><td class="mono">N-BK7 <span class="src">SCHOTT, n = 1.518522</span></td><td class="num">12.7</td></tr>
       <tr><td class="num">3</td><td>Standard</td><td class="num">-45.71</td><td class="num">-45.71</td><td class="num">2.5</td><td class="mono">SF5 <span class="src">SCHOTT, n = 1.677118</span></td><td class="num">12.7</td></tr>
       <tr><td class="num">4</td><td>Standard</td><td class="num">-128.23</td><td class="num">-128.23</td><td class="num">30</td><td class="mono">MODEL nd=1.45 Vd=60 <span class="src">AMTIR, n = 1.451603</span></td><td class="num">12.7</td></tr>
-      <tr><td class="num">5</td><td>Standard</td><td class="num">∞</td><td class="num">∞</td><td class="num">3</td><td class="mono">DIAMOND <span class="src">AMTIR, n = 2.422957</span></td><td class="num">12.7</td></tr>
+      <tr><td class="num">5</td><td>Standard</td><td class="num">∞</td><td class="num">∞</td><td class="num">3</td><td class="mono">DIAMOND <span class="src">AMTIR, n = 2.422951</span></td><td class="num">12.7</td></tr>
       <tr><td class="num">6</td><td>Standard</td><td class="num">∞</td><td class="num">∞</td><td class="num">125.925496</td><td class="mono"></td><td class="num">12.7</td></tr>
   </tbody></table></div>
 </section>
@@ -161,7 +156,7 @@
 <section id="zemax-run">
   <h2>How Zemax was run</h2>
   <p>By <code>make_zemax_reference.py</code>, the same way for every design, on
-  2026-12-03, on <code>immersion_diamond_window.zmx</code> exactly as
+  2026-12-05 10:07, on <code>immersion_diamond_window.zmx</code> exactly as
   exported (0 failed steps). <code>zmx_export.json</code> ties
   that file to the project, and the run refuses a file that does not fit it. What is asked for, and
   why: <a href="https://github.com/raycrafter-optical-design/evaluation/blob/main/designs/from_raycrafter/immersion_diamond_window/zemax_analyses.md">zemax_analyses.md</a>; every file:

@@ -1,14 +1,12 @@
-"""The landing page, ``index.html`` in the repository root, listing every design by kind."""
+"""The rows of the tables of designs: each design's title, summary and counts, as ``pages/section_pages.py``
+lists them on the section pages."""
 
 from __future__ import annotations
 
 import html
-from datetime import date
-from pathlib import Path
 
 from evaluation_tools.designs import BLACKBOX, FROM_RAYCRAFTER, FROM_ZEMAX
 from evaluation_tools.pages.comparison import STATUS_CLASS
-from evaluation_tools.pages.output import write_page
 
 # The groups of the designs made in RayCrafter, in the order the page shows them. Each design
 # names its group in its design.json ("group"); this gives the heading for each key.
@@ -23,61 +21,6 @@ RAYCRAFTER_GROUPS = {
     "finite_objects": "Finite objects and distortion",
     "stops_clipping": "Stops and clipping",
 }
-
-
-LANDING_TEMPLATE = """<!doctype html>
-<html lang="en">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>Optiland and RayCrafter against Zemax</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@500;600;700&family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap">
-<link rel="stylesheet" href="style.css">
-</head>
-<body>
-<div class="wrap" style="grid-template-columns:minmax(0,1fr)">
-<main>
-<header class="top">
-  <p class="eyebrow">RayCrafter evaluation</p>
-  <h1>Optiland and RayCrafter against Zemax</h1>
-  <p class="lede">For each optical design, how closely does the open-source ray tracer
-  <a href="https://github.com/optiland/optiland">Optiland</a>, and the lens-level design tool
-  <a href="https://github.com/raycrafter-optical-design/raycrafter">RayCrafter</a> built on it,
-  reproduce what Zemax OpticStudio gives?</p>
-</header>
-
-<section id="about">
-  <h2>What this is</h2>
-  <p>Designs are of three kinds. <b>Made in Zemax:</b> an exported file with Zemax's own numbers for
-  it, which Optiland and RayCrafter are run against. <b>Made in RayCrafter:</b> a project exported
-  to Zemax, which a person runs. Each page gives the verdict first (match, partial or fail, from
-  stated tolerances), then the evidence. Optiland's problems and their upstream status are in
-  <a href="https://github.com/raycrafter-optical-design/evaluation/blob/main/upstream/optiland_issues_found.md">
-  upstream/optiland_issues_found.md</a>.</p>
-  <p><b>Black-box lenses</b> are a third kind: a vendor's lens that only Zemax can trace, compared
-  through a surrogate fitted to rays through it.</p>
-  <p>RayCrafter is also run on made-in-Zemax designs it can load, and compared in its own column.
-  What is tested is RayCrafter's development branch (<code>dev</code>), not the release on PyPI, so
-  it may do things the release does not yet do.
-  RayCrafter does its own calculating: this repository calls it, at a recorded version, and repeats
-  none of it.</p>
-  <p>Each design folder holds the design itself (the Zemax export, or the RayCrafter project), a
-  <code>Zemax_reference_output/</code> folder (what we must match: our own Zemax run, where it has
-  been done), <code>Authors_reference_output/</code> (Zemax output that came with the design), the
-  analyses of each tool with a README listing every file, and the generated page in <code>HTML_summary/</code>.</p>
-</section>
-
-@@GLANCE@@
-
-<footer>Generated @@DATE@@ by <code>evaluation_tools/build_summary.py</code>.
-<a href="https://github.com/raycrafter-optical-design/evaluation">Source on GitHub</a>.</footer>
-</main>
-</div>
-</body>
-</html>
-"""
 
 
 def page_link(entry: dict) -> str:
@@ -109,7 +52,8 @@ def glance_row_html(entry: dict) -> str:
     title = html.escape(entry["design"]["title"])
     summary = html.escape(entry["design"]["summary"])
     if entry["kind"] == FROM_RAYCRAFTER and "raycrafter_counts" not in entry:
-        counts = '<span class="src">Zemax not run yet.</span>'
+        waiting = "Awaiting a Zemax run of the new export." if entry.get("new_export") else ""
+        counts = f'<span class="src">{waiting or "Zemax not run yet."}</span>'
         link = f"<b>{title}</b>"
     else:
         counts = ""
@@ -132,39 +76,6 @@ def glance_row_html(entry: dict) -> str:
     )
 
 
-def glance_html(entries: list[dict]) -> str:
-    """Every design in one table: title and summary, and each tool's counts. The designs made in
-    RayCrafter are under group headings (``RAYCRAFTER_GROUPS``), "Other" last."""
-    sections = [group_row_html("Made in Zemax")]
-    sections += [glance_row_html(entry) for entry in entries if entry["kind"] == FROM_ZEMAX]
-    for key, title in [*RAYCRAFTER_GROUPS.items(), (None, "Other")]:
-        members = [
-            entry
-            for entry in entries
-            if entry["kind"] == FROM_RAYCRAFTER and group_key(entry) == key
-        ]
-        if not members:
-            continue
-        sections.append(group_row_html(f"Made in RayCrafter: {title}"))
-        sections += [glance_row_html(entry) for entry in members]
-    boxes = [entry for entry in entries if entry["kind"] == BLACKBOX]
-    if boxes:
-        sections.append(group_row_html("Black-box lenses: a surrogate in Optiland"))
-        sections += [glance_row_html(entry) for entry in boxes]
-    return (
-        '<section id="at-a-glance">\n  <h2>At a glance</h2>\n'
-        "  <p>Made in Zemax: can Optiland, and RayCrafter, read the Zemax file and give what Zemax\n"
-        "  gives? Made in RayCrafter: does the Zemax file RayCrafter exports give, in Zemax, what\n"
-        "  RayCrafter says it should? Those are grouped by what each design tests. The counts are of\n"
-        "  the rows of each tool's comparison with Zemax, as in the table on the design's page; each\n"
-        "  title links to that page.</p>\n"
-        '  <div class="scroll"><table class="glance">\n'
-        "  <thead><tr><th>Design</th><th>Against Zemax</th></tr></thead>\n  <tbody>\n"
-        + "\n".join(sections)
-        + "\n  </tbody></table></div>\n</section>"
-    )
-
-
 def group_row_html(heading: str) -> str:
     """A heading row spanning the table."""
     return f'    <tr class="group-row"><th colspan="2">{html.escape(heading)}</th></tr>'
@@ -174,22 +85,3 @@ def group_key(entry: dict) -> str | None:
     """The group a design belongs to, or None if its ``design.json`` names no listed group."""
     group = entry["design"].get("group")
     return group if group in RAYCRAFTER_GROUPS else None
-
-
-def build_landing(entries: list[dict], root: Path) -> None:
-    """Write ``index.html`` in the repository root, with the designs of each kind together.
-
-    Parameters
-    ----------
-    entries : list of dict
-        Built designs: ``design`` (its design.json), ``kind``, ``dir_name``, ``counts`` (Optiland's;
-        designs made in Zemax only) and, where RayCrafter was compared, ``raycrafter_counts``.
-        A design made in RayCrafter without counts has no page yet, so no link.
-    root : pathlib.Path
-        The repository root.
-    """
-
-    page = LANDING_TEMPLATE.replace("@@GLANCE@@", glance_html(entries)).replace(
-        "@@DATE@@", date.today().isoformat()
-    )
-    write_page((root / "index.html"), page)

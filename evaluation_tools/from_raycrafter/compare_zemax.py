@@ -301,9 +301,26 @@ def pair_glass_indices(
 def glass_indices(bench: Bench, project: dict, system: dict) -> list[dict[str, Any]]:
     """The index of every glass at Zemax's primary wavelength: RayCrafter's and Zemax's."""
     wavelength_um = primary_wavelength_um(system)
-    surfaces = build_optic(bench.state()).surfaces.surfaces[1:-1]  # not object or image
+    optic_surfaces = build_optic(bench.state()).surfaces.surfaces
+    surfaces = optic_surfaces[1:-1]  # not object or image
     indices = [float(np.ravel(each.material_post.n(wavelength_um))[0]) for each in surfaces]
-    return pair_glass_indices(indices, project, system)
+    object_index = float(np.ravel(optic_surfaces[0].material_post.n(wavelength_um))[0])
+    return object_medium_row(system, object_index) + pair_glass_indices(indices, project, system)
+
+
+def object_medium_row(system: dict, raycrafter_index: float) -> list[dict[str, Any]]:
+    """The object's medium (Zemax's glass on surface 0) as a row beside RayCrafter's; empty if
+    Zemax has none (an object in air). Its index is part of what a design in water or oil tests."""
+    material = system["surfaces"][0]["material"]
+    if not material:
+        return []
+    return [
+        {
+            "glass": f"{material} (object medium)",
+            "zemax": system["surfaces"][0]["index"],
+            "raycrafter": raycrafter_index,
+        }
+    ]
 
 
 # ------------------------------------------------------------------ one design ---
@@ -369,13 +386,22 @@ def light_share(bench: Bench, index: int, traced: dict[str, np.ndarray]) -> dict
     state = bench.state()
     angle_deg = abs(chief_ray_angle_deg(state, state.fields[index]))
     # An angle of exactly 0 is not accepted as a range to swing the field over.
-    swung = bench.vignetting(index, max_angle_deg=max(angle_deg, 1e-6), points=2)
+    zemax_bounds = {
+        "estimate": zemax_share.estimate,
+        "low": zemax_share.low,
+        "high": zemax_share.high,
+    }
+    try:
+        swung = bench.vignetting(index, max_angle_deg=max(angle_deg, 1e-6), points=2)
+    except AssertionError as error:
+        # RayCrafter's vignetting fails with the evaluation plane in front of the stop (raycrafter
+        # #263): recorded as declined, not hidden, and not asked of the rows that need a number.
+        return {
+            "zemax_share": zemax_bounds,
+            "raycrafter_vignetting_declined": f"Bench.vignetting raised {type(error).__name__}",
+        }
     return {
-        "zemax_share": {
-            "estimate": zemax_share.estimate,
-            "low": zemax_share.low,
-            "high": zemax_share.high,
-        },
+        "zemax_share": zemax_bounds,
         "raycrafter_vignetting_share": float(swung.transmitted[-1]),
     }
 
@@ -387,15 +413,27 @@ class Comparison:
     ----------
     design_dir : pathlib.Path
         A folder in ``designs/from_raycrafter/`` on which Zemax has been run.
+    system : str
+        The Zemax system compared: ``as_exported``, or one of the evaluation plane's
+        (``evaluation_plane_comparison.py``).
+    evaluation_plane_mm : float, optional
+        Put RayCrafter's evaluation plane here, so that every analysis that follows it is
+        taken there (raycrafter #245); the image plane if None.
     """
 
-    def __init__(self, design_dir: Path) -> None:
+    # Whether Zemax made ray and OPD fans and a through-focus scan of each field.
+    has_fans = True
+
+    def __init__(
+        self, design_dir: Path, system: str = SYSTEM, evaluation_plane_mm: float | None = None
+    ) -> None:
         self.design_dir = design_dir
+        self.system_name = system
         self.record = load_json(design_dir / RECORD_FILE)
-        self.folder = zemax.reference_folder(design_dir) / SYSTEM
+        self.folder = zemax.reference_folder(design_dir) / system
         self.system = load_json(self.folder / "system.json")
         self.run = load_json(zemax.reference_folder(design_dir) / "run.json")
-        self.numbers = zemax.read_table(self.folder / "fields.csv")
+        self.numbers = self.read_numbers()
         self.rays = zemax.rays_by(self.folder / "rays_at_image.csv", "field")
         self.unit = FIELD_UNITS[self.system["field_type"]]
         self.afocal = bool(self.system["afocal_image_space"])
@@ -411,11 +449,25 @@ class Comparison:
         self._field_results: list[dict[str, Any]] | None = None
         self.bench = Bench(empty=True)
         self.bench.load_project(design_dir / self.record["raycrafter"])
+        if evaluation_plane_mm is not None:
+            self.bench.evaluation_plane = evaluation_plane_mm
         self.check_fields()
         scan = self.folder / "field_scan.csv"
         self.scan = zemax.read_table(scan) if scan.exists() else []
         # Swinging a beam is for fields that are angles; object heights are compared one by one.
         self.swept = bool(self.scan) and self.unit == "deg"
+
+    def read_numbers(self) -> list[dict[str, Any]]:
+        """Zemax's numbers of each field (``fields.csv``)."""
+        return zemax.read_table(self.folder / "fields.csv")
+
+    def chief_ray_mm(self, index: int) -> tuple[float, float]:
+        """RayCrafter's chief ray at the image (x, y) of a field."""
+        return tuple(self.bench.summary().chief_ray_image_mm[index])
+
+    def slopes(self, traced: dict[str, np.ndarray]) -> tuple[np.ndarray, np.ndarray]:
+        """dx/dz and dy/dz of Zemax's rays in front of the image."""
+        return geometric_slopes(traced, self.system)
 
     def check_fields(self) -> None:
         """Stop unless RayCrafter's fields and Zemax's are the same, in the same order."""
@@ -467,6 +519,14 @@ class Comparison:
         footprints = compare_footprints(self.design_dir, self.bench)
         if footprints:  # surfaces the settings ask Zemax's Footprint Diagram for (raycrafter #238)
             result["footprints"] = footprints
+        # Imported here: ``evaluation_plane_comparison`` builds on this module.
+        from evaluation_tools.from_raycrafter.evaluation_plane_comparison import (
+            compare_evaluation_plane,
+        )
+
+        plane = compare_evaluation_plane(self.design_dir)
+        if plane:  # RayCrafter and Zemax evaluated at a plane inside the design (#245)
+            result["evaluation_plane"] = plane
         return result
 
     def extra_fields(self) -> list[dict[str, Any]]:
@@ -499,7 +559,7 @@ class Comparison:
             "extra_field": extra["number"],
             "chief_ray_mm": {
                 "zemax": number["chief_y_mm"],
-                "raycrafter": self.bench.summary().chief_ray_image_mm[index][1],
+                "raycrafter": self.chief_ray_mm(index)[1],
             },
             "rays_stopped": {"zemax": int((~through(traced)).sum())},
             "light_through": {
@@ -585,7 +645,7 @@ class Comparison:
         traced = self.rays[number["field"]]
         x, y = rays_on_image(traced, self.afocal)
         their_rings = self.zemax_rings()
-        slope_x, slope_y = geometric_slopes(traced, self.system)
+        slope_x, slope_y = self.slopes(traced)
         slope_x, slope_y = self.parity * slope_x, self.parity * slope_y
         # RayCrafter draws Zemax's own hexapolar grid (same rings, same order), so ray i is ray i.
         pattern_size = 1 + 3 * their_rings * (their_rings + 1)
@@ -606,7 +666,7 @@ class Comparison:
             slope = np.hypot(ours[mine, 2] - slope_x[theirs], ours[mine, 3] - slope_y[theirs])
         else:
             counts = {"raycrafter": pattern_size - spot.pattern_rays_through}
-        chief = self.bench.summary().chief_ray_image_mm[index]
+        chief = self.chief_ray_mm(index)
         psf = self.bench.psf(index)
         result: dict[str, Any] = {
             "field": self.field_values[index],
@@ -655,8 +715,9 @@ class Comparison:
                 )
             fine = fine_rms_spot(self.bench, index)
             result["raycrafter_fine_rms_spot_mm"], result["raycrafter_fine_rms_pattern"] = fine
-            result["ray_fan_worst_difference_mm"] = self.ray_fan(index)
-            result["through_focus"] = self.through_focus(index)
+            if self.has_fans:
+                result["ray_fan_worst_difference_mm"] = self.ray_fan(index)
+                result["through_focus"] = self.through_focus(index)
         if not self.swept and np.isfinite(psf.rms_wavefront_waves):
             result["rms_wavefront_waves"] = {
                 "zemax": number["rms_wavefront_centroid_waves"],
@@ -690,7 +751,7 @@ class Comparison:
         curves = self.details(index) / "fft_mtf_curves.csv"
         if not curves.exists():
             return {"not_run": "Zemax was not asked for an MTF"}
-        folder = f"{SYSTEM}/{self.details(index).name}/fft_mtf:"
+        folder = f"{self.system_name}/{self.details(index).name}/fft_mtf:"
         for warning in self.run["warnings"]:
             if warning.startswith(folder) and "Sampling too low" in warning:
                 return {"not_comparable": "Zemax says its sampling is too low at this field"}

@@ -2,7 +2,7 @@ System/Prescription Data
 
 File : immersion_object_under_coverslip.zmx
 Title: 
-Date : 03/12/2026
+Date : 05/12/2026
 
 
 GENERAL LENS DATA:
@@ -31,22 +31,22 @@ Effective Focal Length  :	        50.13733	(in air at system temperature and pre
 Effective Focal Length  :	        50.13733	(in image space)
 Back Focal Length       :	        43.40831
 Total Track             :	        204.3845
-Image Space F/#         :	        1115.006
+Image Space F/#         :	        1115.009
 Paraxial Working F/#    :	        18.21856
 Working F/#             :	        18.05035
 Image Space NA          :	       0.0274342
 Object Space NA         :	            0.03
-Stop Radius             :	      0.02248298
+Stop Radius             :	      0.02248292
 Paraxial Image Height   :	               0
 Paraxial Magnification  :	        -1.09339
-Entrance Pupil Diameter :	      0.04496596
+Entrance Pupil Diameter :	      0.04496584
 Entrance Pupil Position :	               0
-Exit Pupil Diameter     :	      0.04989702
+Exit Pupil Diameter     :	      0.04989688
 Exit Pupil Position     :	        1.422489
 Field Type              : 	Object height in Millimeters
 Maximum Radial Field    :	               0
 Primary Wavelength [µm] :	            0.55
-Angular Magnification   :	       -1.200735
+Angular Magnification   :	       -1.200738
 Lens Units              :	   Millimeters
 Source Units            :	   Watts 
 Analysis Units          :	   Watts/cm^2 
@@ -78,19 +78,19 @@ D = 	       -1.71
 SURFACE DATA SUMMARY:
 
 Surf       	Type        	Radius        	Thickness           	Glass      	  Clear Diam   	  Chip Zone  	  Mech Diam       	   Conic        	Comment
- OBJ	 STANDARD	       Infinity	              1	 1.333403, 55.760038	             0	             0	            22	              0	 RayCrafter medium
+ OBJ	 STANDARD	       Infinity	              1	 1.333399, 55.853821	             0	             0	            22	              0	 RayCrafter material WATER - RayCrafter medium
  STO	 STANDARD	       Infinity	           0.17	                N-BK7	            22	             0	            22	              0	 
    2	 STANDARD	       Infinity	             95	                     	            22	             0	            22	              0	 
    3	 STANDARD	          33.34	              9	              N-BAF10	          25.4	             0	          25.4	              0	 
    4	 STANDARD	         -22.28	            2.5	                 SF10	          25.4	             0	          25.4	              0	 
    5	 STANDARD	        -291.07	       97.71454	                     	          25.4	             0	          25.4	              0	 
- IMA	 STANDARD	       Infinity	               	                     	    0.01407204	             0	    0.01407204	              0	 
+ IMA	 STANDARD	       Infinity	               	                     	    0.01407191	             0	    0.01407191	              0	 
  
 
 
 SURFACE DATA DETAIL:
 
-Surface OBJ STANDARD RayCrafter medium
+Surface OBJ STANDARD RayCrafter material WATER - RayCrafter medium
 
 Surface STO STANDARD 
 Aperture                 : Circular Aperture
@@ -147,7 +147,7 @@ Index data is relative to air at the system temperature and pressure.
 Wavelengths are measured in air at the system temperature and pressure.
  
 Surf                 	 Glass 	   Temp      	Pres  	   0.55000000
-   0              	   <MODEL>	  20.00 	   1.00 	  1.3346798140	
+   0              	   <MODEL>	  20.00 	   1.00 	  1.3346833332	
    1 	                 N-BK7 	  20.00 	    1.00  	  1.5185223876	 step 0.5 available      
    2 	                       	  20.00 	    1.00  	  1.0000000000	
    3 	               N-BAF10 	  20.00 	    1.00  	  1.6730569474	        
@@ -174,7 +174,7 @@ Surf           	R11           	R12            	R13                 	X          	
                	R21            	R22            	R23                 	Y          	   Tilt Y
                	R31            	R32            	R33                 	Z          	   Tilt Z
 
-  0 	  1.0000000000 	  0.0000000000 	  0.0000000000 	  0.000000000E+00 	  0.000000000E+00 	RayCrafter medium
+  0 	  1.0000000000 	  0.0000000000 	  0.0000000000 	  0.000000000E+00 	  0.000000000E+00 	RayCrafter material WATER - RayCrafter medium
     	  0.0000000000 	  1.0000000000 	  0.0000000000 	  0.000000000E+00 	  0.000000000E+00
     	  0.0000000000 	  0.0000000000 	  1.0000000000 	 -1.000000000E+00 	  0.000000000E+00
 
@@ -208,7 +208,7 @@ GLOBAL SURFACE CENTER OF CURVATURE POINTS:
 Reference Surface: 1
 
 Surf             	X              	Y              	Z
-  0              	-              	-              	- 	RayCrafter medium
+  0              	-              	-              	- 	RayCrafter material WATER - RayCrafter medium
   1              	-              	-              	- 	
   2              	-              	-              	- 	
   3 	  0.0000000000 	  0.0000000000 	128.5100000000 	
@@ -251,16 +251,16 @@ The index in both the object space and image space is considered.
 
                                  	Object Space           	Image Space
 W = 	0.550000	(Primary)
-Focal Length          : 	         -66.917289 	          50.137335
-Focal Planes          : 	          60.201661 	         -54.306226
-Principal Planes      : 	         127.118950 	        -104.443561
-Anti-Principal Planes : 	          -6.715627 	          -4.168891
-Nodal Planes          : 	         110.338996 	        -121.223515
-Anti-Nodal Planes     : 	          10.064326 	          12.611063
+Focal Length          : 	         -66.917465 	          50.137335
+Focal Planes          : 	          60.201820 	         -54.306226
+Principal Planes      : 	         127.119285 	        -104.443561
+Anti-Principal Planes : 	          -6.715645 	          -4.168891
+Nodal Planes          : 	         110.339155 	        -121.223691
+Anti-Nodal Planes     : 	          10.064485 	          12.611239
  
 PHYSICAL OPTICS PROPAGATION SETTINGS SUMMARY:
 
- OBJ STANDARD   RayCrafter medium
+ OBJ STANDARDRayCrafter material WA
 Use Rays To Propagate To Next Surface  : Off
 Recompute Pilot Beam                   : Off
 Do Not Rescale Beam Size Using Ray Data: Off

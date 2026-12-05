@@ -2,7 +2,7 @@ System/Prescription Data
 
 File : immersion_achromat_into_water.zmx
 Title: 
-Date : 03/12/2026
+Date : 05/12/2026
 
 
 GENERAL LENS DATA:
@@ -27,14 +27,14 @@ OPD Modulo 2 Pi         :	Off
 Temperature (C)         : 	    2.00000E+01
 Pressure (ATM)          : 	    1.00000E+00
 Adjust Index Data To Environment  :	Off
-Effective Focal Length  :	        52.77125	(in air at system temperature and pressure)
-Effective Focal Length  :	        52.77125	(in image space)
-Back Focal Length       :	      -0.0120263
+Effective Focal Length  :	        52.77128	(in air at system temperature and pressure)
+Effective Focal Length  :	        52.77128	(in image space)
+Back Focal Length       :	     -0.01188056
 Total Track             :	        92.49587
-Image Space F/#         :	        5.277125
-Paraxial Working F/#    :	        5.277125
-Working F/#             :	        5.266805
-Image Space NA          :	       0.0943261
+Image Space F/#         :	        5.277128
+Paraxial Working F/#    :	        5.277128
+Working F/#             :	        5.266808
+Image Space NA          :	      0.09432605
 Object Space NA         :	           5e-10
 Stop Radius             :	               5
 Paraxial Image Height   :	               0
@@ -42,11 +42,11 @@ Paraxial Magnification  :	               0
 Entrance Pupil Diameter :	              10
 Entrance Pupil Position :	               0
 Exit Pupil Diameter     :	        15.96783
-Exit Pupil Position     :	       -84.27628
+Exit Pupil Position     :	       -84.27614
 Field Type              : 	Angle in degrees
 Maximum Radial Field    :	               0
 Primary Wavelength [µm] :	            0.55
-Angular Magnification   :	       0.6262591
+Angular Magnification   :	       0.6262594
 Lens Units              :	   Millimeters
 Source Units            :	   Watts 
 Analysis Units          :	   Watts/cm^2 
@@ -82,8 +82,8 @@ Surf       	Type        	Radius        	Thickness           	Glass      	  Clear
  STO	 STANDARD	       Infinity	             20	                     	            10	             0	            10	              0	 
    2	 STANDARD	          33.34	              9	              N-BAF10	          25.4	             0	          25.4	              0	 
    3	 STANDARD	         -22.28	            2.5	                 SF10	          25.4	             0	          25.4	              0	 
-   4	 STANDARD	        -291.07	       60.99587	 1.333403, 55.760038	          25.4	             0	          25.4	              0	 RayCrafter medium
- IMA	 STANDARD	       Infinity	               	                     	   0.001894108	             0	          25.4	              0	 
+   4	 STANDARD	        -291.07	       60.99587	 1.333399, 55.853821	          25.4	             0	          25.4	              0	 RayCrafter material WATER - RayCrafter medium
+ IMA	 STANDARD	       Infinity	               	                     	   0.001922043	             0	          25.4	              0	 RayCrafter material WATER
  
 
 
@@ -103,12 +103,12 @@ Aperture                 : Circular Aperture
 Minimum Radius           :                0
 Maximum Radius           :             12.7
 
-Surface   4 STANDARD RayCrafter medium
+Surface   4 STANDARD RayCrafter material WATER - RayCrafter medium
 Aperture                 : Circular Aperture
 Minimum Radius           :                0
 Maximum Radius           :             12.7
 
-Surface IMA STANDARD 
+Surface IMA STANDARD RayCrafter material WATER
  
 EDGE THICKNESS DATA:
 
@@ -138,7 +138,7 @@ Surf                 	 Glass 	   Temp      	Pres  	   0.55000000
    1 	                       	  20.00 	    1.00  	  1.0000000000	
    2 	               N-BAF10 	  20.00 	    1.00  	  1.6730569474	        
    3 	                  SF10 	  20.00 	    1.00  	  1.7336614325	 lead containing glass type      
-   4              	   <MODEL>	  20.00 	   1.00 	  1.3346798140	
+   4              	   <MODEL>	  20.00 	   1.00 	  1.3346833332	
    5 	                       	  20.00 	    1.00  	  1.0000000000	
  
 THERMAL COEFFICIENT OF EXPANSION DATA:
@@ -171,11 +171,11 @@ Surf           	R11           	R12            	R13                 	X          	
     	  0.0000000000 	  1.0000000000 	  0.0000000000 	  0.000000000E+00 	  0.000000000E+00
     	  0.0000000000 	  0.0000000000 	  1.0000000000 	  2.900000000E+01 	  0.000000000E+00
 
-  4 	  1.0000000000 	  0.0000000000 	  0.0000000000 	  0.000000000E+00 	  0.000000000E+00 	RayCrafter medium
+  4 	  1.0000000000 	  0.0000000000 	  0.0000000000 	  0.000000000E+00 	  0.000000000E+00 	RayCrafter material WATER - RayCrafter medium
     	  0.0000000000 	  1.0000000000 	  0.0000000000 	  0.000000000E+00 	  0.000000000E+00
     	  0.0000000000 	  0.0000000000 	  1.0000000000 	  3.150000000E+01 	  0.000000000E+00
 
-  5 	  1.0000000000 	  0.0000000000 	  0.0000000000 	  0.000000000E+00 	  0.000000000E+00 	
+  5 	  1.0000000000 	  0.0000000000 	  0.0000000000 	  0.000000000E+00 	  0.000000000E+00 	RayCrafter material WATER
     	  0.0000000000 	  1.0000000000 	  0.0000000000 	  0.000000000E+00 	  0.000000000E+00
     	  0.0000000000 	  0.0000000000 	  1.0000000000 	  9.249587390E+01 	  0.000000000E+00
 
@@ -188,8 +188,8 @@ Surf             	X              	Y              	Z
   1              	-              	-              	- 	
   2 	  0.0000000000 	  0.0000000000 	 53.3400000000 	
   3 	  0.0000000000 	  0.0000000000 	  6.7200000000 	
-  4 	  0.0000000000 	  0.0000000000 	-259.5700000000 	RayCrafter medium
-  5              	-              	-              	- 	
+  4 	  0.0000000000 	  0.0000000000 	-259.5700000000 	RayCrafter material WATER - RayCrafter medium
+  5              	-              	-              	- 	RayCrafter material WATER
  
 ELEMENT VOLUME DATA:
 
@@ -226,12 +226,12 @@ The index in both the object space and image space is considered.
 
                                  	Object Space           	Image Space
 W = 	0.550000	(Primary)
-Focal Length          : 	         -52.771254 	          52.771254
-Focal Planes          : 	         -33.048476 	          -0.012026
-Principal Planes      : 	          19.722778 	         -52.783280
-Anti-Principal Planes : 	         -85.819730 	          52.759227
-Nodal Planes          : 	          19.722778 	         -52.783280
-Anti-Nodal Planes     : 	         -85.819730 	          52.759227
+Focal Length          : 	         -52.771283 	          52.771283
+Focal Planes          : 	         -33.048510 	          -0.011881
+Principal Planes      : 	          19.722773 	         -52.783163
+Anti-Principal Planes : 	         -85.819793 	          52.759402
+Nodal Planes          : 	          19.722773 	         -52.783163
+Anti-Nodal Planes     : 	         -85.819793 	          52.759402
  
 PHYSICAL OPTICS PROPAGATION SETTINGS SUMMARY:
 
@@ -263,14 +263,14 @@ Do Not Rescale Beam Size Using Ray Data: Off
 Use Angular Spectrum Propagator        : Off
 Use X-Axis Reference                   : Off
 Output Pilot Radius                    : Best Fit
-   4 STANDARD   RayCrafter medium
+   4 STANDARDRayCrafter material WA
 Use Rays To Propagate To Next Surface  : Off
 Recompute Pilot Beam                   : Off
 Do Not Rescale Beam Size Using Ray Data: Off
 Use Angular Spectrum Propagator        : Off
 Use X-Axis Reference                   : Off
 Output Pilot Radius                    : Best Fit
- IMA STANDARD                    
+ IMA STANDARDRayCrafter material WA
 Use Rays To Propagate To Next Surface  : Off
 Recompute Pilot Beam                   : Off
 Do Not Rescale Beam Size Using Ray Data: Off

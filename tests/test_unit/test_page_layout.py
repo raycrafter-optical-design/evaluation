@@ -4,7 +4,7 @@ and the landing page's traffic lights, using small synthetic data."""
 from evaluation_tools.designs import FROM_RAYCRAFTER, FROM_ZEMAX
 from evaluation_tools.pages.comparison import drilldown_html, template_verdicts_drilldown
 from evaluation_tools.pages.design_layout import move_layout_first, move_section_before
-from evaluation_tools.pages.landing import glance_html
+from evaluation_tools.pages.section_pages import raycrafter_body, zemax_body
 
 
 def _labels(rows: list[dict]) -> str:
@@ -78,9 +78,10 @@ def test_glance_has_coloured_counts_and_no_lights():
         "design": {"title": "Not run", "summary": "T.", "group": "folds"},
         "counts": {"match": 0, "partial": 0, "fail": 0},
     }
-    page = glance_html([zemax_design, raycrafter_design])
+    entries = [zemax_design, raycrafter_design]
+    page = zemax_body(entries) + raycrafter_body(entries)
     assert "light" not in page
     assert '<span class="count ok">1 match</span>' in page
     assert '<span class="count none">0 partial</span>' in page
     assert '<span class="count bad">1 fail</span>' in page
-    assert "Made in RayCrafter: Folds" in page and "Zemax not run yet." in page
+    assert "Folds" in page and "Zemax not run yet." in page

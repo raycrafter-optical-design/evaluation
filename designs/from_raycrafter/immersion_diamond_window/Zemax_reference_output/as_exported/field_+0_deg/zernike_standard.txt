@@ -2,7 +2,7 @@ Listing of Zernike Standard Coefficient Data
 
 File : immersion_diamond_window.zmx
 Title: 
-Date : 03/12/2026
+Date : 05/12/2026
 
 
 Note that RMS (to chief) is the RMS of the OPD after subtracting out piston.
@@ -18,28 +18,28 @@ OPD referenced to chief ray.
 Surface                      :	Image
 Field                        :	0.0000 (deg)
 Wavelength                   :	0.5500 µm
-Peak to Valley (to chief)    :	    0.04114011 waves
-Peak to Valley (to centroid) :	    0.04114011 waves
+Peak to Valley (to chief)    :	    0.04114135 waves
+Peak to Valley (to centroid) :	    0.04114135 waves
 
 From integration of the rays:
-RMS (to chief)               :	    0.01128857 waves
-RMS (to centroid)            :	    0.01128857 waves
-Variance                     :	    0.00012743 waves squared
-Strehl Ratio (Est)           :	    0.99498183
+RMS (to chief)               :	    0.01128899 waves
+RMS (to centroid)            :	    0.01128899 waves
+Variance                     :	    0.00012744 waves squared
+Strehl Ratio (Est)           :	    0.99498145
 
 From integration of the fitted coefficients:
-RMS (to chief)               :	    0.01128258 waves
-RMS (to centroid)            :	    0.01128258 waves
-Variance                     :	    0.00012730 waves squared
-Strehl Ratio (Est)           :	    0.99498714
+RMS (to chief)               :	    0.01128300 waves
+RMS (to centroid)            :	    0.01128300 waves
+Variance                     :	    0.00012731 waves squared
+Strehl Ratio (Est)           :	    0.99498676
 
 RMS fit error                :	    0.00000000 waves
 Maximum fit error            :	    0.00000000 waves
 
-Z   1	    0.03082286	:	  1
+Z   1	    0.03082379	:	  1
 Z   2	    0.00000000	:	   4^(1/2) (p) * COS (A)
 Z   3	    0.00000000	:	   4^(1/2) (p) * SIN (A)
-Z   4	    0.00893510	:	   3^(1/2) (2p^2 - 1)
+Z   4	    0.00893564	:	   3^(1/2) (2p^2 - 1)
 Z   5	    0.00000000	:	   6^(1/2) (p^2) * SIN (2A)
 Z   6	    0.00000000	:	   6^(1/2) (p^2) * COS (2A)
 Z   7	    0.00000000	:	   8^(1/2) (3p^3 - 2p) * SIN (A)

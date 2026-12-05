@@ -28,6 +28,7 @@ from evaluation_tools.pages.diffraction_rows import (
     strehl_fails,
     strehl_rows,
 )
+from evaluation_tools.pages.evaluation_plane_section import evaluation_plane_rows
 from evaluation_tools.pages.footprint_section import footprint_figures_html, footprint_rows
 from evaluation_tools.pages.opd_probe_rows import opd_probe_rows
 from evaluation_tools.pages.output import write_page
@@ -194,31 +195,39 @@ def verdict_rows(results: dict) -> list[dict]:
         rows += opd_probe_rows(results["per_ray_opd"])
     if "distortion" in results:
         rows += distortion_rows(results["distortion"], unit, results["afocal"])
-    if "field_curvature" in results and "declined" not in results["field_curvature"]:
-        curvature = [results["field_curvature"][name] for name in ("tangential", "sagittal")]
-        angles = results["field_curvature"]["angles_deg"]
-        rows += [
-            row(
-                "Field curvature, change from the axis",
-                largest_of(curvature, "worst_difference_from_axis_mm"),
-                tolerances.FIELD_CURVATURE,
-                f"At {', '.join(f'{angle:g}' for angle in angles)}°, the angles RayCrafter plots",
-            ),
-            row(
-                "Field curvature",
-                largest_of(curvature, "worst_difference_mm"),
-                tolerances.FIELD_CURVATURE,
-                "RayCrafter takes the best focus of a whole fan, Zemax that of rays near the chief "
-                "ray, so they differ with spherical aberration"
-                + (
-                    ". Where rays are stopped, RayCrafter's fan loses them; Zemax's rays near "
-                    "the chief ray do not see apertures"
-                    if any(stops_rays(entry) for entry in fields)
-                    else ""
-                ),
-            ),
-        ]
+    rows += field_curvature_rows(results)
+    rows += evaluation_plane_rows(results.get("evaluation_plane"))
     return rows
+
+
+def field_curvature_rows(results: dict) -> list[dict]:
+    """Field curvature, tangential and sagittal; none where RayCrafter gives none."""
+    if "field_curvature" not in results or "declined" in results["field_curvature"]:
+        return []
+    fields = results["fields"]
+    curvature = [results["field_curvature"][name] for name in ("tangential", "sagittal")]
+    angles = results["field_curvature"]["angles_deg"]
+    return [
+        row(
+            "Field curvature, change from the axis",
+            largest_of(curvature, "worst_difference_from_axis_mm"),
+            tolerances.FIELD_CURVATURE,
+            f"At {', '.join(f'{angle:g}' for angle in angles)}°, the angles RayCrafter plots",
+        ),
+        row(
+            "Field curvature",
+            largest_of(curvature, "worst_difference_mm"),
+            tolerances.FIELD_CURVATURE,
+            "RayCrafter takes the best focus of a whole fan, Zemax that of rays near the chief "
+            "ray, so they differ with spherical aberration"
+            + (
+                ". Where rays are stopped, RayCrafter's fan loses them; Zemax's rays near "
+                "the chief ray do not see apertures"
+                if any(stops_rays(entry) for entry in fields)
+                else ""
+            ),
+        ),
+    ]
 
 
 def glass_rows(glasses: list[dict]) -> list[dict]:
@@ -363,9 +372,12 @@ def light_through_rows(fields: list[dict]) -> list[dict]:
     RayCrafter's share is its own vignetting analysis; Zemax's share is only known to within the
     gap between two rings of its hexapolar pupil, so a share anywhere in that range matches.
     """
-    entries = [entry for entry in fields if "light_through" in entry]
+    declined = vignetting_declined_rows(fields)
+    entries = [
+        entry for entry in fields if "raycrafter_vignetting_share" in entry.get("light_through", {})
+    ]
     if not entries:
-        return []
+        return declined
     differences = []
     for entry in entries:
         light = entry["light_through"]
@@ -382,6 +394,28 @@ def light_through_rows(fields: list[dict]) -> list[dict]:
             largest(differences),
             tolerances.PUPIL_SHARE_OUTSIDE_BOUNDS,
             note,
+        )
+    ] + declined
+
+
+def vignetting_declined_rows(fields: list[dict]) -> list[dict]:
+    """A row with no verdict for the fields where RayCrafter's vignetting analysis raised
+    (``light_through["raycrafter_vignetting_declined"]``): none if it raised nowhere."""
+    failed = [
+        entry
+        for entry in fields
+        if "raycrafter_vignetting_declined" in entry.get("light_through", {})
+    ]
+    if not failed:
+        return []
+    return [
+        not_given(
+            "Share of the pupil's rays that get through (RayCrafter's vignetting analysis)",
+            "RayCrafter's vignetting analysis fails with the evaluation plane in front of the "
+            "stop (raycrafter #263), so its share of light is not compared at "
+            + ", ".join(f"{entry['field']:g}" for entry in failed)
+            + f"{DETAIL_MARK}"
+            + failed[0]["light_through"]["raycrafter_vignetting_declined"],
         )
     ]
 
@@ -424,10 +458,14 @@ def paired_ray_rows(fields: list[dict], prescription: dict) -> list[dict]:
 
 
 F_NUMBER_EXPLANATION = (
-    "Compares Zemax's image-space F/# with RayCrafter's f-number, which is the focal length "
-    "over the diameter of the beam that gets through; for an unclipped beam that is the same "
-    "quantity, so the two agree to rounding (they differ only where a rim clips the beam, as on "
-    "clipped_negative_lens, where it is recorded, not scored)"
+    "Compares Zemax's Image Space F/# (focal length over its paraxial entrance pupil) with "
+    "RayCrafter's f-number (focal length over the real beam that gets through). They agree to "
+    "rounding unless the pupil is aberrated, as with a stop behind a focus, or a rim clips the "
+    "beam (clipped_negative_lens, recorded, not scored)"
+    f"{DETAIL_MARK}On evaluation_plane_stop_behind the iris is behind the first lens's focus: "
+    "Zemax's paraxial entrance pupil is 12.125 mm across, RayCrafter's real beam 12.097 mm, and "
+    "the rays both programs aim at the iris agree at the image to 2e-8 mm, so the 0.23 % is the "
+    "definition, as on US02158507-1 (log.md, 2026-12-03)."
 )
 
 
@@ -489,7 +527,9 @@ def spot_rows(results: dict) -> list[dict]:
             tolerances.RAY_POSITION,
         )
     )
-    focus = [entry["through_focus"] for entry in clear if "zemax_mm" in entry["through_focus"]]
+    focus = [
+        entry["through_focus"] for entry in clear if "zemax_mm" in entry.get("through_focus", {})
+    ]
     if stopped and not clear:
         rows.append(not_given("RMS spot against focus", OPERANDS_IGNORE_APERTURES))
     if focus:
@@ -1207,7 +1247,8 @@ def build_design(design_dir: Path, write: bool = True) -> dict:
     entry = {"design": design, "dir_name": design_dir.name}
     path = design_dir / "raycrafter_analysis" / "zemax_comparison.json"
     if not path.exists():
-        return entry
+        # an older export was run, and moved to superseded/ when RayCrafter wrote a new one
+        return entry | {"new_export": (design_dir / "superseded").is_dir()}
     results = load_json(path)
     rows = zemax_spread.annotate_rows(verdict_rows(results), zemax_spread.summarise(results))
     scored = [row for row in rows if row["result"]]

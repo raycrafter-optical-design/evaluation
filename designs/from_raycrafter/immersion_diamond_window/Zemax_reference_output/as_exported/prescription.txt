@@ -2,7 +2,7 @@ System/Prescription Data
 
 File : immersion_diamond_window.zmx
 Title: 
-Date : 03/12/2026
+Date : 05/12/2026
 
 
 GENERAL LENS DATA:
@@ -83,9 +83,9 @@ Surf       	Type        	Radius        	Thickness           	Glass      	  Clear
    2	 STANDARD	          62.75	              4	                N-BK7	          25.4	             0	          25.4	              0	 
    3	 STANDARD	         -45.71	            2.5	                  SF5	          25.4	             0	          25.4	              0	 
    4	 STANDARD	        -128.23	             30	 1.450000, 60.000000	          25.4	             0	          25.4	              0	 RayCrafter medium
-   5	 STANDARD	       Infinity	              3	 2.417486, 55.300647	          25.4	             0	          25.4	              0	 
+   5	 STANDARD	       Infinity	              3	 2.417493, 55.185101	          25.4	             0	          25.4	              0	 RayCrafter material DIAMOND
    6	 STANDARD	       Infinity	       125.9255	                     	          25.4	             0	          25.4	              0	 
- IMA	 STANDARD	       Infinity	               	                     	    0.00519861	             0	    0.00519861	              0	 
+ IMA	 STANDARD	       Infinity	               	                     	   0.005198454	             0	   0.005198454	              0	 
  
 
 
@@ -110,7 +110,7 @@ Aperture                 : Circular Aperture
 Minimum Radius           :                0
 Maximum Radius           :             12.7
 
-Surface   5 STANDARD 
+Surface   5 STANDARD RayCrafter material DIAMOND
 Aperture                 : Circular Aperture
 Minimum Radius           :                0
 Maximum Radius           :             12.7
@@ -155,7 +155,7 @@ Surf                 	 Glass 	   Temp      	Pres  	   0.55000000
    2 	                 N-BK7 	  20.00 	    1.00  	  1.5185223876	 step 0.5 available      
    3 	                   SF5 	  20.00 	    1.00  	  1.6771178435	 lead containing glass type      
    4              	   <MODEL>	  20.00 	   1.00 	  1.4516034762	
-   5              	   <MODEL>	  20.00 	   1.00 	  2.4229571177	
+   5              	   <MODEL>	  20.00 	   1.00 	  2.4229513044	
    6 	                       	  20.00 	    1.00  	  1.0000000000	
    7 	                       	  20.00 	    1.00  	  1.0000000000	
  
@@ -195,7 +195,7 @@ Surf           	R11           	R12            	R13                 	X          	
     	  0.0000000000 	  1.0000000000 	  0.0000000000 	  0.000000000E+00 	  0.000000000E+00
     	  0.0000000000 	  0.0000000000 	  1.0000000000 	  2.650000000E+01 	  0.000000000E+00
 
-  5 	  1.0000000000 	  0.0000000000 	  0.0000000000 	  0.000000000E+00 	  0.000000000E+00 	
+  5 	  1.0000000000 	  0.0000000000 	  0.0000000000 	  0.000000000E+00 	  0.000000000E+00 	RayCrafter material DIAMOND
     	  0.0000000000 	  1.0000000000 	  0.0000000000 	  0.000000000E+00 	  0.000000000E+00
     	  0.0000000000 	  0.0000000000 	  1.0000000000 	  5.650000000E+01 	  0.000000000E+00
 
@@ -217,7 +217,7 @@ Surf             	X              	Y              	Z
   2 	  0.0000000000 	  0.0000000000 	 82.7500000000 	
   3 	  0.0000000000 	  0.0000000000 	-21.7100000000 	
   4 	  0.0000000000 	  0.0000000000 	-101.7300000000 	RayCrafter medium
-  5              	-              	-              	- 	
+  5              	-              	-              	- 	RayCrafter material DIAMOND
   6              	-              	-              	- 	
   7              	-              	-              	- 	
  
@@ -258,11 +258,11 @@ The index in both the object space and image space is considered.
                                  	Object Space           	Image Space
 W = 	0.550000	(Primary)
 Focal Length          : 	        -152.048443 	         152.048443
-Focal Planes          : 	        -132.331451 	          -0.195219
-Principal Planes      : 	          19.716992 	        -152.243663
-Anti-Principal Planes : 	        -284.379895 	         151.853224
-Nodal Planes          : 	          19.716992 	        -152.243663
-Anti-Nodal Planes     : 	        -284.379895 	         151.853224
+Focal Planes          : 	        -132.331451 	          -0.195222
+Principal Planes      : 	          19.716992 	        -152.243666
+Anti-Principal Planes : 	        -284.379895 	         151.853221
+Nodal Planes          : 	          19.716992 	        -152.243666
+Anti-Nodal Planes     : 	        -284.379895 	         151.853221
  
 PHYSICAL OPTICS PROPAGATION SETTINGS SUMMARY:
 
@@ -301,7 +301,7 @@ Do Not Rescale Beam Size Using Ray Data: Off
 Use Angular Spectrum Propagator        : Off
 Use X-Axis Reference                   : Off
 Output Pilot Radius                    : Best Fit
-   5 STANDARD                    
+   5 STANDARDRayCrafter material DI
 Use Rays To Propagate To Next Surface  : Off
 Recompute Pilot Beam                   : Off
 Do Not Rescale Beam Size Using Ray Data: Off
