@@ -1,0 +1,199 @@
+"""The three section pages (made in Zemax, made in RayCrafter, black boxes) and the landing tiles.
+
+Each section page is ``designs/<kind>/index.html`` and holds that kind's part of the table of
+designs: the same rows and count chips as the landing page used to show, from ``pages/landing.py``.
+The black-box page has a sub-section for each black box, with that box's designs under it. A
+design says which box it belongs to in its ``design.json`` (``"black_box": "<name>"``); without
+that, a design is its own box, named after its folder (``designs/blackbox/<lens>/``).
+"""
+
+from __future__ import annotations
+
+import html
+from datetime import date
+from pathlib import Path
+
+from evaluation_tools.designs import FROM_RAYCRAFTER, FROM_ZEMAX
+from evaluation_tools.pages import site_frame
+from evaluation_tools.pages.landing import (
+    RAYCRAFTER_GROUPS,
+    counts_html,
+    glance_row_html,
+    group_key,
+    group_row_html,
+)
+from evaluation_tools.pages.output import write_page
+
+# The black-box kind's folder name. (``evaluation_tools.designs.BLACKBOX`` once that exists.)
+BLACKBOX_KIND = "blackbox"
+
+SECTION_TITLES = {
+    FROM_ZEMAX: "From Zemax",
+    FROM_RAYCRAFTER: "From RayCrafter",
+    BLACKBOX_KIND: "Black boxes",
+}
+
+SECTION_LEDES = {
+    FROM_ZEMAX: (
+        "Designs made in Zemax. Can Optiland, and RayCrafter where it can load the file, read the "
+        "Zemax file and give what Zemax gives? Each count is of the rows of that tool's "
+        "comparison, as on the design's page."
+    ),
+    FROM_RAYCRAFTER: (
+        "Designs made in RayCrafter, grouped by what each tests. Does the Zemax file RayCrafter "
+        "exports give, in Zemax, what RayCrafter says it should? A design Zemax has not been run "
+        "on has no page yet."
+    ),
+    BLACKBOX_KIND: (
+        "A vendor's black-box lens, which only Zemax can trace, compared through a surrogate "
+        "fitted to rays through it. The page has one sub-section for each black box, with its "
+        "designs under it."
+    ),
+}
+
+NO_BLACK_BOXES = (
+    '<section id="none-yet"><p>No black box has been tested yet. When one is, it gets a '
+    "sub-section here, with each of its designs under it.</p></section>"
+)
+
+EMPTY_SECTION = "<p>No designs yet.</p>"
+
+
+def section_entries(entries: list[dict], kind: str) -> list[dict]:
+    """The entries of one kind, in the order they were built."""
+    return [entry for entry in entries if entry["kind"] == kind]
+
+
+def sum_counts(entries: list[dict], key: str) -> dict[str, int]:
+    """The match, partial and fail rows summed over the entries that have ``key`` counts."""
+    return {
+        status: sum(entry[key][status] for entry in entries if key in entry)
+        for status in ("match", "partial", "fail")
+    }
+
+
+def black_box_name(entry: dict) -> str:
+    """The black box a design belongs to: ``black_box`` in its design.json, else its folder name."""
+    return entry["design"].get("black_box") or entry["dir_name"]
+
+
+def tile_counts(kind: str, entries: list[dict]) -> list[tuple[str, dict[str, int]]]:
+    """The (tool, summed counts) lines of one kind's tile."""
+    if kind == FROM_ZEMAX:
+        lines = [("Optiland", sum_counts(entries, "counts"))]
+        if any("raycrafter_counts" in entry for entry in entries):
+            lines.append(("RayCrafter", sum_counts(entries, "raycrafter_counts")))
+        return lines
+    if kind == FROM_RAYCRAFTER:
+        return [("RayCrafter", sum_counts(entries, "raycrafter_counts"))] if entries else []
+    return [("Surrogate", sum_counts(entries, "counts"))] if entries else []
+
+
+def tile_note(kind: str, members: list[dict]) -> str:
+    """The one line under the number of designs in a tile."""
+    if kind == FROM_ZEMAX:
+        return "Made in Zemax; Optiland and RayCrafter run against it."
+    if kind == FROM_RAYCRAFTER:
+        waiting = sum(1 for entry in members if "raycrafter_counts" not in entry)
+        suffix = f"; {waiting} awaiting a Zemax run" if waiting else ""
+        return f"Made in RayCrafter, exported and run in Zemax{suffix}."
+    if not members:
+        return "None yet."
+    boxes = len({black_box_name(entry) for entry in members})
+    return f"{boxes} black box{'es' if boxes != 1 else ''}, tested through a surrogate."
+
+
+def tile_html(kind: str, entries: list[dict], root_prefix: str = "") -> str:
+    """One tile of the landing page: the kind's name, its number of designs and its counts."""
+    members = section_entries(entries, kind)
+    noun = "design" if len(members) == 1 else "designs"
+    counts = "".join(counts_html(tool, counts) for tool, counts in tile_counts(kind, members))
+    return (
+        f'<a class="tile" href="{root_prefix}designs/{kind}/index.html">'
+        f"<h2>{html.escape(SECTION_TITLES[kind])}</h2>"
+        f'<span class="n">{len(members)} <small>{noun}</small></span>'
+        f"<p>{tile_note(kind, members)}</p>{counts}</a>"
+    )
+
+
+def table_html(rows: list[str]) -> str:
+    """A table of design rows (and group heading rows), as the landing page's was."""
+    return (
+        '<div class="scroll"><table class="glance">\n'
+        "  <thead><tr><th>Design</th><th>Against Zemax</th></tr></thead>\n  <tbody>\n"
+        + "\n".join(rows)
+        + "\n  </tbody></table></div>"
+    )
+
+
+def rows_from_section_page(entries: list[dict], kind: str) -> list[str]:
+    """Design rows whose links are relative to ``designs/<kind>/index.html``."""
+    return [
+        row.replace(f'href="designs/{kind}/', 'href="')
+        for row in (glance_row_html(entry) for entry in entries)
+    ]
+
+
+def zemax_body(entries: list[dict]) -> str:
+    """The table of designs made in Zemax."""
+    members = section_entries(entries, FROM_ZEMAX)
+    if not members:
+        return EMPTY_SECTION
+    rows = rows_from_section_page(members, FROM_ZEMAX)
+    return f'<section id="designs">\n{table_html(rows)}\n</section>'
+
+
+def raycrafter_body(entries: list[dict]) -> str:
+    """The table of designs made in RayCrafter, under the headings of ``RAYCRAFTER_GROUPS``."""
+    members = section_entries(entries, FROM_RAYCRAFTER)
+    rows: list[str] = []
+    for key, title in [*RAYCRAFTER_GROUPS.items(), (None, "Other")]:
+        group = [entry for entry in members if group_key(entry) == key]
+        if group:
+            rows.append(group_row_html(title))
+            rows += rows_from_section_page(group, FROM_RAYCRAFTER)
+    if not rows:
+        return EMPTY_SECTION
+    return f'<section id="designs">\n{table_html(rows)}\n</section>'
+
+
+def blackbox_body(entries: list[dict]) -> str:
+    """One sub-section for each black box, each with a table of its designs."""
+    members = section_entries(entries, BLACKBOX_KIND)
+    if not members:
+        return NO_BLACK_BOXES
+    names = sorted({black_box_name(entry) for entry in members})
+    parts = []
+    for name in names:
+        designs = [entry for entry in members if black_box_name(entry) == name]
+        rows = rows_from_section_page(designs, BLACKBOX_KIND)
+        anchor = html.escape(name.replace(" ", "-"))
+        parts.append(
+            f'<section id="box-{anchor}" class="blackbox-group">\n  <h2>{html.escape(name)}</h2>\n'
+            f"{table_html(rows)}\n</section>"
+        )
+    return "\n\n".join(parts)
+
+
+BODIES = {FROM_ZEMAX: zemax_body, FROM_RAYCRAFTER: raycrafter_body, BLACKBOX_KIND: blackbox_body}
+
+
+def build_section_pages(entries: list[dict], root: Path) -> list[Path]:
+    """Write ``designs/<kind>/index.html`` for each kind; return the paths written."""
+    written = []
+    for kind, body in BODIES.items():
+        page = site_frame.render_page(
+            key=kind,
+            depth=2,
+            title=f"{SECTION_TITLES[kind]}: Optiland and RayCrafter against Zemax",
+            eyebrow="RayCrafter evaluation",
+            heading=SECTION_TITLES[kind],
+            lede=SECTION_LEDES[kind],
+            body=body(entries),
+            date=date.today().isoformat(),
+        )
+        folder = root / "designs" / kind
+        folder.mkdir(parents=True, exist_ok=True)
+        write_page(folder / "index.html", page)
+        written.append(folder / "index.html")
+    return written

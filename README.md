@@ -39,11 +39,15 @@ The Optiland problems found along the way, with reproductions and their upstream
 This is the only description of the layout; `CLAUDE.md` holds the rules and points here.
 
 ```
-index.html, style.css      landing page (generated) and the shared style
+index.html, style.css      landing page (generated: three tiles and the summary graphs) and the shared style
+progress/                  progress_totals.png, progress_by_design.png: the landing page's graphs
+                           (2026_RayCrafter/track_progress.py should write them here)
+designs/<kind>/index.html  each kind's section page (generated); upstream/index.html: upstream issues page
 log.md                     decision log: what was decided and why
 upstream/
   optiland_issues_found.md every Optiland problem found: symptom, cause, repro, upstream link
   upstream_issues.json     where each of those stands upstream (read by the pages)
+  upstream_status.json     each problem's status (unfiled, filed, accepted, merged) for upstream/index.html
   repro_*.py               short stand-alone reproductions, one per problem, run against the pinned Optiland
   patches/                 diffs for upstream pull requests: <name>.master.patch (with tests) and <name>.0.6.3.patch
   sf_glasses/              the patch of the SF5, SF10 and SF11 fix (issue 17; open upstream)
@@ -142,7 +146,8 @@ evaluation_tools/
                            zemax_spread.py (the "Zemax disagrees with itself" box under a page's lede, its section
                            "Zemax against itself", the extra sentence in the MTF, Strehl and RMS wavefront rows' notes
                            and the landing page's one-line note; verdicts and tolerances untouched),
-                           landing.py, redirects.py, upstream_links.py,
+                           landing.py (table rows), home_page.py, section_pages.py, site_frame.py,
+                           upstream_page.py, redirects.py, upstream_links.py,
                            design_layout.py (moves a page's layout section to its top),
                            page_wrapper.html
 

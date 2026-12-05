@@ -1,0 +1,190 @@
+"""The section pages, the landing tiles and the upstream issues page (site reorganisation)."""
+
+import html
+import json
+import re
+
+import pytest
+
+from evaluation_tools import build_summary
+from evaluation_tools.designs import DESIGN_KINDS, FROM_RAYCRAFTER, FROM_ZEMAX, REPO_ROOT
+from evaluation_tools.pages import section_pages, site_frame, upstream_page
+from evaluation_tools.pages.section_pages import BLACKBOX_KIND
+
+ENTRIES = [
+    {
+        "design": {"title": "Zemax one", "summary": "S."},
+        "kind": FROM_ZEMAX,
+        "dir_name": "zemax_one",
+        "counts": {"match": 3, "partial": 1, "fail": 2},
+        "raycrafter_counts": {"match": 4, "partial": 0, "fail": 1},
+    },
+    {
+        "design": {"title": "Ray one", "summary": "S.", "group": "folds"},
+        "kind": FROM_RAYCRAFTER,
+        "dir_name": "ray_one",
+        "raycrafter_counts": {"match": 5, "partial": 1, "fail": 0},
+    },
+    {
+        "design": {"title": "Not run", "summary": "S."},
+        "kind": FROM_RAYCRAFTER,
+        "dir_name": "ray_two",
+    },
+]
+
+
+def box(name, dir_name, black_box=None):
+    design = {"title": name, "summary": "S."}
+    if black_box:
+        design["black_box"] = black_box
+    return {
+        "design": design,
+        "kind": BLACKBOX_KIND,
+        "dir_name": dir_name,
+        "counts": {"match": 14, "partial": 1, "fail": 6},
+    }
+
+
+def test_tiles_count_designs_and_sum_the_verdict_rows():
+    zemax = section_pages.tile_html(FROM_ZEMAX, ENTRIES)
+    assert "1 <small>design</small>" in zemax
+    assert "3 match" in zemax and "2 fail" in zemax and "4 match" in zemax
+    raycrafter = section_pages.tile_html(FROM_RAYCRAFTER, ENTRIES)
+    assert "2 <small>designs</small>" in raycrafter and "1 awaiting a Zemax run" in raycrafter
+    assert "5 match" in raycrafter
+
+
+def test_with_no_black_boxes_the_tile_and_page_say_none_yet():
+    assert "None yet." in section_pages.tile_html(BLACKBOX_KIND, ENTRIES)
+    assert "No black box has been tested yet" in section_pages.blackbox_body(ENTRIES)
+
+
+def test_black_boxes_are_sub_sectioned_with_their_designs_under_each():
+    entries = [
+        box("Lens A", "LSM04-BB"),
+        box("Lens B design 1", "b1", black_box="Lens B"),
+        box("Lens B design 2", "b2", black_box="Lens B"),
+    ]
+    page = section_pages.blackbox_body(entries)
+
+    assert page.count("<h2>") == 2
+    assert "<h2>LSM04-BB</h2>" in page and "<h2>Lens B</h2>" in page
+    lens_b = page.split("<h2>Lens B</h2>")[1]
+    assert "Lens B design 1" in lens_b and "Lens B design 2" in lens_b
+    assert 'href="LSM04-BB/HTML_summary/index.html"' in page  # relative to designs/blackbox/
+    assert "3 <small>designs</small>" in section_pages.tile_html(BLACKBOX_KIND, entries)
+    assert "2 black boxes" in section_pages.tile_html(BLACKBOX_KIND, entries)
+
+
+def test_section_pages_link_to_designs_relatively_and_to_the_other_pages(tmp_path):
+    section_pages.build_section_pages(ENTRIES, tmp_path)
+    zemax = (tmp_path / "designs" / "from_zemax" / "index.html").read_text(encoding="utf-8")
+
+    assert 'href="zemax_one/HTML_summary/index.html"' in zemax
+    assert 'href="../../style.css"' in zemax
+    assert 'href="../../index.html"' in zemax and 'href="../../upstream/index.html"' in zemax
+    assert '<b aria-current="page">From Zemax</b>' in zemax
+    assert (tmp_path / "designs" / "blackbox" / "index.html").exists()
+
+
+def test_the_site_bar_reaches_every_site_page_from_any_depth():
+    for depth in (0, 1, 2):
+        bar = site_frame.site_bar_html("home", depth)
+        for _, _, path in site_frame.SITE_PAGES[1:]:
+            assert f'href="{"../" * depth}{path}"' in bar
+
+
+# ---------------------------------------------------------------- the committed site ---
+
+
+@pytest.fixture(scope="module")
+def committed_entries():
+    return build_summary.build_entries(REPO_ROOT, write=False)
+
+
+def test_every_design_is_listed_exactly_once_across_the_section_pages(committed_entries):
+    pages = {
+        kind: (REPO_ROOT / "designs" / kind / "index.html").read_text(encoding="utf-8")
+        for kind in section_pages.SECTION_TITLES
+    }
+    for entry in committed_entries:
+        link = f'href="{entry["dir_name"]}/HTML_summary/index.html"'
+        listed_on = [kind for kind, page in pages.items() if link in page]
+        if entry["kind"] == FROM_RAYCRAFTER and "raycrafter_counts" not in entry:
+            continue  # no page yet, so no link; its title is listed
+        assert listed_on == [entry["kind"]], entry["dir_name"]
+        assert pages[entry["kind"]].count(link) == 1, entry["dir_name"]
+    for entry in committed_entries:
+        assert pages[entry["kind"]].count(html.escape(entry["design"]["title"])) >= 1
+
+
+def test_every_design_folder_with_a_page_is_in_a_section(committed_entries):
+    folders = {
+        folder.name
+        for kind in DESIGN_KINDS
+        for folder in (REPO_ROOT / "designs" / kind).iterdir()
+        if (folder / "design.json").exists()
+    }
+    assert folders == {entry["dir_name"] for entry in committed_entries if "kind" in entry}
+
+
+def test_the_landing_page_has_no_pull_request_links_and_links_the_graphs():
+    page = (REPO_ROOT / "index.html").read_text(encoding="utf-8")
+    assert "/pull/" not in page and "github.com/optiland" not in page.split("</header>")[1]
+    for name in ("progress_totals.png", "progress_by_design.png"):
+        assert f'src="progress/{name}"' in page
+        assert (REPO_ROOT / "progress" / name).exists()
+
+
+# ------------------------------------------------------------------ upstream issues ---
+
+UPSTREAM = REPO_ROOT / "upstream"
+
+
+def test_markdown_entries_are_parsed_with_their_evaluation_issue():
+    entries = upstream_page.parse_entries(
+        "## 2. Second `thing` — CONFIRMED\n\n**Tracked in:** [#7](https://x/issues/7)\n\n"
+        "## 1. First — CONFIRMED\n\ntext\n"
+    )
+    assert entries == [
+        {"number": "1", "title": "First", "issue": ""},
+        {"number": "2", "title": "Second thing", "issue": "7"},
+    ]
+
+
+def test_every_problem_has_a_known_status_and_every_status_names_a_problem():
+    problems = upstream_page.collect(UPSTREAM)
+    markdown = upstream_page.parse_entries(
+        (UPSTREAM / "optiland_issues_found.md").read_text("utf-8")
+    )
+    statuses = json.loads((UPSTREAM / "upstream_status.json").read_text("utf-8"))["statuses"]
+
+    assert {p["status"] for p in problems} <= set(upstream_page.STATUSES)
+    assert set(statuses) <= {entry["number"] for entry in markdown}
+    # every problem is listed, bar the overview entries
+    overview = {n for n, record in statuses.items() if record["status"] == "overview"}
+    assert {p["number"] for p in problems} == {e["number"] for e in markdown} - overview
+
+
+def test_a_problem_without_a_status_is_unfiled_and_an_unknown_status_is_refused(tmp_path):
+    (tmp_path / "optiland_issues_found.md").write_text("## 1. A — X\n\n## 2. B — X\n")
+    (tmp_path / "upstream_issues.json").write_text('{"links": {}}')
+    (tmp_path / "upstream_status.json").write_text('{"statuses": {"1": {"status": "merged"}}}')
+    problems = {p["number"]: p["status"] for p in upstream_page.collect(tmp_path)}
+    assert problems == {"1": "merged", "2": "unfiled"}
+
+    (tmp_path / "upstream_status.json").write_text('{"statuses": {"1": {"status": "bogus"}}}')
+    with pytest.raises(ValueError):
+        upstream_page.collect(tmp_path)
+
+
+def test_the_upstream_page_shows_each_status_with_its_links_and_counts():
+    page = (UPSTREAM / "index.html").read_text(encoding="utf-8")
+    counts = upstream_page.tally(upstream_page.collect(UPSTREAM))
+
+    for status in upstream_page.STATUSES:
+        assert f'<span class="chip {status}">' in page
+        assert re.search(rf"<b>{counts[status]}</b><span><span class=\"chip {status}\"", page)
+    assert "https://github.com/optiland/optiland/pull/1262" in page  # a merged one's PR
+    assert "https://github.com/optiland/optiland/issues/1258" in page  # a filed one's issue
+    assert page.count('id="problem-') == sum(counts.values())

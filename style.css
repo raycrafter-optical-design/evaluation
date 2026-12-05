@@ -153,3 +153,26 @@ table.glance td .src { margin-top: .15rem; }
 /* A row note's or box's "More detail": collapsed, quieter than the red failure boxes */
 details.more { border: none; padding: 0; margin: .3rem 0 0; background: none; }
 details.more summary { color: var(--muted, inherit); font: 500 12px/1.4 var(--font-display); }
+
+/* Site pages: the bar of links between the landing page, the sections and the upstream page */
+.sitebar { display: flex; flex-wrap: wrap; gap: .3rem 1.4rem; padding-top: 1.2rem; font: 500 13.5px/1.4 var(--font-display); }
+.sitebar a { text-decoration: none; }
+.sitebar a:hover { text-decoration: underline; }
+.sitebar b { color: var(--ink); border-bottom: 2px solid var(--accent); }
+/* Landing tiles: one per kind of design, each with its counts */
+.tiles { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 1rem; margin: 1.2rem 0; }
+.tile { display: block; background: var(--surface); border: 1px solid var(--rule); border-radius: 6px; padding: 1.1rem 1.2rem; text-decoration: none; color: var(--ink); }
+.tile:hover, .tile:focus-visible { border-color: var(--accent); }
+.tile h2 { font-size: 1.25rem; margin: 0 0 .2rem; color: var(--accent); }
+.tile .n { font: 600 1.6rem/1.1 var(--font-display); font-variant-numeric: tabular-nums; }
+.tile .n small { font-size: .9rem; font-weight: 500; color: var(--muted); }
+.tile p { margin: .4rem 0 .6rem; color: var(--muted); font-size: 13.5px; }
+/* Summary graphs on the landing page */
+.progress img { width: 100%; height: auto; display: block; }
+.progress .pair figure { margin: 0; }
+/* Status chips of the upstream issues page: unfiled, filed, accepted, merged */
+.chip.unfiled { color: var(--bad); background: var(--bad-bg); }
+.chip.filed { color: var(--warn); background: var(--warn-bg); }
+.chip.accepted { color: var(--accent); background: var(--code-bg); }
+.chip.merged { color: var(--ok); background: var(--ok-bg); }
+section.blackbox-group { padding-block: 1.2rem .4rem; }
