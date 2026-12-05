@@ -2,10 +2,26 @@
 
 from __future__ import annotations
 
+import re
 from pathlib import Path
 
 from evaluation_tools.pages.concise import expand_more
 from evaluation_tools.pages.row_links import resolve_row_links
+
+STYLE_LINK = re.compile(r'<link rel="stylesheet" href="((?:\.\./)*)style\.css">')
+
+
+def add_lightbox(page: str) -> str:
+    """``page`` with ``lightbox.js`` (click a figure to enlarge it) loaded before ``</body>``.
+
+    The script sits beside ``style.css`` in the repository root, so its relative path is the
+    stylesheet link's. A page with no such link (a fragment) is left alone.
+    """
+    link = STYLE_LINK.search(page)
+    if not link or "lightbox.js" in page:
+        return page
+    script = f'<script src="{link.group(1)}lightbox.js"></script>\n'
+    return page.replace("</body>", script + "</body>", 1)
 
 
 def write_page(path: Path, page: str) -> None:
@@ -16,5 +32,6 @@ def write_page(path: Path, page: str) -> None:
     the generated pages exactly as the pre-commit hooks want them, so that rebuilding a page
     from unchanged data changes nothing.
     """
-    lines = [line.rstrip() for line in resolve_row_links(expand_more(page)).splitlines()]
+    page = add_lightbox(resolve_row_links(expand_more(page)))
+    lines = [line.rstrip() for line in page.splitlines()]
     path.write_text("\n".join(lines).rstrip("\n") + "\n", encoding="utf-8")

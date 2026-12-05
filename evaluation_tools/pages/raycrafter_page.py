@@ -21,6 +21,7 @@ from evaluation_tools.from_raycrafter.export_record import RECORD_FILE
 from evaluation_tools.pages import tolerances, zemax_spread
 from evaluation_tools.pages.comparison import tally_counts, verdicts
 from evaluation_tools.pages.cut_beam_rows import cut_beam_rows
+from evaluation_tools.pages.design_progress import insert_design_progress
 from evaluation_tools.pages.diffraction_rows import (
     RAYCRAFTER_STREHL_NOTE,
     mtf_rows_by_field,
@@ -1296,5 +1297,6 @@ def build_design(design_dir: Path, write: bool = True) -> dict:
         page = zemax_spread.insert_callout(page, spread["callout"])
     page = page.replace("$GENERATED", date.today().isoformat())
     (design_dir / "HTML_summary").mkdir(exist_ok=True)
+    page = insert_design_progress(page, design_dir)
     write_page((design_dir / "HTML_summary" / "index.html"), page)
     return entry

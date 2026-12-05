@@ -176,3 +176,8 @@ details.more summary { color: var(--muted, inherit); font: 500 12px/1.4 var(--fo
 .chip.accepted { color: var(--accent); background: var(--code-bg); }
 .chip.merged { color: var(--ok); background: var(--ok-bg); }
 section.blackbox-group { padding-block: 1.2rem .4rem; }
+/* Click-to-enlarge figures (lightbox.js) */
+figure img.zoomable { cursor: zoom-in; }
+.lightbox { position: fixed; inset: 0; z-index: 1000; overflow: auto; background: var(--plate, #fff); cursor: zoom-out; }
+.lightbox img { display: block; max-width: none; width: auto; height: auto; margin: 0 auto; background: var(--plate, #fff); }
+body.lightbox-open { overflow: hidden; }
