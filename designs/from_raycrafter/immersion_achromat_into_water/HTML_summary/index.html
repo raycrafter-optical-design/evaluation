@@ -30,7 +30,7 @@
 <header class="top">
   <p class="eyebrow">RayCrafter (dev) vs Zemax</p>
   <h1>Achromat focusing into water: RayCrafter (dev) against Zemax</h1>
-  <p class="lede">Awaiting a Zemax run of the new export. Its water is now written as a model glass fitted to RayCrafter's own index (<a href="https://github.com/raycrafter-optical-design/raycrafter/issues/241">raycrafter #241</a>), so the old run, in superseded/, no longer applies. Check first that Zemax's index of the water is RayCrafter's.</p>
+  <p class="lede">Zemax run on the new export: the water, written as a model glass, has RayCrafter's index at the design's wavelength (difference 4e-9), and every row matches (<a href="https://github.com/raycrafter-optical-design/raycrafter/issues/241">raycrafter #241</a>).</p><details class="more"><summary>More detail</summary>Away from the design wavelength the fit is looser and not scored: Zemax minus RayCrafter is -5e-6 at 0.4861 um, -4e-6 at 0.5876 um and +6e-4 at 0.92 um (the fitted dPgF is -0.040; with dPgF 0 it is +1e-3 at 0.92 um).</details>
   <div class="meta">
     <span>RayCrafter dev <b>bcad38e1</b></span>
     <span>Zemax <b>24.1.3</b></span>

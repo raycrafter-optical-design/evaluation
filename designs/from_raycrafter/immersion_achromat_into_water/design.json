@@ -16,5 +16,5 @@
  "export_leaves_out": [
   "- the exact dispersion of a medium or window material that Zemax does not hold under RayCrafter's name (it is a model glass fitted to RayCrafter's index at the design's wavelengths: Zemax's index agrees there, and is within about 1e-4 between them)"
  ],
- "lede": "Awaiting a Zemax run of the new export. Its water is now written as a model glass fitted to RayCrafter's own index (<a href=\"https://github.com/raycrafter-optical-design/raycrafter/issues/241\">raycrafter #241</a>), so the old run, in superseded/, no longer applies. Check first that Zemax's index of the water is RayCrafter's."
+ "lede": "Zemax run on the new export: the water, written as a model glass, has RayCrafter's index at the design's wavelength (difference 4e-9), and every row matches (<a href=\"https://github.com/raycrafter-optical-design/raycrafter/issues/241\">raycrafter #241</a>). <!--more--> Away from the design wavelength the fit is looser and not scored: Zemax minus RayCrafter is -5e-6 at 0.4861 um, -4e-6 at 0.5876 um and +6e-4 at 0.92 um (the fitted dPgF is -0.040; with dPgF 0 it is +1e-3 at 0.92 um)."
 }

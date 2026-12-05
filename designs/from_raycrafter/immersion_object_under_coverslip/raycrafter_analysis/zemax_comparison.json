@@ -89,6 +89,11 @@
  },
  "glasses": [
   {
+   "glass": "1.33,55.9 (object medium)",
+   "zemax": 1.334683333220406,
+   "raycrafter": 1.334683329053798
+  },
+  {
    "glass": "N-BK7",
    "zemax": 1.5185223876207927,
    "raycrafter": 1.5185223876207927

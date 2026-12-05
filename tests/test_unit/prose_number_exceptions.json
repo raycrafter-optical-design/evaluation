@@ -78,5 +78,14 @@
   },
   "ideal_lens_behind_aberrated_singlet": {
     "0.57": "the per-ray phase before raycrafter #233 (second field), quoted as history of the fix"
+  },
+  "immersion_achromat_into_water": {
+    "0.4861": "a wavelength (um) of Zemax's glass index table (as_exported/glass_indices.csv), not an analysis result",
+    "0.5876": "a wavelength (um) of Zemax's glass index table (as_exported/glass_indices.csv), not an analysis result",
+    "0.92": "a wavelength (um) of Zemax's glass index table (as_exported/glass_indices.csv), not an analysis result"
+  },
+  "immersion_diamond_window": {
+    "0.4861": "a wavelength (um) of Zemax's glass index table (as_exported/glass_indices.csv), not an analysis result",
+    "0.5876": "a wavelength (um) of Zemax's glass index table (as_exported/glass_indices.csv), not an analysis result"
   }
 }

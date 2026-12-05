@@ -17,7 +17,7 @@
   "- which lenses form an assembly (they come back as separate lenses)",
   "- the back aperture mark"
  ],
- "lede": "RayCrafter's own 4f scan system example, exported by RayCrafter and traced by Zemax. Distortion, the question of raycrafter #124, agrees: -0.2416 % (f-tan and grid) at 5 degrees in both, measured on the leaving angles. So do f-theta distortion (0.0124 % in both, since <a href=\"https://github.com/raycrafter-optical-design/raycrafter/issues/211\">raycrafter #211</a>), the rays, the angular magnification and the wavefront. Every row matches.",
+ "lede": "RayCrafter's own 4f scan system example, exported by RayCrafter and traced by Zemax. Distortion, the question of raycrafter #124, agrees: -0.2416 % (f-tan and grid) at 5 degrees in both, measured on the leaving angles. So do f-theta distortion (0.0124 % in both, since <a href=\"https://github.com/raycrafter-optical-design/raycrafter/issues/211\">raycrafter #211</a>), the rays, the angular magnification and the wavefront. <!--more--> At RayCrafter's evaluation plane (<a href=\"https://github.com/raycrafter-optical-design/raycrafter/issues/245\">raycrafter #245</a>) it matches Zemax's image moved there, but not Zemax's whole system analysed there: Strehl ratio and MTF differ at 5 degrees (<a href=\"https://github.com/raycrafter-optical-design/raycrafter/issues/264\">raycrafter #264</a>).",
  "findings": [
   "f-theta distortion: for a collimated output Zemax takes the tangent of the leaving angle against the magnification times the angle; RayCrafter now does the same (<a href=\"https://github.com/raycrafter-optical-design/raycrafter/issues/211\">raycrafter #211</a>), and agrees with Zemax's 0.0124 % at 5 degrees to 1e-10 %."
  ]

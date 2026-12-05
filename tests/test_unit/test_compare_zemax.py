@@ -382,3 +382,47 @@ def test_coarse_pattern_is_a_hexapolar_pattern_of_at_most_twelve_rings(rings, dr
     assert chosen.sum() == 1 + 3 * drawn_rings * (drawn_rings + 1)
     assert chosen[0]  # the chief ray is always drawn
     assert ring[chosen].max() <= rings
+
+
+def test_the_object_medium_of_the_real_coverslip_export_is_a_glass_row():
+    # Zemax's surface 0 holds the water the object is in; RayCrafter's index is compared with it.
+    import json
+    from pathlib import Path
+
+    folder = Path(__file__).resolve().parents[2] / "designs/from_raycrafter"
+    design = folder / "immersion_object_under_coverslip"
+    system = json.loads(
+        (design / "Zemax_reference_output/as_exported/system.json").read_text(encoding="utf-8")
+    )
+    (row,) = compare_zemax.object_medium_row(system, 1.3346833)
+    assert row["glass"] == "1.33,55.9 (object medium)"
+    assert row["zemax"] == pytest.approx(1.3346833, abs=1e-6)
+    air_object = json.loads(
+        (
+            folder / "immersion_achromat_into_water/Zemax_reference_output/as_exported/system.json"
+        ).read_text(encoding="utf-8")
+    )
+    assert compare_zemax.object_medium_row(air_object, 1.0) == []
+
+
+def test_a_vignetting_failure_is_recorded_as_declined_not_raised():
+    # raycrafter #263: Bench.vignetting raises AssertionError with the plane in front of the stop.
+    class Bench:
+        def state(self):
+            return SimpleNamespace(fields=[object()])
+
+        def vignetting(self, *args, **kwargs):
+            raise AssertionError
+
+    traced = {"px": np.array([0.0]), "py": np.array([0.0])}
+    with pytest.MonkeyPatch.context() as patch:
+        patch.setattr(
+            compare_zemax,
+            "pupil_share",
+            lambda *a: SimpleNamespace(estimate=1.0, low=1.0, high=1.0),
+        )
+        patch.setattr(compare_zemax, "through", lambda traced: np.array([True]))
+        patch.setattr(compare_zemax, "chief_ray_angle_deg", lambda state, field: 0.25)
+        share = compare_zemax.light_share(Bench(), 0, traced)
+    assert "raycrafter_vignetting_share" not in share
+    assert "AssertionError" in share["raycrafter_vignetting_declined"]
