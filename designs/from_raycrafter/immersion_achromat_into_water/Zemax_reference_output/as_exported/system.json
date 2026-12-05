@@ -1,0 +1,150 @@
+{
+ "status": "",
+ "aperture_type": "EntrancePupilDiameter",
+ "aperture_value": 10.0,
+ "apodization": "Uniform",
+ "apodization_factor": 0.0,
+ "field_type": "Angle",
+ "field_normalization": "Radial",
+ "fields": [
+  {
+   "x": 0.0,
+   "y": 0.0
+  }
+ ],
+ "wavelengths_um": [
+  {
+   "wavelength": 0.55,
+   "primary": true
+  }
+ ],
+ "afocal_image_space": false,
+ "ray_aiming": "Off",
+ "opd_reference": "ExitPupil",
+ "configurations": [
+  {
+   "operand": "MOFF",
+   "parameters": [
+    0,
+    0
+   ],
+   "values": [
+    ""
+   ]
+  }
+ ],
+ "surfaces": [
+  {
+   "surface": 0,
+   "type": "Standard",
+   "comment": "",
+   "radius_mm": null,
+   "thickness_mm": null,
+   "conic": 0.0,
+   "material": "",
+   "material_catalogue": "AMTIR.AGF",
+   "coating": "",
+   "semi_diameter_mm": 0.0,
+   "is_stop": false,
+   "semi_diameter_solve": "Automatic",
+   "aperture_type": "None",
+   "ignored": "False",
+   "material_solve": "Fixed",
+   "index": 1.0
+  },
+  {
+   "surface": 1,
+   "type": "Standard",
+   "comment": "",
+   "radius_mm": null,
+   "thickness_mm": 20.0,
+   "conic": 0.0,
+   "material": "",
+   "material_catalogue": "AMTIR.AGF",
+   "coating": "",
+   "semi_diameter_mm": 5.0,
+   "is_stop": true,
+   "semi_diameter_solve": "Automatic",
+   "aperture_type": "None",
+   "ignored": "False",
+   "material_solve": "Fixed",
+   "index": 1.0
+  },
+  {
+   "surface": 2,
+   "type": "Standard",
+   "comment": "",
+   "radius_mm": 33.34000000000005,
+   "thickness_mm": 9.0,
+   "conic": 0.0,
+   "material": "N-BAF10",
+   "material_catalogue": "SCHOTT.AGF",
+   "coating": "",
+   "semi_diameter_mm": 12.7,
+   "is_stop": false,
+   "semi_diameter_solve": "Fixed",
+   "aperture_type": "CircularAperture",
+   "ignored": "False",
+   "material_solve": "Fixed",
+   "index": 1.6730569473646495
+  },
+  {
+   "surface": 3,
+   "type": "Standard",
+   "comment": "",
+   "radius_mm": -22.27999999999998,
+   "thickness_mm": 2.5,
+   "conic": 0.0,
+   "material": "SF10",
+   "material_catalogue": "SCHOTT.AGF",
+   "coating": "",
+   "semi_diameter_mm": 12.7,
+   "is_stop": false,
+   "semi_diameter_solve": "Fixed",
+   "aperture_type": "CircularAperture",
+   "ignored": "False",
+   "material_solve": "Fixed",
+   "index": 1.7336614325473463
+  },
+  {
+   "surface": 4,
+   "type": "Standard",
+   "comment": "RayCrafter material WATER - RayCrafter medium",
+   "radius_mm": -291.07000000000244,
+   "thickness_mm": 60.99587390255621,
+   "conic": 0.0,
+   "material": "1.33,55.9",
+   "material_catalogue": "AMTIR.AGF",
+   "coating": "",
+   "semi_diameter_mm": 12.7,
+   "is_stop": false,
+   "semi_diameter_solve": "Fixed",
+   "aperture_type": "CircularAperture",
+   "ignored": "False",
+   "material_solve": "MaterialModel",
+   "model_nd": 1.33339854282,
+   "model_vd": 55.8538206188,
+   "model_dpgf": -0.0399119982581,
+   "index": 1.334683333220406
+  },
+  {
+   "surface": 5,
+   "type": "Standard",
+   "comment": "RayCrafter material WATER",
+   "radius_mm": null,
+   "thickness_mm": null,
+   "conic": 0.0,
+   "material": "",
+   "material_catalogue": "AMTIR.AGF",
+   "coating": "",
+   "semi_diameter_mm": 0.0009610214719737442,
+   "is_stop": false,
+   "semi_diameter_solve": "Automatic",
+   "aperture_type": "None",
+   "ignored": "False",
+   "material_solve": "Fixed",
+   "index": 1.0
+  }
+ ],
+ "flagged_ignored_in_file": []
+}

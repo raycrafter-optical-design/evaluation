@@ -1,6 +1,6 @@
 # Zemax reference output: 4f_scan_system
 
-Written by `evaluation_tools/from_zemax/make_zemax_reference.py` from `4f_scan_system.zmx` with OpticStudio 24.1.3 on 2026-12-04. Ground truth: do not edit. What each analysis is for is in `../zemax_analyses.md`.
+Written by `evaluation_tools/from_zemax/make_zemax_reference.py` from `4f_scan_system.zmx` with OpticStudio 24.1.3 on 2026-12-05. Ground truth: do not edit. What each analysis is for is in `../zemax_analyses.md`.
 
 Text files are Zemax's own, as UTF-8 and without the folder of the file. `_curves.csv` and `_grid.csv` are the same plots in full precision. Lengths are in mm unless the column says otherwise; `opd` is in waves; `ErrorCode` and `vignetteCode` are 0 for a ray that gets through.
 
@@ -68,5 +68,86 @@ Steps that failed: 0. Warnings: 0 (see `run.json`).
 | `as_exported/strehl_vs_field_curves.csv` |
 | `as_exported/surfaces.csv` |
 | `as_exported/system.json` |
+| `as_exported_evaluation_plane/evaluation_plane.json` |
+| `as_exported_evaluation_plane/field_+0_deg/fft_mtf.txt` |
+| `as_exported_evaluation_plane/field_+0_deg/fft_mtf_curves.csv` |
+| `as_exported_evaluation_plane/field_+0_deg/huygens_psf.txt` |
+| `as_exported_evaluation_plane/field_+0_deg/huygens_psf_grid.csv` |
+| `as_exported_evaluation_plane/field_+0_deg/opd_fan.txt` |
+| `as_exported_evaluation_plane/field_+0_deg/opd_fan_curves.csv` |
+| `as_exported_evaluation_plane/field_+0_deg/ray_fan.txt` |
+| `as_exported_evaluation_plane/field_+0_deg/ray_fan_curves.csv` |
+| `as_exported_evaluation_plane/field_+0_deg/spot.txt` |
+| `as_exported_evaluation_plane/field_+0_deg/wavefront_map.txt` |
+| `as_exported_evaluation_plane/field_+0_deg/wavefront_map_grid.csv` |
+| `as_exported_evaluation_plane/field_+0_deg/zernike_standard.txt` |
+| `as_exported_evaluation_plane/field_+2p5_deg/fft_mtf.txt` |
+| `as_exported_evaluation_plane/field_+2p5_deg/fft_mtf_curves.csv` |
+| `as_exported_evaluation_plane/field_+2p5_deg/huygens_psf.txt` |
+| `as_exported_evaluation_plane/field_+2p5_deg/huygens_psf_grid.csv` |
+| `as_exported_evaluation_plane/field_+2p5_deg/opd_fan.txt` |
+| `as_exported_evaluation_plane/field_+2p5_deg/opd_fan_curves.csv` |
+| `as_exported_evaluation_plane/field_+2p5_deg/ray_fan.txt` |
+| `as_exported_evaluation_plane/field_+2p5_deg/ray_fan_curves.csv` |
+| `as_exported_evaluation_plane/field_+2p5_deg/spot.txt` |
+| `as_exported_evaluation_plane/field_+2p5_deg/wavefront_map.txt` |
+| `as_exported_evaluation_plane/field_+2p5_deg/wavefront_map_grid.csv` |
+| `as_exported_evaluation_plane/field_+2p5_deg/zernike_standard.txt` |
+| `as_exported_evaluation_plane/field_+5_deg/fft_mtf.txt` |
+| `as_exported_evaluation_plane/field_+5_deg/fft_mtf_curves.csv` |
+| `as_exported_evaluation_plane/field_+5_deg/huygens_psf.txt` |
+| `as_exported_evaluation_plane/field_+5_deg/huygens_psf_grid.csv` |
+| `as_exported_evaluation_plane/field_+5_deg/opd_fan.txt` |
+| `as_exported_evaluation_plane/field_+5_deg/opd_fan_curves.csv` |
+| `as_exported_evaluation_plane/field_+5_deg/ray_fan.txt` |
+| `as_exported_evaluation_plane/field_+5_deg/ray_fan_curves.csv` |
+| `as_exported_evaluation_plane/field_+5_deg/spot.txt` |
+| `as_exported_evaluation_plane/field_+5_deg/wavefront_map.txt` |
+| `as_exported_evaluation_plane/field_+5_deg/wavefront_map_grid.csv` |
+| `as_exported_evaluation_plane/field_+5_deg/zernike_standard.txt` |
+| `as_exported_evaluation_plane/field_curvature_distortion_f_tan.txt` |
+| `as_exported_evaluation_plane/field_curvature_distortion_f_tan_curves.csv` |
+| `as_exported_evaluation_plane/field_curvature_distortion_f_theta.txt` |
+| `as_exported_evaluation_plane/field_curvature_distortion_f_theta_curves.csv` |
+| `as_exported_evaluation_plane/field_scan.csv` |
+| `as_exported_evaluation_plane/fields.csv` |
+| `as_exported_evaluation_plane/grid_distortion.txt` |
+| `as_exported_evaluation_plane/rays_at_image.csv` |
+| `as_exported_evaluation_plane/rms_spot_vs_field.txt` |
+| `as_exported_evaluation_plane/rms_spot_vs_field_curves.csv` |
+| `as_exported_evaluation_plane/rms_spot_vs_focus.txt` |
+| `as_exported_evaluation_plane/rms_spot_vs_focus_curves.csv` |
+| `as_exported_evaluation_plane/rms_wavefront_vs_field.txt` |
+| `as_exported_evaluation_plane/rms_wavefront_vs_field_curves.csv` |
+| `as_exported_evaluation_plane/seidel.txt` |
+| `as_exported_evaluation_plane/strehl_vs_field.txt` |
+| `as_exported_evaluation_plane/strehl_vs_field_curves.csv` |
+| `as_exported_evaluation_plane/surfaces.csv` |
+| `as_exported_evaluation_plane/system.ZDA` |
+| `as_exported_evaluation_plane/system.json` |
+| `as_exported_evaluation_plane/system.zmx` |
+| `as_exported_evaluation_plane_whole_design/evaluation_plane.json` |
+| `as_exported_evaluation_plane_whole_design/field_+0_deg/fft_mtf.txt` |
+| `as_exported_evaluation_plane_whole_design/field_+0_deg/fft_mtf_curves.csv` |
+| `as_exported_evaluation_plane_whole_design/field_+0_deg/fft_psf.txt` |
+| `as_exported_evaluation_plane_whole_design/field_+0_deg/fft_psf_grid.csv` |
+| `as_exported_evaluation_plane_whole_design/field_+0_deg/wavefront_map.txt` |
+| `as_exported_evaluation_plane_whole_design/field_+0_deg/wavefront_map_grid.csv` |
+| `as_exported_evaluation_plane_whole_design/field_+2p5_deg/fft_mtf.txt` |
+| `as_exported_evaluation_plane_whole_design/field_+2p5_deg/fft_mtf_curves.csv` |
+| `as_exported_evaluation_plane_whole_design/field_+2p5_deg/fft_psf.txt` |
+| `as_exported_evaluation_plane_whole_design/field_+2p5_deg/fft_psf_grid.csv` |
+| `as_exported_evaluation_plane_whole_design/field_+2p5_deg/wavefront_map.txt` |
+| `as_exported_evaluation_plane_whole_design/field_+2p5_deg/wavefront_map_grid.csv` |
+| `as_exported_evaluation_plane_whole_design/field_+5_deg/fft_mtf.txt` |
+| `as_exported_evaluation_plane_whole_design/field_+5_deg/fft_mtf_curves.csv` |
+| `as_exported_evaluation_plane_whole_design/field_+5_deg/fft_psf.txt` |
+| `as_exported_evaluation_plane_whole_design/field_+5_deg/fft_psf_grid.csv` |
+| `as_exported_evaluation_plane_whole_design/field_+5_deg/wavefront_map.txt` |
+| `as_exported_evaluation_plane_whole_design/field_+5_deg/wavefront_map_grid.csv` |
+| `as_exported_evaluation_plane_whole_design/rays_at_image.csv` |
+| `as_exported_evaluation_plane_whole_design/system.ZDA` |
+| `as_exported_evaluation_plane_whole_design/system.json` |
+| `as_exported_evaluation_plane_whole_design/system.zmx` |
 | `run.json` |
 | `run.log` |

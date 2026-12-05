@@ -2,8 +2,8 @@
  "design": "4f_scan_system",
  "zmx": "4f_scan_system.zmx",
  "zmx_sha256": "7803b0295e69158630c56295352706b358d871a1cd8c2c2688388ccb9538b1de",
- "date": "2026-12-04",
- "time": "12:46",
+ "date": "2026-12-05",
+ "time": "10:06",
  "versions": {
   "zospy": "2.2.0",
   "opticstudio": "24.1.3"
@@ -43,7 +43,15 @@
      "surface": 0
     }
    }
-  ]
+  ],
+  "evaluation_plane": {
+   "z_mm": 146.39717855819592,
+   "after_surface": 7,
+   "distance_mm": 46.18366645806337,
+   "afocal_image_space": false,
+   "truncated": true,
+   "whole_design": true
+  }
  },
  "failed_steps": [],
  "warnings": [],
