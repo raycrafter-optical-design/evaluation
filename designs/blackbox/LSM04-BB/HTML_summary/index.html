@@ -1,0 +1,140 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Thorlabs LSM04-BB scan lens (black box) against Zemax</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@500;600;700&family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="../../../../style.css">
+</head>
+<body>
+<div class="wrap">
+<nav class="rail" aria-label="Contents">
+  <p><a href="../../../../index.html">All designs</a></p>
+  <ol>
+    <li><a href="#surrogate">What is compared</a></li>
+    <li><a href="#verdict-optiland">Optiland against Zemax</a></li>
+    <li><a href="#verdict-raycrafter">RayCrafter against Zemax</a></li>
+    <li><a href="#optiland-own-fields">Optiland: the file's own fields</a></li>
+    <li><a href="#zemax-run">How Zemax was run</a></li>
+    <li><a href="#reproduce">Reproduce</a></li>
+  </ol>
+</nav>
+
+<main>
+<header class="top">
+  <p class="eyebrow">a surrogate in Optiland vs Zemax</p>
+  <h1>Thorlabs LSM04-BB scan lens (black box): a surrogate in Optiland against Zemax</h1>
+  <p class="lede">A vendor's black box, which only Zemax can trace, replaced in Optiland by a surrogate fitted to rays through it. <b>This is not the vendor's file</b>, which Optiland cannot read. The surrogate puts rays within 4e-8 mm of Zemax's and matches OPD, wavefront, Strehl ratio and MTF. Fails: the paraxial numbers, the Strehl ratio as it comes, and the vendor's file itself, which Optiland refuses.</p><details class="more"><summary>More detail</summary>The surrogate (evaluation #29) maps a ray on a plane in front of the box to the ray leaving it and its optical path, per wavelength, with polynomials fitted to rays Zemax traced through the box. It is placed where Zemax puts the box, with Zemax's other surfaces, aperture, fields, wavelengths and the file's Gaussian beam, and compared with our own Zemax run quantity by quantity, as a lens Optiland can read is. Rays, OPD, RMS wavefront and Strehl ratio are held to the limits of evaluation #33. The paraxial numbers fail because Optiland's paraxial tracer passes straight through the box (issue 45).</details>
+  <div class="meta">
+    <span>optiland <b>0.6.3</b></span>
+    <span>λ <b>0.85 µm</b> (primary)</span>
+    <span>fields <b>0, 7.5, 10.6°</b></span>
+    <span>surrogate <b>0.75 to 1.38 µm</b></span>
+    <span>Zemax <b>24.1.3</b> (our run)</span>
+    <span>Zemax run <b>2026-12-05 00:31</b></span>
+    <span><a href="https://www.thorlabs.com/item/LSM04-BB">vendor page</a></span>
+  </div>
+</header>
+
+<section id="not-working" style="padding-block:1.4rem .4rem;border-bottom:0"><div class="callout"><strong class="h">Not working on this page</strong><ul><li>Optiland: <a class="row-link" href="#verdict-optiland">Import of the vendor&#x27;s file as authored</a>, gives no number (ValueError: Unsupported Zemax surface type: blackbox. Optiland has no black-box surface, so every row below is of the surrogate, not of this file)</li><li>Optiland: <a class="row-link" href="#verdict-optiland">Focal length, f-number, exit pupil</a>, gives no number (Sizes; Optiland&#x27;s signs may differ after a mirror)</li><li>Optiland: <a class="row-link" href="#fig-zemax_own_fields_fields">RMS spot against field, RmsSpotSizeVsField as it comes</a>, differs by 88.2 %</li><li>Optiland: <a class="row-link" href="#fig-zemax_own_fields_fields">RMS wavefront against field, RmsWavefrontErrorVsField as it comes</a>, differs by 0.0256 waves</li><li>Optiland: <a class="row-link" href="#fig-zemax_own_fields_fields">Strehl ratio, FFTPSF as it comes</a>, differs by 0.5985</li><li>Optiland: <a class="row-link" href="#verdict-optiland">Seidel coefficients, sizes</a>, gives no number (Zemax prints six decimals. Optiland&#x27;s signs may be opposite)</li></ul><p class="src">Every failing row of the tables below, against our own Zemax run.</p></div></section>
+
+<section id="known-causes" style="padding-block:0 .4rem;border-bottom:0"><div class="callout info"><strong class="h">What we know about them</strong><ul><li><b>Optiland: focal length, f-number, exit pupil and Seidel coefficients.</b> No number (focal length -inf, Seidel NaN). Every real-ray quantity, which is what the surrogate is, agrees. <i>Cause: Optiland's paraxial tracer ignores a surface's interaction model (issue 45).</i> <span class="src">Upstream: not yet filed.</span><details class="more"><summary>More detail</summary>Optiland's paraxial tracer passes paraxial rays straight through a surface with a custom interaction model, so a black box (or any such surface) has no power in it.</details></li><li><b>Optiland: Strehl ratio as it comes, with the file's Gaussian beam.</b> 0.598 below Zemax's. Optiland divides the peak by an evenly lit pupil's, Zemax by a perfect lens's with the same beam. With that divided out it matches. <i>Cause: a different normalisation of the FFT PSF (issue 47); Optiland's Zemax reader also ignores the beam altogether (issue 46), so here it is set by hand.</i> <span class="src">Upstream: not yet filed.</span></li><li><b>Optiland: the vendor's file as authored.</b> Refused: <code>ValueError: Unsupported Zemax surface type: blackbox</code>. This page therefore compares the surrogate, not the file. <i>Cause: a black box is encrypted, so no reader outside Zemax can trace it; that is why the surrogate exists (evaluation #26).</i> <details class="more"><summary>More detail</summary>The lens file is read out of the vendor's archive without Zemax (<code>from_zemax/zar_file.py</code>).</details></li><li><b>Optiland: RMS spot and RMS wavefront as they come.</b> Differ, as on every page: RmsSpotSizeVsField weights hexapolar rings evenly, and RmsWavefrontErrorVsField keeps piston and tilt. Computed as Zemax does, from Optiland's own rays, both match. <i>Cause: different meanings, not errors (upstream/optiland_issues_found.md, "Meanings that differ").</i> </li></ul></div></section>
+
+<section id="surrogate">
+  <h2>What is compared</h2>
+  <p>Zemax traces the vendor's black box without showing what is inside it, and no other program can trace it. The surrogate is fitted to rays Zemax traced through the box: per wavelength, polynomials give the ray leaving the box and its optical path (<a href="https://github.com/raycrafter-optical-design/evaluation/issues/29">evaluation #29</a>).</p><details class="more"><summary>More detail</summary>The format is <code>evaluation_tools/blackbox/FORMAT.md</code>; it also says where the box stops rays. It was fitted on the Zemax PC (<code>sample_blackbox.py</code>, <code>fit_blackbox.py</code>) and is not committed: it is made from the vendor's data. <code>surrogate_system.py</code> builds the system of our Zemax run in Optiland surface for surface, with the surrogate on the black-box surface, back-propagated from where Zemax puts it to the plane it was fitted on. <code>compare_zemax.py</code> then runs the same comparison as for a design made in Zemax (<a href="https://github.com/raycrafter-optical-design/evaluation/issues/33">evaluation #33</a>).</details>
+</section>
+
+<section id="verdict-optiland">
+  <h2>Optiland against Zemax</h2>
+  <p>The surrogate of the box in Optiland 0.6.3, with Zemax's other surfaces, aperture, fields, wavelengths and apodization; not the vendor's file, which Optiland cannot read. Each row is the largest difference from our own Zemax run (OpticStudio 24.1.3) over every field below.</p><details class="more"><summary>More detail</summary>The surrogate: 21 wavelengths sampled from 0.75 to 1.38 µm, file <code>LSM04-BB.json</code>, SHA-256 <code>c4027995b71a</code>. Rays, OPD, RMS wavefront and Strehl ratio are held to the limits evaluation #33 sets for a surrogate (shown in each row), not to the rounding-level limits of a tool reading the same file; the other rows keep the shared limits.</details>
+  <div class="tally"><div><b style="color:var(--ok)">14</b><span>matching</span></div><div><b style="color:var(--warn)">1</b><span>partial</span></div><div><b style="color:var(--bad)">6</b><span>failing</span></div></div>
+  <p class="src">Not matching: partial and fail rows.</p>
+  <div class="scroll"><table>
+  <thead><tr><th>Quantity</th><th class="num">Largest difference from Zemax</th><th class="num">Match / partial within</th><th>Result</th></tr></thead>
+  <tbody>
+    <tr><td><a class="row-link" href="#verdict-optiland">Import of the vendor&#x27;s file as authored</a><span class="src">ValueError: Unsupported Zemax surface type: blackbox. Optiland has no black-box surface, so every row below is of the surrogate, not of this file</span></td><td class="num">refused</td><td class="num"></td><td><span class="chip bad">Fail</span></td></tr>
+    <tr><td><a class="row-link" href="#verdict-optiland">Focal length, f-number, exit pupil</a><span class="src">Sizes; Optiland&#x27;s signs may differ after a mirror</span></td><td class="num">none %</td><td class="num">0.0001 / 0.1 %</td><td><span class="chip bad">Fail</span></td></tr>
+    <tr><td><a class="row-link" href="#fig-zemax_own_fields_fields">RMS spot against field, RmsSpotSizeVsField as it comes</a><span class="src">Equal weights on hexapolar rings count the pupil&#x27;s edge too much, and only the rays that get through count</span></td><td class="num">88.2 %</td><td class="num">0.1 / 2 %</td><td><span class="chip bad">Fail</span></td></tr>
+    <tr><td><a class="row-link" href="#fig-zemax_own_fields_fields">RMS wavefront against field, RmsWavefrontErrorVsField as it comes</a><span class="src">A different meaning: piston and tilt are kept</span></td><td class="num">0.0256 waves</td><td class="num">0.01 / 0.02 waves, or 10 % of Zemax&#x27;s if larger, to fail</td><td><span class="chip bad">Fail</span></td></tr>
+    <tr><td><a class="row-link" href="#fig-zemax_own_fields_fields">Strehl ratio, FFTPSF as it comes</a><span class="src">A different meaning: light absorbed by the glass counts as lost, and the Strehl ratio is against a uniformly lit pupil</span></td><td class="num">0.5985</td><td class="num">0.02 / 0.05</td><td><span class="chip bad">Fail</span></td></tr>
+    <tr><td><a class="row-link" href="#fig-zemax_own_fields_fields">Grid distortion, largest</a><span class="src">No fold here, so not issue 24. Optiland&#x27;s f-tan distortion of the same rays is the row above; the cause of this difference is not located</span></td><td class="num">0.02692 percentage points</td><td class="num">0.005 / 0.05 percentage points</td><td><span class="chip warn">Partial</span></td></tr>
+    <tr><td><a class="row-link" href="#verdict-optiland">Seidel coefficients, sizes</a><span class="src">Zemax prints six decimals. Optiland&#x27;s signs may be opposite</span></td><td class="num">none mm</td><td class="num">1e−06 / 1e−05 mm</td><td><span class="chip bad">Fail</span></td></tr>
+  </tbody></table></div>
+  <details class="drilldown"><summary>All 21 rows, matches included</summary>
+  <div class="scroll"><table>
+  <thead><tr><th>Quantity</th><th class="num">Largest difference from Zemax</th><th class="num">Match / partial within</th><th>Result</th></tr></thead>
+  <tbody>
+    <tr><td><a class="row-link" href="#verdict-optiland">Import of the vendor&#x27;s file as authored</a><span class="src">ValueError: Unsupported Zemax surface type: blackbox. Optiland has no black-box surface, so every row below is of the surrogate, not of this file</span></td><td class="num">refused</td><td class="num"></td><td><span class="chip bad">Fail</span></td></tr>
+    <tr><td><a class="row-link" href="#verdict-optiland">Position of every surface</a></td><td class="num">7.11e−15 mm</td><td class="num">1e−06 / 0.001 mm</td><td><span class="chip ok">Match</span></td></tr>
+    <tr><td><a class="row-link" href="#verdict-optiland">Rays at the image, ray by ray</a><span class="src">The rays Zemax traced, every galvo angle or field, every wavelength</span></td><td class="num">4.02e−08 mm</td><td class="num">0.0001 / 0.001 mm</td><td><span class="chip ok">Match</span></td></tr>
+    <tr><td><a class="row-link" href="#verdict-optiland">Ray directions at the image</a><span class="src">Direction cosines. Zemax&#x27;s are reversed after an odd number of mirrors</span></td><td class="num">9.44e−10</td><td class="num">1e−06 / 1e−05</td><td><span class="chip ok">Match</span></td></tr>
+    <tr><td><a class="row-link" href="#verdict-optiland">Largest ray radius on every surface</a></td><td class="num">3.57e−08 mm</td><td class="num">0.0001 / 0.001 mm</td><td><span class="chip ok">Match</span></td></tr>
+    <tr><td><a class="row-link" href="#fig-zemax_own_fields_fields">RMS spot of the same rays</a><span class="src">The rays that get through, every one counted alike</span></td><td class="num">0 %</td><td class="num">0.1 / 2 %</td><td><span class="chip ok">Match</span></td></tr>
+    <tr><td><a class="row-link" href="#verdict-optiland">Focal length, f-number, exit pupil</a><span class="src">Sizes; Optiland&#x27;s signs may differ after a mirror</span></td><td class="num">none %</td><td class="num">0.0001 / 0.1 %</td><td><span class="chip bad">Fail</span></td></tr>
+    <tr><td><a class="row-link" href="#fig-zemax_own_fields_fields">OPD of every ray</a></td><td class="num">0.000773 waves</td><td class="num">0.01 / 0.02 waves</td><td><span class="chip ok">Match</span></td></tr>
+    <tr><td><a class="row-link" href="#fig-zemax_own_fields_fields">Zernike coefficients (37 standard)</a></td><td class="num">0.000198 waves</td><td class="num">0.01 / 0.02 waves</td><td><span class="chip ok">Match</span></td></tr>
+    <tr><td><a class="row-link" href="#fig-zemax_own_fields_fields">RMS spot against field, from Optiland&#x27;s rays</a><span class="src">With the pupil averaging Zemax uses (Gaussian quadrature)</span></td><td class="num">0 %</td><td class="num">0.1 / 2 %</td><td><span class="chip ok">Match</span></td></tr>
+    <tr><td><a class="row-link" href="#fig-zemax_own_fields_fields">RMS spot against field, RmsSpotSizeVsField as it comes</a><span class="src">Equal weights on hexapolar rings count the pupil&#x27;s edge too much, and only the rays that get through count</span></td><td class="num">88.2 %</td><td class="num">0.1 / 2 %</td><td><span class="chip bad">Fail</span></td></tr>
+    <tr><td><a class="row-link" href="#fig-zemax_own_fields_fields">RMS wavefront against field, from Optiland&#x27;s OPD</a><span class="src">Piston and tilt removed, as Zemax does, every wavelength</span></td><td class="num">2.75e−05 waves</td><td class="num">0.01 / 0.02 waves, or 10 % of Zemax&#x27;s if larger, to fail</td><td><span class="chip ok">Match</span></td></tr>
+    <tr><td><a class="row-link" href="#fig-zemax_own_fields_fields">RMS wavefront against field, RmsWavefrontErrorVsField as it comes</a><span class="src">A different meaning: piston and tilt are kept</span></td><td class="num">0.0256 waves</td><td class="num">0.01 / 0.02 waves, or 10 % of Zemax&#x27;s if larger, to fail</td><td><span class="chip bad">Fail</span></td></tr>
+    <tr><td><a class="row-link" href="#fig-zemax_own_fields_fields">Strehl ratio, FFTPSF, glass absorption and apodization divided out</a><span class="src">Against Zemax&#x27;s Huygens PSF, which prints three decimals and is itself a little above what Zemax&#x27;s own wavefront gives</span></td><td class="num">0.003759</td><td class="num">0.02 / 0.05</td><td><span class="chip ok">Match</span></td></tr>
+    <tr><td><a class="row-link" href="#fig-zemax_own_fields_fields">Strehl ratio, FFTPSF as it comes</a><span class="src">A different meaning: light absorbed by the glass counts as lost, and the Strehl ratio is against a uniformly lit pupil</span></td><td class="num">0.5985</td><td class="num">0.02 / 0.05</td><td><span class="chip bad">Fail</span></td></tr>
+    <tr><td><a class="row-link" href="#fig-zemax_own_fields_diffraction">MTF, tangential and sagittal, every field</a></td><td class="num">0.002804</td><td class="num">0.005 / 0.02</td><td><span class="chip ok">Match</span></td></tr>
+    <tr><td><a class="row-link" href="#fig-zemax_own_fields_fields">Distortion, f-tan and f-theta</a></td><td class="num">2.59e−06 percentage points</td><td class="num">0.005 / 0.05 percentage points</td><td><span class="chip ok">Match</span></td></tr>
+    <tr><td><a class="row-link" href="#fig-zemax_own_fields_fields">Grid distortion, largest</a><span class="src">No fold here, so not issue 24. Optiland&#x27;s f-tan distortion of the same rays is the row above; the cause of this difference is not located</span></td><td class="num">0.02692 percentage points</td><td class="num">0.005 / 0.05 percentage points</td><td><span class="chip warn">Partial</span></td></tr>
+    <tr><td><a class="row-link" href="#fig-zemax_own_fields_fields">Field curvature, FieldCurvature as it comes</a><span class="src">At the edge of the field</span></td><td class="num">0.000153 mm</td><td class="num">0.01 / 0.1 mm</td><td><span class="chip ok">Match</span></td></tr>
+    <tr><td><a class="row-link" href="#fig-zemax_own_fields_fields">Field curvature, from Optiland&#x27;s rays</a><span class="src">Near-axis rays of each beam, in the image surface&#x27;s own axes</span></td><td class="num">0.000192 mm</td><td class="num">0.01 / 0.1 mm</td><td><span class="chip ok">Match</span></td></tr>
+    <tr><td><a class="row-link" href="#verdict-optiland">Seidel coefficients, sizes</a><span class="src">Zemax prints six decimals. Optiland&#x27;s signs may be opposite</span></td><td class="num">none mm</td><td class="num">1e−06 / 1e−05 mm</td><td><span class="chip bad">Fail</span></td></tr>
+  </tbody></table></div>
+  </details>
+</section>
+
+<section id="verdict-raycrafter">
+  <h2>RayCrafter against Zemax</h2>
+  <p>Not compared: RayCrafter's development branch refuses this file (see the box at the top of the page).</p>
+</section>
+
+<section id="optiland-own-fields">
+  <h2>Optiland: the file's own fields</h2>
+  <figure id="fig-zemax_own_fields_fields"><div class="plate"><img src="../optiland_analysis/figs/zemax_own_fields_fields.png" alt="Against field angle. Blue: from Optiland&#x27;s rays and OPD with Zemax&#x27;s meaning. Orange: Optiland&#x27;s own analysis as it comes, where it differs."></div><figcaption>Against field angle. Blue: from Optiland&#x27;s rays and OPD with Zemax&#x27;s meaning. Orange: Optiland&#x27;s own analysis as it comes, where it differs.</figcaption></figure>
+  <figure id="fig-zemax_own_fields_diffraction"><div class="plate"><img src="../optiland_analysis/figs/zemax_own_fields_diffraction.png" alt="Optiland only (not RayCrafter): MTF and a section of the Huygens PSF (scaled to its peak) at three fields."></div><figcaption>Optiland only (not RayCrafter): MTF and a section of Optiland&#x27;s Huygens PSF (scaled to its peak) at three fields, against Zemax&#x27;s.</figcaption></figure>
+</section>
+
+
+
+
+<section id="zemax-run">
+  <h2>How Zemax was run</h2>
+  <p>By <code>make_zemax_reference.py</code>, the same way for every design, on
+  2026-12-05 00:31.
+  What is asked for, and which tool each result tests, is in
+  <a href="https://github.com/raycrafter-optical-design/evaluation/blob/main/designs/blackbox/LSM04-BB/zemax_analyses.md">zemax_analyses.md</a>; every file is in
+  <a href="https://github.com/raycrafter-optical-design/evaluation/blob/main/designs/blackbox/LSM04-BB/Zemax_reference_output">Zemax_reference_output</a>.</p>
+  <div class="scroll"><table>
+  <thead><tr><th>System</th><th>What it is</th><th>Tests</th></tr></thead>
+  <tbody>
+    <tr><td>The file's own fields</td><td>The file untouched, at its own fields</td><td>Optiland</td></tr>
+  </tbody></table></div>
+</section>
+
+<section id="reproduce" style="border-bottom:0">
+  <h2>Reproduce</h2>
+<pre>export UV_PROJECT_ENVIRONMENT=~/uv_venvs/evaluation_mac
+# the surrogate, blackbox_files/surrogates_range/LSM04-BB.json, is not in git (vendor data)
+uv run python -m evaluation_tools.blackbox.compare_zemax designs/blackbox/LSM04-BB
+uv run python -m evaluation_tools.build_summary                    # regenerates all HTML</pre>
+  <p>Zemax was run on the vendor's archive (<a href="https://www.thorlabs.com/item/LSM04-BB">vendor page</a>; kept in the design's git-ignored <code>vendor/</code>) by <code>make_zemax_reference.py</code>. <code>pages/blackbox_page.py</code> writes this page. Generated 2026-12-05.</p>
+</section>
+
+
+<footer>Generated 2026-12-05 with optiland 0.6.3 by <code>evaluation_tools/pages/blackbox_page.py</code>. Zemax values come from our own Zemax run of the vendor's black box, in <code>Zemax_reference_output/</code>.</footer>
+</main>
+</div>
+
+
+</body>
+</html>

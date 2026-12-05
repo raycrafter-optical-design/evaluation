@@ -12,6 +12,7 @@ from typing import Any
 
 import numpy as np
 
+from evaluation_tools.from_zemax.zemax_glass import zmx_text
 from evaluation_tools.from_zemax.zemax_settings import OUTPUT_FOLDER, angle_label
 
 RAY_COLUMNS = ("px", "py", "X", "Y", "Z", "L", "M", "N", "opd", "vignetteCode")
@@ -54,6 +55,44 @@ def traced_surfaces(description: dict) -> list[dict]:
         for surface in description["surfaces"]
         if surface["type"] != "Coordinate Break" and surface.get("ignored") != "True"
     ]
+
+
+def apodization_intensity(description: dict, px: np.ndarray, py: np.ndarray) -> np.ndarray:
+    """The intensity Zemax's apodization (``system.json``) gives each normalised pupil point.
+
+    Gaussian with factor ``G``: amplitude ``exp(-G r**2)``, so intensity ``exp(-2 G r**2)``. It
+    is what Zemax's RMS spot operand weights each ray by (``RSCE``; checked against its own rays
+    on the black-box lenses and SMOD4.5, 2026-12-05). Uniform, or Gaussian with factor 0 (as
+    Zemax itself takes it): 1 everywhere.
+
+    Raises
+    ------
+    ValueError
+        If the apodization is Gaussian and the run did not record its factor: give it with
+        ``with_apodization_factor``, from the lens file, rather than guess.
+    """
+    if description.get("apodization") != "Gaussian":
+        return np.ones_like(np.asarray(px, dtype=float))
+    factor = description.get("apodization_factor")
+    if factor is None:
+        raise ValueError(
+            "Gaussian apodization without its factor in system.json (an older run): re-run "
+            "Zemax, or take it from the lens file (with_apodization_factor)"
+        )
+    if factor <= 0:
+        return np.ones_like(np.asarray(px, dtype=float))
+    return np.exp(-2.0 * float(factor) * (np.asarray(px) ** 2 + np.asarray(py) ** 2))
+
+
+def with_apodization_factor(description: dict, zmx: Path) -> dict:
+    """``description`` (``system.json``) with the apodization factor of the lens file ``zmx``
+    (its ``GFAC factor type`` line) where the run did not record it; otherwise unchanged."""
+    if description.get("apodization_factor") is not None:
+        return description
+    match = re.search(r"^GFAC\s+(\S+)", zmx_text(zmx.read_bytes()), re.MULTILINE)
+    if match is None:
+        return description
+    return description | {"apodization_factor": float(match.group(1))}
 
 
 def rays_by(path: Path, key: str) -> dict[float, dict[str, np.ndarray]]:

@@ -53,6 +53,10 @@ Designs made in RayCrafter (``designs/from_raycrafter/``) have:
 
 ``as_exported/saved_by_zemax.zmx`` is the export as Zemax writes it again, unchanged.
 
+Black-box lenses (``designs/blackbox/``) are vendor files analysed at their ``own_fields``. Their
+lens file is in the vendor's archive (``zar``), which is not in git: it is unpacked and its black
+boxes are given to Zemax first (``zemax_archive.py``), and ``run.json`` records which archive.
+
 The changed systems are saved as ``system.zmx``: that file, not a copy of the change, is what
 Optiland and RayCrafter load.
 
@@ -85,6 +89,10 @@ from evaluation_tools.from_raycrafter.export_record import RECORD_FILE  # noqa: 
 from evaluation_tools.from_zemax.duplicate_fields import (  # noqa: E402
     distinct_field_numbers,
     skipped_duplicates,
+)
+from evaluation_tools.from_zemax.zemax_archive import (  # noqa: E402
+    opened_lens_file,
+    vendor_file_problem,
 )
 from evaluation_tools.from_zemax.zemax_evaluation_plane import (  # noqa: E402
     cut_off_at,
@@ -979,7 +987,7 @@ def do_fields(run: Run, name: str, system: dict[str, Any]) -> None:
         trace_paraxial_surfaces(run, name, system)
     if name in ("as_exported", "own_fields") and run.settings.get("extra_fields"):
         trace_extra_fields(run, name, system, run.settings["extra_fields"]["fields_y"])
-    if name == "as_exported" and run.settings.get("footprint"):
+    if name in ("as_exported", "own_fields") and run.settings.get("footprint"):
         trace_footprints(run, name, normalised_fields(system), unit)
 
     largest = max(abs(row[f"field_y_{unit}"]) for row in numbers)
@@ -1028,10 +1036,13 @@ def files_in(folder: Path) -> list[str]:
 
 def write_readme(run: Run, design: str, summary: dict[str, Any]) -> None:
     """Write the README of the output folder: where it came from, and every file."""
+    source = f"`{summary['zmx']}`"
+    if "archive" in summary:  # a vendor's lens file, unpacked from an archive not kept in git
+        source += f" in the archive `{summary['archive']['zar']}`"
     lines = [
         f"# Zemax reference output: {design}",
         "",
-        f"Written by `evaluation_tools/from_zemax/make_zemax_reference.py` from `{summary['zmx']}` "
+        f"Written by `evaluation_tools/from_zemax/make_zemax_reference.py` from {source} "
         f"with OpticStudio {summary['versions']['opticstudio']} on {summary['date']}. Ground "
         "truth: do not edit. What each analysis is for is in `../zemax_analyses.md`.",
         "",
@@ -1065,9 +1076,20 @@ def copy_output(source: Path, destination: Path, attempts: int = 20) -> None:
                 time.sleep(0.5)
 
 
-def do_design(zos: Any, oss: Any, design_dir: Path, settings: dict[str, Any], output: Path) -> Run:
-    """Everything for one design, written to ``output``."""
-    source = design_dir / settings["zmx"]
+def do_design(
+    zos: Any,
+    oss: Any,
+    design_dir: Path,
+    settings: dict[str, Any],
+    output: Path,
+    source: Path,
+    archive: dict[str, Any] | None = None,
+) -> Run:
+    """Everything for one design, written to ``output``.
+
+    ``source`` is the lens file: the design's own, or one unpacked from its archive, in which
+    case ``archive`` records the unpacking (``zemax_archive.opened_lens_file``).
+    """
     run = Run(zos, oss, output, settings)
     steps: dict[str, Callable[[], None]] = {
         "as_authored": lambda: do_as_authored(run, source, "as_authored"),
@@ -1108,6 +1130,8 @@ def do_design(zos: Any, oss: Any, design_dir: Path, settings: dict[str, Any], ou
     if "as_exported" in settings:  # which export, from which design and RayCrafter
         record = json.loads((design_dir / RECORD_FILE).read_text(encoding="utf-8"))
         summary["zmx_export"] = record
+    if archive is not None:  # a vendor archive: which one, and which black boxes Zemax was given
+        summary["archive"] = archive
     run.write_json("run.json", summary)
     write_readme(run, design_dir.name, summary)
     return run
@@ -1134,7 +1158,8 @@ def run_design(zos: Any, oss: Any, design_dir: Path, settings: dict[str, Any]) -
         LOG.addHandler(handler)
         try:
             LOG.info("%s with %s", design_dir.name, software_versions(zos))
-            run = do_design(zos, oss, design_dir, settings, output)
+            with opened_lens_file(zos, oss, design_dir, settings) as (source, archive):
+                run = do_design(zos, oss, design_dir, settings, output, source, archive)
             finished = True
             LOG.info("%s: %d files written.", design_dir.name, len(run.written))
             for step in run.failed:
@@ -1167,14 +1192,19 @@ def load_plans(names: list[str]) -> tuple[list[tuple[Path, dict[str, Any]]], lis
     plans : list of (pathlib.Path, dict)
         The design folders and their settings.
     stopped : list of str
-        The names of the designs that cannot be analysed (no folder, no ``.zmx``, or an export
-        that does not fit its record), so that the others are still run.
+        The names of the designs that cannot be analysed (no folder, no ``.zmx``, a vendor
+        archive not downloaded, or an export that does not fit its record), so that the others
+        are still run.
     """
     plans, stopped = [], []
     for name in names:
         try:
             folder = find_design(name)
-            plans.append((folder, load_settings(folder)))
+            settings = load_settings(folder)
+            problem = vendor_file_problem(folder, settings)  # not in git, so checked only here
+            if problem:
+                raise SystemExit(problem)
+            plans.append((folder, settings))
         except SystemExit as error:
             LOG.error("%s: %s", name, error)
             stopped.append(name)

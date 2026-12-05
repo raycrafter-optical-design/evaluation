@@ -1,0 +1,309 @@
+System/Prescription Data
+
+File : STN012326-S02.zmx
+Title: LSM54-850
+Date : 05/12/2026
+
+
+GENERAL LENS DATA:
+
+Surfaces                : 	               5
+Stop                    : 	               1
+System Aperture         : 	Entrance Pupil Diameter = 	6
+Fast Semi-Diameters     :	On 
+Field Unpolarized       :	On
+Convert thin film phase to ray equivalent :	On 
+J/E Conversion Method   :	X Axis Reference  
+Glass Catalogs          : 	SCHOTT 
+Ray Aiming              :	Off
+Apodization             : 	Gaussian, factor = 	   1.00000E+00
+Reference OPD           :	Exit Pupil  
+Paraxial Rays Setting   :	Ignore Coordinate Breaks  
+Method to Compute F/#   :	Tracing Rays  
+Method to Compute Huygens Integral   : Auto
+Print Coordinate Breaks :	On
+Multi-Threading         :	On
+OPD Modulo 2 Pi         :	Off
+Temperature (C)         : 	    2.00000E+01
+Pressure (ATM)          : 	    1.00000E+00
+Adjust Index Data To Environment  :	Off
+Effective Focal Length  :	        53.90746	(in air at system temperature and pressure)
+Effective Focal Length  :	        53.90746	(in image space)
+Back Focal Length       :	        130.0033
+Total Track             :	        130.0122
+Image Space F/#         :	        8.984577
+Paraxial Working F/#    :	        8.984577
+Working F/#             :	        8.979797
+Image Space NA          :	      0.05556494
+Object Space NA         :	           3e-10
+Stop Radius             :	               3
+Paraxial Image Height   :	        13.94142
+Paraxial Magnification  :	               0
+Entrance Pupil Diameter :	               6
+Entrance Pupil Position :	               0
+Exit Pupil Diameter     :	        137.7273
+Exit Pupil Position     :	       -1237.431
+Field Type              : 	Angle in degrees
+Maximum Radial Field    :	            14.5
+Primary Wavelength [µm] :	            0.85
+Angular Magnification   :	      0.04356434
+Lens Units              :	   Millimeters
+Source Units            :	   Watts 
+Analysis Units          :	   Watts/cm^2 
+Afocal Mode Units       :	   milliradians
+MTF Units               :	   cycles/millimeter 
+Include Calculated Data in Session File  :	On 
+Include Calculated Data in Session File  :	On 
+ 
+Fields          : 3
+Field Type              : 	Angle in degrees
+ #  	   X-Value     	  Y-Value     	   Weight
+ 1 	      0.000000 	      0.000000 	      1.000000
+ 2 	      0.000000 	     10.253048 	      1.000000
+ 3 	      0.000000 	     14.500000 	      1.000000
+ 
+Vignetting Factors
+ #     	VDX     	VDY     	VCX     	VCY     	VAN
+ 1 	 0.000000 	 0.000000 	 0.000000 	 0.000000 	 0.000000
+ 2 	 0.000000 	 0.000000 	 0.000000 	 0.000000 	 0.000000
+ 3 	 0.000000 	 0.000000 	 0.000000 	 0.000000 	 0.000000
+ 
+Wavelengths     : 3
+Units: µm
+ #       	Value       	Weight
+ 1 	      0.750000 	      1.000000
+ 2 	      0.850000 	      1.000000
+ 3 	      0.950000 	      1.000000
+ 
+Predicted coordinate ABCD matrix:
+A = 	       53.91
+B = 	           0
+C = 	           0
+D = 	       53.91
+ 
+SURFACE DATA SUMMARY:
+
+Surf       	Type        	Radius        	Thickness           	Glass      	  Clear Diam   	  Chip Zone  	  Mech Diam       	   Conic        	Comment
+ OBJ	 STANDARD	       Infinity	       Infinity	                     	             0	             0	             0	              0	 
+ STO	 STANDARD	       Infinity	           13.1	                     	             6	             0	             6	              0	 
+   2	 STANDARD	       Infinity	            4.7	                     	            25	             0	            25	              0	 Thread
+   3	 BLACKBOX	              -	           48.3	                    -	            43	             0	            43	              -	 LSM54-850.ZBB
+   4	 STANDARD	       Infinity	       63.91218	                     	            43	             0	            43	              0	 Working distance
+ IMA	 STANDARD	       Infinity	               	                     	      27.28606	             0	      27.28606	              0	 
+ 
+
+
+SURFACE DATA DETAIL:
+
+Surface OBJ STANDARD 
+
+Surface STO STANDARD 
+
+Surface   2 STANDARD Thread
+
+Surface   3 BLACKBOX LSM54-850.ZBB
+Aperture                 : Circular Aperture
+Minimum Radius           :                0
+Maximum Radius           :             21.5
+
+Surface   4 STANDARD Working distance
+
+Surface IMA STANDARD 
+ 
+EDGE THICKNESS DATA:
+
+Surf           	Edge
+ STO 	     13.100000
+   2 	      4.700000
+   3 	     48.300000
+   4 	     63.912180
+ IMA 	      0.000000
+ 
+SOLVE AND VARIABLE DATA:
+
+ Semi Diameter   2      : Fixed
+ Semi Diameter   3      : Fixed
+ Semi Diameter   4      : Fixed
+ 
+INDEX OF REFRACTION DATA:
+
+System Temperature:   20.0000 Celsius
+System Pressure   :    1.0000 Atmospheres
+Absolute air index:    1.000270 at wavelength 0.850000 µm
+Index data is relative to air at the system temperature and pressure.
+Wavelengths are measured in air at the system temperature and pressure.
+ 
+Surf                 	 Glass 	   Temp      	Pres  	   0.75000000	   0.85000000	   0.95000000
+   0 	                       	  20.00 	    1.00  	  1.0000000000	  1.0000000000	  1.0000000000	
+   1 	                       	  20.00 	    1.00  	  1.0000000000	  1.0000000000	  1.0000000000	
+   2 	                       	  20.00 	    1.00  	  1.0000000000	  1.0000000000	  1.0000000000	
+   3 	                       	  20.00 	    1.00  	  1.0000000000	  1.0000000000	  1.0000000000	
+   4 	                       	  20.00 	    1.00  	  1.0000000000	  1.0000000000	  1.0000000000	
+   5 	                       	  20.00 	    1.00  	  1.0000000000	  1.0000000000	  1.0000000000	
+ 
+THERMAL COEFFICIENT OF EXPANSION DATA:
+
+Surf                  	 Glass     	   TCE * 10E-6
+  0  	                         	  0.0000000000
+  1  	                         	  0.0000000000
+  2  	                         	  0.0000000000
+  3  	                         	  0.0000000000
+  4  	                         	  0.0000000000
+  5  	                         	  0.0000000000
+ 
+GLOBAL VERTEX COORDINATES, ORIENTATIONS, AND ROTATION/OFFSET MATRICES:
+
+Reference Surface: 1
+
+Surf           	R11           	R12            	R13                 	X          	   Tilt X
+               	R21            	R22            	R23                 	Y          	   Tilt Y
+               	R31            	R32            	R33                 	Z          	   Tilt Z
+
+  1 	  1.0000000000 	  0.0000000000 	  0.0000000000 	  0.000000000E+00 	  0.000000000E+00 	
+    	  0.0000000000 	  1.0000000000 	  0.0000000000 	  0.000000000E+00 	  0.000000000E+00
+    	  0.0000000000 	  0.0000000000 	  1.0000000000 	  0.000000000E+00 	  0.000000000E+00
+
+  2 	  1.0000000000 	  0.0000000000 	  0.0000000000 	  0.000000000E+00 	  0.000000000E+00 	Thread
+    	  0.0000000000 	  1.0000000000 	  0.0000000000 	  0.000000000E+00 	  0.000000000E+00
+    	  0.0000000000 	  0.0000000000 	  1.0000000000 	  1.310000000E+01 	  0.000000000E+00
+
+  3 	  1.0000000000 	  0.0000000000 	  0.0000000000 	  0.000000000E+00 	  0.000000000E+00 	LSM54-850.ZBB
+    	  0.0000000000 	  1.0000000000 	  0.0000000000 	  0.000000000E+00 	  0.000000000E+00
+    	  0.0000000000 	  0.0000000000 	  1.0000000000 	  1.780000000E+01 	  0.000000000E+00
+
+  4 	  1.0000000000 	  0.0000000000 	  0.0000000000 	  0.000000000E+00 	  0.000000000E+00 	Working distance
+    	  0.0000000000 	  1.0000000000 	  0.0000000000 	  0.000000000E+00 	  0.000000000E+00
+    	  0.0000000000 	  0.0000000000 	  1.0000000000 	  6.610000000E+01 	  0.000000000E+00
+
+  5 	  1.0000000000 	  0.0000000000 	  0.0000000000 	  0.000000000E+00 	  0.000000000E+00 	
+    	  0.0000000000 	  1.0000000000 	  0.0000000000 	  0.000000000E+00 	  0.000000000E+00
+    	  0.0000000000 	  0.0000000000 	  1.0000000000 	  1.300121801E+02 	  0.000000000E+00
+
+ 
+GLOBAL SURFACE CENTER OF CURVATURE POINTS:
+
+Reference Surface: 1
+
+Surf             	X              	Y              	Z
+  1              	-              	-              	- 	
+  2              	-              	-              	- 	Thread
+  3              	-              	-              	- 	LSM54-850.ZBB
+  4              	-              	-              	- 	Working distance
+  5              	-              	-              	- 	
+ 
+ELEMENT VOLUME DATA:
+
+For centered elements with plane or spherical circular faces, exact
+volumes are computed by assuming edges are squared up to the larger
+of the front and back radial aperture.
+
+For all other elements, approximate volumes are numerically integrated
+to 0.1% accuracy. Zero volume means the volume cannot be accurately computed.
+
+Single elements that are duplicated in the Lens Data Editor
+for ray tracing purposes may be listed more than once yielding
+incorrect total mass estimates.
+
+                            	 Volume cc   	Density g/cc       	Mass g
+Total Mass:                                           	      0.000000
+ 
+F/# DATA:
+
+F/# calculations consider vignetting factors and ignore surface apertures.
+
+     Wavelength:	     	    0.750000    	     	    0.850000    	     	    0.950000    	
+#	            Field       	Tan       	Sag      	Tan       	Sag      	Tan       	Sag
+1	          0.00 (deg):	   8.9831 	   8.9831	   8.9798 	   8.9798	   8.9838 	   8.9838
+2	         10.25 (deg):	   9.1127 	   9.0245	   9.1036 	   9.0193	   9.1039 	   9.0221
+3	         14.50 (deg):	   9.2538 	   9.0679	   9.2381 	   9.0607	   9.2340 	   9.0622
+ 
+CARDINAL POINTS:
+
+Object space positions are measured with respect to surface 1.
+Image space positions are measured with respect to the image surface.
+The index in both the object space and image space is considered.
+
+                                 	Object Space           	Image Space
+W = 	0.750000	
+Focal Length          : 	         -53.924296 	          53.924296
+Focal Planes          : 	          -2.339406 	           0.143350
+Principal Planes      : 	          51.584890 	         -53.780946
+Anti-Principal Planes : 	         -56.263702 	          54.067646
+Nodal Planes          : 	          51.584890 	         -53.780946
+Anti-Nodal Planes     : 	         -56.263702 	          54.067646
+
+W = 	0.850000	(Primary)
+Focal Length          : 	         -53.907464 	          53.907464
+Focal Planes          : 	          -2.348443 	          -0.008868
+Principal Planes      : 	          51.559021 	         -53.916332
+Anti-Principal Planes : 	         -56.255908 	          53.898597
+Nodal Planes          : 	          51.559021 	         -53.916332
+Anti-Nodal Planes     : 	         -56.255908 	          53.898597
+
+W = 	0.950000	
+Focal Length          : 	         -53.933532 	          53.933532
+Focal Planes          : 	          -2.381766 	          -0.065975
+Principal Planes      : 	          51.551766 	         -53.999507
+Anti-Principal Planes : 	         -56.315298 	          53.867557
+Nodal Planes          : 	          51.551766 	         -53.999507
+Anti-Nodal Planes     : 	         -56.315298 	          53.867557
+ 
+PHYSICAL OPTICS PROPAGATION SETTINGS SUMMARY:
+
+ OBJ STANDARD                    
+Use Rays To Propagate To Next Surface  : Off
+Recompute Pilot Beam                   : Off
+Do Not Rescale Beam Size Using Ray Data: Off
+Use Angular Spectrum Propagator        : Off
+Use X-Axis Reference                   : Off
+Output Pilot Radius                    : Best Fit
+ STO STANDARD                    
+Use Rays To Propagate To Next Surface  : Off
+Recompute Pilot Beam                   : Off
+Do Not Rescale Beam Size Using Ray Data: Off
+Use Angular Spectrum Propagator        : Off
+Use X-Axis Reference                   : Off
+Output Pilot Radius                    : Best Fit
+   2 STANDARD              Thread
+Use Rays To Propagate To Next Surface  : Off
+Recompute Pilot Beam                   : Off
+Do Not Rescale Beam Size Using Ray Data: Off
+Use Angular Spectrum Propagator        : Off
+Use X-Axis Reference                   : Off
+Output Pilot Radius                    : Best Fit
+   3 BLACKBOX       LSM54-850.ZBB
+Use Rays To Propagate To Next Surface  : On
+Recompute Pilot Beam                   : Off
+Do Not Rescale Beam Size Using Ray Data: Off
+Use Angular Spectrum Propagator        : Off
+Use X-Axis Reference                   : Off
+Output Pilot Radius                    : Best Fit
+   4 STANDARD    Working distance
+Use Rays To Propagate To Next Surface  : Off
+Recompute Pilot Beam                   : Off
+Do Not Rescale Beam Size Using Ray Data: Off
+Use Angular Spectrum Propagator        : Off
+Use X-Axis Reference                   : Off
+Output Pilot Radius                    : Best Fit
+ IMA STANDARD                    
+Use Rays To Propagate To Next Surface  : Off
+Recompute Pilot Beam                   : Off
+Do Not Rescale Beam Size Using Ray Data: Off
+Use Angular Spectrum Propagator        : Off
+Use X-Axis Reference                   : Off
+Output Pilot Radius                    : Best Fit
+ 
+FILES USED:
+
+Zemax File
+  STN012326-S02.zmx
+Session File
+  STN012326-S02.ZDA
+Glass Catalogs
+  SCHOTT.AGF
+Coating Data
+  COATING.DAT
+ABg Data
+  ABG_DATA.DAT
+Black Box Lens File
+  LSM54-850.ZBB

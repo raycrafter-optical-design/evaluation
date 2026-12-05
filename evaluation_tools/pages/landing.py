@@ -5,7 +5,7 @@ from __future__ import annotations
 
 import html
 
-from evaluation_tools.designs import FROM_RAYCRAFTER, FROM_ZEMAX
+from evaluation_tools.designs import BLACKBOX, FROM_RAYCRAFTER, FROM_ZEMAX
 from evaluation_tools.pages.comparison import STATUS_CLASS
 
 # The groups of the designs made in RayCrafter, in the order the page shows them. Each design
@@ -59,6 +59,8 @@ def glance_row_html(entry: dict) -> str:
         counts = ""
         if entry["kind"] == FROM_ZEMAX:
             counts += counts_html("Optiland", entry["counts"])
+        if entry["kind"] == BLACKBOX:
+            counts += counts_html("Surrogate", entry["counts"])
         if "raycrafter_counts" in entry:
             counts += counts_html("RayCrafter", entry["raycrafter_counts"])
         link = f'<a href="{html.escape(page_link(entry))}">{title}</a>'

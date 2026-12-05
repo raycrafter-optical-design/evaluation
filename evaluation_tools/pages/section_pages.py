@@ -13,7 +13,7 @@ import html
 from datetime import date
 from pathlib import Path
 
-from evaluation_tools.designs import FROM_RAYCRAFTER, FROM_ZEMAX
+from evaluation_tools.designs import BLACKBOX, FROM_RAYCRAFTER, FROM_ZEMAX
 from evaluation_tools.pages import site_frame
 from evaluation_tools.pages.landing import (
     RAYCRAFTER_GROUPS,
@@ -24,8 +24,7 @@ from evaluation_tools.pages.landing import (
 )
 from evaluation_tools.pages.output import write_page
 
-# The black-box kind's folder name. (``evaluation_tools.designs.BLACKBOX`` once that exists.)
-BLACKBOX_KIND = "blackbox"
+BLACKBOX_KIND = BLACKBOX  # the black-box kind's folder name
 
 SECTION_TITLES = {
     FROM_ZEMAX: "From Zemax",

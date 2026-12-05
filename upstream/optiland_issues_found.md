@@ -871,13 +871,51 @@ Also: the *Seidel coefficients, sizes* row fails because of the r^4 term (entry 
 
 **Repro:** [`repro_thin_lens_in_medium.py`](repro_thin_lens_in_medium.py).
 
+## 45. Paraxial calculations ignore a surface's interaction model — CONFIRMED (cause located)
+
+**Tracked in:** [#119](https://github.com/raycrafter-optical-design/evaluation/issues/119).
+
+**Upstream:** not filed. No existing report found (searched "interact_paraxial_rays", "paraxial interaction model", "phase surface paraxial focal length"). Same on main 2dfdd34.
+
+**File:** `optiland/raytrace/paraxial_ray_tracer.py` (`trace_generic`) and `optiland/paraxial.py` (`_interaction_matrix`): both branch on `surface_type == "paraxial"` and otherwise use radius and index. `BaseInteractionModel.interact_paraxial_rays` exists, and `Surface._trace_paraxial` calls it, but neither of these does.
+
+**Symptom:** a flat surface with a phase profile that focuses at 100 mm: a real ray crosses the axis at 99.99995 mm, `paraxial.f2()` is -inf. The same for any custom `interaction_model`: the black-box surrogates (designs/blackbox/) get no focal length, f-number, exit pupil or Seidel sums, while every real-ray quantity matches Zemax.
+
+**Repro:** [`repro_paraxial_ignores_interaction_model.py`](repro_paraxial_ignores_interaction_model.py). No PR: the two places must agree, reverse traces need a convention for a model's paraxial step, and a grating's constant deflection does not fit a 2x2 matrix. The maintainers' choice.
+
+## 46. The Zemax reader ignores the pupil apodization (GFAC) — CONFIRMED, PR ready
+
+**Tracked in:** [#117](https://github.com/raycrafter-optical-design/evaluation/issues/117).
+
+**Upstream:** not filed. No existing report found (searched "GFAC", "apodization zemax"). Same on main 2dfdd34.
+
+**File:** `optiland/fileio/zemax/reader/parser.py`: no `GFAC` entry in the operand table, so the line is skipped without a warning.
+
+**Symptom:** `GFAC 1 1` (Gaussian, factor 1: amplitude exp(-rho^2)) loads as an evenly lit pupil. On the repro's singlet the axial MTF at 50 /mm is 0.0668 as read and 0.0565 with the Gaussian. Of our designs made in Zemax, SMOD4.5 is apodized (`GFAC 1 1`); the black-box lenses LSM54-850 and LSM04-BB are too (rebuilt here with the apodization set by hand).
+
+**Fix:** read `GFAC <factor> <type>`; type 1 becomes `GaussianApodization(sigma=1 / (2 sqrt(G)))` (Zemax's intensity exp(-2 G rho^2) equals Optiland's exp(-rho^2 / (2 sigma^2))); type 2 (cosine cubed) warns. Patches: [`patches/zemax_reader_apodization.master.patch`](patches/zemax_reader_apodization.master.patch) (against main 2dfdd34) and [`patches/zemax_reader_apodization.0.6.3.patch`](patches/zemax_reader_apodization.0.6.3.patch), with a test that fails without the fix.
+
+**Repro:** [`repro_zemax_reader_apodization.py`](repro_zemax_reader_apodization.py).
+
+## 47. With an apodized pupil, the FFT PSF's Strehl ratio is against an evenly lit pupil — CONFIRMED (by design)
+
+**Tracked in:** [#118](https://github.com/raycrafter-optical-design/evaluation/issues/118).
+
+**Upstream:** not filed. No existing report found (searched "strehl apodization", "strehl normalization"). Same on main 2dfdd34.
+
+**File:** `optiland/psf/fft.py`, `FFTPSF._get_normalization`: the peak of a pupil of uniform amplitude, as its docstring says.
+
+**Symptom:** a perfect lens with a Gaussian beam, 1/e^2 at the rim, has Strehl ratio 0.4002 (the square of the mean amplitude, (1 - 1/e)^2 = 0.3996); Zemax gives 1, as it takes the perfect lens with the same beam. On the LSM black boxes, "Strehl ratio, FFTPSF as it comes" is 0.598 below Zemax's; divided by the apodized reference it matches to 0.006.
+
+**Repro:** [`repro_strehl_apodized_reference.py`](repro_strehl_apodized_reference.py). No PR: which reference a Strehl ratio uses is the maintainers' choice; the report asks for it to be stated, or an option.
+
 ## Meanings that differ from Zemax's (not bugs), found with the TWINKLE designs
 
 - **RMS wavefront:** `OPD.rms()` and `RmsWavefrontErrorVsField` keep piston and tilt, and weigh hexapolar rays equally. Zemax's default removes piston and tilt. On the scan lens axis: 0.157 against 0.0730 waves. From Optiland's OPD, with Zemax's meaning: 0.0730.
 - **Strehl:** `FFTPSF` and `HuygensPSF` include light the glass absorbs. The tube lens is perfect to 2.5e-5 waves and gives 0.99817, its glass transmission (0.99817). Divided by it, 1.0000.
 - **RMS spot:** equal weights on hexapolar rings overweight the pupil's edge (8 % on the scan lens at 6 rings). `RmsSpotSizeVsField` as it comes is 48 % off on the tube lens for the same reason: with 3, 6, 10 and 30 rings its RMS spot is 3.33e-5, 2.75e-5, 2.50e-5 and 2.26e-5 against the converged 2.146e-5 (quadrature). A sampling choice, not a bug; the rows *RMS spot against field, RmsSpotSizeVsField as it comes* of twinkle_scan_lens, twinkle_tube_lens and others show it.
 - **What an RMS counts:** Zemax's RMS operands and RMS analyses count the rays an aperture stops; Optiland's count only the rays that get through. On the TWINKLE excitation path, whose 1 mm aperture stops 270 of 331 rays, Optiland gives Zemax's RMS through focus to 1e-10 when every ray is counted.
-- **Not Optiland's:** on SMOD4.5, Zemax's own RMS spot operand (`RSCE`) is 27% to 46% below the RMS of Zemax's own traced rays, which Optiland reproduces exactly. Cause not located; possibly how Zemax treats the paraxial (ideal) surface in its operands.
+- **Not Optiland's:** on SMOD4.5, Zemax's own RMS spot operand (`RSCE`) is 27% to 46% below the RMS of Zemax's own traced rays, which Optiland reproduces exactly. Cause not located; possibly how Zemax treats the paraxial (ideal) surface in its operands. **Located (2026-12-05):** the file's Gaussian apodization (`GFAC 1 1`). Zemax's operand weights each ray by its intensity; weighted so, Zemax's own rays give 0.1108 against the operand's 0.1091 µm on the axis and 1.0670 against 1.0677 µm at 10 deg (entry 46; found on the black-box lenses).
 
 ---
 

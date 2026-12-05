@@ -14,7 +14,8 @@ from typing import Any
 from evaluation_tools.from_raycrafter.export_record import record_problems
 
 REPO_ROOT = Path(__file__).resolve().parents[2]
-DESIGNS = [REPO_ROOT / "designs" / kind for kind in ("from_zemax", "from_raycrafter")]
+# Black-box lenses (``blackbox``) are vendor files in Zemax, reproduced by a fitted surrogate.
+DESIGNS = [REPO_ROOT / "designs" / kind for kind in ("from_zemax", "from_raycrafter", "blackbox")]
 OUTPUT_FOLDER = "Zemax_reference_output"
 SETTINGS_FILE = "zemax_analyses.json"
 FLOAT_BY_STOP = "as_exported_float_by_stop_size"
@@ -97,7 +98,9 @@ def load_settings(design_dir: Path) -> dict[str, Any]:
     if not path.exists():
         raise SystemExit(f"{path} is missing: it says which analyses to do.")
     settings = json.loads(path.read_text(encoding="utf-8"))
-    if not (design_dir / settings["zmx"]).exists():
+    # A vendor's lens file is inside its archive (``zar``), which is not in git: it is checked
+    # only before a run (``zemax_archive.vendor_file_problem``).
+    if "zar" not in settings and not (design_dir / settings["zmx"]).exists():
         raise SystemExit(f"{design_dir / settings['zmx']} is missing.")
     problems = record_problems(design_dir) if "as_exported" in settings else []
     if problems:
@@ -474,6 +477,10 @@ def plane_beam_analyses(
 def list_plan(design_dir: Path, settings: dict[str, Any]) -> None:
     """Print what would be done, without Zemax."""
     print(f"{design_dir.name}: {settings['zmx']} -> {design_dir / OUTPUT_FOLDER}")
+    if "zar" in settings:
+        print(
+            f"  unpacked from {settings['zar']}; Zemax installs its black boxes; their SHA-256 is recorded"
+        )
     sampling = settings["sampling"]
     reason = pending_reason(design_dir)
     if reason:
@@ -495,7 +502,7 @@ def list_plan(design_dir: Path, settings: dict[str, Any]) -> None:
     for entry in settings.get("footprint", []):
         print(
             f"  footprint diagram at surface {entry['surface']} ({entry['label']}): Zemax's "
-            "Footprint Diagram text and the rim rays traced to it, in as_exported"
+            "Footprint Diagram text and the rim rays traced to it, in as_exported or own_fields"
         )
     if settings.get("glass_catalogues_added"):
         print("  glass catalogues added:", ", ".join(settings["glass_catalogues_added"]))

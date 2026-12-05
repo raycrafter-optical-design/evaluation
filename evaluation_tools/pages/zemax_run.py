@@ -134,7 +134,8 @@ def optiland_rows(results: dict) -> list[dict]:
     other_wavelengths = [
         wavelength for system in field_systems for wavelength in system.get("other_wavelengths", [])
     ]
-    rows = ray_rows(results, galvo + fields, other_wavelengths)
+    rows = zemax_run_cases.vendor_file_rows(results)  # a black-box lens's file as authored
+    rows += ray_rows(results, galvo + fields, other_wavelengths)
     rows += galvo_focus_rows(galvo)
     if field_systems:
         rows += first_order_rows(field_systems)
@@ -160,14 +161,16 @@ def ray_rows(results: dict, beams: list[dict], other_wavelengths: list[dict]) ->
     """
     all_systems = (*GALVO_SYSTEMS, *FIELD_SYSTEMS)
     glasses = next(results[system]["glasses"] for system in all_systems if system in results)
-    rows = [
-        row(
-            "Refractive index of each glass",
-            largest(abs(glass["difference"]) for glass in glasses),
-            tolerances.GLASS_INDEX,
-            glass_note(glasses),
+    rows = []
+    if glasses:  # a black-box lens in air has none
+        rows.append(
+            row(
+                "Refractive index of each glass",
+                largest(abs(glass["difference"]) for glass in glasses),
+                tolerances.GLASS_INDEX,
+                glass_note(glasses),
+            )
         )
-    ]
     if any("vertex_worst_difference_mm" in beam for beam in beams):
         rows.append(
             row(
@@ -408,9 +411,12 @@ def optiland_diffraction_rows(fields: list[dict]) -> list[dict]:
     with_strehl = [field for field in fields if isinstance(field.get("strehl_optiland_fft"), float)]
     if with_strehl:
         zemax_strehl = [field["strehl_zemax_huygens"] for field in with_strehl]
+        # An apodized pupil's reference is divided out too (``strehl_apodization_reference``)
+        apodized = any("strehl_apodization_reference" in field for field in with_strehl)
+        divided_out = "glass absorption and apodization" if apodized else "glass absorption"
         rows += [
             row(
-                "Strehl ratio, FFTPSF, glass absorption divided out",
+                f"Strehl ratio, FFTPSF, {divided_out} divided out",
                 worst_absolute(
                     [field["strehl_optiland_fft_over_transmission"] for field in with_strehl],
                     zemax_strehl,
@@ -424,7 +430,8 @@ def optiland_diffraction_rows(fields: list[dict]) -> list[dict]:
                     [field["strehl_optiland_fft"] for field in with_strehl], zemax_strehl
                 ),
                 tolerances.STREHL,
-                "A different meaning: light absorbed by the glass counts as lost",
+                "A different meaning: light absorbed by the glass counts as lost"
+                + (", and the Strehl ratio is against a uniformly lit pupil" if apodized else ""),
             ),
         ]
     with_mtf = [field for field in fields if "mtf_worst_difference" in field]
@@ -477,7 +484,7 @@ def distortion_rows(field_systems: list[dict]) -> list[dict]:
             grid_row["note"] = (
                 zemax_run_cases.HEIGHTS_AS_DEGREES
                 if heights
-                else "After a fold, x is read in global axes (issue 24)"
+                else zemax_run_cases.grid_distortion_note(field_systems)
             )
         rows.append(grid_row)
     curvatures = [system["field_curvature"] for system in field_systems]

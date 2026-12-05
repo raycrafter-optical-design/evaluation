@@ -1,6 +1,6 @@
-"""Where the designs are, and the two kinds of design.
+"""Where the designs are, and the three kinds of design.
 
-A design is a folder holding a ``design.json``. Which of the two folders it is in says what it
+A design is a folder holding a ``design.json``. Which of the three folders it is in says what it
 is evidence for:
 
 ``from_zemax``
@@ -9,6 +9,9 @@ is evidence for:
 ``from_raycrafter``
     The design was made in RayCrafter (a ``.raycrafter`` project). Evidence that RayCrafter
     exports it as a ``.zmx`` that Zemax traces to the numbers RayCrafter gives.
+``blackbox``
+    A vendor's black-box lens, which Zemax traces without showing what is inside. Evidence that a
+    surrogate fitted to rays through it, in Optiland, gives what Zemax gives (evaluation #26).
 """
 
 from __future__ import annotations
@@ -20,7 +23,8 @@ REPO_ROOT = Path(__file__).resolve().parent.parent
 DESIGNS_FOLDER = "designs"
 FROM_ZEMAX = "from_zemax"
 FROM_RAYCRAFTER = "from_raycrafter"
-DESIGN_KINDS = (FROM_ZEMAX, FROM_RAYCRAFTER)
+BLACKBOX = "blackbox"
+DESIGN_KINDS = (FROM_ZEMAX, FROM_RAYCRAFTER, BLACKBOX)
 
 
 def design_folders(kind: str, root: Path = REPO_ROOT) -> list[Path]:
@@ -29,7 +33,7 @@ def design_folders(kind: str, root: Path = REPO_ROOT) -> list[Path]:
     Parameters
     ----------
     kind : str
-        ``FROM_ZEMAX`` or ``FROM_RAYCRAFTER``.
+        ``FROM_ZEMAX``, ``FROM_RAYCRAFTER`` or ``BLACKBOX``.
     root : pathlib.Path
         The repository root.
 

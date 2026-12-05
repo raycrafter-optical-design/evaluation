@@ -23,12 +23,14 @@ We aim to make improvements to Optiland and RayCrafter and eliminate the gap bet
 One folder per design, one generated HTML summary per design, and a landing page that lists them.
 The [evaluation site with the results lives here](https://raycrafter-optical-design.github.io/evaluation/).
 
-Designs are of two kinds, in two folders:
+Designs are of three kinds, in three folders:
 
 - `designs/from_zemax/<name>/`: made in Zemax. Can Optiland, and RayCrafter, read the `.ZMX` and
   give what Zemax gives?
 - `designs/from_raycrafter/<name>/`: made in RayCrafter (a `.raycrafter` project). Does the `.zmx`
   RayCrafter exports give, in Zemax, what RayCrafter says it should?
+- `designs/blackbox/<lens>/`: a vendor's black-box lens, which Zemax traces without showing what is
+  inside. Does the surrogate fitted to it give what Zemax gives? (evaluation #26)
 
 The Optiland problems found along the way, with reproductions and their upstream reports, are in
 [`upstream/`](upstream/). That folder is about Optiland alone.
@@ -91,6 +93,8 @@ evaluation_tools/
     image_height_angles.py   the beam angle of a field given as a real image height (RayCrafter's chief
                              ray lands there), and RayCrafter's rays at Zemax's pupil points at that angle
     zemax_settings.py        what that run does for each design
+    zemax_archive.py         that run's opening of a vendor archive (.zar): unpacked, black boxes placed
+    zar_file.py              a vendor archive read without Zemax (its LZW), for Optiland
     zemax_glass.py           that run's glass index tables and ignored surfaces
     zemax_windows.py         that run's analysis windows and the files they become
     zemax_rays.py            that run's ray traces and numbers of one field or configuration
@@ -128,10 +132,21 @@ evaluation_tools/
     wavefront_map_fit.py     RayCrafter's own wavefront map fitted (piston and tilt over the pupil) as Zemax's
                              Wavefront Map is, for the rows that compare the two (raycrafter #243)
     wavefront_map_nodes.py   RayCrafter traced at the nodes of a coarse Zemax Wavefront Map, compared node by node (raycrafter #235)
+  blackbox/                black box lenses (evaluation #26)
+    probe_blackbox.py        on the Zemax PC: what OpticStudio's API gives through a vendor's box
+    sample_blackbox.py       on the Zemax PC: rays through the forward boxes, for fitting (#31)
+    ray_transfer.py          the surrogate: ray-transfer and clipping polynomials (#29)
+    surrogate_file.py        the surrogate file, written and read (#30); format in FORMAT.md
+    fit_blackbox.py          fits the samples, writes the surrogate file, reports the error
+    optiland_import.py       the surrogate as a surface of a pure Optiland system (#32)
+    surrogate_system.py      our Zemax run's system rebuilt in Optiland, the surrogate on the box (#33)
+    compare_zemax.py         that system against our Zemax run, as compare_optiland does for a file
+                           (vendor files, samples and surrogates are in the git-ignored blackbox_files/)
   pages/                   comparison.py (verdicts from tolerances), zemax_run.py (verdict rows
                            against our own Zemax run), zemax_run_cases.py (rows only some
                            designs have), zemax_run_page.py (those rows as tables, with the
                            plots, as a page's block), rows.py, tolerances.py, bespoke_page.py, generic_page.py,
+                           blackbox_page.py (a black-box lens's page),
                            diffraction_rows.py (MTF rows against Zemax's Huygens MTF where its pupil mapping is uneven, #86,
                            and "not comparable" where Zemax's two MTF methods weight the pupil differently;
                            Strehl rows where its Huygens PSF disagrees with its wavefront map, #84),
@@ -178,6 +193,14 @@ designs/from_raycrafter/<name>/   (designs/from_raycrafter/README.md has more)
   thorlabs_file/           clipped_negative_lens only: Zemax on the vendor's file of the lens
   raycrafter_analysis/     RayCrafter against that output (README.md lists the files)
   HTML_summary/index.html  generated page
+
+designs/blackbox/<lens>/   (a vendor's black-box lens, e.g. Thorlabs SL50-2P2)
+  vendor/                  the vendor's archive (.zar); git-ignored, never committed: where to
+                           download it is zar_source in zemax_analyses.json
+  zemax_analyses.md/.json  as above; zar names the archive and zmx the lens file inside it
+  Zemax_reference_output/  Zemax through the vendor's box; ground truth, never edited
+  optiland_analysis/       the surrogate in Optiland against that output (README.md lists the files)
+  design.json, HTML_summary/  as above (the page is pages/blackbox_page.py's)
 
 designs/SMOD4.5/, designs/twinkle_excitation/
                            redirects only: the designs' old addresses, linked from Optiland's

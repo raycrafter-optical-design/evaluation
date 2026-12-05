@@ -1,6 +1,6 @@
 """Tests for the scoreboard: the landing page's counts, and the rows behind them, as text."""
 
-from evaluation_tools.designs import FROM_RAYCRAFTER, FROM_ZEMAX
+from evaluation_tools.designs import BLACKBOX, FROM_RAYCRAFTER, FROM_ZEMAX
 from evaluation_tools.pages.comparison import tally_counts, verdicts
 from evaluation_tools.scoreboard import design_scores, report_text, totals
 
@@ -67,3 +67,18 @@ def test_report_lists_optiland_rows_only_when_asked():
     all_scores = [design_scores(zemax_entry())]
     assert "Optiland: rows that do not match" not in report_text(all_scores)
     assert "fail     lens_a: RMS spot" in report_text(all_scores, list_optiland=True)
+
+
+def test_a_black_box_surrogate_is_not_counted_as_optiland():
+    surrogate = {
+        "dir_name": "box_d",
+        "kind": BLACKBOX,
+        "counts": {"match": 5, "partial": 1, "fail": 1},
+        "rows": [{"label": "Import of the vendor's file as authored", "result": "fail"}],
+    }
+    all_scores = [design_scores(zemax_entry()), design_scores(surrogate)]
+    assert totals(all_scores, "optiland") == {"match": 1, "partial": 0, "fail": 1}
+    assert totals(all_scores, "surrogate") == {"match": 5, "partial": 1, "fail": 1}
+    text = report_text(all_scores, list_optiland=True)
+    assert "Surrogate m/p/f" in text
+    assert "fail     box_d: Import of the vendor's file as authored" in text

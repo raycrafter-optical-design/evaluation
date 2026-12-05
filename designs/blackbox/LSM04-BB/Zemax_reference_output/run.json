@@ -1,0 +1,79 @@
+{
+ "design": "LSM04-BB",
+ "zmx": "LSM04-BB Black Box.zmx",
+ "zmx_sha256": "799d1b616e91633410401de9480b679e438959bc683eb98bd9a39f9a3d30e221",
+ "date": "2026-12-05",
+ "time": "00:31",
+ "versions": {
+  "zospy": "2.2.0",
+  "opticstudio": "24.1.3"
+ },
+ "settings": {
+  "zar": "vendor/LSM04-BB-Zemax-ZAR---Forward-Black-Box.zar",
+  "zar_source": "https://www.thorlabs.com/item/LSM04-BB",
+  "zmx": "LSM04-BB Black Box.zmx",
+  "own_fields": {
+   "field_type": "Angle",
+   "fields_y": [
+    0,
+    7.5,
+    10.6
+   ]
+  },
+  "sampling": {
+   "wavelength": 2,
+   "ray_rings": 10,
+   "fft_pupil": "S_256x256",
+   "wavefront_map": "S_64x64",
+   "huygens_pupil": "S_128x128",
+   "huygens_image": "S_128x128",
+   "huygens_image_delta_um": 1.0,
+   "mtf_max_per_mm": 90.0,
+   "focus_range_mm": 1.0,
+   "scan_wavelengths": [
+    1,
+    3
+   ]
+  },
+  "footprint": [
+   {
+    "surface": 1,
+    "label": "stop (scan mirror's place, input plane)"
+   },
+   {
+    "surface": 5,
+    "label": "just after the black box"
+   }
+  ]
+ },
+ "failed_steps": [],
+ "warnings": [],
+ "duplicate_fields_skipped": [],
+ "archive": {
+  "zar": "vendor/LSM04-BB-Zemax-ZAR---Forward-Black-Box.zar",
+  "zar_sha256": "f909cd48de3a82aa0ed669e33c865ace80c49c85553c54eda6a4ac6aae692737",
+  "status": "Okay",
+  "files_in_archive": [
+   "LSM04-BB Black Box.zmx",
+   "LSM04-BB Black Box.SES",
+   "COATING.DAT",
+   "ABG_DATA.DAT",
+   "LSM04-BB.ZBB"
+  ],
+  "error": null,
+  "restored": [
+   "LSM04-BB Black Box.SES",
+   "LSM04-BB Black Box.zmx"
+  ],
+  "black_boxes": {
+   "placed": [],
+   "in_zemax": [
+    {
+     "name": "LSM04-BB.ZBB",
+     "bytes": 54324,
+     "sha256": "578c5d7c7a49a9f823e0aa62b91c7cedf48a80b496a4f7e5569a0b59eee2afbd"
+    }
+   ]
+  }
+ }
+}

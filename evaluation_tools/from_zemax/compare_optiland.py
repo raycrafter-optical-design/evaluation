@@ -20,6 +20,7 @@ import json
 import sys
 import tempfile
 import warnings
+from collections.abc import Callable
 from importlib import metadata
 from pathlib import Path
 from typing import Any
@@ -33,6 +34,7 @@ from evaluation_tools.from_zemax import zemax_reference as zemax
 from evaluation_tools.from_zemax.compare_optiland_afocal import compare_afocal
 from evaluation_tools.from_zemax.compare_optiland_wavefront import (
     QUADRATURE,
+    apodization_intensity,
     attempt,
     compare_diffraction,
     quadrature_pupil,  # noqa: F401 - part of this module's interface
@@ -130,9 +132,14 @@ def hexapolar_weights(px: np.ndarray, py: np.ndarray) -> np.ndarray:
     return weight / weight.sum()
 
 
-def area_weighted_rms(rays: dict[str, np.ndarray], keep: np.ndarray | None = None) -> float:
+def area_weighted_rms(
+    rays: dict[str, np.ndarray],
+    keep: np.ndarray | None = None,
+    intensity: np.ndarray | None = None,
+) -> float:
     """RMS spot radius (mm) about the centroid of hexapolar rays, each weighed by the area of
-    the pupil it stands for (``hexapolar_weights``).
+    the pupil it stands for (``hexapolar_weights``) and by its ``intensity`` if given (an
+    apodized pupil: ``zemax_reference.apodization_intensity``, as Zemax's operand does).
 
     Every ray is counted (as Zemax's operands do) unless ``keep`` (a boolean for each ray) picks
     those that get through. The weights are those of the whole pattern, so that a pattern whose
@@ -141,6 +148,9 @@ def area_weighted_rms(rays: dict[str, np.ndarray], keep: np.ndarray | None = Non
     agree.
     """
     weight = hexapolar_weights(rays["px"], rays["py"])
+    if intensity is not None:
+        weight = weight * intensity
+        weight = weight / weight.sum()
     x, y = rays["X"], rays["Y"]
     if keep is not None:
         weight, x, y = weight[keep], x[keep], y[keep]
@@ -149,9 +159,11 @@ def area_weighted_rms(rays: dict[str, np.ndarray], keep: np.ndarray | None = Non
 
 
 def rms_spot(op: Any, hy: float, wavelength: float | None = None) -> float:
-    """RMS spot radius (mm) about the centroid, over a uniformly lit pupil."""
+    """RMS spot radius (mm) about the centroid, each ray weighted by its share of the pupil and,
+    as Zemax's ``RSCE`` does, by the intensity the apodization gives it (1 when there is none)."""
     trace(op, hy, QUADRATURE["px"], QUADRATURE["py"], wavelength)
-    weight = QUADRATURE["weight"]
+    weight = QUADRATURE["weight"] * apodization_intensity(op, QUADRATURE["px"], QUADRATURE["py"])
+    weight = weight / weight.sum()
     x, y = local_xy(op, len(op.surfaces) - 1)
     square = (x - weight @ x) ** 2 + (y - weight @ y) ** 2
     return float(np.sqrt(weight @ square))
@@ -311,16 +323,29 @@ def has(folder: Path, name: str) -> bool:
     return (folder / name).exists()
 
 
-def compare_fields(design_dir: Path, system: str, source: Path, work: Path) -> tuple[dict, dict]:
+# Builds the Optiland system of a design's Zemax system folder: (design_dir, system) -> Optic
+SystemLoader = Callable[[Path, str], Any]
+
+
+def compare_fields(
+    design_dir: Path, system: str, source: Path, work: Path, loader: SystemLoader | None = None
+) -> tuple[dict, dict]:
     """A system with fields of its own: numbers for the JSON, and the curves for the figures.
 
     Only what Zemax was asked for is compared. The file is ``system.zmx`` where Zemax saved a
-    changed one, else the design's own (``source``).
+    changed one, else the design's own (``source``), unless ``loader`` builds the system another
+    way (a black-box lens: ``blackbox/surrogate_system.py``).
     """
     folder = zemax.reference_folder(design_dir) / system
     changed = folder / "system.zmx"
-    op = load(changed if changed.exists() else source, work, suffix=f"_{system}")
     description = json.loads((folder / "system.json").read_text(encoding="utf-8"))
+    if loader is not None:
+        op = loader(design_dir, system)
+    else:
+        lens_file = changed if changed.exists() else source
+        op = load(lens_file, work, suffix=f"_{system}")
+        # An older run may lack the Gaussian apodization's factor; the file has it
+        description = zemax.with_apodization_factor(description, lens_file)
     run = json.loads((zemax.reference_folder(design_dir) / "run.json").read_text(encoding="utf-8"))
     number_of = run["settings"]["sampling"].get("wavelength", 1)
     values = [w["wavelength"] for w in description["wavelengths_um"]]
@@ -341,6 +366,8 @@ def compare_fields(design_dir: Path, system: str, source: Path, work: Path) -> t
     result: dict[str, Any] = {
         "wavelength_um": wavelength,
         "field_unit": unit,
+        # whether the light meets a mirror: some notes (issue 24) apply only after a fold
+        "folded": any(row.get("material") == "MIRROR" for row in description["surfaces"]),
         "glasses": compare_glasses(op, description["surfaces"]),
         "first_order": {
             "effective_focal_length_mm": {
@@ -371,9 +398,11 @@ def compare_fields(design_dir: Path, system: str, source: Path, work: Path) -> t
         hy = field / largest
         traced = rays[number["field"]]
         row = {f"field_{unit}": field, **ray_differences(op, hy, traced)}
-        # Zemax against itself: its RMS operand, and its own rays weighed by area
+        # Zemax against itself: its RMS operand, and its own rays weighed by area and, as the
+        # operand does, by the file's apodization
         row["zemax_rms_spot_operand_mm"] = number["rms_spot_centroid_mm"]
-        row["zemax_rms_spot_own_rays_mm"] = area_weighted_rms(traced)
+        intensity = zemax.apodization_intensity(description, traced["px"], traced["py"])
+        row["zemax_rms_spot_own_rays_mm"] = area_weighted_rms(traced, intensity=intensity)
         data["spots"][field] = local_xy(op, len(op.surfaces) - 1)
         if has(folder, "surfaces.csv"):
             row.update(compare_surfaces(op, design_dir, system, number))
@@ -851,10 +880,14 @@ def diffraction_figure(data: dict, system: str) -> str | None:
 
 
 # ----------------------------------------------------------------------- driver ---
-def main(design_dir: Path) -> None:
-    """Compare everything for one design."""
+def main(design_dir: Path, loader: SystemLoader | None = None) -> None:
+    """Compare everything for one design.
+
+    ``loader`` builds the Optiland system of each system with fields of its own instead of
+    loading a ``.zmx`` (see ``compare_fields``); the galvo and afocal systems need a file.
+    """
     warnings.filterwarnings("ignore")
-    optiland_output.configure(design_dir)
+    optiland_output.configure(design_dir, has_zmx=loader is None)
     source = optiland_output.ZMX_SOURCE
     reference = zemax.reference_folder(design_dir)
     run = json.loads((reference / "run.json").read_text(encoding="utf-8"))
@@ -881,7 +914,7 @@ def main(design_dir: Path) -> None:
         for system in planned_systems(run["settings"]):
             if system not in FIELD_SYSTEMS:
                 continue
-            results[system], data = compare_fields(design_dir, system, source, work)
+            results[system], data = compare_fields(design_dir, system, source, work, loader)
             if "scan" in data:
                 results["figs"][f"{system}_fields"] = field_figure(data, system)
             figure = diffraction_figure(data, system)

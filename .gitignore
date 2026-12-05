@@ -91,3 +91,6 @@ venv/
 
 # Zemax writes an archive beside every system it saves; system.zmx is what is used
 designs/**/Zemax_reference_output/**/*.ZDA
+
+# Vendor files (black-box lenses): never committed; each design says where to download them
+designs/blackbox/*/vendor/

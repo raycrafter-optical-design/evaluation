@@ -3,6 +3,12 @@
 Optiland's default reference for a wavefront is the chief ray's sphere about the exit pupil.
 Where it refuses a system (an exit pupil at infinity), the refusal is recorded and the numbers
 are taken with ``strategy="centroid"``, which a user can ask for.
+
+With an apodized pupil (a Gaussian beam), Zemax weights its RMS wavefront (``RWCE``) by the
+amplitude at each pupil point and its RMS spot (``RSCE``) by the intensity, and takes the Strehl
+ratio against the diffraction-limited PSF of the same apodized pupil (checked on the black-box
+lenses' own rays, 2026-12-05). The numbers worked out here from Optiland's rays and OPD do the
+same; Optiland's own Strehl ratio is kept as it comes beside one with Zemax's meaning.
 """
 
 from __future__ import annotations
@@ -65,6 +71,36 @@ def quadrature_pupil(rings: int = 6, arms: int = 12) -> dict[str, np.ndarray]:
 
 
 QUADRATURE = quadrature_pupil()
+# Points across the pupil for the Strehl ratio of a perfect apodized pupil
+APODIZATION_GRID_POINTS = 512
+
+
+def apodization_intensity(op: Any, px: np.ndarray, py: np.ndarray) -> np.ndarray:
+    """The intensity the system's apodization gives each pupil point: 1 where it has none."""
+    apodization = getattr(op, "apodization", None)
+    if apodization is None:
+        return np.ones_like(np.asarray(px, dtype=float))
+    from optiland import backend as be
+
+    intensity = to_np(apodization.get_intensity(be.array(px), be.array(py)))
+    return np.broadcast_to(intensity, np.shape(px)).astype(float)
+
+
+def apodization_strehl_reference(op: Any) -> float:
+    """The Strehl ratio Optiland gives a perfect pupil with the system's apodization: 1 without.
+
+    Optiland normalises its PSFs by a uniform pupil of unit amplitude (``FFTPSF``), Zemax by the
+    perfect pupil of the same apodization. The peak of a perfect pupil is the square of the sum of
+    its amplitudes, so the ratio of the two references is the square of the mean amplitude over
+    the pupil. Dividing Optiland's Strehl ratio by it gives Zemax's meaning.
+    """
+    if getattr(op, "apodization", None) is None:
+        return 1.0
+    steps = np.linspace(-1.0, 1.0, APODIZATION_GRID_POINTS)
+    px, py = np.meshgrid(steps, steps)
+    inside = px**2 + py**2 <= 1.0
+    amplitude = np.sqrt(apodization_intensity(op, px[inside], py[inside]))
+    return float(np.mean(amplitude) ** 2)
 
 
 def same_ray_opd(
@@ -104,8 +140,11 @@ def rms_wavefront(
     strategy: str = "chief_ray",
     afocal: bool = False,
 ) -> float:
-    """RMS of Optiland's OPD (waves), piston and tilt removed (Zemax's "centroid")."""
+    """RMS of Optiland's OPD (waves), piston and tilt removed (Zemax's "centroid"), each point
+    weighted by its share of the pupil and, as Zemax does, by the apodization's amplitude."""
     px, py, weight = QUADRATURE["px"], QUADRATURE["py"], QUADRATURE["weight"]
+    weight = weight * np.sqrt(apodization_intensity(op, px, py))
+    weight = weight / weight.sum()
     opd = same_ray_opd(op, hy, QUADRATURE, wavelength, strategy, afocal)
     return float(np.sqrt(weight @ zemax.without_piston_and_tilt(opd, px, py, weight) ** 2))
 
@@ -135,8 +174,12 @@ def compare_diffraction(
         op.trace_generic(0.0, hy, 0.0, 0.0, wavelength)
         transmission = float(to_np(op.surfaces[-1].intensity).ravel()[0])
         row["glass_transmission_optiland"] = transmission
+        # The reference of the Strehl ratio: Zemax's has the same absorption and apodization
+        reference = apodization_strehl_reference(op)
+        if reference < 1.0:
+            row["strehl_apodization_reference"] = reference
         row["strehl_optiland_fft_over_transmission"] = (
-            fft_strehl / transmission if isinstance(fft_strehl, float) else None
+            fft_strehl / (transmission * reference) if isinstance(fft_strehl, float) else None
         )
 
     coefficients = zemax.zernike_coefficients(details / "zernike_standard.txt")

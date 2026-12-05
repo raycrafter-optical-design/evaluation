@@ -1,0 +1,184 @@
+diff --git a/optiland/fileio/zemax/model.py b/optiland/fileio/zemax/model.py
+index 30d5bd5b..42939146 100644
+--- a/optiland/fileio/zemax/model.py
++++ b/optiland/fileio/zemax/model.py
+@@ -31,6 +31,9 @@ class ZemaxDataModel:
+         surfaces: Mapping from surface index to a raw operand dict used by
+             the encoder / converter.
+         glass_catalogs: List of Zemax glass catalog names (GCAT operand).
++        apodization: Pupil apodization from the GFAC operand, as
++            ``{"type": int, "factor": float}`` (0 uniform, 1 Gaussian,
++            2 cosine cubed), or None if the file has no GFAC line.
+         mode: Optical mode string; always ``"Sequential"`` for v1.
+     """
+ 
+@@ -42,6 +45,7 @@ class ZemaxDataModel:
+     )
+     surfaces: dict[int, dict[str, Any]] = field(default_factory=dict)
+     glass_catalogs: list[str] | None = None
++    apodization: dict[str, Any] | None = None
+     mode: str = "Sequential"
+ 
+     def to_dict(self) -> dict[str, Any]:
+@@ -60,4 +64,6 @@ class ZemaxDataModel:
+         }
+         if self.glass_catalogs is not None:
+             result["glass_catalogs"] = self.glass_catalogs
++        if self.apodization is not None:
++            result["apodization"] = self.apodization
+         return result
+diff --git a/optiland/fileio/zemax/reader/converter.py b/optiland/fileio/zemax/reader/converter.py
+index ee15722a..c1f12d64 100644
+--- a/optiland/fileio/zemax/reader/converter.py
++++ b/optiland/fileio/zemax/reader/converter.py
+@@ -8,10 +8,13 @@ Kramer Harrison, 2024
+ 
+ from __future__ import annotations
+ 
++import math
+ import operator
++import warnings
+ from typing import Any
+ 
+ import optiland.backend as be
++from optiland.apodization import GaussianApodization
+ from optiland.coordinate_system import CoordinateSystem
+ from optiland.fileio.base import BaseOpticReader
+ from optiland.fileio.zemax.model import ZemaxDataModel
+@@ -87,6 +90,7 @@ class ZemaxToOpticConverter(BaseOpticReader):
+         self._configure_aperture()
+         self._configure_fields()
+         self._configure_wavelengths()
++        self._configure_apodization()
+         return self.optic
+ 
+     # ------------------------------------------------------------------
+@@ -302,6 +306,27 @@ class ZemaxToOpticConverter(BaseOpticReader):
+             else:
+                 raise ValueError("No valid aperture type found in aperture_data.")
+ 
++    def _configure_apodization(self) -> None:
++        """Configure the pupil apodization (GFAC operand).
++
++        Zemax's Gaussian apodization has amplitude ``exp(-G * rho**2)``, so
++        intensity ``exp(-2 * G * rho**2)``; Optiland's ``GaussianApodization``
++        has intensity ``exp(-rho**2 / (2 * sigma**2))``. They are equal for
++        ``sigma = 1 / (2 * sqrt(G))``. A factor of 0 is uniform.
++        """
++        apodization = self.data.get("apodization")
++        if not apodization or apodization["factor"] <= 0:
++            return
++        if apodization["type"] == 1:
++            sigma = 1.0 / (2.0 * math.sqrt(apodization["factor"]))
++            self.optic.updater.set_apodization(GaussianApodization(sigma=sigma))
++        elif apodization["type"] == 2:
++            warnings.warn(
++                "Zemax cosine-cubed apodization is not supported; "
++                "the pupil is uniform.",
++                stacklevel=2,
++            )
++
+     def _configure_fields(self) -> None:
+         """Configure the field group on the optic."""
+         self.optic.fields.set_type(field_type=self.data["fields"]["type"])
+diff --git a/optiland/fileio/zemax/reader/parser.py b/optiland/fileio/zemax/reader/parser.py
+index d670d50d..98983dfc 100644
+--- a/optiland/fileio/zemax/reader/parser.py
++++ b/optiland/fileio/zemax/reader/parser.py
+@@ -52,6 +52,7 @@ class ZemaxDataParser:
+             "ENPD": self._read_epd,
+             "OBNA": self._read_object_na,
+             "FLOA": self._read_floating_stop,
++            "GFAC": self._read_apodization,
+             "FTYP": self._read_config_data,
+             "XFLD": self._read_x_fields,
+             "YFLD": self._read_y_fields,
+@@ -141,6 +142,20 @@ class ZemaxDataParser:
+         elif int(data[2]) == 1:
+             self.data_model.aperture["object_cone_angle"] = float(data[1])
+ 
++    def _read_apodization(self, data: list[str]) -> None:
++        """Read the pupil apodization: ``GFAC <factor> <type>``.
++
++        Type 0 is uniform, 1 Gaussian (amplitude ``exp(-G * rho**2)`` over the
++        normalized pupil radius ``rho``, with ``G`` the factor) and 2 cosine
++        cubed.
++        """
++        if len(data) < 3:
++            return
++        self.data_model.apodization = {
++            "factor": float(data[1]),
++            "type": int(float(data[2])),
++        }
++
+     def _read_floating_stop(self, data: list[str]) -> None:
+         self.data_model.aperture["floating_stop"] = True
+ 
+diff --git a/tests/test_fileio/test_zemax_reader_apodization.py b/tests/test_fileio/test_zemax_reader_apodization.py
+new file mode 100644
+index 00000000..6f66e7ea
+--- /dev/null
++++ b/tests/test_fileio/test_zemax_reader_apodization.py
+@@ -0,0 +1,62 @@
++"""The Zemax reader reads the pupil apodization (GFAC)."""
++
++from __future__ import annotations
++
++import pytest
++
++import optiland.backend as be
++from optiland.apodization import GaussianApodization
++from optiland.fileio import load_zemax_file
++
++LENS = """VERS 190513 80 123457
++MODE SEQ
++GCAT SCHOTT
++UNIT MM
++ENPD 5
++{gfac}
++FTYP 0 0 1 1 0 0 0
++XFLN 0
++YFLN 0
++WAVM 1 0.5876 1
++PWAV 1
++SURF 0
++  CURV 0.0
++  DISZ INFINITY
++SURF 1
++  STOP
++  CURV 0.02
++  DISZ 4
++  GLAS N-BK7 0 0 1.5168 64.17
++SURF 2
++  CURV 0.0
++  DISZ 95
++SURF 3
++  CURV 0.0
++  DISZ 0
++"""
++
++
++def load(tmp_path, gfac):
++    path = tmp_path / "lens.zmx"
++    path.write_text(LENS.format(gfac=gfac))
++    return load_zemax_file(str(path))
++
++
++def test_gaussian_apodization_is_read(tmp_path):
++    optic = load(tmp_path, "GFAC 1 1")
++
++    assert isinstance(optic.apodization, GaussianApodization)
++    # Zemax: amplitude exp(-G rho**2), so intensity 1/e**2 at the rim for G = 1
++    rim = optic.apodization.get_intensity(be.array([1.0]), be.array([0.0]))
++    assert float(be.to_numpy(rim)[0]) == pytest.approx(be.to_numpy(be.exp(be.array(-2.0))))
++
++
++@pytest.mark.parametrize("gfac", ["GFAC 0 0", "GFAC 1 0", "GFAC 0 1", ""])
++def test_uniform_pupil_has_no_apodization(tmp_path, gfac):
++    assert load(tmp_path, gfac).apodization is None
++
++
++def test_cosine_cubed_apodization_warns(tmp_path):
++    with pytest.warns(UserWarning, match="cosine-cubed"):
++        optic = load(tmp_path, "GFAC 1 2")
++    assert optic.apodization is None

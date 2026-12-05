@@ -22,13 +22,14 @@ import sys
 from pathlib import Path
 
 from evaluation_tools.designs import (
+    BLACKBOX,
     FROM_RAYCRAFTER,
     FROM_ZEMAX,
     REPO_ROOT,
     design_folders,
     load_json,
 )
-from evaluation_tools.pages import bespoke_page, generic_page, raycrafter_page
+from evaluation_tools.pages import bespoke_page, blackbox_page, generic_page, raycrafter_page
 from evaluation_tools.pages.home_page import build_landing
 from evaluation_tools.pages.redirects import write_redirects
 from evaluation_tools.pages.section_pages import build_section_pages
@@ -69,6 +70,17 @@ def build_entries(root: Path = REPO_ROOT, write: bool = True) -> list[dict]:
             print("wrote", design_dir / "HTML_summary" / "index.html")
         else:
             print(f"{design_dir.name}: no comparison with Zemax yet; no page", file=sys.stderr)
+    for design_dir in design_folders(BLACKBOX, root):
+        if not (design_dir / blackbox_page.COMPARISON).exists():
+            # A lens whose surrogate has not been compared yet has nothing to show
+            print(
+                f"{design_dir.name}: no comparison of its surrogate yet; no page", file=sys.stderr
+            )
+            continue
+        entry = blackbox_page.build_design(design_dir, write=write)
+        entries.append(entry | {"kind": BLACKBOX})
+        if write:
+            print("wrote", design_dir / "HTML_summary" / "index.html")
     return entries
 
 

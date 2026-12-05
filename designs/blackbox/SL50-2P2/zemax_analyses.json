@@ -1,0 +1,41 @@
+{
+ "zar": "vendor/SL50-2P2-Zemax-ZAR---Forward-Direction.zar",
+ "zar_source": "https://www.thorlabs.com/item/SL50-2P2",
+ "zmx": "SL50-2P2_BB.ZMX",
+ "own_fields": {
+  "field_type": "Angle",
+  "fields_y": [
+   0,
+   5,
+   9,
+   11.5
+  ]
+ },
+ "sampling": {
+  "wavelength": 2,
+  "ray_rings": 10,
+  "fft_pupil": "S_256x256",
+  "wavefront_map": "S_64x64",
+  "huygens_pupil": "S_128x128",
+  "huygens_image": "S_128x128",
+  "huygens_image_delta_um": 1.0,
+  "mtf_max_per_mm": 100.0,
+  "focus_range_mm": 1.0,
+  "scan_wavelengths": [
+   1,
+   3,
+   4,
+   5
+  ]
+ },
+ "footprint": [
+  {
+   "surface": 1,
+   "label": "stop (scan mirror's place, input plane)"
+  },
+  {
+   "surface": 3,
+   "label": "just after the black box"
+  }
+ ]
+}

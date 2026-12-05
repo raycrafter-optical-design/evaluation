@@ -11,7 +11,7 @@ import html
 from pathlib import Path
 
 from evaluation_tools.designs import load_json
-from evaluation_tools.pages import raycrafter_curved, zemax_run_cases, zemax_spread
+from evaluation_tools.pages import raycrafter_curved, tolerances, zemax_run_cases, zemax_spread
 from evaluation_tools.pages.comparison import (
     STATUS_CLASS,
     STATUS_LABEL,
@@ -422,8 +422,17 @@ def psf_figure_ids(raycrafter: dict) -> dict[str, str]:
     return ids
 
 
-def build(design_dir: Path) -> dict | None:
+def build(
+    design_dir: Path,
+    optiland_intro: str | None = None,
+    tolerance_overrides: dict[str, tolerances.Tolerance] | None = None,
+) -> dict | None:
     """The block of a page, and the counts for the landing page; None if there is no Zemax run.
+
+    ``optiland_intro`` replaces the paragraph that says what the Optiland column is (for a
+    black-box lens: a surrogate in Optiland, not the vendor's file), and
+    ``tolerance_overrides`` replaces some of the shared tolerances in its rows
+    (``tolerances.SURROGATE``).
 
     Returns
     -------
@@ -441,7 +450,8 @@ def build(design_dir: Path) -> dict | None:
     raycrafter = load_json(raycrafter_path) if raycrafter_path.exists() else None
     design = load_json(design_dir / "design.json")
     row_notes = design.get("row_notes", {})
-    ours = zemax_run_cases.with_notes(optiland_rows(optiland), row_notes.get("optiland", {}))
+    with tolerances.overridden(tolerance_overrides or {}):
+        ours = zemax_run_cases.with_notes(optiland_rows(optiland), row_notes.get("optiland", {}))
     theirs_html, theirs, spread = raycrafter_html(
         raycrafter, optiland, row_notes.get("raycrafter", {})
     )
@@ -450,7 +460,7 @@ def build(design_dir: Path) -> dict | None:
     shown = (*GALVO_SYSTEMS, *FIELD_SYSTEMS, "own_fields_afocal")
     systems = [s for s in shown if s in optiland]
     compared = raycrafter or {}
-    folder = f"{REPOSITORY}/designs/from_zemax/{design_dir.name}"
+    folder = f"{REPOSITORY}/designs/{design_dir.parent.name}/{design_dir.name}"
     when = run_when(design_dir) or optiland["zemax_run"]
     system = next((s for s in ("field_sweep_flat_image", "own_fields") if s in compared), "")
     raycrafter_plots = (
@@ -458,13 +468,16 @@ def build(design_dir: Path) -> dict | None:
         if raycrafter and raycrafter["figs"]
         else ""
     )
-    body = f"""<section id="verdict-optiland">
-  <h2>Optiland against Zemax</h2>
-  <p>Optiland {html.escape(optiland["versions"]["optiland"])}, as released, with the file
+    intro = optiland_intro or (
+        f"""<p>Optiland {html.escape(optiland["versions"]["optiland"])}, as released, with the file
   preparation and patches listed under "Optiland issues found". Nothing here uses RayCrafter. Each
   row is the largest difference from our own Zemax run (OpticStudio
   {html.escape(optiland["versions"]["opticstudio"])}) over every galvo angle or field of every
-  system below.</p>
+  system below.</p>"""
+    )
+    body = f"""<section id="verdict-optiland">
+  <h2>Optiland against Zemax</h2>
+  {intro}
 {table_html(ours, "optiland")}
 </section>
 
