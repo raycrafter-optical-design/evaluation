@@ -40,7 +40,7 @@ This is the only description of the layout; `CLAUDE.md` holds the rules and poin
 
 ```
 index.html, style.css      landing page (generated: three tiles and the summary graphs) and the shared style
-progress/                  progress_totals.png, progress_by_design.png: the landing page's graphs
+progress/                  progress_normalised.png, progress_totals.png, progress_by_design.png: the landing page's graphs
                            (2026_RayCrafter/track_progress.py should write them here)
 designs/<kind>/index.html  each kind's section page (generated); upstream/index.html: upstream issues page
 log.md                     decision log: what was decided and why

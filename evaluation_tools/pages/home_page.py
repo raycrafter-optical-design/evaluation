@@ -2,7 +2,8 @@
 design with its counts, and the summary graphs in ``progress/``.
 
 The graphs are written by ``2026_RayCrafter/track_progress.py`` (outside this repository); it
-should write ``progress_totals.png`` and ``progress_by_design.png`` to ``progress/`` here.
+copies ``progress_normalised.png``, ``progress_totals.png`` and ``progress_by_design.png`` into
+``progress/`` here.
 """
 
 from __future__ import annotations
@@ -23,10 +24,15 @@ INTRO = (
 
 
 def progress_html() -> str:
-    """The two summary graphs: written by ``track_progress.py`` into ``progress/``."""
+    """The summary graphs: written by ``track_progress.py`` into ``progress/``."""
     return (
         '<section id="progress" class="progress">\n  <h2>Progress</h2>\n'
-        "  <p>Rows that do not match Zemax over time, and each design's rows now.</p>\n"
+        "  <p>The first graph does not grow as designs are added: rows as a share of all rows, "
+        "and how many designs have no failing row or match on every row.</p>\n"
+        '    <figure><div class="plate"><img src="progress/progress_normalised.png" '
+        'alt="Failing and partial rows as a share of all rows, and designs with no failing row or '
+        'every row matching, over time, for RayCrafter and Optiland"></div>'
+        "<figcaption>Normalised progress: share of rows, and designs passing.</figcaption></figure>\n"
         '  <div class="pair">\n'
         '    <figure><div class="plate"><img src="progress/progress_totals.png" '
         'alt="Rows not matching Zemax over time, for RayCrafter and Optiland, and the number of '

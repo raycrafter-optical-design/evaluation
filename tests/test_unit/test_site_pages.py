@@ -131,7 +131,7 @@ def test_every_design_folder_with_a_page_is_in_a_section(committed_entries):
 def test_the_landing_page_has_no_pull_request_links_and_links_the_graphs():
     page = (REPO_ROOT / "index.html").read_text(encoding="utf-8")
     assert "/pull/" not in page and "github.com/optiland" not in page.split("</header>")[1]
-    for name in ("progress_totals.png", "progress_by_design.png"):
+    for name in ("progress_normalised.png", "progress_totals.png", "progress_by_design.png"):
         assert f'src="progress/{name}"' in page
         assert (REPO_ROOT / "progress" / name).exists()
 
