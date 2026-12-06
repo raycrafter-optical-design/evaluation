@@ -517,4 +517,4 @@ Clipping by a later part tests where the surrogate puts the rays leaving the box
 
 ## 2026-12-06: RayCrafter pin moved to dev 8fed724 (release candidate v0.0.10)
 **Decision:** pin moved from 0f7bef6 to 8fed724 (RayCrafter #237, #263, #234, #270, #271); every analysis re-run, no export changed, no threshold changed. RayCrafter column 986/88/11 to 1001/74/10: 15 RMS wavefront rows Partial to Match, fold_SMOD45's Fail to Partial, nothing worse.
-**Why:** the only numbers that moved are RMS wavefront (#271: the pupil sum over a square grid, 1 % short at 33 points, became polar Gauss-Legendre points); the Seidel (#237), vignetting (#263, #234) and black-box refusal (#270) changes touch no verdict. Prose of 13 designs re-read.
+**Why:** the only numbers that moved are RMS wavefront (#271: the pupil sum over a square grid, 1 % short at 33 points, became polar Gauss-Legendre points); the Seidel (#237), vignetting (#263, #234) and black-box refusal (#270) changes touch no verdict. Prose of 12 designs re-read.
