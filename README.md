@@ -184,10 +184,10 @@ evaluation_tools/
                              (`--transmission`: only what Zemax says of its loss, raycrafter #289)
     transmission_probe.py    the `--transmission` steps: polarised and unpolarised intensity through the box, with controls
     pupil.py                 a file's entrance pupil: a diameter, or Float By Stop Size (Cousa)
-    sample_blackbox.py       on the Zemax PC: rays through the forward boxes, for fitting (#31)
+    sample_blackbox.py       on the Zemax PC: rays through the forward boxes, for fitting (#31); Cousa in two bands, 0.40 to 1.30 um, to 7 deg
     ray_transfer.py          the surrogate: ray-transfer and clipping polynomials (#29)
     surrogate_file.py        the surrogate file, written and read (#30); format in FORMAT.md
-    fit_blackbox.py          fits the samples, writes the surrogate file, reports the error
+    fit_blackbox.py          fits the samples (merging band runs), writes the surrogate file, reports the error and PASS or FAIL
     optiland_import.py       the surrogate as a surface of a pure Optiland system (#32)
     surrogate_system.py      our Zemax run's system rebuilt in Optiland, the surrogate on the box (#33)
     compare_zemax.py         that system against our Zemax run, as compare_optiland does for a file

@@ -10,6 +10,7 @@ Run on the Windows PC that has OpticStudio::
     uv run sample_blackbox.py --only SL50     # only archives whose name contains "SL50"
     uv run sample_blackbox.py --range         # many wavelengths across each lens's range
     uv run sample_blackbox.py --design Cousa --range   # a design that has no archive (below)
+    uv run sample_blackbox.py --design Cousa --range --band visible   # one band of its runs
 
 With ``--design`` the lens is that of a design in ``designs/blackbox/``, opened as
 ``make_zemax_reference.py`` opens it (``zemax_archive.opened_lens_file``: an archive, or a loose
@@ -18,7 +19,11 @@ lens file, black box and ``.ZDA`` in the design's ``vendor/``). The results are 
 
 With ``--range`` each lens is sampled at ``RANGES``' wavelengths as well as its file's own, with
 fewer rays at each, into ``samples_range/``: to find out how the surrogate can be interpolated in
-wavelength. The same rays are traced at every wavelength.
+wavelength. The same rays are traced at every wavelength. A lens sampled over more than Zemax's
+24 wavelengths (``EXTRA_BANDS``: Cousa, 0.40 to 1.30 um) has one run per band, in
+``samples_range/<design>/<band>/``, with the same rays; ``fit_blackbox`` merges them. If the black
+box refuses the shortest wavelengths of a band, the band is sampled from the shortest it takes, and
+the run says so (``wavelength_fall_back`` in ``info.json``).
 
 Each ray starts at surface 1 (the flat stop in front of the box) and is followed to the surface
 just after the box. Its position and direction at both, and the optical path between them, are
@@ -101,8 +106,46 @@ RANGES = {
 REQUIRED_BY_LENS = {"Cousa": [0.80, 0.91, 0.92, 0.93, 1.09, 1.10, 1.12, 1.30]}
 BETWEEN_BY_LENS = {"Cousa": [0.86, 1.00, 1.20]}
 # The largest field angle (degrees) to sample, where the vendor gives a usable range wider than
-# ``FIELD_FACTOR`` times the file's own (Cousa: scan +-3 deg nominal, +-5 deg usable)
-SAMPLED_FIELD_DEG = {"Cousa": 5.5}
+# ``FIELD_FACTOR`` times the file's own (Cousa: scan +-3 deg nominal, +-5 deg usable; 7 deg
+# covers a point 2 mm off the axis at f = 20.03 mm, which is 5.7 deg, when it is used backwards,
+# raycrafter #299)
+SAMPLED_FIELD_DEG = {"Cousa": 7.0}
+# A lens used outside the range of its vendor's file is sampled in more than one run, one per
+# band, as Zemax holds 24 wavelengths at most. ``RANGES`` is the first band (``INFRARED``); the
+# others are explicit lists, um (``--range`` runs them all, ``--band`` one). Their samples go in
+# ``samples_range/<design>/<band>/`` and ``fit_blackbox`` merges them.
+# Cousa is also used backwards, to collect fluorescence (raycrafter #299), so it is sampled from
+# 0.40 um. Rob (2026-12-06): 0.45, 0.51 and 0.65 um are required, and anything between 0.40 and
+# 0.675 um may be asked for, so that sweep is dense, and denser towards the blue where glass
+# dispersion is steepest. The last three bridge the gap to the infrared band's 0.80 um.
+INFRARED = "infrared"
+EXTRA_BANDS = {
+    "Cousa": {
+        "visible": [
+            0.40,
+            0.42,
+            0.44,
+            0.45,
+            0.47,
+            0.49,
+            0.51,
+            0.535,
+            0.56,
+            0.59,
+            0.62,
+            0.65,
+            0.675,
+            0.71,
+            0.75,
+            0.78,
+        ]  # fmt: skip
+    }
+}
+# The shortest wavelength asked of Zemax in a band is tried and, if the black box refuses it,
+# the shortest that works (found in steps of this) is used instead
+FALLBACK_STEP_UM = 0.005
+NOTICES: list[str] = []  # fall-backs taken, printed again at the end of the run
+FIRST_INFRARED_UM = 0.80  # a fall-back that ends here or beyond has found no visible wavelength
 ZEMAX_MOST_WAVELENGTHS = 24
 # The reference rays and operands, at the file's own pupil and fields
 QUADRATURE_RINGS = 6
@@ -316,14 +359,30 @@ def check_domain(probe: Probe, domain: dict[str, float], wave: int = 1, waves: i
             )
 
 
-def range_wavelengths(name: str, authored: list[float]) -> list[float]:
+def band_names(name: str) -> list[str]:
+    """The bands ``--range`` samples a lens in: ``INFRARED`` (the lens's ``RANGES`` entry) first,
+    then any in ``EXTRA_BANDS``. A lens with no extra band has the one, and no folder for it."""
+    found = [part for part in EXTRA_BANDS if part.lower() in name.lower()]
+    return [INFRARED, *EXTRA_BANDS[found[0]]] if found else [INFRARED]
+
+
+def range_wavelengths(name: str, authored: list[float], band: str = INFRARED) -> list[float]:
     """The wavelengths to sample with ``--range``, in um, ascending.
 
-    The file's own and ``REQUIRED_UM`` always (the lens's own, ``REQUIRED_BY_LENS``, if it has
-    one); then ``BETWEEN_UM`` (``BETWEEN_BY_LENS``) and wavelengths spread over
-    the lens's range, crowding towards its ends (Chebyshev points in 1 / wavelength, which suits
-    interpolation by a polynomial), where there is none within 4 nm already.
+    For an ``EXTRA_BANDS`` band, its list. Otherwise: the file's own and ``REQUIRED_UM`` always
+    (the lens's own, ``REQUIRED_BY_LENS``, if it has one); then ``BETWEEN_UM``
+    (``BETWEEN_BY_LENS``) and wavelengths spread over the lens's range, crowding towards its ends
+    (Chebyshev points in 1 / wavelength, which suits interpolation by a polynomial), where there
+    is none within 4 nm already.
     """
+    extra = [part for part in EXTRA_BANDS if part.lower() in name.lower()]
+    if band != INFRARED:
+        if not extra or band not in EXTRA_BANDS[extra[0]]:
+            raise RuntimeError(f"{name} has no band {band!r}")
+        listed = sorted(EXTRA_BANDS[extra[0]][band])
+        if len(listed) > ZEMAX_MOST_WAVELENGTHS:
+            raise RuntimeError(f"{len(listed)} wavelengths are more than Zemax holds")
+        return listed
     found = [part for part in RANGES if part.lower() in name.lower()]
     if len(found) != 1:
         raise RuntimeError(f"no wavelength range is given for {name}")
@@ -342,6 +401,100 @@ def range_wavelengths(name: str, authored: list[float]) -> list[float]:
     if len(wavelengths) > ZEMAX_MOST_WAVELENGTHS:
         raise RuntimeError(f"{len(wavelengths)} wavelengths are more than Zemax holds")
     return sorted(wavelengths)
+
+
+def refused_wavelengths(probe: Probe, box: int, wavelengths_um: list[float]) -> list[float]:
+    """Which of ``wavelengths_um`` the black box refuses: Zemax gives an error (or no direction)
+    for a ray at the box's output. The wavelengths are set in the system, one wavelength number
+    each, so there are at most ``ZEMAX_MOST_WAVELENGTHS`` of them."""
+    set_wavelengths(probe, wavelengths_um)
+    rays = [(0.0, 0.0, 0.0, 0.0), (0.0, 0.0, 0.0, 0.9), (0.0, 0.9, 0.9, 0.0), (0.0, 0.9, -0.9, 0.0)]
+    refused = []
+    for number, um in enumerate(wavelengths_um, start=1):
+        traced = probe.trace(rays, box + 1, number)
+        if any(result.get("error") or not result.get("n") for result in traced):
+            refused.append(um)
+    return refused
+
+
+def shortest_working_um(probe: Probe, box: int, shortest_um: float, longest_um: float) -> float:
+    """The shortest wavelength from ``shortest_um`` to ``longest_um`` (in steps of
+    ``FALLBACK_STEP_UM``) from which the black box works at every longer step.
+
+    Raises
+    ------
+    RuntimeError
+        If the box refuses a wavelength above one it takes (it would need more than a shorter
+        limit), or refuses every wavelength.
+    """
+    steps = int(round((longest_um - shortest_um) / FALLBACK_STEP_UM))
+    scan = [round(shortest_um + k * FALLBACK_STEP_UM, 6) for k in range(steps + 1)]
+    refused = [um for um in scan if refused_wavelengths(probe, box, [um])]
+    if not refused:
+        return scan[0]
+    if len(refused) == len(scan):
+        raise RuntimeError(
+            f"Zemax's black box refuses every wavelength from {scan[0]:g} to {scan[-1]:g} um: "
+            "nothing in the visible can be sampled. Send this message (do not change anything "
+            "in OpticStudio)."
+        )
+    if len(refused) != scan.index(refused[-1]) + 1:
+        raise RuntimeError(
+            "the black box refuses wavelengths that are not only the shortest ones: "
+            f"{', '.join(f'{um:g}' for um in refused[:12])}"
+            f"{' ...' if len(refused) > 12 else ''} um. Send this message (do not change "
+            "anything in OpticStudio)."
+        )
+    return scan[len(refused)]
+
+
+def fall_back_to_working(
+    probe: Probe, box: int, wavelengths_um: list[float], first_infrared_um: float
+) -> tuple[list[float], dict[str, Any] | None]:
+    """``wavelengths_um`` with those the black box refuses removed from the short end.
+
+    Returns the wavelengths to sample (every one traced, the shortest the shortest that works
+    among steps of ``FALLBACK_STEP_UM``), and what was done (None if the box refused none). It
+    is a scripted fall-back, for Rob: the glass data behind a vendor's black box may not reach
+    the shortest wavelength asked, and he is never asked to set anything in OpticStudio by hand.
+
+    Raises
+    ------
+    RuntimeError
+        If the box works only from ``first_infrared_um`` (no visible wavelength), or refuses a
+        wavelength in the middle of the list.
+    """
+    refused = refused_wavelengths(probe, box, wavelengths_um)
+    if not refused:
+        return wavelengths_um, None
+    shortest = shortest_working_um(probe, box, wavelengths_um[0], wavelengths_um[-1])
+    if shortest >= first_infrared_um:
+        raise RuntimeError(
+            f"Zemax's black box refuses {', '.join(f'{um:g}' for um in refused)} um, and works "
+            f"only from {shortest:g} um, which is no further than the infrared ({first_infrared_um:g} "
+            "um): nothing in the visible can be sampled. Send this message (do not change anything "
+            "in OpticStudio)."
+        )
+    kept = [um for um in wavelengths_um if um > shortest + 1e-9]
+    used = sorted({shortest, *kept})
+    still = refused_wavelengths(probe, box, used)
+    if still:
+        raise RuntimeError(f"the box still refuses {still} um from {shortest:g} um")
+    done = {
+        "asked_shortest_um": wavelengths_um[0],
+        "used_shortest_um": shortest,
+        "refused_um": refused,
+        "dropped_um": [um for um in wavelengths_um if um not in used],
+    }
+    notice = (
+        f"WARNING: Zemax's black box refuses {', '.join(f'{um:g}' for um in refused)} um. "
+        f"Sampled from {shortest:g} um instead, the shortest that works (steps of "
+        f"{FALLBACK_STEP_UM:g} um); {len(done['dropped_um'])} shorter wavelengths were dropped. "
+        "Nothing to do by hand: send back the whole output."
+    )
+    print(f"  {notice}")
+    NOTICES.append(notice)
+    return used, done
 
 
 def reference_pupil() -> np.ndarray:
@@ -404,9 +557,14 @@ def set_wavelengths(probe: Probe, wavelengths_um: list[float]) -> None:
 
 
 def sample_system(
-    probe: Probe, output: Path, name_of_lens: str, over_range: bool
+    probe: Probe, output: Path, name_of_lens: str, over_range: bool, band: str = INFRARED
 ) -> dict[str, Any]:
-    """Check, then sample, the loaded system at each wavelength."""
+    """Check, then sample, the loaded system at each wavelength.
+
+    With ``over_range`` the wavelengths are those of the lens's ``band`` (``range_wavelengths``);
+    a black box that refuses the shortest ones of a band is sampled from the shortest it takes
+    (``fall_back_to_working``), which is written to ``info.json`` as ``wavelength_fall_back``.
+    """
     surfaces = read_surfaces(probe)
     settings = read_settings(probe)
     box = box_surface(surfaces)
@@ -422,14 +580,21 @@ def sample_system(
         "random_seed": RANDOM_SEED,
         "columns": {"input, output": RAY_KEYS, "normalised": ["hx", "hy", "px", "py"]},
         "path_mm": "optical path from the ray's point on surface 1 to the output surface",
+        "band": band,
         "wavelengths": [],
     }
     wavelengths_um = settings["wavelengths_um"]
     counts = {"fit": FIT_RAYS, "test": TEST_RAYS}
     check_traceable(probe, "the lens file as loaded")
     if over_range:
-        wavelengths_um = range_wavelengths(name_of_lens, wavelengths_um)
+        wavelengths_um = range_wavelengths(name_of_lens, wavelengths_um, band)
         counts = {"fit": RANGE_FIT_RAYS, "test": RANGE_TEST_RAYS}
+        if band != INFRARED:
+            wavelengths_um, fall_back = fall_back_to_working(
+                probe, box, wavelengths_um, FIRST_INFRARED_UM
+            )
+            if fall_back:
+                info["wavelength_fall_back"] = fall_back
         set_wavelengths(probe, wavelengths_um)
         check_traceable(probe, f"after setting the sampling wavelengths {wavelengths_um} um")
     # Before the pupil and fields are widened: the file's own
@@ -493,32 +658,53 @@ def sample_archive(zos: Any, oss: Any, archive: Path, output: Path, over_range: 
     return worked
 
 
-def sample_design(zos: Any, oss: Any, design_dir: Path, output: Path, over_range: bool) -> bool:
+def sample_design(
+    zos: Any,
+    oss: Any,
+    design_dir: Path,
+    output: Path,
+    over_range: bool,
+    only_band: str | None = None,
+) -> bool:
     """Open a design's vendor files as ``make_zemax_reference.py`` does and sample its box;
-    return whether it worked. Results are in ``output / <design name>``."""
+    return whether it worked. Results are in ``output / <design name>``.
+
+    A lens with ``EXTRA_BANDS`` is sampled over a range in one run per band (the file opened
+    afresh for each, as sampling changes the system), each in ``<design name>/<band>/``; with
+    ``only_band``, that band only.
+    """
     print(design_dir.name)
     probe = Probe(zos, oss)
-    destination = output / design_dir.name
-    destination.mkdir(parents=True, exist_ok=True)
-    information: dict[str, Any] = {"name": design_dir.name, "opticstudio": str(zos.version)}
-    try:
-        settings = load_settings(design_dir)
-        information["archive"] = Path(settings.get("zar") or settings["zmx"]).name
-        with opened_lens_file(zos, oss, design_dir, settings) as (source, record):
-            information["vendor_files"] = record
-            load_lens_file(probe, source)
-            if zemax_replaced_glass.SETTING in settings:  # as make_zemax_reference runs it
-                plan = settings[zemax_replaced_glass.SETTING]
-                information["replaced_glass"] = zemax_replaced_glass.replace_glass(
-                    zos, probe.oss, plan
+    names = band_names(design_dir.name) if over_range else [INFRARED]
+    if only_band:
+        names = [only_band]
+    banded = over_range and len(band_names(design_dir.name)) > 1
+    worked = True
+    for band in names:
+        destination = output / design_dir.name / (band if banded else "")
+        destination.mkdir(parents=True, exist_ok=True)
+        if banded:
+            print(f"  band {band}")
+        information: dict[str, Any] = {"name": design_dir.name, "opticstudio": str(zos.version)}
+        try:
+            settings = load_settings(design_dir)
+            information["archive"] = Path(settings.get("zar") or settings["zmx"]).name
+            with opened_lens_file(zos, oss, design_dir, settings) as (source, record):
+                information["vendor_files"] = record
+                load_lens_file(probe, source)
+                if zemax_replaced_glass.SETTING in settings:  # as make_zemax_reference runs it
+                    plan = settings[zemax_replaced_glass.SETTING]
+                    information["replaced_glass"] = zemax_replaced_glass.replace_glass(
+                        zos, probe.oss, plan
+                    )
+                information.update(
+                    sample_system(probe, destination, design_dir.name, over_range, band)
                 )
-            information.update(sample_system(probe, destination, design_dir.name, over_range))
-        worked = True
-    except (Exception, SystemExit):  # noqa: BLE001  (OpticStudio raises .NET exceptions of many kinds)
-        information["failed"] = traceback.format_exc()
-        print(information["failed"])
-        worked = False
-    (destination / "info.json").write_text(json.dumps(information, indent=1), encoding="utf-8")
+        except (Exception, SystemExit):  # noqa: BLE001  (OpticStudio raises .NET exceptions of many kinds)
+            information["failed"] = traceback.format_exc()
+            print(information["failed"])
+            worked = False
+        (destination / "info.json").write_text(json.dumps(information, indent=1), encoding="utf-8")
     return worked
 
 
@@ -530,6 +716,9 @@ def main() -> int:
     )
     parser.add_argument("--only", help="only archives whose name contains this")
     parser.add_argument("--range", action="store_true", help="sample across a wavelength range")
+    parser.add_argument(
+        "--band", help="with --range and --design: only this band (see EXTRA_BANDS)"
+    )
     parser.add_argument(
         "--design", nargs="+", help="designs in designs/blackbox/ (instead of the archives)"
     )
@@ -551,11 +740,17 @@ def main() -> int:
     oss = zos.connect("standalone")
     output = arguments.files / ("samples_range" if arguments.range else "samples")
     failed = [a.name for a in archives if not sample_archive(zos, oss, a, output, arguments.range)]
-    failed += [d.name for d in designs if not sample_design(zos, oss, d, output, arguments.range)]
+    failed += [
+        d.name
+        for d in designs
+        if not sample_design(zos, oss, d, output, arguments.range, arguments.band)
+    ]
     total = len(archives) + len(designs)
     print(f"Finished: {total - len(failed)} of {total} lenses sampled.")
     for name in failed:
         print(f"  FAILED: {name}")
+    for notice in NOTICES:
+        print(notice)
     print(f"Results in {output}")
     return 1 if failed else 0
 
