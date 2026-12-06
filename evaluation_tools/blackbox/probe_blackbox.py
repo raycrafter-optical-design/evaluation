@@ -94,6 +94,13 @@ class Probe:
         print(f"    done {step}")
         return result
 
+    def status(self) -> str:
+        """Zemax's own message on the state of the system (empty when it can be traced)."""
+        try:
+            return str(self.oss.update_status())
+        except Exception as error:  # noqa: BLE001  (a .NET exception)
+            return f"could not be read: {error}"
+
     def operand(self, name: str, int1: int = 0, int2: int = 0, *data: float) -> Any:
         """The value of one merit function operand, without adding it to the merit function."""
         kind = getattr(self.zos.ZOSAPI.Editors.MFE.MeritOperandType, name)
@@ -129,9 +136,19 @@ class Probe:
             batch.StartReadingResults()
             columns = NORMALISED_COLUMNS if from_surface is None else DIRECT_COLUMNS
             results = []
+            missing = 0
             for _ in rays:
-                values = list(batch.ReadNextResult())[1:]  # the first says whether there was one
-                results.append({key: plain(v) for key, v in zip(columns, values)})
+                values = list(batch.ReadNextResult())
+                missing += not values[0]  # the first says whether there was a result
+                results.append({key: plain(v) for key, v in zip(columns, values[1:])})
+            if missing:
+                # Zemax gives no result (all zeros, error code 0) when the system cannot be
+                # traced at all; say so, with Zemax's own words, rather than return zeros.
+                raise RuntimeError(
+                    f"Zemax's batch ray trace gave no result for {missing} of {len(rays)} rays "
+                    f"(to surface {to_surface}, wavelength {wavelength}); tool error: "
+                    f"{getattr(tool, 'ErrorMessage', None)}; system status: {self.status()}"
+                )
             return results
         finally:
             tool.Close()
