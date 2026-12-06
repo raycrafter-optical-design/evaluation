@@ -142,6 +142,8 @@ evaluation_tools/
     wavefront_map_nodes.py   RayCrafter traced at the nodes of a coarse Zemax Wavefront Map, compared node by node (raycrafter #235)
   blackbox/                black box lenses (evaluation #26)
     probe_blackbox.py        on the Zemax PC: what OpticStudio's API gives through a vendor's box
+                             (`--transmission`: only what Zemax says of its loss, raycrafter #289)
+    transmission_probe.py    the `--transmission` steps: polarised and unpolarised intensity through the box, with controls
     pupil.py                 a file's entrance pupil: a diameter, or Float By Stop Size (Cousa)
     sample_blackbox.py       on the Zemax PC: rays through the forward boxes, for fitting (#31)
     ray_transfer.py          the surrogate: ray-transfer and clipping polynomials (#29)
