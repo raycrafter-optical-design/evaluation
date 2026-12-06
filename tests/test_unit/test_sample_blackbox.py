@@ -146,8 +146,8 @@ def test_a_ray_zemax_does_not_trace_is_reported_with_its_codes_and_wavelength():
         return out
 
     sampling.check_domain(SimpleNamespace(trace=trace), domain)  # wavelength 1 only
-    with pytest.raises(RuntimeError, match=r"wavelength 2, .*error code 2"):
-        sampling.check_domain(SimpleNamespace(trace=trace), domain, waves=3)
+    with pytest.raises(RuntimeError, match=r"wavelength 2, .*'error': 2"):
+        sampling.check_domain(SimpleNamespace(trace=trace, status=lambda: ""), domain, waves=3)
 
 
 def test_a_system_zemax_cannot_trace_is_reported_with_the_stage_and_status():
@@ -156,7 +156,13 @@ def test_a_system_zemax_cannot_trace_is_reported_with_the_stage_and_status():
 
     with pytest.raises(RuntimeError, match=r"after widening: .*bad box"):
         sampling.check_traceable(SimpleNamespace(trace=trace), "after widening")
-    sampling.check_traceable(SimpleNamespace(trace=lambda *a: [{}]), "as loaded")
+    good = SimpleNamespace(trace=lambda *a: [{"n": 1.0}, {"n": 0.99}], status=lambda: "")
+    sampling.check_traceable(good, "as loaded")
+    empty = SimpleNamespace(
+        trace=lambda *a: [{"n": 1.0}, {"error": 0, "n": 0.0}], status=lambda: ""
+    )
+    with pytest.raises(RuntimeError, match=r"as loaded: .*no direction.*'n': 0.0"):
+        sampling.check_traceable(empty, "as loaded")
 
 
 # ---------------------------------------------- probing a design (review round 14)
