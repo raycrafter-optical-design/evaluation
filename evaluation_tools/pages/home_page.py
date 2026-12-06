@@ -27,8 +27,12 @@ INTRO_END = (
 
 
 def intro_html(pinned: dict[str, str]) -> str:
-    """The lede, saying which RayCrafter is tested (the pinned one)."""
-    return f"{INTRO_START}Tested with {raycrafter_label(pinned)}. {INTRO_END}"
+    """The lede, saying which RayCrafter is pinned; a page's results may be from an earlier
+    one, and each page names its own."""
+    return (
+        f"{INTRO_START}Pinned: {raycrafter_label(pinned)}; each page names the RayCrafter "
+        f"its results came from. {INTRO_END}"
+    )
 
 
 def progress_html() -> str:

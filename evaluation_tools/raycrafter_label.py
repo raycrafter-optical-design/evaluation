@@ -12,8 +12,9 @@ RAYCRAFTER = "https://github.com/raycrafter-optical-design/raycrafter"
 
 
 def release_tag(versions: dict[str, str]) -> str | None:
-    """The release tag (``v0.0.10``) if the recorded version is a clean release, else None."""
-    version = versions["raycrafter"]
+    """The release tag (``v0.0.10``) if the recorded version is a clean release, else None
+    (also when no version was recorded)."""
+    version = versions.get("raycrafter", "")
     return f"v{version}" if re.fullmatch(r"\d+(\.\d+)*", version) else None
 
 
@@ -27,6 +28,12 @@ def raycrafter_label(versions: dict[str, str]) -> str:
         )
     commit = versions["raycrafter_commit"]
     return f'RayCrafter dev <a href="{RAYCRAFTER}/commit/{commit}">{commit[:8]}</a>'
+
+
+def branch_text(versions: dict[str, str]) -> str:
+    """Plain text recorded in a result's ``raycrafter_branch``: which RayCrafter made it."""
+    tag = release_tag(versions)
+    return f"release {tag} (on PyPI)" if tag else "dev (not the release on PyPI)"
 
 
 def tools_label(versions: dict[str, str]) -> str:

@@ -2,6 +2,7 @@
 
 from evaluation_tools.pages.home_page import intro_html
 from evaluation_tools.raycrafter_label import (
+    branch_text,
     raycrafter_label,
     release_tag,
     tools_label,
@@ -20,6 +21,7 @@ def test_release_is_named_and_linked():
     assert tools_label(RELEASE) == "RayCrafter v0.0.10"
     assert "not the release" not in version_callout(RELEASE)
     assert "v0.0.10" in intro_html(RELEASE)
+    assert branch_text(RELEASE) == "release v0.0.10 (on PyPI)"
 
 
 def test_dev_build_keeps_the_dev_wording_with_short_sha():
@@ -29,3 +31,4 @@ def test_dev_build_keeps_the_dev_wording_with_short_sha():
     assert tools_label(DEV) == "RayCrafter (dev)"
     assert "not the release on PyPI" in version_callout(DEV)
     assert "4dc1c22b" in intro_html(DEV)
+    assert branch_text(DEV) == "dev (not the release on PyPI)"
