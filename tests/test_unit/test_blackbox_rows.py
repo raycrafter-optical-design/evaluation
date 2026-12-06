@@ -7,6 +7,7 @@ import re
 
 import numpy as np
 import pytest
+from PIL import Image
 
 from evaluation_tools.blackbox import compare_zemax
 from evaluation_tools.designs import BLACKBOX
@@ -135,14 +136,18 @@ def test_a_black_box_page_shows_the_layouts_then_raycrafter_then_optiland(tmp_pa
     assert "raycrafter_comparison" in page  # nor RayCrafter's: how to make it
 
     (tmp_path / "Zemax_layouts").mkdir()
-    (tmp_path / "Zemax_layouts" / "cross_section.png").write_bytes(b"png")
-    assert '<img src="../Zemax_layouts/cross_section.png"' in blackbox_page.layouts_html(tmp_path)
+    Image.new("RGB", (100, 140), "white").save(tmp_path / "Zemax_layouts" / "cross_section.png")
+    # the page shows the cropped copy beside it; Zemax's own picture is left alone
+    assert '<img src="cross_section_cropped.png"' in blackbox_page.layouts_html(tmp_path)
+    assert (tmp_path / "HTML_summary" / "cross_section_cropped.png").exists()
 
     # RayCrafter's layout goes under Zemax's, once it exists
     (tmp_path / "raycrafter_analysis" / "figs").mkdir(parents=True)
     (tmp_path / "raycrafter_analysis" / "figs" / "layout.png").write_bytes(b"png")
     layouts = blackbox_page.layouts_html(tmp_path)
-    assert layouts.index("cross_section.png") < layouts.index("raycrafter_analysis/figs/layout.png")
+    assert layouts.index("cross_section_cropped.png") < layouts.index(
+        "raycrafter_analysis/figs/layout.png"
+    )
 
     # Once RayCrafter is compared, its own section moves up, above Optiland's, even with a row
     # listed under "Not compared" in it (review of #139)

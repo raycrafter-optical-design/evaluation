@@ -45,6 +45,7 @@ from evaluation_tools.from_zemax import compare_raycrafter as comparison
 from evaluation_tools.from_zemax import zemax_reference as zemax
 from evaluation_tools.from_zemax.compare_optiland import hexapolar_weights
 from evaluation_tools.from_zemax.image_height_angles import stopped_at_pupil_points
+from evaluation_tools.ray_diagram import ray_diagram
 from evaluation_tools.raycrafter_label import branch_text
 from evaluation_tools.strehl_plot import strehl_spread_figure
 from evaluation_tools.versions import versions
@@ -183,7 +184,7 @@ def layout_figure(bench: Bench, output: Path, name: str = "layout") -> str:
     str
         The figure's path relative to ``raycrafter_analysis/``.
     """
-    figure = bench.plot("ray_diagram")
+    figure = ray_diagram(bench)
     axes = figure.axes[0]
     image_z_mm = float(bench.image_z_mm)
     # As high as the parts and the rays drawn, not RayCrafter's default window

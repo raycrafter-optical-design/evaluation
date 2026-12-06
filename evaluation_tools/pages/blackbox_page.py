@@ -20,7 +20,7 @@ from datetime import date
 from pathlib import Path
 
 from evaluation_tools.designs import load_json
-from evaluation_tools.pages import tolerances, zemax_run_page
+from evaluation_tools.pages import crop_layout, tolerances, zemax_run_page
 from evaluation_tools.pages.concise import MORE_MARK
 from evaluation_tools.pages.design_layout import move_section_before
 from evaluation_tools.pages.generic_page import FRAME_PATH, navigation_html, not_working_html
@@ -33,6 +33,7 @@ ZEMAX_SOURCE = (
 )
 COMPARISON = Path("optiland_analysis") / "zemax_comparison.json"
 ZEMAX_LAYOUT = Path("Zemax_layouts") / "cross_section.png"  # save_zemax_layouts.py
+PAGE_FOLDER = "HTML_summary"  # where index.html is: the cropped picture goes beside it
 RAYCRAFTER_COMPARISON = Path("raycrafter_analysis") / "zemax_comparison.json"
 RAYCRAFTER_LAYOUT = Path("raycrafter_analysis") / "figs" / "layout.png"
 
@@ -41,15 +42,17 @@ def layouts_html(design_dir: Path) -> str:
     """Zemax's 2D layout of the box above RayCrafter's, at one scale: what a reader looks at
     first."""
     if (design_dir / ZEMAX_LAYOUT).exists():
+        # Zemax's picture is a whole page: the page shows a copy cropped to the drawing
+        cropped = crop_layout.cropped_layout(design_dir / ZEMAX_LAYOUT, design_dir / PAGE_FOLDER)
         settings = design_dir / "zemax_analyses.json"
         inserted = settings.exists() and "inserted_surfaces" in load_json(settings)
         what = "the vendor's black box" + (
             ", with the lenses inserted behind it" if inserted else ""
         )
         zemax = (
-            f'<figure><div class="plate"><img src="../{ZEMAX_LAYOUT.as_posix()}" '
+            f'<figure><div class="plate"><img src="{cropped.name}" '
             'alt="Zemax\'s 2D layout of the black box, rays coloured by field"></div>'
-            f"<figcaption>Zemax: {what} (Cross-Section, rays by field).</figcaption>"
+            f"<figcaption>Zemax: {what} (Cross-Section, rays by field, cropped to the drawing).</figcaption>"
             "</figure>"
         )
     else:

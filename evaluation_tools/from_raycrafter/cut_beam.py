@@ -34,6 +34,7 @@ from evaluation_tools.from_raycrafter.compare_zemax import (
 from evaluation_tools.from_zemax import zemax_reference as zemax
 from evaluation_tools.from_zemax.zemax_settings import FLOAT_BY_STOP
 from evaluation_tools.plot_style import RAYCRAFTER_SPOT_MARKS, ZEMAX_SPOT_MARKS
+from evaluation_tools.ray_diagram import ray_diagram
 from evaluation_tools.raycrafter_label import branch_text
 from evaluation_tools.versions import versions
 
@@ -271,7 +272,7 @@ class CutBeamComparison(Comparison):
         axes.legend(fontsize=8, markerscale=2.5)
         spots.tight_layout()
         saved = {}
-        figures = [("layout", self.bench.plot("ray_diagram")), ("spots", spots)]
+        figures = [("layout", ray_diagram(self.bench)), ("spots", spots)]
         if self.settings["solve"] == "none":
             figures.append(("stopped_rays", self.entrance_figure()))
         for name, figure in figures:
