@@ -32,7 +32,7 @@
   <h1>Custom medium and a diamond window: RayCrafter (dev) against Zemax</h1>
   <p class="lede">Zemax run on the new export: the custom medium and the diamond window, written as model glasses, have RayCrafter's index at the design's wavelength (differences 0 and 1e-8), and every row matches (<a href="https://github.com/raycrafter-optical-design/raycrafter/issues/241">raycrafter #241</a>).</p><details class="more"><summary>More detail</summary>Away from the design's wavelength the diamond's fit is looser and not scored: Zemax minus RayCrafter is 2e-5 at 0.4861 um, 1e-5 at 0.5876 um and -1e-3 at 0.92 um.</details>
   <div class="meta">
-    <span>RayCrafter dev <b>0f7bef6d</b></span>
+    <span>RayCrafter dev <b>4dc1c22b</b></span>
     <span>Zemax <b>24.1.3</b></span>
     <span>λ <b>0.55 µm</b></span>
     <span>Zemax run <b>2026-12-05 10:07</b></span>
@@ -57,7 +57,7 @@
 <section id="verdict">
   <h2>RayCrafter against Zemax</h2>
   <div class="callout warn"><strong class="h">This is RayCrafter's development branch</strong>
-  <p>RayCrafter at commit <a href="https://github.com/raycrafter-optical-design/raycrafter/commit/0f7bef6db7c6331134cc0dbcfaa8445361956daa">0f7bef6d</a> of
+  <p>RayCrafter at commit <a href="https://github.com/raycrafter-optical-design/raycrafter/commit/4dc1c22b46b53d6b8ba1788aa80cda8f58843cff">4dc1c22b</a> of
   <code>dev</code>, not the release on PyPI. The <code>.zmx</code> was exported at
   <a href="https://github.com/raycrafter-optical-design/raycrafter/commit/f3d17b8dd69197250560bda4eedfb339083f8d8d">f3d17b8d</a>.</p></div>
   <p>RayCrafter opens the project itself; Zemax (OpticStudio
@@ -82,7 +82,7 @@
     <tr><td><a class="row-link" href="#fig-spots">RMS spot radius, every field</a><span class="src">Zemax by Gaussian quadrature, RayCrafter from its spot diagram</span></td><td class="num">0 %</td><td class="num">0.1 / 2 %</td><td><span class="chip ok">Match</span></td></tr>
     <tr><td><a class="row-link" href="#fig-ray_differences">Ray fans, tangential and sagittal</a></td><td class="num">1.62e−10 mm</td><td class="num">1e−06 / 0.001 mm</td><td><span class="chip ok">Match</span></td></tr>
     <tr><td><a class="row-link" href="#fig-spots">RMS spot against focus, every field</a><span class="src">Where the two ranges overlap</span></td><td class="num">6.14e−07 % of the largest</td><td class="num">0.1 / 2 % of the largest</td><td><span class="chip ok">Match</span></td></tr>
-    <tr><td><a class="row-link" href="#numbers">RMS wavefront, every field</a></td><td class="num">1.41e−05 waves</td><td class="num">0.001 / 0.01 waves, or 1 % of Zemax&#x27;s if larger, to fail</td><td><span class="chip ok">Match</span></td></tr>
+    <tr><td><a class="row-link" href="#numbers">RMS wavefront, every field</a></td><td class="num">9.27e−10 waves</td><td class="num">0.001 / 0.01 waves, or 1 % of Zemax&#x27;s if larger, to fail</td><td><span class="chip ok">Match</span></td></tr>
     <tr><td><a class="row-link" href="#numbers">Strehl ratio, every field</a><span class="src">RayCrafter&#x27;s Strehl ratio on the pixel grid of Zemax&#x27;s Huygens PSF</span><details class="more"><summary>More detail</summary>Read as Zemax reads its own (its largest pixel); Zemax&#x27;s prints three decimals.</details></td><td class="num">2.85e−05</td><td class="num">0.005 / 0.02</td><td><span class="chip ok">Match</span></td></tr>
     <tr><td><a class="row-link" href="#fig-mtf_field_1">MTF (one wavelength), every field</a><span class="src">At RayCrafter&#x27;s own frequencies</span></td><td class="num">0.001478</td><td class="num">0.005 / 0.02</td><td><span class="chip ok">Match</span></td></tr>
     <tr><td><a class="row-link" href="#fig-mtf_field_1">MTF (one wavelength), cutoff frequency, every field</a><span class="src">Of the fields where Zemax&#x27;s table reaches beyond the cutoff. Cycles/mm, RayCrafter then Zemax: 96 and 95</span></td><td class="num">0.736 %</td><td class="num">2 / 5 %</td><td><span class="chip ok">Match</span></td></tr>

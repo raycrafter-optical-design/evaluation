@@ -12,8 +12,8 @@
  "wavelengths_um": [
   0.5876
  ],
- "lede": "The asphere Edmund 67248, turned round, exported by RayCrafter and traced by Zemax. The surfaces are read as written. Rays, RMS spot radius and field curvature match. Not all matches: with large aberrations RayCrafter's RMS wavefront differs by 0.041 waves.",
+ "lede": "The asphere Edmund 67248, turned round, exported by RayCrafter and traced by Zemax. The surfaces are read as written. Rays, RMS spot radius and field curvature match. Every row matches, including the RMS wavefront of the strongly aberrated image.",
  "findings": [
-  "RMS wavefront of a strongly aberrated image: RayCrafter now measures the phase about a sphere at the exit pupil, as Zemax does (<a href=\"https://github.com/raycrafter-optical-design/raycrafter/issues/199\">raycrafter #199</a>), so the two agree to 0.041 waves of Zemax's 72.5 waves at the largest field; the difference is still more than the match threshold of 0.001 waves, so the row is Partial."
+  "RMS wavefront of a strongly aberrated image: RayCrafter now measures the phase about a sphere at the exit pupil, as Zemax does (<a href=\"https://github.com/raycrafter-optical-design/raycrafter/issues/199\">raycrafter #199</a>), so the two agree to within the match threshold of 0.001 waves, at Zemax's 72.5 waves at the largest field (the row was Partial with the pupil sum over a square grid; RayCrafter now integrates over polar Gauss-Legendre points, <a href=\\\"https://github.com/raycrafter-optical-design/raycrafter/issues/271\\\">raycrafter #271</a>)."
  ]
 }
