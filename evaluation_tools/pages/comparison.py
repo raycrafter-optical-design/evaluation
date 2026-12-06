@@ -13,9 +13,11 @@ import re
 from collections.abc import Callable
 
 from evaluation_tools.pages.row_links import link_label
+from evaluation_tools.pages.rows import is_improvable
+from evaluation_tools.pages.verdict_tags import tags_html
 
-STATUS_LABEL = {"match": "Match", "partial": "Partial", "fail": "Fail"}
-STATUS_CLASS = {"match": "ok", "partial": "warn", "fail": "bad"}
+STATUS_LABEL = {"match": "Match", "partial": "Partial", "fail": "Fail", "unsure": "Zemax unsure"}
+STATUS_CLASS = {"match": "ok", "partial": "warn", "fail": "bad", "unsure": "unsure"}
 
 
 def resolve(reference: str, documents: dict[str, dict]) -> float:
@@ -149,9 +151,12 @@ def _chip_html(status: str) -> str:
 
 
 def _tool_cell_html(text: str, difference: str, status: str) -> str:
-    """One tool's cell: its values, then how far from Zemax they are and the verdict."""
+    """One tool's cell: its values, then how far from Zemax they are, the verdict and, where the
+    row can be improved, that tag (a row that is not a match; ``rows.is_improvable``)."""
+    tags = tags_html({"result": status})
     return (
-        f'<td class="num">{text}<span class="src">Δ {difference} {_chip_html(status)}</span></td>'
+        f'<td class="num">{text}<span class="src">Δ {difference} {_chip_html(status)}{tags}'
+        "</span></td>"
     )
 
 
@@ -189,16 +194,26 @@ def verdict_rows_html(rows: list[dict], both: bool | None = None) -> str:
 
 def tally_counts(rows: list[dict], key: str = "result") -> dict[str, int]:
     """Number of rows with each status, of those that have ``key`` ("result" for Optiland,
-    "raycrafter_result" for RayCrafter)."""
-    counts = {"match": 0, "partial": 0, "fail": 0}
+    "raycrafter_result" for RayCrafter).
+
+    ``match``, ``partial`` and ``fail`` count the rows as the landing page shows them; ``unsure``
+    counts the rows where Zemax's own two methods differ by more than S (Zemax cannot referee),
+    separately; ``improvable`` counts the rows flagged "can be improved" (any status but unsure:
+    ``rows.is_improvable``), and so overlaps the others (evaluation #160).
+    """
+    counts = {"match": 0, "partial": 0, "fail": 0, "unsure": 0, "improvable": 0}
     for row in rows:
         if key in row:
             counts[row[key]] += 1
+            # The tables of comparison.json have no precision beyond their match limit: a
+            # row there is improvable exactly where it is not a match.
+            view = row if key == "result" else {"result": row[key]}
+            counts["improvable"] += is_improvable(view)
     return counts
 
 
 # What else a verdict keeps of its row, for the "Failures by cause" page (``pages/failures_page.py``).
-VERDICT_EXTRAS = ("difference", "tolerance", "note")
+VERDICT_EXTRAS = ("difference", "tolerance", "note", "delta", "route_b", "route", "flag")
 
 
 def verdicts(rows: list[dict], key: str = "result") -> list[dict]:
@@ -235,11 +250,14 @@ def drilldown_html(table_of: Callable[[list[dict]], str], rows: list[dict]) -> s
     open_rows = [
         row
         for row in rows
-        if row["result"] != "match" or row.get("raycrafter_result", "match") != "match"
+        if row["result"] != "match"
+        or row.get("raycrafter_result", "match") != "match"
+        or row.get("route") == "shortcut"
     ]
     if open_rows:
-        visible = '  <p class="src">Not matching: partial and fail rows.</p>\n' + table_of(
-            open_rows
+        visible = (
+            '  <p class="src">Not matching (partial, fail, Zemax unsure), and the rows that match '
+            "only through a Zemax shortcut.</p>\n" + table_of(open_rows)
         )
     else:
         visible = '  <p class="src">Every row matches Zemax.</p>'
@@ -278,12 +296,27 @@ def template_verdicts_drilldown(body: str, rows: list[dict]) -> str:
 
 
 def tally_html(counts: dict[str, int]) -> str:
-    """The three tally boxes."""
-    labels = {"match": "matching", "partial": "partial", "fail": "failing"}
-    colours = {"match": "ok", "partial": "warn", "fail": "bad"}
+    """The tally boxes: matching, partial and failing, then (where there are any) the rows that
+    can be improved and those where Zemax is unsure, which are counted apart (evaluation #160)."""
+    labels = {
+        "match": "matching",
+        "partial": "partial",
+        "fail": "failing",
+        "improvable": "can be improved",
+        "unsure": "Zemax unsure",
+    }
+    colours = {
+        "match": "ok",
+        "partial": "warn",
+        "fail": "bad",
+        "improvable": "accent",
+        "unsure": "unsure",
+    }
+    shown = [k for k in labels if k in ("match", "partial", "fail") or counts.get(k, 0)]
     return "".join(
-        f'<div><b style="color:var(--{colours[k]})">{counts[k]}</b><span>{labels[k]}</span></div>'
-        for k in ("match", "partial", "fail")
+        f'<div><b style="color:var(--{colours[k]})">{counts.get(k, 0)}</b>'
+        f"<span>{labels[k]}</span></div>"
+        for k in shown
     )
 
 

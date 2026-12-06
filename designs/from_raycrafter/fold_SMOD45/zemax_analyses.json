@@ -38,5 +38,13 @@
     "surface": 0
    }
   }
- ]
+ ],
+ "pop": {
+  "fields": [
+   1,
+   5
+  ],
+  "sampling": 1024,
+  "reason": "evaluation #160: Zemax's FFT and Huygens MTFs differ by more than S here, so Zemax's Physical Optics Propagation is the tie-breaker; stored and shown, not scored"
+ }
 }

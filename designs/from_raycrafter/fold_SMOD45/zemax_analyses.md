@@ -29,3 +29,11 @@ Zemax's FFT MTF weights the pupil evenly in direction cosine and its Huygens MTF
 ### Run 6 ([raycrafter #176](https://github.com/raycrafter-optical-design/raycrafter/issues/176))
 
 The Huygens MTF is asked for with a `S_512x512` pupil (the existing run used `S_256x256`) at the same pixel, to confirm that the gap on the aberration-free axis is amplitude and not sampling; SMOD4.5 is asked for `S_1024x1024`.
+
+## Physical Optics Propagation (evaluation #160)
+
+Zemax's FFT and Huygens MTFs differ here by more than the scale S (0.03), so the MTF rows are
+"Zemax unsure". `"pop"` asks `make_zemax_reference.py ... --only pop` to run Zemax's Physical
+Optics Propagation (a uniform beam from the entrance pupil to the image) at the fields listed, as
+a third method that uses neither shortcut. The irradiance is stored in `pop/` and its MTF is
+shown on the page; it is not scored.

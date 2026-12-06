@@ -1,9 +1,23 @@
 """The tolerances of every verdict against our own Zemax run, each with its reason.
 
-A verdict row is "match" when the largest difference from Zemax is within ``match``, "partial"
-within ``partial``, and "fail" beyond (or when there is no number at all). The same tolerance is
-used for a quantity on every page, so that a verdict means the same everywhere. Change one only
-with a reason, and have the change reviewed (CLAUDE.md, "Review").
+Each quantity has a **scale S**: the smallest difference that matters (one you could measure in the
+lab, or that could change which design you pick). Rob's decision on evaluation #160 (2026-12-06):
+
+* **Match** when the largest difference from Zemax is within S / 100 (route a), or within
+  ``match``, the two programs' numerical precision (route b, so no row that matched before gets
+  worse), or is fully explained by a verified Zemax approximation (route c, ``pages/linear_mapping``).
+* **Partial** within S.
+* **Fail** beyond S, or when there is no number at all.
+* **Zemax unsure** where Zemax's own two methods differ from each other by more than S for the
+  row: Zemax cannot referee it (``pages/diffraction_rows``).
+
+S is ``partial`` where a quantity has a fixed one; ``scale_rule`` names the two that depend on the
+design (``"airy_radius"`` for ray positions, ``"depth_of_focus"`` for focus and axial positions),
+worked out from Zemax's own working f-number and the wavelength (``working_conditions``), with
+``partial`` as the fallback where a design has no such beam (an afocal system). A row that is
+beyond ``match`` and not route (c) is also flagged "can be improved". The same tolerance is used
+for a quantity on every page and for both tools, so that a verdict means the same everywhere.
+Change one only with a reason, and have the change reviewed (CLAUDE.md, "Review").
 
 The rows of ``comparison.json`` (the older, per-design tables) carry their own tolerances.
 """
@@ -11,6 +25,7 @@ The rows of ``comparison.json`` (the older, per-design tables) carry their own t
 from __future__ import annotations
 
 import contextlib
+import math
 import sys
 from collections.abc import Iterator
 from dataclasses import dataclass
@@ -22,8 +37,12 @@ class Tolerance:
 
     Attributes
     ----------
-    match, partial : float
-        The largest difference that is a match, and the largest that is a partial match.
+    match : float
+        The two programs' numerical precision: a difference of at most this is a match (route b).
+    partial : float
+        S, the scale: the largest difference that is a partial match, and a match at S / 100
+        (route a). For a quantity with a ``scale_rule`` it is only the fallback for a design
+        where the rule cannot be worked out.
     unit : str
         The unit of the difference, as the page shows it.
     reason : str
@@ -35,6 +54,9 @@ class Tolerance:
         The share of Zemax's own value that a difference may reach before it fails, if that is
         more than ``partial``: a row fails only beyond ``max(partial, fail_fraction * |Zemax|)``.
         The match threshold is unchanged. 0 for none.
+    scale_rule : str
+        "" for a fixed S (``partial``), else how S follows the design: ``"airy_radius"`` (0.61 λ / NA,
+        in mm) or ``"depth_of_focus"`` (λ / NA², in mm). Only for tolerances in mm.
     """
 
     match: float
@@ -43,11 +65,97 @@ class Tolerance:
     reason: str
     floor: float = 0.0
     fail_fraction: float = 0.0
+    scale_rule: str = ""
+
+
+@dataclass(frozen=True)
+class WorkingConditions:
+    """The beam a design is judged in, from Zemax's own numbers (evaluation #160).
+
+    Attributes
+    ----------
+    wavelength_um : float
+        The primary wavelength, in µm.
+    f_number : float
+        Zemax's working f-number (image space, real rays); the numerical aperture is
+        1 / (2 f-number), which includes the index of the image space.
+    """
+
+    wavelength_um: float
+    f_number: float
+
+    @property
+    def numerical_aperture(self) -> float:
+        """The image-space numerical aperture, 1 / (2 f-number)."""
+        return 1.0 / (2.0 * self.f_number)
+
+
+_conditions: WorkingConditions | None = None
+
+
+def usable_conditions(wavelength_um: object, f_number: object) -> WorkingConditions | None:
+    """The conditions for a wavelength (µm) and Zemax's f-number, or None if either is missing,
+    not a positive finite number (an afocal system has an infinite or zero f-number), beyond
+    f/0.5 (a numerical aperture of 1 is not a beam), or 10000 or more (Zemax's working f-number
+    of a collimated beam is 10000)."""
+    try:
+        wavelength, number = float(wavelength_um), abs(float(f_number))  # type: ignore[arg-type]
+    except (TypeError, ValueError):
+        return None
+    if not (math.isfinite(wavelength) and math.isfinite(number)) or wavelength <= 0:
+        return None
+    if number < 0.5 or number >= 1e4:
+        return None
+    return WorkingConditions(wavelength, number)
+
+
+@contextlib.contextmanager
+def working_conditions(conditions: WorkingConditions | None) -> Iterator[None]:
+    """Judge the rows built inside the ``with`` block in these conditions (None: the fallback S)."""
+    global _conditions
+    saved = _conditions
+    _conditions = conditions
+    try:
+        yield
+    finally:
+        _conditions = saved
+
+
+def scale_of(tolerance: Tolerance) -> float:
+    """S for a tolerance, in its unit: ``partial``, or the design's Airy radius or depth of focus
+    (mm) where the tolerance has a ``scale_rule`` and ``working_conditions`` are set."""
+    if not tolerance.scale_rule or _conditions is None:
+        return tolerance.partial
+    wavelength_mm = _conditions.wavelength_um * 1e-3
+    numerical_aperture = _conditions.numerical_aperture
+    if tolerance.scale_rule == "airy_radius":
+        return 0.61 * wavelength_mm / numerical_aperture
+    if tolerance.scale_rule == "depth_of_focus":
+        return wavelength_mm / numerical_aperture**2
+    raise ValueError(f"unknown scale rule {tolerance.scale_rule!r}")
+
+
+def match_limit(tolerance: Tolerance) -> float:
+    """The largest difference that is a Match: S / 100 (route a) or ``match`` (route b)."""
+    return max(tolerance.match, scale_of(tolerance) / 100)
+
+
+def partial_limit(tolerance: Tolerance) -> float:
+    """The largest difference that is a Partial: S, but never less than the Match limit (where a
+    design's S is below the numerical precision of its quantity there is no Partial)."""
+    return max(scale_of(tolerance), match_limit(tolerance))
 
 
 # ----------------------------------------------------------- the system itself ---
+# Evaluation #160: for the quantities of the system itself (read back, not computed: glass index,
+# surface positions, prescription, warnings) there is no physical yardstick, so today's limits are
+# both route (b) and S.
 GLASS_INDEX = Tolerance(
-    1e-6, 1e-4, "", "Catalogues give indices to about 6 decimals; 1e-4 moves a focus visibly."
+    1e-6,
+    1e-4,
+    "",
+    "Catalogues give indices to about 6 decimals; 1e-4 moves a focus visibly. S is that 1e-4: "
+    "no yardstick beyond it, so the limits are unchanged (evaluation #160).",
 )
 SURFACE_POSITION = Tolerance(
     1e-9, 1e-6, "mm", "The same numbers from the same file; anything above rounding is a mistake."
@@ -73,7 +181,10 @@ RAY_POSITION = Tolerance(
     1e-6,
     1e-3,
     "mm",
-    "The same rays through the same surfaces: 1 nm is rounding, 1 µm is still far below a pixel.",
+    "The same rays through the same surfaces: 1 nm is rounding. S is the Airy radius, "
+    "0.61 λ / NA of the design (Zemax's working f-number and the wavelength): a smaller shift of "
+    "a ray cannot be resolved (evaluation #160). 1 µm is the fallback for a beam with no NA.",
+    scale_rule="airy_radius",
 )
 # A footprint diagram's ray limits and largest radius (raycrafter #238), as a share of the largest
 # radius Zemax prints. Both programs find a limit from rays on a ring round the rim of the pupil, so
@@ -83,7 +194,8 @@ RAY_POSITION = Tolerance(
 # 1 - cos(3 deg) = 0.14 % of the radius, so that is the Partial limit. Zemax prints seven
 # significant figures (-6.521473E-03), so its rounding is far below the Match limit of 0.01 %: that
 # is where the two rings pick the same extreme ray (a beam whose extreme lies on an axis, where both
-# rings have a ray).
+# rings have a ray). S is that 0.15 %: it is the sampling of the ring, not a physical yardstick
+# (evaluation #160).
 FOOTPRINT_EXTENT = Tolerance(
     0.01,
     0.15,
@@ -97,14 +209,28 @@ FIELD_ANGLE = Tolerance(
     1e-3,
     "deg",
     "The beam angle a field given as an image height becomes; 1e-3 deg moves a 20 mm field by "
-    "less than 1 µm at f = 50 mm.",
+    "less than 1 µm at f = 50 mm. S is that 1e-3 deg: no yardstick beyond it (evaluation #160).",
 )
 RAY_DIRECTION = Tolerance(
-    1e-9, 1e-6, "", "Direction cosines of the same rays; anything above rounding is a mistake."
+    1e-9,
+    1e-6,
+    "",
+    "Direction cosines of the same rays; anything above rounding is a mistake. S is 1e-6: no "
+    "yardstick beyond rounding, limits unchanged (evaluation #160).",
 )
-RAY_SLOPE = Tolerance(1e-8, 1e-5, "", "Slopes (dx/dz, dy/dz) of the same rays.")
+RAY_SLOPE = Tolerance(
+    1e-8,
+    1e-5,
+    "",
+    "Slopes (dx/dz, dy/dz) of the same rays. S is 1e-5: no yardstick beyond rounding, limits "
+    "unchanged (evaluation #160).",
+)
 BLOCKED_RAYS = Tolerance(
-    0, 1, "%", "Every ray stopped by one tool and not the other is a real difference in apertures."
+    0,
+    1,
+    "%",
+    "Every ray stopped by one tool and not the other is a real difference in apertures. S is "
+    "1 % of the rays: no yardstick beyond that, limits unchanged (evaluation #160).",
 )
 PUPIL_SHARE_OUTSIDE_BOUNDS = Tolerance(
     0.5,
@@ -115,7 +241,8 @@ PUPIL_SHARE_OUTSIDE_BOUNDS = Tolerance(
     "within a ring step, which is the difference between 1 % (100 rings) and 15 % (10 rings). "
     "The difference is how far RayCrafter's share lies outside that range, so any value inside "
     "it is a match. 0.5 points is the sampling of RayCrafter's own share (600 rays); 2 is a "
-    "share that Zemax's grid does not allow (evaluation #59).",
+    "share that Zemax's grid does not allow (evaluation #59). S is that 2 points: a sampling "
+    "limit, not a physical yardstick, limits unchanged (evaluation #160).",
 )
 
 # ------------------------------------------------------------- spots and focus ---
@@ -126,19 +253,31 @@ PUPIL_SHARE_OUTSIDE_BOUNDS = Tolerance(
 # is in mm, the unit the spot rows compare in (``rows.spot_row``).
 RMS_SPOT = Tolerance(
     0.1,
-    2,
+    10,
     "%",
-    "Pupil sampling alone moves an RMS spot by about 0.1%; 2% is visible on a plot. A difference "
-    "under 15 nm is a match whatever the percentage: of two spots that small, a percentage says "
-    "nothing (evaluation #65).",
+    "Pupil sampling alone moves an RMS spot by about 0.1%. S is 10 % of the spot: about where an "
+    "image looks different (evaluation #160; it was 2 %). A difference under 15 nm is a match "
+    "whatever the percentage: of two spots that small, a percentage says nothing (evaluation #65).",
     floor=1.5e-5,
 )
 RMS_SPOT_THROUGH_FOCUS = Tolerance(
-    0.1, 2, "% of the largest", "As RMS_SPOT, relative to the largest spot so that focus counts."
+    0.1, 10, "% of the largest", "As RMS_SPOT, relative to the largest spot so that focus counts."
 )
-BEST_FOCUS = Tolerance(1e-4, 1e-3, "mm", "0.1 µm is within the focus steps Zemax is asked for.")
+BEST_FOCUS = Tolerance(
+    1e-4,
+    1e-3,
+    "mm",
+    "0.1 µm is within the focus steps Zemax is asked for. S is the depth of focus, λ / NA² of the "
+    "design (Zemax's working f-number and the wavelength): a smaller shift of focus cannot be "
+    "seen (evaluation #160). 1 µm is the fallback for a beam with no NA.",
+    scale_rule="depth_of_focus",
+)
 FIRST_ORDER = Tolerance(
-    1e-4, 0.1, "%", "Paraxial quantities have no sampling error; only rounding should differ."
+    1e-4,
+    1,
+    "%",
+    "Paraxial quantities have no sampling error; only rounding should differ. S is 1 %: no build "
+    "choice turns on less (evaluation #160; it was 0.1 %).",
 )
 # Evaluation (Rob's decision, 2026-12-03): the f-number is a gross statistic of a system, and a
 # difference in its second decimal place is acceptable as Partial. Every design, both tools. The
@@ -148,22 +287,28 @@ F_NUMBER_ABSOLUTE_PARTIAL = 0.01
 
 CUT_BEAM_SIZE = Tolerance(
     1,
-    2,
+    10,
     "%",
-    "Different rays in a small opening: Zemax's 10 rings through it give its size to 0.5%; 2% is "
-    "visible on a plot.",
+    "Different rays in a small opening: Zemax's 10 rings through it give its size to 0.5%. S is "
+    "10 % of the size, as for an RMS spot: about where an image looks different (evaluation #160; "
+    "it was 2 %).",
 )
 COLLIMATED_DIVERGENCE = Tolerance(
     1,
     50,
     "µrad",
     "Ideal lenses at the confocal gap leave no divergence; 1 µrad is rounding, and 50 µrad is a "
-    "gap wrong by about 0.1 mm here.",
+    "gap wrong by about 0.1 mm here. S is that 50 µrad: no yardstick beyond it, limits unchanged "
+    "(evaluation #160).",
 )
 
 # ----------------------------------------------------------- wavefront and PSF ---
 WAVES = Tolerance(
-    1e-3, 1e-2, "waves", "λ/1000 is rounding; λ/100 is well below the λ/14 of a diffraction limit."
+    1e-3,
+    1e-2,
+    "waves",
+    "λ/1000 is rounding. S is λ/100, as for the RMS wavefront, well below the λ/14 of a "
+    "diffraction limit (evaluation #160).",
 )
 # Evaluation #74 (Rob's decision, 2026-12-03): the flat 0.01 waves failed wavefronts of tens of
 # waves on differences of about 1 % (100mm_TL_biconvex: 0.21 waves of 23; asphere_Edmund67248_
@@ -175,13 +320,26 @@ RMS_WAVEFRONT = Tolerance(
     1e-3,
     1e-2,
     "waves",
-    "λ/1000 is rounding. A row fails only beyond the larger of λ/100 and 1 % of Zemax's value: "
+    "λ/1000 is rounding. S is 0.01 waves, which moves the Strehl ratio by about 0.04 near the "
+    "diffraction limit (evaluation #160), or 1 % of Zemax's value where that is larger: "
     "wavefronts of tens of waves are sensitive to sampling and give no diffraction image "
     "(evaluation #74).",
     fail_fraction=0.01,
 )
-STREHL = Tolerance(5e-3, 2e-2, "", "Zemax's Huygens PSF prints the Strehl ratio to 3 decimals.")
-MTF = Tolerance(5e-3, 2e-2, "", "MTF curves are read off sampled grids; 0.02 is visible on a plot.")
+STREHL = Tolerance(
+    5e-3,
+    5e-2,
+    "",
+    "Zemax's Huygens PSF prints the Strehl ratio to 3 decimals. S is 0.05, about what a lab "
+    "measurement can tell apart (evaluation #160; it was 0.02).",
+)
+MTF = Tolerance(
+    5e-3,
+    3e-2,
+    "",
+    "MTF curves are read off sampled grids. S is 0.03: a good MTF bench is accurate to about "
+    "±0.02 (evaluation #160; it was 0.02).",
+)
 # The phase RayCrafter gives each ray against Zemax's OPD of the same ray (the ideal-lens probe,
 # raycrafter #217). Tangential fans are path-independent through an ideal lens, so what is left is
 # the polynomial RayCrafter fits to the arriving slopes (raycrafter #233): 1e-5 waves where the
@@ -199,14 +357,22 @@ OPD_PER_RAY_TANGENTIAL = Tolerance(
     "A fan in the plane of the field is path-independent through an ideal lens, so what is left "
     "is RayCrafter's polynomial fit of the arriving slopes (raycrafter #233): up to 3e-4 waves "
     "for 18 waves of spherical aberration at the probe's 10 deg, under lambda/1000, the rounding "
-    "level used for the RMS wavefront. The path itself is tested by the sagittal and all-ray rows.",
+    "level used for the RMS wavefront. The path itself is tested by the sagittal and all-ray rows. "
+    "S is 0.02 waves, the limit of the per-ray rows (a peak, not an RMS, so no tighter yardstick), "
+    "or 1 % of Zemax's own RMS OPD where that is larger, as for the RMS wavefront (evaluation "
+    "#160).",
+    fail_fraction=0.01,
 )
 OPD_PER_RAY = Tolerance(
     5e-3,
     2e-2,
     "waves",
     "The per-ray phase of the sagittal fan and of all rays, where the path through an ideal lens "
-    "matters: 0.02 waves is what SMOD4.5 leaves at 10 deg (raycrafter #217).",
+    "matters: 0.02 waves is what SMOD4.5 leaves at 10 deg (raycrafter #217). S is that 0.02 "
+    "(a peak, not an RMS, so no tighter yardstick), or 1 % of Zemax's own RMS OPD where that is "
+    "larger, as for the RMS wavefront: an OPD of tens of waves gives no diffraction image "
+    "(evaluation #160).",
+    fail_fraction=0.01,
 )
 # Zemax's FFT MTF takes the pupil index as linear in the direction cosine (evaluation #86). Where
 # its own rays say that is not so (residual above this), the FFT MTF is itself an approximation,
@@ -223,7 +389,7 @@ PUPIL_MAPPING_UNEVEN = 0.005
 # A correct RayCrafter therefore lies between the two Zemax curves, and where they are far apart
 # no Zemax curve is a reference. The row is "not comparable" (shown with all three curves and the
 # numbers, not scored) at a field where BOTH of these hold, RayCrafter lies between the two
-# Zemax curves (within MTF.partial of the band they span: outside it is scored as any difference),
+# Zemax curves (within MTF_BAND_MARGIN of the band they span: outside it is scored as any difference),
 # and the field's Strehl ratio does not fail (``diffraction_rows.strehl_fails``: the band can be
 # 0.15 wide, so a wavefront error could leave RayCrafter's MTF inside it; the Strehl ratio sees it):
 #  * MTF_METHODS_APART: Zemax's two MTFs differ by more than twice the MTF fail limit. A
@@ -239,7 +405,10 @@ PUPIL_MAPPING_UNEVEN = 0.005
 #    exp(0.04 / 0.145) = 1.32; below 1.3 the weighting cannot be what separates the methods, and
 #    the difference is RayCrafter's or another effect of Zemax's (the aspheres at 1 deg: spread
 #    1.2, methods 0.04 to 0.11 apart, weighting explains about half), so those rows are scored.
-MTF_METHODS_APART = 2 * MTF.partial
+# Evaluation #160 made MTF.partial the scale S (0.03, was 0.02); the rule that leaves a field "not
+# comparable" keeps its old numbers, so that no field moves in or out of it.
+MTF_BAND_MARGIN = 0.02
+MTF_METHODS_APART = 2 * MTF_BAND_MARGIN
 PUPIL_DENSITY_SPREAD = 1.3
 # Strehl ratio: where Zemax's reported exit pupil position is positive, its Huygens PSF is read as
 # summed over the reference sphere of the opposite sign (evaluation #84) if RayCrafter's PSF with
@@ -254,17 +423,34 @@ MTF_CUTOFF = Tolerance(
     "Zemax's curve fades into its tail, so its cutoff, interpolated to where the curve reaches "
     "nothing between two samples, is good to about 1 % (a frequency step is 0.5 %). A cutoff that "
     "is of the whole cone, not of the light a rim lets through, is out by tens of percent "
-    "(raycrafter #142).",
+    "(raycrafter #142). S is that 5 %: no yardstick beyond the cutoff's own precision, limits "
+    "unchanged (evaluation #160).",
 )
 
 # -------------------------------------------------------- distortion and field ---
 DISTORTION = Tolerance(
-    5e-3, 5e-2, "percentage points", "Zemax prints distortion to about 4 significant figures."
+    5e-3,
+    5e-2,
+    "percentage points",
+    "Zemax prints distortion to about 4 significant figures. S is 0.05 points: no yardstick "
+    "beyond that, limits unchanged (evaluation #160).",
 )
 FIELD_CURVATURE = Tolerance(
-    1e-2, 0.1, "mm", "Each tool finds the focus of a fan its own way; 10 µm is within that."
+    1e-2,
+    0.1,
+    "mm",
+    "Each tool finds the focus of a fan its own way; 10 µm is within that. S is the depth of "
+    "focus, λ / NA² of the design, as for the best focus (evaluation #160); 0.1 mm is the "
+    "fallback for a beam with no NA.",
+    scale_rule="depth_of_focus",
 )
-SEIDEL = Tolerance(1e-6, 1e-5, "mm", "Zemax prints Seidel coefficients to six decimals.")
+SEIDEL = Tolerance(
+    1e-6,
+    1e-5,
+    "mm",
+    "Zemax prints Seidel coefficients to six decimals. S is 1e-5: no yardstick beyond printed "
+    "precision, limits unchanged (evaluation #160).",
+)
 # Zemax writes infinity as a large number (an exit pupil of a telecentric system: diameter 3e9,
 # position 1e10 mm); beyond this, and infinite in the tool, the two agree.
 ZEMAX_INFINITY = 1e8
@@ -284,13 +470,18 @@ ZEMAX_SELF_AGREEMENT = 0.1
 # 10 % or 0.01 waves (the M1 tolerances). The rows of a black-box page (``pages/blackbox_page.py``)
 # use these in place of the shared ones while they are built (``overridden``); the other
 # quantities keep the shared limits. Reviewed with the pull request that added them.
+# Evaluation #160: the surrogate is judged on the same scale S as the other columns (the Airy
+# radius for ray positions, 10 % for the spot); its #33 limits are its route (b), and where its
+# own Partial limit is wider than the shared S (waves) that stays its S, so no Partial gets worse.
 SURROGATE = {
     "RAY_POSITION": Tolerance(
         1e-4,
         1e-3,
         "mm",
-        "Evaluation #33: a surrogate must place rays within 0.1 µm of Zemax's; 1 µm is still "
-        "below a pixel.",
+        "Evaluation #33: a surrogate must place rays within 0.1 µm of Zemax's. S is the Airy "
+        "radius of the design, as for the other columns (evaluation #160); 1 µm is the "
+        "fallback for a beam with no NA.",
+        scale_rule="airy_radius",
     ),
     "RAY_DIRECTION": Tolerance(
         1e-6,
@@ -324,9 +515,10 @@ SURROGATE = {
     ),
     "RMS_SPOT": Tolerance(
         0.1,
-        2,
+        10,
         "%",
-        "As the shared RMS spot limit, with a floor of 0.1 µm, the ray limit of evaluation #33.",
+        "As the shared RMS spot limit (S 10 %), with a floor of 0.1 µm, the ray limit of "
+        "evaluation #33.",
         floor=1e-4,
     ),
 }

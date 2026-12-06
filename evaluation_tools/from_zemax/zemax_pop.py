@@ -1,0 +1,251 @@
+"""Zemax's Physical Optics Propagation (POP) of a design, the tie-breaker for "Zemax unsure"
+(evaluation #160).
+
+Where Zemax's FFT MTF and Huygens MTF differ from each other by more than the scale S (SMOD4.5,
+fold_SMOD45, asphere_ACL2520U at 1 deg), neither can referee RayCrafter. POP propagates the wave
+itself from the entrance pupil to the image, with diffraction at every surface, so it relies on
+neither shortcut. This step stores its irradiance at the image, one file for each field the design
+asks for; the PSF and MTF are worked out from it (``pop_mtf.py``). Nothing is scored against it
+yet: the page shows it beside Zemax's other two numbers where it exists.
+
+Opt-in, in a design's ``zemax_analyses.json``::
+
+    "pop": {"fields": [1, 2], "sampling": 1024, "reason": "..."}
+
+``fields`` are the field numbers of the Zemax file (the same numbers as ``fields.csv``);
+``sampling`` is the number of points across the beam array (a size OpticStudio offers: 32 to
+16384), default 1024.
+
+Sources, as this could not be tried against OpticStudio when it was written:
+
+* ZOSPy 2.2.0, ``zospy/analyses/physicaloptics/physical_optics_propagation.py``
+  (https://zospy.readthedocs.io), whose settings and ZOS-API property names are used here
+  (``PhysicalOpticsPropagation``, ``create_beam_parameter_dict``): start surface "Ent. Pupil",
+  end surface "Image", beam type, sampling, ``auto_calculate_beam_sampling``, data type Irradiance.
+* The OpticStudio help, "Physical Optics Propagation (POP)", and ZOS-API's
+  ``AnalysisIDM.PhysicalOpticsPropagation``.
+
+So that a run on the Zemax PC teaches us what is there, every setting that could differ between
+OpticStudio versions is logged (the beam types this version has, the parameters of the chosen
+beam type with their defaults), written to ``pop/pop_run.json``, and a step that fails is recorded
+there and in ``run.json`` without stopping the others. ``pop_run.json`` is written last, so that a
+run that stopped leaves no half-written record.
+"""
+
+from __future__ import annotations
+
+import logging
+from pathlib import Path
+from typing import Any
+
+from evaluation_tools.from_zemax.zemax_windows import plain
+
+LOG = logging.getLogger("make_zemax_reference")
+
+POP_FOLDER = "pop"
+DEFAULT_SAMPLING = 1024
+# OpticStudio's beam type for a uniformly lit pupil. The names tried, in order: the ZOS-API
+# enumeration POPBeamTypes may spell it differently between versions.
+UNIFORM_BEAM_NAMES = ("TopHat", "Tophat", "Top_Hat")
+# Words in a beam parameter's name that make it the half-size of a top-hat beam in x or in y.
+# OpticStudio names a Top Hat's half-widths "Waist X" and "Waist Y" (its sample files define "a
+# uniform beam with a waist size of 0.1 mm using the Top Hat beam type"); the others are fallbacks.
+SIZE_WORDS = ("waist", "size", "radius", "half", "semi")
+
+
+def pop_plan(settings: dict[str, Any]) -> dict[str, Any]:
+    """The design's ``pop`` settings, checked (SystemExit with the reason if they are not usable).
+
+    Raises
+    ------
+    SystemExit
+        If ``fields`` is missing, empty or not a list of positive integers.
+    """
+    plan = settings["pop"]
+    fields = plan.get("fields")
+    if not (
+        isinstance(fields, list)
+        and fields
+        and all(isinstance(number, int) and number >= 1 for number in fields)
+    ):
+        raise SystemExit("pop: 'fields' must be a list of field numbers (1 or more).")
+    sampling = plan.get("sampling", DEFAULT_SAMPLING)
+    if not (isinstance(sampling, int) and sampling >= 32):
+        raise SystemExit("pop: 'sampling' must be an integer of at least 32.")
+    return {"fields": fields, "sampling": sampling}
+
+
+def member_names(enumeration: Any) -> list[str]:
+    """The public names in a .NET enumeration (or any object), for the log."""
+    return sorted(name for name in dir(enumeration) if not name.startswith("_"))
+
+
+def uniform_beam_type(run: Any) -> tuple[Any, list[str]]:
+    """OpticStudio's top-hat beam type from ``POPBeamTypes``, and every name that enumeration has.
+
+    Raises
+    ------
+    AttributeError
+        If none of ``UNIFORM_BEAM_NAMES`` is a member (the log has the names there are).
+    """
+    beam_types = run.zos.ZOSAPI.Analysis.PhysicalOptics.POPBeamTypes
+    names = member_names(beam_types)
+    for name in UNIFORM_BEAM_NAMES:
+        if hasattr(beam_types, name):
+            return getattr(beam_types, name), names
+    raise AttributeError(f"POPBeamTypes has none of {UNIFORM_BEAM_NAMES}; it has {names}")
+
+
+def size_parameters(names: list[str]) -> dict[str, str]:
+    """Which beam parameters are the half-sizes of the beam: ``{"x": name, "y": name}``.
+
+    A parameter counts if its name (lower case) holds one of ``SIZE_WORDS`` and ends in or holds
+    " x" / " y". An empty result says the names were not recognised: the caller records a failure
+    and the names, so the settings can be corrected.
+    """
+    found: dict[str, str] = {}
+    for name in names:
+        lower = name.lower()
+        if not any(word in lower for word in SIZE_WORDS):
+            continue
+        for axis in ("x", "y"):
+            if lower.endswith(f" {axis}") or lower.endswith(f"_{axis}") or lower.endswith(axis):
+                found.setdefault(axis, name)
+    return found
+
+
+def beam_parameters_of(settings: Any) -> dict[str, float]:
+    """The names and values of the current beam type's parameters, as OpticStudio lists them."""
+    return {
+        settings.GetParameterName(index): plain(float(settings.GetParameterValue(index)))
+        for index in range(settings.NumberOfParameters)
+    }
+
+
+def run_pop_field(
+    run: Any, field: int, plan: dict[str, Any], semi_diameter_mm: float, record: dict[str, Any]
+) -> None:
+    """One field: a uniform beam as wide as the entrance pupil, from the entrance pupil to the
+    image, its irradiance saved as ``pop/field_<n>_irradiance.csv``.
+
+    ``record`` collects what the log should hold (``available``: the beam types and parameters).
+    """
+    uniform, record["beam_types"] = uniform_beam_type(run)
+    analysis = run.oss.Analyses.New_Analysis_SettingsFirst(
+        run.zos.ZOSAPI.Analysis.AnalysisIDM.PhysicalOpticsPropagation
+    )
+    try:
+        settings = analysis.GetSettings()
+        record["available_settings"] = member_names(settings)
+        settings.StartSurface.SetSurfaceNumber(0)  # the entrance pupil, as ZOSPy's "Ent. Pupil"
+        settings.EndSurface.UseImageSurface()
+        settings.Wavelength.SetWavelengthNumber(run.wavelength)
+        settings.Field.SetFieldNumber(field)
+        settings.BeamType = uniform
+        record["beam_parameters_default"] = beam_parameters_of(settings)
+        names = list(record["beam_parameters_default"])
+        sizes = size_parameters(names)
+        if len(sizes) < 2:
+            raise RuntimeError(
+                f"cannot tell which beam parameters are the half-sizes among {names}: set "
+                "SIZE_WORDS in zemax_pop.py, and run again with --only pop"
+            )
+        for axis, name in sizes.items():
+            settings.SetParameterValue(names.index(name), semi_diameter_mm)
+        record["beam_parameters_set"] = beam_parameters_of(settings)
+        sampling = getattr(
+            run.zos.ZOSAPI.Analysis.SampleSizes, f"S_{plan['sampling']}x{plan['sampling']}"
+        )
+        settings.XSampling = sampling
+        settings.YSampling = sampling
+        settings.UsePeakIrradiance = True
+        settings.PeakIrradiance = 1.0
+        settings.DataType = run.zos.ZOSAPI.Analysis.PhysicalOptics.POPDataTypes.Irradiance
+        settings.AutoCalculateBeamSampling()  # sets the array width from the beam and the system
+        record["array_width_mm"] = [plain(float(settings.XWidth)), plain(float(settings.YWidth))]
+        analysis.ApplyAndWaitForCompletion()
+        results = analysis.GetResults()
+        for index in range(results.NumberOfMessages):
+            run.warn(f"pop field {field}: Zemax says {results.GetMessageAt(index).Text!r}")
+        write_irradiance(run, f"{POP_FOLDER}/field_{field}_irradiance.csv", results, field)
+    finally:
+        analysis.Close()
+
+
+def write_irradiance(run: Any, relative: str, results: Any, field: int) -> None:
+    """Write the first data grid of a POP result: ``# key: value`` lines (pixel size in mm, size,
+    wavelength, field), then one line per row of the grid, full precision.
+
+    Raises
+    ------
+    RuntimeError
+        If the result has no data grid.
+    """
+    import numpy as np
+
+    if results.NumberOfDataGrids == 0:
+        raise RuntimeError("the POP result has no data grid")
+    grid = results.GetDataGrid(0)
+    values = np.array(grid.Values, dtype=float)
+    header = {
+        "description": grid.Description,
+        "value_label": grid.ValueLabel,
+        "field": field,
+        "wavelength_number": run.wavelength,
+        "dx_mm": grid.Dx,
+        "dy_mm": grid.Dy,
+        "min_x_mm": grid.MinX,
+        "min_y_mm": grid.MinY,
+        "nx": grid.Nx,
+        "ny": grid.Ny,
+    }
+    with run.path(relative).open("w", newline="\n", encoding="utf-8") as stream:
+        for key, value in header.items():
+            stream.write(f"# {key}: {value}\n")
+        for row in values:
+            stream.write(",".join(f"{value:.12g}" for value in row) + "\n")
+
+
+def do_pop(run: Any, plan: dict[str, Any]) -> None:
+    """POP of every field in ``plan``, on the design Zemax has loaded; each field is its own step
+    (a failure is recorded in ``run.failed`` and in ``pop/pop_run.json``, and the others go on).
+
+    The semi-diameter of the beam is the entrance pupil's (Zemax's EPDI operand, half of it, as
+    ``zemax_rays`` reads it), so the beam fills the pupil uniformly, as the PSF and MTF of the
+    other analyses assume. If even that cannot be read, the failure is recorded and
+    ``pop_run.json`` is still written.
+    """
+    LOG.info("==== pop")
+    diameter_mm = run.attempt("pop entrance pupil diameter", lambda: run.operand("EPDI"))
+    semi_diameter_mm = diameter_mm / 2 if diameter_mm else None
+    record: dict[str, Any] = {
+        "fields": plan["fields"],
+        "sampling": plan["sampling"],
+        "semi_diameter_mm": semi_diameter_mm,
+        "wavelength_number": run.wavelength,
+        "per_field": {},
+        "failed": [],
+    }
+    if semi_diameter_mm is None:
+        record["failed"].append("pop entrance pupil diameter")
+        run.write_json(f"{POP_FOLDER}/pop_run.json", record)
+        return
+    for field in plan["fields"]:
+        entry: dict[str, Any] = {}
+        record["per_field"][str(field)] = entry
+        step = f"pop field {field}"
+        before = len(run.failed)
+        run.attempt(
+            step,
+            lambda field=field, entry=entry: run_pop_field(
+                run, field, plan, semi_diameter_mm, entry
+            ),
+        )
+        if len(run.failed) > before:
+            record["failed"].append(step)
+    run.write_json(f"{POP_FOLDER}/pop_run.json", record)
+
+
+def pop_folder(design_dir: Path, output_folder: str = "Zemax_reference_output") -> Path:
+    """Where a design's POP files are."""
+    return design_dir / output_folder / POP_FOLDER

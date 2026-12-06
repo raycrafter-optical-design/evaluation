@@ -28,6 +28,9 @@ PARAXIAL_OPD_MODE_0 = "as_exported_paraxial_opd_mode_0"
 # system with the analyses taken at a dummy surface (``zemax_evaluation_plane.py``).
 EVALUATION_PLANE = "as_exported_evaluation_plane"
 EVALUATION_PLANE_WHOLE = "as_exported_evaluation_plane_whole_design"
+# Zemax's Physical Optics Propagation of the pupil to the image, the tie-breaker where Zemax's own
+# two MTF methods disagree (``zemax_pop.py``, evaluation #160). Opt-in: ``"pop"`` in the settings.
+POP = "pop"
 RAY_AIMING = "own_fields_ray_aiming_"  # followed by the setting: off, paraxial or real
 RAY_AIMING_SETTINGS = ("off", "paraxial", "real")  # Zemax's RayAimingMethod, in lower case
 PRIMARY = 1  # wavelength number, unless the settings name another; see ``wavelength_number``
@@ -144,7 +147,14 @@ def pending_reason(design_dir: Path) -> str | None:
     used = json.loads(run_path.read_text(encoding="utf-8")).get("settings")
     if used is None:
         return None
-    changed = settings_changed(json.loads(settings_path.read_text(encoding="utf-8")), used)
+    # POP is added to a run that exists by ``make_zemax_reference.py --only pop``, which writes only
+    # ``pop/``: asking for it does not make the run pending.
+    current = {
+        key: value
+        for key, value in json.loads(settings_path.read_text(encoding="utf-8")).items()
+        if key != POP
+    }
+    changed = settings_changed(current, {key: v for key, v in used.items() if key != POP})
     return "settings changed since the run: " + "; ".join(changed) if changed else None
 
 
@@ -231,6 +241,8 @@ def planned_systems(settings: dict[str, Any]) -> list[str]:
     ):
         if settings.get("as_exported", {}).get(key):
             names.append(name)
+    if POP in settings:
+        names.append(POP)
     plane = settings.get("evaluation_plane")
     if plane:
         if "as_exported" not in settings:
@@ -542,6 +554,15 @@ def list_plan(design_dir: Path, settings: dict[str, Any]) -> None:
             continue
         if name == QUICK_FOCUS:
             print("    Quick Focus (spot size radial, centroid): thickness, first-order numbers")
+            continue
+        if name == POP:
+            pop = settings[POP]
+            print(
+                f"    Physical Optics Propagation of a uniform beam from the entrance pupil to the "
+                f"image, fields {', '.join(str(n) for n in pop['fields'])}, "
+                f"{pop.get('sampling', 1024)} points across: pop/field_<n>_irradiance.csv "
+                "(or alone, on a design already run: --only pop)"
+            )
             continue
         if name in (EVALUATION_PLANE, EVALUATION_PLANE_WHOLE):
             print_evaluation_plane_plan(name, settings)

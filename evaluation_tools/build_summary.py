@@ -21,6 +21,7 @@ from __future__ import annotations
 import sys
 from pathlib import Path
 
+from evaluation_tools import drift
 from evaluation_tools.designs import (
     BLACKBOX,
     FROM_RAYCRAFTER,
@@ -95,7 +96,8 @@ def main(root: Path = REPO_ROOT) -> None:
         The repository root.
     """
     entries = build_entries(root)
-    build_landing(entries, root)
+    build_landing(entries, root)  # reads the previous snapshot before it is replaced below
+    print("wrote", drift.write_snapshot(entries, root))
     print("wrote", root / "index.html")
     for path in [
         *build_section_pages(entries, root),

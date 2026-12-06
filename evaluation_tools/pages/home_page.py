@@ -11,6 +11,7 @@ from __future__ import annotations
 from datetime import date
 from pathlib import Path
 
+from evaluation_tools import drift
 from evaluation_tools.pages import failures_page, section_pages, site_frame
 from evaluation_tools.pages.output import write_page
 from evaluation_tools.raycrafter_label import raycrafter_label
@@ -32,6 +33,42 @@ def intro_html(pinned: dict[str, str]) -> str:
     return (
         f"{INTRO_START}Pinned: {raycrafter_label(pinned)}; each page names the RayCrafter "
         f"its results came from. {INTRO_END}"
+    )
+
+
+LEGEND = (
+    '<section id="legend">\n  <h2>What the verdicts mean</h2>\n'
+    "  <p>Each quantity has a scale <b>S</b>, the smallest difference that matters. A row is "
+    "<b>Match</b> within S/100, within numerical precision, or where a verified Zemax shortcut "
+    "explains it (tagged <i>Zemax shortcut</i>); <b>Partial</b> within S; "
+    "<b>Fail</b> beyond. Where Zemax's own two methods differ by more than S the row is "
+    "<b>Zemax unsure</b>, counted apart. <i>Can be improved</i> tags rows beyond precision "
+    "that are not a Zemax shortcut.</p>\n"
+    '  <details class="more"><summary>More detail</summary>S is the depth of focus '
+    "(wavelength / NA squared) for focus and axial positions, the Airy radius (0.61 wavelength / "
+    "NA) for ray positions, 10 % for an RMS spot, 1 % for focal length and f-number, 0.01 waves "
+    "(or 1 % of Zemax's value where larger) for RMS wavefront, 0.05 for the Strehl ratio and "
+    "0.03 for the MTF. The NA and the wavelength are Zemax's own. Every other quantity keeps "
+    "its earlier limit as both precision and S. One scale serves RayCrafter, Optiland and the "
+    "surrogates (evaluation #160). Each limit and its reason is in "
+    "<code>evaluation_tools/pages/tolerances.py</code>.</details>\n"
+    "</section>"
+)
+
+
+def drift_html(entries: list[dict], root: Path) -> str:
+    """One line: how many rows' differences grew more than twice since the previous RayCrafter
+    pin (``drift.py``), linked to the scoreboard command that lists them; "" before there is an
+    earlier stored result."""
+    found, compared = drift.drifted(entries, root)
+    if not compared:
+        return ""
+    if not found:
+        return "  <p>Drift guard: no row's difference grew more than twice since the previous pin.</p>\n"
+    return (
+        f"  <p><b>Drift guard: {len(found)} rows</b> grew by more than twice since the previous "
+        "pin, even if still a Match. List them with <code>uv run python -m "
+        "evaluation_tools.drift</code>.</p>\n"
     )
 
 
@@ -71,7 +108,8 @@ def build_landing(entries: list[dict], root: Path) -> None:
         f'<section id="kinds">\n  <div class="tiles">{tiles}</div>\n'
         "  <p>Each page gives the verdict first (match, partial or fail, from stated tolerances), "
         'then the evidence. <a href="upstream/index.html">Upstream issues found</a> lists what we '
-        "found in Optiland and where each report stands.</p>\n</section>\n\n" + progress_html()
+        "found in Optiland and where each report stands.</p>\n"
+        f"{drift_html(entries, root)}</section>\n\n{LEGEND}\n\n" + progress_html()
     )
     page = site_frame.render_page(
         key="home",

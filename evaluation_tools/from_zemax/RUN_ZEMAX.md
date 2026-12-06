@@ -62,6 +62,25 @@ over the `.zmx` in OpticStudio.
 A **warning** starting `as_exported:` means that Zemax read the file differently from what the design
 says (aperture, fields, wavelength, afocal image space). That is a result: keep it.
 
+## Physical Optics Propagation, the tie-breaker (evaluation #160)
+
+Zemax's FFT and Huygens MTFs differ by more than S for three designs, so their MTF rows are
+"Zemax unsure". Zemax's Physical Optics Propagation uses neither shortcut, so it may tell which
+one RayCrafter should be near. The step is opt-in (a `"pop"` block in each design's
+`zemax_analyses.json`: fields, sampling). The designs must already have been run (it adds a
+`pop/` folder to their `Zemax_reference_output/` and changes nothing else):
+
+```
+uv run make_zemax_reference.py SMOD4.5 fold_SMOD45 asphere_ACL2520U --only pop --list   # what it will do
+uv run make_zemax_reference.py SMOD4.5 fold_SMOD45 asphere_ACL2520U --only pop
+```
+
+It was written from the ZOS-API and ZOSPy documentation without Zemax at hand. It logs the POP
+settings the installed OpticStudio offers, and any step that fails is recorded in
+`pop/pop_run.json`, with the traceback in `pop/pop_run.log` (the others still run). Both are in
+the repository folder, so Dropbox brings them back. The result is
+shown on the design's page and not scored.
+
 ## Black-box lenses
 
 The same command (`uv run make_zemax_reference.py SL50-2P2`). The vendor's archive (`.zar`) is

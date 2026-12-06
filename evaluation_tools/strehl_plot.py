@@ -86,9 +86,9 @@ def draw_strehl_spread(fields: list[tuple[float, dict]], unit: str, title: str, 
         axes.plot(*zip(*ours), **RAYCRAFTER_MARKS | {"ms": 6}, label="RayCrafter")
     spread = max((high - low for low, high in zip(lowest, highest)), default=0.0)
     verdict = (
-        f"more than the fail limit ({STREHL.partial:g})"
+        f"more than the scale S ({STREHL.partial:g})"
         if spread > STREHL.partial
-        else f"within the fail limit ({STREHL.partial:g})"
+        else f"within the scale S ({STREHL.partial:g})"
     )
     axes.text(
         0.98,
@@ -119,7 +119,7 @@ def strehl_spread_figure(
     fields: list[tuple[float, dict]], unit: str, title: str, output: Path
 ) -> dict[str, str]:
     """Draw ``figs/strehl_zemax_spread.png`` if Zemax's own Strehl numbers differ at some field by
-    more than the fail limit (``tolerances.STREHL.partial``); else draw nothing.
+    more than the scale S (``tolerances.STREHL.partial``); else draw nothing.
 
     Parameters
     ----------

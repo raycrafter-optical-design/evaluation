@@ -66,10 +66,11 @@ def section_entries(entries: list[dict], kind: str) -> list[dict]:
 
 
 def sum_counts(entries: list[dict], key: str) -> dict[str, int]:
-    """The match, partial and fail rows summed over the entries that have ``key`` counts."""
+    """The match, partial, fail, Zemax unsure and can-be-improved rows summed over the entries
+    that have ``key`` counts (``comparison.tally_counts``)."""
     return {
-        status: sum(entry[key][status] for entry in entries if key in entry)
-        for status in ("match", "partial", "fail")
+        status: sum(entry[key].get(status, 0) for entry in entries if key in entry)
+        for status in ("match", "partial", "fail", "unsure", "improvable")
     }
 
 

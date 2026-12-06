@@ -5,9 +5,14 @@ real cosines. Where Zemax's own rays depart from a linear mapping, the RayCrafte
 difference follows that departure (r = 0.98 over 58 fields), and forcing RayCrafter onto a
 least-squares plane of (L, M) on (px, py) brings most of these rows within the match limit.
 
-Rob's decision (2026-12-06): RayCrafter, the verdicts and the thresholds do not change. These rows
-stay Partial; this module only adds a highlighted note to them, which ``failure_causes`` reads as
-the cause "Zemax's FFT MTF: linear pupil mapping".
+Rob's decision (2026-12-06, evaluation #160): a row whose difference is fully explained by a
+verified Zemax approximation is a Match, route (c) of the verdicts. Verified means that forcing
+RayCrafter onto the shortcut brings the design's largest difference within the match limit
+(``FORCED_MAPPING``, kind "closed"). Such a row is tagged "Zemax shortcut" so that it stays visible,
+and is not flagged "can be improved". A design whose forced difference is still above the limit
+(kind "rim" or "null") keeps its Partial and a note that says what the shortcut explains.
+RayCrafter is unchanged: it keeps the real cosines, as the more exact of the two. ``failure_causes``
+reads the note's phrase as the cause "Zemax's FFT MTF: linear pupil mapping".
 
 What is read from the data: the departure from a linear mapping (``pupil_mapping_residual``) and
 the difference, at each field. What is quoted from evaluation #141 (a scratch run that is not kept
@@ -21,14 +26,16 @@ from evaluation_tools.pages import tolerances
 from evaluation_tools.pages.rows import DETAIL_MARK, join_notes
 
 ISSUE_URL = "https://github.com/raycrafter-optical-design/evaluation/issues/141"
-FLAG = "Zemax's FFT approximation, not a pass"
+FLAG = "Zemax shortcut"
 # The phrase ``failure_causes`` looks for.
 CAUSE_PHRASE = "linear pupil mapping"
 
 # Design -> (largest difference before, after; what remains). Evaluation #141, section C.
-# "closed": the test brings every field within the match limit; "rim": a rim cuts the pupil, so it
-# is much smaller but still Partial; "null": the field with the largest difference is a sampling
-# artefact at an MTF null, the others are as the test says (before, after at the other fields).
+# "closed": the test brings every field within the match limit (``tolerances.MTF.match``), so the
+# difference is fully explained, route (c); "rim": a rim cuts the pupil, so it is much smaller but
+# not within the limit, and the row stays as the scale S makes it; "null": the field with the
+# largest difference is a sampling artefact at an MTF null, the others are as the test says (before,
+# after at the other fields), so it is not fully explained either.
 FORCED_MAPPING: dict[str, dict] = {
     "100mm_TL_asphere_obj_at_infinity": {"before": 0.0147, "after": 0.0039, "kind": "closed"},
     "250mm_TL_achro_obj_at_infinity": {"before": 0.0078, "after": 0.0038, "kind": "closed"},
@@ -45,12 +52,28 @@ FORCED_MAPPING: dict[str, dict] = {
     "finite_object_distortion": {"before": 0.0097, "after": 0.0040, "kind": "null"},
 }
 OUTCOME = {
-    "closed": "from {before:.4f} to {after:.4f}, so it would match",
-    "rim": "from {before:.4f} to {after:.4f}, still Partial (a rim cuts the pupil)",
+    "closed": "from {before:.4f} to {after:.4f}, within the match limit",
+    "rim": "from {before:.4f} to {after:.4f}, not within the match limit (a rim cuts the pupil)",
     "null": (
         "at the other fields from {before:.4f} to {after:.4f} (4 mm: sampling at an MTF null)"
     ),
 }
+
+
+# The numbers of FORCED_MAPPING are quoted to 4 decimals. A row whose difference today is more than
+# that rounding above the "before" that was forced is not the row that was verified (a later
+# RayCrafter or Zemax run moved it), so route (c) no longer applies to it.
+QUOTED_ROUNDING = 1e-4
+
+
+def is_explained(design: str, difference: float | None = None) -> bool:
+    """Whether the shortcut fully explains the design's MTF rows (route c): forced onto it,
+    RayCrafter is within the match limit at every field, and the row's ``difference`` (if given)
+    is still the one that was forced (within ``QUOTED_ROUNDING`` of ``before``)."""
+    forced = FORCED_MAPPING.get(design)
+    if not forced or forced["kind"] != "closed" or forced["after"] > tolerances.MTF.match:
+        return False
+    return difference is None or difference <= forced["before"] + QUOTED_ROUNDING
 
 
 def is_target_row(entry: dict) -> bool:
@@ -74,12 +97,15 @@ def worst_field(fields: list[dict]) -> dict | None:
     return max(found, key=lambda pair: pair[0])[1] if found else None
 
 
-def note_for(design: str, results: dict) -> str:
+def note_for(design: str, results: dict, explained: bool | None = None) -> str:
     """The note to add to the design's MTF rows ("" if the design is not one of evaluation #141's).
 
     The short part gives the cause and the size of Zemax's own departure from a linear mapping;
-    the number from #141 is that of the same row set forced onto the linear mapping.
+    the number from #141 is that of the same row set forced onto the linear mapping. ``explained``
+    says whether the row is a Match by route (c) (default: ``is_explained(design)``).
     """
+    if explained is None:
+        explained = is_explained(design)
     forced = FORCED_MAPPING.get(design)
     field = worst_field(results["fields"]) if forced else None
     if forced is None or field is None:
@@ -91,8 +117,12 @@ def note_for(design: str, results: dict) -> str:
         f"{residual:.4f} at {field['field']:g} {unit} (limit "
         f"{tolerances.PUPIL_MAPPING_UNEVEN:g}) (evaluation #141). "
         f"With RayCrafter forced onto that mapping the largest difference falls "
-        f"{OUTCOME[forced['kind']].format(**forced)}. "
-        "RayCrafter and the verdict are unchanged"
+        f"{OUTCOME[forced['kind']].format(**forced)}"
+        + (
+            ", so the row is a Match, tagged Zemax shortcut (route c of evaluation #160)"
+            if explained
+            else ", so the row keeps its verdict"
+        )
     )
     residuals = ", ".join(
         f"{f['field']:g} {unit}: {f['pupil_mapping_residual']:.4f}"
@@ -108,21 +138,30 @@ def note_for(design: str, results: dict) -> str:
         f"from Zemax's FFT MTF at any field of this design went {forced['before']:.4f} to "
         f"{forced['after']:.4f}. Changing only the pupil weight, or tracing more rays, did not "
         f"help. Departure of Zemax's rays from linear, by field: {residuals}. "
-        "No tolerance or verdict was changed and RayCrafter was not changed; the scratch "
-        "numbers are quoted from the issue, not kept in the comparison data."
+        "RayCrafter is not changed: it keeps the real cosines. The scratch numbers are quoted "
+        "from the issue, not kept in the comparison data."
     )
     return summary + DETAIL_MARK + detail
 
 
 def annotate_rows(rows: list[dict], design: str, results: dict) -> list[dict]:
     """The verdict rows with, on each MTF "every field" row of one of evaluation #141's designs
-    that does not match, a highlighted note (``flag``). Verdicts and differences are untouched."""
-    note = note_for(design, results)
-    if not note:
+    that does not match, a note about the shortcut. Where the shortcut fully explains the design's
+    difference (``is_explained``) the row is a Match by route (c): ``route`` "shortcut", the
+    ``flag`` "Zemax shortcut", and its ``delta`` is kept. Differences are untouched."""
+    if not note_for(design, results):
         return rows
-    return [
-        entry | {"note": join_notes(note, entry["note"]), "flag": FLAG}
-        if is_target_row(entry)
-        else entry
-        for entry in rows
-    ]
+    annotated = []
+    for entry in rows:
+        if not is_target_row(entry):
+            annotated.append(entry)
+            continue
+        delta = entry.get("delta")
+        # a row with no number cannot be shown to be the one that was verified
+        explained = isinstance(delta, float) and is_explained(design, delta)
+        note = note_for(design, results, explained)
+        entry = entry | {"note": join_notes(note, entry["note"])}
+        if explained:
+            entry |= {"result": "match", "route": "shortcut", "flag": FLAG}
+        annotated.append(entry)
+    return annotated
