@@ -1,11 +1,11 @@
 {
  "raycrafter": "fold_out_of_plane.raycrafter",
- "raycrafter_sha256": "759603c53753d257979a531da2e4c76f6e2beb7758a164fb7692db454c09ab42",
+ "raycrafter_sha256": "0ee71d05d61d4ae42c0a3d755050aebf8479aae77af6799828856a20d0db7544",
  "zmx": "fold_out_of_plane.zmx",
  "zmx_sha256": "f53fce5f4f6110f3cfc1b718e844d7d24d9b3a18da81f6ca0d5bbef114724382",
  "versions": {
   "optiland": "0.6.3",
-  "raycrafter": "0.0.9.dev63+gd5d3377b4",
-  "raycrafter_commit": "d5d3377b40443593cb14b1a34265eae860570e5e"
+  "raycrafter": "0.0.11.dev62+g6dc820f2c",
+  "raycrafter_commit": "6dc820f2c8e082a640cb49aeae4b075d239d60f6"
  }
 }

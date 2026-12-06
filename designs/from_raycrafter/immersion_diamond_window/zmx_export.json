@@ -1,11 +1,11 @@
 {
  "raycrafter": "immersion_diamond_window.raycrafter",
- "raycrafter_sha256": "4c124c314bce9a2765a5746696494c5f1186b3f6cc2682f445fe43fed4751efc",
+ "raycrafter_sha256": "f1a77de6a797f98cafdb54e36052c7473fc8e8b68d56a18c0012d9c0447e2165",
  "zmx": "immersion_diamond_window.zmx",
  "zmx_sha256": "5aa8b7c81d467f80025e312124cd18f4ff2c33e8ffb2949e8363985cc04b5e06",
  "versions": {
   "optiland": "0.6.3",
-  "raycrafter": "0.0.9.dev180+gf3d17b8dd",
-  "raycrafter_commit": "f3d17b8dd69197250560bda4eedfb339083f8d8d"
+  "raycrafter": "0.0.11.dev62+g6dc820f2c",
+  "raycrafter_commit": "6dc820f2c8e082a640cb49aeae4b075d239d60f6"
  }
 }

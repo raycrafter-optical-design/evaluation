@@ -48,6 +48,17 @@ through) with an even number of mirrors, so that Zemax's Huygens PSF has the sig
 the run (2026-12-04) shows that RayCrafter's Huygens sum is right for a cut beam: Zemax's Huygens
 Strehl is 0.240 against RayCrafter's 0.238, where its map and FFT PSF give 0.21.
 
+`cousa_with_achromat_scan_engine` and `cousa_with_paraxial_scan_engine` (added 2026-12-06, Rob's
+benches) are scan engines in front of Pacific Optica's Cousa black box: the box is RayCrafter's
+packaged surrogate in RayCrafter's numbers, and the vendor's own file in Zemax's. They are here
+and not in `designs/blackbox/` because the `.raycrafter` bench is the design and the thing
+exported, as for the others; `designs/blackbox/` is for the surrogate of one vendor box against the
+vendor's file (the Cousa design alone). RayCrafter cannot write a black box to a `.zmx`, so the
+exported file has a placeholder for it (`from_raycrafter/black_box_export.py`), which
+`make_zemax_reference.py` replaces by the vendor's surfaces before Zemax loads the file
+(`from_zemax/black_box_splice.py`; the vendor's files stay in `designs/blackbox/Cousa/vendor/`,
+never committed).
+
 ```
 <name>/
   <name>.raycrafter        the design, as saved by RayCrafter

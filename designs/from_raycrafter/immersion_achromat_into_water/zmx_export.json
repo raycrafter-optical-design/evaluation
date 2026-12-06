@@ -1,11 +1,11 @@
 {
  "raycrafter": "immersion_achromat_into_water.raycrafter",
- "raycrafter_sha256": "b6d118355dd2ff9aafcc992e3f8e09c06f5b434e48d53fa5e89396c64a95b76a",
+ "raycrafter_sha256": "d0be7883ffaae4a775e12810c0eb255ab57f412cbab76af5a60986dca3f03589",
  "zmx": "immersion_achromat_into_water.zmx",
  "zmx_sha256": "fadf8776b1fafaf48b858cc82916d6d600cc1da6050f2135e78dc2bbf7c141fe",
  "versions": {
   "optiland": "0.6.3",
-  "raycrafter": "0.0.9.dev180+gf3d17b8dd",
-  "raycrafter_commit": "f3d17b8dd69197250560bda4eedfb339083f8d8d"
+  "raycrafter": "0.0.11.dev62+g6dc820f2c",
+  "raycrafter_commit": "6dc820f2c8e082a640cb49aeae4b075d239d60f6"
  }
 }

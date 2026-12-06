@@ -1,11 +1,11 @@
 {
  "raycrafter": "fold_SMOD45.raycrafter",
- "raycrafter_sha256": "c065bcb1935c1b348d3e2a9d9d20c1d78d8403ac0b4f0ce0909f9ff21e7e4427",
+ "raycrafter_sha256": "e4feafbe392eee9f4bf73b3d955f2063aef9ea4b6c807fb7904030af0c55a65b",
  "zmx": "fold_SMOD45.zmx",
  "zmx_sha256": "87e1c182ce55c706fdc2321e4afcb4d7bbfab3db953488e99dbd8f2bc040d507",
  "versions": {
   "optiland": "0.6.3",
-  "raycrafter": "0.0.9.dev63+gd5d3377b4",
-  "raycrafter_commit": "d5d3377b40443593cb14b1a34265eae860570e5e"
+  "raycrafter": "0.0.11.dev62+g6dc820f2c",
+  "raycrafter_commit": "6dc820f2c8e082a640cb49aeae4b075d239d60f6"
  }
 }

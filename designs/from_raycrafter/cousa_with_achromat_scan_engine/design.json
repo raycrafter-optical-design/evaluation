@@ -1,0 +1,16 @@
+{
+ "name": "cousa_with_achromat_scan_engine",
+ "group": "black_box_benches",
+ "title": "Cousa behind an achromat scan engine",
+ "summary": "Rob's scan engine in front of Pacific Optica's Cousa: a Plossl pair of two Thorlabs AC508-100-B and an ACT508-200-B, a 5 mm Gaussian beam at 920 nm scanned over +-7.5 degrees. RayCrafter uses its Cousa surrogate; Zemax the vendor's own file.",
+ "tests": "A vendor's black box behind real lenses: does RayCrafter's packaged Cousa surrogate give what Zemax's real Cousa gives when it is filled by a scan engine's 20 mm beam (NA 0.5)?",
+ "raycrafter_project": "cousa_with_achromat_scan_engine.raycrafter",
+ "zmx": "cousa_with_achromat_scan_engine.zmx",
+ "wavelengths_um": [
+  0.92
+ ],
+ "export_leaves_out": [
+  "- which lenses form an assembly (they come back as separate lenses)"
+ ],
+ "lede": "Rob's scan engine for Pacific Optica's Cousa: a Plossl pair of two AC508-100-B and an ACT508-200-B turn a 5 mm beam into a 20 mm one that fills the box. RayCrafter traces its packaged Cousa surrogate; Zemax traces the vendor's own file, put into the export in place of a placeholder.<!--more-->RayCrafter cannot write a black box to a <code>.zmx</code>, so the exported file has three flat surfaces in its place and <code>make_zemax_reference.py</code> puts the vendor's input plane, box and output plane there before Zemax loads it (<code>black_box_splice.py</code>); the vendor's files are in the git-ignored <code>designs/blackbox/Cousa/vendor/</code>. The vendor's back aperture (10 mm radius) clips the beam in Zemax, as the surrogate's clipping does in RayCrafter. The bench's -7.5 degree beam is the +7.5 degree beam for round parts; RayCrafter's export writes each pair of absolute angles once, so Zemax has fields 0 and 7.5 degrees and the comparison puts RayCrafter's +7.5 degree beam beside them. The image plane is where the bench has it (about 20.4 mm behind the box), not at best focus. The Cousa alone, against the vendor's file, is <a href=\"../../../blackbox/Cousa/HTML_summary/index.html\">its own page</a>."
+}
