@@ -9,7 +9,8 @@ from evaluation_tools.designs import BLACKBOX, FROM_RAYCRAFTER, FROM_ZEMAX
 from evaluation_tools.pages.comparison import STATUS_CLASS
 
 # The groups of the designs made in RayCrafter, in the order the page shows them. Each design
-# names its group in its design.json ("group"); this gives the heading for each key.
+# names its group in its design.json ("group"); this gives the heading for each key. (The group
+# "black_box_benches" is listed under the black boxes instead: see ``section_kind``.)
 RAYCRAFTER_GROUPS = {
     "singlets_achromats": "Singlets and achromats at infinity",
     "aspheres": "Aspheres",
@@ -20,8 +21,21 @@ RAYCRAFTER_GROUPS = {
     "ideal_lens": "Ideal lens: the path across a paraxial surface",
     "finite_objects": "Finite objects and distortion",
     "stops_clipping": "Stops and clipping",
-    "black_box_benches": "Benches with a vendor's black box",
 }
+
+# A design of the "black_box_benches" group is made in RayCrafter (its folder, URL and counts are
+# those of a design from RayCrafter) but is listed in the black-box section, under this heading.
+BENCHES_GROUP = "black_box_benches"
+BENCHES_HEADING = "Benches with a vendor's black box"
+
+
+def section_kind(entry: dict) -> str:
+    """The section a design is listed in: its kind (the folder it is in), except that the benches
+    with a vendor's black box, made in RayCrafter, are listed under the black boxes. Only the
+    listing follows this; the folder, URL, counts and scoreboard row stay those of ``entry["kind"]``."""
+    if entry["design"].get("group") == BENCHES_GROUP:
+        return BLACKBOX
+    return entry["kind"]
 
 
 def page_link(entry: dict) -> str:
