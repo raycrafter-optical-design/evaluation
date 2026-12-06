@@ -47,6 +47,7 @@ from evaluation_tools.designs import single_file
 from evaluation_tools.differences import largest_size, worst_absolute
 from evaluation_tools.from_raycrafter import folds
 from evaluation_tools.from_raycrafter.blocked_rays import through
+from evaluation_tools.from_raycrafter.overlays import field_curvature_overlay
 from evaluation_tools.from_raycrafter.spot_convergence import (
     ray_fan_at_pupil_points,
     rms_spot_at_pupil_points,
@@ -1266,8 +1267,7 @@ def overlay_figures(
             for name, mark in (("Tan Shift", ZEMAX), ("Sag Shift", ZEMAX_SECOND)):
                 x, y = f_tan[name]
                 x = to_angle(x)
-                y = curvature_sign * y
-                points = (y, x) if "mm" in axes.get_xlabel() else (x, y)
+                points = field_curvature_overlay(axes, x, curvature_sign * y)
                 turned = " (sign turned)" if curvature_sign < 0 else ""
                 axes.plot(points[0][::10], points[1][::10], **mark, label=f"Zemax, {name}{turned}")
             finish(figure, "field_curvature", axes)
