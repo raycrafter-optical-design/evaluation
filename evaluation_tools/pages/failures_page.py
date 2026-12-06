@@ -28,6 +28,7 @@ from evaluation_tools.failure_causes import (
     quantity_of,
 )
 from evaluation_tools.pages import site_frame
+from evaluation_tools.pages.comparison import STATUS_CLASS, STATUS_LABEL
 from evaluation_tools.pages.landing import page_link
 from evaluation_tools.pages.output import write_page
 from evaluation_tools.pages.row_links import page_ids, target_of
@@ -60,11 +61,13 @@ LINEAR_MAPPING_EXPLAINER = (
     "evaluation #141</a>)</strong>"
     "<p>Zemax's FFT MTF takes a shortcut: it treats each ray's direction as changing in a "
     "straight line across the pupil. RayCrafter traces the real directions, so here it is the "
-    "more exact of the two. The small gap between them follows how far Zemax's shortcut is off "
-    "(correlation 0.98 over 58 fields): if RayCrafter copied the shortcut, 18 of these rows "
-    "would match.</p>"
-    "<p>We do not copy it, as that would make RayCrafter less accurate, so these rows stay "
-    "<b>Partial</b>.</p>"
+    "more exact of the two. The gap between them follows how far Zemax's shortcut is off "
+    "(correlation 0.98 over 58 fields). Where forcing RayCrafter onto the shortcut brings a "
+    "design within the match limit, its MTF rows are a <b>Match</b> tagged <i>Zemax "
+    "shortcut</i> and are not listed here.</p>"
+    "<p>The rows listed here are the designs where it does not: a rim cuts the pupil, or the "
+    "worst field is a sampling artefact, so the shortcut explains only part of the gap and the "
+    "row keeps its verdict.</p>"
     "</div>"
 )
 
@@ -133,6 +136,8 @@ def cause_quantity_counts(records: list[dict]) -> dict[str, dict[str, dict[str, 
     """``{quantity: {cause: {"fail": n, "partial": n}}}`` for a table of the counts."""
     table: dict[str, dict[str, Counter]] = {}
     for record in records:
+        if record["result"] == "unsure":  # listed apart, not a failure (evaluation #160)
+            continue
         cell = table.setdefault(record["quantity"], {}).setdefault(record["cause"], Counter())
         cell[record["result"]] += 1
     return {
@@ -143,10 +148,10 @@ def cause_quantity_counts(records: list[dict]) -> dict[str, dict[str, dict[str, 
 
 def row_html(record: dict, show_design: bool = True) -> str:
     """One row of a cause's list: its verdict, design, quantity and key number, as one line."""
-    chip_class = "bad" if record["result"] == "fail" else "warn"
+    chip_class = STATUS_CLASS[record["result"]]
     difference = f"Δ {html.escape(record['difference'])}" if record["difference"] else ""
     return (
-        f'<li><span class="chip {chip_class}">{record["result"]}</span> '
+        f'<li><span class="chip {chip_class}">{STATUS_LABEL[record["result"]].lower()}</span> '
         f'<a href="{html.escape(record["href"])}">{html.escape(record["title"])}</a> '
         f'<span class="src">{html.escape(record["label"])}</span> '
         f'<span class="num">{difference}</span></li>'
@@ -190,9 +195,26 @@ def cause_lists_html(records: list[dict]) -> str:
     return "\n".join(parts)
 
 
+def unsure_html(records: list[dict]) -> str:
+    """The rows where Zemax's own two methods differ by more than the scale S, so that Zemax
+    cannot referee them: a list of their own, outside the failures (evaluation #160)."""
+    if not records:
+        return ""
+    items = "\n".join(row_html(record) for record in sorted(records, key=lambda r: r["design"]))
+    return (
+        f'<details class="cause"><summary><b>Zemax unsure</b> '
+        f'<span class="count unsure">{len(records)} rows</span></summary>'
+        "<p>Zemax's own FFT and Huygens MTFs (or Strehl numbers) differ by more than S for these "
+        f'rows, so neither is a reference.</p><ul class="rowlist">\n{items}\n</ul></details>'
+    )
+
+
 def tool_section_html(tool: str, records: list[dict], figure_names: dict[str, str]) -> str:
-    """One tool's section: its three figures, then its lists by cause."""
+    """One tool's section: its three figures, then its lists by cause, then the rows where Zemax
+    is unsure (counted apart, not failures)."""
     name = dict(scoreboard().TOOLS)[tool]
+    unsure = [r for r in records if r["result"] == "unsure"]
+    records = [r for r in records if r["result"] != "unsure"]
     fails = sum(r["result"] == "fail" for r in records)
     partials = len(records) - fails
     unexplained = sum(r["cause"] == NONE for r in records)
@@ -213,7 +235,7 @@ def tool_section_html(tool: str, records: list[dict], figure_names: dict[str, st
         f'<section class="toolpane" id="tool-{tool}" data-tool="{tool}">'
         f"<h2>{html.escape(name)}</h2>{summary}{explainer}"
         f'<div class="figgrid">{figures}</div>'
-        f"<h3>Rows by cause</h3>\n{cause_lists_html(records)}</section>"
+        f"<h3>Rows by cause</h3>\n{cause_lists_html(records)}{unsure_html(unsure)}</section>"
     )
 
 
@@ -223,7 +245,7 @@ def build_figures(records: list[dict], folder: Path) -> dict[str, dict[str, str]
     folder.mkdir(exist_ok=True)
     names: dict[str, dict[str, str]] = {}
     for tool, tool_name in scoreboard().TOOLS:
-        mine = [r for r in records if r["tool"] == tool]
+        mine = [r for r in records if r["tool"] == tool and r["result"] != "unsure"]
         if not mine:
             continue
         names[tool] = {}
@@ -238,7 +260,7 @@ def build_figures(records: list[dict], folder: Path) -> dict[str, dict[str, str]
 
 def tile_html(records: list[dict]) -> str:
     """The landing page's tile: RayCrafter's partial and fail rows and how many have no cause."""
-    mine = [r for r in records if r["tool"] == "raycrafter"]
+    mine = [r for r in records if r["tool"] == "raycrafter" and r["result"] != "unsure"]
     fails = sum(r["result"] == "fail" for r in mine)
     unexplained = sum(r["cause"] == NONE for r in mine)
     return (
@@ -262,7 +284,7 @@ def build_failures_page(entries: list[dict], root: Path) -> Path:
     tabs = [tool for tool in tool_names if tool in figure_names]
     bar = "".join(
         f'<button type="button" class="tab" data-tool="{tool}">{tool_names[tool]} '
-        f"({sum(r['tool'] == tool for r in records)})</button>"
+        f"({sum(r['tool'] == tool and r['result'] != 'unsure' for r in records)})</button>"
         for tool in tabs
     )
     sections = "".join(

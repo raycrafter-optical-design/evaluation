@@ -110,4 +110,6 @@ def test_the_cause_table_adds_up():
     records = failures_page.collect(entries, REPO_ROOT)
     table = failures_page.cause_quantity_counts(records)
     total = sum(cell[s] for row in table.values() for cell in row.values() for s in cell)
-    assert total == len(records)
+    assert total == sum(
+        record["result"] != "unsure" for record in records
+    )  # unsure is listed apart

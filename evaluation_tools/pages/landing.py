@@ -30,7 +30,9 @@ def page_link(entry: dict) -> str:
 
 
 def counts_html(tool: str, counts: dict[str, int]) -> str:
-    """One tool's counts, each coloured as its chip is: "11 match", "3 partial", "5 fail".
+    """One tool's counts, each coloured as its chip is: "11 match", "3 partial", "5 fail", then
+    in brackets, where there are any, "12 can be improved" and "3 Zemax unsure" (counted apart:
+    a row where Zemax's own two methods differ by more than S is in neither of the first three).
 
     A count of zero is muted. The words are written as well as coloured, so the view does not
     rest on colour alone.
@@ -40,6 +42,13 @@ def counts_html(tool: str, counts: dict[str, int]) -> str:
         f"{counts[status]} {status}</span>"
         for status in ("match", "partial", "fail")
     ]
+    extra = []
+    if counts.get("improvable"):
+        extra.append(f"{counts['improvable']} can be improved")
+    if counts.get("unsure"):
+        extra.append(f'<span class="count unsure">{counts["unsure"]} Zemax unsure</span>')
+    if extra:
+        parts.append(f'<span class="count-extra">({", ".join(extra)})</span>')
     return (
         f'<div class="glance-row"><span class="tool-label">{tool}</span>'
         + "".join(parts)

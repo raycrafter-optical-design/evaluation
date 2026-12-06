@@ -110,6 +110,7 @@ from evaluation_tools.from_zemax.zemax_glass import (  # noqa: E402
     ignored_surfaces,
     write_glass_indices,
 )
+from evaluation_tools.from_zemax.zemax_pop import do_pop, pop_plan  # noqa: E402
 from evaluation_tools.from_zemax.zemax_rays import (  # noqa: E402
     beam_numbers,
     check_same_ray,
@@ -125,6 +126,7 @@ from evaluation_tools.from_zemax.zemax_settings import (  # noqa: E402
     FLOAT_BY_STOP,
     OUTPUT_FOLDER,
     PARAXIAL_OPD_MODE_0,
+    POP,
     QUICK_FOCUS,
     RAY_AIMING,
     SET_APODIZATION,
@@ -898,6 +900,13 @@ def do_quick_focus(run: Run, source: Path, name: str) -> None:
     run.attempt(f"{name} numbers", lambda: run.write_csv(f"{name}/fields.csv", rows))
 
 
+def do_pop_step(run: Run, source: Path) -> None:
+    """Zemax's Physical Optics Propagation of the design's file, for the fields its ``pop``
+    settings name (``zemax_pop.py``): the file as it is, in its own system folder's place."""
+    open_design(run, source)
+    do_pop(run, pop_plan(run.settings))
+
+
 def scan_fields(run: Run, relative: str, largest: float, unit: str, wavelength: int) -> None:
     """Numbers along y, from the axis to the largest field, at one wavelength."""
     scan = []
@@ -1138,6 +1147,7 @@ def do_design(
         SET_APODIZATION: lambda: do_set_apodization(run, source, SET_APODIZATION),
         QUICK_FOCUS: lambda: do_quick_focus(run, source, QUICK_FOCUS),
         PARAXIAL_OPD_MODE_0: lambda: do_paraxial_opd_mode_0(run, source, PARAXIAL_OPD_MODE_0),
+        POP: lambda: do_pop_step(run, source),
         EVALUATION_PLANE: lambda: do_evaluation_plane(run, source, EVALUATION_PLANE),
         EVALUATION_PLANE_WHOLE: lambda: do_evaluation_plane_whole(
             run, source, EVALUATION_PLANE_WHOLE
@@ -1219,6 +1229,30 @@ def run_design(zos: Any, oss: Any, design_dir: Path, settings: dict[str, Any]) -
     return len(run.failed)
 
 
+def run_pop_only(zos: Any, oss: Any, design_dir: Path, settings: dict[str, Any]) -> int:
+    """Only the Physical Optics Propagation of a design that has been run, added to its
+    ``Zemax_reference_output/pop/``. Nothing else there is touched (``run.json`` included: the
+    outcome is in ``pop/pop_run.json``); return how many steps failed."""
+    destination = design_dir / OUTPUT_FOLDER
+    if not (destination / "run.json").exists():
+        raise SystemExit(f"{design_dir.name} has not been run: run it first (without --only).")
+    if POP not in settings:
+        raise SystemExit(f"{design_dir.name}: zemax_analyses.json has no 'pop' settings.")
+    with tempfile.TemporaryDirectory(ignore_cleanup_errors=True) as temporary:
+        output = Path(temporary)
+        with opened_lens_file(zos, oss, design_dir, settings) as (source, _archive):
+            run = Run(zos, oss, output, settings)
+            run.attempt("pop", lambda: do_pop_step(run, source))
+        for path in sorted(p for p in (output / "pop").rglob("*") if p.is_file()):
+            target = destination / path.relative_to(output)
+            target.parent.mkdir(parents=True, exist_ok=True)
+            shutil.copyfile(path, target)
+            LOG.info("  wrote %s", target.relative_to(design_dir))
+    for step in run.failed:
+        LOG.info("  FAILED: %s", step)
+    return len(run.failed)
+
+
 def load_plans(names: list[str]) -> tuple[list[tuple[Path, dict[str, Any]]], list[str]]:
     """Find each design and load its settings; a design that cannot be is logged and set aside.
 
@@ -1262,6 +1296,12 @@ def main() -> int:
         action="store_true",
         help="run again; the earlier run is moved to superseded/",
     )
+    parser.add_argument(
+        "--only",
+        choices=["pop"],
+        help="only this analysis, added to a design already run (pop: Physical Optics "
+        "Propagation, where its zemax_analyses.json asks for it); the run is not replaced",
+    )
     options = parser.parse_args()
     logging.basicConfig(level=logging.WARNING, format="%(message)s", stream=sys.stdout)
     logging.getLogger().handlers[0].setLevel(logging.INFO)  # tracebacks go to run.log only
@@ -1296,6 +1336,8 @@ def main() -> int:
             LOG.info("Cannot be analysed: %s", ", ".join(stopped))
         return 1 if stopped else 0
     for design_dir, _ in plans:
+        if options.only:
+            continue
         if (design_dir / OUTPUT_FOLDER / "run.json").exists() and not options.overwrite:
             raise SystemExit(f"{design_dir.name} has been run. Use --overwrite to replace it.")
 
@@ -1306,7 +1348,11 @@ def main() -> int:
     designs_run = 0
     for design_dir, settings in plans:
         try:
-            failures += run_design(zos, oss, design_dir, settings)
+            failures += (
+                run_pop_only(zos, oss, design_dir, settings)
+                if options.only == "pop"
+                else run_design(zos, oss, design_dir, settings)
+            )
             designs_run += 1
         except SystemExit as error:  # this design cannot be analysed; the others still can
             LOG.error("%s: %s", design_dir.name, error)

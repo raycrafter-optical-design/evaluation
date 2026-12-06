@@ -40,13 +40,14 @@ from evaluation_tools.pages import tolerances
 from evaluation_tools.pages.concise import MORE_MARK
 from evaluation_tools.pages.rows import (
     DETAIL_MARK,
+    ORDER,
     failed,
     join_notes,
     row,
     status_of,
 )
+from evaluation_tools.zemax_spread import strehl_spread
 
-ORDER = {"match": 0, "partial": 1, "fail": 2}
 ISSUE_MTF = "https://github.com/raycrafter-optical-design/evaluation/issues/86"
 ISSUE_STREHL = "https://github.com/raycrafter-optical-design/evaluation/issues/84"
 ISSUE_CUT_BEAM = "https://github.com/raycrafter-optical-design/raycrafter/issues/198"
@@ -86,6 +87,18 @@ UNTRUSTED_HUYGENS_NOTE = (
 OWN_DIFFERENCE_NOTE = (
     f"{DETAIL_MARK}Zemax's own FFT and Huygens MTFs differ from each other by {{differences}} "
     "at {fields} (largest of the two azimuths)"
+)
+UNSURE_MTF_NOTE = (
+    "Zemax unsure at {fields}: its own FFT and Huygens MTFs differ by {spreads}, over S "
+    "({scale:g}), so neither is a reference (see Zemax against itself)"
+    f"{DETAIL_MARK}Evaluation #160. The difference from the MTF compared at those fields is {{differences}}. A "
+    "third method, Zemax's Physical Optics Propagation, is run where the design asks for it "
+    '(make_zemax_reference.py, "pop"), stored and shown, not scored'
+)
+UNSURE_STREHL_NOTE = (
+    "Zemax unsure at {fields}: its own Strehl numbers differ by {spreads}, over S ({scale:g}), "
+    "so none is a reference"
+    f"{DETAIL_MARK}Evaluation #160: the Huygens PSF, Wavefront Map and FFT PSF peak are compared."
 )
 UNEVEN_PUPIL_NOTE = (
     "Partial, not Fail, at {fields}: Zemax's FFT MTF assumes a pupil mapping that Zemax's own "
@@ -189,7 +202,7 @@ def mtf_row_by_field(label: str, per_field: list[dict], note: str = "") -> dict:
         field with an uneven pupil mapping the Huygens MTF is the comparison when there is one;
         without it, a field that would Fail is Partial, unless its Strehl ratio fails too.
     """
-    scored, statuses, huygens_used, softened, kept = [], [], [], [], []
+    scored, statuses, huygens_used, softened, kept, unsure = [], [], [], [], [], []
     for entry in per_field:
         difference = entry["difference"]
         residual = entry.get("residual", math.nan)
@@ -210,6 +223,21 @@ def mtf_row_by_field(label: str, per_field: list[dict], note: str = "") -> dict:
             else:
                 status = "partial"
                 softened.append(entry)
+        # Zemax's own two methods differ by more than S: neither can referee this field, unless
+        # RayCrafter is further outside the band between them than the band is wide, which
+        # neither method explains (a real error, still scored)
+        spread = entry.get("fft_vs_huygens")
+        outside = entry.get("outside_range", math.nan)
+        if (
+            status != "match"
+            and isinstance(spread, float)
+            and math.isfinite(spread)
+            and spread > tolerances.scale_of(tolerances.MTF)
+            and not entry.get("huygens_untrusted")  # a coarse Huygens MTF is no second method
+            and not (math.isfinite(outside) and outside > spread)
+        ):
+            status = "unsure"
+            unsure.append(entry | {"compared_difference": difference})
         scored.append(difference)
         statuses.append(status)
     result = row(label, largest(scored), tolerances.MTF, note)
@@ -243,8 +271,18 @@ def mtf_row_by_field(label: str, per_field: list[dict], note: str = "") -> dict:
                 differences=_numbers(untrusted, "huygens_untrusted_difference"),
             )
         )
+    if unsure:
+        explanations.insert(
+            0,
+            UNSURE_MTF_NOTE.format(
+                fields=", ".join(entry["field"] for entry in unsure),
+                spreads=_numbers(unsure, "fft_vs_huygens"),
+                scale=tolerances.scale_of(tolerances.MTF),
+                differences=_numbers(unsure, "compared_difference"),
+            ),
+        )
     if huygens_used:
-        explanations.insert(0, huygens_text)
+        explanations.insert(1 if unsure else 0, huygens_text)
     if own:
         explanations.append(
             OWN_DIFFERENCE_NOTE.format(
@@ -421,6 +459,7 @@ def strehl_rows(
         weighting = equal_amplitude_note(strehl_by_field, field_names, inconsistent)
         if verdict["result"] != "match" and weighting:
             verdict["note"] = join_notes(note, weighting)
+        verdict = zemax_unsure_strehl(verdict, strehl_by_field, field_names, inconsistent)
         rows.append(verdict)
     declined = [entry["declined"] for entry in strehl_by_field if "declined" in entry]
     if declined_fails and declined:
@@ -465,6 +504,43 @@ EQUAL_AMPLITUDE_NOTE = (
     f"{DETAIL_MARK}The row scores RayCrafter as it is. Strehl ratio with every ray at the same "
     "amplitude: {fields}"
 )
+
+
+def zemax_unsure_strehl(
+    verdict: dict, strehl_by_field: list[dict], field_names: list[str], left_out: list[int]
+) -> dict:
+    """The Strehl row, "Zemax unsure" where every field that is not a match is one at which
+    Zemax's own Strehl numbers differ by more than S (``strehl_spread``): none is a reference.
+
+    A field that is a match, or whose Zemax numbers agree, still counts as itself, so a row with
+    one field Zemax cannot referee and another it can is the worse of the two (evaluation #160).
+    """
+    statuses, unsure = [], []
+    for index, entry in enumerate(strehl_by_field):
+        if index in left_out or "raycrafter" not in entry or "zemax" not in entry:
+            continue
+        status = status_of(abs(entry["raycrafter"] - entry["zemax"]), tolerances.STREHL)
+        spread = strehl_spread(entry)
+        if status != "match" and spread > tolerances.scale_of(tolerances.STREHL):
+            status = "unsure"
+            unsure.append((field_names[index], spread))
+        statuses.append(status)
+    if not unsure or not statuses:
+        return verdict
+    result = max(statuses, key=ORDER.__getitem__)
+    if result != "unsure":
+        return verdict
+    return verdict | {
+        "result": "unsure",
+        "note": join_notes(
+            verdict["note"],
+            UNSURE_STREHL_NOTE.format(
+                fields=", ".join(name for name, _ in unsure),
+                spreads=", ".join(f"{spread:.3f}" for _, spread in unsure),
+                scale=tolerances.scale_of(tolerances.STREHL),
+            ),
+        ),
+    }
 
 
 def equal_amplitude_note(

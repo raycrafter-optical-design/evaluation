@@ -18,12 +18,43 @@ from evaluation_tools.differences import (
 from evaluation_tools.pages import tolerances
 from evaluation_tools.pages.tolerances import Tolerance
 
+# How bad each status is, to take the worst of several fields. "unsure" (Zemax's own two methods
+# differ by more than S, so Zemax cannot referee) replaces a Partial or Fail only at a field where
+# the two Zemax methods are apart; so a row with a Partial field and an unsure field is unsure, as
+# its largest difference is one Zemax cannot judge, and a Fail where Zemax is clear still fails
+# (evaluation #160).
+ORDER = {"match": 0, "partial": 1, "unsure": 2, "fail": 3}
+
 
 def status_of(difference: float, tolerance: Tolerance) -> str:
-    """ "match", "partial" or "fail" for a difference; NaN (no number) fails."""
-    if difference <= tolerance.match:
+    """ "match", "partial" or "fail" for a difference; NaN (no number) fails.
+
+    Match is within S / 100 or within ``tolerance.match`` (the numerical precision); Partial is
+    within S, the scale (``tolerances.scale_of``); Fail is beyond (evaluation #160). The route (c)
+    match, a verified Zemax approximation, is set on the row (``pages/linear_mapping``).
+    """
+    if difference <= tolerances.match_limit(tolerance):
         return "match"
-    return "partial" if difference <= tolerance.partial else "fail"
+    return "partial" if difference <= tolerances.partial_limit(tolerance) else "fail"
+
+
+def is_improvable(entry: dict) -> bool:
+    """Whether a verdict row is flagged "can be improved": beyond today's Match limit (the
+    numerical precision, ``route_b``), not explained by a verified Zemax shortcut, and not one
+    where Zemax cannot referee. A Partial or Fail always is; a Match only if it passed by S / 100
+    and not by precision (evaluation #160)."""
+    result = entry.get("result")
+    if entry.get("route") == "shortcut" or result in (None, "unsure"):
+        return False
+    if result in ("partial", "fail"):
+        return True
+    delta, precision = entry.get("delta"), entry.get("route_b")
+    return (
+        isinstance(delta, float)
+        and isinstance(precision, float)
+        and math.isfinite(delta)
+        and delta > precision
+    )
 
 
 def number(value: float) -> str:
@@ -38,7 +69,10 @@ def row(label: str, difference: float, tolerance: Tolerance, note: str = "") -> 
     """A verdict row: the largest difference from Zemax, its tolerance, and the status."""
     difference = float(difference)
     unit = tolerance.unit
-    shown = f"{number(tolerance.match)} / {number(tolerance.partial)} {unit}".strip()
+    shown = (
+        f"{number(tolerances.match_limit(tolerance))} / "
+        f"{number(tolerances.partial_limit(tolerance))} {unit}"
+    ).strip()
     if tolerance.fail_fraction:
         shown += f", or {number(100 * tolerance.fail_fraction)} % of Zemax's if larger, to fail"
     return {
@@ -47,6 +81,8 @@ def row(label: str, difference: float, tolerance: Tolerance, note: str = "") -> 
         "tolerance": shown,
         "note": note,
         "result": status_of(difference, tolerance),
+        "delta": difference,
+        "route_b": float(tolerance.match),
     }
 
 
@@ -213,20 +249,31 @@ def wavefront_row(
         return result
     ours_array, theirs_array = pair
     differences = np.abs(ours_array - theirs_array)
-    allowed = np.maximum(tolerance.partial, tolerance.fail_fraction * np.abs(theirs_array))
-    if (differences > allowed).any():
-        result["result"] = "fail"
-    elif (differences > tolerance.match).any():
-        result["result"] = "partial"
-    else:
-        result["result"] = "match"
+    result["result"] = status_by_value(differences, theirs_array, tolerance)
     if status_of(difference, tolerance) != result["result"]:
         result["note"] = _sentences(
             note,
-            f"The difference is over {number(tolerance.partial)} waves but within "
+            f"The difference is over {number(tolerances.partial_limit(tolerance))} waves but within "
             f"{number(100 * tolerance.fail_fraction)} % of Zemax's value, so it is not a fail",
         )
     return result
+
+
+def status_by_value(differences: object, references: object, tolerance: Tolerance) -> str:
+    """The worst status of some differences, each against S or ``fail_fraction`` of its own
+    reference value (Zemax's), whichever is larger: "match", "partial" or "fail". A difference
+    that is not a number fails. For quantities of tens of waves, whose size gives no diffraction
+    image, a share of the value is the scale (evaluation #74, #160)."""
+    differences = np.abs(np.asarray(differences, dtype=float))
+    allowed = np.maximum(
+        tolerances.partial_limit(tolerance),
+        tolerance.fail_fraction * np.abs(np.asarray(references, dtype=float)),
+    )
+    if not np.isfinite(differences).all() or (differences > allowed).any():
+        return "fail"
+    if (differences > tolerances.match_limit(tolerance)).any():
+        return "partial"
+    return "match"
 
 
 def with_missing_points(found: dict, missing: int, compared: int) -> dict:

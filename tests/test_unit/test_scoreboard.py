@@ -33,8 +33,9 @@ def test_verdicts_keep_the_rows_that_tally_counts():
         {"label": "b", "result": "partial"},
     ]
     assert verdicts(rows, "raycrafter_result") == [{"label": "a", "result": "fail"}]
+    counts = tally_counts(rows, "raycrafter_result")
     assert len(verdicts(rows, "raycrafter_result")) == sum(
-        tally_counts(rows, "raycrafter_result").values()
+        counts[status] for status in ("match", "partial", "fail", "unsure")
     )
 
 
@@ -59,8 +60,20 @@ def test_totals_sum_each_tool_over_designs():
         "raycrafter_rows": [],
     }
     all_scores = [design_scores(zemax_entry()), design_scores(raycrafter_only)]
-    assert totals(all_scores, "raycrafter") == {"match": 3, "partial": 1, "fail": 3}
-    assert totals(all_scores, "optiland") == {"match": 1, "partial": 0, "fail": 1}
+    assert totals(all_scores, "raycrafter") == {
+        "match": 3,
+        "partial": 1,
+        "fail": 3,
+        "unsure": 0,
+        "improvable": 0,
+    }
+    assert totals(all_scores, "optiland") == {
+        "match": 1,
+        "partial": 0,
+        "fail": 1,
+        "unsure": 0,
+        "improvable": 0,
+    }
 
 
 def test_report_lists_optiland_rows_only_when_asked():
@@ -77,8 +90,10 @@ def test_a_black_box_surrogate_is_not_counted_as_optiland():
         "rows": [{"label": "Import of the vendor's file as authored", "result": "fail"}],
     }
     all_scores = [design_scores(zemax_entry()), design_scores(surrogate)]
-    assert totals(all_scores, "optiland") == {"match": 1, "partial": 0, "fail": 1}
-    assert totals(all_scores, "surrogate") == {"match": 5, "partial": 1, "fail": 1}
+    assert totals(all_scores, "optiland")["match"] == 1
+    assert totals(all_scores, "optiland")["fail"] == 1
+    assert totals(all_scores, "surrogate")["match"] == 5
+    assert totals(all_scores, "surrogate")["fail"] == 1
     text = report_text(all_scores, list_optiland=True)
     assert "Surrogate m/p/f" in text
     assert "fail     box_d: Import of the vendor's file as authored" in text

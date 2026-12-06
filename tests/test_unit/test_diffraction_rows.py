@@ -55,7 +55,7 @@ def test_an_uneven_pupil_mapping_does_not_soften_a_field_whose_strehl_ratio_fail
     # fold_SMOD45 at 10 deg: MTF 0.097 off, residual 0.092, and the Strehl ratio 0.351 against
     # 0.308. The FFT method is the explanation only where the wavefront agrees (evaluation #86).
     smod_10 = mtf_field("10 deg", 0.097, 0.092) | {"strehl_fails": True}
-    smod_7 = mtf_field("7 deg", 0.026, 0.075) | {"strehl_fails": False}
+    smod_7 = mtf_field("7 deg", 0.05, 0.075) | {"strehl_fails": False}
     result = mtf_row_by_field("MTF", [smod_7, smod_10])
     assert result["result"] == "fail"
     assert "Fail, not Partial, at 10 deg" in result["note"]
@@ -63,7 +63,8 @@ def test_an_uneven_pupil_mapping_does_not_soften_a_field_whose_strehl_ratio_fail
 
 
 def test_a_strehl_ratio_fails_only_where_it_is_compared():
-    assert strehl_fails({"zemax": 0.308, "raycrafter": 0.351})
+    assert strehl_fails({"zemax": 0.308, "raycrafter": 0.40})
+    assert not strehl_fails({"zemax": 0.308, "raycrafter": 0.351})  # 0.043: Partial since #160
     assert not strehl_fails({"zemax": 0.308, "raycrafter": 0.31})
     assert not strehl_fails({"zemax": 0.5, "declined": "too aberrated"})
     assert not strehl_fails({})
@@ -151,9 +152,10 @@ def test_the_explanation_shows_both_strehl_ratios_the_map_the_sign_test_and_the_
 
 
 def clipped_field(residual: float | None) -> dict:
-    """fold_clipping_mirror at 2 deg: RayCrafter 0.238, Zemax's wavefront map 0.209."""
+    """fold_clipping_mirror at 2 deg: RayCrafter 0.238, here a Zemax wavefront map of 0.170 (the
+    real one, 0.209, is within the scale S of 0.05 since evaluation #160)."""
     clipped = strehl(0.157, 0.238, 39.06, 0.083, 0.0055)
-    clipped["zemax_wavefront_map_strehl"] = 0.209
+    clipped["zemax_wavefront_map_strehl"] = 0.170
     if residual is not None:
         clipped["pupil_mapping_residual"] = residual
     return clipped
@@ -163,7 +165,7 @@ def test_a_gap_to_zemax_s_map_is_explained_where_the_pupil_index_is_not_linear()
     # Zemax's plane-fit residual of 0.0093 is over 0.005: its map and FFT PSF assume linear index
     text = strehl_explanation_html([clipped_field(0.0093)], ["2 deg"], "deg")
     assert (
-        "0.029" in text and "Huygens integral" in text and "linear in the direction cosines" in text
+        "0.068" in text and "Huygens integral" in text and "linear in the direction cosines" in text
     )
     assert "0.0093" in text and "issues/198" in text
     assert "nothing here" not in text and "not checked here" in text
@@ -172,7 +174,7 @@ def test_a_gap_to_zemax_s_map_is_explained_where_the_pupil_index_is_not_linear()
 def test_a_gap_to_zemax_s_map_stays_unexplained_where_nothing_explains_it():
     for residual in (None, 0.001):
         text = strehl_explanation_html([clipped_field(residual)], ["2 deg"], "deg")
-        assert "0.029" in text and "a difference of RayCrafter's own" in text
+        assert "0.068" in text and "a difference of RayCrafter's own" in text
         assert "Huygens integral" not in text
 
 
@@ -182,12 +184,33 @@ def huygens_field(name: str, fft: float, huygens: float, residual: float, own: f
 
 def test_an_uneven_field_with_a_huygens_mtf_is_scored_against_the_huygens_mtf():
     # asphere_ACL2520U at 1 deg: 0.060 from the FFT MTF (Partial) but 0.178 from the Huygens MTF
-    result = mtf_row_by_field("MTF", [huygens_field("1 deg", 0.060, 0.178, 0.024, 0.210)])
+    # (the first, untrusted run), Zemax's own methods 0.02 apart: Zemax is clear, so it fails
+    result = mtf_row_by_field("MTF", [huygens_field("1 deg", 0.060, 0.178, 0.024, 0.020)])
     assert result["result"] == "fail"
     assert result["difference"].startswith("0.17")
     # both numbers stay visible, and so does how far Zemax's own two MTFs differ
-    assert "0.178" in result["note"] and "0.060" in result["note"] and "0.210" in result["note"]
+    assert "0.178" in result["note"] and "0.060" in result["note"] and "0.020" in result["note"]
     assert "Huygens MTF, not its FFT MTF" in result["note"]
+
+
+def test_where_zemax_s_own_two_mtfs_differ_by_more_than_s_the_row_is_zemax_unsure():
+    # the same field with Zemax's FFT and Huygens MTFs 0.210 apart (evaluation #160): neither
+    # method can referee, so the Fail is "Zemax unsure", with Zemax's own difference in the note
+    result = mtf_row_by_field("MTF", [huygens_field("1 deg", 0.060, 0.178, 0.024, 0.210)])
+    assert result["result"] == "unsure"
+    assert "Zemax unsure at 1 deg" in result["note"] and "0.210" in result["note"]
+    assert result["difference"].startswith("0.17")
+
+
+def test_a_match_is_never_made_unsure_and_a_clear_fail_elsewhere_still_fails():
+    matched = huygens_field("0 deg", 0.5, 0.001, 0.05, 0.5)
+    assert mtf_row_by_field("MTF", [matched])["result"] == "match"
+    clear = huygens_field("5 deg", 0.2, 0.2, 0.05, 0.001)  # Zemax's methods agree: a Fail
+    unsure = huygens_field("1 deg", 0.060, 0.178, 0.024, 0.210)
+    assert mtf_row_by_field("MTF", [unsure, clear])["result"] == "fail"
+    # between Partial and unsure the larger difference decides: unsure ranks above Partial
+    partial = huygens_field("2 deg", 0.02, 0.02, 0.05, 0.001)
+    assert mtf_row_by_field("MTF", [partial, unsure])["result"] == "unsure"
 
 
 def test_a_huygens_mtf_that_agrees_makes_a_field_a_match_whatever_the_fft_difference():
@@ -204,9 +227,9 @@ def test_the_huygens_mtf_is_not_used_where_the_pupil_mapping_is_even():
 
 
 def test_the_strehl_guard_and_the_partial_stopgap_apply_only_without_a_huygens_mtf():
-    uneven = mtf_field("7 deg", 0.026, 0.075)
+    uneven = mtf_field("7 deg", 0.05, 0.075)
     assert mtf_row_by_field("MTF", [uneven])["result"] == "partial"
-    assert mtf_row_by_field("MTF", [uneven | {"huygens_difference": 0.03}])["result"] == "fail"
+    assert mtf_row_by_field("MTF", [uneven | {"huygens_difference": 0.05}])["result"] == "fail"
     assert mtf_row_by_field("MTF", [uneven | {"huygens_difference": 0.0}])["result"] == "match"
 
 
@@ -278,21 +301,28 @@ def test_a_row_with_no_field_left_out_is_the_scored_row_unchanged():
     assert row == mtf_row_by_field("MTF, every field", [field])
 
 
-def test_the_aspheres_at_one_degree_stay_scored_whatever_the_gap_between_zemax_methods():
+def test_the_aspheres_at_one_degree_are_scored_not_left_out_and_zemax_unsure_at_a_wide_gap():
     # ACL2520U at 1 deg: methods 0.11 apart but the density spread is 1.2, below what the
-    # weighting needs to explain a gap of 0.04 (tolerances.PUPIL_DENSITY_SPREAD).
+    # weighting needs to explain a gap of 0.04 (tolerances.PUPIL_DENSITY_SPREAD): scored, one row,
+    # and since Zemax's two methods differ by more than S it is "Zemax unsure", not a Fail
     rows = mtf_rows_by_field("MTF, every field", [bracket_field("1 deg", 0.110, 1.23, fft=0.05)])
-    assert [row["result"] for row in rows] == ["fail"]
+    assert [row["result"] for row in rows] == ["unsure"]
 
 
-def test_methods_less_than_twice_the_fail_limit_apart_are_scored_even_at_a_high_spread():
-    # a RayCrafter halfway between them could still be inside the fail limit of both
+def test_methods_less_than_twice_the_old_limit_apart_are_scored_even_at_a_high_spread():
+    # a RayCrafter halfway between them could still be inside the old limit of both: the rule
+    # for "not comparable" keeps its numbers (MTF_BAND_MARGIN), so the field is scored. Zemax's
+    # methods 0.036 apart are over S of 0.03, so a Partial there is "Zemax unsure".
     apart = tolerances.MTF_METHODS_APART * 0.9
     rows = mtf_rows_by_field("MTF, every field", [bracket_field("0 deg", apart, 3.0, fft=0.02)])
+    assert [row["result"] for row in rows] == ["unsure"]
+    near = tolerances.MTF.partial * 0.9  # under S: Zemax is clear, so the Partial stays
+    rows = mtf_rows_by_field("MTF, every field", [bracket_field("0 deg", near, 3.0, fft=0.02)])
     assert [row["result"] for row in rows] == ["partial"]
 
 
 def test_a_real_error_outside_the_band_of_zemax_curves_is_scored_not_hidden():
+    # further outside the band than the band is wide: neither Zemax method explains it
     rows = mtf_rows_by_field(
         "MTF, every field", [bracket_field("0 deg", 0.146, 2.7, outside=0.3, fft=0.4, huygens=0.5)]
     )
@@ -311,7 +341,7 @@ def test_a_field_whose_strehl_ratio_fails_is_scored_even_between_the_zemax_curve
     # the same field sees it (fold_SMOD45 at 10 deg: 0.356 against Zemax's 0.308).
     field = bracket_field("10 deg", 0.146, 2.7) | {"strehl_fails": True}
     rows = mtf_rows_by_field("MTF, every field", [field])
-    assert [row["result"] for row in rows] == ["fail"]
+    assert [row["result"] for row in rows] == ["unsure"]  # scored (not left out) and Zemax unsure
     assert (
         "Strehl ratio does not fail"
         in mtf_rows_by_field("MTF, every field", [bracket_field("0 deg", 0.146, 2.7)])[0]["note"]

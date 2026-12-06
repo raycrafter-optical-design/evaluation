@@ -58,6 +58,7 @@ from evaluation_tools.pages.rows import (
     not_compared_html,
     row,
 )
+from evaluation_tools.pages.working_conditions import conditions_of
 from evaluation_tools.pages.zemax_run_page import figure_html, run_when, table_html
 from evaluation_tools.raycrafter_label import raycrafter_label, tools_label, version_callout
 
@@ -432,11 +433,12 @@ def build_design(design_dir: Path, write: bool = True) -> dict:
         # an older export was run, and moved to superseded/ when RayCrafter wrote a new one
         return entry | {"new_export": (design_dir / "superseded").is_dir()}
     results = load_json(path)
-    rows = zemax_spread.annotate_rows(verdict_rows(results), zemax_spread.summarise(results))
+    with tolerances.working_conditions(conditions_of(design, results)):
+        rows = zemax_spread.annotate_rows(verdict_rows(results), zemax_spread.summarise(results))
     rows = linear_mapping.annotate_rows(rows, design_dir.name, results)
     scored = [row for row in rows if row["result"]]
     entry |= {"raycrafter_counts": tally_counts(scored), "raycrafter_rows": verdicts(scored)}
-    spread = zemax_spread.parts_for(results, rows)
+    spread = zemax_spread.parts_for(results, rows, design_dir / "Zemax_reference_output" / "pop")
     if spread:
         entry["zemax_spread"] = spread["landing"]
     if not write:

@@ -58,17 +58,18 @@ def f_number_row(f_ours, f_zemax, focal_ours=50.0, focal_zemax=50.0):
 def test_f_number_within_a_hundredth_is_partial_not_fail():
     # US005899585_Example01P: 3.457 against Zemax's 3.4523 (0.13 %)
     result = f_number_row(3.457, 3.4523)
-    assert result["result"] == "partial"
-    assert "0.01" in result["note"]
+    assert result["result"] == "partial"  # 0.13 %: over S / 100 = 0.01 %, within S = 1 %
 
 
 def test_f_number_beyond_a_hundredth_and_the_relative_limit_fails():
-    assert f_number_row(3.47, 3.4523)["result"] == "fail"
+    assert f_number_row(3.47, 3.4523)["result"] == "partial"  # 0.5 %, within S of 1 %
+    assert f_number_row(3.50, 3.4523)["result"] == "fail"  # 1.4 %, and 0.048 absolute
 
 
 def test_f_number_relative_rule_is_unchanged_for_large_values():
     assert f_number_row(100.05, 100.0)["result"] == "partial"  # 0.05 %, absolute 0.05
-    assert f_number_row(100.5, 100.0)["result"] == "fail"
+    assert f_number_row(100.5, 100.0)["result"] == "partial"  # 0.5 %, within S of 1 %
+    assert f_number_row(102.0, 100.0)["result"] == "fail"
 
 
 def test_f_number_exact_match_stays_a_match():
@@ -76,7 +77,7 @@ def test_f_number_exact_match_stays_a_match():
 
 
 def test_row_is_the_worse_of_focal_length_and_f_number():
-    assert f_number_row(3.457, 3.4523, focal_ours=50.2)["result"] == "fail"
+    assert f_number_row(3.457, 3.4523, focal_ours=51.0)["result"] == "fail"  # 2 % of 50
     assert f_number_row(3.457, 3.4523, focal_ours=float("nan"))["result"] == "fail"
 
 

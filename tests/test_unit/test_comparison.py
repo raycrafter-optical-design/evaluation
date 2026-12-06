@@ -59,7 +59,13 @@ def test_rows_with_manual_status_and_tally():
     }
     rows = evaluate_rows(comparison, {"r.json": {"x": [2.0]}})
     assert [r["result"] for r in rows] == ["match", "fail"]
-    assert tally_counts(rows) == {"match": 1, "partial": 0, "fail": 1}
+    assert tally_counts(rows) == {
+        "match": 1,
+        "partial": 0,
+        "fail": 1,
+        "unsure": 0,
+        "improvable": 1,
+    }
     assert "chip bad" in verdict_rows_html(rows)
 
 

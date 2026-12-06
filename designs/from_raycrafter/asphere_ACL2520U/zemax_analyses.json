@@ -29,5 +29,13 @@
   "huygens_mtf_pupil": "S_512x512",
   "huygens_mtf_image": "S_512x512",
   "geometric_mtf": true
+ },
+ "pop": {
+  "fields": [
+   1,
+   2
+  ],
+  "sampling": 1024,
+  "reason": "evaluation #160: Zemax's FFT and Huygens MTFs differ by more than S here, so Zemax's Physical Optics Propagation is the tie-breaker; stored and shown, not scored"
  }
 }

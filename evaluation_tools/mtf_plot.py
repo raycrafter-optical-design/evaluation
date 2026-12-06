@@ -6,7 +6,7 @@ red. Both are drawn because they weight the pupil differently where its ray dens
 cosine varies, and then neither is a reference for RayCrafter (``pages/diffraction_rows.py``).
 
 Where there is a Huygens MTF the band between the two Zemax curves is shaded, each curve is also
-drawn as a thin line, and a note on the plot gives how far apart they are against the fail limit
+drawn as a thin line, and a note on the plot gives how far apart they are against the scale S
 (``tolerances.MTF.partial``), so that "matching Zemax" is seen to be a range, not a line.
 """
 
@@ -108,11 +108,9 @@ def plot_zemax_mtf(
 
 def _draw_band(axes: Any, fft_curves: dict, huygens_curves: dict) -> None:
     """Shade the band between Zemax's two MTFs (both azimuths, one legend entry that says how wide
-    it is against the fail limit)."""
+    it is against the scale S)."""
     gap = widest_gap(fft_curves, huygens_curves)
-    verdict = (
-        f"more than the {MTF.partial:g} fail limit" if gap > MTF.partial else "within the limit"
-    )
+    verdict = f"more than the {MTF.partial:g} scale S" if gap > MTF.partial else "within the limit"
     for position, name in enumerate(("Tangential", "Sagittal")):
         frequency, lower, upper = zemax_band(fft_curves, huygens_curves, name)
         axes.fill_between(

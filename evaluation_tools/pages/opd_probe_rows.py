@@ -5,7 +5,7 @@ from __future__ import annotations
 
 from evaluation_tools.differences import largest
 from evaluation_tools.pages import tolerances
-from evaluation_tools.pages.rows import DETAIL_MARK, not_given, row
+from evaluation_tools.pages.rows import DETAIL_MARK, not_given, row, status_by_value
 
 ISSUE = "https://github.com/raycrafter-optical-design/raycrafter/issues/217"
 
@@ -53,14 +53,18 @@ def opd_probe_rows(probe: dict) -> list[dict]:
         ("all_rays", "all rays", tolerances.OPD_PER_RAY),
     ):
         values = _by_field("mode_1", measure, fields)
-        rows.append(
-            row(
-                f"Per-ray OPD against Zemax's mode 1 (as exported), {label}, every field",
-                largest(values),
-                tolerance,
-                base.format(values=_listed(values)),
-            )
+        verdict = row(
+            f"Per-ray OPD against Zemax's mode 1 (as exported), {label}, every field",
+            largest(values),
+            tolerance,
+            base.format(values=_listed(values)),
         )
+        # S is 0.02 waves or 1 % of Zemax's own RMS OPD at the field, where larger (the probe's
+        # OPD is tens of waves, which gives no diffraction image: as the RMS wavefront rows)
+        verdict["result"] = status_by_value(
+            values, [field["zemax_opd_rms_waves"] for field in fields], tolerance
+        )
+        rows.append(verdict)
     if "mode_0" in fields[0]:
         mode_0 = _by_field("mode_0", "all_rays", fields)
         between = [field["zemax_mode_1_minus_mode_0_rms_waves"] for field in fields]

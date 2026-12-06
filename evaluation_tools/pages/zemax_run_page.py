@@ -35,6 +35,8 @@ from evaluation_tools.pages.rows import (
     not_compared_html,
     summary_of,
 )
+from evaluation_tools.pages.verdict_tags import tags_html
+from evaluation_tools.pages.working_conditions import conditions_of
 from evaluation_tools.pages.zemax_run import (
     COMPARISON,
     CURVED,
@@ -67,7 +69,9 @@ def verdict_table_of(rows: list[dict], tool: str = "raycrafter") -> str:
     lines = []
     for entry in rows:
         flag = (
-            f'<span class="flag">{html.escape(entry["flag"])}</span> ' if entry.get("flag") else ""
+            f'<span class="flag">{html.escape(entry["flag"])}</span> '
+            if entry.get("flag") and entry.get("route") != "shortcut"
+            else ""
         )
         note = (
             f'{flag}<span class="src">{linked(summary_of(entry["note"]))}</span>'
@@ -77,7 +81,7 @@ def verdict_table_of(rows: list[dict], tool: str = "raycrafter") -> str:
         )
         chip = (
             f'<span class="chip {STATUS_CLASS[entry["result"]]}">'
-            f"{STATUS_LABEL[entry['result']]}</span>"
+            f"{STATUS_LABEL[entry['result']]}</span>{tags_html(entry, depth=4)}"
         )
         row_class = ' class="flagged"' if entry.get("flag") else ""
         lines.append(
@@ -306,6 +310,7 @@ def raycrafter_html(
     optiland: dict,
     row_notes: dict[str, str] | None = None,
     intro: str = "",
+    pop_folder: Path | None = None,
 ) -> tuple[str, list[dict], dict | None]:
     """RayCrafter's section, its rows, and the "Zemax disagrees with itself" parts of the page
     (``zemax_spread.parts_for``; None if the design is not affected); a short note where it was
@@ -387,7 +392,7 @@ def raycrafter_html(
         if "surrogate" in raycrafter
         else "What RayCrafter said when it imported the file"
     )
-    spread = zemax_spread.parts_for(raycrafter, [*authored_rows, *rows, *unscored])
+    spread = zemax_spread.parts_for(raycrafter, [*authored_rows, *rows, *unscored], pop_folder)
     return (
         f"""<section id="verdict-raycrafter">
   <h2>RayCrafter against Zemax</h2>
@@ -469,11 +474,22 @@ def build(
     raycrafter = load_json(raycrafter_path) if raycrafter_path.exists() else None
     design = load_json(design_dir / "design.json")
     row_notes = design.get("row_notes", {})
-    with tolerances.overridden(tolerance_overrides or {}):
+    conditions = conditions_of(design, raycrafter, optiland)
+    with (
+        tolerances.overridden(tolerance_overrides or {}),
+        tolerances.working_conditions(conditions),
+    ):
         ours = zemax_run_cases.with_notes(optiland_rows(optiland), row_notes.get("optiland", {}))
-    with tolerances.overridden(tolerance_overrides or {}):
+    with (
+        tolerances.overridden(tolerance_overrides or {}),
+        tolerances.working_conditions(conditions),
+    ):
         theirs_html, theirs, spread = raycrafter_html(
-            raycrafter, optiland, row_notes.get("raycrafter", {}), raycrafter_intro
+            raycrafter,
+            optiland,
+            row_notes.get("raycrafter", {}),
+            raycrafter_intro,
+            design_dir / "Zemax_reference_output" / "pop",
         )
     if spread:
         theirs_html += "\n" + spread["section"]

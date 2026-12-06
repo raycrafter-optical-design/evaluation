@@ -2,7 +2,7 @@
 section with the numbers and plots, the extra sentences in the verdict rows' notes, and the short
 note on the landing page.
 
-Where Zemax's own two numbers for one quantity differ by more than that quantity's fail limit, a
+Where Zemax's own two numbers for one quantity differ by more than that quantity's scale S, a
 verdict of "matches Zemax" is not well defined (the numbers: ``evaluation_tools/zemax_spread.py``;
 the plots: ``mtf_plot.py`` and ``strehl_plot.py``). Nothing here changes a tolerance or a verdict:
 the limit used is ``tolerances.MTF.partial`` or ``tolerances.STREHL.partial``, as the rows use
@@ -21,8 +21,10 @@ from __future__ import annotations
 import html
 import math
 import re
+from pathlib import Path
 from typing import Any
 
+from evaluation_tools import pop_mtf
 from evaluation_tools.pages import tolerances
 from evaluation_tools.pages.rows import join_notes
 from evaluation_tools.zemax_spread import band_position, strehl_numbers, strehl_spread
@@ -126,7 +128,7 @@ def summarise(results: dict) -> dict | None:
     -------
     dict
         ``fields`` (``fields_of``), ``mtf_over`` and ``strehl_over`` (the fields where Zemax's own
-        numbers differ by more than the quantity's fail limit), ``figs`` (the results' figures).
+        numbers differ by more than the quantity's scale S), ``figs`` (the results' figures).
     """
     fields = fields_of(results)
     mtf_fields = [field for field in fields if field["mtf"]]
@@ -170,11 +172,11 @@ def position_text(position: dict, limit: float, decimals: int = 3) -> str:
         )
     if where == "beside":
         return (
-            f"beside the band: {outside:.{decimals}f} outside it, which is within the fail limit "
+            f"beside the band: {outside:.{decimals}f} outside it, which is within the scale S "
             f"of {limit:g}"
         )
     if where == "outside":
-        return f"outside the band by {outside:.{decimals}f}, more than the fail limit of {limit:g}"
+        return f"outside the band by {outside:.{decimals}f}, more than the scale S of {limit:g}"
     return "not defined (RayCrafter has no value there)"
 
 
@@ -198,8 +200,8 @@ def mtf_note(summary: dict) -> str:
     section "Zemax against itself")."""
     widest = max(field["mtf"]["fft_vs_huygens"] for field in summary["mtf_over"])
     return (
-        f"Zemax's own FFT and Huygens MTFs differ by up to {widest:.3f} (fail limit "
-        f"{MTF_LIMIT:g}), so matching Zemax is a band, not a line (see Zemax against itself)"
+        f"Zemax's own MTFs differ by up to {widest:.3f} (S {MTF_LIMIT:g}): a band, not a line "
+        "(see Zemax against itself)"
     )
 
 
@@ -208,7 +210,7 @@ def strehl_note(summary: dict) -> str:
     "Zemax against itself")."""
     if summary["strehl_over"]:
         return (
-            f"Zemax's own Strehl numbers differ by more than the fail limit ({STREHL_LIMIT:g}) at "
+            f"Zemax's own Strehl numbers differ by more than the scale S ({STREHL_LIMIT:g}) at "
             f"{', '.join(f['label'] for f in summary['strehl_over'])}: see Zemax against itself"
         )
     return (
@@ -243,7 +245,8 @@ def annotate_rows(rows: list[dict], summary: dict | None) -> list[dict]:
     annotated = []
     for entry in rows:
         label, extra = entry["label"], ""
-        if entry.get("result") not in ("match", None):  # a row with no verdict has its own text
+        # a row with no verdict has its own text; a Zemax unsure row already says it
+        if entry.get("result") not in ("match", "unsure", None):
             if is_mtf_row(label) and summary["mtf_over"]:
                 extra = mtf_note(summary) if "one wavelength" in label else POINTER_NOTE
             elif is_strehl_row(label) and summary["strehl_fields"]:
@@ -258,7 +261,7 @@ def annotate_rows(rows: list[dict], summary: dict | None) -> list[dict]:
 
 def affected(summary: dict | None, rows: list[dict]) -> list[str]:
     """The quantities ("mtf", "strehl") of a design for which Zemax's own numbers differ by more
-    than the fail limit and some row of that quantity is not a match (a row with no verdict, "not
+    than the scale S and some row of that quantity is not a match (a row with no verdict, "not
     comparable", counts as not a match)."""
     if summary is None:
         return []
@@ -294,25 +297,23 @@ def spread_summary_text(summary: dict, quantities: list[str], rows: list[dict]) 
     parts = []
     if "mtf" in quantities:
         widest = max(f["mtf"]["fft_vs_huygens"] for f in summary["mtf_over"])
-        parts.append(
-            f"FFT and Huygens MTFs differ by up to {widest:.3f} (fail limit {MTF_LIMIT:g})"
-        )
+        parts.append(f"FFT and Huygens MTFs differ by up to {widest:.3f} (S {MTF_LIMIT:g})")
     if "strehl" in quantities:
         widest = max(strehl_spread(f["strehl"]) for f in summary["strehl_over"])
         parts.append(
             f"Huygens PSF and Wavefront Map Strehl ratios differ by up to {widest:.3f} "
-            f"(fail limit {STREHL_LIMIT:g})"
+            f"(S {STREHL_LIMIT:g})"
         )
     return "Zemax disagrees with itself: " + "; ".join(parts)
 
 
 def _places(fields: list[dict], where_of: Any, limit: float) -> str:
     """Where RayCrafter is against the band, by field: "inside the band at ...; beside the
-    band (outside by up to the fail limit) at ...; outside the band (by more) at ..." (``where_of`` gives a
+    band (outside by up to the scale S) at ...; outside the band (by more) at ..." (``where_of`` gives a
     field's "inside", "beside" or "outside"; only those that occur are named)."""
     words = {
         "inside": "inside the band",
-        "beside": f"beside the band (outside it by up to the fail limit of {limit:g})",
+        "beside": f"beside the band (outside it by up to the scale S of {limit:g})",
         "outside": f"outside the band (by more than {limit:g})",
     }
     groups: dict[str, list[str]] = {name: [] for name in words}
@@ -327,7 +328,7 @@ def _places(fields: list[dict], where_of: Any, limit: float) -> str:
 
 def callout_html(summary: dict, quantities: list[str], rows: list[dict]) -> str:
     """The box near the top of the page, in plain words, with the size of Zemax's own spread
-    against the fail limit and links to the plots and numbers.
+    against the scale S and links to the plots and numbers.
 
     Parameters
     ----------
@@ -355,7 +356,7 @@ def callout_html(summary: dict, quantities: list[str], rows: list[dict]) -> str:
         items.append(
             f"<li><strong>MTF.</strong> Zemax's FFT and Huygens MTFs differ by up to "
             f"<strong>{widest:.3f}</strong> (at {html.escape(field['label'])}), "
-            f"<strong>{widest / MTF_LIMIT:.1f} times</strong> our fail limit of {MTF_LIMIT:g}. "
+            f"<strong>{widest / MTF_LIMIT:.1f} times</strong> our scale S of {MTF_LIMIT:g}. "
             f"Over all frequencies RayCrafter's MTF is {html.escape(position)}. "
             f"Plots: {links or 'in the section below'}.</li>"
         )
@@ -373,7 +374,7 @@ def callout_html(summary: dict, quantities: list[str], rows: list[dict]) -> str:
             items.append(
                 f"<li><strong>Strehl ratio.</strong> Zemax's Huygens PSF and the Strehl ratio of "
                 f"its own Wavefront Map differ by up to <strong>{widest:.4f}</strong> "
-                f"({widest / STREHL_LIMIT:.2f} times the fail limit of {STREHL_LIMIT:g}). "
+                f"({widest / STREHL_LIMIT:.2f} times the scale S of {STREHL_LIMIT:g}). "
                 f"RayCrafter's Strehl ratio is {places}. "
                 '<a href="#spread-strehl">Plot of every Zemax number</a>.</li>'
             )
@@ -392,11 +393,11 @@ def callout_html(summary: dict, quantities: list[str], rows: list[dict]) -> str:
     return f"""
   <div class="callout warn" id="{CALLOUT_ID}"><strong class="h">Zemax disagrees with itself here,
   so "matching Zemax" is not well defined</strong>
-  <p>Zemax's FFT and Huygens methods differ by more than our fail limit, so a single Zemax
-  number is not the whole truth. The rows below keep their verdicts, each against one number.
-  Inside the band between the two, RayCrafter is no further from either than they are from each
-  other; outside it, it is further from both. The numbers are in
-  <a href="#{SECTION_ID}">Zemax against itself</a>.</p>
+  <p>Zemax's FFT and Huygens methods differ by more than the scale S, so a single Zemax
+  number is not the whole truth. A row that is not a match there is labelled <b>Zemax
+  unsure</b>, counted apart from the failures. Inside the band between the two, RayCrafter is
+  no further from either than they are from each other; outside it, it is further from both. The
+  numbers are in <a href="#{SECTION_ID}">Zemax against itself</a>.</p>
   <ul>{"".join(items)}</ul></div>
 """
 
@@ -484,7 +485,7 @@ def section_html(summary: dict, quantities: list[str]) -> str:
             "  <p>Zemax computes the MTF two ways. The values are at the spatial frequency where "
             "its two curves differ most (the worse azimuth). RayCrafter is <em>inside</em> the "
             "band when it lies between the two Zemax values, <em>beside</em> it when it is "
-            f"outside by up to the fail limit ({MTF_LIMIT:g}), and <em>outside</em> it beyond "
+            f"outside by up to the scale S ({MTF_LIMIT:g}), and <em>outside</em> it beyond "
             "that; the last column is the largest such distance over all frequencies. The band "
             "is shaded in the plots.</p>\n" + _mtf_table(summary)
         )
@@ -517,11 +518,55 @@ def section_html(summary: dict, quantities: list[str]) -> str:
     pair = '  <div class="pair">\n' + "\n".join(figures) + "\n  </div>\n" if figures else ""
     return (
         f'<section id="{SECTION_ID}">\n  <h2>Zemax against itself</h2>\n'
-        "  <p>Where Zemax's own two methods disagree by more than the fail limit, a single Zemax "
-        "number is not what RayCrafter should match. Both Zemax numbers are shown here and in "
-        "the plots, with RayCrafter's. No tolerance or verdict is changed by this section. "
-        "RMS wavefront against field has one Zemax number only, so there is nothing to spread "
-        "for it.</p>\n" + "\n".join(parts) + "\n" + pair + "</section>\n"
+        "  <p>Where Zemax's own two methods differ by more than the scale S, a single Zemax "
+        "number is not what RayCrafter should match, and rows that do not match are labelled "
+        "Zemax unsure (evaluation #160). Both numbers are shown here and in the plots, with "
+        "RayCrafter's. RMS wavefront has one Zemax number per field, so no spread.</p>\n"
+        + "\n".join(parts)
+        + "\n"
+        + pair
+        + "</section>\n"
+    )
+
+
+def pop_table_html(summary: dict, folder: Path) -> str:
+    """Zemax's Physical Optics Propagation MTF at the frequency where its FFT and Huygens MTFs
+    differ most, for each field that has a POP file in ``folder`` (``pop/``); "" if none does.
+
+    Shown, not scored: POP propagates the wave itself, so it relies on neither shortcut, and tells
+    which of the two Zemax MTFs RayCrafter should be near (evaluation #160).
+    """
+    lines = []
+    for field in (f for f in summary["fields"] if f["mtf"]):
+        path = folder / f"field_{field['index'] + 1}_irradiance.csv"
+        if not path.exists():
+            continue
+        widest = field["mtf"]["at_widest"]
+        popped = pop_mtf.mtf_at(path, widest["frequency_per_mm"])
+        name = field["mtf"]["azimuth"]
+        lines.append(
+            "    <tr>"
+            f"<td>{html.escape(field['label'])}</td>"
+            f'<td class="num">{widest["frequency_per_mm"]:.0f}</td>'
+            f'<td class="num">{widest["zemax_fft"]:.3f}</td>'
+            f'<td class="num">{widest["zemax_huygens"]:.3f}</td>'
+            f'<td class="num">{popped[name]:.3f}</td>'
+            f'<td class="num">{widest["raycrafter"]:.3f}</td>'
+            "</tr>"
+        )
+    if not lines:
+        return ""
+    return (
+        "  <h3>MTF by Physical Optics Propagation</h3>\n"
+        "  <p>Zemax's Physical Optics Propagation carries the wave from the entrance pupil to the "
+        "image, so it uses neither the FFT nor the Huygens shortcut. Its MTF, from the stored "
+        "irradiance, is at the same frequency and azimuth as the two above. Shown, not scored.</p>\n"
+        '  <div class="scroll"><table>\n  <thead><tr><th>Field</th>'
+        '<th class="num">At (cycles/mm)</th><th class="num">Zemax FFT MTF</th>'
+        '<th class="num">Zemax Huygens MTF</th><th class="num">Zemax POP MTF</th>'
+        '<th class="num">RayCrafter MTF</th></tr></thead>\n  <tbody>\n'
+        + "\n".join(lines)
+        + "\n  </tbody></table></div>\n"
     )
 
 
@@ -543,7 +588,7 @@ def insert_section(body: str, section: str) -> str:
     return body + section
 
 
-def parts_for(results: dict, rows: list[dict]) -> dict | None:
+def parts_for(results: dict, rows: list[dict], pop_folder: Path | None = None) -> dict | None:
     """Everything a page builder needs, or None where the design is not affected.
 
     Parameters
@@ -552,6 +597,9 @@ def parts_for(results: dict, rows: list[dict]) -> dict | None:
         The design's ``zemax_comparison.json``.
     rows : list of dict
         Its RayCrafter verdict rows, scored or not.
+    pop_folder : pathlib.Path or None
+        The design's ``Zemax_reference_output/pop/``; where it holds Physical Optics Propagation
+        files they are shown in the section.
 
     Returns
     -------
@@ -562,8 +610,12 @@ def parts_for(results: dict, rows: list[dict]) -> dict | None:
     quantities = affected(summary, rows)
     if not quantities:
         return None
+    section = section_html(summary, quantities)
+    popped = pop_table_html(summary, pop_folder) if pop_folder and pop_folder.is_dir() else ""
+    if popped:
+        section = section.replace("</section>\n", popped + "</section>\n")
     return {
         "callout": callout_html(summary, quantities, rows),
-        "section": section_html(summary, quantities),
+        "section": section,
         "landing": spread_summary_text(summary, quantities, rows),
     }

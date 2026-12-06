@@ -32,6 +32,32 @@ Designs are of three kinds, in three folders:
 - `designs/blackbox/<lens>/`: a vendor's black-box lens, which Zemax traces without showing what is
   inside. Does the surrogate fitted to it give what Zemax gives? (evaluation #26)
 
+### What a verdict means (evaluation #160)
+
+Each quantity has a scale **S**, the smallest difference that matters (one you could measure in the
+lab, or that would change which design you pick), with its reason in `evaluation_tools/pages/tolerances.py`.
+S is the depth of focus (wavelength / NA squared) for focus and axial positions, the Airy radius
+(0.61 wavelength / NA) for ray positions, 10 % for an RMS spot, 1 % for focal length and f-number,
+0.01 waves (or 1 % of Zemax's value, if larger) for RMS wavefront, 0.05 for the Strehl ratio and 0.03
+for the MTF; the NA and wavelength are Zemax's own. Every other quantity keeps its earlier limit as
+both S and its numerical precision. One scale serves RayCrafter, Optiland and the surrogates.
+
+- **Match**: the difference is within S/100, or within the earlier match limit (numerical
+  precision), or it is fully explained by a verified Zemax approximation (route c: the linear
+  pupil-mapping MTF rows of `pages/linear_mapping.py`, where forcing RayCrafter onto Zemax's
+  shortcut brings it within the match limit, #141). Those rows are tagged *Zemax shortcut*.
+- **Partial**: within S. **Fail**: beyond S.
+- **Zemax unsure**: Zemax's own two methods (FFT and Huygens MTF; Huygens PSF, wavefront map and
+  FFT PSF Strehl numbers) differ by more than S for that row, so Zemax cannot referee it. It
+  replaces Partial and Fail there, with its own colour, and is counted apart.
+- **can be improved**: a small tag on any row beyond the earlier match limit that is not a Zemax
+  shortcut (linked to its issue where known). The scoreboard and landing page count it per
+  column: `1080 / 54 / 2 (59 can be improved, 7 Zemax unsure)`.
+- **Drift guard**: on each pin move the scoreboard and landing page list rows whose difference grew
+  more than twice since the previous stored result (`drift.py`, from the git history of `verdict_rows.json`).
+- Zemax's Physical Optics Propagation is an opt-in third method for the unsure MTF rows
+  (`"pop"` in `zemax_analyses.json`, `RUN_ZEMAX.md`); it is stored and shown, not scored yet.
+
 The Optiland problems found along the way, with reproductions and their upstream reports, are in
 [`upstream/`](upstream/). That folder is about Optiland alone.
 
@@ -71,6 +97,10 @@ evaluation_tools/
   build_summary.py         builds every page, the landing page and the redirects
   failure_causes.py        the quantity and the cause of each partial or fail row, read from its note (rules and their test)
   failures_plots.py        the figures of failures/index.html (pages/failures_page.py builds the page)
+  drift.py                 the drift guard: rows whose difference grew more than twice since the previous
+                           pin, from the git history of verdict_rows.json (which build_summary writes)
+  pop_mtf.py               the MTF of Zemax's Physical Optics Propagation, from the stored irradiance
+                           (shown in "Zemax against itself", not scored)
   scoreboard.py            prints the landing page's counts and every row that does not match
   note_length.py           finds text blocks on a page longer than 400 visible characters (outside <details>);
                            run by tests/test_unit/test_note_length.py over every committed page
@@ -99,6 +129,7 @@ evaluation_tools/
     image_height_angles.py   the beam angle of a field given as a real image height (RayCrafter's chief
                              ray lands there), and RayCrafter's rays at Zemax's pupil points at that angle
     zemax_settings.py        what that run does for each design
+    zemax_pop.py             the opt-in Physical Optics Propagation step (`"pop"` in zemax_analyses.json, #160)
     zemax_archive.py         that run's opening of a vendor archive (.zar) or loose download (.zmx, .ZBB, .ZDA): black boxes placed (and, for a bench with a black box, spliced into its export)
     zar_file.py              a vendor archive read without Zemax (its LZW), for Optiland
     zemax_glass.py           that run's glass index tables and ignored surfaces
@@ -180,6 +211,8 @@ evaluation_tools/
                            raycrafter_page.py (the page and its verdict assembly), raycrafter_rows.py and
                            raycrafter_image_rows.py (its rows: ray, light and glass; spot, wavefront, MTF), raycrafter_sections.py, cut_beam_rows.py,
                            row_links.py (each verdict row's label links to the plot or table it comes from),
+                           working_conditions.py (Zemax's NA and wavelength for the scales S that depend on them),
+                           verdict_tags.py (the "can be improved" and "Zemax shortcut" tags on a row),
                            zemax_spread.py (the "Zemax disagrees with itself" box under a page's lede, its section
                            "Zemax against itself", the extra sentence in the MTF, Strehl and RMS wavefront rows' notes
                            and the landing page's one-line note; verdicts and tolerances untouched),

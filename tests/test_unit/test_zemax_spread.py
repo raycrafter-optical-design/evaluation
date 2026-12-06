@@ -103,7 +103,7 @@ def test_mtf_plot_shows_both_zemax_curves_the_band_and_names_raycrafter():
     assert "RayCrafter, tangential" in labels
     assert "Zemax FFT, tangential" in labels and "Zemax Huygens, sagittal" in labels
     band = [text for text in labels if text.startswith("Band between Zemax FFT and Huygens")]
-    assert band and "0.100 apart" in band[0] and f"{tolerances.MTF.partial:g} fail limit" in band[0]
+    assert band and "0.100 apart" in band[0] and f"{tolerances.MTF.partial:g} scale S" in band[0]
     assert widest_gap(curves(0.0), curves(0.1)) == pytest.approx(0.1)
 
 
@@ -121,7 +121,7 @@ FIELDS = [
         10.0,
         {
             "zemax": 0.328,
-            "zemax_wavefront_map_strehl": 0.308,
+            "zemax_wavefront_map_strehl": 0.268,
             "zemax_fft_psf_peak": 0.35,
             "raycrafter": 0.404,
         },
@@ -226,7 +226,7 @@ def test_a_results_file_without_the_two_methods_has_no_mtf_record():
 def test_notes_give_both_zemax_values_and_where_raycrafter_sits():
     rows = page.annotate_rows(ROWS, page.summarise(RESULTS))
     mtf = rows[0]["note"]
-    assert "differ by up to 0.150 (fail limit 0.02)" in mtf
+    assert "differ by up to 0.150 (S 0.03)" in mtf
     assert "a band, not a line" in mtf
     assert "a note" in mtf  # what the row said before stays
     assert "one-wavelength row" in rows[1]["note"]
@@ -266,8 +266,8 @@ def test_the_box_says_it_in_plain_words_with_the_size_against_the_limit():
     parts = page.parts_for(RESULTS, ROWS)
     box = " ".join(parts["callout"].split())  # the markup wraps its lines
     assert "Zemax disagrees with itself here" in box
-    assert "differ by more than our fail limit" in box
-    assert "up to <strong>0.150</strong>" in box and "7.5 times" in box
+    assert "differ by more than the scale S" in box
+    assert "up to <strong>0.150</strong>" in box and "5.0 times" in box
     assert 'href="#spread-mtf-field-2"' in box  # the plot it links to is one the section draws
     assert 'href="#spread-strehl"' in box
     assert 'id="spread-mtf-field-2"' in parts["section"]
@@ -319,5 +319,5 @@ def test_the_section_holds_both_zemax_values_and_where_raycrafter_sits_at_each_f
     assert "0.900" in section and "0.750" in section
     assert "0.150" in section
     assert "inside the band, 0.070 from the nearer Zemax value" in section
-    assert "outside the band by 0.250, more than the fail limit" in section
-    assert "0.328" in section and "0.308" in section and "0.350" in section
+    assert "outside the band by 0.250, more than the scale S" in section
+    assert "0.328" in section and "0.268" in section and "0.350" in section

@@ -37,6 +37,8 @@ def test_each_tool_is_scored_on_its_own():
         "match": 0,
         "partial": 1,
         "fail": 0,
+        "unsure": 0,
+        "improvable": 1,  # a Partial is beyond the match limit and not a Zemax shortcut
     }
     table = comparison.verdict_head_html(rows) + comparison.verdict_rows_html(rows)
     assert '<th class="num">RayCrafter</th>' in table and "0.4800" in table
