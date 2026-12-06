@@ -57,10 +57,16 @@ DEFINITION = "definition"
 SAMPLING = "sampling"
 CONVENTION = "convention"
 BLACKBOX = "blackbox"
+LINEAR_MAPPING = "zemax_linear_mapping"
 NONE = "none"
 
 # key: (title on the page, one-line meaning). In the order the page shows them.
 CAUSES: dict[str, tuple[str, str]] = {
+    LINEAR_MAPPING: (
+        "Zemax's FFT MTF: linear pupil mapping",
+        "Zemax's FFT MTF takes the direction cosine as linear in the pupil; RayCrafter uses the "
+        "real cosines (evaluation #141)",
+    ),
     DISAGREES: ("Zemax disagrees with itself", "Zemax's own numbers for it differ"),
     ISSUE: ("Linked issue", "the row's note cites an issue"),
     DEFINITION: ("Definition or data differ", "the two programs define it differently"),
@@ -73,6 +79,7 @@ CAUSES: dict[str, tuple[str, str]] = {
 # Text rules on a row's short note (what the page shows; never the collapsed detail), first match
 # wins, in this order. Each is a phrase the notes already use for that cause.
 TEXT_RULES: list[tuple[str, str]] = [
+    (LINEAR_MAPPING, r"linear pupil mapping"),
     (DISAGREES, r"Zemax against itself|differ by (?:more than|up to)|pupil mapping|no trusted"),
     (BLACKBOX, r"black[- ]?box|surrogate|vendor's file"),
     (
@@ -122,20 +129,20 @@ def cause_of(row: dict) -> tuple[str, str]:
     Returns
     -------
     tuple of (str, str)
-        The key of ``CAUSES``, and the issue the note cites first ("" if it cites none). Zemax
-        disagreeing with itself and a black box come before an issue; an issue before the
+        The key of ``CAUSES``, and the issue the note cites first ("" if it cites none). Zemax's
+        linear pupil mapping, Zemax disagreeing with itself and a black box come before an issue; an issue before the
         wording rules; ``NONE`` where the note names nothing.
     """
     note = summary_of(row.get("note", ""))
     text = f"{row['label']}. {note}"
     issues = issues_in(note)
     first_issue = issues[0] if issues else ""
-    for cause, pattern in TEXT_RULES[:2]:
+    for cause, pattern in TEXT_RULES[:3]:
         if re.search(pattern, text):
             return cause, first_issue
     if first_issue:
         return ISSUE, first_issue
-    for cause, pattern in TEXT_RULES[2:]:
+    for cause, pattern in TEXT_RULES[3:]:
         if re.search(pattern, note):
             return cause, ""
     return NONE, ""

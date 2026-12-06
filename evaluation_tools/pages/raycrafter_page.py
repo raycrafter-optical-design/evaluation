@@ -18,7 +18,7 @@ import numpy as np
 from evaluation_tools.designs import load_json
 from evaluation_tools.differences import largest, worst_absolute, worst_relative_percent
 from evaluation_tools.from_raycrafter.export_record import RECORD_FILE
-from evaluation_tools.pages import tolerances, zemax_spread
+from evaluation_tools.pages import linear_mapping, tolerances, zemax_spread
 from evaluation_tools.pages.comparison import tally_counts, verdicts
 from evaluation_tools.pages.cut_beam_rows import cut_beam_rows
 from evaluation_tools.pages.design_progress import insert_design_progress
@@ -1253,6 +1253,7 @@ def build_design(design_dir: Path, write: bool = True) -> dict:
         return entry | {"new_export": (design_dir / "superseded").is_dir()}
     results = load_json(path)
     rows = zemax_spread.annotate_rows(verdict_rows(results), zemax_spread.summarise(results))
+    rows = linear_mapping.annotate_rows(rows, design_dir.name, results)
     scored = [row for row in rows if row["result"]]
     entry |= {"raycrafter_counts": tally_counts(scored), "raycrafter_rows": verdicts(scored)}
     spread = zemax_spread.parts_for(results, rows)

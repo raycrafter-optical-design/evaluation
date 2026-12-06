@@ -19,7 +19,14 @@ from datetime import date
 from pathlib import Path
 
 from evaluation_tools import failures_plots
-from evaluation_tools.failure_causes import CAUSES, NONE, cause_of, issue_url, quantity_of
+from evaluation_tools.failure_causes import (
+    CAUSES,
+    LINEAR_MAPPING,
+    NONE,
+    cause_of,
+    issue_url,
+    quantity_of,
+)
 from evaluation_tools.pages import site_frame
 from evaluation_tools.pages.landing import page_link
 from evaluation_tools.pages.output import write_page
@@ -43,6 +50,21 @@ LEDE = (
     "Every partial and fail row, grouped by what it is of and what the data says it is due to. "
     "A cause is only what a row's note already records; where it records none, the row is "
     "listed under <b>No cause recorded</b>."
+)
+
+
+LINEAR_MAPPING_EXPLAINER = (
+    '<div class="callout warn" id="linear-mapping">'
+    '<strong class="h">Zemax\'s FFT MTF: linear pupil mapping '
+    '(<a href="https://github.com/raycrafter-optical-design/evaluation/issues/141">'
+    "evaluation #141</a>)</strong>"
+    "<p>Zemax's FFT MTF takes the direction cosine as linear in the pupil coordinate; RayCrafter "
+    "uses the real cosines. The RayCrafter minus Zemax MTF difference follows Zemax's own "
+    "departure from that mapping (r = 0.98 over 58 fields), and forcing RayCrafter onto it "
+    "brings 18 of these rows within the match limit.</p>"
+    "<p>These rows are still <b>Partial</b>: RayCrafter, the verdicts and the thresholds are "
+    "unchanged, and this is not a pass. It is shown so that the project owner can decide what to do.</p>"
+    "</div>"
 )
 
 
@@ -158,7 +180,7 @@ def cause_lists_html(records: list[dict]) -> str:
         groups.items(), key=lambda g: (order.index(g[0][0]), g[0][1])
     ):
         group.sort(key=lambda r: (r["result"] != "fail", r["design"], r["label"]))
-        opened = " open" if cause == NONE else ""
+        opened = " open" if cause in (NONE, LINEAR_MAPPING) else ""
         items = "\n".join(row_html(record) for record in group)
         parts.append(
             f'<details class="cause"{opened}>{cause_header_html(cause, issue, group)}'
@@ -178,6 +200,9 @@ def tool_section_html(tool: str, records: list[dict], figure_names: dict[str, st
         f'<span class="count warn">{partials} partial</span>'
         f" · <b>{unexplained}</b> with no cause recorded</p>"
     )
+    explainer = (
+        LINEAR_MAPPING_EXPLAINER if any(r["cause"] == LINEAR_MAPPING for r in records) else ""
+    )
     figures = "".join(
         f'<figure><div class="plate"><img src="figs/{figure_names[key]}" '
         f'alt="{html.escape(title)}: {name}"></div></figure>'
@@ -185,7 +210,7 @@ def tool_section_html(tool: str, records: list[dict], figure_names: dict[str, st
     )
     return (
         f'<section class="toolpane" id="tool-{tool}" data-tool="{tool}">'
-        f"<h2>{html.escape(name)}</h2>{summary}"
+        f"<h2>{html.escape(name)}</h2>{summary}{explainer}"
         f'<div class="figgrid">{figures}</div>'
         f"<h3>Rows by cause</h3>\n{cause_lists_html(records)}</section>"
     )
