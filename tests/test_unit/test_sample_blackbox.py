@@ -150,6 +150,15 @@ def test_a_ray_zemax_does_not_trace_is_reported_with_its_codes_and_wavelength():
         sampling.check_domain(SimpleNamespace(trace=trace), domain, waves=3)
 
 
+def test_a_system_zemax_cannot_trace_is_reported_with_the_stage_and_status():
+    def trace(rays, surface, wave):
+        raise RuntimeError("Zemax's batch ray trace gave no result; system status: bad box")
+
+    with pytest.raises(RuntimeError, match=r"after widening: .*bad box"):
+        sampling.check_traceable(SimpleNamespace(trace=trace), "after widening")
+    sampling.check_traceable(SimpleNamespace(trace=lambda *a: [{}]), "as loaded")
+
+
 # ---------------------------------------------- probing a design (review round 14)
 
 

@@ -241,6 +241,15 @@ def widen(probe: Probe, settings: dict[str, Any], name: str = "") -> dict[str, f
     return {"pupil_radius_mm": radius_mm, "largest_field_deg": largest_deg}
 
 
+def check_traceable(probe: Probe, stage: str) -> None:
+    """Trace the on-axis chief ray to the stop at the first wavelength; stop, naming ``stage``
+    (what was just changed), if Zemax cannot trace the system at all."""
+    try:
+        probe.trace([(0.0, 0.0, 0.0, 0.0)], STOP_SURFACE, 1)
+    except RuntimeError as error:
+        raise RuntimeError(f"{stage}: {error}") from error
+
+
 def check_domain(probe: Probe, domain: dict[str, float], wave: int = 1, waves: int = 1) -> None:
     """Check that Zemax launches rays where the widened domain says: the pupil's edge at the
     stop's radius, and the largest field at its angle. A fit that finds the rays elsewhere
@@ -401,16 +410,19 @@ def sample_system(
     }
     wavelengths_um = settings["wavelengths_um"]
     counts = {"fit": FIT_RAYS, "test": TEST_RAYS}
+    check_traceable(probe, "the lens file as loaded")
     if over_range:
         wavelengths_um = range_wavelengths(name_of_lens, wavelengths_um)
         counts = {"fit": RANGE_FIT_RAYS, "test": RANGE_TEST_RAYS}
         set_wavelengths(probe, wavelengths_um)
+        check_traceable(probe, f"after setting the sampling wavelengths {wavelengths_um} um")
     # Before the pupil and fields are widened: the file's own
     if box + 2 >= len(surfaces):
         raise RuntimeError(f"expected a surface behind the box's output plane, not {surfaces[-1]}")
     reference_rows, reference_arrays = reference(probe, settings, wavelengths_um, box + 2)
     info["reference"] = reference_rows
     info["domain"] = widen(probe, settings, name_of_lens)
+    check_traceable(probe, f"after widening the pupil and field to {info['domain']}")
     check_domain(probe, info["domain"], waves=len(wavelengths_um))
 
     generator = np.random.default_rng(RANDOM_SEED)
