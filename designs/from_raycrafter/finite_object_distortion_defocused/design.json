@@ -12,9 +12,9 @@
  "wavelengths_um": [
   0.555
  ],
- "lede": "Distortion of a finite object with the image 10 mm out of focus. Rays match ray by ray since RayCrafter launches them as Zemax does (<a href=\"https://github.com/raycrafter-optical-design/raycrafter/issues/220\">raycrafter #220</a>). Not all matches: RMS wavefront, which is 0.024 waves from Zemax's 20.0 (0.1 %).",
+ "lede": "Distortion of a finite object with the image 10 mm out of focus. Rays match ray by ray since RayCrafter launches them as Zemax does (<a href=\"https://github.com/raycrafter-optical-design/raycrafter/issues/220\">raycrafter #220</a>). Every row matches, including the RMS wavefront.",
  "findings": [
   "Rays: RayCrafter aims each point's rays at one flat disc at the first lens, as Zemax does with an Object Space NA (<a href=\"https://github.com/raycrafter-optical-design/raycrafter/issues/220\">raycrafter #220</a>); the rows match.",
-  "RMS wavefront: RayCrafter measures the phase about the exit pupil's sphere, as Zemax does (<a href=\"https://github.com/raycrafter-optical-design/raycrafter/issues/199\">raycrafter #199</a>); the difference left is 0.024 waves of 20.0 (0.1 %), over the 0.01 waves threshold but within 1 % of Zemax's value, so Partial."
+  "RMS wavefront: RayCrafter measures the phase about the exit pupil's sphere, as Zemax does (<a href=\"https://github.com/raycrafter-optical-design/raycrafter/issues/199\">raycrafter #199</a>); the two now agree to within the match threshold (the row was Partial with the pupil sum over a square grid; RayCrafter now integrates over polar Gauss-Legendre points, <a href=\"https://github.com/raycrafter-optical-design/raycrafter/issues/271\">raycrafter #271</a>)."
  ]
 }

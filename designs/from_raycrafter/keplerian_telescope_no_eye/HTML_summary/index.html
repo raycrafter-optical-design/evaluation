@@ -32,7 +32,7 @@
   <h1>Keplerian telescope without an eye: RayCrafter (dev) against Zemax</h1>
   <p class="lede">ACT508-300-A objective and AC254-030-A eyepiece, collimated in and out, with a 50 mm beam at 555 nm and fields 0 and 1.5 degrees.</p>
   <div class="meta">
-    <span>RayCrafter dev <b>0f7bef6d</b></span>
+    <span>RayCrafter dev <b>8fed724d</b></span>
     <span>Zemax <b>24.1.3</b></span>
     <span>λ <b>0.555 µm</b></span>
     <span>Zemax run <b>2026-12-04 13:38</b></span>
@@ -51,21 +51,20 @@
 <section id="verdict">
   <h2>RayCrafter against Zemax</h2>
   <div class="callout warn"><strong class="h">This is RayCrafter's development branch</strong>
-  <p>RayCrafter at commit <a href="https://github.com/raycrafter-optical-design/raycrafter/commit/0f7bef6db7c6331134cc0dbcfaa8445361956daa">0f7bef6d</a> of
+  <p>RayCrafter at commit <a href="https://github.com/raycrafter-optical-design/raycrafter/commit/8fed724ddb5892419dabaa801c17a69faded1d29">8fed724d</a> of
   <code>dev</code>, not the release on PyPI. The <code>.zmx</code> was exported at
   <a href="https://github.com/raycrafter-optical-design/raycrafter/commit/d5d3377b40443593cb14b1a34265eae860570e5e">d5d3377b</a>.</p></div>
   <p>RayCrafter opens the project itself; Zemax (OpticStudio
   24.1.3) the <code>.zmx</code> RayCrafter exported from it.
   So a difference may be in the export, in a calculation, or in what a quantity means. Each row is
   the largest difference over every field (0°, 1.5°).</p>
-  <div class="tally"><div><b style="color:var(--ok)">16</b><span>matching</span></div><div><b style="color:var(--warn)">5</b><span>partial</span></div><div><b style="color:var(--bad)">0</b><span>failing</span></div></div>
+  <div class="tally"><div><b style="color:var(--ok)">17</b><span>matching</span></div><div><b style="color:var(--warn)">4</b><span>partial</span></div><div><b style="color:var(--bad)">0</b><span>failing</span></div></div>
   <p class="src">Not matching: partial and fail rows.</p>
   <div class="scroll"><table>
   <thead><tr><th>Quantity</th><th class="num">Largest difference from Zemax</th><th class="num">Match / partial within</th><th>Result</th></tr></thead>
   <tbody>
     <tr><td><a class="row-link" href="#numbers">Angular magnification (size)</a><span class="src">Zemax&#x27;s from its paraxial pupils, RayCrafter&#x27;s from real rays; RayCrafter&#x27;s sign says whether the image is inverted</span></td><td class="num">0.000334 %</td><td class="num">0.0001 / 0.1 %</td><td><span class="chip warn">Partial</span></td></tr>
     <tr><td><a class="row-link" href="#fig-spots">Divergence of the leaving light, every field</a><span class="src">RayCrafter: RMS angle to the mean direction. Zemax: its RMS spot radius, which is an angle when the image space is afocal</span></td><td class="num">0.7172 %</td><td class="num">0.1 / 2 %</td><td><span class="chip warn">Partial</span></td></tr>
-    <tr><td><a class="row-link" href="#fig-wavefront_vs_field">RMS wavefront against field</a><span class="src">Piston and tilt removed; at the largest field, Zemax 8.329 and RayCrafter 8.316 waves. The difference is over 0.01 waves but within 1 % of Zemax&#x27;s value, so it is not a fail</span></td><td class="num">0.01297 waves</td><td class="num">0.001 / 0.01 waves, or 1 % of Zemax&#x27;s if larger, to fail</td><td><span class="chip warn">Partial</span></td></tr>
     <tr><td><a class="row-link" href="#fig-wavefront_vs_field">Strehl ratio, every field</a><span class="src">RayCrafter&#x27;s Strehl ratio on the pixel grid of Zemax&#x27;s Huygens PSF. RayCrafter gives none for 1 of 2. RayCrafter&#x27;s PSF conserves energy, Zemax&#x27;s Huygens PSF does not (<a href="https://github.com/raycrafter-optical-design/raycrafter/issues/236">raycrafter #236</a>); weighted as Zemax&#x27;s, the worst field would be 0 deg: 0.0029 from Zemax&#x27;s, not 0.0054</span><details class="more"><summary>More detail</summary>Read as Zemax reads its own (its largest pixel); Zemax&#x27;s prints three decimals. Its reason: “No Strehl ratio where the aberrations are too large for the calculation (far below the diffraction limit)” The row scores RayCrafter as it is. Strehl ratio with every ray at the same amplitude: 0.2061 at 0 deg (0.0029 from Zemax&#x27;s 0.209, against 0.0054 as it is)</details></td><td class="num">0.005416</td><td class="num">0.005 / 0.02</td><td><span class="chip warn">Partial</span></td></tr>
     <tr><td><a class="row-link" href="#numbers">Extra fields: divergence of the leaving light</a><span class="src">At the extra fields 0.75, 1.2, which are not in the file</span></td><td class="num">0.3798 %</td><td class="num">0.1 / 2 %</td><td><span class="chip warn">Partial</span></td></tr>
   </tbody></table></div>
@@ -83,7 +82,7 @@
     <tr><td><a class="row-link" href="#fig-ray_differences">Chief ray at the image, every field</a></td><td class="num">1.27e−13 mm</td><td class="num">1e−06 / 0.001 mm</td><td><span class="chip ok">Match</span></td></tr>
     <tr><td><a class="row-link" href="#numbers">Angular magnification (size)</a><span class="src">Zemax&#x27;s from its paraxial pupils, RayCrafter&#x27;s from real rays; RayCrafter&#x27;s sign says whether the image is inverted</span></td><td class="num">0.000334 %</td><td class="num">0.0001 / 0.1 %</td><td><span class="chip warn">Partial</span></td></tr>
     <tr><td><a class="row-link" href="#fig-spots">Divergence of the leaving light, every field</a><span class="src">RayCrafter: RMS angle to the mean direction. Zemax: its RMS spot radius, which is an angle when the image space is afocal</span></td><td class="num">0.7172 %</td><td class="num">0.1 / 2 %</td><td><span class="chip warn">Partial</span></td></tr>
-    <tr><td><a class="row-link" href="#fig-wavefront_vs_field">RMS wavefront against field</a><span class="src">Piston and tilt removed; at the largest field, Zemax 8.329 and RayCrafter 8.316 waves. The difference is over 0.01 waves but within 1 % of Zemax&#x27;s value, so it is not a fail</span></td><td class="num">0.01297 waves</td><td class="num">0.001 / 0.01 waves, or 1 % of Zemax&#x27;s if larger, to fail</td><td><span class="chip warn">Partial</span></td></tr>
+    <tr><td><a class="row-link" href="#fig-wavefront_vs_field">RMS wavefront against field</a><span class="src">Piston and tilt removed; at the largest field, Zemax 8.329 and RayCrafter 8.329 waves</span></td><td class="num">5.18e−06 waves</td><td class="num">0.001 / 0.01 waves, or 1 % of Zemax&#x27;s if larger, to fail</td><td><span class="chip ok">Match</span></td></tr>
     <tr><td><a class="row-link" href="#fig-wavefront_vs_field">Strehl ratio, every field</a><span class="src">RayCrafter&#x27;s Strehl ratio on the pixel grid of Zemax&#x27;s Huygens PSF. RayCrafter gives none for 1 of 2. RayCrafter&#x27;s PSF conserves energy, Zemax&#x27;s Huygens PSF does not (<a href="https://github.com/raycrafter-optical-design/raycrafter/issues/236">raycrafter #236</a>); weighted as Zemax&#x27;s, the worst field would be 0 deg: 0.0029 from Zemax&#x27;s, not 0.0054</span><details class="more"><summary>More detail</summary>Read as Zemax reads its own (its largest pixel); Zemax&#x27;s prints three decimals. Its reason: “No Strehl ratio where the aberrations are too large for the calculation (far below the diffraction limit)” The row scores RayCrafter as it is. Strehl ratio with every ray at the same amplitude: 0.2061 at 0 deg (0.0029 from Zemax&#x27;s 0.209, against 0.0054 as it is)</details></td><td class="num">0.005416</td><td class="num">0.005 / 0.02</td><td><span class="chip warn">Partial</span></td></tr>
     <tr><td><a class="row-link" href="#numbers">Extra fields: chief ray at the image</a><span class="src">At the extra fields 0.75, 1.2, which are not in the file</span></td><td class="num">5.37e−14 mm</td><td class="num">1e−06 / 0.001 mm</td><td><span class="chip ok">Match</span></td></tr>
     <tr><td><a class="row-link" href="#numbers">Extra fields: divergence of the leaving light</a><span class="src">At the extra fields 0.75, 1.2, which are not in the file</span></td><td class="num">0.3798 %</td><td class="num">0.1 / 2 %</td><td><span class="chip warn">Partial</span></td></tr>
@@ -96,7 +95,7 @@
     <tr><td><a class="row-link" href="#fig-distortion">Distortion, f-theta</a><span class="src">At the largest field: Zemax 7.533 %, RayCrafter 7.533 %. For collimated output the two define f-theta differently: Zemax as tan(leaving angle) / (m x entering angle) - 1, RayCrafter as leaving angle / (m x entering angle) - 1. Zemax&#x27;s own rays give both numbers (<a href="https://github.com/raycrafter-optical-design/raycrafter/issues/211">raycrafter #211</a>)</span></td><td class="num">8.12e−08 percentage points</td><td class="num">0.005 / 0.05 percentage points</td><td><span class="chip ok">Match</span></td></tr>
   </tbody></table></div>
   </details>
-  <div class="callout info"><strong class="h">Not compared</strong><p><strong>Extra fields: RMS wavefront</strong>: At 0.75, 1.2 the numbers are those of the field scan&#x27;s points at the same angles (the same Zemax operand, the same RayCrafter curve), scored in the row &quot;RMS wavefront against field&quot;, so not counted again here (0.75: RayCrafter 2.315, Zemax 2.319; 1.2: RayCrafter 5.693, Zemax 5.702)</p></div>
+  <div class="callout info"><strong class="h">Not compared</strong><p><strong>Extra fields: RMS wavefront</strong>: At 0.75, 1.2 the numbers are those of the field scan&#x27;s points at the same angles (the same Zemax operand, the same RayCrafter curve), scored in the row &quot;RMS wavefront against field&quot;, so not counted again here (0.75: RayCrafter 2.319, Zemax 2.319; 1.2: RayCrafter 5.702, Zemax 5.702)</p></div>
 </section>
 
 
@@ -157,8 +156,8 @@
   <th class="num">RMS spot or divergence, RayCrafter</th>
   <th class="num">RMS wavefront, Zemax (waves)</th><th class="num">RMS wavefront, RayCrafter (waves)</th></tr></thead>
   <tbody>
-      <tr><td class="num">0.75°</td><td class="num">-0.03997</td><td class="num">-0.03997</td><td class="num">100</td><td class="num">100</td><td class="num">2810</td><td class="num">2806</td><td class="num">2.319</td><td class="num">2.315</td></tr>
-      <tr><td class="num">1.2°</td><td class="num">-0.1548</td><td class="num">-0.1548</td><td class="num">100</td><td class="num">100</td><td class="num">6898</td><td class="num">6872</td><td class="num">5.702</td><td class="num">5.693</td></tr>
+      <tr><td class="num">0.75°</td><td class="num">-0.03997</td><td class="num">-0.03997</td><td class="num">100</td><td class="num">100</td><td class="num">2810</td><td class="num">2806</td><td class="num">2.319</td><td class="num">2.319</td></tr>
+      <tr><td class="num">1.2°</td><td class="num">-0.1548</td><td class="num">-0.1548</td><td class="num">100</td><td class="num">100</td><td class="num">6898</td><td class="num">6872</td><td class="num">5.702</td><td class="num">5.702</td></tr>
   </tbody></table></div>
 </section>
 

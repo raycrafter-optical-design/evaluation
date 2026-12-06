@@ -12,6 +12,6 @@
  "wavelengths_um": [
   0.532
  ],
- "lede": "The asphere AL2550G, exported by RayCrafter and traced by Zemax. The surfaces are read as written. Rays, RMS spot radius and field curvature match. Not all matches: the RMS wavefront against field is 0.0031 waves from Zemax's, and the MTF at 1 deg 0.0051 from it (the match limit is 0.005).",
+ "lede": "The asphere AL2550G, exported by RayCrafter and traced by Zemax. The surfaces are read as written. Rays, RMS spot radius and field curvature match. Not all matches: the MTF at 1 deg is 0.0051 from Zemax's (the match limit is 0.005). The RMS wavefront against field now matches.",
  "findings": []
 }
