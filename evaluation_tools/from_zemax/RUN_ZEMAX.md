@@ -75,7 +75,13 @@ uv run make_zemax_reference.py SMOD4.5 fold_SMOD45 asphere_ACL2520U --only pop -
 uv run make_zemax_reference.py SMOD4.5 fold_SMOD45 asphere_ACL2520U --only pop
 ```
 
-It was written from the ZOS-API and ZOSPy documentation without Zemax at hand. It logs the POP
+It was written from the ZOS-API and ZOSPy documentation without Zemax at hand, and ran as written
+on 2026-12-06 (OpticStudio 24.1.3, ZOSPy 2.2.0). Its Top Hat beam is round, but the input grid
+OpticStudio chose (`AutoCalculateBeamSampling`) puts only 36 pixels across the pupil, and the result
+could not referee (`log.md`, 2026-12-06). To try again, set the start array width by hand near the
+pupil's size and raise the sampling, then run `python -m evaluation_tools.pop_comparison` to see
+whether the MTF then stays inside the rays' cutoff. The irradiance of each field is written gzipped (`pop/field_<n>_irradiance.csv.gz`, about
+15 MB of text before compression). It logs the POP
 settings the installed OpticStudio offers, and any step that fails is recorded in
 `pop/pop_run.json`, with the traceback in `pop/pop_run.log` (the others still run). Both are in
 the repository folder, so Dropbox brings them back. The result is

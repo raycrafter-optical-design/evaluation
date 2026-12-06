@@ -1,0 +1,178 @@
+{
+ "design": "asphere_ACL2520U",
+ "pop_settings": {
+  "sampling": 1024,
+  "semi_diameter_mm": 9.0,
+  "beam": "Top Hat, waist set to the pupil semi-diameter"
+ },
+ "fields": [
+  {
+   "pop_field": 1,
+   "field": "0 deg",
+   "wavelength_um": 0.5876,
+   "pop_wavelength_number": 1,
+   "run_wavelength_number": 1,
+   "trust": {
+    "sampling": 1024,
+    "pupil_semi_diameter_mm": 9.0,
+    "pupil_pixels_across": 36.1081333470564,
+    "power_over_circle": 1.0087890614323562,
+    "power_over_square": 0.7923010761044083,
+    "pixel_um": [
+     1.3166950904826373,
+     1.3166950904826373
+    ],
+    "window_um": [
+     1348.2957726542206,
+     1348.2957726542206
+    ],
+    "nyquist_per_mm": {
+     "tangential": 379.7386377560837,
+     "sagittal": 379.7386377560837
+    },
+    "edge_energy_fraction": 3.078633609154835e-07,
+    "ray_cutoff_per_mm": {
+     "tangential": 1608.4589906935119,
+     "sagittal": 1608.4589906935119
+    },
+    "pop_mtf_beyond_cutoff": {
+     "tangential": NaN,
+     "sagittal": NaN
+    },
+    "problem_kinds": [
+     "pixel_too_coarse"
+    ],
+    "problems": [
+     "its image pixel (1.32 um) allows only 380 cycles/mm, below the 1608 the rays' cone reaches, so the PSF is under-sampled and folds back on itself"
+    ]
+   },
+   "differences": {
+    "tangential": {
+     "frequencies_compared": 24,
+     "highest_frequency_per_mm": 369.9455678595077,
+     "raycrafter_from_pop": 0.5419471022217976,
+     "zemax_fft_from_pop": 0.5338012678654418,
+     "zemax_huygens_from_pop": 0.5490198264529567,
+     "raycrafter_from_zemax_fft": 0.016591009171452342,
+     "raycrafter_from_zemax_huygens": 0.008410352401503118,
+     "zemax_fft_from_huygens": 0.024301039158089455,
+     "closest_to_pop": "Zemax FFT"
+    },
+    "sagittal": {
+     "frequencies_compared": 24,
+     "highest_frequency_per_mm": 369.9455678595077,
+     "raycrafter_from_pop": 0.5419471022217976,
+     "zemax_fft_from_pop": 0.5338012678654418,
+     "zemax_huygens_from_pop": 0.5490198264529567,
+     "raycrafter_from_zemax_fft": 0.016591009171452453,
+     "raycrafter_from_zemax_huygens": 0.00841035240150323,
+     "zemax_fft_from_huygens": 0.024301039158089344,
+     "closest_to_pop": "Zemax FFT"
+    }
+   },
+   "at_widest_gap": {
+    "tangential": {
+     "frequency_per_mm": 70.0,
+     "zemax_fft": 0.5325632791430023,
+     "zemax_huygens": 0.557086083645302,
+     "raycrafter": 0.5496059139253479,
+     "gap": 0.02452280450229971,
+     "pop": 0.3507896296396694
+    },
+    "sagittal": {
+     "frequency_per_mm": 70.0,
+     "zemax_fft": 0.5325632791430023,
+     "zemax_huygens": 0.5570860836453015,
+     "raycrafter": 0.549605913925348,
+     "gap": 0.024522804502299267,
+     "pop": 0.3507896296396696
+    }
+   },
+   "figure": "pop/pop_mtf_field_1.png"
+  },
+  {
+   "pop_field": 2,
+   "field": "1 deg",
+   "wavelength_um": 0.5876,
+   "pop_wavelength_number": 1,
+   "run_wavelength_number": 1,
+   "trust": {
+    "sampling": 1024,
+    "pupil_semi_diameter_mm": 9.0,
+    "pupil_pixels_across": 36.1081333470564,
+    "power_over_circle": 1.0087890614769495,
+    "power_over_square": 0.7923010761394317,
+    "pixel_um": [
+     1.139252858637696,
+     1.1393357757973306
+    ],
+    "window_um": [
+     1166.5949272450007,
+     1166.6798344164665
+    ],
+    "nyquist_per_mm": {
+     "tangential": 438.85218968928604,
+     "sagittal": 438.884130251728
+    },
+    "edge_energy_fraction": 2.895313566675384e-07,
+    "ray_cutoff_per_mm": {
+     "tangential": 1609.2179555087043,
+     "sagittal": 1608.7155644055997
+    },
+    "pop_mtf_beyond_cutoff": {
+     "tangential": NaN,
+     "sagittal": NaN
+    },
+    "problem_kinds": [
+     "pixel_too_coarse"
+    ],
+    "problems": [
+     "its image pixel (1.14 um) allows only 439 cycles/mm, below the 1609 the rays' cone reaches, so the PSF is under-sampled and folds back on itself"
+    ]
+   },
+   "differences": {
+    "tangential": {
+     "frequencies_compared": 28,
+     "highest_frequency_per_mm": 434.48884795326785,
+     "raycrafter_from_pop": 0.17210208426232076,
+     "zemax_fft_from_pop": 0.18726678877891723,
+     "zemax_huygens_from_pop": 0.16222223701255647,
+     "raycrafter_from_zemax_fft": 0.041440229413141905,
+     "raycrafter_from_zemax_huygens": 0.03010793760939623,
+     "zemax_fft_from_huygens": 0.07154816702253813,
+     "closest_to_pop": "Zemax Huygens"
+    },
+    "sagittal": {
+     "frequencies_compared": 28,
+     "highest_frequency_per_mm": 434.48884795326785,
+     "raycrafter_from_pop": 0.23430361960167334,
+     "zemax_fft_from_pop": 0.20146398006480482,
+     "zemax_huygens_from_pop": 0.2553389941423543,
+     "raycrafter_from_zemax_fft": 0.050047578655249725,
+     "raycrafter_from_zemax_huygens": 0.05284329019824399,
+     "zemax_fft_from_huygens": 0.099294410812374,
+     "closest_to_pop": "Zemax FFT"
+    }
+   },
+   "at_widest_gap": {
+    "tangential": {
+     "frequency_per_mm": 16.153846153846153,
+     "zemax_fft": 0.49543588805831157,
+     "zemax_huygens": 0.567242106944035,
+     "raycrafter": 0.5384983936466167,
+     "gap": 0.07180621888572342,
+     "pop": 0.48691723784140645
+    },
+    "sagittal": {
+     "frequency_per_mm": 32.30769230769231,
+     "zemax_fft": 0.36107820850761807,
+     "zemax_huygens": 0.46048265912590264,
+     "raycrafter": 0.41212651738308553,
+     "gap": 0.09940445061828457,
+     "pop": 0.27655061496073263
+    }
+   },
+   "figure": "pop/pop_mtf_field_2.png"
+  }
+ ]
+}

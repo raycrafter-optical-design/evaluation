@@ -57,7 +57,8 @@ both S and its numerical precision. One scale serves RayCrafter, Optiland and th
 - **Drift guard**: on each pin move the scoreboard and landing page list rows whose difference grew
   more than twice since the previous stored result (`drift.py`, from the git history of `verdict_rows.json`).
 - Zemax's Physical Optics Propagation is an opt-in third method for the unsure MTF rows
-  (`"pop"` in `zemax_analyses.json`, `RUN_ZEMAX.md`); it is stored and shown, not scored yet.
+  (`"pop"` in `zemax_analyses.json`, `RUN_ZEMAX.md`); it is stored and shown, not scored. The first run (2026-12-06, `log.md`) could not referee any
+  of the three: `python -m evaluation_tools.pop_comparison <design folders>` rebuilds its numbers and plots.
 
 The Optiland problems found along the way, with reproductions and their upstream reports, are in
 [`upstream/`](upstream/). That folder is about Optiland alone.
@@ -102,6 +103,8 @@ evaluation_tools/
                            pin, from the git history of verdict_rows.json (which build_summary writes)
   pop_mtf.py               the MTF of Zemax's Physical Optics Propagation, from the stored irradiance
                            (shown in "Zemax against itself", not scored)
+  pop_comparison.py        checks a design's POP result (round pupil, sampling, the rays' cutoff), compares its
+                           MTF with RayCrafter's and Zemax's two, writes raycrafter_analysis/pop/ (json, plots)
   scoreboard.py            prints the landing page's counts and every row that does not match
   note_length.py           finds text blocks on a page longer than 400 visible characters (outside <details>);
                            run by tests/test_unit/test_note_length.py over every committed page
@@ -217,6 +220,7 @@ evaluation_tools/
                            zemax_spread.py (the "Zemax disagrees with itself" box under a page's lede, its section
                            "Zemax against itself", the extra sentence in the MTF, Strehl and RMS wavefront rows' notes
                            and the landing page's one-line note; verdicts and tolerances untouched),
+                           zemax_pop_section.py (its part for Zemax's Physical Optics Propagation MTF, from pop_mtf.json),
                            landing.py (table rows), home_page.py, section_pages.py, site_frame.py,
                            upstream_page.py, redirects.py, upstream_links.py,
                            design_layout.py (moves a page's layout section to its top),

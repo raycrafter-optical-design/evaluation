@@ -55,7 +55,7 @@
   unsure</b>, counted apart from the failures. Inside the band between the two, RayCrafter is
   no further from either than they are from each other; outside it, it is further from both. The
   numbers are in <a href="#zemax-spread">Zemax against itself</a>.</p>
-  <ul><li><strong>MTF.</strong> Zemax's FFT and Huygens MTFs differ by up to <strong>0.124</strong> (at 10 deg), <strong>4.1 times</strong> our scale S of 0.03. Over all frequencies RayCrafter's MTF is beside the band (outside it by up to the scale S of 0.03) at 0 deg, 5 deg, 6.5 deg, 7 deg; outside the band (by more than 0.03) at 10 deg. Plots: <a href="#spread-mtf-field-5">10 deg</a>.</li><li><strong>Strehl ratio.</strong> Here Zemax's own numbers agree with each other (Huygens PSF against Wavefront Map, within 0.05 at every field), so a Strehl ratio that does not match is not explained by Zemax's spread: RayCrafter's is beside the band (outside it by up to the scale S of 0.05) at 0 deg, 5 deg, 6.5 deg, 7 deg; outside the band (by more than 0.05) at 10 deg.</li><li><strong>RMS wavefront.</strong> Zemax gives one number per field, so there is no Zemax spread to show for it.</li></ul></div>
+  <ul><li><strong>MTF.</strong> Zemax's FFT and Huygens MTFs differ by up to <strong>0.124</strong> (at 10 deg), <strong>4.1 times</strong> our scale S of 0.03. Over all frequencies RayCrafter's MTF is beside the band (outside it by up to the scale S of 0.03) at 0 deg, 5 deg, 6.5 deg, 7 deg; outside the band (by more than 0.03) at 10 deg. Plots: <a href="#spread-mtf-field-5">10 deg</a>.</li><li><strong>MTF, third method.</strong> Zemax's Physical Optics Propagation, run as the tie-breaker, cannot referee: its MTF is still 0.09 past the 1497 cycles/mm where the traced rays&#x27; cone ends, which no MTF of that beam can be. <a href="#spread-pop">Its MTF against the others</a>.</li><li><strong>Strehl ratio.</strong> Here Zemax's own numbers agree with each other (Huygens PSF against Wavefront Map, within 0.05 at every field), so a Strehl ratio that does not match is not explained by Zemax's spread: RayCrafter's is beside the band (outside it by up to the scale S of 0.05) at 0 deg, 5 deg, 6.5 deg, 7 deg; outside the band (by more than 0.05) at 10 deg.</li><li><strong>RMS wavefront.</strong> Zemax gives one number per field, so there is no Zemax spread to show for it.</li></ul></div>
 
   <div class="meta">
     <span>optiland <b>0.6.3</b></span>
@@ -184,6 +184,38 @@
   <div class="pair">
   <figure id="spread-mtf-field-5"><div class="plate"><img src="../raycrafter_analysis/figs/mtf_field_5.png" alt="MTF at 10 deg: Zemax FFT, Zemax Huygens, the band between them, and RayCrafter."></div><figcaption>MTF at 10 deg: Zemax FFT, Zemax Huygens, the band between them, and RayCrafter.</figcaption></figure>
   </div>
+  <h3 id="spread-pop">MTF by Physical Optics Propagation</h3>
+  <p>Zemax's Physical Optics Propagation is nearest Zemax Huygens in all 4 cases (fields and azimuths), never within the scale S (0.03) of any: its MTF is 0.19 to 0.20 from RayCrafter, 0.17 to 0.23 from Zemax FFT, 0.10 to 0.16 from Zemax Huygens. It cannot referee: its MTF is still 0.09 past the 1497 cycles/mm where the traced rays&#x27; cone ends, which no MTF of that beam can be. Shown, not scored.</p>
+  <div class="pair">
+  <figure id="spread-pop-field-1"><div class="plate"><img src="../raycrafter_analysis/pop/pop_mtf_field_1.png" alt="MTF at 0 deg: RayCrafter, Zemax FFT and Huygens (and the band between them), and Zemax POP (diamonds), as far as POP&#x27;s pixels allow."></div><figcaption>MTF at 0 deg: RayCrafter, Zemax FFT and Huygens (and the band between them), and Zemax POP (diamonds), as far as POP&#x27;s pixels allow.</figcaption></figure>
+  <figure id="spread-pop-field-5"><div class="plate"><img src="../raycrafter_analysis/pop/pop_mtf_field_5.png" alt="MTF at 10 deg: RayCrafter, Zemax FFT and Huygens (and the band between them), and Zemax POP (diamonds), as far as POP&#x27;s pixels allow."></div><figcaption>MTF at 10 deg: RayCrafter, Zemax FFT and Huygens (and the band between them), and Zemax POP (diamonds), as far as POP&#x27;s pixels allow.</figcaption></figure>
+  </div>
+  <details class="more"><summary>More detail</summary>
+  <p>The run: Top Hat, waist set to the pupil semi-diameter, 1024 x 1024 samples, from the entrance pupil to the image surface (the surface the other MTFs are of), at 850 nm (the wavelength of the other MTFs) and the fields named here. Its MTF is the Fourier transform of the irradiance's line spread along y (tangential) and along x (sagittal), scaled to 1 at zero, read at RayCrafter's own frequencies up to the lowest of Zemax's table and POP's Nyquist frequency. A difference is the largest over those frequencies.</p>
+  <p>Checks. The power in the image is that of a round pupil (the first number of the pair is near 1) and not of a square top hat (the second would be), so the pupil is round. The pupil is sampled by the pixels shown, the input grid OpticStudio chose (<code>AutoCalculateBeamSampling</code>). The rays' cutoff is the spread of their direction cosines over the wavelength; no MTF of that beam is above nothing past it.</p>
+  <div class="scroll"><table>
+  <thead><tr><th>Field, azimuth</th><th class="num">Compared up to (cycles/mm)</th><th class="num">RayCrafter from POP</th><th class="num">Zemax FFT from POP</th><th class="num">Zemax Huygens from POP</th><th class="num">RayCrafter from FFT</th><th class="num">RayCrafter from Huygens</th><th class="num">FFT from Huygens</th></tr></thead>
+  <tbody>
+    <tr><td>0 deg, tangential</td><td class="num">1497</td><td class="num">0.188</td><td class="num">0.223</td><td class="num">0.162</td><td class="num">0.040</td><td class="num">0.049</td><td class="num">0.081</td></tr>
+    <tr><td>0 deg, sagittal</td><td class="num">1497</td><td class="num">0.188</td><td class="num">0.223</td><td class="num">0.162</td><td class="num">0.040</td><td class="num">0.049</td><td class="num">0.081</td></tr>
+    <tr><td>10 deg, tangential</td><td class="num">1503</td><td class="num">0.195</td><td class="num">0.226</td><td class="num">0.106</td><td class="num">0.063</td><td class="num">0.090</td><td class="num">0.123</td></tr>
+    <tr><td>10 deg, sagittal</td><td class="num">1503</td><td class="num">0.200</td><td class="num">0.166</td><td class="num">0.100</td><td class="num">0.085</td><td class="num">0.120</td><td class="num">0.124</td></tr>
+  </tbody></table></div>
+  <div class="scroll"><table>
+  <thead><tr><th>Field, azimuth</th><th class="num">Where Zemax's FFT and Huygens differ most (cycles/mm)</th><th class="num">Zemax FFT MTF</th><th class="num">Zemax Huygens MTF</th><th class="num">Zemax POP MTF</th><th class="num">RayCrafter MTF</th></tr></thead>
+  <tbody>
+    <tr><td>0 deg, tangential</td><td class="num">289</td><td class="num">0.829</td><td class="num">0.748</td><td class="num">0.807</td><td class="num">0.797</td></tr>
+    <tr><td>0 deg, sagittal</td><td class="num">289</td><td class="num">0.829</td><td class="num">0.748</td><td class="num">0.807</td><td class="num">0.797</td></tr>
+    <tr><td>10 deg, tangential</td><td class="num">182</td><td class="num">0.705</td><td class="num">0.582</td><td class="num">0.483</td><td class="num">0.666</td></tr>
+    <tr><td>10 deg, sagittal</td><td class="num">198</td><td class="num">0.707</td><td class="num">0.584</td><td class="num">0.556</td><td class="num">0.696</td></tr>
+  </tbody></table></div>
+  <div class="scroll"><table>
+  <thead><tr><th>Field</th><th class="num">Power over a round pupil / a square one</th><th class="num">Pixels across the pupil</th><th class="num">Image pixel (um)</th><th class="num">Nyquist frequency (cycles/mm)</th><th class="num">Rays' cutoff (cycles/mm)</th><th class="num">Largest POP MTF past the cutoff</th><th class="num">Energy in the window's edge</th></tr></thead>
+  <tbody>
+    <tr><td>0 deg</td><td class="num">1.009 / 0.792</td><td class="num">36</td><td class="num">0.018</td><td class="num">27294</td><td class="num">1497</td><td class="num">0.088</td><td class="num">0.0050</td></tr>
+    <tr><td>10 deg</td><td class="num">1.009 / 0.792</td><td class="num">36</td><td class="num">0.074</td><td class="num">6677</td><td class="num">1499</td><td class="num">0.026</td><td class="num">0.0000</td></tr>
+  </tbody></table></div>
+  </details>
 </section>
 
 

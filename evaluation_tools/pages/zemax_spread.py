@@ -24,8 +24,7 @@ import re
 from pathlib import Path
 from typing import Any
 
-from evaluation_tools import pop_mtf
-from evaluation_tools.pages import tolerances
+from evaluation_tools.pages import tolerances, zemax_pop_section
 from evaluation_tools.pages.rows import join_notes
 from evaluation_tools.zemax_spread import band_position, strehl_numbers, strehl_spread
 
@@ -326,7 +325,9 @@ def _places(fields: list[dict], where_of: Any, limit: float) -> str:
     )
 
 
-def callout_html(summary: dict, quantities: list[str], rows: list[dict]) -> str:
+def callout_html(
+    summary: dict, quantities: list[str], rows: list[dict], popped: dict | None = None
+) -> str:
     """The box near the top of the page, in plain words, with the size of Zemax's own spread
     against the scale S and links to the plots and numbers.
 
@@ -338,6 +339,9 @@ def callout_html(summary: dict, quantities: list[str], rows: list[dict]) -> str:
         ``affected``.
     rows : list of dict
         The design's RayCrafter verdict rows, for the quantities the box says nothing for.
+    popped : dict or None
+        ``pop_mtf.json`` of the design, where Zemax's Physical Optics Propagation was run: the
+        box then says what it found (``zemax_pop_section``).
     """
     items = []
     if "mtf" in quantities:
@@ -359,6 +363,10 @@ def callout_html(summary: dict, quantities: list[str], rows: list[dict]) -> str:
             f"<strong>{widest / MTF_LIMIT:.1f} times</strong> our scale S of {MTF_LIMIT:g}. "
             f"Over all frequencies RayCrafter's MTF is {html.escape(position)}. "
             f"Plots: {links or 'in the section below'}.</li>"
+        )
+    if "mtf" in quantities and popped:
+        items.append(
+            f"<li><strong>MTF, third method.</strong> {zemax_pop_section.short_html(popped)}</li>"
         )
     strehl_rows = [r for r in rows if is_strehl_row(r["label"]) and r.get("result") != "match"]
     if summary["strehl_fields"] and (strehl_rows or "strehl" in quantities):
@@ -529,47 +537,6 @@ def section_html(summary: dict, quantities: list[str]) -> str:
     )
 
 
-def pop_table_html(summary: dict, folder: Path) -> str:
-    """Zemax's Physical Optics Propagation MTF at the frequency where its FFT and Huygens MTFs
-    differ most, for each field that has a POP file in ``folder`` (``pop/``); "" if none does.
-
-    Shown, not scored: POP propagates the wave itself, so it relies on neither shortcut, and tells
-    which of the two Zemax MTFs RayCrafter should be near (evaluation #160).
-    """
-    lines = []
-    for field in (f for f in summary["fields"] if f["mtf"]):
-        path = folder / f"field_{field['index'] + 1}_irradiance.csv"
-        if not path.exists():
-            continue
-        widest = field["mtf"]["at_widest"]
-        popped = pop_mtf.mtf_at(path, widest["frequency_per_mm"])
-        name = field["mtf"]["azimuth"]
-        lines.append(
-            "    <tr>"
-            f"<td>{html.escape(field['label'])}</td>"
-            f'<td class="num">{widest["frequency_per_mm"]:.0f}</td>'
-            f'<td class="num">{widest["zemax_fft"]:.3f}</td>'
-            f'<td class="num">{widest["zemax_huygens"]:.3f}</td>'
-            f'<td class="num">{popped[name]:.3f}</td>'
-            f'<td class="num">{widest["raycrafter"]:.3f}</td>'
-            "</tr>"
-        )
-    if not lines:
-        return ""
-    return (
-        "  <h3>MTF by Physical Optics Propagation</h3>\n"
-        "  <p>Zemax's Physical Optics Propagation carries the wave from the entrance pupil to the "
-        "image, so it uses neither the FFT nor the Huygens shortcut. Its MTF, from the stored "
-        "irradiance, is at the same frequency and azimuth as the two above. Shown, not scored.</p>\n"
-        '  <div class="scroll"><table>\n  <thead><tr><th>Field</th>'
-        '<th class="num">At (cycles/mm)</th><th class="num">Zemax FFT MTF</th>'
-        '<th class="num">Zemax Huygens MTF</th><th class="num">Zemax POP MTF</th>'
-        '<th class="num">RayCrafter MTF</th></tr></thead>\n  <tbody>\n'
-        + "\n".join(lines)
-        + "\n  </tbody></table></div>\n"
-    )
-
-
 def insert_callout(page: str, callout: str) -> str:
     """The page with ``callout`` straight after its lede paragraph (at the top of the body if
     there is no lede)."""
@@ -598,8 +565,8 @@ def parts_for(results: dict, rows: list[dict], pop_folder: Path | None = None) -
     rows : list of dict
         Its RayCrafter verdict rows, scored or not.
     pop_folder : pathlib.Path or None
-        The design's ``Zemax_reference_output/pop/``; where it holds Physical Optics Propagation
-        files they are shown in the section.
+        The design's ``Zemax_reference_output/pop/``; where its comparison
+        (``pop_comparison.py``) has been written it is shown in the section and the box.
 
     Returns
     -------
@@ -611,11 +578,13 @@ def parts_for(results: dict, rows: list[dict], pop_folder: Path | None = None) -
     if not quantities:
         return None
     section = section_html(summary, quantities)
-    popped = pop_table_html(summary, pop_folder) if pop_folder and pop_folder.is_dir() else ""
+    popped = zemax_pop_section.read_result(pop_folder) if pop_folder else None
     if popped:
-        section = section.replace("</section>\n", popped + "</section>\n")
+        section = section.replace(
+            "</section>\n", zemax_pop_section.pop_section_html(popped) + "</section>\n"
+        )
     return {
-        "callout": callout_html(summary, quantities, rows),
+        "callout": callout_html(summary, quantities, rows, popped),
         "section": section,
         "landing": spread_summary_text(summary, quantities, rows),
     }

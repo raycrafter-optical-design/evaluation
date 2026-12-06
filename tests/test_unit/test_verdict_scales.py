@@ -10,12 +10,11 @@ from pathlib import Path
 import numpy as np
 import pytest
 
-from evaluation_tools import drift, pop_mtf
+from evaluation_tools import drift, pop_comparison, pop_mtf
 from evaluation_tools.from_zemax import zemax_pop
-from evaluation_tools.pages import tolerances
+from evaluation_tools.pages import tolerances, zemax_pop_section
 from evaluation_tools.pages.rows import is_improvable, status_of
 from evaluation_tools.pages.working_conditions import conditions_of
-from evaluation_tools.pages.zemax_spread import pop_table_html
 
 
 # ------------------------------------------------------------------------------ the scale ---
@@ -212,25 +211,174 @@ def test_the_pop_mtf_of_a_gaussian_spot_is_the_known_gaussian(tmp_path):
     assert math.isnan(pop_mtf.mtf_at(path, 1e6)["tangential"])  # beyond the pixel size
 
 
-def test_the_page_shows_pop_only_where_its_files_exist(tmp_path):
-    summary = {
-        "fields": [
-            {
-                "index": 0,
-                "label": "0 deg",
-                "mtf": {
-                    "azimuth": "tangential",
-                    "at_widest": {
-                        "frequency_per_mm": 40.0,
-                        "zemax_fft": 0.9,
-                        "zemax_huygens": 0.8,
-                        "raycrafter": 0.85,
-                    },
-                },
-            }
-        ]
+def test_pop_files_are_read_gzipped_or_plain_and_the_gzipped_one_wins(tmp_path):
+    import gzip
+
+    plain = tmp_path / "field_1_irradiance.csv"
+    write_gaussian(plain)
+    packed = tmp_path / "field_1_irradiance.csv.gz"
+    packed.write_bytes(gzip.compress(plain.read_bytes(), mtime=0))
+    write_gaussian(tmp_path / "field_5_irradiance.csv")
+    found = pop_mtf.irradiance_files(tmp_path)
+    assert list(found) == [1, 5] and found[1] == packed and found[5].suffix == ".csv"
+    assert pop_mtf.mtf_at(packed, 40.0) == pop_mtf.mtf_at(plain, 40.0)
+
+
+def test_the_pop_step_writes_a_gzipped_grid_that_reads_back(tmp_path):
+    from types import SimpleNamespace
+
+    grid = SimpleNamespace(
+        Description="x",
+        ValueLabel="None",
+        Dx=0.5,
+        Dy=0.5,
+        MinX=-1.0,
+        MinY=-1.0,
+        Nx=3,
+        Ny=2,
+        Values=[[1.0, 2.0, 3.0], [4.0, 5.0, 6.0]],
+    )
+    results = SimpleNamespace(NumberOfDataGrids=1, GetDataGrid=lambda index: grid)
+    run = SimpleNamespace(wavelength=1, path=lambda relative: tmp_path / relative)
+    zemax_pop.write_irradiance(run, "field_1_irradiance.csv.gz", results, 1)
+    values, header = pop_mtf.read_irradiance(tmp_path / "field_1_irradiance.csv.gz")
+    assert values.tolist() == [[1.0, 2.0, 3.0], [4.0, 5.0, 6.0]] and header["dx_mm"] == "0.5"
+    first = (tmp_path / "field_1_irradiance.csv.gz").read_bytes()
+    zemax_pop.write_irradiance(run, "field_1_irradiance.csv.gz", results, 1)
+    assert (tmp_path / "field_1_irradiance.csv.gz").read_bytes() == first  # no timestamp inside
+
+
+def test_the_pop_of_a_round_beam_has_the_power_of_a_circle(tmp_path):
+    record = {
+        "sampling": 64,
+        "semi_diameter_mm": 2.0,
+        "per_field": {"1": {"array_width_mm": [16, 16]}},
     }
-    assert pop_table_html(summary, tmp_path) == ""
-    write_gaussian(tmp_path / "field_1_irradiance.csv")
-    table = pop_table_html(summary, tmp_path)
-    assert "Physical Optics Propagation" in table and "0 deg" in table and "not scored" in table
+    path = tmp_path / "field_1_irradiance.csv"
+    write_gaussian(path)
+    # 64 samples over 16 mm: 0.25 mm each, so a 4 mm pupil is 16 pixels across
+    trust = pop_comparison.pop_trust(path, record, 1, {"tangential": 100.0, "sagittal": 100.0})
+    assert trust["pupil_pixels_across"] == pytest.approx(16.0)
+    assert trust["power_over_square"] / trust["power_over_circle"] == pytest.approx(math.pi / 4)
+
+
+def test_a_pop_pixel_below_the_rays_cutoff_is_a_problem_and_a_fine_one_is_not(tmp_path):
+    record = {
+        "sampling": 64,
+        "semi_diameter_mm": 2.0,
+        "per_field": {"1": {"array_width_mm": [16, 16]}},
+    }
+    path = tmp_path / "field_1_irradiance.csv"
+    write_gaussian(path)  # 1 um pixels: Nyquist 500 cycles/mm
+    coarse = pop_comparison.pop_trust(path, record, 1, {"tangential": 900.0, "sagittal": 900.0})
+    assert coarse["problem_kinds"] == ["pixel_too_coarse"]
+    fine = pop_comparison.pop_trust(path, record, 1, {"tangential": 300.0, "sagittal": 300.0})
+    assert fine["problem_kinds"] == []  # the Gaussian is nothing beyond 300 cycles/mm
+
+
+def test_the_pop_mtf_past_the_rays_cutoff_is_a_problem(tmp_path):
+    record = {
+        "sampling": 64,
+        "semi_diameter_mm": 2.0,
+        "per_field": {"1": {"array_width_mm": [16, 16]}},
+    }
+    path = tmp_path / "field_1_irradiance.csv"
+    write_gaussian(path, sigma_px=1.0)  # wide in frequency: still 0.5 well past 100 cycles/mm
+    trust = pop_comparison.pop_trust(path, record, 1, {"tangential": 100.0, "sagittal": 100.0})
+    assert trust["problem_kinds"] == ["beyond_cutoff"]
+
+
+def test_the_cutoff_of_a_cone_is_its_direction_cosine_spread_over_the_wavelength():
+    rays = {
+        "L": np.array([-0.5, 0.0, 0.5]),
+        "M": np.array([0.0, 0.1, 0.0]),
+        "vignetteCode": np.array([0, 0, 0]),
+    }
+    found = pop_comparison.ray_cutoff_per_mm(rays, 0.5)  # 0.5 um
+    assert found["sagittal"] == pytest.approx(2000.0)  # 1.0 / 0.0005 mm
+    assert found["tangential"] == pytest.approx(200.0)
+    rays["vignetteCode"] = np.array([1, 0, 1])  # a stopped ray does not count
+    assert pop_comparison.ray_cutoff_per_mm(rays, 0.5)["sagittal"] == 0.0
+
+
+def test_the_differences_from_pop_name_the_nearest_program():
+    frequency = np.array([0.0, 10.0, 20.0])
+    line = lambda offset: (np.array([0.0, 20.0]), np.array([1.0, 0.5 + offset]))  # noqa: E731
+    curves = {name: line(0.0) for name in ("Tangential", "Sagittal")}
+    same = {"tangential": np.array([1.0, 0.75, 0.5]), "sagittal": np.array([1.0, 0.75, 0.5])}
+    shifted = {name: line(0.1) for name in ("Tangential", "Sagittal")}
+    found = pop_comparison.compare_mtf_curves(frequency, same, curves, shifted, curves)
+    assert found["tangential"]["raycrafter_from_pop"] == pytest.approx(0.0)
+    assert found["tangential"]["zemax_huygens_from_pop"] == pytest.approx(0.1)
+    assert found["tangential"]["closest_to_pop"] == "RayCrafter"  # a tie goes to the first
+
+
+def pop_result(problem_kinds: list[str]) -> dict:
+    case = {
+        "highest_frequency_per_mm": 1400.0,
+        "raycrafter_from_pop": 0.19,
+        "zemax_fft_from_pop": 0.22,
+        "zemax_huygens_from_pop": 0.16,
+        "raycrafter_from_zemax_fft": 0.04,
+        "raycrafter_from_zemax_huygens": 0.05,
+        "zemax_fft_from_huygens": 0.08,
+        "closest_to_pop": "Zemax Huygens",
+    }
+    widest = {
+        "frequency_per_mm": 300.0,
+        "zemax_fft": 0.7,
+        "zemax_huygens": 0.6,
+        "raycrafter": 0.65,
+        "pop": 0.5,
+    }
+    trust = {
+        "problem_kinds": problem_kinds,
+        "problems": [],
+        "pop_mtf_beyond_cutoff": {"tangential": 0.088, "sagittal": 0.088},
+        "ray_cutoff_per_mm": {"tangential": 1497.0, "sagittal": 1497.0},
+        "nyquist_per_mm": {"tangential": 380.0, "sagittal": 380.0},
+        "power_over_circle": 1.009,
+        "power_over_square": 0.792,
+        "pupil_pixels_across": 36.1,
+        "pixel_um": [1.3, 1.3],
+        "edge_energy_fraction": 0.0,
+    }
+    field = {
+        "pop_field": 1,
+        "field": "0 deg",
+        "wavelength_um": 0.85,
+        "pop_wavelength_number": 1,
+        "run_wavelength_number": 1,
+        "figure": "pop/pop_mtf_field_1.png",
+        "trust": trust,
+        "differences": {"tangential": case, "sagittal": case},
+        "at_widest_gap": {"tangential": widest, "sagittal": widest},
+    }
+    return {
+        "pop_settings": {"sampling": 1024, "beam": "Top Hat, waist set to the pupil semi-diameter"},
+        "fields": [field],
+    }
+
+
+def test_the_pop_text_says_which_program_it_is_nearest_and_why_it_cannot_referee():
+    text = zemax_pop_section.headline_html(pop_result(["beyond_cutoff"]))
+    assert "nearest Zemax Huygens in all 2 cases (fields and azimuths)" in text
+    assert "never within the scale S (0.03)" in text
+    assert "0.19 to 0.19 from RayCrafter" in text
+    assert "cannot referee" in text and "1497" in text
+    assert "can referee" in zemax_pop_section.headline_html(pop_result([]))
+    assert "can referee" in zemax_pop_section.short_html(pop_result([]))
+
+
+def test_the_page_shows_pop_only_where_its_comparison_exists(tmp_path):
+    folder = tmp_path / "Zemax_reference_output" / "pop"
+    folder.mkdir(parents=True)
+    assert zemax_pop_section.read_result(folder) is None
+    result_file = zemax_pop_section.result_path(folder)
+    result_file.parent.mkdir(parents=True)
+    result_file.write_text(
+        __import__("json").dumps(pop_result(["beyond_cutoff"])), encoding="utf-8"
+    )
+    section = zemax_pop_section.pop_section_html(zemax_pop_section.read_result(folder))
+    assert "MTF by Physical Optics Propagation" in section and "More detail" in section
+    assert "not scored" in section and "pop_mtf_field_1.png" in section
