@@ -34,7 +34,7 @@
   <p class="lede">An F/1.5 photographic prime to 23 degrees with its stop in air and Zemax's ray aiming off (raycrafter #204). RayCrafter agrees: chief rays to 0.03 µm, RMS spot against field to 1.6 %, RMS wavefront to 0.006 waves (Partial). Optiland's rays at the image are up to 0.155 mm from Zemax's and its RMS spot up to 83 % off.</p><details class="more"><summary>More detail</summary>An F/1.5 photographic prime to 23 degrees with its stop in air in the middle and Zemax's ray aiming off, compared with our own Zemax run as written and with real ray aiming (<a href="https://github.com/raycrafter-optical-design/raycrafter/issues/204">raycrafter #204</a>). Its glasses are Hikari, Hoya, CDGM and Sumita as well as Schott, but the file lists only the Schott catalogue, so Zemax was told to load the others; every index then matches Optiland's to 1e-5. RayCrafter now aims at the file's entrance pupil, as Zemax does with aiming off, and its chief rays and ray fan agree to 0.03 µm, its RMS spot against field to 1.6 % (41.3 µm in both at 23 degrees; it was half of Zemax's off axis before) and its focal length and f-number to 0.0004 % (Partial). Its RMS wavefront against field is within 0.006 waves of Zemax's (Partial: over the 0.001 match limit, within 1 % of Zemax's value; it failed at 0.026 waves before raycrafter #218 took the exit pupil of its pivoted beams where Zemax has it, <a href="https://github.com/raycrafter-optical-design/raycrafter/issues/218">raycrafter #218</a>). Optiland's first order matches too, but its rays at the image are up to 0.155 mm from Zemax's and its RMS spot up to 83 % off.</details>
   <div class="meta">
     <span>optiland <b>0.6.3</b></span>
-    <span>RayCrafter dev <a href="https://github.com/raycrafter-optical-design/raycrafter/commit/151f7fa43ee163d6df149b28feafb6e4a7f678ef">151f7fa4</a></span>
+    <span>RayCrafter dev <a href="https://github.com/raycrafter-optical-design/raycrafter/commit/6dc820f2c8e082a640cb49aeae4b075d239d60f6">6dc820f2</a></span>
     <span>λ <b>0.486133, 0.587562, 0.656273 µm</b></span>
     <span>Zemax <b>OpticStudio (not yet run)</b> (file)</span>
     <span>EPD <b>1.5 mm</b></span>
@@ -109,7 +109,7 @@
 <section id="verdict-raycrafter">
   <h2>RayCrafter against Zemax</h2>
   <div class="callout warn"><strong class="h">This is RayCrafter's development branch</strong>
-  <p>Commit <a href="https://github.com/raycrafter-optical-design/raycrafter/commit/151f7fa43ee163d6df149b28feafb6e4a7f678ef">151f7fa4</a> of <code>dev</code>, not the release on PyPI.</p></div>
+  <p>Commit <a href="https://github.com/raycrafter-optical-design/raycrafter/commit/6dc820f2c8e082a640cb49aeae4b075d239d60f6">6dc820f2</a> of <code>dev</code>, not the release on PyPI.</p></div>
 
   <p>The rows below are on a system with a flat image.</p>
   <div class="tally"><div><b style="color:var(--ok)">1</b><span>matching</span></div><div><b style="color:var(--warn)">5</b><span>partial</span></div><div><b style="color:var(--bad)">0</b><span>failing</span></div></div>
