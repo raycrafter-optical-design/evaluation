@@ -554,3 +554,7 @@ Clipping by a later part tests where the surrogate puts the rays leaving the box
 ## 2026-12-06: FORMAT.md: the surrogate's GDD (raycrafter #289)
 **Decision:** FORMAT.md says that a ray's GDD follows from `E` against wavelength, and gives the formula and the on-axis values at 920 nm; the files do not change.
 **Why:** RayCrafter now uses it, and the formula holds for any phase path, so the file already carries what it needs.
+
+## 2026-12-06: Transmission probe: the first Zemax run failed on `CreateNormPol`; a second route added (raycrafter #289)
+**Decision:** `probe_blackbox.py --design Cousa --transmission` ran on OpticStudio 24.1.3 / ZOSPy 2.2.0: the unpolarised trace gave 1.0 everywhere, every polarised call failed with `No method matches given arguments for IBatchRayTrace.CreateNormPol (int, RaysType, int)`. `CreateNormPol` takes `(MaxRays, rayType, Ex, Ey, phaX, phaY, toSurface)` and the batch's `AddRay` takes the polarisation components (ZOS-API 2025 R2 reference, the 24.1 one was not reachable), so the probe now tries three documented ways of calling it in order, records which worked and the .NET overloads in `transmission.json`, and also runs Zemax's own Polarization Transmission analysis (whole system, then cut after the box; text and ZOSPy's parsed numbers). No verdict changed.
+**Why:** a second independent route means one run of the probe can answer even if one call is still wrong. Tested against a stand-in only.
