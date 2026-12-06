@@ -885,11 +885,11 @@ Also: the *Seidel coefficients, sizes* row fails because of the r^4 term (entry 
 
 **Repro:** [`repro_paraxial_ignores_interaction_model.py`](repro_paraxial_ignores_interaction_model.py). No PR: the two places must agree, reverse traces need a convention for a model's paraxial step, and a grating's constant deflection does not fit a 2x2 matrix. The maintainers' choice.
 
-## 46. The Zemax reader ignores the pupil apodization (GFAC) — CONFIRMED, PR ready
+## 46. The Zemax reader ignores the pupil apodization (GFAC) — CONFIRMED, filed with a PR
 
 **Tracked in:** [#117](https://github.com/raycrafter-optical-design/evaluation/issues/117).
 
-**Upstream:** not filed. No existing report found (searched "GFAC", "apodization zemax"). Same on main 2dfdd34.
+**Upstream:** [#1278](https://github.com/optiland/optiland/issues/1278) and [PR #1279](https://github.com/optiland/optiland/pull/1279), filed 2026-12-06 after a search found no existing report ("GFAC", "apodization zemax"). The patch applies unchanged to main 55789634.
 
 **File:** `optiland/fileio/zemax/reader/parser.py`: no `GFAC` entry in the operand table, so the line is skipped without a warning.
 
