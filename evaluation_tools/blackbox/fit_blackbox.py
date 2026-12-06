@@ -147,12 +147,23 @@ def load_samples(samples: Path) -> tuple[dict[str, Any], Any]:
             key=lambda band: band["low_um"],
         ),
         "wavelength_fall_back": {
-            name: info["wavelength_fall_back"]
+            name: corrected_fall_back(info["wavelength_fall_back"])
             for name, info, _data in runs
             if "wavelength_fall_back" in info
         },
     }
     return merged, arrays
+
+
+def corrected_fall_back(fall_back: dict[str, Any]) -> dict[str, Any]:
+    """``wavelength_fall_back`` of a run, with ``refused_um`` the wavelengths that were dropped.
+
+    A run made before sample_blackbox tested each wavelength on its own listed every wavelength
+    of the band as refused (Cousa, visible: all 16, though all but 0.40 um were traced), as the
+    box gave an error at all of them while one was out of its range. What it refused on its own
+    is what was dropped.
+    """
+    return {**fall_back, "refused_um": list(fall_back["dropped_um"])}
 
 
 def box_length_mm(probe: dict[str, Any]) -> float:

@@ -50,17 +50,26 @@ def test_cousas_field_covers_a_point_two_millimetres_off_axis_at_its_focal_lengt
     assert sampling.SAMPLED_FIELD_DEG["Cousa"] > math.degrees(math.atan(2.0 / 20.03))  # 5.7 deg
 
 
-def refusing_probe(refused_below_um: float, middle_um: float | None = None):
+def refusing_probe(
+    refused_below_um: float, middle_um: float | None = None, whole_table: bool = False
+):
     """A stand-in for OpticStudio whose box refuses every wavelength below a limit (and one
-    in the middle, if asked), by the wavelength set in the table."""
+    in the middle, if asked), by the wavelength set in the table. With ``whole_table`` the box
+    gives an error at every wavelength while any one in the table is out of its range, as
+    Zemax's did for Cousa in the visible."""
     table = []
 
     def set_table(probe, wavelengths):
         table[:] = wavelengths
 
+    def out_of_range(um):
+        return um < refused_below_um - 1e-9 or (
+            middle_um is not None and abs(um - middle_um) < 1e-9
+        )
+
     def trace(rays, surface, wave):
         um = table[wave - 1]
-        bad = um < refused_below_um - 1e-9 or (middle_um is not None and abs(um - middle_um) < 1e-9)
+        bad = any(out_of_range(other) for other in table) if whole_table else out_of_range(um)
         return [{"error": 6 if bad else 0, "n": 0.0 if bad else 1.0} for _ in rays]
 
     return SimpleNamespace(trace=trace), set_table
@@ -81,6 +90,31 @@ def test_a_box_that_refuses_the_shortest_wavelengths_is_sampled_from_the_shortes
     assert done["dropped_um"] == [0.40, 0.42] and len(sampling.NOTICES) == 1
     assert "Nothing to do by hand" in sampling.NOTICES[0]
     sampling.NOTICES.clear()
+
+
+def test_a_box_that_fails_every_wavelength_for_one_short_one_names_only_that_one(monkeypatch):
+    # Cousa's visible run: refused_um listed all 16 wavelengths, though only 0.40 was out of the
+    # box's range and every other one was then traced
+    probe, set_table = refusing_probe(0.405, whole_table=True)
+    monkeypatch.setattr(sampling, "set_wavelengths", set_table)
+    asked = sampling.range_wavelengths("Cousa", COUSA_FILE_UM, "visible")
+    sampling.NOTICES.clear()
+
+    used, done = sampling.fall_back_to_working(probe, 2, asked, 0.80)
+
+    assert done["refused_um"] == [0.40] and done["dropped_um"] == [0.40]
+    assert used[0] == pytest.approx(0.405) and len(used) == len(asked)
+    assert "refuses 0.4 um." in sampling.NOTICES[0]
+    sampling.NOTICES.clear()
+
+
+def test_the_console_says_how_many_rays_were_traced_at_a_wavelength():
+    entry = {"fit_rays_traced": 15322, "test_rays_traced": 3158}
+
+    message = sampling.traced_message(0.405, entry, {"fit": 25_000, "test": 5_000})
+
+    assert message.startswith("0.405 um: traced 15322 of 25000 fit rays (61 %) and 3158 of 5000")
+    assert "63 %" in message and "outside the box's accepted rays" in message
 
 
 def test_a_box_that_takes_every_wavelength_is_left_alone(monkeypatch):
@@ -290,3 +324,16 @@ def test_a_lens_file_zemax_did_not_load_is_a_failure():
     probe.oss.load = lambda _path: None
     assert probe.attempt("load", lambda: probing.load_lens_file(probe, Path("x.zmx"))) is None
     assert "did not load" in probe.failed["load"]
+
+
+def test_a_fit_names_as_refused_only_the_wavelengths_a_run_dropped():
+    from evaluation_tools.blackbox import fit_blackbox
+
+    old_run = {
+        "asked_shortest_um": 0.4,
+        "used_shortest_um": 0.405,
+        "refused_um": [0.4, 0.42, 0.44],
+        "dropped_um": [0.4],
+    }
+
+    assert fit_blackbox.corrected_fall_back(old_run)["refused_um"] == [0.4]
