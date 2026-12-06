@@ -19,6 +19,9 @@
   "0.087": "Zernike 11 of the afocal wavefront in Optiland's analysis, a number of the template's explanation",
   "14.98": "the ray fan's old error, quoted as history of the fix (raycrafter #212)"
  },
+ "scan_and_tube_lens_20240508": {
+  "45": "the 45 degree fold mirror, a design parameter"
+ },
  "twinkle_collection": {
   "22.2": "OpticStudio's version of the authors' older check, a name",
   "45": "the 45 degree fold mirror, a design parameter",
@@ -90,18 +93,5 @@
  "LSM54-850-in-system": {
   "250": "the tube lens's focal length, as Thorlabs gives it (two ACT508-500-B): a part's name, not a result",
   "25.4": "the lenses' clear radius, set in zemax_analyses.json (inserted_surfaces), not an analysis result"
- },
- "Cousa": {
-  "10": "the vendor's specification or the file's own data (pacificoptica.com/cousa; Cousa_BlackBox.zmx), written before any Zemax run; once the run's files hold a number, remove it here (the test says which)",
-  "20": "the vendor's specification or the file's own data (pacificoptica.com/cousa; Cousa_BlackBox.zmx), written before any Zemax run; once the run's files hold a number, remove it here (the test says which)",
-  "0.5": "the vendor's specification or the file's own data (pacificoptica.com/cousa; Cousa_BlackBox.zmx), written before any Zemax run; once the run's files hold a number, remove it here (the test says which)",
-  "910": "the vendor's specification or the file's own data (pacificoptica.com/cousa; Cousa_BlackBox.zmx), written before any Zemax run; once the run's files hold a number, remove it here (the test says which)",
-  "930": "the vendor's specification or the file's own data (pacificoptica.com/cousa; Cousa_BlackBox.zmx), written before any Zemax run; once the run's files hold a number, remove it here (the test says which)",
-  "0.35": "the vendor's specification or the file's own data (pacificoptica.com/cousa; Cousa_BlackBox.zmx), written before any Zemax run; once the run's files hold a number, remove it here (the test says which)",
-  "0.91": "the vendor's specification or the file's own data (pacificoptica.com/cousa; Cousa_BlackBox.zmx), written before any Zemax run; once the run's files hold a number, remove it here (the test says which)",
-  "0.92": "the vendor's specification or the file's own data (pacificoptica.com/cousa; Cousa_BlackBox.zmx), written before any Zemax run; once the run's files hold a number, remove it here (the test says which)",
-  "0.93": "the vendor's specification or the file's own data (pacificoptica.com/cousa; Cousa_BlackBox.zmx), written before any Zemax run; once the run's files hold a number, remove it here (the test says which)",
-  "0.17": "the vendor's specification or the file's own data (pacificoptica.com/cousa; Cousa_BlackBox.zmx), written before any Zemax run; once the run's files hold a number, remove it here (the test says which)",
-  "1e-4": "BK7 against N-BK7 at the coverslip, the size of the difference behind Rob's decision (raycrafter_coverslip in design.json), not a result"
  }
 }

@@ -29,8 +29,8 @@
 
 <main>
 <header class="top">
-  <p class="eyebrow">RayCrafter v0.0.10 vs Zemax</p>
-  <h1>Asphere ACL2520U: RayCrafter v0.0.10 against Zemax</h1>
+  <p class="eyebrow">RayCrafter (dev) vs Zemax</p>
+  <h1>Asphere ACL2520U: RayCrafter (dev) against Zemax</h1>
   <p class="lede">The asphere ACL2520U, exported by RayCrafter and traced by Zemax. Rays, RMS spot, field curvature and focal length match (raycrafter #216). The MTF <strong>fails at 1 deg</strong>: 0.053 from Zemax's Huygens MTF, 0.033 outside the band between Zemax's two MTFs, while the Strehl ratio agrees. Zemax's FFT MTF is not the reference there (evaluation #86). The RMS wavefront now matches.</p><details class="more"><summary>More detail</summary>The asphere ACL2520U, exported by RayCrafter and traced by Zemax. The surfaces are read as written, and the glass now agrees (<a href="https://github.com/raycrafter-optical-design/raycrafter/issues/216">raycrafter #216</a>): rays, RMS spot radius, field curvature and focal length match. Not all matches: the MTF <strong>fails at 1 deg</strong>: it differs from Zemax's Huygens MTF by 0.053 (from its FFT MTF by 0.050) and lies 0.033 outside the band between them, where the Strehl ratio is 0.009 and agrees. The RMS wavefront now matches. Zemax's FFT MTF assumes the pupil index is linear in the direction cosine, which its own rays here do not obey, so it is not the reference where that fails; Zemax's Huygens MTF, made on a grid fine enough to trust, is (<a href="https://github.com/raycrafter-optical-design/evaluation/issues/86">evaluation #86</a>).</details>
   <div class="callout warn" id="zemax-disagrees"><strong class="h">Zemax disagrees with itself here,
   so "matching Zemax" is not well defined</strong>
@@ -42,7 +42,7 @@
   <ul><li><strong>MTF.</strong> Zemax's FFT and Huygens MTFs differ by up to <strong>0.099</strong> (at 1 deg), <strong>5.0 times</strong> our fail limit of 0.02. Over all frequencies RayCrafter's MTF is beside the band (outside it by up to the fail limit of 0.02) at 0 deg; outside the band (by more than 0.02) at 1 deg. Plots: <a href="#spread-mtf-field-2">1 deg</a>.</li></ul></div>
 
   <div class="meta">
-    <span>RayCrafter <a href="https://github.com/raycrafter-optical-design/raycrafter/releases/tag/v0.0.10">v0.0.10</a> (the release on PyPI)</span>
+    <span>RayCrafter dev <a href="https://github.com/raycrafter-optical-design/raycrafter/commit/151f7fa43ee163d6df149b28feafb6e4a7f678ef">151f7fa4</a></span>
     <span>Zemax <b>24.1.3</b></span>
     <span>λ <b>0.5876 µm</b></span>
     <span>Zemax run <b>2026-12-04 13:31</b></span>
@@ -66,8 +66,8 @@
 
 <section id="verdict">
   <h2>RayCrafter against Zemax</h2>
-  <div class="callout info"><strong class="h">Tested on a RayCrafter release</strong>
-  <p>RayCrafter <a href="https://github.com/raycrafter-optical-design/raycrafter/releases/tag/v0.0.10">v0.0.10</a> (the release on PyPI).</p></div>
+  <div class="callout warn"><strong class="h">This is RayCrafter's development branch</strong>
+  <p>Commit <a href="https://github.com/raycrafter-optical-design/raycrafter/commit/151f7fa43ee163d6df149b28feafb6e4a7f678ef">151f7fa4</a> of <code>dev</code>, not the release on PyPI.</p></div>
   <p>The <code>.zmx</code> was exported at
   <a href="https://github.com/raycrafter-optical-design/raycrafter/commit/d5d3377b40443593cb14b1a34265eae860570e5e">d5d3377b</a>.</p>
   <p>RayCrafter opens the project itself; Zemax (OpticStudio

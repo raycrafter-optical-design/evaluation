@@ -11,6 +11,7 @@ from __future__ import annotations
 import csv
 import dataclasses
 import json
+import math
 from pathlib import Path
 
 import pytest
@@ -26,10 +27,21 @@ LENS = "LA1509-A"  # a Thorlabs lens: only its place is checked here
 @pytest.fixture
 def synthetic_box(tmp_path, monkeypatch):
     """RayCrafter's catalogue with the synthetic lens as its one black box, "Test SYN-1"."""
+    yield from catalogue_with_box(tmp_path, monkeypatch, front_z_mm=5.0)
+
+
+@pytest.fixture
+def box_before_its_input_plane(tmp_path, monkeypatch):
+    """The same, with the box's body starting 1 mm in front of its input plane (as Cousa's)."""
+    yield from catalogue_with_box(tmp_path, monkeypatch, front_z_mm=-1.0)
+
+
+def catalogue_with_box(tmp_path, monkeypatch, front_z_mm):
+    """Put the synthetic lens, its body from ``front_z_mm`` to 10 mm, in RayCrafter's catalogue."""
     folder = tmp_path / "surrogates"
     folder.mkdir()
-    box_after_5_mm = dataclasses.replace(synthetic(), lens_front_z_mm=5.0)
-    box_after_5_mm.write(folder / f"{BOX}.json")
+    box = dataclasses.replace(synthetic(), lens_front_z_mm=front_z_mm)
+    box.write(folder / f"{BOX}.json")
     monkeypatch.setitem(whitebox.KNOWN_BLACK_BOXES, BOX, ("Test", "Scan lenses", "Scan lens"))
     lenses = whitebox.package(folder)["lenses"]
     monkeypatch.setattr(whitebox, "_records", lambda: lenses)
@@ -45,7 +57,12 @@ def synthetic_box(tmp_path, monkeypatch):
 
 
 def design_folder(
-    tmp_path: Path, box_z_mm: float = 5.0, apodization: str = "Uniform", turned_round: bool = False
+    tmp_path: Path,
+    box_z_mm: float = 5.0,
+    apodization: str = "Uniform",
+    turned_round: bool = False,
+    design_extra: dict | None = None,
+    positions: dict[int, float] | None = None,
 ) -> Path:
     """A design folder as ``make_zemax_reference.py`` leaves it: the box on surface 2, a lens
     on surface 4, in air."""
@@ -54,7 +71,12 @@ def design_folder(
     folder.mkdir(parents=True)
     types = {2: "Black Box Lens"}
     surfaces = [
-        {"surface": number, "type": types.get(number, "Standard"), "is_stop": number == 1}
+        {
+            "surface": number,
+            "type": types.get(number, "Standard"),
+            "is_stop": number == 1,
+            "semi_diameter_mm": 3.3,
+        }
         for number in range(7)
     ]
     description = {
@@ -71,7 +93,7 @@ def design_folder(
         "surfaces": surfaces,
     }
     (folder / "system.json").write_text(json.dumps(description), encoding="utf-8")
-    positions = {1: 0.0, 2: box_z_mm, 3: 10.0, 4: 40.0, 5: 44.0, 6: 100.0}
+    positions = positions or {1: 0.0, 2: box_z_mm, 3: 10.0, 4: 40.0, 5: 44.0, 6: 100.0}
     with (folder / "surfaces.csv").open("w", newline="", encoding="utf-8") as handle:
         writer = csv.DictWriter(
             handle, ["field", "surface", "global_x_mm", "global_y_mm", "global_z_mm"]
@@ -92,7 +114,7 @@ def design_folder(
         "raycrafter_lenses": [
             {"part_number": LENS, "first_surface": 4, "turned_round": turned_round}
         ],
-    }
+    } | (design_extra or {})
     (design_dir / "design.json").write_text(json.dumps(design), encoding="utf-8")
     return design_dir
 
@@ -120,6 +142,69 @@ def test_the_beam_fields_and_wavelengths_are_zemaxs(tmp_path, synthetic_box):
     assert {field.diameter_mm for field in bench.fields} == {4.0}
     assert bench.selected_field_index == 0  # the summary is of the primary wavelength
     assert bench.beam_profile == "uniform"
+
+
+def test_a_box_that_starts_before_its_input_plane_is_put_after_the_source_and_beams_are_offset(
+    tmp_path, box_before_its_input_plane
+):
+    # Zemax: surface 1 (the input plane) at 0, the box's front 1 mm before it, the lens at 40
+    positions = {1: 0.0, 2: -1.0, 3: 10.0, 4: 40.0, 5: 44.0, 6: 100.0}
+    bench, notes = raycrafter_bench.build(design_folder(tmp_path, positions=positions))
+
+    box, lens = bench.elements
+    # The bench is moved on by 2 mm so that the box is the nearest it can be to the axis's start
+    assert (box.front_z_mm, box.back_z_mm, lens.front_z_mm) == (1.0, 12.0, 42.0)
+    assert bench.source_z_mm == 1.0 and bench.image_z_mm == 102.0
+    # Each beam's chief ray reaches the axis 1 mm on, at Zemax's surface 1
+    assert bench.fields[0].offset_mm == 0.0
+    assert bench.fields[1].offset_mm == pytest.approx(-math.tan(math.radians(5.0)))
+    assert bench.fields[2].offset_mm == 0.0  # the other wavelength is on axis
+    assert "1 mm inside the box" in notes[-1]
+
+
+def test_the_chief_ray_offset_is_that_which_crosses_the_axis_where_zemax_does():
+    assert raycrafter_bench.chief_ray_offset_mm(0.0, 3.0) == 0.0
+    offset = raycrafter_bench.chief_ray_offset_mm(10.0, 2.0)
+    assert offset + 2.0 * math.tan(math.radians(10.0)) == pytest.approx(0.0)
+    assert raycrafter_bench.chief_ray_offset_mm(-10.0, 2.0) == pytest.approx(-offset)
+
+
+def test_a_coverslip_and_the_water_behind_it_are_a_window_and_a_medium(tmp_path, synthetic_box):
+    # No lens: a 0.17 mm window on surface 4, 0.35 mm of water to the image on surface 6
+    positions = {1: 0.0, 2: 5.0, 3: 10.0, 4: 40.0, 5: 40.17, 6: 40.52}
+    design_dir = design_folder(
+        tmp_path,
+        positions=positions,
+        design_extra={
+            "raycrafter_lenses": [],
+            "raycrafter_coverslip": {
+                "zemax_surface": 4,
+                "thickness_mm": 0.17,
+                "zemax_glass": "BK7",
+                "raycrafter_window": "N-BK7",
+            },
+            "raycrafter_image_medium": "water",
+        },
+    )
+
+    bench, notes = raycrafter_bench.build(design_dir)
+
+    window = bench.elements[1]
+    assert window.is_window and window.window_material == "N-BK7"
+    assert (window.front_z_mm, window.back_z_mm) == (40.0, pytest.approx(40.17))
+    assert window.clear_diameter_mm == pytest.approx(6.6)  # Zemax's 3.3 mm semi-diameter
+    assert window.medium_after == "WATER" and bench.image_medium == "WATER"
+    # RayCrafter keeps the image plane 1 mm behind the last element, so the analyses are worked
+    # out at Zemax's image, 0.35 mm behind the window
+    assert bench.image_z_mm == pytest.approx(41.17)
+    assert bench.evaluation_plane == pytest.approx(40.52)
+    assert "BK7 in Zemax" in notes[1] and "evaluation plane" in notes[2]
+
+
+def test_the_image_plane_is_zemaxs_where_the_bench_can_have_it_there(tmp_path, synthetic_box):
+    bench, _ = raycrafter_bench.build(design_folder(tmp_path))
+
+    assert bench.image_z_mm == 100.0 and bench.evaluation_plane is None
 
 
 def test_zemaxs_gaussian_amplitude_is_a_fill_factor_of_one_over_root_g(tmp_path, synthetic_box):
@@ -242,6 +327,39 @@ def test_the_layout_is_drawn_to_zemaxs_width_and_scale(tmp_path, synthetic_box, 
     z_scale = bench.image_z_mm / (width * width_inches)
     y_low, y_high = axes.get_ylim()
     assert (y_high - y_low) / (height * height_inches) == pytest.approx(z_scale)
+
+
+def test_the_layout_ends_at_zemaxs_image_where_the_evaluation_plane_is_there(
+    tmp_path, box_before_its_input_plane, monkeypatch
+):
+    positions = {1: 0.0, 2: -1.0, 3: 10.0, 4: 40.0, 5: 40.17, 6: 40.52}
+    coverslip = {
+        "zemax_surface": 4,
+        "thickness_mm": 0.17,
+        "zemax_glass": "BK7",
+        "raycrafter_window": "N-BK7",
+    }
+    design_dir = design_folder(
+        tmp_path,
+        positions=positions,
+        design_extra={
+            "raycrafter_lenses": [],
+            "raycrafter_coverslip": coverslip,
+            "raycrafter_image_medium": "water",
+        },
+    )
+    bench, _ = raycrafter_bench.build(design_dir)
+    captured = {}
+
+    def keep(figure, folder, name):
+        captured["axes"] = figure.axes[0]
+        return f"figs/{name}.png"
+
+    monkeypatch.setattr(raycrafter_comparison.comparison, "save", keep)
+    raycrafter_comparison.layout_figure(bench, tmp_path)
+
+    # From the box's front (the leftmost thing Zemax draws) to its image, not the image plane
+    assert captured["axes"].get_xlim() == pytest.approx((1.0, 42.52))
 
 
 def test_the_rms_wavefront_of_zemaxs_rays_is_weighted_by_the_beams_amplitude():

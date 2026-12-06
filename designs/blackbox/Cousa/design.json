@@ -18,12 +18,25 @@
   "raycrafter_window": "N-BK7",
   "reason": "Rob's decision (2026-12-06): the coverslip stays BK7 in Zemax as authored; RayCrafter has no old BK7, so its bench builds the coverslip as an N-BK7 window. The two glasses' indices differ by about 1e-4 over the 0.17 mm."
  },
- "lede": "Pacific Optica's Cousa, an open-source 10x air objective for two-photon microscopy (EFL 20 mm, NA 0.5, working distance 20 mm, 910 to 930 nm), as the vendor's Zemax black box. Only Zemax can trace it, so the other tools use a surrogate fitted to rays through the box. The file's 0.35 mm of SEAWATER behind the coverslip is replaced by RayCrafter's water. No Zemax run yet.<!--more-->Sources: <a href=\"https://pacificoptica.com/cousa/\">the vendor's page</a> and the design paper in Nature Methods (<code>vendor_specs</code> in <code>design.json</code> has the specifications). The file's stop is the back aperture, with Float By Stop Size; the box is in air, so RayCrafter's rule that a black box needs air on both sides (raycrafter #270) does not apply. Three wavelengths are in use (0.91, 0.92 and 0.93 um); the others the file stores are not. SEAWATER stands for the tissue behind the coverslip, not an immersion medium, so Rob decided to use the one water RayCrafter has. Zemax's model glass is fitted to it at the file's wavelengths and set by the run itself (<code>replaced_glass</code> in <code>zemax_analyses.json</code>). The 0.17 mm BK7 coverslip stays BK7 in Zemax, as authored; RayCrafter, which has no old BK7, builds it as an N-BK7 window (their indices differ by about 1e-4; Rob's decision, <code>raycrafter_coverslip</code> in <code>design.json</code>).",
+ "raycrafter_image_medium": "water",
+ "lede": "Pacific Optica's Cousa, a 10x air objective for two-photon microscopy, as the vendor's Zemax black box. In RayCrafter all 12 rows match, the chief ray at the image to 2e-7 mm (its summary reads it on the evaluation plane since <a href=\"https://github.com/raycrafter-optical-design/raycrafter/issues/282\">raycrafter #282</a>). Optiland refuses the vendor's file, so a surrogate stands in; it fails the paraxial numbers (issue 45) and two RMS rows of another meaning.<!--more-->Sources: <a href=\"https://pacificoptica.com/cousa/\">the vendor's page</a> and the design paper in Nature Methods (<code>vendor_specs</code> in <code>design.json</code> has the specifications). The file's stop is the back aperture, with Float By Stop Size, 1 mm inside the barrel. The box is in air, so RayCrafter's rule that a black box needs air on both sides (raycrafter #270) does not apply. Three wavelengths are in use (0.91, 0.92 and 0.93 um); the surrogate covers 0.8 to 1.3 um. The file's SEAWATER behind the coverslip stands for tissue, not an immersion medium, so Rob decided to use the one water RayCrafter has; Zemax's model glass is fitted to it at the file's wavelengths and set by the run itself (<code>replaced_glass</code> in <code>zemax_analyses.json</code>). The 0.17 mm BK7 coverslip stays BK7 in Zemax, as authored; RayCrafter, which has no old BK7, builds it as an N-BK7 window (their indices differ by about 1e-4; Rob's decision, <code>raycrafter_coverslip</code> in <code>design.json</code>). The RayCrafter bench puts the box's front at the start of the axis (the source plane cannot be inside the box), offsets each beam so its chief ray crosses the axis at the back aperture, as Zemax's does, and keeps the image plane 1 mm behind the window with the evaluation plane at Zemax's image. The surrogate is a polynomial of order 9: <code>fit_blackbox</code> takes the lowest order whose path error on held-out rays in the file's own beam is at most 0.001 waves (order 7, enough for the Thorlabs boxes, left 0.010 waves here). Its fit errors are in <code>surrogate.fit_checks</code> of <code>optiland_analysis/zemax_comparison.json</code>.",
  "not_working": [
+  {
+   "what": "Optiland: focal length, f-number, exit pupil and Seidel coefficients.",
+   "detail": "No number. Every real-ray quantity, which is what the surrogate is, agrees.<!--more-->Optiland's paraxial tracer passes paraxial rays straight through a surface with a custom interaction model, so a black box (or any such surface) has no power in it.",
+   "cause": "Optiland's paraxial tracer ignores a surface's interaction model (issue 45).",
+   "issue": "45"
+  },
   {
    "what": "Optiland: the vendor's file as authored.",
    "detail": "Refused: <code>ValueError: Unsupported Zemax surface type: blackbox</code>. This page therefore compares the surrogate, not the file.<!--more-->The file is the vendor's loose download (<code>Cousa_BlackBox.zmx</code>), read without Zemax.",
    "cause": "a black box is encrypted, so no reader outside Zemax can trace it; that is why the surrogate exists (evaluation #26).",
+   "issue": ""
+  },
+  {
+   "what": "Optiland: RMS spot and RMS wavefront as they come.",
+   "detail": "Differ, as on every page: RmsSpotSizeVsField weights hexapolar rings evenly, and RmsWavefrontErrorVsField keeps piston and tilt. Computed as Zemax does, from Optiland's own rays, both match.",
+   "cause": "different meanings, not errors (upstream/optiland_issues_found.md, \"Meanings that differ\").",
    "issue": ""
   }
  ],
@@ -65,5 +78,10 @@
   ],
   "placeholder_wavelengths_um": "0.55, eighteen times, stored unused",
   "primary_wavelength_um": 0.92
+ },
+ "row_notes": {
+  "raycrafter": {
+   "Chief ray at the image, every field": "The bench's image plane is 1 mm behind the window (RayCrafter's least); the evaluation plane is at Zemax's image, 0.35 mm behind it, where the summary now reads the chief ray (raycrafter #282)."
+  }
  }
 }

@@ -1,6 +1,6 @@
 # RayCrafter analysis: immersion_diamond_window
 
-RayCrafter (its `dev` branch, at the commit recorded in the results; not the release on PyPI) on the `.raycrafter` project, against our Zemax run of the `.zmx` exported from it. Regenerate with `uv run python -m evaluation_tools.from_raycrafter.compare_zemax immersion_diamond_window`.
+RayCrafter (at the version and commit recorded in the results) on the `.raycrafter` project, against our Zemax run of the `.zmx` exported from it. Regenerate with `uv run python -m evaluation_tools.from_raycrafter.compare_zemax immersion_diamond_window`.
 
 | File | What it is |
 |---|---|

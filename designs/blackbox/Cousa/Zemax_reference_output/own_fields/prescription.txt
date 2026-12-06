@@ -1,0 +1,381 @@
+System/Prescription Data
+
+File : Cousa_BlackBox.zmx
+Title: 
+Date : 06/12/2026
+
+
+GENERAL LENS DATA:
+
+Surfaces                : 	               7
+Stop                    : 	               1
+System Aperture         : 	Float By Stop Size = 	10
+Clear Semi Diameter Margin    : 	Millimeters             = 	1 
+Fast Semi-Diameters     :	On 
+Field Unpolarized       :	On
+Convert thin film phase to ray equivalent :	On 
+J/E Conversion Method   :	X Axis Reference  
+Glass Catalogs          : 	SCHOTT MISC 
+Ray Aiming              :	Paraxial Reference, Cache On
+Automatically Calculate Pupil Shifts : On
+X Pupil Shift           :               0
+Y Pupil Shift           :               0
+Z Pupil Shift           :              -0
+X Pupil Compress        :               0
+Y Pupil Compress        :               0
+Apodization             : 	Uniform, factor = 	   1.00000E+00
+Reference OPD           :	Exit Pupil  
+Paraxial Rays Setting   :	Ignore Coordinate Breaks  
+Method to Compute F/#   :	Tracing Rays  
+Method to Compute Huygens Integral   : Auto
+Print Coordinate Breaks :	On
+Multi-Threading         :	On
+OPD Modulo 2 Pi         :	Off
+Temperature (C)         : 	    2.00000E+01
+Pressure (ATM)          : 	    1.00000E+00
+Adjust Index Data To Environment  :	Off
+Effective Focal Length  :	        20.00972	(in air at system temperature and pressure)
+Effective Focal Length  :	        26.54646	(in image space)
+Back Focal Length       :	     0.001722269
+Total Track             :	         85.6421
+Image Space F/#         :	        1.000486
+Paraxial Working F/#    :	        1.000486
+Working F/#             :	        1.000901
+Image Space NA          :	       0.4676755
+Object Space NA         :	           1e-09
+Stop Radius             :	              10
+Paraxial Image Height   :	        1.048665
+Paraxial Magnification  :	               0
+Entrance Pupil Diameter :	              20
+Entrance Pupil Position :	               0
+Exit Pupil Diameter     :	        262.9887
+Exit Pupil Position     :	       -349.0692
+Field Type              : 	Angle in degrees
+Maximum Radial Field    :	               3
+Primary Wavelength [µm] :	            0.92
+Angular Magnification   :	      0.05732281
+Lens Units              :	   Millimeters
+Source Units            :	   Watts 
+Analysis Units          :	   Watts/cm^2 
+Afocal Mode Units       :	   milliradians
+MTF Units               :	   cycles/millimeter 
+Include Calculated Data in Session File  :	On 
+Include Calculated Data in Session File  :	On 
+ 
+Fields          : 5
+Field Type              : 	Angle in degrees
+ #  	   X-Value     	  Y-Value     	   Weight
+ 1 	      0.000000 	      0.000000 	      1.000000
+ 2 	      0.000000 	      1.732051 	      1.000000
+ 3 	      0.000000 	      2.449490 	      1.000000
+ 4 	      0.000000 	      3.000000 	      1.000000
+ 5 	      0.000000 	     -3.000000 	      1.000000
+ 
+Vignetting Factors
+ #     	VDX     	VDY     	VCX     	VCY     	VAN
+ 1 	 0.000000 	 0.000000 	 0.000000 	 0.000000 	 0.000000
+ 2 	 0.000000 	 0.000000 	 0.000000 	 0.000000 	 0.000000
+ 3 	 0.000000 	 0.000000 	 0.000000 	 0.000000 	 0.000000
+ 4 	 0.000000 	 0.000000 	 0.000000 	 0.000000 	 0.000000
+ 5 	 0.000000 	 0.000000 	 0.000000 	 0.000000 	 0.000000
+ 
+Wavelengths     : 3
+Units: µm
+ #       	Value       	Weight
+ 1 	      0.910000 	      1.000000
+ 2 	      0.920000 	      1.000000
+ 3 	      0.930000 	      1.000000
+ 
+Predicted coordinate ABCD matrix:
+A = 	       20.01
+B = 	           0
+C = 	           0
+D = 	       20.01
+ 
+SURFACE DATA SUMMARY:
+
+Surf       	Type        	Radius        	Thickness           	Glass      	  Clear Diam   	  Chip Zone  	  Mech Diam       	   Conic        	Comment
+ OBJ	 STANDARD	       Infinity	       Infinity	                     	             0	             0	             0	              0	 
+ STO	 STANDARD	       Infinity	             -1	                     	            20	             0	            20	              0	 Back Aperture plane
+   2	 BLACKBOX	              -	        65.1163	                    -	      43.23802	             0	      43.23802	              -	 Cousa_BlackBox.ZBB
+   3	 STANDARD	       Infinity	        20.0058	                     	      27.50321	             0	      27.50321	              0	 
+   4	 STANDARD	       Infinity	           0.17	                  BK7	           6.6	             0	           6.6	              0	 
+   5	 STANDARD	       Infinity	           0.35	 1.333662, 64.311803	           6.6	             0	           6.6	              0	 
+   6	 STANDARD	       Infinity	              0	 1.333662, 64.311803	           6.6	             0	           6.6	              0	 
+ IMA	 STANDARD	       Infinity	               	 1.333662, 64.311803	           6.6	             0	           6.6	              0	 
+ 
+
+
+SURFACE DATA DETAIL:
+
+Surface OBJ STANDARD 
+
+Surface STO STANDARD Back Aperture plane
+Aperture                 : Circular Aperture
+Minimum Radius           :                0
+Maximum Radius           :               10
+
+Surface   2 BLACKBOX Cousa_BlackBox.ZBB
+Aperture                 : Circular Aperture
+Minimum Radius           :                0
+Maximum Radius           :        21.619011
+
+Surface   3 STANDARD 
+
+Surface   4 STANDARD 
+Aperture                 : Circular Aperture
+Minimum Radius           :                0
+Maximum Radius           :              3.3
+
+Surface   5 STANDARD 
+Aperture                 : Circular Aperture
+Minimum Radius           :                0
+Maximum Radius           :              3.3
+
+Surface   6 STANDARD 
+Aperture                 : Floating Aperture
+Maximum Radius           :              3.3
+
+Surface IMA STANDARD 
+ 
+EDGE THICKNESS DATA:
+
+Surf           	Edge
+ STO 	     -1.000000
+   2 	     65.116297
+   3 	     20.005801
+   4 	      0.170000
+   5 	      0.350000
+   6 	      0.000000
+ IMA 	      0.000000
+ 
+SOLVE AND VARIABLE DATA:
+
+ Semi Diameter   0      : Fixed
+ Mech Semi Diameter   0 : Fixed
+ Semi Diameter   1      : Fixed
+ Mech Semi Diameter   1 : Fixed
+ Semi Diameter   2      : Fixed
+ Semi Diameter   4      : Fixed
+ Mech Semi Diameter   4 : Fixed
+ Semi Diameter   5      : Fixed
+ Mech Semi Diameter   5 : Fixed
+ Semi Diameter   6      : Fixed
+ Semi Diameter   7      : Fixed
+ 
+INDEX OF REFRACTION DATA:
+
+System Temperature:   20.0000 Celsius
+System Pressure   :    1.0000 Atmospheres
+Absolute air index:    1.000270 at wavelength 0.920000 µm
+Index data is relative to air at the system temperature and pressure.
+Wavelengths are measured in air at the system temperature and pressure.
+ 
+Surf                 	 Glass 	   Temp      	Pres  	   0.91000000	   0.92000000	   0.93000000
+   0 	                       	  20.00 	    1.00  	  1.0000000000	  1.0000000000	  1.0000000000	
+   1 	                       	  20.00 	    1.00  	  1.0000000000	  1.0000000000	  1.0000000000	
+   2 	                       	  20.00 	    1.00  	  1.0000000000	  1.0000000000	  1.0000000000	
+   3 	                       	  20.00 	    1.00  	  1.0000000000	  1.0000000000	  1.0000000000	
+   4 	                   BK7 	  20.00 	    1.00  	  1.5088372023	  1.5086801609	  1.5085255929	 old
+   5              	   <MODEL>	  20.00 	   1.00 	  1.3268247080	  1.3266780522	  1.3265342280	
+   6              	   <MODEL>	  20.00 	   1.00 	  1.3268247080	  1.3266780522	  1.3265342280	
+   7              	   <MODEL>	  20.00 	   1.00 	  1.3268247080	  1.3266780522	  1.3265342280	
+ 
+THERMAL COEFFICIENT OF EXPANSION DATA:
+
+Surf                  	 Glass     	   TCE * 10E-6
+  0  	                         	  0.0000000000
+  1  	                         	  0.0000000000
+  2  	                         	  0.0000000000
+  3  	                         	  0.0000000000
+  4  	                   BK7   	  7.1000000000	 old
+  5                 	 <MODEL> 	  0.0000000000
+  6                 	 <MODEL> 	  0.0000000000
+  7                 	 <MODEL> 	  0.0000000000
+ 
+GLOBAL VERTEX COORDINATES, ORIENTATIONS, AND ROTATION/OFFSET MATRICES:
+
+Reference Surface: 1
+
+Surf           	R11           	R12            	R13                 	X          	   Tilt X
+               	R21            	R22            	R23                 	Y          	   Tilt Y
+               	R31            	R32            	R33                 	Z          	   Tilt Z
+
+  1 	  1.0000000000 	  0.0000000000 	  0.0000000000 	  0.000000000E+00 	  0.000000000E+00 	Back Aperture plane
+    	  0.0000000000 	  1.0000000000 	  0.0000000000 	  0.000000000E+00 	  0.000000000E+00
+    	  0.0000000000 	  0.0000000000 	  1.0000000000 	  0.000000000E+00 	  0.000000000E+00
+
+  2 	  1.0000000000 	  0.0000000000 	  0.0000000000 	  0.000000000E+00 	  0.000000000E+00 	Cousa_BlackBox.ZBB
+    	  0.0000000000 	  1.0000000000 	  0.0000000000 	  0.000000000E+00 	  0.000000000E+00
+    	  0.0000000000 	  0.0000000000 	  1.0000000000 	 -1.000000000E+00 	  0.000000000E+00
+
+  3 	  1.0000000000 	  0.0000000000 	  0.0000000000 	  0.000000000E+00 	  0.000000000E+00 	
+    	  0.0000000000 	  1.0000000000 	  0.0000000000 	  0.000000000E+00 	  0.000000000E+00
+    	  0.0000000000 	  0.0000000000 	  1.0000000000 	  6.411629720E+01 	  0.000000000E+00
+
+  4 	  1.0000000000 	  0.0000000000 	  0.0000000000 	  0.000000000E+00 	  0.000000000E+00 	
+    	  0.0000000000 	  1.0000000000 	  0.0000000000 	  0.000000000E+00 	  0.000000000E+00
+    	  0.0000000000 	  0.0000000000 	  1.0000000000 	  8.412209861E+01 	  0.000000000E+00
+
+  5 	  1.0000000000 	  0.0000000000 	  0.0000000000 	  0.000000000E+00 	  0.000000000E+00 	
+    	  0.0000000000 	  1.0000000000 	  0.0000000000 	  0.000000000E+00 	  0.000000000E+00
+    	  0.0000000000 	  0.0000000000 	  1.0000000000 	  8.429209861E+01 	  0.000000000E+00
+
+  6 	  1.0000000000 	  0.0000000000 	  0.0000000000 	  0.000000000E+00 	  0.000000000E+00 	
+    	  0.0000000000 	  1.0000000000 	  0.0000000000 	  0.000000000E+00 	  0.000000000E+00
+    	  0.0000000000 	  0.0000000000 	  1.0000000000 	  8.464209861E+01 	  0.000000000E+00
+
+  7 	  1.0000000000 	  0.0000000000 	  0.0000000000 	  0.000000000E+00 	  0.000000000E+00 	
+    	  0.0000000000 	  1.0000000000 	  0.0000000000 	  0.000000000E+00 	  0.000000000E+00
+    	  0.0000000000 	  0.0000000000 	  1.0000000000 	  8.464209861E+01 	  0.000000000E+00
+
+ 
+GLOBAL SURFACE CENTER OF CURVATURE POINTS:
+
+Reference Surface: 1
+
+Surf             	X              	Y              	Z
+  1              	-              	-              	- 	Back Aperture plane
+  2              	-              	-              	- 	Cousa_BlackBox.ZBB
+  3              	-              	-              	- 	
+  4              	-              	-              	- 	
+  5              	-              	-              	- 	
+  6              	-              	-              	- 	
+  7              	-              	-              	- 	
+ 
+ELEMENT VOLUME DATA:
+
+For centered elements with plane or spherical circular faces, exact
+volumes are computed by assuming edges are squared up to the larger
+of the front and back radial aperture.
+
+For all other elements, approximate volumes are numerically integrated
+to 0.1% accuracy. Zero volume means the volume cannot be accurately computed.
+
+Single elements that are duplicated in the Lens Data Editor
+for ray tracing purposes may be listed more than once yielding
+incorrect total mass estimates.
+
+                            	 Volume cc   	Density g/cc       	Mass g
+Element surf   4 to 5   	      0.005816 	      2.510000 	      0.014598
+Element surf   5 to 6   	      0.011974 	      0.000000 	      0.000000
+Element surf   6 to 7   	      0.000000 	      0.000000 	      0.000000
+Total Mass:                                           	      0.014598
+ 
+F/# DATA:
+
+F/# calculations consider vignetting factors and ignore surface apertures.
+
+     Wavelength:	     	    0.910000    	     	    0.920000    	     	    0.930000    	
+#	            Field       	Tan       	Sag      	Tan       	Sag      	Tan       	Sag
+1	        0.0000 (deg):	   1.0009 	   1.0009	   1.0009 	   1.0009	   1.0009 	   1.0009
+2	        1.7321 (deg):	   0.9990 	   1.0003	   0.9990 	   1.0003	   0.9991 	   1.0003
+3	        2.4495 (deg):	   0.9972 	   0.9997	   0.9972 	   0.9997	   0.9972 	   0.9998
+4	        3.0000 (deg):	   0.9953 	   0.9991	   0.9953 	   0.9992	   0.9953 	   0.9992
+5	       -3.0000 (deg):	   0.9953 	   0.9991	   0.9953 	   0.9992	   0.9953 	   0.9992
+ 
+CARDINAL POINTS:
+
+Object space positions are measured with respect to surface 1.
+Image space positions are measured with respect to the image surface.
+The index in both the object space and image space is considered.
+
+                                 	Object Space           	Image Space
+W = 	0.910000	
+Focal Length          : 	         -20.008722 	          26.548066
+Focal Planes          : 	          -1.524344 	           0.001433
+Principal Planes      : 	          18.484377 	         -26.546633
+Anti-Principal Planes : 	         -21.533066 	          26.549500
+Nodal Planes          : 	          25.023722 	         -20.007289
+Anti-Nodal Planes     : 	         -28.072411 	          20.010155
+
+W = 	0.920000	(Primary)
+Focal Length          : 	         -20.009723 	          26.546460
+Focal Planes          : 	          -1.521718 	           0.001722
+Principal Planes      : 	          18.488005 	         -26.544738
+Anti-Principal Planes : 	         -21.531441 	          26.548182
+Nodal Planes          : 	          25.024742 	         -20.008001
+Anti-Nodal Planes     : 	         -28.068178 	          20.011445
+
+W = 	0.930000	
+Focal Length          : 	         -20.010799 	          26.545010
+Focal Planes          : 	          -1.519217 	           0.002211
+Principal Planes      : 	          18.491582 	         -26.542799
+Anti-Principal Planes : 	         -21.530015 	          26.547220
+Nodal Planes          : 	          25.025793 	         -20.008588
+Anti-Nodal Planes     : 	         -28.064226 	          20.013009
+ 
+PHYSICAL OPTICS PROPAGATION SETTINGS SUMMARY:
+
+ OBJ STANDARD                    
+Use Rays To Propagate To Next Surface  : Off
+Recompute Pilot Beam                   : Off
+Do Not Rescale Beam Size Using Ray Data: Off
+Use Angular Spectrum Propagator        : Off
+Use X-Axis Reference                   : Off
+Output Pilot Radius                    : Best Fit
+ STO STANDARD Back Aperture plane
+Use Rays To Propagate To Next Surface  : Off
+Recompute Pilot Beam                   : Off
+Do Not Rescale Beam Size Using Ray Data: Off
+Use Angular Spectrum Propagator        : Off
+Use X-Axis Reference                   : Off
+Output Pilot Radius                    : Best Fit
+   2 BLACKBOX  Cousa_BlackBox.ZBB
+Use Rays To Propagate To Next Surface  : On
+Recompute Pilot Beam                   : Off
+Do Not Rescale Beam Size Using Ray Data: Off
+Use Angular Spectrum Propagator        : Off
+Use X-Axis Reference                   : Off
+Output Pilot Radius                    : Best Fit
+   3 STANDARD                    
+Use Rays To Propagate To Next Surface  : Off
+Recompute Pilot Beam                   : Off
+Do Not Rescale Beam Size Using Ray Data: Off
+Use Angular Spectrum Propagator        : Off
+Use X-Axis Reference                   : Off
+Output Pilot Radius                    : Best Fit
+   4 STANDARD                    
+Use Rays To Propagate To Next Surface  : Off
+Recompute Pilot Beam                   : Off
+Do Not Rescale Beam Size Using Ray Data: Off
+Use Angular Spectrum Propagator        : Off
+Use X-Axis Reference                   : Off
+Output Pilot Radius                    : Best Fit
+   5 STANDARD                    
+Use Rays To Propagate To Next Surface  : Off
+Recompute Pilot Beam                   : Off
+Do Not Rescale Beam Size Using Ray Data: Off
+Use Angular Spectrum Propagator        : Off
+Use X-Axis Reference                   : Off
+Output Pilot Radius                    : Best Fit
+   6 STANDARD                    
+Use Rays To Propagate To Next Surface  : Off
+Recompute Pilot Beam                   : Off
+Do Not Rescale Beam Size Using Ray Data: Off
+Use Angular Spectrum Propagator        : Off
+Use X-Axis Reference                   : Off
+Output Pilot Radius                    : Best Fit
+ IMA STANDARD                    
+Use Rays To Propagate To Next Surface  : Off
+Recompute Pilot Beam                   : Off
+Do Not Rescale Beam Size Using Ray Data: Off
+Use Angular Spectrum Propagator        : Off
+Use X-Axis Reference                   : Off
+Output Pilot Radius                    : Best Fit
+ 
+FILES USED:
+
+Zemax File
+  Cousa_BlackBox.zmx
+Session File
+  Cousa_BlackBox.ZDA
+Glass Catalogs
+  SCHOTT.AGF
+  MISC.AGF
+Coating Data
+  COATING.DAT
+ABg Data
+  ABG_DATA.DAT
+Black Box Lens File
+  Cousa_BlackBox.ZBB

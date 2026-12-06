@@ -28,7 +28,18 @@ from evaluation_tools.blackbox.surrogate_file import (
     interpolate,
 )
 
-TRANSFER_ORDER = 7  # evaluation #29: more than ten times inside the ray tolerance
+# The polynomial order of the transfer is the lowest of these whose worst held-out path error, in
+# the part of the domain the lens file itself uses, is at most ``PATH_TARGET_WAVES`` at every
+# wavelength (``choose_order``). Order 7 was found enough for the Thorlabs boxes (evaluation #29:
+# more than ten times inside the ray tolerance; their path errors are 1e-7 to 4e-5 waves). Cousa
+# (NA 0.5, a 20 mm pupil) has 0.010 waves at order 7, 0.0008 at order 9 and 0.00005 at order 11.
+# The target, 0.001 waves, is 1/10 of the match limit of evaluation #33 (0.01 waves) and 25 times
+# the worst Thorlabs error, so it moves none of them off order 7 and is well inside the
+# tolerance for what is compared (RMS wavefront, Strehl: a path error of 0.001 waves is a Strehl
+# change of about 4e-5). The cap keeps the file from growing without limit: if the largest order
+# does not reach the target the fit stops with an error.
+TRANSFER_ORDERS = (7, 9, 11, 13)
+PATH_TARGET_WAVES = 1e-3
 CLIPPING_ORDER = 4
 # Spread allowed in the box's length as worked out from different rays
 LENGTH_TOLERANCE_MM = 1e-8
@@ -150,9 +161,15 @@ def launched_for(data: Any, info: dict[str, Any], wave: int, name: str) -> np.nd
 
 
 def fit_wavelength(
-    data: Any, wave: int, um: float, invariants: Invariants, info: dict[str, Any]
+    data: Any,
+    wave: int,
+    um: float,
+    invariants: Invariants,
+    info: dict[str, Any],
+    order: int,
 ) -> Wavelength:
-    """Fit one wavelength and measure it on the test rays."""
+    """Fit one wavelength with a transfer of polynomial order ``order``, and measure it on the
+    test rays."""
     sets = {}
     for name in ("fit", "test"):
         inputs, out, path_mm, blocked = sampled_rays(data, wave, name)
@@ -162,7 +179,7 @@ def fit_wavelength(
         sets[name] = (rebuilt, out, path_mm, blocked)
 
     inputs, out, path_mm, blocked = sets["fit"]
-    transfer = RayTransfer(invariants, TRANSFER_ORDER)
+    transfer = RayTransfer(invariants, order)
     transfer.fit(inputs[~blocked], out[~blocked], path_mm[~blocked])
     clipping = Clipping(invariants, CLIPPING_ORDER)
     clipping.fit(inputs, blocked)
@@ -204,13 +221,13 @@ def reference_check(surrogate: Surrogate, info: dict[str, Any], data: Any) -> di
     pupil = data["reference_pupil"]
     authored = info["settings_as_authored"]
     radius = entrance_pupil_radius_mm(authored, info["surfaces"])
-    largest = max(math.hypot(f["x"], f["y"]) for f in authored["fields"])
+    largest_field_deg = max(math.hypot(f["x"], f["y"]) for f in authored["fields"])
     to_image_mm = surrogate.image_z_mm - surrogate.output_plane_z_mm
     result = {"rays": 0, "rays_compared": 0, "image_max_mm": 0.0}
     result["rays_wrongly_passed_or_blocked"] = 0
     for row in info["reference"]:
         prefix = f"reference_w{row['wavelength']}_f{row['field']}_"
-        sine = math.sin(math.radians(row["hy"] * largest))
+        sine = math.sin(math.radians(row["hy"] * largest_field_deg))
         zeros = np.zeros(len(pupil))
         rays = np.column_stack([radius * pupil, zeros, zeros + sine])
         out, _, good = surrogate.trace(rays, row["um"])
@@ -226,6 +243,44 @@ def reference_check(surrogate: Surrogate, info: dict[str, Any], data: Any) -> di
     return result
 
 
+def choose_order(
+    data: Any,
+    invariants: Invariants,
+    info: dict[str, Any],
+    orders: tuple[int, ...] = TRANSFER_ORDERS,
+    target_waves: float = PATH_TARGET_WAVES,
+) -> tuple[list[Wavelength], dict[str, Any]]:
+    """Fit every wavelength at the lowest order in ``orders`` whose worst held-out path error, in
+    the part of the domain the lens file uses, is at most ``target_waves`` (see the comment at
+    ``TRANSFER_ORDERS``). One order serves every wavelength, as the file's interpolation needs.
+
+    Returns
+    -------
+    tuple
+        The fitted wavelengths, and what was chosen and why: ``order``, ``target_waves`` and
+        ``path_max_waves_by_order`` (the worst error of each order tried).
+
+    Raises
+    ------
+    ValueError
+        If even the highest order is above the target.
+    """
+    tried: dict[str, float] = {}
+    for order in orders:
+        wavelengths = [
+            fit_wavelength(data, entry["number"], entry["um"], invariants, info, order)
+            for entry in info["wavelengths"]
+        ]
+        worst = max(entry.fit_error["lens_file"]["path_max_waves"] for entry in wavelengths)
+        tried[str(order)] = worst
+        if worst <= target_waves:
+            choice = {"order": order, "target_waves": target_waves}
+            return wavelengths, choice | {"path_max_waves_by_order": tried}
+    raise ValueError(
+        f"no order up to {orders[-1]} brings the path error to {target_waves} waves: {tried}"
+    )
+
+
 def fit(samples: Path, probe_file: Path) -> tuple[Surrogate, dict[str, Any]]:
     """The surrogate of one sampled lens, and the sampling's ``info.json``."""
     info = json.loads((samples / "info.json").read_text(encoding="utf-8"))
@@ -237,10 +292,7 @@ def fit(samples: Path, probe_file: Path) -> tuple[Surrogate, dict[str, Any]]:
         domain["pupil_radius_mm"], math.sin(math.radians(domain["largest_field_deg"]))
     )
     data = np.load(samples / "samples.npz")
-    wavelengths = [
-        fit_wavelength(data, entry["number"], entry["um"], invariants, info)
-        for entry in info["wavelengths"]
-    ]
+    wavelengths, order_choice = choose_order(data, invariants, info)
     surrogate = Surrogate(
         name=info.get("name") or Path(info["archive"]).stem,
         provenance=PROVENANCE,
@@ -248,6 +300,7 @@ def fit(samples: Path, probe_file: Path) -> tuple[Surrogate, dict[str, Any]]:
             "archive": info["archive"],
             "opticstudio": info["opticstudio"],
             "domain_sampled": domain,
+            "transfer_order": order_choice,
         },
         invariants=invariants,
         wavelengths=wavelengths,
@@ -283,7 +336,7 @@ def main() -> None:
             f"EFL {paraxial['effective_focal_length_mm']:.6f}  exit pupil from image "
             f"{paraxial['exit_pupil_z_mm'] - surrogate.image_z_mm:.3f} mm"
         )
-    for key in ("interpolation_leave_one_out", "zemax_reference_rays"):
+    for key in ("transfer_order", "interpolation_leave_one_out", "zemax_reference_rays"):
         if key in surrogate.source:
             print(f"  {key}: {surrogate.source[key]}")
     operands = info["operands"]

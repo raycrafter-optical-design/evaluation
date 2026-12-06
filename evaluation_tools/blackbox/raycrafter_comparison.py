@@ -186,14 +186,19 @@ def layout_figure(bench: Bench, output: Path, name: str = "layout") -> str:
     """
     figure = ray_diagram(bench)
     axes = figure.axes[0]
-    image_z_mm = float(bench.image_z_mm)
+    # Zemax draws from its leftmost surface (a box that starts in front of its input plane, as
+    # Cousa's does, is the leftmost) to its image, which is the evaluation plane where the image
+    # plane cannot be as near as that (``raycrafter_bench.build``)
+    left_z_mm = min([float(bench.source_z_mm)] + [element.front_z_mm for element in bench.elements])
+    evaluation_z_mm = bench.evaluation_plane
+    image_z_mm = float(bench.image_z_mm if evaluation_z_mm is None else evaluation_z_mm)
     # As high as the parts and the rays drawn, not RayCrafter's default window
     drawn_mm = [abs(value) for line in axes.lines for value in np.ravel(line.get_ydata())]
     half_height_mm = LAYOUT_MARGIN * max(
         [element.clear_diameter_mm / 2 for element in bench.elements] + drawn_mm
     )
     axes_width = (LAYOUT_RIGHT - LAYOUT_LEFT) * LAYOUT_WIDTH_INCHES
-    axes_height = 2 * half_height_mm * axes_width / image_z_mm  # one scale in z and in y
+    axes_height = 2 * half_height_mm * axes_width / (image_z_mm - left_z_mm)  # one scale
     height = axes_height + LAYOUT_BELOW_INCHES + LAYOUT_ABOVE_INCHES
     figure.set_size_inches(LAYOUT_WIDTH_INCHES, height)
     axes.set_position(
@@ -204,7 +209,7 @@ def layout_figure(bench: Bench, output: Path, name: str = "layout") -> str:
             axes_height / height,
         ]
     )
-    axes.set_xlim(0.0, image_z_mm)
+    axes.set_xlim(left_z_mm, image_z_mm)
     axes.set_ylim(-half_height_mm, half_height_mm)
     return comparison.save(figure, output, name)
 
