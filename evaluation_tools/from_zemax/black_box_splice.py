@@ -25,6 +25,8 @@ from __future__ import annotations
 
 from pathlib import Path
 
+from evaluation_tools.from_zemax.zemax_glass import zmx_text
+
 PLACEHOLDER = "BLACK BOX PLACEHOLDER"
 ROLES = ("back aperture plane", "box", "output plane")
 BOX_TYPE = "BLACKBOX"
@@ -36,9 +38,7 @@ DROPPED_KEYWORDS = ("SSID", "SLAB", "STOP")
 
 def read_zmx_text(path: Path) -> str:
     """A ``.zmx`` as text with plain line endings; Zemax's own files are UTF-16."""
-    raw = path.read_bytes()
-    encoding = "utf-16" if raw[:2] in (b"\xff\xfe", b"\xfe\xff") else "utf-8-sig"
-    return raw.decode(encoding).replace("\r\n", "\n")
+    return zmx_text(path.read_bytes()).replace("\r\n", "\n")
 
 
 def split_surfaces(text: str) -> tuple[list[str], list[list[str]], list[str]]:

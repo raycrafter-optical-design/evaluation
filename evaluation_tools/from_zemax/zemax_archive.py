@@ -121,6 +121,12 @@ def vendor_file_problem(design_dir: Path, settings: dict[str, Any]) -> str | Non
     return None
 
 
+def has_spliced_box(settings: dict[str, Any]) -> bool:
+    """Whether Zemax is given the design's export with a vendor's black box spliced in. A lens
+    file Zemax saves of it holds the vendor's surfaces, so the run does not keep one."""
+    return BOX_FILES_KEY in settings
+
+
 def vendor_designs(design_dir: Path, settings: dict[str, Any]) -> dict[str, tuple[Path, dict]]:
     """The black-box designs a bench's boxes come from: part number -> (folder, its settings).
 

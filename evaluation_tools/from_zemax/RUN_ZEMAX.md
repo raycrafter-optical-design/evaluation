@@ -107,7 +107,9 @@ if the vendor's two gaps are not the ones RayCrafter's box has, or if the file's
 `black_box_files` do not name the same parts. `run.json` records the vendor files, the box Zemax
 traced (`archive.black_box_files`) and the size and SHA-256 of the file Zemax was given
 (`archive.spliced`). The vendor's stop mark is dropped (the bench's own surface is the stop); its
-10 mm circular aperture on the input plane stays. Nothing is done by hand.
+10 mm circular aperture on the input plane stays. Unlike other exports, no
+`as_exported/saved_by_zemax.zmx` is kept: it would hold the vendor's surfaces. Nothing is done by
+hand.
 
 ## Cousa: the Zemax steps, in order
 

@@ -15,6 +15,7 @@ from pathlib import Path
 from evaluation_tools.designs import load_json
 from evaluation_tools.differences import largest
 from evaluation_tools.from_raycrafter.export_record import RECORD_FILE
+from evaluation_tools.from_zemax import black_box_splice
 from evaluation_tools.pages import linear_mapping, tolerances, zemax_spread
 from evaluation_tools.pages.comparison import tally_counts, verdicts
 from evaluation_tools.pages.cut_beam_rows import cut_beam_rows
@@ -323,6 +324,40 @@ def plots_html(results: dict, labels: list[str]) -> str:
 """
 
 
+def merged_fields_html(results: dict) -> str:
+    """A sentence on the bench's beams that Zemax has only as another field (the export writes
+    each pair of absolute angles once), or "" if there are none."""
+    merged = results.get("fields_merged_by_the_export", [])
+    if not merged:
+        return ""
+
+    def angles(y_deg: float, x_deg: float) -> str:
+        return f"{y_deg:g}°" if x_deg == 0 else f"{y_deg:g}° (x {x_deg:g}°)"
+
+    beams = ", ".join(angles(each["angle_deg"], each["angle_x_deg"]) for each in merged)
+    kept = ", ".join(
+        angles(each["same_as_angle_deg"], each["same_as_angle_x_deg"]) for each in merged
+    )
+    return (
+        f"  <p>The bench's beam at {beams} is not compared: RayCrafter's export writes each pair "
+        f"of absolute angles once (for round parts the sign makes no difference), so Zemax "
+        f"traces it as its {kept} field.</p>\n"
+    )
+
+
+def zemax_source_html(design_dir: Path, zmx_name: str) -> str:
+    """What Zemax was given: the export exactly as written, or with a vendor's black box put in
+    place of its placeholder (``from_zemax/black_box_splice.py``)."""
+    name = f"<code>{html.escape(zmx_name)}</code>"
+    text = black_box_splice.read_zmx_text(design_dir / zmx_name)
+    if black_box_splice.has_placeholder(text):
+        return (
+            f"{name} as exported, with the vendor's black box put in place of its placeholder "
+            "(<code>black_box_splice.py</code>; the vendor's files are not published)"
+        )
+    return f"{name} exactly as exported"
+
+
 def body_html(design_dir: Path, design: dict, results: dict, rows: list[dict]) -> str:
     """Every section of the page."""
     record = load_json(design_dir / RECORD_FILE)
@@ -342,7 +377,7 @@ def body_html(design_dir: Path, design: dict, results: dict, rows: list[dict]) -
   {html.escape(results["versions"]["opticstudio"])}) the <code>.zmx</code> RayCrafter exported from it.
   So a difference may be in the export, in a calculation, or in what a quantity means. Each row is
   the largest difference over every field ({", ".join(labels)}).</p>
-{table_html(scored)}
+{merged_fields_html(results)}{table_html(scored)}
 {not_compared_html([entry for entry in rows if not entry["result"]])}
 </section>
 
@@ -364,8 +399,8 @@ def body_html(design_dir: Path, design: dict, results: dict, rows: list[dict]) -
 <section id="zemax-run">
   <h2>How Zemax was run</h2>
   <p>By <code>make_zemax_reference.py</code>, the same way for every design, on
-  {html.escape(when)}, on <code>{html.escape(record["zmx"])}</code> exactly as
-  exported ({len(results["zemax_failed_steps"])} failed steps). <code>zmx_export.json</code> ties
+  {html.escape(when)}, on {zemax_source_html(design_dir, record["zmx"])}
+  ({len(results["zemax_failed_steps"])} failed steps). <code>zmx_export.json</code> ties
   that file to the project, and the run refuses a file that does not fit it. What is asked for, and
   why: <a href="{folder}/zemax_analyses.md">zemax_analyses.md</a>; every file:
   <a href="{folder}/Zemax_reference_output">Zemax_reference_output</a>.</p>

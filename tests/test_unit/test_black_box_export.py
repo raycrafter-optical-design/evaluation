@@ -14,6 +14,7 @@ from raycrafter.lenscatalog import whitebox
 from evaluation_tools.designs import DESIGNS_FOLDER, FROM_RAYCRAFTER, REPO_ROOT
 from evaluation_tools.from_raycrafter import black_box_export, compare_zemax, export_zmx, folds
 from evaluation_tools.from_zemax import black_box_splice as splice
+from evaluation_tools.pages import raycrafter_page
 
 BENCHES = ["cousa_with_achromat_scan_engine", "cousa_with_paraxial_scan_engine"]
 PART = "Pacific Optica Cousa"
@@ -145,3 +146,45 @@ def test_beams_the_export_writes_once_are_taken_off_the_bench_leaving_the_positi
         }
     ]
     assert compare_zemax.drop_fields_the_export_merges(bench) == []
+
+
+def test_only_a_black_box_leaves_out_a_value_zemax_does_not_give(monkeypatch):
+    def worst_thickness_difference_mm(zemax_type: str) -> float:
+        ours = {"radius_mm": None, "thickness_mm": 5.0, "conic": 0.0, "material": ""}
+        ours["semi_diameter_mm"] = None
+        theirs = {"surface": 1, "type": zemax_type, "is_stop": False, "index": 1.0}
+        theirs |= {"radius_mm": None, "thickness_mm": None, "conic": 0.0, "material": ""}
+        theirs["material_catalogue"] = ""
+        monkeypatch.setattr(compare_zemax, "project_surfaces", lambda project: [ours])
+        monkeypatch.setattr(folds, "straight_path", lambda system, project: ([theirs], [], None))
+        result = compare_zemax.compare_prescription({"elements": []}, {})
+        return result["thickness_worst_difference_mm"]
+
+    assert worst_thickness_difference_mm(folds.BLACK_BOX) == 0.0  # Zemax's API gives none
+    assert worst_thickness_difference_mm("Standard") == 5.0  # any other gap left out shows
+
+
+def test_the_page_says_which_beams_zemax_has_as_another_field():
+    results = {
+        "fields_merged_by_the_export": [
+            {
+                "angle_deg": -7.5,
+                "angle_x_deg": 0.0,
+                "same_as_angle_deg": 7.5,
+                "same_as_angle_x_deg": 0.0,
+            }
+        ]
+    }
+    sentence = raycrafter_page.merged_fields_html(results)
+    assert "-7.5° is not compared" in sentence and "its 7.5° field" in sentence
+    assert raycrafter_page.merged_fields_html({}) == ""
+
+
+@pytest.mark.parametrize("name", BENCHES)
+def test_the_page_says_zemax_was_given_the_export_with_the_vendors_box_put_in(name):
+    folder = REPO_ROOT / DESIGNS_FOLDER / FROM_RAYCRAFTER / name
+    said = raycrafter_page.zemax_source_html(folder, f"{name}.zmx")
+    assert "black box put in place of its placeholder" in said and "exactly" not in said
+    plain = REPO_ROOT / DESIGNS_FOLDER / FROM_RAYCRAFTER / "keplerian_telescope"
+    said = raycrafter_page.zemax_source_html(plain, "keplerian_telescope.zmx")
+    assert "exactly as exported" in said

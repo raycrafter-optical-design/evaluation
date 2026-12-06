@@ -51,7 +51,8 @@ Designs made in RayCrafter (``designs/from_raycrafter/``) have:
     Where asked for, the same with every Paraxial surface set to OPD mode 0 (the export writes
     mode 1, "integrates the actual phase"): raycrafter #217.
 
-``as_exported/saved_by_zemax.zmx`` is the export as Zemax writes it again, unchanged.
+``as_exported/saved_by_zemax.zmx`` is the export as Zemax writes it again, unchanged (not for a
+bench with a vendor's black box spliced in: it would hold the vendor's surfaces).
 
 Black-box lenses (``designs/blackbox/``) are vendor files analysed at their ``own_fields``. Their
 lens file is in the vendor's archive (``zar``) or a loose download (``zbb``), neither in git: it is
@@ -93,6 +94,7 @@ from evaluation_tools.from_zemax.duplicate_fields import (  # noqa: E402
     skipped_duplicates,
 )
 from evaluation_tools.from_zemax.zemax_archive import (  # noqa: E402
+    has_spliced_box,
     opened_lens_file,
     vendor_file_problem,
 )
@@ -649,7 +651,8 @@ def do_own_fields(run: Run, source: Path, name: str) -> None:
         lambda: run_analysis(run, f"{name}/prescription", "PrescriptionDataSettings", {}),
     )
     do_surfaces_and_fields(run, name, system)
-    if name == "as_exported":  # the lines Zemax writes for what it read
+    # The lines Zemax writes for what it read; not of a file with a vendor's surfaces in it.
+    if name == "as_exported" and not has_spliced_box(run.settings):
         run.attempt(f"{name} saved by Zemax", lambda: save_as_zemax_writes_it(run, source, name))
     if "index_wavelengths_um" in run.settings and name in ("own_fields", "as_exported"):
         run.attempt(f"{name} glass indices", lambda: write_glass_indices(run, source, name))

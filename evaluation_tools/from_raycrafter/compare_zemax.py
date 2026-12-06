@@ -264,13 +264,14 @@ def compare_prescription(project: dict, system: dict) -> dict:
     rows = [{"raycrafter": mine, "zemax": their} for mine, their in zip(ours, theirs)]
 
     def largest(key: str) -> float:
-        # Zemax has no conic for a PARAXIAL surface. A value one side does not give (a black box's
-        # thickness, which Zemax's API does not read; its size, which RayCrafter does not have) is
-        # not compared.
+        # Zemax has no conic for a PARAXIAL surface. Not compared: a black box's own thickness,
+        # which Zemax's API does not read, and the size of a box's planes, which RayCrafter does
+        # not have. Any other value Zemax does not give counts as 0, and so shows.
         differences = [
             abs(r["raycrafter"][key] - (r["zemax"][key] or 0.0))
             for r in rows
-            if r["raycrafter"][key] is not None and (r["zemax"][key] is not None or key == "conic")
+            if r["raycrafter"][key] is not None
+            and not (r["zemax"][key] is None and r["zemax"]["type"] == folds.BLACK_BOX)
         ]
         return max(differences, default=0.0)
 
