@@ -30,6 +30,11 @@
 <header class="top">
   <p class="eyebrow">RayCrafter (dev) vs Zemax</p>
   <h1>Achromat focusing into water: RayCrafter (dev) against Zemax</h1>
+  <div class="downloads">
+    <a class="download" href="../immersion_achromat_into_water.raycrafter" download="immersion_achromat_into_water.raycrafter" data-repo-path="designs/from_raycrafter/immersion_achromat_into_water/immersion_achromat_into_water.raycrafter"><span class="download-kind">RayCrafter bench</span><span class="download-name">immersion_achromat_into_water.raycrafter</span><span class="download-size">2.2 kB</span></a>
+    <a class="download" href="../immersion_achromat_into_water.zmx" download="immersion_achromat_into_water.zmx" data-repo-path="designs/from_raycrafter/immersion_achromat_into_water/immersion_achromat_into_water.zmx"><span class="download-kind">.zmx exported by RayCrafter</span><span class="download-name">immersion_achromat_into_water.zmx</span><span class="download-size">1.6 kB</span></a>
+    <div class="open-in-raycrafter" hidden data-repo-path="designs/from_raycrafter/immersion_achromat_into_water/immersion_achromat_into_water.raycrafter"></div>
+  </div>
   <p class="lede">Zemax run on the new export: the water, written as a model glass, has RayCrafter's index at the design's wavelength (difference 4e-9), and every row matches (<a href="https://github.com/raycrafter-optical-design/raycrafter/issues/241">raycrafter #241</a>).</p><details class="more"><summary>More detail</summary>Away from the design wavelength the fit is looser and not scored: Zemax minus RayCrafter is -5e-6 at 0.4861 um, -4e-6 at 0.5876 um and +6e-4 at 0.92 um (the fitted dPgF is -0.040; with dPgF 0 it is +1e-3 at 0.92 um).</details>
   <div class="meta">
     <span>RayCrafter dev <a href="https://github.com/raycrafter-optical-design/raycrafter/commit/151f7fa43ee163d6df149b28feafb6e4a7f678ef">151f7fa4</a></span>

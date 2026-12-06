@@ -33,6 +33,11 @@
 <header class="top">
   <p class="eyebrow">RayCrafter (dev) vs Zemax</p>
   <h1>A mirror that clips the beam: RayCrafter (dev) against Zemax</h1>
+  <div class="downloads">
+    <a class="download" href="../fold_clipping_mirror.raycrafter" download="fold_clipping_mirror.raycrafter" data-repo-path="designs/from_raycrafter/fold_clipping_mirror/fold_clipping_mirror.raycrafter"><span class="download-kind">RayCrafter bench</span><span class="download-name">fold_clipping_mirror.raycrafter</span><span class="download-size">4.0 kB</span></a>
+    <a class="download" href="../fold_clipping_mirror.zmx" download="fold_clipping_mirror.zmx" data-repo-path="designs/from_raycrafter/fold_clipping_mirror/fold_clipping_mirror.zmx"><span class="download-kind">.zmx exported by RayCrafter</span><span class="download-name">fold_clipping_mirror.zmx</span><span class="download-size">2.9 kB</span></a>
+    <div class="open-in-raycrafter" hidden data-repo-path="designs/from_raycrafter/fold_clipping_mirror/fold_clipping_mirror.raycrafter"></div>
+  </div>
   <p class="lede">A relay with a mirror small enough to clip the field off axis. Zemax stops the same rays; the unclipped field matches, and the MTF and RMS wavefront of the clipped field are Partial. Its Strehl ratio is not compared: Zemax's Huygens PSF (0.157) disagrees with its own wavefront map (0.209), a sign problem shown by fold_periscope_clipping_mirror (evaluation #84).</p><details class="more"><summary>More detail</summary>A relay with a mirror small enough to clip the field off axis. In Zemax the mirrors sit where RayCrafter puts them, with the same outlines, and stop the same rays; the unclipped field matches. Not all matches where the mirror clips: the MTF and the RMS wavefront of the clipped field differ a little (Partial). The Strehl ratio of the clipped field is not compared: Zemax's Huygens PSF (0.157) disagrees with Zemax's own wavefront map (0.209) and FFT PSF (0.211); RayCrafter's is 0.237, 0.03 from those; the two-mirror design <a href="../../fold_periscope_clipping_mirror/HTML_summary/">fold_periscope_clipping_mirror</a> shows why: Zemax's Huygens PSF with the right sign gives 0.240.</details>
   <div class="callout warn" id="zemax-disagrees"><strong class="h">Zemax disagrees with itself here,
   so "matching Zemax" is not well defined</strong>

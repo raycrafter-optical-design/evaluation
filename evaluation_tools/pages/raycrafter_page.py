@@ -19,6 +19,7 @@ from evaluation_tools.pages import linear_mapping, tolerances, zemax_spread
 from evaluation_tools.pages.comparison import tally_counts, verdicts
 from evaluation_tools.pages.cut_beam_rows import cut_beam_rows
 from evaluation_tools.pages.design_progress import insert_design_progress
+from evaluation_tools.pages.downloads import insert_downloads
 from evaluation_tools.pages.evaluation_plane_section import evaluation_plane_rows
 from evaluation_tools.pages.footprint_section import footprint_figures_html, footprint_rows
 from evaluation_tools.pages.opd_probe_rows import opd_probe_rows
@@ -443,5 +444,6 @@ def build_design(design_dir: Path, write: bool = True) -> dict:
     page = page.replace("$GENERATED", date.today().isoformat())
     (design_dir / "HTML_summary").mkdir(exist_ok=True)
     page = insert_design_progress(page, design_dir)
+    page = insert_downloads(page, design_dir)
     write_page((design_dir / "HTML_summary" / "index.html"), page)
     return entry
