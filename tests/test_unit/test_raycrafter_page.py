@@ -9,11 +9,9 @@ from evaluation_tools.from_raycrafter.compare_zemax import (
     rays_on_image,
 )
 from evaluation_tools.pages.landing import glance_row_html
-from evaluation_tools.pages.raycrafter_page import (
-    own_rays_note,
-    relative_percent,
-    verdict_rows,
-)
+from evaluation_tools.pages.raycrafter_image_rows import own_rays_note
+from evaluation_tools.pages.raycrafter_page import verdict_rows
+from evaluation_tools.pages.raycrafter_rows import relative_percent
 
 
 def test_rays_ending_on_the_exit_pupil_are_carried_to_the_image():
@@ -270,7 +268,7 @@ def test_fields_that_pair_are_scored_when_another_field_does_not():
 def test_a_stopped_field_without_a_wavefront_map_is_named():
     # evaluation #72: where Zemax made no Wavefront Map at a field with rays stopped, its RMS
     # operand (which counts the stopped rays) is all there is, and the row says so.
-    from evaluation_tools.pages.raycrafter_page import wavefront_rows
+    from evaluation_tools.pages.raycrafter_image_rows import wavefront_rows
 
     def field(name: float, mapped: bool) -> dict:
         entry = {

@@ -82,7 +82,7 @@ def extra(angle: float, zemax_waves: float, raycrafter_waves: float) -> dict:
 
 
 def test_an_extra_field_on_the_field_scan_is_not_scored_twice():
-    from evaluation_tools.pages.raycrafter_page import extra_field_rows
+    from evaluation_tools.pages.raycrafter_image_rows import extra_field_rows
 
     scan = {"field_deg": [0.0, 0.75, 1.5], "rms_wavefront_waves": {}}
     on_scan = extra_field_rows([extra(0.75, 2.3187, 2.3440)], afocal=True, scan=scan)

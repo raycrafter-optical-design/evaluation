@@ -8,7 +8,7 @@ import numpy as np
 import pytest
 
 from evaluation_tools.from_zemax import compare_raycrafter
-from evaluation_tools.pages.zemax_run import authored_galvo_rows
+from evaluation_tools.pages.zemax_run_raycrafter import authored_galvo_rows
 
 
 def stub_bench(
@@ -345,7 +345,7 @@ def test_an_angle_blocked_in_one_program_only_stays_a_failure():
 
 
 def test_a_field_sweep_leaves_out_fields_blocked_in_both_and_fails_on_one():
-    from evaluation_tools.pages.zemax_run import chief_ray_at_image_row
+    from evaluation_tools.pages.zemax_run_raycrafter import chief_ray_at_image_row
 
     summary = SimpleNamespace(chief_ray_image_mm=[(0.0, 1.0), (0.0, math.nan), (0.0, 3.0)])
     numbers = [

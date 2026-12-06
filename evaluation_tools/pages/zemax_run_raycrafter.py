@@ -1,0 +1,608 @@
+"""The verdict rows of a design against our own Zemax run, for RayCrafter.
+
+The Optiland rows and the shared notes are in ``zemax_run.py``; the rows only some designs have are
+in ``zemax_run_cases.py``. Statuses are computed, never typed in.
+"""
+
+from __future__ import annotations
+
+import math
+
+import numpy as np
+
+from evaluation_tools.differences import largest, worst_absolute
+from evaluation_tools.pages import tolerances, zemax_run_cases
+from evaluation_tools.pages.diffraction_rows import (
+    RAYCRAFTER_STREHL_NOTE,
+    mtf_rows_by_field,
+    strehl_fails,
+    strehl_rows,
+)
+from evaluation_tools.pages.rows import (
+    DETAIL_MARK,
+    WAVEFRONT_MAP_PLANE_NOTE,
+    failed,
+    first_order_row,
+    join_notes,
+    joined,
+    largest_of,
+    reported_wavefront_note,
+    row,
+    spot_row,
+    wavefront_row,
+)
+from evaluation_tools.pages.zemax_run import (
+    FOUND_BY,
+    IMPORT_AS_AUTHORED,
+    SCAN_CUT_WITHOUT_FIELDS,
+    SPOT_OF_OWN_RAYS,
+    SPOT_OF_OWN_RAYS_DETAIL,
+    ZEMAX_COUNTS_STOPPED_RAYS,
+    ZEMAX_COUNTS_STOPPED_RAYS_GENERAL,
+    zemax_trusted,
+)
+
+F_NUMBER_WORKING_NOTE = (
+    "Compared with Zemax's Working F/# (from the real marginal ray at the image), not its "
+    "paraxial Image Space F/#, because Zemax's ray aiming is real and the fields fill the stop. "
+    "The two definitions differ by a few thousandths when the pupil is aberrated"
+    f"{DETAIL_MARK}RayCrafter's f-number is the focal length over the real beam it traces "
+    "through the stop; Zemax's own trace of that beam gives the same (3.4568 against "
+    "RayCrafter's 3.4569 on US005899585_Example01P)."
+)
+
+
+def raycrafter_rows(results: dict, optiland: dict, system: str = "") -> list[dict]:
+    """The verdict rows of RayCrafter, for whichever systems it was compared on; or, with
+    ``system``, for that system with fields alone. The galvo scan of the file as authored is
+    not among them: it is shown apart, first (``authored_galvo_rows``)."""
+    alone = bool(system)
+    system = system or next(
+        (name for name in ("field_sweep_flat_image", "own_fields") if name in results), ""
+    )
+    if not system:  # Zemax was run only as authored: the galvo scan is all there is
+        return []
+    sweep = results[system]
+    rows: list[dict] = []
+    if "as_authored_flat_image" in results and not alone:
+        rows += galvo_rows(results["as_authored_flat_image"]["angles"])
+    rows += [
+        first_order_row(
+            "Focal length and f-number",
+            {
+                key: ([sweep[key]["raycrafter"]], [sweep[key]["zemax"]])
+                for key in ("effective_focal_length_mm", "f_number")
+            },
+            F_NUMBER_WORKING_NOTE if sweep["f_number"].get("zemax_basis") == "working" else "",
+        ),
+        chief_ray_at_image_row(sweep),
+        row(
+            "Ray fan (tangential), every field",
+            largest_of(sweep["fields"], "ray_fan_worst_difference_mm", skip_missing=True),
+            tolerances.RAY_POSITION,
+            "Fields where no ray gets through are left out",
+        ),
+    ]
+    if any("ray_fan_one_program_percent" in field for field in sweep["fields"]):
+        rows.append(
+            row(
+                "Ray fan: pupil points with a ray in one program only, every field",
+                largest_of(sweep["fields"], "ray_fan_one_program_percent"),
+                tolerances.BLOCKED_RAYS,
+                "Light that one program lets through and the other stops: vignetting that differs. "
+                "Zemax draws a tangential fan point only if the ray one step lower in the pupil "
+                "also gets through, so its window really starts one to two steps below its "
+                "first point and ends up to one step above its last; a point where the edge may "
+                "be is undecided and not counted (raycrafter #258); the sagittal fan is not compared "
+                "(no vignetted sagittal reference to show Zemax does the same)",
+            )
+        )
+    if "field_angle_deg" in sweep and sweep.get("field_unit") != "deg":
+        angles = sweep["field_angle_deg"]
+        rows.append(
+            row(
+                "Beam angle of each field (fields given as image heights)",
+                worst_absolute(angles["raycrafter"], angles["zemax"]),
+                tolerances.FIELD_ANGLE,
+                "Zemax's is its chief ray's direction in object space",
+            )
+        )
+    optiland_fields = optiland[system]["fields"] if system in optiland else []
+    rows += zemax_run_cases.raycrafter_refusal_rows(sweep)
+    rows += raycrafter_spot_and_wavefront_rows(sweep, optiland_fields)
+    rows += zemax_run_cases.wavefront_map_rows(sweep)
+    rows += raycrafter_diffraction_rows(sweep["fields"], sweep["field_unit"])
+    if "distortion_worst_difference_percent" in sweep:
+        rows += raycrafter_distortion_rows(sweep)
+    if "vignetting" in sweep:
+        rows.append(vignetting_row(sweep["vignetting"]))
+    if "extra_fields" in sweep:
+        rows.append(
+            extra_fields_row(
+                sweep["extra_fields"],
+                sweep["field_unit"],
+                sweep.get("first_angle_with_stopped_rays_deg"),
+            )
+        )
+    return rows
+
+
+def zemax_onset_of_stopping(extras: list[dict], cut_deg: float | None) -> str:
+    """Where Zemax starts stopping rays, from the extra fields in order of angle: between the
+    last field with none stopped and the first with some; whether RayCrafter, traced at Zemax's
+    own pupil points, stops the same rays; and where the scans are cut."""
+    ordered = sorted(extras, key=lambda entry: entry["angle_deg"])
+    first = next((i for i, entry in enumerate(ordered) if entry["zemax_rays_stopped"]), None)
+    if first is None:
+        return ""
+    stopped_entry = ordered[first]
+    text = (
+        f"Zemax stops its first rays at {stopped_entry['angle_deg']:.2f} deg "
+        f"({stopped_entry['zemax_rays_stopped']} of {stopped_entry['zemax_rays_traced']})"
+    )
+    if first:
+        clear = ordered[first - 1]
+        text += f", none at {clear['angle_deg']:.2f} deg ({clear['zemax_rays_traced']} traced)"
+    one_program = [entry.get("rays_stopped_in_one_program_only") for entry in ordered]
+    if None not in one_program:
+        text += (
+            ". RayCrafter, traced at Zemax's own pupil points at each of these angles, stops "
+            + (
+                "the very same rays at every one"
+                if not any(one_program)
+                else f"{sum(one_program)} rays that Zemax does not, or the reverse"
+            )
+        )
+    if cut_deg is not None:
+        text += f". The scans are compared below {cut_deg:.2f} deg"
+    return text + ". "
+
+
+def extra_fields_row(extras: list[dict], unit: str, cut_deg: float | None = None) -> dict:
+    """The share of light through at the extra detailed fields Zemax was also run at
+    (raycrafter #176), RayCrafter's vignetting analysis at the same angle against the range that
+    Zemax's rings of rays allow, as for the fields of the file. The rays' own listing, so an
+    aperture on the image surface (not flagged on its rays) is not counted here."""
+    differences, listed = [], []
+    for entry in extras:
+        share = entry["zemax_share"]
+        ours = entry["raycrafter_vignetting_share"]
+        differences.append(100 * max(share["low"] - ours, ours - share["high"], 0.0))
+        listed.append(
+            f"{entry[f'field_{unit}']:g} {unit} ({entry['angle_deg']:.2f} deg): RayCrafter "
+            f"{100 * ours:.1f} %, Zemax {100 * share['low']:.1f} to {100 * share['high']:.1f} % "
+            f"({entry['zemax_rays_stopped']} of {entry['zemax_rays_traced']} rays stopped)"
+        )
+    return row(
+        "Extra fields: share of the light that gets through",
+        largest(differences),
+        tolerances.PUPIL_SHARE_OUTSIDE_BOUNDS,
+        "Fields Zemax was also run at, which are not in the file. "
+        + zemax_onset_of_stopping(extras, cut_deg)
+        + "; ".join(listed),
+    )
+
+
+def raycrafter_spot_and_wavefront_rows(sweep: dict, optiland_fields: list[dict]) -> list[dict]:
+    """RMS spot and wavefront against field, at every wavelength compared."""
+    other_wavelengths = sweep.get("other_wavelengths", [])
+    note = "Every wavelength" if other_wavelengths else ""
+    if "vignetting" in sweep:
+        note = ZEMAX_COUNTS_STOPPED_RAYS_GENERAL
+    rows = []
+    trusted, _ = zemax_trusted(optiland_fields)
+    # Otherwise Zemax's RMS operand disagrees with Zemax's own rays, and there is nothing to
+    # score RayCrafter's curve against; the page says so beside the Optiland row.
+    if trusted and "rms_spot_mm" in sweep:
+        spot_scans = [sweep["rms_spot_mm"]] + [w["rms_spot_mm"] for w in other_wavelengths]
+        ours, theirs, listing_note = with_stopped_fields(sweep, "rms_spot_mm", spot_scans)
+        rows.append(
+            spot_row(
+                "RMS spot against field",
+                ours,
+                theirs,
+                listing_note or note,
+                skip_missing=True,
+            )
+        )
+    if "rms_wavefront_waves" in sweep:
+        wavefront_scans = [sweep["rms_wavefront_waves"]]
+        wavefront_scans += [w["rms_wavefront_waves"] for w in other_wavelengths]
+        ours, theirs, listing_note = with_stopped_fields(
+            sweep, "rms_wavefront_waves", wavefront_scans
+        )
+        rows.append(
+            wavefront_row("RMS wavefront against field", ours, theirs, listing_note or note)
+        )
+    return rows
+
+
+def with_stopped_fields(
+    sweep: dict, key: str, scans: list[dict]
+) -> tuple[np.ndarray, np.ndarray, str]:
+    """RayCrafter's and Zemax's values of an RMS scan, with the fields where Zemax's apertures
+    stop rays added from Zemax's own Spot Diagram or Wavefront Map (evaluation #72).
+
+    Beyond the first such field the scan's Zemax values are already left out (NaN) by
+    ``compare_raycrafter.leave_out_stopped``. Returns RayCrafter's values, Zemax's, and the
+    note that says so ("" if no field has stopped rays). A stopped field with no listing from
+    Zemax is named in the note, and compared on nothing: ``zemax_analyses.json`` has to ask for
+    that listing (the note says which).
+    """
+    ours, theirs = joined(scans, "raycrafter"), joined(scans, "zemax")
+    stopped = [field for field in sweep["fields"] if "with_apertures" in field]
+    found_by = FOUND_BY[sweep.get("first_angle_with_stopped_rays_found_by", "zemax")]
+    if not stopped:
+        if "first_angle_with_stopped_rays_deg" not in sweep:
+            return ours, theirs, ""
+        first = sweep["first_angle_with_stopped_rays_deg"]
+        return ours, theirs, SCAN_CUT_WITHOUT_FIELDS.format(first=first, found_by=found_by)
+    unit = sweep["field_unit"]
+    named = [f"{field[f'field_{unit}']:g}" for field in stopped]
+    pairs = [field["with_apertures"][key] for field in stopped if key in field["with_apertures"]]
+    missing = sorted(
+        {name for field in stopped for name in field["with_apertures"]["zemax_missing"]}
+        & {"rms_spot_mm": {"spot.txt"}, "rms_wavefront_waves": {"wavefront_map_grid.csv"}}[key]
+    )
+    quantity = (
+        SPOT_OF_OWN_RAYS if key == "rms_spot_mm" else "Wavefront Map of the rays that get through"
+    )
+    note = ZEMAX_COUNTS_STOPPED_RAYS.format(
+        first=sweep["first_angle_with_stopped_rays_deg"],
+        found_by=found_by,
+        quantity=quantity,
+        fields=f"{', '.join(named)} {unit}",
+    )
+    if key == "rms_spot_mm":
+        note = join_notes(note, SPOT_OF_OWN_RAYS_DETAIL)
+    if key == "rms_wavefront_waves":
+        note = join_notes(
+            note,
+            WAVEFRONT_MAP_PLANE_NOTE,
+            reported_wavefront_note(
+                pairs,
+                [
+                    f"{field[f'field_{unit}']:g} {unit}"
+                    for field in stopped
+                    if key in field["with_apertures"]
+                ],
+            ),
+        )
+    if missing:
+        note = join_notes(
+            note, f"Zemax made no {', '.join(missing)} there, so those fields are not compared"
+        )
+    stopped_found = [(field[f"field_{unit}"], field["with_apertures"]) for field in stopped]
+    dark = [f"{value:g}" for value, found in stopped_found if found.get("no_light_in_zemax")]
+    if dark:
+        note = join_notes(
+            note, f"No ray gets through in Zemax at {', '.join(dark)} {unit}: not compared"
+        )
+    if key == "rms_spot_mm":
+        diagrams = [
+            f"{value:g} {unit}: Zemax {1000 * found['zemax_spot_diagram_mm']:.4g}, "
+            f"RayCrafter {1000 * found['rms_spot_mm']['raycrafter_spot_diagram']:.4g}"
+            for value, found in stopped_found
+            if "zemax_spot_diagram_mm" in found
+        ]
+        if diagrams:
+            note = join_notes(
+                note, f"{DETAIL_MARK}The Spot Diagrams (um) for reference: " + "; ".join(diagrams)
+            )
+    ours = np.concatenate([ours, [pair["raycrafter"] for pair in pairs]])
+    theirs = np.concatenate([theirs, [pair["zemax"] for pair in pairs]])
+    return ours, theirs, note
+
+
+def raycrafter_diffraction_rows(fields: list[dict], unit: str = "deg") -> list[dict]:
+    """Strehl ratio and the two MTF plots, every field.
+
+    The Strehl ratio is RayCrafter's on Zemax's pixel grid; a field where Zemax's Huygens PSF
+    disagrees with its own wavefront map is "not comparable" (``diffraction_rows``). An MTF
+    difference that would Fail where Zemax's own pupil mapping is uneven is Partial.
+    """
+    rows = []
+    with_strehl = [field for field in fields if "strehl" in field]
+    if with_strehl:
+        rows += strehl_rows(
+            [field["strehl"] for field in with_strehl],
+            [f"{field[f'field_{unit}']:g} {unit}" for field in with_strehl],
+            RAYCRAFTER_STREHL_NOTE,
+            "the section “Strehl ratio: Zemax's Huygens PSF disagrees with Zemax's own "
+            "wavefront map”",
+            declined_fails=True,
+        )
+    for key, label, extra in (
+        ("mtf_worst_difference", "MTF plot (one wavelength)", ""),
+        ("all_wavelengths_mtf_worst_difference", "MTF plot (all wavelengths)", ""),
+    ):
+        found = [field for field in fields if key in field]
+        if found:
+            rows += mtf_rows(found, key, label, extra, unit)
+    return rows
+
+
+def raycrafter_distortion_rows(sweep: dict) -> list[dict]:
+    """Distortion, grid distortion and field curvature of RayCrafter."""
+    grid = sweep["grid_distortion_largest_percent"]
+    rows = [
+        row(
+            "Distortion, f-tan and f-theta",
+            largest(sweep["distortion_worst_difference_percent"].values()),
+            tolerances.DISTORTION,
+        ),
+        row(
+            "Grid distortion, largest",
+            abs(grid["raycrafter"] - grid["zemax"]),
+            tolerances.DISTORTION,
+        ),
+    ]
+    if "field_curvature" not in sweep:  # RayCrafter gave none: a row of its own says why
+        return rows
+    curvatures = sweep["field_curvature"].values()
+    return rows + [
+        row(
+            "Field curvature",
+            largest(curvature["worst_difference_mm"] for curvature in curvatures),
+            tolerances.FIELD_CURVATURE,
+            "RayCrafter takes the best focus of a whole fan, Zemax that of rays near the "
+            "chief ray. Signs are opposite by convention",
+        ),
+        row(
+            "Field curvature, change from the axis",
+            largest(curvature["worst_difference_from_axis_mm"] for curvature in curvatures),
+            tolerances.FIELD_CURVATURE,
+        ),
+    ]
+
+
+def chief_ray_at_image_row(sweep: dict) -> dict:
+    """The chief ray's height at the image over a system's fields.
+
+    Fields where both programs block the chief ray are left out, and the note says so. A field
+    where only one program blocks it makes the row a Fail.
+    """
+    unit = sweep.get("field_unit", "deg")
+    left_out = sweep.get("chief_ray_left_out_fields", [])
+    one_blocks = [
+        field
+        for field in sweep.get("chief_ray_one_program_blocks_fields", [])
+        if field not in left_out
+    ]
+    note = "Fields where both programs block the chief ray are left out"
+    if left_out:
+        note = f"{named_angles(left_out, unit)}: both programs block the chief ray; left out"
+    verdict = row(
+        "Chief ray at the image, every field",
+        sweep["chief_ray_height_worst_difference_mm"],
+        tolerances.RAY_POSITION,
+        note,
+    )
+    if one_blocks:
+        verdict["result"] = "fail"
+        verdict["note"] += (
+            f". Only one program blocks the chief ray at {named_angles(one_blocks, unit)}: "
+            "a failure"
+        )
+    return verdict
+
+
+def named_angles(values: list[float], unit: str) -> str:
+    """Fields or angles for a note, as ``+-10 deg`` where they come in a pair."""
+    suffix = "°" if unit == "deg" else " mm"
+    sizes = sorted({abs(value) for value in values})
+    return ", ".join(
+        f"±{size:g}{suffix}"
+        if {size, -size} <= set(values)
+        else ", ".join(f"{v:g}{suffix}" for v in values if abs(v) == size)
+        for size in sizes
+    )
+
+
+def authored_galvo_rows(results: dict) -> list[dict]:
+    """RayCrafter's rows for the galvo scan of the file as authored: failing if its import
+    refused the file or its beams could not be paired with the galvo angles; none if the
+    design has no such scan."""
+    if results.get("as_authored_import_refused"):
+        return [failed(IMPORT_AS_AUTHORED, "refused", results["as_authored_import_refused"])]
+    authored = results.get("as_authored", {})
+    if "not_compared" in authored:
+        return [failed(IMPORT_AS_AUTHORED, "not compared", authored["not_compared"])]
+    if "angles" not in authored:
+        return []
+    label = "As authored: galvo scan"
+    image = ", on the curved image" if "field_sweep" in results else ""
+    angles = authored["angles"]
+    # Angles at which RayCrafter gives no chief ray are a failure of their own: the chief-ray rows
+    # are scored on the other angles, so that their differences still show, and marked Fail.
+    left_out = [angle for angle in angles if is_blocked_in_both(angle)]
+    missing = [
+        angle for angle in angles if not has_chief_ray(angle) and not is_blocked_in_both(angle)
+    ]
+    zemax_only = [
+        angle
+        for angle in angles
+        if has_chief_ray(angle) and angle.get("zemax_blocks_chief_ray", False)
+    ]
+    reached = [angle for angle in angles if has_chief_ray(angle)] or angles
+    rows = galvo_rows(
+        angles, label, f"The file as authored: each galvo angle imported as a beam{image}"
+    )
+    rows[0] = galvo_rows(reached, label, rows[0]["note"])[0]
+    if all("chief_position_mm" in angle for angle in angles):
+        # Where the chief ray lands, x and y, not only how far from the axis: a scan turned
+        # about the axis, or a bow of the scan line that is lost, shows here.
+        rows.insert(1, chief_position_row(reached, label))
+    chief_rows = [row for row in rows if "chief ray" in row["label"]]
+    if left_out:
+        named = named_angles([angle["galvo_angle_deg"] for angle in left_out], "deg")
+        for chief_row in chief_rows:
+            chief_row["note"] += (
+                f". {named}: both programs block the chief ray (Zemax vignettes it, RayCrafter "
+                "gives none); left out"
+            )
+    if missing:
+        named = ", ".join(f"{angle['galvo_angle_deg']:g}" for angle in missing)
+        for chief_row in chief_rows:
+            chief_row["result"] = "fail"
+            chief_row["note"] += (
+                f". RayCrafter gives no chief ray at {named} degrees; the difference is over the "
+                "other angles"
+            )
+    if zemax_only:
+        named = ", ".join(f"{angle['galvo_angle_deg']:g}" for angle in zemax_only)
+        for chief_row in chief_rows:
+            chief_row["result"] = "fail"
+            chief_row["note"] += (
+                f". Zemax blocks the chief ray at {named} degrees and RayCrafter does not"
+            )
+    zemax_run_cases.note_listing_angles(rows, angles)
+    return rows
+
+
+def is_blocked_in_both(angle: dict) -> bool:
+    """Whether neither program has a chief ray at this galvo angle: Zemax vignettes it and
+    RayCrafter gives none. Such an angle is left out of the chief-ray rows."""
+    return angle.get("zemax_blocks_chief_ray", False) and not has_chief_ray(angle)
+
+
+def has_chief_ray(angle: dict) -> bool:
+    """Whether RayCrafter gave a chief ray at this galvo angle (NaN where none reached the
+    image)."""
+    return not math.isnan(angle["chief_distance_from_axis_mm"]["raycrafter"])
+
+
+def chief_position_row(angles: list[dict], label: str) -> dict:
+    """The largest distance between RayCrafter's and Zemax's chief ray on the image, over the
+    galvo angles."""
+    distances_mm = [
+        math.dist(angle["chief_position_mm"]["raycrafter"], angle["chief_position_mm"]["zemax"])
+        for angle in angles
+    ]
+    return row(
+        f"{label}: where the chief ray lands (x and y)",
+        largest(distances_mm),
+        tolerances.RAY_POSITION,
+        "Distance between the two programs' chief rays on the image",
+    )
+
+
+def galvo_rows(
+    angles: list[dict],
+    label: str = "Galvo scan",
+    note: str = "Beams at the equivalent angles",
+) -> list[dict]:
+    """RayCrafter's rows for a galvo scan, each galvo angle beside Zemax's: by default the
+    scan on a flat image, given equivalent beams."""
+
+    def pair(key: str) -> tuple[list[float], list[float]]:
+        return [angle[key]["raycrafter"] for angle in angles], [
+            angle[key]["zemax"] for angle in angles
+        ]
+
+    return [
+        row(
+            f"{label}: distance of the chief ray from the axis",
+            worst_absolute(*pair("chief_distance_from_axis_mm")),
+            tolerances.RAY_POSITION,
+            note,
+        ),
+        spot_row(f"{label}: RMS spot", *pair("rms_spot_mm"), skip_missing=True),
+        wavefront_row(f"{label}: RMS wavefront", *pair("rms_wavefront_waves")),
+    ]
+
+
+def huygens_numbers(field: dict, key: str) -> dict:
+    """The Huygens MTF entries of one field's ``mtf_row_by_field`` input, if Zemax gave a Huygens
+    MTF for it: RayCrafter's worst difference from it (the ``key`` with ``huygens_`` before it)
+    and how far Zemax's own FFT and Huygens MTFs differ. A Huygens MTF whose grid is too coarse
+    or too small (``huygens_trust``) is not scored: its difference and the reason are kept for
+    the note (``huygens_untrusted_difference``, ``huygens_untrusted``)."""
+    huygens = field.get(f"huygens_{key}")
+    if huygens is None or "none" in huygens:
+        return {}
+    numbers = {"fft_vs_huygens": largest(field["zemax_fft_vs_huygens_mtf"].values())}
+    if "huygens_mtf_outside_zemax_range" in field:
+        numbers["outside_range"] = largest(field["huygens_mtf_outside_zemax_range"].values())
+    difference = largest(huygens.values())
+    if "huygens_mtf_untrusted" in field:
+        return numbers | {
+            "huygens_untrusted_difference": difference,
+            "huygens_untrusted": field["huygens_mtf_untrusted"],
+        }
+    return numbers | {"huygens_difference": difference}
+
+
+def mtf_rows(found: list[dict], key: str, label: str, extra: str, unit: str = "deg") -> list[dict]:
+    """The MTF rows from the fields that have ``key``; failing if some fields have no MTF at all
+    (their entry says why, as "none"). Where Zemax's own pupil mapping is uneven, the field is
+    compared with Zemax's Huygens MTF if there is one, else a difference that would Fail is
+    Partial unless its Strehl ratio fails too, and a field where Zemax's FFT and Huygens MTFs
+    weight the pupil differently is "not comparable" in a row of its own
+    (``diffraction_rows.mtf_rows_by_field``)."""
+    missing = [field for field in found if "none" in field[key]]
+    per_field = [
+        {
+            "field": f"{field[f'field_{unit}']:g} {unit}",
+            "difference": largest(field[key].values()),
+            "residual": field.get("pupil_mapping_residual", float("nan")),
+            "strehl_fails": strehl_fails(field.get("strehl", {})),
+            "density_spread": field.get("pupil_density_spread", float("nan")),
+            **huygens_numbers(field, key),
+        }
+        for field in found
+        if "none" not in field[key]
+    ]
+    note = extra
+    if missing:
+        note = f"{note} None at all for {len(missing)} of {len(found)} fields.".strip()
+    rows = mtf_rows_by_field(label, per_field, note)
+    if missing:
+        rows[0]["result"] = "fail"
+    return rows
+
+
+def vignetting_row(vignetting: dict) -> dict:
+    """The share of light through, RayCrafter's against Zemax's at Zemax's angles.
+
+    The difference is how far RayCrafter's share lies outside the range that Zemax's rings of rays
+    allow (evaluation #59), so any share inside it matches. Zemax's counts the image surface's
+    own aperture, which RayCrafter imports as the image's clear opening where it is round and
+    centred (raycrafter #225; its import notes say so); the note gives Zemax's range without it.
+    """
+    ours = vignetting["raycrafter_share_at_zemax_angles"]
+    differences, notes = [], []
+    for angle_deg, zemax_share in vignetting["zemax_share_through"].items():
+        gap = max(zemax_share["low"] - ours[angle_deg], ours[angle_deg] - zemax_share["high"], 0.0)
+        differences.append(100 * gap)
+        if gap > 0 or zemax_share["image_aperture_radius_mm"]:
+            before = vignetting["zemax_share_before_image_aperture"][angle_deg]
+            notes.append(
+                f"at {float(angle_deg):g} deg RayCrafter {100 * ours[angle_deg]:.1f} %, Zemax "
+                f"{100 * zemax_share['low']:.1f} to {100 * zemax_share['high']:.1f} % "
+                f"({100 * before['low']:.1f} to {100 * before['high']:.1f} % before the image "
+                "surface's aperture)"
+            )
+    note = (
+        "RayCrafter's vignetting analysis against the range that Zemax's rings of rays allow, "
+        "its image surface's aperture counted"
+    )
+    if any(
+        share["image_aperture_radius_mm"] for share in vignetting["zemax_share_through"].values()
+    ):
+        note += (
+            ". The file has an aperture on the image surface; RayCrafter's share counts it where "
+            "its import took it as the image's clear opening (the import notes say whether it "
+            "did; raycrafter #225)"
+        )
+    return row(
+        "Share of the light that gets through",
+        largest(differences),
+        tolerances.PUPIL_SHARE_OUTSIDE_BOUNDS,
+        note
+        + (
+            ". Where they differ, or the image surface's aperture stops light: " + "; ".join(notes)
+            if notes
+            else ""
+        ),
+    )

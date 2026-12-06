@@ -4,7 +4,7 @@ import json
 
 from evaluation_tools.from_raycrafter import folds
 from evaluation_tools.from_raycrafter.export_record import fingerprint
-from evaluation_tools.pages.raycrafter_page import mirror_rows
+from evaluation_tools.pages.raycrafter_rows import mirror_rows
 from evaluation_tools.pages.raycrafter_sections import straight_layout_html, zemax_layouts_html
 from tests.test_unit.test_folds import PROJECT, folded_system
 

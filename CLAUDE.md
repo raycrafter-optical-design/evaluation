@@ -84,7 +84,7 @@ Which folder a design is in says what it is evidence for.
 - **`designs/from_raycrafter/<name>/`: made in RayCrafter.** A `.raycrafter` project. RayCrafter
   must export it as a `.zmx` that Zemax traces to the numbers RayCrafter gives. A person runs
   Zemax (see "Running Zemax"), as reloading the export in RayCrafter or Optiland proves little.
-  `from_raycrafter/compare_zemax.py` compares, `pages/raycrafter_page.py` writes the page.
+  `from_raycrafter/compare_zemax.py` compares, `pages/raycrafter_page.py` writes the page (rows in `raycrafter_rows.py`, `raycrafter_image_rows.py`).
 - **`designs/blackbox/<lens>/`: a vendor's black-box lens** (evaluation #26). Zemax traces it
   without showing what is inside; a surrogate fitted to rays through it must give what Zemax gives.
   The vendor's archive goes in the design's git-ignored `vendor/` and is never committed.
@@ -223,7 +223,7 @@ by the other person, or by a fresh coding-agent session that did not write the c
 - **Suggest a review when a change is large or significant.** Do not start one yourself: tell
   the human and let them decide. Suggest it in particular for:
   - **A change to how a verdict is reached:** tolerances in `comparison.json`, the
-    `pages/comparison.py` and `pages/zemax_run.py` verdict code, `compare_*.py`, and the readers
+    `pages/comparison.py`, `pages/zemax_run.py` and `pages/zemax_run_raycrafter.py` verdict code, `compare_*.py`, and the readers
     of Zemax output (`zemax_reference.py`, `zemax_text.py`). A mistake there quietly turns a fail
     into a match, or the reverse, on every page. Give each new or changed tolerance its reason.
   - **A move of the RayCrafter pin.** Review the change in the verdicts rather than the code:
