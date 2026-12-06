@@ -9,6 +9,7 @@ Run on the Windows PC that has OpticStudio::
     uv run probe_blackbox.py                 # every .zar in the repository's blackbox_files/
     uv run probe_blackbox.py --only SL50     # only archives whose name contains "SL50"
     uv run probe_blackbox.py --design Cousa  # a design in designs/blackbox/ (archive or loose files)
+    uv run probe_blackbox.py --design Cousa --transmission   # only what Zemax says of its loss
 
 For each archive it restores the files, loads the system and records:
 
@@ -19,6 +20,10 @@ For each archive it restores the files, loads the system and records:
 - which surfaces report ray data, and what optical path and wavefront numbers come through,
 - which rays beyond the file's own fields and scanner position still get through,
 - how fast rays are traced.
+
+With ``--transmission`` nothing else is probed: ``transmission_probe.py`` traces rays through the box
+polarised and unpolarised, at the wavelengths its surrogate is sampled at, to find out whether
+Zemax models any loss in the box (RayCrafter #289); the result is ``transmission.json``.
 
 Nothing here reads or alters the contents of a black box: it only asks Zemax to trace through it.
 Every step is tried on its own, so one that fails is recorded and the run goes on. Results are
@@ -63,6 +68,8 @@ RAY_COLUMNS += ["normal_l", "normal_m", "normal_n"]
 # A trace from position and direction gives no optical path
 NORMALISED_COLUMNS = [*RAY_COLUMNS, "opd", "intensity"]
 DIRECT_COLUMNS = [*RAY_COLUMNS, "intensity"]
+# A polarised trace gives the electric field too (real and imaginary parts), then the intensity
+POLARISED_COLUMNS = [*RAY_COLUMNS, "exr", "exi", "eyr", "eyi", "ezr", "ezi", "intensity"]
 
 
 def plain(value: Any) -> Any:
@@ -148,6 +155,41 @@ class Probe:
                     f"Zemax's batch ray trace gave no result for {missing} of {len(rays)} rays "
                     f"(to surface {to_surface}, wavelength {wavelength}); tool error: "
                     f"{getattr(tool, 'ErrorMessage', None)}; system status: {self.status()}"
+                )
+            return results
+        finally:
+            tool.Close()
+
+    def trace_polarised(
+        self,
+        rays: list[tuple],
+        to_surface: int,
+        wavelength: int,
+        jones: tuple[float, float],
+    ) -> list[dict[str, Any]]:
+        """Batch trace polarised real rays by field and pupil coordinates ``(hx, hy, px, py)``,
+        with the Jones vector ``jones`` (x, y, no phase) going in: coatings and Fresnel losses
+        apply to the intensity that comes out."""
+        tool = self.oss.Tools.OpenBatchRayTrace()
+        try:
+            tools = self.zos.ZOSAPI.Tools.RayTrace
+            batch = tool.CreateNormPol(len(rays), tools.RaysType.Real, to_surface)
+            for ray in rays:
+                batch.AddRay(wavelength, *ray, *jones, 0.0, 0.0)
+            tool.RunAndWaitForCompletion()
+            batch.StartReadingResults()
+            results = []
+            missing = 0
+            for _ in rays:
+                values = list(batch.ReadNextResult())
+                missing += not values[0]
+                results.append({key: plain(v) for key, v in zip(POLARISED_COLUMNS, values[1:])})
+            if missing:
+                raise RuntimeError(
+                    f"Zemax's polarised batch ray trace gave no result for {missing} of "
+                    f"{len(rays)} rays (to surface {to_surface}, wavelength {wavelength}); "
+                    f"tool error: {getattr(tool, 'ErrorMessage', None)}; system status: "
+                    f"{self.status()}"
                 )
             return results
         finally:
@@ -329,16 +371,35 @@ def probe_loaded(probe: Probe, scratch: Path) -> None:
         probe.attempt("timing", lambda: timing(probe, box, settings))
 
 
-def write_probe(probe: Probe, archive_name: str, destination: Path) -> int:
-    """Write ``probe.json`` and return how many steps failed."""
+def probe_wanted(probe: Probe, scratch: Path, name_of_lens: str, transmission: bool) -> None:
+    """Probe a loaded system: all of ``probe_loaded``, or with ``transmission`` only what Zemax
+    says of the box's loss (``transmission_probe``)."""
+    if not transmission:
+        probe_loaded(probe, scratch)
+        return
+    from transmission_probe import probe_transmission_loaded  # a neighbour, run as a script
+
+    surfaces = probe.attempt("surfaces", lambda: read_surfaces(probe))
+    settings = probe.attempt("settings", lambda: read_settings(probe))
+    if surfaces and settings:
+        probe_transmission_loaded(probe, name_of_lens, surfaces, settings)
+
+
+def write_probe(
+    probe: Probe, archive_name: str, destination: Path, file_name: str = "probe.json"
+) -> int:
+    """Write ``probe.json`` (``file_name``) and return how many steps failed."""
     destination.mkdir(parents=True, exist_ok=True)
     content = {"archive": archive_name, "found": probe.found, "failed": probe.failed}
-    (destination / "probe.json").write_text(json.dumps(content, indent=1), encoding="utf-8")
+    (destination / file_name).write_text(json.dumps(content, indent=1), encoding="utf-8")
     return len(probe.failed)
 
 
-def probe_archive(zos: Any, oss: Any, archive: Path, output: Path) -> int:
-    """Probe one archive, write ``probe.json`` and return how many steps failed."""
+def probe_archive(
+    zos: Any, oss: Any, archive: Path, output: Path, transmission: bool = False
+) -> int:
+    """Probe one archive, write ``probe.json`` (``transmission.json`` with ``transmission``) and
+    return how many steps failed."""
     print(archive.name)
     probe = Probe(zos, oss)
     # The restored files stay in a temporary folder: Zemax must be able to write beside them
@@ -353,14 +414,18 @@ def probe_archive(zos: Any, oss: Any, archive: Path, output: Path) -> int:
             "black boxes", lambda: black_boxes_for_zemax(folder, black_box_folder(zos), listed)
         )
         if probe.attempt("load", lambda: load_system(probe, folder)) is not None:
-            probe_loaded(probe, scratch)
+            probe_wanted(probe, scratch, archive.stem, transmission)
         oss.new()  # let go of the files before the temporary folder is removed
-    return write_probe(probe, archive.name, output / archive.stem)
+    file_name = "transmission.json" if transmission else "probe.json"
+    return write_probe(probe, archive.name, output / archive.stem, file_name)
 
 
-def probe_design(zos: Any, oss: Any, design_dir: Path, output: Path) -> int:
+def probe_design(
+    zos: Any, oss: Any, design_dir: Path, output: Path, transmission: bool = False
+) -> int:
     """Probe a design's lens (opened as ``make_zemax_reference.py`` opens it: from its archive,
-    or from its loose vendor files), write ``probe.json`` and return how many steps failed.
+    or from its loose vendor files), write ``probe.json`` (``transmission.json`` with
+    ``transmission``) and return how many steps failed.
 
     ``probe.json`` names the lens file as its ``archive``, as ``sample_blackbox.py`` does, so
     that ``fit_blackbox.py`` can check the two are of the same file.
@@ -385,14 +450,15 @@ def probe_design(zos: Any, oss: Any, design_dir: Path, output: Path) -> int:
                     if replaced is None:  # not the system Zemax's reference is made of
                         return
                     probe.found["replaced glass"] = replaced
-                probe_loaded(probe, scratch)
+                probe_wanted(probe, scratch, design_dir.name, transmission)
 
         try:
             run()
         except SystemExit as error:  # a vendor file missing or changed: nothing was probed
             probe.failed["open vendor files"] = str(error)
     name = Path(settings.get("zar") or settings["zmx"]).name
-    return write_probe(probe, name, output / design_dir.name)
+    file_name = "transmission.json" if transmission else "probe.json"
+    return write_probe(probe, name, output / design_dir.name, file_name)
 
 
 def main() -> int:
@@ -404,6 +470,11 @@ def main() -> int:
     parser.add_argument("--only", help="only archives whose name contains this")
     parser.add_argument(
         "--design", nargs="+", help="designs in designs/blackbox/ (instead of the archives)"
+    )
+    parser.add_argument(
+        "--transmission",
+        action="store_true",
+        help="only ask what Zemax says of the box's loss: writes transmission.json",
     )
     arguments = parser.parse_args()
     designs = [find_design(name) for name in arguments.design or []]
@@ -426,8 +497,9 @@ def main() -> int:
     output = arguments.files / "probe_output"
     output.mkdir(exist_ok=True)
     (output / "versions.json").write_text(json.dumps(versions), encoding="utf-8")
-    failures = sum(probe_archive(zos, oss, archive, output) for archive in archives)
-    failures += sum(probe_design(zos, oss, design, output) for design in designs)
+    wanted = arguments.transmission
+    failures = sum(probe_archive(zos, oss, archive, output, wanted) for archive in archives)
+    failures += sum(probe_design(zos, oss, design, output, wanted) for design in designs)
     print(
         f"Finished: {len(archives) + len(designs)} lenses, {failures} failed steps. "
         f"Results in {output}"

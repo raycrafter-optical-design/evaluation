@@ -64,8 +64,8 @@ NONE = "none"
 CAUSES: dict[str, tuple[str, str]] = {
     LINEAR_MAPPING: (
         "Zemax's FFT MTF: linear pupil mapping",
-        "Zemax's FFT MTF takes the direction cosine as linear in the pupil; RayCrafter uses the "
-        "real cosines (evaluation #141)",
+        "Zemax's FFT MTF takes a straight-line shortcut for ray directions across the pupil; "
+        "RayCrafter uses the real directions (evaluation #141)",
     ),
     DISAGREES: ("Zemax disagrees with itself", "Zemax's own numbers for it differ"),
     ISSUE: ("Linked issue", "the row's note cites an issue"),
