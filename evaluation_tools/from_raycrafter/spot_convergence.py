@@ -8,7 +8,7 @@ from __future__ import annotations
 
 import numpy as np
 from raycrafter import Bench
-from raycrafter.core.analysis import BeamField, transmitted
+from raycrafter.core.analysis import BeamField, rms_through_focus, trace_fast, transmitted
 from raycrafter.core.beam_profile import ray_weights
 from raycrafter.core.evaluation_plane import evaluated_state
 from raycrafter.core.image_surface import inside_image_aperture
@@ -198,3 +198,17 @@ def ray_fan_at_pupil_points(
     through = np.asarray(transmitted(rays), dtype=bool) & inside_image_aperture(state, x, y)
     position = x if sagittal else y
     return np.where(through, position, np.nan)[1:] - position[0]
+
+
+def rms_spot_at_offsets(bench: Bench, field_index: int, offsets: np.ndarray) -> np.ndarray:
+    """RayCrafter's RMS spot radius (mm) with the image plane moved by each of ``offsets`` (mm).
+
+    ``Bench.through_focus`` gives a 161-point curve with a step of its own (6 um), and the
+    curve is V-shaped at best focus, so interpolating it at another program's focus offsets
+    overshoots there (1.9 % of the largest spot on fold_SMOD45; evaluation #141).
+    RayCrafter's own ``rms_through_focus`` evaluated at the offsets pairs the same planes, with
+    nothing interpolated. Offsets are as ``Bench.through_focus`` has them: positive further
+    from the lenses.
+    """
+    spot = trace_fast(evaluated_state(bench.state())).spots[field_index]
+    return rms_through_focus(spot, np.asarray(offsets, dtype=float))
