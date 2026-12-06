@@ -55,5 +55,7 @@ distance 20 mm in air): `own_fields/fields.csv` effective focal length about 20 
 
 Not part of this run: it is fitted from rays Zemax traces through the box
 (`probe_blackbox.py --design Cousa`, `sample_blackbox.py --design Cousa --range`,
-`fit_blackbox.py`), over 0.80 to 1.30 um (the vendor's full range), a 13 mm radius pupil and
-fields to 5.5 deg (the vendor says the scan is usable to 5 deg).
+`fit_blackbox.py`), over 0.405 to 1.30 um (the vendor's full range is 0.80 to 1.30 um; the
+visible is for using the objective backwards) in two bands, 0.405 to 0.78 and 0.80 to 1.30 um
+(0.40 um was refused by the box), a 13 mm radius pupil and fields to 7 deg (a point 2 mm off
+the axis is 5.7 deg; the vendor says the scan is usable to 5 deg).

@@ -464,9 +464,17 @@ def fall_back_to_working(
         If the box works only from ``first_infrared_um`` (no visible wavelength), or refuses a
         wavelength in the middle of the list.
     """
-    refused = refused_wavelengths(probe, box, wavelengths_um)
-    if not refused:
+    if not refused_wavelengths(probe, box, wavelengths_um):
         return wavelengths_um, None
+    # With one wavelength out of its range in the table the box gave an error at every wavelength
+    # (Cousa, visible: all 16 were reported refused, and all were traced once 0.40 was dropped),
+    # so the wavelengths it refuses are those it refuses on their own.
+    refused = [um for um in wavelengths_um if refused_wavelengths(probe, box, [um])]
+    if not refused:
+        raise RuntimeError(
+            "Zemax's black box gives an error for the wavelengths set together but for none of "
+            "them alone. Send this message (do not change anything in OpticStudio)."
+        )
     shortest = shortest_working_um(probe, box, wavelengths_um[0], wavelengths_um[-1])
     if shortest >= first_infrared_um:
         raise RuntimeError(
@@ -556,6 +564,17 @@ def set_wavelengths(probe: Probe, wavelengths_um: list[float]) -> None:
         held.GetWavelength(number).Wavelength = um
 
 
+def traced_message(wavelength_um: float, entry: dict[str, Any], counts: dict[str, int]) -> str:
+    """One line saying how many of the rays drawn at a wavelength Zemax traced (and so are in
+    the samples); the rest are outside the rays the black box accepts and are left out."""
+    parts = [
+        f"{entry[f'{name}_rays_traced']} of {count} {name} rays "
+        f"({100 * entry[f'{name}_rays_traced'] / count:.0f} %)"
+        for name, count in counts.items()
+    ]
+    return f"{wavelength_um:g} um: traced {' and '.join(parts)}; the rest are outside the box's accepted rays"
+
+
 def sample_system(
     probe: Probe, output: Path, name_of_lens: str, over_range: bool, band: str = INFRARED
 ) -> dict[str, Any]:
@@ -624,9 +643,7 @@ def sample_system(
             entry[f"{name}_rays_traced"] = int((sampled["error"] == 0).sum())
             arrays.update({f"w{wave}_{name}_{key}": value for key, value in sampled.items()})
         info["wavelengths"].append(entry)
-        print(
-            f"    {wavelength_um} um: {entry['fit_rays_traced']} of {counts['fit']} fit rays traced"
-        )
+        print(f"    {traced_message(wavelength_um, entry, counts)}")
     np.savez_compressed(output / "samples.npz", **arrays)
     return info
 
