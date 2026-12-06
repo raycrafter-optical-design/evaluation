@@ -37,7 +37,7 @@
   </div>
   <p class="lede">An object point whose cone of NA 0.04 is cut by the rim of a 25.4 mm lens to NA 0.032. RayCrafter matches Zemax: the MTF ends at the cutoff of the light that gets through (raycrafter #142, #174), the RMS spot radius agrees to 1e-11 % (raycrafter #231), and the Strehl ratio is 0.1336 against Zemax's 0.133. Only the MTF is Partial.</p><details class="more"><summary>More detail</summary>An object point whose cone of NA 0.04 is cut by the rim of a 25.4 mm lens to NA 0.032. The MTF now ends at the cutoff of the light that gets through, as Zemax's does (raycrafter #142, #174). The rest matches too: with Zemax's 96 rings of rays and RayCrafter launched at the same pupil points (<a href="https://github.com/raycrafter-optical-design/raycrafter/issues/231">raycrafter #231</a>), the RMS spot radius of the fields with rays stopped agrees to 1e-11 %; and read on the pixel grid of Zemax's Huygens PSF, RayCrafter's Strehl ratio is 0.1336 against Zemax's 0.133 (the wavefront of the rays that get through matches). Only the MTF is Partial.</details>
   <div class="meta">
-    <span>RayCrafter dev <a href="https://github.com/raycrafter-optical-design/raycrafter/commit/6dc820f2c8e082a640cb49aeae4b075d239d60f6">6dc820f2</a></span>
+    <span>RayCrafter dev <a href="https://github.com/raycrafter-optical-design/raycrafter/commit/cce2c37e791ea303561740cd509d39a07d14f955">cce2c37e</a></span>
     <span>Zemax <b>24.1.3</b></span>
     <span>λ <b>0.555 µm</b></span>
     <span>Zemax run <b>2026-12-03 21:19</b></span>
@@ -62,14 +62,14 @@
 <section id="verdict">
   <h2>RayCrafter against Zemax</h2>
   <div class="callout warn"><strong class="h">This is RayCrafter's development branch</strong>
-  <p>Commit <a href="https://github.com/raycrafter-optical-design/raycrafter/commit/6dc820f2c8e082a640cb49aeae4b075d239d60f6">6dc820f2</a> of <code>dev</code>, not the release on PyPI.</p></div>
+  <p>Commit <a href="https://github.com/raycrafter-optical-design/raycrafter/commit/cce2c37e791ea303561740cd509d39a07d14f955">cce2c37e</a> of <code>dev</code>, not the release on PyPI.</p></div>
   <p>The <code>.zmx</code> was exported at
   <a href="https://github.com/raycrafter-optical-design/raycrafter/commit/6dc820f2c8e082a640cb49aeae4b075d239d60f6">6dc820f2</a>.</p>
   <p>RayCrafter opens the project itself; Zemax (OpticStudio
   24.1.3) the <code>.zmx</code> RayCrafter exported from it.
   So a difference may be in the export, in a calculation, or in what a quantity means. Each row is
   the largest difference over every field (0 mm, 1 mm).</p>
-  <div class="tally"><div><b style="color:var(--ok)">15</b><span>matching</span></div><div><b style="color:var(--warn)">2</b><span>partial</span></div><div><b style="color:var(--bad)">0</b><span>failing</span></div><div><b style="color:var(--accent)">2</b><span>can be improved</span></div></div>
+  <div class="tally"><div><b style="color:var(--ok)">16</b><span>matching</span></div><div><b style="color:var(--warn)">2</b><span>partial</span></div><div><b style="color:var(--bad)">0</b><span>failing</span></div><div><b style="color:var(--accent)">2</b><span>can be improved</span></div></div>
   <p class="src">Not matching (partial, fail, Zemax unsure), and the rows that match only through a Zemax shortcut.</p>
   <div class="scroll"><table>
   <thead><tr><th>Quantity</th><th class="num">Largest difference from Zemax</th><th class="num">Match / partial within</th><th>Result</th></tr></thead>
@@ -77,7 +77,7 @@
     <tr><td><a class="row-link" href="#fig-mtf_field_1">MTF (one wavelength), every field</a><span class="src">Zemax&#x27;s FFT MTF assumes a linear pupil mapping; its own rays depart from it by 0.0038 at 1 mm (limit 0.005) (<a href="https://github.com/raycrafter-optical-design/evaluation/issues/141">evaluation #141</a>). With RayCrafter forced onto that mapping the largest difference falls from 0.0067 to 0.0054, not within the match limit (a rim cuts the pupil), so the row keeps its verdict. At RayCrafter&#x27;s own frequencies</span><details class="more"><summary>More detail</summary>The FFT MTF takes the direction cosine as linear in the pupil coordinate, and a constant pupil weight. RayCrafter uses the real cosines. In <a href="https://github.com/raycrafter-optical-design/evaluation/issues/141">evaluation #141</a> the RayCrafter minus Zemax difference correlates 0.98 with Zemax&#x27;s own departure from linear (a plane fit of L, M on px, py) over 58 fields. In a scratch run RayCrafter&#x27;s MTF used the least-squares plane instead of the real cosines; the largest difference from Zemax&#x27;s FFT MTF at any field of this design went 0.0067 to 0.0054. Changing only the pupil weight, or tracing more rays, did not help. Departure of Zemax&#x27;s rays from linear, by field: 0 mm: 0.0032, 1 mm: 0.0038. RayCrafter is not changed: it keeps the real cosines. The scratch numbers are quoted from the issue, not kept in the comparison data.</details></td><td class="num">0.00677</td><td class="num">0.005 / 0.03</td><td><span class="chip warn">Partial</span><span class="tag improve">can be improved: <a href="https://github.com/raycrafter-optical-design/evaluation/issues/141">evaluation #141</a></span></td></tr>
     <tr><td><a class="row-link" href="#fig-colour_mtf_field_1">MTF (all wavelengths), every field</a><span class="src">Zemax&#x27;s FFT MTF assumes a linear pupil mapping; its own rays depart from it by 0.0038 at 1 mm (limit 0.005) (<a href="https://github.com/raycrafter-optical-design/evaluation/issues/141">evaluation #141</a>). With RayCrafter forced onto that mapping the largest difference falls from 0.0067 to 0.0054, not within the match limit (a rim cuts the pupil), so the row keeps its verdict. At RayCrafter&#x27;s own frequencies</span><details class="more"><summary>More detail</summary>The FFT MTF takes the direction cosine as linear in the pupil coordinate, and a constant pupil weight. RayCrafter uses the real cosines. In <a href="https://github.com/raycrafter-optical-design/evaluation/issues/141">evaluation #141</a> the RayCrafter minus Zemax difference correlates 0.98 with Zemax&#x27;s own departure from linear (a plane fit of L, M on px, py) over 58 fields. In a scratch run RayCrafter&#x27;s MTF used the least-squares plane instead of the real cosines; the largest difference from Zemax&#x27;s FFT MTF at any field of this design went 0.0067 to 0.0054. Changing only the pupil weight, or tracing more rays, did not help. Departure of Zemax&#x27;s rays from linear, by field: 0 mm: 0.0032, 1 mm: 0.0038. RayCrafter is not changed: it keeps the real cosines. The scratch numbers are quoted from the issue, not kept in the comparison data.</details></td><td class="num">0.00677</td><td class="num">0.005 / 0.03</td><td><span class="chip warn">Partial</span><span class="tag improve">can be improved: <a href="https://github.com/raycrafter-optical-design/evaluation/issues/141">evaluation #141</a></span></td></tr>
   </tbody></table></div>
-  <details class="drilldown"><summary>All 17 rows, matches included</summary>
+  <details class="drilldown"><summary>All 18 rows, matches included</summary>
   <div class="scroll"><table>
   <thead><tr><th>Quantity</th><th class="num">Largest difference from Zemax</th><th class="num">Match / partial within</th><th>Result</th></tr></thead>
   <tbody>
@@ -87,6 +87,7 @@
     <tr><td><a class="row-link" href="#lens-data">Refractive index of each glass</a><span class="src">N-BK7, SF5</span></td><td class="num">0</td><td class="num">1e−06 / 0.0001</td><td><span class="chip ok">Match</span></td></tr>
     <tr><td><a class="row-link" href="#fig-stopped_rays">Share of the pupil&#x27;s rays that get through the apertures</a><span class="src">RayCrafter&#x27;s vignetting analysis against the range that Zemax&#x27;s rings of rays allow: at 0, RayCrafter 62.5 %, Zemax 61.0 to 62.7 % (17101 of 27937 rays through); at 1, RayCrafter 62.5 %, Zemax 61.0 to 62.7 % (17101 of 27937 rays through)</span></td><td class="num">0 % points</td><td class="num">0.5 / 2 % points</td><td><span class="chip ok">Match</span></td></tr>
     <tr><td><a class="row-link" href="#fig-spots">Chief ray at the image, every field</a></td><td class="num">6.11e−16 mm</td><td class="num">1e−05 / 0.001 mm</td><td><span class="chip ok">Match</span></td></tr>
+    <tr><td><a class="row-link" href="#fig-stopped_rays">Rays stopped by apertures and mirrors</a><span class="src">Of the pupil points both trace, Zemax / RayCrafter stop: 10836 / 10836 of 27937, 10836 / 10836 of 27937. Counted are points stopped by one program and not the other</span></td><td class="num">0 %</td><td class="num">0.01 / 1 %</td><td><span class="chip ok">Match</span></td></tr>
     <tr><td><a class="row-link" href="#numbers">Focal length</a></td><td class="num">1.11e−14 %</td><td class="num">0.01 / 1 %</td><td><span class="chip ok">Match</span></td></tr>
     <tr><td><a class="row-link" href="#fig-spots">RMS spot radius, fields with rays stopped, against Zemax&#x27;s own rays</a><span class="src">Zemax&#x27;s RMS operand counts the stopped rays too, so its rays that get through are used, and RayCrafter&#x27;s rays are launched at the same pupil points. field 0: Zemax&#x27;s rays 13.9, RayCrafter 13.9 (launched at Zemax&#x27;s pupil points; 0 points through in one program only), RayCrafter&#x27;s spot diagram 14.03, Zemax&#x27;s operand 34.28, RayCrafter&#x27;s own rays summed finely 14.17 um; field 1: Zemax&#x27;s rays 13.99, RayCrafter 13.99 (launched at Zemax&#x27;s pupil points; 0 points through in one program only), RayCrafter&#x27;s spot diagram 14.12, Zemax&#x27;s operand 34.46, RayCrafter&#x27;s own rays summed finely 14.26 um</span></td><td class="num">1.36e−11 %</td><td class="num">1 / 10 %</td><td><span class="chip ok">Match</span></td></tr>
     <tr><td><a class="row-link" href="#fig-spots">Ray fans, tangential and sagittal</a></td><td class="num">4.15e−14 mm</td><td class="num">1e−05 / 0.001 mm</td><td><span class="chip ok">Match</span></td></tr>
@@ -180,7 +181,7 @@
 uv run python -m evaluation_tools.from_raycrafter.export_zmx --check cut_cone_object_point
 uv run python -m evaluation_tools.from_raycrafter.compare_zemax cut_cone_object_point
 uv run python -m evaluation_tools.build_summary</pre>
-  <p>17 quantities compared.</p>
+  <p>18 quantities compared.</p>
 </section>
 
 

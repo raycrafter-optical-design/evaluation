@@ -95,10 +95,12 @@
   "25.4": "the lenses' clear radius, set in zemax_analyses.json (inserted_surfaces), not an analysis result"
  },
  "cousa_with_achromat_scan_engine": {
-  "10.08": "a RayCrafter probe at the pinned commit, not stored in the analysis files (footprint_diagram of the Cousa's front and the surrogate's clipping; see raycrafter #294)",
   "10.11": "the farthest ray at the vendor's stop in Zemax's run, mm (as_exported/surfaces.csv, surface 11), not in the comparison file",
   "9.88": "the beam's radius on the axis at the vendor's stop in Zemax's run, mm (as_exported/surfaces.csv), not in the comparison file",
-  "10.41": "a RayCrafter probe at the pinned commit, not stored in the analysis files (footprint_diagram of the Cousa's front and the surrogate's clipping; see raycrafter #294)",
-  "10.48": "a RayCrafter probe at the pinned commit, not stored in the analysis files (footprint_diagram of the Cousa's front and the surrogate's clipping; see raycrafter #294)"
+  "0.5674": "a RayCrafter probe at the pinned commit (review of PR #166), not stored in the analysis files: RayCrafter's map RMS, waves, at another sampling (trace_wavefronts, 64 or 513 rays across) or Zemax's on-axis map (Zemax_reference_output, field_+0_deg/wavefront_map_grid.csv), which no row scores",
+  "0.5682": "a RayCrafter probe at the pinned commit (review of PR #166), not stored in the analysis files: RayCrafter's map RMS, waves, at another sampling (trace_wavefronts, 64 or 513 rays across) or Zemax's on-axis map (Zemax_reference_output, field_+0_deg/wavefront_map_grid.csv), which no row scores",
+  "0.4714": "a RayCrafter probe at the pinned commit (review of PR #166), not stored in the analysis files: RayCrafter's map RMS, waves, at another sampling (trace_wavefronts, 64 or 513 rays across) or Zemax's on-axis map (Zemax_reference_output, field_+0_deg/wavefront_map_grid.csv), which no row scores",
+  "0.4790": "a RayCrafter probe at the pinned commit (review of PR #166), not stored in the analysis files: RayCrafter's map RMS, waves, at another sampling (trace_wavefronts, 64 or 513 rays across) or Zemax's on-axis map (Zemax_reference_output, field_+0_deg/wavefront_map_grid.csv), which no row scores",
+  "0.4724": "a RayCrafter probe at the pinned commit (review of PR #166), not stored in the analysis files: RayCrafter's map RMS, waves, at another sampling (trace_wavefronts, 64 or 513 rays across) or Zemax's on-axis map (Zemax_reference_output, field_+0_deg/wavefront_map_grid.csv), which no row scores"
  }
 }

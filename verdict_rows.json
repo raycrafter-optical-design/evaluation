@@ -1,6 +1,6 @@
 {
 "optiland_version": "0.6.3",
-"raycrafter_pin": "6dc820f2c8e082a640cb49aeae4b075d239d60f6",
+"raycrafter_pin": "cce2c37e791ea303561740cd509d39a07d14f955",
 "rows": {
 "optiland|from_zemax/SMOD4.5|Field curvature, FieldCurvature as it comes": {
 "delta": 0.0018737419502721747,
@@ -1053,7 +1053,7 @@
 "route_b": 0.1
 },
 "raycrafter|blackbox/Cousa|RMS wavefront against field": {
-"delta": 0.0004477592393252322,
+"delta": 0.0006323449839127776,
 "result": "match",
 "route_b": 0.01
 },
@@ -3308,12 +3308,12 @@
 "route_b": 0.005
 },
 "raycrafter|from_raycrafter/cousa_with_achromat_scan_engine|MTF (all wavelengths), every field": {
-"delta": 0.002659406251254867,
+"delta": 0.003488550878873453,
 "result": "match",
 "route_b": 0.005
 },
 "raycrafter|from_raycrafter/cousa_with_achromat_scan_engine|MTF (one wavelength), every field": {
-"delta": 0.002659406251254867,
+"delta": 0.003488550878873453,
 "result": "match",
 "route_b": 0.005
 },
@@ -3333,7 +3333,7 @@
 "route_b": 1.0
 },
 "raycrafter|from_raycrafter/cousa_with_achromat_scan_engine|RMS wavefront, fields with rays stopped, against Zemax's Wavefront Map": {
-"delta": 0.00478401224310776,
+"delta": 0.0031922442144000085,
 "result": "partial",
 "route_b": 0.001
 },
@@ -3353,8 +3353,8 @@
 "route_b": 1e-08
 },
 "raycrafter|from_raycrafter/cousa_with_achromat_scan_engine|Rays stopped by apertures and mirrors": {
-"delta": 5.740181268882175,
-"result": "fail",
+"delta": 0.0,
+"result": "match",
 "route_b": 0.0
 },
 "raycrafter|from_raycrafter/cousa_with_achromat_scan_engine|Refractive index of each glass": {
@@ -3556,6 +3556,11 @@
 "delta": 4.1466829969749597e-14,
 "result": "match",
 "route_b": 1e-06
+},
+"raycrafter|from_raycrafter/cut_cone_object_point|Rays stopped by apertures and mirrors": {
+"delta": 0.0,
+"result": "match",
+"route_b": 0.0
 },
 "raycrafter|from_raycrafter/cut_cone_object_point|Refractive index of each glass": {
 "delta": 0.0,
