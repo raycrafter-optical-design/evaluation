@@ -241,15 +241,20 @@ def widen(probe: Probe, settings: dict[str, Any], name: str = "") -> dict[str, f
     return {"pupil_radius_mm": radius_mm, "largest_field_deg": largest_deg}
 
 
-def check_domain(probe: Probe, domain: dict[str, float], wave: int = 1) -> None:
+def check_domain(probe: Probe, domain: dict[str, float], wave: int = 1, waves: int = 1) -> None:
     """Check that Zemax launches rays where the widened domain says: the pupil's edge at the
     stop's radius, and the largest field at its angle. A fit that finds the rays elsewhere
     (``fit_blackbox.fit_wavelength``) has been made from the wrong samples, so stop first.
 
+    The four check rays are first traced at every wavelength (1 to ``waves``): a ray Zemax
+    does not trace comes back as zeros, so its error and vignetting codes are reported, with the
+    wavelengths at which it fails, instead of being read as a position.
+
     Raises
     ------
     RuntimeError
-        If a ray is more than ``CHECK_TOLERANCE_MM`` (or in direction, the same number) away.
+        If Zemax does not trace a check ray, or a ray is more than ``CHECK_TOLERANCE_MM`` (or in
+        direction, the same number) away.
     """
     rays = [
         (0.0, 0.0, 1.0, 0.0),
@@ -257,6 +262,19 @@ def check_domain(probe: Probe, domain: dict[str, float], wave: int = 1) -> None:
         (0.0, 1.0, 0.0, 0.0),
         (0.0, -1.0, 0.0, 0.0),
     ]
+    failures = []
+    for number in range(1, max(waves, wave) + 1):
+        for ray, result in zip(rays, probe.trace(rays, STOP_SURFACE, number), strict=True):
+            if result.get("error") or result.get("vignette") or not result.get("n"):
+                failures.append(
+                    f"wavelength {number}, (hx, hy, px, py) = {ray}: error code "
+                    f"{result.get('error')}, vignette code {result.get('vignette')}"
+                )
+    if failures:
+        raise RuntimeError(
+            f"after widening to {domain}, Zemax does not trace these rays to the stop "
+            f"(surface {STOP_SURFACE}): " + "; ".join(failures)
+        )
     traced = probe.trace(rays, STOP_SURFACE, wave)
     radius, tangent = domain["pupil_radius_mm"], math.tan(math.radians(domain["largest_field_deg"]))
     wanted = [
@@ -393,7 +411,7 @@ def sample_system(
     reference_rows, reference_arrays = reference(probe, settings, wavelengths_um, box + 2)
     info["reference"] = reference_rows
     info["domain"] = widen(probe, settings, name_of_lens)
-    check_domain(probe, info["domain"])
+    check_domain(probe, info["domain"], waves=len(wavelengths_um))
 
     generator = np.random.default_rng(RANDOM_SEED)
     arrays: dict[str, np.ndarray] = dict(reference_arrays)
