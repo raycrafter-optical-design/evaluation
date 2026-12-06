@@ -41,6 +41,7 @@ from typing import Any
 # This is run as a script, so the repository is not installed.
 sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
 
+from evaluation_tools.from_zemax import zemax_replaced_glass  # noqa: E402
 from evaluation_tools.from_zemax.zemax_archive import (  # noqa: E402
     black_box_folder,
     black_boxes_for_zemax,
@@ -138,8 +139,22 @@ class Probe:
 
 def load_system(probe: Probe, folder: Path) -> str:
     """Load the restored lens file; return its name."""
-    source = lens_file_in(folder)
+    return load_lens_file(probe, lens_file_in(folder))
+
+
+def load_lens_file(probe: Probe, source: Path) -> str:
+    """Load a lens file and return its name (not None, which ``Probe.attempt`` reads as a
+    failure). ZOSPy's ``load`` returns nothing and does not say if Zemax refused the file, so a
+    system with no surfaces is taken as a failed load, as ``make_zemax_reference`` does.
+
+    Raises
+    ------
+    RuntimeError
+        If Zemax did not load it.
+    """
     probe.oss.load(source)
+    if probe.oss.LDE.NumberOfSurfaces < 3:
+        raise RuntimeError(f"Zemax did not load {source}: it has no surfaces")
     return source.name
 
 
@@ -342,8 +357,18 @@ def probe_design(zos: Any, oss: Any, design_dir: Path, output: Path) -> int:
         def run() -> None:
             with opened_lens_file(zos, oss, design_dir, settings) as (source, record):
                 probe.found["vendor files"] = record
-                if probe.attempt("load", lambda: probe.oss.load(source)) is not None:
-                    probe_loaded(probe, scratch)
+                if probe.attempt("load", lambda: load_lens_file(probe, source)) is None:
+                    return
+                if zemax_replaced_glass.SETTING in settings:  # as make_zemax_reference runs it
+                    plan = settings[zemax_replaced_glass.SETTING]
+                    replaced = probe.attempt(
+                        "replaced glass",
+                        lambda: zemax_replaced_glass.replace_glass(zos, probe.oss, plan),
+                    )
+                    if replaced is None:  # not the system Zemax's reference is made of
+                        return
+                    probe.found["replaced glass"] = replaced
+                probe_loaded(probe, scratch)
 
         try:
             run()

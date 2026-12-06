@@ -54,6 +54,7 @@ from probe_blackbox import (  # noqa: E402
     OPERANDS,
     Probe,
     box_surface,
+    load_lens_file,
     load_system,
     read_settings,
     read_surfaces,
@@ -64,6 +65,7 @@ from evaluation_tools.blackbox.pupil import (  # noqa: E402
     STOP_SURFACE,
     entrance_pupil_radius_mm,
 )
+from evaluation_tools.from_zemax import zemax_replaced_glass  # noqa: E402
 from evaluation_tools.from_zemax.zemax_archive import (  # noqa: E402
     black_box_folder,
     black_boxes_for_zemax,
@@ -458,7 +460,12 @@ def sample_design(zos: Any, oss: Any, design_dir: Path, output: Path, over_range
         information["archive"] = Path(settings.get("zar") or settings["zmx"]).name
         with opened_lens_file(zos, oss, design_dir, settings) as (source, record):
             information["vendor_files"] = record
-            probe.oss.load(source)
+            load_lens_file(probe, source)
+            if zemax_replaced_glass.SETTING in settings:  # as make_zemax_reference runs it
+                plan = settings[zemax_replaced_glass.SETTING]
+                information["replaced_glass"] = zemax_replaced_glass.replace_glass(
+                    zos, probe.oss, plan
+                )
             information.update(sample_system(probe, destination, design_dir.name, over_range))
         worked = True
     except (Exception, SystemExit):  # noqa: BLE001  (OpticStudio raises .NET exceptions of many kinds)

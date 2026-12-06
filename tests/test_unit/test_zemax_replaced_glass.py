@@ -78,6 +78,17 @@ def test_a_value_zemax_did_not_take_stops_the_run():
         replaced.replace_glass(zos, oss, PLAN)
 
 
+def test_a_solve_zemax_refuses_stops_the_run_naming_the_surface():
+    zos, oss = stand_in(["", "BK7", "SEAWATER", "SEAWATER"])
+
+    def refuse(_kind: str) -> None:
+        raise ValueError("cell is read-only")  # as a .NET exception would arrive
+
+    oss.rows[3].MaterialCell.CreateSolveType = refuse
+    with pytest.raises(RuntimeError, match="refused the model glass on surface 3"):
+        replaced.replace_glass(zos, oss, PLAN)
+
+
 def test_a_plan_that_is_not_clear_is_refused():
     replaced.check_plan(PLAN)
     for bad in (

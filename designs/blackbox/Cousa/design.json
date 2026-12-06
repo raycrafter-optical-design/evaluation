@@ -11,7 +11,14 @@
  "publication": "https://doi.org/10.1038/s41592-023-02098-1",
  "image_beyond_box_air_gap": true,
  "raycrafter": "built from parts in RayCrafter and compared with our Zemax run",
- "lede": "Pacific Optica's Cousa, an open-source 10x air objective for two-photon microscopy (EFL 20 mm, NA 0.5, working distance 20 mm, 910 to 930 nm), as the vendor's Zemax black box. Only Zemax can trace it, so the other tools use a surrogate fitted to rays through the box. The file's 0.35 mm of SEAWATER behind the coverslip is replaced by RayCrafter's water. No Zemax run yet.<!--more-->Sources: <a href=\"https://pacificoptica.com/cousa/\">the vendor's page</a> and the design paper in Nature Methods (<code>vendor_specs</code> in <code>design.json</code> has the specifications). The file's stop is the back aperture, with Float By Stop Size; the box is in air, so RayCrafter's rule that a black box needs air on both sides (raycrafter #270) does not apply. Three wavelengths are in use (0.91, 0.92 and 0.93 um); the others the file stores are not. SEAWATER stands for the tissue behind the coverslip, not an immersion medium, so Rob decided to use the one water RayCrafter has. Zemax's model glass is fitted to it at the file's wavelengths and set by the run itself (<code>replaced_glass</code> in <code>zemax_analyses.json</code>).",
+ "raycrafter_coverslip": {
+  "zemax_surface": 4,
+  "thickness_mm": 0.17,
+  "zemax_glass": "BK7",
+  "raycrafter_window": "N-BK7",
+  "reason": "Rob's decision (2026-12-06): the coverslip stays BK7 in Zemax as authored; RayCrafter has no old BK7, so its bench builds the coverslip as an N-BK7 window. The two glasses' indices differ by about 1e-4 over the 0.17 mm."
+ },
+ "lede": "Pacific Optica's Cousa, an open-source 10x air objective for two-photon microscopy (EFL 20 mm, NA 0.5, working distance 20 mm, 910 to 930 nm), as the vendor's Zemax black box. Only Zemax can trace it, so the other tools use a surrogate fitted to rays through the box. The file's 0.35 mm of SEAWATER behind the coverslip is replaced by RayCrafter's water. No Zemax run yet.<!--more-->Sources: <a href=\"https://pacificoptica.com/cousa/\">the vendor's page</a> and the design paper in Nature Methods (<code>vendor_specs</code> in <code>design.json</code> has the specifications). The file's stop is the back aperture, with Float By Stop Size; the box is in air, so RayCrafter's rule that a black box needs air on both sides (raycrafter #270) does not apply. Three wavelengths are in use (0.91, 0.92 and 0.93 um); the others the file stores are not. SEAWATER stands for the tissue behind the coverslip, not an immersion medium, so Rob decided to use the one water RayCrafter has. Zemax's model glass is fitted to it at the file's wavelengths and set by the run itself (<code>replaced_glass</code> in <code>zemax_analyses.json</code>). The 0.17 mm BK7 coverslip stays BK7 in Zemax, as authored; RayCrafter, which has no old BK7, builds it as an N-BK7 window (their indices differ by about 1e-4; Rob's decision, <code>raycrafter_coverslip</code> in <code>design.json</code>).",
  "not_working": [
   {
    "what": "Optiland: the vendor's file as authored.",

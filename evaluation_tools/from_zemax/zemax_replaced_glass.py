@@ -85,10 +85,17 @@ def replace_glass(zos: Any, oss: Any, plan: dict[str, Any]) -> list[int]:
             )
     for number in plan["surfaces"]:
         cell = lde.GetSurfaceAt(number).MaterialCell
-        solve = cell.CreateSolveType(zos.ZOSAPI.Editors.SolveType.MaterialModel)
-        model = solve._S_MaterialModel  # noqa: SLF001 (Zemax's name for the solve's data)
-        model.IndexNd, model.AbbeVd, model.dPgF = plan["nd"], plan["vd"], plan["dpgf"]
-        cell.SetSolveData(solve)
+        # The ZOS-API's way (ZOSPy's ``solvers.material_model`` too); a .NET error is re-raised
+        # naming the surface (e.g. if Zemax will not take a solve on the image surface's glass)
+        try:
+            solve = cell.CreateSolveType(zos.ZOSAPI.Editors.SolveType.MaterialModel)
+            model = solve._S_MaterialModel  # noqa: SLF001 (Zemax's name for the solve's data)
+            model.IndexNd, model.AbbeVd, model.dPgF = plan["nd"], plan["vd"], plan["dpgf"]
+            cell.SetSolveData(solve)
+        except Exception as error:  # noqa: BLE001 (OpticStudio raises .NET exceptions)
+            raise RuntimeError(
+                f"{SETTING}: Zemax refused the model glass on surface {number}: {error}"
+            ) from error
     oss.update_status()
 
     problems = []

@@ -107,7 +107,9 @@ about 26.5 mm, 20 x the water's 1.327, if Zemax gives it in image space), entran
 (`surfaces.csv`, surfaces 3 to 4). `run.json` should have no failed step and one warning, the
 glass replacement (SEAWATER by water, with the values read back); a second, saying Zemax counts
 other wavelengths than 0.91, 0.92 and 0.93 um, is a result: keep it.
-`glass_indices.csv` should give the replaced glass 1.3267 at 0.92 um.
+`glass_indices.csv` should give the replaced glass 1.3267 at 0.92 um. If step 2 stops at once
+with "Zemax refused the model glass on surface 7" (the image surface also holds SEAWATER in the
+file), nothing was analysed: send that message.
 Step 5 first checks every wavelength (0.80 to 1.30 um) with a few rays and stops with the
 wavelength named if the box refuses one; send that message. Fitting (`fit_blackbox.py`) and the
 comparison need no Zemax.

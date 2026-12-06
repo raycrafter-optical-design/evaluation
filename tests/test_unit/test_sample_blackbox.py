@@ -117,3 +117,42 @@ def test_a_domain_zemax_does_not_launch_stops_the_sampling():
     sampling.check_domain(SimpleNamespace(trace=trace), domain)
     with pytest.raises(RuntimeError, match="launches x"):
         sampling.check_domain(SimpleNamespace(trace=lambda *a: trace(*a, radius=10.0)), domain)
+
+
+# ---------------------------------------------- probing a design (review round 14)
+
+
+def test_probing_a_design_loads_replaces_the_glass_and_probes(monkeypatch, tmp_path):
+    """ZOSPy's ``load`` returns None, which ``Probe.attempt`` reads as a failure: the design's
+    probe then probed nothing and reported no failed step."""
+    import contextlib
+
+    import probe_blackbox as probing
+
+    calls = []
+    lde = SimpleNamespace(NumberOfSurfaces=8)
+    oss = SimpleNamespace(LDE=lde, load=lambda path: calls.append(("load", path)))
+    settings = {"zmx": "vendor/Lens.zmx", "replaced_glass": {"surfaces": [5]}}
+
+    @contextlib.contextmanager
+    def opened(_zos, _oss, _design_dir, _settings):
+        yield tmp_path / "Lens.zmx", {"loose_files": {}}
+
+    monkeypatch.setattr(probing, "load_settings", lambda _design_dir: settings)
+    monkeypatch.setattr(probing, "opened_lens_file", opened)
+    monkeypatch.setattr(
+        probing.zemax_replaced_glass, "replace_glass", lambda _zos, _oss, plan: plan["surfaces"]
+    )
+    monkeypatch.setattr(probing, "probe_loaded", lambda probe, _scratch: calls.append("probed"))
+    failures = probing.probe_design(SimpleNamespace(), oss, tmp_path / "Lens", tmp_path / "out")
+    assert failures == 0
+    assert calls == [("load", tmp_path / "Lens.zmx"), "probed"]
+
+
+def test_a_lens_file_zemax_did_not_load_is_a_failure():
+    import probe_blackbox as probing
+
+    probe = probing.Probe(None, SimpleNamespace(LDE=SimpleNamespace(NumberOfSurfaces=1)))
+    probe.oss.load = lambda _path: None
+    assert probe.attempt("load", lambda: probing.load_lens_file(probe, Path("x.zmx"))) is None
+    assert "did not load" in probe.failed["load"]

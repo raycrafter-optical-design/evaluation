@@ -100,6 +100,8 @@
   "0.35": "the vendor's specification or the file's own data (pacificoptica.com/cousa; Cousa_BlackBox.zmx), written before any Zemax run; once the run's files hold a number, remove it here (the test says which)",
   "0.91": "the vendor's specification or the file's own data (pacificoptica.com/cousa; Cousa_BlackBox.zmx), written before any Zemax run; once the run's files hold a number, remove it here (the test says which)",
   "0.92": "the vendor's specification or the file's own data (pacificoptica.com/cousa; Cousa_BlackBox.zmx), written before any Zemax run; once the run's files hold a number, remove it here (the test says which)",
-  "0.93": "the vendor's specification or the file's own data (pacificoptica.com/cousa; Cousa_BlackBox.zmx), written before any Zemax run; once the run's files hold a number, remove it here (the test says which)"
+  "0.93": "the vendor's specification or the file's own data (pacificoptica.com/cousa; Cousa_BlackBox.zmx), written before any Zemax run; once the run's files hold a number, remove it here (the test says which)",
+  "0.17": "the vendor's specification or the file's own data (pacificoptica.com/cousa; Cousa_BlackBox.zmx), written before any Zemax run; once the run's files hold a number, remove it here (the test says which)",
+  "1e-4": "BK7 against N-BK7 at the coverslip, the size of the difference behind Rob's decision (raycrafter_coverslip in design.json), not a result"
  }
 }
