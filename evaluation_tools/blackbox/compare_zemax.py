@@ -138,7 +138,7 @@ def fit_checks(surrogate: surrogate_file.Surrogate) -> dict[str, Any]:
 
     ``worst_held_out_rays`` is, over the wavelengths, the largest error on test rays held out of
     the fit: ``sampled`` (the whole domain) and ``lens_file`` (the beam and fields of the vendor's
-    file), as ``image_max_mm`` and ``path_max_waves``. ``interpolation_leave_one_out`` and
+    file), as ``image_max_mm`` and ``path_max_waves``. ``transfer_order``, ``interpolation_leave_one_out`` and
     ``zemax_reference_rays`` are as ``fit_blackbox.py`` wrote them, where it did.
     """
     worst: dict[str, dict[str, float]] = {}
@@ -149,7 +149,7 @@ def fit_checks(surrogate: surrogate_file.Surrogate) -> dict[str, Any]:
                     found = worst.setdefault(part, {})
                     found[name] = max(found.get(name, 0.0), float(errors[name]))
     checks: dict[str, Any] = {"worst_held_out_rays": worst}
-    for name in ("interpolation_leave_one_out", "zemax_reference_rays"):
+    for name in ("transfer_order", "interpolation_leave_one_out", "zemax_reference_rays"):
         if name in surrogate.source:
             checks[name] = surrogate.source[name]
     return checks

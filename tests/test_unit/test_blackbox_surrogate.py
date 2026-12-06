@@ -6,6 +6,7 @@ import pytest
 from evaluation_tools.blackbox import surrogate_file
 from evaluation_tools.blackbox.fit_blackbox import (
     box_length_mm,
+    choose_order,
     largest,
     launched,
     reference_check,
@@ -237,3 +238,26 @@ def test_the_fit_checks_give_the_worst_error_over_the_wavelengths():
     }
     assert checks["zemax_reference_rays"] == {"image_max_mm": 2e-6}
     assert "interpolation_leave_one_out" not in checks
+
+
+def test_the_lowest_order_that_meets_the_path_target_is_chosen(monkeypatch):
+    from types import SimpleNamespace
+
+    from evaluation_tools.blackbox import fit_blackbox
+
+    errors_by_order = {7: 4e-3, 9: 8e-4, 11: 5e-5}
+    tried = []
+
+    def fake_fit(data, number, um, invariants, info, order):
+        tried.append(order)
+        return SimpleNamespace(fit_error={"lens_file": {"path_max_waves": errors_by_order[order]}})
+
+    monkeypatch.setattr(fit_blackbox, "fit_wavelength", fake_fit)
+    info = {"wavelengths": [{"number": 1, "um": 0.8}, {"number": 2, "um": 0.9}]}
+
+    _, choice = choose_order(None, None, info, orders=(7, 9, 11), target_waves=1e-3)
+
+    assert choice["order"] == 9 and tried == [7, 7, 9, 9]  # no order above the first to pass
+    assert choice["path_max_waves_by_order"] == {"7": 4e-3, "9": 8e-4}
+    with pytest.raises(ValueError, match="no order up to 7"):
+        choose_order(None, None, info, orders=(7,), target_waves=1e-3)

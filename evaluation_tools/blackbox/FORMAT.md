@@ -48,7 +48,7 @@ a wavelength of the file's own, its entry is used unchanged.
 | `format`, `version` | `blackbox-ray-transfer`, `1` |
 | `name` | The lens |
 | `provenance` | `vendor-bbl-derived` for a surrogate of a vendor's black box |
-| `source` | Archive sampled, OpticStudio version, sampled domain (degrees, mm); where measured, `interpolation_leave_one_out` and `zemax_reference_rays` (worst errors) |
+| `source` | Archive sampled, OpticStudio version, sampled domain (degrees, mm); where measured, `transfer_order` (the polynomial order chosen by `fit_blackbox.choose_order`, the target and the worst path error of each order tried), `interpolation_leave_one_out` and `zemax_reference_rays` (worst errors) |
 | `domain` | `radius_mm`, `sine` |
 | `geometry` | `lens_front_z_mm`, `output_plane_z_mm`, `image_z_mm` (the sampled file's image; where glass follows the air gap behind the output plane, as in Cousa's file, the end of that gap) |
 | `wavelengths[].um` | One entry per sampled wavelength |
