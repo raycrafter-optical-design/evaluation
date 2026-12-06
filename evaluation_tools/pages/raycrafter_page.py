@@ -351,10 +351,7 @@ def zemax_source_html(design_dir: Path, zmx_name: str) -> str:
     name = f"<code>{html.escape(zmx_name)}</code>"
     text = black_box_splice.read_zmx_text(design_dir / zmx_name)
     if black_box_splice.has_placeholder(text):
-        return (
-            f"{name} as exported, with the vendor's black box put in place of its placeholder "
-            "(<code>black_box_splice.py</code>; the vendor's files are not published)"
-        )
+        return f"{name} as exported, with the vendor's black box put in place of its placeholder"
     return f"{name} exactly as exported"
 
 

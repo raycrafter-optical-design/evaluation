@@ -95,18 +95,10 @@
   "25.4": "the lenses' clear radius, set in zemax_analyses.json (inserted_surfaces), not an analysis result"
  },
  "cousa_with_achromat_scan_engine": {
-  "5": "the beam diameter in mm, a design parameter (Rob's bench)",
-  "20": "the diameter in mm of the beam after the scan engine, a design parameter",
-  "10": "the vendor back aperture's radius in mm, from the vendor's file (surface data)",
-  "7.5": "the scan angle in degrees, a design parameter",
-  "20.4": "mm from the box to the bench's image plane, read from the bench (a layout number, not an analysis result)"
- },
- "cousa_with_paraxial_scan_engine": {
-  "50": "focal length in mm of the second paraxial lens, a design parameter",
-  "100": "focal length in mm of the first paraxial lens, a design parameter",
-  "5": "the beam diameter in mm, a design parameter (Rob's bench)",
-  "10": "the diameter in mm of the beam after the scan engine, and the vendor back aperture's radius in mm (surface data)",
-  "7.5": "the scan angle in degrees, a design parameter",
-  "20.4": "mm from the box to the bench's image plane, read from the bench (a layout number, not an analysis result)"
+  "10.08": "a RayCrafter probe at the pinned commit, not stored in the analysis files (footprint_diagram of the Cousa's front and the surrogate's clipping; see raycrafter #294)",
+  "10.11": "the farthest ray at the vendor's stop in Zemax's run, mm (as_exported/surfaces.csv, surface 11), not in the comparison file",
+  "9.88": "the beam's radius on the axis at the vendor's stop in Zemax's run, mm (as_exported/surfaces.csv), not in the comparison file",
+  "10.41": "a RayCrafter probe at the pinned commit, not stored in the analysis files (footprint_diagram of the Cousa's front and the surrogate's clipping; see raycrafter #294)",
+  "10.48": "a RayCrafter probe at the pinned commit, not stored in the analysis files (footprint_diagram of the Cousa's front and the surrogate's clipping; see raycrafter #294)"
  }
 }
