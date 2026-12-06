@@ -1,8 +1,8 @@
 {
  "versions": {
   "optiland": "0.6.3",
-  "raycrafter": "0.0.11.dev18+g45a61051e",
-  "raycrafter_commit": "45a61051ee65ae5bcc6197dbc3d75981122696af"
+  "raycrafter": "0.0.11.dev41+g151f7fa43",
+  "raycrafter_commit": "151f7fa43ee163d6df149b28feafb6e4a7f678ef"
  },
  "raycrafter_branch": "dev (not the release on PyPI)",
  "surrogate": {
@@ -301,7 +301,7 @@
     0.8673891493331193
    ]
   },
-  "chief_ray_height_worst_difference_mm": 0.001914662228908126,
+  "chief_ray_height_worst_difference_mm": 1.807177267831861e-07,
   "chief_ray_left_out_fields": [],
   "chief_ray_one_program_blocks_fields": [],
   "other_wavelengths": [

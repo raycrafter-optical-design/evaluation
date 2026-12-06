@@ -1,8 +1,8 @@
 {
  "versions": {
   "optiland": "0.6.3",
-  "raycrafter": "0.0.10",
-  "raycrafter_commit": "4dc1c22b46b53d6b8ba1788aa80cda8f58843cff",
+  "raycrafter": "0.0.11.dev41+g151f7fa43",
+  "raycrafter_commit": "151f7fa43ee163d6df149b28feafb6e4a7f678ef",
   "zospy": "2.2.0",
   "opticstudio": "24.1.3"
  },

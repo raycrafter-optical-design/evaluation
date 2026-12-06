@@ -34,7 +34,7 @@
   <p class="lede">An F/1.5 photographic prime to 23 degrees with its stop in air and Zemax's ray aiming off (raycrafter #204). RayCrafter agrees: chief rays to 0.03 µm, RMS spot against field to 1.6 %, RMS wavefront to 0.006 waves (Partial). Optiland's rays at the image are up to 0.155 mm from Zemax's and its RMS spot up to 83 % off.</p><details class="more"><summary>More detail</summary>An F/1.5 photographic prime to 23 degrees with its stop in air in the middle and Zemax's ray aiming off, compared with our own Zemax run as written and with real ray aiming (<a href="https://github.com/raycrafter-optical-design/raycrafter/issues/204">raycrafter #204</a>). Its glasses are Hikari, Hoya, CDGM and Sumita as well as Schott, but the file lists only the Schott catalogue, so Zemax was told to load the others; every index then matches Optiland's to 1e-5. RayCrafter now aims at the file's entrance pupil, as Zemax does with aiming off, and its chief rays and ray fan agree to 0.03 µm, its RMS spot against field to 1.6 % (41.3 µm in both at 23 degrees; it was half of Zemax's off axis before) and its focal length and f-number to 0.0004 % (Partial). Its RMS wavefront against field is within 0.006 waves of Zemax's (Partial: over the 0.001 match limit, within 1 % of Zemax's value; it failed at 0.026 waves before raycrafter #218 took the exit pupil of its pivoted beams where Zemax has it, <a href="https://github.com/raycrafter-optical-design/raycrafter/issues/218">raycrafter #218</a>). Optiland's first order matches too, but its rays at the image are up to 0.155 mm from Zemax's and its RMS spot up to 83 % off.</details>
   <div class="meta">
     <span>optiland <b>0.6.3</b></span>
-    <span>RayCrafter dev <a href="https://github.com/raycrafter-optical-design/raycrafter/commit/0f7bef6db7c6331134cc0dbcfaa8445361956daa">0f7bef6d</a></span>
+    <span>RayCrafter dev <a href="https://github.com/raycrafter-optical-design/raycrafter/commit/151f7fa43ee163d6df149b28feafb6e4a7f678ef">151f7fa4</a></span>
     <span>λ <b>0.486133, 0.587562, 0.656273 µm</b></span>
     <span>Zemax <b>OpticStudio (not yet run)</b> (file)</span>
     <span>EPD <b>1.5 mm</b></span>
@@ -109,7 +109,7 @@
 <section id="verdict-raycrafter">
   <h2>RayCrafter against Zemax</h2>
   <div class="callout warn"><strong class="h">This is RayCrafter's development branch</strong>
-  <p>Commit <a href="https://github.com/raycrafter-optical-design/raycrafter/commit/0f7bef6db7c6331134cc0dbcfaa8445361956daa">0f7bef6d</a> of <code>dev</code>, not the release on PyPI.</p></div>
+  <p>Commit <a href="https://github.com/raycrafter-optical-design/raycrafter/commit/151f7fa43ee163d6df149b28feafb6e4a7f678ef">151f7fa4</a> of <code>dev</code>, not the release on PyPI.</p></div>
 
   <p>The rows below are on a system with a flat image.</p>
   <div class="tally"><div><b style="color:var(--ok)">1</b><span>matching</span></div><div><b style="color:var(--warn)">5</b><span>partial</span></div><div><b style="color:var(--bad)">0</b><span>failing</span></div></div>
@@ -121,7 +121,7 @@
     <tr><td><a class="row-link" href="#verdict-raycrafter">Chief ray at the image, every field</a><span class="src">Fields where both programs block the chief ray are left out</span></td><td class="num">2.61e−05 mm</td><td class="num">1e−06 / 0.001 mm</td><td><span class="chip warn">Partial</span></td></tr>
     <tr><td><a class="row-link" href="#verdict-raycrafter">Ray fan (tangential), every field</a><span class="src">Fields where no ray gets through are left out</span></td><td class="num">3.15e−05 mm</td><td class="num">1e−06 / 0.001 mm</td><td><span class="chip warn">Partial</span></td></tr>
     <tr><td><a class="row-link" href="#fig-rms_vs_field">RMS spot against field</a></td><td class="num">1.617 %</td><td class="num">0.1 / 2 %</td><td><span class="chip warn">Partial</span></td></tr>
-    <tr><td><a class="row-link" href="#fig-wavefront_vs_field">RMS wavefront against field</a></td><td class="num">0.005898 waves</td><td class="num">0.001 / 0.01 waves, or 1 % of Zemax&#x27;s if larger, to fail</td><td><span class="chip warn">Partial</span></td></tr>
+    <tr><td><a class="row-link" href="#fig-wavefront_vs_field">RMS wavefront against field</a></td><td class="num">0.00174 waves</td><td class="num">0.001 / 0.01 waves, or 1 % of Zemax&#x27;s if larger, to fail</td><td><span class="chip warn">Partial</span></td></tr>
   </tbody></table></div>
   <details class="drilldown"><summary>All 6 rows, matches included</summary>
   <div class="scroll"><table>
@@ -132,7 +132,7 @@
     <tr><td><a class="row-link" href="#verdict-raycrafter">Ray fan (tangential), every field</a><span class="src">Fields where no ray gets through are left out</span></td><td class="num">3.15e−05 mm</td><td class="num">1e−06 / 0.001 mm</td><td><span class="chip warn">Partial</span></td></tr>
     <tr><td><a class="row-link" href="#verdict-raycrafter">Ray fan: pupil points with a ray in one program only, every field</a><span class="src">Light that one program lets through and the other stops: vignetting that differs. Zemax draws a tangential fan point only if the ray one step lower in the pupil also gets through, so its window really starts one to two steps below its first point and ends up to one step above its last; a point where the edge may be is undecided and not counted (<a href="https://github.com/raycrafter-optical-design/raycrafter/issues/258">raycrafter #258</a>); the sagittal fan is not compared (no vignetted sagittal reference to show Zemax does the same)</span></td><td class="num">0 %</td><td class="num">0 / 1 %</td><td><span class="chip ok">Match</span></td></tr>
     <tr><td><a class="row-link" href="#fig-rms_vs_field">RMS spot against field</a></td><td class="num">1.617 %</td><td class="num">0.1 / 2 %</td><td><span class="chip warn">Partial</span></td></tr>
-    <tr><td><a class="row-link" href="#fig-wavefront_vs_field">RMS wavefront against field</a></td><td class="num">0.005898 waves</td><td class="num">0.001 / 0.01 waves, or 1 % of Zemax&#x27;s if larger, to fail</td><td><span class="chip warn">Partial</span></td></tr>
+    <tr><td><a class="row-link" href="#fig-wavefront_vs_field">RMS wavefront against field</a></td><td class="num">0.00174 waves</td><td class="num">0.001 / 0.01 waves, or 1 % of Zemax&#x27;s if larger, to fail</td><td><span class="chip warn">Partial</span></td></tr>
   </tbody></table></div>
   </details>
 

@@ -19,6 +19,9 @@
   "0.087": "Zernike 11 of the afocal wavefront in Optiland's analysis, a number of the template's explanation",
   "14.98": "the ray fan's old error, quoted as history of the fix (raycrafter #212)"
  },
+ "scan_and_tube_lens_20240508": {
+  "45": "the 45 degree fold mirror, a design parameter"
+ },
  "twinkle_collection": {
   "22.2": "OpticStudio's version of the authors' older check, a name",
   "45": "the 45 degree fold mirror, a design parameter",
