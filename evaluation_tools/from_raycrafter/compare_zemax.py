@@ -59,6 +59,7 @@ from evaluation_tools.from_raycrafter.overlays import per_mm, widen_to_include
 from evaluation_tools.from_raycrafter.spot_convergence import (
     fine_rms_spot,
     ray_fan_at_pupil_points,
+    rms_spot_at_offsets,
     rms_spot_at_pupil_points,
 )
 from evaluation_tools.from_raycrafter.strehl_evidence import (
@@ -834,7 +835,8 @@ class Comparison:
         order = np.argsort(self.parity * focus)  # along the light
         focus, values = (self.parity * focus)[order], values[order]
         inside = (focus >= ours.offsets[0]) & (focus <= ours.offsets[-1])
-        mine = np.interp(focus[inside], ours.offsets, ours.rms_current)
+        # RayCrafter's own curve at Zemax's offsets, not interpolated (evaluation #141)
+        mine = rms_spot_at_offsets(self.bench, index, focus[inside])
         return {
             "offset_mm": focus[inside].tolist(),
             "zemax_mm": (values[inside] / 1000).tolist(),
