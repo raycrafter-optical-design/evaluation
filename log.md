@@ -546,3 +546,7 @@ Clipping by a later part tests where the surrogate puts the rays leaving the box
 ## 2026-12-06: Download buttons on every design page (#154)
 **Decision:** each design page has buttons for its `.raycrafter` bench and the `.zmx` Zemax was run on (the exported one for designs made in RayCrafter, the source file for designs made in Zemax; a black box only the bench), with file name and size, in the header. GitHub Pages serves the repository root, so the committed files are already published and the buttons link to them; nothing else is published and vendor files never are. A black box's bench is built in code, so `raycrafter_comparison.py` now saves it as `<lens>.raycrafter`. A hidden `open-in-raycrafter` container with the file's repo path is left for the "Open in RayCrafter" button (raycrafter #292).
 **Why:** people want to open a design in RayCrafter or Zemax without cloning the repository.
+
+## 2026-12-06: FORMAT.md: the surrogate's GDD (raycrafter #289)
+**Decision:** FORMAT.md says that a ray's GDD follows from `E` against wavelength, and gives the formula and the on-axis values at 920 nm; the files do not change.
+**Why:** RayCrafter now uses it, and the formula holds for any phase path, so the file already carries what it needs.

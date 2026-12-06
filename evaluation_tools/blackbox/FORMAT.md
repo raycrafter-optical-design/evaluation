@@ -41,6 +41,18 @@ beyond. Each `transfer` coefficient is the least-squares sum, over all the file'
 `um**p` for `p` in -8, -6, -4, -2, 0, 2, 4, 6. The clipping is that of the nearest wavelength. At
 a wavelength of the file's own, its entry is used unchanged.
 
+## Derived quantities
+
+The optical path `E` is the phase path `P` of a ray, so the group delay dispersion the lens adds to
+a ray (the one that enters at `r, d`) follows from how `E` changes with wavelength:
+`GDD = wavelength^3 / (2 pi c^2) * d2P/dwavelength^2`, the same formula as for `n L` in glass (c in
+um/fs, wavelength and `P` in um, GDD in fs^2). The second derivative is that of the least-squares
+sum of powers above, taken exactly, so it needs a file with at least 12 wavelengths and holds only
+between the first and last. RayCrafter does this (raycrafter #289); on axis at 920 nm it gives
+Cousa 4908 fs^2, LSM04-BB 960, LSM54-850 3049 and SL50-2P2 1646. Nothing about transmission is in the
+file: the box's glass and coatings are not known, and Zemax's own loss in it is being probed
+(`probe_blackbox.py --transmission`).
+
 ## Fields
 
 | Field | Meaning |
