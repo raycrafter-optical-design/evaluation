@@ -25,6 +25,38 @@ Each thing is written once, so that nothing can drift between this repository an
   the text, but never post it. In our own repos (RayCrafter and this `evaluation` repo), agents may
   file, comment on, edit and close issues and comment on PRs themselves, after searching for an
   existing one, and give the human the link.
+- **Filing workflow for Optiland (and other outside projects).** The agent prepares everything;
+  the human coder reviews, edits and sends it. In order:
+  1. **Search upstream first, and again just before handing over.** Open and closed issues and
+     PRs, with the search terms in part 2 of the evaluation issue, and check that `main` has not
+     moved (fetch it). Someone may have filed or fixed it since the report was written. If so,
+     stop and say what was found. Never skip the search because it is blocked (see below).
+  2. **Draft the issue text** in the upstream project's own template (read
+     `.github/ISSUE_TEMPLATE/` on its `main`): short, with a stand-alone repro, for the human
+     to copy, paste and lightly edit. Leave its checklist boxes for the human.
+  3. **For a PR, create it in our fork** (`raycrafter-optical-design/<project>`): a branch off
+     the project's current `main` with the diff and test, one commit that names the issue
+     (`Fixes #N`, once the human has sent the issue and given its number), the test run on the
+     branch, and ruff clean. Push the branch to our fork only. Open nothing upstream. Tell the
+     human the compare link, and give the PR body as a file, written to the project's
+     `PULL_REQUEST_TEMPLATE.md`.
+  4. **Tick the PR's checklist boxes yourself, but only for what you did and ran.** The human
+     is not sure what was done, so for each box say what was checked and how (which backends,
+     which tests, whether docs were looked at). Leave a box unticked, with the reason, if it
+     was not done. Do the missing checks before ticking rather than ticking on trust. Tick the
+     AI-assistance box with the tool name.
+  5. **The human edits and sends** the issue and the PR, then gives you their numbers. Then add
+     both links to the evaluation issue (a comment), and to `upstream/optiland_issues_found.md`
+     and the evaluation website's page for the problem, so that it shows as filed.
+  **If an upstream search or fetch is blocked** (a denied `gh` or `git` command, or the
+  permission classifier), do not work round it and do not guess that nothing exists. Say which
+  command was denied, quote the denial text, and ask the human to approve the command or run the
+  search themselves and give you the result. On 2026-12-06 `gh search issues` and `gh api` against
+  `optiland/optiland` and a `git clone` of it were denied (the classifier gave "Undermining
+  Oversight" for the clone, and no reason for the `gh` calls), while `gh issue view` on this repo,
+  `git fetch upstream` in an existing clone and `git push` to our fork were allowed. The cause
+  was not found. A permission rule for read-only `gh search` and `gh api` calls on the upstream
+  repo would stop it recurring.
 - **Every distinct Optiland problem has an evaluation issue labelled `Upstream`, and that issue
   is ready for the human coder to act on without reading anything else.** Put a box at the top,
   headed "Read this first", before any history. It has five numbered parts, always in this order:

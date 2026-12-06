@@ -263,8 +263,8 @@
    "importance": "medium"
   },
   "46": {
-   "status": "unfiled",
-   "note": "",
+   "status": "filed",
+   "note": "Issue #1278 and PR #1279 filed 2026-12-06.",
    "found": "2026-12-05",
    "complexity": "low",
    "importance": "high"
