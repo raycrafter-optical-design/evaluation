@@ -17,6 +17,20 @@ from __future__ import annotations
 import numpy as np
 
 from evaluation_tools.pages import tolerances
+from evaluation_tools.pages.raycrafter_image_rows import (
+    distortion_rows,
+    mtf_rows,
+    spot_rows,
+    wavefront_rows,
+)
+from evaluation_tools.pages.raycrafter_rows import (
+    chief_ray_row,
+    field_curvature_rows,
+    paired_ray_rows,
+    stopped_rows,
+    unpaired_rays_row,
+    vignetting_declined_rows,
+)
 from evaluation_tools.pages.rows import (
     WAVEFRONT_MAP_PLANE_NOTE,
     not_given,
@@ -106,28 +120,26 @@ def zemax_systems_row(pairs: list[dict]) -> dict:
 
 def system_rows(results: dict, kind: str) -> list[dict]:
     """The rows of one system's numbers (``PlaneComparison.results``)."""
-    from evaluation_tools.pages import raycrafter_page as page
-
     fields, unit = results["fields"], results["field_unit"]
-    rows = [{**page.chief_ray_row(fields), "label": "Chief ray at the plane, every field"}]
+    rows = [{**chief_ray_row(fields), "label": "Chief ray at the plane, every field"}]
     scored = [entry for entry in fields if "rays_compared" in entry]
     unpaired = [entry for entry in fields if not entry.get("rays_paired", True)]
     if scored:
         rows += [
             {**each, "label": each["label"].replace("at the image", "at the plane")}
-            for each in page.paired_ray_rows(scored, results["prescription"])
+            for each in paired_ray_rows(scored, results["prescription"])
         ]
     if unpaired:
-        rows.append(page.unpaired_rays_row(unpaired))
-    rows += page.stopped_rows(fields)
-    rows += page.vignetting_declined_rows(fields)
+        rows.append(unpaired_rays_row(unpaired))
+    rows += stopped_rows(fields)
+    rows += vignetting_declined_rows(fields)
     if kind == "truncated":
-        rows += page.spot_rows(results)
-        rows += page.wavefront_rows(results)
-        rows += page.mtf_rows(fields, results["afocal"], unit)
+        rows += spot_rows(results)
+        rows += wavefront_rows(results)
+        rows += mtf_rows(fields, results["afocal"], unit)
         if "distortion" in results:
-            rows += page.distortion_rows(results["distortion"], unit, results["afocal"])
-        rows += page.field_curvature_rows(results)
+            rows += distortion_rows(results["distortion"], unit, results["afocal"])
+        rows += field_curvature_rows(results)
         return rows
     rows += whole_design_rows(results, unit)
     return rows
@@ -135,8 +147,6 @@ def system_rows(results: dict, kind: str) -> list[dict]:
 
 def whole_design_rows(results: dict, unit: str) -> list[dict]:
     """RMS spot, wavefront, Strehl ratio and MTF where Zemax analysed the whole system at the plane."""
-    from evaluation_tools.pages import raycrafter_page as page
-
     fields = results["fields"]
     rows = [
         spot_row(
@@ -181,7 +191,7 @@ def whole_design_rows(results: dict, unit: str) -> list[dict]:
         diffraction.append(
             not_given("Strehl ratio", "RayCrafter gives no Strehl ratio at the plane")
         )
-    diffraction += page.mtf_rows(fields, results["afocal"], unit)
+    diffraction += mtf_rows(fields, results["afocal"], unit)
     rows += [not_comparable(each) for each in diffraction]
     naive = results.get("naive_cut")
     if naive:

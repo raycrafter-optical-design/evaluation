@@ -481,7 +481,7 @@ def test_the_whole_system_wavefront_strehl_and_mtf_are_shown_but_not_scored():
 
 
 def test_a_failed_vignetting_analysis_is_a_row_without_a_verdict():
-    from evaluation_tools.pages import raycrafter_page as page
+    from evaluation_tools.pages import raycrafter_rows as page
 
     fields = [
         {"field": 0.0, "light_through": {"raycrafter_vignetting_declined": "raised X"}},

@@ -42,10 +42,12 @@ from evaluation_tools.pages.zemax_run import (
     GALVO_SYSTEMS,
     REPOSITORY,
     SYSTEM_TITLES,
+    optiland_rows,
+)
+from evaluation_tools.pages.zemax_run_raycrafter import (
     authored_galvo_rows,
     is_blocked_in_both,
     named_angles,
-    optiland_rows,
     raycrafter_rows,
 )
 from evaluation_tools.raycrafter_label import version_callout

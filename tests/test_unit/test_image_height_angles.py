@@ -14,7 +14,7 @@ from evaluation_tools.from_zemax import compare_raycrafter
 from evaluation_tools.from_zemax import zemax_reference as zemax
 from evaluation_tools.from_zemax.extra_fields import read_extra_fields
 from evaluation_tools.from_zemax.image_height_angles import stopped_at_pupil_points
-from evaluation_tools.pages.zemax_run import zemax_onset_of_stopping
+from evaluation_tools.pages.zemax_run_raycrafter import zemax_onset_of_stopping
 
 US = Path(__file__).parents[2] / "designs" / "from_zemax" / "US005899585_Example01P"
 

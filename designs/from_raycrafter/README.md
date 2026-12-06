@@ -88,7 +88,7 @@ export and its Zemax output go together to `superseded/`.
 2. A person runs `make_zemax_reference.py` on it (`evaluation_tools/from_zemax/RUN_ZEMAX.md`).
 3. `uv run python -m evaluation_tools.from_raycrafter.compare_zemax` compares RayCrafter's numbers
    with Zemax's (`raycrafter_analysis/`), and `build_summary.py` writes the page, with verdicts
-   from the tolerances in `pages/raycrafter_page.py`.
+   from the tolerances in `pages/tolerances.py` (rows in `pages/raycrafter_rows.py` and `raycrafter_image_rows.py`).
 
 ## Adding a design
 

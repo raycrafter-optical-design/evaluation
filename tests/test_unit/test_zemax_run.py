@@ -2,7 +2,14 @@
 
 import math
 
-from evaluation_tools.pages import rows, tolerances, zemax_run, zemax_run_cases, zemax_run_page
+from evaluation_tools.pages import (
+    rows,
+    tolerances,
+    zemax_run,
+    zemax_run_cases,
+    zemax_run_page,
+    zemax_run_raycrafter,
+)
 from evaluation_tools.pages.tolerances import Tolerance
 
 TENTH_AND_ONE = Tolerance(0.1, 1.0, "mm", "for the tests")
@@ -87,7 +94,7 @@ def test_a_galvo_scan_with_raycrafter_off_by_a_micrometre_is_partial():
             "rms_wavefront_waves": {"raycrafter": 0.05, "zemax": 0.05},
         }
     ]
-    results = [entry["result"] for entry in zemax_run.galvo_rows(angles)]
+    results = [entry["result"] for entry in zemax_run_raycrafter.galvo_rows(angles)]
     assert results == ["partial", "match", "match"]
 
 
@@ -119,16 +126,18 @@ def vignetting_for(raycrafter: float, low: float, high: float, aperture_mm: floa
 
 def test_a_share_of_light_through_inside_zemaxs_range_matches_whatever_the_counts():
     # evaluation #59: twinkle_collection at 10 deg. The range comes from Zemax's 20 rings.
-    assert zemax_run.vignetting_row(vignetting_for(0.19, 0.18, 0.22))["result"] == "match"
+    assert (
+        zemax_run_raycrafter.vignetting_row(vignetting_for(0.19, 0.18, 0.22))["result"] == "match"
+    )
 
 
 def test_a_share_outside_zemaxs_range_fails_and_the_note_gives_both_ranges():
-    found = zemax_run.vignetting_row(vignetting_for(0.195, 0.10, 0.16, aperture_mm=2.5))
+    found = zemax_run_raycrafter.vignetting_row(vignetting_for(0.195, 0.10, 0.16, aperture_mm=2.5))
     assert found["result"] == "fail"
     assert "19.5 %" in found["note"] and "10.0 to 16.0 %" in found["note"]
     assert "18.0 to 22.0 % before the image surface's aperture" in found["note"]
     assert "raycrafter #225" in found["note"]  # the image surface's aperture RayCrafter drops
-    inside = zemax_run.vignetting_row(vignetting_for(0.19, 0.18, 0.22))
+    inside = zemax_run_raycrafter.vignetting_row(vignetting_for(0.19, 0.18, 0.22))
     assert "#225" not in inside["note"]  # no image-surface aperture in that file
 
 

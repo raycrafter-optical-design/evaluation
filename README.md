@@ -157,7 +157,8 @@ evaluation_tools/
                              layout at Zemax's scale, and the check that RayCrafter's surrogate is the validated one
                            (vendor files, samples and surrogates are in the git-ignored blackbox_files/)
   pages/                   comparison.py (verdicts from tolerances), zemax_run.py (verdict rows
-                           against our own Zemax run), zemax_run_cases.py (rows only some
+                           against our own Zemax run: Optiland's), zemax_run_raycrafter.py (RayCrafter's),
+                           zemax_run_cases.py (rows only some
                            designs have), zemax_run_page.py (those rows as tables, with the
                            plots, as a page's block), rows.py, tolerances.py, bespoke_page.py, generic_page.py,
                            blackbox_page.py (a black-box lens's page),
@@ -170,7 +171,8 @@ evaluation_tools/
                            raycrafter_curved.py (RayCrafter failing on a curved image),
                            psf_caption.py (the words under RayCrafter's PSF figure, and the link from Optiland's),
                            concise.py (the <!--more--> marker: short visible prose, the rest collapsed as "More detail"),
-                           raycrafter_page.py, raycrafter_sections.py, cut_beam_rows.py,
+                           raycrafter_page.py (the page and its verdict assembly), raycrafter_rows.py and
+                           raycrafter_image_rows.py (its rows: ray, light and glass; spot, wavefront, MTF), raycrafter_sections.py, cut_beam_rows.py,
                            row_links.py (each verdict row's label links to the plot or table it comes from),
                            zemax_spread.py (the "Zemax disagrees with itself" box under a page's lede, its section
                            "Zemax against itself", the extra sentence in the MTF, Strehl and RMS wavefront rows' notes
