@@ -1,7 +1,7 @@
 {
   "format": "raycrafter-project",
-  "format_version": 28,
-  "written_by": "RayCrafter 0.0.11.dev41+g151f7fa43",
+  "format_version": 29,
+  "written_by": "RayCrafter 0.0.11.dev62+g6dc820f2c",
   "elements": [
     {
       "type": "black_box",
@@ -189,6 +189,7 @@
   "source_gap_locked": false,
   "rays_per_field": 5,
   "colour_rule": "wavelength",
+  "colour_rule_automatic": false,
   "detector": null,
   "fields_fill_stop": false,
   "stop_fill_fraction": 1.0,

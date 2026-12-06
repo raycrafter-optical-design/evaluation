@@ -1,11 +1,11 @@
 {
  "raycrafter": "simple_paraxial_microscope.raycrafter",
- "raycrafter_sha256": "81caa46fd44a6945b89cca1decd8889488269aeb76512782659c59623565354e",
+ "raycrafter_sha256": "dcd14f96c584e1f368c8279268f0c490fc1eae89ffd4cdc5bff85d1be8870721",
  "zmx": "simple_paraxial_microscope.zmx",
  "zmx_sha256": "ae888e27ed78fe2b15e912a1298bf8b1081a3820cdd8983a22b93070522bb3a2",
  "versions": {
   "optiland": "0.6.3",
-  "raycrafter": "0.0.9.dev63+gd5d3377b4",
-  "raycrafter_commit": "d5d3377b40443593cb14b1a34265eae860570e5e"
+  "raycrafter": "0.0.11.dev62+g6dc820f2c",
+  "raycrafter_commit": "6dc820f2c8e082a640cb49aeae4b075d239d60f6"
  }
 }

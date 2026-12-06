@@ -1,7 +1,7 @@
 {
   "format": "raycrafter-project",
-  "format_version": 25,
-  "written_by": "RayCrafter 0.0.9.dev115+ga2f0adf69",
+  "format_version": 29,
+  "written_by": "RayCrafter 0.0.11.dev62+g6dc820f2c",
   "elements": [
     {
       "type": "lens",
@@ -182,6 +182,7 @@
   "source_gap_locked": true,
   "rays_per_field": 5,
   "colour_rule": "wavelength",
+  "colour_rule_automatic": false,
   "detector": null,
   "fields_fill_stop": false,
   "stop_fill_fraction": 1.0,
@@ -197,6 +198,32 @@
   "beam_profile": "uniform",
   "gaussian_fill_factor": 1.0,
   "source_medium": "air",
+  "evaluation_plane_separate": false,
+  "evaluation_z_mm": null,
+  "tolerances": {
+    "decentre_mm": 0.05,
+    "tilt_deg": 0.05,
+    "gap_mm": 0.05,
+    "elements": [],
+    "compensator_gaps": [],
+    "auto_pick_gap": true,
+    "included": [
+      "decentre_mm",
+      "tilt_deg",
+      "gap_mm",
+      "focal_length_percent",
+      "centre_thickness_mm",
+      "wedge_deg",
+      "source"
+    ],
+    "monte_carlo_builds": 500,
+    "seed": 1,
+    "wavelengths_nm": [],
+    "strehl_drop": 0.02,
+    "source_decentre_mm": 0.1,
+    "source_tilt_deg": 0.08333333333333333,
+    "source_gap_mm": 0.5
+  },
   "imported_from": null,
   "named_designs": []
 }
