@@ -32,6 +32,7 @@ import numpy as np
 from raycrafter import Bench
 from raycrafter.core.fields import chief_ray_angle_deg
 from raycrafter.core.optic_builder import build_optic
+from raycrafter.lenscatalog import whitebox
 
 from evaluation_tools.designs import load_json
 from evaluation_tools.differences import largest, largest_size, worst_absolute
@@ -156,6 +157,44 @@ def element_faces(element: dict) -> list[dict[str, Any]]:
     return [{"radius_mm": None, "thickness_after_mm": 0.0, "material_after": "air", "conic": 0.0}]
 
 
+def is_black_box(element: dict) -> bool:
+    """Whether a project's element is a vendor's black box (RayCrafter's "Whitebox" part)."""
+    return element.get("type") == "black_box"
+
+
+def entry_z_mm(element: dict) -> float:
+    """z of the plane where light enters an element: its front, or for a black box its input
+    plane (where the vendor's file has its back aperture, ``lens_front_z_mm`` from the front)."""
+    if is_black_box(element):
+        return element["front_z_mm"] - whitebox.surrogate(element["part_number"]).lens_front_z_mm
+    return element["front_z_mm"]
+
+
+def black_box_rows(element: dict, next_z_mm: float) -> list[dict[str, Any]]:
+    """The three surfaces Zemax has for a black box, as the vendor's file does: the plane the
+    rays enter (a gap of ``lens_front_z_mm`` to the box's own surface, which is behind the plane
+    when negative), the box, and the plane they leave. What is inside is not a surface, and
+    RayCrafter gives no radius, glass or size for any of these (``None`` is not compared)."""
+    surrogate = whitebox.surrogate(element["part_number"])
+    output_z_mm = entry_z_mm(element) + surrogate.output_plane_z_mm
+    gaps_mm = [
+        surrogate.lens_front_z_mm,
+        surrogate.output_plane_z_mm - surrogate.lens_front_z_mm,
+        next_z_mm - output_z_mm,
+    ]
+    last_material = element.get("medium_after") or "air"
+    return [
+        {
+            "radius_mm": None,
+            "thickness_mm": gap_mm,
+            "material": "" if material.lower() == "air" else material,
+            "conic": 0.0,
+            "semi_diameter_mm": None,
+        }
+        for gap_mm, material in zip(gaps_mm, ["air", "air", last_material])
+    ]
+
+
 def project_surfaces(project: dict) -> list[dict[str, Any]]:
     """The design's surfaces in the order of the light, as the project file holds them.
 
@@ -167,6 +206,11 @@ def project_surfaces(project: dict) -> list[dict[str, Any]]:
     rows: list[dict[str, Any]] = []
     elements = [element for element in project["elements"] if not folds.is_open_aperture(element)]
     for number, element in enumerate(elements):
+        last = number == len(elements) - 1
+        next_z = project["image_z_mm"] if last else entry_z_mm(elements[number + 1])
+        if is_black_box(element):
+            rows += black_box_rows(element, next_z)
+            continue
         own = element.get("surfaces") or element_faces(element)
         # An aperture in air has no part, only the diameter of its opening.
         diameter = element.get("part", element)
@@ -179,8 +223,6 @@ def project_surfaces(project: dict) -> list[dict[str, Any]]:
             radii = [None if radius is None else -radius for radius in reversed(radii)]
             conics, thicknesses, materials = conics[::-1], thicknesses[::-1], materials[::-1]
         back = element["front_z_mm"] + sum(thicknesses)
-        last = number == len(elements) - 1
-        next_z = project["image_z_mm"] if last else elements[number + 1]["front_z_mm"]
         thicknesses.append(next_z - back)
         # The medium behind the element (water, a model glass), air unless the design says.
         materials.append(element.get("medium_after") or "air")
@@ -222,8 +264,15 @@ def compare_prescription(project: dict, system: dict) -> dict:
     rows = [{"raycrafter": mine, "zemax": their} for mine, their in zip(ours, theirs)]
 
     def largest(key: str) -> float:
-        # Zemax has no conic for a PARAXIAL surface.
-        return max(abs(r["raycrafter"][key] - (r["zemax"][key] or 0.0)) for r in rows)
+        # Zemax has no conic for a PARAXIAL surface. A value one side does not give (a black box's
+        # thickness, which Zemax's API does not read; its size, which RayCrafter does not have) is
+        # not compared.
+        differences = [
+            abs(r["raycrafter"][key] - (r["zemax"][key] or 0.0))
+            for r in rows
+            if r["raycrafter"][key] is not None and (r["zemax"][key] is not None or key == "conic")
+        ]
+        return max(differences, default=0.0)
 
     image_difference = abs(
         curvature(project.get("image_tangential_radius_mm")) - curvature(image_radius)
@@ -409,6 +458,44 @@ def light_share(bench: Bench, index: int, traced: dict[str, np.ndarray]) -> dict
     }
 
 
+def drop_fields_the_export_merges(bench: Bench) -> list[dict[str, float]]:
+    """Take from the bench the beams RayCrafter's ``.zmx`` export writes only once, and say which.
+
+    The export writes each pair of absolute angles once, sorted (a bench of round parts cannot
+    tell the signs: raycrafter ``zmx_export.exported_tilts``), so a bench with beams at -7.5, 0
+    and +7.5 degrees gives Zemax 0 and 7.5. The bench here keeps, of beams that differ only in
+    sign, the one with no negative angle (the first if there is none), so that its fields are
+    Zemax's, one for one.
+
+    Returns
+    -------
+    list of dict
+        The beams taken out: ``angle_deg`` and ``angle_x_deg`` of each, and ``same_as_angle_deg``
+        and ``same_as_angle_x_deg`` of the one kept in its place.
+    """
+    groups: dict[tuple[float, float], list[Any]] = {}
+    for field in bench.fields:
+        if field.kind == "beam":
+            groups.setdefault((abs(field.angle_deg), abs(field.angle_x_deg)), []).append(field)
+    dropped, merged = [], []
+    for members in groups.values():
+        kept = next((f for f in members if f.angle_deg >= 0 and f.angle_x_deg >= 0), members[0])
+        for field in members:
+            if field is not kept and field.index not in dropped:
+                dropped.append(field.index)
+                merged.append(
+                    {
+                        "angle_deg": field.angle_deg,
+                        "angle_x_deg": field.angle_x_deg,
+                        "same_as_angle_deg": kept.angle_deg,
+                        "same_as_angle_x_deg": kept.angle_x_deg,
+                    }
+                )
+    if dropped:
+        bench.remove_fields(dropped)
+    return merged
+
+
 class Comparison:
     """One design: RayCrafter's bench, Zemax's folder, and what the two are asked.
 
@@ -452,6 +539,7 @@ class Comparison:
         self._field_results: list[dict[str, Any]] | None = None
         self.bench = Bench(empty=True)
         self.bench.load_project(design_dir / self.record["raycrafter"])
+        self.merged_fields = drop_fields_the_export_merges(self.bench)
         if evaluation_plane_mm is not None:
             self.bench.evaluation_plane = evaluation_plane_mm
         self.check_fields()
@@ -502,6 +590,8 @@ class Comparison:
             "first_order": self.first_order(),
             "fields": self.field_results(),
         }
+        if self.merged_fields:  # beams the export wrote once: not a verdict, but said on the page
+            result["fields_merged_by_the_export"] = self.merged_fields
         probed = opd_probe.probe(self.bench, self.design_dir)
         if probed is not None:  # the ideal-lens probe (raycrafter #217)
             result["per_ray_opd"] = probed

@@ -1063,6 +1063,12 @@ def write_readme(run: Run, design: str, summary: dict[str, Any]) -> None:
     if "archive" in summary:  # a vendor's lens file, not kept in git
         if "zar" in summary["archive"]:
             source += f" in the archive `{summary['archive']['zar']}`"
+        elif "spliced" in summary["archive"]:  # a bench: the export, its box put in
+            source += (
+                " with the vendor's black box put in place of its placeholder (the vendor's "
+                "files are not kept in git; their SHA-256 and the file Zemax was given are in "
+                "`run.json`)"
+            )
         else:  # a loose download: the lens file, its black box and its .ZDA
             source += " (the vendor's loose download, not kept in git; SHA-256 in `run.json`)"
     lines = [

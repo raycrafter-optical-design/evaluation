@@ -99,7 +99,7 @@ evaluation_tools/
     image_height_angles.py   the beam angle of a field given as a real image height (RayCrafter's chief
                              ray lands there), and RayCrafter's rays at Zemax's pupil points at that angle
     zemax_settings.py        what that run does for each design
-    zemax_archive.py         that run's opening of a vendor archive (.zar) or loose download (.zmx, .ZBB, .ZDA): black boxes placed
+    zemax_archive.py         that run's opening of a vendor archive (.zar) or loose download (.zmx, .ZBB, .ZDA): black boxes placed (and, for a bench with a black box, spliced into its export)
     zar_file.py              a vendor archive read without Zemax (its LZW), for Optiland
     zemax_glass.py           that run's glass index tables and ignored surfaces
     zemax_windows.py         that run's analysis windows and the files they become
@@ -114,12 +114,16 @@ evaluation_tools/
     pupil_share.py           the share of a hexapolar pupil that gets through, with the range its
                              rings allow (evaluation #59)
     compare_optiland.py, compare_raycrafter.py   each tool against that run
+    black_box_splice.py      the vendor's box put into an exported .zmx in place of its placeholder, before
+                             Zemax loads it (stdlib only; the Zemax PC has no RayCrafter)
     psf_sections.py          RayCrafter's PSF on Zemax's Huygens pixel grid, field by field, for psf_plot.py
     compare_optiland_wavefront.py, compare_optiland_afocal.py   Optiland's wavefront, PSF and
                              MTF, and its plane reference against Zemax's afocal image space
   from_raycrafter/         designs made in RayCrafter:
     export_zmx.py            writes the .zmx (or --check)
     export_record.py         ties the .zmx to its .raycrafter; also a pre-commit hook
+    black_box_export.py      a bench with a vendor's black box (last on the bench): RayCrafter exports what is
+                             in front of it, three flat surfaces stand in the box's place (cousa_with_*_scan_engine)
     compare_zemax.py         RayCrafter against our Zemax run of the export
     cut_beam.py              the same for a stopped-down beam, whose rays cannot be paired, and
                              RayCrafter's autofocus or Collimate run again

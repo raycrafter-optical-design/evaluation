@@ -185,6 +185,10 @@ def prescription_html(results: dict) -> str:
     def number(value: float | None, decimals: int = 6) -> str:
         return "∞" if value is None else f"{value:.{decimals}f}".rstrip("0").rstrip(".")
 
+    def number_or_dash(value: float | None, decimals: int = 6) -> str:
+        # RayCrafter has no size for the planes of a black box
+        return "–" if value is None else number(value, decimals)
+
     lines = []
     for surface in results["prescription"]["surfaces"]:
         kind = surface["type"] + (" (stop)" if surface["is_stop"] else "")
@@ -199,7 +203,7 @@ def prescription_html(results: dict) -> str:
             f'<td class="num">{number(surface["zemax_radius_mm"])}</td>'
             f'<td class="num">{number(surface["thickness_mm"])}</td>'
             f'<td class="mono">{glass}</td>'
-            f'<td class="num">{number(surface["semi_diameter_mm"], 3)}</td></tr>'
+            f'<td class="num">{number_or_dash(surface["semi_diameter_mm"], 3)}</td></tr>'
         )
     return "\n".join(lines)
 

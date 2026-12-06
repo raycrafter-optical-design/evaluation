@@ -22,6 +22,7 @@ from evaluation_tools.differences import largest
 from evaluation_tools.from_raycrafter.export_record import fingerprint
 
 MIRROR_TYPE = "fold_mirror"  # of an element in a project file
+BLACK_BOX = "Black Box Lens"  # of a surface in Zemax's system.json
 LAYOUTS_FOLDER = "Zemax_layouts"
 MISSING_LAYOUTS = "no Zemax_layouts/layouts.json"
 
@@ -103,8 +104,13 @@ def straight_path(system: dict, project: dict) -> tuple[list[dict], list[dict], 
     between = system["surfaces"][1:-1]
     if is_source_stop(between[0], project):
         z, between = between[0]["thickness_mm"], between[1:]
-    for surface in between:
-        thickness = abs(surface["thickness_mm"])
+    for number, surface in enumerate(between):
+        # Zemax does not give a black box's own thickness (None); the plane in front of a box
+        # has a negative gap in the vendor's files (its back aperture is inside the barrel), which
+        # is not a sign from a mirror.
+        in_front_of_box = number + 1 < len(between) and between[number + 1]["type"] == BLACK_BOX
+        raw = surface["thickness_mm"]
+        thickness = 0.0 if raw is None else raw if in_front_of_box else abs(raw)
         if surface["material"] == "MIRROR":
             mirrors.append({"surface": surface["surface"], "z_mm": z})
             if surfaces:  # the exporter may put the gap to the next surface on the mirror
@@ -116,7 +122,7 @@ def straight_path(system: dict, project: dict) -> tuple[list[dict], list[dict], 
                 {
                     **surface,
                     "radius_mm": None if radius is None else sign * radius,
-                    "thickness_mm": thickness,
+                    "thickness_mm": None if raw is None else thickness,
                     "z_mm": z,
                 }
             )

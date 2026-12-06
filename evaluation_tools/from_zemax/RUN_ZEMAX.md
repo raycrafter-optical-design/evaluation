@@ -85,6 +85,30 @@ A black box inside a system (`LSM54-850-in-system`) uses its box's archive, in t
 `vendor/`. The script inserts the other lenses behind the box itself, from `inserted_surfaces`
 in the settings, and stops if Zemax does not take a value; nothing is done by hand.
 
+## A bench with a vendor's black box (`cousa_with_*_scan_engine`)
+
+Designs in `designs/from_raycrafter/` whose `.raycrafter` has a vendor's black box on its bench
+(a scan engine in front of Pacific Optica's Cousa). The commands are the ordinary ones:
+
+```
+uv run make_zemax_reference.py cousa_with_achromat_scan_engine cousa_with_paraxial_scan_engine --list
+uv run make_zemax_reference.py cousa_with_achromat_scan_engine cousa_with_paraxial_scan_engine
+```
+
+(`--pending` does the same while nothing else is waiting.) RayCrafter cannot write a black box to
+a `.zmx`, so the committed `.zmx` has three flat surfaces in air where the box goes, each with a
+comment `BLACK BOX PLACEHOLDER <part>: ...`. The design's `black_box_files` names the black-box design that holds the vendor's
+files (`{"Pacific Optica Cousa": "../../blackbox/Cousa"}`: its `vendor/` folder, the same files
+and SHA-256 checks as the Cousa run). The script stages them as for Cousa (the vendor's files are
+never written to; the `.ZBB` is placed in `BlackBoxes` by the same rule), then writes the exported
+file with the vendor's input plane, black-box surface and output plane in place of the
+placeholder, in a temporary folder, and gives *that* to Zemax (`black_box_splice.py`). It stops
+if the vendor's two gaps are not the ones RayCrafter's box has, or if the file's placeholders and
+`black_box_files` do not name the same parts. `run.json` records the vendor files, the box Zemax
+traced (`archive.black_box_files`) and the size and SHA-256 of the file Zemax was given
+(`archive.spliced`). The vendor's stop mark is dropped (the bench's own surface is the stop); its
+10 mm circular aperture on the input plane stays. Nothing is done by hand.
+
 ## Cousa: the Zemax steps, in order
 
 Cousa (Pacific Optica, a loose download) needs these runs. Each folder is the one named in
@@ -146,6 +170,7 @@ Write its `zemax_analyses.md` (what and why) and `zemax_analyses.json` (settings
 | `replaced_glass` | `{from, surfaces, nd, vd, dpgf, to, reason}`: the file's glass `from` on `surfaces` is set to a model glass, every value read back, and `run.json` warns of it (`zemax_replaced_glass.py`). The numbers are those of `raycrafter.core.zmx_media.model_glass_for` for the design's wavelengths, as RayCrafter's own export writes water |
 | `own_fields.wavelengths_um` | the wavelengths Zemax should count as in use (a file keeps unused ones); a warning if it counts others |
 | `inserted_surfaces` | `{after_surface, thickness_mm, surfaces}` (evaluation #34): surfaces inserted behind `after_surface` (in air), which is given the gap `thickness_mm`, each `{thickness_mm, radius_mm, material, comment, semi_diameter_mm}` (only `thickness_mm` needed; a semi-diameter is fixed, with a floating aperture). Every value is read back; `run.json` warns that the file was changed (`zemax_inserted_surfaces.py`) |
+| `black_box_files` | a design made in RayCrafter whose bench has a vendor's black box: `{part number: black-box design}` (e.g. `{"Pacific Optica Cousa": "../../blackbox/Cousa"}`). The design's `.zmx` has a placeholder for each box; the script replaces it by the vendor's surfaces from that design's `vendor/` files before Zemax loads the file (`black_box_splice.py`, `zemax_archive.py`) |
 | `as_authored.angle_surface` | the coordinate break the configurations turn (its tilt about x) |
 | `as_authored.detailed_angles_deg` | the angles that get maps, PSF and MTF |
 | `field_sweep` | leave out if the file has its own fields. `configuration` with the galvo straight, `galvo_surface`, `set_thickness_mm`, `stop_surface`, `fields_y_deg`, `also_flat_image` |
