@@ -23,6 +23,7 @@ from evaluation_tools.designs import load_json
 from evaluation_tools.pages import crop_layout, tolerances, zemax_run_page
 from evaluation_tools.pages.concise import MORE_MARK
 from evaluation_tools.pages.design_layout import move_section_before
+from evaluation_tools.pages.downloads import insert_downloads
 from evaluation_tools.pages.generic_page import FRAME_PATH, navigation_html, not_working_html
 from evaluation_tools.pages.output import write_page
 from evaluation_tools.pages.upstream_links import link_upstream_issues
@@ -235,5 +236,6 @@ def build_design(design_dir: Path, write: bool = True) -> dict:
     )
     page = page.replace("$GENERATED", date.today().isoformat())
     page = link_upstream_issues(page)
+    page = insert_downloads(page, design_dir)
     write_page(design_dir / "HTML_summary" / "index.html", page)
     return entry

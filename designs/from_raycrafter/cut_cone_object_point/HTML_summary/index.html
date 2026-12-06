@@ -30,6 +30,11 @@
 <header class="top">
   <p class="eyebrow">RayCrafter (dev) vs Zemax</p>
   <h1>Cut-cone object point: MTF: RayCrafter (dev) against Zemax</h1>
+  <div class="downloads">
+    <a class="download" href="../cut_cone_object_point.raycrafter" download="cut_cone_object_point.raycrafter" data-repo-path="designs/from_raycrafter/cut_cone_object_point/cut_cone_object_point.raycrafter"><span class="download-kind">RayCrafter bench</span><span class="download-name">cut_cone_object_point.raycrafter</span><span class="download-size">2.3 kB</span></a>
+    <a class="download" href="../cut_cone_object_point.zmx" download="cut_cone_object_point.zmx" data-repo-path="designs/from_raycrafter/cut_cone_object_point/cut_cone_object_point.zmx"><span class="download-kind">.zmx exported by RayCrafter</span><span class="download-name">cut_cone_object_point.zmx</span><span class="download-size">1.6 kB</span></a>
+    <div class="open-in-raycrafter" hidden data-repo-path="designs/from_raycrafter/cut_cone_object_point/cut_cone_object_point.raycrafter"></div>
+  </div>
   <p class="lede">An object point whose cone of NA 0.04 is cut by the rim of a 25.4 mm lens to NA 0.032. RayCrafter matches Zemax: the MTF ends at the cutoff of the light that gets through (raycrafter #142, #174), the RMS spot radius agrees to 1e-11 % (raycrafter #231), and the Strehl ratio is 0.1336 against Zemax's 0.133. Only the MTF is Partial.</p><details class="more"><summary>More detail</summary>An object point whose cone of NA 0.04 is cut by the rim of a 25.4 mm lens to NA 0.032. The MTF now ends at the cutoff of the light that gets through, as Zemax's does (raycrafter #142, #174). The rest matches too: with Zemax's 96 rings of rays and RayCrafter launched at the same pupil points (<a href="https://github.com/raycrafter-optical-design/raycrafter/issues/231">raycrafter #231</a>), the RMS spot radius of the fields with rays stopped agrees to 1e-11 %; and read on the pixel grid of Zemax's Huygens PSF, RayCrafter's Strehl ratio is 0.1336 against Zemax's 0.133 (the wavefront of the rays that get through matches). Only the MTF is Partial.</details>
   <div class="meta">
     <span>RayCrafter dev <a href="https://github.com/raycrafter-optical-design/raycrafter/commit/6dc820f2c8e082a640cb49aeae4b075d239d60f6">6dc820f2</a></span>

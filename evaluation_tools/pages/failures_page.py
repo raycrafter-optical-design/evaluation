@@ -58,12 +58,13 @@ LINEAR_MAPPING_EXPLAINER = (
     '<strong class="h">Zemax\'s FFT MTF: linear pupil mapping '
     '(<a href="https://github.com/raycrafter-optical-design/evaluation/issues/141">'
     "evaluation #141</a>)</strong>"
-    "<p>Zemax's FFT MTF takes the direction cosine as linear in the pupil coordinate; RayCrafter "
-    "uses the real cosines. The RayCrafter minus Zemax MTF difference follows Zemax's own "
-    "departure from that mapping (r = 0.98 over 58 fields), and forcing RayCrafter onto it "
-    "brings 18 of these rows within the match limit.</p>"
-    "<p>These rows are still <b>Partial</b>: RayCrafter, the verdicts and the thresholds are "
-    "unchanged, and this is not a pass. It is shown so that the project owner can decide what to do.</p>"
+    "<p>Zemax's FFT MTF takes a shortcut: it treats each ray's direction as changing in a "
+    "straight line across the pupil. RayCrafter traces the real directions, so here it is the "
+    "more exact of the two. The small gap between them follows how far Zemax's shortcut is off "
+    "(correlation 0.98 over 58 fields): if RayCrafter copied the shortcut, 18 of these rows "
+    "would match.</p>"
+    "<p>We do not copy it, as that would make RayCrafter less accurate, so these rows stay "
+    "<b>Partial</b>.</p>"
     "</div>"
 )
 

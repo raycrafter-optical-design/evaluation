@@ -214,6 +214,14 @@ def layout_figure(bench: Bench, output: Path, name: str = "layout") -> str:
     return comparison.save(figure, output, name)
 
 
+def save_bench(design_dir: Path) -> Path:
+    """Save the bench built from parts as ``<design>/<design>.raycrafter``, which the page
+    offers for download (evaluation #154). It holds RayCrafter's own "Whitebox" part, never the
+    vendor's file."""
+    bench, _ = raycrafter_bench.build(design_dir)
+    return bench.save_project(design_dir / f"{design_dir.name}.raycrafter")
+
+
 def compare(design_dir: Path) -> Path:
     """Write the comparison of one black-box design with Zemax; return the JSON's path."""
     warnings.filterwarnings("ignore")
@@ -222,6 +230,7 @@ def compare(design_dir: Path) -> Path:
     path = design_dir / COMPARISON
     earlier = json.loads(path.read_text(encoding="utf-8")) if path.exists() else {}
     bench, built = raycrafter_bench.build(design_dir)
+    bench.save_project(design_dir / f"{design_dir.name}.raycrafter")
     design = json.loads((design_dir / "design.json").read_text(encoding="utf-8"))
     part = raycrafter_bench.box_part_number(bench, design.get("black_box") or design["name"])
     results: dict[str, Any] = {
@@ -291,6 +300,10 @@ def main() -> None:
     """Run the command line: one or more ``designs/blackbox/<lens>`` folders."""
     if len(sys.argv) < 2:
         raise SystemExit(__doc__)
+    if sys.argv[1] == "--bench-only":  # just the downloadable bench, no analysis
+        for design in sys.argv[2:]:
+            print("wrote", save_bench(Path(design)))
+        return
     for design in sys.argv[1:]:
         print("wrote", compare(Path(design)))
 

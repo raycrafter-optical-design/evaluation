@@ -142,6 +142,8 @@ evaluation_tools/
     wavefront_map_nodes.py   RayCrafter traced at the nodes of a coarse Zemax Wavefront Map, compared node by node (raycrafter #235)
   blackbox/                black box lenses (evaluation #26)
     probe_blackbox.py        on the Zemax PC: what OpticStudio's API gives through a vendor's box
+                             (`--transmission`: only what Zemax says of its loss, raycrafter #289)
+    transmission_probe.py    the `--transmission` steps: polarised and unpolarised intensity through the box, with controls
     pupil.py                 a file's entrance pupil: a diameter, or Float By Stop Size (Cousa)
     sample_blackbox.py       on the Zemax PC: rays through the forward boxes, for fitting (#31)
     ray_transfer.py          the surrogate: ray-transfer and clipping polynomials (#29)
@@ -156,7 +158,7 @@ evaluation_tools/
     raycrafter_comparison.py that bench against our Zemax run (compare_raycrafter's rows and figures), RayCrafter's
                              layout at Zemax's scale, and the check that RayCrafter's surrogate is the validated one
                            (vendor files, samples and surrogates are in the git-ignored blackbox_files/)
-  pages/                   comparison.py (verdicts from tolerances), zemax_run.py (verdict rows
+  pages/                   downloads.py (the download buttons on a design's page, #154), comparison.py (verdicts from tolerances), zemax_run.py (verdict rows
                            against our own Zemax run: Optiland's), zemax_run_raycrafter.py (RayCrafter's),
                            zemax_run_cases.py (rows only some
                            designs have), zemax_run_page.py (those rows as tables, with the
@@ -222,6 +224,8 @@ designs/blackbox/<lens>/   (a vendor's black-box lens, e.g. Thorlabs SL50-2P2, o
                            glass of the vendor's file replaced by script
   Zemax_reference_output/  Zemax through the vendor's box; ground truth, never edited
   optiland_analysis/       the surrogate in Optiland against that output (README.md lists the files)
+  <lens>.raycrafter        the bench built in RayCrafter from parts (the page's download; written by
+                           raycrafter_comparison.py, or `--bench-only` to write just it)
   raycrafter_analysis/     the design built in RayCrafter from parts against that output (README.md lists the files)
   design.json, HTML_summary/  as above (the page is pages/blackbox_page.py's); design.json's
                            raycrafter_lenses lists the catalogue lenses behind the box, for RayCrafter;
