@@ -187,13 +187,34 @@ def stops_rays(entry: dict) -> bool:
     return bool(stopped) and any(stopped[key] for key in ("zemax_all_traced", "raycrafter"))
 
 
+def stopped_counts(entry: dict) -> dict | None:
+    """Zemax's and RayCrafter's stopped rays at one field, over the same pupil points.
+
+    Where the rays pair, they are the counts of ``rays_stopped``. Where they do not (an aperture
+    cuts the cone and RayCrafter has refitted its pattern to the opening), they are Zemax's
+    stopped rays and RayCrafter's own rays launched at Zemax's pupil points
+    (``raycrafter_at_zemax_pupil_points``, raycrafter #231), so that both count the same points.
+    None where neither is recorded.
+    """
+    stopped = entry["rays_stopped"]
+    if "points" in stopped:
+        return stopped
+    same_points = entry.get("raycrafter_at_zemax_pupil_points")
+    if not same_points:
+        return None
+    points = entry["light_through"]["zemax_rays_traced"]
+    return {
+        "points": points,
+        "zemax": stopped["zemax_all_traced"],
+        "raycrafter": points - same_points["rays_through"],
+        "differ": same_points["disagree"],
+    }
+
+
 def stopped_rows(fields: list[dict]) -> list[dict]:
     """Whether the apertures stop the same rays in both programs."""
-    stopped = [
-        entry["rays_stopped"]
-        for entry in fields
-        if stops_rays(entry) and "points" in entry["rays_stopped"]  # paired rays only
-    ]
+    counted = [stops_rays(entry) and stopped_counts(entry) for entry in fields]
+    stopped = [counts for counts in counted if counts]
     if not stopped:
         return []
     return [

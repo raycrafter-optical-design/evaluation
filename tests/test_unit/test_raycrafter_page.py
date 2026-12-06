@@ -265,6 +265,29 @@ def test_fields_that_pair_are_scored_when_another_field_does_not():
     assert labels["Rays at the image, ray by ray"] is None  # the unpaired field, not compared
 
 
+def test_stopped_rays_of_unpaired_fields_are_scored_at_zemax_pupil_points():
+    # Where RayCrafter has refitted its pattern to the opening the rays do not pair, but its rays
+    # launched at Zemax's pupil points can be counted against Zemax's own: the row must show
+    # (raycrafter #294, the Cousa's back aperture) and score the points that only one stops.
+    from evaluation_tools.pages.raycrafter_rows import stopped_rows
+
+    def field(disagree: int) -> dict:
+        return {
+            "rays_paired": False,
+            "rays_stopped": {"raycrafter": 19, "zemax_all_traced": 19},
+            "light_through": {"zemax_rays_traced": 331},
+            "raycrafter_at_zemax_pupil_points": {"rays_through": 312, "disagree": disagree},
+        }
+
+    (match,) = stopped_rows([field(0)])
+    assert match["result"] == "match" and "19 / 19 of 331" in match["note"]
+    (fail,) = stopped_rows([field(19)])
+    assert fail["result"] == "fail"
+    no_points = field(0)
+    del no_points["raycrafter_at_zemax_pupil_points"]
+    assert stopped_rows([no_points]) == []  # nothing to count the unpaired field with
+
+
 def test_a_stopped_field_without_a_wavefront_map_is_named():
     # evaluation #72: where Zemax made no Wavefront Map at a field with rays stopped, its RMS
     # operand (which counts the stopped rays) is all there is, and the row says so.

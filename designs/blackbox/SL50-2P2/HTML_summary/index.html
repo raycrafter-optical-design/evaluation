@@ -36,7 +36,7 @@
   <p class="lede">A vendor's black box that only Zemax can trace. In RayCrafter, as a part, its rays are within 1.08e-6 mm of Zemax's; wavefront, Strehl and MTF match; focal length is Partial (0.000119 %, limit 0.0001 %). Seidel sums: none for a box, not scored (Zemax warns its table is invalid). Optiland refuses the vendor's file, so a surrogate stands in; it fails the paraxial numbers (issue 45).</p><details class="more"><summary>More detail</summary>RayCrafter is given the box as a part (vendor Whitebox) and the system is built as a user would build it (<code>blackbox/raycrafter_bench.py</code>): the box's input plane is Zemax's surface 1, the beam is Zemax's entrance pupil, and the image plane is where Zemax has it. Its packaged surrogate is the one validated here (SHA-256 on the RayCrafter section). The surrogate (evaluation #29) maps a ray on a plane in front of the box to the ray leaving it and its optical path, per wavelength, with polynomials fitted to rays Zemax traced through the box. It is placed where Zemax puts the box, with Zemax's other surfaces, aperture, fields, wavelengths, and compared with our own Zemax run quantity by quantity, as a lens Optiland can read is. Rays, OPD, RMS wavefront and Strehl ratio are held to the limits of evaluation #33. The paraxial numbers fail because Optiland's paraxial tracer passes straight through the box (issue 45).</details>
   <div class="meta">
     <span>optiland <b>0.6.3</b></span>
-    <span>RayCrafter dev <a href="https://github.com/raycrafter-optical-design/raycrafter/commit/6dc820f2c8e082a640cb49aeae4b075d239d60f6">6dc820f2</a></span>
+    <span>RayCrafter dev <a href="https://github.com/raycrafter-optical-design/raycrafter/commit/cce2c37e791ea303561740cd509d39a07d14f955">cce2c37e</a></span>
     <span>λ <b>0.8 µm</b> (primary)</span>
     <span>fields <b>0, 5, 9, 11.5°</b></span>
     <span>surrogate <b>0.68 to 1.6 µm</b></span>
@@ -58,9 +58,9 @@
 
 <section id="verdict-raycrafter">
   <h2>RayCrafter against Zemax</h2>
-  <p>The design built in RayCrafter from parts, as a user would: the box from the catalogue (vendor Whitebox, <code>Thorlabs SL50-2P2</code>), any lenses behind it, and Zemax's beam, fields, wavelengths and image plane. Not the vendor's file, which RayCrafter cannot read. Rows are held to the limits of evaluation #33 for a surrogate.</p><details class="more"><summary>More detail</summary>Each row is the largest difference from our own Zemax run over every field below. RayCrafter's packaged surrogate is the one validated here: SHA-256 of its canonical JSON <code>075dca887c08</code>, the same as <code>SL50-2P2.json</code> (RayCrafter 6dc820f2).</details>
+  <p>The design built in RayCrafter from parts, as a user would: the box from the catalogue (vendor Whitebox, <code>Thorlabs SL50-2P2</code>), any lenses behind it, and Zemax's beam, fields, wavelengths and image plane. Not the vendor's file, which RayCrafter cannot read. Rows are held to the limits of evaluation #33 for a surrogate.</p><details class="more"><summary>More detail</summary>Each row is the largest difference from our own Zemax run over every field below. RayCrafter's packaged surrogate is the one validated here: SHA-256 of its canonical JSON <code>075dca887c08</code>, the same as <code>SL50-2P2.json</code> (RayCrafter cce2c37e).</details>
   <div class="callout warn"><strong class="h">This is RayCrafter's development branch</strong>
-  <p>Commit <a href="https://github.com/raycrafter-optical-design/raycrafter/commit/6dc820f2c8e082a640cb49aeae4b075d239d60f6">6dc820f2</a> of <code>dev</code>, not the release on PyPI.</p></div>
+  <p>Commit <a href="https://github.com/raycrafter-optical-design/raycrafter/commit/cce2c37e791ea303561740cd509d39a07d14f955">cce2c37e</a> of <code>dev</code>, not the release on PyPI.</p></div>
 
   <div class="tally"><div><b style="color:var(--ok)">12</b><span>matching</span></div><div><b style="color:var(--warn)">0</b><span>partial</span></div><div><b style="color:var(--bad)">0</b><span>failing</span></div><div><b style="color:var(--accent)">1</b><span>can be improved</span></div></div>
   <p class="src">Every row matches Zemax.</p>
