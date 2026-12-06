@@ -26,6 +26,7 @@ from pathlib import Path
 from raycrafter import Bench
 
 from evaluation_tools.designs import load_json, single_file
+from evaluation_tools.from_raycrafter import black_box_export
 from evaluation_tools.from_raycrafter.export_record import (
     RECORD_FILE,
     ZEMAX_OUTPUT_FOLDER,
@@ -55,15 +56,21 @@ def export_text(project: Path) -> str:
     expected = load_json(description).get("export_leaves_out", []) if description.exists() else []
     bench = Bench(empty=True)
     bench.load_project(project)
-    with tempfile.TemporaryDirectory() as folder:
-        exported = Path(folder) / "export.zmx"
-        with warnings.catch_warnings(record=True) as raised:
-            warnings.simplefilter("always")
-            bench.save_zmx(exported)
-        for warning in raised:
-            if not only_expected(str(warning.message), expected):
-                warnings.warn(warning.message, warning.category, stacklevel=2)
-        return exported.read_text(encoding="utf-8")  # reading makes line endings plain
+
+    def written(to_export: Bench) -> str:
+        with tempfile.TemporaryDirectory() as folder:
+            exported = Path(folder) / "export.zmx"
+            with warnings.catch_warnings(record=True) as raised:
+                warnings.simplefilter("always")
+                to_export.save_zmx(exported)
+            for warning in raised:
+                if not only_expected(str(warning.message), expected):
+                    warnings.warn(warning.message, warning.category, stacklevel=3)
+            return exported.read_text(encoding="utf-8")  # reading makes line endings plain
+
+    if black_box_export.black_boxes(bench):  # RayCrafter refuses a box: see that module
+        return black_box_export.export_with_boxes(bench, written)
+    return written(bench)
 
 
 def only_expected(message: str, expected: list[str] | None = None) -> bool:

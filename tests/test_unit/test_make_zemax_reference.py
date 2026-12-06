@@ -145,7 +145,11 @@ def run_as_exported(tmp_path, monkeypatch, settings, system, name="as_exported")
     monkeypatch.setattr(reference, "surface_rows", lambda run, hx, hy, label: [dict(label)])
     for module in (reference, zemax_windows):  # the prescription, and every other analysis
         monkeypatch.setattr(module, "run_analysis", lambda run, name, *_: analyses.append(name))
-    monkeypatch.setattr(reference, "save_as_zemax_writes_it", lambda *_: None)
+    monkeypatch.setattr(
+        reference,
+        "save_as_zemax_writes_it",
+        lambda run, source, name: analyses.append(f"{name}/saved_by_zemax"),
+    )
     reference.do_own_fields(run, tmp_path / "design.zmx", name)
     return run, analyses
 
@@ -157,6 +161,15 @@ def test_an_exported_design_is_run_at_its_own_fields(tmp_path, monkeypatch):
     header = (tmp_path / "as_exported/field_scan.csv").read_text().splitlines()[0]
     assert header.startswith("field_y_mm,")
     assert len((tmp_path / "as_exported/surfaces.csv").read_text().splitlines()) == 3
+
+
+def test_a_bench_with_a_vendors_box_spliced_in_is_not_saved_by_zemax(tmp_path, monkeypatch):
+    # The file Zemax is given holds the vendor's surfaces, which are never committed.
+    _, analyses = run_as_exported(tmp_path, monkeypatch, exported_settings(), system_as_read())
+    assert "as_exported/saved_by_zemax" in analyses
+    settings = exported_settings() | {"black_box_files": {"Maker Box": "../../blackbox/Box"}}
+    _, analyses = run_as_exported(tmp_path / "bench", monkeypatch, settings, system_as_read())
+    assert "as_exported/saved_by_zemax" not in analyses
 
 
 def test_a_design_with_only_the_axis_has_no_field_scan(tmp_path, monkeypatch):

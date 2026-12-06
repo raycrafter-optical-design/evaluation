@@ -1,11 +1,11 @@
 {
  "raycrafter": "fold_clipping_mirror.raycrafter",
- "raycrafter_sha256": "93c50373eb9cf4c156b91bb556eb42403a8616d816e143fd8bb8c29e1972f2f5",
+ "raycrafter_sha256": "e442f2fbd1cb9b498bfe1d80ac853b9f938b288917d22435796bb0cbaf873b2b",
  "zmx": "fold_clipping_mirror.zmx",
  "zmx_sha256": "5d28a5d5e3af130f4a6aa957b214c641000740fc69ab46edba211292611b8f3e",
  "versions": {
   "optiland": "0.6.3",
-  "raycrafter": "0.0.9.dev63+gd5d3377b4",
-  "raycrafter_commit": "d5d3377b40443593cb14b1a34265eae860570e5e"
+  "raycrafter": "0.0.11.dev62+g6dc820f2c",
+  "raycrafter_commit": "6dc820f2c8e082a640cb49aeae4b075d239d60f6"
  }
 }

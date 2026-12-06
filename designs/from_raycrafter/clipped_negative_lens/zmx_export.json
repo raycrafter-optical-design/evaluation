@@ -1,11 +1,11 @@
 {
  "raycrafter": "clipped_negative_lens.raycrafter",
- "raycrafter_sha256": "201fa877366a7da9d763400c1a7478c27e94d434990b6b0bb37c0a2c0aee5750",
+ "raycrafter_sha256": "26bf4b9a82dc9b2f7876f72b855b6bd5063cb241520130e772decebcfb9f364a",
  "zmx": "clipped_negative_lens.zmx",
  "zmx_sha256": "74c3a9b29996bbe0bff995fa44bace845997359f7da25b6d35a812902a264938",
  "versions": {
   "optiland": "0.6.3",
-  "raycrafter": "0.0.9.dev63+gd5d3377b4",
-  "raycrafter_commit": "d5d3377b40443593cb14b1a34265eae860570e5e"
+  "raycrafter": "0.0.11.dev62+g6dc820f2c",
+  "raycrafter_commit": "6dc820f2c8e082a640cb49aeae4b075d239d60f6"
  }
 }

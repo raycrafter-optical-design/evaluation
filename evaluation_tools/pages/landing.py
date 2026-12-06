@@ -20,6 +20,7 @@ RAYCRAFTER_GROUPS = {
     "ideal_lens": "Ideal lens: the path across a paraxial surface",
     "finite_objects": "Finite objects and distortion",
     "stops_clipping": "Stops and clipping",
+    "black_box_benches": "Benches with a vendor's black box",
 }
 
 

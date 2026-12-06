@@ -26,6 +26,12 @@ and ``vendor_sha256`` (the SHA-256 of each file, by key, checked before a run). 
 copy is never touched) and the ``.ZBB`` is given to Zemax by the same rule as an archive's: placed
 in ``BlackBoxes`` if absent, never replacing one of the same name, and refused if that differs.
 
+A bench made in RayCrafter with a vendor's black box on it (``cousa_with_*_scan_engine``) has no
+vendor files of its own: its settings' ``black_box_files`` name, for each box, the black-box design
+(``../../blackbox/Cousa``) whose ``vendor/`` holds them. Its exported ``.zmx`` has a placeholder in
+the box's place, and ``opened_lens_file`` gives Zemax that file with the vendor's surfaces spliced
+in (``black_box_splice.py``), the box given to Zemax by the same rule, and records both.
+
 Nothing here reads or alters the contents of a black box.
 """
 
@@ -33,15 +39,22 @@ from __future__ import annotations
 
 import contextlib
 import hashlib
+import json
+import os
 import shutil
 import tempfile
 from collections.abc import Iterator
 from pathlib import Path
 from typing import Any
 
+from evaluation_tools.from_zemax import black_box_splice
+
 BLACK_BOX_SUFFIX = ".zbb"
 LENS_FILE_SUFFIXES = (".zmx", ".zos")
 LOOSE_FILE_KEYS = ("zmx", "zbb", "zda")  # a loose vendor download's files, by settings key
+# A design made in RayCrafter with a black box on its bench: {part number: the black-box design
+# that holds the vendor's files}. Its exported ``.zmx`` has a placeholder for each box.
+BOX_FILES_KEY = "black_box_files"
 
 
 def is_black_box(settings: dict[str, Any]) -> bool:
@@ -75,6 +88,8 @@ def vendor_file_problem(design_dir: Path, settings: dict[str, Any]) -> str | Non
         A message that says where to download a missing file, or which file is not the one the
         design was made with (``vendor_sha256``).
     """
+    if BOX_FILES_KEY in settings:
+        return box_files_problem(design_dir, settings)
     if "zar" in settings:
         archive = design_dir / settings["zar"]
         if archive.exists():
@@ -103,6 +118,42 @@ def vendor_file_problem(design_dir: Path, settings: dict[str, Any]) -> str | Non
                 f"{paths[key]} is not the file this design was made with (SHA-256 {found}, "
                 f"expected {expected}). Nothing was analysed: the vendor may have changed it."
             )
+    return None
+
+
+def has_spliced_box(settings: dict[str, Any]) -> bool:
+    """Whether Zemax is given the design's export with a vendor's black box spliced in. A lens
+    file Zemax saves of it holds the vendor's surfaces, so the run does not keep one."""
+    return BOX_FILES_KEY in settings
+
+
+def vendor_designs(design_dir: Path, settings: dict[str, Any]) -> dict[str, tuple[Path, dict]]:
+    """The black-box designs a bench's boxes come from: part number -> (folder, its settings).
+
+    Raises
+    ------
+    SystemExit
+        If a named design has no ``zemax_analyses.json`` or is not a black-box design.
+    """
+    found = {}
+    for part, relative in settings[BOX_FILES_KEY].items():
+        folder = Path(os.path.normpath(design_dir / relative))
+        path = folder / "zemax_analyses.json"
+        if not path.is_file():
+            raise SystemExit(f"{BOX_FILES_KEY}: {part} is from {folder}, which has no {path.name}")
+        vendor_settings = json.loads(path.read_text(encoding="utf-8"))
+        if not is_black_box(vendor_settings):
+            raise SystemExit(f"{BOX_FILES_KEY}: {folder.name} names no vendor files for {part}")
+        found[part] = (folder, vendor_settings)
+    return found
+
+
+def box_files_problem(design_dir: Path, settings: dict[str, Any]) -> str | None:
+    """Why the vendor files of a bench's black boxes cannot be used, or None if they can."""
+    for part, (folder, vendor_settings) in vendor_designs(design_dir, settings).items():
+        problem = vendor_file_problem(folder, vendor_settings)
+        if problem:
+            return f"{part}: {problem}"
     return None
 
 
@@ -262,56 +313,116 @@ def stage_loose_files(
     return lens_folder, box_folder, record
 
 
+def stage_vendor_lens_file(
+    zos: Any, oss: Any, design_dir: Path, settings: dict[str, Any], folder: Path
+) -> tuple[Path, dict[str, Any]]:
+    """The vendor's lens file of a black-box design, unpacked or copied into ``folder``, with its
+    black box given to Zemax, and the record of what was done.
+
+    Raises
+    ------
+    SystemExit
+        If the archive cannot be unpacked, or a black box is not in Zemax's folder or differs
+        from the vendor's of the same name. Zemax is then given a new, empty system.
+    """
+    name = Path(settings["zar"] if "zar" in settings else settings["zbb"]).name
+    try:
+        if "zar" in settings:
+            archive = design_dir / settings["zar"]
+            restored = folder / "restored"
+            restored.mkdir()
+            record = {"zar": settings["zar"], "zar_sha256": sha256_of(archive)}
+            record.update(restore_archive(oss, archive, restored))
+            listed = record["files_in_archive"]
+            box_source = restored
+        else:
+            restored, box_source, loose = stage_loose_files(design_dir, settings, folder)
+            record = {"loose_files": loose}
+            listed = [Path(settings["zbb"]).name]
+        record["black_boxes"] = black_boxes_for_zemax(box_source, black_box_folder(zos), listed)
+        return lens_file_in(restored, Path(settings["zmx"]).name), record
+    except RuntimeError as error:
+        oss.new()
+        raise SystemExit(f"{name}: {error}") from error
+
+
+def spliced_lens_file(
+    zos: Any, oss: Any, design_dir: Path, settings: dict[str, Any], folder: Path
+) -> tuple[Path, dict[str, Any]]:
+    """The design's exported file with the vendor's surfaces in place of each box's placeholder,
+    written to ``folder``, and the record of the vendor files used and of the file made."""
+    exported = design_dir / settings["zmx"]
+    text = black_box_splice.read_zmx_text(exported)
+    wanted = settings[BOX_FILES_KEY]
+    if sorted(black_box_splice.placeholder_parts(text)) != sorted(wanted):
+        raise SystemExit(
+            f"{exported.name} has placeholders for {black_box_splice.placeholder_parts(text)}, "
+            f"the settings' {BOX_FILES_KEY} name {sorted(wanted)}"
+        )
+    records = {}
+    for number, (part, (vendor_dir, vendor_settings)) in enumerate(
+        vendor_designs(design_dir, settings).items()
+    ):
+        staging = folder / f"box_{number}"
+        staging.mkdir()
+        source, record = stage_vendor_lens_file(zos, oss, vendor_dir, vendor_settings, staging)
+        try:
+            text = black_box_splice.spliced(text, black_box_splice.read_zmx_text(source), part)
+        except ValueError as error:
+            oss.new()
+            raise SystemExit(f"{exported.name}: {error}") from error
+        records[part] = {"vendor_design": wanted[part], **record}
+    merged = folder / exported.name
+    merged.write_text(text, encoding="utf-8", newline="\n")
+    return merged, {"black_box_files": records, "spliced": file_record(merged)}
+
+
 @contextlib.contextmanager
 def opened_lens_file(
     zos: Any, oss: Any, design_dir: Path, settings: dict[str, Any]
 ) -> Iterator[tuple[Path, dict[str, Any] | None]]:
     """The lens file of a design, unpacked from its archive (or copied from its loose vendor
-    files) first if it has one.
+    files) first if it has one, or with its black boxes' vendor surfaces spliced in.
 
     Used as ``with opened_lens_file(...) as (source, archive):``. For a design without ``zar``
     or ``zbb``, ``source`` is ``design_dir / settings["zmx"]`` and ``archive`` is None. For an
     archive it is unpacked into a temporary folder, its black boxes are checked, and ``archive``
     records what was done (with the archive's SHA-256). For loose files (``zbb``), ``archive``
     has ``loose_files`` (name, size and SHA-256 of each file) instead of ``zar``. Either way
-    ``black_boxes`` records the box Zemax will trace. Zemax is given a new, empty system on the
+    ``black_boxes`` records the box Zemax will trace. For a bench with black boxes
+    (``black_box_files``) ``source`` is the exported file with the vendor's surfaces spliced in
+    (a temporary file), and ``archive`` has one such record for each box and ``spliced``, the
+    name, size and SHA-256 of the file Zemax is given. Zemax is given a new, empty system on the
     way out, so that it lets go of the files before they are removed.
 
     Raises
     ------
     SystemExit
         If a vendor file is missing or not the one the design names (``vendor_file_problem``),
-        the archive cannot be unpacked, or a black box is not in Zemax's folder or differs from
-        the vendor's of the same name.
+        the archive cannot be unpacked, a black box is not in Zemax's folder or differs from
+        the vendor's of the same name, or an exported file has a placeholder the settings do not
+        account for (or the settings name one it has not).
     """
-    if not is_black_box(settings):
-        yield design_dir / settings["zmx"], None
+    if BOX_FILES_KEY not in settings and not is_black_box(settings):
+        exported = design_dir / settings["zmx"]
+        if exported.is_file() and black_box_splice.has_placeholder(
+            black_box_splice.read_zmx_text(exported)
+        ):
+            raise SystemExit(
+                f"{exported.name} has a black box's placeholder, and the settings have no "
+                f"{BOX_FILES_KEY}: Zemax would trace a plain gap."
+            )
+        yield exported, None
         return
     problem = vendor_file_problem(design_dir, settings)
     if problem:
         raise SystemExit(problem)
     with tempfile.TemporaryDirectory(ignore_cleanup_errors=True) as temporary:
         folder = Path(temporary)
-        try:
-            if "zar" in settings:
-                archive = design_dir / settings["zar"]
-                name = archive.name
-                restored = folder / "restored"
-                restored.mkdir()
-                record = {"zar": settings["zar"], "zar_sha256": sha256_of(archive)}
-                record.update(restore_archive(oss, archive, restored))
-                listed = record["files_in_archive"]
-                box_source = restored
-            else:
-                name = Path(settings["zbb"]).name
-                restored, box_source, loose = stage_loose_files(design_dir, settings, folder)
-                record = {"loose_files": loose}
-                listed = [Path(settings["zbb"]).name]
-            record["black_boxes"] = black_boxes_for_zemax(box_source, black_box_folder(zos), listed)
-            source = lens_file_in(restored, Path(settings["zmx"]).name)
-        except RuntimeError as error:
-            oss.new()
-            raise SystemExit(f"{name}: {error}") from error
+        if BOX_FILES_KEY in settings:
+            source, record = spliced_lens_file(zos, oss, design_dir, settings, folder)
+        else:
+            source, record = stage_vendor_lens_file(zos, oss, design_dir, settings, folder)
         try:
             yield source, record
         finally:

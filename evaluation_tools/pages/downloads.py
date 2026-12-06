@@ -6,7 +6,9 @@ only links to them (``download`` attribute, file name and size shown). Nothing e
 published for the purpose, and a vendor's file never is: a black box has only the RayCrafter
 bench, which ``blackbox/raycrafter_comparison.py`` saves beside ``design.json``.
 
-* ``designs/from_raycrafter/<name>/``: ``<name>.raycrafter`` and the exported ``<name>.zmx``.
+* ``designs/from_raycrafter/<name>/``: ``<name>.raycrafter`` and the exported ``<name>.zmx`` (for a
+  bench with a vendor's black box, the file with a placeholder for the box: Zemax was run on it
+  with the vendor's surfaces put in, which are never published).
 * ``designs/from_zemax/<name>/``: the source ``.zmx`` (``design.json``'s ``zmx``).
 * ``designs/blackbox/<name>/``: ``<name>.raycrafter`` only.
 
@@ -21,8 +23,17 @@ import urllib.parse
 from pathlib import Path
 
 from evaluation_tools.designs import load_json
+from evaluation_tools.from_zemax import black_box_splice
 
 PAGE_TO_DESIGN = "../"  # the page is in <design>/HTML_summary/
+
+
+def zmx_label(zmx: Path) -> str:
+    """What an exported ``.zmx`` is called on its button. A bench with a vendor's black box has
+    only a placeholder for the box in it (the vendor's file is never published), and says so."""
+    if black_box_splice.has_placeholder(black_box_splice.read_zmx_text(zmx)):
+        return ".zmx exported by RayCrafter (the vendor's black box is a placeholder in it)"
+    return ".zmx exported by RayCrafter"
 
 
 def download_files(design_dir: Path) -> list[tuple[str, Path]]:
@@ -34,7 +45,7 @@ def download_files(design_dir: Path) -> list[tuple[str, Path]]:
     if design_dir.parent.name == "from_raycrafter":
         zmx = design_dir / f"{design_dir.name}.zmx"
         if zmx.is_file():
-            files.append((".zmx exported by RayCrafter", zmx))
+            files.append((zmx_label(zmx), zmx))
     elif design_dir.parent.name == "from_zemax":
         name = load_json(design_dir / "design.json").get("zmx")
         if name and (design_dir / name).is_file():

@@ -1,11 +1,11 @@
 {
  "raycrafter": "stopped_down_beam_relay.raycrafter",
- "raycrafter_sha256": "1d099084f99e360b1e487e7190346007512401e10accd02b00ea533ac8f6365d",
+ "raycrafter_sha256": "4ed152aa35ce52d6329016560daf63459a28a45e4a311ea8058d89f4efb4f27b",
  "zmx": "stopped_down_beam_relay.zmx",
  "zmx_sha256": "6ad2a273608500ff05d4844c1a2494744a1187c40c1a54419b74a449cd0b5630",
  "versions": {
   "optiland": "0.6.3",
-  "raycrafter": "0.0.9.dev63+gd5d3377b4",
-  "raycrafter_commit": "d5d3377b40443593cb14b1a34265eae860570e5e"
+  "raycrafter": "0.0.11.dev62+g6dc820f2c",
+  "raycrafter_commit": "6dc820f2c8e082a640cb49aeae4b075d239d60f6"
  }
 }

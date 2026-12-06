@@ -1,0 +1,13 @@
+{
+ "name": "cousa_with_paraxial_scan_engine",
+ "group": "black_box_benches",
+ "title": "Cousa behind a paraxial scan engine",
+ "summary": "The same scan engine with ideal lenses: paraxial f = +50 mm and f = +100 mm in front of Pacific Optica's Cousa, a 5 mm Gaussian beam at 920 nm scanned over +-7.5 degrees (a 10 mm beam in the box). RayCrafter uses its Cousa surrogate; Zemax the vendor's own file.",
+ "tests": "A vendor's black box behind ideal lenses: does RayCrafter's packaged Cousa surrogate give what Zemax's real Cousa gives for a 10 mm beam (NA 0.25) at a field of 3.75 degrees, with nothing from the lenses to blame?",
+ "raycrafter_project": "cousa_with_paraxial_scan_engine.raycrafter",
+ "zmx": "cousa_with_paraxial_scan_engine.zmx",
+ "wavelengths_um": [
+  0.92
+ ],
+ "lede": "Rob's scan engine for Pacific Optica's Cousa with ideal lenses, paraxial f = +50 mm and f = +100 mm, which turn a 5 mm beam into a 10 mm one. RayCrafter traces its packaged Cousa surrogate; Zemax traces the vendor's own file, put into the export in place of a placeholder.<!--more-->RayCrafter cannot write a black box to a <code>.zmx</code>, so the exported file has three flat surfaces in its place and <code>make_zemax_reference.py</code> puts the vendor's input plane, box and output plane there before Zemax loads it (<code>black_box_splice.py</code>); the vendor's files are in the git-ignored <code>designs/blackbox/Cousa/vendor/</code>. The vendor's back aperture (10 mm radius) clips the beam in Zemax, as the surrogate's clipping does in RayCrafter. The bench's -7.5 degree beam is the +7.5 degree beam for round parts; RayCrafter's export writes each pair of absolute angles once, so Zemax has fields 0 and 7.5 degrees and the comparison puts RayCrafter's +7.5 degree beam beside them. The image plane is where the bench has it (about 20.4 mm behind the box), not at best focus. The Cousa alone, against the vendor's file, is <a href=\"../../../blackbox/Cousa/HTML_summary/index.html\">its own page</a>."
+}

@@ -12,7 +12,7 @@ from pathlib import Path
 from typing import Any
 
 from evaluation_tools.from_raycrafter.export_record import record_problems
-from evaluation_tools.from_zemax.zemax_archive import is_black_box
+from evaluation_tools.from_zemax.zemax_archive import has_spliced_box, is_black_box
 
 REPO_ROOT = Path(__file__).resolve().parents[2]
 # Black-box lenses (``blackbox``) are vendor files in Zemax, reproduced by a fitted surrogate.
@@ -562,7 +562,9 @@ def list_plan(design_dir: Path, settings: dict[str, Any]) -> None:
                 values, unit = settings["field_sweep"]["fields_y_deg"], "deg"
         print("    at", ", ".join(f"{value:g}" for value in values), f"{unit}:", end=" ")
         print(", ".join(a[0] for a in beam_analyses(sampling, 1)))
-    if "as_exported" in settings:
+    if "as_exported" in settings and has_spliced_box(settings):
+        print("  no saved_by_zemax.zmx: the file Zemax is given holds the vendor's black box")
+    elif "as_exported" in settings:
         print("  as_exported/saved_by_zemax.zmx: the export as Zemax writes it")
     if "index_wavelengths_um" in settings:
         listed = ", ".join(f"{value:g}" for value in settings["index_wavelengths_um"])
