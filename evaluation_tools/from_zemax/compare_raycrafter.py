@@ -32,7 +32,7 @@ import json
 import math
 import sys
 import warnings
-from collections.abc import Callable
+from collections.abc import Callable, Sequence
 from pathlib import Path
 from typing import Any
 
@@ -423,6 +423,12 @@ def compare_fields(bench: Bench, design_dir: Path, system: str | None = None) ->
         for row, angle in zip(numbers, angles)
         if (rays[row["field"]]["vignetteCode"] != 0).any()
     }
+    clear_fields = zemax_clear_fields(folder)
+    clear_at_deg = [
+        abs(float(angle))
+        for row, angle in zip(numbers, angles)
+        if row["field"] in clear_fields and not (rays[row["field"]]["vignetteCode"] != 0).any()
+    ]
     extras = read_extra_fields(folder)
     if extras:
         # Zemax's extra detailed fields are detailed fields too: where its apertures stop rays
@@ -459,7 +465,7 @@ def compare_fields(bench: Bench, design_dir: Path, system: str | None = None) ->
     first_stopped_deg = None
     if scanned:
         first_stopped_deg = first_angle_with_stopped_rays(
-            stopped_at_deg, bench, indices[0], largest, points
+            stopped_at_deg, bench, indices[0], largest, points, clear_at_deg
         )
     if first_stopped_deg is not None:
         for scan_result in [result, *result["other_wavelengths"]]:
@@ -656,8 +662,30 @@ def extra_field_entries(
     return entries
 
 
+def zemax_clear_fields(folder: Path) -> set:
+    """Zemax's detailed fields (numbers as in ``fields.csv``) where none of its traced rays is
+    stopped, the image surface's aperture included (``surfaces.csv``, last surface: its
+    ``vignetted`` counts rays that ``rays_at_image.csv`` shows as through, see
+    ``compare_vignetting``). Empty where ``surfaces.csv`` was not made."""
+    path = folder / "surfaces.csv"
+    if not path.exists():
+        return set()
+    surfaces = zemax.read_table(path)
+    last_surface = max(row["surface"] for row in surfaces)
+    return {
+        row["field"]
+        for row in surfaces
+        if row["surface"] == last_surface and int(row["vignetted"]) == 0
+    }
+
+
 def first_angle_with_stopped_rays(
-    stopped_at_deg: dict[float, float], bench: Bench, index: int, largest_deg: float, points: int
+    stopped_at_deg: dict[float, float],
+    bench: Bench,
+    index: int,
+    largest_deg: float,
+    points: int,
+    clear_at_deg: Sequence[float] = (),
 ) -> float | None:
     """The smallest angle (deg) at which either program stops rays; None if neither does.
 
@@ -666,13 +694,21 @@ def first_angle_with_stopped_rays(
     (``stopped_at_deg``), which can lie well beyond the angle where vignetting starts
     (US005899585: 28.5 deg against about 18 to 20 deg, where the scan's spot was 47.5 % off).
     RayCrafter's vignetting analysis of the same apertures is therefore also used, on the scan's
-    own grid: the first angle where it transmits less than all the light launched.
+    own grid: the first angle where it transmits less than all the light launched. But not up to
+    a detailed field where Zemax's rays all get through (``clear_at_deg``, below its first
+    stopped one; ``zemax_clear_fields``): there Zemax's operand counts no stopped ray, and a scan
+    cut by RayCrafter's stops alone would hide that RayCrafter stops light Zemax does not
+    (blackbox/Cousa, whose stop is Zemax's pupil while RayCrafter's beam is as wide across its
+    own direction).
     """
     candidates = list(stopped_at_deg.values())
+    zemax_first_deg = min(candidates, default=math.inf)
+    clear_up_to_deg = max((a for a in clear_at_deg if a < zemax_first_deg), default=-math.inf)
     swept = bench.vignetting(index, max_angle_deg=largest_deg, points=points)
     transmitted = np.asarray(swept.transmitted, dtype=float)
     angles_deg = np.asarray(swept.angles_deg, dtype=float)
-    clipped = np.flatnonzero(transmitted < 1 - 1e-6)
+    beyond_clear = np.abs(angles_deg) > clear_up_to_deg + 1e-9
+    clipped = np.flatnonzero((transmitted < 1 - 1e-6) & beyond_clear)
     if clipped.size:
         candidates.append(float(angles_deg[clipped[0]]))
     return min(candidates) if candidates else None

@@ -502,6 +502,37 @@ def test_a_scan_is_cut_at_the_first_angle_where_either_program_stops_rays():
     assert compare_raycrafter.first_stopped_deg_found_by({8.0: 8.0}, 8.0) == "zemax"
 
 
+def test_a_scan_is_not_cut_where_zemax_own_rays_all_get_through():
+    # blackbox/Cousa (pin cce2c37): RayCrafter's beam is clipped at the stop from 1.5 deg, while
+    # Zemax's rays all get through at its detailed fields up to 3 deg (its stop is its pupil).
+    # Cutting the scan there hid that RayCrafter stops light Zemax does not.
+    angles = np.linspace(0.0, 20.0, 11)
+    transmitted = np.array([1, 1, 1, 1, 1, 1, 0.99, 0.9, 0.5, 0.1, 0.0])  # clipped from 12 deg
+
+    class Bench:
+        def vignetting(self, index, max_angle_deg, points):
+            return SimpleNamespace(angles_deg=angles, transmitted=transmitted)
+
+    first = compare_raycrafter.first_angle_with_stopped_rays
+    assert first({}, Bench(), 0, 20.0, 11, clear_at_deg=[0.0, 20.0]) is None
+    # Zemax clear at 14 deg and stopped at 18: RayCrafter's analysis counts only beyond 14 deg
+    assert first({18.0: 18.0}, Bench(), 0, 20.0, 11, clear_at_deg=[0.0, 14.0]) == 16.0
+    # a clear field beyond Zemax's first stopped one says nothing about the angles before it
+    assert first({8.0: 8.0}, Bench(), 0, 20.0, 11, clear_at_deg=[19.0]) == 8.0
+    assert first({16.0: 16.0}, Bench(), 0, 20.0, 11, clear_at_deg=[10.0]) == 12.0
+
+
+def test_a_field_is_clear_only_if_the_image_aperture_stops_none_of_its_rays(tmp_path):
+    # twinkle_collection at 6 deg: rays_at_image.csv shows every ray through, but the image
+    # surface's aperture stops 19 of 1261 (surfaces.csv, last surface): not a clear field.
+    (tmp_path / "surfaces.csv").write_text(
+        "field,surface,rays,vignetted\n1,1,1261,0\n1,2,1261,0\n2,1,1261,0\n2,2,1261,19\n",
+        encoding="utf-8",
+    )
+    assert compare_raycrafter.zemax_clear_fields(tmp_path) == {1.0}
+    assert compare_raycrafter.zemax_clear_fields(tmp_path / "missing") == set()
+
+
 def test_a_scan_nobody_stops_rays_in_is_not_cut():
     class Bench:
         def vignetting(self, index, max_angle_deg, points):
