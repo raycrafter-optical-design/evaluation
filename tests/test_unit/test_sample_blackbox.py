@@ -119,6 +119,37 @@ def test_a_domain_zemax_does_not_launch_stops_the_sampling():
         sampling.check_domain(SimpleNamespace(trace=lambda *a: trace(*a, radius=10.0)), domain)
 
 
+def test_a_ray_zemax_does_not_trace_is_reported_with_its_codes_and_wavelength():
+    domain = {"pupil_radius_mm": 13.0, "largest_field_deg": 5.5}
+    tangent = math.tan(math.radians(5.5))
+
+    def trace(rays, surface, wave):
+        out = []
+        for hx, hy, px, py in rays:
+            if wave == 2 and hy == 1.0:
+                out.append(
+                    {"error": 2, "vignette": 0, "x": 0.0, "y": 0.0, "l": 0.0, "m": 0.0, "n": 0.0}
+                )
+                continue
+            n = 1 / math.sqrt(1 + (hy * tangent) ** 2)
+            out.append(
+                {
+                    "error": 0,
+                    "vignette": 0,
+                    "x": px * 13.0,
+                    "y": py * 13.0,
+                    "l": 0.0,
+                    "m": hy * tangent * n,
+                    "n": n,
+                }
+            )
+        return out
+
+    sampling.check_domain(SimpleNamespace(trace=trace), domain)  # wavelength 1 only
+    with pytest.raises(RuntimeError, match=r"wavelength 2, .*error code 2"):
+        sampling.check_domain(SimpleNamespace(trace=trace), domain, waves=3)
+
+
 # ---------------------------------------------- probing a design (review round 14)
 
 
