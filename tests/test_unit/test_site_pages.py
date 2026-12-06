@@ -110,14 +110,19 @@ def test_every_design_is_listed_exactly_once_across_the_section_pages(committed_
         for kind in section_pages.SECTION_TITLES
     }
     for entry in committed_entries:
-        link = f'href="{entry["dir_name"]}/HTML_summary/index.html"'
-        listed_on = [kind for kind, page in pages.items() if link in page]
+        # a link is relative to the section page: from the entry's own kind, or "../<kind>/" from
+        # another section that lists it (the benches with a black box are listed under black boxes)
+        link = re.compile(
+            rf'href="(\.\./{entry["kind"]}/)?{re.escape(entry["dir_name"])}/HTML_summary/index.html"'
+        )
+        listed_on = [kind for kind, page in pages.items() if link.search(page)]
         if landing.is_waiting(entry):
             continue  # no page yet, so no link; its title is listed
-        assert listed_on == [entry["kind"]], entry["dir_name"]
-        assert pages[entry["kind"]].count(link) == 1, entry["dir_name"]
+        section = landing.section_kind(entry)
+        assert listed_on == [section], entry["dir_name"]
+        assert len(link.findall(pages[section])) == 1, entry["dir_name"]
     for entry in committed_entries:
-        assert pages[entry["kind"]].count(html.escape(entry["design"]["title"])) >= 1
+        assert pages[landing.section_kind(entry)].count(html.escape(entry["design"]["title"])) >= 1
 
 
 def test_every_design_folder_with_a_page_is_in_a_section(committed_entries):

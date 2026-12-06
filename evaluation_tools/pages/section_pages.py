@@ -10,17 +10,22 @@ that, a design is its own box, named after its folder (``designs/blackbox/<lens>
 from __future__ import annotations
 
 import html
+import re
 from datetime import date
 from pathlib import Path
 
 from evaluation_tools.designs import BLACKBOX, FROM_RAYCRAFTER, FROM_ZEMAX
 from evaluation_tools.pages import site_frame
 from evaluation_tools.pages.landing import (
+    BENCHES_GROUP,
+    BENCHES_HEADING,
     RAYCRAFTER_GROUPS,
     counts_html,
     glance_row_html,
     group_key,
     group_row_html,
+    is_waiting,
+    section_kind,
 )
 from evaluation_tools.pages.output import write_page
 
@@ -61,8 +66,8 @@ EMPTY_SECTION = "<p>No designs yet.</p>"
 
 
 def section_entries(entries: list[dict], kind: str) -> list[dict]:
-    """The entries of one kind, in the order they were built."""
-    return [entry for entry in entries if entry["kind"] == kind]
+    """The entries listed in one section, in the order they were built (``landing.section_kind``)."""
+    return [entry for entry in entries if section_kind(entry) == kind]
 
 
 def sum_counts(entries: list[dict], key: str) -> dict[str, int]:
@@ -75,7 +80,10 @@ def sum_counts(entries: list[dict], key: str) -> dict[str, int]:
 
 
 def black_box_name(entry: dict) -> str:
-    """The black box a design belongs to: ``black_box`` in its design.json, else its folder name."""
+    """The black box a design belongs to: ``black_box`` in its design.json, else its folder name.
+    The benches made in RayCrafter with a vendor's black box are one sub-section of their own."""
+    if entry["design"].get("group") == BENCHES_GROUP:
+        return BENCHES_HEADING
     return entry["design"].get("black_box") or entry["dir_name"]
 
 
@@ -108,12 +116,17 @@ def tile_note(kind: str, members: list[dict]) -> str:
         return f"Made in RayCrafter, exported and run in Zemax{suffix}."
     if not members:
         return "None yet."
-    boxes = len({black_box_name(entry) for entry in members})
-    waiting = sum(1 for entry in members if "counts" not in entry)
+    boxes = len({black_box_name(entry) for entry in members} - {BENCHES_HEADING})
+    benches = sum(1 for entry in members if entry["design"].get("group") == BENCHES_GROUP)
+    waiting = sum(1 for entry in members if is_waiting(entry))
     suffix = f"; {waiting} awaiting a Zemax run" if waiting else ""
     plural = "es" if boxes != 1 else ""
+    bench_note = (
+        f", and {benches} bench{'es' if benches != 1 else ''} made in RayCrafter" if benches else ""
+    )
     return (
-        f"{boxes} black box{plural}, tested through a surrogate in RayCrafter and Optiland{suffix}."
+        f"{boxes} black box{plural}, tested through a surrogate in RayCrafter and Optiland"
+        f"{bench_note}{suffix}."
     )
 
 
@@ -176,12 +189,17 @@ def blackbox_body(entries: list[dict]) -> str:
     members = section_entries(entries, BLACKBOX_KIND)
     if not members:
         return NO_BLACK_BOXES
-    names = sorted({black_box_name(entry) for entry in members})
+    names = sorted(
+        {black_box_name(entry) for entry in members}, key=lambda n: (n == BENCHES_HEADING, n)
+    )
     parts = []
     for name in names:
         designs = [entry for entry in members if black_box_name(entry) == name]
-        rows = rows_from_section_page(designs, BLACKBOX_KIND)
-        anchor = html.escape(name.replace(" ", "-"))
+        rows = [
+            row.replace(f'href="designs/{FROM_RAYCRAFTER}/', f'href="../{FROM_RAYCRAFTER}/')
+            for row in rows_from_section_page(designs, BLACKBOX_KIND)
+        ]
+        anchor = re.sub(r"[^A-Za-z0-9_-]+", "-", name).strip("-")
         parts.append(
             f'<section id="box-{anchor}" class="blackbox-group">\n  <h2>{html.escape(name)}</h2>\n'
             f"{table_html(rows)}\n</section>"
