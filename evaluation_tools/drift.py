@@ -1,4 +1,5 @@
-"""The drift guard: rows whose difference from Zemax grew more than 2x since the previous pin.
+"""The drift guard: rows whose difference from Zemax grew more than 2x since the previous pin
+(RayCrafter's pinned commit or Optiland's version).
 
 A looser Match (S / 100 rather than the numerical precision) could otherwise let a difference grow
 without anyone noticing, so on each move of the RayCrafter pin every row whose difference grew by
@@ -6,9 +7,10 @@ more than a factor of two is listed, even if it is still a Match (evaluation #16
 
 Where the previous numbers come from: ``verdict_rows.json`` in the repository root, written by
 ``build_summary`` and committed with the pages. It holds every row's numerical difference and the
-RayCrafter pin it was built with. The previous stored result is the newest commit of that file
-whose pin differs from the pin in use, read from git history (``git show``); so rebuilding after
-the move is committed still shows the move, and a rebuild with no move shows nothing.
+RayCrafter pin and Optiland version it was built with. The previous stored result is the newest
+commit of that file whose pin or Optiland version differs from those in use, read from git history
+(``git show``); so rebuilding after the move is committed still shows the move, and a rebuild with
+no move shows nothing.
 
 A row is listed only if its new difference is also above the numerical precision of its
 quantity (``route_b``): growth inside rounding is not drift.
@@ -43,7 +45,7 @@ def row_key(tool: str, entry: dict, label: str) -> str:
     return f"{tool}|{entry['kind']}/{entry['dir_name']}|{label}"
 
 
-def snapshot_of(entries: list[dict], pin: str) -> dict:
+def snapshot_of(entries: list[dict], pin: str, optiland_version: str = "") -> dict:
     """Every row of every design that has a finite numerical difference, with the pin that made it.
 
     Parameters
@@ -52,11 +54,14 @@ def snapshot_of(entries: list[dict], pin: str) -> dict:
         From ``build_summary.build_entries`` (rows as ``comparison.verdicts`` keeps them).
     pin : str
         The RayCrafter commit in use (``versions.versions()["raycrafter_commit"]``).
+    optiland_version : str
+        The Optiland version in use (``versions.versions()["optiland"]``).
 
     Returns
     -------
     dict
-        ``raycrafter_pin`` and ``rows``: ``{key: {"delta", "route_b", "result"}}``.
+        ``raycrafter_pin``, ``optiland_version`` and ``rows``:
+        ``{key: {"delta", "route_b", "result"}}``.
     """
     rows: dict[str, dict] = {}
     for entry in entries:
@@ -75,13 +80,14 @@ def snapshot_of(entries: list[dict], pin: str) -> dict:
                         "route_b": row.get("route_b", 0.0),
                         "result": row["result"],
                     }
-    return {"raycrafter_pin": pin, "rows": rows}
+    return {"raycrafter_pin": pin, "optiland_version": optiland_version, "rows": rows}
 
 
 def write_snapshot(entries: list[dict], root: Path = REPO_ROOT) -> Path:
     """Write ``verdict_rows.json`` for the entries just built; return its path."""
     path = root / SNAPSHOT_NAME
-    snapshot = snapshot_of(entries, versions()["raycrafter_commit"])
+    in_use = versions()
+    snapshot = snapshot_of(entries, in_use["raycrafter_commit"], in_use["optiland"])
     path.write_text(json.dumps(snapshot, indent=0, sort_keys=True) + "\n", encoding="utf-8")
     return path
 
@@ -97,9 +103,10 @@ def _git(root: Path, *arguments: str) -> str | None:
     return run.stdout
 
 
-def previous_snapshot(root: Path, pin: str) -> dict | None:
+def previous_snapshot(root: Path, pin: str, optiland_version: str | None = None) -> dict | None:
     """The newest stored snapshot (git history of ``verdict_rows.json``) made with another pin
-    than ``pin``; None if there is none."""
+    than ``pin``, or (if given) another Optiland version than ``optiland_version``; None if there
+    is none."""
     commits = _git(root, "log", f"-{HISTORY_LIMIT}", "--format=%H", "--", SNAPSHOT_NAME)
     for commit in (commits or "").split():
         text = _git(root, "show", f"{commit}:{SNAPSHOT_NAME}")
@@ -107,6 +114,9 @@ def previous_snapshot(root: Path, pin: str) -> dict | None:
             continue
         snapshot = json.loads(text)
         if snapshot.get("raycrafter_pin") != pin:
+            return snapshot
+        stored_optiland = snapshot.get("optiland_version")  # absent in the first snapshots
+        if optiland_version is not None and stored_optiland not in (None, optiland_version):
             return snapshot
     return None
 
@@ -141,11 +151,12 @@ def grown(current: dict, previous: dict, factor: float = GROWTH_FACTOR) -> list[
 def drifted(entries: list[dict], root: Path = REPO_ROOT) -> tuple[list[dict], bool]:
     """The rows that grew more than 2x since the previous stored result, and whether there was a
     previous result to compare with (False: nothing to say, as at the first build)."""
-    pin = versions()["raycrafter_commit"]
-    previous = previous_snapshot(root, pin)
+    in_use = versions()
+    pin, optiland_version = in_use["raycrafter_commit"], in_use["optiland"]
+    previous = previous_snapshot(root, pin, optiland_version)
     if previous is None:
         return [], False
-    return grown(snapshot_of(entries, pin), previous), True
+    return grown(snapshot_of(entries, pin, optiland_version), previous), True
 
 
 def drift_text(found: list[dict], compared: bool) -> str:

@@ -21,13 +21,15 @@ RESULTS = {
 }
 
 
-def row(label="MTF (one wavelength), every field", result="partial"):
+def row(label="MTF (one wavelength), every field", result="partial", delta=0.0101):
     return {
         "label": label,
         "result": result,
         "note": "At RayCrafter's own frequencies",
-        "difference": "0.0101",
+        "difference": f"{delta:.4f}",
         "tolerance": "0.005 / 0.02",
+        "delta": delta,
+        "route_b": 0.005,
     }
 
 
@@ -51,6 +53,16 @@ def test_a_difference_the_shortcut_only_partly_explains_keeps_its_verdict():
 
     assert annotated["result"] == "partial" and "route" not in annotated and "flag" not in annotated
     assert "from 0.0156 to 0.0069" in summary_of(annotated["note"])
+    assert is_improvable(annotated)
+
+
+def test_a_row_that_moved_since_it_was_verified_is_not_route_c():
+    # #141 forced fold_one_away's 0.0101; a later run that makes it 0.025 is not that row, so the
+    # quoted test no longer explains it and it keeps its own verdict
+    [annotated] = linear_mapping.annotate_rows([row(delta=0.025)], "fold_one_away", RESULTS)
+
+    assert annotated["result"] == "partial" and "route" not in annotated
+    assert "keeps its verdict" in summary_of(annotated["note"])
     assert is_improvable(annotated)
 
 

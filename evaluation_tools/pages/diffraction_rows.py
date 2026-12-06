@@ -316,7 +316,7 @@ def weights_the_pupil_differently(entry: dict) -> bool:
     return (
         entry["fft_vs_huygens"] > tolerances.MTF_METHODS_APART
         and entry["density_spread"] > tolerances.PUPIL_DENSITY_SPREAD
-        and entry["outside_range"] <= tolerances.MTF.partial
+        and entry["outside_range"] <= tolerances.MTF_BAND_MARGIN  # its pre-#160 0.02
         and not entry.get("strehl_fails", False)
     )
 

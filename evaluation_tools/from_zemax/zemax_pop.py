@@ -48,7 +48,9 @@ DEFAULT_SAMPLING = 1024
 # enumeration POPBeamTypes may spell it differently between versions.
 UNIFORM_BEAM_NAMES = ("TopHat", "Tophat", "Top_Hat")
 # Words in a beam parameter's name that make it the half-size of a top-hat beam in x or in y.
-SIZE_WORDS = ("size", "radius", "half", "semi")
+# OpticStudio names a Top Hat's half-widths "Waist X" and "Waist Y" (its sample files define "a
+# uniform beam with a waist size of 0.1 mm using the Top Hat beam type"); the others are fallbacks.
+SIZE_WORDS = ("waist", "size", "radius", "half", "semi")
 
 
 def pop_plan(settings: dict[str, Any]) -> dict[str, Any]:
@@ -208,11 +210,14 @@ def do_pop(run: Any, plan: dict[str, Any]) -> None:
     """POP of every field in ``plan``, on the design Zemax has loaded; each field is its own step
     (a failure is recorded in ``run.failed`` and in ``pop/pop_run.json``, and the others go on).
 
-    The semi-diameter of the beam is the entrance pupil's (Zemax's ENPD operand, half of it), so
-    the beam fills the pupil uniformly, as the PSF and MTF of the other analyses assume.
+    The semi-diameter of the beam is the entrance pupil's (Zemax's EPDI operand, half of it, as
+    ``zemax_rays`` reads it), so the beam fills the pupil uniformly, as the PSF and MTF of the
+    other analyses assume. If even that cannot be read, the failure is recorded and
+    ``pop_run.json`` is still written.
     """
     LOG.info("==== pop")
-    semi_diameter_mm = run.operand("ENPD") / 2
+    diameter_mm = run.attempt("pop entrance pupil diameter", lambda: run.operand("EPDI"))
+    semi_diameter_mm = diameter_mm / 2 if diameter_mm else None
     record: dict[str, Any] = {
         "fields": plan["fields"],
         "sampling": plan["sampling"],
@@ -221,6 +226,10 @@ def do_pop(run: Any, plan: dict[str, Any]) -> None:
         "per_field": {},
         "failed": [],
     }
+    if semi_diameter_mm is None:
+        record["failed"].append("pop entrance pupil diameter")
+        run.write_json(f"{POP_FOLDER}/pop_run.json", record)
+        return
     for field in plan["fields"]:
         entry: dict[str, Any] = {}
         record["per_field"][str(field)] = entry

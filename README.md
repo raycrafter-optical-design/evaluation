@@ -39,7 +39,8 @@ lab, or that would change which design you pick), with its reason in `evaluation
 S is the depth of focus (wavelength / NA squared) for focus and axial positions, the Airy radius
 (0.61 wavelength / NA) for ray positions, 10 % for an RMS spot, 1 % for focal length and f-number,
 0.01 waves (or 1 % of Zemax's value, if larger) for RMS wavefront, 0.05 for the Strehl ratio and 0.03
-for the MTF; the NA and wavelength are Zemax's own. Every other quantity keeps its earlier limit as
+for the MTF; the NA is from Zemax's working f-number (real rays, image space), the wavelength
+is the primary one. Every other quantity keeps its earlier limit as
 both S and its numerical precision. One scale serves RayCrafter, Optiland and the surrogates.
 
 - **Match**: the difference is within S/100, or within the earlier match limit (numerical

@@ -1232,7 +1232,8 @@ def run_design(zos: Any, oss: Any, design_dir: Path, settings: dict[str, Any]) -
 def run_pop_only(zos: Any, oss: Any, design_dir: Path, settings: dict[str, Any]) -> int:
     """Only the Physical Optics Propagation of a design that has been run, added to its
     ``Zemax_reference_output/pop/``. Nothing else there is touched (``run.json`` included: the
-    outcome is in ``pop/pop_run.json``); return how many steps failed."""
+    outcome is in ``pop/pop_run.json``, the log with any traceback in ``pop/pop_run.log``); return
+    how many steps failed."""
     destination = design_dir / OUTPUT_FOLDER
     if not (destination / "run.json").exists():
         raise SystemExit(f"{design_dir.name} has not been run: run it first (without --only).")
@@ -1240,9 +1241,22 @@ def run_pop_only(zos: Any, oss: Any, design_dir: Path, settings: dict[str, Any])
         raise SystemExit(f"{design_dir.name}: zemax_analyses.json has no 'pop' settings.")
     with tempfile.TemporaryDirectory(ignore_cleanup_errors=True) as temporary:
         output = Path(temporary)
-        with opened_lens_file(zos, oss, design_dir, settings) as (source, _archive):
-            run = Run(zos, oss, output, settings)
-            run.attempt("pop", lambda: do_pop_step(run, source))
+        (output / "pop").mkdir()
+        handler = logging.FileHandler(output / "pop" / "pop_run.log", mode="w", encoding="utf-8")
+        handler.setFormatter(logging.Formatter("%(asctime)s %(message)s"))
+        LOG.addHandler(handler)
+        run = Run(zos, oss, output, settings)
+        try:
+            LOG.info("%s, pop only, with %s", design_dir.name, software_versions(zos))
+            with opened_lens_file(zos, oss, design_dir, settings) as (source, _archive):
+                run.attempt("pop", lambda: do_pop_step(run, source))
+        except Exception:  # noqa: BLE001  (opening the file: the other designs still run)
+            LOG.error("FAILED pop: could not open %s", design_dir.name)
+            LOG.debug("%s", traceback.format_exc())
+            run.failed.append("pop: open the design")
+        finally:
+            LOG.removeHandler(handler)
+            handler.close()
         for path in sorted(p for p in (output / "pop").rglob("*") if p.is_file()):
             target = destination / path.relative_to(output)
             target.parent.mkdir(parents=True, exist_ok=True)

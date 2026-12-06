@@ -77,8 +77,8 @@ class WorkingConditions:
     wavelength_um : float
         The primary wavelength, in µm.
     f_number : float
-        Zemax's working f-number in image space; the numerical aperture is 1 / (2 f-number), which
-        includes the index of the image space.
+        Zemax's working f-number (image space, real rays); the numerical aperture is
+        1 / (2 f-number), which includes the index of the image space.
     """
 
     wavelength_um: float
@@ -95,15 +95,16 @@ _conditions: WorkingConditions | None = None
 
 def usable_conditions(wavelength_um: object, f_number: object) -> WorkingConditions | None:
     """The conditions for a wavelength (µm) and Zemax's f-number, or None if either is missing,
-    not a positive finite number (an afocal system has an infinite or zero f-number), or beyond
-    f/0.5 (a numerical aperture of 1 is not a beam)."""
+    not a positive finite number (an afocal system has an infinite or zero f-number), beyond
+    f/0.5 (a numerical aperture of 1 is not a beam), or 10000 or more (Zemax's working f-number
+    of a collimated beam is 10000)."""
     try:
         wavelength, number = float(wavelength_um), abs(float(f_number))  # type: ignore[arg-type]
     except (TypeError, ValueError):
         return None
     if not (math.isfinite(wavelength) and math.isfinite(number)) or wavelength <= 0:
         return None
-    if number < 0.5 or number > 1e4:
+    if number < 0.5 or number >= 1e4:
         return None
     return WorkingConditions(wavelength, number)
 
@@ -388,7 +389,7 @@ PUPIL_MAPPING_UNEVEN = 0.005
 # A correct RayCrafter therefore lies between the two Zemax curves, and where they are far apart
 # no Zemax curve is a reference. The row is "not comparable" (shown with all three curves and the
 # numbers, not scored) at a field where BOTH of these hold, RayCrafter lies between the two
-# Zemax curves (within MTF.partial of the band they span: outside it is scored as any difference),
+# Zemax curves (within MTF_BAND_MARGIN of the band they span: outside it is scored as any difference),
 # and the field's Strehl ratio does not fail (``diffraction_rows.strehl_fails``: the band can be
 # 0.15 wide, so a wavefront error could leave RayCrafter's MTF inside it; the Strehl ratio sees it):
 #  * MTF_METHODS_APART: Zemax's two MTFs differ by more than twice the MTF fail limit. A

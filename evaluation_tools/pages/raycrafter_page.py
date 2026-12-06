@@ -433,7 +433,10 @@ def build_design(design_dir: Path, write: bool = True) -> dict:
         # an older export was run, and moved to superseded/ when RayCrafter wrote a new one
         return entry | {"new_export": (design_dir / "superseded").is_dir()}
     results = load_json(path)
-    with tolerances.working_conditions(conditions_of(design, results)):
+    conditions = conditions_of(
+        design, results, reference=design_dir / "Zemax_reference_output" / "as_exported"
+    )
+    with tolerances.working_conditions(conditions):
         rows = zemax_spread.annotate_rows(verdict_rows(results), zemax_spread.summarise(results))
     rows = linear_mapping.annotate_rows(rows, design_dir.name, results)
     scored = [row for row in rows if row["result"]]

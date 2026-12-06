@@ -14,6 +14,7 @@ from evaluation_tools import drift, pop_mtf
 from evaluation_tools.from_zemax import zemax_pop
 from evaluation_tools.pages import tolerances
 from evaluation_tools.pages.rows import is_improvable, status_of
+from evaluation_tools.pages.working_conditions import conditions_of
 from evaluation_tools.pages.zemax_spread import pop_table_html
 
 
@@ -37,7 +38,25 @@ def test_ray_positions_use_the_airy_radius_and_focus_the_depth_of_focus():
 def test_unusable_working_conditions_are_none():
     assert tolerances.usable_conditions(0.5, math.nan) is None
     assert tolerances.usable_conditions(0.5, 1e9) is None
+    assert tolerances.usable_conditions(0.5, 1e4) is None  # Zemax's WFNO of a collimated beam
     assert tolerances.usable_conditions(0.5, 2.0) is not None
+
+
+def test_the_scale_uses_zemax_s_working_f_number(tmp_path):
+    # twinkle_collection: a finite object, image-space (paraxial, object at infinity) f/125.6 but
+    # the cone that forms the image is f/33.0; the Airy radius must come from the f/33.0
+    design = {"wavelengths_um": [0.546074]}
+    compared = {"f_number": {"zemax": 125.55, "zemax_working": 33.01, "raycrafter": 125.5}}
+    assert conditions_of(design, compared).f_number == 33.01
+    # a design made in RayCrafter records only the image-space number; Zemax's fields.csv has WFNO
+    (tmp_path / "fields.csv").write_text(
+        "field,image_space_f_number,working_f_number\n1,0.52,0.715\n", encoding="utf-8"
+    )
+    only_image_space = {"f_number": {"zemax": 0.52, "raycrafter": 0.52}}
+    assert conditions_of(design, only_image_space, reference=tmp_path).f_number == 0.715
+    assert conditions_of(design, only_image_space).f_number == 0.52  # no Zemax file: ISFN
+    # no f-number compared (afocal, collimated): no beam, whatever Zemax's file says
+    assert conditions_of(design, {"first_order": {}}, reference=tmp_path) is None
 
 
 def test_match_within_a_hundredth_of_s_or_the_old_limit_partial_within_s_fail_beyond():
@@ -97,6 +116,25 @@ def test_the_previous_snapshot_is_the_newest_one_made_with_another_pin(tmp_path)
     assert drift.previous_snapshot(tmp_path / "nowhere", "new") is None
 
 
+def test_a_move_of_optiland_alone_is_a_move_too(tmp_path):
+    def git(*arguments: str) -> None:
+        subprocess.run(["git", "-C", str(tmp_path), *arguments], check=True, capture_output=True)
+
+    git("init", "-q")
+    git("config", "user.email", "t@example.com")
+    git("config", "user.name", "t")
+    git("config", "commit.gpgsign", "false")
+    import json
+
+    for optiland, delta in (("0.5.8", 0.001), ("0.5.9", 0.002)):
+        stored = snapshot("same", delta) | {"optiland_version": optiland}
+        (tmp_path / drift.SNAPSHOT_NAME).write_text(json.dumps(stored))
+        git("add", drift.SNAPSHOT_NAME)
+        git("commit", "-q", "-m", optiland)
+    assert drift.previous_snapshot(tmp_path, "same", "0.5.9")["optiland_version"] == "0.5.8"
+    assert drift.previous_snapshot(tmp_path, "same") is None  # RayCrafter alone has not moved
+
+
 def test_the_drift_text_says_when_there_is_nothing_to_compare_with():
     assert "no earlier stored result" in drift.drift_text([], False)
     assert "no row's difference grew" in drift.drift_text([], True)
@@ -112,9 +150,43 @@ def test_the_pop_plan_checks_its_fields_and_sampling():
 
 
 def test_beam_size_parameters_are_found_by_name_or_reported_empty():
-    found = zemax_pop.size_parameters(["Waist X", "Waist Y", "Decenter X", "Order"])
-    assert set(found) <= {"x", "y"}
+    # OpticStudio's Top Hat names its half-widths "Waist X" and "Waist Y"
+    found = zemax_pop.size_parameters(["Waist X", "Waist Y", "Decenter X", "Decenter Y", "Order"])
+    assert found == {"x": "Waist X", "y": "Waist Y"}
     assert zemax_pop.size_parameters(["Order", "Decenter X"]) == {}
+
+
+class FakeRun:
+    """Enough of ``make_zemax_reference.Run`` for ``do_pop``: operands, attempts and JSON."""
+
+    def __init__(self, operands: dict[str, float]):
+        self.operands, self.failed, self.written, self.wavelength = operands, [], {}, 1
+
+    def operand(self, name: str) -> float:
+        return self.operands[name]  # a KeyError, as Zemax's own error would be, if unknown
+
+    def attempt(self, step, function):
+        try:
+            return function()
+        except Exception:  # noqa: BLE001
+            self.failed.append(step)
+            return None
+
+    def write_json(self, relative, content):
+        self.written[relative] = content
+
+
+def test_pop_reads_the_entrance_pupil_with_epdi_and_always_writes_its_record(monkeypatch):
+    calls = []
+    monkeypatch.setattr(zemax_pop, "run_pop_field", lambda run, field, *rest: calls.append(field))
+    run = FakeRun({"EPDI": 4.5})
+    zemax_pop.do_pop(run, {"fields": [1, 5], "sampling": 1024})
+    record = run.written["pop/pop_run.json"]
+    assert calls == [1, 5] and record["semi_diameter_mm"] == 2.25 and record["failed"] == []
+
+    unreadable = FakeRun({})  # the pupil cannot be read: recorded, nothing traced, record written
+    zemax_pop.do_pop(unreadable, {"fields": [1], "sampling": 1024})
+    assert unreadable.written["pop/pop_run.json"]["failed"] == ["pop entrance pupil diameter"]
 
 
 def write_gaussian(

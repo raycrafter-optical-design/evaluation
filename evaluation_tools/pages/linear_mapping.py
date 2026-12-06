@@ -60,11 +60,20 @@ OUTCOME = {
 }
 
 
-def is_explained(design: str) -> bool:
+# The numbers of FORCED_MAPPING are quoted to 4 decimals. A row whose difference today is more than
+# that rounding above the "before" that was forced is not the row that was verified (a later
+# RayCrafter or Zemax run moved it), so route (c) no longer applies to it.
+QUOTED_ROUNDING = 1e-4
+
+
+def is_explained(design: str, difference: float | None = None) -> bool:
     """Whether the shortcut fully explains the design's MTF rows (route c): forced onto it,
-    RayCrafter is within the match limit at every field."""
+    RayCrafter is within the match limit at every field, and the row's ``difference`` (if given)
+    is still the one that was forced (within ``QUOTED_ROUNDING`` of ``before``)."""
     forced = FORCED_MAPPING.get(design)
-    return bool(forced) and forced["kind"] == "closed" and forced["after"] <= tolerances.MTF.match
+    if not forced or forced["kind"] != "closed" or forced["after"] > tolerances.MTF.match:
+        return False
+    return difference is None or difference <= forced["before"] + QUOTED_ROUNDING
 
 
 def is_target_row(entry: dict) -> bool:
@@ -88,12 +97,15 @@ def worst_field(fields: list[dict]) -> dict | None:
     return max(found, key=lambda pair: pair[0])[1] if found else None
 
 
-def note_for(design: str, results: dict) -> str:
+def note_for(design: str, results: dict, explained: bool | None = None) -> str:
     """The note to add to the design's MTF rows ("" if the design is not one of evaluation #141's).
 
     The short part gives the cause and the size of Zemax's own departure from a linear mapping;
-    the number from #141 is that of the same row set forced onto the linear mapping.
+    the number from #141 is that of the same row set forced onto the linear mapping. ``explained``
+    says whether the row is a Match by route (c) (default: ``is_explained(design)``).
     """
+    if explained is None:
+        explained = is_explained(design)
     forced = FORCED_MAPPING.get(design)
     field = worst_field(results["fields"]) if forced else None
     if forced is None or field is None:
@@ -108,7 +120,7 @@ def note_for(design: str, results: dict) -> str:
         f"{OUTCOME[forced['kind']].format(**forced)}"
         + (
             ", so the row is a Match, tagged Zemax shortcut (route c of evaluation #160)"
-            if is_explained(design)
+            if explained
             else ", so the row keeps its verdict"
         )
     )
@@ -137,15 +149,19 @@ def annotate_rows(rows: list[dict], design: str, results: dict) -> list[dict]:
     that does not match, a note about the shortcut. Where the shortcut fully explains the design's
     difference (``is_explained``) the row is a Match by route (c): ``route`` "shortcut", the
     ``flag`` "Zemax shortcut", and its ``delta`` is kept. Differences are untouched."""
-    note = note_for(design, results)
-    if not note:
+    if not note_for(design, results):
         return rows
-    explained = is_explained(design)
-    return [
-        entry
-        | {"note": join_notes(note, entry["note"])}
-        | ({"result": "match", "route": "shortcut", "flag": FLAG} if explained else {})
-        if is_target_row(entry)
-        else entry
-        for entry in rows
-    ]
+    annotated = []
+    for entry in rows:
+        if not is_target_row(entry):
+            annotated.append(entry)
+            continue
+        delta = entry.get("delta")
+        # a row with no number cannot be shown to be the one that was verified
+        explained = isinstance(delta, float) and is_explained(design, delta)
+        note = note_for(design, results, explained)
+        entry = entry | {"note": join_notes(note, entry["note"])}
+        if explained:
+            entry |= {"result": "match", "route": "shortcut", "flag": FLAG}
+        annotated.append(entry)
+    return annotated

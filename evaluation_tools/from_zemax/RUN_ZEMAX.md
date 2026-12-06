@@ -77,7 +77,8 @@ uv run make_zemax_reference.py SMOD4.5 fold_SMOD45 asphere_ACL2520U --only pop
 
 It was written from the ZOS-API and ZOSPy documentation without Zemax at hand. It logs the POP
 settings the installed OpticStudio offers, and any step that fails is recorded in
-`pop/pop_run.json` (the others still run). Send that file back if something fails. The result is
+`pop/pop_run.json`, with the traceback in `pop/pop_run.log` (the others still run). Both are in
+the repository folder, so Dropbox brings them back. The result is
 shown on the design's page and not scored.
 
 ## Black-box lenses
