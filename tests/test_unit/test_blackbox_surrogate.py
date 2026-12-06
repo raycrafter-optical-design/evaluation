@@ -8,6 +8,7 @@ from evaluation_tools.blackbox.fit_blackbox import (
     box_length_mm,
     largest,
     launched,
+    reference_check,
     root_mean_square,
     zemax_blocked,
 )
@@ -178,3 +179,61 @@ def test_error_summaries_of_no_rays_are_zero_not_a_crash():
     assert largest(np.array([])) == 0.0 and root_mean_square(np.array([])) == 0.0
     assert largest(np.array([1.0, 3.0])) == 3.0
     assert root_mean_square(np.array([3.0, 4.0])) == pytest.approx(np.sqrt(12.5))
+
+
+def test_the_check_against_zemaxs_reference_rays_runs_and_finds_the_lens_right():
+    """It once stopped at ``largest`` (a field angle had taken the name of the function)."""
+    surrogate = synthetic()
+    pupil = np.array([[0.0, 0.0], [0.5, 0.0], [0.0, -0.8]])
+    field_deg = 3.0
+    sine = np.sin(np.radians(field_deg))
+    rays = np.column_stack([RADIUS_MM * pupil, np.zeros(3), np.full(3, sine)])
+    out, _, blocked = thin_lens(rays)
+    to_image_mm = surrogate.image_z_mm - surrogate.output_plane_z_mm
+    image = out[:, :2] + to_image_mm * out[:, 2:] / np.sqrt(1 - (out[:, 2:] ** 2).sum(1))[:, None]
+    data = {
+        "reference_pupil": pupil,
+        "reference_w1_f1_x": image[:, 0],
+        "reference_w1_f1_y": image[:, 1],
+        "reference_w1_f1_error": blocked.astype(int),
+        "reference_w1_f1_vignette": np.zeros(3, int),
+    }
+    info = {
+        "settings_as_authored": {
+            "aperture_type": "EntrancePupilDiameter",
+            "aperture_value": 2 * RADIUS_MM,
+            "fields": [{"x": 0.0, "y": field_deg}],
+        },
+        "surfaces": [],
+        "reference": [{"wavelength": 1, "field": 1, "hy": 1.0, "um": 0.8}],
+    }
+
+    result = reference_check(surrogate, info, data)
+
+    assert result["rays"] == 3 and result["rays_compared"] == int((~blocked).sum())
+    assert result["image_max_mm"] < 1e-6
+    assert result["rays_wrongly_passed_or_blocked"] == 0
+
+
+def test_the_fit_checks_give_the_worst_error_over_the_wavelengths():
+    from types import SimpleNamespace
+
+    from evaluation_tools.blackbox.compare_zemax import fit_checks
+
+    def entry(image_max: float, path_max: float) -> SimpleNamespace:
+        error = {"image_max_mm": image_max, "path_max_waves": path_max, "rays": 5}
+        return SimpleNamespace(fit_error={"sampled": error, "lens_file": error})
+
+    surrogate = SimpleNamespace(
+        wavelengths=[entry(1e-6, 4e-3), entry(3e-6, 2e-3)],
+        source={"zemax_reference_rays": {"image_max_mm": 2e-6}},
+    )
+
+    checks = fit_checks(surrogate)
+
+    assert checks["worst_held_out_rays"]["lens_file"] == {
+        "image_max_mm": 3e-6,
+        "path_max_waves": 4e-3,
+    }
+    assert checks["zemax_reference_rays"] == {"image_max_mm": 2e-6}
+    assert "interpolation_leave_one_out" not in checks

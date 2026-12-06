@@ -151,7 +151,8 @@ evaluation_tools/
     surrogate_system.py      our Zemax run's system rebuilt in Optiland, the surrogate on the box (#33)
     compare_zemax.py         that system against our Zemax run, as compare_optiland does for a file
     raycrafter_bench.py      the same design built in RayCrafter from parts, as a user would: the box
-                             from its Whitebox catalogue, lenses behind it, Zemax's beam and image plane
+                             from its Whitebox catalogue, lenses and a cover glass behind it, Zemax's beam and
+                             image plane (the evaluation plane where the image is nearer than RayCrafter allows)
     raycrafter_comparison.py that bench against our Zemax run (compare_raycrafter's rows and figures), RayCrafter's
                              layout at Zemax's scale, and the check that RayCrafter's surrogate is the validated one
                            (vendor files, samples and surrogates are in the git-ignored blackbox_files/)
@@ -221,7 +222,9 @@ designs/blackbox/<lens>/   (a vendor's black-box lens, e.g. Thorlabs SL50-2P2, o
   optiland_analysis/       the surrogate in Optiland against that output (README.md lists the files)
   raycrafter_analysis/     the design built in RayCrafter from parts against that output (README.md lists the files)
   design.json, HTML_summary/  as above (the page is pages/blackbox_page.py's); design.json's
-                           raycrafter_lenses lists the catalogue lenses behind the box, for RayCrafter
+                           raycrafter_lenses lists the catalogue lenses behind the box, for RayCrafter;
+                           raycrafter_coverslip and raycrafter_image_medium, its cover glass and the
+                           medium behind it
 
 designs/SMOD4.5/, designs/twinkle_excitation/
                            redirects only: the designs' old addresses, linked from Optiland's

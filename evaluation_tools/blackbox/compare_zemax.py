@@ -10,7 +10,8 @@ read from a ``.zmx``. It writes ``optiland_analysis/zemax_comparison.json`` and 
 adds to the JSON:
 
 ``surrogate``
-    Which surrogate file made the numbers (its name, SHA-256 and wavelengths).
+    Which surrogate file made the numbers (its name, SHA-256 and wavelengths) and its
+    ``fit_checks``.
 ``vendor_files``
     What Optiland does with the vendor's own lens file, the file as authored: it has no black-box
     surface, so it is expected to refuse it. The files are the lens file in the vendor's archive
@@ -132,8 +133,30 @@ def optiland_verdict(path: Path) -> dict[str, Any]:
     return {"loaded": True}
 
 
+def fit_checks(surrogate: surrogate_file.Surrogate) -> dict[str, Any]:
+    """How well the surrogate reproduces Zemax's rays, from its file (the fit's own checks).
+
+    ``worst_held_out_rays`` is, over the wavelengths, the largest error on test rays held out of
+    the fit: ``sampled`` (the whole domain) and ``lens_file`` (the beam and fields of the vendor's
+    file), as ``image_max_mm`` and ``path_max_waves``. ``interpolation_leave_one_out`` and
+    ``zemax_reference_rays`` are as ``fit_blackbox.py`` wrote them, where it did.
+    """
+    worst: dict[str, dict[str, float]] = {}
+    for entry in surrogate.wavelengths:
+        for part, errors in entry.fit_error.items():
+            for name in ("image_max_mm", "path_max_waves"):
+                if name in errors:
+                    found = worst.setdefault(part, {})
+                    found[name] = max(found.get(name, 0.0), float(errors[name]))
+    checks: dict[str, Any] = {"worst_held_out_rays": worst}
+    for name in ("interpolation_leave_one_out", "zemax_reference_rays"):
+        if name in surrogate.source:
+            checks[name] = surrogate.source[name]
+    return checks
+
+
 def surrogate_record(path: Path) -> dict[str, Any]:
-    """Which surrogate made the numbers."""
+    """Which surrogate made the numbers, and how well it fits Zemax's rays."""
     surrogate = surrogate_file.read(path)
     wavelengths = [entry.um for entry in surrogate.wavelengths]
     return {
@@ -143,6 +166,7 @@ def surrogate_record(path: Path) -> dict[str, Any]:
         "provenance": surrogate.provenance,
         "wavelengths_um": [min(wavelengths), max(wavelengths)],
         "sampled_wavelengths": len(wavelengths),
+        "fit_checks": fit_checks(surrogate),
     }
 
 

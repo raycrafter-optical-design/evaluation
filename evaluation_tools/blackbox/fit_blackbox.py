@@ -204,13 +204,13 @@ def reference_check(surrogate: Surrogate, info: dict[str, Any], data: Any) -> di
     pupil = data["reference_pupil"]
     authored = info["settings_as_authored"]
     radius = entrance_pupil_radius_mm(authored, info["surfaces"])
-    largest = max(math.hypot(f["x"], f["y"]) for f in authored["fields"])
+    largest_field_deg = max(math.hypot(f["x"], f["y"]) for f in authored["fields"])
     to_image_mm = surrogate.image_z_mm - surrogate.output_plane_z_mm
     result = {"rays": 0, "rays_compared": 0, "image_max_mm": 0.0}
     result["rays_wrongly_passed_or_blocked"] = 0
     for row in info["reference"]:
         prefix = f"reference_w{row['wavelength']}_f{row['field']}_"
-        sine = math.sin(math.radians(row["hy"] * largest))
+        sine = math.sin(math.radians(row["hy"] * largest_field_deg))
         zeros = np.zeros(len(pupil))
         rays = np.column_stack([radius * pupil, zeros, zeros + sine])
         out, _, good = surrogate.trace(rays, row["um"])
