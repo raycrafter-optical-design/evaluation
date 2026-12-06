@@ -56,7 +56,11 @@ from evaluation_tools.from_raycrafter.footprint_comparison import (
     footprint_figures,
 )
 from evaluation_tools.from_raycrafter.mtf_cutoff import zemax_cutoff_per_mm
-from evaluation_tools.from_raycrafter.overlays import per_mm, widen_to_include
+from evaluation_tools.from_raycrafter.overlays import (
+    field_curvature_overlay,
+    per_mm,
+    widen_to_include,
+)
 from evaluation_tools.from_raycrafter.spot_convergence import (
     fine_rms_spot,
     ray_fan_at_pupil_points,
@@ -1130,8 +1134,7 @@ class Comparison:
             axes = figure.axes[0]
             for name, mark in (("Tan Shift", ZEMAX), ("Sag Shift", ZEMAX_SECOND)):
                 x, y = self.zemax_curve("f_tan", name)
-                y = self.parity * y
-                across = (y, x) if "mm" in axes.get_xlabel() else (x, y)
+                across = field_curvature_overlay(axes, x, self.parity * y)
                 axes.plot(across[0][::10], across[1][::10], **mark, label=f"Zemax, {name}")
                 widen_to_include(axes, *across)
             axes.legend(fontsize=8)
