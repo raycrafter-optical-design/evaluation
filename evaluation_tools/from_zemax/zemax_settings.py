@@ -560,7 +560,7 @@ def list_plan(design_dir: Path, settings: dict[str, Any]) -> None:
             print(
                 f"    Physical Optics Propagation of a uniform beam from the entrance pupil to the "
                 f"image, fields {', '.join(str(n) for n in pop['fields'])}, "
-                f"{pop.get('sampling', 1024)} points across: pop/field_<n>_irradiance.csv "
+                f"{pop.get('sampling', 1024)} points across: pop/field_<n>_irradiance.csv.gz "
                 "(or alone, on a design already run: --only pop)"
             )
             continue

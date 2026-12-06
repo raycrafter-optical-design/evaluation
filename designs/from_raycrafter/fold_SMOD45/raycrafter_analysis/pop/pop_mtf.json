@@ -1,0 +1,178 @@
+{
+ "design": "fold_SMOD45",
+ "pop_settings": {
+  "sampling": 1024,
+  "semi_diameter_mm": 2.25,
+  "beam": "Top Hat, waist set to the pupil semi-diameter"
+ },
+ "fields": [
+  {
+   "pop_field": 1,
+   "field": "0 deg",
+   "wavelength_um": 0.85,
+   "pop_wavelength_number": 1,
+   "run_wavelength_number": 1,
+   "trust": {
+    "sampling": 1024,
+    "pupil_semi_diameter_mm": 2.25,
+    "pupil_pixels_across": 36.1081333470564,
+    "power_over_circle": 1.0087703668581562,
+    "power_over_square": 0.792286393420166,
+    "pixel_um": [
+     0.01831926698810567,
+     0.01831926698810567
+    ],
+    "window_um": [
+     18.758929395820207,
+     18.758929395820207
+    ],
+    "nyquist_per_mm": {
+     "tangential": 27293.66848163957,
+     "sagittal": 27293.66848163957
+    },
+    "edge_energy_fraction": 0.0049922976960598,
+    "ray_cutoff_per_mm": {
+     "tangential": 1497.446587642269,
+     "sagittal": 1497.4465876422696
+    },
+    "pop_mtf_beyond_cutoff": {
+     "tangential": 0.0883417228006143,
+     "sagittal": 0.08838426391728166
+    },
+    "problem_kinds": [
+     "beyond_cutoff"
+    ],
+    "problems": [
+     "its MTF reaches 0.088 beyond the 1497 cycles/mm at which the traced rays' cone ends, where no MTF of that cone can be above nothing"
+    ]
+   },
+   "differences": {
+    "tangential": {
+     "frequencies_compared": 94,
+     "highest_frequency_per_mm": 1392.6253265073126,
+     "raycrafter_from_pop": 0.15601851274040385,
+     "zemax_fft_from_pop": 0.1675384985033303,
+     "zemax_huygens_from_pop": 0.22274986250919976,
+     "raycrafter_from_zemax_fft": 0.06988108208752919,
+     "raycrafter_from_zemax_huygens": 0.07986912229883125,
+     "zemax_fft_from_huygens": 0.149743292392445,
+     "closest_to_pop": "RayCrafter"
+    },
+    "sagittal": {
+     "frequencies_compared": 94,
+     "highest_frequency_per_mm": 1392.6253265073126,
+     "raycrafter_from_pop": 0.15605968195391506,
+     "zemax_fft_from_pop": 0.16765883687124467,
+     "zemax_huygens_from_pop": 0.22290487055788588,
+     "raycrafter_from_zemax_fft": 0.06988108208634258,
+     "raycrafter_from_zemax_huygens": 0.07986912229996823,
+     "zemax_fft_from_huygens": 0.14974329239243667,
+     "closest_to_pop": "RayCrafter"
+    }
+   },
+   "at_widest_gap": {
+    "tangential": {
+     "frequency_per_mm": 313.7123745819398,
+     "zemax_fft": 0.7318189981076153,
+     "zemax_huygens": 0.582071134723669,
+     "raycrafter": 0.6619444042927499,
+     "gap": 0.1497478633839463,
+     "pop": 0.79169715739001
+    },
+    "sagittal": {
+     "frequency_per_mm": 313.7123745819398,
+     "zemax_fft": 0.731818998107637,
+     "zemax_huygens": 0.5820711347236958,
+     "raycrafter": 0.661944404293917,
+     "gap": 0.1497478633839412,
+     "pop": 0.7918175176682212
+    }
+   },
+   "figure": "pop/pop_mtf_field_1.png"
+  },
+  {
+   "pop_field": 5,
+   "field": "10 deg",
+   "wavelength_um": 0.85,
+   "pop_wavelength_number": 1,
+   "run_wavelength_number": 1,
+   "trust": {
+    "sampling": 1024,
+    "pupil_semi_diameter_mm": 2.25,
+    "pupil_pixels_across": 36.1081333470564,
+    "power_over_circle": 1.008763791742469,
+    "power_over_square": 0.7922812293363812,
+    "pixel_um": [
+     0.07383307899089253,
+     0.07488209213168615
+    ],
+    "window_um": [
+     75.60507288667395,
+     76.67926234284661
+    ],
+    "nyquist_per_mm": {
+     "tangential": 6677.163868775328,
+     "sagittal": 6772.032357768475
+    },
+    "edge_energy_fraction": 1.5222351182897498e-06,
+    "ray_cutoff_per_mm": {
+     "tangential": 1503.0045069282282,
+     "sagittal": 1498.7371289939936
+    },
+    "pop_mtf_beyond_cutoff": {
+     "tangential": 0.01773866187924313,
+     "sagittal": 0.02600521902516257
+    },
+    "problem_kinds": [
+     "beyond_cutoff"
+    ],
+    "problems": [
+     "its MTF reaches 0.026 beyond the 1499 cycles/mm at which the traced rays' cone ends, where no MTF of that cone can be above nothing"
+    ]
+   },
+   "differences": {
+    "tangential": {
+     "frequencies_compared": 94,
+     "highest_frequency_per_mm": 1397.7941914432522,
+     "raycrafter_from_pop": 0.06144954200606567,
+     "zemax_fft_from_pop": 0.13023646545878326,
+     "zemax_huygens_from_pop": 0.09660658405459072,
+     "raycrafter_from_zemax_fft": 0.08411541370273001,
+     "raycrafter_from_zemax_huygens": 0.0918636809606217,
+     "zemax_fft_from_huygens": 0.17182308373742067,
+     "closest_to_pop": "RayCrafter"
+    },
+    "sagittal": {
+     "frequencies_compared": 94,
+     "highest_frequency_per_mm": 1397.7941914432522,
+     "raycrafter_from_pop": 0.10842304354993589,
+     "zemax_fft_from_pop": 0.06680856868604976,
+     "zemax_huygens_from_pop": 0.13576325881987628,
+     "raycrafter_from_zemax_fft": 0.054444855150364346,
+     "raycrafter_from_zemax_huygens": 0.12706265843553727,
+     "zemax_fft_from_huygens": 0.17214797648354813,
+     "closest_to_pop": "Zemax FFT"
+    }
+   },
+   "at_widest_gap": {
+    "tangential": {
+     "frequency_per_mm": 163.87959866220734,
+     "zemax_fft": 0.6596069294280232,
+     "zemax_huygens": 0.48770764884224554,
+     "raycrafter": 0.5770705780332335,
+     "gap": 0.1718992805857777,
+     "pop": 0.5398697283701985
+    },
+    "sagittal": {
+     "frequency_per_mm": 173.24414715719064,
+     "zemax_fft": 0.6644372013813679,
+     "zemax_huygens": 0.4921276668609478,
+     "raycrafter": 0.6141708214749546,
+     "gap": 0.17230953452042008,
+     "pop": 0.6216887571426319
+    }
+   },
+   "figure": "pop/pop_mtf_field_5.png"
+  }
+ ]
+}

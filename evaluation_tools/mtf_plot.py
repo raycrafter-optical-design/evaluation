@@ -106,6 +106,31 @@ def plot_zemax_mtf(
         axes.plot(frequency, values, **marks, label=f"Zemax Geometric, {name.lower()}")
 
 
+POP_MARKS = (
+    ("Tangential", {"color": ZEMAX_COLOUR, "ls": "none", "marker": "D", "ms": 4, "mfc": "none"}),
+    ("Sagittal", {"color": ZEMAX_COLOUR, "ls": "none", "marker": "d", "ms": 5, "mfc": "none"}),
+)
+
+
+def plot_pop_mtf(axes: Any, pop_curves: dict, marks_shown: int = 40) -> None:
+    """Draw the MTF of Zemax's Physical Optics Propagation (``pop_mtf.curves_of``) on ``axes``,
+    as a thin line with open diamonds (tangential) and thin diamonds (sagittal) in Zemax's red,
+    as far as the frequency axis goes (about ``marks_shown`` marks: its frequency step can be
+    fine)."""
+    limit = axes.get_xlim()[1]
+    for name, marks in POP_MARKS:
+        frequency, values = pop_curves[name]
+        shown = frequency <= limit
+        step = max(1, int(shown.sum()) // marks_shown)
+        axes.plot(frequency[shown], values[shown], color=ZEMAX_COLOUR, lw=0.6, alpha=0.5)
+        axes.plot(
+            frequency[shown][::step],
+            values[shown][::step],
+            **marks,
+            label=f"Zemax POP, {name.lower()}",
+        )
+
+
 def _draw_band(axes: Any, fft_curves: dict, huygens_curves: dict) -> None:
     """Shade the band between Zemax's two MTFs (both azimuths, one legend entry that says how wide
     it is against the scale S)."""

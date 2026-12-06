@@ -34,6 +34,7 @@ run that stopped leaves no half-written record.
 
 from __future__ import annotations
 
+import gzip
 import logging
 from pathlib import Path
 from typing import Any
@@ -126,7 +127,7 @@ def run_pop_field(
     run: Any, field: int, plan: dict[str, Any], semi_diameter_mm: float, record: dict[str, Any]
 ) -> None:
     """One field: a uniform beam as wide as the entrance pupil, from the entrance pupil to the
-    image, its irradiance saved as ``pop/field_<n>_irradiance.csv``.
+    image, its irradiance saved as ``pop/field_<n>_irradiance.csv.gz``.
 
     ``record`` collects what the log should hold (``available``: the beam types and parameters).
     """
@@ -167,14 +168,16 @@ def run_pop_field(
         results = analysis.GetResults()
         for index in range(results.NumberOfMessages):
             run.warn(f"pop field {field}: Zemax says {results.GetMessageAt(index).Text!r}")
-        write_irradiance(run, f"{POP_FOLDER}/field_{field}_irradiance.csv", results, field)
+        write_irradiance(run, f"{POP_FOLDER}/field_{field}_irradiance.csv.gz", results, field)
     finally:
         analysis.Close()
 
 
 def write_irradiance(run: Any, relative: str, results: Any, field: int) -> None:
     """Write the first data grid of a POP result: ``# key: value`` lines (pixel size in mm, size,
-    wavelength, field), then one line per row of the grid, full precision.
+    wavelength, field), then one line per row of the grid, full precision, gzipped (the grid is
+    about 15 MB of text; the compressed file has no timestamp, so the same grid gives the same
+    bytes).
 
     Raises
     ------
@@ -199,11 +202,11 @@ def write_irradiance(run: Any, relative: str, results: Any, field: int) -> None:
         "nx": grid.Nx,
         "ny": grid.Ny,
     }
-    with run.path(relative).open("w", newline="\n", encoding="utf-8") as stream:
-        for key, value in header.items():
-            stream.write(f"# {key}: {value}\n")
-        for row in values:
-            stream.write(",".join(f"{value:.12g}" for value in row) + "\n")
+    lines = [f"# {key}: {value}\n" for key, value in header.items()]
+    lines += [",".join(f"{value:.12g}" for value in row) + "\n" for row in values]
+    with run.path(relative).open("wb") as raw:
+        with gzip.GzipFile(fileobj=raw, mode="wb", mtime=0, compresslevel=9) as stream:
+            stream.write("".join(lines).encode("utf-8"))
 
 
 def do_pop(run: Any, plan: dict[str, Any]) -> None:
