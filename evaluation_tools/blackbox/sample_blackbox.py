@@ -242,12 +242,19 @@ def widen(probe: Probe, settings: dict[str, Any], name: str = "") -> dict[str, f
 
 
 def check_traceable(probe: Probe, stage: str) -> None:
-    """Trace the on-axis chief ray to the stop at the first wavelength; stop, naming ``stage``
-    (what was just changed), if Zemax cannot trace the system at all."""
+    """Trace the on-axis chief ray and a pupil-edge ray to the stop at the first wavelength;
+    stop, naming ``stage`` (what was just changed), if Zemax cannot trace the system or gives
+    a ray with no direction. Every value Zemax gave is in the message."""
+    rays = [(0.0, 0.0, 0.0, 0.0), (0.0, 0.0, 0.0, 1.0)]
     try:
-        probe.trace([(0.0, 0.0, 0.0, 0.0)], STOP_SURFACE, 1)
+        traced = probe.trace(rays, STOP_SURFACE, 1)
     except RuntimeError as error:
         raise RuntimeError(f"{stage}: {error}") from error
+    if any(not result.get("n") for result in traced):
+        raise RuntimeError(
+            f"{stage}: Zemax gives a ray with no direction at the stop (surface {STOP_SURFACE}); "
+            f"rays {rays}, results {traced}; system status: {probe.status()}"
+        )
 
 
 def check_domain(probe: Probe, domain: dict[str, float], wave: int = 1, waves: int = 1) -> None:
@@ -275,14 +282,13 @@ def check_domain(probe: Probe, domain: dict[str, float], wave: int = 1, waves: i
     for number in range(1, max(waves, wave) + 1):
         for ray, result in zip(rays, probe.trace(rays, STOP_SURFACE, number), strict=True):
             if result.get("error") or result.get("vignette") or not result.get("n"):
-                failures.append(
-                    f"wavelength {number}, (hx, hy, px, py) = {ray}: error code "
-                    f"{result.get('error')}, vignette code {result.get('vignette')}"
-                )
+                failures.append(f"wavelength {number}, (hx, hy, px, py) = {ray}: {result}")
     if failures:
         raise RuntimeError(
             f"after widening to {domain}, Zemax does not trace these rays to the stop "
-            f"(surface {STOP_SURFACE}): " + "; ".join(failures)
+            f"(surface {STOP_SURFACE}); system status: {probe.status()}; "
+            + "; ".join(failures[:8])
+            + (f"; and {len(failures) - 8} more" if len(failures) > 8 else "")
         )
     traced = probe.trace(rays, STOP_SURFACE, wave)
     radius, tangent = domain["pupil_radius_mm"], math.tan(math.radians(domain["largest_field_deg"]))
