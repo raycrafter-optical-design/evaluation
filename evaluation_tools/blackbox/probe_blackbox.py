@@ -8,6 +8,7 @@ Run on the Windows PC that has OpticStudio::
 
     uv run probe_blackbox.py                 # every .zar in the repository's blackbox_files/
     uv run probe_blackbox.py --only SL50     # only archives whose name contains "SL50"
+    uv run probe_blackbox.py --design Cousa  # a design in designs/blackbox/ (archive or loose files)
 
 For each archive it restores the files, loads the system and records:
 
@@ -40,12 +41,15 @@ from typing import Any
 # This is run as a script, so the repository is not installed.
 sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
 
+from evaluation_tools.from_zemax import zemax_replaced_glass  # noqa: E402
 from evaluation_tools.from_zemax.zemax_archive import (  # noqa: E402
     black_box_folder,
     black_boxes_for_zemax,
     lens_file_in,
+    opened_lens_file,
     restore_archive,
 )
+from evaluation_tools.from_zemax.zemax_settings import find_design, load_settings  # noqa: E402
 
 OPERANDS = ["EFFL", "ISFN", "WFNO", "EPDI", "ENPP", "EXPD", "EXPP"]
 PUPIL_POINTS = [(0.0, 0.0), (0.0, 1.0), (0.0, -1.0), (1.0, 0.0), (0.0, 0.5), (0.7, 0.7)]
@@ -135,8 +139,22 @@ class Probe:
 
 def load_system(probe: Probe, folder: Path) -> str:
     """Load the restored lens file; return its name."""
-    source = lens_file_in(folder)
+    return load_lens_file(probe, lens_file_in(folder))
+
+
+def load_lens_file(probe: Probe, source: Path) -> str:
+    """Load a lens file and return its name (not None, which ``Probe.attempt`` reads as a
+    failure). ZOSPy's ``load`` returns nothing and does not say if Zemax refused the file, so a
+    system with no surfaces is taken as a failed load, as ``make_zemax_reference`` does.
+
+    Raises
+    ------
+    RuntimeError
+        If Zemax did not load it.
+    """
     probe.oss.load(source)
+    if probe.oss.LDE.NumberOfSurfaces < 3:
+        raise RuntimeError(f"Zemax did not load {source}: it has no surfaces")
     return source.name
 
 
@@ -278,6 +296,30 @@ def timing(probe: Probe, box: int, settings: dict[str, Any]) -> dict[str, float]
     return {"rays": TIMING_RAYS, "seconds": time.perf_counter() - start}
 
 
+def probe_loaded(probe: Probe, scratch: Path) -> None:
+    """Everything asked of a system that is loaded; each step is tried on its own."""
+    surfaces = probe.attempt("surfaces", lambda: read_surfaces(probe))
+    settings = probe.attempt("settings", lambda: read_settings(probe))
+    for name in OPERANDS:
+        probe.attempt(f"operand {name}", lambda name=name: probe.operand(name, 0, 0))
+    box = surfaces and probe.attempt("box surface", lambda: box_surface(surfaces))
+    if box and settings:
+        probe.attempt("ray agreement", lambda: ray_agreement(probe, box, settings))
+        probe.attempt("optical path", lambda: optical_path(probe, box, settings))
+        probe.attempt("wavefront", lambda: wavefront(probe, settings))
+        probe.attempt("zernike text", lambda: zernike_text(probe, scratch))
+        probe.attempt("accepted domain", lambda: accepted_domain(probe, box, settings))
+        probe.attempt("timing", lambda: timing(probe, box, settings))
+
+
+def write_probe(probe: Probe, archive_name: str, destination: Path) -> int:
+    """Write ``probe.json`` and return how many steps failed."""
+    destination.mkdir(parents=True, exist_ok=True)
+    content = {"archive": archive_name, "found": probe.found, "failed": probe.failed}
+    (destination / "probe.json").write_text(json.dumps(content, indent=1), encoding="utf-8")
+    return len(probe.failed)
+
+
 def probe_archive(zos: Any, oss: Any, archive: Path, output: Path) -> int:
     """Probe one archive, write ``probe.json`` and return how many steps failed."""
     print(archive.name)
@@ -294,24 +336,46 @@ def probe_archive(zos: Any, oss: Any, archive: Path, output: Path) -> int:
             "black boxes", lambda: black_boxes_for_zemax(folder, black_box_folder(zos), listed)
         )
         if probe.attempt("load", lambda: load_system(probe, folder)) is not None:
-            surfaces = probe.attempt("surfaces", lambda: read_surfaces(probe))
-            settings = probe.attempt("settings", lambda: read_settings(probe))
-            for name in OPERANDS:
-                probe.attempt(f"operand {name}", lambda name=name: probe.operand(name, 0, 0))
-            box = surfaces and probe.attempt("box surface", lambda: box_surface(surfaces))
-            if box and settings:
-                probe.attempt("ray agreement", lambda: ray_agreement(probe, box, settings))
-                probe.attempt("optical path", lambda: optical_path(probe, box, settings))
-                probe.attempt("wavefront", lambda: wavefront(probe, settings))
-                probe.attempt("zernike text", lambda: zernike_text(probe, scratch))
-                probe.attempt("accepted domain", lambda: accepted_domain(probe, box, settings))
-                probe.attempt("timing", lambda: timing(probe, box, settings))
+            probe_loaded(probe, scratch)
         oss.new()  # let go of the files before the temporary folder is removed
-    destination = output / archive.stem
-    destination.mkdir(parents=True, exist_ok=True)
-    content = {"archive": archive.name, "found": probe.found, "failed": probe.failed}
-    (destination / "probe.json").write_text(json.dumps(content, indent=1), encoding="utf-8")
-    return len(probe.failed)
+    return write_probe(probe, archive.name, output / archive.stem)
+
+
+def probe_design(zos: Any, oss: Any, design_dir: Path, output: Path) -> int:
+    """Probe a design's lens (opened as ``make_zemax_reference.py`` opens it: from its archive,
+    or from its loose vendor files), write ``probe.json`` and return how many steps failed.
+
+    ``probe.json`` names the lens file as its ``archive``, as ``sample_blackbox.py`` does, so
+    that ``fit_blackbox.py`` can check the two are of the same file.
+    """
+    print(design_dir.name)
+    probe = Probe(zos, oss)
+    settings = load_settings(design_dir)
+    with tempfile.TemporaryDirectory(ignore_cleanup_errors=True) as temporary:
+        scratch = Path(temporary)
+
+        def run() -> None:
+            with opened_lens_file(zos, oss, design_dir, settings) as (source, record):
+                probe.found["vendor files"] = record
+                if probe.attempt("load", lambda: load_lens_file(probe, source)) is None:
+                    return
+                if zemax_replaced_glass.SETTING in settings:  # as make_zemax_reference runs it
+                    plan = settings[zemax_replaced_glass.SETTING]
+                    replaced = probe.attempt(
+                        "replaced glass",
+                        lambda: zemax_replaced_glass.replace_glass(zos, probe.oss, plan),
+                    )
+                    if replaced is None:  # not the system Zemax's reference is made of
+                        return
+                    probe.found["replaced glass"] = replaced
+                probe_loaded(probe, scratch)
+
+        try:
+            run()
+        except SystemExit as error:  # a vendor file missing or changed: nothing was probed
+            probe.failed["open vendor files"] = str(error)
+    name = Path(settings.get("zar") or settings["zmx"]).name
+    return write_probe(probe, name, output / design_dir.name)
 
 
 def main() -> int:
@@ -321,12 +385,18 @@ def main() -> int:
         "--files", type=Path, default=Path(__file__).resolve().parents[2] / "blackbox_files"
     )
     parser.add_argument("--only", help="only archives whose name contains this")
+    parser.add_argument(
+        "--design", nargs="+", help="designs in designs/blackbox/ (instead of the archives)"
+    )
     arguments = parser.parse_args()
-    archives = sorted(arguments.files.glob("*.zar"))
-    if arguments.only:
-        archives = [a for a in archives if arguments.only.lower() in a.name.lower()]
-    if not archives:
-        raise SystemExit(f"No .zar files to probe in {arguments.files}")
+    designs = [find_design(name) for name in arguments.design or []]
+    archives = []
+    if not designs:
+        archives = sorted(arguments.files.glob("*.zar"))
+        if arguments.only:
+            archives = [a for a in archives if arguments.only.lower() in a.name.lower()]
+        if not archives:
+            raise SystemExit(f"No .zar files to probe in {arguments.files}")
     if sys.platform != "win32":
         raise SystemExit("OpticStudio's API needs Windows: run this on the Zemax PC.")
 
@@ -340,7 +410,11 @@ def main() -> int:
     output.mkdir(exist_ok=True)
     (output / "versions.json").write_text(json.dumps(versions), encoding="utf-8")
     failures = sum(probe_archive(zos, oss, archive, output) for archive in archives)
-    print(f"Finished: {len(archives)} archives, {failures} failed steps. Results in {output}")
+    failures += sum(probe_design(zos, oss, design, output) for design in designs)
+    print(
+        f"Finished: {len(archives) + len(designs)} lenses, {failures} failed steps. "
+        f"Results in {output}"
+    )
     return 1 if failures else 0
 
 

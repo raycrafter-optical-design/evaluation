@@ -35,12 +35,13 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
 
 from evaluation_tools.from_raycrafter.export_record import fingerprint  # noqa: E402
 from evaluation_tools.from_zemax import zemax_inserted_surfaces as inserted_surfaces  # noqa: E402
+from evaluation_tools.from_zemax import zemax_replaced_glass  # noqa: E402
 from evaluation_tools.from_zemax.make_zemax_reference import (  # noqa: E402
     connect,
     copy_output,
     software_versions,
 )
-from evaluation_tools.from_zemax.zemax_archive import opened_lens_file  # noqa: E402
+from evaluation_tools.from_zemax.zemax_archive import is_black_box, opened_lens_file  # noqa: E402
 from evaluation_tools.from_zemax.zemax_settings import (  # noqa: E402
     BLACK_BOX_DESIGNS,
     DESIGNS,
@@ -121,7 +122,7 @@ def save_cross_section(oss: Any, path: Path) -> None:
 
 def views_of(settings: dict[str, Any]) -> dict[str, Any]:
     """The pictures to save of a design, by file name: 3D views, or a black box's 2D layout."""
-    if "zar" in settings:
+    if is_black_box(settings):
         return {CROSS_SECTION: save_cross_section}
     return {
         name: lambda oss, path, angles=angles: save_view(oss, angles, path)
@@ -157,6 +158,9 @@ def save_layouts(zos: Any, oss: Any, design_dir: Path) -> list[str]:
             "zmx_sha256": fingerprint(source),  # as the page checks it: line endings made plain
             "versions": software_versions(zos),
         }
+        if zemax_replaced_glass.SETTING in settings:  # a glass replaced, as Zemax ran it
+            plan = settings[zemax_replaced_glass.SETTING]
+            record["replaced_glass"] = zemax_replaced_glass.replace_glass(zos, oss, plan)
         if inserted_surfaces.SETTING in settings:  # a black box in a system: as Zemax ran it
             plan = settings[inserted_surfaces.SETTING]
             record["inserted_surfaces"] = inserted_surfaces.insert_surfaces(zos, oss, plan)

@@ -50,7 +50,7 @@ a wavelength of the file's own, its entry is used unchanged.
 | `provenance` | `vendor-bbl-derived` for a surrogate of a vendor's black box |
 | `source` | Archive sampled, OpticStudio version, sampled domain (degrees, mm); where measured, `interpolation_leave_one_out` and `zemax_reference_rays` (worst errors) |
 | `domain` | `radius_mm`, `sine` |
-| `geometry` | `lens_front_z_mm`, `output_plane_z_mm`, `image_z_mm` (the sampled file's image) |
+| `geometry` | `lens_front_z_mm`, `output_plane_z_mm`, `image_z_mm` (the sampled file's image; where glass follows the air gap behind the output plane, as in Cousa's file, the end of that gap) |
 | `wavelengths[].um` | One entry per sampled wavelength |
 | `wavelengths[].transfer`, `.clipping` | `order` and coefficients, as above |
 | `wavelengths[].paraxial` | EFL, focal points, principal planes and exit pupil, as `z`, from the fit's on-axis matrix. The input plane is the entrance pupil of the sampled file |

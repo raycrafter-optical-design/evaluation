@@ -1,0 +1,69 @@
+{
+ "name": "Cousa",
+ "title": "Pacific Optica Cousa objective (black box)",
+ "summary": "Pacific Optica's open-source 10x air objective for two-photon microscopy (EFL 20 mm, NA 0.5, 20 mm working distance), as the vendor's Zemax black box, 0.91 to 0.93 um in the file. Compared through a surrogate fitted to rays through the box.",
+ "zmx": "Cousa_BlackBox.zmx",
+ "zemax_version": "OpticStudio 24.1.3",
+ "optiland_version": "0.6.3",
+ "source": "https://pacificoptica.com/cousa/",
+ "vendor_download": "https://pacificoptica.com/Cousa_BlackBox.zip",
+ "vendor_download_sha256": "bea813546c12e7f227c99d87d39b728b9ca93a80acb8e80c1e1de8f40a19071d",
+ "publication": "https://doi.org/10.1038/s41592-023-02098-1",
+ "image_beyond_box_air_gap": true,
+ "raycrafter": "built from parts in RayCrafter and compared with our Zemax run",
+ "raycrafter_coverslip": {
+  "zemax_surface": 4,
+  "thickness_mm": 0.17,
+  "zemax_glass": "BK7",
+  "raycrafter_window": "N-BK7",
+  "reason": "Rob's decision (2026-12-06): the coverslip stays BK7 in Zemax as authored; RayCrafter has no old BK7, so its bench builds the coverslip as an N-BK7 window. The two glasses' indices differ by about 1e-4 over the 0.17 mm."
+ },
+ "lede": "Pacific Optica's Cousa, an open-source 10x air objective for two-photon microscopy (EFL 20 mm, NA 0.5, working distance 20 mm, 910 to 930 nm), as the vendor's Zemax black box. Only Zemax can trace it, so the other tools use a surrogate fitted to rays through the box. The file's 0.35 mm of SEAWATER behind the coverslip is replaced by RayCrafter's water. No Zemax run yet.<!--more-->Sources: <a href=\"https://pacificoptica.com/cousa/\">the vendor's page</a> and the design paper in Nature Methods (<code>vendor_specs</code> in <code>design.json</code> has the specifications). The file's stop is the back aperture, with Float By Stop Size; the box is in air, so RayCrafter's rule that a black box needs air on both sides (raycrafter #270) does not apply. Three wavelengths are in use (0.91, 0.92 and 0.93 um); the others the file stores are not. SEAWATER stands for the tissue behind the coverslip, not an immersion medium, so Rob decided to use the one water RayCrafter has. Zemax's model glass is fitted to it at the file's wavelengths and set by the run itself (<code>replaced_glass</code> in <code>zemax_analyses.json</code>). The 0.17 mm BK7 coverslip stays BK7 in Zemax, as authored; RayCrafter, which has no old BK7, builds it as an N-BK7 window (their indices differ by about 1e-4; Rob's decision, <code>raycrafter_coverslip</code> in <code>design.json</code>).",
+ "not_working": [
+  {
+   "what": "Optiland: the vendor's file as authored.",
+   "detail": "Refused: <code>ValueError: Unsupported Zemax surface type: blackbox</code>. This page therefore compares the surrogate, not the file.<!--more-->The file is the vendor's loose download (<code>Cousa_BlackBox.zmx</code>), read without Zemax.",
+   "cause": "a black box is encrypted, so no reader outside Zemax can trace it; that is why the surrogate exists (evaluation #26).",
+   "issue": ""
+  }
+ ],
+ "vendor_specs": {
+  "source": "https://pacificoptica.com/cousa/ (2026-12-06)",
+  "paper": "Nature Methods 2023, https://doi.org/10.1038/s41592-023-02098-1",
+  "design": "infinity corrected, open source",
+  "effective_focal_length_mm": 20,
+  "magnification": 10,
+  "numerical_aperture": 0.5,
+  "working_distance_in_air_mm": 20,
+  "entrance_pupil_diameter_mm": 20,
+  "field_of_view_mm": "2 x 2 nominal, 3 x 3 with the scan at +-5 deg",
+  "scan_angle_deg": "+-3 nominal, +-5 usable",
+  "wavelengths_nm": "910 to 930 primary, 800 to 1300 full",
+  "correction_collar_cover_glass_mm": "0 to 1",
+  "parfocal_length_mm": 90,
+  "thread": "M32x0.75"
+ },
+ "file_notes": {
+  "stop": "surface 1, the back aperture: 10 mm semi-diameter, circular aperture, Float By Stop Size, object at infinity",
+  "after_the_box": "65.116 mm to surface 3, 20.006 mm of air, 0.17 mm BK7 coverslip, 0.35 mm SEAWATER, image in SEAWATER",
+  "fields_deg": [
+   0,
+   1.732,
+   2.449,
+   3,
+   -3
+  ],
+  "wavelengths_um_in_use": [
+   0.91,
+   0.92,
+   0.93
+  ],
+  "wavelengths_um_stored_unused": [
+   1.09,
+   1.1,
+   1.12
+  ],
+  "placeholder_wavelengths_um": "0.55, eighteen times, stored unused",
+  "primary_wavelength_um": 0.92
+ }
+}

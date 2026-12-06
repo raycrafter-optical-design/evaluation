@@ -18,6 +18,14 @@ Vendor files are not kept in git (``designs/blackbox/<lens>/vendor/`` is ignored
 its archive in ``zemax_analyses.json`` (``zar``, relative to the design folder) with the page it
 is downloaded from (``zar_source``), and ``zmx`` is then the lens file inside the archive.
 
+Some vendors (Pacific Optica's Cousa) give no archive but a loose lens file, its black box and
+its ``.ZDA``. The design then names them in ``zemax_analyses.json``: ``zmx`` (relative to the
+design folder, in ``vendor/``), ``zbb``, optionally ``zda``, ``zbb_source`` (the download page)
+and ``vendor_sha256`` (the SHA-256 of each file, by key, checked before a run). The lens file and
+``.ZDA`` are copied to a temporary folder (Zemax writes beside the file it loads, and the vendor's
+copy is never touched) and the ``.ZBB`` is given to Zemax by the same rule as an archive's: placed
+in ``BlackBoxes`` if absent, never replacing one of the same name, and refused if that differs.
+
 Nothing here reads or alters the contents of a black box.
 """
 
@@ -33,6 +41,17 @@ from typing import Any
 
 BLACK_BOX_SUFFIX = ".zbb"
 LENS_FILE_SUFFIXES = (".zmx", ".zos")
+LOOSE_FILE_KEYS = ("zmx", "zbb", "zda")  # a loose vendor download's files, by settings key
+
+
+def is_black_box(settings: dict[str, Any]) -> bool:
+    """Whether a design's settings are of a vendor's black-box lens: an archive or loose files."""
+    return "zar" in settings or "zbb" in settings
+
+
+def loose_file_paths(design_dir: Path, settings: dict[str, Any]) -> dict[str, Path]:
+    """The vendor's loose files a design names (``zmx``, ``zbb``, ``zda``), by settings key."""
+    return {key: design_dir / settings[key] for key in LOOSE_FILE_KEYS if key in settings}
 
 
 def sha256_of(path: Path) -> str:
@@ -41,7 +60,7 @@ def sha256_of(path: Path) -> str:
 
 
 def vendor_file_problem(design_dir: Path, settings: dict[str, Any]) -> str | None:
-    """Why a design's archive cannot be used, or None if it can (or the design has none).
+    """Why a design's vendor files cannot be used, or None if they can (or the design has none).
 
     Parameters
     ----------
@@ -53,18 +72,38 @@ def vendor_file_problem(design_dir: Path, settings: dict[str, Any]) -> str | Non
     Returns
     -------
     str or None
-        A message that says where to download a missing archive.
+        A message that says where to download a missing file, or which file is not the one the
+        design was made with (``vendor_sha256``).
     """
-    if "zar" not in settings:
+    if "zar" in settings:
+        archive = design_dir / settings["zar"]
+        if archive.exists():
+            return None
+        source = settings.get("zar_source", "the vendor")
+        return (
+            f"{archive} is missing. Vendor files are not kept in git: download the archive from "
+            f"{source} and save it there."
+        )
+    if "zbb" not in settings:
         return None
-    archive = design_dir / settings["zar"]
-    if archive.exists():
-        return None
-    source = settings.get("zar_source", "the vendor")
-    return (
-        f"{archive} is missing. Vendor files are not kept in git: download the archive from "
-        f"{source} and save it there."
-    )
+    paths = loose_file_paths(design_dir, settings)
+    missing = [path for path in paths.values() if not path.is_file()]
+    if missing:
+        source = settings.get("zbb_source", "the vendor")
+        return (
+            f"{', '.join(str(path) for path in missing)} missing. Vendor files are not kept in "
+            f"git: download them from {source} and save them there."
+        )
+    for key, expected in settings.get("vendor_sha256", {}).items():
+        if key not in paths:
+            return f"vendor_sha256 names {key!r}, which the settings have no file for"
+        found = sha256_of(paths[key])
+        if found != expected:
+            return (
+                f"{paths[key]} is not the file this design was made with (SHA-256 {found}, "
+                f"expected {expected}). Nothing was analysed: the vendor may have changed it."
+            )
+    return None
 
 
 def restore_archive(oss: Any, archive: Path, folder: Path) -> dict[str, Any]:
@@ -194,44 +233,85 @@ def lens_file_in(restored: Path, name: str | None = None) -> Path:
     return files[0]
 
 
+def file_record(path: Path) -> dict[str, Any]:
+    """A file's name, size and SHA-256, for ``run.json``."""
+    return {"name": path.name, "bytes": path.stat().st_size, "sha256": sha256_of(path)}
+
+
+def stage_loose_files(
+    design_dir: Path, settings: dict[str, Any], folder: Path
+) -> tuple[Path, Path, dict[str, Any]]:
+    """Copy a loose vendor download to ``folder`` and say what Zemax is given.
+
+    The lens file and the ``.ZDA`` are copied into ``folder / "lens"``, the ``.ZBB`` into
+    ``folder / "box"`` (the staging place ``black_boxes_for_zemax`` takes it from).
+
+    Returns
+    -------
+    tuple
+        The lens folder, the box folder, and the record of the three files copied (name, size
+        and SHA-256 of each, by settings key, as found in the design's ``vendor/``).
+    """
+    lens_folder, box_folder = folder / "lens", folder / "box"
+    lens_folder.mkdir(parents=True)
+    box_folder.mkdir()
+    record = {}
+    for key, path in loose_file_paths(design_dir, settings).items():
+        shutil.copyfile(path, (box_folder if key == "zbb" else lens_folder) / path.name)
+        record[key] = file_record(path)
+    return lens_folder, box_folder, record
+
+
 @contextlib.contextmanager
 def opened_lens_file(
     zos: Any, oss: Any, design_dir: Path, settings: dict[str, Any]
 ) -> Iterator[tuple[Path, dict[str, Any] | None]]:
-    """The lens file of a design, unpacked from its archive first if it has one.
+    """The lens file of a design, unpacked from its archive (or copied from its loose vendor
+    files) first if it has one.
 
-    Used as ``with opened_lens_file(...) as (source, archive):``. For a design without ``zar``,
-    ``source`` is ``design_dir / settings["zmx"]`` and ``archive`` is None. Otherwise the archive
-    is unpacked into a temporary folder, its black boxes are checked, and ``archive`` records
-    what was done (with the archive's SHA-256). Zemax is given a new, empty system on the way
-    out, so that it lets go of the unpacked files before they are removed.
+    Used as ``with opened_lens_file(...) as (source, archive):``. For a design without ``zar``
+    or ``zbb``, ``source`` is ``design_dir / settings["zmx"]`` and ``archive`` is None. For an
+    archive it is unpacked into a temporary folder, its black boxes are checked, and ``archive``
+    records what was done (with the archive's SHA-256). For loose files (``zbb``), ``archive``
+    has ``loose_files`` (name, size and SHA-256 of each file) instead of ``zar``. Either way
+    ``black_boxes`` records the box Zemax will trace. Zemax is given a new, empty system on the
+    way out, so that it lets go of the files before they are removed.
 
     Raises
     ------
     SystemExit
-        If the archive is missing (``vendor_file_problem``), cannot be unpacked, or a black box
-        it lists is not in Zemax's folder.
+        If a vendor file is missing or not the one the design names (``vendor_file_problem``),
+        the archive cannot be unpacked, or a black box is not in Zemax's folder or differs from
+        the vendor's of the same name.
     """
-    if "zar" not in settings:
+    if not is_black_box(settings):
         yield design_dir / settings["zmx"], None
         return
     problem = vendor_file_problem(design_dir, settings)
     if problem:
         raise SystemExit(problem)
-    archive = design_dir / settings["zar"]
     with tempfile.TemporaryDirectory(ignore_cleanup_errors=True) as temporary:
-        restored = Path(temporary) / "restored"
-        restored.mkdir()
+        folder = Path(temporary)
         try:
-            record = {"zar": settings["zar"], "zar_sha256": sha256_of(archive)}
-            record.update(restore_archive(oss, archive, restored))
-            record["black_boxes"] = black_boxes_for_zemax(
-                restored, black_box_folder(zos), record["files_in_archive"]
-            )
-            source = lens_file_in(restored, settings["zmx"])
+            if "zar" in settings:
+                archive = design_dir / settings["zar"]
+                name = archive.name
+                restored = folder / "restored"
+                restored.mkdir()
+                record = {"zar": settings["zar"], "zar_sha256": sha256_of(archive)}
+                record.update(restore_archive(oss, archive, restored))
+                listed = record["files_in_archive"]
+                box_source = restored
+            else:
+                name = Path(settings["zbb"]).name
+                restored, box_source, loose = stage_loose_files(design_dir, settings, folder)
+                record = {"loose_files": loose}
+                listed = [Path(settings["zbb"]).name]
+            record["black_boxes"] = black_boxes_for_zemax(box_source, black_box_folder(zos), listed)
+            source = lens_file_in(restored, Path(settings["zmx"]).name)
         except RuntimeError as error:
             oss.new()
-            raise SystemExit(f"{archive.name}: {error}") from error
+            raise SystemExit(f"{name}: {error}") from error
         try:
             yield source, record
         finally:

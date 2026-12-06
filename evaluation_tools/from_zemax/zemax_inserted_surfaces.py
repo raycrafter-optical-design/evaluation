@@ -30,6 +30,8 @@ from __future__ import annotations
 import math
 from typing import TYPE_CHECKING, Any
 
+from evaluation_tools.from_zemax import zemax_replaced_glass
+
 if TYPE_CHECKING:
     from collections.abc import Iterable
 
@@ -95,6 +97,8 @@ def inserted_rows(plan: dict[str, Any]) -> list[dict[str, Any]]:
 def apply(run: Run) -> list[int]:
     """Insert the surfaces the design's settings ask for, if any, into the loaded file, and
     say so in ``run.json``; return their numbers (none if the settings ask for none)."""
+    # Before any insertion, so that the surface numbers are those of the vendor's file
+    zemax_replaced_glass.apply(run)
     if SETTING not in run.settings:
         return []
     numbers = insert_surfaces(run.zos, run.oss, run.settings[SETTING])

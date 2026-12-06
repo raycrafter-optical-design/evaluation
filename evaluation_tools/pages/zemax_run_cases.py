@@ -75,7 +75,7 @@ def vendor_file_rows(results: dict) -> list[dict]:
     rows = []
     for record in results.get("vendor_files", []):
         label = "Import of the vendor's file as authored"
-        if not record["in_archive"]:
+        if not record["in_archive"] and not record.get("is_the_design_file"):
             label += f" ({record['file']}, the vendor's loose download)"
         if "not_checked" in record:
             note = (

@@ -47,7 +47,8 @@ def vendor_files_in_optiland(design_dir: Path) -> list[dict[str, Any]]:
     list of dict
         The archive's lens file first (if the archive is at hand), then each loose ``.zmx`` in
         ``vendor/``: ``file`` (its name), whether it is the one in the archive (``in_archive``),
-        and ``refused`` (Optiland's message) or ``loaded`` (True).
+        whether it is the design's own file where there is no archive
+        (``is_the_design_file``), and ``refused`` (Optiland's message) or ``loaded`` (True).
     """
     settings = json.loads((design_dir / SETTINGS_FILE).read_text(encoding="utf-8"))
     records = []
@@ -58,10 +59,22 @@ def vendor_files_in_optiland(design_dir: Path) -> list[dict[str, Any]]:
             path = Path(folder) / settings["zmx"]
             path.write_bytes(lens)
             records.append({"file": path.name, "in_archive": True} | optiland_verdict(path))
+    own_file = design_dir / settings["zmx"] if "zbb" in settings else None
     for path in sorted((design_dir / "vendor").glob("*")):
         if path.suffix.lower() == ".zmx":
-            records.append({"file": path.name, "in_archive": False} | optiland_verdict(path))
+            # A design with no archive (``zbb``) has its lens file loose: that is the file as
+            # authored, not an extra download
+            record = {"file": path.name, "in_archive": False} | optiland_verdict(path)
+            if own_file is not None and path == own_file:
+                record["is_the_design_file"] = True
+            records.append(record)
     return records
+
+
+def has_design_file(record: dict[str, Any]) -> bool:
+    """Whether a ``vendor_files`` record is of the lens file the design is made from: the one in
+    its archive, or its own loose file (a design with no archive)."""
+    return bool(record["in_archive"] or record.get("is_the_design_file"))
 
 
 def vendor_records(
@@ -84,12 +97,23 @@ def vendor_records(
         ``found`` if it has the archive's lens file; otherwise the earlier records, each marked
         ``kept_from_earlier_run``; otherwise one record of the lens file, ``not_checked``.
     """
-    if any(record["in_archive"] for record in found):
+    if any(has_design_file(record) for record in found):
         return found
     if earlier:
         return [record | {"kept_from_earlier_run": True} for record in earlier]
     settings = json.loads((design_dir / SETTINGS_FILE).read_text(encoding="utf-8"))
     # The archive may be another design's (a box in a system uses its box's): name it as given
+    if "zbb" in settings:  # loose files, no archive
+        lens = os.path.normpath(Path(design_dir.name) / settings["zmx"])
+        reason = f"the vendor's file {lens} is not there (it is not in git)"
+        return [
+            {
+                "file": Path(settings["zmx"]).name,
+                "in_archive": False,
+                "is_the_design_file": True,
+                "not_checked": reason,
+            }
+        ]
     archive = os.path.normpath(Path(design_dir.name) / settings.get("zar", "vendor/"))
     reason = f"the vendor's archive {archive} is not there (it is not in git)"
     return [{"file": settings.get("zmx", "?"), "in_archive": True, "not_checked": reason}]
