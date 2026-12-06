@@ -80,6 +80,7 @@ from evaluation_tools.plot_style import (
     ZEMAX_MARKS,
     ZEMAX_SPOT_MARKS,
 )
+from evaluation_tools.ray_diagram import ray_diagram
 from evaluation_tools.raycrafter_label import branch_text
 from evaluation_tools.refraction import direction_before, sphere_normals
 from evaluation_tools.strehl_plot import strehl_spread_figure
@@ -981,7 +982,7 @@ class Comparison:
             plt.close(figure)
             saved[name] = f"figs/{name}.png"
 
-        save(self.bench.plot("ray_diagram"), "layout")
+        save(ray_diagram(self.bench), "layout")
         save(self.spots_figure(), "spots")
         if any(field.get("rays_compared") for field in self.field_results()):
             save(self.ray_differences_figure(), "ray_differences")

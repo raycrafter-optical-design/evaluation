@@ -90,7 +90,11 @@ Which folder a design is in says what it is evidence for.
   The vendor's archive goes in the design's git-ignored `vendor/` and is never committed.
   **A black-box page puts RayCrafter first**, in this order:
   1. Near the top, the 2D layout plots from Zemax and from RayCrafter, one above the other, at
-     the same scale. People look at these first and care most about them.
+     the same scale. People look at these first and care most about them. Zemax's picture is
+     a whole page: `pages/crop_layout.py` crops its blank rows at build time into
+     `HTML_summary/cross_section_cropped.png` (never edit `Zemax_layouts/`); all columns are kept
+     so z matches RayCrafter's plot. RayCrafter's ray diagrams are drawn by `ray_diagram.py`,
+     coloured by angle for a one-wavelength scan.
   2. RayCrafter's comparison with Zemax (its rows and stats).
   3. After that, Optiland's comparison: the surrogate in Optiland, and the Fail row for the
      vendor's file as authored. Black boxes are new, and few will expect them to work in
