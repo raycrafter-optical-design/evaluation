@@ -99,7 +99,13 @@ uv run save_zemax_layouts.py Cousa                           # 3. Zemax_layouts/
 cd "<project folder>\evaluation\evaluation_tools\blackbox"
 uv run probe_blackbox.py --design Cousa                      # 4. blackbox_files/probe_output/Cousa/probe.json
 uv run sample_blackbox.py --design Cousa --range             # 5. blackbox_files/samples_range/Cousa/
+uv run probe_blackbox.py --design Cousa --transmission       # 6. blackbox_files/probe_output/Cousa/transmission.json
 ```
+
+Step 6 (raycrafter #289) asks only whether Zemax models any loss in the box: it traces rays through
+it, polarised and unpolarised, at the surrogate's 16 wavelengths and prints a short reading at the
+end. It needs no new files and changes nothing else. Send back `transmission.json`, or the printed
+lines if it fails (`failed` in the file has the traceback of every step that did).
 
 Step 2 should show, in `own_fields/fields.csv` (on axis): effective focal length about 20 mm (or
 about 26.5 mm, 20 x the water's 1.327, if Zemax gives it in image space), entrance pupil diameter
