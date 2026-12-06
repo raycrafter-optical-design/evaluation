@@ -12,6 +12,7 @@ from pathlib import Path
 from typing import Any
 
 from evaluation_tools.from_raycrafter.export_record import record_problems
+from evaluation_tools.from_zemax.zemax_archive import is_black_box
 
 REPO_ROOT = Path(__file__).resolve().parents[2]
 # Black-box lenses (``blackbox``) are vendor files in Zemax, reproduced by a fitted surrogate.
@@ -99,9 +100,9 @@ def load_settings(design_dir: Path) -> dict[str, Any]:
     if not path.exists():
         raise SystemExit(f"{path} is missing: it says which analyses to do.")
     settings = json.loads(path.read_text(encoding="utf-8"))
-    # A vendor's lens file is inside its archive (``zar``), which is not in git: it is checked
-    # only before a run (``zemax_archive.vendor_file_problem``).
-    if "zar" not in settings and not (design_dir / settings["zmx"]).exists():
+    # A vendor's lens file is inside its archive (``zar``) or a loose download (``zbb``), neither
+    # in git: it is checked only before a run (``zemax_archive.vendor_file_problem``).
+    if not is_black_box(settings) and not (design_dir / settings["zmx"]).exists():
         raise SystemExit(f"{design_dir / settings['zmx']} is missing.")
     problems = record_problems(design_dir) if "as_exported" in settings else []
     if problems:
@@ -487,6 +488,19 @@ def list_plan(design_dir: Path, settings: dict[str, Any]) -> None:
     if "zar" in settings:
         print(
             f"  unpacked from {settings['zar']}; Zemax installs its black boxes; their SHA-256 is recorded"
+        )
+    elif "zbb" in settings:
+        print(
+            f"  vendor's loose files {settings['zmx']}, {settings['zbb']}"
+            + (f", {settings['zda']}" if "zda" in settings else "")
+            + ": copied to a temporary folder; the box is placed in Zemax's BlackBoxes folder "
+            "unless one of that name is there (then it must be the same); SHA-256 recorded"
+        )
+    if "replaced_glass" in settings:
+        plan = settings["replaced_glass"]
+        print(
+            f"  glass {plan['from']} on surfaces {plan['surfaces']} replaced by a model glass "
+            f"(nd {plan['nd']}, Vd {plan['vd']}, dPgF {plan['dpgf']}), read back: {plan['reason']}"
         )
     sampling = settings["sampling"]
     reason = pending_reason(design_dir)

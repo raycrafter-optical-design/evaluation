@@ -54,8 +54,9 @@ Designs made in RayCrafter (``designs/from_raycrafter/``) have:
 ``as_exported/saved_by_zemax.zmx`` is the export as Zemax writes it again, unchanged.
 
 Black-box lenses (``designs/blackbox/``) are vendor files analysed at their ``own_fields``. Their
-lens file is in the vendor's archive (``zar``), which is not in git: it is unpacked and its black
-boxes are given to Zemax first (``zemax_archive.py``), and ``run.json`` records which archive.
+lens file is in the vendor's archive (``zar``) or a loose download (``zbb``), neither in git: it is
+unpacked or copied and its black box is given to Zemax first (``zemax_archive.py``), and
+``run.json`` records which files and which box.
 
 The changed systems are saved as ``system.zmx``: that file, not a copy of the change, is what
 Optiland and RayCrafter load.
@@ -279,6 +280,16 @@ def read_surfaces(run: Run) -> list[dict[str, Any]]:
             lambda: str(surface.SemiDiameterCell.GetSolveData().Type)
         )
         row["aperture_type"] = read_cell(lambda: str(surface.ApertureData.CurrentType))
+        if row["aperture_type"] == "CircularAperture":  # a clear aperture's radii (Cousa's)
+            for key, attribute in [("min", "MinimumRadius"), ("max", "MaximumRadius")]:
+                row[f"aperture_{key}_radius_mm"] = read_cell(
+                    lambda attribute=attribute: float(
+                        getattr(
+                            surface.ApertureData.CurrentTypeSettings._S_CircularAperture,  # noqa: SLF001
+                            attribute,
+                        )
+                    )
+                )
         row["ignored"] = read_cell(lambda: str(surface.TypeData.IgnoreSurface))
         row["material_solve"] = read_cell(lambda: str(surface.MaterialCell.GetSolveData().Type))
         if "Model" in str(row["material_solve"]):
@@ -625,6 +636,13 @@ def do_own_fields(run: Run, source: Path, name: str) -> None:
         check_as_expected(run, system)
     elif [f["y"] for _, f in numbered_fields_of_file(system)] != run.settings[name]["fields_y"]:
         run.warn(f"{name}: the fields are {system['fields']}")
+    wanted_um = run.settings[name].get("wavelengths_um")
+    if wanted_um is not None:  # which wavelengths Zemax counts as in use (a file keeps unused ones)
+        found_um = [each["wavelength"] for each in system["wavelengths_um"]]
+        if len(found_um) != len(wanted_um) or any(
+            not math.isclose(a, b, abs_tol=1e-9) for a, b in zip(found_um, wanted_um)
+        ):
+            run.warn(f"{name}: the wavelengths are {found_um} um; the design says {wanted_um}")
     run.write_json(f"{name}/system.json", system)
     run.attempt(
         f"{name} prescription",
@@ -1042,8 +1060,11 @@ def files_in(folder: Path) -> list[str]:
 def write_readme(run: Run, design: str, summary: dict[str, Any]) -> None:
     """Write the README of the output folder: where it came from, and every file."""
     source = f"`{summary['zmx']}`"
-    if "archive" in summary:  # a vendor's lens file, unpacked from an archive not kept in git
-        source += f" in the archive `{summary['archive']['zar']}`"
+    if "archive" in summary:  # a vendor's lens file, not kept in git
+        if "zar" in summary["archive"]:
+            source += f" in the archive `{summary['archive']['zar']}`"
+        else:  # a loose download: the lens file, its black box and its .ZDA
+            source += " (the vendor's loose download, not kept in git; SHA-256 in `run.json`)"
     lines = [
         f"# Zemax reference output: {design}",
         "",

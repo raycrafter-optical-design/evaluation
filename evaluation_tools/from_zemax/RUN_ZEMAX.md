@@ -71,9 +71,46 @@ puts the black box (`.ZBB`) in the `BlackBoxes` folder of Zemax's data folder, a
 file. A box of the same name already there is kept, not replaced: `run.json` records the size and
 SHA-256 of the box Zemax traced. If the archive's box is not there, nothing is analysed.
 
+A vendor that gives no archive but loose files (`Cousa`: `Cousa_BlackBox.zmx`, `.ZBB` and `.ZDA`
+from <https://pacificoptica.com/Cousa_BlackBox.zip>) is run the same way. The design names the files
+(`zmx`, `zbb`, `zda`, with `zbb_source` and `vendor_sha256`); the script copies the lens file and
+`.ZDA` to a temporary folder (the vendor's are never written to), places the `.ZBB` in `BlackBoxes`
+by the same rule (kept if the same, refused if a box of that name differs), and records all three
+files' size and SHA-256 in `run.json`. It refuses a file that is not the one in `vendor_sha256`. Cousa's
+file is changed in one place, by the script: its SEAWATER (the tissue behind the coverslip) is set to
+a model glass fitted to RayCrafter's water (`replaced_glass`), every value read back; `run.json`
+carries a warning that says so.
+
 A black box inside a system (`LSM54-850-in-system`) uses its box's archive, in that design's
 `vendor/`. The script inserts the other lenses behind the box itself, from `inserted_surfaces`
 in the settings, and stops if Zemax does not take a value; nothing is done by hand.
+
+## Cousa: the Zemax steps, in order
+
+Cousa (Pacific Optica, a loose download) needs these runs. Each folder is the one named in
+PowerShell's `cd`; wait for Dropbox after each, and go on only if the one before worked.
+
+```
+cd "<project folder>\evaluation\evaluation_tools\from_zemax"
+uv run make_zemax_reference.py Cousa --list                  # 1. what it will do (no Zemax)
+uv run make_zemax_reference.py Cousa                         # 2. Zemax_reference_output/
+uv run save_zemax_layouts.py Cousa                           # 3. Zemax_layouts/ (2D layout)
+
+cd "<project folder>\evaluation\evaluation_tools\blackbox"
+uv run probe_blackbox.py --design Cousa                      # 4. blackbox_files/probe_output/Cousa/probe.json
+uv run sample_blackbox.py --design Cousa --range             # 5. blackbox_files/samples_range/Cousa/
+```
+
+Step 2 should show, in `own_fields/fields.csv` (on axis): effective focal length about 20 mm (or
+about 26.5 mm, 20 x the water's 1.327, if Zemax gives it in image space), entrance pupil diameter
+20 mm, image-space and working F/# about 1.0 (NA 0.5), and the 20.006 mm of air to the coverslip
+(`surfaces.csv`, surfaces 3 to 4). `run.json` should have no failed step and one warning, the
+glass replacement (SEAWATER by water, with the values read back); a second, saying Zemax counts
+other wavelengths than 0.91, 0.92 and 0.93 um, is a result: keep it.
+`glass_indices.csv` should give the replaced glass 1.3267 at 0.92 um.
+Step 5 first checks every wavelength (0.80 to 1.30 um) with a few rays and stops with the
+wavelength named if the box refuses one; send that message. Fitting (`fit_blackbox.py`) and the
+comparison need no Zemax.
 
 ## Pictures of the layout
 
@@ -97,6 +134,9 @@ Write its `zemax_analyses.md` (what and why) and `zemax_analyses.json` (settings
 |---|---|
 | `zmx` | the file; for a black-box lens, the lens file inside the archive |
 | `zar`, `zar_source` | black-box lenses: the vendor's archive (relative to the design, in the git-ignored `vendor/`) and the page it is downloaded from |
+| `zmx`, `zbb`, `zda`, `zbb_source`, `zbb_zip_sha256`, `vendor_sha256` | black-box lenses downloaded as loose files, instead of `zar`: the lens file, the box and the `.ZDA` (each relative to the design, in `vendor/`; `zda` optional), the download, the zip's SHA-256 (a record) and `{"zmx": ..., "zbb": ..., "zda": ...}` SHA-256s the files must have (checked before a run) |
+| `replaced_glass` | `{from, surfaces, nd, vd, dpgf, to, reason}`: the file's glass `from` on `surfaces` is set to a model glass, every value read back, and `run.json` warns of it (`zemax_replaced_glass.py`). The numbers are those of `raycrafter.core.zmx_media.model_glass_for` for the design's wavelengths, as RayCrafter's own export writes water |
+| `own_fields.wavelengths_um` | the wavelengths Zemax should count as in use (a file keeps unused ones); a warning if it counts others |
 | `inserted_surfaces` | `{after_surface, thickness_mm, surfaces}` (evaluation #34): surfaces inserted behind `after_surface` (in air), which is given the gap `thickness_mm`, each `{thickness_mm, radius_mm, material, comment, semi_diameter_mm}` (only `thickness_mm` needed; a semi-diameter is fixed, with a floating aperture). Every value is read back; `run.json` warns that the file was changed (`zemax_inserted_surfaces.py`) |
 | `as_authored.angle_surface` | the coordinate break the configurations turn (its tilt about x) |
 | `as_authored.detailed_angles_deg` | the angles that get maps, PSF and MTF |

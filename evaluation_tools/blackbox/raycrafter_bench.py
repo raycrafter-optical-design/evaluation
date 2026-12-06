@@ -34,6 +34,7 @@ from raycrafter import Bench
 from raycrafter.lenscatalog import whitebox
 
 from evaluation_tools.blackbox import surrogate_system
+from evaluation_tools.blackbox.pupil import entrance_pupil_diameter_of_run_mm
 from evaluation_tools.from_zemax import zemax_reference
 
 WHITEBOX = "Whitebox"
@@ -72,13 +73,12 @@ def set_beams(bench: Bench, description: dict) -> None:
     Raises
     ------
     ValueError
-        If Zemax's aperture is not an entrance pupil diameter, or its fields are not angles.
+        If Zemax's aperture is not an entrance pupil diameter (or float by stop size with the
+        stop on surface 1, which is the same), or its fields are not angles.
     """
-    if description["aperture_type"] != "EntrancePupilDiameter":
-        raise ValueError(f"aperture type {description['aperture_type']} is not rebuilt")
     if description["field_type"] != "Angle":
         raise ValueError(f"field type {description['field_type']} is not rebuilt")
-    diameter_mm = float(description["aperture_value"])
+    diameter_mm = entrance_pupil_diameter_of_run_mm(description)
     wavelengths = description["wavelengths_um"]
     primary_nm = 1000.0 * next(w["wavelength"] for w in wavelengths if w["primary"])
     beams = [

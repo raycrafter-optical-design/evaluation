@@ -98,7 +98,7 @@ evaluation_tools/
     image_height_angles.py   the beam angle of a field given as a real image height (RayCrafter's chief
                              ray lands there), and RayCrafter's rays at Zemax's pupil points at that angle
     zemax_settings.py        what that run does for each design
-    zemax_archive.py         that run's opening of a vendor archive (.zar): unpacked, black boxes placed
+    zemax_archive.py         that run's opening of a vendor archive (.zar) or loose download (.zmx, .ZBB, .ZDA): black boxes placed
     zar_file.py              a vendor archive read without Zemax (its LZW), for Optiland
     zemax_glass.py           that run's glass index tables and ignored surfaces
     zemax_windows.py         that run's analysis windows and the files they become
@@ -106,6 +106,7 @@ evaluation_tools/
     zemax_footprint.py       that run's Footprint Diagram text and rim rays at the surfaces a design names
     zemax_evaluation_plane.py  that run's dummy surface at an evaluation plane: the system cut off there, or analysed there (raycrafter #245)
     zemax_inserted_surfaces.py  lenses inserted behind a black box before the run (a box in a system, evaluation #34)
+    zemax_replaced_glass.py  a glass of the vendor's file replaced by a model glass before the run (Cousa's SEAWATER by water)
     save_zemax_layouts.py    pictures of Zemax's layout (3D, or 2D for a black box), by a person on the Zemax PC
     zemax_reference.py       reads that run
     huygens_trust.py         whether a Huygens MTF's grid (window, frequency step) is fine enough to score (#86)
@@ -140,6 +141,7 @@ evaluation_tools/
     wavefront_map_nodes.py   RayCrafter traced at the nodes of a coarse Zemax Wavefront Map, compared node by node (raycrafter #235)
   blackbox/                black box lenses (evaluation #26)
     probe_blackbox.py        on the Zemax PC: what OpticStudio's API gives through a vendor's box
+    pupil.py                 a file's entrance pupil: a diameter, or Float By Stop Size (Cousa)
     sample_blackbox.py       on the Zemax PC: rays through the forward boxes, for fitting (#31)
     ray_transfer.py          the surrogate: ray-transfer and clipping polynomials (#29)
     surrogate_file.py        the surrogate file, written and read (#30); format in FORMAT.md
@@ -208,10 +210,12 @@ designs/from_raycrafter/<name>/   (designs/from_raycrafter/README.md has more)
 designs/blackbox/<lens>/   (a vendor's black-box lens, e.g. Thorlabs SL50-2P2, or a system built
                            round one, e.g. LSM54-850-in-system: design.json's black_box names the
                            box, whose archive and surrogate it uses)
-  vendor/                  the vendor's archive (.zar); git-ignored, never committed: where to
-                           download it is zar_source in zemax_analyses.json
-  zemax_analyses.md/.json  as above; zar names the archive and zmx the lens file inside it;
-                           inserted_surfaces, the lenses added behind the box
+  vendor/                  the vendor's archive (.zar) or loose files (.zmx, .ZBB, .ZDA); git-ignored,
+                           never committed: where to download them is zar_source or zbb_source
+  zemax_analyses.md/.json  as above; zar names the archive and zmx the lens file inside it (a loose
+                           download: zmx, zbb, zda are the files, vendor_sha256 their SHA-256);
+                           inserted_surfaces, the lenses added behind the box; replaced_glass, a
+                           glass of the vendor's file replaced by script
   Zemax_reference_output/  Zemax through the vendor's box; ground truth, never edited
   optiland_analysis/       the surrogate in Optiland against that output (README.md lists the files)
   raycrafter_analysis/     the design built in RayCrafter from parts against that output (README.md lists the files)

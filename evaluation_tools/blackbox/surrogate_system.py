@@ -30,18 +30,20 @@ from typing import Any
 
 import numpy as np
 from optiland.apodization import GaussianApodization
-from optiland.materials import Material
+from optiland.materials import IdealMaterial, Material
 from optiland.optic import Optic
 from optiland.physical_apertures import RadialAperture
 
 from evaluation_tools.blackbox import surrogate_file
 from evaluation_tools.blackbox.optiland_import import BlackBoxInteraction
+from evaluation_tools.blackbox.pupil import entrance_pupil_diameter_of_run_mm
 from evaluation_tools.from_zemax import zemax_reference
 from evaluation_tools.from_zemax.zemax_inserted_surfaces import SETTING
 
 REPO_ROOT = Path(__file__).resolve().parents[2]
 SURROGATES = REPO_ROOT / "blackbox_files" / "surrogates_range"
 BLACK_BOX = "Black Box Lens"
+MODEL_GLASS = "MaterialModel"  # ``material_solve`` of a surface with a model glass
 GEOMETRY_TOLERANCE_MM = 1e-6  # the surrogate's planes against Zemax's surfaces
 
 
@@ -86,8 +88,9 @@ def build_like_zemax(
     folder : pathlib.Path
         A system folder of ``Zemax_reference_output/`` (``own_fields``).
     lenses_inserted : bool
-        True if the design inserted lenses behind the box (``inserted_surfaces``), so that the
-        image is no longer where the surrogate's file had it.
+        True if the design inserted lenses behind the box (``inserted_surfaces``), or its own
+        file has glass there (``design.json``'s ``image_beyond_box_air_gap``: Cousa's coverslip
+        and water), so that the image is no longer where the surrogate's file had it.
 
     Returns
     -------
@@ -117,6 +120,7 @@ def build_like_zemax(
     expected = {"output plane": (z[box + 1] - input_z, surrogate.output_plane_z_mm)}
     if not lenses_inserted:
         expected["image"] = (z[numbers[-1]] - input_z, surrogate.image_z_mm)
+    pupil_mm = entrance_pupil_diameter_of_run_mm(description)
     for name, (zemax_mm, surrogate_mm) in expected.items():
         if abs(zemax_mm - surrogate_mm) > GEOMETRY_TOLERANCE_MM:
             raise ValueError(
@@ -129,7 +133,7 @@ def build_like_zemax(
         row = surfaces[index]
         following = numbers[index + 1] if index + 1 < len(numbers) else None
         thickness = z[following] - z[number] if following is not None else 0.0
-        aperture = None if number == box else surface_aperture(row)
+        aperture = None if number == box else surface_aperture(row, pupil_mm)
         optic.surfaces.add(
             index=index,
             thickness=thickness,
@@ -144,9 +148,7 @@ def build_like_zemax(
             )
             surface.comment = f"black box surrogate: {surrogate.name}"
 
-    if description["aperture_type"] != "EntrancePupilDiameter":
-        raise ValueError(f"aperture type {description['aperture_type']} is not rebuilt")
-    optic.set_aperture("EPD", float(description["aperture_value"]))
+    optic.set_aperture("EPD", pupil_mm)
     if description["field_type"] != "Angle":
         raise ValueError(f"field type {description['field_type']} is not rebuilt")
     optic.fields.set_type("angle")
@@ -177,28 +179,41 @@ def surface_shape(row: dict[str, Any]) -> dict[str, Any]:
         "conic": float(row.get("conic") or 0.0),
     }
     glass = row.get("material") or ""
-    if glass:
+    if row.get("material_solve") == MODEL_GLASS:
+        # A model glass (the water of a replaced glass): Optiland has no model glass, so its
+        # index is Zemax's own at the primary wavelength, from this run's ``system.json``
+        shape["material"] = IdealMaterial(n=float(row["index"]))
+    elif glass:
         catalogue = Path(row["material_catalogue"]).stem.lower()
         shape["material"] = Material(glass, reference=catalogue)
     return shape
 
 
-def surface_aperture(row: dict[str, Any]) -> RadialAperture | None:
+def surface_aperture(row: dict[str, Any], pupil_diameter_mm: float) -> RadialAperture | None:
     """Optiland's aperture for a Zemax surface other than the black box (``system.json`` row).
 
-    A floating aperture blocks rays beyond the surface's semi-diameter. Any other kind has its
-    own radii, which ``system.json`` does not record, so it is refused rather than dropped.
+    A floating aperture blocks rays beyond the surface's semi-diameter, and so does a circular
+    aperture with no inner radius (``aperture_min_radius_mm`` and ``aperture_max_radius_mm``,
+    which a run records). The stop's own circular aperture is the entrance pupil: Optiland's
+    pupil already is that, and a ray on the rim could be lost to rounding, so it is not repeated.
+    Any other kind has its own radii, which ``system.json`` does not record, so it is refused
+    rather than dropped.
 
     Raises
     ------
     ValueError
-        If the surface has an aperture other than none or floating.
+        If the surface has an aperture other than none, floating, or circular from the axis.
     """
     kind = row.get("aperture_type", "None")
     if kind == "None":
         return None
     if kind == "FloatingAperture":
         return RadialAperture(r_max=float(row["semi_diameter_mm"]))
+    if kind == "CircularAperture" and row.get("aperture_min_radius_mm") == 0.0:
+        radius_mm = float(row["aperture_max_radius_mm"])
+        if row.get("is_stop") and abs(2.0 * radius_mm - pupil_diameter_mm) < GEOMETRY_TOLERANCE_MM:
+            return None
+        return RadialAperture(r_max=radius_mm)
     raise ValueError(f"surface {row['surface']} has a {kind}, which is not rebuilt")
 
 
@@ -230,6 +245,8 @@ def loader(surrogates: Path = SURROGATES) -> Any:
         surrogate = surrogate_file.read(surrogate_path(design_dir, surrogates))
         folder = zemax_reference.reference_folder(design_dir) / system
         settings = json.loads((design_dir / "zemax_analyses.json").read_text(encoding="utf-8"))
-        return build_like_zemax(surrogate, folder, lenses_inserted=SETTING in settings)
+        design = json.loads((design_dir / "design.json").read_text(encoding="utf-8"))
+        moved = SETTING in settings or bool(design.get("image_beyond_box_air_gap"))
+        return build_like_zemax(surrogate, folder, lenses_inserted=moved)
 
     return load

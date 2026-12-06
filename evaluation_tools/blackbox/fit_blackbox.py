@@ -19,6 +19,7 @@ from typing import Any
 
 import numpy as np
 
+from evaluation_tools.blackbox.pupil import entrance_pupil_radius_mm
 from evaluation_tools.blackbox.ray_transfer import Clipping, Invariants, RayTransfer
 from evaluation_tools.blackbox.surrogate_file import (
     INTERPOLATION_FEWEST,
@@ -167,7 +168,7 @@ def fit_wavelength(
     clipping.fit(inputs, blocked)
 
     authored = info["settings_as_authored"]
-    own_radius = authored["aperture_value"] / 2.0
+    own_radius = entrance_pupil_radius_mm(authored, info["surfaces"])
     own_sine = math.sin(math.radians(max(math.hypot(f["x"], f["y"]) for f in authored["fields"])))
     test = sets["test"][0]
     own = (np.hypot(test[:, 0], test[:, 1]) <= own_radius) & (
@@ -202,7 +203,7 @@ def reference_check(surrogate: Surrogate, info: dict[str, Any], data: Any) -> di
     find faults that random rays miss."""
     pupil = data["reference_pupil"]
     authored = info["settings_as_authored"]
-    radius = authored["aperture_value"] / 2.0
+    radius = entrance_pupil_radius_mm(authored, info["surfaces"])
     largest = max(math.hypot(f["x"], f["y"]) for f in authored["fields"])
     to_image_mm = surrogate.image_z_mm - surrogate.output_plane_z_mm
     result = {"rays": 0, "rays_compared": 0, "image_max_mm": 0.0}
@@ -241,7 +242,7 @@ def fit(samples: Path, probe_file: Path) -> tuple[Surrogate, dict[str, Any]]:
         for entry in info["wavelengths"]
     ]
     surrogate = Surrogate(
-        name=Path(info["archive"]).stem,
+        name=info.get("name") or Path(info["archive"]).stem,
         provenance=PROVENANCE,
         source={
             "archive": info["archive"],

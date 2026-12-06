@@ -1,0 +1,59 @@
+# Zemax analyses: Pacific Optica Cousa (black box)
+
+What Zemax is asked for and why. The settings are in `zemax_analyses.json`. A person runs
+`evaluation_tools/from_zemax/make_zemax_reference.py` (`RUN_ZEMAX.md` beside it), which writes
+`Zemax_reference_output/`.
+
+## The design
+
+Pacific Optica's open-source Cousa objective ([product page](https://pacificoptica.com/cousa/);
+download [`Cousa_BlackBox.zip`](https://pacificoptica.com/Cousa_BlackBox.zip), design paper in
+Nature Methods 2023, doi 10.1038/s41592-023-02098-1). Unlike the Thorlabs boxes it is not a `.zar`
+but loose files, unchanged, in the git-ignored `vendor/`: `Cousa_BlackBox.zmx` (UTF-16,
+OpticStudio VERS 220726), `Cousa_BlackBox.ZBB` (the box) and `Cousa_BlackBox.ZDA`. Their SHA-256
+and the zip's are in `zemax_analyses.json` (`vendor_sha256`, `zbb_zip_sha256`); the script refuses
+a file that differs. It copies the lens file and `.ZDA` to a temporary folder, gives Zemax the
+`.ZBB` (placed in `BlackBoxes` unless one of that name is already there, which must then be the
+same), and records the size and SHA-256 of the box Zemax traced in `run.json`.
+
+The file: surface 1 is the stop, the back aperture (10 mm semi-diameter, a circular aperture,
+aperture type Float By Stop Size, object at infinity, no ray aiming), surface 2 the box, then
+65.116 mm to surface 3, 20.006 mm of air, a 0.17 mm BK7 coverslip, 0.35 mm of SEAWATER and the
+image, also in SEAWATER. Fields are angles 0, 1.732, 2.449, 3 and -3 deg. The wavelengths in use
+are 0.91, 0.92 and 0.93 um (primary 0.92; the file's `FTYP` gives three); 1.09, 1.10 and 1.12 um
+and eighteen of 0.55 um are stored but not in use. The run checks this (`own_fields.wavelengths_um`
+warns if Zemax holds others). The apodization is uniform (`GFAC 1 0`).
+
+## The one change to the file: SEAWATER becomes water
+
+The 0.35 mm of SEAWATER after the coverslip stands for the tissue the air objective images into;
+it is not an immersion medium. RayCrafter has water (Daimon and Masumura, 20 C), not sea water,
+so, by Rob's decision (2026-12-06), Zemax is given that water: the script sets surfaces 5, 6 and
+7 to a model glass whose index is RayCrafter's at 0.91, 0.92 and 0.93 um, exactly as RayCrafter
+exports water in the designs made in RayCrafter (`model_glass_for`; nd 1.33366, Vd 64.3, dPgF
+-0.190), reads every value back and stops if one differs (`zemax_replaced_glass.py`). `run.json`
+says so as a warning, and the page says so. Nothing else of the file is changed. Zemax's index of
+the replaced glass at 0.91 to 1.12 um is tabulated (`index_wavelengths_um`, `glass_indices.csv`)
+to check it against RayCrafter's water.
+
+## What it is for
+
+Evaluation #33, as for the other black boxes: the surrogate fitted to rays through this box
+(`evaluation_tools/blackbox/`) must give what Zemax gives through the box itself. The run is
+`own_fields`, at the primary wavelength: spot diagrams, ray and OPD fans, wavefront maps, FFT MTF
+(to 1100 cycles/mm, the cutoff 2 NA / wavelength of an NA 0.5 beam at 0.92 um) and Huygens PSF
+(0.2 um pixels) at each field, and RMS spot, RMS wavefront, Strehl ratio, field curvature and
+distortion against field. The RMS spot against focus covers +-0.05 mm: the depth of focus is a few
+micrometres. Footprints at the stop and just after the box, and rays at the other two wavelengths
+(`scan_wavelengths`), are asked for as on the other boxes.
+
+Sanity numbers the run should show (vendor: EFL 20 mm, NA 0.5, F/# image space about 1, working
+distance 20 mm in air): `own_fields/fields.csv` effective focal length about 20 mm, entrance pupil
+20 mm, image-space F/# about 1.
+
+## The surrogate
+
+Not part of this run: it is fitted from rays Zemax traces through the box
+(`probe_blackbox.py --design Cousa`, `sample_blackbox.py --design Cousa --range`,
+`fit_blackbox.py`), over 0.80 to 1.30 um (the vendor's full range), a 13 mm radius pupil and
+fields to 5.5 deg (the vendor says the scan is usable to 5 deg).

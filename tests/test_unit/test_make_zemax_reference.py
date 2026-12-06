@@ -799,3 +799,24 @@ def test_distinct_field_numbers_keep_file_numbers():
     from evaluation_tools.from_zemax.duplicate_fields import distinct_field_numbers
 
     assert distinct_field_numbers([(0, 0), (0, 1), (0, 0), (1, 0), (0, 1)]) == [1, 2, 4]
+
+
+def test_the_wavelengths_in_use_are_checked_where_the_design_says_which(tmp_path, monkeypatch):
+    # A file keeps wavelengths it does not use (Cousa's 1.09 to 1.12 um): the design says which
+    # Zemax should count, and a warning says so if it counts others.
+    wanted = {"field_type": "Angle", "fields_y": [0, 3], "wavelengths_um": [0.91, 0.92, 0.93]}
+    settings = exported_settings() | {"own_fields": wanted}
+    waves = [{"wavelength": um, "primary": um == 0.92} for um in (0.91, 0.92, 0.93)]
+    system = system_as_read(
+        fields=[{"x": 0.0, "y": 0.0}, {"x": 0.0, "y": 3.0}], wavelengths_um=waves
+    )
+    run, _ = run_as_exported(tmp_path / "a", monkeypatch, settings, system, name="own_fields")
+    assert run.warnings == []
+
+    more = waves + [{"wavelength": 1.09, "primary": False}]
+    run, _ = run_as_exported(
+        tmp_path / "b", monkeypatch, settings, system | {"wavelengths_um": more}, name="own_fields"
+    )
+    assert (
+        len(run.warnings) == 1 and "the wavelengths are [0.91, 0.92, 0.93, 1.09]" in run.warnings[0]
+    )
