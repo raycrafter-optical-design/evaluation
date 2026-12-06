@@ -26,12 +26,15 @@ BULK_PASSED_BY_100_MM = 0.98
 class FakeBatch:
     """A batch of rays; each result is the intensity the stand-in's model gives."""
 
-    def __init__(self, world, polarised: bool, surface: int) -> None:
+    def __init__(self, world, polarised: bool, surface: int, add_ray_arguments=None) -> None:
         self.world, self.polarised, self.surface = world, polarised, surface
+        self.add_ray_arguments = add_ray_arguments  # how many numbers follow wave, hx, hy, px, py
         self.rays: list[tuple] = []
         self.position = 0
 
     def AddRay(self, wave, *values) -> None:  # noqa: N802  (OpticStudio's name)
+        if self.add_ray_arguments is not None and len(values) != 4 + self.add_ray_arguments:
+            raise TypeError("No method matches given arguments for AddRay")
         self.rays.append((wave, values))
 
     def StartReadingResults(self) -> None:  # noqa: N802
@@ -42,8 +45,8 @@ class FakeBatch:
         self.position += 1
         intensity = self.world.intensity(self.surface, self.polarised, wave, values)
         header = (True, self.position, 0, 0, 0.0, 0.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 1.0)
-        if self.polarised:
-            return (*header, 1.0, 0.0, 0.0, 0.0, 0.0, 0.0, intensity)
+        if self.polarised:  # as documented: ray, error, the field (6 numbers), intensity
+            return (True, self.position, 0, 1.0, 0.0, 0.0, 0.0, 0.0, 0.0, intensity)
         return (*header, 0.0, intensity)  # the OPD, then the intensity
 
 
@@ -54,13 +57,33 @@ class FakeTool:
     def CreateNormUnpol(self, count, kind, surface):  # noqa: N802
         return FakeBatch(self.world, False, surface)
 
-    def CreateNormPol(self, count, kind, surface):  # noqa: N802
+    def CreateNormPol(self, count, kind, *rest):  # noqa: N802
         if self.world.polarised_trace_fails:
             raise RuntimeError("no polarised trace in this version")
-        return FakeBatch(self.world, True, surface)
+        if len(rest) != 5:  # Ex, Ey, phaX, phaY, surface (the documented signature)
+            raise TypeError("No method matches given arguments for IBatchRayTrace.CreateNormPol")
+        return FakeBatch(self.world, True, rest[-1], self.world.add_ray_arguments)
 
     def RunAndWaitForCompletion(self) -> None:  # noqa: N802
         pass
+
+    def Close(self) -> None:  # noqa: N802
+        pass
+
+
+class FakeAnalysis:
+    def __init__(self, kind) -> None:
+        self.kind = kind
+
+    def ApplyAndWaitForCompletion(self) -> None:  # noqa: N802
+        pass
+
+    def GetResults(self):  # noqa: N802
+        return SimpleNamespace(
+            GetTextFile=lambda path: Path(path).write_bytes(
+                "Total Transmission 0.91".encode("utf-16")
+            )
+        )
 
     def Close(self) -> None:  # noqa: N802
         pass
@@ -76,7 +99,14 @@ class FakeWorld:
     in the polarised and the unpolarised trace. A bare glass surface loses 4 % in the polarised
     trace only; glass absorbs in both, by the thickness."""
 
-    def __init__(self, box_polarised=1.0, box_unpolarised=1.0, polarised_trace_fails=False):
+    def __init__(
+        self,
+        box_polarised=1.0,
+        box_unpolarised=1.0,
+        polarised_trace_fails=False,
+        add_ray_arguments=6,
+    ):
+        self.add_ray_arguments = add_ray_arguments
         self.box_polarised, self.box_unpolarised = box_polarised, box_unpolarised
         self.polarised_trace_fails = polarised_trace_fails
         self.surfaces = [FakeSurface() for _ in range(IMAGE + 1)]
@@ -85,11 +115,24 @@ class FakeWorld:
             NumberOfSurfaces=IMAGE + 1, GetSurfaceAt=lambda number: self.surfaces[number]
         )
         self.Tools = SimpleNamespace(OpenBatchRayTrace=lambda: FakeTool(self))
+        self.analysis_fails = False
+        self.cut: list[tuple] = []
         trace = SimpleNamespace(
             RaysType=SimpleNamespace(Real="real"),
             OPDMode=SimpleNamespace(CurrentAndChief="chief"),
         )
-        self.ZOSAPI = SimpleNamespace(Tools=SimpleNamespace(RayTrace=trace))
+        ids = SimpleNamespace(Transmission="transmission")
+        self.ZOSAPI = SimpleNamespace(
+            Tools=SimpleNamespace(RayTrace=trace),
+            Analysis=SimpleNamespace(AnalysisIDM=ids),
+        )
+        self.Analyses = SimpleNamespace(New_Analysis=self.new_analysis)
+        self.LDE.RemoveSurfacesAt = lambda first, count: self.cut.append((first, count))
+
+    def new_analysis(self, kind):
+        if self.analysis_fails:
+            raise RuntimeError("no such analysis")
+        return FakeAnalysis(kind)
 
     def intensity(self, surface: int, polarised: bool, wave: int, values) -> float:
         light = 1.0
@@ -198,3 +241,80 @@ def test_the_flag_asks_only_for_the_transmission_and_writes_its_own_file(tmp_pat
 
     probing.probe_wanted(probe, tmp_path, "Cousa", transmission=False)
     assert steps[-1] == "everything"
+
+
+def test_the_polarised_trace_tries_the_ways_of_calling_in_order_and_records_which_worked():
+    # A version whose AddRay takes only the ray: the first way fails, the second works
+    probe = probe_of(FakeWorld(box_polarised=0.9, add_ray_arguments=0))
+    (result,) = probe.trace_polarised([(0.0, 0.0, 0.0, 0.0)], 3, 1, (1.0, 0.0))
+    assert result["intensity"] == pytest.approx(0.9)
+    first, second, third = probing.POLARISED_CALLS
+    assert probe.polarised_choice == second
+    assert "TypeError" in probe.found["polarised trace calls"][first]
+    assert probe.found["polarised trace calls"][second] == "worked"
+    assert third not in probe.found["polarised trace calls"]
+    probe.trace_polarised([(0.0, 0.0, 0.0, 0.0)], 3, 1, (0.0, 1.0))  # keeps the choice
+    assert probe.polarised_choice == second
+    assert "CreateNormPol" in probe.found["method overloads"]
+
+
+def test_every_way_failing_says_each_error_and_the_overloads_are_still_recorded():
+    probe = probe_of(FakeWorld(add_ray_arguments=99))
+    with pytest.raises(RuntimeError, match="every way of calling CreateNormPol failed") as error:
+        probe.trace_polarised([(0.0, 0.0, 0.0, 0.0)], 3, 1, (1.0, 0.0))
+    assert all(name in str(error.value) for name in probing.POLARISED_CALLS)
+    assert probe.polarised_choice is None
+    assert set(probe.overloads) >= {"CreateNormPol", "AddRay (polarised)"}
+
+
+def test_the_overloads_of_a_method_are_listed_whatever_the_python_net_version_offers():
+    def method():
+        pass
+
+    method.Overloads = ["Foo(Int32)", "Foo(Int32, Double)"]
+    described = probing.describe_overloads(method)
+    assert described["Overloads"] == ["Foo(Int32)", "Foo(Int32, Double)"]
+    assert "not available" in described["__overloads__"]
+
+
+def test_the_polarised_result_layouts():
+    nine = probing.polarised_result([1, 0, 1.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.5])
+    assert nine["intensity"] == 0.5 and nine["vignette"] == 0 and nine["exr"] == 1.0
+    ten = probing.polarised_result([1, 0, 4, 1.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.5])
+    assert ten["vignette"] == 4 and ten["intensity"] == 0.5
+    full = probing.polarised_result([1, 0, *range(6), 1.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.25])
+    assert full["z"] == 2 and full["intensity"] == 0.25
+    with pytest.raises(RuntimeError, match="3 outputs"):
+        probing.polarised_result([1, 2, 3])
+
+
+def test_the_transmission_analysis_is_run_whole_then_cut_after_the_box(tmp_path, monkeypatch):
+    world = FakeWorld()
+    asked = []
+
+    def zospy_result(oss, **settings):
+        asked.append(settings)
+        return {"field_transmissions": [{"total_transmission": 0.9}]}
+
+    monkeypatch.setattr(transmission, "zospy_transmission", zospy_result)
+    found = transmission.analyses_of_the_box(probe_of(world), tmp_path, BOX)
+
+    assert "Total Transmission 0.91" in found["whole_system"]["text"]
+    assert found["whole_system"]["zospy jones_x"]["field_transmissions"]
+    assert found["whole_system"]["errors"] == {}
+    assert [a.get("unpolarized") for a in asked[:3]] == [True, False, False]
+    assert len(asked) == 6  # three variants, whole system and box only
+    # the coverslip surfaces 4 and 5 go; the image (6) stays
+    assert world.cut == [(BOX + 2, IMAGE - BOX - 2)]
+    assert found["box_only"]["surfaces_removed"] == IMAGE - BOX - 2
+
+
+def test_a_failed_analysis_is_recorded_and_does_not_stop_the_other_route(tmp_path):
+    world = FakeWorld()
+    world.analysis_fails = True  # and ZOSPy's wrapper is not importable on this machine
+    found = transmission.transmission_analysis(probe_of(world), tmp_path, "whole system")
+    assert "RuntimeError: no such analysis" in found["errors"]["text"]
+    assert set(found["errors"]) == {
+        "text",
+        *(f"zospy {name}" for name in transmission.ANALYSIS_VARIANTS),
+    }

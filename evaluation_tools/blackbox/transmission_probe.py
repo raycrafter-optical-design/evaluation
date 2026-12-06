@@ -16,13 +16,21 @@ Controls, since an intensity of 1 could mean "no loss" or "this trace does not m
 - a long path in that glass (``THICK_GLASS_MM`` of it, on axis): its bulk absorption must show in
   the traces that model absorption.
 
+A second, independent route is OpticStudio's own Polarization Transmission analysis
+(``AnalysisIDM.Transmission``: Analyze > Polarization > Transmission), which reports the
+transmission per field and wavelength, run on the whole system and then on the system cut off
+after the box's output plane. Its text and, through ZOSPy's ``PolarizationTransmission``, its
+numbers are recorded. Either route answering is enough.
+
 Nothing in the black box is read or changed. The thick-glass control changes the loaded system
 (a temporary copy), after everything else is measured.
 """
 
 from __future__ import annotations
 
+import json
 import math
+from pathlib import Path
 from typing import Any
 
 from probe_blackbox import PUPIL_POINTS, Probe, box_surface, field_points, plain
@@ -271,8 +279,90 @@ def reading(rows: list[dict[str, Any]], control: dict[str, Any] | None) -> list[
     return lines
 
 
+ANALYSIS_VARIANTS = {
+    "unpolarized": {"unpolarized": True},
+    "jones_x": {"unpolarized": False, "jx": 1.0, "jy": 0.0},
+    "jones_y": {"unpolarized": False, "jx": 0.0, "jy": 1.0},
+}
+
+
+def analysis_text(probe: Probe, scratch: Path) -> str:
+    """The Transmission analysis window's text (as OpticStudio shows it, default settings).
+
+    The system's wavelengths are those set for the probe, so the text covers each of them.
+    """
+    ids = probe.zos.ZOSAPI.Analysis.AnalysisIDM
+    analysis = probe.oss.Analyses.New_Analysis(ids.Transmission)
+    try:
+        analysis.ApplyAndWaitForCompletion()
+        target = scratch / "transmission_analysis.txt"
+        analysis.GetResults().GetTextFile(str(target))
+        raw = target.read_bytes()
+    finally:
+        analysis.Close()
+    for encoding in ("utf-16", "utf-8", "cp1252"):  # OpticStudio writes UTF-16
+        try:
+            return raw.decode(encoding)
+        except UnicodeDecodeError:
+            continue
+    return raw.decode("latin-1")
+
+
+def zospy_transmission(oss: Any, **settings: Any) -> dict[str, Any]:
+    """ZOSPy's parsed ``PolarizationTransmission`` result (per field and wavelength) as JSON data.
+
+    Raises whatever ZOSPy raises (an older ZOSPy has no such class; it parses only some layouts).
+    """
+    from zospy.analyses.polarization import PolarizationTransmission
+
+    result = PolarizationTransmission(**settings).run(oss)
+    return json.loads(result.to_json())
+
+
+def transmission_analysis(probe: Probe, scratch: Path, label: str) -> dict[str, Any]:
+    """Zemax's Transmission analysis on the loaded system: the text, and ZOSPy's numbers for
+    unpolarised light and for each Jones vector. Every part is tried on its own; a part that fails
+    is recorded with its error."""
+    found: dict[str, Any] = {"system": label, "errors": {}}
+    steps = {"text": lambda: analysis_text(probe, scratch)}
+    for name, settings in ANALYSIS_VARIANTS.items():
+        steps[f"zospy {name}"] = lambda s=settings: zospy_transmission(probe.oss, **s)
+    for step, run in steps.items():
+        try:
+            found[step] = run()
+        except Exception as error:  # noqa: BLE001  (a .NET exception, or ZOSPy's own)
+            found["errors"][step] = f"{type(error).__name__}: {error}"
+    return found
+
+
+def cut_after(probe: Probe, last: int) -> int:
+    """Remove the surfaces between ``last`` and the image, so ``last`` is traced to the image.
+
+    Changes the loaded system for good: do it after everything else. Returns how many went.
+    """
+    lens_data = probe.oss.LDE
+    count = lens_data.NumberOfSurfaces - 1 - (last + 1)
+    if count > 0:
+        lens_data.RemoveSurfacesAt(last + 1, count)
+    return max(count, 0)
+
+
+def analyses_of_the_box(probe: Probe, scratch: Path, box: int) -> dict[str, Any]:
+    """The Transmission analysis of the whole system, then of the system cut off after the box's
+    output plane (so only the box is in it). The second changes the loaded system."""
+    whole = transmission_analysis(probe, scratch, "whole system")
+    removed = cut_after(probe, box + 1)
+    box_only = transmission_analysis(probe, scratch, f"cut after surface {box + 1}")
+    box_only["surfaces_removed"] = removed
+    return {"whole_system": whole, "box_only": box_only}
+
+
 def probe_transmission_loaded(
-    probe: Probe, name_of_lens: str, surfaces: list[dict[str, Any]], settings: dict[str, Any]
+    probe: Probe,
+    name_of_lens: str,
+    surfaces: list[dict[str, Any]],
+    settings: dict[str, Any],
+    scratch: Path | None = None,
 ) -> None:
     """Everything asked of a loaded system, each step on its own (as ``probe_loaded``).
 
@@ -294,6 +384,8 @@ def probe_transmission_loaded(
         "transmission", lambda: transmission_rows(probe, box, settings, wavelengths_um)
     )
     control = probe.attempt("thick glass control", lambda: thick_glass_control(probe, box, 1))
+    if scratch is not None:  # last: it cuts the system short
+        probe.attempt("transmission analysis", lambda: analyses_of_the_box(probe, scratch, box))
     if rows:
         lines = reading(rows, control)
         probe.found["reading"] = lines
