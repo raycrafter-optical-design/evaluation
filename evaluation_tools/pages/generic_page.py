@@ -39,6 +39,7 @@ from evaluation_tools.pages.design_layout import move_layout_first, move_section
 from evaluation_tools.pages.design_progress import insert_design_progress
 from evaluation_tools.pages.output import write_page
 from evaluation_tools.pages.upstream_links import link_upstream_issues
+from evaluation_tools.raycrafter_label import raycrafter_label, tools_label
 
 FRAME_PATH = Path(__file__).with_name("page_wrapper.html")
 AUTHORS_SOURCE = (
@@ -150,7 +151,7 @@ def meta_html(design: dict, results: dict, run: dict | None) -> str:
     if run:
         versions = run["versions"]
         if "raycrafter_commit" in versions:
-            parts.insert(1, f"RayCrafter dev <b>{versions['raycrafter_commit'][:8]}</b>")
+            parts.insert(1, raycrafter_label(versions))
         parts.append(f"Zemax <b>{html.escape(versions['opticstudio'])}</b> (our run)")
     return "\n".join(f"    <span>{part}</span>" for part in parts)
 
@@ -201,7 +202,9 @@ def build_design(design_dir: Path, write: bool = True) -> dict:
         frame.replace("@@TITLE@@", html.escape(design["title"]))
         .replace(
             "@@TOOLS@@",
-            "Optiland and RayCrafter (dev)" if run and "raycrafter_counts" in run else "Optiland",
+            f"Optiland and {tools_label(run['versions'])}"
+            if run and "raycrafter_counts" in run
+            else "Optiland",
         )
         .replace("@@ZEMAX_SOURCE@@", OUR_RUN_SOURCE if run else AUTHORS_SOURCE)
         .replace("@@LEDE@@", design["lede"])

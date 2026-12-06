@@ -56,6 +56,7 @@ from evaluation_tools.pages.rows import (
     wavefront_row,
 )
 from evaluation_tools.pages.zemax_run_page import figure_html, run_when, table_html
+from evaluation_tools.raycrafter_label import raycrafter_label, tools_label, version_callout
 
 FRAME_PATH = Path(__file__).with_name("page_wrapper.html")
 REPOSITORY = "https://github.com/raycrafter-optical-design/evaluation/blob/main"
@@ -1176,7 +1177,6 @@ def plots_html(results: dict, labels: list[str]) -> str:
 def body_html(design_dir: Path, design: dict, results: dict, rows: list[dict]) -> str:
     """Every section of the page."""
     record = load_json(design_dir / RECORD_FILE)
-    commit = results["versions"]["raycrafter_commit"]
     export_commit = record["versions"]["raycrafter_commit"]
     folder = f"{REPOSITORY}/designs/from_raycrafter/{design_dir.name}"
     when = run_when(design_dir) or results["zemax_run"]
@@ -1186,10 +1186,9 @@ def body_html(design_dir: Path, design: dict, results: dict, rows: list[dict]) -
     scored = [entry for entry in rows if entry["result"]]
     return f"""{design_layout_html(design_dir, design, results)}{tested_html(design)}<section id="verdict">
   <h2>RayCrafter against Zemax</h2>
-  <div class="callout warn"><strong class="h">This is RayCrafter's development branch</strong>
-  <p>RayCrafter at commit <a href="{RAYCRAFTER}/commit/{commit}">{commit[:8]}</a> of
-  <code>dev</code>, not the release on PyPI. The <code>.zmx</code> was exported at
-  <a href="{RAYCRAFTER}/commit/{export_commit}">{export_commit[:8]}</a>.</p></div>
+  {version_callout(results["versions"])}
+  <p>The <code>.zmx</code> was exported at
+  <a href="{RAYCRAFTER}/commit/{export_commit}">{export_commit[:8]}</a>.</p>
   <p>RayCrafter opens the project itself; Zemax (OpticStudio
   {html.escape(results["versions"]["opticstudio"])}) the <code>.zmx</code> RayCrafter exported from it.
   So a difference may be in the export, in a calculation, or in what a quantity means. Each row is
@@ -1266,7 +1265,7 @@ def build_design(design_dir: Path, write: bool = True) -> dict:
         body = zemax_spread.insert_section(body, spread["section"])
     versions = results["versions"]
     meta = [
-        f"RayCrafter dev <b>{versions['raycrafter_commit'][:8]}</b>",
+        raycrafter_label(versions),
         f"Zemax <b>{html.escape(versions['opticstudio'])}</b>",
         f"λ <b>{', '.join(f'{w:g}' for w in design['wavelengths_um'])} µm</b>",
         f"Zemax run <b>{html.escape(run_when(design_dir) or results['zemax_run'])}</b>",
@@ -1285,7 +1284,7 @@ def build_design(design_dir: Path, write: bool = True) -> dict:
     )
     page = (
         frame.replace("@@TITLE@@", html.escape(design["title"]))
-        .replace("@@TOOLS@@", "RayCrafter (dev)")
+        .replace("@@TOOLS@@", tools_label(versions))
         # The lede is the design's own HTML (links to issues), as on the pages of designs made
         # in Zemax (``generic_page``).
         .replace("@@LEDE@@", design.get("lede", design["summary"]))

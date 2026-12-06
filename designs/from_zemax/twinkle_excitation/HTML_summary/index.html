@@ -36,7 +36,7 @@
   <p class="lede">The full excitation path of the TWINKLE two-photon microscope, compared with our own Zemax run at 22 galvo configurations. Optiland traces the rays as Zemax does but refuses the wavefront, so PSF and Strehl cannot be compared. RayCrafter (dev) loads the file as authored (raycrafter #210); chief rays are within 1 µm and RMS wavefront within 0.0024 waves (Partial).</p><details class="more"><summary>More detail</summary>The full excitation path of the TWINKLE two-photon microscope, compared with our own Zemax run at all 22 galvo configurations (20 distinct angles): galvo, relay, scan lens, tube lens, three fold mirrors, a tilted dichroic plate and an ideal objective. With our preparation of the file, Optiland traces every ray as Zemax does (to 1e-13 mm), stops the same rays at the 2 mm aperture (1 mm radius), and gives Zemax's RMS spot through focus. It refuses the wavefront, so the PSF, Strehl ratio and widths the authors judged the design by cannot be compared. RayCrafter (dev) now loads the file as authored, one beam per galvo angle, with the scan line's bow in x (<a href="https://github.com/raycrafter-optical-design/raycrafter/issues/210">raycrafter #210</a>). Its chief rays land within 1 µm of Zemax's, in x and y (a constant 0.8 µm in y, put down to the offset of the tilted dichroic plate, which the import does not model). At either end of the scan (-10 and +10 degrees) both programs stop the chief ray at the rim of the first 2-inch tube lens (AC508-750, 25.4 mm: Zemax stops 47 of its 331 rays there, the chief ray among them), so those two angles are left out of the chief-ray rows. Against Zemax's own spot diagram and wavefront map at each of the 11 detailed angles, which count only the light through the 2 mm aperture, its RMS spot agrees within 1.9 % (Match) and its RMS wavefront within 0.0024 waves (Partial: 0.0099 against 0.0075 at -8 degrees). Zemax's RMS operands, which count the stopped rays too, are not used; the other 9 angles have no such listings and are left out of those two rows.</details>
   <div class="meta">
     <span>optiland <b>0.6.3</b></span>
-    <span>RayCrafter dev <b>0f7bef6d</b></span>
+    <span>RayCrafter dev <a href="https://github.com/raycrafter-optical-design/raycrafter/commit/0f7bef6db7c6331134cc0dbcfaa8445361956daa">0f7bef6d</a></span>
     <span>λ <b>0.92 µm</b></span>
     <span>Zemax <b>OpticStudio 22.2.1</b> (file)</span>
     <span>EPD <b>4.39 mm</b></span>
@@ -99,7 +99,7 @@
 <section id="verdict-raycrafter">
   <h2>RayCrafter against Zemax</h2>
   <div class="callout warn"><strong class="h">This is RayCrafter's development branch</strong>
-  <p>Tested at commit <a href="https://github.com/raycrafter-optical-design/raycrafter/commit/0f7bef6db7c6331134cc0dbcfaa8445361956daa">0f7bef6d</a> of <code>dev</code>, not the release on PyPI.</p></div>
+  <p>Commit <a href="https://github.com/raycrafter-optical-design/raycrafter/commit/0f7bef6db7c6331134cc0dbcfaa8445361956daa">0f7bef6d</a> of <code>dev</code>, not the release on PyPI.</p></div>
   <h3>The file as authored</h3>
   <div class="tally"><div><b style="color:var(--ok)">1</b><span>matching</span></div><div><b style="color:var(--warn)">3</b><span>partial</span></div><div><b style="color:var(--bad)">0</b><span>failing</span></div></div>
   <p class="src">Not matching: partial and fail rows.</p>

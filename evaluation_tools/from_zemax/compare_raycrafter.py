@@ -6,7 +6,7 @@ Usage::
 
 RayCrafter does all its own calculating (``raycrafter.Bench``) and draws its own plots
 (``Bench.plot``, what its window shows); here Zemax's points are only drawn over them. It is the
-commit of RayCrafter's ``dev`` branch pinned in ``pyproject.toml``, recorded in the result.
+RayCrafter pinned in ``pyproject.toml`` (a commit of ``dev`` or a release), recorded in the result.
 
 Where the design's image surface is curved, RayCrafter is compared on it as in the file:
 
@@ -68,6 +68,7 @@ from evaluation_tools.from_zemax.psf_sections import FieldToDraw, psf_section_re
 from evaluation_tools.from_zemax.pupil_share import pupil_share
 from evaluation_tools.mtf_plot import plot_zemax_mtf
 from evaluation_tools.plot_style import RAYCRAFTER_COLOUR, ZEMAX_MARKS
+from evaluation_tools.raycrafter_label import branch_text
 from evaluation_tools.refraction import direction_before, sphere_normals
 from evaluation_tools.strehl_plot import strehl_spread_figure
 from evaluation_tools.versions import versions
@@ -1371,7 +1372,7 @@ def main(design_dir: Path) -> None:
     output.mkdir(exist_ok=True)
     results: dict[str, Any] = {
         "versions": versions(),
-        "raycrafter_branch": "dev (not the release on PyPI)",
+        "raycrafter_branch": branch_text(versions()),
         "import_notes": [],
         "figs": {},
     }

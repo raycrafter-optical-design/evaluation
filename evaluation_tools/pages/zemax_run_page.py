@@ -48,6 +48,7 @@ from evaluation_tools.pages.zemax_run import (
     optiland_rows,
     raycrafter_rows,
 )
+from evaluation_tools.raycrafter_label import version_callout
 
 
 # ------------------------------------------------------------------------- HTML ---
@@ -361,8 +362,6 @@ def raycrafter_html(
     flat_heading = (
         "\n  <h3>With the image made flat (not the file as authored)</h3>" if curved_rows else ""
     )
-    commit = raycrafter["versions"]["raycrafter_commit"]
-    link = f"https://github.com/raycrafter-optical-design/raycrafter/commit/{commit}"
     galvo = ""
     if "as_authored_flat_image" in raycrafter:
         galvo = (
@@ -390,8 +389,7 @@ def raycrafter_html(
     return (
         f"""<section id="verdict-raycrafter">
   <h2>RayCrafter against Zemax</h2>
-{intro_html}  <div class="callout warn"><strong class="h">This is RayCrafter's development branch</strong>
-  <p>Tested at commit <a href="{link}">{commit[:8]}</a> of <code>dev</code>, not the release on PyPI.</p></div>
+{intro_html}  {version_callout(raycrafter["versions"])}
 {authored}{flat_heading}
 {flat_rows}
 {not_compared_html(unscored)}
@@ -531,5 +529,7 @@ def build(
         result["raycrafter_counts"] = tally_counts(theirs)
         result["raycrafter_rows"] = verdicts(theirs)
         result["failing"]["RayCrafter"] = failing_rows(theirs)
-        result["versions"]["raycrafter_commit"] = raycrafter["versions"]["raycrafter_commit"]
+        result["versions"].update(
+            {k: raycrafter["versions"][k] for k in ("raycrafter", "raycrafter_commit")}
+        )
     return result

@@ -34,6 +34,7 @@ from evaluation_tools.from_raycrafter.compare_zemax import (
 from evaluation_tools.from_zemax import zemax_reference as zemax
 from evaluation_tools.from_zemax.zemax_settings import FLOAT_BY_STOP
 from evaluation_tools.plot_style import RAYCRAFTER_SPOT_MARKS, ZEMAX_SPOT_MARKS
+from evaluation_tools.raycrafter_label import branch_text
 from evaluation_tools.versions import versions
 
 SETTINGS_KEY = "cut_beam"
@@ -140,7 +141,7 @@ class CutBeamComparison(Comparison):
         cut.update(self.solve(project))
         return {
             "versions": {**versions(), **self.run["versions"]},
-            "raycrafter_branch": "dev (not the release on PyPI)",
+            "raycrafter_branch": branch_text(versions()),
             "zemax_run": self.run["date"],
             "zemax_warnings": self.run["warnings"],
             "zemax_failed_steps": self.run["failed_steps"],

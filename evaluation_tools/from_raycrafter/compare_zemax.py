@@ -80,6 +80,7 @@ from evaluation_tools.plot_style import (
     ZEMAX_MARKS,
     ZEMAX_SPOT_MARKS,
 )
+from evaluation_tools.raycrafter_label import branch_text
 from evaluation_tools.refraction import direction_before, sphere_normals
 from evaluation_tools.strehl_plot import strehl_spread_figure
 from evaluation_tools.versions import versions
@@ -488,7 +489,7 @@ class Comparison:
         project = load_json(self.design_dir / self.record["raycrafter"])
         result: dict[str, Any] = {
             "versions": {**versions(), **self.run["versions"]},
-            "raycrafter_branch": "dev (not the release on PyPI)",
+            "raycrafter_branch": branch_text(versions()),
             "zemax_run": self.run["date"],
             "zemax_warnings": self.run["warnings"],
             "zemax_failed_steps": self.run["failed_steps"],
@@ -1226,8 +1227,8 @@ def write_readme(design_dir: Path, figures: dict[str, str]) -> None:
     lines = [
         f"# RayCrafter analysis: {design_dir.name}",
         "",
-        "RayCrafter (its `dev` branch, at the commit recorded in the results; not the release on "
-        "PyPI) on the `.raycrafter` project, against our Zemax run of the `.zmx` exported from it. "
+        "RayCrafter (at the version and commit recorded in the results) on the `.raycrafter` "
+        "project, against our Zemax run of the `.zmx` exported from it. "
         "Regenerate with `uv run python -m evaluation_tools.from_raycrafter.compare_zemax "
         f"{design_dir.name}`.",
         "",

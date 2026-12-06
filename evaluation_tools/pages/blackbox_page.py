@@ -26,6 +26,7 @@ from evaluation_tools.pages.design_layout import move_section_before
 from evaluation_tools.pages.generic_page import FRAME_PATH, navigation_html, not_working_html
 from evaluation_tools.pages.output import write_page
 from evaluation_tools.pages.upstream_links import link_upstream_issues
+from evaluation_tools.raycrafter_label import raycrafter_label
 
 ZEMAX_SOURCE = (
     "our own Zemax run of the vendor's black box, in <code>Zemax_reference_output/</code>"
@@ -159,11 +160,7 @@ def meta_html(design: dict, comparison: dict, run: dict) -> str:
     fields = ", ".join(f"{field['field_deg']:g}" for field in system["fields"])
     parts = [
         f"optiland <b>{html.escape(comparison['versions']['optiland'])}</b>",
-        *(
-            [f"raycrafter <b>{run['versions']['raycrafter_commit'][:8]}</b> (dev)"]
-            if "raycrafter_commit" in run["versions"]
-            else []
-        ),
+        *([raycrafter_label(run["versions"])] if "raycrafter_commit" in run["versions"] else []),
         f"λ <b>{system['wavelength_um']:g} µm</b> (primary)",
         f"fields <b>{fields}°</b>",
         f"surrogate <b>{surrogate['wavelengths_um'][0]:g} to {surrogate['wavelengths_um'][1]:g} "

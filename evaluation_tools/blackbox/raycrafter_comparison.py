@@ -45,6 +45,7 @@ from evaluation_tools.from_zemax import compare_raycrafter as comparison
 from evaluation_tools.from_zemax import zemax_reference as zemax
 from evaluation_tools.from_zemax.compare_optiland import hexapolar_weights
 from evaluation_tools.from_zemax.image_height_angles import stopped_at_pupil_points
+from evaluation_tools.raycrafter_label import branch_text
 from evaluation_tools.strehl_plot import strehl_spread_figure
 from evaluation_tools.versions import versions
 
@@ -219,7 +220,7 @@ def compare(design_dir: Path) -> Path:
     part = raycrafter_bench.box_part_number(bench, design.get("black_box") or design["name"])
     results: dict[str, Any] = {
         "versions": versions(),
-        "raycrafter_branch": "dev (not the release on PyPI)",
+        "raycrafter_branch": branch_text(versions()),
         "surrogate": surrogate_check(design_dir, part, earlier.get("surrogate")),
         "import_notes": [f"Built from parts, as a user would: {note}." for note in built],
     }

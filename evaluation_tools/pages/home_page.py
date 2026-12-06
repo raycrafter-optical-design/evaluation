@@ -13,14 +13,26 @@ from pathlib import Path
 
 from evaluation_tools.pages import failures_page, section_pages, site_frame
 from evaluation_tools.pages.output import write_page
+from evaluation_tools.raycrafter_label import raycrafter_label
+from evaluation_tools.versions import versions
 
-INTRO = (
+INTRO_START = (
     'For each optical design, how closely does <a href="https://github.com/optiland/optiland">'
     'Optiland</a>, and <a href="https://github.com/raycrafter-optical-design/raycrafter">'
     "RayCrafter</a> built on it, reproduce what Zemax OpticStudio gives? "
-    "RayCrafter is tested on its <code>dev</code> branch, not the PyPI release. "
+)
+INTRO_END = (
     "The designs are in three groups: made in Zemax, made in RayCrafter, and vendors' black boxes."
 )
+
+
+def intro_html(pinned: dict[str, str]) -> str:
+    """The lede, saying which RayCrafter is pinned; a page's results may be from an earlier
+    one, and each page names its own."""
+    return (
+        f"{INTRO_START}Pinned: {raycrafter_label(pinned)}; each page names the RayCrafter "
+        f"its results came from. {INTRO_END}"
+    )
 
 
 def progress_html() -> str:
@@ -67,7 +79,7 @@ def build_landing(entries: list[dict], root: Path) -> None:
         title="Optiland and RayCrafter against Zemax",
         eyebrow="RayCrafter evaluation",
         heading="Optiland and RayCrafter against Zemax",
-        lede=INTRO,
+        lede=intro_html(versions()),
         body=body,
         date=date.today().isoformat(),
     )
