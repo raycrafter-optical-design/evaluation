@@ -522,3 +522,7 @@ Clipping by a later part tests where the surrogate puts the rays leaving the box
 ## 2026-12-06: RayCrafter pin moved on to v0.0.10 (4dc1c22)
 **Decision:** pin moved from dev 8fed724 to the v0.0.10 tag (4dc1c22), after the release reviews (#229 Seidel signs behind an intermediate image, tolerancing vignetting, GCAT export of imported lenses, Gaussian round trip, refusal messages). Every analysis re-run: no verdict and no number moved against 8fed724 (only the version strings); no export changed.
 **Why:** the release is what users get. Totals against 0f7bef6: 986/88/11 to 1001/74/10. Supersedes nothing; extends the 8fed724 entry above.
+
+## 2026-12-06: Zemax's linear pupil mapping is named on the MTF rows it explains (#141)
+**Decision:** the 26 MTF rows that evaluation #141 (cause C) attributes to Zemax's FFT MTF taking the direction cosine as linear in the pupil are annotated and grouped as a named cause; RayCrafter, every verdict and every threshold are unchanged (`pages/linear_mapping.py`).
+**Why:** the difference follows Zemax's own pupil-mapping residual (r = 0.98), but a Partial row must not look like a pass, and the project owner decides whether to compare against a "Zemax FFT convention" MTF.

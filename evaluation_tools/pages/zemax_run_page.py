@@ -63,8 +63,11 @@ def verdict_table_of(rows: list[dict], tool: str = "raycrafter") -> str:
     links to the plot or table the row comes from (``row_links``)."""
     lines = []
     for entry in rows:
+        flag = (
+            f'<span class="flag">{html.escape(entry["flag"])}</span> ' if entry.get("flag") else ""
+        )
         note = (
-            f'<span class="src">{linked(summary_of(entry["note"]))}</span>'
+            f'{flag}<span class="src">{linked(summary_of(entry["note"]))}</span>'
             f"{detail_html(entry['note'])}"
             if entry["note"]
             else ""
@@ -73,8 +76,10 @@ def verdict_table_of(rows: list[dict], tool: str = "raycrafter") -> str:
             f'<span class="chip {STATUS_CLASS[entry["result"]]}">'
             f"{STATUS_LABEL[entry['result']]}</span>"
         )
+        row_class = ' class="flagged"' if entry.get("flag") else ""
         lines.append(
-            f'    <tr><td>{link_label(html.escape(entry["label"]), entry["label"], tool)}{note}</td><td class="num">'
+            f"    <tr{row_class}><td>"
+            f'{link_label(html.escape(entry["label"]), entry["label"], tool)}{note}</td><td class="num">'
             f'{html.escape(entry["difference"])}</td><td class="num">'
             f"{html.escape(entry['tolerance'])}</td><td>{chip}</td></tr>"
         )
