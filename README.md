@@ -65,6 +65,7 @@ zemax_evidence/
 evaluation_tools/
   designs.py               where designs are, by kind
   versions.py              the Optiland and RayCrafter versions that made a result
+  raycrafter_label.py      how pages name that RayCrafter: release tag (v0.0.10) or dev commit
   plot_style.py            one colour and marker per program (Zemax red, RayCrafter blue, Optiland amber) on every plot
   refraction.py            undoing a refraction: a ray's direction before a surface, from Zemax's after it
   build_summary.py         builds every page, the landing page and the redirects
@@ -248,8 +249,9 @@ The generated HTML is committed, so Pages needs no build step.
 ## RayCrafter here
 
 RayCrafter does all its own calculating: this repository calls it and repeats none of it. It is
-pinned to one commit in `pyproject.toml`, and every result records the commit. What is tested is the
-development branch (`dev`), not the release on PyPI.
+pinned to one commit in `pyproject.toml`, and every result records the commit and version. Pages say
+"the release on PyPI" when that version is a clean release tag (v0.0.10), else they name the commit
+of the development branch (`dev`).
 
 - **To evaluate a newer RayCrafter:** change the commit in `pyproject.toml`, run `uv sync --extra
   dev`, re-run `analyze_raycrafter` and `build_summary`, and commit it all together.

@@ -29,11 +29,11 @@
 
 <main>
 <header class="top">
-  <p class="eyebrow">RayCrafter (dev) vs Zemax</p>
-  <h1>Two folds, out of plane: RayCrafter (dev) against Zemax</h1>
+  <p class="eyebrow">RayCrafter v0.0.10 vs Zemax</p>
+  <h1>Two folds, out of plane: RayCrafter v0.0.10 against Zemax</h1>
   <p class="lede">A relay with two mirrors folding out of plane. In Zemax the mirrors sit where RayCrafter puts them, with the same outlines, and stop the same rays; the unclipped field matches. Not all matches where the mirror clips: the MTF and the RMS wavefront of the clipped field differ a little (Partial). The RMS spot and Strehl ratio match.</p>
   <div class="meta">
-    <span>RayCrafter dev <b>4dc1c22b</b></span>
+    <span>RayCrafter <a href="https://github.com/raycrafter-optical-design/raycrafter/releases/tag/v0.0.10">v0.0.10</a> (the release on PyPI)</span>
     <span>Zemax <b>24.1.3</b></span>
     <span>λ <b>0.555 µm</b></span>
     <span>Zemax run <b>2026-12-03 21:27</b></span>
@@ -57,10 +57,10 @@
 
 <section id="verdict">
   <h2>RayCrafter against Zemax</h2>
-  <div class="callout warn"><strong class="h">This is RayCrafter's development branch</strong>
-  <p>RayCrafter at commit <a href="https://github.com/raycrafter-optical-design/raycrafter/commit/4dc1c22b46b53d6b8ba1788aa80cda8f58843cff">4dc1c22b</a> of
-  <code>dev</code>, not the release on PyPI. The <code>.zmx</code> was exported at
-  <a href="https://github.com/raycrafter-optical-design/raycrafter/commit/d5d3377b40443593cb14b1a34265eae860570e5e">d5d3377b</a>.</p></div>
+  <div class="callout info"><strong class="h">Tested on a RayCrafter release</strong>
+  <p>RayCrafter <a href="https://github.com/raycrafter-optical-design/raycrafter/releases/tag/v0.0.10">v0.0.10</a> (the release on PyPI).</p></div>
+  <p>The <code>.zmx</code> was exported at
+  <a href="https://github.com/raycrafter-optical-design/raycrafter/commit/d5d3377b40443593cb14b1a34265eae860570e5e">d5d3377b</a>.</p>
   <p>RayCrafter opens the project itself; Zemax (OpticStudio
   24.1.3) the <code>.zmx</code> RayCrafter exported from it.
   So a difference may be in the export, in a calculation, or in what a quantity means. Each row is
