@@ -43,6 +43,8 @@ class Surface:
         self.Material, self.SemiDiameter, self.IsStop = "", semi_diameter, stop
         self.apertures = []
         self.SemiDiameterCell = SimpleNamespace(MakeSolveFixed=lambda: None)
+        self.MechanicalSemiDiameter = semi_diameter
+        self.MechanicalSemiDiameterCell = SimpleNamespace(MakeSolveFixed=lambda: None)
         settings = SimpleNamespace(_S_CircularAperture=SimpleNamespace(MaximumRadius=0.0))
         self.ApertureData = SimpleNamespace(
             CurrentType="CircularAperture",
@@ -88,6 +90,7 @@ def test_a_float_by_stop_size_file_is_widened_at_the_stop_and_the_vendors_usable
     )
     assert domain == {"pupil_radius_mm": 13.0, "largest_field_deg": 5.5}
     assert surfaces[1].SemiDiameter == 13.0
+    assert surfaces[1].MechanicalSemiDiameter == 13.0  # widened with it (Cousa's was 10 mm)
     assert surfaces[1].ApertureData.CurrentTypeSettings._S_CircularAperture.MaximumRadius == 13.0
     assert fields[-1].Y == 5.5 and probe.oss.SystemData.Aperture.ApertureValue == 10.0
 
@@ -163,6 +166,15 @@ def test_a_system_zemax_cannot_trace_is_reported_with_the_stage_and_status():
     )
     with pytest.raises(RuntimeError, match=r"as loaded: .*no direction.*'n': 0.0"):
         sampling.check_traceable(empty, "as loaded")
+
+
+def test_a_stop_zemax_will_not_take_is_reported_with_its_status():
+    probe, surfaces, fields = stand_in_probe("FloatByStopSize", 10.0)
+    probe.oss.update_status = lambda: "Okay"
+    sampling.set_stop_radius(probe.zos, probe, 13.0)
+    probe.oss.update_status = lambda: "Invalid mechanical semi-diameter value 10 on surface 1!"
+    with pytest.raises(RuntimeError, match="Invalid mechanical semi-diameter"):
+        sampling.set_stop_radius(probe.zos, probe, 14.0)
 
 
 # ---------------------------------------------- probing a design (review round 14)

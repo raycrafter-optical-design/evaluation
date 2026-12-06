@@ -201,6 +201,12 @@ def set_stop_radius(zos: Any, probe: Probe, radius_mm: float) -> None:
     made circular and as large. Everything is read back.
     """
     surface = probe.oss.LDE.GetSurfaceAt(STOP_SURFACE)
+    # A file may give the stop a mechanical semi-diameter (Cousa's is 10 mm). A clear
+    # semi-diameter beyond it makes Zemax call the system invalid ("Invalid mechanical
+    # semi-diameter value") and trace every ray as zeros, so the mount is widened first.
+    if float(surface.MechanicalSemiDiameter) < radius_mm:
+        surface.MechanicalSemiDiameterCell.MakeSolveFixed()
+        surface.MechanicalSemiDiameter = radius_mm
     surface.SemiDiameterCell.MakeSolveFixed()
     surface.SemiDiameter = radius_mm
     circular = zos.ZOSAPI.Editors.LDE.SurfaceApertureTypes.CircularAperture
@@ -213,8 +219,12 @@ def set_stop_radius(zos: Any, probe: Probe, radius_mm: float) -> None:
         str(surface.ApertureData.CurrentType) != "CircularAperture"
         or abs(float(surface.SemiDiameter) - radius_mm) > 1e-9
         or abs(float(held.MaximumRadius) - radius_mm) > 1e-9
+        or float(surface.MechanicalSemiDiameter) < radius_mm - 1e-9
     ):
         raise RuntimeError(f"the stop did not take a radius of {radius_mm} mm")
+    status = str(probe.oss.update_status() or "Okay")
+    if status.strip().lower() != "okay":
+        raise RuntimeError(f"after the stop was widened to {radius_mm} mm, Zemax says: {status}")
 
 
 def widen(probe: Probe, settings: dict[str, Any], name: str = "") -> dict[str, float]:
