@@ -149,7 +149,7 @@ uv run save_zemax_layouts.py Cousa                           # 3. Zemax_layouts/
 
 cd "<project folder>\evaluation\evaluation_tools\blackbox"
 uv run probe_blackbox.py --design Cousa                      # 4. blackbox_files/probe_output/Cousa/probe.json
-uv run sample_blackbox.py --design Cousa --range             # 5. blackbox_files/samples_range/Cousa/
+uv run sample_blackbox.py --design Cousa --range             # 5. blackbox_files/samples_range/Cousa/infrared/ and visible/
 uv run probe_blackbox.py --design Cousa --transmission       # 6. blackbox_files/probe_output/Cousa/transmission.json
 ```
 
@@ -167,9 +167,33 @@ other wavelengths than 0.91, 0.92 and 0.93 um, is a result: keep it.
 `glass_indices.csv` should give the replaced glass 1.3267 at 0.92 um. If step 2 stops at once
 with "Zemax refused the model glass on surface 7" (the image surface also holds SEAWATER in the
 file), nothing was analysed: send that message.
-Step 5 first checks every wavelength (0.80 to 1.30 um) with a few rays and stops with the
-wavelength named if the box refuses one; send that message. Fitting (`fit_blackbox.py`) and the
-comparison need no Zemax.
+Step 5 samples Cousa in two runs (two "bands", as Zemax holds 24 wavelengths at most): the infrared
+(0.80 to 1.30 um, 16 wavelengths) and the visible (0.40 to 0.78 um, 16), each to a beam radius of
+13 mm and fields to 7 degrees (so that the objective can be used backwards, collecting from a point
+2 mm off the axis: raycrafter #299). Each run first checks every wavelength with a few rays and
+stops with the wavelength named if the box refuses one. If the box refuses only the shortest
+visible wavelengths (its glass data may not reach 0.40 um), the script finds the shortest that
+works, in steps of 5 nm, samples from there and says so in a `WARNING` line, repeated at the end:
+nothing is then to be done by hand; send back the whole output. It stops, with a message to send
+back, if the box refuses everything in the visible, or a wavelength in the middle of it. The
+earlier 16-wavelength run took about 18 minutes, so expect 30 to 45 minutes for both bands. A good
+run ends with `Finished: 1 of 1 lenses sampled.` and no `FAILED`; after that, wait for Dropbox.
+
+Fitting and checking need no Zemax and are done afterwards on the Mac (they run on any computer, from the repository's folder):
+
+```
+cd "<project folder>\evaluation"
+uv run python -m evaluation_tools.blackbox.fit_blackbox blackbox_files/samples_range/Cousa blackbox_files/probe_output/Cousa/probe.json blackbox_files/surrogates_range/Cousa.json
+```
+
+It merges the two bands' samples, fits every wavelength, chooses how wavelengths in between are
+interpolated (one band if its leave-one-out check passes, otherwise each band on its own), checks
+the result against Zemax's own reference rays (the file's pupil and fields, at every wavelength),
+and ends with `FIT PASS` or `FIT FAIL` (exit status 1) with each worst error against its limit
+(0.1 um in the image, 0.01 waves in the path; evaluation #33). RayCrafter's packaged Cousa is then
+replaced by `blackbox_files/surrogates_range/Cousa.json` with RayCrafter's
+`scripts/make_catalogs.py --vendor Whitebox` (a folder `black_boxes/` holding that file and the
+other three surrogates); see log.md, "Cousa in the visible".
 
 ## Pictures of the layout
 

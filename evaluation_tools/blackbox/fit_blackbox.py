@@ -4,9 +4,14 @@ Run on any computer::
 
     uv run python -m evaluation_tools.blackbox.fit_blackbox <samples> <probe.json> <output.json>
 
-``<samples>`` is the folder ``sample_blackbox.py`` wrote for the lens and ``<probe.json>`` what
+``<samples>`` is the folder ``sample_blackbox.py`` wrote for the lens (or the folder of its band
+folders, ``visible/`` and ``infrared/``, which are merged) and ``<probe.json>`` what
 ``probe_blackbox.py`` wrote for the same archive, from which the length of the box is taken. The
 errors are measured on the sampled test rays, which take no part in the fit.
+
+It ends with a verdict (``acceptance``): the worst errors against the limits of evaluation #33,
+and the exit status is 1 if one is over. Whether the wavelengths are interpolated as one band or
+as separate bands (``choose_interpolation``) is chosen from the leave-one-out error.
 """
 
 from __future__ import annotations
@@ -14,6 +19,8 @@ from __future__ import annotations
 import argparse
 import json
 import math
+import re
+import sys
 from pathlib import Path
 from typing import Any
 
@@ -23,6 +30,9 @@ from evaluation_tools.blackbox.pupil import entrance_pupil_radius_mm
 from evaluation_tools.blackbox.ray_transfer import Clipping, Invariants, RayTransfer
 from evaluation_tools.blackbox.surrogate_file import (
     INTERPOLATION_FEWEST,
+    INTERPOLATION_POWERS,
+    INTERPOLATION_POWERS_WIDE,
+    Band,
     Surrogate,
     Wavelength,
     interpolate,
@@ -44,6 +54,105 @@ CLIPPING_ORDER = 4
 # Spread allowed in the box's length as worked out from different rays
 LENGTH_TOLERANCE_MM = 1e-8
 PROVENANCE = "vendor-bbl-derived"
+# What a surrogate must meet to be taken (evaluation #33: rays within 0.1 um of Zemax's, wave
+# metrics within 0.01 waves), in the whole sampled domain, in the leave-one-out interpolation and
+# against Zemax's own reference rays
+IMAGE_LIMIT_MM = 1e-4
+PATH_LIMIT_WAVES = 1e-2
+
+
+def band_folders(samples: Path) -> list[Path]:
+    """The folders of a lens's band runs inside ``samples`` (each with an ``info.json``); empty
+    if ``samples`` is itself one run."""
+    return sorted(p for p in samples.iterdir() if p.is_dir() and (p / "info.json").exists())
+
+
+def load_samples(samples: Path) -> tuple[dict[str, Any], Any]:
+    """The ``info.json`` and the sampled arrays of a lens: one run, or its band runs merged.
+
+    Band folders (``samples/<band>/``) win over an ``info.json`` of the folder itself, which may
+    be an older run. Their wavelengths are put in order and numbered from 1, as in one run
+    (``w<number>_...``, ``reference_w<number>_f<field>_...``). The info gains ``bands``: each
+    run's name and shortest and longest wavelength.
+
+    Raises
+    ------
+    ValueError
+        If a run failed or its samples are missing, the runs are not of the same lens, domain
+        and rays, or two runs have the same wavelength.
+    """
+    folders = band_folders(samples)
+    if not folders:
+        return json.loads((samples / "info.json").read_text(encoding="utf-8")), np.load(
+            samples / "samples.npz"
+        )
+    runs = []
+    for folder in folders:
+        info = json.loads((folder / "info.json").read_text(encoding="utf-8"))
+        if "failed" in info or not (folder / "samples.npz").exists():
+            raise ValueError(f"{folder}: this run failed: {info.get('failed', 'no samples.npz')}")
+        runs.append((folder.name, info, np.load(folder / "samples.npz")))
+
+    first = runs[0][1]
+    for name, info, data in runs[1:]:
+        for key in ("archive", "domain", "surfaces", "box_surface", "settings_as_authored"):
+            if info[key] != first[key]:
+                raise ValueError(f"band {name} differs from {runs[0][0]} in {key!r}")
+        same = np.array_equal(
+            data["w1_fit_normalised"], runs[0][2]["w1_fit_normalised"], equal_nan=True
+        )
+        if not same:
+            raise ValueError(f"band {name} was sampled with other rays than {runs[0][0]}")
+
+    ordered = sorted(
+        (entry["um"], index, entry["number"])
+        for index, (_name, info, _data) in enumerate(runs)
+        for entry in info["wavelengths"]
+    )
+    if any(b[0] - a[0] < 1e-6 for a, b in zip(ordered, ordered[1:])):
+        raise ValueError(f"two bands both have a wavelength: {[um for um, _, _ in ordered]}")
+    renumbered = {(index, old): new for new, (_um, index, old) in enumerate(ordered, start=1)}
+
+    pattern = re.compile(r"^(w|reference_w)(\d+)(_.*)$")
+    arrays: dict[str, np.ndarray] = {"reference_pupil": runs[0][2]["reference_pupil"]}
+    for index, (_name, _info, data) in enumerate(runs):
+        for key in data.files:
+            found = pattern.match(key)
+            if found:
+                new = renumbered[(index, int(found.group(2)))]
+                arrays[f"{found.group(1)}{new}{found.group(3)}"] = data[key]
+    wavelengths = [
+        {**entry, "number": renumbered[(index, entry["number"])]}
+        for index, (_name, info, _data) in enumerate(runs)
+        for entry in info["wavelengths"]
+    ]
+    reference = [
+        {**row, "wavelength": renumbered[(index, row["wavelength"])]}
+        for index, (_name, info, _data) in enumerate(runs)
+        for row in info.get("reference", [])
+    ]
+    merged = {
+        **first,
+        "wavelengths": sorted(wavelengths, key=lambda entry: entry["number"]),
+        "reference": sorted(reference, key=lambda row: (row["wavelength"], row["field"])),
+        "bands": sorted(
+            (
+                {
+                    "name": name,
+                    "low_um": min(w["um"] for w in info["wavelengths"]),
+                    "high_um": max(w["um"] for w in info["wavelengths"]),
+                }
+                for name, info, _data in runs
+            ),
+            key=lambda band: band["low_um"],
+        ),
+        "wavelength_fall_back": {
+            name: info["wavelength_fall_back"]
+            for name, info, _data in runs
+            if "wavelength_fall_back" in info
+        },
+    }
+    return merged, arrays
 
 
 def box_length_mm(probe: dict[str, Any]) -> float:
@@ -197,21 +306,136 @@ def fit_wavelength(
     return entry
 
 
-def leave_one_out(surrogate: Surrogate, info: dict[str, Any], data: Any) -> dict[str, float]:
-    """The worst error at any wavelength, interpolated with it left out; the two end ones are
-    not left out, as that would be extrapolation."""
+def leave_one_out(surrogate: Surrogate, info: dict[str, Any], data: Any) -> dict[str, Any]:
+    """The worst error at any wavelength, interpolated with it left out of its band (the two end
+    ones of a band are not left out, as that would be extrapolation).
+
+    Returns ``image_max_mm`` and ``path_max_waves`` over every band, and ``by_band``: the same
+    for each band (one band, ``all``, if the surrogate has none).
+    """
     to_image_mm = surrogate.image_z_mm - surrogate.output_plane_z_mm
-    worst = {"image_max_mm": 0.0, "path_max_waves": 0.0}
-    for index in range(1, len(surrogate.wavelengths) - 1):
-        held = surrogate.wavelengths[index]
-        others = [w for w in surrogate.wavelengths if w is not held]
-        number = info["wavelengths"][index]["number"]
-        _, out, path_mm, blocked = sampled_rays(data, number, "test")
-        rays = (launched_for(data, info, number, "test"), out, path_mm, blocked)
-        everywhere = np.ones(len(blocked), bool)
-        found = errors(interpolate(others, held.um), rays, to_image_mm, everywhere)["sampled"]
-        worst = {key: max(value, found[key]) for key, value in worst.items()}
-    return worst
+    number_of = {entry["um"]: entry["number"] for entry in info["wavelengths"]}
+    groups = (
+        [("all", surrogate.wavelengths, INTERPOLATION_POWERS)]
+        if surrogate.bands is None
+        else [
+            (f"{band.low_um:g} to {band.high_um:g} um", inside, band.powers)
+            for band in surrogate.bands
+            for inside in [[w for w in surrogate.wavelengths if band.holds(w.um)]]
+        ]
+    )
+    everything = {"image_max_mm": 0.0, "path_max_waves": 0.0}
+    by_band = {}
+    for label, members, powers in groups:
+        worst = {"image_max_mm": 0.0, "path_max_waves": 0.0}
+        for held in members[1:-1]:
+            others = [w for w in members if w is not held]
+            _, out, path_mm, blocked = sampled_rays(data, number_of[held.um], "test")
+            rays = (launched_for(data, info, number_of[held.um], "test"), out, path_mm, blocked)
+            everywhere = np.ones(len(blocked), bool)
+            found = errors(interpolate(others, held.um, powers), rays, to_image_mm, everywhere)
+            worst = {key: max(value, found["sampled"][key]) for key, value in worst.items()}
+        by_band[label] = worst | {"wavelengths": len(members)}
+        everything = {key: max(value, worst[key]) for key, value in everything.items()}
+    return everything | {"by_band": by_band}
+
+
+def within_limits(error: dict[str, float]) -> bool:
+    """Whether an error (``image_max_mm``, ``path_max_waves``) is within ``IMAGE_LIMIT_MM`` and
+    ``PATH_LIMIT_WAVES``."""
+    return error["image_max_mm"] <= IMAGE_LIMIT_MM and error["path_max_waves"] <= PATH_LIMIT_WAVES
+
+
+def choose_interpolation(
+    surrogate: Surrogate, info: dict[str, Any], data: Any
+) -> tuple[dict[str, Any], dict[str, Any]]:
+    """Set how ``surrogate`` is interpolated in wavelength, from the leave-one-out error, and
+    return that error and what was tried.
+
+    One band of every wavelength with the file's usual powers (what RayCrafter reads today) is
+    taken if its leave-one-out error is within the limits. If not, and the samples came from
+    more than one run (``info["bands"]``), each run is a band of its own, interpolated on its
+    own, with the usual powers or, if those are not enough, ``INTERPOLATION_POWERS_WIDE`` (the
+    lower error is kept); a wavelength between the bands is then not interpolated. The dispersion
+    of a glass is steeper in the blue, and 8 powers cannot follow a dense flint across 0.40 to
+    1.30 um (``tests/test_unit/test_blackbox_bands.py``).
+    """
+    tried: dict[str, Any] = {}
+    surrogate.bands = None
+    single = leave_one_out(surrogate, info, data)
+    tried["one band"] = {k: v for k, v in single.items() if k != "by_band"}
+    if within_limits(single) or len(info.get("bands", [])) < 2:
+        return single, tried
+
+    chosen: list[Band] = []
+    for run in info["bands"]:
+        best = None
+        for label, powers in (
+            ("usual powers", INTERPOLATION_POWERS),
+            ("wide powers", INTERPOLATION_POWERS_WIDE),
+        ):
+            surrogate.bands = [*chosen, Band(run["low_um"], run["high_um"], powers)]
+            found = leave_one_out(surrogate, info, data)["by_band"]
+            error = list(found.values())[-1]
+            tried[f"band {run['name']}, {label}"] = error
+            if best is None or error["path_max_waves"] < best[1]["path_max_waves"]:
+                best = (powers, error)
+            if within_limits(error):
+                break
+        chosen.append(Band(run["low_um"], run["high_um"], best[0]))
+    surrogate.bands = chosen
+    return leave_one_out(surrogate, info, data), tried
+
+
+def acceptance(surrogate: Surrogate) -> list[dict[str, Any]]:
+    """The worst errors of a fitted surrogate against the limits (``IMAGE_LIMIT_MM``,
+    ``PATH_LIMIT_WAVES``), as rows ``name``, ``value``, ``limit`` and ``ok``.
+
+    The rows: every wavelength's error on the held-out rays of the whole sampled domain, the
+    leave-one-out error of interpolating, and Zemax's own reference rays at the file's pupil and
+    fields (no ray wrongly passed or blocked, and the image within the limit).
+    """
+    sampled = [entry.fit_error["sampled"] for entry in surrogate.wavelengths]
+    rows = [
+        (
+            "held-out rays, whole domain: image max (mm)",
+            max(e["image_max_mm"] for e in sampled),
+            IMAGE_LIMIT_MM,
+        ),
+        (
+            "held-out rays, whole domain: path max (waves)",
+            max(e["path_max_waves"] for e in sampled),
+            PATH_LIMIT_WAVES,
+        ),
+    ]
+    if "interpolation_leave_one_out" in surrogate.source:
+        loo = surrogate.source["interpolation_leave_one_out"]
+        rows += [
+            (
+                "interpolation, one wavelength left out: image max (mm)",
+                loo["image_max_mm"],
+                IMAGE_LIMIT_MM,
+            ),
+            (
+                "interpolation, one wavelength left out: path max (waves)",
+                loo["path_max_waves"],
+                PATH_LIMIT_WAVES,
+            ),
+        ]
+    if "zemax_reference_rays" in surrogate.source:
+        reference = surrogate.source["zemax_reference_rays"]
+        rows += [
+            ("Zemax reference rays: image max (mm)", reference["image_max_mm"], IMAGE_LIMIT_MM),
+            (
+                "Zemax reference rays: wrongly passed or blocked",
+                reference["rays_wrongly_passed_or_blocked"],
+                0,
+            ),
+        ]
+    return [
+        {"name": name, "value": float(value), "limit": float(limit), "ok": bool(value <= limit)}
+        for name, value, limit in rows
+    ]
 
 
 def reference_check(surrogate: Surrogate, info: dict[str, Any], data: Any) -> dict[str, Any]:
@@ -283,7 +507,7 @@ def choose_order(
 
 def fit(samples: Path, probe_file: Path) -> tuple[Surrogate, dict[str, Any]]:
     """The surrogate of one sampled lens, and the sampling's ``info.json``."""
-    info = json.loads((samples / "info.json").read_text(encoding="utf-8"))
+    info, data = load_samples(samples)
     probe = json.loads(probe_file.read_text(encoding="utf-8"))
     if probe["archive"] != info["archive"]:
         raise ValueError(f"the probe is of {probe['archive']}, the samples of {info['archive']}")
@@ -291,7 +515,6 @@ def fit(samples: Path, probe_file: Path) -> tuple[Surrogate, dict[str, Any]]:
     invariants = Invariants(
         domain["pupil_radius_mm"], math.sin(math.radians(domain["largest_field_deg"]))
     )
-    data = np.load(samples / "samples.npz")
     wavelengths, order_choice = choose_order(data, invariants, info)
     surrogate = Surrogate(
         name=info.get("name") or Path(info["archive"]).stem,
@@ -307,10 +530,31 @@ def fit(samples: Path, probe_file: Path) -> tuple[Surrogate, dict[str, Any]]:
         **geometry(info, probe),
     )
     if len(wavelengths) >= INTERPOLATION_FEWEST:
-        surrogate.source["interpolation_leave_one_out"] = leave_one_out(surrogate, info, data)
+        error, tried = choose_interpolation(surrogate, info, data)
+        surrogate.source["interpolation_leave_one_out"] = {
+            key: error[key] for key in ("image_max_mm", "path_max_waves")
+        }
+        if surrogate.bands is not None:
+            surrogate.source["interpolation_tried"] = tried
+            surrogate.source["interpolation_by_band"] = error["by_band"]
+        if info.get("wavelength_fall_back"):
+            surrogate.source["wavelength_fall_back"] = info["wavelength_fall_back"]
     if "reference" in info:
         surrogate.source["zemax_reference_rays"] = reference_check(surrogate, info, data)
     return surrogate, info
+
+
+def describe_interpolation(surrogate: Surrogate) -> str:
+    """One line on how the file is interpolated in wavelength."""
+    if len(surrogate.wavelengths) < INTERPOLATION_FEWEST:
+        return "no interpolation (fewer than 12 wavelengths)"
+    if surrogate.bands is None:
+        low, high = surrogate.wavelengths[0].um, surrogate.wavelengths[-1].um
+        return f"one band, {low:g} to {high:g} um, the usual 8 powers (as RayCrafter reads it now)"
+    return "separate bands (RayCrafter must read them first): " + "; ".join(
+        f"{band.low_um:g} to {band.high_um:g} um with {len(band.powers)} powers {list(band.powers)}"
+        for band in surrogate.bands
+    )
 
 
 def main() -> None:
@@ -336,11 +580,27 @@ def main() -> None:
             f"EFL {paraxial['effective_focal_length_mm']:.6f}  exit pupil from image "
             f"{paraxial['exit_pupil_z_mm'] - surrogate.image_z_mm:.3f} mm"
         )
-    for key in ("transfer_order", "interpolation_leave_one_out", "zemax_reference_rays"):
+    for key in ("transfer_order", "interpolation_leave_one_out", "interpolation_tried",
+                "wavelength_fall_back", "zemax_reference_rays"):  # fmt: skip
         if key in surrogate.source:
             print(f"  {key}: {surrogate.source[key]}")
     operands = info["operands"]
     print(f"  Zemax, file's primary wavelength: EFFL {operands['EFFL']}, EXPP {operands['EXPP']}")
+    print(f"  Interpolated as: {describe_interpolation(surrogate)}")
+    domain = info["domain"]
+    print(
+        f"  Domain: beam radius {domain['pupil_radius_mm']:g} mm, field to "
+        f"{domain['largest_field_deg']:g} deg; wavelengths {surrogate.wavelengths[0].um:g} to "
+        f"{surrogate.wavelengths[-1].um:g} um ({len(surrogate.wavelengths)})"
+    )
+    rows = acceptance(surrogate)
+    for row in rows:
+        print(
+            f"  {'PASS' if row['ok'] else 'FAIL'}  {row['name']}: {row['value']:.3g} (limit {row['limit']:g})"
+        )
+    verdict = "PASS" if all(row["ok"] for row in rows) else "FAIL"
+    print(f"FIT {verdict}: {surrogate.name} written to {arguments.output}")
+    sys.exit(0 if verdict == "PASS" else 1)
 
 
 if __name__ == "__main__":

@@ -30,6 +30,82 @@ def test_cousa_is_sampled_across_its_own_range_and_at_its_own_wavelengths():
     assert not any(um < 0.8 - 1e-9 for um in wavelengths)  # Rob's 0.78 is outside its box's range
 
 
+def test_cousa_has_a_visible_band_and_an_infrared_one():
+    assert sampling.band_names("Cousa") == ["infrared", "visible"]
+    assert sampling.band_names("SL50-2P2-Forward") == ["infrared"]
+    visible = sampling.range_wavelengths("Cousa", COUSA_FILE_UM, "visible")
+    assert INTERPOLATION_FEWEST <= len(visible) <= sampling.ZEMAX_MOST_WAVELENGTHS
+    assert visible == sorted(visible) and visible[0] == pytest.approx(0.40)
+    for required in (0.45, 0.51, 0.65):  # Rob, 2026-12-06
+        assert any(abs(um - required) < 1e-9 for um in visible)
+    # dense enough that interpolating anywhere from 0.40 to 0.675 um has a neighbour within 0.03
+    inside = [um for um in visible if um <= 0.675 + 1e-9]
+    assert max(b - a for a, b in zip(inside, inside[1:])) <= 0.03 + 1e-9
+    assert visible[-1] < 0.80  # the infrared band starts at 0.80
+    with pytest.raises(RuntimeError, match="no band"):
+        sampling.range_wavelengths("Cousa", COUSA_FILE_UM, "ultraviolet")
+
+
+def test_cousas_field_covers_a_point_two_millimetres_off_axis_at_its_focal_length():
+    assert sampling.SAMPLED_FIELD_DEG["Cousa"] > math.degrees(math.atan(2.0 / 20.03))  # 5.7 deg
+
+
+def refusing_probe(refused_below_um: float, middle_um: float | None = None):
+    """A stand-in for OpticStudio whose box refuses every wavelength below a limit (and one
+    in the middle, if asked), by the wavelength set in the table."""
+    table = []
+
+    def set_table(probe, wavelengths):
+        table[:] = wavelengths
+
+    def trace(rays, surface, wave):
+        um = table[wave - 1]
+        bad = um < refused_below_um - 1e-9 or (middle_um is not None and abs(um - middle_um) < 1e-9)
+        return [{"error": 6 if bad else 0, "n": 0.0 if bad else 1.0} for _ in rays]
+
+    return SimpleNamespace(trace=trace), set_table
+
+
+def test_a_box_that_refuses_the_shortest_wavelengths_is_sampled_from_the_shortest_that_works(
+    monkeypatch,
+):
+    probe, set_table = refusing_probe(0.43)
+    monkeypatch.setattr(sampling, "set_wavelengths", set_table)
+    asked = sampling.range_wavelengths("Cousa", COUSA_FILE_UM, "visible")
+    sampling.NOTICES.clear()
+
+    used, done = sampling.fall_back_to_working(probe, 2, asked, 0.80)
+
+    assert used[0] == pytest.approx(0.43) and 0.45 in used and 0.40 not in used
+    assert done["asked_shortest_um"] == 0.40 and done["refused_um"] == [0.40, 0.42]
+    assert done["dropped_um"] == [0.40, 0.42] and len(sampling.NOTICES) == 1
+    assert "Nothing to do by hand" in sampling.NOTICES[0]
+    sampling.NOTICES.clear()
+
+
+def test_a_box_that_takes_every_wavelength_is_left_alone(monkeypatch):
+    probe, set_table = refusing_probe(0.0)
+    monkeypatch.setattr(sampling, "set_wavelengths", set_table)
+    asked = sampling.range_wavelengths("Cousa", COUSA_FILE_UM, "visible")
+
+    assert sampling.fall_back_to_working(probe, 2, asked, 0.80) == (asked, None)
+
+
+def test_a_box_that_works_only_in_the_infrared_or_refuses_one_in_the_middle_stops_the_sampling(
+    monkeypatch,
+):
+    asked = sampling.range_wavelengths("Cousa", COUSA_FILE_UM, "visible")
+    probe, set_table = refusing_probe(0.85)
+    monkeypatch.setattr(sampling, "set_wavelengths", set_table)
+    with pytest.raises(RuntimeError, match="nothing in the visible can be sampled"):
+        sampling.fall_back_to_working(probe, 2, asked, 0.80)
+
+    probe, set_table = refusing_probe(0.43, middle_um=0.56)
+    monkeypatch.setattr(sampling, "set_wavelengths", set_table)
+    with pytest.raises(RuntimeError, match="not only the shortest"):
+        sampling.fall_back_to_working(probe, 2, asked, 0.80)
+
+
 def test_the_thorlabs_lists_are_unchanged():
     wavelengths = sampling.range_wavelengths("SL50-2P2-Forward", [0.68, 0.8, 1.0, 1.3, 1.6])
     assert all(any(abs(um - r) < 1e-9 for um in wavelengths) for r in sampling.REQUIRED_UM)
@@ -88,11 +164,11 @@ def test_a_float_by_stop_size_file_is_widened_at_the_stop_and_the_vendors_usable
     domain = sampling.widen(
         probe, SETTINGS | {"aperture_type": "FloatByStopSize", "aperture_value": 10.0}, "Cousa"
     )
-    assert domain == {"pupil_radius_mm": 13.0, "largest_field_deg": 5.5}
+    assert domain == {"pupil_radius_mm": 13.0, "largest_field_deg": 7.0}
     assert surfaces[1].SemiDiameter == 13.0
     assert surfaces[1].MechanicalSemiDiameter == 13.0  # widened with it (Cousa's was 10 mm)
     assert surfaces[1].ApertureData.CurrentTypeSettings._S_CircularAperture.MaximumRadius == 13.0
-    assert fields[-1].Y == 5.5 and probe.oss.SystemData.Aperture.ApertureValue == 10.0
+    assert fields[-1].Y == 7.0 and probe.oss.SystemData.Aperture.ApertureValue == 10.0
 
 
 def test_an_entrance_pupil_file_is_widened_as_before_and_a_field_by_the_usual_factor():

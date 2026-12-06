@@ -41,6 +41,23 @@ beyond. Each `transfer` coefficient is the least-squares sum, over all the file'
 `um**p` for `p` in -8, -6, -4, -2, 0, 2, 4, 6. The clipping is that of the nearest wavelength. At
 a wavelength of the file's own, its entry is used unchanged.
 
+### Separate bands (version 2)
+
+Eight powers follow the dispersion of a crown glass from 0.40 to 1.30 um to about 1e-9 in index,
+but not a dense flint's (3e-6 in index for SF11: a wave or more in a long path). Where the
+leave-one-out check of `fit_blackbox` finds one band of wavelengths not accurate enough and the
+samples came from separate runs (Cousa: a visible and an infrared one), the file is fitted in
+bands, each interpolated on its own, and is **version 2**: a reader of version 1 refuses it,
+rather than interpolating across the gap between the bands. The file then has
+
+    "interpolation": {"bands": [{"um": [low, high], "powers": [-12, -10, ..., 8]}, ...]}
+
+and a wavelength is interpolated within the band that holds it, from the wavelengths in that
+band only (a band needs `INTERPOLATION_FEWEST` of them), with that band's powers. A wavelength
+between two bands, or outside all of them, is refused; the file's own wavelengths are always
+available. The clipping is still that of the nearest wavelength. A file without the block is
+version 1 and is read as before.
+
 ## Derived quantities
 
 The optical path `E` is the phase path `P` of a ray, so the group delay dispersion the lens adds to
