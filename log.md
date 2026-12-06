@@ -550,3 +550,7 @@ Clipping by a later part tests where the surrogate puts the rays leaving the box
 ## 2026-12-06: A probe for the loss in a black box (`probe_blackbox.py --transmission`, raycrafter #289)
 **Decision:** a scripted probe traces rays through a box polarised and unpolarised, at the surrogate's wavelengths, with the glass behind it (Cousa's coverslip) and a 100 mm path in it as controls, and writes `transmission.json`; no transmission table is stored yet. Tested against a stand-in for OpticStudio only: the polarised trace (`CreateNormPol`) has not been run in Zemax.
 **Why:** RayCrafter now gives a black box's GDD from the surrogate's path, but a transmission needs data. The unpolarised trace through Cousa gave intensity 1.0, which may only mean that trace models no loss; the controls say which.
+
+## 2026-12-06: FORMAT.md: the surrogate's GDD (raycrafter #289)
+**Decision:** FORMAT.md says that a ray's GDD follows from `E` against wavelength, and gives the formula and the on-axis values at 920 nm; the files do not change.
+**Why:** RayCrafter now uses it, and the formula holds for any phase path, so the file already carries what it needs.
