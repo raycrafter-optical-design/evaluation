@@ -1,12 +1,13 @@
 {
   "format": "raycrafter-project",
-  "format_version": 29,
-  "written_by": "RayCrafter 0.0.11.dev116+gcce2c37e7",
+  "format_version": 30,
+  "written_by": "RayCrafter 0.0.11.dev133+g85e021f0e",
   "elements": [
     {
       "type": "black_box",
       "front_z_mm": 37.837,
       "part_number": "Thorlabs SL50-2P2",
+      "flipped": false,
       "medium_after": "air",
       "label": "",
       "assembly": null,
