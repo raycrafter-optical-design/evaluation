@@ -681,7 +681,7 @@
  },
  "surrogate": {
   "file": "Cousa.json",
-  "sha256": "c8ee83402a0ca63e2d61502aa3342d829472dfc9d8b4c54d4e40c418b896f6b1",
+  "sha256": "3e5ba0bf7e787e1bb92101c74c7b9ee160bc3a6fdeee4411a4507a3495e8e386",
   "name": "Cousa",
   "provenance": "vendor-bbl-derived",
   "wavelengths_um": [
@@ -726,8 +726,7 @@
    "file": "Cousa_BlackBox.zmx",
    "in_archive": false,
    "refused": "ValueError: Unsupported Zemax surface type: blackbox",
-   "is_the_design_file": true,
-   "kept_from_earlier_run": true
+   "is_the_design_file": true
   }
  ]
 }

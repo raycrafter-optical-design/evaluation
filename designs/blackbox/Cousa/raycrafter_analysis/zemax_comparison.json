@@ -1,15 +1,15 @@
 {
  "versions": {
   "optiland": "0.6.3",
-  "raycrafter": "0.0.11.dev133+g85e021f0e",
-  "raycrafter_commit": "85e021f0e509aa35338a0ae6a8b8affafd2a00f6"
+  "raycrafter": "0.0.11.dev135+gb11f45935",
+  "raycrafter_commit": "b11f459357b90c87a8481828644933004cb9996d"
  },
  "raycrafter_branch": "dev (not the release on PyPI)",
  "surrogate": {
   "part_number": "Pacific Optica Cousa",
-  "packaged_sha256": "1671b049de8eabb9ffc7d8356c8744299fc45b05ad220316837aac1fcb522319",
+  "packaged_sha256": "23b2f6456266f7d4c6544e2ef4ece18f3a135ee5ff1da05bb47cb2920cd56852",
   "validated_file": "Cousa.json",
-  "validated_sha256": "1671b049de8eabb9ffc7d8356c8744299fc45b05ad220316837aac1fcb522319",
+  "validated_sha256": "23b2f6456266f7d4c6544e2ef4ece18f3a135ee5ff1da05bb47cb2920cd56852",
   "same": true
  },
  "import_notes": [
