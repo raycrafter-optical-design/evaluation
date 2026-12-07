@@ -58,8 +58,8 @@ file's own entry in any case. The file then has
 and a wavelength is interpolated within the band that holds it, from the wavelengths in that
 band only (a band needs `INTERPOLATION_FEWEST` of them), with that band's powers. A wavelength
 outside all of the bands (or in a gap, if a file's bands leave one) is refused; the file's own
-wavelengths are always available. The clipping is still that of the nearest wavelength. A file without the block is
-version 1 and is read as before.
+wavelengths are always available. The clipping is still that of the nearest wavelength. A file
+without the block is version 1 and is read as before.
 
 ## Derived quantities
 

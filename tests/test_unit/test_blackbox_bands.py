@@ -151,13 +151,10 @@ def test_the_bands_are_kept_in_the_file_and_a_file_of_one_band_is_unchanged(tmp_
     assert surrogate_file.read(tmp_path / "plain.json").bands is None
 
 
-def test_bands_are_chosen_when_one_band_is_not_enough(monkeypatch):
-    """A flint's dispersion: one band fails, the visible band needs the wide powers, and the
-    infrared band, which the usual powers follow, keeps them."""
-    surrogate = banded_surrogate()
-    glass = "SF11"
-    surrogate.wavelengths = [one_term_wavelength(w.um, glass) for w in surrogate.wavelengths]
-    surrogate.bands = None
+def flint_runs(monkeypatch, surrogate: surrogate_file.Surrogate) -> dict:
+    """The two runs' ``info`` of a flint's surrogate (visible 0.40 to 0.78, infrared 0.80 to
+    1.30 um), with ``fit_blackbox`` reading each wavelength's test rays from the surrogate's own
+    entries as it stands now."""
     numbers = {w.um: index for index, w in enumerate(surrogate.wavelengths, start=1)}
     info = {
         "wavelengths": [{"number": number, "um": um} for um, number in numbers.items()],
@@ -176,6 +173,21 @@ def test_bands_are_chosen_when_one_band_is_not_enough(monkeypatch):
 
     monkeypatch.setattr(fit_blackbox, "sampled_rays", sampled)
     monkeypatch.setattr(fit_blackbox, "launched_for", lambda data, info, number, name: inputs)
+    return info
+
+
+def flint_surrogate() -> surrogate_file.Surrogate:
+    surrogate = banded_surrogate()
+    surrogate.wavelengths = [one_term_wavelength(w.um, "SF11") for w in surrogate.wavelengths]
+    surrogate.bands = None
+    return surrogate
+
+
+def test_bands_are_chosen_when_one_band_is_not_enough(monkeypatch):
+    """A flint's dispersion: one band fails, the visible band needs the wide powers, and the
+    infrared band, which the usual powers follow, keeps them."""
+    surrogate = flint_surrogate()
+    info = flint_runs(monkeypatch, surrogate)
 
     error, tried = fit_blackbox.choose_interpolation(surrogate, info, None)
 
@@ -194,6 +206,31 @@ def test_bands_are_chosen_when_one_band_is_not_enough(monkeypatch):
     assert (edge["edge_um"], edge["left_out_um"]) == (0.78, 0.80)
     assert fit_blackbox.within_limits(edge["leave_one_out"])
     assert fit_blackbox.within_limits(edge["agreement"]) and edge["agreement"]["rays"] == 2
+
+
+def test_the_check_across_the_shared_edge_fails_where_the_bands_do_not_join(monkeypatch):
+    """0.80 um sampled 0.002 mm (about 2.5 waves) off the glass: interpolated without it from
+    0.78 um upwards it is that far off, and the infrared band, pulled by it, no longer meets the
+    visible one at 0.78 um. Both are acceptance rows, so the fit fails."""
+    surrogate = flint_surrogate()
+    info = flint_runs(monkeypatch, surrogate)
+    fit_blackbox.choose_interpolation(surrogate, info, None)
+    off = next(w for w in surrogate.wavelengths if w.um == 0.80)
+    off.transfer.coefficients["path"] = off.transfer.coefficients["path"] + 0.002
+    flint_runs(monkeypatch, surrogate)  # the test rays at 0.80 um are the shifted ones
+
+    (edge,) = fit_blackbox.bridge_check(surrogate, info, None)
+
+    assert edge["leave_one_out"]["path_max_waves"] > fit_blackbox.PATH_LIMIT_WAVES
+    assert edge["agreement"]["path_max_waves"] > fit_blackbox.PATH_LIMIT_WAVES
+    for entry in surrogate.wavelengths:
+        entry.fit_error = {"sampled": {"image_max_mm": 0.0, "path_max_waves": 0.0}}
+    surrogate.source["interpolation_band_edges"] = [edge]
+    failed = [row["name"] for row in fit_blackbox.acceptance(surrogate) if not row["ok"]]
+    assert failed == [
+        "0.78 um band edge, 0.8 um left out: path max (waves)",
+        "0.78 um band edge, the two bands differ: path max (waves)",
+    ]
 
 
 def test_bands_that_meet_share_one_wavelength_and_others_are_not_an_edge():

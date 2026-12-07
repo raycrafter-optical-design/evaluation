@@ -376,10 +376,12 @@ def bridge_check(surrogate: Surrogate, info: dict[str, Any], data: Any) -> list[
 
     One entry for each edge shared by two bands (``band_edges``). ``leave_one_out`` is the error
     at the first wavelength above the edge when it is left out and interpolated in the upper band
-    from the edge wavelength and the ones above the next gap: a harder interpolation than any
-    wavelength between the edge and it. ``agreement`` is how far the two bands' interpolations
-    are from each other at the edge wavelength on its test rays (image position at the image
-    plane, and optical path): the step a sweep through the edge would show.
+    from the edge wavelength and the ones above it (Cousa: 0.80 um from 0.78 and 0.8155 um up):
+    a wider span than any wavelength between the edge and it is interpolated across (it is
+    also among the band's own ``leave_one_out``, reported here for the edge). ``agreement`` is
+    how far the two bands' interpolations are from each other at the edge wavelength on its test
+    rays (image position at the image plane, and optical path): the step a sweep through the
+    edge would show.
     """
     to_image_mm = surrogate.image_z_mm - surrogate.output_plane_z_mm
     number = {entry["um"]: entry["number"] for entry in info["wavelengths"]}
@@ -448,7 +450,7 @@ def choose_interpolation(
         return single, tried
 
     chosen: list[Band] = []
-    for run in info["bands"]:
+    for run in sorted(info["bands"], key=lambda run: run["low_um"]):  # from the shortest
         # The bands meet with no gap: a band starts at the last wavelength of the band below it
         # (Cousa: the infrared band at the visible run's 0.78 um), so that a wavelength between
         # the runs is interpolated from samples on both sides
