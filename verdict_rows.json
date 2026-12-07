@@ -1,6 +1,6 @@
 {
 "optiland_version": "0.6.3",
-"raycrafter_pin": "85e021f0e509aa35338a0ae6a8b8affafd2a00f6",
+"raycrafter_pin": "b11f459357b90c87a8481828644933004cb9996d",
 "rows": {
 "optiland|from_zemax/SMOD4.5|Field curvature, FieldCurvature as it comes": {
 "delta": 0.0018737419502721747,
@@ -6828,12 +6828,12 @@
 "route_b": 0.01
 },
 "surrogate|blackbox/LSM04-BB|Distortion, f-tan and f-theta": {
-"delta": 2.594065541483559e-06,
+"delta": 2.594065505179266e-06,
 "result": "match",
 "route_b": 0.005
 },
 "surrogate|blackbox/LSM04-BB|Field curvature, FieldCurvature as it comes": {
-"delta": 0.00015345450007039907,
+"delta": 0.00015345216584605748,
 "result": "match",
 "route_b": 0.01
 },
@@ -6843,22 +6843,22 @@
 "route_b": 0.01
 },
 "surrogate|blackbox/LSM04-BB|Grid distortion, largest": {
-"delta": 0.026917672807525328,
+"delta": 0.026917672807512893,
 "result": "partial",
 "route_b": 0.005
 },
 "surrogate|blackbox/LSM04-BB|Largest ray radius on every surface": {
-"delta": 3.5705545187170173e-08,
+"delta": 3.5705543410813334e-08,
 "result": "match",
 "route_b": 0.0001
 },
 "surrogate|blackbox/LSM04-BB|MTF, tangential and sagittal, every field": {
-"delta": 0.00280406589518567,
+"delta": 0.0028040658965588494,
 "result": "match",
 "route_b": 0.005
 },
 "surrogate|blackbox/LSM04-BB|OPD of every ray": {
-"delta": 0.0007726920453803576,
+"delta": 0.0007726921122549468,
 "result": "match",
 "route_b": 0.01
 },
@@ -6868,7 +6868,7 @@
 "route_b": 1e-06
 },
 "surrogate|blackbox/LSM04-BB|RMS spot against field, RmsSpotSizeVsField as it comes": {
-"delta": 88.19813098468528,
+"delta": 88.19813098465215,
 "result": "fail",
 "route_b": 0.1
 },
@@ -6883,47 +6883,47 @@
 "route_b": 0.1
 },
 "surrogate|blackbox/LSM04-BB|RMS wavefront against field, RmsWavefrontErrorVsField as it comes": {
-"delta": 0.025598133373013053,
+"delta": 0.025598133373977462,
 "result": "fail",
 "route_b": 0.01
 },
 "surrogate|blackbox/LSM04-BB|RMS wavefront against field, from Optiland's OPD": {
-"delta": 2.7506026930419758e-05,
+"delta": 2.7506025930157385e-05,
 "result": "match",
 "route_b": 0.01
 },
 "surrogate|blackbox/LSM04-BB|Ray directions at the image": {
-"delta": 9.440238556146507e-10,
+"delta": 9.440238694924385e-10,
 "result": "match",
 "route_b": 1e-06
 },
 "surrogate|blackbox/LSM04-BB|Rays at the image, ray by ray": {
-"delta": 4.0170242035244365e-08,
+"delta": 4.017024292282438e-08,
 "result": "match",
 "route_b": 0.0001
 },
 "surrogate|blackbox/LSM04-BB|Strehl ratio, FFTPSF as it comes": {
-"delta": 0.5984747830212025,
+"delta": 0.5984747830214985,
 "result": "fail",
 "route_b": 0.02
 },
 "surrogate|blackbox/LSM04-BB|Strehl ratio, FFTPSF, glass absorption and apodization divided out": {
-"delta": 0.0037586257778676746,
+"delta": 0.003758625775733382,
 "result": "match",
 "route_b": 0.02
 },
 "surrogate|blackbox/LSM04-BB|Zernike coefficients (37 standard)": {
-"delta": 0.0001977761214276546,
+"delta": 0.0001977761218400053,
 "result": "match",
 "route_b": 0.01
 },
 "surrogate|blackbox/LSM54-850-in-system|Distortion, f-tan and f-theta": {
-"delta": 1.829818230270064e-08,
+"delta": 1.8298289827800573e-08,
 "result": "match",
 "route_b": 0.005
 },
 "surrogate|blackbox/LSM54-850-in-system|Field curvature, FieldCurvature as it comes": {
-"delta": 0.00012352568065254754,
+"delta": 0.00012352637224855023,
 "result": "match",
 "route_b": 0.01
 },
@@ -6943,12 +6943,12 @@
 "route_b": 0.005
 },
 "surrogate|blackbox/LSM54-850-in-system|Largest ray radius on every surface": {
-"delta": 2.2941293309486355e-10,
+"delta": 2.2939516952646954e-10,
 "result": "match",
 "route_b": 0.0001
 },
 "surrogate|blackbox/LSM54-850-in-system|MTF, tangential and sagittal, every field": {
-"delta": 0.15551761582617,
+"delta": 0.15551761582712972,
 "result": "fail",
 "route_b": 0.005
 },
@@ -6963,7 +6963,7 @@
 "route_b": 1e-06
 },
 "surrogate|blackbox/LSM54-850-in-system|RMS spot against field, RmsSpotSizeVsField as it comes": {
-"delta": 38.27594170215074,
+"delta": 38.27594170215083,
 "result": "fail",
 "route_b": 0.1
 },
@@ -6978,12 +6978,12 @@
 "route_b": 0.1
 },
 "surrogate|blackbox/LSM54-850-in-system|RMS wavefront against field, RmsWavefrontErrorVsField as it comes": {
-"delta": 4.885774384314452,
+"delta": 4.8857743843087125,
 "result": "fail",
 "route_b": 0.01
 },
 "surrogate|blackbox/LSM54-850-in-system|RMS wavefront against field, from Optiland's OPD": {
-"delta": 0.1016010391372777,
+"delta": 0.10160103913828666,
 "result": "partial",
 "route_b": 0.01
 },
@@ -7013,27 +7013,27 @@
 "route_b": 1e-06
 },
 "surrogate|blackbox/LSM54-850-in-system|Strehl ratio, FFTPSF as it comes": {
-"delta": 0.008430183307894194,
+"delta": 0.008430183308243003,
 "result": "match",
 "route_b": 0.02
 },
 "surrogate|blackbox/LSM54-850-in-system|Strehl ratio, FFTPSF, glass absorption and apodization divided out": {
-"delta": 0.0031525130086871335,
+"delta": 0.0031525130078046033,
 "result": "match",
 "route_b": 0.02
 },
 "surrogate|blackbox/LSM54-850-in-system|Zernike coefficients (37 standard)": {
-"delta": 0.1776636232053681,
+"delta": 0.17766362320147877,
 "result": "fail",
 "route_b": 0.01
 },
 "surrogate|blackbox/LSM54-850|Distortion, f-tan and f-theta": {
-"delta": 2.3351528266601917e-08,
+"delta": 2.335154408728002e-08,
 "result": "match",
 "route_b": 0.005
 },
 "surrogate|blackbox/LSM54-850|Field curvature, FieldCurvature as it comes": {
-"delta": 0.00022020721775931756,
+"delta": 0.00022020557730543372,
 "result": "match",
 "route_b": 0.01
 },
@@ -7048,12 +7048,12 @@
 "route_b": 0.005
 },
 "surrogate|blackbox/LSM54-850|Largest ray radius on every surface": {
-"delta": 5.802469615900918e-11,
+"delta": 5.801936708849098e-11,
 "result": "match",
 "route_b": 0.0001
 },
 "surrogate|blackbox/LSM54-850|MTF, tangential and sagittal, every field": {
-"delta": 0.0029411900009437275,
+"delta": 0.002941189999805416,
 "result": "match",
 "route_b": 0.005
 },
@@ -7068,7 +7068,7 @@
 "route_b": 1e-06
 },
 "surrogate|blackbox/LSM54-850|RMS spot against field, RmsSpotSizeVsField as it comes": {
-"delta": 85.99621837342364,
+"delta": 85.99621837342384,
 "result": "fail",
 "route_b": 0.1
 },
@@ -7083,12 +7083,12 @@
 "route_b": 0.1
 },
 "surrogate|blackbox/LSM54-850|RMS wavefront against field, RmsWavefrontErrorVsField as it comes": {
-"delta": 0.0768932346554394,
+"delta": 0.0768932346625564,
 "result": "fail",
 "route_b": 0.01
 },
 "surrogate|blackbox/LSM54-850|RMS wavefront against field, from Optiland's OPD": {
-"delta": 0.0006157732579736286,
+"delta": 0.0006157732730764087,
 "result": "match",
 "route_b": 0.01
 },
@@ -7098,22 +7098,22 @@
 "route_b": 1e-06
 },
 "surrogate|blackbox/LSM54-850|Rays at the image, ray by ray": {
-"delta": 2.3314308489000537e-10,
+"delta": 2.3314345245071493e-10,
 "result": "match",
 "route_b": 0.0001
 },
 "surrogate|blackbox/LSM54-850|Strehl ratio, FFTPSF as it comes": {
-"delta": 0.598138691428863,
+"delta": 0.5981386914287095,
 "result": "fail",
 "route_b": 0.02
 },
 "surrogate|blackbox/LSM54-850|Strehl ratio, FFTPSF, glass absorption and apodization divided out": {
-"delta": 0.006107975536041366,
+"delta": 0.006107975535548316,
 "result": "match",
 "route_b": 0.02
 },
 "surrogate|blackbox/LSM54-850|Zernike coefficients (37 standard)": {
-"delta": 0.0002132178458998657,
+"delta": 0.0002132178439754398,
 "result": "match",
 "route_b": 0.01
 },
@@ -7123,7 +7123,7 @@
 "route_b": 0.005
 },
 "surrogate|blackbox/SL50-2P2|Field curvature, FieldCurvature as it comes": {
-"delta": 9.9251227241276e-05,
+"delta": 9.925346762769405e-05,
 "result": "match",
 "route_b": 0.01
 },
@@ -7133,22 +7133,22 @@
 "route_b": 0.01
 },
 "surrogate|blackbox/SL50-2P2|Grid distortion, largest": {
-"delta": 0.02454365360706401,
+"delta": 0.024543653607001836,
 "result": "partial",
 "route_b": 0.005
 },
 "surrogate|blackbox/SL50-2P2|Largest ray radius on every surface": {
-"delta": 1.1282639462706356e-06,
+"delta": 1.1282639498233493e-06,
 "result": "match",
 "route_b": 0.0001
 },
 "surrogate|blackbox/SL50-2P2|MTF, tangential and sagittal, every field": {
-"delta": 0.0026286269992987776,
+"delta": 0.002628627000343997,
 "result": "match",
 "route_b": 0.005
 },
 "surrogate|blackbox/SL50-2P2|OPD of every ray": {
-"delta": 0.0005710360324179264,
+"delta": 0.0005710361034722,
 "result": "match",
 "route_b": 0.01
 },
@@ -7158,7 +7158,7 @@
 "route_b": 1e-06
 },
 "surrogate|blackbox/SL50-2P2|RMS spot against field, RmsSpotSizeVsField as it comes": {
-"delta": 10.457600062531892,
+"delta": 10.457600062528671,
 "result": "fail",
 "route_b": 0.1
 },
@@ -7173,37 +7173,37 @@
 "route_b": 0.1
 },
 "surrogate|blackbox/SL50-2P2|RMS wavefront against field, RmsWavefrontErrorVsField as it comes": {
-"delta": 0.04046462032696629,
+"delta": 0.040464620326163374,
 "result": "fail",
 "route_b": 0.01
 },
 "surrogate|blackbox/SL50-2P2|RMS wavefront against field, from Optiland's OPD": {
-"delta": 0.00014313979580003744,
+"delta": 0.00014313979353646616,
 "result": "match",
 "route_b": 0.01
 },
 "surrogate|blackbox/SL50-2P2|Ray directions at the image": {
-"delta": 2.575550316075148e-08,
+"delta": 2.5755503167690375e-08,
 "result": "match",
 "route_b": 1e-06
 },
 "surrogate|blackbox/SL50-2P2|Rays at the image, ray by ray": {
-"delta": 9.13551885171968e-07,
+"delta": 9.135518854197754e-07,
 "result": "match",
 "route_b": 0.0001
 },
 "surrogate|blackbox/SL50-2P2|Strehl ratio, FFTPSF as it comes": {
-"delta": 0.0043501774991989706,
+"delta": 0.0043501775010854615,
 "result": "match",
 "route_b": 0.02
 },
 "surrogate|blackbox/SL50-2P2|Strehl ratio, FFTPSF, glass absorption divided out": {
-"delta": 0.0043501774991989706,
+"delta": 0.0043501775010854615,
 "result": "match",
 "route_b": 0.02
 },
 "surrogate|blackbox/SL50-2P2|Zernike coefficients (37 standard)": {
-"delta": 0.0001307820152016692,
+"delta": 0.00013078201296906622,
 "result": "match",
 "route_b": 0.01
 }
