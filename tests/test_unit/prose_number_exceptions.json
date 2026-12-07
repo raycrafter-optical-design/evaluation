@@ -104,7 +104,6 @@
   "0.4724": "a RayCrafter probe at the pinned commit (review of PR #166), not stored in the analysis files: RayCrafter's map RMS, waves, at another sampling (trace_wavefronts, 64 or 513 rays across) or Zemax's on-axis map (Zemax_reference_output, field_+0_deg/wavefront_map_grid.csv), which no row scores"
  },
  "Cousa": {
-  "0.405": "the shortest wavelength of the surrogate's fit, from the sampling (blackbox_files/surrogates_range/Cousa.json, not committed): Zemax's box refused 0.40 um (raycrafter #299)",
-  "0.40": "the wavelength Zemax's box refused, so the visible was sampled from 0.405 um (sample_blackbox's wavelength_fall_back, in the not committed samples)"
+  "0.78": "the top of the visible band of the surrogate's fit (blackbox_files/surrogates_range/Cousa.json, not committed; the file holds two bands, 0.405 to 0.78 um and 0.8 to 1.3 um): only its overall range, 0.405 to 1.3 um, is in the comparison files"
  }
 }
