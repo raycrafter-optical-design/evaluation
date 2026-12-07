@@ -224,11 +224,8 @@
    "importance": "low"
   },
   "40": {
-   "status": "unfiled",
-   "note": "Draft ready.",
-   "found": "2026-12-04",
-   "complexity": "low",
-   "importance": "high"
+   "status": "filed",
+   "note": "#1283 and PR #1284 (ours) filed 2026-12-07; awaiting review."
   },
   "41": {
    "status": "unfiled",

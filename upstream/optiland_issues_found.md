@@ -823,13 +823,13 @@ Also: the *Seidel coefficients, sizes* row fails because of the r^4 term (entry 
 
 ## 40. A glass name in several catalogues gets a different glass on different machines — CONFIRMED
 
-**Tracked in:** [#60](https://github.com/raycrafter-optical-design/evaluation/issues/60) (PR ready, diffs in `upstream/patches/`).
+**Tracked in:** [#60](https://github.com/raycrafter-optical-design/evaluation/issues/60) (filed 2026-12-07).
 
-**Upstream:** not filed. Searched 2026-12-03: nothing found.
+**Upstream:** [#1283](https://github.com/optiland/optiland/issues/1283) (ours), [PR #1284](https://github.com/optiland/optiland/pull/1284) (open).
 
 **Symptom:** `Material(name)` sorts the candidates with pandas' default (unstable) `sort_values("similarity_score")`, so with equal scores the winner depends on NumPy's sort on that machine: `F2` is CDGM's on macOS arm64 and Schott's on Linux x86-64 (RayCrafter's CI caught it).
 
-**Repro:** [`repro_material_ties_unstable_sort.py`](repro_material_ties_unstable_sort.py): `F2` as it comes, with the sort forced to quicksort, and forced to a stable sort (macOS arm64: CDGM, CDGM, Schott; with the patch the first is Schott). Fix: `kind="stable"` ([`patches/material_ties_stable_sort.master.patch`](patches/material_ties_stable_sort.master.patch), `.0.6.3.patch`).
+**Repro:** [`repro_material_ties_unstable_sort.py`](repro_material_ties_unstable_sort.py): `F2` as it comes, with the sort forced to quicksort, and forced to a stable sort (macOS arm64: CDGM, CDGM, Schott; with the patch the first is Schott). On macOS arm64, `main` 55789634 also fails Optiland's own `wide_fov` regression snapshot (`SF1` loads as Hikari's); with the patch it passes. Fix: `kind="stable"` ([`patches/material_ties_stable_sort.master.patch`](patches/material_ties_stable_sort.master.patch), `.0.6.3.patch`).
 
 ## 41. Robust ray aiming crashes (TypeError) when the aperture is `float_by_stop_size` — CONFIRMED
 
