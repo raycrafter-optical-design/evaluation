@@ -143,11 +143,8 @@
    "importance": "high"
   },
   "28": {
-   "status": "unfiled",
-   "note": "Draft ready; no existing report found (2026-12-02).",
-   "found": "2026-12-02",
-   "complexity": "low",
-   "importance": "high"
+   "status": "filed",
+   "note": "#1285 and PR #1286 (ours) filed 2026-12-07; awaiting review."
   },
   "29": {
    "status": "unfiled",

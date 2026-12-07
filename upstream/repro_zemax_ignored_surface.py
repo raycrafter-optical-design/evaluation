@@ -5,8 +5,8 @@
 
 In OpticStudio's file, "Ignore this surface" is the sixth number of the ``HIDE`` line (inferred
 from a real design, where removing the four flagged surfaces reproduces OpticStudio's stored
-semi-diameter to 1e-9; not yet confirmed in OpticStudio itself). The file below is a singlet with
-a second, flagged, strongly curved glass surface pair in front of it. OpticStudio skips that pair;
+semi-diameter to 1e-9; OpticStudio 24.1.3's API reports those four as ignored). The file below is
+a singlet with a second, flagged, strongly curved glass surface pair in front of it. OpticStudio skips that pair;
 Optiland keeps it and the focal length is different.
 """
 

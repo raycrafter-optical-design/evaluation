@@ -1,0 +1,50 @@
+diff --git a/optiland/fileio/zemax/reader/parser.py b/optiland/fileio/zemax/reader/parser.py
+index d670d50..09165d3 100644
+--- a/optiland/fileio/zemax/reader/parser.py
++++ b/optiland/fileio/zemax/reader/parser.py
+@@ -68,6 +68,7 @@ class ZemaxDataParser:
+             "CONI": self._read_conic,
+             "GLAS": self._read_glass,
+             "STOP": self._read_stop,
++            "HIDE": self._read_hide,
+             "DIAM": self._read_diameter,
+             "MODE": self._read_mode,
+             "GCAT": self._read_glass_catalog,
+@@ -117,6 +118,8 @@ class ZemaxDataParser:
+ 
+         self._finalize_fields()
+         self._finalize_surface()
++        # Ignored surfaces leave gaps in the numbering; close them.
++        self.data_model.surfaces = dict(enumerate(self.data_model.surfaces.values()))
+         return self.data_model
+ 
+     # ------------------------------------------------------------------
+@@ -255,7 +258,7 @@ class ZemaxDataParser:
+             )
+ 
+     def _read_surface(self, data: list[str]) -> None:
+-        if self._current_surf >= 0:
++        if self._current_surf >= 0 and not self._current_surf_data.get("ignored"):
+             self.data_model.surfaces[self._current_surf] = self._current_surf_data
+         self._current_surf += 1
+         self._current_aperture_offset = (0.0, 0.0)
+@@ -377,6 +380,12 @@ class ZemaxDataParser:
+     def _read_stop(self, data: list[str]) -> None:
+         self._current_surf_data["is_stop"] = True
+ 
++    def _read_hide(self, data: list[str]) -> None:
++        # The sixth number of a HIDE line is "Ignore This Surface"; the other
++        # numbers read here are not needed.
++        if len(data) > 6 and data[6] == "1":
++            self._current_surf_data["ignored"] = True
++
+     def _read_diameter(self, data: list[str]) -> None:
+         self._current_surf_data["diameter"] = float(data[1])
+ 
+@@ -494,5 +503,5 @@ class ZemaxDataParser:
+ 
+     def _finalize_surface(self) -> None:
+         """Flush the last in-progress surface into the model."""
+-        if self._current_surf >= 0:
++        if self._current_surf >= 0 and not self._current_surf_data.get("ignored"):
+             self.data_model.surfaces[self._current_surf] = self._current_surf_data

@@ -702,11 +702,13 @@ The reproductions, the Zemax numbers and a draft report are in issue #44.
 
 **Tracked in:** [#48](https://github.com/raycrafter-optical-design/evaluation/issues/48)
 
-**Upstream:** not filed. No report found by searching for "ignore surface zemax" (2026-12-02). `main` not tried.
+**Upstream:** [#1285](https://github.com/optiland/optiland/issues/1285) (ours), [PR #1286](https://github.com/optiland/optiland/pull/1286) (open), filed 2026-12-07. Related: [#1252](https://github.com/optiland/optiland/issues/1252). Same on `main` 55789634.
 
 **Symptom:** a surface set to "Ignore This Surface" (the sixth number of its `HIDE` line is 1) is loaded as an ordinary one, with no warning. On `relay_custom_spha`, where four glass surfaces are ignored, Optiland's marginal ray is 15.85 mm from the axis at the image against Zemax's 7.49 mm. OpticStudio 24.1.3 reports exactly those four surfaces as ignored (`system.json` of the run).
 
 **Our patch:** `load_system.load` takes the flagged surfaces out, thickness and all (`zemax_text.drop_ignored_surfaces`). With it, 331 rays agree with Zemax's to 1e-14 mm.
+
+**Repro and fix:** [`repro_zemax_ignored_surface.py`](repro_zemax_ignored_surface.py); [`patches/zemax_ignored_surface.master.patch`](patches/zemax_ignored_surface.master.patch), `.0.6.3.patch`.
 
 ## 29. The afocal wavefront (`afocal=True`) has the opposite sign to Zemax's and to the default's — CONFIRMED against Zemax
 
