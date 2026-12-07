@@ -37,15 +37,16 @@ Each thing is written once, so that nothing can drift between this repository an
   3. **For a PR, create it in our fork** (`raycrafter-optical-design/<project>`): a branch off
      the project's current `main` with the diff and test, one commit that names the issue
      (`Fixes #N`, once the human has sent the issue and given its number), the test run on the
-     branch, and ruff clean. Push the branch to our fork only. Open nothing upstream. Tell the
-     human the compare link, and give the PR body as a file, written to the project's
-     `PULL_REQUEST_TEMPLATE.md`.
-  4. **Tick the PR's checklist boxes yourself, but only for what you did and ran.** The human
-     is not sure what was done, so for each box say what was checked and how (which backends,
-     which tests, whether docs were looked at). Leave a box unticked, with the reason, if it
-     was not done. Do the missing checks before ticking rather than ticking on trust. Tick the
-     AI-assistance box with the tool name.
-  5. **The human edits and sends** the issue and the PR, then gives you their numbers. Then add
+     branch, and ruff clean. Push the branch to our fork only. Open nothing upstream.
+  4. **You draft the whole PR; you wrote the code.** Write the title and the complete body to
+     the project's `PULL_REQUEST_TEMPLATE.md`, and **tick its checklist boxes yourself**,
+     including "I have read the entire diff" and the AI-assistance box with the tool name. Hand
+     over GitHub's PR form already filled in (a compare link with `quick_pull=1`, `title` and
+     `body`, URL-encoded; open it in the browser), so the human only checks it and presses
+     create. Never hand over the empty template, or leave boxes or text for the human to fill in.
+     Tick only what you did and ran: do any missing check first, and leave a box unticked, with
+     the reason, only if it cannot be done. Say briefly what each tick rests on.
+  5. **The human checks and sends** the issue and the PR, then gives you their numbers. Then add
      both links to the evaluation issue (a comment), and to `upstream/optiland_issues_found.md`
      and the evaluation website's page for the problem, so that it shows as filed.
   **If an upstream search or fetch is blocked** (a denied `gh` or `git` command, or the
