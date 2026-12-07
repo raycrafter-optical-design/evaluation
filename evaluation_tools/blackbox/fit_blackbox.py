@@ -317,6 +317,25 @@ def fit_wavelength(
     return entry
 
 
+def held_out_error(
+    surrogate: Surrogate,
+    info: dict[str, Any],
+    data: Any,
+    held: Wavelength,
+    members: list[Wavelength],
+    powers: tuple[int, ...],
+) -> dict[str, Any]:
+    """The error at ``held``, a wavelength of ``members``, interpolated from the others of
+    ``members`` with ``powers`` and measured on its sampled test rays (``errors``)."""
+    to_image_mm = surrogate.image_z_mm - surrogate.output_plane_z_mm
+    number = {entry["um"]: entry["number"] for entry in info["wavelengths"]}[held.um]
+    others = [w for w in members if w is not held]
+    _, out, path_mm, blocked = sampled_rays(data, number, "test")
+    rays = (launched_for(data, info, number, "test"), out, path_mm, blocked)
+    everywhere = np.ones(len(blocked), bool)
+    return errors(interpolate(others, held.um, powers), rays, to_image_mm, everywhere)["sampled"]
+
+
 def leave_one_out(surrogate: Surrogate, info: dict[str, Any], data: Any) -> dict[str, Any]:
     """The worst error at any wavelength, interpolated with it left out of its band (the two end
     ones of a band are not left out, as that would be extrapolation).
@@ -324,8 +343,6 @@ def leave_one_out(surrogate: Surrogate, info: dict[str, Any], data: Any) -> dict
     Returns ``image_max_mm`` and ``path_max_waves`` over every band, and ``by_band``: the same
     for each band (one band, ``all``, if the surrogate has none).
     """
-    to_image_mm = surrogate.image_z_mm - surrogate.output_plane_z_mm
-    number_of = {entry["um"]: entry["number"] for entry in info["wavelengths"]}
     groups = (
         [("all", surrogate.wavelengths, INTERPOLATION_POWERS)]
         if surrogate.bands is None
@@ -340,15 +357,66 @@ def leave_one_out(surrogate: Surrogate, info: dict[str, Any], data: Any) -> dict
     for label, members, powers in groups:
         worst = {"image_max_mm": 0.0, "path_max_waves": 0.0}
         for held in members[1:-1]:
-            others = [w for w in members if w is not held]
-            _, out, path_mm, blocked = sampled_rays(data, number_of[held.um], "test")
-            rays = (launched_for(data, info, number_of[held.um], "test"), out, path_mm, blocked)
-            everywhere = np.ones(len(blocked), bool)
-            found = errors(interpolate(others, held.um, powers), rays, to_image_mm, everywhere)
-            worst = {key: max(value, found["sampled"][key]) for key, value in worst.items()}
+            found = held_out_error(surrogate, info, data, held, members, powers)
+            worst = {key: max(value, found[key]) for key, value in worst.items()}
         by_band[label] = worst | {"wavelengths": len(members)}
         everything = {key: max(value, worst[key]) for key, value in everything.items()}
     return everything | {"by_band": by_band}
+
+
+def band_edges(surrogate: Surrogate) -> list[tuple[Band, Band]]:
+    """The pairs of neighbouring bands that share a wavelength: the upper band's first one is
+    the lower band's last."""
+    pairs = zip(surrogate.bands or [], (surrogate.bands or [])[1:])
+    return [(lower, upper) for lower, upper in pairs if upper.low_um <= lower.high_um]
+
+
+def bridge_check(surrogate: Surrogate, info: dict[str, Any], data: Any) -> list[dict[str, Any]]:
+    """Whether a wavelength just across a band edge can be trusted, and whether the bands agree.
+
+    One entry for each edge shared by two bands (``band_edges``). ``leave_one_out`` is the error
+    at the first wavelength above the edge when it is left out and interpolated in the upper band
+    from the edge wavelength and the ones above the next gap: a harder interpolation than any
+    wavelength between the edge and it. ``agreement`` is how far the two bands' interpolations
+    are from each other at the edge wavelength on its test rays (image position at the image
+    plane, and optical path): the step a sweep through the edge would show.
+    """
+    to_image_mm = surrogate.image_z_mm - surrogate.output_plane_z_mm
+    number = {entry["um"]: entry["number"] for entry in info["wavelengths"]}
+    checks = []
+    for lower, upper in band_edges(surrogate):
+        in_lower = [w for w in surrogate.wavelengths if lower.holds(w.um)]
+        in_upper = [w for w in surrogate.wavelengths if upper.holds(w.um)]
+        edge_um, first_above = in_upper[0].um, in_upper[1]
+        held = held_out_error(surrogate, info, data, first_above, in_upper, upper.powers)
+
+        inputs = launched_for(data, info, number[edge_um], "test")
+        _, _, _, blocked = sampled_rays(data, number[edge_um], "test")
+        traced = inputs[~blocked]
+        positions, paths = [], []
+        for band, members in ((lower, in_lower), (upper, in_upper)):
+            rays, path_mm = interpolate(members, edge_um, band.powers).transfer(traced)
+            image = (
+                rays[:, :2]
+                + to_image_mm * rays[:, 2:] / np.sqrt(1.0 - (rays[:, 2:] ** 2).sum(1))[:, None]
+            )
+            positions.append(image)
+            paths.append(path_mm)
+        checks.append(
+            {
+                "edge_um": edge_um,
+                "left_out_um": first_above.um,
+                "leave_one_out": {k: held[k] for k in ("image_max_mm", "path_max_waves")},
+                "agreement": {
+                    "rays": int(len(traced)),
+                    "image_max_mm": float(
+                        np.linalg.norm(positions[0] - positions[1], axis=1).max()
+                    ),
+                    "path_max_waves": float(np.abs(paths[0] - paths[1]).max() / (edge_um * 1e-3)),
+                },
+            }
+        )
+    return checks
 
 
 def within_limits(error: dict[str, float]) -> bool:
@@ -367,7 +435,8 @@ def choose_interpolation(
     taken if its leave-one-out error is within the limits. If not, and the samples came from
     more than one run (``info["bands"]``), each run is a band of its own, interpolated on its
     own, with the usual powers or, if those are not enough, ``INTERPOLATION_POWERS_WIDE`` (the
-    lower error is kept); a wavelength between the bands is then not interpolated. The dispersion
+    lower error is kept). The bands meet at a shared wavelength, the last of the run below, so
+    that no wavelength between the runs is left out (``bridge_check`` tests it). The dispersion
     of a glass is steeper in the blue, and 8 powers cannot follow a dense flint across 0.40 to
     1.30 um (``tests/test_unit/test_blackbox_bands.py``).
     """
@@ -380,12 +449,16 @@ def choose_interpolation(
 
     chosen: list[Band] = []
     for run in info["bands"]:
+        # The bands meet with no gap: a band starts at the last wavelength of the band below it
+        # (Cousa: the infrared band at the visible run's 0.78 um), so that a wavelength between
+        # the runs is interpolated from samples on both sides
+        low_um = chosen[-1].high_um if chosen else run["low_um"]
         best = None
         for label, powers in (
             ("usual powers", INTERPOLATION_POWERS),
             ("wide powers", INTERPOLATION_POWERS_WIDE),
         ):
-            surrogate.bands = [*chosen, Band(run["low_um"], run["high_um"], powers)]
+            surrogate.bands = [*chosen, Band(low_um, run["high_um"], powers)]
             found = leave_one_out(surrogate, info, data)["by_band"]
             error = list(found.values())[-1]
             tried[f"band {run['name']}, {label}"] = error
@@ -393,7 +466,7 @@ def choose_interpolation(
                 best = (powers, error)
             if within_limits(error):
                 break
-        chosen.append(Band(run["low_um"], run["high_um"], best[0]))
+        chosen.append(Band(low_um, run["high_um"], best[0]))
     surrogate.bands = chosen
     return leave_one_out(surrogate, info, data), tried
 
@@ -430,6 +503,30 @@ def acceptance(surrogate: Surrogate) -> list[dict[str, Any]]:
             (
                 "interpolation, one wavelength left out: path max (waves)",
                 loo["path_max_waves"],
+                PATH_LIMIT_WAVES,
+            ),
+        ]
+    for edge in surrogate.source.get("interpolation_band_edges", []):
+        where = f"{edge['edge_um']:g} um band edge"
+        rows += [
+            (
+                f"{where}, {edge['left_out_um']:g} um left out: image max (mm)",
+                edge["leave_one_out"]["image_max_mm"],
+                IMAGE_LIMIT_MM,
+            ),
+            (
+                f"{where}, {edge['left_out_um']:g} um left out: path max (waves)",
+                edge["leave_one_out"]["path_max_waves"],
+                PATH_LIMIT_WAVES,
+            ),
+            (
+                f"{where}, the two bands differ: image max (mm)",
+                edge["agreement"]["image_max_mm"],
+                IMAGE_LIMIT_MM,
+            ),
+            (
+                f"{where}, the two bands differ: path max (waves)",
+                edge["agreement"]["path_max_waves"],
                 PATH_LIMIT_WAVES,
             ),
         ]
@@ -548,6 +645,7 @@ def fit(samples: Path, probe_file: Path) -> tuple[Surrogate, dict[str, Any]]:
         if surrogate.bands is not None:
             surrogate.source["interpolation_tried"] = tried
             surrogate.source["interpolation_by_band"] = error["by_band"]
+            surrogate.source["interpolation_band_edges"] = bridge_check(surrogate, info, data)
         if info.get("wavelength_fall_back"):
             surrogate.source["wavelength_fall_back"] = info["wavelength_fall_back"]
     if "reference" in info:
@@ -562,7 +660,7 @@ def describe_interpolation(surrogate: Surrogate) -> str:
     if surrogate.bands is None:
         low, high = surrogate.wavelengths[0].um, surrogate.wavelengths[-1].um
         return f"one band, {low:g} to {high:g} um, the usual 8 powers (as RayCrafter reads it now)"
-    return "separate bands (RayCrafter must read them first): " + "; ".join(
+    return "separate bands that meet at a shared wavelength: " + "; ".join(
         f"{band.low_um:g} to {band.high_um:g} um with {len(band.powers)} powers {list(band.powers)}"
         for band in surrogate.bands
     )
@@ -592,7 +690,7 @@ def main() -> None:
             f"{paraxial['exit_pupil_z_mm'] - surrogate.image_z_mm:.3f} mm"
         )
     for key in ("transfer_order", "interpolation_leave_one_out", "interpolation_tried",
-                "wavelength_fall_back", "zemax_reference_rays"):  # fmt: skip
+                "interpolation_band_edges", "wavelength_fall_back", "zemax_reference_rays"):  # fmt: skip
         if key in surrogate.source:
             print(f"  {key}: {surrogate.source[key]}")
     operands = info["operands"]

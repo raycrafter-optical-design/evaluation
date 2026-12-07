@@ -99,7 +99,7 @@ def test_the_usual_powers_cannot_follow_a_dense_flint_across_the_whole_range():
 
 
 def banded_surrogate() -> surrogate_file.Surrogate:
-    """Two bands of a dispersive file: 0.40 to 0.78 and 0.80 to 1.30 um."""
+    """Two bands of a dispersive file that meet at 0.78 um: 0.40 to 0.78 and 0.78 to 1.30."""
     entries = [one_term_wavelength(um, "N-BK7") for um in [*VISIBLE_UM, *BRIDGE_UM, *INFRARED_UM]]
     return surrogate_file.Surrogate(
         "banded",
@@ -112,20 +112,24 @@ def banded_surrogate() -> surrogate_file.Surrogate:
         entries,
         bands=[
             Band(0.40, 0.78, INTERPOLATION_POWERS_WIDE),
-            Band(0.80, 1.30),
+            Band(0.78, 1.30),
         ],
     )
 
 
-def test_a_wavelength_is_interpolated_in_its_band_and_not_between_bands():
+def test_every_wavelength_is_interpolated_in_its_band_and_none_is_left_in_a_gap():
+    """0.79 um, between the visible run's 0.78 and the infrared run's 0.80, is in the infrared
+    band (raycrafter #299: the bands used to leave 0.78 to 0.80 um out)."""
     surrogate = banded_surrogate()
 
-    found = surrogate.at(0.52).transfer.coefficients["path"][0]
-    assert found == pytest.approx(GLASS_PATH_MM * float(refractive_index("N-BK7", 0.52)), abs=1e-6)
-    assert surrogate.at(0.90).um == 0.90
-    for gap_um in (0.79, 1.31, 0.39):
+    for um in (0.52, 0.775, 0.79, 0.90):
+        found = surrogate.at(um).transfer.coefficients["path"][0]
+        expected = GLASS_PATH_MM * float(refractive_index("N-BK7", um))
+        assert found == pytest.approx(expected, abs=1e-6)
+    assert surrogate.at(0.78).um == 0.78  # the shared wavelength is the file's own entry
+    for outside_um in (1.31, 0.39):
         with pytest.raises(ValueError, match="cannot interpolate"):
-            surrogate.at(gap_um)
+            surrogate.at(outside_um)
 
 
 def test_the_bands_are_kept_in_the_file_and_a_file_of_one_band_is_unchanged(tmp_path):
@@ -158,8 +162,8 @@ def test_bands_are_chosen_when_one_band_is_not_enough(monkeypatch):
     info = {
         "wavelengths": [{"number": number, "um": um} for um, number in numbers.items()],
         "bands": [
-            {"name": "infrared", "low_um": 0.80, "high_um": 1.30},
             {"name": "visible", "low_um": 0.40, "high_um": 0.78},
+            {"name": "infrared", "low_um": 0.80, "high_um": 1.30},
         ],
     }
     inputs = np.array([[0.0, 0.0, 0.0, 0.0], [1.0, 0.0, 0.0, 0.05]])
@@ -179,11 +183,27 @@ def test_bands_are_chosen_when_one_band_is_not_enough(monkeypatch):
     assert fit_blackbox.within_limits(error)
     by_low = {band.low_um: band.powers for band in surrogate.bands}
     assert by_low[0.40] == INTERPOLATION_POWERS_WIDE
-    assert by_low[0.80] == INTERPOLATION_POWERS
-    assert (
-        list(error["by_band"]) == ["0.4 to 0.78 um", "0.8 to 1.3 um"][::-1]
-        or len(error["by_band"]) == 2
-    )
+    # the infrared band starts at the visible run's last wavelength, so the bands meet
+    assert by_low[0.78] == INTERPOLATION_POWERS
+    assert [(band.low_um, band.high_um) for band in surrogate.bands] == [(0.40, 0.78), (0.78, 1.30)]
+    assert list(error["by_band"]) == ["0.4 to 0.78 um", "0.78 to 1.3 um"]
+    assert error["by_band"]["0.78 to 1.3 um"]["wavelengths"] == 1 + len(INFRARED_UM)
+
+    # the check across the shared edge: 0.80 um left out, and the two bands compared at 0.78 um
+    (edge,) = fit_blackbox.bridge_check(surrogate, info, None)
+    assert (edge["edge_um"], edge["left_out_um"]) == (0.78, 0.80)
+    assert fit_blackbox.within_limits(edge["leave_one_out"])
+    assert fit_blackbox.within_limits(edge["agreement"]) and edge["agreement"]["rays"] == 2
+
+
+def test_bands_that_meet_share_one_wavelength_and_others_are_not_an_edge():
+    bands = banded_surrogate().bands
+    surrogate = banded_surrogate()
+    assert fit_blackbox.band_edges(surrogate) == [(bands[0], bands[1])]
+    surrogate.bands = [Band(0.40, 0.78), Band(0.80, 1.30)]  # a gap: nothing to check across
+    assert fit_blackbox.band_edges(surrogate) == []
+    surrogate.bands = None
+    assert fit_blackbox.band_edges(surrogate) == []
 
 
 def fake_run(folder, wavelengths, rays, entry_key="u"):

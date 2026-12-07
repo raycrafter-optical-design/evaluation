@@ -187,7 +187,8 @@ uv run python -m evaluation_tools.blackbox.fit_blackbox blackbox_files/samples_r
 ```
 
 It merges the two bands' samples, fits every wavelength, chooses how wavelengths in between are
-interpolated (one band if its leave-one-out check passes, otherwise each band on its own), checks
+interpolated (one band if its leave-one-out check passes, otherwise each band on its own, the bands meeting at
+a shared wavelength so there is no gap), checks
 the result against Zemax's own reference rays (the file's pupil and fields, at every wavelength),
 and ends with `FIT PASS` or `FIT FAIL` (exit status 1) with each worst error against its limit
 (0.1 um in the image, 0.01 waves in the path; evaluation #33). RayCrafter's packaged Cousa is then
