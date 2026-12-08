@@ -1,0 +1,16 @@
+{
+ "name": "objective_nikon_cfi75_lwd16xw",
+ "group": "immersion",
+ "title": "Nikon CFI75 LWD 16X W (JP 2005-189732, example 1) at infinity, object in water",
+ "summary": "RayCrafter's Other catalogue part NIKON-CFI75-LWD16XW-JP2005189732-EX1 (Nikon 16x 0.8W Ex1), placed as it comes, with the object 3.0 mm in front in the patent's water (n_d 1.33306, V_d 55.8), object heights 0.0, 0.345, 0.69 mm at 520 nm. The fields fill its 20.0 mm back aperture (the stop) and every point leaves collimated.",
+ "tests": "A water-immersion objective from RayCrafter's Other catalogue, object in the patent's water, imaged at infinity: the export of a long catalogue design with an object medium, clear apertures and a back-aperture stop, against Zemax's standard reference set.",
+ "raycrafter_issues": [
+  318
+ ],
+ "raycrafter_project": "objective_nikon_cfi75_lwd16xw.raycrafter",
+ "zmx": "objective_nikon_cfi75_lwd16xw.zmx",
+ "wavelengths_um": [
+  0.52
+ ],
+ "lede": "Awaiting a Zemax run. A patent water-immersion objective from RayCrafter's Other catalogue, object in water, imaged at infinity, for the tissue-phantom work."
+}

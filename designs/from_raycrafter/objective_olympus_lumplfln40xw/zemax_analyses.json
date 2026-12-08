@@ -1,0 +1,45 @@
+{
+ "zmx": "objective_olympus_lumplfln40xw.zmx",
+ "as_exported": {
+  "field_type": "ObjectHeight",
+  "fields_y": [
+   0.0,
+   0.165,
+   0.33
+  ],
+  "afocal_image_space": true,
+  "wavelengths_um": [
+   0.52
+  ],
+  "aperture_type": "FloatByStopSize",
+  "aperture_value": 3.6
+ },
+ "sampling": {
+  "ray_rings": 10,
+  "fft_pupil": "S_256x256",
+  "wavefront_map": "S_64x64",
+  "huygens_pupil": "S_128x128",
+  "huygens_image": "S_128x128",
+  "huygens_image_delta_um": 0.0,
+  "mtf_max_per_mm": 0.0,
+  "focus_range_mm": 10.0
+ },
+ "footprint": [
+  {
+   "surface": 1,
+   "label": "front face (the lens in the water)",
+   "raycrafter": {
+    "element": 0,
+    "surface": 0
+   }
+  },
+  {
+   "surface": 19,
+   "label": "rear lens face",
+   "raycrafter": {
+    "element": 0,
+    "surface": 18
+   }
+  }
+ ]
+}

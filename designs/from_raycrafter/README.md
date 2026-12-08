@@ -59,6 +59,11 @@ exported file has a placeholder for it (`from_raycrafter/black_box_export.py`), 
 (`from_zemax/black_box_splice.py`; the vendor's files stay in `designs/blackbox/Cousa/vendor/`,
 never committed).
 
+`objective_olympus_xlumplfln20xw`, `objective_nikon_cfi75_lwd16xw` and `objective_olympus_lumplfln40xw`
+(added 2026-12-08, raycrafter #318, 2p_tissue_phantom #3) are the patent water-immersion objectives of
+RayCrafter's Other catalogue, each with its object in the patent's water and its image at infinity
+(Afocal Image Space), with footprints at the front face and the rear lens face.
+
 ```
 <name>/
   <name>.raycrafter        the design, as saved by RayCrafter

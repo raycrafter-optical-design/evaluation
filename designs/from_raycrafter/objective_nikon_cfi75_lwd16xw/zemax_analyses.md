@@ -1,0 +1,69 @@
+# Zemax analyses: Nikon CFI75 LWD 16X W (JP 2005-189732, example 1) at infinity, object in water
+
+What Zemax is asked for and why. The settings are in `zemax_analyses.json`. A person runs
+`evaluation_tools/from_zemax/make_zemax_reference.py` (`RUN_ZEMAX.md` beside it), which writes
+`Zemax_reference_output/`. Not yet run.
+
+## The design
+
+`objective_nikon_cfi75_lwd16xw.raycrafter` is RayCrafter's Other catalogue part `NIKON-CFI75-LWD16XW-JP2005189732-EX1` ("Nikon 16x 0.8W Ex1", from
+JP 2005-189732 A, example 1, lens-vault `raw_data/patent_objectives/`; RayCrafter #318), placed as it comes,
+front vertex at z = 100 mm. The object is 3.0 mm in front of it (the patent's working distance),
+in the patent's model water (n_d 1.33306, V_d 55.8: the source medium, a custom
+model glass), at heights 0.0, 0.345, 0.69 mm (the catalogue file's own fields), 520 nm. The stop is the
+part's own back aperture, Ø 20.0 mm at the rear vertex; the fields fill it (Float By Stop
+Size in the file, ray aiming real). The light leaves collimated, so RayCrafter ticks "Afocal Image
+Space"; the image plane is 10 mm behind the rear vertex, where it does not matter.
+
+Glasses (SCHOTT OHARA SUMITA HIKARI on the GCAT line): Schott LITHOSIL-Q, LITHOTEC-CAF2, N-BK7; Ohara S-LAH65, S-NBH5, S-NBM51, S-LAL7, S-BSM10; Sumita K-GFK68, K-GFK70; Hikari E-FKH1.
+
+Made with RayCrafter's `Bench` at the pinned commit: `add_lens("NIKON-CFI75-LWD16XW-JP2005189732-EX1", 100, vendor="Other")`,
+`set_finite_object()`, `set_source_medium(refractive_index=1.33306, abbe_number=55.8, line="d")`,
+`set_source_z(97.00)`, the three fields at 520 nm, `set_fields_fill_stop(True)`, `set_image_z(rear vertex + 10)`.
+
+## What is tested (2p_tissue_phantom #3, RayCrafter #318)
+
+The standard reference set of a patent objective used for collection: prescription and glass
+indices, chief and marginal rays, spot and RMS spot against field, footprints, field curvature
+and distortion on the leaving angles, Strehl ratio and RMS wavefront against field, all with the
+object in water and the image at infinity.
+
+**Expected (RayCrafter, pinned commit):** EFL 12.4952 mm; the on-axis beam leaves Ø 20.0 mm
+(object-space NA 0.800 in water; the patent states 0.8).
+On axis RayCrafter gives about 0.007 waves RMS (diffraction limited). Off-axis rays are cut by the lens apertures (RayCrafter #318's derived clear apertures), so
+`surfaces.csv` should show vignetting at the outer fields.
+
+## What is run
+
+One system, `as_exported`: `objective_nikon_cfi75_lwd16xw.zmx` exactly as RayCrafter exported it, at its own fields, with
+the same analyses as the other afocal designs (`keplerian_telescope_no_eye/zemax_analyses.md`):
+`system.json`, `prescription.txt`, `glass_indices.csv`, `fields.csv`, `rays_at_image.csv`,
+`surfaces.csv`, field curvature and distortion (f-tan, f-theta, grid), RMS spot, RMS wavefront and
+Strehl ratio against field, RMS spot against focus, Seidel, and per field the spot, ray and OPD
+fans, wavefront map with Zernikes, FFT MTF and Huygens PSF. Run `--list` to see it.
+
+## Look at first
+
+`afocal_image_space` in `system.json` must be true; the object surface's glass must be the model
+water above (surface 0 in `glass_indices.csv`). The run refuses to start unless the file fits
+`zmx_export.json`.
+
+## Footprint diagram ([raycrafter #238](https://github.com/raycrafter-optical-design/raycrafter/issues/238))
+
+At surface 1 (the front face, in the water: on these designs the front lens limits off-axis
+collection) and surface 26 (the rear lens face, just before the back aperture), all
+fields, the primary wavelength: `as_exported/footprint_surface_<n>.txt` and the rim rays traced to
+each (`footprint_rim_rays_surface_<n>.csv`), compared with RayCrafter's `Bench.footprint_diagram`
+(element 0, surfaces 0 and 25).
+
+## Sampling
+
+On-axis and off-axis wavefronts are under a wave (RayCrafter), so the sampling of
+`objective_at_infinity_AC254-050-A` is kept: FFT 256 x 256, Huygens 128 x 128. Zeros for the MTF
+and Huygens image ask Zemax for its own range, as its units change when the image space is afocal.
+
+## Left out, and why
+
+- **Chromatic analyses:** one wavelength (520 nm, the catalogue file's).
+- **A cover glass:** the patent design has none.
+- **Coatings and transmission:** the export has no coatings.

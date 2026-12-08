@@ -1,0 +1,11 @@
+{
+ "raycrafter": "objective_nikon_cfi75_lwd16xw.raycrafter",
+ "raycrafter_sha256": "2e765baf6d01e62123f1ab889a6c442f12a23418b6c2162fe1b5fbcc4b0515e5",
+ "zmx": "objective_nikon_cfi75_lwd16xw.zmx",
+ "zmx_sha256": "370c6a0dafb1e3fb3e118c80f8b3b2f2754b54dd2055a860d6bf2313c131e193",
+ "versions": {
+  "optiland": "0.6.3",
+  "raycrafter": "0.0.11.dev140+g3af3706a1",
+  "raycrafter_commit": "3af3706a1e6d77b860a95c9c1d87f8cfd076abed"
+ }
+}
