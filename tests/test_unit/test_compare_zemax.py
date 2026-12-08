@@ -218,6 +218,30 @@ def test_an_open_aperture_is_no_surface():
     assert [row["thickness_mm"] for row in rows] == [3.0, 38.0]
 
 
+def test_each_face_keeps_its_own_semi_diameter():
+    # objective_olympus_lumplfln40xw: a catalogue objective gives each face its own size, and the
+    # export writes those, not half the part's clear diameter (11.9 mm) on every face.
+    front = {
+        "radius_mm": -50.0,
+        "thickness_after_mm": 1.7,
+        "material_after": "S-BSL7",
+        "semi_aperture_mm": 3.0,
+    }
+    back = {"radius_mm": -15.0, "thickness_after_mm": 0.0, "material_after": "air"}
+    lens = {
+        "type": "lens",
+        "front_z_mm": 0.0,
+        "part": {"clear_diameter_mm": 11.9},
+        "surfaces": [front, {**back, "semi_aperture_mm": None}],
+    }
+    rows = compare_zemax.project_surfaces({"elements": [lens], "image_z_mm": 10.0})
+    assert [row["semi_diameter_mm"] for row in rows] == [3.0, 5.95]
+    flipped = compare_zemax.project_surfaces(
+        {"elements": [{**lens, "flipped": True}], "image_z_mm": 10.0}
+    )
+    assert [row["semi_diameter_mm"] for row in flipped] == [5.95, 3.0]
+
+
 def test_a_window_is_a_plate_with_two_faces():
     # immersion_diamond_window: a 3 mm diamond window in air, 10 mm in front of the image.
     window = {
@@ -426,3 +450,21 @@ def test_a_vignetting_failure_is_recorded_as_declined_not_raised():
         share = compare_zemax.light_share(Bench(), 0, traced)
     assert "raycrafter_vignetting_share" not in share
     assert "AssertionError" in share["raycrafter_vignetting_declined"]
+
+
+def test_divergence_rows_split_clear_and_stopped_fields() -> None:
+    from evaluation_tools.pages.raycrafter_image_rows import divergence_rows
+
+    clear = {"field": 0.0, "divergence_urad": {"zemax": 50.0, "raycrafter": 50.0}}
+    stopped = {
+        "field": 0.33,
+        "divergence_urad": {"zemax": 1077.0, "raycrafter": 70.0},
+        "divergence_urad_through": {"zemax": 68.3, "raycrafter": 68.3},
+    }
+    rows = divergence_rows([clear, stopped])
+    assert len(rows) == 2
+    assert "fields with no ray stopped" in rows[0]["label"]
+    assert "against Zemax's own rays" in rows[1]["label"]
+    # The stopped field is judged on the rays that get through, not on Zemax's operand.
+    assert "1077" not in str(rows[1].get("difference", ""))
+    assert divergence_rows([clear])[0]["label"].endswith("every field")

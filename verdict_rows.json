@@ -5807,6 +5807,311 @@
 "result": "match",
 "route_b": 0.0
 },
+"raycrafter|from_raycrafter/objective_nikon_cfi75_lwd16xw|Chief ray at the image, every field": {
+"delta": 1.095378071580555e-08,
+"result": "match",
+"route_b": 1e-06
+},
+"raycrafter|from_raycrafter/objective_nikon_cfi75_lwd16xw|Distortion against object height": {
+"delta": 1.215109470768111e-08,
+"result": "match",
+"route_b": 0.005
+},
+"raycrafter|from_raycrafter/objective_nikon_cfi75_lwd16xw|Divergence of the leaving light, fields with no ray stopped": {
+"delta": 0.00019707423076775754,
+"result": "match",
+"route_b": 0.1
+},
+"raycrafter|from_raycrafter/objective_nikon_cfi75_lwd16xw|Divergence of the leaving light, fields with rays stopped, against Zemax's own rays": {
+"delta": 3.115533397934911e-05,
+"result": "match",
+"route_b": 1.0
+},
+"raycrafter|from_raycrafter/objective_nikon_cfi75_lwd16xw|Focal length": {
+"delta": 2.220446049250313e-14,
+"result": "match",
+"route_b": 0.0001
+},
+"raycrafter|from_raycrafter/objective_nikon_cfi75_lwd16xw|Footprint at surface 1 (front face (the lens in the water)): largest radius": {
+"delta": 36.49228869275888,
+"result": "fail",
+"route_b": 0.01
+},
+"raycrafter|from_raycrafter/objective_nikon_cfi75_lwd16xw|Footprint at surface 1 (front face (the lens in the water)): ray X and Y limits": {
+"delta": 36.667254873665094,
+"result": "fail",
+"route_b": 0.01
+},
+"raycrafter|from_raycrafter/objective_nikon_cfi75_lwd16xw|Footprint at surface 1 (front face (the lens in the water)): rim rays, one by one": {
+"delta": 4.968760255694053,
+"result": "fail",
+"route_b": 1e-06
+},
+"raycrafter|from_raycrafter/objective_nikon_cfi75_lwd16xw|Footprint at surface 26 (rear lens face): largest radius": {
+"delta": 1.0520846887021847e-05,
+"result": "match",
+"route_b": 0.01
+},
+"raycrafter|from_raycrafter/objective_nikon_cfi75_lwd16xw|Footprint at surface 26 (rear lens face): ray X and Y limits": {
+"delta": 1.0164484502054478e-05,
+"result": "match",
+"route_b": 0.01
+},
+"raycrafter|from_raycrafter/objective_nikon_cfi75_lwd16xw|Footprint at surface 26 (rear lens face): rim rays, one by one": {
+"delta": 19.999904727995226,
+"result": "fail",
+"route_b": 1e-06
+},
+"raycrafter|from_raycrafter/objective_nikon_cfi75_lwd16xw|Grid distortion, largest": {
+"delta": 4.820806176364378e-06,
+"result": "match",
+"route_b": 0.005
+},
+"raycrafter|from_raycrafter/objective_nikon_cfi75_lwd16xw|Rays at the image, ray by ray: position": {
+"delta": 20.00053944077372,
+"result": "fail",
+"route_b": 1e-06
+},
+"raycrafter|from_raycrafter/objective_nikon_cfi75_lwd16xw|Rays at the image, ray by ray: slope": {
+"delta": 0.0005566125908230478,
+"result": "fail",
+"route_b": 1e-08
+},
+"raycrafter|from_raycrafter/objective_nikon_cfi75_lwd16xw|Rays stopped by apertures and mirrors": {
+"delta": 16.31419939577039,
+"result": "fail",
+"route_b": 0.0
+},
+"raycrafter|from_raycrafter/objective_nikon_cfi75_lwd16xw|Refractive index of each glass": {
+"delta": 2.220446049250313e-16,
+"result": "match",
+"route_b": 1e-06
+},
+"raycrafter|from_raycrafter/objective_nikon_cfi75_lwd16xw|Share of the pupil's rays that get through the apertures": {
+"delta": 0.0,
+"result": "match",
+"route_b": 0.5
+},
+"raycrafter|from_raycrafter/objective_nikon_cfi75_lwd16xw|Strehl ratio, every field": {
+"delta": 0.0050024016262052995,
+"result": "partial",
+"route_b": 0.005
+},
+"raycrafter|from_raycrafter/objective_nikon_cfi75_lwd16xw|Surfaces: curvatures and conics": {
+"delta": 0.0,
+"result": "match",
+"route_b": 1e-12
+},
+"raycrafter|from_raycrafter/objective_nikon_cfi75_lwd16xw|Surfaces: thicknesses, gaps and semi-diameters": {
+"delta": 0.0,
+"result": "match",
+"route_b": 1e-09
+},
+"raycrafter|from_raycrafter/objective_nikon_cfi75_lwd16xw|Zemax reads the aperture, fields, wavelength and afocal setting that were meant": {
+"delta": 0.0,
+"result": "match",
+"route_b": 0.0
+},
+"raycrafter|from_raycrafter/objective_olympus_lumplfln40xw|Chief ray at the image, every field": {
+"delta": 3.059864583931926e-10,
+"result": "match",
+"route_b": 1e-06
+},
+"raycrafter|from_raycrafter/objective_olympus_lumplfln40xw|Distortion against object height": {
+"delta": 5.805358860300203e-09,
+"result": "match",
+"route_b": 0.005
+},
+"raycrafter|from_raycrafter/objective_olympus_lumplfln40xw|Divergence of the leaving light, fields with no ray stopped": {
+"delta": 3.6718022955462004e-06,
+"result": "match",
+"route_b": 0.1
+},
+"raycrafter|from_raycrafter/objective_olympus_lumplfln40xw|Divergence of the leaving light, fields with rays stopped, against Zemax's own rays": {
+"delta": 7.220552760145438e-05,
+"result": "match",
+"route_b": 1.0
+},
+"raycrafter|from_raycrafter/objective_olympus_lumplfln40xw|Focal length": {
+"delta": 8.881784197001252e-14,
+"result": "match",
+"route_b": 0.0001
+},
+"raycrafter|from_raycrafter/objective_olympus_lumplfln40xw|Footprint at surface 1 (front face (the lens in the water)): largest radius": {
+"delta": 122.70438650013855,
+"result": "fail",
+"route_b": 0.01
+},
+"raycrafter|from_raycrafter/objective_olympus_lumplfln40xw|Footprint at surface 1 (front face (the lens in the water)): ray X and Y limits": {
+"delta": 137.43334344279242,
+"result": "fail",
+"route_b": 0.01
+},
+"raycrafter|from_raycrafter/objective_olympus_lumplfln40xw|Footprint at surface 19 (rear lens face): largest radius": {
+"delta": 1.1028853735215952e-05,
+"result": "match",
+"route_b": 0.01
+},
+"raycrafter|from_raycrafter/objective_olympus_lumplfln40xw|Footprint at surface 19 (rear lens face): ray X and Y limits": {
+"delta": 9.998034213421899e-06,
+"result": "match",
+"route_b": 0.01
+},
+"raycrafter|from_raycrafter/objective_olympus_lumplfln40xw|Footprint at surface 19 (rear lens face): rim rays, one by one": {
+"delta": 7.2000790053376305,
+"result": "fail",
+"route_b": 1e-06
+},
+"raycrafter|from_raycrafter/objective_olympus_lumplfln40xw|Grid distortion, largest": {
+"delta": 2.2529115280112144e-05,
+"result": "match",
+"route_b": 0.005
+},
+"raycrafter|from_raycrafter/objective_olympus_lumplfln40xw|Rays at the image, ray by ray: position": {
+"delta": 7.2025273211823055,
+"result": "fail",
+"route_b": 1e-06
+},
+"raycrafter|from_raycrafter/objective_olympus_lumplfln40xw|Rays at the image, ray by ray: slope": {
+"delta": 0.00046968325352595623,
+"result": "fail",
+"route_b": 1e-08
+},
+"raycrafter|from_raycrafter/objective_olympus_lumplfln40xw|Rays stopped by apertures and mirrors": {
+"delta": 17.522658610271904,
+"result": "fail",
+"route_b": 0.0
+},
+"raycrafter|from_raycrafter/objective_olympus_lumplfln40xw|Refractive index of each glass": {
+"delta": 2.220446049250313e-16,
+"result": "match",
+"route_b": 1e-06
+},
+"raycrafter|from_raycrafter/objective_olympus_lumplfln40xw|Share of the pupil's rays that get through the apertures": {
+"delta": 0.0,
+"result": "match",
+"route_b": 0.5
+},
+"raycrafter|from_raycrafter/objective_olympus_lumplfln40xw|Strehl ratio, every field": {
+"delta": 0.004957478014186001,
+"result": "match",
+"route_b": 0.005
+},
+"raycrafter|from_raycrafter/objective_olympus_lumplfln40xw|Surfaces: curvatures and conics": {
+"delta": 0.0,
+"result": "match",
+"route_b": 1e-12
+},
+"raycrafter|from_raycrafter/objective_olympus_lumplfln40xw|Surfaces: thicknesses, gaps and semi-diameters": {
+"delta": 0.0,
+"result": "match",
+"route_b": 1e-09
+},
+"raycrafter|from_raycrafter/objective_olympus_lumplfln40xw|Zemax reads the aperture, fields, wavelength and afocal setting that were meant": {
+"delta": 3.0,
+"result": "fail",
+"route_b": 0.0
+},
+"raycrafter|from_raycrafter/objective_olympus_xlumplfln20xw|Chief ray at the image, every field": {
+"delta": 4.101569972547736e-09,
+"result": "match",
+"route_b": 1e-06
+},
+"raycrafter|from_raycrafter/objective_olympus_xlumplfln20xw|Distortion against object height": {
+"delta": 2.355969959226545e-08,
+"result": "match",
+"route_b": 0.005
+},
+"raycrafter|from_raycrafter/objective_olympus_xlumplfln20xw|Divergence of the leaving light, fields with no ray stopped": {
+"delta": 1.9931405725870377e-05,
+"result": "match",
+"route_b": 0.1
+},
+"raycrafter|from_raycrafter/objective_olympus_xlumplfln20xw|Divergence of the leaving light, fields with rays stopped, against Zemax's own rays": {
+"delta": 4.8946747277511804e-05,
+"result": "match",
+"route_b": 1.0
+},
+"raycrafter|from_raycrafter/objective_olympus_xlumplfln20xw|Focal length": {
+"delta": 8.881784197001252e-14,
+"result": "match",
+"route_b": 0.0001
+},
+"raycrafter|from_raycrafter/objective_olympus_xlumplfln20xw|Footprint at surface 1 (front face (the lens in the water)): largest radius": {
+"delta": 161.95793315864984,
+"result": "fail",
+"route_b": 0.01
+},
+"raycrafter|from_raycrafter/objective_olympus_xlumplfln20xw|Footprint at surface 1 (front face (the lens in the water)): ray X and Y limits": {
+"delta": 164.4936275106844,
+"result": "fail",
+"route_b": 0.01
+},
+"raycrafter|from_raycrafter/objective_olympus_xlumplfln20xw|Footprint at surface 26 (rear lens face): largest radius": {
+"delta": 1.1181733003343665e-05,
+"result": "match",
+"route_b": 0.01
+},
+"raycrafter|from_raycrafter/objective_olympus_xlumplfln20xw|Footprint at surface 26 (rear lens face): ray X and Y limits": {
+"delta": 1.000671812141926e-05,
+"result": "match",
+"route_b": 0.01
+},
+"raycrafter|from_raycrafter/objective_olympus_xlumplfln20xw|Footprint at surface 26 (rear lens face): rim rays, one by one": {
+"delta": 17.099192967470696,
+"result": "fail",
+"route_b": 1e-06
+},
+"raycrafter|from_raycrafter/objective_olympus_xlumplfln20xw|Grid distortion, largest": {
+"delta": 3.757618118882533e-07,
+"result": "match",
+"route_b": 0.005
+},
+"raycrafter|from_raycrafter/objective_olympus_xlumplfln20xw|Rays at the image, ray by ray: position": {
+"delta": 17.102311944885003,
+"result": "fail",
+"route_b": 1e-06
+},
+"raycrafter|from_raycrafter/objective_olympus_xlumplfln20xw|Rays at the image, ray by ray: slope": {
+"delta": 0.000231270007583967,
+"result": "fail",
+"route_b": 1e-08
+},
+"raycrafter|from_raycrafter/objective_olympus_xlumplfln20xw|Rays stopped by apertures and mirrors": {
+"delta": 12.688821752265861,
+"result": "fail",
+"route_b": 0.0
+},
+"raycrafter|from_raycrafter/objective_olympus_xlumplfln20xw|Refractive index of each glass": {
+"delta": 2.220446049250313e-16,
+"result": "match",
+"route_b": 1e-06
+},
+"raycrafter|from_raycrafter/objective_olympus_xlumplfln20xw|Share of the pupil's rays that get through the apertures": {
+"delta": 0.0,
+"result": "match",
+"route_b": 0.5
+},
+"raycrafter|from_raycrafter/objective_olympus_xlumplfln20xw|Strehl ratio, every field": {
+"delta": 0.00822933527693634,
+"result": "partial",
+"route_b": 0.005
+},
+"raycrafter|from_raycrafter/objective_olympus_xlumplfln20xw|Surfaces: curvatures and conics": {
+"delta": 0.0,
+"result": "match",
+"route_b": 1e-12
+},
+"raycrafter|from_raycrafter/objective_olympus_xlumplfln20xw|Surfaces: thicknesses, gaps and semi-diameters": {
+"delta": 6.4,
+"result": "fail",
+"route_b": 1e-09
+},
+"raycrafter|from_raycrafter/objective_olympus_xlumplfln20xw|Zemax reads the aperture, fields, wavelength and afocal setting that were meant": {
+"delta": 3.0,
+"result": "fail",
+"route_b": 0.0
+},
 "raycrafter|from_raycrafter/simple_paraxial_microscope|Chief ray at the image, every field": {
 "delta": 0.0,
 "result": "match",

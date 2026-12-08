@@ -612,3 +612,17 @@ Clipping by a later part tests where the surrogate puts the rays leaving the box
 **Decision:** new designs `objective_olympus_xlumplfln20xw`, `objective_nikon_cfi75_lwd16xw` and `objective_olympus_lumplfln40xw` in `designs/from_raycrafter/` (Rob asked for them): each is the default Other-catalogue part (RayCrafter #318) as it comes, object at the patent's working distance in the patent's own model water (a custom source medium, not RayCrafter's Water), the catalogue file's three object heights and 520 nm, the fields filling the part's back aperture, collimated output (Afocal Image Space). Standard `as_exported` set plus footprints at the front face and the rear lens face. Group `immersion`. The pin moves to dev 3af3706, the first commit with these parts; every analysis was re-run.
 **Why:** made in RayCrafter, not in Zemax: the parts are RayCrafter's catalogue, and that route gives Zemax's numbers for what RayCrafter exports, footprints included. The patent's water keeps the stated WD and NA the specs were checked at (RayCrafter's Water moves focus about 1 µm). Not the model-glass or variant `.zmx` of lens-vault: the catalogue holds only the catalogue-glass default.
 **Risk:** the 20x and 40x name legacy Ohara glasses (SSL2, FPL53, BPM4, PBM2Y, BSL21); if Zemax's OHARA catalogue lacks one, that design stops with "Zemax has no data for" and the others run. Not checked without Zemax.
+
+## 2026-12-08: Zemax runs of the three patent objectives (2p_tissue_phantom #3)
+**Decision:** (1) Zemax output for objective_{olympus_xlumplfln20xw,nikon_cfi75_lwd16xw,olympus_lumplfln40xw}
+committed; the export was read as meant (stop, aperture, afocal, EFL to 1e-9). (2) The comparison's
+surface table gives each face its own semi-aperture (it gave every face half the part's clear
+diameter). (3) Where Zemax stops rays, the divergence of the leaving light is compared on Zemax's own
+rays that get through, at the same pupil points as RayCrafter's (as for the focal RMS spot,
+evaluation #72): Zemax's operand counts the stopped rays (40x at 0.165 mm: 1077 against 68.3 µrad).
+**Why:** the first comparison failed about ten rows per design. Still failing, not tuned away: ray
+by ray at the image and the rim rays (RayCrafter's pupil sign is the wrong way round when the
+entrance pupil is behind an object point: RayCrafter's ray i is Zemax's (-px, -py); RayCrafter issue
+to follow), the front-face footprint (Zemax leaves out rays its aperture cuts, RayCrafter keeps them),
+the 20x semi-diameters of surfaces 2 and 3 (Zemax's API gave no finite value), and the settings row
+(three RMSField aborts, because some stop-filling rays cannot be traced in Zemax).

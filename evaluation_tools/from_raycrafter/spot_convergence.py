@@ -133,6 +133,53 @@ def rms_spot_at_pupil_points(
     return found
 
 
+def rms_angle_urad(directions: np.ndarray, weight: np.ndarray) -> float:
+    """RMS angle (urad) of rays to their weighted mean direction.
+
+    Parameters
+    ----------
+    directions : numpy.ndarray
+        ``(n, 3)``: each ray's direction (need not be of unit length).
+    weight : numpy.ndarray
+        The share of the pupil each ray stands for; normalised here.
+    """
+    unit = directions / np.linalg.norm(directions, axis=1)[:, None]
+    share = weight / weight.sum()
+    mean = share @ unit
+    mean = mean / np.linalg.norm(mean)
+    angle = np.arctan2(np.linalg.norm(np.cross(unit, mean), axis=1), unit @ mean)
+    return float(1e6 * np.sqrt(share @ angle**2))
+
+
+def divergence_at_pupil_points(
+    bench: Bench,
+    field_index: int,
+    pupil_x: np.ndarray,
+    pupil_y: np.ndarray,
+    weight: np.ndarray,
+) -> float | None:
+    """RMS angle (urad) to their mean direction of RayCrafter's rays launched at another program's
+    pupil points, of those that get through; None if none do.
+
+    The afocal twin of ``rms_spot_at_pupil_points``: where apertures stop rays, Zemax's RMS
+    operand counts the stopped ones too, so its own rays that get through are summed with these
+    weights, and RayCrafter's rays at the same points are summed the same way. Only the rays that
+    get through in RayCrafter count: the hexapolar weights are the same at (px, py) and
+    (-px, -py), so the sum does not depend on which way round each program labels its pupil.
+    """
+    state = evaluated_state(bench.state())
+    optic = build_optic(state)
+    light = state.fields[field_index]
+    rays = trace_rays(optic, launch_rays(state, light, optic, pupil_x, pupil_y))
+    ours = np.asarray(transmitted(rays), dtype=bool)
+    if not ours.any():
+        return None
+    directions = np.column_stack(
+        [np.asarray(getattr(rays, name), dtype=float)[ours] for name in ("L", "M", "N")]
+    )
+    return rms_angle_urad(directions, np.asarray(weight, dtype=float)[ours])
+
+
 def ray_fan_at_pupil_points(
     bench: Bench, field_index: int, pupil: np.ndarray, sagittal: bool = False
 ) -> np.ndarray:
