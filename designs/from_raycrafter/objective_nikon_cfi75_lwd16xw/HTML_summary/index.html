@@ -1,0 +1,236 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Nikon CFI75 LWD 16X W (JP 2005-189732, example 1) at infinity, object in water against Zemax</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@500;600;700&family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="../../../../style.css">
+</head>
+<body>
+<div class="wrap">
+<nav class="rail" aria-label="Contents">
+  <p><a href="../../../../index.html">All designs</a></p>
+  <ol>
+    <li><a href="#layout">The design</a></li>
+    <li><a href="#tested">What is tested</a></li>
+    <li><a href="#verdict">RayCrafter against Zemax</a></li>
+    <li><a href="#rays">Rays</a></li>
+    <li><a href="#plots">RayCrafter's own plots</a></li>
+    <li><a href="#footprint">Footprint diagram</a></li>
+    <li><a href="#numbers">The numbers behind the rows</a></li>
+    <li><a href="#lens-data">Lens data</a></li>
+    <li><a href="#zemax-run">How Zemax was run</a></li>
+    <li><a href="#reproduce">Reproduce</a></li>
+  </ol>
+</nav>
+
+<main>
+<header class="top">
+  <p class="eyebrow">RayCrafter (dev) vs Zemax</p>
+  <h1>Nikon CFI75 LWD 16X W (JP 2005-189732, example 1) at infinity, object in water: RayCrafter (dev) against Zemax</h1>
+  <div class="downloads">
+    <a class="download" href="../objective_nikon_cfi75_lwd16xw.raycrafter" download="objective_nikon_cfi75_lwd16xw.raycrafter" data-repo-path="designs/from_raycrafter/objective_nikon_cfi75_lwd16xw/objective_nikon_cfi75_lwd16xw.raycrafter"><span class="download-kind">RayCrafter bench</span><span class="download-name">objective_nikon_cfi75_lwd16xw.raycrafter</span><span class="download-size">9.6 kB</span></a>
+    <a class="download" href="../objective_nikon_cfi75_lwd16xw.zmx" download="objective_nikon_cfi75_lwd16xw.zmx" data-repo-path="designs/from_raycrafter/objective_nikon_cfi75_lwd16xw/objective_nikon_cfi75_lwd16xw.zmx"><span class="download-kind">.zmx exported by RayCrafter</span><span class="download-name">objective_nikon_cfi75_lwd16xw.zmx</span><span class="download-size">7.4 kB</span></a>
+    <div class="open-in-raycrafter" hidden data-repo-path="designs/from_raycrafter/objective_nikon_cfi75_lwd16xw/objective_nikon_cfi75_lwd16xw.raycrafter"></div>
+  </div>
+  <p class="lede">Awaiting a Zemax run. A patent water-immersion objective from RayCrafter's Other catalogue, object in water, imaged at infinity, for the tissue-phantom work.</p>
+  <div class="meta">
+    <span>RayCrafter dev <a href="https://github.com/raycrafter-optical-design/raycrafter/commit/3af3706a1e6d77b860a95c9c1d87f8cfd076abed">3af3706a</a></span>
+    <span>Zemax <b>24.1.3</b></span>
+    <span>λ <b>0.52 µm</b></span>
+    <span>Zemax run <b>2026-12-08 17:43</b></span>
+  </div>
+</header>
+
+<section style="border-bottom:0;padding-bottom:0"><div class="callout"><strong class="h">Not working on this page</strong><ul><li><a class="row-link" href="#fig-ray_differences">Rays at the image, ray by ray: position</a>: differs by 20 mm</li><li><a class="row-link" href="#fig-ray_differences">Rays at the image, ray by ray: slope</a>: differs by 0.000557</li><li><a class="row-link" href="#fig-stopped_rays">Rays stopped by apertures and mirrors</a>: differs by 16.31 %</li><li><a class="row-link" href="#fig-footprint_surface_1">Footprint at surface 1 (front face (the lens in the water)): ray X and Y limits</a>: differs by 36.67 % of the largest radius</li><li><a class="row-link" href="#fig-footprint_surface_1">Footprint at surface 1 (front face (the lens in the water)): largest radius</a>: differs by 36.49 % of the largest radius</li><li><a class="row-link" href="#fig-footprint_surface_1">Footprint at surface 1 (front face (the lens in the water)): rim rays, one by one</a>: differs by 4.969 mm</li><li><a class="row-link" href="#fig-footprint_surface_1">Footprint at surface 26 (rear lens face): rim rays, one by one</a>: differs by 20 mm</li></ul></div></section>
+
+<section id="layout">
+  <h2>The design</h2>
+  <p>RayCrafter&#x27;s Other catalogue part NIKON-CFI75-LWD16XW-JP2005189732-EX1 (Nikon 16x 0.8W Ex1), placed as it comes, with the object 3.0 mm in front in the patent&#x27;s water (n_d 1.33306, V_d 55.8), object heights 0.0, 0.345, 0.69 mm at 520 nm. The fields fill its 20.0 mm back aperture (the stop) and every point leaves collimated.</p>
+
+  <figure id="fig-layout"><div class="plate"><img src="../raycrafter_analysis/figs/layout.png" alt="RayCrafter&#x27;s own ray diagram."></div><figcaption>RayCrafter&#x27;s own ray diagram.</figcaption></figure>
+</section>
+
+<section id="tested">
+  <h2>What is tested</h2>
+  <p>A water-immersion objective from RayCrafter&#x27;s Other catalogue, object in the patent&#x27;s water, imaged at infinity: the export of a long catalogue design with an object medium, clear apertures and a back-aperture stop, against Zemax&#x27;s standard reference set.</p>
+  <p>Issue: <a href="https://github.com/raycrafter-optical-design/raycrafter/issues/318">raycrafter #318</a>.</p>
+</section>
+
+<section id="verdict">
+  <h2>RayCrafter against Zemax</h2>
+  <div class="callout warn"><strong class="h">This is RayCrafter's development branch</strong>
+  <p>Commit <a href="https://github.com/raycrafter-optical-design/raycrafter/commit/3af3706a1e6d77b860a95c9c1d87f8cfd076abed">3af3706a</a> of <code>dev</code>, not the release on PyPI.</p></div>
+  <p>The <code>.zmx</code> was exported at
+  <a href="https://github.com/raycrafter-optical-design/raycrafter/commit/3af3706a1e6d77b860a95c9c1d87f8cfd076abed">3af3706a</a>.</p>
+  <p>RayCrafter opens the project itself; Zemax (OpticStudio
+  24.1.3) the <code>.zmx</code> RayCrafter exported from it.
+  So a difference may be in the export, in a calculation, or in what a quantity means. Each row is
+  the largest difference over every field (0 mm, 0.345 mm, 0.69 mm).</p>
+  <div class="tally"><div><b style="color:var(--ok)">13</b><span>matching</span></div><div><b style="color:var(--warn)">1</b><span>partial</span></div><div><b style="color:var(--bad)">7</b><span>failing</span></div><div><b style="color:var(--accent)">8</b><span>can be improved</span></div></div>
+  <p class="src">Not matching (partial, fail, Zemax unsure), and the rows that match only through a Zemax shortcut.</p>
+  <div class="scroll"><table>
+  <thead><tr><th>Quantity</th><th class="num">Largest difference from Zemax</th><th class="num">Match / partial within</th><th>Result</th></tr></thead>
+  <tbody>
+    <tr><td><a class="row-link" href="#fig-ray_differences">Rays at the image, ray by ray: position</a><span class="src">The rays that both programs trace and get through: 331 at 0, 281 at 0.345, 254 at 0.69</span></td><td class="num">20 mm</td><td class="num">1e−05 / 0.001 mm</td><td><span class="chip bad">Fail</span><span class="tag improve">can be improved</span></td></tr>
+    <tr><td><a class="row-link" href="#fig-ray_differences">Rays at the image, ray by ray: slope</a><span class="src">dx/dz and dy/dz</span></td><td class="num">0.000557</td><td class="num">1e−07 / 1e−05</td><td><span class="chip bad">Fail</span><span class="tag improve">can be improved</span></td></tr>
+    <tr><td><a class="row-link" href="#fig-stopped_rays">Rays stopped by apertures and mirrors</a><span class="src">Of the pupil points both trace, Zemax / RayCrafter stop: 25 / 25 of 331, 50 / 50 of 331. Counted are points stopped by one program and not the other</span></td><td class="num">16.31 %</td><td class="num">0.01 / 1 %</td><td><span class="chip bad">Fail</span><span class="tag improve">can be improved</span></td></tr>
+    <tr><td><a class="row-link" href="#numbers">Strehl ratio, every field</a><span class="src">RayCrafter&#x27;s Strehl ratio on the pixel grid of Zemax&#x27;s Huygens PSF. RayCrafter&#x27;s PSF conserves energy, Zemax&#x27;s Huygens PSF does not (<a href="https://github.com/raycrafter-optical-design/raycrafter/issues/236">raycrafter #236</a>); weighted as Zemax&#x27;s, the worst field would be 0.345 mm: 0.0050 from Zemax&#x27;s, not 0.0050</span><details class="more"><summary>More detail</summary>Read as Zemax reads its own (its largest pixel); Zemax&#x27;s prints three decimals. The row scores RayCrafter as it is. Strehl ratio with every ray at the same amplitude: 0.4110 at 0.345 mm (0.0050 from Zemax&#x27;s 0.416, against 0.0050 as it is)</details></td><td class="num">0.005002</td><td class="num">0.005 / 0.05</td><td><span class="chip warn">Partial</span><span class="tag improve">can be improved: <a href="https://github.com/raycrafter-optical-design/raycrafter/issues/236">raycrafter #236</a></span></td></tr>
+    <tr><td><a class="row-link" href="#fig-footprint_surface_1">Footprint at surface 1 (front face (the lens in the water)): ray X and Y limits</a><span class="src">Zemax&#x27;s numbers are the Footprint Diagram&#x27;s printed numbers. RayCrafter against Zemax, mm: x min -2.3015 against -2.2974, x max 2.3015 against 2.2974, y min -2.2410 against -2.2410, y max 3.9583 against 2.8949</span></td><td class="num">36.67 % of the largest radius</td><td class="num">0.01 / 0.15 % of the largest radius</td><td><span class="chip bad">Fail</span><span class="tag improve">can be improved</span></td></tr>
+    <tr><td><a class="row-link" href="#fig-footprint_surface_1">Footprint at surface 1 (front face (the lens in the water)): largest radius</a><span class="src">RayCrafter 3.9583 mm, Zemax 2.9000 mm (the Footprint Diagram&#x27;s printed numbers)</span></td><td class="num">36.49 % of the largest radius</td><td class="num">0.01 / 0.15 % of the largest radius</td><td><span class="chip bad">Fail</span><span class="tag improve">can be improved</span></td></tr>
+    <tr><td><a class="row-link" href="#fig-footprint_surface_1">Footprint at surface 1 (front face (the lens in the water)): rim rays, one by one</a><span class="src">The same pupil points round the rim of each field&#x27;s pupil in both programs; 363 rays paired</span></td><td class="num">4.969 mm</td><td class="num">1e−05 / 0.001 mm</td><td><span class="chip bad">Fail</span><span class="tag improve">can be improved</span></td></tr>
+    <tr><td><a class="row-link" href="#fig-footprint_surface_1">Footprint at surface 26 (rear lens face): rim rays, one by one</a><span class="src">The same pupil points round the rim of each field&#x27;s pupil in both programs; 121 rays paired</span></td><td class="num">20 mm</td><td class="num">1e−05 / 0.001 mm</td><td><span class="chip bad">Fail</span><span class="tag improve">can be improved</span></td></tr>
+  </tbody></table></div>
+  <details class="drilldown"><summary>All 21 rows, matches included</summary>
+  <div class="scroll"><table>
+  <thead><tr><th>Quantity</th><th class="num">Largest difference from Zemax</th><th class="num">Match / partial within</th><th>Result</th></tr></thead>
+  <tbody>
+    <tr><td><a class="row-link" href="#zemax-run">Zemax reads the aperture, fields, wavelength and afocal setting that were meant</a></td><td class="num">0 warnings</td><td class="num">0 / 0 warnings</td><td><span class="chip ok">Match</span></td></tr>
+    <tr><td><a class="row-link" href="#lens-data">Surfaces: thicknesses, gaps and semi-diameters</a><span class="src">The project file against the lens data Zemax holds</span></td><td class="num">0 mm</td><td class="num">1e−08 / 1e−06 mm</td><td><span class="chip ok">Match</span></td></tr>
+    <tr><td><a class="row-link" href="#lens-data">Surfaces: curvatures and conics</a><span class="src">Curvature in 1/mm</span></td><td class="num">0</td><td class="num">1e−11 / 1e−09</td><td><span class="chip ok">Match</span></td></tr>
+    <tr><td><a class="row-link" href="#lens-data">Refractive index of each glass</a><span class="src">1.33,55.8 (object medium), E-FKH1, K-GFK68, K-GFK70, LITHOSIL-Q, LITHOTEC-CAF2, N-BK7, S-BSM10, S-LAH65, S-LAL7, S-NBH5, S-NBM51</span></td><td class="num">2.22e−16</td><td class="num">1e−06 / 0.0001</td><td><span class="chip ok">Match</span></td></tr>
+    <tr><td><a class="row-link" href="#fig-ray_differences">Rays at the image, ray by ray: position</a><span class="src">The rays that both programs trace and get through: 331 at 0, 281 at 0.345, 254 at 0.69</span></td><td class="num">20 mm</td><td class="num">1e−05 / 0.001 mm</td><td><span class="chip bad">Fail</span><span class="tag improve">can be improved</span></td></tr>
+    <tr><td><a class="row-link" href="#fig-ray_differences">Rays at the image, ray by ray: slope</a><span class="src">dx/dz and dy/dz</span></td><td class="num">0.000557</td><td class="num">1e−07 / 1e−05</td><td><span class="chip bad">Fail</span><span class="tag improve">can be improved</span></td></tr>
+    <tr><td><a class="row-link" href="#fig-stopped_rays">Share of the pupil&#x27;s rays that get through the apertures</a><span class="src">RayCrafter&#x27;s vignetting analysis against the range that Zemax&#x27;s rings of rays allow: at 0, RayCrafter 100.0 %, Zemax 100.0 to 100.0 % (331 of 331 rays through); at 0.345, RayCrafter 96.8 %, Zemax 91.9 to 100.0 % (306 of 331 rays through); at 0.69, RayCrafter 88.7 %, Zemax 84.0 to 92.8 % (281 of 331 rays through)</span></td><td class="num">0 % points</td><td class="num">0.5 / 2 % points</td><td><span class="chip ok">Match</span></td></tr>
+    <tr><td><a class="row-link" href="#fig-ray_differences">Chief ray at the image, every field</a></td><td class="num">1.1e−08 mm</td><td class="num">1e−05 / 0.001 mm</td><td><span class="chip ok">Match</span></td></tr>
+    <tr><td><a class="row-link" href="#fig-stopped_rays">Rays stopped by apertures and mirrors</a><span class="src">Of the pupil points both trace, Zemax / RayCrafter stop: 25 / 25 of 331, 50 / 50 of 331. Counted are points stopped by one program and not the other</span></td><td class="num">16.31 %</td><td class="num">0.01 / 1 %</td><td><span class="chip bad">Fail</span><span class="tag improve">can be improved</span></td></tr>
+    <tr><td><a class="row-link" href="#numbers">Focal length</a></td><td class="num">2.22e−14 %</td><td class="num">0.01 / 1 %</td><td><span class="chip ok">Match</span></td></tr>
+    <tr><td><a class="row-link" href="#fig-spots">Divergence of the leaving light, fields with no ray stopped</a><span class="src">RayCrafter: RMS angle to the mean direction. Zemax: its RMS spot radius, which is an angle when the image space is afocal</span></td><td class="num">0.000197 %</td><td class="num">0.1 / 10 %</td><td><span class="chip ok">Match</span></td></tr>
+    <tr><td><a class="row-link" href="#fig-spots">Divergence of the leaving light, fields with rays stopped, against Zemax&#x27;s own rays</a><span class="src">Zemax&#x27;s RMS operand counts the stopped rays too (0 where one cannot be traced), so its rays that get through are summed, and RayCrafter&#x27;s at the same pupil points</span><details class="more"><summary>More detail</summary>In urad, field 0.345: Zemax&#x27;s rays 40.82, RayCrafter 40.82 (its own 40.83), Zemax&#x27;s operand 44.61; field 0.69: Zemax&#x27;s rays 110.3, RayCrafter 110.3 (its own 110.8), Zemax&#x27;s operand 236.1</details></td><td class="num">3.12e−05 %</td><td class="num">1 / 10 %</td><td><span class="chip ok">Match</span></td></tr>
+    <tr><td><a class="row-link" href="#numbers">Strehl ratio, every field</a><span class="src">RayCrafter&#x27;s Strehl ratio on the pixel grid of Zemax&#x27;s Huygens PSF. RayCrafter&#x27;s PSF conserves energy, Zemax&#x27;s Huygens PSF does not (<a href="https://github.com/raycrafter-optical-design/raycrafter/issues/236">raycrafter #236</a>); weighted as Zemax&#x27;s, the worst field would be 0.345 mm: 0.0050 from Zemax&#x27;s, not 0.0050</span><details class="more"><summary>More detail</summary>Read as Zemax reads its own (its largest pixel); Zemax&#x27;s prints three decimals. The row scores RayCrafter as it is. Strehl ratio with every ray at the same amplitude: 0.4110 at 0.345 mm (0.0050 from Zemax&#x27;s 0.416, against 0.0050 as it is)</details></td><td class="num">0.005002</td><td class="num">0.005 / 0.05</td><td><span class="chip warn">Partial</span><span class="tag improve">can be improved: <a href="https://github.com/raycrafter-optical-design/raycrafter/issues/236">raycrafter #236</a></span></td></tr>
+    <tr><td><a class="row-link" href="#fig-footprint_surface_1">Footprint at surface 1 (front face (the lens in the water)): ray X and Y limits</a><span class="src">Zemax&#x27;s numbers are the Footprint Diagram&#x27;s printed numbers. RayCrafter against Zemax, mm: x min -2.3015 against -2.2974, x max 2.3015 against 2.2974, y min -2.2410 against -2.2410, y max 3.9583 against 2.8949</span></td><td class="num">36.67 % of the largest radius</td><td class="num">0.01 / 0.15 % of the largest radius</td><td><span class="chip bad">Fail</span><span class="tag improve">can be improved</span></td></tr>
+    <tr><td><a class="row-link" href="#fig-footprint_surface_1">Footprint at surface 1 (front face (the lens in the water)): largest radius</a><span class="src">RayCrafter 3.9583 mm, Zemax 2.9000 mm (the Footprint Diagram&#x27;s printed numbers)</span></td><td class="num">36.49 % of the largest radius</td><td class="num">0.01 / 0.15 % of the largest radius</td><td><span class="chip bad">Fail</span><span class="tag improve">can be improved</span></td></tr>
+    <tr><td><a class="row-link" href="#fig-footprint_surface_1">Footprint at surface 1 (front face (the lens in the water)): rim rays, one by one</a><span class="src">The same pupil points round the rim of each field&#x27;s pupil in both programs; 363 rays paired</span></td><td class="num">4.969 mm</td><td class="num">1e−05 / 0.001 mm</td><td><span class="chip bad">Fail</span><span class="tag improve">can be improved</span></td></tr>
+    <tr><td><a class="row-link" href="#fig-footprint_surface_1">Footprint at surface 26 (rear lens face): ray X and Y limits</a><span class="src">Zemax&#x27;s numbers are its rim rays traced to the surface, the ones that reach it (some rim rays are stopped before it, and Zemax&#x27;s printed numbers do not say whether they count those). RayCrafter against Zemax, mm: x min -10.0005 against -10.0005, x max 10.0005 against 10.0005, y min -10.0000 against -10.0000, y max 10.0000 against 10.0000</span></td><td class="num">1.02e−05 % of the largest radius</td><td class="num">0.01 / 0.15 % of the largest radius</td><td><span class="chip ok">Match</span></td></tr>
+    <tr><td><a class="row-link" href="#fig-footprint_surface_1">Footprint at surface 26 (rear lens face): largest radius</a><span class="src">RayCrafter 10.0126 mm, Zemax 10.0126 mm (its rim rays traced to the surface, the ones that reach it (some rim rays are stopped before it, and Zemax&#x27;s printed numbers do not say whether they count those))</span></td><td class="num">1.05e−05 % of the largest radius</td><td class="num">0.01 / 0.15 % of the largest radius</td><td><span class="chip ok">Match</span></td></tr>
+    <tr><td><a class="row-link" href="#fig-footprint_surface_1">Footprint at surface 26 (rear lens face): rim rays, one by one</a><span class="src">The same pupil points round the rim of each field&#x27;s pupil in both programs; 121 rays paired</span></td><td class="num">20 mm</td><td class="num">1e−05 / 0.001 mm</td><td><span class="chip bad">Fail</span><span class="tag improve">can be improved</span></td></tr>
+    <tr><td><a class="row-link" href="#fig-height_distortion">Grid distortion, largest</a><span class="src">Zemax 0.6517 %, on the leaving angles</span></td><td class="num">4.82e−06 percentage points</td><td class="num">0.005 / 0.05 percentage points</td><td><span class="chip ok">Match</span></td></tr>
+    <tr><td><a class="row-link" href="#fig-height_distortion">Distortion against object height</a></td><td class="num">1.22e−08 percentage points</td><td class="num">0.005 / 0.05 percentage points</td><td><span class="chip ok">Match</span></td></tr>
+  </tbody></table></div>
+  </details>
+
+</section>
+
+
+<section id="rays">
+  <h2>Rays</h2>
+  <p>Both programs trace a hexapolar pupil, with the first point of each ring at +x, so the rays
+  that both trace can be paired one by one: RayCrafter's spot diagram (6 rings) with Zemax's ray trace
+  (10 rings). With Afocal Image Space ticked Zemax's trace ends on the exit pupil, so its rays are carried on to the image plane.</p>
+  <div class="pair">
+  <figure id="fig-spots" class="wide"><div class="plate"><img src="../raycrafter_analysis/figs/spots.png" alt="Spot diagrams about the chief ray: Zemax&#x27;s rays (red rings) and RayCrafter&#x27;s (blue dots); where they agree each dot sits in a ring."></div><figcaption>Spot diagrams about the chief ray: Zemax&#x27;s rays (red rings) and RayCrafter&#x27;s (blue dots); where they agree each dot sits in a ring.</figcaption></figure>
+  <figure id="fig-ray_differences"><div class="plate"><img src="../raycrafter_analysis/figs/ray_differences.png" alt="The rays both programs trace: worst difference at the image, against field."></div><figcaption>The rays both programs trace: worst difference at the image, against field.</figcaption></figure>
+  </div>
+</section>
+
+<section id="plots">
+  <h2>RayCrafter's own plots</h2>
+  <p>What RayCrafter's window and report draw, with Zemax's points over them (open markers).</p>
+  <p>Some rays are stopped. Zemax's RMS spot and RMS wavefront against field count them all the same, so those two plots do not compare like with like where they are.</p>
+  <div class="pair">
+  <figure id="fig-stopped_rays"><div class="plate"><img src="../raycrafter_analysis/figs/stopped_rays.png" alt="The pupil of each field: the rays Zemax lets through and those it stops."></div><figcaption>The pupil of each field: the rays Zemax lets through and those it stops.</figcaption></figure>
+  <figure id="fig-height_distortion"><div class="plate"><img src="../raycrafter_analysis/figs/height_distortion.png" alt="Distortion against object height."></div><figcaption>Distortion against object height.</figcaption></figure>
+  </div>
+</section>
+
+<section id="footprint">
+  <h2>Footprint diagram</h2>
+  <p>Where each field's beam crosses a surface of the design (Zemax's Footprint Diagram, RayCrafter's <code>Bench.footprint_diagram</code>): the rays round the rim of each field's pupil, open red circles for Zemax and filled blue diamonds for RayCrafter, with the surface's clear aperture in black.</p>
+  <div class="pair">
+  <figure id="fig-footprint_surface_1"><div class="plate"><img src="../raycrafter_analysis/figs/footprint_surface_1.png" alt="Footprint on surface 1 (front face (the lens in the water)): the rays round the rim of each field&#x27;s pupil."></div><figcaption>Footprint on surface 1 (front face (the lens in the water)): the rays round the rim of each field&#x27;s pupil.</figcaption></figure>
+  <figure id="fig-footprint_surface_26"><div class="plate"><img src="../raycrafter_analysis/figs/footprint_surface_26.png" alt="Footprint on surface 26 (rear lens face): the rays round the rim of each field&#x27;s pupil."></div><figcaption>Footprint on surface 26 (rear lens face): the rays round the rim of each field&#x27;s pupil.</figcaption></figure>
+  </div>
+</section>
+
+<section id="numbers">
+  <h2>The numbers behind the rows</h2>
+  <p>For the rows that have no plot of their own. Zemax's values are from our own run;
+  RayCrafter's from its analysis of the project.</p>
+  <div class="scroll"><table>
+  <thead><tr><th>First order</th><th class="num">Zemax</th><th class="num">RayCrafter</th></tr></thead>
+  <tbody>
+      <tr><td>effective focal length mm</td><td class="num">12.5</td><td class="num">12.5</td></tr>
+  </tbody></table></div>
+  <div class="scroll"><table id="numbers-fields">
+  <thead><tr><th class="num">Field</th><th class="num">Chief ray, Zemax (mm)</th>
+  <th class="num">Chief ray, RayCrafter (mm)</th><th class="num">Share through, Zemax (%)</th>
+  <th class="num">Share through, RayCrafter (%)</th><th class="num">RMS spot, Zemax (mm)</th>
+  <th class="num">RMS spot, RayCrafter (mm)</th>
+  <th class="num">Strehl, Zemax</th><th class="num">Strehl, RayCrafter</th>
+  <th class="num">Worst ray position difference (mm)</th>
+  <th class="num">Worst ray slope difference</th></tr></thead>
+  <tbody>
+      <tr><td class="num">0 mm</td><td class="num">0</td><td class="num">0</td><td class="num">100</td><td class="num">100</td><td class="num">none</td><td class="num">none</td><td class="num">0.998</td><td class="num">0.9978</td><td class="num">20</td><td class="num">5.403e-05</td></tr>
+      <tr><td class="num">0.345 mm</td><td class="num">-0.2765</td><td class="num">-0.2765</td><td class="num">95.94</td><td class="num">96.83</td><td class="num">none</td><td class="num">none</td><td class="num">0.416</td><td class="num">0.411</td><td class="num">19.97</td><td class="num">9.61e-05</td></tr>
+      <tr><td class="num">0.69 mm</td><td class="num">-0.5558</td><td class="num">-0.5558</td><td class="num">88.29</td><td class="num">88.67</td><td class="num">none</td><td class="num">none</td><td class="num">0.048</td><td class="num">0.04793</td><td class="num">19.88</td><td class="num">0.0005566</td></tr>
+  </tbody></table></div>
+</section>
+
+<section id="lens-data">
+  <h2>Lens data</h2>
+  <p>The radius and thickness in the project file beside the radius Zemax holds, with Zemax's
+  catalogue and index for each glass.</p>
+  <div class="scroll"><table>
+  <thead><tr><th class="num">Zemax #</th><th>Type</th><th class="num">Radius, RayCrafter (mm)</th><th class="num">Radius, Zemax (mm)</th><th class="num">Thickness (mm)</th><th>Glass</th><th class="num">Semi-diameter (mm)</th></tr></thead>
+  <tbody>
+      <tr><td class="num">1</td><td>Standard</td><td class="num">∞</td><td class="num">∞</td><td class="num">2</td><td class="mono">LITHOSIL-Q <span class="src">SCHOTT, n = 1.461255</span></td><td class="num">2.9</td></tr>
+      <tr><td class="num">2</td><td>Standard</td><td class="num">-3.572</td><td class="num">-3.572</td><td class="num">7.5</td><td class="mono">S-LAH65 <span class="src">OHARA, n = 1.811221</span></td><td class="num">3.156</td></tr>
+      <tr><td class="num">3</td><td>Standard</td><td class="num">-9.726</td><td class="num">-9.726</td><td class="num">0.2</td><td class="mono"></td><td class="num">7.9</td></tr>
+      <tr><td class="num">4</td><td>Standard</td><td class="num">-23.47</td><td class="num">-23.47</td><td class="num">3.3</td><td class="mono">K-GFK68 <span class="src">SUMITA, n = 1.596025</span></td><td class="num">9.05</td></tr>
+      <tr><td class="num">5</td><td>Standard</td><td class="num">-14.899</td><td class="num">-14.899</td><td class="num">0.15</td><td class="mono"></td><td class="num">9.8</td></tr>
+      <tr><td class="num">6</td><td>Standard</td><td class="num">-42.83</td><td class="num">-42.83</td><td class="num">3.4</td><td class="mono">K-GFK70 <span class="src">SUMITA, n = 1.572414</span></td><td class="num">10.55</td></tr>
+      <tr><td class="num">7</td><td>Standard</td><td class="num">-20.406</td><td class="num">-20.406</td><td class="num">0.2</td><td class="mono"></td><td class="num">11</td></tr>
+      <tr><td class="num">8</td><td>Standard</td><td class="num">116.594</td><td class="num">116.594</td><td class="num">4.3</td><td class="mono">E-FKH1 <span class="src">HIKARI, n = 1.500342</span></td><td class="num">11.45</td></tr>
+      <tr><td class="num">9</td><td>Standard</td><td class="num">-23.947</td><td class="num">-23.947</td><td class="num">1.2</td><td class="mono">S-NBH5 <span class="src">OHARA, n = 1.661011</span></td><td class="num">11.5</td></tr>
+      <tr><td class="num">10</td><td>Standard</td><td class="num">54.14</td><td class="num">54.14</td><td class="num">6.4</td><td class="mono">LITHOTEC-CAF2 <span class="src">SCHOTT, n = 1.435753</span></td><td class="num">11.95</td></tr>
+      <tr><td class="num">11</td><td>Standard</td><td class="num">-22.766</td><td class="num">-22.766</td><td class="num">0.1</td><td class="mono"></td><td class="num">12.2</td></tr>
+      <tr><td class="num">12</td><td>Standard</td><td class="num">51.289</td><td class="num">51.289</td><td class="num">1.5</td><td class="mono">N-BK7 <span class="src">SCHOTT, n = 1.520160</span></td><td class="num">11.9</td></tr>
+      <tr><td class="num">13</td><td>Standard</td><td class="num">20.365</td><td class="num">20.365</td><td class="num">7.5</td><td class="mono">E-FKH1 <span class="src">HIKARI, n = 1.500342</span></td><td class="num">11.5</td></tr>
+      <tr><td class="num">14</td><td>Standard</td><td class="num">-33.84</td><td class="num">-33.84</td><td class="num">1.5</td><td class="mono">S-NBM51 <span class="src">OHARA, n = 1.619191</span></td><td class="num">11.3</td></tr>
+      <tr><td class="num">15</td><td>Standard</td><td class="num">53.782</td><td class="num">53.782</td><td class="num">0.2</td><td class="mono"></td><td class="num">11.1</td></tr>
+      <tr><td class="num">16</td><td>Standard</td><td class="num">26.997</td><td class="num">26.997</td><td class="num">5.2</td><td class="mono">K-GFK70 <span class="src">SUMITA, n = 1.572414</span></td><td class="num">11.15</td></tr>
+      <tr><td class="num">17</td><td>Standard</td><td class="num">-35.061</td><td class="num">-35.061</td><td class="num">1.2</td><td class="mono">N-BK7 <span class="src">SCHOTT, n = 1.520160</span></td><td class="num">11</td></tr>
+      <tr><td class="num">18</td><td>Standard</td><td class="num">48.68</td><td class="num">48.68</td><td class="num">0.2</td><td class="mono"></td><td class="num">10.4</td></tr>
+      <tr><td class="num">19</td><td>Standard</td><td class="num">16.931</td><td class="num">16.931</td><td class="num">6.4</td><td class="mono">K-GFK68 <span class="src">SUMITA, n = 1.596025</span></td><td class="num">10.15</td></tr>
+      <tr><td class="num">20</td><td>Standard</td><td class="num">-125.018</td><td class="num">-125.018</td><td class="num">5.5</td><td class="mono">S-LAL7 <span class="src">OHARA, n = 1.656246</span></td><td class="num">9.2</td></tr>
+      <tr><td class="num">21</td><td>Standard</td><td class="num">10.662</td><td class="num">10.662</td><td class="num">5.5</td><td class="mono"></td><td class="num">6.75</td></tr>
+      <tr><td class="num">22</td><td>Standard</td><td class="num">-9.495</td><td class="num">-9.495</td><td class="num">4.8</td><td class="mono">S-LAL7 <span class="src">OHARA, n = 1.656246</span></td><td class="num">6.7</td></tr>
+      <tr><td class="num">23</td><td>Standard</td><td class="num">-196.603</td><td class="num">-196.603</td><td class="num">5.4</td><td class="mono">S-BSM10 <span class="src">OHARA, n = 1.627362</span></td><td class="num">9</td></tr>
+      <tr><td class="num">24</td><td>Standard</td><td class="num">-15.538</td><td class="num">-15.538</td><td class="num">0.2</td><td class="mono"></td><td class="num">9.75</td></tr>
+      <tr><td class="num">25</td><td>Standard</td><td class="num">-42.627</td><td class="num">-42.627</td><td class="num">2.5</td><td class="mono">S-NBH5 <span class="src">OHARA, n = 1.661011</span></td><td class="num">9.95</td></tr>
+      <tr><td class="num">26</td><td>Standard</td><td class="num">-29.459</td><td class="num">-29.459</td><td class="num">0</td><td class="mono"></td><td class="num">10.2</td></tr>
+      <tr><td class="num">27</td><td>Standard (stop)</td><td class="num">∞</td><td class="num">∞</td><td class="num">10</td><td class="mono"></td><td class="num">10</td></tr>
+  </tbody></table></div>
+</section>
+
+<section id="zemax-run">
+  <h2>How Zemax was run</h2>
+  <p>By <code>make_zemax_reference.py</code>, the same way for every design, on
+  2026-12-08 17:43, on <code>objective_nikon_cfi75_lwd16xw.zmx</code> exactly as exported
+  (0 failed steps). <code>zmx_export.json</code> ties
+  that file to the project, and the run refuses a file that does not fit it. What is asked for, and
+  why: <a href="https://github.com/raycrafter-optical-design/evaluation/blob/main/designs/from_raycrafter/objective_nikon_cfi75_lwd16xw/zemax_analyses.md">zemax_analyses.md</a>; every file:
+  <a href="https://github.com/raycrafter-optical-design/evaluation/blob/main/designs/from_raycrafter/objective_nikon_cfi75_lwd16xw/Zemax_reference_output">Zemax_reference_output</a>.</p>
+</section>
+
+<section id="reproduce" style="border-bottom:0">
+  <h2>Reproduce</h2>
+<pre>export UV_PROJECT_ENVIRONMENT=~/uv_venvs/evaluation_mac
+uv run python -m evaluation_tools.from_raycrafter.export_zmx --check objective_nikon_cfi75_lwd16xw
+uv run python -m evaluation_tools.from_raycrafter.compare_zemax objective_nikon_cfi75_lwd16xw
+uv run python -m evaluation_tools.build_summary</pre>
+  <p>21 quantities compared.</p>
+</section>
+
+
+<footer>Generated 2026-12-08 by <code>evaluation_tools/pages/raycrafter_page.py</code>. Zemax values come from our own Zemax run in <code>Zemax_reference_output/</code>.</footer>
+</main>
+</div>
+
+
+<script src="../../../../lightbox.js"></script>
+</body>
+</html>

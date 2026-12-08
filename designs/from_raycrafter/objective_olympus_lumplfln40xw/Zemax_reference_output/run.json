@@ -1,0 +1,78 @@
+{
+ "design": "objective_olympus_lumplfln40xw",
+ "zmx": "objective_olympus_lumplfln40xw.zmx",
+ "zmx_sha256": "23226cc8e5f7700d316e16446c7205de24aa2865297635d3f47b9b941061f3d7",
+ "date": "2026-12-08",
+ "time": "17:43",
+ "versions": {
+  "zospy": "2.2.0",
+  "opticstudio": "24.1.3"
+ },
+ "settings": {
+  "zmx": "objective_olympus_lumplfln40xw.zmx",
+  "as_exported": {
+   "field_type": "ObjectHeight",
+   "fields_y": [
+    0.0,
+    0.165,
+    0.33
+   ],
+   "afocal_image_space": true,
+   "wavelengths_um": [
+    0.52
+   ],
+   "aperture_type": "FloatByStopSize",
+   "aperture_value": 3.6
+  },
+  "sampling": {
+   "ray_rings": 10,
+   "fft_pupil": "S_256x256",
+   "wavefront_map": "S_64x64",
+   "huygens_pupil": "S_128x128",
+   "huygens_image": "S_128x128",
+   "huygens_image_delta_um": 0.0,
+   "mtf_max_per_mm": 0.0,
+   "focus_range_mm": 10.0
+  },
+  "footprint": [
+   {
+    "surface": 1,
+    "label": "front face (the lens in the water)",
+    "raycrafter": {
+     "element": 0,
+     "surface": 0
+    }
+   },
+   {
+    "surface": 19,
+    "label": "rear lens face",
+    "raycrafter": {
+     "element": 0,
+     "surface": 18
+    }
+   }
+  ]
+ },
+ "failed_steps": [
+  "as_exported/rms_spot_vs_field (RMSField)",
+  "as_exported/rms_wavefront_vs_field (RMSField)",
+  "as_exported/strehl_vs_field (RMSField)"
+ ],
+ "warnings": [
+  "as_exported/rms_spot_vs_field: Zemax says 'Computation aborted; invalid results!'",
+  "as_exported/rms_wavefront_vs_field: Zemax says 'Computation aborted; invalid results!'",
+  "as_exported/strehl_vs_field: Zemax says 'Computation aborted; invalid results!'"
+ ],
+ "duplicate_fields_skipped": [],
+ "zmx_export": {
+  "raycrafter": "objective_olympus_lumplfln40xw.raycrafter",
+  "raycrafter_sha256": "5f0c65c7acd75cd0a3db2b928678d27a81bea4e6319e0213a1dc4d81c18d4a5b",
+  "zmx": "objective_olympus_lumplfln40xw.zmx",
+  "zmx_sha256": "23226cc8e5f7700d316e16446c7205de24aa2865297635d3f47b9b941061f3d7",
+  "versions": {
+   "optiland": "0.6.3",
+   "raycrafter": "0.0.11.dev140+g3af3706a1",
+   "raycrafter_commit": "3af3706a1e6d77b860a95c9c1d87f8cfd076abed"
+  }
+ }
+}

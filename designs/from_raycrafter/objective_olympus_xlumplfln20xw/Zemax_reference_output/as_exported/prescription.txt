@@ -1,0 +1,836 @@
+System/Prescription Data
+
+File : objective_olympus_xlumplfln20xw.zmx
+Title: 
+Date : 08/12/2026
+
+
+GENERAL LENS DATA:
+
+Surfaces                : 	              28
+Stop                    : 	              27
+System Aperture         : 	Float By Stop Size = 	8.55
+Fast Semi-Diameters     :	On 
+Afocal Image Space      :	On
+Field Unpolarized       :	On
+Convert thin film phase to ray equivalent :	On 
+J/E Conversion Method   :	X Axis Reference  
+Glass Catalogs          : 	SCHOTT OHARA 
+Ray Aiming              :	Real Reference, Cache On
+Robust Ray Aiming       :	On
+X Pupil Shift           :               0
+Y Pupil Shift           :               0
+Z Pupil Shift           :               0
+X Pupil Compress        :               0
+Y Pupil Compress        :               0
+Apodization             : 	Uniform, factor = 	   0.00000E+00
+Reference OPD           :	Exit Pupil  
+Paraxial Rays Setting   :	Ignore Coordinate Breaks  
+Method to Compute F/#   :	Tracing Rays  
+Method to Compute Huygens Integral   : Force Planar
+Print Coordinate Breaks :	On
+Multi-Threading         :	On
+OPD Modulo 2 Pi         :	Off
+Temperature (C)         : 	    2.00000E+01
+Pressure (ATM)          : 	    1.00000E+00
+Adjust Index Data To Environment  :	Off
+Effective Focal Length  :	         8.99978	(in air at system temperature and pressure)
+Effective Focal Length  :	         8.99978	(in image space)
+Back Focal Length       :	       -54.89244
+Total Track             :	         88.1979
+Image Space F/#         :	        3.210084
+Paraxial Working F/#    :	           10000
+Working F/#             :	        4323.952
+Image Space NA          :	    2.677373e-05
+Object Space NA         :	       0.7740454
+Stop Radius             :	           -8.55
+Paraxial Image Height   :	        23415.02
+Paraxial Magnification  :	        35477.31
+Entrance Pupil Diameter :	        2.803596
+Entrance Pupil Position :	       -4.020914
+Exit Pupil Diameter     :	            17.1
+Exit Pupil Diameter-X   :            17.1
+Exit Pupil Diameter-Y   :            17.1
+Exit Pupil Position     :	             -10
+Field Type              : 	Object height in Millimeters
+Maximum Radial Field    :	            0.66
+Primary Wavelength [µm] :	            0.52
+Angular Magnification   :	      -0.2189582
+Lens Units              :	   Millimeters
+Source Units            :	   Watts 
+Analysis Units          :	   Watts/cm^2 
+Afocal Mode Units       :	   milliradians
+MTF Units               :	   cycles/millimeter 
+Include Calculated Data in Session File  :	On 
+Include Calculated Data in Session File  :	On 
+ 
+Fields          : 3
+Field Type              : 	Object height in Millimeters
+ #  	   X-Value     	  Y-Value     	   Weight
+ 1 	      0.000000 	      0.000000 	      1.000000
+ 2 	      0.000000 	      0.330000 	      1.000000
+ 3 	      0.000000 	      0.660000 	      1.000000
+ 
+Vignetting Factors
+ #     	VDX     	VDY     	VCX     	VCY     	VAN
+ 1 	 0.000000 	 0.000000 	 0.000000 	 0.000000 	 0.000000
+ 2 	 0.000000 	 0.000000 	 0.000000 	 0.000000 	 0.000000
+ 3 	 0.000000 	 0.000000 	 0.000000 	 0.000000 	 0.000000
+ 
+Wavelengths     : 1
+Units: µm
+ #       	Value       	Weight
+ 1 	      0.520000 	      1.000000
+ 
+Predicted coordinate ABCD matrix:
+A = 	     -0.1111
+B = 	           0
+C = 	           0
+D = 	     -0.1111
+ 
+SURFACE DATA SUMMARY:
+
+Surf       	Type        	Radius        	Thickness           	Glass      	  Clear Diam   	  Chip Zone  	  Mech Diam       	   Conic        	Comment
+ OBJ	 STANDARD	       Infinity	           2.05	 1.333000, 55.790000	          1.32	             0	          12.8	              0	 RayCrafter medium
+   1	 STANDARD	       Infinity	           1.65	           LITHOSIL-Q	         4.402	             0	          12.8	              0	 
+   2	 STANDARD	         -2.339	         5.6698	              S-YGH51	         4.402	             0	          12.8	              0	 
+   3	 STANDARD	        -6.4851	           0.15	                     	          12.8	             0	          12.8	              0	 
+   4	 STANDARD	       -27.7022	              3	             S-FPL51Y	          16.7	             0	          17.1	              0	 
+   5	 STANDARD	       -11.0264	           0.15	                     	          17.1	             0	          17.1	              0	 
+   6	 STANDARD	        45.4018	            1.9	                 SSL2	          19.1	             0	          19.8	              0	 
+   7	 STANDARD	        16.3243	              7	                FPL53	          19.6	             0	          19.8	              0	 
+   8	 STANDARD	       -18.5578	           0.15	                     	          19.8	             0	          19.8	              0	 
+   9	 STANDARD	        51.9571	            1.9	                 SSL2	          19.3	             0	          19.3	              0	 
+  10	 STANDARD	        13.6959	         8.8687	                FPL53	          18.5	             0	          19.3	              0	 
+  11	 STANDARD	       -13.0402	            1.9	                 SSL2	          18.3	             0	          19.3	              0	 
+  12	 STANDARD	       -45.0735	           0.15	                     	          18.5	             0	          19.3	              0	 
+  13	 STANDARD	        10.3689	         8.0809	             S-FPL51Y	          17.5	             0	          17.5	              0	 
+  14	 STANDARD	       Infinity	            1.5	                 BPM4	          14.3	             0	          17.5	              0	 
+  15	 STANDARD	         6.3851	            6.5	                     	          10.8	             0	          17.5	              0	 
+  16	 STANDARD	        -6.6718	            1.5	                 SSL2	            11	             0	          15.8	              0	 
+  17	 STANDARD	        96.0772	         4.8455	                FPL53	          14.9	             0	          15.8	              0	 
+  18	 STANDARD	        -9.8547	            0.2	                     	          15.8	             0	          15.8	              0	 
+  19	 STANDARD	        -26.396	              3	             S-FPL51Y	          16.9	             0	          17.5	              0	 
+  20	 STANDARD	       -12.9282	           0.15	                     	          17.5	             0	          17.5	              0	 
+  21	 STANDARD	        11.4024	         6.5186	                FPL53	          17.2	             0	          17.2	              0	 
+  22	 STANDARD	       -31.5209	            1.5	                 SSL2	          16.1	             0	          17.2	              0	 
+  23	 STANDARD	         9.6596	            5.5	                     	         13.04	             0	          17.2	              0	 
+  24	 STANDARD	        -8.7467	         2.7692	               S-BSL7	         13.04	             0	          17.5	              0	 
+  25	 STANDARD	        -57.328	         3.6452	                PBM2Y	            17	             0	          17.5	              0	 
+  26	 STANDARD	       -12.2264	              0	                     	          17.5	             0	          17.5	              0	 
+ STO	 STANDARD	       Infinity	             10	                     	          17.1	             0	          17.1	              0	 
+ IMA	 STANDARD	       Infinity	               	                     	      18.60373	             0	      18.60373	              0	 
+ 
+
+
+SURFACE DATA DETAIL:
+
+Surface OBJ STANDARD RayCrafter medium
+
+Surface   1 STANDARD 
+Aperture                 : Circular Aperture
+Minimum Radius           :                0
+Maximum Radius           :            2.201
+
+Surface   2 STANDARD 
+Aperture                 : Circular Aperture
+Minimum Radius           :                0
+Maximum Radius           :            2.201
+
+Surface   3 STANDARD 
+Aperture                 : Circular Aperture
+Minimum Radius           :                0
+Maximum Radius           :              6.4
+
+Surface   4 STANDARD 
+Aperture                 : Circular Aperture
+Minimum Radius           :                0
+Maximum Radius           :             8.35
+
+Surface   5 STANDARD 
+Aperture                 : Circular Aperture
+Minimum Radius           :                0
+Maximum Radius           :             8.55
+
+Surface   6 STANDARD 
+Aperture                 : Circular Aperture
+Minimum Radius           :                0
+Maximum Radius           :             9.55
+
+Surface   7 STANDARD 
+Aperture                 : Circular Aperture
+Minimum Radius           :                0
+Maximum Radius           :              9.8
+
+Surface   8 STANDARD 
+Aperture                 : Circular Aperture
+Minimum Radius           :                0
+Maximum Radius           :              9.9
+
+Surface   9 STANDARD 
+Aperture                 : Circular Aperture
+Minimum Radius           :                0
+Maximum Radius           :             9.65
+
+Surface  10 STANDARD 
+Aperture                 : Circular Aperture
+Minimum Radius           :                0
+Maximum Radius           :             9.25
+
+Surface  11 STANDARD 
+Aperture                 : Circular Aperture
+Minimum Radius           :                0
+Maximum Radius           :             9.15
+
+Surface  12 STANDARD 
+Aperture                 : Circular Aperture
+Minimum Radius           :                0
+Maximum Radius           :             9.25
+
+Surface  13 STANDARD 
+Aperture                 : Circular Aperture
+Minimum Radius           :                0
+Maximum Radius           :             8.75
+
+Surface  14 STANDARD 
+Aperture                 : Circular Aperture
+Minimum Radius           :                0
+Maximum Radius           :             7.15
+
+Surface  15 STANDARD 
+Aperture                 : Circular Aperture
+Minimum Radius           :                0
+Maximum Radius           :              5.4
+
+Surface  16 STANDARD 
+Aperture                 : Circular Aperture
+Minimum Radius           :                0
+Maximum Radius           :              5.5
+
+Surface  17 STANDARD 
+Aperture                 : Circular Aperture
+Minimum Radius           :                0
+Maximum Radius           :             7.45
+
+Surface  18 STANDARD 
+Aperture                 : Circular Aperture
+Minimum Radius           :                0
+Maximum Radius           :              7.9
+
+Surface  19 STANDARD 
+Aperture                 : Circular Aperture
+Minimum Radius           :                0
+Maximum Radius           :             8.45
+
+Surface  20 STANDARD 
+Aperture                 : Circular Aperture
+Minimum Radius           :                0
+Maximum Radius           :             8.75
+
+Surface  21 STANDARD 
+Aperture                 : Circular Aperture
+Minimum Radius           :                0
+Maximum Radius           :              8.6
+
+Surface  22 STANDARD 
+Aperture                 : Circular Aperture
+Minimum Radius           :                0
+Maximum Radius           :             8.05
+
+Surface  23 STANDARD 
+Aperture                 : Circular Aperture
+Minimum Radius           :                0
+Maximum Radius           :             6.52
+
+Surface  24 STANDARD 
+Aperture                 : Circular Aperture
+Minimum Radius           :                0
+Maximum Radius           :             6.52
+
+Surface  25 STANDARD 
+Aperture                 : Circular Aperture
+Minimum Radius           :                0
+Maximum Radius           :              8.5
+
+Surface  26 STANDARD 
+Aperture                 : Circular Aperture
+Minimum Radius           :                0
+Maximum Radius           :             8.75
+
+Surface STO STANDARD 
+Aperture                 : Circular Aperture
+Minimum Radius           :                0
+Maximum Radius           :             8.55
+
+Surface IMA STANDARD 
+ 
+EDGE THICKNESS DATA:
+
+Surf           	Edge
+ OBJ 	      2.050000
+   1 	     -0.689000
+   2 	      0.476551
+   3 	    -46.433761
+   4 	      0.224676
+   5 	      5.229469
+   6 	      4.153171
+   7 	      0.869831
+   8 	      3.915254
+   9 	      4.591631
+  10 	      1.523944
+  11 	      4.689758
+  12 	      5.914839
+  13 	      3.275415
+  14 	      4.477828
+  15 	      0.626999
+  16 	      4.684451
+  17 	      0.592626
+  18 	      2.774521
+  19 	      0.978009
+  20 	      7.476495
+  21 	      1.557910
+  22 	      5.077625
+  23 	      0.051403
+  24 	      5.051784
+  25 	      0.591907
+  26 	      3.686941
+ STO 	     10.000000
+ IMA 	      0.000000
+ 
+SOLVE AND VARIABLE DATA:
+
+ Semi Diameter   1      : Fixed
+ Semi Diameter   2      : Fixed
+ Semi Diameter   3      : Fixed
+ Semi Diameter   4      : Fixed
+ Semi Diameter   5      : Fixed
+ Semi Diameter   6      : Fixed
+ Semi Diameter   7      : Fixed
+ Semi Diameter   8      : Fixed
+ Semi Diameter   9      : Fixed
+ Semi Diameter  10      : Fixed
+ Semi Diameter  11      : Fixed
+ Semi Diameter  12      : Fixed
+ Semi Diameter  13      : Fixed
+ Semi Diameter  14      : Fixed
+ Semi Diameter  15      : Fixed
+ Semi Diameter  16      : Fixed
+ Semi Diameter  17      : Fixed
+ Semi Diameter  18      : Fixed
+ Semi Diameter  19      : Fixed
+ Semi Diameter  20      : Fixed
+ Semi Diameter  21      : Fixed
+ Semi Diameter  22      : Fixed
+ Semi Diameter  23      : Fixed
+ Semi Diameter  24      : Fixed
+ Semi Diameter  25      : Fixed
+ Semi Diameter  26      : Fixed
+ Semi Diameter  27      : Fixed
+ 
+INDEX OF REFRACTION DATA:
+
+System Temperature:   20.0000 Celsius
+System Pressure   :    1.0000 Atmospheres
+Absolute air index:    1.000274 at wavelength 0.520000 µm
+Index data is relative to air at the system temperature and pressure.
+Wavelengths are measured in air at the system temperature and pressure.
+ 
+Surf                 	 Glass 	   Temp      	Pres  	   0.52000000
+   0              	   <MODEL>	  20.00 	   1.00 	  1.3354937369	
+   1 	            LITHOSIL-Q 	  20.00 	    1.00  	  1.4612548442	 obsolet        
+   2 	               S-YGH51 	  25.00 	    1.00  	  1.7610293952	 									
+   3 	                       	  20.00 	    1.00  	  1.0000000000	
+   4 	              S-FPL51Y 	  25.00 	    1.00  	  1.4995631813	 Improved	XMT	at	365						
+   5 	                       	  20.00 	    1.00  	  1.0000000000	
+   6 	                  SSL2 	  25.00 	    1.00  	  1.5337167220	 									
+   7 	                 FPL53 	  25.00 	    1.00  	  1.4406793960	 									
+   8 	                       	  20.00 	    1.00  	  1.0000000000	
+   9 	                  SSL2 	  25.00 	    1.00  	  1.5337167220	 									
+  10 	                 FPL53 	  25.00 	    1.00  	  1.4406793960	 									
+  11 	                  SSL2 	  25.00 	    1.00  	  1.5337167220	 									
+  12 	                       	  20.00 	    1.00  	  1.0000000000	
+  13 	              S-FPL51Y 	  25.00 	    1.00  	  1.4995631813	 Improved	XMT	at	365						
+  14 	                  BPM4 	  25.00 	    1.00  	  1.6192496113	 									
+  15 	                       	  20.00 	    1.00  	  1.0000000000	
+  16 	                  SSL2 	  25.00 	    1.00  	  1.5337167220	 									
+  17 	                 FPL53 	  25.00 	    1.00  	  1.4406793960	 									
+  18 	                       	  20.00 	    1.00  	  1.0000000000	
+  19 	              S-FPL51Y 	  25.00 	    1.00  	  1.4995631813	 Improved	XMT	at	365						
+  20 	                       	  20.00 	    1.00  	  1.0000000000	
+  21 	                 FPL53 	  25.00 	    1.00  	  1.4406793960	 									
+  22 	                  SSL2 	  25.00 	    1.00  	  1.5337167220	 									
+  23 	                       	  20.00 	    1.00  	  1.0000000000	
+  24 	                S-BSL7 	  25.00 	    1.00  	  1.5196882224	 Recommended
+  25 	                 PBM2Y 	  25.00 	    1.00  	  1.6272010913	 Improved	XMT	at	365						
+  26 	                       	  20.00 	    1.00  	  1.0000000000	
+  27 	                       	  20.00 	    1.00  	  1.0000000000	
+  28 	                       	  20.00 	    1.00  	  1.0000000000	
+ 
+THERMAL COEFFICIENT OF EXPANSION DATA:
+
+Surf                  	 Glass     	   TCE * 10E-6
+  0                 	 <MODEL> 	  0.0000000000
+  1  	            LITHOSIL-Q   	  0.5000000000	 obsolet        
+  2  	               S-YGH51   	  5.8000000000	 									
+  3  	                         	  0.0000000000
+  4  	              S-FPL51Y   	 13.7000000000	 Improved	XMT	at	365						
+  5  	                         	  0.0000000000
+  6  	                  SSL2   	  5.4000000000	 									
+  7  	                 FPL53   	  0.0000000000	 									
+  8  	                         	  0.0000000000
+  9  	                  SSL2   	  5.4000000000	 									
+ 10  	                 FPL53   	  0.0000000000	 									
+ 11  	                  SSL2   	  5.4000000000	 									
+ 12  	                         	  0.0000000000
+ 13  	              S-FPL51Y   	 13.7000000000	 Improved	XMT	at	365						
+ 14  	                  BPM4   	  5.3000000000	 									
+ 15  	                         	  0.0000000000
+ 16  	                  SSL2   	  5.4000000000	 									
+ 17  	                 FPL53   	  0.0000000000	 									
+ 18  	                         	  0.0000000000
+ 19  	              S-FPL51Y   	 13.7000000000	 Improved	XMT	at	365						
+ 20  	                         	  0.0000000000
+ 21  	                 FPL53   	  0.0000000000	 									
+ 22  	                  SSL2   	  5.4000000000	 									
+ 23  	                         	  0.0000000000
+ 24  	                S-BSL7   	  7.3000000000	 Recommended
+ 25  	                 PBM2Y   	  8.7000000000	 Improved	XMT	at	365						
+ 26  	                         	  0.0000000000
+ 27  	                         	  0.0000000000
+ 28  	                         	  0.0000000000
+ 
+GLOBAL VERTEX COORDINATES, ORIENTATIONS, AND ROTATION/OFFSET MATRICES:
+
+Reference Surface: 1
+
+Surf           	R11           	R12            	R13                 	X          	   Tilt X
+               	R21            	R22            	R23                 	Y          	   Tilt Y
+               	R31            	R32            	R33                 	Z          	   Tilt Z
+
+  0 	  1.0000000000 	  0.0000000000 	  0.0000000000 	  0.000000000E+00 	  0.000000000E+00 	RayCrafter medium
+    	  0.0000000000 	  1.0000000000 	  0.0000000000 	  0.000000000E+00 	  0.000000000E+00
+    	  0.0000000000 	  0.0000000000 	  1.0000000000 	 -2.050000000E+00 	  0.000000000E+00
+
+  1 	  1.0000000000 	  0.0000000000 	  0.0000000000 	  0.000000000E+00 	  0.000000000E+00 	
+    	  0.0000000000 	  1.0000000000 	  0.0000000000 	  0.000000000E+00 	  0.000000000E+00
+    	  0.0000000000 	  0.0000000000 	  1.0000000000 	  0.000000000E+00 	  0.000000000E+00
+
+  2 	  1.0000000000 	  0.0000000000 	  0.0000000000 	  0.000000000E+00 	  0.000000000E+00 	
+    	  0.0000000000 	  1.0000000000 	  0.0000000000 	  0.000000000E+00 	  0.000000000E+00
+    	  0.0000000000 	  0.0000000000 	  1.0000000000 	  1.650000000E+00 	  0.000000000E+00
+
+  3 	  1.0000000000 	  0.0000000000 	  0.0000000000 	  0.000000000E+00 	  0.000000000E+00 	
+    	  0.0000000000 	  1.0000000000 	  0.0000000000 	  0.000000000E+00 	  0.000000000E+00
+    	  0.0000000000 	  0.0000000000 	  1.0000000000 	  7.319800000E+00 	  0.000000000E+00
+
+  4 	  1.0000000000 	  0.0000000000 	  0.0000000000 	  0.000000000E+00 	  0.000000000E+00 	
+    	  0.0000000000 	  1.0000000000 	  0.0000000000 	  0.000000000E+00 	  0.000000000E+00
+    	  0.0000000000 	  0.0000000000 	  1.0000000000 	  7.469800000E+00 	  0.000000000E+00
+
+  5 	  1.0000000000 	  0.0000000000 	  0.0000000000 	  0.000000000E+00 	  0.000000000E+00 	
+    	  0.0000000000 	  1.0000000000 	  0.0000000000 	  0.000000000E+00 	  0.000000000E+00
+    	  0.0000000000 	  0.0000000000 	  1.0000000000 	  1.046980000E+01 	  0.000000000E+00
+
+  6 	  1.0000000000 	  0.0000000000 	  0.0000000000 	  0.000000000E+00 	  0.000000000E+00 	
+    	  0.0000000000 	  1.0000000000 	  0.0000000000 	  0.000000000E+00 	  0.000000000E+00
+    	  0.0000000000 	  0.0000000000 	  1.0000000000 	  1.061980000E+01 	  0.000000000E+00
+
+  7 	  1.0000000000 	  0.0000000000 	  0.0000000000 	  0.000000000E+00 	  0.000000000E+00 	
+    	  0.0000000000 	  1.0000000000 	  0.0000000000 	  0.000000000E+00 	  0.000000000E+00
+    	  0.0000000000 	  0.0000000000 	  1.0000000000 	  1.251980000E+01 	  0.000000000E+00
+
+  8 	  1.0000000000 	  0.0000000000 	  0.0000000000 	  0.000000000E+00 	  0.000000000E+00 	
+    	  0.0000000000 	  1.0000000000 	  0.0000000000 	  0.000000000E+00 	  0.000000000E+00
+    	  0.0000000000 	  0.0000000000 	  1.0000000000 	  1.951980000E+01 	  0.000000000E+00
+
+  9 	  1.0000000000 	  0.0000000000 	  0.0000000000 	  0.000000000E+00 	  0.000000000E+00 	
+    	  0.0000000000 	  1.0000000000 	  0.0000000000 	  0.000000000E+00 	  0.000000000E+00
+    	  0.0000000000 	  0.0000000000 	  1.0000000000 	  1.966980000E+01 	  0.000000000E+00
+
+ 10 	  1.0000000000 	  0.0000000000 	  0.0000000000 	  0.000000000E+00 	  0.000000000E+00 	
+    	  0.0000000000 	  1.0000000000 	  0.0000000000 	  0.000000000E+00 	  0.000000000E+00
+    	  0.0000000000 	  0.0000000000 	  1.0000000000 	  2.156980000E+01 	  0.000000000E+00
+
+ 11 	  1.0000000000 	  0.0000000000 	  0.0000000000 	  0.000000000E+00 	  0.000000000E+00 	
+    	  0.0000000000 	  1.0000000000 	  0.0000000000 	  0.000000000E+00 	  0.000000000E+00
+    	  0.0000000000 	  0.0000000000 	  1.0000000000 	  3.043850000E+01 	  0.000000000E+00
+
+ 12 	  1.0000000000 	  0.0000000000 	  0.0000000000 	  0.000000000E+00 	  0.000000000E+00 	
+    	  0.0000000000 	  1.0000000000 	  0.0000000000 	  0.000000000E+00 	  0.000000000E+00
+    	  0.0000000000 	  0.0000000000 	  1.0000000000 	  3.233850000E+01 	  0.000000000E+00
+
+ 13 	  1.0000000000 	  0.0000000000 	  0.0000000000 	  0.000000000E+00 	  0.000000000E+00 	
+    	  0.0000000000 	  1.0000000000 	  0.0000000000 	  0.000000000E+00 	  0.000000000E+00
+    	  0.0000000000 	  0.0000000000 	  1.0000000000 	  3.248850000E+01 	  0.000000000E+00
+
+ 14 	  1.0000000000 	  0.0000000000 	  0.0000000000 	  0.000000000E+00 	  0.000000000E+00 	
+    	  0.0000000000 	  1.0000000000 	  0.0000000000 	  0.000000000E+00 	  0.000000000E+00
+    	  0.0000000000 	  0.0000000000 	  1.0000000000 	  4.056940000E+01 	  0.000000000E+00
+
+ 15 	  1.0000000000 	  0.0000000000 	  0.0000000000 	  0.000000000E+00 	  0.000000000E+00 	
+    	  0.0000000000 	  1.0000000000 	  0.0000000000 	  0.000000000E+00 	  0.000000000E+00
+    	  0.0000000000 	  0.0000000000 	  1.0000000000 	  4.206940000E+01 	  0.000000000E+00
+
+ 16 	  1.0000000000 	  0.0000000000 	  0.0000000000 	  0.000000000E+00 	  0.000000000E+00 	
+    	  0.0000000000 	  1.0000000000 	  0.0000000000 	  0.000000000E+00 	  0.000000000E+00
+    	  0.0000000000 	  0.0000000000 	  1.0000000000 	  4.856940000E+01 	  0.000000000E+00
+
+ 17 	  1.0000000000 	  0.0000000000 	  0.0000000000 	  0.000000000E+00 	  0.000000000E+00 	
+    	  0.0000000000 	  1.0000000000 	  0.0000000000 	  0.000000000E+00 	  0.000000000E+00
+    	  0.0000000000 	  0.0000000000 	  1.0000000000 	  5.006940000E+01 	  0.000000000E+00
+
+ 18 	  1.0000000000 	  0.0000000000 	  0.0000000000 	  0.000000000E+00 	  0.000000000E+00 	
+    	  0.0000000000 	  1.0000000000 	  0.0000000000 	  0.000000000E+00 	  0.000000000E+00
+    	  0.0000000000 	  0.0000000000 	  1.0000000000 	  5.491490000E+01 	  0.000000000E+00
+
+ 19 	  1.0000000000 	  0.0000000000 	  0.0000000000 	  0.000000000E+00 	  0.000000000E+00 	
+    	  0.0000000000 	  1.0000000000 	  0.0000000000 	  0.000000000E+00 	  0.000000000E+00
+    	  0.0000000000 	  0.0000000000 	  1.0000000000 	  5.511490000E+01 	  0.000000000E+00
+
+ 20 	  1.0000000000 	  0.0000000000 	  0.0000000000 	  0.000000000E+00 	  0.000000000E+00 	
+    	  0.0000000000 	  1.0000000000 	  0.0000000000 	  0.000000000E+00 	  0.000000000E+00
+    	  0.0000000000 	  0.0000000000 	  1.0000000000 	  5.811490000E+01 	  0.000000000E+00
+
+ 21 	  1.0000000000 	  0.0000000000 	  0.0000000000 	  0.000000000E+00 	  0.000000000E+00 	
+    	  0.0000000000 	  1.0000000000 	  0.0000000000 	  0.000000000E+00 	  0.000000000E+00
+    	  0.0000000000 	  0.0000000000 	  1.0000000000 	  5.826490000E+01 	  0.000000000E+00
+
+ 22 	  1.0000000000 	  0.0000000000 	  0.0000000000 	  0.000000000E+00 	  0.000000000E+00 	
+    	  0.0000000000 	  1.0000000000 	  0.0000000000 	  0.000000000E+00 	  0.000000000E+00
+    	  0.0000000000 	  0.0000000000 	  1.0000000000 	  6.478350000E+01 	  0.000000000E+00
+
+ 23 	  1.0000000000 	  0.0000000000 	  0.0000000000 	  0.000000000E+00 	  0.000000000E+00 	
+    	  0.0000000000 	  1.0000000000 	  0.0000000000 	  0.000000000E+00 	  0.000000000E+00
+    	  0.0000000000 	  0.0000000000 	  1.0000000000 	  6.628350000E+01 	  0.000000000E+00
+
+ 24 	  1.0000000000 	  0.0000000000 	  0.0000000000 	  0.000000000E+00 	  0.000000000E+00 	
+    	  0.0000000000 	  1.0000000000 	  0.0000000000 	  0.000000000E+00 	  0.000000000E+00
+    	  0.0000000000 	  0.0000000000 	  1.0000000000 	  7.178350000E+01 	  0.000000000E+00
+
+ 25 	  1.0000000000 	  0.0000000000 	  0.0000000000 	  0.000000000E+00 	  0.000000000E+00 	
+    	  0.0000000000 	  1.0000000000 	  0.0000000000 	  0.000000000E+00 	  0.000000000E+00
+    	  0.0000000000 	  0.0000000000 	  1.0000000000 	  7.455270000E+01 	  0.000000000E+00
+
+ 26 	  1.0000000000 	  0.0000000000 	  0.0000000000 	  0.000000000E+00 	  0.000000000E+00 	
+    	  0.0000000000 	  1.0000000000 	  0.0000000000 	  0.000000000E+00 	  0.000000000E+00
+    	  0.0000000000 	  0.0000000000 	  1.0000000000 	  7.819790000E+01 	  0.000000000E+00
+
+ 27 	  1.0000000000 	  0.0000000000 	  0.0000000000 	  0.000000000E+00 	  0.000000000E+00 	
+    	  0.0000000000 	  1.0000000000 	  0.0000000000 	  0.000000000E+00 	  0.000000000E+00
+    	  0.0000000000 	  0.0000000000 	  1.0000000000 	  7.819790000E+01 	  0.000000000E+00
+
+ 28 	  1.0000000000 	  0.0000000000 	  0.0000000000 	  0.000000000E+00 	  0.000000000E+00 	
+    	  0.0000000000 	  1.0000000000 	  0.0000000000 	  0.000000000E+00 	  0.000000000E+00
+    	  0.0000000000 	  0.0000000000 	  1.0000000000 	  8.819790000E+01 	  0.000000000E+00
+
+ 
+GLOBAL SURFACE CENTER OF CURVATURE POINTS:
+
+Reference Surface: 1
+
+Surf             	X              	Y              	Z
+  0              	-              	-              	- 	RayCrafter medium
+  1              	-              	-              	- 	
+  2 	  0.0000000000 	  0.0000000000 	 -0.6890000000 	
+  3 	  0.0000000000 	  0.0000000000 	  0.8347000000 	
+  4 	  0.0000000000 	  0.0000000000 	-20.2324000000 	
+  5 	  0.0000000000 	  0.0000000000 	 -0.5566000000 	
+  6 	  0.0000000000 	  0.0000000000 	 56.0216000000 	
+  7 	  0.0000000000 	  0.0000000000 	 28.8441000000 	
+  8 	  0.0000000000 	  0.0000000000 	  0.9620000000 	
+  9 	  0.0000000000 	  0.0000000000 	 71.6269000000 	
+ 10 	  0.0000000000 	  0.0000000000 	 35.2657000000 	
+ 11 	  0.0000000000 	  0.0000000000 	 17.3983000000 	
+ 12 	  0.0000000000 	  0.0000000000 	-12.7350000000 	
+ 13 	  0.0000000000 	  0.0000000000 	 42.8574000000 	
+ 14              	-              	-              	- 	
+ 15 	  0.0000000000 	  0.0000000000 	 48.4545000000 	
+ 16 	  0.0000000000 	  0.0000000000 	 41.8976000000 	
+ 17 	  0.0000000000 	  0.0000000000 	146.1466000000 	
+ 18 	  0.0000000000 	  0.0000000000 	 45.0602000000 	
+ 19 	  0.0000000000 	  0.0000000000 	 28.7189000000 	
+ 20 	  0.0000000000 	  0.0000000000 	 45.1867000000 	
+ 21 	  0.0000000000 	  0.0000000000 	 69.6673000000 	
+ 22 	  0.0000000000 	  0.0000000000 	 33.2626000000 	
+ 23 	  0.0000000000 	  0.0000000000 	 75.9431000000 	
+ 24 	  0.0000000000 	  0.0000000000 	 63.0368000000 	
+ 25 	  0.0000000000 	  0.0000000000 	 17.2247000000 	
+ 26 	  0.0000000000 	  0.0000000000 	 65.9715000000 	
+ 27              	-              	-              	- 	
+ 28              	-              	-              	- 	
+ 
+ELEMENT VOLUME DATA:
+
+For centered elements with plane or spherical circular faces, exact
+volumes are computed by assuming edges are squared up to the larger
+of the front and back radial aperture.
+
+For all other elements, approximate volumes are numerically integrated
+to 0.1% accuracy. Zero volume means the volume cannot be accurately computed.
+
+Single elements that are duplicated in the Lens Data Editor
+for ray tracing purposes may be listed more than once yielding
+incorrect total mass estimates.
+
+                            	 Volume cc   	Density g/cc       	Mass g
+Element surf   1 to 2   	      0.026909 	      2.200000 	      0.059201
+Element surf   2 to 3   	      0.649322 	      4.400000 	      2.857015
+Element surf   4 to 5   	      0.411145 	      3.660000 	      1.504789
+Element surf   6 to 7   	      0.913421 	      2.570000 	      2.347492
+Element surf   7 to 8   	      1.232029 	      0.000000 	      0.000000
+Element surf   9 to 10  	      0.968318 	      2.570000 	      2.488578
+Element surf  10 to 11  	      1.474075 	      0.000000 	      0.000000
+Element surf  11 to 12  	      0.980762 	      2.570000 	      2.520558
+Element surf  13 to 14  	      1.423862 	      3.660000 	      5.211333
+Element surf  14 to 15  	      0.926820 	      3.220000 	      2.984361
+Element surf  16 to 17  	      0.742957 	      2.570000 	      1.909400
+Element surf  17 to 18  	      0.562596 	      0.000000 	      0.000000
+Element surf  19 to 20  	      0.509048 	      3.660000 	      1.863117
+Element surf  21 to 22  	      0.955289 	      0.000000 	      0.000000
+Element surf  22 to 23  	      0.895199 	      2.570000 	      2.300660
+Element surf  24 to 25  	      1.079425 	      2.520000 	      2.720150
+Element surf  25 to 26  	      0.539973 	      3.610000 	      1.949302
+Total Mass:                                           	     30.715957
+ 
+F/# DATA:
+
+F/# calculations consider vignetting factors and ignore surface apertures.
+
+     Wavelength:	     	    0.520000    	
+#	            Field       	Tan       	Sag
+1	           0.0000 mm:	4323.9521 	4323.9521
+2	           0.3300 mm:	  81.5251 	6353.4219
+3	           0.6600 mm:	  38.9550 	 124.9192
+ 
+CARDINAL POINTS:
+
+Object space positions are measured with respect to surface 1.
+Image space positions are measured with respect to the image surface.
+The index in both the object space and image space is considered.
+
+                                 	Object Space           	Image Space
+W = 	0.520000	(Primary)
+Focal Length          : 	         -12.019150 	           8.999780
+Focal Planes          : 	          -2.050339 	         -64.892437
+Principal Planes      : 	           9.968811 	         -73.892217
+Anti-Principal Planes : 	         -14.069488 	         -55.892657
+Nodal Planes          : 	           6.949441 	         -76.911587
+Anti-Nodal Planes     : 	         -11.050119 	         -52.873288
+ 
+PHYSICAL OPTICS PROPAGATION SETTINGS SUMMARY:
+
+ OBJ STANDARD   RayCrafter medium
+Use Rays To Propagate To Next Surface  : Off
+Recompute Pilot Beam                   : Off
+Do Not Rescale Beam Size Using Ray Data: Off
+Use Angular Spectrum Propagator        : Off
+Use X-Axis Reference                   : Off
+Output Pilot Radius                    : Best Fit
+   1 STANDARD                    
+Use Rays To Propagate To Next Surface  : Off
+Recompute Pilot Beam                   : Off
+Do Not Rescale Beam Size Using Ray Data: Off
+Use Angular Spectrum Propagator        : Off
+Use X-Axis Reference                   : Off
+Output Pilot Radius                    : Best Fit
+   2 STANDARD                    
+Use Rays To Propagate To Next Surface  : Off
+Recompute Pilot Beam                   : Off
+Do Not Rescale Beam Size Using Ray Data: Off
+Use Angular Spectrum Propagator        : Off
+Use X-Axis Reference                   : Off
+Output Pilot Radius                    : Best Fit
+   3 STANDARD                    
+Use Rays To Propagate To Next Surface  : Off
+Recompute Pilot Beam                   : Off
+Do Not Rescale Beam Size Using Ray Data: Off
+Use Angular Spectrum Propagator        : Off
+Use X-Axis Reference                   : Off
+Output Pilot Radius                    : Best Fit
+   4 STANDARD                    
+Use Rays To Propagate To Next Surface  : Off
+Recompute Pilot Beam                   : Off
+Do Not Rescale Beam Size Using Ray Data: Off
+Use Angular Spectrum Propagator        : Off
+Use X-Axis Reference                   : Off
+Output Pilot Radius                    : Best Fit
+   5 STANDARD                    
+Use Rays To Propagate To Next Surface  : Off
+Recompute Pilot Beam                   : Off
+Do Not Rescale Beam Size Using Ray Data: Off
+Use Angular Spectrum Propagator        : Off
+Use X-Axis Reference                   : Off
+Output Pilot Radius                    : Best Fit
+   6 STANDARD                    
+Use Rays To Propagate To Next Surface  : Off
+Recompute Pilot Beam                   : Off
+Do Not Rescale Beam Size Using Ray Data: Off
+Use Angular Spectrum Propagator        : Off
+Use X-Axis Reference                   : Off
+Output Pilot Radius                    : Best Fit
+   7 STANDARD                    
+Use Rays To Propagate To Next Surface  : Off
+Recompute Pilot Beam                   : Off
+Do Not Rescale Beam Size Using Ray Data: Off
+Use Angular Spectrum Propagator        : Off
+Use X-Axis Reference                   : Off
+Output Pilot Radius                    : Best Fit
+   8 STANDARD                    
+Use Rays To Propagate To Next Surface  : Off
+Recompute Pilot Beam                   : Off
+Do Not Rescale Beam Size Using Ray Data: Off
+Use Angular Spectrum Propagator        : Off
+Use X-Axis Reference                   : Off
+Output Pilot Radius                    : Best Fit
+   9 STANDARD                    
+Use Rays To Propagate To Next Surface  : Off
+Recompute Pilot Beam                   : Off
+Do Not Rescale Beam Size Using Ray Data: Off
+Use Angular Spectrum Propagator        : Off
+Use X-Axis Reference                   : Off
+Output Pilot Radius                    : Best Fit
+  10 STANDARD                    
+Use Rays To Propagate To Next Surface  : Off
+Recompute Pilot Beam                   : Off
+Do Not Rescale Beam Size Using Ray Data: Off
+Use Angular Spectrum Propagator        : Off
+Use X-Axis Reference                   : Off
+Output Pilot Radius                    : Best Fit
+  11 STANDARD                    
+Use Rays To Propagate To Next Surface  : Off
+Recompute Pilot Beam                   : Off
+Do Not Rescale Beam Size Using Ray Data: Off
+Use Angular Spectrum Propagator        : Off
+Use X-Axis Reference                   : Off
+Output Pilot Radius                    : Best Fit
+  12 STANDARD                    
+Use Rays To Propagate To Next Surface  : Off
+Recompute Pilot Beam                   : Off
+Do Not Rescale Beam Size Using Ray Data: Off
+Use Angular Spectrum Propagator        : Off
+Use X-Axis Reference                   : Off
+Output Pilot Radius                    : Best Fit
+  13 STANDARD                    
+Use Rays To Propagate To Next Surface  : Off
+Recompute Pilot Beam                   : Off
+Do Not Rescale Beam Size Using Ray Data: Off
+Use Angular Spectrum Propagator        : Off
+Use X-Axis Reference                   : Off
+Output Pilot Radius                    : Best Fit
+  14 STANDARD                    
+Use Rays To Propagate To Next Surface  : Off
+Recompute Pilot Beam                   : Off
+Do Not Rescale Beam Size Using Ray Data: Off
+Use Angular Spectrum Propagator        : Off
+Use X-Axis Reference                   : Off
+Output Pilot Radius                    : Best Fit
+  15 STANDARD                    
+Use Rays To Propagate To Next Surface  : Off
+Recompute Pilot Beam                   : Off
+Do Not Rescale Beam Size Using Ray Data: Off
+Use Angular Spectrum Propagator        : Off
+Use X-Axis Reference                   : Off
+Output Pilot Radius                    : Best Fit
+  16 STANDARD                    
+Use Rays To Propagate To Next Surface  : Off
+Recompute Pilot Beam                   : Off
+Do Not Rescale Beam Size Using Ray Data: Off
+Use Angular Spectrum Propagator        : Off
+Use X-Axis Reference                   : Off
+Output Pilot Radius                    : Best Fit
+  17 STANDARD                    
+Use Rays To Propagate To Next Surface  : Off
+Recompute Pilot Beam                   : Off
+Do Not Rescale Beam Size Using Ray Data: Off
+Use Angular Spectrum Propagator        : Off
+Use X-Axis Reference                   : Off
+Output Pilot Radius                    : Best Fit
+  18 STANDARD                    
+Use Rays To Propagate To Next Surface  : Off
+Recompute Pilot Beam                   : Off
+Do Not Rescale Beam Size Using Ray Data: Off
+Use Angular Spectrum Propagator        : Off
+Use X-Axis Reference                   : Off
+Output Pilot Radius                    : Best Fit
+  19 STANDARD                    
+Use Rays To Propagate To Next Surface  : Off
+Recompute Pilot Beam                   : Off
+Do Not Rescale Beam Size Using Ray Data: Off
+Use Angular Spectrum Propagator        : Off
+Use X-Axis Reference                   : Off
+Output Pilot Radius                    : Best Fit
+  20 STANDARD                    
+Use Rays To Propagate To Next Surface  : Off
+Recompute Pilot Beam                   : Off
+Do Not Rescale Beam Size Using Ray Data: Off
+Use Angular Spectrum Propagator        : Off
+Use X-Axis Reference                   : Off
+Output Pilot Radius                    : Best Fit
+  21 STANDARD                    
+Use Rays To Propagate To Next Surface  : Off
+Recompute Pilot Beam                   : Off
+Do Not Rescale Beam Size Using Ray Data: Off
+Use Angular Spectrum Propagator        : Off
+Use X-Axis Reference                   : Off
+Output Pilot Radius                    : Best Fit
+  22 STANDARD                    
+Use Rays To Propagate To Next Surface  : Off
+Recompute Pilot Beam                   : Off
+Do Not Rescale Beam Size Using Ray Data: Off
+Use Angular Spectrum Propagator        : Off
+Use X-Axis Reference                   : Off
+Output Pilot Radius                    : Best Fit
+  23 STANDARD                    
+Use Rays To Propagate To Next Surface  : Off
+Recompute Pilot Beam                   : Off
+Do Not Rescale Beam Size Using Ray Data: Off
+Use Angular Spectrum Propagator        : Off
+Use X-Axis Reference                   : Off
+Output Pilot Radius                    : Best Fit
+  24 STANDARD                    
+Use Rays To Propagate To Next Surface  : Off
+Recompute Pilot Beam                   : Off
+Do Not Rescale Beam Size Using Ray Data: Off
+Use Angular Spectrum Propagator        : Off
+Use X-Axis Reference                   : Off
+Output Pilot Radius                    : Best Fit
+  25 STANDARD                    
+Use Rays To Propagate To Next Surface  : Off
+Recompute Pilot Beam                   : Off
+Do Not Rescale Beam Size Using Ray Data: Off
+Use Angular Spectrum Propagator        : Off
+Use X-Axis Reference                   : Off
+Output Pilot Radius                    : Best Fit
+  26 STANDARD                    
+Use Rays To Propagate To Next Surface  : Off
+Recompute Pilot Beam                   : Off
+Do Not Rescale Beam Size Using Ray Data: Off
+Use Angular Spectrum Propagator        : Off
+Use X-Axis Reference                   : Off
+Output Pilot Radius                    : Best Fit
+ STO STANDARD                    
+Use Rays To Propagate To Next Surface  : Off
+Recompute Pilot Beam                   : Off
+Do Not Rescale Beam Size Using Ray Data: Off
+Use Angular Spectrum Propagator        : Off
+Use X-Axis Reference                   : Off
+Output Pilot Radius                    : Best Fit
+ IMA STANDARD                    
+Use Rays To Propagate To Next Surface  : Off
+Recompute Pilot Beam                   : Off
+Do Not Rescale Beam Size Using Ray Data: Off
+Use Angular Spectrum Propagator        : Off
+Use X-Axis Reference                   : Off
+Output Pilot Radius                    : Best Fit
+ 
+FILES USED:
+
+Zemax File
+  objective_olympus_xlumplfln20xw.zmx
+Glass Catalogs
+  SCHOTT.AGF
+  OHARA.AGF
+Coating Data
+  COATING.DAT
+ABg Data
+  ABG_DATA.DAT

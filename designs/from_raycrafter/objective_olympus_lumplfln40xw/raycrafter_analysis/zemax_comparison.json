@@ -1,0 +1,692 @@
+{
+ "versions": {
+  "optiland": "0.6.3",
+  "raycrafter": "0.0.11.dev140+g3af3706a1",
+  "raycrafter_commit": "3af3706a1e6d77b860a95c9c1d87f8cfd076abed",
+  "zospy": "2.2.0",
+  "opticstudio": "24.1.3"
+ },
+ "raycrafter_branch": "dev (not the release on PyPI)",
+ "zemax_run": "2026-12-08",
+ "zemax_warnings": [
+  "as_exported/rms_spot_vs_field: Zemax says 'Computation aborted; invalid results!'",
+  "as_exported/rms_wavefront_vs_field: Zemax says 'Computation aborted; invalid results!'",
+  "as_exported/strehl_vs_field: Zemax says 'Computation aborted; invalid results!'"
+ ],
+ "zemax_failed_steps": [
+  "as_exported/rms_spot_vs_field (RMSField)",
+  "as_exported/rms_wavefront_vs_field (RMSField)",
+  "as_exported/strehl_vs_field (RMSField)"
+ ],
+ "zmx_sha256": "23226cc8e5f7700d316e16446c7205de24aa2865297635d3f47b9b941061f3d7",
+ "field_unit": "mm",
+ "afocal": true,
+ "prescription": {
+  "surfaces": [
+   {
+    "surface": 1,
+    "type": "Standard",
+    "is_stop": false,
+    "zemax_index": 1.5196882223862134,
+    "zemax_catalogue": "OHARA.AGF",
+    "zemax_radius_mm": -50.0,
+    "radius_mm": -50.0,
+    "thickness_mm": 1.7142,
+    "material": "S-BSL7",
+    "conic": 0.0,
+    "semi_diameter_mm": 3.0
+   },
+   {
+    "surface": 2,
+    "type": "Standard",
+    "is_stop": false,
+    "zemax_index": 1.7930779596817756,
+    "zemax_catalogue": "OHARA.AGF",
+    "zemax_radius_mm": -14.9837,
+    "radius_mm": -14.9837,
+    "thickness_mm": 2.9404,
+    "material": "S-YGH52",
+    "conic": 0.0,
+    "semi_diameter_mm": 3.9
+   },
+   {
+    "surface": 3,
+    "type": "Standard",
+    "is_stop": false,
+    "zemax_index": 1.0,
+    "zemax_catalogue": "AMTIR.AGF",
+    "zemax_radius_mm": -6.4578,
+    "radius_mm": -6.4578,
+    "thickness_mm": 0.20000000000000284,
+    "material": "",
+    "conic": 0.0,
+    "semi_diameter_mm": 4.75
+   },
+   {
+    "surface": 4,
+    "type": "Standard",
+    "is_stop": false,
+    "zemax_index": 1.4995459376784464,
+    "zemax_catalogue": "OHARA.AGF",
+    "zemax_radius_mm": -18.4075,
+    "radius_mm": -18.4075,
+    "thickness_mm": 2.2,
+    "material": "S-FPL51",
+    "conic": 0.0,
+    "semi_diameter_mm": 5.2
+   },
+   {
+    "surface": 5,
+    "type": "Standard",
+    "is_stop": false,
+    "zemax_index": 1.0,
+    "zemax_catalogue": "AMTIR.AGF",
+    "zemax_radius_mm": -9.0329,
+    "radius_mm": -9.0329,
+    "thickness_mm": 0.20000000000000284,
+    "material": "",
+    "conic": 0.0,
+    "semi_diameter_mm": 5.55
+   },
+   {
+    "surface": 6,
+    "type": "Standard",
+    "is_stop": false,
+    "zemax_index": 1.4406806502224123,
+    "zemax_catalogue": "OHARA.AGF",
+    "zemax_radius_mm": 10.9628,
+    "radius_mm": 10.9628,
+    "thickness_mm": 3.7,
+    "material": "S-FPL53",
+    "conic": 0.0,
+    "semi_diameter_mm": 5.95
+   },
+   {
+    "surface": 7,
+    "type": "Standard",
+    "is_stop": false,
+    "zemax_index": 1.7930779596817756,
+    "zemax_catalogue": "OHARA.AGF",
+    "zemax_radius_mm": -43.3236,
+    "radius_mm": -43.3236,
+    "thickness_mm": 1.0,
+    "material": "S-YGH52",
+    "conic": 0.0,
+    "semi_diameter_mm": 5.75
+   },
+   {
+    "surface": 8,
+    "type": "Standard",
+    "is_stop": false,
+    "zemax_index": 1.4995459376784464,
+    "zemax_catalogue": "OHARA.AGF",
+    "zemax_radius_mm": 12.838000000000001,
+    "radius_mm": 12.838000000000001,
+    "thickness_mm": 4.0,
+    "material": "S-FPL51",
+    "conic": 0.0,
+    "semi_diameter_mm": 5.65
+   },
+   {
+    "surface": 9,
+    "type": "Standard",
+    "is_stop": false,
+    "zemax_index": 1.0,
+    "zemax_catalogue": "AMTIR.AGF",
+    "zemax_radius_mm": -18.9597,
+    "radius_mm": -18.9597,
+    "thickness_mm": 0.20000000000000284,
+    "material": "",
+    "conic": 0.0,
+    "semi_diameter_mm": 5.75
+   },
+   {
+    "surface": 10,
+    "type": "Standard",
+    "is_stop": false,
+    "zemax_index": 1.6018584292916112,
+    "zemax_catalogue": "OHARA.AGF",
+    "zemax_radius_mm": 20.7312,
+    "radius_mm": 20.7312,
+    "thickness_mm": 0.9,
+    "material": "S-TIM8",
+    "conic": 0.0,
+    "semi_diameter_mm": 5.6
+   },
+   {
+    "surface": 11,
+    "type": "Standard",
+    "is_stop": false,
+    "zemax_index": 1.4406806502224123,
+    "zemax_catalogue": "OHARA.AGF",
+    "zemax_radius_mm": 9.769,
+    "radius_mm": 9.769,
+    "thickness_mm": 5.7,
+    "material": "S-FPL53",
+    "conic": 0.0,
+    "semi_diameter_mm": 5.35
+   },
+   {
+    "surface": 12,
+    "type": "Standard",
+    "is_stop": false,
+    "zemax_index": 1.7930779596817756,
+    "zemax_catalogue": "OHARA.AGF",
+    "zemax_radius_mm": -7.149,
+    "radius_mm": -7.149,
+    "thickness_mm": 1.0,
+    "material": "S-YGH52",
+    "conic": 0.0,
+    "semi_diameter_mm": 5.1
+   },
+   {
+    "surface": 13,
+    "type": "Standard",
+    "is_stop": false,
+    "zemax_index": 1.0,
+    "zemax_catalogue": "AMTIR.AGF",
+    "zemax_radius_mm": -23.0774,
+    "radius_mm": -23.0774,
+    "thickness_mm": 0.20000000000001705,
+    "material": "",
+    "conic": 0.0,
+    "semi_diameter_mm": 5.3
+   },
+   {
+    "surface": 14,
+    "type": "Standard",
+    "is_stop": false,
+    "zemax_index": 1.4995459376784464,
+    "zemax_catalogue": "OHARA.AGF",
+    "zemax_radius_mm": 6.6879,
+    "radius_mm": 6.6879,
+    "thickness_mm": 5.4198,
+    "material": "S-FPL51",
+    "conic": 0.0,
+    "semi_diameter_mm": 5.3
+   },
+   {
+    "surface": 15,
+    "type": "Standard",
+    "is_stop": false,
+    "zemax_index": 1.5337167220248318,
+    "zemax_catalogue": "OHARA.AGF",
+    "zemax_radius_mm": -10.8851,
+    "radius_mm": -10.8851,
+    "thickness_mm": 2.9732,
+    "material": "SSL2",
+    "conic": 0.0,
+    "semi_diameter_mm": 4.55
+   },
+   {
+    "surface": 16,
+    "type": "Standard",
+    "is_stop": false,
+    "zemax_index": 1.0,
+    "zemax_catalogue": "AMTIR.AGF",
+    "zemax_radius_mm": 5.9666,
+    "radius_mm": 5.9666,
+    "thickness_mm": 4.8171999999999855,
+    "material": "",
+    "conic": 0.0,
+    "semi_diameter_mm": 3.05
+   },
+   {
+    "surface": 17,
+    "type": "Standard",
+    "is_stop": false,
+    "zemax_index": 1.5069241646549556,
+    "zemax_catalogue": "OHARA.AGF",
+    "zemax_radius_mm": -3.241,
+    "radius_mm": -3.241,
+    "thickness_mm": 5.3712,
+    "material": "BSL21",
+    "conic": 0.0,
+    "semi_diameter_mm": 2.4
+   },
+   {
+    "surface": 18,
+    "type": "Standard",
+    "is_stop": false,
+    "zemax_index": 1.5874080142125144,
+    "zemax_catalogue": "OHARA.AGF",
+    "zemax_radius_mm": 77.5188,
+    "radius_mm": 77.5188,
+    "thickness_mm": 3.2885,
+    "material": "S-TIL25",
+    "conic": 0.0,
+    "semi_diameter_mm": 3.45
+   },
+   {
+    "surface": 19,
+    "type": "Standard",
+    "is_stop": false,
+    "zemax_index": 1.0,
+    "zemax_catalogue": "AMTIR.AGF",
+    "zemax_radius_mm": -9.0743,
+    "radius_mm": -9.0743,
+    "thickness_mm": 0.0,
+    "material": "",
+    "conic": 0.0,
+    "semi_diameter_mm": 3.8
+   },
+   {
+    "surface": 20,
+    "type": "Standard",
+    "is_stop": true,
+    "zemax_index": 1.0,
+    "zemax_catalogue": "AMTIR.AGF",
+    "zemax_radius_mm": null,
+    "radius_mm": null,
+    "thickness_mm": 10.0,
+    "material": "",
+    "conic": 0.0,
+    "semi_diameter_mm": 3.6
+   }
+  ],
+  "glasses_agree": true,
+  "curvature_worst_difference_per_mm": 0.0,
+  "thickness_worst_difference_mm": 0.0,
+  "conic_worst_difference": 0.0,
+  "semi_diameter_worst_difference_mm": 0.0
+ },
+ "glasses": [
+  {
+   "glass": "1.33,55.8 (object medium)",
+   "zemax": 1.335534036469249,
+   "raycrafter": 1.335534036469249
+  },
+  {
+   "glass": "S-BSL7",
+   "zemax": 1.5196882223862134,
+   "raycrafter": 1.5196882223862132
+  },
+  {
+   "glass": "S-YGH52",
+   "zemax": 1.7930779596817756,
+   "raycrafter": 1.7930779596817756
+  },
+  {
+   "glass": "S-FPL51",
+   "zemax": 1.4995459376784464,
+   "raycrafter": 1.4995459376784464
+  },
+  {
+   "glass": "S-FPL53",
+   "zemax": 1.4406806502224123,
+   "raycrafter": 1.4406806502224123
+  },
+  {
+   "glass": "S-YGH52",
+   "zemax": 1.7930779596817756,
+   "raycrafter": 1.7930779596817756
+  },
+  {
+   "glass": "S-FPL51",
+   "zemax": 1.4995459376784464,
+   "raycrafter": 1.4995459376784464
+  },
+  {
+   "glass": "S-TIM8",
+   "zemax": 1.6018584292916112,
+   "raycrafter": 1.6018584292916114
+  },
+  {
+   "glass": "S-FPL53",
+   "zemax": 1.4406806502224123,
+   "raycrafter": 1.4406806502224123
+  },
+  {
+   "glass": "S-YGH52",
+   "zemax": 1.7930779596817756,
+   "raycrafter": 1.7930779596817756
+  },
+  {
+   "glass": "S-FPL51",
+   "zemax": 1.4995459376784464,
+   "raycrafter": 1.4995459376784464
+  },
+  {
+   "glass": "SSL2",
+   "zemax": 1.5337167220248318,
+   "raycrafter": 1.5337167220248318
+  },
+  {
+   "glass": "BSL21",
+   "zemax": 1.5069241646549556,
+   "raycrafter": 1.5069241646549556
+  },
+  {
+   "glass": "S-TIL25",
+   "zemax": 1.5874080142125144,
+   "raycrafter": 1.5874080142125144
+  }
+ ],
+ "first_order": {
+  "effective_focal_length_mm": {
+   "zemax": 4.496879846098173,
+   "raycrafter": 4.496879846098177
+  }
+ },
+ "fields": [
+  {
+   "field": 0.0,
+   "rays_paired": true,
+   "rays_stopped": {
+    "points": 331,
+    "zemax": 0,
+    "raycrafter": 0,
+    "differ": 0,
+    "zemax_all_traced": 0
+   },
+   "chief_ray_mm": {
+    "zemax": 0.0,
+    "raycrafter": 0.0
+   },
+   "light_through": {
+    "zemax_rays_through": 331,
+    "zemax_rays_traced": 331,
+    "raycrafter_pattern_rays_through": 331,
+    "raycrafter_pattern_size": 331,
+    "raycrafter_pattern_refitted": false,
+    "zemax_share": {
+     "estimate": 1.0,
+     "low": 1.0,
+     "high": 1.0
+    },
+    "raycrafter_vignetting_share": 1.0
+   },
+   "rays_compared": 331,
+   "ray_position_worst_difference_mm": 7.198934402187268,
+   "ray_slope_worst_difference": 0.0001632470632752223,
+   "divergence_urad": {
+    "zemax": 47.79199036614675,
+    "raycrafter": 47.79198861131935
+   },
+   "strehl": {
+    "zemax": 0.918,
+    "raycrafter": 0.9162464969785419,
+    "raycrafter_equal_amplitude": 0.9162629418419228
+   },
+   "pupil_mapping_residual": 0.3769044102341139,
+   "pupil_density_spread": 545.9626193942828,
+   "mtf": {
+    "declined": "No MTF: the output is collimated"
+   },
+   "all_wavelengths_mtf": {
+    "declined": "No diffraction image: the image plane is far from any focus, or the output is collimated"
+   }
+  },
+  {
+   "field": 0.165,
+   "rays_paired": true,
+   "rays_stopped": {
+    "points": 331,
+    "zemax": 56,
+    "raycrafter": 56,
+    "differ": 58,
+    "zemax_all_traced": 56
+   },
+   "chief_ray_mm": {
+    "zemax": -0.3675421569565906,
+    "raycrafter": -0.36754215695287495
+   },
+   "light_through": {
+    "zemax_rays_through": 275,
+    "zemax_rays_traced": 331,
+    "raycrafter_pattern_rays_through": 275,
+    "raycrafter_pattern_size": 331,
+    "raycrafter_pattern_refitted": false,
+    "zemax_share": {
+     "estimate": 0.862875,
+     "low": 0.8195416666666666,
+     "high": 0.907875
+    },
+    "raycrafter_vignetting_share": 0.8666666666666667
+   },
+   "rays_compared": 246,
+   "ray_position_worst_difference_mm": 7.2025273211823055,
+   "ray_slope_worst_difference": 0.00025276696063673484,
+   "divergence_urad": {
+    "zemax": 1076.9034476771187,
+    "raycrafter": 77.37393608568443
+   },
+   "divergence_urad_through": {
+    "zemax": 68.27351372735518,
+    "raycrafter": 68.27346443010438
+   },
+   "strehl": {
+    "zemax": 0.749,
+    "raycrafter": 0.753957478014186,
+    "raycrafter_equal_amplitude": 0.7540124053547385
+   },
+   "pupil_mapping_residual": 1.7592747417034,
+   "pupil_density_spread": 463.04002741655404,
+   "mtf": {
+    "declined": "No MTF: the output is collimated"
+   },
+   "all_wavelengths_mtf": {
+    "declined": "No diffraction image: the image plane is far from any focus, or the output is collimated"
+   }
+  },
+  {
+   "field": 0.33,
+   "rays_paired": true,
+   "rays_stopped": {
+    "points": 331,
+    "zemax": 113,
+    "raycrafter": 113,
+    "differ": 44,
+    "zemax_all_traced": 113
+   },
+   "chief_ray_mm": {
+    "zemax": -0.7383414993476013,
+    "raycrafter": -0.7383414990416148
+   },
+   "light_through": {
+    "zemax_rays_through": 218,
+    "zemax_rays_traced": 331,
+    "raycrafter_pattern_rays_through": 218,
+    "raycrafter_pattern_size": 331,
+    "raycrafter_pattern_refitted": false,
+    "zemax_share": {
+     "estimate": 0.6797083333333332,
+     "low": 0.6413749999999999,
+     "high": 0.7197083333333333
+    },
+    "raycrafter_vignetting_share": 0.6833333333333333
+   },
+   "rays_compared": 196,
+   "ray_position_worst_difference_mm": 5.743221267701322,
+   "ray_slope_worst_difference": 0.00046968325352595623,
+   "divergence_urad": {
+    "zemax": 0.0,
+    "raycrafter": 196.77614282730835
+   },
+   "divergence_urad_through": {
+    "zemax": 193.86154608122402,
+    "raycrafter": 193.86153908007014
+   },
+   "strehl": {
+    "zemax": 0.145,
+    "raycrafter": 0.14274070075147502,
+    "raycrafter_equal_amplitude": 0.14279796197852532
+   },
+   "pupil_mapping_residual": 1.0940131832821367,
+   "pupil_density_spread": 688.363782040545,
+   "mtf": {
+    "declined": "No MTF: the output is collimated"
+   },
+   "all_wavelengths_mtf": {
+    "declined": "No diffraction image: the image plane is far from any focus, or the output is collimated"
+   }
+  }
+ ],
+ "distortion": {
+  "grid_largest_percent": {
+   "zemax": 0.5653,
+   "raycrafter": 0.5652774708847199
+  },
+  "height_worst_difference_percent": 5.805358860300203e-09
+ },
+ "footprints": [
+  {
+   "surface": 1,
+   "label": "front face (the lens in the water)",
+   "raycrafter_target": {
+    "element": 0,
+    "surface": 0
+   },
+   "raycrafter": {
+    "label": "OLYMPUS-LUMPLFLN40XW-JPH08292374-EX1 (front)",
+    "x_min_mm": -3.828551793609923,
+    "x_max_mm": 3.8285517936095332,
+    "y_min_mm": -6.43702745220399,
+    "y_max_mm": 3.792824494838837,
+    "max_radius_mm": 6.503139568181651,
+    "aperture_diameter_mm": 6.0,
+    "fraction_inside": 0.878,
+    "fields": [
+     0,
+     1,
+     2
+    ]
+   },
+   "zemax": {
+    "x_min_mm": -2.471028,
+    "x_max_mm": 2.471028,
+    "y_min_mm": -2.423868,
+    "y_max_mm": 2.910787,
+    "max_radius_mm": 2.920077,
+    "surface": 1
+   },
+   "zemax_source": "the Footprint Diagram's printed numbers",
+   "zemax_printed": {
+    "x_min_mm": -2.471028,
+    "x_max_mm": 2.471028,
+    "y_min_mm": -2.423868,
+    "y_max_mm": 2.910787,
+    "max_radius_mm": 2.920077,
+    "surface": 1
+   },
+   "raycrafter_compared": {
+    "x_min_mm": -3.828551793609923,
+    "x_max_mm": 3.8285517936095332,
+    "y_min_mm": -6.43702745220399,
+    "y_max_mm": 3.792824494838837,
+    "max_radius_mm": 6.503139568181651
+   },
+   "differences_mm": {
+    "x_min_mm": -1.3575237936099231,
+    "x_max_mm": 1.3575237936095332,
+    "y_min_mm": -4.01315945220399,
+    "y_max_mm": 0.882037494838837,
+    "max_radius_mm": 3.583062568181651
+   },
+   "rim_rays": {
+    "rays_paired": 242,
+    "rim_rays_reaching": [
+     {
+      "field": 1,
+      "raycrafter": 121,
+      "zemax": 121
+     },
+     {
+      "field": 2,
+      "raycrafter": 121,
+      "zemax": 121
+     },
+     {
+      "field": 3,
+      "raycrafter": 84,
+      "zemax": 76
+     }
+    ],
+    "worst_difference_mm": 4.998015623316335
+   }
+  },
+  {
+   "surface": 19,
+   "label": "rear lens face",
+   "raycrafter_target": {
+    "element": 0,
+    "surface": 18
+   },
+   "raycrafter": {
+    "label": "OLYMPUS-LUMPLFLN40XW-JPH08292374-EX1 (surface 19)",
+    "x_min_mm": -3.6000393041471894,
+    "x_max_mm": 3.6000393041471894,
+    "y_min_mm": -3.6000393041471894,
+    "y_max_mm": 3.6000393041471894,
+    "max_radius_mm": 3.600039304147303,
+    "aperture_diameter_mm": 7.6,
+    "fraction_inside": 0.8533333333333334,
+    "fields": [
+     0,
+     1,
+     2
+    ]
+   },
+   "zemax": {
+    "x_min_mm": -3.600039663859829,
+    "x_max_mm": 3.6000396640803904,
+    "y_min_mm": -3.600039663859829,
+    "y_max_mm": 3.6000396640803904,
+    "max_radius_mm": 3.600039701190416
+   },
+   "zemax_source": "its rim rays traced to the surface, the ones that reach it (some rim rays are stopped before it, and Zemax's printed numbers do not say whether they count those)",
+   "zemax_printed": {
+    "x_min_mm": -3.60004,
+    "x_max_mm": 3.60004,
+    "y_min_mm": -3.60004,
+    "y_max_mm": 3.60004,
+    "max_radius_mm": 3.600464,
+    "surface": 19
+   },
+   "raycrafter_compared": {
+    "x_min_mm": -3.6000393041471894,
+    "x_max_mm": 3.6000393041471894,
+    "y_min_mm": -3.6000393041471894,
+    "y_max_mm": 3.6000393041471894,
+    "max_radius_mm": 3.600039304147303
+   },
+   "differences_mm": {
+    "x_min_mm": 3.5971263967482514e-07,
+    "x_max_mm": -3.5993320102178927e-07,
+    "y_min_mm": 3.5971263967482514e-07,
+    "y_max_mm": -3.5993320102178927e-07,
+    "max_radius_mm": -3.970431130539964e-07
+   },
+   "rim_rays": {
+    "rays_paired": 121,
+    "rim_rays_reaching": [
+     {
+      "field": 1,
+      "raycrafter": 121,
+      "zemax": 121
+     },
+     {
+      "field": 2,
+      "raycrafter": 62,
+      "zemax": 62
+     },
+     {
+      "field": 3,
+      "raycrafter": 53,
+      "zemax": 53
+     }
+    ],
+    "worst_difference_mm": 7.2000790053376305
+   }
+  }
+ ],
+ "figs": {
+  "layout": "figs/layout.png",
+  "spots": "figs/spots.png",
+  "ray_differences": "figs/ray_differences.png",
+  "stopped_rays": "figs/stopped_rays.png",
+  "footprint_surface_1": "figs/footprint_surface_1.png",
+  "footprint_surface_19": "figs/footprint_surface_19.png",
+  "height_distortion": "figs/height_distortion.png"
+ }
+}

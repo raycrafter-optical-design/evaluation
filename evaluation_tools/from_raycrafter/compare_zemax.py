@@ -62,8 +62,10 @@ from evaluation_tools.from_raycrafter.overlays import (
     widen_to_include,
 )
 from evaluation_tools.from_raycrafter.spot_convergence import (
+    divergence_at_pupil_points,
     fine_rms_spot,
     ray_fan_at_pupil_points,
+    rms_angle_urad,
     rms_spot_at_offsets,
     rms_spot_at_pupil_points,
 )
@@ -223,21 +225,30 @@ def project_surfaces(project: dict) -> list[dict[str, Any]]:
         materials = [each["material_after"] for each in own[:-1]]
         radii = [each["radius_mm"] for each in own]
         conics = [each.get("conic", 0.0) for each in own]
+        # A part with a size for each face (a catalogue objective's surfaces, raycrafter #318)
+        # is exported with those sizes; a face without one has the part's clear diameter.
+        semi_diameters = [
+            diameter / 2 if each.get("semi_aperture_mm") is None else each["semi_aperture_mm"]
+            for each in own
+        ]
         if element.get("flipped"):
             radii = [None if radius is None else -radius for radius in reversed(radii)]
             conics, thicknesses, materials = conics[::-1], thicknesses[::-1], materials[::-1]
+            semi_diameters = semi_diameters[::-1]
         back = element["front_z_mm"] + sum(thicknesses)
         thicknesses.append(next_z - back)
         # The medium behind the element (water, a model glass), air unless the design says.
         materials.append(element.get("medium_after") or "air")
-        for radius, thickness, material, conic in zip(radii, thicknesses, materials, conics):
+        for radius, thickness, material, conic, semi_diameter in zip(
+            radii, thicknesses, materials, conics, semi_diameters
+        ):
             rows.append(
                 {
                     "radius_mm": radius,
                     "thickness_mm": thickness,
                     "material": "" if material.lower() == "air" else material,
                     "conic": conic,
-                    "semi_diameter_mm": diameter / 2,
+                    "semi_diameter_mm": semi_diameter,
                 }
             )
     return rows
@@ -791,6 +802,20 @@ class Comparison:
                 "zemax": 1000 * number["rms_spot_centroid_afocal_units"],
                 "raycrafter": self.bench.collimation(index).divergence_urad,
             }
+            if not through(traced).all():
+                # Zemax's operand counts the rays that apertures stop (evaluation #72), and gives
+                # 0 where one of them cannot be traced: its own rays that get through instead,
+                # and RayCrafter's launched at the same pupil points, summed the same way.
+                weight = hexapolar_weights(traced["px"], traced["py"])
+                kept = through(traced)
+                result["divergence_urad_through"] = {
+                    "zemax": rms_angle_urad(
+                        directions_before_image(traced, self.system)[kept], weight[kept]
+                    ),
+                    "raycrafter": divergence_at_pupil_points(
+                        self.bench, index, traced["px"], traced["py"], weight
+                    ),
+                }
         else:
             kept = through(traced)
             result["rms_spot_mm"] = {

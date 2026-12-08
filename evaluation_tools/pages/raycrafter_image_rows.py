@@ -79,15 +79,7 @@ def spot_rows(results: dict) -> list[dict]:
     """RMS spot (or divergence), ray fans and through focus."""
     fields = results["fields"]
     if results["afocal"]:
-        return [
-            row(
-                "Divergence of the leaving light, every field",
-                relative_percent([entry["divergence_urad"] for entry in fields]),
-                tolerances.RMS_SPOT,
-                "RayCrafter: RMS angle to the mean direction. Zemax: its RMS spot radius, which is "
-                "an angle when the image space is afocal",
-            )
-        ]
+        return divergence_rows(fields)
     clear = [entry for entry in fields if not stops_rays(entry)]
     stopped = [entry for entry in fields if stops_rays(entry)]
     which = "fields with no ray stopped" if stopped else "every field"
@@ -140,6 +132,46 @@ def spot_rows(results: dict) -> list[dict]:
                 scan["raycrafter"],
                 scan["zemax"],
                 "From the axis to the largest field, 21 angles",
+            )
+        )
+    return rows
+
+
+def divergence_rows(fields: list[dict]) -> list[dict]:
+    """Divergence of collimated light: against Zemax's operand where no ray is stopped, and
+    against Zemax's own rays that get through where some are (its operand counts those too)."""
+    stopped = [entry for entry in fields if "divergence_urad_through" in entry]
+    clear = [entry for entry in fields if "divergence_urad_through" not in entry]
+    rows = []
+    if clear:
+        which = "fields with no ray stopped" if stopped else "every field"
+        rows.append(
+            row(
+                f"Divergence of the leaving light, {which}",
+                relative_percent([entry["divergence_urad"] for entry in clear]),
+                tolerances.RMS_SPOT,
+                "RayCrafter: RMS angle to the mean direction. Zemax: its RMS spot radius, which "
+                "is an angle when the image space is afocal",
+            )
+        )
+    if stopped:
+        pairs = [entry["divergence_urad_through"] for entry in stopped]
+        listed = "; ".join(
+            f"field {entry['field']:g}: Zemax's rays {pair['zemax']:.4g}, RayCrafter "
+            f"{pair['raycrafter']:.4g} (its own {entry['divergence_urad']['raycrafter']:.4g}), "
+            f"Zemax's operand {entry['divergence_urad']['zemax']:.4g}"
+            for entry, pair in zip(stopped, pairs)
+            if pair["raycrafter"] is not None
+        )
+        scored = [pair for pair in pairs if pair["raycrafter"] is not None]
+        rows.append(
+            row(
+                "Divergence of the leaving light, fields with rays stopped, against Zemax's own rays",
+                relative_percent(scored) if scored else float("nan"),
+                tolerances.CUT_BEAM_SIZE,
+                "Zemax's RMS operand counts the stopped rays too (0 where one cannot be traced), so "
+                "its rays that get through are summed, and RayCrafter's at the same pupil points"
+                f"{DETAIL_MARK}In urad, " + listed,
             )
         )
     return rows
