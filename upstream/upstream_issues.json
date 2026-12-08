@@ -145,6 +145,11 @@
   ],
   "24": [
    [
+    "#1298",
+    "https://github.com/optiland/optiland/issues/1298",
+    "ours"
+   ],
+   [
     "PR #1217 (GridDistortion only)",
     "https://github.com/optiland/optiland/pull/1217",
     "fixes GridDistortion only"

@@ -115,8 +115,8 @@
    "importance": "medium"
   },
   "24": {
-   "status": "unfiled",
-   "note": "Not reported; issue text and PR branch ready. PR #1217 fixed only the related GridDistortion fault.",
+   "status": "filed",
+   "note": "#1298 (ours) filed 2026-12-08. PR #1217 fixed only the related GridDistortion fault.",
    "found": "2026-12-01",
    "complexity": "low",
    "importance": "high"
