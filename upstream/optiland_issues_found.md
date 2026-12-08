@@ -650,7 +650,7 @@ On main this raises `ValueError: Surface 1: glass SF5 is not in the GCAT catalog
 
 **Tracked in:** [#44](https://github.com/raycrafter-optical-design/evaluation/issues/44)
 
-**Upstream:** [#1293](https://github.com/optiland/optiland/issues/1293) (ours), filed 2026-12-08 after a search found no existing report. The fix is on branch `fix/distortion-object-height` of our fork, PR to be sent.
+**Upstream:** [#1293](https://github.com/optiland/optiland/issues/1293) (ours), and [PR #1295](https://github.com/optiland/optiland/pull/1295) (open), filed 2026-12-08 after a search found no existing report.
 
 **Symptom:** with object-height fields, `GridDistortion` and `Distortion` default to `f-tan`, which computes `tan(H * radians(max_field))`. `max_field` is a length in mm there, so the ideal grid is bent: a perfect (paraxial) lens with an object height of 20 mm reports 2.04 % `f-tan` distortion, and `f-theta` reports 0. On two achromats imaging a point object (object heights 0 and 5 mm) `f-tan` gives 0.278 % and `f-theta` 0.151 %. OpticStudio 2024 R1.03 gives -0.1508 % at the corner of its grid, with a predicted image position of 1.85510 mm (near-axis magnification times the object height), so `f-theta` is right.
 
