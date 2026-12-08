@@ -170,7 +170,9 @@ def divergence_rows(fields: list[dict]) -> list[dict]:
                 relative_percent(scored) if scored else float("nan"),
                 tolerances.CUT_BEAM_SIZE,
                 "Zemax's RMS operand counts the stopped rays too (0 where one cannot be traced), so "
-                "its rays that get through are summed, and RayCrafter's at the same pupil points"
+                "its rays that get through are summed, and RayCrafter's at the same pupil points "
+                "(or their mirror image where the programs label the pupil the other way round: "
+                "the weights are the same there)"
                 f"{DETAIL_MARK}In urad, " + listed,
             )
         )

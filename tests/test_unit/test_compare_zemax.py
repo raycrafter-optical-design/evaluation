@@ -450,3 +450,21 @@ def test_a_vignetting_failure_is_recorded_as_declined_not_raised():
         share = compare_zemax.light_share(Bench(), 0, traced)
     assert "raycrafter_vignetting_share" not in share
     assert "AssertionError" in share["raycrafter_vignetting_declined"]
+
+
+def test_divergence_rows_split_clear_and_stopped_fields() -> None:
+    from evaluation_tools.pages.raycrafter_image_rows import divergence_rows
+
+    clear = {"field": 0.0, "divergence_urad": {"zemax": 50.0, "raycrafter": 50.0}}
+    stopped = {
+        "field": 0.33,
+        "divergence_urad": {"zemax": 1077.0, "raycrafter": 70.0},
+        "divergence_urad_through": {"zemax": 68.3, "raycrafter": 68.3},
+    }
+    rows = divergence_rows([clear, stopped])
+    assert len(rows) == 2
+    assert "fields with no ray stopped" in rows[0]["label"]
+    assert "against Zemax's own rays" in rows[1]["label"]
+    # The stopped field is judged on the rays that get through, not on Zemax's operand.
+    assert "1077" not in str(rows[1].get("difference", ""))
+    assert divergence_rows([clear])[0]["label"].endswith("every field")
