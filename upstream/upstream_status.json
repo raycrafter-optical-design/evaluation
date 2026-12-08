@@ -116,7 +116,7 @@
   },
   "24": {
    "status": "filed",
-   "note": "#1298 (ours) filed 2026-12-08. PR #1217 fixed only the related GridDistortion fault.",
+   "note": "#1298 and PR #1299 (ours) filed 2026-12-08; awaiting review. PR #1217 fixed only the related GridDistortion fault.",
    "found": "2026-12-01",
    "complexity": "low",
    "importance": "high"
