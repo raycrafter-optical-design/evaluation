@@ -516,6 +516,9 @@ def test_the_designs_footprint_settings_name_real_raycrafter_surfaces():
         "4f_scan_system",
         "fold_twinkle_tube_lens",
         "keplerian_telescope_no_eye",
+        "objective_olympus_xlumplfln20xw",
+        "objective_nikon_cfi75_lwd16xw",
+        "objective_olympus_lumplfln40xw",
     }
     for entries in chosen.values():
         assert all({"surface", "label", "raycrafter"} <= set(entry) for entry in entries)
@@ -524,7 +527,8 @@ def test_the_designs_footprint_settings_name_real_raycrafter_surfaces():
 def test_each_chosen_surface_is_the_one_zemax_already_measured_at_its_own_rays():
     """The Zemax surface number and RayCrafter's element and face are the same surface: at every
     field none of whose rays is stopped before it, RayCrafter's ray limits equal those of
-    Zemax's hexapolar rays on that surface (``surfaces.csv`` of the existing run, 0.1 um)."""
+    Zemax's hexapolar rays on that surface (``surfaces.csv`` of the existing run, 0.1 um). A
+    design not yet run in Zemax is checked only for RayCrafter taking the surface."""
     import csv
     import warnings
 
@@ -546,6 +550,8 @@ def test_each_chosen_surface_is_the_one_zemax_already_measured_at_its_own_rays()
             _, result = raycrafter_footprint(bench, entry)
             assert result is not None, f"{design.name}: RayCrafter declines {entry}"
             path = design / "Zemax_reference_output" / "as_exported" / "surfaces.csv"
+            if not path.exists():
+                continue  # no Zemax run yet: only that RayCrafter takes the surface is checked
             rows = list(csv.DictReader(path.open(encoding="utf-8")))
             for footprint in result.footprints:
                 row = next(

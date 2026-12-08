@@ -1,0 +1,16 @@
+{
+ "name": "objective_olympus_lumplfln40xw",
+ "group": "immersion",
+ "title": "Olympus LUMPLFLN40XW (JP H08-292374, example 1) at infinity, object in water",
+ "summary": "RayCrafter's Other catalogue part OLYMPUS-LUMPLFLN40XW-JPH08292374-EX1 (Olympus 40x 0.8W Ex1), placed as it comes, with the object 3.3 mm in front in the patent's water (n_d 1.33304, V_d 55.79), object heights 0.0, 0.165, 0.33 mm at 520 nm. The fields fill its 7.2 mm back aperture (the stop) and every point leaves collimated.",
+ "tests": "A water-immersion objective from RayCrafter's Other catalogue, object in the patent's water, imaged at infinity: the export of a long catalogue design with an object medium, clear apertures and a back-aperture stop, against Zemax's standard reference set.",
+ "raycrafter_issues": [
+  318
+ ],
+ "raycrafter_project": "objective_olympus_lumplfln40xw.raycrafter",
+ "zmx": "objective_olympus_lumplfln40xw.zmx",
+ "wavelengths_um": [
+  0.52
+ ],
+ "lede": "Awaiting a Zemax run. A patent water-immersion objective from RayCrafter's Other catalogue, object in water, imaged at infinity, for the tissue-phantom work."
+}

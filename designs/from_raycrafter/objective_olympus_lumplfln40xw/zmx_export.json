@@ -1,0 +1,11 @@
+{
+ "raycrafter": "objective_olympus_lumplfln40xw.raycrafter",
+ "raycrafter_sha256": "5f0c65c7acd75cd0a3db2b928678d27a81bea4e6319e0213a1dc4d81c18d4a5b",
+ "zmx": "objective_olympus_lumplfln40xw.zmx",
+ "zmx_sha256": "23226cc8e5f7700d316e16446c7205de24aa2865297635d3f47b9b941061f3d7",
+ "versions": {
+  "optiland": "0.6.3",
+  "raycrafter": "0.0.11.dev140+g3af3706a1",
+  "raycrafter_commit": "3af3706a1e6d77b860a95c9c1d87f8cfd076abed"
+ }
+}
