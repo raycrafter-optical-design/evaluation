@@ -1,0 +1,186 @@
+diff --git a/optiland/analysis/distortion_strategies/model.py b/optiland/analysis/distortion_strategies/model.py
+index 4ec53546..0496bd30 100644
+--- a/optiland/analysis/distortion_strategies/model.py
++++ b/optiland/analysis/distortion_strategies/model.py
+@@ -29,6 +29,7 @@ from dataclasses import dataclass
+ from typing import TYPE_CHECKING
+ 
+ import optiland.backend as be
++from optiland.fields.field_types import ObjectHeightField, ParaxialImageHeightField
+ 
+ from .reference_point import (
+     CentroidReferencePoint,
+@@ -37,10 +38,48 @@ from .reference_point import (
+ )
+ 
+ if TYPE_CHECKING:
++    from collections.abc import Callable
++
+     from optiland._types import BEArray
+     from optiland.optic import Optic
+ 
+ 
++def _field_projection(optic: Optic, projection: str) -> Callable[[BEArray], BEArray]:
++    """Map a normalized field coordinate to the variable the ideal is linear in.
++
++    Only angle fields are given in degrees. Object heights and paraxial image
++    heights are lengths, proportional to the object height or, for an object at
++    infinity, to the tangent of the field angle. Their reference is therefore
++    linear in the field coordinate, except for ``"f-theta"`` with the object at
++    infinity, which is linear in the angle itself.
++
++    Args:
++        optic: The optical system.
++        projection: ``"f-tan"`` or ``"f-theta"``.
++
++    Returns:
++        The projection. Its overall scale is left to the model's fit.
++    """
++    definition = optic.fields.field_definition
++    max_field = optic.fields.max_field
++
++    if isinstance(definition, ObjectHeightField):
++        return lambda H: H
++
++    if isinstance(definition, ParaxialImageHeightField):
++        if projection == "f-tan" or not optic.object_surface.is_infinite:
++            return lambda H: H
++        y_img_unit, _ = definition._trace_unit_chief_ray(optic, plane="image")
++        _, u_obj_unit = definition._trace_unit_chief_ray(optic, plane="object")
++        max_slope = u_obj_unit * max_field / y_img_unit
++        return lambda H: be.arctan(H * max_slope)
++
++    max_angle = be.radians(max_field)
++    if projection == "f-tan":
++        return lambda H: be.tan(H * max_angle)
++    return lambda H: H * max_angle
++
++
+ @dataclass
+ class DistortionResult:
+     """Container for the outcome of a distortion evaluation.
+@@ -112,7 +151,9 @@ class RotationalDistortionModel(DistortionModel):
+     Args:
+         reference_point: Strategy used to locate image reference points. Defaults
+             to :class:`ChiefRayReferencePoint`.
+-        distortion_type: Either ``"f-tan"`` or ``"f-theta"``.
++        distortion_type: Either ``"f-tan"`` or ``"f-theta"``. For fields given
++            as heights the two differ only for paraxial image heights with the
++            object at infinity.
+ 
+     Raises:
+         ValueError: If ``distortion_type`` is not ``"f-tan"`` or ``"f-theta"``.
+@@ -132,18 +173,11 @@ class RotationalDistortionModel(DistortionModel):
+         self._origin: tuple[BEArray, BEArray] | None = None
+         self._scale: BEArray | None = None
+         self._x_parity: BEArray | None = None
+-        self._max_field_rad: BEArray | None = None
+-
+-    def _project(self, H: BEArray) -> BEArray:
+-        """Project a normalized field coordinate to its reference variable."""
+-        angle = H * self._max_field_rad
+-        if self.distortion_type == "f-tan":
+-            return be.tan(angle)
+-        return angle
++        self._project: Callable[[BEArray], BEArray] | None = None
+ 
+     def fit(self, optic: Optic, wavelength: float) -> None:
+         """Fix the origin (field-center intercept) and the scalar plate scale."""
+-        self._max_field_rad = be.radians(optic.fields.max_field)
++        self._project = _field_projection(optic, self.distortion_type)
+ 
+         x_c, y_c = self.reference_point.locate(optic, 0.0, 0.0, wavelength)
+         x_c, y_c = x_c[0], y_c[0]
+@@ -155,10 +189,7 @@ class RotationalDistortionModel(DistortionModel):
+             be.array([self._NEAR_AXIS, 0.0]),
+             wavelength,
+         )
+-        if self.distortion_type == "f-tan":
+-            denom = be.tan(self._NEAR_AXIS * self._max_field_rad)
+-        else:
+-            denom = self._NEAR_AXIS * self._max_field_rad
++        denom = self._project(self._NEAR_AXIS)
+ 
+         self._scale = (y_ref[0] - y_c) / denom
+         # An odd number of reflections can mirror the image in the image
+@@ -232,18 +263,11 @@ class AffineDistortionModel(DistortionModel):
+         self._A: BEArray | None = None
+         self._b: tuple[BEArray, BEArray] | None = None
+         self._reference_radius: BEArray | None = None
+-        self._max_field_rad: BEArray | None = None
+-
+-    def _project(self, H: BEArray) -> BEArray:
+-        """Project a normalized field coordinate to its reference variable."""
+-        angle = H * self._max_field_rad
+-        if self.field_projection == "f-tan":
+-            return be.tan(angle)
+-        return angle
++        self._project: Callable[[BEArray], BEArray] | None = None
+ 
+     def fit(self, optic: Optic, wavelength: float) -> None:
+         """Fit the affine reference map by least squares over a field grid."""
+-        self._max_field_rad = be.radians(optic.fields.max_field)
++        self._project = _field_projection(optic, self.field_projection)
+ 
+         axis = be.linspace(-1.0, 1.0, self.fit_grid_size)
+         Hx_grid, Hy_grid = be.meshgrid(axis, axis)
+diff --git a/tests/analysis/test_distortion_strategies.py b/tests/analysis/test_distortion_strategies.py
+index 5c8b70d6..29e0623e 100644
+--- a/tests/analysis/test_distortion_strategies.py
++++ b/tests/analysis/test_distortion_strategies.py
+@@ -282,3 +282,55 @@ class _NaNModel(RotationalDistortionModel):
+ def test_grid_distortion_raises_when_undefined(set_test_backend, cooke_triplet):
+     with pytest.raises(ValueError, match="no field point gives a finite"):
+         analysis.GridDistortion(cooke_triplet, method=_NaNModel())
++
++
++def _ideal_lens(field_type: str, object_distance: float = 100.0) -> Optic:
++    """A paraxial lens (f = 50 mm), which has no distortion."""
++    op = Optic()
++    op.surfaces.add(index=0, thickness=object_distance)
++    image_distance = 50.0 if be.isinf(object_distance) else 100.0
++    op.surfaces.add(
++        index=1,
++        surface_type="paraxial",
++        f=50.0,
++        thickness=image_distance,
++        is_stop=True,
++    )
++    op.surfaces.add(index=2)
++    op.set_aperture("EPD", 4.0)
++    op.fields.set_type(field_type)
++    for y in (0.0, 20.0):
++        op.fields.add(y=y)
++    op.wavelengths.add(0.55, is_primary=True)
++    return op
++
++
++@pytest.mark.parametrize("method", ["paraxial", "nonparaxial"])
++@pytest.mark.parametrize(
++    "field_type, object_distance",
++    [
++        ("object_height", 100.0),
++        ("paraxial_image_height", 100.0),
++        ("paraxial_image_height", np.inf),
++    ],
++)
++def test_f_tan_is_linear_for_height_fields(
++    set_test_backend, field_type, object_distance, method
++):
++    # Treating the 20 mm field as 20 degrees gave about 2 % distortion.
++    op = _ideal_lens(field_type, object_distance)
++    grid = analysis.GridDistortion(op, num_points=5, method=method)
++    assert float(be.to_numpy(grid.data["max_distortion"])) < 1e-4
++    if method == "paraxial":
++        line = analysis.Distortion(op, num_points=5)
++        # The first point sits at Hy = 1e-10, where the ratio is all round-off.
++        assert_allclose(be.to_numpy(line.data[0])[1:], 0.0, atol=1e-4)
++
++
++def test_f_theta_uses_the_angle_for_paraxial_image_height(set_test_backend):
++    # A perfect lens maps tan(angle) linearly, so against an ideal linear in
++    # the angle it shows tan(a) / a - 1. Here tan(a) = 20 mm / 50 mm.
++    op = _ideal_lens("paraxial_image_height", np.inf)
++    line = analysis.Distortion(op, num_points=5, distortion_type="f-theta")
++    expected = 100 * (0.4 / np.arctan(0.4) - 1)
++    assert_allclose(be.to_numpy(line.data[0])[-1], expected, rtol=1e-4)

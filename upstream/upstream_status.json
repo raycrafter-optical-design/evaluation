@@ -137,14 +137,14 @@
   },
   "27": {
    "status": "unfiled",
-   "note": "Draft ready; checked on 0.6.3 and main (2026-12-01).",
+   "note": "Issue text and PR ready; checked on 0.6.3 and main (2026-12-08).",
    "found": "2026-12-02",
    "complexity": "low",
    "importance": "high"
   },
   "28": {
-   "status": "filed",
-   "note": "#1285 and PR #1286 (ours) filed 2026-12-07; awaiting review."
+   "status": "merged",
+   "note": "Our report #1285; fixed by our PR #1286 on main (2026-12-08), unreleased."
   },
   "29": {
    "status": "unfiled",
@@ -221,8 +221,8 @@
    "importance": "low"
   },
   "40": {
-   "status": "filed",
-   "note": "#1283 and PR #1284 (ours) filed 2026-12-07; awaiting review."
+   "status": "merged",
+   "note": "Our report #1283; fixed by our PR #1284 on main (2026-12-08), unreleased."
   },
   "41": {
    "status": "unfiled",
@@ -257,8 +257,8 @@
    "importance": "medium"
   },
   "46": {
-   "status": "filed",
-   "note": "Issue #1278 and PR #1279 filed 2026-12-06.",
+   "status": "merged",
+   "note": "Our report #1278; fixed by our PR #1279 on main (2026-12-08), unreleased.",
    "found": "2026-12-05",
    "complexity": "low",
    "importance": "high"

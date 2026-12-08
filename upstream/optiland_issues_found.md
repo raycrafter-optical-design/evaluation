@@ -650,15 +650,17 @@ On main this raises `ValueError: Surface 1: glass SF5 is not in the GCAT catalog
 
 **Tracked in:** [#44](https://github.com/raycrafter-optical-design/evaluation/issues/44)
 
-**Upstream:** not filed (checked 2026-12-01 on Optiland 0.6.3 and `main` cd0a7569).
+**Upstream:** not filed (searched 2026-12-08: no existing issue or PR; Optiland `main` 6fcbc8eb has the fault).
 
 **Symptom:** with object-height fields, `GridDistortion` and `Distortion` default to `f-tan`, which computes `tan(H * radians(max_field))`. `max_field` is a length in mm there, so the ideal grid is bent: a perfect (paraxial) lens with an object height of 20 mm reports 2.04 % `f-tan` distortion, and `f-theta` reports 0. On two achromats imaging a point object (object heights 0 and 5 mm) `f-tan` gives 0.278 % and `f-theta` 0.151 %. OpticStudio 2024 R1.03 gives -0.1508 % at the corner of its grid, with a predicted image position of 1.85510 mm (near-axis magnification times the object height), so `f-theta` is right.
 
-**Cause:** `optiland/analysis/distortion_strategies/model.py`, `RotationalDistortionModel._project` and `fit` (and `AffineDistortionModel._project`). Unchanged on `main`. Treating object heights as lengths (linear) in both reproduces Zemax: 0.1508 % on the achromats and 0 for the ideal lens at every height.
+**Cause:** `optiland/analysis/distortion_strategies/model.py`: `RotationalDistortionModel` and `AffineDistortionModel` take `radians(max_field)` whatever the field type. Unchanged on `main`.
 
-The reproductions, the Zemax numbers and a draft report are in issue #44.
+**Fix:** angle fields as before; heights are linear, except `f-theta` of a paraxial image height with the object at infinity, which is linear in the angle. [`patches/distortion_height_fields.master.patch`](patches/distortion_height_fields.master.patch) (with tests) and [`.0.6.3.patch`](patches/distortion_height_fields.0.6.3.patch). With it, on 0.6.3, `paraxial_excitation_chamber` matches Zemax in `f-tan`, `f-theta` (to 3e-5 %) and grid distortion. Real image heights are not changed: they need the object-space field of each point.
 
-**Paraxial image heights too** (`paraxial_excitation_chamber`, OpticStudio 24.1.3, 0.6.3): with fields of 0 and 5 mm, Zemax's `f-tan` distortion is 0 and its `f-theta` 0.332 % at 5 mm; Optiland gives -0.254 % and 0, and a grid distortion of 0.127 % where Zemax gives 0. The same on a perfect lens: a paraxial surface, f = 50 mm, stop 50 mm in front, `fields.set_type("paraxial_image_height")`, y = 5. The draft in #44 speaks of object heights only: add this before filing.
+**Repro:** [`repro_grid_distortion_object_height.py`](repro_grid_distortion_object_height.py). Zemax numbers are in issue #44.
+
+**Paraxial image heights too** (`paraxial_excitation_chamber`, OpticStudio 24.1.3, 0.6.3, object at infinity): with fields of 0 and 5 mm, Zemax's `f-tan` distortion is 0 and its `f-theta` 0.332 % at 5 mm; Optiland gives -0.254 % and 0, and a grid distortion of 0.127 % where Zemax gives 0.
 
 (This entry was numbered 18, as was another; it is 27 now.)
 
@@ -702,7 +704,7 @@ The reproductions, the Zemax numbers and a draft report are in issue #44.
 
 **Tracked in:** [#48](https://github.com/raycrafter-optical-design/evaluation/issues/48)
 
-**Upstream:** [#1285](https://github.com/optiland/optiland/issues/1285) (ours), [PR #1286](https://github.com/optiland/optiland/pull/1286) (open), filed 2026-12-07. Related: [#1252](https://github.com/optiland/optiland/issues/1252). Same on `main` 55789634.
+**Upstream:** [#1285](https://github.com/optiland/optiland/issues/1285) (ours), [PR #1286](https://github.com/optiland/optiland/pull/1286) (ours), filed 2026-12-07, **merged 2026-12-08** (520ea407; not yet released). Related: [#1252](https://github.com/optiland/optiland/issues/1252). Same on `main` 55789634.
 
 **Symptom:** a surface set to "Ignore This Surface" (the sixth number of its `HIDE` line is 1) is loaded as an ordinary one, with no warning. On `relay_custom_spha`, where four glass surfaces are ignored, Optiland's marginal ray is 15.85 mm from the axis at the image against Zemax's 7.49 mm. OpticStudio 24.1.3 reports exactly those four surfaces as ignored (`system.json` of the run).
 
@@ -827,7 +829,7 @@ Also: the *Seidel coefficients, sizes* row fails because of the r^4 term (entry 
 
 **Tracked in:** [#60](https://github.com/raycrafter-optical-design/evaluation/issues/60) (filed 2026-12-07).
 
-**Upstream:** [#1283](https://github.com/optiland/optiland/issues/1283) (ours), [PR #1284](https://github.com/optiland/optiland/pull/1284) (open).
+**Upstream:** [#1283](https://github.com/optiland/optiland/issues/1283) (ours), [PR #1284](https://github.com/optiland/optiland/pull/1284) (ours), **merged 2026-12-08** (45eeb606; not yet released).
 
 **Symptom:** `Material(name)` sorts the candidates with pandas' default (unstable) `sort_values("similarity_score")`, so with equal scores the winner depends on NumPy's sort on that machine: `F2` is CDGM's on macOS arm64 and Schott's on Linux x86-64 (RayCrafter's CI caught it).
 
@@ -887,11 +889,11 @@ Also: the *Seidel coefficients, sizes* row fails because of the r^4 term (entry 
 
 **Repro:** [`repro_paraxial_ignores_interaction_model.py`](repro_paraxial_ignores_interaction_model.py). No PR: the two places must agree, reverse traces need a convention for a model's paraxial step, and a grating's constant deflection does not fit a 2x2 matrix. The maintainers' choice.
 
-## 46. The Zemax reader ignores the pupil apodization (GFAC) — CONFIRMED, filed with a PR
+## 46. The Zemax reader ignores the pupil apodization (GFAC) — CONFIRMED, fixed on main
 
 **Tracked in:** [#117](https://github.com/raycrafter-optical-design/evaluation/issues/117).
 
-**Upstream:** [#1278](https://github.com/optiland/optiland/issues/1278) and [PR #1279](https://github.com/optiland/optiland/pull/1279), filed 2026-12-06 after a search found no existing report ("GFAC", "apodization zemax"). The patch applies unchanged to main 55789634.
+**Upstream:** [#1278](https://github.com/optiland/optiland/issues/1278) and [PR #1279](https://github.com/optiland/optiland/pull/1279), filed 2026-12-06 after a search found no existing report ("GFAC", "apodization zemax"). **PR merged 2026-12-08** (697c6dd3; not yet released).
 
 **File:** `optiland/fileio/zemax/reader/parser.py`: no `GFAC` entry in the operand table, so the line is skipped without a warning.
 
