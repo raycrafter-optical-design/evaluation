@@ -129,8 +129,8 @@
    "importance": "medium"
   },
   "26": {
-   "status": "unfiled",
-   "note": "Draft ready; easy PR.",
+   "status": "accepted",
+   "note": "Reported by another user as #1288 (2026-12-08); the maintainer confirmed it and welcomes a PR.",
    "found": "2026-12-02",
    "complexity": "low",
    "importance": "high"
