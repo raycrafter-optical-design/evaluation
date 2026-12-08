@@ -116,7 +116,7 @@
   },
   "24": {
    "status": "unfiled",
-   "note": "GridDistortion after a fold is fixed on main (PR #1217); FieldCurvature is not.",
+   "note": "Not reported; issue text and PR branch ready. PR #1217 fixed only the related GridDistortion fault.",
    "found": "2026-12-01",
    "complexity": "low",
    "importance": "high"

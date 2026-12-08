@@ -145,9 +145,9 @@
   ],
   "24": [
    [
-    "PR #1217",
+    "PR #1217 (GridDistortion only)",
     "https://github.com/optiland/optiland/pull/1217",
-    "GridDistortion fixed on main; FieldCurvature is not"
+    "fixes GridDistortion only"
    ],
    [
     "#1210",

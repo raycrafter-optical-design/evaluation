@@ -664,11 +664,11 @@ On main this raises `ValueError: Surface 1: glass SF5 is not in the GCAT catalog
 
 (This entry was numbered 18, as was another; it is 27 now.)
 
-## 24. `FieldCurvature` reads global axes, so it is wrong after a fold (and `GridDistortion` did) — CONFIRMED against Zemax
+## 24. `FieldCurvature` is wrong after a fold (it reads global axes) — CONFIRMED against Zemax
 
 **Tracked in:** [#97](https://github.com/raycrafter-optical-design/evaluation/issues/97) (`FieldCurvature`: PR ready, diffs in `upstream/patches/`). `GridDistortion` needs no filing.
 
-**Upstream:** `GridDistortion` after a fold is fixed on main by optiland PR #1217 (unreleased). `FieldCurvature` is not fixed on main (checked cd0a7569, 2026-12-04). [#1210](https://github.com/optiland/optiland/issues/1210) is about folded systems in general and does not name these two. #48 (closed) was another fault of `GridDistortion`.
+**Upstream:** `FieldCurvature`: not filed, and not fixed on main (checked f5ec85d5, 2026-12-08). The related fault of `GridDistortion` was fixed separately by the maintainer's PR #1217 (unreleased). [#1210](https://github.com/optiland/optiland/issues/1210) is about folded systems in general and does not name these two. #48 (closed) was another fault of `GridDistortion`.
 
 **Symptom:** on a system folded by 90 degrees, with no warning, `GridDistortion` gives about 100 % (0.6.3) and `FieldCurvature` gives 0. On the TWINKLE scan lens (`field_sweep_flat_image`) Zemax's largest grid distortion is 2.0594 % and its focus shifts at 11 degrees are 0.913 and 1.745 mm; Optiland gives 100 % and 0. `Distortion` is right to 2e-10 %, as it uses y only, which the fold leaves alone.
 
