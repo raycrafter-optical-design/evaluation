@@ -136,8 +136,8 @@
    "importance": "high"
   },
   "27": {
-   "status": "unfiled",
-   "note": "Issue text and PR ready; checked on 0.6.3 and main (2026-12-08).",
+   "status": "filed",
+   "note": "#1293 (ours) filed 2026-12-08.",
    "found": "2026-12-02",
    "complexity": "low",
    "importance": "high"
