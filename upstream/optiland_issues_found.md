@@ -300,7 +300,7 @@ print(Material("N-BK7").min_wavelength, Material("N-BK7").max_wavelength)  # Non
 
 **Tracked in:** [#15](https://github.com/raycrafter-optical-design/evaluation/issues/15)
 
-**Upstream:** [#1258](https://github.com/optiland/optiland/issues/1258) (open; found in RayCrafter, 2026-11-30).
+**Upstream:** [#1258](https://github.com/optiland/optiland/issues/1258) (found in RayCrafter, 2026-11-30), closed 2026-12-06 by another user's [PR #1274](https://github.com/optiland/optiland/pull/1274), merged (unreleased).
 
 **Symptom:** a 100 mm singlet with a 10 mm entrance pupil, of which an aperture on the lens passes only a central disc. `FFTMTF(optic).max_freq` is 158.4 cycles/mm whatever the aperture's radius (none, 5, 2.5 or 1 mm). A 5 mm pupil with no aperture gives 79.1, which is what the 2.5 mm radius should give.
 
@@ -650,7 +650,7 @@ On main this raises `ValueError: Surface 1: glass SF5 is not in the GCAT catalog
 
 **Tracked in:** [#44](https://github.com/raycrafter-optical-design/evaluation/issues/44)
 
-**Upstream:** [#1293](https://github.com/optiland/optiland/issues/1293) (ours), and [PR #1295](https://github.com/optiland/optiland/pull/1295) (open), filed 2026-12-08 after a search found no existing report.
+**Upstream:** [#1293](https://github.com/optiland/optiland/issues/1293) (ours), and [PR #1295](https://github.com/optiland/optiland/pull/1295) (ours), filed 2026-12-08 after a search found no existing report. The PR was merged on 2026-12-09 and #1293 closed; unreleased. Fields of type `real_image_height` are not covered: [#1306](https://github.com/optiland/optiland/issues/1306) (open, another user offered a fix).
 
 **Symptom:** with object-height fields, `GridDistortion` and `Distortion` default to `f-tan`, which computes `tan(H * radians(max_field))`. `max_field` is a length in mm there, so the ideal grid is bent: a perfect (paraxial) lens with an object height of 20 mm reports 2.04 % `f-tan` distortion, and `f-theta` reports 0. On two achromats imaging a point object (object heights 0 and 5 mm) `f-tan` gives 0.278 % and `f-theta` 0.151 %. OpticStudio 2024 R1.03 gives -0.1508 % at the corner of its grid, with a predicted image position of 1.85510 mm (near-axis magnification times the object height), so `f-theta` is right.
 
@@ -668,7 +668,7 @@ On main this raises `ValueError: Surface 1: glass SF5 is not in the GCAT catalog
 
 **Tracked in:** [#97](https://github.com/raycrafter-optical-design/evaluation/issues/97) (`FieldCurvature`: PR ready, diffs in `upstream/patches/`). `GridDistortion` needs no filing.
 
-**Upstream:** `FieldCurvature`: [#1298](https://github.com/optiland/optiland/issues/1298) and [PR #1299](https://github.com/optiland/optiland/pull/1299) (ours, open), filed 2026-12-08; not fixed on main (f5ec85d5). The related fault of `GridDistortion` was fixed separately by the maintainer's PR #1217 (unreleased). [#1210](https://github.com/optiland/optiland/issues/1210) is about folded systems in general and does not name these two. #48 (closed) was another fault of `GridDistortion`.
+**Upstream:** `FieldCurvature`: [#1298](https://github.com/optiland/optiland/issues/1298) and [PR #1299](https://github.com/optiland/optiland/pull/1299) (ours), filed 2026-12-08 and merged 2026-12-09 (unreleased); #1298 closed. The related fault of `GridDistortion` was fixed separately by the maintainer's PR #1217 (unreleased). [#1210](https://github.com/optiland/optiland/issues/1210) is about folded systems in general and does not name these two. #48 (closed) was another fault of `GridDistortion`.
 
 **Symptom:** on a system folded by 90 degrees, with no warning, `GridDistortion` gives about 100 % (0.6.3) and `FieldCurvature` gives 0. On the TWINKLE scan lens (`field_sweep_flat_image`) Zemax's largest grid distortion is 2.0594 % and its focus shifts at 11 degrees are 0.913 and 1.745 mm; Optiland gives 100 % and 0. `Distortion` is right to 2e-10 %, as it uses y only, which the fold leaves alone.
 
@@ -692,7 +692,7 @@ On main this raises `ValueError: Surface 1: glass SF5 is not in the GCAT catalog
 
 **Tracked in:** [#91](https://github.com/raycrafter-optical-design/evaluation/issues/91) (PR ready, diffs in `upstream/patches/`). RayCrafter's Seidel card is affected too (the text of its issue is in #91).
 
-**Upstream:** [#1288](https://github.com/optiland/optiland/issues/1288), reported 2026-12-08 by another user, not by us. The maintainer confirmed it the same day and welcomed a PR. Our fix is [PR #1301](https://github.com/optiland/optiland/pull/1301), filed 2026-12-09 and open (the reporter said on #1288 they would not send one). Their proposed term is algebraically the one in our patch, which applies to `main` 6fcbc8eb.
+**Upstream:** [#1288](https://github.com/optiland/optiland/issues/1288), reported 2026-12-08 by another user, not by us. The maintainer confirmed it the same day and welcomed a PR. Our fix is [PR #1301](https://github.com/optiland/optiland/pull/1301), filed and merged 2026-12-09 (unreleased; #1288 closed) (the reporter said on #1288 they would not send one). Their proposed term is algebraically the one in our patch, which applies to `main` 6fcbc8eb.
 
 **Symptom:** TWINKLE collection optics, own fields: Zemax's S1 to S5 totals are 0.0683, -0.0053, 0.3262, 0.2030 and -2.0510; Optiland's `aberrations.seidels()` gives -0.0647, -0.0240, -0.0832, -0.2030 and 0.0411. On `US08964096-2` (one EVENASPH surface, PARM 2 = -1.01e-6) the sums fail by 0.52. On the TWINKLE scan and tube lenses (spherical surfaces, one fold) the sizes agree to 5e-7.
 

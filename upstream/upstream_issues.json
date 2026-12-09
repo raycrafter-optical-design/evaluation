@@ -44,6 +44,11 @@
     "#1247",
     "https://github.com/optiland/optiland/issues/1247",
     ""
+   ],
+   [
+    "PR #1266",
+    "https://github.com/optiland/optiland/pull/1266",
+    "SCBD, merged"
    ]
   ],
   "6": [
@@ -79,6 +84,11 @@
     "#1258",
     "https://github.com/optiland/optiland/issues/1258",
     ""
+   ],
+   [
+    "PR #1274",
+    "https://github.com/optiland/optiland/pull/1274",
+    "another user's fix, merged"
    ]
   ],
   "13": [
@@ -152,7 +162,7 @@
    [
     "PR #1299",
     "https://github.com/optiland/optiland/pull/1299",
-    "our fix, open"
+    "our fix, merged"
    ],
    [
     "PR #1217 (GridDistortion only)",
@@ -174,7 +184,7 @@
    [
     "PR #1301",
     "https://github.com/optiland/optiland/pull/1301",
-    "our fix, open"
+    "our fix, merged"
    ]
   ],
   "27": [
@@ -186,7 +196,12 @@
    [
     "PR #1295",
     "https://github.com/optiland/optiland/pull/1295",
-    "our fix, open"
+    "our fix, merged"
+   ],
+   [
+    "#1306",
+    "https://github.com/optiland/optiland/issues/1306",
+    "real_image_height fields, still open"
    ]
   ],
   "28": [

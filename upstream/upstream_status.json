@@ -19,7 +19,7 @@
   },
   "5": {
    "status": "filed",
-   "note": "Covered by #1247."
+   "note": "SCBD read by PR #1266 on main (2026-12-08, unreleased); #1247 closed. Pickups (PPAR) and multi-configuration data are still open as #1254 and #1255, warnings as #1252."
   },
   "6": {
    "status": "filed",
@@ -55,8 +55,8 @@
    "importance": "low"
   },
   "12": {
-   "status": "filed",
-   "note": "Open in #1258."
+   "status": "merged",
+   "note": "Our report #1258; fixed by another user's PR #1274 on main (2026-12-06), unreleased."
   },
   "13": {
    "status": "merged",
@@ -115,8 +115,8 @@
    "importance": "medium"
   },
   "24": {
-   "status": "filed",
-   "note": "#1298 and PR #1299 (ours) filed 2026-12-08; awaiting review. PR #1217 fixed only the related GridDistortion fault.",
+   "status": "merged",
+   "note": "Our report #1298; fixed by our PR #1299 on main (2026-12-09), unreleased. PR #1217 fixed the related GridDistortion fault.",
    "found": "2026-12-01",
    "complexity": "low",
    "importance": "high"
@@ -129,15 +129,15 @@
    "importance": "medium"
   },
   "26": {
-   "status": "filed",
-   "note": "Reported by another user as #1288 (2026-12-08); the maintainer confirmed it and welcomed a PR. Our PR #1301 filed 2026-12-09; awaiting review.",
+   "status": "merged",
+   "note": "Reported by another user as #1288; fixed by our PR #1301 on main (2026-12-09), unreleased.",
    "found": "2026-12-02",
    "complexity": "low",
    "importance": "high"
   },
   "27": {
-   "status": "filed",
-   "note": "#1293 and PR #1295 (ours) filed 2026-12-08; awaiting review.",
+   "status": "merged",
+   "note": "Our report #1293; fixed by our PR #1295 on main (2026-12-09), unreleased. Fields of type real_image_height are still open, as #1306.",
    "found": "2026-12-02",
    "complexity": "low",
    "importance": "high"
