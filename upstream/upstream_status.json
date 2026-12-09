@@ -129,8 +129,8 @@
    "importance": "medium"
   },
   "26": {
-   "status": "accepted",
-   "note": "Reported by another user as #1288 (2026-12-08); the maintainer confirmed it and welcomes a PR.",
+   "status": "filed",
+   "note": "Reported by another user as #1288 (2026-12-08); the maintainer confirmed it and welcomed a PR. Our PR #1301 filed 2026-12-09; awaiting review.",
    "found": "2026-12-02",
    "complexity": "low",
    "importance": "high"

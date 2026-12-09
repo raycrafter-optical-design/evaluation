@@ -163,7 +163,7 @@
     <li><b>42. Rays are lost where lens rims overlap.</b> 9 of 331 rays at 16 degrees take the far side of a sphere. <span class="chip bad">Open</span> <span class="src">Upstream: not yet filed.</span></li>
     <li><b>37. Thickness solve ignored.</b> The image distance has a marginal-ray solve that Zemax re-solves (9.1e-5 mm). <span class="chip bad">Open</span> <span class="src">Upstream: not yet filed.</span></li>
     <li><b>32. Glass catalogue chosen by a placeholder nd/vd.</b> LASFN8 is 3.3e-6 off. <span class="chip bad">Open</span> <span class="src">Upstream: <a href="https://github.com/optiland/optiland/pull/942">#942</a> (strict GCAT resolution on main (related)), <a href="https://github.com/optiland/optiland/pull/952">#952</a> (AGF catalogues (related)).</span></li>
-    <li><b>26. Seidel sums ignore the asphere's r<sup>4</sup> term.</b> With it the sizes agree to 1e-5. <span class="chip bad">Open</span> <span class="src">Upstream: <a href="https://github.com/optiland/optiland/issues/1288">#1288</a> (reported by another user; maintainer welcomes a PR).</span></li>
+    <li><b>26. Seidel sums ignore the asphere's r<sup>4</sup> term.</b> With it the sizes agree to 1e-5. <span class="chip bad">Open</span> <span class="src">Upstream: <a href="https://github.com/optiland/optiland/issues/1288">#1288</a> (reported by another user; maintainer welcomes a PR), <a href="https://github.com/optiland/optiland/pull/1301">PR #1301</a> (our fix, open).</span></li>
     <li><b>33. Overview.</b> These four causes, put in one at a time, bring every ray to within 1.4e-7 mm. <span class="chip warn">Explained</span> <span class="src">Upstream: not yet filed.</span></li>
   </ul>
 </section>
@@ -238,7 +238,7 @@ uv run python -m evaluation_tools.build_summary                    # regenerates
   </details>
 </section>
 
-<footer>Generated 2026-12-08 with optiland 0.6.3 by <code>evaluation_tools/pages/generic_page.py</code>. Zemax values come from our own Zemax run in <code>Zemax_reference_output/</code>, and for the stored semi-diameters from the <code>.ZMX</code> file.</footer>
+<footer>Generated 2026-12-09 with optiland 0.6.3 by <code>evaluation_tools/pages/generic_page.py</code>. Zemax values come from our own Zemax run in <code>Zemax_reference_output/</code>, and for the stored semi-diameters from the <code>.ZMX</code> file.</footer>
 </main>
 </div>
 

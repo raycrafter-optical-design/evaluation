@@ -692,7 +692,7 @@ On main this raises `ValueError: Surface 1: glass SF5 is not in the GCAT catalog
 
 **Tracked in:** [#91](https://github.com/raycrafter-optical-design/evaluation/issues/91) (PR ready, diffs in `upstream/patches/`). RayCrafter's Seidel card is affected too (the text of its issue is in #91).
 
-**Upstream:** [#1288](https://github.com/optiland/optiland/issues/1288), reported 2026-12-08 by another user, not by us. The maintainer confirmed it the same day and welcomes a PR; none was open when checked (2026-12-08). Their proposed term is algebraically the one in our patch, which applies to `main` 6fcbc8eb.
+**Upstream:** [#1288](https://github.com/optiland/optiland/issues/1288), reported 2026-12-08 by another user, not by us. The maintainer confirmed it the same day and welcomed a PR. Our fix is [PR #1301](https://github.com/optiland/optiland/pull/1301), filed 2026-12-09 and open (the reporter said on #1288 they would not send one). Their proposed term is algebraically the one in our patch, which applies to `main` 6fcbc8eb.
 
 **Symptom:** TWINKLE collection optics, own fields: Zemax's S1 to S5 totals are 0.0683, -0.0053, 0.3262, 0.2030 and -2.0510; Optiland's `aberrations.seidels()` gives -0.0647, -0.0240, -0.0832, -0.2030 and 0.0411. On `US08964096-2` (one EVENASPH surface, PARM 2 = -1.01e-6) the sums fail by 0.52. On the TWINKLE scan and tube lenses (spherical surfaces, one fold) the sizes agree to 5e-7.
 
