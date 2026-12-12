@@ -2,7 +2,7 @@
 (evaluation #154).
 
 GitHub Pages serves the repository root, so the committed files are already published; a button
-only links to them (``download`` attribute, file name and size shown). Nothing else is
+only links to them (``download`` attribute, file name shown). Nothing else is
 published for the purpose, and a vendor's file never is: a black box has only the RayCrafter
 bench, which ``blackbox/raycrafter_comparison.py`` saves beside ``design.json``.
 
@@ -53,19 +53,8 @@ def download_files(design_dir: Path) -> list[tuple[str, Path]]:
     return files
 
 
-def size_text(size_bytes: int) -> str:
-    """A file size for a button: ``812 B``, ``44 kB`` or ``1.2 MB``."""
-    if size_bytes < 1000:
-        return f"{size_bytes} B"
-    if size_bytes < 10_000:
-        return f"{size_bytes / 1000:.1f} kB"
-    if size_bytes < 1_000_000:
-        return f"{size_bytes / 1000:.0f} kB"
-    return f"{size_bytes / 1_000_000:.1f} MB"
-
-
 def button_html(label: str, path: Path, repo_root: Path) -> str:
-    """One download button: the file's name and size, ``download`` set, its repo path in
+    """One download button: the file's name, ``download`` set, its repo path in
     ``data-repo-path``."""
     link = PAGE_TO_DESIGN + urllib.parse.quote(path.name)
     repo_path = path.relative_to(repo_root).as_posix()
@@ -73,8 +62,7 @@ def button_html(label: str, path: Path, repo_root: Path) -> str:
         f'<a class="download" href="{link}" download="{html.escape(path.name)}" '
         f'data-repo-path="{html.escape(repo_path)}">'
         f'<span class="download-kind">{html.escape(label)}</span>'
-        f'<span class="download-name">{html.escape(path.name)}</span>'
-        f'<span class="download-size">{size_text(path.stat().st_size)}</span></a>'
+        f'<span class="download-name">{html.escape(path.name)}</span></a>'
     )
 
 
