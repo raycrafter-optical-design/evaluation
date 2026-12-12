@@ -223,3 +223,7 @@ tr.flagged > td:first-child { border-left: 4px solid var(--warn); background: va
 .tag.improve { color: var(--accent); border-color: var(--accent); }
 .tag.shortcut { color: var(--warn); border-color: var(--warn); background: var(--warn-bg); }
 .tag a { color: inherit; }
+.open-in-raycrafter { display: contents; }
+.open-in-raycrafter[hidden] { display: none; }
+.open-button { font: inherit; text-align: left; cursor: pointer; }
+.open-note { flex-basis: 100%; margin: 0; font: 13px/1.4 var(--font-mono); color: var(--muted); }

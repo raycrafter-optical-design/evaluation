@@ -626,3 +626,14 @@ entrance pupil is behind an object point: RayCrafter's ray i is Zemax's (-px, -p
 to follow), the front-face footprint (Zemax leaves out rays its aperture cuts, RayCrafter keeps them),
 the 20x semi-diameters of surfaces 2 and 3 (Zemax's API gave no finite value), and the settings row
 (three RMSField aborts, because some stop-filling rays cannot be traced in Zemax).
+
+## 2026-12-12: "Open in RayCrafter" buttons on the design pages (raycrafter #292)
+**Decision:** one shared script, `open_in_raycrafter.js`, loaded on every page beside `lightbox.js`. It keeps the
+`#raycrafter=<port>:<token>` fragment RayCrafter's Help menu adds (in `sessionStorage`, then removed from the address) and
+fills the hidden `.open-in-raycrafter[data-repo-path]` block that `downloads.py` already writes. The button opens
+`http://127.0.0.1:<port>/open?token=...&file=<repo path>` in a new tab; without the link it says how to get it. The
+download buttons are unchanged.
+**Why:** no custom URL scheme (a pip install cannot register one), and the token in a fragment is never sent to a server.
+**Published numbers:** the script tag was added to the 71 committed pages by a one-off script (one line each, nothing else
+changed), not by regenerating them: regenerating would re-run RayCrafter, which is pinned for formats only. `write_page`
+writes the same tag, so a later rebuild gives the same pages.
