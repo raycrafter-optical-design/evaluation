@@ -24,59 +24,73 @@ RAYS_LABEL = "Rays at the image, ray by ray"
 
 
 def named(values: list[float], unit: str) -> str:
-    """Fields as a list: ``0, 5 and 9 deg``."""
+    """Fields as a list: ``0, 5 and 9 deg``; "" for none."""
     names = [f"{value:g}" for value in values]
+    if not names:
+        return ""
     listed = names[0] if len(names) == 1 else f"{', '.join(names[:-1])} and {names[-1]}"
     return f"{listed} {unit}"
 
 
+def where(group: list[tuple[float | None, dict]], unit: str) -> str:
+    """The fields of ``(wavelength_um, result)`` pairs, the primary wavelength's first and each
+    other wavelength's after it: ``0 and 5 deg; 0.91 µm at 0 deg``."""
+    wavelengths = list(dict.fromkeys(wavelength for wavelength, _ in group))
+    parts = []
+    for wavelength in wavelengths:
+        fields = named([found["field"] for w, found in group if w == wavelength], unit)
+        parts.append(fields if wavelength is None else f"{wavelength:g} µm at {fields}")
+    return "; ".join(parts)
+
+
 def ray_by_ray_rows(sweep: dict) -> list[dict]:
-    """Position and slope of every ray both programs trace, and a row for the fields where the
-    rays cannot be paired. Primary wavelength first, then each other wavelength Zemax saved."""
+    """Position and slope of every ray both programs trace, at the primary wavelength and each
+    other wavelength Zemax saved, and "Not compared" rows for the fields whose rays cannot be
+    paired, with the reason."""
     unit = sweep.get("field_unit", "deg")
-    primary = [field["rays_by_ray"] for field in sweep["fields"] if "rays_by_ray" in field]
-    others = [
-        (entry["wavelength_um"], entry["rays_by_ray"])
-        for entry in sweep.get("other_wavelengths", [])
-        if "rays_by_ray" in entry
+    entries: list[tuple[float | None, dict]] = [
+        (None, field["rays_by_ray"]) for field in sweep["fields"] if "rays_by_ray" in field
     ]
-    scored = [found for found in primary if found.get("compared")]
-    unpaired = [found for found in primary if not found["paired"]]
+    for other in sweep.get("other_wavelengths", []):
+        entries += [(other["wavelength_um"], found) for found in other.get("rays_by_ray", [])]
+    scored = [(w, found) for w, found in entries if found.get("compared")]
+    by_aperture = [
+        (w, found) for w, found in entries if not found["paired"] and "reason" not in found
+    ]
+    other_cause = [(w, found) for w, found in entries if not found["paired"] and "reason" in found]
     rows = []
     if scored:
-        every = [
-            *scored,
-            *(found for _, group in others for found in group if found.get("compared")),
-        ]
-        counts = f"{sum(found['compared'] for found in scored)} rays at {named([f['field'] for f in scored], unit)}"
-        if others:
-            counts += "; other wavelengths: " + ", ".join(
-                f"{wavelength:g} µm at "
-                + (named([f["field"] for f in group if f.get("compared")], unit) or "no field")
-                for wavelength, group in others
-            )
+        counts = f"{sum(found['compared'] for _, found in scored)} rays at {where(scored, unit)}"
         rows += [
             row(
                 f"{RAYS_LABEL}: position",
-                largest(found["position_worst_mm"] for found in every),
+                largest(found["position_worst_mm"] for _, found in scored),
                 tolerances.RAY_POSITION,
                 f"The rays that both programs trace and get through: {counts}",
             ),
             row(
                 f"{RAYS_LABEL}: slope",
-                largest(found["slope_worst"] for found in every),
+                largest(found["slope_worst"] for _, found in scored),
                 tolerances.RAY_SLOPE,
                 "dx/dz and dy/dz",
             ),
         ]
-    if unpaired:
+    if by_aperture:
         rows.append(
             not_given(
                 RAYS_LABEL,
-                f"Not compared at {named([found['field'] for found in unpaired], unit)}: an "
-                "aperture stops part of the light, so the two pupil patterns do not have the same "
-                f"points left.{DETAIL_MARK}Where the rays do pair, they are scored above; the "
-                "share of light through is scored in the vignetting rows.",
+                f"Not compared at {where(by_aperture, unit)}: an aperture stops part of the light, "
+                f"so the two pupil patterns do not have the same points left.{DETAIL_MARK}Where "
+                "the rays do pair, they are scored above; the share of light through is scored "
+                "in the vignetting rows.",
+            )
+        )
+    if other_cause:
+        reasons = "; ".join(sorted({found["reason"] for _, found in other_cause}))
+        rows.append(
+            not_given(
+                f"{RAYS_LABEL}, not paired",
+                f"Not compared at {where(other_cause, unit)}: {reasons}.",
             )
         )
     return rows
@@ -94,9 +108,12 @@ def focus_rows(sweep: dict) -> list[dict]:
     stopped = any("with_apertures" in field for field in sweep["fields"])
     which = "fields with no ray stopped" if stopped else "every field"
     label = f"RMS spot against focus, {which}"
-    curves = [entry for entry in entries if "zemax_mm" in entry]
+    curves = [entry for entry in entries if entry.get("zemax_mm")]
     declined = [entry["declined"] for entry in entries if "declined" in entry]
+    no_overlap = [entry["no_overlap"] for entry in entries if "no_overlap" in entry]
     rows = [through_focus_row(label, curves)] if curves else []
+    if no_overlap:
+        rows.append(not_given(f"{label}, outside RayCrafter's range", no_overlap[0]))
     if declined:
         rows.append(
             failed("RMS spot against focus: RayCrafter gives no curve", "none", declined[0])

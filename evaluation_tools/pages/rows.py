@@ -239,6 +239,7 @@ def through_focus_row(label: str, curves: list[dict]) -> dict:
             * worst_absolute(curve["raycrafter_mm"], curve["zemax_mm"])
             / np.nanmax(curve["zemax_mm"])
             for curve in curves
+            if curve["zemax_mm"]  # a curve with no point where the two ranges overlap
         ),
         tolerances.RMS_SPOT_THROUGH_FOCUS,
         "Where the two ranges overlap",

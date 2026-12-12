@@ -12,9 +12,16 @@ from typing import Any
 import numpy as np
 from raycrafter import Bench
 
-from evaluation_tools.from_raycrafter.blocked_rays import can_pair, pair_survivors
+from evaluation_tools.from_raycrafter.blocked_rays import (
+    can_pair,
+    obvious_placing,
+    pair_survivors,
+)
 from evaluation_tools.from_raycrafter.spot_convergence import declined, rms_spot_at_offsets
 from evaluation_tools.from_zemax import zemax_reference as zemax
+
+# Placing RayCrafter's survivors among Zemax's points costs the product of the two counts.
+MAX_PLACING = 50_000_000
 
 
 def drawn_rays(spot: Any) -> np.ndarray:
@@ -52,22 +59,32 @@ def pair_ray_differences(
     Returns
     -------
     dict
-        ``paired`` (bool), ``stopped`` (counts of rays one program stops), and, where rays were
+        ``paired`` (bool), ``stopped`` (counts of rays one program stops), ``reason`` where the
+        rays could not be paired for a reason other than an aperture, and, where rays were
         paired, ``compared`` (their number), ``position_worst_mm`` and ``slope_worst``
         (the largest distance between a pair's positions, and between its slopes).
     """
     pattern_size = 1 + 3 * rings * (rings + 1)
+    stopped_by_raycrafter = {"raycrafter": pattern_size - spot.pattern_rays_through}
     if len(theirs) != pattern_size:  # Zemax's grid must be the pattern, so ray i is point i
-        return {"paired": False, "stopped": {}}
+        return {
+            "paired": False,
+            "stopped": stopped_by_raycrafter,
+            "reason": f"Zemax traced {len(theirs)} rays, not the {pattern_size} of the pattern",
+        }
     pairs = [(point, point) for point in range(pattern_size)]
     paired = can_pair(pairs, pattern_size, len(spot.x), spot.pattern_rays_through, survive)
     if not paired:
+        return {"paired": False, "stopped": stopped_by_raycrafter}
+    ours = drawn_rays(spot)
+    placed = obvious_placing(pattern_size, ours, theirs, survive)
+    if placed is None and pattern_size * len(ours) > MAX_PLACING:  # the search: minutes, GBs
         return {
             "paired": False,
-            "stopped": {"raycrafter": pattern_size - spot.pattern_rays_through},
+            "stopped": stopped_by_raycrafter,
+            "reason": f"too many rays to place ({len(ours)} among {pattern_size} points)",
         }
-    ours = drawn_rays(spot)
-    mine, others, counts = pair_survivors(pairs, pattern_size, ours, theirs, survive)
+    mine, others, counts = pair_survivors(pairs, pattern_size, ours, theirs, survive, placed)
     result: dict[str, Any] = {"paired": True, "stopped": counts, "compared": len(mine)}
     if mine:  # a field where no ray gets through in both has none to score
         result["position_worst_mm"] = float(
@@ -104,7 +121,8 @@ def through_focus_against_curve(
     -------
     dict
         ``offset_mm``, ``zemax_mm`` and ``raycrafter_mm`` (lists), or ``declined`` with
-        RayCrafter's reason.
+        RayCrafter's reason, or ``no_overlap`` where Zemax's offsets are all outside RayCrafter's
+        range.
     """
     ours = bench.through_focus(field_index)
     if not len(ours.offsets):
@@ -113,6 +131,11 @@ def through_focus_against_curve(
     order = np.argsort(parity * focus)  # along the light
     focus, values = (parity * focus)[order], values[order]
     inside = (focus >= ours.offsets[0]) & (focus <= ours.offsets[-1])
+    if not inside.any():
+        return {
+            "no_overlap": f"Zemax's focus offsets ({focus[0]:g} to {focus[-1]:g} mm) are outside "
+            f"RayCrafter's ({ours.offsets[0]:g} to {ours.offsets[-1]:g} mm)"
+        }
     mine = rms_spot_at_offsets(bench, field_index, focus[inside])
     return {
         "offset_mm": focus[inside].tolist(),

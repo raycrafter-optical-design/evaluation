@@ -54,6 +54,7 @@ from evaluation_tools.from_raycrafter.footprint_comparison import (
     footprint_figures,
 )
 from evaluation_tools.from_raycrafter.image_rays import (
+    MAX_PLACING,
     drawn_rays,
     pair_ray_differences,
     through_focus_against_curve,
@@ -419,10 +420,6 @@ def geometric_slopes(rays: dict[str, np.ndarray], system: dict) -> tuple[np.ndar
 def image_space_index(system: dict) -> float:
     """The refractive index Zemax holds in front of the image (a mirror's is -1, so its size)."""
     return abs(system["surfaces"][-2]["index"])
-
-
-# Placing RayCrafter's survivors among Zemax's points costs the product of the two counts.
-MAX_PLACING = 50_000_000
 
 
 def light_share(bench: Bench, index: int, traced: dict[str, np.ndarray]) -> dict[str, Any]:

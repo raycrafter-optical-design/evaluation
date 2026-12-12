@@ -116,12 +116,37 @@ def place_survivors(
     return placed[::-1]
 
 
+def obvious_placing(
+    pattern_size: int, ours: np.ndarray, theirs: np.ndarray, survive: np.ndarray
+) -> list[int] | None:
+    """The points of RayCrafter's survivors without a search, where they are plain: every point
+    gets through (point ``i`` is ray ``i``), or RayCrafter's survivors are as many as Zemax's
+    and each lies within ``UNMATCHED_COST_MM`` of the Zemax ray at the same place in order. That
+    placing leaves nothing unmatched, so it is the one ``place_survivors`` finds, in a fraction
+    of the time (that search costs survivors x points: minutes and gigabytes at 96 rings).
+    None where a search is needed.
+
+    ``pairs`` must be ``(i, i)`` for every point (Zemax's grid is the pattern).
+    """
+    if len(ours) == pattern_size:
+        return list(range(pattern_size))  # the only placing there is
+    if len(ours) != int(survive.sum()):
+        return None
+    candidate = np.flatnonzero(survive)
+    scale = np.array([1.0, 1.0, SLOPE_SCALE_MM, SLOPE_SCALE_MM])
+    mismatch = np.abs((ours - theirs[candidate]) * scale).sum(axis=1)
+    if not np.all(mismatch < UNMATCHED_COST_MM):
+        return None
+    return candidate.tolist()
+
+
 def pair_survivors(
     pairs: list[tuple[int, int]],
     pattern_size: int,
     ours: np.ndarray,
     theirs: np.ndarray,
     survive: np.ndarray,
+    placed: list[int] | None = None,
 ) -> tuple[list[int], list[int], dict[str, int]]:
     """The rays to compare, and how the two programs differ in which points they stop.
 
@@ -129,6 +154,9 @@ def pair_survivors(
     ----------
     pairs, pattern_size, ours, theirs, survive
         As in ``place_survivors``.
+    placed : list of int, optional
+        The point of each survivor, where it is already known (``obvious_placing``); else
+        ``place_survivors`` finds it.
 
     Returns
     -------
@@ -139,7 +167,8 @@ def pair_survivors(
         ``points`` (those both programs trace), ``zemax`` and ``raycrafter`` (how many of them
         each stops), and ``differ`` (how many are stopped by one program and not the other).
     """
-    placed = place_survivors(pairs, pattern_size, ours, theirs, survive)
+    if placed is None:
+        placed = place_survivors(pairs, pattern_size, ours, theirs, survive)
     survivor_at = {point: survivor for survivor, point in enumerate(placed)}
     mine: list[int] = []
     others: list[int] = []

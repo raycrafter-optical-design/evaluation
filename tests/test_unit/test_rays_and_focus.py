@@ -74,16 +74,6 @@ def test_rays_are_not_paired_where_raycrafter_has_fitted_its_pattern_to_an_openi
     assert "compared" not in found
 
 
-def test_rays_are_not_paired_if_zemaxs_grid_is_not_the_pattern():
-    theirs = pattern_points()[:6]
-
-    found = image_rays.pair_ray_differences(
-        spot_of(pattern_points()), theirs, np.ones(6, bool), rings=1
-    )
-
-    assert found == {"paired": False, "stopped": {}}
-
-
 def test_a_field_where_no_ray_gets_through_in_both_has_nothing_to_score():
     theirs = pattern_points()
     found = image_rays.pair_ray_differences(
@@ -279,7 +269,7 @@ def test_the_ray_rows_score_every_field_and_wavelength_and_name_them():
     assert position["label"] == "Rays at the image, ray by ray: position"
     assert position["delta"] == 4e-4 and position["result"] == "partial"
     assert slope["delta"] == 2e-6 and slope["result"] == "partial"  # the other wavelength's
-    assert "662 rays at 0 and 5 deg" in position["note"]
+    assert "993 rays at 0 and 5 deg" in position["note"]  # every wavelength's
     assert "0.68 µm at 0 deg" in position["note"]
 
 
@@ -358,3 +348,112 @@ def test_a_focus_curve_raycrafter_declines_is_a_failing_row_with_its_reason():
 
 def test_there_is_no_focus_row_where_zemax_saved_no_curve():
     assert zemax_run_ray_rows.focus_rows({"fields": [{}, {}]}) == []
+
+
+# ---------------------------------------------------- edge cases (review of PR #181) ---
+def test_a_grid_that_is_not_the_pattern_keeps_raycrafters_count_and_says_why():
+    found = image_rays.pair_ray_differences(
+        spot_of(pattern_points()), pattern_points()[:6], np.ones(6, bool), rings=1
+    )
+    assert found["paired"] is False
+    assert found["stopped"] == {"raycrafter": 0}  # the RayCrafter page reads this key
+    assert "not the 7 of the pattern" in found["reason"]
+
+
+def test_rays_too_many_to_place_are_not_paired(monkeypatch):
+    monkeypatch.setattr(image_rays, "MAX_PLACING", 10)  # 6 rays x 7 points is beyond it
+    theirs = pattern_points()
+    ours = np.delete(theirs, 3, axis=0)  # RayCrafter stops a point Zemax does not: a search
+    spot = spot_of(ours, pattern_rays_through=6)
+
+    found = image_rays.pair_ray_differences(spot, theirs, np.ones(7, bool), rings=1)
+
+    assert found["paired"] is False and "too many rays" in found["reason"]
+
+
+def test_a_focus_curve_outside_raycrafters_range_says_so(tmp_path):
+    path = tmp_path / "rms_spot_vs_focus_curves.csv"
+    curve_file(path, "Field  1", [0.02, 0.1, 0.2], [10, 20, 30])
+
+    found = image_rays.through_focus_against_curve(
+        bench_with_range([-0.01, 0.0, 0.01]), 0, path, "Field  1"
+    )
+
+    assert "no_overlap" in found and "zemax_mm" not in found
+
+
+def test_a_focus_curve_outside_the_range_is_a_row_without_a_verdict():
+    sweep = {"fields": [{"through_focus": focus_curve()}, {"through_focus": {"no_overlap": "x"}}]}
+    scored, outside = zemax_run_ray_rows.focus_rows(sweep)
+    assert scored["result"] == "match" and outside["result"] is None
+
+
+def test_another_wavelength_scored_with_no_primary_field_still_gets_its_rows():
+    sweep = {
+        "field_unit": "deg",
+        "fields": [{"rays_by_ray": pair(5.0, compared=0, paired=False)}],
+        "other_wavelengths": [
+            {"wavelength_um": 0.91, "rays_by_ray": [pair(0.0, position_mm=5e-3)]}
+        ],
+    }
+
+    position, _, unpaired = zemax_run_ray_rows.ray_by_ray_rows(sweep)
+
+    assert position["result"] == "fail" and "0.91 µm at 0 deg" in position["note"]
+    assert "5 deg" in unpaired["note"]
+
+
+def test_another_wavelength_with_no_field_paired_is_named_without_a_crash():
+    sweep = {
+        "field_unit": "deg",
+        "fields": [{"rays_by_ray": pair(0.0)}],
+        "other_wavelengths": [
+            {"wavelength_um": 0.93, "rays_by_ray": [pair(0.0, compared=0, paired=False)]},
+            {"wavelength_um": 0.91, "rays_by_ray": []},
+        ],
+    }
+
+    position, _, unpaired = zemax_run_ray_rows.ray_by_ray_rows(sweep)
+
+    assert position["result"] == "match"
+    assert "0.93 µm at 0 deg" in unpaired["note"]
+
+
+def test_rays_not_paired_for_another_cause_give_that_cause_not_an_aperture():
+    refused = pair(0.0, compared=0, paired=False) | {
+        "reason": "afocal image space in another medium"
+    }
+
+    (row,) = zemax_run_ray_rows.ray_by_ray_rows({"fields": [{"rays_by_ray": refused}]})
+
+    assert row["result"] is None
+    assert "afocal image space" in row["note"] and "aperture" not in row["note"]
+
+
+def test_the_obvious_placing_is_the_one_the_search_finds():
+    from evaluation_tools.from_raycrafter import blocked_rays
+
+    theirs = pattern_points()
+    survive = np.ones(7, bool)
+    survive[[2, 5]] = False  # both programs stop points 2 and 5
+    ours = theirs[survive] + 1e-6
+    pairs = [(point, point) for point in range(7)]
+
+    obvious = blocked_rays.obvious_placing(7, ours, theirs, survive)
+
+    assert (
+        obvious == blocked_rays.place_survivors(pairs, 7, ours, theirs, survive) == [0, 1, 3, 4, 6]
+    )
+    assert blocked_rays.obvious_placing(7, theirs[:6], theirs, survive) is None  # needs a search
+
+
+def test_many_rays_both_programs_stop_alike_are_paired_without_the_search(monkeypatch):
+    monkeypatch.setattr(image_rays, "MAX_PLACING", 10)
+    theirs = pattern_points()
+    survive = np.ones(7, bool)
+    survive[2] = False
+    spot = spot_of(theirs[survive], pattern_rays_through=6, x=theirs[survive][:, 0])
+
+    found = image_rays.pair_ray_differences(spot, theirs, survive, rings=1)
+
+    assert found["paired"] and found["compared"] == 6
