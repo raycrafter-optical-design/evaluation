@@ -261,6 +261,37 @@ def test_write_page_adds_the_lightbox_beside_the_stylesheet(tmp_path):
     assert '<script src="../../lightbox.js"></script>' in (tmp_path / "p.html").read_text()
 
 
+def test_open_in_raycrafter_is_on_every_page_and_finds_the_download_links():
+    """#292: the script is loaded on every page the lightbox is, and what it looks for exists."""
+    script = (REPO_ROOT / "open_in_raycrafter.js").read_text(encoding="utf-8")
+    assert ".open-in-raycrafter[data-repo-path]" in script
+    assert "Help > Comparison with Zemax (web)" in script
+    pages = [REPO_ROOT / name for name in PAGE_DEPTHS]
+    for kind in DESIGN_KINDS:
+        pages += (REPO_ROOT / "designs" / kind).glob("*/HTML_summary/index.html")
+    with_buttons = 0
+    for page in pages:
+        text = page.read_text(encoding="utf-8")
+        depth = len(page.relative_to(REPO_ROOT).parts) - 1
+        assert f'<script src="{"../" * depth}open_in_raycrafter.js"></script>' in text, page
+        for holder in re.findall(
+            r'<div class="open-in-raycrafter" hidden data-repo-path="([^"]+)">', text
+        ):
+            with_buttons += 1
+            assert holder.endswith(".raycrafter") and (REPO_ROOT / holder).is_file(), page
+            assert 'class="download" href=' in text and f'data-repo-path="{holder}">' in text, page
+    assert with_buttons > 10
+
+
+def test_write_page_adds_open_in_raycrafter_once_after_the_lightbox(tmp_path):
+    page = '<link rel="stylesheet" href="../../style.css"><body>x</body>'
+    write_page(tmp_path / "p.html", page)
+    once = (tmp_path / "p.html").read_text()
+    assert once.index("lightbox.js") < once.index("open_in_raycrafter.js") < once.index("</body>")
+    write_page(tmp_path / "q.html", once)  # rewriting a page changes nothing
+    assert (tmp_path / "q.html").read_text() == once
+
+
 def test_a_design_page_shows_its_progress_graph_only_when_the_file_exists(tmp_path):
     design_dir = tmp_path / "designs" / "from_zemax" / "a_design"
     design_dir.mkdir(parents=True)
