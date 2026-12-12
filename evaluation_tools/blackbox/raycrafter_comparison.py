@@ -20,6 +20,13 @@ It writes ``raycrafter_analysis/zemax_comparison.json`` and its figures, and add
 ``own_fields.blocked_rays``
     For each field where Zemax's apertures stop rays: how many of its pupil points each program
     stops, and how many only one does.
+``own_fields.fields[].rays_by_ray``, ``own_fields.other_wavelengths[].rays_by_ray``
+    RayCrafter's rays against Zemax's, ray by ray (position and slope at the image), at each
+    field of the primary wavelength and at the fields RayCrafter has at each other wavelength
+    (on axis only, as built here).
+``own_fields.fields[].through_focus``
+    RMS spot against focus, RayCrafter at Zemax's own focus offsets (not at a field where Zemax's
+    apertures stop rays).
 """
 
 from __future__ import annotations

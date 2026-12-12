@@ -38,9 +38,7 @@ from evaluation_tools.designs import load_json
 from evaluation_tools.differences import largest, largest_size, worst_absolute
 from evaluation_tools.from_raycrafter import folds, opd_probe
 from evaluation_tools.from_raycrafter.blocked_rays import (
-    can_pair,
     coarse_pattern,
-    pair_survivors,
     place_survivors,
     through,
 )
@@ -55,6 +53,12 @@ from evaluation_tools.from_raycrafter.footprint_comparison import (
     footprint_entries,
     footprint_figures,
 )
+from evaluation_tools.from_raycrafter.image_rays import (
+    MAX_PLACING,
+    drawn_rays,
+    pair_ray_differences,
+    through_focus_against_curve,
+)
 from evaluation_tools.from_raycrafter.mtf_cutoff import zemax_cutoff_per_mm
 from evaluation_tools.from_raycrafter.overlays import (
     field_curvature_overlay,
@@ -62,11 +66,11 @@ from evaluation_tools.from_raycrafter.overlays import (
     widen_to_include,
 )
 from evaluation_tools.from_raycrafter.spot_convergence import (
+    declined,
     divergence_at_pupil_points,
     fine_rms_spot,
     ray_fan_at_pupil_points,
     rms_angle_urad,
-    rms_spot_at_offsets,
     rms_spot_at_pupil_points,
 )
 from evaluation_tools.from_raycrafter.strehl_evidence import (
@@ -115,11 +119,6 @@ def plain(value: Any) -> float | None:
 def stops_rays_at(spot: Any, traced: dict[str, np.ndarray], pattern_size: int) -> bool:
     """Whether an aperture stops any ray of a field, in either program."""
     return bool((~through(traced)).any() or spot.pattern_rays_through != pattern_size)
-
-
-def declined(reason: str) -> dict[str, str]:
-    """How a quantity RayCrafter does not give is recorded, with its own reason."""
-    return {"declined": reason or "no reason given"}
 
 
 def rays_on_image(
@@ -421,20 +420,6 @@ def geometric_slopes(rays: dict[str, np.ndarray], system: dict) -> tuple[np.ndar
 def image_space_index(system: dict) -> float:
     """The refractive index Zemax holds in front of the image (a mirror's is -1, so its size)."""
     return abs(system["surfaces"][-2]["index"])
-
-
-# Placing RayCrafter's survivors among Zemax's points costs the product of the two counts.
-MAX_PLACING = 50_000_000
-
-
-def drawn_rays(spot: Any) -> np.ndarray:
-    """``(n, 4)``: x, y (mm), dx/dz, dy/dz at the image of the rays of RayCrafter's spot diagram.
-
-    Its ray arrays also hold the quadrature rays its numbers come from (raycrafter #170), which
-    are at none of the pattern's points.
-    """
-    every = np.column_stack([spot.position_x, spot.position_y, spot.slope_x, spot.slope_y])
-    return every[spot.drawn]
 
 
 def light_share(bench: Bench, index: int, traced: dict[str, np.ndarray]) -> dict[str, Any]:
@@ -758,23 +743,11 @@ class Comparison:
         slope_x, slope_y = self.parity * slope_x, self.parity * slope_y
         # RayCrafter draws Zemax's own hexapolar grid (same rings, same order), so ray i is ray i.
         pattern_size = 1 + 3 * their_rings * (their_rings + 1)
-        pairs = [(point, point) for point in range(pattern_size)]
-        paired = can_pair(
-            pairs, pattern_size, len(spot.x), spot.pattern_rays_through, through(traced)
+        found = pair_ray_differences(
+            spot, np.column_stack([x, y, slope_x, slope_y]), through(traced), their_rings
         )
-        ours = drawn_rays(spot)
-        if paired:
-            mine, theirs, counts = pair_survivors(
-                pairs,
-                pattern_size,
-                ours,
-                np.column_stack([x, y, slope_x, slope_y]),
-                through(traced),
-            )
-            position = np.hypot(ours[mine, 0] - x[theirs], ours[mine, 1] - y[theirs])
-            slope = np.hypot(ours[mine, 2] - slope_x[theirs], ours[mine, 3] - slope_y[theirs])
-        else:
-            counts = {"raycrafter": pattern_size - spot.pattern_rays_through}
+        paired = found["paired"]
+        counts = found["stopped"]
         chief = self.chief_ray_mm(index)
         psf = self.bench.psf(index)
         result: dict[str, Any] = {
@@ -793,10 +766,10 @@ class Comparison:
             "raycrafter_pattern_refitted": bool(spot.pattern_rays_through != len(spot.x)),
             **light_share(self.bench, index, traced),
         }
-        if paired and len(mine):  # a field where no ray gets through in both has none to score
-            result["rays_compared"] = len(mine)
-            result["ray_position_worst_difference_mm"] = float(position.max())
-            result["ray_slope_worst_difference"] = float(slope.max())
+        if found.get("compared"):  # a field where no ray gets through in both has none to score
+            result["rays_compared"] = found["compared"]
+            result["ray_position_worst_difference_mm"] = found["position_worst_mm"]
+            result["ray_slope_worst_difference"] = found["slope_worst"]
         if self.afocal:
             result["divergence_urad"] = {  # Zemax: RMS spot radius as an angle, in mrad
                 "zemax": 1000 * number["rms_spot_centroid_afocal_units"],
@@ -949,21 +922,13 @@ class Comparison:
 
     def through_focus(self, index: int) -> dict[str, Any]:
         """RMS spot against focus where the two ranges overlap."""
-        ours = self.bench.through_focus(index)
-        if not len(ours.offsets):
-            return declined(ours.unavailable_reason)
-        path = self.folder / "rms_spot_vs_focus_curves.csv"
-        focus, values = zemax.curves(path)[f"Field  {index + 1}"]
-        order = np.argsort(self.parity * focus)  # along the light
-        focus, values = (self.parity * focus)[order], values[order]
-        inside = (focus >= ours.offsets[0]) & (focus <= ours.offsets[-1])
-        # RayCrafter's own curve at Zemax's offsets, not interpolated (evaluation #141)
-        mine = rms_spot_at_offsets(self.bench, index, focus[inside])
-        return {
-            "offset_mm": focus[inside].tolist(),
-            "zemax_mm": (values[inside] / 1000).tolist(),
-            "raycrafter_mm": mine.tolist(),
-        }
+        return through_focus_against_curve(
+            self.bench,
+            index,
+            self.folder / "rms_spot_vs_focus_curves.csv",
+            f"Field  {index + 1}",
+            self.parity,
+        )
 
     def strehl(self, index: int, psf: Any) -> dict[str, Any]:
         """Strehl ratio beside that of Zemax's Huygens PSF (three decimals)."""

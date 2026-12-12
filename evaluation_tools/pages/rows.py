@@ -228,6 +228,24 @@ def spot_row(
     return result
 
 
+def through_focus_row(label: str, curves: list[dict]) -> dict:
+    """An RMS spot against focus row: for each field's curve (``offset_mm``, ``zemax_mm``,
+    ``raycrafter_mm``) the largest difference as a percentage of the largest spot of Zemax's
+    curve, so that the focus counts; the row shows the largest over the fields."""
+    return row(
+        label,
+        largest(
+            100
+            * worst_absolute(curve["raycrafter_mm"], curve["zemax_mm"])
+            / np.nanmax(curve["zemax_mm"])
+            for curve in curves
+            if curve["zemax_mm"]  # a curve with no point where the two ranges overlap
+        ),
+        tolerances.RMS_SPOT_THROUGH_FOCUS,
+        "Where the two ranges overlap",
+    )
+
+
 def wavefront_row(
     label: str, ours: object, theirs: object, note: str = "", skip_missing: bool = False
 ) -> dict:

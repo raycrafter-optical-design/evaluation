@@ -20,6 +20,11 @@ SPOKES = 64  # even steps round the pupil
 GRID_ACROSS = 400  # points across the pupil of the even grid used where rays are stopped
 
 
+def declined(reason: str) -> dict[str, str]:
+    """How a quantity RayCrafter does not give is recorded, with its own reason."""
+    return {"declined": reason or "no reason given"}
+
+
 def pupil_quadrature() -> tuple[np.ndarray, np.ndarray, np.ndarray]:
     """Points over the unit pupil and the share of its area each stands for.
 

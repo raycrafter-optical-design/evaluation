@@ -32,8 +32,7 @@
   "45.7": "the chief ray's movement in um per degree of galvo angle, a fit in the template made for the explanation"
  },
  "twinkle_tube_lens": {
-  "22.2": "OpticStudio's version of the authors' older check, a name",
-  "32": "the old RMS spot's error (32 %) quoted as history of raycrafter #170"
+  "22.2": "OpticStudio's version of the authors' older check, a name"
  },
  "asphere_ACL2520U_flipped": {
   "1e-16": "B270's index difference from Zemax's, in the findings (raycrafter #216); no analysis file holds it"
@@ -102,8 +101,5 @@
   "0.4714": "a RayCrafter probe at the pinned commit (review of PR #166), not stored in the analysis files: RayCrafter's map RMS, waves, at another sampling (trace_wavefronts, 64 or 513 rays across) or Zemax's on-axis map (Zemax_reference_output, field_+0_deg/wavefront_map_grid.csv), which no row scores",
   "0.4790": "a RayCrafter probe at the pinned commit (review of PR #166), not stored in the analysis files: RayCrafter's map RMS, waves, at another sampling (trace_wavefronts, 64 or 513 rays across) or Zemax's on-axis map (Zemax_reference_output, field_+0_deg/wavefront_map_grid.csv), which no row scores",
   "0.4724": "a RayCrafter probe at the pinned commit (review of PR #166), not stored in the analysis files: RayCrafter's map RMS, waves, at another sampling (trace_wavefronts, 64 or 513 rays across) or Zemax's on-axis map (Zemax_reference_output, field_+0_deg/wavefront_map_grid.csv), which no row scores"
- },
- "Cousa": {
-  "0.78": "where the two bands of the surrogate's fit meet (blackbox_files/surrogates_range/Cousa.json, not committed; 0.405 to 0.78 um and 0.78 to 1.3 um): only its overall range, 0.405 to 1.3 um, is in the comparison files"
  }
 }

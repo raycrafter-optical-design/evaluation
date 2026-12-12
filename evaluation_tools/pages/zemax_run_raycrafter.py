@@ -41,6 +41,7 @@ from evaluation_tools.pages.zemax_run import (
     ZEMAX_COUNTS_STOPPED_RAYS_GENERAL,
     zemax_trusted,
 )
+from evaluation_tools.pages.zemax_run_ray_rows import focus_rows, ray_by_ray_rows
 
 F_NUMBER_WORKING_NOTE = (
     "Compared with Zemax's Working F/# (from the real marginal ray at the image), not its "
@@ -107,9 +108,11 @@ def raycrafter_rows(results: dict, optiland: dict, system: str = "") -> list[dic
                 "Zemax's is its chief ray's direction in object space",
             )
         )
+    rows += ray_by_ray_rows(sweep)
     optiland_fields = optiland[system]["fields"] if system in optiland else []
     rows += zemax_run_cases.raycrafter_refusal_rows(sweep)
     rows += raycrafter_spot_and_wavefront_rows(sweep, optiland_fields)
+    rows += focus_rows(sweep)
     rows += zemax_run_cases.wavefront_map_rows(sweep)
     rows += raycrafter_diffraction_rows(sweep["fields"], sweep["field_unit"])
     if "distortion_worst_difference_percent" in sweep:
