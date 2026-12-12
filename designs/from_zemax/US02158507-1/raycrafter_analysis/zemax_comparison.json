@@ -43,16 +43,55 @@
   "fields": [
    {
     "field_deg": 0.0,
+    "rays_by_ray": {
+     "paired": true,
+     "stopped": {
+      "points": 331,
+      "zemax": 0,
+      "raycrafter": 0,
+      "differ": 0
+     },
+     "compared": 331,
+     "position_worst_mm": 3.5215674820676668e-09,
+     "slope_worst": 1.0964385649403536e-10,
+     "field": 0.0
+    },
     "ray_fan_worst_difference_mm": 3.5215674820676668e-09,
     "ray_fan_one_program_percent": 0.0
    },
    {
     "field_deg": 7.0,
+    "rays_by_ray": {
+     "paired": true,
+     "stopped": {
+      "points": 331,
+      "zemax": 0,
+      "raycrafter": 0,
+      "differ": 0
+     },
+     "compared": 331,
+     "position_worst_mm": 0.00012170943438549742,
+     "slope_worst": 0.0005030598932093122,
+     "field": 7.0
+    },
     "ray_fan_worst_difference_mm": 0.00012171565260343797,
     "ray_fan_one_program_percent": 0.0
    },
    {
     "field_deg": 10.0,
+    "rays_by_ray": {
+     "paired": true,
+     "stopped": {
+      "points": 331,
+      "zemax": 0,
+      "raycrafter": 0,
+      "differ": 0
+     },
+     "compared": 331,
+     "position_worst_mm": 0.0005535322586327496,
+     "slope_worst": 0.0007093653794010835,
+     "field": 10.0
+    },
     "ray_fan_worst_difference_mm": 0.0005535416525646042,
     "ray_fan_one_program_percent": 0.0
    }

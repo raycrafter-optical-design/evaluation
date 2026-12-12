@@ -490,6 +490,13 @@ SURROGATE = {
         "Direction cosines: an error of 1e-6 moves a ray by 0.1 µm over 100 mm, the ray limit "
         "of evaluation #33.",
     ),
+    "RAY_SLOPE": Tolerance(
+        1e-6,
+        1e-5,
+        "",
+        "Slopes (dx/dz, dy/dz) of a surrogate's rays, as its direction cosines (RAY_DIRECTION): "
+        "an error of 1e-6 moves a ray by 0.1 µm over 100 mm, the ray limit of evaluation #33.",
+    ),
     "SURFACE_POSITION": Tolerance(
         1e-6, 1e-3, "mm", "The surrogate's planes are placed from Zemax's surfaces: rounding."
     ),

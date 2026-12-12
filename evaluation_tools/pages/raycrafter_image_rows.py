@@ -10,7 +10,7 @@ from typing import Callable
 
 import numpy as np
 
-from evaluation_tools.differences import largest, worst_absolute
+from evaluation_tools.differences import worst_absolute
 from evaluation_tools.pages import tolerances
 from evaluation_tools.pages.diffraction_rows import (
     RAYCRAFTER_STREHL_NOTE,
@@ -36,6 +36,7 @@ from evaluation_tools.pages.rows import (
     reported_wavefront_note,
     row,
     spot_row,
+    through_focus_row,
     wavefront_row,
 )
 
@@ -109,19 +110,7 @@ def spot_rows(results: dict) -> list[dict]:
     if stopped and not clear:
         rows.append(not_given("RMS spot against focus", OPERANDS_IGNORE_APERTURES))
     if focus:
-        rows.append(
-            row(
-                f"RMS spot against focus, {which}",
-                largest(
-                    100
-                    * worst_absolute(entry["raycrafter_mm"], entry["zemax_mm"])
-                    / np.nanmax(entry["zemax_mm"])
-                    for entry in focus
-                ),
-                tolerances.RMS_SPOT_THROUGH_FOCUS,
-                "Where the two ranges overlap",
-            )
-        )
+        rows.append(through_focus_row(f"RMS spot against focus, {which}", focus))
     scan = results.get("scan", {}).get("rms_spot_mm")
     if scan and stopped:
         rows.append(not_given("RMS spot against field", OPERANDS_IGNORE_APERTURES))

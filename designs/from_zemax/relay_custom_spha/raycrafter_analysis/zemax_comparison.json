@@ -42,6 +42,19 @@
   "fields": [
    {
     "field_deg": 0.0,
+    "rays_by_ray": {
+     "paired": true,
+     "stopped": {
+      "points": 331,
+      "zemax": 0,
+      "raycrafter": 0,
+      "differ": 0
+     },
+     "compared": 331,
+     "position_worst_mm": 1.1636956376106586e-08,
+     "slope_worst": 2.5551404691153876e-09,
+     "field": 0.0
+    },
     "ray_fan_worst_difference_mm": 1.1636950958404668e-08,
     "ray_fan_one_program_percent": 0.0,
     "rms_wavefront_map_waves": {

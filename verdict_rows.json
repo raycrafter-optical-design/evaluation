@@ -1052,6 +1052,11 @@
 "result": "match",
 "route_b": 0.1
 },
+"raycrafter|blackbox/Cousa|RMS spot against focus, every field": {
+"delta": 0.004741200607032341,
+"result": "match",
+"route_b": 0.1
+},
 "raycrafter|blackbox/Cousa|RMS wavefront against field": {
 "delta": 0.000632803317040867,
 "result": "match",
@@ -1066,6 +1071,16 @@
 "delta": 0.0,
 "result": "match",
 "route_b": 0.0
+},
+"raycrafter|blackbox/Cousa|Rays at the image, ray by ray: position": {
+"delta": 8.944514468943841e-07,
+"result": "match",
+"route_b": 0.0001
+},
+"raycrafter|blackbox/Cousa|Rays at the image, ray by ray: slope": {
+"delta": 2.5674188984248225e-06,
+"result": "partial",
+"route_b": 1e-06
 },
 "raycrafter|blackbox/Cousa|Strehl ratio, every field": {
 "delta": 0.0045786277471410175,
@@ -1112,6 +1127,11 @@
 "result": "match",
 "route_b": 0.1
 },
+"raycrafter|blackbox/LSM04-BB|RMS spot against focus, every field": {
+"delta": 6.303570275117505e-05,
+"result": "match",
+"route_b": 0.1
+},
 "raycrafter|blackbox/LSM04-BB|RMS wavefront against field": {
 "delta": 5.975068259014837e-06,
 "result": "match",
@@ -1126,6 +1146,16 @@
 "delta": 0.0,
 "result": "match",
 "route_b": 0.0
+},
+"raycrafter|blackbox/LSM04-BB|Rays at the image, ray by ray: position": {
+"delta": 3.9760996929298104e-08,
+"result": "match",
+"route_b": 0.0001
+},
+"raycrafter|blackbox/LSM04-BB|Rays at the image, ray by ray: slope": {
+"delta": 9.451899506129902e-10,
+"result": "match",
+"route_b": 1e-06
 },
 "raycrafter|blackbox/LSM04-BB|Strehl ratio, every field": {
 "delta": 0.001954013067991034,
@@ -1172,6 +1202,11 @@
 "result": "match",
 "route_b": 0.1
 },
+"raycrafter|blackbox/LSM54-850-in-system|RMS spot against focus, fields with no ray stopped": {
+"delta": 1.0562114160144503e-07,
+"result": "match",
+"route_b": 0.1
+},
 "raycrafter|blackbox/LSM54-850-in-system|RMS wavefront against field": {
 "delta": 0.007413193514501426,
 "result": "match",
@@ -1186,6 +1221,16 @@
 "delta": 0.0,
 "result": "match",
 "route_b": 0.0
+},
+"raycrafter|blackbox/LSM54-850-in-system|Rays at the image, ray by ray: position": {
+"delta": 7.369216348251939e-11,
+"result": "match",
+"route_b": 0.0001
+},
+"raycrafter|blackbox/LSM54-850-in-system|Rays at the image, ray by ray: slope": {
+"delta": 1.2408324368065865e-11,
+"result": "match",
+"route_b": 1e-06
 },
 "raycrafter|blackbox/LSM54-850-in-system|Strehl ratio, every field": {
 "delta": 0.00045673692227415994,
@@ -1232,6 +1277,11 @@
 "result": "match",
 "route_b": 0.1
 },
+"raycrafter|blackbox/LSM54-850|RMS spot against focus, every field": {
+"delta": 4.830443839366651e-07,
+"result": "match",
+"route_b": 0.1
+},
 "raycrafter|blackbox/LSM54-850|RMS wavefront against field": {
 "delta": 3.433126799512465e-08,
 "result": "match",
@@ -1246,6 +1296,16 @@
 "delta": 0.0,
 "result": "match",
 "route_b": 0.0
+},
+"raycrafter|blackbox/LSM54-850|Rays at the image, ray by ray: position": {
+"delta": 2.33143166996428e-10,
+"result": "match",
+"route_b": 0.0001
+},
+"raycrafter|blackbox/LSM54-850|Rays at the image, ray by ray: slope": {
+"delta": 3.5413659535249635e-12,
+"result": "match",
+"route_b": 1e-06
 },
 "raycrafter|blackbox/LSM54-850|Strehl ratio, every field": {
 "delta": 0.004835483517832473,
@@ -1292,6 +1352,11 @@
 "result": "match",
 "route_b": 0.1
 },
+"raycrafter|blackbox/SL50-2P2|RMS spot against focus, every field": {
+"delta": 0.0026880901607690463,
+"result": "match",
+"route_b": 0.1
+},
 "raycrafter|blackbox/SL50-2P2|RMS wavefront against field": {
 "delta": 9.002407048978867e-06,
 "result": "match",
@@ -1306,6 +1371,16 @@
 "delta": 0.0,
 "result": "match",
 "route_b": 0.0
+},
+"raycrafter|blackbox/SL50-2P2|Rays at the image, ray by ray: position": {
+"delta": 9.135518854003112e-07,
+"result": "match",
+"route_b": 0.0001
+},
+"raycrafter|blackbox/SL50-2P2|Rays at the image, ray by ray: slope": {
+"delta": 2.7043738840549188e-08,
+"result": "match",
+"route_b": 1e-06
 },
 "raycrafter|blackbox/SL50-2P2|Strehl ratio, every field": {
 "delta": 0.0019879067682032625,
@@ -6322,6 +6397,11 @@
 "result": "match",
 "route_b": 0.1
 },
+"raycrafter|from_zemax/SMOD4.5|RMS spot against focus, every field": {
+"delta": 2.2371402254634094e-09,
+"result": "match",
+"route_b": 0.1
+},
 "raycrafter|from_zemax/SMOD4.5|RMS wavefront against field": {
 "delta": 0.008670988157495396,
 "result": "partial",
@@ -6336,6 +6416,16 @@
 "delta": 0.0,
 "result": "match",
 "route_b": 0.0
+},
+"raycrafter|from_zemax/SMOD4.5|Rays at the image, ray by ray: position": {
+"delta": 6.218240129447692e-15,
+"result": "match",
+"route_b": 1e-06
+},
+"raycrafter|from_zemax/SMOD4.5|Rays at the image, ray by ray: slope": {
+"delta": 1.0326417053403977e-14,
+"result": "match",
+"route_b": 1e-08
 },
 "raycrafter|from_zemax/SMOD4.5|Strehl ratio, every field": {
 "delta": 0.07612755298719942,
@@ -6382,6 +6472,16 @@
 "result": "match",
 "route_b": 0.0
 },
+"raycrafter|from_zemax/US005899585_Example01P|Rays at the image, ray by ray: position": {
+"delta": 1.9798983811712672e-07,
+"result": "match",
+"route_b": 1e-06
+},
+"raycrafter|from_zemax/US005899585_Example01P|Rays at the image, ray by ray: slope": {
+"delta": 1.892800708875112e-08,
+"result": "match",
+"route_b": 1e-08
+},
 "raycrafter|from_zemax/US02158507-1|Chief ray at the image, every field": {
 "delta": 9.393931854617676e-09,
 "result": "match",
@@ -6412,6 +6512,16 @@
 "result": "match",
 "route_b": 0.0
 },
+"raycrafter|from_zemax/US02158507-1|Rays at the image, ray by ray: position": {
+"delta": 0.0005535322586327496,
+"result": "partial",
+"route_b": 1e-06
+},
+"raycrafter|from_zemax/US02158507-1|Rays at the image, ray by ray: slope": {
+"delta": 0.0007093653794010835,
+"result": "fail",
+"route_b": 1e-08
+},
 "raycrafter|from_zemax/US08964096-2|Chief ray at the image, every field": {
 "delta": 2.605381802567308e-05,
 "result": "partial",
@@ -6441,6 +6551,16 @@
 "delta": 0.0,
 "result": "match",
 "route_b": 0.0
+},
+"raycrafter|from_zemax/US08964096-2|Rays at the image, ray by ray: position": {
+"delta": 4.926616504619119e-05,
+"result": "partial",
+"route_b": 1e-06
+},
+"raycrafter|from_zemax/US08964096-2|Rays at the image, ray by ray: slope": {
+"delta": 1.4122827874708804e-06,
+"result": "partial",
+"route_b": 1e-08
 },
 "raycrafter|from_zemax/organgrinder_75mm_scan_lens|Chief ray at the image, every field": {
 "delta": 7.815970093361102e-14,
@@ -6482,6 +6602,11 @@
 "result": "match",
 "route_b": 0.1
 },
+"raycrafter|from_zemax/organgrinder_75mm_scan_lens|RMS spot against focus, every field": {
+"delta": 1.390042112160819e-09,
+"result": "match",
+"route_b": 0.1
+},
 "raycrafter|from_zemax/organgrinder_75mm_scan_lens|RMS wavefront against field": {
 "delta": 4.77901537787595e-11,
 "result": "match",
@@ -6496,6 +6621,16 @@
 "delta": 0.0,
 "result": "match",
 "route_b": 0.0
+},
+"raycrafter|from_zemax/organgrinder_75mm_scan_lens|Rays at the image, ray by ray: position": {
+"delta": 1.1653450041591244e-13,
+"result": "match",
+"route_b": 1e-06
+},
+"raycrafter|from_zemax/organgrinder_75mm_scan_lens|Rays at the image, ray by ray: slope": {
+"delta": 1.056034911495557e-15,
+"result": "match",
+"route_b": 1e-08
 },
 "raycrafter|from_zemax/organgrinder_75mm_scan_lens|Strehl ratio, every field": {
 "delta": 0.003540356508951459,
@@ -6552,6 +6687,11 @@
 "result": "match",
 "route_b": 0.1
 },
+"raycrafter|from_zemax/paraxial_excitation_chamber|RMS spot against focus, every field": {
+"delta": 1.2532550246360389e-11,
+"result": "match",
+"route_b": 0.1
+},
 "raycrafter|from_zemax/paraxial_excitation_chamber|RMS wavefront against field": {
 "delta": 8.688488539743133e-10,
 "result": "match",
@@ -6566,6 +6706,16 @@
 "delta": 0.0,
 "result": "match",
 "route_b": 0.0
+},
+"raycrafter|from_zemax/paraxial_excitation_chamber|Rays at the image, ray by ray: position": {
+"delta": 4.4038284130500384e-10,
+"result": "match",
+"route_b": 1e-06
+},
+"raycrafter|from_zemax/paraxial_excitation_chamber|Rays at the image, ray by ray: slope": {
+"delta": 1.1107649934270853e-16,
+"result": "match",
+"route_b": 1e-08
 },
 "raycrafter|from_zemax/paraxial_excitation_chamber|Strehl ratio, every field": {
 "delta": 0.0022441529223594103,
@@ -6591,6 +6741,16 @@
 "delta": 0.0,
 "result": "match",
 "route_b": 0.0
+},
+"raycrafter|from_zemax/relay_custom_spha|Rays at the image, ray by ray: position": {
+"delta": 1.1636956376106586e-08,
+"result": "match",
+"route_b": 1e-06
+},
+"raycrafter|from_zemax/relay_custom_spha|Rays at the image, ray by ray: slope": {
+"delta": 2.5551404691153876e-09,
+"result": "match",
+"route_b": 1e-08
 },
 "raycrafter|from_zemax/relay_custom_spha|Wavefront against Zemax's Wavefront Map, node by node, every field": {
 "delta": 5.847810171473435e-06,
@@ -6632,6 +6792,11 @@
 "result": "match",
 "route_b": 0.1
 },
+"raycrafter|from_zemax/scan_and_tube_lens_20240508|RMS spot against focus, every field": {
+"delta": 3.316008326709856e-11,
+"result": "match",
+"route_b": 0.1
+},
 "raycrafter|from_zemax/scan_and_tube_lens_20240508|RMS wavefront against field": {
 "delta": 0.004866390111065627,
 "result": "partial",
@@ -6646,6 +6811,16 @@
 "delta": 0.0,
 "result": "match",
 "route_b": 0.0
+},
+"raycrafter|from_zemax/scan_and_tube_lens_20240508|Rays at the image, ray by ray: position": {
+"delta": 7.105427357601002e-15,
+"result": "match",
+"route_b": 1e-06
+},
+"raycrafter|from_zemax/scan_and_tube_lens_20240508|Rays at the image, ray by ray: slope": {
+"delta": 6.3431662461392555e-15,
+"result": "match",
+"route_b": 1e-08
 },
 "raycrafter|from_zemax/scan_and_tube_lens_20240508|Strehl ratio, every field": {
 "delta": 0.0014581890680577247,
@@ -6667,6 +6842,11 @@
 "result": "match",
 "route_b": 0.1
 },
+"raycrafter|from_zemax/twinkle_collection|RMS spot against focus, fields with no ray stopped": {
+"delta": 5.095991280621669e-07,
+"result": "match",
+"route_b": 0.1
+},
 "raycrafter|from_zemax/twinkle_collection|Ray fan (tangential), every field": {
 "delta": 2.544010316851697e-07,
 "result": "match",
@@ -6676,6 +6856,16 @@
 "delta": 0.0,
 "result": "match",
 "route_b": 0.0
+},
+"raycrafter|from_zemax/twinkle_collection|Rays at the image, ray by ray: position": {
+"delta": 2.4018425992533565e-07,
+"result": "match",
+"route_b": 1e-06
+},
+"raycrafter|from_zemax/twinkle_collection|Rays at the image, ray by ray: slope": {
+"delta": 8.250897621713811e-09,
+"result": "match",
+"route_b": 1e-08
 },
 "raycrafter|from_zemax/twinkle_collection|Share of the light that gets through": {
 "delta": 0.0,
@@ -6777,6 +6967,11 @@
 "result": "match",
 "route_b": 0.1
 },
+"raycrafter|from_zemax/twinkle_scan_lens|Curved image, as in the file: RMS spot against focus, every field": {
+"delta": 5.843891338000761e-11,
+"result": "match",
+"route_b": 0.1
+},
 "raycrafter|from_zemax/twinkle_scan_lens|Curved image, as in the file: RMS wavefront against field": {
 "delta": 2.0799986774622248e-08,
 "result": "match",
@@ -6791,6 +6986,16 @@
 "delta": 0.0,
 "result": "match",
 "route_b": 0.0
+},
+"raycrafter|from_zemax/twinkle_scan_lens|Curved image, as in the file: Rays at the image, ray by ray: position": {
+"delta": 4.652266891904864e-14,
+"result": "match",
+"route_b": 1e-06
+},
+"raycrafter|from_zemax/twinkle_scan_lens|Curved image, as in the file: Rays at the image, ray by ray: slope": {
+"delta": 5.169723354329081e-16,
+"result": "match",
+"route_b": 1e-08
 },
 "raycrafter|from_zemax/twinkle_scan_lens|Curved image, as in the file: Strehl ratio, every field": {
 "delta": 0.0035187046970687197,
@@ -6852,6 +7057,11 @@
 "result": "match",
 "route_b": 0.1
 },
+"raycrafter|from_zemax/twinkle_scan_lens|RMS spot against focus, every field": {
+"delta": 3.8850990092705656e-11,
+"result": "match",
+"route_b": 0.1
+},
 "raycrafter|from_zemax/twinkle_scan_lens|RMS wavefront against field": {
 "delta": 7.304555571518989e-11,
 "result": "match",
@@ -6866,6 +7076,16 @@
 "delta": 0.0,
 "result": "match",
 "route_b": 0.0
+},
+"raycrafter|from_zemax/twinkle_scan_lens|Rays at the image, ray by ray: position": {
+"delta": 4.654470174964282e-14,
+"result": "match",
+"route_b": 1e-06
+},
+"raycrafter|from_zemax/twinkle_scan_lens|Rays at the image, ray by ray: slope": {
+"delta": 5.170692813938896e-16,
+"result": "match",
+"route_b": 1e-08
 },
 "raycrafter|from_zemax/twinkle_scan_lens|Strehl ratio, every field": {
 "delta": 0.0075798946823538715,
@@ -6942,6 +7162,11 @@
 "result": "match",
 "route_b": 0.1
 },
+"raycrafter|from_zemax/twinkle_tube_lens|Curved image, as in the file: RMS spot against focus, every field": {
+"delta": 3.142136607499395e-12,
+"result": "match",
+"route_b": 0.1
+},
 "raycrafter|from_zemax/twinkle_tube_lens|Curved image, as in the file: RMS wavefront against field": {
 "delta": 3.4991588523415607e-08,
 "result": "match",
@@ -6956,6 +7181,16 @@
 "delta": 0.0,
 "result": "match",
 "route_b": 0.0
+},
+"raycrafter|from_zemax/twinkle_tube_lens|Curved image, as in the file: Rays at the image, ray by ray: position": {
+"delta": 3.909622424937849e-14,
+"result": "match",
+"route_b": 1e-06
+},
+"raycrafter|from_zemax/twinkle_tube_lens|Curved image, as in the file: Rays at the image, ray by ray: slope": {
+"delta": 1.1107649934270853e-16,
+"result": "match",
+"route_b": 1e-08
 },
 "raycrafter|from_zemax/twinkle_tube_lens|Curved image, as in the file: Strehl ratio, every field": {
 "delta": 0.00035610623517789985,
@@ -7017,6 +7252,11 @@
 "result": "match",
 "route_b": 0.1
 },
+"raycrafter|from_zemax/twinkle_tube_lens|RMS spot against focus, every field": {
+"delta": 3.67048245731318e-12,
+"result": "match",
+"route_b": 0.1
+},
 "raycrafter|from_zemax/twinkle_tube_lens|RMS wavefront against field": {
 "delta": 8.564756691272759e-11,
 "result": "match",
@@ -7031,6 +7271,16 @@
 "delta": 0.0,
 "result": "match",
 "route_b": 0.0
+},
+"raycrafter|from_zemax/twinkle_tube_lens|Rays at the image, ray by ray: position": {
+"delta": 3.199450423506998e-14,
+"result": "match",
+"route_b": 1e-06
+},
+"raycrafter|from_zemax/twinkle_tube_lens|Rays at the image, ray by ray: slope": {
+"delta": 1.0079698791644121e-16,
+"result": "match",
+"route_b": 1e-08
 },
 "raycrafter|from_zemax/twinkle_tube_lens|Strehl ratio, every field": {
 "delta": 5.077290285115943e-05,

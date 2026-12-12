@@ -149,6 +149,9 @@ evaluation_tools/
     pupil_share.py           the share of a hexapolar pupil that gets through, with the range its
                              rings allow (evaluation #59)
     compare_optiland.py, compare_raycrafter.py   each tool against that run
+    raycrafter_rays_focus.py  Zemax's saved rays and RMS-spot-against-focus curves paired with RayCrafter's, for
+                             compare_raycrafter.compare_fields (black boxes too): each field's `rays_by_ray` and
+                             `through_focus`, and each other wavelength's `rays_by_ray` (evaluation #180)
     black_box_splice.py      the vendor's box put into an exported .zmx in place of its placeholder, before
                              Zemax loads it (stdlib only; the Zemax PC has no RayCrafter)
     psf_sections.py          RayCrafter's PSF on Zemax's Huygens pixel grid, field by field, for psf_plot.py
@@ -164,6 +167,8 @@ evaluation_tools/
                              RayCrafter's autofocus or Collimate run again
     folds.py                 what fold mirrors change: Zemax's surfaces along a straight path
     blocked_rays.py          pairing the rays where apertures stop some of them
+    image_rays.py            RayCrafter's rays against Zemax's one by one (`pair_ray_differences`) and its RMS spot against
+                             focus at Zemax's offsets (`through_focus_against_curve`): shared with from_zemax/ and blackbox/
     spot_convergence.py      RayCrafter's own rays summed finely, to explain spot differences, and
                              launched at Zemax's own pupil points where rays are stopped (#231); and the ray fans
                              traced at Zemax's own pupil points (#111)
@@ -199,6 +204,7 @@ evaluation_tools/
                            (vendor files, samples and surrogates are in the git-ignored blackbox_files/)
   pages/                   downloads.py (the download buttons on a design's page, #154), comparison.py (verdicts from tolerances), zemax_run.py (verdict rows
                            against our own Zemax run: Optiland's), zemax_run_raycrafter.py (RayCrafter's),
+                           zemax_run_ray_rows.py (RayCrafter's rays ray by ray and RMS spot against focus, designs made in Zemax and black boxes),
                            zemax_run_cases.py (rows only some
                            designs have), zemax_run_page.py (those rows as tables, with the
                            plots, as a page's block), rows.py, tolerances.py, bespoke_page.py, generic_page.py,

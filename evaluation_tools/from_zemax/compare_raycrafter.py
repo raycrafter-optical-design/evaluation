@@ -23,6 +23,10 @@ The other comparisons use flat images, to test everything else:
   Everything after the galvo is rotationally symmetric, so distances from the axis, spot sizes
   and wavefronts are comparable.
 
+Where Zemax saved them, ``compare_fields`` also scores RayCrafter's rays at the image ray by ray
+(``fields[].rays_by_ray``, and ``other_wavelengths[].rays_by_ray``) and its RMS spot against focus
+(``fields[].through_focus``), as the designs made in RayCrafter are (``raycrafter_rays_focus.py``).
+
 Writes ``raycrafter_analysis/zemax_comparison.json`` and ``raycrafter_analysis/figs/*.png``.
 """
 
@@ -67,6 +71,10 @@ from evaluation_tools.from_zemax.image_height_angles import (
 from evaluation_tools.from_zemax.make_zemax_reference import FIELD_SCAN_POINTS
 from evaluation_tools.from_zemax.psf_sections import FieldToDraw, psf_section_results
 from evaluation_tools.from_zemax.pupil_share import pupil_share
+from evaluation_tools.from_zemax.raycrafter_rays_focus import (
+    rays_one_by_one,
+    through_focus_of_field,
+)
 from evaluation_tools.mtf_plot import plot_zemax_mtf
 from evaluation_tools.plot_style import RAYCRAFTER_COLOUR, ZEMAX_MARKS
 from evaluation_tools.raycrafter_label import branch_text
@@ -419,6 +427,9 @@ def compare_fields(bench: Bench, design_dir: Path, system: str | None = None) ->
                 ),
             }
     rays = zemax.rays_by(folder / "rays_at_image.csv", "field")
+    # RayCrafter's spots drawn with Zemax's rings, so that its rays pair with Zemax's one by one
+    rings = run["settings"]["sampling"].get("ray_rings")
+    spots = bench.spots(rings=rings) if rings else []
     stopped_at_deg = {
         float(row["field"]): abs(float(angle))
         for row, angle in zip(numbers, angles)
@@ -462,6 +473,18 @@ def compare_fields(bench: Bench, design_dir: Path, system: str | None = None) ->
                     wavefront.rms_waves[nearest_row(wavefront.wavelengths_nm, 1000 * value)]
                 ).tolist(),
             }
+        rays_path = folder / f"rays_at_image_wavelength_{number}.csv"
+        if spots and rays_path.exists():
+            entry["rays_by_ray"] = other_wavelength_rays(
+                bench,
+                spots,
+                rays_path,
+                description,
+                numbers,
+                angles,
+                1000 * value,
+                (unit, within_deg, rings),
+            )
         result["other_wavelengths"].append(entry)
     first_stopped_deg = None
     if scanned:
@@ -528,6 +551,14 @@ def compare_fields(bench: Bench, design_dir: Path, system: str | None = None) ->
             entry["with_apertures"] = spot_and_wavefront_with_apertures(
                 bench, index, details, rays[number["field"]]
             )
+        if spots:
+            entry["rays_by_ray"] = rays_one_by_one(
+                spots[index], rays[number["field"]], description, rings
+            ) | {"field": float(field)}
+        if "with_apertures" not in entry:  # Zemax's operand counts the rays that apertures stop
+            focus = through_focus_of_field(bench, index, number["field"], folder, description)
+            if focus is not None:
+                entry["through_focus"] = focus
         fan = bench.ray_fan(index)
         if beyond_mm:
             pupil, theirs_mm = carried_fan(rays[number["field"]], float(field), beyond_mm)
@@ -588,6 +619,40 @@ def compare_fields(bench: Bench, design_dir: Path, system: str | None = None) ->
             )
         result["fields"].append(entry)
     return result
+
+
+def other_wavelength_rays(
+    bench: Bench,
+    spots: list,
+    path: Path,
+    description: dict,
+    numbers: list[dict],
+    angles: np.ndarray,
+    wavelength_nm: float,
+    pattern: tuple[str, float, int],
+) -> list[dict]:
+    """RayCrafter's rays against Zemax's, ray by ray, at each field of another wavelength.
+
+    ``path`` is Zemax's ``rays_at_image_wavelength_N.csv``. Only the fields RayCrafter has at
+    this wavelength are compared (a bench built from parts has the other wavelengths on axis
+    only); ``pattern`` is the field unit, how near an angle must be (``field_index``) and the
+    hexapolar rings. Each entry is ``rays_one_by_one`` with its ``field`` (Zemax's unit).
+    """
+    unit, within_deg, rings = pattern
+    traced = zemax.rays_by(path, "field")
+    found = []
+    for number, angle in zip(numbers, angles):
+        if number["field"] not in traced:
+            continue
+        try:
+            index = field_index(bench, angle, wavelength_nm, within_deg)
+        except ValueError:  # RayCrafter has no beam at this field and wavelength
+            continue
+        found.append(
+            rays_one_by_one(spots[index], traced[number["field"]], description, rings)
+            | {"field": number[f"field_y_{unit}"]}
+        )
+    return found
 
 
 def rms_wavefront_is_given(bench: Bench, index: int, design_dir: Path, system: str) -> bool:
