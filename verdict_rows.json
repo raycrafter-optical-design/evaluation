@@ -1,6 +1,6 @@
 {
 "optiland_version": "0.6.3",
-"raycrafter_pin": "3af3706a1e6d77b860a95c9c1d87f8cfd076abed",
+"raycrafter_pin": "3a1652956a0a87e35f600823a7bfd99759e200bd",
 "rows": {
 "optiland|from_zemax/SMOD4.5|Field curvature, FieldCurvature as it comes": {
 "delta": 0.0018737419502721747,
@@ -5938,12 +5938,12 @@
 "route_b": 0.0001
 },
 "raycrafter|from_raycrafter/objective_olympus_lumplfln40xw|Footprint at surface 1 (front face (the lens in the water)): largest radius": {
-"delta": 122.70438650013855,
+"delta": 122.76106283335118,
 "result": "fail",
 "route_b": 0.01
 },
 "raycrafter|from_raycrafter/objective_olympus_lumplfln40xw|Footprint at surface 1 (front face (the lens in the water)): ray X and Y limits": {
-"delta": 137.43334344279242,
+"delta": 139.7106860913331,
 "result": "fail",
 "route_b": 0.01
 },
@@ -6038,12 +6038,12 @@
 "route_b": 0.0001
 },
 "raycrafter|from_raycrafter/objective_olympus_xlumplfln20xw|Footprint at surface 1 (front face (the lens in the water)): largest radius": {
-"delta": 161.95793315864984,
+"delta": 162.00760041557376,
 "result": "fail",
 "route_b": 0.01
 },
 "raycrafter|from_raycrafter/objective_olympus_xlumplfln20xw|Footprint at surface 1 (front face (the lens in the water)): ray X and Y limits": {
-"delta": 164.4936275106844,
+"delta": 164.5530974106748,
 "result": "fail",
 "route_b": 0.01
 },

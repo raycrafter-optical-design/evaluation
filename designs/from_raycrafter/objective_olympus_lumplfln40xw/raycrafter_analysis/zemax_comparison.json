@@ -1,8 +1,8 @@
 {
  "versions": {
   "optiland": "0.6.3",
-  "raycrafter": "0.0.11.dev140+g3af3706a1",
-  "raycrafter_commit": "3af3706a1e6d77b860a95c9c1d87f8cfd076abed",
+  "raycrafter": "0.0.16.dev17+g3a1652956",
+  "raycrafter_commit": "3a1652956a0a87e35f600823a7bfd99759e200bd",
   "zospy": "2.2.0",
   "opticstudio": "24.1.3"
  },
@@ -541,11 +541,11 @@
     "label": "OLYMPUS-LUMPLFLN40XW-JPH08292374-EX1 (front)",
     "x_min_mm": -3.828551793609923,
     "x_max_mm": 3.8285517936095332,
-    "y_min_mm": -6.43702745220399,
-    "y_max_mm": 3.792824494838837,
-    "max_radius_mm": 6.503139568181651,
+    "y_min_mm": -6.503527611095217,
+    "y_max_mm": 3.865727863555936,
+    "max_radius_mm": 6.504794560752236,
     "aperture_diameter_mm": 6.0,
-    "fraction_inside": 0.878,
+    "fraction_inside": 0.8786666666666667,
     "fields": [
      0,
      1,
@@ -572,16 +572,16 @@
    "raycrafter_compared": {
     "x_min_mm": -3.828551793609923,
     "x_max_mm": 3.8285517936095332,
-    "y_min_mm": -6.43702745220399,
-    "y_max_mm": 3.792824494838837,
-    "max_radius_mm": 6.503139568181651
+    "y_min_mm": -6.503527611095217,
+    "y_max_mm": 3.865727863555936,
+    "max_radius_mm": 6.504794560752236
    },
    "differences_mm": {
     "x_min_mm": -1.3575237936099231,
     "x_max_mm": 1.3575237936095332,
-    "y_min_mm": -4.01315945220399,
-    "y_max_mm": 0.882037494838837,
-    "max_radius_mm": 3.583062568181651
+    "y_min_mm": -4.079659611095217,
+    "y_max_mm": 0.9549408635559358,
+    "max_radius_mm": 3.584717560752236
    },
    "rim_rays": {
     "rays_paired": 242,
@@ -620,7 +620,7 @@
     "y_max_mm": 3.6000393041471894,
     "max_radius_mm": 3.600039304147303,
     "aperture_diameter_mm": 7.6,
-    "fraction_inside": 0.8533333333333334,
+    "fraction_inside": 0.8515555555555556,
     "fields": [
      0,
      1,
