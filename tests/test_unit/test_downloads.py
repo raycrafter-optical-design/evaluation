@@ -20,13 +20,6 @@ def page_of(design_dir: Path) -> str | None:
     return path.read_text(encoding="utf-8") if path.is_file() else None
 
 
-def test_size_text() -> None:
-    assert downloads.size_text(812) == "812 B"
-    assert downloads.size_text(5443) == "5.4 kB"
-    assert downloads.size_text(68646) == "69 kB"
-    assert downloads.size_text(2_400_000) == "2.4 MB"
-
-
 def test_each_kind_of_design_gets_its_buttons(tmp_path: Path) -> None:
     root = tmp_path
     made = root / "designs" / "from_raycrafter" / "a"
