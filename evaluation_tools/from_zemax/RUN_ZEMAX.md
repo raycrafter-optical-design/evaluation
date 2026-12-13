@@ -200,7 +200,7 @@ other three surrogates); see log.md, "Cousa in the visible".
 
 A second run of the Cousa at 0, 3, 4, 5 and -5 deg (the 3 deg repeats `Cousa`'s as an overlap
 check; the vendor's file stops at 3 deg and calls +-5 deg usable). `Cousa`'s own output is not
-touched: this is a separate design with its own `Zemax_reference_output/`, using `Cousa`'s
+touched: this is a separate design (the PC needs `Cousa\vendor\`, as for `Cousa`'s own run) with its own `Zemax_reference_output/`, using `Cousa`'s
 `vendor/` files. One command, about as long as `Cousa`'s step 2 (about 20 to 40 minutes: five
 fields with Huygens PSFs and MTFs):
 

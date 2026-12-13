@@ -83,7 +83,7 @@ def compare_field(
     Raises
     ------
     FileNotFoundError
-        If a run, or the field's folder in it, is missing.
+        If a run, or the field's folder in it, is missing, or the two hold different files.
     """
     folders = [
         DESIGNS_FOLDER / name / OWN_FIELDS / f"field_{field}"
@@ -92,9 +92,13 @@ def compare_field(
     for folder in folders:
         if not folder.is_dir():
             raise FileNotFoundError(f"{folder} is missing: has the run been copied in?")
-    names = sorted(
-        {path.name for path in folders[0].iterdir()} & {path.name for path in folders[1].iterdir()}
-    )
+    first_names, second_names = ({path.name for path in folder.iterdir()} for folder in folders)
+    if first_names != second_names:
+        raise FileNotFoundError(
+            f"the runs' files differ: only in the first {sorted(first_names - second_names)}, "
+            f"only in the second {sorted(second_names - first_names)}"
+        )
+    names = sorted(first_names)
     return [(name, file_difference(folders[0] / name, folders[1] / name)) for name in names]
 
 

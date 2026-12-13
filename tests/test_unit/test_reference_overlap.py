@@ -30,3 +30,14 @@ def test_a_changed_number_fails(tmp_path, monkeypatch):
     write_run(tmp_path, "one", 4, 0.123456)
     write_run(tmp_path, "two", 2, 0.123999)
     assert overlap.main(["one", "two", "+3_deg"]) == 1
+
+
+def test_a_file_missing_from_one_run_is_an_error(tmp_path, monkeypatch):
+    import pytest
+
+    monkeypatch.setattr(overlap, "DESIGNS_FOLDER", tmp_path)
+    write_run(tmp_path, "one", 4, 0.1)
+    write_run(tmp_path, "two", 2, 0.1)
+    (tmp_path / "two" / overlap.OWN_FIELDS / "field_+3_deg" / "fan.csv").unlink()
+    with pytest.raises(FileNotFoundError):
+        overlap.compare_field("one", "two", "+3_deg")
