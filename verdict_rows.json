@@ -5757,6 +5757,126 @@
 "result": "match",
 "route_b": 0.0
 },
+"raycrafter|from_raycrafter/light_guide_3mm_NA059_two_condensers|Refractive index of each glass": {
+"delta": 0.0,
+"result": "match",
+"route_b": 1e-06
+},
+"raycrafter|from_raycrafter/light_guide_3mm_NA059_two_condensers|Surfaces: curvatures and conics": {
+"delta": 0.0,
+"result": "match",
+"route_b": 1e-12
+},
+"raycrafter|from_raycrafter/light_guide_3mm_NA059_two_condensers|Surfaces: thicknesses, gaps and semi-diameters": {
+"delta": 0.0,
+"result": "match",
+"route_b": 1e-09
+},
+"raycrafter|from_raycrafter/light_guide_3mm_NA059_two_condensers|The same rays: share whose fate differs": {
+"delta": 0.0,
+"result": "match",
+"route_b": 0.1
+},
+"raycrafter|from_raycrafter/light_guide_3mm_NA059_two_condensers|Throughput: share of the fibre's light on the detector": {
+"delta": 0.0,
+"result": "match",
+"route_b": 0.5
+},
+"raycrafter|from_raycrafter/light_guide_3mm_NA059_two_condensers|Zemax reads the aperture, fields, wavelength and afocal setting that were meant": {
+"delta": 0.0,
+"result": "match",
+"route_b": 0.0
+},
+"raycrafter|from_raycrafter/light_guide_5mm_NA059_curved_side_first|Refractive index of each glass": {
+"delta": 0.0,
+"result": "match",
+"route_b": 1e-06
+},
+"raycrafter|from_raycrafter/light_guide_5mm_NA059_curved_side_first|Surfaces: curvatures and conics": {
+"delta": 0.0,
+"result": "match",
+"route_b": 1e-12
+},
+"raycrafter|from_raycrafter/light_guide_5mm_NA059_curved_side_first|Surfaces: thicknesses, gaps and semi-diameters": {
+"delta": 0.0,
+"result": "match",
+"route_b": 1e-09
+},
+"raycrafter|from_raycrafter/light_guide_5mm_NA059_curved_side_first|The same rays: share whose fate differs": {
+"delta": 0.0,
+"result": "match",
+"route_b": 0.1
+},
+"raycrafter|from_raycrafter/light_guide_5mm_NA059_curved_side_first|Throughput: share of the fibre's light on the detector": {
+"delta": 0.0019102292266814924,
+"result": "match",
+"route_b": 0.5
+},
+"raycrafter|from_raycrafter/light_guide_5mm_NA059_curved_side_first|Zemax reads the aperture, fields, wavelength and afocal setting that were meant": {
+"delta": 0.0,
+"result": "match",
+"route_b": 0.0
+},
+"raycrafter|from_raycrafter/light_guide_5mm_NA059_three_lenses_250mm|Refractive index of each glass": {
+"delta": 0.0,
+"result": "match",
+"route_b": 1e-06
+},
+"raycrafter|from_raycrafter/light_guide_5mm_NA059_three_lenses_250mm|Surfaces: curvatures and conics": {
+"delta": 0.0,
+"result": "match",
+"route_b": 1e-12
+},
+"raycrafter|from_raycrafter/light_guide_5mm_NA059_three_lenses_250mm|Surfaces: thicknesses, gaps and semi-diameters": {
+"delta": 0.0,
+"result": "match",
+"route_b": 1e-09
+},
+"raycrafter|from_raycrafter/light_guide_5mm_NA059_three_lenses_250mm|The same rays: share whose fate differs": {
+"delta": 0.0,
+"result": "match",
+"route_b": 0.1
+},
+"raycrafter|from_raycrafter/light_guide_5mm_NA059_three_lenses_250mm|Throughput: share of the fibre's light on the detector": {
+"delta": 0.028642816803486904,
+"result": "match",
+"route_b": 0.5
+},
+"raycrafter|from_raycrafter/light_guide_5mm_NA059_three_lenses_250mm|Zemax reads the aperture, fields, wavelength and afocal setting that were meant": {
+"delta": 0.0,
+"result": "match",
+"route_b": 0.0
+},
+"raycrafter|from_raycrafter/light_guide_5mm_NA059_two_condensers|Refractive index of each glass": {
+"delta": 0.0,
+"result": "match",
+"route_b": 1e-06
+},
+"raycrafter|from_raycrafter/light_guide_5mm_NA059_two_condensers|Surfaces: curvatures and conics": {
+"delta": 0.0,
+"result": "match",
+"route_b": 1e-12
+},
+"raycrafter|from_raycrafter/light_guide_5mm_NA059_two_condensers|Surfaces: thicknesses, gaps and semi-diameters": {
+"delta": 0.0,
+"result": "match",
+"route_b": 1e-09
+},
+"raycrafter|from_raycrafter/light_guide_5mm_NA059_two_condensers|The same rays: share whose fate differs": {
+"delta": 0.0,
+"result": "match",
+"route_b": 0.1
+},
+"raycrafter|from_raycrafter/light_guide_5mm_NA059_two_condensers|Throughput: share of the fibre's light on the detector": {
+"delta": 0.012465460558963581,
+"result": "match",
+"route_b": 0.5
+},
+"raycrafter|from_raycrafter/light_guide_5mm_NA059_two_condensers|Zemax reads the aperture, fields, wavelength and afocal setting that were meant": {
+"delta": 0.0,
+"result": "match",
+"route_b": 0.0
+},
 "raycrafter|from_raycrafter/objective_at_infinity_AC254-050-A|Chief ray at the image, every field": {
 "delta": 3.481218735501557e-08,
 "result": "match",
