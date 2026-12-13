@@ -196,6 +196,26 @@ replaced by `blackbox_files/surrogates_range/Cousa.json` with RayCrafter's
 `scripts/make_catalogs.py --vendor Whitebox` (a folder `black_boxes/` holding that file and the
 other three surrogates); see log.md, "Cousa in the visible".
 
+## Cousa to 5 degrees: `Cousa_wide_field`
+
+A second run of the Cousa at 0, 3, 4, 5 and -5 deg (the 3 deg repeats `Cousa`'s as an overlap
+check; the vendor's file stops at 3 deg and calls +-5 deg usable). `Cousa`'s own output is not
+touched: this is a separate design with its own `Zemax_reference_output/`, using `Cousa`'s
+`vendor/` files. One command, about as long as `Cousa`'s step 2 (about 20 to 40 minutes: five
+fields with Huygens PSFs and MTFs):
+
+```
+cd "<project folder>\evaluation\evaluation_tools\from_zemax"
+uv run make_zemax_reference.py --pending --list              # lists Cousa_wide_field, "no run yet"
+uv run make_zemax_reference.py Cousa_wide_field              # Zemax_reference_output/ of that design
+```
+
+Success: it ends with no `FAILED`, `run.json` has the one SEAWATER warning, and
+`designs\blackbox\Cousa_wide_field\Zemax_reference_output\own_fields\` has `field_+0_deg`,
+`field_+3_deg`, `field_+4_deg`, `field_+5_deg` and `field_-5_deg`. Wait for Dropbox; do not run
+`git pull` on the PC. On the Mac, `python -m evaluation_tools.blackbox.reference_overlap Cousa
+Cousa_wide_field +3_deg` must say `OVERLAP PASS` before 4 and 5 deg are used.
+
 ## Pictures of the layout
 
 `uv run save_zemax_layouts.py` saves Zemax's 3D layout of every folded design made in RayCrafter,

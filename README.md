@@ -188,6 +188,7 @@ evaluation_tools/
     probe_blackbox.py        on the Zemax PC: what OpticStudio's API gives through a vendor's box
                              (`--transmission`: only what Zemax says of its loss, raycrafter #289)
     transmission_probe.py    the `--transmission` steps: polarised and unpolarised intensity through the box, with controls
+    reference_overlap.py     two Zemax runs of a lens compared at the field they share (Cousa_wide_field against Cousa at 3 deg)
     pupil.py                 a file's entrance pupil: a diameter, or Float By Stop Size (Cousa)
     sample_blackbox.py       on the Zemax PC: rays through the forward boxes, for fitting (#31); Cousa in two bands, 0.40 to 1.30 um, to 7 deg
     ray_transfer.py          the surrogate: ray-transfer and clipping polynomials (#29)
@@ -271,6 +272,8 @@ designs/blackbox/<lens>/   (a vendor's black-box lens, e.g. Thorlabs SL50-2P2, o
                            inserted_surfaces, the lenses added behind the box; replaced_glass, a
                            glass of the vendor's file replaced by script
   Zemax_reference_output/  Zemax through the vendor's box; ground truth, never edited
+                           (a second reference set of the same box, e.g. `Cousa_wide_field`, is its own
+                           folder with only zemax_analyses.*, naming `../Cousa/vendor/`: no page)
   optiland_analysis/       the surrogate in Optiland against that output (README.md lists the files)
   <lens>.raycrafter        the bench built in RayCrafter from parts (the page's download; written by
                            raycrafter_comparison.py, or `--bench-only` to write just it)
