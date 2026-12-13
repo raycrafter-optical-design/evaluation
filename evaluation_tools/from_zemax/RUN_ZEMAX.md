@@ -62,6 +62,25 @@ over the `.zmx` in OpticStudio.
 A **warning** starting `as_exported:` means that Zemax read the file differently from what the design
 says (aperture, fields, wavelength, afocal image space). That is a result: keep it.
 
+## Light guides (`light_guide_*`, raycrafter #330)
+
+Four fibre-end designs in `designs/from_raycrafter/`. Zemax is not asked for its field analyses (a
+light guide has none that mean anything); instead it traces a ray set that is committed with each
+design (`light_guide_rays.npz`, 262144 rays), from the fibre face to the image surface, and writes every
+ray's raw result. In the `from_zemax` folder:
+
+```
+uv run make_zemax_reference.py --pending --list     # the four, and what each will do
+uv run make_zemax_reference.py light_guide_5mm_NA059_two_condensers light_guide_3mm_NA059_two_condensers light_guide_5mm_NA059_curved_side_first light_guide_5mm_NA059_three_lenses_250mm
+```
+
+(`--pending` does the same while nothing else is waiting.) Each takes a few minutes (the rays are
+traced in chunks of 10000; the log says how far it has got). The script stops that design if the ray
+set is not the one `zemax_analyses.json` records (wait for Dropbox), or if two test rays do not land
+where a straight run through the gap puts them. It writes `as_exported/light_guide_rays_traced.npz`
+and `light_guide_rays_run.json` (and `run.json` records the ray set's SHA-256 and the counts). Zemax
+does not say how much light reaches a detector: that is counted afterwards, on the Mac.
+
 ## Physical Optics Propagation, the tie-breaker (evaluation #160)
 
 Zemax's FFT and Huygens MTFs differ by more than S for three designs, so their MTF rows are

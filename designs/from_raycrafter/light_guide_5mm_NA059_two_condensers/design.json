@@ -1,0 +1,20 @@
+{
+ "name": "light_guide_5mm_NA059_two_condensers",
+ "group": "light_guide_throughput",
+ "title": "Light guide, 5 mm core, NA 0.59: two condensers onto a 4 mm detector",
+ "summary": "A 5 mm core fibre end, NA 0.59, at the front focus of an ACL5040U aspheric condenser (flat side to the fibre) with a second ACL5040U behind it, autofocused onto a round 4 mm detector, 555 nm, even radiance within the NA. The image of the core is 1:1, so the detector (4 mm) is smaller than it.",
+ "tests": "Light delivered for a light guide (raycrafter #330): the throughput of a fibre end onto a detector, checked in Zemax by a direct trace of a ray set made from the fibre's definition. A fibre image the detector is too small for.",
+ "raycrafter_issues": [
+  330
+ ],
+ "raycrafter_project": "light_guide_5mm_NA059_two_condensers.raycrafter",
+ "zmx": "light_guide_5mm_NA059_two_condensers.zmx",
+ "wavelengths_um": [
+  0.555
+ ],
+ "lede": "A fibre end imaged one to one by two aspheric condensers onto a detector smaller than its core, so the detector's share of the area limits the throughput. <!--more--> Zemax has no throughput number for a fibre end, so it traces a ray set made from the fibre's own definition (even radiance within the NA, even over the core) through the exported file, and the share that lands on the detector is counted. RayCrafter's Light delivered is held against that count, and its own trace of the same rays against Zemax's ray by ray.",
+ "export_leaves_out": [
+  "- the detector",
+  "- the light guide (its points are written as object fields, but RayCrafter launches each point's cone about the axis, object-space telecentric, which Zemax's object fields, aimed at the stop, do not reproduce)"
+ ]
+}

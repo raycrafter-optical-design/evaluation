@@ -1,0 +1,11 @@
+{
+ "raycrafter": "light_guide_5mm_NA059_curved_side_first.raycrafter",
+ "raycrafter_sha256": "edb9a3ab9086e447da2f1a28ac9b55c4fb868d3d8d61ea484ad37cea8669e2de",
+ "zmx": "light_guide_5mm_NA059_curved_side_first.zmx",
+ "zmx_sha256": "77209d97de54f14ae35c3cbeeb83df3b24fd3c3252fef682af4bf87f37dda060",
+ "versions": {
+  "optiland": "0.6.3",
+  "raycrafter": "0.0.16.dev26+g192aa4f78",
+  "raycrafter_commit": "192aa4f78d7340a7ca9baaf80fa0737ae7fc2e2f"
+ }
+}

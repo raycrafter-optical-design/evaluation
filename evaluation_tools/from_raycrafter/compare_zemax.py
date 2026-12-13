@@ -1326,10 +1326,13 @@ def write_readme(design_dir: Path, figures: dict[str, str]) -> None:
     ]
     if "ray_differences" not in figures:  # rays not paired (``cut_beam``, or a rim that cuts)
         lines = [line for line in lines if "ray_differences" not in line]
+    if "spots" not in figures:  # a light guide has no spot diagram
+        lines = [line for line in lines if "figs/spots.png" not in line]
     rest = [name for name in figures if name not in ("layout", "spots", "ray_differences")]
     other = {
         "layout_3d": "RayCrafter's 3D scene from three sides",
         "stopped_rays": "The pupil: which rays get through",
+        "light_guide_image": "Where a sample of the rays land on the image surface, both programs",
         "height_distortion": "Distortion against object height, both programs",
         "strehl_zemax_spread": "Strehl ratio against field: each of Zemax's own numbers, the band "
         "between them, and RayCrafter's",
@@ -1347,11 +1350,14 @@ def compare_design(design_dir: Path) -> Path:
         problems.append("the Zemax output is of another export")
     if problems:
         raise SystemExit(f"{design_dir.name}: " + "; ".join(problems))
-    # Imported here: ``cut_beam`` builds on this module.
-    from evaluation_tools.from_raycrafter import cut_beam
+    # Imported here: ``cut_beam`` and ``light_guide_throughput`` build on this module.
+    from evaluation_tools.from_raycrafter import cut_beam, light_guide_throughput
 
     settings = cut_beam.cut_beam_settings(design_dir)
-    if settings is None:
+    guide_settings = light_guide_throughput.light_guide_settings(design_dir)
+    if guide_settings is not None:  # a fibre end: its throughput, by a count of Zemax's rays
+        comparison = light_guide_throughput.LightGuideComparison(design_dir, guide_settings)
+    elif settings is None:
         comparison = Comparison(design_dir)
     else:
         comparison = cut_beam.CutBeamComparison(design_dir, settings)

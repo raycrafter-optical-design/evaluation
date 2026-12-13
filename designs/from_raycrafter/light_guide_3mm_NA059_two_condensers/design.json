@@ -1,0 +1,20 @@
+{
+ "name": "light_guide_3mm_NA059_two_condensers",
+ "group": "light_guide_throughput",
+ "title": "Light guide, 3 mm core, NA 0.59: two condensers onto a 4 mm detector",
+ "summary": "As the 5 mm design with a 3 mm core: the same two ACL5040U condensers (the first flat side to the fibre), autofocused onto a round 4 mm detector, 555 nm. The image of the core fits inside the detector, so nearly all the light should land on it.",
+ "tests": "Light delivered for a light guide (raycrafter #330) where the image of the core fits inside the detector: the throughput should be the whole of the light.",
+ "raycrafter_issues": [
+  330
+ ],
+ "raycrafter_project": "light_guide_3mm_NA059_two_condensers.raycrafter",
+ "zmx": "light_guide_3mm_NA059_two_condensers.zmx",
+ "wavelengths_um": [
+  0.555
+ ],
+ "lede": "The same two condensers with a core small enough for its image to fit on the detector, so nearly all the light should arrive: a check that the ray set and the count give full throughput where it is full. <!--more--> Zemax has no throughput number for a fibre end, so it traces a ray set made from the fibre's own definition (even radiance within the NA, even over the core) through the exported file, and the share that lands on the detector is counted. RayCrafter's Light delivered is held against that count, and its own trace of the same rays against Zemax's ray by ray.",
+ "export_leaves_out": [
+  "- the detector",
+  "- the light guide (its points are written as object fields, but RayCrafter launches each point's cone about the axis, object-space telecentric, which Zemax's object fields, aimed at the stop, do not reproduce)"
+ ]
+}
