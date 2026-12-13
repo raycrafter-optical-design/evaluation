@@ -53,7 +53,11 @@ def export_text(project: Path) -> str:
     cosmetic or what the project's ``design.json`` expects (``export_leaves_out``).
     """
     description = project.parent / "design.json"
-    expected = load_json(description).get("export_leaves_out", []) if description.exists() else []
+    settings = load_json(description) if description.exists() else {}
+    expected = settings.get("export_leaves_out", [])
+    # A flat window has no focal length: RayCrafter's check for an afocal output divides by its
+    # zero power (numpy's warning). A design that has one says so, and only that is let through.
+    expected_numpy = settings.get("export_expected_numpy_warnings", [])
     bench = Bench(empty=True)
     bench.load_project(project)
 
@@ -64,6 +68,8 @@ def export_text(project: Path) -> str:
                 warnings.simplefilter("always")
                 to_export.save_zmx(exported)
             for warning in raised:
+                if str(warning.message) in expected_numpy:
+                    continue
                 if not only_expected(str(warning.message), expected):
                     warnings.warn(warning.message, warning.category, stacklevel=3)
             return exported.read_text(encoding="utf-8")  # reading makes line endings plain

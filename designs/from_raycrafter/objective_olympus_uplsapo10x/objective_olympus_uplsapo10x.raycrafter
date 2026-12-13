@@ -1,0 +1,271 @@
+{
+  "format": "raycrafter-project",
+  "format_version": 35,
+  "written_by": "RayCrafter 0.0.16.dev26+g192aa4f78",
+  "elements": [
+    {
+      "type": "window",
+      "front_z_mm": 96.03,
+      "diameter_mm": 25.0,
+      "thickness_mm": 0.17,
+      "material": "MODEL nd=1.521 Vd=56.02",
+      "coating": "Uncoated",
+      "medium_after": "air",
+      "label": "",
+      "assembly": null,
+      "locked_to_next": false,
+      "is_stop": false,
+      "is_back_aperture": false
+    },
+    {
+      "type": "lens",
+      "part": {
+        "vendor": "Other",
+        "part_number": "OLYMPUS-UPLSAPO10X-US7158310-EMB4",
+        "mount_type": null,
+        "clear_diameter_mm": 15.6
+      },
+      "front_z_mm": 100.0,
+      "flipped": false,
+      "surfaces": [
+        {
+          "radius_mm": -10.0179,
+          "thickness_after_mm": 6.067,
+          "material_after": "S-NBH52",
+          "conic": 0.0,
+          "aspheric_coefficients": [],
+          "semi_aperture_mm": 3.1,
+          "is_own_stop": false
+        },
+        {
+          "radius_mm": 55.2737,
+          "thickness_after_mm": 2.7505,
+          "material_after": "S-FPL51",
+          "conic": 0.0,
+          "aspheric_coefficients": [],
+          "semi_aperture_mm": 5.65,
+          "is_own_stop": false
+        },
+        {
+          "radius_mm": -9.2112,
+          "thickness_after_mm": 0.2125000000000199,
+          "material_after": "air",
+          "conic": 0.0,
+          "aspheric_coefficients": [],
+          "semi_aperture_mm": 5.9,
+          "is_own_stop": false
+        },
+        {
+          "radius_mm": 83.9358,
+          "thickness_after_mm": 4.0793,
+          "material_after": "K-GFK70",
+          "conic": 0.0,
+          "aspheric_coefficients": [],
+          "semi_aperture_mm": 6.65,
+          "is_own_stop": false
+        },
+        {
+          "radius_mm": -35.6271,
+          "thickness_after_mm": 1.1099999999999994,
+          "material_after": "air",
+          "conic": 0.0,
+          "aspheric_coefficients": [],
+          "semi_aperture_mm": 7.2,
+          "is_own_stop": false
+        },
+        {
+          "radius_mm": 11.8739,
+          "thickness_after_mm": 4.5781,
+          "material_after": "S-FPL53",
+          "conic": 0.0,
+          "aspheric_coefficients": [],
+          "semi_aperture_mm": 7.8,
+          "is_own_stop": false
+        },
+        {
+          "radius_mm": null,
+          "thickness_after_mm": 6.506799999999998,
+          "material_after": "air",
+          "conic": 0.0,
+          "aspheric_coefficients": [],
+          "semi_aperture_mm": 7.55,
+          "is_own_stop": false
+        },
+        {
+          "radius_mm": 10.2087,
+          "thickness_after_mm": 3.6739,
+          "material_after": "S-FPL53",
+          "conic": 0.0,
+          "aspheric_coefficients": [],
+          "semi_aperture_mm": 5.7,
+          "is_own_stop": false
+        },
+        {
+          "radius_mm": -9.8106,
+          "thickness_after_mm": 1.2763,
+          "material_after": "N-KZFS2",
+          "conic": 0.0,
+          "aspheric_coefficients": [],
+          "semi_aperture_mm": 5.55,
+          "is_own_stop": false
+        },
+        {
+          "radius_mm": 8.265,
+          "thickness_after_mm": 5.640199999999965,
+          "material_after": "air",
+          "conic": 0.0,
+          "aspheric_coefficients": [],
+          "semi_aperture_mm": 4.55,
+          "is_own_stop": false
+        },
+        {
+          "radius_mm": -6.391200000000001,
+          "thickness_after_mm": 2.7687,
+          "material_after": "S-FSL5",
+          "conic": 0.0,
+          "aspheric_coefficients": [],
+          "semi_aperture_mm": 4.7,
+          "is_own_stop": false
+        },
+        {
+          "radius_mm": -19.9601,
+          "thickness_after_mm": 3.2167,
+          "material_after": "S-FPL51",
+          "conic": 0.0,
+          "aspheric_coefficients": [],
+          "semi_aperture_mm": 5.95,
+          "is_own_stop": false
+        },
+        {
+          "radius_mm": -12.7726,
+          "thickness_after_mm": 0.12999999999999545,
+          "material_after": "air",
+          "conic": 0.0,
+          "aspheric_coefficients": [],
+          "semi_aperture_mm": 6.75,
+          "is_own_stop": false
+        },
+        {
+          "radius_mm": null,
+          "thickness_after_mm": 3.0324,
+          "material_after": "S-FPL51",
+          "conic": 0.0,
+          "aspheric_coefficients": [],
+          "semi_aperture_mm": 7.2,
+          "is_own_stop": false
+        },
+        {
+          "radius_mm": -16.8356,
+          "thickness_after_mm": 0.0,
+          "material_after": "air",
+          "conic": 0.0,
+          "aspheric_coefficients": [],
+          "semi_aperture_mm": 7.4,
+          "is_own_stop": false
+        },
+        {
+          "radius_mm": null,
+          "thickness_after_mm": 1.0,
+          "material_after": "air",
+          "conic": 0.0,
+          "aspheric_coefficients": [],
+          "semi_aperture_mm": 7.2,
+          "is_own_stop": true
+        }
+      ],
+      "medium_after": "air",
+      "label": "",
+      "assembly": null,
+      "locked_to_next": false,
+      "is_stop": true,
+      "is_back_aperture": false
+    }
+  ],
+  "assemblies": [],
+  "next_assembly": 1,
+  "fields": [
+    {
+      "kind": "object_point",
+      "height_x_mm": 0.0,
+      "height_y_mm": 0.0,
+      "numerical_aperture": 0.4,
+      "wavelength_nm": 520.0,
+      "colour": null
+    },
+    {
+      "kind": "object_point",
+      "height_x_mm": 0.0,
+      "height_y_mm": 0.6625,
+      "numerical_aperture": 0.4,
+      "wavelength_nm": 520.0,
+      "colour": null
+    },
+    {
+      "kind": "object_point",
+      "height_x_mm": 0.0,
+      "height_y_mm": 1.325,
+      "numerical_aperture": 0.4,
+      "wavelength_nm": 520.0,
+      "colour": null
+    }
+  ],
+  "selected_field": 2,
+  "image_z_mm": 155.0424,
+  "image_tangential_radius_mm": null,
+  "image_sagittal_radius_mm": null,
+  "image_semi_aperture_mm": null,
+  "image_gap_locked": false,
+  "source_z_mm": 96.029999,
+  "source_gap_locked": false,
+  "rays_per_field": 5,
+  "colour_rule": "angle",
+  "colour_rule_automatic": true,
+  "detector": null,
+  "fields_fill_stop": true,
+  "stop_fill_fraction": 1.0,
+  "scan_mirror": {
+    "enabled": false,
+    "minor_diameter_mm": 10.0,
+    "thickness_mm": 0.0,
+    "max_scan_angle_deg": 5.0,
+    "laser_diameter_mm": 4.0,
+    "angle_count": 3,
+    "underfilled": false
+  },
+  "beam_profile": "uniform",
+  "gaussian_fill_factor": 1.0,
+  "source_medium": "air",
+  "evaluation_plane_separate": false,
+  "evaluation_z_mm": null,
+  "tolerances": {
+    "decentre_mm": 0.05,
+    "tilt_deg": 0.05,
+    "gap_mm": 0.05,
+    "elements": [],
+    "compensator_gaps": [],
+    "auto_pick_gap": true,
+    "included": [
+      "decentre_mm",
+      "tilt_deg",
+      "gap_mm",
+      "focal_length_percent",
+      "centre_thickness_mm",
+      "wedge_deg",
+      "source"
+    ],
+    "monte_carlo_builds": 500,
+    "seed": 1,
+    "wavelengths_nm": [],
+    "strehl_drop": 0.02,
+    "source_decentre_mm": 0.1,
+    "source_tilt_deg": 0.08333333333333333,
+    "source_gap_mm": 0.5
+  },
+  "tissue_phantom": null,
+  "emitter": null,
+  "source_medium_before_phantom": null,
+  "source_gap_tissue": null,
+  "light_guide": null,
+  "imported_from": null,
+  "named_designs": []
+}
