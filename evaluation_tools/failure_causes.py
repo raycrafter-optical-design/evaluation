@@ -85,7 +85,7 @@ TEXT_RULES: list[tuple[str, str]] = [
     (
         DEFINITION,
         r"different meaning|Working F/#|Image Space F/#|its own way|paraxial pupils|"
-        r"which is an angle|counts the rays|data for .* differ",
+        r"which is an angle|counts the rays|data for .* differ|taken over different rays",
     ),
     (SAMPLING, r"sampling|hexapolar|quadrature|decimals"),
     (CONVENTION, r"sign is opposite|signs may|reversed after|taken as degrees|global axes"),

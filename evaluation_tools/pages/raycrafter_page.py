@@ -41,6 +41,7 @@ from evaluation_tools.pages.raycrafter_rows import (
     is_mtf_sampling_warning,
     light_through_rows,
     mirror_rows,
+    mirrored_pupil,
     paired_ray_rows,
     stopped_rows,
     stops_rays,
@@ -170,7 +171,7 @@ def verdict_rows(results: dict) -> list[dict]:
     rows += extra_field_rows(
         results.get("extra_fields", []), results["afocal"], results.get("scan", {})
     )
-    rows += footprint_rows(results.get("footprints", []))
+    rows += footprint_rows(results.get("footprints", []), mirrored_pupil(fields))
     if "per_ray_opd" in results:  # the ideal-lens probe (raycrafter #217)
         rows += opd_probe_rows(results["per_ray_opd"])
     if "distortion" in results:

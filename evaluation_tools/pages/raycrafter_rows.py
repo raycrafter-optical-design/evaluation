@@ -181,6 +181,36 @@ def mirror_rows(mirrors: dict | None) -> list[dict]:
     return rows
 
 
+# The cause of the ray-by-ray rows where the pupil is launched mirrored (raycrafter #325).
+MIRRORED_PUPIL_NOTE = (
+    ". Cause: the pupil is mirrored (raycrafter #325); the differences are the size of the "
+    "pupil, yet the divergence of the rays that get through agrees"
+)
+MIRRORED_PUPIL_POSITION_MM = 1.0  # a ray position difference this large is not a tolerance matter
+MIRRORED_PUPIL_DIVERGENCE = 1e-5  # relative: the same rays, only labelled the other way round
+
+
+def mirrored_pupil(fields: list[dict]) -> bool:
+    """Whether the ray-by-ray differences have the signature of a mirrored pupil (raycrafter #325).
+
+    Rays at the image differ by more than a millimetre at some field, yet the divergence of the
+    rays that get through, which does not depend on how the pupil is labelled, agrees with
+    Zemax's at every field where both give it. Nothing is guessed: no divergence, no signature.
+    """
+    far_apart = any(
+        entry.get("ray_position_worst_difference_mm", 0) > MIRRORED_PUPIL_POSITION_MM
+        for entry in fields
+    )
+    divergences = [
+        entry["divergence_urad_through"] for entry in fields if entry.get("divergence_urad_through")
+    ]
+    agree = bool(divergences) and all(
+        abs(each["zemax"] - each["raycrafter"]) <= MIRRORED_PUPIL_DIVERGENCE * abs(each["zemax"])
+        for each in divergences
+    )
+    return far_apart and agree
+
+
 def stops_rays(entry: dict) -> bool:
     """Whether an aperture stops any of a field's rays."""
     stopped = entry.get("rays_stopped")
@@ -229,7 +259,8 @@ def stopped_rows(fields: list[dict]) -> list[dict]:
             tolerances.BLOCKED_RAYS,
             "Of the pupil points both trace, Zemax / RayCrafter stop: "
             + ", ".join(f"{s['zemax']} / {s['raycrafter']} of {s['points']}" for s in stopped)
-            + ". Counted are points stopped by one program and not the other",
+            + ". Counted are points stopped by one program and not the other"
+            + (MIRRORED_PUPIL_NOTE if mirrored_pupil(fields) else ""),
         )
     ]
 
@@ -343,13 +374,15 @@ def paired_ray_rows(fields: list[dict], prescription: dict) -> list[dict]:
             "Rays at the image, ray by ray: position",
             largest_of(fields, "ray_position_worst_difference_mm"),
             tolerances.RAY_POSITION,
-            f"The rays that both programs trace and get through: {counts}",
+            f"The rays that both programs trace and get through: {counts}"
+            + (MIRRORED_PUPIL_NOTE if mirrored_pupil(fields) else ""),
         ),
         row(
             "Rays at the image, ray by ray: slope",
             largest_of(fields, "ray_slope_worst_difference"),
             tolerances.RAY_SLOPE,
             "dx/dz and dy/dz"
+            + (MIRRORED_PUPIL_NOTE if mirrored_pupil(fields) else "")
             + (
                 ". The design has ideal (paraxial) lenses, which each program bends rays through "
                 "in its own way"

@@ -12,5 +12,5 @@
  "wavelengths_um": [
   0.52
  ],
- "lede": "Awaiting a Zemax run. A patent water-immersion objective from RayCrafter's Other catalogue, object in water, imaged at infinity, for the tissue-phantom work."
+ "lede": "A patent water-immersion objective from RayCrafter's Other catalogue, object in water, imaged at infinity. <strong>Eight rows fail</strong>: the ray-by-ray rows and rays stopped (pupil sign, <a href=\"https://github.com/raycrafter-optical-design/raycrafter/issues/325\">raycrafter #325</a>), the footprints and Zemax's settings row (RMSField aborts). The prescription, glass and focal length match."
 }
