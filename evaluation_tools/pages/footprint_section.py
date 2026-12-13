@@ -60,8 +60,8 @@ def beyond_aperture_note(entry: dict[str, Any]) -> str:
         return ""
     return (
         f". RayCrafter's largest radius is beyond the semi-aperture ({semi_aperture:g} mm), "
-        "Zemax's within it: the extremes are taken over different rays, as Zemax leaves out "
-        "the rays its aperture cuts"
+        "Zemax's within it: the extremes are taken over different rays, partly because Zemax "
+        "leaves out the rays its aperture cuts (not all of the difference)"
     )
 
 
