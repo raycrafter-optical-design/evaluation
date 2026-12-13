@@ -12,6 +12,10 @@ from __future__ import annotations
 from typing import Any
 
 from evaluation_tools.pages import tolerances
+from evaluation_tools.pages.raycrafter_rows import (
+    MIRRORED_PUPIL_NOTE,
+    MIRRORED_PUPIL_POSITION_MM,
+)
 from evaluation_tools.pages.rows import failed, not_given, row
 from evaluation_tools.pages.zemax_run_page import figure_html
 
@@ -24,15 +28,44 @@ def title(entry: dict[str, Any]) -> str:
     return f"Footprint at surface {entry['surface']} ({entry['label']})"
 
 
-def footprint_rows(entries: list[dict[str, Any]]) -> list[dict[str, Any]]:
-    """The verdict rows of every surface in ``results["footprints"]``."""
+def footprint_rows(
+    entries: list[dict[str, Any]], mirrored_pupil: bool = False
+) -> list[dict[str, Any]]:
+    """The verdict rows of every surface in ``results["footprints"]``.
+
+    ``mirrored_pupil`` says the design's ray-by-ray rows have the signature of raycrafter #325
+    (``raycrafter_rows.mirrored_pupil``), which then also names the cause of a rim-ray row that
+    differs by the size of the pupil.
+    """
     rows: list[dict[str, Any]] = []
     for entry in entries:
-        rows += surface_rows(entry)
+        rows += surface_rows(entry, mirrored_pupil)
     return rows
 
 
-def surface_rows(entry: dict[str, Any]) -> list[dict[str, Any]]:
+def beyond_aperture_note(entry: dict[str, Any]) -> str:
+    """Why RayCrafter's extremes can exceed Zemax's: it keeps rays beyond the surface's aperture.
+
+    Said only where the data shows it: RayCrafter's largest radius is beyond the aperture
+    (``raycrafter.aperture_diameter_mm``) and Zemax's printed one is within it. Zemax flags such
+    rim rays as vignetted at the surface and its printed limits leave them out.
+    """
+    aperture = entry["raycrafter"].get("aperture_diameter_mm")
+    if not aperture or not entry.get("zemax"):
+        return ""
+    semi_aperture = aperture / 2
+    ours = entry["raycrafter_compared"]["max_radius_mm"]
+    theirs = entry["zemax"]["max_radius_mm"]
+    if ours <= semi_aperture or theirs > semi_aperture:
+        return ""
+    return (
+        f". RayCrafter's largest radius is beyond the semi-aperture ({semi_aperture:g} mm), "
+        "Zemax's within it: the extremes are taken over different rays, as Zemax leaves out "
+        "the rays its aperture cuts"
+    )
+
+
+def surface_rows(entry: dict[str, Any], mirrored_pupil: bool = False) -> list[dict[str, Any]]:
     """The rows of one surface."""
     name = title(entry)
     ours = entry["raycrafter"]
@@ -56,7 +89,8 @@ def surface_rows(entry: dict[str, Any]) -> list[dict[str, Any]]:
             for label, key in zip(LIMIT_NAMES, LIMIT_KEYS)
             if key in theirs
         )
-        note = f"Zemax's numbers are {source}. RayCrafter against Zemax, mm: {shown}"
+        extra = beyond_aperture_note(entry)
+        note = f"Zemax's numbers are {source}. RayCrafter against Zemax, mm: {shown}{extra}"
         rows.append(
             row(
                 f"{name}: ray X and Y limits",
@@ -70,16 +104,17 @@ def surface_rows(entry: dict[str, Any]) -> list[dict[str, Any]]:
                 f"{name}: largest radius",
                 100 * abs(differences["max_radius_mm"]) / radius if radius else float("nan"),
                 tolerances.FOOTPRINT_EXTENT,
-                f"RayCrafter {mine['max_radius_mm']:.4f} mm, Zemax {radius:.4f} mm ({source})",
+                f"RayCrafter {mine['max_radius_mm']:.4f} mm, Zemax {radius:.4f} mm ({source})"
+                f"{extra}",
             )
         )
     rim = entry.get("rim_rays")
     if rim is not None:
-        rows.append(rim_row(name, rim))
+        rows.append(rim_row(name, rim, mirrored_pupil))
     return rows
 
 
-def rim_row(name: str, rim: dict[str, Any]) -> dict[str, Any]:
+def rim_row(name: str, rim: dict[str, Any], mirrored_pupil: bool = False) -> dict[str, Any]:
     """The rim rays of every field against their RayCrafter twins: a verdict row if they pair,
     else a failing one that gives how many rays each program gets to the surface."""
     counts = "; ".join(
@@ -94,7 +129,12 @@ def rim_row(name: str, rim: dict[str, Any]) -> dict[str, Any]:
             rim["worst_difference_mm"],
             tolerances.RAY_POSITION,
             "The same pupil points round the rim of each field's pupil in both programs; "
-            f"{rim['rays_paired']} rays paired",
+            f"{rim['rays_paired']} rays paired"
+            + (
+                MIRRORED_PUPIL_NOTE
+                if mirrored_pupil and rim["worst_difference_mm"] > MIRRORED_PUPIL_POSITION_MM
+                else ""
+            ),
         )
     return failed(
         f"{name}: rim rays, one by one",
