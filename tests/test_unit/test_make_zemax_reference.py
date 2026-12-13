@@ -833,3 +833,61 @@ def test_the_wavelengths_in_use_are_checked_where_the_design_says_which(tmp_path
     assert (
         len(run.warnings) == 1 and "the wavelengths are [0.91, 0.92, 0.93, 1.09]" in run.warnings[0]
     )
+
+
+class FakeFields:
+    """Zemax's field editor, as far as set_own_fields uses it."""
+
+    def __init__(self, ys: list[float], field_type: str = "Angle", vignetted: bool = False) -> None:
+        self.fields = [
+            SimpleNamespace(X=0.0, Y=y, VDX=0.1 if vignetted else 0.0, VDY=0.0, VCX=0.0, VCY=0.0)
+            for y in ys
+        ]
+        self.field_type = field_type
+
+    @property
+    def NumberOfFields(self) -> int:  # noqa: N802 - Zemax's name
+        return len(self.fields)
+
+    def GetField(self, number: int) -> SimpleNamespace:  # noqa: N802 - Zemax's name
+        return self.fields[number - 1]
+
+    def GetFieldType(self) -> str:  # noqa: N802 - Zemax's name
+        return self.field_type
+
+
+def fields_run(own_fields: dict, fields: FakeFields) -> SimpleNamespace:
+    oss = SimpleNamespace(SystemData=SimpleNamespace(Fields=fields), update_status=lambda: "")
+    return SimpleNamespace(settings={"own_fields": own_fields}, oss=oss)
+
+
+COUSA_FILE_FIELDS = [0.0, 1.732050807569, 2.449489742783, 3.0, -3.0]
+
+
+def test_own_fields_are_only_checked_unless_set_fields_asks():
+    # Cousa_wide_field's first run: fields_y alone left the file's 3 deg fields in place.
+    fields = FakeFields(COUSA_FILE_FIELDS)
+    run = fields_run({"field_type": "Angle", "fields_y": [0, 3, 4, 5, -5]}, fields)
+    reference.set_own_fields(run)
+    assert [f.Y for f in fields.fields] == COUSA_FILE_FIELDS
+
+
+def test_set_fields_gives_the_file_the_fields_asked_for():
+    fields = FakeFields(COUSA_FILE_FIELDS)
+    own = {"field_type": "Angle", "set_fields": True, "fields_y": [0, 3, 4, 5, -5]}
+    reference.set_own_fields(fields_run(own, fields))
+    assert [(f.X, f.Y) for f in fields.fields] == [(0.0, y) for y in (0, 3, 4, 5, -5)]
+
+
+@pytest.mark.parametrize(
+    ("fields", "message"),
+    [
+        (FakeFields(COUSA_FILE_FIELDS[:4]), "4 fields"),
+        (FakeFields(COUSA_FILE_FIELDS, field_type="ObjectHeight"), "field type"),
+        (FakeFields(COUSA_FILE_FIELDS, vignetted=True), "vignetting"),
+    ],
+)
+def test_set_fields_refuses_a_file_it_cannot_change_in_place(fields, message):
+    own = {"field_type": "Angle", "set_fields": True, "fields_y": [0, 3, 4, 5, -5]}
+    with pytest.raises(RuntimeError, match=message):
+        reference.set_own_fields(fields_run(own, fields))

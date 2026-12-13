@@ -225,7 +225,7 @@ fields with Huygens PSFs and MTFs):
 
 ```
 cd "<project folder>\evaluation\evaluation_tools\from_zemax"
-uv run make_zemax_reference.py --pending --list              # lists Cousa_wide_field, "no run yet"
+uv run make_zemax_reference.py --pending --list              # lists Cousa_wide_field
 uv run make_zemax_reference.py Cousa_wide_field              # Zemax_reference_output/ of that design
 ```
 
@@ -234,6 +234,10 @@ Success: it ends with no `FAILED`, `run.json` has the one SEAWATER warning, and
 `field_+3_deg`, `field_+4_deg`, `field_+5_deg` and `field_-5_deg`. Wait for Dropbox; do not run
 `git pull` on the PC. On the Mac, `python -m evaluation_tools.blackbox.reference_overlap Cousa
 Cousa_wide_field +3_deg` must say `OVERLAP PASS` before 4 and 5 deg are used.
+
+The first run (2026-12-13) was at the file's own 0 to 3 deg: `fields_y` was only checked, not
+set. `own_fields.set_fields` now sets them. Delete that run's `Zemax_reference_output\` before
+running again (it was never committed), and check the folders above are there.
 
 ## Pictures of the layout
 

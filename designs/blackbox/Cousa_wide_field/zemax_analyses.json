@@ -24,6 +24,7 @@
  },
  "own_fields": {
   "field_type": "Angle",
+  "set_fields": true,
   "wavelengths_um": [
    0.91,
    0.92,

@@ -26,7 +26,9 @@ A design is analysed as one or more *systems*, each in a folder of its own. Desi
 ``field_sweep_flat_image``
     As ``field_sweep``, with a flat image surface.
 ``own_fields``
-    For a file that has fields of its own: untouched, at those fields.
+    For a file that has fields of its own: untouched, at those fields. Where
+    ``own_fields.set_fields`` asks, the file's fields are given the values of ``fields_y`` first
+    (``set_own_fields``); otherwise ``fields_y`` is only checked.
 ``own_fields_afocal``
     As ``own_fields``, with "Afocal Image Space" ticked, so that the wavefront of a nearly
     collimated output is measured from a plane.
@@ -417,6 +419,7 @@ def open_design(run: Run, source: Path) -> dict[str, Any]:
         raise SystemExit(f"Zemax did not load {source}: it has no surfaces.")
     add_glass_catalogues(run)
     inserted_surfaces.apply(run)  # a black box inside a system (evaluation #34)
+    set_own_fields(run)
     system = read_system(run)
     flagged = ignored_surfaces(source.read_bytes())  # numbered as in the file
     system["flagged_ignored_in_file"] = inserted_surfaces.renumbered(flagged, run.settings)
@@ -424,6 +427,42 @@ def open_design(run: Run, source: Path) -> dict[str, Any]:
     if not system["wavelengths_um"][run.wavelength - 1]["primary"]:
         raise SystemExit(f"Wavelength {run.wavelength} is not the primary one in {source.name}.")
     return system
+
+
+def set_own_fields(run: Run) -> None:
+    """Give the file the fields of ``own_fields.fields_y`` where ``own_fields.set_fields`` asks.
+
+    Without ``set_fields``, ``fields_y`` is only checked against the file's fields (a warning if
+    they differ), as for every design whose fields are the file's own. ``set_fields`` is for a
+    reference set at fields the vendor's file does not have (``Cousa_wide_field``). The Y of each
+    of the file's fields is replaced in place, so the count must match, the field type must be the
+    one asked for, and the file must have no vignetting factors (they belong to its old fields).
+    Every value is read back. It is done on every load, so each system of the design has them.
+    """
+    own = run.settings.get("own_fields", {})
+    if not own.get("set_fields"):
+        return
+    fields = run.oss.SystemData.Fields
+    wanted = [float(y) for y in own["fields_y"]]
+    field_type = str(fields.GetFieldType())
+    if field_type != own["field_type"]:
+        raise RuntimeError(
+            f"set_fields: the file's field type is {field_type}, not {own['field_type']}"
+        )
+    if fields.NumberOfFields != len(wanted):
+        raise RuntimeError(
+            f"set_fields: the file has {fields.NumberOfFields} fields and fields_y {len(wanted)}"
+        )
+    for number, y in enumerate(wanted, start=1):
+        field = fields.GetField(number)
+        vignetting = [field.VDX, field.VDY, field.VCX, field.VCY]
+        if any(value != 0 for value in vignetting):
+            raise RuntimeError(f"set_fields: field {number} has vignetting factors {vignetting}")
+        field.X, field.Y = 0.0, y
+    run.oss.update_status()
+    found = [(fields.GetField(n).X, fields.GetField(n).Y) for n in range(1, len(wanted) + 1)]
+    if found != [(0.0, y) for y in wanted]:
+        raise RuntimeError(f"set_fields: the fields read back as {found}, not {wanted}")
 
 
 def add_glass_catalogues(run: Run) -> None:
