@@ -1,0 +1,173 @@
+{
+ "versions": {
+  "optiland": "0.6.3",
+  "raycrafter": "0.0.16.dev26+g192aa4f78",
+  "raycrafter_commit": "192aa4f78d7340a7ca9baaf80fa0737ae7fc2e2f",
+  "zospy": "2.2.0",
+  "opticstudio": "24.1.3"
+ },
+ "raycrafter_branch": "dev (not the release on PyPI)",
+ "zemax_run": "2026-12-13",
+ "zemax_warnings": [],
+ "zemax_failed_steps": [],
+ "zmx_sha256": "649ef24a7b83dad99b6f6af348d2d25255863a97d0b59de7ac72c8a59ddcc5fe",
+ "field_unit": "mm",
+ "afocal": false,
+ "prescription": {
+  "surfaces": [
+   {
+    "surface": 1,
+    "type": "Standard",
+    "is_stop": true,
+    "zemax_index": 1.5247110926541976,
+    "zemax_catalogue": "SCHOTT.AGF",
+    "zemax_radius_mm": null,
+    "radius_mm": null,
+    "thickness_mm": 21.0,
+    "material": "B270",
+    "conic": 0.0,
+    "semi_diameter_mm": 25.0
+   },
+   {
+    "surface": 2,
+    "type": "Even Asphere",
+    "is_stop": false,
+    "zemax_index": 1.0,
+    "zemax_catalogue": "AMTIR.AGF",
+    "zemax_radius_mm": -20.923,
+    "radius_mm": -20.923,
+    "thickness_mm": 5.0,
+    "material": "",
+    "conic": -0.6405,
+    "semi_diameter_mm": 25.0
+   },
+   {
+    "surface": 3,
+    "type": "Even Asphere",
+    "is_stop": false,
+    "zemax_index": 1.5247110926541976,
+    "zemax_catalogue": "SCHOTT.AGF",
+    "zemax_radius_mm": 20.923,
+    "radius_mm": 20.923,
+    "thickness_mm": 21.0,
+    "material": "B270",
+    "conic": -0.6405,
+    "semi_diameter_mm": 25.0
+   },
+   {
+    "surface": 4,
+    "type": "Standard",
+    "is_stop": false,
+    "zemax_index": 1.0,
+    "zemax_catalogue": "AMTIR.AGF",
+    "zemax_radius_mm": null,
+    "radius_mm": null,
+    "thickness_mm": 25.948394435113215,
+    "material": "",
+    "conic": 0.0,
+    "semi_diameter_mm": 25.0
+   }
+  ],
+  "glasses_agree": true,
+  "curvature_worst_difference_per_mm": 0.0,
+  "thickness_worst_difference_mm": 0.0,
+  "conic_worst_difference": 0.0,
+  "semi_diameter_worst_difference_mm": 0.0
+ },
+ "glasses": [
+  {
+   "glass": "B270",
+   "zemax": 1.5247110926541976,
+   "raycrafter": 1.5247110926541976
+  },
+  {
+   "glass": "B270",
+   "zemax": 1.5247110926541976,
+   "raycrafter": 1.5247110926541976
+  }
+ ],
+ "fields": [],
+ "light_guide": {
+  "rays": 262144,
+  "rays_sha256": "87a18bf7dfd1500f6c1edce0abdffc268bc6cf6e61b211caac98fe081e9f2456",
+  "core_diameter_mm": 5.0,
+  "numerical_aperture": 0.59,
+  "detector_diameter_mm": 4.0,
+  "lenses": [
+   "Lens 1 (ACL5040U)",
+   "Lens 2 (ACL5040U)"
+  ],
+  "zemax": {
+   "throughput": 0.6386642456054688,
+   "standard_error": 0.000938256992131413,
+   "counts": {
+    "rays": 262144,
+    "error_missed": 0,
+    "error_tir": 0,
+    "error_other": 0,
+    "vignetted": 0,
+    "clear": 262144,
+    "on_detector": 167422
+   }
+  },
+  "raycrafter": {
+   "throughput": 0.6385395909998791,
+   "standard_error": 0.002808358692463436,
+   "collected_of_all": 1.0,
+   "geometric": 0.6385395909998791,
+   "on_the_zemax_rays": 0.6386642456054688,
+   "on_the_zemax_rays_standard_error": 0.000938256992131413
+  },
+  "same_rays": {
+   "differ": 0,
+   "share_differing": 0.0,
+   "only_zemax_delivers": 0,
+   "only_raycrafter_delivers": 0,
+   "pairs": [],
+   "image_position_difference": {
+    "rays": 262144,
+    "median_mm": 7.715722313372592e-10,
+    "p999_mm": 3.489658703055375e-07,
+    "largest_mm": 4.146707025462084e-07
+   }
+  },
+  "losses": [
+   {
+    "place": "Lens 1 (ACL5040U)",
+    "zemax": 0.0,
+    "raycrafter": 0.0,
+    "vignetted": 0.0,
+    "missed": 0.0,
+    "tir": 0.0,
+    "other": 0.0
+   },
+   {
+    "place": "Lens 2 (ACL5040U)",
+    "zemax": 0.0,
+    "raycrafter": 0.0,
+    "vignetted": 0.0,
+    "missed": 0.0,
+    "tir": 0.0,
+    "other": 0.0
+   },
+   {
+    "place": "image surface",
+    "zemax": 0.0,
+    "raycrafter": 0.0,
+    "vignetted": 0.0,
+    "missed": 0.0,
+    "tir": 0.0,
+    "other": 0.0
+   },
+   {
+    "place": "beside the detector",
+    "zemax": 0.36133575439453125,
+    "raycrafter": 0.36146040900012105
+   }
+  ]
+ },
+ "figs": {
+  "layout": "figs/layout.png",
+  "light_guide_image": "figs/light_guide_image.png"
+ }
+}

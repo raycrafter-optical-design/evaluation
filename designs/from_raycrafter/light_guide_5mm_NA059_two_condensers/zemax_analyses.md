@@ -2,7 +2,7 @@
 
 What Zemax is asked for and why. The settings are in `zemax_analyses.json`. A person runs
 `evaluation_tools/from_zemax/make_zemax_reference.py` (`RUN_ZEMAX.md` beside it), which writes
-`Zemax_reference_output/`. Not run yet.
+`Zemax_reference_output/`. First run on 2026-12-13 (OpticStudio 24.1.3).
 
 ## The design
 

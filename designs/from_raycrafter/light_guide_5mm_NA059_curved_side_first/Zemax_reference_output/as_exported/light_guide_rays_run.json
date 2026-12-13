@@ -1,0 +1,66 @@
+{
+ "file": "light_guide_rays.npz",
+ "sha256": "87a18bf7dfd1500f6c1edce0abdffc268bc6cf6e61b211caac98fe081e9f2456",
+ "rays": 262144,
+ "detector_diameter_mm": 4.0,
+ "core_diameter_mm": 5.0,
+ "numerical_aperture": 0.59,
+ "seed": 20261213,
+ "ray_aiming": {
+  "before": "Off",
+  "after": "Off"
+ },
+ "image_surface": 5,
+ "start_surface_check": {
+  "object_gap_mm": 39.875276686382094,
+  "rays": [
+   {
+    "ok": true,
+    "ray_number": 1,
+    "error_code": 0,
+    "vignette_code": 0,
+    "x": 0.0,
+    "y": 0.0,
+    "z": 0.0,
+    "L": 0.0,
+    "M": 0.0,
+    "N": 1.0,
+    "normal_l": 0.0,
+    "normal_m": 0.0,
+    "normal_n": -1.0,
+    "intensity": 1.0,
+    "z_is_in_frame_of": "surface 1",
+    "miss_mm": 0.0
+   },
+   {
+    "ok": true,
+    "ray_number": 2,
+    "error_code": 0,
+    "vignette_code": 0,
+    "x": 16.159401551496966,
+    "y": 10.656267700997974,
+    "z": 10.055431859142836,
+    "L": -0.16363692054421575,
+    "M": -0.10648931874934792,
+    "N": 0.980756332239107,
+    "normal_l": 0.634586008522984,
+    "normal_m": 0.4184757934616864,
+    "normal_n": -0.6497527284078761,
+    "intensity": 1.0,
+    "z_is_in_frame_of": "surface 1",
+    "miss_mm": 1.7763568394002505e-15
+   }
+  ]
+ },
+ "counts": {
+  "rays": 262144,
+  "error_missed": 142933,
+  "error_tir": 202,
+  "error_other": 0,
+  "vignetted": 2247,
+  "clear": 116964,
+  "on_detector": 38580
+ },
+ "seconds": 11.8,
+ "trace_seconds": 7.7
+}

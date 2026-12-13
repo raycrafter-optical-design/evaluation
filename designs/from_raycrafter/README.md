@@ -76,6 +76,8 @@ guide and its export holds neither the detector nor the guide's light, so Zemax 
 (`light_guide_rays.npz`, made from the definition of the source) and the share that lands on the detector is
 counted (`from_raycrafter/light_guide_throughput.py`). `python -m
 evaluation_tools.from_raycrafter.light_guide_designs` rebuilds their projects, ray sets and settings.
+First run in Zemax on 2026-12-13: all four match (throughputs within 0.03 percentage points, and not one of
+the 262,144 rays of any set ends differently in Zemax and RayCrafter).
 
 ```
 <name>/
