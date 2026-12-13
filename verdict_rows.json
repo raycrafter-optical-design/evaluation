@@ -6087,6 +6087,126 @@
 "result": "fail",
 "route_b": 0.0
 },
+"raycrafter|from_raycrafter/objective_olympus_uplsapo10x|Chief ray at the image, every field": {
+"delta": 1.3584751157313946e-08,
+"result": "match",
+"route_b": 1e-06
+},
+"raycrafter|from_raycrafter/objective_olympus_uplsapo10x|Distortion against object height": {
+"delta": 6.432814725343405e-09,
+"result": "match",
+"route_b": 0.005
+},
+"raycrafter|from_raycrafter/objective_olympus_uplsapo10x|Divergence of the leaving light, fields with no ray stopped": {
+"delta": 3.225694866770823e-06,
+"result": "match",
+"route_b": 0.1
+},
+"raycrafter|from_raycrafter/objective_olympus_uplsapo10x|Divergence of the leaving light, fields with rays stopped, against Zemax's own rays": {
+"delta": 8.76930994042624e-05,
+"result": "match",
+"route_b": 1.0
+},
+"raycrafter|from_raycrafter/objective_olympus_uplsapo10x|Focal length": {
+"delta": 0.0,
+"result": "match",
+"route_b": 0.0001
+},
+"raycrafter|from_raycrafter/objective_olympus_uplsapo10x|Footprint at surface 1 (cover glass front face (the object is on it)): largest radius": {
+"delta": 4.0921663542025155e-05,
+"result": "match",
+"route_b": 0.01
+},
+"raycrafter|from_raycrafter/objective_olympus_uplsapo10x|Footprint at surface 1 (cover glass front face (the object is on it)): ray X and Y limits": {
+"delta": 4.0921663542025155e-05,
+"result": "match",
+"route_b": 0.01
+},
+"raycrafter|from_raycrafter/objective_olympus_uplsapo10x|Footprint at surface 1 (cover glass front face (the object is on it)): rim rays, one by one": {
+"delta": 8.877470309975877e-07,
+"result": "match",
+"route_b": 1e-06
+},
+"raycrafter|from_raycrafter/objective_olympus_uplsapo10x|Footprint at surface 17 (rear lens face): largest radius": {
+"delta": 9.708163915105616e-06,
+"result": "match",
+"route_b": 0.01
+},
+"raycrafter|from_raycrafter/objective_olympus_uplsapo10x|Footprint at surface 17 (rear lens face): ray X and Y limits": {
+"delta": 9.913211870779376e-06,
+"result": "match",
+"route_b": 0.01
+},
+"raycrafter|from_raycrafter/objective_olympus_uplsapo10x|Footprint at surface 17 (rear lens face): rim rays, one by one": {
+"delta": 14.400037248575522,
+"result": "fail",
+"route_b": 1e-06
+},
+"raycrafter|from_raycrafter/objective_olympus_uplsapo10x|Footprint at surface 3 (front face of the first lens): largest radius": {
+"delta": 8.864367980911707,
+"result": "fail",
+"route_b": 0.01
+},
+"raycrafter|from_raycrafter/objective_olympus_uplsapo10x|Footprint at surface 3 (front face of the first lens): ray X and Y limits": {
+"delta": 8.906455682320972,
+"result": "fail",
+"route_b": 0.01
+},
+"raycrafter|from_raycrafter/objective_olympus_uplsapo10x|Footprint at surface 3 (front face of the first lens): rim rays, one by one": {
+"delta": 3.28946167758463,
+"result": "fail",
+"route_b": 1e-06
+},
+"raycrafter|from_raycrafter/objective_olympus_uplsapo10x|Grid distortion, largest": {
+"delta": 1.4008788501440606e-07,
+"result": "match",
+"route_b": 0.005
+},
+"raycrafter|from_raycrafter/objective_olympus_uplsapo10x|Rays at the image, ray by ray: position": {
+"delta": 14.402488608932769,
+"result": "fail",
+"route_b": 1e-06
+},
+"raycrafter|from_raycrafter/objective_olympus_uplsapo10x|Rays at the image, ray by ray: slope": {
+"delta": 0.0003404256539792655,
+"result": "fail",
+"route_b": 1e-08
+},
+"raycrafter|from_raycrafter/objective_olympus_uplsapo10x|Rays stopped by apertures and mirrors": {
+"delta": 18.12688821752266,
+"result": "fail",
+"route_b": 0.0
+},
+"raycrafter|from_raycrafter/objective_olympus_uplsapo10x|Refractive index of each glass": {
+"delta": 2.220446049250313e-16,
+"result": "match",
+"route_b": 1e-06
+},
+"raycrafter|from_raycrafter/objective_olympus_uplsapo10x|Share of the pupil's rays that get through the apertures": {
+"delta": 0.0,
+"result": "match",
+"route_b": 0.5
+},
+"raycrafter|from_raycrafter/objective_olympus_uplsapo10x|Strehl ratio, every field": {
+"delta": 0.010279926508595882,
+"result": "partial",
+"route_b": 0.005
+},
+"raycrafter|from_raycrafter/objective_olympus_uplsapo10x|Surfaces: curvatures and conics": {
+"delta": 0.0,
+"result": "match",
+"route_b": 1e-12
+},
+"raycrafter|from_raycrafter/objective_olympus_uplsapo10x|Surfaces: thicknesses, gaps and semi-diameters": {
+"delta": 0.0,
+"result": "match",
+"route_b": 1e-09
+},
+"raycrafter|from_raycrafter/objective_olympus_uplsapo10x|Zemax reads the aperture, fields, wavelength and afocal setting that were meant": {
+"delta": 0.0,
+"result": "match",
+"route_b": 0.0
+},
 "raycrafter|from_raycrafter/objective_olympus_xlumplfln20xw|Chief ray at the image, every field": {
 "delta": 4.101569972547736e-09,
 "result": "match",
