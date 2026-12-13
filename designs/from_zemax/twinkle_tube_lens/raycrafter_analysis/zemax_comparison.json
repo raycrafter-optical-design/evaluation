@@ -1,8 +1,8 @@
 {
  "versions": {
   "optiland": "0.6.3",
-  "raycrafter": "0.0.16.dev26+g192aa4f78",
-  "raycrafter_commit": "192aa4f78d7340a7ca9baaf80fa0737ae7fc2e2f"
+  "raycrafter": "0.0.16.dev89+g484cd5627",
+  "raycrafter_commit": "484cd562787fc58b230d7eee037939569476291d"
  },
  "raycrafter_branch": "dev (not the release on PyPI)",
  "import_notes": [
@@ -1257,12 +1257,12 @@
   },
   "field_curvature": {
    "tangential": {
-    "worst_difference_mm": 7.479434379101951e-05,
-    "worst_difference_from_axis_mm": 7.479434364174309e-05
+    "worst_difference_mm": 0.00010751802216062145,
+    "worst_difference_from_axis_mm": 0.00010751802201135197
    },
    "sagittal": {
-    "worst_difference_mm": 5.994964767566668e-06,
-    "worst_difference_from_axis_mm": 5.994965180222689e-06
+    "worst_difference_mm": 1.5645176126843907e-12,
+    "worst_difference_from_axis_mm": 1.8255119638155293e-12
    }
   },
   "psf_sections": [
@@ -2586,12 +2586,12 @@
   },
   "field_curvature": {
    "tangential": {
-    "worst_difference_mm": 0.001662727536270947,
-    "worst_difference_from_axis_mm": 0.001662727536420272
+    "worst_difference_mm": 0.006671811816059581,
+    "worst_difference_from_axis_mm": 0.006671811816208795
    },
    "sagittal": {
-    "worst_difference_mm": 3.129288072167835e-05,
-    "worst_difference_from_axis_mm": 3.129288030900845e-05
+    "worst_difference_mm": 3.289213346135966e-11,
+    "worst_difference_from_axis_mm": 3.247935254080403e-11
    }
   },
   "import_notes": [
