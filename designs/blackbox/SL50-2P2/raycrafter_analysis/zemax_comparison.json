@@ -1,8 +1,8 @@
 {
  "versions": {
   "optiland": "0.6.3",
-  "raycrafter": "0.0.16.dev17+g3a1652956",
-  "raycrafter_commit": "3a1652956a0a87e35f600823a7bfd99759e200bd"
+  "raycrafter": "0.0.16.dev89+g484cd5627",
+  "raycrafter_commit": "484cd562787fc58b230d7eee037939569476291d"
  },
  "raycrafter_branch": "dev (not the release on PyPI)",
  "surrogate": {
@@ -1464,12 +1464,12 @@
   },
   "field_curvature": {
    "tangential": {
-    "worst_difference_mm": 5.482667271364261e-05,
-    "worst_difference_from_axis_mm": 9.566896504004108e-05
+    "worst_difference_mm": 9.922220987523822e-05,
+    "worst_difference_from_axis_mm": 0.0001400645022016367
    },
    "sagittal": {
     "worst_difference_mm": 4.0842292326405405e-05,
-    "worst_difference_from_axis_mm": 4.614837099685756e-05
+    "worst_difference_from_axis_mm": 4.8561509500950895e-05
    }
   },
   "seidel_unavailable": "Seidel coefficients need real surfaces: this design has a black box",

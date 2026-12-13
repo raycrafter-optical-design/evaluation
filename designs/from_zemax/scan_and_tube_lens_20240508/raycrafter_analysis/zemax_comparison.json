@@ -1,8 +1,8 @@
 {
  "versions": {
   "optiland": "0.6.3",
-  "raycrafter": "0.0.16.dev26+g192aa4f78",
-  "raycrafter_commit": "192aa4f78d7340a7ca9baaf80fa0737ae7fc2e2f"
+  "raycrafter": "0.0.16.dev89+g484cd5627",
+  "raycrafter_commit": "484cd562787fc58b230d7eee037939569476291d"
  },
  "raycrafter_branch": "dev (not the release on PyPI)",
  "import_notes": [
@@ -1355,8 +1355,8 @@
     "worst_difference_from_axis_mm": 7.339112681554929e-07
    },
    "sagittal": {
-    "worst_difference_mm": 1.4580370751786191e-08,
-    "worst_difference_from_axis_mm": 1.4580410573989885e-08
+    "worst_difference_mm": 2.9065183419774154e-13,
+    "worst_difference_from_axis_mm": 3.304740378920479e-13
    }
   },
   "psf_sections": [

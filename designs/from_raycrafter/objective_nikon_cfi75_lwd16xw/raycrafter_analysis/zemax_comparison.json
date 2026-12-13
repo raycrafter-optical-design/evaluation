@@ -1,8 +1,8 @@
 {
  "versions": {
   "optiland": "0.6.3",
-  "raycrafter": "0.0.16.dev26+g192aa4f78",
-  "raycrafter_commit": "192aa4f78d7340a7ca9baaf80fa0737ae7fc2e2f",
+  "raycrafter": "0.0.16.dev89+g484cd5627",
+  "raycrafter_commit": "484cd562787fc58b230d7eee037939569476291d",
   "zospy": "2.2.0",
   "opticstudio": "24.1.3"
  },
@@ -500,8 +500,8 @@
     "raycrafter_vignetting_share": 1.0
    },
    "rays_compared": 331,
-   "ray_position_worst_difference_mm": 20.00053944077372,
-   "ray_slope_worst_difference": 5.402598031214448e-05,
+   "ray_position_worst_difference_mm": 1.1857938424222413e-06,
+   "ray_slope_worst_difference": 7.248911002126868e-11,
    "divergence_urad": {
     "zemax": 5.879422186191969,
     "raycrafter": 5.879410599365922
@@ -527,7 +527,7 @@
     "points": 331,
     "zemax": 25,
     "raycrafter": 25,
-    "differ": 50,
+    "differ": 0,
     "zemax_all_traced": 25
    },
    "chief_ray_mm": {
@@ -545,23 +545,23 @@
      "low": 0.9193749999999999,
      "high": 1.0
     },
-    "raycrafter_vignetting_share": 0.9683333333333335
+    "raycrafter_vignetting_share": 0.9666666666666668
    },
-   "rays_compared": 281,
-   "ray_position_worst_difference_mm": 19.972008372348405,
-   "ray_slope_worst_difference": 9.610306044088312e-05,
+   "rays_compared": 306,
+   "ray_position_worst_difference_mm": 1.1138500225946049e-06,
+   "ray_slope_worst_difference": 8.063294799102811e-11,
    "divergence_urad": {
     "zemax": 44.607676759452566,
-    "raycrafter": 40.82550945684715
+    "raycrafter": 40.82550945690375
    },
    "divergence_urad_through": {
     "zemax": 40.81819321910954,
-    "raycrafter": 40.81818050206512
+    "raycrafter": 40.81818050208895
    },
    "strehl": {
     "zemax": 0.416,
-    "raycrafter": 0.4109975983737947,
-    "raycrafter_equal_amplitude": 0.4110125025193933
+    "raycrafter": 0.4109975983460005,
+    "raycrafter_equal_amplitude": 0.4110125024916055
    },
    "pupil_mapping_residual": 1.206820878873036,
    "pupil_density_spread": 1856.2875766194825,
@@ -579,7 +579,7 @@
     "points": 331,
     "zemax": 50,
     "raycrafter": 50,
-    "differ": 54,
+    "differ": 0,
     "zemax_all_traced": 50
    },
    "chief_ray_mm": {
@@ -597,23 +597,23 @@
      "low": 0.8395416666666666,
      "high": 0.927875
     },
-    "raycrafter_vignetting_share": 0.8866666666666667
+    "raycrafter_vignetting_share": 0.8833333333333334
    },
-   "rays_compared": 254,
-   "ray_position_worst_difference_mm": 19.884924318735223,
-   "ray_slope_worst_difference": 0.0005566125908230478,
+   "rays_compared": 281,
+   "ray_position_worst_difference_mm": 1.091594541751954e-06,
+   "ray_slope_worst_difference": 1.4394395628775913e-10,
    "divergence_urad": {
     "zemax": 236.07971741934676,
-    "raycrafter": 110.84852264008862
+    "raycrafter": 110.84852264019693
    },
    "divergence_urad_through": {
     "zemax": 110.30979504024879,
-    "raycrafter": 110.30976949612456
+    "raycrafter": 110.30976949611563
    },
    "strehl": {
     "zemax": 0.048,
-    "raycrafter": 0.047932370717344124,
-    "raycrafter_equal_amplitude": 0.04792483977698319
+    "raycrafter": 0.04793237071530787,
+    "raycrafter_equal_amplitude": 0.04792483977494496
    },
    "pupil_mapping_residual": 0.7591412820678988,
    "pupil_density_spread": 396.25951050379945,
@@ -642,8 +642,8 @@
    },
    "raycrafter": {
     "label": "NIKON-CFI75-LWD16XW-JP2005189732-EX1 (front)",
-    "x_min_mm": -2.3014824984917253,
-    "x_max_mm": 2.301482498491719,
+    "x_min_mm": -2.301482498491726,
+    "x_max_mm": 2.3014824984917217,
     "y_min_mm": -2.241041942300614,
     "y_max_mm": 3.9582613579382517,
     "max_radius_mm": 3.9582613579382517,
@@ -673,15 +673,15 @@
     "surface": 1
    },
    "raycrafter_compared": {
-    "x_min_mm": -2.3014824984917253,
-    "x_max_mm": 2.301482498491719,
+    "x_min_mm": -2.301482498491726,
+    "x_max_mm": 2.3014824984917217,
     "y_min_mm": -2.241041942300614,
     "y_max_mm": 3.9582613579382517,
     "max_radius_mm": 3.9582613579382517
    },
    "differences_mm": {
-    "x_min_mm": -0.004068498491725414,
-    "x_max_mm": 0.004068498491719197,
+    "x_min_mm": -0.004068498491726302,
+    "x_max_mm": 0.004068498491721861,
     "y_min_mm": 5.7699386157850086e-08,
     "y_max_mm": 1.0633463579382516,
     "max_radius_mm": 1.0582723579382516
@@ -705,7 +705,7 @@
       "zemax": 121
      }
     ],
-    "worst_difference_mm": 4.968760255694053
+    "worst_difference_mm": 8.232073447090665e-07
    }
   },
   {
@@ -717,11 +717,11 @@
    },
    "raycrafter": {
     "label": "NIKON-CFI75-LWD16XW-JP2005189732-EX1 (surface 26)",
-    "x_min_mm": -10.000477782579702,
-    "x_max_mm": 10.000477782579745,
+    "x_min_mm": -10.000477782579742,
+    "x_max_mm": 10.00047778257968,
     "y_min_mm": -9.999951747615084,
     "y_max_mm": 9.999951747615084,
-    "max_radius_mm": 10.01263374495277,
+    "max_radius_mm": 10.012633744952721,
     "aperture_diameter_mm": 20.4,
     "fraction_inside": 0.9500000000000001,
     "fields": [
@@ -747,18 +747,18 @@
     "surface": 26
    },
    "raycrafter_compared": {
-    "x_min_mm": -10.000477782579702,
-    "x_max_mm": 10.000477782579745,
+    "x_min_mm": -10.000477782579742,
+    "x_max_mm": 10.00047778257968,
     "y_min_mm": -9.999951747615084,
     "y_max_mm": 9.999951747615084,
-    "max_radius_mm": 10.01263374495277
+    "max_radius_mm": 10.012633744952721
    },
    "differences_mm": {
-    "x_min_mm": 9.846565625082349e-07,
-    "x_max_mm": -1.0177327123273017e-06,
+    "x_min_mm": 9.846565234283844e-07,
+    "x_max_mm": -1.0177327780525047e-06,
     "y_min_mm": 9.995792744632581e-07,
     "y_max_mm": -1.0009962529977656e-06,
-    "max_radius_mm": -1.053413976492834e-06
+    "max_radius_mm": -1.0534140262308256e-06
    },
    "rim_rays": {
     "rays_paired": 121,
@@ -779,7 +779,7 @@
       "zemax": 64
      }
     ],
-    "worst_difference_mm": 19.999904727995226
+    "worst_difference_mm": 1.2345596752507427e-06
    }
   }
  ],

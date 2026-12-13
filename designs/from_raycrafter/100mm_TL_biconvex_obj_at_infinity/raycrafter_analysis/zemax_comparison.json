@@ -1,8 +1,8 @@
 {
  "versions": {
   "optiland": "0.6.3",
-  "raycrafter": "0.0.16.dev26+g192aa4f78",
-  "raycrafter_commit": "192aa4f78d7340a7ca9baaf80fa0737ae7fc2e2f",
+  "raycrafter": "0.0.16.dev89+g484cd5627",
+  "raycrafter_commit": "484cd562787fc58b230d7eee037939569476291d",
   "zospy": "2.2.0",
   "opticstudio": "24.1.3"
  },
@@ -551,7 +551,15 @@
  "field_curvature": {
   "angles_deg": [
    0.0,
+   0.2,
+   0.4,
+   0.6000000000000001,
+   0.8,
    1.0,
+   1.2000000000000002,
+   1.4000000000000001,
+   1.6,
+   1.8,
    2.0
   ],
   "tangential": {

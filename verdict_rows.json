@@ -1,6 +1,6 @@
 {
 "optiland_version": "0.6.3",
-"raycrafter_pin": "192aa4f78d7340a7ca9baaf80fa0737ae7fc2e2f",
+"raycrafter_pin": "484cd562787fc58b230d7eee037939569476291d",
 "rows": {
 "optiland|from_zemax/SMOD4.5|Field curvature, FieldCurvature as it comes": {
 "delta": 0.0018737419502721747,
@@ -1098,12 +1098,12 @@
 "route_b": 0.005
 },
 "raycrafter|blackbox/LSM04-BB|Field curvature": {
-"delta": 0.00018692723993213312,
+"delta": 0.00019109105061093645,
 "result": "match",
 "route_b": 0.01
 },
 "raycrafter|blackbox/LSM04-BB|Field curvature, change from the axis": {
-"delta": 0.00018600501389384738,
+"delta": 0.00019016882457265072,
 "result": "match",
 "route_b": 0.01
 },
@@ -1173,12 +1173,12 @@
 "route_b": 0.005
 },
 "raycrafter|blackbox/LSM54-850-in-system|Field curvature": {
-"delta": 1.816922057829018e-05,
+"delta": 0.00012184508108104009,
 "result": "match",
 "route_b": 0.01
 },
 "raycrafter|blackbox/LSM54-850-in-system|Field curvature, change from the axis": {
-"delta": 1.81699528967183e-05,
+"delta": 0.00012184434876261196,
 "result": "match",
 "route_b": 0.01
 },
@@ -1248,12 +1248,12 @@
 "route_b": 0.005
 },
 "raycrafter|blackbox/LSM54-850|Field curvature": {
-"delta": 0.00021858229375500832,
+"delta": 0.00023164733727381974,
 "result": "match",
 "route_b": 0.01
 },
 "raycrafter|blackbox/LSM54-850|Field curvature, change from the axis": {
-"delta": 0.00021857412607752258,
+"delta": 0.00023163916959633574,
 "result": "match",
 "route_b": 0.01
 },
@@ -1323,12 +1323,12 @@
 "route_b": 0.005
 },
 "raycrafter|blackbox/SL50-2P2|Field curvature": {
-"delta": 5.482667271364261e-05,
+"delta": 9.922220987523822e-05,
 "result": "match",
 "route_b": 0.01
 },
 "raycrafter|blackbox/SL50-2P2|Field curvature, change from the axis": {
-"delta": 9.566896504004108e-05,
+"delta": 0.0001400645022016367,
 "result": "match",
 "route_b": 0.01
 },
@@ -1983,12 +1983,12 @@
 "route_b": 0.005
 },
 "raycrafter|from_raycrafter/Galilean_telescope|Field curvature": {
-"delta": 0.00046812174751492686,
+"delta": 0.0007319778939245403,
 "result": "match",
 "route_b": 0.01
 },
 "raycrafter|from_raycrafter/Galilean_telescope|Field curvature, change from the axis": {
-"delta": 0.0004681217475739352,
+"delta": 0.0007319778939836041,
 "result": "match",
 "route_b": 0.01
 },
@@ -3368,7 +3368,7 @@
 "route_b": 0.01
 },
 "raycrafter|from_raycrafter/cousa_with_achromat_scan_engine|Field curvature, change from the axis": {
-"delta": 1.3272625443714117e-06,
+"delta": 1.6745609013463225e-06,
 "result": "match",
 "route_b": 0.01
 },
@@ -3478,12 +3478,12 @@
 "route_b": 0.005
 },
 "raycrafter|from_raycrafter/cousa_with_paraxial_scan_engine|Field curvature": {
-"delta": 2.3356385107980646e-06,
+"delta": 2.663398945251371e-06,
 "result": "match",
 "route_b": 0.01
 },
 "raycrafter|from_raycrafter/cousa_with_paraxial_scan_engine|Field curvature, change from the axis": {
-"delta": 3.4960933262733265e-06,
+"delta": 3.823853760727067e-06,
 "result": "match",
 "route_b": 0.01
 },
@@ -3713,12 +3713,12 @@
 "route_b": 1e-08
 },
 "raycrafter|from_raycrafter/evaluation_plane_stop_behind|Field curvature": {
-"delta": 3.015365734881925e-13,
+"delta": 0.0016293821470053094,
 "result": "match",
 "route_b": 0.01
 },
 "raycrafter|from_raycrafter/evaluation_plane_stop_behind|Field curvature, change from the axis": {
-"delta": 0.0,
+"delta": 0.0016293821473067904,
 "result": "match",
 "route_b": 0.01
 },
@@ -5663,12 +5663,12 @@
 "route_b": 0.005
 },
 "raycrafter|from_raycrafter/keplerian_telescope|Field curvature": {
-"delta": 0.0005573029304775101,
+"delta": 0.000779065341701024,
 "result": "match",
 "route_b": 0.01
 },
 "raycrafter|from_raycrafter/keplerian_telescope|Field curvature, change from the axis": {
-"delta": 0.0005573029304792865,
+"delta": 0.0007790653417028004,
 "result": "match",
 "route_b": 0.01
 },
@@ -6018,7 +6018,7 @@
 "route_b": 0.1
 },
 "raycrafter|from_raycrafter/objective_nikon_cfi75_lwd16xw|Divergence of the leaving light, fields with rays stopped, against Zemax's own rays": {
-"delta": 3.115533397934911e-05,
+"delta": 3.1155275592720244e-05,
 "result": "match",
 "route_b": 1.0
 },
@@ -6038,23 +6038,23 @@
 "route_b": 0.01
 },
 "raycrafter|from_raycrafter/objective_nikon_cfi75_lwd16xw|Footprint at surface 1 (front face (the lens in the water)): rim rays, one by one": {
-"delta": 4.968760255694053,
-"result": "fail",
+"delta": 8.232073447090665e-07,
+"result": "match",
 "route_b": 1e-06
 },
 "raycrafter|from_raycrafter/objective_nikon_cfi75_lwd16xw|Footprint at surface 26 (rear lens face): largest radius": {
-"delta": 1.0520846887021847e-05,
+"delta": 1.0520847383774126e-05,
 "result": "match",
 "route_b": 0.01
 },
 "raycrafter|from_raycrafter/objective_nikon_cfi75_lwd16xw|Footprint at surface 26 (rear lens face): ray X and Y limits": {
-"delta": 1.0164484502054478e-05,
+"delta": 1.0164485158477132e-05,
 "result": "match",
 "route_b": 0.01
 },
 "raycrafter|from_raycrafter/objective_nikon_cfi75_lwd16xw|Footprint at surface 26 (rear lens face): rim rays, one by one": {
-"delta": 19.999904727995226,
-"result": "fail",
+"delta": 1.2345596752507427e-06,
+"result": "match",
 "route_b": 1e-06
 },
 "raycrafter|from_raycrafter/objective_nikon_cfi75_lwd16xw|Grid distortion, largest": {
@@ -6063,18 +6063,18 @@
 "route_b": 0.005
 },
 "raycrafter|from_raycrafter/objective_nikon_cfi75_lwd16xw|Rays at the image, ray by ray: position": {
-"delta": 20.00053944077372,
-"result": "fail",
+"delta": 1.1857938424222413e-06,
+"result": "match",
 "route_b": 1e-06
 },
 "raycrafter|from_raycrafter/objective_nikon_cfi75_lwd16xw|Rays at the image, ray by ray: slope": {
-"delta": 0.0005566125908230478,
-"result": "fail",
+"delta": 1.4394395628775913e-10,
+"result": "match",
 "route_b": 1e-08
 },
 "raycrafter|from_raycrafter/objective_nikon_cfi75_lwd16xw|Rays stopped by apertures and mirrors": {
-"delta": 16.31419939577039,
-"result": "fail",
+"delta": 0.0,
+"result": "match",
 "route_b": 0.0
 },
 "raycrafter|from_raycrafter/objective_nikon_cfi75_lwd16xw|Refractive index of each glass": {
@@ -6088,7 +6088,7 @@
 "route_b": 0.5
 },
 "raycrafter|from_raycrafter/objective_nikon_cfi75_lwd16xw|Strehl ratio, every field": {
-"delta": 0.0050024016262052995,
+"delta": 0.005002401653999455,
 "result": "partial",
 "route_b": 0.005
 },
@@ -6123,7 +6123,7 @@
 "route_b": 0.1
 },
 "raycrafter|from_raycrafter/objective_olympus_lumplfln40xw|Divergence of the leaving light, fields with rays stopped, against Zemax's own rays": {
-"delta": 7.220552760145438e-05,
+"delta": 7.220560988008273e-05,
 "result": "match",
 "route_b": 1.0
 },
@@ -6153,8 +6153,8 @@
 "route_b": 0.01
 },
 "raycrafter|from_raycrafter/objective_olympus_lumplfln40xw|Footprint at surface 19 (rear lens face): rim rays, one by one": {
-"delta": 7.2000790053376305,
-"result": "fail",
+"delta": 3.9706668917625956e-07,
+"result": "match",
 "route_b": 1e-06
 },
 "raycrafter|from_raycrafter/objective_olympus_lumplfln40xw|Grid distortion, largest": {
@@ -6163,18 +6163,18 @@
 "route_b": 0.005
 },
 "raycrafter|from_raycrafter/objective_olympus_lumplfln40xw|Rays at the image, ray by ray: position": {
-"delta": 7.2025273211823055,
-"result": "fail",
+"delta": 4.369052648716452e-07,
+"result": "match",
 "route_b": 1e-06
 },
 "raycrafter|from_raycrafter/objective_olympus_lumplfln40xw|Rays at the image, ray by ray: slope": {
-"delta": 0.00046968325352595623,
-"result": "fail",
+"delta": 5.938656695697818e-10,
+"result": "match",
 "route_b": 1e-08
 },
 "raycrafter|from_raycrafter/objective_olympus_lumplfln40xw|Rays stopped by apertures and mirrors": {
-"delta": 17.522658610271904,
-"result": "fail",
+"delta": 0.0,
+"result": "match",
 "route_b": 0.0
 },
 "raycrafter|from_raycrafter/objective_olympus_lumplfln40xw|Refractive index of each glass": {
@@ -6188,7 +6188,7 @@
 "route_b": 0.5
 },
 "raycrafter|from_raycrafter/objective_olympus_lumplfln40xw|Strehl ratio, every field": {
-"delta": 0.004957478014186001,
+"delta": 0.004957477994253057,
 "result": "match",
 "route_b": 0.005
 },
@@ -6223,7 +6223,7 @@
 "route_b": 0.1
 },
 "raycrafter|from_raycrafter/objective_olympus_uplsapo10x|Divergence of the leaving light, fields with rays stopped, against Zemax's own rays": {
-"delta": 8.76930994042624e-05,
+"delta": 8.76930901894113e-05,
 "result": "match",
 "route_b": 1.0
 },
@@ -6243,12 +6243,12 @@
 "route_b": 0.01
 },
 "raycrafter|from_raycrafter/objective_olympus_uplsapo10x|Footprint at surface 1 (cover glass front face (the object is on it)): rim rays, one by one": {
-"delta": 8.877470309975877e-07,
+"delta": 6.34014430176053e-14,
 "result": "match",
 "route_b": 1e-06
 },
 "raycrafter|from_raycrafter/objective_olympus_uplsapo10x|Footprint at surface 17 (rear lens face): largest radius": {
-"delta": 9.708163915105616e-06,
+"delta": 9.70816370679972e-06,
 "result": "match",
 "route_b": 0.01
 },
@@ -6258,8 +6258,8 @@
 "route_b": 0.01
 },
 "raycrafter|from_raycrafter/objective_olympus_uplsapo10x|Footprint at surface 17 (rear lens face): rim rays, one by one": {
-"delta": 14.400037248575522,
-"result": "fail",
+"delta": 8.879666611832141e-07,
+"result": "match",
 "route_b": 1e-06
 },
 "raycrafter|from_raycrafter/objective_olympus_uplsapo10x|Footprint at surface 3 (front face of the first lens): largest radius": {
@@ -6273,8 +6273,8 @@
 "route_b": 0.01
 },
 "raycrafter|from_raycrafter/objective_olympus_uplsapo10x|Footprint at surface 3 (front face of the first lens): rim rays, one by one": {
-"delta": 3.28946167758463,
-"result": "fail",
+"delta": 2.228372092521948e-07,
+"result": "match",
 "route_b": 1e-06
 },
 "raycrafter|from_raycrafter/objective_olympus_uplsapo10x|Grid distortion, largest": {
@@ -6283,18 +6283,18 @@
 "route_b": 0.005
 },
 "raycrafter|from_raycrafter/objective_olympus_uplsapo10x|Rays at the image, ray by ray: position": {
-"delta": 14.402488608932769,
-"result": "fail",
+"delta": 8.885282603457573e-07,
+"result": "match",
 "route_b": 1e-06
 },
 "raycrafter|from_raycrafter/objective_olympus_uplsapo10x|Rays at the image, ray by ray: slope": {
-"delta": 0.0003404256539792655,
-"result": "fail",
+"delta": 3.7115427805215204e-10,
+"result": "match",
 "route_b": 1e-08
 },
 "raycrafter|from_raycrafter/objective_olympus_uplsapo10x|Rays stopped by apertures and mirrors": {
-"delta": 18.12688821752266,
-"result": "fail",
+"delta": 0.0,
+"result": "match",
 "route_b": 0.0
 },
 "raycrafter|from_raycrafter/objective_olympus_uplsapo10x|Refractive index of each glass": {
@@ -6308,7 +6308,7 @@
 "route_b": 0.5
 },
 "raycrafter|from_raycrafter/objective_olympus_uplsapo10x|Strehl ratio, every field": {
-"delta": 0.010279926508595882,
+"delta": 0.01027992650859988,
 "result": "partial",
 "route_b": 0.005
 },
@@ -6343,7 +6343,7 @@
 "route_b": 0.1
 },
 "raycrafter|from_raycrafter/objective_olympus_xlumplfln20xw|Divergence of the leaving light, fields with rays stopped, against Zemax's own rays": {
-"delta": 4.8946747277511804e-05,
+"delta": 4.89464427988473e-05,
 "result": "match",
 "route_b": 1.0
 },
@@ -6373,8 +6373,8 @@
 "route_b": 0.01
 },
 "raycrafter|from_raycrafter/objective_olympus_xlumplfln20xw|Footprint at surface 26 (rear lens face): rim rays, one by one": {
-"delta": 17.099192967470696,
-"result": "fail",
+"delta": 9.582781714256613e-07,
+"result": "match",
 "route_b": 1e-06
 },
 "raycrafter|from_raycrafter/objective_olympus_xlumplfln20xw|Grid distortion, largest": {
@@ -6383,18 +6383,18 @@
 "route_b": 0.005
 },
 "raycrafter|from_raycrafter/objective_olympus_xlumplfln20xw|Rays at the image, ray by ray: position": {
-"delta": 17.102311944885003,
-"result": "fail",
+"delta": 1.0170555176117148e-06,
+"result": "match",
 "route_b": 1e-06
 },
 "raycrafter|from_raycrafter/objective_olympus_xlumplfln20xw|Rays at the image, ray by ray: slope": {
-"delta": 0.000231270007583967,
-"result": "fail",
+"delta": 2.2471249355226122e-10,
+"result": "match",
 "route_b": 1e-08
 },
 "raycrafter|from_raycrafter/objective_olympus_xlumplfln20xw|Rays stopped by apertures and mirrors": {
-"delta": 12.688821752265861,
-"result": "fail",
+"delta": 0.0,
+"result": "match",
 "route_b": 0.0
 },
 "raycrafter|from_raycrafter/objective_olympus_xlumplfln20xw|Refractive index of each glass": {
@@ -6408,7 +6408,7 @@
 "route_b": 0.5
 },
 "raycrafter|from_raycrafter/objective_olympus_xlumplfln20xw|Strehl ratio, every field": {
-"delta": 0.00822933527693634,
+"delta": 0.008229335276936395,
 "result": "partial",
 "route_b": 0.005
 },
@@ -6813,12 +6813,12 @@
 "route_b": 0.005
 },
 "raycrafter|from_zemax/organgrinder_75mm_scan_lens|Field curvature": {
-"delta": 0.0005552899638123221,
+"delta": 0.0005911637659924279,
 "result": "match",
 "route_b": 0.01
 },
 "raycrafter|from_zemax/organgrinder_75mm_scan_lens|Field curvature, change from the axis": {
-"delta": 0.0005552899633664704,
+"delta": 0.0005911637655465762,
 "result": "match",
 "route_b": 0.01
 },
@@ -6893,12 +6893,12 @@
 "route_b": 0.005
 },
 "raycrafter|from_zemax/paraxial_excitation_chamber|Field curvature": {
-"delta": 2.973926660487791e-12,
+"delta": 8.550771202209262e-12,
 "result": "match",
 "route_b": 0.01
 },
 "raycrafter|from_zemax/paraxial_excitation_chamber|Field curvature, change from the axis": {
-"delta": 2.9715813143482706e-12,
+"delta": 8.548425856069741e-12,
 "result": "match",
 "route_b": 0.01
 },
@@ -7173,12 +7173,12 @@
 "route_b": 0.005
 },
 "raycrafter|from_zemax/twinkle_scan_lens|Curved image, as in the file: Field curvature": {
-"delta": 0.0005124970886690727,
+"delta": 0.001044082171954397,
 "result": "match",
 "route_b": 0.01
 },
 "raycrafter|from_zemax/twinkle_scan_lens|Curved image, as in the file: Field curvature, change from the axis": {
-"delta": 0.0005124970906860149,
+"delta": 0.00104408217397145,
 "result": "match",
 "route_b": 0.01
 },
@@ -7248,12 +7248,12 @@
 "route_b": 0.005
 },
 "raycrafter|from_zemax/twinkle_scan_lens|Field curvature": {
-"delta": 1.992554489471665e-05,
+"delta": 1.7116313593579235e-05,
 "result": "match",
 "route_b": 0.01
 },
 "raycrafter|from_zemax/twinkle_scan_lens|Field curvature, change from the axis": {
-"delta": 1.9925544924359606e-05,
+"delta": 1.711631372736111e-05,
 "result": "match",
 "route_b": 0.01
 },
@@ -7368,12 +7368,12 @@
 "route_b": 0.005
 },
 "raycrafter|from_zemax/twinkle_tube_lens|Curved image, as in the file: Field curvature": {
-"delta": 0.001662727536270947,
+"delta": 0.006671811816059581,
 "result": "match",
 "route_b": 0.01
 },
 "raycrafter|from_zemax/twinkle_tube_lens|Curved image, as in the file: Field curvature, change from the axis": {
-"delta": 0.001662727536420272,
+"delta": 0.006671811816208795,
 "result": "match",
 "route_b": 0.01
 },
@@ -7443,12 +7443,12 @@
 "route_b": 0.005
 },
 "raycrafter|from_zemax/twinkle_tube_lens|Field curvature": {
-"delta": 7.479434379101951e-05,
+"delta": 0.00010751802216062145,
 "result": "match",
 "route_b": 0.01
 },
 "raycrafter|from_zemax/twinkle_tube_lens|Field curvature, change from the axis": {
-"delta": 7.479434364174309e-05,
+"delta": 0.00010751802201135197,
 "result": "match",
 "route_b": 0.01
 },

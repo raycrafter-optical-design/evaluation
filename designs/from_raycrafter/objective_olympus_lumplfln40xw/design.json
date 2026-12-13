@@ -12,5 +12,5 @@
  "wavelengths_um": [
   0.52
  ],
- "lede": "A patent water-immersion objective from RayCrafter's Other catalogue, object in water, imaged at infinity. <strong>Eight rows fail</strong>: the ray-by-ray rows and rays stopped (pupil sign, <a href=\"https://github.com/raycrafter-optical-design/raycrafter/issues/325\">raycrafter #325</a>), the footprints and Zemax's settings row (RMSField aborts). The prescription, glass and focal length match."
+ "lede": "A patent water-immersion objective from RayCrafter's Other catalogue, object in water, imaged at infinity. <strong>Four rows fail</strong>: three footprint rows at the front face and Zemax's settings row (RMSField aborts). Rays ray by ray and rays stopped match since the pupil-sign fix (<a href=\"https://github.com/raycrafter-optical-design/raycrafter/issues/325\">raycrafter #325</a>). The prescription, glass and focal length match."
 }

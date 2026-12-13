@@ -1,8 +1,8 @@
 {
  "versions": {
   "optiland": "0.6.3",
-  "raycrafter": "0.0.16.dev26+g192aa4f78",
-  "raycrafter_commit": "192aa4f78d7340a7ca9baaf80fa0737ae7fc2e2f",
+  "raycrafter": "0.0.16.dev89+g484cd5627",
+  "raycrafter_commit": "484cd562787fc58b230d7eee037939569476291d",
   "zospy": "2.2.0",
   "opticstudio": "24.1.3"
  },
@@ -397,8 +397,8 @@
     "raycrafter_vignetting_share": 1.0
    },
    "rays_compared": 331,
-   "ray_position_worst_difference_mm": 7.198934402187268,
-   "ray_slope_worst_difference": 0.0001632470632752223,
+   "ray_position_worst_difference_mm": 3.9914586503678384e-07,
+   "ray_slope_worst_difference": 1.9437029172014317e-10,
    "divergence_urad": {
     "zemax": 47.79199036614675,
     "raycrafter": 47.79198861131935
@@ -424,7 +424,7 @@
     "points": 331,
     "zemax": 56,
     "raycrafter": 56,
-    "differ": 58,
+    "differ": 0,
     "zemax_all_traced": 56
    },
    "chief_ray_mm": {
@@ -442,23 +442,23 @@
      "low": 0.8195416666666666,
      "high": 0.907875
     },
-    "raycrafter_vignetting_share": 0.8666666666666667
+    "raycrafter_vignetting_share": 0.8716666666666667
    },
-   "rays_compared": 246,
-   "ray_position_worst_difference_mm": 7.2025273211823055,
-   "ray_slope_worst_difference": 0.00025276696063673484,
+   "rays_compared": 275,
+   "ray_position_worst_difference_mm": 4.369052648716452e-07,
+   "ray_slope_worst_difference": 5.938656695697818e-10,
    "divergence_urad": {
     "zemax": 1076.9034476771187,
-    "raycrafter": 77.37393608568443
+    "raycrafter": 77.3739360855521
    },
    "divergence_urad_through": {
     "zemax": 68.27351372735518,
-    "raycrafter": 68.27346443010438
+    "raycrafter": 68.27346443004821
    },
    "strehl": {
     "zemax": 0.749,
-    "raycrafter": 0.753957478014186,
-    "raycrafter_equal_amplitude": 0.7540124053547385
+    "raycrafter": 0.7539574779942531,
+    "raycrafter_equal_amplitude": 0.7540124053348386
    },
    "pupil_mapping_residual": 1.7592747417034,
    "pupil_density_spread": 463.04002741655404,
@@ -476,7 +476,7 @@
     "points": 331,
     "zemax": 113,
     "raycrafter": 113,
-    "differ": 44,
+    "differ": 0,
     "zemax_all_traced": 113
    },
    "chief_ray_mm": {
@@ -494,23 +494,23 @@
      "low": 0.6413749999999999,
      "high": 0.7197083333333333
     },
-    "raycrafter_vignetting_share": 0.6833333333333333
+    "raycrafter_vignetting_share": 0.685
    },
-   "rays_compared": 196,
-   "ray_position_worst_difference_mm": 5.743221267701322,
-   "ray_slope_worst_difference": 0.00046968325352595623,
+   "rays_compared": 218,
+   "ray_position_worst_difference_mm": 3.825885814090686e-07,
+   "ray_slope_worst_difference": 4.981557352529536e-10,
    "divergence_urad": {
     "zemax": 0.0,
-    "raycrafter": 196.77614282730835
+    "raycrafter": 196.77614282730264
    },
    "divergence_urad_through": {
     "zemax": 193.86154608122402,
-    "raycrafter": 193.86153908007014
+    "raycrafter": 193.8615390800761
    },
    "strehl": {
     "zemax": 0.145,
-    "raycrafter": 0.14274070075147502,
-    "raycrafter_equal_amplitude": 0.14279796197852532
+    "raycrafter": 0.14274070076605458,
+    "raycrafter_equal_amplitude": 0.14279796199340253
    },
    "pupil_mapping_residual": 1.0940131832821367,
    "pupil_density_spread": 688.363782040545,
@@ -539,8 +539,8 @@
    },
    "raycrafter": {
     "label": "OLYMPUS-LUMPLFLN40XW-JPH08292374-EX1 (front)",
-    "x_min_mm": -3.828551793609923,
-    "x_max_mm": 3.8285517936095332,
+    "x_min_mm": -3.828551793609662,
+    "x_max_mm": 3.828551793609619,
     "y_min_mm": -6.503527611095217,
     "y_max_mm": 3.865727863555936,
     "max_radius_mm": 6.504794560752236,
@@ -570,15 +570,15 @@
     "surface": 1
    },
    "raycrafter_compared": {
-    "x_min_mm": -3.828551793609923,
-    "x_max_mm": 3.8285517936095332,
+    "x_min_mm": -3.828551793609662,
+    "x_max_mm": 3.828551793609619,
     "y_min_mm": -6.503527611095217,
     "y_max_mm": 3.865727863555936,
     "max_radius_mm": 6.504794560752236
    },
    "differences_mm": {
-    "x_min_mm": -1.3575237936099231,
-    "x_max_mm": 1.3575237936095332,
+    "x_min_mm": -1.357523793609662,
+    "x_max_mm": 1.357523793609619,
     "y_min_mm": -4.079659611095217,
     "y_max_mm": 0.9549408635559358,
     "max_radius_mm": 3.584717560752236
@@ -602,7 +602,7 @@
       "zemax": 76
      }
     ],
-    "worst_difference_mm": 4.998015623316335
+    "worst_difference_mm": 3.932464957122551e-07
    }
   },
   {
@@ -676,7 +676,7 @@
       "zemax": 53
      }
     ],
-    "worst_difference_mm": 7.2000790053376305
+    "worst_difference_mm": 3.9706668917625956e-07
    }
   }
  ],
