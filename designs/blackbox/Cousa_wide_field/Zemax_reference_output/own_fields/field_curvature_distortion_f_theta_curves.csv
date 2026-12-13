@@ -1,0 +1,506 @@
+plot,description,curve,x_label,x,y
+0,Data for wavelength : 0.920000 µm.,Tan Shift,  Y Angle (deg),0.0,0.0017222476179867981
+0,Data for wavelength : 0.920000 µm.,Tan Shift,  Y Angle (deg),0.05,0.0017213455520429983
+0,Data for wavelength : 0.920000 µm.,Tan Shift,  Y Angle (deg),0.1,0.0017186991432178598
+0,Data for wavelength : 0.920000 µm.,Tan Shift,  Y Angle (deg),0.15,0.0017143076635012173
+0,Data for wavelength : 0.920000 µm.,Tan Shift,  Y Angle (deg),0.2,0.0017081699461593055
+0,Data for wavelength : 0.920000 µm.,Tan Shift,  Y Angle (deg),0.25,0.0017002843856836743
+0,Data for wavelength : 0.920000 µm.,Tan Shift,  Y Angle (deg),0.3,0.0016906489369315383
+0,Data for wavelength : 0.920000 µm.,Tan Shift,  Y Angle (deg),0.35000000000000003,0.0016792611161869648
+0,Data for wavelength : 0.920000 µm.,Tan Shift,  Y Angle (deg),0.4,0.0016661179987183135
+0,Data for wavelength : 0.920000 µm.,Tan Shift,  Y Angle (deg),0.44999999999999996,0.001651216223110498
+0,Data for wavelength : 0.920000 µm.,Tan Shift,  Y Angle (deg),0.5,0.0016345519887958836
+0,Data for wavelength : 0.920000 µm.,Tan Shift,  Y Angle (deg),0.55,0.0016161210524950934
+0,Data for wavelength : 0.920000 µm.,Tan Shift,  Y Angle (deg),0.6,0.0015959187379338642
+0,Data for wavelength : 0.920000 µm.,Tan Shift,  Y Angle (deg),0.65,0.0015739399253133426
+0,Data for wavelength : 0.920000 µm.,Tan Shift,  Y Angle (deg),0.7000000000000001,0.001550179056267174
+0,Data for wavelength : 0.920000 µm.,Tan Shift,  Y Angle (deg),0.75,0.0015246301381692485
+0,Data for wavelength : 0.920000 µm.,Tan Shift,  Y Angle (deg),0.8,0.0014972867324699898
+0,Data for wavelength : 0.920000 µm.,Tan Shift,  Y Angle (deg),0.8500000000000001,0.0014681419677261746
+0,Data for wavelength : 0.920000 µm.,Tan Shift,  Y Angle (deg),0.8999999999999999,0.0014371885308396757
+0,Data for wavelength : 0.920000 µm.,Tan Shift,  Y Angle (deg),0.95,0.0014044186728962964
+0,Data for wavelength : 0.920000 µm.,Tan Shift,  Y Angle (deg),1.0,0.0013698242032338115
+0,Data for wavelength : 0.920000 µm.,Tan Shift,  Y Angle (deg),1.05,0.0013333964954569863
+0,Data for wavelength : 0.920000 µm.,Tan Shift,  Y Angle (deg),1.1,0.0012951264819769754
+0,Data for wavelength : 0.920000 µm.,Tan Shift,  Y Angle (deg),1.1500000000000001,0.001255004663590019
+0,Data for wavelength : 0.920000 µm.,Tan Shift,  Y Angle (deg),1.2,0.0012130210975654383
+0,Data for wavelength : 0.920000 µm.,Tan Shift,  Y Angle (deg),1.25,0.0011691653984169088
+0,Data for wavelength : 0.920000 µm.,Tan Shift,  Y Angle (deg),1.3,0.0011234267531205124
+0,Data for wavelength : 0.920000 µm.,Tan Shift,  Y Angle (deg),1.35,0.0010757939065967933
+0,Data for wavelength : 0.920000 µm.,Tan Shift,  Y Angle (deg),1.4000000000000001,0.0010262551667961463
+0,Data for wavelength : 0.920000 µm.,Tan Shift,  Y Angle (deg),1.45,0.0009747984000796647
+0,Data for wavelength : 0.920000 µm.,Tan Shift,  Y Angle (deg),1.5,0.0009214110428117227
+0,Data for wavelength : 0.920000 µm.,Tan Shift,  Y Angle (deg),1.55,0.0008660800827828939
+0,Data for wavelength : 0.920000 µm.,Tan Shift,  Y Angle (deg),1.6,0.0008087920868790833
+0,Data for wavelength : 0.920000 µm.,Tan Shift,  Y Angle (deg),1.6500000000000001,0.0007495331711990313
+0,Data for wavelength : 0.920000 µm.,Tan Shift,  Y Angle (deg),1.7000000000000002,0.0006882890259538525
+0,Data for wavelength : 0.920000 µm.,Tan Shift,  Y Angle (deg),1.7500000000000002,0.0006250448915072448
+0,Data for wavelength : 0.920000 µm.,Tan Shift,  Y Angle (deg),1.7999999999999998,0.0005597855827126426
+0,Data for wavelength : 0.920000 µm.,Tan Shift,  Y Angle (deg),1.85,0.0004924954741106202
+0,Data for wavelength : 0.920000 µm.,Tan Shift,  Y Angle (deg),1.9,0.0004231585133999867
+0,Data for wavelength : 0.920000 µm.,Tan Shift,  Y Angle (deg),1.9500000000000002,0.000351758186069315
+0,Data for wavelength : 0.920000 µm.,Tan Shift,  Y Angle (deg),2.0,0.0002782775718645484
+0,Data for wavelength : 0.920000 µm.,Tan Shift,  Y Angle (deg),2.0500000000000003,0.00020269930474043794
+0,Data for wavelength : 0.920000 µm.,Tan Shift,  Y Angle (deg),2.1,0.0001250055743282613
+0,Data for wavelength : 0.920000 µm.,Tan Shift,  Y Angle (deg),2.15,4.517814477414064e-05
+0,Data for wavelength : 0.920000 µm.,Tan Shift,  Y Angle (deg),2.2,-3.680165053684602e-05
+0,Data for wavelength : 0.920000 µm.,Tan Shift,  Y Angle (deg),2.25,-0.00012095293041464458
+0,Data for wavelength : 0.920000 µm.,Tan Shift,  Y Angle (deg),2.3000000000000003,-0.00020729523168891087
+0,Data for wavelength : 0.920000 µm.,Tan Shift,  Y Angle (deg),2.35,-0.00029584853179034297
+0,Data for wavelength : 0.920000 µm.,Tan Shift,  Y Angle (deg),2.4,-0.0003866332442531892
+0,Data for wavelength : 0.920000 µm.,Tan Shift,  Y Angle (deg),2.45,-0.00047967020244496126
+0,Data for wavelength : 0.920000 µm.,Tan Shift,  Y Angle (deg),2.5,-0.0005749807032595896
+0,Data for wavelength : 0.920000 µm.,Tan Shift,  Y Angle (deg),2.55,-0.0006725864414241821
+0,Data for wavelength : 0.920000 µm.,Tan Shift,  Y Angle (deg),2.6,-0.0007725095719731106
+0,Data for wavelength : 0.920000 µm.,Tan Shift,  Y Angle (deg),2.6500000000000004,-0.0008747726639344675
+0,Data for wavelength : 0.920000 µm.,Tan Shift,  Y Angle (deg),2.7,-0.0009793987389498714
+0,Data for wavelength : 0.920000 µm.,Tan Shift,  Y Angle (deg),2.75,-0.001086411227587639
+0,Data for wavelength : 0.920000 µm.,Tan Shift,  Y Angle (deg),2.8000000000000003,-0.0011958340105694635
+0,Data for wavelength : 0.920000 µm.,Tan Shift,  Y Angle (deg),2.8500000000000005,-0.0013076913882810951
+0,Data for wavelength : 0.920000 µm.,Tan Shift,  Y Angle (deg),2.9,-0.0014220081005114522
+0,Data for wavelength : 0.920000 µm.,Tan Shift,  Y Angle (deg),2.9499999999999997,-0.0015388093206125696
+0,Data for wavelength : 0.920000 µm.,Tan Shift,  Y Angle (deg),3.0,-0.00165812064436234
+0,Data for wavelength : 0.920000 µm.,Tan Shift,  Y Angle (deg),3.05,-0.0017799681049493242
+0,Data for wavelength : 0.920000 µm.,Tan Shift,  Y Angle (deg),3.1,-0.0019043781603358665
+0,Data for wavelength : 0.920000 µm.,Tan Shift,  Y Angle (deg),3.15,-0.0020313776911812294
+0,Data for wavelength : 0.920000 µm.,Tan Shift,  Y Angle (deg),3.2,-0.002160994038662592
+0,Data for wavelength : 0.920000 µm.,Tan Shift,  Y Angle (deg),3.25,-0.002293254935439492
+0,Data for wavelength : 0.920000 µm.,Tan Shift,  Y Angle (deg),3.3000000000000003,-0.0024281885610567063
+0,Data for wavelength : 0.920000 µm.,Tan Shift,  Y Angle (deg),3.35,-0.002565823533333785
+0,Data for wavelength : 0.920000 µm.,Tan Shift,  Y Angle (deg),3.4000000000000004,-0.0027061888692420204
+0,Data for wavelength : 0.920000 µm.,Tan Shift,  Y Angle (deg),3.45,-0.0028493140531323175
+0,Data for wavelength : 0.920000 µm.,Tan Shift,  Y Angle (deg),3.5000000000000004,-0.0029952289612095936
+0,Data for wavelength : 0.920000 µm.,Tan Shift,  Y Angle (deg),3.55,-0.0031439639162268687
+0,Data for wavelength : 0.920000 µm.,Tan Shift,  Y Angle (deg),3.5999999999999996,-0.0032955496606233673
+0,Data for wavelength : 0.920000 µm.,Tan Shift,  Y Angle (deg),3.65,-0.003450017371288268
+0,Data for wavelength : 0.920000 µm.,Tan Shift,  Y Angle (deg),3.7,-0.0036073986420588674
+0,Data for wavelength : 0.920000 µm.,Tan Shift,  Y Angle (deg),3.75,-0.003767725499034792
+0,Data for wavelength : 0.920000 µm.,Tan Shift,  Y Angle (deg),3.8,-0.003931030383634215
+0,Data for wavelength : 0.920000 µm.,Tan Shift,  Y Angle (deg),3.85,-0.004097346170800201
+0,Data for wavelength : 0.920000 µm.,Tan Shift,  Y Angle (deg),3.9000000000000004,-0.004266706177211971
+0,Data for wavelength : 0.920000 µm.,Tan Shift,  Y Angle (deg),3.95,-0.004439144099199403
+0,Data for wavelength : 0.920000 µm.,Tan Shift,  Y Angle (deg),4.0,-0.0046146941005933825
+0,Data for wavelength : 0.920000 µm.,Tan Shift,  Y Angle (deg),4.050000000000001,-0.004793390742405579
+0,Data for wavelength : 0.920000 µm.,Tan Shift,  Y Angle (deg),4.1000000000000005,-0.004975269016168695
+0,Data for wavelength : 0.920000 µm.,Tan Shift,  Y Angle (deg),4.15,-0.005160364339763988
+0,Data for wavelength : 0.920000 µm.,Tan Shift,  Y Angle (deg),4.2,-0.005348712556166064
+0,Data for wavelength : 0.920000 µm.,Tan Shift,  Y Angle (deg),4.25,-0.005540349919885465
+0,Data for wavelength : 0.920000 µm.,Tan Shift,  Y Angle (deg),4.3,-0.005735313107384558
+0,Data for wavelength : 0.920000 µm.,Tan Shift,  Y Angle (deg),4.35,-0.005933639210511364
+0,Data for wavelength : 0.920000 µm.,Tan Shift,  Y Angle (deg),4.4,-0.006135365753306445
+0,Data for wavelength : 0.920000 µm.,Tan Shift,  Y Angle (deg),4.45,-0.006340530694740891
+0,Data for wavelength : 0.920000 µm.,Tan Shift,  Y Angle (deg),4.5,-0.006549172377671155
+0,Data for wavelength : 0.920000 µm.,Tan Shift,  Y Angle (deg),4.55,-0.006761329577159053
+0,Data for wavelength : 0.920000 µm.,Tan Shift,  Y Angle (deg),4.6000000000000005,-0.00697704148972548
+0,Data for wavelength : 0.920000 µm.,Tan Shift,  Y Angle (deg),4.65,-0.00719634774069301
+0,Data for wavelength : 0.920000 µm.,Tan Shift,  Y Angle (deg),4.7,-0.007419288352967612
+0,Data for wavelength : 0.920000 µm.,Tan Shift,  Y Angle (deg),4.75,-0.007645903781221568
+0,Data for wavelength : 0.920000 µm.,Tan Shift,  Y Angle (deg),4.8,-0.00787623486897425
+0,Data for wavelength : 0.920000 µm.,Tan Shift,  Y Angle (deg),4.85,-0.008110322920088913
+0,Data for wavelength : 0.920000 µm.,Tan Shift,  Y Angle (deg),4.9,-0.008348209612614439
+0,Data for wavelength : 0.920000 µm.,Tan Shift,  Y Angle (deg),4.95,-0.008589937065571235
+0,Data for wavelength : 0.920000 µm.,Tan Shift,  Y Angle (deg),5.0,-0.008835547800052313
+0,Data for wavelength : 0.920000 µm.,Sag Shift,  Y Angle (deg),0.0,0.0017222476179867981
+0,Data for wavelength : 0.920000 µm.,Sag Shift,  Y Angle (deg),0.05,0.001721575800054773
+0,Data for wavelength : 0.920000 µm.,Sag Shift,  Y Angle (deg),0.1,0.0017195603506349423
+0,Data for wavelength : 0.920000 µm.,Sag Shift,  Y Angle (deg),0.15,0.0017162012837307905
+0,Data for wavelength : 0.920000 µm.,Sag Shift,  Y Angle (deg),0.2,0.0017114986228368813
+0,Data for wavelength : 0.920000 µm.,Sag Shift,  Y Angle (deg),0.25,0.0017054524007683286
+0,Data for wavelength : 0.920000 µm.,Sag Shift,  Y Angle (deg),0.3,0.0016980626591527276
+0,Data for wavelength : 0.920000 µm.,Sag Shift,  Y Angle (deg),0.35000000000000003,0.0016893294497559092
+0,Data for wavelength : 0.920000 µm.,Sag Shift,  Y Angle (deg),0.4,0.001679252832881108
+0,Data for wavelength : 0.920000 µm.,Sag Shift,  Y Angle (deg),0.44999999999999996,0.0016678328788995258
+0,Data for wavelength : 0.920000 µm.,Sag Shift,  Y Angle (deg),0.5,0.001655069666965787
+0,Data for wavelength : 0.920000 µm.,Sag Shift,  Y Angle (deg),0.55,0.0016409632857259365
+0,Data for wavelength : 0.920000 µm.,Sag Shift,  Y Angle (deg),0.6,0.0016255138328967493
+0,Data for wavelength : 0.920000 µm.,Sag Shift,  Y Angle (deg),0.65,0.0016087214159864085
+0,Data for wavelength : 0.920000 µm.,Sag Shift,  Y Angle (deg),0.7000000000000001,0.0015905861512856394
+0,Data for wavelength : 0.920000 µm.,Sag Shift,  Y Angle (deg),0.75,0.0015711081646485642
+0,Data for wavelength : 0.920000 µm.,Sag Shift,  Y Angle (deg),0.8,0.001550287590956539
+0,Data for wavelength : 0.920000 µm.,Sag Shift,  Y Angle (deg),0.8500000000000001,0.0015281245743927056
+0,Data for wavelength : 0.920000 µm.,Sag Shift,  Y Angle (deg),0.8999999999999999,0.0015046192684544208
+0,Data for wavelength : 0.920000 µm.,Sag Shift,  Y Angle (deg),0.95,0.0014797718359356425
+0,Data for wavelength : 0.920000 µm.,Sag Shift,  Y Angle (deg),1.0,0.0014535824482390543
+0,Data for wavelength : 0.920000 µm.,Sag Shift,  Y Angle (deg),1.05,0.0014260512866786728
+0,Data for wavelength : 0.920000 µm.,Sag Shift,  Y Angle (deg),1.1,0.0013971785414485089
+0,Data for wavelength : 0.920000 µm.,Sag Shift,  Y Angle (deg),1.1500000000000001,0.0013669644118206128
+0,Data for wavelength : 0.920000 µm.,Sag Shift,  Y Angle (deg),1.2,0.00133540910589033
+0,Data for wavelength : 0.920000 µm.,Sag Shift,  Y Angle (deg),1.25,0.0013025128414042935
+0,Data for wavelength : 0.920000 µm.,Sag Shift,  Y Angle (deg),1.3,0.001268275844982248
+0,Data for wavelength : 0.920000 µm.,Sag Shift,  Y Angle (deg),1.35,0.0012326983518472603
+0,Data for wavelength : 0.920000 µm.,Sag Shift,  Y Angle (deg),1.4000000000000001,0.0011957806069080698
+0,Data for wavelength : 0.920000 µm.,Sag Shift,  Y Angle (deg),1.45,0.001157522863738614
+0,Data for wavelength : 0.920000 µm.,Sag Shift,  Y Angle (deg),1.5,0.0011179253848339924
+0,Data for wavelength : 0.920000 µm.,Sag Shift,  Y Angle (deg),1.55,0.001076988441585769
+0,Data for wavelength : 0.920000 µm.,Sag Shift,  Y Angle (deg),1.6,0.0010347123146569788
+0,Data for wavelength : 0.920000 µm.,Sag Shift,  Y Angle (deg),1.6500000000000001,0.0009910972930095518
+0,Data for wavelength : 0.920000 µm.,Sag Shift,  Y Angle (deg),1.7000000000000002,0.0009461436749391979
+0,Data for wavelength : 0.920000 µm.,Sag Shift,  Y Angle (deg),1.7500000000000002,0.0008998517675834471
+0,Data for wavelength : 0.920000 µm.,Sag Shift,  Y Angle (deg),1.7999999999999998,0.0008522218864116046
+0,Data for wavelength : 0.920000 µm.,Sag Shift,  Y Angle (deg),1.85,0.000803254356005131
+0,Data for wavelength : 0.920000 µm.,Sag Shift,  Y Angle (deg),1.9,0.0007529495096786742
+0,Data for wavelength : 0.920000 µm.,Sag Shift,  Y Angle (deg),1.9500000000000002,0.0007013076892298836
+0,Data for wavelength : 0.920000 µm.,Sag Shift,  Y Angle (deg),2.0,0.000648329245401144
+0,Data for wavelength : 0.920000 µm.,Sag Shift,  Y Angle (deg),2.0500000000000003,0.0005940145369177554
+0,Data for wavelength : 0.920000 µm.,Sag Shift,  Y Angle (deg),2.1,0.000538363931909489
+0,Data for wavelength : 0.920000 µm.,Sag Shift,  Y Angle (deg),2.15,0.00048137780642192203
+0,Data for wavelength : 0.920000 µm.,Sag Shift,  Y Angle (deg),2.2,0.00042305654539825764
+0,Data for wavelength : 0.920000 µm.,Sag Shift,  Y Angle (deg),2.25,0.0003634005419792954
+0,Data for wavelength : 0.920000 µm.,Sag Shift,  Y Angle (deg),2.3000000000000003,0.0003024101978190258
+0,Data for wavelength : 0.920000 µm.,Sag Shift,  Y Angle (deg),2.35,0.0002400859226947196
+0,Data for wavelength : 0.920000 µm.,Sag Shift,  Y Angle (deg),2.4,0.00017642813509080254
+0,Data for wavelength : 0.920000 µm.,Sag Shift,  Y Angle (deg),2.45,0.0001114372617001542
+0,Data for wavelength : 0.920000 µm.,Sag Shift,  Y Angle (deg),2.5,4.511373727494078e-05
+0,Data for wavelength : 0.920000 µm.,Sag Shift,  Y Angle (deg),2.55,-2.2541995237948528e-05
+0,Data for wavelength : 0.920000 µm.,Sag Shift,  Y Angle (deg),2.6,-9.152948474198277e-05
+0,Data for wavelength : 0.920000 µm.,Sag Shift,  Y Angle (deg),2.6500000000000004,-0.00016184827186185432
+0,Data for wavelength : 0.920000 µm.,Sag Shift,  Y Angle (deg),2.7,-0.0002334978894147779
+0,Data for wavelength : 0.920000 µm.,Sag Shift,  Y Angle (deg),2.75,-0.00030647786205058336
+0,Data for wavelength : 0.920000 µm.,Sag Shift,  Y Angle (deg),2.8000000000000003,-0.0003807877065117329
+0,Data for wavelength : 0.920000 µm.,Sag Shift,  Y Angle (deg),2.8500000000000005,-0.000456426931832225
+0,Data for wavelength : 0.920000 µm.,Sag Shift,  Y Angle (deg),2.9,-0.0005333950390870755
+0,Data for wavelength : 0.920000 µm.,Sag Shift,  Y Angle (deg),2.9499999999999997,-0.0006116915214978818
+0,Data for wavelength : 0.920000 µm.,Sag Shift,  Y Angle (deg),3.0,-0.0006913158646609814
+0,Data for wavelength : 0.920000 µm.,Sag Shift,  Y Angle (deg),3.05,-0.0007722675466651682
+0,Data for wavelength : 0.920000 µm.,Sag Shift,  Y Angle (deg),3.1,-0.0008545460374226849
+0,Data for wavelength : 0.920000 µm.,Sag Shift,  Y Angle (deg),3.15,-0.0009381507999217883
+0,Data for wavelength : 0.920000 µm.,Sag Shift,  Y Angle (deg),3.2,-0.0010230812895291694
+0,Data for wavelength : 0.920000 µm.,Sag Shift,  Y Angle (deg),3.25,-0.0011093369540103567
+0,Data for wavelength : 0.920000 µm.,Sag Shift,  Y Angle (deg),3.3000000000000003,-0.001196917233781648
+0,Data for wavelength : 0.920000 µm.,Sag Shift,  Y Angle (deg),3.35,-0.0012858215620484396
+0,Data for wavelength : 0.920000 µm.,Sag Shift,  Y Angle (deg),3.4000000000000004,-0.001376049364813558
+0,Data for wavelength : 0.920000 µm.,Sag Shift,  Y Angle (deg),3.45,-0.0014676000606595387
+0,Data for wavelength : 0.920000 µm.,Sag Shift,  Y Angle (deg),3.5000000000000004,-0.001560473061305453
+0,Data for wavelength : 0.920000 µm.,Sag Shift,  Y Angle (deg),3.55,-0.0016546677713730102
+0,Data for wavelength : 0.920000 µm.,Sag Shift,  Y Angle (deg),3.5999999999999996,-0.0017501835884072379
+0,Data for wavelength : 0.920000 µm.,Sag Shift,  Y Angle (deg),3.65,-0.0018470199032435874
+0,Data for wavelength : 0.920000 µm.,Sag Shift,  Y Angle (deg),3.7,-0.0019451760995769594
+0,Data for wavelength : 0.920000 µm.,Sag Shift,  Y Angle (deg),3.75,-0.00204465155476774
+0,Data for wavelength : 0.920000 µm.,Sag Shift,  Y Angle (deg),3.8,-0.002145445638953758
+0,Data for wavelength : 0.920000 µm.,Sag Shift,  Y Angle (deg),3.85,-0.0022475577159261715
+0,Data for wavelength : 0.920000 µm.,Sag Shift,  Y Angle (deg),3.9000000000000004,-0.0023509871431295123
+0,Data for wavelength : 0.920000 µm.,Sag Shift,  Y Angle (deg),3.95,-0.002455733270927129
+0,Data for wavelength : 0.920000 µm.,Sag Shift,  Y Angle (deg),4.0,-0.0025617954440176377
+0,Data for wavelength : 0.920000 µm.,Sag Shift,  Y Angle (deg),4.050000000000001,-0.002669173000267221
+0,Data for wavelength : 0.920000 µm.,Sag Shift,  Y Angle (deg),4.1000000000000005,-0.002777865271529549
+0,Data for wavelength : 0.920000 µm.,Sag Shift,  Y Angle (deg),4.15,-0.0028878715830992895
+0,Data for wavelength : 0.920000 µm.,Sag Shift,  Y Angle (deg),4.2,-0.002999191254920005
+0,Data for wavelength : 0.920000 µm.,Sag Shift,  Y Angle (deg),4.25,-0.0031118236000881668
+0,Data for wavelength : 0.920000 µm.,Sag Shift,  Y Angle (deg),4.3,-0.003225767926353211
+0,Data for wavelength : 0.920000 µm.,Sag Shift,  Y Angle (deg),4.35,-0.0033410235353713556
+0,Data for wavelength : 0.920000 µm.,Sag Shift,  Y Angle (deg),4.4,-0.003457589723155584
+0,Data for wavelength : 0.920000 µm.,Sag Shift,  Y Angle (deg),4.45,-0.0035754657799224663
+0,Data for wavelength : 0.920000 µm.,Sag Shift,  Y Angle (deg),4.5,-0.0036946509902268877
+0,Data for wavelength : 0.920000 µm.,Sag Shift,  Y Angle (deg),4.55,-0.003815144633362035
+0,Data for wavelength : 0.920000 µm.,Sag Shift,  Y Angle (deg),4.6000000000000005,-0.003936945982856501
+0,Data for wavelength : 0.920000 µm.,Sag Shift,  Y Angle (deg),4.65,-0.0040600543073868066
+0,Data for wavelength : 0.920000 µm.,Sag Shift,  Y Angle (deg),4.7,-0.004184468870004216
+0,Data for wavelength : 0.920000 µm.,Sag Shift,  Y Angle (deg),4.75,-0.004310188928800138
+0,Data for wavelength : 0.920000 µm.,Sag Shift,  Y Angle (deg),4.8,-0.004437213736290552
+0,Data for wavelength : 0.920000 µm.,Sag Shift,  Y Angle (deg),4.85,-0.004565542540945708
+0,Data for wavelength : 0.920000 µm.,Sag Shift,  Y Angle (deg),4.9,-0.004695174585407603
+0,Data for wavelength : 0.920000 µm.,Sag Shift,  Y Angle (deg),4.95,-0.00482610910842533
+0,Data for wavelength : 0.920000 µm.,Sag Shift,  Y Angle (deg),5.0,-0.004958345343392409
+0,Data for wavelength : 0.920000 µm.,Real Height,  Y Angle (deg),0.0,0.0
+0,Data for wavelength : 0.920000 µm.,Real Height,  Y Angle (deg),0.05,0.01746168300203015
+0,Data for wavelength : 0.920000 µm.,Real Height,  Y Angle (deg),0.1,0.034923317122450816
+0,Data for wavelength : 0.920000 µm.,Real Height,  Y Angle (deg),0.15,0.05238485347962228
+0,Data for wavelength : 0.920000 µm.,Real Height,  Y Angle (deg),0.2,0.06984624319184396
+0,Data for wavelength : 0.920000 µm.,Real Height,  Y Angle (deg),0.25,0.08730743737732458
+0,Data for wavelength : 0.920000 µm.,Real Height,  Y Angle (deg),0.3,0.10476838715415086
+0,Data for wavelength : 0.920000 µm.,Real Height,  Y Angle (deg),0.35000000000000003,0.12222904364025892
+0,Data for wavelength : 0.920000 µm.,Real Height,  Y Angle (deg),0.4,0.13968935795340195
+0,Data for wavelength : 0.920000 µm.,Real Height,  Y Angle (deg),0.44999999999999996,0.15714928121112148
+0,Data for wavelength : 0.920000 µm.,Real Height,  Y Angle (deg),0.5,0.17460876453071644
+0,Data for wavelength : 0.920000 µm.,Real Height,  Y Angle (deg),0.55,0.19206775902921291
+0,Data for wavelength : 0.920000 µm.,Real Height,  Y Angle (deg),0.6,0.20952621582333406
+0,Data for wavelength : 0.920000 µm.,Real Height,  Y Angle (deg),0.65,0.22698408602946973
+0,Data for wavelength : 0.920000 µm.,Real Height,  Y Angle (deg),0.7000000000000001,0.24444132076364708
+0,Data for wavelength : 0.920000 µm.,Real Height,  Y Angle (deg),0.75,0.26189787114149893
+0,Data for wavelength : 0.920000 µm.,Real Height,  Y Angle (deg),0.8,0.27935368827823576
+0,Data for wavelength : 0.920000 µm.,Real Height,  Y Angle (deg),0.8500000000000001,0.29680872328861335
+0,Data for wavelength : 0.920000 µm.,Real Height,  Y Angle (deg),0.8999999999999999,0.3142629272869044
+0,Data for wavelength : 0.920000 µm.,Real Height,  Y Angle (deg),0.95,0.3317162513868677
+0,Data for wavelength : 0.920000 µm.,Real Height,  Y Angle (deg),1.0,0.3491686467017198
+0,Data for wavelength : 0.920000 µm.,Real Height,  Y Angle (deg),1.05,0.3666200643441016
+0,Data for wavelength : 0.920000 µm.,Real Height,  Y Angle (deg),1.1,0.38407045542605406
+0,Data for wavelength : 0.920000 µm.,Real Height,  Y Angle (deg),1.1500000000000001,0.40151977105898184
+0,Data for wavelength : 0.920000 µm.,Real Height,  Y Angle (deg),1.2,0.41896796235362765
+0,Data for wavelength : 0.920000 µm.,Real Height,  Y Angle (deg),1.25,0.43641498042004506
+0,Data for wavelength : 0.920000 µm.,Real Height,  Y Angle (deg),1.3,0.4538607763675621
+0,Data for wavelength : 0.920000 µm.,Real Height,  Y Angle (deg),1.35,0.4713053013047565
+0,Data for wavelength : 0.920000 µm.,Real Height,  Y Angle (deg),1.4000000000000001,0.4887485063394259
+0,Data for wavelength : 0.920000 µm.,Real Height,  Y Angle (deg),1.45,0.5061903425785563
+0,Data for wavelength : 0.920000 µm.,Real Height,  Y Angle (deg),1.5,0.5236307611282954
+0,Data for wavelength : 0.920000 µm.,Real Height,  Y Angle (deg),1.55,0.5410697130939224
+0,Data for wavelength : 0.920000 µm.,Real Height,  Y Angle (deg),1.6,0.5585071495798165
+0,Data for wavelength : 0.920000 µm.,Real Height,  Y Angle (deg),1.6500000000000001,0.5759430216894321
+0,Data for wavelength : 0.920000 µm.,Real Height,  Y Angle (deg),1.7000000000000002,0.5933772805252653
+0,Data for wavelength : 0.920000 µm.,Real Height,  Y Angle (deg),1.7500000000000002,0.6108098771888301
+0,Data for wavelength : 0.920000 µm.,Real Height,  Y Angle (deg),1.7999999999999998,0.6282407627806248
+0,Data for wavelength : 0.920000 µm.,Real Height,  Y Angle (deg),1.85,0.6456698884001065
+0,Data for wavelength : 0.920000 µm.,Real Height,  Y Angle (deg),1.9,0.6630972051456584
+0,Data for wavelength : 0.920000 µm.,Real Height,  Y Angle (deg),1.9500000000000002,0.6805226641145683
+0,Data for wavelength : 0.920000 µm.,Real Height,  Y Angle (deg),2.0,0.6979462164029937
+0,Data for wavelength : 0.920000 µm.,Real Height,  Y Angle (deg),2.0500000000000003,0.7153678131059341
+0,Data for wavelength : 0.920000 µm.,Real Height,  Y Angle (deg),2.1,0.7327874053172087
+0,Data for wavelength : 0.920000 µm.,Real Height,  Y Angle (deg),2.15,0.7502049441294198
+0,Data for wavelength : 0.920000 µm.,Real Height,  Y Angle (deg),2.2,0.7676203806339315
+0,Data for wavelength : 0.920000 µm.,Real Height,  Y Angle (deg),2.25,0.7850336659208385
+0,Data for wavelength : 0.920000 µm.,Real Height,  Y Angle (deg),2.3000000000000003,0.8024447510789395
+0,Data for wavelength : 0.920000 µm.,Real Height,  Y Angle (deg),2.35,0.8198535871957069
+0,Data for wavelength : 0.920000 µm.,Real Height,  Y Angle (deg),2.4,0.8372601253572681
+0,Data for wavelength : 0.920000 µm.,Real Height,  Y Angle (deg),2.45,0.8546643166483617
+0,Data for wavelength : 0.920000 µm.,Real Height,  Y Angle (deg),2.5,0.8720661121523302
+0,Data for wavelength : 0.920000 µm.,Real Height,  Y Angle (deg),2.55,0.8894654629510742
+0,Data for wavelength : 0.920000 µm.,Real Height,  Y Angle (deg),2.6,0.906862320125042
+0,Data for wavelength : 0.920000 µm.,Real Height,  Y Angle (deg),2.6500000000000004,0.9242566347531862
+0,Data for wavelength : 0.920000 µm.,Real Height,  Y Angle (deg),2.7,0.9416483579129544
+0,Data for wavelength : 0.920000 µm.,Real Height,  Y Angle (deg),2.75,0.9590374406802422
+0,Data for wavelength : 0.920000 µm.,Real Height,  Y Angle (deg),2.8000000000000003,0.9764238341293915
+0,Data for wavelength : 0.920000 µm.,Real Height,  Y Angle (deg),2.8500000000000005,0.9938074893331388
+0,Data for wavelength : 0.920000 µm.,Real Height,  Y Angle (deg),2.9,1.0111883573626108
+0,Data for wavelength : 0.920000 µm.,Real Height,  Y Angle (deg),2.9499999999999997,1.0285663892872807
+0,Data for wavelength : 0.920000 µm.,Real Height,  Y Angle (deg),3.0,1.0459415361749542
+0,Data for wavelength : 0.920000 µm.,Real Height,  Y Angle (deg),3.05,1.0633137490917404
+0,Data for wavelength : 0.920000 µm.,Real Height,  Y Angle (deg),3.1,1.080682979102026
+0,Data for wavelength : 0.920000 µm.,Real Height,  Y Angle (deg),3.15,1.0980491772684449
+0,Data for wavelength : 0.920000 µm.,Real Height,  Y Angle (deg),3.2,1.1154122946518652
+0,Data for wavelength : 0.920000 µm.,Real Height,  Y Angle (deg),3.25,1.1327722823113484
+0,Data for wavelength : 0.920000 µm.,Real Height,  Y Angle (deg),3.3000000000000003,1.1501290913041373
+0,Data for wavelength : 0.920000 µm.,Real Height,  Y Angle (deg),3.35,1.167482672685631
+0,Data for wavelength : 0.920000 µm.,Real Height,  Y Angle (deg),3.4000000000000004,1.1848329775093438
+0,Data for wavelength : 0.920000 µm.,Real Height,  Y Angle (deg),3.45,1.2021799568269047
+0,Data for wavelength : 0.920000 µm.,Real Height,  Y Angle (deg),3.5000000000000004,1.2195235616880182
+0,Data for wavelength : 0.920000 µm.,Real Height,  Y Angle (deg),3.55,1.2368637431404408
+0,Data for wavelength : 0.920000 µm.,Real Height,  Y Angle (deg),3.5999999999999996,1.2542004522299612
+0,Data for wavelength : 0.920000 µm.,Real Height,  Y Angle (deg),3.65,1.2715336400003816
+0,Data for wavelength : 0.920000 µm.,Real Height,  Y Angle (deg),3.7,1.288863257493477
+0,Data for wavelength : 0.920000 µm.,Real Height,  Y Angle (deg),3.75,1.3061892557489918
+0,Data for wavelength : 0.920000 µm.,Real Height,  Y Angle (deg),3.8,1.3235115858046047
+0,Data for wavelength : 0.920000 µm.,Real Height,  Y Angle (deg),3.85,1.3408301986959077
+0,Data for wavelength : 0.920000 µm.,Real Height,  Y Angle (deg),3.9000000000000004,1.358145045456392
+0,Data for wavelength : 0.920000 µm.,Real Height,  Y Angle (deg),3.95,1.3754560771174076
+0,Data for wavelength : 0.920000 µm.,Real Height,  Y Angle (deg),4.0,1.3927632447081595
+0,Data for wavelength : 0.920000 µm.,Real Height,  Y Angle (deg),4.050000000000001,1.4100664992556757
+0,Data for wavelength : 0.920000 µm.,Real Height,  Y Angle (deg),4.1000000000000005,1.4273657917847877
+0,Data for wavelength : 0.920000 µm.,Real Height,  Y Angle (deg),4.15,1.4446610733181078
+0,Data for wavelength : 0.920000 µm.,Real Height,  Y Angle (deg),4.2,1.4619522948760106
+0,Data for wavelength : 0.920000 µm.,Real Height,  Y Angle (deg),4.25,1.4792394074766133
+0,Data for wavelength : 0.920000 µm.,Real Height,  Y Angle (deg),4.3,1.496522362135737
+0,Data for wavelength : 0.920000 µm.,Real Height,  Y Angle (deg),4.35,1.513801109866915
+0,Data for wavelength : 0.920000 µm.,Real Height,  Y Angle (deg),4.4,1.531075601681352
+0,Data for wavelength : 0.920000 µm.,Real Height,  Y Angle (deg),4.45,1.5483457885879117
+0,Data for wavelength : 0.920000 µm.,Real Height,  Y Angle (deg),4.5,1.5656116215930875
+0,Data for wavelength : 0.920000 µm.,Real Height,  Y Angle (deg),4.55,1.5828730517009932
+0,Data for wavelength : 0.920000 µm.,Real Height,  Y Angle (deg),4.6000000000000005,1.6001300299133423
+0,Data for wavelength : 0.920000 µm.,Real Height,  Y Angle (deg),4.65,1.6173825072294217
+0,Data for wavelength : 0.920000 µm.,Real Height,  Y Angle (deg),4.7,1.634630434646081
+0,Data for wavelength : 0.920000 µm.,Real Height,  Y Angle (deg),4.75,1.6518737631577018
+0,Data for wavelength : 0.920000 µm.,Real Height,  Y Angle (deg),4.8,1.6691124437561917
+0,Data for wavelength : 0.920000 µm.,Real Height,  Y Angle (deg),4.85,1.6863464274309619
+0,Data for wavelength : 0.920000 µm.,Real Height,  Y Angle (deg),4.9,1.7035756651689036
+0,Data for wavelength : 0.920000 µm.,Real Height,  Y Angle (deg),4.95,1.7208001079543747
+0,Data for wavelength : 0.920000 µm.,Real Height,  Y Angle (deg),5.0,1.7380197067691878
+0,Data for wavelength : 0.920000 µm.,Ref. Height,  Y Angle (deg),0.0,0.0
+0,Data for wavelength : 0.920000 µm.,Ref. Height,  Y Angle (deg),0.05,0.01746169114895588
+0,Data for wavelength : 0.920000 µm.,Ref. Height,  Y Angle (deg),0.1,0.03492338229791176
+0,Data for wavelength : 0.920000 µm.,Ref. Height,  Y Angle (deg),0.15,0.05238507344686764
+0,Data for wavelength : 0.920000 µm.,Ref. Height,  Y Angle (deg),0.2,0.06984676459582352
+0,Data for wavelength : 0.920000 µm.,Ref. Height,  Y Angle (deg),0.25,0.0873084557447794
+0,Data for wavelength : 0.920000 µm.,Ref. Height,  Y Angle (deg),0.3,0.10477014689373527
+0,Data for wavelength : 0.920000 µm.,Ref. Height,  Y Angle (deg),0.35000000000000003,0.12223183804269117
+0,Data for wavelength : 0.920000 µm.,Ref. Height,  Y Angle (deg),0.4,0.13969352919164704
+0,Data for wavelength : 0.920000 µm.,Ref. Height,  Y Angle (deg),0.44999999999999996,0.1571552203406029
+0,Data for wavelength : 0.920000 µm.,Ref. Height,  Y Angle (deg),0.5,0.1746169114895588
+0,Data for wavelength : 0.920000 µm.,Ref. Height,  Y Angle (deg),0.55,0.1920786026385147
+0,Data for wavelength : 0.920000 µm.,Ref. Height,  Y Angle (deg),0.6,0.20954029378747055
+0,Data for wavelength : 0.920000 µm.,Ref. Height,  Y Angle (deg),0.65,0.22700198493642645
+0,Data for wavelength : 0.920000 µm.,Ref. Height,  Y Angle (deg),0.7000000000000001,0.24446367608538233
+0,Data for wavelength : 0.920000 µm.,Ref. Height,  Y Angle (deg),0.75,0.2619253672343382
+0,Data for wavelength : 0.920000 µm.,Ref. Height,  Y Angle (deg),0.8,0.2793870583832941
+0,Data for wavelength : 0.920000 µm.,Ref. Height,  Y Angle (deg),0.8500000000000001,0.29684874953224993
+0,Data for wavelength : 0.920000 µm.,Ref. Height,  Y Angle (deg),0.8999999999999999,0.3143104406812058
+0,Data for wavelength : 0.920000 µm.,Ref. Height,  Y Angle (deg),0.95,0.3317721318301617
+0,Data for wavelength : 0.920000 µm.,Ref. Height,  Y Angle (deg),1.0,0.3492338229791176
+0,Data for wavelength : 0.920000 µm.,Ref. Height,  Y Angle (deg),1.05,0.36669551412807344
+0,Data for wavelength : 0.920000 µm.,Ref. Height,  Y Angle (deg),1.1,0.3841572052770294
+0,Data for wavelength : 0.920000 µm.,Ref. Height,  Y Angle (deg),1.1500000000000001,0.40161889642598525
+0,Data for wavelength : 0.920000 µm.,Ref. Height,  Y Angle (deg),1.2,0.4190805875749411
+0,Data for wavelength : 0.920000 µm.,Ref. Height,  Y Angle (deg),1.25,0.43654227872389695
+0,Data for wavelength : 0.920000 µm.,Ref. Height,  Y Angle (deg),1.3,0.4540039698728529
+0,Data for wavelength : 0.920000 µm.,Ref. Height,  Y Angle (deg),1.35,0.47146566102180876
+0,Data for wavelength : 0.920000 µm.,Ref. Height,  Y Angle (deg),1.4000000000000001,0.48892735217076466
+0,Data for wavelength : 0.920000 µm.,Ref. Height,  Y Angle (deg),1.45,0.5063890433197205
+0,Data for wavelength : 0.920000 µm.,Ref. Height,  Y Angle (deg),1.5,0.5238507344686764
+0,Data for wavelength : 0.920000 µm.,Ref. Height,  Y Angle (deg),1.55,0.5413124256176323
+0,Data for wavelength : 0.920000 µm.,Ref. Height,  Y Angle (deg),1.6,0.5587741167665882
+0,Data for wavelength : 0.920000 µm.,Ref. Height,  Y Angle (deg),1.6500000000000001,0.5762358079155441
+0,Data for wavelength : 0.920000 µm.,Ref. Height,  Y Angle (deg),1.7000000000000002,0.5936974990644999
+0,Data for wavelength : 0.920000 µm.,Ref. Height,  Y Angle (deg),1.7500000000000002,0.6111591902134559
+0,Data for wavelength : 0.920000 µm.,Ref. Height,  Y Angle (deg),1.7999999999999998,0.6286208813624116
+0,Data for wavelength : 0.920000 µm.,Ref. Height,  Y Angle (deg),1.85,0.6460825725113676
+0,Data for wavelength : 0.920000 µm.,Ref. Height,  Y Angle (deg),1.9,0.6635442636603234
+0,Data for wavelength : 0.920000 µm.,Ref. Height,  Y Angle (deg),1.9500000000000002,0.6810059548092793
+0,Data for wavelength : 0.920000 µm.,Ref. Height,  Y Angle (deg),2.0,0.6984676459582352
+0,Data for wavelength : 0.920000 µm.,Ref. Height,  Y Angle (deg),2.0500000000000003,0.7159293371071912
+0,Data for wavelength : 0.920000 µm.,Ref. Height,  Y Angle (deg),2.1,0.7333910282561469
+0,Data for wavelength : 0.920000 µm.,Ref. Height,  Y Angle (deg),2.15,0.7508527194051028
+0,Data for wavelength : 0.920000 µm.,Ref. Height,  Y Angle (deg),2.2,0.7683144105540588
+0,Data for wavelength : 0.920000 µm.,Ref. Height,  Y Angle (deg),2.25,0.7857761017030145
+0,Data for wavelength : 0.920000 µm.,Ref. Height,  Y Angle (deg),2.3000000000000003,0.8032377928519705
+0,Data for wavelength : 0.920000 µm.,Ref. Height,  Y Angle (deg),2.35,0.8206994840009263
+0,Data for wavelength : 0.920000 µm.,Ref. Height,  Y Angle (deg),2.4,0.8381611751498822
+0,Data for wavelength : 0.920000 µm.,Ref. Height,  Y Angle (deg),2.45,0.8556228662988382
+0,Data for wavelength : 0.920000 µm.,Ref. Height,  Y Angle (deg),2.5,0.8730845574477939
+0,Data for wavelength : 0.920000 µm.,Ref. Height,  Y Angle (deg),2.55,0.8905462485967498
+0,Data for wavelength : 0.920000 µm.,Ref. Height,  Y Angle (deg),2.6,0.9080079397457058
+0,Data for wavelength : 0.920000 µm.,Ref. Height,  Y Angle (deg),2.6500000000000004,0.9254696308946617
+0,Data for wavelength : 0.920000 µm.,Ref. Height,  Y Angle (deg),2.7,0.9429313220436175
+0,Data for wavelength : 0.920000 µm.,Ref. Height,  Y Angle (deg),2.75,0.9603930131925733
+0,Data for wavelength : 0.920000 µm.,Ref. Height,  Y Angle (deg),2.8000000000000003,0.9778547043415293
+0,Data for wavelength : 0.920000 µm.,Ref. Height,  Y Angle (deg),2.8500000000000005,0.9953163954904853
+0,Data for wavelength : 0.920000 µm.,Ref. Height,  Y Angle (deg),2.9,1.012778086639441
+0,Data for wavelength : 0.920000 µm.,Ref. Height,  Y Angle (deg),2.9499999999999997,1.0302397777883967
+0,Data for wavelength : 0.920000 µm.,Ref. Height,  Y Angle (deg),3.0,1.0477014689373527
+0,Data for wavelength : 0.920000 µm.,Ref. Height,  Y Angle (deg),3.05,1.0651631600863085
+0,Data for wavelength : 0.920000 µm.,Ref. Height,  Y Angle (deg),3.1,1.0826248512352645
+0,Data for wavelength : 0.920000 µm.,Ref. Height,  Y Angle (deg),3.15,1.1000865423842203
+0,Data for wavelength : 0.920000 µm.,Ref. Height,  Y Angle (deg),3.2,1.1175482335331763
+0,Data for wavelength : 0.920000 µm.,Ref. Height,  Y Angle (deg),3.25,1.1350099246821321
+0,Data for wavelength : 0.920000 µm.,Ref. Height,  Y Angle (deg),3.3000000000000003,1.1524716158310881
+0,Data for wavelength : 0.920000 µm.,Ref. Height,  Y Angle (deg),3.35,1.1699333069800437
+0,Data for wavelength : 0.920000 µm.,Ref. Height,  Y Angle (deg),3.4000000000000004,1.1873949981289997
+0,Data for wavelength : 0.920000 µm.,Ref. Height,  Y Angle (deg),3.45,1.2048566892779558
+0,Data for wavelength : 0.920000 µm.,Ref. Height,  Y Angle (deg),3.5000000000000004,1.2223183804269118
+0,Data for wavelength : 0.920000 µm.,Ref. Height,  Y Angle (deg),3.55,1.2397800715758673
+0,Data for wavelength : 0.920000 µm.,Ref. Height,  Y Angle (deg),3.5999999999999996,1.2572417627248231
+0,Data for wavelength : 0.920000 µm.,Ref. Height,  Y Angle (deg),3.65,1.2747034538737791
+0,Data for wavelength : 0.920000 µm.,Ref. Height,  Y Angle (deg),3.7,1.2921651450227352
+0,Data for wavelength : 0.920000 µm.,Ref. Height,  Y Angle (deg),3.75,1.3096268361716907
+0,Data for wavelength : 0.920000 µm.,Ref. Height,  Y Angle (deg),3.8,1.3270885273206467
+0,Data for wavelength : 0.920000 µm.,Ref. Height,  Y Angle (deg),3.85,1.3445502184696028
+0,Data for wavelength : 0.920000 µm.,Ref. Height,  Y Angle (deg),3.9000000000000004,1.3620119096185586
+0,Data for wavelength : 0.920000 µm.,Ref. Height,  Y Angle (deg),3.95,1.3794736007675146
+0,Data for wavelength : 0.920000 µm.,Ref. Height,  Y Angle (deg),4.0,1.3969352919164704
+0,Data for wavelength : 0.920000 µm.,Ref. Height,  Y Angle (deg),4.050000000000001,1.4143969830654266
+0,Data for wavelength : 0.920000 µm.,Ref. Height,  Y Angle (deg),4.1000000000000005,1.4318586742143824
+0,Data for wavelength : 0.920000 µm.,Ref. Height,  Y Angle (deg),4.15,1.449320365363338
+0,Data for wavelength : 0.920000 µm.,Ref. Height,  Y Angle (deg),4.2,1.4667820565122938
+0,Data for wavelength : 0.920000 µm.,Ref. Height,  Y Angle (deg),4.25,1.4842437476612498
+0,Data for wavelength : 0.920000 µm.,Ref. Height,  Y Angle (deg),4.3,1.5017054388102056
+0,Data for wavelength : 0.920000 µm.,Ref. Height,  Y Angle (deg),4.35,1.5191671299591614
+0,Data for wavelength : 0.920000 µm.,Ref. Height,  Y Angle (deg),4.4,1.5366288211081176
+0,Data for wavelength : 0.920000 µm.,Ref. Height,  Y Angle (deg),4.45,1.5540905122570734
+0,Data for wavelength : 0.920000 µm.,Ref. Height,  Y Angle (deg),4.5,1.571552203406029
+0,Data for wavelength : 0.920000 µm.,Ref. Height,  Y Angle (deg),4.55,1.5890138945549848
+0,Data for wavelength : 0.920000 µm.,Ref. Height,  Y Angle (deg),4.6000000000000005,1.606475585703941
+0,Data for wavelength : 0.920000 µm.,Ref. Height,  Y Angle (deg),4.65,1.6239372768528968
+0,Data for wavelength : 0.920000 µm.,Ref. Height,  Y Angle (deg),4.7,1.6413989680018526
+0,Data for wavelength : 0.920000 µm.,Ref. Height,  Y Angle (deg),4.75,1.6588606591508086
+0,Data for wavelength : 0.920000 µm.,Ref. Height,  Y Angle (deg),4.8,1.6763223502997644
+0,Data for wavelength : 0.920000 µm.,Ref. Height,  Y Angle (deg),4.85,1.6937840414487202
+0,Data for wavelength : 0.920000 µm.,Ref. Height,  Y Angle (deg),4.9,1.7112457325976764
+0,Data for wavelength : 0.920000 µm.,Ref. Height,  Y Angle (deg),4.95,1.728707423746632
+0,Data for wavelength : 0.920000 µm.,Ref. Height,  Y Angle (deg),5.0,1.7461691148955878
+0,Data for wavelength : 0.920000 µm.,Distortion,  Y Angle (deg),0.0,0.0
+0,Data for wavelength : 0.920000 µm.,Distortion,  Y Angle (deg),0.05,-4.665599489625166e-05
+0,Data for wavelength : 0.920000 µm.,Distortion,  Y Angle (deg),0.1,-0.00018662413734411805
+0,Data for wavelength : 0.920000 µm.,Distortion,  Y Angle (deg),0.15,-0.0004199044324697769
+0,Data for wavelength : 0.920000 µm.,Distortion,  Y Angle (deg),0.2,-0.0007464969674381175
+0,Data for wavelength : 0.920000 µm.,Distortion,  Y Angle (deg),0.25,-0.0011664018635249669
+0,Data for wavelength : 0.920000 µm.,Distortion,  Y Angle (deg),0.3,-0.0016796192776138798
+0,Data for wavelength : 0.920000 µm.,Distortion,  Y Angle (deg),0.35000000000000003,-0.002286149400178972
+0,Data for wavelength : 0.920000 µm.,Distortion,  Y Angle (deg),0.4,-0.0029859924573635882
+0,Data for wavelength : 0.920000 µm.,Distortion,  Y Angle (deg),0.44999999999999996,-0.0037791487094964386
+0,Data for wavelength : 0.920000 µm.,Distortion,  Y Angle (deg),0.5,-0.004665618451761716
+0,Data for wavelength : 0.920000 µm.,Distortion,  Y Angle (deg),0.55,-0.005645402013983499
+0,Data for wavelength : 0.920000 µm.,Distortion,  Y Angle (deg),0.6,-0.006718499760610665
+0,Data for wavelength : 0.920000 µm.,Distortion,  Y Angle (deg),0.65,-0.007884912090849372
+0,Data for wavelength : 0.920000 µm.,Distortion,  Y Angle (deg),0.7000000000000001,-0.0091446394381484
+0,Data for wavelength : 0.920000 µm.,Distortion,  Y Angle (deg),0.75,-0.010497682270939397
+0,Data for wavelength : 0.920000 µm.,Distortion,  Y Angle (deg),0.8,-0.01194404109174847
+0,Data for wavelength : 0.920000 µm.,Distortion,  Y Angle (deg),0.8500000000000001,-0.013483716437967747
+0,Data for wavelength : 0.920000 µm.,Distortion,  Y Angle (deg),0.8999999999999999,-0.015116708881318885
+0,Data for wavelength : 0.920000 µm.,Distortion,  Y Angle (deg),0.95,-0.016843019028063257
+0,Data for wavelength : 0.920000 µm.,Distortion,  Y Angle (deg),1.0,-0.01866264751844175
+0,Data for wavelength : 0.920000 µm.,Distortion,  Y Angle (deg),1.05,-0.02057559502772789
+0,Data for wavelength : 0.920000 µm.,Distortion,  Y Angle (deg),1.1,-0.022581862264638358
+0,Data for wavelength : 0.920000 µm.,Distortion,  Y Angle (deg),1.1500000000000001,-0.02468144997297787
+0,Data for wavelength : 0.920000 µm.,Distortion,  Y Angle (deg),1.2,-0.026874358930620935
+0,Data for wavelength : 0.920000 µm.,Distortion,  Y Angle (deg),1.25,-0.029160589948814392
+0,Data for wavelength : 0.920000 µm.,Distortion,  Y Angle (deg),1.3,-0.031540143873829446
+0,Data for wavelength : 0.920000 µm.,Distortion,  Y Angle (deg),1.35,-0.03401302158564458
+0,Data for wavelength : 0.920000 µm.,Distortion,  Y Angle (deg),1.4000000000000001,-0.03657922399814814
+0,Data for wavelength : 0.920000 µm.,Distortion,  Y Angle (deg),1.45,-0.039238752059386844
+0,Data for wavelength : 0.920000 µm.,Distortion,  Y Angle (deg),1.5,-0.04199160675111803
+0,Data for wavelength : 0.920000 µm.,Distortion,  Y Angle (deg),1.55,-0.04483778908879736
+0,Data for wavelength : 0.920000 µm.,Distortion,  Y Angle (deg),1.6,-0.0477773001220059
+0,Data for wavelength : 0.920000 µm.,Distortion,  Y Angle (deg),1.6500000000000001,-0.05081014093363389
+0,Data for wavelength : 0.920000 µm.,Distortion,  Y Angle (deg),1.7000000000000002,-0.053936312640554984
+0,Data for wavelength : 0.920000 µm.,Distortion,  Y Angle (deg),1.7500000000000002,-0.05715581639274977
+0,Data for wavelength : 0.920000 µm.,Distortion,  Y Angle (deg),1.7999999999999998,-0.060468653373864756
+0,Data for wavelength : 0.920000 µm.,Distortion,  Y Angle (deg),1.85,-0.06387482480094159
+0,Data for wavelength : 0.920000 µm.,Distortion,  Y Angle (deg),1.9,-0.06737433192457412
+0,Data for wavelength : 0.920000 µm.,Distortion,  Y Angle (deg),1.9500000000000002,-0.07096717602804657
+0,Data for wavelength : 0.920000 µm.,Distortion,  Y Angle (deg),2.0,-0.07465335842809538
+0,Data for wavelength : 0.920000 µm.,Distortion,  Y Angle (deg),2.0500000000000003,-0.07843288047476847
+0,Data for wavelength : 0.920000 µm.,Distortion,  Y Angle (deg),2.1,-0.08230574355041158
+0,Data for wavelength : 0.920000 µm.,Distortion,  Y Angle (deg),2.15,-0.08627194907093996
+0,Data for wavelength : 0.920000 µm.,Distortion,  Y Angle (deg),2.2,-0.09033149848469697
+0,Data for wavelength : 0.920000 µm.,Distortion,  Y Angle (deg),2.25,-0.09448439327270822
+0,Data for wavelength : 0.920000 µm.,Distortion,  Y Angle (deg),2.3000000000000003,-0.09873063494873645
+0,Data for wavelength : 0.920000 µm.,Distortion,  Y Angle (deg),2.35,-0.10307022505919464
+0,Data for wavelength : 0.920000 µm.,Distortion,  Y Angle (deg),2.4,-0.10750316518215539
+0,Data for wavelength : 0.920000 µm.,Distortion,  Y Angle (deg),2.45,-0.11202945692918102
+0,Data for wavelength : 0.920000 µm.,Distortion,  Y Angle (deg),2.5,-0.11664910194275037
+0,Data for wavelength : 0.920000 µm.,Distortion,  Y Angle (deg),2.55,-0.12136210189853823
+0,Data for wavelength : 0.920000 µm.,Distortion,  Y Angle (deg),2.6,-0.126168458503202
+0,Data for wavelength : 0.920000 µm.,Distortion,  Y Angle (deg),2.6500000000000004,-0.1310681734961852
+0,Data for wavelength : 0.920000 µm.,Distortion,  Y Angle (deg),2.7,-0.13606124864772945
+0,Data for wavelength : 0.920000 µm.,Distortion,  Y Angle (deg),2.75,-0.14114768576094178
+0,Data for wavelength : 0.920000 µm.,Distortion,  Y Angle (deg),2.8000000000000003,-0.1463274866690302
+0,Data for wavelength : 0.920000 µm.,Distortion,  Y Angle (deg),2.8500000000000005,-0.1516006532378056
+0,Data for wavelength : 0.920000 µm.,Distortion,  Y Angle (deg),2.9,-0.15696718736333184
+0,Data for wavelength : 0.920000 µm.,Distortion,  Y Angle (deg),2.9499999999999997,-0.1624270909737365
+0,Data for wavelength : 0.920000 µm.,Distortion,  Y Angle (deg),3.0,-0.16798036602769453
+0,Data for wavelength : 0.920000 µm.,Distortion,  Y Angle (deg),3.05,-0.17362701451468626
+0,Data for wavelength : 0.920000 µm.,Distortion,  Y Angle (deg),3.1,-0.17936703845499477
+0,Data for wavelength : 0.920000 µm.,Distortion,  Y Angle (deg),3.15,-0.18520043989992563
+0,Data for wavelength : 0.920000 µm.,Distortion,  Y Angle (deg),3.2,-0.191127220930615
+0,Data for wavelength : 0.920000 µm.,Distortion,  Y Angle (deg),3.25,-0.1971473836592565
+0,Data for wavelength : 0.920000 µm.,Distortion,  Y Angle (deg),3.3000000000000003,-0.20326093022790423
+0,Data for wavelength : 0.920000 µm.,Distortion,  Y Angle (deg),3.35,-0.20946786280821855
+0,Data for wavelength : 0.920000 µm.,Distortion,  Y Angle (deg),3.4000000000000004,-0.21576818360300987
+0,Data for wavelength : 0.920000 µm.,Distortion,  Y Angle (deg),3.45,-0.22216189484370563
+0,Data for wavelength : 0.920000 µm.,Distortion,  Y Angle (deg),3.5000000000000004,-0.22864899879173908
+0,Data for wavelength : 0.920000 µm.,Distortion,  Y Angle (deg),3.55,-0.23522949773822763
+0,Data for wavelength : 0.920000 µm.,Distortion,  Y Angle (deg),3.5999999999999996,-0.24190339400358873
+0,Data for wavelength : 0.920000 µm.,Distortion,  Y Angle (deg),3.65,-0.24867068993690958
+0,Data for wavelength : 0.920000 µm.,Distortion,  Y Angle (deg),3.7,-0.2555313879171373
+0,Data for wavelength : 0.920000 µm.,Distortion,  Y Angle (deg),3.75,-0.26248549035141056
+0,Data for wavelength : 0.920000 µm.,Distortion,  Y Angle (deg),3.8,-0.26953299967589833
+0,Data for wavelength : 0.920000 µm.,Distortion,  Y Angle (deg),3.85,-0.2766739183553353
+0,Data for wavelength : 0.920000 µm.,Distortion,  Y Angle (deg),3.9000000000000004,-0.28390824888231575
+0,Data for wavelength : 0.920000 µm.,Distortion,  Y Angle (deg),3.95,-0.29123599377847553
+0,Data for wavelength : 0.920000 µm.,Distortion,  Y Angle (deg),4.0,-0.2986571555928839
+0,Data for wavelength : 0.920000 µm.,Distortion,  Y Angle (deg),4.050000000000001,-0.30617173690270494
+0,Data for wavelength : 0.920000 µm.,Distortion,  Y Angle (deg),4.1000000000000005,-0.31377974031269373
+0,Data for wavelength : 0.920000 µm.,Distortion,  Y Angle (deg),4.15,-0.32148116845526603
+0,Data for wavelength : 0.920000 µm.,Distortion,  Y Angle (deg),4.2,-0.329276023990047
+0,Data for wavelength : 0.920000 µm.,Distortion,  Y Angle (deg),4.25,-0.3371643096035877
+0,Data for wavelength : 0.920000 µm.,Distortion,  Y Angle (deg),4.3,-0.3451460280103279
+0,Data for wavelength : 0.920000 µm.,Distortion,  Y Angle (deg),4.35,-0.35322118195056945
+0,Data for wavelength : 0.920000 µm.,Distortion,  Y Angle (deg),4.4,-0.3613897741915931
+0,Data for wavelength : 0.920000 µm.,Distortion,  Y Angle (deg),4.45,-0.36965180752685795
+0,Data for wavelength : 0.920000 µm.,Distortion,  Y Angle (deg),4.5,-0.3780072847765667
+0,Data for wavelength : 0.920000 µm.,Distortion,  Y Angle (deg),4.55,-0.3864562087867276
+0,Data for wavelength : 0.920000 µm.,Distortion,  Y Angle (deg),4.6000000000000005,-0.39499858242900987
+0,Data for wavelength : 0.920000 µm.,Distortion,  Y Angle (deg),4.65,-0.4036344086009228
+0,Data for wavelength : 0.920000 µm.,Distortion,  Y Angle (deg),4.7,-0.41236369022525277
+0,Data for wavelength : 0.920000 µm.,Distortion,  Y Angle (deg),4.75,-0.421186430250473
+0,Data for wavelength : 0.920000 µm.,Distortion,  Y Angle (deg),4.8,-0.4301026316497767
+0,Data for wavelength : 0.920000 µm.,Distortion,  Y Angle (deg),4.85,-0.4391122974211531
+0,Data for wavelength : 0.920000 µm.,Distortion,  Y Angle (deg),4.9,-0.4482154305874976
+0,Data for wavelength : 0.920000 µm.,Distortion,  Y Angle (deg),4.95,-0.4574120341960351
+0,Data for wavelength : 0.920000 µm.,Distortion,  Y Angle (deg),5.0,-0.46670211131796735

@@ -11,7 +11,9 @@ re-run everything, so the old and new numbers could not be compared on the same 
 folder has no `design.json`, so it has no page and no scoreboard row: it is a reference set
 that the Cousa page and 2p_tissue_phantom read, not a design to be judged.
 
-**Fields:** 0, 3, 4, 5 and -5 deg (`Cousa` has 0, 1.732, 2.449, 3 and -3).
+**Fields:** 0, 3, 4, 5 and -5 deg (`Cousa` has 0, 1.732, 2.449, 3 and -3). `own_fields.set_fields`
+puts them into the loaded file: without it `fields_y` is only checked against the file's own
+fields, and the first run (2026-12-13) was done at the file's 0 to 3 deg, with a warning.
 
 - 3 deg is the overlap check. The same settings must give Zemax's numbers at 3 deg as `Cousa`
   has them: `python -m evaluation_tools.blackbox.reference_overlap Cousa Cousa_wide_field +3_deg`
