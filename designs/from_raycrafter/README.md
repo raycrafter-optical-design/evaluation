@@ -63,6 +63,10 @@ never committed).
 (added 2026-12-08, raycrafter #318, 2p_tissue_phantom #3) are the patent water-immersion objectives of
 RayCrafter's Other catalogue, each with its object in the patent's water and its image at infinity
 (Afocal Image Space), with footprints at the front face and the rear lens face.
+`objective_olympus_uplsapo10x` (added 2026-12-13, 2p_tissue_phantom #2) is the **dry** one: the 10x/0.4 of
+US 7,158,310 with its 0.17 mm cover glass as a window, object in air, 520 nm, for the Zemax run of 14 Dec. The
+Pacific Optica Cousa (`designs/blackbox/Cousa`, `cousa_with_paraxial_scan_engine`) is the other dry
+reference, a black box, already run.
 
 ```
 <name>/

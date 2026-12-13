@@ -519,6 +519,7 @@ def test_the_designs_footprint_settings_name_real_raycrafter_surfaces():
         "objective_olympus_xlumplfln20xw",
         "objective_nikon_cfi75_lwd16xw",
         "objective_olympus_lumplfln40xw",
+        "objective_olympus_uplsapo10x",
     }
     for entries in chosen.values():
         assert all({"surface", "label", "raycrafter"} <= set(entry) for entry in entries)

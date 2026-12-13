@@ -1,0 +1,19 @@
+{
+ "name": "objective_olympus_uplsapo10x",
+ "group": "finite_objects",
+ "title": "Olympus UPLSAPO10X (US 7,158,310, embodiment 4) at infinity, dry, with its cover glass",
+ "summary": "RayCrafter's Other catalogue part OLYMPUS-UPLSAPO10X-US7158310-EMB4 (Olympus 10x 0.4 Emb4), placed as it comes, with its 0.17 mm cover glass (n_d 1.521, V_d 56.02) as a window 3.8 mm in front of it and the object in air on the glass's front face, object heights 0.0, 0.6625, 1.325 mm at 520 nm. The fields fill its 14.4 mm back aperture (the stop) and every point leaves collimated.",
+ "tests": "A dry objective from RayCrafter's Other catalogue behind a window, object in air, imaged at infinity: the export of a long catalogue design with a flat glass window, clear apertures and a back-aperture stop, against Zemax's standard reference set. Zemax's air object is the reference for the dry end of the water objectives.",
+ "raycrafter_issues": [
+  318
+ ],
+ "raycrafter_project": "objective_olympus_uplsapo10x.raycrafter",
+ "zmx": "objective_olympus_uplsapo10x.zmx",
+ "wavelengths_um": [
+  0.52
+ ],
+ "lede": "Awaiting a Zemax run. A dry patent objective from RayCrafter's Other catalogue behind its cover glass, object in air, imaged at infinity: the dry reference for the tissue-phantom work.",
+ "export_expected_numpy_warnings": [
+  "divide by zero encountered in divide"
+ ]
+}
