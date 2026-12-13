@@ -1,0 +1,32 @@
+{
+ "zmx": "light_guide_5mm_NA059_two_condensers.zmx",
+ "as_exported": {
+  "field_type": "ObjectHeight",
+  "fields_y": [
+   0.0,
+   2.5
+  ],
+  "afocal_image_space": false,
+  "wavelengths_um": [
+   0.555
+  ],
+  "aperture_type": "ObjectSpaceNA",
+  "aperture_value": 0.59
+ },
+ "sampling": {
+  "ray_rings": 10,
+  "fft_pupil": "S_256x256",
+  "wavefront_map": "S_64x64",
+  "huygens_pupil": "S_128x128",
+  "huygens_image": "S_128x128",
+  "huygens_image_delta_um": 0.0,
+  "mtf_max_per_mm": 0.0,
+  "focus_range_mm": 5.0
+ },
+ "light_guide_rays": {
+  "file": "light_guide_rays.npz",
+  "sha256": "87a18bf7dfd1500f6c1edce0abdffc268bc6cf6e61b211caac98fe081e9f2456",
+  "rays": 262144,
+  "detector_diameter_mm": 4.0
+ }
+}

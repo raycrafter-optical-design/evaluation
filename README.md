@@ -133,6 +133,8 @@ evaluation_tools/
     image_height_angles.py   the beam angle of a field given as a real image height (RayCrafter's chief
                              ray lands there), and RayCrafter's rays at Zemax's pupil points at that angle
     zemax_settings.py        what that run does for each design
+    zemax_light_guide.py     that run's direct trace of a light guide's ray set (`light_guide_rays` in the settings;
+                             numpy only, as the Zemax PC has no scipy)
     zemax_pop.py             the opt-in Physical Optics Propagation step (`"pop"` in zemax_analyses.json, #160)
     zemax_archive.py         that run's opening of a vendor archive (.zar) or loose download (.zmx, .ZBB, .ZDA): black boxes placed (and, for a bench with a black box, spliced into its export)
     zar_file.py              a vendor archive read without Zemax (its LZW), for Optiland
@@ -163,6 +165,13 @@ evaluation_tools/
     black_box_export.py      a bench with a vendor's black box (last on the bench): RayCrafter exports what is
                              in front of it, three flat surfaces stand in the box's place (cousa_with_*_scan_engine)
     compare_zemax.py         RayCrafter against our Zemax run of the export
+    light_guide_designs.py   the four light-guide designs (fibre end onto a detector), built with RayCrafter's
+                             Bench: their .raycrafter, ray set and zemax_analyses.json (run it to rebuild them)
+    light_guide_rays.py      a light guide's ray set (Sobol, 2**18 rays) made from the definition of the source,
+                             and read with numpy only
+    light_guide_throughput.py  a fibre end's throughput onto a detector: RayCrafter's Light delivered against a
+                             count of the ray set Zemax traced, and the same rays through RayCrafter's own optic
+                             (raycrafter #330)
     cut_beam.py              the same for a stopped-down beam, whose rays cannot be paired, and
                              RayCrafter's autofocus or Collimate run again
     folds.py                 what fold mirrors change: Zemax's surfaces along a straight path
@@ -220,7 +229,7 @@ evaluation_tools/
                            psf_caption.py (the words under RayCrafter's PSF figure, and the link from Optiland's),
                            concise.py (the <!--more--> marker: short visible prose, the rest collapsed as "More detail"),
                            raycrafter_page.py (the page and its verdict assembly), raycrafter_rows.py and
-                           raycrafter_image_rows.py (its rows: ray, light and glass; spot, wavefront, MTF), raycrafter_sections.py, cut_beam_rows.py,
+                           raycrafter_image_rows.py (its rows: ray, light and glass; spot, wavefront, MTF), raycrafter_sections.py, cut_beam_rows.py, light_guide_rows.py (a light guide's rows, loss table and method text),
                            row_links.py (each verdict row's label links to the plot or table it comes from),
                            working_conditions.py (Zemax's NA and wavelength for the scales S that depend on them),
                            verdict_tags.py (the "can be improved" and "Zemax shortcut" tags on a row),

@@ -1,0 +1,20 @@
+{
+ "name": "light_guide_5mm_NA059_three_lenses_250mm",
+ "group": "light_guide_throughput",
+ "title": "Light guide, 5 mm core, NA 0.59: three lenses, detector 250 mm from the fibre",
+ "summary": "A 5 mm core fibre end, NA 0.59, at the front focus of an ACL7560U (flat side to the fibre), a second ACL7560U and an ACL5040U, with a round 4 mm detector 250 mm from the fibre face. Most of the light misses the detector.",
+ "tests": "Light delivered for a light guide (raycrafter #330) through three lenses with the image plane set by distance, not autofocus; most of the light is lost beside the detector.",
+ "raycrafter_issues": [
+  330
+ ],
+ "raycrafter_project": "light_guide_5mm_NA059_three_lenses_250mm.raycrafter",
+ "zmx": "light_guide_5mm_NA059_three_lenses_250mm.zmx",
+ "wavelengths_um": [
+  0.555
+ ],
+ "lede": "Three aspheric lenses relaying a fibre end over a long path onto a small detector, so most of the light lands beside it. <!--more--> Zemax has no throughput number for a fibre end, so it traces a ray set made from the fibre's own definition (even radiance within the NA, even over the core) through the exported file, and the share that lands on the detector is counted. RayCrafter's Light delivered is held against that count, and its own trace of the same rays against Zemax's ray by ray.",
+ "export_leaves_out": [
+  "- the detector",
+  "- the light guide (its points are written as object fields, but RayCrafter launches each point's cone about the axis, object-space telecentric, which Zemax's object fields, aimed at the stop, do not reproduce)"
+ ]
+}

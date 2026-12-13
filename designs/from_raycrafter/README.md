@@ -68,6 +68,15 @@ US 7,158,310 with its 0.17 mm cover glass as a window, object in air, 520 nm, fo
 Pacific Optica Cousa (`designs/blackbox/Cousa`, `cousa_with_paraxial_scan_engine`) is the other dry
 reference, a black box, already run.
 
+`light_guide_*` (added 2026-12-13, raycrafter #330, group "Light guide throughput") are fibre ends onto a
+4 mm round detector through aspheric condensers: 5 mm and 3 mm cores of NA 0.59 through two ACL5040U (one
+turned round, the other not), the same 5 mm core with both curved side first (a stress case: much of the light
+is lost at the first lens), and a 250 mm path through three lenses. Zemax's analyses mean nothing for a light
+guide and its export holds neither the detector nor the guide's light, so Zemax traces a committed ray set
+(`light_guide_rays.npz`, made from the definition of the source) and the share that lands on the detector is
+counted (`from_raycrafter/light_guide_throughput.py`). `python -m
+evaluation_tools.from_raycrafter.light_guide_designs` rebuilds their projects, ray sets and settings.
+
 ```
 <name>/
   <name>.raycrafter        the design, as saved by RayCrafter

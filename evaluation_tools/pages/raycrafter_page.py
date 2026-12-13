@@ -23,6 +23,7 @@ from evaluation_tools.pages.design_progress import insert_design_progress
 from evaluation_tools.pages.downloads import insert_downloads
 from evaluation_tools.pages.evaluation_plane_section import evaluation_plane_rows
 from evaluation_tools.pages.footprint_section import footprint_figures_html, footprint_rows
+from evaluation_tools.pages.light_guide_rows import light_guide_rows, losses_html, method_html
 from evaluation_tools.pages.opd_probe_rows import opd_probe_rows
 from evaluation_tools.pages.output import write_page
 from evaluation_tools.pages.raycrafter_image_rows import (
@@ -152,6 +153,8 @@ def verdict_rows(results: dict) -> list[dict]:
     ]
     rows += glass_rows(results.get("glasses", []))
     rows += mirror_rows(results.get("mirrors"))
+    if "light_guide" in results:  # a fibre end: its throughput, not the field analyses
+        return rows + light_guide_rows(results["light_guide"])
     if "cut_beam" in results:  # its rays cannot be paired one by one with Zemax's
         return rows + first_order_rows(results["first_order"]) + cut_beam_rows(results["cut_beam"])
     # Rays are scored at the fields where they pair, and the others say they are not compared.
@@ -357,8 +360,81 @@ def zemax_source_html(design_dir: Path, zmx_name: str) -> str:
     return f"{name} exactly as exported"
 
 
+def light_guide_body_html(design_dir: Path, design: dict, results: dict, rows: list[dict]) -> str:
+    """Every section of the page of a light guide: the design, the throughput rows, where the
+    light goes, the rays, the lens data and how Zemax was run (``from_raycrafter/
+    light_guide_throughput.py``)."""
+    record = load_json(design_dir / RECORD_FILE)
+    export_commit = record["versions"]["raycrafter_commit"]
+    folder = f"{REPOSITORY}/designs/from_raycrafter/{design_dir.name}"
+    when = run_when(design_dir) or results["zemax_run"]
+    guide = results["light_guide"]
+    scored = [entry for entry in rows if entry["result"]]
+    image = figure_html(
+        "raycrafter_analysis",
+        results["figs"]["light_guide_image"],
+        "Where a sample of the rays land on the image surface in each program: dots on the "
+        "detector (black ring) are filled, those beside it open.",
+    )
+    return f"""{design_layout_html(design_dir, design, results)}{tested_html(design)}<section id="verdict">
+  <h2>RayCrafter against Zemax</h2>
+  {version_callout(results["versions"])}
+  <p>The <code>.zmx</code> was exported at
+  <a href="{RAYCRAFTER}/commit/{export_commit}">{export_commit[:8]}</a>. It holds neither the
+  detector nor the guide's light, so Zemax's number is a count of its own rays.</p>
+{table_html(scored)}
+{not_compared_html([entry for entry in rows if not entry["result"]])}
+</section>
+
+<section id="losses">
+  <h2>Where the light goes</h2>
+  <p>Shares of all the light the fibre emits, lost at each place. No verdict: RayCrafter's are from
+  its Light delivered, Zemax's from the surface that first stopped each ray.</p>
+{losses_html(guide)}
+</section>
+
+<section id="rays">
+  <h2>The rays</h2>
+{method_html(guide)}
+{image}
+</section>
+
+<section id="lens-data">
+  <h2>Lens data</h2>
+  <p>The radius and thickness in the project file beside the radius Zemax holds, with Zemax's
+  catalogue and index for each glass.</p>
+  <div class="scroll"><table>
+  <thead><tr>{LENS_DATA_HEADINGS}</tr></thead>
+  <tbody>
+{prescription_html(results)}
+  </tbody></table></div>
+</section>
+
+<section id="zemax-run">
+  <h2>How Zemax was run</h2>
+  <p>By <code>make_zemax_reference.py</code>, the same way for every design, on
+  {html.escape(when)}, on {zemax_source_html(design_dir, record["zmx"])}
+  ({len(results["zemax_failed_steps"])} failed steps). <code>zmx_export.json</code> ties
+  that file to the project. What is asked for, and why:
+  <a href="{folder}/zemax_analyses.md">zemax_analyses.md</a>; every file:
+  <a href="{folder}/Zemax_reference_output">Zemax_reference_output</a>.</p>
+</section>
+
+<section id="reproduce" style="border-bottom:0">
+  <h2>Reproduce</h2>
+<pre>export UV_PROJECT_ENVIRONMENT=~/uv_venvs/evaluation_mac
+uv run python -m evaluation_tools.from_raycrafter.export_zmx --check {design_dir.name}
+uv run python -m evaluation_tools.from_raycrafter.compare_zemax {design_dir.name}
+uv run python -m evaluation_tools.build_summary</pre>
+  <p>{len(scored)} quantities compared.</p>
+</section>
+"""
+
+
 def body_html(design_dir: Path, design: dict, results: dict, rows: list[dict]) -> str:
     """Every section of the page."""
+    if "light_guide" in results:
+        return light_guide_body_html(design_dir, design, results, rows)
     record = load_json(design_dir / RECORD_FILE)
     export_commit = record["versions"]["raycrafter_commit"]
     folder = f"{REPOSITORY}/designs/from_raycrafter/{design_dir.name}"

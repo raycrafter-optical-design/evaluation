@@ -5,6 +5,7 @@ No Zemax here, and only the standard library, so it can be read and tested anywh
 
 from __future__ import annotations
 
+import hashlib
 import json
 import math
 import re
@@ -31,6 +32,10 @@ EVALUATION_PLANE_WHOLE = "as_exported_evaluation_plane_whole_design"
 # Zemax's Physical Optics Propagation of the pupil to the image, the tie-breaker where Zemax's own
 # two MTF methods disagree (``zemax_pop.py``, evaluation #160). Opt-in: ``"pop"`` in the settings.
 POP = "pop"
+# A light guide's ray set traced through the exported file, in place of the field analyses (a
+# fibre end has none that mean anything): ``zemax_light_guide.py``, raycrafter #330.
+LIGHT_GUIDE_RAYS = "light_guide_rays"
+LIGHT_GUIDE_RAYS_KEYS = ("file", "sha256", "rays", "detector_diameter_mm")
 RAY_AIMING = "own_fields_ray_aiming_"  # followed by the setting: off, paraxial or real
 RAY_AIMING_SETTINGS = ("off", "paraxial", "real")  # Zemax's RayAimingMethod, in lower case
 PRIMARY = 1  # wavelength number, unless the settings name another; see ``wavelength_number``
@@ -108,9 +113,32 @@ def load_settings(design_dir: Path) -> dict[str, Any]:
     if not is_black_box(settings) and not (design_dir / settings["zmx"]).exists():
         raise SystemExit(f"{design_dir / settings['zmx']} is missing.")
     problems = record_problems(design_dir) if "as_exported" in settings else []
+    if LIGHT_GUIDE_RAYS in settings:
+        if "as_exported" not in settings:
+            problems.append("light_guide_rays: only a design made in RayCrafter has them")
+        problem = light_guide_rays_problem(design_dir, settings[LIGHT_GUIDE_RAYS])
+        problems += [problem] if problem else []
     if problems:
         raise SystemExit(f"{design_dir.name}: " + "; ".join(problems) + ". Nothing was analysed.")
     return settings
+
+
+def light_guide_rays_problem(design_dir: Path, entry: dict[str, Any]) -> str | None:
+    """Why a ``light_guide_rays`` entry of the settings cannot be used, or None if it can: it
+    names its keys, its file is there, and the file is the one the entry records."""
+    missing = [key for key in LIGHT_GUIDE_RAYS_KEYS if key not in entry]
+    if missing:
+        return f"light_guide_rays has no {', '.join(missing)}"
+    path = design_dir / entry["file"]
+    if not path.is_file():
+        return f"{path} is missing: it is the ray set to trace"
+    found = hashlib.sha256(path.read_bytes()).hexdigest()
+    if found != entry["sha256"]:
+        return (
+            f"{entry['file']} is not the ray set that zemax_analyses.json records "
+            f"(SHA-256 {found[:12]}..., recorded {entry['sha256'][:12]}...)"
+        )
+    return None
 
 
 def settings_changed(current: dict[str, Any], used: dict[str, Any], prefix: str = "") -> list[str]:
@@ -457,6 +485,19 @@ def field_analyses(sampling: dict[str, Any]) -> list[tuple[str, str, dict[str, A
     return without_skipped(analyses, sampling)
 
 
+def print_light_guide_plan(entry: dict[str, Any]) -> None:
+    """Say what a light guide's step does (``--list``)."""
+    print("    the file as it is: system.json, prescription, saved_by_zemax.zmx; no field analyses")
+    print(
+        f"    light_guide_rays: {entry['rays']} rays of {entry['file']} (SHA-256 "
+        f"{entry['sha256'][:12]}...) traced by a direct batch ray trace (CreateDirectUnpol) from "
+        "surface 0 to the image surface, in chunks, ray aiming off; a ray with an error is traced "
+        "to each surface to find where. Written as light_guide_rays_traced.npz and "
+        "light_guide_rays_run.json, to be counted on a "
+        f"{entry['detector_diameter_mm']:g} mm detector by the comparison"
+    )
+
+
 def print_evaluation_plane_plan(name: str, settings: dict[str, Any]) -> None:
     """Say what the evaluation plane's two systems do (``--list``)."""
     plane = settings["evaluation_plane"]
@@ -551,6 +592,9 @@ def list_plan(design_dir: Path, settings: dict[str, Any]) -> None:
         if name == PARAXIAL_OPD_MODE_0:
             print("    every Paraxial surface set to OPD mode 0 through Zemax: ", end="")
             print("everything done for as_exported")
+            continue
+        if name == "as_exported" and LIGHT_GUIDE_RAYS in settings:
+            print_light_guide_plan(settings[LIGHT_GUIDE_RAYS])
             continue
         if name == QUICK_FOCUS:
             print("    Quick Focus (spot size radial, centroid): thickness, first-order numbers")

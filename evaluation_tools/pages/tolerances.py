@@ -285,6 +285,29 @@ FIRST_ORDER = Tolerance(
 # scores the f-number Partial where its absolute difference is below this.
 F_NUMBER_ABSOLUTE_PARTIAL = 0.01
 
+# A light guide's throughput onto a detector (raycrafter #330), against a count of Zemax's own rays
+# (``from_raycrafter/light_guide_throughput.py``). Rob's decision of 2026-12-13.
+LIGHT_GUIDE_THROUGHPUT = Tolerance(
+    0.5,
+    2,
+    "% points",
+    "The share of the guide's light on the detector, RayCrafter's Light delivered against the "
+    "share of Zemax's 262144 rays that land on it. Both have a sampling error of about 0.1 to "
+    "0.3 points (Zemax's binomial one is 0.1), so 0.5 points is a difference no sampling "
+    "explains. S is 2 points: a difference in throughput that size could be measured in the lab "
+    "and could change which design you pick.",
+)
+LIGHT_GUIDE_SAME_RAYS = Tolerance(
+    0.1,
+    1,
+    "% of rays",
+    "The same rays traced by both programs: the share whose fate (on the detector or not) "
+    "differs. A ray that grazes an aperture or the detector's edge may fall on either side "
+    "through rounding: 0.1 % of the rays is that. S is 1 %, as for rays stopped by an aperture "
+    "(BLOCKED_RAYS): that many differing rays is not rounding, and can move the throughput by "
+    "a point.",
+)
+
 CUT_BEAM_SIZE = Tolerance(
     1,
     10,

@@ -51,6 +51,11 @@ Designs made in RayCrafter (``designs/from_raycrafter/``) have:
     Where asked for, the same with every Paraxial surface set to OPD mode 0 (the export writes
     mode 1, "integrates the actual phase"): raycrafter #217.
 
+A design with a light guide (a fibre end, raycrafter #330) has a ``light_guide_rays`` entry in
+its settings, and its ``as_exported`` has no field analyses, as they mean nothing for a guide.
+Instead every ray of a committed ray set, made from the definition of the source, is traced from
+the guide's face to the image by the batch ray trace and written raw (``zemax_light_guide.py``).
+
 ``as_exported/saved_by_zemax.zmx`` is the export as Zemax writes it again, unchanged (not for a
 bench with a vendor's black box spliced in: it would hold the vendor's surfaces).
 
@@ -110,6 +115,9 @@ from evaluation_tools.from_zemax.zemax_glass import (  # noqa: E402
     ignored_surfaces,
     write_glass_indices,
 )
+from evaluation_tools.from_zemax.zemax_light_guide import (  # noqa: E402
+    trace_light_guide_rays,
+)
 from evaluation_tools.from_zemax.zemax_pop import do_pop, pop_plan  # noqa: E402
 from evaluation_tools.from_zemax.zemax_rays import (  # noqa: E402
     beam_numbers,
@@ -124,6 +132,7 @@ from evaluation_tools.from_zemax.zemax_settings import (  # noqa: E402
     EVALUATION_PLANE_WHOLE,
     FIELD_UNITS,
     FLOAT_BY_STOP,
+    LIGHT_GUIDE_RAYS,
     OUTPUT_FOLDER,
     PARAXIAL_OPD_MODE_0,
     POP,
@@ -203,6 +212,8 @@ class Run:
         self.warnings: list[str] = []
         self.written: list[str] = []
         self.duplicate_fields_skipped: list[dict[str, Any]] = []
+        # What a step adds to ``run.json`` (a light guide's ray set: its SHA-256 and count)
+        self.record: dict[str, Any] = {}
 
     def attempt(self, step: str, function: Callable[[], Any]) -> Any:
         """Run ``function``; on failure log the traceback, note ``step`` and return None."""
@@ -658,6 +669,29 @@ def do_own_fields(run: Run, source: Path, name: str) -> None:
         run.attempt(f"{name} saved by Zemax", lambda: save_as_zemax_writes_it(run, source, name))
     if "index_wavelengths_um" in run.settings and name in ("own_fields", "as_exported"):
         run.attempt(f"{name} glass indices", lambda: write_glass_indices(run, source, name))
+
+
+def do_light_guide_system(run: Run, design_dir: Path, source: Path, name: str) -> None:
+    """A light guide's exported file as it is, and its ray set traced through it
+    (``zemax_light_guide.py``): no field analyses, as a fibre end has none that mean anything.
+
+    ``system.json``, the prescription and ``saved_by_zemax.zmx`` are written as for any design,
+    and checked as expected; the ray trace comes last, as it turns ray aiming off.
+    """
+    LOG.info("==== %s (light guide rays)", name)
+    system = open_design(run, source)
+    check_as_expected(run, system)
+    run.write_json(f"{name}/system.json", system)
+    run.attempt(
+        f"{name} prescription",
+        lambda: run_analysis(run, f"{name}/prescription", "PrescriptionDataSettings", {}),
+    )
+    run.attempt(f"{name} saved by Zemax", lambda: save_as_zemax_writes_it(run, source, name))
+    open_design(run, source)  # the file as it is again, whatever the steps above left
+    run.attempt(
+        f"{name} light guide rays",
+        lambda: trace_light_guide_rays(run, design_dir, run.settings[LIGHT_GUIDE_RAYS], name),
+    )
 
 
 def save_as_zemax_writes_it(run: Run, source: Path, name: str) -> None:
@@ -1141,7 +1175,11 @@ def do_design(
         "field_sweep": lambda: do_field_sweep(run, source, "field_sweep"),
         "field_sweep_flat_image": lambda: do_field_sweep(run, source, "field_sweep_flat_image"),
         "own_fields": lambda: do_own_fields(run, source, "own_fields"),
-        "as_exported": lambda: do_own_fields(run, source, "as_exported"),
+        "as_exported": lambda: (
+            do_light_guide_system(run, design_dir, source, "as_exported")
+            if LIGHT_GUIDE_RAYS in settings
+            else do_own_fields(run, source, "as_exported")
+        ),
         "own_fields_afocal": lambda: do_own_fields_afocal(run, source, "own_fields_afocal"),
         FLOAT_BY_STOP: lambda: do_float_by_stop_size(run, source, FLOAT_BY_STOP),
         SET_APODIZATION: lambda: do_set_apodization(run, source, SET_APODIZATION),
@@ -1171,6 +1209,7 @@ def do_design(
         "failed_steps": run.failed,
         "warnings": run.warnings,
         "duplicate_fields_skipped": run.duplicate_fields_skipped,
+        **run.record,
     }
     if "as_exported" in settings:  # which export, from which design and RayCrafter
         record = json.loads((design_dir / RECORD_FILE).read_text(encoding="utf-8"))

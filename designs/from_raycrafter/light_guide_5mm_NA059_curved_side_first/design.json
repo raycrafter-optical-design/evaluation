@@ -1,0 +1,20 @@
+{
+ "name": "light_guide_5mm_NA059_curved_side_first",
+ "group": "light_guide_throughput",
+ "title": "Light guide, 5 mm core, NA 0.59: condensers turned the wrong way round",
+ "summary": "The 5 mm design with both ACL5040U condensers curved side to the fibre (the wrong way round): the rays meet the aspheres steeply, so many are lost at the first lens and most of the rest land beside the detector. A stress case for rims, total internal reflection and misses.",
+ "tests": "Light delivered for a light guide (raycrafter #330) where the first lens loses much of the light: rim stops, total internal reflection and misses must be counted the same by both programs.",
+ "raycrafter_issues": [
+  330
+ ],
+ "raycrafter_project": "light_guide_5mm_NA059_curved_side_first.raycrafter",
+ "zmx": "light_guide_5mm_NA059_curved_side_first.zmx",
+ "wavelengths_um": [
+  0.555
+ ],
+ "lede": "The two condensers the wrong way round, so the fibre's light meets the aspheric surfaces steeply: rays are lost at the first lens (rim, total internal reflection, misses) and many of the rest miss the detector. <!--more--> Zemax has no throughput number for a fibre end, so it traces a ray set made from the fibre's own definition (even radiance within the NA, even over the core) through the exported file, and the share that lands on the detector is counted. RayCrafter's Light delivered is held against that count, and its own trace of the same rays against Zemax's ray by ray.",
+ "export_leaves_out": [
+  "- the detector",
+  "- the light guide (its points are written as object fields, but RayCrafter launches each point's cone about the axis, object-space telecentric, which Zemax's object fields, aimed at the stop, do not reproduce)"
+ ]
+}
