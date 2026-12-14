@@ -7,6 +7,7 @@ Written by `python -m evaluation_tools.blackbox.raycrafter_comparison`: the desi
 | `figs/distortion.png` | figure (see the design page) |
 | `figs/field_curvature.png` | figure (see the design page) |
 | `figs/grid_distortion.png` | figure (see the design page) |
+| `figs/image_simulation.png` | figure (see the design page) |
 | `figs/layout.png` | RayCrafter's 2D layout at the scale of Zemax's Cross-Section |
 | `figs/mtf_field_1.png` | figure (see the design page) |
 | `figs/mtf_field_3.png` | figure (see the design page) |

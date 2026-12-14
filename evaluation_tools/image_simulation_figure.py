@@ -6,6 +6,16 @@ chessboard), and Image Simulation of the same chessboard as a bitmap, geometric 
 diffraction. RayCrafter's is ``Bench.image_simulation`` of its own chessboard (the same 8 x 8
 board) at the same width, which the Zemax step records, and at one wavelength, so it is grey.
 
+Geometric Image Analysis spreads its picture evenly in field angle, while RayCrafter and Image
+Simulation image a flat chart, even in the angle's tangent. Through organgrinder_75mm_scan_lens,
+an f-theta scan lens (3 % barrel against f-tan), the first run (2026-12-14) shows it: Geometric
+Image Analysis's board comes out straight-sided, and the other three barrel-shaped alike. So it
+differs where the field is wide and the lens is not f-tan; that is the picture, not the trace.
+
+Image Simulation gives only its bitmap (``zemax_image_simulation``), which fills the frame of the
+picture's image: it is framed by where Zemax's chief ray of the picture's corner lands, which the
+same run bears out (organgrinder's corner squares reach the bitmap's corners).
+
 Each panel is drawn in mm on the image plane, and scaled to its own brightest (the 99.5th
 percentile), as the programs measure light in different units. Where RayCrafter cannot make the
 image (a fold mirror that cuts the light), its panel says why, and Zemax's are still shown.

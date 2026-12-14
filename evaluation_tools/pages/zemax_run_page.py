@@ -200,7 +200,8 @@ RAYCRAFTER_CAPTIONS = {
     "distortion": "Distortion, f-tan and f-theta.",
     "image_simulation": (
         "A chessboard imaged by RayCrafter (geometric, one wavelength) and by Zemax: Geometric "
-        "Image Analysis, and Image Simulation geometric and with diffraction. Each panel is "
+        "Image Analysis (its picture even in field angle, so straighter through a scan lens), "
+        "and Image Simulation geometric and with diffraction. Each panel is "
         "scaled to its own brightest. Not scored."
     ),
     "grid_distortion": (
