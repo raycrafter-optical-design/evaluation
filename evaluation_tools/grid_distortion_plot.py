@@ -122,14 +122,16 @@ def at_zemax_points(ours: Any, values: np.ndarray, theirs: ZemaxGrid) -> np.ndar
 
     RayCrafter's grid is regular in its own field coordinates (``object_x`` along the second
     axis, ``object_y`` along the first). Zemax's outermost points can lie a little beyond it
-    (its grid is even in tangent), so the interpolation extrapolates there. A point whose light
-    is blocked (NaN) makes its neighbours NaN too.
+    (its grid is even in tangent), so the interpolation extrapolates there. Cubic where every
+    point has a value; if any light is blocked (NaN), linear, so that a blocked point makes
+    only its neighbours NaN (scipy's cubic refuses NaN outright).
     """
     values = np.asarray(values, dtype=float)
+    cubic = values.shape[0] >= 4 and bool(np.isfinite(values).all())
     interpolate = RegularGridInterpolator(
         (np.asarray(ours.object_y)[:, 0], np.asarray(ours.object_x)[0, :]),
         values,
-        method="cubic" if values.shape[0] >= 4 else "linear",
+        method="cubic" if cubic else "linear",
         bounds_error=False,
         fill_value=None,
     )
@@ -255,7 +257,9 @@ def field_with_wavelength(bench: Any, wavelength_um: float, preferred: int) -> t
 
 
 def grid_distortion_comparison_figure(bench: Any, path: Path, preferred_field: int = 0) -> Any:
-    """The figure for a bench and Zemax's listing, or None if either has no grid.
+    """The figure for a bench and Zemax's listing, or None if either has no grid, or if they
+    measure the field differently (Zemax's listing in mm of image height, say, for a design
+    RayCrafter sees as beams at angles): their grids would then be of different points.
 
     Parameters
     ----------
@@ -270,6 +274,10 @@ def grid_distortion_comparison_figure(bench: Any, path: Path, preferred_field: i
         return None
     theirs = read_zemax_grid(path)
     index, note = field_with_wavelength(bench, theirs.wavelength_um, preferred_field)
+    zemax_in_degrees = theirs.field_units.lower().startswith("deg")
+    finite = bool(bench._state(index).has_finite_object)  # noqa: SLF001 - the kind of field
+    if zemax_in_degrees == finite:
+        return None
     ours = bench.distortion(index, grid_points=theirs.field_x.shape[0])
     if ours.unavailable_reason or not ours.has_grid:
         return None
