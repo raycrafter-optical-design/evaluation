@@ -1,0 +1,81 @@
+{
+ "field_type": "Angle",
+ "field_units": "deg",
+ "picture": {
+  "squares": 8,
+  "ima_pixels": 160,
+  "bmp_pixels": 512
+ },
+ "wavelength_number": 1,
+ "per_analysis": {
+  "geometric_image_analysis": {
+   "zemax_analysis": "GeometricImageAnalysis",
+   "settings": {
+    "Wavelength": 1,
+    "Field": 1,
+    "File": "raycrafter_chessboard.IMA",
+    "FieldSize": 3.961374482870665,
+    "ImageSize": 28.719397326912226,
+    "NumberOfPixels": 256,
+    "RaysX1000": 2000,
+    "ShowAs": "GreyScale",
+    "Source": "Uniform",
+    "Reference": "ChiefRay",
+    "DeleteVignetted": true,
+    "UsePixelInterpolation": true
+   },
+   "messages": []
+  },
+  "image_simulation_geometric": {
+   "zemax_analysis": "ImageSimulation",
+   "settings": {
+    "InputFile": "raycrafter_chessboard.BMP",
+    "OutputFile": "raycrafter_chessboard_image_simulation_geometric.BMP",
+    "Field": 1,
+    "FieldHeight": 3.961374482870665,
+    "Aberrations": "Geometric",
+    "ShowAs": "SimulatedImage",
+    "UseRelativeIllumination": true,
+    "ApplyFixedApertures": true
+   },
+   "messages": [],
+   "read_back": {
+    "PixelSize": 0.0,
+    "XPixels": 0,
+    "YPixels": 0,
+    "FieldHeight": 3.961374482870665
+   },
+   "output_bitmap_written": true,
+   "data_grids": 0,
+   "data_grids_rgb": 0
+  },
+  "image_simulation_diffraction": {
+   "zemax_analysis": "ImageSimulation",
+   "settings": {
+    "InputFile": "raycrafter_chessboard.BMP",
+    "OutputFile": "raycrafter_chessboard_image_simulation_diffraction.BMP",
+    "Field": 1,
+    "FieldHeight": 3.961374482870665,
+    "Aberrations": "Diffraction",
+    "ShowAs": "SimulatedImage",
+    "UseRelativeIllumination": true,
+    "ApplyFixedApertures": true
+   },
+   "messages": [],
+   "read_back": {
+    "PixelSize": 0.0,
+    "XPixels": 0,
+    "YPixels": 0,
+    "FieldHeight": 3.961374482870665
+   },
+   "output_bitmap_written": true,
+   "data_grids": 0,
+   "data_grids_rgb": 0
+  }
+ },
+ "failed": [],
+ "field_number": 1,
+ "system": "field_sweep",
+ "picture_width": 3.961374482870665,
+ "image_half_mm": 13.054271512232829
+}

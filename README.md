@@ -112,6 +112,7 @@ evaluation_tools/
                            analysis file holds; a closed issue called open); run by tests/test_unit/test_design_prose.py,
                            with its exceptions (each with a reason) in tests/test_unit/prose_number_exceptions.json
   grid_distortion_plot.py  Zemax's grid distortion and RayCrafter's on one figure, and their difference (not scored, #176)
+  image_simulation_figure.py  a chessboard imaged by RayCrafter and by Zemax (three ways), side by side (not scored, #176)
   mtf_plot.py              Zemax's FFT and Huygens MTF curves over RayCrafter's MTF plot, the band between them
                            shaded and its width against the fail limit in the legend
   strehl_plot.py           Strehl ratio against field with each of Zemax's own numbers (Huygens PSF, Wavefront Map,
@@ -137,6 +138,7 @@ evaluation_tools/
     zemax_light_guide.py     that run's direct trace of a light guide's ray set (`light_guide_rays` in the settings;
                              numpy only, as the Zemax PC has no scipy)
     zemax_pop.py             the opt-in Physical Optics Propagation step (`"pop"` in zemax_analyses.json, #160)
+    zemax_image_simulation.py  the opt-in chessboard step (`"image_simulation"`, #176): Geometric Image Analysis, Image Simulation
     zemax_archive.py         that run's opening of a vendor archive (.zar) or loose download (.zmx, .ZBB, .ZDA): black boxes placed (and, for a bench with a black box, spliced into its export)
     zar_file.py              a vendor archive read without Zemax (its LZW), for Optiland
     zemax_glass.py           that run's glass index tables and ignored surfaces

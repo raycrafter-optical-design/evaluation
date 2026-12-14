@@ -36,5 +36,8 @@
   "huygens_image_delta_um": 4.0,
   "mtf_max_per_mm": 13.0,
   "focus_range_mm": 30.0
+ },
+ "image_simulation": {
+  "reason": "A chessboard's image beside RayCrafter's image simulation (evaluation #176): the design forms an image."
  }
 }

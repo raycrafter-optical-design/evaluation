@@ -29,7 +29,8 @@ def set_setting(settings: Any, name: str, value: Any) -> None:
 
     ``Field`` and ``Wavelength`` take a number (``"all"`` for every one), and ``Surface`` a number
     (set through ``SetSurfaceNumber`` where the setting is an object that has it). Text is a
-    member of the setting's own enumeration. A setting this version does not have is an error,
+    member of the setting's own enumeration, unless the setting itself is text (a file name, as
+    Geometric Image Analysis's ``File``). A setting this version does not have is an error,
     so nothing runs with a setting silently missing.
     """
     if not hasattr(settings, name):
@@ -45,7 +46,7 @@ def set_setting(settings: Any, name: str, value: Any) -> None:
             raise RuntimeError(
                 f"the analysis's surface is {current.GetSurfaceNumber()}, not {value}"
             )
-    elif isinstance(value, str):
+    elif isinstance(value, str) and not isinstance(current, str):
         setattr(settings, name, getattr(type(current), value))
     else:
         setattr(settings, name, value)

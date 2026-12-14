@@ -85,6 +85,8 @@ from evaluation_tools.from_zemax.huygens_trust import huygens_mtf_untrusted_reas
 from evaluation_tools.from_zemax.pupil_share import pupil_share
 from evaluation_tools.from_zemax.zemax_settings import FIELD_UNITS, angle_label
 from evaluation_tools.grid_distortion_plot import grid_distortion_comparison_figure
+from evaluation_tools.image_simulation_figure import FOLDER as IMAGE_SIMULATION_FOLDER
+from evaluation_tools.image_simulation_figure import image_simulation_figure
 from evaluation_tools.mtf_plot import plot_zemax_mtf
 from evaluation_tools.plot_style import (
     RAYCRAFTER_COLOUR,
@@ -1086,6 +1088,11 @@ class Comparison:
         grid = grid_distortion_comparison_figure(self.bench, self.folder / "grid_distortion.txt")
         if grid is not None:
             save(grid, "grid_distortion")
+        chessboard = image_simulation_figure(
+            self.bench, zemax.reference_folder(self.design_dir) / IMAGE_SIMULATION_FOLDER
+        )
+        if chessboard is not None:
+            save(chessboard, "image_simulation")
         if self.swept:
             self.sweep_figures(save)
         for index in range(len(self.numbers)):
@@ -1339,6 +1346,7 @@ def write_readme(design_dir: Path, figures: dict[str, str]) -> None:
         "light_guide_image": "Where a sample of the rays land on the image surface, both programs",
         "height_distortion": "Distortion against object height, both programs",
         "grid_distortion": "Image of a grid, both programs, and the difference in distortion",
+        "image_simulation": "A chessboard imaged by RayCrafter and by Zemax (three ways)",
         "strehl_zemax_spread": "Strehl ratio against field: each of Zemax's own numbers, the band "
         "between them, and RayCrafter's",
     }

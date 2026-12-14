@@ -46,5 +46,8 @@
   ],
   "sampling": 1024,
   "reason": "evaluation #160: Zemax's FFT and Huygens MTFs differ by more than S here, so Zemax's Physical Optics Propagation is the tie-breaker; stored and shown, not scored"
+ },
+ "image_simulation": {
+  "reason": "A chessboard's image beside RayCrafter's image simulation (evaluation #176): the design forms an image."
  }
 }

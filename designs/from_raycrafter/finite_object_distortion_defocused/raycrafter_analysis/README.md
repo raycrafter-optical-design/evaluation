@@ -10,3 +10,4 @@ RayCrafter (at the version and commit recorded in the results) on the `.raycraft
 | `figs/ray_differences.png` | Rays both traced: worst difference at the image |
 | `figs/height_distortion.png` | Distortion against object height, both programs |
 | `figs/grid_distortion.png` | Image of a grid, both programs, and the difference in distortion |
+| `figs/image_simulation.png` | A chessboard imaged by RayCrafter and by Zemax (three ways) |

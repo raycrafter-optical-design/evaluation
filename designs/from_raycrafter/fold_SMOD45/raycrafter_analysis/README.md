@@ -11,6 +11,7 @@ RayCrafter (at the version and commit recorded in the results) on the `.raycraft
 | `figs/layout_3d.png` | RayCrafter's 3D scene from three sides |
 | `figs/footprint_surface_18.png` | RayCrafter's own plot, with Zemax's points over it |
 | `figs/grid_distortion.png` | Image of a grid, both programs, and the difference in distortion |
+| `figs/image_simulation.png` | A chessboard imaged by RayCrafter and by Zemax (three ways) |
 | `figs/rms_vs_field.png` | RayCrafter's own plot, with Zemax's points over it |
 | `figs/wavefront_vs_field.png` | RayCrafter's own plot, with Zemax's points over it |
 | `figs/distortion.png` | RayCrafter's own plot, with Zemax's points over it |
