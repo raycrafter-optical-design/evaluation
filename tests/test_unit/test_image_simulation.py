@@ -163,3 +163,18 @@ def test_the_figure_says_why_raycrafter_has_no_image(tmp_path: Path) -> None:
     figure = image_simulation_figure(fake_bench("A fold mirror cuts part of the light"), folder)
     texts = [text.get_text() for text in figure.axes[0].texts]
     assert any("fold mirror" in text for text in texts)
+
+
+def test_a_text_setting_is_set_as_text() -> None:
+    # Geometric Image Analysis's File is text; ShowAs is an enumeration (2026-12-14's first run
+    # looked the file name up as a member of str).
+    from evaluation_tools.from_zemax.zemax_windows import set_setting
+
+    class ShowAs:
+        GreyScale = "grey member"
+
+    settings = SimpleNamespace(File="LETTERF.IMA", ShowAs=ShowAs())
+    set_setting(settings, "File", "raycrafter_chessboard.IMA")
+    set_setting(settings, "ShowAs", "GreyScale")
+    assert settings.File == "raycrafter_chessboard.IMA"
+    assert settings.ShowAs == "grey member"

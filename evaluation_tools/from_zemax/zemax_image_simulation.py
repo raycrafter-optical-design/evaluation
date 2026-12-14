@@ -163,11 +163,14 @@ def largest_field(system: dict[str, Any]) -> float:
 def apply_settings(run: Any, settings: Any, values: dict[str, Any]) -> None:
     """Set each setting; a setting this OpticStudio lacks names the ones it has."""
     for name, value in values.items():
+        if not hasattr(settings, name):
+            have = sorted(n for n in dir(settings) if n[:1].isupper())
+            raise AttributeError(f"no setting {name!r}; this OpticStudio has {have}")
         try:
             set_setting(settings, name, value)
-        except AttributeError as error:
-            have = sorted(n for n in dir(settings) if n[:1].isupper())
-            raise AttributeError(f"{error}; this OpticStudio has {have}") from error
+        except AttributeError as error:  # a value that is not a member of the enumeration
+            members = [n for n in dir(type(getattr(settings, name))) if n[:1].isupper()]
+            raise AttributeError(f"{name} = {value!r}: {error}; its members: {members}") from error
 
 
 def picture_image_half_mm(run: Any, image_surface: int) -> float:
