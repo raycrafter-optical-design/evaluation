@@ -600,7 +600,7 @@ On main this raises `ValueError: Surface 1: glass SF5 is not in the GCAT catalog
 
 **Tracked in:** [#9](https://github.com/raycrafter-optical-design/evaluation/issues/9)
 
-**Upstream:** not yet filed (draft for Rob; unchanged on main, 2026-12-01). Easy PR.
+**Upstream:** [#1356](https://github.com/optiland/optiland/issues/1356) (ours) and [PR #1358](https://github.com/optiland/optiland/pull/1358) (ours), filed 2026-12-14 after a search found no existing report; open. The PR applies to `master` a2586a3b.
 
 **Symptom:** `_encode_parameters` (`fileio/zemax/writer/encoder.py`) writes a `PARM` only if `abs(val) > 1e-16`. High-order coefficients are often smaller: on Thorlabs AL7560 the dropped terms add about 0.27 mm of sag at the rim. Reproduction and one-line fix in the tracking issue.
 

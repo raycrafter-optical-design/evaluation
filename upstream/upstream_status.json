@@ -89,11 +89,8 @@
    "note": "Found already fixed on main (PR #1192, 2026-11-17); unreleased."
   },
   "19": {
-   "status": "unfiled",
-   "note": "Draft ready; easy PR.",
-   "found": "2026-12-01",
-   "complexity": "low",
-   "importance": "high"
+   "status": "filed",
+   "note": "Our report #1356 and our PR #1358, filed 2026-12-14; open."
   },
   "20": {
    "status": "merged",
