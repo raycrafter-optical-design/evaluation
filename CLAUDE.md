@@ -52,7 +52,11 @@ Each thing is written once, so that nothing can drift between this repository an
      `https://github.com/optiland/optiland/compare/master...raycrafter-optical-design:optiland:<branch>?quick_pull=1&title=...&body=...`
      (URL-encoded; open it in the browser). A link of the form
      `github.com/raycrafter-optical-design/optiland/compare/...` opens a PR from our branch into
-     our own `master`, which is wrong (this went wrong once). Never hand over the empty
+     our own `master`, which is wrong (this went wrong once). GitHub may ignore the link's
+     `body` and fill the form from the commit message and the template instead (it did on
+     2026-12-14), so **also write the title and the complete body to a `.md` on the human's
+     Desktop and copy the body to the clipboard** (`pbcopy`), for them to paste over the
+     form's description. Never hand over the empty
      template, or leave boxes or text for the human to fill in.
      Tick only what you did and ran: do any missing check first, and leave a box unticked, with
      the reason, only if it cannot be done. Say briefly what each tick rests on.
