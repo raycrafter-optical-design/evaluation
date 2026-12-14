@@ -376,6 +376,6 @@ def apodization_unweighted_note(field_systems: list[dict]) -> str:
     if any(s.get("zemax_apodized") and s.get("optiland_apodized") for s in field_systems):
         return (
             "Zemax weights each ray by the Gaussian beam; Optiland's RMS spot counts every ray "
-            "alike (evaluation #133). Equal weights on hexapolar rings add a little"
+            "alike (evaluation #133, optiland#1361). Equal weights on hexapolar rings add a little"
         )
     return ""

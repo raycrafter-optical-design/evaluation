@@ -268,8 +268,8 @@
    "importance": "low"
   },
   "48": {
-   "status": "unfiled",
-   "note": "",
+   "status": "filed",
+   "note": "#1361 (ours), filed 2026-12-14; no PR, as whether to weight is the maintainers' choice.",
    "found": "2026-12-05",
    "complexity": "low",
    "importance": "medium"

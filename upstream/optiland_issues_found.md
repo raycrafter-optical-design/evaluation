@@ -919,7 +919,7 @@ Also: the *Seidel coefficients, sizes* row fails because of the r^4 term (entry 
 
 **Tracked in:** [#133](https://github.com/raycrafter-optical-design/evaluation/issues/133).
 
-**Upstream:** not filed. No existing report found (searched "apodization spot", "rms spot intensity", "spot diagram weighted", "apodization rms"; #879, a weighted wavefront RMS, is related). Same on main 2dfdd34.
+**Upstream:** [#1361](https://github.com/optiland/optiland/issues/1361) (ours), filed 2026-12-14. No earlier report found (issues, PRs and discussions; #879, a weighted wavefront RMS, is related). Same on 0.6.3 and main a2586a3b.
 
 **File:** `optiland/analysis/spot_diagram/core.py`, `SpotDiagram.rms_spot_radius`: `sqrt(mean(x**2 + y**2))`, unweighted, as is the centroid; `RmsSpotSizeVsField` uses it.
 
