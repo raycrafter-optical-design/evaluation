@@ -132,6 +132,7 @@
   <div class="pair">
   <figure id="fig-curved_rms_vs_field"><div class="plate"><img src="../raycrafter_analysis/figs/curved_rms_vs_field.png" alt="Curved image: RMS spot radius against field angle."></div><figcaption>Curved image: RMS spot radius against field angle.</figcaption></figure>
   <figure id="fig-curved_wavefront_vs_field"><div class="plate"><img src="../raycrafter_analysis/figs/curved_wavefront_vs_field.png" alt="Curved image: Strehl ratio and RMS wavefront against field angle."></div><figcaption>Curved image: Strehl ratio and RMS wavefront against field angle.</figcaption></figure>
+  <figure id="fig-curved_grid_distortion"><div class="plate"><img src="../raycrafter_analysis/figs/curved_grid_distortion.png" alt="Curved image: grid distortion in both programs, and RayCrafter&#x27;s minus Zemax&#x27;s at each of Zemax&#x27;s points. Not scored."></div><figcaption>Curved image: grid distortion in both programs, and RayCrafter&#x27;s minus Zemax&#x27;s at each of Zemax&#x27;s points. Not scored.</figcaption></figure>
   </div>
   <div class="pair">
   <figure id="fig-curved_psf_section" class="wide"><div class="plate"><img src="../raycrafter_analysis/figs/curved_psf_section.png" alt="RayCrafter&#x27;s PSF against Zemax&#x27;s Huygens PSF: a section along y through each peak, scaled to its peak, in µm from the chief ray&#x27;s image. Peak positions agree to within 0.00 µm (a Zemax pixel is 4 µm) and the FWHM to within 2.2 %. Shown, not scored: the Strehl ratio rows score the height of the peak."></div><figcaption>RayCrafter&#x27;s PSF against Zemax&#x27;s Huygens PSF: a section along y through each peak, scaled to its peak, in µm from the chief ray&#x27;s image. Peak positions agree to within 0.00 µm (a Zemax pixel is 4 µm) and the FWHM to within 2.2 %. Shown, not scored: the Strehl ratio rows score the height of the peak.<details class="more"><summary>More detail</summary>RayCrafter&#x27;s PSF is on Zemax&#x27;s own pixel grid (Bench.psf with pixel_um) and both are centred on the chief ray&#x27;s image (Zemax&#x27;s &quot;Center coordinates&quot; in the Huygens PSF header are its chief ray&#x27;s). The dashed line is RayCrafter with every ray at the same amplitude, as Zemax&#x27;s Huygens PSF sums them: it shows why RayCrafter&#x27;s own PSF, which weights the rays to conserve energy, can be a little wider; it is not a PSF a user gets. With equal amplitudes the FWHM agrees to within 2.2 %.</details></figcaption></figure>
@@ -234,14 +235,15 @@
   <figure id="fig-distortion"><div class="plate"><img src="../raycrafter_analysis/figs/distortion.png" alt="Distortion, f-tan and f-theta."></div><figcaption>Distortion, f-tan and f-theta.</figcaption></figure>
   </div>
   <div class="pair">
+  <figure id="fig-grid_distortion"><div class="plate"><img src="../raycrafter_analysis/figs/grid_distortion.png" alt="Grid distortion: the image of a square grid of field points in both programs (offsets from the ideal grid magnified as stated), and RayCrafter&#x27;s distortion minus Zemax&#x27;s at each of Zemax&#x27;s points. Not scored."></div><figcaption>Grid distortion: the image of a square grid of field points in both programs (offsets from the ideal grid magnified as stated), and RayCrafter&#x27;s distortion minus Zemax&#x27;s at each of Zemax&#x27;s points. Not scored.</figcaption></figure>
   <figure id="fig-field_curvature"><div class="plate"><img src="../raycrafter_analysis/figs/field_curvature.png" alt="Field curvature. Zemax&#x27;s sign is turned only after an odd number of mirrors, which reverses its z (the legend says where)."></div><figcaption>Field curvature. Zemax&#x27;s sign is turned only after an odd number of mirrors, which reverses its z (the legend says where).</figcaption></figure>
+  </div>
+  <div class="pair">
   <figure id="fig-mtf_field_1"><div class="plate"><img src="../raycrafter_analysis/figs/mtf_field_1.png" alt="MTF (one wavelength), first field."></div><figcaption>MTF (one wavelength), first field.</figcaption></figure>
-  </div>
-  <div class="pair">
   <figure id="fig-mtf_field_3"><div class="plate"><img src="../raycrafter_analysis/figs/mtf_field_3.png" alt="MTF (one wavelength), middle field."></div><figcaption>MTF (one wavelength), middle field.</figcaption></figure>
-  <figure id="fig-colour_mtf_field_3"><div class="plate"><img src="../raycrafter_analysis/figs/colour_mtf_field_3.png" alt="MTF (all wavelengths), middle field."></div><figcaption>MTF (all wavelengths), middle field.</figcaption></figure>
   </div>
   <div class="pair">
+  <figure id="fig-colour_mtf_field_3"><div class="plate"><img src="../raycrafter_analysis/figs/colour_mtf_field_3.png" alt="MTF (all wavelengths), middle field."></div><figcaption>MTF (all wavelengths), middle field.</figcaption></figure>
   <figure id="fig-colour_mtf_field_5"><div class="plate"><img src="../raycrafter_analysis/figs/colour_mtf_field_5.png" alt="MTF (all wavelengths), last field."></div><figcaption>MTF (all wavelengths), last field.</figcaption></figure>
   </div>
   <div class="pair">
@@ -344,7 +346,7 @@ uv run python -m evaluation_tools.build_summary                    # regenerates
   </details>
 </section>
 
-<footer>Generated 2026-12-13 with optiland 0.6.3 by <code>evaluation_tools/pages/generic_page.py</code>. Zemax values come from our own Zemax run in <code>Zemax_reference_output/</code>, and for the stored semi-diameters from the <code>.ZMX</code> file.</footer>
+<footer>Generated 2026-12-14 with optiland 0.6.3 by <code>evaluation_tools/pages/generic_page.py</code>. Zemax values come from our own Zemax run in <code>Zemax_reference_output/</code>, and for the stored semi-diameters from the <code>.ZMX</code> file.</footer>
 </main>
 </div>
 

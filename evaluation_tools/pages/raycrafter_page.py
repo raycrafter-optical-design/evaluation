@@ -223,6 +223,11 @@ def figures_html(figures: dict[str, str], field_labels: list[str]) -> str:
         "rms_vs_field": "RMS spot radius against field angle.",
         "wavefront_vs_field": "Strehl ratio and RMS wavefront against field angle.",
         "distortion": "Distortion, f-tan and f-theta.",
+        "grid_distortion": (
+            "Grid distortion: the image of a square grid of field points in both programs (offsets "
+            "from the ideal grid magnified as stated), and RayCrafter's distortion minus Zemax's at "
+            "each of Zemax's points. Not scored."
+        ),
         "field_curvature": "Field curvature, tangential and sagittal.",
     }
     for kind, name in (("mtf", "one wavelength"), ("colour_mtf", "all wavelengths")):

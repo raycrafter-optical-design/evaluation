@@ -198,6 +198,11 @@ RAYCRAFTER_CAPTIONS = {
     "rms_vs_field": "RMS spot radius against field angle.",
     "wavefront_vs_field": "Strehl ratio and RMS wavefront against field angle.",
     "distortion": "Distortion, f-tan and f-theta.",
+    "grid_distortion": (
+        "Grid distortion: the image of a square grid of field points in both programs (offsets "
+        "from the ideal grid magnified as stated), and RayCrafter's distortion minus Zemax's at "
+        "each of Zemax's points. Not scored."
+    ),
     "field_curvature": (
         "Field curvature. Zemax's sign is turned only after an odd number of mirrors, which "
         "reverses its z (the legend says where)."

@@ -75,6 +75,7 @@ from evaluation_tools.from_zemax.raycrafter_rays_focus import (
     rays_one_by_one,
     through_focus_of_field,
 )
+from evaluation_tools.grid_distortion_plot import grid_distortion_comparison_figure
 from evaluation_tools.mtf_plot import plot_zemax_mtf
 from evaluation_tools.plot_style import RAYCRAFTER_COLOUR, ZEMAX_MARKS
 from evaluation_tools.raycrafter_label import branch_text
@@ -1344,6 +1345,10 @@ def overlay_figures(
         scale = 100.0 if axes.get_ylim()[1] > 2 else 1.0
         axes.plot(x[::4], y[::4] * scale, **ZEMAX, label="Zemax relative illumination")
         finish(figure, "vignetting", axes)
+
+    grid = grid_distortion_comparison_figure(bench, folder / "grid_distortion.txt", first)
+    if grid is not None:
+        figures[prefix + "grid_distortion"] = save(grid, output, prefix + "grid_distortion")
 
     chosen = sorted({0, len(numbers) // 2, len(numbers) - 1})
     for position, number in enumerate(chosen, start=1):

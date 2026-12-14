@@ -12,3 +12,4 @@ RayCrafter (at the version and commit recorded in the results) on the `.raycraft
 | `figs/footprint_surface_1.png` | RayCrafter's own plot, with Zemax's points over it |
 | `figs/footprint_surface_19.png` | RayCrafter's own plot, with Zemax's points over it |
 | `figs/height_distortion.png` | Distortion against object height, both programs |
+| `figs/grid_distortion.png` | Image of a grid, both programs, and the difference in distortion |

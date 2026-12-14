@@ -13,6 +13,10 @@ ISSUE = "https://github.com/raycrafter-optical-design/raycrafter/issues/191"
 FIGURES = {
     "curved_rms_vs_field": "Curved image: RMS spot radius against field angle.",
     "curved_wavefront_vs_field": "Curved image: Strehl ratio and RMS wavefront against field angle.",
+    "curved_grid_distortion": (
+        "Curved image: grid distortion in both programs, and RayCrafter's minus Zemax's at each "
+        "of Zemax's points. Not scored."
+    ),
 }
 
 

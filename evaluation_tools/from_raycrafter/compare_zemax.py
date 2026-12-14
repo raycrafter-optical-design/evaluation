@@ -84,6 +84,7 @@ from evaluation_tools.from_zemax.extra_fields import read_extra_fields
 from evaluation_tools.from_zemax.huygens_trust import huygens_mtf_untrusted_reason
 from evaluation_tools.from_zemax.pupil_share import pupil_share
 from evaluation_tools.from_zemax.zemax_settings import FIELD_UNITS, angle_label
+from evaluation_tools.grid_distortion_plot import grid_distortion_comparison_figure
 from evaluation_tools.mtf_plot import plot_zemax_mtf
 from evaluation_tools.plot_style import (
     RAYCRAFTER_COLOUR,
@@ -1082,6 +1083,9 @@ class Comparison:
             save(figure, name)
         if self.unit == "mm" and self.scan:
             save(self.height_distortion_figure(), "height_distortion")
+        grid = grid_distortion_comparison_figure(self.bench, self.folder / "grid_distortion.txt")
+        if grid is not None:
+            save(grid, "grid_distortion")
         if self.swept:
             self.sweep_figures(save)
         for index in range(len(self.numbers)):
@@ -1334,6 +1338,7 @@ def write_readme(design_dir: Path, figures: dict[str, str]) -> None:
         "stopped_rays": "The pupil: which rays get through",
         "light_guide_image": "Where a sample of the rays land on the image surface, both programs",
         "height_distortion": "Distortion against object height, both programs",
+        "grid_distortion": "Image of a grid, both programs, and the difference in distortion",
         "strehl_zemax_spread": "Strehl ratio against field: each of Zemax's own numbers, the band "
         "between them, and RayCrafter's",
     }

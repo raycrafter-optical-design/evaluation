@@ -372,6 +372,7 @@
   "layout": "figs/layout.png",
   "spots": "figs/spots.png",
   "ray_differences": "figs/ray_differences.png",
-  "height_distortion": "figs/height_distortion.png"
+  "height_distortion": "figs/height_distortion.png",
+  "grid_distortion": "figs/grid_distortion.png"
  }
 }
