@@ -27,6 +27,7 @@ from evaluation_tools.from_zemax.zemax_settings import planned_systems  # noqa: 
 from evaluation_tools.image_simulation_figure import (  # noqa: E402
     RECORD,
     image_simulation_figure,
+    read_bmp,
     top_row_first,
     zemax_images,
 )
@@ -184,3 +185,18 @@ def test_a_text_setting_is_set_as_text() -> None:
     set_setting(settings, "ShowAs", "GreyScale")
     assert settings.File == "raycrafter_chessboard.IMA"
     assert settings.ShowAs == "grey member"
+
+
+def test_a_bitmap_is_read_top_row_first(tmp_path: Path) -> None:
+    write_bmp(tmp_path / "board.bmp", squares=2, pixels=6)
+    grey = read_bmp(tmp_path / "board.bmp")
+    np.testing.assert_array_equal(grey == 255, np.array(chessboard_rows(2, 6)))
+
+
+def test_zemax_bitmap_is_framed_by_the_corner(tmp_path: Path) -> None:
+    folder = tmp_path / "image_simulation"
+    folder.mkdir()
+    (folder / RECORD).write_text(json.dumps({"image_half_mm": 0.7}), encoding="utf-8")
+    write_bmp(folder / "image_simulation_geometric.bmp", squares=2, pixels=6)
+    _, images = zemax_images(folder)
+    assert images["image_simulation_geometric"][1] == (-0.7, 0.7, -0.7, 0.7)

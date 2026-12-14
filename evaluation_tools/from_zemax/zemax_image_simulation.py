@@ -35,8 +35,9 @@ run with ``make_zemax_reference.py --only image_simulation <design>``.
 Files, in ``Zemax_reference_output/image_simulation/``: Geometric Image Analysis's text
 (``geometric_image_analysis.txt``) and detector (``_grid.csv``, W/mm^2); for Image Simulation, which
 writes no text, ``<name>_rgb.npz`` (arrays ``red``, ``green``, ``blue`` of shape (ny, nx), in Zemax's
-row order, with ``min_x``, ``min_y``, ``dx``, ``dy`` in lens units) or, if Zemax gives a plain grid
-instead, ``<name>_grid.csv``, and its own output bitmap ``<name>.bmp`` where Zemax writes it. The
+row order, with ``min_x``, ``min_y``, ``dx``, ``dy`` in lens units) or ``<name>_grid.csv`` if Zemax
+gives a data grid (24.1.3 gives neither), and its own output bitmap ``<name>.bmp``, which is then
+the result; the pixel size Zemax chose is read back into ``image_simulation_run.json``. The
 first row of a grid is at ``min_y`` (``image_simulation_figure.top_row_first``). The pictures given
 to Zemax are kept beside them (``chessboard.ima``, ``chessboard.bmp``).
 
@@ -268,8 +269,14 @@ def run_one(
             write_text(run, relative, results)
             write_grid(run, relative, results)
             return
-        # Image Simulation writes no text (OpticStudio 24.1.3: GetTextFile returns False). Its
-        # output bitmap is kept first, so it is there whatever the grids hold.
+        # Image Simulation writes no text and gives no data grid (OpticStudio 24.1.3: GetTextFile
+        # returns False, no grids of either kind): its result is its output bitmap. The pixel
+        # size it chose (when left at 0) gives the bitmap's scale, so it is read back.
+        entry["read_back"] = {
+            setting: plain(getattr(settings, setting))
+            for setting in ("PixelSize", "XPixels", "YPixels", "FieldHeight")
+            if hasattr(settings, setting)
+        }
         written = images / values["OutputFile"]
         entry["output_bitmap_written"] = written.exists()
         if written.exists():
@@ -280,8 +287,8 @@ def run_one(
             write_rgb(run, relative, results)
         elif results.NumberOfDataGrids:  # a grey image as a plain grid
             write_grid(run, relative, results)
-        else:
-            raise RuntimeError(f"{relative}: Zemax gave no data grid (see the .bmp if written)")
+        elif not written.exists():
+            raise RuntimeError(f"{relative}: Zemax gave neither a data grid nor its bitmap")
     finally:
         analysis.Close()
 

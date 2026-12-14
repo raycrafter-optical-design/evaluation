@@ -53,6 +53,13 @@ def zemax_images(folder: Path) -> tuple[dict[str, Any], dict[str, tuple[np.ndarr
     images: dict[str, tuple[np.ndarray, tuple]] = {}
     for name in TITLES:
         rgb, grid = folder / f"{name}_rgb.npz", folder / f"{name}_grid.csv"
+        bitmap = folder / f"{name}.bmp"
+        if not rgb.exists() and not grid.exists() and bitmap.exists():
+            # Image Simulation's result is its bitmap alone (OpticStudio 24.1.3), which fills
+            # the frame of the picture's image: framed by where the picture's corner lands.
+            half = float(record.get("image_half_mm", float("nan")))
+            images[name] = (read_bmp(bitmap), (-half, half, -half, half))
+            continue
         if rgb.exists():
             with np.load(rgb) as saved:
                 values = (saved["red"] + saved["green"] + saved["blue"]) / 3
@@ -66,6 +73,25 @@ def zemax_images(folder: Path) -> tuple[dict[str, Any], dict[str, tuple[np.ndarr
             continue
         images[name] = top_row_first(values, header)
     return record, images
+
+
+def read_bmp(path: Path) -> np.ndarray:
+    """An uncompressed 24- or 32-bit ``.BMP`` as grey values (mean of red, green and blue), its
+    first row at the top. Written here, as Pillow is not needed elsewhere."""
+    raw = path.read_bytes()
+    offset = int.from_bytes(raw[10:14], "little")
+    width = int.from_bytes(raw[18:22], "little", signed=True)
+    height = int.from_bytes(raw[22:26], "little", signed=True)
+    bits = int.from_bytes(raw[28:30], "little")
+    compression = int.from_bytes(raw[30:34], "little")
+    if bits not in (24, 32) or compression not in (0, 3):
+        raise ValueError(f"{path.name}: a {bits}-bit bitmap (compression {compression})")
+    row_bytes = (width * bits // 8 + 3) // 4 * 4
+    rows = np.frombuffer(raw, np.uint8, count=row_bytes * abs(height), offset=offset)
+    pixels = rows.reshape(abs(height), row_bytes)[:, : width * bits // 8]
+    pixels = pixels.reshape(abs(height), width, bits // 8)[:, :, :3].astype(float)
+    grey = pixels.mean(axis=2)
+    return grey[::-1] if height > 0 else grey  # a positive height is stored bottom row first
 
 
 def top_row_first(
@@ -158,6 +184,18 @@ def image_simulation_figure(bench: Any, folder: Path, field_index: int = 0) -> A
         axis.imshow(scaled(values), cmap="gray", origin="upper", extent=extent, vmin=0, vmax=1)
         axis.set_title(TITLES[name], fontsize=9)
         axis.set_xlabel("x (mm)")
+    # One frame for every panel, the largest, so that their sizes can be compared by eye.
+    frames = [extent for _, extent in images.values()]
+    if not ours.unavailable_reason:
+        frames.append(
+            (-ours.half_width_mm, ours.half_width_mm, -ours.half_height_mm, ours.half_height_mm)
+        )
+    reach = float(np.nanmax(np.abs(np.array(frames, dtype=float))))
+    for axis in axes if np.isfinite(reach) else []:
+        if axis.images:
+            axis.set_facecolor("black")  # no light outside a program's frame
+            axis.set_xlim(-reach, reach)
+            axis.set_ylim(-reach, reach)
     unit = "deg" if record.get("field_units") == "deg" else "mm"
     width = record.get("picture_width")
     if isinstance(width, int | float):
