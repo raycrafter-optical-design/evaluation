@@ -20,12 +20,14 @@ Each panel is drawn in mm on the image plane, and scaled to its own brightest (t
 percentile), as the programs measure light in different units. Where RayCrafter cannot make the
 image (a fold mirror that cuts the light), its panel says why, and Zemax's are still shown.
 
-Zemax's first row is at ``min_y``. On the first run (asphere_AL7560, OpticStudio 24.1.3,
-2026-12-14) Geometric Image Analysis gave ``min_y`` = +0.806 mm with ``dy`` positive: its first row
-is at the top and its rows run down. So a grid whose ``min_y`` is above the axis is taken as running
-down, and one below it as running up (turned over here); every image is drawn with its first row at
-the top, as RayCrafter's is. A chessboard looks the same turned half a turn, so this cannot be
-checked on it; the grid distortion figure checks the image's orientation.
+Geometric Image Analysis's grid is read with its first row at the bottom, whatever the sign of
+its ``min_y`` (+0.806 mm on asphere_AL7560, OpticStudio 24.1.3, 2026-12-14, with ``dy``
+positive), and every image is drawn with its first row at the top, as RayCrafter's is. An 8 x 8
+board turned half a turn (as an image is) keeps its top-left square white, but flipped in one
+axis that square is black: taking that first row as the top, as at first, put a black square
+there on every design, against white in the other three panels. Up-down and left-right flips
+look alike on the board, and no design so far shades its image unevenly enough to tell them
+apart, so which axis Zemax turns is not settled; the row order was the guess.
 """
 
 from __future__ import annotations
@@ -107,19 +109,15 @@ def read_bmp(path: Path) -> np.ndarray:
 def top_row_first(
     values: np.ndarray, header: dict[str, float]
 ) -> tuple[np.ndarray, tuple[float, float, float, float]]:
-    """A Zemax grid with its first row at the top, and its edges (left, right, bottom, top).
-
-    The first row's centre is at ``min_y``: above the axis, the rows run down; below it, up.
+    """A Zemax grid turned over so that its first row is at the top, and its edges (left,
+    right, bottom, top): Zemax's first row is the bottom (see the module's docstring), so the
+    grid spans ``-|min_y|`` upward in steps of ``dy``.
     """
     rows, columns = values.shape
     dx, dy = abs(header["dx"]), abs(header["dy"])
-    if header["min_y"] <= 0:  # the first row at the bottom: turn the grid over
-        values = values[::-1]
-        top = header["min_y"] + (rows - 1) * dy
-    else:
-        top = header["min_y"]
+    bottom = -abs(header["min_y"]) - dy / 2
     left = header["min_x"] - dx / 2
-    return values, (left, left + columns * dx, top + dy / 2 - rows * dy, top + dy / 2)
+    return values[::-1], (left, left + columns * dx, bottom, bottom + rows * dy)
 
 
 def scaled(values: np.ndarray) -> np.ndarray:

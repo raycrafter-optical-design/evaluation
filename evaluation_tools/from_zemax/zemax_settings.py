@@ -184,7 +184,6 @@ def pending_reason(design_dir: Path) -> str | None:
     # --only pop`` (or ``image_simulation``), which writes only their folder: asking for one does
     # not make the run pending.
     # (POP below stands for each of ADDED_STEPS.)
-    # ``pop/``: asking for it does not make the run pending.
     current = {
         key: value
         for key, value in json.loads(settings_path.read_text(encoding="utf-8")).items()

@@ -125,13 +125,27 @@ def test_zemax_images_are_read_in_mm(tmp_path: Path) -> None:
     assert record["picture_width"] == 4.0
     assert set(images) == {"geometric_image_analysis", "image_simulation_geometric"}
     assert images["geometric_image_analysis"][1] == pytest.approx((-1, 1, -1, 1))
-    # Zemax's first row at the top (min_y above the axis, as its Geometric Image Analysis
-    # gives it), and at the bottom (turned over).
+    # Zemax's first row is the bottom, whatever the sign of min_y: turned over.
     values = np.array([[1.0], [2.0]])
-    shown, extent = top_row_first(values, {"min_x": 0, "min_y": 0.5, "dx": 1, "dy": 1})
-    assert shown[:, 0].tolist() == [1, 2] and extent == (-0.5, 0.5, -1, 1)
-    shown, extent = top_row_first(values, {"min_x": 0, "min_y": -0.5, "dx": 1, "dy": 1})
-    assert shown[:, 0].tolist() == [2, 1] and extent == (-0.5, 0.5, -1, 1)
+    for min_y in (0.5, -0.5):
+        shown, extent = top_row_first(values, {"min_x": 0, "min_y": min_y, "dx": 1, "dy": 1})
+        assert shown[:, 0].tolist() == [2, 1] and extent == (-0.5, 0.5, -1, 1)
+
+
+def test_zemax_panels_agree_on_the_top_left_square() -> None:
+    # An image turns the board half a turn, which keeps the top-left square white; a flip in
+    # one axis makes it black. All three of Zemax's panels must agree (Rob's run, 2026-12-14).
+    folder = (
+        Path(__file__).resolve().parents[2]
+        / "designs/from_raycrafter/asphere_AL7560/Zemax_reference_output/image_simulation"
+    )
+    record, images = zemax_images(folder)
+    half = record["image_half_mm"]  # where the board's corner lands
+    x, y = -half * 7 / 8, half * 7 / 8  # the middle of its top-left square
+    for name, (values, (left, right, bottom, top)) in images.items():
+        row = int((top - y) / (top - bottom) * values.shape[0])
+        column = int((x - left) / (right - left) * values.shape[1])
+        assert values[row, column] > 0.5 * np.nanmax(values), name
 
 
 def fake_bench(reason: str = "") -> SimpleNamespace:
