@@ -9,5 +9,6 @@ RayCrafter (at the version and commit recorded in the results) on the `.raycraft
 | `figs/spots.png` | Spot diagrams about the chief ray, both programs |
 | `figs/ray_differences.png` | Rays both traced: worst difference at the image |
 | `figs/footprint_surface_4.png` | RayCrafter's own plot, with Zemax's points over it |
+| `figs/grid_distortion.png` | Image of a grid, both programs, and the difference in distortion |
 | `figs/wavefront_vs_field.png` | RayCrafter's own plot, with Zemax's points over it |
 | `figs/distortion.png` | RayCrafter's own plot, with Zemax's points over it |

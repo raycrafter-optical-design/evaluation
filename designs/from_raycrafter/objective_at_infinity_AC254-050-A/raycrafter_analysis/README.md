@@ -9,3 +9,4 @@ RayCrafter (at the version and commit recorded in the results) on the `.raycraft
 | `figs/spots.png` | Spot diagrams about the chief ray, both programs |
 | `figs/ray_differences.png` | Rays both traced: worst difference at the image |
 | `figs/height_distortion.png` | Distortion against object height, both programs |
+| `figs/grid_distortion.png` | Image of a grid, both programs, and the difference in distortion |

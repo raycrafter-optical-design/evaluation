@@ -9,6 +9,7 @@ RayCrafter (at the version and commit recorded in the results) on the `.raycraft
 | `figs/spots.png` | Spot diagrams about the chief ray, both programs |
 | `figs/ray_differences.png` | Rays both traced: worst difference at the image |
 | `figs/height_distortion.png` | Distortion against object height, both programs |
+| `figs/grid_distortion.png` | Image of a grid, both programs, and the difference in distortion |
 | `figs/mtf_field_1.png` | RayCrafter's own plot, with Zemax's points over it |
 | `figs/colour_mtf_field_1.png` | RayCrafter's own plot, with Zemax's points over it |
 | `figs/mtf_field_2.png` | RayCrafter's own plot, with Zemax's points over it |

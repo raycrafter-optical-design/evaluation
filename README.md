@@ -111,6 +111,7 @@ evaluation_tools/
   prose_check.py           checks a design's hand-written text against its numbers (a number no table or
                            analysis file holds; a closed issue called open); run by tests/test_unit/test_design_prose.py,
                            with its exceptions (each with a reason) in tests/test_unit/prose_number_exceptions.json
+  grid_distortion_plot.py  Zemax's grid distortion and RayCrafter's on one figure, and their difference (not scored, #176)
   mtf_plot.py              Zemax's FFT and Huygens MTF curves over RayCrafter's MTF plot, the band between them
                            shaded and its width against the fail limit in the legend
   strehl_plot.py           Strehl ratio against field with each of Zemax's own numbers (Huygens PSF, Wavefront Map,
