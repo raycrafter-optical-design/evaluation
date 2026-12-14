@@ -55,12 +55,13 @@ def test_ima_has_its_size_then_one_line_a_row() -> None:
 
 
 def test_bmp_is_written(tmp_path: Path) -> None:
-    from PIL import Image
-
-    write_bmp(tmp_path / "board.bmp", squares=2, pixels=4)
-    with Image.open(tmp_path / "board.bmp") as image:
-        assert image.size == (4, 4) and image.mode == "RGB"
-        assert image.getpixel((0, 0)) == (255, 255, 255)
+    # Read back with Pillow (not needed to write it). 6 pixels: rows padded by 2 bytes.
+    image_module = pytest.importorskip("PIL.Image")
+    write_bmp(tmp_path / "board.bmp", squares=2, pixels=6)
+    with image_module.open(tmp_path / "board.bmp") as image:
+        assert image.size == (6, 6) and image.mode == "RGB"
+        shown = np.array(image)[:, :, 0] == 255
+    np.testing.assert_array_equal(shown, np.array(chessboard_rows(2, 6)))  # top row first
 
 
 def test_plan_defaults_and_refusals() -> None:

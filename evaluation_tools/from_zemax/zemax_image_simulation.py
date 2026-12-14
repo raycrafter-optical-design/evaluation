@@ -128,12 +128,25 @@ def ima_text(squares: int = CHESSBOARD_SQUARES, pixels: int = IMA_PIXELS) -> str
 
 
 def write_bmp(path: Path, squares: int = CHESSBOARD_SQUARES, pixels: int = BMP_PIXELS) -> None:
-    """The chessboard as a 24-bit ``.BMP``."""
-    import numpy as np
-    from PIL import Image
+    """The chessboard as a 24-bit ``.BMP``, written here byte by byte (the Zemax PC's environment
+    has no Pillow): a 14-byte file header, a 40-byte BITMAPINFOHEADER, then the rows from the
+    bottom up, each pixel blue, green, red, each row padded to a multiple of 4 bytes."""
+    import struct
 
-    board = np.array(chessboard_rows(squares, pixels), dtype=np.uint8) * 255
-    Image.fromarray(np.repeat(board[:, :, None], 3, axis=2), mode="RGB").save(path, format="BMP")
+    rows = chessboard_rows(squares, pixels)
+    padding = b"\0" * (-3 * pixels % 4)
+    pixel_bytes = b"".join(
+        b"".join(b"\xff\xff\xff" if white else b"\0\0\0" for white in row) + padding
+        for row in reversed(rows)
+    )
+    header_size = 14 + 40
+    file_header = struct.pack("<2sIHHI", b"BM", header_size + len(pixel_bytes), 0, 0, header_size)
+    # width, height (positive: bottom-up), 1 plane, 24 bits, no compression, image size,
+    # 2835 pixels per metre (72 dpi) both ways, no palette.
+    info_header = struct.pack(
+        "<IiiHHIIiiII", 40, pixels, pixels, 1, 24, 0, len(pixel_bytes), 2835, 2835, 0, 0
+    )
+    path.write_bytes(file_header + info_header + pixel_bytes)
 
 
 def nearest_field_number(system: dict[str, Any]) -> int:
