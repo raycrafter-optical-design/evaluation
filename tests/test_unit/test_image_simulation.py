@@ -203,8 +203,5 @@ def test_zemax_bitmap_is_framed_by_the_corner(tmp_path: Path) -> None:
     assert images["image_simulation_geometric"][1] == (-0.7, 0.7, -0.7, 0.7)
 
 
-def test_a_file_with_only_the_axis_takes_the_sweeps_fields() -> None:
-    on_axis = {"fields": [{"x": 0, "y": 0}]}
-    settings = {"field_sweep": {"fields_y_deg": [0, 5.5, 11]}}
-    assert largest_field(on_axis, settings) == (11, "field_sweep.fields_y_deg")
-    assert largest_field({"fields": [{"x": 0, "y": 3}]}, settings) == (3, "the file's fields")
+def test_largest_field() -> None:
+    assert largest_field({"fields": [{"x": 0, "y": 0}, {"x": 3, "y": 4}]}) == 5

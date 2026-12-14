@@ -16,6 +16,10 @@ ways, so that the page can show them side by side (not scored):
     field, from rays ("Geometric") or with diffraction ("Diffraction"), and convolves the picture
     with them, adding distortion and relative illumination.
 
+The system is the file as it is, or for a design with a galvo (``field_sweep`` in its settings:
+twinkle_scan_lens, twinkle_tube_lens) the field sweep with the file's own image surface, as its
+other analyses use; the files' own fields are only on the axis.
+
 All three use the primary wavelength (the one the other analyses use) and the field nearest the
 axis as the picture's centre. The picture's width is chosen as RayCrafter chooses it by default
 (``default_picture_width``): its corners at the design's farthest field, so for beams the
@@ -157,21 +161,9 @@ def nearest_field_number(system: dict[str, Any]) -> int:
     return 1 + min(range(len(radii)), key=lambda index: radii[index])
 
 
-def largest_field(system: dict[str, Any], settings: dict[str, Any]) -> tuple[float, str]:
-    """The farthest field from the axis, in the file's field units, and where it was taken from.
-
-    A file whose fields are all on the axis (twinkle_scan_lens, twinkle_tube_lens: the run's
-    ``field_sweep`` gives them their fields) takes the farthest of the design's own settings:
-    ``field_sweep.fields_y_deg``, else ``own_fields.fields_y``.
-    """
-    in_file = max(math.hypot(field["x"], field["y"]) for field in system["fields"])
-    if in_file > 0:
-        return in_file, "the file's fields"
-    for block, key in (("field_sweep", "fields_y_deg"), ("own_fields", "fields_y")):
-        values = settings.get(block, {}).get(key)
-        if values:
-            return max(abs(value) for value in values), f"{block}.{key}"
-    return 0.0, "the file's fields"
+def largest_field(system: dict[str, Any]) -> float:
+    """The farthest field from the axis, in the system's field units."""
+    return max(math.hypot(field["x"], field["y"]) for field in system["fields"])
 
 
 def apply_settings(run: Any, settings: Any, values: dict[str, Any]) -> None:
@@ -324,7 +316,12 @@ def do_image_simulation(run: Any, system: dict[str, Any], plan: dict[str, Any]) 
     }
     try:
         record["field_number"] = nearest_field_number(system)
-        farthest, record["farthest_field_from"] = largest_field(system, run.settings)
+        record["system"] = system.get("image_simulation_system", "the file as it is")
+        farthest = largest_field(system)
+        if farthest <= 0:
+            # The corner ray is traced at normalised field coordinates, which need a field off
+            # the axis: without one Zemax put twinkle_tube_lens's corner at 0 mm (2026-12-14).
+            raise ValueError("no field off the axis in the system: the corner cannot be traced")
         record["picture_width"] = picture_width(field_type, farthest)
         images = Path(str(run.zos.Application.ImagesDir))
         (images / f"{PICTURE_NAME}.IMA").write_text(ima_text(), encoding="ascii")

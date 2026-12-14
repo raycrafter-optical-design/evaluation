@@ -987,8 +987,14 @@ def do_pop_step(run: Run, source: Path) -> None:
 
 def do_image_simulation_step(run: Run, source: Path) -> None:
     """Zemax's images of a chessboard through the design's file as it is
-    (``zemax_image_simulation.py``)."""
-    system = open_design(run, source)
+    (``zemax_image_simulation.py``); for a design with a galvo (``field_sweep``), through the
+    field sweep with the file's own image surface, the system its other analyses compare."""
+    if "field_sweep" in run.settings:
+        make_field_sweep(run, source, flat_image=False)
+        system = read_system(run)
+        system["image_simulation_system"] = "field_sweep"
+    else:
+        system = open_design(run, source)
     do_image_simulation(run, system, image_simulation_plan(run.settings))
 
 
