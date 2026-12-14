@@ -33,22 +33,33 @@ Each thing is written once, so that nothing can drift between this repository an
      stop and say what was found. Never skip the search because it is blocked (see below).
   2. **Draft the issue text** in the upstream project's own template (read
      `.github/ISSUE_TEMPLATE/` on its `main`): short, with a stand-alone repro, for the human
-     to copy, paste and lightly edit. Leave its checklist boxes for the human.
-  3. **For a PR, create it in our fork** (`raycrafter-optical-design/<project>`): a branch off
-     the project's current `main` with the diff and test, one commit that names the issue
-     (`Fixes #N`, once the human has sent the issue and given its number), the test run on the
-     branch, and ruff clean. Push the branch to our fork only. Open nothing upstream.
+     to copy, paste and lightly edit. **Write it as a `.md` file on the human's Desktop**, with
+     the template's checklist boxes ticked (tick only what is true: the search done, the
+     latest release checked on PyPI, the repro run). If a PR is planned, the issue says that a
+     PR is ready. The human files the issue and gives you its number.
+  3. **Then create the PR branch in our fork** (`raycrafter-optical-design/<project>`; the
+     local clone is `2026_RayCrafter/optiland`, remotes `origin` = fork, `upstream`): a branch
+     off the project's current default branch (Optiland's is `master`), **named with the
+     upstream issue number** (e.g. `fix/zemax-small-parm-1360`), with the diff and test, one
+     commit that names the issue (`Fixes #N`), the test run on the branch, and ruff clean.
+     Push the branch to our fork only. Open nothing upstream.
   4. **You draft the whole PR; you wrote the code.** Write the title and the complete body to
      the project's `PULL_REQUEST_TEMPLATE.md`, and **tick its checklist boxes yourself**,
      including "I have read the entire diff" and the AI-assistance box with the tool name. Hand
-     over GitHub's PR form already filled in (a compare link with `quick_pull=1`, `title` and
-     `body`, URL-encoded; open it in the browser), so the human only checks it and presses
-     create. Never hand over the empty template, or leave boxes or text for the human to fill in.
+     over GitHub's PR form already filled in, so the human only checks it and presses create.
+     **The form must be a PR into the upstream project, never into our fork:** the compare link
+     is on the upstream repository with our fork's branch as head,
+     `https://github.com/optiland/optiland/compare/master...raycrafter-optical-design:optiland:<branch>?quick_pull=1&title=...&body=...`
+     (URL-encoded; open it in the browser). A link of the form
+     `github.com/raycrafter-optical-design/optiland/compare/...` opens a PR from our branch into
+     our own `master`, which is wrong (this went wrong once). Never hand over the empty
+     template, or leave boxes or text for the human to fill in.
      Tick only what you did and ran: do any missing check first, and leave a box unticked, with
      the reason, only if it cannot be done. Say briefly what each tick rests on.
-  5. **The human checks and sends** the issue and the PR, then gives you their numbers. Then add
-     both links to the evaluation issue (a comment), and to `upstream/optiland_issues_found.md`
-     and the evaluation website's page for the problem, so that it shows as filed.
+  5. **The human checks and sends** the PR (they may edit it in the form first), then gives you
+     its number. Then add the issue and PR links to the evaluation issue (a comment, and the
+     "Read this first" box), to `upstream/optiland_issues_found.md` and to the evaluation
+     website's page for the problem, so that it shows as filed.
   **If an upstream search or fetch is blocked** (a denied `gh` or `git` command, or the
   permission classifier), do not work round it and do not guess that nothing exists. Say which
   command was denied, quote the denial text, and ask the human to approve the command or run the
