@@ -19,6 +19,7 @@ from evaluation_tools.from_zemax.zemax_image_simulation import (  # noqa: E402
     chessboard_rows,
     ima_text,
     image_simulation_plan,
+    largest_field,
     nearest_field_number,
     picture_width,
     write_bmp,
@@ -200,3 +201,10 @@ def test_zemax_bitmap_is_framed_by_the_corner(tmp_path: Path) -> None:
     write_bmp(folder / "image_simulation_geometric.bmp", squares=2, pixels=6)
     _, images = zemax_images(folder)
     assert images["image_simulation_geometric"][1] == (-0.7, 0.7, -0.7, 0.7)
+
+
+def test_a_file_with_only_the_axis_takes_the_sweeps_fields() -> None:
+    on_axis = {"fields": [{"x": 0, "y": 0}]}
+    settings = {"field_sweep": {"fields_y_deg": [0, 5.5, 11]}}
+    assert largest_field(on_axis, settings) == (11, "field_sweep.fields_y_deg")
+    assert largest_field({"fields": [{"x": 0, "y": 3}]}, settings) == (3, "the file's fields")
