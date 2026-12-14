@@ -1,0 +1,257 @@
+diff --git a/optiland/analysis/spot_diagram/core.py b/optiland/analysis/spot_diagram/core.py
+index 0270fd66..8feca5f3 100644
+--- a/optiland/analysis/spot_diagram/core.py
++++ b/optiland/analysis/spot_diagram/core.py
+@@ -23,7 +23,7 @@ from .plotting import (
+     plot_field,
+     setup_plot_layout,
+ )
+-from .reference import SpotReferenceType, create_reference_strategy
++from .reference import SpotReferenceType, create_reference_strategy, weighted_mean
+ 
+ if TYPE_CHECKING:
+     from matplotlib.axes import Axes
+@@ -40,11 +40,14 @@ class SpotData:
+         x: Array of x-coordinates.
+         y: Array of y-coordinates.
+         intensity: Array of intensity values.
++        weight: Pupil apodization of each ray, its share in the centroid and
++            RMS radius. None if the pupil is not apodized (equal weights).
+     """
+ 
+     x: be.array
+     y: be.array
+     intensity: be.array
++    weight: be.array | None = None
+ 
+ 
+ class SpotDiagram(BaseAnalysis):
+@@ -340,12 +343,17 @@ class SpotDiagram(BaseAnalysis):
+         """Calculates the geometric centroid of each spot for the reference
+         wavelength.
+ 
++        With a pupil apodization, each ray is weighted by it.
++
+         Returns:
+             A list of (x, y) centroid coordinates for each field.
+         """
+         ref_idx = self._analysis_ref_wavelength_index
+         return [
+-            (be.mean(field_data[ref_idx].x), be.mean(field_data[ref_idx].y))
++            (
++                weighted_mean(field_data[ref_idx].x, field_data[ref_idx].weight),
++                weighted_mean(field_data[ref_idx].y, field_data[ref_idx].weight),
++            )
+             for field_data in self.data
+         ]
+ 
+@@ -367,13 +375,18 @@ class SpotDiagram(BaseAnalysis):
+     def rms_spot_radius(self) -> list[list[BEArray]]:
+         """Calculates the root-mean-square (RMS) spot radius for each spot.
+ 
++        With a pupil apodization, each ray is weighted by it. Losses along the
++        system (coatings, absorption) do not change the weights.
++
+         Returns:
+             A nested list of RMS radii for each field and wavelength.
+         """
+         centered_data = self._center_spots(self.data)
+         return [
+             [
+-                be.sqrt(be.mean(wave_data.x**2 + wave_data.y**2))
++                be.sqrt(
++                    weighted_mean(wave_data.x**2 + wave_data.y**2, wave_data.weight)
++                )
+                 for wave_data in field_data
+             ]
+             for field_data in centered_data
+@@ -458,6 +471,7 @@ class SpotDiagram(BaseAnalysis):
+                     x=sd.x - cx,
+                     y=sd.y - cy,
+                     intensity=be.copy(sd.intensity),
++                    weight=sd.weight,
+                 )
+                 for sd in field_list
+             ]
+@@ -516,6 +530,11 @@ class SpotDiagram(BaseAnalysis):
+ 
+         # Ignore rays with zero intensity
+         mask = i_g > 0
++        # The intensity at the first surface is the launch intensity, i.e. the
++        # apodization alone, before any coating or absorption loss
++        weight = None
++        if self.optic.apodization is not None:
++            weight = surf_group.intensity[0, :][mask]
+         x_g, y_g, z_g, i_g = x_g[mask], y_g[mask], z_g[mask], i_g[mask]
+ 
+         if coordinates == "local":
+@@ -525,7 +544,7 @@ class SpotDiagram(BaseAnalysis):
+         else:
+             x_plot, y_plot = x_g, y_g
+ 
+-        return SpotData(x=x_plot, y=y_plot, intensity=i_g)
++        return SpotData(x=x_plot, y=y_plot, intensity=i_g, weight=weight)
+ 
+     def _prepare_airy_disk_data(self) -> dict:
+         """Prepares all necessary data for plotting the Airy disk.
+diff --git a/optiland/analysis/spot_diagram/reference.py b/optiland/analysis/spot_diagram/reference.py
+index ac5a8ac0..20d0b324 100644
+--- a/optiland/analysis/spot_diagram/reference.py
++++ b/optiland/analysis/spot_diagram/reference.py
+@@ -22,6 +22,21 @@ if TYPE_CHECKING:
+     from .core import SpotData
+ 
+ 
++def weighted_mean(values: BEArray, weight: BEArray | None) -> BEArray:
++    """Mean of per-ray values, weighted if weights are given.
++
++    Args:
++        values: One value per ray.
++        weight: One non-negative weight per ray, or None for equal weights.
++
++    Returns:
++        The (weighted) mean of ``values``.
++    """
++    if weight is None:
++        return be.mean(values)
++    return be.sum(weight * values) / be.sum(weight)
++
++
+ class SpotReferenceType(StrEnum):
+     """Defines the available reference point types for spot centering."""
+ 
+@@ -70,13 +85,15 @@ class CentroidReference(SpotReferenceStrategy):
+         wavelength: float,
+         coordinates: str,
+     ) -> list[tuple[BEArray, BEArray]]:
+-        """Computes centroids from the mean of ray intersections."""
++        """Computes centroids from the mean of ray intersections, weighted by
++        the pupil apodization if there is one."""
++        spots = [field_data[ref_wavelength_index] for field_data in data]
+         return [
+             (
+-                be.mean(field_data[ref_wavelength_index].x),
+-                be.mean(field_data[ref_wavelength_index].y),
++                weighted_mean(spot.x, spot.weight),
++                weighted_mean(spot.y, spot.weight),
+             )
+-            for field_data in data
++            for spot in spots
+         ]
+ 
+ 
+diff --git a/tests/analysis/test_spot_apodization.py b/tests/analysis/test_spot_apodization.py
+new file mode 100644
+index 00000000..2716bccf
+--- /dev/null
++++ b/tests/analysis/test_spot_apodization.py
+@@ -0,0 +1,109 @@
++"""Tests for the pupil apodization weighting of spot centroid and RMS radius."""
++
++from __future__ import annotations
++
++import pytest
++
++import optiland.backend as be
++from optiland import analysis
++from optiland.apodization import GaussianApodization
++from optiland.coatings import SimpleCoating
++from optiland.distribution import create_distribution
++from optiland.optic import Optic
++
++from tests.utils import assert_allclose
++
++WAVELENGTH = 0.55
++NUM_RINGS = 6
++
++
++def singlet(coating=None):
++    """A singlet with spherical aberration and coma."""
++    lens = Optic()
++    lens.surfaces.add(index=0, thickness=be.inf)
++    lens.surfaces.add(
++        index=1,
++        radius=50.0,
++        thickness=6.0,
++        material="N-BK7",
++        is_stop=True,
++        coating=coating,
++    )
++    lens.surfaces.add(index=2, thickness=92.0)
++    lens.surfaces.add(index=3)
++    lens.set_aperture("EPD", 25.0)
++    lens.fields.set_type("angle")
++    lens.fields.add(y=0.0)
++    lens.fields.add(y=3.0)
++    lens.wavelengths.add(WAVELENGTH, is_primary=True)
++    return lens
++
++
++def weighted_reference(lens, Hy):
++    """Centroid and RMS radius of a trace, weighted by the apodization at each
++    pupil point (not by the image intensity, which includes absorption)."""
++    pupil = create_distribution("hexapolar")
++    pupil.generate_points(NUM_RINGS)
++    weight = be.to_numpy(lens.apodization.get_intensity(pupil.x, pupil.y))
++    rays = lens.trace(0, Hy, WAVELENGTH, NUM_RINGS, "hexapolar")
++    x, y = be.to_numpy(rays.x), be.to_numpy(rays.y)
++    cx = (weight * x).sum() / weight.sum()
++    cy = (weight * y).sum() / weight.sum()
++    r2 = (x - cx) ** 2 + (y - cy) ** 2
++    return cx, cy, ((weight * r2).sum() / weight.sum()) ** 0.5
++
++
++def spot_diagram(lens, **kwargs):
++    return analysis.SpotDiagram(lens, num_rings=NUM_RINGS, **kwargs)
++
++
++class TestSpotApodization:
++    @pytest.mark.parametrize("Hy_index, Hy", [(0, 0.0), (1, 1.0)])
++    def test_centroid_and_rms_are_weighted(self, set_test_backend, Hy_index, Hy):
++        lens = singlet()
++        lens.updater.set_apodization(GaussianApodization(sigma=0.5))
++        spot = spot_diagram(lens, reference="centroid")
++        cx, cy, rms = weighted_reference(lens, Hy)
++
++        centroid = spot.centroid()[Hy_index]
++        assert_allclose(centroid[0], cx, atol=1e-10)
++        assert_allclose(centroid[1], cy, atol=1e-10)
++        assert_allclose(spot.rms_spot_radius()[Hy_index][0], rms, rtol=1e-6)
++
++    def test_apodization_shrinks_an_aberrated_spot(self, set_test_backend):
++        lens = singlet()
++        even = spot_diagram(lens).rms_spot_radius()[0][0]
++        lens.updater.set_apodization(GaussianApodization(sigma=0.5))
++        apodized = spot_diagram(lens).rms_spot_radius()[0][0]
++        assert be.to_numpy(apodized) < 0.8 * be.to_numpy(even)
++
++    def test_losses_do_not_change_the_weights(self, set_test_backend):
++        lossy = singlet(coating=SimpleCoating(transmittance=0.5))
++        plain = singlet()
++        for lens in (plain, lossy):
++            lens.updater.set_apodization(GaussianApodization(sigma=0.5))
++        assert_allclose(
++            spot_diagram(lossy).rms_spot_radius()[1][0],
++            spot_diagram(plain).rms_spot_radius()[1][0],
++        )
++        assert_allclose(
++            spot_diagram(lossy).data[0][0].weight,
++            spot_diagram(plain).data[0][0].weight,
++        )
++
++    def test_no_apodization_keeps_equal_weights(self, set_test_backend):
++        spot = spot_diagram(singlet())
++        data = spot.data[0][0]
++        assert data.weight is None
++        x, y = be.to_numpy(data.x), be.to_numpy(data.y)
++        # chief-ray reference: the chief ray lands on the axis
++        expected = (x**2 + y**2).mean() ** 0.5
++        assert_allclose(spot.rms_spot_radius()[0][0], expected)
++
++    def test_rms_vs_field_is_weighted(self, set_test_backend):
++        lens = singlet()
++        lens.updater.set_apodization(GaussianApodization(sigma=0.5))
++        vs_field = analysis.RmsSpotSizeVsField(lens, num_fields=2)
++        spot = spot_diagram(lens)
++        for i in range(2):
++            assert_allclose(vs_field._spot_size[i, 0], spot.rms_spot_radius()[i][0])

@@ -269,7 +269,7 @@
   },
   "48": {
    "status": "filed",
-   "note": "#1361 (ours), filed 2026-12-14; no PR, as whether to weight is the maintainers' choice.",
+   "note": "#1361 and our fix, PR #1362, filed 2026-12-14; open.",
    "found": "2026-12-05",
    "complexity": "low",
    "importance": "medium"
