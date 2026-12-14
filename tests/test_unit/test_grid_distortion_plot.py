@@ -12,6 +12,8 @@ import pytest
 matplotlib.use("Agg")
 
 from evaluation_tools.grid_distortion_plot import (  # noqa: E402
+    at_zemax_points,
+    grid_distortion_comparison_figure,
     grid_distortion_figure,
     magnification_shown,
     raycrafter_at_zemax_points,
@@ -103,3 +105,46 @@ def test_the_figure_draws(tmp_path: Path) -> None:
     grid = read_zemax_grid(path)
     figure = grid_distortion_figure(ours_on(grid, lambda x, y: 0.05 * (x * x + y * y)), grid)
     assert len(figure.axes) == 3  # the grid, the difference and its colour bar
+
+
+def test_a_blocked_point_does_not_stop_the_interpolation(tmp_path: Path) -> None:
+    # scipy's cubic refuses NaN; a design whose grid corner is vignetted must still compare.
+    axis = np.linspace(-1, 1, 5)
+    x, y = np.meshgrid(axis, axis)
+    values = 0.1 * x + 0.2 * y
+    values[0, 0] = np.nan
+    ours = SimpleNamespace(object_x=x, object_y=y)
+    theirs = SimpleNamespace(field_x=x, field_y=y)
+    result = at_zemax_points(ours, values, theirs)
+    assert np.isnan(result[0, 0])
+    np.testing.assert_allclose(result[2:, 2:], values[2:, 2:])
+
+
+@pytest.mark.parametrize(
+    ("units_line", "finite", "drawn"),
+    [
+        ("Field units are degrees\n", False, True),
+        ("Field units are degrees\n", True, False),
+        ("", False, False),  # an image-height field (no units line) for beams at angles
+        ("", True, True),
+    ],
+)
+def test_no_figure_when_the_programs_measure_the_field_differently(
+    tmp_path: Path, units_line: str, finite: bool, drawn: bool
+) -> None:
+    path = tmp_path / "grid_distortion.txt"
+    write_listing(path, lambda x, y: 0.0)
+    path.write_text(
+        path.read_text(encoding="utf-8").replace("Field units are degrees\n", units_line),
+        encoding="utf-8",
+    )
+    grid = read_zemax_grid(path)
+    bench = SimpleNamespace(
+        fields=[SimpleNamespace(wavelength_nm=555.0)],
+        _state=lambda index: SimpleNamespace(has_finite_object=finite),
+        distortion=lambda index, grid_points: SimpleNamespace(
+            unavailable_reason="", has_grid=True, **vars(ours_on(grid, lambda x, y: 0 * x))
+        ),
+    )
+    figure = grid_distortion_comparison_figure(bench, path)
+    assert (figure is not None) == drawn
