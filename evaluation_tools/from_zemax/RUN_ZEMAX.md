@@ -106,6 +106,25 @@ settings the installed OpticStudio offers, and any step that fails is recorded i
 the repository folder, so Dropbox brings them back. The result is
 shown on the design's page and not scored.
 
+## A chessboard's image (evaluation #176)
+
+40 designs that form an image have an `"image_simulation"` block in `zemax_analyses.json`. The step
+images RayCrafter's 8 x 8 chessboard through the design's file as it is, at the primary wavelength,
+three ways: Geometric Image Analysis (rays from an `.IMA` board), and Image Simulation of a `.BMP`
+board, geometric and with diffraction. The script writes both pictures into Zemax's images folder
+itself. Like POP, it is added to designs already run, and changes nothing else:
+
+```
+uv run make_zemax_reference.py --only image_simulation --list asphere_AL7560   # what it will do
+uv run make_zemax_reference.py --only image_simulation <the designs>
+```
+
+The designs: `grep -l image_simulation ../../designs/*/*/zemax_analyses.json`. It was written from
+ZOSPy 2.2.0's stubs without Zemax at hand. A setting this OpticStudio lacks fails that analysis
+only, and the log lists the settings it does have. Each outcome is recorded in
+`image_simulation/image_simulation_run.json`, with tracebacks in `image_simulation_run.log`. Try
+one design first. The images are shown beside RayCrafter's on the design's page, and not scored.
+
 ## Black-box lenses
 
 The same command (`uv run make_zemax_reference.py SL50-2P2`). The vendor's archive (`.zar`) is

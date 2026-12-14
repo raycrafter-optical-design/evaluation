@@ -198,6 +198,11 @@ RAYCRAFTER_CAPTIONS = {
     "rms_vs_field": "RMS spot radius against field angle.",
     "wavefront_vs_field": "Strehl ratio and RMS wavefront against field angle.",
     "distortion": "Distortion, f-tan and f-theta.",
+    "image_simulation": (
+        "A chessboard imaged by RayCrafter (geometric, one wavelength) and by Zemax: Geometric "
+        "Image Analysis, and Image Simulation geometric and with diffraction. Each panel is "
+        "scaled to its own brightest. Not scored."
+    ),
     "grid_distortion": (
         "Grid distortion: the image of a square grid of field points in both programs (offsets "
         "from the ideal grid magnified as stated), and RayCrafter's distortion minus Zemax's at "

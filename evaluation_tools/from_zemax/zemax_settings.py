@@ -32,6 +32,11 @@ EVALUATION_PLANE_WHOLE = "as_exported_evaluation_plane_whole_design"
 # Zemax's Physical Optics Propagation of the pupil to the image, the tie-breaker where Zemax's own
 # two MTF methods disagree (``zemax_pop.py``, evaluation #160). Opt-in: ``"pop"`` in the settings.
 POP = "pop"
+# Zemax's images of a chessboard, beside RayCrafter's image simulation (``zemax_image_simulation``,
+# evaluation #176). Opt-in like POP, and added to a run that exists in the same way (``--only``).
+IMAGE_SIMULATION = "image_simulation"
+# Steps that ``--only`` adds to a design already run, and that do not make it pending.
+ADDED_STEPS = (POP, IMAGE_SIMULATION)
 # A light guide's ray set traced through the exported file, in place of the field analyses (a
 # fibre end has none that mean anything): ``zemax_light_guide.py``, raycrafter #330.
 LIGHT_GUIDE_RAYS = "light_guide_rays"
@@ -175,14 +180,18 @@ def pending_reason(design_dir: Path) -> str | None:
     used = json.loads(run_path.read_text(encoding="utf-8")).get("settings")
     if used is None:
         return None
-    # POP is added to a run that exists by ``make_zemax_reference.py --only pop``, which writes only
+    # POP and the image simulation are added to a run that exists by ``make_zemax_reference.py
+    # --only pop`` (or ``image_simulation``), which writes only their folder: asking for one does
+    # not make the run pending.
+    # (POP below stands for each of ADDED_STEPS.)
     # ``pop/``: asking for it does not make the run pending.
     current = {
         key: value
         for key, value in json.loads(settings_path.read_text(encoding="utf-8")).items()
-        if key != POP
+        if key not in ADDED_STEPS
     }
-    changed = settings_changed(current, {key: v for key, v in used.items() if key != POP})
+    earlier = {key: value for key, value in used.items() if key not in ADDED_STEPS}
+    changed = settings_changed(current, earlier)
     return "settings changed since the run: " + "; ".join(changed) if changed else None
 
 
@@ -269,8 +278,9 @@ def planned_systems(settings: dict[str, Any]) -> list[str]:
     ):
         if settings.get("as_exported", {}).get(key):
             names.append(name)
-    if POP in settings:
-        names.append(POP)
+    for name in ADDED_STEPS:
+        if name in settings:
+            names.append(name)
     plane = settings.get("evaluation_plane")
     if plane:
         if "as_exported" not in settings:
@@ -606,6 +616,14 @@ def list_plan(design_dir: Path, settings: dict[str, Any]) -> None:
                 f"image, fields {', '.join(str(n) for n in pop['fields'])}, "
                 f"{pop.get('sampling', 1024)} points across: pop/field_<n>_irradiance.csv.gz "
                 "(or alone, on a design already run: --only pop)"
+            )
+            continue
+        if name == IMAGE_SIMULATION:
+            chosen = settings[IMAGE_SIMULATION].get("analyses", "all three")
+            print(
+                f"    a chessboard through the file as it is ({chosen}: Geometric Image "
+                "Analysis, Image Simulation geometric and diffraction), primary wavelength: "
+                "image_simulation/ (or alone, on a design already run: --only image_simulation)"
             )
             continue
         if name in (EVALUATION_PLANE, EVALUATION_PLANE_WHOLE):

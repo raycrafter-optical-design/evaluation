@@ -117,6 +117,10 @@ from evaluation_tools.from_zemax.zemax_glass import (  # noqa: E402
     ignored_surfaces,
     write_glass_indices,
 )
+from evaluation_tools.from_zemax.zemax_image_simulation import (  # noqa: E402
+    do_image_simulation,
+    image_simulation_plan,
+)
 from evaluation_tools.from_zemax.zemax_light_guide import (  # noqa: E402
     trace_light_guide_rays,
 )
@@ -134,6 +138,7 @@ from evaluation_tools.from_zemax.zemax_settings import (  # noqa: E402
     EVALUATION_PLANE_WHOLE,
     FIELD_UNITS,
     FLOAT_BY_STOP,
+    IMAGE_SIMULATION,
     LIGHT_GUIDE_RAYS,
     OUTPUT_FOLDER,
     PARAXIAL_OPD_MODE_0,
@@ -980,6 +985,13 @@ def do_pop_step(run: Run, source: Path) -> None:
     do_pop(run, pop_plan(run.settings))
 
 
+def do_image_simulation_step(run: Run, source: Path) -> None:
+    """Zemax's images of a chessboard through the design's file as it is
+    (``zemax_image_simulation.py``)."""
+    system = open_design(run, source)
+    do_image_simulation(run, system, image_simulation_plan(run.settings))
+
+
 def scan_fields(run: Run, relative: str, largest: float, unit: str, wavelength: int) -> None:
     """Numbers along y, from the axis to the largest field, at one wavelength."""
     scan = []
@@ -1225,6 +1237,7 @@ def do_design(
         QUICK_FOCUS: lambda: do_quick_focus(run, source, QUICK_FOCUS),
         PARAXIAL_OPD_MODE_0: lambda: do_paraxial_opd_mode_0(run, source, PARAXIAL_OPD_MODE_0),
         POP: lambda: do_pop_step(run, source),
+        IMAGE_SIMULATION: lambda: do_image_simulation_step(run, source),
         EVALUATION_PLANE: lambda: do_evaluation_plane(run, source, EVALUATION_PLANE),
         EVALUATION_PLANE_WHOLE: lambda: do_evaluation_plane_whole(
             run, source, EVALUATION_PLANE_WHOLE
@@ -1307,35 +1320,39 @@ def run_design(zos: Any, oss: Any, design_dir: Path, settings: dict[str, Any]) -
     return len(run.failed)
 
 
-def run_pop_only(zos: Any, oss: Any, design_dir: Path, settings: dict[str, Any]) -> int:
-    """Only the Physical Optics Propagation of a design that has been run, added to its
-    ``Zemax_reference_output/pop/``. Nothing else there is touched (``run.json`` included: the
-    outcome is in ``pop/pop_run.json``, the log with any traceback in ``pop/pop_run.log``); return
-    how many steps failed."""
+ADDED_STEP_FUNCTIONS = {POP: do_pop_step, IMAGE_SIMULATION: do_image_simulation_step}
+
+
+def run_only(zos: Any, oss: Any, design_dir: Path, settings: dict[str, Any], name: str) -> int:
+    """Only one added step (``pop`` or ``image_simulation``) of a design that has been run, added
+    to its ``Zemax_reference_output/<name>/``. Nothing else there is touched (``run.json``
+    included: the outcome is in ``<name>/<name>_run.json``, the log with any traceback in
+    ``<name>/<name>_run.log``); return how many steps failed."""
     destination = design_dir / OUTPUT_FOLDER
     if not (destination / "run.json").exists():
         raise SystemExit(f"{design_dir.name} has not been run: run it first (without --only).")
-    if POP not in settings:
-        raise SystemExit(f"{design_dir.name}: zemax_analyses.json has no 'pop' settings.")
+    if name not in settings:
+        raise SystemExit(f"{design_dir.name}: zemax_analyses.json has no {name!r} settings.")
     with tempfile.TemporaryDirectory(ignore_cleanup_errors=True) as temporary:
         output = Path(temporary)
-        (output / "pop").mkdir()
-        handler = logging.FileHandler(output / "pop" / "pop_run.log", mode="w", encoding="utf-8")
+        (output / name).mkdir()
+        log_path = output / name / f"{name}_run.log"
+        handler = logging.FileHandler(log_path, mode="w", encoding="utf-8")
         handler.setFormatter(logging.Formatter("%(asctime)s %(message)s"))
         LOG.addHandler(handler)
         run = Run(zos, oss, output, settings)
         try:
-            LOG.info("%s, pop only, with %s", design_dir.name, software_versions(zos))
+            LOG.info("%s, %s only, with %s", design_dir.name, name, software_versions(zos))
             with opened_lens_file(zos, oss, design_dir, settings) as (source, _archive):
-                run.attempt("pop", lambda: do_pop_step(run, source))
+                run.attempt(name, lambda: ADDED_STEP_FUNCTIONS[name](run, source))
         except Exception:  # noqa: BLE001  (opening the file: the other designs still run)
-            LOG.error("FAILED pop: could not open %s", design_dir.name)
+            LOG.error("FAILED %s: could not open %s", name, design_dir.name)
             LOG.debug("%s", traceback.format_exc())
-            run.failed.append("pop: open the design")
+            run.failed.append(f"{name}: open the design")
         finally:
             LOG.removeHandler(handler)
             handler.close()
-        for path in sorted(p for p in (output / "pop").rglob("*") if p.is_file()):
+        for path in sorted(p for p in (output / name).rglob("*") if p.is_file()):
             target = destination / path.relative_to(output)
             target.parent.mkdir(parents=True, exist_ok=True)
             shutil.copyfile(path, target)
@@ -1390,9 +1407,10 @@ def main() -> int:
     )
     parser.add_argument(
         "--only",
-        choices=["pop"],
+        choices=[POP, IMAGE_SIMULATION],
         help="only this analysis, added to a design already run (pop: Physical Optics "
-        "Propagation, where its zemax_analyses.json asks for it); the run is not replaced",
+        "Propagation; image_simulation: Zemax's images of a chessboard; each where its "
+        "zemax_analyses.json asks for it); the run is not replaced",
     )
     options = parser.parse_args()
     logging.basicConfig(level=logging.WARNING, format="%(message)s", stream=sys.stdout)
@@ -1441,8 +1459,8 @@ def main() -> int:
     for design_dir, settings in plans:
         try:
             failures += (
-                run_pop_only(zos, oss, design_dir, settings)
-                if options.only == "pop"
+                run_only(zos, oss, design_dir, settings, options.only)
+                if options.only
                 else run_design(zos, oss, design_dir, settings)
             )
             designs_run += 1

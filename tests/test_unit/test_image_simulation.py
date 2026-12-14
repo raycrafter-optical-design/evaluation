@@ -1,0 +1,164 @@
+"""Tests of the chessboard step for Zemax and of its figure (evaluation #176)."""
+
+from __future__ import annotations
+
+import json
+import math
+from pathlib import Path
+from types import SimpleNamespace
+
+import matplotlib
+import numpy as np
+import pytest
+
+matplotlib.use("Agg")
+
+from evaluation_tools.from_zemax.zemax_image_simulation import (  # noqa: E402
+    ANALYSES,
+    analysis_values,
+    chessboard_rows,
+    ima_text,
+    image_simulation_plan,
+    nearest_field_number,
+    picture_width,
+    write_bmp,
+)
+from evaluation_tools.from_zemax.zemax_settings import planned_systems  # noqa: E402
+from evaluation_tools.image_simulation_figure import (  # noqa: E402
+    RECORD,
+    frame,
+    image_simulation_figure,
+    zemax_images,
+)
+
+
+def test_picture_width_puts_the_corners_at_the_farthest_field() -> None:
+    # As RayCrafter's default_picture_width: tan(half-width) = tan(farthest) / sqrt 2.
+    width = picture_width("Angle", 10.0)
+    half = math.radians(width / 2)
+    assert math.hypot(math.tan(half), math.tan(half)) == pytest.approx(math.tan(math.radians(10)))
+    assert picture_width("ObjectHeight", 2.0) == pytest.approx(2 * math.sqrt(2))
+    with pytest.raises(ValueError):
+        picture_width("Angle", 0.0)
+
+
+def test_chessboard_is_raycrafters() -> None:
+    from raycrafter.core.image_simulation import chessboard
+
+    ours = np.array(chessboard_rows(8, 64))
+    np.testing.assert_array_equal(ours, chessboard(8, 64)[:, :, 0] == 1)
+
+
+def test_ima_has_its_size_then_one_line_a_row() -> None:
+    lines = ima_text(squares=2, pixels=4).splitlines()
+    assert lines == ["4", "9900", "9900", "0099", "0099"]
+
+
+def test_bmp_is_written(tmp_path: Path) -> None:
+    from PIL import Image
+
+    write_bmp(tmp_path / "board.bmp", squares=2, pixels=4)
+    with Image.open(tmp_path / "board.bmp") as image:
+        assert image.size == (4, 4) and image.mode == "RGB"
+        assert image.getpixel((0, 0)) == (255, 255, 255)
+
+
+def test_plan_defaults_and_refusals() -> None:
+    plan = image_simulation_plan({"image_simulation": {"reason": "x"}})
+    assert plan["analyses"] == list(ANALYSES)
+    with pytest.raises(SystemExit):
+        image_simulation_plan({"image_simulation": {"analyses": ["image_simulation_huygens"]}})
+
+
+def test_settings_given_to_zemax() -> None:
+    plan = image_simulation_plan(
+        {"image_simulation": {"settings": {"image_simulation_diffraction": {"PSFXPoints": 9}}}}
+    )
+    run = SimpleNamespace(wavelength=1)
+    name, values = analysis_values("image_simulation_diffraction", plan, run, 4.0, 1, 2.0)
+    assert name == "ImageSimulation"
+    assert values["Aberrations"] == "Diffraction" and values["FieldHeight"] == 4.0
+    assert values["PSFXPoints"] == 9
+    name, values = analysis_values("geometric_image_analysis", plan, run, 4.0, 1, 2.0)
+    assert name == "GeometricImageAnalysis"
+    assert values["ImageSize"] == pytest.approx(4.4)
+
+
+def test_nearest_field() -> None:
+    system = {"fields": [{"x": 0, "y": 5}, {"x": 0, "y": 0}, {"x": 0, "y": 10}]}
+    assert nearest_field_number(system) == 2
+
+
+def test_it_is_an_added_step_like_pop() -> None:
+    settings = {"own_fields": {}, "image_simulation": {}}
+    assert planned_systems(settings) == ["own_fields", "image_simulation"]
+
+
+def write_zemax_output(folder: Path) -> None:
+    """A made-up run: a 4 x 4 board from Geometric Image Analysis and one Image Simulation."""
+    folder.mkdir(parents=True)
+    (folder / RECORD).write_text(
+        json.dumps({"field_units": "deg", "picture_width": 4.0}), encoding="utf-8"
+    )
+    board = np.array(chessboard_rows(2, 4), dtype=float)
+    lines = ["# min_x: -0.75", "# min_y: -0.75", "# dx: 0.5", "# dy: 0.5"]
+    lines += [",".join(f"{value:g}" for value in row) for row in board]
+    (folder / "geometric_image_analysis_grid.csv").write_text("\n".join(lines) + "\n")
+    np.savez(
+        folder / "image_simulation_geometric_rgb.npz",
+        red=board * 255,
+        green=board * 255,
+        blue=board * 255,
+        min_x=-0.75,
+        min_y=-0.75,
+        dx=0.5,
+        dy=0.5,
+    )
+
+
+def test_zemax_images_are_read_in_mm(tmp_path: Path) -> None:
+    write_zemax_output(tmp_path / "image_simulation")
+    record, images = zemax_images(tmp_path / "image_simulation")
+    assert record["picture_width"] == 4.0
+    assert set(images) == {"geometric_image_analysis", "image_simulation_geometric"}
+    assert images["geometric_image_analysis"][1] == pytest.approx((-1, 1, -1, 1))
+    assert frame((2, 4), {"min_x": 0, "min_y": 0, "dx": 1, "dy": 2}) == (-0.5, 3.5, -1, 3)
+
+
+def fake_bench(reason: str = "") -> SimpleNamespace:
+    """A stand-in for ``Bench`` with what the figure asks of it."""
+    asked = {}
+
+    def image_simulation(**options):
+        asked.update(options)
+        return SimpleNamespace(
+            unavailable_reason=reason,
+            image=np.ones((8, 8, 3)),
+            half_width_mm=1.0,
+            half_height_mm=1.0,
+        )
+
+    return SimpleNamespace(
+        _state=lambda index: SimpleNamespace(has_finite_object=False),
+        fields=[SimpleNamespace(wavelength_nm=555.0)],
+        image_simulation=image_simulation,
+        asked=asked,
+    )
+
+
+def test_the_figure_gives_raycrafter_zemaxs_width(tmp_path: Path) -> None:
+    folder = tmp_path / "image_simulation"
+    assert image_simulation_figure(fake_bench(), folder) is None  # no Zemax run yet
+    write_zemax_output(folder)
+    bench = fake_bench()
+    figure = image_simulation_figure(bench, folder)
+    assert len(figure.axes) == 3
+    assert bench.asked["width"] == 4.0 and bench.asked["wavelengths_nm"] == (555.0,)
+
+
+def test_the_figure_says_why_raycrafter_has_no_image(tmp_path: Path) -> None:
+    folder = tmp_path / "image_simulation"
+    write_zemax_output(folder)
+    figure = image_simulation_figure(fake_bench("A fold mirror cuts part of the light"), folder)
+    texts = [text.get_text() for text in figure.axes[0].texts]
+    assert any("fold mirror" in text for text in texts)
