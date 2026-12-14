@@ -10,9 +10,12 @@ Each panel is drawn in mm on the image plane, and scaled to its own brightest (t
 percentile), as the programs measure light in different units. Where RayCrafter cannot make the
 image (a fold mirror that cuts the light), its panel says why, and Zemax's are still shown.
 
-Until the first Zemax run (written without OpticStudio at hand) it is not known which way up
-Zemax gives its grids: they are drawn with their first row at the bottom, as ``write_grid``
-documents, and RayCrafter's with its first row at the top.
+Zemax's first row is at ``min_y``. On the first run (asphere_AL7560, OpticStudio 24.1.3,
+2026-12-14) Geometric Image Analysis gave ``min_y`` = +0.806 mm with ``dy`` positive: its first row
+is at the top and its rows run down. So a grid whose ``min_y`` is above the axis is taken as running
+down, and one below it as running up (turned over here); every image is drawn with its first row at
+the top, as RayCrafter's is. A chessboard looks the same turned half a turn, so this cannot be
+checked on it; the grid distortion figure checks the image's orientation.
 """
 
 from __future__ import annotations
@@ -48,29 +51,39 @@ def zemax_images(folder: Path) -> tuple[dict[str, Any], dict[str, tuple[np.ndarr
     """
     record = json.loads((folder / RECORD).read_text(encoding="utf-8"))
     images: dict[str, tuple[np.ndarray, tuple]] = {}
-    path = folder / "geometric_image_analysis_grid.csv"
-    if path.exists():
-        values = zemax.grid(path)
-        header = {
-            key: float(zemax.grid_header(path, key)) for key in ("min_x", "min_y", "dx", "dy")
-        }
-        images["geometric_image_analysis"] = (values, frame(values.shape, header))
-    for name in ("image_simulation_geometric", "image_simulation_diffraction"):
-        path = folder / f"{name}_rgb.npz"
-        if path.exists():
-            with np.load(path) as saved:
-                grey = (saved["red"] + saved["green"] + saved["blue"]) / 3
+    for name in TITLES:
+        rgb, grid = folder / f"{name}_rgb.npz", folder / f"{name}_grid.csv"
+        if rgb.exists():
+            with np.load(rgb) as saved:
+                values = (saved["red"] + saved["green"] + saved["blue"]) / 3
                 header = {key: float(saved[key]) for key in ("min_x", "min_y", "dx", "dy")}
-            images[name] = (grey, frame(grey.shape, header))
+        elif grid.exists():
+            values = zemax.grid(grid)
+            header = {
+                key: float(zemax.grid_header(grid, key)) for key in ("min_x", "min_y", "dx", "dy")
+            }
+        else:
+            continue
+        images[name] = top_row_first(values, header)
     return record, images
 
 
-def frame(shape: tuple[int, ...], header: dict[str, float]) -> tuple[float, float, float, float]:
-    """The edges of a grid of pixels whose first centre is at (min_x, min_y)."""
-    rows, columns = shape
-    left = header["min_x"] - header["dx"] / 2
-    bottom = header["min_y"] - header["dy"] / 2
-    return (left, left + columns * header["dx"], bottom, bottom + rows * header["dy"])
+def top_row_first(
+    values: np.ndarray, header: dict[str, float]
+) -> tuple[np.ndarray, tuple[float, float, float, float]]:
+    """A Zemax grid with its first row at the top, and its edges (left, right, bottom, top).
+
+    The first row's centre is at ``min_y``: above the axis, the rows run down; below it, up.
+    """
+    rows, columns = values.shape
+    dx, dy = abs(header["dx"]), abs(header["dy"])
+    if header["min_y"] <= 0:  # the first row at the bottom: turn the grid over
+        values = values[::-1]
+        top = header["min_y"] + (rows - 1) * dy
+    else:
+        top = header["min_y"]
+    left = header["min_x"] - dx / 2
+    return values, (left, left + columns * dx, top + dy / 2 - rows * dy, top + dy / 2)
 
 
 def scaled(values: np.ndarray) -> np.ndarray:
@@ -142,7 +155,7 @@ def image_simulation_figure(bench: Any, folder: Path, field_index: int = 0) -> A
         axes[0].set_ylabel("y (mm)")
     axes[0].set_title("RayCrafter", fontsize=9)
     for axis, (name, (values, extent)) in zip(axes[1:], images.items(), strict=True):
-        axis.imshow(scaled(values), cmap="gray", origin="lower", extent=extent, vmin=0, vmax=1)
+        axis.imshow(scaled(values), cmap="gray", origin="upper", extent=extent, vmin=0, vmax=1)
         axis.set_title(TITLES[name], fontsize=9)
         axis.set_xlabel("x (mm)")
     unit = "deg" if record.get("field_units") == "deg" else "mm"

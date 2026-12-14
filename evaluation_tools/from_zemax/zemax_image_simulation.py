@@ -32,12 +32,13 @@ Analysis's detector pixels across, default 256), ``"rays_x1000"`` (its rays in t
 settings. Like ``pop``, adding it does not make the design pending: run it on a design already
 run with ``make_zemax_reference.py --only image_simulation <design>``.
 
-Files, in ``Zemax_reference_output/image_simulation/``: for each analysis ``<name>.txt`` (Zemax's
-text), ``<name>_grid.csv`` (Geometric Image Analysis: the detector's counts) or
-``<name>_rgb.npz`` (Image Simulation: arrays ``red``, ``green``, ``blue`` of shape (ny, nx), the
-first row at the bottom as Zemax gives them, with ``min_x``, ``min_y``, ``dx``, ``dy`` in lens
-units), and Image Simulation's own output bitmap ``<name>.bmp`` where Zemax writes it. The
-pictures given to Zemax are kept beside them (``chessboard.ima``, ``chessboard.bmp``).
+Files, in ``Zemax_reference_output/image_simulation/``: Geometric Image Analysis's text
+(``geometric_image_analysis.txt``) and detector (``_grid.csv``, W/mm^2); for Image Simulation, which
+writes no text, ``<name>_rgb.npz`` (arrays ``red``, ``green``, ``blue`` of shape (ny, nx), in Zemax's
+row order, with ``min_x``, ``min_y``, ``dx``, ``dy`` in lens units) or, if Zemax gives a plain grid
+instead, ``<name>_grid.csv``, and its own output bitmap ``<name>.bmp`` where Zemax writes it. The
+first row of a grid is at ``min_y`` (``image_simulation_figure.top_row_first``). The pictures given
+to Zemax are kept beside them (``chessboard.ima``, ``chessboard.bmp``).
 
 Sources, as this could not be tried against OpticStudio when it was written: ZOSPy 2.2.0's stubs
 (``zospy/api/stubs/_ZOSAPI/Analysis/Settings/ExtendedScene``: the settings' names and the
@@ -263,14 +264,24 @@ def run_one(
         analysis.ApplyAndWaitForCompletion()
         results = analysis.GetResults()
         entry["messages"] = [results.GetMessageAt(i).Text for i in range(results.NumberOfMessages)]
-        write_text(run, relative, results)
-        if zemax_name == "ImageSimulation":
-            write_rgb(run, relative, results)
-            written = images / values["OutputFile"]
-            if written.exists():
-                run.path(f"{relative}.bmp").write_bytes(written.read_bytes())
-        else:
+        if zemax_name != "ImageSimulation":
+            write_text(run, relative, results)
             write_grid(run, relative, results)
+            return
+        # Image Simulation writes no text (OpticStudio 24.1.3: GetTextFile returns False). Its
+        # output bitmap is kept first, so it is there whatever the grids hold.
+        written = images / values["OutputFile"]
+        entry["output_bitmap_written"] = written.exists()
+        if written.exists():
+            run.path(f"{relative}.bmp").write_bytes(written.read_bytes())
+        entry["data_grids"] = results.NumberOfDataGrids
+        entry["data_grids_rgb"] = results.NumberOfDataGridsRgb
+        if results.NumberOfDataGridsRgb:
+            write_rgb(run, relative, results)
+        elif results.NumberOfDataGrids:  # a grey image as a plain grid
+            write_grid(run, relative, results)
+        else:
+            raise RuntimeError(f"{relative}: Zemax gave no data grid (see the .bmp if written)")
     finally:
         analysis.Close()
 

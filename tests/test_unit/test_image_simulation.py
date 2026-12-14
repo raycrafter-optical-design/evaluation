@@ -26,8 +26,8 @@ from evaluation_tools.from_zemax.zemax_image_simulation import (  # noqa: E402
 from evaluation_tools.from_zemax.zemax_settings import planned_systems  # noqa: E402
 from evaluation_tools.image_simulation_figure import (  # noqa: E402
     RECORD,
-    frame,
     image_simulation_figure,
+    top_row_first,
     zemax_images,
 )
 
@@ -102,7 +102,7 @@ def write_zemax_output(folder: Path) -> None:
         json.dumps({"field_units": "deg", "picture_width": 4.0}), encoding="utf-8"
     )
     board = np.array(chessboard_rows(2, 4), dtype=float)
-    lines = ["# min_x: -0.75", "# min_y: -0.75", "# dx: 0.5", "# dy: 0.5"]
+    lines = ["# min_x: -0.75", "# min_y: 0.75", "# dx: 0.5", "# dy: 0.5"]
     lines += [",".join(f"{value:g}" for value in row) for row in board]
     (folder / "geometric_image_analysis_grid.csv").write_text("\n".join(lines) + "\n")
     np.savez(
@@ -123,7 +123,13 @@ def test_zemax_images_are_read_in_mm(tmp_path: Path) -> None:
     assert record["picture_width"] == 4.0
     assert set(images) == {"geometric_image_analysis", "image_simulation_geometric"}
     assert images["geometric_image_analysis"][1] == pytest.approx((-1, 1, -1, 1))
-    assert frame((2, 4), {"min_x": 0, "min_y": 0, "dx": 1, "dy": 2}) == (-0.5, 3.5, -1, 3)
+    # Zemax's first row at the top (min_y above the axis, as its Geometric Image Analysis
+    # gives it), and at the bottom (turned over).
+    values = np.array([[1.0], [2.0]])
+    shown, extent = top_row_first(values, {"min_x": 0, "min_y": 0.5, "dx": 1, "dy": 1})
+    assert shown[:, 0].tolist() == [1, 2] and extent == (-0.5, 0.5, -1, 1)
+    shown, extent = top_row_first(values, {"min_x": 0, "min_y": -0.5, "dx": 1, "dy": 1})
+    assert shown[:, 0].tolist() == [2, 1] and extent == (-0.5, 0.5, -1, 1)
 
 
 def fake_bench(reason: str = "") -> SimpleNamespace:
