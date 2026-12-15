@@ -1,1 +1,1 @@
-"""Analysis and page-building code for the evaluation repository (see ``README.md``)."""
+"""Analysis and page-building code for the evaluation repository (see ``DEVELOPING.md``)."""
