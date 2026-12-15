@@ -45,6 +45,7 @@ def zmx_surfaces(zmx_text: str) -> list[dict[str, Any]]:
             surfaces[-1]["thickness_mm"] = math.inf if words[1] == "INFINITY" else float(words[1])
         elif surfaces and words[0] == "GLAS":
             surfaces[-1]["in_glass"] = True
+            surfaces[-1]["is_mirror"] = words[1:2] == ["MIRROR"]
         elif surfaces and words[0] == "STOP":
             surfaces[-1]["is_stop"] = True
     return surfaces
@@ -60,10 +61,13 @@ def surface_z_mm(project: dict, zmx_text: str) -> list[float]:
     Raises
     ------
     ValueError
-        If the file is not along a straight path (a fold mirror or any coordinate break).
+        If the file is not along a straight path (a fold or curved mirror, or any coordinate
+        break).
     """
     surfaces = zmx_surfaces(zmx_text)
-    if any(each["type"] != "STANDARD" for each in surfaces):
+    # A curved mirror is a STANDARD surface with no coordinate break, but the thicknesses after
+    # it run backwards, so it is refused as a folded design is (raycrafter #373).
+    if any(each["type"] != "STANDARD" or each.get("is_mirror") for each in surfaces):
         raise ValueError("a folded design: z along the unfolded axis is not the sum of the gaps")
     first = folds.first_element(project)
     start = float(first["front_z_mm"])

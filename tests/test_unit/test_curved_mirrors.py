@@ -174,3 +174,14 @@ def test_a_flat_fold_is_still_no_surface_and_a_curved_mirror_is_one():
     assert folds.project_mirrors(project) == [flat, curved]
     assert folds.first_element({"elements": [flat]}) is None
     assert math.isclose(compare_zemax.element_faces(curved)[0]["radius_mm"], -100.0)
+
+
+def test_the_evaluation_plane_placement_refuses_a_curved_mirror_design():
+    """Its thicknesses run backwards after the mirror, so z is not their sum (review of #373)."""
+    from evaluation_tools.from_raycrafter import evaluation_plane_placement
+
+    name = "curved_mirror_parabola_f5"
+    project = load_json(design_file(name, ".raycrafter"))
+    zmx_text = design_file(name, ".zmx").read_text()
+    with pytest.raises(ValueError, match="folded"):
+        evaluation_plane_placement.surface_z_mm(project, zmx_text)
