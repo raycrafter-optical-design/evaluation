@@ -119,8 +119,8 @@
    "importance": "high"
   },
   "25": {
-   "status": "unfiled",
-   "note": "Draft ready; search upstream first.",
+   "status": "filed",
+   "note": "Our report #1370 (2026-12-15); our PR with Schott's catalogue formula is prepared.",
    "found": "2026-12-02",
    "complexity": "low",
    "importance": "medium"
