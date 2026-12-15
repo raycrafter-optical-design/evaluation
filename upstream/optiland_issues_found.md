@@ -869,7 +869,7 @@ Also: the *Seidel coefficients, sizes* row fails because of the r^4 term (entry 
 
 **Tracked in:** [#51](https://github.com/raycrafter-optical-design/evaluation/issues/51) (a comment on [optiland#1248](https://github.com/optiland/optiland/issues/1248)).
 
-**Upstream:** not posted. Same on main.
+**Upstream:** part of [optiland#1248](https://github.com/optiland/optiland/issues/1248) (ours), acknowledged and taken by the maintainer (2026-11-26). Our comment on the medium case is drafted, not yet posted there. Same on main.
 
 **Symptom:** `ThinLensInteractionModel` bends rays with the indices either side but adds `f - sqrt(h^2 + f^2)`, the path for air, so an f = 100 mm ideal lens with water behind it gives 0.31 waves RMS on axis and an FFT MTF of 0.003 at half the cutoff (0.39 in air).
 

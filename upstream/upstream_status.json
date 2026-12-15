@@ -240,8 +240,8 @@
    "note": "Found already fixed on main; unreleased."
   },
   "44": {
-   "status": "unfiled",
-   "note": "Draft comment on #1248 ready; not posted.",
+   "status": "accepted",
+   "note": "Part of #1248, taken by the maintainer (2026-11-26). Our note on the medium case is drafted, not yet posted there.",
    "found": "2026-12-04",
    "complexity": "low",
    "importance": "medium"
