@@ -224,7 +224,8 @@ def stopped_spot_row(fields: list[dict]) -> dict:
         relative_percent(pairs),
         tolerances.CUT_BEAM_SIZE,
         "Zemax's RMS operand counts the stopped rays too, so its rays that get through are used, "
-        "and RayCrafter's rays are launched at the same pupil points. " + "; ".join(listed),
+        "and RayCrafter's rays are launched at the same pupil points"
+        f"{DETAIL_MARK}" + "; ".join(listed),
     )
 
 
