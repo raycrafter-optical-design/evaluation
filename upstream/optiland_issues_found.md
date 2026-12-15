@@ -682,7 +682,7 @@ On main this raises `ValueError: Surface 1: glass SF5 is not in the GCAT catalog
 
 **Tracked in:** [#80](https://github.com/raycrafter-optical-design/evaluation/issues/80)
 
-**Upstream:** [optiland#1370](https://github.com/optiland/optiland/issues/1370) (ours, 2026-12-15); a PR is prepared (branch `fix/b270-dispersion-formula-1370` in our fork: Schott's 2012 catalogue formula; it also fixes the table holding 1.5203 beyond 0.656 µm, 8e-3 off at 1.06 µm). Reproduction: [`repro_material_b270_four_digit_table.py`](repro_material_b270_four_digit_table.py), run `python upstream/repro_material_b270_four_digit_table.py` (Optiland 0.6.3: -8.1e-5 at 0.5876 µm, -1.1e-4 at 0.546074 µm). RayCrafter ships Zemax's formula (raycrafter#216).
+**Upstream:** [optiland#1370](https://github.com/optiland/optiland/issues/1370) (ours, 2026-12-15) and our [PR #1372](https://github.com/optiland/optiland/pull/1372) (Schott's 2012 catalogue formula; it also fixes the table holding 1.5203 beyond 0.656 µm, 8e-3 off at 1.06 µm). Reproduction: [`repro_material_b270_four_digit_table.py`](repro_material_b270_four_digit_table.py), run `python upstream/repro_material_b270_four_digit_table.py` (Optiland 0.6.3: -8.1e-5 at 0.5876 µm, -1.1e-4 at 0.546074 µm). RayCrafter ships Zemax's formula (raycrafter#216).
 
 **Symptom:** at 0.546074 um, `Material("B270")` gives 1.525100 and Zemax (SCHOTT catalogue, OpticStudio 2024 R1.03) 1.525209. On the TWINKLE collection optics, where the aspheric condenser is B270, rays at the detector move by up to 0.011 mm and the focal length by 0.6% (2296.77 against 2310.18 mm).
 
