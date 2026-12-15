@@ -62,7 +62,9 @@ Each thing is written once, so that nothing can drift between this repository an
   5. **The human checks and sends** the PR (they may edit it in the form first), then gives you
      its number. Then add the issue and PR links to the evaluation issue (a comment, and the
      "Read this first" box), to `upstream/optiland_issues_found.md` and to the evaluation
-     website's page for the problem, so that it shows as filed.
+     website's page for the problem, so that it shows as filed, and give the evaluation issue the
+     `Issue/PR filed` label (it marks every problem with an upstream issue or PR, ours or another
+     user's, so they can be found on GitHub).
   **If an upstream search or fetch is blocked** (a denied `gh` or `git` command, or the
   permission classifier), do not work round it and do not guess that nothing exists. Say which
   command was denied, quote the denial text, and ask the human to approve the command or run the
