@@ -5,6 +5,12 @@ changes nothing but where that path goes in space. Zemax's file holds coordinate
 mirror surfaces, and after an odd number of mirrors its z points against the light, so that
 thicknesses, radii, focus shifts and ray slopes there have the other sign. This module takes
 Zemax's surfaces back to a straight path, and compares the mirrors themselves.
+
+A curved mirror (raycrafter #373, #380) is a ``fold_mirror`` element too, with ``radius_mm``
+(positive for a concave mirror) and ``conic``. Unlike a flat fold it is an optical surface:
+Zemax holds it as one standard surface with the glass ``MIRROR`` (radius ``-radius_mm`` as the
+light along +z meets it, no coordinate breaks), and so it is compared in the prescription as
+well as among the mirrors.
 """
 
 from __future__ import annotations
@@ -28,13 +34,24 @@ MISSING_LAYOUTS = "no Zemax_layouts/layouts.json"
 
 
 def project_mirrors(project: dict) -> list[dict]:
-    """The fold mirrors of a project file, in the order of the light."""
+    """The mirrors of a project file, flat and curved, in the order of the light."""
     return [element for element in project["elements"] if element["type"] == MIRROR_TYPE]
 
 
-def without_mirrors(project: dict) -> dict:
-    """The project with its mirrors taken out: the straight system."""
-    elements = [element for element in project["elements"] if element["type"] != MIRROR_TYPE]
+def is_curved_mirror(element: dict) -> bool:
+    """Whether an element is a curved mirror: a ``fold_mirror`` with a radius."""
+    return element.get("type") == MIRROR_TYPE and element.get("radius_mm") is not None
+
+
+def is_flat_mirror(element: dict) -> bool:
+    """Whether an element is a flat fold mirror, which changes no distance along the path."""
+    return element.get("type") == MIRROR_TYPE and element.get("radius_mm") is None
+
+
+def without_flat_mirrors(project: dict) -> dict:
+    """The project with its flat mirrors taken out: the straight system. Curved mirrors stay,
+    as they are surfaces of it."""
+    elements = [element for element in project["elements"] if not is_flat_mirror(element)]
     return {**project, "elements": elements}
 
 
@@ -49,28 +66,32 @@ def is_open_aperture(element: dict) -> bool:
     return element.get("type") == "aperture" and element.get("diameter_mm") is None
 
 
-def first_element(project: dict) -> dict:
-    """The project's first element that is neither a mirror nor an open aperture (one with no
-    diameter, which the export leaves out of the file)."""
+def first_element(project: dict) -> dict | None:
+    """The project's first element that is a surface of the file: neither a flat mirror nor an
+    open aperture (one with no diameter, which the export leaves out of the file). A curved
+    mirror is one. None if there is no such element."""
     return next(
-        element
-        for element in project["elements"]
-        if element["type"] != MIRROR_TYPE and not is_open_aperture(element)
+        (
+            element
+            for element in project["elements"]
+            if not is_flat_mirror(element) and not is_open_aperture(element)
+        ),
+        None,
     )
 
 
 def is_source_stop(surface: dict, project: dict) -> bool:
     """Whether Zemax's first surface only marks where the beam starts: a flat stop in air as far
     in front of the first element as the project's source is."""
-    if "source_z_mm" not in project:
-        return False
     first = first_element(project)
+    if "source_z_mm" not in project or first is None:
+        return False
     gap_mm = first["front_z_mm"] - project["source_z_mm"]
     return (
         surface["is_stop"]
         and surface["radius_mm"] is None
         and not surface["material"]
-        and first["type"] in ("lens", "paraxial")
+        and (first["type"] in ("lens", "paraxial") or is_curved_mirror(first))
         and abs(surface["thickness_mm"] - gap_mm) < 1e-6
     )
 
@@ -83,24 +104,26 @@ def straight_path(system: dict, project: dict) -> tuple[list[dict], list[dict], 
     system : dict
         A ``system.json``.
     project : dict
-        The ``.raycrafter`` project. If its first element is a mirror, the file has a flat dummy
-        surface in front of it; a stop at the source is a surface of its own too. Neither is
-        an element of the design.
+        The ``.raycrafter`` project. If its first element is a flat mirror, the file has a flat
+        dummy surface in front of it; a stop at the source is a surface of its own too. Neither
+        is an element of the design.
 
     Returns
     -------
     surfaces : list of dict
-        Neither object, image, coordinate breaks, mirrors nor dummy; radii and thicknesses with
-        the sign they have along the light, and ``z_mm``, the distance along the path.
+        Neither object, image, coordinate breaks, flat mirrors nor dummy; radii and thicknesses
+        with the sign they have along the light, and ``z_mm``, the distance along the path. A
+        curved mirror is among them (``material`` ``MIRROR``), with its radius as the light
+        meets it, as RayCrafter's straight system has it (``-radius_mm``).
     mirrors : list of dict
-        Each mirror's ``surface`` number and ``z_mm``.
+        Each mirror's ``surface`` number and ``z_mm``, flat and curved.
     image_radius_mm : float or None
         The image surface's radius along the light; None if flat.
     """
     surfaces: list[dict] = []
     mirrors: list[dict] = []
     sign, z = 1, 0.0
-    dummy = project["elements"][0]["type"] == MIRROR_TYPE
+    dummy = bool(project["elements"]) and is_flat_mirror(project["elements"][0])
     between = system["surfaces"][1:-1]
     if is_source_stop(between[0], project):
         z, between = between[0]["thickness_mm"], between[1:]
@@ -111,7 +134,13 @@ def straight_path(system: dict, project: dict) -> tuple[list[dict], list[dict], 
         in_front_of_box = number + 1 < len(between) and between[number + 1]["type"] == BLACK_BOX
         raw = surface["thickness_mm"]
         thickness = 0.0 if raw is None else raw if in_front_of_box else abs(raw)
-        if surface["material"] == "MIRROR":
+        if surface["material"] == "MIRROR" and surface["radius_mm"] is not None:
+            # A curved mirror: a surface met with the sign in front of it; the light goes back.
+            mirrors.append({"surface": surface["surface"], "z_mm": z})
+            radius = sign * surface["radius_mm"]
+            surfaces.append({**surface, "radius_mm": radius, "thickness_mm": thickness, "z_mm": z})
+            sign, dummy = -sign, False
+        elif surface["material"] == "MIRROR":
             mirrors.append({"surface": surface["surface"], "z_mm": z})
             if surfaces:  # the exporter may put the gap to the next surface on the mirror
                 surfaces[-1]["thickness_mm"] += thickness
@@ -152,7 +181,7 @@ def compare_mirrors(
 ) -> dict[str, Any]:
     """Where the mirrors are along the path, and the outline Zemax holds for each.
 
-    Distances are from the first lens surface. ``layouts`` is ``Zemax_layouts/layouts.json``
+    Distances are from the first surface (a lens, or a curved mirror). ``layouts`` is ``Zemax_layouts/layouts.json``
     (use ``zemax_layouts``, which returns None for a missing or stale file), which holds the half
     widths of each aperture. What cannot be compared is recorded, never dropped, so that the page
     shows it:
@@ -169,9 +198,11 @@ def compare_mirrors(
     surfaces, theirs, _ = straight_path(system, project)
     if len(ours) != len(theirs):
         raise ValueError(f"{len(ours)} mirrors in the project and {len(theirs)} in Zemax")
-    first_lens = first_element(project)
+    first = first_element(project)
+    if first is None or not surfaces:
+        raise ValueError("no surface but flat mirrors: nothing to measure their places from")
     positions = [
-        abs((mine["front_z_mm"] - first_lens["front_z_mm"]) - (their["z_mm"] - surfaces[0]["z_mm"]))
+        abs((mine["front_z_mm"] - first["front_z_mm"]) - (their["z_mm"] - surfaces[0]["z_mm"]))
         for mine, their in zip(ours, theirs)
     ]
     result: dict[str, Any] = {"count": len(ours), "position_worst_difference_mm": max(positions)}

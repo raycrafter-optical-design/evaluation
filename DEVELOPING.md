@@ -119,6 +119,7 @@ evaluation_tools/
     cut_beam.py              the same for a stopped-down beam, whose rays cannot be paired, and
                              RayCrafter's autofocus or Collimate run again
     folds.py                 what fold mirrors change: Zemax's surfaces along a straight path
+                             (a curved mirror stays a surface of it)
     blocked_rays.py          pairing the rays where apertures stop some of them
     image_rays.py            RayCrafter's rays against Zemax's one by one (`pair_ray_differences`) and its RMS spot against
                              focus at Zemax's offsets (`through_focus_against_curve`): shared with from_zemax/ and blackbox/

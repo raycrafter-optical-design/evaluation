@@ -150,8 +150,19 @@ def element_faces(element: dict) -> list[dict[str, Any]]:
     """The faces of an element that the project does not list surface by surface.
 
     A window is a flat plate: its front, its ``thickness_mm`` of ``material``, and its back.
-    Anything else (an aperture, an ideal lens) is one surface.
+    A curved mirror is its face as the light meets it: radius ``-radius_mm`` (Zemax's and
+    Optiland's sign for light along +z; the project's ``radius_mm`` is positive when concave)
+    and its conic. Anything else (an aperture, an ideal lens) is one flat surface.
     """
+    if folds.is_curved_mirror(element):
+        return [
+            {
+                "radius_mm": -element["radius_mm"],
+                "thickness_after_mm": 0.0,
+                "material_after": "air",
+                "conic": element.get("conic", 0.0),
+            }
+        ]
     if element["type"] == "window":
         return [
             {
@@ -209,7 +220,8 @@ def project_surfaces(project: dict) -> list[dict[str, Any]]:
     A flipped lens is turned round; gaps are between an element's back and the next one's front,
     in the element's ``medium_after``. An open aperture (no diameter, such as a mark of where the
     back aperture is) is no surface in the export, so it is left out and its gap joins the one
-    in front of it.
+    in front of it. A curved mirror is one surface with the material ``MIRROR``, as Zemax holds
+    it; a flat mirror is no surface here (take it out first, ``folds.without_flat_mirrors``).
     """
     rows: list[dict[str, Any]] = []
     elements = [element for element in project["elements"] if not folds.is_open_aperture(element)]
@@ -233,14 +245,22 @@ def project_surfaces(project: dict) -> list[dict[str, Any]]:
             diameter / 2 if each.get("semi_aperture_mm") is None else each["semi_aperture_mm"]
             for each in own
         ]
+        if folds.is_curved_mirror(element) and element.get("shape") != "round":
+            # Zemax's semi-diameter of a rectangle or ellipse is no measure of it; its outline
+            # is compared among the mirrors (``folds.compare_mirrors``).
+            semi_diameters = [None]
         if element.get("flipped"):
             radii = [None if radius is None else -radius for radius in reversed(radii)]
             conics, thicknesses, materials = conics[::-1], thicknesses[::-1], materials[::-1]
             semi_diameters = semi_diameters[::-1]
         back = element["front_z_mm"] + sum(thicknesses)
         thicknesses.append(next_z - back)
-        # The medium behind the element (water, a model glass), air unless the design says.
-        materials.append(element.get("medium_after") or "air")
+        # The medium behind the element (water, a model glass), air unless the design says. A
+        # curved mirror's glass in Zemax is MIRROR (it is in air: the export refuses it in glass).
+        if folds.is_curved_mirror(element):
+            materials.append("MIRROR")
+        else:
+            materials.append(element.get("medium_after") or "air")
         for radius, thickness, material, conic, semi_diameter in zip(
             radii, thicknesses, materials, conics, semi_diameters
         ):
@@ -269,8 +289,12 @@ def glass_names_agree(ours: dict, theirs: dict) -> bool:
 
 
 def compare_prescription(project: dict, system: dict) -> dict:
-    """Every surface of the project beside what Zemax holds, and the worst differences."""
-    ours = project_surfaces(folds.without_mirrors(project))
+    """Every surface of the project beside what Zemax holds, and the worst differences.
+
+    Flat mirrors change no surface along the path and are compared in ``folds.compare_mirrors``;
+    a curved mirror is a surface here (radius, conic, gap, semi-diameter and glass ``MIRROR``).
+    """
+    ours = project_surfaces(folds.without_flat_mirrors(project))
     theirs, _, image_radius = folds.straight_path(system, project)
     if len(ours) != len(theirs):
         raise ValueError(f"{len(ours)} surfaces in the project and {len(theirs)} in Zemax")
@@ -310,11 +334,15 @@ def compare_prescription(project: dict, system: dict) -> dict:
         ],
         "glasses_agree": all(glass_names_agree(r["raycrafter"], r["zemax"]) for r in rows),
         "curvature_worst_difference_per_mm": max(
-            image_difference,
-            *(
-                abs(curvature(r["raycrafter"]["radius_mm"]) - curvature(r["zemax"]["radius_mm"]))
-                for r in rows
-            ),
+            [
+                image_difference,
+                *(
+                    abs(
+                        curvature(r["raycrafter"]["radius_mm"]) - curvature(r["zemax"]["radius_mm"])
+                    )
+                    for r in rows
+                ),
+            ]
         ),
         "thickness_worst_difference_mm": largest("thickness_mm"),
         "conic_worst_difference": largest("conic"),
@@ -357,7 +385,10 @@ def pair_glass_indices(
         The ``.raycrafter`` project and Zemax's ``system.json``.
     """
     positions = glass_surface_positions(project)
-    theirs = [s for s in folds.straight_path(system, project)[0] if s["material"]]
+    # A curved mirror's MIRROR is no glass.
+    theirs = [
+        s for s in folds.straight_path(system, project)[0] if s["material"] not in ("", "MIRROR")
+    ]
     if len(positions) != len(theirs) or positions and positions[-1] >= len(surface_indices):
         raise ValueError(
             f"{len(positions)} glasses in RayCrafter's system and {len(theirs)} in Zemax"

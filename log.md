@@ -676,3 +676,12 @@ layout. Verdict details already on the landing page or in `tolerances.py`, and c
 already in `CLAUDE.md`, were dropped from the README. Rob asked for it.
 **Why:** the README had grown into agent reference that a person arriving at the repo cannot use.
 **Supersedes:** in part, 2026-12-02 "No dev branch; ..." ("the layout is described in README alone").
+
+## 2026-12-15: A curved mirror is a surface of the prescription (raycrafter #373, #380)
+**Decision:** a `fold_mirror` with `radius_mm` is compared as a surface: radius as the light meets it
+(`-radius_mm`, Zemax's sign before the mirror's own flip), conic, gap, semi-diameter (round only)
+and glass `MIRROR`, and is also counted among the mirrors. Flat folds stay out of the prescription
+and are compared as before. A bench whose only surface is a curved mirror is compared too.
+**Why:** treated as a flat fold, its radius and conic were never compared and its gap went to the
+surface in front (none on a mirror-only bench, which raised). Its outline (any shape) is compared
+with the mirrors; Zemax's semi-diameter of a rectangle or ellipse is no measure of it.
