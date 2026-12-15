@@ -837,9 +837,9 @@ Also: the *Seidel coefficients, sizes* row fails because of the r^4 term (entry 
 
 ## 41. Robust ray aiming crashes (TypeError) when the aperture is `float_by_stop_size` — CONFIRMED
 
-**Tracked in:** [#66](https://github.com/raycrafter-optical-design/evaluation/issues/66) (PR ready, diffs in `upstream/patches/`).
+**Tracked in:** [#66](https://github.com/raycrafter-optical-design/evaluation/issues/66) (open until the fix is released).
 
-**Upstream:** not filed. Related, not the same: optiland#1115, #928, #940.
+**Upstream:** reported by another user as [optiland#1303](https://github.com/optiland/optiland/issues/1303) and fixed by [PR #1336](https://github.com/optiland/optiland/pull/1336), merged 2026-12-11 (not in 0.6.3). Our repro passes on `main` 64160da6. Our own patch is not needed. Related, not the same: optiland#1115, #928, #940.
 
 **Symptom:** `FloatByStopStrategy.calculate_stop_radius` takes the radius from an aperture object or `surface.semi_aperture`; `set_aperture("float_by_stop_size", v)` sets neither, so the first trace under `set_aiming("robust")` raises. Same on main. Blocks the real-aiming fix for US005899585 (entry 38).
 

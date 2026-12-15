@@ -168,7 +168,7 @@
   <ul class="issue-list">
     <li><b>16. A floating stop is read at half its size.</b> The exit pupil is 8.57 against 17.14 mm and the f-number 6.78 against 3.389. Fixed on main. <span class="chip warn">Fixed on main</span> <span class="src">Upstream: not yet filed.</span></li>
     <li><b>38. Ray aiming of the file (RAIM) ignored.</b> The file uses real ray aiming. <span class="chip bad">Open</span> <span class="src">Upstream: not yet filed.</span></li>
-    <li><b>41. Robust aiming fails with a floating stop.</b> So real aiming cannot be set by hand either. <span class="chip bad">Open</span> <span class="src">Upstream: not yet filed.</span></li>
+    <li><b>41. Robust aiming fails with a floating stop.</b> So real aiming cannot be set by hand either. <span class="chip bad">Open</span> <span class="src">Upstream: <a href="https://github.com/optiland/optiland/issues/1303">#1303</a> (another user&#x27;s report), <a href="https://github.com/optiland/optiland/pull/1336">PR #1336</a> (fix, merged).</span></li>
     <li><b>39. f-number and entrance pupil are arrays for a floating stop.</b> Made this row an error before the comparison code was changed. <span class="chip warn">Evaluation fixed</span> <span class="src">Upstream: not yet filed.</span></li>
   </ul>
 </section>
@@ -248,7 +248,7 @@ uv run python -m evaluation_tools.build_summary                    # regenerates
   </details>
 </section>
 
-<footer>Generated 2026-12-14 with optiland 0.6.3 by <code>evaluation_tools/pages/generic_page.py</code>. Zemax values come from our own Zemax run in <code>Zemax_reference_output/</code>, and for the stored semi-diameters from the <code>.ZMX</code> file.</footer>
+<footer>Generated 2026-12-15 with optiland 0.6.3 by <code>evaluation_tools/pages/generic_page.py</code>. Zemax values come from our own Zemax run in <code>Zemax_reference_output/</code>, and for the stored semi-diameters from the <code>.ZMX</code> file.</footer>
 </main>
 </div>
 

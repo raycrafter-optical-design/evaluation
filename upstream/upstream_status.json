@@ -222,8 +222,8 @@
    "note": "Our report #1283; fixed by our PR #1284 on main (2026-12-08), unreleased."
   },
   "41": {
-   "status": "unfiled",
-   "note": "Draft ready.",
+   "status": "merged",
+   "note": "Reported by another user (#1303) and fixed by PR #1336 on main (2026-12-11), unreleased.",
    "found": "2026-12-04",
    "complexity": "low",
    "importance": "medium"
