@@ -1,0 +1,11 @@
+{
+ "raycrafter": "curved_mirror_parabola_f5.raycrafter",
+ "raycrafter_sha256": "b61801c3610e6dd11cb50acb126cc1bcbd7a149366ff6657f9aa6e46ba286cd4",
+ "zmx": "curved_mirror_parabola_f5.zmx",
+ "zmx_sha256": "28eba53c6684fbf51198e96d0fbd7015b45089603785c4c24ca9f03714fd9fd6",
+ "versions": {
+  "optiland": "0.6.3",
+  "raycrafter": "0.0.16.dev142+g7d3bef78e",
+  "raycrafter_commit": "7d3bef78e8652d2ec784983f11a6bf5d2bf5a566"
+ }
+}

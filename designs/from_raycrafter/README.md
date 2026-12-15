@@ -79,6 +79,12 @@ evaluation_tools.from_raycrafter.light_guide_designs` rebuilds their projects, r
 First run in Zemax on 2026-12-13: all four match (throughputs within 0.03 percentage points, and not one of
 the 262,144 rays of any set ends differently in Zemax and RayCrafter).
 
+`curved_mirror_parabola_f5` and `curved_mirror_sphere_f5` (added 2026-12-15, raycrafter #373, #380, group
+"Curved mirrors") are one concave mirror at F/5 (R = 2000 mm, 200 mm across, conic -1 or 0) that is also the
+stop, under collimated 200 mm beams at 0, 0.25 and 0.5 degrees, image at the paraxial focus. RayCrafter traces
+the mirror unfolded, as a straight path; Zemax reflects at a `MIRROR` surface with no coordinate breaks, so its
+image space points against the light, as after the one mirror of a `fold_*` design.
+
 ```
 <name>/
   <name>.raycrafter        the design, as saved by RayCrafter

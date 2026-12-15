@@ -15,6 +15,7 @@ RAYCRAFTER_GROUPS = {
     "singlets_achromats": "Singlets and achromats at infinity",
     "aspheres": "Aspheres",
     "folds": "Folds",
+    "curved_mirrors": "Curved mirrors",
     "immersion": "Immersion: media and coverslips",
     "apodization": "Apodization: Gaussian and uniform beams",
     "telescopes_afocal": "Telescopes and afocal systems",

@@ -1,0 +1,18 @@
+{
+ "name": "curved_mirror_sphere_f5",
+ "group": "curved_mirrors",
+ "title": "Concave spherical mirror, F/5",
+ "summary": "A concave spherical mirror (R = 2000 mm, 200 mm across) that is also the stop, under collimated 200 mm beams at 550 nm, 0, 0.25 and 0.5 degrees; image at the paraxial focus, f = 1000 mm.",
+ "tests": "A single on-axis curved mirror, which RayCrafter traces unfolded (as a straight path, the mirror acting like a lens), against Zemax's real reflection of its exported .zmx (a MIRROR surface with its radius and conic, no coordinate breaks, image space reversed).",
+ "raycrafter_issues": [
+  373,
+  380
+ ],
+ "raycrafter_project": "curved_mirror_sphere_f5.raycrafter",
+ "zmx": "curved_mirror_sphere_f5.zmx",
+ "wavelengths_um": [
+  0.55
+ ],
+ "lede": "Awaiting a Zemax run. A concave spherical mirror at F/5, traced unfolded by RayCrafter and by real reflection in Zemax: spherical aberration dominates at every field. The expected numbers are in zemax_analyses.md.",
+ "findings": []
+}
