@@ -1,0 +1,110 @@
+{
+ "versions": {
+  "optiland": "0.6.3"
+ },
+ "figs": {
+  "layout": "figs/layout.png",
+  "rms_spot": "figs/rms_spot.png",
+  "spots": "figs/spots.png",
+  "layout_3d_png": "figs/layout_3d.png"
+ },
+ "zmx": "MPD129-G01-Zemax-ZMX.zmx",
+ "wavelengths_um": [
+  0.55
+ ],
+ "primary_um": 0.55,
+ "fields_deg": [
+  0.0
+ ],
+ "field_unit": "deg",
+ "EPD_mm": 22.86,
+ "surfaces_zemax": 4,
+ "surfaces_optiland": 4,
+ "lens_table": [
+  {
+   "zemax": 0,
+   "comment": "",
+   "type": "STANDARD",
+   "radius_mm": null,
+   "thickness_mm": null,
+   "glass": "",
+   "diam_mm": 0.0,
+   "diam_is_automatic": true,
+   "clear_aperture_mm": null,
+   "is_stop": false,
+   "optiland_radius_mm": null,
+   "is_mirror": false
+  },
+  {
+   "zemax": 1,
+   "comment": "MPD129-G01",
+   "type": "STANDARD",
+   "radius_mm": null,
+   "thickness_mm": 76.19999999999999,
+   "glass": "",
+   "diam_mm": 12.7,
+   "diam_is_automatic": false,
+   "clear_aperture_mm": null,
+   "is_stop": false,
+   "optiland_radius_mm": null,
+   "is_mirror": false
+  },
+  {
+   "zemax": 2,
+   "comment": "",
+   "type": "STANDARD",
+   "radius_mm": -50.8,
+   "thickness_mm": -25.4,
+   "glass": "MIRROR",
+   "diam_mm": 76.19999999999999,
+   "diam_is_automatic": false,
+   "clear_aperture_mm": 12.7,
+   "is_stop": true,
+   "optiland_radius_mm": -50.8,
+   "is_mirror": true
+  },
+  {
+   "zemax": 4,
+   "comment": "",
+   "type": "STANDARD",
+   "radius_mm": null,
+   "thickness_mm": 0.0,
+   "glass": "",
+   "diam_mm": 5.807599299426943e-15,
+   "diam_is_automatic": true,
+   "clear_aperture_mm": null,
+   "is_stop": false,
+   "optiland_radius_mm": null,
+   "is_mirror": false
+  }
+ ],
+ "wavefront": {
+  "works": true,
+  "on_axis_strehl": 1.0
+ },
+ "EFL_mm": -25.4,
+ "semi_diameter_check": [],
+ "transmission_vs_field": {
+  "field_deg": [
+   0.0
+  ],
+  "fraction": [
+   1.0
+  ]
+ },
+ "spot_reference": {
+  "kind": "airy",
+  "label": "Airy radius",
+  "radius_um": 1.675824594257178,
+  "image_NA": 0.20019995001249696
+ },
+ "field_scan": [
+  {
+   "field_deg": 0.0,
+   "rms_um": 9.613998878174005e-12,
+   "chief_y_mm": -1.4210854715202004e-14,
+   "rays_reaching_image": 1801
+  }
+ ],
+ "glb": "model.glb"
+}

@@ -1,0 +1,17 @@
+{
+ "name": "thorlabs_oap_MPD129-G01",
+ "title": "Thorlabs MPD129-G01: 25.4 mm 90 degree off-axis parabolic mirror, RFL 50.8 mm",
+ "summary": "A 90 degree off-axis parabolic mirror (parent focal length 25.4 mm) as Thorlabs' own Zemax file builds it: a decentred paraboloid, an offset aperture and a fold, under a collimated 22.86 mm beam at 0 and 1 degrees.",
+ "zmx": "MPD129-G01-Zemax-ZMX.zmx",
+ "wavelengths_um": [
+  0.55
+ ],
+ "raycrafter": "refuses the file as authored; see the page",
+ "zemax_version": "OpticStudio (not yet run)",
+ "optiland_version": "0.6.3",
+ "source": "Thorlabs MPD129-G01 product page, Zemax file as downloaded (committed with Rob's agreement, 2026-12-15); see log.md",
+ "analysis": "generic",
+ "lede": "Awaiting a Zemax run (evaluation #196). Whether Optiland and RayCrafter handle an off-axis parabolic mirror as Zemax does, which lens_vault needs before it can offer these mirrors.",
+ "viewer": false,
+ "not_working": []
+}

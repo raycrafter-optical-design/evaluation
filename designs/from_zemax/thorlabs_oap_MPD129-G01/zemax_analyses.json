@@ -1,0 +1,28 @@
+{
+ "zmx": "MPD129-G01-Zemax-ZMX.zmx",
+ "own_fields": {
+  "field_type": "Angle",
+  "fields_y": [
+   0,
+   1
+  ],
+  "wavelengths_um": [
+   0.55
+  ]
+ },
+ "sampling": {
+  "ray_rings": 12,
+  "fft_pupil": "S_256x256",
+  "wavefront_map": "S_64x64",
+  "huygens_pupil": "S_128x128",
+  "huygens_image": "S_128x128",
+  "huygens_image_delta_um": 0.25,
+  "mtf_max_per_mm": 830,
+  "focus_range_mm": 0.5,
+  "skip": [
+   "field_curvature_distortion_f_tan",
+   "field_curvature_distortion_f_theta",
+   "grid_distortion"
+  ]
+ }
+}

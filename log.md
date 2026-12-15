@@ -685,3 +685,12 @@ and are compared as before. A bench whose only surface is a curved mirror is com
 **Why:** treated as a flat fold, its radius and conic were never compared and its gap went to the
 surface in front (none on a mirror-only bench, which raised). Its outline (any shape) is compared
 with the mirrors; Zemax's semi-diameter of a rectangle or ellipse is no measure of it.
+
+## 2026-12-15: Thorlabs off-axis parabola files are committed as downloaded
+**Decision:** `designs/from_zemax/thorlabs_oap_MPD129-G01` and `..._MPD269-G01` hold Thorlabs' own
+Zemax files, unchanged, as evidence for lens_vault's off-axis parabolic mirrors (lens_vault
+`log.md`, 2026-12-15). Rob chose to commit them (the log of 2026-11-30 says vendor files are not
+ours to publish; this is an exception for these two, small, freely downloadable files).
+**Why:** alternatives were our own files from the published table (rejected by Rob: the vendor's
+encoding, `SCBD` and `OBDC` are the thing under test) and a git-ignored `vendor/` folder (black
+boxes only; CI could not run them). If Thorlabs objects, delete the two files and the designs.
