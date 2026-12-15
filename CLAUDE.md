@@ -158,7 +158,7 @@ Which folder a design is in says what it is evidence for.
 
 # Layout
 
-The layout of the repository and of each design's folder is described once, in `README.md`
+The layout of the repository and of each design's folder is described once, in `DEVELOPING.md`
 ("Layout"). Read it before starting work, and keep it up to date in the same commit when you
 add, move or remove a file or module. In short: `designs/from_zemax/`,
 `designs/from_raycrafter/` and `designs/blackbox/` hold the designs, `evaluation_tools/` the code, `upstream/` the

@@ -667,3 +667,12 @@ writes the same tag, so a later rebuild gives the same pages.
 ## 2026-12-14: A chessboard imaged by both programs, three ways in Zemax (evaluation #176)
 **Decision:** an opt-in `image_simulation` step (added like `pop`, with `--only`, not making a run pending) images RayCrafter's 8 x 8 chessboard by Geometric Image Analysis (an `.IMA` board) and by Image Simulation (a `.BMP`), geometric and with diffraction, at the primary wavelength and RayCrafter's default width (corners at the farthest field). It is shown beside `Bench.image_simulation`, unscored. Asked for on the 40 designs with a grid distortion run whose output is not afocal; those where RayCrafter refuses (a fold mirror that cuts the light) show the refusal beside Zemax's images.
 **Why:** Rob asked for both a geometric and a diffraction image. Zemax's Geometric Bitmap Image Analysis has no ZOS-API settings (ZOSPy 2.2), so Geometric Image Analysis, which also traces rays from the picture, stands in for it. The grid distortion figure (same issue) needed no new run: Zemax's listing was already there. Figures only for now (Rob, 2026-12-14).
+
+## 2026-12-15: README for people; layout and commands in DEVELOPING.md
+**Decision:** `README.md` says what the repository is for, what is tested, what a verdict means and
+how to build the pages, as RayCrafter's README does. The layout, the commands of every analysis and
+running against a local RayCrafter moved to `DEVELOPING.md`, still the only description of the
+layout. Verdict details already on the landing page or in `tolerances.py`, and contributing rules
+already in `CLAUDE.md`, were dropped from the README. Rob asked for it.
+**Why:** the README had grown into agent reference that a person arriving at the repo cannot use.
+**Supersedes:** in part, 2026-12-02 "No dev branch; ..." ("the layout is described in README alone").
