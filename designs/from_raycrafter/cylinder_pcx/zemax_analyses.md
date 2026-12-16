@@ -21,7 +21,7 @@ below. RayCrafter gives no field curvature, distortion or Seidel sums for a cyli
 are "not compared", with its reason, and do not count as fails. Its PSF and Strehl are declined at
 a line focus (too aberrated). What is compared: the focal length, the chief ray, the rays one by one
 (x and y), the RMS spot (a line, 10 mm long) and its curve against focus, and the RMS wavefront
-against field (raycrafter #400: 64.0146 waves on axis, matching Zemax's to 2e-5).
+against field (raycrafter #400: 64.0146 waves on axis, matching Zemax's to 1.2e-4 waves over the field).
 
 ## Expected
 
