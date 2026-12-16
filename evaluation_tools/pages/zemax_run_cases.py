@@ -48,10 +48,15 @@ def with_notes(rows: list[dict], notes: dict[str, str]) -> list[dict]:
     unknown = set(notes) - {entry["label"] for entry in rows}
     if unknown:
         raise ValueError(f"design.json has notes for rows that do not exist: {sorted(unknown)}")
-    return [
-        entry | {"note": ". ".join(filter(None, [entry["note"], notes.get(entry["label"])]))}
-        for entry in rows
-    ]
+    return [entry | {"note": joined(entry["note"], notes.get(entry["label"]))} for entry in rows]
+
+
+def joined(note: str, design_note: str | None) -> str:
+    """A row's note and the design's own note as sentences, with no doubled full stop where the
+    row's note (a tool's message, quoted as it is) already ends in one."""
+    if not design_note:
+        return note
+    return f"{note.removesuffix('.')}. {design_note}" if note else design_note
 
 
 def grid_distortion_note(field_systems: list[dict]) -> str:

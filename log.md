@@ -573,7 +573,7 @@ Clipping by a later part tests where the surrogate puts the rays leaving the box
 
 ## 2026-12-06: Review of the Cousa scan-engine benches (#161): no Zemax-saved copy of a spliced file
 **Decision:** for a bench with a vendor's black box spliced in, the run keeps no `as_exported/saved_by_zemax.zmx` (it would be a lens file holding the vendor's surfaces, in a committed folder); `system.json` and `prescription.txt` stay, as for Cousa itself. The page says that Zemax was given the export with the box put in (not "exactly as exported") and, visibly, which beams Zemax has only as another field (`fields_merged_by_the_export`). The prescription leaves out a value Zemax does not give only on a black-box surface; elsewhere it still counts as 0 and shows.
-**Why:** vendor files are never committed or offered; the other two were said only in collapsed prose or not at all. Scoreboard unchanged.
+**Why:** vendor files are never committed or offered; the other two were said only in collapsed prose or not at all. Scoreboard unchanged. (One exception since: Thorlabs' OAP files, 2026-12-15 "Thorlabs off-axis parabola files are committed as downloaded".)
 
 ## 2026-12-06: Cousa behind a scan engine: Zemax's results; the one Fail is the vendor's 10 mm stop
 **Decision:** Zemax's runs of `cousa_with_achromat_scan_engine` (21 match, 1 partial, 1 fail) and `cousa_with_paraxial_scan_engine` (23 match) are committed with their comparisons and pages. The fail ("Rays stopped by apertures and mirrors", 5.74 %) is raycrafter #294: Zemax's vendor file has a 10 mm stop in front of the box that the Whitebox surrogate lacks (it was fitted with that stop widened), and the achromat engine's beam reaches 10.1 mm at 7.5 degrees; no tolerance or verdict was changed, and the bench is not given an aperture the user would not know to add. The generated "How Zemax was run" paragraph is shorter for a spliced box (it was 448 characters, over the page-text limit).
@@ -689,8 +689,21 @@ with the mirrors; Zemax's semi-diameter of a rectangle or ellipse is no measure 
 ## 2026-12-15: Thorlabs off-axis parabola files are committed as downloaded
 **Decision:** `designs/from_zemax/thorlabs_oap_MPD129-G01` and `..._MPD269-G01` hold Thorlabs' own
 Zemax files, unchanged, as evidence for lens_vault's off-axis parabolic mirrors (lens_vault
-`log.md`, 2026-12-15). Rob chose to commit them (the log of 2026-11-30 says vendor files are not
-ours to publish; this is an exception for these two, small, freely downloadable files).
+`log.md`, 2026-12-15). Rob chose to commit them (the entries of 2026-12-05 "Black-box lenses are a
+third kind of design" and 2026-12-06 "Review of the Cousa scan-engine benches" say vendor files are
+not ours to publish; this is an exception for these two, small, freely downloadable files).
 **Why:** alternatives were our own files from the published table (rejected by Rob: the vendor's
 encoding, `SCBD` and `OBDC` are the thing under test) and a git-ignored `vendor/` folder (black
 boxes only; CI could not run them). If Thorlabs objects, delete the two files and the designs.
+
+## 2026-12-16: Fields a file lacks are added for Zemax and Optiland; a refusal is shown before a Zemax run (#196)
+**Decision:** (1) `own_fields.add_missing_fields` (with `set_fields`) lets `set_own_fields` add the
+fields a file lacks (`AddField`, weight 1, as `make_field_sweep` does); without it the count must
+still match. `--list` says which fields Zemax is given. Optiland is given the same fields
+(`optiland_fields.py`, in `analyze_zmx` and `compare_optiland`). The Thorlabs OAPs use it: their
+files have one field, 0 deg, and 1 deg is the real test. (2) `compare_raycrafter` records RayCrafter's
+refusal of a file compared as authored (`import_refused`) with or without a Zemax run; the page shows
+it as a Fail row, first, and the landing page counts it.
+**Why:** the review of PR #197: `fields_y` alone was only a check, so 1 deg would never have been
+traced. Rejected: adding fields wherever the counts differ (Cousa_wide_field's count check is a
+guard), and a hand-written `not_working` entry for the refusal (not counted on the landing page).

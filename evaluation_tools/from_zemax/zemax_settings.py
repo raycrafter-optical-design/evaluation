@@ -544,6 +544,22 @@ def plane_beam_analyses(
     return without_skipped(analyses, sampling)
 
 
+def fields_set_text(own_fields: dict[str, Any]) -> str:
+    """The line of the plan that says which fields ``set_fields`` gives the file in Zemax
+    (``make_zemax_reference.set_own_fields``)."""
+    listed = ", ".join(f"{float(value):g}" for value in own_fields["fields_y"])
+    unit = FIELD_UNITS[own_fields["field_type"]]
+    added = (
+        "; those the file lacks are added"
+        if own_fields.get("add_missing_fields")
+        else "; the file must have as many"
+    )
+    return (
+        f"  fields set through Zemax to {listed} {unit} on every load (set_fields): the file's "
+        f"own fields are given these values in place{added}"
+    )
+
+
 def list_plan(design_dir: Path, settings: dict[str, Any]) -> None:
     """Print what would be done, without Zemax."""
     print(f"{design_dir.name}: {settings['zmx']} -> {design_dir / OUTPUT_FOLDER}")
@@ -564,6 +580,8 @@ def list_plan(design_dir: Path, settings: dict[str, Any]) -> None:
             f"  glass {plan['from']} on surfaces {plan['surfaces']} replaced by a model glass "
             f"(nd {plan['nd']}, Vd {plan['vd']}, dPgF {plan['dpgf']}), read back: {plan['reason']}"
         )
+    if settings.get("own_fields", {}).get("set_fields"):
+        print(fields_set_text(settings["own_fields"]))
     sampling = settings["sampling"]
     reason = pending_reason(design_dir)
     if reason:

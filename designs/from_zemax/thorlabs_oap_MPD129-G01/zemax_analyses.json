@@ -2,6 +2,8 @@
  "zmx": "MPD129-G01-Zemax-ZMX.zmx",
  "own_fields": {
   "field_type": "Angle",
+  "set_fields": true,
+  "add_missing_fields": true,
   "fields_y": [
    0,
    1

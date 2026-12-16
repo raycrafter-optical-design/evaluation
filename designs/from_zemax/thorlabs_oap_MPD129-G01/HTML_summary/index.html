@@ -15,6 +15,7 @@
   <p><a href="../../../../index.html">All designs</a></p>
   <ol>
     <li><a href="#layout">System layout</a></li>
+    <li><a href="#verdict-raycrafter">RayCrafter against Zemax</a></li>
     <li><a href="#stored-semi-diameters">Semi-diameters stored in the file</a></li>
     <li><a href="#lens-data">Lens data</a></li>
     <li><a href="#reproduce">Reproduce</a></li>
@@ -23,20 +24,22 @@
 
 <main>
 <header class="top">
-  <p class="eyebrow">Optiland vs Zemax</p>
-  <h1>Thorlabs MPD129-G01: 25.4 mm 90 degree off-axis parabolic mirror, RFL 50.8 mm: Optiland against Zemax</h1>
+  <p class="eyebrow">Optiland and RayCrafter (dev) vs Zemax</p>
+  <h1>Thorlabs MPD129-G01: 25.4 mm 90 degree off-axis parabolic mirror, RFL 50.8 mm: Optiland and RayCrafter (dev) against Zemax</h1>
   <div class="downloads">
     <a class="download" href="../MPD129-G01-Zemax-ZMX.zmx" download="MPD129-G01-Zemax-ZMX.zmx" data-repo-path="designs/from_zemax/thorlabs_oap_MPD129-G01/MPD129-G01-Zemax-ZMX.zmx"><span class="download-kind">.zmx the design was made in</span><span class="download-name">MPD129-G01-Zemax-ZMX.zmx</span></a>
   </div>
-  <p class="lede">Awaiting a Zemax run (evaluation #196). Whether Optiland and RayCrafter handle an off-axis parabolic mirror as Zemax does, which lens_vault needs before it can offer these mirrors.</p>
+  <p class="lede">Awaiting a Zemax run (evaluation #196). RayCrafter refuses the file as authored: its curved mirror is decentred (SCBD), and RayCrafter's curved mirrors are on the axis. Whether Optiland handles an off-axis parabolic mirror as Zemax does is what lens_vault needs before it can offer these mirrors.</p>
   <div class="meta">
     <span>optiland <b>0.6.3</b></span>
     <span>λ <b>0.55 µm</b></span>
     <span>Zemax <b>OpticStudio (not yet run)</b></span>
     <span>EPD <b>22.86 mm</b></span>
-    <span>fields <b>0°</b></span>
+    <span>fields <b>0, 1°</b></span>
   </div>
 </header>
+
+<section id="not-working" style="padding-block:1.4rem .4rem;border-bottom:0"><div class="callout"><strong class="h">Not working on this page</strong><ul><li>RayCrafter: <a class="row-link" href="#verdict-raycrafter">Import of the file as authored</a>, gives no number (Could not load MPD129-G01-Zemax-ZMX.zmx: The curved mirror at surface 2 is tilted or decentred (SCBD); RayCrafter&#x27;s curved mirrors are on the axis, at normal incidence. RayCrafter has no off-axis parabola yet (raycrafter #376))</li></ul><p class="src">Every failing row of the tables below.</p></div></section>
 
 
 
@@ -46,10 +49,29 @@
   <figure><div class="plate"><img src="../optiland_analysis/figs/layout.png" alt="Ray paths through the system"></div>
     <figcaption>Light travels from left to right.</figcaption></figure>
   <figure><div class="plate"><img src="../optiland_analysis/figs/spots.png" alt="Optiland spot diagrams"></div>
-    <figcaption>Optiland's spot diagrams at the file's own fields.</figcaption></figure>
+    <figcaption>Optiland's spot diagrams at 0 and 1 deg, the fields Zemax is given (the file's own field is 0 deg only).</figcaption></figure>
 </section>
 
-
+<section id="verdict-raycrafter">
+  <h2>RayCrafter against Zemax</h2>
+  <div class="callout warn"><strong class="h">This is RayCrafter's development branch</strong>
+  <p>Commit <a href="https://github.com/raycrafter-optical-design/raycrafter/commit/7d3bef78e8652d2ec784983f11a6bf5d2bf5a566">7d3bef78</a> of <code>dev</code>, not the release on PyPI.</p></div>
+  <p>RayCrafter refuses the file as authored, so nothing of it can be compared with Zemax.</p>
+  <div class="tally"><div><b style="color:var(--ok)">0</b><span>matching</span></div><div><b style="color:var(--warn)">0</b><span>partial</span></div><div><b style="color:var(--bad)">1</b><span>failing</span></div><div><b style="color:var(--accent)">1</b><span>can be improved</span></div></div>
+  <p class="src">Not matching (partial, fail, Zemax unsure), and the rows that match only through a Zemax shortcut.</p>
+  <div class="scroll"><table>
+  <thead><tr><th>Quantity</th><th class="num">Largest difference from Zemax</th><th class="num">Match / partial within</th><th>Result</th></tr></thead>
+  <tbody>
+    <tr><td><a class="row-link" href="#verdict-raycrafter">Import of the file as authored</a><span class="src">Could not load MPD129-G01-Zemax-ZMX.zmx: The curved mirror at surface 2 is tilted or decentred (SCBD); RayCrafter&#x27;s curved mirrors are on the axis, at normal incidence. RayCrafter has no off-axis parabola yet (<a href="https://github.com/raycrafter-optical-design/raycrafter/issues/376">raycrafter #376</a>)</span></td><td class="num">refused</td><td class="num"></td><td><span class="chip bad">Fail</span><span class="tag improve">can be improved: <a href="https://github.com/raycrafter-optical-design/raycrafter/issues/376">raycrafter #376</a></span></td></tr>
+  </tbody></table></div>
+  <details class="drilldown"><summary>All 1 rows, matches included</summary>
+  <div class="scroll"><table>
+  <thead><tr><th>Quantity</th><th class="num">Largest difference from Zemax</th><th class="num">Match / partial within</th><th>Result</th></tr></thead>
+  <tbody>
+    <tr><td><a class="row-link" href="#verdict-raycrafter">Import of the file as authored</a><span class="src">Could not load MPD129-G01-Zemax-ZMX.zmx: The curved mirror at surface 2 is tilted or decentred (SCBD); RayCrafter&#x27;s curved mirrors are on the axis, at normal incidence. RayCrafter has no off-axis parabola yet (<a href="https://github.com/raycrafter-optical-design/raycrafter/issues/376">raycrafter #376</a>)</span></td><td class="num">refused</td><td class="num"></td><td><span class="chip bad">Fail</span><span class="tag improve">can be improved: <a href="https://github.com/raycrafter-optical-design/raycrafter/issues/376">raycrafter #376</a></span></td></tr>
+  </tbody></table></div>
+  </details>
+</section>
 <section id="stored-semi-diameters">
   <h2>Semi-diameters stored in the file</h2>
   <p>Zemax stores, for every surface whose semi-diameter is automatic, the largest ray radius it computed. We re-trace the file in Optiland and take the largest local ray radius. Status is computed from the tolerances in <code>comparison.json</code>.</p>
@@ -87,7 +109,7 @@ uv run python -m evaluation_tools.build_summary                    # regenerates
 </section>
 
 
-<footer>Generated 2026-12-15 with optiland 0.6.3 by <code>evaluation_tools/pages/generic_page.py</code>. Zemax values come from the <code>.ZMX</code> file and the plots in <code>Authors_reference_output/</code>.</footer>
+<footer>Generated 2026-12-16 with optiland 0.6.3 by <code>evaluation_tools/pages/generic_page.py</code>. Zemax values come from the <code>.ZMX</code> file and the plots in <code>Authors_reference_output/</code>.</footer>
 </main>
 </div>
 

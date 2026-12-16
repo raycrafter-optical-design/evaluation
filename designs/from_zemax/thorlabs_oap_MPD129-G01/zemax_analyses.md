@@ -18,6 +18,13 @@ Parent paraboloid R = -50.8 mm, conic -1 (parent focal length 25.4 mm). The file
 axis meets the paraboloid 50.8 mm from its axis. A -90 degree coordinate break follows, and the
 image is 25.4 mm after the mirror. The reflected focal length (RFL) is 50.8 mm.
 
+## Fields
+
+Thorlabs' file has one field, at 0 deg. Zemax is given 0 and 1 deg: `own_fields.set_fields` with
+`add_missing_fields` (`make_zemax_reference.set_own_fields`) sets the file's field to 0 deg and adds
+1 deg, every value read back, on every load. Optiland is given the same two fields
+(`optiland_fields.py`, in `analyze_zmx` and `compare_optiland`), so both trace 1 deg.
+
 ## Expected (by geometry; not yet confirmed by Zemax)
 
 For a collimated beam on the axis the reflected rays all meet at one point: RMS spot 0 on
@@ -30,5 +37,7 @@ z = 25.4 mm in front of the mirror's vertex plane (its parent focal point); test
 focus is where the test says; and RayCrafter and Optiland agree with Zemax on the 1 degree spot.
 Optiland read as released (without the `SCBD` expansion) ignores the decentre, so the beam meets
 the paraboloid on its own axis and the aperture is in the wrong place. RayCrafter refuses the file
-("a fold mirror's breaks must only tilt"). Both are results to show, per CLAUDE.md "Failures must
-be prominent".
+("The curved mirror at surface 2 is tilted or decentred (SCBD); RayCrafter's curved mirrors are on
+the axis, at normal incidence.", at the pinned commit): a Fail row, shown first on the page and
+counted on the landing page (`compare_raycrafter` records it without a Zemax run). Both are results
+to show, per CLAUDE.md "Failures must be prominent".

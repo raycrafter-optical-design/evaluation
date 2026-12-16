@@ -14,8 +14,10 @@
  ],
  "primary_um": 0.55,
  "fields_deg": [
-  0.0
+  0.0,
+  1.0
  ],
+ "fields_set_as_for_zemax": true,
  "field_unit": "deg",
  "EPD_mm": 45.72,
  "surfaces_zemax": 4,
@@ -86,9 +88,11 @@
  "semi_diameter_check": [],
  "transmission_vs_field": {
   "field_deg": [
-   0.0
+   0.0,
+   1.0
   ],
   "fraction": [
+   1.0,
    1.0
   ]
  },
@@ -103,6 +107,12 @@
    "field_deg": 0.0,
    "rms_um": 2.724310003936648e-11,
    "chief_y_mm": -1.4210854715202004e-14,
+   "rays_reaching_image": 1801
+  },
+  {
+   "field_deg": 1.0,
+   "rms_um": 282.18629761348456,
+   "chief_y_mm": 2.637924415570197,
    "rays_reaching_image": 1801
   }
  ],

@@ -6,6 +6,6 @@ comparison. Regenerate with
 
 | File | What it is |
 |---|---|
-| `results.json` | Versions, first order, the RMS spot, chief ray and fraction of rays through at each field |
+| `results.json` | Versions, first order, the RMS spot, chief ray and fraction of rays through at each field: 0 and 1 deg, the fields Zemax is given (the file has one, at 0 deg; `fields_set_as_for_zemax`, see `optiland_fields.py`) |
 | `MPD129-G01-Zemax-ZMX_utf8.zmx` | The file as Optiland read it: UTF-8, with the `SCBD` decentre expanded into a coordinate break |
 | `figs/` | Layout and spot figures |

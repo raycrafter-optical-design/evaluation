@@ -73,6 +73,7 @@ evaluation_tools/
     optiland_output.py, export_3d.py, draw_layout.py, digitise_svg.py   output and figures
     make_zemax_reference.py  runs Zemax, by a person on the Zemax PC (RUN_ZEMAX.md says how)
     duplicate_fields.py      which fields a file repeats (skipped in every analysis)
+    optiland_fields.py       Optiland given the fields Zemax is given where the settings set them (`own_fields.set_fields`)
     image_height_angles.py   the beam angle of a field given as a real image height (RayCrafter's chief
                              ray lands there), and RayCrafter's rays at Zemax's pupil points at that angle
     zemax_settings.py        what that run does for each design

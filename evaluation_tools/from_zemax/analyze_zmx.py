@@ -34,6 +34,7 @@ from evaluation_tools.from_zemax.draw_layout import draw_layout
 from evaluation_tools.from_zemax.duplicate_fields import distinct_field_numbers
 from evaluation_tools.from_zemax.export_3d import export_3d
 from evaluation_tools.from_zemax.load_system import load
+from evaluation_tools.from_zemax.optiland_fields import give_fields_set_for_zemax, settings_of
 from evaluation_tools.from_zemax.optiland_output import image_na, local_xy, save, to_np
 from evaluation_tools.from_zemax.zemax_glass import ignored_surfaces, zmx_text
 from evaluation_tools.from_zemax.zemax_text import configuration_values, galvo_surface_index
@@ -574,6 +575,8 @@ def main(design_dir: Path) -> None:
     design = json.loads((design_dir / "design.json").read_text(encoding="utf-8"))
 
     op = load(zmx_path, work_dir)
+    # Where Zemax is given fields the file lacks (own_fields.set_fields), Optiland traces them too
+    fields_set = give_fields_set_for_zemax(op, settings_of(design_dir))
     angles, hy_values = field_fractions(op)
     primary = op.wavelengths.primary_wavelength.value
     results: dict = {
@@ -583,6 +586,7 @@ def main(design_dir: Path) -> None:
         "wavelengths_um": [w.value for w in op.wavelengths.wavelengths],
         "primary_um": primary,
         "fields_deg": angles,  # in field_unit, whatever the name
+        "fields_set_as_for_zemax": fields_set,
         "field_unit": "mm" if "Height" in type(op.fields.field_definition).__name__ else "deg",
         "EPD_mm": float(op.aperture.value),
         "surfaces_zemax": len(zemax_surfaces),

@@ -855,6 +855,11 @@ class FakeFields:
     def GetFieldType(self) -> str:  # noqa: N802 - Zemax's name
         return self.field_type
 
+    def AddField(self, x: float, y: float, weight: float) -> SimpleNamespace:  # noqa: N802
+        field = SimpleNamespace(X=x, Y=y, Weight=weight, VDX=0.0, VDY=0.0, VCX=0.0, VCY=0.0)
+        self.fields.append(field)
+        return field
+
 
 def fields_run(own_fields: dict, fields: FakeFields) -> SimpleNamespace:
     oss = SimpleNamespace(SystemData=SimpleNamespace(Fields=fields), update_status=lambda: "")
@@ -891,3 +896,59 @@ def test_set_fields_refuses_a_file_it_cannot_change_in_place(fields, message):
     own = {"field_type": "Angle", "set_fields": True, "fields_y": [0, 3, 4, 5, -5]}
     with pytest.raises(RuntimeError, match=message):
         reference.set_own_fields(fields_run(own, fields))
+
+
+THORLABS_OAP_SETTINGS = {
+    "field_type": "Angle",
+    "set_fields": True,
+    "add_missing_fields": True,
+    "fields_y": [0, 1],
+}
+
+
+def test_add_missing_fields_adds_the_fields_a_file_lacks():
+    # Thorlabs' OAP files have one field, at 0 deg; Zemax must also trace 1 deg (evaluation #196).
+    fields = FakeFields([0.0])
+    reference.set_own_fields(fields_run(THORLABS_OAP_SETTINGS, fields))
+    assert [(f.X, f.Y) for f in fields.fields] == [(0.0, 0.0), (0.0, 1.0)]
+    assert fields.fields[1].Weight == 1.0
+
+
+def test_without_add_missing_fields_a_file_with_fewer_fields_is_refused():
+    own = {
+        key: value for key, value in THORLABS_OAP_SETTINGS.items() if key != "add_missing_fields"
+    }
+    with pytest.raises(RuntimeError, match="the file has 1 fields and fields_y 2"):
+        reference.set_own_fields(fields_run(own, FakeFields([0.0])))
+
+
+def test_add_missing_fields_never_drops_a_field_of_the_file():
+    with pytest.raises(RuntimeError, match="the file has 3 fields and fields_y 2"):
+        reference.set_own_fields(fields_run(THORLABS_OAP_SETTINGS, FakeFields([0.0, 1.0, 2.0])))
+
+
+@pytest.mark.parametrize("part", ["MPD129-G01", "MPD269-G01"])
+def test_the_plan_says_which_fields_zemax_is_given(part, capsys):
+    design = zemax_settings.find_design(f"thorlabs_oap_{part}")
+    settings = zemax_settings.load_settings(design)
+    assert settings["own_fields"] | THORLABS_OAP_SETTINGS == settings["own_fields"]
+    zemax_settings.list_plan(design, settings)
+    out = capsys.readouterr().out
+    assert "fields set through Zemax to 0, 1 deg" in out
+    assert "those the file lacks are added" in out
+    assert "at 0, 1 deg:" in out
+
+
+def test_the_plan_of_a_design_with_its_own_fields_says_nothing_of_setting_them(capsys):
+    design = zemax_settings.find_design("ideal_lens_behind_aberrated_singlet")
+    zemax_settings.list_plan(design, zemax_settings.load_settings(design))
+    assert "fields set through Zemax" not in capsys.readouterr().out
+
+
+def test_a_design_note_follows_a_tool_message_without_a_doubled_full_stop():
+    from evaluation_tools.pages.zemax_run_cases import joined
+
+    assert joined("Refused.", "See #376") == "Refused. See #376"
+    assert joined("Refused", "See #376") == "Refused. See #376"
+    assert joined("", "See #376") == "See #376"
+    assert joined("Refused.", None) == "Refused."

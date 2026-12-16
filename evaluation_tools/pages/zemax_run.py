@@ -33,6 +33,7 @@ COMPARISON = "zemax_comparison.json"
 REPOSITORY = "https://github.com/raycrafter-optical-design/evaluation/blob/main"
 GALVO_SYSTEMS = ("as_authored", "as_authored_flat_image")
 IMPORT_AS_AUTHORED = "Import of the file as authored, with its tilted galvo"
+IMPORT_REFUSED = "Import of the file as authored"
 CURVED = "field_sweep"  # the system with the file's curved image
 FIELD_SYSTEMS = ("field_sweep", "field_sweep_flat_image", "own_fields")
 SYSTEM_TITLES = {
