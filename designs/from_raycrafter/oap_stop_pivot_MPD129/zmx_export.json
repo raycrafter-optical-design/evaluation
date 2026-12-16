@@ -1,0 +1,11 @@
+{
+ "raycrafter": "oap_stop_pivot_MPD129.raycrafter",
+ "raycrafter_sha256": "199e228c95e434b4b1e5a21b4e986d41d375b5da766869ee7bde00babc6b3c4c",
+ "zmx": "oap_stop_pivot_MPD129.zmx",
+ "zmx_sha256": "086bf1278f770a424bae5b70a3d495569800ed23e3feb06b3eb19b1df3a80daf",
+ "versions": {
+  "optiland": "0.6.3",
+  "raycrafter": "0.0.16.dev236+g030a6c8f2",
+  "raycrafter_commit": "030a6c8f275591adc0313c8514db3c9cba19f7a2"
+ }
+}

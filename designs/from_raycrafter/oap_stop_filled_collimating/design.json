@@ -1,0 +1,18 @@
+{
+ "name": "oap_stop_filled_collimating",
+ "group": "curved_mirrors",
+ "title": "Collimating off-axis parabola as the stop the fields fill, 90 degrees, RFL 50.8 mm",
+ "summary": "A collimating 90 degree off-axis parabolic mirror (RFL 50.8 mm, 25.4 mm across, the part of Thorlabs' MPD129-G01 turned round) that is the stop the fields fill: points on the parent's focus and 0.5 mm beside it, 550 nm; the light leaves collimated, 100 mm to the image plane.",
+ "tests": "The stop of a collimating off-axis parabola (raycrafter #406). RayCrafter's stop on an OAP is a disc across the path at P, the point where the axis meets the face, written as a flat STOP surface at P whose semi-diameter (14.8167 mm) holds the rim seen from the focus; real ray aiming fills it, and the mirror's own decentred aperture (CLAP 12.7 mm, OBDC) trims what falls outside the face, in both programs.",
+ "raycrafter_issues": [
+  376,
+  406
+ ],
+ "raycrafter_project": "oap_stop_filled_collimating.raycrafter",
+ "zmx": "oap_stop_filled_collimating.zmx",
+ "wavelengths_um": [
+  0.55
+ ],
+ "lede": "A collimating off-axis parabola that is the stop the fields fill: the same rays must pass and land in the same places in Zemax as in RayCrafter (zemax_analyses.md). Not yet run in Zemax.",
+ "findings": []
+}

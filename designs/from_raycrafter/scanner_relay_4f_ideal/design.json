@@ -17,6 +17,7 @@
  "lede": "A scanner relay with a scan and tube lens, 25 scan positions. Every row matches: in every configuration the chief ray crosses the back aperture on the axis, and the leaving light is collimated in both programs.",
  "findings": [],
  "export_leaves_out": [
-  "- which lenses form an assembly (they come back as separate lenses)"
+  "- which lenses form an assembly (they come back as separate lenses)",
+  "- the instrument's recipe (its inputs: it comes back as plain elements)"
  ]
 }

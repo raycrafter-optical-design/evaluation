@@ -1,0 +1,46 @@
+# Zemax analyses: Off-axis parabola as the stop, beams pivoting in Zemax's pupil (MPD129-G01 imported)
+
+What Zemax is asked for and why. The settings are in `zemax_analyses.json`. A person runs
+`evaluation_tools/from_zemax/make_zemax_reference.py` (`RUN_ZEMAX.md` beside it), which writes
+`Zemax_reference_output/`. Not yet run.
+
+## The design
+
+Thorlabs' own file for MPD129-G01 (`designs/from_zemax/thorlabs_oap_MPD129-G01`), imported into
+RayCrafter: a 90 degree off-axis parabola, RFL 50.8 mm (parent focal length 25.4 mm), 25.4 mm
+across, that is the stop, under a collimated 22.86 mm beam at 550 nm with ray aiming off. As in
+Zemax, the beam pivots in the file's paraxial entrance pupil: the mirror surface's own plane, the
+parent's vertex plane, 25.4 mm beyond the mirror along the light (`pivot_z_mm` 176.2, the mirror at
+150.8). A beam at 1 degree, pivoting there too, was added. Image at the focus. Rebuilt by
+`uv run python -m evaluation_tools.from_raycrafter.oap_stop_designs`.
+
+## What is tested ([raycrafter #406](https://github.com/raycrafter-optical-design/raycrafter/issues/406))
+
+Save ZMX keeps where the beams pivot. The stop is written on the mirror surface itself (`STOP` in
+its block), behind a coordinate break that decentres to the parent's vertex (`PARM 2 -50.8`, no
+tilt), with the mirror's aperture decentred back to P (`CLAP 12.7`, `OBDC 0 50.8`). Thorlabs' file
+does the same with the surface's own decentre (`SCBD`). Zemax's paraxial trace ignores the
+decentre, so it puts the entrance pupil in the surface's plane, and with ray aiming off aims each
+beam's centre through the axis there. Before #406 the export put a flat stop at P, where Zemax's
+beams would pivot (145.960 um at 1 degree, against 144.804 um). `oap_built_90deg` is the same part
+built in RayCrafter, whose beams pivot at P and are still written that way.
+
+This also settles whether Zemax treats a decentre by a coordinate break in front of the stop as it
+treats the surface's own decentre (`SCBD`, Thorlabs' file). Optiland 0.6.3 does not: it puts its
+pupil at the decentred stop, so its own reader cannot trace this file.
+
+## Expected
+
+The Thorlabs file's numbers in Zemax (`designs/from_zemax/thorlabs_oap_MPD129-G01`):
+RMS spot radius 144.804 um at 1 degree (about the centroid, 12 rings, `spot.txt`) and 0 on the
+axis; the chief ray at the image at 0 and 0.879308 mm (`fields.csv`, `chief_y_mm`). RayCrafter
+gives 144.8041 um and 0.879308 mm. Zemax's entrance pupil position is 0 mm from surface 1 (the
+break, in the vertex plane), its diameter 22.86 mm. No ray is stopped.
+
+**Pass:** no `as_exported:` warning; at 1 degree the chief ray within 1e-5 mm of 0.879308 mm and
+the RMS spot radius within 0.01 % of 144.804 um; every ray at the image within 1e-4 mm of
+RayCrafter's. **Fail:** a chief ray at 0.886717 mm and a spot of 145.96 um at 1 degree (Zemax
+pivots the beams at P: it does not ignore the break's decentre). **Expected to fail**, as for
+Thorlabs' file and `oap_built_90deg`: the focal length row (Zemax gives the parent's, 25.4 mm),
+the on-axis MTF ([raycrafter #409](https://github.com/raycrafter-optical-design/raycrafter/issues/409)),
+and at 1 degree the MTF and Strehl ratio, which RayCrafter does not give.

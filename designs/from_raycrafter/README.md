@@ -113,6 +113,13 @@ which no other design here does, assuming Zemax turns x, then the new y, then th
 Optiland 0.6.3 reads in the other order (NaN at the image). The light must leave collimated along +x. The
 order itself is settled by a probe, `designs/from_zemax/coordbrk_tilt_order`.
 
+`oap_stop_pivot_MPD129` and `oap_stop_filled_collimating` (added 2026-12-16, raycrafter #406, group "Curved
+mirrors") have the stop on an off-axis parabola. The first is Thorlabs' MPD129-G01 file imported, its beams
+pivoting in Zemax's pupil in the parent's vertex plane, written with the stop on the mirror surface: Zemax must
+give the Thorlabs file's 1 degree spot (144.804 um). The second is a collimating OAP whose stop the fields fill: a
+flat stop at P, 14.8167 mm in radius, holding the rim seen from the focus, which the mirror's aperture trims.
+`python -m evaluation_tools.from_raycrafter.oap_stop_designs` rebuilds their projects.
+
 Added 2026-12-16 (pin be073ab): `curved_mirror_sphere_f5_stop_at_centre` (raycrafter #381, group "Curved
 mirrors") is `curved_mirror_sphere_f5` with the stop at the mirror's centre of curvature, where coma,
 astigmatism and distortion vanish (S2 = S3 = S5 = 0). It, the sphere and the parabola have
@@ -124,6 +131,14 @@ they are left out), and a bare bar of two vanes, decentred by 1 mm in x and y, i
 Zemax's `spider` step (not yet run) counts the on-axis light through over a fine pupil grid and traces single
 rays either side of a vane's edge. Both spiders are in front of every mirror: how a spider's arms are turned
 behind a fold is not yet checked.
+
+
+`parabolic_scan_engine` (added 2026-12-16, raycrafter #367, group "scanners") is RayCrafter's example of that
+name: the parabolic scan engine of Holdsworth et al., Proc. SPIE 8011, 80112D (2011), the OAP scanner relay with
+the scanners at the OAPs' parent foci, in a U (two 90 degree OAPs of RFL 100 mm, a 5 mm beam at 790 nm, 25 scan
+positions of +/-10 degrees optical). Every chief ray must meet scanner 2's pivot, and the beam leave every
+configuration with 0.0074 waves RMS. It was exported with RayCrafter's branch `pse-367` (commit 7f7b2d3; 646a4f9 after a rebase writes it the same), not
+yet the pinned commit: the pin moves to the `dev` commit it is merged into, and the export is checked again.
 
 ```
 <name>/

@@ -45,11 +45,14 @@ def test_every_export_is_what_the_pinned_raycrafter_writes(design_dir):
 
 
 def stop_semi_diameters_mm(zmx: str) -> list[float]:
-    """The STOP surface's semi-diameter (``DIAM``) and clear aperture radius (``CLAP``)."""
+    """The STOP surface's semi-diameter (``DIAM``) and clear aperture radius (``CLAP``), if it
+    has one: the flat stop written in front of an off-axis parabola blocks nothing, its mirror's
+    aperture does (raycrafter #406)."""
     surfaces = zmx.split("\nSURF ")[1:]
     (stop,) = [surface for surface in surfaces if "\n  STOP" in surface]
     words = {line.split()[0]: line.split()[1:] for line in stop.splitlines()[1:] if line.split()}
-    return [float(words["DIAM"][0]), float(words["CLAP"][1])]
+    clap = [float(words["CLAP"][1])] if "CLAP" in words else []
+    return [float(words["DIAM"][0]), *clap]
 
 
 def test_the_stop_size_is_read_from_the_stop_surface():
@@ -82,7 +85,7 @@ def test_the_zemax_settings_say_what_the_export_says(design_dir):
     assert expected["field_type"] == {"0": "Angle", "1": "ObjectHeight"}[lines["FTYP"][0]]
     if expected["aperture_type"] == "FloatByStopSize":  # the value is the stop's semi-diameter
         assert "FLOA" in lines
-        assert stop_semi_diameters_mm(zmx) == [expected["aperture_value"]] * 2
+        assert set(stop_semi_diameters_mm(zmx)) == {expected["aperture_value"]}
     else:
         keyword = {"EntrancePupilDiameter": "ENPD", "ObjectSpaceNA": "OBNA"}
         assert float(lines[keyword[expected["aperture_type"]]][0]) == expected["aperture_value"]
