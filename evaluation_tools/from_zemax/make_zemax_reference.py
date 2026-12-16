@@ -973,7 +973,9 @@ def do_each_configuration(run: Run, source: Path, name: str) -> None:
         run.warn(f"{name}: the file has {found} configurations; the design says {expected}")
     unit = FIELD_UNITS[system["field_type"]]
     afocal = bool(system["afocal_image_space"])
-    count = trace_each_configuration(run, name, numbered_fields(system), unit, afocal)
+    count = trace_each_configuration(
+        run, name, numbered_fields(system), unit, afocal, system["configurations"]
+    )
     LOG.info("  %d configurations", count)
 
 

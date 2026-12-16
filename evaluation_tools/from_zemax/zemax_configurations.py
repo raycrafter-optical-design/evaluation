@@ -49,6 +49,7 @@ def trace_each_configuration(
     fields: list[tuple[int, tuple[float, float, float, float]]],
     unit: str,
     afocal: bool,
+    operands: list[dict[str, Any]] | None = None,
 ) -> int:
     """Go through every configuration of the loaded system, and write the numbers, rays and
     analysis windows of each field in each (module docstring).
@@ -66,6 +67,12 @@ def trace_each_configuration(
         The fields' unit in column and folder names: ``deg`` or ``mm``.
     afocal : bool
         Whether the file has Afocal Image Space ticked (for ``check_same_ray``).
+    operands : list of dict, optional
+        The file's multi-configuration operands (``system.json``'s ``configurations``). Each
+        ``PRAM`` one (a scanner's break tilt) is read back from the lens data in every
+        configuration, written as ``surface_<n>_parameter_<p>`` in ``configurations.csv``, and a
+        warning is given if it is not the operand's value, or is the same in every
+        configuration (were the configurations switched?).
 
     Returns
     -------
@@ -73,12 +80,27 @@ def trace_each_configuration(
         How many configurations there were.
     """
     count = run.oss.MCE.NumberOfConfigurations
+    tilts = [each for each in operands or [] if each["operand"] == "PRAM"]
+    read_back: dict[str, list[float]] = {}
     numbers: list[dict[str, Any]] = []
     rays: list[dict[str, Any]] = []
     for configuration in range(1, count + 1):
         run.oss.MCE.SetCurrentConfiguration(configuration)
+        parameters = {}
+        for operand in tilts:
+            surface, parameter = (int(value) for value in operand["parameters"])
+            column = f"surface_{surface}_parameter_{parameter}"
+            parameters[column] = read_parameter(run, surface, parameter)
+            read_back.setdefault(column, []).append(parameters[column])
+            wanted = as_number(operand["values"][configuration - 1])
+            if wanted is None or abs(parameters[column] - wanted) > 1e-9:
+                run.warn(
+                    f"{name} configuration {configuration}: surface {surface} parameter "
+                    f"{parameter} is {parameters[column]}, not the operand's {wanted}"
+                )
         for number, (x, y, hx, hy) in fields:
             label = {
+                **parameters,
                 "configuration": configuration,
                 "field": number,
                 f"field_x_{unit}": x,
@@ -98,6 +120,25 @@ def trace_each_configuration(
                 configuration_folder(name, configuration, y, unit),
                 beam_analyses(run.settings["sampling"], number),
             )
+    for column, values in read_back.items():
+        if count > 1 and len(set(values)) == 1:
+            run.warn(f"{name}: {column} is the same in every configuration: were they switched?")
     run.attempt(f"{name} numbers", lambda: run.write_csv(f"{name}/configurations.csv", numbers))
     run.attempt(f"{name} rays", lambda: run.write_csv(f"{name}/rays_at_image.csv", rays))
     return count
+
+
+def read_parameter(run: Run, surface: int, parameter: int) -> float:
+    """A surface's parameter (``Par<parameter>``: a coordinate break's tilt about x is 3) as the
+    lens data holds it now, in the current configuration."""
+    column = getattr(run.zos.ZOSAPI.Editors.LDE.SurfaceColumn, f"Par{parameter}")
+    return float(run.oss.LDE.GetSurfaceAt(surface).GetSurfaceCell(column).DoubleValue)
+
+
+def as_number(value: Any) -> float | None:
+    """A value of the multi-configuration editor as a number (Zemax may give it as text), or
+    None if it is not one."""
+    try:
+        return float(value)
+    except (TypeError, ValueError):
+        return None

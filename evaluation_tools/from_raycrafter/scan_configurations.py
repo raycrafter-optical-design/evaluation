@@ -66,15 +66,10 @@ def put_scanners_at_rest(bench: Bench) -> list[dict[str, Any]]:
     return stopped
 
 
-def matching_field(bench: Bench, point: tuple[float, ...], row: dict[str, Any]) -> int:
+def matching_field(bench: Bench, point: tuple[float, ...], row: dict[str, Any]) -> int | str:
     """The index of RayCrafter's field at a scan position (``point``) whose beam is Zemax's field
-    of ``row`` (its angles ``field_x_deg`` and ``field_y_deg``).
-
-    Raises
-    ------
-    ValueError
-        If there is not exactly one such field.
-    """
+    of ``row`` (its angles ``field_x_deg`` and ``field_y_deg``), or why there is none: the text of
+    a problem if there is not exactly one such field."""
     found = [
         field.index
         for field in bench.fields
@@ -83,7 +78,7 @@ def matching_field(bench: Bench, point: tuple[float, ...], row: dict[str, Any]) 
         and abs(field.angle_x_deg - row["field_x_deg"]) < ANGLE_TOLERANCE_DEG
     ]
     if len(found) != 1:
-        raise ValueError(
+        return (
             f"{len(found)} of RayCrafter's fields are at scan position {point} with the beam of "
             f"Zemax's field {row['field']} ({row['field_x_deg']}, {row['field_y_deg']} deg)"
         )
@@ -112,11 +107,11 @@ def compare_configurations(design_dir: Path, project: Path, rings: int) -> list[
         paired, ``rays_compared``, ``ray_position_worst_difference_mm`` and
         ``ray_slope_worst_difference``. Empty if Zemax was not run on each configuration.
 
-    Raises
-    ------
-    ValueError
-        If the run has another number of configurations than RayCrafter has scan positions, or
-        its image space is afocal (not handled here).
+        What cannot be compared is an entry with a ``problem`` (the reason) instead, which the
+        page shows as a Fail row: the whole run, if it has another number of configurations
+        than RayCrafter has scan positions or an afocal image space (not handled here); one
+        configuration and field, if RayCrafter has no one field to match it or Zemax traced no
+        rays there.
     """
     # Imported here: ``compare_zemax`` calls this module.
     from evaluation_tools.from_raycrafter.compare_zemax import geometric_slopes, rays_on_image
@@ -126,7 +121,7 @@ def compare_configurations(design_dir: Path, project: Path, rings: int) -> list[
         return []
     system = load_json(folder / "system.json")
     if system["afocal_image_space"]:
-        raise ValueError("each configuration of an afocal image space is not compared")
+        return [{"problem": "each configuration of an afocal image space is not compared"}]
     numbers = zemax.read_table(folder / "configurations.csv")
     rays = rays_by_configuration_and_field(folder / "rays_at_image.csv")
     bench = Bench(empty=True)
@@ -134,9 +129,12 @@ def compare_configurations(design_dir: Path, project: Path, rings: int) -> list[
     points = scanners.scan_points(bench.state())
     found = {int(row["configuration"]) for row in numbers}
     if found != set(range(1, len(points) + 1)):
-        raise ValueError(
-            f"Zemax ran configurations {sorted(found)}; RayCrafter has {len(points)} scan points"
-        )
+        return [
+            {
+                "problem": f"Zemax ran configurations {sorted(found)}; RayCrafter has "
+                f"{len(points)} scan positions"
+            }
+        ]
     parity = folds.parity(system)  # of Zemax's z at the image
     spots = bench.spots(rings=rings)
     chiefs = bench.summary().chief_ray_image_mm
@@ -145,6 +143,10 @@ def compare_configurations(design_dir: Path, project: Path, rings: int) -> list[
         configuration, field = int(row["configuration"]), int(row["field"])
         point = tuple(points[configuration - 1])
         index = matching_field(bench, point, row)
+        if isinstance(index, str) or (configuration, field) not in rays:
+            problem = index if isinstance(index, str) else "Zemax traced no rays"
+            entries.append({"configuration": configuration, "field": field, "problem": problem})
+            continue
         traced = rays[(configuration, field)]
         x, y = rays_on_image(traced, False)
         slope_x, slope_y = geometric_slopes(traced, system)

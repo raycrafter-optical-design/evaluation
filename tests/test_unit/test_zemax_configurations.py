@@ -100,3 +100,39 @@ def test_the_diffraction_encircled_energy_is_asked_for_only_when_the_settings_sa
     (energy,) = [a for a in asked if a[0] == "diffraction_encircled_energy"]
     assert energy[1] == "DiffractionEncircledEnergy"
     assert energy[2] == {"Field": 2, "Wavelength": 1, "SampleSize": "S_64x64"}
+
+
+def test_each_scanner_tilt_is_read_back_and_a_tilt_that_never_changes_is_warned_of(monkeypatch):
+    run = FakeRun(count=3)
+    run.warnings = []
+    run.warn = run.warnings.append
+    tilts_deg = {1: -5.0, 2: 0.0, 3: 5.0}
+    stuck_deg = 0.0  # a break that the configurations do not move
+    monkeypatch.setattr(
+        zemax_configurations,
+        "read_parameter",
+        lambda run, surface, parameter: (
+            tilts_deg[run.oss.MCE.current] if surface == 9 else stuck_deg
+        ),
+    )
+    monkeypatch.setattr(zemax_configurations, "beam_numbers", lambda run, hx, hy: {})
+    monkeypatch.setattr(zemax_configurations, "trace_pupil", lambda *arguments: [])
+    monkeypatch.setattr(zemax_configurations, "write_analyses", lambda *arguments: None)
+    operands = [
+        {"operand": "PRAM", "parameters": [9, 3], "values": [-5.0, 0.0, 5.0]},
+        {"operand": "PRAM", "parameters": [11, 3], "values": ["5", "0", "-5"]},
+    ]
+
+    zemax_configurations.trace_each_configuration(
+        run, "as_exported_configurations", [(1, (0.0, 0.0, 0.0, 0.0))], "deg", False, operands
+    )
+
+    numbers = run.written["as_exported_configurations/configurations.csv"]
+    assert [row["surface_9_parameter_3"] for row in numbers] == [-5.0, 0.0, 5.0]
+    assert [row["surface_11_parameter_3"] for row in numbers] == [0.0, 0.0, 0.0]
+    assert any(
+        "surface_11_parameter_3 is the same in every configuration" in w for w in run.warnings
+    )
+    # Configurations 1 and 3 leave surface 11 at 0, not the operand's +5 and -5.
+    assert sum("surface 11 parameter 3 is 0.0, not the operand's" in w for w in run.warnings) == 2
+    assert not any("surface 9" in w for w in run.warnings)

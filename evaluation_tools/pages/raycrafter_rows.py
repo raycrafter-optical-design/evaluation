@@ -437,14 +437,36 @@ def has_paraxial_lens(prescription: dict) -> bool:
 def scan_configuration_rows(entries: list[dict]) -> list[dict]:
     """Each scan position of a scanning mirror part way along the path (raycrafter #387): every
     configuration of Zemax's file against RayCrafter's field at the same scan angles
-    (``from_raycrafter/scan_configurations.py``). Empty if Zemax was not run on each."""
+    (``from_raycrafter/scan_configurations.py``). Empty if Zemax was not run on each. What could
+    not be compared (an entry with a ``problem``) is one Fail row that gives the reasons."""
+    problems = [entry for entry in entries if "problem" in entry]
+    entries = [entry for entry in entries if "problem" not in entry]
+    rows = (
+        [
+            failed(
+                "Scan positions: compared with RayCrafter",
+                "none",
+                "; ".join(
+                    (
+                        f"Configuration {entry['configuration']}: "
+                        if "configuration" in entry
+                        else ""
+                    )
+                    + entry["problem"]
+                    for entry in problems
+                ),
+            )
+        ]
+        if problems
+        else []
+    )
     if not entries:
-        return []
+        return rows
     note = (
         f"Each of Zemax's {len({entry['configuration'] for entry in entries})} configurations "
         "(scan positions) against RayCrafter's field at the same scan angles"
     )
-    rows = [
+    rows += [
         row(
             "Scan positions: chief ray at the image, x and y",
             worst_absolute(
