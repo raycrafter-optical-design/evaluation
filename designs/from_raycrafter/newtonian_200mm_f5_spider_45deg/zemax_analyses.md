@@ -37,6 +37,5 @@ RayCrafter (branch `zmx-gaps-416-418`): EFL 1000 mm, F/5; chief ray at 0, 4.3633
 **Pass:** no `as_exported:` warning; EFL 1000 mm; light through within 0.1 % (Match); no probe
 differing; the same rays stopped as RayCrafter at every field.
 
-**Exported with RayCrafter branch `zmx-gaps-416-418` (commit in `zmx_export.json`), not the
-pinned dev:** the pin must move to the dev commit that merges raycrafter #416/#418 before
-`export_zmx --check` passes for this design.
+**Exported with RayCrafter branch `zmx-gaps-416-418`** (commit in `zmx_export.json`); the pin is now the
+dev commit that merges raycrafter #416/#418 (6469e91), and `export_zmx --check` finds the file unchanged.

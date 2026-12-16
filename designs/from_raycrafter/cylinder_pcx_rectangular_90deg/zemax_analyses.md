@@ -34,6 +34,5 @@ beyond |x| = 6 mm at the lens); the rays at the image within 1e-4 mm of RayCraft
 As `cylinder_pcx`: the FFT MTF and the Wavefront Map are skipped (`sampling.skip`), and RayCrafter
 gives no MTF, wavefront, PSF, field curvature or distortion for cylinders yet (raycrafter #400).
 
-**Exported with RayCrafter branch `zmx-gaps-416-418` (commit in `zmx_export.json`), not the
-pinned dev:** the pin must move to the dev commit that merges raycrafter #416/#418 before
-`export_zmx --check` passes for this design.
+**Exported with RayCrafter branch `zmx-gaps-416-418`** (commit in `zmx_export.json`); the pin is now the
+dev commit that merges raycrafter #416/#418 (6469e91), and `export_zmx --check` finds the file unchanged.

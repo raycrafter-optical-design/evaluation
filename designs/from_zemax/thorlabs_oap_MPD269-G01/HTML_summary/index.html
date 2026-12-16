@@ -36,7 +36,7 @@
   <p class="lede">RayCrafter and Optiland trace this off-axis parabola as Zemax does: rays land where Zemax's do to 1e-11 mm, on axis and at 1 degree. Fail: the on-axis MTF, 0.0056 from Zemax's on a perfect mirror (both Strehl 1.0), cause not found (<a href="https://github.com/raycrafter-optical-design/raycrafter/issues/409">raycrafter #409</a>); the focal length (Zemax gives the parent's, 76.2 mm).</p><details class="more"><summary>More detail</summary>At 1 degree RayCrafter also gives no MTF or Strehl ratio (aberrations too large for its diffraction calculation), which are Fail rows too. Zemax's RMS spot at 1 degree is 287.6 um. The cutoffs agree (1/(lambda N)), and RayCrafter's MTF equals its round-pupil diffraction limit; Zemax's lies above it in the mid band, which points to how each weights the OAP's non-round cone. Optiland is given the file's surface decentre (SCBD) expanded; its focal length is of opposite sign to Zemax's. RayCrafter imports a copy of the file with Zemax's two fields, so that each beam pivots where Zemax puts the pupil.</details>
   <div class="meta">
     <span>optiland <b>0.6.3</b></span>
-    <span>RayCrafter dev <a href="https://github.com/raycrafter-optical-design/raycrafter/commit/aaa2405c17e10527580e46de220103d09d251aa7">aaa2405c</a></span>
+    <span>RayCrafter dev <a href="https://github.com/raycrafter-optical-design/raycrafter/commit/6469e91e8251d05bf52ffd962c99fa1cfefd8eff">6469e91e</a></span>
     <span>λ <b>0.55 µm</b></span>
     <span>Zemax <b>OpticStudio (not yet run)</b> (file)</span>
     <span>EPD <b>45.72 mm</b></span>
@@ -106,7 +106,7 @@
 <section id="verdict-raycrafter">
   <h2>RayCrafter against Zemax</h2>
   <div class="callout warn"><strong class="h">This is RayCrafter's development branch</strong>
-  <p>Commit <a href="https://github.com/raycrafter-optical-design/raycrafter/commit/aaa2405c17e10527580e46de220103d09d251aa7">aaa2405c</a> of <code>dev</code>, not the release on PyPI.</p></div>
+  <p>Commit <a href="https://github.com/raycrafter-optical-design/raycrafter/commit/6469e91e8251d05bf52ffd962c99fa1cfefd8eff">6469e91e</a> of <code>dev</code>, not the release on PyPI.</p></div>
 
   <p>The rows below are on a system with a flat image.</p>
   <div class="tally"><div><b style="color:var(--ok)">9</b><span>matching</span></div><div><b style="color:var(--warn)">0</b><span>partial</span></div><div><b style="color:var(--bad)">4</b><span>failing</span></div><div><b style="color:var(--accent)">4</b><span>can be improved</span></div></div>

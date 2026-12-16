@@ -42,6 +42,5 @@ RayCrafter (branch `zmx-gaps-416-418`): EFL 100 mm, F/5; chief ray at 0 and 0.87
 differing (any difference in the arm probes means the arms are turned or flipped); the same rays
 stopped as RayCrafter at every field.
 
-**Exported with RayCrafter branch `zmx-gaps-416-418` (commit in `zmx_export.json`), not the
-pinned dev:** the pin must move to the dev commit that merges raycrafter #416/#418 before
-`export_zmx --check` passes for this design.
+**Exported with RayCrafter branch `zmx-gaps-416-418`** (commit in `zmx_export.json`); the pin is now the
+dev commit that merges raycrafter #416/#418 (6469e91), and `export_zmx --check` finds the file unchanged.

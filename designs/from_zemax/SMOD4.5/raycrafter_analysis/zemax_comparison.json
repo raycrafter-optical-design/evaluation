@@ -1,12 +1,11 @@
 {
  "versions": {
   "optiland": "0.6.3",
-  "raycrafter": "0.0.16.dev254+gaaa2405c1",
-  "raycrafter_commit": "aaa2405c17e10527580e46de220103d09d251aa7"
+  "raycrafter": "0.0.16.dev267+g6469e91e8",
+  "raycrafter_commit": "6469e91e8251d05bf52ffd962c99fa1cfefd8eff"
  },
  "raycrafter_branch": "dev (not the release on PyPI)",
  "import_notes": [
-  "Imported lens 1 has a 25.4 x 25.4 mm rectangular aperture; RayCrafter apertures are round, so the 25.4 mm circle inside it was used.",
   "1 lens(es) are not in the catalogue and were named \"Imported lens N\".",
   "Each field angle was loaded at the primary wavelength, and each other wavelength as an on-axis field.",
   "Paraxial f=+12.5 mm has no aperture in the file, so Zemax blocks no rays there. RayCrafter blocks rays outside the size the file draws it (20 mm across); some of the file's rays reach 11.6 mm from the axis there, so RayCrafter blocks rays that Zemax lets through.",

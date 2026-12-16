@@ -1,0 +1,11 @@
+{
+ "versions": {
+  "optiland": "0.6.3",
+  "raycrafter": "0.0.16.dev267+g6469e91e8",
+  "raycrafter_commit": "6469e91e8251d05bf52ffd962c99fa1cfefd8eff"
+ },
+ "raycrafter_branch": "dev (not the release on PyPI)",
+ "import_notes": [],
+ "figs": {},
+ "import_refused": "Could not load coordbrk_tilt_order.zmx: Surface 2 is a coordinate break tilted about z (50 degrees); a fold mirror's breaks must tilt about x or about y."
+}
