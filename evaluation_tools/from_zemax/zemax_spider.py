@@ -11,9 +11,10 @@ Opt-in, in a design's ``zemax_analyses.json`` (and added to a run that exists wi
                "probes": [{"label": "...", "x_mm": 60.0, "y_mm": 0.4}, ...], "reason": "..."}
 
 ``surface`` is the Zemax surface that holds the spider. The design must have the spider in
-collimated light in front of anything with power, with ray aiming off, so that a ray of the
-on-axis beam at normalised pupil point (px, py) crosses it at (px, py) times the entrance pupil's
-radius (Zemax's EPDI operand, half of it): that is how each probe is aimed. Where Zemax says the
+collimated light in front of anything with power (ray aiming, on or off, then changes nothing
+on axis), so that a ray of the on-axis beam at normalised pupil point (px, py) crosses it at
+(px, py) times the entrance pupil's radius (Zemax's EPDI operand, half of it): that is how each
+probe is aimed. Where Zemax says the
 ray crossed the surface is written too, so a probe that misses its aim shows.
 
 Written into ``spider/``:
