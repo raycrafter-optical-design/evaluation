@@ -22,6 +22,6 @@ spot against focus, and the chessboard image.
 ## Expected
 
 RayCrafter, at the paraxial focus (z = 1100 mm, 1000 mm from the mirror): EFL 1000 mm, F/5, RMS spot
-radius 62.41, 63.27 and 66.98 um at 0, 0.25 and 0.5 deg. Here a sphere at F/5 has spherical aberration (about 5.7 waves of OPD at the rim, 3.1 um), so the spot at the paraxial focus is large on the axis and grows a little off it.
+radius 62.41, 63.27 and 66.98 um at 0, 0.25 and 0.5 deg (62.78 um on the axis since raycrafter #390, as in Zemax). Here a sphere at F/5 has spherical aberration (about 5.7 waves of OPD at the rim, 3.1 um), so the spot at the paraxial focus is large on the axis and grows a little off it.
 **Pass:** Zemax reads the file as exported (no `as_exported:` warning), its EFL is 1000 mm and its
 RMS spot radii (about the centroid, as RayCrafter's) agree with these to well under 1 %.

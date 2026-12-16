@@ -1,6 +1,6 @@
 {
 "optiland_version": "0.6.3",
-"raycrafter_pin": "7d3bef78e8652d2ec784983f11a6bf5d2bf5a566",
+"raycrafter_pin": "0324c7a37389e1399327bd3b9190be1f9e92a3bd",
 "rows": {
 "optiland|from_zemax/SMOD4.5|Field curvature, FieldCurvature as it comes": {
 "delta": 0.0018737419502721747,
@@ -3797,6 +3797,16 @@
 "result": "partial",
 "route_b": 0.005
 },
+"raycrafter|from_raycrafter/curved_mirror_parabola_f5|RMS spot against focus, fields with no ray stopped": {
+"delta": 1.4319203927834128e-10,
+"result": "match",
+"route_b": 0.1
+},
+"raycrafter|from_raycrafter/curved_mirror_parabola_f5|RMS spot radius, fields with no ray stopped": {
+"delta": 0.0,
+"result": "match",
+"route_b": 0.1
+},
 "raycrafter|from_raycrafter/curved_mirror_parabola_f5|RMS spot radius, fields with rays stopped, against Zemax's own rays": {
 "delta": 6.927791673660977e-12,
 "result": "match",
@@ -3812,9 +3822,19 @@
 "result": "match",
 "route_b": 1e-06
 },
+"raycrafter|from_raycrafter/curved_mirror_parabola_f5|Rays at the image, ray by ray: position": {
+"delta": 6.029155041345696e-14,
+"result": "match",
+"route_b": 1e-06
+},
+"raycrafter|from_raycrafter/curved_mirror_parabola_f5|Rays at the image, ray by ray: slope": {
+"delta": 9.813077866773594e-17,
+"result": "match",
+"route_b": 1e-08
+},
 "raycrafter|from_raycrafter/curved_mirror_parabola_f5|Rays stopped by apertures and mirrors": {
-"delta": 1.9189765458422174,
-"result": "fail",
+"delta": 0.0,
+"result": "match",
 "route_b": 0.0
 },
 "raycrafter|from_raycrafter/curved_mirror_parabola_f5|Share of the pupil's rays that get through the apertures": {
@@ -3902,9 +3922,19 @@
 "result": "partial",
 "route_b": 0.005
 },
+"raycrafter|from_raycrafter/curved_mirror_sphere_f5|RMS spot against focus, fields with no ray stopped": {
+"delta": 2.7816846951387358e-11,
+"result": "match",
+"route_b": 0.1
+},
+"raycrafter|from_raycrafter/curved_mirror_sphere_f5|RMS spot radius, fields with no ray stopped": {
+"delta": 0.0,
+"result": "match",
+"route_b": 0.1
+},
 "raycrafter|from_raycrafter/curved_mirror_sphere_f5|RMS spot radius, fields with rays stopped, against Zemax's own rays": {
-"delta": 1.5106870465440791,
-"result": "partial",
+"delta": 7.93809462606987e-12,
+"result": "match",
 "route_b": 1.0
 },
 "raycrafter|from_raycrafter/curved_mirror_sphere_f5|RMS wavefront, fields with rays stopped, against Zemax's Wavefront Map": {
@@ -3917,9 +3947,19 @@
 "result": "match",
 "route_b": 1e-06
 },
+"raycrafter|from_raycrafter/curved_mirror_sphere_f5|Rays at the image, ray by ray: position": {
+"delta": 4.7664655742347644e-14,
+"result": "match",
+"route_b": 1e-06
+},
+"raycrafter|from_raycrafter/curved_mirror_sphere_f5|Rays at the image, ray by ray: slope": {
+"delta": 1.0007415106216802e-16,
+"result": "match",
+"route_b": 1e-08
+},
 "raycrafter|from_raycrafter/curved_mirror_sphere_f5|Rays stopped by apertures and mirrors": {
-"delta": 1.9189765458422174,
-"result": "fail",
+"delta": 0.0,
+"result": "match",
 "route_b": 0.0
 },
 "raycrafter|from_raycrafter/curved_mirror_sphere_f5|Share of the pupil's rays that get through the apertures": {

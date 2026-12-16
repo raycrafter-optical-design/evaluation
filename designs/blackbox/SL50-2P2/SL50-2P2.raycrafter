@@ -1,7 +1,7 @@
 {
   "format": "raycrafter-project",
   "format_version": 35,
-  "written_by": "RayCrafter 0.0.16.dev142+g7d3bef78e",
+  "written_by": "RayCrafter 0.0.16.dev157+g0324c7a37",
   "elements": [
     {
       "type": "black_box",
@@ -37,7 +37,8 @@
         "compress_y": 0.0,
         "angle_deg": 0.0
       },
-      "pivot_z_mm": null
+      "pivot_z_mm": null,
+      "scan_angles_deg": []
     },
     {
       "kind": "beam",
@@ -57,7 +58,8 @@
         "compress_y": 0.0,
         "angle_deg": 0.0
       },
-      "pivot_z_mm": null
+      "pivot_z_mm": null,
+      "scan_angles_deg": []
     },
     {
       "kind": "beam",
@@ -77,7 +79,8 @@
         "compress_y": 0.0,
         "angle_deg": 0.0
       },
-      "pivot_z_mm": null
+      "pivot_z_mm": null,
+      "scan_angles_deg": []
     },
     {
       "kind": "beam",
@@ -97,7 +100,8 @@
         "compress_y": 0.0,
         "angle_deg": 0.0
       },
-      "pivot_z_mm": null
+      "pivot_z_mm": null,
+      "scan_angles_deg": []
     },
     {
       "kind": "beam",
@@ -117,7 +121,8 @@
         "compress_y": 0.0,
         "angle_deg": 0.0
       },
-      "pivot_z_mm": null
+      "pivot_z_mm": null,
+      "scan_angles_deg": []
     },
     {
       "kind": "beam",
@@ -137,7 +142,8 @@
         "compress_y": 0.0,
         "angle_deg": 0.0
       },
-      "pivot_z_mm": null
+      "pivot_z_mm": null,
+      "scan_angles_deg": []
     },
     {
       "kind": "beam",
@@ -157,7 +163,8 @@
         "compress_y": 0.0,
         "angle_deg": 0.0
       },
-      "pivot_z_mm": null
+      "pivot_z_mm": null,
+      "scan_angles_deg": []
     },
     {
       "kind": "beam",
@@ -177,7 +184,8 @@
         "compress_y": 0.0,
         "angle_deg": 0.0
       },
-      "pivot_z_mm": null
+      "pivot_z_mm": null,
+      "scan_angles_deg": []
     }
   ],
   "selected_field": 0,
@@ -237,6 +245,7 @@
   "source_medium_before_phantom": null,
   "source_gap_tissue": null,
   "light_guide": null,
+  "scan_pattern": "lines_and_outline",
   "imported_from": null,
   "named_designs": []
 }
