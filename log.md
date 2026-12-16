@@ -744,3 +744,14 @@ divergence row has a floor of 0.1 urad (`tolerances.DIVERGENCE`): an ideal relay
 **Why:** both are limits of the comparison, not of RayCrafter's export; a false Fail would hide the rows
 that do test the design. Not added: a Zemax step for the chief ray on scanner 2's face per configuration,
 as RayCrafter's `footprint_diagram` refuses a fold mirror's face and the back aperture is its image.
+
+## 2026-12-16: The order of a coordinate break's tilts is settled by a Zemax probe, not by the documentation (#202)
+**Decision:** a hand-written file (`designs/from_zemax/coordbrk_tilt_order`: one break tilted 30, 40, 50 degrees about
+x, y, z, order 0, a dummy surface and an image) is run in Zemax with no new script step: `make_zemax_reference.py`
+already writes each surface's global orientation matrix, vertex and the chief ray there. `coordbrk_tilt_order.py` holds
+the four predictions (Rx.Ry.Rz and Rz.Ry.Rx, right- and left-handed) and decides. A collimating OAP with a two-axis
+break (`oap_collimating_90deg`, from RayCrafter) checks the case that matters: its light must leave along +x.
+**Why:** Optiland 0.6.3 reads Rz.Ry.Rx, Zemax's documentation says Rx.Ry.Rz, and RayCrafter's export assumes the
+latter; the upstream report (#202) and RayCrafter's export both rest on a reading of the documentation, and every
+file Zemax has checked tilts one axis per break. The probe has no `design.json` (no page, as for `Cousa_wide_field`):
+it is a check of the file format, not a lens; it sits in `from_zemax/` because Zemax reads it as authored.

@@ -77,6 +77,8 @@ evaluation_tools/
     image_height_angles.py   the beam angle of a field given as a real image height (RayCrafter's chief
                              ray lands there), and RayCrafter's rays at Zemax's pupil points at that angle
     zemax_settings.py        what that run does for each design
+    coordbrk_tilt_order.py   which order Zemax turns a coordinate break's tilts in: the four predictions, and the decision
+                             on a run of `designs/from_zemax/coordbrk_tilt_order` (and the exit direction of `oap_collimating_90deg`), evaluation #202
     zemax_light_guide.py     that run's direct trace of a light guide's ray set (`light_guide_rays` in the settings;
                              numpy only, as the Zemax PC has no scipy)
     zemax_pop.py             the opt-in Physical Optics Propagation step (`"pop"` in zemax_analyses.json, #160)
@@ -241,6 +243,10 @@ designs/blackbox/<lens>/   (a vendor's black-box lens, e.g. Thorlabs SL50-2P2, o
                            raycrafter_lenses lists the catalogue lenses behind the box, for RayCrafter;
                            raycrafter_coverslip and raycrafter_image_medium, its cover glass and the
                            medium behind it
+
+designs/from_zemax/coordbrk_tilt_order/   a probe, not a lens: a hand-written `.zmx` (never saved by Zemax) of one coordinate
+                           break tilted about all three axes, with zemax_analyses.* and no design.json (no page, as for
+                           Cousa_wide_field); `coordbrk_tilt_order.py` decides from Zemax's output (evaluation #202)
 
 designs/SMOD4.5/, designs/twinkle_excitation/
                            redirects only: the designs' old addresses, linked from Optiland's

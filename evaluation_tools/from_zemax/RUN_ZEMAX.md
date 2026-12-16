@@ -76,6 +76,23 @@ uv run make_zemax_reference.py --pending --list
 uv run make_zemax_reference.py galvo_mid_path_4f xy_galvos_close_coupled obstruction_ideal_f5 obstruction_decentred_after_fold
 ```
 
+## The order of a coordinate break's tilts (evaluation #202, raycrafter #407)
+
+Two designs; both are ordinary runs (no new step; the script already writes every surface's global
+orientation matrix and the chief ray there to `surfaces.csv`). `coordbrk_tilt_order` is a hand-written
+file of one break tilted 30, 40 and 50 degrees about x, y and z (order 0) with a dummy surface and an
+image after it, in `designs/from_zemax/`; `oap_collimating_90deg` is RayCrafter's export of a collimating
+off-axis parabola whose break is tilted about two axes, in `designs/from_raycrafter/`. Each design's
+`zemax_analyses.md` has the numbers expected and what counts as a pass. In the `from_zemax` folder:
+
+```
+uv run make_zemax_reference.py coordbrk_tilt_order oap_collimating_90deg --list
+uv run make_zemax_reference.py coordbrk_tilt_order oap_collimating_90deg
+```
+
+Afterwards, on any machine, `uv run python -m evaluation_tools.from_zemax.coordbrk_tilt_order` says which
+order the first design shows (add `--oap` for the second's exit direction).
+
 ## Light guides (`light_guide_*`, raycrafter #330)
 
 Four fibre-end designs in `designs/from_raycrafter/`. Zemax is not asked for its field analyses (a
