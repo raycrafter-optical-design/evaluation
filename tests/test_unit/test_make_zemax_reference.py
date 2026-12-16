@@ -459,6 +459,20 @@ def test_a_design_is_pending_again_when_its_settings_ask_for_more_than_its_run_h
     assert zemax_settings.pending_reason(tmp_path / "current") is None
 
 
+def test_a_design_is_not_pending_for_an_analysis_added_to_skip(tmp_path):
+    # Skipping an analysis asks Zemax for nothing the run does not hold (the cylinders' Wavefront
+    # Map and FFT MTF, #400); anything else changed with it still makes the run pending.
+    old = {"zmx": "a.zmx", "sampling": {"ray_rings": 10}}
+    skipped = {"zmx": "a.zmx", "sampling": {"ray_rings": 10, "skip": ["wavefront_map", "fft_mtf"]}}
+    write_design(tmp_path / "skipped", skipped, old)
+    assert zemax_settings.pending_reason(tmp_path / "skipped") is None
+    finer = {"zmx": "a.zmx", "sampling": {"ray_rings": 12, "skip": ["fft_mtf"]}}
+    write_design(tmp_path / "finer", finer, old)
+    reason = zemax_settings.pending_reason(tmp_path / "finer")
+    assert reason is not None and "sampling.ray_rings: 10 -> 12" in reason
+    assert "skip" not in reason
+
+
 def test_a_design_with_no_run_says_so(tmp_path):
     write_design(tmp_path / "new", {"zmx": "a.zmx"})
     assert zemax_settings.pending_reason(tmp_path / "new") == "no run yet"

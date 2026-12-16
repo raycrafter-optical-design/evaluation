@@ -28,3 +28,16 @@ chief ray at 0 and 0.87252 mm.
 
 **Pass:** no `as_exported:` warning; Zemax's EFL 50.000 mm (y-z plane); the rays at the image
 within 1e-4 mm of RayCrafter's, in x and y; the RMS spot radii within 1 %.
+
+## Not asked
+
+The FFT MTF and the Wavefront Map are skipped (`sampling.skip`): the line foci give the wavefront
+more waves than Zemax's grid holds ("Sampling too low" on the first run, 2026-12-16), and
+RayCrafter refuses both for cylinders ([raycrafter #400](https://github.com/raycrafter-optical-design/raycrafter/issues/400)).
+Skipping them does not make the run pending.
+
+## Result (Zemax run of 2026-12-16)
+
+Every row matches. Zemax holds the second lens's radius as the toroid's radius of rotation and its
+y section flat, as written. From Zemax's own rays at the image, extrapolated to the axis: the y
+section focuses 33.4072 mm and the x section 46.7036 mm behind the second lens, as RayCrafter's.

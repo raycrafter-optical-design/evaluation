@@ -28,3 +28,10 @@ RayCrafter, y section: EFL 50.000 mm, BFL 46.7036 mm; the x section has no power
 
 **Pass:** no `as_exported:` warning; Zemax's EFL 50.000 mm (its paraxial trace is in the y-z plane);
 the rays at the image within 1e-4 mm of RayCrafter's; the RMS spot radii within 1 %.
+
+## Not asked
+
+The FFT MTF and the Wavefront Map are skipped (`sampling.skip`): the line focus gives the wavefront
+more waves than Zemax's grid holds ("Sampling too low" on the first run, 2026-12-16), and
+RayCrafter refuses both for cylinders ([raycrafter #400](https://github.com/raycrafter-optical-design/raycrafter/issues/400)).
+Skipping them does not make the run pending.

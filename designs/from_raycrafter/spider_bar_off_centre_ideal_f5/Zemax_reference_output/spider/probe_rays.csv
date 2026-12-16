@@ -1,0 +1,10 @@
+label,x_aimed_mm,y_aimed_mm,px,py,x_at_spider_mm,y_at_spider_mm,ErrorCode,vignetteCode
+"arm at 0 deg, +0.4 mm across",6.0,1.4,0.6,0.13999999999999999,6.0,1.4,0,2
+"arm at 0 deg, -0.4 mm across",6.0,0.6,0.6,0.06,6.0,0.6,0,2
+"arm at 0 deg, +0.6 mm across",6.0,1.6,0.6,0.16,6.0,1.6,0,0
+"arm at 0 deg, -0.6 mm across",6.0,0.4,0.6,0.04,6.0,0.4,0,0
+"arm at 180 deg, +0.4 mm across",-4.0,0.6,-0.4,0.06,-4.0,0.6,0,2
+"arm at 180 deg, -0.4 mm across",-4.0,1.4,-0.4,0.13999999999999999,-4.0,1.4,0,2
+"arm at 180 deg, +0.6 mm across",-4.0,0.4,-0.4,0.04,-4.0,0.4,0,0
+"arm at 180 deg, -0.6 mm across",-4.0,1.6,-0.4,0.16,-4.0,1.6,0,0
+"along y from the centre, 5 mm (no vane there)",1.0,6.0,0.1,0.6,1.0,6.0,0,0

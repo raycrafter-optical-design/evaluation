@@ -13,7 +13,7 @@
  "wavelengths_um": [
   0.55
  ],
- "lede": "Awaiting a Zemax run. A Newtonian whose four spider vanes are in the exported file (Zemax's SPID): the light through on the axis and single rays either side of each vane's edge. The expected numbers are in zemax_analyses.md.",
+ "lede": "A Newtonian whose four vanes at 0 degrees are in the exported file (Zemax's SPID). Zemax blocks and passes the same probe rays either side of each vane, and lets through 93.62 % on the axis, the exact share. Partial: RayCrafter's fraction_through is 0.10 % low (raycrafter #424: its fix, in review, is not in this pin), and the MTF, cause not found.",
  "findings": [],
  "export_leaves_out": [
   "- which lenses form an assembly (they come back as separate lenses)"

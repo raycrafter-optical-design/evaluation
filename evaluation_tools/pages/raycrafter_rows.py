@@ -85,6 +85,20 @@ def is_mtf_sampling_warning(text: str) -> bool:
     return "/fft_mtf:" in text and "Sampling too low" in text
 
 
+def is_unscored_sampling_warning(text: str, fields: list[dict]) -> bool:
+    """Whether a Zemax warning is "Sampling too low" from an analysis no row scores: the FFT
+    MTF (the MTF rows say "not comparable" instead), or a Wavefront Map where no field compares
+    it (``rms_wavefront_waves_through``), as for a cylindrical lens, whose line focus gives
+    Zemax's map more waves than its grid holds and whose wavefront RayCrafter refuses (#400)."""
+    if is_mtf_sampling_warning(text):
+        return True
+    return (
+        "/wavefront_map:" in text
+        and "Sampling too low" in text
+        and not any("rms_wavefront_waves_through" in field for field in fields)
+    )
+
+
 def field_curvature_rows(results: dict) -> list[dict]:
     """Field curvature, tangential and sagittal; none where RayCrafter gives none."""
     if "field_curvature" not in results:

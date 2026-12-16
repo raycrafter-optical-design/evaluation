@@ -13,6 +13,6 @@
  "wavelengths_um": [
   0.55
  ],
- "lede": "Awaiting a Zemax run. One galvo behind a relay that images the beam onto it; each scan position is a Zemax configuration, compared with RayCrafter's field at the same angle. The expected numbers are in zemax_analyses.md.",
+ "lede": "One galvo behind a relay that images the beam onto it; each scan position is a Zemax configuration. Every row matches, the file at rest and each of its configurations: chief rays, spots and rays one by one.",
  "findings": []
 }

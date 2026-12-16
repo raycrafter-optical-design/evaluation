@@ -32,6 +32,7 @@ Run on a Zemax output (the second design's with ``--oap``)::
 from __future__ import annotations
 
 import csv
+import json
 import sys
 from pathlib import Path
 from typing import Any
@@ -208,18 +209,34 @@ def report(path: Path) -> str:
     return "\n".join(lines)
 
 
+def mirrors_in_front_of_image(system_path: Path) -> int:
+    """How many mirror surfaces (glass ``MIRROR``) a Zemax run's ``system.json`` holds in front
+    of its image surface."""
+    system = json.loads(system_path.read_text(encoding="utf-8"))
+    return sum(surface["material"] == "MIRROR" for surface in system["surfaces"][:-1])
+
+
 def exit_direction(path: Path) -> dict[str, Any]:
     """Where the collimated beam of ``oap_collimating_90deg`` leaves, from Zemax's output.
 
     The chief ray's local direction cosines at the image surface, turned by that surface's
-    global orientation matrix. The image is the last surface of the file.
+    global orientation matrix. The image is the last surface of the file. The number of mirrors
+    in front of it is read from ``system.json`` beside ``path``.
+
+    After an odd number of mirrors the direction cosines that Zemax's batch ray trace gives are
+    the negative of the light's direction in the surface's own axes (whose z then points against
+    the light, as its negative thicknesses say), so they are negated here. Zemax's own positions
+    show it: in this design's run the chief ray goes from P, the global origin, to (160, 0, 0) mm
+    on the image, while its cosines turned by the image's matrix point along -x; the same holds
+    on every surface after one mirror of the fold designs (fold_periscope, fold_one_away,
+    fold_SMOD45, obstruction_decentred_after_fold), and not after two (newtonian_200mm_f5).
 
     Returns
     -------
     dict
         ``direction`` (global L, M, N), ``position_mm`` (the image surface's global vertex plus
-        the chief ray's local x and y, turned the same way) and ``off_axis_deg`` (the angle
-        between ``direction`` and +x).
+        the chief ray's local x and y, turned the same way), ``mirrors`` (in front of the image)
+        and ``off_axis_deg`` (the angle between ``direction`` and +x).
     """
     with path.open(encoding="utf-8", newline="") as stream:
         rows = list(csv.DictReader(stream))
@@ -228,11 +245,13 @@ def exit_direction(path: Path) -> dict[str, Any]:
     local = np.array([float(image[f"chief_{axis}"]) for axis in "LMN"])
     vertex = np.array([float(image[f"global_{axis}_mm"]) for axis in "xyz"])
     on_surface = np.array([float(image["chief_X"]), float(image["chief_Y"]), 0.0])
-    direction = matrix @ local
+    mirrors = mirrors_in_front_of_image(path.with_name("system.json"))
+    direction = (-1.0 if mirrors % 2 else 1.0) * (matrix @ local)
     cosine = np.clip(direction @ np.array([1.0, 0.0, 0.0]) / np.linalg.norm(direction), -1, 1)
     return {
         "direction": direction,
         "position_mm": vertex + matrix @ on_surface,
+        "mirrors": mirrors,
         "off_axis_deg": float(np.degrees(np.arccos(cosine))),
     }
 
@@ -249,6 +268,7 @@ def main() -> int:
         return 1
     if oap:
         found = exit_direction(path)
+        print(f"Mirrors in front of the image: {found['mirrors']}")
         print("Chief ray leaves along (global L, M, N):", np.round(found["direction"], 9))
         print("and meets the image at (global mm):", np.round(found["position_mm"], 6))
         print(f"Angle from +x: {found['off_axis_deg']:.6f} deg (pass: under 0.001)")

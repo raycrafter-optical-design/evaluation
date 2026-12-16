@@ -764,3 +764,17 @@ identity, `tolerances.SEIDEL`. (3) Spiders (raycrafter #393, #418): an opt-in `s
 yet run, counts the on-axis light through over a turned 600-ray grid and traces single rays either side of a vane.
 **Why:** the waves table already gives S to 1000 times the precision asked; a grid count of the light through is
 good to 2e-5, where a hexapolar ray count cannot tell 0.1 %.
+
+## 2026-12-16: Zemax's run of 11 designs: what the comparison reads anew, and the direction behind a mirror
+**Decision:** (1) After an odd number of mirrors, the direction cosines of Zemax's batch ray trace are the negative of
+the light's direction in the surface's axes (shown by its own positions on five folded designs), so
+`coordbrk_tilt_order.exit_direction` negates them there. (2) The prescription reads what `system.json` lacks from
+`saved_by_zemax.zmx` (`saved_shapes.py`: a toroid's radius of rotation, `SQAP`, `OBSC`), and an exported off-axis
+parabola's path distances from Zemax's global vertices (P is its second break's origin). (3) An analysis added to
+`sampling.skip` does not make a run pending (the cylinders' FFT MTF and Wavefront Map). (4) The per-field divergence
+row takes the 0.1 urad floor of the scan positions' row, only where the percentage alone would not match.
+**Why:** each Fail they removed was the comparison's, not RayCrafter's or Zemax's; ray-by-ray rows matched to 1e-10 mm.
+Also (5): an obstruction with a body and vanes is two surfaces in the file (`OBSC`, then `SPID` at no distance) and one
+element of the project; `folds.is_spider_of_body` joins them, and a bar's vanes alone have a body of size 0.
+Also (6): a ray fan whose every ray both programs stop (it lies along a vane) is left out of the fan row, named in its
+note, instead of making the row's difference NaN and a Fail.

@@ -114,7 +114,10 @@ def test_only_designs_that_ask_are_compared_and_a_new_one_waits_for_zemax():
     variant = REPO / "designs/from_raycrafter/curved_mirror_sphere_f5_stop_at_centre"
     bench = Bench(empty=True)
     bench.load_project(variant / "curved_mirror_sphere_f5_stop_at_centre.raycrafter")
-    assert compare_seidel(variant, bench)["not_run"]
+    # Zemax's run of 2026-12-16: coma, astigmatism and distortion vanish with the stop at the centre.
+    found = compare_seidel(variant, bench)
+    assert found["worst_total_difference_mm"] < 1e-8
+    assert np.allclose(found["totals"]["zemax_mm"], [0.025, 0, 0, -0.000762, 0], atol=1e-6)
     assert compare_seidel(REPO / "designs/from_raycrafter/fold_periscope", bench) is None
     turned = np.array([-0.025, 0, 0, 0, 0])
     assert opposite_signs("M", turned, -turned, 1e-6) == ["S1 of M"]

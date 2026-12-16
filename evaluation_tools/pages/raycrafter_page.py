@@ -39,7 +39,7 @@ from evaluation_tools.pages.raycrafter_rows import (
     field_curvature_rows,
     first_order_rows,
     glass_rows,
-    is_mtf_sampling_warning,
+    is_unscored_sampling_warning,
     light_through_rows,
     mirror_rows,
     mirrored_pupil,
@@ -108,9 +108,11 @@ def verdict_rows(results: dict) -> list[dict]:
     fields, unit = results["fields"], results["field_unit"]
     prescription = results["prescription"]
     # Zemax's remarks on the accuracy of an analysis are not about how it read the file.
-    # Only those of the FFT MTF, which the MTF rows report as not comparable; a warning of
-    # any other analysis stays in the row.
-    sampling = [text for text in results["zemax_warnings"] if is_mtf_sampling_warning(text)]
+    # Only those of an analysis no row scores (the FFT MTF, which the MTF rows report as not
+    # comparable; a Wavefront Map no row compares); a warning of any other stays in the row.
+    sampling = [
+        text for text in results["zemax_warnings"] if is_unscored_sampling_warning(text, fields)
+    ]
     warnings = [text for text in results["zemax_warnings"] if text not in sampling]
     explained = []
     if results["afocal"]:

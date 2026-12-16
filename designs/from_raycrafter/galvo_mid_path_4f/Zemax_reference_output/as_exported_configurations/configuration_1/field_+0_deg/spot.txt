@@ -1,0 +1,22 @@
+Listing of Spot Diagram Data
+
+File : galvo_mid_path_4f.zmx
+Title: 
+Date : 16/12/2026
+Configuration 1 of 5
+
+Angle in degrees
+Image units: Millimeters
+Reference  : Centroid
+Reference  : Centroid
+Surface    : Image
+Wavelength : Monochromatic at 0.55 µm
+
+                              	X                	Y
+Field coordinate  :	  0.00000000E+00	  0.00000000E+00
+Image coordinate  :	 -1.39078514E-17	 -8.67114294E+00
+RMS Spot Radius   :	  6.07272376E+01 µm
+RMS Spot X Size   :	  2.68789005E+01 µm
+RMS Spot Y Size   :	  5.44547711E+01 µm
+Max Spot Radius   :	  1.35393919E+02 µm
+

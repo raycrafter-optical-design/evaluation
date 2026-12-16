@@ -13,6 +13,6 @@
  "wavelengths_um": [
   0.55
  ],
- "lede": "Awaiting a Zemax run. A spider of two vanes (a bar) off the axis in front of an ideal F/5 lens: the light through on the axis and single rays either side of the bar's edges. The expected numbers are in zemax_analyses.md.",
+ "lede": "A bar of two vanes off the axis in front of an ideal F/5 lens. Zemax blocks and passes the same probe rays, and lets through 93.67 % on the axis, the exact share. Partial: RayCrafter's fraction_through is 0.43 % high (raycrafter #424: its fix, in review, is not in this pin), and the MTF by 0.005.",
  "findings": []
 }
