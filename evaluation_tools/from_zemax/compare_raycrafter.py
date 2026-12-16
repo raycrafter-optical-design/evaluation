@@ -72,12 +72,14 @@ from evaluation_tools.from_zemax.image_height_angles import (
     stopped_at_pupil_points,
 )
 from evaluation_tools.from_zemax.make_zemax_reference import FIELD_SCAN_POINTS
+from evaluation_tools.from_zemax.optiland_fields import settings_of as zemax_settings_of
 from evaluation_tools.from_zemax.psf_sections import FieldToDraw, psf_section_results
 from evaluation_tools.from_zemax.pupil_share import pupil_share
 from evaluation_tools.from_zemax.raycrafter_rays_focus import (
     rays_one_by_one,
     through_focus_of_field,
 )
+from evaluation_tools.from_zemax.zemax_settings import planned_systems
 from evaluation_tools.grid_distortion_plot import grid_distortion_comparison_figure
 from evaluation_tools.image_simulation_figure import FOLDER as IMAGE_SIMULATION_FOLDER
 from evaluation_tools.image_simulation_figure import image_simulation_figure
@@ -156,31 +158,48 @@ def authored_galvo_results(design_dir: Path) -> dict:
     }
 
 
-def refusal_of_file_as_authored(design_dir: Path) -> str:
-    """Why RayCrafter refuses the file it is compared on, where that is the file as authored
-    (Zemax made no field sweep or galvo scan of it, or has not been run yet); empty if it loads
-    it, or is compared on another system.
+def compared_on_file_as_authored(design_dir: Path) -> bool:
+    """Whether RayCrafter is compared on the file as authored, with its own fields.
+
+    That is so unless the design's settings (``zemax_analyses.json``) plan a field sweep or a
+    galvo scan, which are made on a file Zemax saved. The settings are read, not the output
+    folders, so the answer is the same before a Zemax run as after it (evaluation #198).
+    """
+    planned = planned_systems(zemax_settings_of(design_dir))
+    return not any(system in planned for system in (SYSTEM, GALVO_SYSTEM, AUTHORED_GALVO_SYSTEM))
+
+
+def import_file_as_authored(design_dir: Path) -> tuple[str, tuple[Bench, list[str]] | None]:
+    """Import the file RayCrafter is compared on, if that is the file as authored.
+
+    Returns ``(refusal, imported)``. ``refusal`` is why RayCrafter's import refuses the file
+    (empty if it loads it, or if the design is compared on another system). ``imported`` is
+    the bench and import notes, for ``open_bench`` to adjust, or None. Only the import's own
+    refusal is caught: an error in a later adjustment step is not a refusal.
 
     A refusal needs no Zemax run, so it is recorded before one as well as after: a Fail row with
     RayCrafter's message, shown first (``CLAUDE.md``, "Failures must be prominent"; evaluation
     #196). The paths of this machine are left out of the message.
     """
-    reference = zemax.reference_folder(design_dir)
-    if any(
-        (reference / system).exists() for system in (SYSTEM, GALVO_SYSTEM, AUTHORED_GALVO_SYSTEM)
-    ):
-        return ""
-    saved = reference / system_of(design_dir) / "system.zmx"
+    if not compared_on_file_as_authored(design_dir):
+        return "", None
+    saved = zemax.reference_folder(design_dir) / system_of(design_dir) / "system.zmx"
     authored = single_file(design_dir, ".zmx").resolve()
     try:
-        open_bench(design_dir)
+        return "", import_system(design_dir)
     except ValueError as error:
-        return (
+        message = (
             str(error)
             .replace(str(saved.resolve()), saved.name)
             .replace(str(authored), authored.name)
         )
-    return ""
+        return message, None
+
+
+def refusal_of_file_as_authored(design_dir: Path) -> str:
+    """Why RayCrafter refuses the file it is compared on, where that is the file as authored;
+    empty if it loads it, or is compared on another system (``import_file_as_authored``)."""
+    return import_file_as_authored(design_dir)[0]
 
 
 def settings_of(design_dir: Path) -> dict:
@@ -189,12 +208,27 @@ def settings_of(design_dir: Path) -> dict:
     return json.loads(path.read_text(encoding="utf-8")) if path.exists() else {}
 
 
-def open_bench(design_dir: Path, system: str | None = None) -> tuple[Bench, list[str]]:
-    """A system (default: ``system_of``) as RayCrafter imports it, and its import notes."""
+def import_system(design_dir: Path, system: str | None = None) -> tuple[Bench, list[str]]:
+    """A system (default: ``system_of``) as RayCrafter's import gives it, and its import notes.
+
+    Raises ``ValueError`` if the import refuses the file.
+    """
     bench = Bench(empty=True)
     system = system or system_of(design_dir)
     saved = zemax.reference_folder(design_dir) / system / "system.zmx"
     notes = list(bench.load_zmx(saved if saved.exists() else single_file(design_dir, ".zmx")))
+    return bench, notes
+
+
+def open_bench(
+    design_dir: Path,
+    system: str | None = None,
+    imported: tuple[Bench, list[str]] | None = None,
+) -> tuple[Bench, list[str]]:
+    """A system (default: ``system_of``) as RayCrafter imports it, with the design's own
+    adjustments, and its notes. ``imported`` is the system already imported (``import_system``),
+    to avoid importing it again."""
+    bench, notes = imported or import_system(design_dir, system)
     settings = settings_of(design_dir)  # adjustments, each with a reason
     widening = settings.get("paraxial_lens_diameter_mm")
     if widening:
@@ -1520,7 +1554,7 @@ def main(design_dir: Path) -> None:
         "import_notes": [],
         "figs": {},
     }
-    refusal = refusal_of_file_as_authored(design_dir)
+    refusal, imported = import_file_as_authored(design_dir)
     if refusal:  # nothing else can be compared (evaluation #196)
         results["import_refused"] = refusal
         write_results(results, output)
@@ -1529,7 +1563,7 @@ def main(design_dir: Path) -> None:
     # tilted plate rules out a field sweep), has no fields to compare: only the galvo scan. Its
     # file is then opened only by authored_galvo_results, which records a refusal as a Fail row.
     if (zemax.reference_folder(design_dir) / system_of(design_dir)).exists():
-        bench, results["import_notes"] = open_bench(design_dir)
+        bench, results["import_notes"] = open_bench(design_dir, imported=imported)
         results[system_of(design_dir)] = compare_fields(bench, design_dir)
         results["figs"] = overlay_figures(bench, design_dir, output)
         sweep = results[system_of(design_dir)]

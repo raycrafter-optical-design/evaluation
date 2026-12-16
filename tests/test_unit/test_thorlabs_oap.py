@@ -134,6 +134,14 @@ def test_optiland_is_given_the_1_degree_field_zemax_is_given(part, tmp_path):
     assert np.linalg.norm(centroid_mm() - on_axis_mm) > 0.5
 
 
+@pytest.mark.parametrize("part", PARTS)
+def test_optilands_results_were_made_with_the_1_degree_field(part):
+    # Fails if give_fields_set_for_zemax is removed from analyze_zmx (#198); compare_optiland's
+    # call is checked in test_compare_zemax.py, as no Zemax run exists here yet to compare.
+    results_file = oap_folder(part) / "optiland_analysis" / "results.json"
+    assert json.loads(results_file.read_text("utf-8"))["fields_deg"] == [0, 1]
+
+
 REFUSAL = (
     "Could not load {part}-Zemax-ZMX.zmx: The curved mirror at surface 2 is tilted or decentred "
     "(SCBD); RayCrafter's curved mirrors are on the axis, at normal incidence."

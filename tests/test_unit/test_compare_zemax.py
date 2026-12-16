@@ -468,3 +468,31 @@ def test_divergence_rows_split_clear_and_stopped_fields() -> None:
     # The stopped field is judged on the rays that get through, not on Zemax's operand.
     assert "1077" not in str(rows[1].get("difference", ""))
     assert divergence_rows([clear])[0]["label"].endswith("every field")
+
+
+def test_optiland_is_given_the_fields_zemax_was_given_when_fields_are_compared(
+    monkeypatch, tmp_path
+):
+    # compare_fields must call give_fields_set_for_zemax with the run's settings, or Optiland
+    # traces the file's own fields instead of Zemax's (evaluation #196, #198).
+    from evaluation_tools.from_zemax import compare_optiland
+
+    reference = zemax_reference.reference_folder(tmp_path)
+    (reference / "own_fields").mkdir(parents=True)
+    (reference / "own_fields" / "system.json").write_text("{}")
+    (reference / "run.json").write_text('{"settings": {"own_fields": {"set_fields": true}}}')
+    given = []
+
+    class Stop(Exception):
+        pass
+
+    def record(op, run_settings):
+        given.append(run_settings)
+        raise Stop
+
+    monkeypatch.setattr(compare_optiland, "load", lambda *args, **kwargs: object())
+    monkeypatch.setattr(compare_optiland.zemax, "with_apodization_factor", lambda d, f: d)
+    monkeypatch.setattr(compare_optiland, "give_fields_set_for_zemax", record)
+    with pytest.raises(Stop):
+        compare_optiland.compare_fields(tmp_path, "own_fields", tmp_path / "f.zmx", tmp_path)
+    assert given == [{"own_fields": {"set_fields": True}}]

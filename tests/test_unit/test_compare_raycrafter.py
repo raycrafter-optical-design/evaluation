@@ -170,6 +170,7 @@ def test_a_design_with_only_the_authored_scan_records_a_refusal(monkeypatch, tmp
     # With no field system, the file is opened only where a refusal becomes a Fail row.
     monkeypatch.setattr(compare_raycrafter.zemax, "reference_folder", lambda design_dir: tmp_path)
     (tmp_path / compare_raycrafter.AUTHORED_GALVO_SYSTEM).mkdir()
+    (tmp_path / "zemax_analyses.json").write_text('{"as_authored": {}}')
     (tmp_path / "file.zmx").write_text("")
     monkeypatch.setattr(
         compare_raycrafter, "system_of", lambda design_dir: "field_sweep_flat_image"
@@ -188,6 +189,68 @@ def test_a_design_with_only_the_authored_scan_records_a_refusal(monkeypatch, tmp
     compare_raycrafter.main(tmp_path)
     written = json.loads((tmp_path / "raycrafter_analysis" / "zemax_comparison.json").read_text())
     assert written["as_authored_import_refused"] == "a tilted galvo"
+
+
+def planned_design(tmp_path, settings):
+    """A design folder with these Zemax settings and a file, no Zemax output."""
+    (tmp_path / "zemax_analyses.json").write_text(json.dumps(settings))
+    (tmp_path / "file.zmx").write_text("")
+    return tmp_path
+
+
+@pytest.mark.parametrize(
+    "planned", ["field_sweep_flat_image", "as_authored", "as_authored_flat_image"]
+)
+def test_a_planned_field_sweep_or_galvo_scan_is_not_compared_on_the_file_as_authored(
+    monkeypatch, tmp_path, planned
+):
+    # Decided from the settings, so a design Zemax has not been run on yet is not refused early
+    # on a file its planned load may open (evaluation #198).
+    settings = {
+        "field_sweep": {"also_flat_image": True},
+        "as_authored": {"also_flat_image": True},
+    }
+    settings = {key: value for key, value in settings.items() if planned.startswith(key)}
+    design = planned_design(tmp_path, settings)
+
+    def refuse(design_dir, system=None):
+        raise ValueError("would refuse")
+
+    monkeypatch.setattr(compare_raycrafter, "import_system", refuse)
+    assert not compare_raycrafter.compared_on_file_as_authored(design)
+    assert compare_raycrafter.refusal_of_file_as_authored(design) == ""
+
+
+def test_a_design_with_its_own_fields_is_compared_on_the_file_as_authored(tmp_path):
+    design = planned_design(tmp_path, {"own_fields": {}})
+    assert compare_raycrafter.compared_on_file_as_authored(design)
+
+
+def test_only_the_imports_refusal_is_a_refusal_not_an_adjustment_error(monkeypatch, tmp_path):
+    design = planned_design(tmp_path, {"own_fields": {}})
+    (design / compare_raycrafter.SETTINGS_FILE).write_text(
+        json.dumps({"paraxial_lens_diameter_mm": {"value": 10, "why": "test"}})
+    )
+
+    class LoadedBench:
+        def load_zmx(self, path):
+            return ["a note"]
+
+    def broken_adjustment(bench, diameter_mm):
+        raise ValueError("the adjustment broke")
+
+    monkeypatch.setattr(compare_raycrafter, "Bench", lambda empty: LoadedBench())
+    monkeypatch.setattr(compare_raycrafter, "widen_paraxial_lenses", broken_adjustment)
+
+    # The import loads, so there is no refusal and the bench is kept for the comparison ...
+    refusal, imported = compare_raycrafter.import_file_as_authored(design)
+    assert refusal == "" and imported[1] == ["a note"]
+    # ... and the error of the adjustment step surfaces as an error, not as a refusal.
+    with pytest.raises(ValueError, match="the adjustment broke"):
+        compare_raycrafter.open_bench(design, imported=imported)
+    (compare_raycrafter.zemax.reference_folder(design) / "own_fields").mkdir(parents=True)
+    with pytest.raises(ValueError, match="the adjustment broke"):
+        compare_raycrafter.main(design)
 
 
 def test_wavelengths_are_matched_to_within_rounding():
