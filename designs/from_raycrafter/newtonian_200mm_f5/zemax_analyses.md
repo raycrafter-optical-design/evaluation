@@ -26,15 +26,28 @@ run, with its Diffraction Encircled Energy (`encircled_energy`), 12 rings (469 r
 
 ## Expected
 
-RayCrafter (pinned dev 86b74d3): EFL 1000 mm, F/5. RMS spot radius (about the centroid) 0.000,
-8.812 and 18.044 um at 0, 0.25 and 0.5 deg; chief ray at 0, 4.36335 and 8.72687 mm. (#369's
-comment gives 8.88 um at 0.25 deg; the pinned RayCrafter gives 8.812 with any number of rings.)
-Light stopped: 6.40 % by area (5.40 % the diagonal's shadow, eps squared, and about 1 % the vanes,
-#369); RayCrafter's vignetting analysis gives 6.17, 6.83 and 5.67 % at 0, 0.25 and 0.5 deg. Of the
-469 rays of 12 rings RayCrafter stops 31, 35 and 22, the shadow's and the vanes'.
+RayCrafter (pinned dev 86b74d3): EFL 1000 mm, F/5; chief ray at 0, 4.36335 and 8.72687 mm at 0, 0.25
+and 0.5 deg.
 
-**Pass:** no `as_exported:` warning; EFL 1000 mm; the RMS spot radii within 1 % off the axis and
-under 0.01 um on it; the rays that get through in both programs land within 1e-4 mm. **Expected to
-differ:** the rays stopped, as Zemax has no vanes: it stops only the shadow's rays, and the rays
-RayCrafter's vanes stop get through in Zemax (raycrafter #393). That row fails until the export
-writes the vanes.
+**What the rows compare.** Rays are stopped at every field, so the RMS spot is scored by the row
+"RMS spot radius, fields with rays stopped, against Zemax's own rays" (`stopped_spot_row`): Zemax's
+own 469 rays of 12 rings that get through, area-weighted (`area_weighted_rms`), against RayCrafter's
+rays launched at the same pupil points (`rms_spot_at_pupil_points`), summed over the points both let
+through. With the pinned RayCrafter at the 12-ring points: 0.000, 8.976 and 18.266 um at 0, 0.25
+and 0.5 deg (rays through 438, 434, 447). Zemax, which has no vanes, should let through what
+RayCrafter does with the vanes removed (450, 444, 447 rays) and give 0.000, 8.969 and 18.266 um.
+Zemax's RMS operand ignores apertures, so the plain "RMS spot radius" row is not scored.
+
+**Rays stopped** (Fail expected): RayCrafter stops 31, 35 and 22 of the 469 rays, Zemax the
+shadow's only (19, 25 and 22 by RayCrafter without vanes): the vanes are not in the exported file
+([raycrafter #393](https://github.com/raycrafter-optical-design/raycrafter/issues/393)). The design
+keeps its four 1 mm vanes so that this row fails, as the export does leave them out.
+
+For reference, not scored: light stopped 6.40 % by area (5.40 % the shadow, eps squared, about 1 %
+the vanes; #369). RayCrafter's own `rms_radius` reads 8.812 um at 0.25 deg, 0.84 % below the
+8.886 um that dense hexapolar sampling of its own rays converges to (#369's 8.88): its measuring
+rays under-weight the annulus ([raycrafter #410](https://github.com/raycrafter-optical-design/raycrafter/issues/410)).
+
+**Pass:** no `as_exported:` warning; EFL 1000 mm; the stopped-rays RMS spot row within its
+tolerance; the rays that get through in both programs within 1e-4 mm. The rays-stopped row fails
+until the export writes the vanes.

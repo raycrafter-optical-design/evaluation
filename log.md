@@ -726,7 +726,8 @@ used to stop them (10 of 469 on axis) and Zemax does not. #390 makes rims inclus
 page re-run; `export_zmx --check` finds every `.zmx` current (the four designs awaiting Zemax included).
 RayCrafter column 1266/66/18 to 1284/66/24; only the two Thorlabs OAPs moved: their import-refusal Fail row
 is gone, rays and spots match to 1e-11 mm, and the focal length (Zemax's parent focal length) and, at 1 deg,
-MTF and Strehl (RayCrafter declines: aberrations too large) fail. Where `own_fields.set_fields` gives Zemax
+Strehl (RayCrafter declines: aberrations too large) fail, and so does the on-axis MTF, 0.0104 / 0.0056 from Zemax's on a
+perfect mirror (raycrafter #409, cause not found). Where `own_fields.set_fields` gives Zemax
 fields the file lacks, RayCrafter imports a copy of the file with those fields (`compare_raycrafter.import_system`).
 **Why:** a beam added on the bench pivots at the source plane, not where the import puts Zemax's pupil: it
 put the 1 deg chief ray 7.4 um from Zemax's; through the import it lands within 1e-11 mm.
@@ -736,7 +737,10 @@ put the 1 deg chief ray 7.4 um from Zemax's; through the import it lands within 
 (the rays carried on from Zemax's exit pupil, the divergence instead of the RMS spot), which
 `scanner_relay_4f_ideal` needs; before, it was a Fail row. (2) Distortion, field curvature and the RMS
 wavefront against field that RayCrafter declines (cylindrical lenses: "Not yet for cylindrical lenses")
-are rows with no verdict and its reason, instead of a crash or no row.
+are rows with no verdict and its reason, instead of a crash or no row; only for its "not yet" reasons
+(`spot_convergence.NOT_YET_REFUSALS`): any other reason keeps its old result. (3) The scan positions'
+divergence row has a floor of 0.1 urad (`tolerances.DIVERGENCE`): an ideal relay's divergences are
+1e-10 urad, where a percentage is only rounding.
 **Why:** both are limits of the comparison, not of RayCrafter's export; a false Fail would hide the rows
 that do test the design. Not added: a Zemax step for the chief ray on scanner 2's face per configuration,
 as RayCrafter's `footprint_diagram` refuses a fold mirror's face and the back aperture is its image.

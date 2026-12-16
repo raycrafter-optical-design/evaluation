@@ -33,6 +33,9 @@ Thorlabs' file), F/2.22. RMS spot radius 0.000 um on the axis and 145.342 um at 
 centroid, 12 rings); chief ray at 0 and 0.886717 mm. No ray is stopped.
 
 **Pass:** no `as_exported:` warning; every ray at the image within 1e-4 mm of RayCrafter's; the
-RMS spot radius under 0.01 um on the axis and within 1 % at 1 deg. The focal length row is expected
-to fail as for Thorlabs' file (Zemax gives the parent focal length), and at 1 deg RayCrafter gives
-no MTF or Strehl ratio (aberrations too large for its diffraction calculation): Fail rows.
+RMS spot radius under 0.01 um on the axis and within 1 % at 1 deg. **Expected to fail**, as for
+Thorlabs' file: the focal length row (Zemax gives the parent focal length); the on-axis MTF, where
+RayCrafter's (its round-pupil diffraction limit) is up to 0.0104 below Zemax's FFT MTF on a perfect
+mirror for Thorlabs' file ([raycrafter #409](https://github.com/raycrafter-optical-design/raycrafter/issues/409),
+cause not found); and at 1 deg the MTF and Strehl ratio, which RayCrafter does not give
+(aberrations too large for its diffraction calculation).
