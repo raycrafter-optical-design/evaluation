@@ -1,0 +1,11 @@
+{
+ "raycrafter": "obstruction_ideal_f5.raycrafter",
+ "raycrafter_sha256": "235417f24fb58e49d2361a81fbe52ce348aef857ee680cf0589dedfc9c119c1f",
+ "zmx": "obstruction_ideal_f5.zmx",
+ "zmx_sha256": "0def9c92b6e268ac640a9332e20bd4c119eb5b6343e439122cd8a2c58d067a9b",
+ "versions": {
+  "optiland": "0.6.3",
+  "raycrafter": "0.0.16.dev157+g0324c7a37",
+  "raycrafter_commit": "0324c7a37389e1399327bd3b9190be1f9e92a3bd"
+ }
+}
