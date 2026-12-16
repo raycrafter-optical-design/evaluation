@@ -38,6 +38,7 @@ from __future__ import annotations
 import json
 import math
 import sys
+import tempfile
 import warnings
 from collections.abc import Callable, Sequence
 from pathlib import Path
@@ -72,6 +73,7 @@ from evaluation_tools.from_zemax.image_height_angles import (
     stopped_at_pupil_points,
 )
 from evaluation_tools.from_zemax.make_zemax_reference import FIELD_SCAN_POINTS
+from evaluation_tools.from_zemax.optiland_fields import fields_set_for_zemax
 from evaluation_tools.from_zemax.optiland_fields import settings_of as zemax_settings_of
 from evaluation_tools.from_zemax.psf_sections import FieldToDraw, psf_section_results
 from evaluation_tools.from_zemax.pupil_share import pupil_share
@@ -216,8 +218,68 @@ def import_system(design_dir: Path, system: str | None = None) -> tuple[Bench, l
     bench = Bench(empty=True)
     system = system or system_of(design_dir)
     saved = zemax.reference_folder(design_dir) / system / "system.zmx"
-    notes = list(bench.load_zmx(saved if saved.exists() else single_file(design_dir, ".zmx")))
-    return bench, notes
+    path = saved if saved.exists() else single_file(design_dir, ".zmx")
+    angles_deg = fields_set_for_zemax(zemax_settings_of(design_dir))
+    if angles_deg is None or path == saved:
+        return bench, list(bench.load_zmx(path))
+    # The Zemax run gave the file these fields (own_fields.set_fields): RayCrafter imports a copy
+    # of the file that has them, so that it traces the same beams, each placed by its own import
+    # (an imported beam pivots where Zemax puts the pupil, which a beam added on the bench would
+    # not: Thorlabs' OAP files, evaluation #196).
+    with tempfile.TemporaryDirectory() as folder:
+        copy = Path(folder) / path.name
+        copy.write_text(with_fields_y(read_zmx_text(path), angles_deg), encoding="utf-8")
+        notes = list(bench.load_zmx(copy))
+    notes = [note.replace(str(copy), path.name) for note in notes]
+    return bench, notes + [
+        "Given: the fields Zemax is given (own_fields.set_fields): "
+        + ", ".join(f"{angle:g}" for angle in angles_deg)
+        + " deg, written into a copy of the file"
+    ]
+
+
+def read_zmx_text(path: Path) -> str:
+    """A ``.zmx`` file's text: UTF-16 where it starts with a byte-order mark (as OpticStudio
+    saves it), else UTF-8, else Latin-1."""
+    raw = path.read_bytes()
+    if raw[:2] in (b"\xff\xfe", b"\xfe\xff"):
+        return raw.decode("utf-16")
+    try:
+        return raw.decode("utf-8")
+    except UnicodeDecodeError:
+        return raw.decode("latin-1")
+
+
+# A file's field lines: one value per field each, after the keyword
+FIELD_LINES = ("XFLN", "YFLN", "FWGN", "VDXN", "VDYN", "VCXN", "VCYN", "VANN")
+
+
+def with_fields_y(text: str, angles_deg: list[float]) -> str:
+    """A ``.zmx`` text with its fields replaced by these angles in y (x 0, weight 1, no
+    vignetting factors), as ``make_zemax_reference.set_own_fields`` gives Zemax them.
+
+    Raises
+    ------
+    ValueError
+        If the file's fields are not angles (``FTYP``'s first value 0) or have vignetting
+        factors, which belong to its own fields.
+    """
+    values = {"YFLN": angles_deg, "FWGN": [1.0] * len(angles_deg)}
+    lines = []
+    for line in text.splitlines():
+        words = line.split()
+        if words and words[0] == "FTYP":
+            if words[1] != "0":
+                raise ValueError("the file's fields are not angles")
+            words[3] = str(len(angles_deg))
+            line = " ".join(words)
+        elif words and words[0] in FIELD_LINES:
+            if words[0].startswith("V") and any(float(value) for value in words[1:]):
+                raise ValueError(f"the file's fields have vignetting factors ({words[0]})")
+            numbers = values.get(words[0], [0.0] * len(angles_deg))
+            line = " ".join([words[0], *(repr(float(value)) for value in numbers)])
+        lines.append(line)
+    return "\n".join(lines) + "\n"
 
 
 def open_bench(

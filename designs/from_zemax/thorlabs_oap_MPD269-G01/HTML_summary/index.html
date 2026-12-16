@@ -18,6 +18,7 @@
     <li><a href="#verdict-optiland">Optiland against Zemax</a></li>
     <li><a href="#verdict-raycrafter">RayCrafter against Zemax</a></li>
     <li><a href="#optiland-own-fields">Optiland: the file's own fields</a></li>
+    <li><a href="#raycrafter-plots">RayCrafter: its own plots</a></li>
     <li><a href="#stored-semi-diameters">Semi-diameters stored in the file</a></li>
     <li><a href="#lens-data">Lens data</a></li>
     <li><a href="#zemax-run">How Zemax was run</a></li>
@@ -32,10 +33,10 @@
   <div class="downloads">
     <a class="download" href="../MPD269-G01-Zemax-ZMX.zmx" download="MPD269-G01-Zemax-ZMX.zmx" data-repo-path="designs/from_zemax/thorlabs_oap_MPD269-G01/MPD269-G01-Zemax-ZMX.zmx"><span class="download-kind">.zmx the design was made in</span><span class="download-name">MPD269-G01-Zemax-ZMX.zmx</span></a>
   </div>
-  <p class="lede">Optiland traces this off-axis parabolic mirror as Zemax does: every ray lands at the same point to 1e-13 mm, on axis and at 1 degree (RMS spot 287.6 um in both). Its first-order numbers differ (focal length of opposite sign to Zemax's 76.2 mm). RayCrafter refuses the file (raycrafter #376).</p><details class="more"><summary>More detail</summary>Optiland is given the file's surface decentre (SCBD) expanded. Its focal length and exit pupil differ from Zemax's, as its own warning about a decentred surface says; Zemax reports the parent focal length. RayCrafter's curved mirrors are on the axis, so it refuses the decentred mirror.</details>
+  <p class="lede">Optiland and RayCrafter trace this off-axis parabolic mirror as Zemax does: every ray lands where Zemax's does to 1e-11 mm, on axis and at 1 degree (RMS spot 287.6 um). Fail: the focal length (Zemax reports the parent's, 76.2 mm; RayCrafter the reflected one), and at 1 degree RayCrafter gives no MTF or Strehl ratio (aberrations too large for its diffraction calculation).</p><details class="more"><summary>More detail</summary>Optiland is given the file's surface decentre (SCBD) expanded; its focal length is of opposite sign to Zemax's. RayCrafter imports a copy of the file with Zemax's two fields, so that each beam pivots where Zemax puts the pupil (25.4 mm beyond the mirror for MPD129).</details>
   <div class="meta">
     <span>optiland <b>0.6.3</b></span>
-    <span>RayCrafter dev <a href="https://github.com/raycrafter-optical-design/raycrafter/commit/0324c7a37389e1399327bd3b9190be1f9e92a3bd">0324c7a3</a></span>
+    <span>RayCrafter dev <a href="https://github.com/raycrafter-optical-design/raycrafter/commit/86b74d3de0bf22254a4d5381e6cc9a674a0d8b71">86b74d3d</a></span>
     <span>λ <b>0.55 µm</b></span>
     <span>Zemax <b>OpticStudio (not yet run)</b> (file)</span>
     <span>EPD <b>45.72 mm</b></span>
@@ -45,7 +46,7 @@
   </div>
 </header>
 
-<section id="not-working" style="padding-block:1.4rem .4rem;border-bottom:0"><div class="callout"><strong class="h">Not working on this page</strong><ul><li>Optiland: <a class="row-link" href="#verdict-optiland">Focal length, f-number, exit pupil</a>, differs by 50.01 %</li><li>Optiland: <a class="row-link" href="#fig-zemax_own_fields_fields">OPD of every ray</a>, differs by 0.4845 waves</li><li>Optiland: <a class="row-link" href="#fig-zemax_own_fields_fields">Zernike coefficients (37 standard)</a>, differs by 0.1968 waves</li><li>Optiland: <a class="row-link" href="#fig-zemax_own_fields_fields">RMS wavefront against field, RmsWavefrontErrorVsField as it comes</a>, differs by 1.737 waves</li><li>Optiland: <a class="row-link" href="#fig-zemax_own_fields_diffraction">MTF, tangential and sagittal, every field</a>, differs by 0.3805</li><li>RayCrafter: <a class="row-link" href="#verdict-raycrafter">Import of the file as authored</a>, gives no number (Could not load MPD269-G01-Zemax-ZMX.zmx: The curved mirror at surface 2 is tilted or decentred (SCBD); RayCrafter&#x27;s curved mirrors are on the axis, at normal incidence. RayCrafter has no off-axis parabola yet (raycrafter #376))</li></ul><p class="src">Every failing row of the tables below, against our own Zemax run.</p></div></section>
+<section id="not-working" style="padding-block:1.4rem .4rem;border-bottom:0"><div class="callout"><strong class="h">Not working on this page</strong><ul><li>Optiland: <a class="row-link" href="#verdict-optiland">Focal length, f-number, exit pupil</a>, differs by 50.01 %</li><li>Optiland: <a class="row-link" href="#fig-zemax_own_fields_fields">OPD of every ray</a>, differs by 0.4845 waves</li><li>Optiland: <a class="row-link" href="#fig-zemax_own_fields_fields">Zernike coefficients (37 standard)</a>, differs by 0.1968 waves</li><li>Optiland: <a class="row-link" href="#fig-zemax_own_fields_fields">RMS wavefront against field, RmsWavefrontErrorVsField as it comes</a>, differs by 1.737 waves</li><li>Optiland: <a class="row-link" href="#fig-zemax_own_fields_diffraction">MTF, tangential and sagittal, every field</a>, differs by 0.3805</li><li>RayCrafter: <a class="row-link" href="#verdict-raycrafter">Focal length and f-number</a>, differs by 100 %</li><li>RayCrafter: <a class="row-link" href="#fig-wavefront_vs_field">Strehl ratio, fields RayCrafter gives none at</a>, gives no number (RayCrafter gives none at 1 of 2 fields: “The aberrations are too large for a diffraction calculation: far below the diffraction limit. The spot diagram is the better guide”)</li><li>RayCrafter: <a class="row-link" href="#fig-mtf_field_1">MTF plot (one wavelength)</a>, differs by 0.00555</li><li>RayCrafter: <a class="row-link" href="#fig-zemax_own_fields_diffraction">MTF plot (all wavelengths)</a>, differs by 0.00555</li></ul><p class="src">Every failing row of the tables below, against our own Zemax run.</p></div></section>
 
 
 
@@ -83,9 +84,9 @@
   <thead><tr><th>Quantity</th><th class="num">Largest difference from Zemax</th><th class="num">Match / partial within</th><th>Result</th></tr></thead>
   <tbody>
     <tr><td><a class="row-link" href="#layout">Position of every surface</a></td><td class="num">1.42e−14 mm</td><td class="num">1e−08 / 1e−06 mm</td><td><span class="chip ok">Match</span></td></tr>
-    <tr><td><a class="row-link" href="#verdict-optiland">Rays at the image, ray by ray</a><span class="src">The rays Zemax traced, every galvo angle or field</span></td><td class="num">1.13e−13 mm</td><td class="num">1.12e−05 / 0.001118 mm</td><td><span class="chip ok">Match</span></td></tr>
+    <tr><td><a class="row-link" href="#verdict-optiland">Rays at the image, ray by ray</a><span class="src">The rays Zemax traced, every galvo angle or field</span></td><td class="num">1.13e−13 mm</td><td class="num">2.24e−05 / 0.002243 mm</td><td><span class="chip ok">Match</span></td></tr>
     <tr><td><a class="row-link" href="#verdict-optiland">Ray directions at the image</a><span class="src">Direction cosines. Zemax&#x27;s are reversed after an odd number of mirrors</span></td><td class="num">1.05e−15</td><td class="num">1e−08 / 1e−06</td><td><span class="chip ok">Match</span></td></tr>
-    <tr><td><a class="row-link" href="#verdict-optiland">Largest ray radius on every surface</a></td><td class="num">1.42e−14 mm</td><td class="num">1.12e−05 / 0.001118 mm</td><td><span class="chip ok">Match</span></td></tr>
+    <tr><td><a class="row-link" href="#verdict-optiland">Largest ray radius on every surface</a></td><td class="num">1.42e−14 mm</td><td class="num">2.24e−05 / 0.002243 mm</td><td><span class="chip ok">Match</span></td></tr>
     <tr><td><a class="row-link" href="#fig-zemax_own_fields_fields">RMS spot of the same rays</a><span class="src">The rays that get through, every one counted alike</span></td><td class="num">0 %</td><td class="num">0.1 / 10 %</td><td><span class="chip ok">Match</span></td></tr>
     <tr><td><a class="row-link" href="#verdict-optiland">Focal length, f-number, exit pupil</a><span class="src">Sizes; Optiland&#x27;s signs may differ after a mirror</span></td><td class="num">50.01 %</td><td class="num">0.01 / 1 %</td><td><span class="chip bad">Fail</span><span class="tag improve">can be improved</span></td></tr>
     <tr><td><a class="row-link" href="#fig-zemax_own_fields_fields">OPD of every ray</a></td><td class="num">0.4845 waves</td><td class="num">0.001 / 0.01 waves</td><td><span class="chip bad">Fail</span><span class="tag improve">can be improved</span></td></tr>
@@ -105,31 +106,64 @@
 <section id="verdict-raycrafter">
   <h2>RayCrafter against Zemax</h2>
   <div class="callout warn"><strong class="h">This is RayCrafter's development branch</strong>
-  <p>Commit <a href="https://github.com/raycrafter-optical-design/raycrafter/commit/0324c7a37389e1399327bd3b9190be1f9e92a3bd">0324c7a3</a> of <code>dev</code>, not the release on PyPI.</p></div>
-  <p>RayCrafter refuses the file as authored, so nothing of it can be compared with Zemax.</p>
-  <div class="tally"><div><b style="color:var(--ok)">0</b><span>matching</span></div><div><b style="color:var(--warn)">0</b><span>partial</span></div><div><b style="color:var(--bad)">1</b><span>failing</span></div><div><b style="color:var(--accent)">1</b><span>can be improved</span></div></div>
+  <p>Commit <a href="https://github.com/raycrafter-optical-design/raycrafter/commit/86b74d3de0bf22254a4d5381e6cc9a674a0d8b71">86b74d3d</a> of <code>dev</code>, not the release on PyPI.</p></div>
+
+  <p>The rows below are on a system with a flat image.</p>
+  <div class="tally"><div><b style="color:var(--ok)">9</b><span>matching</span></div><div><b style="color:var(--warn)">0</b><span>partial</span></div><div><b style="color:var(--bad)">4</b><span>failing</span></div><div><b style="color:var(--accent)">4</b><span>can be improved</span></div></div>
   <p class="src">Not matching (partial, fail, Zemax unsure), and the rows that match only through a Zemax shortcut.</p>
   <div class="scroll"><table>
   <thead><tr><th>Quantity</th><th class="num">Largest difference from Zemax</th><th class="num">Match / partial within</th><th>Result</th></tr></thead>
   <tbody>
-    <tr><td><a class="row-link" href="#verdict-raycrafter">Import of the file as authored</a><span class="src">Could not load MPD269-G01-Zemax-ZMX.zmx: The curved mirror at surface 2 is tilted or decentred (SCBD); RayCrafter&#x27;s curved mirrors are on the axis, at normal incidence. RayCrafter has no off-axis parabola yet (<a href="https://github.com/raycrafter-optical-design/raycrafter/issues/376">raycrafter #376</a>)</span></td><td class="num">refused</td><td class="num"></td><td><span class="chip bad">Fail</span><span class="tag improve">can be improved: <a href="https://github.com/raycrafter-optical-design/raycrafter/issues/376">raycrafter #376</a></span></td></tr>
+    <tr><td><a class="row-link" href="#verdict-raycrafter">Focal length and f-number</a></td><td class="num">100 %</td><td class="num">0.01 / 1 %</td><td><span class="chip bad">Fail</span><span class="tag improve">can be improved</span></td></tr>
+    <tr><td><a class="row-link" href="#fig-wavefront_vs_field">Strehl ratio, fields RayCrafter gives none at</a><span class="src">RayCrafter gives none at 1 of 2 fields: “The aberrations are too large for a diffraction calculation: far below the diffraction limit. The spot diagram is the better guide”</span></td><td class="num">none</td><td class="num"></td><td><span class="chip bad">Fail</span><span class="tag improve">can be improved</span></td></tr>
+    <tr><td><a class="row-link" href="#fig-mtf_field_1">MTF plot (one wavelength)</a><span class="src">None at all for 1 of 2 fields.</span></td><td class="num">0.00555</td><td class="num">0.005 / 0.03</td><td><span class="chip bad">Fail</span><span class="tag improve">can be improved</span></td></tr>
+    <tr><td><a class="row-link" href="#fig-zemax_own_fields_diffraction">MTF plot (all wavelengths)</a><span class="src">None at all for 1 of 2 fields.</span></td><td class="num">0.00555</td><td class="num">0.005 / 0.03</td><td><span class="chip bad">Fail</span><span class="tag improve">can be improved</span></td></tr>
   </tbody></table></div>
-  <details class="drilldown"><summary>All 1 rows, matches included</summary>
+  <details class="drilldown"><summary>All 13 rows, matches included</summary>
   <div class="scroll"><table>
   <thead><tr><th>Quantity</th><th class="num">Largest difference from Zemax</th><th class="num">Match / partial within</th><th>Result</th></tr></thead>
   <tbody>
-    <tr><td><a class="row-link" href="#verdict-raycrafter">Import of the file as authored</a><span class="src">Could not load MPD269-G01-Zemax-ZMX.zmx: The curved mirror at surface 2 is tilted or decentred (SCBD); RayCrafter&#x27;s curved mirrors are on the axis, at normal incidence. RayCrafter has no off-axis parabola yet (<a href="https://github.com/raycrafter-optical-design/raycrafter/issues/376">raycrafter #376</a>)</span></td><td class="num">refused</td><td class="num"></td><td><span class="chip bad">Fail</span><span class="tag improve">can be improved: <a href="https://github.com/raycrafter-optical-design/raycrafter/issues/376">raycrafter #376</a></span></td></tr>
+    <tr><td><a class="row-link" href="#verdict-raycrafter">Focal length and f-number</a></td><td class="num">100 %</td><td class="num">0.01 / 1 %</td><td><span class="chip bad">Fail</span><span class="tag improve">can be improved</span></td></tr>
+    <tr><td><a class="row-link" href="#verdict-raycrafter">Chief ray at the image, every field</a><span class="src">Fields where both programs block the chief ray are left out</span></td><td class="num">7.77e−12 mm</td><td class="num">2.24e−05 / 0.002243 mm</td><td><span class="chip ok">Match</span></td></tr>
+    <tr><td><a class="row-link" href="#verdict-raycrafter">Ray fan (tangential), every field</a><span class="src">Fields where no ray gets through are left out</span></td><td class="num">2.43e−12 mm</td><td class="num">2.24e−05 / 0.002243 mm</td><td><span class="chip ok">Match</span></td></tr>
+    <tr><td><a class="row-link" href="#verdict-raycrafter">Ray fan: pupil points with a ray in one program only, every field</a><span class="src">Light that one program lets through and the other stops: vignetting that differs. Zemax draws a tangential fan point only if the ray one step lower in the pupil also gets through, so its window really starts one to two steps below its first point and ends up to one step above its last; a point where the edge may be is undecided and not counted (<a href="https://github.com/raycrafter-optical-design/raycrafter/issues/258">raycrafter #258</a>); the sagittal fan is not compared (no vignetted sagittal reference to show Zemax does the same)</span></td><td class="num">0 %</td><td class="num">0.01 / 1 %</td><td><span class="chip ok">Match</span></td></tr>
+    <tr><td><a class="row-link" href="#verdict-raycrafter">Rays at the image, ray by ray: position</a><span class="src">The rays that both programs trace and get through: 938 rays at 0 and 1 deg</span></td><td class="num">1.02e−11 mm</td><td class="num">2.24e−05 / 0.002243 mm</td><td><span class="chip ok">Match</span></td></tr>
+    <tr><td><a class="row-link" href="#verdict-raycrafter">Rays at the image, ray by ray: slope</a><span class="src">dx/dz and dy/dz</span></td><td class="num">3.68e−12</td><td class="num">1e−07 / 1e−05</td><td><span class="chip ok">Match</span></td></tr>
+    <tr><td><a class="row-link" href="#fig-rms_vs_field">RMS spot against field</a></td><td class="num">0 %</td><td class="num">0.1 / 10 %</td><td><span class="chip ok">Match</span></td></tr>
+    <tr><td><a class="row-link" href="#fig-wavefront_vs_field">RMS wavefront against field</a></td><td class="num">4.62e−07 waves</td><td class="num">0.001 / 0.01 waves, or 1 % of Zemax&#x27;s if larger, to fail</td><td><span class="chip ok">Match</span></td></tr>
+    <tr><td><a class="row-link" href="#fig-rms_vs_field">RMS spot against focus, every field</a><span class="src">Where the two ranges overlap</span></td><td class="num">2e−09 % of the largest</td><td class="num">0.1 / 10 % of the largest</td><td><span class="chip ok">Match</span></td></tr>
+    <tr><td><a class="row-link" href="#fig-wavefront_vs_field">Strehl ratio, every field</a><span class="src">RayCrafter&#x27;s Strehl ratio on the pixel grid of Zemax&#x27;s Huygens PSF</span><details class="more"><summary>More detail</summary>Read as Zemax reads its own (its largest pixel); Zemax&#x27;s prints three decimals.</details></td><td class="num">8.88e−16</td><td class="num">0.005 / 0.05</td><td><span class="chip ok">Match</span></td></tr>
+    <tr><td><a class="row-link" href="#fig-wavefront_vs_field">Strehl ratio, fields RayCrafter gives none at</a><span class="src">RayCrafter gives none at 1 of 2 fields: “The aberrations are too large for a diffraction calculation: far below the diffraction limit. The spot diagram is the better guide”</span></td><td class="num">none</td><td class="num"></td><td><span class="chip bad">Fail</span><span class="tag improve">can be improved</span></td></tr>
+    <tr><td><a class="row-link" href="#fig-mtf_field_1">MTF plot (one wavelength)</a><span class="src">None at all for 1 of 2 fields.</span></td><td class="num">0.00555</td><td class="num">0.005 / 0.03</td><td><span class="chip bad">Fail</span><span class="tag improve">can be improved</span></td></tr>
+    <tr><td><a class="row-link" href="#fig-zemax_own_fields_diffraction">MTF plot (all wavelengths)</a><span class="src">None at all for 1 of 2 fields.</span></td><td class="num">0.00555</td><td class="num">0.005 / 0.03</td><td><span class="chip bad">Fail</span><span class="tag improve">can be improved</span></td></tr>
   </tbody></table></div>
   </details>
+
+  <details><summary>What RayCrafter said when it imported the file</summary><ul><li>The stop is on the off-axis parabola at surface 2. Zemax puts the paraxial entrance pupil of such a stop in the surface&#x27;s own plane, 76.2 mm beyond the mirror along the light, and aims each beam&#x27;s centre there (ray aiming off); the beams pivot there, as in Zemax.</li><li>Given: the fields Zemax is given (own_fields.set_fields): 0, 1 deg, written into a copy of the file</li></ul></details>
 </section>
+
 
 <section id="optiland-own-fields">
   <h2>Optiland: the file's own fields</h2>
   <figure id="fig-zemax_own_fields_fields"><div class="plate"><img src="../optiland_analysis/figs/zemax_own_fields_fields.png" alt="Against field angle. Blue: from Optiland&#x27;s rays and OPD with Zemax&#x27;s meaning. Orange: Optiland&#x27;s own analysis as it comes, where it differs."></div><figcaption>Against field angle. Blue: from Optiland&#x27;s rays and OPD with Zemax&#x27;s meaning. Orange: Optiland&#x27;s own analysis as it comes, where it differs.</figcaption></figure>
-  <figure id="fig-zemax_own_fields_diffraction"><div class="plate"><img src="../optiland_analysis/figs/zemax_own_fields_diffraction.png" alt="Optiland only (not RayCrafter): MTF and a section of the Huygens PSF (scaled to its peak) at three fields."></div><figcaption>Optiland only (not RayCrafter): MTF and a section of Optiland&#x27;s Huygens PSF (scaled to its peak) at three fields, against Zemax&#x27;s.</figcaption></figure>
+  <figure id="fig-zemax_own_fields_diffraction"><div class="plate"><img src="../optiland_analysis/figs/zemax_own_fields_diffraction.png" alt="Optiland only (not RayCrafter): MTF and a section of the Huygens PSF (scaled to its peak) at three fields."></div><figcaption>Optiland only (not RayCrafter): MTF and a section of Optiland&#x27;s Huygens PSF (scaled to its peak) at three fields, against Zemax&#x27;s. RayCrafter's PSF against the same Zemax PSF is in <a href="#fig-psf_section">its own figure</a>.</figcaption></figure>
 </section>
 
-
+<section id="raycrafter-plots">
+  <h2>RayCrafter: its own plots</h2>
+  <p>What RayCrafter's window and report draw, with Zemax's points over them (open markers), on the file's own fields.</p>
+  <div class="pair">
+  <figure id="fig-rms_vs_field"><div class="plate"><img src="../raycrafter_analysis/figs/rms_vs_field.png" alt="RMS spot radius against field angle."></div><figcaption>RMS spot radius against field angle.</figcaption></figure>
+  <figure id="fig-wavefront_vs_field"><div class="plate"><img src="../raycrafter_analysis/figs/wavefront_vs_field.png" alt="Strehl ratio and RMS wavefront against field angle."></div><figcaption>Strehl ratio and RMS wavefront against field angle.</figcaption></figure>
+  </div>
+  <div class="pair">
+  <figure id="fig-mtf_field_1"><div class="plate"><img src="../raycrafter_analysis/figs/mtf_field_1.png" alt="MTF (one wavelength), first field."></div><figcaption>MTF (one wavelength), first field.</figcaption></figure>
+  <figure id="fig-mtf_field_2"><div class="plate"><img src="../raycrafter_analysis/figs/mtf_field_2.png" alt="MTF (one wavelength), second field."></div><figcaption>MTF (one wavelength), second field.</figcaption></figure>
+  </div>
+  <div class="pair">
+  <figure id="fig-psf_section" class="wide"><div class="plate"><img src="../raycrafter_analysis/figs/psf_section.png" alt="RayCrafter&#x27;s PSF against Zemax&#x27;s Huygens PSF: a section along y through each peak, scaled to its peak, in µm from the chief ray&#x27;s image. RayCrafter gives no PSF at 1°. Peak positions agree to within 0.00 µm (a Zemax pixel is 0.25 µm) and the FWHM to within 0.9 %. Shown, not scored: the Strehl ratio rows score the height of the peak."></div><figcaption>RayCrafter&#x27;s PSF against Zemax&#x27;s Huygens PSF: a section along y through each peak, scaled to its peak, in µm from the chief ray&#x27;s image. RayCrafter gives no PSF at 1°. Peak positions agree to within 0.00 µm (a Zemax pixel is 0.25 µm) and the FWHM to within 0.9 %. Shown, not scored: the Strehl ratio rows score the height of the peak.<details class="more"><summary>More detail</summary>RayCrafter&#x27;s PSF is on Zemax&#x27;s own pixel grid (Bench.psf with pixel_um) and both are centred on the chief ray&#x27;s image (Zemax&#x27;s &quot;Center coordinates&quot; in the Huygens PSF header are its chief ray&#x27;s). The dashed line is RayCrafter with every ray at the same amplitude, as Zemax&#x27;s Huygens PSF sums them: it shows why RayCrafter&#x27;s own PSF, which weights the rays to conserve energy, can be a little wider; it is not a PSF a user gets. With equal amplitudes the FWHM agrees to within 0.6 %.</details></figcaption></figure>
+  </div>
+</section>
 
 <section id="stored-semi-diameters">
   <h2>Semi-diameters stored in the file</h2>
@@ -169,7 +203,7 @@
   <div class="scroll"><table>
   <thead><tr><th>System</th><th>What it is</th><th>Tests</th></tr></thead>
   <tbody>
-    <tr><td>The file's own fields</td><td>The file untouched, at its own fields</td><td>Optiland</td></tr>
+    <tr><td>The file's own fields</td><td>The file untouched, at its own fields</td><td>Optiland, RayCrafter</td></tr>
   </tbody></table></div>
 </section>
 

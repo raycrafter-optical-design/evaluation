@@ -6,17 +6,12 @@
   "wavelengths_um": [
     0.55
   ],
-  "raycrafter": "refuses the file as authored (its curved mirror is decentred, SCBD): a Fail row on the page",
+  "raycrafter": "imports the file as authored (raycrafter #376), given the fields Zemax is given",
   "zemax_version": "OpticStudio (not yet run)",
   "optiland_version": "0.6.3",
   "source": "Thorlabs MPD129-G01 product page, Zemax file as downloaded (committed with Rob's agreement, 2026-12-15); see log.md",
   "analysis": "generic",
-  "lede": "Optiland traces this off-axis parabolic mirror as Zemax does: every ray lands at the same point to 1e-13 mm, on axis and at 1 degree (RMS spot 144.8 um in both). Its first-order numbers differ (focal length of opposite sign to Zemax's 25.4 mm). RayCrafter refuses the file (raycrafter #376).<!--more-->Optiland is given the file's surface decentre (SCBD) expanded. Its focal length and exit pupil differ from Zemax's, as its own warning about a decentred surface says; Zemax reports the parent focal length. RayCrafter's curved mirrors are on the axis, so it refuses the decentred mirror.",
+  "lede": "Optiland and RayCrafter trace this off-axis parabolic mirror as Zemax does: every ray lands where Zemax's does to 1e-11 mm, on axis and at 1 degree (RMS spot 144.8 um). Fail: the focal length (Zemax reports the parent's, 25.4 mm; RayCrafter the reflected one), and at 1 degree RayCrafter gives no MTF or Strehl ratio (aberrations too large for its diffraction calculation).<!--more-->Optiland is given the file's surface decentre (SCBD) expanded; its focal length is of opposite sign to Zemax's. RayCrafter imports a copy of the file with Zemax's two fields, so that each beam pivots where Zemax puts the pupil (25.4 mm beyond the mirror for MPD129).",
   "viewer": false,
-  "not_working": [],
-  "row_notes": {
-    "raycrafter": {
-      "Import of the file as authored": "RayCrafter has no off-axis parabola yet (raycrafter #376)"
-    }
-  }
+  "not_working": []
 }

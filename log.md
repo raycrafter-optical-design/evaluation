@@ -719,3 +719,14 @@ on-axis RMS spot is 0.0627825 mm in both. Still not matching: the off-axis RMS w
 Zemax's Wavefront Map (sphere Fail, 1.733 against 1.708 waves; parabola Partial) and the MTF (Partial).
 **Why:** the beam is as wide as the mirror (200 mm), so its edge rays meet the rim exactly; RayCrafter
 used to stop them (10 of 469 on axis) and Zemax does not. #390 makes rims inclusive to 1e-9 mm.
+
+## 2026-12-16: Pin moved to RayCrafter dev 86b74d3; the Thorlabs OAP files are imported, given Zemax's fields
+**Decision:** pin moved from dev 0324c7a to 86b74d3 (#386 eyepieces, #377 instruments, #388 scanner fixes,
+#369 Newtonian, #366 scanner relay, #365 cylinders, #376 off-axis parabolas). Every RayCrafter analysis and
+page re-run; `export_zmx --check` finds every `.zmx` current (the four designs awaiting Zemax included).
+RayCrafter column 1266/66/18 to 1284/66/24; only the two Thorlabs OAPs moved: their import-refusal Fail row
+is gone, rays and spots match to 1e-11 mm, and the focal length (Zemax's parent focal length) and, at 1 deg,
+MTF and Strehl (RayCrafter declines: aberrations too large) fail. Where `own_fields.set_fields` gives Zemax
+fields the file lacks, RayCrafter imports a copy of the file with those fields (`compare_raycrafter.import_system`).
+**Why:** a beam added on the bench pivots at the source plane, not where the import puts Zemax's pupil: it
+put the 1 deg chief ray 7.4 um from Zemax's; through the import it lands within 1e-11 mm.

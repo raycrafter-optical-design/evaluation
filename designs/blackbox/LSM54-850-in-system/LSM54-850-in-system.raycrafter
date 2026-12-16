@@ -1,7 +1,7 @@
 {
   "format": "raycrafter-project",
   "format_version": 35,
-  "written_by": "RayCrafter 0.0.16.dev157+g0324c7a37",
+  "written_by": "RayCrafter 0.0.16.dev192+g86b74d3de",
   "elements": [
     {
       "type": "black_box",
@@ -33,7 +33,8 @@
           "conic": 0.0,
           "aspheric_coefficients": [],
           "semi_aperture_mm": null,
-          "is_own_stop": false
+          "is_own_stop": false,
+          "cylinder": false
         },
         {
           "radius_mm": -192.83492705740593,
@@ -42,7 +43,8 @@
           "conic": 0.0,
           "aspheric_coefficients": [],
           "semi_aperture_mm": null,
-          "is_own_stop": false
+          "is_own_stop": false,
+          "cylinder": false
         },
         {
           "radius_mm": 2471.0734483797155,
@@ -51,9 +53,12 @@
           "conic": 0.0,
           "aspheric_coefficients": [],
           "semi_aperture_mm": null,
-          "is_own_stop": false
+          "is_own_stop": false,
+          "cylinder": false
         }
       ],
+      "rotation_deg": 0.0,
+      "rectangle_mm": null,
       "medium_after": "air",
       "label": "",
       "assembly": null,
@@ -79,7 +84,8 @@
           "conic": 0.0,
           "aspheric_coefficients": [],
           "semi_aperture_mm": null,
-          "is_own_stop": false
+          "is_own_stop": false,
+          "cylinder": false
         },
         {
           "radius_mm": -192.83492705740593,
@@ -88,7 +94,8 @@
           "conic": 0.0,
           "aspheric_coefficients": [],
           "semi_aperture_mm": null,
-          "is_own_stop": false
+          "is_own_stop": false,
+          "cylinder": false
         },
         {
           "radius_mm": 2471.0734483797155,
@@ -97,9 +104,12 @@
           "conic": 0.0,
           "aspheric_coefficients": [],
           "semi_aperture_mm": null,
-          "is_own_stop": false
+          "is_own_stop": false,
+          "cylinder": false
         }
       ],
+      "rotation_deg": 0.0,
+      "rectangle_mm": null,
       "medium_after": "air",
       "label": "",
       "assembly": null,
@@ -125,7 +135,8 @@
           "conic": 0.0,
           "aspheric_coefficients": [],
           "semi_aperture_mm": null,
-          "is_own_stop": false
+          "is_own_stop": false,
+          "cylinder": false
         },
         {
           "radius_mm": -93.10999999999957,
@@ -134,7 +145,8 @@
           "conic": 0.0,
           "aspheric_coefficients": [],
           "semi_aperture_mm": null,
-          "is_own_stop": false
+          "is_own_stop": false,
+          "cylinder": false
         },
         {
           "radius_mm": -291.07000000000244,
@@ -143,9 +155,12 @@
           "conic": 0.0,
           "aspheric_coefficients": [],
           "semi_aperture_mm": null,
-          "is_own_stop": false
+          "is_own_stop": false,
+          "cylinder": false
         }
       ],
+      "rotation_deg": 0.0,
+      "rectangle_mm": null,
       "medium_after": "air",
       "label": "",
       "assembly": null,
@@ -321,6 +336,7 @@
   "source_gap_tissue": null,
   "light_guide": null,
   "scan_pattern": "lines_and_outline",
+  "instruments": [],
   "imported_from": null,
   "named_designs": []
 }

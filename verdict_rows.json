@@ -1,6 +1,6 @@
 {
 "optiland_version": "0.6.3",
-"raycrafter_pin": "0324c7a37389e1399327bd3b9190be1f9e92a3bd",
+"raycrafter_pin": "86b74d3de0bf22254a4d5381e6cc9a674a0d8b71",
 "rows": {
 "optiland|from_zemax/SMOD4.5|Field curvature, FieldCurvature as it comes": {
 "delta": 0.0018737419502721747,
@@ -7474,6 +7474,126 @@
 },
 "raycrafter|from_zemax/scan_and_tube_lens_20240508|Strehl ratio, every field": {
 "delta": 0.0014581890680577247,
+"result": "match",
+"route_b": 0.005
+},
+"raycrafter|from_zemax/thorlabs_oap_MPD129-G01|Chief ray at the image, every field": {
+"delta": 2.8946844921051706e-12,
+"result": "match",
+"route_b": 1e-06
+},
+"raycrafter|from_zemax/thorlabs_oap_MPD129-G01|Focal length and f-number": {
+"delta": 100.0,
+"result": "fail",
+"route_b": 0.0001
+},
+"raycrafter|from_zemax/thorlabs_oap_MPD129-G01|MTF plot (all wavelengths)": {
+"delta": 0.01040208758241945,
+"result": "fail",
+"route_b": 0.005
+},
+"raycrafter|from_zemax/thorlabs_oap_MPD129-G01|MTF plot (one wavelength)": {
+"delta": 0.01040208758241945,
+"result": "fail",
+"route_b": 0.005
+},
+"raycrafter|from_zemax/thorlabs_oap_MPD129-G01|RMS spot against field": {
+"delta": 0.0,
+"result": "match",
+"route_b": 0.1
+},
+"raycrafter|from_zemax/thorlabs_oap_MPD129-G01|RMS spot against focus, every field": {
+"delta": 2.280134463895476e-08,
+"result": "match",
+"route_b": 0.1
+},
+"raycrafter|from_zemax/thorlabs_oap_MPD129-G01|RMS wavefront against field": {
+"delta": 5.333539476737315e-07,
+"result": "match",
+"route_b": 0.001
+},
+"raycrafter|from_zemax/thorlabs_oap_MPD129-G01|Ray fan (tangential), every field": {
+"delta": 1.36457511956678e-12,
+"result": "match",
+"route_b": 1e-06
+},
+"raycrafter|from_zemax/thorlabs_oap_MPD129-G01|Ray fan: pupil points with a ray in one program only, every field": {
+"delta": 0.0,
+"result": "match",
+"route_b": 0.0
+},
+"raycrafter|from_zemax/thorlabs_oap_MPD129-G01|Rays at the image, ray by ray: position": {
+"delta": 4.238609463591564e-12,
+"result": "match",
+"route_b": 1e-06
+},
+"raycrafter|from_zemax/thorlabs_oap_MPD129-G01|Rays at the image, ray by ray: slope": {
+"delta": 4.6567749656445576e-12,
+"result": "match",
+"route_b": 1e-08
+},
+"raycrafter|from_zemax/thorlabs_oap_MPD129-G01|Strehl ratio, every field": {
+"delta": 1.1102230246251565e-15,
+"result": "match",
+"route_b": 0.005
+},
+"raycrafter|from_zemax/thorlabs_oap_MPD269-G01|Chief ray at the image, every field": {
+"delta": 7.765788012648045e-12,
+"result": "match",
+"route_b": 1e-06
+},
+"raycrafter|from_zemax/thorlabs_oap_MPD269-G01|Focal length and f-number": {
+"delta": 100.0,
+"result": "fail",
+"route_b": 0.0001
+},
+"raycrafter|from_zemax/thorlabs_oap_MPD269-G01|MTF plot (all wavelengths)": {
+"delta": 0.00555037327466637,
+"result": "fail",
+"route_b": 0.005
+},
+"raycrafter|from_zemax/thorlabs_oap_MPD269-G01|MTF plot (one wavelength)": {
+"delta": 0.00555037327466637,
+"result": "fail",
+"route_b": 0.005
+},
+"raycrafter|from_zemax/thorlabs_oap_MPD269-G01|RMS spot against field": {
+"delta": 0.0,
+"result": "match",
+"route_b": 0.1
+},
+"raycrafter|from_zemax/thorlabs_oap_MPD269-G01|RMS spot against focus, every field": {
+"delta": 2.0046124532016035e-09,
+"result": "match",
+"route_b": 0.1
+},
+"raycrafter|from_zemax/thorlabs_oap_MPD269-G01|RMS wavefront against field": {
+"delta": 4.6198720937695725e-07,
+"result": "match",
+"route_b": 0.001
+},
+"raycrafter|from_zemax/thorlabs_oap_MPD269-G01|Ray fan (tangential), every field": {
+"delta": 2.431388423929093e-12,
+"result": "match",
+"route_b": 1e-06
+},
+"raycrafter|from_zemax/thorlabs_oap_MPD269-G01|Ray fan: pupil points with a ray in one program only, every field": {
+"delta": 0.0,
+"result": "match",
+"route_b": 0.0
+},
+"raycrafter|from_zemax/thorlabs_oap_MPD269-G01|Rays at the image, ray by ray: position": {
+"delta": 1.0151008704807549e-11,
+"result": "match",
+"route_b": 1e-06
+},
+"raycrafter|from_zemax/thorlabs_oap_MPD269-G01|Rays at the image, ray by ray: slope": {
+"delta": 3.675199033993676e-12,
+"result": "match",
+"route_b": 1e-08
+},
+"raycrafter|from_zemax/thorlabs_oap_MPD269-G01|Strehl ratio, every field": {
+"delta": 8.881784197001252e-16,
 "result": "match",
 "route_b": 0.005
 },
