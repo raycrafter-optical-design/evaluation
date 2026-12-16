@@ -1,0 +1,282 @@
+System/Prescription Data
+
+File : MPD269-G01-Zemax-ZMX.zmx
+Title: Ø50.8 mm, RFL = 152.4 mm, 90° OAP, Protected Aluminum
+Date : 16/12/2026
+
+
+LENS NOTES:
+
+FOR INFORMATION ONLY, NOT FOR MANUFACTURING.  ALL VALUES AND COATING(S) ARE TYPICAL 
+AND THEORETICAL, ACTUAL PERFORMANCE MAY VARY.  FOR FURTHER INFORMATION CONTACT CUSTOMER 
+SERVICE AT TECHSUPPORT@THORLABS.COM
+GENERAL LENS DATA:
+
+Surfaces                : 	               4
+Stop                    : 	               2
+System Aperture         : 	Entrance Pupil Diameter = 	45.72
+Fast Semi-Diameters     :	On 
+Field Unpolarized       :	On
+Convert thin film phase to ray equivalent :	On 
+J/E Conversion Method   :	X Axis Reference  
+Glass Catalogs          : 	SCHOTT 
+Ray Aiming              :	Off
+Apodization             : 	Uniform, factor = 	   0.00000E+00
+Reference OPD           :	Exit Pupil  
+Paraxial Rays Setting   :	Ignore Coordinate Breaks  
+Method to Compute F/#   :	Tracing Rays  
+Method to Compute Huygens Integral   : Auto
+Print Coordinate Breaks :	On
+Multi-Threading         :	On
+OPD Modulo 2 Pi         :	Off
+Temperature (C)         : 	    2.00000E+01
+Pressure (ATM)          : 	    1.00000E+00
+Adjust Index Data To Environment  :	Off
+Effective Focal Length  :	            76.2	(in air at system temperature and pressure)
+Effective Focal Length  :	            76.2	(in image space)
+Back Focal Length       :	           -76.2
+Total Track             :	           152.4
+Image Space F/#         :	        1.666667
+Paraxial Working F/#    :	        1.666667
+Working F/#             :	        3.342858
+Image Space NA          :	       0.2873479
+Object Space NA         :	       2.286e-09
+Stop Radius             :	           22.86
+Paraxial Image Height   :	        1.330076
+Paraxial Magnification  :	               0
+Entrance Pupil Diameter :	           45.72
+Entrance Pupil Position :	           152.4
+Exit Pupil Diameter     :	        30.47771
+Exit Pupil Position     :	           101.6
+Field Type              : 	Angle in degrees
+Maximum Radial Field    :	               1
+Primary Wavelength [µm] :	            0.55
+Angular Magnification   :	              -1
+Lens Units              :	   Millimeters
+Source Units            :	   Watts 
+Analysis Units          :	   Watts/cm^2 
+Afocal Mode Units       :	   milliradians
+MTF Units               :	   cycles/millimeter 
+Include Calculated Data in Session File  :	On 
+Include Calculated Data in Session File  :	On 
+ 
+Fields          : 2
+Field Type              : 	Angle in degrees
+ #  	   X-Value     	  Y-Value     	   Weight
+ 1 	      0.000000 	      0.000000 	      1.000000
+ 2 	      0.000000 	      1.000000 	      1.000000
+ 
+Vignetting Factors
+ #     	VDX     	VDY     	VCX     	VCY     	VAN
+ 1 	 0.000000 	 0.000000 	 0.000000 	 0.000000 	 0.000000
+ 2 	 0.000000 	 0.000000 	 0.000000 	 0.000000 	 0.000000
+ 
+Wavelengths     : 1
+Units: µm
+ #       	Value       	Weight
+ 1 	      0.550000 	      1.000000
+ 
+Predicted coordinate ABCD matrix:
+A = 	       152.4
+B = 	           0
+C = 	           0
+D = 	       152.4
+ 
+SURFACE DATA SUMMARY:
+
+Surf       	Type        	Radius        	Thickness           	Glass      	  Clear Diam   	  Chip Zone  	  Mech Diam       	   Conic        	Comment
+ OBJ	 STANDARD	       Infinity	       Infinity	                     	             0	             0	             0	              0	 
+   1	 STANDARD	       Infinity	          152.4	                     	          50.8	             0	          50.8	              0	 MPD269-G01
+ STO	 STANDARD	         -152.4	          -76.2	               MIRROR	         304.8	             0	          50.8	             -1	 
+   3	 COORDBRK	              -	              0	                     	             -	             -	             -	              -	 
+ IMA	 STANDARD	       Infinity	               	                     	      6.146929	             0	      6.146929	              0	 
+ 
+
+
+SURFACE DATA DETAIL:
+
+Surface OBJ STANDARD 
+
+Surface   1 STANDARD MPD269-G01
+
+Surface STO STANDARD 
+Mirror Substrate         : Flat, Thickness = 4.09167E+01
+Tilt/Decenter            :      Decenter X      Decenter Y          Tilt X          Tilt Y          Tilt Z          Order
+Before surface           :                0          -152.4               0               0               0 Decenter, Tilt
+Aperture                 : Circular Aperture
+Minimum Radius           :                0
+Maximum Radius           :             25.4
+X- Decenter              :                0
+Y- Decenter              :            152.4
+
+Surface   3 COORDBRK 
+Decenter X               :                0
+Decenter Y               :                0
+Tilt About X             :              -90
+Tilt About Y             :                0
+Tilt About Z             :                0
+Order                    : Decenter then tilt
+
+Surface IMA STANDARD 
+ 
+EDGE THICKNESS DATA:
+
+Surf        	 X-Edge        	 Y-Edge
+   1 	    150.283333 	    150.283333
+ STO 	    -74.083333 	    -74.083333
+   3 	      0.000000 	      0.000000
+ IMA 	      0.000000 	      0.000000
+ 
+SOLVE AND VARIABLE DATA:
+
+ Semi Diameter   1      : Fixed
+ Thickness of   2       : Solve, Marginal ray height = 0 at pupil zone 0
+ Semi Diameter   2      : Fixed
+ 
+INDEX OF REFRACTION DATA:
+
+System Temperature:   20.0000 Celsius
+System Pressure   :    1.0000 Atmospheres
+Absolute air index:    1.000273 at wavelength 0.550000 µm
+Index data is relative to air at the system temperature and pressure.
+Wavelengths are measured in air at the system temperature and pressure.
+ 
+Surf                 	 Glass 	   Temp      	Pres  	   0.55000000
+   0 	                       	  20.00 	    1.00  	  1.0000000000	
+   1 	                       	  20.00 	    1.00  	  1.0000000000	
+   2 	                MIRROR 	  20.00 	    1.00  	  1.0000000000	
+   3 	               <CRD BRK>        	        	  1.0000000000	
+   4 	                       	  20.00 	    1.00  	  1.0000000000	
+ 
+THERMAL COEFFICIENT OF EXPANSION DATA:
+
+Surf                  	 Glass     	   TCE * 10E-6
+  0  	                         	  0.0000000000
+  1  	                         	  0.0000000000
+  2  	                MIRROR   	  0.0000000000
+  3 	               <CRD BRK>  	  0.0000000000
+  4  	                         	  0.0000000000
+ 
+GLOBAL VERTEX COORDINATES, ORIENTATIONS, AND ROTATION/OFFSET MATRICES:
+
+Reference Surface: 1
+
+Surf           	R11           	R12            	R13                 	X          	   Tilt X
+               	R21            	R22            	R23                 	Y          	   Tilt Y
+               	R31            	R32            	R33                 	Z          	   Tilt Z
+
+  1 	  1.0000000000 	  0.0000000000 	  0.0000000000 	  0.000000000E+00 	  0.000000000E+00 	MPD269-G01
+    	  0.0000000000 	  1.0000000000 	  0.0000000000 	  0.000000000E+00 	  0.000000000E+00
+    	  0.0000000000 	  0.0000000000 	  1.0000000000 	  0.000000000E+00 	  0.000000000E+00
+
+  2 	  1.0000000000 	  0.0000000000 	  0.0000000000 	  0.000000000E+00 	  0.000000000E+00 	
+    	  0.0000000000 	  1.0000000000 	  0.0000000000 	 -1.524000000E+02 	  0.000000000E+00
+    	  0.0000000000 	  0.0000000000 	  1.0000000000 	  1.524000000E+02 	  0.000000000E+00
+
+  3 	  1.0000000000 	  0.0000000000 	  0.0000000000 	  0.000000000E+00 	 -9.000000000E+01 	
+    	  0.0000000000 	  0.0000000000 	  1.0000000000 	 -1.524000000E+02 	  0.000000000E+00
+    	  0.0000000000 	 -1.0000000000 	  0.0000000000 	  7.620000000E+01 	  0.000000000E+00
+
+  4 	  1.0000000000 	  0.0000000000 	  0.0000000000 	  0.000000000E+00 	 -9.000000000E+01 	
+    	  0.0000000000 	  0.0000000000 	  1.0000000000 	 -1.524000000E+02 	  0.000000000E+00
+    	  0.0000000000 	 -1.0000000000 	  0.0000000000 	  7.620000000E+01 	  0.000000000E+00
+
+ 
+GLOBAL SURFACE CENTER OF CURVATURE POINTS:
+
+Reference Surface: 1
+
+Surf             	X              	Y              	Z
+  1              	-              	-              	- 	MPD269-G01
+  2 	  0.0000000000 	-152.4000000000 	  0.0000000000 	
+  3              	-              	-              	- 	
+  4              	-              	-              	- 	
+ 
+ELEMENT VOLUME DATA:
+
+For centered elements with plane or spherical circular faces, exact
+volumes are computed by assuming edges are squared up to the larger
+of the front and back radial aperture.
+
+For all other elements, approximate volumes are numerically integrated
+to 0.1% accuracy. Zero volume means the volume cannot be accurately computed.
+
+Single elements that are duplicated in the Lens Data Editor
+for ray tracing purposes may be listed more than once yielding
+incorrect total mass estimates.
+
+                            	 Volume cc   	Density g/cc       	Mass g
+Total Mass:                                           	      0.000000
+ 
+F/# DATA:
+
+F/# calculations consider vignetting factors and ignore surface apertures.
+
+     Wavelength:	     	    0.550000    	
+#	            Field       	Tan       	Sag
+1	        0.0000 (deg):	   3.3338 	   3.3614
+2	        1.0000 (deg):	   3.3622 	   3.2768
+ 
+CARDINAL POINTS:
+
+Object space positions are measured with respect to surface 1.
+Image space positions are measured with respect to the image surface.
+The index in both the object space and image space is considered.
+
+                                 	Object Space           	Image Space
+W = 	0.550000	(Primary)
+Focal Length          : 	         -76.200000 	         -76.200000
+Focal Planes          : 	          76.200000 	          -0.000000
+Principal Planes      : 	         152.400000 	          76.200000
+Anti-Principal Planes : 	           0.000000 	         -76.200000
+Nodal Planes          : 	           0.000000 	         -76.200000
+Anti-Nodal Planes     : 	         152.400000 	          76.200000
+ 
+PHYSICAL OPTICS PROPAGATION SETTINGS SUMMARY:
+
+ OBJ STANDARD                    
+Use Rays To Propagate To Next Surface  : Off
+Recompute Pilot Beam                   : Off
+Do Not Rescale Beam Size Using Ray Data: Off
+Use Angular Spectrum Propagator        : Off
+Use X-Axis Reference                   : Off
+Output Pilot Radius                    : Best Fit
+   1 STANDARD          MPD269-G01
+Use Rays To Propagate To Next Surface  : Off
+Recompute Pilot Beam                   : Off
+Do Not Rescale Beam Size Using Ray Data: Off
+Use Angular Spectrum Propagator        : Off
+Use X-Axis Reference                   : Off
+Output Pilot Radius                    : Best Fit
+ STO STANDARD                    
+Use Rays To Propagate To Next Surface  : Off
+Recompute Pilot Beam                   : Off
+Do Not Rescale Beam Size Using Ray Data: Off
+Use Angular Spectrum Propagator        : Off
+Use X-Axis Reference                   : Off
+Output Pilot Radius                    : Best Fit
+   3 COORDBRK                    
+Use Rays To Propagate To Next Surface  : Off
+Recompute Pilot Beam                   : Off
+Do Not Rescale Beam Size Using Ray Data: Off
+Use Angular Spectrum Propagator        : Off
+Use X-Axis Reference                   : Off
+Output Pilot Radius                    : Best Fit
+ IMA STANDARD                    
+Use Rays To Propagate To Next Surface  : Off
+Recompute Pilot Beam                   : Off
+Do Not Rescale Beam Size Using Ray Data: Off
+Use Angular Spectrum Propagator        : Off
+Use X-Axis Reference                   : Off
+Output Pilot Radius                    : Best Fit
+ 
+FILES USED:
+
+Zemax File
+  MPD269-G01-Zemax-ZMX.zmx
+Glass Catalogs
+  SCHOTT.AGF
+Coating Data
+  COATING.DAT
+ABg Data
+  ABG_DATA.DAT
