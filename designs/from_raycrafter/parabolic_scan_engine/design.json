@@ -1,0 +1,25 @@
+{
+ "name": "parabolic_scan_engine",
+ "group": "scanners",
+ "title": "Parabolic scan engine: two galvos at the foci of two off-axis parabolas",
+ "summary": "RayCrafter's example \"Parabolic scan engine (OAP relay)\" (Holdsworth et al., Proc. SPIE 8011, 80112D, 2011): two 90 degree OAPs of RFL 100 mm, scanners at their parent foci, in a U; a 5 mm beam at 790 nm (f/20); scanners 1 (x) and 2 (y), 7 mm, each -10 to +10 degrees optical in 5 steps (25 scan positions); a 20 mm back aperture.",
+ "tests": "The PSE (raycrafter #367): every chief ray meets the second scanner's pivot, exactly, at every scan position (no walk), and the beam leaves every configuration collimated with 0.0074 waves RMS: OAP 2 undoes the coma OAP 1 gives the beam, which it meets off its axis.",
+ "raycrafter_issues": [
+  367,
+  375,
+  376,
+  387
+ ],
+ "raycrafter_project": "parabolic_scan_engine.raycrafter",
+ "zmx": "parabolic_scan_engine.zmx",
+ "wavelengths_um": [
+  0.79
+ ],
+ "lede": "The parabolic scan engine, every scan position a Zemax configuration: not yet run in Zemax.",
+ "findings": [],
+ "export_leaves_out": [
+  "- which lenses form an assembly (they come back as separate lenses)",
+  "- the instrument's recipe (its inputs: it comes back as plain elements)",
+  "- the back aperture mark"
+ ]
+}
