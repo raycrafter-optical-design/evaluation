@@ -1,0 +1,18 @@
+{
+ "name": "galvo_mid_path_4f",
+ "group": "scanners",
+ "title": "Galvo behind a 4f relay",
+ "summary": "A 4 mm beam at 550 nm through a 4f relay of two Thorlabs AC254-100-A, which images the beam onto a galvo mirror at 45 degrees (15 mm across) that scans it by -10 to +10 degrees (optical) in 5 steps; an AC254-050-A 40 mm behind it focuses each scan position.",
+ "tests": "A scanning mirror part way along the path, exported as one Zemax configuration per scan position (the mirror's tilt set by the configuration): Zemax must trace each configuration to the rays of RayCrafter's field at the same scan angle.",
+ "raycrafter_issues": [
+  375,
+  387
+ ],
+ "raycrafter_project": "galvo_mid_path_4f.raycrafter",
+ "zmx": "galvo_mid_path_4f.zmx",
+ "wavelengths_um": [
+  0.55
+ ],
+ "lede": "Awaiting a Zemax run. One galvo behind a relay that images the beam onto it; each scan position is a Zemax configuration, compared with RayCrafter's field at the same angle. The expected numbers are in zemax_analyses.md.",
+ "findings": []
+}

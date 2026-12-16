@@ -1,0 +1,17 @@
+{
+ "name": "obstruction_ideal_f5",
+ "group": "obstructions",
+ "title": "Ideal F/5 lens with a central obstruction",
+ "summary": "An ideal lens (f = 500 mm, 120 mm across) under a 100 mm beam at 550 nm (F/5), with a centred round obstruction 30 mm across (eps 0.3, no vanes) 5 mm in front of it, beams at 0 and 0.5 degrees; image at the focus.",
+ "tests": "An obstruction exported as Zemax's circular obscuration (OBSC): Zemax's MTF and diffraction encircled energy of the annular pupil must be RayCrafter's.",
+ "raycrafter_issues": [
+  374
+ ],
+ "raycrafter_project": "obstruction_ideal_f5.raycrafter",
+ "zmx": "obstruction_ideal_f5.zmx",
+ "wavelengths_um": [
+  0.55
+ ],
+ "lede": "Awaiting a Zemax run. An ideal F/5 lens with a centred round obstruction: its MTF and encircled energy are those of an annular pupil. The expected numbers are in zemax_analyses.md.",
+ "findings": []
+}

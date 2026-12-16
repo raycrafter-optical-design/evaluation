@@ -35,7 +35,7 @@
   <p class="lede">Optiland traces this off-axis parabolic mirror as Zemax does: every ray lands at the same point to 1e-13 mm, on axis and at 1 degree (RMS spot 144.8 um in both). Its first-order numbers differ (focal length of opposite sign to Zemax's 25.4 mm). RayCrafter refuses the file (raycrafter #376).</p><details class="more"><summary>More detail</summary>Optiland is given the file's surface decentre (SCBD) expanded. Its focal length and exit pupil differ from Zemax's, as its own warning about a decentred surface says; Zemax reports the parent focal length. RayCrafter's curved mirrors are on the axis, so it refuses the decentred mirror.</details>
   <div class="meta">
     <span>optiland <b>0.6.3</b></span>
-    <span>RayCrafter dev <a href="https://github.com/raycrafter-optical-design/raycrafter/commit/7d3bef78e8652d2ec784983f11a6bf5d2bf5a566">7d3bef78</a></span>
+    <span>RayCrafter dev <a href="https://github.com/raycrafter-optical-design/raycrafter/commit/0324c7a37389e1399327bd3b9190be1f9e92a3bd">0324c7a3</a></span>
     <span>λ <b>0.55 µm</b></span>
     <span>Zemax <b>OpticStudio (not yet run)</b> (file)</span>
     <span>EPD <b>22.86 mm</b></span>
@@ -105,7 +105,7 @@
 <section id="verdict-raycrafter">
   <h2>RayCrafter against Zemax</h2>
   <div class="callout warn"><strong class="h">This is RayCrafter's development branch</strong>
-  <p>Commit <a href="https://github.com/raycrafter-optical-design/raycrafter/commit/7d3bef78e8652d2ec784983f11a6bf5d2bf5a566">7d3bef78</a> of <code>dev</code>, not the release on PyPI.</p></div>
+  <p>Commit <a href="https://github.com/raycrafter-optical-design/raycrafter/commit/0324c7a37389e1399327bd3b9190be1f9e92a3bd">0324c7a3</a> of <code>dev</code>, not the release on PyPI.</p></div>
   <p>RayCrafter refuses the file as authored, so nothing of it can be compared with Zemax.</p>
   <div class="tally"><div><b style="color:var(--ok)">0</b><span>matching</span></div><div><b style="color:var(--warn)">0</b><span>partial</span></div><div><b style="color:var(--bad)">1</b><span>failing</span></div><div><b style="color:var(--accent)">1</b><span>can be improved</span></div></div>
   <p class="src">Not matching (partial, fail, Zemax unsure), and the rows that match only through a Zemax shortcut.</p>

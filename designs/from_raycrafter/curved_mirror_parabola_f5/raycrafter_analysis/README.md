@@ -7,6 +7,7 @@ RayCrafter (at the version and commit recorded in the results) on the `.raycraft
 | `zemax_comparison.json` | Versions, and every number beside Zemax's |
 | `figs/layout.png` | RayCrafter's ray diagram |
 | `figs/spots.png` | Spot diagrams about the chief ray, both programs |
+| `figs/ray_differences.png` | Rays both traced: worst difference at the image |
 | `figs/layout_3d.png` | RayCrafter's 3D scene from three sides |
 | `figs/stopped_rays.png` | The pupil: which rays get through |
 | `figs/grid_distortion.png` | Image of a grid, both programs, and the difference in distortion |

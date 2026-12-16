@@ -1,0 +1,184 @@
+"""RayCrafter's scanned fields against Zemax's configurations (raycrafter #387), checked on
+Zemax output made from RayCrafter's own rays, so that only the pairing is tested."""
+
+import csv
+import json
+import shutil
+
+import numpy as np
+import pytest
+from raycrafter import Bench
+
+from evaluation_tools.from_raycrafter import scan_configurations
+from evaluation_tools.from_raycrafter.image_rays import drawn_rays
+from evaluation_tools.from_zemax.zemax_settings import EACH_CONFIGURATION, find_design
+from evaluation_tools.pages.raycrafter_rows import scan_configuration_rows
+
+DESIGN = "galvo_mid_path_4f"
+RINGS = 4
+# One mirror: Zemax's z at the image points against the light (``folds.parity``).
+SYSTEM = {
+    "afocal_image_space": False,
+    "surfaces": [
+        {"material": "", "index": 1.0, "radius_mm": None},
+        {"material": "MIRROR", "index": -1.0, "radius_mm": None},
+        {"material": "", "index": 1.0, "radius_mm": None},
+    ],
+}
+
+
+def write_csv(path, rows):
+    with path.open("w", newline="", encoding="utf-8") as stream:
+        writer = csv.DictWriter(stream, fieldnames=list(rows[0]))
+        writer.writeheader()
+        writer.writerows(rows)
+
+
+def zemax_run_from_raycrafter(design_dir, order, beam_deg=(0.0, 0.0, 0.0, 0.0, 0.0), system=SYSTEM):
+    """Zemax output of every configuration made from RayCrafter's own numbers and rays, with
+    configuration ``n`` holding RayCrafter's scan point ``order[n - 1]`` and its beam at
+    ``beam_deg[n - 1]`` (y)."""
+    bench = Bench(empty=True)
+    bench.load_project(design_dir / f"{DESIGN}.raycrafter")
+    spots, chiefs = bench.spots(rings=RINGS), bench.summary().chief_ray_image_mm
+    numbers, rays = [], []
+    for configuration, index in enumerate(order, start=1):
+        label = {
+            "configuration": configuration,
+            "field": 1,
+            "field_x_deg": 0,
+            "field_y_deg": beam_deg[configuration - 1],
+        }
+        numbers.append(
+            {
+                **label,
+                "chief_x_mm": chiefs[index][0],
+                "chief_y_mm": chiefs[index][1],
+                "rms_spot_centroid_mm": spots[index].rms_radius,
+            }
+        )
+        for x, y, slope_x, slope_y in drawn_rays(spots[index]):
+            norm = np.sqrt(1 + slope_x**2 + slope_y**2)
+            rays.append(
+                {
+                    **label,
+                    "px": 0.0,
+                    "py": 0.0,
+                    "X": x,
+                    "Y": y,
+                    "Z": 0.0,
+                    # Zemax's z points against the light after the one mirror; x and y do not.
+                    "L": slope_x / norm,
+                    "M": slope_y / norm,
+                    "N": -1 / norm,
+                    "opd": 0.0,
+                    "vignetteCode": 0,
+                }
+            )
+    folder = design_dir / "Zemax_reference_output" / EACH_CONFIGURATION
+    folder.mkdir(parents=True)
+    (folder / "system.json").write_text(json.dumps(system), encoding="utf-8")
+    write_csv(folder / "configurations.csv", numbers)
+    write_csv(folder / "rays_at_image.csv", rays)
+
+
+@pytest.fixture(scope="module")
+def design_copy(tmp_path_factory):
+    folder = tmp_path_factory.mktemp("design") / DESIGN
+    folder.mkdir()
+    shutil.copy(find_design(DESIGN) / f"{DESIGN}.raycrafter", folder)
+    return folder
+
+
+def test_each_configuration_is_paired_with_raycrafter_s_field_at_the_same_scan_angles(
+    design_copy,
+):
+    zemax_run_from_raycrafter(design_copy, order=[0, 1, 2, 3, 4])
+    project = design_copy / f"{DESIGN}.raycrafter"
+
+    entries = scan_configurations.compare_configurations(design_copy, project, RINGS)
+
+    assert [entry["scan_angles_deg"] for entry in entries] == [[-10], [-5], [0], [5], [10]]
+    for entry in entries:
+        assert entry["chief_y_mm"]["zemax"] == pytest.approx(entry["chief_y_mm"]["raycrafter"])
+        assert entry["rays_paired"] and entry["rays_compared"] == 1 + 3 * RINGS * (RINGS + 1)
+        assert entry["ray_position_worst_difference_mm"] < 1e-12
+        assert entry["ray_slope_worst_difference"] < 1e-12
+    rows = scan_configuration_rows(entries)
+    assert [each["result"] for each in rows] == ["match", "match", "match"]
+
+
+def test_configurations_in_another_order_than_the_scan_points_fail(design_copy):
+    shutil.rmtree(design_copy / "Zemax_reference_output")
+    zemax_run_from_raycrafter(design_copy, order=[4, 3, 2, 1, 0])
+    project = design_copy / f"{DESIGN}.raycrafter"
+
+    entries = scan_configurations.compare_configurations(design_copy, project, RINGS)
+
+    assert entries[0]["chief_y_mm"]["zemax"] == pytest.approx(
+        -entries[0]["chief_y_mm"]["raycrafter"]
+    )
+    assert [each["result"] for each in scan_configuration_rows(entries)][0] == "fail"
+    shutil.rmtree(design_copy / "Zemax_reference_output")
+
+
+def test_the_bench_compared_with_the_file_as_saved_has_its_scanners_at_rest():
+    bench = Bench(empty=True)
+    bench.load_project(find_design(DESIGN) / f"{DESIGN}.raycrafter")
+    assert len(bench.fields) == 5
+
+    stopped = scan_configurations.put_scanners_at_rest(bench)
+
+    assert stopped == [
+        {"element": 2, "max_angle_deg": 10.0, "angle_count": 5, "pivot_depth_mm": 0.0}
+    ]
+    assert [field.scan_angles_deg for field in bench.fields] == [()]
+
+
+def test_a_scan_with_no_position_at_rest_is_refused():
+    bench = Bench(empty=True)
+    mirror = bench.add_mirror(z_mm=60.0)
+    bench.set_mirror_scan(mirror.index, max_angle_deg=4.0, angle_count=4)
+    with pytest.raises(ValueError, match="rest is not one of them"):
+        scan_configurations.put_scanners_at_rest(bench)
+
+
+@pytest.mark.parametrize(
+    ("order", "beam_deg", "system", "reason"),
+    [
+        (
+            [0, 1, 2, 3],
+            (0.0,) * 4,
+            SYSTEM,
+            "Zemax ran configurations [1, 2, 3, 4]; RayCrafter has 5",
+        ),
+        (
+            [0, 1, 2, 3, 4],
+            (0.0,) * 5,
+            {**SYSTEM, "afocal_image_space": True},
+            "each configuration of an afocal image space is not compared",
+        ),
+        (
+            [0, 1, 2, 3, 4],
+            (0.0, 0.0, 0.3, 0.0, 0.0),
+            SYSTEM,
+            "Configuration 3: 0 of RayCrafter's fields are at scan position (0.0,)",
+        ),
+    ],
+)
+def test_what_cannot_be_compared_is_a_fail_row_with_its_reason(
+    design_copy, order, beam_deg, system, reason
+):
+    zemax_run_from_raycrafter(design_copy, order, beam_deg, system)
+    project = design_copy / f"{DESIGN}.raycrafter"
+
+    entries = scan_configurations.compare_configurations(design_copy, project, RINGS)
+    rows = scan_configuration_rows(entries)
+
+    shutil.rmtree(design_copy / "Zemax_reference_output")
+    assert rows[0]["label"] == "Scan positions: compared with RayCrafter"
+    assert rows[0]["result"] == "fail" and reason in rows[0]["note"]
+    compared = [entry for entry in entries if "problem" not in entry]
+    # One unmatched configuration leaves the other four compared, and they match.
+    assert len(compared) == (4 if "Configuration 3" in reason else 0)
+    assert all(each["result"] == "match" for each in rows[1:])

@@ -1,0 +1,188 @@
+"""RayCrafter's scanned fields against Zemax's run of each configuration (raycrafter #387).
+
+A scanning mirror part way along the path makes RayCrafter's fields: every input beam at every
+scan position (``FieldInfo.scan_angles_deg``). The export writes it as one Zemax configuration
+per scan position, in the order of RayCrafter's own scan points (raycrafter
+``scanners.scan_points``), and saves the file in the configuration at rest.
+
+So the comparison has two parts:
+
+- ``as_exported`` (Zemax's file as saved) is compared with the bench with its scanning mirrors
+  stopped (``put_scanners_at_rest``), whose fields are then its beams at rest, one for one with
+  the file's fields;
+- ``as_exported_configurations`` (every configuration, ``from_zemax/zemax_configurations.py``)
+  is compared configuration by configuration with RayCrafter's field at the same scan position
+  (``compare_configurations``): the chief ray at the image (x and y), the RMS spot radius, and
+  the rays one by one at the pupil points both trace.
+"""
+
+from __future__ import annotations
+
+from pathlib import Path
+from typing import Any
+
+import numpy as np
+from raycrafter import Bench
+from raycrafter.core import scanners
+
+from evaluation_tools.designs import load_json
+from evaluation_tools.from_raycrafter import folds
+from evaluation_tools.from_raycrafter.blocked_rays import through
+from evaluation_tools.from_raycrafter.image_rays import pair_ray_differences
+from evaluation_tools.from_zemax import zemax_reference as zemax
+from evaluation_tools.from_zemax.zemax_settings import EACH_CONFIGURATION
+
+ANGLE_TOLERANCE_DEG = 1e-9  # a beam's or scan's angle this near another is the same
+
+
+def put_scanners_at_rest(bench: Bench) -> list[dict[str, Any]]:
+    """Stop every scanning mirror of the bench, which leaves each at rest, so that the fields
+    are the input beams at rest: the configuration the export saves the file in.
+
+    Returns
+    -------
+    list of dict
+        The scans stopped: the mirror's ``element`` index and its scan settings. Empty if the
+        bench has no scanning mirror.
+
+    Raises
+    ------
+    ValueError
+        If a scan has an even number of angles: rest is then not a scan position, and the export
+        saves the file at another one.
+    """
+    stopped = []
+    for element in bench.elements:
+        scan = getattr(element, "scan", None)
+        if not scan:
+            continue
+        if scan["angle_count"] % 2 == 0:
+            raise ValueError(
+                f"element {element.index} scans {scan['angle_count']} angles: rest is not one of "
+                "them, so the exported file is saved at another"
+            )
+        bench.set_mirror_scan(element.index, scanning=False)
+        stopped.append({"element": element.index, **scan})
+    return stopped
+
+
+def matching_field(bench: Bench, point: tuple[float, ...], row: dict[str, Any]) -> int | str:
+    """The index of RayCrafter's field at a scan position (``point``) whose beam is Zemax's field
+    of ``row`` (its angles ``field_x_deg`` and ``field_y_deg``), or why there is none: the text of
+    a problem if there is not exactly one such field."""
+    found = [
+        field.index
+        for field in bench.fields
+        if np.allclose(field.scan_angles_deg, point, atol=ANGLE_TOLERANCE_DEG)
+        and abs(field.angle_deg - row["field_y_deg"]) < ANGLE_TOLERANCE_DEG
+        and abs(field.angle_x_deg - row["field_x_deg"]) < ANGLE_TOLERANCE_DEG
+    ]
+    if len(found) != 1:
+        return (
+            f"{len(found)} of RayCrafter's fields are at scan position {point} with the beam of "
+            f"Zemax's field {row['field']} ({row['field_x_deg']}, {row['field_y_deg']} deg)"
+        )
+    return found[0]
+
+
+def compare_configurations(design_dir: Path, project: Path, rings: int) -> list[dict[str, Any]]:
+    """Each configuration of Zemax's run against RayCrafter's field at the same scan position.
+
+    Parameters
+    ----------
+    design_dir : pathlib.Path
+        A design whose Zemax run has ``as_exported_configurations``.
+    project : pathlib.Path
+        Its ``.raycrafter`` bench, loaded as it is (scanning).
+    rings : int
+        The hexapolar rings of Zemax's ray trace, so that ray ``i`` is RayCrafter's pattern
+        point ``i``.
+
+    Returns
+    -------
+    list of dict
+        One entry per configuration and field: ``configuration``, ``scan_angles_deg``,
+        ``field``, ``chief_x_mm`` and ``chief_y_mm`` and ``rms_spot_mm`` (each
+        ``{"zemax", "raycrafter"}``), ``rays_paired``, ``rays_stopped`` and, where rays were
+        paired, ``rays_compared``, ``ray_position_worst_difference_mm`` and
+        ``ray_slope_worst_difference``. Empty if Zemax was not run on each configuration.
+
+        What cannot be compared is an entry with a ``problem`` (the reason) instead, which the
+        page shows as a Fail row: the whole run, if it has another number of configurations
+        than RayCrafter has scan positions or an afocal image space (not handled here); one
+        configuration and field, if RayCrafter has no one field to match it or Zemax traced no
+        rays there.
+    """
+    # Imported here: ``compare_zemax`` calls this module.
+    from evaluation_tools.from_raycrafter.compare_zemax import geometric_slopes, rays_on_image
+
+    folder = zemax.reference_folder(design_dir) / EACH_CONFIGURATION
+    if not (folder / "configurations.csv").exists():
+        return []
+    system = load_json(folder / "system.json")
+    if system["afocal_image_space"]:
+        return [{"problem": "each configuration of an afocal image space is not compared"}]
+    numbers = zemax.read_table(folder / "configurations.csv")
+    rays = rays_by_configuration_and_field(folder / "rays_at_image.csv")
+    bench = Bench(empty=True)
+    bench.load_project(project)
+    points = scanners.scan_points(bench.state())
+    found = {int(row["configuration"]) for row in numbers}
+    if found != set(range(1, len(points) + 1)):
+        return [
+            {
+                "problem": f"Zemax ran configurations {sorted(found)}; RayCrafter has "
+                f"{len(points)} scan positions"
+            }
+        ]
+    parity = folds.parity(system)  # of Zemax's z at the image
+    spots = bench.spots(rings=rings)
+    chiefs = bench.summary().chief_ray_image_mm
+    entries = []
+    for row in numbers:
+        configuration, field = int(row["configuration"]), int(row["field"])
+        point = tuple(points[configuration - 1])
+        index = matching_field(bench, point, row)
+        if isinstance(index, str) or (configuration, field) not in rays:
+            problem = index if isinstance(index, str) else "Zemax traced no rays"
+            entries.append({"configuration": configuration, "field": field, "problem": problem})
+            continue
+        traced = rays[(configuration, field)]
+        x, y = rays_on_image(traced, False)
+        slope_x, slope_y = geometric_slopes(traced, system)
+        theirs = np.column_stack([x, y, parity * slope_x, parity * slope_y])
+        paired = pair_ray_differences(spots[index], theirs, through(traced), rings)
+        entry: dict[str, Any] = {
+            "configuration": configuration,
+            "scan_angles_deg": list(point),
+            "field": row["field_y_deg"],
+            "chief_x_mm": {"zemax": row["chief_x_mm"], "raycrafter": float(chiefs[index][0])},
+            "chief_y_mm": {"zemax": row["chief_y_mm"], "raycrafter": float(chiefs[index][1])},
+            "rms_spot_mm": {
+                "zemax": row["rms_spot_centroid_mm"],
+                "raycrafter": spots[index].rms_radius,
+            },
+            "rays_paired": paired["paired"],
+            "rays_stopped": {
+                **paired["stopped"],
+                "zemax_all_traced": int((~through(traced)).sum()),
+            },
+        }
+        if paired.get("compared"):
+            entry["rays_compared"] = paired["compared"]
+            entry["ray_position_worst_difference_mm"] = paired["position_worst_mm"]
+            entry["ray_slope_worst_difference"] = paired["slope_worst"]
+        entries.append(entry)
+    return entries
+
+
+def rays_by_configuration_and_field(path: Path) -> dict[tuple[int, int], dict[str, np.ndarray]]:
+    """The rays of a ``rays_at_image.csv`` of every configuration, for each (configuration,
+    field)."""
+    groups: dict[tuple[int, int], list[dict[str, float]]] = {}
+    for row in zemax.read_table(path):
+        groups.setdefault((int(row["configuration"]), int(row["field"])), []).append(row)
+    return {
+        key: {name: zemax.column(rows, name) for name in zemax.RAY_COLUMNS}
+        for key, rows in groups.items()
+    }

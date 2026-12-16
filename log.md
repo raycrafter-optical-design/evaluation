@@ -707,3 +707,15 @@ it as a Fail row, first, and the landing page counts it.
 **Why:** the review of PR #197: `fields_y` alone was only a check, so 1 deg would never have been
 traced. Rejected: adding fields wherever the counts differ (Cousa_wide_field's count check is a
 guard), and a hand-written `not_working` entry for the refusal (not counted on the landing page).
+
+## 2026-12-16: Pin moved to RayCrafter dev 0324c7a; the curved mirrors' stopped rays now match (raycrafter #390)
+**Decision:** pin moved from dev 7d3bef7 to 0324c7a (#390 curved-mirror rims inclusive to 1e-9 mm, #374
+obstructions, #375 scanners part way along the path, #387 their ZMX export). Every RayCrafter analysis
+and page re-run; `export_zmx --check` finds every `.zmx` current, so no Zemax output is superseded.
+RayCrafter column 1255/67/20 to 1266/66/18. Only the two curved mirrors moved: "Rays stopped" Fail to
+Match on both (the same 37 rays at the rim off axis), the sphere's stopped-rays RMS spot Partial to
+Match, and the rays now pair (ray by ray and the clear-field spot rows are new, all Match). The sphere's
+on-axis RMS spot is 0.0627825 mm in both. Still not matching: the off-axis RMS wavefront against
+Zemax's Wavefront Map (sphere Fail, 1.733 against 1.708 waves; parabola Partial) and the MTF (Partial).
+**Why:** the beam is as wide as the mirror (200 mm), so its edge rays meet the rim exactly; RayCrafter
+used to stop them (10 of 469 on axis) and Zemax does not. #390 makes rims inclusive to 1e-9 mm.

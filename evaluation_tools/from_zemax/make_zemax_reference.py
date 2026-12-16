@@ -53,6 +53,10 @@ Designs made in RayCrafter (``designs/from_raycrafter/``) have:
 ``as_exported_paraxial_opd_mode_0``
     Where asked for, the same with every Paraxial surface set to OPD mode 0 (the export writes
     mode 1, "integrates the actual phase"): raycrafter #217.
+``as_exported_configurations``
+    Where asked for, the same in each of the file's configurations in turn (a scanning mirror
+    part way along the path, one configuration per scan position): ``zemax_configurations.py``,
+    raycrafter #387.
 
 A design with a light guide (a fibre end, raycrafter #330) has a ``light_guide_rays`` entry in
 its settings, and its ``as_exported`` has no field analyses, as they mean nothing for a guide.
@@ -106,6 +110,9 @@ from evaluation_tools.from_zemax.zemax_archive import (  # noqa: E402
     opened_lens_file,
     vendor_file_problem,
 )
+from evaluation_tools.from_zemax.zemax_configurations import (  # noqa: E402
+    trace_each_configuration,
+)
 from evaluation_tools.from_zemax.zemax_evaluation_plane import (  # noqa: E402
     cut_off_at,
     insert_plane_surface,
@@ -135,6 +142,7 @@ from evaluation_tools.from_zemax.zemax_rays import (  # noqa: E402
     trace_pupil,
 )
 from evaluation_tools.from_zemax.zemax_settings import (  # noqa: E402
+    EACH_CONFIGURATION,
     EVALUATION_PLANE,
     EVALUATION_PLANE_WHOLE,
     FIELD_UNITS,
@@ -953,6 +961,24 @@ def do_evaluation_plane_whole(run: Run, source: Path, name: str) -> None:
     plane_field_analyses(run, name, surface, folders)
 
 
+def do_each_configuration(run: Run, source: Path, name: str) -> None:
+    """The exported file in each of its configurations (``zemax_configurations.py``); the
+    number of configurations is checked against the settings' ``configurations``."""
+    LOG.info("==== %s", name)
+    system = open_design(run, source)
+    run.write_json(f"{name}/system.json", system)
+    expected = run.settings["as_exported"].get("configurations")
+    found = run.oss.MCE.NumberOfConfigurations
+    if expected is not None and found != expected:
+        run.warn(f"{name}: the file has {found} configurations; the design says {expected}")
+    unit = FIELD_UNITS[system["field_type"]]
+    afocal = bool(system["afocal_image_space"])
+    count = trace_each_configuration(
+        run, name, numbered_fields(system), unit, afocal, system["configurations"]
+    )
+    LOG.info("  %d configurations", count)
+
+
 def quick_focus(run: Run) -> None:
     """Zemax's Quick Focus: smallest RMS spot radius about the centroid, by the last thickness."""
     tool = run.oss.Tools.OpenQuickFocus()
@@ -1250,6 +1276,7 @@ def do_design(
         SET_APODIZATION: lambda: do_set_apodization(run, source, SET_APODIZATION),
         QUICK_FOCUS: lambda: do_quick_focus(run, source, QUICK_FOCUS),
         PARAXIAL_OPD_MODE_0: lambda: do_paraxial_opd_mode_0(run, source, PARAXIAL_OPD_MODE_0),
+        EACH_CONFIGURATION: lambda: do_each_configuration(run, source, EACH_CONFIGURATION),
         POP: lambda: do_pop_step(run, source),
         IMAGE_SIMULATION: lambda: do_image_simulation_step(run, source),
         EVALUATION_PLANE: lambda: do_evaluation_plane(run, source, EVALUATION_PLANE),

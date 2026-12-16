@@ -17,9 +17,11 @@ from evaluation_tools.pages.rows import (
     largest_of,
     not_given,
     row,
+    spot_row,
 )
 
 FRAME_PATH = Path(__file__).with_name("page_wrapper.html")
+AXES = ("chief_x_mm", "chief_y_mm")  # the chief ray's place at the image of a scan position
 REPOSITORY = "https://github.com/raycrafter-optical-design/evaluation/blob/main"
 RAYCRAFTER = "https://github.com/raycrafter-optical-design/raycrafter"
 OPERANDS_IGNORE_APERTURES = (
@@ -430,3 +432,77 @@ def first_order_rows(first: dict) -> list[dict]:
 def has_paraxial_lens(prescription: dict) -> bool:
     """Whether the design has an ideal (paraxial) lens, which each program models its own way."""
     return any(surface["type"].upper() == "PARAXIAL" for surface in prescription["surfaces"])
+
+
+def scan_configuration_rows(entries: list[dict]) -> list[dict]:
+    """Each scan position of a scanning mirror part way along the path (raycrafter #387): every
+    configuration of Zemax's file against RayCrafter's field at the same scan angles
+    (``from_raycrafter/scan_configurations.py``). Empty if Zemax was not run on each. What could
+    not be compared (an entry with a ``problem``) is one Fail row that gives the reasons."""
+    problems = [entry for entry in entries if "problem" in entry]
+    entries = [entry for entry in entries if "problem" not in entry]
+    rows = (
+        [
+            failed(
+                "Scan positions: compared with RayCrafter",
+                "none",
+                "; ".join(
+                    (
+                        f"Configuration {entry['configuration']}: "
+                        if "configuration" in entry
+                        else ""
+                    )
+                    + entry["problem"]
+                    for entry in problems
+                ),
+            )
+        ]
+        if problems
+        else []
+    )
+    if not entries:
+        return rows
+    note = (
+        f"Each of Zemax's {len({entry['configuration'] for entry in entries})} configurations "
+        "(scan positions) against RayCrafter's field at the same scan angles"
+    )
+    rows += [
+        row(
+            "Scan positions: chief ray at the image, x and y",
+            worst_absolute(
+                [entry[key]["raycrafter"] for entry in entries for key in AXES],
+                [entry[key]["zemax"] for entry in entries for key in AXES],
+            ),
+            tolerances.RAY_POSITION,
+            note,
+        )
+    ]
+    if any(stops_rays(entry) for entry in entries):
+        rows.append(not_given("Scan positions: RMS spot radius", OPERANDS_IGNORE_APERTURES))
+    else:
+        rows.append(
+            spot_row(
+                "Scan positions: RMS spot radius",
+                [entry["rms_spot_mm"]["raycrafter"] for entry in entries],
+                [entry["rms_spot_mm"]["zemax"] for entry in entries],
+                note,
+            )
+        )
+    paired = [entry for entry in entries if "rays_compared" in entry]
+    if len(paired) < len(entries):
+        rows.append(
+            not_given(
+                "Scan positions: rays at the image, ray by ray",
+                f"The rays pair at {len(paired)} of {len(entries)} scan positions",
+            )
+        )
+    else:
+        rows.append(
+            row(
+                "Scan positions: rays at the image, ray by ray",
+                largest_of(paired, "ray_position_worst_difference_mm"),
+                tolerances.RAY_POSITION,
+                note,
+            )
+        )
+    return rows

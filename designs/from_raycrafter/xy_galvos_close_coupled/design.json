@@ -1,0 +1,18 @@
+{
+ "name": "xy_galvos_close_coupled",
+ "group": "scanners",
+ "title": "Two galvos, x and y, close together",
+ "summary": "The 4 mm beam and 4f relay of galvo_mid_path_4f, then two galvo mirrors 12 mm apart (10 and 12 mm across), the first turning the light up and scanning in y, the second turning it sideways and scanning in x, each by -8 to +8 degrees (optical) in 3 steps; an AC254-050-A 40 mm behind the second.",
+ "tests": "Two scanning mirrors part way along the path, turning about different axes: every pair of their angles (9 scan positions, \"lines and outline\") is a Zemax configuration, which Zemax must trace to the rays of RayCrafter's field at the same angles. The corners show the pincushion of a close-coupled pair.",
+ "raycrafter_issues": [
+  375,
+  387
+ ],
+ "raycrafter_project": "xy_galvos_close_coupled.raycrafter",
+ "zmx": "xy_galvos_close_coupled.zmx",
+ "wavelengths_um": [
+  0.55
+ ],
+ "lede": "Awaiting a Zemax run. Two close-coupled galvos, x and y; each pair of their angles is a Zemax configuration, compared with RayCrafter's field at the same angles. The expected numbers are in zemax_analyses.md.",
+ "findings": []
+}
