@@ -107,6 +107,12 @@ wavefront, field curvature, distortion) is "not compared". `oap_built_90deg` (ra
 off-axis parabola built in RayCrafter, the part of Thorlabs' MPD129-G01 (`designs/from_zemax/`), whose
 beams pivot at the mirror rather than at Zemax's pupil in the parent's vertex plane.
 
+`oap_collimating_90deg` (added 2026-12-16, raycrafter #407, evaluation #202) is a collimating off-axis parabola
+(point source on the parent's focus): its export tilts a coordinate break about two axes (x -90, y -90),
+which no other design here does, assuming Zemax turns x, then the new y, then the new z. It is the file
+Optiland 0.6.3 reads in the other order (NaN at the image). The light must leave collimated along +x. The
+order itself is settled by a probe, `designs/from_zemax/coordbrk_tilt_order`.
+
 ```
 <name>/
   <name>.raycrafter        the design, as saved by RayCrafter

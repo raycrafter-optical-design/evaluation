@@ -1,0 +1,18 @@
+{
+ "name": "oap_collimating_90deg",
+ "group": "curved_mirrors",
+ "title": "Collimating off-axis parabola, 90 degrees, RFL 50.8 mm",
+ "summary": "A point source on the focus of a 90 degree off-axis parabolic mirror made with RayCrafter's mirror tool (RFL 50.8 mm, 25.4 mm across, turned round to collimate), NA 0.2 at 550 nm: the light leaves collimated along +x, 160 mm to the image plane.",
+ "tests": "The order in which Zemax turns a coordinate break's tilts (evaluation #202, raycrafter #407). The export tilts this mirror's first break about two axes (x -90, y -90) and its last about z, assuming Zemax's documented order (x, then the new y, then the new z). If Zemax turns in another order, the light does not leave collimated along +x.",
+ "raycrafter_issues": [
+  376,
+  407
+ ],
+ "raycrafter_project": "oap_collimating_90deg.raycrafter",
+ "zmx": "oap_collimating_90deg.zmx",
+ "wavelengths_um": [
+  0.55
+ ],
+ "lede": "Awaiting a Zemax run. A collimating off-axis parabola whose export tilts a coordinate break about two axes: Zemax must give a collimated beam leaving along +x. The expected numbers are in zemax_analyses.md.",
+ "findings": []
+}

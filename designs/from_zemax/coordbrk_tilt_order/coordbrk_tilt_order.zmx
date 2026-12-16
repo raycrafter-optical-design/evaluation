@@ -1,0 +1,71 @@
+VERS 240000 3 0
+MODE SEQ
+NAME coordbrk_tilt_order
+NOTE 0
+UNIT MM X W X CM MR CPMM
+ENPD 10.0
+FTYP 0 0 1 1 0 0 0
+WAVM 1 0.55 1
+PWAV 1
+XFLN 0.0
+YFLN 0.0
+FWGN 1.0
+VDXN 0.0
+VDYN 0.0
+VCXN 0.0
+VCYN 0.0
+VANN 0.0
+GCAT SCHOTT
+RAIM 0 0 1 1 0 0 0 0 0
+SURF 0
+  TYPE STANDARD
+  CURV 0.0
+  HIDE 0
+  MIRR 2 1
+  SLAB 0
+  DISZ INFINITY
+SURF 1
+  COMM stop; the break's tilts are measured from these axes
+  TYPE STANDARD
+  STOP
+  CURV 0.0
+  HIDE 0
+  MIRR 2 1
+  SLAB 0
+  DISZ 0.0
+  DIAM 5.0 1 0 0 1 ""
+  MEMA 5.0 0 0 0 1 ""
+SURF 2
+  COMM coordinate break: tilt about x 30, about y 40, about z 50, order 0, then 100 mm along its z
+  TYPE COORDBRK
+  CURV 0.0 0 0.0 0.0 0
+  HIDE 0 0 0 0 0 0 0 0 0 0 0 0 0
+  MIRR 2 0
+  PARM 1 0.0
+  PARM 2 0.0
+  PARM 3 30.0
+  PARM 4 40.0
+  PARM 5 50.0
+  PARM 6 0
+  DISZ 100.0
+  DIAM 0 0 0 0 1 ""
+  MEMA 0 0 0 0 1 ""
+SURF 3
+  COMM dummy surface 100 mm after the break
+  TYPE STANDARD
+  CURV 0.0
+  HIDE 0
+  MIRR 2 1
+  SLAB 0
+  DISZ 100.0
+  DIAM 100.0 1 0 0 1 ""
+  MEMA 100.0 0 0 0 1 ""
+SURF 4
+  COMM image plane, 100 mm further on in the same axes
+  TYPE STANDARD
+  CURV 0.0
+  HIDE 0
+  MIRR 2 1
+  SLAB 0
+  DIAM 100.0 0 0 0 1 ""
+  MEMA 100.0 0 0 0 1 ""
