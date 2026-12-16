@@ -62,6 +62,20 @@ over the `.zmx` in OpticStudio.
 A **warning** starting `as_exported:` means that Zemax read the file differently from what the design
 says (aperture, fields, wavelength, afocal image space). That is a result: keep it.
 
+## Scanners and obstructions (raycrafter #387, #374)
+
+`galvo_mid_path_4f` and `xy_galvos_close_coupled` have a scanning mirror part way along the path,
+which the export writes as one configuration per scan position (5 and 9). Besides `as_exported`
+(the file as saved, at rest), Zemax runs every configuration (`as_exported_configurations`).
+`obstruction_ideal_f5` (a centred obstruction, with Zemax's Diffraction Encircled Energy) and
+`obstruction_decentred_after_fold` (an off-centre one behind a fold) are ordinary runs. Each design's
+`zemax_analyses.md` has the numbers expected and what counts as a pass. In the `from_zemax` folder:
+
+```
+uv run make_zemax_reference.py --pending --list
+uv run make_zemax_reference.py galvo_mid_path_4f xy_galvos_close_coupled obstruction_ideal_f5 obstruction_decentred_after_fold
+```
+
 ## Light guides (`light_guide_*`, raycrafter #330)
 
 Four fibre-end designs in `designs/from_raycrafter/`. Zemax is not asked for its field analyses (a
@@ -294,6 +308,8 @@ Write its `zemax_analyses.md` (what and why) and `zemax_analyses.json` (settings
 | `as_exported.apodization` | the apodization Zemax should find, `type` and `factor`; `also_set_apodization` repeats the analyses with it set through Zemax |
 | `as_exported.also_quick_focus` | Zemax's Quick Focus, and the thickness it gives |
 | `as_exported.also_paraxial_opd_mode_0` | repeats everything with every Paraxial surface set to OPD mode 0 through the ZOS-API (the export has mode 1; raycrafter #217) |
+| `as_exported.also_each_configuration`, `configurations` | a design with a scanning mirror part way along the path (one configuration per scan position, raycrafter #387): system `as_exported_configurations` goes through every configuration and writes each field's numbers and rays (`configurations.csv`, `rays_at_image.csv`) and its beam's analysis windows (`configuration_<n>/field_<angle>_deg/`); a warning if the file has other than `configurations` of them (`zemax_configurations.py`) |
+| `sampling.encircled_energy` | Zemax's Diffraction Encircled Energy at each beam (`diffraction_encircled_energy`, FFT, sampled as `fft_pupil`, at Zemax's default reference): an obstructed pupil (raycrafter #374) |
 | `sampling.huygens_mtf` | Zemax's Huygens MTF at each beam (evaluation #86), for a design where Zemax's FFT MTF is itself an approximation: its own rays depart from a plane in (px, py) by over 0.005. Pupil and image sampling as the Huygens PSF's; the image pixel is that of Nyquist at `mtf_max_per_mm` unless `huygens_mtf_image_delta_um` says |
 | `sampling.huygens_mtf_pupil`, `huygens_mtf_image` | the Huygens MTF's own pupil and image sampling (default: the Huygens PSF's). The MTF is the transform of the PSF on a window of image samples x pixel, so its frequency step is 1/window: `huygens_trust.py` scores it only for a step of at most 10 cycles/mm and a window of at least twice the spot (#86) |
 | `sampling.fft_psf` | Zemax's FFT PSF at each beam (its text has no Strehl ratio; the grid's largest value is it, `zemax_reference.fft_psf_peak`): `true` (pupil and image sampled as `fft_pupil`) or `{"pupil": ..., "image": ...}` (evaluation #84) |

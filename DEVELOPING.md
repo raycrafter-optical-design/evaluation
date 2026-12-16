@@ -86,6 +86,8 @@ evaluation_tools/
     zemax_glass.py           that run's glass index tables and ignored surfaces
     zemax_windows.py         that run's analysis windows and the files they become
     zemax_rays.py            that run's ray traces and numbers of one field or configuration
+    zemax_configurations.py  that run's numbers, rays and analysis windows of every configuration of an exported
+                             file (a scanning mirror part way along the path, raycrafter #387)
     zemax_footprint.py       that run's Footprint Diagram text and rim rays at the surfaces a design names
     zemax_evaluation_plane.py  that run's dummy surface at an evaluation plane: the system cut off there, or analysed there (raycrafter #245)
     zemax_inserted_surfaces.py  lenses inserted behind a black box before the run (a box in a system, evaluation #34)
@@ -122,6 +124,8 @@ evaluation_tools/
     folds.py                 what fold mirrors change: Zemax's surfaces along a straight path
                              (a curved mirror stays a surface of it)
     blocked_rays.py          pairing the rays where apertures stop some of them
+    scan_configurations.py   a scanning mirror part way along the path (raycrafter #387): the bench at rest against the
+                             file as saved, and each scan position against Zemax's configuration of it
     image_rays.py            RayCrafter's rays against Zemax's one by one (`pair_ray_differences`) and its RMS spot against
                              focus at Zemax's offsets (`through_focus_against_curve`): shared with from_zemax/ and blackbox/
     spot_convergence.py      RayCrafter's own rays summed finely, to explain spot differences, and

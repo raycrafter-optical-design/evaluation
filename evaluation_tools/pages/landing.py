@@ -16,6 +16,8 @@ RAYCRAFTER_GROUPS = {
     "aspheres": "Aspheres",
     "folds": "Folds",
     "curved_mirrors": "Curved mirrors",
+    "scanners": "Scanning mirrors part way along the path",
+    "obstructions": "Obstructions",
     "immersion": "Immersion: media and coverslips",
     "apodization": "Apodization: Gaussian and uniform beams",
     "telescopes_afocal": "Telescopes and afocal systems",

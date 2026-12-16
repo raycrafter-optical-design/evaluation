@@ -65,6 +65,10 @@ from evaluation_tools.from_raycrafter.overlays import (
     per_mm,
     widen_to_include,
 )
+from evaluation_tools.from_raycrafter.scan_configurations import (
+    compare_configurations,
+    put_scanners_at_rest,
+)
 from evaluation_tools.from_raycrafter.spot_convergence import (
     declined,
     divergence_at_pupil_points,
@@ -574,6 +578,9 @@ class Comparison:
         self._field_results: list[dict[str, Any]] | None = None
         self.bench = Bench(empty=True)
         self.bench.load_project(design_dir / self.record["raycrafter"])
+        # A scanning mirror part way along (raycrafter #387): the file is saved at rest, which
+        # is what this compares; each scan position is ``scan_configurations``.
+        self.scans_at_rest = put_scanners_at_rest(self.bench)
         self.merged_fields = drop_fields_the_export_merges(self.bench)
         if evaluation_plane_mm is not None:
             self.bench.evaluation_plane = evaluation_plane_mm
@@ -625,6 +632,11 @@ class Comparison:
             "first_order": self.first_order(),
             "fields": self.field_results(),
         }
+        if self.scans_at_rest:  # each scan position against Zemax's configuration (#387)
+            result["scans_put_at_rest"] = self.scans_at_rest
+            result["scan_configurations"] = compare_configurations(
+                self.design_dir, self.design_dir / self.record["raycrafter"], self.zemax_rings()
+            )
         if self.merged_fields:  # beams the export wrote once: not a verdict, but said on the page
             result["fields_merged_by_the_export"] = self.merged_fields
         probed = opd_probe.probe(self.bench, self.design_dir)

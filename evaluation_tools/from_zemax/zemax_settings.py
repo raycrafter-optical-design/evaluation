@@ -25,6 +25,9 @@ FLOAT_BY_STOP = "as_exported_float_by_stop_size"
 SET_APODIZATION = "as_exported_set_apodization"
 QUICK_FOCUS = "as_exported_quick_focus"
 PARAXIAL_OPD_MODE_0 = "as_exported_paraxial_opd_mode_0"
+# Every configuration of an exported file in turn: a scanning mirror part way along the path is
+# one configuration per scan position (``zemax_configurations.py``, raycrafter #387).
+EACH_CONFIGURATION = "as_exported_configurations"
 # Evaluating at a plane inside the design (raycrafter #245): the image moved there, and the whole
 # system with the analyses taken at a dummy surface (``zemax_evaluation_plane.py``).
 EVALUATION_PLANE = "as_exported_evaluation_plane"
@@ -274,6 +277,7 @@ def planned_systems(settings: dict[str, Any]) -> list[str]:
         ("also_set_apodization", SET_APODIZATION),
         ("also_quick_focus", QUICK_FOCUS),
         ("also_paraxial_opd_mode_0", PARAXIAL_OPD_MODE_0),
+        ("also_each_configuration", EACH_CONFIGURATION),
     ):
         if settings.get("as_exported", {}).get(key):
             names.append(name)
@@ -353,6 +357,13 @@ def beam_analyses(sampling: dict[str, Any], field: int) -> list[tuple[str, str, 
         # MTF is nearest where the spot is many Airy radii (evaluation #86, raycrafter #176).
         geometric = {**one, "MaximumFrequency": sampling["mtf_max_per_mm"]}
         analyses.append(("geometric_mtf", "GeometricMtf", geometric))
+    if sampling.get("encircled_energy"):
+        # Zemax's Diffraction Encircled Energy (from its FFT PSF, at its default reference), for
+        # a pupil with a hole in it (an obstruction, raycrafter #374), whose light the MTF alone
+        # does not show moving into the rings.
+        analyses.append(
+            ("diffraction_encircled_energy", "DiffractionEncircledEnergy", {**one, **pupil})
+        )
     if sampling.get("focus_at_each_beam"):
         analyses += focus_analyses(sampling)
     if sampling.get("mtf_diffraction_limit"):
@@ -622,6 +633,15 @@ def list_plan(design_dir: Path, settings: dict[str, Any]) -> None:
             continue
         if name == "as_exported" and LIGHT_GUIDE_RAYS in settings:
             print_light_guide_plan(settings[LIGHT_GUIDE_RAYS])
+            continue
+        if name == EACH_CONFIGURATION:
+            expected = settings["as_exported"].get("configurations", "every")
+            print(
+                f"    each of the file's {expected} configurations (scan positions) in turn: "
+                "numbers and rays of each field (configurations.csv, rays_at_image.csv) and "
+                "configuration_<n>/field_<angle>_<unit>/:",
+                ", ".join(a[0] for a in beam_analyses(sampling, 1)),
+            )
             continue
         if name == QUICK_FOCUS:
             print("    Quick Focus (spot size radial, centroid): thickness, first-order numbers")
