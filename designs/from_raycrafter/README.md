@@ -113,6 +113,13 @@ which no other design here does, assuming Zemax turns x, then the new y, then th
 Optiland 0.6.3 reads in the other order (NaN at the image). The light must leave collimated along +x. The
 order itself is settled by a probe, `designs/from_zemax/coordbrk_tilt_order`.
 
+`oap_stop_pivot_MPD129` and `oap_stop_filled_collimating` (added 2026-12-16, raycrafter #406, group "Curved
+mirrors") have the stop on an off-axis parabola. The first is Thorlabs' MPD129-G01 file imported, its beams
+pivoting in Zemax's pupil in the parent's vertex plane, written with the stop on the mirror surface: Zemax must
+give the Thorlabs file's 1 degree spot (144.804 um). The second is a collimating OAP whose stop the fields fill: a
+flat stop at P, 14.8167 mm in radius, holding the rim seen from the focus, which the mirror's aperture trims.
+`python -m evaluation_tools.from_raycrafter.oap_stop_designs` rebuilds their projects.
+
 Added 2026-12-16 (pin be073ab): `curved_mirror_sphere_f5_stop_at_centre` (raycrafter #381, group "Curved
 mirrors") is `curved_mirror_sphere_f5` with the stop at the mirror's centre of curvature, where coma,
 astigmatism and distortion vanish (S2 = S3 = S5 = 0). It, the sphere and the parabola have
