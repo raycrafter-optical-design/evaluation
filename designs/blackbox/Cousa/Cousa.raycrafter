@@ -1,7 +1,7 @@
 {
   "format": "raycrafter-project",
   "format_version": 35,
-  "written_by": "RayCrafter 0.0.16.dev267+g6469e91e8",
+  "written_by": "RayCrafter 0.0.16.dev277+ga39839bb6",
   "elements": [
     {
       "type": "black_box",
@@ -22,6 +22,8 @@
       "thickness_mm": 0.17,
       "material": "N-BK7",
       "coating": "Uncoated",
+      "tilt_x_deg": 0.0,
+      "tilt_y_deg": 0.0,
       "medium_after": "WATER",
       "label": "",
       "assembly": null,

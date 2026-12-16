@@ -11,7 +11,7 @@ version = "0.1.0"
 # result records: change the commit to evaluate a newer one, then re-run the analyses.
 dependencies = [
   "optiland>=0.6.3,<0.7",
-  "raycrafter @ git+https://github.com/raycrafter-optical-design/raycrafter.git@6469e91e8251d05bf52ffd962c99fa1cfefd8eff",
+  "raycrafter @ git+https://github.com/raycrafter-optical-design/raycrafter.git@a39839bb6fa1d2aa7ace172d4d6e2f445a91848b",
   "numpy",
   "matplotlib",
   "scipy",

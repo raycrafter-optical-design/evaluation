@@ -1,6 +1,6 @@
 {
 "optiland_version": "0.6.3",
-"raycrafter_pin": "6469e91e8251d05bf52ffd962c99fa1cfefd8eff",
+"raycrafter_pin": "a39839bb6fa1d2aa7ace172d4d6e2f445a91848b",
 "rows": {
 "optiland|from_zemax/SMOD4.5|Field curvature, FieldCurvature as it comes": {
 "delta": 0.0018737419502721747,
@@ -4252,6 +4252,11 @@
 "result": "match",
 "route_b": 0.1
 },
+"raycrafter|from_raycrafter/cylinder_crossed_pair|RMS wavefront against field": {
+"delta": 0.0001336209329565463,
+"result": "match",
+"route_b": 0.001
+},
 "raycrafter|from_raycrafter/cylinder_crossed_pair|Ray fans, tangential and sagittal": {
 "delta": 5.369038547087257e-12,
 "result": "match",
@@ -4316,6 +4321,11 @@
 "delta": 0.0,
 "result": "match",
 "route_b": 0.1
+},
+"raycrafter|from_raycrafter/cylinder_pcx|RMS wavefront against field": {
+"delta": 0.00012094670643136851,
+"result": "match",
+"route_b": 0.001
 },
 "raycrafter|from_raycrafter/cylinder_pcx|Ray fans, tangential and sagittal": {
 "delta": 1.4592771435673058e-12,
@@ -8848,18 +8858,18 @@
 "route_b": 0.1
 },
 "raycrafter|from_zemax/twinkle_excitation|As authored: galvo scan: RMS wavefront": {
-"delta": 0.0019811709678563896,
+"delta": 0.0024581171726808654,
 "result": "partial",
 "route_b": 0.001
 },
 "raycrafter|from_zemax/twinkle_excitation|As authored: galvo scan: distance of the chief ray from the axis": {
-"delta": 0.000804125898315744,
-"result": "partial",
+"delta": 0.001138182080040115,
+"result": "fail",
 "route_b": 1e-06
 },
 "raycrafter|from_zemax/twinkle_excitation|As authored: galvo scan: where the chief ray lands (x and y)": {
-"delta": 0.0008089339211036574,
-"result": "partial",
+"delta": 0.0011382680149506497,
+"result": "fail",
 "route_b": 1e-06
 },
 "raycrafter|from_zemax/twinkle_scan_lens|As authored: galvo scan: RMS spot": {
