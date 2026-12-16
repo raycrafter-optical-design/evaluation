@@ -37,7 +37,8 @@ It runs every design that has settings and no `Zemax_reference_output/run.json`,
 whose `run.json` records other settings than those now in `zemax_analyses.json` (more rings, an
 analysis added): `--list` says why for each ("settings changed since the run: ..."), and the run
 moves that design's old output to `superseded/<date>_settings_changed/` (nothing is deleted) before
-writing the new run. A design that cannot be analysed is named at the end and does
+writing the new run. An analysis only added to `skip` asks for nothing new and does not make a
+design pending. A design that cannot be analysed is named at the end and does
 not stop the others. Nothing is done by hand. The same happens with `--overwrite`.
 
 ## Designs made in RayCrafter

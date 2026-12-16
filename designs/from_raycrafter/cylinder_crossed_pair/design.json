@@ -12,6 +12,6 @@
  "wavelengths_um": [
   0.58756
  ],
- "lede": "Awaiting a Zemax run. Two crossed cylinders, whose two sections focus at different distances. RayCrafter gives no MTF, wavefront, PSF, field curvature or Seidel sums for cylinders yet, so those are not compared. The expected numbers are in zemax_analyses.md.",
+ "lede": "Two crossed cylinders, the second turned by 90 degrees and exported with its radius as the toroid's radius of rotation (raycrafter #403). Every row matches: the two sections focus where RayCrafter puts them, and rays match one by one. RayCrafter gives no MTF, wavefront or PSF for cylinders yet (raycrafter #400).",
  "findings": []
 }

@@ -14,7 +14,7 @@
  "wavelengths_um": [
   0.532
  ],
- "lede": "Awaiting a Zemax run. A scanner relay with a scan and tube lens: in every scan position the chief ray must cross the back aperture on the axis. The expected numbers are in zemax_analyses.md.",
+ "lede": "A scanner relay with a scan and tube lens, 25 scan positions. Every row matches: in every configuration the chief ray crosses the back aperture on the axis, and the leaving light is collimated in both programs.",
  "findings": [],
  "export_leaves_out": [
   "- which lenses form an assembly (they come back as separate lenses)"

@@ -36,7 +36,7 @@ from raycrafter.lenscatalog import whitebox
 
 from evaluation_tools.designs import load_json
 from evaluation_tools.differences import largest, largest_size, worst_absolute
-from evaluation_tools.from_raycrafter import folds, opd_probe
+from evaluation_tools.from_raycrafter import folds, opd_probe, saved_shapes
 from evaluation_tools.from_raycrafter.blocked_rays import (
     coarse_pattern,
     place_survivors,
@@ -244,7 +244,12 @@ def project_surfaces(project: dict) -> list[dict[str, Any]]:
         diameter = diameter.get("clear_diameter_mm", diameter.get("diameter_mm"))
         thicknesses = [each["thickness_after_mm"] for each in own[:-1]]
         materials = [each["material_after"] for each in own[:-1]]
-        radii = [each["radius_mm"] for each in own]
+        # A cylinder turned by 90 degrees has its radius in x, which Zemax holds as a toroid's
+        # radius of rotation; a rectangular lens's size is its rectangle (``saved_shapes``).
+        shapes = saved_shapes.project_shapes(element, own)
+        radii = [shape["y_radius_mm"] for shape in shapes]
+        x_radii = [shape["x_radius_mm"] for shape in shapes]
+        rectangles = [shape["rectangle_half_mm"] for shape in shapes]
         conics = [each.get("conic", 0.0) for each in own]
         # A part with a size for each face (a catalogue objective's surfaces, raycrafter #318)
         # is exported with those sizes; a face without one has the part's clear diameter.
@@ -256,8 +261,13 @@ def project_surfaces(project: dict) -> list[dict[str, Any]]:
             # Zemax's semi-diameter of a rectangle or ellipse is no measure of it; its outline
             # is compared among the mirrors (``folds.compare_mirrors``).
             semi_diameters = [None]
+        if element.get("rectangle_mm"):
+            # Zemax's semi-diameter of a rectangular lens is the circle round its corners.
+            semi_diameters = [None] * len(own)
         if element.get("flipped"):
             radii = [None if radius is None else -radius for radius in reversed(radii)]
+            x_radii = [None if radius is None else -radius for radius in reversed(x_radii)]
+            rectangles = rectangles[::-1]
             conics, thicknesses, materials = conics[::-1], thicknesses[::-1], materials[::-1]
             semi_diameters = semi_diameters[::-1]
         back = element["front_z_mm"] + sum(thicknesses)
@@ -268,16 +278,18 @@ def project_surfaces(project: dict) -> list[dict[str, Any]]:
             materials.append("MIRROR")
         else:
             materials.append(element.get("medium_after") or "air")
-        for radius, thickness, material, conic, semi_diameter in zip(
-            radii, thicknesses, materials, conics, semi_diameters
+        for radius, x_radius, thickness, material, conic, semi_diameter, rectangle in zip(
+            radii, x_radii, thicknesses, materials, conics, semi_diameters, rectangles
         ):
             rows.append(
                 {
                     "radius_mm": radius,
+                    "x_radius_mm": x_radius,
                     "thickness_mm": thickness,
                     "material": "" if material.lower() == "air" else material,
                     "conic": conic,
                     "semi_diameter_mm": semi_diameter,
+                    "rectangle_half_mm": rectangle,
                 }
             )
     return rows
@@ -311,6 +323,16 @@ def compare_prescription(project: dict, system: dict) -> dict:
 
     rows = [{"raycrafter": mine, "zemax": their} for mine, their in zip(ours, theirs)]
 
+    for r in rows:
+        # An obstruction's size is its obscuration's radius; Zemax's semi-diameter of it is
+        # worked out from the beam (``saved_shapes``).
+        # Vanes with no body (a bar) have no obscuration: the body's size is 0.
+        if r["zemax"].get("aperture_type") in ("CircularObscuration", "Spider"):
+            size = r["zemax"].get("obscuration_radius_mm")
+            if size is None and r["zemax"]["aperture_type"] == "Spider":
+                size = 0.0
+            r["zemax"] = {**r["zemax"], "semi_diameter_mm": size}
+
     def largest(key: str) -> float:
         # Zemax has no conic for a PARAXIAL surface. Not compared: a black box's own thickness,
         # which Zemax's API does not read, and the size of a box's planes, which RayCrafter does
@@ -326,6 +348,26 @@ def compare_prescription(project: dict, system: dict) -> dict:
     image_difference = abs(
         curvature(project.get("image_tangential_radius_mm")) - curvature(image_radius)
     )
+    # A toroid's x section (its radius of rotation, ``saved_shapes``), where either side has one.
+    x_curvatures = [
+        abs(
+            curvature(r["raycrafter"].get("x_radius_mm")) - curvature(r["zemax"].get("x_radius_mm"))
+        )
+        for r in rows
+        if r["zemax"]["type"] == "Toroidal" or r["raycrafter"].get("x_radius_mm") is not None
+    ]
+    # A rectangular lens: its half width and height against Zemax's rectangular aperture; a
+    # surface with none counts its whole size as the difference.
+    rectangle_differences = [
+        max(
+            abs(mine - theirs)
+            for mine, theirs in zip(
+                r["raycrafter"]["rectangle_half_mm"], r["zemax"].get("rectangle_half_mm") or (0, 0)
+            )
+        )
+        for r in rows
+        if r["raycrafter"].get("rectangle_half_mm") is not None
+    ]
     return {
         "surfaces": [
             {
@@ -349,11 +391,14 @@ def compare_prescription(project: dict, system: dict) -> dict:
                     )
                     for r in rows
                 ),
+                *x_curvatures,
             ]
         ),
         "thickness_worst_difference_mm": largest("thickness_mm"),
         "conic_worst_difference": largest("conic"),
-        "semi_diameter_worst_difference_mm": largest("semi_diameter_mm"),
+        "semi_diameter_worst_difference_mm": max(
+            [largest("semi_diameter_mm"), *rectangle_differences]
+        ),
     }
 
 
@@ -563,7 +608,10 @@ class Comparison:
         self.system_name = system
         self.record = load_json(design_dir / RECORD_FILE)
         self.folder = zemax.reference_folder(design_dir) / system
-        self.system = load_json(self.folder / "system.json")
+        self.system = saved_shapes.with_saved_shapes(
+            folds.with_global_vertices(load_json(self.folder / "system.json"), self.folder),
+            self.folder,
+        )
         self.run = load_json(zemax.reference_folder(design_dir) / "run.json")
         self.numbers = self.read_numbers()
         self.rays = zemax.rays_by(self.folder / "rays_at_image.csv", "field")
@@ -592,6 +640,12 @@ class Comparison:
         self.scan = zemax.read_table(scan) if scan.exists() else []
         # Swinging a beam is for fields that are angles; object heights are compared one by one.
         self.swept = bool(self.scan) and self.unit == "deg"
+        # A design may skip Zemax's distortion and field curvature but keep its field scan
+        # (an off-axis parabola, whose field is not round the axis: oap_built_90deg).
+        self.has_distortion = all(
+            (self.folder / name).exists()
+            for name in ("grid_distortion.txt", "field_curvature_distortion_f_tan_curves.csv")
+        )
 
     def read_numbers(self) -> list[dict[str, Any]]:
         """Zemax's numbers of each field (``fields.csv``)."""
@@ -652,9 +706,9 @@ class Comparison:
             result["mirrors"] = folds.compare_mirrors(project, self.system, layouts, note)
         if self.swept:
             result["scan"] = self.field_scan()
-        if self.scan:
+        if self.scan and self.has_distortion:
             result["distortion"] = self.distortion()
-        if self.swept and not self.afocal:
+        if self.swept and not self.afocal and self.has_distortion:
             result["field_curvature"] = self.field_curvature()
         extras = self.extra_fields()
         if extras:  # Zemax's extra detailed fields (raycrafter #176)
@@ -869,7 +923,11 @@ class Comparison:
             fine = fine_rms_spot(self.bench, index)
             result["raycrafter_fine_rms_spot_mm"], result["raycrafter_fine_rms_pattern"] = fine
             if self.has_fans:
-                result["ray_fan_worst_difference_mm"] = self.ray_fan(index)
+                worst, blocked = self.ray_fan(index)
+                if worst is not None:
+                    result["ray_fan_worst_difference_mm"] = worst
+                if blocked:  # fans along a vane: every ray stopped in both programs
+                    result["ray_fans_stopped_in_both"] = blocked
                 result["through_focus"] = self.through_focus(index)
         if not self.swept and np.isfinite(psf.rms_wavefront_waves):
             result["rms_wavefront_waves"] = {
@@ -941,11 +999,14 @@ class Comparison:
             result["geometric"] = self.mtf(ours(index), zemax.curves(geometric_path))
         return result
 
-    def ray_fan(self, index: int) -> float:
-        """Worst difference (mm) of both ray fans; Zemax's are in um."""
+    def ray_fan(self, index: int) -> tuple[float | None, list[str]]:
+        """Worst difference (mm) of both ray fans (Zemax's are in um), and the fans whose every
+        ray both programs stop (a fan along a spider's vane, raycrafter #393), which have nothing
+        to compare. The difference is None if no fan has a ray through."""
         fan = self.bench.ray_fan(index)
         fans = zemax.curves(self.details(index) / "ray_fan_curves.csv")
         differences = []
+        blocked: list[str] = []
         for name, errors in (
             ("Tangential", fan.tangential_error),
             ("Sagittal", fan.sagittal_error),
@@ -958,6 +1019,9 @@ class Comparison:
                 ours = ray_fan_at_pupil_points(
                     self.bench, index, pupil, sagittal=name == "Sagittal"
                 )
+                if not traced.any() and not np.isfinite(ours).any():
+                    blocked.append(name.lower())
+                    continue
                 differences.append(
                     worst_absolute(ours[traced], values[traced] / 1000, skip_missing=True)
                 )
@@ -975,7 +1039,7 @@ class Comparison:
             differences.append(
                 worst_absolute(errors[both], values[at][both] / 1000, skip_missing=True)
             )
-        return largest(differences)
+        return (largest(differences) if differences else None), blocked
 
     def through_focus(self, index: int) -> dict[str, Any]:
         """RMS spot against focus where the two ranges overlap."""
@@ -1143,7 +1207,7 @@ class Comparison:
         )
         for name, figure in footprints.items():
             save(figure, name)
-        if self.unit == "mm" and self.scan:
+        if self.unit == "mm" and self.scan and self.has_distortion:
             save(self.height_distortion_figure(), "height_distortion")
         grid = grid_distortion_comparison_figure(self.bench, self.folder / "grid_distortion.txt")
         if grid is not None:
@@ -1181,6 +1245,8 @@ class Comparison:
                 axes.legend(fontsize=8)
         save(figure, "wavefront_vs_field")
 
+        if not self.has_distortion:
+            return
         figure = self.bench.plot("distortion", 0)
         axes = figure.axes[0]
         for kind, mark in (("f_tan", ZEMAX), ("f_theta", ZEMAX_SECOND)):

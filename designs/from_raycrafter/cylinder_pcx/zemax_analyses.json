@@ -21,6 +21,10 @@
   "huygens_image": "S_256x256",
   "huygens_image_delta_um": 2.5,
   "mtf_max_per_mm": 350.0,
-  "focus_range_mm": 0.5
+  "focus_range_mm": 0.5,
+  "skip": [
+   "wavefront_map",
+   "fft_mtf"
+  ]
  }
 }

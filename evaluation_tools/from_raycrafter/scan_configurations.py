@@ -62,6 +62,10 @@ def put_scanners_at_rest(bench: Bench) -> list[dict[str, Any]]:
                 f"element {element.index} scans {scan['angle_count']} angles: rest is not one of "
                 "them, so the exported file is saved at another"
             )
+        if any(element.index in each.element_indices for each in bench.instruments):
+            # An instrument's elements change only through its inputs (the scanner relay,
+            # raycrafter #366). Detaching it makes it a plain assembly; nothing moves.
+            bench.detach_instrument(element.index)
         bench.set_mirror_scan(element.index, scanning=False)
         stopped.append({"element": element.index, **scan})
     return stopped

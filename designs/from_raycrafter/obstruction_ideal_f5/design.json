@@ -12,6 +12,6 @@
  "wavelengths_um": [
   0.55
  ],
- "lede": "Awaiting a Zemax run. An ideal F/5 lens with a centred round obstruction: its MTF and encircled energy are those of an annular pupil. The expected numbers are in zemax_analyses.md.",
+ "lede": "An ideal F/5 lens with a centred round obstruction. Every row matches: both stop the same 37 of 469 rays, and the MTF agrees with Zemax's FFT MTF. Zemax's encircled energy is not yet compared on this page.",
  "findings": []
 }

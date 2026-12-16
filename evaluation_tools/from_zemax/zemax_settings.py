@@ -195,6 +195,13 @@ def pending_reason(design_dir: Path) -> str | None:
         if key not in ADDED_STEPS
     }
     earlier = {key: value for key, value in used.items() if key not in ADDED_STEPS}
+    # An analysis added to ``skip`` asks Zemax for nothing new: the run already holds more than
+    # the settings now want (cylinder_pcx's Wavefront Map, whose sampling Zemax called too low).
+    # Only a skip that loses names makes a run pending.
+    now_skipped = current.get("sampling", {}).get("skip", [])
+    then_skipped = earlier.get("sampling", {}).get("skip", [])
+    if set(then_skipped) < set(now_skipped):
+        earlier = {**earlier, "sampling": {**earlier.get("sampling", {}), "skip": now_skipped}}
     changed = settings_changed(current, earlier)
     return "settings changed since the run: " + "; ".join(changed) if changed else None
 

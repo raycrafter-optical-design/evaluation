@@ -92,21 +92,53 @@ def test_a_matrix_of_none_of_the_four_is_not_called_one(tmp_path):
     assert decide(measured(path))["verdict"] == "none"
 
 
-def test_the_oap_exit_direction_is_the_local_cosines_turned_by_the_image_matrix(tmp_path):
-    # An image surface whose local z axis is global +x, the chief ray along its local z.
-    matrix = tilt_order.rotation_y(90.0)  # local z is global +x
+def oap_image_row(tmp_path, matrix, local_direction, mirrors):
+    """A one-row ``surfaces.csv`` of an image surface at (160, 0, 0) mm with the chief ray on
+    its centre, and a ``system.json`` beside it with ``mirrors`` mirror surfaces in front."""
     row = {f"global_r{i}{j}": matrix[i - 1, j - 1] for i in (1, 2, 3) for j in (1, 2, 3)}
     row.update({"surface": 5, "global_x_mm": 160.0, "global_y_mm": 0.0, "global_z_mm": 0.0})
-    row.update({"chief_X": 0.0, "chief_Y": 0.0, "chief_L": 0.0, "chief_M": 0.0, "chief_N": 1.0})
+    row.update({"chief_X": 0.0, "chief_Y": 0.0})
+    row.update(dict(zip(("chief_L", "chief_M", "chief_N"), local_direction)))
     path = tmp_path / "surfaces.csv"
     with path.open("w", newline="") as stream:
         writer = csv.DictWriter(stream, fieldnames=list(row))
         writer.writeheader()
         writer.writerow(row)
+    surfaces = [{"material": "MIRROR"}] * mirrors + [{"material": ""}]
+    (tmp_path / "system.json").write_text(json.dumps({"surfaces": surfaces}), encoding="utf-8")
+    return path
+
+
+def test_the_oap_exit_direction_is_the_local_cosines_turned_by_the_image_matrix(tmp_path):
+    # An image surface whose local z axis is global +x, the chief ray along its local z.
+    path = oap_image_row(tmp_path, tilt_order.rotation_y(90.0), (0.0, 0.0, 1.0), mirrors=0)
     found = tilt_order.exit_direction(path)
     assert np.allclose(found["direction"], [1.0, 0.0, 0.0])
     assert np.allclose(found["position_mm"], [160.0, 0.0, 0.0])
     assert found["off_axis_deg"] < 1e-9
+
+
+def test_the_oap_exit_direction_after_one_mirror_is_the_cosines_negated(tmp_path):
+    # Zemax's run of oap_collimating_90deg: behind its one mirror the image's local z axis is
+    # global -x (it points against the light), and the batch trace gives (0, 0, +1). The light
+    # goes from P (the global origin) to (160, 0, 0) mm: along +x. Read without the mirror,
+    # the check said 180 degrees from +x.
+    path = oap_image_row(tmp_path, tilt_order.rotation_y(-90.0), (0.0, 0.0, 1.0), mirrors=1)
+    found = tilt_order.exit_direction(path)
+    assert found["mirrors"] == 1
+    assert np.allclose(found["direction"], [1.0, 0.0, 0.0])
+    assert found["off_axis_deg"] < 1e-9
+
+
+def test_the_oap_run_leaves_along_plus_x_where_its_chief_ray_goes():
+    path = tilt_order.OAP_FOLDER / tilt_order.OAP_SURFACES_FILE
+    if not path.exists():
+        pytest.skip("Zemax has not been run on oap_collimating_90deg")
+    found = tilt_order.exit_direction(path)
+    assert found["off_axis_deg"] < 0.001
+    # The direction agrees with the chief ray's own path: from P, the global origin, to the image.
+    travel = found["position_mm"] / np.linalg.norm(found["position_mm"])
+    assert np.allclose(found["direction"], travel, atol=1e-9)
 
 
 def test_output_without_the_dummy_surface_is_refused(tmp_path):

@@ -12,6 +12,6 @@
  "wavelengths_um": [
   0.55
  ],
- "lede": "Awaiting a Zemax run. An obstruction off the axis in x and y behind a fold mirror: Zemax must stop the same rays as RayCrafter, which shows that it takes the decentre in the same axes. The expected numbers are in zemax_analyses.md.",
+ "lede": "An obstruction off the axis in x and y behind a fold mirror. Zemax stops the same rays as RayCrafter at the same pupil points, so it takes the decentre in the same axes. Partial: the Strehl ratio at 0.5 deg, as Zemax's Huygens PSF does not conserve energy (raycrafter #236).",
  "findings": []
 }

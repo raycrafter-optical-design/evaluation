@@ -13,6 +13,6 @@
  "wavelengths_um": [
   0.55
  ],
- "lede": "Awaiting a Zemax run. A collimating off-axis parabola whose export tilts a coordinate break about two axes: Zemax must give a collimated beam leaving along +x. The expected numbers are in zemax_analyses.md.",
+ "lede": "A collimating off-axis parabola whose export tilts a coordinate break about two axes. Zemax turns it as RayCrafter assumes (x, then y, then z; evaluation #202): the light leaves along +x, collimated, and rays match one by one. Fail: the focal length, as Zemax gives the parent's, half the reflected one.",
  "findings": []
 }

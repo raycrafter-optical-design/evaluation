@@ -97,11 +97,21 @@ def spot_rows(results: dict) -> list[dict]:
         )
     if stopped:
         rows.append(stopped_spot_row(stopped))
+    # A fan along a spider's vane has every ray stopped in both programs: nothing to compare.
+    blocked = [
+        f"{', '.join(entry['ray_fans_stopped_in_both'])} at {entry['field']:g}"
+        for entry in fields
+        if entry.get("ray_fans_stopped_in_both")
+    ]
     rows.append(
         row(
             "Ray fans, tangential and sagittal",
             largest_of(fields, "ray_fan_worst_difference_mm"),
             tolerances.RAY_POSITION,
+            "Fans along a vane, every ray stopped in both programs, are not compared: "
+            + "; ".join(blocked)
+            if blocked
+            else "",
         )
     )
     focus = [
@@ -134,15 +144,25 @@ def divergence_rows(fields: list[dict]) -> list[dict]:
     rows = []
     if clear:
         which = "fields with no ray stopped" if stopped else "every field"
-        rows.append(
-            row(
-                f"Divergence of the leaving light, {which}",
-                relative_percent([entry["divergence_urad"] for entry in clear]),
-                tolerances.RMS_SPOT,
-                "RayCrafter: RMS angle to the mean direction. Zemax: its RMS spot radius, which "
-                "is an angle when the image space is afocal",
-            )
+        label = f"Divergence of the leaving light, {which}"
+        note = (
+            "RayCrafter: RMS angle to the mean direction. Zemax: its RMS spot radius, which "
+            "is an angle when the image space is afocal"
         )
+        pairs = [entry["divergence_urad"] for entry in clear]
+        found = row(label, relative_percent(pairs), tolerances.RMS_SPOT, note)
+        if found["result"] != "match":
+            # As the scan positions' row: two divergences under 0.1 urad apart match whatever
+            # the percentage (oap_collimating_90deg: 2e-10 against Zemax's 5e-8 urad, rounding).
+            found = spot_row(
+                label,
+                [pair["raycrafter"] for pair in pairs],
+                [pair["zemax"] for pair in pairs],
+                note,
+                tolerance=tolerances.DIVERGENCE,
+                floor_text=f"{tolerances.DIVERGENCE.floor:g} urad",
+            )
+        rows.append(found)
     if stopped:
         pairs = [entry["divergence_urad_through"] for entry in stopped]
         listed = "; ".join(

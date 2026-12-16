@@ -11,10 +11,20 @@ A curved mirror (raycrafter #373, #380) is a ``fold_mirror`` element too, with `
 Zemax holds it as one standard surface with the glass ``MIRROR`` (radius ``-radius_mm`` as the
 light along +z meets it, no coordinate breaks), and so it is compared in the prescription as
 well as among the mirrors.
+
+An off-axis parabola (raycrafter #376) is written by RayCrafter's export
+(``raycrafter.core.zmx_off_axis_mirror``) as a break to the parent's vertex, the paraboloid with
+a decentred clear aperture, and a break onto the reflected path at P, the point where the path
+meets the mirror. Its thicknesses are not distances along the path: the surface in front reaches
+to the parent's vertex plane, and the mirror's own goes back to P's plane. The path's distances
+are taken from Zemax's own geometry instead, P being the global origin of the second break
+(``global_vertex_mm``, from ``surfaces.csv``: ``with_global_vertices``). A stop the export
+writes on a flat surface at P is not an element either.
 """
 
 from __future__ import annotations
 
+import csv
 import math
 from pathlib import Path
 from typing import Any
@@ -30,6 +40,9 @@ from evaluation_tools.from_raycrafter.export_record import fingerprint
 MIRROR_TYPE = "fold_mirror"  # of an element in a project file
 BLACK_BOX = "Black Box Lens"  # of a surface in Zemax's system.json
 LAYOUTS_FOLDER = "Zemax_layouts"
+# The comments of an off-axis parabola's two breaks in RayCrafter's export (see the module text).
+OAP_TO_VERTEX = "to the parent's vertex"
+OAP_ONTO_PATH = "onto the path"
 MISSING_LAYOUTS = "no Zemax_layouts/layouts.json"
 
 
@@ -61,6 +74,72 @@ def parity(system: dict) -> int:
     return -1 if mirrors % 2 else 1
 
 
+def with_global_vertices(system: dict, folder: Path) -> dict:
+    """``system`` with each surface's global vertex (mm) as ``global_vertex_mm``, from the
+    ``surfaces.csv`` of the first field in ``folder`` (the same for every field). Unchanged if
+    there is no such file."""
+    path = folder / "surfaces.csv"
+    if not path.exists():
+        return system
+    with path.open(encoding="utf-8", newline="") as stream:
+        rows = list(csv.DictReader(stream))
+    first_field = rows[0]["field"]
+    vertices = {
+        int(float(row["surface"])): [float(row[f"global_{axis}_mm"]) for axis in "xyz"]
+        for row in rows
+        if row["field"] == first_field
+    }
+    surfaces = [
+        {**surface, "global_vertex_mm": vertices.get(surface["surface"])}
+        for surface in system["surfaces"]
+    ]
+    return {**system, "surfaces": surfaces}
+
+
+def is_oap_break(surface: dict, comment: str) -> bool:
+    """Whether a surface is one of the two breaks of an exported off-axis parabola."""
+    return surface["type"] == "Coordinate Break" and surface.get("comment") == comment
+
+
+def is_oap_stop(surfaces: list[dict], number: int) -> bool:
+    """Whether ``surfaces[number]`` is the flat stop the export writes at an off-axis
+    parabola's P, in front of its first break."""
+    surface = surfaces[number]
+    return (
+        number + 1 < len(surfaces)
+        and is_oap_break(surfaces[number + 1], OAP_TO_VERTEX)
+        and bool(surface.get("is_stop"))
+        and surface["radius_mm"] is None
+        and not surface["material"]
+    )
+
+
+def oap_point_mm(surfaces: list[dict], number: int) -> list[float]:
+    """P of the off-axis parabola whose first break is ``surfaces[number]``: the global origin
+    of its break onto the path, two surfaces on (Zemax's own geometry)."""
+    if number + 2 >= len(surfaces) or not is_oap_break(surfaces[number + 2], OAP_ONTO_PATH):
+        raise ValueError(
+            f"surface {surfaces[number]['surface']}: an off-axis parabola's break with no "
+            "mirror and break onto the path behind it"
+        )
+    point = surfaces[number + 2].get("global_vertex_mm")
+    if point is None:
+        raise ValueError("an off-axis parabola needs Zemax's global vertices (surfaces.csv)")
+    return point
+
+
+def is_spider_of_body(surface: dict, surfaces: list[dict]) -> bool:
+    """Whether a surface holds the vanes (Zemax's ``Spider`` aperture) of the obstruction just in
+    front of it, at no distance: the export writes an obstruction with a body and vanes as two
+    surfaces (raycrafter #393), which are one element of the project."""
+    return (
+        surface.get("aperture_type") == "Spider"
+        and bool(surfaces)
+        and surfaces[-1].get("aperture_type") == "CircularObscuration"
+        and surfaces[-1]["thickness_mm"] == 0.0
+    )
+
+
 def is_open_aperture(element: dict) -> bool:
     """Whether an element is an aperture with no opening size: it stops no light."""
     return element.get("type") == "aperture" and element.get("diameter_mm") is None
@@ -82,7 +161,8 @@ def first_element(project: dict) -> dict | None:
 
 def is_source_stop(surface: dict, project: dict) -> bool:
     """Whether Zemax's first surface only marks where the beam starts: a flat stop in air as far
-    in front of the first element as the project's source is."""
+    in front of the first element as the project's source is. An obstruction is an element
+    (raycrafter #374): the stop is never on it."""
     first = first_element(project)
     if "source_z_mm" not in project or first is None:
         return False
@@ -91,7 +171,7 @@ def is_source_stop(surface: dict, project: dict) -> bool:
         surface["is_stop"]
         and surface["radius_mm"] is None
         and not surface["material"]
-        and (first["type"] in ("lens", "paraxial") or is_curved_mirror(first))
+        and (first["type"] in ("lens", "paraxial", "obstruction") or is_curved_mirror(first))
         and abs(surface["thickness_mm"] - gap_mm) < 1e-6
     )
 
@@ -134,23 +214,43 @@ def straight_path(system: dict, project: dict) -> tuple[list[dict], list[dict], 
         in_front_of_box = number + 1 < len(between) and between[number + 1]["type"] == BLACK_BOX
         raw = surface["thickness_mm"]
         thickness = 0.0 if raw is None else raw if in_front_of_box else abs(raw)
-        if surface["material"] == "MIRROR" and surface["radius_mm"] is not None:
+        in_front_of_oap = number + 1 < len(between) and is_oap_break(
+            between[number + 1], OAP_TO_VERTEX
+        )
+        if in_front_of_oap:
+            # The written gap reaches the parent's vertex plane; the path's ends at P.
+            point = oap_point_mm(between, number + 1)
+            thickness = math.dist(point, surface["global_vertex_mm"])
+        if is_oap_stop(between, number):
+            pass  # not an element: its gap (to P) is counted in z
+        elif surface["material"] == "MIRROR" and surface["radius_mm"] is not None:
             # A curved mirror: a surface met with the sign in front of it; the light goes back.
             mirrors.append({"surface": surface["surface"], "z_mm": z})
             radius = sign * surface["radius_mm"]
-            surfaces.append({**surface, "radius_mm": radius, "thickness_mm": thickness, "z_mm": z})
+            row = {**surface, "radius_mm": radius, "thickness_mm": thickness, "z_mm": z}
+            if number > 0 and is_oap_break(between[number - 1], OAP_TO_VERTEX):
+                # An off-axis parabola: its own thickness goes back to P's plane, no path; the
+                # break onto the path behind it holds the gap on. Its semi-diameter is the
+                # parent's (Zemax's DIAM); the part is its decentred clear aperture.
+                row["thickness_mm"] = 0.0
+                row["semi_diameter_mm"] = surface.get("aperture_max_radius_mm")
+                thickness = 0.0
+            surfaces.append(row)
             sign, dummy = -sign, False
         elif surface["material"] == "MIRROR":
             mirrors.append({"surface": surface["surface"], "z_mm": z})
             if surfaces:  # the exporter may put the gap to the next surface on the mirror
                 surfaces[-1]["thickness_mm"] += thickness
             sign, dummy = -sign, False
+        elif is_spider_of_body(surface, surfaces):
+            surfaces[-1]["thickness_mm"] += thickness  # the obstruction's vanes: one element
         elif surface["type"] != "Coordinate Break" and not dummy:
-            radius = surface["radius_mm"]
+            radius, x_radius = surface["radius_mm"], surface.get("x_radius_mm")
             surfaces.append(
                 {
                     **surface,
                     "radius_mm": None if radius is None else sign * radius,
+                    "x_radius_mm": None if x_radius is None else sign * x_radius,
                     "thickness_mm": None if raw is None else thickness,
                     "z_mm": z,
                 }

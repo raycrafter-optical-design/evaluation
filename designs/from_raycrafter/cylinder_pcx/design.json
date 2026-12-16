@@ -12,6 +12,6 @@
  "wavelengths_um": [
   0.58756
  ],
- "lede": "Awaiting a Zemax run. A plano-convex cylindrical lens, exported as a TOROIDAL surface. RayCrafter gives no MTF, wavefront, PSF, field curvature or Seidel sums for cylinders yet, so those are not compared. The expected numbers are in zemax_analyses.md.",
+ "lede": "A plano-convex cylindrical lens, exported as a TOROIDAL surface with a rectangular aperture. Every row matches: rays, spots and the prescription. RayCrafter gives no MTF, wavefront or PSF for cylinders yet (raycrafter #400), so those are not compared, and Zemax is no longer asked for them.",
  "findings": []
 }

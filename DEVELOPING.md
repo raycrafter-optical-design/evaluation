@@ -144,6 +144,8 @@ evaluation_tools/
     seidel_comparison.py     Bench.seidel against Zemax's seidel.txt, surface by surface (design.json
                              `"compare_seidel"`, raycrafter #381)
     spider_comparison.py     Bench.psf's fraction_through and the obstruction's rule against Zemax's spider step
+    saved_shapes.py          what Zemax's saved_by_zemax.zmx holds and system.json does not, for the prescription:
+                             a toroid's radius of rotation (a cylinder turned by 90), SQAP rectangles, OBSC obstructions
     footprint_comparison.py  RayCrafter's Bench.footprint_diagram against Zemax's Footprint Diagram (raycrafter #238)
     evaluation_plane_placement.py  which Zemax surface and gap an evaluation plane z is in (checked against the settings by a test)
     evaluation_plane_comparison.py RayCrafter at its evaluation plane against Zemax's two systems there (raycrafter #245)

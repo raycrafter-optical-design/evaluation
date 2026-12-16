@@ -45,3 +45,12 @@ ray's direction (`as_exported/surfaces.csv`, the image row: its local `chief_L`,
 one within 1e-4 mm and 1e-4 in slope of RayCrafter's (`compare_zemax`). **Fail:** a divergence of
 more than a few urad, or a direction that is not +x: Zemax turns the break in another order, and
 RayCrafter's export of every off-axis parabola tilted about two axes is wrong in Zemax.
+
+## Result (Zemax run of 2026-12-16)
+
+Pass. The chief ray goes from P, the global origin, to (160, 0, 0) mm on the image: along +x.
+Zemax's batch ray trace gives the direction cosines behind an odd number of mirrors as the
+negative of the light's direction in the surface's axes (whose z then points against the light),
+so the check first read 180 degrees; `coordbrk_tilt_order.exit_direction` now negates them
+there. Afocal RMS 4.7e-8 urad; rays one by one within 1e-10 mm. The focal-length row fails, as for
+`oap_built_90deg`: Zemax gives the parent's focal length.
