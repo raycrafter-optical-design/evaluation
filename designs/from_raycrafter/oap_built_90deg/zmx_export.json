@@ -1,0 +1,11 @@
+{
+ "raycrafter": "oap_built_90deg.raycrafter",
+ "raycrafter_sha256": "719fdf05ebe8a1c27e21e5e21ce0ebd94ccfe9d12af980b0c664c5daa7abd2c5",
+ "zmx": "oap_built_90deg.zmx",
+ "zmx_sha256": "fe5653fd1992466208dd0b0fb912bf18142adee0f14696443210e7efb92301dd",
+ "versions": {
+  "optiland": "0.6.3",
+  "raycrafter": "0.0.16.dev192+g86b74d3de",
+  "raycrafter_commit": "86b74d3de0bf22254a4d5381e6cc9a674a0d8b71"
+ }
+}

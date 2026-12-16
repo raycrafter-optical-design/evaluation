@@ -1,0 +1,22 @@
+{
+ "name": "scanner_relay_4f_ideal",
+ "group": "scanners",
+ "title": "Scanner relay: two galvos with a 4f relay between them, then a scan and tube lens",
+ "summary": "RayCrafter's scanner relay instrument: a 2 mm collimated beam at 532 nm, scanners 1 (x) and 2 (y), 10 mm, each scanning -8 to +8 degrees in 5 steps (25 scan positions), ideal relay lenses f1 = 50 and f2 = 100 mm; then an ideal scan lens (f 40 mm, 40 mm after scanner 2), an ideal tube lens (f 160 mm, 240 mm after scanner 2) and the back aperture 160 mm behind it.",
+ "tests": "Two scanners imaged onto each other by a 4f relay (raycrafter #366), every pair of their angles a Zemax configuration: the chief ray must not walk on the back aperture, which the scan and tube lens image scanner 2 onto, and the leaving light is collimated (Afocal Image Space).",
+ "raycrafter_issues": [
+  366,
+  375,
+  387
+ ],
+ "raycrafter_project": "scanner_relay_4f_ideal.raycrafter",
+ "zmx": "scanner_relay_4f_ideal.zmx",
+ "wavelengths_um": [
+  0.532
+ ],
+ "lede": "Awaiting a Zemax run. A scanner relay with a scan and tube lens: in every scan position the chief ray must cross the back aperture on the axis. The expected numbers are in zemax_analyses.md.",
+ "findings": [],
+ "export_leaves_out": [
+  "- which lenses form an assembly (they come back as separate lenses)"
+ ]
+}

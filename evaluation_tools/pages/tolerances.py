@@ -260,6 +260,18 @@ RMS_SPOT = Tolerance(
     "whatever the percentage: of two spots that small, a percentage says nothing (evaluation #65).",
     floor=1.5e-5,
 )
+# The divergence of collimated light (an afocal image space), compared in urad: as RMS_SPOT, with
+# a floor of 0.1 urad, a three-hundredth of the diffraction spread of the narrowest beam compared
+# (lambda / D = 0.532 um / 16 mm, 33 urad: scanner_relay_4f_ideal). Of two divergences that small
+# (an ideal relay gives 1e-10 urad in RayCrafter), a percentage is only rounding.
+DIVERGENCE = Tolerance(
+    0.1,
+    10,
+    "%",
+    "As RMS_SPOT, for the RMS angle of collimated light; a difference under 0.1 urad is a match "
+    "whatever the percentage: of two divergences that small, a percentage says nothing.",
+    floor=0.1,
+)
 RMS_SPOT_THROUGH_FOCUS = Tolerance(
     0.1, 10, "% of the largest", "As RMS_SPOT, relative to the largest spot so that focus counts."
 )

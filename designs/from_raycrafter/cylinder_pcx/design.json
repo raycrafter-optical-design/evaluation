@@ -1,0 +1,17 @@
+{
+ "name": "cylinder_pcx",
+ "group": "cylinders",
+ "title": "Plano-convex cylindrical lens, f = 50 mm",
+ "summary": "A plano-convex N-BK7 cylindrical lens (R = 25.84 mm, 5 mm thick, 25.4 x 25.4 mm), curved side first, power in y (turn 0), under a collimated 10 mm beam at 587.56 nm, 0 and 1 degree; image at the line focus of the y section.",
+ "tests": "A cylindrical lens exported as Zemax's TOROIDAL surface (raycrafter #365): its y section focuses (BFL 46.70 mm), its x section has no power.",
+ "raycrafter_issues": [
+  365
+ ],
+ "raycrafter_project": "cylinder_pcx.raycrafter",
+ "zmx": "cylinder_pcx.zmx",
+ "wavelengths_um": [
+  0.58756
+ ],
+ "lede": "Awaiting a Zemax run. A plano-convex cylindrical lens, exported as a TOROIDAL surface. RayCrafter gives no MTF, wavefront, PSF, field curvature or Seidel sums for cylinders yet, so those are not compared. The expected numbers are in zemax_analyses.md.",
+ "findings": []
+}

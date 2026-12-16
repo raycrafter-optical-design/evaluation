@@ -1,7 +1,7 @@
 {
   "format": "raycrafter-project",
   "format_version": 35,
-  "written_by": "RayCrafter 0.0.16.dev157+g0324c7a37",
+  "written_by": "RayCrafter 0.0.16.dev192+g86b74d3de",
   "elements": [
     {
       "type": "black_box",
@@ -246,6 +246,7 @@
   "source_gap_tissue": null,
   "light_guide": null,
   "scan_pattern": "lines_and_outline",
+  "instruments": [],
   "imported_from": null,
   "named_designs": []
 }

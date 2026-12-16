@@ -9,6 +9,7 @@ from __future__ import annotations
 from pathlib import Path
 
 from evaluation_tools.differences import largest, worst_absolute, worst_relative_percent
+from evaluation_tools.from_raycrafter.spot_convergence import is_not_yet_refusal
 from evaluation_tools.pages import tolerances
 from evaluation_tools.pages.rows import (
     DETAIL_MARK,
@@ -86,8 +87,13 @@ def is_mtf_sampling_warning(text: str) -> bool:
 
 def field_curvature_rows(results: dict) -> list[dict]:
     """Field curvature, tangential and sagittal; none where RayCrafter gives none."""
-    if "field_curvature" not in results or "declined" in results["field_curvature"]:
+    if "field_curvature" not in results:
         return []
+    if "declined" in results["field_curvature"]:
+        reason = results["field_curvature"]["declined"]
+        if not is_not_yet_refusal(reason):
+            return []
+        return [not_given("Field curvature", f"RayCrafter gives none. Its reason: “{reason}”")]
     fields = results["fields"]
     curvature = [results["field_curvature"][name] for name in ("tangential", "sagittal")]
     angles = results["field_curvature"]["angles_deg"]
@@ -477,7 +483,24 @@ def scan_configuration_rows(entries: list[dict]) -> list[dict]:
             note,
         )
     ]
-    if any(stops_rays(entry) for entry in entries):
+    afocal = any("divergence_urad" in entry for entry in entries)
+    if afocal and any(stops_rays(entry) for entry in entries):
+        rows.append(
+            not_given("Scan positions: divergence of the leaving light", OPERANDS_IGNORE_APERTURES)
+        )
+    elif afocal:
+        rows.append(
+            spot_row(
+                "Scan positions: divergence of the leaving light",
+                [entry["divergence_urad"]["raycrafter"] for entry in entries],
+                [entry["divergence_urad"]["zemax"] for entry in entries],
+                note + ". RayCrafter: RMS angle to the mean direction. Zemax: its RMS spot "
+                "radius, which is an angle when the image space is afocal",
+                tolerance=tolerances.DIVERGENCE,
+                floor_text=f"{tolerances.DIVERGENCE.floor:g} urad",
+            )
+        )
+    elif any(stops_rays(entry) for entry in entries):
         rows.append(not_given("Scan positions: RMS spot radius", OPERANDS_IGNORE_APERTURES))
     else:
         rows.append(

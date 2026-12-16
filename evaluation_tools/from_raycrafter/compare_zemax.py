@@ -73,6 +73,7 @@ from evaluation_tools.from_raycrafter.spot_convergence import (
     declined,
     divergence_at_pupil_points,
     fine_rms_spot,
+    is_not_yet_refusal,
     ray_fan_at_pupil_points,
     rms_angle_urad,
     rms_spot_at_pupil_points,
@@ -723,7 +724,9 @@ class Comparison:
         swept = self.bench.wavefront_vs_field(
             0, max_angle_deg=max(abs(extra["field"]), 1e-6), points=2
         )
-        if np.isfinite(swept.rms_waves[0][-1]):
+        if not swept.rms_waves.size:  # RayCrafter gives none (e.g. a cylindrical lens): say why
+            entry["rms_wavefront_declined"] = swept.unavailable_reason or "no reason given"
+        elif np.isfinite(swept.rms_waves[0][-1]):
             entry["rms_wavefront_waves"] = {
                 "zemax": number["rms_wavefront_centroid_waves"],
                 "raycrafter": float(swept.rms_waves[0][-1]),
@@ -1039,9 +1042,13 @@ class Comparison:
             "field_deg": zemax.column(self.scan, "field_y_deg").tolist(),
             "rms_wavefront_waves": {
                 "zemax": zemax.column(self.scan, "rms_wavefront_centroid_waves").tolist(),
-                "raycrafter": [plain(value) for value in wavefront.rms_waves[0]],
+                "raycrafter": [None] * points
+                if is_not_yet_refusal(wavefront.unavailable_reason)
+                else [plain(value) for value in wavefront.rms_waves[0]],
             },
         }
+        if is_not_yet_refusal(wavefront.unavailable_reason):  # a row with no verdict, and why
+            result["rms_wavefront_waves"]["declined"] = wavefront.unavailable_reason
         if not self.afocal:
             rms = self.bench.rms_vs_field(0, max_angle_deg=self.largest, points=points)
             result["rms_spot_mm"] = {
@@ -1053,6 +1060,8 @@ class Comparison:
     def distortion(self) -> dict[str, Any]:
         """Distortion curves and the largest of the grid."""
         ours = self.bench.distortion()
+        if is_not_yet_refusal(ours.unavailable_reason):  # a row with no verdict, and why
+            return declined(ours.unavailable_reason)
         grid = zemax.grid_distortion_percent(self.folder / "grid_distortion.txt")
         result: dict[str, Any] = {
             "grid_largest_percent": {

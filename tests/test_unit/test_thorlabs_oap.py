@@ -8,7 +8,6 @@ is traced through Optiland, with the ``SCBD`` decentre expanded as the evaluatio
 and is run by a person (the design's ``zemax_analyses.md``).
 """
 
-import html
 import json
 import re
 from pathlib import Path
@@ -20,7 +19,7 @@ from evaluation_tools.designs import REPO_ROOT
 from evaluation_tools.from_zemax.compare_raycrafter import refusal_of_file_as_authored
 from evaluation_tools.from_zemax.load_system import load, prepare_zmx
 from evaluation_tools.from_zemax.optiland_fields import give_fields_set_for_zemax, settings_of
-from evaluation_tools.pages import generic_page, zemax_run_page
+from evaluation_tools.pages import zemax_run_page
 from evaluation_tools.pages.zemax_run import IMPORT_REFUSED
 
 # Part, diameter, reflected focal length, parent focal length: Thorlabs' table, in mm.
@@ -142,44 +141,21 @@ def test_optilands_results_were_made_with_the_1_degree_field(part):
     assert json.loads(results_file.read_text("utf-8"))["fields_deg"] == [0, 1]
 
 
-REFUSAL = (
-    "Could not load {part}-Zemax-ZMX.zmx: The curved mirror at surface 2 is tilted or decentred "
-    "(SCBD); RayCrafter's curved mirrors are on the axis, at normal incidence."
-)
-
-
 @pytest.mark.parametrize("part", PARTS)
-def test_raycrafter_refuses_the_file_and_the_refusal_is_recorded_without_a_zemax_run(part):
-    # RayCrafter at the pinned commit; its curved mirrors are on the axis (raycrafter #376).
-    assert refusal_of_file_as_authored(oap_folder(part)) == REFUSAL.format(part=part)
+def test_raycrafter_imports_the_file_and_its_rays_land_where_zemaxs_do(part):
+    # Since raycrafter #376 RayCrafter imports the decentred mirror; the import refusal of the
+    # earlier pin is gone, and the rows come from a comparison with our Zemax run.
+    assert refusal_of_file_as_authored(oap_folder(part)) == ""
     recorded = json.loads(
         (oap_folder(part) / "raycrafter_analysis" / "zemax_comparison.json").read_text("utf-8")
     )
-    assert recorded["import_refused"] == REFUSAL.format(part=part)
-
-
-@pytest.mark.parametrize("part", PARTS)
-def test_the_refusal_is_a_fail_row_first_on_the_page_and_counted_on_the_landing_page(part):
-    folder = oap_folder(part)
-    refused = zemax_run_page.refused_before_zemax(folder)
-    assert refused["raycrafter_counts"]["fail"] == 1
-    assert html.escape(REFUSAL.format(part=part).removesuffix(".")) in refused["html"]
-
-    entry = generic_page.build_design(folder, write=False)
-    assert entry["raycrafter_counts"] == refused["raycrafter_counts"]
-
-    design = json.loads((folder / "design.json").read_text("utf-8"))
-    box = generic_page.not_working_html(design, refused["failing"], zemax_run=False)
-    assert "Not working on this page" in box and IMPORT_REFUSED in box
-    assert "against our own Zemax run" not in box
-
-
-def test_after_a_zemax_run_the_refusal_is_still_raycrafters_only_row():
-    recorded = json.loads(
-        (oap_folder("MPD129-G01") / "raycrafter_analysis" / "zemax_comparison.json").read_text(
-            "utf-8"
-        )
-    )
+    assert "import_refused" not in recorded
     section, rows, spread = zemax_run_page.raycrafter_html(recorded, {})
-    assert [(row["label"], row["result"]) for row in rows] == [(IMPORT_REFUSED, "fail")]
-    assert "refuses the file as authored" in section and spread is None
+    results = {row["label"]: row["result"] for row in rows}
+    assert IMPORT_REFUSED not in results
+    for label in (
+        "Chief ray at the image, every field",
+        "Rays at the image, ray by ray: position",
+        "Rays at the image, ray by ray: slope",
+    ):
+        assert results[label] == "match"

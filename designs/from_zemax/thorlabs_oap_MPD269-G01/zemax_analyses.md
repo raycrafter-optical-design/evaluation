@@ -36,8 +36,6 @@ z = 76.2 mm in front of the mirror's vertex plane (its parent focal point); test
 **Pass:** Zemax reads the file with no warning; the on-axis RMS spot is under 0.01 um; the
 focus is where the test says; and RayCrafter and Optiland agree with Zemax on the 1 degree spot.
 Optiland read as released (without the `SCBD` expansion) ignores the decentre, so the beam meets
-the paraboloid on its own axis and the aperture is in the wrong place. RayCrafter refuses the file
-("The curved mirror at surface 2 is tilted or decentred (SCBD); RayCrafter's curved mirrors are on
-the axis, at normal incidence.", at the pinned commit): a Fail row, shown first on the page and
-counted on the landing page (`compare_raycrafter` records it without a Zemax run). Both are results
+the paraboloid on its own axis and the aperture is in the wrong place. RayCrafter (since raycrafter #376) imports the file; it is given the same two fields, written into
+a copy of the file so that its import places each beam (`compare_raycrafter.import_system`). Both are results
 to show, per CLAUDE.md "Failures must be prominent".

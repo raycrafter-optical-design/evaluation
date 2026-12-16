@@ -241,7 +241,11 @@ def wavefront_scan_row(scan: dict, paraxial: bool) -> dict:
         if ours is not None
     ]
     if not pairs:
-        return not_given("RMS wavefront against field", "RayCrafter gives none at any angle")
+        reason = scan.get("declined")
+        return not_given(
+            "RMS wavefront against field",
+            "RayCrafter gives none at any angle" + (f". Its reason: “{reason}”" if reason else ""),
+        )
     left_out = len(scan["raycrafter"]) - len(pairs)
     zemax_at_edge, ours_at_edge = pairs[-1]
     note = (
@@ -593,7 +597,13 @@ def geometric_note(numbers: list[tuple[dict, dict]], unit: str) -> str:
 
 
 def distortion_rows(distortion: dict, unit: str, afocal: bool) -> list[dict]:
-    """Distortion curves and grid."""
+    """Distortion curves and grid; a row with no verdict where RayCrafter gives none."""
+    if "declined" in distortion:
+        return [
+            not_given(
+                "Distortion", f"RayCrafter gives none. Its reason: “{distortion['declined']}”"
+            )
+        ]
     grid = distortion["grid_largest_percent"]
     rows = [
         row(

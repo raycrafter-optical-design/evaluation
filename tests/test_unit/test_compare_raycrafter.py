@@ -729,3 +729,38 @@ def test_an_mtf_is_compared_at_raycrafters_own_frequencies():
 
     assert found["tangential"] < 1e-3
     assert found["sagittal"] < 1e-3
+
+
+def test_raycrafter_imports_the_file_with_the_fields_zemax_is_given(tmp_path):
+    # Thorlabs' OAP file has one field, at 0 deg; Zemax is given 0 and 1 deg
+    # (own_fields.set_fields, add_missing_fields), and RayCrafter must trace the same (#196).
+    # Each beam is placed by RayCrafter's own import, so the 1 deg beam pivots where Zemax puts
+    # the pupil (25.4 mm beyond the mirror): its chief ray lands where Zemax's does.
+    from evaluation_tools.designs import REPO_ROOT
+
+    design = REPO_ROOT / "designs" / "from_zemax" / "thorlabs_oap_MPD129-G01"
+    bench, notes = compare_raycrafter.import_system(design)
+
+    assert [field.angle_deg for field in bench.fields] == [0.0, 1.0]
+    assert "Given: the fields Zemax is given" in notes[-1]
+    zemax_chief_y_mm = 0.8793081385234099  # Zemax_reference_output/own_fields/fields.csv
+    assert abs(bench.summary().chief_ray_image_mm[1][1]) == pytest.approx(
+        zemax_chief_y_mm, abs=1e-6
+    )
+
+
+def test_the_fields_written_into_a_copy_of_a_file_replace_its_own_as_zemax_is_given_them():
+    # As make_zemax_reference.set_own_fields: the file's field keeps its weight, the added one
+    # has weight 1, and the count must match unless fields may be added.
+    text = "FTYP 0 0 1 1 0 0 0 1\nXFLN 0\nYFLN 0\nFWGN 2\nVDXN 0\nVANN 0\nSURF 0\n"
+    written = compare_raycrafter.with_fields_y(text, [0.0, 1.0], add_missing=True).splitlines()
+    assert written[:6] == [
+        "FTYP 0 0 2 1 0 0 0 1", "XFLN 0.0 0.0", "YFLN 0.0 1.0", "FWGN 2.0 1.0",
+        "VDXN 0.0 0.0", "VANN 0.0 0.0",
+    ]  # fmt: skip
+    with pytest.raises(ValueError, match="1 fields and fields_y 2"):
+        compare_raycrafter.with_fields_y(text, [0.0, 1.0])
+    with pytest.raises(ValueError, match="vignetting"):
+        compare_raycrafter.with_fields_y(text.replace("VDXN 0", "VDXN 0.2"), [0.0, 1.0], True)
+    with pytest.raises(ValueError, match="not angles"):
+        compare_raycrafter.with_fields_y(text.replace("FTYP 0", "FTYP 1"), [0.0, 1.0], True)

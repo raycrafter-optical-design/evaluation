@@ -25,6 +25,18 @@ def declined(reason: str) -> dict[str, str]:
     return {"declined": reason or "no reason given"}
 
 
+# RayCrafter's reasons for not giving an analysis that make the row "not compared" (no verdict),
+# where a quantity is otherwise scored or fails without one. Only reasons that say the analysis is
+# not yet written for a kind of design belong here: a failure of an analysis it does have is a fail.
+NOT_YET_REFUSALS = ("Not yet for cylindrical lenses",)  # raycrafter #365
+
+
+def is_not_yet_refusal(reason: str | None) -> bool:
+    """Whether RayCrafter's reason says the analysis is not yet written for this kind of design
+    (``NOT_YET_REFUSALS``)."""
+    return bool(reason) and reason in NOT_YET_REFUSALS
+
+
 def pupil_quadrature() -> tuple[np.ndarray, np.ndarray, np.ndarray]:
     """Points over the unit pupil and the share of its area each stands for.
 
