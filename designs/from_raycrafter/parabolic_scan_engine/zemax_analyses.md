@@ -24,7 +24,7 @@ behind scanner 2's pivot.
 The PSE's claim: every chief ray leaves OAP 1 parallel to its parent axis (it comes from the parent
 focus), and OAP 2 sends all such rays to its own focus, so each meets scanner 2's pivot, whatever the
 scan position. The beam itself meets each OAP off its axis; in the U the two parents share one axis
-and OAP 2 undoes OAP 1's coma, so the beam leaves nearly perfect (0.0073 waves), the same at every
+and OAP 2 undoes OAP 1's coma, so the beam leaves nearly perfect (0.0074 waves), the same at every
 scan position across the OAPs' plane. The file has Afocal Image Space ticked and 25 configurations
 (`MNUM 25 13`, configuration 13 at rest), with `PRAM` rows for both scanners' breaks, as
 `scanner_relay_4f_ideal`; `as_exported` runs it at rest, `as_exported_configurations` each
@@ -39,9 +39,9 @@ passes through the pivot. Both are read from the chief ray at the image (positio
 
 ## Expected
 
-RayCrafter (pinned branch `pse-367`, commit 7f7b2d3), per configuration (scanner 1, scanner 2 in
-degrees, optical; the chief ray at the image, x and y in mm, and its slopes; the miss from scanner 2's
-pivot, square to the ray):
+RayCrafter (branch `pse-367`, commit 646a4f9, which writes the same export as 7f7b2d3 before the
+branch was rebased), per configuration (scanner 1, scanner 2 in degrees, optical; the chief ray at
+the image, x and y in mm, and its slopes; the miss from scanner 2's pivot, square to the ray):
 
 | Config | Scanners | Chief x | Chief y | Slope x | Slope y |
 |---|---|---|---|---|---|
@@ -56,9 +56,10 @@ pivot, square to the ray):
 
 (The signs are RayCrafter's axes; the comparison maps them as for `scanner_relay_4f_ideal`.) In all
 25: chief ray at the image = 16 mm x its slope to 1e-12 mm, a miss from scanner 2's pivot under
-1e-13 mm, RMS wavefront error 0.0074 waves (65 x 65 pupil grid; 0.0073 at 33 x 33) against a plane
-wave, the same in every configuration to 1e-5 waves, and a divergence of 15.56 urad (a tenth of
-lambda / D = 158 urad).
+1e-13 mm, RMS wavefront error 0.0074 waves (65 x 65 pupil grid) against a plane wave, the same in every
+configuration to 1e-5 waves, and a divergence of 15.56 urad (a tenth of lambda / D = 158 urad).
+The RMS row mostly checks the beam's divergence: about 94% of its variance is defocus, and with
+the defocus taken away 0.0019 waves are left (the coma and astigmatism OAP 2 leaves undone).
 
 **Pass:** no `as_exported:` warning and none that the file has other than 25 configurations; in
 every configuration the chief ray at the image within 1e-4 mm of RayCrafter's and its slope within

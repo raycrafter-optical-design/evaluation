@@ -130,7 +130,7 @@ behind a fold is not yet checked.
 name: the parabolic scan engine of Holdsworth et al., Proc. SPIE 8011, 80112D (2011), the OAP scanner relay with
 the scanners at the OAPs' parent foci, in a U (two 90 degree OAPs of RFL 100 mm, a 5 mm beam at 790 nm, 25 scan
 positions of +/-10 degrees optical). Every chief ray must meet scanner 2's pivot, and the beam leave every
-configuration with 0.0074 waves RMS. It was exported with RayCrafter's branch `pse-367` (commit 7f7b2d3), not
+configuration with 0.0074 waves RMS. It was exported with RayCrafter's branch `pse-367` (commit 7f7b2d3; 646a4f9 after a rebase writes it the same), not
 yet the pinned commit: the pin moves to the `dev` commit it is merged into, and the export is checked again.
 
 ```
