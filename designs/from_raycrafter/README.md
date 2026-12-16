@@ -125,6 +125,14 @@ Zemax's `spider` step (not yet run) counts the on-axis light through over a fine
 rays either side of a vane's edge. Both spiders are in front of every mirror: how a spider's arms are turned
 behind a fold is not yet checked.
 
+
+`parabolic_scan_engine` (added 2026-12-16, raycrafter #367, group "scanners") is RayCrafter's example of that
+name: the parabolic scan engine of Holdsworth et al., Proc. SPIE 8011, 80112D (2011), the OAP scanner relay with
+the scanners at the OAPs' parent foci, in a U (two 90 degree OAPs of RFL 100 mm, a 5 mm beam at 790 nm, 25 scan
+positions of +/-10 degrees optical). Every chief ray must meet scanner 2's pivot, and the beam leave every
+configuration with 0.0074 waves RMS. It was exported with RayCrafter's branch `pse-367` (commit 7f7b2d3), not
+yet the pinned commit: the pin moves to the `dev` commit it is merged into, and the export is checked again.
+
 ```
 <name>/
   <name>.raycrafter        the design, as saved by RayCrafter
