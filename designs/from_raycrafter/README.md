@@ -97,7 +97,7 @@ a fold mirror (`OBDC`), which checks the axes Zemax takes the decentre in.
 
 Added 2026-12-16 (night batch), each built with the pinned RayCrafter's `Bench`:
 `newtonian_200mm_f5` (raycrafter #369, #377; group "Curved mirrors") is the Newtonian instrument, 200 mm
-F/5 at prime focus, its diagonal's offset off, its four spider vanes not in the export (raycrafter #393, so
+F/5 at prime focus, its diagonal's offset off, its four spider vanes (at 45 degrees) not in the export (raycrafter #393, so
 its rays-stopped row is expected to fail). `scanner_relay_4f_ideal` (raycrafter #366) is the scanner relay
 instrument (f1 = 50, f2 = 100 mm, 25 scan positions) with a scan and tube lens: the light leaves collimated,
 so each configuration is compared on the back aperture and by its divergence. `cylinder_pcx` and
@@ -112,6 +112,18 @@ beams pivot at the mirror rather than at Zemax's pupil in the parent's vertex pl
 which no other design here does, assuming Zemax turns x, then the new y, then the new z. It is the file
 Optiland 0.6.3 reads in the other order (NaN at the image). The light must leave collimated along +x. The
 order itself is settled by a probe, `designs/from_zemax/coordbrk_tilt_order`.
+
+Added 2026-12-16 (pin be073ab): `curved_mirror_sphere_f5_stop_at_centre` (raycrafter #381, group "Curved
+mirrors") is `curved_mirror_sphere_f5` with the stop at the mirror's centre of curvature, where coma,
+astigmatism and distortion vanish (S2 = S3 = S5 = 0). It, the sphere and the parabola have
+`"compare_seidel"` in `design.json`: `Bench.seidel` against the `seidel.txt` every run writes, surface by
+surface, within 1e-6 mm (`from_raycrafter/seidel_comparison.py`). `newtonian_200mm_f5_spider_0deg` and
+`spider_bar_off_centre_ideal_f5` (raycrafter #393, #418, group "Obstructions") have spiders RayCrafter writes
+as Zemax's `SPID`: the Newtonian's four 1 mm vanes turned to 0 degrees (at 45, as in `newtonian_200mm_f5`,
+they are left out), and a bare bar of two vanes, decentred by 1 mm in x and y, in front of an ideal F/5 lens.
+Zemax's `spider` step (not yet run) counts the on-axis light through over a fine pupil grid and traces single
+rays either side of a vane's edge. Both spiders are in front of every mirror: how a spider's arms are turned
+behind a fold is not yet checked.
 
 ```
 <name>/

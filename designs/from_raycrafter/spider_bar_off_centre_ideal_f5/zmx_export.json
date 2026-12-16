@@ -1,0 +1,11 @@
+{
+ "raycrafter": "spider_bar_off_centre_ideal_f5.raycrafter",
+ "raycrafter_sha256": "4316dcf3a9ebf1cea0483933abeaf387f1e04f848210a6b1151b926eff3bf93e",
+ "zmx": "spider_bar_off_centre_ideal_f5.zmx",
+ "zmx_sha256": "74eeac35c9c2c706f90827afe7466bf75e3829125f00992d6cb06208ce1f8c11",
+ "versions": {
+  "optiland": "0.6.3",
+  "raycrafter": "0.0.16.dev228+gbe073abb6",
+  "raycrafter_commit": "be073abb6b29fa63085e860c4218b4004a12545a"
+ }
+}

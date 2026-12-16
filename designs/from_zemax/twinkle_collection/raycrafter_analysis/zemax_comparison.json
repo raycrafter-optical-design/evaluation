@@ -1,8 +1,8 @@
 {
  "versions": {
   "optiland": "0.6.3",
-  "raycrafter": "0.0.16.dev192+g86b74d3de",
-  "raycrafter_commit": "86b74d3de0bf22254a4d5381e6cc9a674a0d8b71"
+  "raycrafter": "0.0.16.dev228+gbe073abb6",
+  "raycrafter_commit": "be073abb6b29fa63085e860c4218b4004a12545a"
  },
  "raycrafter_branch": "dev (not the release on PyPI)",
  "import_notes": [
@@ -466,7 +466,7 @@
       "zemax": 1.385429383252099,
       "raycrafter": 1.3854293832193028,
       "points_through_in_one_program_only": 0,
-      "raycrafter_spot_diagram": 1.3866223984669606
+      "raycrafter_spot_diagram": 1.38462359591204
      },
      "zemax_spot_diagram_mm": 1.3736372799999998,
      "rms_wavefront_waves": {
@@ -540,7 +540,7 @@
       "zemax": 1.385429383252099,
       "raycrafter": 1.385429383219303,
       "points_through_in_one_program_only": 0,
-      "raycrafter_spot_diagram": 1.38662239846696
+      "raycrafter_spot_diagram": 1.384623595912065
      },
      "zemax_spot_diagram_mm": 1.3736372799999998,
      "rms_wavefront_waves": {
@@ -594,7 +594,7 @@
       "zemax": 0.9637196227149656,
       "raycrafter": 0.9637196226274071,
       "points_through_in_one_program_only": 0,
-      "raycrafter_spot_diagram": 0.9896498234938973
+      "raycrafter_spot_diagram": 0.961880084385727
      },
      "zemax_spot_diagram_mm": 0.821669706,
      "rms_wavefront_waves": {
@@ -648,7 +648,7 @@
       "zemax": 0.9637196227149656,
       "raycrafter": 0.963719622627407,
       "points_through_in_one_program_only": 0,
-      "raycrafter_spot_diagram": 0.9896498234938971
+      "raycrafter_spot_diagram": 0.9618800843857266
      },
      "zemax_spot_diagram_mm": 0.821669706,
      "rms_wavefront_waves": {
@@ -757,12 +757,12 @@
     1.360188004062497,
     1.3684753440635955,
     1.3826258802126008,
-    1.3922720576462733,
-    1.3083437801901763,
-    1.1961855339309135,
-    1.0469158639571705,
-    0.8505565149961696,
-    0.21684474738186074,
+    1.391420349475916,
+    1.3139596534132327,
+    1.176874238548592,
+    1.0385745814405312,
+    0.927965656472762,
+    0.34436131708300177,
     NaN,
     NaN
    ],

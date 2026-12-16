@@ -1,8 +1,8 @@
 {
  "versions": {
   "optiland": "0.6.3",
-  "raycrafter": "0.0.16.dev192+g86b74d3de",
-  "raycrafter_commit": "86b74d3de0bf22254a4d5381e6cc9a674a0d8b71"
+  "raycrafter": "0.0.16.dev228+gbe073abb6",
+  "raycrafter_commit": "be073abb6b29fa63085e860c4218b4004a12545a"
  },
  "raycrafter_branch": "dev (not the release on PyPI)",
  "import_notes": [
@@ -39,7 +39,7 @@
     },
     "rms_spot_mm": {
      "zemax": 0.000124406715,
-     "raycrafter": 0.00012206905716312081
+     "raycrafter": 0.00012200578175025918
     },
     "rms_wavefront_waves": {
      "zemax": 0.012258240951589002,
@@ -67,7 +67,7 @@
     },
     "rms_spot_mm": {
      "zemax": NaN,
-     "raycrafter": 0.00011456373578911297
+     "raycrafter": 0.000114484596884583
     },
     "rms_wavefront_waves": {
      "zemax": NaN,
@@ -94,7 +94,7 @@
     },
     "rms_spot_mm": {
      "zemax": 8.39674455e-05,
-     "raycrafter": 8.476328914041106e-05
+     "raycrafter": 8.462797587323369e-05
     },
     "rms_wavefront_waves": {
      "zemax": 0.007459413159882414,
@@ -507,7 +507,7 @@
     },
     "rms_spot_mm": {
      "zemax": 8.397348659999999e-05,
-     "raycrafter": 8.476328914048216e-05
+     "raycrafter": 8.46280020600847e-05
     },
     "rms_wavefront_waves": {
      "zemax": 0.007542358742849386,
@@ -535,7 +535,7 @@
     },
     "rms_spot_mm": {
      "zemax": NaN,
-     "raycrafter": 0.00011456373578929747
+     "raycrafter": 0.00011446834488969435
     },
     "rms_wavefront_waves": {
      "zemax": NaN,
@@ -562,7 +562,7 @@
     },
     "rms_spot_mm": {
      "zemax": 0.000124414542,
-     "raycrafter": 0.00012206905716311151
+     "raycrafter": 0.00012200578175028302
     },
     "rms_wavefront_waves": {
      "zemax": 0.014240045751090287,

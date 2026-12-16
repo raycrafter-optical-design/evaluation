@@ -155,6 +155,7 @@ from evaluation_tools.from_zemax.zemax_settings import (  # noqa: E402
     QUICK_FOCUS,
     RAY_AIMING,
     SET_APODIZATION,
+    SPIDER,
     angle_label,
     beam_analyses,
     chosen_configurations,
@@ -168,6 +169,7 @@ from evaluation_tools.from_zemax.zemax_settings import (  # noqa: E402
     set_old_run_aside,
     wavelength_number,
 )
+from evaluation_tools.from_zemax.zemax_spider import do_spider, spider_plan  # noqa: E402
 from evaluation_tools.from_zemax.zemax_windows import (  # noqa: E402
     plain,
     run_analysis,
@@ -1032,6 +1034,13 @@ def do_image_simulation_step(run: Run, source: Path) -> None:
     do_image_simulation(run, system, image_simulation_plan(run.settings))
 
 
+def do_spider_step(run: Run, source: Path) -> None:
+    """The file's spider checked with rays: the light through on the axis and single rays
+    either side of a vane's edge (``zemax_spider.py``; not yet run in Zemax)."""
+    open_design(run, source)
+    do_spider(run, spider_plan(run.settings))
+
+
 def scan_fields(run: Run, relative: str, largest: float, unit: str, wavelength: int) -> None:
     """Numbers along y, from the axis to the largest field, at one wavelength."""
     scan = []
@@ -1279,6 +1288,7 @@ def do_design(
         EACH_CONFIGURATION: lambda: do_each_configuration(run, source, EACH_CONFIGURATION),
         POP: lambda: do_pop_step(run, source),
         IMAGE_SIMULATION: lambda: do_image_simulation_step(run, source),
+        SPIDER: lambda: do_spider_step(run, source),
         EVALUATION_PLANE: lambda: do_evaluation_plane(run, source, EVALUATION_PLANE),
         EVALUATION_PLANE_WHOLE: lambda: do_evaluation_plane_whole(
             run, source, EVALUATION_PLANE_WHOLE
@@ -1361,11 +1371,15 @@ def run_design(zos: Any, oss: Any, design_dir: Path, settings: dict[str, Any]) -
     return len(run.failed)
 
 
-ADDED_STEP_FUNCTIONS = {POP: do_pop_step, IMAGE_SIMULATION: do_image_simulation_step}
+ADDED_STEP_FUNCTIONS = {
+    POP: do_pop_step,
+    IMAGE_SIMULATION: do_image_simulation_step,
+    SPIDER: do_spider_step,
+}
 
 
 def run_only(zos: Any, oss: Any, design_dir: Path, settings: dict[str, Any], name: str) -> int:
-    """Only one added step (``pop`` or ``image_simulation``) of a design that has been run, added
+    """Only one added step (``ADDED_STEP_FUNCTIONS``) of a design that has been run, added
     to its ``Zemax_reference_output/<name>/``. Nothing else there is touched (``run.json``
     included: the outcome is in ``<name>/<name>_run.json``, the log with any traceback in
     ``<name>/<name>_run.log``); return how many steps failed."""
@@ -1448,9 +1462,10 @@ def main() -> int:
     )
     parser.add_argument(
         "--only",
-        choices=[POP, IMAGE_SIMULATION],
+        choices=list(ADDED_STEP_FUNCTIONS),
         help="only this analysis, added to a design already run (pop: Physical Optics "
-        "Propagation; image_simulation: Zemax's images of a chessboard; each where its "
+        "Propagation; image_simulation: Zemax's images of a chessboard; spider: the spider "
+        "checked with rays; each where its "
         "zemax_analyses.json asks for it); the run is not replaced",
     )
     options = parser.parse_args()

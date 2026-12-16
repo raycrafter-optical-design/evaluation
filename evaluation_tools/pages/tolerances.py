@@ -309,6 +309,18 @@ LIGHT_GUIDE_THROUGHPUT = Tolerance(
     "explains. S is 2 points: a difference in throughput that size could be measured in the lab "
     "and could change which design you pick.",
 )
+# The share of the on-axis light a spider and its body let through (raycrafter #393, #418):
+# RayCrafter's Bench.psf fraction_through against Zemax's count over a fine grid of rays
+# (``from_zemax/zemax_spider.py``, 282762 rays, within 2e-5 of the closed form on the designs).
+SPIDER_LIGHT_THROUGH = Tolerance(
+    0.1,
+    1,
+    "%",
+    "The share of the light through, relative. Zemax's count is good to about 0.002 %, so 0.1 % "
+    "(the check asked of the spider designs) is a difference no sampling of Zemax's explains. "
+    "S is 1 %: about what four 1 mm vanes take from a 200 mm beam, so a difference that size "
+    "misstates the vanes' loss altogether.",
+)
 LIGHT_GUIDE_SAME_RAYS = Tolerance(
     0.1,
     1,

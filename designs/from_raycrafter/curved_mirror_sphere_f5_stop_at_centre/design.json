@@ -1,0 +1,18 @@
+{
+ "name": "curved_mirror_sphere_f5_stop_at_centre",
+ "group": "curved_mirrors",
+ "title": "Concave spherical mirror, F/5, stop at its centre of curvature",
+ "summary": "curved_mirror_sphere_f5 with the stop moved to the mirror's centre of curvature: a 200 mm aperture 2000 mm in front of a concave spherical mirror (R = 2000 mm, 240 mm across), collimated beams at 550 nm, 0, 0.25 and 0.5 degrees filling the stop; image at the paraxial focus, f = 1000 mm.",
+ "tests": "The Seidel coefficients of a curved mirror (raycrafter #381) with the stop shifted: with the stop at the centre of curvature every chief ray meets the mirror along its normal, so coma, astigmatism and distortion vanish (S2 = S3 = S5 = 0) while S1 and S4 are those of curved_mirror_sphere_f5.",
+ "raycrafter_issues": [
+  381
+ ],
+ "raycrafter_project": "curved_mirror_sphere_f5_stop_at_centre.raycrafter",
+ "zmx": "curved_mirror_sphere_f5_stop_at_centre.zmx",
+ "wavelengths_um": [
+  0.55
+ ],
+ "lede": "Awaiting a Zemax run. A spherical mirror with the stop at its centre of curvature: its Seidel coma, astigmatism and distortion must vanish. The expected numbers are in zemax_analyses.md.",
+ "findings": [],
+ "compare_seidel": true
+}

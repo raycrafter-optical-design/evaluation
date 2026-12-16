@@ -91,6 +91,9 @@ evaluation_tools/
     zemax_configurations.py  that run's numbers, rays and analysis windows of every configuration of an exported
                              file (a scanning mirror part way along the path, raycrafter #387)
     zemax_footprint.py       that run's Footprint Diagram text and rim rays at the surfaces a design names
+    zemax_spider.py          the opt-in spider step (`"spider"`, raycrafter #393): the on-axis light through over a
+                             fine pupil grid, and single rays aimed either side of a vane's edge (not yet run in Zemax)
+    zemax_seidel.py          S1 to S5 of each surface read finely from a run's seidel.txt (its waves table)
     zemax_evaluation_plane.py  that run's dummy surface at an evaluation plane: the system cut off there, or analysed there (raycrafter #245)
     zemax_inserted_surfaces.py  lenses inserted behind a black box before the run (a box in a system, evaluation #34)
     zemax_replaced_glass.py  a glass of the vendor's file replaced by a model glass before the run (Cousa's SEAWATER by water)
@@ -138,6 +141,9 @@ evaluation_tools/
     opd_probe.py             RayCrafter's per-ray phase against Zemax's OPD in its two Paraxial OPD
                              modes: the ideal-lens probe (raycrafter #217)
     mtf_cutoff.py            where Zemax's MTF ends, if its table shows it
+    seidel_comparison.py     Bench.seidel against Zemax's seidel.txt, surface by surface (design.json
+                             `"compare_seidel"`, raycrafter #381)
+    spider_comparison.py     Bench.psf's fraction_through and the obstruction's rule against Zemax's spider step
     footprint_comparison.py  RayCrafter's Bench.footprint_diagram against Zemax's Footprint Diagram (raycrafter #238)
     evaluation_plane_placement.py  which Zemax surface and gap an evaluation plane z is in (checked against the settings by a test)
     evaluation_plane_comparison.py RayCrafter at its evaluation plane against Zemax's two systems there (raycrafter #245)
@@ -176,6 +182,7 @@ evaluation_tools/
                            Strehl rows where its Huygens PSF disagrees with its wavefront map, #84),
                            opd_probe_rows.py (the ideal-lens probe's rows),
                            footprint_section.py (the footprint diagram's rows and figures),
+                           seidel_section.py and spider_section.py (the Seidel and spider rows),
                            evaluation_plane_section.py (the evaluation plane's rows),
                            raycrafter_curved.py (RayCrafter failing on a curved image),
                            psf_caption.py (the words under RayCrafter's PSF figure, and the link from Optiland's),

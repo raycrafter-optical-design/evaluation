@@ -1,0 +1,18 @@
+{
+ "name": "spider_bar_off_centre_ideal_f5",
+ "group": "obstructions",
+ "title": "Ideal F/5 lens behind an off-centre spider bar",
+ "summary": "An ideal lens (f = 100 mm, 25.4 mm across) under a 20 mm beam at 550 nm (F/5), with an obstruction 5 mm in front of it that is only two spider vanes 1 mm wide at 0 degrees (a bar along x), centred at x = 1 mm, y = 1 mm; beams at 0 and 0.5 degrees; image at the focus.",
+ "tests": "A spider with no body, decentred (SPID with OBDC, raycrafter #393, #418): the share of the light that gets through on the axis, and single rays aimed either side of the bar's edges, which fall on the other side if Zemax ignores the decentre.",
+ "raycrafter_issues": [
+  393,
+  418
+ ],
+ "raycrafter_project": "spider_bar_off_centre_ideal_f5.raycrafter",
+ "zmx": "spider_bar_off_centre_ideal_f5.zmx",
+ "wavelengths_um": [
+  0.55
+ ],
+ "lede": "Awaiting a Zemax run. A spider of two vanes (a bar) off the axis in front of an ideal F/5 lens: the light through on the axis and single rays either side of the bar's edges. The expected numbers are in zemax_analyses.md.",
+ "findings": []
+}

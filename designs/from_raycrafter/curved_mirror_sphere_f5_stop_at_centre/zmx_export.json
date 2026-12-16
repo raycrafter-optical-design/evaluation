@@ -1,0 +1,11 @@
+{
+ "raycrafter": "curved_mirror_sphere_f5_stop_at_centre.raycrafter",
+ "raycrafter_sha256": "8b44d12e1712ecece7678acd6abeef53052765ee972e3a1f2be4046535266277",
+ "zmx": "curved_mirror_sphere_f5_stop_at_centre.zmx",
+ "zmx_sha256": "d67517489de888d9fcf1864341a5b9939b262b8ff774768c7cffe17e03679abd",
+ "versions": {
+  "optiland": "0.6.3",
+  "raycrafter": "0.0.16.dev228+gbe073abb6",
+  "raycrafter_commit": "be073abb6b29fa63085e860c4218b4004a12545a"
+ }
+}

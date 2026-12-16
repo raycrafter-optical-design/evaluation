@@ -25,3 +25,17 @@ RayCrafter, at the paraxial focus (z = 1100 mm, 1000 mm from the mirror): EFL 10
 radius 62.41, 63.27 and 66.98 um at 0, 0.25 and 0.5 deg (62.78 um on the axis since raycrafter #390, as in Zemax). Here a sphere at F/5 has spherical aberration (about 5.7 waves of OPD at the rim, 3.1 um), so the spot at the paraxial focus is large on the axis and grows a little off it.
 **Pass:** Zemax reads the file as exported (no `as_exported:` warning), its EFL is 1000 mm and its
 RMS spot radii (about the centroid, as RayCrafter's) agree with these to well under 1 %.
+
+## Seidel table ([raycrafter #381](https://github.com/raycrafter-optical-design/raycrafter/issues/381))
+
+Nothing new is asked of Zemax: every run writes its Seidel Coefficients window
+(`as_exported/seidel.txt`, the `seidel` scan), and the comparison (`seidel_comparison.py`, asked
+for by `"compare_seidel"` in `design.json`) reads S1 to S5 of each surface from its waves table,
+which gives them to about 1e-9 mm (the mm table: 5e-7).
+
+RayCrafter's `Bench.seidel` (be073ab), mirror and sums (mm), at 550 nm: S1 0.0250000,
+S2 -0.0043634, S3 0.0007616, S4 -0.0007616, S5 0. Zemax's `seidel.txt` of the earlier run agrees
+within 8e-10 mm, with the same signs.
+
+**Pass:** "Seidel coefficients S1 to S5, surface by surface" and "Seidel sums S1 to S5" within
+1e-6 mm (Match), with no sign slip.
