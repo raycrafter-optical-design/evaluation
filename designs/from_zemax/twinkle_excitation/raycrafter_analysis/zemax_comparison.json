@@ -1,8 +1,8 @@
 {
  "versions": {
   "optiland": "0.6.3",
-  "raycrafter": "0.0.16.dev228+gbe073abb6",
-  "raycrafter_commit": "be073abb6b29fa63085e860c4218b4004a12545a"
+  "raycrafter": "0.0.16.dev254+gaaa2405c1",
+  "raycrafter_commit": "aaa2405c17e10527580e46de220103d09d251aa7"
  },
  "raycrafter_branch": "dev (not the release on PyPI)",
  "import_notes": [
@@ -14,7 +14,7 @@
   "Surface 36 (\"Target is 2*2.5mm\") has a 20 mm round aperture in air; it was imported as an aperture 20 mm across, and none of the file's rays reach its edge.",
   "The fold mirror at surface 4 has no aperture, only a semi-diameter of 3.1042 mm, at which Zemax does not block rays. It is round, 6.2084 mm across, which the file's rays fit in.",
   "The file's stop is on this fold mirror (surface 21). Its beam is set by an entrance pupil diameter, with every field on axis at infinity and ray aiming off, so the stop's place changes no ray; the stop is now on the first surface after the object.",
-  "Surfaces 34 and 35 (\"dichroic\"): a flat plate 1.1 mm thick, tilted 45 degrees about x and decentred -0.37 mm by SCBD and tilted back. It was imported untilted: the light on it is collimated (marginal rays within 0.031 degrees of the chief ray), so a flat plate adds no aberration (a tilted one would add at most 1.1e-05 waves of astigmatism, at most 49 degrees incidence) and only shifts each beam sideways by 0.365 mm, which RayCrafter does not model; the file's own axis leaves its beams 0.78 mm off the axis behind the plate, which is not modelled either."
+  "Surfaces 34 and 35 (\"dichroic\"): a flat plate 1.1 mm thick, tilted 45 degrees about x and decentred -0.37 mm by SCBD and tilted back. It was imported untilted: the light on it is collimated (marginal rays within 0.031 degrees of the chief ray), so a flat plate adds no aberration (a tilted one would add at most 1.1e-05 waves of astigmatism, at most 49 degrees incidence); it also shifts each beam sideways by 0.365 mm, which RayCrafter does not model; the file's own axis leaves its beams 0.78 mm off the axis behind the plate, which is not modelled either."
  ],
  "figs": {},
  "as_authored_import_refused": "",
@@ -39,7 +39,7 @@
     },
     "rms_spot_mm": {
      "zemax": 0.000124406715,
-     "raycrafter": 0.00012200578175025918
+     "raycrafter": 0.00012200578175026776
     },
     "rms_wavefront_waves": {
      "zemax": 0.012258240951589002,
@@ -67,7 +67,7 @@
     },
     "rms_spot_mm": {
      "zemax": NaN,
-     "raycrafter": 0.000114484596884583
+     "raycrafter": 0.00011448459688458078
     },
     "rms_wavefront_waves": {
      "zemax": NaN,
@@ -94,7 +94,7 @@
     },
     "rms_spot_mm": {
      "zemax": 8.39674455e-05,
-     "raycrafter": 8.462797587323369e-05
+     "raycrafter": 8.46279758730471e-05
     },
     "rms_wavefront_waves": {
      "zemax": 0.007459413159882414,
@@ -507,7 +507,7 @@
     },
     "rms_spot_mm": {
      "zemax": 8.397348659999999e-05,
-     "raycrafter": 8.46280020600847e-05
+     "raycrafter": 8.462800205991432e-05
     },
     "rms_wavefront_waves": {
      "zemax": 0.007542358742849386,
@@ -535,7 +535,7 @@
     },
     "rms_spot_mm": {
      "zemax": NaN,
-     "raycrafter": 0.00011446834488969435
+     "raycrafter": 0.00011446834488938374
     },
     "rms_wavefront_waves": {
      "zemax": NaN,
@@ -562,7 +562,7 @@
     },
     "rms_spot_mm": {
      "zemax": 0.000124414542,
-     "raycrafter": 0.00012200578175028302
+     "raycrafter": 0.00012200578175020493
     },
     "rms_wavefront_waves": {
      "zemax": 0.014240045751090287,
@@ -581,7 +581,7 @@
    "Surface 36 (\"Target is 2*2.5mm\") has a 20 mm round aperture in air; it was imported as an aperture 20 mm across, and none of the file's rays reach its edge.",
    "The fold mirror at surface 4 has no aperture, only a semi-diameter of 3.1042 mm, at which Zemax does not block rays. It is round, 6.2084 mm across, which the file's rays fit in.",
    "The file's stop is on this fold mirror (surface 21). Its beam is set by an entrance pupil diameter, with every field on axis at infinity and ray aiming off, so the stop's place changes no ray; the stop is now on the first surface after the object.",
-   "Surfaces 34 and 35 (\"dichroic\"): a flat plate 1.1 mm thick, tilted 45 degrees about x and decentred -0.37 mm by SCBD and tilted back. It was imported untilted: the light on it is collimated (marginal rays within 0.031 degrees of the chief ray), so a flat plate adds no aberration (a tilted one would add at most 1.1e-05 waves of astigmatism, at most 49 degrees incidence) and only shifts each beam sideways by 0.365 mm, which RayCrafter does not model; the file's own axis leaves its beams 0.78 mm off the axis behind the plate, which is not modelled either."
+   "Surfaces 34 and 35 (\"dichroic\"): a flat plate 1.1 mm thick, tilted 45 degrees about x and decentred -0.37 mm by SCBD and tilted back. It was imported untilted: the light on it is collimated (marginal rays within 0.031 degrees of the chief ray), so a flat plate adds no aberration (a tilted one would add at most 1.1e-05 waves of astigmatism, at most 49 degrees incidence); it also shifts each beam sideways by 0.365 mm, which RayCrafter does not model; the file's own axis leaves its beams 0.78 mm off the axis behind the plate, which is not modelled either."
   ]
  }
 }

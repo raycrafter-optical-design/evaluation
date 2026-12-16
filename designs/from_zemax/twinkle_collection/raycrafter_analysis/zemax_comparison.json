@@ -1,8 +1,8 @@
 {
  "versions": {
   "optiland": "0.6.3",
-  "raycrafter": "0.0.16.dev228+gbe073abb6",
-  "raycrafter_commit": "be073abb6b29fa63085e860c4218b4004a12545a"
+  "raycrafter": "0.0.16.dev254+gaaa2405c1",
+  "raycrafter_commit": "aaa2405c17e10527580e46de220103d09d251aa7"
  },
  "raycrafter_branch": "dev (not the release on PyPI)",
  "import_notes": [
@@ -466,7 +466,7 @@
       "zemax": 1.385429383252099,
       "raycrafter": 1.3854293832193028,
       "points_through_in_one_program_only": 0,
-      "raycrafter_spot_diagram": 1.38462359591204
+      "raycrafter_spot_diagram": 1.384623609737147
      },
      "zemax_spot_diagram_mm": 1.3736372799999998,
      "rms_wavefront_waves": {
@@ -540,7 +540,7 @@
       "zemax": 1.385429383252099,
       "raycrafter": 1.385429383219303,
       "points_through_in_one_program_only": 0,
-      "raycrafter_spot_diagram": 1.384623595912065
+      "raycrafter_spot_diagram": 1.3846236097371474
      },
      "zemax_spot_diagram_mm": 1.3736372799999998,
      "rms_wavefront_waves": {
@@ -594,7 +594,7 @@
       "zemax": 0.9637196227149656,
       "raycrafter": 0.9637196226274071,
       "points_through_in_one_program_only": 0,
-      "raycrafter_spot_diagram": 0.961880084385727
+      "raycrafter_spot_diagram": 0.9618828636448863
      },
      "zemax_spot_diagram_mm": 0.821669706,
      "rms_wavefront_waves": {
@@ -648,7 +648,7 @@
       "zemax": 0.9637196227149656,
       "raycrafter": 0.963719622627407,
       "points_through_in_one_program_only": 0,
-      "raycrafter_spot_diagram": 0.9618800843857266
+      "raycrafter_spot_diagram": 0.961882863644886
      },
      "zemax_spot_diagram_mm": 0.821669706,
      "rms_wavefront_waves": {
@@ -757,12 +757,12 @@
     1.360188004062497,
     1.3684753440635955,
     1.3826258802126008,
-    1.391420349475916,
-    1.3139596534132327,
-    1.176874238548592,
-    1.0385745814405312,
-    0.927965656472762,
-    0.34436131708300177,
+    1.391420367084885,
+    1.3139594183248233,
+    1.1768727232920935,
+    1.0385710798254035,
+    0.9279554774679932,
+    0.34428741971653937,
     NaN,
     NaN
    ],

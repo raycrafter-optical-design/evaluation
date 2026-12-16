@@ -1,8 +1,8 @@
 {
  "versions": {
   "optiland": "0.6.3",
-  "raycrafter": "0.0.16.dev228+gbe073abb6",
-  "raycrafter_commit": "be073abb6b29fa63085e860c4218b4004a12545a",
+  "raycrafter": "0.0.16.dev254+gaaa2405c1",
+  "raycrafter_commit": "aaa2405c17e10527580e46de220103d09d251aa7",
   "zospy": "2.2.0",
   "opticstudio": "24.1.3"
  },
@@ -23,10 +23,12 @@
     "zemax_catalogue": "SCHOTT.AGF",
     "zemax_radius_mm": null,
     "radius_mm": null,
+    "x_radius_mm": null,
     "thickness_mm": 2.0,
     "material": "LITHOSIL-Q",
     "conic": 0.0,
-    "semi_diameter_mm": 2.9
+    "semi_diameter_mm": 2.9,
+    "rectangle_half_mm": null
    },
    {
     "surface": 2,
@@ -36,10 +38,12 @@
     "zemax_catalogue": "OHARA.AGF",
     "zemax_radius_mm": -3.572,
     "radius_mm": -3.572,
+    "x_radius_mm": null,
     "thickness_mm": 7.5,
     "material": "S-LAH65",
     "conic": 0.0,
-    "semi_diameter_mm": 3.156
+    "semi_diameter_mm": 3.156,
+    "rectangle_half_mm": null
    },
    {
     "surface": 3,
@@ -49,10 +53,12 @@
     "zemax_catalogue": "AMTIR.AGF",
     "zemax_radius_mm": -9.726,
     "radius_mm": -9.726,
+    "x_radius_mm": null,
     "thickness_mm": 0.20000000000000284,
     "material": "",
     "conic": 0.0,
-    "semi_diameter_mm": 7.9
+    "semi_diameter_mm": 7.9,
+    "rectangle_half_mm": null
    },
    {
     "surface": 4,
@@ -62,10 +68,12 @@
     "zemax_catalogue": "SUMITA.AGF",
     "zemax_radius_mm": -23.47,
     "radius_mm": -23.47,
+    "x_radius_mm": null,
     "thickness_mm": 3.3,
     "material": "K-GFK68",
     "conic": 0.0,
-    "semi_diameter_mm": 9.05
+    "semi_diameter_mm": 9.05,
+    "rectangle_half_mm": null
    },
    {
     "surface": 5,
@@ -75,10 +83,12 @@
     "zemax_catalogue": "AMTIR.AGF",
     "zemax_radius_mm": -14.899,
     "radius_mm": -14.899,
+    "x_radius_mm": null,
     "thickness_mm": 0.15000000000000568,
     "material": "",
     "conic": 0.0,
-    "semi_diameter_mm": 9.8
+    "semi_diameter_mm": 9.8,
+    "rectangle_half_mm": null
    },
    {
     "surface": 6,
@@ -88,10 +98,12 @@
     "zemax_catalogue": "SUMITA.AGF",
     "zemax_radius_mm": -42.83,
     "radius_mm": -42.83,
+    "x_radius_mm": null,
     "thickness_mm": 3.4,
     "material": "K-GFK70",
     "conic": 0.0,
-    "semi_diameter_mm": 10.55
+    "semi_diameter_mm": 10.55,
+    "rectangle_half_mm": null
    },
    {
     "surface": 7,
@@ -101,10 +113,12 @@
     "zemax_catalogue": "AMTIR.AGF",
     "zemax_radius_mm": -20.406,
     "radius_mm": -20.406,
+    "x_radius_mm": null,
     "thickness_mm": 0.20000000000000284,
     "material": "",
     "conic": 0.0,
-    "semi_diameter_mm": 11.0
+    "semi_diameter_mm": 11.0,
+    "rectangle_half_mm": null
    },
    {
     "surface": 8,
@@ -114,10 +128,12 @@
     "zemax_catalogue": "HIKARI.AGF",
     "zemax_radius_mm": 116.594,
     "radius_mm": 116.594,
+    "x_radius_mm": null,
     "thickness_mm": 4.3,
     "material": "E-FKH1",
     "conic": 0.0,
-    "semi_diameter_mm": 11.45
+    "semi_diameter_mm": 11.45,
+    "rectangle_half_mm": null
    },
    {
     "surface": 9,
@@ -127,10 +143,12 @@
     "zemax_catalogue": "OHARA.AGF",
     "zemax_radius_mm": -23.947,
     "radius_mm": -23.947,
+    "x_radius_mm": null,
     "thickness_mm": 1.2,
     "material": "S-NBH5",
     "conic": 0.0,
-    "semi_diameter_mm": 11.5
+    "semi_diameter_mm": 11.5,
+    "rectangle_half_mm": null
    },
    {
     "surface": 10,
@@ -140,10 +158,12 @@
     "zemax_catalogue": "SCHOTT.AGF",
     "zemax_radius_mm": 54.14,
     "radius_mm": 54.14,
+    "x_radius_mm": null,
     "thickness_mm": 6.4,
     "material": "LITHOTEC-CAF2",
     "conic": 0.0,
-    "semi_diameter_mm": 11.95
+    "semi_diameter_mm": 11.95,
+    "rectangle_half_mm": null
    },
    {
     "surface": 11,
@@ -153,10 +173,12 @@
     "zemax_catalogue": "AMTIR.AGF",
     "zemax_radius_mm": -22.766,
     "radius_mm": -22.766,
+    "x_radius_mm": null,
     "thickness_mm": 0.09999999999999432,
     "material": "",
     "conic": 0.0,
-    "semi_diameter_mm": 12.2
+    "semi_diameter_mm": 12.2,
+    "rectangle_half_mm": null
    },
    {
     "surface": 12,
@@ -166,10 +188,12 @@
     "zemax_catalogue": "SCHOTT.AGF",
     "zemax_radius_mm": 51.288999999999994,
     "radius_mm": 51.288999999999994,
+    "x_radius_mm": null,
     "thickness_mm": 1.5,
     "material": "N-BK7",
     "conic": 0.0,
-    "semi_diameter_mm": 11.9
+    "semi_diameter_mm": 11.9,
+    "rectangle_half_mm": null
    },
    {
     "surface": 13,
@@ -179,10 +203,12 @@
     "zemax_catalogue": "HIKARI.AGF",
     "zemax_radius_mm": 20.365,
     "radius_mm": 20.365,
+    "x_radius_mm": null,
     "thickness_mm": 7.5,
     "material": "E-FKH1",
     "conic": 0.0,
-    "semi_diameter_mm": 11.5
+    "semi_diameter_mm": 11.5,
+    "rectangle_half_mm": null
    },
    {
     "surface": 14,
@@ -192,10 +218,12 @@
     "zemax_catalogue": "OHARA.AGF",
     "zemax_radius_mm": -33.84,
     "radius_mm": -33.84,
+    "x_radius_mm": null,
     "thickness_mm": 1.5,
     "material": "S-NBM51",
     "conic": 0.0,
-    "semi_diameter_mm": 11.3
+    "semi_diameter_mm": 11.3,
+    "rectangle_half_mm": null
    },
    {
     "surface": 15,
@@ -205,10 +233,12 @@
     "zemax_catalogue": "AMTIR.AGF",
     "zemax_radius_mm": 53.782,
     "radius_mm": 53.782,
+    "x_radius_mm": null,
     "thickness_mm": 0.19999999999998863,
     "material": "",
     "conic": 0.0,
-    "semi_diameter_mm": 11.1
+    "semi_diameter_mm": 11.1,
+    "rectangle_half_mm": null
    },
    {
     "surface": 16,
@@ -218,10 +248,12 @@
     "zemax_catalogue": "SUMITA.AGF",
     "zemax_radius_mm": 26.997,
     "radius_mm": 26.997,
+    "x_radius_mm": null,
     "thickness_mm": 5.2,
     "material": "K-GFK70",
     "conic": 0.0,
-    "semi_diameter_mm": 11.15
+    "semi_diameter_mm": 11.15,
+    "rectangle_half_mm": null
    },
    {
     "surface": 17,
@@ -231,10 +263,12 @@
     "zemax_catalogue": "SCHOTT.AGF",
     "zemax_radius_mm": -35.061,
     "radius_mm": -35.061,
+    "x_radius_mm": null,
     "thickness_mm": 1.2,
     "material": "N-BK7",
     "conic": 0.0,
-    "semi_diameter_mm": 11.0
+    "semi_diameter_mm": 11.0,
+    "rectangle_half_mm": null
    },
    {
     "surface": 18,
@@ -244,10 +278,12 @@
     "zemax_catalogue": "AMTIR.AGF",
     "zemax_radius_mm": 48.68,
     "radius_mm": 48.68,
+    "x_radius_mm": null,
     "thickness_mm": 0.1999999999999602,
     "material": "",
     "conic": 0.0,
-    "semi_diameter_mm": 10.4
+    "semi_diameter_mm": 10.4,
+    "rectangle_half_mm": null
    },
    {
     "surface": 19,
@@ -257,10 +293,12 @@
     "zemax_catalogue": "SUMITA.AGF",
     "zemax_radius_mm": 16.931,
     "radius_mm": 16.931,
+    "x_radius_mm": null,
     "thickness_mm": 6.4,
     "material": "K-GFK68",
     "conic": 0.0,
-    "semi_diameter_mm": 10.15
+    "semi_diameter_mm": 10.15,
+    "rectangle_half_mm": null
    },
    {
     "surface": 20,
@@ -270,10 +308,12 @@
     "zemax_catalogue": "OHARA.AGF",
     "zemax_radius_mm": -125.018,
     "radius_mm": -125.018,
+    "x_radius_mm": null,
     "thickness_mm": 5.5,
     "material": "S-LAL7",
     "conic": 0.0,
-    "semi_diameter_mm": 9.2
+    "semi_diameter_mm": 9.2,
+    "rectangle_half_mm": null
    },
    {
     "surface": 21,
@@ -283,10 +323,12 @@
     "zemax_catalogue": "AMTIR.AGF",
     "zemax_radius_mm": 10.662,
     "radius_mm": 10.662,
+    "x_radius_mm": null,
     "thickness_mm": 5.5,
     "material": "",
     "conic": 0.0,
-    "semi_diameter_mm": 6.75
+    "semi_diameter_mm": 6.75,
+    "rectangle_half_mm": null
    },
    {
     "surface": 22,
@@ -296,10 +338,12 @@
     "zemax_catalogue": "OHARA.AGF",
     "zemax_radius_mm": -9.495,
     "radius_mm": -9.495,
+    "x_radius_mm": null,
     "thickness_mm": 4.8,
     "material": "S-LAL7",
     "conic": 0.0,
-    "semi_diameter_mm": 6.7
+    "semi_diameter_mm": 6.7,
+    "rectangle_half_mm": null
    },
    {
     "surface": 23,
@@ -309,10 +353,12 @@
     "zemax_catalogue": "OHARA.AGF",
     "zemax_radius_mm": -196.603,
     "radius_mm": -196.603,
+    "x_radius_mm": null,
     "thickness_mm": 5.4,
     "material": "S-BSM10",
     "conic": 0.0,
-    "semi_diameter_mm": 9.0
+    "semi_diameter_mm": 9.0,
+    "rectangle_half_mm": null
    },
    {
     "surface": 24,
@@ -322,10 +368,12 @@
     "zemax_catalogue": "AMTIR.AGF",
     "zemax_radius_mm": -15.538,
     "radius_mm": -15.538,
+    "x_radius_mm": null,
     "thickness_mm": 0.20000000000001705,
     "material": "",
     "conic": 0.0,
-    "semi_diameter_mm": 9.75
+    "semi_diameter_mm": 9.75,
+    "rectangle_half_mm": null
    },
    {
     "surface": 25,
@@ -335,10 +383,12 @@
     "zemax_catalogue": "OHARA.AGF",
     "zemax_radius_mm": -42.627,
     "radius_mm": -42.627,
+    "x_radius_mm": null,
     "thickness_mm": 2.5,
     "material": "S-NBH5",
     "conic": 0.0,
-    "semi_diameter_mm": 9.95
+    "semi_diameter_mm": 9.95,
+    "rectangle_half_mm": null
    },
    {
     "surface": 26,
@@ -348,10 +398,12 @@
     "zemax_catalogue": "AMTIR.AGF",
     "zemax_radius_mm": -29.459000000000003,
     "radius_mm": -29.459000000000003,
+    "x_radius_mm": null,
     "thickness_mm": 0.0,
     "material": "",
     "conic": 0.0,
-    "semi_diameter_mm": 10.2
+    "semi_diameter_mm": 10.2,
+    "rectangle_half_mm": null
    },
    {
     "surface": 27,
@@ -361,10 +413,12 @@
     "zemax_catalogue": "AMTIR.AGF",
     "zemax_radius_mm": null,
     "radius_mm": null,
+    "x_radius_mm": null,
     "thickness_mm": 10.0,
     "material": "",
     "conic": 0.0,
-    "semi_diameter_mm": 10.0
+    "semi_diameter_mm": 10.0,
+    "rectangle_half_mm": null
    }
   ],
   "glasses_agree": true,

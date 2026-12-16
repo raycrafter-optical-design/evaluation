@@ -1,8 +1,8 @@
 {
  "versions": {
   "optiland": "0.6.3",
-  "raycrafter": "0.0.16.dev228+gbe073abb6",
-  "raycrafter_commit": "be073abb6b29fa63085e860c4218b4004a12545a",
+  "raycrafter": "0.0.16.dev254+gaaa2405c1",
+  "raycrafter_commit": "aaa2405c17e10527580e46de220103d09d251aa7",
   "zospy": "2.2.0",
   "opticstudio": "24.1.3"
  },
@@ -23,10 +23,12 @@
     "zemax_catalogue": "SCHOTT.AGF",
     "zemax_radius_mm": 101.38,
     "radius_mm": 101.38,
+    "x_radius_mm": null,
     "thickness_mm": 9.47,
     "material": "N-BK7",
     "conic": 0.0,
-    "semi_diameter_mm": 25.4
+    "semi_diameter_mm": 25.4,
+    "rectangle_half_mm": null
    },
    {
     "surface": 2,
@@ -36,10 +38,12 @@
     "zemax_catalogue": "AMTIR.AGF",
     "zemax_radius_mm": -101.38,
     "radius_mm": -101.38,
+    "x_radius_mm": null,
     "thickness_mm": 91.0101798811792,
     "material": "",
     "conic": 0.0,
-    "semi_diameter_mm": 25.4
+    "semi_diameter_mm": 25.4,
+    "rectangle_half_mm": null
    }
   ],
   "glasses_agree": true,

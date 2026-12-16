@@ -1,6 +1,6 @@
 {
 "optiland_version": "0.6.3",
-"raycrafter_pin": "be073abb6b29fa63085e860c4218b4004a12545a",
+"raycrafter_pin": "aaa2405c17e10527580e46de220103d09d251aa7",
 "rows": {
 "optiland|from_zemax/SMOD4.5|Field curvature, FieldCurvature as it comes": {
 "delta": 0.0018737419502721747,
@@ -3473,7 +3473,7 @@
 "route_b": 0.0001
 },
 "raycrafter|from_raycrafter/clipped_negative_lens|RMS spot radius": {
-"delta": 0.7117556324937935,
+"delta": 0.7115898402394016,
 "result": "match",
 "route_b": 1.0
 },
@@ -6773,8 +6773,8 @@
 "route_b": 0.5
 },
 "raycrafter|from_raycrafter/newtonian_200mm_f5_spider_0deg|Spider: share of the light through, on the axis": {
-"delta": 0.10136716153873088,
-"result": "partial",
+"delta": 0.0026192566565277895,
+"result": "match",
 "route_b": 0.1
 },
 "raycrafter|from_raycrafter/newtonian_200mm_f5_spider_0deg|Spider: single rays either side of a vane's edge": {
@@ -8093,8 +8093,8 @@
 "route_b": 0.5
 },
 "raycrafter|from_raycrafter/spider_bar_off_centre_ideal_f5|Spider: share of the light through, on the axis": {
-"delta": 0.4306401139129736,
-"result": "partial",
+"delta": 0.0005907273116003617,
+"result": "match",
 "route_b": 0.1
 },
 "raycrafter|from_raycrafter/spider_bar_off_centre_ideal_f5|Spider: single rays either side of a vane's edge": {
@@ -8138,7 +8138,7 @@
 "route_b": 0.0001
 },
 "raycrafter|from_raycrafter/stopped_down_beam_focus|RMS spot radius": {
-"delta": 0.22564182519405618,
+"delta": 0.22564182519394516,
 "result": "match",
 "route_b": 1.0
 },
