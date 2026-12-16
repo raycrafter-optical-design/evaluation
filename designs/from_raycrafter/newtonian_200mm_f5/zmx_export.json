@@ -2,10 +2,10 @@
  "raycrafter": "newtonian_200mm_f5.raycrafter",
  "raycrafter_sha256": "559d5eaa8589f541aa12d5953bbfaf74c23e3ce0b8929fc8323d3401c38f3244",
  "zmx": "newtonian_200mm_f5.zmx",
- "zmx_sha256": "bfada45b9fd3496f9f9ac49b95e007a9fe39c82b24bc98e39f00c452f305d785",
+ "zmx_sha256": "25a18a8c28205e335571210fcd54308f9624f49b530c3e2c05a4a857d3670636",
  "versions": {
   "optiland": "0.6.3",
-  "raycrafter": "0.0.16.dev192+g86b74d3de",
-  "raycrafter_commit": "86b74d3de0bf22254a4d5381e6cc9a674a0d8b71"
+  "raycrafter": "0.0.16.dev267+g6469e91e8",
+  "raycrafter_commit": "6469e91e8251d05bf52ffd962c99fa1cfefd8eff"
  }
 }

@@ -1,0 +1,11 @@
+{
+ "raycrafter": "spider_3vanes_10deg_after_fold_ideal_f5.raycrafter",
+ "raycrafter_sha256": "57aca73aa5b0d1c289d6a8f758342060c86a84a6289c4fcadf59c576afb0cab2",
+ "zmx": "spider_3vanes_10deg_after_fold_ideal_f5.zmx",
+ "zmx_sha256": "e413dabdadace614ce47b13cba97d6d23aa86facc43075eef3faca478033b8dd",
+ "versions": {
+  "optiland": "0.6.3",
+  "raycrafter": "0.0.16.dev262+g11901e848",
+  "raycrafter_commit": "11901e848b21f3be877cfbd977419b619f94e86d"
+ }
+}

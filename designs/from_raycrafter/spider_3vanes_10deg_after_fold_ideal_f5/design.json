@@ -1,0 +1,17 @@
+{
+ "name": "spider_3vanes_10deg_after_fold_ideal_f5",
+ "group": "obstructions",
+ "title": "Ideal F/5 lens behind a fold mirror and a spider of three vanes at 10 degrees",
+ "summary": "A collimated 20 mm beam at 550 nm, 0 and 0.5 degrees; a round fold mirror at z = 60 mm turning the light up; at z = 95 mm a disc 4 mm across centred at x = 1, y = -0.5 mm with three 1 mm vanes from its centre, the first at 10 degrees; an ideal lens f = 100 mm at z = 100 mm (F/5); image at the focus.",
+ "tests": "Spider vanes at an angle that no mirror flip maps onto itself, behind one fold mirror, written as Zemax's spider between coordinate breaks about z, with the decentre in the turned axes (raycrafter #418): Zemax must put each arm where RayCrafter does.",
+ "raycrafter_issues": [
+  418
+ ],
+ "raycrafter_project": "spider_3vanes_10deg_after_fold_ideal_f5.raycrafter",
+ "zmx": "spider_3vanes_10deg_after_fold_ideal_f5.zmx",
+ "wavelengths_um": [
+  0.55
+ ],
+ "lede": "Awaiting a Zemax run. Three spider vanes behind a fold mirror, turned by coordinate breaks about z: Zemax must put each arm where RayCrafter does. The expected numbers are in zemax_analyses.md.",
+ "findings": []
+}

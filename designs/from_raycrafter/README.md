@@ -97,8 +97,8 @@ a fold mirror (`OBDC`), which checks the axes Zemax takes the decentre in.
 
 Added 2026-12-16 (night batch), each built with the pinned RayCrafter's `Bench`:
 `newtonian_200mm_f5` (raycrafter #369, #377; group "Curved mirrors") is the Newtonian instrument, 200 mm
-F/5 at prime focus, its diagonal's offset off, its four spider vanes (at 45 degrees) not in the export (raycrafter #393, so
-its rays-stopped row is expected to fail). `scanner_relay_4f_ideal` (raycrafter #366) is the scanner relay
+F/5 at prime focus, its diagonal's offset off, its four spider vanes (at 45 degrees) written as a turned spider since raycrafter #418 (before, they were
+left out and its rays-stopped row failed; the old export and Zemax output are in `superseded/`). `scanner_relay_4f_ideal` (raycrafter #366) is the scanner relay
 instrument (f1 = 50, f2 = 100 mm, 25 scan positions) with a scan and tube lens: the light leaves collimated,
 so each configuration is compared on the back aperture and by its divergence. `cylinder_pcx` and
 `cylinder_crossed_pair` (raycrafter #365, group "Cylindrical lenses") are a plano-convex cylinder and a
@@ -139,6 +139,19 @@ the scanners at the OAPs' parent foci, in a U (two 90 degree OAPs of RFL 100 mm,
 positions of +/-10 degrees optical). Every chief ray must meet scanner 2's pivot, and the beam leave every
 configuration with 0.0074 waves RMS. It was exported with RayCrafter's branch `pse-367` (commit 7f7b2d3; 646a4f9 after a rebase writes it the same), not
 yet the pinned commit: the pin moves to the `dev` commit it is merged into, and the export is checked again.
+
+Added 2026-12-16 (raycrafter #416, #418; exported with the RayCrafter branch `zmx-gaps-416-418`,
+the pin is now the dev commit that merges them):
+`newtonian_200mm_f5_spider_45deg` and `spider_3vanes_10deg_after_fold_ideal_f5` (group "Obstructions")
+have vanes off Zemax's arm directions, which RayCrafter now writes as `SPID` between two coordinate
+breaks that turn it about z and back: the Newtonian's own 45 degrees, and three vanes at 10 degrees on
+a decentred disc behind a fold mirror (no flip of x or y, nor a turn of the wrong sign, maps those
+vanes onto themselves, so the probes check the arms' sense behind a mirror). Their probes are read at
+the body's surface, at the spider's place in unturned axes. `cylinder_pcx_rectangular_90deg` (group
+"Cylindrical lenses") is the plano-convex cylinder cut to 30 x 12 mm and turned by 90 degrees, under a
+20 mm beam the rectangle cuts in x (`SQAP 6 15`, which RayCrafter now reads back as the rectangle).
+`newtonian_200mm_f5`'s export changed with the pin (dev 6469e91): its 45-degree vanes are no longer left
+out, so its Zemax run is pending.
 
 ```
 <name>/
