@@ -1,0 +1,17 @@
+{
+ "name": "cylinder_anamorphic_focus",
+ "group": "cylinders",
+ "title": "Anamorphic pair of cylindrical lenses focusing together",
+ "summary": "Two plano-convex N-BK7 cylinders (4 mm thick, 25.4 x 25.4 mm), f = 100 mm at z = 20 mm with its power in y and f = 51.363 mm 50 mm behind it turned 90 degrees (power in x), so that both sections focus at z = 122.7257 mm; a collimated 8 mm beam at 587.56 nm, 0 and 1 degree; image at the common focus.",
+ "tests": "The wavefront, PSF and MTF of a cylinder design (raycrafter #400): one image with an elliptical pupil (f/12.5 in y, f/6.4 in x), RMS wavefront 0.18 waves and Strehl ratio 0.46 on axis, which Zemax's grids sample well.",
+ "raycrafter_issues": [
+  400
+ ],
+ "raycrafter_project": "cylinder_anamorphic_focus.raycrafter",
+ "zmx": "cylinder_anamorphic_focus.zmx",
+ "wavelengths_um": [
+  0.58756
+ ],
+ "lede": "Two crossed cylinders of different focal lengths that focus together: an anamorphic image, f/12.5 in y and f/6.4 in x. Not yet run in Zemax.",
+ "findings": []
+}
