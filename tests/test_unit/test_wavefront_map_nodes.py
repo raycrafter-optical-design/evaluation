@@ -15,8 +15,9 @@ DESIGNS = Path(__file__).parents[2] / "designs" / "from_zemax"
 
 
 def test_the_median_step_separates_the_aliased_maps_from_the_others():
-    # Every map of the repository: the two designs with maps of 300 waves (twinkle_collection)
-    # and 7 waves (relay_custom_spha) are coarse, all others are not.
+    # Every map of the repository: the designs with maps of 300 waves (twinkle_collection),
+    # 7 waves (relay_custom_spha) and 16 to 22 waves of coma at 1 deg (the two Thorlabs
+    # off-axis parabolas) are coarse, all others are not.
     coarse, fine = set(), set()
     for path in DESIGNS.glob("*/Zemax_reference_output/**/wavefront_map_grid.csv"):
         values = zemax.grid(path)
@@ -26,7 +27,12 @@ def test_the_median_step_separates_the_aliased_maps_from_the_others():
             path.relative_to(DESIGNS).parts[0]
         )
     assert {"twinkle_collection", "relay_custom_spha"} <= coarse | fine
-    assert coarse == {"twinkle_collection", "relay_custom_spha"}
+    assert coarse == {
+        "twinkle_collection",
+        "relay_custom_spha",
+        "thorlabs_oap_MPD129-G01",
+        "thorlabs_oap_MPD269-G01",
+    }
     assert "US005899585_Example01P" in fine
 
 

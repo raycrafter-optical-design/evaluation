@@ -702,6 +702,166 @@
 "result": "fail",
 "route_b": 0.001
 },
+"optiland|from_zemax/thorlabs_oap_MPD129-G01|Focal length, f-number, exit pupil": {
+"delta": 50.01687100731065,
+"result": "fail",
+"route_b": 0.0001
+},
+"optiland|from_zemax/thorlabs_oap_MPD129-G01|Largest ray radius on every surface": {
+"delta": 3.219646771412954e-14,
+"result": "match",
+"route_b": 1e-06
+},
+"optiland|from_zemax/thorlabs_oap_MPD129-G01|MTF, tangential and sagittal, every field": {
+"delta": 0.48975454522287704,
+"result": "fail",
+"route_b": 0.005
+},
+"optiland|from_zemax/thorlabs_oap_MPD129-G01|OPD of every ray": {
+"delta": 0.40545724972544406,
+"result": "fail",
+"route_b": 0.001
+},
+"optiland|from_zemax/thorlabs_oap_MPD129-G01|Position of every surface": {
+"delta": 1.5553014349171384e-15,
+"result": "match",
+"route_b": 1e-09
+},
+"optiland|from_zemax/thorlabs_oap_MPD129-G01|RMS spot against field, RmsSpotSizeVsField as it comes": {
+"delta": 5.191029834661354,
+"result": "partial",
+"route_b": 0.1
+},
+"optiland|from_zemax/thorlabs_oap_MPD129-G01|RMS spot against field, from Optiland's rays": {
+"delta": 0.0,
+"result": "match",
+"route_b": 0.1
+},
+"optiland|from_zemax/thorlabs_oap_MPD129-G01|RMS spot of the same rays": {
+"delta": 0.0,
+"result": "match",
+"route_b": 0.1
+},
+"optiland|from_zemax/thorlabs_oap_MPD129-G01|RMS wavefront against field, RmsWavefrontErrorVsField as it comes": {
+"delta": 1.2943910990064573,
+"result": "fail",
+"route_b": 0.001
+},
+"optiland|from_zemax/thorlabs_oap_MPD129-G01|RMS wavefront against field, from Optiland's OPD": {
+"delta": 0.09552633406380906,
+"result": "partial",
+"route_b": 0.001
+},
+"optiland|from_zemax/thorlabs_oap_MPD129-G01|Ray directions at the image": {
+"delta": 1.0477729794899915e-15,
+"result": "match",
+"route_b": 1e-09
+},
+"optiland|from_zemax/thorlabs_oap_MPD129-G01|Rays at the image, ray by ray": {
+"delta": 6.791815833221614e-14,
+"result": "match",
+"route_b": 1e-06
+},
+"optiland|from_zemax/thorlabs_oap_MPD129-G01|Seidel coefficients, sizes": {
+"delta": 4.715468853895566e-07,
+"result": "match",
+"route_b": 1e-06
+},
+"optiland|from_zemax/thorlabs_oap_MPD129-G01|Strehl ratio, FFTPSF as it comes": {
+"delta": 0.0006233906859319741,
+"result": "match",
+"route_b": 0.005
+},
+"optiland|from_zemax/thorlabs_oap_MPD129-G01|Strehl ratio, FFTPSF, glass absorption divided out": {
+"delta": 0.0006233906859319741,
+"result": "match",
+"route_b": 0.005
+},
+"optiland|from_zemax/thorlabs_oap_MPD129-G01|Zernike coefficients (37 standard)": {
+"delta": 0.14866900430606583,
+"result": "fail",
+"route_b": 0.001
+},
+"optiland|from_zemax/thorlabs_oap_MPD269-G01|Focal length, f-number, exit pupil": {
+"delta": 50.011247061892014,
+"result": "fail",
+"route_b": 0.0001
+},
+"optiland|from_zemax/thorlabs_oap_MPD269-G01|Largest ray radius on every surface": {
+"delta": 1.4210854715202004e-14,
+"result": "match",
+"route_b": 1e-06
+},
+"optiland|from_zemax/thorlabs_oap_MPD269-G01|MTF, tangential and sagittal, every field": {
+"delta": 0.38045327225723413,
+"result": "fail",
+"route_b": 0.005
+},
+"optiland|from_zemax/thorlabs_oap_MPD269-G01|OPD of every ray": {
+"delta": 0.4845072095091254,
+"result": "fail",
+"route_b": 0.001
+},
+"optiland|from_zemax/thorlabs_oap_MPD269-G01|Position of every surface": {
+"delta": 1.4210854715202004e-14,
+"result": "match",
+"route_b": 1e-09
+},
+"optiland|from_zemax/thorlabs_oap_MPD269-G01|RMS spot against field, RmsSpotSizeVsField as it comes": {
+"delta": 4.932711710820925,
+"result": "partial",
+"route_b": 0.1
+},
+"optiland|from_zemax/thorlabs_oap_MPD269-G01|RMS spot against field, from Optiland's rays": {
+"delta": 0.0,
+"result": "match",
+"route_b": 0.1
+},
+"optiland|from_zemax/thorlabs_oap_MPD269-G01|RMS spot of the same rays": {
+"delta": 0.0,
+"result": "match",
+"route_b": 0.1
+},
+"optiland|from_zemax/thorlabs_oap_MPD269-G01|RMS wavefront against field, RmsWavefrontErrorVsField as it comes": {
+"delta": 1.736743486068626,
+"result": "fail",
+"route_b": 0.001
+},
+"optiland|from_zemax/thorlabs_oap_MPD269-G01|RMS wavefront against field, from Optiland's OPD": {
+"delta": 0.06097878341605423,
+"result": "partial",
+"route_b": 0.001
+},
+"optiland|from_zemax/thorlabs_oap_MPD269-G01|Ray directions at the image": {
+"delta": 1.0547118733938987e-15,
+"result": "match",
+"route_b": 1e-09
+},
+"optiland|from_zemax/thorlabs_oap_MPD269-G01|Rays at the image, ray by ray": {
+"delta": 1.1292944123686952e-13,
+"result": "match",
+"route_b": 1e-06
+},
+"optiland|from_zemax/thorlabs_oap_MPD269-G01|Seidel coefficients, sizes": {
+"delta": 4.905821239836912e-07,
+"result": "match",
+"route_b": 1e-06
+},
+"optiland|from_zemax/thorlabs_oap_MPD269-G01|Strehl ratio, FFTPSF as it comes": {
+"delta": 0.0007290000465110157,
+"result": "match",
+"route_b": 0.005
+},
+"optiland|from_zemax/thorlabs_oap_MPD269-G01|Strehl ratio, FFTPSF, glass absorption divided out": {
+"delta": 0.0007290000465110157,
+"result": "match",
+"route_b": 0.005
+},
+"optiland|from_zemax/thorlabs_oap_MPD269-G01|Zernike coefficients (37 standard)": {
+"delta": 0.1967931089404356,
+"result": "fail",
+"route_b": 0.001
+},
 "optiland|from_zemax/twinkle_collection|Focal length, f-number, exit pupil": {
 "delta": 0.5804884160245161,
 "result": "partial",

@@ -1,22 +1,22 @@
 {
- "name": "thorlabs_oap_MPD129-G01",
- "title": "Thorlabs MPD129-G01: 25.4 mm 90 degree off-axis parabolic mirror, RFL 50.8 mm",
- "summary": "A 90 degree off-axis parabolic mirror (parent focal length 25.4 mm) as Thorlabs' own Zemax file builds it: a decentred paraboloid, an offset aperture and a fold, under a collimated 22.86 mm beam at 0 and 1 degrees.",
- "zmx": "MPD129-G01-Zemax-ZMX.zmx",
- "wavelengths_um": [
-  0.55
- ],
- "raycrafter": "refuses the file as authored (its curved mirror is decentred, SCBD): a Fail row on the page",
- "zemax_version": "OpticStudio (not yet run)",
- "optiland_version": "0.6.3",
- "source": "Thorlabs MPD129-G01 product page, Zemax file as downloaded (committed with Rob's agreement, 2026-12-15); see log.md",
- "analysis": "generic",
- "lede": "Awaiting a Zemax run (evaluation #196). RayCrafter refuses the file as authored: its curved mirror is decentred (SCBD), and RayCrafter's curved mirrors are on the axis. Whether Optiland handles an off-axis parabolic mirror as Zemax does is what lens_vault needs before it can offer these mirrors.",
- "viewer": false,
- "not_working": [],
- "row_notes": {
-  "raycrafter": {
-   "Import of the file as authored": "RayCrafter has no off-axis parabola yet (raycrafter #376)"
+  "name": "thorlabs_oap_MPD129-G01",
+  "title": "Thorlabs MPD129-G01: 25.4 mm 90 degree off-axis parabolic mirror, RFL 50.8 mm",
+  "summary": "A 90 degree off-axis parabolic mirror (parent focal length 25.4 mm) as Thorlabs' own Zemax file builds it: a decentred paraboloid, an offset aperture and a fold, under a collimated 22.86 mm beam at 0 and 1 degrees.",
+  "zmx": "MPD129-G01-Zemax-ZMX.zmx",
+  "wavelengths_um": [
+    0.55
+  ],
+  "raycrafter": "refuses the file as authored (its curved mirror is decentred, SCBD): a Fail row on the page",
+  "zemax_version": "OpticStudio (not yet run)",
+  "optiland_version": "0.6.3",
+  "source": "Thorlabs MPD129-G01 product page, Zemax file as downloaded (committed with Rob's agreement, 2026-12-15); see log.md",
+  "analysis": "generic",
+  "lede": "Optiland traces this off-axis parabolic mirror as Zemax does: every ray lands at the same point to 1e-13 mm, on axis and at 1 degree (RMS spot 144.8 um in both). Its first-order numbers differ (focal length of opposite sign to Zemax's 25.4 mm). RayCrafter refuses the file (raycrafter #376).<!--more-->Optiland is given the file's surface decentre (SCBD) expanded. Its focal length and exit pupil differ from Zemax's, as its own warning about a decentred surface says; Zemax reports the parent focal length. RayCrafter's curved mirrors are on the axis, so it refuses the decentred mirror.",
+  "viewer": false,
+  "not_working": [],
+  "row_notes": {
+    "raycrafter": {
+      "Import of the file as authored": "RayCrafter has no off-axis parabola yet (raycrafter #376)"
+    }
   }
- }
 }
