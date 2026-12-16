@@ -1,8 +1,8 @@
 {
  "versions": {
   "optiland": "0.6.3",
-  "raycrafter": "0.0.16.dev267+g6469e91e8",
-  "raycrafter_commit": "6469e91e8251d05bf52ffd962c99fa1cfefd8eff"
+  "raycrafter": "0.0.16.dev277+ga39839bb6",
+  "raycrafter_commit": "a39839bb6fa1d2aa7ace172d4d6e2f445a91848b"
  },
  "raycrafter_branch": "dev (not the release on PyPI)",
  "import_notes": [
@@ -14,7 +14,7 @@
   "Surface 36 (\"Target is 2*2.5mm\") has a 20 mm round aperture in air; it was imported as an aperture 20 mm across, and none of the file's rays reach its edge.",
   "The fold mirror at surface 4 has no aperture, only a semi-diameter of 3.1042 mm, at which Zemax does not block rays. It is round, 6.2084 mm across, which the file's rays fit in.",
   "The file's stop is on this fold mirror (surface 21). Its beam is set by an entrance pupil diameter, with every field on axis at infinity and ray aiming off, so the stop's place changes no ray; the stop is now on the first surface after the object.",
-  "Surfaces 34 and 35 (\"dichroic\"): a flat plate 1.1 mm thick, tilted 45 degrees about x and decentred -0.37 mm by SCBD and tilted back. It was imported untilted: the light on it is collimated (marginal rays within 0.031 degrees of the chief ray), so a flat plate adds no aberration (a tilted one would add at most 1.1e-05 waves of astigmatism, at most 49 degrees incidence); it also shifts each beam sideways by 0.365 mm, which RayCrafter does not model; the file's own axis leaves its beams 0.78 mm off the axis behind the plate, which is not modelled either."
+  "Surfaces 34 and 35 (\"dichroic\"): a flat plate 1.1 mm thick, tilted 45 degrees about x by SCBD and back, is tilted on the bench too. It turns about its centre, shifting each beam sideways by 0.365 mm, and the elements behind it stay centred on the axis, as in hardware; the file carries its axis through the plate's back face, so there its beams are 0.78 mm off the file's axis behind the plate; the plate's decentre of -0.37 mm is left out."
  ],
  "figs": {},
  "as_authored_import_refused": "",
@@ -39,12 +39,12 @@
     },
     "rms_spot_mm": {
      "zemax": 0.000124406715,
-     "raycrafter": 0.00012200578175026776
+     "raycrafter": 0.00012193755762260524
     },
     "rms_wavefront_waves": {
      "zemax": 0.012258240951589002,
-     "raycrafter": 0.012814209673824324,
-     "raycrafter_reported": 0.012871858712437817
+     "raycrafter": 0.011728329668914348,
+     "raycrafter_reported": 0.011822639851742854
     },
     "zemax_from_listings": true
    },
@@ -53,7 +53,7 @@
     "zemax_blocks_chief_ray": false,
     "chief_distance_from_axis_mm": {
      "zemax": 0.41443942677881107,
-     "raycrafter": 0.41517435349503484
+     "raycrafter": 0.41557061623458924
     },
     "chief_position_mm": {
      "zemax": [
@@ -61,17 +61,17 @@
       0.4118551001904714
      ],
      "raycrafter": [
-      0.04620844310855493,
-      0.4125948661647447
+      0.046210549819081126,
+      0.41299336818284926
      ]
     },
     "rms_spot_mm": {
      "zemax": NaN,
-     "raycrafter": 0.00011448459688458078
+     "raycrafter": 0.00011440019506682214
     },
     "rms_wavefront_waves": {
      "zemax": NaN,
-     "raycrafter": 0.013215058052295352
+     "raycrafter": 0.01213763026904306
     },
     "zemax_from_listings": true
    },
@@ -80,7 +80,7 @@
     "zemax_blocks_chief_ray": false,
     "chief_distance_from_axis_mm": {
      "zemax": 0.36901129882279926,
-     "raycrafter": 0.3697514135721992
+     "raycrafter": 0.37014398163233253
     },
     "chief_position_mm": {
      "zemax": [
@@ -88,18 +88,18 @@
       0.36719508700834125
      ],
      "raycrafter": [
-      0.036564814766160136,
-      0.36793901962112674
+      0.03656647010975972,
+      0.368333354995646
      ]
     },
     "rms_spot_mm": {
      "zemax": 8.39674455e-05,
-     "raycrafter": 8.46279758730471e-05
+     "raycrafter": 8.455184061940321e-05
     },
     "rms_wavefront_waves": {
      "zemax": 0.007459413159882414,
-     "raycrafter": 0.009440584127738804,
-     "raycrafter_reported": 0.009438578575883726
+     "raycrafter": 0.008747209556965178,
+     "raycrafter_reported": 0.008743397520998853
     },
     "zemax_from_listings": true
    },
@@ -108,7 +108,7 @@
     "zemax_blocks_chief_ray": false,
     "chief_distance_from_axis_mm": {
      "zemax": 0.32333328878264916,
-     "raycrafter": 0.3240784456046462
+     "raycrafter": 0.3244672856541377
     },
     "chief_position_mm": {
      "zemax": [
@@ -116,17 +116,17 @@
       0.32211577622165705
      ],
      "raycrafter": [
-      0.02803161942699972,
-      0.322863852448402
+      0.02803287970884183,
+      0.32325404423609827
      ]
     },
     "rms_spot_mm": {
      "zemax": NaN,
-     "raycrafter": 5.6965142920023466e-05
+     "raycrafter": 5.691433788379643e-05
     },
     "rms_wavefront_waves": {
      "zemax": NaN,
-     "raycrafter": 0.0065994660615700815
+     "raycrafter": 0.006210984293483332
     },
     "zemax_from_listings": true
    },
@@ -135,7 +135,7 @@
     "zemax_blocks_chief_ray": false,
     "chief_distance_from_axis_mm": {
      "zemax": 0.2774364636806315,
-     "raycrafter": 0.27818651450789195
+     "raycrafter": 0.2785715966356847
     },
     "chief_position_mm": {
      "zemax": [
@@ -143,18 +143,18 @@
       0.27666921426587304
      ],
      "raycrafter": [
-      0.020617936134875642,
-      0.2774214079042707
+      0.020618856822495202,
+      0.27780748225252694
      ]
     },
     "rms_spot_mm": {
      "zemax": 3.5988141699999995e-05,
-     "raycrafter": 3.613214835943694e-05
+     "raycrafter": 3.612798236260668e-05
     },
     "rms_wavefront_waves": {
      "zemax": 0.003243092745677426,
-     "raycrafter": 0.0043693479057615205,
-     "raycrafter_reported": 0.004401212647764748
+     "raycrafter": 0.004172873245377183,
+     "raycrafter_reported": 0.0042027315384952505
     },
     "zemax_from_listings": true
    },
@@ -163,7 +163,7 @@
     "zemax_blocks_chief_ray": false,
     "chief_distance_from_axis_mm": {
      "zemax": 0.23135233760847296,
-     "raycrafter": 0.2321071323182596
+     "raycrafter": 0.23248842998811778
     },
     "chief_position_mm": {
      "zemax": [
@@ -171,17 +171,17 @@
       0.2309079688325262
      ],
      "raycrafter": [
-      0.014331637194192698,
-      0.23166425069125385
+      0.01433227291057454,
+      0.23204623683989523
      ]
     },
     "rms_spot_mm": {
      "zemax": NaN,
-     "raycrafter": 2.3687142756591245e-05
+     "raycrafter": 2.3784052297496755e-05
     },
     "rms_wavefront_waves": {
      "zemax": NaN,
-     "raycrafter": 0.0029041750384765966
+     "raycrafter": 0.0028066522515963884
     },
     "zemax_from_listings": true
    },
@@ -190,7 +190,7 @@
     "zemax_blocks_chief_ray": false,
     "chief_distance_from_axis_mm": {
      "zemax": 0.18511252020627098,
-     "raycrafter": 0.1858719063392032
+     "raycrafter": 0.1862493962879894
     },
     "chief_position_mm": {
      "zemax": [
@@ -198,18 +198,18 @@
       0.18488476715604166
      ],
      "raycrafter": [
-      0.009179356407329198,
-      0.18564510492366004
+      0.009179760921303695,
+      0.18602303515174734
      ]
     },
     "rms_spot_mm": {
      "zemax": 2.4356013199999997e-05,
-     "raycrafter": 2.4253810172103663e-05
+     "raycrafter": 2.4433490851595553e-05
     },
     "rms_wavefront_waves": {
      "zemax": 0.002917505117814195,
-     "raycrafter": 0.002553051711871227,
-     "raycrafter_reported": 0.0025044826777972803
+     "raycrafter": 0.0025195812306037504,
+     "raycrafter_reported": 0.002451116766965793
     },
     "zemax_from_listings": true
    },
@@ -218,7 +218,7 @@
     "zemax_blocks_chief_ray": false,
     "chief_distance_from_axis_mm": {
      "zemax": 0.09229167593064397,
-     "raycrafter": 0.09305977842625497
+     "raycrafter": 0.09342959553675749
     },
     "chief_position_mm": {
      "zemax": [
@@ -226,18 +226,18 @@
       0.09226307965517107
      ],
      "raycrafter": [
-      0.002297198170899264,
-      0.09303142072067527
+      0.002297298122502657,
+      0.09340134765354535
      ]
     },
     "rms_spot_mm": {
      "zemax": 3.94054096e-05,
-     "raycrafter": 3.9351222199917676e-05
+     "raycrafter": 3.9533210690137146e-05
     },
     "rms_wavefront_waves": {
      "zemax": 0.003972492174490547,
-     "raycrafter": 0.0038039275157230887,
-     "raycrafter_reported": 0.0037803672717032434
+     "raycrafter": 0.0038380476270547807,
+     "raycrafter_reported": 0.0037925533658689343
     },
     "zemax_from_listings": true
    },
@@ -246,7 +246,7 @@
     "zemax_blocks_chief_ray": false,
     "chief_distance_from_axis_mm": {
      "zemax": 0.04577311390064696,
-     "raycrafter": 0.04654533662426438
+     "raycrafter": 0.04691129441642972
     },
     "chief_position_mm": {
      "zemax": [
@@ -254,17 +254,17 @@
       0.0457695088336036
      ],
      "raycrafter": [
-      0.0005744464757954015,
-      0.046541791679226674
+      0.0005744713162358509,
+      0.046907776823590486
      ]
     },
     "rms_spot_mm": {
      "zemax": NaN,
-     "raycrafter": 4.4249169995003286e-05
+     "raycrafter": 4.442620247402276e-05
     },
     "rms_wavefront_waves": {
      "zemax": NaN,
-     "raycrafter": 0.004311515385520045
+     "raycrafter": 0.004363921664783548
     },
     "zemax_from_listings": true
    },
@@ -273,7 +273,7 @@
     "zemax_blocks_chief_ray": false,
     "chief_distance_from_axis_mm": {
      "zemax": 0.0007761812031180889,
-     "raycrafter": 0.0
+     "raycrafter": 0.00036208679768562346
     },
     "chief_position_mm": {
      "zemax": [
@@ -282,17 +282,17 @@
      ],
      "raycrafter": [
       0.0,
-      0.0
+      0.00036208679768562346
      ]
     },
     "rms_spot_mm": {
      "zemax": 4.5955336300000004e-05,
-     "raycrafter": 4.5932503008453995e-05
+     "raycrafter": 4.6106764635344816e-05
     },
     "rms_wavefront_waves": {
      "zemax": 0.004469375838100901,
-     "raycrafter": 0.004492074597352831,
-     "raycrafter_reported": 0.004500651552428687
+     "raycrafter": 0.004583520220326899,
+     "raycrafter_reported": 0.004588733707923546
     },
     "zemax_from_listings": true
    },
@@ -301,7 +301,7 @@
     "zemax_blocks_chief_ray": false,
     "chief_distance_from_axis_mm": {
      "zemax": 0.047325312099824546,
-     "raycrafter": 0.04654533662426427
+     "raycrafter": 0.04618713001978443
     },
     "chief_position_mm": {
      "zemax": [
@@ -309,17 +309,17 @@
       -0.0473218252859346
      ],
      "raycrafter": [
-      0.0005744464757957779,
-      -0.04654179167922656
+      0.0005744710211810717,
+      -0.046183557274318915
      ]
     },
     "rms_spot_mm": {
      "zemax": NaN,
-     "raycrafter": 4.4249169994976865e-05
+     "raycrafter": 4.4422727658493826e-05
     },
     "rms_wavefront_waves": {
      "zemax": NaN,
-     "raycrafter": 0.004311515384129697
+     "raycrafter": 0.0044233303961101885
     },
     "zemax_from_listings": true
    },
@@ -328,7 +328,7 @@
     "zemax_blocks_chief_ray": false,
     "chief_distance_from_axis_mm": {
      "zemax": 0.09384338158672588,
-     "raycrafter": 0.09305977842625521
+     "raycrafter": 0.09270545889059631
     },
     "chief_position_mm": {
      "zemax": [
@@ -336,18 +336,18 @@
       -0.0938152583530135
      ],
      "raycrafter": [
-      0.002297198170899635,
-      -0.0930314207206755
+      0.0022972957629049627,
+      -0.09267699034978305
      ]
     },
     "rms_spot_mm": {
      "zemax": 3.9398234400000004e-05,
-     "raycrafter": 3.9351222199899766e-05
+     "raycrafter": 3.9526009287494006e-05
     },
     "rms_wavefront_waves": {
      "zemax": 0.004172282640732489,
-     "raycrafter": 0.003803927512291523,
-     "raycrafter_reported": 0.0037803672832795363
+     "raycrafter": 0.003910402417781132,
+     "raycrafter_reported": 0.0039028331915138743
     },
     "zemax_from_listings": true
    },
@@ -356,7 +356,7 @@
     "zemax_blocks_chief_ray": false,
     "chief_distance_from_axis_mm": {
      "zemax": 0.14029940797169546,
-     "raycrafter": 0.13951234615188357
+     "raycrafter": 0.13916191840603245
     },
     "chief_position_mm": {
      "zemax": [
@@ -364,17 +364,17 @@
       -0.14020424040180512
      ],
      "raycrafter": [
-      0.005166487717707571,
-      -0.13941664941270737
+      0.005166705975314573,
+      -0.13906597241529606
      ]
     },
     "rms_spot_mm": {
      "zemax": NaN,
-     "raycrafter": 3.1902657837972166e-05
+     "raycrafter": 3.2079100214488694e-05
     },
     "rms_wavefront_waves": {
      "zemax": NaN,
-     "raycrafter": 0.0030463971194814327
+     "raycrafter": 0.003174474072750657
     },
     "zemax_from_listings": true
    },
@@ -383,7 +383,7 @@
     "zemax_blocks_chief_ray": false,
     "chief_distance_from_axis_mm": {
      "zemax": 0.18666225538028114,
-     "raycrafter": 0.1858719063392032
+     "raycrafter": 0.18552537310861514
     },
     "chief_position_mm": {
      "zemax": [
@@ -391,18 +391,18 @@
       -0.18643639644380697
      ],
      "raycrafter": [
-      0.009179356407329184,
-      -0.18564510492366004
+      0.009179742071533728,
+      -0.18529812843790672
      ]
     },
     "rms_spot_mm": {
      "zemax": 2.4340330899999998e-05,
-     "raycrafter": 2.4253810172017987e-05
+     "raycrafter": 2.4417753311463376e-05
     },
     "rms_wavefront_waves": {
      "zemax": 0.0032308992628594397,
-     "raycrafter": 0.002553051712752838,
-     "raycrafter_reported": 0.002504482689086744
+     "raycrafter": 0.0026730785386061026,
+     "raycrafter_reported": 0.0026413857806408246
     },
     "zemax_from_listings": true
    },
@@ -411,7 +411,7 @@
     "zemax_blocks_chief_ray": false,
     "chief_distance_from_axis_mm": {
      "zemax": 0.23290059459231496,
-     "raycrafter": 0.23210713231826
+     "raycrafter": 0.23176449449593942
     },
     "chief_position_mm": {
      "zemax": [
@@ -419,17 +419,17 @@
       -0.23245918774935057
      ],
      "raycrafter": [
-      0.01433163719419192,
-      -0.2316642506912543
+      0.014332236134227155,
+      -0.23132091975511226
      ]
     },
     "rms_spot_mm": {
      "zemax": NaN,
-     "raycrafter": 2.3687142756501636e-05
+     "raycrafter": 2.377069910754535e-05
     },
     "rms_wavefront_waves": {
      "zemax": NaN,
-     "raycrafter": 0.0029041750422204326
+     "raycrafter": 0.003022711757676323
     },
     "zemax_from_listings": true
    },
@@ -438,7 +438,7 @@
     "zemax_blocks_chief_ray": false,
     "chief_distance_from_axis_mm": {
      "zemax": 0.278982913597651,
-     "raycrafter": 0.27818651450789195
+     "raycrafter": 0.27784777132457195
     },
     "chief_position_mm": {
      "zemax": [
@@ -446,18 +446,18 @@
       -0.27821993357683616
      ],
      "raycrafter": [
-      0.020617936134876003,
-      -0.2774214079042707
+      0.0206187933566212,
+      -0.2770816655618855
      ]
     },
     "rms_spot_mm": {
      "zemax": 3.59837906e-05,
-     "raycrafter": 3.6132148359494766e-05
+     "raycrafter": 3.6123625872163645e-05
     },
     "rms_wavefront_waves": {
      "zemax": 0.0037246247751379353,
-     "raycrafter": 0.004369347908064542,
-     "raycrafter_reported": 0.004401212636236382
+     "raycrafter": 0.004423684996247197,
+     "raycrafter_reported": 0.004456771007434367
     },
     "zemax_from_listings": true
    },
@@ -466,7 +466,7 @@
     "zemax_blocks_chief_ray": false,
     "chief_distance_from_axis_mm": {
      "zemax": 0.3248776025072594,
-     "raycrafter": 0.3240784456046471
+     "raycrafter": 0.32374359481328274
     },
     "chief_position_mm": {
      "zemax": [
@@ -474,17 +474,17 @@
       -0.32366590785612637
      ],
      "raycrafter": [
-      0.028031619426999943,
-      -0.3228638524484029
+      0.028032779084161352,
+      -0.32252763986896626
      ]
     },
     "rms_spot_mm": {
      "zemax": NaN,
-     "raycrafter": 5.696514292010559e-05
+     "raycrafter": 5.691604707867282e-05
     },
     "rms_wavefront_waves": {
      "zemax": NaN,
-     "raycrafter": 0.006599466086929453
+     "raycrafter": 0.006538194169397604
     },
     "zemax_from_listings": true
    },
@@ -493,7 +493,7 @@
     "zemax_blocks_chief_ray": false,
     "chief_distance_from_axis_mm": {
      "zemax": 0.3705531469140652,
-     "raycrafter": 0.36975141357219926
+     "raycrafter": 0.36942045165652077
     },
     "chief_position_mm": {
      "zemax": [
@@ -501,18 +501,18 @@
       -0.36874454425417674
      ],
      "raycrafter": [
-      0.03656481476616086,
-      -0.36793901962112674
+      0.03656632017524253,
+      -0.36760627623987796
      ]
     },
     "rms_spot_mm": {
      "zemax": 8.397348659999999e-05,
-     "raycrafter": 8.462800205991432e-05
+     "raycrafter": 8.455799106207675e-05
     },
     "rms_wavefront_waves": {
      "zemax": 0.007542358742849386,
-     "raycrafter": 0.009440445705933503,
-     "raycrafter_reported": 0.009438437111572258
+     "raycrafter": 0.009152764315660658,
+     "raycrafter_reported": 0.009151566110406328
     },
     "zemax_from_listings": true
    },
@@ -521,7 +521,7 @@
     "zemax_blocks_chief_ray": false,
     "chief_distance_from_axis_mm": {
      "zemax": 0.4159784793933506,
-     "raycrafter": 0.41517435349503484
+     "raycrafter": 0.41484727591630793
     },
     "chief_position_mm": {
      "zemax": [
@@ -529,17 +529,17 @@
       -0.4134037978693459
      ],
      "raycrafter": [
-      0.046208443108554875,
-      -0.4125948661647447
+      0.046210336769392624,
+      -0.4122655298601141
      ]
     },
     "rms_spot_mm": {
      "zemax": NaN,
-     "raycrafter": 0.00011446834488938374
+     "raycrafter": 0.0001143925809014127
     },
     "rms_wavefront_waves": {
      "zemax": NaN,
-     "raycrafter": 0.013215777521105528
+     "raycrafter": 0.012515025334817229
     },
     "zemax_from_listings": true
    },
@@ -562,12 +562,12 @@
     },
     "rms_spot_mm": {
      "zemax": 0.000124414542,
-     "raycrafter": 0.00012200578175020493
+     "raycrafter": 0.00012194528014159475
     },
     "rms_wavefront_waves": {
      "zemax": 0.014240045751090287,
-     "raycrafter": 0.01281377797047134,
-     "raycrafter_reported": 0.012871423381335238
+     "raycrafter": 0.011781928578409422,
+     "raycrafter_reported": 0.011798343029319517
     },
     "zemax_from_listings": true
    }
@@ -581,7 +581,7 @@
    "Surface 36 (\"Target is 2*2.5mm\") has a 20 mm round aperture in air; it was imported as an aperture 20 mm across, and none of the file's rays reach its edge.",
    "The fold mirror at surface 4 has no aperture, only a semi-diameter of 3.1042 mm, at which Zemax does not block rays. It is round, 6.2084 mm across, which the file's rays fit in.",
    "The file's stop is on this fold mirror (surface 21). Its beam is set by an entrance pupil diameter, with every field on axis at infinity and ray aiming off, so the stop's place changes no ray; the stop is now on the first surface after the object.",
-   "Surfaces 34 and 35 (\"dichroic\"): a flat plate 1.1 mm thick, tilted 45 degrees about x and decentred -0.37 mm by SCBD and tilted back. It was imported untilted: the light on it is collimated (marginal rays within 0.031 degrees of the chief ray), so a flat plate adds no aberration (a tilted one would add at most 1.1e-05 waves of astigmatism, at most 49 degrees incidence); it also shifts each beam sideways by 0.365 mm, which RayCrafter does not model; the file's own axis leaves its beams 0.78 mm off the axis behind the plate, which is not modelled either."
+   "Surfaces 34 and 35 (\"dichroic\"): a flat plate 1.1 mm thick, tilted 45 degrees about x by SCBD and back, is tilted on the bench too. It turns about its centre, shifting each beam sideways by 0.365 mm, and the elements behind it stay centred on the axis, as in hardware; the file carries its axis through the plate's back face, so there its beams are 0.78 mm off the file's axis behind the plate; the plate's decentre of -0.37 mm is left out."
   ]
  }
 }

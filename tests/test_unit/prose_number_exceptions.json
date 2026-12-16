@@ -29,7 +29,10 @@
  },
  "twinkle_excitation": {
   "22.2": "OpticStudio's version of the authors' older check, a name",
-  "45.7": "the chief ray's movement in um per degree of galvo angle, a fit in the template made for the explanation"
+  "45.7": "the chief ray's movement in um per degree of galvo angle, a fit in the template made for the explanation",
+  "1.148": "mm offset of Zemax's objective from RayCrafter's behind the tilted dichroic: 0.7778 + 0.37 mm, arithmetic from the file's surfaces",
+  "0.7778": "mm: the dichroic's thickness 1.1 mm x sin 45 degrees, the file's axis shift through its back vertex",
+  "0.365": "mm: the tilted plate's own sideways shift of a beam, in the import notes"
  },
  "twinkle_tube_lens": {
   "22.2": "OpticStudio's version of the authors' older check, a name"

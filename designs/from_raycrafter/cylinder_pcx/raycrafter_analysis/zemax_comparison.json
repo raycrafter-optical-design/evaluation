@@ -1,8 +1,8 @@
 {
  "versions": {
   "optiland": "0.6.3",
-  "raycrafter": "0.0.16.dev267+g6469e91e8",
-  "raycrafter_commit": "6469e91e8251d05bf52ffd962c99fa1cfefd8eff",
+  "raycrafter": "0.0.16.dev277+ga39839bb6",
+  "raycrafter_commit": "a39839bb6fa1d2aa7ace172d4d6e2f445a91848b",
   "zospy": "2.2.0",
   "opticstudio": "24.1.3"
  },
@@ -285,7 +285,7 @@
     "zemax": 0.005,
     "pixel_um": 2.5,
     "exit_pupil_position_mm": -83.33334845184527,
-    "declined": "Not yet for cylindrical lenses"
+    "declined": "The aberrations are too large for a diffraction calculation: far below the diffraction limit. The spot diagram is the better guide"
    },
    "pupil_mapping_residual": 0.005669149658152133,
    "pupil_density_spread": Infinity,
@@ -500,7 +500,7 @@
     "zemax": 0.004,
     "pixel_um": 2.5,
     "exit_pupil_position_mm": -83.33334845184527,
-    "declined": "Not yet for cylindrical lenses"
+    "declined": "The aberrations are too large for a diffraction calculation: far below the diffraction limit. The spot diagram is the better guide"
    },
    "pupil_mapping_residual": 0.010537901207660261,
    "pupil_density_spread": Infinity,
@@ -561,29 +561,28 @@
     64.04151237541895
    ],
    "raycrafter": [
-    null,
-    null,
-    null,
-    null,
-    null,
-    null,
-    null,
-    null,
-    null,
-    null,
-    null,
-    null,
-    null,
-    null,
-    null,
-    null,
-    null,
-    null,
-    null,
-    null,
-    null
-   ],
-   "declined": "Not yet for cylindrical lenses"
+    64.01458574897897,
+    64.01465314129881,
+    64.01485533895885,
+    64.01519235812542,
+    64.01566423091947,
+    64.01627100572557,
+    64.01701274043475,
+    64.01788950787946,
+    64.01890139764778,
+    64.02004850778694,
+    64.02133095149851,
+    64.02274885677026,
+    64.02430236291835,
+    64.02599162504173,
+    64.0278168082469,
+    64.02977809395273,
+    64.03187567611495,
+    64.03410976219638,
+    64.03648057313903,
+    64.03898834366964,
+    64.04163332212538
+   ]
   },
   "rms_spot_mm": {
    "zemax": [
@@ -646,6 +645,10 @@
   "ray_differences": "figs/ray_differences.png",
   "rms_vs_field": "figs/rms_vs_field.png",
   "wavefront_vs_field": "figs/wavefront_vs_field.png",
-  "distortion": "figs/distortion.png"
+  "distortion": "figs/distortion.png",
+  "mtf_field_1": "figs/mtf_field_1.png",
+  "colour_mtf_field_1": "figs/colour_mtf_field_1.png",
+  "mtf_field_2": "figs/mtf_field_2.png",
+  "colour_mtf_field_2": "figs/colour_mtf_field_2.png"
  }
 }

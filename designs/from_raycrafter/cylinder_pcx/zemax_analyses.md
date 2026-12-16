@@ -15,11 +15,13 @@ with RayCrafter's `Bench`.
 ## What is tested ([raycrafter #365](https://github.com/raycrafter-optical-design/raycrafter/issues/365))
 
 The curved face is exported as a `TOROIDAL` surface (curvature in y, radius of rotation 0: no
-power in x) with a rectangular aperture. Zemax's standard set is run. RayCrafter gives no MTF,
-wavefront, PSF or Strehl, field curvature, distortion or Seidel sums for a cylindrical lens yet
-("Not yet for cylindrical lenses"): those rows are "not compared", with its reason, and do not
-count as fails. What is compared: the focal length, the chief ray, the rays one by one (x and y),
-the RMS spot (a line, 10 mm long) and its curve against focus.
+power in x) with a rectangular aperture. Zemax's standard set is run, except the two skipped
+below. RayCrafter gives no field curvature, distortion or Seidel sums for a cylindrical lens yet
+([raycrafter #401](https://github.com/raycrafter-optical-design/raycrafter/issues/401)): those rows
+are "not compared", with its reason, and do not count as fails. Its PSF and Strehl are declined at
+a line focus (too aberrated). What is compared: the focal length, the chief ray, the rays one by one
+(x and y), the RMS spot (a line, 10 mm long) and its curve against focus, and the RMS wavefront
+against field (raycrafter #400: 64.0146 waves on axis, matching Zemax's to 1.2e-4 waves over the field).
 
 ## Expected
 
@@ -33,5 +35,6 @@ the rays at the image within 1e-4 mm of RayCrafter's; the RMS spot radii within 
 
 The FFT MTF and the Wavefront Map are skipped (`sampling.skip`): the line focus gives the wavefront
 more waves than Zemax's grid holds ("Sampling too low" on the first run, 2026-12-16), and
-RayCrafter refuses both for cylinders ([raycrafter #400](https://github.com/raycrafter-optical-design/raycrafter/issues/400)).
-Skipping them does not make the run pending.
+the sagittal MTF is aliased there. RayCrafter now gives both for cylinders
+([raycrafter #400](https://github.com/raycrafter-optical-design/raycrafter/issues/400)), but they
+stay skipped: asking Zemax for them again needs a new run. Skipping them does not make the run pending.

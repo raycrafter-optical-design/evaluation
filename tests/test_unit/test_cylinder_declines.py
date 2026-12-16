@@ -25,7 +25,12 @@ def test_raycrafter_declines_these_analyses_for_the_cylinder_designs(design):
     assert bench.distortion().unavailable_reason == REASON
     assert bench.field_curvature().unavailable_reason == REASON
     sweep = bench.wavefront_vs_field(0, max_angle_deg=1.0, points=3)
-    assert sweep.unavailable_reason == REASON and sweep.rms_waves.size == 0
+    # RayCrafter gives the wavefront of cylinders from raycrafter #400 on: either is right here,
+    # so this holds on both sides of the pin's move past it.
+    if sweep.unavailable_reason:
+        assert sweep.unavailable_reason == REASON and sweep.rms_waves.size == 0
+    else:
+        assert np.isfinite(sweep.rms_waves).all()
 
 
 def test_a_declined_distortion_is_a_row_with_no_verdict():

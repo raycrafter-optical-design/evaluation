@@ -12,6 +12,6 @@
  "wavelengths_um": [
   0.58756
  ],
- "lede": "A plano-convex cylindrical lens, exported as a TOROIDAL surface with a rectangular aperture. Every row matches: rays, spots and the prescription. RayCrafter gives no MTF, wavefront or PSF for cylinders yet (raycrafter #400), so those are not compared, and Zemax is no longer asked for them.",
+ "lede": "A plano-convex cylindrical lens, exported as a TOROIDAL surface with a rectangular aperture. Every row matches: rays, spots and the prescription. Zemax is not asked for the FFT MTF or the wavefront map (the line focus gives more waves than its grid holds), and RayCrafter declines the PSF there as too aberrated.",
  "findings": []
 }

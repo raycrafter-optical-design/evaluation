@@ -16,8 +16,9 @@ in y), the second 90 degrees (power in x). A collimated 10 mm beam at 587.56 nm,
 A cylinder turned by 90 degrees: the export writes it as a `TOROIDAL` surface with no curvature
 in y and its radius of rotation 25.840 mm (power in x). The two sections focus apart, so the image
 is astigmatic and the rays at the image test both. As for `cylinder_pcx`, RayCrafter gives no
-MTF, wavefront, PSF, field curvature, distortion or Seidel sums for cylinders yet: those rows are
-"not compared", with its reason.
+field curvature, distortion or Seidel sums for cylinders yet
+([raycrafter #401](https://github.com/raycrafter-optical-design/raycrafter/issues/401)): those rows
+are "not compared", with its reason. The RMS wavefront against field is compared (raycrafter #400).
 
 ## Expected
 
@@ -33,8 +34,9 @@ within 1e-4 mm of RayCrafter's, in x and y; the RMS spot radii within 1 %.
 
 The FFT MTF and the Wavefront Map are skipped (`sampling.skip`): the line foci give the wavefront
 more waves than Zemax's grid holds ("Sampling too low" on the first run, 2026-12-16), and
-RayCrafter refuses both for cylinders ([raycrafter #400](https://github.com/raycrafter-optical-design/raycrafter/issues/400)).
-Skipping them does not make the run pending.
+the sagittal MTF is aliased there. RayCrafter now gives both for cylinders
+([raycrafter #400](https://github.com/raycrafter-optical-design/raycrafter/issues/400)), but they
+stay skipped: asking Zemax for them again needs a new run. Skipping them does not make the run pending.
 
 ## Result (Zemax run of 2026-12-16)
 
