@@ -1,0 +1,21 @@
+{
+ "name": "newtonian_200mm_f5_spider_45deg",
+ "group": "obstructions",
+ "title": "Newtonian telescope, 200 mm F/5, spider vanes at 45 degrees",
+ "summary": "newtonian_200mm_f5_spider_0deg with its four 1 mm spider vanes back at the instrument's 45 degrees: a paraboloid primary (200 mm, F/5), a 46.48 mm diagonal's shadow and vanes along the diagonals; collimated 200 mm beams at 550 nm, 0, 0.25 and 0.5 degrees; image at prime focus.",
+ "tests": "Spider vanes off Zemax's arm directions, written as Zemax's spider (SPID) between two coordinate breaks that turn it about z by 45 degrees and back (raycrafter #418): the share of the light through on the axis, and single rays either side of each vane's edge.",
+ "raycrafter_issues": [
+  418,
+  393
+ ],
+ "raycrafter_project": "newtonian_200mm_f5_spider_45deg.raycrafter",
+ "zmx": "newtonian_200mm_f5_spider_45deg.zmx",
+ "wavelengths_um": [
+  0.55
+ ],
+ "lede": "Awaiting a Zemax run. A Newtonian whose vanes are at the instrument's own angle, off Zemax's arm directions, exported as a spider turned by coordinate breaks about z. The expected numbers are in zemax_analyses.md.",
+ "findings": [],
+ "export_leaves_out": [
+  "- which lenses form an assembly (they come back as separate lenses)"
+ ]
+}

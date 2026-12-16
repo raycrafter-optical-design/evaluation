@@ -140,6 +140,19 @@ positions of +/-10 degrees optical). Every chief ray must meet scanner 2's pivot
 configuration with 0.0074 waves RMS. It was exported with RayCrafter's branch `pse-367` (commit 7f7b2d3; 646a4f9 after a rebase writes it the same), not
 yet the pinned commit: the pin moves to the `dev` commit it is merged into, and the export is checked again.
 
+Added 2026-12-16 (raycrafter #416, #418; exported with the RayCrafter branch `zmx-gaps-416-418`,
+so the pin must move to the dev commit that merges it before `export_zmx --check` passes for them):
+`newtonian_200mm_f5_spider_45deg` and `spider_3vanes_10deg_after_fold_ideal_f5` (group "Obstructions")
+have vanes off Zemax's arm directions, which RayCrafter now writes as `SPID` between two coordinate
+breaks that turn it about z and back: the Newtonian's own 45 degrees, and three vanes at 10 degrees on
+a decentred disc behind a fold mirror (no flip of x or y, nor a turn of the wrong sign, maps those
+vanes onto themselves, so the probes check the arms' sense behind a mirror). Their probes are read at
+the body's surface, at the spider's place in unturned axes. `cylinder_pcx_rectangular_90deg` (group
+"Cylindrical lenses") is the plano-convex cylinder cut to 30 x 12 mm and turned by 90 degrees, under a
+20 mm beam the rectangle cuts in x (`SQAP 6 15`, which RayCrafter now reads back as the rectangle).
+Once the pin moves, `newtonian_200mm_f5`'s export changes too: its 45-degree vanes are no longer left
+out.
+
 ```
 <name>/
   <name>.raycrafter        the design, as saved by RayCrafter

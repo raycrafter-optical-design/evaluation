@@ -1,0 +1,18 @@
+{
+ "name": "cylinder_pcx_rectangular_90deg",
+ "group": "cylinders",
+ "title": "Plano-convex cylindrical lens, 30 x 12 mm, turned by 90 degrees",
+ "summary": "The plano-convex N-BK7 cylinder of cylinder_pcx (R = 25.84 mm, 5 mm thick) cut to 30 x 12 mm and turned by 90 degrees: power in x, 12 mm wide in x and 30 mm tall in y; a collimated 20 mm beam at 587.56 nm, 0 and 1 degree (in y), cut by the rectangle in x; image at the x section's line focus.",
+ "tests": "A rectangular lens turned by 90 degrees, exported as SQAP with its half-widths swapped (6 x 15 mm) on both faces (raycrafter #403; read back as the rectangle since #416): Zemax must cut the beam where RayCrafter does.",
+ "raycrafter_issues": [
+  416,
+  403
+ ],
+ "raycrafter_project": "cylinder_pcx_rectangular_90deg.raycrafter",
+ "zmx": "cylinder_pcx_rectangular_90deg.zmx",
+ "wavelengths_um": [
+  0.58756
+ ],
+ "lede": "Awaiting a Zemax run. A rectangular cylindrical lens turned a quarter turn, its rectangle exported as SQAP: Zemax must cut the beam where RayCrafter does. The expected numbers are in zemax_analyses.md.",
+ "findings": []
+}
