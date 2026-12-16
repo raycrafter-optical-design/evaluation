@@ -186,3 +186,9 @@ export and its Zemax output go together to `superseded/`.
 
 Make a folder, put in the `.raycrafter`, run `export_zmx`, write `zemax_analyses.md`,
 `zemax_analyses.json` and `design.json` (copy a similar design's), and run `uv run pytest`.
+
+`cylinder_anamorphic_focus` (added 2026-12-16, raycrafter #400) is a pair of crossed cylinders of
+different focal lengths (100 and 51.363 mm) that focus together: an anamorphic image, f/12.5 in y
+and f/6.4 in x, whose wavefront (0.18 waves RMS, Strehl ratio 0.46) Zemax's grids sample well,
+unlike `cylinder_pcx` and `cylinder_crossed_pair`. It tests RayCrafter's wavefront, PSF and MTF of
+cylinders, with the pupil laid out on the reference sphere.
