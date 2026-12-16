@@ -61,11 +61,14 @@ def lens_rows_html(rows: list[dict]) -> str:
     return "\n".join(out)
 
 
-def not_working_html(failing: dict[str, list[dict]]) -> str:
+AGAINST_OUR_RUN = "Every failing row of the tables below, against our own Zemax run."
+
+
+def not_working_html(failing: dict[str, list[dict]], footnote: str = AGAINST_OUR_RUN) -> str:
     """The box at the top of the page: every failing row of each tool, from the verdicts.
 
-    ``failing`` maps a tool's name to its failing rows (``zemax_run_page.failing_rows``). Empty
-    if nothing fails.
+    ``failing`` maps a tool's name to its failing rows (``zemax_run_page.failing_rows``), and
+    ``footnote`` says what they are. Empty if nothing fails.
     """
     items = "".join(
         f"<li>{tool}: {link_label(html.escape(entry['label']), entry['label'], tool.lower())}, "
@@ -79,7 +82,7 @@ def not_working_html(failing: dict[str, list[dict]]) -> str:
         '<section id="not-working" style="padding-block:1.4rem .4rem;border-bottom:0">'
         '<div class="callout"><strong class="h">Not working on this page</strong>'
         f"<ul>{items}</ul>"
-        '<p class="src">Every failing row of the tables below, against our own Zemax run.</p>'
+        f'<p class="src">{footnote}</p>'
         "</div></section>\n\n"
     )
 

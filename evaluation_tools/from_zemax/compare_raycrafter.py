@@ -23,6 +23,9 @@ The other comparisons use flat images, to test everything else:
   Everything after the galvo is rotationally symmetric, so distances from the axis, spot sizes
   and wavefronts are comparable.
 
+Where RayCrafter is compared on the file as authored (no field sweep or galvo scan) and refuses
+it, the refusal is all that is written (``import_refused``), before a Zemax run as well as after.
+
 Where Zemax saved them, ``compare_fields`` also scores RayCrafter's rays at the image ray by ray
 (``fields[].rays_by_ray``, and ``other_wavelengths[].rays_by_ray``) and its RMS spot against focus
 (``fields[].through_focus``), as the designs made in RayCrafter are (``raycrafter_rays_focus.py``).
@@ -151,6 +154,33 @@ def authored_galvo_results(design_dir: Path) -> dict:
         "as_authored_import_refused": "",
         AUTHORED_GALVO_SYSTEM: {**comparison, "import_notes": notes},
     }
+
+
+def refusal_of_file_as_authored(design_dir: Path) -> str:
+    """Why RayCrafter refuses the file it is compared on, where that is the file as authored
+    (Zemax made no field sweep or galvo scan of it, or has not been run yet); empty if it loads
+    it, or is compared on another system.
+
+    A refusal needs no Zemax run, so it is recorded before one as well as after: a Fail row with
+    RayCrafter's message, shown first (``CLAUDE.md``, "Failures must be prominent"; evaluation
+    #196). The paths of this machine are left out of the message.
+    """
+    reference = zemax.reference_folder(design_dir)
+    if any(
+        (reference / system).exists() for system in (SYSTEM, GALVO_SYSTEM, AUTHORED_GALVO_SYSTEM)
+    ):
+        return ""
+    saved = reference / system_of(design_dir) / "system.zmx"
+    authored = single_file(design_dir, ".zmx").resolve()
+    try:
+        open_bench(design_dir)
+    except ValueError as error:
+        return (
+            str(error)
+            .replace(str(saved.resolve()), saved.name)
+            .replace(str(authored), authored.name)
+        )
+    return ""
 
 
 def settings_of(design_dir: Path) -> dict:
@@ -1490,6 +1520,11 @@ def main(design_dir: Path) -> None:
         "import_notes": [],
         "figs": {},
     }
+    refusal = refusal_of_file_as_authored(design_dir)
+    if refusal:  # nothing else can be compared (evaluation #196)
+        results["import_refused"] = refusal
+        write_results(results, output)
+        return
     # A design Zemax was run on only as authored, at its galvo angles (twinkle_excitation, whose
     # tilted plate rules out a field sweep), has no fields to compare: only the galvo scan. Its
     # file is then opened only by authored_galvo_results, which records a refusal as a Fail row.
@@ -1530,6 +1565,11 @@ def main(design_dir: Path) -> None:
         bench, _ = open_bench(design_dir)
         results[GALVO_SYSTEM] = compare_galvo(bench, design_dir)
         results["figs"]["galvo_scan"] = galvo_figure(results[GALVO_SYSTEM], output)
+    write_results(results, output)
+
+
+def write_results(results: dict[str, Any], output: Path) -> None:
+    """Write ``zemax_comparison.json`` into ``output``."""
     path = output / "zemax_comparison.json"
     path.write_text(json.dumps(results, indent=1) + "\n", encoding="utf-8")
     print("wrote", path)

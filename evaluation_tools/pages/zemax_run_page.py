@@ -48,6 +48,7 @@ from evaluation_tools.pages.zemax_run import (
 )
 from evaluation_tools.pages.zemax_run_raycrafter import (
     authored_galvo_rows,
+    import_refused_rows,
     is_blocked_in_both,
     named_angles,
     raycrafter_rows,
@@ -316,6 +317,49 @@ def strehl_sections_html(raycrafter: dict) -> str:
     return "\n".join(sections)
 
 
+def refusal_section_html(raycrafter: dict, rows: list[dict]) -> str:
+    """RayCrafter's section where it refuses the file as authored: the Fail row with its message,
+    and nothing else, as nothing else can be compared."""
+    return f"""<section id="verdict-raycrafter">
+  <h2>RayCrafter against Zemax</h2>
+  {version_callout(raycrafter["versions"])}
+  <p>RayCrafter refuses the file as authored, so nothing of it can be compared with Zemax.</p>
+{table_html(rows)}
+</section>"""
+
+
+def refused_before_zemax(design_dir: Path) -> dict | None:
+    """RayCrafter's refusal of a design's file where Zemax has not been run on it yet; None if
+    there is none.
+
+    A refusal needs no Zemax run (``compare_raycrafter.refusal_of_file_as_authored``), so it is a
+    Fail row, shown first and counted on the landing page, before the run as after it.
+
+    Returns
+    -------
+    dict or None
+        ``html`` (RayCrafter's section), ``raycrafter_counts``, ``raycrafter_rows``,
+        ``failing`` (``{"RayCrafter": ...}``, for the "Not working" box) and ``versions``.
+    """
+    path = design_dir / "raycrafter_analysis" / COMPARISON
+    if not path.exists():
+        return None
+    raycrafter = load_json(path)
+    if not raycrafter.get("import_refused"):
+        return None
+    row_notes = load_json(design_dir / "design.json").get("row_notes", {})
+    rows = zemax_run_cases.with_notes(
+        import_refused_rows(raycrafter), row_notes.get("raycrafter", {})
+    )
+    return {
+        "html": refusal_section_html(raycrafter, rows),
+        "raycrafter_counts": tally_counts(rows),
+        "raycrafter_rows": verdicts(rows),
+        "failing": {"RayCrafter": failing_rows(rows)},
+        "versions": {k: raycrafter["versions"][k] for k in ("raycrafter", "raycrafter_commit")},
+    }
+
+
 def raycrafter_html(
     raycrafter: dict | None,
     optiland: dict,
@@ -335,6 +379,9 @@ def raycrafter_html(
             [],
             None,
         )
+    if raycrafter.get("import_refused"):
+        refused = zemax_run_cases.with_notes(import_refused_rows(raycrafter), row_notes or {})
+        return refusal_section_html(raycrafter, refused), refused, None
     spread_summary = zemax_spread.summarise(raycrafter)
     # The file as authored comes first, apart from any adjusted system: its galvo scan, and
     # its curved image where it has one. Notes are checked against every row at once.

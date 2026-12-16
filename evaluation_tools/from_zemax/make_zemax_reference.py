@@ -28,7 +28,8 @@ A design is analysed as one or more *systems*, each in a folder of its own. Desi
 ``own_fields``
     For a file that has fields of its own: untouched, at those fields. Where
     ``own_fields.set_fields`` asks, the file's fields are given the values of ``fields_y`` first
-    (``set_own_fields``); otherwise ``fields_y`` is only checked.
+    (``set_own_fields``), and where ``own_fields.add_missing_fields`` also asks, those the file
+    lacks are added; otherwise ``fields_y`` is only checked.
 ``own_fields_afocal``
     As ``own_fields``, with "Afocal Image Space" ticked, so that the wavefront of a nearly
     collimated output is measured from a plane.
@@ -440,9 +441,12 @@ def set_own_fields(run: Run) -> None:
     Without ``set_fields``, ``fields_y`` is only checked against the file's fields (a warning if
     they differ), as for every design whose fields are the file's own. ``set_fields`` is for a
     reference set at fields the vendor's file does not have (``Cousa_wide_field``). The Y of each
-    of the file's fields is replaced in place, so the count must match, the field type must be the
-    one asked for, and the file must have no vignetting factors (they belong to its old fields).
-    Every value is read back. It is done on every load, so each system of the design has them.
+    of the file's fields is replaced in place, so the field type must be the one asked for, and
+    the file must have no vignetting factors (they belong to its old fields). The count must
+    match, unless ``own_fields.add_missing_fields`` is also true: then a file with fewer fields
+    keeps its own as the first ones and the rest are added, weight 1, as ``make_field_sweep``
+    adds them (Thorlabs' OAP files have one field, at 0 deg; evaluation #196). Every value is
+    read back. It is done on every load, so each system of the design has them.
     """
     own = run.settings.get("own_fields", {})
     if not own.get("set_fields"):
@@ -454,17 +458,21 @@ def set_own_fields(run: Run) -> None:
         raise RuntimeError(
             f"set_fields: the file's field type is {field_type}, not {own['field_type']}"
         )
-    if fields.NumberOfFields != len(wanted):
-        raise RuntimeError(
-            f"set_fields: the file has {fields.NumberOfFields} fields and fields_y {len(wanted)}"
-        )
-    for number, y in enumerate(wanted, start=1):
+    in_file = fields.NumberOfFields
+    adding = own.get("add_missing_fields", False) and in_file < len(wanted)
+    if in_file != len(wanted) and not adding:
+        raise RuntimeError(f"set_fields: the file has {in_file} fields and fields_y {len(wanted)}")
+    for number, y in enumerate(wanted[:in_file], start=1):
         field = fields.GetField(number)
         vignetting = [field.VDX, field.VDY, field.VCX, field.VCY]
         if any(value != 0 for value in vignetting):
             raise RuntimeError(f"set_fields: field {number} has vignetting factors {vignetting}")
         field.X, field.Y = 0.0, y
+    for y in wanted[in_file:]:
+        fields.AddField(0.0, y, 1.0)
     run.oss.update_status()
+    if fields.NumberOfFields != len(wanted):
+        raise RuntimeError(f"set_fields: the file has {fields.NumberOfFields} fields after setting")
     found = [(fields.GetField(n).X, fields.GetField(n).Y) for n in range(1, len(wanted) + 1)]
     if found != [(0.0, y) for y in wanted]:
         raise RuntimeError(f"set_fields: the fields read back as {found}, not {wanted}")

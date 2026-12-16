@@ -1,0 +1,120 @@
+{
+ "versions": {
+  "optiland": "0.6.3"
+ },
+ "figs": {
+  "layout": "figs/layout.png",
+  "rms_spot": "figs/rms_spot.png",
+  "spots": "figs/spots.png",
+  "layout_3d_png": "figs/layout_3d.png"
+ },
+ "zmx": "MPD269-G01-Zemax-ZMX.zmx",
+ "wavelengths_um": [
+  0.55
+ ],
+ "primary_um": 0.55,
+ "fields_deg": [
+  0.0,
+  1.0
+ ],
+ "fields_set_as_for_zemax": true,
+ "field_unit": "deg",
+ "EPD_mm": 45.72,
+ "surfaces_zemax": 4,
+ "surfaces_optiland": 4,
+ "lens_table": [
+  {
+   "zemax": 0,
+   "comment": "",
+   "type": "STANDARD",
+   "radius_mm": null,
+   "thickness_mm": null,
+   "glass": "",
+   "diam_mm": 0.0,
+   "diam_is_automatic": true,
+   "clear_aperture_mm": null,
+   "is_stop": false,
+   "optiland_radius_mm": null,
+   "is_mirror": false
+  },
+  {
+   "zemax": 1,
+   "comment": "MPD269-G01",
+   "type": "STANDARD",
+   "radius_mm": null,
+   "thickness_mm": 152.39999999999998,
+   "glass": "",
+   "diam_mm": 25.4,
+   "diam_is_automatic": false,
+   "clear_aperture_mm": null,
+   "is_stop": false,
+   "optiland_radius_mm": null,
+   "is_mirror": false
+  },
+  {
+   "zemax": 2,
+   "comment": "",
+   "type": "STANDARD",
+   "radius_mm": -152.39999999999998,
+   "thickness_mm": -76.19999999999999,
+   "glass": "MIRROR",
+   "diam_mm": 152.39999999999998,
+   "diam_is_automatic": false,
+   "clear_aperture_mm": 25.4,
+   "is_stop": true,
+   "optiland_radius_mm": -152.39999999999998,
+   "is_mirror": true
+  },
+  {
+   "zemax": 4,
+   "comment": "",
+   "type": "STANDARD",
+   "radius_mm": null,
+   "thickness_mm": 0.0,
+   "glass": "",
+   "diam_mm": 2.3197130490991503e-14,
+   "diam_is_automatic": true,
+   "clear_aperture_mm": null,
+   "is_stop": false,
+   "optiland_radius_mm": null,
+   "is_mirror": false
+  }
+ ],
+ "wavefront": {
+  "works": true,
+  "on_axis_strehl": 1.0
+ },
+ "EFL_mm": -76.19999999999999,
+ "semi_diameter_check": [],
+ "transmission_vs_field": {
+  "field_deg": [
+   0.0,
+   1.0
+  ],
+  "fraction": [
+   1.0,
+   1.0
+  ]
+ },
+ "spot_reference": {
+  "kind": "airy",
+  "label": "Airy radius",
+  "radius_um": 2.416120155038757,
+  "image_NA": 0.13885898815931125
+ },
+ "field_scan": [
+  {
+   "field_deg": 0.0,
+   "rms_um": 2.724310003936648e-11,
+   "chief_y_mm": -1.4210854715202004e-14,
+   "rays_reaching_image": 1801
+  },
+  {
+   "field_deg": 1.0,
+   "rms_um": 282.18629761348456,
+   "chief_y_mm": 2.637924415570197,
+   "rays_reaching_image": 1801
+  }
+ ],
+ "glb": "model.glb"
+}

@@ -45,6 +45,7 @@ from evaluation_tools.from_zemax.compare_optiland_wavefront import (
 )
 from evaluation_tools.from_zemax.load_system import load
 from evaluation_tools.from_zemax.make_zemax_reference import FIELD_SCAN_POINTS
+from evaluation_tools.from_zemax.optiland_fields import give_fields_set_for_zemax
 from evaluation_tools.from_zemax.optiland_output import local_xy, save, to_np
 from evaluation_tools.from_zemax.zemax_settings import planned_systems
 from evaluation_tools.plot_style import (
@@ -347,6 +348,8 @@ def compare_fields(
         # An older run may lack the Gaussian apodization's factor; the file has it
         description = zemax.with_apodization_factor(description, lens_file)
     run = json.loads((zemax.reference_folder(design_dir) / "run.json").read_text(encoding="utf-8"))
+    if loader is None and not changed.exists():  # the fields Zemax was given, if not the file's
+        give_fields_set_for_zemax(op, run["settings"])
     number_of = run["settings"]["sampling"].get("wavelength", 1)
     values = [w["wavelength"] for w in description["wavelengths_um"]]
     wavelength = values[number_of - 1]

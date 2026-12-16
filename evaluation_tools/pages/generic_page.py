@@ -20,6 +20,7 @@ from pathlib import Path
 from evaluation_tools.designs import load_json
 from evaluation_tools.pages import zemax_run_page, zemax_spread
 from evaluation_tools.pages.bespoke_page import (
+    AGAINST_OUR_RUN,
     known_causes_html,
     known_causes_items,
 )
@@ -104,14 +105,17 @@ def lens_rows_html(results: dict) -> str:
     return "\n".join(lines)
 
 
-def not_working_html(design: dict, failing: dict[str, list[dict]] | None) -> str:
+def not_working_html(
+    design: dict, failing: dict[str, list[dict]] | None, zemax_run: bool = True
+) -> str:
     """The box at the top of the page.
 
     The "Not working" box is the failing rows of every table (``failing``, from the verdicts), as
     it is on every page: it cannot disagree with them. What is known about the failures, written
     by hand in ``design.json`` (``not_working``: what, detail, cause, issue), follows in a box of
-    its own, "What we know about them". Without a Zemax run (``failing`` None) the hand-written
-    list alone is shown, as the old box.
+    its own, "What we know about them". Without a Zemax run, ``failing`` is RayCrafter's refusal
+    of the file where it refuses it (``zemax_run=False``), else None: then the hand-written list
+    alone is shown, as the old box.
     """
     if failing is None:
         lis = known_causes_items(design)
@@ -122,7 +126,8 @@ def not_working_html(design: dict, failing: dict[str, list[dict]] | None) -> str
             '<div class="callout"><strong class="h">Not working on this page</strong>'
             f"<ul>{lis}</ul></div></section>"
         )
-    return bespoke_not_working_html(failing) + known_causes_html(design)
+    footnote = AGAINST_OUR_RUN if zemax_run else "Every failing row of the tables below."
+    return bespoke_not_working_html(failing, footnote) + known_causes_html(design)
 
 
 def navigation_html(body: str) -> str:
@@ -169,6 +174,8 @@ def build_design(design_dir: Path, write: bool = True) -> dict:
     rows = evaluate_rows(comparison_file, documents)
     counts = tally_counts(rows)
     run = zemax_run_page.build(design_dir)
+    # Before a Zemax run, RayCrafter's refusal of the file is all there is to show of it
+    refused = None if run else zemax_run_page.refused_before_zemax(design_dir)
     entry = {
         "design": design,
         "counts": counts,
@@ -182,6 +189,9 @@ def build_design(design_dir: Path, write: bool = True) -> dict:
             entry["raycrafter_rows"] = run["raycrafter_rows"]
         if "zemax_spread" in run:
             entry["zemax_spread"] = run["zemax_spread"]["landing"]
+    if refused:
+        entry["raycrafter_counts"] = refused["raycrafter_counts"]
+        entry["raycrafter_rows"] = refused["raycrafter_rows"]
     if not write:
         return entry
 
@@ -190,7 +200,7 @@ def build_design(design_dir: Path, write: bool = True) -> dict:
     )
     body = template_verdicts_drilldown(body, rows)
     body = (
-        body.replace("@@ZEMAX_RUN@@", run["html"] if run else "")
+        body.replace("@@ZEMAX_RUN@@", run["html"] if run else refused["html"] if refused else "")
         .replace("@@TALLY@@", tally_html(counts))
         .replace("@@VERDICT_ROWS@@", verdict_rows_html(rows))
         .replace("@@EXCLUDED@@", excluded_html(results))
@@ -205,13 +215,22 @@ def build_design(design_dir: Path, write: bool = True) -> dict:
             "@@TOOLS@@",
             f"Optiland and {tools_label(run['versions'])}"
             if run and "raycrafter_counts" in run
+            else f"Optiland and {tools_label(refused['versions'])}"
+            if refused
             else "Optiland",
         )
         .replace("@@ZEMAX_SOURCE@@", OUR_RUN_SOURCE if run else AUTHORS_SOURCE)
         .replace("@@LEDE@@", design["lede"])
         .replace("@@META@@", meta_html(design, results, run))
         .replace("@@NAV@@", navigation_html(body))
-        .replace("@@NOT_WORKING@@", not_working_html(design, run["failing"] if run else None))
+        .replace(
+            "@@NOT_WORKING@@",
+            not_working_html(
+                design,
+                run["failing"] if run else refused["failing"] if refused else None,
+                zemax_run=bool(run),
+            ),
+        )
         .replace("@@BODY@@", body)
     )
     if run and "zemax_spread" in run:

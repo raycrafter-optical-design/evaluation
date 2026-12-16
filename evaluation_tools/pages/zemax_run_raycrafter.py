@@ -34,6 +34,7 @@ from evaluation_tools.pages.rows import (
 from evaluation_tools.pages.zemax_run import (
     FOUND_BY,
     IMPORT_AS_AUTHORED,
+    IMPORT_REFUSED,
     SCAN_CUT_WITHOUT_FIELDS,
     SPOT_OF_OWN_RAYS,
     SPOT_OF_OWN_RAYS_DETAIL,
@@ -400,6 +401,14 @@ def named_angles(values: list[float], unit: str) -> str:
         else ", ".join(f"{v:g}{suffix}" for v in values if abs(v) == size)
         for size in sizes
     )
+
+
+def import_refused_rows(results: dict) -> list[dict]:
+    """A failing row with RayCrafter's message where it refuses the file it is compared on, the
+    file as authored (``compare_raycrafter.refusal_of_file_as_authored``); none otherwise."""
+    if results.get("import_refused"):
+        return [failed(IMPORT_REFUSED, "refused", results["import_refused"])]
+    return []
 
 
 def authored_galvo_rows(results: dict) -> list[dict]:
