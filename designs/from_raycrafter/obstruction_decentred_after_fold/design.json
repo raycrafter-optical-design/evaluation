@@ -2,7 +2,7 @@
  "name": "obstruction_decentred_after_fold",
  "group": "obstructions",
  "title": "Off-centre obstruction behind a fold mirror",
- "summary": "A Thorlabs AC254-200-A under a 20 mm beam at 550 nm, 0 and 0.5 degrees, a fold mirror at z = 200 mm turning the light up, and 30 mm behind it a round obstruction 3 mm across, centred 1.0 mm off the axis in x and 1.5 mm in y (no vanes), in the converging beam; image at the paraxial focus.",
+ "summary": "A Thorlabs AC254-200-A under a 20 mm beam at 550 nm, on the axis and at 0.5 degrees in both x and y; a fold mirror at z = 200 mm turning the light up, and 30 mm behind it a round obstruction 3 mm across, centred 1.0 mm off the axis in x and 1.5 mm in y (no vanes), in the converging beam; image at the best focus on the axis.",
  "tests": "An off-centre obstruction behind a fold mirror, exported as an obscuration with Zemax's aperture decentre (OBDC): Zemax must take the decentre in the same axes as RayCrafter, so that it stops the same rays (raycrafter #374's review).",
  "raycrafter_issues": [
   374

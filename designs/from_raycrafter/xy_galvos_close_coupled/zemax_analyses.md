@@ -10,8 +10,8 @@ The 4 mm beam at 550 nm and the 4f relay of `galvo_mid_path_4f` (two Thorlabs AC
 z = 100 and 300.754 mm, the second turned round). Then two galvo mirrors at 45 degrees: the first
 at z = 404.381 mm (10 mm across) turns the light up and scans in y, the second 12 mm behind it
 (12 mm across) turns it sideways and scans in x, each by -8, 0 and +8 degrees (optical, pivots on
-the faces). An AC254-050-A, turned round, 40 mm behind the second; image at the paraxial focus of
-the beam at rest (z = 517.738 mm). Built with RayCrafter's `Bench`; the layout of raycrafter #387.
+the faces). An AC254-050-A, turned round, 40 mm behind the second; image at the best focus
+(smallest RMS spot) of the beam at rest (z = 517.738 mm). Built with RayCrafter's `Bench`; the layout of raycrafter #387.
 
 ## What is tested ([raycrafter #375](https://github.com/raycrafter-optical-design/raycrafter/issues/375), [#387](https://github.com/raycrafter-optical-design/raycrafter/issues/387))
 

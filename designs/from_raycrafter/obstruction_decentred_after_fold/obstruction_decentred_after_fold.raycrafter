@@ -121,7 +121,7 @@
       "wavelength_nm": 550.0,
       "colour": null,
       "round_across_beam": false,
-      "angle_x_deg": 0.0,
+      "angle_x_deg": 0.5,
       "offset_x_mm": 0.0,
       "vignetting": {
         "decenter_x": 0.0,
@@ -134,8 +134,8 @@
       "scan_angles_deg": []
     }
   ],
-  "selected_field": 1,
-  "image_z_mm": 300.3434762808491,
+  "selected_field": 0,
+  "image_z_mm": 300.39969832656936,
   "image_tangential_radius_mm": null,
   "image_sagittal_radius_mm": null,
   "image_semi_aperture_mm": null,

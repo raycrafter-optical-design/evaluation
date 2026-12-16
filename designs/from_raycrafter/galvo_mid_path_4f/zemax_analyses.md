@@ -10,8 +10,8 @@ A 4 mm beam at 550 nm, its source plane at z = 2.873 mm (a front focal length be
 lens), through a 4f relay of two Thorlabs AC254-100-A (z = 100 and 300.754 mm, the second turned
 round), which images the beam onto a galvo mirror at z = 404.381 mm (45 degrees, 15 mm across,
 turning the light up). The galvo scans by -10, -5, 0, +5 and +10 degrees (optical, pivot on the
-face). An AC254-050-A, turned round, 40 mm behind it focuses each position; image at the paraxial
-focus of the beam at rest (z = 505.738 mm). Built with RayCrafter's `Bench` (`insert_mirror`,
+face). An AC254-050-A, turned round, 40 mm behind it focuses each position; image at the best
+focus (smallest RMS spot) of the beam at rest (z = 505.738 mm). Built with RayCrafter's `Bench` (`insert_mirror`,
 `set_mirror_scan(index, max_angle_deg=10, angle_count=5, pivot_depth_mm=0)`), the layout of
 raycrafter #387.
 
