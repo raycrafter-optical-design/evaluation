@@ -1,0 +1,17 @@
+{
+ "name": "cylinder_crossed_pair",
+ "group": "cylinders",
+ "title": "Crossed pair of plano-convex cylindrical lenses",
+ "summary": "Two of the plano-convex N-BK7 cylinders of cylinder_pcx (f = 50 mm), 10 mm apart, the first with its power in y (turn 0), the second turned 90 degrees (power in x); a collimated 10 mm beam at 587.56 nm, 0 and 1 degree; image at the y section's focus.",
+ "tests": "A cylinder turned 90 degrees, exported as a TOROIDAL surface with its power in x (raycrafter #365): the two sections focus 13.3 mm apart, and the rays at the image test both.",
+ "raycrafter_issues": [
+  365
+ ],
+ "raycrafter_project": "cylinder_crossed_pair.raycrafter",
+ "zmx": "cylinder_crossed_pair.zmx",
+ "wavelengths_um": [
+  0.58756
+ ],
+ "lede": "Awaiting a Zemax run. Two crossed cylinders, whose two sections focus at different distances. RayCrafter gives no MTF, wavefront, PSF, field curvature or Seidel sums for cylinders yet, so those are not compared. The expected numbers are in zemax_analyses.md.",
+ "findings": []
+}

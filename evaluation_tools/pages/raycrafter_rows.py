@@ -86,8 +86,11 @@ def is_mtf_sampling_warning(text: str) -> bool:
 
 def field_curvature_rows(results: dict) -> list[dict]:
     """Field curvature, tangential and sagittal; none where RayCrafter gives none."""
-    if "field_curvature" not in results or "declined" in results["field_curvature"]:
+    if "field_curvature" not in results:
         return []
+    if "declined" in results["field_curvature"]:
+        reason = results["field_curvature"]["declined"]
+        return [not_given("Field curvature", f"RayCrafter gives none. Its reason: “{reason}”")]
     fields = results["fields"]
     curvature = [results["field_curvature"][name] for name in ("tangential", "sagittal")]
     angles = results["field_curvature"]["angles_deg"]
@@ -477,7 +480,22 @@ def scan_configuration_rows(entries: list[dict]) -> list[dict]:
             note,
         )
     ]
-    if any(stops_rays(entry) for entry in entries):
+    afocal = any("divergence_urad" in entry for entry in entries)
+    if afocal and any(stops_rays(entry) for entry in entries):
+        rows.append(
+            not_given("Scan positions: divergence of the leaving light", OPERANDS_IGNORE_APERTURES)
+        )
+    elif afocal:
+        rows.append(
+            row(
+                "Scan positions: divergence of the leaving light",
+                relative_percent([entry["divergence_urad"] for entry in entries]),
+                tolerances.RMS_SPOT,
+                note + ". RayCrafter: RMS angle to the mean direction. Zemax: its RMS spot "
+                "radius, which is an angle when the image space is afocal",
+            )
+        )
+    elif any(stops_rays(entry) for entry in entries):
         rows.append(not_given("Scan positions: RMS spot radius", OPERANDS_IGNORE_APERTURES))
     else:
         rows.append(

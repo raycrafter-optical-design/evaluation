@@ -12,8 +12,9 @@ So the comparison has two parts:
   the file's fields;
 - ``as_exported_configurations`` (every configuration, ``from_zemax/zemax_configurations.py``)
   is compared configuration by configuration with RayCrafter's field at the same scan position
-  (``compare_configurations``): the chief ray at the image (x and y), the RMS spot radius, and
-  the rays one by one at the pupil points both trace.
+  (``compare_configurations``): the chief ray at the image (x and y), the RMS spot radius (or,
+  with an afocal image space, the divergence of the leaving light), and the rays one by one at
+  the pupil points both trace.
 """
 
 from __future__ import annotations
@@ -107,11 +108,16 @@ def compare_configurations(design_dir: Path, project: Path, rings: int) -> list[
         paired, ``rays_compared``, ``ray_position_worst_difference_mm`` and
         ``ray_slope_worst_difference``. Empty if Zemax was not run on each configuration.
 
+        With an afocal image space (light leaving collimated, as behind a scanner relay and a
+        scan and tube lens) Zemax's rays end on its exit pupil and are carried on to the image
+        surface (``compare_zemax.rays_on_image``), and its RMS spot radius is an angle: the
+        entry has ``divergence_urad`` (RayCrafter's ``Bench.collimation``, as ``compare_zemax``
+        compares it) instead of ``rms_spot_mm``.
+
         What cannot be compared is an entry with a ``problem`` (the reason) instead, which the
         page shows as a Fail row: the whole run, if it has another number of configurations
-        than RayCrafter has scan positions or an afocal image space (not handled here); one
-        configuration and field, if RayCrafter has no one field to match it or Zemax traced no
-        rays there.
+        than RayCrafter has scan positions; one configuration and field, if RayCrafter has no
+        one field to match it or Zemax traced no rays there.
     """
     # Imported here: ``compare_zemax`` calls this module.
     from evaluation_tools.from_raycrafter.compare_zemax import geometric_slopes, rays_on_image
@@ -120,8 +126,7 @@ def compare_configurations(design_dir: Path, project: Path, rings: int) -> list[
     if not (folder / "configurations.csv").exists():
         return []
     system = load_json(folder / "system.json")
-    if system["afocal_image_space"]:
-        return [{"problem": "each configuration of an afocal image space is not compared"}]
+    afocal = bool(system["afocal_image_space"])
     numbers = zemax.read_table(folder / "configurations.csv")
     rays = rays_by_configuration_and_field(folder / "rays_at_image.csv")
     bench = Bench(empty=True)
@@ -148,7 +153,7 @@ def compare_configurations(design_dir: Path, project: Path, rings: int) -> list[
             entries.append({"configuration": configuration, "field": field, "problem": problem})
             continue
         traced = rays[(configuration, field)]
-        x, y = rays_on_image(traced, False)
+        x, y = rays_on_image(traced, afocal)
         slope_x, slope_y = geometric_slopes(traced, system)
         theirs = np.column_stack([x, y, parity * slope_x, parity * slope_y])
         paired = pair_ray_differences(spots[index], theirs, through(traced), rings)
@@ -158,16 +163,22 @@ def compare_configurations(design_dir: Path, project: Path, rings: int) -> list[
             "field": row["field_y_deg"],
             "chief_x_mm": {"zemax": row["chief_x_mm"], "raycrafter": float(chiefs[index][0])},
             "chief_y_mm": {"zemax": row["chief_y_mm"], "raycrafter": float(chiefs[index][1])},
-            "rms_spot_mm": {
-                "zemax": row["rms_spot_centroid_mm"],
-                "raycrafter": spots[index].rms_radius,
-            },
             "rays_paired": paired["paired"],
             "rays_stopped": {
                 **paired["stopped"],
                 "zemax_all_traced": int((~through(traced)).sum()),
             },
         }
+        if afocal:  # Zemax's RMS spot radius is then an angle, in mrad
+            entry["divergence_urad"] = {
+                "zemax": 1000 * row["rms_spot_centroid_afocal_units"],
+                "raycrafter": bench.collimation(index).divergence_urad,
+            }
+        else:
+            entry["rms_spot_mm"] = {
+                "zemax": row["rms_spot_centroid_mm"],
+                "raycrafter": spots[index].rms_radius,
+            }
         if paired.get("compared"):
             entry["rays_compared"] = paired["compared"]
             entry["ray_position_worst_difference_mm"] = paired["position_worst_mm"]

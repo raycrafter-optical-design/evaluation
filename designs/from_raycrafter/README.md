@@ -95,6 +95,18 @@ stopped, and every configuration, compared with RayCrafter's field at the same s
 (eps 0.3, Zemax's `OBSC`; its MTF and encircled energy are an annulus's) and an off-centre obstruction behind
 a fold mirror (`OBDC`), which checks the axes Zemax takes the decentre in.
 
+Added 2026-12-16 (night batch), each built with the pinned RayCrafter's `Bench`:
+`newtonian_200mm_f5` (raycrafter #369, #377; group "Curved mirrors") is the Newtonian instrument, 200 mm
+F/5 at prime focus, its diagonal's offset off, its four spider vanes not in the export (raycrafter #393, so
+its rays-stopped row is expected to fail). `scanner_relay_4f_ideal` (raycrafter #366) is the scanner relay
+instrument (f1 = 50, f2 = 100 mm, 25 scan positions) with a scan and tube lens: the light leaves collimated,
+so each configuration is compared on the back aperture and by its divergence. `cylinder_pcx` and
+`cylinder_crossed_pair` (raycrafter #365, group "Cylindrical lenses") are a plano-convex cylinder and a
+crossed pair, exported as `TOROIDAL` surfaces; what RayCrafter does not yet give for cylinders (MTF,
+wavefront, field curvature, distortion) is "not compared". `oap_built_90deg` (raycrafter #376, #406) is an
+off-axis parabola built in RayCrafter, the part of Thorlabs' MPD129-G01 (`designs/from_zemax/`), whose
+beams pivot at the mirror rather than at Zemax's pupil in the parent's vertex plane.
+
 ```
 <name>/
   <name>.raycrafter        the design, as saved by RayCrafter

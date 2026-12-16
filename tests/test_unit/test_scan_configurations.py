@@ -34,13 +34,36 @@ def write_csv(path, rows):
         writer.writerows(rows)
 
 
-def zemax_run_from_raycrafter(design_dir, order, beam_deg=(0.0, 0.0, 0.0, 0.0, 0.0), system=SYSTEM):
+# The scanner relay: two mirrors, so Zemax's z at the image points along the light again, and
+# the light leaves collimated (Afocal Image Space).
+AFOCAL_DESIGN = "scanner_relay_4f_ideal"
+AFOCAL_SYSTEM = {
+    "afocal_image_space": True,
+    "surfaces": [
+        {"material": "", "index": 1.0, "radius_mm": None},
+        {"material": "MIRROR", "index": -1.0, "radius_mm": None},
+        {"material": "MIRROR", "index": 1.0, "radius_mm": None},
+        {"material": "", "index": 1.0, "radius_mm": None},
+    ],
+}
+# With Afocal Image Space Zemax's rays end on its exit pupil, this far in front of the image
+EXIT_PUPIL_TO_IMAGE_MM = 7.0
+
+
+def zemax_run_from_raycrafter(
+    design_dir, order, beam_deg=(0.0, 0.0, 0.0, 0.0, 0.0), system=SYSTEM, design=DESIGN
+):
     """Zemax output of every configuration made from RayCrafter's own numbers and rays, with
     configuration ``n`` holding RayCrafter's scan point ``order[n - 1]`` and its beam at
-    ``beam_deg[n - 1]`` (y)."""
+    ``beam_deg[n - 1]`` (y). With an afocal ``system`` the rays end on an exit pupil in front
+    of the image and the RMS spot is RayCrafter's divergence, as an angle in mrad."""
     bench = Bench(empty=True)
-    bench.load_project(design_dir / f"{DESIGN}.raycrafter")
+    bench.load_project(design_dir / f"{design}.raycrafter")
     spots, chiefs = bench.spots(rings=RINGS), bench.summary().chief_ray_image_mm
+    afocal = system["afocal_image_space"]
+    # Zemax's z points against the light after an odd number of mirrors; x and y do not.
+    mirrors = sum(surface["material"] == "MIRROR" for surface in system["surfaces"])
+    z_sign = -1 if mirrors % 2 else 1
     numbers, rays = [], []
     for configuration, index in enumerate(order, start=1):
         label = {
@@ -49,28 +72,33 @@ def zemax_run_from_raycrafter(design_dir, order, beam_deg=(0.0, 0.0, 0.0, 0.0, 0
             "field_x_deg": 0,
             "field_y_deg": beam_deg[configuration - 1],
         }
+        spot = (
+            {"rms_spot_centroid_afocal_units": bench.collimation(index).divergence_urad / 1000}
+            if afocal
+            else {"rms_spot_centroid_mm": spots[index].rms_radius}
+        )
         numbers.append(
             {
                 **label,
                 "chief_x_mm": chiefs[index][0],
                 "chief_y_mm": chiefs[index][1],
-                "rms_spot_centroid_mm": spots[index].rms_radius,
+                **spot,
             }
         )
         for x, y, slope_x, slope_y in drawn_rays(spots[index]):
+            back_mm = EXIT_PUPIL_TO_IMAGE_MM if afocal else 0.0
             norm = np.sqrt(1 + slope_x**2 + slope_y**2)
             rays.append(
                 {
                     **label,
                     "px": 0.0,
                     "py": 0.0,
-                    "X": x,
-                    "Y": y,
-                    "Z": 0.0,
-                    # Zemax's z points against the light after the one mirror; x and y do not.
+                    "X": x - back_mm * slope_x,
+                    "Y": y - back_mm * slope_y,
+                    "Z": -back_mm * z_sign,
                     "L": slope_x / norm,
                     "M": slope_y / norm,
-                    "N": -1 / norm,
+                    "N": z_sign / norm,
                     "opd": 0.0,
                     "vignetteCode": 0,
                 }
@@ -154,12 +182,6 @@ def test_a_scan_with_no_position_at_rest_is_refused():
         ),
         (
             [0, 1, 2, 3, 4],
-            (0.0,) * 5,
-            {**SYSTEM, "afocal_image_space": True},
-            "each configuration of an afocal image space is not compared",
-        ),
-        (
-            [0, 1, 2, 3, 4],
             (0.0, 0.0, 0.3, 0.0, 0.0),
             SYSTEM,
             "Configuration 3: 0 of RayCrafter's fields are at scan position (0.0,)",
@@ -182,3 +204,51 @@ def test_what_cannot_be_compared_is_a_fail_row_with_its_reason(
     # One unmatched configuration leaves the other four compared, and they match.
     assert len(compared) == (4 if "Configuration 3" in reason else 0)
     assert all(each["result"] == "match" for each in rows[1:])
+
+
+def test_an_afocal_image_space_is_compared_on_the_image_and_by_divergence(tmp_path):
+    # The scanner relay's light leaves collimated: Zemax's rays end on its exit pupil and are
+    # carried on to the image, and its RMS spot is an angle, compared with the divergence.
+    folder = tmp_path / AFOCAL_DESIGN
+    folder.mkdir()
+    shutil.copy(find_design(AFOCAL_DESIGN) / f"{AFOCAL_DESIGN}.raycrafter", folder)
+    order = list(range(25))
+    zemax_run_from_raycrafter(folder, order, (0.0,) * 25, AFOCAL_SYSTEM, AFOCAL_DESIGN)
+
+    entries = scan_configurations.compare_configurations(
+        folder, folder / f"{AFOCAL_DESIGN}.raycrafter", RINGS
+    )
+
+    assert len(entries) == 25 and not any("problem" in entry for entry in entries)
+    for entry in entries:
+        assert "rms_spot_mm" not in entry
+        assert entry["divergence_urad"]["zemax"] == pytest.approx(
+            entry["divergence_urad"]["raycrafter"]
+        )
+        # The relay images scanner 1 onto scanner 2, and the scan and tube lenses image
+        # scanner 2 onto the back aperture: no walk there at any scan position.
+        assert abs(entry["chief_x_mm"]["raycrafter"]) < 1e-9
+        assert abs(entry["chief_y_mm"]["raycrafter"]) < 1e-9
+        assert entry["ray_position_worst_difference_mm"] < 1e-9
+    rows = scan_configuration_rows(entries)
+    assert [each["label"] for each in rows] == [
+        "Scan positions: chief ray at the image, x and y",
+        "Scan positions: divergence of the leaving light",
+        "Scan positions: rays at the image, ray by ray",
+    ]
+    assert [each["result"] for each in rows] == ["match", "match", "match"]
+
+
+def test_an_afocal_run_whose_rays_are_left_on_the_exit_pupil_fails(tmp_path, monkeypatch):
+    # Were the rays not carried on from Zemax's exit pupil, they would miss RayCrafter's.
+    folder = tmp_path / AFOCAL_DESIGN
+    folder.mkdir()
+    shutil.copy(find_design(AFOCAL_DESIGN) / f"{AFOCAL_DESIGN}.raycrafter", folder)
+    zemax_run_from_raycrafter(folder, list(range(25)), (0.0,) * 25, AFOCAL_SYSTEM, AFOCAL_DESIGN)
+    from evaluation_tools.from_raycrafter import compare_zemax
+
+    monkeypatch.setattr(compare_zemax, "rays_on_image", lambda rays, afocal: (rays["X"], rays["Y"]))
+    entries = scan_configurations.compare_configurations(
+        folder, folder / f"{AFOCAL_DESIGN}.raycrafter", RINGS
+    )
+    assert max(entry["ray_position_worst_difference_mm"] for entry in entries) > 1e-3

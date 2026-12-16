@@ -730,3 +730,13 @@ MTF and Strehl (RayCrafter declines: aberrations too large) fail. Where `own_fie
 fields the file lacks, RayCrafter imports a copy of the file with those fields (`compare_raycrafter.import_system`).
 **Why:** a beam added on the bench pivots at the source plane, not where the import puts Zemax's pupil: it
 put the 1 deg chief ray 7.4 um from Zemax's; through the import it lands within 1e-11 mm.
+
+## 2026-12-16: Scan positions with an afocal image space are compared; cylinder declines are "not compared"
+**Decision:** (1) `scan_configurations` compares each configuration of a file with Afocal Image Space ticked
+(the rays carried on from Zemax's exit pupil, the divergence instead of the RMS spot), which
+`scanner_relay_4f_ideal` needs; before, it was a Fail row. (2) Distortion, field curvature and the RMS
+wavefront against field that RayCrafter declines (cylindrical lenses: "Not yet for cylindrical lenses")
+are rows with no verdict and its reason, instead of a crash or no row.
+**Why:** both are limits of the comparison, not of RayCrafter's export; a false Fail would hide the rows
+that do test the design. Not added: a Zemax step for the chief ray on scanner 2's face per configuration,
+as RayCrafter's `footprint_diagram` refuses a fold mirror's face and the back aperture is its image.
