@@ -219,7 +219,8 @@ def import_system(design_dir: Path, system: str | None = None) -> tuple[Bench, l
     system = system or system_of(design_dir)
     saved = zemax.reference_folder(design_dir) / system / "system.zmx"
     path = saved if saved.exists() else single_file(design_dir, ".zmx")
-    angles_deg = fields_set_for_zemax(zemax_settings_of(design_dir))
+    settings = zemax_settings_of(design_dir)
+    angles_deg = fields_set_for_zemax(settings)
     if angles_deg is None or path == saved:
         return bench, list(bench.load_zmx(path))
     # The Zemax run gave the file these fields (own_fields.set_fields): RayCrafter imports a copy
@@ -228,7 +229,14 @@ def import_system(design_dir: Path, system: str | None = None) -> tuple[Bench, l
     # not: Thorlabs' OAP files, evaluation #196).
     with tempfile.TemporaryDirectory() as folder:
         copy = Path(folder) / path.name
-        copy.write_text(with_fields_y(read_zmx_text(path), angles_deg), encoding="utf-8")
+        copy.write_text(
+            with_fields_y(
+                read_zmx_text(path),
+                angles_deg,
+                settings["own_fields"].get("add_missing_fields", False),
+            ),
+            encoding="utf-8",
+        )
         notes = list(bench.load_zmx(copy))
     notes = [note.replace(str(copy), path.name) for note in notes]
     return bench, notes + [
@@ -254,32 +262,48 @@ def read_zmx_text(path: Path) -> str:
 FIELD_LINES = ("XFLN", "YFLN", "FWGN", "VDXN", "VDYN", "VCXN", "VCYN", "VANN")
 
 
-def with_fields_y(text: str, angles_deg: list[float]) -> str:
-    """A ``.zmx`` text with its fields replaced by these angles in y (x 0, weight 1, no
-    vignetting factors), as ``make_zemax_reference.set_own_fields`` gives Zemax them.
+def with_fields_y(text: str, angles_deg: list[float], add_missing: bool = False) -> str:
+    """A ``.zmx`` text with the fields ``make_zemax_reference.set_own_fields`` gives Zemax.
+
+    As there: the Y of each of the file's fields is replaced in place (its X becomes 0, its
+    weight is kept), and the count must match, unless ``add_missing`` (``add_missing_fields``)
+    and the file has fewer: then the rest are added, X 0 and weight 1.
 
     Raises
     ------
     ValueError
-        If the file's fields are not angles (``FTYP``'s first value 0) or have vignetting
-        factors, which belong to its own fields.
+        If the file's fields are not angles (``FTYP``'s first value 0), have vignetting factors
+        (they belong to its own fields), or are another number than ``angles_deg`` where none
+        may be added.
     """
-    values = {"YFLN": angles_deg, "FWGN": [1.0] * len(angles_deg)}
-    lines = []
-    for line in text.splitlines():
+    lines = text.splitlines()
+    words_of = {line.split()[0]: line.split() for line in lines if line.split()}
+    if "FTYP" not in words_of or words_of["FTYP"][1] != "0":
+        raise ValueError("the file's fields are not angles")
+    in_file = int(words_of["FTYP"][3])
+    adding = add_missing and in_file < len(angles_deg)
+    if in_file != len(angles_deg) and not adding:
+        raise ValueError(f"the file has {in_file} fields and fields_y {len(angles_deg)}")
+    added = len(angles_deg) - in_file
+    written = []
+    for line in lines:
         words = line.split()
         if words and words[0] == "FTYP":
-            if words[1] != "0":
-                raise ValueError("the file's fields are not angles")
             words[3] = str(len(angles_deg))
             line = " ".join(words)
         elif words and words[0] in FIELD_LINES:
-            if words[0].startswith("V") and any(float(value) for value in words[1:]):
+            own = [float(value) for value in words[1 : in_file + 1]]
+            if words[0].startswith("V") and any(own):
                 raise ValueError(f"the file's fields have vignetting factors ({words[0]})")
-            numbers = values.get(words[0], [0.0] * len(angles_deg))
-            line = " ".join([words[0], *(repr(float(value)) for value in numbers)])
-        lines.append(line)
-    return "\n".join(lines) + "\n"
+            if words[0] == "YFLN":
+                values = list(angles_deg)
+            elif words[0] == "FWGN":
+                values = own + [1.0] * added
+            else:
+                values = [0.0] * len(angles_deg)
+            line = " ".join([words[0], *(repr(float(value)) for value in values)])
+        written.append(line)
+    return "\n".join(written) + "\n"
 
 
 def open_bench(

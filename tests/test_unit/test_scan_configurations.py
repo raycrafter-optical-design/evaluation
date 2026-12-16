@@ -252,3 +252,34 @@ def test_an_afocal_run_whose_rays_are_left_on_the_exit_pupil_fails(tmp_path, mon
         folder, folder / f"{AFOCAL_DESIGN}.raycrafter", RINGS
     )
     assert max(entry["ray_position_worst_difference_mm"] for entry in entries) > 1e-3
+
+
+def divergence_entries(pairs):
+    return [
+        {
+            "configuration": number,
+            "chief_x_mm": {"zemax": 0.0, "raycrafter": 0.0},
+            "chief_y_mm": {"zemax": 0.0, "raycrafter": 0.0},
+            "divergence_urad": {"zemax": zemax, "raycrafter": ours},
+            "rays_stopped": {"zemax_all_traced": 0, "raycrafter": 0},
+            "rays_compared": 1,
+            "ray_position_worst_difference_mm": 0.0,
+        }
+        for number, (zemax, ours) in enumerate(pairs, start=1)
+    ]
+
+
+@pytest.mark.parametrize(
+    ("pairs", "result"),
+    [
+        # Two divergences near zero (an ideal relay): far apart as a percentage, a match by the
+        # floor of 0.1 urad.
+        ([(2e-3, 1e-10), (5e-2, 3e-11)], "match"),
+        # Above the floor the percentage counts: 25 % off is a Fail.
+        ([(40.0, 50.0)], "fail"),
+    ],
+)
+def test_the_divergence_of_scan_positions_has_a_floor_in_urad(pairs, result):
+    rows = scan_configuration_rows(divergence_entries(pairs))
+    (divergence,) = [each for each in rows if "divergence" in each["label"]]
+    assert divergence["result"] == result

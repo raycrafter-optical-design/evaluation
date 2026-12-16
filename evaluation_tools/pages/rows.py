@@ -197,18 +197,25 @@ def _sentences(*sentences: str) -> str:
 
 
 def spot_row(
-    label: str, ours: object, theirs: object, note: str = "", skip_missing: bool = False
+    label: str,
+    ours: object,
+    theirs: object,
+    note: str = "",
+    skip_missing: bool = False,
+    tolerance: tolerances.Tolerance = tolerances.RMS_SPOT,
+    floor_text: str = "",
 ) -> dict:
     """An RMS spot row (values in mm): the largest relative difference in percent, but a
-    difference under ``tolerances.RMS_SPOT.floor`` is a match whatever its percentage.
+    difference under ``tolerance.floor`` is a match whatever its percentage.
 
     The difference shown is the largest relative one among the points above the floor. The
-    note says so where the floor changed the verdict.
+    note says so where the floor changed the verdict. Another size with a floor (a divergence,
+    ``tolerances.DIVERGENCE``) is given its ``tolerance`` and ``floor_text``, the floor in words.
     """
-    tolerance = tolerances.RMS_SPOT
+    floor_text = floor_text or f"{1e6 * tolerance.floor:g} nm"
     missing, compared = missing_in_tool(ours, theirs)
     if missing and not skip_missing and missing < compared:
-        found = spot_row(label, ours, theirs, note, skip_missing=True)
+        found = spot_row(label, ours, theirs, note, True, tolerance, floor_text)
         return with_missing_points(found, missing, compared)
     pair = paired_values(ours, theirs, skip_missing)
     if pair is None:
@@ -222,7 +229,7 @@ def spot_row(
         result["note"] = _sentences(
             note,
             f"{int((~above).sum())} of {above.size} values differ by under "
-            f"{1e6 * tolerance.floor:g} nm, which counts as a match; as a percentage the "
+            f"{floor_text}, which counts as a match; as a percentage the "
             f"largest difference would be {number(without_floor)} %",
         )
     return result

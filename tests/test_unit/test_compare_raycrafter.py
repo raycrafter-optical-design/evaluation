@@ -749,12 +749,18 @@ def test_raycrafter_imports_the_file_with_the_fields_zemax_is_given(tmp_path):
     )
 
 
-def test_the_fields_written_into_a_copy_of_a_file_replace_its_own():
-    text = "FTYP 0 0 1 1 0 0 0 1\nXFLN 0\nYFLN 0\nFWGN 1\nVDXN 0\nVANN 0\nSURF 0\n"
-    written = compare_raycrafter.with_fields_y(text, [0.0, 1.0]).splitlines()
+def test_the_fields_written_into_a_copy_of_a_file_replace_its_own_as_zemax_is_given_them():
+    # As make_zemax_reference.set_own_fields: the file's field keeps its weight, the added one
+    # has weight 1, and the count must match unless fields may be added.
+    text = "FTYP 0 0 1 1 0 0 0 1\nXFLN 0\nYFLN 0\nFWGN 2\nVDXN 0\nVANN 0\nSURF 0\n"
+    written = compare_raycrafter.with_fields_y(text, [0.0, 1.0], add_missing=True).splitlines()
     assert written[:6] == [
-        "FTYP 0 0 2 1 0 0 0 1", "XFLN 0.0 0.0", "YFLN 0.0 1.0", "FWGN 1.0 1.0",
+        "FTYP 0 0 2 1 0 0 0 1", "XFLN 0.0 0.0", "YFLN 0.0 1.0", "FWGN 2.0 1.0",
         "VDXN 0.0 0.0", "VANN 0.0 0.0",
     ]  # fmt: skip
+    with pytest.raises(ValueError, match="1 fields and fields_y 2"):
+        compare_raycrafter.with_fields_y(text, [0.0, 1.0])
     with pytest.raises(ValueError, match="vignetting"):
-        compare_raycrafter.with_fields_y(text.replace("VDXN 0", "VDXN 0.2"), [0.0, 1.0])
+        compare_raycrafter.with_fields_y(text.replace("VDXN 0", "VDXN 0.2"), [0.0, 1.0], True)
+    with pytest.raises(ValueError, match="not angles"):
+        compare_raycrafter.with_fields_y(text.replace("FTYP 0", "FTYP 1"), [0.0, 1.0], True)

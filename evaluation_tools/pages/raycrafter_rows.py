@@ -9,6 +9,7 @@ from __future__ import annotations
 from pathlib import Path
 
 from evaluation_tools.differences import largest, worst_absolute, worst_relative_percent
+from evaluation_tools.from_raycrafter.spot_convergence import is_not_yet_refusal
 from evaluation_tools.pages import tolerances
 from evaluation_tools.pages.rows import (
     DETAIL_MARK,
@@ -90,6 +91,8 @@ def field_curvature_rows(results: dict) -> list[dict]:
         return []
     if "declined" in results["field_curvature"]:
         reason = results["field_curvature"]["declined"]
+        if not is_not_yet_refusal(reason):
+            return []
         return [not_given("Field curvature", f"RayCrafter gives none. Its reason: “{reason}”")]
     fields = results["fields"]
     curvature = [results["field_curvature"][name] for name in ("tangential", "sagittal")]
@@ -487,12 +490,14 @@ def scan_configuration_rows(entries: list[dict]) -> list[dict]:
         )
     elif afocal:
         rows.append(
-            row(
+            spot_row(
                 "Scan positions: divergence of the leaving light",
-                relative_percent([entry["divergence_urad"] for entry in entries]),
-                tolerances.RMS_SPOT,
+                [entry["divergence_urad"]["raycrafter"] for entry in entries],
+                [entry["divergence_urad"]["zemax"] for entry in entries],
                 note + ". RayCrafter: RMS angle to the mean direction. Zemax: its RMS spot "
                 "radius, which is an angle when the image space is afocal",
+                tolerance=tolerances.DIVERGENCE,
+                floor_text=f"{tolerances.DIVERGENCE.floor:g} urad",
             )
         )
     elif any(stops_rays(entry) for entry in entries):
