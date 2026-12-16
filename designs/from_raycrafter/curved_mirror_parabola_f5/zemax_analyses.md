@@ -26,3 +26,17 @@ radius 0.000, 8.921 and 18.140 um at 0, 0.25 and 0.5 deg. Here a paraboloid has 
 **Pass:** Zemax reads the file as exported (no `as_exported:` warning), its EFL is 1000 mm and its
 RMS spot radii (about the centroid, as RayCrafter's) agree with these to well under 1 % off the
 axis, and are under 0.01 um on it (the Airy radius is 3.4 um).
+
+## Seidel table ([raycrafter #381](https://github.com/raycrafter-optical-design/raycrafter/issues/381))
+
+Nothing new is asked of Zemax: every run writes its Seidel Coefficients window
+(`as_exported/seidel.txt`, the `seidel` scan), and the comparison (`seidel_comparison.py`, asked
+for by `"compare_seidel"` in `design.json`) reads S1 to S5 of each surface from its waves table,
+which gives them to about 1e-9 mm (the mm table: 5e-7).
+
+RayCrafter's `Bench.seidel` (be073ab), mirror and sums (mm), at 550 nm: S1 0 (the paraboloid's
+conic cancels the sphere's spherical aberration), S2 -0.0043634, S3 0.0007616, S4 -0.0007616,
+S5 0. Zemax's `seidel.txt` of the earlier run agrees within 6e-10 mm, with the same signs.
+
+**Pass:** "Seidel coefficients S1 to S5, surface by surface" and "Seidel sums S1 to S5" within
+1e-6 mm (Match), with no sign slip; Zemax's S1 under 1e-6 mm.

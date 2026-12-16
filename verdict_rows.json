@@ -1,6 +1,6 @@
 {
 "optiland_version": "0.6.3",
-"raycrafter_pin": "86b74d3de0bf22254a4d5381e6cc9a674a0d8b71",
+"raycrafter_pin": "be073abb6b29fa63085e860c4218b4004a12545a",
 "rows": {
 "optiland|from_zemax/SMOD4.5|Field curvature, FieldCurvature as it comes": {
 "delta": 0.0018737419502721747,
@@ -3473,7 +3473,7 @@
 "route_b": 0.0001
 },
 "raycrafter|from_raycrafter/clipped_negative_lens|RMS spot radius": {
-"delta": 0.3867099399499585,
+"delta": 0.7117556324937935,
 "result": "match",
 "route_b": 1.0
 },
@@ -3837,6 +3837,16 @@
 "result": "match",
 "route_b": 0.0
 },
+"raycrafter|from_raycrafter/curved_mirror_parabola_f5|Seidel coefficients S1 to S5, surface by surface": {
+"delta": 5.856261681104133e-10,
+"result": "match",
+"route_b": 1e-06
+},
+"raycrafter|from_raycrafter/curved_mirror_parabola_f5|Seidel sums S1 to S5": {
+"delta": 5.856261681104133e-10,
+"result": "match",
+"route_b": 1e-06
+},
 "raycrafter|from_raycrafter/curved_mirror_parabola_f5|Share of the pupil's rays that get through the apertures": {
 "delta": 0.0,
 "result": "match",
@@ -3961,6 +3971,16 @@
 "delta": 0.0,
 "result": "match",
 "route_b": 0.0
+},
+"raycrafter|from_raycrafter/curved_mirror_sphere_f5|Seidel coefficients S1 to S5, surface by surface": {
+"delta": 8.000000072116986e-10,
+"result": "match",
+"route_b": 1e-06
+},
+"raycrafter|from_raycrafter/curved_mirror_sphere_f5|Seidel sums S1 to S5": {
+"delta": 8.000000072116986e-10,
+"result": "match",
+"route_b": 1e-06
 },
 "raycrafter|from_raycrafter/curved_mirror_sphere_f5|Share of the pupil's rays that get through the apertures": {
 "delta": 0.0,
@@ -6938,7 +6958,7 @@
 "route_b": 0.0001
 },
 "raycrafter|from_raycrafter/stopped_down_beam_focus|RMS spot radius": {
-"delta": 0.7785934625755275,
+"delta": 0.22564182519405618,
 "result": "match",
 "route_b": 1.0
 },
@@ -7183,7 +7203,7 @@
 "route_b": 0.0001
 },
 "raycrafter|from_zemax/US08964096-2|RMS spot against field": {
-"delta": 1.6171046155510793,
+"delta": 1.2814786391520783,
 "result": "partial",
 "route_b": 0.1
 },

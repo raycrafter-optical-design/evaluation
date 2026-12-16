@@ -69,6 +69,8 @@ from evaluation_tools.from_raycrafter.scan_configurations import (
     compare_configurations,
     put_scanners_at_rest,
 )
+from evaluation_tools.from_raycrafter.seidel_comparison import compare_seidel
+from evaluation_tools.from_raycrafter.spider_comparison import compare_spider
 from evaluation_tools.from_raycrafter.spot_convergence import (
     declined,
     divergence_at_pupil_points,
@@ -660,6 +662,12 @@ class Comparison:
         footprints = compare_footprints(self.design_dir, self.bench)
         if footprints:  # surfaces the settings ask Zemax's Footprint Diagram for (raycrafter #238)
             result["footprints"] = footprints
+        seidel = compare_seidel(self.design_dir, self.bench)
+        if seidel:  # designs that ask for Zemax's Seidel table (raycrafter #381)
+            result["seidel"] = seidel
+        spider = compare_spider(self.design_dir, self.bench)
+        if spider:  # designs with a spider checked by rays (raycrafter #393)
+            result["spider"] = spider
         # Imported here: ``evaluation_plane_comparison`` builds on this module.
         from evaluation_tools.from_raycrafter.evaluation_plane_comparison import (
             compare_evaluation_plane,

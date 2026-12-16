@@ -755,3 +755,12 @@ break (`oap_collimating_90deg`, from RayCrafter) checks the case that matters: i
 latter; the upstream report (#202) and RayCrafter's export both rest on a reading of the documentation, and every
 file Zemax has checked tilts one axis per break. The probe has no `design.json` (no page, as for `Cousa_wide_field`):
 it is a check of the file format, not a lens; it sits in `from_zemax/` because Zemax reads it as authored.
+
+## 2026-12-16: Pin moved to RayCrafter dev be073ab; Seidel compared from the existing seidel.txt; a spider step
+**Decision:** (1) Pin 86b74d3 -> be073ab: no verdict changed and no export changed (every `.zmx` current). (2) Seidel
+(raycrafter #381): no new Zemax step; designs with `"compare_seidel"` in `design.json` compare `Bench.seidel` with
+the `as_exported/seidel.txt` every run writes, read from its waves table (about 1e-9 mm), signs mapped as the
+identity, `tolerances.SEIDEL`. (3) Spiders (raycrafter #393, #418): an opt-in `spider` step, added like POP and not
+yet run, counts the on-axis light through over a turned 600-ray grid and traces single rays either side of a vane.
+**Why:** the waves table already gives S to 1000 times the precision asked; a grid count of the light through is
+good to 2e-5, where a hexapolar ray count cannot tell 0.1 %.

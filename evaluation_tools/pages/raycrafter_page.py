@@ -61,6 +61,8 @@ from evaluation_tools.pages.rows import (
     not_compared_html,
     row,
 )
+from evaluation_tools.pages.seidel_section import seidel_rows
+from evaluation_tools.pages.spider_section import spider_rows
 from evaluation_tools.pages.working_conditions import conditions_of
 from evaluation_tools.pages.zemax_run_page import figure_html, run_when, table_html
 from evaluation_tools.raycrafter_label import raycrafter_label, tools_label, version_callout
@@ -177,6 +179,8 @@ def verdict_rows(results: dict) -> list[dict]:
     )
     rows += scan_configuration_rows(results.get("scan_configurations", []))
     rows += footprint_rows(results.get("footprints", []), mirrored_pupil(fields))
+    rows += seidel_rows(results.get("seidel"))
+    rows += spider_rows(results.get("spider"))
     if "per_ray_opd" in results:  # the ideal-lens probe (raycrafter #217)
         rows += opd_probe_rows(results["per_ray_opd"])
     if "distortion" in results:

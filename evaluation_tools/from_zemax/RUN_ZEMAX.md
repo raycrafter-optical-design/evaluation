@@ -156,6 +156,22 @@ only, and the log lists the settings it does have. Each outcome is recorded in
 `image_simulation/image_simulation_run.json`, with tracebacks in `image_simulation_run.log`. Try
 one design first. The images are shown beside RayCrafter's on the design's page, and not scored.
 
+## A spider checked with rays (raycrafter #393, #418)
+
+Two designs have a `"spider"` block in `zemax_analyses.json` (`newtonian_200mm_f5_spider_0deg`,
+`spider_bar_off_centre_ideal_f5`). After the design's standard run, the step traces the on-axis beam
+as a grid of rays 600 across the entrance pupil (282,762 rays, in chunks) and counts those reaching
+the image, and traces single rays aimed at points either side of a vane's edge, to the spider's
+surface and to the image. It is part of a design's first run, and can be added to one already run:
+
+```
+uv run make_zemax_reference.py --only spider --list newtonian_200mm_f5_spider_0deg   # what it will do
+uv run make_zemax_reference.py --only spider newtonian_200mm_f5_spider_0deg spider_bar_off_centre_ideal_f5
+```
+
+It was written without Zemax at hand, from the calls the script's other ray traces use, and has
+not yet been run. Each outcome is recorded in `spider/spider_run.json`, with tracebacks in the log.
+
 ## Black-box lenses
 
 The same command (`uv run make_zemax_reference.py SL50-2P2`). The vendor's archive (`.zar`) is

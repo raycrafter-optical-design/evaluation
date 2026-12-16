@@ -1,8 +1,8 @@
 {
  "versions": {
   "optiland": "0.6.3",
-  "raycrafter": "0.0.16.dev192+g86b74d3de",
-  "raycrafter_commit": "86b74d3de0bf22254a4d5381e6cc9a674a0d8b71",
+  "raycrafter": "0.0.16.dev228+gbe073abb6",
+  "raycrafter_commit": "be073abb6b29fa63085e860c4218b4004a12545a",
   "zospy": "2.2.0",
   "opticstudio": "24.1.3"
  },
@@ -107,7 +107,7 @@
   },
   "rms_spot_mm": {
    "zemax": 44.81590134336933,
-   "raycrafter": 44.98920888854231
+   "raycrafter": 45.13488104543363
   },
   "entrance": {
    "beam_diameter_mm": 20.0,

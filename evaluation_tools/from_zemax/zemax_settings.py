@@ -38,8 +38,10 @@ POP = "pop"
 # Zemax's images of a chessboard, beside RayCrafter's image simulation (``zemax_image_simulation``,
 # evaluation #176). Opt-in like POP, and added to a run that exists in the same way (``--only``).
 IMAGE_SIMULATION = "image_simulation"
+# Zemax's spider checked with rays (``zemax_spider.py``, raycrafter #393): opt-in and added like POP.
+SPIDER = "spider"
 # Steps that ``--only`` adds to a design already run, and that do not make it pending.
-ADDED_STEPS = (POP, IMAGE_SIMULATION)
+ADDED_STEPS = (POP, IMAGE_SIMULATION, SPIDER)
 # A light guide's ray set traced through the exported file, in place of the field analyses (a
 # fibre end has none that mean anything): ``zemax_light_guide.py``, raycrafter #330.
 LIGHT_GUIDE_RAYS = "light_guide_rays"
@@ -661,6 +663,16 @@ def list_plan(design_dir: Path, settings: dict[str, Any]) -> None:
                 f"    a chessboard through the file as it is ({chosen}: Geometric Image "
                 "Analysis, Image Simulation geometric and diffraction), primary wavelength: "
                 "image_simulation/ (or alone, on a design already run: --only image_simulation)"
+            )
+            continue
+        if name == SPIDER:
+            spider = settings[SPIDER]
+            steps = spider.get("pupil_grid_steps", 600)
+            print(
+                f"    the spider on surface {spider['surface']}: the on-axis beam as a grid of "
+                f"{steps} rays across, the share reaching the image, and "
+                f"{len(spider.get('probes', []))} single rays aimed either side of a vane's edge: "
+                "spider/ (or alone, on a design already run: --only spider). Not yet run in Zemax"
             )
             continue
         if name in (EVALUATION_PLANE, EVALUATION_PLANE_WHOLE):

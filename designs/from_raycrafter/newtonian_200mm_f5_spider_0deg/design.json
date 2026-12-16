@@ -1,0 +1,21 @@
+{
+ "name": "newtonian_200mm_f5_spider_0deg",
+ "group": "obstructions",
+ "title": "Newtonian telescope, 200 mm F/5, spider vanes at 0 degrees",
+ "summary": "newtonian_200mm_f5 (RayCrafter's Newtonian instrument, its diagonal's offset off) detached from the instrument and its four 1 mm spider vanes turned from 45 to 0 degrees, so that the export can hold them: a paraboloid primary (200 mm, F/5), a 46.48 mm diagonal's shadow and vanes along +x, +y, -x and -y; collimated 200 mm beams at 550 nm, 0, 0.25 and 0.5 degrees; image at prime focus.",
+ "tests": "Spider vanes exported as Zemax's spider (SPID, raycrafter #393, #418) on a surface of their own behind the shadow's obscuration (OBSC): the share of the light that gets through on the axis, and single rays aimed either side of each vane's edge.",
+ "raycrafter_issues": [
+  393,
+  418
+ ],
+ "raycrafter_project": "newtonian_200mm_f5_spider_0deg.raycrafter",
+ "zmx": "newtonian_200mm_f5_spider_0deg.zmx",
+ "wavelengths_um": [
+  0.55
+ ],
+ "lede": "Awaiting a Zemax run. A Newtonian whose four spider vanes are in the exported file (Zemax's SPID): the light through on the axis and single rays either side of each vane's edge. The expected numbers are in zemax_analyses.md.",
+ "findings": [],
+ "export_leaves_out": [
+  "- which lenses form an assembly (they come back as separate lenses)"
+ ]
+}

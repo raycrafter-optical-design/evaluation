@@ -1,0 +1,11 @@
+{
+ "raycrafter": "newtonian_200mm_f5_spider_0deg.raycrafter",
+ "raycrafter_sha256": "960f95e6e98d916835d12c402de222efe3c591e23a5c7796d217b0b15d8b35ee",
+ "zmx": "newtonian_200mm_f5_spider_0deg.zmx",
+ "zmx_sha256": "f8df91baadeac08f93d11390b9de54b4e5cc832f8240c5541689611e83d365ff",
+ "versions": {
+  "optiland": "0.6.3",
+  "raycrafter": "0.0.16.dev228+gbe073abb6",
+  "raycrafter_commit": "be073abb6b29fa63085e860c4218b4004a12545a"
+ }
+}
