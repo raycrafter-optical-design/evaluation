@@ -85,6 +85,16 @@ stop, under collimated 200 mm beams at 0, 0.25 and 0.5 degrees, image at the par
 the mirror unfolded, as a straight path; Zemax reflects at a `MIRROR` surface with no coordinate breaks, so its
 image space points against the light, as after the one mirror of a `fold_*` design.
 
+`galvo_mid_path_4f` and `xy_galvos_close_coupled` (added 2026-12-16, raycrafter #375, #387, group
+"Scanning mirrors part way along the path") are a galvo behind a 4f relay, and an x-y pair of galvos 12 mm
+apart, each in front of an AC254-050-A scan lens. The export writes each scan position as a Zemax
+configuration (5 and 9); Zemax runs the file as saved (at rest), compared with the bench with its scanners
+stopped, and every configuration, compared with RayCrafter's field at the same scan angles
+(`from_raycrafter/scan_configurations.py`). `obstruction_ideal_f5` and `obstruction_decentred_after_fold`
+(added 2026-12-16, raycrafter #374, group "Obstructions") are an ideal F/5 lens with a centred obstruction
+(eps 0.3, Zemax's `OBSC`; its MTF and encircled energy are an annulus's) and an off-centre obstruction behind
+a fold mirror (`OBDC`), which checks the axes Zemax takes the decentre in.
+
 ```
 <name>/
   <name>.raycrafter        the design, as saved by RayCrafter
