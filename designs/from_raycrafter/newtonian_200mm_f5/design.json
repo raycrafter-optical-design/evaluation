@@ -14,7 +14,7 @@
  "wavelengths_um": [
   0.55
  ],
- "lede": "Awaiting a Zemax run on the new export. An F/5 Newtonian at prime focus, built by RayCrafter's instrument. Since raycrafter #418 its four vanes at 45 degrees are in the exported file (a spider between coordinate breaks that turn it about z); the old export, which left them out, and its Zemax output are in superseded/. Expected numbers are in zemax_analyses.md.",
+ "lede": "Awaiting a Zemax run on the new export. An F/5 Newtonian at prime focus, built by RayCrafter's instrument. Since raycrafter #418 its four vanes, off Zemax's arm directions, are in the exported file (a spider between coordinate breaks that turn it about z); the old export, which left them out, and its Zemax output are in superseded/. Expected numbers are in zemax_analyses.md.",
  "findings": [],
  "export_leaves_out": [
   "- which lenses form an assembly (they come back as separate lenses)",
