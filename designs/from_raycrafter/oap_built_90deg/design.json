@@ -1,0 +1,18 @@
+{
+ "name": "oap_built_90deg",
+ "group": "curved_mirrors",
+ "title": "Off-axis parabola built in RayCrafter, 90 degrees, RFL 50.8 mm",
+ "summary": "A 90 degree off-axis parabolic mirror made with RayCrafter's mirror tool (RFL 50.8 mm, 25.4 mm across: the part of Thorlabs' MPD129-G01), under a collimated 22.86 mm beam at 550 nm, 0 and 1 degree; image at its focus.",
+ "tests": "An off-axis parabola built in RayCrafter (raycrafter #376) and exported with Thorlabs' layout (a decentred aperture, OBDC, and coordinate breaks). Its beams pivot on the mirror at P, not on Zemax's pupil in the parent's vertex plane, so its 1 degree spot is not that of designs/from_zemax/thorlabs_oap_MPD129-G01 (raycrafter #406).",
+ "raycrafter_issues": [
+  376,
+  406
+ ],
+ "raycrafter_project": "oap_built_90deg.raycrafter",
+ "zmx": "oap_built_90deg.zmx",
+ "wavelengths_um": [
+  0.55
+ ],
+ "lede": "Awaiting a Zemax run. An off-axis parabola built in RayCrafter, the part of Thorlabs' MPD129-G01: on the axis its spot is a point, off it the spot shows coma. The expected numbers are in zemax_analyses.md.",
+ "findings": []
+}

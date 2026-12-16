@@ -1,0 +1,23 @@
+{
+ "name": "newtonian_200mm_f5",
+ "group": "curved_mirrors",
+ "title": "Newtonian telescope, 200 mm F/5, at prime focus",
+ "summary": "RayCrafter's Newtonian instrument with its defaults but the diagonal's offset off: a paraboloid primary (200 mm, F/5, f = 1000 mm), a stock 46.48 mm elliptical diagonal 150 mm in front of the focus, its shadow and four 1 mm spider vanes; collimated 200 mm beams at 550 nm, 0, 0.25 and 0.5 degrees; image at prime focus.",
+ "tests": "A live instrument (raycrafter #369, #377) exported: the primary as a MIRROR surface that is the stop, the diagonal as a fold, the shadow as Zemax's circular obscuration (OBSC). The spider vanes are not written to the .zmx (raycrafter #393), so Zemax lets through the light they stop.",
+ "raycrafter_issues": [
+  369,
+  377,
+  393
+ ],
+ "raycrafter_project": "newtonian_200mm_f5.raycrafter",
+ "zmx": "newtonian_200mm_f5.zmx",
+ "wavelengths_um": [
+  0.55
+ ],
+ "lede": "Awaiting a Zemax run. An F/5 Newtonian at prime focus, built by RayCrafter's instrument. The spider vanes are not in the exported file (raycrafter #393), so the rays they stop are expected to differ. The expected numbers are in zemax_analyses.md.",
+ "findings": [],
+ "export_leaves_out": [
+  "- which lenses form an assembly (they come back as separate lenses)",
+  "- the spider vanes of obstructions (each body is written as Zemax's obscuration; the vanes are not, so Zemax lets through the light they block)"
+ ]
+}
