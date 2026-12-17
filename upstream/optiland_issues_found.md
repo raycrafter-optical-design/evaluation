@@ -640,9 +640,13 @@ On main this raises `ValueError: Surface 1: glass SF5 is not in the GCAT catalog
 
 **Tracked in:** [#19](https://github.com/raycrafter-optical-design/evaluation/issues/19)
 
-**Upstream:** `GCAT` fixed on main, not yet released; `PARM 2` not yet filed (checked 2026-12-01).
+**Upstream:** `GCAT` fixed on main, not yet released; `PARM 2` not yet filed. No existing report found (searched 2026-12-17, open and closed issues, PRs and discussions); PR diffs ready.
 
-**Symptom:** Zemax may not search the catalogue that holds an old glass name; without `PARM 2` (OPD mode) wavefront results differ. Reproduction in the tracking issue.
+**Symptom:** Zemax may not search the catalogue that holds an old glass name; without `PARM 2` (OPD mode) wavefront results differ. In OpticStudio 24.1.3, `ideal_lens_behind_aberrated_singlet` at 10° has the same RMS spot in modes 1 and 0 (0.152 mm) but an RMS wavefront of 15.99 and 29.22 waves. The four lens files designed in OpticStudio that we have carry `PARM 2 1`; OpticStudio has not been run on a file written by Optiland.
+
+**Fix:** write `PARM_2: 1.0` in `ParaxialSurfaceHandler.format`. [`patches/zemax_writer_paraxial_opd_mode.master.patch`](patches/zemax_writer_paraxial_opd_mode.master.patch) (with a test; against `master` 97007f86) and [`.0.6.3.patch`](patches/zemax_writer_paraxial_opd_mode.0.6.3.patch).
+
+**Repro:** [`repro_zemax_writer_gcat_paraxial_parm2.py`](repro_zemax_writer_gcat_paraxial_parm2.py).
 
 **Workaround:** RayCrafter, `core/zmx_export.py`, `set_glass_catalogues` and `set_paraxial_opd_mode`.
 

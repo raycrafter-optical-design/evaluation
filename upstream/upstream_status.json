@@ -106,7 +106,7 @@
   },
   "23": {
    "status": "unfiled",
-   "note": "The GCAT part is fixed on main; PARM 2 is not filed.",
+   "note": "The GCAT part is fixed on main. PARM 2: draft ready; PR diffs prepared.",
    "found": "2026-12-01",
    "complexity": "low",
    "importance": "medium"
