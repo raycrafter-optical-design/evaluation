@@ -534,7 +534,7 @@
   <h2>optiland issues found</h2>
   <p>Full details, repro code and suggested fixes are in <code>upstream/optiland_issues_found.md</code>.</p>
   <ul class="issue-list">
-    <li><b>1. Ideal lens reverses rays after a mirror.</b> optiland's thin-lens model forces rays to travel in +z. After the fold mirror they travel in −z, so they were sent backwards: 10° landed at 2.7 mm instead of 0.47 mm. <span class="chip warn">Patched locally</span> <span class="src">Upstream: <a href="https://github.com/optiland/optiland/pull/1109">PR #1109</a> (fixed on main for real rays), <a href="https://github.com/optiland/optiland/issues/1210">#1210</a> (paraxial path).</span></li>
+    <li><b>1. Ideal lens reverses rays after a mirror.</b> optiland's thin-lens model forces rays to travel in +z. After the fold mirror they travel in −z, so they were sent backwards: 10° landed at 2.7 mm instead of 0.47 mm. <span class="chip warn">Patched locally</span> <span class="src">Upstream: <a href="https://github.com/optiland/optiland/commit/a9e544a2e058f1c1b64606e9ce90e6dc103efee1">commit a9e544a2 (#1109)</a> (fixed on main for real rays; the PR page is gone), <a href="https://github.com/optiland/optiland/issues/1210">#1210</a> (paraxial path).</span></li>
     <li><b>2. Paraxial engine is wrong with a fold mirror.</b> The exit pupil and the reference image height are wrong in the folded file, which breaks distortion and grid distortion. <span class="chip warn">Worked around by unfolding</span> <span class="src">Upstream: <a href="https://github.com/optiland/optiland/issues/1210">#1210</a>.</span></li>
     <li><b>3. Ideal lens is not perfect off axis.</b> Its optical-path term is correct only for an on-axis point. This blocks RMS wavefront, Strehl, PSF and MTF for any design with a paraxial objective, and telecentric layouts fail outright. RayCrafter works around it for its own wavefront, Strehl and PSF, not for the MTF. <span class="chip bad">Open upstream</span> <span class="src">Upstream: <a href="https://github.com/optiland/optiland/issues/1248">#1248</a>, <a href="https://github.com/optiland/optiland/issues/1110">#1110</a> (exit pupil at infinity; closed after 0.6.3).</span></li>
     <li><b>4. Surface comments dropped on import.</b> Cosmetic; re-attached from the .ZMX for this page. <span class="chip warn">Worked around</span> <span class="src">Upstream: <a href="https://github.com/optiland/optiland/issues/1249">#1249</a> (filed as a feature request).</span></li>
@@ -571,7 +571,7 @@ uv run python -m evaluation_tools.build_summary                # regenerates all
   </details>
 </section>
 
-<footer>Generated 2026-12-16. Optiland 0.6.3; RayCrafter 0.0.16.dev277+ga39839bb6 (commit a39839bb6f, with Optiland 0.6.3). Zemax values come from the exported plots in <code>Authors_reference_output/</code>.</footer>
+<footer>Generated 2026-12-17. Optiland 0.6.3; RayCrafter 0.0.16.dev277+ga39839bb6 (commit a39839bb6f, with Optiland 0.6.3). Zemax values come from the exported plots in <code>Authors_reference_output/</code>.</footer>
 </main>
 </div>
 

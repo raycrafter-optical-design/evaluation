@@ -3,6 +3,9 @@ issues page. (A design's page has its own frame, ``page_wrapper.html``.)
 
 Each page sits at a different depth, so every link is written from ``depth``, the number of
 folders between the page and the repository root.
+
+The colours, lettering and the top bar above every page come from the theme shared by the RayCrafter
+sites, served from raycrafter.org (raycrafter-docs, ``theme/``).
 """
 
 from __future__ import annotations
@@ -25,12 +28,11 @@ FRAME = """<!doctype html>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>@@TITLE@@</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@500;600;700&family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="https://raycrafter.org/theme/theme.css">
 <link rel="stylesheet" href="@@ROOT@@style.css">
 </head>
 <body>
+<script src="https://raycrafter.org/theme/topbar.js" data-section="validation"></script>
 <div class="wrap" style="grid-template-columns:minmax(0,1fr)">
 <main>
 @@BAR@@
