@@ -99,12 +99,10 @@ def glance_row_html(entry: dict) -> str:
         link = f"<b>{title}</b>"
     else:
         counts = ""
-        if entry["kind"] == FROM_ZEMAX:
-            counts += counts_html("Optiland", entry["counts"])
-        if entry["kind"] == BLACKBOX:
-            counts += counts_html("Surrogate", entry["counts"])
         if "raycrafter_counts" in entry:
             counts += counts_html("RayCrafter", entry["raycrafter_counts"])
+        if entry["kind"] in (FROM_ZEMAX, BLACKBOX):  # a black box: its surrogate, in Optiland
+            counts += counts_html("Optiland", entry["counts"])
         link = f'<a href="{html.escape(page_link(entry))}">{title}</a>'
     spread = ""
     if entry.get("zemax_spread"):
