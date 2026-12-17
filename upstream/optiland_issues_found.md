@@ -442,7 +442,7 @@ with tempfile.TemporaryDirectory() as folder:
 
 **Tracked in:** [#20](https://github.com/raycrafter-optical-design/evaluation/issues/20)
 
-**Upstream:** not yet filed. No existing report found (searched 2026-12-17: issues, PRs and discussions). PR diffs ready.
+**Upstream:** [#1383](https://github.com/optiland/optiland/issues/1383) (ours), filed 2026-12-17 after a search found no existing report (issues, PRs and discussions); our PR is on the fork branch `fix/zemax-writer-utf16-1383`.
 
 **Symptom:** OpticStudio 2024 R1.03 reads a ZMX file without a byte order mark as a single-byte encoding. A UTF-8 file whose name began `Ø25.4` was saved again by Zemax with a name beginning `Ã`. The file tested was Thorlabs' text for LB1676 saved as UTF-8, not one written by Optiland; Optiland writes the same encoding:
 

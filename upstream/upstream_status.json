@@ -70,8 +70,8 @@
    "importance": "low"
   },
   "15": {
-   "status": "unfiled",
-   "note": "Draft ready; PR diffs prepared (master 97007f86).",
+   "status": "filed",
+   "note": "Our report #1383, filed 2026-12-17; our PR is prepared (fork branch fix/zemax-writer-utf16-1383).",
    "found": "2026-12-01",
    "complexity": "low",
    "importance": "low"
