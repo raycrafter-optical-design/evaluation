@@ -3,7 +3,7 @@
 How well do [Optiland](https://github.com/optiland/optiland) and
 [RayCrafter](https://github.com/raycrafter-optical-design/raycrafter) reproduce Zemax OpticStudio?
 This repository answers that one optical design at a time, and publishes the results at
-**[raycrafter-optical-design.github.io/evaluation](https://raycrafter-optical-design.github.io/evaluation/)**.
+**[raycrafter.org/evaluation](https://raycrafter.org/evaluation/)**.
 
 It is a high-level integration test for RayCrafter. RayCrafter uses Optiland as its ray-tracing
 engine, so the aim is for Optiland to reproduce Zemax and for RayCrafter to inherit that accuracy.
@@ -38,7 +38,7 @@ S, the row is **Zemax unsure**, as Zemax cannot referee it. Every scale, with it
 
 ## Work in progress
 
-1. The [site](https://raycrafter-optical-design.github.io/evaluation/) shows where the tools fall
+1. The [site](https://raycrafter.org/evaluation/) shows where the tools fall
    short of Zemax. Problems in Optiland are drafted as
    [issues labelled Upstream](https://github.com/raycrafter-optical-design/evaluation/issues?q=is%3Aissue+state%3Aopen+label%3AUpstream),
    to be filed with Optiland and closed once fixed there. The [`upstream/`](upstream/) folder

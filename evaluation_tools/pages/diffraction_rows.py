@@ -57,7 +57,7 @@ DESIGNS_FOLDER = REPO_ROOT / "designs" / "from_raycrafter"
 CUT_BEAM_TEST_DESIGN = "fold_periscope_clipping_mirror"
 CUT_BEAM_TEST_FIELD = 1
 CUT_BEAM_TEST_PAGE = (
-    "https://raycrafter-optical-design.github.io/evaluation/designs/from_raycrafter/"
+    "https://raycrafter.org/evaluation/designs/from_raycrafter/"
     f"{CUT_BEAM_TEST_DESIGN}/HTML_summary/"
 )
 RAYCRAFTER_STREHL_NOTE = (
