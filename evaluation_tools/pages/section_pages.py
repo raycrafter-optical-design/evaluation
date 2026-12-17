@@ -51,7 +51,7 @@ SECTION_LEDES = {
     BLACKBOX_KIND: (
         "A vendor's black-box lens, which only Zemax can trace, compared through a surrogate "
         "fitted to rays through it. RayCrafter builds each design from its surrogate parts; the "
-        "Surrogate counts are of the same surrogate in Optiland, so they include Optiland's own "
+        "Optiland counts are of the same surrogate in Optiland, so they include Optiland's own "
         "failings (such as its paraxial trace). One sub-section for each black box, with its "
         "designs under it."
     ),
@@ -90,10 +90,10 @@ def black_box_name(entry: dict) -> str:
 def tile_counts(kind: str, entries: list[dict]) -> list[tuple[str, dict[str, int]]]:
     """The (tool, summed counts) lines of one kind's tile."""
     if kind == FROM_ZEMAX:
-        lines = [("Optiland", sum_counts(entries, "counts"))]
+        lines = []
         if any("raycrafter_counts" in entry for entry in entries):
             lines.append(("RayCrafter", sum_counts(entries, "raycrafter_counts")))
-        return lines
+        return lines + [("Optiland", sum_counts(entries, "counts"))]
     if kind == FROM_RAYCRAFTER:
         return [("RayCrafter", sum_counts(entries, "raycrafter_counts"))] if entries else []
     if not entries:
@@ -103,13 +103,14 @@ def tile_counts(kind: str, entries: list[dict]) -> list[tuple[str, dict[str, int
         if any("raycrafter_counts" in entry for entry in entries)
         else []
     )
-    return lines + [("Surrogate", sum_counts(entries, "counts"))]
+    # Optiland runs the same surrogate as RayCrafter: the black box itself only Zemax can trace.
+    return lines + [("Optiland", sum_counts(entries, "counts"))]
 
 
 def tile_note(kind: str, members: list[dict]) -> str:
     """The one line under the number of designs in a tile."""
     if kind == FROM_ZEMAX:
-        return "Made in Zemax; Optiland and RayCrafter run against it."
+        return "Made in Zemax; RayCrafter and Optiland run against it."
     if kind == FROM_RAYCRAFTER:
         waiting = sum(1 for entry in members if "raycrafter_counts" not in entry)
         suffix = f"; {waiting} awaiting a Zemax run" if waiting else ""
