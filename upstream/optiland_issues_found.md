@@ -442,7 +442,7 @@ with tempfile.TemporaryDirectory() as folder:
 
 **Tracked in:** [#20](https://github.com/raycrafter-optical-design/evaluation/issues/20)
 
-**Upstream:** not yet filed.
+**Upstream:** not yet filed. No existing report found (searched 2026-12-17: issues, PRs and discussions). PR diffs ready.
 
 **Symptom:** OpticStudio 2024 R1.03 reads a ZMX file without a byte order mark as a single-byte encoding. A UTF-8 file whose name began `Ø25.4` was saved again by Zemax with a name beginning `Ã`. The file tested was Thorlabs' text for LB1676 saved as UTF-8, not one written by Optiland; Optiland writes the same encoding:
 
@@ -473,7 +473,7 @@ with tempfile.TemporaryDirectory() as folder:
 
 **Cause:** `fileio/zemax/writer/exporter.py`, `save_zemax_file`, opens the file with `encoding="utf-8"`, although its docstring says UTF-16 LE (unchanged on main, checked 2026-12-01).
 
-**Fix:** write UTF-16 LE with a byte order mark, as OpticStudio does. A singlet written that way opened correctly, but its text is all ASCII, so non-ASCII text in UTF-16 has not been tried. Easy enough to offer as a PR.
+**Fix:** write UTF-16 LE with a byte order mark, as OpticStudio does. A singlet written that way opened correctly, but its text was all ASCII. OpticStudio does read non-ASCII text from such files: Thorlabs' MPD129-G01 and MPD269-G01 files are UTF-16 with a byte order mark, and OpticStudio 24.1.3 prints their names (`Ø25.4 mm, ... 90° OAP`) intact in every analysis header. A UTF-16 file written by Optiland with non-ASCII text has not been opened in OpticStudio. [`patches/zemax_writer_utf16.master.patch`](patches/zemax_writer_utf16.master.patch) (with tests; against `master` 97007f86; Optiland's suite, run file by file, gives the same results with and without it, the only failures and native crashes being ones `master` has on this Mac too) and [`.0.6.3.patch`](patches/zemax_writer_utf16.0.6.3.patch).
 
 ## 16. A floating stop is read and written at the wrong size — CONFIRMED in Zemax, fixed on main
 

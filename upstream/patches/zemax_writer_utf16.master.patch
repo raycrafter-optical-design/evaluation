@@ -12,10 +12,10 @@ index 98196399..504e2f4d 100644
  
  
 diff --git a/tests/test_fileio/test_zemax_agf.py b/tests/test_fileio/test_zemax_agf.py
-index d79590e0..51e3cdc2 100644
+index c699eb7d..21478be1 100644
 --- a/tests/test_fileio/test_zemax_agf.py
 +++ b/tests/test_fileio/test_zemax_agf.py
-@@ -158,7 +158,7 @@ def test_round_trip_keeps_the_agf_glass(tmp_path, set_test_backend):
+@@ -156,7 +156,7 @@ def test_round_trip_keeps_the_agf_glass(tmp_path, set_test_backend):
      optic = load_zemax_file(_zmx(tmp_path, "GLAS SF5 0 0"), agf_dirs=agf)
      out = tmp_path / "out.zmx"
      save_zemax_file(optic, str(out))
@@ -25,10 +25,10 @@ index d79590e0..51e3cdc2 100644
      assert "GLAS SF5 0 0 " in text
      glass = _glass(load_zemax_file(str(out), agf_dirs=agf))
 diff --git a/tests/test_fileio/test_zemax_glass_resolution.py b/tests/test_fileio/test_zemax_glass_resolution.py
-index c717c259..10b2c03b 100644
+index bb3f103e..2ae60f3f 100644
 --- a/tests/test_fileio/test_zemax_glass_resolution.py
 +++ b/tests/test_fileio/test_zemax_glass_resolution.py
-@@ -202,6 +202,6 @@ class TestRoundTrip:
+@@ -207,6 +207,6 @@ class TestRoundTrip:
  
          out = tmp_path / "round_trip.zmx"
          save_zemax_file(optic, str(out))
