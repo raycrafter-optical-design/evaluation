@@ -3,9 +3,9 @@
  "links": {
   "1": [
    [
-    "PR #1109",
-    "https://github.com/optiland/optiland/pull/1109",
-    "fixed on main for real rays"
+    "commit a9e544a2 (#1109)",
+    "https://github.com/optiland/optiland/commit/a9e544a2e058f1c1b64606e9ce90e6dc103efee1",
+    "fixed on main for real rays; the PR page is gone"
    ],
    [
     "#1210",
@@ -43,7 +43,7 @@
    [
     "#1247",
     "https://github.com/optiland/optiland/issues/1247",
-    ""
+    "closed"
    ],
    [
     "PR #1266",
@@ -53,16 +53,16 @@
   ],
   "6": [
    [
-    "#1247",
-    "https://github.com/optiland/optiland/issues/1247",
-    ""
+    "#1254",
+    "https://github.com/optiland/optiland/issues/1254",
+    "split out of #1247, open"
    ]
   ],
   "7": [
    [
-    "#1247",
-    "https://github.com/optiland/optiland/issues/1247",
-    ""
+    "#1255",
+    "https://github.com/optiland/optiland/issues/1255",
+    "split out of #1247, open"
    ]
   ],
   "8": [
@@ -319,12 +319,12 @@
    [
     "#1361",
     "https://github.com/optiland/optiland/issues/1361",
-    ""
+    "ours, closed"
    ],
    [
     "PR #1362",
     "https://github.com/optiland/optiland/pull/1362",
-    "our fix, open"
+    "our fix, merged"
    ]
   ],
   "19": [

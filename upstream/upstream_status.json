@@ -3,7 +3,7 @@
  "statuses": {
   "1": {
    "status": "merged",
-   "note": "Real-ray path fixed on main (PR #1109); the paraxial path is open in #1210."
+   "note": "Real-ray path fixed on main by commit a9e544a2 (#1109; the PR page is gone); the paraxial path is open in #1210."
   },
   "2": {
    "status": "filed",
@@ -18,16 +18,16 @@
    "note": "#1249 (ours) is labelled good first issue; another user offered to take it. No PR yet."
   },
   "5": {
-   "status": "filed",
-   "note": "SCBD read by PR #1266 on main (2026-12-08, unreleased); #1247 closed. Pickups (PPAR) and multi-configuration data are still open as #1254 and #1255, warnings as #1252."
+   "status": "merged",
+   "note": "SCBD read by PR #1266 on main (2026-12-08, unreleased); #1247 closed. Its other parts were split out: pickups #1254 (problem 6), multi-configuration #1255 (problem 7), warnings #1252."
   },
   "6": {
    "status": "filed",
-   "note": "Covered by #1247."
+   "note": "Split out of #1247 (closed) as #1254, open."
   },
   "7": {
    "status": "filed",
-   "note": "Covered by #1247."
+   "note": "Split out of #1247 (closed) as #1255, open."
   },
   "8": {
    "status": "filed",
@@ -268,8 +268,8 @@
    "importance": "low"
   },
   "48": {
-   "status": "filed",
-   "note": "#1361 and our fix, PR #1362, filed 2026-12-14; open.",
+   "status": "merged",
+   "note": "Our #1361 and our fix PR #1362, merged 2026-12-15; unreleased.",
    "found": "2026-12-05",
    "complexity": "low",
    "importance": "medium"

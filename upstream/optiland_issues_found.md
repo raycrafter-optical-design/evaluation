@@ -30,7 +30,7 @@ Each entry is tracked by an issue labelled [`Upstream`](https://github.com/raycr
 
 **Tracked in:** [#21](https://github.com/raycrafter-optical-design/evaluation/issues/21)
 
-**Upstream:** [PR #1109](https://github.com/optiland/optiland/pull/1109) (fixed on main for real rays), [#1210](https://github.com/optiland/optiland/issues/1210) (paraxial path).
+**Upstream:** commit [a9e544a2](https://github.com/optiland/optiland/commit/a9e544a2e058f1c1b64606e9ce90e6dc103efee1) (#1109, whose PR page is gone; fixed on main for real rays), [#1210](https://github.com/optiland/optiland/issues/1210) (paraxial path).
 
 **File:** `optiland/interactions/thin_lens_interaction_model.py`, `interact_real_rays`.
 
@@ -229,7 +229,7 @@ and the lens should add `W(a, V - 1/f) - W(a, V)`. With a = 0 and V = 0 that is 
 
 **Tracked in:** [#23](https://github.com/raycrafter-optical-design/evaluation/issues/23)
 
-**Upstream:** [#1247](https://github.com/optiland/optiland/issues/1247).
+**Upstream:** [#1247](https://github.com/optiland/optiland/issues/1247) (closed); fixed on main by [PR #1266](https://github.com/optiland/optiland/pull/1266), merged 2026-12-08, unreleased.
 
 **Found with:** `designs/from_zemax/twinkle_excitation` (the 45° dichroic plate, Zemax surfaces 34 and 35).
 
@@ -241,7 +241,7 @@ and the lens should add `W(a, V - 1/f) - W(a, V)`. With a = 0 and V = 0 that is 
 
 **Tracked in:** [#23](https://github.com/raycrafter-optical-design/evaluation/issues/23)
 
-**Upstream:** [#1247](https://github.com/optiland/optiland/issues/1247).
+**Upstream:** [#1254](https://github.com/optiland/optiland/issues/1254), open (split out of #1247, which is closed).
 
 Values stored in the file are loaded as numbers, so an unedited file is right. A pickup (the galvo return tilt is −1 × the galvo tilt) is lost, so editing the galvo angle in Optiland leaves the return break at its old value. Workaround: `zemax_text.apply_pickups`. RayCrafter should keep pickups if it lets the user edit a design.
 
@@ -249,7 +249,7 @@ Values stored in the file are loaded as numbers, so an unedited file is right. A
 
 **Tracked in:** [#23](https://github.com/raycrafter-optical-design/evaluation/issues/23)
 
-**Upstream:** [#1247](https://github.com/optiland/optiland/issues/1247).
+**Upstream:** [#1255](https://github.com/optiland/optiland/issues/1255), open (split out of #1247, which is closed).
 
 Optiland loads configuration 1 only. The TWINKLE galvo angles (22 configurations in the excitation file, 18 in the scan lens) are all configuration data, so 21 of 22 are lost with no message. Workaround: `zemax_text.set_galvo_angle` writes any configuration's value into the file text and reloads. (The excitation file lists −4° twice and has no −3°; that is in the Zemax file, not an import problem.)
 
@@ -923,7 +923,7 @@ Also: the *Seidel coefficients, sizes* row fails because of the r^4 term (entry 
 
 **Tracked in:** [#133](https://github.com/raycrafter-optical-design/evaluation/issues/133).
 
-**Upstream:** [#1361](https://github.com/optiland/optiland/issues/1361) and [PR #1362](https://github.com/optiland/optiland/pull/1362) (ours), filed 2026-12-14, open. No earlier report found (issues, PRs and discussions; #879, a weighted wavefront RMS, is related). Same on 0.6.3 and main a2586a3b.
+**Upstream:** [#1361](https://github.com/optiland/optiland/issues/1361) and [PR #1362](https://github.com/optiland/optiland/pull/1362) (ours), filed 2026-12-14; the PR was merged 2026-12-15, unreleased. No earlier report found (issues, PRs and discussions; #879, a weighted wavefront RMS, is related). Same on 0.6.3 and main a2586a3b.
 
 **File:** `optiland/analysis/spot_diagram/core.py`, `SpotDiagram.rms_spot_radius`: `sqrt(mean(x**2 + y**2))`, unweighted, as is the centroid; `RmsSpotSizeVsField` uses it.
 
