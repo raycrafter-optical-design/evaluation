@@ -442,7 +442,7 @@ with tempfile.TemporaryDirectory() as folder:
 
 **Tracked in:** [#20](https://github.com/raycrafter-optical-design/evaluation/issues/20)
 
-**Upstream:** [#1383](https://github.com/optiland/optiland/issues/1383) and [PR #1384](https://github.com/optiland/optiland/pull/1384) (ours), filed 2026-12-17 after a search found no existing report (issues, PRs and discussions); open. The PR applies to `master` 97007f86.
+**Upstream:** [#1383](https://github.com/optiland/optiland/issues/1383) and [PR #1384](https://github.com/optiland/optiland/pull/1384) (ours), filed 2026-12-17 after a search found no existing report (issues, PRs and discussions). The PR was merged the same day and #1383 closed; unreleased. It applied to `master` 97007f86.
 
 **Symptom:** OpticStudio 2024 R1.03 reads a ZMX file without a byte order mark as a single-byte encoding. A UTF-8 file whose name began `Ø25.4` was saved again by Zemax with a name beginning `Ã`. The file tested was Thorlabs' text for LB1676 saved as UTF-8, not one written by Optiland; Optiland writes the same encoding:
 
@@ -600,7 +600,7 @@ On main this raises `ValueError: Surface 1: glass SF5 is not in the GCAT catalog
 
 **Tracked in:** [#9](https://github.com/raycrafter-optical-design/evaluation/issues/9)
 
-**Upstream:** [#1356](https://github.com/optiland/optiland/issues/1356) (ours) and [PR #1358](https://github.com/optiland/optiland/pull/1358) (ours), filed 2026-12-14 after a search found no existing report; open. The PR applies to `master` a2586a3b.
+**Upstream:** [#1356](https://github.com/optiland/optiland/issues/1356) (ours) and [PR #1358](https://github.com/optiland/optiland/pull/1358) (ours), filed 2026-12-14 after a search found no existing report; open. The maintainer approved the PR and, on 2026-12-17, asked for a rebase onto `master` (his CI timeout fix #1367 came after our branch); done and pushed the same day, now at `master` d0054ce2, tests and ruff clean. He merges once CI passes.
 
 **Symptom:** `_encode_parameters` (`fileio/zemax/writer/encoder.py`) writes a `PARM` only if `abs(val) > 1e-16`. High-order coefficients are often smaller: on Thorlabs AL7560 the dropped terms add about 0.27 mm of sag at the rim. Reproduction and one-line fix in the tracking issue.
 
@@ -640,7 +640,7 @@ On main this raises `ValueError: Surface 1: glass SF5 is not in the GCAT catalog
 
 **Tracked in:** [#19](https://github.com/raycrafter-optical-design/evaluation/issues/19)
 
-**Upstream:** `GCAT` fixed on main by [PR #942](https://github.com/optiland/optiland/pull/942) (not ours, merged 2026-10-14), not yet released; `PARM 2`: [#1381](https://github.com/optiland/optiland/issues/1381) and [PR #1382](https://github.com/optiland/optiland/pull/1382) (ours), filed 2026-12-17 after a search found no existing report; open. The PR applies to `master` 97007f86.
+**Upstream:** `GCAT` fixed on main by [PR #942](https://github.com/optiland/optiland/pull/942) (not ours, merged 2026-10-14), not yet released; `PARM 2`: [#1381](https://github.com/optiland/optiland/issues/1381) and [PR #1382](https://github.com/optiland/optiland/pull/1382) (ours), filed 2026-12-17 after a search found no existing report. The PR was merged the same day and #1381 closed; unreleased, so both parts are now on `main`. It applied to `master` 97007f86.
 
 **Symptom:** Zemax may not search the catalogue that holds an old glass name; without `PARM 2` (OPD mode) wavefront results differ. In OpticStudio 24.1.3, `ideal_lens_behind_aberrated_singlet` at 10° has the same RMS spot in modes 1 and 0 (0.152 mm) but an RMS wavefront of 15.99 and 29.22 waves. The four lens files designed in OpticStudio that we have carry `PARM 2 1`; OpticStudio has not been run on a file written by Optiland.
 
@@ -686,7 +686,7 @@ On main this raises `ValueError: Surface 1: glass SF5 is not in the GCAT catalog
 
 **Tracked in:** [#80](https://github.com/raycrafter-optical-design/evaluation/issues/80)
 
-**Upstream:** [optiland#1370](https://github.com/optiland/optiland/issues/1370) (ours, 2026-12-15) and our [PR #1372](https://github.com/optiland/optiland/pull/1372) (Schott's 2012 catalogue formula; it also fixes the table holding 1.5203 beyond 0.656 µm, 8e-3 off at 1.06 µm). Reproduction: [`repro_material_b270_four_digit_table.py`](repro_material_b270_four_digit_table.py), run `python upstream/repro_material_b270_four_digit_table.py` (Optiland 0.6.3: -8.1e-5 at 0.5876 µm, -1.1e-4 at 0.546074 µm). RayCrafter ships Zemax's formula (raycrafter#216).
+**Upstream:** [optiland#1370](https://github.com/optiland/optiland/issues/1370) (ours, 2026-12-15) and our [PR #1372](https://github.com/optiland/optiland/pull/1372), merged 2026-12-17 (unreleased; #1370 closed) (Schott's 2012 catalogue formula; it also fixes the table holding 1.5203 beyond 0.656 µm, 8e-3 off at 1.06 µm). Reproduction: [`repro_material_b270_four_digit_table.py`](repro_material_b270_four_digit_table.py), run `python upstream/repro_material_b270_four_digit_table.py` (Optiland 0.6.3: -8.1e-5 at 0.5876 µm, -1.1e-4 at 0.546074 µm). RayCrafter ships Zemax's formula (raycrafter#216).
 
 **Symptom:** at 0.546074 um, `Material("B270")` gives 1.525100 and Zemax (SCHOTT catalogue, OpticStudio 2024 R1.03) 1.525209. On the TWINKLE collection optics, where the aspheric condenser is B270, rays at the detector move by up to 0.011 mm and the focal length by 0.6% (2296.77 against 2310.18 mm).
 

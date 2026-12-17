@@ -70,8 +70,8 @@
    "importance": "low"
   },
   "15": {
-   "status": "filed",
-   "note": "Our report #1383 and our PR #1384, filed 2026-12-17; open.",
+   "status": "merged",
+   "note": "Our report #1383 and our PR #1384, merged 2026-12-17; unreleased.",
    "found": "2026-12-01",
    "complexity": "low",
    "importance": "low"
@@ -90,7 +90,7 @@
   },
   "19": {
    "status": "filed",
-   "note": "Our report #1356 and our PR #1358, filed 2026-12-14; open."
+   "note": "Our report #1356 and our PR #1358, filed 2026-12-14; open. The maintainer approved it and asked for a rebase onto master (done 2026-12-17); he merges once CI passes."
   },
   "20": {
    "status": "merged",
@@ -105,8 +105,8 @@
    "note": "Our issue #1250; fixed by another user's PR #1256 on main (2026-12-02), unreleased."
   },
   "23": {
-   "status": "filed",
-   "note": "GCAT part fixed on main by PR #942 (not ours, merged 2026-10-14; unreleased). PARM 2: our report #1381 and our PR #1382, filed 2026-12-17; open.",
+   "status": "merged",
+   "note": "GCAT fixed on main by PR #942 (not ours, merged 2026-10-14). PARM 2: our report #1381 and our PR #1382, merged 2026-12-17. Both unreleased.",
    "found": "2026-12-01",
    "complexity": "low",
    "importance": "medium"
@@ -119,8 +119,8 @@
    "importance": "high"
   },
   "25": {
-   "status": "filed",
-   "note": "Our report #1370 and our PR #1372 (2026-12-15), with Schott's catalogue formula.",
+   "status": "merged",
+   "note": "Our report #1370 and our PR #1372, merged 2026-12-17 (Schott's catalogue formula); unreleased.",
    "found": "2026-12-02",
    "complexity": "low",
    "importance": "medium"

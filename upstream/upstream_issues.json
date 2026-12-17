@@ -102,12 +102,12 @@
    [
     "#1383",
     "https://github.com/optiland/optiland/issues/1383",
-    "ours"
+    "ours, closed"
    ],
    [
     "PR #1384",
     "https://github.com/optiland/optiland/pull/1384",
-    "our fix, open"
+    "our fix, merged"
    ]
   ],
   "17": [
@@ -174,12 +174,12 @@
    [
     "#1381",
     "https://github.com/optiland/optiland/issues/1381",
-    "ours, PARM 2"
+    "ours, PARM 2, closed"
    ],
    [
     "PR #1382",
     "https://github.com/optiland/optiland/pull/1382",
-    "ours, PARM 2"
+    "our fix, PARM 2, merged"
    ]
   ],
   "24": [
@@ -208,12 +208,12 @@
    [
     "#1370",
     "https://github.com/optiland/optiland/issues/1370",
-    "issue"
+    "ours, closed"
    ],
    [
     "PR #1372",
     "https://github.com/optiland/optiland/pull/1372",
-    "our fix"
+    "our fix, merged"
    ]
   ],
   "26": [
@@ -348,7 +348,7 @@
    [
     "PR #1358",
     "https://github.com/optiland/optiland/pull/1358",
-    "ours"
+    "our fix, approved, being rebased onto master"
    ]
   ]
  }
