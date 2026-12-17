@@ -640,7 +640,7 @@ On main this raises `ValueError: Surface 1: glass SF5 is not in the GCAT catalog
 
 **Tracked in:** [#19](https://github.com/raycrafter-optical-design/evaluation/issues/19)
 
-**Upstream:** `GCAT` fixed on main by [PR #942](https://github.com/optiland/optiland/pull/942) (not ours, merged 2026-10-14), not yet released; `PARM 2`: [#1381](https://github.com/optiland/optiland/issues/1381) (ours), filed 2026-12-17 after a search found no existing report; our PR is on the fork branch `fix/zemax-paraxial-opd-mode-1381`.
+**Upstream:** `GCAT` fixed on main by [PR #942](https://github.com/optiland/optiland/pull/942) (not ours, merged 2026-10-14), not yet released; `PARM 2`: [#1381](https://github.com/optiland/optiland/issues/1381) and [PR #1382](https://github.com/optiland/optiland/pull/1382) (ours), filed 2026-12-17 after a search found no existing report; open. The PR applies to `master` 97007f86.
 
 **Symptom:** Zemax may not search the catalogue that holds an old glass name; without `PARM 2` (OPD mode) wavefront results differ. In OpticStudio 24.1.3, `ideal_lens_behind_aberrated_singlet` at 10° has the same RMS spot in modes 1 and 0 (0.152 mm) but an RMS wavefront of 15.99 and 29.22 waves. The four lens files designed in OpticStudio that we have carry `PARM 2 1`; OpticStudio has not been run on a file written by Optiland.
 
