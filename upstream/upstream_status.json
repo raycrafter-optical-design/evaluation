@@ -105,8 +105,8 @@
    "note": "Our issue #1250; fixed by another user's PR #1256 on main (2026-12-02), unreleased."
   },
   "23": {
-   "status": "unfiled",
-   "note": "GCAT part fixed on main by PR #942 (not ours, merged 2026-10-14; unreleased). PARM 2 part: draft and PR diffs ready, not yet filed.",
+   "status": "filed",
+   "note": "GCAT part fixed on main by PR #942 (not ours, merged 2026-10-14; unreleased). PARM 2: our report #1381, filed 2026-12-17; our PR is prepared.",
    "found": "2026-12-01",
    "complexity": "low",
    "importance": "medium"
