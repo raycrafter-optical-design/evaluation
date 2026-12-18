@@ -280,7 +280,23 @@
    ]
   ],
   "37": [],
-  "38": [],
+  "38": [
+   [
+    "#1393",
+    "https://github.com/optiland/optiland/issues/1393",
+    "ours"
+   ],
+   [
+    "PR #1394",
+    "https://github.com/optiland/optiland/pull/1394",
+    "our fix, open"
+   ],
+   [
+    "#1252",
+    "https://github.com/optiland/optiland/issues/1252",
+    "related: warn on skipped keywords"
+   ]
+  ],
   "39": [
    [
     "#1391",

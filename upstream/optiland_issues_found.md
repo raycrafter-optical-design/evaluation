@@ -811,13 +811,13 @@ Also: the *Seidel coefficients, sizes* row fails because of the r^4 term (entry 
 
 ## 38. The Zemax reader ignores the file's ray aiming (RAIM) — CONFIRMED against Zemax
 
-**Tracked in:** [#94](https://github.com/raycrafter-optical-design/evaluation/issues/94) (PR ready, diffs in `upstream/patches/`).
+**Tracked in:** [#94](https://github.com/raycrafter-optical-design/evaluation/issues/94).
 
-**Upstream:** not filed. Nothing found in the git log of main.
+**Upstream:** [#1393](https://github.com/optiland/optiland/issues/1393) and [PR #1394](https://github.com/optiland/optiland/pull/1394) (ours), filed 2026-12-18 after a search found no existing report (related: #1252, warn on skipped keywords); open. The PR applies to `master` 144468dc; with the floating-stop aiming fix (#1336) now on main, it also works for a floating stop.
 
 **Symptom:** `RAIM 0 2 ...` (real ray aiming, written by OpticStudio 2024 R1.03) is not read, so paraxial aiming is used. With pupil aberration the chief ray misses the stop centre. On US02158507-1 rays at the image are 0.3 to 0.7 um off; with `set_aiming("robust")` set by hand they agree to 2e-8 mm, OPD to 3.5e-6 waves, RMS spot exactly. On US005899585 (also a floating stop and #66) up to 0.2 to 2 mm.
 
-**Repro:** [`repro_zemax_ray_aiming.py`](repro_zemax_ray_aiming.py) (chief ray 0.055 mm off the stop centre; 0 with the patch). Diffs: [`patches/zemax_ray_aiming.master.patch`](patches/zemax_ray_aiming.master.patch), `.0.6.3.patch`.
+**Repro:** [`repro_zemax_ray_aiming.py`](repro_zemax_ray_aiming.py) (chief ray 0.055 mm off the stop centre; 0 with the patch). Diffs (the master one ported to 144468dc, with a stop-centre test): [`patches/zemax_ray_aiming.master.patch`](patches/zemax_ray_aiming.master.patch), `.0.6.3.patch`.
 
 ## 39. Paraxial `FNO()` and `EPD()` are shape-(1,) arrays for a `float_by_stop_size` aperture — CONFIRMED (minor)
 

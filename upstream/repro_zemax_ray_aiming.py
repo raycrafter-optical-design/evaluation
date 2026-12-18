@@ -1,6 +1,6 @@
 """Optiland's Zemax reader ignores the file's ray aiming (``RAIM``): a file saved with real ray
-aiming is traced with paraxial aiming (issue 38 in ``optiland_issues_found.md``). Needs only
-Optiland (tested with 0.6.3)::
+aiming is traced with paraxial aiming (issue 38 in ``optiland_issues_found.md``; filed as
+optiland#1393, fix in PR #1394). Needs only Optiland (0.6.3 and master 144468dc behave the same)::
 
     uv run python upstream/repro_zemax_ray_aiming.py
 

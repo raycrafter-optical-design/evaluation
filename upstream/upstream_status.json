@@ -204,8 +204,8 @@
    "importance": "low"
   },
   "38": {
-   "status": "unfiled",
-   "note": "Draft ready; PR diffs prepared.",
+   "status": "filed",
+   "note": "Our report #1393 and our PR #1394, filed 2026-12-18; open.",
    "found": "2026-12-04",
    "complexity": "medium",
    "importance": "high"
