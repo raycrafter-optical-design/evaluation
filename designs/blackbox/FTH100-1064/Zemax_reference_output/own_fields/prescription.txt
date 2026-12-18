@@ -1,0 +1,302 @@
+System/Prescription Data
+
+File : FTH100-1064-R2A_BB.ZMX
+Title: FTH100-1064
+Date : 18/12/2026
+
+
+GENERAL LENS DATA:
+
+Surfaces                : 	               4
+Stop                    : 	               1
+System Aperture         : 	Float By Stop Size = 	6
+Clear Semi Diameter Margin    : 	Millimeters             = 	1.5 
+Fast Semi-Diameters     :	On 
+Field Unpolarized       :	On
+Convert thin film phase to ray equivalent :	On 
+J/E Conversion Method   :	X Axis Reference  
+Glass Catalogs          : 	
+Ray Aiming              :	Off
+Apodization             : 	Gaussian, factor = 	   1.00000E+00
+Reference OPD           :	Exit Pupil  
+Paraxial Rays Setting   :	Ignore Coordinate Breaks  
+Method to Compute F/#   :	Tracing Rays  
+Method to Compute Huygens Integral   : Auto
+Print Coordinate Breaks :	On
+Multi-Threading         :	On
+OPD Modulo 2 Pi         :	Off
+Temperature (C)         : 	    2.00000E+01
+Pressure (ATM)          : 	    1.00000E+00
+Adjust Index Data To Environment  :	Off
+Effective Focal Length  :	         100.008	(in air at system temperature and pressure)
+Effective Focal Length  :	         100.008	(in image space)
+Back Focal Length       :	        187.6595
+Total Track             :	        187.5304
+Image Space F/#         :	        8.334001
+Paraxial Working F/#    :	        8.334001
+Working F/#             :	        8.328875
+Image Space NA          :	      0.05988751
+Object Space NA         :	           6e-10
+Stop Radius             :	               6
+Paraxial Image Height   :	        36.39994
+Paraxial Magnification  :	               0
+Entrance Pupil Diameter :	              12
+Entrance Pupil Position :	               0
+Exit Pupil Diameter     :	        44.84026
+Exit Pupil Position     :	       -373.5697
+Field Type              : 	Angle in degrees
+Maximum Radial Field    :	              20
+Primary Wavelength [µm] :	           1.064
+Angular Magnification   :	       0.2676166
+Lens Units              :	   Millimeters
+Source Units            :	   Watts 
+Analysis Units          :	   Watts/cm^2 
+Afocal Mode Units       :	   milliradians
+MTF Units               :	   cycles/millimeter 
+Include Calculated Data in Session File  :	On 
+Include Calculated Data in Session File  :	On 
+ 
+Fields          : 3
+Field Type              : 	Angle in degrees
+ #  	   X-Value     	  Y-Value     	   Weight
+ 1 	      0.000000 	      0.000000 	      1.000000
+ 2 	      0.000000 	     14.140000 	      1.000000
+ 3 	      0.000000 	     20.000000 	      1.000000
+ 
+Vignetting Factors
+ #     	VDX     	VDY     	VCX     	VCY     	VAN
+ 1 	 0.000000 	 0.000000 	 0.000000 	 0.000000 	 0.000000
+ 2 	 0.000000 	 0.000000 	 0.000000 	 0.000000 	 0.000000
+ 3 	 0.000000 	 0.000000 	 0.000000 	 0.000000 	 0.000000
+ 
+Wavelengths     : 3
+Units: µm
+ #       	Value       	Weight
+ 1 	      1.062000 	      1.000000
+ 2 	      1.064000 	      1.000000
+ 3 	      1.066000 	      1.000000
+ 
+Predicted coordinate ABCD matrix:
+A = 	       99.97
+B = 	           0
+C = 	           0
+D = 	       99.97
+ 
+SURFACE DATA SUMMARY:
+
+Surf       	Type        	Radius        	Thickness           	Glass      	  Clear Diam   	  Chip Zone  	  Mech Diam       	   Conic        	Comment
+ OBJ	 STANDARD	       Infinity	       Infinity	                     	             0	             0	             0	              0	 
+ STO	 STANDARD	       Infinity	             39	                     	            12	             0	            12	              0	 Beam diameter
+   2	 BLACKBOX	              -	       50.69537	                    -	            75	             0	            75	              -	 FTH100-1064_BB.ZBB
+   3	 STANDARD	       Infinity	         97.835	                     	            71	             0	            71	              0	 Working Distance
+ IMA	 STANDARD	       Infinity	               	                     	      69.87064	             0	      69.87064	              0	 
+ 
+
+
+SURFACE DATA DETAIL:
+
+Surface OBJ STANDARD 
+
+Surface STO STANDARD Beam diameter
+
+Surface   2 BLACKBOX FTH100-1064_BB.ZBB
+Aperture                 : Circular Aperture
+Minimum Radius           :                0
+Maximum Radius           :             37.5
+
+Surface   3 STANDARD Working Distance
+Aperture                 : Floating Aperture
+Maximum Radius           :             35.5
+
+Surface IMA STANDARD 
+Aperture                 : Rectangular Aperture
+X Half Width             :               36
+Y Half Width             :               36
+ 
+EDGE THICKNESS DATA:
+
+Surf        	 X-Edge        	 Y-Edge
+ STO 	     39.000000 	     39.000000
+   2 	     50.695367 	     50.695367
+   3 	     97.835000 	     97.835000
+ IMA 	      0.000000 	      0.000000
+ 
+MULTI-CONFIGURATION DATA:
+
+Configuration   1:
+
+  1 Comment       :                     2D 
+  2 Config Weight :             1 
+ 
+SOLVE AND VARIABLE DATA:
+
+ Semi Diameter   1      : Fixed
+ Semi Diameter   2      : Fixed
+ Semi Diameter   3      : Fixed
+ 
+INDEX OF REFRACTION DATA:
+
+System Temperature:   20.0000 Celsius
+System Pressure   :    1.0000 Atmospheres
+Absolute air index:    1.000269 at wavelength 1.064000 µm
+Index data is relative to air at the system temperature and pressure.
+Wavelengths are measured in air at the system temperature and pressure.
+ 
+Surf                 	 Glass 	   Temp      	Pres  	   1.06200000	   1.06400000	   1.06600000
+   0 	                       	  20.00 	    1.00  	  1.0000000000	  1.0000000000	  1.0000000000	
+   1 	                       	  20.00 	    1.00  	  1.0000000000	  1.0000000000	  1.0000000000	
+   2 	                       	  20.00 	    1.00  	  1.0000000000	  1.0000000000	  1.0000000000	
+   3 	                       	  20.00 	    1.00  	  1.0000000000	  1.0000000000	  1.0000000000	
+   4 	                       	  20.00 	    1.00  	  1.0000000000	  1.0000000000	  1.0000000000	
+ 
+THERMAL COEFFICIENT OF EXPANSION DATA:
+
+Surf                  	 Glass     	   TCE * 10E-6
+  0  	                         	  0.0000000000
+  1  	                         	  0.0000000000
+  2  	                         	  0.0000000000
+  3  	                         	  0.0000000000
+  4  	                         	  0.0000000000
+ 
+GLOBAL VERTEX COORDINATES, ORIENTATIONS, AND ROTATION/OFFSET MATRICES:
+
+Reference Surface: 1
+
+Surf           	R11           	R12            	R13                 	X          	   Tilt X
+               	R21            	R22            	R23                 	Y          	   Tilt Y
+               	R31            	R32            	R33                 	Z          	   Tilt Z
+
+  1 	  1.0000000000 	  0.0000000000 	  0.0000000000 	  0.000000000E+00 	  0.000000000E+00 	Beam diameter
+    	  0.0000000000 	  1.0000000000 	  0.0000000000 	  0.000000000E+00 	  0.000000000E+00
+    	  0.0000000000 	  0.0000000000 	  1.0000000000 	  0.000000000E+00 	  0.000000000E+00
+
+  2 	  1.0000000000 	  0.0000000000 	  0.0000000000 	  0.000000000E+00 	  0.000000000E+00 	FTH100-1064_BB.ZBB
+    	  0.0000000000 	  1.0000000000 	  0.0000000000 	  0.000000000E+00 	  0.000000000E+00
+    	  0.0000000000 	  0.0000000000 	  1.0000000000 	  3.900000000E+01 	  0.000000000E+00
+
+  3 	  1.0000000000 	  0.0000000000 	  0.0000000000 	  0.000000000E+00 	  0.000000000E+00 	Working Distance
+    	  0.0000000000 	  1.0000000000 	  0.0000000000 	  0.000000000E+00 	  0.000000000E+00
+    	  0.0000000000 	  0.0000000000 	  1.0000000000 	  8.969536701E+01 	  0.000000000E+00
+
+  4 	  1.0000000000 	  0.0000000000 	  0.0000000000 	  0.000000000E+00 	  0.000000000E+00 	
+    	  0.0000000000 	  1.0000000000 	  0.0000000000 	  0.000000000E+00 	  0.000000000E+00
+    	  0.0000000000 	  0.0000000000 	  1.0000000000 	  1.875303670E+02 	  0.000000000E+00
+
+ 
+GLOBAL SURFACE CENTER OF CURVATURE POINTS:
+
+Reference Surface: 1
+
+Surf             	X              	Y              	Z
+  1              	-              	-              	- 	Beam diameter
+  2              	-              	-              	- 	FTH100-1064_BB.ZBB
+  3              	-              	-              	- 	Working Distance
+  4              	-              	-              	- 	
+ 
+ELEMENT VOLUME DATA:
+
+For centered elements with plane or spherical circular faces, exact
+volumes are computed by assuming edges are squared up to the larger
+of the front and back radial aperture.
+
+For all other elements, approximate volumes are numerically integrated
+to 0.1% accuracy. Zero volume means the volume cannot be accurately computed.
+
+Single elements that are duplicated in the Lens Data Editor
+for ray tracing purposes may be listed more than once yielding
+incorrect total mass estimates.
+
+                            	 Volume cc   	Density g/cc       	Mass g
+Total Mass:                                           	      0.000000
+ 
+F/# DATA:
+
+F/# calculations consider vignetting factors and ignore surface apertures.
+
+     Wavelength:	     	    1.062000    	     	    1.064000    	     	    1.066000    	
+#	            Field       	Tan       	Sag      	Tan       	Sag      	Tan       	Sag
+1	          0.00 (deg):	   8.3277 	   8.3277	   8.3289 	   8.3289	   8.3300 	   8.3300
+2	         14.14 (deg):	   8.5881 	   8.4124	   8.5893 	   8.4136	   8.5905 	   8.4147
+3	         20.00 (deg):	   8.8830 	   8.5042	   8.8842 	   8.5054	   8.8855 	   8.5066
+ 
+CARDINAL POINTS:
+
+Object space positions are measured with respect to surface 1.
+Image space positions are measured with respect to the image surface.
+The index in both the object space and image space is considered.
+
+                                 	Object Space           	Image Space
+W = 	1.062000	
+Focal Length          : 	         -99.994349 	          99.994349
+Focal Planes          : 	         -26.752352 	           0.113345
+Principal Planes      : 	          73.241997 	         -99.881004
+Anti-Principal Planes : 	        -126.746701 	         100.107694
+Nodal Planes          : 	          73.241997 	         -99.881004
+Anti-Nodal Planes     : 	        -126.746701 	         100.107694
+
+W = 	1.064000	(Primary)
+Focal Length          : 	        -100.008015 	         100.008015
+Focal Planes          : 	         -26.763808 	           0.129150
+Principal Planes      : 	          73.244208 	         -99.878865
+Anti-Principal Planes : 	        -126.771823 	         100.137166
+Nodal Planes          : 	          73.244208 	         -99.878865
+Anti-Nodal Planes     : 	        -126.771823 	         100.137166
+
+W = 	1.066000	
+Focal Length          : 	        -100.021616 	         100.021616
+Focal Planes          : 	         -26.775210 	           0.144877
+Principal Planes      : 	          73.246407 	         -99.876740
+Anti-Principal Planes : 	        -126.796826 	         100.166493
+Nodal Planes          : 	          73.246407 	         -99.876740
+Anti-Nodal Planes     : 	        -126.796826 	         100.166493
+ 
+PHYSICAL OPTICS PROPAGATION SETTINGS SUMMARY:
+
+ OBJ STANDARD                    
+Use Rays To Propagate To Next Surface  : Off
+Recompute Pilot Beam                   : Off
+Do Not Rescale Beam Size Using Ray Data: Off
+Use Angular Spectrum Propagator        : Off
+Use X-Axis Reference                   : Off
+Output Pilot Radius                    : Best Fit
+ STO STANDARD       Beam diameter
+Use Rays To Propagate To Next Surface  : Off
+Recompute Pilot Beam                   : Off
+Do Not Rescale Beam Size Using Ray Data: Off
+Use Angular Spectrum Propagator        : Off
+Use X-Axis Reference                   : Off
+Output Pilot Radius                    : Best Fit
+   2 BLACKBOX  FTH100-1064_BB.ZBB
+Use Rays To Propagate To Next Surface  : On
+Recompute Pilot Beam                   : Off
+Do Not Rescale Beam Size Using Ray Data: Off
+Use Angular Spectrum Propagator        : Off
+Use X-Axis Reference                   : Off
+Output Pilot Radius                    : Best Fit
+   3 STANDARD    Working Distance
+Use Rays To Propagate To Next Surface  : Off
+Recompute Pilot Beam                   : Off
+Do Not Rescale Beam Size Using Ray Data: Off
+Use Angular Spectrum Propagator        : Off
+Use X-Axis Reference                   : Off
+Output Pilot Radius                    : Best Fit
+ IMA STANDARD                    
+Use Rays To Propagate To Next Surface  : Off
+Recompute Pilot Beam                   : Off
+Do Not Rescale Beam Size Using Ray Data: Off
+Use Angular Spectrum Propagator        : Off
+Use X-Axis Reference                   : Off
+Output Pilot Radius                    : Best Fit
+ 
+FILES USED:
+
+Zemax File
+  FTH100-1064-R2A_BB.ZMX
+Session File
+  FTH100-1064-R2A_BB.SES
+Coating Data
+  COATING.DAT
+ABg Data
+  ABG_DATA.DAT
+Black Box Lens File
+  FTH100-1064_BB.ZBB
