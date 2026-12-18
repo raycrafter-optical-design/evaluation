@@ -99,6 +99,7 @@ from typing import Any
 # This is run as a script, so the repository is not installed.
 sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
 
+from evaluation_tools.blackbox.prepare_box import Probe, unfold_before_box  # noqa: E402
 from evaluation_tools.from_raycrafter.export_record import RECORD_FILE  # noqa: E402
 from evaluation_tools.from_zemax import zemax_inserted_surfaces as inserted_surfaces  # noqa: E402
 from evaluation_tools.from_zemax.duplicate_fields import (  # noqa: E402
@@ -435,6 +436,7 @@ def open_design(run: Run, source: Path) -> dict[str, Any]:
         raise SystemExit(f"Zemax did not load {source}: it has no surfaces.")
     add_glass_catalogues(run)
     inserted_surfaces.apply(run)  # a black box inside a system (evaluation #34)
+    unfold_scanner(run.zos, run.oss, run.settings)  # before the fields: it drops configurations
     set_own_fields(run)
     system = read_system(run)
     flagged = ignored_surfaces(source.read_bytes())  # numbered as in the file
@@ -443,6 +445,13 @@ def open_design(run: Run, source: Path) -> dict[str, Any]:
     if not system["wavelengths_um"][run.wavelength - 1]["primary"]:
         raise SystemExit(f"Wavelength {run.wavelength} is not the primary one in {source.name}.")
     return system
+
+
+def unfold_scanner(zos: Any, oss: Any, settings: dict[str, Any]) -> None:
+    """Where ``own_fields.unfold_before_box`` asks, take the scan mirrors out from in front of a
+    black box (``blackbox/prepare_box.py``), so that the fields do the scanning."""
+    if settings.get("own_fields", {}).get("unfold_before_box"):
+        unfold_before_box(Probe(zos, oss))
 
 
 def set_own_fields(run: Run) -> None:
