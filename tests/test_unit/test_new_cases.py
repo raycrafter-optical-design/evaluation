@@ -10,6 +10,7 @@ from evaluation_tools.from_zemax import zemax_reference
 from evaluation_tools.from_zemax.compare_raycrafter import carried_fan, shared_pupil_fan
 from evaluation_tools.from_zemax.zemax_text import drop_ignored_surfaces
 from evaluation_tools.pages import zemax_run_cases
+from evaluation_tools.pages.rows import first_order_row
 
 TEXT = "HEAD\nSURF 0\n  DISZ 1\nSURF 1\n  DISZ 4\nSURF 2\n  DISZ 2\nTOL TOFF\n"
 
@@ -71,6 +72,18 @@ def test_only_a_pupil_at_infinity_or_at_the_image_in_both_is_set_aside():
     assert check("exit_pupil_position_mm", -1.2e-5, 3.0) is None
     assert check("effective_focal_length_mm", 50.0, math.inf) is None
     assert check("effective_focal_length_mm", 1e-5, 0.0) is None
+
+
+@pytest.mark.parametrize(
+    ("ours", "theirs", "result"),
+    [(math.inf, 1e10, "match"), (500.0, 1e10, "fail"), (math.inf, 50.0, "fail")],
+)
+def test_a_focal_length_infinite_in_both_matches_and_in_one_only_fails(ours, theirs, result):
+    pairs = {"effective_focal_length_mm": ([ours], [theirs])}
+    assert first_order_row("Focal length", pairs)["result"] == result
+    # The f-number beside it is compared as before.
+    pairs["f_number"] = ([5.0], [6.0])
+    assert first_order_row("Focal length and f-number", pairs)["result"] == "fail"
 
 
 def test_a_note_for_a_row_that_does_not_exist_is_an_error():

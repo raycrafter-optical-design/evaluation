@@ -14,7 +14,7 @@ from evaluation_tools.from_raycrafter.folds import (
     zemax_layouts,
 )
 from evaluation_tools.pages.row_links import link_label
-from evaluation_tools.pages.rows import failure_phrase
+from evaluation_tools.pages.rows import failure_phrase, infinite_in_both
 from evaluation_tools.pages.zemax_run_page import figure_html
 
 ISSUES = "https://github.com/raycrafter-optical-design/raycrafter/issues"
@@ -73,6 +73,8 @@ def _cell(value: object) -> str:
 def _pair_cells(pair: dict | None) -> str:
     """Two table cells: Zemax's value, then RayCrafter's."""
     pair = pair or {}
+    if infinite_in_both(pair.get("raycrafter"), pair.get("zemax")):
+        return '<td class="num">∞</td>' * 2
     return _cell(pair.get("zemax")) + _cell(pair.get("raycrafter"))
 
 

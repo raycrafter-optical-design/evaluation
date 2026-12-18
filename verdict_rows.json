@@ -4397,6 +4397,11 @@
 "result": "match",
 "route_b": 1e-06
 },
+"raycrafter|from_raycrafter/cylinder_pcx_rectangular_90deg|Focal length": {
+"delta": 0.0,
+"result": "match",
+"route_b": 0.0001
+},
 "raycrafter|from_raycrafter/cylinder_pcx_rectangular_90deg|RMS spot radius, fields with rays stopped, against Zemax's own rays": {
 "delta": 1.7763568394002505e-13,
 "result": "match",

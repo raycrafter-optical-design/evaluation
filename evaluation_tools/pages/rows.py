@@ -157,13 +157,29 @@ F_NUMBER_NOTE = (
 )
 
 
+def infinite_in_both(ours: object, zemax_value: object) -> bool:
+    """Whether a first-order number is infinity in both: Zemax writes a large number for it
+    (3e9, 1e10). False where either is missing."""
+    if ours is None or zemax_value is None:
+        return False
+    return abs(float(zemax_value)) > tolerances.ZEMAX_INFINITY and math.isinf(float(ours))
+
+
 def first_order_row(label: str, pairs: dict[str, tuple[object, object]], note: str = "") -> dict:
     """A first-order row from ``{name: (tool's value, Zemax's value)}``: the largest relative
     difference, against ``FIRST_ORDER``, except that the ``"f_number"`` pair is Partial, not Fail,
     where its absolute difference is under ``F_NUMBER_ABSOLUTE_PARTIAL``. The row's verdict is the
-    worst of its quantities; the note says so where the absolute rule changed it."""
+    worst of its quantities; the note says so where the absolute rule changed it. A value that
+    is infinity in both agrees, and the note says which; infinity in one only fails."""
     tolerance = tolerances.FIRST_ORDER
-    percent = {name: worst_relative_percent(*pair) for name, pair in pairs.items()}
+    percent, infinite = {}, []
+    for name, pair in pairs.items():
+        values = list(zip(*pair, strict=True))
+        finite = [value for value in values if not infinite_in_both(*value)]
+        if len(finite) < len(values):
+            infinite.append(f"{name.removesuffix('_mm').replace('_', ' ')} is ∞ in both")
+        percent[name] = worst_relative_percent(*zip(*finite, strict=True)) if finite else 0.0
+    note = _sentences(note, *(text[0].upper() + text[1:] for text in infinite))
     result = row(label, largest(percent.values()), tolerance, note)
     if "f_number" not in pairs:
         return result

@@ -14,6 +14,7 @@ from evaluation_tools.pages.rows import (
     DETAIL_MARK,
     WAVEFRONT_MAP_PLANE_NOTE,
     failed,
+    infinite_in_both,
     join_notes,
     largest_of,
     number,
@@ -32,7 +33,7 @@ def nothing_to_compare(name: str, zemax_value: float, ours: float) -> str | None
     Zemax writes a large number for infinity (3e9, 1e10), and a pupil at the image is a length
     of nearly zero in both tools, whose ratio means nothing.
     """
-    if abs(zemax_value) > tolerances.ZEMAX_INFINITY and math.isinf(ours):
+    if infinite_in_both(ours, zemax_value):
         return "The exit pupil is at infinity in both"
     nearly_zero = max(abs(zemax_value), abs(ours)) < tolerances.PUPIL_AT_IMAGE_MM
     if name == "exit_pupil_position_mm" and nearly_zero:
