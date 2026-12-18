@@ -192,6 +192,11 @@ uv run make_zemax_reference.py refractor_achromat_4in_f10 refractor_ed_4in_f7 re
 uv run make_zemax_reference.py --only optimise refractor_triplet_4in_f7   # again, on a design already run
 ```
 
+Five more (`sct_*`, raycrafter #421) are Schmidt-Cassegrains RayCrafter designs, run the same way
+(`--pending` picks them up). `sct_8in_f10`'s `"optimise"` varies only the surfaces it names
+(`radius_surfaces`: the corrector's front and the secondary) and the corrector's asphere terms
+(`asphere_terms`, Par 2 to 4 of the even asphere), and holds no pair of wavelengths at one focus.
+
 Both steps were written without Zemax at hand, from ZOSPy 2.2.0's stubs, and have not yet been
 run. Each part is tried on its own; the wizard's settings, read back, are in
 `optimise/<criterion>/optimise_run.json`, tracebacks in the log.

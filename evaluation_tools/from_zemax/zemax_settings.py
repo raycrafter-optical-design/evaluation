@@ -696,12 +696,17 @@ def list_plan(design_dir: Path, settings: dict[str, Any]) -> None:
             continue
         if name == OPTIMISE:
             optimise = settings[OPTIMISE]
+            radii = optimise.get("radius_surfaces")
+            varied = f"radii of surfaces {radii}" if radii else "radii"
+            if optimise.get("asphere_terms"):
+                varied += f", asphere terms {optimise['asphere_terms']} ([surface, Par])"
+            pair = optimise.get("same_focus_wavelengths")
+            focus = f", wavelengths {pair} at one focus" if pair else ""
             print(
                 f"    Zemax's local optimiser from the file as exported, for "
-                f"{', '.join(optimise.get('criteria', ['spot']))}: radii and image distance "
-                f"varied, EFFL held at {optimise.get('focal_length_mm')} mm, wavelengths "
-                f"{optimise.get('same_focus_wavelengths')} at one focus: optimise/ (or alone, on "
-                "a design already run: --only optimise). Not yet run in Zemax"
+                f"{', '.join(optimise.get('criteria', ['spot']))}: {varied} and image distance "
+                f"varied, EFFL held at {optimise.get('focal_length_mm')} mm{focus}: optimise/ "
+                "(or alone, on a design already run: --only optimise). Not yet run in Zemax"
             )
             continue
         if name in (EVALUATION_PLANE, EVALUATION_PLANE_WHOLE):
