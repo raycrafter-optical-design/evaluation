@@ -1,0 +1,157 @@
+{
+ "status": "",
+ "aperture_type": "FloatByStopSize",
+ "aperture_value": 6.0,
+ "apodization": "Gaussian",
+ "apodization_factor": 1.0,
+ "field_type": "Angle",
+ "field_normalization": "Radial",
+ "fields": [
+  {
+   "x": 0.0,
+   "y": 0.0
+  },
+  {
+   "x": 0.0,
+   "y": 14.14
+  },
+  {
+   "x": 0.0,
+   "y": 20.0
+  }
+ ],
+ "wavelengths_um": [
+  {
+   "wavelength": 1.062,
+   "primary": false
+  },
+  {
+   "wavelength": 1.064,
+   "primary": true
+  },
+  {
+   "wavelength": 1.066,
+   "primary": false
+  }
+ ],
+ "afocal_image_space": false,
+ "ray_aiming": "Off",
+ "opd_reference": "ExitPupil",
+ "configurations": [
+  {
+   "operand": "MOFF",
+   "parameters": [
+    0,
+    0
+   ],
+   "values": [
+    "2D"
+   ]
+  },
+  {
+   "operand": "CWGT",
+   "parameters": [
+    0,
+    0
+   ],
+   "values": [
+    "1.00000000E+00"
+   ]
+  }
+ ],
+ "surfaces": [
+  {
+   "surface": 0,
+   "type": "Standard",
+   "comment": "",
+   "radius_mm": null,
+   "thickness_mm": null,
+   "conic": 0.0,
+   "material": "",
+   "material_catalogue": "AMTIR.AGF",
+   "coating": "",
+   "semi_diameter_mm": null,
+   "is_stop": false,
+   "semi_diameter_solve": "Automatic",
+   "aperture_type": "None",
+   "ignored": "False",
+   "material_solve": "Fixed",
+   "index": 1.0
+  },
+  {
+   "surface": 1,
+   "type": "Standard",
+   "comment": "Beam diameter",
+   "radius_mm": null,
+   "thickness_mm": 39.0,
+   "conic": 0.0,
+   "material": "",
+   "material_catalogue": "AMTIR.AGF",
+   "coating": "",
+   "semi_diameter_mm": 6.0,
+   "is_stop": true,
+   "semi_diameter_solve": "Fixed",
+   "aperture_type": "None",
+   "ignored": "False",
+   "material_solve": "Fixed",
+   "index": 1.0
+  },
+  {
+   "surface": 2,
+   "type": "Black Box Lens",
+   "comment": "FTH100-1064_BB.ZBB",
+   "radius_mm": null,
+   "thickness_mm": null,
+   "conic": null,
+   "material": "",
+   "material_catalogue": "AMTIR.AGF",
+   "coating": "",
+   "semi_diameter_mm": 37.5,
+   "is_stop": false,
+   "semi_diameter_solve": "Fixed",
+   "aperture_type": "CircularAperture",
+   "aperture_min_radius_mm": 0.0,
+   "aperture_max_radius_mm": 37.5,
+   "ignored": "False",
+   "material_solve": "Fixed",
+   "index": 1.0
+  },
+  {
+   "surface": 3,
+   "type": "Standard",
+   "comment": "Working Distance",
+   "radius_mm": null,
+   "thickness_mm": 97.835,
+   "conic": 0.0,
+   "material": "",
+   "material_catalogue": "AMTIR.AGF",
+   "coating": "",
+   "semi_diameter_mm": 35.5,
+   "is_stop": false,
+   "semi_diameter_solve": "Fixed",
+   "aperture_type": "FloatingAperture",
+   "ignored": "False",
+   "material_solve": "Fixed",
+   "index": 1.0
+  },
+  {
+   "surface": 4,
+   "type": "Standard",
+   "comment": "",
+   "radius_mm": null,
+   "thickness_mm": null,
+   "conic": 0.0,
+   "material": "",
+   "material_catalogue": "AMTIR.AGF",
+   "coating": "",
+   "semi_diameter_mm": 34.93531934664469,
+   "is_stop": false,
+   "semi_diameter_solve": "Automatic",
+   "aperture_type": "RectangularAperture",
+   "ignored": "False",
+   "material_solve": "Fixed",
+   "index": 1.0
+  }
+ ],
+ "flagged_ignored_in_file": []
+}

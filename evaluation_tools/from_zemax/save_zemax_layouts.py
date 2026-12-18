@@ -40,6 +40,7 @@ from evaluation_tools.from_zemax.make_zemax_reference import (  # noqa: E402
     connect,
     copy_output,
     software_versions,
+    unfold_scanner,
 )
 from evaluation_tools.from_zemax.zemax_archive import is_black_box, opened_lens_file  # noqa: E402
 from evaluation_tools.from_zemax.zemax_settings import (  # noqa: E402
@@ -152,6 +153,7 @@ def save_layouts(zos: Any, oss: Any, design_dir: Path) -> list[str]:
         tempfile.TemporaryDirectory(ignore_cleanup_errors=True) as temporary,
     ):
         oss.load(source)
+        unfold_scanner(zos, oss, settings)
         output = Path(temporary)
         record: dict[str, Any] = {
             "zmx": source.name,
