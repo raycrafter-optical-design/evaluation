@@ -1,0 +1,30 @@
+{
+ "criterion": "spot",
+ "wizard": {
+  "Type": 0,
+  "Data": 1,
+  "Reference": 0,
+  "PupilIntegrationMethod": 0,
+  "Ring": 2,
+  "Arm": 0
+ },
+ "merit_wavelengths": [
+  1
+ ],
+ "wavelength_weights": [
+  1.0,
+  1.0,
+  1.0
+ ],
+ "variable_radii_surfaces": [
+  1,
+  2,
+  3,
+  4
+ ],
+ "variable_thickness_surface": 4,
+ "initial_merit": 0.0016898110204275967,
+ "final_merit": 0.0012240540053765493,
+ "targets": 14,
+ "variables": 5
+}
