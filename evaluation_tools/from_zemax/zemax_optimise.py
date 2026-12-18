@@ -1,5 +1,5 @@
 """Zemax's optimiser started from a design RayCrafter made, for ``make_zemax_reference.py``
-(raycrafter #420).
+(raycrafter #420, #421).
 
 RayCrafter designs a refractor's objective itself (``raycrafter.core.objective_design``). This
 step asks how much better Zemax can make it: the exported file is given to Zemax's local
@@ -28,12 +28,20 @@ Opt-in, in a design's ``zemax_analyses.json`` (and added to a run that exists wi
                  "merit_wavelengths": [1], "criteria": ["spot", "wavefront"], "reason": "..."}
 
 ``focal_length_mm`` is held (``EFFL`` at the primary wavelength); ``same_focus_wavelengths``
-are the two Zemax wavelength numbers whose paraxial foci are kept together (``AXCL`` = 0);
+are the two Zemax wavelength numbers whose paraxial foci are kept together (``AXCL`` = 0), or
+null for none (a Schmidt-Cassegrain, raycrafter #421, holds no colour focus);
 ``merit_wavelengths`` (default: all) the wavelengths the wizard's spot or wavefront rows are
 made for: the others are given weight 0 while the wizard runs, then their weights are put back.
 RayCrafter makes small the d line's aberrations only, with C and F at one focus: an achromat
 cannot bring C and F to the d focus, so a merit over all three would mostly move the image.
 ``criteria`` are the wizard's data, each optimised from the file as exported.
+
+Two optional keys choose the variables, for a design where not every curved surface is free (the
+SCT's primary sets its focal ratio, an input): ``radius_surfaces``, the surface numbers whose
+radius is varied (default: every curved one, ``lens_surfaces``), and ``asphere_terms``, pairs
+[surface, parameter] of even-asphere coefficients varied (Zemax's ``Par`` numbers: 2 is the r^4
+term, 3 the r^6, ...), whose values are also written before and after. The cells are reached as
+the configurations step reaches them (``LDE.SurfaceColumn.Par<n>``, run in Zemax).
 
 Written into ``optimise/<criterion>/``:
 
@@ -86,12 +94,31 @@ def optimise_plan(settings: dict[str, Any]) -> dict[str, Any]:
     if not (isinstance(focal_length_mm, int | float) and focal_length_mm > 0):
         raise SystemExit("optimise: 'focal_length_mm' must be a number above 0.")
     pair = plan.get("same_focus_wavelengths")
-    if not (
+    if pair is not None and not (
         isinstance(pair, list)
         and len(pair) == 2
         and all(isinstance(number, int) and number >= 1 for number in pair)
     ):
-        raise SystemExit("optimise: 'same_focus_wavelengths' must be two wavelength numbers.")
+        raise SystemExit(
+            "optimise: 'same_focus_wavelengths' must be two wavelength numbers, or null."
+        )
+    radius_surfaces = plan.get("radius_surfaces")
+    if radius_surfaces is not None and not (
+        isinstance(radius_surfaces, list)
+        and all(isinstance(number, int) and number >= 1 for number in radius_surfaces)
+    ):
+        raise SystemExit("optimise: 'radius_surfaces' must be a list of surface numbers.")
+    asphere_terms = plan.get("asphere_terms", [])
+    if not (
+        isinstance(asphere_terms, list)
+        and all(
+            isinstance(term, list)
+            and len(term) == 2
+            and all(isinstance(number, int) and number >= 1 for number in term)
+            for term in asphere_terms
+        )
+    ):
+        raise SystemExit("optimise: 'asphere_terms' must be [surface, parameter] pairs.")
     criteria = plan.get("criteria", ["spot"])
     if not (criteria and all(criterion in WIZARD_DATA for criterion in criteria)):
         raise SystemExit(f"optimise: 'criteria' must be some of {sorted(WIZARD_DATA)}.")
@@ -107,6 +134,8 @@ def optimise_plan(settings: dict[str, Any]) -> dict[str, Any]:
         "pair": pair,
         "merit_wavelengths": merit_wavelengths,
         "criteria": criteria,
+        "radius_surfaces": radius_surfaces,
+        "asphere_terms": [tuple(term) for term in asphere_terms],
     }
 
 
@@ -141,9 +170,14 @@ def lens_surfaces(run: Any) -> list[int]:
     return numbers
 
 
+def asphere_cell(run: Any, surface: int, parameter: int) -> Any:
+    """The editor cell of an even asphere's coefficient (``Par<parameter>`` of ``surface``)."""
+    column = getattr(run.zos.ZOSAPI.Editors.LDE.SurfaceColumn, f"Par{parameter}")
+    return run.oss.LDE.GetSurfaceAt(surface).GetSurfaceCell(column)
+
+
 def state(run: Any, plan: dict[str, Any], fields: list[tuple[float, float]]) -> dict[str, Any]:
     """The numbers written before and after: the prescription, merit and each field's beam."""
-    first, second = plan["pair"]
     surfaces = []
     for number in range(run.oss.LDE.NumberOfSurfaces):
         surface = run.oss.LDE.GetSurfaceAt(number)
@@ -160,15 +194,29 @@ def state(run: Any, plan: dict[str, Any], fields: list[tuple[float, float]]) -> 
         for wavelength in (run.wavelength, POLYCHROMATIC):
             numbers = beam_numbers(run, hx, hy, wavelength)
             beams.append({"field": field_number, "wavelength": wavelength, **numbers})
-    return {
+    numbers = {
         "merit": run.attempt("optimise merit", lambda: plain(run.oss.MFE.CalculateMeritFunction())),
         "effective_focal_length_mm": run.attempt(
             "optimise EFFL", lambda: run.operand("EFFL", 0, run.wavelength)
         ),
-        "axcl_mm": run.attempt("optimise AXCL", lambda: run.operand("AXCL", first, second, 0.0)),
         "surfaces": surfaces,
         "beams": beams,
     }
+    if plan["pair"] is not None:
+        first, second = plan["pair"]
+        numbers["axcl_mm"] = run.attempt(
+            "optimise AXCL", lambda: run.operand("AXCL", first, second, 0.0)
+        )
+    if plan["asphere_terms"]:
+        numbers["asphere_terms"] = [
+            {
+                "surface": surface,
+                "parameter": parameter,
+                "value": plain(asphere_cell(run, surface, parameter).DoubleValue),
+            }
+            for surface, parameter in plan["asphere_terms"]
+        ]
+    return numbers
 
 
 def set_wizard(run: Any, criterion: str) -> dict[str, Any]:
@@ -240,13 +288,17 @@ def optimise_once(
         restore_weights(run, weights)
     record["merit_wavelengths"] = plan["merit_wavelengths"] or "all"
     record["wavelength_weights"] = weights
-    first, second = plan["pair"]
     add_operand(run, 1, "EFFL", (0, run.wavelength), plan["focal_length_mm"])
-    add_operand(run, 2, "AXCL", (first, second), 0.0)
+    if plan["pair"] is not None:
+        first, second = plan["pair"]
+        add_operand(run, 2, "AXCL", (first, second), 0.0)
 
-    variables = lens_surfaces(run)
+    variables = plan["radius_surfaces"] or lens_surfaces(run)
     for number in variables:
         run.oss.LDE.GetSurfaceAt(number).RadiusCell.MakeSolveVariable()
+    for surface, parameter in plan["asphere_terms"]:
+        asphere_cell(run, surface, parameter).MakeSolveVariable()
+    record["variable_asphere_terms"] = [list(term) for term in plan["asphere_terms"]]
     to_image = run.oss.LDE.NumberOfSurfaces - 2  # the surface whose thickness reaches the image
     run.oss.LDE.GetSurfaceAt(to_image).ThicknessCell.MakeSolveVariable()
     record["variable_radii_surfaces"] = variables

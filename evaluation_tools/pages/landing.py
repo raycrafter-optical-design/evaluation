@@ -17,6 +17,7 @@ RAYCRAFTER_GROUPS = {
     "folds": "Folds",
     "curved_mirrors": "Curved mirrors",
     "refractor_objectives": "Refractor objectives RayCrafter designs",
+    "schmidt_cassegrains": "Schmidt-Cassegrains RayCrafter designs",
     "scanners": "Scanning mirrors part way along the path",
     "obstructions": "Obstructions",
     "cylinders": "Cylindrical lenses",

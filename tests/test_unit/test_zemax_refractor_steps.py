@@ -1,6 +1,6 @@
-"""The ``chromatic`` and ``optimise`` steps (raycrafter #420), on a made-up OpticStudio: they cannot
-be run here, so these check what they write, that their settings are checked, and that the five
-refractor designs ask for them."""
+"""The ``chromatic`` and ``optimise`` steps (raycrafter #420, #421), on a made-up OpticStudio: they
+cannot be run here, so these check what they write, that their settings are checked, and that the
+five refractor designs and the five SCTs ask for them."""
 
 import csv
 import json
@@ -15,6 +15,7 @@ from evaluation_tools.from_zemax.zemax_optimise import optimise_plan
 
 REPO = Path(__file__).resolve().parents[2]
 REFRACTORS = sorted((REPO / "designs" / "from_raycrafter").glob("refractor_*"))
+SCTS = sorted((REPO / "designs" / "from_raycrafter").glob("sct_*"))
 
 
 class Cell:
@@ -35,6 +36,10 @@ class Surface:
     def __init__(self, radius: float, thickness: float, material: str = "") -> None:
         self.Radius, self.Thickness, self.Material = radius, thickness, material
         self.RadiusCell, self.ThicknessCell = Cell(), Cell()
+        self.cells: dict[str, Cell] = {}
+
+    def GetSurfaceCell(self, column: str) -> Cell:
+        return self.cells.setdefault(column, Cell())
 
 
 class MeritRow:
@@ -111,6 +116,7 @@ def made_up_run(tmp_path: Path, settings: dict) -> reference.Run:
     )
     names = SimpleNamespace(**{name: name for name in ("EFFL", "AXCL", "RSCE")})
     columns = SimpleNamespace(**{name: name for name in ("Param1", "Param2", "Param3", "Param4")})
+    surface_columns = SimpleNamespace(**{f"Par{number}": f"Par{number}" for number in range(1, 9)})
 
     class Optimiser:
         MaxCores, InitialMeritFunction, CurrentMeritFunction, Targets, Variables = 8, 0.5, 0.4, 3, 5
@@ -129,7 +135,8 @@ def made_up_run(tmp_path: Path, settings: dict) -> reference.Run:
     zos = SimpleNamespace(
         ZOSAPI=SimpleNamespace(
             Editors=SimpleNamespace(
-                MFE=SimpleNamespace(MeritOperandType=names, MeritColumn=columns)
+                MFE=SimpleNamespace(MeritOperandType=names, MeritColumn=columns),
+                LDE=SimpleNamespace(SurfaceColumn=surface_columns),
             ),
             Tools=SimpleNamespace(Optimization=optimization),
         )
@@ -210,11 +217,45 @@ def test_the_optimise_step_on_a_made_up_run(tmp_path, monkeypatch):
     assert run.oss.saved and run.oss.saved[0].endswith("system.zmx")
 
 
+def test_the_optimise_step_varies_the_chosen_radii_and_asphere_terms(tmp_path, monkeypatch):
+    """#421: an SCT's optimise varies only some radii and its asphere's terms, holding no
+    colour focus (``same_focus_wavelengths`` null)."""
+    monkeypatch.setattr(zemax_optimise, "beam_numbers", fake_beam_numbers)
+    settings = {
+        "sampling": {},
+        "optimise": {
+            "focal_length_mm": 1016.0,
+            "same_focus_wavelengths": None,
+            "criteria": ["wavefront"],
+            "radius_surfaces": [1, 4],
+            "asphere_terms": [[2, 2], [2, 3]],
+        },
+    }
+    run = made_up_run(tmp_path, settings)
+    zemax_optimise.do_optimise(
+        run, optimise_plan(settings), lambda: {}, lambda system: [(0.0, 0.0), (0.0, 1.0)]
+    )
+    assert run.failed == []
+    record = json.loads((tmp_path / "optimise/wavefront/optimise_run.json").read_text())
+    assert record["variable_radii_surfaces"] == [1, 4]
+    assert record["variable_asphere_terms"] == [[2, 2], [2, 3]]
+    surfaces = [run.oss.LDE.GetSurfaceAt(number) for number in range(6)]
+    assert [s.RadiusCell.variable for s in surfaces] == [False, True, False, False, True, False]
+    assert surfaces[2].cells["Par2"].variable and surfaces[2].cells["Par3"].variable
+    assert "Par4" not in surfaces[2].cells
+    assert [row.TypeName for row in run.oss.MFE.rows] == ["EFFL", "RSCE"]  # no AXCL
+    before = json.loads((tmp_path / "optimise/wavefront/before.json").read_text())
+    assert "axcl_mm" not in before
+    assert [term["parameter"] for term in before["asphere_terms"]] == [2, 3]
+
+
 @pytest.mark.parametrize(
     "changed",
     [
         {"focal_length_mm": -1},
         {"same_focus_wavelengths": [2]},
+        {"radius_surfaces": [0]},
+        {"asphere_terms": [[2]]},
         {"criteria": ["strehl"]},
         {"merit_wavelengths": []},
     ],
@@ -248,3 +289,23 @@ def test_the_five_refractors_ask_for_the_new_steps():
             optimise_plan(settings)
             optimised.append(folder.name)
     assert optimised == ["refractor_achromat_4in_f10", "refractor_triplet_4in_f7"]
+
+
+def test_the_five_scts_ask_for_the_new_steps():
+    assert [path.name for path in SCTS] == [
+        "sct_14in_f10",
+        "sct_8in_f10",
+        "sct_8in_f10_flat_corrector",
+        "sct_8in_flat_secondary",
+        "sct_8in_flat_slower_primary",
+    ]
+    optimised = []
+    for folder in SCTS:
+        settings = zemax_settings.load_settings(folder)
+        names = zemax_settings.planned_systems(settings)
+        assert names[:2] == ["as_exported", zemax_settings.CHROMATIC]
+        if zemax_settings.OPTIMISE in names:
+            plan = optimise_plan(settings)
+            assert plan["pair"] is None and plan["asphere_terms"]
+            optimised.append(folder.name)
+    assert optimised == ["sct_8in_f10"]

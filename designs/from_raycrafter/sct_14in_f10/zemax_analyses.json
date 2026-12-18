@@ -1,0 +1,35 @@
+{
+ "zmx": "sct_14in_f10.zmx",
+ "as_exported": {
+  "field_type": "Angle",
+  "fields_y": [
+   0.0,
+   0.25
+  ],
+  "afocal_image_space": false,
+  "wavelengths_um": [
+   0.5875618,
+   0.4861327,
+   0.6562725
+  ],
+  "aperture_type": "FloatByStopSize",
+  "aperture_value": 177.79999999999998
+ },
+ "sampling": {
+  "ray_rings": 12,
+  "fft_pupil": "S_256x256",
+  "wavefront_map": "S_64x64",
+  "huygens_pupil": "S_128x128",
+  "huygens_image": "S_128x128",
+  "huygens_image_delta_um": [
+   1.0,
+   1.0
+  ],
+  "mtf_max_per_mm": 170.0,
+  "focus_range_mm": 0.5,
+  "encircled_energy": true
+ },
+ "chromatic": {
+  "reason": "raycrafter #421: each line's focus in Zemax, the corrector's colour"
+ }
+}

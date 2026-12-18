@@ -1,0 +1,24 @@
+{
+ "name": "sct_8in_flat_secondary",
+ "group": "schmidt_cassegrains",
+ "title": "SCT, 8 inch f/2, schmidt asphere corrector, flat, same primary secondary",
+ "summary": "RayCrafter's Schmidt-Cassegrain instrument, which it designs itself: a corrector plate 203.2 mm across (the stop), a spherical primary of f/2.00 and a flat secondary, f = 405.9 mm; collimated beams as wide as the corrector at 0 and 0.25 degrees, at the d, C and F lines; image at the d line's best focus. The secondary's shadow is a central obstruction with no vanes.",
+ "tests": "a flat secondary at normal incidence (a flat mirror RayCrafter has allowed since #421) on the same f/2 primary and tube: the focus about 220 mm in front of the primary, inside the tube, and the focal length the primary's. The telescope is designed by RayCrafter (raycrafter #421): its focal length, focus, obstruction and aberrations, the corrector an even asphere.",
+ "raycrafter_issues": [
+  421
+ ],
+ "raycrafter_project": "sct_8in_flat_secondary.raycrafter",
+ "zmx": "sct_8in_flat_secondary.zmx",
+ "wavelengths_um": [
+  0.5875618,
+  0.6562725,
+  0.4861327
+ ],
+ "lede": "A Schmidt-Cassegrain RayCrafter designs live from its aperture and focal ratios, not yet run in Zemax; the expected numbers and passes are in zemax_analyses.md.",
+ "findings": [],
+ "export_leaves_out": [
+  "- which wavelength each field has (they come back as the angles at the main wavelength, plus an on-axis field for each other wavelength)",
+  "- which lenses form an assembly (they come back as separate lenses)",
+  "- the instrument's recipe (its inputs: it comes back as plain elements)"
+ ]
+}

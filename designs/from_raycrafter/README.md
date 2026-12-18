@@ -142,6 +142,16 @@ line's focus; for the f/10 achromat and the f/7 triplet its `optimise` step says
 optimiser improves RayCrafter's design. `python -m evaluation_tools.from_raycrafter.refractor_designs`
 rebuilds their projects and settings, with RayCrafter's expected numbers in `zemax_analyses.md`.
 
+`sct_*` (added 2026-12-18, raycrafter #421, group "Schmidt-Cassegrains RayCrafter designs") are
+Schmidt-Cassegrains RayCrafter designs live from the aperture, the primary and system focal ratios and the
+back focus: the 8 inch f/10 (the default: an f/2 spherical primary, a convex spherical secondary and an
+even-asphere corrector), the same with a flat corrector plate (the spheres' spherical aberration), with a
+flat secondary at normal incidence on the same primary (the focus 223 mm inside the tube) and on an f/3.8
+primary, and a 14 inch f/10. Each is at d, F and C, 0 and 0.25 degrees, image at the d line's best focus;
+the secondary's shadow is an `OBSC` surface. `chromatic` gives each line's focus; for the default,
+`optimise` varies the corrector's radius and asphere terms and the secondary's radius (not the primary,
+whose focal ratio is an input). `python -m evaluation_tools.from_raycrafter.sct_designs` rebuilds them.
+
 `parabolic_scan_engine` (added 2026-12-16, raycrafter #367, group "scanners") is RayCrafter's example of that
 name: the parabolic scan engine of Holdsworth et al., Proc. SPIE 8011, 80112D (2011), the OAP scanner relay with
 the scanners at the OAPs' parent foci, in a U (two 90 degree OAPs of RFL 100 mm, a 5 mm beam at 790 nm, 25 scan
