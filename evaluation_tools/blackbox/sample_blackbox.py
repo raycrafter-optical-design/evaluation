@@ -55,6 +55,7 @@ import numpy as np
 # This is run as a script, so the repository is not installed.
 sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
 
+from prepare_box import fields_as_angles, unfold_before_box  # noqa: E402
 from probe_blackbox import (  # noqa: E402
     OPERANDS,
     Probe,
@@ -99,12 +100,17 @@ RANGES = {
     "LSM04": (0.75, 1.38, 9),
     # Cousa's full range (Pacific Optica: 800 to 1300 nm; its primary band is 910 to 930 nm)
     "Cousa": (0.80, 1.30, 8),
+    "TL200": (0.68, 1.60, 10),
+    "FTH100": (1.062, 1.066, 3),  # a 1064 nm lens: its file's three wavelengths
 }
 # Where a lens has its own, these replace ``REQUIRED_UM`` and ``BETWEEN_UM`` (the Thorlabs lists
 # are Rob's, for 780 to 1050 nm; Cousa's box is for 800 to 1300 nm, and the 1.09 to 1.12 um
 # wavelengths are the ones its file stores beside its 0.91 to 0.93 um ones).
-REQUIRED_BY_LENS = {"Cousa": [0.80, 0.91, 0.92, 0.93, 1.09, 1.10, 1.12, 1.30]}
-BETWEEN_BY_LENS = {"Cousa": [0.86, 1.00, 1.20]}
+REQUIRED_BY_LENS = {
+    "Cousa": [0.80, 0.91, 0.92, 0.93, 1.09, 1.10, 1.12, 1.30],
+    "FTH100": [1.064],
+}
+BETWEEN_BY_LENS = {"Cousa": [0.86, 1.00, 1.20], "FTH100": []}
 # The largest field angle (degrees) to sample, where the vendor gives a usable range wider than
 # ``FIELD_FACTOR`` times the file's own (Cousa: scan +-3 deg nominal, +-5 deg usable; 7 deg
 # covers a point 2 mm off the axis at f = 20.03 mm, which is 5.7 deg, when it is used backwards,
@@ -584,6 +590,9 @@ def sample_system(
     a black box that refuses the shortest ones of a band is sampled from the shortest it takes
     (``fall_back_to_working``), which is written to ``info.json`` as ``wavelength_fall_back``.
     """
+    settings_as_authored = read_settings(probe)
+    unfolded = unfold_before_box(probe)
+    field_angles_deg = fields_as_angles(probe)
     surfaces = read_surfaces(probe)
     settings = read_settings(probe)
     box = box_surface(surfaces)
@@ -592,7 +601,9 @@ def sample_system(
         raise RuntimeError("expected a stop on surface 1, in front of the box")
     info: dict[str, Any] = {
         "surfaces": surfaces,
-        "settings_as_authored": settings,
+        "settings_as_authored": settings_as_authored,
+        "unfolded_before_box": unfolded,
+        "field_angles_deg": field_angles_deg,  # None where the file gives angles itself
         "operands": {name: probe.operand(name) for name in OPERANDS},
         "box_surface": box,
         "output_surface": box + 1,
