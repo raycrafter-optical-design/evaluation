@@ -1,0 +1,24 @@
+{
+ "name": "refractor_achromat_12in_f4",
+ "group": "refractor_objectives",
+ "title": "Refractor, achromat, 12 inch f/4",
+ "summary": "RayCrafter's refractor instrument: an air-spaced achromat objective it designs itself, 304.8 mm across, f/4 (f = 1219.2 mm); collimated beams as wide as the objective at 0 and 0.5 degrees, at the d, C and F lines; image at the d line's best focus.",
+ "tests": "a large fast achromat that RayCrafter builds although it is poor (about 0.5 waves RMS): the PSF, Strehl ratio and MTF far from the diffraction limit. The objective is designed by RayCrafter (raycrafter #420): its focal length, its C and F lines at one paraxial focus, its secondary spectrum and its aberrations at d.",
+ "raycrafter_issues": [
+  420
+ ],
+ "raycrafter_project": "refractor_achromat_12in_f4.raycrafter",
+ "zmx": "refractor_achromat_12in_f4.zmx",
+ "wavelengths_um": [
+  0.5875618,
+  0.6562725,
+  0.4861327
+ ],
+ "lede": "Awaiting a Zemax run. An objective RayCrafter designs live from its type, aperture and focal ratio. Expected numbers are in zemax_analyses.md.",
+ "findings": [],
+ "export_leaves_out": [
+  "- which wavelength each field has (they come back as the angles at the main wavelength, plus an on-axis field for each other wavelength)",
+  "- which lenses form an assembly (they come back as separate lenses)",
+  "- the instrument's recipe (its inputs: it comes back as plain elements)"
+ ]
+}

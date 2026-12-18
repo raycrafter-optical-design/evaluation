@@ -173,6 +173,29 @@ uv run make_zemax_reference.py --only spider newtonian_200mm_f5_spider_0deg spid
 It was written without Zemax at hand, from the calls the script's other ray traces use, and has
 not yet been run. Each outcome is recorded in `spider/spider_run.json`, with tracebacks in the log.
 
+## Refractor objectives: each line's focus, and Zemax's optimiser (raycrafter #420)
+
+Five designs (`refractor_*`) are objectives RayCrafter designs itself. Each has a `"chromatic"`
+block: after the standard run, the step writes each wavelength's first-order and on-axis numbers,
+Zemax's `AXCL` for every pair of wavelengths and its Chromatic Focal Shift (`chromatic/`). Two of
+them (`refractor_achromat_4in_f10`, `refractor_triplet_4in_f7`) also have an `"optimise"` block: the
+exported file is given to Zemax's local optimiser (damped least squares, automatic cycles), radii
+and image distance varied, with the merit function of Zemax's wizard at the d line, the focal length
+held and C and F at one focus, once for the RMS spot and once for the RMS wavefront
+(`optimise/spot/`, `optimise/wavefront/`, each with the optimised `system.zmx`). It changes only
+the copy Zemax has open, never the design's file. Both are part of a first run, and can be added
+to one already run:
+
+```
+uv run make_zemax_reference.py --list refractor_achromat_4in_f10      # what it will do
+uv run make_zemax_reference.py refractor_achromat_4in_f10 refractor_ed_4in_f7 refractor_triplet_4in_f7 refractor_achromat_12in_f4 refractor_triplet_4in_f4
+uv run make_zemax_reference.py --only optimise refractor_triplet_4in_f7   # again, on a design already run
+```
+
+Both steps were written without Zemax at hand, from ZOSPy 2.2.0's stubs, and have not yet been
+run. Each part is tried on its own; the wizard's settings, read back, are in
+`optimise/<criterion>/optimise_run.json`, tracebacks in the log.
+
 ## Black-box lenses
 
 The same command (`uv run make_zemax_reference.py SL50-2P2`). The vendor's archive (`.zar`) is

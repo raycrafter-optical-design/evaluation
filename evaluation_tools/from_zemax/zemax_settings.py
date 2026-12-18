@@ -40,8 +40,13 @@ POP = "pop"
 IMAGE_SIMULATION = "image_simulation"
 # Zemax's spider checked with rays (``zemax_spider.py``, raycrafter #393): opt-in and added like POP.
 SPIDER = "spider"
+# Each wavelength's focus (``zemax_chromatic.py``, raycrafter #420): opt-in and added like POP.
+CHROMATIC = "chromatic"
+# Zemax's optimiser started from RayCrafter's design (``zemax_optimise.py``, raycrafter #420):
+# opt-in and added like POP.
+OPTIMISE = "optimise"
 # Steps that ``--only`` adds to a design already run, and that do not make it pending.
-ADDED_STEPS = (POP, IMAGE_SIMULATION, SPIDER)
+ADDED_STEPS = (POP, IMAGE_SIMULATION, SPIDER, CHROMATIC, OPTIMISE)
 # A light guide's ray set traced through the exported file, in place of the field analyses (a
 # fibre end has none that mean anything): ``zemax_light_guide.py``, raycrafter #330.
 LIGHT_GUIDE_RAYS = "light_guide_rays"
@@ -680,6 +685,23 @@ def list_plan(design_dir: Path, settings: dict[str, Any]) -> None:
                 f"{steps} rays across, the share reaching the image, and "
                 f"{len(spider.get('probes', []))} single rays aimed either side of a vane's edge: "
                 "spider/ (or alone, on a design already run: --only spider). Not yet run in Zemax"
+            )
+            continue
+        if name == CHROMATIC:
+            print(
+                "    each wavelength's first-order and on-axis beam numbers, AXCL of every pair, "
+                "Chromatic Focal Shift: chromatic/ (or alone, on a design already run: "
+                "--only chromatic). Not yet run in Zemax"
+            )
+            continue
+        if name == OPTIMISE:
+            optimise = settings[OPTIMISE]
+            print(
+                f"    Zemax's local optimiser from the file as exported, for "
+                f"{', '.join(optimise.get('criteria', ['spot']))}: radii and image distance "
+                f"varied, EFFL held at {optimise.get('focal_length_mm')} mm, wavelengths "
+                f"{optimise.get('same_focus_wavelengths')} at one focus: optimise/ (or alone, on "
+                "a design already run: --only optimise). Not yet run in Zemax"
             )
             continue
         if name in (EVALUATION_PLANE, EVALUATION_PLANE_WHOLE):

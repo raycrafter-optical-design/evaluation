@@ -1,0 +1,24 @@
+{
+ "name": "refractor_ed_4in_f7",
+ "group": "refractor_objectives",
+ "title": "Refractor, ed doublet apochromat, 4 inch f/7",
+ "summary": "RayCrafter's refractor instrument: an air-spaced ed doublet apochromat objective it designs itself, 101.6 mm across, f/7 (f = 711.2 mm); collimated beams as wide as the objective at 0 and 0.5 degrees, at the d, C and F lines; image at the d line's best focus.",
+ "tests": "the ED doublet apochromat at its default focal ratio: S-FPL53 and N-KZFS2, glasses no design here has used before. The objective is designed by RayCrafter (raycrafter #420): its focal length, its C and F lines at one paraxial focus, its secondary spectrum and its aberrations at d.",
+ "raycrafter_issues": [
+  420
+ ],
+ "raycrafter_project": "refractor_ed_4in_f7.raycrafter",
+ "zmx": "refractor_ed_4in_f7.zmx",
+ "wavelengths_um": [
+  0.5875618,
+  0.6562725,
+  0.4861327
+ ],
+ "lede": "Awaiting a Zemax run. An objective RayCrafter designs live from its type, aperture and focal ratio. Expected numbers are in zemax_analyses.md.",
+ "findings": [],
+ "export_leaves_out": [
+  "- which wavelength each field has (they come back as the angles at the main wavelength, plus an on-axis field for each other wavelength)",
+  "- which lenses form an assembly (they come back as separate lenses)",
+  "- the instrument's recipe (its inputs: it comes back as plain elements)"
+ ]
+}

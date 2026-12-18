@@ -787,3 +787,14 @@ hold only text to paste.
 **Why:** only agents filing upstream need the workflow, so it no longer fills every session's context.
 A PR was once handed over on a stale base (#1358 needed a rebase), and a "do not paste" note in a
 draft could one day go public.
+
+## 2026-12-18: Pin d9d17c3; refractor objectives, and Zemax steps for each line's focus and its optimiser
+**Decision:** (1) Pin a39839b -> d9d17c3 (raycrafter #420, the refractor). (2) Five `refractor_*` designs,
+objectives RayCrafter designs itself, at d, F and C (d is Zemax's wavelength 1). (3) Two opt-in Zemax steps,
+added like POP and not yet run: `chromatic` (each wavelength's first-order numbers, `AXCL` for every pair, the
+Chromatic Focal Shift) and `optimise` (Zemax's DLS optimiser from the exported file: radii and image distance
+varied, the wizard's merit at the d line only, EFFL held, C and F at one focus).
+**Why:** Rob chose five designs (the defaults, a poor fast large achromat, the steepest triplet) over every type at
+f/4, f/7 and f/10: aperture only scales a design and the shape changes smoothly with focal ratio. The optimiser's
+merit is at d only because RayCrafter's is, and an achromat cannot bring C and F to the d focus: a merit over all
+three lines would mostly move the image.

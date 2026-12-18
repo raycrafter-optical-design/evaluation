@@ -1,8 +1,8 @@
 {
  "versions": {
   "optiland": "0.6.3",
-  "raycrafter": "0.0.16.dev277+ga39839bb6",
-  "raycrafter_commit": "a39839bb6fa1d2aa7ace172d4d6e2f445a91848b",
+  "raycrafter": "0.0.16.dev320+gd9d17c3a3",
+  "raycrafter_commit": "d9d17c3a3234a4640d65df8f2f11ebea0ff13a4a",
   "zospy": "2.2.0",
   "opticstudio": "24.1.3"
  },
@@ -566,7 +566,7 @@
     "raycrafter_equal_amplitude": 0.9978127686467304
    },
    "pupil_mapping_residual": 0.7037882352301628,
-   "pupil_density_spread": 851.3861195456681,
+   "pupil_density_spread": 851.386119545668,
    "mtf": {
     "declined": "No MTF: the output is collimated"
    },
@@ -610,7 +610,7 @@
    },
    "divergence_urad_through": {
     "zemax": 40.81819321910954,
-    "raycrafter": 40.81818050208895
+    "raycrafter": 40.81818050208896
    },
    "strehl": {
     "zemax": 0.416,
@@ -618,7 +618,7 @@
     "raycrafter_equal_amplitude": 0.4110125024916055
    },
    "pupil_mapping_residual": 1.206820878873036,
-   "pupil_density_spread": 1856.2875766194825,
+   "pupil_density_spread": 1856.2875766194982,
    "mtf": {
     "declined": "No MTF: the output is collimated"
    },
@@ -661,8 +661,8 @@
     "raycrafter": 110.84852264019693
    },
    "divergence_urad_through": {
-    "zemax": 110.30979504024879,
-    "raycrafter": 110.30976949611563
+    "zemax": 110.30979504024882,
+    "raycrafter": 110.30976949611562
    },
    "strehl": {
     "zemax": 0.048,
@@ -670,7 +670,7 @@
     "raycrafter_equal_amplitude": 0.04792483977494496
    },
    "pupil_mapping_residual": 0.7591412820678988,
-   "pupil_density_spread": 396.25951050379945,
+   "pupil_density_spread": 396.25951051917264,
    "mtf": {
     "declined": "No MTF: the output is collimated"
    },

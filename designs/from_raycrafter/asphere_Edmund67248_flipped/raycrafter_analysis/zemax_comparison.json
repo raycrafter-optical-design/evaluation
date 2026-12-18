@@ -1,8 +1,8 @@
 {
  "versions": {
   "optiland": "0.6.3",
-  "raycrafter": "0.0.16.dev277+ga39839bb6",
-  "raycrafter_commit": "a39839bb6fa1d2aa7ace172d4d6e2f445a91848b",
+  "raycrafter": "0.0.16.dev320+gd9d17c3a3",
+  "raycrafter_commit": "d9d17c3a3234a4640d65df8f2f11ebea0ff13a4a",
   "zospy": "2.2.0",
   "opticstudio": "24.1.3"
  },
@@ -130,7 +130,7 @@
     "not_run": "Zemax was not asked for a Huygens PSF"
    },
    "pupil_mapping_residual": 0.05174119556862035,
-   "pupil_density_spread": 1.8672213128745239,
+   "pupil_density_spread": 1.8672213128745245,
    "mtf": {
     "not_run": "Zemax was not asked for an MTF"
    },
@@ -198,7 +198,7 @@
     "not_run": "Zemax was not asked for a Huygens PSF"
    },
    "pupil_mapping_residual": 0.05507667588401305,
-   "pupil_density_spread": 1.8899078923871704,
+   "pupil_density_spread": 1.889907892387171,
    "mtf": {
     "not_run": "Zemax was not asked for an MTF"
    },

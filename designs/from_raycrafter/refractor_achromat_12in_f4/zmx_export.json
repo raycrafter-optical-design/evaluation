@@ -1,0 +1,11 @@
+{
+ "raycrafter": "refractor_achromat_12in_f4.raycrafter",
+ "raycrafter_sha256": "ae9b0dc8efa8b3a534e8a09769c1f97f528bafbabfedb4dc5ae8b033a92a602f",
+ "zmx": "refractor_achromat_12in_f4.zmx",
+ "zmx_sha256": "f84d8baba4150012d4022d95845995e59a26c974daa8797d1cd46ce3fc379fdb",
+ "versions": {
+  "optiland": "0.6.3",
+  "raycrafter": "0.0.16.dev320+gd9d17c3a3",
+  "raycrafter_commit": "d9d17c3a3234a4640d65df8f2f11ebea0ff13a4a"
+ }
+}

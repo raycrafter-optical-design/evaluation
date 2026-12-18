@@ -1,0 +1,855 @@
+{
+ "versions": {
+  "optiland": "0.6.3",
+  "raycrafter": "0.0.16.dev320+gd9d17c3a3",
+  "raycrafter_commit": "d9d17c3a3234a4640d65df8f2f11ebea0ff13a4a",
+  "zospy": "2.2.0",
+  "opticstudio": "24.1.3"
+ },
+ "raycrafter_branch": "dev (not the release on PyPI)",
+ "zemax_run": "2026-12-17",
+ "zemax_warnings": [],
+ "zemax_failed_steps": [],
+ "zmx_sha256": "ac7124b37dab4ae54ca909aaaea6cb29d3ad750b6618f167c19e97233575bb6f",
+ "field_unit": "deg",
+ "afocal": true,
+ "prescription": {
+  "surfaces": [
+   {
+    "surface": 8,
+    "type": "Standard",
+    "is_stop": false,
+    "zemax_index": 1.0,
+    "zemax_catalogue": "AMTIR.AGF",
+    "zemax_radius_mm": 100.0,
+    "radius_mm": -100.0,
+    "x_radius_mm": null,
+    "thickness_mm": 200.0,
+    "material": "MIRROR",
+    "conic": -1.0,
+    "semi_diameter_mm": 25.4,
+    "rectangle_half_mm": null
+   },
+   {
+    "surface": 11,
+    "type": "Standard",
+    "is_stop": false,
+    "zemax_index": 1.0,
+    "zemax_catalogue": "AMTIR.AGF",
+    "zemax_radius_mm": -100.0,
+    "radius_mm": -100.0,
+    "x_radius_mm": null,
+    "thickness_mm": 115.0,
+    "material": "MIRROR",
+    "conic": -1.0,
+    "semi_diameter_mm": 25.4,
+    "rectangle_half_mm": null
+   },
+   {
+    "surface": 18,
+    "type": "Standard",
+    "is_stop": false,
+    "zemax_index": 1.0,
+    "zemax_catalogue": "AMTIR.AGF",
+    "zemax_radius_mm": null,
+    "radius_mm": null,
+    "x_radius_mm": null,
+    "thickness_mm": 1.0,
+    "material": "",
+    "conic": 0.0,
+    "semi_diameter_mm": 10.0,
+    "rectangle_half_mm": null
+   }
+  ],
+  "glasses_agree": true,
+  "curvature_worst_difference_per_mm": 0.02,
+  "thickness_worst_difference_mm": 2.842170943040401e-14,
+  "conic_worst_difference": 0.0,
+  "semi_diameter_worst_difference_mm": 0.0
+ },
+ "glasses": [],
+ "first_order": {
+  "angular_magnification": {
+   "zemax": 7.965074433345011e-23,
+   "raycrafter": -1.000279227321957
+  }
+ },
+ "fields": [
+  {
+   "field": 0.0,
+   "rays_paired": true,
+   "rays_stopped": {
+    "points": 331,
+    "zemax": 331,
+    "raycrafter": 0,
+    "differ": 331,
+    "zemax_all_traced": 331
+   },
+   "chief_ray_mm": {
+    "zemax": 1.680537512076516e-13,
+    "raycrafter": -9.769962616701379e-15
+   },
+   "light_through": {
+    "zemax_rays_through": 0,
+    "zemax_rays_traced": 331,
+    "raycrafter_pattern_rays_through": 331,
+    "raycrafter_pattern_size": 331,
+    "raycrafter_pattern_refitted": false,
+    "zemax_share": {
+     "estimate": 0.0,
+     "low": 0.0,
+     "high": 0.0
+    },
+    "raycrafter_vignetting_share": 1.0
+   },
+   "divergence_urad": {
+    "zemax": 990541.0306658623,
+    "raycrafter": 15.618940725837348
+   },
+   "divergence_urad_through": {
+    "zemax": 0.0,
+    "raycrafter": 15.900831632896086
+   },
+   "strehl": {
+    "zemax": 0.0,
+    "raycrafter": 0.9979194654462257,
+    "raycrafter_equal_amplitude": 0.9979232429360883
+   },
+   "pupil_mapping_residual": NaN,
+   "pupil_density_spread": NaN,
+   "mtf": {
+    "declined": "No MTF: the output is collimated"
+   },
+   "all_wavelengths_mtf": {
+    "declined": "No diffraction image: the image plane is far from any focus, or the output is collimated"
+   }
+  }
+ ],
+ "scans_put_at_rest": [
+  {
+   "element": 0,
+   "max_angle_deg": 10.0,
+   "angle_count": 5,
+   "pivot_depth_mm": 0.0
+  },
+  {
+   "element": 3,
+   "max_angle_deg": 10.0,
+   "angle_count": 5,
+   "pivot_depth_mm": 0.0
+  }
+ ],
+ "scan_configurations": [
+  {
+   "configuration": 1,
+   "scan_angles_deg": [
+    -10.0,
+    -10.0
+   ],
+   "field": 0.0,
+   "chief_x_mm": {
+    "zemax": 2.8647537376774235,
+    "raycrafter": 2.8647537376774386
+   },
+   "chief_y_mm": {
+    "zemax": -2.8212316913353264,
+    "raycrafter": -2.8212316913354383
+   },
+   "rays_paired": true,
+   "rays_stopped": {
+    "points": 331,
+    "zemax": 331,
+    "raycrafter": 0,
+    "differ": 331,
+    "zemax_all_traced": 331
+   },
+   "divergence_urad": {
+    "zemax": 740.2812335450582,
+    "raycrafter": 15.618940725844475
+   }
+  },
+  {
+   "configuration": 2,
+   "scan_angles_deg": [
+    -10.0,
+    -5.0
+   ],
+   "field": 0.0,
+   "chief_x_mm": {
+    "zemax": 2.832008338068472,
+    "raycrafter": 2.832008338068487
+   },
+   "chief_y_mm": {
+    "zemax": -1.3998186164146713,
+    "raycrafter": -1.3998186164147828
+   },
+   "rays_paired": true,
+   "rays_stopped": {
+    "points": 331,
+    "zemax": 331,
+    "raycrafter": 0,
+    "differ": 331,
+    "zemax_all_traced": 331
+   },
+   "divergence_urad": {
+    "zemax": 1468.131884499486,
+    "raycrafter": 15.618940725839982
+   }
+  },
+  {
+   "configuration": 3,
+   "scan_angles_deg": [
+    -10.0,
+    0.0
+   ],
+   "field": 0.0,
+   "chief_x_mm": {
+    "zemax": 2.82123169133543,
+    "raycrafter": 2.8212316913354427
+   },
+   "chief_y_mm": {
+    "zemax": 1.1277552690041615e-13,
+    "raycrafter": 2.8335517078470915e-15
+   },
+   "rays_paired": true,
+   "rays_stopped": {
+    "points": 331,
+    "zemax": 331,
+    "raycrafter": 0,
+    "differ": 331,
+    "zemax_all_traced": 331
+   },
+   "divergence_urad": {
+    "zemax": 990541.030079122,
+    "raycrafter": 15.618940725846416
+   }
+  },
+  {
+   "configuration": 4,
+   "scan_angles_deg": [
+    -10.0,
+    5.0
+   ],
+   "field": 0.0,
+   "chief_x_mm": {
+    "zemax": 2.8320083380684755,
+    "raycrafter": 2.832008338068487
+   },
+   "chief_y_mm": {
+    "zemax": 1.3998186164149,
+    "raycrafter": 1.3998186164147866
+   },
+   "rays_paired": true,
+   "rays_stopped": {
+    "points": 331,
+    "zemax": 331,
+    "raycrafter": 0,
+    "differ": 331,
+    "zemax_all_traced": 331
+   },
+   "divergence_urad": {
+    "zemax": 1468.1492640287127,
+    "raycrafter": 15.618940725844968
+   }
+  },
+  {
+   "configuration": 5,
+   "scan_angles_deg": [
+    -10.0,
+    10.0
+   ],
+   "field": 0.0,
+   "chief_x_mm": {
+    "zemax": 2.86475373767743,
+    "raycrafter": 2.8647537376774386
+   },
+   "chief_y_mm": {
+    "zemax": 2.8212316913355564,
+    "raycrafter": 2.821231691335444
+   },
+   "rays_paired": true,
+   "rays_stopped": {
+    "points": 331,
+    "zemax": 331,
+    "raycrafter": 0,
+    "differ": 331,
+    "zemax_all_traced": 331
+   },
+   "divergence_urad": {
+    "zemax": 740.285542073723,
+    "raycrafter": 15.618940725851186
+   }
+  },
+  {
+   "configuration": 6,
+   "scan_angles_deg": [
+    -5.0,
+    -10.0
+   ],
+   "field": 0.0,
+   "chief_x_mm": {
+    "zemax": 1.4214130749206588,
+    "raycrafter": 1.4214130749206646
+   },
+   "chief_y_mm": {
+    "zemax": -2.8212316913353512,
+    "raycrafter": -2.8212316913354503
+   },
+   "rays_paired": true,
+   "rays_stopped": {
+    "points": 331,
+    "zemax": 331,
+    "raycrafter": 0,
+    "differ": 331,
+    "zemax_all_traced": 331
+   },
+   "divergence_urad": {
+    "zemax": 740.7330434707608,
+    "raycrafter": 15.618940725852339
+   }
+  },
+  {
+   "configuration": 7,
+   "scan_angles_deg": [
+    -5.0,
+    -5.0
+   ],
+   "field": 0.0,
+   "chief_x_mm": {
+    "zemax": 1.4051656961196453,
+    "raycrafter": 1.4051656961196513
+   },
+   "chief_y_mm": {
+    "zemax": -1.3998186164146964,
+    "raycrafter": -1.3998186164147939
+   },
+   "rays_paired": true,
+   "rays_stopped": {
+    "points": 331,
+    "zemax": 331,
+    "raycrafter": 0,
+    "differ": 331,
+    "zemax_all_traced": 331
+   },
+   "divergence_urad": {
+    "zemax": 1468.3595667264917,
+    "raycrafter": 15.618940725857518
+   }
+  },
+  {
+   "configuration": 8,
+   "scan_angles_deg": [
+    -5.0,
+    0.0
+   ],
+   "field": 0.0,
+   "chief_x_mm": {
+    "zemax": 1.3998186164147883,
+    "raycrafter": 1.3998186164147934
+   },
+   "chief_y_mm": {
+    "zemax": 8.728719086857743e-14,
+    "raycrafter": -9.807282286701755e-15
+   },
+   "rays_paired": true,
+   "rays_stopped": {
+    "points": 331,
+    "zemax": 331,
+    "raycrafter": 0,
+    "differ": 331,
+    "zemax_all_traced": 331
+   },
+   "divergence_urad": {
+    "zemax": 990541.0304949871,
+    "raycrafter": 15.618940725854848
+   }
+  },
+  {
+   "configuration": 9,
+   "scan_angles_deg": [
+    -5.0,
+    5.0
+   ],
+   "field": 0.0,
+   "chief_x_mm": {
+    "zemax": 1.4051656961196461,
+    "raycrafter": 1.4051656961196506
+   },
+   "chief_y_mm": {
+    "zemax": 1.3998186164148725,
+    "raycrafter": 1.3998186164147701
+   },
+   "rays_paired": true,
+   "rays_stopped": {
+    "points": 331,
+    "zemax": 331,
+    "raycrafter": 0,
+    "differ": 331,
+    "zemax_all_traced": 331
+   },
+   "divergence_urad": {
+    "zemax": 1468.3771447326417,
+    "raycrafter": 15.61894072585107
+   }
+  },
+  {
+   "configuration": 10,
+   "scan_angles_deg": [
+    -5.0,
+    10.0
+   ],
+   "field": 0.0,
+   "chief_x_mm": {
+    "zemax": 1.4214130749206613,
+    "raycrafter": 1.4214130749206644
+   },
+   "chief_y_mm": {
+    "zemax": 2.821231691335528,
+    "raycrafter": 2.8212316913354285
+   },
+   "rays_paired": true,
+   "rays_stopped": {
+    "points": 331,
+    "zemax": 331,
+    "raycrafter": 0,
+    "differ": 331,
+    "zemax_all_traced": 331
+   },
+   "divergence_urad": {
+    "zemax": 740.7373993123383,
+    "raycrafter": 15.618940725856051
+   }
+  },
+  {
+   "configuration": 11,
+   "scan_angles_deg": [
+    0.0,
+    -10.0
+   ],
+   "field": 0.0,
+   "chief_x_mm": {
+    "zemax": 1.2440417735434228e-14,
+    "raycrafter": -9.052016941860251e-30
+   },
+   "chief_y_mm": {
+    "zemax": -2.821231691335268,
+    "raycrafter": -2.8212316913354525
+   },
+   "rays_paired": true,
+   "rays_stopped": {
+    "points": 331,
+    "zemax": 331,
+    "raycrafter": 0,
+    "differ": 331,
+    "zemax_all_traced": 331
+   },
+   "divergence_urad": {
+    "zemax": 741.0752276315685,
+    "raycrafter": 15.618940725843526
+   }
+  },
+  {
+   "configuration": 12,
+   "scan_angles_deg": [
+    0.0,
+    -5.0
+   ],
+   "field": 0.0,
+   "chief_x_mm": {
+    "zemax": 1.2298218270017239e-14,
+    "raycrafter": -9.033704680831371e-30
+   },
+   "chief_y_mm": {
+    "zemax": -1.399818616414615,
+    "raycrafter": -1.3998186164147959
+   },
+   "rays_paired": true,
+   "rays_stopped": {
+    "points": 331,
+    "zemax": 331,
+    "raycrafter": 0,
+    "differ": 331,
+    "zemax_all_traced": 331
+   },
+   "divergence_urad": {
+    "zemax": 1468.5321495738085,
+    "raycrafter": 15.618940725824292
+   }
+  },
+  {
+   "configuration": 13,
+   "scan_angles_deg": [
+    0.0,
+    0.0
+   ],
+   "field": 0.0,
+   "chief_x_mm": {
+    "zemax": 1.2251419836566226e-14,
+    "raycrafter": -9.027678039826886e-30
+   },
+   "chief_y_mm": {
+    "zemax": 1.680537512076516e-13,
+    "raycrafter": -9.769962616701379e-15
+   },
+   "rays_paired": true,
+   "rays_stopped": {
+    "points": 331,
+    "zemax": 331,
+    "raycrafter": 0,
+    "differ": 331,
+    "zemax_all_traced": 331
+   },
+   "divergence_urad": {
+    "zemax": 990541.0306658623,
+    "raycrafter": 15.618940725835845
+   }
+  },
+  {
+   "configuration": 14,
+   "scan_angles_deg": [
+    0.0,
+    5.0
+   ],
+   "field": 0.0,
+   "chief_x_mm": {
+    "zemax": 1.229821827001726e-14,
+    "raycrafter": -9.033704680831371e-30
+   },
+   "chief_y_mm": {
+    "zemax": 1.3998186164149513,
+    "raycrafter": 1.3998186164147748
+   },
+   "rays_paired": true,
+   "rays_stopped": {
+    "points": 331,
+    "zemax": 331,
+    "raycrafter": 0,
+    "differ": 331,
+    "zemax_all_traced": 331
+   },
+   "divergence_urad": {
+    "zemax": 1468.549796855007,
+    "raycrafter": 15.618940725834285
+   }
+  },
+  {
+   "configuration": 15,
+   "scan_angles_deg": [
+    0.0,
+    10.0
+   ],
+   "field": 0.0,
+   "chief_x_mm": {
+    "zemax": 1.2440417735434273e-14,
+    "raycrafter": -9.052016941860251e-30
+   },
+   "chief_y_mm": {
+    "zemax": 2.8212316913356106,
+    "raycrafter": 2.821231691335431
+   },
+   "rays_paired": true,
+   "rays_stopped": {
+    "points": 331,
+    "zemax": 331,
+    "raycrafter": 0,
+    "differ": 331,
+    "zemax_all_traced": 331
+   },
+   "divergence_urad": {
+    "zemax": 741.0795981660453,
+    "raycrafter": 15.618940725832555
+   }
+  },
+  {
+   "configuration": 16,
+   "scan_angles_deg": [
+    5.0,
+    -10.0
+   ],
+   "field": 0.0,
+   "chief_x_mm": {
+    "zemax": -1.4214130749206335,
+    "raycrafter": -1.421413074920657
+   },
+   "chief_y_mm": {
+    "zemax": -2.8212316913354143,
+    "raycrafter": -2.82123169133547
+   },
+   "rays_paired": true,
+   "rays_stopped": {
+    "points": 331,
+    "zemax": 331,
+    "raycrafter": 0,
+    "differ": 331,
+    "zemax_all_traced": 331
+   },
+   "divergence_urad": {
+    "zemax": 740.733042700645,
+    "raycrafter": 15.61894072581993
+   }
+  },
+  {
+   "configuration": 17,
+   "scan_angles_deg": [
+    5.0,
+    -5.0
+   ],
+   "field": 0.0,
+   "chief_x_mm": {
+    "zemax": -1.4051656961196195,
+    "raycrafter": -1.405165696119644
+   },
+   "chief_y_mm": {
+    "zemax": -1.3998186164147601,
+    "raycrafter": -1.3998186164148163
+   },
+   "rays_paired": true,
+   "rays_stopped": {
+    "points": 331,
+    "zemax": 331,
+    "raycrafter": 0,
+    "differ": 331,
+    "zemax_all_traced": 331
+   },
+   "divergence_urad": {
+    "zemax": 1468.359566636319,
+    "raycrafter": 15.618940725822593
+   }
+  },
+  {
+   "configuration": 18,
+   "scan_angles_deg": [
+    5.0,
+    0.0
+   ],
+   "field": 0.0,
+   "chief_x_mm": {
+    "zemax": -1.3998186164147624,
+    "raycrafter": -1.3998186164147857
+   },
+   "chief_y_mm": {
+    "zemax": 2.380279004365496e-14,
+    "raycrafter": -3.2579179108772743e-14
+   },
+   "rays_paired": true,
+   "rays_stopped": {
+    "points": 331,
+    "zemax": 331,
+    "raycrafter": 0,
+    "differ": 331,
+    "zemax_all_traced": 331
+   },
+   "divergence_urad": {
+    "zemax": 990541.0304701175,
+    "raycrafter": 15.618940725821032
+   }
+  },
+  {
+   "configuration": 19,
+   "scan_angles_deg": [
+    5.0,
+    5.0
+   ],
+   "field": 0.0,
+   "chief_x_mm": {
+    "zemax": -1.4051656961196202,
+    "raycrafter": -1.405165696119643
+   },
+   "chief_y_mm": {
+    "zemax": 1.3998186164148088,
+    "raycrafter": 1.3998186164147461
+   },
+   "rays_paired": true,
+   "rays_stopped": {
+    "points": 331,
+    "zemax": 331,
+    "raycrafter": 0,
+    "differ": 331,
+    "zemax_all_traced": 331
+   },
+   "divergence_urad": {
+    "zemax": 1468.3771444761194,
+    "raycrafter": 15.618940725817108
+   }
+  },
+  {
+   "configuration": 20,
+   "scan_angles_deg": [
+    5.0,
+    10.0
+   ],
+   "field": 0.0,
+   "chief_x_mm": {
+    "zemax": -1.421413074920634,
+    "raycrafter": -1.4214130749206564
+   },
+   "chief_y_mm": {
+    "zemax": 2.821231691335463,
+    "raycrafter": 2.8212316913354036
+   },
+   "rays_paired": true,
+   "rays_stopped": {
+    "points": 331,
+    "zemax": 331,
+    "raycrafter": 0,
+    "differ": 331,
+    "zemax_all_traced": 331
+   },
+   "divergence_urad": {
+    "zemax": 740.7373993923294,
+    "raycrafter": 15.61894072582302
+   }
+  },
+  {
+   "configuration": 21,
+   "scan_angles_deg": [
+    10.0,
+    -10.0
+   ],
+   "field": 0.0,
+   "chief_x_mm": {
+    "zemax": -2.8647537376774097,
+    "raycrafter": -2.8647537376774426
+   },
+   "chief_y_mm": {
+    "zemax": -2.821231691335374,
+    "raycrafter": -2.8212316913354862
+   },
+   "rays_paired": true,
+   "rays_stopped": {
+    "points": 331,
+    "zemax": 331,
+    "raycrafter": 0,
+    "differ": 331,
+    "zemax_all_traced": 331
+   },
+   "divergence_urad": {
+    "zemax": 740.2812327433603,
+    "raycrafter": 15.61894072585537
+   }
+  },
+  {
+   "configuration": 22,
+   "scan_angles_deg": [
+    10.0,
+    -5.0
+   ],
+   "field": 0.0,
+   "chief_x_mm": {
+    "zemax": -2.832008338068458,
+    "raycrafter": -2.83200833806849
+   },
+   "chief_y_mm": {
+    "zemax": -1.3998186164147164,
+    "raycrafter": -1.3998186164148314
+   },
+   "rays_paired": true,
+   "rays_stopped": {
+    "points": 331,
+    "zemax": 331,
+    "raycrafter": 0,
+    "differ": 331,
+    "zemax_all_traced": 331
+   },
+   "divergence_urad": {
+    "zemax": 1468.1318841222526,
+    "raycrafter": 15.618940725858971
+   }
+  },
+  {
+   "configuration": 23,
+   "scan_angles_deg": [
+    10.0,
+    0.0
+   ],
+   "field": 0.0,
+   "chief_x_mm": {
+    "zemax": -2.8212316913354156,
+    "raycrafter": -2.8212316913354454
+   },
+   "chief_y_mm": {
+    "zemax": 6.69110240319657e-14,
+    "raycrafter": -4.470376695963533e-14
+   },
+   "rays_paired": true,
+   "rays_stopped": {
+    "points": 331,
+    "zemax": 331,
+    "raycrafter": 0,
+    "differ": 331,
+    "zemax_all_traced": 331
+   },
+   "divergence_urad": {
+    "zemax": 990541.030153803,
+    "raycrafter": 15.61894072585492
+   }
+  },
+  {
+   "configuration": 24,
+   "scan_angles_deg": [
+    10.0,
+    5.0
+   ],
+   "field": 0.0,
+   "chief_x_mm": {
+    "zemax": -2.832008338068461,
+    "raycrafter": -2.832008338068489
+   },
+   "chief_y_mm": {
+    "zemax": 1.3998186164148527,
+    "raycrafter": 1.3998186164147386
+   },
+   "rays_paired": true,
+   "rays_stopped": {
+    "points": 331,
+    "zemax": 331,
+    "raycrafter": 0,
+    "differ": 331,
+    "zemax_all_traced": 331
+   },
+   "divergence_urad": {
+    "zemax": 1468.1492634779393,
+    "raycrafter": 15.618940725851864
+   }
+  },
+  {
+   "configuration": 25,
+   "scan_angles_deg": [
+    10.0,
+    10.0
+   ],
+   "field": 0.0,
+   "chief_x_mm": {
+    "zemax": -2.8647537376774137,
+    "raycrafter": -2.864753737677439
+   },
+   "chief_y_mm": {
+    "zemax": 2.8212316913355098,
+    "raycrafter": 2.8212316913353956
+   },
+   "rays_paired": true,
+   "rays_stopped": {
+    "points": 331,
+    "zemax": 331,
+    "raycrafter": 0,
+    "differ": 331,
+    "zemax_all_traced": 331
+   },
+   "divergence_urad": {
+    "zemax": 740.2855407282399,
+    "raycrafter": 15.618940725858701
+   }
+  }
+ ],
+ "mirrors": {
+  "count": 4,
+  "position_worst_difference_mm": 0.0,
+  "outline_not_compared": "no Zemax_layouts/layouts.json"
+ },
+ "figs": {
+  "layout": "figs/layout.png",
+  "spots": "figs/spots.png",
+  "layout_3d": "figs/layout_3d.png",
+  "stopped_rays": "figs/stopped_rays.png"
+ }
+}

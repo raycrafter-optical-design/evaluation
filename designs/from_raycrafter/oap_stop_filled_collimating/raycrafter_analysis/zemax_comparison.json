@@ -1,0 +1,160 @@
+{
+ "versions": {
+  "optiland": "0.6.3",
+  "raycrafter": "0.0.16.dev320+gd9d17c3a3",
+  "raycrafter_commit": "d9d17c3a3234a4640d65df8f2f11ebea0ff13a4a",
+  "zospy": "2.2.0",
+  "opticstudio": "24.1.3"
+ },
+ "raycrafter_branch": "dev (not the release on PyPI)",
+ "zemax_run": "2026-12-17",
+ "zemax_warnings": [],
+ "zemax_failed_steps": [],
+ "zmx_sha256": "1352938d7f3a1265611785e852055b2b4c923179165e7cd5d5a1a7df48c53602",
+ "field_unit": "mm",
+ "afocal": true,
+ "prescription": {
+  "surfaces": [
+   {
+    "surface": 3,
+    "type": "Standard",
+    "is_stop": false,
+    "zemax_index": 1.0,
+    "zemax_catalogue": "AMTIR.AGF",
+    "zemax_radius_mm": -50.8,
+    "radius_mm": -50.8,
+    "x_radius_mm": null,
+    "thickness_mm": 100.0,
+    "material": "MIRROR",
+    "conic": -1.0,
+    "semi_diameter_mm": 12.7,
+    "rectangle_half_mm": null
+   }
+  ],
+  "glasses_agree": true,
+  "curvature_worst_difference_per_mm": 0.0,
+  "thickness_worst_difference_mm": 0.0,
+  "conic_worst_difference": 0.0,
+  "semi_diameter_worst_difference_mm": 0.0
+ },
+ "glasses": [],
+ "first_order": {
+  "effective_focal_length_mm": {
+   "zemax": 25.400000000000002,
+   "raycrafter": 50.8
+  }
+ },
+ "fields": [
+  {
+   "field": 0.0,
+   "rays_paired": false,
+   "rays_stopped": {
+    "raycrafter": 134,
+    "zemax_all_traced": 134
+   },
+   "chief_ray_mm": {
+    "zemax": 7.061018436615998e-14,
+    "raycrafter": 2.6201263381153694e-14
+   },
+   "light_through": {
+    "zemax_rays_through": 335,
+    "zemax_rays_traced": 469,
+    "raycrafter_pattern_rays_through": 335,
+    "raycrafter_pattern_size": 469,
+    "raycrafter_pattern_refitted": true,
+    "zemax_share": {
+     "estimate": 0.7737027391975309,
+     "low": 0.7007860725308642,
+     "high": 0.8512490354938271
+    },
+    "raycrafter_vignetting_share": 0.7816666666666667
+   },
+   "divergence_urad": {
+    "zemax": 1.1020075487432492e-07,
+    "raycrafter": 1.6395736031246721e-10
+   },
+   "divergence_urad_through": {
+    "zemax": 5.1356319914430346e-08,
+    "raycrafter": 1.9256378546022622e-10
+   },
+   "strehl": {
+    "zemax": 1.0,
+    "raycrafter": 0.9999999999999973,
+    "raycrafter_equal_amplitude": 1.0000000000000284
+   },
+   "pupil_mapping_residual": 1.6881060002560164,
+   "pupil_density_spread": 1350650.0121478315,
+   "mtf": {
+    "declined": "No MTF: the output is collimated"
+   },
+   "all_wavelengths_mtf": {
+    "declined": "No diffraction image: the image plane is far from any focus, or the output is collimated"
+   }
+  },
+  {
+   "field": 0.5,
+   "rays_paired": false,
+   "rays_stopped": {
+    "raycrafter": 124,
+    "zemax_all_traced": 124
+   },
+   "chief_ray_mm": {
+    "zemax": -0.9842519685038982,
+    "raycrafter": -0.984251968503916
+   },
+   "light_through": {
+    "zemax_rays_through": 345,
+    "zemax_rays_traced": 469,
+    "raycrafter_pattern_rays_through": 345,
+    "raycrafter_pattern_size": 469,
+    "raycrafter_pattern_refitted": true,
+    "zemax_share": {
+     "estimate": 0.7873987268518519,
+     "low": 0.7225839120370371,
+     "high": 0.8556857638888888
+    },
+    "raycrafter_vignetting_share": 0.7733333333333334
+   },
+   "divergence_urad": {
+    "zemax": 1940.3552397768206,
+    "raycrafter": 1727.3098160298273
+   },
+   "divergence_urad_through": {
+    "zemax": 1731.8908675379523,
+    "raycrafter": 1731.8907038584425
+   },
+   "rms_wavefront_waves": {
+    "zemax": 15.28743340693192,
+    "raycrafter": 427.41160209252814
+   },
+   "rms_wavefront_waves_through": {
+    "zemax": 11.358799000096173,
+    "raycrafter": 423.2645253205274,
+    "raycrafter_reported": 427.41160209252814
+   },
+   "strehl": {
+    "declined": "No Strehl ratio where the aberrations are too large for the calculation (far below the diffraction limit)",
+    "zemax": 0.0
+   },
+   "pupil_mapping_residual": 0.10851269905964113,
+   "pupil_density_spread": 1.5215112965544917,
+   "mtf": {
+    "declined": "No diffraction image: the image plane is far from any focus, or the output is collimated"
+   },
+   "all_wavelengths_mtf": {
+    "declined": "No diffraction image: the image plane is far from any focus, or the output is collimated"
+   }
+  }
+ ],
+ "mirrors": {
+  "count": 1,
+  "position_worst_difference_mm": 0.0,
+  "outline_not_compared": "no Zemax_layouts/layouts.json"
+ },
+ "figs": {
+  "layout": "figs/layout.png",
+  "spots": "figs/spots.png",
+  "layout_3d": "figs/layout_3d.png",
+  "stopped_rays": "figs/stopped_rays.png"
+ }
+}

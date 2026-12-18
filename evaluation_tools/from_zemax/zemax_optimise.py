@@ -1,0 +1,294 @@
+"""Zemax's optimiser started from a design RayCrafter made, for ``make_zemax_reference.py``
+(raycrafter #420).
+
+RayCrafter designs a refractor's objective itself (``raycrafter.core.objective_design``). This
+step asks how much better Zemax can make it: the exported file is given to Zemax's local
+optimiser (damped least squares, automatic cycles) with the radii of its lenses and the distance
+to the image as variables, the thicknesses and glasses kept, and a merit function from Zemax's
+own wizard (RMS about the centroid, every field and wavelength of the file), with the focal
+length held and the chosen wavelengths kept at one focus, as RayCrafter's design does. If Zemax
+barely improves on it, RayCrafter's design is near a local optimum of that merit.
+
+The merit functions are not the same: RayCrafter's makes small the on-axis spot of C, d and F
+and the coma at 0.5 degrees; Zemax's the RMS spot (or wavefront) of every field of the file. So
+the numbers to compare are those written before and after: the merit, and each field's RMS spot
+and wavefront, the focal length and the axial colour.
+
+NOT YET RUN IN ZEMAX: written on 2026-12-18 without OpticStudio at hand, from ZOSPy 2.2.0's
+stubs of the ZOS-API (``MFE.SEQOptimizationWizard``, ``Tools.OpenLocalOptimization``,
+``IEditorCell.MakeSolveVariable``). The wizard's settings are integers whose meaning the stubs do
+not give; those used are those of Zemax's own ZOS-API examples (Type 0 = RMS, Data 0 = wavefront
+and 1 = spot radius, Reference 0 = centroid, Ring 2 = 3 rings), and each is read back and written
+to ``optimise_run.json``, so a run shows what was set.
+
+Opt-in, in a design's ``zemax_analyses.json`` (and added to a run that exists with
+``--only optimise``)::
+
+    "optimise": {"focal_length_mm": 1016.0, "same_focus_wavelengths": [2, 3],
+                 "merit_wavelengths": [1], "criteria": ["spot", "wavefront"], "reason": "..."}
+
+``focal_length_mm`` is held (``EFFL`` at the primary wavelength); ``same_focus_wavelengths``
+are the two Zemax wavelength numbers whose paraxial foci are kept together (``AXCL`` = 0);
+``merit_wavelengths`` (default: all) the wavelengths the wizard's spot or wavefront rows are
+made for: the others are given weight 0 while the wizard runs, then their weights are put back.
+RayCrafter makes small the d line's aberrations only, with C and F at one focus: an achromat
+cannot bring C and F to the d focus, so a merit over all three would mostly move the image.
+``criteria`` are the wizard's data, each optimised from the file as exported.
+
+Written into ``optimise/<criterion>/``:
+
+``before.json``, ``after.json``
+    Each surface's radius and thickness; the merit; the focal length; ``AXCL`` of the two
+    wavelengths; each field's numbers at the primary wavelength and with all wavelengths together
+    (``zemax_rays.beam_numbers``: RMS spot and wavefront, about centroid and chief ray).
+``merit_function.csv``
+    The merit function's rows after the optimisation: operand, its parameters, target, weight
+    and value.
+``system.zmx``
+    The optimised system, for RayCrafter to load and analyse.
+``optimise_run.json``
+    The wizard's settings as read back, the variables, the optimiser's merit before and after,
+    and any step that failed.
+"""
+
+from __future__ import annotations
+
+import logging
+from collections.abc import Callable
+from typing import Any
+
+from evaluation_tools.from_zemax.zemax_rays import beam_numbers
+from evaluation_tools.from_zemax.zemax_settings import OPTIMISE as OPTIMISE_FOLDER
+from evaluation_tools.from_zemax.zemax_windows import plain
+
+LOG = logging.getLogger("make_zemax_reference")
+
+# The wizard's settings (see the module docstring for where the numbers come from).
+WIZARD_TYPE_RMS = 0
+WIZARD_DATA = {"wavefront": 0, "spot": 1}
+WIZARD_REFERENCE_CENTROID = 0
+WIZARD_RING_INDEX = 2  # 3 rings
+POLYCHROMATIC = 0  # Zemax's wavelength number for all wavelengths together
+CONSTRAINT_WEIGHT = 1.0
+PARAMETER_COLUMNS = ("Param1", "Param2", "Param3", "Param4")
+
+
+def optimise_plan(settings: dict[str, Any]) -> dict[str, Any]:
+    """The design's ``optimise`` settings, checked.
+
+    Raises
+    ------
+    SystemExit
+        If the focal length, the two wavelengths or the criteria are missing or wrong.
+    """
+    plan = settings["optimise"]
+    focal_length_mm = plan.get("focal_length_mm")
+    if not (isinstance(focal_length_mm, int | float) and focal_length_mm > 0):
+        raise SystemExit("optimise: 'focal_length_mm' must be a number above 0.")
+    pair = plan.get("same_focus_wavelengths")
+    if not (
+        isinstance(pair, list)
+        and len(pair) == 2
+        and all(isinstance(number, int) and number >= 1 for number in pair)
+    ):
+        raise SystemExit("optimise: 'same_focus_wavelengths' must be two wavelength numbers.")
+    criteria = plan.get("criteria", ["spot"])
+    if not (criteria and all(criterion in WIZARD_DATA for criterion in criteria)):
+        raise SystemExit(f"optimise: 'criteria' must be some of {sorted(WIZARD_DATA)}.")
+    merit_wavelengths = plan.get("merit_wavelengths")
+    if merit_wavelengths is not None and not (
+        isinstance(merit_wavelengths, list)
+        and merit_wavelengths
+        and all(isinstance(number, int) and number >= 1 for number in merit_wavelengths)
+    ):
+        raise SystemExit("optimise: 'merit_wavelengths' must be a list of wavelength numbers.")
+    return {
+        "focal_length_mm": float(focal_length_mm),
+        "pair": pair,
+        "merit_wavelengths": merit_wavelengths,
+        "criteria": criteria,
+    }
+
+
+def weights_for_merit(run: Any, merit_wavelengths: list[int] | None) -> list[float]:
+    """Give every wavelength not in ``merit_wavelengths`` weight 0; return the weights there
+    were, in Zemax's order, to be put back by ``restore_weights``."""
+    wavelengths = run.oss.SystemData.Wavelengths
+    weights = []
+    for number in range(1, wavelengths.NumberOfWavelengths + 1):
+        wavelength = wavelengths.GetWavelength(number)
+        weights.append(plain(wavelength.Weight))
+        if merit_wavelengths is not None and number not in merit_wavelengths:
+            wavelength.Weight = 0.0
+    return weights
+
+
+def restore_weights(run: Any, weights: list[float]) -> None:
+    """Put back the wavelengths' weights ``weights_for_merit`` returned."""
+    wavelengths = run.oss.SystemData.Wavelengths
+    for number, weight in enumerate(weights, start=1):
+        wavelengths.GetWavelength(number).Weight = weight
+
+
+def lens_surfaces(run: Any) -> list[int]:
+    """The surfaces whose radius is varied: every curved surface between the object and the
+    image (a flat one, such as a dummy, stays flat)."""
+    numbers = []
+    for number in range(1, run.oss.LDE.NumberOfSurfaces - 1):
+        radius = plain(run.oss.LDE.GetSurfaceAt(number).Radius)
+        if radius is not None and radius != 0.0:  # Zemax writes a flat surface as 0 or infinity
+            numbers.append(number)
+    return numbers
+
+
+def state(run: Any, plan: dict[str, Any], fields: list[tuple[float, float]]) -> dict[str, Any]:
+    """The numbers written before and after: the prescription, merit and each field's beam."""
+    first, second = plan["pair"]
+    surfaces = []
+    for number in range(run.oss.LDE.NumberOfSurfaces):
+        surface = run.oss.LDE.GetSurfaceAt(number)
+        surfaces.append(
+            {
+                "surface": number,
+                "radius_mm": plain(surface.Radius),
+                "thickness_mm": plain(surface.Thickness),
+                "material": plain(surface.Material),
+            }
+        )
+    beams = []
+    for field_number, (hx, hy) in enumerate(fields, start=1):
+        for wavelength in (run.wavelength, POLYCHROMATIC):
+            numbers = beam_numbers(run, hx, hy, wavelength)
+            beams.append({"field": field_number, "wavelength": wavelength, **numbers})
+    return {
+        "merit": run.attempt("optimise merit", lambda: plain(run.oss.MFE.CalculateMeritFunction())),
+        "effective_focal_length_mm": run.attempt(
+            "optimise EFFL", lambda: run.operand("EFFL", 0, run.wavelength)
+        ),
+        "axcl_mm": run.attempt("optimise AXCL", lambda: run.operand("AXCL", first, second, 0.0)),
+        "surfaces": surfaces,
+        "beams": beams,
+    }
+
+
+def set_wizard(run: Any, criterion: str) -> dict[str, Any]:
+    """Replace the merit function by the wizard's, for ``criterion``; its settings as read back.
+    Thickness boundaries are left out: no thickness but the image's is varied."""
+    run.oss.MFE.DeleteAllRows()
+    wizard = run.oss.MFE.SEQOptimizationWizard
+    wizard.Type = WIZARD_TYPE_RMS
+    wizard.Data = WIZARD_DATA[criterion]
+    wizard.Reference = WIZARD_REFERENCE_CENTROID
+    wizard.Ring = WIZARD_RING_INDEX
+    wizard.IsGlassUsed = False
+    wizard.IsAirUsed = False
+    wizard.CommonSettings.OK()
+    return {
+        name: plain(getattr(wizard, name))
+        for name in ("Type", "Data", "Reference", "PupilIntegrationMethod", "Ring", "Arm")
+    }
+
+
+def add_operand(
+    run: Any, row_number: int, name: str, parameters: tuple[int, ...], target: float
+) -> None:
+    """Insert one operand at ``row_number`` with integer parameters, target and weight."""
+    row = run.oss.MFE.InsertNewOperandAt(row_number)
+    row.ChangeType(getattr(run.zos.ZOSAPI.Editors.MFE.MeritOperandType, name))
+    columns = run.zos.ZOSAPI.Editors.MFE.MeritColumn
+    for column_name, value in zip(PARAMETER_COLUMNS, parameters):
+        row.GetOperandCell(getattr(columns, column_name)).IntegerValue = value
+    row.Target = target
+    row.Weight = CONSTRAINT_WEIGHT
+
+
+def merit_rows(run: Any) -> list[dict[str, Any]]:
+    """Every row of the merit function: operand, parameters, target, weight and value."""
+    columns = run.zos.ZOSAPI.Editors.MFE.MeritColumn
+    rows = []
+    for number in range(1, run.oss.MFE.NumberOfOperands + 1):
+        row = run.oss.MFE.GetOperandAt(number)
+        entry = {"row": number, "operand": plain(row.TypeName)}
+        for column_name in PARAMETER_COLUMNS:
+            cell = row.GetOperandCell(getattr(columns, column_name))
+            try:
+                entry[column_name] = plain(cell.IntegerValue)
+            except Exception:  # noqa: BLE001  (a parameter that is not an integer)
+                entry[column_name] = plain(cell.DoubleValue)
+        entry.update(target=plain(row.Target), weight=plain(row.Weight), value=plain(row.Value))
+        rows.append(entry)
+    return rows
+
+
+def optimise_once(
+    run: Any,
+    plan: dict[str, Any],
+    criterion: str,
+    open_file: Callable[[], dict[str, Any]],
+    fields: Callable[[dict[str, Any]], list[tuple[float, float]]],
+) -> None:
+    """Open the exported file afresh, optimise it for ``criterion`` and write
+    ``optimise/<criterion>/`` (see the module docstring)."""
+    folder = f"{OPTIMISE_FOLDER}/{criterion}"
+    LOG.info("==== %s", folder)
+    system = open_file()
+    beam_fields = fields(system)
+    record: dict[str, Any] = {"criterion": criterion}
+    weights = weights_for_merit(run, plan["merit_wavelengths"])
+    try:
+        record["wizard"] = set_wizard(run, criterion)
+    finally:
+        restore_weights(run, weights)
+    record["merit_wavelengths"] = plan["merit_wavelengths"] or "all"
+    record["wavelength_weights"] = weights
+    first, second = plan["pair"]
+    add_operand(run, 1, "EFFL", (0, run.wavelength), plan["focal_length_mm"])
+    add_operand(run, 2, "AXCL", (first, second), 0.0)
+
+    variables = lens_surfaces(run)
+    for number in variables:
+        run.oss.LDE.GetSurfaceAt(number).RadiusCell.MakeSolveVariable()
+    to_image = run.oss.LDE.NumberOfSurfaces - 2  # the surface whose thickness reaches the image
+    run.oss.LDE.GetSurfaceAt(to_image).ThicknessCell.MakeSolveVariable()
+    record["variable_radii_surfaces"] = variables
+    record["variable_thickness_surface"] = to_image
+
+    run.write_json(f"{folder}/before.json", state(run, plan, beam_fields))
+    tool = run.oss.Tools.OpenLocalOptimization()
+    try:
+        optimization = run.zos.ZOSAPI.Tools.Optimization
+        tool.Algorithm = optimization.OptimizationAlgorithm.DampedLeastSquares
+        tool.Cycles = optimization.OptimizationCycles.Automatic
+        tool.NumberOfCores = tool.MaxCores
+        record["initial_merit"] = plain(tool.InitialMeritFunction)
+        tool.RunAndWaitForCompletion()
+        record["final_merit"] = plain(tool.CurrentMeritFunction)
+        record["targets"] = plain(tool.Targets)
+        record["variables"] = plain(tool.Variables)
+    finally:
+        tool.Close()
+    run.oss.update_status()
+    run.write_json(f"{folder}/after.json", state(run, plan, beam_fields))
+    run.attempt(
+        f"{folder} merit_function.csv",
+        lambda: run.write_csv(f"{folder}/merit_function.csv", merit_rows(run)),
+    )
+    run.oss.save_as(run.path(f"{folder}/system.zmx").resolve())
+    run.write_json(f"{folder}/optimise_run.json", record)
+    LOG.info("  merit %s -> %s", record.get("initial_merit"), record.get("final_merit"))
+
+
+def do_optimise(
+    run: Any,
+    plan: dict[str, Any],
+    open_file: Callable[[], dict[str, Any]],
+    fields: Callable[[dict[str, Any]], list[tuple[float, float]]],
+) -> None:
+    """Optimise the exported file once for each criterion of ``plan``, each from the file as
+    exported (``open_file`` opens it and returns the system read from it; ``fields`` gives its
+    fields' normalised (hx, hy))."""
+    for criterion in plan["criteria"]:
+        run.attempt(
+            f"{OPTIMISE_FOLDER} {criterion}",
+            lambda criterion=criterion: optimise_once(run, plan, criterion, open_file, fields),
+        )

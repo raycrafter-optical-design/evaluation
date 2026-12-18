@@ -133,6 +133,15 @@ rays either side of a vane's edge. Both spiders are in front of every mirror: ho
 behind a fold is not yet checked.
 
 
+`refractor_*` (added 2026-12-18, raycrafter #420, group "Refractor objectives RayCrafter designs") are
+objectives RayCrafter designs live from a type, an aperture and a focal ratio: the 4 inch achromat at f/10
+(the default), the ED doublet and the triplet apochromats at 4 inch f/7 (their defaults), a 12 inch f/4
+achromat (poor, about 0.5 waves RMS, built anyway) and a 4 inch f/4 triplet (the steepest curves). Each
+is at d, F and C, 0 and 0.5 degrees, image at the d line's best focus. Zemax's `chromatic` step gives each
+line's focus; for the f/10 achromat and the f/7 triplet its `optimise` step says how much Zemax's
+optimiser improves RayCrafter's design. `python -m evaluation_tools.from_raycrafter.refractor_designs`
+rebuilds their projects and settings, with RayCrafter's expected numbers in `zemax_analyses.md`.
+
 `parabolic_scan_engine` (added 2026-12-16, raycrafter #367, group "scanners") is RayCrafter's example of that
 name: the parabolic scan engine of Holdsworth et al., Proc. SPIE 8011, 80112D (2011), the OAP scanner relay with
 the scanners at the OAPs' parent foci, in a U (two 90 degree OAPs of RFL 100 mm, a 5 mm beam at 790 nm, 25 scan

@@ -110,6 +110,7 @@ from evaluation_tools.from_zemax.zemax_archive import (  # noqa: E402
     opened_lens_file,
     vendor_file_problem,
 )
+from evaluation_tools.from_zemax.zemax_chromatic import do_chromatic  # noqa: E402
 from evaluation_tools.from_zemax.zemax_configurations import (  # noqa: E402
     trace_each_configuration,
 )
@@ -132,6 +133,7 @@ from evaluation_tools.from_zemax.zemax_image_simulation import (  # noqa: E402
 from evaluation_tools.from_zemax.zemax_light_guide import (  # noqa: E402
     trace_light_guide_rays,
 )
+from evaluation_tools.from_zemax.zemax_optimise import do_optimise, optimise_plan  # noqa: E402
 from evaluation_tools.from_zemax.zemax_pop import do_pop, pop_plan  # noqa: E402
 from evaluation_tools.from_zemax.zemax_rays import (  # noqa: E402
     beam_numbers,
@@ -142,6 +144,7 @@ from evaluation_tools.from_zemax.zemax_rays import (  # noqa: E402
     trace_pupil,
 )
 from evaluation_tools.from_zemax.zemax_settings import (  # noqa: E402
+    CHROMATIC,
     EACH_CONFIGURATION,
     EVALUATION_PLANE,
     EVALUATION_PLANE_WHOLE,
@@ -149,6 +152,7 @@ from evaluation_tools.from_zemax.zemax_settings import (  # noqa: E402
     FLOAT_BY_STOP,
     IMAGE_SIMULATION,
     LIGHT_GUIDE_RAYS,
+    OPTIMISE,
     OUTPUT_FOLDER,
     PARAXIAL_OPD_MODE_0,
     POP,
@@ -1041,6 +1045,23 @@ def do_spider_step(run: Run, source: Path) -> None:
     do_spider(run, spider_plan(run.settings))
 
 
+def do_chromatic_step(run: Run, source: Path) -> None:
+    """Each wavelength's focus in the file as it is (``zemax_chromatic.py``, raycrafter #420)."""
+    open_design(run, source)
+    do_chromatic(run)
+
+
+def do_optimise_step(run: Run, source: Path) -> None:
+    """Zemax's optimiser started from the file as exported, once per criterion, each from the
+    file afresh (``zemax_optimise.py``, raycrafter #420)."""
+    do_optimise(
+        run,
+        optimise_plan(run.settings),
+        lambda: open_design(run, source),
+        lambda system: [(hx, hy) for _, (_, _, hx, hy) in numbered_fields(system)],
+    )
+
+
 def scan_fields(run: Run, relative: str, largest: float, unit: str, wavelength: int) -> None:
     """Numbers along y, from the axis to the largest field, at one wavelength."""
     scan = []
@@ -1289,6 +1310,8 @@ def do_design(
         POP: lambda: do_pop_step(run, source),
         IMAGE_SIMULATION: lambda: do_image_simulation_step(run, source),
         SPIDER: lambda: do_spider_step(run, source),
+        CHROMATIC: lambda: do_chromatic_step(run, source),
+        OPTIMISE: lambda: do_optimise_step(run, source),
         EVALUATION_PLANE: lambda: do_evaluation_plane(run, source, EVALUATION_PLANE),
         EVALUATION_PLANE_WHOLE: lambda: do_evaluation_plane_whole(
             run, source, EVALUATION_PLANE_WHOLE
@@ -1375,6 +1398,8 @@ ADDED_STEP_FUNCTIONS = {
     POP: do_pop_step,
     IMAGE_SIMULATION: do_image_simulation_step,
     SPIDER: do_spider_step,
+    CHROMATIC: do_chromatic_step,
+    OPTIMISE: do_optimise_step,
 }
 
 
