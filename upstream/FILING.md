@@ -30,10 +30,11 @@ The agent prepares everything; the human coder reviews, edits and sends it. In o
    upstream issue number** (e.g. `fix/zemax-small-parm-1360`), with the diff and test, one
    commit that names the issue (`Fixes #N`), the test run on the branch, and ruff clean.
    Push the branch to our fork only. Open nothing upstream.
-   Read the project's contributor rules first (Optiland: `CONTRIBUTING.md` and `AGENTS.md`):
-   Optiland wants **at most one open PR per contributor** (check
-   `gh pr list --repo optiland/optiland --author <login> --state open`) and the issue
-   **claimed** before the PR (the issue saying a PR is ready does this).
+   Read the project's contributor rules first (Optiland: `CONTRIBUTING.md` and `AGENTS.md`).
+   Optiland wants the issue **claimed** before the PR (the issue saying a PR is ready does
+   this). Its `AGENTS.md` limit of one open PR at a time is for agents acting alone; the
+   human files our PRs and has had several open at once, which the maintainers welcomed
+   (2026-12-18), so do not hold a PR back because another is open.
 4. **Rebase just before handing over the PR form.** Fetch upstream (`git fetch upstream`). If
    the default branch has moved since the branch was made, rebase onto it
    (`git rebase upstream/master`), re-run the new test (fails without the fix, passes with it),
