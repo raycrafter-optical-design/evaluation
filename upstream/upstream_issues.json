@@ -55,7 +55,7 @@
    [
     "#1254",
     "https://github.com/optiland/optiland/issues/1254",
-    "split out of #1247, open"
+    "split out of #1247; assigned to another user, PR planned"
    ]
   ],
   "7": [
@@ -281,7 +281,18 @@
   ],
   "37": [],
   "38": [],
-  "39": [],
+  "39": [
+   [
+    "#1391",
+    "https://github.com/optiland/optiland/issues/1391",
+    "ours"
+   ],
+   [
+    "PR #1392",
+    "https://github.com/optiland/optiland/pull/1392",
+    "our fix, open"
+   ]
+  ],
   "40": [
    [
     "#1283",
@@ -343,12 +354,12 @@
    [
     "#1356",
     "https://github.com/optiland/optiland/issues/1356",
-    "ours"
+    "ours, closed"
    ],
    [
     "PR #1358",
     "https://github.com/optiland/optiland/pull/1358",
-    "our fix, approved, being rebased onto master"
+    "our fix, merged"
    ]
   ]
  }

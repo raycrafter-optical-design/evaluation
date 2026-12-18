@@ -1,10 +1,11 @@
-"""``paraxial.FNO()``, ``EPD()`` and the other first-order values come back as shape-(1,) arrays when
-the aperture is ``float_by_stop_size`` and as scalars for the other aperture types. Needs only
-Optiland (0.6.3 and master cd0a7569 behave the same)::
+"""``paraxial.FNO()`` and ``EPD()`` come back as shape-(1,) arrays when the aperture is
+``float_by_stop_size`` and as scalars for the other aperture types (the other first-order values
+are scalars for both). Needs only Optiland (0.6.3 and master 144468dc behave the same; filed as
+optiland#1391, fix in PR #1392)::
 
     uv run python upstream/repro_aperture_scalar_shape.py
 
-With NumPy 2.5 ``float(array([x]))`` is an error (it was a deprecation warning before), so code
+From NumPy 2.4 ``float(array([x]))`` is an error (a deprecation warning before), so code
 that does ``float(optic.paraxial.FNO())`` works for an EPD aperture and fails for a floating stop.
 This made the f-number row of the US005899585 design an error in the Optiland column of the
 evaluation until it was changed to ``float(np.ravel(...)[0])``.

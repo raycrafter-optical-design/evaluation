@@ -778,3 +778,12 @@ Also (5): an obstruction with a body and vanes is two surfaces in the file (`OBS
 element of the project; `folds.is_spider_of_body` joins them, and a bar's vanes alone have a body of size 0.
 Also (6): a ray fan whose every ray both programs stop (it lies along a vane) is left out of the fan row, named in its
 note, instead of making the row's difference NaN and a Fail.
+
+## 2026-12-18: Upstream filing workflow in its own file; rebase before each PR
+**Decision:** The filing workflow for Optiland and other outside projects moved from `CLAUDE.md` to
+`upstream/FILING.md`, which `CLAUDE.md` points to. It gains a step: fetch and rebase the PR branch onto
+the latest default branch, re-test and force-push just before handing over the PR form. Draft files
+hold only text to paste.
+**Why:** only agents filing upstream need the workflow, so it no longer fills every session's context.
+A PR was once handed over on a stale base (#1358 needed a rebase), and a "do not paste" note in a
+draft could one day go public.

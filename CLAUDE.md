@@ -25,80 +25,9 @@ Each thing is written once, so that nothing can drift between this repository an
   the text, but never post it. In our own repos (RayCrafter and this `evaluation` repo), agents may
   file, comment on, edit and close issues and comment on PRs themselves, after searching for an
   existing one, and give the human the link.
-- **Filing workflow for Optiland (and other outside projects).** The agent prepares everything;
-  the human coder reviews, edits and sends it. In order:
-  1. **Search upstream first, and again just before handing over.** Open and closed issues and
-     PRs, with the search terms in part 2 of the evaluation issue, and check that `main` has not
-     moved (fetch it). Someone may have filed or fixed it since the report was written. If so,
-     stop and say what was found. Never skip the search because it is blocked (see below).
-  2. **Draft the issue text** in the upstream project's own template (read
-     `.github/ISSUE_TEMPLATE/` on its `main`): short, with a stand-alone repro, for the human
-     to copy, paste and lightly edit. **Write it as a `.md` file on the human's Desktop**, with
-     the template's checklist boxes ticked (tick only what is true: the search done, the
-     latest release checked on PyPI, the repro run). If a PR is planned, the issue says that a
-     PR is ready. The human files the issue and gives you its number.
-  3. **Then create the PR branch in our fork** (`raycrafter-optical-design/<project>`; the
-     local clone is `2026_RayCrafter/optiland`, remotes `origin` = fork, `upstream`): a branch
-     off the project's current default branch (Optiland's is `master`), **named with the
-     upstream issue number** (e.g. `fix/zemax-small-parm-1360`), with the diff and test, one
-     commit that names the issue (`Fixes #N`), the test run on the branch, and ruff clean.
-     Push the branch to our fork only. Open nothing upstream.
-  4. **You draft the whole PR; you wrote the code.** Write the title and the complete body to
-     the project's `PULL_REQUEST_TEMPLATE.md`, and **tick its checklist boxes yourself**,
-     including "I have read the entire diff" and the AI-assistance box with the tool name. Hand
-     over GitHub's PR form already filled in, so the human only checks it and presses create.
-     **The form must be a PR into the upstream project, never into our fork:** the compare link
-     is on the upstream repository with our fork's branch as head,
-     `https://github.com/optiland/optiland/compare/master...raycrafter-optical-design:optiland:<branch>?expand=1&title=...&body=...`
-     (URL-encoded; open it in the browser). A link of the form
-     `github.com/raycrafter-optical-design/optiland/compare/...` opens a PR from our branch into
-     our own `master`, which is wrong (this went wrong once). Use `expand=1`, not
-     `quick_pull=1`: with `quick_pull=1` GitHub ignores `body` on a one-commit branch and
-     fills the form from the commit message and the empty template (2026-12-14). Never hand
-     over the empty
-     template, or leave boxes or text for the human to fill in.
-     Tick only what you did and ran: do any missing check first, and leave a box unticked, with
-     the reason, only if it cannot be done. Say briefly what each tick rests on.
-  5. **The human checks and sends** the PR (they may edit it in the form first), then gives you
-     its number. Then add the issue and PR links to the evaluation issue (a comment, and the
-     "Read this first" box), to `upstream/optiland_issues_found.md` and to the evaluation
-     website's page for the problem, so that it shows as filed, and give the evaluation issue the
-     `Issue/PR filed` label (it marks every problem with an upstream issue or PR, ours or another
-     user's, so they can be found on GitHub).
-  **If an upstream search or fetch is blocked** (a denied `gh` or `git` command, or the
-  permission classifier), do not work round it and do not guess that nothing exists. Say which
-  command was denied, quote the denial text, and ask the human to approve the command or run the
-  search themselves and give you the result. On 2026-12-06 `gh search issues` and `gh api` against
-  `optiland/optiland` and a `git clone` of it were denied (the classifier gave "Undermining
-  Oversight" for the clone, and no reason for the `gh` calls), while `gh issue view` on this repo,
-  `git fetch upstream` in an existing clone and `git push` to our fork were allowed. The cause
-  was not found. A permission rule for read-only `gh search` and `gh api` calls on the upstream
-  repo would stop it recurring.
-- **Every distinct Optiland problem has an evaluation issue labelled `Upstream`, and that issue
-  is ready for the human coder to act on without reading anything else.** Put a box at the top,
-  headed "Read this first", before any history. It has five numbered parts, always in this order:
-  1. *What happened*, in two or three sentences.
-  2. *What to file, and where*: a new Optiland issue, a comment on an existing one (name the
-     issue and give search terms to find it), or a PR. Always give the search terms and say
-     that the human coder searches upstream (open and closed issues and PRs) for a duplicate
-     before filing. For a PR: the exact diff against the pinned version and against `main`
-     (`upstream/patches/<name>.master.patch` and `<name>.<pinned version>.patch`, each checked
-     with `git apply --check` / `patch -p1`), the commit of `main` it was made against, the
-     test that fails without it and passes with it, and the PR title and body. If a PR is not
-     appropriate (cause not located, or the fix is the maintainers' choice), say so. Before
-     handing over, check that `main` has not moved past it (fetch it: a PR may have been
-     merged since).
-  3. *Ready to paste*: the title and body, complete (or "nothing to file" with the upstream link).
-  4. *Reproduction*: a minimal stand-alone `upstream/repro_*.py` that needs only Optiland, with its
-     output on the pinned version and on `main`, and with the diff applied where there is one.
-  5. *Affects*: the evaluation designs and rows it touches (the verdict labels), and what
-     RayCrafter does about it (the raycrafter issue or the `optiland_fix.md` entry).
-  Update an existing issue rather than opening a duplicate, and keep `upstream/optiland_issues_found.md`
-  in step: one entry per problem, with the issue link. Re-run every repro from scratch before the
-  issue is handed over (the output in the box must be what the script prints).
-- If we find an issue in Optiland (or other upstreams) that has a fairly easy clear fix, flag it as
-  a PR in part 2 and prepare the diff and test (in a scratch copy of Optiland, never in the
-  evaluation's own code). Do not file it: the human coder does, after the check described below.
+- **Filing upstream** (an issue, PR or comment for Optiland or another outside project, its
+  patches and repro, and the evaluation issue labelled `Upstream` that goes with it) follows
+  `upstream/FILING.md`. Read it before doing any of that; it is not needed otherwise.
 - **Preparing Zemax files** (tilts, pickups, configurations, unfolding) is done here
   (`from_zemax/load_system.prepare_zmx`) until RayCrafter needs it; then it moves there and is deleted here.
 
@@ -280,9 +209,9 @@ by the other person, or by a fresh coding-agent session that did not write the c
 - **Suggest it once.** If the human declines, go ahead without one. Fixes made in answer to a
   review do not need another review: check them yourself (tests, and a before-and-after of the
   verdicts) and say what changed in the pull request.
-- **Every Optiland (or other outside) report is still checked before the human coder files it.** Someone who did not
-  write it runs the reproduction from scratch, against the released Optiland, and checks that it
-  shows what the report says. A wrong report costs us credibility upstream.
+- **Every Optiland (or other outside) report is still checked before the human coder files it**,
+  by someone who did not write it (`upstream/FILING.md`). A wrong report costs us credibility
+  upstream.
 
 
 # Running Zemax

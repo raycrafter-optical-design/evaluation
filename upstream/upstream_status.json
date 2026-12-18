@@ -22,8 +22,8 @@
    "note": "SCBD read by PR #1266 on main (2026-12-08, unreleased); #1247 closed. Its other parts were split out: pickups #1254 (problem 6), multi-configuration #1255 (problem 7), warnings #1252."
   },
   "6": {
-   "status": "filed",
-   "note": "Split out of #1247 (closed) as #1254, open."
+   "status": "accepted",
+   "note": "Split out of #1247 (closed) as #1254; the maintainer assigned it on 2026-12-15 to another user, who plans a PR (radius, conic, thickness and parameter pickups, with warnings)."
   },
   "7": {
    "status": "filed",
@@ -89,8 +89,8 @@
    "note": "Found already fixed on main (PR #1192, 2026-11-17); unreleased."
   },
   "19": {
-   "status": "filed",
-   "note": "Our report #1356 and our PR #1358, filed 2026-12-14; open. The maintainer approved it and asked for a rebase onto master (done 2026-12-17); he merges once CI passes."
+   "status": "merged",
+   "note": "Our report #1356 and our PR #1358, merged 2026-12-17 after a rebase onto master; unreleased."
   },
   "20": {
    "status": "merged",
@@ -211,8 +211,8 @@
    "importance": "high"
   },
   "39": {
-   "status": "unfiled",
-   "note": "Draft ready.",
+   "status": "filed",
+   "note": "Our report #1391 and our PR #1392, filed 2026-12-18; open.",
    "found": "2026-12-04",
    "complexity": "low",
    "importance": "low"

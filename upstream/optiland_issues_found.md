@@ -241,7 +241,7 @@ and the lens should add `W(a, V - 1/f) - W(a, V)`. With a = 0 and V = 0 that is 
 
 **Tracked in:** [#23](https://github.com/raycrafter-optical-design/evaluation/issues/23)
 
-**Upstream:** [#1254](https://github.com/optiland/optiland/issues/1254), open (split out of #1247, which is closed).
+**Upstream:** [#1254](https://github.com/optiland/optiland/issues/1254), open (split out of #1247, which is closed). Another user offered a PR (radius, conic, thickness and parameter pickups, warning for what cannot be reproduced); the maintainer assigned it to them on 2026-12-15.
 
 Values stored in the file are loaded as numbers, so an unedited file is right. A pickup (the galvo return tilt is −1 × the galvo tilt) is lost, so editing the galvo angle in Optiland leaves the return break at its old value. Workaround: `zemax_text.apply_pickups`. RayCrafter should keep pickups if it lets the user edit a design.
 
@@ -600,7 +600,7 @@ On main this raises `ValueError: Surface 1: glass SF5 is not in the GCAT catalog
 
 **Tracked in:** [#9](https://github.com/raycrafter-optical-design/evaluation/issues/9)
 
-**Upstream:** [#1356](https://github.com/optiland/optiland/issues/1356) (ours) and [PR #1358](https://github.com/optiland/optiland/pull/1358) (ours), filed 2026-12-14 after a search found no existing report; open. The maintainer approved the PR and, on 2026-12-17, asked for a rebase onto `master` (his CI timeout fix #1367 came after our branch); done and pushed the same day, now at `master` d0054ce2, tests and ruff clean. He merges once CI passes.
+**Upstream:** [#1356](https://github.com/optiland/optiland/issues/1356) (ours) and [PR #1358](https://github.com/optiland/optiland/pull/1358) (ours), filed 2026-12-14 after a search found no existing report. The maintainer asked for a rebase onto `master` (his CI timeout fix #1367 came after our branch); done on 2026-12-17, and the PR was merged that evening (#1356 closed); unreleased.
 
 **Symptom:** `_encode_parameters` (`fileio/zemax/writer/encoder.py`) writes a `PARM` only if `abs(val) > 1e-16`. High-order coefficients are often smaller: on Thorlabs AL7560 the dropped terms add about 0.27 mm of sag at the rim. Reproduction and one-line fix in the tracking issue.
 
@@ -821,13 +821,13 @@ Also: the *Seidel coefficients, sizes* row fails because of the r^4 term (entry 
 
 ## 39. Paraxial `FNO()` and `EPD()` are shape-(1,) arrays for a `float_by_stop_size` aperture — CONFIRMED (minor)
 
-**Tracked in:** [#98](https://github.com/raycrafter-optical-design/evaluation/issues/98) (small issue).
+**Tracked in:** [#98](https://github.com/raycrafter-optical-design/evaluation/issues/98).
 
-**Upstream:** not filed.
+**Upstream:** [#1391](https://github.com/optiland/optiland/issues/1391) and [PR #1392](https://github.com/optiland/optiland/pull/1392) (ours), filed 2026-12-18 after a search found no existing report; open. The PR applies to `master` 144468dc.
 
-**Symptom:** scalars for an EPD aperture, shape-(1,) arrays for a floating stop. On NumPy 2.5 `float(array([x]))` is a `TypeError`, so `float(optic.paraxial.FNO())` raised in the evaluation for US005899585 (its f-number row was an error) until it was changed to `float(np.ravel(x)[0])`. Same on main.
+**Symptom:** scalars for an EPD aperture, shape-(1,) arrays for a floating stop; every other first-order value is a scalar for both. `float()` of such an array warns, and from NumPy 2.4 is a `TypeError`, so `float(optic.paraxial.FNO())` raised in the evaluation for US005899585 (its f-number row was an error) until it was changed to `float(np.ravel(x)[0])`. Same on main. Cause: `FloatByStopAperture` divides by `y[stop_index]`, shape (1,).
 
-**Repro:** [`repro_aperture_scalar_shape.py`](repro_aperture_scalar_shape.py).
+**Repro:** [`repro_aperture_scalar_shape.py`](repro_aperture_scalar_shape.py). Fix: take `[0]` ([`patches/float_by_stop_scalar_epd.master.patch`](patches/float_by_stop_scalar_epd.master.patch), `.0.6.3.patch`).
 
 ## 40. A glass name in several catalogues gets a different glass on different machines — CONFIRMED
 

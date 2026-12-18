@@ -1,0 +1,69 @@
+diff --git a/optiland/aperture/float_by_stop.py b/optiland/aperture/float_by_stop.py
+index c3c8fbc5..fc182de5 100644
+--- a/optiland/aperture/float_by_stop.py
++++ b/optiland/aperture/float_by_stop.py
+@@ -80,12 +80,15 @@ class FloatByStopAperture(BaseSystemAperture):
+ 
+         if paraxial.optic.object_surface.is_infinite:
+             y, _ = paraxial.trace_generic(1.0, 0.0, -1, wavelength)
+-            return value / y[stop_index]
++            # y[stop_index] has shape (1,); [0] gives the scalar the other
++            # aperture types return.
++            epd = value / y[stop_index]
++            return epd[0]
+         else:
+             obj_z = paraxial.optic.object_surface.geometry.cs.z
+             epl_global = paraxial.entrance_pupil_axial_position()
+             y, _ = paraxial.trace_generic(0.0, 0.1, obj_z, wavelength)
+-            u0 = 0.1 * value / y[stop_index]
++            u0 = 0.1 * value / y[stop_index][0]
+             return u0 * (epl_global - obj_z)
+ 
+     def scale(self, factor: float) -> FloatByStopAperture:
+diff --git a/tests/test_aperture.py b/tests/test_aperture.py
+index 242417f5..ad3a3938 100644
+--- a/tests/test_aperture.py
++++ b/tests/test_aperture.py
+@@ -194,6 +194,42 @@ def test_confirm_stop_size_floating_stop(set_test_backend):
+     assert_allclose(lens.surfaces.y[stop_idx], stop_diam / 2)
+ 
+ 
++def _floating_stop_singlet(object_distance):
++    """An f = 50 mm singlet with a 10 mm floating stop on its first surface."""
++    lens = Optic()
++    lens.surfaces.add(index=0, radius=be.inf, thickness=object_distance)
++    lens.surfaces.add(
++        index=1, radius=50.0, thickness=4.0, material="N-BK7", is_stop=True
++    )
++    lens.surfaces.add(index=2, radius=-50.0, thickness=90.0)
++    lens.surfaces.add(index=3)
++    lens.set_aperture(aperture_type="float_by_stop_size", value=10.0)
++    field_type = "angle" if be.isinf(be.array(object_distance)) else "object_height"
++    lens.fields.set_type(field_type=field_type)
++    lens.fields.add(y=0.0)
++    lens.wavelengths.add(value=0.55, is_primary=True)
++    return lens
++
++
++@pytest.mark.parametrize("object_distance", [be.inf, 200.0])
++def test_floating_stop_first_order_values_are_scalars(
++    set_test_backend, object_distance
++):
++    """EPD and FNO are scalars, as for the other aperture types.
++
++    Previously they had shape (1,) for a floating stop only, so
++    float(optic.paraxial.FNO()) gave a DeprecationWarning, and from NumPy
++    2.4 a TypeError.
++    """
++    paraxial = _floating_stop_singlet(object_distance).paraxial
++    assert be.to_numpy(paraxial.EPD()).shape == ()
++    assert be.to_numpy(paraxial.FNO()).shape == ()
++    # With the object at infinity and the stop on the first surface, the
++    # entrance pupil is the stop itself.
++    if be.isinf(be.array(object_distance)):
++        assert_allclose(paraxial.EPD(), 10.0)
++
++
+ # ── Integration: imageFNO with an odd number of mirrors ──────────────────────
+ 
+ 

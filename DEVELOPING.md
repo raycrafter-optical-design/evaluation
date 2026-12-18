@@ -18,6 +18,7 @@ designs/<kind>/index.html  each kind's section page (generated); upstream/index.
 failures/                  index.html: "Failures by cause" (generated), figs/: its figures, tabs.js: its tool tabs
 log.md                     decision log: what was decided and why
 upstream/
+  FILING.md                how to file upstream issues and PRs (search, drafts, PR branch, rebase)
   optiland_issues_found.md every Optiland problem found: symptom, cause, repro, upstream link
   upstream_issues.json     where each of those stands upstream (read by the pages)
   upstream_status.json     each problem's status (unfiled, filed, accepted, merged) for upstream/index.html
