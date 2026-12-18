@@ -14,7 +14,12 @@ Only the system in memory is changed; nothing is saved. Run on the Zemax PC by t
 from __future__ import annotations
 
 import math
+import sys
+from pathlib import Path
 from typing import Any
+
+# probe_blackbox is a script beside this one, and make_zemax_reference imports this module too
+sys.path.insert(0, str(Path(__file__).resolve().parent))
 
 from probe_blackbox import Probe, box_surface, read_settings, read_surfaces
 
@@ -59,6 +64,14 @@ def unfold_before_box(probe: Probe) -> dict[str, Any] | None:
     if stop > box:
         raise RuntimeError(f"the stop (surface {stop}) is behind the black box (surface {box})")
 
+    # A scanning file holds one mirror position per configuration, and may be saved with the
+    # mirrors turned (FTH100-1064 is). Configuration 1 has them at rest.
+    if probe.oss.MCE.NumberOfConfigurations > 1:
+        probe.oss.MCE.SetCurrentConfiguration(1)
+        while probe.oss.MCE.NumberOfConfigurations > 1:
+            probe.oss.MCE.DeleteConfiguration(2)
+        probe.oss.update_status()
+
     wave = read_settings(probe)["primary_wavelength"]
     before = radial_output(probe, box + 1, wave)
     distance_mm = sum(abs(float(surfaces[i]["thickness"])) for i in range(stop, box))
@@ -85,6 +98,20 @@ def unfold_before_box(probe: Probe) -> dict[str, Any] | None:
         "stop_to_box_mm": distance_mm,
         "largest_difference": difference,
     }
+
+
+def set_field_angles(probe: Probe, angles_deg: list[float]) -> None:
+    """Give the system these field angles along y, for a file whose scan is in its mirrors."""
+    fields = probe.oss.SystemData.Fields
+    while fields.NumberOfFields < len(angles_deg):
+        fields.AddField(0.0, angles_deg[fields.NumberOfFields], 1.0)
+    for number, angle in enumerate(angles_deg, start=1):
+        fields.GetField(number).X = 0.0
+        fields.GetField(number).Y = angle
+    probe.oss.update_status()
+    held = [field["y"] for field in read_settings(probe)["fields"]]
+    if held != angles_deg:
+        raise RuntimeError(f"the fields did not take the angles {angles_deg}: {held}")
 
 
 def fields_as_angles(probe: Probe) -> list[float] | None:

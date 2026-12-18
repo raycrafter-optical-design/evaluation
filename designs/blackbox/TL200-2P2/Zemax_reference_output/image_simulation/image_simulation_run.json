@@ -1,0 +1,81 @@
+{
+ "field_type": "RealImageHeight",
+ "field_units": "lens units",
+ "picture": {
+  "squares": 8,
+  "ima_pixels": 160,
+  "bmp_pixels": 512
+ },
+ "wavelength_number": 2,
+ "per_analysis": {
+  "geometric_image_analysis": {
+   "zemax_analysis": "GeometricImageAnalysis",
+   "settings": {
+    "Wavelength": 2,
+    "Field": 1,
+    "File": "raycrafter_chessboard.IMA",
+    "FieldSize": 15.556349186104045,
+    "ImageSize": 17.111984104714438,
+    "NumberOfPixels": 256,
+    "RaysX1000": 2000,
+    "ShowAs": "GreyScale",
+    "Source": "Uniform",
+    "Reference": "ChiefRay",
+    "DeleteVignetted": true,
+    "UsePixelInterpolation": true
+   },
+   "messages": []
+  },
+  "image_simulation_geometric": {
+   "zemax_analysis": "ImageSimulation",
+   "settings": {
+    "InputFile": "raycrafter_chessboard.BMP",
+    "OutputFile": "raycrafter_chessboard_image_simulation_geometric.BMP",
+    "Field": 1,
+    "FieldHeight": 15.556349186104045,
+    "Aberrations": "Geometric",
+    "ShowAs": "SimulatedImage",
+    "UseRelativeIllumination": true,
+    "ApplyFixedApertures": true
+   },
+   "messages": [],
+   "read_back": {
+    "PixelSize": 0.0,
+    "XPixels": 0,
+    "YPixels": 0,
+    "FieldHeight": 15.556349186104045
+   },
+   "output_bitmap_written": true,
+   "data_grids": 0,
+   "data_grids_rgb": 0
+  },
+  "image_simulation_diffraction": {
+   "zemax_analysis": "ImageSimulation",
+   "settings": {
+    "InputFile": "raycrafter_chessboard.BMP",
+    "OutputFile": "raycrafter_chessboard_image_simulation_diffraction.BMP",
+    "Field": 1,
+    "FieldHeight": 15.556349186104045,
+    "Aberrations": "Diffraction",
+    "ShowAs": "SimulatedImage",
+    "UseRelativeIllumination": true,
+    "ApplyFixedApertures": true
+   },
+   "messages": [],
+   "read_back": {
+    "PixelSize": 0.0,
+    "XPixels": 0,
+    "YPixels": 0,
+    "FieldHeight": 15.556349186104045
+   },
+   "output_bitmap_written": true,
+   "data_grids": 0,
+   "data_grids_rgb": 0
+  }
+ },
+ "failed": [],
+ "field_number": 1,
+ "system": "the file as it is",
+ "picture_width": 15.556349186104045,
+ "image_half_mm": 7.778174593052016
+}

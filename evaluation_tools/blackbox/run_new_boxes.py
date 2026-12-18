@@ -62,9 +62,14 @@ def main() -> int:
     """Run every step, or list them."""
     parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     parser.add_argument("--list", action="store_true", help="only print the commands")
+    parser.add_argument("--only", choices=NEW_BOXES, help="run one lens")
     arguments = parser.parse_args()
+    boxes = [arguments.only] if arguments.only else NEW_BOXES
+    log_file = (
+        LOG_FILE.with_stem(f"{LOG_FILE.stem}_{arguments.only}") if arguments.only else LOG_FILE
+    )
     commands = [
-        (folder, ["uv", "run", script, *before, *NEW_BOXES, *after])
+        (folder, ["uv", "run", script, *before, *boxes, *after])
         for folder, script, before, after in STEPS
     ]
     if arguments.list:
@@ -72,8 +77,8 @@ def main() -> int:
             print(f"{folder.name}: {' '.join(command)}")
         return 0
 
-    LOG_FILE.parent.mkdir(exist_ok=True)
-    with LOG_FILE.open("w", encoding="utf-8") as log:
+    log_file.parent.mkdir(exist_ok=True)
+    with log_file.open("w", encoding="utf-8") as log:
         failed = [" ".join(c) for folder, c in commands if not run_step(folder, c, log)]
         summary = f"\nFinished: {len(commands) - len(failed)} of {len(commands)} steps worked.\n"
         summary += "".join(f"  FAILED: {command}\n" for command in failed)

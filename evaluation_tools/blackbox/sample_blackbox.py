@@ -55,7 +55,7 @@ import numpy as np
 # This is run as a script, so the repository is not installed.
 sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
 
-from prepare_box import fields_as_angles, unfold_before_box  # noqa: E402
+from prepare_box import fields_as_angles, set_field_angles, unfold_before_box  # noqa: E402
 from probe_blackbox import (  # noqa: E402
     OPERANDS,
     Probe,
@@ -582,7 +582,12 @@ def traced_message(wavelength_um: float, entry: dict[str, Any], counts: dict[str
 
 
 def sample_system(
-    probe: Probe, output: Path, name_of_lens: str, over_range: bool, band: str = INFRARED
+    probe: Probe,
+    output: Path,
+    name_of_lens: str,
+    over_range: bool,
+    band: str = INFRARED,
+    field_angles: list[float] | None = None,
 ) -> dict[str, Any]:
     """Check, then sample, the loaded system at each wavelength.
 
@@ -592,6 +597,8 @@ def sample_system(
     """
     settings_as_authored = read_settings(probe)
     unfolded = unfold_before_box(probe)
+    if field_angles:
+        set_field_angles(probe, field_angles)
     field_angles_deg = fields_as_angles(probe)
     surfaces = read_surfaces(probe)
     settings = read_settings(probe)
@@ -725,8 +732,10 @@ def sample_design(
                     information["replaced_glass"] = zemax_replaced_glass.replace_glass(
                         zos, probe.oss, plan
                     )
+                own = settings.get("own_fields", {})
+                angles = own["fields_y"] if own.get("unfold_before_box") else None
                 information.update(
-                    sample_system(probe, destination, design_dir.name, over_range, band)
+                    sample_system(probe, destination, design_dir.name, over_range, band, angles)
                 )
         except (Exception, SystemExit):  # noqa: BLE001  (OpticStudio raises .NET exceptions of many kinds)
             information["failed"] = traceback.format_exc()

@@ -1,0 +1,318 @@
+System/Prescription Data
+
+File : TL200-2P2-rev_BB.ZMX
+Title: TL200-2P2 Tube Lens, f=200mm, 680-1600nm
+Date : 18/12/2026
+
+
+GENERAL LENS DATA:
+
+Surfaces                : 	               4
+Stop                    : 	               1
+System Aperture         : 	Entrance Pupil Diameter = 	20
+Clear Semi Diameter Margin    : 	Millimeters             = 	3 
+Field Unpolarized       :	On
+Convert thin film phase to ray equivalent :	On 
+J/E Conversion Method   :	X Axis Reference  
+Glass Catalogs          : 	SCHOTT 
+Ray Aiming              :	Off
+Apodization             : 	Uniform, factor = 	   0.00000E+00
+Reference OPD           :	Exit Pupil  
+Paraxial Rays Setting   :	Ignore Coordinate Breaks  
+Method to Compute F/#   :	Tracing Rays  
+Method to Compute Huygens Integral   : Force Planar
+Print Coordinate Breaks :	On
+Multi-Threading         :	On
+OPD Modulo 2 Pi         :	Off
+Temperature (C)         : 	    2.00000E+01
+Pressure (ATM)          : 	    1.00000E+00
+Adjust Index Data To Environment  :	Off
+Effective Focal Length  :	        200.0346	(in air at system temperature and pressure)
+Effective Focal Length  :	        200.0346	(in image space)
+Back Focal Length       :	        408.6264
+Total Track             :	         408.509
+Image Space F/#         :	        10.00173
+Paraxial Working F/#    :	        10.00173
+Working F/#             :	        10.00639
+Image Space NA          :	      0.04992901
+Object Space NA         :	           1e-09
+Stop Radius             :	              10
+Paraxial Image Height   :	              11
+Paraxial Magnification  :	               0
+Entrance Pupil Diameter :	              20
+Entrance Pupil Position :	               0
+Exit Pupil Diameter     :	        3089.516
+Exit Pupil Position     :	       -30900.38
+Field Type              : 	Real Image height in Millimeters
+Maximum Radial Field    :	              11
+Primary Wavelength [µm] :	             0.8
+Angular Magnification   :	      0.00647351
+Lens Units              :	   Millimeters
+Source Units            :	   Watts 
+Analysis Units          :	   Watts/cm^2 
+Afocal Mode Units       :	   milliradians
+MTF Units               :	   cycles/millimeter 
+Include Calculated Data in Session File  :	On 
+Include Calculated Data in Session File  :	On 
+ 
+Fields          : 4
+Field Type              : 	Real Image height in Millimeters
+ #  	   X-Value     	  Y-Value     	   Weight
+ 1 	      0.000000 	      0.000000 	      1.000000
+ 2 	      0.000000 	      6.000000 	      1.000000
+ 3 	      0.000000 	     10.000000 	      1.000000
+ 4 	      0.000000 	     11.000000 	      1.000000
+ 
+Vignetting Factors
+ #     	VDX     	VDY     	VCX     	VCY     	VAN
+ 1 	 0.000000 	 0.000000 	 0.000000 	 0.000000 	 0.000000
+ 2 	 0.000000 	 0.000000 	 0.000000 	 0.000000 	 0.000000
+ 3 	 0.000000 	 0.000000 	 0.000000 	 0.000000 	 0.000000
+ 4 	 0.000000 	 0.000000 	 0.000000 	 0.000000 	 0.000000
+ 
+Wavelengths     : 5
+Units: µm
+ #       	Value       	Weight
+ 1 	      0.680000 	      1.000000
+ 2 	      0.800000 	      1.000000
+ 3 	      1.000000 	      1.000000
+ 4 	      1.300000 	      1.000000
+ 5 	      1.600000 	      1.000000
+ 
+Predicted coordinate ABCD matrix:
+A = 	           1
+B = 	           0
+C = 	           0
+D = 	           1
+ 
+SURFACE DATA SUMMARY:
+
+Surf       	Type        	Radius        	Thickness           	Glass      	  Clear Diam   	  Chip Zone  	  Mech Diam       	   Conic        	Comment
+ OBJ	 STANDARD	       Infinity	       Infinity	                     	             0	             0	             0	              0	 
+ STO	 STANDARD	       Infinity	        189.059	                     	            20	             0	            20	              0	 
+   2	 BLACKBOX	              -	       38.54996	                    -	          55.9	             0	          55.9	              -	 TL200-2P2-rev.ZBB
+   3	 STANDARD	       Infinity	          180.9	                     	          55.9	             0	          55.9	              0	 
+ IMA	 STANDARD	       Infinity	               	                     	      22.03912	             0	      22.03912	              0	 
+ 
+
+
+SURFACE DATA DETAIL:
+
+Surface OBJ STANDARD 
+
+Surface STO STANDARD 
+
+Surface   2 BLACKBOX TL200-2P2-rev.ZBB
+Aperture                 : Circular Aperture
+Minimum Radius           :                0
+Maximum Radius           :            27.95
+
+Surface   3 STANDARD 
+
+Surface IMA STANDARD 
+ 
+EDGE THICKNESS DATA:
+
+Surf           	Edge
+ STO 	    189.059000
+   2 	     38.549956
+   3 	    180.900000
+ IMA 	      0.000000
+ 
+SOLVE AND VARIABLE DATA:
+
+ Semi Diameter   2      : Fixed
+ Semi Diameter   3      : Fixed
+ 
+INDEX OF REFRACTION DATA:
+
+System Temperature:   20.0000 Celsius
+System Pressure   :    1.0000 Atmospheres
+Absolute air index:    1.000270 at wavelength 0.800000 µm
+Index data is relative to air at the system temperature and pressure.
+Wavelengths are measured in air at the system temperature and pressure.
+ 
+Surf                 	 Glass 	   Temp      	Pres  	   0.68000000	   0.80000000	   1.00000000	   1.30000000	   1.60000000
+   0 	                       	  20.00 	    1.00  	  1.0000000000	  1.0000000000	  1.0000000000	  1.0000000000	  1.0000000000	
+   1 	                       	  20.00 	    1.00  	  1.0000000000	  1.0000000000	  1.0000000000	  1.0000000000	  1.0000000000	
+   2 	                       	  20.00 	    1.00  	  1.0000000000	  1.0000000000	  1.0000000000	  1.0000000000	  1.0000000000	
+   3 	                       	  20.00 	    1.00  	  1.0000000000	  1.0000000000	  1.0000000000	  1.0000000000	  1.0000000000	
+   4 	                       	  20.00 	    1.00  	  1.0000000000	  1.0000000000	  1.0000000000	  1.0000000000	  1.0000000000	
+ 
+THERMAL COEFFICIENT OF EXPANSION DATA:
+
+Surf                  	 Glass     	   TCE * 10E-6
+  0  	                         	  0.0000000000
+  1  	                         	  0.0000000000
+  2  	                         	  0.0000000000
+  3  	                         	  0.0000000000
+  4  	                         	  0.0000000000
+ 
+GLOBAL VERTEX COORDINATES, ORIENTATIONS, AND ROTATION/OFFSET MATRICES:
+
+Reference Surface: 3
+
+Surf           	R11           	R12            	R13                 	X          	   Tilt X
+               	R21            	R22            	R23                 	Y          	   Tilt Y
+               	R31            	R32            	R33                 	Z          	   Tilt Z
+
+  1 	  1.0000000000 	  0.0000000000 	  0.0000000000 	  0.000000000E+00 	  0.000000000E+00 	
+    	  0.0000000000 	  1.0000000000 	  0.0000000000 	  0.000000000E+00 	  0.000000000E+00
+    	  0.0000000000 	  0.0000000000 	  1.0000000000 	 -2.276089555E+02 	  0.000000000E+00
+
+  2 	  1.0000000000 	  0.0000000000 	  0.0000000000 	  0.000000000E+00 	  0.000000000E+00 	TL200-2P2-rev.ZBB
+    	  0.0000000000 	  1.0000000000 	  0.0000000000 	  0.000000000E+00 	  0.000000000E+00
+    	  0.0000000000 	  0.0000000000 	  1.0000000000 	 -3.854995551E+01 	  0.000000000E+00
+
+  3 	  1.0000000000 	  0.0000000000 	  0.0000000000 	  0.000000000E+00 	  0.000000000E+00 	
+    	  0.0000000000 	  1.0000000000 	  0.0000000000 	  0.000000000E+00 	  0.000000000E+00
+    	  0.0000000000 	  0.0000000000 	  1.0000000000 	  0.000000000E+00 	  0.000000000E+00
+
+  4 	  1.0000000000 	  0.0000000000 	  0.0000000000 	  0.000000000E+00 	  0.000000000E+00 	
+    	  0.0000000000 	  1.0000000000 	  0.0000000000 	  0.000000000E+00 	  0.000000000E+00
+    	  0.0000000000 	  0.0000000000 	  1.0000000000 	  1.809000000E+02 	  0.000000000E+00
+
+ 
+GLOBAL SURFACE CENTER OF CURVATURE POINTS:
+
+Reference Surface: 3
+
+Surf             	X              	Y              	Z
+  1              	-              	-              	- 	
+  2              	-              	-              	- 	TL200-2P2-rev.ZBB
+  3              	-              	-              	- 	
+  4              	-              	-              	- 	
+ 
+ELEMENT VOLUME DATA:
+
+For centered elements with plane or spherical circular faces, exact
+volumes are computed by assuming edges are squared up to the larger
+of the front and back radial aperture.
+
+For all other elements, approximate volumes are numerically integrated
+to 0.1% accuracy. Zero volume means the volume cannot be accurately computed.
+
+Single elements that are duplicated in the Lens Data Editor
+for ray tracing purposes may be listed more than once yielding
+incorrect total mass estimates.
+
+                            	 Volume cc   	Density g/cc       	Mass g
+Total Mass:                                           	      0.000000
+ 
+F/# DATA:
+
+F/# calculations consider vignetting factors and ignore surface apertures.
+
+     Wavelength:	     	    0.680000    	     	    0.800000    	     	    1.000000    	
+#	            Field       	Tan       	Sag      	Tan       	Sag      	Tan       	Sag
+1	             0.00 mm:	  10.0058 	  10.0058	  10.0064 	  10.0064	  10.0066 	  10.0066
+2	             6.00 mm:	   9.9941 	  10.0022	   9.9944 	  10.0027	   9.9942 	  10.0027
+3	            10.00 mm:	   9.9697 	   9.9954	   9.9696 	   9.9957	   9.9689 	   9.9955
+4	            11.00 mm:	   9.9603 	   9.9931	   9.9602 	   9.9933	   9.9594 	   9.9930
+
+     Wavelength:	     	    1.300000    	     	    1.600000    	
+#	            Field       	Tan       	Sag      	Tan       	Sag
+1	             0.00 mm:	  10.0046 	  10.0046	   9.9997 	   9.9997
+2	             6.00 mm:	   9.9917 	  10.0005	   9.9862 	   9.9954
+3	            10.00 mm:	   9.9655 	   9.9929	   9.9590 	   9.9874
+4	            11.00 mm:	   9.9559 	   9.9903	   9.9491 	   9.9847
+ 
+CARDINAL POINTS:
+
+Object space positions are measured with respect to surface 1.
+Image space positions are measured with respect to the image surface.
+The index in both the object space and image space is considered.
+
+                                 	Object Space           	Image Space
+W = 	0.680000	
+Focal Length          : 	        -200.010979 	         200.010979
+Focal Planes          : 	          -1.305707 	           0.104831
+Principal Planes      : 	         198.705272 	        -199.906148
+Anti-Principal Planes : 	        -201.316687 	         200.115810
+Nodal Planes          : 	         198.705272 	        -199.906148
+Anti-Nodal Planes     : 	        -201.316687 	         200.115810
+
+W = 	0.800000	(Primary)
+Focal Length          : 	        -200.034556 	         200.034556
+Focal Planes          : 	          -1.294926 	           0.117446
+Principal Planes      : 	         198.739630 	        -199.917110
+Anti-Principal Planes : 	        -201.329481 	         200.152002
+Nodal Planes          : 	         198.739630 	        -199.917110
+Anti-Nodal Planes     : 	        -201.329481 	         200.152002
+
+W = 	1.000000	
+Focal Length          : 	        -200.052060 	         200.052060
+Focal Planes          : 	          -1.271420 	           0.126656
+Principal Planes      : 	         198.780640 	        -199.925403
+Anti-Principal Planes : 	        -201.323480 	         200.178716
+Nodal Planes          : 	         198.780640 	        -199.925403
+Anti-Nodal Planes     : 	        -201.323480 	         200.178716
+
+W = 	1.300000	
+Focal Length          : 	        -200.028790 	         200.028790
+Focal Planes          : 	          -1.198774 	           0.100538
+Principal Planes      : 	         198.830017 	        -199.928252
+Anti-Principal Planes : 	        -201.227564 	         200.129329
+Nodal Planes          : 	         198.830017 	        -199.928252
+Anti-Nodal Planes     : 	        -201.227564 	         200.129329
+
+W = 	1.600000	
+Focal Length          : 	        -199.947237 	         199.947237
+Focal Planes          : 	          -1.067926 	           0.021329
+Principal Planes      : 	         198.879310 	        -199.925908
+Anti-Principal Planes : 	        -201.015163 	         199.968566
+Nodal Planes          : 	         198.879310 	        -199.925908
+Anti-Nodal Planes     : 	        -201.015163 	         199.968566
+ 
+PHYSICAL OPTICS PROPAGATION SETTINGS SUMMARY:
+
+ OBJ STANDARD                    
+Use Rays To Propagate To Next Surface  : Off
+Recompute Pilot Beam                   : Off
+Do Not Rescale Beam Size Using Ray Data: Off
+Use Angular Spectrum Propagator        : Off
+Use X-Axis Reference                   : Off
+Output Pilot Radius                    : Best Fit
+ STO STANDARD                    
+Use Rays To Propagate To Next Surface  : Off
+Recompute Pilot Beam                   : Off
+Do Not Rescale Beam Size Using Ray Data: Off
+Use Angular Spectrum Propagator        : Off
+Use X-Axis Reference                   : Off
+Output Pilot Radius                    : Best Fit
+   2 BLACKBOX   TL200-2P2-rev.ZBB
+Use Rays To Propagate To Next Surface  : On
+Recompute Pilot Beam                   : Off
+Do Not Rescale Beam Size Using Ray Data: Off
+Use Angular Spectrum Propagator        : Off
+Use X-Axis Reference                   : Off
+Output Pilot Radius                    : Best Fit
+   3 STANDARD                    
+Use Rays To Propagate To Next Surface  : Off
+Recompute Pilot Beam                   : Off
+Do Not Rescale Beam Size Using Ray Data: Off
+Use Angular Spectrum Propagator        : Off
+Use X-Axis Reference                   : Off
+Output Pilot Radius                    : Best Fit
+ IMA STANDARD                    
+Use Rays To Propagate To Next Surface  : Off
+Recompute Pilot Beam                   : Off
+Do Not Rescale Beam Size Using Ray Data: Off
+Use Angular Spectrum Propagator        : Off
+Use X-Axis Reference                   : Off
+Output Pilot Radius                    : Best Fit
+ 
+FILES USED:
+
+Zemax File
+  TL200-2P2-rev_BB.ZMX
+Session File
+  TL200-2P2-rev_BB.ZDA
+Glass Catalogs
+  SCHOTT.AGF
+Coating Data
+  COATING.DAT
+ABg Data
+  ABG_DATA.DAT
+Black Box Lens File
+  TL200-2P2-rev.ZBB

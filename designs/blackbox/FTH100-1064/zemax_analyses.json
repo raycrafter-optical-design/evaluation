@@ -8,7 +8,10 @@
       0,
       14.14,
       28
-    ]
+    ],
+    "unfold_before_box": true,
+    "set_fields": true,
+    "add_missing_fields": true
   },
   "sampling": {
     "wavelength": 2,
@@ -27,11 +30,11 @@
   },
   "footprint": [
     {
-      "surface": 2,
-      "label": "stop (before the scan mirrors)"
+      "surface": 1,
+      "label": "stop (scan mirrors' place)"
     },
     {
-      "surface": 14,
+      "surface": 3,
       "label": "just after the black box"
     }
   ],

@@ -45,7 +45,9 @@ def test_unfolding_keeps_the_path_length_from_stop_to_box(monkeypatch):
 
     editor = SimpleNamespace(RemoveSurfaceAt=remove, GetSurfaceAt=lambda index: stop_cell)
     probe = SimpleNamespace(
-        oss=SimpleNamespace(LDE=editor, update_status=lambda: "Okay"),
+        oss=SimpleNamespace(
+            LDE=editor, MCE=SimpleNamespace(NumberOfConfigurations=1), update_status=lambda: "Okay"
+        ),
         trace=lambda rays, to_surface, wave: [{"error": 0, "x": 1, "y": 2, "l": 0, "m": 0}] * 4,
     )
     monkeypatch.setattr(prepare_box, "read_surfaces", lambda probe: rows)
