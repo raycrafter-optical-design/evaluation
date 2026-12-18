@@ -210,11 +210,10 @@ def merit_rows(run: Any) -> list[dict[str, Any]]:
         row = run.oss.MFE.GetOperandAt(number)
         entry = {"row": number, "operand": plain(row.TypeName)}
         for column_name in PARAMETER_COLUMNS:
+            # As the editor shows it: a cell may hold an integer, a number or text (a heading
+            # row's), and asking for the wrong one raises (Zemax run of 2026-12-18).
             cell = row.GetOperandCell(getattr(columns, column_name))
-            try:
-                entry[column_name] = plain(cell.IntegerValue)
-            except Exception:  # noqa: BLE001  (a parameter that is not an integer)
-                entry[column_name] = plain(cell.DoubleValue)
+            entry[column_name] = plain(cell.Value)
         entry.update(target=plain(row.Target), weight=plain(row.Weight), value=plain(row.Value))
         rows.append(entry)
     return rows

@@ -23,6 +23,7 @@ class Cell:
     def __init__(self) -> None:
         self.IntegerValue = 0
         self.DoubleValue = 0.0
+        self.Value = ""  # what the editor shows: text, as Zemax gives it
         self.variable = False
 
     def MakeSolveVariable(self) -> bool:
