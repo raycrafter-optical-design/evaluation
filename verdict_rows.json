@@ -4227,6 +4227,101 @@
 "result": "match",
 "route_b": 0.0
 },
+"raycrafter|from_raycrafter/cylinder_anamorphic_focus|Chief ray at the image, every field": {
+"delta": 4.440892098500626e-16,
+"result": "match",
+"route_b": 1e-06
+},
+"raycrafter|from_raycrafter/cylinder_anamorphic_focus|Focal length and f-number": {
+"delta": 0.0,
+"result": "match",
+"route_b": 0.0001
+},
+"raycrafter|from_raycrafter/cylinder_anamorphic_focus|MTF (all wavelengths), cutoff frequency, every field": {
+"delta": 0.38000119358252427,
+"result": "match",
+"route_b": 2.0
+},
+"raycrafter|from_raycrafter/cylinder_anamorphic_focus|MTF (all wavelengths), every field": {
+"delta": 0.0029820632427983718,
+"result": "match",
+"route_b": 0.005
+},
+"raycrafter|from_raycrafter/cylinder_anamorphic_focus|MTF (one wavelength), cutoff frequency, every field": {
+"delta": 0.38000119358252427,
+"result": "match",
+"route_b": 2.0
+},
+"raycrafter|from_raycrafter/cylinder_anamorphic_focus|MTF (one wavelength), every field": {
+"delta": 0.0029820632427983718,
+"result": "match",
+"route_b": 0.005
+},
+"raycrafter|from_raycrafter/cylinder_anamorphic_focus|RMS spot against field": {
+"delta": 0.0,
+"result": "match",
+"route_b": 0.1
+},
+"raycrafter|from_raycrafter/cylinder_anamorphic_focus|RMS spot against focus, every field": {
+"delta": 2.1219915409899068e-05,
+"result": "match",
+"route_b": 0.1
+},
+"raycrafter|from_raycrafter/cylinder_anamorphic_focus|RMS spot radius, every field": {
+"delta": 0.0,
+"result": "match",
+"route_b": 0.1
+},
+"raycrafter|from_raycrafter/cylinder_anamorphic_focus|RMS wavefront against field": {
+"delta": 1.0056018527604405e-05,
+"result": "match",
+"route_b": 0.001
+},
+"raycrafter|from_raycrafter/cylinder_anamorphic_focus|Ray fans, tangential and sagittal": {
+"delta": 7.482955227677834e-12,
+"result": "match",
+"route_b": 1e-06
+},
+"raycrafter|from_raycrafter/cylinder_anamorphic_focus|Rays at the image, ray by ray: position": {
+"delta": 8.977474075369815e-12,
+"result": "match",
+"route_b": 1e-06
+},
+"raycrafter|from_raycrafter/cylinder_anamorphic_focus|Rays at the image, ray by ray: slope": {
+"delta": 1.7536039943095916e-13,
+"result": "match",
+"route_b": 1e-08
+},
+"raycrafter|from_raycrafter/cylinder_anamorphic_focus|Refractive index of each glass": {
+"delta": 0.0,
+"result": "match",
+"route_b": 1e-06
+},
+"raycrafter|from_raycrafter/cylinder_anamorphic_focus|Share of the pupil's rays that get through the apertures": {
+"delta": 0.0,
+"result": "match",
+"route_b": 0.5
+},
+"raycrafter|from_raycrafter/cylinder_anamorphic_focus|Strehl ratio, every field": {
+"delta": 0.01005040689397435,
+"result": "partial",
+"route_b": 0.005
+},
+"raycrafter|from_raycrafter/cylinder_anamorphic_focus|Surfaces: curvatures and conics": {
+"delta": 0.0,
+"result": "match",
+"route_b": 1e-12
+},
+"raycrafter|from_raycrafter/cylinder_anamorphic_focus|Surfaces: thicknesses, gaps and semi-diameters": {
+"delta": 0.0,
+"result": "match",
+"route_b": 1e-09
+},
+"raycrafter|from_raycrafter/cylinder_anamorphic_focus|Zemax reads the aperture, fields, wavelength and afocal setting that were meant": {
+"delta": 0.0,
+"result": "match",
+"route_b": 0.0
+},
 "raycrafter|from_raycrafter/cylinder_crossed_pair|Chief ray at the image, every field": {
 "delta": 2.864375403532904e-13,
 "result": "match",
