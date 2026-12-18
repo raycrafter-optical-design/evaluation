@@ -1,0 +1,167 @@
+{
+ "merit": 0.1306401078014786,
+ "effective_focal_length_mm": 2031.9999867733802,
+ "surfaces": [
+  {
+   "surface": 0,
+   "radius_mm": null,
+   "thickness_mm": null,
+   "material": ""
+  },
+  {
+   "surface": 1,
+   "radius_mm": 18501.22719675712,
+   "thickness_mm": 4.064,
+   "material": "N-BK7"
+  },
+  {
+   "surface": 2,
+   "radius_mm": null,
+   "thickness_mm": 1.0,
+   "material": ""
+  },
+  {
+   "surface": 3,
+   "radius_mm": null,
+   "thickness_mm": 312.4121846705639,
+   "material": ""
+  },
+  {
+   "surface": 4,
+   "radius_mm": -812.8,
+   "thickness_mm": -312.41218467056376,
+   "material": "MIRROR"
+  },
+  {
+   "surface": 5,
+   "radius_mm": -223.32435473810818,
+   "thickness_mm": 549.3836883477471,
+   "material": "MIRROR"
+  },
+  {
+   "surface": 6,
+   "radius_mm": null,
+   "thickness_mm": null,
+   "material": ""
+  }
+ ],
+ "beams": [
+  {
+   "field": 1,
+   "wavelength": 1,
+   "effective_focal_length_mm": 2031.9999867733802,
+   "image_space_f_number": 9.999999934908368,
+   "working_f_number": 5.686615435944562,
+   "entrance_pupil_diameter_mm": 203.2,
+   "entrance_pupil_position_mm": 0.0,
+   "exit_pupil_diameter_mm": 55.29669094404204,
+   "exit_pupil_position_mm": -654.2934871810378,
+   "chief_x_mm": 0.0,
+   "chief_y_mm": 0.0,
+   "chief_z_mm": 0.0,
+   "chief_l": 0.0,
+   "chief_m": 0.0,
+   "chief_n": 1.0,
+   "chief_global_x_mm": 0.0,
+   "chief_global_y_mm": 0.0,
+   "chief_global_z_mm": 554.4476883477473,
+   "chief_optical_path_mm": 1181.372333029085,
+   "rms_spot_centroid_mm": 7.666597869164257,
+   "rms_spot_chief_mm": 7.666597869164257,
+   "rms_wavefront_centroid_waves": 21.603669206679715,
+   "rms_wavefront_chief_waves": 21.603669206679708
+  },
+  {
+   "field": 1,
+   "wavelength": 0,
+   "effective_focal_length_mm": 2031.9999867733802,
+   "image_space_f_number": 9.999999934908368,
+   "working_f_number": 5.686615435944562,
+   "entrance_pupil_diameter_mm": 203.2,
+   "entrance_pupil_position_mm": 0.0,
+   "exit_pupil_diameter_mm": 55.29669094404204,
+   "exit_pupil_position_mm": -654.2934871810378,
+   "chief_x_mm": 0.0,
+   "chief_y_mm": 0.0,
+   "chief_z_mm": 0.0,
+   "chief_l": 0.0,
+   "chief_m": 0.0,
+   "chief_n": 1.0,
+   "chief_global_x_mm": 0.0,
+   "chief_global_y_mm": 0.0,
+   "chief_global_z_mm": 554.4476883477473,
+   "chief_optical_path_mm": 1181.372333029085,
+   "rms_spot_centroid_mm": 7.680997325562591,
+   "rms_spot_chief_mm": 7.680997325562591,
+   "rms_wavefront_centroid_waves": 22.607019754832127,
+   "rms_wavefront_chief_waves": 22.60701975483213
+  },
+  {
+   "field": 2,
+   "wavelength": 1,
+   "effective_focal_length_mm": 2031.9999867733802,
+   "image_space_f_number": 9.999999934908368,
+   "working_f_number": 5.686615435944562,
+   "entrance_pupil_diameter_mm": 203.2,
+   "entrance_pupil_position_mm": 0.0,
+   "exit_pupil_diameter_mm": 55.29669094404204,
+   "exit_pupil_position_mm": -654.2934871810378,
+   "chief_x_mm": 0.0,
+   "chief_y_mm": 10.491904326879325,
+   "chief_z_mm": 0.0,
+   "chief_l": 0.0,
+   "chief_m": 0.01603349545748218,
+   "chief_n": 0.9998714552498307,
+   "chief_global_x_mm": 0.0,
+   "chief_global_y_mm": 10.491904326879325,
+   "chief_global_z_mm": 554.4476883477473,
+   "chief_optical_path_mm": 1181.4564491607516,
+   "rms_spot_centroid_mm": 7.671646708412433,
+   "rms_spot_chief_mm": 7.671705773042359,
+   "rms_wavefront_centroid_waves": 21.606856581480212,
+   "rms_wavefront_chief_waves": 21.61860554874445
+  },
+  {
+   "field": 2,
+   "wavelength": 0,
+   "effective_focal_length_mm": 2031.9999867733802,
+   "image_space_f_number": 9.999999934908368,
+   "working_f_number": 5.686615435944562,
+   "entrance_pupil_diameter_mm": 203.2,
+   "entrance_pupil_position_mm": 0.0,
+   "exit_pupil_diameter_mm": 55.29669094404204,
+   "exit_pupil_position_mm": -654.2934871810378,
+   "chief_x_mm": 0.0,
+   "chief_y_mm": 10.491904326879325,
+   "chief_z_mm": 0.0,
+   "chief_l": 0.0,
+   "chief_m": 0.01603349545748218,
+   "chief_n": 0.9998714552498307,
+   "chief_global_x_mm": 0.0,
+   "chief_global_y_mm": 10.491904326879325,
+   "chief_global_z_mm": 554.4476883477473,
+   "chief_optical_path_mm": 1181.4564491607516,
+   "rms_spot_centroid_mm": 7.686048555945533,
+   "rms_spot_chief_mm": 7.68610752520955,
+   "rms_wavefront_centroid_waves": 22.610543943044405,
+   "rms_wavefront_chief_waves": 22.62256273313398
+  }
+ ],
+ "asphere_terms": [
+  {
+   "surface": 2,
+   "parameter": 2,
+   "value": -8.900634183572443e-10
+  },
+  {
+   "surface": 2,
+   "parameter": 3,
+   "value": 1.5432730190889618e-12
+  },
+  {
+   "surface": 2,
+   "parameter": 4,
+   "value": -1.2703741710323283e-16
+  }
+ ]
+}
