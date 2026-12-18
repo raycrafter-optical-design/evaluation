@@ -54,7 +54,7 @@
 
 <section id="tested">
   <h2>What is tested</h2>
-  <p>The stop of a collimating off-axis parabola (raycrafter #406). RayCrafter&#x27;s stop on an OAP is a disc across the path at P, the point where the axis meets the face, written as a flat STOP surface at P whose semi-diameter (14.8167 mm) holds the rim seen from the focus; real ray aiming fills it, and the mirror&#x27;s own decentred aperture (CLAP 12.7 mm, OBDC) trims what falls outside the face, in both programs.</p>
+  <p>The stop of a collimating off-axis parabola (raycrafter #406): a flat STOP surface at P, where the axis meets the face, 14.8167 mm in radius to hold the rim seen from the focus. Real ray aiming fills it, and the mirror&#x27;s decentred aperture (CLAP 12.7 mm, OBDC) trims what falls outside the face, in both programs.</p>
   <p>Issue: <a href="https://github.com/raycrafter-optical-design/raycrafter/issues/376">raycrafter #376</a>, <a href="https://github.com/raycrafter-optical-design/raycrafter/issues/406">raycrafter #406</a>.</p>
 </section>
 
@@ -99,10 +99,9 @@
 
 <section id="rays">
   <h2>Rays</h2>
-  <p>At every field an aperture or rim stops part of the beam. Zemax's dense hexapolar pupil and RayCrafter's
-  pattern do not have the same points among those that get through, and RayCrafter has fitted its pattern to the opening,
-  so the rays are not paired. The share of the pupil that gets through is scored
-  instead. With Afocal Image Space ticked Zemax's trace ends on the exit pupil, so its rays are carried on to the image plane.</p>
+  <p>At every field an aperture or rim stops part of the beam, and the pupil points that get through
+  differ between the programs, and RayCrafter has fitted its pattern to the opening, so the rays are not paired: the share of the pupil
+  that gets through is scored instead. With Afocal Image Space ticked Zemax's trace ends on the exit pupil, so its rays are carried on to the image plane.</p>
   <figure id="fig-spots" class="wide"><div class="plate"><img src="../raycrafter_analysis/figs/spots.png" alt="Spot diagrams about the chief ray: Zemax&#x27;s rays (red rings) and RayCrafter&#x27;s (blue dots); where they agree each dot sits in a ring."></div><figcaption>Spot diagrams about the chief ray: Zemax&#x27;s rays (red rings) and RayCrafter&#x27;s (blue dots); where they agree each dot sits in a ring.</figcaption></figure>
 </section>
 

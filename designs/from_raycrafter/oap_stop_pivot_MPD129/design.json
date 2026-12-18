@@ -3,7 +3,7 @@
  "group": "curved_mirrors",
  "title": "Off-axis parabola as the stop, beams pivoting in Zemax's pupil (Thorlabs MPD129-G01 imported)",
  "summary": "Thorlabs' MPD129-G01 file (90 degrees, RFL 50.8 mm, 25.4 mm across) imported into RayCrafter, with a 1 degree beam added: collimated 22.86 mm beams at 550 nm, 0 and 1 degree, pivoting in the parent's vertex plane, 25.4 mm beyond the mirror; image at its focus.",
- "tests": "Save ZMX of a stop on an off-axis parabola whose beams pivot in Zemax's paraxial pupil (raycrafter #406): the stop is written on the mirror surface itself (after a decentring coordinate break), so Zemax's paraxial entrance pupil, where it aims the beams with ray aiming off, is the parent's vertex plane, as in Thorlabs' own file. Before #406 the export put the stop at P and Zemax would give 145.960 um at 1 degree.",
+ "tests": "A stop on an off-axis parabola whose beams pivot in Zemax's paraxial pupil (raycrafter #406): the export writes the stop on the mirror surface, after a decentring coordinate break, so the pupil is the parent's vertex plane, as in Thorlabs' file. Before #406 the stop was at P and Zemax gave 145.960 um at 1 degree.",
  "raycrafter_issues": [
   376,
   406

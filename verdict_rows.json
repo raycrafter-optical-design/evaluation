@@ -8317,6 +8317,606 @@
 "result": "match",
 "route_b": 0.0
 },
+"raycrafter|from_raycrafter/refractor_achromat_12in_f4|Chief ray at the image, every field": {
+"delta": 1.7763568394002505e-15,
+"result": "match",
+"route_b": 1e-06
+},
+"raycrafter|from_raycrafter/refractor_achromat_12in_f4|Distortion, f-tan": {
+"delta": 1.8996405333092034e-12,
+"result": "match",
+"route_b": 0.005
+},
+"raycrafter|from_raycrafter/refractor_achromat_12in_f4|Distortion, f-theta": {
+"delta": 2.371505704486243e-11,
+"result": "match",
+"route_b": 0.005
+},
+"raycrafter|from_raycrafter/refractor_achromat_12in_f4|Field curvature": {
+"delta": 7.496003490053971e-05,
+"result": "match",
+"route_b": 0.01
+},
+"raycrafter|from_raycrafter/refractor_achromat_12in_f4|Field curvature, change from the axis": {
+"delta": 7.496003686391361e-05,
+"result": "match",
+"route_b": 0.01
+},
+"raycrafter|from_raycrafter/refractor_achromat_12in_f4|Focal length and f-number": {
+"delta": 1.0000000894017091e-05,
+"result": "match",
+"route_b": 0.0001
+},
+"raycrafter|from_raycrafter/refractor_achromat_12in_f4|Grid distortion, largest": {
+"delta": 4.224510421182355e-05,
+"result": "match",
+"route_b": 0.005
+},
+"raycrafter|from_raycrafter/refractor_achromat_12in_f4|MTF (all wavelengths), cutoff frequency, every field": {
+"delta": 0.7081199275561056,
+"result": "match",
+"route_b": 2.0
+},
+"raycrafter|from_raycrafter/refractor_achromat_12in_f4|MTF (all wavelengths), every field": {
+"delta": 0.007233618997194657,
+"result": "partial",
+"route_b": 0.005
+},
+"raycrafter|from_raycrafter/refractor_achromat_12in_f4|MTF (one wavelength), cutoff frequency, every field": {
+"delta": 0.7081199275561056,
+"result": "match",
+"route_b": 2.0
+},
+"raycrafter|from_raycrafter/refractor_achromat_12in_f4|MTF (one wavelength), every field": {
+"delta": 0.007233618997194657,
+"result": "partial",
+"route_b": 0.005
+},
+"raycrafter|from_raycrafter/refractor_achromat_12in_f4|RMS spot against field": {
+"delta": 0.0,
+"result": "match",
+"route_b": 0.1
+},
+"raycrafter|from_raycrafter/refractor_achromat_12in_f4|RMS spot against focus, every field": {
+"delta": 0.000238684602084117,
+"result": "match",
+"route_b": 0.1
+},
+"raycrafter|from_raycrafter/refractor_achromat_12in_f4|RMS spot radius, every field": {
+"delta": 0.0,
+"result": "match",
+"route_b": 0.1
+},
+"raycrafter|from_raycrafter/refractor_achromat_12in_f4|RMS wavefront against field": {
+"delta": 1.6672880853718652e-06,
+"result": "match",
+"route_b": 0.001
+},
+"raycrafter|from_raycrafter/refractor_achromat_12in_f4|Ray fans, tangential and sagittal": {
+"delta": 8.076887247909781e-08,
+"result": "match",
+"route_b": 1e-06
+},
+"raycrafter|from_raycrafter/refractor_achromat_12in_f4|Rays at the image, ray by ray: position": {
+"delta": 8.076887070274097e-08,
+"result": "match",
+"route_b": 1e-06
+},
+"raycrafter|from_raycrafter/refractor_achromat_12in_f4|Rays at the image, ray by ray: slope": {
+"delta": 1.3004536192183122e-08,
+"result": "match",
+"route_b": 1e-08
+},
+"raycrafter|from_raycrafter/refractor_achromat_12in_f4|Refractive index of each glass": {
+"delta": 2.220446049250313e-16,
+"result": "match",
+"route_b": 1e-06
+},
+"raycrafter|from_raycrafter/refractor_achromat_12in_f4|Share of the pupil's rays that get through the apertures": {
+"delta": 0.0,
+"result": "match",
+"route_b": 0.5
+},
+"raycrafter|from_raycrafter/refractor_achromat_12in_f4|Strehl ratio, every field": {
+"delta": 0.004542006804234194,
+"result": "match",
+"route_b": 0.005
+},
+"raycrafter|from_raycrafter/refractor_achromat_12in_f4|Surfaces: curvatures and conics": {
+"delta": 0.0,
+"result": "match",
+"route_b": 1e-12
+},
+"raycrafter|from_raycrafter/refractor_achromat_12in_f4|Surfaces: thicknesses, gaps and semi-diameters": {
+"delta": 0.0,
+"result": "match",
+"route_b": 1e-09
+},
+"raycrafter|from_raycrafter/refractor_achromat_12in_f4|Zemax reads the aperture, fields, wavelength and afocal setting that were meant": {
+"delta": 0.0,
+"result": "match",
+"route_b": 0.0
+},
+"raycrafter|from_raycrafter/refractor_achromat_4in_f10|Chief ray at the image, every field": {
+"delta": 8.881784197001252e-15,
+"result": "match",
+"route_b": 1e-06
+},
+"raycrafter|from_raycrafter/refractor_achromat_4in_f10|Distortion, f-tan": {
+"delta": 7.012637236040228e-13,
+"result": "match",
+"route_b": 0.005
+},
+"raycrafter|from_raycrafter/refractor_achromat_4in_f10|Distortion, f-theta": {
+"delta": 2.4895148632462713e-11,
+"result": "match",
+"route_b": 0.005
+},
+"raycrafter|from_raycrafter/refractor_achromat_4in_f10|Field curvature": {
+"delta": 3.17941352169504e-08,
+"result": "match",
+"route_b": 0.01
+},
+"raycrafter|from_raycrafter/refractor_achromat_4in_f10|Field curvature, change from the axis": {
+"delta": 3.1795006044665897e-08,
+"result": "match",
+"route_b": 0.01
+},
+"raycrafter|from_raycrafter/refractor_achromat_4in_f10|Focal length and f-number": {
+"delta": 1.0000000871812631e-05,
+"result": "match",
+"route_b": 0.0001
+},
+"raycrafter|from_raycrafter/refractor_achromat_4in_f10|Grid distortion, largest": {
+"delta": 1.0753402020333998e-07,
+"result": "match",
+"route_b": 0.005
+},
+"raycrafter|from_raycrafter/refractor_achromat_4in_f10|MTF (all wavelengths), cutoff frequency, every field": {
+"delta": 0.8099145179165435,
+"result": "match",
+"route_b": 2.0
+},
+"raycrafter|from_raycrafter/refractor_achromat_4in_f10|MTF (all wavelengths), every field": {
+"delta": 0.002479247544662999,
+"result": "match",
+"route_b": 0.005
+},
+"raycrafter|from_raycrafter/refractor_achromat_4in_f10|MTF (one wavelength), cutoff frequency, every field": {
+"delta": 0.8099145179165435,
+"result": "match",
+"route_b": 2.0
+},
+"raycrafter|from_raycrafter/refractor_achromat_4in_f10|MTF (one wavelength), every field": {
+"delta": 0.002479247544662999,
+"result": "match",
+"route_b": 0.005
+},
+"raycrafter|from_raycrafter/refractor_achromat_4in_f10|RMS spot against field": {
+"delta": 0.0,
+"result": "match",
+"route_b": 0.1
+},
+"raycrafter|from_raycrafter/refractor_achromat_4in_f10|RMS spot against focus, every field": {
+"delta": 1.2125170682371087e-05,
+"result": "match",
+"route_b": 0.1
+},
+"raycrafter|from_raycrafter/refractor_achromat_4in_f10|RMS spot radius, every field": {
+"delta": 0.0,
+"result": "match",
+"route_b": 0.1
+},
+"raycrafter|from_raycrafter/refractor_achromat_4in_f10|RMS wavefront against field": {
+"delta": 1.7678093600093092e-08,
+"result": "match",
+"route_b": 0.001
+},
+"raycrafter|from_raycrafter/refractor_achromat_4in_f10|Ray fans, tangential and sagittal": {
+"delta": 1.6108732125985625e-09,
+"result": "match",
+"route_b": 1e-06
+},
+"raycrafter|from_raycrafter/refractor_achromat_4in_f10|Rays at the image, ray by ray: position": {
+"delta": 1.7483643614678561e-09,
+"result": "match",
+"route_b": 1e-06
+},
+"raycrafter|from_raycrafter/refractor_achromat_4in_f10|Rays at the image, ray by ray: slope": {
+"delta": 5.499524786805229e-09,
+"result": "match",
+"route_b": 1e-08
+},
+"raycrafter|from_raycrafter/refractor_achromat_4in_f10|Refractive index of each glass": {
+"delta": 2.220446049250313e-16,
+"result": "match",
+"route_b": 1e-06
+},
+"raycrafter|from_raycrafter/refractor_achromat_4in_f10|Share of the pupil's rays that get through the apertures": {
+"delta": 0.0,
+"result": "match",
+"route_b": 0.5
+},
+"raycrafter|from_raycrafter/refractor_achromat_4in_f10|Strehl ratio, every field": {
+"delta": 0.004669981047908833,
+"result": "match",
+"route_b": 0.005
+},
+"raycrafter|from_raycrafter/refractor_achromat_4in_f10|Surfaces: curvatures and conics": {
+"delta": 0.0,
+"result": "match",
+"route_b": 1e-12
+},
+"raycrafter|from_raycrafter/refractor_achromat_4in_f10|Surfaces: thicknesses, gaps and semi-diameters": {
+"delta": 0.0,
+"result": "match",
+"route_b": 1e-09
+},
+"raycrafter|from_raycrafter/refractor_achromat_4in_f10|Zemax reads the aperture, fields, wavelength and afocal setting that were meant": {
+"delta": 0.0,
+"result": "match",
+"route_b": 0.0
+},
+"raycrafter|from_raycrafter/refractor_ed_4in_f7|Chief ray at the image, every field": {
+"delta": 2.6645352591003757e-15,
+"result": "match",
+"route_b": 1e-06
+},
+"raycrafter|from_raycrafter/refractor_ed_4in_f7|Distortion, f-tan": {
+"delta": 1.3595607319528795e-12,
+"result": "match",
+"route_b": 0.005
+},
+"raycrafter|from_raycrafter/refractor_ed_4in_f7|Distortion, f-theta": {
+"delta": 2.422175136871041e-11,
+"result": "match",
+"route_b": 0.005
+},
+"raycrafter|from_raycrafter/refractor_ed_4in_f7|Field curvature": {
+"delta": 2.0615639164528465e-06,
+"result": "match",
+"route_b": 0.01
+},
+"raycrafter|from_raycrafter/refractor_ed_4in_f7|Field curvature, change from the axis": {
+"delta": 2.0615634419712814e-06,
+"result": "match",
+"route_b": 0.01
+},
+"raycrafter|from_raycrafter/refractor_ed_4in_f7|Focal length and f-number": {
+"delta": 1.0000000894017091e-05,
+"result": "match",
+"route_b": 0.0001
+},
+"raycrafter|from_raycrafter/refractor_ed_4in_f7|Grid distortion, largest": {
+"delta": 2.2678935773342754e-06,
+"result": "match",
+"route_b": 0.005
+},
+"raycrafter|from_raycrafter/refractor_ed_4in_f7|MTF (all wavelengths), cutoff frequency, every field": {
+"delta": 0.8018910951240521,
+"result": "match",
+"route_b": 2.0
+},
+"raycrafter|from_raycrafter/refractor_ed_4in_f7|MTF (all wavelengths), every field": {
+"delta": 0.0035803157975247135,
+"result": "match",
+"route_b": 0.005
+},
+"raycrafter|from_raycrafter/refractor_ed_4in_f7|MTF (one wavelength), cutoff frequency, every field": {
+"delta": 0.8018910951240521,
+"result": "match",
+"route_b": 2.0
+},
+"raycrafter|from_raycrafter/refractor_ed_4in_f7|MTF (one wavelength), every field": {
+"delta": 0.0035803157975247135,
+"result": "match",
+"route_b": 0.005
+},
+"raycrafter|from_raycrafter/refractor_ed_4in_f7|RMS spot against field": {
+"delta": 0.0,
+"result": "match",
+"route_b": 0.1
+},
+"raycrafter|from_raycrafter/refractor_ed_4in_f7|RMS spot against focus, every field": {
+"delta": 1.3581624389519024e-05,
+"result": "match",
+"route_b": 0.1
+},
+"raycrafter|from_raycrafter/refractor_ed_4in_f7|RMS spot radius, every field": {
+"delta": 0.0,
+"result": "match",
+"route_b": 0.1
+},
+"raycrafter|from_raycrafter/refractor_ed_4in_f7|RMS wavefront against field": {
+"delta": 2.7792889850664082e-08,
+"result": "match",
+"route_b": 0.001
+},
+"raycrafter|from_raycrafter/refractor_ed_4in_f7|Ray fans, tangential and sagittal": {
+"delta": 4.357763039308793e-09,
+"result": "match",
+"route_b": 1e-06
+},
+"raycrafter|from_raycrafter/refractor_ed_4in_f7|Rays at the image, ray by ray: position": {
+"delta": 4.748236883668859e-09,
+"result": "match",
+"route_b": 1e-06
+},
+"raycrafter|from_raycrafter/refractor_ed_4in_f7|Rays at the image, ray by ray: slope": {
+"delta": 7.91413241983369e-09,
+"result": "match",
+"route_b": 1e-08
+},
+"raycrafter|from_raycrafter/refractor_ed_4in_f7|Refractive index of each glass": {
+"delta": 2.220446049250313e-16,
+"result": "match",
+"route_b": 1e-06
+},
+"raycrafter|from_raycrafter/refractor_ed_4in_f7|Share of the pupil's rays that get through the apertures": {
+"delta": 0.0,
+"result": "match",
+"route_b": 0.5
+},
+"raycrafter|from_raycrafter/refractor_ed_4in_f7|Strehl ratio, every field": {
+"delta": 0.008785617191173767,
+"result": "partial",
+"route_b": 0.005
+},
+"raycrafter|from_raycrafter/refractor_ed_4in_f7|Surfaces: curvatures and conics": {
+"delta": 0.0,
+"result": "match",
+"route_b": 1e-12
+},
+"raycrafter|from_raycrafter/refractor_ed_4in_f7|Surfaces: thicknesses, gaps and semi-diameters": {
+"delta": 0.0,
+"result": "match",
+"route_b": 1e-09
+},
+"raycrafter|from_raycrafter/refractor_ed_4in_f7|Zemax reads the aperture, fields, wavelength and afocal setting that were meant": {
+"delta": 0.0,
+"result": "match",
+"route_b": 0.0
+},
+"raycrafter|from_raycrafter/refractor_triplet_4in_f4|Chief ray at the image, every field": {
+"delta": 4.884981308350689e-15,
+"result": "match",
+"route_b": 1e-06
+},
+"raycrafter|from_raycrafter/refractor_triplet_4in_f4|Distortion, f-tan": {
+"delta": 5.0294719289908224e-12,
+"result": "match",
+"route_b": 0.005
+},
+"raycrafter|from_raycrafter/refractor_triplet_4in_f4|Distortion, f-theta": {
+"delta": 2.0592613551861927e-11,
+"result": "match",
+"route_b": 0.005
+},
+"raycrafter|from_raycrafter/refractor_triplet_4in_f4|Field curvature": {
+"delta": 4.3425859578102854e-05,
+"result": "match",
+"route_b": 0.01
+},
+"raycrafter|from_raycrafter/refractor_triplet_4in_f4|Field curvature, change from the axis": {
+"delta": 4.342585952336886e-05,
+"result": "match",
+"route_b": 0.01
+},
+"raycrafter|from_raycrafter/refractor_triplet_4in_f4|Focal length and f-number": {
+"delta": 1.0000000938426012e-05,
+"result": "match",
+"route_b": 0.0001
+},
+"raycrafter|from_raycrafter/refractor_triplet_4in_f4|Grid distortion, largest": {
+"delta": 2.665185631274547e-05,
+"result": "match",
+"route_b": 0.005
+},
+"raycrafter|from_raycrafter/refractor_triplet_4in_f4|MTF (all wavelengths), cutoff frequency, every field": {
+"delta": 0.8101297597956858,
+"result": "match",
+"route_b": 2.0
+},
+"raycrafter|from_raycrafter/refractor_triplet_4in_f4|MTF (all wavelengths), every field": {
+"delta": 0.0042541435973014186,
+"result": "match",
+"route_b": 0.005
+},
+"raycrafter|from_raycrafter/refractor_triplet_4in_f4|MTF (one wavelength), cutoff frequency, every field": {
+"delta": 0.8101297597956858,
+"result": "match",
+"route_b": 2.0
+},
+"raycrafter|from_raycrafter/refractor_triplet_4in_f4|MTF (one wavelength), every field": {
+"delta": 0.0042541435973014186,
+"result": "match",
+"route_b": 0.005
+},
+"raycrafter|from_raycrafter/refractor_triplet_4in_f4|RMS spot against field": {
+"delta": 0.0,
+"result": "match",
+"route_b": 0.1
+},
+"raycrafter|from_raycrafter/refractor_triplet_4in_f4|RMS spot against focus, every field": {
+"delta": 1.2056516910406051e-05,
+"result": "match",
+"route_b": 0.1
+},
+"raycrafter|from_raycrafter/refractor_triplet_4in_f4|RMS spot radius, every field": {
+"delta": 0.0,
+"result": "match",
+"route_b": 0.1
+},
+"raycrafter|from_raycrafter/refractor_triplet_4in_f4|RMS wavefront against field": {
+"delta": 4.0423179525905795e-08,
+"result": "match",
+"route_b": 0.001
+},
+"raycrafter|from_raycrafter/refractor_triplet_4in_f4|Ray fans, tangential and sagittal": {
+"delta": 8.13179701353306e-09,
+"result": "match",
+"route_b": 1e-06
+},
+"raycrafter|from_raycrafter/refractor_triplet_4in_f4|Rays at the image, ray by ray: position": {
+"delta": 8.131792128551751e-09,
+"result": "match",
+"route_b": 1e-06
+},
+"raycrafter|from_raycrafter/refractor_triplet_4in_f4|Rays at the image, ray by ray: slope": {
+"delta": 1.405658712408298e-08,
+"result": "match",
+"route_b": 1e-08
+},
+"raycrafter|from_raycrafter/refractor_triplet_4in_f4|Refractive index of each glass": {
+"delta": 2.220446049250313e-16,
+"result": "match",
+"route_b": 1e-06
+},
+"raycrafter|from_raycrafter/refractor_triplet_4in_f4|Share of the pupil's rays that get through the apertures": {
+"delta": 0.0,
+"result": "match",
+"route_b": 0.5
+},
+"raycrafter|from_raycrafter/refractor_triplet_4in_f4|Strehl ratio, every field": {
+"delta": 0.012136923604462502,
+"result": "partial",
+"route_b": 0.005
+},
+"raycrafter|from_raycrafter/refractor_triplet_4in_f4|Surfaces: curvatures and conics": {
+"delta": 0.0,
+"result": "match",
+"route_b": 1e-12
+},
+"raycrafter|from_raycrafter/refractor_triplet_4in_f4|Surfaces: thicknesses, gaps and semi-diameters": {
+"delta": 0.0,
+"result": "match",
+"route_b": 1e-09
+},
+"raycrafter|from_raycrafter/refractor_triplet_4in_f4|Zemax reads the aperture, fields, wavelength and afocal setting that were meant": {
+"delta": 0.0,
+"result": "match",
+"route_b": 0.0
+},
+"raycrafter|from_raycrafter/refractor_triplet_4in_f7|Chief ray at the image, every field": {
+"delta": 3.552713678800501e-15,
+"result": "match",
+"route_b": 1e-06
+},
+"raycrafter|from_raycrafter/refractor_triplet_4in_f7|Distortion, f-tan": {
+"delta": 2.737104759422543e-12,
+"result": "match",
+"route_b": 0.005
+},
+"raycrafter|from_raycrafter/refractor_triplet_4in_f7|Distortion, f-theta": {
+"delta": 2.289928077887915e-11,
+"result": "match",
+"route_b": 0.005
+},
+"raycrafter|from_raycrafter/refractor_triplet_4in_f7|Field curvature": {
+"delta": 3.4197101511743155e-05,
+"result": "match",
+"route_b": 0.01
+},
+"raycrafter|from_raycrafter/refractor_triplet_4in_f7|Field curvature, change from the axis": {
+"delta": 3.419710158794609e-05,
+"result": "match",
+"route_b": 0.01
+},
+"raycrafter|from_raycrafter/refractor_triplet_4in_f7|Focal length and f-number": {
+"delta": 1.0000000916221552e-05,
+"result": "match",
+"route_b": 0.0001
+},
+"raycrafter|from_raycrafter/refractor_triplet_4in_f7|Grid distortion, largest": {
+"delta": 3.3619598083120495e-07,
+"result": "match",
+"route_b": 0.005
+},
+"raycrafter|from_raycrafter/refractor_triplet_4in_f7|MTF (all wavelengths), cutoff frequency, every field": {
+"delta": 0.7995994121951622,
+"result": "match",
+"route_b": 2.0
+},
+"raycrafter|from_raycrafter/refractor_triplet_4in_f7|MTF (all wavelengths), every field": {
+"delta": 0.0034184380369653433,
+"result": "match",
+"route_b": 0.005
+},
+"raycrafter|from_raycrafter/refractor_triplet_4in_f7|MTF (one wavelength), cutoff frequency, every field": {
+"delta": 0.7995994121951622,
+"result": "match",
+"route_b": 2.0
+},
+"raycrafter|from_raycrafter/refractor_triplet_4in_f7|MTF (one wavelength), every field": {
+"delta": 0.0034184380369653433,
+"result": "match",
+"route_b": 0.005
+},
+"raycrafter|from_raycrafter/refractor_triplet_4in_f7|RMS spot against field": {
+"delta": 0.0,
+"result": "match",
+"route_b": 0.1
+},
+"raycrafter|from_raycrafter/refractor_triplet_4in_f7|RMS spot against focus, every field": {
+"delta": 1.1027211163231125e-05,
+"result": "match",
+"route_b": 0.1
+},
+"raycrafter|from_raycrafter/refractor_triplet_4in_f7|RMS spot radius, every field": {
+"delta": 0.0,
+"result": "match",
+"route_b": 0.1
+},
+"raycrafter|from_raycrafter/refractor_triplet_4in_f7|RMS wavefront against field": {
+"delta": 2.2115345332807124e-08,
+"result": "match",
+"route_b": 0.001
+},
+"raycrafter|from_raycrafter/refractor_triplet_4in_f7|Ray fans, tangential and sagittal": {
+"delta": 2.0914221465773153e-09,
+"result": "match",
+"route_b": 1e-06
+},
+"raycrafter|from_raycrafter/refractor_triplet_4in_f7|Rays at the image, ray by ray: position": {
+"delta": 2.1064865344667016e-09,
+"result": "match",
+"route_b": 1e-06
+},
+"raycrafter|from_raycrafter/refractor_triplet_4in_f7|Rays at the image, ray by ray: slope": {
+"delta": 7.893421568941744e-09,
+"result": "match",
+"route_b": 1e-08
+},
+"raycrafter|from_raycrafter/refractor_triplet_4in_f7|Refractive index of each glass": {
+"delta": 2.220446049250313e-16,
+"result": "match",
+"route_b": 1e-06
+},
+"raycrafter|from_raycrafter/refractor_triplet_4in_f7|Share of the pupil's rays that get through the apertures": {
+"delta": 0.0,
+"result": "match",
+"route_b": 0.5
+},
+"raycrafter|from_raycrafter/refractor_triplet_4in_f7|Strehl ratio, every field": {
+"delta": 0.007224921174510346,
+"result": "partial",
+"route_b": 0.005
+},
+"raycrafter|from_raycrafter/refractor_triplet_4in_f7|Surfaces: curvatures and conics": {
+"delta": 0.0,
+"result": "match",
+"route_b": 1e-12
+},
+"raycrafter|from_raycrafter/refractor_triplet_4in_f7|Surfaces: thicknesses, gaps and semi-diameters": {
+"delta": 0.0,
+"result": "match",
+"route_b": 1e-09
+},
+"raycrafter|from_raycrafter/refractor_triplet_4in_f7|Zemax reads the aperture, fields, wavelength and afocal setting that were meant": {
+"delta": 0.0,
+"result": "match",
+"route_b": 0.0
+},
 "raycrafter|from_raycrafter/scanner_relay_4f_ideal|Angular magnification (size)": {
 "delta": 4.2088554863539684e-11,
 "result": "match",

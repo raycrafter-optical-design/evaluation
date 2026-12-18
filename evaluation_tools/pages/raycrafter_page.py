@@ -285,10 +285,9 @@ def rays_html(results: dict) -> str:
         where = "At every field an" if len(unpaired) == len(results["fields"]) else "An"
         return f"""<section id="rays">
   <h2>Rays</h2>
-  <p>{where} aperture or rim stops part of the beam. Zemax's dense hexapolar pupil and RayCrafter's
-  pattern do not have the same points among those that get through{fitted_note},
-  so the rays are not paired. The share of the pupil that gets through is scored
-  instead.{AFOCAL_RAYS if results["afocal"] else ""}</p>
+  <p>{where} aperture or rim stops part of the beam, and the pupil points that get through
+  differ between the programs{fitted_note}, so the rays are not paired: the share of the pupil
+  that gets through is scored instead.{AFOCAL_RAYS if results["afocal"] else ""}</p>
 {spots}
 </section>
 """

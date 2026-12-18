@@ -54,7 +54,7 @@
 
 <section id="tested">
   <h2>What is tested</h2>
-  <p>Save ZMX of a stop on an off-axis parabola whose beams pivot in Zemax&#x27;s paraxial pupil (raycrafter #406): the stop is written on the mirror surface itself (after a decentring coordinate break), so Zemax&#x27;s paraxial entrance pupil, where it aims the beams with ray aiming off, is the parent&#x27;s vertex plane, as in Thorlabs&#x27; own file. Before #406 the export put the stop at P and Zemax would give 145.960 um at 1 degree.</p>
+  <p>A stop on an off-axis parabola whose beams pivot in Zemax&#x27;s paraxial pupil (raycrafter #406): the export writes the stop on the mirror surface, after a decentring coordinate break, so the pupil is the parent&#x27;s vertex plane, as in Thorlabs&#x27; file. Before #406 the stop was at P and Zemax gave 145.960 um at 1 degree.</p>
   <p>Issue: <a href="https://github.com/raycrafter-optical-design/raycrafter/issues/376">raycrafter #376</a>, <a href="https://github.com/raycrafter-optical-design/raycrafter/issues/406">raycrafter #406</a>.</p>
 </section>
 

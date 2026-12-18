@@ -216,8 +216,9 @@ def design_record(refractor: Refractor, numbers: dict[str, float]) -> dict:
         "zmx": f"{refractor.name}.zmx",
         "wavelengths_um": [round(nm / 1000, 7) for nm in WAVELENGTHS_NM],
         "lede": (
-            "Awaiting a Zemax run. An objective RayCrafter designs live from its type, aperture "
-            "and focal ratio. Expected numbers are in zemax_analyses.md."
+            "An objective RayCrafter designs live from its type, aperture and focal ratio, run "
+            "in Zemax on 2026-12-18. Zemax's chromatic and optimise outputs are not yet "
+            "compared; the expected numbers and passes are in zemax_analyses.md."
         ),
         "findings": [],
         "export_leaves_out": [

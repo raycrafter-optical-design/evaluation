@@ -14,7 +14,7 @@
   0.6562725,
   0.4861327
  ],
- "lede": "Awaiting a Zemax run. An objective RayCrafter designs live from its type, aperture and focal ratio. Expected numbers are in zemax_analyses.md.",
+ "lede": "An objective RayCrafter designs live from its type, aperture and focal ratio, run in Zemax on 2026-12-18. Zemax's chromatic and optimise outputs are not yet compared; the expected numbers and passes are in zemax_analyses.md.",
  "findings": [],
  "export_leaves_out": [
   "- which wavelength each field has (they come back as the angles at the main wavelength, plus an on-axis field for each other wavelength)",
