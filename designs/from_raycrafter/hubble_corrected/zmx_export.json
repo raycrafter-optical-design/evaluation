@@ -1,0 +1,11 @@
+{
+ "raycrafter": "hubble_corrected.raycrafter",
+ "raycrafter_sha256": "f77ac1ac191853f7d151cae918077fe52e7e4c385a48f3d43a9ce7d0ea6a013b",
+ "zmx": "hubble_corrected.zmx",
+ "zmx_sha256": "25ffb83291080f73115172b2a5b1c5801809a641787b6d92abf459eaee258f36",
+ "versions": {
+  "optiland": "0.6.3",
+  "raycrafter": "0.0.16.dev334+ga56cdb561",
+  "raycrafter_commit": "a56cdb5616ed15d5945c0764374638fb3a205cf0"
+ }
+}

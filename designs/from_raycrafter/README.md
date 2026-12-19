@@ -152,6 +152,14 @@ the secondary's shadow is an `OBSC` surface. `chromatic` gives each line's focus
 `optimise` varies the corrector's radius and asphere terms and the secondary's radius (not the primary,
 whose focal ratio is an input). `python -m evaluation_tools.from_raycrafter.sct_designs` rebuilds them.
 
+`hubble_original` and `hubble_corrected` (added 2026-12-19, raycrafter #422, group "The Hubble Space Telescope") are
+RayCrafter's Hubble instrument (the Allen report's prescription: a 2400 mm primary, a 281 mm secondary, an 792 mm
+baffle, f/24, EFL 57611.9 mm) with the primary as flown (conic -1.013236, 0.44 waves RMS of spherical aberration at
+550 nm, Strehl 0.1055) and with its intended conic (Strehl 0.9997). A collimated beam as wide as the primary at 0 and
+0.05 degrees, 550 nm, image at the wavefront's best focus (1521.5 and 1500.1 mm behind the primary); the standard set
+with the Diffraction Encircled Energy, and no `chromatic` or `optimise` steps. Not yet run in Zemax.
+`python -m evaluation_tools.from_raycrafter.hubble_designs` rebuilds them.
+
 `parabolic_scan_engine` (added 2026-12-16, raycrafter #367, group "scanners") is RayCrafter's example of that
 name: the parabolic scan engine of Holdsworth et al., Proc. SPIE 8011, 80112D (2011), the OAP scanner relay with
 the scanners at the OAPs' parent foci, in a U (two 90 degree OAPs of RFL 100 mm, a 5 mm beam at 790 nm, 25 scan

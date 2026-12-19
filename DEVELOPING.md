@@ -147,8 +147,8 @@ evaluation_tools/
     refractor_designs.py, sct_designs.py   the refractors (raycrafter #420) and Schmidt-Cassegrains (#421): their
                              .raycrafter, zemax_analyses.json/.md (run to rebuild them)
     hubble_designs.py        the Hubble Space Telescope, original and corrected primary (raycrafter #422): their
-                             .raycrafter, zemax_analyses.json/.md (needs a RayCrafter with `hubble`: not the pin of
-                             2026-12-19; not yet run, no designs/ folders yet)
+                             .raycrafter, zemax_analyses.json/.md (needs RayCrafter's `hubble`, in the pin since
+                             a56cdb5; not yet run in Zemax)
     step_checks.py           their `chromatic` and `optimise` steps against RayCrafter's numbers, and the passes of
                              zemax_analyses.md; writes <design>/zemax_step_checks.json (not read by the pages yet)
     spider_comparison.py     Bench.psf's fraction_through and the obstruction's rule against Zemax's spider step
