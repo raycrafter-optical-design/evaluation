@@ -18,8 +18,9 @@ NOT YET RUN IN ZEMAX: written on 2026-12-18 without OpticStudio at hand, from ZO
 stubs of the ZOS-API (``MFE.SEQOptimizationWizard``, ``Tools.OpenLocalOptimization``,
 ``IEditorCell.MakeSolveVariable``). The wizard's settings are integers whose meaning the stubs do
 not give; those used are those of Zemax's own ZOS-API examples (Type 0 = RMS, Data 0 = wavefront
-and 1 = spot radius, Reference 0 = centroid, Ring 2 = 3 rings), and each is read back and written
-to ``optimise_run.json``, so a run shows what was set.
+and 1 = spot radius, Reference 0 = centroid), and each is read back and written to
+``optimise_run.json``, so a run shows what was set. The run of 2026-12-18 confirmed them. The
+number of rings is found by its label in the wizard's own list (``GetRingAt``).
 
 Opt-in, in a design's ``zemax_analyses.json`` (and added to a run that exists with
 ``--only optimise``)::
@@ -42,6 +43,22 @@ radius is varied (default: every curved one, ``lens_surfaces``), and ``asphere_t
 [surface, parameter] of even-asphere coefficients varied (Zemax's ``Par`` numbers: 2 is the r^4
 term, 3 the r^6, ...), whose values are also written before and after. The cells are reached as
 the configurations step reaches them (``LDE.SurfaceColumn.Par<n>``, run in Zemax).
+
+Two more optional keys keep the optimiser to designs that can be made and measured
+(evaluation #217). Without them, the run of 2026-12-18 bent the triplet's surfaces to radii
+of -96 mm across 101.6 mm, through one another, and flattened the wavefront at exactly the 3
+rings of rays the merit traced while it grew between them (0.018 waves by the merit, 0.229 read
+back with 6 rings):
+
+``rings`` (default ``DEFAULT_RINGS``)
+    The rings of Gaussian quadrature in the wizard's merit, per field and wavelength.
+``boundaries``
+    Zemax's glass and air boundaries, in mm, each optional: ``glass_min_mm`` and
+    ``glass_edge_mm`` (glass thickness at the centre and at the edge), ``air_min_mm`` and
+    ``air_edge_mm`` (likewise for the air between). They are the wizard's own (``MNCG``,
+    ``MNEG``, ``MNCA``, ``MNEA``), penalties only where a surface breaks them; the largest
+    thicknesses are left free. Give a design the limits RayCrafter's own design keeps to. Air
+    limits are not for a design with mirrors, whose thicknesses after a mirror are negative.
 
 Written into ``optimise/<criterion>/``:
 
@@ -75,7 +92,9 @@ LOG = logging.getLogger("make_zemax_reference")
 WIZARD_TYPE_RMS = 0
 WIZARD_DATA = {"wavefront": 0, "spot": 1}
 WIZARD_REFERENCE_CENTROID = 0
-WIZARD_RING_INDEX = 2  # 3 rings
+DEFAULT_RINGS = 6  # the merit's rings: as many as the read-back numbers (``QUADRATURE_RINGS``)
+UNBOUNDED_MM = 1e6  # the largest glass or air thickness: no limit
+BOUNDARY_KEYS = ("glass_min_mm", "glass_edge_mm", "air_min_mm", "air_edge_mm")
 POLYCHROMATIC = 0  # Zemax's wavelength number for all wavelengths together
 CONSTRAINT_WEIGHT = 1.0
 PARAMETER_COLUMNS = ("Param1", "Param2", "Param3", "Param4")
@@ -129,7 +148,19 @@ def optimise_plan(settings: dict[str, Any]) -> dict[str, Any]:
         and all(isinstance(number, int) and number >= 1 for number in merit_wavelengths)
     ):
         raise SystemExit("optimise: 'merit_wavelengths' must be a list of wavelength numbers.")
+    rings = plan.get("rings", DEFAULT_RINGS)
+    if not (isinstance(rings, int) and 1 <= rings <= 20):
+        raise SystemExit("optimise: 'rings' must be a whole number from 1 to 20.")
+    boundaries = plan.get("boundaries", {})
+    if not (
+        isinstance(boundaries, dict)
+        and set(boundaries) <= set(BOUNDARY_KEYS)
+        and all(isinstance(value, int | float) and value >= 0 for value in boundaries.values())
+    ):
+        raise SystemExit(f"optimise: 'boundaries' takes numbers of mm for {BOUNDARY_KEYS}.")
     return {
+        "rings": rings,
+        "boundaries": {key: float(value) for key, value in boundaries.items()},
         "focal_length_mm": float(focal_length_mm),
         "pair": pair,
         "merit_wavelengths": merit_wavelengths,
@@ -219,22 +250,48 @@ def state(run: Any, plan: dict[str, Any], fields: list[tuple[float, float]]) -> 
     return numbers
 
 
-def set_wizard(run: Any, criterion: str) -> dict[str, Any]:
-    """Replace the merit function by the wizard's, for ``criterion``; its settings as read back.
-    Thickness boundaries are left out: no thickness but the image's is varied."""
+def ring_index(wizard: Any, rings: int) -> int:
+    """The index of ``rings`` in the wizard's list of ring counts, found by its label.
+
+    Raises
+    ------
+    ValueError
+        If no entry of the list reads as that number (the error lists those there are).
+    """
+    labels = [str(wizard.GetRingAt(index)) for index in range(wizard.NumberOfRings)]
+    for index, label in enumerate(labels):
+        if label.strip() == str(rings):
+            return index
+    raise ValueError(f"the wizard offers no {rings} rings; it offers {labels}")
+
+
+def set_wizard(run: Any, criterion: str, plan: dict[str, Any]) -> dict[str, Any]:
+    """Replace the merit function by the wizard's, for ``criterion``, with the plan's rings and
+    boundaries; return its settings as read back."""
     run.oss.MFE.DeleteAllRows()
     wizard = run.oss.MFE.SEQOptimizationWizard
     wizard.Type = WIZARD_TYPE_RMS
     wizard.Data = WIZARD_DATA[criterion]
     wizard.Reference = WIZARD_REFERENCE_CENTROID
-    wizard.Ring = WIZARD_RING_INDEX
-    wizard.IsGlassUsed = False
-    wizard.IsAirUsed = False
+    wizard.Ring = ring_index(wizard, plan["rings"])
+    boundaries = plan["boundaries"]
+    wizard.IsGlassUsed = "glass_min_mm" in boundaries or "glass_edge_mm" in boundaries
+    if wizard.IsGlassUsed:
+        wizard.GlassMin = boundaries.get("glass_min_mm", 0.0)
+        wizard.GlassMax = UNBOUNDED_MM
+        wizard.GlassEdge = boundaries.get("glass_edge_mm", 0.0)
+    wizard.IsAirUsed = "air_min_mm" in boundaries or "air_edge_mm" in boundaries
+    if wizard.IsAirUsed:
+        wizard.AirMin = boundaries.get("air_min_mm", 0.0)
+        wizard.AirMax = UNBOUNDED_MM
+        wizard.AirEdge = boundaries.get("air_edge_mm", 0.0)
     wizard.CommonSettings.OK()
-    return {
-        name: plain(getattr(wizard, name))
-        for name in ("Type", "Data", "Reference", "PupilIntegrationMethod", "Ring", "Arm")
-    }
+    names = ("Type", "Data", "Reference", "PupilIntegrationMethod", "Ring", "Arm")
+    names += ("IsGlassUsed", "GlassMin", "GlassMax", "GlassEdge")
+    names += ("IsAirUsed", "AirMin", "AirMax", "AirEdge")
+    read_back = {name: plain(getattr(wizard, name)) for name in names}
+    read_back["rings"] = plan["rings"]
+    return read_back
 
 
 def add_operand(
@@ -283,7 +340,7 @@ def optimise_once(
     record: dict[str, Any] = {"criterion": criterion}
     weights = weights_for_merit(run, plan["merit_wavelengths"])
     try:
-        record["wizard"] = set_wizard(run, criterion)
+        record["wizard"] = set_wizard(run, criterion, plan)
     finally:
         restore_weights(run, weights)
     record["merit_wavelengths"] = plan["merit_wavelengths"] or "all"

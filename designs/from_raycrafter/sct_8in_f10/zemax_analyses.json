@@ -58,6 +58,9 @@
     4
    ]
   ],
+  "boundaries": {
+   "glass_edge_mm": 2.032
+  },
   "reason": "raycrafter #421: how much Zemax's optimiser improves RayCrafter's design"
  }
 }

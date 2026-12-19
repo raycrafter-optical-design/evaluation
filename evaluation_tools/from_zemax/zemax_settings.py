@@ -705,11 +705,14 @@ def list_plan(design_dir: Path, settings: dict[str, Any]) -> None:
                 varied += f", asphere terms {optimise['asphere_terms']} ([surface, Par])"
             pair = optimise.get("same_focus_wavelengths")
             focus = f", wavelengths {pair} at one focus" if pair else ""
+            limits = optimise.get("boundaries")
+            focus += f", {optimise.get('rings', 6)} rings"
+            focus += f", thickness limits {limits}" if limits else ", no thickness limits"
             print(
                 f"    Zemax's local optimiser from the file as exported, for "
                 f"{', '.join(optimise.get('criteria', ['spot']))}: {varied} and image distance "
                 f"varied, EFFL held at {optimise.get('focal_length_mm')} mm{focus}: optimise/ "
-                "(or alone, on a design already run: --only optimise). Not yet run in Zemax"
+                "(or alone, on a design already run: --only optimise)"
             )
             continue
         if name == PROBE:

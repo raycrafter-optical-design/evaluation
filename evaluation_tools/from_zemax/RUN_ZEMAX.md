@@ -197,9 +197,23 @@ Five more (`sct_*`, raycrafter #421) are Schmidt-Cassegrains RayCrafter designs,
 (`radius_surfaces`: the corrector's front and the secondary) and the corrector's asphere terms
 (`asphere_terms`, Par 2 to 4 of the even asphere), and holds no pair of wavelengths at one focus.
 
-Both steps were written without Zemax at hand, from ZOSPy 2.2.0's stubs, and have not yet been
-run. Each part is tried on its own; the wizard's settings, read back, are in
-`optimise/<criterion>/optimise_run.json`, tracebacks in the log.
+Both steps were written from ZOSPy 2.2.0's stubs and first run on 2026-12-18. Each part is tried
+on its own; the wizard's settings, read back, are in `optimise/<criterion>/optimise_run.json`,
+tracebacks in the log.
+
+**The optimiser's limits (evaluation #217).** The first runs gave the optimiser no thickness
+limits and a merit of 3 rings: on the triplet it bent the lenses through one another and
+flattened the wavefront only at those 3 rings. The merit now has 6 rings (`rings`), and
+`boundaries` gives Zemax's wizard the glass and air limits RayCrafter's own design keeps to (90 %
+of them; the SCT's corrector only an edge of half its thickness). To re-run it on the three
+designs, over their earlier output, which this re-run replaces on purpose:
+
+```
+uv run make_zemax_reference.py --only optimise refractor_achromat_4in_f10 refractor_triplet_4in_f7 sct_8in_f10
+```
+
+The commit of that output overwrites reference files, so it is made with
+`SKIP=reference-output-unchanged` and the reason in its message (`CLAUDE.md`).
 
 ## Black-box lenses
 

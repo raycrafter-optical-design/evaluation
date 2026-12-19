@@ -41,6 +41,12 @@
   "merit_wavelengths": [
    1
   ],
+  "boundaries": {
+   "glass_min_mm": 2.7432,
+   "glass_edge_mm": 2.7432,
+   "air_min_mm": 0.36576,
+   "air_edge_mm": 0.36576
+  },
   "criteria": [
    "spot",
    "wavefront"

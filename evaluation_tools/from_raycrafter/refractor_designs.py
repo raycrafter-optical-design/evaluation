@@ -29,8 +29,14 @@ from dataclasses import dataclass
 
 from raycrafter.api import Bench
 from raycrafter.core.objective_design import (
+    AIR_CLEARANCE_FLOOR_MM,
+    AIR_CLEARANCE_SHARE,
     C_LINE_NM,
+    CENTRE_THICKNESS_FLOOR_MM,
+    CENTRE_THICKNESS_SHARE,
     D_LINE_NM,
+    EDGE_THICKNESS_FLOOR_MM,
+    EDGE_THICKNESS_SHARE,
     F_LINE_NM,
     OBJECTIVE_TYPES,
     design_objective,
@@ -43,6 +49,7 @@ INCH_MM = 25.4
 FIELD_ANGLES_DEG = (0.0, 0.5)
 WAVELENGTHS_NM = (D_LINE_NM, C_LINE_NM, F_LINE_NM)  # d first: Zemax's primary
 ZEMAX_D, ZEMAX_F, ZEMAX_C = 1, 2, 3  # Zemax's wavelength numbers in the export
+BOUNDARY_MARGIN = 0.9  # of RayCrafter's thickness limits, for the optimise step
 ISSUE = "https://github.com/raycrafter-optical-design/raycrafter/issues/420"
 
 
@@ -145,6 +152,27 @@ def expected(refractor: Refractor, bench: Bench) -> dict[str, float]:
     }
 
 
+def boundaries(diameter_mm: float) -> dict[str, float]:
+    """Zemax's glass and air limits for the ``optimise`` step: those RayCrafter's design keeps to
+    (``objective_design``). A positive element is ``EDGE_THICKNESS_SHARE`` of D thick at its rim
+    and at least half ``CENTRE_THICKNESS_SHARE`` at its centre; neighbours come no closer than
+    ``AIR_CLEARANCE_SHARE`` of D, at the centre or the edge (evaluation #217).
+
+    Each is given at ``BOUNDARY_MARGIN`` of RayCrafter's: Zemax measures an edge at the surface's
+    semi-diameter, which the export rounds up to the next 0.1 mm, beyond the beam's edge where
+    RayCrafter measures it. There the triplet's start is up to 2 % under RayCrafter's limits.
+    """
+    edge_mm = max(EDGE_THICKNESS_FLOOR_MM, EDGE_THICKNESS_SHARE * diameter_mm)
+    centre_mm = max(CENTRE_THICKNESS_FLOOR_MM, CENTRE_THICKNESS_SHARE * diameter_mm)
+    clearance_mm = max(AIR_CLEARANCE_FLOOR_MM, AIR_CLEARANCE_SHARE * diameter_mm)
+    return {
+        "glass_min_mm": round(BOUNDARY_MARGIN * 0.5 * centre_mm, 6),
+        "glass_edge_mm": round(BOUNDARY_MARGIN * edge_mm, 6),
+        "air_min_mm": round(BOUNDARY_MARGIN * clearance_mm, 6),
+        "air_edge_mm": round(BOUNDARY_MARGIN * clearance_mm, 6),
+    }
+
+
 def settings(refractor: Refractor, numbers: dict[str, float]) -> dict:
     """``zemax_analyses.json``: the standard set, plus ``chromatic`` and maybe ``optimise``."""
     radius_mm = refractor.diameter_mm / 2
@@ -183,6 +211,7 @@ def settings(refractor: Refractor, numbers: dict[str, float]) -> dict:
             "focal_length_mm": round(numbers["effective_focal_length_mm"], 6),
             "same_focus_wavelengths": [ZEMAX_F, ZEMAX_C],
             "merit_wavelengths": [ZEMAX_D],
+            "boundaries": boundaries(refractor.diameter_mm),
             "criteria": ["spot", "wavefront"],
             "reason": "raycrafter #420: how much Zemax's optimiser improves RayCrafter's design",
         }

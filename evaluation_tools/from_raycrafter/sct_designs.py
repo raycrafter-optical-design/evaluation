@@ -216,6 +216,9 @@ def settings(telescope: Telescope, numbers: dict[str, float], bench: Bench) -> d
             "criteria": ["spot", "wavefront"],
             "radius_surfaces": [surfaces["corrector_front"], surfaces["secondary"]],
             "asphere_terms": [[surfaces["asphere"], number] for number in ASPHERE_PARAMETERS],
+            # The corrector stays a plate: its edge at least half its centre thickness. No air
+            # limits: the thicknesses after a mirror are negative (evaluation #217).
+            "boundaries": {"glass_edge_mm": round(0.5 * design.corrector_thickness_mm, 6)},
             "reason": "raycrafter #421: how much Zemax's optimiser improves RayCrafter's design",
         }
     return content
