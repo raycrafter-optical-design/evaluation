@@ -1,0 +1,87 @@
+{
+ "design": "sct_8in_flat_slower_primary",
+ "checks": [
+  {
+   "name": "EFL d",
+   "zemax": 777.8278287929901,
+   "raycrafter": 777.82782879299,
+   "difference": 1.1368683772161603e-13,
+   "tolerance": 0.0001,
+   "relative": true,
+   "pass": true
+  },
+  {
+   "name": "AXCL 1 2",
+   "zemax": -0.013044919269035529,
+   "raycrafter": -0.013044919268850208,
+   "difference": -1.853205089386023e-13,
+   "tolerance": 0.002,
+   "relative": false,
+   "pass": true
+  },
+  {
+   "name": "AXCL 1 3",
+   "zemax": 0.00579630845263154,
+   "raycrafter": 0.005796308452545418,
+   "difference": 8.612208168834457e-14,
+   "tolerance": 0.002,
+   "relative": false,
+   "pass": true
+  },
+  {
+   "name": "AXCL 2 3",
+   "zemax": 0.01884122772166707,
+   "raycrafter": 0.018841227721395626,
+   "difference": 2.7144259062694687e-13,
+   "tolerance": 0.002,
+   "relative": false,
+   "pass": true
+  },
+  {
+   "name": "d-line best focus, mm from the image",
+   "zemax": 5.382089324198553e-05,
+   "raycrafter": 0.0,
+   "difference": 5.382089324198553e-05,
+   "tolerance": 0.02,
+   "relative": false,
+   "pass": true
+  },
+  {
+   "name": "Seidel S_I, sum",
+   "zemax": 5.8e-05,
+   "raycrafter": 5.767421879489254e-05,
+   "difference": 3.2578120510746034e-07,
+   "tolerance": 0.02,
+   "relative": true,
+   "pass": true
+  },
+  {
+   "name": "Seidel S_II, mirrors",
+   "zemax": -0.003009,
+   "raycrafter": -0.0030091651184840796,
+   "difference": 1.6511848407963978e-07,
+   "tolerance": 0.02,
+   "relative": true,
+   "pass": true
+  }
+ ],
+ "rays_stopped": [
+  {
+   "field_deg": 0.0,
+   "points": 469,
+   "zemax": 169,
+   "raycrafter": 169,
+   "differ": 0
+  },
+  {
+   "field_deg": 0.25,
+   "points": 469,
+   "zemax": 204,
+   "raycrafter": 204,
+   "differ": 0
+  }
+ ],
+ "rays_stopped_same": true,
+ "obstruction_share_raycrafter": 0.65748031496063,
+ "optimise": null
+}

@@ -144,6 +144,10 @@ evaluation_tools/
     mtf_cutoff.py            where Zemax's MTF ends, if its table shows it
     seidel_comparison.py     Bench.seidel against Zemax's seidel.txt, surface by surface (design.json
                              `"compare_seidel"`, raycrafter #381)
+    refractor_designs.py, sct_designs.py   the refractors (raycrafter #420) and Schmidt-Cassegrains (#421): their
+                             .raycrafter, zemax_analyses.json/.md (run to rebuild them)
+    step_checks.py           their `chromatic` and `optimise` steps against RayCrafter's numbers, and the passes of
+                             zemax_analyses.md; writes <design>/zemax_step_checks.json (not read by the pages yet)
     spider_comparison.py     Bench.psf's fraction_through and the obstruction's rule against Zemax's spider step
     saved_shapes.py          what Zemax's saved_by_zemax.zmx holds and system.json does not, for the prescription:
                              a toroid's radius of rotation (a cylinder turned by 90), SQAP rectangles, OBSC obstructions
@@ -224,6 +228,7 @@ designs/from_raycrafter/<name>/   (designs/from_raycrafter/README.md has more)
   <name>.raycrafter        the design, as saved by RayCrafter
   <name>.zmx               what RayCrafter exported; written by export_zmx.py, never by hand
   zmx_export.json          fingerprints of both files and the RayCrafter commit (generated)
+  zemax_step_checks.json   refractors and SCTs only: step_checks.py's reading of `chromatic` and `optimise`
   design.json, zemax_analyses.md/.json   as above; the settings also say what Zemax should read
   Zemax_reference_output/  what Zemax gives for that .zmx; ground truth, never edited
   superseded/              older exports, each with the Zemax output that belongs to it
