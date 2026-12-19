@@ -5,8 +5,17 @@
   "Data": 0,
   "Reference": 0,
   "PupilIntegrationMethod": 0,
-  "Ring": 2,
-  "Arm": 0
+  "Ring": 5,
+  "Arm": 0,
+  "IsGlassUsed": true,
+  "GlassMin": 2.7432,
+  "GlassMax": 1000000.0,
+  "GlassEdge": 2.7432,
+  "IsAirUsed": true,
+  "AirMin": 0.36576,
+  "AirMax": 1000000.0,
+  "AirEdge": 0.36576,
+  "rings": 6
  },
  "merit_wavelengths": [
   1
@@ -16,6 +25,7 @@
   1.0,
   1.0
  ],
+ "variable_asphere_terms": [],
  "variable_radii_surfaces": [
   1,
   2,
@@ -25,8 +35,8 @@
   6
  ],
  "variable_thickness_surface": 6,
- "initial_merit": 0.04182160233469637,
- "final_merit": 0.018251763165974242,
- "targets": 14,
+ "initial_merit": 0.011706871223981582,
+ "final_merit": 0.009290587291039962,
+ "targets": 62,
  "variables": 7
 }

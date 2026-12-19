@@ -1,7 +1,6 @@
 {
- "merit": 0.04182160233469637,
+ "merit": 0.011706871223981582,
  "effective_focal_length_mm": 711.2000000000007,
- "axcl_mm": 1.5052669202764157e-07,
  "surfaces": [
   {
    "surface": 0,
@@ -153,5 +152,6 @@
    "rms_wavefront_centroid_waves": 0.09328525782923565,
    "rms_wavefront_chief_waves": 0.09352943191937836
   }
- ]
+ ],
+ "axcl_mm": 1.5052669202764157e-07
 }
