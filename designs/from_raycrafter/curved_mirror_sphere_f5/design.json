@@ -13,7 +13,7 @@
  "wavelengths_um": [
   0.55
  ],
- "lede": "A concave spherical mirror at F/5, traced unfolded by RayCrafter and by real reflection in Zemax. Since raycrafter #390 both stop the same 37 rays at the rim off axis, and rays and spots match (0.0627825 mm on axis). Fail: off axis, the RMS wavefront against Zemax's Wavefront Map, 1.733 against 1.708 waves at 0.25 deg (cause not yet known). MTF Partial (0.0061).",
+ "lede": "A concave spherical mirror at F/5, traced unfolded by RayCrafter and by real reflection in Zemax. Since raycrafter #390 both stop the same 37 rays at the rim off axis, and rays and spots match (0.0627825 mm on axis). Off axis the RMS wavefront matches at the nodes of Zemax's Wavefront Map; the gap seen before came from that map's sampling of the cut pupil. MTF Partial (0.0061).",
  "findings": [],
  "compare_seidel": true
 }

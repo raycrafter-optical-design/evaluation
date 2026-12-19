@@ -5,7 +5,8 @@ the map's own RMS is aliased: it is 0.1 to 3.5 % away from the converged value o
 twinkle_collection, whose wavefront is 300 to 800 waves rms, and shifting the grid by half a cell
 moves it by 0.6 to 1.9 % (raycrafter #235). Comparing that number with RayCrafter's converged one
 then tests Zemax's sampling. RayCrafter traced at Zemax's own nodes has no such error, so there
-the two maps are compared node by node.
+the two maps are compared node by node. Where rays are stopped, the RMS itself moves with where
+the nodes fall, and it is taken at the nodes too (``stopped_field_wavefront``).
 
 Where the nodes are (raycrafter #235). The chief ray is node 32 of each axis (the listing's
 "Center point is: Col 33, Row 32", counted from 1 for the column). Along y the step is 1/31 of
@@ -44,6 +45,7 @@ from raycrafter.core.evaluation_plane import evaluated_state
 from raycrafter.core.wavefront import trace_pupil_points
 from scipy.optimize import minimize_scalar
 
+from evaluation_tools.from_raycrafter.wavefront_map_fit import raycrafter_map_rms_waves
 from evaluation_tools.from_zemax import zemax_reference as zemax
 
 CENTRE_NODE = 32  # of each axis: the chief ray
@@ -56,6 +58,14 @@ COARSE_MEDIAN_STEP_WAVES = 0.5
 S_RANGE = (0.8, 4.0)
 S_COARSE_STEP = 0.01
 S_REFINE_WINDOW = 0.02
+# When a stopped field is scored at the nodes (``stopped_field_wavefront``): the nodes count as
+# found where the node-by-node difference is within the RMS wavefront rows' match tolerance
+# (0.001 waves), or a thousandth of Zemax's RMS on wavefronts of more than a wave, and at most
+# this share of Zemax's lit nodes has light in only one program. The designs split cleanly:
+# those registered differ by 0.0023 waves at most (on 6.4 waves), the others by 0.0067 or more.
+REGISTERED_DIFFERENCE_WAVES = 0.001
+REGISTERED_DIFFERENCE_SHARE = 0.001
+ONE_PROGRAM_ONLY_SHARE = 0.01
 
 
 def median_step_waves(values: np.ndarray) -> float:
@@ -139,4 +149,55 @@ def node_comparison(bench: Bench, index: int, map_path) -> dict:
         "worst_node_waves": float(np.abs(ours - theirs)[both].max()) if both.any() else math.nan,
         "x_spacing": spacing,
         "median_step_waves": median_step_waves(theirs),
+    }
+
+
+def stopped_field_wavefront(bench: Bench, index: int, map_path) -> dict:
+    """The RMS wavefront of a field where rays are stopped: both programs at Zemax's own nodes.
+
+    One 64 x 64 map places the edge of the light only to a node, and its RMS moves with where
+    its nodes fall (sct_14in_f10 at 0.25 deg: sd 0.0018 waves over placements, with Zemax's own
+    0.005 below the converged value). So RayCrafter is traced at Zemax's nodes, and both RMS
+    values are taken over the nodes both have light at (``scored_at_nodes``).
+
+    That needs the nodes to be known (``REGISTERED_DIFFERENCE_WAVES``). Where they are not (a
+    pupil mapping ``s`` alone does not describe, or a flat wavefront, which fixes no ``s``), the
+    two numbers are Zemax's of its whole map and RayCrafter's converged one
+    (``raycrafter_map_rms_waves``), which are also always kept beside for the row's note.
+    """
+    theirs = zemax.grid(map_path)
+    spacing = fit_x_spacing(bench, index, theirs)
+    ours = phase_at_nodes(bench, index, spacing, theirs.shape)
+    rows, columns = np.indices(theirs.shape)
+    # The corners of the grid lie outside the pupil, where a traced ray means nothing.
+    radius = np.hypot(columns - CENTRE_NODE, (rows - CENTRE_NODE) / spacing) * spacing
+    ours = np.where(radius / Y_NODES_PER_RADIUS <= 1 + 1e-9, ours, np.nan)
+    both = np.isfinite(ours) & np.isfinite(theirs)
+    only_zemax = int((np.isfinite(theirs) & ~both).sum())
+    only_raycrafter = int((np.isfinite(ours) & ~both).sum())
+
+    whole_map = zemax.wavefront_map_rms_waves(map_path)
+    converged = raycrafter_map_rms_waves(bench, index)
+    difference = difference_rms_waves(ours, theirs)[0]
+    allowed = max(REGISTERED_DIFFERENCE_WAVES, REGISTERED_DIFFERENCE_SHARE * whole_map)
+    registered = bool(
+        difference <= allowed
+        and max(only_zemax, only_raycrafter) <= ONE_PROGRAM_ONLY_SHARE * np.isfinite(theirs).sum()
+    )
+
+    def common_rms(values: np.ndarray) -> float:
+        kept = np.where(both, values, np.nan)
+        return zemax.map_rms_waves(kept, columns[0], rows[:, 0])
+
+    return {
+        "zemax": common_rms(theirs) if registered else whole_map,
+        "raycrafter": common_rms(ours) if registered else converged,
+        "scored_at_nodes": registered,
+        "zemax_whole_map": whole_map,
+        "raycrafter_converged": converged,
+        "rms_difference_waves": difference,
+        "nodes_common": int(both.sum()),
+        "nodes_only_zemax": only_zemax,
+        "nodes_only_raycrafter": only_raycrafter,
+        "x_spacing": spacing,
     }

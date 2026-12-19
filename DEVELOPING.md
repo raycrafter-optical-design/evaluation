@@ -163,7 +163,7 @@ evaluation_tools/
     overlays.py              units and axis limits of Zemax's points on RayCrafter's plots
     wavefront_map_fit.py     RayCrafter's own wavefront map fitted (piston and tilt over the pupil) as Zemax's
                              Wavefront Map is, for the rows that compare the two (raycrafter #243)
-    wavefront_map_nodes.py   RayCrafter traced at the nodes of a coarse Zemax Wavefront Map, compared node by node (raycrafter #235)
+    wavefront_map_nodes.py   RayCrafter traced at the nodes of Zemax's Wavefront Map: node by node where the map is coarse (raycrafter #235), and RMS where rays are stopped
   blackbox/                black box lenses (evaluation #26)
     probe_blackbox.py        on the Zemax PC: what OpticStudio's API gives through a vendor's box
                              (`--transmission`: only what Zemax says of its loss, raycrafter #289)

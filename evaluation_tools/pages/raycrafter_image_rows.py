@@ -32,6 +32,7 @@ from evaluation_tools.pages.rows import (
     WAVEFRONT_MAP_PLANE_NOTE,
     join_notes,
     largest_of,
+    node_wavefront_note,
     not_given,
     reported_wavefront_note,
     row,
@@ -304,6 +305,7 @@ def stopped_wavefront_rows(fields: list[dict]) -> list[dict]:
                     fields=", ".join(f"{entry['field']:g}" for entry in stopped)
                 ),
                 WAVEFRONT_MAP_PLANE_NOTE,
+                node_wavefront_note(pairs, [f"{entry['field']:g}" for entry in stopped]),
                 reported_wavefront_note(pairs, [f"{entry['field']:g}" for entry in stopped]),
             ),
         )
@@ -344,6 +346,7 @@ def wavefront_rows(results: dict) -> list[dict]:
                 for entry in stopped
                 if "rms_wavefront_waves_through" in entry
             ]
+            notes.append(node_wavefront_note(through_pairs, [f"{f:g}" for f in mapped]))
             reported = reported_wavefront_note(through_pairs, [f"{f:g}" for f in mapped])
             if reported:
                 notes.append(reported)

@@ -127,8 +127,16 @@
     "declined": "No focus: the light comes to none behind the last element"
    },
    "rms_wavefront_waves_through": {
-    "zemax": 0.44003706764895156,
-    "raycrafter": 0.44680065052401235,
+    "zemax": 0.4393459387983787,
+    "raycrafter": 0.4393458770770808,
+    "scored_at_nodes": true,
+    "zemax_whole_map": 0.44003706764895156,
+    "raycrafter_converged": 0.44680065052401235,
+    "rms_difference_waves": 2.7623587566700643e-07,
+    "nodes_common": 2666,
+    "nodes_only_zemax": 2,
+    "nodes_only_raycrafter": 0,
+    "x_spacing": 1.0000001264907386,
     "raycrafter_reported": 0.4448423246531195
    },
    "strehl": {
@@ -210,7 +218,15 @@
    },
    "rms_wavefront_waves_through": {
     "zemax": 0.48947193644530296,
-    "raycrafter": 0.49214077188155675,
+    "raycrafter": 0.48947194428440816,
+    "scored_at_nodes": true,
+    "zemax_whole_map": 0.48947193644530296,
+    "raycrafter_converged": 0.49214077188155675,
+    "rms_difference_waves": 2.499543101352193e-07,
+    "nodes_common": 2666,
+    "nodes_only_zemax": 0,
+    "nodes_only_raycrafter": 0,
+    "x_spacing": 1.0000525357448355,
     "raycrafter_reported": 0.4882627722875189
    },
    "strehl": {

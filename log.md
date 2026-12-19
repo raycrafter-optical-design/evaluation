@@ -798,3 +798,7 @@ varied, the wizard's merit at the d line only, EFFL held, C and F at one focus).
 f/4, f/7 and f/10: aperture only scales a design and the shape changes smoothly with focal ratio. The optimiser's
 merit is at d only because RayCrafter's is, and an achromat cannot bring C and F to the d focus: a merit over all
 three lines would mostly move the image.
+
+## 2026-12-19: Stopped-ray RMS wavefront is scored at Zemax's own map nodes
+**Decision (Rob):** where rays are stopped (designs made in RayCrafter), both RMS are taken over the nodes of Zemax's Wavefront Map that both programs light, RayCrafter traced at them; tolerance unchanged, converged RMS kept in the note. Where the nodes are not found (difference over max(0.001 waves, 0.1 %), or over 1 % of lit nodes in one program only), the old whole-map against converged comparison stays.
+**Why:** one 64 x 64 map places the edge of the light only to a node (sct_14in_f10 at 0.25 deg: sd 0.0018 waves over placements; Zemax 0.005 below the converged 0.5277). The guard is the agent's: without it, designs whose pupil mapping one x spacing does not describe would score a misregistration.

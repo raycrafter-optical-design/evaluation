@@ -106,6 +106,33 @@ def detail_of(note: str) -> str:
     return note.split(DETAIL_MARK, 1)[1] if DETAIL_MARK in note else ""
 
 
+def node_wavefront_note(pairs: list[dict], labels: list[str]) -> str:
+    """How a stopped field's RMS wavefront row is scored (at Zemax's own nodes where they are
+    known, ``wavefront_map_nodes.stopped_field_wavefront``), with, as detail, RayCrafter's
+    converged value and Zemax's of its whole map by field. "" for pairs that do not say."""
+    scored = [
+        (name, pair) for name, pair in zip(labels, pairs, strict=True) if "scored_at_nodes" in pair
+    ]
+    if not scored:
+        return ""
+    summaries = []
+    for chosen, text in ((True, "At Zemax's map nodes"), (False, "Whole map, nodes not found")):
+        names = ", ".join(name for name, pair in scored if pair["scored_at_nodes"] is chosen)
+        if names:
+            summaries.append(f"{text}: {names}")
+    listed = "; ".join(
+        f"{name}: {pair['raycrafter_converged']:.4g} and {pair['zemax_whole_map']:.4g}"
+        for name, pair in scored
+    )
+    return (
+        "; ".join(summaries) + f"{DETAIL_MARK}At the nodes, both RMS are over those both "
+        "programs have light at, RayCrafter traced at them: one 64 x 64 map places the edge of "
+        "the light only to a node. Where they are not found, Zemax's whole map is set against "
+        "RayCrafter's converged RMS. By field, RayCrafter's converged RMS and Zemax's of its "
+        f"whole map (waves): {listed}."
+    )
+
+
 def join_notes(*notes: str) -> str:
     """The notes as one: their short parts as sentences, their details together."""
     summary = ". ".join(summary_of(note).rstrip(".") for note in notes if summary_of(note))

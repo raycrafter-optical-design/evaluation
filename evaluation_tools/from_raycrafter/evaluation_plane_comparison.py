@@ -32,7 +32,7 @@ from evaluation_tools.designs import load_json
 from evaluation_tools.from_raycrafter.blocked_rays import through
 from evaluation_tools.from_raycrafter.compare_zemax import Comparison, declined
 from evaluation_tools.from_raycrafter.spot_convergence import rms_spot_at_pupil_points
-from evaluation_tools.from_raycrafter.wavefront_map_fit import raycrafter_map_rms_waves
+from evaluation_tools.from_raycrafter.wavefront_map_nodes import stopped_field_wavefront
 from evaluation_tools.from_zemax import zemax_reference as zemax
 from evaluation_tools.from_zemax.compare_optiland import area_weighted_rms, hexapolar_weights
 from evaluation_tools.from_zemax.zemax_settings import (
@@ -168,11 +168,9 @@ class WholeDesignComparison(PlaneComparison):
         psf = self.bench.psf(index)
         path = self.details(index) / "wavefront_map_grid.csv"
         if path.exists() and np.isfinite(psf.rms_wavefront_waves):
-            entry["rms_wavefront_waves_through"] = {
-                "zemax": zemax.wavefront_map_rms_waves(path),
-                "raycrafter": raycrafter_map_rms_waves(self.bench, index),
-                "raycrafter_reported": psf.rms_wavefront_waves,
-            }
+            entry["rms_wavefront_waves_through"] = stopped_field_wavefront(
+                self.bench, index, path
+            ) | {"raycrafter_reported": psf.rms_wavefront_waves}
         return entry
 
     def strehl(self, index: int, psf: Any) -> dict[str, Any]:

@@ -1,5 +1,5 @@
 """RayCrafter against Zemax's Wavefront Map node by node, where the map is too coarse for its
-own RMS (raycrafter #235)."""
+own RMS (raycrafter #235), and where rays are stopped."""
 
 import math
 from pathlib import Path
@@ -9,7 +9,7 @@ import pytest
 
 from evaluation_tools.from_raycrafter import wavefront_map_nodes as nodes
 from evaluation_tools.from_zemax import zemax_reference as zemax
-from evaluation_tools.pages import zemax_run_cases
+from evaluation_tools.pages import rows, zemax_run_cases
 
 DESIGNS = Path(__file__).parents[2] / "designs" / "from_zemax"
 
@@ -104,3 +104,41 @@ def test_a_single_coarse_field_is_named_once_and_the_note_names_no_converged_rms
     assert "5.8e-06 waves at 0 deg" in verdict["note"]
     assert "5.8e-06 to 5.8e-06" not in verdict["note"]
     assert "converged" not in verdict["note"]
+
+
+def _stopped_field(monkeypatch, difference_waves: float) -> dict:
+    """``stopped_field_wavefront`` of a px^2 wavefront on Zemax's 64 x 64 nodes, the edge of
+    the light one node different each way, and RayCrafter off by ``difference_waves`` px^2 py."""
+    axis = (np.arange(64) - 32) / 31
+    px, py = np.meshgrid(axis, axis)
+    lit = px**2 + py**2 <= 1 + 1e-9
+    theirs = np.where(lit, px**2, np.nan)
+    theirs[1, 32] = np.nan  # Zemax stops a rim node RayCrafter passes
+    ours = px**2 + 0.2 + 0.3 * px + difference_waves * px**2 * py  # corners lit too
+    ours[32, 1] = np.nan  # and the reverse
+    monkeypatch.setattr(nodes.zemax, "grid", lambda path: theirs)
+    monkeypatch.setattr(nodes.zemax, "wavefront_map_rms_waves", lambda path: 0.4)
+    monkeypatch.setattr(nodes, "fit_x_spacing", lambda bench, index, found: 1.0)
+    monkeypatch.setattr(nodes, "phase_at_nodes", lambda bench, index, spacing, shape: ours)
+    monkeypatch.setattr(nodes, "raycrafter_map_rms_waves", lambda bench, index: 0.405)
+    return nodes.stopped_field_wavefront(None, 0, Path("map.csv"))
+
+
+def test_a_stopped_field_is_scored_at_the_nodes_both_programs_have(monkeypatch):
+    found = _stopped_field(monkeypatch, 0.0)
+
+    assert found["scored_at_nodes"]
+    assert found["raycrafter"] == pytest.approx(found["zemax"], abs=1e-12)
+    # The grid's corners, outside the pupil, are not counted as light only RayCrafter has.
+    assert (found["nodes_only_zemax"], found["nodes_only_raycrafter"]) == (1, 1)
+    note = rows.node_wavefront_note([found], ["0.25"])
+    assert note.startswith("At Zemax's map nodes: 0.25")
+    assert "0.25: 0.405 and 0.4" in note
+
+
+def test_a_stopped_field_whose_nodes_are_not_found_keeps_the_whole_map(monkeypatch):
+    found = _stopped_field(monkeypatch, 0.05)
+
+    assert not found["scored_at_nodes"]
+    assert (found["zemax"], found["raycrafter"]) == (0.4, 0.405)
+    assert rows.node_wavefront_note([found], ["0.25"]).startswith("Whole map, nodes not found")

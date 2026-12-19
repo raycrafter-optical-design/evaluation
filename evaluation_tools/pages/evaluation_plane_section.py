@@ -33,6 +33,8 @@ from evaluation_tools.pages.raycrafter_rows import (
 )
 from evaluation_tools.pages.rows import (
     WAVEFRONT_MAP_PLANE_NOTE,
+    join_notes,
+    node_wavefront_note,
     not_given,
     row,
     spot_row,
@@ -172,7 +174,17 @@ def whole_design_rows(results: dict, unit: str) -> list[dict]:
                 "RMS wavefront (Wavefront Map), every field",
                 [pair["raycrafter"] for pair in pairs],
                 [pair["zemax"] for pair in pairs],
-                WAVEFRONT_MAP_PLANE_NOTE,
+                join_notes(
+                    WAVEFRONT_MAP_PLANE_NOTE,
+                    node_wavefront_note(
+                        pairs,
+                        [
+                            f"{entry['field']:g}"
+                            for entry in fields
+                            if "rms_wavefront_waves_through" in entry
+                        ],
+                    ),
+                ),
             )
         )
     strehl = [entry["strehl"] for entry in fields if "zemax" in entry["strehl"]]

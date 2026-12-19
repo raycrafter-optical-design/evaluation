@@ -3813,8 +3813,8 @@
 "route_b": 1.0
 },
 "raycrafter|from_raycrafter/curved_mirror_parabola_f5|RMS wavefront, fields with rays stopped, against Zemax's Wavefront Map": {
-"delta": 0.004854755620839868,
-"result": "partial",
+"delta": 1.0097934155517407e-09,
+"result": "match",
 "route_b": 0.001
 },
 "raycrafter|from_raycrafter/curved_mirror_parabola_f5|Ray fans, tangential and sagittal": {
@@ -4078,8 +4078,8 @@
 "route_b": 1.0
 },
 "raycrafter|from_raycrafter/curved_mirror_sphere_f5|RMS wavefront, fields with rays stopped, against Zemax's Wavefront Map": {
-"delta": 0.02571532460998216,
-"result": "fail",
+"delta": 2.1023098817352093e-08,
+"result": "match",
 "route_b": 0.001
 },
 "raycrafter|from_raycrafter/curved_mirror_sphere_f5|Ray fans, tangential and sagittal": {
@@ -4183,7 +4183,7 @@
 "route_b": 1.0
 },
 "raycrafter|from_raycrafter/cut_cone_object_point|RMS wavefront, every field": {
-"delta": 0.0007653459811840513,
+"delta": 5.673411740403367e-11,
 "result": "match",
 "route_b": 0.001
 },
@@ -5043,8 +5043,8 @@
 "route_b": 1.0
 },
 "raycrafter|from_raycrafter/fold_clipping_mirror|RMS wavefront, fields with rays stopped, against Zemax's Wavefront Map": {
-"delta": 0.001015612925918341,
-"result": "partial",
+"delta": 2.4980998380996766e-09,
+"result": "match",
 "route_b": 0.001
 },
 "raycrafter|from_raycrafter/fold_clipping_mirror|Ray fans, tangential and sagittal": {
@@ -5178,8 +5178,8 @@
 "route_b": 1.0
 },
 "raycrafter|from_raycrafter/fold_one_away|RMS wavefront, fields with rays stopped, against Zemax's Wavefront Map": {
-"delta": 0.0037788477260071174,
-"result": "partial",
+"delta": 2.4361223205371374e-08,
+"result": "match",
 "route_b": 0.001
 },
 "raycrafter|from_raycrafter/fold_one_away|Ray fans, tangential and sagittal": {
@@ -5313,8 +5313,8 @@
 "route_b": 1.0
 },
 "raycrafter|from_raycrafter/fold_one_up|RMS wavefront, fields with rays stopped, against Zemax's Wavefront Map": {
-"delta": 0.003778847707870514,
-"result": "partial",
+"delta": 2.4393010389367475e-08,
+"result": "match",
 "route_b": 0.001
 },
 "raycrafter|from_raycrafter/fold_one_up|Ray fans, tangential and sagittal": {
@@ -5448,8 +5448,8 @@
 "route_b": 1.0
 },
 "raycrafter|from_raycrafter/fold_out_of_plane|RMS wavefront, fields with rays stopped, against Zemax's Wavefront Map": {
-"delta": 0.003778847712912037,
-"result": "partial",
+"delta": 2.4379996466095122e-08,
+"result": "match",
 "route_b": 0.001
 },
 "raycrafter|from_raycrafter/fold_out_of_plane|Ray fans, tangential and sagittal": {
@@ -5583,8 +5583,8 @@
 "route_b": 1.0
 },
 "raycrafter|from_raycrafter/fold_periscope_clipping_mirror|RMS wavefront, fields with rays stopped, against Zemax's Wavefront Map": {
-"delta": 0.0010156129128525704,
-"result": "partial",
+"delta": 2.576127144937601e-09,
+"result": "match",
 "route_b": 0.001
 },
 "raycrafter|from_raycrafter/fold_periscope_clipping_mirror|Ray fans, tangential and sagittal": {
@@ -5718,8 +5718,8 @@
 "route_b": 1.0
 },
 "raycrafter|from_raycrafter/fold_periscope|RMS wavefront, fields with rays stopped, against Zemax's Wavefront Map": {
-"delta": 0.0037788477241384455,
-"result": "partial",
+"delta": 2.4363345840772155e-08,
+"result": "match",
 "route_b": 0.001
 },
 "raycrafter|from_raycrafter/fold_periscope|Ray fans, tangential and sagittal": {
@@ -5868,7 +5868,7 @@
 "route_b": 1.0
 },
 "raycrafter|from_raycrafter/fold_twinkle_tube_lens|RMS wavefront, fields with rays stopped, against Zemax's Wavefront Map": {
-"delta": 1.3090630349795905e-06,
+"delta": 6.05834455410896e-11,
 "result": "match",
 "route_b": 0.001
 },
@@ -6088,8 +6088,8 @@
 "route_b": 1.0
 },
 "raycrafter|from_raycrafter/hubble_corrected|RMS wavefront, fields with rays stopped, against Zemax's Wavefront Map": {
-"delta": 0.0016789067704889582,
-"result": "partial",
+"delta": 3.535869905202382e-08,
+"result": "match",
 "route_b": 0.001
 },
 "raycrafter|from_raycrafter/hubble_corrected|Ray fans, tangential and sagittal": {
@@ -6193,8 +6193,8 @@
 "route_b": 1.0
 },
 "raycrafter|from_raycrafter/hubble_original|RMS wavefront, fields with rays stopped, against Zemax's Wavefront Map": {
-"delta": 0.006763582875060792,
-"result": "partial",
+"delta": 6.172129790593672e-08,
+"result": "match",
 "route_b": 0.001
 },
 "raycrafter|from_raycrafter/hubble_original|Ray fans, tangential and sagittal": {
@@ -7108,8 +7108,8 @@
 "route_b": 1.0
 },
 "raycrafter|from_raycrafter/newtonian_200mm_f5_spider_0deg|RMS wavefront, fields with rays stopped, against Zemax's Wavefront Map": {
-"delta": 0.007590726196775033,
-"result": "partial",
+"delta": 1.269176548857054e-07,
+"result": "match",
 "route_b": 0.001
 },
 "raycrafter|from_raycrafter/newtonian_200mm_f5_spider_0deg|Ray fans, tangential and sagittal": {
@@ -7233,8 +7233,8 @@
 "route_b": 1.0
 },
 "raycrafter|from_raycrafter/newtonian_200mm_f5_spider_45deg|RMS wavefront, fields with rays stopped, against Zemax's Wavefront Map": {
-"delta": 0.003909059935064185,
-"result": "partial",
+"delta": 1.2883900812887816e-07,
+"result": "match",
 "route_b": 0.001
 },
 "raycrafter|from_raycrafter/newtonian_200mm_f5_spider_45deg|Ray fans, tangential and sagittal": {
@@ -7358,8 +7358,8 @@
 "route_b": 1.0
 },
 "raycrafter|from_raycrafter/newtonian_200mm_f5|RMS wavefront, fields with rays stopped, against Zemax's Wavefront Map": {
-"delta": 0.003909059935064185,
-"result": "partial",
+"delta": 1.2883900812887816e-07,
+"result": "match",
 "route_b": 0.001
 },
 "raycrafter|from_raycrafter/newtonian_200mm_f5|Ray fans, tangential and sagittal": {
@@ -8318,7 +8318,7 @@
 "route_b": 1.0
 },
 "raycrafter|from_raycrafter/obstruction_decentred_after_fold|RMS wavefront, fields with rays stopped, against Zemax's Wavefront Map": {
-"delta": 0.0009281244032023489,
+"delta": 7.997488921107632e-10,
 "result": "match",
 "route_b": 0.001
 },
@@ -9263,8 +9263,8 @@
 "route_b": 1.0
 },
 "raycrafter|from_raycrafter/sct_14in_f10|RMS wavefront, fields with rays stopped, against Zemax's Wavefront Map": {
-"delta": 0.005049713163189917,
-"result": "partial",
+"delta": 0.0002595844936846836,
+"result": "match",
 "route_b": 0.001
 },
 "raycrafter|from_raycrafter/sct_14in_f10|Ray fans, tangential and sagittal": {
@@ -9363,8 +9363,8 @@
 "route_b": 1.0
 },
 "raycrafter|from_raycrafter/sct_8in_f10_flat_corrector|RMS wavefront, fields with rays stopped, against Zemax's Wavefront Map": {
-"delta": 0.01613158614741117,
-"result": "partial",
+"delta": 0.00040177438261412846,
+"result": "match",
 "route_b": 0.001
 },
 "raycrafter|from_raycrafter/sct_8in_f10_flat_corrector|Ray fans, tangential and sagittal": {
@@ -9478,8 +9478,8 @@
 "route_b": 1.0
 },
 "raycrafter|from_raycrafter/sct_8in_f10|RMS wavefront, fields with rays stopped, against Zemax's Wavefront Map": {
-"delta": 0.0031683308353147033,
-"result": "partial",
+"delta": 0.00011611145413181756,
+"result": "match",
 "route_b": 0.001
 },
 "raycrafter|from_raycrafter/sct_8in_f10|Ray fans, tangential and sagittal": {
@@ -9598,8 +9598,8 @@
 "route_b": 1.0
 },
 "raycrafter|from_raycrafter/sct_8in_flat_secondary|RMS wavefront, fields with rays stopped, against Zemax's Wavefront Map": {
-"delta": 0.00955760219671098,
-"result": "partial",
+"delta": 5.742317359280769e-06,
+"result": "match",
 "route_b": 0.001
 },
 "raycrafter|from_raycrafter/sct_8in_flat_secondary|Ray fans, tangential and sagittal": {
@@ -9718,8 +9718,8 @@
 "route_b": 1.0
 },
 "raycrafter|from_raycrafter/sct_8in_flat_slower_primary|RMS wavefront, fields with rays stopped, against Zemax's Wavefront Map": {
-"delta": 0.0030292349799546925,
-"result": "partial",
+"delta": 6.747603878420882e-08,
+"result": "match",
 "route_b": 0.001
 },
 "raycrafter|from_raycrafter/sct_8in_flat_slower_primary|Ray fans, tangential and sagittal": {

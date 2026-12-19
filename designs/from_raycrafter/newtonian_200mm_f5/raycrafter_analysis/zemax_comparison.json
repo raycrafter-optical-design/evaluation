@@ -272,6 +272,14 @@
    "rms_wavefront_waves_through": {
     "zemax": 7.750369131873099e-10,
     "raycrafter": 6.435034019647277e-10,
+    "scored_at_nodes": false,
+    "zemax_whole_map": 7.750369131873099e-10,
+    "raycrafter_converged": 6.435034019647277e-10,
+    "rms_difference_waves": 9.847886727402247e-10,
+    "nodes_common": 1022,
+    "nodes_only_zemax": 1754,
+    "nodes_only_raycrafter": 122,
+    "x_spacing": 2.4801830841048487,
     "raycrafter_reported": 6.425400137947745e-10
    },
    "strehl": {
@@ -511,7 +519,15 @@
    },
    "rms_wavefront_waves_through": {
     "zemax": 0.23901734985265563,
-    "raycrafter": 0.24095434562208864,
+    "raycrafter": 0.23901729276227923,
+    "scored_at_nodes": true,
+    "zemax_whole_map": 0.23901734985265563,
+    "raycrafter_converged": 0.24095434562208864,
+    "rms_difference_waves": 6.251599180053099e-08,
+    "nodes_common": 2768,
+    "nodes_only_zemax": 0,
+    "nodes_only_raycrafter": 0,
+    "x_spacing": 1.0000095608743171,
     "raycrafter_reported": 0.2414166670078574
    },
    "strehl": {
@@ -751,7 +767,15 @@
    },
    "rms_wavefront_waves_through": {
     "zemax": 0.5017196554993192,
-    "raycrafter": 0.5056287154343834,
+    "raycrafter": 0.501719526660311,
+    "scored_at_nodes": true,
+    "zemax_whole_map": 0.5017196554993192,
+    "raycrafter_converged": 0.5056287154343834,
+    "rms_difference_waves": 1.358536993161099e-07,
+    "nodes_common": 2835,
+    "nodes_only_zemax": 0,
+    "nodes_only_raycrafter": 0,
+    "x_spacing": 1.0000380385225365,
     "raycrafter_reported": 0.5067485934303918
    },
    "strehl": {

@@ -272,6 +272,14 @@
    "rms_wavefront_waves_through": {
     "zemax": 1.0921179465841557e-09,
     "raycrafter": 0.0,
+    "scored_at_nodes": false,
+    "zemax_whole_map": 1.0921179465841557e-09,
+    "raycrafter_converged": 0.0,
+    "rms_difference_waves": 9.529185234761346e-10,
+    "nodes_common": 568,
+    "nodes_only_zemax": 2083,
+    "nodes_only_raycrafter": 146,
+    "x_spacing": 3.7839998930366936,
     "raycrafter_reported": 0.0
    },
    "strehl": {
@@ -517,6 +525,14 @@
    "rms_wavefront_waves_through": {
     "zemax": 1.0880669202875233e-09,
     "raycrafter": 4.0330949886688926e-11,
+    "scored_at_nodes": false,
+    "zemax_whole_map": 1.0880669202875233e-09,
+    "raycrafter_converged": 4.0330949886688926e-11,
+    "rms_difference_waves": 8.815506375237567e-10,
+    "nodes_common": 526,
+    "nodes_only_zemax": 2124,
+    "nodes_only_raycrafter": 134,
+    "x_spacing": 3.9642639320225044,
     "raycrafter_reported": 4.035698161518618e-11
    },
    "strehl": {
