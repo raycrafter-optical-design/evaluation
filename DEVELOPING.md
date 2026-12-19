@@ -92,6 +92,8 @@ evaluation_tools/
     zemax_configurations.py  that run's numbers, rays and analysis windows of every configuration of an exported
                              file (a scanning mirror part way along the path, raycrafter #387)
     zemax_footprint.py       that run's Footprint Diagram text and rim rays at the surfaces a design names
+    zemax_probe.py           the opt-in probe step (`"probe"`, raycrafter #367): other exports of one design traced,
+                             the chief ray at named surfaces and the rays stopped
     zemax_spider.py          the opt-in spider step (`"spider"`, raycrafter #393): the on-axis light through over a
                              fine pupil grid, and single rays aimed either side of a vane's edge (not yet run in Zemax)
     zemax_seidel.py          S1 to S5 of each surface read finely from a run's seidel.txt (its waves table)
@@ -113,6 +115,7 @@ evaluation_tools/
     compare_optiland_wavefront.py, compare_optiland_afocal.py   Optiland's wavefront, PSF and
                              MTF, and its plane reference against Zemax's afocal image space
   from_raycrafter/         designs made in RayCrafter:
+    oap_probe_exports.py     writes parabolic_scan_engine/probes/*.zmx (raycrafter #367); temporary
     export_zmx.py            writes the .zmx (or --check)
     export_record.py         ties the .zmx to its .raycrafter; also a pre-commit hook
     black_box_export.py      a bench with a vendor's black box (last on the bench): RayCrafter exports what is

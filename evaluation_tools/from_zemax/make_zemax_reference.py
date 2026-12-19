@@ -136,6 +136,7 @@ from evaluation_tools.from_zemax.zemax_light_guide import (  # noqa: E402
 )
 from evaluation_tools.from_zemax.zemax_optimise import do_optimise, optimise_plan  # noqa: E402
 from evaluation_tools.from_zemax.zemax_pop import do_pop, pop_plan  # noqa: E402
+from evaluation_tools.from_zemax.zemax_probe import do_probe  # noqa: E402
 from evaluation_tools.from_zemax.zemax_rays import (  # noqa: E402
     beam_numbers,
     check_same_ray,
@@ -157,6 +158,7 @@ from evaluation_tools.from_zemax.zemax_settings import (  # noqa: E402
     OUTPUT_FOLDER,
     PARAXIAL_OPD_MODE_0,
     POP,
+    PROBE,
     QUICK_FOCUS,
     RAY_AIMING,
     SET_APODIZATION,
@@ -1071,6 +1073,12 @@ def do_optimise_step(run: Run, source: Path) -> None:
     )
 
 
+def do_probe_step(run: Run, source: Path) -> None:
+    """The other exports of the design that its ``probe`` settings name, traced on the axis
+    (``zemax_probe.py``); the files are beside the design's own."""
+    do_probe(run, run.settings[PROBE], source.parent, lambda path: open_design(run, path))
+
+
 def scan_fields(run: Run, relative: str, largest: float, unit: str, wavelength: int) -> None:
     """Numbers along y, from the axis to the largest field, at one wavelength."""
     scan = []
@@ -1321,6 +1329,7 @@ def do_design(
         SPIDER: lambda: do_spider_step(run, source),
         CHROMATIC: lambda: do_chromatic_step(run, source),
         OPTIMISE: lambda: do_optimise_step(run, source),
+        PROBE: lambda: do_probe_step(run, source),
         EVALUATION_PLANE: lambda: do_evaluation_plane(run, source, EVALUATION_PLANE),
         EVALUATION_PLANE_WHOLE: lambda: do_evaluation_plane_whole(
             run, source, EVALUATION_PLANE_WHOLE
@@ -1409,6 +1418,7 @@ ADDED_STEP_FUNCTIONS = {
     SPIDER: do_spider_step,
     CHROMATIC: do_chromatic_step,
     OPTIMISE: do_optimise_step,
+    PROBE: do_probe_step,
 }
 
 
@@ -1499,7 +1509,7 @@ def main() -> int:
         choices=list(ADDED_STEP_FUNCTIONS),
         help="only this analysis, added to a design already run (pop: Physical Optics "
         "Propagation; image_simulation: Zemax's images of a chessboard; spider: the spider "
-        "checked with rays; each where its "
+        "checked with rays; probe: other exports traced; each where its "
         "zemax_analyses.json asks for it); the run is not replaced",
     )
     options = parser.parse_args()

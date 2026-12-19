@@ -385,3 +385,13 @@ Write its `zemax_analyses.md` (what and why) and `zemax_analyses.json` (settings
 
 A design with its own fields and one configuration (SMOD4.5, `twinkle_collection`) needs a small
 addition to the script first: `as_authored` takes its one field on axis only.
+
+## Which intersection with a parabola (`parabolic_scan_engine`, raycrafter #367)
+
+One design has a `"probe"` block: other exports of it (`probes/`) are loaded and traced on the
+axis, to find one that Zemax traces as meant. The expected numbers and the pass rule are in the
+design's `zemax_analyses.md`. It adds `probe/` to the run that is there and has not yet been run:
+
+```
+uv run make_zemax_reference.py --only probe parabolic_scan_engine
+```

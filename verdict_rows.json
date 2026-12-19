@@ -8513,8 +8513,8 @@
 "route_b": 0.005
 },
 "raycrafter|from_raycrafter/parabolic_scan_engine|Surfaces: curvatures and conics": {
-"delta": 0.02,
-"result": "fail",
+"delta": 0.0,
+"result": "match",
 "route_b": 1e-12
 },
 "raycrafter|from_raycrafter/parabolic_scan_engine|Surfaces: thicknesses, gaps and semi-diameters": {

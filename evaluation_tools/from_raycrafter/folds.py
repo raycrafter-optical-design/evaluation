@@ -226,9 +226,12 @@ def straight_path(system: dict, project: dict) -> tuple[list[dict], list[dict], 
         elif surface["material"] == "MIRROR" and surface["radius_mm"] is not None:
             # A curved mirror: a surface met with the sign in front of it; the light goes back.
             mirrors.append({"surface": surface["surface"], "z_mm": z})
-            radius = sign * surface["radius_mm"]
+            off_axis = number > 0 and is_oap_break(between[number - 1], OAP_TO_VERTEX)
+            # The breaks of an off-axis parabola turn its axes onto the parent's, whatever the
+            # number of mirrors in front, so its written radius needs no sign for that.
+            radius = surface["radius_mm"] if off_axis else sign * surface["radius_mm"]
             row = {**surface, "radius_mm": radius, "thickness_mm": thickness, "z_mm": z}
-            if number > 0 and is_oap_break(between[number - 1], OAP_TO_VERTEX):
+            if off_axis:
                 # An off-axis parabola: its own thickness goes back to P's plane, no path; the
                 # break onto the path behind it holds the gap on. Its semi-diameter is the
                 # parent's (Zemax's DIAM); the part is its decentred clear aperture.

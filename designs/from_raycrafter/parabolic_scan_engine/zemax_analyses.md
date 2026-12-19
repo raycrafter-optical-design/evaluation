@@ -69,3 +69,24 @@ likewise; and Zemax's RMS wavefront error (its Wavefront Map, Afocal Image Space
 and the rays one by one; the wavefront per configuration is in the run's analysis windows
 (`configuration_<n>/field_0_deg/`) but no row compares it yet: that row is to be added with the
 first run.
+
+## Probe: which intersection with the first parabola (raycrafter #367)
+
+The run of 2026-12-17 stopped all 331 rays on OAP 1 in every configuration. The file puts the
+point where the light meets the mirror (P) at local y = +100 mm; Zemax's chief ray hit y = -100 mm,
+the other intersection, behind it. At exactly 90 degrees the ray runs parallel to the mirror's
+vertex plane, so both points have the same z. The probe traces the export as it is and four
+exports whose parent axis is tilted by 1e-6 or 1e-3 degrees either way (`probes/`, written by
+`evaluation_tools/from_raycrafter/oap_probe_exports.py`):
+
+```
+uv run make_zemax_reference.py --only probe parabolic_scan_engine
+```
+
+It writes `Zemax_reference_output/probe/probe.csv`: for each file and for surfaces 8 and 11 (the
+two parabolas) the chief ray's position, and the rays stopped of 331.
+
+**Pass**, for a file: chief y = +100 mm at surface 8 (within 0.01 mm) and no ray stopped. The
+control (`parabolic_scan_engine.zmx`) is expected to repeat y = -100 mm and 331 stopped. A 1e-6
+degree tilt moves rays by about 4e-6 mm, inside this design's limits; the 1e-3 degree ones only
+show whether a tilt settles the choice. If none passes, the export needs another form.

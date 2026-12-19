@@ -21,7 +21,7 @@
     "is_stop": false,
     "zemax_index": 1.0,
     "zemax_catalogue": "AMTIR.AGF",
-    "zemax_radius_mm": 100.0,
+    "zemax_radius_mm": -100.0,
     "radius_mm": -100.0,
     "x_radius_mm": null,
     "thickness_mm": 200.0,
@@ -62,7 +62,7 @@
    }
   ],
   "glasses_agree": true,
-  "curvature_worst_difference_per_mm": 0.02,
+  "curvature_worst_difference_per_mm": 0.0,
   "thickness_worst_difference_mm": 2.842170943040401e-14,
   "conic_worst_difference": 0.0,
   "semi_diameter_worst_difference_mm": 0.0

@@ -45,8 +45,11 @@ CHROMATIC = "chromatic"
 # Zemax's optimiser started from RayCrafter's design (``zemax_optimise.py``, raycrafter #420):
 # opt-in and added like POP.
 OPTIMISE = "optimise"
+# Other exports of one design, traced to see which Zemax gets right (``zemax_probe.py``,
+# raycrafter #367): opt-in and added like POP.
+PROBE = "probe"
 # Steps that ``--only`` adds to a design already run, and that do not make it pending.
-ADDED_STEPS = (POP, IMAGE_SIMULATION, SPIDER, CHROMATIC, OPTIMISE)
+ADDED_STEPS = (POP, IMAGE_SIMULATION, SPIDER, CHROMATIC, OPTIMISE, PROBE)
 # A light guide's ray set traced through the exported file, in place of the field analyses (a
 # fibre end has none that mean anything): ``zemax_light_guide.py``, raycrafter #330.
 LIGHT_GUIDE_RAYS = "light_guide_rays"
@@ -707,6 +710,14 @@ def list_plan(design_dir: Path, settings: dict[str, Any]) -> None:
                 f"{', '.join(optimise.get('criteria', ['spot']))}: {varied} and image distance "
                 f"varied, EFFL held at {optimise.get('focal_length_mm')} mm{focus}: optimise/ "
                 "(or alone, on a design already run: --only optimise). Not yet run in Zemax"
+            )
+            continue
+        if name == PROBE:
+            probe = settings[PROBE]
+            print(
+                f"    the chief ray at surfaces {probe['surfaces']} and the rays stopped, on "
+                f"each of {', '.join(probe['files'])}: probe/ (or alone, on a design already "
+                "run: --only probe). Not yet run in Zemax"
             )
             continue
         if name in (EVALUATION_PLANE, EVALUATION_PLANE_WHOLE):

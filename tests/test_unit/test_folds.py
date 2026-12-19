@@ -136,3 +136,31 @@ def test_survivors_are_placed_at_the_points_they_match_not_in_order_of_count() -
 
     assert others == [0, 2, 3, 5, 6, 7, 8]
     assert counts == {"points": 9, "zemax": 2, "raycrafter": 2, "differ": 0}
+
+
+def test_an_off_axis_parabola_behind_a_mirror_keeps_its_written_radius() -> None:
+    """Its breaks turn the axes onto the parent's, so the radius takes no sign from the mirror
+    in front (the parabolic scan engine's first parabola was read as +100 mm, not -100)."""
+    system = {
+        "surfaces": [
+            surface(0),
+            surface(1, thickness=40.0, stop=True),
+            surface(2, kind="Coordinate Break"),
+            surface(3, material="MIRROR"),
+            {**surface(4, kind="Coordinate Break"), "comment": folds.OAP_TO_VERTEX},
+            {**surface(5, -100.0, -50.0, "MIRROR"), "global_vertex_mm": [0.0, -50.0, 40.0]},
+            {
+                **surface(6, thickness=250.0, kind="Coordinate Break"),
+                "comment": folds.OAP_ONTO_PATH,
+                "global_vertex_mm": [100.0, 0.0, 40.0],
+            },
+            surface(7),
+        ]
+    }
+    for each in system["surfaces"][:5]:  # the path up to the parabola's first break
+        each.setdefault("global_vertex_mm", [0.0, 0.0, 40.0])
+    project = {"elements": [{"type": folds.MIRROR_TYPE, "front_z_mm": 40.0}]}
+
+    surfaces, _, _ = folds.straight_path(system, project)
+
+    assert [each["radius_mm"] for each in surfaces if each["material"] == "MIRROR"] == [-100.0]
