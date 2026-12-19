@@ -1,6 +1,6 @@
 {
 "optiland_version": "0.6.3",
-"raycrafter_pin": "152c96645d5ccdcef924f67a0fe50d104e5e7228",
+"raycrafter_pin": "a56cdb5616ed15d5945c0764374638fb3a205cf0",
 "rows": {
 "optiland|from_zemax/SMOD4.5|Field curvature, FieldCurvature as it comes": {
 "delta": 0.0018737419502721747,
@@ -1193,7 +1193,7 @@
 "route_b": 0.01
 },
 "raycrafter|blackbox/Cousa|Focal length and f-number": {
-"delta": 8.2865527772924e-07,
+"delta": 8.28655322138161e-07,
 "result": "match",
 "route_b": 0.0001
 },
@@ -1203,7 +1203,7 @@
 "route_b": 0.005
 },
 "raycrafter|blackbox/Cousa|MTF plot (one wavelength)": {
-"delta": 0.0017474903224869442,
+"delta": 0.001747490333131374,
 "result": "match",
 "route_b": 0.005
 },
@@ -1213,12 +1213,12 @@
 "route_b": 0.1
 },
 "raycrafter|blackbox/Cousa|RMS spot against focus, every field": {
-"delta": 0.004741200607032341,
+"delta": 0.0047412006070321555,
 "result": "match",
 "route_b": 0.1
 },
 "raycrafter|blackbox/Cousa|RMS wavefront against field": {
-"delta": 0.000632803317040867,
+"delta": 0.0006328033234797373,
 "result": "match",
 "route_b": 0.01
 },
@@ -1243,7 +1243,7 @@
 "route_b": 1e-06
 },
 "raycrafter|blackbox/Cousa|Strehl ratio, every field": {
-"delta": 0.0045786277471410175,
+"delta": 0.004578627745813857,
 "result": "match",
 "route_b": 0.02
 },
@@ -1278,7 +1278,7 @@
 "route_b": 0.005
 },
 "raycrafter|blackbox/LSM04-BB|MTF plot (one wavelength)": {
-"delta": 0.0018746692985688318,
+"delta": 0.0018746693053059982,
 "result": "match",
 "route_b": 0.005
 },
@@ -1293,7 +1293,7 @@
 "route_b": 0.1
 },
 "raycrafter|blackbox/LSM04-BB|RMS wavefront against field": {
-"delta": 5.975068259014837e-06,
+"delta": 5.975310369610298e-06,
 "result": "match",
 "route_b": 0.01
 },
@@ -1318,7 +1318,7 @@
 "route_b": 1e-06
 },
 "raycrafter|blackbox/LSM04-BB|Strehl ratio, every field": {
-"delta": 0.001954013067991034,
+"delta": 0.0019540130714896797,
 "result": "match",
 "route_b": 0.02
 },
@@ -1353,7 +1353,7 @@
 "route_b": 0.005
 },
 "raycrafter|blackbox/LSM54-850-in-system|MTF plot (one wavelength)": {
-"delta": 0.006117385993204109,
+"delta": 0.006117385993201736,
 "result": "partial",
 "route_b": 0.005
 },
@@ -1363,7 +1363,7 @@
 "route_b": 0.1
 },
 "raycrafter|blackbox/LSM54-850-in-system|RMS spot against focus, fields with no ray stopped": {
-"delta": 1.0562114160144503e-07,
+"delta": 1.0562113483257252e-07,
 "result": "match",
 "route_b": 0.1
 },
@@ -1393,7 +1393,7 @@
 "route_b": 1e-06
 },
 "raycrafter|blackbox/LSM54-850-in-system|Strehl ratio, every field": {
-"delta": 0.00045673692227415994,
+"delta": 0.0004567369222741634,
 "result": "match",
 "route_b": 0.02
 },
@@ -1493,7 +1493,7 @@
 "route_b": 0.01
 },
 "raycrafter|blackbox/SL50-2P2|Focal length and f-number": {
-"delta": 0.00011891495925731022,
+"delta": 0.00011891495923510575,
 "result": "match",
 "route_b": 0.0001
 },
@@ -1503,7 +1503,7 @@
 "route_b": 0.005
 },
 "raycrafter|blackbox/SL50-2P2|MTF plot (one wavelength)": {
-"delta": 0.0016617780047680775,
+"delta": 0.001661777986792068,
 "result": "match",
 "route_b": 0.005
 },
@@ -1518,7 +1518,7 @@
 "route_b": 0.1
 },
 "raycrafter|blackbox/SL50-2P2|RMS wavefront against field": {
-"delta": 9.002407048978867e-06,
+"delta": 9.002623590581224e-06,
 "result": "match",
 "route_b": 0.01
 },
@@ -1543,7 +1543,7 @@
 "route_b": 1e-06
 },
 "raycrafter|blackbox/SL50-2P2|Strehl ratio, every field": {
-"delta": 0.0019879067682032625,
+"delta": 0.0019879067325352384,
 "result": "match",
 "route_b": 0.02
 },
