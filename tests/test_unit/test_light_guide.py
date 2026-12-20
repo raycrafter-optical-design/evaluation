@@ -97,7 +97,11 @@ def test_the_ray_set_is_that_of_the_projects_guide(design):
 EXPECTED = {
     "light_guide_5mm_NA059_two_condensers": 0.639,
     "light_guide_3mm_NA059_two_condensers": 1.000,
-    "light_guide_5mm_NA059_curved_side_first": 0.147,
+    # Built anew, autofocus on the spot puts the image plane 0.43 mm nearer than in the committed
+    # design (which Zemax ran, and still gives 0.147 against Zemax's 0.147): raycrafter #474
+    # measures this cut spot on a plain grid, 6 % larger than the fitted pattern did, and its
+    # smallest RMS moves.
+    "light_guide_5mm_NA059_curved_side_first": 0.135,
     "light_guide_5mm_NA059_three_lenses_250mm": 0.407,
 }
 

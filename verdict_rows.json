@@ -1,6 +1,6 @@
 {
 "optiland_version": "0.6.3",
-"raycrafter_pin": "7fd3ec92d42f9f11342373e74882825a143d5856",
+"raycrafter_pin": "0102b2564f524cc13d14d1a9ab315088c83d89bf",
 "rows": {
 "optiland|from_zemax/SMOD4.5|Field curvature, FieldCurvature as it comes": {
 "delta": 0.0018737419502721747,
@@ -10678,7 +10678,7 @@
 "route_b": 0.0001
 },
 "raycrafter|from_zemax/US08964096-2|RMS spot against field": {
-"delta": 1.2814786391520783,
+"delta": 0.4422220237315422,
 "result": "partial",
 "route_b": 0.1
 },
