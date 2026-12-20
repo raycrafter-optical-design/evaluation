@@ -1,0 +1,293 @@
+{
+ "design": "cylinder_crossed_pair",
+ "checks": [
+  {
+   "name": "cylinder_crossed_pair.zmx: worst ray at the image of 662 (mm)",
+   "zemax": 9.624745445080407e-12,
+   "raycrafter": 0.0,
+   "difference": 9.624745445080407e-12,
+   "tolerance": 1e-05,
+   "relative": false,
+   "pass": true
+  },
+  {
+   "name": "cylinder_crossed_pair.zmx: RMS wavefront of field 1 (waves)",
+   "zemax": 32.83970312179814,
+   "raycrafter": 32.83970322245357,
+   "difference": -1.0065543420978429e-07,
+   "tolerance": 0.001,
+   "relative": true,
+   "pass": true
+  },
+  {
+   "name": "cylinder_crossed_pair.zmx: RMS wavefront of field 2 (waves)",
+   "zemax": 32.8626357462473,
+   "raycrafter": 32.862769367180256,
+   "difference": -0.0001336209329565463,
+   "tolerance": 0.001,
+   "relative": true,
+   "pass": true
+  },
+  {
+   "name": "cylinder_crossed_pair.zmx: best focus by the wavefront, moved (mm; Zemax's by least RMS wavefront through focus)",
+   "zemax": 8.805748953205145,
+   "raycrafter": 8.805930380457951,
+   "difference": -0.0001814272528068983,
+   "tolerance": 0.005,
+   "relative": false,
+   "pass": true
+  },
+  {
+   "name": "perturbed/lens1_decentre_y.zmx: worst ray at the image of 662 (mm)",
+   "zemax": 1.3766765505351941e-11,
+   "raycrafter": 0.0,
+   "difference": 1.3766765505351941e-11,
+   "tolerance": 1e-05,
+   "relative": false,
+   "pass": true
+  },
+  {
+   "name": "perturbed/lens1_decentre_y.zmx: RMS wavefront of field 1 (waves)",
+   "zemax": 32.840260059954,
+   "raycrafter": 32.840194400015605,
+   "difference": 6.565993839302564e-05,
+   "tolerance": 0.001,
+   "relative": true,
+   "pass": true
+  },
+  {
+   "name": "perturbed/lens1_decentre_y.zmx: RMS wavefront of field 2 (waves)",
+   "zemax": 32.84682707394792,
+   "raycrafter": 32.846812827857214,
+   "difference": 1.4246090707104031e-05,
+   "tolerance": 0.001,
+   "relative": true,
+   "pass": true
+  },
+  {
+   "name": "perturbed/lens1_decentre_y.zmx: best focus by the wavefront, moved (mm; Zemax's by least RMS wavefront through focus)",
+   "zemax": 8.803571533781037,
+   "raycrafter": 8.803697050917108,
+   "difference": -0.00012551713607145132,
+   "tolerance": 0.005,
+   "relative": false,
+   "pass": true
+  },
+  {
+   "name": "perturbed/lens2_decentre_x.zmx: worst ray at the image of 662 (mm)",
+   "zemax": 1.1580958414469933e-11,
+   "raycrafter": 0.0,
+   "difference": 1.1580958414469933e-11,
+   "tolerance": 1e-05,
+   "relative": false,
+   "pass": true
+  },
+  {
+   "name": "perturbed/lens2_decentre_x.zmx: RMS wavefront of field 1 (waves)",
+   "zemax": 32.83739834719962,
+   "raycrafter": 32.83738931159176,
+   "difference": 9.035607860141681e-06,
+   "tolerance": 0.001,
+   "relative": true,
+   "pass": true
+  },
+  {
+   "name": "perturbed/lens2_decentre_x.zmx: RMS wavefront of field 2 (waves)",
+   "zemax": 32.86033533924083,
+   "raycrafter": 32.86045983034688,
+   "difference": -0.0001244911060567233,
+   "tolerance": 0.001,
+   "relative": true,
+   "pass": true
+  },
+  {
+   "name": "perturbed/lens2_decentre_x.zmx: best focus by the wavefront, moved (mm; Zemax's by least RMS wavefront through focus)",
+   "zemax": 8.804705250187194,
+   "raycrafter": 8.804880967575983,
+   "difference": -0.00017571738878885412,
+   "tolerance": 0.005,
+   "relative": false,
+   "pass": true
+  },
+  {
+   "name": "perturbed/lens1_tilt_x.zmx: worst ray at the image of 662 (mm)",
+   "zemax": 8.22408807721331e-12,
+   "raycrafter": 0.0,
+   "difference": 8.22408807721331e-12,
+   "tolerance": 1e-05,
+   "relative": false,
+   "pass": true
+  },
+  {
+   "name": "perturbed/lens1_tilt_x.zmx: RMS wavefront of field 1 (waves)",
+   "zemax": 32.8535638092293,
+   "raycrafter": 32.85356371732426,
+   "difference": 9.190503647005244e-08,
+   "tolerance": 0.001,
+   "relative": true,
+   "pass": true
+  },
+  {
+   "name": "perturbed/lens1_tilt_x.zmx: RMS wavefront of field 2 (waves)",
+   "zemax": 32.907792656116975,
+   "raycrafter": 32.907980024667175,
+   "difference": -0.00018736855020051735,
+   "tolerance": 0.001,
+   "relative": true,
+   "pass": true
+  },
+  {
+   "name": "perturbed/lens1_tilt_x.zmx: best focus by the wavefront, moved (mm; Zemax's by least RMS wavefront through focus)",
+   "zemax": 8.796416017285553,
+   "raycrafter": 8.796586503229975,
+   "difference": -0.00017048594442137244,
+   "tolerance": 0.005,
+   "relative": false,
+   "pass": true
+  },
+  {
+   "name": "perturbed/lens2_tilt_y.zmx: worst ray at the image of 662 (mm)",
+   "zemax": 1.333422261495798e-11,
+   "raycrafter": 0.0,
+   "difference": 1.333422261495798e-11,
+   "tolerance": 1e-05,
+   "relative": false,
+   "pass": true
+  },
+  {
+   "name": "perturbed/lens2_tilt_y.zmx: RMS wavefront of field 1 (waves)",
+   "zemax": 32.810231126599355,
+   "raycrafter": 32.81025515648191,
+   "difference": -2.402988255312266e-05,
+   "tolerance": 0.001,
+   "relative": true,
+   "pass": true
+  },
+  {
+   "name": "perturbed/lens2_tilt_y.zmx: RMS wavefront of field 2 (waves)",
+   "zemax": 32.83316153662873,
+   "raycrafter": 32.83331905646918,
+   "difference": -0.00015751984044953815,
+   "tolerance": 0.001,
+   "relative": true,
+   "pass": true
+  },
+  {
+   "name": "perturbed/lens2_tilt_y.zmx: best focus by the wavefront, moved (mm; Zemax's by least RMS wavefront through focus)",
+   "zemax": 8.796620135574894,
+   "raycrafter": 8.796807464061828,
+   "difference": -0.00018732848693403525,
+   "tolerance": 0.005,
+   "relative": false,
+   "pass": true
+  },
+  {
+   "name": "perturbed/lens1_turn.zmx: worst ray at the image of 662 (mm)",
+   "zemax": 1.2786660619212853e-11,
+   "raycrafter": 0.0,
+   "difference": 1.2786660619212853e-11,
+   "tolerance": 1e-05,
+   "relative": false,
+   "pass": true
+  },
+  {
+   "name": "perturbed/lens1_turn.zmx: RMS wavefront of field 1 (waves)",
+   "zemax": 33.501563111200234,
+   "raycrafter": 33.50055841013212,
+   "difference": 0.0010047010681120128,
+   "tolerance": 0.001,
+   "relative": true,
+   "pass": true
+  },
+  {
+   "name": "perturbed/lens1_turn.zmx: RMS wavefront of field 2 (waves)",
+   "zemax": 33.52510947409662,
+   "raycrafter": 33.52423738505543,
+   "difference": 0.0008720890411879623,
+   "tolerance": 0.001,
+   "relative": true,
+   "pass": true
+  },
+  {
+   "name": "perturbed/lens1_turn.zmx: best focus by the wavefront, moved (mm; Zemax's by least RMS wavefront through focus)",
+   "zemax": 8.584206098847789,
+   "raycrafter": 8.583866780244122,
+   "difference": 0.0003393186036664275,
+   "tolerance": 0.005,
+   "relative": false,
+   "pass": true
+  },
+  {
+   "name": "perturbed/lens2_turn.zmx: worst ray at the image of 662 (mm)",
+   "zemax": 1.1258549648118787e-11,
+   "raycrafter": 0.0,
+   "difference": 1.1258549648118787e-11,
+   "tolerance": 1e-05,
+   "relative": false,
+   "pass": true
+  },
+  {
+   "name": "perturbed/lens2_turn.zmx: RMS wavefront of field 1 (waves)",
+   "zemax": 33.49683222560301,
+   "raycrafter": 33.49081460599991,
+   "difference": 0.006017619603099433,
+   "tolerance": 0.001,
+   "relative": true,
+   "pass": true
+  },
+  {
+   "name": "perturbed/lens2_turn.zmx: RMS wavefront of field 2 (waves)",
+   "zemax": 33.520355190988816,
+   "raycrafter": 33.51447668580367,
+   "difference": 0.005878505185144434,
+   "tolerance": 0.001,
+   "relative": true,
+   "pass": true
+  },
+  {
+   "name": "perturbed/lens2_turn.zmx: best focus by the wavefront, moved (mm; Zemax's by least RMS wavefront through focus)",
+   "zemax": 8.581680824228807,
+   "raycrafter": 8.578666005411748,
+   "difference": 0.003014818817058895,
+   "tolerance": 0.005,
+   "relative": false,
+   "pass": true
+  },
+  {
+   "name": "perturbed/lens2_all.zmx: worst ray at the image of 662 (mm)",
+   "zemax": 1.1236789276836134e-11,
+   "raycrafter": 0.0,
+   "difference": 1.1236789276836134e-11,
+   "tolerance": 1e-05,
+   "relative": false,
+   "pass": true
+  },
+  {
+   "name": "perturbed/lens2_all.zmx: RMS wavefront of field 1 (waves)",
+   "zemax": 33.48667900811289,
+   "raycrafter": 33.480604934949895,
+   "difference": 0.006074073162992022,
+   "tolerance": 0.001,
+   "relative": true,
+   "pass": true
+  },
+  {
+   "name": "perturbed/lens2_all.zmx: RMS wavefront of field 2 (waves)",
+   "zemax": 33.52211479205932,
+   "raycrafter": 33.516211733925374,
+   "difference": 0.005903058133945649,
+   "tolerance": 0.001,
+   "relative": true,
+   "pass": true
+  },
+  {
+   "name": "perturbed/lens2_all.zmx: best focus by the wavefront, moved (mm; Zemax's by least RMS wavefront through focus)",
+   "zemax": 8.57990730876813,
+   "raycrafter": 8.576879033981712,
+   "difference": 0.0030282747864180948,
+   "tolerance": 0.005,
+   "relative": false,
+   "pass": true
+  }
+ ]
+}

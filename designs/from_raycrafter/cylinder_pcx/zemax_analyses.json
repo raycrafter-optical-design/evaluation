@@ -39,6 +39,7 @@
   ],
   "sampling": 2048,
   "array_width_mm": 100.0,
+  "sampling_check": {"sampling": 4096, "files": ["light_sheet/image_m0.080.zmx", "light_sheet/image_p0.100.zmx"]},
   "reason": "raycrafter #439: the light sheet's profile across the line focus, by Physical Optics Propagation at planes through the waist (light_sheet_designs.py)"
  }
 }

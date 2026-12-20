@@ -42,7 +42,16 @@ export with the image plane moved along the light (its last thickness changed), 
 grid 100 mm wide at the start, so that at the line focus a pixel is about 0.27 um, with x and y
 computed apart ("Separate X/Y"), each with its own pilot beam. Run on a design already run:
 `--only light_sheet`. A first run (2026-12-20) without Separate X/Y kept the lens's 24 um pixels
-at the line focus, too coarse for a 3.4 um sheet; it was not kept. Not yet run in Zemax as now.
+at the line focus, too coarse for a 3.4 um sheet; it was not kept.
+
+Second run (2026-12-20, Separate X/Y, 2048): POP has 18 to 114 pixels across the FWHM. At the five
+planes from -0.30 to 0 mm the FWHM agrees within 1 % and the 1/e^2 width within 1 %; the waist,
+3.46 um against RayCrafter's 3.43, at the same plane. The profiles agree within 0.012 of the peak
+but at -0.08 mm (0.034) and +0.10 mm (0.033, where the half maximum falls on a shoulder: FWHM 12.13
+against 11.10 um). The differences are narrow spikes in the fine ripples away from the waist;
+RayCrafter's profile there has converged to 0.001 (twice the rays, a phase step a quarter as
+large). `sampling_check` runs POP again at 4096 on those two planes, into
+`light_sheet/sampling_4096/`: does POP move towards RayCrafter? Not yet run in Zemax.
 
 Expected (RayCrafter, field 0, across y through the middle of the beam; the waist is 0.160 mm
 before the image plane, 3.43 um FWHM, and the FWHM is within sqrt(2) of that from -0.207 to

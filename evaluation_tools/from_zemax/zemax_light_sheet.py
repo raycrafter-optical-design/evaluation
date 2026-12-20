@@ -38,9 +38,11 @@ LOG = logging.getLogger("make_zemax_reference")
 FOLDER = "light_sheet"
 
 
-def irradiance_name(relative: str) -> str:
-    """Where a file's irradiance is written, in the output folder: ``light_sheet/<stem>_...``."""
-    return f"{FOLDER}/{Path(relative).stem}_irradiance.csv.gz"
+def irradiance_name(relative: str, sampling: int | None = None) -> str:
+    """Where a file's irradiance is written, in the output folder: ``light_sheet/<stem>_...``,
+    or for the sampling check ``light_sheet/sampling_<n>/<stem>_...``."""
+    folder = FOLDER if sampling is None else f"{FOLDER}/sampling_{sampling}"
+    return f"{folder}/{Path(relative).stem}_irradiance.csv.gz"
 
 
 def do_light_sheet(
@@ -49,6 +51,12 @@ def do_light_sheet(
     """POP of field 1 on each file of ``plan`` (``run`` is ``make_zemax_reference.Run``); a file
     that fails is logged and recorded, and the others are still done."""
     LOG.info("==== %s", FOLDER)
+    check = plan.get("sampling_check")
+    if check:
+        do_sampling_check(run, plan, check, design_dir, open_file)
+    if (run.output / FOLDER / "light_sheet_run.json").exists():
+        LOG.info("%s: already run, kept", FOLDER)  # the output is only ever added to
+        return
     sampling = plan.get("sampling", DEFAULT_SAMPLING)
     record: dict[str, Any] = {
         "sampling": sampling,
@@ -70,6 +78,40 @@ def do_light_sheet(
     run.write_json(f"{FOLDER}/light_sheet_run.json", record)
 
 
+def do_sampling_check(
+    run: Any,
+    plan: dict[str, Any],
+    check: dict[str, Any],
+    design_dir: Path,
+    open_file: Callable[[Path], Any],
+) -> None:
+    """POP again on some of the files at a finer sampling (``sampling_check``: its ``sampling``
+    and ``files``), into ``light_sheet/sampling_<n>/``, unless done: does POP's profile move
+    towards RayCrafter's where they differ? (On the first run, 2048, two planes away from the
+    waist differed by 0.03 in their fine ripples, while RayCrafter's had converged to 0.001.)"""
+    sampling = check["sampling"]
+    folder = f"{FOLDER}/sampling_{sampling}"
+    if (run.output / folder / "light_sheet_run.json").exists():
+        LOG.info("%s: already run, kept", folder)
+        return
+    finer = {**plan, "sampling": sampling}
+    record: dict[str, Any] = {"sampling": sampling, "per_file": {}, "failed": []}
+    for name in check["files"]:
+        entry: dict[str, Any] = {}
+        record["per_file"][name] = entry
+        step = f"light sheet {name} at {sampling}"
+        before = len(run.failed)
+        run.attempt(
+            step,
+            lambda name=name, entry=entry: one_file(
+                run, name, finer, design_dir, open_file, entry, sampling
+            ),
+        )
+        if len(run.failed) > before:
+            record["failed"].append(step)
+    run.write_json(f"{folder}/light_sheet_run.json", record)
+
+
 def one_file(
     run: Any,
     name: str,
@@ -77,8 +119,10 @@ def one_file(
     design_dir: Path,
     open_file: Callable[[Path], Any],
     entry: dict[str, Any],
+    check_sampling: int | None = None,
 ) -> None:
-    """Open one file and write its POP irradiance; ``entry`` collects its settings."""
+    """Open one file and write its POP irradiance; ``entry`` collects its settings.
+    ``check_sampling`` writes it into the sampling check's folder."""
     open_file(design_dir / name)
     semi_diameter_mm = run.operand("EPDI") / 2.0
     entry["semi_diameter_mm"] = semi_diameter_mm
@@ -89,6 +133,6 @@ def one_file(
         semi_diameter_mm,
         entry,
         array_width_mm=plan["array_width_mm"],
-        relative=irradiance_name(name),
+        relative=irradiance_name(name, check_sampling),
         separate_xy=True,
     )

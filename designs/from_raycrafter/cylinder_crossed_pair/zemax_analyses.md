@@ -47,7 +47,10 @@ already run: `--only perturbed`.
 The first run (2026-12-20, Quick Focus only) matched every ray and RMS wavefront, but Quick Focus
 put the focus 0.35 mm further than RayCrafter on every file (+9.158 mm against +8.806 on the
 design as it is), where RayCrafter's RMS wavefront is 0.016 waves above its least: Quick Focus is
-a quick estimate, not a search. The scan through focus is not yet run in Zemax.
+a quick estimate, not a search. Second run (2026-12-20, with the scan): every check passes. Every
+ray within 2e-11 mm, every RMS wavefront within 0.02 %, and each best focus (where Zemax's RMS
+wavefront through focus is least) within 0.003 mm of RayCrafter's autofocus; Quick Focus stays
+0.35-0.38 mm further on every file.
 
 Expected (RayCrafter, the build with the same errors; the image at z = 73.4072 mm):
 

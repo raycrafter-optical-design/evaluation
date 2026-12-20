@@ -1,0 +1,313 @@
+{
+ "design": "cylinder_pcx",
+ "checks": [
+  {
+   "name": "image moved -0.30 mm: profile across the sheet, worst difference (of the peak)",
+   "zemax": 0.011824618203341797,
+   "raycrafter": 0.0,
+   "difference": 0.011824618203341797,
+   "tolerance": 0.02,
+   "relative": false,
+   "pass": true
+  },
+  {
+   "name": "image moved -0.30 mm: FWHM (um)",
+   "zemax": 17.149667136316857,
+   "raycrafter": 17.21010901110673,
+   "difference": -0.060441874789873395,
+   "tolerance": 0.01,
+   "relative": true,
+   "pass": true,
+   "band": [
+    16.751600806219894,
+    17.630162198028728
+   ]
+  },
+  {
+   "name": "image moved -0.30 mm: 1/e^2 width (um)",
+   "zemax": 25.424484827603887,
+   "raycrafter": 25.447257458527535,
+   "difference": -0.02277263092364734,
+   "tolerance": 0.01,
+   "relative": true,
+   "pass": true,
+   "band": [
+    19.426139966329757,
+    26.374261584671807
+   ]
+  },
+  {
+   "name": "image moved -0.30 mm: POP's pixels across the FWHM",
+   "zemax": 58.735718998681556,
+   "raycrafter": 6,
+   "difference": 52.735718998681556,
+   "tolerance": 0.0,
+   "relative": false,
+   "pass": true
+  },
+  {
+   "name": "image moved -0.20 mm: profile across the sheet, worst difference (of the peak)",
+   "zemax": 0.004208524878530018,
+   "raycrafter": 0.0,
+   "difference": 0.004208524878530018,
+   "tolerance": 0.02,
+   "relative": false,
+   "pass": true
+  },
+  {
+   "name": "image moved -0.20 mm: FWHM (um)",
+   "zemax": 3.499600192513168,
+   "raycrafter": 3.4825704607388737,
+   "difference": 0.017029731774294454,
+   "tolerance": 0.01,
+   "relative": true,
+   "pass": true,
+   "band": [
+    3.3536300562274395,
+    3.6134121723190757
+   ]
+  },
+  {
+   "name": "image moved -0.20 mm: 1/e^2 width (um)",
+   "zemax": 14.16979349798969,
+   "raycrafter": 14.164756140798367,
+   "difference": 0.005037357191323366,
+   "tolerance": 0.01,
+   "relative": true,
+   "pass": true,
+   "band": [
+    13.817682925024764,
+    14.515979369791479
+   ]
+  },
+  {
+   "name": "image moved -0.20 mm: POP's pixels across the FWHM",
+   "zemax": 17.828822744036522,
+   "raycrafter": 6,
+   "difference": 11.828822744036522,
+   "tolerance": 0.0,
+   "relative": false,
+   "pass": true
+  },
+  {
+   "name": "image moved -0.16 mm: profile across the sheet, worst difference (of the peak)",
+   "zemax": 0.005442724033119961,
+   "raycrafter": 0.0,
+   "difference": 0.005442724033119961,
+   "tolerance": 0.02,
+   "relative": false,
+   "pass": true
+  },
+  {
+   "name": "image moved -0.16 mm: FWHM (um)",
+   "zemax": 3.460592175781731,
+   "raycrafter": 3.4294344013621036,
+   "difference": 0.031157774419627415,
+   "tolerance": 0.01,
+   "relative": true,
+   "pass": true,
+   "band": [
+    3.3034620753202524,
+    3.5572588078489695
+   ]
+  },
+  {
+   "name": "image moved -0.16 mm: 1/e^2 width (um)",
+   "zemax": 13.591208908999077,
+   "raycrafter": 13.596000201247433,
+   "difference": -0.0047912922483561715,
+   "tolerance": 0.01,
+   "relative": true,
+   "pass": true,
+   "band": [
+    5.292213924227389,
+    14.595281550412691
+   ]
+  },
+  {
+   "name": "image moved -0.16 mm: POP's pixels across the FWHM",
+   "zemax": 21.94648080072533,
+   "raycrafter": 6,
+   "difference": 15.946480800725329,
+   "tolerance": 0.0,
+   "relative": false,
+   "pass": true
+  },
+  {
+   "name": "image moved -0.12 mm: profile across the sheet, worst difference (of the peak)",
+   "zemax": 0.007842355324566674,
+   "raycrafter": 0.0,
+   "difference": 0.007842355324566674,
+   "tolerance": 0.02,
+   "relative": false,
+   "pass": true
+  },
+  {
+   "name": "image moved -0.12 mm: FWHM (um)",
+   "zemax": 3.756288519250088,
+   "raycrafter": 3.7708182027026793,
+   "difference": -0.014529683452591424,
+   "tolerance": 0.01,
+   "relative": true,
+   "pass": true,
+   "band": [
+    3.6297980605108893,
+    3.913925455200828
+   ]
+  },
+  {
+   "name": "image moved -0.12 mm: 1/e^2 width (um)",
+   "zemax": 6.003134038865615,
+   "raycrafter": 6.050408623407041,
+   "difference": -0.047274584541425746,
+   "tolerance": 0.01,
+   "relative": true,
+   "pass": true,
+   "band": [
+    5.824816071394932,
+    6.3139387922822126
+   ]
+  },
+  {
+   "name": "image moved -0.12 mm: POP's pixels across the FWHM",
+   "zemax": 32.176052114912935,
+   "raycrafter": 6,
+   "difference": 26.176052114912935,
+   "tolerance": 0.0,
+   "relative": false,
+   "pass": true
+  },
+  {
+   "name": "image moved -0.08 mm: profile across the sheet, worst difference (of the peak)",
+   "zemax": 0.03367489851509853,
+   "raycrafter": 0.0,
+   "difference": 0.03367489851509853,
+   "tolerance": 0.02,
+   "relative": false,
+   "pass": false
+  },
+  {
+   "name": "image moved -0.08 mm: FWHM (um)",
+   "zemax": 4.765011515942546,
+   "raycrafter": 4.912405697022791,
+   "difference": -0.14739418108024527,
+   "tolerance": 0.01,
+   "relative": true,
+   "pass": true,
+   "band": [
+    4.742505400975277,
+    5.084657857077923
+   ]
+  },
+  {
+   "name": "image moved -0.08 mm: 1/e^2 width (um)",
+   "zemax": 7.421030707204767,
+   "raycrafter": 7.486262306155611,
+   "difference": -0.0652315989508443,
+   "tolerance": 0.01,
+   "relative": true,
+   "pass": true,
+   "band": [
+    7.211930315356756,
+    7.764623981151179
+   ]
+  },
+  {
+   "name": "image moved -0.08 mm: POP's pixels across the FWHM",
+   "zemax": 62.880316729740656,
+   "raycrafter": 6,
+   "difference": 56.880316729740656,
+   "tolerance": 0.0,
+   "relative": false,
+   "pass": true
+  },
+  {
+   "name": "image moved +0.00 mm: profile across the sheet, worst difference (of the peak)",
+   "zemax": 0.01337969626087332,
+   "raycrafter": 0.0,
+   "difference": 0.01337969626087332,
+   "tolerance": 0.02,
+   "relative": false,
+   "pass": true
+  },
+  {
+   "name": "image moved +0.00 mm: FWHM (um)",
+   "zemax": 5.4998592836098,
+   "raycrafter": 5.6363057226717785,
+   "difference": -0.13644643906197818,
+   "tolerance": 0.01,
+   "relative": true,
+   "pass": true,
+   "band": [
+    5.380316768990116,
+    5.896327522746471
+   ]
+  },
+  {
+   "name": "image moved +0.00 mm: 1/e^2 width (um)",
+   "zemax": 19.29533582344818,
+   "raycrafter": 19.12050700795089,
+   "difference": 0.17482881549728901,
+   "tolerance": 0.01,
+   "relative": true,
+   "pass": true,
+   "band": [
+    10.725259471486925,
+    25.259060999610888
+   ]
+  },
+  {
+   "name": "image moved +0.00 mm: POP's pixels across the FWHM",
+   "zemax": 19.18925012956986,
+   "raycrafter": 6,
+   "difference": 13.18925012956986,
+   "tolerance": 0.0,
+   "relative": false,
+   "pass": true
+  },
+  {
+   "name": "image moved +0.10 mm: profile across the sheet, worst difference (of the peak)",
+   "zemax": 0.032687233272747696,
+   "raycrafter": 0.0,
+   "difference": 0.032687233272747696,
+   "tolerance": 0.02,
+   "relative": false,
+   "pass": false
+  },
+  {
+   "name": "image moved +0.10 mm: FWHM (um)",
+   "zemax": 12.12579132894367,
+   "raycrafter": 11.100936845229027,
+   "difference": 1.024854483714643,
+   "tolerance": 0.01,
+   "relative": true,
+   "pass": false,
+   "band": [
+    10.454319735723722,
+    11.694074625025157
+   ]
+  },
+  {
+   "name": "image moved +0.10 mm: 1/e^2 width (um)",
+   "zemax": 83.28892951257791,
+   "raycrafter": 75.82437893582158,
+   "difference": 7.464550576756324,
+   "tolerance": 0.01,
+   "relative": true,
+   "pass": true,
+   "band": [
+    42.747269763177925,
+    88.85024619485624
+   ]
+  },
+  {
+   "name": "image moved +0.10 mm: POP's pixels across the FWHM",
+   "zemax": 113.6310304504236,
+   "raycrafter": 6,
+   "difference": 107.6310304504236,
+   "tolerance": 0.0,
+   "relative": false,
+   "pass": true
+  }
+ ]
+}

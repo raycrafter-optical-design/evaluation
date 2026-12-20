@@ -1,0 +1,9 @@
+file,criterion,surface,thickness_before_mm,thickness_after_mm
+cylinder_crossed_pair.zmx,RMSWavefront,5,33.4072,42.565598226886
+perturbed/lens1_decentre_y.zmx,RMSWavefront,9,33.4072,42.56348959550368
+perturbed/lens2_decentre_x.zmx,RMSWavefront,9,35.9072,45.06441142857047
+perturbed/lens1_tilt_x.zmx,RMSWavefront,9,33.4072,42.55730307219082
+perturbed/lens2_tilt_y.zmx,RMSWavefront,9,35.9072,45.05515491960248
+perturbed/lens1_turn.zmx,RMSWavefront,9,33.4072,42.37464369840566
+perturbed/lens2_turn.zmx,RMSWavefront,9,35.9072,44.871003772006226
+perturbed/lens2_all.zmx,RMSWavefront,9,35.9072,44.868506137879415
