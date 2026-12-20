@@ -1,0 +1,239 @@
+{
+ "design": "cylinder_catalogue_expander_y",
+ "checks": [
+  {
+   "name": "EFL x paraxial wavelength 1",
+   "zemax": 100.0697996212751,
+   "raycrafter": 100.06979962127501,
+   "difference": 8.526512829121202e-14,
+   "tolerance": 0.002,
+   "relative": false,
+   "pass": true
+  },
+  {
+   "name": "BFL x paraxial wavelength 1",
+   "zemax": 97.1636157482503,
+   "raycrafter": 97.16361574825021,
+   "difference": 8.526512829121202e-14,
+   "tolerance": 0.002,
+   "relative": false,
+   "pass": true
+  },
+  {
+   "name": "EFL x real wavelength 1",
+   "zemax": 100.06979951710815,
+   "raycrafter": 100.06979962127501,
+   "difference": -1.0416685825020977e-07,
+   "tolerance": 0.002,
+   "relative": false,
+   "pass": true
+  },
+  {
+   "name": "BFL x real wavelength 1",
+   "zemax": 97.16361577381797,
+   "raycrafter": 97.16361574825021,
+   "difference": 2.5567757688804704e-08,
+   "tolerance": 0.002,
+   "relative": false,
+   "pass": true
+  },
+  {
+   "name": "EFL y paraxial wavelength 1",
+   "zemax": 50.03184107977213,
+   "raycrafter": 50.031841079772036,
+   "difference": 9.237055564881302e-14,
+   "tolerance": 0.002,
+   "relative": false,
+   "pass": true
+  },
+  {
+   "name": "BFL y paraxial wavelength 1",
+   "zemax": 97.1636154251051,
+   "raycrafter": 97.16361542510495,
+   "difference": 1.5631940186722204e-13,
+   "tolerance": 0.002,
+   "relative": false,
+   "pass": true
+  },
+  {
+   "name": "EFL y real wavelength 1",
+   "zemax": 50.03183947963615,
+   "raycrafter": 50.031841079772036,
+   "difference": -1.600135888679688e-06,
+   "tolerance": 0.002,
+   "relative": false,
+   "pass": true
+  },
+  {
+   "name": "BFL y real wavelength 1",
+   "zemax": 97.16361364541856,
+   "raycrafter": 97.16361542510495,
+   "difference": -1.7796863858166034e-06,
+   "tolerance": 0.002,
+   "relative": false,
+   "pass": true
+  },
+  {
+   "name": "EFL x paraxial wavelength 2",
+   "zemax": 100.02488876592697,
+   "raycrafter": 100.02488876592705,
+   "difference": -7.105427357601002e-14,
+   "tolerance": 0.002,
+   "relative": false,
+   "pass": true
+  },
+  {
+   "name": "BFL x paraxial wavelength 2",
+   "zemax": 97.1270295780894,
+   "raycrafter": 97.12702957808946,
+   "difference": -5.684341886080802e-14,
+   "tolerance": 0.002,
+   "relative": false,
+   "pass": true
+  },
+  {
+   "name": "EFL x real wavelength 2",
+   "zemax": 100.02488867063852,
+   "raycrafter": 100.02488876592705,
+   "difference": -9.528852729090431e-08,
+   "tolerance": 0.002,
+   "relative": false,
+   "pass": true
+  },
+  {
+   "name": "BFL x real wavelength 2",
+   "zemax": 97.1270296144675,
+   "raycrafter": 97.12702957808946,
+   "difference": 3.637804013578716e-08,
+   "tolerance": 0.002,
+   "relative": false,
+   "pass": true
+  },
+  {
+   "name": "EFL y paraxial wavelength 2",
+   "zemax": 49.967864765988104,
+   "raycrafter": 49.967864765988146,
+   "difference": -4.263256414560601e-14,
+   "tolerance": 0.002,
+   "relative": false,
+   "pass": true
+  },
+  {
+   "name": "BFL y paraxial wavelength 2",
+   "zemax": 97.70038169060204,
+   "raycrafter": 97.70038169060214,
+   "difference": -9.947598300641403e-14,
+   "tolerance": 0.002,
+   "relative": false,
+   "pass": true
+  },
+  {
+   "name": "EFL y real wavelength 2",
+   "zemax": 49.9678631548122,
+   "raycrafter": 49.967864765988146,
+   "difference": -1.6111759464365605e-06,
+   "tolerance": 0.002,
+   "relative": false,
+   "pass": true
+  },
+  {
+   "name": "BFL y real wavelength 2",
+   "zemax": 97.7003799058568,
+   "raycrafter": 97.70038169060214,
+   "difference": -1.7847453364083776e-06,
+   "tolerance": 0.002,
+   "relative": false,
+   "pass": true
+  },
+  {
+   "name": "EFL x paraxial wavelength 3",
+   "zemax": 100.15632575909635,
+   "raycrafter": 100.15632575909638,
+   "difference": -2.842170943040401e-14,
+   "tolerance": 0.002,
+   "relative": false,
+   "pass": true
+  },
+  {
+   "name": "BFL x paraxial wavelength 3",
+   "zemax": 97.24619855368928,
+   "raycrafter": 97.24619855368928,
+   "difference": 0.0,
+   "tolerance": 0.002,
+   "relative": false,
+   "pass": true
+  },
+  {
+   "name": "EFL x real wavelength 3",
+   "zemax": 100.15632565158127,
+   "raycrafter": 100.15632575909638,
+   "difference": -1.0751510615136795e-07,
+   "tolerance": 0.002,
+   "relative": false,
+   "pass": true
+  },
+  {
+   "name": "BFL x real wavelength 3",
+   "zemax": 97.24619857519292,
+   "raycrafter": 97.24619855368928,
+   "difference": 2.150363798136823e-08,
+   "tolerance": 0.002,
+   "relative": false,
+   "pass": true
+  },
+  {
+   "name": "EFL y paraxial wavelength 3",
+   "zemax": 50.12134753512806,
+   "raycrafter": 50.12134753512807,
+   "difference": -1.4210854715202004e-14,
+   "tolerance": 0.002,
+   "relative": false,
+   "pass": true
+  },
+  {
+   "name": "BFL y paraxial wavelength 3",
+   "zemax": 97.06355348233983,
+   "raycrafter": 97.06355348233984,
+   "difference": -1.4210854715202004e-14,
+   "tolerance": 0.002,
+   "relative": false,
+   "pass": true
+  },
+  {
+   "name": "EFL y real wavelength 3",
+   "zemax": 50.12134593826559,
+   "raycrafter": 50.12134753512807,
+   "difference": -1.5968624822448874e-06,
+   "tolerance": 0.002,
+   "relative": false,
+   "pass": true
+  },
+  {
+   "name": "BFL y real wavelength 3",
+   "zemax": 97.06355170430459,
+   "raycrafter": 97.06355348233984,
+   "difference": -1.7780352550289535e-06,
+   "tolerance": 0.002,
+   "relative": false,
+   "pass": true
+  },
+  {
+   "name": "EFLX",
+   "zemax": 100.06979962127508,
+   "raycrafter": 100.06979962127501,
+   "difference": 7.105427357601002e-14,
+   "tolerance": 0.002,
+   "relative": false,
+   "pass": true
+  },
+  {
+   "name": "EFLY",
+   "zemax": 50.03184107977213,
+   "raycrafter": 50.031841079772036,
+   "difference": 9.237055564881302e-14,
+   "tolerance": 0.002,
+   "relative": false,
+   "pass": true
+  }
+ ]
+}

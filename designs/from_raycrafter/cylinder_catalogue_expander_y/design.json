@@ -14,7 +14,7 @@
   0.6562725,
   0.4861327
  ],
- "lede": "Catalogue cylindrical lenses in an anamorphic beam expander. Not yet run in Zemax; the expected numbers and passes are in zemax_analyses.md.",
+ "lede": "Catalogue cylindrical lenses in an anamorphic beam expander. Each section's effective and back focal lengths match Zemax at d, F and C to 2e-6 mm (zemax_step_checks.json), and the standard set matches. The MTF is \"Zemax unsure\": Zemax's FFT and Huygens MTFs differ by 0.03, and RayCrafter's lies within 0.009 of the range between them.",
  "findings": [],
  "export_leaves_out": [
   "- which wavelength each field has (they come back as the angles at the main wavelength, plus an on-axis field for each other wavelength)"

@@ -4322,6 +4322,196 @@
 "result": "match",
 "route_b": 0.0
 },
+"raycrafter|from_raycrafter/cylinder_catalogue_expander_x|Chief ray at the image, every field": {
+"delta": 2.220446049250313e-16,
+"result": "match",
+"route_b": 1e-06
+},
+"raycrafter|from_raycrafter/cylinder_catalogue_expander_x|Focal length and f-number": {
+"delta": 8.881784197001252e-14,
+"result": "match",
+"route_b": 0.0001
+},
+"raycrafter|from_raycrafter/cylinder_catalogue_expander_x|MTF (all wavelengths), cutoff frequency, every field": {
+"delta": 0.5254256220713627,
+"result": "match",
+"route_b": 2.0
+},
+"raycrafter|from_raycrafter/cylinder_catalogue_expander_x|MTF (all wavelengths), every field": {
+"delta": 0.01184287808982687,
+"result": "unsure",
+"route_b": 0.005
+},
+"raycrafter|from_raycrafter/cylinder_catalogue_expander_x|MTF (one wavelength), cutoff frequency, every field": {
+"delta": 0.5254256220713627,
+"result": "match",
+"route_b": 2.0
+},
+"raycrafter|from_raycrafter/cylinder_catalogue_expander_x|MTF (one wavelength), every field": {
+"delta": 0.01184287808982687,
+"result": "unsure",
+"route_b": 0.005
+},
+"raycrafter|from_raycrafter/cylinder_catalogue_expander_x|RMS spot against field": {
+"delta": 0.0,
+"result": "match",
+"route_b": 0.1
+},
+"raycrafter|from_raycrafter/cylinder_catalogue_expander_x|RMS spot against focus, every field": {
+"delta": 0.00012435074266430368,
+"result": "match",
+"route_b": 0.1
+},
+"raycrafter|from_raycrafter/cylinder_catalogue_expander_x|RMS spot radius, every field": {
+"delta": 0.0,
+"result": "match",
+"route_b": 0.1
+},
+"raycrafter|from_raycrafter/cylinder_catalogue_expander_x|RMS wavefront against field": {
+"delta": 3.5940091566877275e-05,
+"result": "match",
+"route_b": 0.001
+},
+"raycrafter|from_raycrafter/cylinder_catalogue_expander_x|Ray fans, tangential and sagittal": {
+"delta": 1.0860645716093131e-11,
+"result": "match",
+"route_b": 1e-06
+},
+"raycrafter|from_raycrafter/cylinder_catalogue_expander_x|Rays at the image, ray by ray: position": {
+"delta": 7.90789656057941e-12,
+"result": "match",
+"route_b": 1e-06
+},
+"raycrafter|from_raycrafter/cylinder_catalogue_expander_x|Rays at the image, ray by ray: slope": {
+"delta": 5.781486660985658e-14,
+"result": "match",
+"route_b": 1e-08
+},
+"raycrafter|from_raycrafter/cylinder_catalogue_expander_x|Refractive index of each glass": {
+"delta": 2.220446049250313e-16,
+"result": "match",
+"route_b": 1e-06
+},
+"raycrafter|from_raycrafter/cylinder_catalogue_expander_x|Share of the pupil's rays that get through the apertures": {
+"delta": 0.0,
+"result": "match",
+"route_b": 0.5
+},
+"raycrafter|from_raycrafter/cylinder_catalogue_expander_x|Strehl ratio, every field": {
+"delta": 0.0001857227579889001,
+"result": "match",
+"route_b": 0.005
+},
+"raycrafter|from_raycrafter/cylinder_catalogue_expander_x|Surfaces: curvatures and conics": {
+"delta": 0.0,
+"result": "match",
+"route_b": 1e-12
+},
+"raycrafter|from_raycrafter/cylinder_catalogue_expander_x|Surfaces: thicknesses, gaps and semi-diameters": {
+"delta": 0.0,
+"result": "match",
+"route_b": 1e-09
+},
+"raycrafter|from_raycrafter/cylinder_catalogue_expander_x|Zemax reads the aperture, fields, wavelength and afocal setting that were meant": {
+"delta": 0.0,
+"result": "match",
+"route_b": 0.0
+},
+"raycrafter|from_raycrafter/cylinder_catalogue_expander_y|Chief ray at the image, every field": {
+"delta": 9.547918011776346e-15,
+"result": "match",
+"route_b": 1e-06
+},
+"raycrafter|from_raycrafter/cylinder_catalogue_expander_y|Focal length and f-number": {
+"delta": 1.3322676295501878e-13,
+"result": "match",
+"route_b": 0.0001
+},
+"raycrafter|from_raycrafter/cylinder_catalogue_expander_y|MTF (all wavelengths), cutoff frequency, every field": {
+"delta": 1.1412128770372565,
+"result": "match",
+"route_b": 2.0
+},
+"raycrafter|from_raycrafter/cylinder_catalogue_expander_y|MTF (all wavelengths), every field": {
+"delta": 0.017127803358365168,
+"result": "unsure",
+"route_b": 0.005
+},
+"raycrafter|from_raycrafter/cylinder_catalogue_expander_y|MTF (one wavelength), cutoff frequency, every field": {
+"delta": 1.1412128770372565,
+"result": "match",
+"route_b": 2.0
+},
+"raycrafter|from_raycrafter/cylinder_catalogue_expander_y|MTF (one wavelength), every field": {
+"delta": 0.017127803358365168,
+"result": "unsure",
+"route_b": 0.005
+},
+"raycrafter|from_raycrafter/cylinder_catalogue_expander_y|RMS spot against field": {
+"delta": 0.0,
+"result": "match",
+"route_b": 0.1
+},
+"raycrafter|from_raycrafter/cylinder_catalogue_expander_y|RMS spot against focus, every field": {
+"delta": 0.00012484869231980597,
+"result": "match",
+"route_b": 0.1
+},
+"raycrafter|from_raycrafter/cylinder_catalogue_expander_y|RMS spot radius, every field": {
+"delta": 0.0,
+"result": "match",
+"route_b": 0.1
+},
+"raycrafter|from_raycrafter/cylinder_catalogue_expander_y|RMS wavefront against field": {
+"delta": 0.00039135614228491544,
+"result": "match",
+"route_b": 0.001
+},
+"raycrafter|from_raycrafter/cylinder_catalogue_expander_y|Ray fans, tangential and sagittal": {
+"delta": 7.854383810013132e-12,
+"result": "match",
+"route_b": 1e-06
+},
+"raycrafter|from_raycrafter/cylinder_catalogue_expander_y|Rays at the image, ray by ray: position": {
+"delta": 7.863931728027238e-12,
+"result": "match",
+"route_b": 1e-06
+},
+"raycrafter|from_raycrafter/cylinder_catalogue_expander_y|Rays at the image, ray by ray: slope": {
+"delta": 9.536815858837874e-14,
+"result": "match",
+"route_b": 1e-08
+},
+"raycrafter|from_raycrafter/cylinder_catalogue_expander_y|Refractive index of each glass": {
+"delta": 2.220446049250313e-16,
+"result": "match",
+"route_b": 1e-06
+},
+"raycrafter|from_raycrafter/cylinder_catalogue_expander_y|Share of the pupil's rays that get through the apertures": {
+"delta": 0.0,
+"result": "match",
+"route_b": 0.5
+},
+"raycrafter|from_raycrafter/cylinder_catalogue_expander_y|Strehl ratio, every field": {
+"delta": 0.0006287287561165672,
+"result": "match",
+"route_b": 0.005
+},
+"raycrafter|from_raycrafter/cylinder_catalogue_expander_y|Surfaces: curvatures and conics": {
+"delta": 0.0,
+"result": "match",
+"route_b": 1e-12
+},
+"raycrafter|from_raycrafter/cylinder_catalogue_expander_y|Surfaces: thicknesses, gaps and semi-diameters": {
+"delta": 0.0,
+"result": "match",
+"route_b": 1e-09
+},
+"raycrafter|from_raycrafter/cylinder_catalogue_expander_y|Zemax reads the aperture, fields, wavelength and afocal setting that were meant": {
+"delta": 0.0,
+"result": "match",
+"route_b": 0.0
+},
 "raycrafter|from_raycrafter/cylinder_crossed_pair|Chief ray at the image, every field": {
 "delta": 2.864375403532904e-13,
 "result": "match",
@@ -9212,6 +9402,341 @@
 "result": "match",
 "route_b": 0.0
 },
+"raycrafter|from_raycrafter/sct_14in_f10|Chief ray at the image, every field": {
+"delta": 1.9539925233402755e-14,
+"result": "match",
+"route_b": 1e-06
+},
+"raycrafter|from_raycrafter/sct_14in_f10|Distortion, f-tan": {
+"delta": 1.0081335594070654e-10,
+"result": "match",
+"route_b": 0.005
+},
+"raycrafter|from_raycrafter/sct_14in_f10|Distortion, f-theta": {
+"delta": 1.071392501897795e-10,
+"result": "match",
+"route_b": 0.005
+},
+"raycrafter|from_raycrafter/sct_14in_f10|Field curvature": {
+"delta": 0.002798656177837755,
+"result": "match",
+"route_b": 0.01
+},
+"raycrafter|from_raycrafter/sct_14in_f10|Field curvature, change from the axis": {
+"delta": 0.0027986561870531057,
+"result": "match",
+"route_b": 0.01
+},
+"raycrafter|from_raycrafter/sct_14in_f10|Focal length and f-number": {
+"delta": 1.0000001049448315e-05,
+"result": "match",
+"route_b": 0.0001
+},
+"raycrafter|from_raycrafter/sct_14in_f10|Fold mirrors (2): distance along the light": {
+"delta": 0.0,
+"result": "match",
+"route_b": 1e-09
+},
+"raycrafter|from_raycrafter/sct_14in_f10|Grid distortion, largest": {
+"delta": 2.2265376763530575e-05,
+"result": "match",
+"route_b": 0.005
+},
+"raycrafter|from_raycrafter/sct_14in_f10|MTF (all wavelengths), cutoff frequency, every field": {
+"delta": 0.5119940787447597,
+"result": "match",
+"route_b": 2.0
+},
+"raycrafter|from_raycrafter/sct_14in_f10|MTF (all wavelengths), every field": {
+"delta": 0.004671063292223332,
+"result": "match",
+"route_b": 0.005
+},
+"raycrafter|from_raycrafter/sct_14in_f10|MTF (one wavelength), cutoff frequency, every field": {
+"delta": 0.5119940787447597,
+"result": "match",
+"route_b": 2.0
+},
+"raycrafter|from_raycrafter/sct_14in_f10|MTF (one wavelength), every field": {
+"delta": 0.004671063292223332,
+"result": "match",
+"route_b": 0.005
+},
+"raycrafter|from_raycrafter/sct_14in_f10|RMS spot radius, fields with rays stopped, against Zemax's own rays": {
+"delta": 3.242710148176897e-05,
+"result": "match",
+"route_b": 1.0
+},
+"raycrafter|from_raycrafter/sct_14in_f10|RMS wavefront, fields with rays stopped, against Zemax's Wavefront Map": {
+"delta": 0.0002596251013757822,
+"result": "match",
+"route_b": 0.001
+},
+"raycrafter|from_raycrafter/sct_14in_f10|Ray fans, tangential and sagittal": {
+"delta": 3.3376370084381435e-08,
+"result": "match",
+"route_b": 1e-06
+},
+"raycrafter|from_raycrafter/sct_14in_f10|Rays at the image, ray by ray: position": {
+"delta": 3.3376389652062244e-08,
+"result": "match",
+"route_b": 1e-06
+},
+"raycrafter|from_raycrafter/sct_14in_f10|Rays at the image, ray by ray: slope": {
+"delta": 5.0138322660320256e-09,
+"result": "match",
+"route_b": 1e-08
+},
+"raycrafter|from_raycrafter/sct_14in_f10|Rays stopped by apertures and mirrors": {
+"delta": 0.0,
+"result": "match",
+"route_b": 0.0
+},
+"raycrafter|from_raycrafter/sct_14in_f10|Refractive index of each glass": {
+"delta": 2.220446049250313e-16,
+"result": "match",
+"route_b": 1e-06
+},
+"raycrafter|from_raycrafter/sct_14in_f10|Share of the pupil's rays that get through the apertures": {
+"delta": 0.0,
+"result": "match",
+"route_b": 0.5
+},
+"raycrafter|from_raycrafter/sct_14in_f10|Strehl ratio, every field": {
+"delta": 0.0009069233174038502,
+"result": "match",
+"route_b": 0.005
+},
+"raycrafter|from_raycrafter/sct_14in_f10|Surfaces: curvatures and conics": {
+"delta": 0.0,
+"result": "match",
+"route_b": 1e-12
+},
+"raycrafter|from_raycrafter/sct_14in_f10|Surfaces: thicknesses, gaps and semi-diameters": {
+"delta": 0.0,
+"result": "match",
+"route_b": 1e-09
+},
+"raycrafter|from_raycrafter/sct_14in_f10|Zemax reads the aperture, fields, wavelength and afocal setting that were meant": {
+"delta": 0.0,
+"result": "match",
+"route_b": 0.0
+},
+"raycrafter|from_raycrafter/sct_8in_f10_flat_corrector|Chief ray at the image, every field": {
+"delta": 3.552713678800501e-15,
+"result": "match",
+"route_b": 1e-06
+},
+"raycrafter|from_raycrafter/sct_8in_f10_flat_corrector|Distortion, f-tan": {
+"delta": 7.696435676274316e-11,
+"result": "match",
+"route_b": 0.005
+},
+"raycrafter|from_raycrafter/sct_8in_f10_flat_corrector|Distortion, f-theta": {
+"delta": 8.331242206532918e-11,
+"result": "match",
+"route_b": 0.005
+},
+"raycrafter|from_raycrafter/sct_8in_f10_flat_corrector|Field curvature": {
+"delta": 0.0016350047980822069,
+"result": "match",
+"route_b": 0.01
+},
+"raycrafter|from_raycrafter/sct_8in_f10_flat_corrector|Field curvature, change from the axis": {
+"delta": 0.001635004808008489,
+"result": "match",
+"route_b": 0.01
+},
+"raycrafter|from_raycrafter/sct_8in_f10_flat_corrector|Focal length and f-number": {
+"delta": 1.0000000960630473e-05,
+"result": "match",
+"route_b": 0.0001
+},
+"raycrafter|from_raycrafter/sct_8in_f10_flat_corrector|Fold mirrors (2): distance along the light": {
+"delta": 0.0,
+"result": "match",
+"route_b": 1e-09
+},
+"raycrafter|from_raycrafter/sct_8in_f10_flat_corrector|Grid distortion, largest": {
+"delta": 2.5695008659849805e-05,
+"result": "match",
+"route_b": 0.005
+},
+"raycrafter|from_raycrafter/sct_8in_f10_flat_corrector|RMS spot radius, fields with rays stopped, against Zemax's own rays": {
+"delta": 3.0462380173901238e-05,
+"result": "match",
+"route_b": 1.0
+},
+"raycrafter|from_raycrafter/sct_8in_f10_flat_corrector|RMS wavefront, fields with rays stopped, against Zemax's Wavefront Map": {
+"delta": 0.0004009391254893302,
+"result": "match",
+"route_b": 0.001
+},
+"raycrafter|from_raycrafter/sct_8in_f10_flat_corrector|Ray fans, tangential and sagittal": {
+"delta": 6.78186458102914e-07,
+"result": "match",
+"route_b": 1e-06
+},
+"raycrafter|from_raycrafter/sct_8in_f10_flat_corrector|Rays at the image, ray by ray: position": {
+"delta": 6.781864616556277e-07,
+"result": "match",
+"route_b": 1e-06
+},
+"raycrafter|from_raycrafter/sct_8in_f10_flat_corrector|Rays at the image, ray by ray: slope": {
+"delta": 6.591000661915203e-09,
+"result": "match",
+"route_b": 1e-08
+},
+"raycrafter|from_raycrafter/sct_8in_f10_flat_corrector|Rays stopped by apertures and mirrors": {
+"delta": 0.42643923240938164,
+"result": "partial",
+"route_b": 0.0
+},
+"raycrafter|from_raycrafter/sct_8in_f10_flat_corrector|Refractive index of each glass": {
+"delta": 2.220446049250313e-16,
+"result": "match",
+"route_b": 1e-06
+},
+"raycrafter|from_raycrafter/sct_8in_f10_flat_corrector|Share of the pupil's rays that get through the apertures": {
+"delta": 0.0,
+"result": "match",
+"route_b": 0.5
+},
+"raycrafter|from_raycrafter/sct_8in_f10_flat_corrector|Surfaces: curvatures and conics": {
+"delta": 0.0,
+"result": "match",
+"route_b": 1e-12
+},
+"raycrafter|from_raycrafter/sct_8in_f10_flat_corrector|Surfaces: thicknesses, gaps and semi-diameters": {
+"delta": 0.0,
+"result": "match",
+"route_b": 1e-09
+},
+"raycrafter|from_raycrafter/sct_8in_f10_flat_corrector|Zemax reads the aperture, fields, wavelength and afocal setting that were meant": {
+"delta": 2.0,
+"result": "fail",
+"route_b": 0.0
+},
+"raycrafter|from_raycrafter/sct_8in_f10|Chief ray at the image, every field": {
+"delta": 3.552713678800501e-15,
+"result": "match",
+"route_b": 1e-06
+},
+"raycrafter|from_raycrafter/sct_8in_f10|Distortion, f-tan": {
+"delta": 7.792522183081019e-11,
+"result": "match",
+"route_b": 0.005
+},
+"raycrafter|from_raycrafter/sct_8in_f10|Distortion, f-theta": {
+"delta": 8.425343514767251e-11,
+"result": "match",
+"route_b": 0.005
+},
+"raycrafter|from_raycrafter/sct_8in_f10|Field curvature": {
+"delta": 0.0016517788551639323,
+"result": "match",
+"route_b": 0.01
+},
+"raycrafter|from_raycrafter/sct_8in_f10|Field curvature, change from the axis": {
+"delta": 0.001651778858445252,
+"result": "match",
+"route_b": 0.01
+},
+"raycrafter|from_raycrafter/sct_8in_f10|Focal length and f-number": {
+"delta": 1.0000001116061696e-05,
+"result": "match",
+"route_b": 0.0001
+},
+"raycrafter|from_raycrafter/sct_8in_f10|Fold mirrors (2): distance along the light": {
+"delta": 5.684341886080802e-14,
+"result": "match",
+"route_b": 1e-09
+},
+"raycrafter|from_raycrafter/sct_8in_f10|Grid distortion, largest": {
+"delta": 3.071244093210551e-05,
+"result": "match",
+"route_b": 0.005
+},
+"raycrafter|from_raycrafter/sct_8in_f10|MTF (all wavelengths), cutoff frequency, every field": {
+"delta": 0.5093269909464793,
+"result": "match",
+"route_b": 2.0
+},
+"raycrafter|from_raycrafter/sct_8in_f10|MTF (all wavelengths), every field": {
+"delta": 0.004129085310807579,
+"result": "match",
+"route_b": 0.005
+},
+"raycrafter|from_raycrafter/sct_8in_f10|MTF (one wavelength), cutoff frequency, every field": {
+"delta": 0.5093269909464793,
+"result": "match",
+"route_b": 2.0
+},
+"raycrafter|from_raycrafter/sct_8in_f10|MTF (one wavelength), every field": {
+"delta": 0.004129085310807579,
+"result": "match",
+"route_b": 0.005
+},
+"raycrafter|from_raycrafter/sct_8in_f10|RMS spot radius, fields with rays stopped, against Zemax's own rays": {
+"delta": 3.222504765254541e-05,
+"result": "match",
+"route_b": 1.0
+},
+"raycrafter|from_raycrafter/sct_8in_f10|RMS wavefront, fields with rays stopped, against Zemax's Wavefront Map": {
+"delta": 0.00011614137928300794,
+"result": "match",
+"route_b": 0.001
+},
+"raycrafter|from_raycrafter/sct_8in_f10|Ray fans, tangential and sagittal": {
+"delta": 1.9425714370413516e-08,
+"result": "match",
+"route_b": 1e-06
+},
+"raycrafter|from_raycrafter/sct_8in_f10|Rays at the image, ray by ray: position": {
+"delta": 1.9425717923127195e-08,
+"result": "match",
+"route_b": 1e-06
+},
+"raycrafter|from_raycrafter/sct_8in_f10|Rays at the image, ray by ray: slope": {
+"delta": 5.008086764735076e-09,
+"result": "match",
+"route_b": 1e-08
+},
+"raycrafter|from_raycrafter/sct_8in_f10|Rays stopped by apertures and mirrors": {
+"delta": 0.0,
+"result": "match",
+"route_b": 0.0
+},
+"raycrafter|from_raycrafter/sct_8in_f10|Refractive index of each glass": {
+"delta": 2.220446049250313e-16,
+"result": "match",
+"route_b": 1e-06
+},
+"raycrafter|from_raycrafter/sct_8in_f10|Share of the pupil's rays that get through the apertures": {
+"delta": 0.0,
+"result": "match",
+"route_b": 0.5
+},
+"raycrafter|from_raycrafter/sct_8in_f10|Strehl ratio, every field": {
+"delta": 0.00515286929909492,
+"result": "partial",
+"route_b": 0.005
+},
+"raycrafter|from_raycrafter/sct_8in_f10|Surfaces: curvatures and conics": {
+"delta": 0.0,
+"result": "match",
+"route_b": 1e-12
+},
+"raycrafter|from_raycrafter/sct_8in_f10|Surfaces: thicknesses, gaps and semi-diameters": {
+"delta": 0.0,
+"result": "match",
+"route_b": 1e-09
+},
+"raycrafter|from_raycrafter/sct_8in_f10|Zemax reads the aperture, fields, wavelength and afocal setting that were meant": {
+"delta": 0.0,
+"result": "match",
+"route_b": 0.0
+},
 "raycrafter|from_raycrafter/sct_8in_flat_secondary|Chief ray at the image, every field": {
 "delta": 4.440892098500626e-16,
 "result": "match",
@@ -9328,6 +9853,126 @@
 "route_b": 1e-09
 },
 "raycrafter|from_raycrafter/sct_8in_flat_secondary|Zemax reads the aperture, fields, wavelength and afocal setting that were meant": {
+"delta": 0.0,
+"result": "match",
+"route_b": 0.0
+},
+"raycrafter|from_raycrafter/sct_8in_flat_slower_primary|Chief ray at the image, every field": {
+"delta": 2.220446049250313e-15,
+"result": "match",
+"route_b": 1e-06
+},
+"raycrafter|from_raycrafter/sct_8in_flat_slower_primary|Distortion, f-tan": {
+"delta": 5.5358834920651856e-12,
+"result": "match",
+"route_b": 0.005
+},
+"raycrafter|from_raycrafter/sct_8in_flat_slower_primary|Distortion, f-theta": {
+"delta": 9.159417490553533e-13,
+"result": "match",
+"route_b": 0.005
+},
+"raycrafter|from_raycrafter/sct_8in_flat_slower_primary|Field curvature": {
+"delta": 0.0002651234440629183,
+"result": "match",
+"route_b": 0.01
+},
+"raycrafter|from_raycrafter/sct_8in_flat_slower_primary|Field curvature, change from the axis": {
+"delta": 0.0002651234445139785,
+"result": "match",
+"route_b": 0.01
+},
+"raycrafter|from_raycrafter/sct_8in_flat_slower_primary|Focal length and f-number": {
+"delta": 1.0000000982834933e-05,
+"result": "match",
+"route_b": 0.0001
+},
+"raycrafter|from_raycrafter/sct_8in_flat_slower_primary|Fold mirrors (2): distance along the light": {
+"delta": 5.684341886080802e-14,
+"result": "match",
+"route_b": 1e-09
+},
+"raycrafter|from_raycrafter/sct_8in_flat_slower_primary|Grid distortion, largest": {
+"delta": 4.523694789187614e-05,
+"result": "match",
+"route_b": 0.005
+},
+"raycrafter|from_raycrafter/sct_8in_flat_slower_primary|MTF (all wavelengths), cutoff frequency, every field": {
+"delta": 0.4752053715223692,
+"result": "match",
+"route_b": 2.0
+},
+"raycrafter|from_raycrafter/sct_8in_flat_slower_primary|MTF (all wavelengths), every field": {
+"delta": 0.007760616467401393,
+"result": "partial",
+"route_b": 0.005
+},
+"raycrafter|from_raycrafter/sct_8in_flat_slower_primary|MTF (one wavelength), cutoff frequency, every field": {
+"delta": 0.4752053715223692,
+"result": "match",
+"route_b": 2.0
+},
+"raycrafter|from_raycrafter/sct_8in_flat_slower_primary|MTF (one wavelength), every field": {
+"delta": 0.007760616467401393,
+"result": "partial",
+"route_b": 0.005
+},
+"raycrafter|from_raycrafter/sct_8in_flat_slower_primary|RMS spot radius, fields with rays stopped, against Zemax's own rays": {
+"delta": 3.795264750250382e-05,
+"result": "match",
+"route_b": 1.0
+},
+"raycrafter|from_raycrafter/sct_8in_flat_slower_primary|RMS wavefront, fields with rays stopped, against Zemax's Wavefront Map": {
+"delta": 6.685153647323361e-08,
+"result": "match",
+"route_b": 0.001
+},
+"raycrafter|from_raycrafter/sct_8in_flat_slower_primary|Ray fans, tangential and sagittal": {
+"delta": 7.196562901157222e-09,
+"result": "match",
+"route_b": 1e-06
+},
+"raycrafter|from_raycrafter/sct_8in_flat_slower_primary|Rays at the image, ray by ray: position": {
+"delta": 7.670623558909461e-09,
+"result": "match",
+"route_b": 1e-06
+},
+"raycrafter|from_raycrafter/sct_8in_flat_slower_primary|Rays at the image, ray by ray: slope": {
+"delta": 1.441378528317456e-08,
+"result": "match",
+"route_b": 1e-08
+},
+"raycrafter|from_raycrafter/sct_8in_flat_slower_primary|Rays stopped by apertures and mirrors": {
+"delta": 0.0,
+"result": "match",
+"route_b": 0.0
+},
+"raycrafter|from_raycrafter/sct_8in_flat_slower_primary|Refractive index of each glass": {
+"delta": 2.220446049250313e-16,
+"result": "match",
+"route_b": 1e-06
+},
+"raycrafter|from_raycrafter/sct_8in_flat_slower_primary|Share of the pupil's rays that get through the apertures": {
+"delta": 0.0,
+"result": "match",
+"route_b": 0.5
+},
+"raycrafter|from_raycrafter/sct_8in_flat_slower_primary|Strehl ratio, every field": {
+"delta": 0.002179838580468718,
+"result": "match",
+"route_b": 0.005
+},
+"raycrafter|from_raycrafter/sct_8in_flat_slower_primary|Surfaces: curvatures and conics": {
+"delta": 0.0,
+"result": "match",
+"route_b": 1e-12
+},
+"raycrafter|from_raycrafter/sct_8in_flat_slower_primary|Surfaces: thicknesses, gaps and semi-diameters": {
+"delta": 0.0,
+"result": "match",
+"route_b": 1e-09
+},
+"raycrafter|from_raycrafter/sct_8in_flat_slower_primary|Zemax reads the aperture, fields, wavelength and afocal setting that were meant": {
 "delta": 0.0,
 "result": "match",
 "route_b": 0.0
