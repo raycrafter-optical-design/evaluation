@@ -46,7 +46,7 @@ def test_templates_tools_and_archived_pages_are_not_pages_of_the_site(tmp_path):
     assert [path.name for path in files] == ["index.html"] and missing == []
 
 
-def test_a_missing_figure_is_reported_and_told_apart_from_a_page_not_built(tmp_path):
+def test_a_missing_figure_or_page_is_reported_and_the_two_told_apart(tmp_path):
     page = write(
         tmp_path / "index.html",
         '<img src="figs/gone.png"><a href="designs/b/HTML_summary/">B</a><a href="c.html">C</a>',
@@ -68,3 +68,16 @@ def test_a_link_out_of_the_repository_is_never_published(tmp_path):
 
     assert [path.name for path in files] == ["index.html"]
     assert [link for _page, link in missing] == ["../outside.png"]
+
+
+def test_every_link_from_one_page_of_the_site_to_another_finds_its_page():
+    """Prose links are written by hand relative to the page they are on (HTML_summary/, three
+    folders below designs/): one level short lands in a folder that does not exist. Links to
+    figures are left out: they are not in a checkout that has not run the analyses."""
+    _files, missing = publish_pages.gather()
+    broken = [
+        f"{link} (on {page.relative_to(publish_pages.REPO_ROOT.resolve())})"
+        for page, link in missing
+        if publish_pages.is_page_link(link)
+    ]
+    assert broken == []

@@ -72,8 +72,7 @@ def local_target(page: Path, link: str) -> Path | None:
 
 def gather(root: Path = REPO_ROOT) -> tuple[list[Path], list[tuple[Path, str]]]:
     """The files to publish (paths in the working tree), and the links that point to no file,
-    each with the page it is on. Pages are followed to the pages they link to. (A link to a page
-    that is missing is among them: ``main`` tells the two apart.)"""
+    each with the page it is on. Pages are followed to the pages they link to."""
     root = root.resolve()
     queue = [page.resolve() for page in site_pages(root)]
     seen: set[Path] = set(queue)
@@ -98,7 +97,8 @@ def gather(root: Path = REPO_ROOT) -> tuple[list[Path], list[tuple[Path, str]]]:
 
 
 def is_page_link(link: str) -> bool:
-    """Whether a link is to a page (an ``.html`` file or a folder's), not to a file it shows."""
+    """Whether a link is to a page (an ``.html`` file or a folder's), not to a file it shows
+    (figures are not in a checkout that has not run the analyses, as CI's)."""
     path_part = link.split("#", 1)[0].split("?", 1)[0]
     return path_part.endswith(("/", ".html"))
 
@@ -162,16 +162,10 @@ def main(arguments: list[str] | None = None) -> int:
     files, missing = gather()
     size_mb = sum(path.stat().st_size for path in files) / 1e6
     print(f"{len(files)} files, {size_mb:.0f} MB")
-    # A page not built yet (a design Zemax has not been run on, linked from another's prose)
-    # is a warning: it is there once the design is run. Any other file missing stops it.
-    pages_missing = [(page, link) for page, link in missing if is_page_link(link)]
-    files_missing = [(page, link) for page, link in missing if not is_page_link(link)]
-    for page, link in pages_missing:
-        print(f"  page not built yet: {link} (on {page.relative_to(REPO_ROOT.resolve())})")
-    if files_missing:
-        for page, link in files_missing:
+    if missing:
+        for page, link in missing:
             print(f"  missing: {link} (on {page.relative_to(REPO_ROOT.resolve())})")
-        print(f"{len(files_missing)} links point to no file: nothing published.")
+        print(f"{len(missing)} links point to no file: nothing published.")
         return 1
     if dry_run:
         return 0
