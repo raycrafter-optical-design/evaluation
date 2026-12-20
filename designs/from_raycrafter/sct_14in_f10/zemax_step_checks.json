@@ -13,8 +13,8 @@
   {
    "name": "AXCL 1 2",
    "zemax": -0.7741395653560897,
-   "raycrafter": -0.7741395653531526,
-   "difference": -2.9370950116458516e-12,
+   "raycrafter": -0.77413956535338,
+   "difference": -2.7097213362026196e-12,
    "tolerance": 0.002,
    "relative": false,
    "pass": true
@@ -31,8 +31,8 @@
   {
    "name": "AXCL 2 3",
    "zemax": 1.1185466112200722,
-   "raycrafter": 1.1185466112196991,
-   "difference": 3.730349362740526e-13,
+   "raycrafter": 1.1185466112199265,
+   "difference": 1.4566126083082054e-13,
    "tolerance": 0.002,
    "relative": false,
    "pass": true

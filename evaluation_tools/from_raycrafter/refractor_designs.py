@@ -123,6 +123,9 @@ def build(refractor: Refractor) -> Bench:
         aperture_in=refractor.aperture_in,
         focal_ratio=refractor.focal_ratio,
     )
+    # Placing a telescope gives it fields of its own (an edge field since raycrafter #459):
+    # these designs have only their own, as Zemax was run on them.
+    bench.remove_fields(list(range(len(bench.fields))))
     bench.set_field(0, diameter_mm=refractor.diameter_mm, angle_deg=FIELD_ANGLES_DEG[0])
     for angle_deg in FIELD_ANGLES_DEG[1:]:
         bench.add_field(angle_deg=angle_deg)

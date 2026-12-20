@@ -4,8 +4,8 @@
   {
    "name": "EFL d",
    "zemax": 2032.000000000008,
-   "raycrafter": 2032.0000000000161,
-   "difference": -8.185452315956354e-12,
+   "raycrafter": 2032.0000000000073,
+   "difference": 6.821210263296962e-13,
    "tolerance": 0.0001,
    "relative": true,
    "pass": true
@@ -58,8 +58,8 @@
   {
    "name": "Seidel S_II, mirrors",
    "zemax": -0.0027259999999999993,
-   "raycrafter": -0.0027258930610858023,
-   "difference": -1.0693891419697593e-07,
+   "raycrafter": -0.0027258930610858075,
+   "difference": -1.0693891419177176e-07,
    "tolerance": 0.02,
    "relative": true,
    "pass": true

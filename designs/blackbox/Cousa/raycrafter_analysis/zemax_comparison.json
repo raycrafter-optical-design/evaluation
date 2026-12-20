@@ -1,8 +1,8 @@
 {
  "versions": {
   "optiland": "0.6.3",
-  "raycrafter": "0.0.16.dev334+ga56cdb561",
-  "raycrafter_commit": "a56cdb5616ed15d5945c0764374638fb3a205cf0"
+  "raycrafter": "0.0.16.dev440+g7fd3ec92d",
+  "raycrafter_commit": "7fd3ec92d42f9f11342373e74882825a143d5856"
  },
  "raycrafter_branch": "dev (not the release on PyPI)",
  "surrogate": {
@@ -10,7 +10,8 @@
   "packaged_sha256": "23b2f6456266f7d4c6544e2ef4ece18f3a135ee5ff1da05bb47cb2920cd56852",
   "validated_file": "Cousa.json",
   "validated_sha256": "23b2f6456266f7d4c6544e2ef4ece18f3a135ee5ff1da05bb47cb2920cd56852",
-  "same": true
+  "same": true,
+  "kept_from_earlier_run": true
  },
  "import_notes": [
   "Built from parts, as a user would: Pacific Optica Cousa (vendor Whitebox) with its front at z = 1 mm.",

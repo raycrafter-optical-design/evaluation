@@ -1,8 +1,8 @@
 {
  "versions": {
   "optiland": "0.6.3",
-  "raycrafter": "0.0.16.dev334+ga56cdb561",
-  "raycrafter_commit": "a56cdb5616ed15d5945c0764374638fb3a205cf0",
+  "raycrafter": "0.0.16.dev440+g7fd3ec92d",
+  "raycrafter_commit": "7fd3ec92d42f9f11342373e74882825a143d5856",
   "zospy": "2.2.0",
   "opticstudio": "24.1.3"
  },
@@ -135,6 +135,10 @@
     "zemax": 713.8737378291719,
     "raycrafter": 713.8733497266478
    },
+   "rms_wavefront_waves": {
+    "declined": "No diffraction image: the output is collimated (see the Strehl ratio against field angle)",
+    "zemax": 0.766776761338055
+   },
    "strehl": {
     "zemax": 0.062,
     "raycrafter": 0.0634258751983371,
@@ -183,6 +187,10 @@
     "zemax": 760.4112795792701,
     "raycrafter": 760.2513524992934
    },
+   "rms_wavefront_waves": {
+    "declined": "No diffraction image: the output is collimated (see the Strehl ratio against field angle)",
+    "zemax": 0.8300634293925334
+   },
    "strehl": {
     "zemax": 0.047,
     "raycrafter": 0.048387203007784485,
@@ -230,6 +238,10 @@
    "divergence_urad": {
     "zemax": 894.4872238432505,
     "raycrafter": 893.8050827055278
+   },
+   "rms_wavefront_waves": {
+    "declined": "No diffraction image: the output is collimated (see the Strehl ratio against field angle)",
+    "zemax": 1.0140656380386734
    },
    "strehl": {
     "zemax": 0.039,

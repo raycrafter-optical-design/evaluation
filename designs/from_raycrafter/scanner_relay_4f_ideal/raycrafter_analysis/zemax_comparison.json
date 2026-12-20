@@ -1,8 +1,8 @@
 {
  "versions": {
   "optiland": "0.6.3",
-  "raycrafter": "0.0.16.dev334+ga56cdb561",
-  "raycrafter_commit": "a56cdb5616ed15d5945c0764374638fb3a205cf0",
+  "raycrafter": "0.0.16.dev440+g7fd3ec92d",
+  "raycrafter_commit": "7fd3ec92d42f9f11342373e74882825a143d5856",
   "zospy": "2.2.0",
   "opticstudio": "24.1.3"
  },
@@ -123,6 +123,10 @@
    "divergence_urad": {
     "zemax": 3.424622727705744e-12,
     "raycrafter": 2.8419550024978444e-12
+   },
+   "rms_wavefront_waves": {
+    "declined": "No diffraction image: the output is collimated (see the Strehl ratio against field angle)",
+    "zemax": 1.2322915704294635e-09
    },
    "strehl": {
     "zemax": 1.0,

@@ -1,8 +1,8 @@
 {
  "versions": {
   "optiland": "0.6.3",
-  "raycrafter": "0.0.16.dev334+ga56cdb561",
-  "raycrafter_commit": "a56cdb5616ed15d5945c0764374638fb3a205cf0",
+  "raycrafter": "0.0.16.dev440+g7fd3ec92d",
+  "raycrafter_commit": "7fd3ec92d42f9f11342373e74882825a143d5856",
   "zospy": "2.2.0",
   "opticstudio": "24.1.3"
  },
@@ -230,7 +230,7 @@
    "pupil_mapping_residual": 0.2821534519475049,
    "pupil_density_spread": 9.703178259933763,
    "mtf": {
-    "declined": "No diffraction image: the image plane is far from any focus, or the output is collimated"
+    "declined": "No MTF: the output is collimated"
    },
    "all_wavelengths_mtf": {
     "declined": "No diffraction image: the image plane is far from any focus, or the output is collimated"

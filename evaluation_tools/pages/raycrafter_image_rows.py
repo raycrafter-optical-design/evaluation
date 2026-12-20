@@ -323,16 +323,23 @@ def wavefront_rows(results: dict) -> list[dict]:
     elif scan:
         rows.append(wavefront_scan_row(scan, has_paraxial_lens(results["prescription"])))
     else:
+        reasons = [
+            entry["rms_wavefront_waves"]["declined"]
+            for entry in fields
+            if "declined" in entry.get("rms_wavefront_waves", {})
+        ]
+        given = [
+            entry
+            for entry in fields
+            if "rms_wavefront_waves" in entry and "declined" not in entry["rms_wavefront_waves"]
+        ]
         pairs = [
             entry["rms_wavefront_waves_through"]
             if stops_rays(entry) and "rms_wavefront_waves_through" in entry
             else entry["rms_wavefront_waves"]
-            for entry in fields
-            if "rms_wavefront_waves" in entry
+            for entry in given
         ]
-        stopped = [
-            entry for entry in fields if stops_rays(entry) and "rms_wavefront_waves" in entry
-        ]
+        stopped = [entry for entry in given if stops_rays(entry)]
         mapped = [entry["field"] for entry in stopped if "rms_wavefront_waves_through" in entry]
         unmapped = [
             entry["field"] for entry in stopped if "rms_wavefront_waves_through" not in entry
@@ -355,15 +362,18 @@ def wavefront_rows(results: dict) -> list[dict]:
                 f"At {', '.join(f'{f:g}' for f in unmapped)}, where rays are stopped too, Zemax "
                 "made no Wavefront Map, so its RMS operand, which counts the stopped rays, is used"
             )
+        declined_text = declined_note(reasons, len(given) + len(reasons))
         if pairs:
             rows.append(
                 wavefront_row(
                     "RMS wavefront, every field",
                     [pair["raycrafter"] for pair in pairs],
                     [pair["zemax"] for pair in pairs],
-                    join_notes(*notes),
+                    join_notes(*notes, declined_text),
                 )
             )
+        elif reasons:
+            rows.append(not_given("RMS wavefront, every field", declined_text))
     rows += strehl_verdict_rows(fields, results["field_unit"])
     return rows
 

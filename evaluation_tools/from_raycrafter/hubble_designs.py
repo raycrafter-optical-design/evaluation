@@ -75,6 +75,9 @@ def build(telescope: Telescope) -> Bench:
     """The bench: the instrument, its beam as wide as the primary, two angles, 550 nm."""
     bench = Bench(empty=True)
     bench.add_instrument("hubble", mirror=telescope.mirror)
+    # Placing a telescope gives it fields of its own (an edge field since raycrafter #459):
+    # these designs have only their own, as Zemax was run on them.
+    bench.remove_fields(list(range(len(bench.fields))))
     bench.set_field(0, diameter_mm=hubble.APERTURE_MM, angle_deg=FIELD_ANGLES_DEG[0])
     for angle_deg in FIELD_ANGLES_DEG[1:]:
         bench.add_field(angle_deg=angle_deg)
@@ -167,8 +170,8 @@ def design_record(telescope: Telescope, numbers: dict[str, float]) -> dict:
             "secondary's baffle is a 33 % central obstruction with no vanes."
         ),
         "tests": (
-            f"{telescope.why}. Prescription from {SOURCE}. No COSTAR, no atmosphere "
-            "(raycrafter #422)."
+            f"{telescope.why}. No COSTAR, no atmosphere (raycrafter #422).<!--more-->"
+            f"Prescription from {SOURCE}."
         ),
         "raycrafter_issues": [422],
         "raycrafter_project": f"{telescope.name}.raycrafter",

@@ -314,6 +314,53 @@ def test_a_stopped_field_without_a_wavefront_map_is_named():
     assert row["result"] == "fail"  # the operand's 0.30 against 0.333 at the unmapped field
 
 
+def test_a_wavefront_raycrafter_declines_is_said_not_dropped():
+    # A field whose RMS wavefront RayCrafter declines (oap_stop_filled_collimating: "the output
+    # is collimated") is counted and its reason given, not left out of the row in silence; with
+    # no field given, the row is "not compared".
+    from evaluation_tools.pages.raycrafter_image_rows import wavefront_rows
+
+    reason = "No diffraction image: the output is collimated"
+
+    def field(name: float, declined: bool) -> dict:
+        wavefront = (
+            {"zemax": 15.3, "declined": reason} if declined else {"zemax": 0.30, "raycrafter": 0.30}
+        )
+        return {"field": name, "rms_wavefront_waves": wavefront, "strehl": {"not_run": "no"}}
+
+    def wavefront_row(fields: list[dict]) -> dict:
+        results = {"fields": fields, "prescription": [], "field_unit": "deg"}
+        (row,) = [r for r in wavefront_rows(results) if r["label"] == "RMS wavefront, every field"]
+        return row
+
+    some = wavefront_row([field(0.0, False), field(1.0, True)])
+    assert some["result"] == "match" and "gives none for 1 of 2" in some["note"]
+    assert reason in some["note"]
+    none = wavefront_row([field(0.0, True), field(1.0, True)])
+    assert none["result"] is None and "gives none for 2 of 2" in none["note"]
+
+
+@pytest.mark.parametrize("module_name", ["sct_designs", "refractor_designs", "hubble_designs"])
+def test_a_telescope_design_has_only_its_own_fields(module_name):
+    # Placing a telescope gives it fields of its own (raycrafter #459, an edge field): a design
+    # keeps only those it was run in Zemax with, or its Seidel sums (scaled to the largest field)
+    # are of another field (sct_8in_flat_secondary's S_II, mirrors, 5 times Zemax's).
+    import importlib
+
+    module = importlib.import_module(f"evaluation_tools.from_raycrafter.{module_name}")
+    designs = getattr(
+        module,
+        {
+            "sct_designs": "TELESCOPES",
+            "refractor_designs": "REFRACTORS",
+            "hubble_designs": "TELESCOPES",
+        }[module_name],
+    )
+    bench = module.build(designs[0])
+    angles = sorted({round(field.angle_deg, 9) for field in bench.fields})
+    assert angles == sorted({round(angle, 9) for angle in module.FIELD_ANGLES_DEG})
+
+
 def test_the_findings_of_a_page_keep_their_links():
     # design.json's findings, like its lede, are the design's own HTML: a link to an issue must
     # be a link, not its escaped text

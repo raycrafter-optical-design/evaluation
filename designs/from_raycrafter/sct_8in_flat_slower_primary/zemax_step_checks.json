@@ -49,8 +49,8 @@
   {
    "name": "Seidel S_I, sum",
    "zemax": 5.8e-05,
-   "raycrafter": 5.767421879489254e-05,
-   "difference": 3.2578120510746034e-07,
+   "raycrafter": 5.767421879485091e-05,
+   "difference": 3.257812051490937e-07,
    "tolerance": 0.02,
    "relative": true,
    "pass": true
@@ -58,8 +58,8 @@
   {
    "name": "Seidel S_II, mirrors",
    "zemax": -0.003009,
-   "raycrafter": -0.0030091651184840796,
-   "difference": 1.6511848407963978e-07,
+   "raycrafter": -0.0030091651184840783,
+   "difference": 1.6511848407833873e-07,
    "tolerance": 0.02,
    "relative": true,
    "pass": true

@@ -934,6 +934,10 @@ class Comparison:
                 "zemax": number["rms_wavefront_centroid_waves"],
                 "raycrafter": psf.rms_wavefront_waves,
             }
+        elif not self.swept:  # RayCrafter gives none here, and says why
+            result["rms_wavefront_waves"] = declined(psf.unavailable_reason) | {
+                "zemax": number["rms_wavefront_centroid_waves"]
+            }
         # Where apertures stop rays, Zemax's RMS wavefront operand counts them too (evaluation
         # #72): its own Wavefront Map, of the rays that get through, is what RayCrafter's own
         # wavefront map, fitted the same way, is compared with, where Zemax made one.

@@ -3,7 +3,7 @@
  "group": "hubble",
  "title": "Hubble Space Telescope, original (as flown) primary",
  "summary": "RayCrafter's Hubble Space Telescope instrument: a 2400 mm f/24 Ritchey-Chretien from the published prescription, two hyperboloids, f = 57612 mm; collimated beams as wide as the primary at 0 and 0.05 degrees, at 550 nm; image at the wavefront's best focus. The secondary's baffle is a 33 % central obstruction with no vanes.",
- "tests": "the primary as flown (conic -1.013236, Table E-2), with the spherical aberration the Allen report puts at 0.4 wave RMS at 632.8 nm (0.253 um at best focus). Prescription from J. L. Allen et al., *The Hubble Space Telescope Optical Systems Failure Report* (NASA, November 1990), Appendix E, Tables E-1 and E-2; secondary diameter and obstruction from M. D. Lallo, Opt. Eng. 51, 011011 (2012), Table 1. No COSTAR, no atmosphere (raycrafter #422).",
+ "tests": "the primary as flown (conic -1.013236, Table E-2), with the spherical aberration the Allen report puts at 0.4 wave RMS at 632.8 nm (0.253 um at best focus). No COSTAR, no atmosphere (raycrafter #422).<!--more-->Prescription from J. L. Allen et al., *The Hubble Space Telescope Optical Systems Failure Report* (NASA, November 1990), Appendix E, Tables E-1 and E-2; secondary diameter and obstruction from M. D. Lallo, Opt. Eng. 51, 011011 (2012), Table 1.",
  "raycrafter_issues": [
   422
  ],

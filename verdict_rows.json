@@ -1,6 +1,6 @@
 {
 "optiland_version": "0.6.3",
-"raycrafter_pin": "a56cdb5616ed15d5945c0764374638fb3a205cf0",
+"raycrafter_pin": "7fd3ec92d42f9f11342373e74882825a143d5856",
 "rows": {
 "optiland|from_zemax/SMOD4.5|Field curvature, FieldCurvature as it comes": {
 "delta": 0.0018737419502721747,
@@ -6047,6 +6047,16 @@
 "result": "match",
 "route_b": 0.005
 },
+"raycrafter|from_raycrafter/hubble_corrected|Field curvature": {
+"delta": 2.726610909631333e-05,
+"result": "match",
+"route_b": 0.01
+},
+"raycrafter|from_raycrafter/hubble_corrected|Field curvature, change from the axis": {
+"delta": 2.7265888084215817e-05,
+"result": "match",
+"route_b": 0.01
+},
 "raycrafter|from_raycrafter/hubble_corrected|Focal length and f-number": {
 "delta": 1.000000124928846e-05,
 "result": "match",
@@ -6151,6 +6161,16 @@
 "delta": 0.0006686577890774028,
 "result": "match",
 "route_b": 0.005
+},
+"raycrafter|from_raycrafter/hubble_original|Field curvature": {
+"delta": 2.726363808491783e-05,
+"result": "match",
+"route_b": 0.01
+},
+"raycrafter|from_raycrafter/hubble_original|Field curvature, change from the axis": {
+"delta": 2.7263055972781558e-05,
+"result": "match",
+"route_b": 0.01
 },
 "raycrafter|from_raycrafter/hubble_original|Focal length and f-number": {
 "delta": 1.000000124928846e-05,
@@ -7576,11 +7596,6 @@
 "delta": 0.0,
 "result": "match",
 "route_b": 1e-09
-},
-"raycrafter|from_raycrafter/oap_stop_filled_collimating|RMS wavefront, every field": {
-"delta": 411.90572632043126,
-"result": "fail",
-"route_b": 0.001
 },
 "raycrafter|from_raycrafter/oap_stop_filled_collimating|Share of the pupil's rays that get through the apertures": {
 "delta": 0.0,

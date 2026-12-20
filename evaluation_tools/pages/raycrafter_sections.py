@@ -13,6 +13,7 @@ from evaluation_tools.from_raycrafter.folds import (
     layouts_problem,
     zemax_layouts,
 )
+from evaluation_tools.pages.concise import more_html, split_more
 from evaluation_tools.pages.row_links import link_label
 from evaluation_tools.pages.rows import failure_phrase, infinite_in_both
 from evaluation_tools.pages.zemax_run_page import figure_html
@@ -35,9 +36,11 @@ def tested_html(design: dict) -> str:
         f'<a href="{ISSUES}/{number}">raycrafter #{number}</a>'
         for number in design.get("raycrafter_issues", [])
     )
+    # Plain text, escaped; what follows the marker is collapsed under "More detail"
+    visible, more = split_more(design["tests"])
     return f"""<section id="tested">
   <h2>What is tested</h2>
-  <p>{html.escape(design["tests"])}</p>
+  <p>{html.escape(visible)}</p>{more_html(html.escape(more))}
   <p>Issue: {links}.</p>
 </section>
 

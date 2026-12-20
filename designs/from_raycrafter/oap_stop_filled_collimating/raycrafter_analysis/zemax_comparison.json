@@ -1,8 +1,8 @@
 {
  "versions": {
   "optiland": "0.6.3",
-  "raycrafter": "0.0.16.dev334+ga56cdb561",
-  "raycrafter_commit": "a56cdb5616ed15d5945c0764374638fb3a205cf0",
+  "raycrafter": "0.0.16.dev440+g7fd3ec92d",
+  "raycrafter_commit": "7fd3ec92d42f9f11342373e74882825a143d5856",
   "zospy": "2.2.0",
   "opticstudio": "24.1.3"
  },
@@ -77,6 +77,10 @@
     "zemax": 5.1356319914430346e-08,
     "raycrafter": 1.9256378546022622e-10
    },
+   "rms_wavefront_waves": {
+    "declined": "No diffraction image: the output is collimated (see the Strehl ratio against field angle)",
+    "zemax": 5.118679382666808e-09
+   },
    "strehl": {
     "zemax": 1.0,
     "raycrafter": 0.9999999999999973,
@@ -124,21 +128,8 @@
     "raycrafter": 1731.8907038584425
    },
    "rms_wavefront_waves": {
-    "zemax": 15.28743340693192,
-    "raycrafter": 427.41160209252814
-   },
-   "rms_wavefront_waves_through": {
-    "zemax": 11.358799000096173,
-    "raycrafter": 423.2645253205274,
-    "scored_at_nodes": false,
-    "zemax_whole_map": 11.358799000096173,
-    "raycrafter_converged": 423.2645253205274,
-    "rms_difference_waves": 363.1832242870839,
-    "nodes_common": 2386,
-    "nodes_only_zemax": 0,
-    "nodes_only_raycrafter": 552,
-    "x_spacing": 0.7895000132071013,
-    "raycrafter_reported": 427.41160209252814
+    "declined": "No diffraction image: the output is collimated (see the Strehl ratio against field angle)",
+    "zemax": 15.28743340693192
    },
    "strehl": {
     "declined": "No Strehl ratio where the aberrations are too large for the calculation (far below the diffraction limit)",
@@ -147,7 +138,7 @@
    "pupil_mapping_residual": 0.10851269905964113,
    "pupil_density_spread": 1.5215112965544917,
    "mtf": {
-    "declined": "No diffraction image: the image plane is far from any focus, or the output is collimated"
+    "declined": "No MTF: the output is collimated"
    },
    "all_wavelengths_mtf": {
     "declined": "No diffraction image: the image plane is far from any focus, or the output is collimated"

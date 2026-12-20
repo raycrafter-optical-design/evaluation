@@ -11,9 +11,10 @@ from raycrafter import Bench
 from raycrafter.core.analysis import BeamField, rms_through_focus, trace_fast, transmitted
 from raycrafter.core.beam_profile import ray_weights
 from raycrafter.core.evaluation_plane import evaluated_state
+from raycrafter.core.field_launch import vignetted_pupil
 from raycrafter.core.image_surface import inside_image_aperture
 from raycrafter.core.optic_builder import build_optic
-from raycrafter.core.ray_launch import launch_rays, trace_rays, vignetted_pupil
+from raycrafter.core.ray_launch import launch_rays, trace_rays
 
 RADII = 30  # Gauss-Legendre in the square of the pupil radius (equal areas)
 SPOKES = 64  # even steps round the pupil
