@@ -931,6 +931,18 @@ Also: the *Seidel coefficients, sizes* row fails because of the r^4 term (entry 
 
 **Repro:** [`repro_spot_ignores_apodization.py`](repro_spot_ignores_apodization.py). The fix (PR #1362, patches `patches/spot_rms_apodization.*.patch`) weights the centroid and RMS radius by the apodization alone, not by coating or absorption losses. Off axis, `RmsSpotSizeVsField` still measures about the chief ray and Zemax's RMS about the centroid, which the fix does not change.
 
+## 49. The Zemax writer silently drops apertures it has no record for — CONFIRMED (cause located)
+
+**Tracked in:** [#218](https://github.com/raycrafter-optical-design/evaluation/issues/218).
+
+**Upstream:** not filed. No existing report found (searched "polygon aperture zemax", "aperture silently dropped", "save_zemax_file aperture", "UnionAperture export"). Same on 0.6.3 and master 275821ce.
+
+**File:** `optiland/fileio/zemax/writer/encoder.py`, `ZemaxFileEncoder._encode_physical_aperture`: an aperture that is none of the kinds it knows falls through.
+
+**Symptom:** a `PolygonAperture`, or a union such as a disc and a rectangle, is left out of the `.zmx` with no error or warning, so the file describes an unclipped surface. On 0.6.3 a `RectangularAperture` is also written as a circle and an `EllipticalAperture` dropped; [PR #954](https://github.com/optiland/optiland/pull/954) fixes those two on master (unreleased).
+
+**Repro:** [`repro_zemax_writer_drops_apertures.py`](repro_zemax_writer_drops_apertures.py). No PR: whether to raise or warn is the maintainers' choice.
+
 ## Meanings that differ from Zemax's (not bugs), found with the TWINKLE designs
 
 - **RMS wavefront:** `OPD.rms()` and `RmsWavefrontErrorVsField` keep piston and tilt, and weigh hexapolar rays equally. Zemax's default removes piston and tilt. On the scan lens axis: 0.157 against 0.0730 waves. From Optiland's OPD, with Zemax's meaning: 0.0730.
