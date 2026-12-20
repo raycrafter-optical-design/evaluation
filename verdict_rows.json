@@ -1,6 +1,6 @@
 {
 "optiland_version": "0.6.3",
-"raycrafter_pin": "0102b2564f524cc13d14d1a9ab315088c83d89bf",
+"raycrafter_pin": "33f9950fa267d6fb2adbde6ac092adfdeb58104a",
 "rows": {
 "optiland|from_zemax/SMOD4.5|Field curvature, FieldCurvature as it comes": {
 "delta": 0.0018737419502721747,
@@ -4232,10 +4232,35 @@
 "result": "match",
 "route_b": 1e-06
 },
+"raycrafter|from_raycrafter/cylinder_anamorphic_focus|Distortion, f-tan": {
+"delta": 5.597683436025201e-12,
+"result": "match",
+"route_b": 0.005
+},
+"raycrafter|from_raycrafter/cylinder_anamorphic_focus|Distortion, f-theta": {
+"delta": 9.61008695039324e-11,
+"result": "match",
+"route_b": 0.005
+},
+"raycrafter|from_raycrafter/cylinder_anamorphic_focus|Field curvature": {
+"delta": 3.194347373432216e-05,
+"result": "match",
+"route_b": 0.01
+},
+"raycrafter|from_raycrafter/cylinder_anamorphic_focus|Field curvature, change from the axis": {
+"delta": 3.194347377396406e-05,
+"result": "match",
+"route_b": 0.01
+},
 "raycrafter|from_raycrafter/cylinder_anamorphic_focus|Focal length and f-number": {
 "delta": 0.0,
 "result": "match",
 "route_b": 0.0001
+},
+"raycrafter|from_raycrafter/cylinder_anamorphic_focus|Grid distortion, largest": {
+"delta": 4.3377496342367206e-06,
+"result": "match",
+"route_b": 0.005
 },
 "raycrafter|from_raycrafter/cylinder_anamorphic_focus|MTF (all wavelengths), cutoff frequency, every field": {
 "delta": 0.38000119358252427,
@@ -4327,10 +4352,35 @@
 "result": "match",
 "route_b": 1e-06
 },
+"raycrafter|from_raycrafter/cylinder_catalogue_expander_x|Distortion, f-tan": {
+"delta": 1.0190706004747918e-10,
+"result": "match",
+"route_b": 0.005
+},
+"raycrafter|from_raycrafter/cylinder_catalogue_expander_x|Distortion, f-theta": {
+"delta": 7.653861659046024e-11,
+"result": "match",
+"route_b": 0.005
+},
+"raycrafter|from_raycrafter/cylinder_catalogue_expander_x|Field curvature": {
+"delta": 1.0699356088106349e-05,
+"result": "match",
+"route_b": 0.01
+},
+"raycrafter|from_raycrafter/cylinder_catalogue_expander_x|Field curvature, change from the axis": {
+"delta": 1.069935622755036e-05,
+"result": "match",
+"route_b": 0.01
+},
 "raycrafter|from_raycrafter/cylinder_catalogue_expander_x|Focal length and f-number": {
 "delta": 8.881784197001252e-14,
 "result": "match",
 "route_b": 0.0001
+},
+"raycrafter|from_raycrafter/cylinder_catalogue_expander_x|Grid distortion, largest": {
+"delta": 3.2757405678610074e-08,
+"result": "match",
+"route_b": 0.005
 },
 "raycrafter|from_raycrafter/cylinder_catalogue_expander_x|MTF (all wavelengths), cutoff frequency, every field": {
 "delta": 0.5254256220713627,
@@ -4422,10 +4472,35 @@
 "result": "match",
 "route_b": 1e-06
 },
+"raycrafter|from_raycrafter/cylinder_catalogue_expander_y|Distortion, f-tan": {
+"delta": 2.4987924056307786e-10,
+"result": "match",
+"route_b": 0.005
+},
+"raycrafter|from_raycrafter/cylinder_catalogue_expander_y|Distortion, f-theta": {
+"delta": 2.2446829551353575e-10,
+"result": "match",
+"route_b": 0.005
+},
+"raycrafter|from_raycrafter/cylinder_catalogue_expander_y|Field curvature": {
+"delta": 0.0005583647932074776,
+"result": "match",
+"route_b": 0.01
+},
+"raycrafter|from_raycrafter/cylinder_catalogue_expander_y|Field curvature, change from the axis": {
+"delta": 0.0005583647932591029,
+"result": "match",
+"route_b": 0.01
+},
 "raycrafter|from_raycrafter/cylinder_catalogue_expander_y|Focal length and f-number": {
 "delta": 1.3322676295501878e-13,
 "result": "match",
 "route_b": 0.0001
+},
+"raycrafter|from_raycrafter/cylinder_catalogue_expander_y|Grid distortion, largest": {
+"delta": 6.026110359151626e-07,
+"result": "match",
+"route_b": 0.005
 },
 "raycrafter|from_raycrafter/cylinder_catalogue_expander_y|MTF (all wavelengths), cutoff frequency, every field": {
 "delta": 1.1412128770372565,
@@ -4517,10 +4592,35 @@
 "result": "match",
 "route_b": 1e-06
 },
+"raycrafter|from_raycrafter/cylinder_crossed_pair|Distortion, f-tan": {
+"delta": 2.6531787660974415e-10,
+"result": "match",
+"route_b": 0.005
+},
+"raycrafter|from_raycrafter/cylinder_crossed_pair|Distortion, f-theta": {
+"delta": 1.6376562497581737e-10,
+"result": "match",
+"route_b": 0.005
+},
+"raycrafter|from_raycrafter/cylinder_crossed_pair|Field curvature": {
+"delta": 0.00015664639400726765,
+"result": "match",
+"route_b": 0.01
+},
+"raycrafter|from_raycrafter/cylinder_crossed_pair|Field curvature, change from the axis": {
+"delta": 0.00015664639401984093,
+"result": "match",
+"route_b": 0.01
+},
 "raycrafter|from_raycrafter/cylinder_crossed_pair|Focal length and f-number": {
 "delta": 0.0,
 "result": "match",
 "route_b": 0.0001
+},
+"raycrafter|from_raycrafter/cylinder_crossed_pair|Grid distortion, largest": {
+"delta": 2.290156067855098e-06,
+"result": "match",
+"route_b": 0.005
 },
 "raycrafter|from_raycrafter/cylinder_crossed_pair|RMS spot against field": {
 "delta": 0.0,
@@ -4587,10 +4687,35 @@
 "result": "match",
 "route_b": 1e-06
 },
+"raycrafter|from_raycrafter/cylinder_pcx_rectangular_90deg|Distortion, f-tan": {
+"delta": 5.072202206857224e-12,
+"result": "match",
+"route_b": 0.005
+},
+"raycrafter|from_raycrafter/cylinder_pcx_rectangular_90deg|Distortion, f-theta": {
+"delta": 9.660032366035076e-11,
+"result": "match",
+"route_b": 0.005
+},
+"raycrafter|from_raycrafter/cylinder_pcx_rectangular_90deg|Field curvature": {
+"delta": 2.4696593034501113e-10,
+"result": "match",
+"route_b": 0.01
+},
+"raycrafter|from_raycrafter/cylinder_pcx_rectangular_90deg|Field curvature, change from the axis": {
+"delta": 2.4710557731955074e-10,
+"result": "match",
+"route_b": 0.01
+},
 "raycrafter|from_raycrafter/cylinder_pcx_rectangular_90deg|Focal length": {
 "delta": 0.0,
 "result": "match",
 "route_b": 0.0001
+},
+"raycrafter|from_raycrafter/cylinder_pcx_rectangular_90deg|Grid distortion, largest": {
+"delta": 1.2758717526583155e-05,
+"result": "match",
+"route_b": 0.005
 },
 "raycrafter|from_raycrafter/cylinder_pcx_rectangular_90deg|RMS spot radius, fields with rays stopped, against Zemax's own rays": {
 "delta": 1.7763568394002505e-13,
@@ -4637,10 +4762,35 @@
 "result": "match",
 "route_b": 1e-06
 },
+"raycrafter|from_raycrafter/cylinder_pcx|Distortion, f-tan": {
+"delta": 2.6409343657253503e-10,
+"result": "match",
+"route_b": 0.005
+},
+"raycrafter|from_raycrafter/cylinder_pcx|Distortion, f-theta": {
+"delta": 1.625411538220059e-10,
+"result": "match",
+"route_b": 0.005
+},
+"raycrafter|from_raycrafter/cylinder_pcx|Field curvature": {
+"delta": 0.00015371772865184485,
+"result": "match",
+"route_b": 0.01
+},
+"raycrafter|from_raycrafter/cylinder_pcx|Field curvature, change from the axis": {
+"delta": 0.00015371772864379574,
+"result": "match",
+"route_b": 0.01
+},
 "raycrafter|from_raycrafter/cylinder_pcx|Focal length and f-number": {
 "delta": 0.0,
 "result": "match",
 "route_b": 0.0001
+},
+"raycrafter|from_raycrafter/cylinder_pcx|Grid distortion, largest": {
+"delta": 1.2758732942408021e-05,
+"result": "match",
+"route_b": 0.005
 },
 "raycrafter|from_raycrafter/cylinder_pcx|RMS spot against field": {
 "delta": 0.0,

@@ -1,7 +1,7 @@
 {
   "format": "raycrafter-project",
   "format_version": 35,
-  "written_by": "RayCrafter 0.0.16.dev448+g0102b2564",
+  "written_by": "RayCrafter 0.0.16.dev458+g33f9950fa",
   "elements": [
     {
       "type": "black_box",
@@ -225,6 +225,7 @@
       "focal_length_percent",
       "centre_thickness_mm",
       "wedge_deg",
+      "turn_deg",
       "source"
     ],
     "monte_carlo_builds": 500,

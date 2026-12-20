@@ -31,6 +31,40 @@ RayCrafter, y section: EFL 50.000 mm, BFL 46.7036 mm; the x section has no power
 **Pass:** no `as_exported:` warning; Zemax's EFL 50.000 mm (its paraxial trace is in the y-z plane);
 the rays at the image within 1e-4 mm of RayCrafter's; the RMS spot radii within 1 %.
 
+## The light sheet (`light_sheet`, [raycrafter #439](https://github.com/raycrafter-optical-design/raycrafter/issues/439))
+
+At a line focus RayCrafter gives the light sheet's profile across it, along the light, from rays
+each a plane wave (Debye's integral in one dimension). Zemax's Physical Optics Propagation carries
+the wave itself, so it shares nothing with that. The files in `light_sheet/` are this design's
+export with the image plane moved along the light (its last thickness changed), written by
+`evaluation_tools/from_raycrafter/light_sheet_designs.py`. On each, POP of field 1, a uniform
+(Top Hat) beam as wide as the entrance pupil, from the entrance pupil to the image, on a 2048
+grid 100 mm wide at the start, so that at the line focus a pixel is about 0.27 um. Run on a design
+already run: `--only light_sheet`. Not yet run in Zemax.
+
+Expected (RayCrafter, field 0, across y through the middle of the beam; the waist is 0.160 mm
+before the image plane, 3.43 um FWHM, and the FWHM is within sqrt(2) of that from -0.207 to
+-0.082 mm):
+
+| Image moved (mm) | FWHM (um) | 1/e^2 width (um) |
+|---|---|---|
+| -0.30 | 17.210 | 25.447 |
+| -0.20 | 3.483 | 14.165 |
+| -0.16 | 3.429 | 13.596 |
+| -0.12 | 3.771 | 6.050 |
+| -0.08 | 4.912 | 7.486 |
+| +0.00 | 5.636 | 19.121 |
+| +0.10 | 11.101 | 75.824 |
+
+The widths are between the outermost crossings of their level, so they jump where a side lobe
+crosses it (the 1/e^2 width from -0.16 to -0.12 mm): the profile itself is what is compared first.
+
+**Pass** (`step_checks.py`): at every plane, POP's profile across the sheet (each to its peak)
+within 0.02 of RayCrafter's everywhere in +-60 um; each width within RayCrafter's widths at its
+level +-0.02, widened by 1 %; and at least 6 POP pixels across the FWHM. If POP's grid comes out
+coarser (it did not go to the far field across the sheet), the last fails first and the run says
+so: the array width is then to be changed, not the tolerances.
+
 ## Not asked
 
 The FFT MTF and the Wavefront Map are skipped (`sampling.skip`): the line focus gives the wavefront

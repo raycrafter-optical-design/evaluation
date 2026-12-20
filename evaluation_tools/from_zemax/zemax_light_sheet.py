@@ -1,0 +1,92 @@
+"""Zemax's Physical Optics Propagation (POP) through a cylinder's line focus, for
+``make_zemax_reference.py`` (raycrafter #439): is RayCrafter's light-sheet profile right?
+
+RayCrafter works out a light sheet's profile across its line focus from rays, each a plane wave
+(``raycrafter.core.light_sheet``). POP carries the wave itself, with diffraction at every
+surface, so it relies on nothing RayCrafter does. The copies of the design with the image plane
+moved along the light are written by ``evaluation_tools.from_raycrafter.light_sheet_designs`` and
+listed in the design's ``zemax_analyses.json`` (added to a run that exists with
+``--only light_sheet``)::
+
+    "light_sheet": {"files": ["light_sheet/a.zmx", ...], "sampling": 2048,
+                    "array_width_mm": 100.0, "reason": "..."}
+
+Each file is loaded and POP run from the entrance pupil to the image for field 1, a uniform beam
+as wide as the entrance pupil (``zemax_pop.run_pop_field``, which ran on Zemax for evaluation
+#160: its Top Hat beam is round). The array is ``array_width_mm`` wide at the start, wider than
+OpticStudio would make it: POP's grid at a far-field focus is wavelength x distance / width, and
+the sheet is a few um thin. Written: ``light_sheet/<name>_irradiance.csv.gz`` for each file, and
+``light_sheet/light_sheet_run.json`` with the settings POP had (the width it would have chosen
+too).
+
+NOT YET RUN IN ZEMAX: written on 2026-12-20 without OpticStudio at hand. If POP does not move to
+the far field across the sheet, its grid there stays as coarse as at the lens, which
+``light_sheet_designs.compare`` reports as too few pixels across the waist.
+"""
+
+from __future__ import annotations
+
+import logging
+from collections.abc import Callable
+from pathlib import Path
+from typing import Any
+
+from evaluation_tools.from_zemax.zemax_pop import DEFAULT_SAMPLING, run_pop_field
+
+LOG = logging.getLogger("make_zemax_reference")
+FOLDER = "light_sheet"
+
+
+def irradiance_name(relative: str) -> str:
+    """Where a file's irradiance is written, in the output folder: ``light_sheet/<stem>_...``."""
+    return f"{FOLDER}/{Path(relative).stem}_irradiance.csv.gz"
+
+
+def do_light_sheet(
+    run: Any, plan: dict[str, Any], design_dir: Path, open_file: Callable[[Path], Any]
+) -> None:
+    """POP of field 1 on each file of ``plan`` (``run`` is ``make_zemax_reference.Run``); a file
+    that fails is logged and recorded, and the others are still done."""
+    LOG.info("==== %s", FOLDER)
+    sampling = plan.get("sampling", DEFAULT_SAMPLING)
+    record: dict[str, Any] = {
+        "sampling": sampling,
+        "array_width_mm": plan["array_width_mm"],
+        "per_file": {},
+        "failed": [],
+    }
+    for name in plan["files"]:
+        entry: dict[str, Any] = {}
+        record["per_file"][name] = entry
+        step = f"light sheet {name}"
+        before = len(run.failed)
+        run.attempt(
+            step,
+            lambda name=name, entry=entry: one_file(run, name, plan, design_dir, open_file, entry),
+        )
+        if len(run.failed) > before:
+            record["failed"].append(step)
+    run.write_json(f"{FOLDER}/light_sheet_run.json", record)
+
+
+def one_file(
+    run: Any,
+    name: str,
+    plan: dict[str, Any],
+    design_dir: Path,
+    open_file: Callable[[Path], Any],
+    entry: dict[str, Any],
+) -> None:
+    """Open one file and write its POP irradiance; ``entry`` collects its settings."""
+    open_file(design_dir / name)
+    semi_diameter_mm = run.operand("EPDI") / 2.0
+    entry["semi_diameter_mm"] = semi_diameter_mm
+    run_pop_field(
+        run,
+        1,
+        {"sampling": plan.get("sampling", DEFAULT_SAMPLING)},
+        semi_diameter_mm,
+        entry,
+        array_width_mm=plan["array_width_mm"],
+        relative=irradiance_name(name),
+    )

@@ -15,10 +15,11 @@ in y), the second 90 degrees (power in x). A collimated 10 mm beam at 587.56 nm,
 
 A cylinder turned by 90 degrees: the export writes it as a `TOROIDAL` surface with no curvature
 in y and its radius of rotation 25.840 mm (power in x). The two sections focus apart, so the image
-is astigmatic and the rays at the image test both. As for `cylinder_pcx`, RayCrafter gives no
-field curvature, distortion or Seidel sums for cylinders yet
-([raycrafter #401](https://github.com/raycrafter-optical-design/raycrafter/issues/401)): those rows
-are "not compared", with its reason. The RMS wavefront against field is compared (raycrafter #400).
+is astigmatic and the rays at the image test both. RayCrafter gives field curvature and distortion
+for cylinders as Zemax works them out, each section on its own
+([raycrafter #401](https://github.com/raycrafter-optical-design/raycrafter/issues/401)); it gives
+no Seidel sums for them (those rows are "not compared", with its reason). The RMS wavefront
+against field is compared (raycrafter #400).
 
 ## Expected
 
@@ -29,6 +30,38 @@ chief ray at 0 and 0.87252 mm.
 
 **Pass:** no `as_exported:` warning; Zemax's EFL 50.000 mm (y-z plane); the rays at the image
 within 1e-4 mm of RayCrafter's, in x and y; the RMS spot radii within 1 %.
+
+## One lens out of place (`perturbed`, [raycrafter #402](https://github.com/raycrafter-optical-design/raycrafter/issues/402))
+
+RayCrafter's tolerance analysis builds trial designs with errors: a lens moved across the axis,
+tilted about the middle of its thickness, and (for a cylinder) turned about its own axis. The
+files in `perturbed/` are this design's export with coordinate breaks put round one lens, written
+by `evaluation_tools/from_raycrafter/perturbed_designs.py` from Zemax's documented conventions, not
+by RayCrafter. Zemax traces each file's rays to the image and gives each field's RMS wavefront
+(`RWCE`); then, with the first field alone, Quick Focus on the RMS wavefront (from the centroid),
+as RayCrafter's autofocus on the wavefront (one field). Run on a design already run:
+`--only perturbed`. Not yet run in Zemax: the Quick Focus criterion's name is looked up and
+read back.
+
+Expected (RayCrafter, the build with the same errors; the image at z = 73.4072 mm):
+
+| File | Errors | RMS wavefront 0 deg (waves) | 1 deg | Best focus by the wavefront, moved (mm) |
+|---|---|---|---|---|
+| `cylinder_crossed_pair.zmx` | none | 32.840 | 32.863 | +8.8059 |
+| `perturbed/lens1_decentre_y.zmx` | decentre y 0.2 mm | 32.840 | 32.847 | +8.8037 |
+| `perturbed/lens2_decentre_x.zmx` | decentre x 0.2 mm | 32.837 | 32.860 | +8.8049 |
+| `perturbed/lens1_tilt_x.zmx` | tilt about x 1 deg | 32.854 | 32.908 | +8.7966 |
+| `perturbed/lens2_tilt_y.zmx` | tilt about y 1 deg | 32.810 | 32.833 | +8.7968 |
+| `perturbed/lens1_turn.zmx` | turn 3 deg | 33.501 | 33.524 | +8.5839 |
+| `perturbed/lens2_turn.zmx` | turn 3 deg | 33.491 | 33.514 | +8.5787 |
+| `perturbed/lens2_all.zmx` | decentre x 0.2, y -0.1 mm, tilt about x 1 deg, turn -3 deg | 33.481 | 33.516 | +8.5769 |
+
+Before Zemax, the files were read by Optiland (the second lens rewritten so that Optiland 0.6.3
+reads it rightly) and traced as RayCrafter's builds to 5e-8 mm
+(`tests/test_unit/test_perturbed_designs.py`).
+
+**Pass** (`step_checks.py`): every ray at the image within 1e-5 mm of RayCrafter's, in x and y,
+and the same rays stopped; each RMS wavefront within 0.1 %; each best focus within 0.005 mm.
 
 ## Not asked
 

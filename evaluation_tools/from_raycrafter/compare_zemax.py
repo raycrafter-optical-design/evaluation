@@ -1137,11 +1137,17 @@ class Comparison:
         if is_not_yet_refusal(ours.unavailable_reason):  # a row with no verdict, and why
             return declined(ours.unavailable_reason)
         grid = zemax.grid_distortion_percent(self.folder / "grid_distortion.txt")
+        largest = abs(ours.max_distortion_percent)
+        if ours.magnification_x is not None:
+            # With a cylinder (raycrafter #401) the curve is the y-z section's alone, and only
+            # the grid's points have Zemax's Grid Distortion: the largest is of the grid. A
+            # design of revolution keeps the curve's and grid's largest, which matches Zemax's
+            # to 1e-6 % (the grid alone misses the curve's furthest point: up to 0.018 %).
+            mine = ours.grid_distortion_percent
+            mine = np.abs(mine[np.isfinite(mine)])
+            largest = float(mine.max()) if mine.size else float("nan")
         result: dict[str, Any] = {
-            "grid_largest_percent": {
-                "zemax": largest_size(grid),
-                "raycrafter": abs(ours.max_distortion_percent),
-            }
+            "grid_largest_percent": {"zemax": largest_size(grid), "raycrafter": largest}
         }
         if self.unit == "mm":
             x, y = self.zemax_curve("f_tan", "Distortion")
@@ -1176,6 +1182,11 @@ class Comparison:
             # the TWINKLE lenses Zemax's sign is turned; here there is none.)
             mine = shift[inside]
             theirs = self.parity * np.interp(ours.angles[inside], *self.zemax_curve("f_tan", curve))
+            if not np.isfinite(mine).any() and np.allclose(theirs, 0.0):
+                # A section with no power (a single cylinder's) comes to no focus: RayCrafter
+                # gives no curve, Zemax 0 at every angle (raycrafter #401).
+                result[name] = {"no_focus": True}
+                continue
             result[name] = {
                 "worst_difference_mm": worst(mine, theirs),
                 "worst_difference_from_axis_mm": worst(mine - mine[0], theirs - theirs[0]),

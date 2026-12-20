@@ -26,5 +26,19 @@
    "wavefront_map",
    "fft_mtf"
   ]
+ },
+ "light_sheet": {
+  "files": [
+   "light_sheet/image_m0.300.zmx",
+   "light_sheet/image_m0.200.zmx",
+   "light_sheet/image_m0.160.zmx",
+   "light_sheet/image_m0.120.zmx",
+   "light_sheet/image_m0.080.zmx",
+   "light_sheet/image_p0.000.zmx",
+   "light_sheet/image_p0.100.zmx"
+  ],
+  "sampling": 2048,
+  "array_width_mm": 100.0,
+  "reason": "raycrafter #439: the light sheet's profile across the line focus, by Physical Optics Propagation at planes through the waist (light_sheet_designs.py)"
  }
 }

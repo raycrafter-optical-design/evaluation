@@ -108,28 +108,34 @@ def field_curvature_rows(results: dict) -> list[dict]:
         if not is_not_yet_refusal(reason):
             return []
         return [not_given("Field curvature", f"RayCrafter gives none. Its reason: “{reason}”")]
-    fields = results["fields"]
     curvature = [results["field_curvature"][name] for name in ("tangential", "sagittal")]
     angles = results["field_curvature"]["angles_deg"]
+    unfocused = [
+        name
+        for name in ("tangential", "sagittal")
+        if results["field_curvature"][name].get("no_focus")
+    ]
+    curvature = [entry for entry in curvature if not entry.get("no_focus")]
+    no_focus_note = (
+        f". The {' and '.join(unfocused)} section has no power, so no focus: RayCrafter gives "
+        "no curve, Zemax 0"
+        if unfocused
+        else ""
+    )
     return [
         row(
             "Field curvature, change from the axis",
             largest_of(curvature, "worst_difference_from_axis_mm"),
             tolerances.FIELD_CURVATURE,
-            f"At {', '.join(f'{angle:g}' for angle in angles)}°, the angles RayCrafter plots",
+            f"At {', '.join(f'{angle:g}' for angle in angles)}°, the angles RayCrafter plots"
+            + no_focus_note,
         ),
         row(
             "Field curvature",
             largest_of(curvature, "worst_difference_mm"),
             tolerances.FIELD_CURVATURE,
-            "RayCrafter takes the best focus of a whole fan, Zemax that of rays near the chief "
-            "ray, so they differ with spherical aberration"
-            + (
-                ". Where rays are stopped, RayCrafter's fan loses them; Zemax's rays near "
-                "the chief ray do not see apertures"
-                if any(stops_rays(entry) for entry in fields)
-                else ""
-            ),
+            "Both from rays next to the chief ray (Coddington's focal lines, raycrafter #215), "
+            "which neither stops at an aperture" + no_focus_note,
         ),
     ]
 

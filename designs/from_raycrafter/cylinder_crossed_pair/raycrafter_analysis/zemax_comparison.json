@@ -1,8 +1,8 @@
 {
  "versions": {
   "optiland": "0.6.3",
-  "raycrafter": "0.0.16.dev448+g0102b2564",
-  "raycrafter_commit": "0102b2564f524cc13d14d1a9ab315088c83d89bf",
+  "raycrafter": "0.0.16.dev458+g33f9950fa",
+  "raycrafter_commit": "33f9950fa267d6fb2adbde6ac092adfdeb58104a",
   "zospy": "2.2.0",
   "opticstudio": "24.1.3"
  },
@@ -673,18 +673,53 @@
   }
  },
  "distortion": {
-  "declined": "Not yet for cylindrical lenses"
+  "grid_largest_percent": {
+   "zemax": 0.023219,
+   "raycrafter": 0.023216709843932145
+  },
+  "f_tan_worst_difference_percent": 2.6531787660974415e-10,
+  "f_tan_at_edge_percent": {
+   "zemax": -0.02670212957423594,
+   "raycrafter": -0.0267021293418192
+  },
+  "f_theta_worst_difference_percent": 1.6376562497581737e-10,
+  "f_theta_at_edge_percent": {
+   "zemax": -0.01654968984681727,
+   "raycrafter": -0.01654968971592006
+  }
  },
  "field_curvature": {
-  "declined": "Not yet for cylindrical lenses"
+  "angles_deg": [
+   0.0,
+   0.1,
+   0.2,
+   0.30000000000000004,
+   0.4,
+   0.5,
+   0.6000000000000001,
+   0.7000000000000001,
+   0.8,
+   0.9,
+   1.0
+  ],
+  "tangential": {
+   "worst_difference_mm": 0.00015664639400726765,
+   "worst_difference_from_axis_mm": 0.00015664639401984093
+  },
+  "sagittal": {
+   "worst_difference_mm": 2.220268413566373e-11,
+   "worst_difference_from_axis_mm": 2.2232882201933535e-11
+  }
  },
  "figs": {
   "layout": "figs/layout.png",
   "spots": "figs/spots.png",
   "ray_differences": "figs/ray_differences.png",
+  "grid_distortion": "figs/grid_distortion.png",
   "rms_vs_field": "figs/rms_vs_field.png",
   "wavefront_vs_field": "figs/wavefront_vs_field.png",
   "distortion": "figs/distortion.png",
+  "field_curvature": "figs/field_curvature.png",
   "mtf_field_1": "figs/mtf_field_1.png",
   "colour_mtf_field_1": "figs/colour_mtf_field_1.png",
   "mtf_field_2": "figs/mtf_field_2.png",

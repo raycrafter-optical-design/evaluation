@@ -18,12 +18,14 @@ REASON = "Not yet for cylindrical lenses"
 
 
 @pytest.mark.parametrize("design", ["cylinder_pcx", "cylinder_crossed_pair"])
-def test_raycrafter_declines_these_analyses_for_the_cylinder_designs(design):
-    # If RayCrafter starts giving them, the rows below become comparisons: update the pages.
+def test_raycrafter_gives_these_analyses_for_the_cylinder_designs(design):
+    # RayCrafter gives distortion and field curvature for cylinders from raycrafter #401 on, each
+    # section's: their rows are comparisons (``compare_zemax``). The declined rows below stay for
+    # a design whose RayCrafter still declines them.
     bench = Bench(empty=True)
     bench.load_project(find_design(design) / f"{design}.raycrafter")
-    assert bench.distortion().unavailable_reason == REASON
-    assert bench.field_curvature().unavailable_reason == REASON
+    assert bench.distortion().unavailable_reason == ""
+    assert bench.field_curvature().unavailable_reason == ""
     sweep = bench.wavefront_vs_field(0, max_angle_deg=1.0, points=3)
     # RayCrafter gives the wavefront of cylinders from raycrafter #400 on: either is right here,
     # so this holds on both sides of the pin's move past it.

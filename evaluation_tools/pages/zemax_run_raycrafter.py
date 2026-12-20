@@ -349,8 +349,8 @@ def raycrafter_distortion_rows(sweep: dict) -> list[dict]:
             "Field curvature",
             largest(curvature["worst_difference_mm"] for curvature in curvatures),
             tolerances.FIELD_CURVATURE,
-            "RayCrafter takes the best focus of a whole fan, Zemax that of rays near the "
-            "chief ray. Signs are opposite by convention",
+            "Both from rays next to the chief ray (raycrafter #215). Signs are opposite by "
+            "convention",
         ),
         row(
             "Field curvature, change from the axis",

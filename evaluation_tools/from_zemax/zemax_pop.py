@@ -124,12 +124,21 @@ def beam_parameters_of(settings: Any) -> dict[str, float]:
 
 
 def run_pop_field(
-    run: Any, field: int, plan: dict[str, Any], semi_diameter_mm: float, record: dict[str, Any]
+    run: Any,
+    field: int,
+    plan: dict[str, Any],
+    semi_diameter_mm: float,
+    record: dict[str, Any],
+    array_width_mm: float | None = None,
+    relative: str | None = None,
 ) -> None:
     """One field: a uniform beam as wide as the entrance pupil, from the entrance pupil to the
-    image, its irradiance saved as ``pop/field_<n>_irradiance.csv.gz``.
+    image, its irradiance saved as ``pop/field_<n>_irradiance.csv.gz`` (or ``relative``).
 
     ``record`` collects what the log should hold (``available``: the beam types and parameters).
+    ``array_width_mm`` replaces the array's width that OpticStudio works out, in x and y (the
+    light sheet's step, ``zemax_light_sheet.py``: a wider array at the lens is a finer one at a
+    line focus).
     """
     uniform, record["beam_types"] = uniform_beam_type(run)
     analysis = run.oss.Analyses.New_Analysis_SettingsFirst(
@@ -164,11 +173,21 @@ def run_pop_field(
         settings.DataType = run.zos.ZOSAPI.Analysis.PhysicalOptics.POPDataTypes.Irradiance
         settings.AutoCalculateBeamSampling()  # sets the array width from the beam and the system
         record["array_width_mm"] = [plain(float(settings.XWidth)), plain(float(settings.YWidth))]
+        if array_width_mm is not None:
+            record["array_width_auto_mm"] = record["array_width_mm"]
+            settings.XWidth = array_width_mm
+            settings.YWidth = array_width_mm
+            record["array_width_mm"] = [
+                plain(float(settings.XWidth)),
+                plain(float(settings.YWidth)),
+            ]
         analysis.ApplyAndWaitForCompletion()
         results = analysis.GetResults()
         for index in range(results.NumberOfMessages):
             run.warn(f"pop field {field}: Zemax says {results.GetMessageAt(index).Text!r}")
-        write_irradiance(run, f"{POP_FOLDER}/field_{field}_irradiance.csv.gz", results, field)
+        if relative is None:
+            relative = f"{POP_FOLDER}/field_{field}_irradiance.csv.gz"
+        write_irradiance(run, relative, results, field)
     finally:
         analysis.Close()
 

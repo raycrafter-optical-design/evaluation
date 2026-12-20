@@ -36,7 +36,7 @@
   </div>
   <p class="lede">Awaiting a Zemax run. A Newtonian whose vanes are at the instrument's own angle, off Zemax's arm directions, exported as a spider turned by coordinate breaks about z. The expected numbers are in zemax_analyses.md.</p>
   <div class="meta">
-    <span>RayCrafter dev <a href="https://github.com/raycrafter-optical-design/raycrafter/commit/0102b2564f524cc13d14d1a9ab315088c83d89bf">0102b256</a></span>
+    <span>RayCrafter dev <a href="https://github.com/raycrafter-optical-design/raycrafter/commit/33f9950fa267d6fb2adbde6ac092adfdeb58104a">33f9950f</a></span>
     <span>Zemax <b>24.1.3</b></span>
     <span>λ <b>0.55 µm</b></span>
     <span>Zemax run <b>2026-12-17 00:20</b></span>
@@ -61,7 +61,7 @@
 <section id="verdict">
   <h2>RayCrafter against Zemax</h2>
   <div class="callout warn"><strong class="h">This is RayCrafter's development branch</strong>
-  <p>Commit <a href="https://github.com/raycrafter-optical-design/raycrafter/commit/0102b2564f524cc13d14d1a9ab315088c83d89bf">0102b256</a> of <code>dev</code>, not the release on PyPI.</p></div>
+  <p>Commit <a href="https://github.com/raycrafter-optical-design/raycrafter/commit/33f9950fa267d6fb2adbde6ac092adfdeb58104a">33f9950f</a> of <code>dev</code>, not the release on PyPI.</p></div>
   <p>The <code>.zmx</code> was exported at
   <a href="https://github.com/raycrafter-optical-design/raycrafter/commit/11901e848b21f3be877cfbd977419b619f94e86d">11901e84</a>.</p>
   <p>RayCrafter opens the project itself; Zemax (OpticStudio
@@ -104,7 +104,7 @@
     <tr><td><a class="row-link" href="#fig-distortion">Distortion, f-tan</a><span class="src">At the largest field: Zemax -1.16e-08 %, RayCrafter -1.584e-09 %</span></td><td class="num">1.04e−08 percentage points</td><td class="num">0.005 / 0.05 percentage points</td><td><span class="chip ok">Match</span></td></tr>
     <tr><td><a class="row-link" href="#fig-distortion">Distortion, f-theta</a><span class="src">At the largest field: Zemax 0.002539 %, RayCrafter 0.002539 %</span></td><td class="num">1.04e−08 percentage points</td><td class="num">0.005 / 0.05 percentage points</td><td><span class="chip ok">Match</span></td></tr>
     <tr><td><a class="row-link" href="#fig-field_curvature">Field curvature, change from the axis</a><span class="src">At 0, 0.05, 0.1, 0.15, 0.2, 0.25, 0.3, 0.35, 0.4, 0.45, 0.5°, the angles RayCrafter plots</span></td><td class="num">0.000654 mm</td><td class="num">0.01 / 0.05528 mm</td><td><span class="chip ok">Match</span></td></tr>
-    <tr><td><a class="row-link" href="#fig-field_curvature">Field curvature</a><span class="src">RayCrafter takes the best focus of a whole fan, Zemax that of rays near the chief ray, so they differ with spherical aberration. Where rays are stopped, RayCrafter&#x27;s fan loses them; Zemax&#x27;s rays near the chief ray do not see apertures</span></td><td class="num">0.000654 mm</td><td class="num">0.01 / 0.05528 mm</td><td><span class="chip ok">Match</span></td></tr>
+    <tr><td><a class="row-link" href="#fig-field_curvature">Field curvature</a><span class="src">Both from rays next to the chief ray (Coddington&#x27;s focal lines, <a href="https://github.com/raycrafter-optical-design/raycrafter/issues/215">raycrafter #215</a>), which neither stops at an aperture</span></td><td class="num">0.000654 mm</td><td class="num">0.01 / 0.05528 mm</td><td><span class="chip ok">Match</span></td></tr>
   </tbody></table></div>
   </details>
   <div class="callout info"><strong class="h">Not compared</strong><p><strong>Fold mirrors: half widths of the outline</strong>: Not compared: no Zemax_layouts/layouts.json</p><p><strong>RMS spot against focus</strong>: Some rays are stopped, and Zemax&#x27;s RMS operands count them all the same, so there is no number of Zemax&#x27;s to compare with</p><p><strong>RMS spot against field</strong>: Some rays are stopped, and Zemax&#x27;s RMS operands count them all the same, so there is no number of Zemax&#x27;s to compare with</p><p><strong>RMS wavefront against field</strong>: Some rays are stopped, and Zemax&#x27;s RMS operands count them all the same, so there is no number of Zemax&#x27;s to compare with</p></div>

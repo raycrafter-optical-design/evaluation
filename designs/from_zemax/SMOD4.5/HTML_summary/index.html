@@ -133,7 +133,7 @@
 <section id="verdict-raycrafter">
   <h2>RayCrafter against Zemax</h2>
   <div class="callout warn"><strong class="h">This is RayCrafter's development branch</strong>
-  <p>Commit <a href="https://github.com/raycrafter-optical-design/raycrafter/commit/0102b2564f524cc13d14d1a9ab315088c83d89bf">0102b256</a> of <code>dev</code>, not the release on PyPI.</p></div>
+  <p>Commit <a href="https://github.com/raycrafter-optical-design/raycrafter/commit/33f9950fa267d6fb2adbde6ac092adfdeb58104a">33f9950f</a> of <code>dev</code>, not the release on PyPI.</p></div>
 
   <p>The rows below are on a system with a flat image.</p>
   <div class="tally"><div><b style="color:var(--ok)">12</b><span>matching</span></div><div><b style="color:var(--warn)">1</b><span>partial</span></div><div><b style="color:var(--bad)">1</b><span>failing</span></div><div><b style="color:var(--accent)">2</b><span>can be improved</span></div><div><b style="color:var(--unsure)">1</b><span>Zemax unsure</span></div></div>
@@ -162,7 +162,7 @@
     <tr><td><a class="row-link" href="#fig-mtf_field_1">MTF plot (one wavelength)</a><span class="src">Zemax unsure at 6.5 deg, 7 deg, 10 deg: its own FFT and Huygens MTFs differ by 0.092, 0.094, 0.124, over S (0.03), so neither is a reference (see Zemax against itself). Against Zemax&#x27;s Huygens MTF, not its FFT MTF, at 6.5 deg, 7 deg, 10 deg, where Zemax&#x27;s own rays do not follow the pupil mapping the FFT MTF assumes (<a href="https://github.com/raycrafter-optical-design/evaluation/issues/86">evaluation #86</a>). Difference from the Huygens MTF 0.060, 0.065, 0.120</span><details class="more"><summary>More detail</summary>Evaluation #160. The difference from the MTF compared at those fields is 0.060, 0.065, 0.120. A third method, Zemax&#x27;s Physical Optics Propagation, is run where the design asks for it (make_zemax_reference.py, &quot;pop&quot;), stored and shown, not scored The FFT MTF takes the pupil index as linear in the direction cosine; Zemax&#x27;s rays depart from that by 0.071, 0.073, 0.090, from a plane fit of L and M on px, py, over half their range (limit 0.005). The Huygens MTF follows the rays&#x27; own directions, but gives every ray the same amplitude, so it weights the pupil by the density of rays in direction cosine where conservation of energy gives its square root, so it is itself approximate. The difference from the FFT MTF, not scored there, is 0.039, 0.040, 0.085 (https://github.com/raycrafter-optical-design/evaluation/issues/86) Zemax&#x27;s own FFT and Huygens MTFs differ from each other by 0.092, 0.094, 0.124 at 6.5 deg, 7 deg, 10 deg (largest of the two azimuths)</details></td><td class="num">0.1201</td><td class="num">0.005 / 0.03</td><td><span class="chip unsure">Zemax unsure</span></td></tr>
     <tr><td><a class="row-link" href="#fig-distortion">Distortion, f-tan and f-theta</a></td><td class="num">1.96e−08 percentage points</td><td class="num">0.005 / 0.05 percentage points</td><td><span class="chip ok">Match</span></td></tr>
     <tr><td><a class="row-link" href="#fig-distortion">Grid distortion, largest</a></td><td class="num">4.9e−07 percentage points</td><td class="num">0.005 / 0.05 percentage points</td><td><span class="chip ok">Match</span></td></tr>
-    <tr><td><a class="row-link" href="#fig-field_curvature">Field curvature</a><span class="src">RayCrafter takes the best focus of a whole fan, Zemax that of rays near the chief ray. Signs are opposite by convention</span></td><td class="num">1.71e−06 mm</td><td class="num">0.01 / 0.01 mm</td><td><span class="chip ok">Match</span></td></tr>
+    <tr><td><a class="row-link" href="#fig-field_curvature">Field curvature</a><span class="src">Both from rays next to the chief ray (<a href="https://github.com/raycrafter-optical-design/raycrafter/issues/215">raycrafter #215</a>). Signs are opposite by convention</span></td><td class="num">1.71e−06 mm</td><td class="num">0.01 / 0.01 mm</td><td><span class="chip ok">Match</span></td></tr>
     <tr><td><a class="row-link" href="#fig-field_curvature">Field curvature, change from the axis</a></td><td class="num">1.71e−06 mm</td><td class="num">0.01 / 0.01 mm</td><td><span class="chip ok">Match</span></td></tr>
   </tbody></table></div>
   </details>
@@ -571,7 +571,7 @@ uv run python -m evaluation_tools.build_summary                # regenerates all
   </details>
 </section>
 
-<footer>Generated 2026-12-20. Optiland 0.6.3; RayCrafter 0.0.16.dev448+g0102b2564 (commit 0102b2564f, with Optiland 0.6.3). Zemax values come from the exported plots in <code>Authors_reference_output/</code>.</footer>
+<footer>Generated 2026-12-20. Optiland 0.6.3; RayCrafter 0.0.16.dev458+g33f9950fa (commit 33f9950fa2, with Optiland 0.6.3). Zemax values come from the exported plots in <code>Authors_reference_output/</code>.</footer>
 </main>
 </div>
 

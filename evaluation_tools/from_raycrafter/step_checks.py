@@ -22,6 +22,16 @@ Passes (``sections``, the cylinder designs of ``cylinder_designs``): each sectio
 back focal length at each wavelength, by Zemax's paraxial ray and by its near-axis real ray,
 within 0.01 % or ``FOCUS_TOLERANCE_MM`` of RayCrafter's (``cylinder_focus.section_summaries``, from
 the saved project); ``EFLX`` and ``EFLY`` against the d line's effective focal lengths.
+
+Passes (``perturbed``, ``cylinder_crossed_pair`` with one lens out of place, raycrafter #402):
+those of ``perturbed_designs.compare``: every ray at the image within its ``RAY_TOLERANCE_MM`` of
+RayCrafter's build with the same errors, the same rays stopped, each field's RMS wavefront and
+the best focus by the wavefront as close as it says.
+
+Passes (``light_sheet``, ``cylinder_pcx`` by Physical Optics Propagation at planes through its
+line focus, raycrafter #439): those of ``light_sheet_designs.compare``: at each plane the profile
+across the sheet within ``PROFILE_TOLERANCE`` of RayCrafter's, its FWHM and 1/e^2 width within
+their bands, and POP's grid fine enough across the sheet.
 """
 
 from __future__ import annotations
@@ -36,7 +46,13 @@ from typing import Any
 import numpy as np
 from raycrafter.api import Bench
 
-from evaluation_tools.from_raycrafter import cylinder_designs, refractor_designs, sct_designs
+from evaluation_tools.from_raycrafter import (
+    cylinder_designs,
+    light_sheet_designs,
+    perturbed_designs,
+    refractor_designs,
+    sct_designs,
+)
 
 FROM_RAYCRAFTER = sct_designs.FROM_RAYCRAFTER
 OUTPUT_NAME = "zemax_step_checks.json"
@@ -290,6 +306,86 @@ def cylinder_checks(design: cylinder_designs.CylinderDesign) -> dict[str, Any]:
     return {"design": design.name, "checks": checks}
 
 
+def perturbed_checks() -> dict[str, Any]:
+    """Every pass of the ``perturbed`` step (``perturbed_designs.compare``) as checks."""
+    checks = []
+    for result in perturbed_designs.compare():
+        name = result["file"]
+        worst = result["ray_worst_difference_mm"]
+        rays = check(
+            f"{name}: worst ray at the image of {result['rays_compared']} (mm)",
+            worst,
+            0.0,
+            perturbed_designs.RAY_TOLERANCE_MM,
+            False,
+        )
+        rays["pass"] = bool(
+            result["rays_compared"] > 0
+            and result["rays_stopped_differently"] == 0
+            and worst <= perturbed_designs.RAY_TOLERANCE_MM
+        )
+        checks.append(rays)
+        for entry in result["rms_wavefront_waves"]:
+            found = check(
+                f"{name}: RMS wavefront of field {entry['field']} (waves)",
+                entry["zemax"],
+                entry["raycrafter"],
+                perturbed_designs.WAVEFRONT_SHARE,
+                True,
+            )
+            found["pass"] = entry["passes"]
+            checks.append(found)
+        shift = result["focus_shift_mm"]
+        checks.append(
+            check(
+                f"{name}: best focus by the wavefront, moved (mm)",
+                shift["zemax"],
+                shift["raycrafter"],
+                perturbed_designs.FOCUS_TOLERANCE_MM,
+                False,
+            )
+        )
+    return {"design": perturbed_designs.DESIGN, "checks": checks}
+
+
+def light_sheet_checks() -> dict[str, Any]:
+    """Every pass of the ``light_sheet`` step (``light_sheet_designs.compare``) as checks."""
+    checks = []
+    for result in light_sheet_designs.compare():
+        plane = f"image moved {result['plane_mm']:+.2f} mm"
+        profile = check(
+            f"{plane}: profile across the sheet, worst difference (of the peak)",
+            result["profile_worst_difference"],
+            0.0,
+            light_sheet_designs.PROFILE_TOLERANCE,
+            False,
+        )
+        profile["pass"] = result["profile_passes"]
+        checks.append(profile)
+        for key, words in (("fwhm_um", "FWHM"), ("e2_width_um", "1/e^2 width")):
+            entry = result[key]
+            width = check(
+                f"{plane}: {words} (um)",
+                entry["zemax"],
+                entry["raycrafter"],
+                light_sheet_designs.WIDTH_SHARE,
+                True,
+            )
+            width["band"] = entry["band"]
+            width["pass"] = entry["passes"]
+            checks.append(width)
+        sampling = check(
+            f"{plane}: POP's pixels across the FWHM",
+            result["pop_pixels_across_fwhm"],
+            light_sheet_designs.FEWEST_PIXELS_ACROSS,
+            0.0,
+            False,
+        )
+        sampling["pass"] = result["sampling_passes"]
+        checks.append(sampling)
+    return {"design": light_sheet_designs.DESIGN, "checks": checks}
+
+
 def strehl_estimate(rms_wavefront_waves: float) -> float:
     """The Marechal estimate of the Strehl ratio, exp(-(2 pi sigma)^2), for a small wavefront RMS."""
     return math.exp(-((2 * math.pi * rms_wavefront_waves) ** 2))
@@ -383,6 +479,10 @@ def main(argv: list[str] | None = None) -> None:
     for design in cylinder_designs.DESIGNS:
         if chosen(design.name, "sections"):
             write(FROM_RAYCRAFTER / design.name, cylinder_checks(design))
+    if chosen(perturbed_designs.DESIGN, "perturbed"):
+        write(perturbed_designs.DESIGN_DIR, perturbed_checks())
+    if chosen(light_sheet_designs.DESIGN, "light_sheet"):
+        write(light_sheet_designs.DESIGN_DIR, light_sheet_checks())
 
 
 def write(folder: Path, record: dict[str, Any]) -> None:

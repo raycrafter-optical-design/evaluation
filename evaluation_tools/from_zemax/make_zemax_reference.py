@@ -134,7 +134,9 @@ from evaluation_tools.from_zemax.zemax_image_simulation import (  # noqa: E402
 from evaluation_tools.from_zemax.zemax_light_guide import (  # noqa: E402
     trace_light_guide_rays,
 )
+from evaluation_tools.from_zemax.zemax_light_sheet import do_light_sheet  # noqa: E402
 from evaluation_tools.from_zemax.zemax_optimise import do_optimise, optimise_plan  # noqa: E402
+from evaluation_tools.from_zemax.zemax_perturbed import do_perturbed  # noqa: E402
 from evaluation_tools.from_zemax.zemax_pop import do_pop, pop_plan  # noqa: E402
 from evaluation_tools.from_zemax.zemax_probe import do_probe  # noqa: E402
 from evaluation_tools.from_zemax.zemax_rays import (  # noqa: E402
@@ -155,9 +157,11 @@ from evaluation_tools.from_zemax.zemax_settings import (  # noqa: E402
     FLOAT_BY_STOP,
     IMAGE_SIMULATION,
     LIGHT_GUIDE_RAYS,
+    LIGHT_SHEET,
     OPTIMISE,
     OUTPUT_FOLDER,
     PARAXIAL_OPD_MODE_0,
+    PERTURBED,
     POP,
     PROBE,
     QUICK_FOCUS,
@@ -1088,6 +1092,21 @@ def do_probe_step(run: Run, source: Path) -> None:
     do_probe(run, run.settings[PROBE], source.parent, lambda path: open_design(run, path))
 
 
+def do_perturbed_step(run: Run, source: Path) -> None:
+    """The copies of the design with one lens out of place that its ``perturbed`` settings name
+    (``zemax_perturbed.py``, raycrafter #402); the files are beside the design's own."""
+    do_perturbed(run, run.settings[PERTURBED], source.parent, lambda path: open_design(run, path))
+
+
+def do_light_sheet_step(run: Run, source: Path) -> None:
+    """POP through the copies of the design with the image moved that its ``light_sheet``
+    settings name (``zemax_light_sheet.py``, raycrafter #439); the files are beside the design's
+    own."""
+    do_light_sheet(
+        run, run.settings[LIGHT_SHEET], source.parent, lambda path: open_design(run, path)
+    )
+
+
 def scan_fields(run: Run, relative: str, largest: float, unit: str, wavelength: int) -> None:
     """Numbers along y, from the axis to the largest field, at one wavelength."""
     scan = []
@@ -1340,6 +1359,8 @@ def do_design(
         SECTIONS: lambda: do_sections_step(run, source),
         OPTIMISE: lambda: do_optimise_step(run, source),
         PROBE: lambda: do_probe_step(run, source),
+        PERTURBED: lambda: do_perturbed_step(run, source),
+        LIGHT_SHEET: lambda: do_light_sheet_step(run, source),
         EVALUATION_PLANE: lambda: do_evaluation_plane(run, source, EVALUATION_PLANE),
         EVALUATION_PLANE_WHOLE: lambda: do_evaluation_plane_whole(
             run, source, EVALUATION_PLANE_WHOLE
@@ -1430,6 +1451,8 @@ ADDED_STEP_FUNCTIONS = {
     SECTIONS: do_sections_step,
     OPTIMISE: do_optimise_step,
     PROBE: do_probe_step,
+    PERTURBED: do_perturbed_step,
+    LIGHT_SHEET: do_light_sheet_step,
 }
 
 
@@ -1520,7 +1543,8 @@ def main() -> int:
         choices=list(ADDED_STEP_FUNCTIONS),
         help="only this analysis, added to a design already run (pop: Physical Optics "
         "Propagation; image_simulation: Zemax's images of a chessboard; spider: the spider "
-        "checked with rays; probe: other exports traced; each where its "
+        "checked with rays; probe: other exports traced; perturbed: copies with a lens out "
+        "of place; light_sheet: POP through a line focus; each where its "
         "zemax_analyses.json asks for it); the run is not replaced",
     )
     options = parser.parse_args()

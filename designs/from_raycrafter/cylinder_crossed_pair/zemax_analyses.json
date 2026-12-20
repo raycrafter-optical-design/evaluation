@@ -26,5 +26,22 @@
    "wavefront_map",
    "fft_mtf"
   ]
+ },
+ "perturbed": {
+  "files": [
+   "cylinder_crossed_pair.zmx",
+   "perturbed/lens1_decentre_y.zmx",
+   "perturbed/lens2_decentre_x.zmx",
+   "perturbed/lens1_tilt_x.zmx",
+   "perturbed/lens2_tilt_y.zmx",
+   "perturbed/lens1_turn.zmx",
+   "perturbed/lens2_turn.zmx",
+   "perturbed/lens2_all.zmx"
+  ],
+  "fields_hy": [
+   0.0,
+   1.0
+  ],
+  "reason": "raycrafter #402: the tolerance analysis's builds (a lens decentred, tilted, turned about its axis) against Zemax's; see evaluation_tools/from_raycrafter/perturbed_designs.py"
  }
 }
