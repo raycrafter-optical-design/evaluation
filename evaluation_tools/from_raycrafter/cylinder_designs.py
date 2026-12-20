@@ -181,6 +181,13 @@ def settings(design: CylinderDesign) -> dict:
             "huygens_image_delta_um": 1.0,
             # The faster section is f/6.25: its cutoff at the d line is 272 cycles/mm.
             "mtf_max_per_mm": 300.0,
+            # Zemax's own rays depart from a plane in the pupil by 0.013 (the f/6.25 section's
+            # spherical aberration), over the 0.005 where its FFT MTF is itself an
+            # approximation (``zemax_settings.huygens_mtf_analysis``): its Huygens MTF as well.
+            # A window of 853 um (Nyquist at 300 cycles/mm) against a spot about 150 um across.
+            "huygens_mtf": True,
+            "huygens_mtf_pupil": "S_256x256",
+            "huygens_mtf_image": "S_512x512",
             "focus_range_mm": 0.5,
             "encircled_energy": True,
         },
@@ -267,7 +274,9 @@ def markdown(design: CylinderDesign, numbers: dict) -> str:
         f"## What is tested ([raycrafter #365]({ISSUE}))",
         "",
         f"{record['tests']} The standard set (rays, spots, fans, wavefront, Strehl ratio, MTF, "
-        "encircled energy) and the `sections` step: each section's effective and back focal "
+        "encircled energy), Zemax's Huygens MTF beside its FFT MTF (its rays depart from a "
+        "plane in the pupil by 0.013), and the `sections` step: each section's effective and "
+        "back focal "
         "lengths at d, F and C by a paraxial ray and a near-axis real ray, and `EFLX` / `EFLY`. "
         "Zemax's own first-order data (`EFFL`, pupils) are of the y-z section alone.",
         "",

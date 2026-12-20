@@ -11,7 +11,7 @@ Thorlabs LK1662L1-A and ACY254-100-A, turned 90 degrees (power in x), 47.7975 mm
 
 ## What is tested ([raycrafter #365](https://github.com/raycrafter-optical-design/raycrafter/issues/365))
 
-The same turned 90 degrees, power in x, so the 0.5 degree field lies along the cylinders' axes, and the rectangular LK1662L1-A is turned with them. Catalogue cylinders as RayCrafter reads them from the vendor's files (raycrafter #365): a rectangle, a cylindrical achromat of two glasses, both sections' focal lengths at three wavelengths. The standard set (rays, spots, fans, wavefront, Strehl ratio, MTF, encircled energy) and the `sections` step: each section's effective and back focal lengths at d, F and C by a paraxial ray and a near-axis real ray, and `EFLX` / `EFLY`. Zemax's own first-order data (`EFFL`, pupils) are of the y-z section alone.
+The same turned 90 degrees, power in x, so the 0.5 degree field lies along the cylinders' axes, and the rectangular LK1662L1-A is turned with them. Catalogue cylinders as RayCrafter reads them from the vendor's files (raycrafter #365): a rectangle, a cylindrical achromat of two glasses, both sections' focal lengths at three wavelengths. The standard set (rays, spots, fans, wavefront, Strehl ratio, MTF, encircled energy), Zemax's Huygens MTF beside its FFT MTF (its rays depart from a plane in the pupil by 0.013), and the `sections` step: each section's effective and back focal lengths at d, F and C by a paraxial ray and a near-axis real ray, and `EFLX` / `EFLY`. Zemax's own first-order data (`EFFL`, pupils) are of the y-z section alone.
 
 ## Expected (RayCrafter, branch `cylinder-catalogues-365`)
 
