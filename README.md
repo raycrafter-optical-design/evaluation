@@ -59,9 +59,12 @@ uv sync --extra dev
 uv run pre-commit install                                 # once, before your first commit
 uv run python -m evaluation_tools.build_summary           # rebuild every page
 python3 -m http.server                                    # preview at http://localhost:8000
+uv run python -m evaluation_tools.publish_pages           # publish the site (gh-pages)
 ```
 
-The generated HTML is committed, so GitHub Pages needs no build step. RayCrafter is pinned to one
+The pages and figures are generated and not committed: `publish_pages.py` pushes them to the
+`gh-pages` branch, which GitHub Pages serves, as one commit with no history. To keep a clone from
+fetching that branch: `git config remote.origin.fetch '+refs/heads/main:refs/remotes/origin/main'`. RayCrafter is pinned to one
 commit in `pyproject.toml`, and every result records which RayCrafter and Optiland made it.
 
 [`DEVELOPING.md`](DEVELOPING.md) has the layout of the repository and the commands that run each

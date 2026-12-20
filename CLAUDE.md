@@ -3,7 +3,8 @@
 This repository holds the evidence for how well Optiland, and then RayCrafter, reproduce Zemax
 OpticStudio, one optical design at a time. It is a support repository for RayCrafter. The code
 is written mainly by coding agents, but it must be readable and maintainable by people who use
-little or no AI. The generated HTML summaries are served by GitHub Pages from the repo root.
+little or no AI. The site (the HTML summaries and their figures) is generated, not committed:
+`publish_pages.py` pushes it to the `gh-pages` branch, which GitHub Pages serves.
 
 
 # Who owns what
@@ -113,8 +114,12 @@ Optiland problems and their reproductions, and `log.md` the decisions.
   `<!--more-->` in a design's prose (`pages/concise.py`) or `DETAIL_MARK` in a generated row note
   (`pages/rows.py`), shown collapsed as "More detail"; the verdict, key numbers and cause stay
   visible. `tests/test_unit/test_note_length.py` fails on a longer block.
-- **Generated HTML is committed.** After changing analysis output or the template, run
-  `build_summary.py` and commit the result. CI does not build anything.
+- **The site is generated, not committed.** The figures (drawn by the comparisons) and the pages
+  (`build_summary.py`) are git-ignored. After changing analysis output or a template, commit the
+  data to `main`, then run `publish_pages.py`: it builds the pages, refuses if a page links to a
+  missing file, and replaces `gh-pages` with one commit (no history). Publish only from a
+  checkout where the analyses were run at the pin committed. CI builds the pages for the tests
+  only.
 - **Optiland** is pinned to the same minor version as RayCrafter. Local patches to Optiland live
   only in `from_zemax/load_system.py`, each with a comment linking the upstream issue. Every problem found
   goes in `upstream/optiland_issues_found.md`, with a stand-alone `upstream/repro_*.py` for every
@@ -123,8 +128,8 @@ Optiland problems and their reproductions, and `log.md` the decisions.
   are of little use. Before running or publishing any RayCrafter analysis, move the pin in
   `pyproject.toml` to the latest commit of the branch RayCrafter is developed on (currently
   `dev`; check `git log origin/dev`), not only when something breaks.
-- **A newer RayCrafter** means a new commit in `pyproject.toml`, re-run analyses and rebuilt
-  pages, committed together. Never commit results made from an unpinned checkout.
+- **A newer RayCrafter** means a new commit in `pyproject.toml` and the re-run analyses' data,
+  committed together, then the site published (`publish_pages.py`). Never commit results made from an unpinned checkout.
   Re-read the prose (`lede`, `not_working`, `findings`, `template.html`) of every design whose
   verdicts moved: `tests/test_unit/test_design_prose.py` catches a stale number or a closed issue
   called open, not a changed story.
@@ -170,8 +175,8 @@ Optiland problems and their reproductions, and `log.md` the decisions.
 More than one person works here, each with their own coding agent. "The human" below means the
 person you are working with in this session; they approve what needs approval.
 
-- **Branches.** There is only `main`, and GitHub Pages serves it, so whatever is on `main` is
-  published. There is no `dev` branch: nothing is released from here, so it would only make the
+- **Branches.** There is only `main` (and `gh-pages`, written only by `publish_pages.py`, which
+  publishes a commit that is on `main`). There is no `dev` branch: nothing is released from here, so it would only make the
   site lag. Small changes (a typo, a page's wording, a link, a log entry) go straight onto
   `main` and may be pushed without asking. Anything larger goes on a short-lived branch, named
   for what it does, with a pull request into `main`; delete the branch once it is merged. Always

@@ -5,7 +5,7 @@
 ## Checks
 
 - [ ] `uv run pre-commit run --all-files` and `uv run pytest` pass
-- [ ] Pages rebuilt with `build_summary.py` if analysis output or a template changed
+- [ ] Site published with `publish_pages.py` (after merging) if analysis output or a template changed
 - [ ] `DEVELOPING.md` ("Layout") updated if a file or module was added, moved or removed
 - [ ] `log.md` entry, if a decision was made that someone might later ask "why?" about
 - [ ] No file in a `*_reference_output/` folder edited (new files only)

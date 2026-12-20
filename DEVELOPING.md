@@ -9,6 +9,9 @@ are in [`CLAUDE.md`](CLAUDE.md); what this repository is for is in [`README.md`]
 This is the only description of the layout: keep it up to date in the same commit when you add,
 move or remove a file or module.
 
+Everything marked "generated" below, and every figure (`figs/`, `*.png` of an analysis), is
+git-ignored: `publish_pages.py` publishes it to the `gh-pages` branch.
+
 ```
 lightbox.js                click-to-enlarge for every figure (loaded by every page)
 index.html, style.css      landing page (generated: four tiles and the summary graphs) and the shared style
@@ -39,6 +42,7 @@ evaluation_tools/
   plot_style.py            one colour and marker per program (Zemax red, RayCrafter blue, Optiland amber) on every plot
   refraction.py            undoing a refraction: a ray's direction before a surface, from Zemax's after it
   build_summary.py         builds every page, the landing page and the redirects
+  publish_pages.py         builds the site, gathers what the pages link to, pushes it to gh-pages
   failure_causes.py        the quantity and the cause of each partial or fail row, read from its note (rules and their test)
   failures_plots.py        the figures of failures/index.html (pages/failures_page.py builds the page)
   drift.py                 the drift guard: rows whose difference grew more than twice since the previous
@@ -294,6 +298,8 @@ uv run python -m evaluation_tools.from_raycrafter.compare_zemax   # designs made
 uv run python -m evaluation_tools.from_raycrafter.export_zmx            # .zmx of designs made in RayCrafter
 uv run python -m evaluation_tools.from_raycrafter.export_zmx --check    # only check that they are current
 uv run python -m evaluation_tools.build_summary                # all pages
+uv run python -m evaluation_tools.publish_pages --dry-run      # build, and check every link
+uv run python -m evaluation_tools.publish_pages                # publish the site to gh-pages
 uv run python -m evaluation_tools.scoreboard                   # counts and non-matching rows, as text
 python3 -m http.server                                         # preview at http://localhost:8000
 ```

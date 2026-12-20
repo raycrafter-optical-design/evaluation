@@ -8,8 +8,8 @@ For each design in ``designs/from_zemax/<name>/`` this fills ``HTML_summary/temp
 the design's result files (see ``pages/bespoke_page.py`` and ``pages/generic_page.py``) to give
 ``HTML_summary/index.html``. It then writes ``index.html`` in the repository root (a tile for
 each kind of design), a page for each kind (``designs/<kind>/index.html``), the upstream issues
-page (``upstream/index.html``) and the redirect pages at the designs' old addresses. The output is committed,
-so GitHub Pages needs no build step.
+page (``upstream/index.html``) and the redirect pages at the designs' old addresses. The output is
+git-ignored: ``publish_pages.py`` publishes it.
 
 For each design in ``designs/from_raycrafter/<name>/`` it writes ``HTML_summary/index.html`` from
 ``raycrafter_analysis/zemax_comparison.json`` (see ``pages/raycrafter_page.py``); one that Zemax

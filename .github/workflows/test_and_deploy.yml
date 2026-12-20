@@ -1,8 +1,8 @@
 name: tests
 
-# Lint and unit tests only. Nothing is built or published here: the HTML summaries are
-# generated locally by `evaluation_tools/build_summary.py` and committed, and GitHub Pages
-# serves the repository root.
+# Lint and unit tests only. Nothing is published here: the site is generated locally and
+# pushed to the gh-pages branch by `evaluation_tools/publish_pages.py`, which GitHub Pages
+# serves. The tests build the pages they read (tests/conftest.py).
 on:
   push:
     branches:

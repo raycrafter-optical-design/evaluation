@@ -94,3 +94,18 @@ designs/**/Zemax_reference_output/**/*.ZDA
 
 # Vendor files (black-box lenses): never committed; each design says where to download them
 designs/blackbox/*/vendor/
+
+# The site: generated, not committed. The comparisons draw the figures and build_summary.py
+# writes the pages; publish_pages.py pushes them to the gh-pages branch, which Pages serves.
+/index.html
+/upstream/index.html
+/failures/index.html
+/failures/figs/
+/progress/*.png
+/progress/by_design/
+/designs/*/index.html
+/designs/*/*/index.html
+/designs/*/*/HTML_summary/index.html
+/designs/*/*/HTML_summary/*.png
+/designs/*/*/raycrafter_analysis/**/*.png
+/designs/*/*/optiland_analysis/figs/
