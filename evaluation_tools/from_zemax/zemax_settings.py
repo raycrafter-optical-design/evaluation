@@ -53,6 +53,9 @@ PERTURBED = "perturbed"
 # POP through a cylinder's line focus at several planes (``zemax_light_sheet.py``, raycrafter
 # #439): opt-in and added like POP.
 LIGHT_SHEET = "light_sheet"
+# Zemax's Huygens MTF and a finer FFT MTF of chosen fields far from focus
+# (``zemax_mtf_reference.py``, raycrafter #440): opt-in and added like POP.
+MTF_REFERENCE = "mtf_reference"
 # Each section's focal lengths at each wavelength, for cylindrical lenses (``zemax_sections.py``,
 # raycrafter #365): opt-in and added like POP.
 SECTIONS = "sections"
@@ -67,6 +70,7 @@ ADDED_STEPS = (
     SECTIONS,
     PERTURBED,
     LIGHT_SHEET,
+    MTF_REFERENCE,
 )
 # A light guide's ray set traced through the exported file, in place of the field analyses (a
 # fibre end has none that mean anything): ``zemax_light_guide.py``, raycrafter #330.
@@ -753,6 +757,14 @@ def list_plan(design_dir: Path, settings: dict[str, Any]) -> None:
                 f"    on each of {', '.join(settings[PERTURBED]['files'])}: rays, RMS spot and "
                 "wavefront, then Quick Focus on the wavefront: perturbed/ (or alone, on a design "
                 "already run: --only perturbed). Not yet run in Zemax"
+            )
+            continue
+        if name == MTF_REFERENCE:
+            fields = ", ".join(str(field) for field in settings[MTF_REFERENCE]["fields"])
+            print(
+                f"    Huygens MTF and FFT MTF on a {settings[MTF_REFERENCE]['fft_pupil']} pupil of "
+                f"field {fields}: mtf_reference/ (or alone, on a design already run: --only "
+                "mtf_reference). Not yet run in Zemax"
             )
             continue
         if name == LIGHT_SHEET:

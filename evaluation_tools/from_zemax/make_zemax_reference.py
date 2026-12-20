@@ -135,6 +135,7 @@ from evaluation_tools.from_zemax.zemax_light_guide import (  # noqa: E402
     trace_light_guide_rays,
 )
 from evaluation_tools.from_zemax.zemax_light_sheet import do_light_sheet  # noqa: E402
+from evaluation_tools.from_zemax.zemax_mtf_reference import do_mtf_reference  # noqa: E402
 from evaluation_tools.from_zemax.zemax_optimise import do_optimise, optimise_plan  # noqa: E402
 from evaluation_tools.from_zemax.zemax_perturbed import do_perturbed  # noqa: E402
 from evaluation_tools.from_zemax.zemax_pop import do_pop, pop_plan  # noqa: E402
@@ -158,6 +159,7 @@ from evaluation_tools.from_zemax.zemax_settings import (  # noqa: E402
     IMAGE_SIMULATION,
     LIGHT_GUIDE_RAYS,
     LIGHT_SHEET,
+    MTF_REFERENCE,
     OPTIMISE,
     OUTPUT_FOLDER,
     PARAXIAL_OPD_MODE_0,
@@ -1107,6 +1109,13 @@ def do_light_sheet_step(run: Run, source: Path) -> None:
     )
 
 
+def do_mtf_reference_step(run: Run, source: Path) -> None:
+    """Zemax's Huygens MTF and a finer FFT MTF of the fields its ``mtf_reference`` settings name
+    (``zemax_mtf_reference.py``, raycrafter #440)."""
+    open_design(run, source)
+    do_mtf_reference(run, run.settings[MTF_REFERENCE], run.settings["sampling"])
+
+
 def scan_fields(run: Run, relative: str, largest: float, unit: str, wavelength: int) -> None:
     """Numbers along y, from the axis to the largest field, at one wavelength."""
     scan = []
@@ -1361,6 +1370,7 @@ def do_design(
         PROBE: lambda: do_probe_step(run, source),
         PERTURBED: lambda: do_perturbed_step(run, source),
         LIGHT_SHEET: lambda: do_light_sheet_step(run, source),
+        MTF_REFERENCE: lambda: do_mtf_reference_step(run, source),
         EVALUATION_PLANE: lambda: do_evaluation_plane(run, source, EVALUATION_PLANE),
         EVALUATION_PLANE_WHOLE: lambda: do_evaluation_plane_whole(
             run, source, EVALUATION_PLANE_WHOLE
@@ -1453,6 +1463,7 @@ ADDED_STEP_FUNCTIONS = {
     PROBE: do_probe_step,
     PERTURBED: do_perturbed_step,
     LIGHT_SHEET: do_light_sheet_step,
+    MTF_REFERENCE: do_mtf_reference_step,
 }
 
 
@@ -1544,8 +1555,9 @@ def main() -> int:
         help="only this analysis, added to a design already run (pop: Physical Optics "
         "Propagation; image_simulation: Zemax's images of a chessboard; spider: the spider "
         "checked with rays; probe: other exports traced; perturbed: copies with a lens out "
-        "of place; light_sheet: POP through a line focus; each where its "
-        "zemax_analyses.json asks for it); the run is not replaced",
+        "of place; light_sheet: POP through a line focus; mtf_reference: Huygens and finer "
+        "FFT MTF of chosen fields; each where its zemax_analyses.json asks for it); the run is "
+        "not replaced",
     )
     options = parser.parse_args()
     logging.basicConfig(level=logging.WARNING, format="%(message)s", stream=sys.stdout)

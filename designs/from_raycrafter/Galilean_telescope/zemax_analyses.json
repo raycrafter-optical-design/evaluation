@@ -28,5 +28,6 @@
  },
  "image_simulation": {
   "reason": "A chessboard's image beside RayCrafter's image simulation (evaluation #176): the design forms an image."
- }
+ },
+ "mtf_reference": {"fields": [2], "huygens_pupil": "S_512x512", "huygens_image": "S_512x512", "huygens_image_delta_um": [3.5], "fft_pupil": "S_2048x2048", "mtf_max_per_mm": 140.0, "reason": "raycrafter #440: which MTF is right far from focus. A Huygens window about 3 times the spot's diameter (largest spot radius 300 um), so a frequency step of about 1/1.8 mm; the FFT MTF again on a 2048 pupil"}
 }
