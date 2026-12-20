@@ -151,7 +151,14 @@ def raycrafter_profile(plane_mm: float, design_dir: Path = DESIGN_DIR):
 
 def compare(design_dir: Path = DESIGN_DIR) -> list[dict[str, Any]]:
     """For each plane: both FWHM and 1/e^2 widths, the largest difference between the profiles,
-    POP's pixels across RayCrafter's FWHM, and whether each passes."""
+    POP's pixels across RayCrafter's FWHM, and whether each passes.
+
+    Where POP was also run at a finer sampling (``light_sheet/sampling_<n>/``, the step's
+    ``sampling_check``), ``pop_spread`` is the largest difference between its two profiles, and
+    ``zemax_unsure`` says whether that is more than the profile's tolerance: POP has then not
+    settled, and cannot judge RayCrafter's profile there (on the first run it moved by 0.035 at
+    two planes away from the waist, where an exact integral, raycrafter #439, sided with neither
+    of its samplings)."""
     from raycrafter.core.light_sheet import full_width
 
     results = []
@@ -179,6 +186,7 @@ def compare(design_dir: Path = DESIGN_DIR) -> list[dict[str, Any]]:
                 "passes": bool(low <= zemax <= high),
             }
         worst = float(np.nanmax(np.abs(on_ours - ours))) if np.isfinite(on_ours).any() else np.nan
+        spread = pop_spread(design_dir, stem, ours_um, on_ours)
         pixel_um = float(np.median(np.diff(pop_um)))
         pixels_across = widths["fwhm_um"]["raycrafter"] / pixel_um
         results.append(
@@ -191,9 +199,23 @@ def compare(design_dir: Path = DESIGN_DIR) -> list[dict[str, Any]]:
                 "pop_pixel_um": pixel_um,
                 "pop_pixels_across_fwhm": pixels_across,
                 "sampling_passes": bool(pixels_across >= FEWEST_PIXELS_ACROSS),
+                "pop_spread": spread,
+                "zemax_unsure": bool(spread > PROFILE_TOLERANCE),
             }
         )
     return results
+
+
+def pop_spread(design_dir: Path, stem: str, ours_um: np.ndarray, pop_on_ours: np.ndarray) -> float:
+    """The largest difference between POP's profile and that of its finer sampling, on
+    RayCrafter's points; NaN if it was not run finer."""
+    finer = sorted((design_dir / OUTPUT).glob(f"sampling_*/{stem}_irradiance.csv.gz"))
+    if not finer:
+        return float("nan")
+    header, grid = read_irradiance(finer[-1])
+    finer_um, finer_profile = profile_across(header, grid)
+    on_ours = np.interp(ours_um, finer_um, finer_profile, left=np.nan, right=np.nan)
+    return float(np.nanmax(np.abs(on_ours - pop_on_ours)))
 
 
 def main() -> int:

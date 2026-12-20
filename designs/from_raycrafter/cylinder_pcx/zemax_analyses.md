@@ -44,28 +44,32 @@ computed apart ("Separate X/Y"), each with its own pilot beam. Run on a design a
 `--only light_sheet`. A first run (2026-12-20) without Separate X/Y kept the lens's 24 um pixels
 at the line focus, too coarse for a 3.4 um sheet; it was not kept.
 
-Second run (2026-12-20, Separate X/Y, 2048): POP has 18 to 114 pixels across the FWHM. At the five
-planes from -0.30 to 0 mm the FWHM agrees within 1 % and the 1/e^2 width within 1 %; the waist,
-3.46 um against RayCrafter's 3.43, at the same plane. The profiles agree within 0.012 of the peak
-but at -0.08 mm (0.034) and +0.10 mm (0.033, where the half maximum falls on a shoulder: FWHM 12.13
-against 11.10 um). The differences are narrow spikes in the fine ripples away from the waist;
-RayCrafter's profile there has converged to 0.001 (twice the rays, a phase step a quarter as
-large). `sampling_check` runs POP again at 4096 on those two planes, into
-`light_sheet/sampling_4096/`: does POP move towards RayCrafter? Not yet run in Zemax.
+Second run (2026-12-20, Separate X/Y, 2048, and 4096 on two planes): POP has 18 to 119 pixels
+across the FWHM. At five planes it settles and agrees with RayCrafter: profiles within 0.011 of the
+peak, FWHM and 1/e^2 widths within their bands, the waist 3.46 um at -0.16 mm in both. At -0.08 and
++0.10 mm, away from the waist, POP has not settled: its 2048 and 4096 profiles differ by 0.035 and
+0.033, more than the 0.02 allowed, so those two profile rows are "Zemax unsure" (each within 0.03
+of RayCrafter's). To decide them, the profile was worked out a third way, sharing nothing with
+either program: each ray traced by hand to the lens's flat back face and the wave there carried on
+by the exact 2D Rayleigh-Sommerfeld integral (converged to 2e-5). It showed that RayCrafter's sum
+then (each ray a plane wave, Debye's integral) was out by up to 0.034 away from the waist, missing
+the diffraction at the beam's edges: RayCrafter now uses the exact integral from the last element
+(raycrafter #439), within 0.001 of that calculation at all seven planes. POP's two samplings are
+0.026 and 0.061 from it at -0.08 mm, 0.029 and 0.061 at +0.10 mm.
 
-Expected (RayCrafter, field 0, across y through the middle of the beam; the waist is 0.160 mm
-before the image plane, 3.43 um FWHM, and the FWHM is within sqrt(2) of that from -0.207 to
--0.082 mm):
+Expected (RayCrafter, field 0, across y through the middle of the beam; the waist is 0.156 mm
+before the image plane, 3.46 um FWHM, and the FWHM is within sqrt(2) of that from -0.207 to
+-0.079 mm):
 
 | Image moved (mm) | FWHM (um) | 1/e^2 width (um) |
 |---|---|---|
-| -0.30 | 17.210 | 25.447 |
-| -0.20 | 3.483 | 14.165 |
-| -0.16 | 3.429 | 13.596 |
-| -0.12 | 3.771 | 6.050 |
-| -0.08 | 4.912 | 7.486 |
-| +0.00 | 5.636 | 19.121 |
-| +0.10 | 11.101 | 75.824 |
+| -0.30 | 17.094 | 25.486 |
+| -0.20 | 3.490 | 14.179 |
+| -0.16 | 3.463 | 13.631 |
+| -0.12 | 3.732 | 5.996 |
+| -0.08 | 4.869 | 7.483 |
+| +0.00 | 5.491 | 19.501 |
+| +0.10 | 11.591 | 77.539 |
 
 The widths are between the outermost crossings of their level, so they jump where a side lobe
 crosses it (the 1/e^2 width from -0.16 to -0.12 mm): the profile itself is what is compared first.

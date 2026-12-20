@@ -42,10 +42,10 @@ def test_the_committed_files_are_those_written_now_and_listed_in_the_settings(tm
         assert committed == designs.with_image_moved(original, plane_mm)
 
 
-def fake_pop_output(design_dir, stretch: float = 1.0) -> None:
+def fake_pop_output(design_dir, stretch: float = 1.0, folder: str = "") -> None:
     """POP's files as they would be if POP gave RayCrafter's profile (its offsets times
-    ``stretch``): rows across y, a 10 mm even beam along x."""
-    output = design_dir / designs.OUTPUT
+    ``stretch``): rows across y, a 10 mm even beam along x; in ``folder`` of the output's."""
+    output = design_dir / designs.OUTPUT / folder
     output.mkdir(parents=True)
     pixel_mm = 0.27e-3
     y_mm = (np.arange(601) - 300) * pixel_mm
@@ -89,3 +89,23 @@ def test_raycrafter_passes_against_its_own_profile_and_fails_one_5_percent_wider
     results = designs.compare(wider)
     assert not all(result["profile_passes"] for result in results)
     assert not all(result["fwhm_um"]["passes"] for result in results)
+
+
+def test_a_plane_where_pops_two_samplings_differ_is_zemax_unsure(tmp_path):
+    (tmp_path / f"{designs.DESIGN}.raycrafter").write_bytes(
+        (designs.DESIGN_DIR / f"{designs.DESIGN}.raycrafter").read_bytes()
+    )
+    fake_pop_output(tmp_path)
+    fake_pop_output(tmp_path, stretch=1.05, folder="sampling_4096")
+    results = designs.compare(tmp_path)
+    assert all(result["pop_spread"] > designs.PROFILE_TOLERANCE for result in results)
+    assert all(result["zemax_unsure"] and result["profile_passes"] for result in results)
+
+
+def test_without_a_finer_sampling_pop_is_taken_as_settled(tmp_path):
+    (tmp_path / f"{designs.DESIGN}.raycrafter").write_bytes(
+        (designs.DESIGN_DIR / f"{designs.DESIGN}.raycrafter").read_bytes()
+    )
+    fake_pop_output(tmp_path)
+    results = designs.compare(tmp_path)
+    assert all(np.isnan(result["pop_spread"]) and not result["zemax_unsure"] for result in results)

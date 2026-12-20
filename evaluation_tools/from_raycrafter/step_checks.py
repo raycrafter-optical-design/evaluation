@@ -31,7 +31,8 @@ the best focus by the wavefront as close as it says.
 Passes (``light_sheet``, ``cylinder_pcx`` by Physical Optics Propagation at planes through its
 line focus, raycrafter #439): those of ``light_sheet_designs.compare``: at each plane the profile
 across the sheet within ``PROFILE_TOLERANCE`` of RayCrafter's, its FWHM and 1/e^2 width within
-their bands, and POP's grid fine enough across the sheet.
+their bands, and POP's grid fine enough across the sheet. Where POP's two samplings differ by
+more than that tolerance, POP has not settled: its rows that differ say "unsure", not FAIL.
 """
 
 from __future__ import annotations
@@ -349,10 +350,13 @@ def perturbed_checks() -> dict[str, Any]:
 
 
 def light_sheet_checks() -> dict[str, Any]:
-    """Every pass of the ``light_sheet`` step (``light_sheet_designs.compare``) as checks."""
+    """Every pass of the ``light_sheet`` step (``light_sheet_designs.compare``) as checks. At a
+    plane where POP has not settled (``zemax_unsure``: its two samplings differ by more than the
+    profile's tolerance), a check against it that does not pass is marked ``zemax_unsure``."""
     checks = []
     for result in light_sheet_designs.compare():
         plane = f"image moved {result['plane_mm']:+.2f} mm"
+        against_pop = []
         profile = check(
             f"{plane}: profile across the sheet, worst difference (of the peak)",
             result["profile_worst_difference"],
@@ -361,7 +365,17 @@ def light_sheet_checks() -> dict[str, Any]:
             False,
         )
         profile["pass"] = result["profile_passes"]
-        checks.append(profile)
+        against_pop.append(profile)
+        if np.isfinite(result["pop_spread"]):
+            against_pop.append(
+                check(
+                    f"{plane}: POP's profile at its two samplings, worst difference (of the peak)",
+                    result["pop_spread"],
+                    0.0,
+                    light_sheet_designs.PROFILE_TOLERANCE,
+                    False,
+                )
+            )
         for key, words in (("fwhm_um", "FWHM"), ("e2_width_um", "1/e^2 width")):
             entry = result[key]
             width = check(
@@ -373,7 +387,9 @@ def light_sheet_checks() -> dict[str, Any]:
             )
             width["band"] = entry["band"]
             width["pass"] = entry["passes"]
-            checks.append(width)
+            against_pop.append(width)
+        for found in against_pop:
+            found["zemax_unsure"] = result["zemax_unsure"] and not found["pass"]
         sampling = check(
             f"{plane}: POP's pixels across the FWHM",
             result["pop_pixels_across_fwhm"],
@@ -382,7 +398,7 @@ def light_sheet_checks() -> dict[str, Any]:
             False,
         )
         sampling["pass"] = result["sampling_passes"]
-        checks.append(sampling)
+        checks += against_pop + [sampling]
     return {"design": light_sheet_designs.DESIGN, "checks": checks}
 
 
@@ -490,7 +506,7 @@ def write(folder: Path, record: dict[str, Any]) -> None:
     (folder / OUTPUT_NAME).write_text(json.dumps(record, indent=1) + "\n", encoding="utf-8")
     print(f"== {record['design']}")
     for entry in record["checks"]:
-        flag = "pass" if entry["pass"] else "FAIL"
+        flag = "pass" if entry["pass"] else ("unsure" if entry.get("zemax_unsure") else "FAIL")
         print(
             f"  {flag}  {entry['name']}: Zemax {entry['zemax']:.6g}, RayCrafter "
             f"{entry['raycrafter']:.6g}, difference {entry['difference']:+.3g}"
