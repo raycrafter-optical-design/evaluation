@@ -140,8 +140,9 @@ def test_the_landing_page_has_no_pull_request_links_and_links_the_graphs():
     assert "/pull/" not in page and "github.com/optiland" not in page.split("</header>")[1]
     assert "progress_by_design" not in page  # each design's graph is on its own page
     for name in ("progress_normalised.png", "progress_totals.png"):
+        # The graphs are copied in by track_progress.py, outside this repository, and are not
+        # committed: publish_pages.py refuses to publish while one the page shows is missing.
         assert f'src="progress/{name}"' in page
-        assert (REPO_ROOT / "progress" / name).exists()
 
 
 # ------------------------------------------------------------------ upstream issues ---
