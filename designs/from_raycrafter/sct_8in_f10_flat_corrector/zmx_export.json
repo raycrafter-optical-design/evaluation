@@ -1,11 +1,11 @@
 {
  "raycrafter": "sct_8in_f10_flat_corrector.raycrafter",
- "raycrafter_sha256": "da0a6683b1a73c385456bf33d31e99a7e885b2876b5ff91b532827383cf4d6c3",
+ "raycrafter_sha256": "6a1cbba0f46a373b7c47458ef3ad6658e07f0367b44bf324402f11e174313b44",
  "zmx": "sct_8in_f10_flat_corrector.zmx",
- "zmx_sha256": "0058e1ce2f54d825a22899c2e9d12cac94fe2766c40dd2df99f44e01937a110b",
+ "zmx_sha256": "6decf507a5508b22c1aa01155c9bf481d135424dce9d2079840b7f68f5923938",
  "versions": {
   "optiland": "0.6.3",
-  "raycrafter": "0.0.16.dev322+g152c96645",
-  "raycrafter_commit": "152c96645d5ccdcef924f67a0fe50d104e5e7228"
+  "raycrafter": "0.0.16.dev440+g7fd3ec92d",
+  "raycrafter_commit": "7fd3ec92d42f9f11342373e74882825a143d5856"
  }
 }

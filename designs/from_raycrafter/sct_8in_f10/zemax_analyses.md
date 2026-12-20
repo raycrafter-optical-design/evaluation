@@ -26,9 +26,9 @@ The default telescope, the issue's example: an 8 inch f/10 with an f/2 primary. 
 | Image from the primary | 150.000 mm behind the primary |
 | Secondary (and shadow) diameter | 49.8 mm (24.5 % of D) |
 | RMS spot, d, on the axis | 0.517 um |
-| RMS spot, d, 0.25 degrees | 24.045 um |
+| RMS spot, d, 0.25 degrees | 24.043 um |
 | Strehl ratio, d, on the axis | 0.9984 |
-| RMS wavefront, d, on the axis | 0.0064 waves |
+| RMS wavefront, d, on the axis | 0.0063 waves |
 | Chief ray at the image, d, 0.25 degrees | 8.86638 mm |
 | Seidel S_I, sum of all surfaces | 0.000336 |
 | Seidel S_II, the two mirrors | -0.002720 |

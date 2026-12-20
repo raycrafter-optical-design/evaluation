@@ -367,15 +367,21 @@ def optimise_reading(folder: Path) -> dict[str, Any]:
 def main(argv: list[str] | None = None) -> None:
     """Write ``zemax_step_checks.json`` into each named design's folder (every one by default)."""
     names = set(sys.argv[1:] if argv is None else argv)
+
+    def chosen(name: str, step: str) -> bool:
+        """Named, or (with no names) Zemax has run this step on the design's present export:
+        a new export moves the earlier run to ``superseded/`` (``export_zmx.py``)."""
+        ran = (FROM_RAYCRAFTER / name / "Zemax_reference_output" / step).exists()
+        return (not names and ran) or name in names
+
     for telescope in sct_designs.TELESCOPES:
-        if not names or telescope.name in names:
+        if chosen(telescope.name, "chromatic"):
             write(FROM_RAYCRAFTER / telescope.name, telescope_checks(telescope))
     for refractor in refractor_designs.REFRACTORS:
-        if not names or refractor.name in names:
+        if chosen(refractor.name, "chromatic"):
             write(FROM_RAYCRAFTER / refractor.name, refractor_checks(refractor))
     for design in cylinder_designs.DESIGNS:
-        ran = (FROM_RAYCRAFTER / design.name / "Zemax_reference_output/sections").exists()
-        if (not names and ran) or design.name in names:
+        if chosen(design.name, "sections"):
             write(FROM_RAYCRAFTER / design.name, cylinder_checks(design))
 
 

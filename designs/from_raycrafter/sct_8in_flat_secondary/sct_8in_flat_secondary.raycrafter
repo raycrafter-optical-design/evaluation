@@ -1,7 +1,7 @@
 {
   "format": "raycrafter-project",
   "format_version": 35,
-  "written_by": "RayCrafter 0.0.16.dev322+g152c96645",
+  "written_by": "RayCrafter 0.0.16.dev440+g7fd3ec92d",
   "elements": [
     {
       "type": "lens",
@@ -319,7 +319,11 @@
         "back_focus_mm": 150.0,
         "field_mm": 18.0,
         "corrector": "asphere",
-        "secondary": "flat_same_primary"
+        "secondary": "flat_same_primary",
+        "eyepiece": "none",
+        "eyepiece_focal_length_mm": 25.0,
+        "eyepiece_view": "eyepiece",
+        "eyepiece_barrel": "1.25 inch"
       }
     }
   ],

@@ -26,9 +26,9 @@ The same mirrors behind a flat plate: the spheres' spherical aberration, uncorre
 | Image from the primary | 112.638 mm behind the primary |
 | Secondary (and shadow) diameter | 48.8 mm (24.0 % of D) |
 | RMS spot, d, on the axis | 474.406 um |
-| RMS spot, d, 0.25 degrees | 474.908 um |
+| RMS spot, d, 0.25 degrees | 474.988 um |
 | Strehl ratio, d, on the axis | none (RayCrafter gives none: the wavefront is too far from a sphere) |
-| RMS wavefront, d, on the axis | 6.4994 waves |
+| RMS wavefront, d, on the axis | 6.4815 waves |
 | Chief ray at the image, d, 0.25 degrees | 8.28827 mm |
 | Seidel S_I, sum of all surfaces | 0.292550 |
 | Seidel S_II, the two mirrors | -0.002726 |

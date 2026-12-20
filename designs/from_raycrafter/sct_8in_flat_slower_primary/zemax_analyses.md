@@ -26,7 +26,7 @@ A flat secondary done properly: an f/3.8 primary in the same tube, its focus 150
 | Image from the primary | 150.000 mm behind the primary |
 | Secondary (and shadow) diameter | 133.6 mm (65.7 % of D) |
 | RMS spot, d, on the axis | 0.030 um |
-| RMS spot, d, 0.25 degrees | 9.396 um |
+| RMS spot, d, 0.25 degrees | 9.421 um |
 | Strehl ratio, d, on the axis | 1.0000 |
 | RMS wavefront, d, on the axis | 0.0003 waves |
 | Chief ray at the image, d, 0.25 degrees | 3.39391 mm |

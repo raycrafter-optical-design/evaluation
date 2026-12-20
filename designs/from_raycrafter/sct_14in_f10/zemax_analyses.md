@@ -26,9 +26,9 @@ A 14 inch f/10: the corrector's higher-order residuals grow with the aperture. R
 | Image from the primary | 150.000 mm behind the primary |
 | Secondary (and shadow) diameter | 75.2 mm (21.1 % of D) |
 | RMS spot, d, on the axis | 0.940 um |
-| RMS spot, d, 0.25 degrees | 41.198 um |
-| Strehl ratio, d, on the axis | 0.9940 |
-| RMS wavefront, d, on the axis | 0.0123 waves |
+| RMS spot, d, 0.25 degrees | 41.196 um |
+| Strehl ratio, d, on the axis | 0.9941 |
+| RMS wavefront, d, on the axis | 0.0122 waves |
 | Chief ray at the image, d, 0.25 degrees | 15.51633 mm |
 | Seidel S_I, sum of all surfaces | 0.000617 |
 | Seidel S_II, the two mirrors | -0.004605 |
