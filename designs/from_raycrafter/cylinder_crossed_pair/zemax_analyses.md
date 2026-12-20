@@ -39,9 +39,15 @@ files in `perturbed/` are this design's export with coordinate breaks put round 
 by `evaluation_tools/from_raycrafter/perturbed_designs.py` from Zemax's documented conventions, not
 by RayCrafter. Zemax traces each file's rays to the image and gives each field's RMS wavefront
 (`RWCE`); then, with the first field alone, Quick Focus on the RMS wavefront (from the centroid),
-as RayCrafter's autofocus on the wavefront (one field). Run on a design already run:
-`--only perturbed`. Not yet run in Zemax: the Quick Focus criterion's name is looked up and
-read back.
+and Zemax's RMS wavefront of that field through focus, 0.05 mm apart over 0.6 mm each way of
+Quick Focus's answer. Zemax's best focus by the wavefront is where that is least (a parabola
+through the lowest three), as RayCrafter's autofocus on the wavefront (one field). Run on a design
+already run: `--only perturbed`.
+
+The first run (2026-12-20, Quick Focus only) matched every ray and RMS wavefront, but Quick Focus
+put the focus 0.35 mm further than RayCrafter on every file (+9.158 mm against +8.806 on the
+design as it is), where RayCrafter's RMS wavefront is 0.016 waves above its least: Quick Focus is
+a quick estimate, not a search. The scan through focus is not yet run in Zemax.
 
 Expected (RayCrafter, the build with the same errors; the image at z = 73.4072 mm):
 

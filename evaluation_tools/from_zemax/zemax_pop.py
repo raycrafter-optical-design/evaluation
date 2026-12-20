@@ -131,6 +131,7 @@ def run_pop_field(
     record: dict[str, Any],
     array_width_mm: float | None = None,
     relative: str | None = None,
+    separate_xy: bool = False,
 ) -> None:
     """One field: a uniform beam as wide as the entrance pupil, from the entrance pupil to the
     image, its irradiance saved as ``pop/field_<n>_irradiance.csv.gz`` (or ``relative``).
@@ -138,7 +139,10 @@ def run_pop_field(
     ``record`` collects what the log should hold (``available``: the beam types and parameters).
     ``array_width_mm`` replaces the array's width that OpticStudio works out, in x and y (the
     light sheet's step, ``zemax_light_sheet.py``: a wider array at the lens is a finer one at a
-    line focus).
+    line focus). ``separate_xy`` computes x and y apart, each with a pilot beam of its own
+    (OpticStudio's "Separate X/Y"), for a cylindrical lens: one round pilot beam cannot follow a
+    section that focuses and one that does not, and POP then keeps the lens's coarse grid at the
+    line focus (the light sheet's first run, 2026-12-20: 24 um pixels across a 3.4 um sheet).
     """
     uniform, record["beam_types"] = uniform_beam_type(run)
     analysis = run.oss.Analyses.New_Analysis_SettingsFirst(
@@ -171,6 +175,9 @@ def run_pop_field(
         settings.UsePeakIrradiance = True
         settings.PeakIrradiance = 1.0
         settings.DataType = run.zos.ZOSAPI.Analysis.PhysicalOptics.POPDataTypes.Irradiance
+        if separate_xy:
+            settings.SeparateXY = True
+            record["separate_xy"] = bool(settings.SeparateXY)  # read back: it took
         settings.AutoCalculateBeamSampling()  # sets the array width from the beam and the system
         record["array_width_mm"] = [plain(float(settings.XWidth)), plain(float(settings.YWidth))]
         if array_width_mm is not None:

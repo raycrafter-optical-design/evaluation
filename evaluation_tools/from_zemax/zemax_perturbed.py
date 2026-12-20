@@ -13,12 +13,17 @@ whole-beam numbers (RMS spot and wavefront). Then every field but the first is d
 Quick Focus run on the RMS wavefront from the centroid, as RayCrafter's autofocus on the
 wavefront works on one field; the last thickness before and after is recorded, with the
 criterion's name read back. Written: ``perturbed/rays_at_image.csv`` (one row a ray),
-``perturbed/beam_numbers.csv`` (one row a file and field) and ``perturbed/quick_focus.csv`` (one
-row a file).
+``perturbed/beam_numbers.csv`` (one row a file and field), ``perturbed/quick_focus.csv`` (one
+row a file) and ``perturbed/wavefront_through_focus.csv``: the first field's RMS wavefront from the
+centroid (RWCE) with the last thickness stepped ``SCAN_STEP_MM`` apart over ``SCAN_REACH_MM``
+each way of Quick Focus's (one row a file and thickness).
 
-NOT YET RUN IN ZEMAX: written on 2026-12-20 without OpticStudio at hand. The Quick Focus
-criterion is looked up by name (``WAVEFRONT_CRITERIA``, the first that the enumeration has); if
-none is there, the step fails naming those it has.
+The first run (2026-12-20) matched every ray and RMS wavefront, but Quick Focus put the focus
+0.35 mm further than RayCrafter's autofocus on every file, where RayCrafter's RMS wavefront is
+0.016 waves larger. The scan says where Zemax's own RMS wavefront is least.
+
+The Quick Focus criterion is looked up by name (``WAVEFRONT_CRITERIA``, the first that the
+enumeration has; "RMSWavefront" on OpticStudio 24.1). The scan is NOT YET RUN IN ZEMAX.
 """
 
 from __future__ import annotations
@@ -28,10 +33,15 @@ from collections.abc import Callable
 from pathlib import Path
 from typing import Any
 
-from evaluation_tools.from_zemax.zemax_rays import beam_numbers, trace_pupil
+from evaluation_tools.from_zemax.zemax_rays import QUADRATURE_RINGS, beam_numbers, trace_pupil
 
 LOG = logging.getLogger("make_zemax_reference")
 FOLDER = "perturbed"
+# Zemax's own RMS wavefront (RWCE) through focus about Quick Focus's answer, each way (mm) and in
+# steps of (mm): Quick Focus is a quick estimate, and on the first run it was 0.35 mm from where
+# RayCrafter's RMS wavefront is least, so the curve itself says where Zemax's is least.
+SCAN_REACH_MM = 0.6
+SCAN_STEP_MM = 0.05
 # The names ZOS-API versions give Quick Focus's RMS wavefront criterion, the first found is used
 WAVEFRONT_CRITERIA = ("WavefrontOPD", "RMSWavefront", "Wavefront")
 
@@ -55,16 +65,18 @@ def do_perturbed(
     rays: list[dict[str, Any]] = []
     numbers: list[dict[str, Any]] = []
     foci: list[dict[str, Any]] = []
+    scan: list[dict[str, Any]] = []
     for name in plan["files"]:
         run.attempt(
             f"perturbed {name}",
             lambda name=name: one_file(
-                run, name, plan["fields_hy"], design_dir, open_file, rays, numbers, foci
+                run, name, plan["fields_hy"], design_dir, open_file, rays, numbers, foci, scan
             ),
         )
     run.write_csv(f"{FOLDER}/rays_at_image.csv", rays)
     run.write_csv(f"{FOLDER}/beam_numbers.csv", numbers)
     run.write_csv(f"{FOLDER}/quick_focus.csv", foci)
+    run.write_csv(f"{FOLDER}/wavefront_through_focus.csv", scan)
 
 
 def one_file(
@@ -76,8 +88,9 @@ def one_file(
     rays: list[dict[str, Any]],
     numbers: list[dict[str, Any]],
     foci: list[dict[str, Any]],
+    scan: list[dict[str, Any]],
 ) -> None:
-    """The rows of one file, added to ``rays``, ``numbers`` and ``foci``."""
+    """The rows of one file, added to ``rays``, ``numbers``, ``foci`` and ``scan``."""
     open_file(design_dir / name)
     for field, hy in enumerate(fields_hy, start=1):
         rays += [
@@ -108,3 +121,17 @@ def one_file(
             "thickness_after_mm": after,
         }
     )
+    thickness = run.oss.LDE.GetSurfaceAt(surface)
+    steps = round(SCAN_REACH_MM / SCAN_STEP_MM)
+    for step in range(-steps, steps + 1):
+        thickness.Thickness = after + step * SCAN_STEP_MM
+        rms = run.operand("RWCE", QUADRATURE_RINGS, run.wavelength, 0.0, 0.0)
+        scan.append(
+            {
+                "file": name,
+                "thickness_mm": float(thickness.Thickness),
+                "moved_mm": float(thickness.Thickness) - before,
+                "rms_wavefront_centroid_waves": rms,
+            }
+        )
+    thickness.Thickness = after

@@ -146,6 +146,10 @@ class FakeRun:
             def Thickness(self):  # noqa: N802 (ZOS-API's name)
                 return run.thickness
 
+            @Thickness.setter
+            def Thickness(self, value):  # noqa: N802
+                run.thickness = value
+
         class Fields:
             NumberOfFields = 2
 
@@ -174,6 +178,13 @@ class FakeRun:
         tools = type("Tools", (), {"General": general})
         self.zos = type("ZOS", (), {"ZOSAPI": type("API", (), {"Tools": tools})})()
 
+    wavelength = 1
+
+    def operand(self, name, *arguments):
+        # RWCE least 0.1 mm short of where Quick Focus leaves the image (10.25 mm).
+        assert name == "RWCE"
+        return 5.0 + (self.thickness - 10.15) ** 2
+
     def attempt(self, step, function):
         return function()
 
@@ -201,6 +212,20 @@ def test_the_step_traces_each_field_then_focuses_on_the_first_alone(monkeypatch)
     (focus,) = run.written["perturbed/quick_focus.csv"]
     assert focus["criterion"] == "WavefrontOPD"
     assert focus["thickness_after_mm"] - focus["thickness_before_mm"] == 0.25
+    # Then Zemax's RMS wavefront through focus about it, and the image left where Quick Focus put it.
+    scan = run.written["perturbed/wavefront_through_focus.csv"]
+    assert len(scan) == 2 * round(zemax_perturbed.SCAN_REACH_MM / zemax_perturbed.SCAN_STEP_MM) + 1
+    assert run.thickness == 10.25
+    rows = [{key: str(value) for key, value in row.items()} for row in scan]
+    assert P.least_wavefront_shift_mm(rows) == pytest.approx(0.15, abs=1e-9)
+
+
+def test_the_least_wavefront_outside_the_scan_is_not_a_focus() -> None:
+    rows = [
+        {"moved_mm": str(moved), "rms_wavefront_centroid_waves": str(10.0 - moved)}
+        for moved in (0.0, 0.05, 0.1)
+    ]
+    assert np.isnan(P.least_wavefront_shift_mm(rows))
 
 
 def _write(path: Path, rows: list[dict]) -> None:

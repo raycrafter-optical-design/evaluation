@@ -338,7 +338,7 @@ def perturbed_checks() -> dict[str, Any]:
         shift = result["focus_shift_mm"]
         checks.append(
             check(
-                f"{name}: best focus by the wavefront, moved (mm)",
+                f"{name}: best focus by the wavefront, moved (mm; Zemax's by {shift['zemax_by']})",
                 shift["zemax"],
                 shift["raycrafter"],
                 perturbed_designs.FOCUS_TOLERANCE_MM,

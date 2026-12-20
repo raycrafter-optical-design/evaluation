@@ -19,9 +19,10 @@ the sheet is a few um thin. Written: ``light_sheet/<name>_irradiance.csv.gz`` fo
 ``light_sheet/light_sheet_run.json`` with the settings POP had (the width it would have chosen
 too).
 
-NOT YET RUN IN ZEMAX: written on 2026-12-20 without OpticStudio at hand. If POP does not move to
-the far field across the sheet, its grid there stays as coarse as at the lens, which
-``light_sheet_designs.compare`` reports as too few pixels across the waist.
+POP runs with "Separate X/Y" (``separate_xy``): its first run (2026-12-20) had one round pilot
+beam, which did not move to the far field across the sheet, so the grid there stayed as coarse as
+at the lens (24 um pixels across a 3.4 um sheet), reported by ``light_sheet_designs.compare`` as
+too few pixels across the waist. That run was not kept. With Separate X/Y: NOT YET RUN IN ZEMAX.
 """
 
 from __future__ import annotations
@@ -89,4 +90,5 @@ def one_file(
         entry,
         array_width_mm=plan["array_width_mm"],
         relative=irradiance_name(name),
+        separate_xy=True,
     )

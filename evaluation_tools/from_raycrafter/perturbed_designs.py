@@ -239,11 +239,31 @@ def _rows(path: Path) -> list[dict[str, str]]:
         return list(csv.DictReader(handle))
 
 
+def least_wavefront_shift_mm(scan: list[dict[str, str]]) -> float:
+    """Where Zemax's RMS wavefront through focus (``wavefront_through_focus.csv`` rows of one
+    file) is least, as a shift of the image from where it was (mm): the vertex of the parabola
+    through the lowest point and its two neighbours. NaN if the lowest is at an end of the scan
+    (the least lies outside it) or there are fewer than three points."""
+    moved = np.array([float(row["moved_mm"]) for row in scan])
+    rms = np.array([float(row["rms_wavefront_centroid_waves"]) for row in scan])
+    order = np.argsort(moved)
+    moved, rms = moved[order], rms[order]
+    lowest = int(np.argmin(rms))
+    if moved.size < 3 or lowest in (0, moved.size - 1):
+        return float("nan")
+    curve = np.polyfit(moved[lowest - 1 : lowest + 2], rms[lowest - 1 : lowest + 2], 2)
+    return float(-curve[1] / (2.0 * curve[0]))
+
+
 def compare(design_dir: Path = DESIGN_DIR) -> list[dict[str, Any]]:
     """For each file: the worst difference between Zemax's rays and RayCrafter's at the image,
     and the two best foci (``FOCUS_TOLERANCE_MM``, ``RAY_TOLERANCE_MM``)."""
     rays = _rows(design_dir / OUTPUT / "rays_at_image.csv")
     foci = {row["file"]: row for row in _rows(design_dir / OUTPUT / "quick_focus.csv")}
+    # Zemax's RMS wavefront through focus, where it was asked for: where it is least is Zemax's
+    # best focus by the wavefront. Quick Focus, a quick estimate, is kept beside it, not scored.
+    scan_path = design_dir / OUTPUT / "wavefront_through_focus.csv"
+    scans = _rows(scan_path) if scan_path.exists() else []
     numbers = _rows(design_dir / OUTPUT / "beam_numbers.csv")
     results = []
     for perturbation in PERTURBATIONS:
@@ -283,11 +303,13 @@ def compare(design_dir: Path = DESIGN_DIR) -> list[dict[str, Any]]:
             if both.any():
                 worst = max(worst, float(np.abs(zemax[both] - ours[both]).max()))
         focus = foci.get(relative, {})
-        zemax_shift = (
+        quick_focus_shift = (
             float(focus["thickness_after_mm"]) - float(focus["thickness_before_mm"])
             if focus
             else float("nan")
         )
+        scan = [row for row in scans if row["file"] == relative]
+        zemax_shift = least_wavefront_shift_mm(scan) if scan else quick_focus_shift
         ours_shift = raycrafter_focus_shift_mm(state)
         results.append(
             {
@@ -297,7 +319,12 @@ def compare(design_dir: Path = DESIGN_DIR) -> list[dict[str, Any]]:
                 "rays_stopped_differently": stopped_differently,
                 "ray_worst_difference_mm": worst,
                 "rms_wavefront_waves": wavefronts,
-                "focus_shift_mm": {"zemax": zemax_shift, "raycrafter": ours_shift},
+                "focus_shift_mm": {
+                    "zemax": zemax_shift,
+                    "raycrafter": ours_shift,
+                    "zemax_by": "least RMS wavefront through focus" if scan else "Quick Focus",
+                    "zemax_quick_focus": quick_focus_shift,
+                },
                 "passes": (
                     compared > 0
                     and bool(wavefronts)

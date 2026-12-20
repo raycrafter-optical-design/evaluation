@@ -39,8 +39,10 @@ the wave itself, so it shares nothing with that. The files in `light_sheet/` are
 export with the image plane moved along the light (its last thickness changed), written by
 `evaluation_tools/from_raycrafter/light_sheet_designs.py`. On each, POP of field 1, a uniform
 (Top Hat) beam as wide as the entrance pupil, from the entrance pupil to the image, on a 2048
-grid 100 mm wide at the start, so that at the line focus a pixel is about 0.27 um. Run on a design
-already run: `--only light_sheet`. Not yet run in Zemax.
+grid 100 mm wide at the start, so that at the line focus a pixel is about 0.27 um, with x and y
+computed apart ("Separate X/Y"), each with its own pilot beam. Run on a design already run:
+`--only light_sheet`. A first run (2026-12-20) without Separate X/Y kept the lens's 24 um pixels
+at the line focus, too coarse for a 3.4 um sheet; it was not kept. Not yet run in Zemax as now.
 
 Expected (RayCrafter, field 0, across y through the middle of the beam; the waist is 0.160 mm
 before the image plane, 3.43 um FWHM, and the FWHM is within sqrt(2) of that from -0.207 to
