@@ -68,14 +68,14 @@
   24.1.3) the <code>.zmx</code> RayCrafter exported from it.
   So a difference may be in the export, in a calculation, or in what a quantity means. Each row is
   the largest difference over every field (0°, 0.25°, 0.5°).</p>
-  <div class="tally"><div><b style="color:var(--ok)">25</b><span>matching</span></div><div><b style="color:var(--warn)">1</b><span>partial</span></div><div><b style="color:var(--bad)">0</b><span>failing</span></div><div><b style="color:var(--accent)">2</b><span>can be improved</span></div></div>
+  <div class="tally"><div><b style="color:var(--ok)">23</b><span>matching</span></div><div><b style="color:var(--warn)">1</b><span>partial</span></div><div><b style="color:var(--bad)">0</b><span>failing</span></div><div><b style="color:var(--accent)">2</b><span>can be improved</span></div></div>
   <p class="src">Not matching (partial, fail, Zemax unsure), and the rows that match only through a Zemax shortcut.</p>
   <div class="scroll"><table>
   <thead><tr><th>Quantity</th><th class="num">Largest difference from Zemax</th><th class="num">Match / partial within</th><th>Result</th></tr></thead>
   <tbody>
     <tr><td><a class="row-link" href="#fig-wavefront_vs_field">Strehl ratio, every field</a><span class="src">RayCrafter&#x27;s Strehl ratio on the pixel grid of Zemax&#x27;s Huygens PSF. RayCrafter&#x27;s PSF conserves energy, Zemax&#x27;s Huygens PSF does not (<a href="https://github.com/raycrafter-optical-design/raycrafter/issues/236">raycrafter #236</a>); weighted as Zemax&#x27;s, the worst field would be 0 deg: 0.0053 from Zemax&#x27;s, not 0.0053</span><details class="more"><summary>More detail</summary>Read as Zemax reads its own (its largest pixel); Zemax&#x27;s prints three decimals. The row scores RayCrafter as it is. Strehl ratio with every ray at the same amplitude: 0.0207 at 0 deg (0.0053 from Zemax&#x27;s 0.026, against 0.0053 as it is)</details></td><td class="num">0.005262</td><td class="num">0.005 / 0.05</td><td><span class="chip warn">Partial</span><span class="tag improve">can be improved: <a href="https://github.com/raycrafter-optical-design/raycrafter/issues/236">raycrafter #236</a></span></td></tr>
   </tbody></table></div>
-  <details class="drilldown"><summary>All 26 rows, matches included</summary>
+  <details class="drilldown"><summary>All 24 rows, matches included</summary>
   <div class="scroll"><table>
   <thead><tr><th>Quantity</th><th class="num">Largest difference from Zemax</th><th class="num">Match / partial within</th><th>Result</th></tr></thead>
   <tbody>
@@ -95,9 +95,7 @@
     <tr><td><a class="row-link" href="#fig-wavefront_vs_field">RMS wavefront against field</a><span class="src">Piston and tilt removed; at the largest field, Zemax 1.603 and RayCrafter 1.603 waves</span></td><td class="num">6.81e−07 waves</td><td class="num">0.001 / 0.01 waves, or 1 % of Zemax&#x27;s if larger, to fail</td><td><span class="chip ok">Match</span></td></tr>
     <tr><td><a class="row-link" href="#fig-wavefront_vs_field">Strehl ratio, every field</a><span class="src">RayCrafter&#x27;s Strehl ratio on the pixel grid of Zemax&#x27;s Huygens PSF. RayCrafter&#x27;s PSF conserves energy, Zemax&#x27;s Huygens PSF does not (<a href="https://github.com/raycrafter-optical-design/raycrafter/issues/236">raycrafter #236</a>); weighted as Zemax&#x27;s, the worst field would be 0 deg: 0.0053 from Zemax&#x27;s, not 0.0053</span><details class="more"><summary>More detail</summary>Read as Zemax reads its own (its largest pixel); Zemax&#x27;s prints three decimals. The row scores RayCrafter as it is. Strehl ratio with every ray at the same amplitude: 0.0207 at 0 deg (0.0053 from Zemax&#x27;s 0.026, against 0.0053 as it is)</details></td><td class="num">0.005262</td><td class="num">0.005 / 0.05</td><td><span class="chip warn">Partial</span><span class="tag improve">can be improved: <a href="https://github.com/raycrafter-optical-design/raycrafter/issues/236">raycrafter #236</a></span></td></tr>
     <tr><td><a class="row-link" href="#fig-mtf_field_1">MTF (one wavelength), every field</a><span class="src">At RayCrafter&#x27;s own frequencies</span></td><td class="num">0.004451</td><td class="num">0.005 / 0.03</td><td><span class="chip ok">Match</span></td></tr>
-    <tr><td><a class="row-link" href="#fig-mtf_field_1">MTF (one wavelength), cutoff frequency, every field</a><span class="src">Of the fields where Zemax&#x27;s table reaches beyond the cutoff. Cycles/mm, RayCrafter then Zemax: 363 and 361; 363 and 361; 363 and 361</span></td><td class="num">0.6582 %</td><td class="num">2 / 5 %</td><td><span class="chip ok">Match</span></td></tr>
     <tr><td><a class="row-link" href="#fig-colour_mtf_field_1">MTF (all wavelengths), every field</a><span class="src">At RayCrafter&#x27;s own frequencies</span></td><td class="num">0.004451</td><td class="num">0.005 / 0.03</td><td><span class="chip ok">Match</span></td></tr>
-    <tr><td><a class="row-link" href="#fig-colour_mtf_field_1">MTF (all wavelengths), cutoff frequency, every field</a><span class="src">Of the fields where Zemax&#x27;s table reaches beyond the cutoff. Cycles/mm, RayCrafter then Zemax: 363 and 361; 363 and 361; 363 and 361</span></td><td class="num">0.6582 %</td><td class="num">2 / 5 %</td><td><span class="chip ok">Match</span></td></tr>
     <tr><td><a class="row-link" href="#lens-data">Seidel coefficients S1 to S5, surface by surface</a><span class="src">1 surfaces paired, the largest difference of any term.</span><details class="more"><summary>More detail</summary>Zemax&#x27;s numbers are from as_exported/seidel.txt (its waves table, in mm). Spherical mirror (Zemax surface 2): RayCrafter S1 0.0250000, S2 0.0000000, S3 0.0000000, S4 -0.0007616, S5 0.0000000; Zemax S1 0.0250000, S2 0.0000000, S3 0.0000000, S4 -0.0007616, S5 -0.0000000</details></td><td class="num">8e−10 mm</td><td class="num">1e−06 / 1e−05 mm</td><td><span class="chip ok">Match</span></td></tr>
     <tr><td><a class="row-link" href="#lens-data">Seidel sums S1 to S5</a><span class="src">RayCrafter S1 0.0250000, S2 0.0000000, S3 0.0000000, S4 -0.0007616, S5 0.0000000.</span><details class="more"><summary>More detail</summary>Zemax&#x27;s numbers are from as_exported/seidel.txt (its waves table, in mm). Zemax S1 0.0250000, S2 0.0000000, S3 0.0000000, S4 -0.0007616, S5 -0.0000000.</details></td><td class="num">8e−10 mm</td><td class="num">1e−06 / 1e−05 mm</td><td><span class="chip ok">Match</span></td></tr>
     <tr><td><a class="row-link" href="#fig-distortion">Grid distortion, largest</a><span class="src">Zemax 0 %</span></td><td class="num">5.4e−14 percentage points</td><td class="num">0.005 / 0.05 percentage points</td><td><span class="chip ok">Match</span></td></tr>
@@ -194,7 +192,7 @@
 uv run python -m evaluation_tools.from_raycrafter.export_zmx --check curved_mirror_sphere_f5_stop_at_centre
 uv run python -m evaluation_tools.from_raycrafter.compare_zemax curved_mirror_sphere_f5_stop_at_centre
 uv run python -m evaluation_tools.build_summary</pre>
-  <p>26 quantities compared.</p>
+  <p>24 quantities compared.</p>
 </section>
 
 

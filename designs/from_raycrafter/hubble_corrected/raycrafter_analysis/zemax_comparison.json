@@ -314,7 +314,7 @@
     "sagittal": 0.001710413061182442,
     "cutoff_per_mm": {
      "zemax": 75.16613711702217,
-     "raycrafter": 75.58760413151855
+     "raycrafter": 75.53942925510508
     }
    },
    "all_wavelengths_mtf": {
@@ -323,7 +323,7 @@
     "sagittal": 0.001710413061182442,
     "cutoff_per_mm": {
      "zemax": 75.16613711702217,
-     "raycrafter": 75.58760413151855
+     "raycrafter": 75.53942925510508
     }
    }
   },
@@ -562,7 +562,7 @@
     "sagittal": 0.004402671743027581,
     "cutoff_per_mm": {
      "zemax": 75.18220446306614,
-     "raycrafter": 75.60830069876059
+     "raycrafter": 75.53030497461464
     }
    },
    "all_wavelengths_mtf": {
@@ -571,7 +571,7 @@
     "sagittal": 0.004402671743027581,
     "cutoff_per_mm": {
      "zemax": 75.18220446306614,
-     "raycrafter": 75.60830069876059
+     "raycrafter": 75.53030497461464
     }
    }
   }

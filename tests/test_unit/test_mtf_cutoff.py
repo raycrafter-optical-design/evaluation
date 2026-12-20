@@ -3,7 +3,7 @@
 import numpy as np
 import pytest
 
-from evaluation_tools.from_raycrafter.mtf_cutoff import zemax_cutoff_per_mm
+from evaluation_tools.from_raycrafter.mtf_cutoff import cutoff_is_readable, zemax_cutoff_per_mm
 
 FREQUENCY = np.arange(0.0, 101.0, 10.0)
 
@@ -27,3 +27,37 @@ def test_the_cutoff_is_interpolated_to_where_the_curve_reaches_nothing() -> None
     values[4] = 3e-4
 
     assert zemax_cutoff_per_mm([(FREQUENCY, values)]) == pytest.approx(46.667, rel=1e-3)
+
+
+def round_pupil(cutoff: float, frequency: np.ndarray) -> np.ndarray:
+    nu = np.clip(frequency / cutoff, 0.0, 1.0)
+    return 2 / np.pi * (np.arccos(nu) - nu * np.sqrt(1 - nu**2))
+
+
+def test_a_perfect_pupils_cutoff_is_readable_and_a_faded_ones_is_not() -> None:
+    """raycrafter #391: the f/5 sphere's curve is at noise (5e-4) long before its cutoff."""
+    frequency = np.linspace(0.0, 400.0, 401)
+    perfect = round_pupil(363.0, frequency)
+    faded = np.where(frequency < 140.0, round_pupil(363.0, frequency), 5e-4)
+    faded[frequency > 361.0] = 0.0
+
+    assert cutoff_is_readable([(frequency, perfect)], zemax_cutoff_per_mm([(frequency, perfect)]))
+    assert not cutoff_is_readable([(frequency, faded)], zemax_cutoff_per_mm([(frequency, faded)]))
+
+
+def test_a_lobe_near_the_cutoff_makes_it_readable_though_90_percent_is_in_a_dip() -> None:
+    """cut_cone_object_point: a dip at 313 of 348 cycles/mm, a 5e-3 lobe at 330."""
+    frequency = np.array([0.0, 300.0, 313.0, 330.0, 346.0, 350.0, 360.0])
+    values = np.array([1.0, 3e-3, 2e-4, 5e-3, 4e-4, 0.0, 0.0])
+    cutoff = zemax_cutoff_per_mm([(frequency, values)])
+
+    assert cutoff_is_readable([(frequency, values)], cutoff)
+
+
+def test_the_same_rule_reads_a_round_pupil_just_short_of_its_edge() -> None:
+    """Read where it reaches nothing, a round pupil's cutoff is 0.2 % short of the cone's edge,
+    whoever's curve it is (raycrafter #391)."""
+    frequency = np.linspace(0.0, 363.0, 101)
+    read = zemax_cutoff_per_mm([(frequency, round_pupil(363.0, frequency))])
+
+    assert read == pytest.approx(363.0, rel=3e-3) and read < 363.0

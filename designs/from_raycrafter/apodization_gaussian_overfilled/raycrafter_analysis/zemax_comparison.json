@@ -213,7 +213,7 @@
     "sagittal": 0.002269656492749017,
     "cutoff_per_mm": {
      "zemax": 255.616803748459,
-     "raycrafter": 257.81003705588705
+     "raycrafter": 257.30960054717235
     }
    },
    "all_wavelengths_mtf": {
@@ -222,7 +222,7 @@
     "sagittal": 0.002269656492749017,
     "cutoff_per_mm": {
      "zemax": 255.616803748459,
-     "raycrafter": 257.81003705588705
+     "raycrafter": 257.30960054717235
     }
    }
   }

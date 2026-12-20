@@ -219,19 +219,13 @@
     "tangential": 0.004094840880673467,
     "frequencies_compared": 100,
     "sagittal": 0.004094840880673467,
-    "cutoff_per_mm": {
-     "zemax": 360.81448865196586,
-     "raycrafter": 363.18149750810926
-    }
+    "cutoff_not_comparable": "Zemax's curve fades into noise well before its cutoff (an aberrated pupil)"
    },
    "all_wavelengths_mtf": {
     "tangential": 0.004094840880673467,
     "frequencies_compared": 100,
     "sagittal": 0.004094840880673467,
-    "cutoff_per_mm": {
-     "zemax": 360.81448865196586,
-     "raycrafter": 363.18149750810926
-    }
+    "cutoff_not_comparable": "Zemax's curve fades into noise well before its cutoff (an aberrated pupil)"
    }
   },
   {
@@ -389,19 +383,13 @@
     "tangential": 0.004237734228916601,
     "frequencies_compared": 100,
     "sagittal": 0.004255974180002009,
-    "cutoff_per_mm": {
-     "zemax": 360.8125165875968,
-     "raycrafter": 363.1814975081092
-    }
+    "cutoff_not_comparable": "Zemax's curve fades into noise well before its cutoff (an aberrated pupil)"
    },
    "all_wavelengths_mtf": {
     "tangential": 0.004237734228916601,
     "frequencies_compared": 100,
     "sagittal": 0.004255974180002009,
-    "cutoff_per_mm": {
-     "zemax": 360.8125165875968,
-     "raycrafter": 363.1814975081092
-    }
+    "cutoff_not_comparable": "Zemax's curve fades into noise well before its cutoff (an aberrated pupil)"
    }
   },
   {
@@ -556,19 +544,13 @@
     "tangential": 0.004379501601908475,
     "frequencies_compared": 100,
     "sagittal": 0.004451420534973383,
-    "cutoff_per_mm": {
-     "zemax": 360.8068263407508,
-     "raycrafter": 363.18149750810926
-    }
+    "cutoff_not_comparable": "Zemax's curve fades into noise well before its cutoff (an aberrated pupil)"
    },
    "all_wavelengths_mtf": {
     "tangential": 0.004379501601908475,
     "frequencies_compared": 100,
     "sagittal": 0.004451420534973383,
-    "cutoff_per_mm": {
-     "zemax": 360.8068263407508,
-     "raycrafter": 363.18149750810926
-    }
+    "cutoff_not_comparable": "Zemax's curve fades into noise well before its cutoff (an aberrated pupil)"
    }
   }
  ],

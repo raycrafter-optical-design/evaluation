@@ -6,6 +6,12 @@ import numpy as np
 
 # Zemax's curve is given beyond the cutoff and falls to nothing there.
 NOTHING = 1e-4
+# A cutoff is read only where the curve still shows it, somewhere in the last 10 % before it: an
+# aberration-free round pupil's MTF is 0.037 at 90 % of its cutoff, and an aberrated pupil's
+# lobes reach some 5e-3 there (cut_cone_object_point), but a strongly aberrated one has faded
+# into noise long before (raycrafter #391: the f/5 sphere, 5e-4 or less beyond 140 of 363).
+READABLE_AT = 0.9
+READABLE_ABOVE = 1e-3
 
 
 def zemax_cutoff_per_mm(curves: list[tuple[np.ndarray, np.ndarray]]) -> float | None:
@@ -38,3 +44,17 @@ def zemax_cutoff_per_mm(curves: list[tuple[np.ndarray, np.ndarray]]) -> float | 
             float(frequency[last] + fraction * (frequency[last + 1] - frequency[last]))
         )
     return max(crossings)
+
+
+def cutoff_is_readable(curves: list[tuple[np.ndarray, np.ndarray]], cutoff_per_mm: float) -> bool:
+    """True if some curve rises above ``READABLE_ABOVE`` between ``READABLE_AT`` of the cutoff
+    and the cutoff.
+
+    Where every curve stays below that there, the crossing of ``NOTHING`` is where noise ends,
+    not where the cone does, and no cutoff is compared.
+    """
+    for frequency, values in curves:
+        band = (frequency >= READABLE_AT * cutoff_per_mm) & (frequency <= cutoff_per_mm)
+        if np.any(np.asarray(values)[band] > READABLE_ABOVE):
+            return True
+    return False

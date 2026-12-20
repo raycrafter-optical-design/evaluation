@@ -403,7 +403,7 @@
     "sagittal": 0.03276846242823016,
     "cutoff_per_mm": {
      "zemax": 277.92129514810944,
-     "raycrafter": 279.38156484201016
+     "raycrafter": 278.9354223380654
     },
     "huygens": {
      "tangential": 0.0029682103884079852,
@@ -411,7 +411,7 @@
      "sagittal": 0.011573808880938175,
      "cutoff_per_mm": {
       "zemax": 278.5076703120948,
-      "raycrafter": 279.38156484201016
+      "raycrafter": 278.9354223380654
      }
     },
     "zemax_fft_vs_huygens": {
@@ -445,7 +445,7 @@
     "sagittal": 0.03276846242823016,
     "cutoff_per_mm": {
      "zemax": 277.92129514810944,
-     "raycrafter": 279.38156484201016
+     "raycrafter": 278.9354223380654
     },
     "huygens": {
      "tangential": 0.0029682103884079852,
@@ -453,7 +453,7 @@
      "sagittal": 0.011573808880938175,
      "cutoff_per_mm": {
       "zemax": 278.5076703120948,
-      "raycrafter": 279.38156484201016
+      "raycrafter": 278.9354223380654
      }
     },
     "zemax_fft_vs_huygens": {
@@ -699,7 +699,7 @@
     "sagittal": 0.03223764486440609,
     "cutoff_per_mm": {
      "zemax": 278.07588570289647,
-     "raycrafter": 279.41308082682525
+     "raycrafter": 278.9668273780764
     },
     "huygens": {
      "tangential": 0.0029725226369684693,
@@ -707,7 +707,7 @@
      "sagittal": 0.01184287808982687,
      "cutoff_per_mm": {
       "zemax": 278.53765759506064,
-      "raycrafter": 279.41308082682525
+      "raycrafter": 278.9668273780764
      }
     },
     "zemax_fft_vs_huygens": {
@@ -741,7 +741,7 @@
     "sagittal": 0.03223764486440609,
     "cutoff_per_mm": {
      "zemax": 278.07588570289647,
-     "raycrafter": 279.41308082682525
+     "raycrafter": 278.9668273780764
     },
     "huygens": {
      "tangential": 0.0029725226369684693,
@@ -749,7 +749,7 @@
      "sagittal": 0.01184287808982687,
      "cutoff_per_mm": {
       "zemax": 278.53765759506064,
-      "raycrafter": 279.41308082682525
+      "raycrafter": 278.9668273780764
      }
     },
     "zemax_fft_vs_huygens": {

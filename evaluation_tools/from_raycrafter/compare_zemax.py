@@ -59,7 +59,7 @@ from evaluation_tools.from_raycrafter.image_rays import (
     pair_ray_differences,
     through_focus_against_curve,
 )
-from evaluation_tools.from_raycrafter.mtf_cutoff import zemax_cutoff_per_mm
+from evaluation_tools.from_raycrafter.mtf_cutoff import cutoff_is_readable, zemax_cutoff_per_mm
 from evaluation_tools.from_raycrafter.overlays import (
     field_curvature_overlay,
     per_mm,
@@ -1101,11 +1101,20 @@ class Comparison:
                 getattr(ours, name)[inside], np.interp(ours.frequency[inside], frequency, values)
             )
             result["frequencies_compared"] = int(inside.sum()) - 1  # it is 1 at zero by definition
-        # Where the curve ends: a rim that cuts the cone lowers it (raycrafter #142). RayCrafter's
-        # curve stops at its cutoff.
-        cutoff = zemax_cutoff_per_mm([theirs["Tangential"], theirs["Sagittal"]])
-        if cutoff is not None:
-            result["cutoff_per_mm"] = {"zemax": cutoff, "raycrafter": float(ours.frequency[-1])}
+        # Where the curve ends: a rim that cuts the cone lowers it (raycrafter #142). Both curves
+        # are read by the same rule, where they reach nothing (raycrafter #391: RayCrafter's own
+        # end, the cone's edge, lies about 0.2 % beyond that), and only where Zemax's still
+        # shows its cutoff.
+        their_curves = [theirs["Tangential"], theirs["Sagittal"]]
+        cutoff = zemax_cutoff_per_mm(their_curves)
+        if cutoff is not None and not cutoff_is_readable(their_curves, cutoff):
+            result["cutoff_not_comparable"] = (
+                "Zemax's curve fades into noise well before its cutoff (an aberrated pupil)"
+            )
+        elif cutoff is not None:
+            our_curves = [(ours.frequency, ours.tangential), (ours.frequency, ours.sagittal)]
+            our_cutoff = zemax_cutoff_per_mm(our_curves) or float(ours.frequency[-1])
+            result["cutoff_per_mm"] = {"zemax": cutoff, "raycrafter": our_cutoff}
         return result
 
     def field_scan(self) -> dict[str, Any]:
