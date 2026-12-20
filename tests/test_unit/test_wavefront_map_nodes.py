@@ -17,7 +17,8 @@ DESIGNS = Path(__file__).parents[2] / "designs" / "from_zemax"
 def test_the_median_step_separates_the_aliased_maps_from_the_others():
     # Every map of the repository: the designs with maps of 300 waves (twinkle_collection),
     # 7 waves (relay_custom_spha) and 16 to 22 waves of coma at 1 deg (the two Thorlabs
-    # off-axis parabolas) are coarse, all others are not.
+    # off-axis parabolas, and the copy of MPD129 with real ray aiming, raycrafter #463, which
+    # Zemax aims off the mirror) are coarse, all others are not.
     coarse, fine = set(), set()
     for path in DESIGNS.glob("*/Zemax_reference_output/**/wavefront_map_grid.csv"):
         values = zemax.grid(path)
@@ -32,6 +33,7 @@ def test_the_median_step_separates_the_aliased_maps_from_the_others():
         "relay_custom_spha",
         "thorlabs_oap_MPD129-G01",
         "thorlabs_oap_MPD269-G01",
+        "oap_MPD129_real_ray_aiming",
     }
     assert "US005899585_Example01P" in fine
 

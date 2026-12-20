@@ -1,0 +1,250 @@
+System/Prescription Data
+
+File : mirror_fixed_diam_no_aperture.zmx
+Title: mirror_fixed_diam_no_aperture
+Date : 20/12/2026
+
+
+LENS NOTES:
+
+concave mirror with a fixed DIAM of 5 mm and no aperture line (raycrafter #272)
+GENERAL LENS DATA:
+
+Surfaces                : 	               3
+Stop                    : 	               1
+System Aperture         : 	Entrance Pupil Diameter = 	21
+Fast Semi-Diameters     :	On 
+Field Unpolarized       :	On
+Convert thin film phase to ray equivalent :	On 
+J/E Conversion Method   :	X Axis Reference  
+Glass Catalogs          : 	SCHOTT 
+Ray Aiming              :	Off
+Apodization             : 	Uniform, factor = 	   0.00000E+00
+Reference OPD           :	Exit Pupil  
+Paraxial Rays Setting   :	Ignore Coordinate Breaks  
+Method to Compute F/#   :	Tracing Rays  
+Method to Compute Huygens Integral   : Auto
+Print Coordinate Breaks :	On
+Multi-Threading         :	On
+OPD Modulo 2 Pi         :	Off
+Temperature (C)         : 	    2.00000E+01
+Pressure (ATM)          : 	    1.00000E+00
+Adjust Index Data To Environment  :	Off
+Effective Focal Length  :	             100	(in air at system temperature and pressure)
+Effective Focal Length  :	             100	(in image space)
+Back Focal Length       :	            -100
+Total Track             :	             100
+Image Space F/#         :	        4.761905
+Paraxial Working F/#    :	        4.761905
+Working F/#             :	        4.768481
+Image Space NA          :	       0.1044259
+Object Space NA         :	        1.05e-09
+Stop Radius             :	            10.5
+Paraxial Image Height   :	        1.745506
+Paraxial Magnification  :	               0
+Entrance Pupil Diameter :	              21
+Entrance Pupil Position :	               0
+Exit Pupil Diameter     :	        23.33333
+Exit Pupil Position     :	        111.1111
+Field Type              : 	Angle in degrees
+Maximum Radial Field    :	               1
+Primary Wavelength [µm] :	            0.55
+Angular Magnification   :	            -0.9
+Lens Units              :	   Millimeters
+Source Units            :	   Watts 
+Analysis Units          :	   Watts/cm^2 
+Afocal Mode Units       :	   milliradians
+MTF Units               :	   cycles/millimeter 
+Include Calculated Data in Session File  :	On 
+Include Calculated Data in Session File  :	On 
+ 
+Fields          : 2
+Field Type              : 	Angle in degrees
+ #  	   X-Value     	  Y-Value     	   Weight
+ 1 	      0.000000 	      0.000000 	      1.000000
+ 2 	      0.000000 	      1.000000 	      1.000000
+ 
+Vignetting Factors
+ #     	VDX     	VDY     	VCX     	VCY     	VAN
+ 1 	 0.000000 	 0.000000 	 0.000000 	 0.000000 	 0.000000
+ 2 	 0.000000 	 0.000000 	 0.000000 	 0.000000 	 0.000000
+ 
+Wavelengths     : 1
+Units: µm
+ #       	Value       	Weight
+ 1 	      0.550000 	      1.000000
+ 
+Predicted coordinate ABCD matrix:
+A = 	         100
+B = 	           0
+C = 	           0
+D = 	         100
+ 
+SURFACE DATA SUMMARY:
+
+Surf       	Type        	Radius        	Thickness           	Glass      	  Clear Diam   	  Chip Zone  	  Mech Diam       	   Conic        	Comment
+ OBJ	 STANDARD	       Infinity	       Infinity	                     	             0	             0	             0	              0	 
+ STO	 STANDARD	       Infinity	             10	                     	            21	             0	            21	              0	 stop, flat, 10 mm in front of the mirror; sized by ENPD 21, not by its DIAM
+   2	 STANDARD	           -200	           -100	               MIRROR	            10	             0	            10	              0	 concave spherical mirror R = 200 mm (f = 100 mm); fixed DIAM 5 (semi-diameter), and no CLAP, FLAP or SQAP
+ IMA	 STANDARD	       Infinity	               	                     	      3.553254	             0	      3.553254	              0	 image plane at the paraxial focus, 100 mm in front of the mirror (Zemax's mirror reverses z)
+ 
+
+
+SURFACE DATA DETAIL:
+
+Surface OBJ STANDARD 
+
+Surface STO STANDARD stop, flat, 10 mm in front of the mirror; sized by ENPD 21, not by its DIAM
+
+Surface   2 STANDARD concave spherical mirror R = 200 mm (f = 100 mm); fixed DIAM 5 (semi-diameter), and no CLAP, FLAP or SQAP
+Mirror Substrate         : Curved, Thickness = 1.00000E+00
+Aperture                 : Floating Aperture
+Maximum Radius           :                5
+
+Surface IMA STANDARD image plane at the paraxial focus, 100 mm in front of the mirror (Zemax's mirror reverses z)
+ 
+EDGE THICKNESS DATA:
+
+Surf           	Edge
+ STO 	      9.937490
+   2 	    -99.937490
+ IMA 	      0.000000
+ 
+SOLVE AND VARIABLE DATA:
+
+ Semi Diameter   1      : Fixed
+ Semi Diameter   2      : Fixed
+ 
+INDEX OF REFRACTION DATA:
+
+System Temperature:   20.0000 Celsius
+System Pressure   :    1.0000 Atmospheres
+Absolute air index:    1.000273 at wavelength 0.550000 µm
+Index data is relative to air at the system temperature and pressure.
+Wavelengths are measured in air at the system temperature and pressure.
+ 
+Surf                 	 Glass 	   Temp      	Pres  	   0.55000000
+   0 	                       	  20.00 	    1.00  	  1.0000000000	
+   1 	                       	  20.00 	    1.00  	  1.0000000000	
+   2 	                MIRROR 	  20.00 	    1.00  	  1.0000000000	
+   3 	                       	  20.00 	    1.00  	  1.0000000000	
+ 
+THERMAL COEFFICIENT OF EXPANSION DATA:
+
+Surf                  	 Glass     	   TCE * 10E-6
+  0  	                         	  0.0000000000
+  1  	                         	  0.0000000000
+  2  	                MIRROR   	  0.0000000000
+  3  	                         	  0.0000000000
+ 
+GLOBAL VERTEX COORDINATES, ORIENTATIONS, AND ROTATION/OFFSET MATRICES:
+
+Reference Surface: 1
+
+Surf           	R11           	R12            	R13                 	X          	   Tilt X
+               	R21            	R22            	R23                 	Y          	   Tilt Y
+               	R31            	R32            	R33                 	Z          	   Tilt Z
+
+  1 	  1.0000000000 	  0.0000000000 	  0.0000000000 	  0.000000000E+00 	  0.000000000E+00 	stop, flat, 10 mm in front of the mirror; sized by ENPD 21, not by its DIAM
+    	  0.0000000000 	  1.0000000000 	  0.0000000000 	  0.000000000E+00 	  0.000000000E+00
+    	  0.0000000000 	  0.0000000000 	  1.0000000000 	  0.000000000E+00 	  0.000000000E+00
+
+  2 	  1.0000000000 	  0.0000000000 	  0.0000000000 	  0.000000000E+00 	  0.000000000E+00 	concave spherical mirror R = 200 mm (f = 100 mm); fixed DIAM 5 (semi-diameter), and no CLAP, FLAP or SQAP
+    	  0.0000000000 	  1.0000000000 	  0.0000000000 	  0.000000000E+00 	  0.000000000E+00
+    	  0.0000000000 	  0.0000000000 	  1.0000000000 	  1.000000000E+01 	  0.000000000E+00
+
+  3 	  1.0000000000 	  0.0000000000 	  0.0000000000 	  0.000000000E+00 	  0.000000000E+00 	image plane at the paraxial focus, 100 mm in front of the mirror (Zemax's mirror reverses z)
+    	  0.0000000000 	  1.0000000000 	  0.0000000000 	  0.000000000E+00 	  0.000000000E+00
+    	  0.0000000000 	  0.0000000000 	  1.0000000000 	 -9.000000000E+01 	  0.000000000E+00
+
+ 
+GLOBAL SURFACE CENTER OF CURVATURE POINTS:
+
+Reference Surface: 1
+
+Surf             	X              	Y              	Z
+  1              	-              	-              	- 	stop, flat, 10 mm in front of the mirror; sized by ENPD 21, not by its DIAM
+  2 	  0.0000000000 	  0.0000000000 	-190.0000000000 	concave spherical mirror R = 200 mm (f = 100 mm); fixed DIAM 5 (semi-diameter), and no CLAP, FLAP or SQAP
+  3              	-              	-              	- 	image plane at the paraxial focus, 100 mm in front of the mirror (Zemax's mirror reverses z)
+ 
+ELEMENT VOLUME DATA:
+
+For centered elements with plane or spherical circular faces, exact
+volumes are computed by assuming edges are squared up to the larger
+of the front and back radial aperture.
+
+For all other elements, approximate volumes are numerically integrated
+to 0.1% accuracy. Zero volume means the volume cannot be accurately computed.
+
+Single elements that are duplicated in the Lens Data Editor
+for ray tracing purposes may be listed more than once yielding
+incorrect total mass estimates.
+
+                            	 Volume cc   	Density g/cc       	Mass g
+Total Mass:                                           	      0.000000
+ 
+F/# DATA:
+
+F/# calculations consider vignetting factors and ignore surface apertures.
+
+     Wavelength:	     	    0.550000    	
+#	            Field       	Tan       	Sag
+1	        0.0000 (deg):	   4.7685 	   4.7685
+2	        1.0000 (deg):	   4.7685 	   4.7691
+ 
+CARDINAL POINTS:
+
+Object space positions are measured with respect to surface 1.
+Image space positions are measured with respect to the image surface.
+The index in both the object space and image space is considered.
+
+                                 	Object Space           	Image Space
+W = 	0.550000	(Primary)
+Focal Length          : 	        -100.000000 	        -100.000000
+Focal Planes          : 	         -90.000000 	          -0.000000
+Principal Planes      : 	          10.000000 	         100.000000
+Anti-Principal Planes : 	        -190.000000 	        -100.000000
+Nodal Planes          : 	        -190.000000 	        -100.000000
+Anti-Nodal Planes     : 	          10.000000 	         100.000000
+ 
+PHYSICAL OPTICS PROPAGATION SETTINGS SUMMARY:
+
+ OBJ STANDARD                    
+Use Rays To Propagate To Next Surface  : Off
+Recompute Pilot Beam                   : Off
+Do Not Rescale Beam Size Using Ray Data: Off
+Use Angular Spectrum Propagator        : Off
+Use X-Axis Reference                   : Off
+Output Pilot Radius                    : Best Fit
+ STO STANDARDstop, flat, 10 mm in f
+Use Rays To Propagate To Next Surface  : Off
+Recompute Pilot Beam                   : Off
+Do Not Rescale Beam Size Using Ray Data: Off
+Use Angular Spectrum Propagator        : Off
+Use X-Axis Reference                   : Off
+Output Pilot Radius                    : Best Fit
+   2 STANDARDconcave spherical mirr
+Use Rays To Propagate To Next Surface  : Off
+Recompute Pilot Beam                   : Off
+Do Not Rescale Beam Size Using Ray Data: Off
+Use Angular Spectrum Propagator        : Off
+Use X-Axis Reference                   : Off
+Output Pilot Radius                    : Best Fit
+ IMA STANDARDimage plane at the par
+Use Rays To Propagate To Next Surface  : Off
+Recompute Pilot Beam                   : Off
+Do Not Rescale Beam Size Using Ray Data: Off
+Use Angular Spectrum Propagator        : Off
+Use X-Axis Reference                   : Off
+Output Pilot Radius                    : Best Fit
+ 
+FILES USED:
+
+Zemax File
+  mirror_fixed_diam_no_aperture.zmx
+Glass Catalogs
+  SCHOTT.AGF
+Coating Data
+  COATING.DAT
+ABg Data
+  ABG_DATA.DAT

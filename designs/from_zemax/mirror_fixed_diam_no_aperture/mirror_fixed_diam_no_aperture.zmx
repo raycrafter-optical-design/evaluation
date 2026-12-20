@@ -1,0 +1,57 @@
+VERS 240000 3 0
+MODE SEQ
+NAME mirror_fixed_diam_no_aperture
+NOTE 0 concave mirror with a fixed DIAM of 5 mm and no aperture line (raycrafter #272)
+UNIT MM X W X CM MR CPMM
+ENPD 21.0
+FTYP 0 0 2 1 0 0 0
+WAVM 1 0.55 1
+PWAV 1
+XFLN 0.0 0.0
+YFLN 0.0 1.0
+FWGN 1.0 1.0
+VDXN 0.0 0.0
+VDYN 0.0 0.0
+VCXN 0.0 0.0
+VCYN 0.0 0.0
+VANN 0.0 0.0
+GCAT SCHOTT
+RAIM 0 0 1 1 0 0 0 0 0
+SURF 0
+  TYPE STANDARD
+  CURV 0.0
+  HIDE 0
+  MIRR 2 1
+  SLAB 0
+  DISZ INFINITY
+SURF 1
+  COMM stop, flat, 10 mm in front of the mirror; sized by ENPD 21, not by its DIAM
+  TYPE STANDARD
+  STOP
+  CURV 0.0
+  HIDE 0
+  MIRR 2 1
+  SLAB 0
+  DISZ 10.0
+  DIAM 10.5 1 0 0 1 ""
+  MEMA 10.5 0 0 0 1 ""
+SURF 2
+  COMM concave spherical mirror R = 200 mm (f = 100 mm); fixed DIAM 5 (semi-diameter), and no CLAP, FLAP or SQAP
+  TYPE STANDARD
+  CURV -0.005
+  HIDE 0
+  MIRR 2 1
+  SLAB 0
+  DISZ -100.0
+  GLAS MIRROR 0 0 1.5 40 0 0 0 0 0 0
+  DIAM 5.0 1 0 0 1 ""
+  MEMA 5.0 0 0 0 1 ""
+SURF 3
+  COMM image plane at the paraxial focus, 100 mm in front of the mirror (Zemax's mirror reverses z)
+  TYPE STANDARD
+  CURV 0.0
+  HIDE 0
+  MIRR 2 1
+  SLAB 0
+  DIAM 1.0 0 0 0 1 ""
+  MEMA 1.0 0 0 0 1 ""

@@ -1,0 +1,22 @@
+Listing of Spot Diagram Data
+
+File : mirror_fixed_diam_no_aperture.zmx
+Title: mirror_fixed_diam_no_aperture
+Date : 20/12/2026
+
+
+Angle in degrees
+Image units: Millimeters
+Reference  : Centroid
+Reference  : Centroid
+Surface    : Image
+Wavelength : Monochromatic at 0.55 µm
+
+                              	X                	Y
+Field coordinate  :	  0.00000000E+00	  0.00000000E+00
+Image coordinate  :	  4.88010121E-21	  0.00000000E+00
+RMS Spot Radius   :	  6.69753313E-01 µm
+RMS Spot X Size   :	  4.73587110E-01 µm
+RMS Spot Y Size   :	  4.73587110E-01 µm
+Max Spot Radius   :	  1.04788104E+00 µm
+

@@ -94,6 +94,19 @@ uv run make_zemax_reference.py coordbrk_tilt_order oap_collimating_90deg
 Afterwards, on any machine, `uv run python -m evaluation_tools.from_zemax.coordbrk_tilt_order` says which
 order the first design shows (add `--oap` for the second's exit direction).
 
+## Real ray aiming on an off-axis parabola stop; a mirror's fixed DIAM (raycrafter #463, #272)
+
+Three probes in `designs/from_zemax/`, hand-edited or hand-written `.zmx`, ordinary `own_fields` runs
+(no new step; `surfaces.csv`, `rays_at_image.csv`, `fields.csv` and `spot.txt` hold what is read).
+`oap_MPD129_real_ray_aiming` is Thorlabs' MPD129-G01 with `RAIM` set to real; the other two are a
+spherical mirror with a fixed `DIAM` and no aperture line, and the same with a `CLAP`. Each design's
+`zemax_analyses.md` has the numbers expected and what each outcome means. In the `from_zemax` folder:
+
+```
+uv run make_zemax_reference.py oap_MPD129_real_ray_aiming mirror_fixed_diam_no_aperture mirror_fixed_diam_clap_control --list
+uv run make_zemax_reference.py oap_MPD129_real_ray_aiming mirror_fixed_diam_no_aperture mirror_fixed_diam_clap_control
+```
+
 ## Light guides (`light_guide_*`, raycrafter #330)
 
 Four fibre-end designs in `designs/from_raycrafter/`. Zemax is not asked for its field analyses (a
