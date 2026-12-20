@@ -1,4 +1,4 @@
-"""The checks of a telescope design's extra Zemax steps (raycrafter #420 and #421).
+"""The checks of a design's extra Zemax steps (raycrafter #420, #421 and #365).
 
 The comparison pages (``compare_zemax.py``) read the standard set. The ``chromatic`` and
 ``optimise`` steps of the refractor and Schmidt-Cassegrain designs are read here, against the
@@ -17,6 +17,11 @@ the telescopes, Zemax's best focus of the d line (the minimum of the RMS spot ag
 0.02 mm of the image (0.5 mm behind a flat plate), the Seidel sums within 2 % and the same rays
 stopped. ``optimise`` is not pass or fail: what moved, and how much the d line's on-axis and
 off-axis spot and wavefront improved.
+
+Passes (``sections``, the cylinder designs of ``cylinder_designs``): each section's effective and
+back focal length at each wavelength, by Zemax's paraxial ray and by its near-axis real ray,
+within 0.01 % or ``FOCUS_TOLERANCE_MM`` of RayCrafter's (``cylinder_focus.section_summaries``, from
+the saved project); ``EFLX`` and ``EFLY`` against the d line's effective focal lengths.
 """
 
 from __future__ import annotations
@@ -29,8 +34,9 @@ from pathlib import Path
 from typing import Any
 
 import numpy as np
+from raycrafter.api import Bench
 
-from evaluation_tools.from_raycrafter import refractor_designs, sct_designs
+from evaluation_tools.from_raycrafter import cylinder_designs, refractor_designs, sct_designs
 
 FROM_RAYCRAFTER = sct_designs.FROM_RAYCRAFTER
 OUTPUT_NAME = "zemax_step_checks.json"
@@ -243,6 +249,47 @@ def refractor_checks(refractor: refractor_designs.Refractor) -> dict[str, Any]:
     }
 
 
+def within_focal_tolerance(zemax: float, raycrafter: float) -> bool:
+    """True if two focal lengths (mm) agree within 0.01 % or ``FOCUS_TOLERANCE_MM``; two
+    infinite ones (an afocal section) agree."""
+    if math.isinf(raycrafter) or math.isinf(zemax):
+        return math.isinf(raycrafter) and math.isinf(zemax)
+    difference = abs(zemax - raycrafter)
+    return difference <= max(FOCUS_TOLERANCE_MM, FOCAL_LENGTH_TOLERANCE * abs(raycrafter))
+
+
+def cylinder_checks(design: cylinder_designs.CylinderDesign) -> dict[str, Any]:
+    """Every pass of the ``sections`` step for one cylinder design (``zemax_analyses.md``)."""
+    folder = FROM_RAYCRAFTER / design.name
+    bench = Bench(empty=True)
+    bench.load_project(folder / f"{design.name}.raycrafter")
+    expected = cylinder_designs.sections_by_zemax_wavelength(bench.state())
+    checks = []
+    for row in read_rows(folder / "Zemax_reference_output/sections/by_wavelength.csv"):
+        raycrafter = expected[int(row["wavelength"])][row["section"]]
+        for key, label in (("effective_focal_length_mm", "EFL"), ("back_focal_length_mm", "BFL")):
+            zemax = float(row[key]) if row.get(key) not in (None, "") else math.nan
+            found = check(
+                f"{label} {row['section']} {row['ray']} wavelength {row['wavelength']}",
+                zemax,
+                raycrafter[key],
+                FOCUS_TOLERANCE_MM,
+                False,
+            )
+            found["pass"] = within_focal_tolerance(zemax, raycrafter[key])
+            checks.append(found)
+    operands = json.loads(
+        (folder / "Zemax_reference_output/sections/efl_operands.json").read_text(encoding="utf-8")
+    )
+    for name, section in (("EFLX", "x"), ("EFLY", "y")):
+        raycrafter = expected[1][section]["effective_focal_length_mm"]
+        zemax = math.nan if operands.get(name) is None else float(operands[name])
+        found = check(name, zemax, raycrafter, FOCUS_TOLERANCE_MM, False)
+        found["pass"] = within_focal_tolerance(zemax, raycrafter)
+        checks.append(found)
+    return {"design": design.name, "checks": checks}
+
+
 def strehl_estimate(rms_wavefront_waves: float) -> float:
     """The Marechal estimate of the Strehl ratio, exp(-(2 pi sigma)^2), for a small wavefront RMS."""
     return math.exp(-((2 * math.pi * rms_wavefront_waves) ** 2))
@@ -326,6 +373,10 @@ def main(argv: list[str] | None = None) -> None:
     for refractor in refractor_designs.REFRACTORS:
         if not names or refractor.name in names:
             write(FROM_RAYCRAFTER / refractor.name, refractor_checks(refractor))
+    for design in cylinder_designs.DESIGNS:
+        ran = (FROM_RAYCRAFTER / design.name / "Zemax_reference_output/sections").exists()
+        if (not names and ran) or design.name in names:
+            write(FROM_RAYCRAFTER / design.name, cylinder_checks(design))
 
 
 def write(folder: Path, record: dict[str, Any]) -> None:

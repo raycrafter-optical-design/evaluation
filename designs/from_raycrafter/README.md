@@ -180,6 +180,14 @@ the body's surface, at the spider's place in unturned axes. `cylinder_pcx_rectan
 `newtonian_200mm_f5`'s export changed with the pin (dev 6469e91): its 45-degree vanes are no longer left
 out, so its Zemax run is pending.
 
+`cylinder_catalogue_expander_y` and `cylinder_catalogue_expander_x` (added 2026-12-20, raycrafter #365,
+group "Cylindrical lenses") are the first designs of catalogue cylinders: Thorlabs' LK1662L1-A (f = -50 mm,
+rectangular) and ACY254-100-A (a cylindrical achromat) as a 2x beam expander in one section, afocal at the
+d line, then an AC254-100-A; d, F and C; 0 and 0.5 degrees in y. At turn 0 the fields cross the cylinders'
+power section, at 90 degrees they lie along their axes. Their `sections` step compares each section's focal
+lengths at every wavelength (`step_checks.py`). `python -m evaluation_tools.from_raycrafter.cylinder_designs`
+rebuilds them, with a RayCrafter that has catalogue cylinders on `PYTHONPATH` until the pin reaches it.
+
 ```
 <name>/
   <name>.raycrafter        the design, as saved by RayCrafter

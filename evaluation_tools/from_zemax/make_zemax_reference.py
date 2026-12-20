@@ -145,6 +145,7 @@ from evaluation_tools.from_zemax.zemax_rays import (  # noqa: E402
     sagittal_fan,
     trace_pupil,
 )
+from evaluation_tools.from_zemax.zemax_sections import do_sections  # noqa: E402
 from evaluation_tools.from_zemax.zemax_settings import (  # noqa: E402
     CHROMATIC,
     EACH_CONFIGURATION,
@@ -161,6 +162,7 @@ from evaluation_tools.from_zemax.zemax_settings import (  # noqa: E402
     PROBE,
     QUICK_FOCUS,
     RAY_AIMING,
+    SECTIONS,
     SET_APODIZATION,
     SPIDER,
     angle_label,
@@ -1062,6 +1064,13 @@ def do_chromatic_step(run: Run, source: Path) -> None:
     do_chromatic(run)
 
 
+def do_sections_step(run: Run, source: Path) -> None:
+    """Each section's focal lengths in the file as it is (``zemax_sections.py``, raycrafter
+    #365)."""
+    open_design(run, source)
+    do_sections(run)
+
+
 def do_optimise_step(run: Run, source: Path) -> None:
     """Zemax's optimiser started from the file as exported, once per criterion, each from the
     file afresh (``zemax_optimise.py``, raycrafter #420)."""
@@ -1328,6 +1337,7 @@ def do_design(
         IMAGE_SIMULATION: lambda: do_image_simulation_step(run, source),
         SPIDER: lambda: do_spider_step(run, source),
         CHROMATIC: lambda: do_chromatic_step(run, source),
+        SECTIONS: lambda: do_sections_step(run, source),
         OPTIMISE: lambda: do_optimise_step(run, source),
         PROBE: lambda: do_probe_step(run, source),
         EVALUATION_PLANE: lambda: do_evaluation_plane(run, source, EVALUATION_PLANE),
@@ -1417,6 +1427,7 @@ ADDED_STEP_FUNCTIONS = {
     IMAGE_SIMULATION: do_image_simulation_step,
     SPIDER: do_spider_step,
     CHROMATIC: do_chromatic_step,
+    SECTIONS: do_sections_step,
     OPTIMISE: do_optimise_step,
     PROBE: do_probe_step,
 }

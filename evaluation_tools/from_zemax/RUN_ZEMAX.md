@@ -201,6 +201,21 @@ Both steps were written from ZOSPy 2.2.0's stubs and first run on 2026-12-18. Ea
 on its own; the wizard's settings, read back, are in `optimise/<criterion>/optimise_run.json`,
 tracebacks in the log.
 
+## Catalogue cylinders: each section's focal lengths (raycrafter #365)
+
+Two designs (`cylinder_catalogue_expander_y`, `cylinder_catalogue_expander_x`) are anamorphic beam
+expanders of Thorlabs cylinders. Zemax's `EFFL` and paraxial data are of the y-z section alone, so
+each has a `"sections"` block: after the standard run, the step writes each section's (x-z and
+y-z) effective and back focal lengths at every wavelength, by a paraxial ray and by a real ray near
+the axis, and `EFLX` / `EFLY` (`sections/`). It was written on 2026-12-20 without Zemax at hand,
+from Zemax's operand names, and has not yet been run; each number is tried on its own. It can be
+added to a design already run:
+
+```
+uv run make_zemax_reference.py cylinder_catalogue_expander_y cylinder_catalogue_expander_x
+uv run make_zemax_reference.py --only sections cylinder_catalogue_expander_y   # again, on its own
+```
+
 **The optimiser's limits (evaluation #217).** The first runs gave the optimiser no thickness
 limits and a merit of 3 rings: on the triplet it bent the lenses through one another and
 flattened the wavefront only at those 3 rings. The merit now has 6 rings (`rings`), and

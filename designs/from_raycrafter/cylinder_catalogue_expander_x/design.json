@@ -1,0 +1,22 @@
+{
+ "name": "cylinder_catalogue_expander_x",
+ "group": "cylinders",
+ "title": "Catalogue cylinders: anamorphic beam expander, power in x",
+ "summary": "Thorlabs LK1662L1-A and ACY254-100-A, turned 90 degrees (power in x), 47.7975 mm apart, a 2x expander in x, then an AC254-100-A 20 mm behind; a collimated 8 mm beam at 0 and 0.5 degrees, at the d, C and F lines; image at the d line's best focus.",
+ "tests": "The same turned 90 degrees, power in x, so the 0.5 degree field lies along the cylinders' axes, and the rectangular LK1662L1-A is turned with them. Catalogue cylinders as RayCrafter reads them from the vendor's files (raycrafter #365): a rectangle, a cylindrical achromat of two glasses, both sections' focal lengths at three wavelengths.",
+ "raycrafter_issues": [
+  365
+ ],
+ "raycrafter_project": "cylinder_catalogue_expander_x.raycrafter",
+ "zmx": "cylinder_catalogue_expander_x.zmx",
+ "wavelengths_um": [
+  0.5875618,
+  0.6562725,
+  0.4861327
+ ],
+ "lede": "Catalogue cylindrical lenses in an anamorphic beam expander. Not yet run in Zemax; the expected numbers and passes are in zemax_analyses.md.",
+ "findings": [],
+ "export_leaves_out": [
+  "- which wavelength each field has (they come back as the angles at the main wavelength, plus an on-axis field for each other wavelength)"
+ ]
+}

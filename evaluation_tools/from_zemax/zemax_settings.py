@@ -48,8 +48,11 @@ OPTIMISE = "optimise"
 # Other exports of one design, traced to see which Zemax gets right (``zemax_probe.py``,
 # raycrafter #367): opt-in and added like POP.
 PROBE = "probe"
+# Each section's focal lengths at each wavelength, for cylindrical lenses (``zemax_sections.py``,
+# raycrafter #365): opt-in and added like POP.
+SECTIONS = "sections"
 # Steps that ``--only`` adds to a design already run, and that do not make it pending.
-ADDED_STEPS = (POP, IMAGE_SIMULATION, SPIDER, CHROMATIC, OPTIMISE, PROBE)
+ADDED_STEPS = (POP, IMAGE_SIMULATION, SPIDER, CHROMATIC, OPTIMISE, PROBE, SECTIONS)
 # A light guide's ray set traced through the exported file, in place of the field analyses (a
 # fibre end has none that mean anything): ``zemax_light_guide.py``, raycrafter #330.
 LIGHT_GUIDE_RAYS = "light_guide_rays"
@@ -688,6 +691,13 @@ def list_plan(design_dir: Path, settings: dict[str, Any]) -> None:
                 f"{steps} rays across, the share reaching the image, and "
                 f"{len(spider.get('probes', []))} single rays aimed either side of a vane's edge: "
                 "spider/ (or alone, on a design already run: --only spider). Not yet run in Zemax"
+            )
+            continue
+        if name == SECTIONS:
+            print(
+                "    each section's (x-z and y-z) effective and back focal lengths at each "
+                "wavelength, by a paraxial and a near-axis real ray, and EFLX / EFLY: sections/ "
+                "(or alone, on a design already run: --only sections). Not yet run in Zemax"
             )
             continue
         if name == CHROMATIC:
