@@ -1,0 +1,11 @@
+{
+ "raycrafter": "parabolic_scan_engine_catalogue.raycrafter",
+ "raycrafter_sha256": "5b6ffc01e1ef2abde2846215b333c81f1f2ad633d6ff26de184063fcde19dcd7",
+ "zmx": "parabolic_scan_engine_catalogue.zmx",
+ "zmx_sha256": "28cb7e4b547c528e43d104d7d1085fbb49f6a56a595e4ba0aefd17d2d9b0ef5d",
+ "versions": {
+  "optiland": "0.6.3",
+  "raycrafter": "0.0.16.dev534+g53fcdc869",
+  "raycrafter_commit": "53fcdc86909af5bd0cfe4c744fc02693d76da2f4"
+ }
+}

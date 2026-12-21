@@ -1,0 +1,25 @@
+{
+ "name": "parabolic_scan_engine_catalogue",
+ "group": "scanners",
+ "title": "Parabolic scan engine built by hand from catalogue parts",
+ "summary": "RayCrafter's example \"Parabolic scan engine (catalogue parts)\": the parabolic scan engine of parabolic_scan_engine built by hand from two Thorlabs MPD249-P01 off-axis parabolas (90 degrees, RFL 101.6 mm) between a QS7X-AG and a QS7Y-AG galvo, 1, 2, 2 and 1 RFL apart; a 5 mm beam at 790 nm; each galvo -10 to +10 degrees optical in 5 steps (25 scan positions); a 20 mm back aperture.",
+ "tests": "A PSE built from catalogue parts, as a user builds it (raycrafter #483, #495): every chief ray meets the second galvo's face within 3 um (its pivot is 0.5 mm behind the face), and the beam leaves every configuration nearly perfect. The galvos' polygon plates are written as their enclosing rectangles; nothing is cut.",
+ "raycrafter_issues": [
+  367,
+  451,
+  481,
+  483,
+  495
+ ],
+ "raycrafter_project": "parabolic_scan_engine_catalogue.raycrafter",
+ "zmx": "parabolic_scan_engine_catalogue.zmx",
+ "wavelengths_um": [
+  0.79
+ ],
+ "lede": "Not yet run in Zemax.",
+ "findings": [],
+ "export_leaves_out": [
+  "- the shape of scanner mirrors' plates (each is written as the rectangle that holds it)",
+  "- the back aperture mark"
+ ]
+}

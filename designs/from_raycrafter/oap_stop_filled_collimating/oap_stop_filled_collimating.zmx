@@ -42,7 +42,7 @@ SURF 2
   PARM 2 -25.4
   PARM 3 90.0
   PARM 4 0
-  PARM 5 0
+  PARM 5 -180.0
   PARM 6 0
   DISZ 0
   DIAM 0 0 0 0 1 ""
@@ -58,7 +58,7 @@ SURF 3
   DIAM 63.5 1 0 0 1 ""
   MEMA 63.5 0 0 0 1 ""
   CLAP 0 12.7 0
-  OBDC 0 50.8
+  OBDC 0 -50.8
 SURF 4
   COMM onto the path
   TYPE COORDBRK
@@ -66,10 +66,10 @@ SURF 4
   HIDE 0 0 0 0 0 0 0 0 0 0 0 0 0
   MIRR 2 0
   PARM 1 0
-  PARM 2 50.8
+  PARM 2 -50.8
   PARM 3 0
   PARM 4 0
-  PARM 5 0
+  PARM 5 -180.0
   PARM 6 0
   DISZ -100.0
   DIAM 0 0 0 0 1 ""

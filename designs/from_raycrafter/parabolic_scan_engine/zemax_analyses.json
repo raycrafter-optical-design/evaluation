@@ -23,19 +23,5 @@
   "huygens_image_delta_um": 0.0,
   "mtf_max_per_mm": 0.0,
   "focus_range_mm": 10.0
- },
- "probe": {
-  "files": [
-   "parabolic_scan_engine.zmx",
-   "probes/pse_minus1e-6.zmx",
-   "probes/pse_plus1e-6.zmx",
-   "probes/pse_minus1e-3.zmx",
-   "probes/pse_plus1e-3.zmx"
-  ],
-  "surfaces": [
-   8,
-   11
-  ],
-  "reason": "Zemax took the wrong intersection with the first parabola (raycrafter #367); see zemax_analyses.md."
  }
 }

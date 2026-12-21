@@ -1,0 +1,11 @@
+{
+ "raycrafter": "gvs002_clipping.raycrafter",
+ "raycrafter_sha256": "27913e15bebb95366cf82f2325eaa7ca6d6454af86754d416d7ed20e21e66dc2",
+ "zmx": "gvs002_clipping.zmx",
+ "zmx_sha256": "bb72ff390a56b9c602f0f73c66975fe0cd9e3003214a4b1dae5c3f4a3320c15c",
+ "versions": {
+  "optiland": "0.6.3",
+  "raycrafter": "0.0.16.dev534+g53fcdc869",
+  "raycrafter_commit": "53fcdc86909af5bd0cfe4c744fc02693d76da2f4"
+ }
+}

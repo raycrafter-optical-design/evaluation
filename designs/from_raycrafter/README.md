@@ -180,7 +180,16 @@ name: the parabolic scan engine of Holdsworth et al., Proc. SPIE 8011, 80112D (2
 the scanners at the OAPs' parent foci, in a U (two 90 degree OAPs of RFL 100 mm, a 5 mm beam at 790 nm, 25 scan
 positions of +/-10 degrees optical). Every chief ray must meet scanner 2's pivot, and the beam leave every
 configuration with 0.0074 waves RMS. Zemax stops every ray, in the runs of 2026-12-17 and 2026-12-21 and in the
-probe's tilted exports (raycrafter #367): not yet a pass.
+probe's tilted exports (raycrafter #367): not yet a pass. Since raycrafter 3098d31 the export starts the ray on OAP 1's face
+(a flat surface there), as `oap_stop_filled_collimating`'s, which Zemax traces right; its run is pending.
+
+`gvs002_clipping` and `parabolic_scan_engine_catalogue` (added 2026-12-21, raycrafter #451, #483, group
+"scanners") are built from catalogue scanners (`python -m evaluation_tools.from_raycrafter.scanner_catalogue_designs`).
+The first is a Thorlabs GVS002 pair under its rated 5 mm beam, scanning +/-20 degrees, whose polygon plates cut
+over a third of the beam at the scan's corners; Save ZMX writes each plate as the rectangle that holds it, and
+for this beam RayCrafter cuts the same rays with the rectangles as with the polygons (the script checks it), so
+Zemax checks the clipping. The second is RayCrafter's example "Parabolic scan engine (catalogue parts)": the PSE
+built by hand from two MPD249-P01 OAPs between a QS7X-AG and a QS7Y-AG galvo. Not yet run in Zemax.
 
 Added 2026-12-16 (raycrafter #416, #418; exported with the RayCrafter branch `zmx-gaps-416-418`,
 the pin is now the dev commit that merges them):
