@@ -1,0 +1,20 @@
+{
+ "name": "immersion_collimated_from_water",
+ "group": "immersion",
+ "title": "Collimated beams that start in water",
+ "summary": "Thorlabs' ACT508-200-A with water filling the 40 mm in front of it, under collimated 10 mm beams at 550 nm, at 0, 2 and 4 degrees in the water; image at the best focus, in air.",
+ "tests": "Whether Zemax's field angles, for an object at infinity in a medium, are angles in that medium, as a RayCrafter beam's angle is in the source medium (raycrafter #489). RayCrafter's export writes the water as the object surface's glass; its import, before #489, put any object at infinity in air.",
+ "raycrafter_issues": [
+  489
+ ],
+ "raycrafter_project": "immersion_collimated_from_water.raycrafter",
+ "zmx": "immersion_collimated_from_water.zmx",
+ "wavelengths_um": [
+  0.55
+ ],
+ "export_leaves_out": [
+  "- the exact dispersion of a medium or window material that Zemax does not hold under RayCrafter's name (it is a model glass fitted to RayCrafter's index at the design's wavelengths: Zemax's index agrees there, and is within about 1e-4 between them)"
+ ],
+ "lede": "Collimated beams starting in water, in front of an achromat: Zemax must take their field angles as angles in the water, as RayCrafter does (zemax_analyses.md). Not yet run in Zemax.",
+ "findings": []
+}

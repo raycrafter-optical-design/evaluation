@@ -1,0 +1,11 @@
+{
+ "raycrafter": "immersion_collimated_from_water.raycrafter",
+ "raycrafter_sha256": "42d79819919dd26d8b4c8a34ceb584312a3acdee76e3f8442a1cc25b6fe9ee78",
+ "zmx": "immersion_collimated_from_water.zmx",
+ "zmx_sha256": "571ea94152644d9fdeb35bab6d3bbd6acc3ac66d72c7fd8022f6009ab58efe09",
+ "versions": {
+  "optiland": "0.6.3",
+  "raycrafter": "0.0.16.dev468+g0e32e9078",
+  "raycrafter_commit": "0e32e90789e8208f6ae8bf66323fa1cb80e6f010"
+ }
+}
