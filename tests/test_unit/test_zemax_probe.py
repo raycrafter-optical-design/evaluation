@@ -47,4 +47,5 @@ def test_the_scan_engines_probe_files_are_there_and_do_not_make_it_pending() -> 
 
     assert all((DESIGN / name).is_file() for name in settings["probe"]["files"])
     assert zemax_settings.PROBE in zemax_settings.ADDED_STEPS
-    assert zemax_settings.pending_reason(DESIGN) is None
+    # Pending only while its export has had no Zemax run, never because of the probe step.
+    assert zemax_settings.pending_reason(DESIGN) in (None, "no run yet")

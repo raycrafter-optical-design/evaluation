@@ -10,6 +10,9 @@
  ],
  "raycrafter_project": "virtual_stop_US08964096-2.raycrafter",
  "zmx": "virtual_stop_US08964096-2.zmx",
+ "export_leaves_out": [
+  "- which wavelength each field has (they come back as the angles at the main wavelength, plus an on-axis field for each other wavelength)"
+ ],
  "wavelengths_um": [
   0.587562
  ],

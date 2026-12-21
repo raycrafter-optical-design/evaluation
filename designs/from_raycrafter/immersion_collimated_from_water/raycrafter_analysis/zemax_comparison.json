@@ -1,8 +1,8 @@
 {
  "versions": {
   "optiland": "0.6.3",
-  "raycrafter": "0.0.16.dev468+g0e32e9078",
-  "raycrafter_commit": "0e32e90789e8208f6ae8bf66323fa1cb80e6f010",
+  "raycrafter": "0.0.16.dev509+g5cc88a17c",
+  "raycrafter_commit": "5cc88a17cfd1c81740f66c2451de289b172c3831",
   "zospy": "2.2.0",
   "opticstudio": "24.1.3"
  },
@@ -307,21 +307,21 @@
    "pupil_mapping_residual": 6.429278691683316e-05,
    "pupil_density_spread": 1.000806383053622,
    "mtf": {
-    "tangential": 0.0037527715146429275,
+    "tangential": 0.0025400907903913583,
     "frequencies_compared": 100,
-    "sagittal": 0.0037527715146429275,
+    "sagittal": 0.002540090790391414,
     "cutoff_per_mm": {
      "zemax": 33.70190690834686,
-     "raycrafter": 33.90083207969326
+     "raycrafter": 33.928295664289344
     }
    },
    "all_wavelengths_mtf": {
-    "tangential": 0.0037527715146429275,
+    "tangential": 0.0025400907903913583,
     "frequencies_compared": 100,
-    "sagittal": 0.0037527715146429275,
+    "sagittal": 0.002540090790391414,
     "cutoff_per_mm": {
      "zemax": 33.70190690834686,
-     "raycrafter": 33.90083207969326
+     "raycrafter": 33.928295664289344
     }
    }
   },
@@ -537,21 +537,21 @@
    "pupil_mapping_residual": 0.0019310293065493824,
    "pupil_density_spread": 1.0149344568358627,
    "mtf": {
-    "tangential": 0.0028784634073695248,
+    "tangential": 0.002284784677792584,
     "frequencies_compared": 100,
-    "sagittal": 0.003545573678833125,
+    "sagittal": 0.002281770778520431,
     "cutoff_per_mm": {
      "zemax": 33.799022025929105,
-     "raycrafter": 33.97357975817031
+     "raycrafter": 34.0056674034055
     }
    },
    "all_wavelengths_mtf": {
-    "tangential": 0.0028784634073695248,
+    "tangential": 0.002284784677792584,
     "frequencies_compared": 100,
-    "sagittal": 0.003545573678833125,
+    "sagittal": 0.002281770778520431,
     "cutoff_per_mm": {
      "zemax": 33.799022025929105,
-     "raycrafter": 33.97357975817031
+     "raycrafter": 34.0056674034055
     }
    }
   },
@@ -767,21 +767,21 @@
    "pupil_mapping_residual": 0.0037907100077515135,
    "pupil_density_spread": 1.030109321936957,
    "mtf": {
-    "tangential": 0.0018587165329832511,
+    "tangential": 0.0022611459403405476,
     "frequencies_compared": 100,
-    "sagittal": 0.0019347629994014293,
+    "sagittal": 0.0023267617237146543,
     "cutoff_per_mm": {
      "zemax": 34.04829452754004,
-     "raycrafter": 34.23041199424254
+     "raycrafter": 34.26262909138261
     }
    },
    "all_wavelengths_mtf": {
-    "tangential": 0.0018587165329832511,
+    "tangential": 0.0022611459403405476,
     "frequencies_compared": 100,
-    "sagittal": 0.0019347629994014293,
+    "sagittal": 0.0023267617237146543,
     "cutoff_per_mm": {
      "zemax": 34.04829452754004,
-     "raycrafter": 34.23041199424254
+     "raycrafter": 34.26262909138261
     }
    }
   }

@@ -1,8 +1,8 @@
 {
  "versions": {
   "optiland": "0.6.3",
-  "raycrafter": "0.0.16.dev468+g0e32e9078",
-  "raycrafter_commit": "0e32e90789e8208f6ae8bf66323fa1cb80e6f010",
+  "raycrafter": "0.0.16.dev509+g5cc88a17c",
+  "raycrafter_commit": "5cc88a17cfd1c81740f66c2451de289b172c3831",
   "zospy": "2.2.0",
   "opticstudio": "24.1.3"
  },
@@ -133,13 +133,13 @@
      0.23574797204145173
     ],
     "raycrafter_mm": [
-     0.29577762987530304,
-     0.2781013707299841,
-     0.2625930072364139,
-     0.24965686747484803,
+     0.29577762987530315,
+     0.278101370729984,
+     0.26259300723641393,
+     0.2496568674748481,
      0.239709750501659,
-     0.2331345673084636,
-     0.23022041056988118,
+     0.23313456730846358,
+     0.23022041056988116,
      0.23110581427594581,
      0.23574797204144615
     ]
@@ -148,7 +148,7 @@
     "not_run": "Zemax was not asked for a Huygens PSF"
    },
    "pupil_mapping_residual": 0.011106588804137296,
-   "pupil_density_spread": 1.1528494278670398,
+   "pupil_density_spread": 1.1528494278670403,
    "mtf": {
     "declined": "The aberrations at 555 nm are too large for a diffraction MTF: see the spot diagram"
    },
@@ -220,11 +220,11 @@
     ],
     "raycrafter_mm": [
      0.29550254931756786,
-     0.2779532196338965,
-     0.26258965233919246,
-     0.24981544444947412,
-     0.24004433885109638,
-     0.23365339822594716,
+     0.2779532196338966,
+     0.2625896523391925,
+     0.2498154444494741,
+     0.24004433885109636,
+     0.23365339822594722,
      0.23092343741965124,
      0.23198373855937296,
      0.2367833894540764
@@ -234,7 +234,7 @@
     "not_run": "Zemax was not asked for a Huygens PSF"
    },
    "pupil_mapping_residual": 0.0113293325871969,
-   "pupil_density_spread": 1.1537377493856236,
+   "pupil_density_spread": 1.153737749385624,
    "mtf": {
     "declined": "The aberrations at 555 nm are too large for a diffraction MTF: see the spot diagram"
    },
@@ -306,13 +306,13 @@
     ],
     "raycrafter_mm": [
      0.29471938490972194,
-     0.27755492515013147,
+     0.2775549251501314,
      0.262629208063722,
      0.2503429831267756,
-     0.24110010637285273,
-     0.2352595528448129,
+     0.2411001063728527,
+     0.23525955284481284,
      0.23307723384327828,
-     0.23465523750148798,
+     0.23465523750148795,
      0.23991937782779815
     ]
    },
@@ -320,7 +320,7 @@
     "not_run": "Zemax was not asked for a Huygens PSF"
    },
    "pupil_mapping_residual": 0.011557130699239469,
-   "pupil_density_spread": 1.1546879795755056,
+   "pupil_density_spread": 1.1546879795755058,
    "mtf": {
     "declined": "The aberrations at 555 nm are too large for a diffraction MTF: see the spot diagram"
    },
@@ -391,14 +391,14 @@
      0.25288139453850983
     ],
     "raycrafter_mm": [
-     0.2922278211619659,
-     0.2766602761790727,
+     0.29222782116196594,
+     0.27666027617907263,
      0.2635318844198361,
      0.253222306545528,
      0.24608607375181402,
-     0.24240361299474794,
-     0.24233242504297728,
-     0.2458756466132651,
+     0.24240361299474797,
+     0.24233242504297725,
+     0.24587564661326514,
      0.252881394538528
     ]
    },
@@ -406,7 +406,7 @@
     "not_run": "Zemax was not asked for a Huygens PSF"
    },
    "pupil_mapping_residual": 0.01202799702504873,
-   "pupil_density_spread": 1.1568077696845114,
+   "pupil_density_spread": 1.1568077696845112,
    "mtf": {
     "declined": "The aberrations at 555 nm are too large for a diffraction MTF: see the spot diagram"
    },

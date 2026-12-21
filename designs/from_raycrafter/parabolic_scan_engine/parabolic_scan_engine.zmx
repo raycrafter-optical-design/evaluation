@@ -45,7 +45,7 @@ SURF 2
   DIAM 0 0 0 0 1 ""
   MEMA 0 0 0 0 1 ""
 SURF 3
-  COMM RayCrafter scanner 1
+  COMM RayCrafter scanner Scanning mirror (fast axis)
   TYPE COORDBRK
   CURV 0.0 0 0.0 0.0 0
   HIDE 0 0 0 0 0 0 0 0 0 0 0 0 0
@@ -196,7 +196,7 @@ SURF 13
   DIAM 0 0 0 0 1 ""
   MEMA 0 0 0 0 1 ""
 SURF 14
-  COMM RayCrafter scanner 2
+  COMM RayCrafter scanner Scanning mirror
   TYPE COORDBRK
   CURV 0.0 0 0.0 0.0 0
   HIDE 0 0 0 0 0 0 0 0 0 0 0 0 0

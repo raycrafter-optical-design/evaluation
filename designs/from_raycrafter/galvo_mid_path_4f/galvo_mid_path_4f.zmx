@@ -109,7 +109,7 @@ SURF 8
   DIAM 0 0 0 0 1 ""
   MEMA 0 0 0 0 1 ""
 SURF 9
-  COMM RayCrafter scanner 1
+  COMM RayCrafter scanner Scanning mirror (fast axis)
   TYPE COORDBRK
   CURV 0.0 0 0.0 0.0 0
   HIDE 0 0 0 0 0 0 0 0 0 0 0 0 0

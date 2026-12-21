@@ -158,7 +158,13 @@ def test_the_bench_compared_with_the_file_as_saved_has_its_scanners_at_rest():
     stopped = scan_configurations.put_scanners_at_rest(bench)
 
     assert stopped == [
-        {"element": 2, "max_angle_deg": 10.0, "angle_count": 5, "pivot_depth_mm": 0.0}
+        {
+            "element": 2,
+            "max_angle_deg": 10.0,
+            "angle_count": 5,
+            "pivot_depth_mm": 0.0,
+            "part": None,
+        }
     ]
     assert [field.scan_angles_deg for field in bench.fields] == [()]
 

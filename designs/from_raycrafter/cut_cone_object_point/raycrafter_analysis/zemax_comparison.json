@@ -1,8 +1,8 @@
 {
  "versions": {
   "optiland": "0.6.3",
-  "raycrafter": "0.0.16.dev468+g0e32e9078",
-  "raycrafter_commit": "0e32e90789e8208f6ae8bf66323fa1cb80e6f010",
+  "raycrafter": "0.0.16.dev509+g5cc88a17c",
+  "raycrafter_commit": "5cc88a17cfd1c81740f66c2451de289b172c3831",
   "zospy": "2.2.0",
   "opticstudio": "24.1.3"
  },
@@ -119,9 +119,9 @@
    "raycrafter_at_zemax_pupil_points": {
     "rays_through": 17101,
     "disagree": 0,
-    "rms_mm": 0.01390051410497906
+    "rms_mm": 0.013900514104979058
    },
-   "raycrafter_fine_rms_spot_mm": 0.014171682712154623,
+   "raycrafter_fine_rms_spot_mm": 0.014171682712154621,
    "raycrafter_fine_rms_pattern": "grid",
    "ray_fan_worst_difference_mm": 2.6645352591003757e-14,
    "through_focus": {
@@ -223,7 +223,7 @@
     "disagree": 0,
     "rms_mm": 0.013991040618077046
    },
-   "raycrafter_fine_rms_spot_mm": 0.014258925843017245,
+   "raycrafter_fine_rms_spot_mm": 0.014258925843017243,
    "raycrafter_fine_rms_pattern": "grid",
    "ray_fan_worst_difference_mm": 4.1466829969749597e-14,
    "through_focus": {

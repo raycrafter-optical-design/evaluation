@@ -1,8 +1,8 @@
 {
  "versions": {
   "optiland": "0.6.3",
-  "raycrafter": "0.0.16.dev468+g0e32e9078",
-  "raycrafter_commit": "0e32e90789e8208f6ae8bf66323fa1cb80e6f010",
+  "raycrafter": "0.0.16.dev509+g5cc88a17c",
+  "raycrafter_commit": "5cc88a17cfd1c81740f66c2451de289b172c3831",
   "zospy": "2.2.0",
   "opticstudio": "24.1.3"
  },
@@ -228,7 +228,7 @@
     "zemax": 0.0
    },
    "pupil_mapping_residual": 0.2821534519475049,
-   "pupil_density_spread": 9.703178259933763,
+   "pupil_density_spread": 9.703178259933438,
    "mtf": {
     "declined": "No MTF: the output is collimated"
    },
