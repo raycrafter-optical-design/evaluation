@@ -45,11 +45,11 @@ rounding).
 
 ## Result (Zemax run of 2026-12-21)
 
-A pass for #433: Zemax pivots the beams at the virtual stop. There is no warning, the entrance
+A pass for the stop (#433): Zemax pivots the beams at the virtual stop. There is no warning, the entrance
 pupil is at 0 mm, and the chief rays at the image are 14.528999 and 21.271482 mm. These are
 RayCrafter's to 5e-8 mm and within 2.6e-5 mm of the patent file's own run (14.528980 and
 21.271456 mm). Every row matches RayCrafter but the RMS spot and RMS wavefront against field,
-which are partial as they are for the patent file.
+which are partial as they are for the patent file (more rows match than Expected says).
 
 The RMS spots are within 0.04 % of the patent file's at 16 and 23 degrees (45.735 against 45.745 um
 at 23 degrees). On the axis they differ by 0.19 % (5.646 against 5.636 um), more than the 0.1 %

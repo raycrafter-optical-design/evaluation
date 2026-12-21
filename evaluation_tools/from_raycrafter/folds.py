@@ -197,6 +197,8 @@ def virtual_stop_pivot_z(surface: dict, project: dict) -> float | None:
     if "source_z_mm" not in project or len(pivots) != 1 or None in pivots:
         return None
     pivot_z = pivots.pop()
+    if abs(pivot_z - project["source_z_mm"]) < 1e-6:
+        return None  # beams pivoting at the source plane need no virtual stop
     if (
         surface["is_stop"]
         and surface["radius_mm"] is None
