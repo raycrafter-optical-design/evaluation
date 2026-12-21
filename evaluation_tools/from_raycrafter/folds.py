@@ -160,17 +160,21 @@ def first_element(project: dict) -> dict | None:
 
 
 def is_source_stop(surface: dict, project: dict) -> bool:
-    """Whether Zemax's first surface only marks where the beam starts: a flat stop in air as far
-    in front of the first element as the project's source is. An obstruction is an element
-    (raycrafter #374): the stop is never on it."""
+    """Whether Zemax's first surface only marks where the beam starts: a flat stop in the source
+    medium (air unless the project names one, raycrafter #489) as far in front of the first
+    element as the project's source is. An obstruction is an element (raycrafter #374): the
+    stop is never on it."""
     first = first_element(project)
     if "source_z_mm" not in project or first is None:
         return False
     gap_mm = first["front_z_mm"] - project["source_z_mm"]
+    # Zemax names a model glass by its numbers ("1.33,55.9"), never the project's name, so only
+    # whether there is a glass is checked.
+    in_air = (project.get("source_medium") or "air").lower() == "air"
     return (
         surface["is_stop"]
         and surface["radius_mm"] is None
-        and not surface["material"]
+        and bool(surface["material"]) != in_air
         and (first["type"] in ("lens", "paraxial", "obstruction") or is_curved_mirror(first))
         and abs(surface["thickness_mm"] - gap_mm) < 1e-6
     )

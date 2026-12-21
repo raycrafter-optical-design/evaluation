@@ -63,6 +63,17 @@ def test_a_stop_elsewhere_than_the_source_is_not_dropped() -> None:
     assert not folds.is_source_stop(stop, {**PROJECT, "source_z_mm": 10.0})
 
 
+def test_the_stop_at_the_source_is_in_the_source_medium() -> None:
+    # raycrafter #489: beams that start in water have the water on the stop at the source.
+    stop = folded_system()["surfaces"][1]
+    in_water = {**stop, "material": "1.33,55.9"}
+    underwater = {**PROJECT, "source_medium": "WATER"}
+
+    assert folds.is_source_stop(in_water, underwater)
+    assert not folds.is_source_stop(stop, underwater)
+    assert not folds.is_source_stop(in_water, PROJECT)
+
+
 def test_half_widths_swap_where_the_light_turns_sideways() -> None:
     mirror = {"shape": "rectangle", "width_mm": 20.0, "length_mm": 30.0, "turn_deg": 90.0}
 
