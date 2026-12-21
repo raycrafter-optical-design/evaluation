@@ -119,7 +119,6 @@ evaluation_tools/
     compare_optiland_wavefront.py, compare_optiland_afocal.py   Optiland's wavefront, PSF and
                              MTF, and its plane reference against Zemax's afocal image space
   from_raycrafter/         designs made in RayCrafter:
-    oap_probe_exports.py     writes parabolic_scan_engine/probes/*.zmx (raycrafter #367); temporary
     export_zmx.py            writes the .zmx (or --check)
     export_record.py         ties the .zmx to its .raycrafter; also a pre-commit hook
     black_box_export.py      a bench with a vendor's black box (last on the bench): RayCrafter exports what is

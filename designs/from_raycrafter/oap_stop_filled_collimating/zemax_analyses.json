@@ -30,15 +30,5 @@
    "rms_wavefront_vs_field",
    "strehl_vs_field"
   ]
- },
- "probe": {
-  "files": [
-   "probes/oap_after_a_fold.zmx",
-   "probes/oap_after_a_fold_axis_reversed.zmx"
-  ],
-  "surfaces": [
-   6
-  ],
-  "reason": "raycrafter #367: the parabola after a fold, as exported and with its own axes turned 180 degrees about x (the same mirror): which does Zemax meet on the face?"
  }
 }

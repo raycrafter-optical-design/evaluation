@@ -19,10 +19,9 @@ The light of `parabolic_scan_engine`: a 5 mm beam at 790 nm, each galvo -10 to +
 
 That a PSE built from catalogue parts does what the instrument's does: every chief ray meets the
 second galvo's face (within 3 um: the pivot's depth moves the face by d(1 - cos phi)), and the beam
-leaves every configuration nearly perfect. The first OAP collimates (light from its focus): it is
-written with a flat surface where the light meets it (`at the face`), so that Zemax starts the
-ray there; started at the focus, Zemax met the paraboloid at its other point and stopped every
-ray of `parabolic_scan_engine` (raycrafter #367). The galvos' polygon plates are written as the
+leaves every configuration nearly perfect. The first OAP collimates (light from its focus) behind a mirror:
+it is written with its own axes turned half a turn about x (the same mirror), as Zemax otherwise
+meets it behind the ray and stops every ray (`parabolic_scan_engine`, raycrafter #367). The galvos' polygon plates are written as the
 rectangles that hold them; the 5 mm beam is cut by neither.
 
 ## Expected

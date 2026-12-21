@@ -70,13 +70,14 @@ and the rays one by one; the wavefront per configuration is in the run's analysi
 (`configuration_<n>/field_0_deg/`) but no row compares it yet: that row is to be added with the
 first run.
 
-## The export since raycrafter 3098d31 (#367)
+## The export since raycrafter bcb57e9c (#367)
 
-The runs of 2026-12-17 and 2026-12-21 stopped every ray: the light from scanner 1 leaves OAP 1's
-parent focus parallel to the parent's vertex plane and meets the paraboloid at two points, y = +100
-and -100 mm, the same depth from that plane, and Zemax, starting the ray at the focus, took the one
-behind it. The probe (`probes/`, its output in `superseded/`) ruled out the exact 90 degrees. The
-export now puts a flat surface where the light meets OAP 1 (`at the face`, surface 7), so that Zemax
-starts the ray on the face, as in `oap_stop_filled_collimating`, which Zemax traced right; and it
-puts that point at y = -100 mm in the parent's axes, where Zemax met it. The surfaces are numbered
-one higher from there (the parabolas are surfaces 9 and 12).
+The runs of 2026-12-17 and 2026-12-21 stopped every ray. The light from scanner 1 leaves OAP 1's
+parent focus parallel to the parent's vertex plane and meets the paraboloid twice, at y = +100 and
+-100 mm, from opposite sides of the surface. Zemax picks the point by the side the light comes from,
+and expects the other side after an odd number of mirrors: behind scanner 1 it took the point
+behind the ray. Three probes (`probes/`, their output in `superseded/`) showed it: starting the ray
+on the face did not help, a fold put in front of `oap_stop_filled_collimating` (which Zemax traces
+right) made it lose every ray, and with the parabola's own axes turned half a turn about x (the same
+mirror, its curvature's sign changed) both traced right, none of the 331 rays stopped. The export
+now writes OAP 1 so (surfaces 7 to 9; the parabolas are surfaces 8 and 11).

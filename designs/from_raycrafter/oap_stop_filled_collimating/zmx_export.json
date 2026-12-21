@@ -2,10 +2,10 @@
  "raycrafter": "oap_stop_filled_collimating.raycrafter",
  "raycrafter_sha256": "c1d17029d0ee11a781078899ad074118f099164683668f1a6586e0eb720cd92a",
  "zmx": "oap_stop_filled_collimating.zmx",
- "zmx_sha256": "4ab4615fd3f2bb3b5963b644799d2d82db8542f172e52a452df436a767334860",
+ "zmx_sha256": "1352938d7f3a1265611785e852055b2b4c923179165e7cd5d5a1a7df48c53602",
  "versions": {
   "optiland": "0.6.3",
-  "raycrafter": "0.0.16.dev532+g2ca3b8336",
-  "raycrafter_commit": "2ca3b8336082bd64096cf06cb69481437f63c31e"
+  "raycrafter": "0.0.16.dev539+gbcb57e9c3",
+  "raycrafter_commit": "bcb57e9c35f2f597f5b495aea3355895ed592d60"
  }
 }
