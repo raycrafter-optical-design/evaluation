@@ -1,0 +1,7 @@
+file,surface,chief_x_mm,chief_y_mm,rays,rays_stopped
+parabolic_scan_engine.zmx,9,0.0,100.00000000000006,331,331
+parabolic_scan_engine.zmx,12,,,331,331
+probes/pse_from_the_face.zmx,9,0.0,99.99999999999105,331,331
+probes/pse_from_the_face.zmx,12,0.0,-100.0000000000272,331,331
+probes/pse_face_other_side.zmx,9,0.0,100.00000000000006,331,331
+probes/pse_face_other_side.zmx,12,,,331,331

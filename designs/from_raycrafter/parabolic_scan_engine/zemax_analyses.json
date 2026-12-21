@@ -26,17 +26,13 @@
  },
  "probe": {
   "files": [
-   "parabolic_scan_engine.zmx"
+   "parabolic_scan_engine.zmx",
+   "probes/pse_axis_reversed.zmx"
   ],
   "surfaces": [
    9,
    12
   ],
-  "convert": {
-   "file": "parabolic_scan_engine.zmx",
-   "surface": 9,
-   "type": "OffAxis"
-  },
-  "reason": "raycrafter #367: OAP 1 as Zemax's own off-axis conic freeform surface; the run of 2026-12-21 showed Zemax takes the crossing behind the ray after a fold, wherever it starts"
+  "reason": "raycrafter #367: OAP 1 with its own axes turned 180 degrees about x (the same mirror): after the fold, does Zemax then meet it on the face?"
  }
 }
