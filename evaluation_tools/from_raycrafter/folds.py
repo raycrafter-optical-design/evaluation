@@ -159,6 +159,15 @@ def first_element(project: dict) -> dict | None:
     )
 
 
+def in_source_medium(in_glass: bool, project: dict) -> bool:
+    """Whether a surface with (or without) a glass behind it can be in the project's source
+    medium: in glass exactly when that medium is not air (raycrafter #489). Zemax names a model
+    glass by its numbers ("1.33,55.9"), never the project's name, so only whether there is a
+    glass is checked."""
+    in_air = (project.get("source_medium") or "air").lower() == "air"
+    return in_glass != in_air
+
+
 def is_source_stop(surface: dict, project: dict) -> bool:
     """Whether Zemax's first surface only marks where the beam starts: a flat stop in the source
     medium (air unless the project names one, raycrafter #489) as far in front of the first
@@ -168,13 +177,10 @@ def is_source_stop(surface: dict, project: dict) -> bool:
     if "source_z_mm" not in project or first is None:
         return False
     gap_mm = first["front_z_mm"] - project["source_z_mm"]
-    # Zemax names a model glass by its numbers ("1.33,55.9"), never the project's name, so only
-    # whether there is a glass is checked.
-    in_air = (project.get("source_medium") or "air").lower() == "air"
     return (
         surface["is_stop"]
         and surface["radius_mm"] is None
-        and bool(surface["material"]) != in_air
+        and in_source_medium(bool(surface["material"]), project)
         and (first["type"] in ("lens", "paraxial", "obstruction") or is_curved_mirror(first))
         and abs(surface["thickness_mm"] - gap_mm) < 1e-6
     )

@@ -289,6 +289,16 @@ def test_a_stop_at_the_source_is_surface_one_and_sits_at_the_source():
     assert placement.surface_z_mm(project(41.0, 50.0), ZMX) == [50.0, 60.0, 64.0]
 
 
+def test_a_stop_at_the_source_is_in_the_source_medium():
+    # raycrafter #489: beams that start in water have the water on the stop at the source.
+    in_water = ZMX.replace("  DISZ 10.0\n", "  DISZ 10.0\n  GLAS WATER 0 0 0 0 0 0 0 0 0 0\n")
+    underwater = {**project(40.0, 50.0), "source_medium": "WATER"}
+
+    assert placement.surface_z_mm(underwater, in_water) == [40.0, 50.0, 54.0]
+    assert placement.surface_z_mm(underwater, ZMX) == [50.0, 60.0, 64.0]
+    assert placement.surface_z_mm(project(40.0, 50.0), in_water) == [50.0, 60.0, 64.0]
+
+
 def test_the_plane_is_behind_the_surface_whose_gap_it_is_in():
     found = placement.placement(project(), ZMX, 100.0)
     assert found == {"z_mm": 100.0, "after_surface": 3, "distance_mm": 46.0}

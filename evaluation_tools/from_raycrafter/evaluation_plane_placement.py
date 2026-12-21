@@ -72,7 +72,11 @@ def surface_z_mm(project: dict, zmx_text: str) -> list[float]:
     first = folds.first_element(project)
     start = float(first["front_z_mm"])
     one = surfaces[1]
-    if "source_z_mm" in project and one["is_stop"] and not one["in_glass"]:
+    if (
+        "source_z_mm" in project
+        and one["is_stop"]
+        and folds.in_source_medium(one["in_glass"], project)
+    ):
         gap_mm = first["front_z_mm"] - project["source_z_mm"]
         if first["type"] in ("lens", "paraxial") and abs(one["thickness_mm"] - gap_mm) < 1e-6:
             start = float(project["source_z_mm"])
