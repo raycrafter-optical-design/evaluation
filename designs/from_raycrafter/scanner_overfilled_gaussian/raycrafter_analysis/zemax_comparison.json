@@ -66,8 +66,8 @@
    "rays_stopped": {
     "points": 331,
     "zemax": 204,
-    "raycrafter": 0,
-    "differ": 204,
+    "raycrafter": 204,
+    "differ": 0,
     "zemax_all_traced": 204
    },
    "chief_ray_mm": {
@@ -77,7 +77,7 @@
    "light_through": {
     "zemax_rays_through": 127,
     "zemax_rays_traced": 331,
-    "raycrafter_pattern_rays_through": 331,
+    "raycrafter_pattern_rays_through": 127,
     "raycrafter_pattern_size": 331,
     "raycrafter_pattern_refitted": false,
     "zemax_share": {
@@ -85,11 +85,12 @@
      "low": 0.36250000000000016,
      "high": 0.49250000000000016
     },
-    "raycrafter_vignetting_share": 1.0
+    "raycrafter_vignetting_share": 0.42250000000000015,
+    "raycrafter_at_zemax_points": true
    },
    "rays_compared": 127,
-   "ray_position_worst_difference_mm": 0.6000000000000036,
-   "ray_slope_worst_difference": 1.2628786905111156e-17,
+   "ray_position_worst_difference_mm": 5.551184511631146e-15,
+   "ray_slope_worst_difference": 1.1379786002407855e-17,
    "divergence_urad": {
     "zemax": 3.084552100126979e-12,
     "raycrafter": 2.3929406028314954e-12
@@ -145,8 +146,8 @@
    "rays_stopped": {
     "points": 331,
     "zemax": 204,
-    "raycrafter": 0,
-    "differ": 204,
+    "raycrafter": 204,
+    "differ": 0,
     "zemax_all_traced": 204
    },
    "divergence_urad": {
@@ -154,8 +155,8 @@
     "raycrafter": 1.396391449447503e-10
    },
    "rays_compared": 127,
-   "ray_position_worst_difference_mm": 0.5999999999999996,
-   "ray_slope_worst_difference": 1.8050094443661351e-16
+   "ray_position_worst_difference_mm": 1.3323138880397957e-14,
+   "ray_slope_worst_difference": 1.8054463245622665e-16
   },
   {
    "configuration": 2,
@@ -175,8 +176,8 @@
    "rays_stopped": {
     "points": 331,
     "zemax": 204,
-    "raycrafter": 0,
-    "differ": 204,
+    "raycrafter": 204,
+    "differ": 0,
     "zemax_all_traced": 204
    },
    "divergence_urad": {
@@ -184,8 +185,8 @@
     "raycrafter": 2.3519194991880104e-12
    },
    "rays_compared": 127,
-   "ray_position_worst_difference_mm": 0.6000000000000036,
-   "ray_slope_worst_difference": 1.2628786905111156e-17
+   "ray_position_worst_difference_mm": 5.551184511631146e-15,
+   "ray_slope_worst_difference": 1.1379786002407855e-17
   },
   {
    "configuration": 3,
@@ -205,8 +206,8 @@
    "rays_stopped": {
     "points": 331,
     "zemax": 204,
-    "raycrafter": 0,
-    "differ": 204,
+    "raycrafter": 204,
+    "differ": 0,
     "zemax_all_traced": 204
    },
    "divergence_urad": {
@@ -214,8 +215,8 @@
     "raycrafter": 1.4774416747137712e-11
    },
    "rays_compared": 127,
-   "ray_position_worst_difference_mm": 0.6559816070010767,
-   "ray_slope_worst_difference": 8.355534721610419e-17
+   "ray_position_worst_difference_mm": 6.233089088255905e-15,
+   "ray_slope_worst_difference": 6.973502068242161e-17
   }
  ],
  "mirrors": {

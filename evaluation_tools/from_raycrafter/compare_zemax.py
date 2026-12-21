@@ -36,7 +36,7 @@ from raycrafter.lenscatalog import whitebox
 
 from evaluation_tools.designs import load_json
 from evaluation_tools.differences import largest, largest_size, worst_absolute
-from evaluation_tools.from_raycrafter import folds, opd_probe, saved_shapes
+from evaluation_tools.from_raycrafter import folds, opd_probe, saved_shapes, scanned_pupil
 from evaluation_tools.from_raycrafter.blocked_rays import (
     coarse_pattern,
     place_survivors,
@@ -854,9 +854,14 @@ class Comparison:
         slope_x, slope_y = self.parity * slope_x, self.parity * slope_y
         # RayCrafter draws Zemax's own hexapolar grid (same rings, same order), so ray i is ray i.
         pattern_size = 1 + 3 * their_rings * (their_rings + 1)
-        found = pair_ray_differences(
-            spot, np.column_stack([x, y, slope_x, slope_y]), through(traced), their_rings
-        )
+        theirs = np.column_stack([x, y, slope_x, slope_y])
+        # Where RayCrafter's pupil is not Zemax's (a Gaussian beam on a scanner), its rays are
+        # launched at Zemax's own points instead of its pattern's (``scanned_pupil``).
+        at_points = scanned_pupil.rays_at_zemax_points(self.bench, index, self.system, traced)
+        if at_points is None:
+            found = pair_ray_differences(spot, theirs, through(traced), their_rings)
+        else:
+            found = scanned_pupil.pair_at_zemax_points(at_points, theirs, through(traced))
         paired = found["paired"]
         counts = found["stopped"]
         chief = self.chief_ray_mm(index)
@@ -877,6 +882,15 @@ class Comparison:
             "raycrafter_pattern_refitted": bool(spot.pattern_rays_through != len(spot.x)),
             **light_share(self.bench, index, traced),
         }
+        if at_points is not None:
+            # RayCrafter's own share is of its own pupil: here, of Zemax's points.
+            result["light_through"]["raycrafter_pattern_rays_through"] = int(
+                at_points["through"].sum()
+            )
+            result["light_through"]["raycrafter_vignetting_share"] = (
+                scanned_pupil.share_at_zemax_points(at_points, traced)
+            )
+            result["light_through"]["raycrafter_at_zemax_points"] = True
         if found.get("compared"):  # a field where no ray gets through in both has none to score
             result["rays_compared"] = found["compared"]
             result["ray_position_worst_difference_mm"] = found["position_worst_mm"]

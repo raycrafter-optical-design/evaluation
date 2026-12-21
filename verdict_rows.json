@@ -9758,18 +9758,18 @@
 "route_b": 1e-09
 },
 "raycrafter|from_raycrafter/scanner_overfilled_gaussian|Rays at the image, ray by ray: position": {
-"delta": 0.6000000000000036,
-"result": "fail",
+"delta": 5.551184511631146e-15,
+"result": "match",
 "route_b": 1e-06
 },
 "raycrafter|from_raycrafter/scanner_overfilled_gaussian|Rays at the image, ray by ray: slope": {
-"delta": 1.2628786905111156e-17,
+"delta": 1.1379786002407855e-17,
 "result": "match",
 "route_b": 1e-08
 },
 "raycrafter|from_raycrafter/scanner_overfilled_gaussian|Rays stopped by apertures and mirrors": {
-"delta": 61.631419939577036,
-"result": "fail",
+"delta": 0.0,
+"result": "match",
 "route_b": 0.0
 },
 "raycrafter|from_raycrafter/scanner_overfilled_gaussian|Scan positions: chief ray at the image, x and y": {
@@ -9778,13 +9778,13 @@
 "route_b": 1e-06
 },
 "raycrafter|from_raycrafter/scanner_overfilled_gaussian|Scan positions: rays at the image, ray by ray": {
-"delta": 0.6559816070010767,
-"result": "fail",
+"delta": 1.3323138880397957e-14,
+"result": "match",
 "route_b": 1e-06
 },
 "raycrafter|from_raycrafter/scanner_overfilled_gaussian|Share of the pupil's rays that get through the apertures": {
-"delta": 50.749999999999986,
-"result": "fail",
+"delta": 0.0,
+"result": "match",
 "route_b": 0.5
 },
 "raycrafter|from_raycrafter/scanner_overfilled_gaussian|Strehl ratio, every field": {

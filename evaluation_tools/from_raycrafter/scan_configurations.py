@@ -28,7 +28,7 @@ from raycrafter import Bench
 from raycrafter.core import scanners
 
 from evaluation_tools.designs import load_json
-from evaluation_tools.from_raycrafter import folds
+from evaluation_tools.from_raycrafter import folds, scanned_pupil
 from evaluation_tools.from_raycrafter.blocked_rays import through
 from evaluation_tools.from_raycrafter.image_rays import pair_ray_differences
 from evaluation_tools.from_zemax import zemax_reference as zemax
@@ -166,7 +166,12 @@ def compare_configurations(design_dir: Path, project: Path, rings: int) -> list[
         x, y = rays_on_image(traced, afocal)
         slope_x, slope_y = geometric_slopes(traced, system)
         theirs = np.column_stack([x, y, parity * slope_x, parity * slope_y])
-        paired = pair_ray_differences(spots[index], theirs, through(traced), rings)
+        # Where RayCrafter's pupil is not Zemax's (a Gaussian beam on a scanner): at Zemax's points.
+        at_points = scanned_pupil.rays_at_zemax_points(bench, index, system, traced)
+        if at_points is None:
+            paired = pair_ray_differences(spots[index], theirs, through(traced), rings)
+        else:
+            paired = scanned_pupil.pair_at_zemax_points(at_points, theirs, through(traced))
         entry: dict[str, Any] = {
             "configuration": configuration,
             "scan_angles_deg": list(point),
