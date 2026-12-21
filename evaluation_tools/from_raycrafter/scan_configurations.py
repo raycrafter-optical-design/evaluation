@@ -19,6 +19,7 @@ So the comparison has two parts:
 
 from __future__ import annotations
 
+import dataclasses
 from pathlib import Path
 from typing import Any
 
@@ -66,6 +67,11 @@ def put_scanners_at_rest(bench: Bench) -> list[dict[str, Any]]:
             # An instrument's elements change only through its inputs (the scanner relay,
             # raycrafter #366). Detaching it makes it a plain assembly; nothing moves.
             bench.detach_instrument(element.index)
+        mirror = bench._tools.model.state.elements[element.index]
+        if mirror.scan.part is not None:
+            # A catalogue scanner's mirror scans whatever its settings (raycrafter refuses to stop
+            # it): drop the part, keeping the plate, so that it stops as a plain scanning mirror.
+            mirror.scan = dataclasses.replace(mirror.scan, part=None)
         bench.set_mirror_scan(element.index, scanning=False)
         stopped.append({"element": element.index, **scan})
     return stopped

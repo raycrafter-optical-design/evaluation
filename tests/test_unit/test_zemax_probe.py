@@ -1,8 +1,9 @@
 """The probe step: several exports of one design traced (no Zemax: the trace is faked)."""
 
+import json
 from pathlib import Path
 
-from evaluation_tools.from_zemax import zemax_probe
+from evaluation_tools.from_zemax import zemax_probe, zemax_settings
 
 DESIGN = Path(__file__).resolve().parents[2] / "designs/from_raycrafter/parabolic_scan_engine"
 
@@ -39,3 +40,12 @@ def test_the_probe_reports_the_chief_ray_and_the_rays_stopped(monkeypatch) -> No
             "rays_stopped": 2,
         }
     ]
+
+
+def test_the_scan_engines_probe_files_are_there_and_do_not_make_it_pending() -> None:
+    settings = json.loads((DESIGN / "zemax_analyses.json").read_text(encoding="utf-8"))
+
+    assert all((DESIGN / name).is_file() for name in settings["probe"]["files"])
+    assert zemax_settings.PROBE in zemax_settings.ADDED_STEPS
+    # An added step, run with --only probe: it does not make the design pending.
+    assert zemax_settings.pending_reason(DESIGN) is None

@@ -6347,6 +6347,96 @@
 "result": "match",
 "route_b": 0.0
 },
+"raycrafter|from_raycrafter/gvs002_clipping|Chief ray at the image, every field": {
+"delta": 0.0,
+"result": "match",
+"route_b": 1e-06
+},
+"raycrafter|from_raycrafter/gvs002_clipping|Focal length and f-number": {
+"delta": 0.0,
+"result": "match",
+"route_b": 0.0001
+},
+"raycrafter|from_raycrafter/gvs002_clipping|Fold mirrors (2): distance along the light": {
+"delta": 2.8500000000000085,
+"result": "fail",
+"route_b": 1e-09
+},
+"raycrafter|from_raycrafter/gvs002_clipping|MTF (all wavelengths), every field": {
+"delta": 0.002811761449120931,
+"result": "match",
+"route_b": 0.005
+},
+"raycrafter|from_raycrafter/gvs002_clipping|MTF (one wavelength), every field": {
+"delta": 0.002811761449120931,
+"result": "match",
+"route_b": 0.005
+},
+"raycrafter|from_raycrafter/gvs002_clipping|RMS spot against focus, every field": {
+"delta": 9.862143256107196e-13,
+"result": "match",
+"route_b": 0.1
+},
+"raycrafter|from_raycrafter/gvs002_clipping|RMS spot radius, every field": {
+"delta": 0.0,
+"result": "match",
+"route_b": 0.1
+},
+"raycrafter|from_raycrafter/gvs002_clipping|RMS wavefront, every field": {
+"delta": 3.6115809540962523e-10,
+"result": "match",
+"route_b": 0.001
+},
+"raycrafter|from_raycrafter/gvs002_clipping|Ray fans, tangential and sagittal": {
+"delta": 4.440892098500626e-16,
+"result": "match",
+"route_b": 1e-06
+},
+"raycrafter|from_raycrafter/gvs002_clipping|Rays at the image, ray by ray: position": {
+"delta": 4.965068306494546e-16,
+"result": "match",
+"route_b": 1e-06
+},
+"raycrafter|from_raycrafter/gvs002_clipping|Rays at the image, ray by ray: slope": {
+"delta": 1.340123006720315e-16,
+"result": "match",
+"route_b": 1e-08
+},
+"raycrafter|from_raycrafter/gvs002_clipping|Scan positions: chief ray at the image, x and y": {
+"delta": 1.7763568394002505e-14,
+"result": "match",
+"route_b": 1e-06
+},
+"raycrafter|from_raycrafter/gvs002_clipping|Scan positions: rays at the image, ray by ray": {
+"delta": 2.2748467065386707e-14,
+"result": "match",
+"route_b": 1e-06
+},
+"raycrafter|from_raycrafter/gvs002_clipping|Share of the pupil's rays that get through the apertures": {
+"delta": 0.0,
+"result": "match",
+"route_b": 0.5
+},
+"raycrafter|from_raycrafter/gvs002_clipping|Strehl ratio, every field": {
+"delta": 1.7763568394002505e-15,
+"result": "match",
+"route_b": 0.005
+},
+"raycrafter|from_raycrafter/gvs002_clipping|Surfaces: curvatures and conics": {
+"delta": 0.0,
+"result": "match",
+"route_b": 1e-12
+},
+"raycrafter|from_raycrafter/gvs002_clipping|Surfaces: thicknesses, gaps and semi-diameters": {
+"delta": 0.0,
+"result": "match",
+"route_b": 1e-09
+},
+"raycrafter|from_raycrafter/gvs002_clipping|Zemax reads the aperture, fields, wavelength and afocal setting that were meant": {
+"delta": 0.0,
+"result": "match",
+"route_b": 0.0
+},
 "raycrafter|from_raycrafter/hubble_corrected|Chief ray at the image, every field": {
 "delta": 4.342126658229972e-11,
 "result": "match",
@@ -7988,12 +8078,12 @@
 "route_b": 0.0
 },
 "raycrafter|from_raycrafter/oap_stop_filled_collimating|Chief ray at the image, every field": {
-"delta": 4.440892098500629e-14,
+"delta": 4.440892098500626e-14,
 "result": "match",
 "route_b": 1e-06
 },
 "raycrafter|from_raycrafter/oap_stop_filled_collimating|Divergence of the leaving light, fields with rays stopped, against Zemax's own rays": {
-"delta": 99.62504364451917,
+"delta": 99.74490075173719,
 "result": "fail",
 "route_b": 1.0
 },
@@ -9548,6 +9638,76 @@
 "route_b": 1e-09
 },
 "raycrafter|from_raycrafter/refractor_triplet_4in_f7|Zemax reads the aperture, fields, wavelength and afocal setting that were meant": {
+"delta": 0.0,
+"result": "match",
+"route_b": 0.0
+},
+"raycrafter|from_raycrafter/scanner_overfilled_gaussian|Angular magnification (size)": {
+"delta": 4.118927421359331e-11,
+"result": "match",
+"route_b": 0.0001
+},
+"raycrafter|from_raycrafter/scanner_overfilled_gaussian|Chief ray at the image, every field": {
+"delta": 0.0,
+"result": "match",
+"route_b": 1e-06
+},
+"raycrafter|from_raycrafter/scanner_overfilled_gaussian|Divergence of the leaving light, fields with rays stopped, against Zemax's own rays": {
+"delta": 0.0,
+"result": "match",
+"route_b": 1.0
+},
+"raycrafter|from_raycrafter/scanner_overfilled_gaussian|Fold mirrors (1): distance along the light": {
+"delta": 0.0,
+"result": "match",
+"route_b": 1e-09
+},
+"raycrafter|from_raycrafter/scanner_overfilled_gaussian|Rays at the image, ray by ray: position": {
+"delta": 0.6000000000000036,
+"result": "fail",
+"route_b": 1e-06
+},
+"raycrafter|from_raycrafter/scanner_overfilled_gaussian|Rays at the image, ray by ray: slope": {
+"delta": 1.2628786905111156e-17,
+"result": "match",
+"route_b": 1e-08
+},
+"raycrafter|from_raycrafter/scanner_overfilled_gaussian|Rays stopped by apertures and mirrors": {
+"delta": 61.631419939577036,
+"result": "fail",
+"route_b": 0.0
+},
+"raycrafter|from_raycrafter/scanner_overfilled_gaussian|Scan positions: chief ray at the image, x and y": {
+"delta": 6.217248937900877e-15,
+"result": "match",
+"route_b": 1e-06
+},
+"raycrafter|from_raycrafter/scanner_overfilled_gaussian|Scan positions: rays at the image, ray by ray": {
+"delta": 0.6559816070010767,
+"result": "fail",
+"route_b": 1e-06
+},
+"raycrafter|from_raycrafter/scanner_overfilled_gaussian|Share of the pupil's rays that get through the apertures": {
+"delta": 50.749999999999986,
+"result": "fail",
+"route_b": 0.5
+},
+"raycrafter|from_raycrafter/scanner_overfilled_gaussian|Strehl ratio, every field": {
+"delta": 4.884981308350689e-15,
+"result": "match",
+"route_b": 0.005
+},
+"raycrafter|from_raycrafter/scanner_overfilled_gaussian|Surfaces: curvatures and conics": {
+"delta": 0.0,
+"result": "match",
+"route_b": 1e-12
+},
+"raycrafter|from_raycrafter/scanner_overfilled_gaussian|Surfaces: thicknesses, gaps and semi-diameters": {
+"delta": 0.0,
+"result": "match",
+"route_b": 1e-09
+},
+"raycrafter|from_raycrafter/scanner_overfilled_gaussian|Zemax reads the aperture, fields, wavelength and afocal setting that were meant": {
 "delta": 0.0,
 "result": "match",
 "route_b": 0.0

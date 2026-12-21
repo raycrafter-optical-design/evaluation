@@ -3,7 +3,7 @@
  "group": "scanners",
  "title": "A catalogue galvo pair whose plates cut the beam at the scan's corners",
  "summary": "A Thorlabs GVS002 close-coupled pair (its two polygon plates, 9.84 mm apart) under the 5 mm beam it is rated for, at 550 nm, each mirror scanning -20, 0 and +20 degrees (optical): all 9 pairs of angles. Then an ideal f = 50 mm lens, image at its focus.",
- "tests": "A catalogue scanner placed with the Scanner tool, and the clipping by its real plates: at rest nothing is cut, at the scan's corners over a third of the beam. Save ZMX writes each plate as the rectangle centred on the mirror that holds it; for this beam RayCrafter cuts exactly the same rays with those rectangles as with the polygons (checked by scanner_catalogue_designs.py), so Zemax's clipping checks RayCrafter's.",
+ "tests": "A catalogue scanner placed with the Scanner tool, and the clipping by its real plates: at rest nothing is cut, at the scan's corners over a third of the beam. <!--more--> Save ZMX writes each plate as the rectangle centred on the mirror that holds it; for this beam RayCrafter cuts exactly the same rays with those rectangles as with the polygons (checked by scanner_catalogue_designs.py), so Zemax's clipping checks RayCrafter's.",
  "raycrafter_issues": [
   451,
   483

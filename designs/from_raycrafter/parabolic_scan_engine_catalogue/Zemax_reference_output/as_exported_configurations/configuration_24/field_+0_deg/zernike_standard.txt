@@ -1,0 +1,20 @@
+Listing of Zernike Standard Coefficient Data
+
+File : parabolic_scan_engine_catalogue.zmx
+Title: 
+Date : 21/12/2026
+Configuration 24 of 25
+
+Note that RMS (to chief) is the RMS of the OPD after subtracting out piston.
+The RMS (to centroid) is the RMS after subtracting out both piston and tilt.
+The RMS (to centroid) is most physically significant and is generally what
+is meant by 'the RMS'. Although OpticStudio uses the term 'centroid' for brevity,
+the reference point is not the diffraction intensity centroid, but the reference
+point which minimizes the variance of the wavefront.
+
+Using Zernike Standard polynomials.
+OPD referenced to chief ray.
+
+Surface                      :	Image
+Field                        :	0.0000 (deg)
+Wavelength                   :	0.7900 µm

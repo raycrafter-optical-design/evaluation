@@ -1,16 +1,16 @@
 {
  "versions": {
   "optiland": "0.6.3",
-  "raycrafter": "0.0.16.dev517+gdfccea4ad",
-  "raycrafter_commit": "dfccea4ad2cef8fdc4f022a0128e158a2ee7b7d5",
+  "raycrafter": "0.0.16.dev534+g53fcdc869",
+  "raycrafter_commit": "53fcdc86909af5bd0cfe4c744fc02693d76da2f4",
   "zospy": "2.2.0",
   "opticstudio": "24.1.3"
  },
  "raycrafter_branch": "dev (not the release on PyPI)",
- "zemax_run": "2026-12-17",
+ "zemax_run": "2026-12-21",
  "zemax_warnings": [],
  "zemax_failed_steps": [],
- "zmx_sha256": "1352938d7f3a1265611785e852055b2b4c923179165e7cd5d5a1a7df48c53602",
+ "zmx_sha256": "4ab4615fd3f2bb3b5963b644799d2d82db8542f172e52a452df436a767334860",
  "field_unit": "mm",
  "afocal": true,
  "prescription": {
@@ -53,7 +53,7 @@
     "zemax_all_traced": 134
    },
    "chief_ray_mm": {
-    "zemax": 7.061018436615998e-14,
+    "zemax": 7.061018436615996e-14,
     "raycrafter": 2.6201263381153694e-14
    },
    "light_through": {
@@ -70,24 +70,24 @@
     "raycrafter_vignetting_share": 0.7816666666666667
    },
    "divergence_urad": {
-    "zemax": 1.1020075487432492e-07,
+    "zemax": 1.3960984424864364e-07,
     "raycrafter": 1.6395736031246721e-10
    },
    "divergence_urad_through": {
-    "zemax": 5.1356319914430346e-08,
+    "zemax": 7.548583022943635e-08,
     "raycrafter": 1.9256378546022622e-10
    },
    "rms_wavefront_waves": {
     "declined": "No diffraction image: the output is collimated (see the Strehl ratio against field angle)",
-    "zemax": 5.118679382666808e-09
+    "zemax": 6.463111602598401e-09
    },
    "strehl": {
     "zemax": 1.0,
     "raycrafter": 0.9999999999999973,
     "raycrafter_equal_amplitude": 1.0000000000000284
    },
-   "pupil_mapping_residual": 1.6881060002560164,
-   "pupil_density_spread": 1350650.0121478315,
+   "pupil_mapping_residual": 1.7839699773636746,
+   "pupil_density_spread": 1654787.7284277761,
    "mtf": {
     "declined": "No MTF: the output is collimated"
    },
@@ -103,7 +103,7 @@
     "zemax_all_traced": 124
    },
    "chief_ray_mm": {
-    "zemax": -0.9842519685038982,
+    "zemax": -0.9842519685038722,
     "raycrafter": -0.984251968503916
    },
    "light_through": {
@@ -120,23 +120,23 @@
     "raycrafter_vignetting_share": 0.7733333333333334
    },
    "divergence_urad": {
-    "zemax": 1940.3552397768206,
+    "zemax": 1940.3552397760661,
     "raycrafter": 1727.3098160298273
    },
    "divergence_urad_through": {
-    "zemax": 1731.8908675379523,
+    "zemax": 1731.8908675411838,
     "raycrafter": 1731.8907038584425
    },
    "rms_wavefront_waves": {
     "declined": "No diffraction image: the output is collimated (see the Strehl ratio against field angle)",
-    "zemax": 15.28743340693192
+    "zemax": 15.287433407296977
    },
    "strehl": {
     "declined": "No Strehl ratio where the aberrations are too large for the calculation (far below the diffraction limit)",
     "zemax": 0.0
    },
-   "pupil_mapping_residual": 0.10851269905964113,
-   "pupil_density_spread": 1.5215112965544917,
+   "pupil_mapping_residual": 0.10851269905836186,
+   "pupil_density_spread": 1.5215112973685168,
    "mtf": {
     "declined": "No MTF: the output is collimated"
    },

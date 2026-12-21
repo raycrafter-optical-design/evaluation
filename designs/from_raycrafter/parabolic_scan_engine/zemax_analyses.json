@@ -23,5 +23,17 @@
   "huygens_image_delta_um": 0.0,
   "mtf_max_per_mm": 0.0,
   "focus_range_mm": 10.0
+ },
+ "probe": {
+  "files": [
+   "parabolic_scan_engine.zmx",
+   "probes/pse_from_the_face.zmx",
+   "probes/pse_face_other_side.zmx"
+  ],
+  "surfaces": [
+   9,
+   12
+  ],
+  "reason": "raycrafter #367: which crossing of OAP 1 Zemax takes when the ray starts at the focus (the export, and the face's aperture put on the other side) and when it starts on the face (oap_probe_exports.py)"
  }
 }

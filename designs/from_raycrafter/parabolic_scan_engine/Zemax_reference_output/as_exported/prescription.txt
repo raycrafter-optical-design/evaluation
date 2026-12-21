@@ -1,0 +1,825 @@
+System/Prescription Data
+
+File : parabolic_scan_engine.zmx
+Title: 
+Date : 21/12/2026
+Configuration 13 of 25
+
+GENERAL LENS DATA:
+
+Surfaces                : 	              20
+Stop                    : 	               1
+System Aperture         : 	Entrance Pupil Diameter = 	5
+Fast Semi-Diameters     :	On 
+Afocal Image Space      :	On
+Field Unpolarized       :	On
+Convert thin film phase to ray equivalent :	On 
+J/E Conversion Method   :	X Axis Reference  
+Glass Catalogs          : 	SCHOTT 
+Ray Aiming              :	Off
+Apodization             : 	Uniform, factor = 	   0.00000E+00
+Reference OPD           :	Exit Pupil  
+Paraxial Rays Setting   :	Ignore Coordinate Breaks  
+Method to Compute F/#   :	Tracing Rays  
+Method to Compute Huygens Integral   : Force Planar
+Print Coordinate Breaks :	On
+Multi-Threading         :	On
+OPD Modulo 2 Pi         :	Off
+Temperature (C)         : 	    2.00000E+01
+Pressure (ATM)          : 	    1.00000E+00
+Adjust Index Data To Environment  :	Off
+Effective Focal Length  :	            12.5	(in air at system temperature and pressure)
+Effective Focal Length  :	            12.5	(in image space)
+Back Focal Length       :	           -87.5
+Total Track             :	             300
+Image Space F/#         :	             2.5
+Paraxial Working F/#    :	             2.5
+Working F/#             :	             2.5
+Image Space NA          :	       0.1961161
+Object Space NA         :	         2.5e-10
+Stop Radius             :	             2.5
+Paraxial Image Height   :	               0
+Paraxial Magnification  :	               0
+Entrance Pupil Diameter :	               5
+Entrance Pupil Position :	               0
+Exit Pupil Diameter     :	           1e-06
+Exit Pupil Diameter-X   :             nan
+Exit Pupil Diameter-Y   :             nan
+Exit Pupil Position     :	           1e+10
+Field Type              : 	Angle in degrees
+Maximum Radial Field    :	               0
+Primary Wavelength [µm] :	            0.79
+Angular Magnification   :	            -6.2
+Lens Units              :	   Millimeters
+Source Units            :	   Watts 
+Analysis Units          :	   Watts/cm^2 
+Afocal Mode Units       :	   milliradians
+MTF Units               :	   cycles/millimeter 
+Include Calculated Data in Session File  :	On 
+Include Calculated Data in Session File  :	On 
+ 
+Fields          : 1
+Field Type              : 	Angle in degrees
+ #  	   X-Value     	  Y-Value     	   Weight
+ 1 	      0.000000 	      0.000000 	      1.000000
+ 
+Vignetting Factors
+ #     	VDX     	VDY     	VCX     	VCY     	VAN
+ 1 	 0.000000 	 0.000000 	 0.000000 	 0.000000 	 0.000000
+ 
+Wavelengths     : 1
+Units: µm
+ #       	Value       	Weight
+ 1 	      0.790000 	      1.000000
+ 
+Predicted coordinate ABCD matrix:
+A = 	         169
+B = 	           0
+C = 	           0
+D = 	   1.064e+15
+ 
+SURFACE DATA SUMMARY:
+
+Surf       	Type        	Radius        	Thickness           	Glass      	  Clear Diam   	  Chip Zone  	  Mech Diam       	   Conic        	Comment
+ OBJ	 STANDARD	       Infinity	       Infinity	                     	             0	             0	             0	              0	 
+ STO	 STANDARD	       Infinity	             40	                     	             5	             0	             5	              0	 
+   2	 COORDBRK	              -	              0	                     	             -	             -	             -	              -	 
+   3	 COORDBRK	              -	              0	                     	             -	             -	             -	              -	 RayCrafter scanner Scanning mirror (fast axis)
+   4	 STANDARD	       Infinity	              0	               MIRROR	      9.899495	             0	      9.899495	              0	 
+   5	 COORDBRK	              -	              0	                     	             -	             -	             -	              -	 
+   6	 COORDBRK	              -	           -100	                     	             -	             -	             -	              -	 
+   7	 STANDARD	       Infinity	            100	                     	             5	             0	             5	              0	 at the face
+   8	 COORDBRK	              -	              0	                     	             -	             -	             -	              -	 to the parent's vertex
+   9	 STANDARD	           -100	            -50	               MIRROR	         250.8	             0	          50.8	             -1	 
+  10	 COORDBRK	              -	            250	                     	             -	             -	             -	              -	 onto the path
+  11	 COORDBRK	              -	              0	                     	             -	             -	             -	              -	 to the parent's vertex
+  12	 STANDARD	           -100	            -50	               MIRROR	         250.8	             0	          50.8	             -1	 
+  13	 COORDBRK	              -	           -100	                     	             -	             -	             -	              -	 onto the path
+  14	 COORDBRK	              -	              0	                     	             -	             -	             -	              -	 
+  15	 COORDBRK	              -	              0	                     	             -	             -	             -	              -	 RayCrafter scanner Scanning mirror
+  16	 STANDARD	       Infinity	              0	               MIRROR	      9.899495	             0	      9.899495	              0	 
+  17	 COORDBRK	              -	              0	                     	             -	             -	             -	              -	 
+  18	 COORDBRK	              -	             15	                     	             -	             -	             -	              -	 
+  19	 STANDARD	       Infinity	              1	                     	            20	             0	            20	              0	 
+ IMA	 STANDARD	       Infinity	               	                     	      16010.52	             0	      16010.52	              0	 
+ 
+
+
+SURFACE DATA DETAIL:
+
+Surface OBJ STANDARD 
+
+Surface STO STANDARD 
+
+Surface   2 COORDBRK 
+Decenter X               :                0
+Decenter Y               :                0
+Tilt About X             :                0
+Tilt About Y             :              -45
+Tilt About Z             :                0
+Order                    : Decenter then tilt
+
+Surface   3 COORDBRK RayCrafter scanner Scanning mirror (fast axis)
+Decenter X               :                0
+Decenter Y               :                0
+Tilt About X             :                0
+Tilt About Y             :                0
+Tilt About Z             :                0
+Order                    : Decenter then tilt
+
+Surface   4 STANDARD 
+Mirror Substrate         : Curved, Thickness = 1.97990E-01
+Aperture                 : Elliptical Aperture
+X Half Width             :        4.9497475
+Y Half Width             :              3.5
+
+Surface   5 COORDBRK 
+Decenter X               :                0
+Decenter Y               :                0
+Tilt About X             :                0
+Tilt About Y             :                0
+Tilt About Z             :                0
+Order                    : Decenter then tilt
+
+Surface   6 COORDBRK 
+Decenter X               :                0
+Decenter Y               :                0
+Tilt About X             :                0
+Tilt About Y             :              -45
+Tilt About Z             :                0
+Order                    : Decenter then tilt
+
+Surface   7 STANDARD at the face
+
+Surface   8 COORDBRK to the parent's vertex
+Decenter X               :                0
+Decenter Y               :              -50
+Tilt About X             :               90
+Tilt About Y             :                0
+Tilt About Z             :                0
+Order                    : Decenter then tilt
+
+Surface   9 STANDARD 
+Mirror Substrate         : Curved, Thickness = 5.01600E+00
+Aperture                 : Circular Aperture
+Minimum Radius           :                0
+Maximum Radius           :             25.4
+X- Decenter              :                0
+Y- Decenter              :             -100
+
+Surface  10 COORDBRK onto the path
+Decenter X               :                0
+Decenter Y               :             -100
+Tilt About X             :             -180
+Tilt About Y             :                0
+Tilt About Z             :                0
+Order                    : Decenter then tilt
+
+Surface  11 COORDBRK to the parent's vertex
+Decenter X               :                0
+Decenter Y               :             -100
+Tilt About X             :                0
+Tilt About Y             :                0
+Tilt About Z             :                0
+Order                    : Decenter then tilt
+
+Surface  12 STANDARD 
+Mirror Substrate         : Curved, Thickness = 5.01600E+00
+Aperture                 : Circular Aperture
+Minimum Radius           :                0
+Maximum Radius           :             25.4
+X- Decenter              :                0
+Y- Decenter              :              100
+
+Surface  13 COORDBRK onto the path
+Decenter X               :                0
+Decenter Y               :              100
+Tilt About X             :              -90
+Tilt About Y             :                0
+Tilt About Z             :                0
+Order                    : Decenter then tilt
+
+Surface  14 COORDBRK 
+Decenter X               :                0
+Decenter Y               :                0
+Tilt About X             :              -45
+Tilt About Y             :                0
+Tilt About Z             :                0
+Order                    : Decenter then tilt
+
+Surface  15 COORDBRK RayCrafter scanner Scanning mirror
+Decenter X               :                0
+Decenter Y               :                0
+Tilt About X             :                0
+Tilt About Y             :                0
+Tilt About Z             :                0
+Order                    : Decenter then tilt
+
+Surface  16 STANDARD 
+Mirror Substrate         : Curved, Thickness = 1.97990E-01
+Aperture                 : Elliptical Aperture
+X Half Width             :              3.5
+Y Half Width             :        4.9497475
+
+Surface  17 COORDBRK 
+Decenter X               :                0
+Decenter Y               :                0
+Tilt About X             :                0
+Tilt About Y             :                0
+Tilt About Z             :                0
+Order                    : Decenter then tilt
+
+Surface  18 COORDBRK 
+Decenter X               :                0
+Decenter Y               :                0
+Tilt About X             :              -45
+Tilt About Y             :                0
+Tilt About Z             :                0
+Order                    : Decenter then tilt
+
+Surface  19 STANDARD 
+Aperture                 : Circular Aperture
+Minimum Radius           :                0
+Maximum Radius           :               10
+
+Surface IMA STANDARD 
+ 
+EDGE THICKNESS DATA:
+
+Surf        	 X-Edge        	 Y-Edge
+ STO 	     40.000000 	     40.000000
+   2 	      0.000000 	      0.000000
+   3 	      0.000000 	      0.000000
+   4 	      0.000000 	      0.000000
+   5 	      0.000000 	      0.000000
+   6 	   -100.000000 	   -100.000000
+   7 	    100.000000 	    100.000000
+   8 	     -3.225800 	     -3.225800
+   9 	    -46.774200 	    -46.774200
+  10 	    250.000000 	    250.000000
+  11 	     -3.225800 	     -3.225800
+  12 	    -46.774200 	    -46.774200
+  13 	   -100.000000 	   -100.000000
+  14 	      0.000000 	      0.000000
+  15 	      0.000000 	      0.000000
+  16 	      0.000000 	      0.000000
+  17 	      0.000000 	      0.000000
+  18 	     15.000000 	     15.000000
+  19 	      1.000000 	      1.000000
+ IMA 	      0.000000 	      0.000000
+ 
+MULTI-CONFIGURATION DATA:
+
+Configuration   1:
+
+  1 Param 4     3 :             5 
+  2 Param 4     5 :            -5 
+  3 Param 3    15 :             5 
+  4 Param 3    17 :            -5 
+
+Configuration   2:
+
+  1 Param 4     3 :             5 
+  2 Param 4     5 :            -5 
+  3 Param 3    15 :           2.5 
+  4 Param 3    17 :          -2.5 
+
+Configuration   3:
+
+  1 Param 4     3 :             5 
+  2 Param 4     5 :            -5 
+  3 Param 3    15 :             0 
+  4 Param 3    17 :             0 
+
+Configuration   4:
+
+  1 Param 4     3 :             5 
+  2 Param 4     5 :            -5 
+  3 Param 3    15 :          -2.5 
+  4 Param 3    17 :           2.5 
+
+Configuration   5:
+
+  1 Param 4     3 :             5 
+  2 Param 4     5 :            -5 
+  3 Param 3    15 :            -5 
+  4 Param 3    17 :             5 
+
+Configuration   6:
+
+  1 Param 4     3 :           2.5 
+  2 Param 4     5 :          -2.5 
+  3 Param 3    15 :             5 
+  4 Param 3    17 :            -5 
+
+Configuration   7:
+
+  1 Param 4     3 :           2.5 
+  2 Param 4     5 :          -2.5 
+  3 Param 3    15 :           2.5 
+  4 Param 3    17 :          -2.5 
+
+Configuration   8:
+
+  1 Param 4     3 :           2.5 
+  2 Param 4     5 :          -2.5 
+  3 Param 3    15 :             0 
+  4 Param 3    17 :             0 
+
+Configuration   9:
+
+  1 Param 4     3 :           2.5 
+  2 Param 4     5 :          -2.5 
+  3 Param 3    15 :          -2.5 
+  4 Param 3    17 :           2.5 
+
+Configuration  10:
+
+  1 Param 4     3 :           2.5 
+  2 Param 4     5 :          -2.5 
+  3 Param 3    15 :            -5 
+  4 Param 3    17 :             5 
+
+Configuration  11:
+
+  1 Param 4     3 :             0 
+  2 Param 4     5 :             0 
+  3 Param 3    15 :             5 
+  4 Param 3    17 :            -5 
+
+Configuration  12:
+
+  1 Param 4     3 :             0 
+  2 Param 4     5 :             0 
+  3 Param 3    15 :           2.5 
+  4 Param 3    17 :          -2.5 
+
+Configuration  13:
+
+  1 Param 4     3 :             0 
+  2 Param 4     5 :             0 
+  3 Param 3    15 :             0 
+  4 Param 3    17 :             0 
+
+Configuration  14:
+
+  1 Param 4     3 :             0 
+  2 Param 4     5 :             0 
+  3 Param 3    15 :          -2.5 
+  4 Param 3    17 :           2.5 
+
+Configuration  15:
+
+  1 Param 4     3 :             0 
+  2 Param 4     5 :             0 
+  3 Param 3    15 :            -5 
+  4 Param 3    17 :             5 
+
+Configuration  16:
+
+  1 Param 4     3 :          -2.5 
+  2 Param 4     5 :           2.5 
+  3 Param 3    15 :             5 
+  4 Param 3    17 :            -5 
+
+Configuration  17:
+
+  1 Param 4     3 :          -2.5 
+  2 Param 4     5 :           2.5 
+  3 Param 3    15 :           2.5 
+  4 Param 3    17 :          -2.5 
+
+Configuration  18:
+
+  1 Param 4     3 :          -2.5 
+  2 Param 4     5 :           2.5 
+  3 Param 3    15 :             0 
+  4 Param 3    17 :             0 
+
+Configuration  19:
+
+  1 Param 4     3 :          -2.5 
+  2 Param 4     5 :           2.5 
+  3 Param 3    15 :          -2.5 
+  4 Param 3    17 :           2.5 
+
+Configuration  20:
+
+  1 Param 4     3 :          -2.5 
+  2 Param 4     5 :           2.5 
+  3 Param 3    15 :            -5 
+  4 Param 3    17 :             5 
+
+Configuration  21:
+
+  1 Param 4     3 :            -5 
+  2 Param 4     5 :             5 
+  3 Param 3    15 :             5 
+  4 Param 3    17 :            -5 
+
+Configuration  22:
+
+  1 Param 4     3 :            -5 
+  2 Param 4     5 :             5 
+  3 Param 3    15 :           2.5 
+  4 Param 3    17 :          -2.5 
+
+Configuration  23:
+
+  1 Param 4     3 :            -5 
+  2 Param 4     5 :             5 
+  3 Param 3    15 :             0 
+  4 Param 3    17 :             0 
+
+Configuration  24:
+
+  1 Param 4     3 :            -5 
+  2 Param 4     5 :             5 
+  3 Param 3    15 :          -2.5 
+  4 Param 3    17 :           2.5 
+
+Configuration  25:
+
+  1 Param 4     3 :            -5 
+  2 Param 4     5 :             5 
+  3 Param 3    15 :            -5 
+  4 Param 3    17 :             5 
+ 
+SOLVE AND VARIABLE DATA:
+
+ Semi Diameter   4      : Fixed
+ Semi Diameter   9      : Fixed
+ Semi Diameter  12      : Fixed
+ Semi Diameter  16      : Fixed
+ Semi Diameter  19      : Fixed
+ 
+INDEX OF REFRACTION DATA:
+
+System Temperature:   20.0000 Celsius
+System Pressure   :    1.0000 Atmospheres
+Absolute air index:    1.000270 at wavelength 0.790000 µm
+Index data is relative to air at the system temperature and pressure.
+Wavelengths are measured in air at the system temperature and pressure.
+ 
+Surf                 	 Glass 	   Temp      	Pres  	   0.79000000
+   0 	                       	  20.00 	    1.00  	  1.0000000000	
+   1 	                       	  20.00 	    1.00  	  1.0000000000	
+   2 	               <CRD BRK>        	        	  1.0000000000	
+   3 	               <CRD BRK>        	        	  1.0000000000	
+   4 	                MIRROR 	  20.00 	    1.00  	  1.0000000000	
+   5 	               <CRD BRK>        	        	  1.0000000000	
+   6 	               <CRD BRK>        	        	  1.0000000000	
+   7 	                       	  20.00 	    1.00  	  1.0000000000	
+   8 	               <CRD BRK>        	        	  1.0000000000	
+   9 	                MIRROR 	  20.00 	    1.00  	  1.0000000000	
+  10 	               <CRD BRK>        	        	  1.0000000000	
+  11 	               <CRD BRK>        	        	  1.0000000000	
+  12 	                MIRROR 	  20.00 	    1.00  	  1.0000000000	
+  13 	               <CRD BRK>        	        	  1.0000000000	
+  14 	               <CRD BRK>        	        	  1.0000000000	
+  15 	               <CRD BRK>        	        	  1.0000000000	
+  16 	                MIRROR 	  20.00 	    1.00  	  1.0000000000	
+  17 	               <CRD BRK>        	        	  1.0000000000	
+  18 	               <CRD BRK>        	        	  1.0000000000	
+  19 	                       	  20.00 	    1.00  	  1.0000000000	
+  20 	                       	  20.00 	    1.00  	  1.0000000000	
+ 
+THERMAL COEFFICIENT OF EXPANSION DATA:
+
+Surf                  	 Glass     	   TCE * 10E-6
+  0  	                         	  0.0000000000
+  1  	                         	  0.0000000000
+  2 	               <CRD BRK>  	  0.0000000000
+  3 	               <CRD BRK>  	  0.0000000000
+  4  	                MIRROR   	  0.0000000000
+  5 	               <CRD BRK>  	  0.0000000000
+  6 	               <CRD BRK>  	  0.0000000000
+  7  	                         	  0.0000000000
+  8 	               <CRD BRK>  	  0.0000000000
+  9  	                MIRROR   	  0.0000000000
+ 10 	               <CRD BRK>  	  0.0000000000
+ 11 	               <CRD BRK>  	  0.0000000000
+ 12  	                MIRROR   	  0.0000000000
+ 13 	               <CRD BRK>  	  0.0000000000
+ 14 	               <CRD BRK>  	  0.0000000000
+ 15 	               <CRD BRK>  	  0.0000000000
+ 16  	                MIRROR   	  0.0000000000
+ 17 	               <CRD BRK>  	  0.0000000000
+ 18 	               <CRD BRK>  	  0.0000000000
+ 19  	                         	  0.0000000000
+ 20  	                         	  0.0000000000
+ 
+GLOBAL VERTEX COORDINATES, ORIENTATIONS, AND ROTATION/OFFSET MATRICES:
+
+Reference Surface: 1
+
+Surf           	R11           	R12            	R13                 	X          	   Tilt X
+               	R21            	R22            	R23                 	Y          	   Tilt Y
+               	R31            	R32            	R33                 	Z          	   Tilt Z
+
+  1 	  1.0000000000 	  0.0000000000 	  0.0000000000 	  0.000000000E+00 	  0.000000000E+00 	
+    	  0.0000000000 	  1.0000000000 	  0.0000000000 	  0.000000000E+00 	  0.000000000E+00
+    	  0.0000000000 	  0.0000000000 	  1.0000000000 	  0.000000000E+00 	  0.000000000E+00
+
+  2 	  0.7071067812 	  0.0000000000 	 -0.7071067812 	  0.000000000E+00 	  0.000000000E+00 	
+    	  0.0000000000 	  1.0000000000 	  0.0000000000 	  0.000000000E+00 	 -4.500000000E+01
+    	  0.7071067812 	  0.0000000000 	  0.7071067812 	  4.000000000E+01 	  0.000000000E+00
+
+  3 	  0.7071067812 	  0.0000000000 	 -0.7071067812 	  0.000000000E+00 	  0.000000000E+00 	RayCrafter scanner Scanning mirror (fast axis)
+    	  0.0000000000 	  1.0000000000 	  0.0000000000 	  0.000000000E+00 	 -4.500000000E+01
+    	  0.7071067812 	  0.0000000000 	  0.7071067812 	  4.000000000E+01 	  0.000000000E+00
+
+  4 	  0.7071067812 	  0.0000000000 	 -0.7071067812 	  0.000000000E+00 	  0.000000000E+00 	
+    	  0.0000000000 	  1.0000000000 	  0.0000000000 	  0.000000000E+00 	 -4.500000000E+01
+    	  0.7071067812 	  0.0000000000 	  0.7071067812 	  4.000000000E+01 	  0.000000000E+00
+
+  5 	  0.7071067812 	  0.0000000000 	 -0.7071067812 	  0.000000000E+00 	  0.000000000E+00 	
+    	  0.0000000000 	  1.0000000000 	  0.0000000000 	  0.000000000E+00 	 -4.500000000E+01
+    	  0.7071067812 	  0.0000000000 	  0.7071067812 	  4.000000000E+01 	  0.000000000E+00
+
+  6 	  0.0000000000 	  0.0000000000 	 -1.0000000000 	  0.000000000E+00 	  0.000000000E+00 	
+    	  0.0000000000 	  1.0000000000 	  0.0000000000 	  0.000000000E+00 	 -9.000000000E+01
+    	  1.0000000000 	  0.0000000000 	  0.0000000000 	  4.000000000E+01 	  0.000000000E+00
+
+  7 	  0.0000000000 	  0.0000000000 	 -1.0000000000 	  1.000000000E+02 	  0.000000000E+00 	at the face
+    	  0.0000000000 	  1.0000000000 	  0.0000000000 	  0.000000000E+00 	 -9.000000000E+01
+    	  1.0000000000 	  0.0000000000 	  0.0000000000 	  4.000000000E+01 	  0.000000000E+00
+
+  8 	  0.0000000000 	 -1.0000000000 	  0.0000000000 	  0.000000000E+00 	  9.000000000E+01 	to the parent's vertex
+    	  0.0000000000 	  0.0000000000 	 -1.0000000000 	 -5.000000000E+01 	  0.000000000E+00
+    	  1.0000000000 	  0.0000000000 	  0.0000000000 	  4.000000000E+01 	  9.000000000E+01
+
+  9 	  0.0000000000 	 -1.0000000000 	  0.0000000000 	  0.000000000E+00 	  9.000000000E+01 	
+    	  0.0000000000 	  0.0000000000 	 -1.0000000000 	 -5.000000000E+01 	  0.000000000E+00
+    	  1.0000000000 	  0.0000000000 	  0.0000000000 	  4.000000000E+01 	  9.000000000E+01
+
+ 10 	  0.0000000000 	  1.0000000000 	  0.0000000000 	  1.000000000E+02 	 -9.000000000E+01 	onto the path
+    	  0.0000000000 	  0.0000000000 	  1.0000000000 	  2.505702564E-14 	  0.000000000E+00
+    	  1.0000000000 	  0.0000000000 	  0.0000000000 	  4.000000000E+01 	 -9.000000000E+01
+
+ 11 	  0.0000000000 	  1.0000000000 	  0.0000000000 	  1.278976924E-13 	 -9.000000000E+01 	to the parent's vertex
+    	  0.0000000000 	  0.0000000000 	  1.0000000000 	  2.500000000E+02 	  0.000000000E+00
+    	  1.0000000000 	  0.0000000000 	  0.0000000000 	  4.000000000E+01 	 -9.000000000E+01
+
+ 12 	  0.0000000000 	  1.0000000000 	  0.0000000000 	  1.278976924E-13 	 -9.000000000E+01 	
+    	  0.0000000000 	  0.0000000000 	  1.0000000000 	  2.500000000E+02 	  0.000000000E+00
+    	  1.0000000000 	  0.0000000000 	  0.0000000000 	  4.000000000E+01 	 -9.000000000E+01
+
+ 13 	  0.0000000000 	  0.0000000000 	  1.0000000000 	  1.000000000E+02 	  0.000000000E+00 	onto the path
+    	  0.0000000000 	 -1.0000000000 	  0.0000000000 	  2.000000000E+02 	  9.000000000E+01
+    	  1.0000000000 	  0.0000000000 	  0.0000000000 	  4.000000000E+01 	  1.800000000E+02
+
+ 14 	  0.0000000000 	 -0.7071067812 	  0.7071067812 	  1.136868377E-13 	  9.000000000E+01 	
+    	  0.0000000000 	 -0.7071067812 	 -0.7071067812 	  2.000000000E+02 	  4.500000000E+01
+    	  1.0000000000 	  0.0000000000 	  0.0000000000 	  4.000000000E+01 	  9.000000000E+01
+
+ 15 	  0.0000000000 	 -0.7071067812 	  0.7071067812 	  1.136868377E-13 	  9.000000000E+01 	RayCrafter scanner Scanning mirror
+    	  0.0000000000 	 -0.7071067812 	 -0.7071067812 	  2.000000000E+02 	  4.500000000E+01
+    	  1.0000000000 	  0.0000000000 	  0.0000000000 	  4.000000000E+01 	  9.000000000E+01
+
+ 16 	  0.0000000000 	 -0.7071067812 	  0.7071067812 	  1.136868377E-13 	  9.000000000E+01 	
+    	  0.0000000000 	 -0.7071067812 	 -0.7071067812 	  2.000000000E+02 	  4.500000000E+01
+    	  1.0000000000 	  0.0000000000 	  0.0000000000 	  4.000000000E+01 	  9.000000000E+01
+
+ 17 	  0.0000000000 	 -0.7071067812 	  0.7071067812 	  1.136868377E-13 	  9.000000000E+01 	
+    	  0.0000000000 	 -0.7071067812 	 -0.7071067812 	  2.000000000E+02 	  4.500000000E+01
+    	  1.0000000000 	  0.0000000000 	  0.0000000000 	  4.000000000E+01 	  9.000000000E+01
+
+ 18 	  0.0000000000 	 -1.0000000000 	  0.0000000000 	  1.136868377E-13 	  9.000000000E+01 	
+    	  0.0000000000 	  0.0000000000 	 -1.0000000000 	  2.000000000E+02 	  0.000000000E+00
+    	  1.0000000000 	  0.0000000000 	  0.0000000000 	  4.000000000E+01 	  9.000000000E+01
+
+ 19 	  0.0000000000 	 -1.0000000000 	  0.0000000000 	  1.020294960E-13 	  9.000000000E+01 	
+    	  0.0000000000 	  0.0000000000 	 -1.0000000000 	  1.850000000E+02 	  0.000000000E+00
+    	  1.0000000000 	  0.0000000000 	  0.0000000000 	  4.000000000E+01 	  9.000000000E+01
+
+ 20 	  0.0000000000 	 -1.0000000000 	  0.0000000000 	  1.012523398E-13 	  9.000000000E+01 	
+    	  0.0000000000 	  0.0000000000 	 -1.0000000000 	  1.840000000E+02 	  0.000000000E+00
+    	  1.0000000000 	  0.0000000000 	  0.0000000000 	  4.000000000E+01 	  9.000000000E+01
+
+ 
+GLOBAL SURFACE CENTER OF CURVATURE POINTS:
+
+Reference Surface: 1
+
+Surf             	X              	Y              	Z
+  1              	-              	-              	- 	
+  2              	-              	-              	- 	
+  3              	-              	-              	- 	RayCrafter scanner Scanning mirror (fast axis)
+  4              	-              	-              	- 	
+  5              	-              	-              	- 	
+  6              	-              	-              	- 	
+  7              	-              	-              	- 	at the face
+  8              	-              	-              	- 	to the parent's vertex
+  9 	  0.0000000000 	 50.0000000000 	 40.0000000000 	
+ 10              	-              	-              	- 	onto the path
+ 11              	-              	-              	- 	to the parent's vertex
+ 12 	  0.0000000000 	150.0000000000 	 40.0000000000 	
+ 13              	-              	-              	- 	onto the path
+ 14              	-              	-              	- 	
+ 15              	-              	-              	- 	RayCrafter scanner Scanning mirror
+ 16              	-              	-              	- 	
+ 17              	-              	-              	- 	
+ 18              	-              	-              	- 	
+ 19              	-              	-              	- 	
+ 20              	-              	-              	- 	
+ 
+ELEMENT VOLUME DATA:
+
+For centered elements with plane or spherical circular faces, exact
+volumes are computed by assuming edges are squared up to the larger
+of the front and back radial aperture.
+
+For all other elements, approximate volumes are numerically integrated
+to 0.1% accuracy. Zero volume means the volume cannot be accurately computed.
+
+Single elements that are duplicated in the Lens Data Editor
+for ray tracing purposes may be listed more than once yielding
+incorrect total mass estimates.
+
+                            	 Volume cc   	Density g/cc       	Mass g
+Total Mass:                                           	      0.000000
+ 
+F/# DATA:
+
+F/# calculations consider vignetting factors and ignore surface apertures.
+
+     Wavelength:	     	    0.790000    	
+#	            Field       	Tan       	Sag
+1	        0.0000 (deg):	10000.0000 	10000.0000
+ 
+CARDINAL POINTS:
+
+Object space positions are measured with respect to surface 1.
+Image space positions are measured with respect to the image surface.
+The index in both the object space and image space is considered.
+
+                                 	Object Space           	Image Space
+W = 	0.790000	(Primary)
+Focal Length          : 	         -12.500000 	          12.500000
+Focal Planes          : 	          77.500000 	        -103.500000
+Principal Planes      : 	          90.000000 	        -116.000000
+Anti-Principal Planes : 	          65.000000 	         -91.000000
+Nodal Planes          : 	          90.000000 	        -116.000000
+Anti-Nodal Planes     : 	          65.000000 	         -91.000000
+ 
+PHYSICAL OPTICS PROPAGATION SETTINGS SUMMARY:
+
+ OBJ STANDARD                    
+Use Rays To Propagate To Next Surface  : Off
+Recompute Pilot Beam                   : Off
+Do Not Rescale Beam Size Using Ray Data: Off
+Use Angular Spectrum Propagator        : Off
+Use X-Axis Reference                   : Off
+Output Pilot Radius                    : Best Fit
+ STO STANDARD                    
+Use Rays To Propagate To Next Surface  : Off
+Recompute Pilot Beam                   : Off
+Do Not Rescale Beam Size Using Ray Data: Off
+Use Angular Spectrum Propagator        : Off
+Use X-Axis Reference                   : Off
+Output Pilot Radius                    : Best Fit
+   2 COORDBRK                    
+Use Rays To Propagate To Next Surface  : Off
+Recompute Pilot Beam                   : Off
+Do Not Rescale Beam Size Using Ray Data: Off
+Use Angular Spectrum Propagator        : Off
+Use X-Axis Reference                   : Off
+Output Pilot Radius                    : Best Fit
+   3 COORDBRKRayCrafter scanner Sca
+Use Rays To Propagate To Next Surface  : Off
+Recompute Pilot Beam                   : Off
+Do Not Rescale Beam Size Using Ray Data: Off
+Use Angular Spectrum Propagator        : Off
+Use X-Axis Reference                   : Off
+Output Pilot Radius                    : Best Fit
+   4 STANDARD                    
+Use Rays To Propagate To Next Surface  : Off
+Recompute Pilot Beam                   : Off
+Do Not Rescale Beam Size Using Ray Data: Off
+Use Angular Spectrum Propagator        : Off
+Use X-Axis Reference                   : Off
+Output Pilot Radius                    : Best Fit
+   5 COORDBRK                    
+Use Rays To Propagate To Next Surface  : Off
+Recompute Pilot Beam                   : Off
+Do Not Rescale Beam Size Using Ray Data: Off
+Use Angular Spectrum Propagator        : Off
+Use X-Axis Reference                   : Off
+Output Pilot Radius                    : Best Fit
+   6 COORDBRK                    
+Use Rays To Propagate To Next Surface  : Off
+Recompute Pilot Beam                   : Off
+Do Not Rescale Beam Size Using Ray Data: Off
+Use Angular Spectrum Propagator        : Off
+Use X-Axis Reference                   : Off
+Output Pilot Radius                    : Best Fit
+   7 STANDARD         at the face
+Use Rays To Propagate To Next Surface  : Off
+Recompute Pilot Beam                   : Off
+Do Not Rescale Beam Size Using Ray Data: Off
+Use Angular Spectrum Propagator        : Off
+Use X-Axis Reference                   : Off
+Output Pilot Radius                    : Best Fit
+   8 COORDBRKto the parent's vertex
+Use Rays To Propagate To Next Surface  : Off
+Recompute Pilot Beam                   : Off
+Do Not Rescale Beam Size Using Ray Data: Off
+Use Angular Spectrum Propagator        : Off
+Use X-Axis Reference                   : Off
+Output Pilot Radius                    : Best Fit
+   9 STANDARD                    
+Use Rays To Propagate To Next Surface  : Off
+Recompute Pilot Beam                   : Off
+Do Not Rescale Beam Size Using Ray Data: Off
+Use Angular Spectrum Propagator        : Off
+Use X-Axis Reference                   : Off
+Output Pilot Radius                    : Best Fit
+  10 COORDBRK       onto the path
+Use Rays To Propagate To Next Surface  : Off
+Recompute Pilot Beam                   : Off
+Do Not Rescale Beam Size Using Ray Data: Off
+Use Angular Spectrum Propagator        : Off
+Use X-Axis Reference                   : Off
+Output Pilot Radius                    : Best Fit
+  11 COORDBRKto the parent's vertex
+Use Rays To Propagate To Next Surface  : Off
+Recompute Pilot Beam                   : Off
+Do Not Rescale Beam Size Using Ray Data: Off
+Use Angular Spectrum Propagator        : Off
+Use X-Axis Reference                   : Off
+Output Pilot Radius                    : Best Fit
+  12 STANDARD                    
+Use Rays To Propagate To Next Surface  : Off
+Recompute Pilot Beam                   : Off
+Do Not Rescale Beam Size Using Ray Data: Off
+Use Angular Spectrum Propagator        : Off
+Use X-Axis Reference                   : Off
+Output Pilot Radius                    : Best Fit
+  13 COORDBRK       onto the path
+Use Rays To Propagate To Next Surface  : Off
+Recompute Pilot Beam                   : Off
+Do Not Rescale Beam Size Using Ray Data: Off
+Use Angular Spectrum Propagator        : Off
+Use X-Axis Reference                   : Off
+Output Pilot Radius                    : Best Fit
+  14 COORDBRK                    
+Use Rays To Propagate To Next Surface  : Off
+Recompute Pilot Beam                   : Off
+Do Not Rescale Beam Size Using Ray Data: Off
+Use Angular Spectrum Propagator        : Off
+Use X-Axis Reference                   : Off
+Output Pilot Radius                    : Best Fit
+  15 COORDBRKRayCrafter scanner Sca
+Use Rays To Propagate To Next Surface  : Off
+Recompute Pilot Beam                   : Off
+Do Not Rescale Beam Size Using Ray Data: Off
+Use Angular Spectrum Propagator        : Off
+Use X-Axis Reference                   : Off
+Output Pilot Radius                    : Best Fit
+  16 STANDARD                    
+Use Rays To Propagate To Next Surface  : Off
+Recompute Pilot Beam                   : Off
+Do Not Rescale Beam Size Using Ray Data: Off
+Use Angular Spectrum Propagator        : Off
+Use X-Axis Reference                   : Off
+Output Pilot Radius                    : Best Fit
+  17 COORDBRK                    
+Use Rays To Propagate To Next Surface  : Off
+Recompute Pilot Beam                   : Off
+Do Not Rescale Beam Size Using Ray Data: Off
+Use Angular Spectrum Propagator        : Off
+Use X-Axis Reference                   : Off
+Output Pilot Radius                    : Best Fit
+  18 COORDBRK                    
+Use Rays To Propagate To Next Surface  : Off
+Recompute Pilot Beam                   : Off
+Do Not Rescale Beam Size Using Ray Data: Off
+Use Angular Spectrum Propagator        : Off
+Use X-Axis Reference                   : Off
+Output Pilot Radius                    : Best Fit
+  19 STANDARD                    
+Use Rays To Propagate To Next Surface  : Off
+Recompute Pilot Beam                   : Off
+Do Not Rescale Beam Size Using Ray Data: Off
+Use Angular Spectrum Propagator        : Off
+Use X-Axis Reference                   : Off
+Output Pilot Radius                    : Best Fit
+ IMA STANDARD                    
+Use Rays To Propagate To Next Surface  : Off
+Recompute Pilot Beam                   : Off
+Do Not Rescale Beam Size Using Ray Data: Off
+Use Angular Spectrum Propagator        : Off
+Use X-Axis Reference                   : Off
+Output Pilot Radius                    : Best Fit
+ 
+FILES USED:
+
+Zemax File
+  parabolic_scan_engine.zmx
+Glass Catalogs
+  SCHOTT.AGF
+Coating Data
+  COATING.DAT
+ABg Data
+  ABG_DATA.DAT
