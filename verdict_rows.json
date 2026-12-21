@@ -6358,8 +6358,8 @@
 "route_b": 0.0001
 },
 "raycrafter|from_raycrafter/gvs002_clipping|Fold mirrors (2): distance along the light": {
-"delta": 2.8500000000000085,
-"result": "fail",
+"delta": 0.0,
+"result": "match",
 "route_b": 1e-09
 },
 "raycrafter|from_raycrafter/gvs002_clipping|MTF (all wavelengths), every field": {
@@ -8078,12 +8078,12 @@
 "route_b": 0.0
 },
 "raycrafter|from_raycrafter/oap_stop_filled_collimating|Chief ray at the image, every field": {
-"delta": 4.440892098500626e-14,
+"delta": 4.440892098500629e-14,
 "result": "match",
 "route_b": 1e-06
 },
 "raycrafter|from_raycrafter/oap_stop_filled_collimating|Divergence of the leaving light, fields with rays stopped, against Zemax's own rays": {
-"delta": 99.74490075173719,
+"delta": 99.62504364451917,
 "result": "fail",
 "route_b": 1.0
 },
@@ -8997,34 +8997,129 @@
 "result": "match",
 "route_b": 0.0
 },
-"raycrafter|from_raycrafter/parabolic_scan_engine|Chief ray at the image, every field": {
-"delta": 1.7782371382435298e-13,
+"raycrafter|from_raycrafter/parabolic_scan_engine_catalogue|Angular magnification (size)": {
+"delta": 0.02256054292046894,
+"result": "partial",
+"route_b": 0.0001
+},
+"raycrafter|from_raycrafter/parabolic_scan_engine_catalogue|Chief ray at the image, every field": {
+"delta": 7.963907702812939e-14,
 "result": "match",
 "route_b": 1e-06
+},
+"raycrafter|from_raycrafter/parabolic_scan_engine_catalogue|Divergence of the leaving light, every field": {
+"delta": 1.2553724726416249e-08,
+"result": "match",
+"route_b": 0.1
+},
+"raycrafter|from_raycrafter/parabolic_scan_engine_catalogue|Fold mirrors (4): distance along the light": {
+"delta": 2.842170943040401e-14,
+"result": "match",
+"route_b": 1e-09
+},
+"raycrafter|from_raycrafter/parabolic_scan_engine_catalogue|Rays at the image, ray by ray: position": {
+"delta": 1.543347777555043e-13,
+"result": "match",
+"route_b": 1e-06
+},
+"raycrafter|from_raycrafter/parabolic_scan_engine_catalogue|Rays at the image, ray by ray: slope": {
+"delta": 1.5889568281989385e-15,
+"result": "match",
+"route_b": 1e-08
+},
+"raycrafter|from_raycrafter/parabolic_scan_engine_catalogue|Scan positions: chief ray at the image, x and y": {
+"delta": 9.842717751951113e-09,
+"result": "match",
+"route_b": 1e-06
+},
+"raycrafter|from_raycrafter/parabolic_scan_engine_catalogue|Scan positions: divergence of the leaving light": {
+"delta": 1.4964631028341113,
+"result": "partial",
+"route_b": 0.1
+},
+"raycrafter|from_raycrafter/parabolic_scan_engine_catalogue|Scan positions: rays at the image, ray by ray": {
+"delta": 9.843852807400522e-09,
+"result": "match",
+"route_b": 1e-06
+},
+"raycrafter|from_raycrafter/parabolic_scan_engine_catalogue|Share of the pupil's rays that get through the apertures": {
+"delta": 0.0,
+"result": "match",
+"route_b": 0.5
+},
+"raycrafter|from_raycrafter/parabolic_scan_engine_catalogue|Strehl ratio, every field": {
+"delta": 0.00010872246038839961,
+"result": "match",
+"route_b": 0.005
+},
+"raycrafter|from_raycrafter/parabolic_scan_engine_catalogue|Surfaces: curvatures and conics": {
+"delta": 0.0,
+"result": "match",
+"route_b": 1e-12
+},
+"raycrafter|from_raycrafter/parabolic_scan_engine_catalogue|Surfaces: thicknesses, gaps and semi-diameters": {
+"delta": 2.842170943040401e-14,
+"result": "match",
+"route_b": 1e-09
+},
+"raycrafter|from_raycrafter/parabolic_scan_engine_catalogue|Zemax reads the aperture, fields, wavelength and afocal setting that were meant": {
+"delta": 0.0,
+"result": "match",
+"route_b": 0.0
+},
+"raycrafter|from_raycrafter/parabolic_scan_engine|Angular magnification (size)": {
+"delta": 0.02292153299501276,
+"result": "partial",
+"route_b": 0.0001
+},
+"raycrafter|from_raycrafter/parabolic_scan_engine|Chief ray at the image, every field": {
+"delta": 3.2966543532785395e-15,
+"result": "match",
+"route_b": 1e-06
+},
+"raycrafter|from_raycrafter/parabolic_scan_engine|Divergence of the leaving light, every field": {
+"delta": 1.4070877796257264e-08,
+"result": "match",
+"route_b": 0.1
 },
 "raycrafter|from_raycrafter/parabolic_scan_engine|Fold mirrors (4): distance along the light": {
 "delta": 0.0,
 "result": "match",
 "route_b": 1e-09
 },
-"raycrafter|from_raycrafter/parabolic_scan_engine|Rays stopped by apertures and mirrors": {
-"delta": 100.0,
-"result": "fail",
-"route_b": 0.0
+"raycrafter|from_raycrafter/parabolic_scan_engine|Rays at the image, ray by ray: position": {
+"delta": 1.6466407425756444e-13,
+"result": "match",
+"route_b": 1e-06
+},
+"raycrafter|from_raycrafter/parabolic_scan_engine|Rays at the image, ray by ray: slope": {
+"delta": 2.1891082510180003e-15,
+"result": "match",
+"route_b": 1e-08
 },
 "raycrafter|from_raycrafter/parabolic_scan_engine|Scan positions: chief ray at the image, x and y": {
-"delta": 1.8429702208777599e-13,
+"delta": 8.593126210598712e-14,
+"result": "match",
+"route_b": 1e-06
+},
+"raycrafter|from_raycrafter/parabolic_scan_engine|Scan positions: divergence of the leaving light": {
+"delta": 1.4962453685700483,
+"result": "partial",
+"route_b": 0.1
+},
+"raycrafter|from_raycrafter/parabolic_scan_engine|Scan positions: rays at the image, ray by ray": {
+"delta": 2.2016204061605132e-13,
 "result": "match",
 "route_b": 1e-06
 },
 "raycrafter|from_raycrafter/parabolic_scan_engine|Share of the pupil's rays that get through the apertures": {
-"delta": 100.0,
-"result": "fail",
+"delta": 0.0,
+"result": "match",
 "route_b": 0.5
 },
 "raycrafter|from_raycrafter/parabolic_scan_engine|Strehl ratio, every field": {
-"delta": 0.9979194654462257,
-"result": "fail",
+"delta": 8.053455377432517e-05,
+"result": "match",
 "route_b": 0.005
 },
 "raycrafter|from_raycrafter/parabolic_scan_engine|Surfaces: curvatures and conics": {

@@ -252,7 +252,11 @@ def straight_path(system: dict, project: dict) -> tuple[list[dict], list[dict], 
         # is not a sign from a mirror.
         in_front_of_box = number + 1 < len(between) and between[number + 1]["type"] == BLACK_BOX
         raw = surface["thickness_mm"]
-        thickness = 0.0 if raw is None else raw if in_front_of_box else abs(raw)
+        # Along the light, with the sign Zemax's z has behind the surface (reversed by a
+        # mirror): a break that steps back (a scanner's pivot, which the export reaches and
+        # leaves again, raycrafter zmx_scanner) takes its distance off again.
+        along = -sign if surface["material"] == "MIRROR" else sign
+        thickness = 0.0 if raw is None else raw if in_front_of_box else along * raw
         in_front_of_oap = number + 1 < len(between) and is_oap_break(
             between[number + 1], OAP_TO_VERTEX
         )
@@ -266,9 +270,11 @@ def straight_path(system: dict, project: dict) -> tuple[list[dict], list[dict], 
             # A curved mirror: a surface met with the sign in front of it; the light goes back.
             mirrors.append({"surface": surface["surface"], "z_mm": z})
             off_axis = number > 0 and is_oap_break(between[number - 1], OAP_TO_VERTEX)
-            # The breaks of an off-axis parabola turn its axes onto the parent's, whatever the
-            # number of mirrors in front, so its written radius needs no sign for that.
-            radius = surface["radius_mm"] if off_axis else sign * surface["radius_mm"]
+            # The breaks of an off-axis parabola turn its axes onto the parent's, or the
+            # parent's reversed (a collimating one behind an odd number of mirrors, raycrafter
+            # #367, so that Zemax meets it on its face): its written radius's sign says only
+            # which. It is concave, as the light along +z meets it: negative.
+            radius = -abs(surface["radius_mm"]) if off_axis else sign * surface["radius_mm"]
             row = {**surface, "radius_mm": radius, "thickness_mm": thickness, "z_mm": z}
             if off_axis:
                 # An off-axis parabola: its own thickness goes back to P's plane, no path; the
