@@ -123,7 +123,7 @@ flat stop at P, 14.8167 mm in radius, holding the rim seen from the focus, which
 `immersion_collimated_from_water` (added 2026-12-21, raycrafter #489, group "Immersion") has collimated beams that
 start in water, 40 mm in front of an ACT508-200-A, at 0, 2 and 4 degrees in the water. It tests whether Zemax's field
 angles, for an object at infinity in a medium, are angles in that medium, as RayCrafter's are: Zemax must give
-RayCrafter's chief rays (24.554922 mm at 2 degrees), not those of the same angles in air (16.073931 mm).
+RayCrafter's chief rays (24.554922 mm at 2 degrees), not those of the angles taken in air (18.391190 mm).
 `python -m evaluation_tools.from_raycrafter.source_medium_designs` rebuilds its project.
 
 Added 2026-12-16 (pin be073ab): `curved_mirror_sphere_f5_stop_at_centre` (raycrafter #381, group "Curved
