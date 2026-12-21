@@ -14,6 +14,5 @@ Written by `python -m evaluation_tools.blackbox.raycrafter_comparison`: the desi
 | `figs/mtf_field_3.png` | figure (see the design page) |
 | `figs/psf_section.png` | figure (see the design page) |
 | `figs/rms_vs_field.png` | figure (see the design page) |
-| `figs/strehl_zemax_spread.png` | figure (see the design page) |
 | `figs/wavefront_vs_field.png` | figure (see the design page) |
 | `zemax_comparison.json` | both programs' numbers side by side, whether RayCrafter's surrogate is the validated one, and how the design was built |

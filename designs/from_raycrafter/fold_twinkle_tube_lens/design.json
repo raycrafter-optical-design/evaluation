@@ -12,6 +12,6 @@
  "wavelengths_um": [
   0.92
  ],
- "lede": "An imported tube lens with a fold mirror, exported again by RayCrafter. The mirror, the curved image and the rays it stops are as in Zemax.",
+ "lede": "An imported tube lens with a fold mirror, exported again by RayCrafter. Rebuilt on 2026-12-21: the beams start in front of the fold and pivot at the tube lens, written as a virtual stop (raycrafter #486, #433). Not yet run again in Zemax; the earlier run (in superseded/) had the mirror, the curved image and the rays it stops as in Zemax.",
  "findings": []
 }

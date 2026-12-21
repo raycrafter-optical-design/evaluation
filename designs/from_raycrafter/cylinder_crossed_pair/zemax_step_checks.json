@@ -66,9 +66,9 @@
   },
   {
    "name": "perturbed/lens1_decentre_y.zmx: best focus by the wavefront, moved (mm; Zemax's by least RMS wavefront through focus)",
-   "zemax": 8.803571533781037,
+   "zemax": 8.803571533781033,
    "raycrafter": 8.803697050917108,
-   "difference": -0.00012551713607145132,
+   "difference": -0.00012551713607500403,
    "tolerance": 0.005,
    "relative": false,
    "pass": true
@@ -102,9 +102,9 @@
   },
   {
    "name": "perturbed/lens2_decentre_x.zmx: best focus by the wavefront, moved (mm; Zemax's by least RMS wavefront through focus)",
-   "zemax": 8.804705250187194,
+   "zemax": 8.80470525018719,
    "raycrafter": 8.804880967575983,
-   "difference": -0.00017571738878885412,
+   "difference": -0.00017571738879240684,
    "tolerance": 0.005,
    "relative": false,
    "pass": true
@@ -210,9 +210,9 @@
   },
   {
    "name": "perturbed/lens1_turn.zmx: best focus by the wavefront, moved (mm; Zemax's by least RMS wavefront through focus)",
-   "zemax": 8.584206098847789,
+   "zemax": 8.58420609884779,
    "raycrafter": 8.583866780244122,
-   "difference": 0.0003393186036664275,
+   "difference": 0.0003393186036682039,
    "tolerance": 0.005,
    "relative": false,
    "pass": true
@@ -246,9 +246,9 @@
   },
   {
    "name": "perturbed/lens2_turn.zmx: best focus by the wavefront, moved (mm; Zemax's by least RMS wavefront through focus)",
-   "zemax": 8.581680824228807,
+   "zemax": 8.58168082422881,
    "raycrafter": 8.578666005411748,
-   "difference": 0.003014818817058895,
+   "difference": 0.003014818817062448,
    "tolerance": 0.005,
    "relative": false,
    "pass": true

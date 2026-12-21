@@ -26,8 +26,8 @@
  },
  "footprint": [
   {
-   "surface": 5,
-   "label": "first tube lens, front, the stop",
+   "surface": 6,
+   "label": "first tube lens, front, where the beams pivot",
    "raycrafter": {
     "element": 1,
     "surface": 0

@@ -49,8 +49,8 @@
   {
    "name": "Seidel S_I, sum",
    "zemax": 5.8e-05,
-   "raycrafter": 5.767421879485091e-05,
-   "difference": 3.257812051490937e-07,
+   "raycrafter": 5.7674218794864784e-05,
+   "difference": 3.257812051352159e-07,
    "tolerance": 0.02,
    "relative": true,
    "pass": true

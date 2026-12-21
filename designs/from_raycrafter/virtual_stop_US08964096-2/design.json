@@ -1,0 +1,21 @@
+{
+ "name": "virtual_stop_US08964096-2",
+ "group": "stops_clipping",
+ "title": "Beams pivoting inside the lens, written with a virtual stop (US 8,964,096 example 2 imported)",
+ "summary": "The F/1.5 patent lens of designs/from_zemax/US08964096-2 imported into RayCrafter: its stop is in air in the middle and its ray aiming off, so its beams (0, 16 and 23 degrees) pivot in the file's paraxial entrance pupil, 29.59 mm behind the first surface. Exported again with the stop on a flat surface 1 at that pivot and a thickness of -29.59 mm back to the first lens.",
+ "tests": "Save ZMX keeps where the beams pivot when that is inside the lens (raycrafter #433): the file's stop is virtual, a flat surface in air at the pivot with nothing in front of it, so Zemax's paraxial entrance pupil, through which it aims the beams with ray aiming off, is the pivot. Before #433 the stop went to the first surface and the beams pivoted there.",
+ "raycrafter_issues": [
+  224,
+  433
+ ],
+ "raycrafter_project": "virtual_stop_US08964096-2.raycrafter",
+ "zmx": "virtual_stop_US08964096-2.zmx",
+ "export_leaves_out": [
+  "- which wavelength each field has (they come back as the angles at the main wavelength, plus an on-axis field for each other wavelength)"
+ ],
+ "wavelengths_um": [
+  0.587562
+ ],
+ "lede": "The patent lens US08964096-2 imported and exported again with a virtual stop at its beams' pivot, inside the lens: Zemax must give the patent file's own chief rays and spots (zemax_analyses.md). Not yet run in Zemax.",
+ "findings": []
+}

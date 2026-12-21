@@ -1,0 +1,11 @@
+{
+ "raycrafter": "scanner_relay_4f_ideal.raycrafter",
+ "raycrafter_sha256": "dff168265c18d4cab9d92d4ee1cd71ed5ff57cba661e96a77bec1df23ac9eb51",
+ "zmx": "scanner_relay_4f_ideal.zmx",
+ "zmx_sha256": "867111f866f7e3c596cb68102821d19234fb197dc3d636cc9850f8cd6bcdd2fe",
+ "versions": {
+  "optiland": "0.6.3",
+  "raycrafter": "0.0.16.dev192+g86b74d3de",
+  "raycrafter_commit": "86b74d3de0bf22254a4d5381e6cc9a674a0d8b71"
+ }
+}

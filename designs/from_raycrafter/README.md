@@ -126,6 +126,12 @@ angles, for an object at infinity in a medium, are angles in that medium, as Ray
 RayCrafter's chief rays (24.554922 mm at 2 degrees), not those of the angles taken in air (18.391190 mm).
 `python -m evaluation_tools.from_raycrafter.source_medium_designs` rebuilds its project.
 
+`virtual_stop_US08964096-2` (added 2026-12-21, raycrafter #433, group "Stops and clipping") is the patent
+lens of `designs/from_zemax/US08964096-2` imported, its beams pivoting in its paraxial entrance pupil, 29.59 mm
+inside the lens, and written with a virtual stop there: a flat surface 1 at the pivot, then -29.59 mm back to the
+first lens. Zemax must give the patent file's own chief rays (21.271456 mm at 23 degrees) and spots.
+`python -m evaluation_tools.from_raycrafter.virtual_stop_designs` rebuilds its project.
+
 Added 2026-12-16 (pin be073ab): `curved_mirror_sphere_f5_stop_at_centre` (raycrafter #381, group "Curved
 mirrors") is `curved_mirror_sphere_f5` with the stop at the mirror's centre of curvature, where coma,
 astigmatism and distortion vanish (S2 = S3 = S5 = 0). It, the sphere and the parabola have

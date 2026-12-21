@@ -12,7 +12,7 @@
  "wavelengths_um": [
   0.55
  ],
- "lede": "A spherical mirror with the stop at its centre of curvature. Zemax's Seidel table agrees surface by surface: coma, astigmatism and distortion vanish, and rays and spots match. Partial: the Strehl ratio, by 0.0053, as Zemax's Huygens PSF does not conserve energy (raycrafter #236).",
+ "lede": "A spherical mirror with the stop at its centre of curvature. Zemax's Seidel table agrees surface by surface: coma, astigmatism and distortion vanish, and rays and spots match. Partial: the Strehl ratio, by 0.0053, as Zemax's Huygens PSF does not conserve energy (raycrafter #236), and the MTF, by 0.0056 (a match, by 0.0045, before raycrafter #480 traced the pupil's edge).",
  "findings": [],
  "compare_seidel": true
 }
