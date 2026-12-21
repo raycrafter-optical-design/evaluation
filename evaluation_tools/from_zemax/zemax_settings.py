@@ -746,10 +746,17 @@ def list_plan(design_dir: Path, settings: dict[str, Any]) -> None:
             continue
         if name == PROBE:
             probe = settings[PROBE]
+            convert = probe.get("convert")
+            converted = (
+                f", and on {convert['file']} with surface {convert['surface']} made a "
+                f"{convert['type']} surface (saved as probe/converted.zmx)"
+                if convert
+                else ""
+            )
             print(
                 f"    the chief ray at surfaces {probe['surfaces']} and the rays stopped, on "
-                f"each of {', '.join(probe['files'])}: probe/ (or alone, on a design already "
-                "run: --only probe). Not yet run in Zemax"
+                f"each of {', '.join(probe['files'])}{converted}: probe/ (or alone, on a design "
+                "already run: --only probe). Not yet run in Zemax"
             )
             continue
         if name == PERTURBED:

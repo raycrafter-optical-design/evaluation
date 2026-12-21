@@ -21,17 +21,27 @@ Each probe is the design's own export with surfaces 7 and 8, or 9, rewritten:
 - ``pse_face_other_side``: the export with the face's aperture on the other side (``OBDC`` y
   +100): if Zemax traces that one, it takes the point behind on a tie.
 
+And ``oap_after_a_fold`` (in ``oap_stop_filled_collimating/probes``): that design, a lone
+collimating parabola which Zemax traced right, with a flat fold mirror put 25 mm in front of it,
+as the scan engine has its scanner: does one reflection before the parabola make Zemax take the
+crossing behind?
+
 Delete this module once the export is settled.
 """
 
 from __future__ import annotations
 
 import re
+import warnings
+
+from raycrafter import Bench
 
 from evaluation_tools.designs import DESIGNS_FOLDER, FROM_RAYCRAFTER, REPO_ROOT
 
 DESIGN = REPO_ROOT / DESIGNS_FOLDER / FROM_RAYCRAFTER / "parabolic_scan_engine"
 EXPORT = DESIGN / "parabolic_scan_engine.zmx"
+LONE_OAP = REPO_ROOT / DESIGNS_FOLDER / FROM_RAYCRAFTER / "oap_stop_filled_collimating"
+FOLD_Z_MM = 125.0  # between the source (99.2: the focus) and the parabola (150.0)
 
 
 def surface_blocks(text: str) -> list[str]:
@@ -67,8 +77,19 @@ def face_other_side(blocks: list[str]) -> list[str]:
     return blocks
 
 
+def write_oap_after_a_fold() -> None:
+    """Write ``oap_stop_filled_collimating/probes/oap_after_a_fold.zmx``."""
+    bench = Bench.from_project(LONE_OAP / "oap_stop_filled_collimating.raycrafter")
+    bench.insert_mirror(z_mm=FOLD_Z_MM, incidence_deg=45.0)
+    (LONE_OAP / "probes").mkdir(exist_ok=True)
+    with warnings.catch_warnings():  # what a ZMX file cannot hold: known
+        warnings.simplefilter("ignore")
+        bench.save_zmx(LONE_OAP / "probes" / "oap_after_a_fold.zmx")
+
+
 def main() -> None:
-    """Write ``probes/pse_<name>.zmx`` for each probe, removing the older probes."""
+    """Write ``probes/pse_<name>.zmx`` for each probe, removing the older probes, and
+    ``oap_after_a_fold``."""
     probes = DESIGN / "probes"
     probes.mkdir(exist_ok=True)
     for old in probes.glob("*.zmx"):
@@ -76,6 +97,7 @@ def main() -> None:
     blocks = surface_blocks(EXPORT.read_text())
     for name, rewrite in (("from_the_face", from_the_face), ("face_other_side", face_other_side)):
         (probes / f"pse_{name}.zmx").write_text("".join(rewrite(blocks)))
+    write_oap_after_a_fold()
 
 
 if __name__ == "__main__":

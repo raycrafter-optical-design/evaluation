@@ -26,14 +26,17 @@
  },
  "probe": {
   "files": [
-   "parabolic_scan_engine.zmx",
-   "probes/pse_from_the_face.zmx",
-   "probes/pse_face_other_side.zmx"
+   "parabolic_scan_engine.zmx"
   ],
   "surfaces": [
    9,
    12
   ],
-  "reason": "raycrafter #367: which crossing of OAP 1 Zemax takes when the ray starts at the focus (the export, and the face's aperture put on the other side) and when it starts on the face (oap_probe_exports.py)"
+  "convert": {
+   "file": "parabolic_scan_engine.zmx",
+   "surface": 9,
+   "type": "OffAxis"
+  },
+  "reason": "raycrafter #367: OAP 1 as Zemax's own off-axis conic freeform surface; the run of 2026-12-21 showed Zemax takes the crossing behind the ray after a fold, wherever it starts"
  }
 }

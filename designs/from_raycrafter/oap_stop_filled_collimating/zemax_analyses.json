@@ -30,5 +30,14 @@
    "rms_wavefront_vs_field",
    "strehl_vs_field"
   ]
+ },
+ "probe": {
+  "files": [
+   "probes/oap_after_a_fold.zmx"
+  ],
+  "surfaces": [
+   6
+  ],
+  "reason": "raycrafter #367: the same collimating parabola with a flat fold mirror in front (oap_probe_exports.py): does one reflection before it make Zemax take the crossing behind the ray?"
  }
 }
