@@ -13,6 +13,6 @@
  "wavelengths_um": [
   0.55
  ],
- "lede": "Two close-coupled galvos, x and y; each pair of their angles is a Zemax configuration. Every row matches, the file at rest and each configuration, including the pincushion of the scan corners.",
+ "lede": "Two close-coupled galvos, x and y; each pair of their angles is a Zemax configuration. Exported again with the scanners' new names in the file (raycrafter #487), so not yet run again in Zemax; the earlier run (in superseded/) matched in every row, the file at rest and each configuration, including the pincushion of the scan corners.",
  "findings": []
 }
