@@ -2,7 +2,7 @@
 
 What Zemax is asked for and why. The settings are in `zemax_analyses.json`. A person runs
 `evaluation_tools/from_zemax/make_zemax_reference.py` (`RUN_ZEMAX.md` beside it), which writes
-`Zemax_reference_output/`. Not yet run.
+`Zemax_reference_output/`.
 
 ## The design
 
@@ -42,3 +42,19 @@ the patent file's (45.745 um at 23 degrees, `own_fields/field_+23_deg/spot.txt`)
 ray at 23 degrees near 21.00 mm (Zemax pivots the beams elsewhere), or an error tracing the negative
 thickness. RayCrafter's own rows are as for the patent file (every row Partial, at the level of
 rounding).
+
+## Result (Zemax run of 2026-12-21)
+
+A pass for #433: Zemax pivots the beams at the virtual stop. There is no warning, the entrance
+pupil is at 0 mm, and the chief rays at the image are 14.528999 and 21.271482 mm. These are
+RayCrafter's to 5e-8 mm and within 2.6e-5 mm of the patent file's own run (14.528980 and
+21.271456 mm). Every row matches RayCrafter but the RMS spot and RMS wavefront against field,
+which are partial as they are for the patent file.
+
+The RMS spots are within 0.04 % of the patent file's at 16 and 23 degrees (45.735 against 45.745 um
+at 23 degrees). On the axis they differ by 0.19 % (5.646 against 5.636 um), more than the 0.1 %
+asked for. That difference, and the chief rays', come from the import, not the stop. The patent
+file's last gap holds a marginal-ray-height solve (`MAZH 0 0.7`): Zemax solves it to 37.184420 mm,
+and the import keeps the stored 37.184511 mm (raycrafter #491). Given the solved gap, RayCrafter
+gives the patent file's chief rays, 14.528980 and 21.271456 mm, and its on-axis spot at the main
+wavelength, 5.0612 um against Zemax's 5.0613 um.

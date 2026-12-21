@@ -16,6 +16,6 @@
  "wavelengths_um": [
   0.587562
  ],
- "lede": "The patent lens US08964096-2 imported and exported again with a virtual stop at its beams' pivot, inside the lens: Zemax must give the patent file's own chief rays and spots (zemax_analyses.md). Not yet run in Zemax.",
+ "lede": "The patent lens US08964096-2 imported and exported again with a virtual stop at its beams' pivot, inside the lens. Zemax pivots the beams there: its chief rays are RayCrafter's to 5e-8 mm. They differ slightly from the patent file's, because the import keeps a different image distance (raycrafter #491). Partial: the RMS spot and wavefront against field, as for the patent file itself.",
  "findings": []
 }

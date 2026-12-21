@@ -13,6 +13,6 @@
  "wavelengths_um": [
   0.55
  ],
- "lede": "One galvo behind a relay that images the beam onto it; each scan position is a Zemax configuration. Exported again with the scanner's new name in the file (raycrafter #487), so not yet run again in Zemax; the earlier run (in superseded/) matched in every row, the file at rest and each of its configurations: chief rays, spots and rays one by one.",
+ "lede": "One galvo behind a relay that images the beam onto it; each scan position is a Zemax configuration. Every row matches, the file at rest and each of its configurations: chief rays, spots and rays one by one.",
  "findings": []
 }

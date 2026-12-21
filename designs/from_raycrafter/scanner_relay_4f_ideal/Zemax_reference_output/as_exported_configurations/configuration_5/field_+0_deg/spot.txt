@@ -1,0 +1,22 @@
+Listing of Spot Diagram Data
+
+File : scanner_relay_4f_ideal.zmx
+Title: 
+Date : 21/12/2026
+Configuration 5 of 25
+
+Angle in degrees
+Image units: Degrees
+Reference  : Centroid
+Reference  : Centroid
+Surface    : Image
+Wavelength : Monochromatic at 0.532 µm
+
+                              	X                	Y
+Field coordinate  :	  0.00000000E+00	  0.00000000E+00
+Image coordinate  :	 -1.77383905E-02	 -3.51207614E-02
+RMS Spot Radius   :	  8.61989137E-12 µr
+RMS Spot X Size   :	  4.29558360E-12 µr
+RMS Spot Y Size   :	  7.47331845E-12 µr
+Max Spot Radius   :	  4.19658349E-11 µr
+

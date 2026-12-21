@@ -1,0 +1,65 @@
+{
+ "design": "fold_twinkle_tube_lens",
+ "zmx": "fold_twinkle_tube_lens.zmx",
+ "zmx_sha256": "feaa791d1d9244f5499bc3504fa9f86fd324cc58e223705543b1685e1b417cb9",
+ "date": "2026-12-21",
+ "time": "14:56",
+ "versions": {
+  "zospy": "2.2.0",
+  "opticstudio": "24.1.3"
+ },
+ "settings": {
+  "zmx": "fold_twinkle_tube_lens.zmx",
+  "as_exported": {
+   "field_type": "Angle",
+   "fields_y": [
+    0.0,
+    0.5,
+    1.0
+   ],
+   "afocal_image_space": false,
+   "wavelengths_um": [
+    0.92
+   ],
+   "aperture_type": "EntrancePupilDiameter",
+   "aperture_value": 4.39
+  },
+  "sampling": {
+   "ray_rings": 96,
+   "fft_pupil": "S_256x256",
+   "wavefront_map": "S_64x64",
+   "huygens_pupil": "S_128x128",
+   "huygens_image": "S_128x128",
+   "huygens_image_delta_um": 4.0,
+   "mtf_max_per_mm": 13.0,
+   "focus_range_mm": 30.0
+  },
+  "footprint": [
+   {
+    "surface": 6,
+    "label": "first tube lens, front, where the beams pivot",
+    "raycrafter": {
+     "element": 1,
+     "surface": 0
+    }
+   }
+  ],
+  "image_simulation": {
+   "reason": "A chessboard's image beside RayCrafter's image simulation (evaluation #176): the design forms an image."
+  }
+ },
+ "failed_steps": [],
+ "warnings": [],
+ "duplicate_fields_skipped": [],
+ "zmx_export": {
+  "raycrafter": "fold_twinkle_tube_lens.raycrafter",
+  "raycrafter_sha256": "165c68aae0d912438b22eefd4ce52de5c9b9fdb4deed2eeeba078b9476a09bf8",
+  "zmx": "fold_twinkle_tube_lens.zmx",
+  "zmx_sha256": "feaa791d1d9244f5499bc3504fa9f86fd324cc58e223705543b1685e1b417cb9",
+  "versions": {
+   "optiland": "0.6.3",
+   "raycrafter": "0.0.16.dev509+g5cc88a17c",
+   "raycrafter_commit": "5cc88a17cfd1c81740f66c2451de289b172c3831"
+  }
+ }
+}

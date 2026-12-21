@@ -56,7 +56,9 @@ def surface_z_mm(project: dict, zmx_text: str) -> list[float]:
 
     The thicknesses are the file's own. Surface 1 is the project's first element, unless the
     design has no stop and the export starts with one at the source plane (``folds.
-    is_source_stop``): that sits at ``source_z_mm``.
+    is_source_stop``): that sits at ``source_z_mm``. A virtual stop (``folds.
+    virtual_stop_pivot_z``) sits where the beams pivot, and its thickness leads back to the
+    source plane.
 
     Raises
     ------
@@ -72,7 +74,18 @@ def surface_z_mm(project: dict, zmx_text: str) -> list[float]:
     first = folds.first_element(project)
     start = float(first["front_z_mm"])
     one = surfaces[1]
-    if (
+    pivot_z = folds.virtual_stop_pivot_z(
+        {
+            "is_stop": one["is_stop"],
+            "radius_mm": None,
+            "material": "glass" if one["in_glass"] else "",
+            "thickness_mm": one["thickness_mm"],
+        },
+        project,
+    )
+    if pivot_z is not None:
+        start = float(pivot_z)
+    elif (
         "source_z_mm" in project
         and one["is_stop"]
         and folds.in_source_medium(one["in_glass"], project)
