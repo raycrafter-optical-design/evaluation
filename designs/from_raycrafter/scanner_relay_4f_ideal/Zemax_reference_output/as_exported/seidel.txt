@@ -1,0 +1,118 @@
+Listing of Aberration Coefficient Data
+
+File : scanner_relay_4f_ideal.zmx
+Title: 
+Date : 21/12/2026
+Configuration 13 of 25
+
+Wavelength                      :	        0.5320 µm
+Chief Ray Slope, Object Space   :	        0.0000
+Chief Ray Slope, Image Space    :	        0.0000
+Marginal Ray Slope, Object Space:	        0.0000
+Marginal Ray Slope, Image Space :	        0.0000
+Petzval radius                  : 	        Infinity 
+Optical Invariant               :	        0.0000
+Surface 2 is an unsupported type and may invalidate the results.
+Surface 3 is an unsupported type and may invalidate the results.
+Surface 5 is an unsupported type and may invalidate the results.
+Surface 6 is an unsupported type and may invalidate the results.
+Surface 7 is an unsupported type and may invalidate the results.
+Surface 8 is an unsupported type and may invalidate the results.
+Surface 9 is an unsupported type and may invalidate the results.
+Surface 10 is an unsupported type and may invalidate the results.
+Surface 12 is an unsupported type and may invalidate the results.
+Surface 13 is an unsupported type and may invalidate the results.
+Surface 14 is an unsupported type and may invalidate the results.
+Surface 15 is an unsupported type and may invalidate the results.
+
+Seidel Aberration Coefficients:
+
+Surf	 SPHA  S1	    COMA  S2	    ASTI  S3	    FCUR  S4	    DIST  S5	    CLA (CL)	    CTR (CT)
+STO	   -0.000000	   -0.000000	   -0.000000	   -0.000000	    0.000000	   -0.000000	   -0.000000	
+  2	   -0.000000	   -0.000000	   -0.000000	   -0.000000	    0.000000	   -0.000000	   -0.000000	
+  3	   -0.000000	   -0.000000	   -0.000000	   -0.000000	    0.000000	   -0.000000	   -0.000000	 RayCrafter scanner Scanning mirror (fast axis)
+  4	   -0.000000	   -0.000000	   -0.000000	    0.000000	    0.000000	    0.000000	    0.000000	
+  5	   -0.000000	   -0.000000	   -0.000000	   -0.000000	   -0.000000	    0.000000	    0.000000	
+  6	   -0.000000	   -0.000000	   -0.000000	   -0.000000	   -0.000000	    0.000000	    0.000000	
+  7	    0.000000	    0.000000	    0.000000	    0.000000	    0.000000	    0.000000	    0.000000	
+  8	    0.000000	    0.000000	    0.000000	    0.000000	    0.000000	    0.000000	    0.000000	
+  9	    0.000000	   -0.000000	    0.000000	   -0.000000	   -0.000000	    0.000000	   -0.000000	
+ 10	    0.000000	   -0.000000	    0.000000	   -0.000000	   -0.000000	    0.000000	   -0.000000	 RayCrafter scanner Scanning mirror
+ 11	    0.000000	   -0.000000	    0.000000	   -0.000000	   -0.000000	    0.000000	   -0.000000	
+ 12	    0.000000	    0.000000	    0.000000	   -0.000000	    0.000000	    0.000000	    0.000000	
+ 13	    0.000000	    0.000000	    0.000000	   -0.000000	    0.000000	    0.000000	    0.000000	
+ 14	    0.000000	    0.000000	    0.000000	    0.000000	    0.000000	    0.000000	    0.000000	
+ 15	    0.000000	    0.000000	    0.000000	    0.000000	    0.000000	    0.000000	    0.000000	
+IMA	    0.000000	    0.000000	    0.000000	    0.000000	    0.000000	    0.000000	    0.000000	
+TOT	    0.000000	    0.000000	    0.000000	    0.000000	    0.000000	    0.000000	    0.000000	
+
+Seidel Aberration Coefficients in Waves:
+
+Surf	    W040	        W131	        W222	       W220P	        W311	        W020	        W111
+STO	   -0.000000	   -0.000000	   -0.000000	   -0.000000	    0.000000	   -0.000000	   -0.000000	
+  2	   -0.000000	   -0.000000	   -0.000000	   -0.000000	    0.000000	   -0.000000	   -0.000000	
+  3	   -0.000000	   -0.000000	   -0.000000	   -0.000000	    0.000000	   -0.000000	   -0.000000	 RayCrafter scanner Scanning mirror (fast axis)
+  4	   -0.000000	   -0.000000	   -0.000000	    0.000000	    0.000000	    0.000000	    0.000000	
+  5	   -0.000000	   -0.000000	   -0.000000	   -0.000000	   -0.000000	    0.000000	    0.000000	
+  6	   -0.000000	   -0.000000	   -0.000000	   -0.000000	   -0.000000	    0.000000	    0.000000	
+  7	    0.000000	    0.000000	    0.000000	    0.000000	    0.000000	    0.000000	    0.000000	
+  8	    0.000000	    0.000000	    0.000000	    0.000000	    0.000000	    0.000000	    0.000000	
+  9	    0.000000	   -0.000000	    0.000000	   -0.000000	   -0.000000	    0.000000	   -0.000000	
+ 10	    0.000000	   -0.000000	    0.000000	   -0.000000	   -0.000000	    0.000000	   -0.000000	 RayCrafter scanner Scanning mirror
+ 11	    0.000000	   -0.000000	    0.000000	   -0.000000	   -0.000000	    0.000000	   -0.000000	
+ 12	    0.000000	    0.000000	    0.000000	   -0.000000	    0.000000	    0.000000	    0.000000	
+ 13	    0.000000	    0.000000	    0.000000	   -0.000000	    0.000000	    0.000000	    0.000000	
+ 14	    0.000000	    0.000000	    0.000000	    0.000000	    0.000000	    0.000000	    0.000000	
+ 15	    0.000000	    0.000000	    0.000000	    0.000000	    0.000000	    0.000000	    0.000000	
+IMA	    0.000000	    0.000000	    0.000000	    0.000000	    0.000000	    0.000000	    0.000000	
+TOT	    0.000000	    0.000000	    0.000000	    0.000000	    0.000000	    0.000000	    0.000000	
+
+Transverse Aberration Coefficients:
+
+Surf	    TSPH	        TSCO	        TTCO	        TAST	        TPFC	        TSFC	        TTFC	        TDIS	        TAXC	        TLAC
+STO	    Infinity	    Infinity	    Infinity	    Infinity	    Infinity	    Infinity	    Infinity	    Infinity	    Infinity	    Infinity	
+  2	    Infinity	    Infinity	    Infinity	    Infinity	    Infinity	    Infinity	    Infinity	    Infinity	    Infinity	    Infinity	
+  3	    Infinity	    Infinity	    Infinity	    Infinity	    Infinity	    Infinity	    Infinity	    Infinity	    Infinity	    Infinity	 RayCrafter scanner Scanning mirror (fast axis)
+  4	    Infinity	    Infinity	    Infinity	    Infinity	    Infinity	    Infinity	    Infinity	    Infinity	    Infinity	    Infinity	
+  5	    Infinity	    Infinity	    Infinity	    Infinity	    Infinity	    Infinity	    Infinity	    Infinity	    Infinity	    Infinity	
+  6	    Infinity	    Infinity	    Infinity	    Infinity	    Infinity	    Infinity	    Infinity	    Infinity	    Infinity	    Infinity	
+  7	    Infinity	    Infinity	    Infinity	    Infinity	    Infinity	    Infinity	    Infinity	    Infinity	    Infinity	    Infinity	
+  8	    Infinity	    Infinity	    Infinity	    Infinity	    Infinity	    Infinity	    Infinity	    Infinity	    Infinity	    Infinity	
+  9	    Infinity	    Infinity	    Infinity	    Infinity	    Infinity	    Infinity	    Infinity	    Infinity	    Infinity	    Infinity	
+ 10	    Infinity	    Infinity	    Infinity	    Infinity	    Infinity	    Infinity	    Infinity	    Infinity	    Infinity	    Infinity	 RayCrafter scanner Scanning mirror
+ 11	    Infinity	    Infinity	    Infinity	    Infinity	    Infinity	    Infinity	    Infinity	    Infinity	    Infinity	    Infinity	
+ 12	    Infinity	    Infinity	    Infinity	    Infinity	    Infinity	    Infinity	    Infinity	    Infinity	    Infinity	    Infinity	
+ 13	    Infinity	    Infinity	    Infinity	    Infinity	    Infinity	    Infinity	    Infinity	    Infinity	    Infinity	    Infinity	
+ 14	    Infinity	    Infinity	    Infinity	    Infinity	    Infinity	    Infinity	    Infinity	    Infinity	    Infinity	    Infinity	
+ 15	    Infinity	    Infinity	    Infinity	    Infinity	    Infinity	    Infinity	    Infinity	    Infinity	    Infinity	    Infinity	
+IMA	    Infinity	    Infinity	    Infinity	    Infinity	    Infinity	    Infinity	    Infinity	    Infinity	    Infinity	    Infinity	
+TOT	    Infinity	    Infinity	    Infinity	    Infinity	    Infinity	    Infinity	    Infinity	    Infinity	    Infinity	    Infinity	
+
+Longitudinal Aberration Coefficients:
+
+Surf	    LSPH	        LSCO	        LTCO	        LAST	        LPFC	        LSFC	        LTFC	        LDIS	        LAXC	        LLAC
+STO	    Infinity	    Infinity	    Infinity	    Infinity	    Infinity	    Infinity	    Infinity	    Infinity	    Infinity	    Infinity	
+  2	    Infinity	    Infinity	    Infinity	    Infinity	    Infinity	    Infinity	    Infinity	    Infinity	    Infinity	    Infinity	
+  3	    Infinity	    Infinity	    Infinity	    Infinity	    Infinity	    Infinity	    Infinity	    Infinity	    Infinity	    Infinity	 RayCrafter scanner Scanning mirror (fast axis)
+  4	    Infinity	    Infinity	    Infinity	    Infinity	    Infinity	    Infinity	    Infinity	    Infinity	    Infinity	    Infinity	
+  5	    Infinity	    Infinity	    Infinity	    Infinity	    Infinity	    Infinity	    Infinity	    Infinity	    Infinity	    Infinity	
+  6	    Infinity	    Infinity	    Infinity	    Infinity	    Infinity	    Infinity	    Infinity	    Infinity	    Infinity	    Infinity	
+  7	    Infinity	    Infinity	    Infinity	    Infinity	    Infinity	    Infinity	    Infinity	    Infinity	    Infinity	    Infinity	
+  8	    Infinity	    Infinity	    Infinity	    Infinity	    Infinity	    Infinity	    Infinity	    Infinity	    Infinity	    Infinity	
+  9	    Infinity	    Infinity	    Infinity	    Infinity	    Infinity	    Infinity	    Infinity	    Infinity	    Infinity	    Infinity	
+ 10	    Infinity	    Infinity	    Infinity	    Infinity	    Infinity	    Infinity	    Infinity	    Infinity	    Infinity	    Infinity	 RayCrafter scanner Scanning mirror
+ 11	    Infinity	    Infinity	    Infinity	    Infinity	    Infinity	    Infinity	    Infinity	    Infinity	    Infinity	    Infinity	
+ 12	    Infinity	    Infinity	    Infinity	    Infinity	    Infinity	    Infinity	    Infinity	    Infinity	    Infinity	    Infinity	
+ 13	    Infinity	    Infinity	    Infinity	    Infinity	    Infinity	    Infinity	    Infinity	    Infinity	    Infinity	    Infinity	
+ 14	    Infinity	    Infinity	    Infinity	    Infinity	    Infinity	    Infinity	    Infinity	    Infinity	    Infinity	    Infinity	
+ 15	    Infinity	    Infinity	    Infinity	    Infinity	    Infinity	    Infinity	    Infinity	    Infinity	    Infinity	    Infinity	
+IMA	    Infinity	    Infinity	    Infinity	    Infinity	    Infinity	    Infinity	    Infinity	    Infinity	    Infinity	    Infinity	
+TOT	    Infinity	    Infinity	    Infinity	    Infinity	    Infinity	    Infinity	    Infinity	    Infinity	    Infinity	    Infinity	
+
+Wavefront Aberration Coefficient Summary:
+
+	        W040	        W131	        W222	       W220P	        W311	        W020	        W111
+TOT	      0.0000	      0.0000	      0.0000	      0.0000	      0.0000	      0.0000	      0.0000
+
+	       W220S	       W220M	       W220T
+TOT	      0.0000	      0.0000	      0.0000

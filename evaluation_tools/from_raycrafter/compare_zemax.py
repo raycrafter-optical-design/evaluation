@@ -928,7 +928,9 @@ class Comparison:
                     result["ray_fan_worst_difference_mm"] = worst
                 if blocked:  # fans along a vane: every ray stopped in both programs
                     result["ray_fans_stopped_in_both"] = blocked
-                result["through_focus"] = self.through_focus(index)
+                # A design may skip Zemax's spot through focus (``zemax_analyses.json``).
+                if (self.folder / "rms_spot_vs_focus_curves.csv").exists():
+                    result["through_focus"] = self.through_focus(index)
         if not self.swept and np.isfinite(psf.rms_wavefront_waves):
             result["rms_wavefront_waves"] = {
                 "zemax": number["rms_wavefront_centroid_waves"],

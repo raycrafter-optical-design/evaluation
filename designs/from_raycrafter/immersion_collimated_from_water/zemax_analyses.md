@@ -2,7 +2,7 @@
 
 What Zemax is asked for and why. The settings are in `zemax_analyses.json`. A person runs
 `evaluation_tools/from_zemax/make_zemax_reference.py` (`RUN_ZEMAX.md` beside it), which writes
-`Zemax_reference_output/`. Not yet run.
+`Zemax_reference_output/`.
 
 ## The design
 
@@ -33,3 +33,9 @@ refracted into the water (1.498 and 2.996 degrees there), and RayCrafter's expor
 need changing. (The same angles with the whole gap in air, the bench RayCrafter's import made of this
 file before #489, give 16.073931 and 32.130272 mm; Zemax cannot give those, since the file puts the
 water on surface 1 as well.)
+
+## Result (Zemax run of 2026-12-21)
+
+A pass for #489: no warning, and the chief rays at the image are 24.5549218 and 49.1963847 mm,
+RayCrafter's to 2e-7 mm. Every row matches but the Strehl ratio, which is unsure: Zemax's Huygens
+PSF and its wavefront map disagree by more than RayCrafter's value differs from either.

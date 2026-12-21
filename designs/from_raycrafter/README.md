@@ -123,13 +123,16 @@ flat stop at P, 14.8167 mm in radius, holding the rim seen from the focus, which
 `immersion_collimated_from_water` (added 2026-12-21, raycrafter #489, group "Immersion") has collimated beams that
 start in water, 40 mm in front of an ACT508-200-A, at 0, 2 and 4 degrees in the water. It tests whether Zemax's field
 angles, for an object at infinity in a medium, are angles in that medium, as RayCrafter's are: Zemax must give
-RayCrafter's chief rays (24.554922 mm at 2 degrees), not those of the angles taken in air (18.391190 mm).
+RayCrafter's chief rays (24.554922 mm at 2 degrees), not those of the angles taken in air (18.391190 mm). The run of
+2026-12-21 does.
 `python -m evaluation_tools.from_raycrafter.source_medium_designs` rebuilds its project.
 
 `virtual_stop_US08964096-2` (added 2026-12-21, raycrafter #433, group "Stops and clipping") is the patent
 lens of `designs/from_zemax/US08964096-2` imported, its beams pivoting in its paraxial entrance pupil, 29.59 mm
 inside the lens, and written with a virtual stop there: a flat surface 1 at the pivot, then -29.59 mm back to the
-first lens. Zemax must give the patent file's own chief rays (21.271456 mm at 23 degrees) and spots.
+first lens. Zemax must give the patent file's own chief rays (21.271456 mm at 23 degrees) and spots. In the run of
+2026-12-21 it pivots the beams at the stop; what is left against the patent file comes from the image distance the
+import keeps (raycrafter #491).
 `python -m evaluation_tools.from_raycrafter.virtual_stop_designs` rebuilds its project.
 
 Added 2026-12-16 (pin be073ab): `curved_mirror_sphere_f5_stop_at_centre` (raycrafter #381, group "Curved
@@ -176,8 +179,8 @@ with the Diffraction Encircled Energy, and no `chromatic` or `optimise` steps. N
 name: the parabolic scan engine of Holdsworth et al., Proc. SPIE 8011, 80112D (2011), the OAP scanner relay with
 the scanners at the OAPs' parent foci, in a U (two 90 degree OAPs of RFL 100 mm, a 5 mm beam at 790 nm, 25 scan
 positions of +/-10 degrees optical). Every chief ray must meet scanner 2's pivot, and the beam leave every
-configuration with 0.0074 waves RMS. It was exported with RayCrafter's branch `pse-367` (commit 7f7b2d3; 646a4f9 after a rebase writes it the same), not
-yet the pinned commit: the pin moves to the `dev` commit it is merged into, and the export is checked again.
+configuration with 0.0074 waves RMS. Zemax stops every ray, in the runs of 2026-12-17 and 2026-12-21 and in the
+probe's tilted exports (raycrafter #367): not yet a pass.
 
 Added 2026-12-16 (raycrafter #416, #418; exported with the RayCrafter branch `zmx-gaps-416-418`,
 the pin is now the dev commit that merges them):

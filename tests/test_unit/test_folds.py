@@ -74,6 +74,26 @@ def test_the_stop_at_the_source_is_in_the_source_medium() -> None:
     assert not folds.is_source_stop(in_water, PROJECT)
 
 
+def test_a_virtual_stop_and_the_source_plane_behind_it_are_dropped() -> None:
+    # raycrafter #433: beams pivoting 30 mm behind the source get a stop there, whose thickness
+    # leads back to the source plane, 45 mm in front of the lens.
+    system = folded_system()
+    system["surfaces"][1:2] = [
+        surface(1, thickness=-30.0, stop=True),
+        surface(2, thickness=45.0),
+    ]
+    pivoting = {**PROJECT, "fields": [{"pivot_z_mm": 30.0}, {"pivot_z_mm": 30.0}]}
+
+    surfaces, mirrors, _ = folds.straight_path(system, pivoting)
+
+    assert folds.virtual_stop_pivot_z(system["surfaces"][1], pivoting) == 30.0
+    assert [each["surface"] for each in surfaces] == [2, 3, 7]
+    assert mirrors == [{"surface": 5, "z_mm": 70.0}]
+    # beams pivoting in two places get no virtual stop
+    apart = {**PROJECT, "fields": [{"pivot_z_mm": 30.0}, {"pivot_z_mm": 31.0}]}
+    assert folds.virtual_stop_pivot_z(system["surfaces"][1], apart) is None
+
+
 def test_half_widths_swap_where_the_light_turns_sideways() -> None:
     mirror = {"shape": "rectangle", "width_mm": 20.0, "length_mm": 30.0, "turn_deg": 90.0}
 

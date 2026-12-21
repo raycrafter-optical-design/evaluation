@@ -299,6 +299,15 @@ def test_a_stop_at_the_source_is_in_the_source_medium():
     assert placement.surface_z_mm(project(40.0, 50.0), in_water) == [50.0, 60.0, 64.0]
 
 
+def test_a_virtual_stop_sits_where_the_beams_pivot():
+    # raycrafter #433: the stop is at the pivot, 5 mm behind the source plane, and its
+    # thickness leads back to that plane, 10 mm in front of the lens.
+    virtual = ZMX.replace("  DISZ 10.0\n", "  DISZ -5.0\nSURF 9\n  TYPE STANDARD\n  DISZ 10.0\n")
+    pivoting = {**project(40.0, 50.0), "fields": [{"pivot_z_mm": 45.0}]}
+
+    assert placement.surface_z_mm(pivoting, virtual) == [45.0, 40.0, 50.0, 54.0]
+
+
 def test_the_plane_is_behind_the_surface_whose_gap_it_is_in():
     found = placement.placement(project(), ZMX, 100.0)
     assert found == {"z_mm": 100.0, "after_surface": 3, "distance_mm": 46.0}

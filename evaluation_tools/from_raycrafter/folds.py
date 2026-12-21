@@ -186,6 +186,29 @@ def is_source_stop(surface: dict, project: dict) -> bool:
     )
 
 
+def virtual_stop_pivot_z(surface: dict, project: dict) -> float | None:
+    """Where (the project's z, mm) Zemax's first surface puts a virtual stop, or None.
+
+    The export writes one where every beam pivots, when that is not the source plane
+    (raycrafter #433): a flat stop in the source medium whose thickness leads back to the
+    source plane. The surface behind it is the source plane, a flat surface with no glass.
+    """
+    pivots = {field.get("pivot_z_mm") for field in project.get("fields", [])}
+    if "source_z_mm" not in project or len(pivots) != 1 or None in pivots:
+        return None
+    pivot_z = pivots.pop()
+    if abs(pivot_z - project["source_z_mm"]) < 1e-6:
+        return None  # beams pivoting at the source plane need no virtual stop
+    if (
+        surface["is_stop"]
+        and surface["radius_mm"] is None
+        and in_source_medium(bool(surface["material"]), project)
+        and abs(surface["thickness_mm"] - (project["source_z_mm"] - pivot_z)) < 1e-6
+    ):
+        return pivot_z
+    return None
+
+
 def straight_path(system: dict, project: dict) -> tuple[list[dict], list[dict], float | None]:
     """Zemax's surfaces along a straight path.
 
@@ -195,8 +218,8 @@ def straight_path(system: dict, project: dict) -> tuple[list[dict], list[dict], 
         A ``system.json``.
     project : dict
         The ``.raycrafter`` project. If its first element is a flat mirror, the file has a flat
-        dummy surface in front of it; a stop at the source is a surface of its own too. Neither
-        is an element of the design.
+        dummy surface in front of it; a stop at the source is a surface of its own too, and so
+        are a virtual stop and the source plane behind it. None is an element of the design.
 
     Returns
     -------
@@ -215,7 +238,13 @@ def straight_path(system: dict, project: dict) -> tuple[list[dict], list[dict], 
     sign, z = 1, 0.0
     dummy = bool(project["elements"]) and is_flat_mirror(project["elements"][0])
     between = system["surfaces"][1:-1]
-    if is_source_stop(between[0], project):
+    if virtual_stop_pivot_z(between[0], project) is not None:
+        # The stop's path back to the source plane is not a gap of the design. Behind a flat
+        # mirror the source plane is the dummy in front of it; else the plane is the source's.
+        between = between[1:]
+        if not dummy:
+            z, between = between[0]["thickness_mm"], between[1:]
+    elif is_source_stop(between[0], project):
         z, between = between[0]["thickness_mm"], between[1:]
     for number, surface in enumerate(between):
         # Zemax does not give a black box's own thickness (None); the plane in front of a box
