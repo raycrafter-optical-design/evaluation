@@ -1,6 +1,6 @@
 {
 "optiland_version": "0.6.3",
-"raycrafter_pin": "5cc88a17cfd1c81740f66c2451de289b172c3831",
+"raycrafter_pin": "dfccea4ad2cef8fdc4f022a0128e158a2ee7b7d5",
 "rows": {
 "optiland|from_zemax/SMOD4.5|Field curvature, FieldCurvature as it comes": {
 "delta": 0.0018737419502721747,
@@ -1638,7 +1638,7 @@
 "route_b": 0.5
 },
 "raycrafter|from_raycrafter/100mm_TL_asphere_obj_at_infinity|Strehl ratio, every field": {
-"delta": 0.0007755069723997896,
+"delta": 0.0007755069723996873,
 "result": "match",
 "route_b": 0.005
 },
@@ -2538,7 +2538,7 @@
 "route_b": 0.005
 },
 "raycrafter|from_raycrafter/apodization_uniform|RMS spot against focus, every field": {
-"delta": 9.62299823106061e-12,
+"delta": 9.636944605308524e-12,
 "result": "match",
 "route_b": 0.1
 },
@@ -3438,7 +3438,7 @@
 "route_b": 0.5
 },
 "raycrafter|from_raycrafter/asphere_Edmund67248|Strehl ratio, every field": {
-"delta": 0.0013772512588780747,
+"delta": 0.001377251258878713,
 "result": "match",
 "route_b": 0.005
 },
@@ -3533,7 +3533,7 @@
 "route_b": 0.01
 },
 "raycrafter|from_raycrafter/cousa_with_achromat_scan_engine|Focal length and f-number": {
-"delta": 8.286498376364193e-07,
+"delta": 8.286499042498008e-07,
 "result": "match",
 "route_b": 0.0001
 },
@@ -3543,12 +3543,12 @@
 "route_b": 0.005
 },
 "raycrafter|from_raycrafter/cousa_with_achromat_scan_engine|MTF (all wavelengths), every field": {
-"delta": 0.003489265827302135,
+"delta": 0.003489265827566701,
 "result": "match",
 "route_b": 0.005
 },
 "raycrafter|from_raycrafter/cousa_with_achromat_scan_engine|MTF (one wavelength), every field": {
-"delta": 0.003489265827302135,
+"delta": 0.003489265827566701,
 "result": "match",
 "route_b": 0.005
 },
@@ -3568,7 +3568,7 @@
 "route_b": 1.0
 },
 "raycrafter|from_raycrafter/cousa_with_achromat_scan_engine|RMS wavefront, fields with rays stopped, against Zemax's Wavefront Map": {
-"delta": 0.0031866352383560503,
+"delta": 0.0031866352371231477,
 "result": "partial",
 "route_b": 0.001
 },
@@ -3603,7 +3603,7 @@
 "route_b": 0.5
 },
 "raycrafter|from_raycrafter/cousa_with_achromat_scan_engine|Strehl ratio, every field": {
-"delta": 0.0036876634926075458,
+"delta": 0.0036876634792414043,
 "result": "match",
 "route_b": 0.005
 },
@@ -3648,7 +3648,7 @@
 "route_b": 0.01
 },
 "raycrafter|from_raycrafter/cousa_with_paraxial_scan_engine|Focal length and f-number": {
-"delta": 8.28655233320319e-07,
+"delta": 8.286552999337005e-07,
 "result": "match",
 "route_b": 0.0001
 },
@@ -3683,7 +3683,7 @@
 "route_b": 0.1
 },
 "raycrafter|from_raycrafter/cousa_with_paraxial_scan_engine|RMS spot against focus, every field": {
-"delta": 4.979377517600023e-06,
+"delta": 4.979377517420268e-06,
 "result": "match",
 "route_b": 0.1
 },
@@ -3928,7 +3928,7 @@
 "route_b": 0.1
 },
 "raycrafter|from_raycrafter/curved_mirror_sphere_f5_stop_at_centre|RMS spot against focus, every field": {
-"delta": 2.350323617548797e-05,
+"delta": 2.3503236160550535e-05,
 "result": "match",
 "route_b": 0.1
 },
@@ -3973,7 +3973,7 @@
 "route_b": 0.5
 },
 "raycrafter|from_raycrafter/curved_mirror_sphere_f5_stop_at_centre|Strehl ratio, every field": {
-"delta": 0.005262346244675722,
+"delta": 0.005262346244675441,
 "result": "partial",
 "route_b": 0.005
 },
@@ -4033,12 +4033,12 @@
 "route_b": 0.005
 },
 "raycrafter|from_raycrafter/curved_mirror_sphere_f5|MTF (all wavelengths), every field": {
-"delta": 0.006057818750599853,
+"delta": 0.006057818750599742,
 "result": "partial",
 "route_b": 0.005
 },
 "raycrafter|from_raycrafter/curved_mirror_sphere_f5|MTF (one wavelength), every field": {
-"delta": 0.006057818750599853,
+"delta": 0.006057818750599742,
 "result": "partial",
 "route_b": 0.005
 },
@@ -4098,7 +4098,7 @@
 "route_b": 0.5
 },
 "raycrafter|from_raycrafter/curved_mirror_sphere_f5|Strehl ratio, every field": {
-"delta": 0.0045582938111093235,
+"delta": 0.004558293811109126,
 "result": "match",
 "route_b": 0.005
 },
@@ -4158,7 +4158,7 @@
 "route_b": 0.005
 },
 "raycrafter|from_raycrafter/cut_cone_object_point|RMS spot radius, fields with rays stopped, against Zemax's own rays": {
-"delta": 1.3566925360919413e-11,
+"delta": 1.3589129821411916e-11,
 "result": "match",
 "route_b": 1.0
 },
@@ -4248,7 +4248,7 @@
 "route_b": 2.0
 },
 "raycrafter|from_raycrafter/cylinder_anamorphic_focus|MTF (all wavelengths), every field": {
-"delta": 0.0019069810509591278,
+"delta": 0.0019069810509591,
 "result": "match",
 "route_b": 0.005
 },
@@ -4258,7 +4258,7 @@
 "route_b": 2.0
 },
 "raycrafter|from_raycrafter/cylinder_anamorphic_focus|MTF (one wavelength), every field": {
-"delta": 0.0019069810509591278,
+"delta": 0.0019069810509591,
 "result": "match",
 "route_b": 0.005
 },
@@ -4368,7 +4368,7 @@
 "route_b": 2.0
 },
 "raycrafter|from_raycrafter/cylinder_catalogue_expander_x|MTF (all wavelengths), every field": {
-"delta": 0.013753283627007673,
+"delta": 0.013753283627007562,
 "result": "unsure",
 "route_b": 0.005
 },
@@ -4378,7 +4378,7 @@
 "route_b": 2.0
 },
 "raycrafter|from_raycrafter/cylinder_catalogue_expander_x|MTF (one wavelength), every field": {
-"delta": 0.013753283627007673,
+"delta": 0.013753283627007562,
 "result": "unsure",
 "route_b": 0.005
 },
@@ -4428,7 +4428,7 @@
 "route_b": 0.5
 },
 "raycrafter|from_raycrafter/cylinder_catalogue_expander_x|Strehl ratio, every field": {
-"delta": 0.00018572275798893478,
+"delta": 0.0001857227579889001,
 "result": "match",
 "route_b": 0.005
 },
@@ -4778,7 +4778,7 @@
 "route_b": 0.1
 },
 "raycrafter|from_raycrafter/cylinder_pcx|RMS spot against focus, every field": {
-"delta": 2.656329457937002e-09,
+"delta": 2.656311696856372e-09,
 "result": "match",
 "route_b": 0.1
 },
@@ -5088,7 +5088,7 @@
 "route_b": 0.005
 },
 "raycrafter|from_raycrafter/finite_object_distortion|RMS spot against focus, every field": {
-"delta": 9.572254859685757e-12,
+"delta": 9.581494487928696e-12,
 "result": "match",
 "route_b": 0.1
 },
@@ -5348,7 +5348,7 @@
 "route_b": 0.005
 },
 "raycrafter|from_raycrafter/fold_clipping_mirror|RMS spot against focus, fields with no ray stopped": {
-"delta": 8.526964649873315e-12,
+"delta": 8.525230822168988e-12,
 "result": "match",
 "route_b": 0.1
 },
@@ -5483,7 +5483,7 @@
 "route_b": 0.005
 },
 "raycrafter|from_raycrafter/fold_one_away|RMS spot against focus, fields with no ray stopped": {
-"delta": 6.686506541731249e-12,
+"delta": 6.685639627879087e-12,
 "result": "match",
 "route_b": 0.1
 },
@@ -5493,7 +5493,7 @@
 "route_b": 0.1
 },
 "raycrafter|from_raycrafter/fold_one_away|RMS spot radius, fields with rays stopped, against Zemax's own rays": {
-"delta": 1.4432899320127035e-13,
+"delta": 1.3322676295501878e-13,
 "result": "match",
 "route_b": 1.0
 },
@@ -5618,7 +5618,7 @@
 "route_b": 0.005
 },
 "raycrafter|from_raycrafter/fold_one_up|RMS spot against focus, fields with no ray stopped": {
-"delta": 3.5786203817280825e-12,
+"delta": 3.5794872955802453e-12,
 "result": "match",
 "route_b": 0.1
 },
@@ -6098,13 +6098,13 @@
 "route_b": 1e-06
 },
 "raycrafter|from_raycrafter/fold_twinkle_tube_lens|Distortion, f-tan": {
-"delta": 0.027500576042462338,
-"result": "partial",
+"delta": 1.110083728064759e-09,
+"result": "match",
 "route_b": 0.005
 },
 "raycrafter|from_raycrafter/fold_twinkle_tube_lens|Distortion, f-theta": {
-"delta": 0.02750336866605286,
-"result": "partial",
+"delta": 1.00858311806451e-09,
+"result": "match",
 "route_b": 0.005
 },
 "raycrafter|from_raycrafter/fold_twinkle_tube_lens|Field curvature": {
@@ -6143,8 +6143,8 @@
 "route_b": 1e-06
 },
 "raycrafter|from_raycrafter/fold_twinkle_tube_lens|Grid distortion, largest": {
-"delta": 0.027529723611036623,
-"result": "partial",
+"delta": 2.9148677815213353e-05,
+"result": "match",
 "route_b": 0.005
 },
 "raycrafter|from_raycrafter/fold_twinkle_tube_lens|MTF (all wavelengths), cutoff frequency, every field": {
@@ -6613,12 +6613,12 @@
 "route_b": 0.005
 },
 "raycrafter|from_raycrafter/ideal_lens_behind_aberrated_singlet|Per-ray OPD against Zemax's mode 1 (as exported), all rays, every field": {
-"delta": 0.2425747154909865,
+"delta": 0.24257471549094609,
 "result": "partial",
 "route_b": 0.005
 },
 "raycrafter|from_raycrafter/ideal_lens_behind_aberrated_singlet|Per-ray OPD against Zemax's mode 1 (as exported), sagittal fan (py = 0), every field": {
-"delta": 0.17286277643820175,
+"delta": 0.17286277643820178,
 "result": "partial",
 "route_b": 0.005
 },
@@ -6633,7 +6633,7 @@
 "route_b": 0.1
 },
 "raycrafter|from_raycrafter/ideal_lens_behind_aberrated_singlet|RMS spot against focus, every field": {
-"delta": 2.4360409715052415e-08,
+"delta": 2.4360403363676614e-08,
 "result": "match",
 "route_b": 0.1
 },
@@ -6643,7 +6643,7 @@
 "route_b": 0.1
 },
 "raycrafter|from_raycrafter/ideal_lens_behind_aberrated_singlet|RMS wavefront against field": {
-"delta": 0.014506093421863042,
+"delta": 0.014506093422056665,
 "result": "partial",
 "route_b": 0.001
 },
@@ -6993,7 +6993,7 @@
 "route_b": 0.005
 },
 "raycrafter|from_raycrafter/immersion_ideal_lens_into_water|RMS spot against focus, every field": {
-"delta": 4.3714324243726746e-05,
+"delta": 4.371432427101288e-05,
 "result": "match",
 "route_b": 0.1
 },
@@ -8268,7 +8268,7 @@
 "route_b": 0.1
 },
 "raycrafter|from_raycrafter/objective_nikon_cfi75_lwd16xw|Divergence of the leaving light, fields with rays stopped, against Zemax's own rays": {
-"delta": 3.1155275592720244e-05,
+"delta": 3.1155275570515784e-05,
 "result": "match",
 "route_b": 1.0
 },
@@ -8373,7 +8373,7 @@
 "route_b": 0.1
 },
 "raycrafter|from_raycrafter/objective_olympus_lumplfln40xw|Divergence of the leaving light, fields with rays stopped, against Zemax's own rays": {
-"delta": 7.220560988008273e-05,
+"delta": 7.22056099022872e-05,
 "result": "match",
 "route_b": 1.0
 },
@@ -8593,7 +8593,7 @@
 "route_b": 0.1
 },
 "raycrafter|from_raycrafter/objective_olympus_xlumplfln20xw|Divergence of the leaving light, fields with rays stopped, against Zemax's own rays": {
-"delta": 4.89464427988473e-05,
+"delta": 4.894644282105176e-05,
 "result": "match",
 "route_b": 1.0
 },
@@ -8778,7 +8778,7 @@
 "route_b": 0.5
 },
 "raycrafter|from_raycrafter/obstruction_decentred_after_fold|Strehl ratio, every field": {
-"delta": 0.015076978169559885,
+"delta": 0.01507697816956044,
 "result": "partial",
 "route_b": 0.005
 },
@@ -10228,7 +10228,7 @@
 "route_b": 0.005
 },
 "raycrafter|from_raycrafter/simple_paraxial_microscope|RMS spot against focus, every field": {
-"delta": 7.661986850054664e-12,
+"delta": 7.99578012839162e-12,
 "result": "match",
 "route_b": 0.1
 },
@@ -10818,7 +10818,7 @@
 "route_b": 0.005
 },
 "raycrafter|from_zemax/SMOD4.5|MTF plot (one wavelength)": {
-"delta": 0.11917080290937698,
+"delta": 0.11917080290910098,
 "result": "unsure",
 "route_b": 0.005
 },
@@ -10828,7 +10828,7 @@
 "route_b": 0.1
 },
 "raycrafter|from_zemax/SMOD4.5|RMS spot against focus, every field": {
-"delta": 2.2371402254634094e-09,
+"delta": 2.23714036519199e-09,
 "result": "match",
 "route_b": 0.1
 },
@@ -10858,7 +10858,7 @@
 "route_b": 1e-08
 },
 "raycrafter|from_zemax/SMOD4.5|Strehl ratio, every field": {
-"delta": 0.07612755298719942,
+"delta": 0.07612755298766821,
 "result": "fail",
 "route_b": 0.005
 },
@@ -11393,7 +11393,7 @@
 "route_b": 0.1
 },
 "raycrafter|from_zemax/twinkle_collection|RMS spot against focus, fields with no ray stopped": {
-"delta": 5.095991280621669e-07,
+"delta": 5.095991442451069e-07,
 "result": "match",
 "route_b": 0.1
 },
@@ -11713,7 +11713,7 @@
 "route_b": 0.1
 },
 "raycrafter|from_zemax/twinkle_tube_lens|Curved image, as in the file: RMS spot against focus, every field": {
-"delta": 3.142136607499395e-12,
+"delta": 3.1530090525080435e-12,
 "result": "match",
 "route_b": 0.1
 },

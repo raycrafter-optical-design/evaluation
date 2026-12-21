@@ -1,0 +1,393 @@
+{
+ "versions": {
+  "optiland": "0.6.3",
+  "raycrafter": "0.0.16.dev517+gdfccea4ad",
+  "raycrafter_commit": "dfccea4ad2cef8fdc4f022a0128e158a2ee7b7d5"
+ },
+ "raycrafter_branch": "dev (not the release on PyPI)",
+ "import_notes": [
+  "The file has Zemax's real ray aiming with its stop on an off-axis parabola. Zemax then aims each beam at the parent paraboloid's vertex, off the mirror, so most of the light misses the mirror there. RayCrafter does not reproduce that: the beams pivot on the mirror, where the light meets it.",
+  "Given: the fields Zemax is given (own_fields.set_fields): 0, 1 deg, written into a copy of the file"
+ ],
+ "figs": {
+  "rms_vs_field": "figs/rms_vs_field.png",
+  "wavefront_vs_field": "figs/wavefront_vs_field.png",
+  "mtf_field_1": "figs/mtf_field_1.png",
+  "colour_mtf_field_1": "figs/colour_mtf_field_1.png",
+  "mtf_field_2": "figs/mtf_field_2.png",
+  "psf_section": "figs/psf_section.png"
+ },
+ "own_fields": {
+  "system": "own_fields",
+  "field_unit": "deg",
+  "field_angle_deg": {
+   "zemax": [
+    0.0,
+    1.0
+   ],
+   "raycrafter": [
+    0.0,
+    1.0
+   ]
+  },
+  "effective_focal_length_mm": {
+   "zemax": 25.400000000000002,
+   "raycrafter": 50.8
+  },
+  "f_number": {
+   "zemax": 0.6612880258344839,
+   "zemax_basis": "working",
+   "zemax_image_space": 1.1111111111111112,
+   "zemax_working": 0.6612880258344839,
+   "raycrafter": 2.2222222222222223
+  },
+  "fields": [
+   {
+    "field_deg": 0.0,
+    "with_apertures": {
+     "zemax_missing": [],
+     "rms_spot_mm": {
+      "zemax": 1.2064823425854751e-14,
+      "raycrafter": 1.1346774369778652e-14,
+      "points_through_in_one_program_only": 406,
+      "raycrafter_spot_diagram": 1.2115213341217735e-14
+     },
+     "zemax_spot_diagram_mm": 1.2424256700000001e-14,
+     "rms_wavefront_waves": {
+      "zemax": 1.6311647439034893e-11,
+      "raycrafter": 2.831462164928938e-11,
+      "raycrafter_reported": 2.8309692611207193e-11
+     }
+    },
+    "rays_by_ray": {
+     "paired": true,
+     "stopped": {
+      "points": 469,
+      "zemax": 406,
+      "raycrafter": 0,
+      "differ": 406
+     },
+     "compared": 63,
+     "position_worst_mm": 4.309306977544578e-14,
+     "slope_worst": 0.37515891511576777,
+     "field": 0.0
+    },
+    "ray_fan_worst_difference_mm": 3.120053179640357e-14,
+    "ray_fan_one_program_percent": 80.48780487804879,
+    "pupil_mapping_residual": 0.0856989985878699,
+    "pupil_density_spread": 1.7363134734196095,
+    "mtf_worst_difference": {
+     "tangential": 0.9725664947343056,
+     "sagittal": 0.1558977764941657
+    },
+    "all_wavelengths_mtf_worst_difference": {
+     "tangential": 0.9725664947343056,
+     "sagittal": 0.1558977764941657
+    },
+    "strehl": {
+     "zemax": 1.0,
+     "pixel_um": 0.25,
+     "exit_pupil_position_mm": 0.0,
+     "raycrafter": 0.9999999999999989,
+     "raycrafter_peak": 0.9999999999999989,
+     "raycrafter_equal_amplitude": 0.9999999999999747,
+     "zemax_wavefront_map_strehl": 1.0
+    }
+   },
+   {
+    "field_deg": 1.0,
+    "with_apertures": {
+     "zemax_missing": [],
+     "rms_spot_mm": {
+      "zemax": 0.12311381806101397,
+      "raycrafter": 0.0730615262594402,
+      "points_through_in_one_program_only": 406,
+      "raycrafter_spot_diagram": 0.14025669149150005
+     },
+     "zemax_spot_diagram_mm": 0.133639694,
+     "rms_wavefront_waves": {
+      "zemax": 372.63773930885145,
+      "raycrafter": 16.022647328109617,
+      "raycrafter_reported": 16.228343837318942,
+      "node_by_node": {
+       "rms_difference_waves": 343.6436705470627,
+       "nodes": 167,
+       "nodes_missing_in_raycrafter": 32,
+       "worst_node_waves": 56565.061536953785,
+       "x_spacing": 3.8628745685299335,
+       "median_step_waves": 143.93214190000072
+      }
+     }
+    },
+    "rays_by_ray": {
+     "paired": true,
+     "stopped": {
+      "points": 469,
+      "zemax": 406,
+      "raycrafter": 0,
+      "differ": 406
+     },
+     "compared": 63,
+     "position_worst_mm": 0.2857664607143607,
+     "slope_worst": 0.3736216992628578,
+     "field": 1.0
+    },
+    "ray_fan_worst_difference_mm": 26.2921448666719,
+    "ray_fan_one_program_percent": 80.48780487804879,
+    "pupil_mapping_residual": 0.08478872904690381,
+    "pupil_density_spread": 1.7196366030697858,
+    "mtf_worst_difference": {
+     "none": "The aberrations at 550 nm are too large for a diffraction MTF: see the spot diagram"
+    },
+    "all_wavelengths_mtf_worst_difference": {
+     "none": "The aberrations at 550 nm are too large for a diffraction MTF: see the spot diagram"
+    },
+    "strehl": {
+     "zemax": 0.007,
+     "pixel_um": 0.25,
+     "exit_pupil_position_mm": 0.0,
+     "declined": "The aberrations are too large for a diffraction calculation: far below the diffraction limit. The spot diagram is the better guide"
+    }
+   }
+  ],
+  "rms_spot_mm": {
+   "field_deg": [
+    0.0,
+    0.05,
+    0.1,
+    0.15,
+    0.2,
+    0.25,
+    0.3,
+    0.35,
+    0.4,
+    0.45,
+    0.5,
+    0.55,
+    0.6,
+    0.65,
+    0.7,
+    0.75,
+    0.8,
+    0.85,
+    0.9,
+    0.95,
+    1.0
+   ],
+   "zemax": [
+    NaN,
+    NaN,
+    NaN,
+    NaN,
+    NaN,
+    NaN,
+    NaN,
+    NaN,
+    NaN,
+    NaN,
+    NaN,
+    NaN,
+    NaN,
+    NaN,
+    NaN,
+    NaN,
+    NaN,
+    NaN,
+    NaN,
+    NaN,
+    NaN
+   ],
+   "raycrafter": [
+    1.2115213341217735e-14,
+    0.007129237902185017,
+    0.014245837782400367,
+    0.021349865080291394,
+    0.028441384930811654,
+    0.03552046216634975,
+    0.04258716131889586,
+    0.049641546622122945,
+    0.05668368201351904,
+    0.06371363113645312,
+    0.07073145734225122,
+    0.07773722369224155,
+    0.08473099295978641,
+    0.09171282763230608,
+    0.09868278991327831,
+    0.10564094172422371,
+    0.11258734470666568,
+    0.11952206022410869,
+    0.1264451493639545,
+    0.13335667293943074,
+    0.14025669149150005
+   ],
+   "zemax_operand_counts_stopped_rays": [
+    7.340370219651214e-15,
+    0.058694756665712826,
+    0.1173995945909095,
+    0.17612460906865943,
+    0.2348799234976922,
+    0.2936757035314219,
+    0.3525221713430559,
+    0.4114296200460548,
+    0.4704084283101874,
+    0.5294690752141219,
+    0.5886221553765525,
+    0.6478783944091708,
+    0.7072486647361387,
+    0.7667440018263595,
+    0.826375620886757,
+    0.8861549340668393,
+    0.9460935682270617,
+    1.0062033833262634,
+    1.066496491486145,
+    1.1269852767940396,
+    1.1876824119951854
+   ]
+  },
+  "rms_wavefront_waves": {
+   "zemax": [
+    NaN,
+    NaN,
+    NaN,
+    NaN,
+    NaN,
+    NaN,
+    NaN,
+    NaN,
+    NaN,
+    NaN,
+    NaN,
+    NaN,
+    NaN,
+    NaN,
+    NaN,
+    NaN,
+    NaN,
+    NaN,
+    NaN,
+    NaN,
+    NaN
+   ],
+   "raycrafter": [
+    2.7958422728808497e-11,
+    0.8243757275061226,
+    1.6473773674179306,
+    2.4690065789399807,
+    3.2892650243034556,
+    4.108154368749346,
+    4.925676280485857,
+    5.741832430738661,
+    6.556624493669235,
+    7.370054146391619,
+    8.182123068995947,
+    8.992832944462467,
+    9.802185458741777,
+    10.610182300653753,
+    11.416825161946594,
+    12.222115737245147,
+    13.02605572407947,
+    13.828646822829782,
+    14.629890736742043,
+    15.42978917192373,
+    16.228343837318942
+   ],
+   "zemax_operand_counts_stopped_rays": [
+    1.4083326328398394e-11,
+    21.022145517072847,
+    42.04359226332246,
+    63.064684540112026,
+    84.08504948913898,
+    105.10348465998155,
+    126.12146240840693,
+    147.13662861614418,
+    168.1510309546457,
+    189.16162963703405,
+    210.1701614560128,
+    231.17557895839784,
+    592.2738949675037,
+    641.6009717198584,
+    690.9213995389299,
+    740.2340653527431,
+    789.5389891377232,
+    838.8346530101087,
+    888.1218709029843,
+    937.3992100402089,
+    986.6664801481361
+   ]
+  },
+  "strehl": {
+   "zemax_from_rms_wavefront": [
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "raycrafter": [
+    0.9999999999999993,
+    0.014377697658647756,
+    0.0034726212068482264,
+    0.001489323402591682,
+    0.0008438797304169552,
+    0.0005890157237502809,
+    0.0003987485514185547,
+    0.0003205493712292789,
+    NaN,
+    NaN,
+    NaN,
+    NaN,
+    NaN,
+    NaN,
+    NaN,
+    NaN,
+    NaN,
+    NaN,
+    NaN,
+    NaN,
+    NaN
+   ]
+  },
+  "chief_ray_height_worst_difference_mm": 24.513282716090384,
+  "chief_ray_left_out_fields": [],
+  "chief_ray_one_program_blocks_fields": [
+   0.0,
+   1.0
+  ],
+  "other_wavelengths": [],
+  "first_angle_with_stopped_rays_deg": 0.0,
+  "first_angle_with_stopped_rays_found_by": "zemax",
+  "psf_sections": [
+   {
+    "field": "0\u00b0",
+    "pixel_um": 0.25,
+    "zemax": {
+     "peak_offset_um": -9.429033758841904e-12,
+     "fwhm_um": 1.1806925604559229,
+     "strehl": 1.0
+    },
+    "raycrafter": {
+     "peak_offset_um": -4.804805157004972e-12,
+     "fwhm_um": 1.26365527787308,
+     "strehl": 0.9999999999999989
+    },
+    "raycrafter_equal_amplitude": {
+     "peak_offset_um": -4.27813046681713e-12,
+     "fwhm_um": 1.2718382123848873
+    },
+    "raycrafter_declined": null
+   },
+   {
+    "field": "1\u00b0",
+    "pixel_um": 0.25,
+    "zemax": {
+     "peak_offset_um": -10.87849594348031,
+     "fwhm_um": 20.198591731668735,
+     "strehl": 0.00674315798888
+    },
+    "raycrafter": null,
+    "raycrafter_equal_amplitude": null,
+    "raycrafter_declined": "The aberrations are too large for a diffraction calculation: far below the diffraction limit. The spot diagram is the better guide"
+   }
+  ]
+ }
+}

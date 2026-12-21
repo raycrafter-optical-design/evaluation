@@ -1,8 +1,8 @@
 {
  "versions": {
   "optiland": "0.6.3",
-  "raycrafter": "0.0.16.dev509+g5cc88a17c",
-  "raycrafter_commit": "5cc88a17cfd1c81740f66c2451de289b172c3831",
+  "raycrafter": "0.0.16.dev517+gdfccea4ad",
+  "raycrafter_commit": "dfccea4ad2cef8fdc4f022a0128e158a2ee7b7d5",
   "zospy": "2.2.0",
   "opticstudio": "24.1.3"
  },
@@ -496,7 +496,7 @@
     "raycrafter": 77.3739360855521
    },
    "divergence_urad_through": {
-    "zemax": 68.27351372735518,
+    "zemax": 68.2735137273552,
     "raycrafter": 68.27346443004821
    },
    "rms_wavefront_waves": {
@@ -509,7 +509,7 @@
     "raycrafter_equal_amplitude": 0.7540124053348386
    },
    "pupil_mapping_residual": 1.7592747417034,
-   "pupil_density_spread": 463.04002741655404,
+   "pupil_density_spread": 463.0400274246415,
    "mtf": {
     "declined": "No MTF: the output is collimated"
    },
@@ -552,8 +552,8 @@
     "raycrafter": 196.77614282730264
    },
    "divergence_urad_through": {
-    "zemax": 193.86154608122402,
-    "raycrafter": 193.8615390800761
+    "zemax": 193.861546081224,
+    "raycrafter": 193.86153908007617
    },
    "rms_wavefront_waves": {
     "declined": "No diffraction image: the output is collimated (see the Strehl ratio against field angle)",
@@ -565,7 +565,7 @@
     "raycrafter_equal_amplitude": 0.14279796199340253
    },
    "pupil_mapping_residual": 1.0940131832821367,
-   "pupil_density_spread": 688.363782040545,
+   "pupil_density_spread": 688.363782041588,
    "mtf": {
     "declined": "No MTF: the output is collimated"
    },

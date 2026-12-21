@@ -255,3 +255,10 @@ different focal lengths (100 and 51.363 mm) that focus together: an anamorphic i
 and f/6.4 in x, whose wavefront (0.18 waves RMS, Strehl ratio 0.46) Zemax's grids sample well,
 unlike `cylinder_pcx` and `cylinder_crossed_pair`. It tests RayCrafter's wavefront, PSF and MTF of
 cylinders, with the pupil laid out on the reference sphere.
+
+`scanner_overfilled_gaussian` (added 2026-12-21, raycrafter #375, group "Scanning mirrors part way along the path")
+is a 4 mm (1/e^2) Gaussian beam on a round 4 mm scanner (RayCrafter's "Fill" 100 %: the face cuts the beam at 13.5 % of
+its peak), scanning -5, 0 and +5 degrees in front of a 4f relay of ideal f = 50 mm lenses. The export writes the pupil
+1.5 times the beam (`ENPD 6`, `GFAC 2.25 1`) and the mirror as an elliptical aperture, so Zemax must stop the same 204
+of the 331 rays RayCrafter's face does (127 through) in every configuration. Not yet run in Zemax.
+`python -m evaluation_tools.from_raycrafter.scanner_fill_designs` rebuilds its project.

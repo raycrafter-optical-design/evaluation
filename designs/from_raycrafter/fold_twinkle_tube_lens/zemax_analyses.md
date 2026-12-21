@@ -33,7 +33,7 @@ the run before it, and RayCrafter's to 2e-14 mm. Zemax's output differs from tha
 the beams start: the entrance pupil position (0, was 270 mm) and the path lengths. The footprint at
 the lens front matches.
 
-Partial: the three distortion rows. Zemax's distortion is as before (-0.0511 % f-tan at the edge),
-but RayCrafter's is now -0.0236 %. RayCrafter's distortion grid keeps the selected beam's offset at
-every angle, so its beams do not pivot at the lens (raycrafter #490). With the grid's beams
-pivoted, RayCrafter gives -0.0511 %, as Zemax does.
+Match: the three distortion rows. Zemax's distortion is -0.0511 % f-tan at the edge; RayCrafter gave
+-0.0236 % until its distortion grid kept the selected beam's offset at every angle, so that its beams
+did not pivot at the lens (raycrafter #490, fixed). With the grid's beams pivoted, RayCrafter gives
+-0.0511 %, as Zemax does (pin dfccea4).

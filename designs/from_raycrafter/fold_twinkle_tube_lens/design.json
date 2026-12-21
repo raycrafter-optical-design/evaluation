@@ -12,6 +12,6 @@
  "wavelengths_um": [
   0.92
  ],
- "lede": "An imported tube lens with a fold mirror, exported again. Since 2026-12-21 the beams start in front of the fold and pivot at the tube lens, a virtual stop in the file (raycrafter #433). The mirror, the curved image, the rays it stops and the chief rays are as in Zemax. Partial: the distortion, by 0.0275 %, as RayCrafter's distortion grid does not pivot its beams (raycrafter #490).",
+ "lede": "An imported tube lens with a fold mirror, exported again. Since 2026-12-21 the beams start in front of the fold and pivot at the tube lens, a virtual stop in the file (raycrafter #433). The mirror, the curved image, the rays it stops and the chief rays are as in Zemax. The distortion matches too since raycrafter #490, where the grid's beams pivot at the tube lens.",
  "findings": []
 }
