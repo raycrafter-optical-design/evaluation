@@ -287,6 +287,7 @@
    "found": "2026-12-22",
    "complexity": "low",
    "importance": "low"
-  }
+  },
+  "51": {"status": "merged", "note": "Our PR #1259, merged 2026-12-01; released in 0.7.0."}
  }
 }

@@ -961,6 +961,20 @@ Also: the *Seidel coefficients, sizes* row fails because of the r^4 term (entry 
 
 **Repro:** [`repro_even_asphere_sqrt_warning.py`](repro_even_asphere_sqrt_warning.py). Fix: take the root under `np.errstate(invalid="ignore")` on the NumPy backend.
 
+## 51. The Zemax reader misreads a legacy `WAVL` line — CONFIRMED, fixed in 0.7.0
+
+**Tracked in:** [#224](https://github.com/raycrafter-optical-design/evaluation/issues/224).
+
+**Upstream:** **released in 0.7.0 (2026-12-20).** [PR #1259](https://github.com/optiland/optiland/pull/1259) (ours), merged 2026-12-01. Nothing to file.
+
+**Symptom:** old files list every wavelength on one `WAVL` line, with the weights on `WWGT`. 0.6.3 raises `IndexError` for one wavelength; of three it takes the second as the only wavelength and the third as its weight, with no warning.
+
+**Cause:** the 0.6.3 reader (`ZemaxDataParser._read_wavelength`) treats `WAVL` like `WAVM <slot> <wavelength> <weight>`.
+
+**Workaround:** none.
+
+**Repro:** [`repro_zemax_legacy_wavl.py`](repro_zemax_legacy_wavl.py): 0.7.0 gives every wavelength with its weight.
+
 ## Meanings that differ from Zemax's (not bugs), found with the TWINKLE designs
 
 - **RMS wavefront:** `OPD.rms()` and `RmsWavefrontErrorVsField` keep piston and tilt, and weigh hexapolar rays equally. Zemax's default removes piston and tilt. On the scan lens axis: 0.157 against 0.0730 waves. From Optiland's OPD, with Zemax's meaning: 0.0730.

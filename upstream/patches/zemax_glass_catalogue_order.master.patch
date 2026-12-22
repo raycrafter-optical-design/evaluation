@@ -18,7 +18,7 @@ index 671c0e57..ed74f734 100644
  
 -        return min(candidates, key=_distance)
 +        # nd = 1.5, vd = 40 is what OpticStudio writes on the GLAS line of a catalog
-+        # glass it was not asked to compute (the lens_vault files have it on every
++        # glass it was not asked to compute (some files have it on every
 +        # glass). Such a line says nothing about the glass, so it only decides between
 +        # candidates that agree with it; otherwise the first catalog in GCAT order
 +        # wins, as in OpticStudio.
