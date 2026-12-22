@@ -935,7 +935,7 @@ Also: the *Seidel coefficients, sizes* row fails because of the r^4 term (entry 
 
 **Tracked in:** [#218](https://github.com/raycrafter-optical-design/evaluation/issues/218).
 
-**Upstream:** not filed. No existing report found (searched "polygon aperture zemax", "aperture silently dropped", "save_zemax_file aperture", "UnionAperture export"; again on 2026-12-22). Same on 0.6.3, 0.7.0 and master ac229d06. Issue text and PR ready.
+**Upstream:** ours, filed 2026-12-22: [#1418](https://github.com/optiland/optiland/issues/1418), fix in [PR #1419](https://github.com/optiland/optiland/pull/1419) (open). No earlier report found (searched "polygon aperture zemax", "aperture silently dropped", "save_zemax_file aperture", "UnionAperture export"; again on 2026-12-22). Same on 0.6.3, 0.7.0 and master ac229d06.
 
 **File:** `optiland/fileio/zemax/writer/encoder.py`, `ZemaxFileEncoder._encode_physical_aperture`: an aperture that is none of the kinds it knows falls through.
 
