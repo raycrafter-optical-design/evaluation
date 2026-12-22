@@ -633,17 +633,18 @@ def compare_fields(bench: Bench, design_dir: Path, system: str | None = None) ->
             "wavelength_um": value,
             "rms_spot_mm": {
                 "zemax": zemax.column(theirs, "rms_spot_centroid_mm").tolist(),
-                "raycrafter": np.asarray(
-                    rms.rms_radius[nearest_row(rms.wavelengths_nm, 1000 * value)]
-                ).tolist(),
+                "raycrafter": at_zemax_fields(
+                    rms.rms_radius[nearest_row(rms.wavelengths_nm, 1000 * value)], rms.angles_deg
+                ),
             },
         }
         if wavefront is not None:
             entry["rms_wavefront_waves"] = {
                 "zemax": zemax.column(theirs, "rms_wavefront_centroid_waves").tolist(),
-                "raycrafter": np.asarray(
-                    wavefront.rms_waves[nearest_row(wavefront.wavelengths_nm, 1000 * value)]
-                ).tolist(),
+                "raycrafter": at_zemax_fields(
+                    wavefront.rms_waves[nearest_row(wavefront.wavelengths_nm, 1000 * value)],
+                    wavefront.angles_deg,
+                ),
             }
         rays_path = folder / f"rays_at_image_wavelength_{number}.csv"
         if spots and rays_path.exists():
@@ -680,8 +681,11 @@ def compare_fields(bench: Bench, design_dir: Path, system: str | None = None) ->
         curvature = bench.field_curvature(indices[0])
         inside = curvature.angles <= largest
 
+        in_degrees = zemax.axis_in_degrees(folder / "field_curvature_distortion_f_tan_curves.csv")
+
         def zemax_at(angles_deg: np.ndarray, curve: tuple) -> np.ndarray:
-            return np.interp(angles_deg, to_angle(curve[0]), curve[1])
+            axis_deg = curve[0] if in_degrees else to_angle(curve[0])
+            return np.interp(angles_deg, axis_deg, curve[1])
 
         sign = field_curvature_sign(description)
 
@@ -1514,11 +1518,12 @@ def overlay_figures(
     if (folder / "field_curvature_distortion_f_tan_curves.csv").exists():
         f_tan = zemax.curves(folder / "field_curvature_distortion_f_tan_curves.csv")
         f_theta = zemax.curves(folder / "field_curvature_distortion_f_theta_curves.csv")
+        in_degrees = zemax.axis_in_degrees(folder / "field_curvature_distortion_f_tan_curves.csv")
         figure = bench.plot("distortion", first)
         axes = figure.axes[0]
         for curve, mark, name in ((f_tan, ZEMAX, "f-tan"), (f_theta, ZEMAX_SECOND, "f-theta")):
             x, y = curve["Distortion"]
-            x = to_angle(x)
+            x = x if in_degrees else to_angle(x)
             points = (y, x) if "%" in axes.get_xlabel() else (x, y)
             axes.plot(points[0][::10], points[1][::10], **mark, label=f"Zemax, {name}")
         finish(figure, "distortion", axes)
@@ -1528,7 +1533,7 @@ def overlay_figures(
             axes = figure.axes[0]
             for name, mark in (("Tan Shift", ZEMAX), ("Sag Shift", ZEMAX_SECOND)):
                 x, y = f_tan[name]
-                x = to_angle(x)
+                x = x if in_degrees else to_angle(x)
                 points = field_curvature_overlay(axes, x, curvature_sign * y)
                 turned = " (sign turned)" if curvature_sign < 0 else ""
                 axes.plot(points[0][::10], points[1][::10], **mark, label=f"Zemax, {name}{turned}")

@@ -599,7 +599,7 @@ def sample_system(
     unfolded = unfold_before_box(probe)
     if field_angles:
         set_field_angles(probe, field_angles)
-    field_angles_deg = fields_as_angles(probe)
+    field_angles_deg = field_angles or fields_as_angles(probe)
     surfaces = read_surfaces(probe)
     settings = read_settings(probe)
     box = box_surface(surfaces)

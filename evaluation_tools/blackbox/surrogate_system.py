@@ -44,6 +44,8 @@ REPO_ROOT = Path(__file__).resolve().parents[2]
 SURROGATES = REPO_ROOT / "blackbox_files" / "surrogates_range"
 BLACK_BOX = "Black Box Lens"
 MODEL_GLASS = "MaterialModel"  # ``material_solve`` of a surface with a model glass
+# Optiland's name for each Zemax field type that is rebuilt
+FIELD_TYPES = {"Angle": "angle", "RealImageHeight": "real_image_height"}
 GEOMETRY_TOLERANCE_MM = 1e-6  # the surrogate's planes against Zemax's surfaces
 
 
@@ -133,7 +135,9 @@ def build_like_zemax(
         row = surfaces[index]
         following = numbers[index + 1] if index + 1 < len(numbers) else None
         thickness = z[following] - z[number] if following is not None else 0.0
-        aperture = None if number == box else surface_aperture(row, pupil_mm)
+        aperture = None
+        if number != box and not (following is None and image_aperture_stops_nothing(folder, row)):
+            aperture = surface_aperture(row, pupil_mm)
         optic.surfaces.add(
             index=index,
             thickness=thickness,
@@ -149,9 +153,9 @@ def build_like_zemax(
             surface.comment = f"black box surrogate: {surrogate.name}"
 
     optic.set_aperture("EPD", pupil_mm)
-    if description["field_type"] != "Angle":
+    if description["field_type"] not in FIELD_TYPES:
         raise ValueError(f"field type {description['field_type']} is not rebuilt")
-    optic.fields.set_type("angle")
+    optic.fields.set_type(FIELD_TYPES[description["field_type"]])
     for field in description["fields"]:
         optic.fields.add(x=float(field["x"]), y=float(field["y"]))
     for entry in description["wavelengths_um"]:
@@ -215,6 +219,20 @@ def surface_aperture(row: dict[str, Any], pupil_diameter_mm: float) -> RadialApe
             return None
         return RadialAperture(r_max=radius_mm)
     raise ValueError(f"surface {row['surface']} has a {kind}, which is not rebuilt")
+
+
+def image_aperture_stops_nothing(folder: Path, row: dict[str, Any]) -> bool:
+    """Whether the image surface has a rectangular aperture that stops none of Zemax's rays.
+
+    A run does not record a rectangle's size, so it cannot be rebuilt. Where no ray of the run
+    was stopped by it (Zemax's vignette code is the number of the surface that stopped a ray),
+    leaving it out changes nothing (FTH100-1064: 72 mm square, the farthest ray at 35 mm).
+    """
+    if row.get("aperture_type") != "RectangularAperture":
+        return False
+    with (folder / "rays_at_image.csv").open(encoding="utf-8") as handle:
+        codes = {int(float(ray["vignetteCode"])) for ray in csv.DictReader(handle)}
+    return int(row["surface"]) not in codes
 
 
 def gaussian_sigma(factor: float) -> float:

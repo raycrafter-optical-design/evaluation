@@ -48,6 +48,7 @@ from raycrafter.lenscatalog import whitebox
 from evaluation_tools.blackbox import surrogate_system
 from evaluation_tools.blackbox.pupil import entrance_pupil_diameter_of_run_mm
 from evaluation_tools.from_zemax import zemax_reference
+from evaluation_tools.from_zemax.compare_raycrafter import beam_angles_deg
 
 WHITEBOX = "Whitebox"
 FIRST_LENS_FRONT_MIN_MM = 1.0  # the nearest the bench puts a first lens to the axis's start
@@ -86,31 +87,39 @@ def chief_ray_offset_mm(angle_deg: float, distance_mm: float) -> float:
     return -distance_mm * math.tan(math.radians(angle_deg))
 
 
-def set_beams(bench: Bench, description: dict, to_surface_1_mm: float = 0.0) -> None:
+def set_beams(
+    bench: Bench, description: dict, to_surface_1_mm: float = 0.0, folder: Path | None = None
+) -> None:
     """Give the bench Zemax's beams: its angles at the primary wavelength, each other
     wavelength on axis, all as wide as the entrance pupil. Each angled beam's chief ray crosses
-    the axis ``to_surface_1_mm`` after the source plane, at Zemax's surface 1.
+    the axis ``to_surface_1_mm`` after the source plane, at Zemax's surface 1. Fields given as
+    real image heights are set as the angles of Zemax's chief rays, read from the run's
+    ``folder``.
 
     Raises
     ------
     ValueError
         If Zemax's aperture is not an entrance pupil diameter (or float by stop size with the
-        stop on surface 1, which is the same), or its fields are not angles.
+        stop on surface 1, which is the same), or its fields are neither angles nor real image
+        heights along y.
     """
-    if description["field_type"] != "Angle":
+    fields = [(float(field["x"]), float(field["y"])) for field in description["fields"]]
+    if description["field_type"] == "RealImageHeight" and folder and not any(x for x, _ in fields):
+        fields = [(0.0, float(angle)) for angle in beam_angles_deg(folder)[1]]
+    elif description["field_type"] != "Angle":
         raise ValueError(f"field type {description['field_type']} is not rebuilt")
     diameter_mm = entrance_pupil_diameter_of_run_mm(description)
     wavelengths = description["wavelengths_um"]
     primary_nm = 1000.0 * next(w["wavelength"] for w in wavelengths if w["primary"])
     beams = [
         {
-            "angle_deg": float(field["y"]),
-            "angle_x_deg": float(field["x"]),
-            "offset_mm": chief_ray_offset_mm(field["y"], to_surface_1_mm),
-            "offset_x_mm": chief_ray_offset_mm(field["x"], to_surface_1_mm),
+            "angle_deg": y_deg,
+            "angle_x_deg": x_deg,
+            "offset_mm": chief_ray_offset_mm(y_deg, to_surface_1_mm),
+            "offset_x_mm": chief_ray_offset_mm(x_deg, to_surface_1_mm),
             "wavelength_nm": primary_nm,
         }
-        for field in description["fields"]
+        for x_deg, y_deg in fields
     ]
     beams += [
         # add_field copies the field before it, so the offsets are set again
@@ -293,7 +302,7 @@ def build(design_dir: Path, system: str = SYSTEM) -> tuple[Bench, list[str]]:
     bench = Bench(empty=True)
     notes = []
     # First: a box accepts only wavelengths it was fitted at
-    set_beams(bench, description, bench_z(z[1]) - source_z_mm)
+    set_beams(bench, description, bench_z(z[1]) - source_z_mm, folder)
     part = box_part_number(bench, design.get("black_box") or design["name"])
     box_front_mm = bench_z(z[box])
     element = place(bench, part, box_front_mm, WHITEBOX)

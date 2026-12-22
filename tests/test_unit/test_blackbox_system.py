@@ -13,7 +13,11 @@ from test_blackbox_surrogate import synthetic
 
 from evaluation_tools.blackbox import surrogate_system
 from evaluation_tools.blackbox.optiland_import import build_optic
-from evaluation_tools.from_zemax import compare_optiland, compare_optiland_wavefront
+from evaluation_tools.from_zemax import (
+    compare_optiland,
+    compare_optiland_wavefront,
+    zemax_reference,
+)
 
 # The synthetic lens: input plane at 0, output plane at 10 mm, image at 60 mm (as in its file).
 # Zemax-like surfaces: object, stop (input plane), a dummy, the box, output plane, image.
@@ -202,6 +206,23 @@ def test_the_strehl_reference_of_a_perfect_gaussian_pupil(tmp_path):
     assert reference == pytest.approx(expected, rel=2e-3)
 
 
+def test_the_strehl_reference_leaves_out_the_rays_that_are_stopped(tmp_path):
+    """The mean amplitude is over the lit pupil: a stopped, weak edge raises it (FTH100-1064)."""
+    folder = zemax_folder(tmp_path, "Gaussian", apertures={4: ("FloatingAperture", 1.0)})
+    optic = surrogate_system.build_like_zemax(synthetic(), folder)
+    steps = np.linspace(-1.0, 1.0, compare_optiland_wavefront.APODIZATION_GRID_POINTS)
+    px, py = (axis.ravel() for axis in np.meshgrid(steps, steps))
+    inside = px**2 + py**2 <= 1.0
+    px, py = px[inside], py[inside]
+    lit = passed(optic, 0.0, px, py)
+    assert 0 < lit.sum() < lit.size
+
+    expected = np.mean(np.exp(-(px[lit] ** 2 + py[lit] ** 2))) ** 2
+    reference = compare_optiland_wavefront.apodization_strehl_reference(optic, 0.0)
+    assert reference == pytest.approx(expected, rel=1e-6)
+    assert reference > (1 - np.exp(-1.0)) ** 2 + 0.01
+
+
 def test_rms_spot_is_weighted_by_the_apodization_and_unchanged_without(tmp_path):
     uniform_dir, gaussian_dir = tmp_path / "uniform", tmp_path / "gaussian"
     uniform_dir.mkdir()
@@ -225,3 +246,50 @@ def test_rms_spot_is_weighted_by_the_apodization_and_unchanged_without(tmp_path)
     assert compare_optiland.rms_spot(gaussian, 1.0) == pytest.approx(
         rms(weight * intensity), rel=1e-9
     )
+
+
+def rays_table(path: Path, rows: list[tuple[float, ...]]) -> Path:
+    """A ``rays_at_image.csv`` of rays (error code, vignette code), all at one field."""
+    names = ["field", *zemax_reference.RAY_COLUMNS[:-1], "ErrorCode", "vignetteCode"]
+    lines = [",".join(names)]
+    lines += [",".join(["1"] + ["0.5"] * 9 + [str(value) for value in row]) for row in rows]
+    path.write_text("\n".join(lines) + "\n")
+    return path
+
+
+def test_a_ray_zemax_lost_in_the_box_does_not_reach_the_image(tmp_path):
+    """A black box gives an error, not a vignette code for an aperture, for the rays its rims stop;
+    FTH100-1064's 73 at 20 deg were once compared as rays at the image."""
+    path = rays_table(tmp_path / "rays_at_image.csv", [(0, 0), (6, 1), (0, 3)])
+    rays = zemax_reference.rays_by(path, "field")[1.0]
+    np.testing.assert_array_equal(rays["reaches_image"], [True, False, True])
+
+
+def test_an_rms_of_exactly_zero_is_a_failed_operand(tmp_path):
+    path = tmp_path / "field_scan.csv"
+    path.write_text(
+        "field_y_deg,rms_spot_centroid_mm,rms_wavefront_centroid_waves\n"
+        "0.0,0.0,0.01\n16.0,0.006,0.08\n17.0,0.0,0.0\n"
+    )
+    rows = zemax_reference.field_scan(path)
+    assert [np.isnan(row["rms_spot_centroid_mm"]) for row in rows] == [False, False, True]
+    assert rows[2]["field_y_deg"] == 17.0
+
+
+def test_the_axis_of_a_curve_is_read_from_its_label(tmp_path):
+    """Zemax draws distortion against the angle where the fields are image heights (TL200-2P2)."""
+    path = tmp_path / "curves.csv"
+    for label, in_degrees in (("  Y Angle (deg)", True), ("  Y Height", False)):
+        path.write_text(f"plot,description,curve,x_label,x,y\n0,a,Distortion,{label},0.0,0.0\n")
+        assert zemax_reference.axis_in_degrees(path) is in_degrees
+
+
+@pytest.mark.parametrize("stopped_by, left_out", [(0, True), (2, True), (4, False)])
+def test_a_rectangle_at_the_image_is_left_out_only_if_it_stops_no_ray(
+    tmp_path, stopped_by, left_out
+):
+    rays_table(tmp_path / "rays_at_image.csv", [(0, 0), (0, stopped_by)])
+    image = {"surface": 4, "aperture_type": "RectangularAperture"}
+    assert surrogate_system.image_aperture_stops_nothing(tmp_path, image) is left_out
+    round_one = {"surface": 4, "aperture_type": "CircularAperture"}
+    assert not surrogate_system.image_aperture_stops_nothing(tmp_path, round_one)

@@ -98,14 +98,34 @@ def with_apodization_factor(description: dict, zmx: Path) -> dict:
 def rays_by(path: Path, key: str) -> dict[float, dict[str, np.ndarray]]:
     """The rays of a ``rays_at_image.csv``, for each value of ``key``.
 
-    ``key`` is ``configuration`` or ``field``.
+    ``key`` is ``configuration`` or ``field``. ``reaches_image`` says which rays Zemax traced
+    to the image: a ray lost on the way has an error code, and its numbers there mean nothing. A
+    black box gives an error for the rays its own rims stop (FTH100-1064 at 20 deg), where an
+    aperture gives a ray traced on and a ``vignetteCode``.
     """
     groups: dict[float, list[dict[str, float]]] = {}
     for row in read_table(path):
         groups.setdefault(row[key], []).append(row)
     return {
-        value: {name: column(rows, name) for name in RAY_COLUMNS} for value, rows in groups.items()
+        value: {name: column(rows, name) for name in RAY_COLUMNS}
+        | {"reaches_image": np.array([row.get("ErrorCode", 0.0) == 0 for row in rows])}
+        for value, rows in groups.items()
     }
+
+
+def field_scan(path: Path) -> list[dict[str, float]]:
+    """The rows of a ``field_scan*.csv``, with NaN where Zemax's RMS operands failed.
+
+    They give exactly 0, for the spot and the wavefront alike, where a ray they need has an
+    error (FTH100-1064 from 17 deg, where its box stops the first rays). That is not a value to
+    compare with.
+    """
+    rows = read_table(path)
+    for row in rows:
+        names = [name for name in row if name.startswith("rms_")]
+        if names and all(row[name] == 0 for name in names):
+            row.update(dict.fromkeys(names, float("nan")))
+    return rows
 
 
 def curves(path: Path) -> dict[str, tuple[np.ndarray, np.ndarray]]:
@@ -145,6 +165,17 @@ def mtf_text(path: Path) -> dict[str, tuple[np.ndarray, np.ndarray]]:
         raise ValueError(f"no MTF table in {path}")
     table = np.array(rows)
     return {"Tangential": (table[:, 0], table[:, 1]), "Sagittal": (table[:, 0], table[:, 2])}
+
+
+def axis_in_degrees(path: Path) -> bool:
+    """Whether the x axis of a ``*_curves.csv`` is an angle in degrees (its ``x_label``).
+
+    The field axis of a plot need not be in the file's own field unit: for fields given as real
+    image heights, Zemax draws field curvature and distortion against the field angle, and warns
+    of it in the text ("Field units have been changed from real image height to field angle").
+    """
+    with path.open(encoding="utf-8", newline="") as stream:
+        return "(deg)" in next(csv.DictReader(stream)).get("x_label", "")
 
 
 def grid(path: Path) -> np.ndarray:
