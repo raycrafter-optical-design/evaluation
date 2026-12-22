@@ -148,6 +148,21 @@ def test_a_nonzero_paraxial_row_is_named_and_spoils_only_the_sums_as_printed(tmp
     assert "is not zero" in rows[-1]["note"] and "not a failure" in rows[-1]["note"]
 
 
+def test_colour_that_zemax_leaves_out_of_a_paraxial_row_is_not_scored(tmp_path):
+    # seidel_ideal_into_water: RayCrafter's ideal lens has the colour of the water behind it;
+    # Zemax prints 0 for the Paraxial surface, an unsupported type (raycrafter #232).
+    ours_ideal = [0.0, 0.0, 0.0, 0.0, 0.0, 0.00112, 0.0]
+    write_run(tmp_path, zemax_rows_of())
+    result = comparison.compare_seidel_ideal(
+        tmp_path, bench_giving(raycrafter_result([FRONT, BACK, ours_ideal]))
+    )
+    assert result["sums_all"]["difference_in_allowances"] > 10.0
+    rows = seidel_ideal_section.seidel_ideal_rows(result)
+    assert [row["result"] for row in rows] == ["match", "match", None, None]
+    assert "Not scored" in rows[2]["note"]
+    assert "leaves out" in rows[-1]["note"]
+
+
 def test_a_real_surface_off_by_2_percent_fails_the_one_percent_limit(tmp_path):
     off = [FRONT[0] * 1.02, *FRONT[1:]]
     write_run(tmp_path, zemax_rows_of(front=off))

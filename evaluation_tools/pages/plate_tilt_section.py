@@ -73,8 +73,11 @@ def plate_tilt_rows(entry: dict[str, Any] | None) -> list[dict[str, Any]]:
                 f"{1000 * theirs[f'{key}_mm']:.4f} µm, over {ours['rings']} hexapolar rings.",
             )
         )
+    # Read back from zemax_comparison.json, the term numbers are text ("4"), not numbers.
+    ours_zernike = {int(term): value for term, value in ours["zernike"].items()}
+    theirs_zernike = {int(term): value for term, value in theirs["zernike"].items()}
     terms = "; ".join(
-        f"{name}: RayCrafter {ours['zernike'][term]:.4f}, Zemax {theirs['zernike'][term]:.4f}"
+        f"{name}: RayCrafter {ours_zernike[term]:.4f}, Zemax {theirs_zernike[term]:.4f}"
         for term, name in ZERNIKE_NAMES.items()
     )
     sign = (

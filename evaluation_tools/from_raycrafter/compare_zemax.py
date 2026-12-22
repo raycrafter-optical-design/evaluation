@@ -192,10 +192,31 @@ def is_black_box(element: dict) -> bool:
 
 def entry_z_mm(element: dict) -> float:
     """z of the plane where light enters an element: its front, or for a black box its input
-    plane (where the vendor's file has its back aperture, ``lens_front_z_mm`` from the front)."""
+    plane (where the vendor's file has its back aperture, ``lens_front_z_mm`` from the front).
+    For a tilted plate, where its front face crosses the axis (``tilted_plate_overhang_mm``)."""
     if is_black_box(element):
         return element["front_z_mm"] - whitebox.surrogate(element["part_number"]).lens_front_z_mm
-    return element["front_z_mm"]
+    return element["front_z_mm"] - tilted_plate_overhang_mm(element)
+
+
+def tilted_plate_overhang_mm(element: dict) -> float:
+    """How much further from a tilted plate's centre its faces cross the axis than when straight:
+    (t / 2)(1 / cos i - 1); 0 for anything not tilted (raycrafter #425).
+
+    RayCrafter turns a plate about its centre, and its project file keeps the straight plate's
+    front. The export's coordinate breaks put Zemax's gaps to and from where the turned faces
+    cross the axis, so the gap in front of the plate and the one behind it are each this much
+    shorter in Zemax, for the same plate in the same place.
+    """
+    tilt_deg = max(abs(element.get("tilt_x_deg") or 0.0), abs(element.get("tilt_y_deg") or 0.0))
+    if tilt_deg == 0.0:
+        return 0.0
+    # A window holds its thickness; a lens that is a flat plate holds its faces.
+    thickness_mm = element.get("thickness_mm")
+    if thickness_mm is None:
+        faces = element.get("surfaces") or element_faces(element)
+        thickness_mm = sum(face["thickness_after_mm"] for face in faces[:-1])
+    return 0.5 * thickness_mm * (1.0 / math.cos(math.radians(tilt_deg)) - 1.0)
 
 
 def black_box_rows(element: dict, next_z_mm: float) -> list[dict[str, Any]]:
@@ -272,7 +293,7 @@ def project_surfaces(project: dict) -> list[dict[str, Any]]:
             rectangles = rectangles[::-1]
             conics, thicknesses, materials = conics[::-1], thicknesses[::-1], materials[::-1]
             semi_diameters = semi_diameters[::-1]
-        back = element["front_z_mm"] + sum(thicknesses)
+        back = element["front_z_mm"] + sum(thicknesses) + tilted_plate_overhang_mm(element)
         thicknesses.append(next_z - back)
         # The medium behind the element (water, a model glass), air unless the design says. A
         # curved mirror's glass in Zemax is MIRROR (it is in air: the export refuses it in glass).
@@ -718,10 +739,15 @@ class Comparison:
         footprints = compare_footprints(self.design_dir, self.bench)
         if footprints:  # surfaces the settings ask Zemax's Footprint Diagram for (raycrafter #238)
             result["footprints"] = footprints
-        seidel = compare_seidel(self.design_dir, self.bench)
+        # The Seidel tables are of the design as saved: ``drop_fields_the_export_merges`` takes
+        # out beams that differ only in wavelength, which would leave one wavelength and no
+        # colour terms (CL, CT), where Zemax has all the file's wavelengths.
+        saved = Bench(empty=True)
+        saved.load_project(self.design_dir / self.record["raycrafter"])
+        seidel = compare_seidel(self.design_dir, saved)
         if seidel:  # designs that ask for Zemax's Seidel table (raycrafter #381)
             result["seidel"] = seidel
-        seidel_ideal = compare_seidel_ideal(self.design_dir, self.bench)
+        seidel_ideal = compare_seidel_ideal(self.design_dir, saved)
         if seidel_ideal:  # designs with an ideal lens, against Zemax's Seidel table (#232)
             result["seidel_ideal"] = seidel_ideal
         plate_tilt = compare_plate_tilt(self.design_dir, self.bench)

@@ -65,10 +65,36 @@ def seidel_ideal_rows(entry: dict[str, Any] | None) -> list[dict[str, Any]]:
         rows.append(sums_row(SUMS_REAL, entry["sums_real"], source))
     else:
         rows.append(failed(SURFACES, "not paired", entry["pairing"]))
-    rows.append(sums_row(SUMS_ALL, entry["sums_all"], source))
+    if zemax_leaves_out_ideal_lens_terms(entry):
+        rows.append(
+            not_given(
+                SUMS_ALL,
+                with_detail(
+                    "Not scored: they differ only by RayCrafter's ideal-lens rows, which Zemax "
+                    "prints as 0 for a surface type it does not support (row below).",
+                    f"RayCrafter {listed(entry['sums_all']['raycrafter_mm'])}. {source} "
+                    f"Zemax {listed(entry['sums_all']['zemax_mm'])}.",
+                ),
+            )
+        )
+    else:
+        rows.append(sums_row(SUMS_ALL, entry["sums_all"], source))
     if entry["paired"]:
         rows.append(paraxial_row(entry))
     return rows
+
+
+def zemax_leaves_out_ideal_lens_terms(entry: dict[str, Any]) -> bool:
+    """True where Zemax prints 0 for every Paraxial surface, warning that the type is not
+    supported, while RayCrafter's ideal-lens rows are not 0 (colour in a medium, raycrafter #232),
+    and the real surfaces' sums agree: the sums as printed then differ by Zemax's omission."""
+    paraxial = entry.get("paraxial") or []
+    if not (entry.get("paired") and paraxial and "unsupported" in (entry.get("warning") or "")):
+        return False
+    zemax_zero = all(max(map(abs, s["zemax_mm"])) <= ZERO_MM for s in paraxial)
+    ours_nonzero = any(max(map(abs, s["raycrafter_mm"])) > ZERO_MM for s in paraxial)
+    real_agree = entry["sums_real"]["difference_in_allowances"] <= 1.0
+    return zemax_zero and ours_nonzero and real_agree
 
 
 def sums_row(label: str, sums: dict[str, Any], source: str) -> dict[str, Any]:
@@ -101,6 +127,11 @@ def paraxial_row(entry: dict[str, Any]) -> dict[str, Any]:
         else "Zemax prints 0 in every term for the Paraxial surface, as RayCrafter does for S1 "
         "to S5."
     )
+    if zemax_leaves_out_ideal_lens_terms(entry):
+        summary += (
+            " RayCrafter's row also has the colour of the media round the lens, which Zemax "
+            "leaves out; it matches the traced focus shift (raycrafter test_seidel_ideal_lens)."
+        )
     details = "; ".join(
         f"{surface['raycrafter_label']} (Zemax surface {surface['zemax_surface']}): RayCrafter "
         f"{listed(surface['raycrafter_mm'])}; Zemax {listed(surface['zemax_mm'])}"

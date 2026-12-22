@@ -53,7 +53,11 @@ def write_zemax_run(folder: Path, bench: Bench, chief_sign: float = 1.0, zernike
 @pytest.fixture
 def design(tmp_path):
     folder = tmp_path / DESIGN.name
-    shutil.copytree(FROM_RAYCRAFTER / DESIGN.name, folder)
+    # The design without Zemax's real run, which each test writes (or not) for itself.
+    source = FROM_RAYCRAFTER / DESIGN.name
+    shutil.copytree(
+        source, folder, ignore=shutil.ignore_patterns(zemax.reference_folder(source).name)
+    )
     bench = Bench(empty=True)
     bench.load_project(str(folder / f"{DESIGN.name}.raycrafter"))
     return folder, bench
@@ -108,3 +112,24 @@ def test_the_astigmatism_is_that_of_the_plate(design):
     z6 = comparison.raycrafter_zernike(bench)[6]
     assert abs(z6) == pytest.approx(0.301, abs=0.005)
     assert np.isfinite(z6)
+
+
+def test_the_rows_are_built_from_the_comparison_as_saved(design):
+    """The page reads zemax_comparison.json, where the Zernike term numbers have become text."""
+    folder, bench = design
+    write_zemax_run(folder, bench)
+    saved = json.loads(json.dumps(comparison.compare_plate_tilt(folder, bench)))
+    rows = plate_tilt_section.plate_tilt_rows(saved)
+    assert [each["result"] for each in rows] == ["match"] * 5
+
+
+def test_the_gaps_round_a_tilted_plate_are_those_the_export_writes():
+    """Zemax's gaps end where the turned faces cross the axis: (t / 2)(1 / cos i - 1) shorter on
+    each side than the straight plate's, 0.414 mm for 2 mm at 45 degrees (the export's 43.086 mm
+    in front of plate_tilt_45deg_about_y, against the project's 43.5 mm)."""
+    from evaluation_tools.from_raycrafter.compare_zemax import entry_z_mm, tilted_plate_overhang_mm
+
+    plate = {"type": "window", "front_z_mm": 150.0, "thickness_mm": 2.0, "tilt_y_deg": 45.0}
+    assert tilted_plate_overhang_mm(plate) == pytest.approx(2**0.5 - 1)
+    assert entry_z_mm(plate) == pytest.approx(150.0 - (2**0.5 - 1))
+    assert tilted_plate_overhang_mm({**plate, "tilt_y_deg": 0.0}) == 0.0
