@@ -28,13 +28,13 @@ RayCrafter's (one Zemax surface for each RayCrafter row, then the image).
 
 | Surface | S1 to S5 | CL | CT |
 |---|---|---|---|
-| Paraxial f = 100 mm (Zemax STO), and the sum | 0 | -1.121066e-3 mm | 0 |
+| Paraxial f = 100 mm (Zemax STO), and the sum | 0 | +1.121066e-3 mm | 0 |
 
-RayCrafter's CL = h (dn' u' - dn u), with dn the index at the shortest wavelength (F) less that at the longest (C):
-in water the focus moves by f (n'_F - n'_C) = -CL / (n' u'^2), as raycrafter's `test_seidel_ideal_lens` checks.
-In the earlier runs of this repository, RayCrafter's CL and CT for glass lenses had the opposite sign to Zemax's
-(refractor_achromat_12in_f4, the triplets, the SCT designs, virtual_stop_US08964096-2): if Zemax counts the
-Paraxial surface at all, a CL of +1.121e-3 mm is the likely print, and the page names it as a sign slip. Zemax may
+RayCrafter's CL = h (dn u - dn' u'), with dn the index at the shortest wavelength (F) less that at the longest (C):
+in water the focus moves by f (n'_F - n'_C) = CL / (n' u'^2), as raycrafter's `test_seidel_ideal_lens` checks.
+RayCrafter's CL and CT are in Zemax's sign since raycrafter 9f839931 (#232): the earlier runs of this repository
+(refractor_achromat_12in_f4, the triplets, the SCT designs, virtual_stop_US08964096-2) had them negated, and match
+Zemax's rows once turned. Until the pin moves past 9f839931 the pinned RayCrafter gives the old sign. Zemax may
 print 0 for the Paraxial surface (as it does in `immersion_ideal_lens_into_water`, one wavelength); then the sums
 as printed differ from RayCrafter's by that row, which the page names. It is not known which wavelengths Zemax
 takes for CL and CT (RayCrafter: the shortest and longest, F and C here).

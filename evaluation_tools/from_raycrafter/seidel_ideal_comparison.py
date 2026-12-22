@@ -27,8 +27,8 @@ whichever is more: ``difference_in_allowances`` is the worst difference in units
 (1 or less is a match). **Signs.** RayCrafter's terms are compared as they are (the identity).
 A term that disagrees but agrees with its sign turned over is named a sign slip, never a pass.
 In the earlier runs of this repository (refractor_achromat_12in_f4, the triplets, the SCTs,
-virtual_stop_US08964096-2) RayCrafter's CL and CT had Zemax's opposite sign, so a colour term
-shows as a sign slip here if it is that again.
+virtual_stop_US08964096-2) RayCrafter's CL and CT had Zemax's opposite sign; RayCrafter uses
+Zemax's since raycrafter 9f839931 (#232), so a colour sign slip means a RayCrafter older than that.
 """
 
 from __future__ import annotations
