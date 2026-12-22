@@ -31,7 +31,7 @@ from typing import Any
 
 import matplotlib.pyplot as plt
 from raycrafter import Bench
-from raycrafter.core import scene
+from raycrafter.core import mirror_outline, scene
 
 from evaluation_tools.designs import load_json
 from evaluation_tools.differences import largest
@@ -313,8 +313,12 @@ def straight_path(system: dict, project: dict) -> tuple[list[dict], list[dict], 
 def half_sizes_mm(mirror: dict) -> tuple[float, float]:
     """The half widths (x, y) a project's mirror should have in Zemax: across its tilt and
     along it, swapped where the light turns sideways (a tilt about y)."""
-    if mirror["shape"] == "rectangle":
+    if mirror["shape"] in ("rectangle", "ellipse_free"):  # a CRS scanner's oval: its own sizes
         across, along = mirror["width_mm"] / 2, mirror["length_mm"] / 2
+    elif mirror["shape"] == "polygon":
+        # A catalogue scanner's plate: the export writes the rectangle that holds it (raycrafter
+        # 53fcdc8), as far as it reaches from the axis point each way.
+        across, along = mirror_outline.half_extents_mm(mirror["outline_mm"])
     elif mirror["shape"] == "round":
         across = along = mirror["diameter_mm"] / 2
     else:  # RayCrafter's ellipse is sqrt(2) times longer along the tilt, at any incidence

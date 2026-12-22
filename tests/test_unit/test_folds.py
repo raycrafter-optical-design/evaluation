@@ -195,3 +195,18 @@ def test_an_off_axis_parabola_behind_a_mirror_keeps_its_written_radius() -> None
     surfaces, _, _ = folds.straight_path(system, project)
 
     assert [each["radius_mm"] for each in surfaces if each["material"] == "MIRROR"] == [-100.0]
+
+
+def test_a_scanner_plate_is_compared_as_the_rectangle_that_holds_it() -> None:
+    # The export writes a polygon plate as its enclosing rectangle (raycrafter 53fcdc8); it was
+    # taken for RayCrafter's sqrt(2) ellipse of diameter_mm.
+    plate = [[-4.0, -6.0], [4.0, -6.0], [4.0, 5.0], [-3.0, 6.0], [-4.0, 5.0]]
+    mirror = {"shape": "polygon", "outline_mm": plate, "diameter_mm": 25.4, "turn_deg": 90.0}
+
+    assert folds.half_sizes_mm(mirror) == (4.0, 6.0)
+
+
+def test_a_resonant_scanners_oval_is_compared_by_its_own_sizes() -> None:
+    mirror = {"shape": "ellipse_free", "width_mm": 6.0, "length_mm": 9.0, "turn_deg": 90.0}
+
+    assert folds.half_sizes_mm(mirror) == (3.0, 4.5)
