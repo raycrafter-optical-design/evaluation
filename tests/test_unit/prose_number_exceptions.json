@@ -39,8 +39,7 @@
  "asphere_ACL2520U": {
   "0.31": "pixel size of Zemax's Huygens MTF run, from Zemax's run settings and output",
   "512": "samples of Zemax's Huygens MTF run, from Zemax's run settings and output",
-  "6.3": "frequency step of Zemax's Huygens MTF run, worked out from its window",
-  "0.062": "the 1 deg Huygens MTF difference of run 5 (pupil 128 x 128), history; run 6's finer pupil gives 0.053"
+  "6.3": "frequency step of Zemax's Huygens MTF run, worked out from its window"
  },
  "asphere_Edmund67248": {
   "124": "window of Zemax's Huygens MTF run, from Zemax's run settings and output",
