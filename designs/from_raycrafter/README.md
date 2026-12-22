@@ -95,6 +95,15 @@ stopped, and every configuration, compared with RayCrafter's field at the same s
 (eps 0.3, Zemax's `OBSC`; its MTF and encircled energy are an annulus's) and an off-centre obstruction behind
 a fold mirror (`OBDC`), which checks the axes Zemax takes the decentre in.
 
+`plate_tilt_45deg_about_y` and `plate_tilt_30deg_about_x` (added 2026-12-22, raycrafter #425, group "Tilted plates in
+converging light") are the check of tilted flat plates: a Thorlabs AC254-100-A focusing an 11 mm beam (f/9.1) with a 2 mm
+N-BK7 window turned 45 degrees about y, or 30 degrees about x, in the converging light, the image plane just in front of
+the best focus. RayCrafter turns the plate about its centre and leaves what is behind it on the axis; the export writes
+coordinate breaks that turn the plate and carry Zemax's axis back, so Zemax must give RayCrafter's chief ray (the plate's
+shift: 0.670 mm in x, 0.396 mm in y), spot widths and Zernike astigmatism. Compared by
+`from_raycrafter/plate_tilt_comparison.py` (`"compare_plate_tilt"` in `design.json`); not yet run in Zemax.
+`python -m evaluation_tools.from_raycrafter.plate_tilt_designs` rebuilds their projects.
+
 Added 2026-12-16 (night batch), each built with the pinned RayCrafter's `Bench`:
 `newtonian_200mm_f5` (raycrafter #369, #377; group "Curved mirrors") is the Newtonian instrument, 200 mm
 F/5 at prime focus, its diagonal's offset off, its four spider vanes (at 45 degrees) written as a turned spider since raycrafter #418 (before, they were

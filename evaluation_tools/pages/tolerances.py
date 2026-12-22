@@ -498,6 +498,28 @@ SEIDEL = Tolerance(
     "Zemax prints Seidel coefficients to six decimals. S is 1e-5: no yardstick beyond printed "
     "precision, limits unchanged (evaluation #160).",
 )
+# ------------------------------------------------------------------ a tilted plate ---
+# Raycrafter #425 (stage 4), the limits Rob set for the check of a plate tilted in a converging
+# beam. The widths are of a spot of a few micrometres, so they are compared as percentages; the
+# floor is as for RMS_SPOT.
+PLATE_SPOT = Tolerance(
+    1.0,
+    10,
+    "%",
+    "The RMS radius and the x and y widths of the spot of a tilted plate (raycrafter #425): within "
+    "1 % is a match. Both tools trace Zemax's own pupil points, so they agree to 1e-4 % when the "
+    "plate is the same; S is 10 %, as RMS_SPOT.",
+    floor=1.5e-5,
+)
+PLATE_SHIFT = Tolerance(
+    1e-3,
+    1e-2,
+    "mm",
+    "The chief ray's landing point behind a tilted plate (raycrafter #425): within 1 µm is a "
+    "match. The shift of a 2 mm plate at 45 degrees is 670 µm, so 1 µm is 0.15 % of it, and a "
+    "sixth of an Airy radius at f/9. S is 10 µm, the width of the spot.",
+)
+
 # Zemax writes infinity as a large number (an exit pupil of a telecentric system: diameter 3e9,
 # position 1e10 mm); beyond this, and infinite in the tool, the two agree.
 ZEMAX_INFINITY = 1e8

@@ -26,6 +26,7 @@ from evaluation_tools.pages.footprint_section import footprint_figures_html, foo
 from evaluation_tools.pages.light_guide_rows import light_guide_rows, losses_html, method_html
 from evaluation_tools.pages.opd_probe_rows import opd_probe_rows
 from evaluation_tools.pages.output import write_page
+from evaluation_tools.pages.plate_tilt_section import plate_tilt_rows
 from evaluation_tools.pages.raycrafter_image_rows import (
     distortion_rows,
     extra_field_rows,
@@ -182,6 +183,7 @@ def verdict_rows(results: dict) -> list[dict]:
     rows += scan_configuration_rows(results.get("scan_configurations", []))
     rows += footprint_rows(results.get("footprints", []), mirrored_pupil(fields))
     rows += seidel_rows(results.get("seidel"))
+    rows += plate_tilt_rows(results.get("plate_tilt"))
     rows += spider_rows(results.get("spider"))
     if "per_ray_opd" in results:  # the ideal-lens probe (raycrafter #217)
         rows += opd_probe_rows(results["per_ray_opd"])

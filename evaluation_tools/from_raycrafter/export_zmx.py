@@ -23,6 +23,7 @@ import tempfile
 import warnings
 from pathlib import Path
 
+from optiland.paraxial_path import ParaxialDomainWarning
 from raycrafter import Bench
 
 from evaluation_tools.designs import load_json, single_file
@@ -58,6 +59,10 @@ def export_text(project: Path) -> str:
     # A flat window has no focal length: RayCrafter's check for an afocal output divides by its
     # zero power (numpy's warning). A design that has one says so, and only that is let through.
     expected_numpy = settings.get("export_expected_numpy_warnings", [])
+    # A tilted plate: RayCrafter's export reads first-order values (the afocal check, the exit
+    # pupil), which Optiland warns take the plate as straight (raycrafter #425). Only a design
+    # with a tilted plate says it expects this.
+    expects_first_order_warning = bool(settings.get("export_expected_first_order_warning"))
     bench = Bench(empty=True)
     bench.load_project(project)
 
@@ -69,6 +74,10 @@ def export_text(project: Path) -> str:
                 to_export.save_zmx(exported)
             for warning in raised:
                 if str(warning.message) in expected_numpy:
+                    continue
+                if expects_first_order_warning and issubclass(
+                    warning.category, ParaxialDomainWarning
+                ):
                     continue
                 if not only_expected(str(warning.message), expected):
                     warnings.warn(warning.message, warning.category, stacklevel=3)

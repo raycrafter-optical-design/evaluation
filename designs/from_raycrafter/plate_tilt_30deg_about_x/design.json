@@ -1,0 +1,19 @@
+{
+ "name": "plate_tilt_30deg_about_x",
+ "group": "plate_tilt",
+ "title": "A 2 mm plate turned 30 degrees about x, in converging light",
+ "summary": "A Thorlabs AC254-100-A focusing an 11 mm collimated beam of 550 nm light (f/9.1), with a 2 mm N-BK7 window, 25.4 mm across, turned 30 degrees about x 43 mm behind it, where the cone is 6 mm wide. The image plane is 0.05 mm in front of RayCrafter's best focus (z = 204.344 mm), where the plate's astigmatism makes the x and y widths of the spot differ.",
+ "tests": "A flat plate turned in a converging beam (raycrafter #425, the check of its stage 4): the beam's sideways shift in y and the astigmatism the plate adds. RayCrafter turns the plate about its centre and leaves the lens and the image on the axis; its export writes coordinate breaks that turn the plate and carry the axis back, so Zemax's image must match RayCrafter's with nothing behind the plate moved.",
+ "raycrafter_issues": [
+  425
+ ],
+ "raycrafter_project": "plate_tilt_30deg_about_x.raycrafter",
+ "zmx": "plate_tilt_30deg_about_x.zmx",
+ "wavelengths_um": [
+  0.55
+ ],
+ "lede": "A flat plate turned about x, which shifts the beam in y, in a converging beam. Not yet run in Zemax: it must give RayCrafter's chief ray, spot widths and Zernike astigmatism.",
+ "findings": [],
+ "compare_plate_tilt": true,
+ "export_expected_first_order_warning": true
+}

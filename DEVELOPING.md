@@ -159,6 +159,9 @@ evaluation_tools/
                              zemax_analyses.json/.md (needs RayCrafter's catalogue cylinders: PYTHONPATH until the pin)
     step_checks.py           their `chromatic`, `optimise` and `sections` steps against RayCrafter's numbers, and the
                              passes of zemax_analyses.md; writes <design>/zemax_step_checks.json (not read by the pages yet)
+    plate_tilt_designs.py, plate_tilt_comparison.py   a flat plate tilted in converging light (raycrafter #425): the
+                             two .raycrafter, and the chief ray, spot widths and Zernike Z4-Z6 against Zemax's (design.json
+                             `"compare_plate_tilt"`; rows in pages/plate_tilt_section.py)
     spider_comparison.py     Bench.psf's fraction_through and the obstruction's rule against Zemax's spider step
     saved_shapes.py          what Zemax's saved_by_zemax.zmx holds and system.json does not, for the prescription:
                              a toroid's radius of rotation (a cylinder turned by 90), SQAP rectangles, OBSC obstructions

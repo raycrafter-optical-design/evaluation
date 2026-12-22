@@ -107,6 +107,18 @@ uv run make_zemax_reference.py oap_MPD129_real_ray_aiming mirror_fixed_diam_no_a
 uv run make_zemax_reference.py oap_MPD129_real_ray_aiming mirror_fixed_diam_no_aperture mirror_fixed_diam_clap_control
 ```
 
+## A tilted plate in converging light (`plate_tilt_*`, raycrafter #425)
+
+Two designs in `designs/from_raycrafter/`: a 2 mm N-BK7 plate turned 45 degrees about y and 30 degrees about x behind
+an AC254-100-A. Ordinary runs (no new step; `fields.csv`, `rays_at_image.csv` and `zernike_standard.txt` hold what is
+read). Each design's `zemax_analyses.md` has RayCrafter's expected numbers and the pass rule. In the `from_zemax`
+folder:
+
+```
+uv run make_zemax_reference.py plate_tilt_45deg_about_y plate_tilt_30deg_about_x --list
+uv run make_zemax_reference.py plate_tilt_45deg_about_y plate_tilt_30deg_about_x
+```
+
 ## Light guides (`light_guide_*`, raycrafter #330)
 
 Four fibre-end designs in `designs/from_raycrafter/`. Zemax is not asked for its field analyses (a

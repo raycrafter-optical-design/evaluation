@@ -65,6 +65,7 @@ from evaluation_tools.from_raycrafter.overlays import (
     per_mm,
     widen_to_include,
 )
+from evaluation_tools.from_raycrafter.plate_tilt_comparison import compare_plate_tilt
 from evaluation_tools.from_raycrafter.scan_configurations import (
     compare_configurations,
     put_scanners_at_rest,
@@ -719,6 +720,9 @@ class Comparison:
         seidel = compare_seidel(self.design_dir, self.bench)
         if seidel:  # designs that ask for Zemax's Seidel table (raycrafter #381)
             result["seidel"] = seidel
+        plate_tilt = compare_plate_tilt(self.design_dir, self.bench)
+        if plate_tilt:  # designs with a tilted plate in a converging beam (raycrafter #425)
+            result["plate_tilt"] = plate_tilt
         spider = compare_spider(self.design_dir, self.bench)
         if spider:  # designs with a spider checked by rays (raycrafter #393)
             result["spider"] = spider
