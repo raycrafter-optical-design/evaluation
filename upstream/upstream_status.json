@@ -165,8 +165,8 @@
    "importance": "low"
   },
   "32": {
-   "status": "unfiled",
-   "note": "Issue text ready (#95), checked 2026-12-22; PR diffs prepared.",
+   "status": "filed",
+   "note": "Filed 2026-12-22: issue #1428 and our PR #1429 (open).",
    "found": "2026-12-03",
    "complexity": "medium",
    "importance": "high"

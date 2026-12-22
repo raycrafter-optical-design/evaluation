@@ -750,11 +750,11 @@ On main this raises `ValueError: Surface 1: glass SF5 is not in the GCAT catalog
 
 **Symptom, writing:** the writer saves it as `GLAS MODEL ...` with nd and Vd recomputed; see #47.
 
-## 32. The Zemax reader takes OpticStudio's placeholder nd/vd for the glass's own — CONFIRMED, issue and PR ready
+## 32. The Zemax reader takes OpticStudio's placeholder nd/vd for the glass's own — CONFIRMED, filed (optiland#1428, PR #1429)
 
-**Tracked in:** [#95](https://github.com/raycrafter-optical-design/evaluation/issues/95) (PR ready, diffs in `upstream/patches/`).
+**Tracked in:** [#95](https://github.com/raycrafter-optical-design/evaluation/issues/95).
 
-**Upstream:** not filed. Related upstream: #722 (the nd/vd round-trip rule), #942 (strict resolution from the file's GCAT), #952 (AGF catalogues, `agf_dirs`).
+**Upstream:** filed 2026-12-22 as [#1428](https://github.com/optiland/optiland/issues/1428), with our fix [PR #1429](https://github.com/optiland/optiland/pull/1429) (branch `fix/zemax-placeholder-nd-vd-1428` on our fork, on `master` c866836a; open). Related upstream: #722 (the nd/vd round-trip rule), #942 (strict resolution from the file's GCAT), #952 (AGF catalogues, `agf_dirs`).
 
 **Symptom:** `US02158507-1` and `US08964096-2` have `GCAT SCHOTT SUMITA` and name `BK7`, `K50`, `BASF2`, `LASFN8`. OpticStudio resolves a name in the GCAT catalogues in order. The nd and vd on a catalogue glass's GLAS line are placeholders (`1.5 4.0E+1`), but Optiland picks among the catalogues by closeness to them, so BK7 becomes Sumita's K-BK7 (1.51633) instead of Schott's (1.5168), 4.7e-4 lower (0.6.3 and main alike). `K50` (OpticStudio: SUMITA K-PBK50) is 7e-5 off in the database data; `LASFN8` (K-LaSFn8) is 3.3e-6 off, the same AGF-against-refractiveindex.info family as B270 (#80). (An earlier version of this entry said the file lists only SCHOTT; it lists `SCHOTT SUMITA`.)
 
