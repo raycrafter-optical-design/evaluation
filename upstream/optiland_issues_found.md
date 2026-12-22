@@ -935,13 +935,15 @@ Also: the *Seidel coefficients, sizes* row fails because of the r^4 term (entry 
 
 **Tracked in:** [#218](https://github.com/raycrafter-optical-design/evaluation/issues/218).
 
-**Upstream:** not filed. No existing report found (searched "polygon aperture zemax", "aperture silently dropped", "save_zemax_file aperture", "UnionAperture export"). Same on 0.6.3 and master 275821ce.
+**Upstream:** not filed. No existing report found (searched "polygon aperture zemax", "aperture silently dropped", "save_zemax_file aperture", "UnionAperture export"; again on 2026-12-22). Same on 0.6.3, 0.7.0 and master ac229d06. Issue text and PR ready.
 
 **File:** `optiland/fileio/zemax/writer/encoder.py`, `ZemaxFileEncoder._encode_physical_aperture`: an aperture that is none of the kinds it knows falls through.
 
-**Symptom:** a `PolygonAperture`, or a union such as a disc and a rectangle, is left out of the `.zmx` with no error or warning, so the file describes an unclipped surface. On 0.6.3 a `RectangularAperture` is also written as a circle and an `EllipticalAperture` dropped; [PR #954](https://github.com/optiland/optiland/pull/954) fixes those two on master (unreleased).
+**Symptom:** a `PolygonAperture`, or a union such as a disc and a rectangle, is left out of the `.zmx` with no error or warning, so the file describes an unclipped surface. On 0.6.3 a `RectangularAperture` is also written as a circle and an `EllipticalAperture` dropped; [PR #954](https://github.com/optiland/optiland/pull/954) fixes those two in 0.7.0.
 
-**Repro:** [`repro_zemax_writer_drops_apertures.py`](repro_zemax_writer_drops_apertures.py). No PR: whether to raise or warn is the maintainers' choice.
+**Repro:** [`repro_zemax_writer_drops_apertures.py`](repro_zemax_writer_drops_apertures.py).
+
+**Fix:** raise `NotImplementedError` naming the surface and aperture type, and write no file; an `UnclippedAperture` blocks no rays and is still left out silently. An error rather than a warning because the file would be a different lens, and the writer already raises for a geometry it cannot write; the CODE V writer warns, so the maintainers may prefer that. [`patches/zemax_writer_unsupported_apertures.master.patch`](patches/zemax_writer_unsupported_apertures.master.patch) (with tests; against `master` ac229d06) and [`.0.6.3.patch`](patches/zemax_writer_unsupported_apertures.0.6.3.patch).
 
 ## Meanings that differ from Zemax's (not bugs), found with the TWINKLE designs
 

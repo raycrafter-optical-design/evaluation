@@ -1,0 +1,64 @@
+diff --git a/optiland/fileio/zemax/writer/encoder.py b/optiland/fileio/zemax/writer/encoder.py
+index e9c01ed..e1d9837 100644
+--- a/optiland/fileio/zemax/writer/encoder.py
++++ b/optiland/fileio/zemax/writer/encoder.py
+@@ -180,9 +180,9 @@ class ZemaxFileEncoder:
+         for idx in sorted(self._model.surfaces.keys()):
+             raw = self._model.surfaces[idx]
+             lines.append(f"SURF {idx}")
+-            self._encode_surface(lines, raw)
++            self._encode_surface(lines, raw, idx)
+ 
+-    def _encode_surface(self, lines: list[str], raw: dict[str, Any]) -> None:
++    def _encode_surface(self, lines: list[str], raw: dict[str, Any], idx: int) -> None:
+         surf_type = raw.get("TYPE", "STANDARD")
+         lines.append(f"  TYPE {surf_type}")
+ 
+@@ -199,7 +199,7 @@ class ZemaxFileEncoder:
+         self._encode_conic(lines, raw)
+         self._encode_glass_line(lines, raw)
+         self._encode_diameter(lines, raw)
+-        self._encode_physical_aperture(lines, raw)
++        self._encode_physical_aperture(lines, raw, idx)
+         self._encode_parameters(lines, raw)
+ 
+     def _encode_thickness(self, lines: list[str], raw: dict[str, Any]) -> None:
+@@ -224,7 +224,9 @@ class ZemaxFileEncoder:
+         if diam is not None:
+             lines.append(f"  DIAM {_fmt(float(diam))}")
+ 
+-    def _encode_physical_aperture(self, lines: list[str], raw: dict[str, Any]) -> None:
++    def _encode_physical_aperture(
++        self, lines: list[str], raw: dict[str, Any], idx: int
++    ) -> None:
+         clap = raw.get("CLAP")
+         if clap is None:
+             return
+@@ -238,6 +240,12 @@ class ZemaxFileEncoder:
+                 )
+         elif hasattr(clap, "x_min"):
+             lines.append(f"  CLAP {_fmt(0.0)} {_fmt(float(clap.x_max))}")
++        else:
++            # Leaving it out would save a lens that clips no rays here.
++            raise NotImplementedError(
++                f"Surface {idx}: aperture type '{type(clap).__name__}' "
++                "is not supported by the Zemax writer."
++            )
+ 
+     def _encode_parameters(self, lines: list[str], raw: dict[str, Any]) -> None:
+         for i in range(1, 17):
+diff --git a/optiland/fileio/zemax/writer/exporter.py b/optiland/fileio/zemax/writer/exporter.py
+index 9819639..9b291ee 100644
+--- a/optiland/fileio/zemax/writer/exporter.py
++++ b/optiland/fileio/zemax/writer/exporter.py
+@@ -34,8 +34,8 @@ def save_zemax_file(optic: Optic, filepath: str) -> None:
+         filepath: Destination path (should end in ``.zmx``).
+ 
+     Raises:
+-        NotImplementedError: If the optic contains a surface type not yet
+-            supported by the writer.
++        NotImplementedError: If the optic contains a surface type or a surface
++            aperture not yet supported by the writer.
+         ValueError: If a coordinate system cannot be decomposed into
+             COORDBRK surfaces.
+     """
