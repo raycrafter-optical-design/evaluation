@@ -13,7 +13,8 @@ the beam as ``add_lens`` places it) and/or an ideal (paraxial) lens:
   mixed by the stop shift through the ideal lens (S2, S3 and S5 appear from 0).
 - ``seidel_ideal_into_water``: an ideal lens of f = 100 mm with water behind it, the F, d and C
   lines (486.13, 587.56 and 656.27 nm) of a 10 mm beam, and a second field at 3 degrees. The
-  focus moves with the water's index, so CL = -1.12e-3 mm; CT = 0.
+  focus moves with the water's index, so CL = 1.12e-3 mm; CT = -1.18e-3 mm
+  (the light turns towards the axis on entering the water, by an angle that varies with colour).
 
 The image plane does not enter the coefficients. The ``.raycrafter`` files are saved by whichever
 RayCrafter runs this (the pin saves what the branch with the ideal-lens Seidel terms does); the
@@ -85,9 +86,8 @@ def ideal_into_water() -> Bench:
     degrees."""
     bench = Bench(empty=True)
     bench.add_paraxial_lens(100.0, front_z_mm=10.0, diameter_mm=25.4)
-    # The source is at the lens, so RayCrafter's optic has the object space in water too (a
-    # source 20 mm in front would keep it in air, but then the stop is 20 mm in front of the lens,
-    # where RayCrafter's Seidel code does not put it: raycrafter #232 part 2).
+    # The source is at the lens, with air in front of it (raycrafter #521: until then its optic had
+    # the object space in water too).
     bench.set_field(0, diameter_mm=10.0, angle_deg=0.0, wavelength_nm=WATER_LINES_NM[1])
     # Field 0 stays the d line (Seidel's wavelength); F and C are the other two wavelengths.
     for wavelength_nm in (WATER_LINES_NM[0], WATER_LINES_NM[2]):

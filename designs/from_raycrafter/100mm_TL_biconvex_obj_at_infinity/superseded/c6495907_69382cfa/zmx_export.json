@@ -1,0 +1,11 @@
+{
+ "raycrafter": "100mm_TL_biconvex_obj_at_infinity.raycrafter",
+ "raycrafter_sha256": "9f99c4eb4d242320d8d37fff8c49b2052d1f268252be65fed7a7e50542c9bf73",
+ "zmx": "100mm_TL_biconvex_obj_at_infinity.zmx",
+ "zmx_sha256": "69382cfa9c90a472217f207fb5dd9d058279a9ae29eee7a503bb8efe9c621cb3",
+ "versions": {
+  "optiland": "0.7.0",
+  "raycrafter": "0.0.16.dev616+gc6495907b",
+  "raycrafter_commit": "c6495907bb43bc7f6528fd9dda1fa8ffd3a66629"
+ }
+}

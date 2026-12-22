@@ -1,8 +1,8 @@
 {
  "versions": {
   "optiland": "0.7.0",
-  "raycrafter": "0.0.16.dev616+gc6495907b",
-  "raycrafter_commit": "c6495907bb43bc7f6528fd9dda1fa8ffd3a66629"
+  "raycrafter": "0.1.1.dev557+g92b197487",
+  "raycrafter_commit": "92b19748771213eaaa5a8ed03c82953e33561d2d"
  },
  "raycrafter_branch": "dev (not the release on PyPI)",
  "import_notes": [
@@ -280,7 +280,13 @@
      "raycrafter_on_grid_reversed": 0.9966309598838403,
      "zemax_huygens_grid_peak": 0.996865927665,
      "zemax_wavefront_map_strehl": 0.9971993708850252,
-     "same_wavefront_map_elsewhere": []
+     "same_wavefront_map_elsewhere": [
+      {
+       "design": "fold_SMOD45",
+       "zemax_huygens": 0.997,
+       "exit_pupil_position_mm": 76.35448526311743
+      }
+     ]
     }
    },
    {
@@ -507,7 +513,13 @@
      "raycrafter_on_grid_reversed": 0.9472712095849927,
      "zemax_huygens_grid_peak": 0.942586142219,
      "zemax_wavefront_map_strehl": 0.9334692388499302,
-     "same_wavefront_map_elsewhere": []
+     "same_wavefront_map_elsewhere": [
+      {
+       "design": "fold_SMOD45",
+       "zemax_huygens": 0.936,
+       "exit_pupil_position_mm": 76.35448526311743
+      }
+     ]
     }
    },
    {
@@ -734,7 +746,13 @@
      "raycrafter_on_grid_reversed": 0.8547070240952124,
      "zemax_huygens_grid_peak": 0.8428239722,
      "zemax_wavefront_map_strehl": 0.8372009818803311,
-     "same_wavefront_map_elsewhere": []
+     "same_wavefront_map_elsewhere": [
+      {
+       "design": "fold_SMOD45",
+       "zemax_huygens": 0.835,
+       "exit_pupil_position_mm": 76.35448526311743
+      }
+     ]
     }
    },
    {
@@ -961,7 +979,13 @@
      "raycrafter_on_grid_reversed": 0.8108501333206725,
      "zemax_huygens_grid_peak": 0.793488521006,
      "zemax_wavefront_map_strehl": 0.7845455988356748,
-     "same_wavefront_map_elsewhere": []
+     "same_wavefront_map_elsewhere": [
+      {
+       "design": "fold_SMOD45",
+       "zemax_huygens": 0.784,
+       "exit_pupil_position_mm": 76.35448526311743
+      }
+     ]
     }
    },
    {
@@ -1188,7 +1212,13 @@
      "raycrafter_on_grid_reversed": 0.40407352528771484,
      "zemax_huygens_grid_peak": 0.328328938265,
      "zemax_wavefront_map_strehl": 0.3078706449616354,
-     "same_wavefront_map_elsewhere": []
+     "same_wavefront_map_elsewhere": [
+      {
+       "design": "fold_SMOD45",
+       "zemax_huygens": 0.308,
+       "exit_pupil_position_mm": 76.35448526311743
+      }
+     ]
     }
    }
   ],

@@ -2,10 +2,10 @@
  "raycrafter": "apodization_uniform.raycrafter",
  "raycrafter_sha256": "fbd0554fc64e3b7d4edf394e8652ee09059678e706d6ab2e0a895a49de241688",
  "zmx": "apodization_uniform.zmx",
- "zmx_sha256": "54964a844fa8993a49a9beacc5f4b9ebd13c427c16fcbf24e3abdd7015de4c25",
+ "zmx_sha256": "a9c887d7a5130ac259f83c446fa445878140c6503da92e801ecd1739375dab46",
  "versions": {
   "optiland": "0.7.0",
-  "raycrafter": "0.0.16.dev616+gc6495907b",
-  "raycrafter_commit": "c6495907bb43bc7f6528fd9dda1fa8ffd3a66629"
+  "raycrafter": "0.1.1.dev557+g92b197487",
+  "raycrafter_commit": "92b19748771213eaaa5a8ed03c82953e33561d2d"
  }
 }

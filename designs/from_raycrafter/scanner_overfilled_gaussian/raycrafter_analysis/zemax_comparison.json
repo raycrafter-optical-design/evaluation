@@ -1,8 +1,8 @@
 {
  "versions": {
   "optiland": "0.7.0",
-  "raycrafter": "0.0.16.dev616+gc6495907b",
-  "raycrafter_commit": "c6495907bb43bc7f6528fd9dda1fa8ffd3a66629",
+  "raycrafter": "0.1.1.dev557+g92b197487",
+  "raycrafter_commit": "92b19748771213eaaa5a8ed03c82953e33561d2d",
   "zospy": "2.2.0",
   "opticstudio": "24.1.3"
  },
@@ -151,9 +151,10 @@
     "zemax_all_traced": 204
    },
    "divergence_urad": {
-    "zemax": 6.659551664682299e-12,
+    "zemax": 6.634220710178064e-12,
     "raycrafter": 1.3962087266440847e-10
    },
+   "zemax_afocal_spot_urad": 6.659551664682299e-12,
    "rays_compared": 127,
    "ray_position_worst_difference_mm": 1.3323138880397957e-14,
    "ray_slope_worst_difference": 1.8054463245622665e-16
@@ -184,6 +185,7 @@
     "zemax": 3.084552100126979e-12,
     "raycrafter": 2.3519194991880104e-12
    },
+   "zemax_afocal_spot_urad": 3.084552100126979e-12,
    "rays_compared": 127,
    "ray_position_worst_difference_mm": 5.551184511631146e-15,
    "ray_slope_worst_difference": 1.1379786002407855e-17
@@ -211,9 +213,10 @@
     "zemax_all_traced": 204
    },
    "divergence_urad": {
-    "zemax": 9.078573281818778e-12,
+    "zemax": 9.044041233822348e-12,
     "raycrafter": 1.478926969932116e-11
    },
+   "zemax_afocal_spot_urad": 9.078573281818778e-12,
    "rays_compared": 127,
    "ray_position_worst_difference_mm": 6.233089088255905e-15,
    "ray_slope_worst_difference": 6.973502068242161e-17

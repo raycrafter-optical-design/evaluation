@@ -15,7 +15,7 @@
  "wavelengths_um": [
   0.79
  ],
- "lede": "The parabolic scan engine, every scan position a Zemax configuration. Zemax stopped every ray of the earlier exports (raycrafter #367): started at the first parabola's focus, it met the paraboloid at its other point. The export now starts the ray on the face; its run is pending.",
+ "lede": "The parabolic scan engine, every scan position a Zemax configuration. RayCrafter matches Zemax at all 25 positions: chief rays, rays one by one, and the divergence of the leaving light. Partial: the angular magnification.",
  "findings": [],
  "export_leaves_out": [
   "- which lenses form an assembly (they come back as separate lenses)",

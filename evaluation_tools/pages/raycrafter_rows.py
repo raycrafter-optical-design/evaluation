@@ -514,8 +514,8 @@ def scan_configuration_rows(entries: list[dict]) -> list[dict]:
                 "Scan positions: divergence of the leaving light",
                 [entry["divergence_urad"]["raycrafter"] for entry in entries],
                 [entry["divergence_urad"]["zemax"] for entry in entries],
-                note + ". RayCrafter: RMS angle to the mean direction. Zemax: its RMS spot "
-                "radius, which is an angle when the image space is afocal",
+                note + ". Both: RMS angle to the beam's mean direction. Zemax: its afocal RMS spot "
+                "radius, less the stretch of a tilted beam on a flat surface, from its own rays",
                 tolerance=tolerances.DIVERGENCE,
                 floor_text=f"{tolerances.DIVERGENCE.floor:g} urad",
             )

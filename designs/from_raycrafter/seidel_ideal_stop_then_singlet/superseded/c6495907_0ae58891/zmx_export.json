@@ -1,0 +1,11 @@
+{
+ "raycrafter": "seidel_ideal_stop_then_singlet.raycrafter",
+ "raycrafter_sha256": "d5e0b385cb8d34b8d71ae43fedb5d02bc09f1d6a4e8c2e11943d2e2a258ece7c",
+ "zmx": "seidel_ideal_stop_then_singlet.zmx",
+ "zmx_sha256": "0ae58891138bd8f4b24b2751d34e78ff8cee5145a6d5cc1bd35f74eaf1e797c8",
+ "versions": {
+  "optiland": "0.7.0",
+  "raycrafter": "0.0.16.dev616+gc6495907b",
+  "raycrafter_commit": "c6495907bb43bc7f6528fd9dda1fa8ffd3a66629"
+ }
+}

@@ -46,7 +46,7 @@ def test_the_export_has_the_boxs_placeholder_where_the_boxs_planes_are(name):
     assert splice.placeholder_parts(text) == [PART]
     blocks = splice.split_surfaces(text)[1]
     # object, stop at the source plane, the lenses; then the placeholder and the image surface
-    first = next(n for n, block in enumerate(blocks) if splice.comment_of(block))
+    first = splice.placeholder_at(blocks, PART)
     gaps = [splice.thickness_of(block) for block in blocks]
     input_z = box.front_z_mm - surrogate.lens_front_z_mm
     assert gaps[first : first + 3] == pytest.approx(

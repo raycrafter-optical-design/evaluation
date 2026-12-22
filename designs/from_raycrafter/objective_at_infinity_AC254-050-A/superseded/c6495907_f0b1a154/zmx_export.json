@@ -1,0 +1,11 @@
+{
+ "raycrafter": "objective_at_infinity_AC254-050-A.raycrafter",
+ "raycrafter_sha256": "27d1253510edeedae5a5585a4dbf61a48063a3dc61bdeaedd35c8a1da53d339e",
+ "zmx": "objective_at_infinity_AC254-050-A.zmx",
+ "zmx_sha256": "f0b1a154ee0e775e12006c6e25e3df8f97efa42fbd1674a79337c18925d591b9",
+ "versions": {
+  "optiland": "0.7.0",
+  "raycrafter": "0.0.16.dev616+gc6495907b",
+  "raycrafter_commit": "c6495907bb43bc7f6528fd9dda1fa8ffd3a66629"
+ }
+}

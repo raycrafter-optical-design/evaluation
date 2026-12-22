@@ -1,0 +1,11 @@
+{
+ "raycrafter": "Galilean_beam_expander.raycrafter",
+ "raycrafter_sha256": "cd981a50bb95614132fd4b9544031b805a779ead2deba2fcb1140ffe0e90adbb",
+ "zmx": "Galilean_beam_expander.zmx",
+ "zmx_sha256": "1b15ad82c3ce9ec7131292a4697946f69a822dad98eda058152c53b4627408ac",
+ "versions": {
+  "optiland": "0.7.0",
+  "raycrafter": "0.0.16.dev616+gc6495907b",
+  "raycrafter_commit": "c6495907bb43bc7f6528fd9dda1fa8ffd3a66629"
+ }
+}

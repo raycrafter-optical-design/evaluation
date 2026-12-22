@@ -41,9 +41,18 @@ from evaluation_tools.from_raycrafter.folds import LAYOUTS_FOLDER
 from evaluation_tools.versions import versions
 
 SUPERSEDED_FOLDER = "superseded"
-# What a ZMX file cannot hold that changes nothing optical: RayCrafter's warning about it alone
-# is expected. Anything else it says it left out is not.
-COSMETIC_LEFT_OUT = ["- the fields' colours"]
+# What a ZMX file cannot hold that changes nothing optical: a RayCrafter warning that lists only
+# these is expected. Anything else it says it left out is not.
+COSMETIC_LEFT_OUT = [
+    "- the fields' colours",
+    "- the number of rays drawn for each field",
+    "- the names given to elements (only mirrors keep theirs, in plain ASCII)",
+    "- the tolerances",
+    "- which gaps are locked",
+    "- the open apertures (they block no light, so the file has no surface there)",
+    "- which side of the axis each field is on (the design is the same on both sides, so only the "
+    "size of each angle or height is written, once)",
+]
 NUMBER_TOLERANCE = 1e-10  # relative; another platform rounds the last digits differently
 
 

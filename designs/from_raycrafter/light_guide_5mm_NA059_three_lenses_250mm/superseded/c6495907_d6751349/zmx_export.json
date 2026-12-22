@@ -1,0 +1,11 @@
+{
+ "raycrafter": "light_guide_5mm_NA059_three_lenses_250mm.raycrafter",
+ "raycrafter_sha256": "bde19a94d5db4aba620dbfaf737fbe2bb79c60609d9dd3857bbbc194220a31a5",
+ "zmx": "light_guide_5mm_NA059_three_lenses_250mm.zmx",
+ "zmx_sha256": "d6751349f68613e56cca77da494a5fdc0c5cfde9f99a540dab69b404689723ce",
+ "versions": {
+  "optiland": "0.7.0",
+  "raycrafter": "0.0.16.dev616+gc6495907b",
+  "raycrafter_commit": "c6495907bb43bc7f6528fd9dda1fa8ffd3a66629"
+ }
+}

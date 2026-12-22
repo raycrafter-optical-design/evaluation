@@ -2,10 +2,10 @@
  "raycrafter": "asphere_Edmund67248.raycrafter",
  "raycrafter_sha256": "22ea200485d147f33fbe7ca61b813f1e1927e909ec2665603ce59d1f1eed2774",
  "zmx": "asphere_Edmund67248.zmx",
- "zmx_sha256": "82c35e1d30491f1bbe7eb4ef7760b7a3f348a7b8abefba2e8301574333d64a6f",
+ "zmx_sha256": "3eca629ec32743aa31c16df89d7ffee97d4a747ffc15d68c509d6fb0fec118a7",
  "versions": {
   "optiland": "0.7.0",
-  "raycrafter": "0.0.16.dev616+gc6495907b",
-  "raycrafter_commit": "c6495907bb43bc7f6528fd9dda1fa8ffd3a66629"
+  "raycrafter": "0.1.1.dev557+g92b197487",
+  "raycrafter_commit": "92b19748771213eaaa5a8ed03c82953e33561d2d"
  }
 }

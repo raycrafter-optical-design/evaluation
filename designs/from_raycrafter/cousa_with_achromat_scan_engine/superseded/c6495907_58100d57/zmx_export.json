@@ -1,0 +1,11 @@
+{
+ "raycrafter": "cousa_with_achromat_scan_engine.raycrafter",
+ "raycrafter_sha256": "5054ea8628d30cccbebe39ca8f454cc5f1dce9415fee9d9084870ec4a73eff9b",
+ "zmx": "cousa_with_achromat_scan_engine.zmx",
+ "zmx_sha256": "58100d57d919310b2e01dd480a8354349554199d0c4249b29d51412219ac6532",
+ "versions": {
+  "optiland": "0.7.0",
+  "raycrafter": "0.0.16.dev616+gc6495907b",
+  "raycrafter_commit": "c6495907bb43bc7f6528fd9dda1fa8ffd3a66629"
+ }
+}

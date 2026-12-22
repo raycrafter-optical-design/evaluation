@@ -11,9 +11,9 @@ reading of CL and CT is written against the text of the earlier runs, not yet ag
 
 An ideal (paraxial) lens of f = 100 mm with water behind it, under a 10 mm collimated beam in the F, d and C lines
 (486.13, 587.56 and 656.27 nm; d is the primary), fields 0 and 3 degrees; the image plane at the paraxial focus of the
-d line in water (z = 143.34 mm). The source is at the lens, so RayCrafter's optic has the object space in water too
-(its optic puts the medium behind the first element in front of it when the source gap is zero); the export writes
-the same, a model glass fitted to the water's index at the three lines on the object and the `PARAXIAL` surface.
+d line in water (z = 143.34 mm). The source is at the lens, in air (exports made before raycrafter #521 had water
+in front of the lens too); the export writes the water as a model glass, fitted to its index at the three lines, on the
+`PARAXIAL` surface.
 Rebuilt by `uv run python -m evaluation_tools.from_raycrafter.seidel_ideal_designs`.
 
 ## What is tested ([raycrafter #232](https://github.com/raycrafter-optical-design/raycrafter/issues/232), part 3)
@@ -28,7 +28,7 @@ RayCrafter's (one Zemax surface for each RayCrafter row, then the image).
 
 | Surface | S1 to S5 | CL | CT |
 |---|---|---|---|
-| Paraxial f = 100 mm (Zemax STO), and the sum | 0 | +1.121066e-3 mm | 0 |
+| Paraxial f = 100 mm (Zemax STO), and the sum | 0 | +1.121066e-3 mm | -1.17505e-3 mm |
 
 RayCrafter's CL = h (dn u - dn' u'), with dn the index at the shortest wavelength (F) less that at the longest (C):
 in water the focus moves by f (n'_F - n'_C) = CL / (n' u'^2), as raycrafter's `test_seidel_ideal_lens` checks.

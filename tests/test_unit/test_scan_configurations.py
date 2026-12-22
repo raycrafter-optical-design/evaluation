@@ -289,3 +289,22 @@ def test_the_divergence_of_scan_positions_has_a_floor_in_urad(pairs, result):
     rows = scan_configuration_rows(divergence_entries(pairs))
     (divergence,) = [each for each in rows if "divergence" in each["label"]]
     assert divergence["result"] == result
+
+
+@pytest.mark.parametrize(
+    ("tilt_deg", "stretch"),
+    [(0.0, 1.0), (10.0, np.sqrt((1 + 1 / np.cos(np.radians(10.0)) ** 2) / 2))],
+)
+def test_the_stretch_of_a_tilted_beam_on_a_flat_surface_is_found_from_its_rays(tilt_deg, stretch):
+    """A round, narrow cone leaving at an angle (raycrafter #500): 1 / cos in one plane only."""
+    around = np.linspace(0.0, 2 * np.pi, 24, endpoint=False)
+    x, y, z = 1e-5 * np.cos(around), 1e-5 * np.sin(around), np.ones(24)
+    tilt = np.radians(tilt_deg)
+    rays = {
+        "L": x * np.cos(tilt) + z * np.sin(tilt),
+        "M": y,
+        "N": z * np.cos(tilt) - x * np.sin(tilt),
+        "vignetteCode": np.zeros(24),
+        "X": np.zeros(24),
+    }
+    assert scan_configurations.afocal_spot_stretch(rays) == pytest.approx(stretch, rel=1e-6)

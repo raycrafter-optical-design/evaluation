@@ -1,0 +1,11 @@
+{
+ "raycrafter": "immersion_diamond_window.raycrafter",
+ "raycrafter_sha256": "b4eefe7c1dfdfff50477633dd5142e38df824cc8919d4b59df66cf7e111a3c55",
+ "zmx": "immersion_diamond_window.zmx",
+ "zmx_sha256": "5e3e58789f33396709dbe0817d2200cee576ae373f31f40696c8550ab03fcb73",
+ "versions": {
+  "optiland": "0.7.0",
+  "raycrafter": "0.0.16.dev616+gc6495907b",
+  "raycrafter_commit": "c6495907bb43bc7f6528fd9dda1fa8ffd3a66629"
+ }
+}

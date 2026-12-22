@@ -1,0 +1,11 @@
+{
+ "raycrafter": "fold_periscope.raycrafter",
+ "raycrafter_sha256": "a3350f5ea52fe1c64506a91681928f5d9d0bf08a83a437112b8d5d40c49b3717",
+ "zmx": "fold_periscope.zmx",
+ "zmx_sha256": "a74a6fbf6d6a9da4f6eb808f63dbccf2a77797d0570ce170a2be11d387764bcf",
+ "versions": {
+  "optiland": "0.7.0",
+  "raycrafter": "0.0.16.dev616+gc6495907b",
+  "raycrafter_commit": "c6495907bb43bc7f6528fd9dda1fa8ffd3a66629"
+ }
+}

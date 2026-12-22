@@ -1,0 +1,11 @@
+{
+ "raycrafter": "clipped_negative_lens.raycrafter",
+ "raycrafter_sha256": "e97c9c86e026ed228bd4bb58520caee0c6fe30c32b23d1df2140abc65de523c1",
+ "zmx": "clipped_negative_lens.zmx",
+ "zmx_sha256": "17adb4c8f42c550644a9e401e4fd87a3c6a96877e7d5b2a54d8d5fec74645520",
+ "versions": {
+  "optiland": "0.7.0",
+  "raycrafter": "0.0.16.dev616+gc6495907b",
+  "raycrafter_commit": "c6495907bb43bc7f6528fd9dda1fa8ffd3a66629"
+ }
+}

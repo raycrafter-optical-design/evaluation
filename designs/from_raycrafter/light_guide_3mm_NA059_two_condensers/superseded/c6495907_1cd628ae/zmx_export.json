@@ -1,0 +1,11 @@
+{
+ "raycrafter": "light_guide_3mm_NA059_two_condensers.raycrafter",
+ "raycrafter_sha256": "d6cf27e248c65bb37af3103dc5b2ef3ff837d1f27b73643bd212444e2c72f3e3",
+ "zmx": "light_guide_3mm_NA059_two_condensers.zmx",
+ "zmx_sha256": "1cd628aeeb1697c5e23f1755c3c39737770de7064f415aeaab26c035de1e0f10",
+ "versions": {
+  "optiland": "0.7.0",
+  "raycrafter": "0.0.16.dev616+gc6495907b",
+  "raycrafter_commit": "c6495907bb43bc7f6528fd9dda1fa8ffd3a66629"
+ }
+}

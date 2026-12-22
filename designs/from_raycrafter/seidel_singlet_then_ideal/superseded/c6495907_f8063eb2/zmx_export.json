@@ -1,0 +1,11 @@
+{
+ "raycrafter": "seidel_singlet_then_ideal.raycrafter",
+ "raycrafter_sha256": "98651cfbab2b7c6556a142cfd3990752d26f993b8b602f062700d9dbf0d270d4",
+ "zmx": "seidel_singlet_then_ideal.zmx",
+ "zmx_sha256": "f8063eb21f11366dcae8624494fcf20b3bdeafcad4fc00a9c0a9af28232d26db",
+ "versions": {
+  "optiland": "0.7.0",
+  "raycrafter": "0.0.16.dev616+gc6495907b",
+  "raycrafter_commit": "c6495907bb43bc7f6528fd9dda1fa8ffd3a66629"
+ }
+}

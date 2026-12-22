@@ -1,0 +1,11 @@
+{
+ "raycrafter": "obstruction_decentred_after_fold.raycrafter",
+ "raycrafter_sha256": "5d2a903031087cb34c1a8ef9bcebfca5ba0185045d07d7dfaa87e40cc9aefab3",
+ "zmx": "obstruction_decentred_after_fold.zmx",
+ "zmx_sha256": "4d38e203a95b565250616f58b5e66fef8dab77ea27a21b3eeedcf5d341e730b1",
+ "versions": {
+  "optiland": "0.7.0",
+  "raycrafter": "0.0.16.dev616+gc6495907b",
+  "raycrafter_commit": "c6495907bb43bc7f6528fd9dda1fa8ffd3a66629"
+ }
+}

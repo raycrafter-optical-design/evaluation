@@ -2,10 +2,10 @@
  "raycrafter": "cut_cone_object_point.raycrafter",
  "raycrafter_sha256": "7c30bd7aa26f8d08e246dd0324fb44459b001dc84d60bc9431af73909431f22d",
  "zmx": "cut_cone_object_point.zmx",
- "zmx_sha256": "441b287c098938c30cc110c0b680cd4bc74d60682b9b135f1d7c599f69a02aeb",
+ "zmx_sha256": "9a70b213cafa405da0e242cef117f7195232efa8dcfd8a1fea7cbe82e0e5049c",
  "versions": {
   "optiland": "0.7.0",
-  "raycrafter": "0.0.16.dev616+gc6495907b",
-  "raycrafter_commit": "c6495907bb43bc7f6528fd9dda1fa8ffd3a66629"
+  "raycrafter": "0.1.1.dev557+g92b197487",
+  "raycrafter_commit": "92b19748771213eaaa5a8ed03c82953e33561d2d"
  }
 }

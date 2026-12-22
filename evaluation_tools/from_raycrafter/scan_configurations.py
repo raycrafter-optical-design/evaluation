@@ -122,7 +122,9 @@ def compare_configurations(design_dir: Path, project: Path, rings: int) -> list[
         scan and tube lens) Zemax's rays end on its exit pupil and are carried on to the image
         surface (``compare_zemax.rays_on_image``), and its RMS spot radius is an angle: the
         entry has ``divergence_urad`` (RayCrafter's ``Bench.collimation``, as ``compare_zemax``
-        compares it) instead of ``rms_spot_mm``.
+        compares it) instead of ``rms_spot_mm``. Zemax's is then the angle to the beam's own
+        direction (``afocal_spot_stretch``), with its afocal spot radius as it gives it in
+        ``zemax_afocal_spot_urad``.
 
         What cannot be compared is an entry with a ``problem`` (the reason) instead, which the
         page shows as a Fail row: the whole run, if it has another number of configurations
@@ -185,10 +187,12 @@ def compare_configurations(design_dir: Path, project: Path, rings: int) -> list[
             },
         }
         if afocal:  # Zemax's RMS spot radius is then an angle, in mrad
+            spot_urad = 1000 * row["rms_spot_centroid_afocal_units"]
             entry["divergence_urad"] = {
-                "zemax": 1000 * row["rms_spot_centroid_afocal_units"],
+                "zemax": spot_urad / afocal_spot_stretch(traced),
                 "raycrafter": bench.collimation(index).divergence_urad,
             }
+            entry["zemax_afocal_spot_urad"] = spot_urad
         else:
             entry["rms_spot_mm"] = {
                 "zemax": row["rms_spot_centroid_mm"],
@@ -200,6 +204,42 @@ def compare_configurations(design_dir: Path, project: Path, rings: int) -> list[
             entry["ray_slope_worst_difference"] = paired["slope_worst"]
         entries.append(entry)
     return entries
+
+
+def afocal_spot_stretch(rays: dict[str, np.ndarray]) -> float:
+    """How much larger Zemax's afocal RMS spot radius is than the RMS angle of the same rays to
+    their mean direction (raycrafter #500).
+
+    Zemax measures the spread of a beam leaving at an angle to the axis across a flat surface
+    square to the axis, which stretches it by 1 / cos(angle) in the plane of the tilt: by 0.8 % in
+    all at 10 degrees, and not at all along the axis. RayCrafter gives the angle itself. The ratio
+    comes from Zemax's own rays, so Zemax's number keeps its own weighting of the pupil.
+
+    Parameters
+    ----------
+    rays : dict of numpy.ndarray
+        The columns of one field's rays (``zemax_reference.RAY_COLUMNS``).
+
+    Returns
+    -------
+    float
+        At least 1; 1 for a beam along the axis or one with no spread.
+    """
+    kept = through(rays)
+    directions = np.column_stack([rays[name][kept] for name in "LMN"])
+    mean = directions.mean(axis=0)
+    mean /= np.linalg.norm(mean)
+    sideways = float(np.hypot(mean[0], mean[1]))
+    if sideways < 1e-12:
+        return 1.0
+    across = np.array([-mean[1], mean[0], 0.0]) / sideways  # square to the tilt's plane
+    in_tilt = np.cross(across, mean)
+    spread_across = float(np.mean((directions @ across) ** 2))
+    spread_in_tilt = float(np.mean((directions @ in_tilt) ** 2))
+    spread = spread_across + spread_in_tilt
+    if spread <= 0.0:
+        return 1.0
+    return float(np.sqrt((spread_across + spread_in_tilt / mean[2] ** 2) / spread))
 
 
 def rays_by_configuration_and_field(path: Path) -> dict[tuple[int, int], dict[str, np.ndarray]]:
