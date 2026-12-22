@@ -1,6 +1,6 @@
 """Optiland's Zemax reader picks the glass catalogue by the nd/vd of the GLAS line, which
 OpticStudio fills with a placeholder (issue 32 in ``optiland_issues_found.md``). Needs only
-Optiland (0.6.3 and master behave the same)::
+Optiland (0.7.0 and master c866836a behave the same; 0.6.3 found K50 and BASF2 by nearest name)::
 
     uv run python upstream/repro_zemax_glass_catalogue_choice.py
 
@@ -69,4 +69,4 @@ def index_of(glass):
 # names of US02158507-1, which Optiland's database holds under other spellings.
 for glass in ("BK7", "K50", "BASF2"):
     print(f"GLAS {glass}: {index_of(glass)}")
-print("OpticStudio: BK7 is SCHOTT 1.5168000; K50 is K-PBK50 (1.5224); BASF2 is N-BASF2 (1.6644).")
+print("OpticStudio: BK7 is SCHOTT 1.5168000; K50 is K-PBK50 (1.5226); BASF2 is N-BASF2 (1.6644).")
