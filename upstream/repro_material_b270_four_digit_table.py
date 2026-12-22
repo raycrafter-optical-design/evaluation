@@ -10,24 +10,29 @@ repository:
   (index relative to air, 20 C, 1 atm).
 - 0.546074 um: 1.525209, quoted in upstream/optiland_issues_found.md entry 25.
 
-Needs only Optiland (tested with 0.6.3).
+Needs only Optiland (tested with 0.6.3 and 0.7.0).
 
 Run:  python upstream/repro_material_b270_four_digit_table.py
 """
 
 import pathlib
 
+import numpy as np
 from optiland.materials import Material
 
 ZEMAX_INDEX = {0.5876: 1.5230782551, 0.546074: 1.525209}
 
 material = Material("B270")
 print(f"file: {material.filename}")
-print(pathlib.Path(material.filename).read_text().split("data: |")[1].strip())
+text = pathlib.Path(material.filename).read_text(encoding="utf-8")
+if "data: |" in text:
+    print(text.split("data: |")[1].strip())
+else:
+    print("no table: a dispersion formula (Optiland 0.7.0)")
 print()
 print("wavelength_um  zemax         optiland      optiland - zemax")
 for wavelength_um, zemax_index in ZEMAX_INDEX.items():
-    optiland_index = float(material.n(wavelength_um))
+    optiland_index = float(np.ravel(material.n(wavelength_um))[0])
     print(
         f"{wavelength_um:<14} {zemax_index:<13.7f} {optiland_index:<13.7f} "
         f"{optiland_index - zemax_index:+.1e}"

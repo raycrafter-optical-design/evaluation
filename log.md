@@ -806,3 +806,7 @@ three lines would mostly move the image.
 ## 2026-12-20: The site is published from a gh-pages branch; figures and pages are not committed
 **Decision (Rob):** the generated figures and pages are git-ignored on `main`. `publish_pages.py` builds the pages, gathers every file they link to, refuses if one is missing, and pushes them to `gh-pages` as one commit with no parent, replaced at each publish; GitHub Pages serves `gh-pages`.
 **Why:** each figure redrawn stayed in the history: 140 MiB of the 954 MiB `.git` was old figures, growing with every new design and Zemax run. Building the site in CI was the alternative: it would re-run every analysis on each push (20-30 min), and publish numbers from a machine other than the one checked. The Zemax output and the authors' figures stay committed: only Zemax can make them again.
+
+## 2026-12-22: Upstream issues stay open until RayCrafter no longer needs a workaround
+**Decision (Rob):** a new label, `released`, marks an `Upstream` issue whose whole fix is in an Optiland release. The issue is closed only once RayCrafter and evaluation are on that release, the local patch is gone, evaluation is re-tested and the site is published. Those closed earlier, when the fix was merged, are reopened.
+**Why:** closing at the merge left the work on our side (removing patches, re-testing) only in the checklist of #25. An open issue now means there is still something to do.

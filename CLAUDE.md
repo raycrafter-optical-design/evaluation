@@ -29,6 +29,10 @@ Each thing is written once, so that nothing can drift between this repository an
 - **Filing upstream** (an issue, PR or comment for Optiland or another outside project, its
   patches and repro, and the evaluation issue labelled `Upstream` that goes with it) follows
   `upstream/FILING.md`. Read it before doing any of that; it is not needed otherwise.
+- **An `Upstream` issue is not closed when Optiland merges or releases the fix.** It is labelled
+  `Fixed on main`, then `released`, and closed only once RayCrafter and this repository use that
+  release without our workaround, evaluation is re-tested and the site is published
+  (`upstream/FILING.md`, "After filing").
 - **Preparing Zemax files** (tilts, pickups, configurations, unfolding) is done here
   (`from_zemax/load_system.prepare_zmx`) until RayCrafter needs it; then it moves there and is deleted here.
 

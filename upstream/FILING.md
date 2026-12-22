@@ -75,6 +75,33 @@ Oversight" for the clone, and no reason for the `gh` calls), while `gh issue vie
 was not found. A permission rule for read-only `gh search` and `gh api` calls on the upstream
 repo would stop it recurring.
 
+## After filing: labels, and when to close
+
+The evaluation issue stays **open** until the problem no longer affects us, not until the
+upstream work is done. Its label says how far the fix has got:
+
+| Label | Meaning | Add it when |
+|---|---|---|
+| `Issue/PR filed` | an upstream issue or PR exists, ours or another user's; kept from then on | it is filed or found |
+| `Fixed on main` | the whole fix is on Optiland's `master`, in no release | the PR is merged |
+| `released` | the whole fix is in a release on PyPI; replaces `Fixed on main` | the release is out |
+
+1. **When Optiland makes a release,** go through every open issue labelled `Upstream`. Check that
+   the merge commit is in the release's tag (`git merge-base --is-ancestor <commit> <tag>`), and
+   run the `repro_*.py` on the release from PyPI: a merged PR may fix only part of the problem.
+   Then swap the label, and comment with the version and the PR. **Do not close it.**
+2. **If only part is fixed,** do not add `released`. Comment saying which part is released and
+   which is not.
+3. **Close the issue only when all of this is done:**
+   - RayCrafter and this repository are pinned to a release with the fix;
+   - the local patches and workarounds for it are removed, in RayCrafter (`optiland_fix.md`) and
+     here (`from_zemax/load_system.py`), or the issue says why one stays;
+   - every evaluation analysis is re-run on that release, and the rows the issue names are checked;
+   - the site is published.
+
+   Say in the closing comment which version it was re-tested on.
+4. Keep `upstream/upstream_status.json` and `optiland_issues_found.md` in step at each change.
+
 ## The evaluation issue for each problem
 
 - **Every distinct Optiland problem has an evaluation issue labelled `Upstream`, and that issue

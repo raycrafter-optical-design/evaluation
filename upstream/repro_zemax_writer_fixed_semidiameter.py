@@ -13,6 +13,12 @@ from optiland.fileio import save_zemax_file
 from optiland.optic import Optic
 
 
+def read_zmx(path):
+    """The text of a .zmx: UTF-16 with a byte order mark from Optiland 0.7.0, UTF-8 before."""
+    is_utf16 = path.read_bytes().startswith(b"\xff\xfe")
+    return path.read_text(encoding="utf-16" if is_utf16 else "utf-8")
+
+
 def singlet(**kwargs):
     optic = Optic(**kwargs)
     optic.surfaces.add(index=0, radius=np.inf, thickness=np.inf)
@@ -31,4 +37,4 @@ optic.surfaces[1].semi_aperture = 12.7
 with tempfile.TemporaryDirectory() as folder:
     path = Path(folder) / "singlet.zmx"
     save_zemax_file(optic, str(path))
-    print([line for line in path.read_text().splitlines() if "DIAM" in line])
+    print([line for line in read_zmx(path).splitlines() if "DIAM" in line])

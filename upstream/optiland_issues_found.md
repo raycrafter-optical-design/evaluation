@@ -30,7 +30,7 @@ Each entry is tracked by an issue labelled [`Upstream`](https://github.com/raycr
 
 **Tracked in:** [#21](https://github.com/raycrafter-optical-design/evaluation/issues/21)
 
-**Upstream:** commit [a9e544a2](https://github.com/optiland/optiland/commit/a9e544a2e058f1c1b64606e9ce90e6dc103efee1) (#1109, whose PR page is gone; fixed on main for real rays), [#1210](https://github.com/optiland/optiland/issues/1210) (paraxial path).
+**Upstream:** commit [a9e544a2](https://github.com/optiland/optiland/commit/a9e544a2e058f1c1b64606e9ce90e6dc103efee1) (#1109, whose PR page is gone; fixed for real rays, released in 0.7.0), [#1210](https://github.com/optiland/optiland/issues/1210) (paraxial path).
 
 **File:** `optiland/interactions/thin_lens_interaction_model.py`, `interact_real_rays`.
 
@@ -229,7 +229,7 @@ and the lens should add `W(a, V - 1/f) - W(a, V)`. With a = 0 and V = 0 that is 
 
 **Tracked in:** [#23](https://github.com/raycrafter-optical-design/evaluation/issues/23)
 
-**Upstream:** [#1247](https://github.com/optiland/optiland/issues/1247) (closed); fixed on main by [PR #1266](https://github.com/optiland/optiland/pull/1266), merged 2026-12-08, unreleased.
+**Upstream:** **released in 0.7.0 (2026-12-20).** [#1247](https://github.com/optiland/optiland/issues/1247) (closed); fixed on main by [PR #1266](https://github.com/optiland/optiland/pull/1266), merged 2026-12-08.
 
 **Found with:** `designs/from_zemax/twinkle_excitation` (the 45° dichroic plate, Zemax surfaces 34 and 35).
 
@@ -241,7 +241,7 @@ and the lens should add `W(a, V - 1/f) - W(a, V)`. With a = 0 and V = 0 that is 
 
 **Tracked in:** [#23](https://github.com/raycrafter-optical-design/evaluation/issues/23)
 
-**Upstream:** [#1254](https://github.com/optiland/optiland/issues/1254), open (split out of #1247, which is closed). Another user offered a PR (radius, conic, thickness and parameter pickups, warning for what cannot be reproduced); the maintainer assigned it to them on 2026-12-15.
+**Upstream:** **released in 0.7.0 (2026-12-20).** [#1254](https://github.com/optiland/optiland/issues/1254), closed (split out of #1247), by [PR #1388](https://github.com/optiland/optiland/pull/1388), which reads pickups into `optic.pickups`. Not yet tried on the TWINKLE files.
 
 Values stored in the file are loaded as numbers, so an unedited file is right. A pickup (the galvo return tilt is −1 × the galvo tilt) is lost, so editing the galvo angle in Optiland leaves the return break at its old value. Workaround: `zemax_text.apply_pickups`. RayCrafter should keep pickups if it lets the user edit a design.
 
@@ -300,7 +300,7 @@ print(Material("N-BK7").min_wavelength, Material("N-BK7").max_wavelength)  # Non
 
 **Tracked in:** [#15](https://github.com/raycrafter-optical-design/evaluation/issues/15)
 
-**Upstream:** [#1258](https://github.com/optiland/optiland/issues/1258) (found in RayCrafter, 2026-11-30), closed 2026-12-06 by another user's [PR #1274](https://github.com/optiland/optiland/pull/1274), merged (unreleased).
+**Upstream:** **released in 0.7.0 (2026-12-20).** [#1258](https://github.com/optiland/optiland/issues/1258) (found in RayCrafter, 2026-11-30), closed 2026-12-06 by another user's [PR #1274](https://github.com/optiland/optiland/pull/1274), merged.
 
 **Symptom:** a 100 mm singlet with a 10 mm entrance pupil, of which an aperture on the lens passes only a central disc. `FFTMTF(optic).max_freq` is 158.4 cycles/mm whatever the aperture's radius (none, 5, 2.5 or 1 mm). A 5 mm pupil with no aperture gives 79.1, which is what the 2.5 mm radius should give.
 
@@ -343,7 +343,7 @@ for radius in (5.0, 2.5, 1.0):
 
 **Tracked in:** [#55](https://github.com/raycrafter-optical-design/evaluation/issues/55) (the writer half: it writes `1 / radius` into `PARM 1`; repro [`repro_zemax_toroidal_parm1.py`](repro_zemax_toroidal_parm1.py)).
 
-**Upstream:** [PR #1181](https://github.com/optiland/optiland/pull/1181), merged 2026-11-20, not yet released (0.6.3 is the latest, checked 2026-11-30). Nothing to file.
+**Upstream:** **released in 0.7.0 (2026-12-20).** [PR #1181](https://github.com/optiland/optiland/pull/1181), merged 2026-11-20. Nothing to file.
 
 **Symptom:** a toroidal surface with aspheric terms loads with the wrong shape and no warning. In the made-up cylinder lens below, the sag at y = 5 mm is 0.6376 mm; the Zemax definition gives 0.6976 mm. The paraxial focal length ignores the terms, so it does not show the error.
 
@@ -442,7 +442,7 @@ with tempfile.TemporaryDirectory() as folder:
 
 **Tracked in:** [#20](https://github.com/raycrafter-optical-design/evaluation/issues/20)
 
-**Upstream:** [#1383](https://github.com/optiland/optiland/issues/1383) and [PR #1384](https://github.com/optiland/optiland/pull/1384) (ours), filed 2026-12-17 after a search found no existing report (issues, PRs and discussions). The PR was merged the same day and #1383 closed; unreleased. It applied to `master` 97007f86.
+**Upstream:** **released in 0.7.0 (2026-12-20).** [#1383](https://github.com/optiland/optiland/issues/1383) and [PR #1384](https://github.com/optiland/optiland/pull/1384) (ours), filed 2026-12-17 after a search found no existing report (issues, PRs and discussions). The PR was merged the same day and #1383 closed. It applied to `master` 97007f86.
 
 **Symptom:** OpticStudio 2024 R1.03 reads a ZMX file without a byte order mark as a single-byte encoding. A UTF-8 file whose name began `Ø25.4` was saved again by Zemax with a name beginning `Ã`. The file tested was Thorlabs' text for LB1676 saved as UTF-8, not one written by Optiland; Optiland writes the same encoding:
 
@@ -479,7 +479,7 @@ with tempfile.TemporaryDirectory() as folder:
 
 **Tracked in:** [#17](https://github.com/raycrafter-optical-design/evaluation/issues/17)
 
-**Upstream:** fixed on main, not yet released (0.6.3 is the latest, checked 2026-12-01). Nothing to file.
+**Upstream:** **released in 0.7.0 (2026-12-20).** fixed on main. Nothing to file.
 
 **Symptom:** with `float_by_stop_size`, the value is the stop's diameter. `save_zemax_file` writes it to the stop's `DIAM`, which is a **semi**-diameter, so the file's stop is twice as wide. `load_zemax_file` takes `DIAM` as the diameter, so the stop of a Zemax file comes out half as wide. The two mistakes cancel on a round trip through Optiland, which hides them.
 
@@ -513,7 +513,7 @@ with tempfile.TemporaryDirectory() as folder:
 
 **Tracked in:** [#16](https://github.com/raycrafter-optical-design/evaluation/issues/16)
 
-**Upstream:** [#1261](https://github.com/optiland/optiland/issues/1261), fix in [PR #1262](https://github.com/optiland/optiland/pull/1262), merged into main 2026-12-01 (2dfdd340), unreleased.
+**Upstream:** **released in 0.7.0 (2026-12-20).** [#1261](https://github.com/optiland/optiland/issues/1261), fix in [PR #1262](https://github.com/optiland/optiland/pull/1262), merged into main 2026-12-01 (2dfdd340).
 
 **Symptom:** `Material("SF5")`, also with `reference="schott"`, loads `N-SF5.yml`, a different glass from Schott's SF5. The same holds for SF10. Zemax files that name the old glasses (e.g. Thorlabs AC254-100-A) therefore trace slightly differently from Zemax. Index given minus the correct one:
 
@@ -590,7 +590,7 @@ On main this raises `ValueError: Surface 1: glass SF5 is not in the GCAT catalog
 
 **Tracked in:** [#8](https://github.com/raycrafter-optical-design/evaluation/issues/8)
 
-**Upstream:** [PR #1192](https://github.com/optiland/optiland/pull/1192), merged 2026-11-17, not yet released (checked 2026-12-01). Nothing to file.
+**Upstream:** **released in 0.7.0 (2026-12-20).** [PR #1192](https://github.com/optiland/optiland/pull/1192), merged 2026-11-17 (checked 2026-12-01). Nothing to file.
 
 **Symptom:** a ray for which the Newton-Raphson solve does not converge keeps the last guess, refracts there, off the surface by up to hundreds of mm, and reaches the image. Seen for tilted rays on catalogue aspheres. Reproduction in the tracking issue.
 
@@ -600,7 +600,7 @@ On main this raises `ValueError: Surface 1: glass SF5 is not in the GCAT catalog
 
 **Tracked in:** [#9](https://github.com/raycrafter-optical-design/evaluation/issues/9)
 
-**Upstream:** [#1356](https://github.com/optiland/optiland/issues/1356) (ours) and [PR #1358](https://github.com/optiland/optiland/pull/1358) (ours), filed 2026-12-14 after a search found no existing report. The maintainer asked for a rebase onto `master` (his CI timeout fix #1367 came after our branch); done on 2026-12-17, and the PR was merged that evening (#1356 closed); unreleased.
+**Upstream:** **released in 0.7.0 (2026-12-20).** [#1356](https://github.com/optiland/optiland/issues/1356) (ours) and [PR #1358](https://github.com/optiland/optiland/pull/1358) (ours), filed 2026-12-14 after a search found no existing report. The maintainer asked for a rebase onto `master` (his CI timeout fix #1367 came after our branch); done on 2026-12-17, and the PR was merged that evening (#1356 closed).
 
 **Symptom:** `_encode_parameters` (`fileio/zemax/writer/encoder.py`) writes a `PARM` only if `abs(val) > 1e-16`. High-order coefficients are often smaller: on Thorlabs AL7560 the dropped terms add about 0.27 mm of sag at the rim. Reproduction and one-line fix in the tracking issue.
 
@@ -610,7 +610,7 @@ On main this raises `ValueError: Surface 1: glass SF5 is not in the GCAT catalog
 
 **Tracked in:** [#10](https://github.com/raycrafter-optical-design/evaluation/issues/10)
 
-**Upstream:** [PR #1131](https://github.com/optiland/optiland/pull/1131), merged 2026-11-10, not yet released (checked 2026-12-01). Nothing to file.
+**Upstream:** **released in 0.7.0 (2026-12-20).** [PR #1131](https://github.com/optiland/optiland/pull/1131), merged 2026-11-10 (checked 2026-12-01). Nothing to file.
 
 **Symptom:** with R = 25.97 mm and an r² coefficient of 1e-3, `paraxial.f2()` stays 49.993 mm; on main it is 47.525 mm.
 
@@ -620,7 +620,7 @@ On main this raises `ValueError: Surface 1: glass SF5 is not in the GCAT catalog
 
 **Tracked in:** [#11](https://github.com/raycrafter-optical-design/evaluation/issues/11)
 
-**Upstream:** [#931](https://github.com/optiland/optiland/issues/931) / [PR #954](https://github.com/optiland/optiland/pull/954); [#928](https://github.com/optiland/optiland/issues/928) / PRs [#929](https://github.com/optiland/optiland/pull/929), [#1017](https://github.com/optiland/optiland/pull/1017). Merged, not yet released (checked 2026-12-01). Nothing to file.
+**Upstream:** **the clipping is released in 0.7.0 (2026-12-20); `COMM` is still dropped.** [#931](https://github.com/optiland/optiland/issues/931) / [PR #954](https://github.com/optiland/optiland/pull/954); [#928](https://github.com/optiland/optiland/issues/928) / PRs [#929](https://github.com/optiland/optiland/pull/929), [#1017](https://github.com/optiland/optiland/pull/1017). Merged (checked 2026-12-01). Nothing to file.
 
 **Symptom:** rectangular apertures and `DIAM` are dropped without a warning, so rays are not blocked where Zemax blocks them. Reproduction in the tracking issue (with issue 4, `COMM`).
 
@@ -630,7 +630,7 @@ On main this raises `ValueError: Surface 1: glass SF5 is not in the GCAT catalog
 
 **Tracked in:** [#13](https://github.com/raycrafter-optical-design/evaluation/issues/13)
 
-**Upstream:** [#1250](https://github.com/optiland/optiland/issues/1250) (ours); [PR #1256](https://github.com/optiland/optiland/pull/1256) by another user, merged into main 2026-12-02 (32648e81), unreleased: 0.14 ms per call there, against 2.9 ms on 0.6.3.
+**Upstream:** **released in 0.7.0 (2026-12-20).** [#1250](https://github.com/optiland/optiland/issues/1250) (ours); [PR #1256](https://github.com/optiland/optiland/pull/1256) by another user, merged into main 2026-12-02 (32648e81): 0.14 ms per call there, against 2.9 ms on 0.6.3.
 
 **Symptom:** every call searches the catalogue and re-reads the glass's YAML file; rebuilding a system from names is dominated by it.
 
@@ -640,7 +640,7 @@ On main this raises `ValueError: Surface 1: glass SF5 is not in the GCAT catalog
 
 **Tracked in:** [#19](https://github.com/raycrafter-optical-design/evaluation/issues/19)
 
-**Upstream:** `GCAT` fixed on main by [PR #942](https://github.com/optiland/optiland/pull/942) (not ours, merged 2026-10-14), not yet released; `PARM 2`: [#1381](https://github.com/optiland/optiland/issues/1381) and [PR #1382](https://github.com/optiland/optiland/pull/1382) (ours), filed 2026-12-17 after a search found no existing report. The PR was merged the same day and #1381 closed; unreleased, so both parts are now on `main`. It applied to `master` 97007f86.
+**Upstream:** **released in 0.7.0 (2026-12-20).** `GCAT` fixed on main by [PR #942](https://github.com/optiland/optiland/pull/942) (not ours, merged 2026-10-14); `PARM 2`: [#1381](https://github.com/optiland/optiland/issues/1381) and [PR #1382](https://github.com/optiland/optiland/pull/1382) (ours), filed 2026-12-17 after a search found no existing report. The PR was merged the same day and #1381 closed, so both parts are now on `main`. It applied to `master` 97007f86.
 
 **Symptom:** Zemax may not search the catalogue that holds an old glass name; without `PARM 2` (OPD mode) wavefront results differ. In OpticStudio 24.1.3, `ideal_lens_behind_aberrated_singlet` at 10° has the same RMS spot in modes 1 and 0 (0.152 mm) but an RMS wavefront of 15.99 and 29.22 waves. The four lens files designed in OpticStudio that we have carry `PARM 2 1`; OpticStudio has not been run on a file written by Optiland.
 
@@ -654,7 +654,7 @@ On main this raises `ValueError: Surface 1: glass SF5 is not in the GCAT catalog
 
 **Tracked in:** [#44](https://github.com/raycrafter-optical-design/evaluation/issues/44)
 
-**Upstream:** [#1293](https://github.com/optiland/optiland/issues/1293) (ours), and [PR #1295](https://github.com/optiland/optiland/pull/1295) (ours), filed 2026-12-08 after a search found no existing report. The PR was merged on 2026-12-09 and #1293 closed; unreleased. Fields of type `real_image_height` are not covered: [#1306](https://github.com/optiland/optiland/issues/1306) (open, another user offered a fix).
+**Upstream:** **released in 0.7.0 (2026-12-20).** [#1293](https://github.com/optiland/optiland/issues/1293) (ours), and [PR #1295](https://github.com/optiland/optiland/pull/1295) (ours), filed 2026-12-08 after a search found no existing report. The PR was merged on 2026-12-09 and #1293 closed. Fields of type `real_image_height` are not covered: [#1306](https://github.com/optiland/optiland/issues/1306), closed by PR #1332, also in 0.7.0.
 
 **Symptom:** with object-height fields, `GridDistortion` and `Distortion` default to `f-tan`, which computes `tan(H * radians(max_field))`. `max_field` is a length in mm there, so the ideal grid is bent: a perfect (paraxial) lens with an object height of 20 mm reports 2.04 % `f-tan` distortion, and `f-theta` reports 0. On two achromats imaging a point object (object heights 0 and 5 mm) `f-tan` gives 0.278 % and `f-theta` 0.151 %. OpticStudio 2024 R1.03 gives -0.1508 % at the corner of its grid, with a predicted image position of 1.85510 mm (near-axis magnification times the object height), so `f-theta` is right.
 
@@ -672,7 +672,7 @@ On main this raises `ValueError: Surface 1: glass SF5 is not in the GCAT catalog
 
 **Tracked in:** [#97](https://github.com/raycrafter-optical-design/evaluation/issues/97) (`FieldCurvature`: PR ready, diffs in `upstream/patches/`). `GridDistortion` needs no filing.
 
-**Upstream:** `FieldCurvature`: [#1298](https://github.com/optiland/optiland/issues/1298) and [PR #1299](https://github.com/optiland/optiland/pull/1299) (ours), filed 2026-12-08 and merged 2026-12-09 (unreleased); #1298 closed. The related fault of `GridDistortion` was fixed separately by the maintainer's PR #1217 (unreleased). [#1210](https://github.com/optiland/optiland/issues/1210) is about folded systems in general and does not name these two. #48 (closed) was another fault of `GridDistortion`.
+**Upstream:** **released in 0.7.0 (2026-12-20).** `FieldCurvature`: [#1298](https://github.com/optiland/optiland/issues/1298) and [PR #1299](https://github.com/optiland/optiland/pull/1299) (ours), filed 2026-12-08 and merged 2026-12-09; #1298 closed. The related fault of `GridDistortion` was fixed separately by the maintainer's PR #1217. [#1210](https://github.com/optiland/optiland/issues/1210) is about folded systems in general and does not name these two. #48 (closed) was another fault of `GridDistortion`.
 
 **Symptom:** on a system folded by 90 degrees, with no warning, `GridDistortion` gives about 100 % (0.6.3) and `FieldCurvature` gives 0. On the TWINKLE scan lens (`field_sweep_flat_image`) Zemax's largest grid distortion is 2.0594 % and its focus shifts at 11 degrees are 0.913 and 1.745 mm; Optiland gives 100 % and 0. `Distortion` is right to 2e-10 %, as it uses y only, which the fold leaves alone.
 
@@ -686,7 +686,7 @@ On main this raises `ValueError: Surface 1: glass SF5 is not in the GCAT catalog
 
 **Tracked in:** [#80](https://github.com/raycrafter-optical-design/evaluation/issues/80)
 
-**Upstream:** [optiland#1370](https://github.com/optiland/optiland/issues/1370) (ours, 2026-12-15) and our [PR #1372](https://github.com/optiland/optiland/pull/1372), merged 2026-12-17 (unreleased; #1370 closed) (Schott's 2012 catalogue formula; it also fixes the table holding 1.5203 beyond 0.656 µm, 8e-3 off at 1.06 µm). Reproduction: [`repro_material_b270_four_digit_table.py`](repro_material_b270_four_digit_table.py), run `python upstream/repro_material_b270_four_digit_table.py` (Optiland 0.6.3: -8.1e-5 at 0.5876 µm, -1.1e-4 at 0.546074 µm). RayCrafter ships Zemax's formula (raycrafter#216).
+**Upstream:** **released in 0.7.0 (2026-12-20).** [optiland#1370](https://github.com/optiland/optiland/issues/1370) (ours, 2026-12-15) and our [PR #1372](https://github.com/optiland/optiland/pull/1372), merged 2026-12-17 (#1370 closed) (Schott's 2012 catalogue formula; it also fixes the table holding 1.5203 beyond 0.656 µm, 8e-3 off at 1.06 µm). Reproduction: [`repro_material_b270_four_digit_table.py`](repro_material_b270_four_digit_table.py), run `python upstream/repro_material_b270_four_digit_table.py` (Optiland 0.6.3: -8.1e-5 at 0.5876 µm, -1.1e-4 at 0.546074 µm). RayCrafter ships Zemax's formula (raycrafter#216).
 
 **Symptom:** at 0.546074 um, `Material("B270")` gives 1.525100 and Zemax (SCHOTT catalogue, OpticStudio 2024 R1.03) 1.525209. On the TWINKLE collection optics, where the aspheric condenser is B270, rays at the detector move by up to 0.011 mm and the focal length by 0.6% (2296.77 against 2310.18 mm).
 
@@ -696,7 +696,7 @@ On main this raises `ValueError: Surface 1: glass SF5 is not in the GCAT catalog
 
 **Tracked in:** [#91](https://github.com/raycrafter-optical-design/evaluation/issues/91) (PR ready, diffs in `upstream/patches/`). RayCrafter's Seidel card is affected too (the text of its issue is in #91).
 
-**Upstream:** [#1288](https://github.com/optiland/optiland/issues/1288), reported 2026-12-08 by another user, not by us. The maintainer confirmed it the same day and welcomed a PR. Our fix is [PR #1301](https://github.com/optiland/optiland/pull/1301), filed and merged 2026-12-09 (unreleased; #1288 closed) (the reporter said on #1288 they would not send one). Their proposed term is algebraically the one in our patch, which applies to `main` 6fcbc8eb.
+**Upstream:** **released in 0.7.0 (2026-12-20).** [#1288](https://github.com/optiland/optiland/issues/1288), reported 2026-12-08 by another user, not by us. The maintainer confirmed it the same day and welcomed a PR. Our fix is [PR #1301](https://github.com/optiland/optiland/pull/1301), filed and merged 2026-12-09 (#1288 closed) (the reporter said on #1288 they would not send one). Their proposed term is algebraically the one in our patch, which applies to `main` 6fcbc8eb.
 
 **Symptom:** TWINKLE collection optics, own fields: Zemax's S1 to S5 totals are 0.0683, -0.0053, 0.3262, 0.2030 and -2.0510; Optiland's `aberrations.seidels()` gives -0.0647, -0.0240, -0.0832, -0.2030 and 0.0411. On `US08964096-2` (one EVENASPH surface, PARM 2 = -1.01e-6) the sums fail by 0.52. On the TWINKLE scan and tube lenses (spherical surfaces, one fold) the sizes agree to 5e-7.
 
@@ -708,7 +708,7 @@ On main this raises `ValueError: Surface 1: glass SF5 is not in the GCAT catalog
 
 **Tracked in:** [#48](https://github.com/raycrafter-optical-design/evaluation/issues/48)
 
-**Upstream:** [#1285](https://github.com/optiland/optiland/issues/1285) (ours), [PR #1286](https://github.com/optiland/optiland/pull/1286) (ours), filed 2026-12-07, **merged 2026-12-08** (520ea407; not yet released). Related: [#1252](https://github.com/optiland/optiland/issues/1252). Same on `main` 55789634.
+**Upstream:** **released in 0.7.0 (2026-12-20).** [#1285](https://github.com/optiland/optiland/issues/1285) (ours), [PR #1286](https://github.com/optiland/optiland/pull/1286) (ours), filed 2026-12-07, **merged 2026-12-08** (520ea407). Related: [#1252](https://github.com/optiland/optiland/issues/1252). Same on `main` 55789634.
 
 **Symptom:** a surface set to "Ignore This Surface" (the sixth number of its `HIDE` line is 1) is loaded as an ordinary one, with no warning. On `relay_custom_spha`, where four glass surfaces are ignored, Optiland's marginal ray is 15.85 mm from the axis at the image against Zemax's 7.49 mm. OpticStudio 24.1.3 reports exactly those four surfaces as ignored (`system.json` of the run).
 
@@ -793,7 +793,7 @@ Also: the *Seidel coefficients, sizes* row fails because of the r^4 term (entry 
 
 **Tracked in:** [#92](https://github.com/raycrafter-optical-design/evaluation/issues/92) (PR against main, diff and tests ready).
 
-**Upstream:** not filed. The double application is fixed on main by optiland PR #937 (unreleased); the decenter is not (main still prints "Vignette decentering is not supported.", checked cd0a7569, 2026-12-04).
+**Upstream:** not filed. The double application is fixed on main by optiland PR #937, released in 0.7.0; the decenter is not (main still prints "Vignette decentering is not supported.", checked cd0a7569, 2026-12-04).
 
 **Symptom:** OpticStudio's field vignetting maps the normalized pupil as p' = VD + (1 - VC) p after rotating by VAN (the `VDXN`, `VDYN`, `VCXN`, `VCYN`, `VANN` lines). Optiland's reader keeps VC only (`Field.vx`, `vy`); 0.6.3 also scales by (1 - VC)^2. On US08964096-2, the 23 degree field passes the apertures with 331 of 331 rays through Zemax's window and 143 of 331 as Optiland reads the file.
 
@@ -813,7 +813,7 @@ Also: the *Seidel coefficients, sizes* row fails because of the r^4 term (entry 
 
 **Tracked in:** [#94](https://github.com/raycrafter-optical-design/evaluation/issues/94).
 
-**Upstream:** [#1393](https://github.com/optiland/optiland/issues/1393) and [PR #1394](https://github.com/optiland/optiland/pull/1394) (ours), filed 2026-12-18 after a search found no existing report (related: #1252, warn on skipped keywords); open. The PR applies to `master` 144468dc; with the floating-stop aiming fix (#1336) now on main, it also works for a floating stop.
+**Upstream:** **released in 0.7.0 (2026-12-20).** [#1393](https://github.com/optiland/optiland/issues/1393) and [PR #1394](https://github.com/optiland/optiland/pull/1394) (ours), filed 2026-12-18 after a search found no existing report (related: #1252, warn on skipped keywords); merged. The PR applies to `master` 144468dc; with the floating-stop aiming fix (#1336) now on main, it also works for a floating stop.
 
 **Symptom:** `RAIM 0 2 ...` (real ray aiming, written by OpticStudio 2024 R1.03) is not read, so paraxial aiming is used. With pupil aberration the chief ray misses the stop centre. On US02158507-1 rays at the image are 0.3 to 0.7 um off; with `set_aiming("robust")` set by hand they agree to 2e-8 mm, OPD to 3.5e-6 waves, RMS spot exactly. On US005899585 (also a floating stop and #66) up to 0.2 to 2 mm.
 
@@ -823,7 +823,7 @@ Also: the *Seidel coefficients, sizes* row fails because of the r^4 term (entry 
 
 **Tracked in:** [#98](https://github.com/raycrafter-optical-design/evaluation/issues/98).
 
-**Upstream:** [#1391](https://github.com/optiland/optiland/issues/1391) and [PR #1392](https://github.com/optiland/optiland/pull/1392) (ours), filed 2026-12-18 after a search found no existing report; open. The PR applies to `master` 144468dc.
+**Upstream:** **released in 0.7.0 (2026-12-20).** [#1391](https://github.com/optiland/optiland/issues/1391) and [PR #1392](https://github.com/optiland/optiland/pull/1392) (ours), filed 2026-12-18 after a search found no existing report; merged. The PR applies to `master` 144468dc.
 
 **Symptom:** scalars for an EPD aperture, shape-(1,) arrays for a floating stop; every other first-order value is a scalar for both. `float()` of such an array warns, and from NumPy 2.4 is a `TypeError`, so `float(optic.paraxial.FNO())` raised in the evaluation for US005899585 (its f-number row was an error) until it was changed to `float(np.ravel(x)[0])`. Same on main. Cause: `FloatByStopAperture` divides by `y[stop_index]`, shape (1,).
 
@@ -833,7 +833,7 @@ Also: the *Seidel coefficients, sizes* row fails because of the r^4 term (entry 
 
 **Tracked in:** [#60](https://github.com/raycrafter-optical-design/evaluation/issues/60) (filed 2026-12-07).
 
-**Upstream:** [#1283](https://github.com/optiland/optiland/issues/1283) (ours), [PR #1284](https://github.com/optiland/optiland/pull/1284) (ours), **merged 2026-12-08** (45eeb606; not yet released).
+**Upstream:** **released in 0.7.0 (2026-12-20).** [#1283](https://github.com/optiland/optiland/issues/1283) (ours), [PR #1284](https://github.com/optiland/optiland/pull/1284) (ours), **merged 2026-12-08** (45eeb606).
 
 **Symptom:** `Material(name)` sorts the candidates with pandas' default (unstable) `sort_values("similarity_score")`, so with equal scores the winner depends on NumPy's sort on that machine: `F2` is CDGM's on macOS arm64 and Schott's on Linux x86-64 (RayCrafter's CI caught it).
 
@@ -841,9 +841,9 @@ Also: the *Seidel coefficients, sizes* row fails because of the r^4 term (entry 
 
 ## 41. Robust ray aiming crashes (TypeError) when the aperture is `float_by_stop_size` — CONFIRMED
 
-**Tracked in:** [#66](https://github.com/raycrafter-optical-design/evaluation/issues/66) (open until the fix is released).
+**Tracked in:** [#66](https://github.com/raycrafter-optical-design/evaluation/issues/66).
 
-**Upstream:** reported by another user as [optiland#1303](https://github.com/optiland/optiland/issues/1303) and fixed by [PR #1336](https://github.com/optiland/optiland/pull/1336), merged 2026-12-11 (not in 0.6.3). Our repro passes on `main` 64160da6. Our own patch is not needed. Related, not the same: optiland#1115, #928, #940.
+**Upstream:** **released in 0.7.0 (2026-12-20).** reported by another user as [optiland#1303](https://github.com/optiland/optiland/issues/1303) and fixed by [PR #1336](https://github.com/optiland/optiland/pull/1336), merged 2026-12-11 (not in 0.6.3). Our repro passes on `main` 64160da6. Our own patch is not needed. Related, not the same: optiland#1115, #928, #940.
 
 **Symptom:** `FloatByStopStrategy.calculate_stop_radius` takes the radius from an aperture object or `surface.semi_aperture`; `set_aperture("float_by_stop_size", v)` sets neither, so the first trace under `set_aiming("robust")` raises. Same on main. Blocks the real-aiming fix for US005899585 (entry 38).
 
@@ -863,7 +863,7 @@ Also: the *Seidel coefficients, sizes* row fails because of the r^4 term (entry 
 
 **Tracked in:** [#49](https://github.com/raycrafter-optical-design/evaluation/issues/49).
 
-**Upstream:** already reported and fixed upstream, unreleased (main gives 63.93 for N-BK7).
+**Upstream:** **released in 0.7.0 (2026-12-20).** already reported and fixed upstream (main gives 63.93 for N-BK7).
 
 **Symptom:** `AbbeMaterialE(1.51872, 63.96)` has V_e 40.4 (its Buchdahl regression does not fit).
 
@@ -897,7 +897,7 @@ Also: the *Seidel coefficients, sizes* row fails because of the r^4 term (entry 
 
 **Tracked in:** [#117](https://github.com/raycrafter-optical-design/evaluation/issues/117).
 
-**Upstream:** [#1278](https://github.com/optiland/optiland/issues/1278) and [PR #1279](https://github.com/optiland/optiland/pull/1279), filed 2026-12-06 after a search found no existing report ("GFAC", "apodization zemax"). **PR merged 2026-12-08** (697c6dd3; not yet released).
+**Upstream:** **released in 0.7.0 (2026-12-20).** [#1278](https://github.com/optiland/optiland/issues/1278) and [PR #1279](https://github.com/optiland/optiland/pull/1279), filed 2026-12-06 after a search found no existing report ("GFAC", "apodization zemax"). **PR merged 2026-12-08** (697c6dd3).
 
 **File:** `optiland/fileio/zemax/reader/parser.py`: no `GFAC` entry in the operand table, so the line is skipped without a warning.
 
@@ -923,7 +923,7 @@ Also: the *Seidel coefficients, sizes* row fails because of the r^4 term (entry 
 
 **Tracked in:** [#133](https://github.com/raycrafter-optical-design/evaluation/issues/133).
 
-**Upstream:** [#1361](https://github.com/optiland/optiland/issues/1361) and [PR #1362](https://github.com/optiland/optiland/pull/1362) (ours), filed 2026-12-14; the PR was merged 2026-12-15, unreleased. No earlier report found (issues, PRs and discussions; #879, a weighted wavefront RMS, is related). Same on 0.6.3 and main a2586a3b.
+**Upstream:** **released in 0.7.0 (2026-12-20).** [#1361](https://github.com/optiland/optiland/issues/1361) and [PR #1362](https://github.com/optiland/optiland/pull/1362) (ours), filed 2026-12-14; the PR was merged 2026-12-15. No earlier report found (issues, PRs and discussions; #879, a weighted wavefront RMS, is related). Same on 0.6.3 and main a2586a3b.
 
 **File:** `optiland/analysis/spot_diagram/core.py`, `SpotDiagram.rms_spot_radius`: `sqrt(mean(x**2 + y**2))`, unweighted, as is the centroid; `RmsSpotSizeVsField` uses it.
 

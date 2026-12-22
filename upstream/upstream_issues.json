@@ -55,7 +55,12 @@
    [
     "#1254",
     "https://github.com/optiland/optiland/issues/1254",
-    "split out of #1247; assigned to another user, PR planned"
+    "split out of #1247; closed"
+   ],
+   [
+    "PR #1388",
+    "https://github.com/optiland/optiland/pull/1388",
+    "another user's fix, merged"
    ]
   ],
   "7": [
@@ -242,7 +247,7 @@
    [
     "#1306",
     "https://github.com/optiland/optiland/issues/1306",
-    "real_image_height fields, still open"
+    "real_image_height fields, closed by PR #1332"
    ]
   ],
   "28": [
@@ -289,7 +294,7 @@
    [
     "PR #1394",
     "https://github.com/optiland/optiland/pull/1394",
-    "our fix, open"
+    "our fix, merged"
    ],
    [
     "#1252",
@@ -306,7 +311,7 @@
    [
     "PR #1392",
     "https://github.com/optiland/optiland/pull/1392",
-    "our fix, open"
+    "our fix, merged"
    ]
   ],
   "40": [

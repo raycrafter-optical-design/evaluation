@@ -26,7 +26,7 @@ SURF 1
   STOP
   CURV 0.0
   DISZ 4
-  SCBD 1 0 0 45 0 0 0 0
+  SCBD 1 0 0 0 0 45 0 0
 SURF 2
   CURV 0.0
   DISZ 40
@@ -38,4 +38,4 @@ SURF 3
 with tempfile.TemporaryDirectory() as folder:
     path = Path(folder) / "tilt.zmx"
     path.write_text(ZMX)
-    print(load_zemax_file(str(path)).surfaces[1].geometry.cs.rx)  # 0: the tilt is lost
+    print(load_zemax_file(str(path)).surfaces[1].geometry.cs.rx)  # 0.785 (45 deg); 0.6.3 gives 0

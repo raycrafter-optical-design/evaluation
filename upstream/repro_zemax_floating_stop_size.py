@@ -13,6 +13,12 @@ from optiland.fileio import load_zemax_file, save_zemax_file
 from optiland.optic import Optic
 
 
+def read_zmx(path):
+    """The text of a .zmx: UTF-16 with a byte order mark from Optiland 0.7.0, UTF-8 before."""
+    is_utf16 = path.read_bytes().startswith(b"\xff\xfe")
+    return path.read_text(encoding="utf-16" if is_utf16 else "utf-8")
+
+
 def singlet(**kwargs):
     optic = Optic(**kwargs)
     optic.surfaces.add(index=0, radius=np.inf, thickness=np.inf)
@@ -33,12 +39,12 @@ with tempfile.TemporaryDirectory() as folder:
     save_zemax_file(optic, str(path))
     print(
         "written:",
-        [line.strip() for line in path.read_text().splitlines() if "DIAM" in line][:1],
+        [line.strip() for line in read_zmx(path).splitlines() if "DIAM" in line][:1],
         "(Zemax's DIAM is a semi-diameter: a 6 mm stop is DIAM 3)",
     )
     back = load_zemax_file(str(path))
     # What OpticStudio writes for a 6 mm stop: the same file with DIAM 3 (semi-diameter).
-    text = path.read_text().replace("DIAM 6.0000000000000000E+00", "DIAM 3.0000000000000000E+00")
+    text = read_zmx(path).replace("DIAM 6.0000000000000000E+00", "DIAM 3.0000000000000000E+00")
     path.write_text(text)
     zemax_like = load_zemax_file(str(path))
 for name, system in (

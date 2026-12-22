@@ -3,7 +3,7 @@
  "statuses": {
   "1": {
    "status": "merged",
-   "note": "Real-ray path fixed on main by commit a9e544a2 (#1109; the PR page is gone); the paraxial path is open in #1210."
+   "note": "Real-ray path fixed by commit a9e544a2 (#1109; the PR page is gone), released in 0.7.0; the paraxial path is open in #1210."
   },
   "2": {
    "status": "filed",
@@ -19,11 +19,11 @@
   },
   "5": {
    "status": "merged",
-   "note": "SCBD read by PR #1266 on main (2026-12-08, unreleased); #1247 closed. Its other parts were split out: pickups #1254 (problem 6), multi-configuration #1255 (problem 7), warnings #1252."
+   "note": "SCBD read by PR #1266 on main (2026-12-08, released in 0.7.0); #1247 closed. Its other parts were split out: pickups #1254 (problem 6), multi-configuration #1255 (problem 7), warnings #1252."
   },
   "6": {
-   "status": "accepted",
-   "note": "Split out of #1247 (closed) as #1254; the maintainer assigned it on 2026-12-15 to another user, who plans a PR (radius, conic, thickness and parameter pickups, with warnings)."
+   "status": "merged",
+   "note": "Split out of #1247 (closed) as #1254; pickups are read since another user's PR #1388, released in 0.7.0."
   },
   "7": {
    "status": "filed",
@@ -56,11 +56,11 @@
   },
   "12": {
    "status": "merged",
-   "note": "Our report #1258; fixed by another user's PR #1274 on main (2026-12-06), unreleased."
+   "note": "Our report #1258; fixed by another user's PR #1274 on main (2026-12-06), released in 0.7.0."
   },
   "13": {
    "status": "merged",
-   "note": "Found already fixed on main (PR #1181, 2026-11-20); unreleased."
+   "note": "Found already fixed on main (PR #1181, 2026-11-20); released in 0.7.0."
   },
   "14": {
    "status": "unfiled",
@@ -71,77 +71,77 @@
   },
   "15": {
    "status": "merged",
-   "note": "Our report #1383 and our PR #1384, merged 2026-12-17; unreleased.",
+   "note": "Our report #1383 and our PR #1384, merged 2026-12-17; released in 0.7.0.",
    "found": "2026-12-01",
    "complexity": "low",
    "importance": "low"
   },
   "16": {
    "status": "merged",
-   "note": "Fixed on main, unreleased; no PR recorded here."
+   "note": "Fixed on main, released in 0.7.0; no PR recorded here."
   },
   "17": {
    "status": "merged",
-   "note": "Our report #1261; fixed by PR #1262 on main (2026-12-01), unreleased."
+   "note": "Our report #1261; fixed by PR #1262 on main (2026-12-01), released in 0.7.0."
   },
   "18": {
    "status": "merged",
-   "note": "Found already fixed on main (PR #1192, 2026-11-17); unreleased."
+   "note": "Found already fixed on main (PR #1192, 2026-11-17); released in 0.7.0."
   },
   "19": {
    "status": "merged",
-   "note": "Our report #1356 and our PR #1358, merged 2026-12-17 after a rebase onto master; unreleased."
+   "note": "Our report #1356 and our PR #1358, merged 2026-12-17 after a rebase onto master; released in 0.7.0."
   },
   "20": {
    "status": "merged",
-   "note": "Found already fixed on main (PR #1131, 2026-11-10); unreleased."
+   "note": "Found already fixed on main (PR #1131, 2026-11-10); released in 0.7.0."
   },
   "21": {
    "status": "merged",
-   "note": "Fixed on main (#931/PR #954, #928/PRs #929, #1017); unreleased."
+   "note": "Fixed on main (#931/PR #954, #928/PRs #929, #1017); released in 0.7.0."
   },
   "22": {
    "status": "merged",
-   "note": "Our issue #1250; fixed by another user's PR #1256 on main (2026-12-02), unreleased."
+   "note": "Our issue #1250; fixed by another user's PR #1256 on main (2026-12-02), released in 0.7.0."
   },
   "23": {
    "status": "merged",
-   "note": "GCAT fixed on main by PR #942 (not ours, merged 2026-10-14). PARM 2: our report #1381 and our PR #1382, merged 2026-12-17. Both unreleased.",
+   "note": "GCAT fixed on main by PR #942 (not ours, merged 2026-10-14). PARM 2: our report #1381 and our PR #1382, merged 2026-12-17. Both released in 0.7.0.",
    "found": "2026-12-01",
    "complexity": "low",
    "importance": "medium"
   },
   "24": {
    "status": "merged",
-   "note": "Our report #1298; fixed by our PR #1299 on main (2026-12-09), unreleased. PR #1217 fixed the related GridDistortion fault.",
+   "note": "Our report #1298; fixed by our PR #1299 on main (2026-12-09), released in 0.7.0. PR #1217 fixed the related GridDistortion fault.",
    "found": "2026-12-01",
    "complexity": "low",
    "importance": "high"
   },
   "25": {
    "status": "merged",
-   "note": "Our report #1370 and our PR #1372, merged 2026-12-17 (Schott's catalogue formula); unreleased.",
+   "note": "Our report #1370 and our PR #1372, merged 2026-12-17 (Schott's catalogue formula); released in 0.7.0.",
    "found": "2026-12-02",
    "complexity": "low",
    "importance": "medium"
   },
   "26": {
    "status": "merged",
-   "note": "Reported by another user as #1288; fixed by our PR #1301 on main (2026-12-09), unreleased.",
+   "note": "Reported by another user as #1288; fixed by our PR #1301 on main (2026-12-09), released in 0.7.0.",
    "found": "2026-12-02",
    "complexity": "low",
    "importance": "high"
   },
   "27": {
    "status": "merged",
-   "note": "Our report #1293; fixed by our PR #1295 on main (2026-12-09), unreleased. Fields of type real_image_height are still open, as #1306.",
+   "note": "Our report #1293; fixed by our PR #1295 on main (2026-12-09), released in 0.7.0. Fields of type real_image_height were #1306, fixed by PR #1332, also in 0.7.0.",
    "found": "2026-12-02",
    "complexity": "low",
    "importance": "high"
   },
   "28": {
    "status": "merged",
-   "note": "Our report #1285; fixed by our PR #1286 on main (2026-12-08), unreleased."
+   "note": "Our report #1285; fixed by our PR #1286 on main (2026-12-08), released in 0.7.0."
   },
   "29": {
    "status": "unfiled",
@@ -191,7 +191,7 @@
   },
   "36": {
    "status": "unfiled",
-   "note": "The double compression is fixed on main (PR #937); the decenter is not.",
+   "note": "The double compression is fixed (PR #937, released in 0.7.0); the decenter is not.",
    "found": "2026-12-04",
    "complexity": "medium",
    "importance": "high"
@@ -204,26 +204,26 @@
    "importance": "low"
   },
   "38": {
-   "status": "filed",
-   "note": "Our report #1393 and our PR #1394, filed 2026-12-18; open.",
+   "status": "merged",
+   "note": "Our report #1393 and our PR #1394, merged; released in 0.7.0.",
    "found": "2026-12-04",
    "complexity": "medium",
    "importance": "high"
   },
   "39": {
-   "status": "filed",
-   "note": "Our report #1391 and our PR #1392, filed 2026-12-18; open.",
+   "status": "merged",
+   "note": "Our report #1391 and our PR #1392, merged; released in 0.7.0.",
    "found": "2026-12-04",
    "complexity": "low",
    "importance": "low"
   },
   "40": {
    "status": "merged",
-   "note": "Our report #1283; fixed by our PR #1284 on main (2026-12-08), unreleased."
+   "note": "Our report #1283; fixed by our PR #1284 on main (2026-12-08), released in 0.7.0."
   },
   "41": {
    "status": "merged",
-   "note": "Reported by another user (#1303) and fixed by PR #1336 on main (2026-12-11), unreleased.",
+   "note": "Reported by another user (#1303) and fixed by PR #1336 on main (2026-12-11), released in 0.7.0.",
    "found": "2026-12-04",
    "complexity": "low",
    "importance": "medium"
@@ -237,7 +237,7 @@
   },
   "43": {
    "status": "merged",
-   "note": "Found already fixed on main; unreleased."
+   "note": "Found already fixed on main; released in 0.7.0."
   },
   "44": {
    "status": "accepted",
@@ -255,7 +255,7 @@
   },
   "46": {
    "status": "merged",
-   "note": "Our report #1278; fixed by our PR #1279 on main (2026-12-08), unreleased.",
+   "note": "Our report #1278; fixed by our PR #1279 on main (2026-12-08), released in 0.7.0.",
    "found": "2026-12-05",
    "complexity": "low",
    "importance": "high"
@@ -269,7 +269,7 @@
   },
   "48": {
    "status": "merged",
-   "note": "Our #1361 and our fix PR #1362, merged 2026-12-15; unreleased.",
+   "note": "Our #1361 and our fix PR #1362, merged 2026-12-15; released in 0.7.0.",
    "found": "2026-12-05",
    "complexity": "low",
    "importance": "medium"

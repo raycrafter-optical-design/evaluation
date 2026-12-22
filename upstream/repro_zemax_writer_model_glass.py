@@ -13,6 +13,13 @@ from optiland.fileio import save_zemax_file
 from optiland.materials import AbbeMaterial
 from optiland.optic import Optic
 
+
+def read_zmx(path):
+    """The text of a .zmx: UTF-16 with a byte order mark from Optiland 0.7.0, UTF-8 before."""
+    is_utf16 = path.read_bytes().startswith(b"\xff\xfe")
+    return path.read_text(encoding="utf-16" if is_utf16 else "utf-8")
+
+
 optic = Optic()
 optic.surfaces.add(index=0, radius=np.inf, thickness=np.inf)
 optic.surfaces.add(
@@ -31,4 +38,4 @@ optic.wavelengths.add(0.55, is_primary=True)
 with tempfile.TemporaryDirectory() as folder:
     path = Path(folder) / "model.zmx"
     save_zemax_file(optic, str(path))
-    print([line for line in path.read_text().splitlines() if "GLAS" in line])
+    print([line for line in read_zmx(path).splitlines() if "GLAS" in line])
