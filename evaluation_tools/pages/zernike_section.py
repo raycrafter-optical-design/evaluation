@@ -2,8 +2,9 @@
 Standard Coefficients, terms 2 to 21 of every field (raycrafter #504).
 
 ``from_raycrafter/zernike_comparison.py`` does the comparing (piston is listed, not scored: see
-there). One row scores the largest difference of any term at any field, with ``tolerances.WAVES``
-(match within 0.001 waves, partial within 0.01), the tolerance of the other OPD and Zernike rows.
+there). One row scores the largest difference of any term at any field, with
+``tolerances.ZERNIKE``: match within 0.001 waves; fail beyond 0.01 waves or, where larger, 1 % of
+the largest of Zemax's terms Z2 to Z21 at that field (the RMS wavefront's rule, evaluation #74).
 The fields RayCrafter refuses (a pupil that is not a whole disc, a cylindrical lens) get a row
 of their own, not compared, with RayCrafter's reason.
 """
@@ -13,7 +14,17 @@ from __future__ import annotations
 from typing import Any
 
 from evaluation_tools.pages import tolerances
-from evaluation_tools.pages.rows import not_given, row, with_detail
+from evaluation_tools.pages.rows import (
+    detail_of,
+    join_notes,
+    not_given,
+    number,
+    row,
+    status_by_value,
+    status_of,
+    summary_of,
+    with_detail,
+)
 
 TERMS = "Zernike terms Z2 to Z21 (Zernike Standard)"
 REFUSED = "Zernike terms of fields RayCrafter refuses"
@@ -22,6 +33,11 @@ REFUSED = "Zernike terms of fields RayCrafter refuses"
 def listed(values: list[float]) -> str:
     """Z1 to Z21 as text, in waves."""
     return ", ".join(f"Z{index} {value:.5f}" for index, value in enumerate(values, start=1))
+
+
+def largest_zemax_term(entry: dict[str, Any]) -> float:
+    """The largest of Zemax's terms Z2 to Z21 at a field, in waves: what 1 % is of."""
+    return max(abs(value) for value in entry["zemax_waves"][1:])
 
 
 def zernike_rows(entries: list[dict[str, Any]] | None) -> list[dict[str, Any]]:
@@ -37,18 +53,32 @@ def zernike_rows(entries: list[dict[str, Any]] | None) -> list[dict[str, Any]]:
             f"Zemax {listed(entry['zemax_waves'])} ({entry['source']})"
             for entry in compared
         )
-        rows.append(
-            row(
-                TERMS,
-                worst["worst_difference_waves"],
-                tolerances.WAVES,
-                with_detail(
-                    f"{len(compared)} fields, the largest difference of any term: "
-                    f"Z{worst['worst_term']} at {worst['field']}. Piston (Z1) is not scored.",
-                    details,
-                ),
-            )
+        tolerance = tolerances.ZERNIKE
+        scored = row(
+            TERMS,
+            worst["worst_difference_waves"],
+            tolerance,
+            with_detail(
+                f"{len(compared)} fields, the largest difference of any term: "
+                f"Z{worst['worst_term']} at {worst['field']}. Piston (Z1) is not scored.",
+                details,
+            ),
         )
+        scored["result"] = status_by_value(
+            [entry["worst_difference_waves"] for entry in compared],
+            [largest_zemax_term(entry) for entry in compared],
+            tolerance,
+        )
+        if scored["result"] != status_of(worst["worst_difference_waves"], tolerance):
+            scored["note"] = with_detail(
+                join_notes(
+                    summary_of(scored["note"]),
+                    f"Over {number(tolerances.partial_limit(tolerance))} waves but within 1 % of "
+                    "the field's largest Zemax term, so not a fail",
+                ),
+                detail_of(scored["note"]),
+            )
+        rows.append(scored)
     refused = [entry for entry in entries if "declined" in entry]
     if refused:
         reasons = sorted({entry["declined"] for entry in refused})

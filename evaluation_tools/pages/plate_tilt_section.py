@@ -2,7 +2,7 @@
 
 ``from_raycrafter/plate_tilt_comparison.py`` does the comparing, for the designs whose
 ``design.json`` asks for it (``"compare_plate_tilt"``). The chief ray and the spot use
-``tolerances.PLATE_SHIFT`` and ``PLATE_SPOT``, the Zernike terms ``tolerances.WAVES``.
+``tolerances.PLATE_SHIFT`` and ``PLATE_SPOT``, the Zernike terms ``tolerances.ZERNIKE``.
 """
 
 from __future__ import annotations
@@ -11,7 +11,7 @@ from typing import Any
 
 from evaluation_tools.from_raycrafter.plate_tilt_comparison import ZERNIKE_NAMES
 from evaluation_tools.pages import tolerances
-from evaluation_tools.pages.rows import not_given, row, with_detail
+from evaluation_tools.pages.rows import not_given, row, status_by_value, with_detail
 
 CHIEF_RAY = "Plate: chief ray's landing point (x, y)"
 WIDTHS = {
@@ -82,19 +82,24 @@ def plate_tilt_rows(entry: dict[str, Any] | None) -> list[dict[str, Any]]:
     )
     sign = (
         " They agree with RayCrafter's sign turned: a sign convention."
-        if entry["zernike_worst_waves"] > tolerances.WAVES.match
-        and entry["zernike_sign_turned_worst_waves"] <= tolerances.WAVES.match
+        if entry["zernike_worst_waves"] > tolerances.ZERNIKE.match
+        and entry["zernike_sign_turned_worst_waves"] <= tolerances.ZERNIKE.match
         else ""
     )
-    rows.append(
-        row(
-            ZERNIKES,
-            entry["zernike_worst_waves"],
-            tolerances.WAVES,
-            with_detail(
-                f"Waves; RayCrafter's are Optiland's fit to the system RayCrafter builds.{sign}",
-                terms + ".",
-            ),
-        )
+    scored = row(
+        ZERNIKES,
+        entry["zernike_worst_waves"],
+        tolerances.ZERNIKE,
+        with_detail(
+            f"Waves; RayCrafter's are Optiland's fit to the system RayCrafter builds.{sign}",
+            terms + ".",
+        ),
     )
+    # Fails beyond 0.01 waves or 1 % of Zemax's largest term, whichever is larger (#504).
+    scored["result"] = status_by_value(
+        [entry["zernike_worst_waves"]],
+        [max(abs(value) for value in theirs_zernike.values())],
+        tolerances.ZERNIKE,
+    )
+    rows.append(scored)
     return rows

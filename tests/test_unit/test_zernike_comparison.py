@@ -71,9 +71,20 @@ def test_the_rows_score_the_worst_term_and_list_refused_fields_uncounted():
     assert zernike_section.zernike_rows([]) == []
 
 
-def test_a_difference_beyond_a_hundredth_of_a_wave_fails():
+def test_a_difference_beyond_one_percent_of_the_largest_term_fails():
     ours = zemax_terms("+2")
-    ours[6] += 0.02  # Z7, coma
+    ours[6] += 0.5  # Z7, coma; the largest term (Z4) is about 22 waves, so 1 % is 0.22
     rows = zernike_section.zernike_rows(compare_zernike(fake_comparison({3: ours})))
     assert rows[0]["result"] == "fail"
     assert "Z7 at 2 deg" in rows[0]["note"]
+
+
+def test_a_large_wavefront_fails_only_beyond_one_percent_of_its_largest_term():
+    ours = zemax_terms("+0")  # Z4 is -22.1 waves: 1 % is 0.22
+    ours[3] += 0.1
+    rows = zernike_section.zernike_rows(compare_zernike(fake_comparison({0: ours})))
+    assert rows[0]["result"] == "partial"
+    assert "within 1 % of the field's largest Zemax term" in rows[0]["note"]
+    ours[3] += 0.2
+    rows = zernike_section.zernike_rows(compare_zernike(fake_comparison({0: ours})))
+    assert rows[0]["result"] == "fail"

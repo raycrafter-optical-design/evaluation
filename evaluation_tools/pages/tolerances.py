@@ -362,7 +362,8 @@ WAVES = Tolerance(
 # flipped: 1.1 of 72). Such wavefronts are sensitive to sampling and give no diffraction image
 # anyway. A row now fails only beyond max(0.01 waves, 1 % of Zemax's value); the match threshold
 # is unchanged, so those rows become Partial, not Match. One tolerance for the quantity, so
-# Optiland's RMS wavefront rows use it too (``rows.wavefront_row``). OPD and Zernike rows keep WAVES.
+# Optiland's RMS wavefront rows use it too (``rows.wavefront_row``). OPD rows keep WAVES; RayCrafter's
+# Zernike rows have ZERNIKE, the same rule against the field's largest term.
 RMS_WAVEFRONT = Tolerance(
     1e-3,
     1e-2,
@@ -371,6 +372,18 @@ RMS_WAVEFRONT = Tolerance(
     "diffraction limit (evaluation #160), or 1 % of Zemax's value where that is larger: "
     "wavefronts of tens of waves are sensitive to sampling and give no diffraction image "
     "(evaluation #74).",
+    fail_fraction=0.01,
+)
+# Raycrafter #504 (Rob's decision, 2026-12-22): a Zernike term is part of the wavefront, so its
+# rows fail on the RMS wavefront's rule: beyond max(0.01 waves, 1 % of the largest of Zemax's terms
+# Z2 to Z21 at that field). A share of each term would be meaningless for the small ones.
+ZERNIKE = Tolerance(
+    1e-3,
+    1e-2,
+    "waves",
+    "λ/1000 is rounding. S is 0.01 waves, as for the RMS wavefront that the terms make up, or 1 % "
+    "of the field's largest Zemax term where that is larger: wavefronts of tens of waves are "
+    "sensitive to sampling and give no diffraction image (evaluation #74, raycrafter #504).",
     fail_fraction=0.01,
 )
 STREHL = Tolerance(

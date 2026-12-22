@@ -2264,7 +2264,7 @@
 },
 "raycrafter|from_raycrafter/Galilean_telescope|Zernike terms Z2 to Z21 (Zernike Standard)": {
 "delta": 0.012863083283701116,
-"result": "fail",
+"result": "partial",
 "route_b": 0.001
 },
 "raycrafter|from_raycrafter/apodization_gaussian_filled_stop|Chief ray at the image, every field": {
@@ -6934,7 +6934,7 @@
 },
 "raycrafter|from_raycrafter/ideal_lens_behind_aberrated_singlet|Zernike terms Z2 to Z21 (Zernike Standard)": {
 "delta": 0.13639362250928508,
-"result": "fail",
+"result": "partial",
 "route_b": 0.001
 },
 "raycrafter|from_raycrafter/immersion_achromat_into_water|Chief ray at the image, every field": {
