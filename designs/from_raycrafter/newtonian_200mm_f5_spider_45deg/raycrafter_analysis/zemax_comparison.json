@@ -1207,5 +1207,97 @@
   "colour_mtf_field_2": "figs/colour_mtf_field_2.png",
   "mtf_field_3": "figs/mtf_field_3.png",
   "colour_mtf_field_3": "figs/colour_mtf_field_3.png"
- }
+ },
+ "zernike": [
+  {
+   "field": "0 deg",
+   "source": "as_exported/field_+0_deg/zernike_standard.txt",
+   "zemax_waves": [
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "zemax_rms_waves": 0.0,
+   "declined": "Zernike terms need the whole pupil: some of this field's light is cut off",
+   "raycrafter_version": "0.0.16.dev570+gb93b616a6"
+  },
+  {
+   "field": "0.25 deg",
+   "source": "as_exported/field_+0p25_deg/zernike_standard.txt",
+   "zemax_waves": [
+    0.04301696,
+    0.0,
+    -0.65983898,
+    0.02476324,
+    0.0,
+    -0.03513066,
+    -0.23302625,
+    0.0,
+    -6.65e-06,
+    0.0,
+    -5.62e-05,
+    5.108e-05,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.00014251,
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "zemax_rms_waves": 0.72089638,
+   "declined": "Zernike terms need the whole pupil: some of this field's light is cut off",
+   "raycrafter_version": "0.0.16.dev570+gb93b616a6"
+  },
+  {
+   "field": "0.5 deg",
+   "source": "as_exported/field_+0p5_deg/zernike_standard.txt",
+   "zemax_waves": [
+    0.17205971,
+    1e-08,
+    -1.3194772,
+    0.09904828,
+    0.0,
+    -0.14051597,
+    -0.46598164,
+    0.0,
+    -5.318e-05,
+    0.0,
+    -0.00022478,
+    0.00020432,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.00028496,
+    0.0,
+    4e-08,
+    0.0,
+    0.0
+   ],
+   "zemax_rms_waves": 1.44935537,
+   "declined": "Zernike terms need the whole pupil: some of this field's light is cut off",
+   "raycrafter_version": "0.0.16.dev570+gb93b616a6"
+  }
+ ]
 }

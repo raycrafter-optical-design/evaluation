@@ -97,5 +97,37 @@
  "figs": {
   "layout": "figs/layout.png",
   "spots": "figs/spots.png"
- }
+ },
+ "zernike": [
+  {
+   "field": "0 deg",
+   "source": "as_exported/field_+0_deg/zernike_standard.txt",
+   "zemax_waves": [
+    4.58953603,
+    0.0,
+    0.0,
+    -4.38150945,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    -1.02463839,
+    0.0,
+    0.0,
+    0.00022652,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "zemax_rms_waves": 0.21578545,
+   "declined": "Zernike terms need the whole pupil: some of this field's light is cut off",
+   "raycrafter_version": "0.0.16.dev570+gb93b616a6"
+  }
+ ]
 }

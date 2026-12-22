@@ -634,5 +634,67 @@
   "wavefront_vs_field": "figs/wavefront_vs_field.png",
   "distortion": "figs/distortion.png",
   "field_curvature": "figs/field_curvature.png"
- }
+ },
+ "zernike": [
+  {
+   "field": "0 deg",
+   "source": "as_exported/field_+0_deg/zernike_standard.txt",
+   "zemax_waves": [
+    -21.53230822,
+    0.0,
+    0.0,
+    -6.35962347,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    4.71053364,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "zemax_rms_waves": 6.52087872,
+   "declined": "Zernike terms need the whole pupil: some of this field's light is cut off",
+   "raycrafter_version": "0.0.16.dev570+gb93b616a6"
+  },
+  {
+   "field": "0.25 deg",
+   "source": "as_exported/field_+0p25_deg/zernike_standard.txt",
+   "zemax_waves": [
+    -21.32714667,
+    0.0,
+    -0.81284506,
+    -6.24129419,
+    0.0,
+    0.02159794,
+    -0.28941997,
+    0.0,
+    -1.066e-05,
+    0.0,
+    4.71044201,
+    6.981e-05,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    -0.0010908,
+    0.0,
+    1.3e-07,
+    0.0,
+    0.0
+   ],
+   "zemax_rms_waves": 6.45307676,
+   "declined": "Zernike terms need the whole pupil: some of this field's light is cut off",
+   "raycrafter_version": "0.0.16.dev570+gb93b616a6"
+  }
+ ]
 }

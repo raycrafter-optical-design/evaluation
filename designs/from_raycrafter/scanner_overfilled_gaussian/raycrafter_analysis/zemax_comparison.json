@@ -230,5 +230,62 @@
   "ray_differences": "figs/ray_differences.png",
   "layout_3d": "figs/layout_3d.png",
   "stopped_rays": "figs/stopped_rays.png"
- }
+ },
+ "zernike": [
+  {
+   "field": "0 deg",
+   "source": "as_exported/field_+0_deg/zernike_standard.txt",
+   "zemax_waves": [
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "zemax_rms_waves": 0.0,
+   "raycrafter_waves": [
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "raycrafter_rms_waves": 0.0,
+   "worst_difference_waves": 0.0,
+   "worst_term": 2,
+   "raycrafter_version": "0.0.16.dev570+gb93b616a6"
+  }
+ ]
 }

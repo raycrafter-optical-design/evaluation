@@ -87,6 +87,7 @@ from evaluation_tools.from_raycrafter.strehl_evidence import (
     strehl_on_zemax_grid,
 )
 from evaluation_tools.from_raycrafter.wavefront_map_nodes import stopped_field_wavefront
+from evaluation_tools.from_raycrafter.zernike_comparison import compare_zernike
 from evaluation_tools.from_zemax import zemax_reference as zemax
 from evaluation_tools.from_zemax.compare_optiland import area_weighted_rms, hexapolar_weights
 from evaluation_tools.from_zemax.extra_fields import read_extra_fields
@@ -756,6 +757,9 @@ class Comparison:
         spider = compare_spider(self.design_dir, self.bench)
         if spider:  # designs with a spider checked by rays (raycrafter #393)
             result["spider"] = spider
+        zernike = compare_zernike(self)
+        if zernike:  # every field Zemax wrote Zernike terms for (raycrafter #504)
+            result["zernike"] = zernike
         # Imported here: ``evaluation_plane_comparison`` builds on this module.
         from evaluation_tools.from_raycrafter.evaluation_plane_comparison import (
             compare_evaluation_plane,

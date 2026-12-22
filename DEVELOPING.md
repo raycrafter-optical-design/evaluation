@@ -150,6 +150,8 @@ evaluation_tools/
     mtf_cutoff.py            where Zemax's MTF ends, if its table shows it
     seidel_comparison.py     Bench.seidel against Zemax's seidel.txt, surface by surface (design.json
                              `"compare_seidel"`, raycrafter #381)
+    zernike_comparison.py    Bench.zernike against each field's zernike_standard.txt, Z2 to Z21 (every
+                             design; raycrafter #504)
     refractor_designs.py, sct_designs.py   the refractors (raycrafter #420) and Schmidt-Cassegrains (#421): their
                              .raycrafter, zemax_analyses.json/.md (run to rebuild them)
     hubble_designs.py        the Hubble Space Telescope, original and corrected primary (raycrafter #422): their
@@ -208,7 +210,8 @@ evaluation_tools/
                            Strehl rows where its Huygens PSF disagrees with its wavefront map, #84),
                            opd_probe_rows.py (the ideal-lens probe's rows),
                            footprint_section.py (the footprint diagram's rows and figures),
-                           seidel_section.py and spider_section.py (the Seidel and spider rows),
+                           seidel_section.py, zernike_section.py and spider_section.py (the Seidel,
+                           Zernike and spider rows),
                            evaluation_plane_section.py (the evaluation plane's rows),
                            raycrafter_curved.py (RayCrafter failing on a curved image),
                            psf_caption.py (the words under RayCrafter's PSF figure, and the link from Optiland's),

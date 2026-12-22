@@ -978,5 +978,67 @@
   "colour_mtf_field_1": "figs/colour_mtf_field_1.png",
   "mtf_field_2": "figs/mtf_field_2.png",
   "colour_mtf_field_2": "figs/colour_mtf_field_2.png"
- }
+ },
+ "zernike": [
+  {
+   "field": "0 deg",
+   "source": "as_exported/field_+0_deg/zernike_standard.txt",
+   "zemax_waves": [
+    -0.65024619,
+    0.0,
+    0.0,
+    -0.16841412,
+    0.0,
+    0.18749881,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.16315043,
+    0.22705252,
+    0.0,
+    0.22243847,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "zemax_rms_waves": 0.43604509,
+   "declined": "Not for cylindrical lenses",
+   "raycrafter_version": "0.0.16.dev570+gb93b616a6"
+  },
+  {
+   "field": "0.5 deg",
+   "source": "as_exported/field_+0p5_deg/zernike_standard.txt",
+   "zemax_waves": [
+    -0.63185909,
+    0.0,
+    0.00440296,
+    -0.15768688,
+    0.0,
+    0.19494607,
+    0.00146892,
+    0.0,
+    0.00174222,
+    0.0,
+    0.16323709,
+    0.22719029,
+    0.0,
+    0.22258783,
+    0.0,
+    0.0,
+    -4.976e-05,
+    0.0,
+    -8.502e-05,
+    0.0,
+    -6.789e-05
+   ],
+   "zemax_rms_waves": 0.43546223,
+   "declined": "Not for cylindrical lenses",
+   "raycrafter_version": "0.0.16.dev570+gb93b616a6"
+  }
+ ]
 }
