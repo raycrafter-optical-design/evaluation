@@ -1,0 +1,803 @@
+plot,description,curve,x_label,x,y
+0,Diff. Limit,Fraction,Radial distance,0.0,0.0
+0,Diff. Limit,Fraction,Radial distance,0.25,0.00663039798888229
+0,Diff. Limit,Fraction,Radial distance,0.5,0.0228850117289486
+0,Diff. Limit,Fraction,Radial distance,0.75,0.05188255628188593
+0,Diff. Limit,Fraction,Radial distance,1.0,0.08947925037146032
+0,Diff. Limit,Fraction,Radial distance,1.25,0.1342209482925649
+0,Diff. Limit,Fraction,Radial distance,1.5,0.18517480163496466
+0,Diff. Limit,Fraction,Radial distance,1.75,0.24027879126912888
+0,Diff. Limit,Fraction,Radial distance,2.0,0.2974442345193995
+0,Diff. Limit,Fraction,Radial distance,2.25,0.3548149942673094
+0,Diff. Limit,Fraction,Radial distance,2.5,0.41100375558729696
+0,Diff. Limit,Fraction,Radial distance,2.75,0.46471072604819424
+0,Diff. Limit,Fraction,Radial distance,3.0,0.5148015172113791
+0,Diff. Limit,Fraction,Radial distance,3.25,0.5607252872079381
+0,Diff. Limit,Fraction,Radial distance,3.5,0.6021956738736974
+0,Diff. Limit,Fraction,Radial distance,3.75,0.6391088125915237
+0,Diff. Limit,Fraction,Radial distance,4.0,0.6715815951531459
+0,Diff. Limit,Fraction,Radial distance,4.25,0.6999264498230943
+0,Diff. Limit,Fraction,Radial distance,4.5,0.7246409762304478
+0,Diff. Limit,Fraction,Radial distance,4.75,0.7461337059768193
+0,Diff. Limit,Fraction,Radial distance,5.0,0.7647838020798462
+0,Diff. Limit,Fraction,Radial distance,5.25,0.7810283042285251
+0,Diff. Limit,Fraction,Radial distance,5.5,0.7952381476110154
+0,Diff. Limit,Fraction,Radial distance,5.75,0.8076863495407836
+0,Diff. Limit,Fraction,Radial distance,6.0,0.8185005635748394
+0,Diff. Limit,Fraction,Radial distance,6.25,0.8278330289757432
+0,Diff. Limit,Fraction,Radial distance,6.5,0.8358715760636484
+0,Diff. Limit,Fraction,Radial distance,6.75,0.8426681504057932
+0,Diff. Limit,Fraction,Radial distance,7.0,0.848284227463231
+0,Diff. Limit,Fraction,Radial distance,7.25,0.852869568264731
+0,Diff. Limit,Fraction,Radial distance,7.5,0.8565896371262589
+0,Diff. Limit,Fraction,Radial distance,7.75,0.8596038297672296
+0,Diff. Limit,Fraction,Radial distance,8.0,0.8620522939789265
+0,Diff. Limit,Fraction,Radial distance,8.25,0.8641204606395273
+0,Diff. Limit,Fraction,Radial distance,8.5,0.8660092201016292
+0,Diff. Limit,Fraction,Radial distance,8.75,0.8678554731321284
+0,Diff. Limit,Fraction,Radial distance,9.0,0.8697756508406299
+0,Diff. Limit,Fraction,Radial distance,9.25,0.8718669647834018
+0,Diff. Limit,Fraction,Radial distance,9.5,0.8741650303534039
+0,Diff. Limit,Fraction,Radial distance,9.75,0.8766795914726074
+0,Diff. Limit,Fraction,Radial distance,10.0,0.8794065434559458
+0,Diff. Limit,Fraction,Radial distance,10.25,0.8823083846144782
+0,Diff. Limit,Fraction,Radial distance,10.5,0.885330423775919
+0,Diff. Limit,Fraction,Radial distance,10.75,0.8884151806130997
+0,Diff. Limit,Fraction,Radial distance,11.0,0.891522032108787
+0,Diff. Limit,Fraction,Radial distance,11.25,0.8946175201109566
+0,Diff. Limit,Fraction,Radial distance,11.5,0.8976548012476991
+0,Diff. Limit,Fraction,Radial distance,11.75,0.9006087329331496
+0,Diff. Limit,Fraction,Radial distance,12.0,0.9034759488306772
+0,Diff. Limit,Fraction,Radial distance,12.25,0.9062435583634106
+0,Diff. Limit,Fraction,Radial distance,12.5,0.9088971898768713
+0,Diff. Limit,Fraction,Radial distance,12.75,0.911424393850637
+0,Diff. Limit,Fraction,Radial distance,13.0,0.9138099532332146
+0,Diff. Limit,Fraction,Radial distance,13.25,0.9160374739663961
+0,Diff. Limit,Fraction,Radial distance,13.5,0.9180907727908972
+0,Diff. Limit,Fraction,Radial distance,13.75,0.9199532335641216
+0,Diff. Limit,Fraction,Radial distance,14.0,0.921609269019945
+0,Diff. Limit,Fraction,Radial distance,14.25,0.923048153105183
+0,Diff. Limit,Fraction,Radial distance,14.5,0.924277902726246
+0,Diff. Limit,Fraction,Radial distance,14.75,0.925321596783572
+0,Diff. Limit,Fraction,Radial distance,15.0,0.9261960528165389
+0,Diff. Limit,Fraction,Radial distance,15.25,0.9269309231980614
+0,Diff. Limit,Fraction,Radial distance,15.5,0.9275744748837383
+0,Diff. Limit,Fraction,Radial distance,15.75,0.9281687053652028
+0,Diff. Limit,Fraction,Radial distance,16.0,0.9287513230904498
+0,Diff. Limit,Fraction,Radial distance,16.25,0.9293573226330974
+0,Diff. Limit,Fraction,Radial distance,16.5,0.9300148620009143
+0,Diff. Limit,Fraction,Radial distance,16.75,0.9307434014817656
+0,Diff. Limit,Fraction,Radial distance,17.0,0.9315490406983407
+0,Diff. Limit,Fraction,Radial distance,17.25,0.9324328463777561
+0,Diff. Limit,Fraction,Radial distance,17.5,0.9333905502727432
+0,Diff. Limit,Fraction,Radial distance,17.75,0.9344054689944651
+0,Diff. Limit,Fraction,Radial distance,18.0,0.9354617627374818
+0,Diff. Limit,Fraction,Radial distance,18.25,0.9365483409824368
+0,Diff. Limit,Fraction,Radial distance,18.5,0.9376514340867868
+0,Diff. Limit,Fraction,Radial distance,18.75,0.9387576818592949
+0,Diff. Limit,Fraction,Radial distance,19.0,0.9398570820298583
+0,Diff. Limit,Fraction,Radial distance,19.25,0.9409443402774414
+0,Diff. Limit,Fraction,Radial distance,19.5,0.9420157708835597
+0,Diff. Limit,Fraction,Radial distance,19.75,0.9430652647846766
+0,Diff. Limit,Fraction,Radial distance,20.0,0.944087464560125
+0,Diff. Limit,Fraction,Radial distance,20.25,0.9450772179437349
+0,Diff. Limit,Fraction,Radial distance,20.5,0.9460263607472614
+0,Diff. Limit,Fraction,Radial distance,20.75,0.9469273167533416
+0,Diff. Limit,Fraction,Radial distance,21.0,0.9477735447979682
+0,Diff. Limit,Fraction,Radial distance,21.25,0.9485550698466626
+0,Diff. Limit,Fraction,Radial distance,21.5,0.949264856651536
+0,Diff. Limit,Fraction,Radial distance,21.75,0.9499031021032975
+0,Diff. Limit,Fraction,Radial distance,22.0,0.9504693956371314
+0,Diff. Limit,Fraction,Radial distance,22.25,0.9509647293547054
+0,Diff. Limit,Fraction,Radial distance,22.5,0.9513957417308861
+0,Diff. Limit,Fraction,Radial distance,22.75,0.9517739144969584
+0,Diff. Limit,Fraction,Radial distance,23.0,0.9521131694880707
+0,Diff. Limit,Fraction,Radial distance,23.25,0.9524248051737474
+0,Diff. Limit,Fraction,Radial distance,23.5,0.9527218559162789
+0,Diff. Limit,Fraction,Radial distance,23.75,0.9530193208828023
+0,Diff. Limit,Fraction,Radial distance,24.0,0.9533280145921186
+0,Diff. Limit,Fraction,Radial distance,24.25,0.9536561898764079
+0,Diff. Limit,Fraction,Radial distance,24.5,0.954010201638731
+0,Diff. Limit,Fraction,Radial distance,24.75,0.9543943858570957
+0,Diff. Limit,Fraction,Radial distance,25.0,0.9548111447691026
+0,Diff. Limit,Fraction,Radial distance,25.25,0.9552605335910315
+0,Diff. Limit,Fraction,Radial distance,25.5,0.955741654188806
+0,Diff. Limit,Fraction,Radial distance,25.75,0.956252647718045
+0,Diff. Limit,Fraction,Radial distance,26.0,0.9567899085696551
+0,Diff. Limit,Fraction,Radial distance,26.25,0.9573500480712289
+0,Diff. Limit,Fraction,Radial distance,26.5,0.9579297273046092
+0,Diff. Limit,Fraction,Radial distance,26.75,0.9585223897077804
+0,Diff. Limit,Fraction,Radial distance,27.0,0.9591209859185715
+0,Diff. Limit,Fraction,Radial distance,27.25,0.9597192310918149
+0,Diff. Limit,Fraction,Radial distance,27.5,0.9603095800494118
+0,Diff. Limit,Fraction,Radial distance,27.75,0.9608841193441064
+0,Diff. Limit,Fraction,Radial distance,28.0,0.9614355802095104
+0,Diff. Limit,Fraction,Radial distance,28.25,0.961956569181863
+0,Diff. Limit,Fraction,Radial distance,28.5,0.9624403156788961
+0,Diff. Limit,Fraction,Radial distance,28.75,0.9628827293438308
+0,Diff. Limit,Fraction,Radial distance,29.0,0.9632820708602194
+0,Diff. Limit,Fraction,Radial distance,29.25,0.9636385257645043
+0,Diff. Limit,Fraction,Radial distance,29.5,0.9639527849030547
+0,Diff. Limit,Fraction,Radial distance,29.75,0.9642281984420503
+0,Diff. Limit,Fraction,Radial distance,30.0,0.9644717569018801
+0,Diff. Limit,Fraction,Radial distance,30.25,0.96468998364313
+0,Diff. Limit,Fraction,Radial distance,30.5,0.9648892809734217
+0,Diff. Limit,Fraction,Radial distance,30.75,0.9650765518122004
+0,Diff. Limit,Fraction,Radial distance,31.0,0.9652586813261078
+0,Diff. Limit,Fraction,Radial distance,31.25,0.9654419845340158
+0,Diff. Limit,Fraction,Radial distance,31.5,0.9656311283520924
+0,Diff. Limit,Fraction,Radial distance,31.75,0.9658300015037987
+0,Diff. Limit,Fraction,Radial distance,32.0,0.9660418277060067
+0,Diff. Limit,Fraction,Radial distance,32.25,0.9662687650938706
+0,Diff. Limit,Fraction,Radial distance,32.5,0.9665126727060295
+0,Diff. Limit,Fraction,Radial distance,32.75,0.9667751991009249
+0,Diff. Limit,Fraction,Radial distance,33.0,0.9670563281790525
+0,Diff. Limit,Fraction,Radial distance,33.25,0.9673557408500546
+0,Diff. Limit,Fraction,Radial distance,33.5,0.9676738508751951
+0,Diff. Limit,Fraction,Radial distance,33.75,0.9680094639519233
+0,Diff. Limit,Fraction,Radial distance,34.0,0.9683601279912483
+0,Diff. Limit,Fraction,Radial distance,34.25,0.9687229031422768
+0,Diff. Limit,Fraction,Radial distance,34.5,0.9690944393150877
+0,Diff. Limit,Fraction,Radial distance,34.75,0.9694708178231118
+0,Diff. Limit,Fraction,Radial distance,35.0,0.969846920596766
+0,Diff. Limit,Fraction,Radial distance,35.25,0.9702177883512452
+0,Diff. Limit,Fraction,Radial distance,35.5,0.9705790616159137
+0,Diff. Limit,Fraction,Radial distance,35.75,0.9709260353683602
+0,Diff. Limit,Fraction,Radial distance,36.0,0.9712547998105265
+0,Diff. Limit,Fraction,Radial distance,36.25,0.9715632852648532
+0,Diff. Limit,Fraction,Radial distance,36.5,0.971849587654175
+0,Diff. Limit,Fraction,Radial distance,36.75,0.9721123601929285
+0,Diff. Limit,Fraction,Radial distance,37.0,0.9723519389312621
+0,Diff. Limit,Fraction,Radial distance,37.25,0.9725695958482151
+0,Diff. Limit,Fraction,Radial distance,37.5,0.9727671323240028
+0,Diff. Limit,Fraction,Radial distance,37.75,0.9729462179439107
+0,Diff. Limit,Fraction,Radial distance,38.0,0.9731091616717207
+0,Diff. Limit,Fraction,Radial distance,38.25,0.9732590772795275
+0,Diff. Limit,Fraction,Radial distance,38.5,0.9733987666768035
+0,Diff. Limit,Fraction,Radial distance,38.75,0.9735311132373909
+0,Diff. Limit,Fraction,Radial distance,39.0,0.9736594042474865
+0,Diff. Limit,Fraction,Radial distance,39.25,0.9737868729501432
+0,Diff. Limit,Fraction,Radial distance,39.5,0.9739168425942119
+0,Diff. Limit,Fraction,Radial distance,39.75,0.9740530056630415
+0,Diff. Limit,Fraction,Radial distance,40.0,0.9741987459845188
+0,Diff. Limit,Fraction,Radial distance,40.25,0.9743570304857994
+0,Diff. Limit,Fraction,Radial distance,40.5,0.9745303888702012
+0,Diff. Limit,Fraction,Radial distance,40.75,0.9747209832721156
+0,Diff. Limit,Fraction,Radial distance,41.0,0.9749303499750239
+0,Diff. Limit,Fraction,Radial distance,41.25,0.9751581153193741
+0,Diff. Limit,Fraction,Radial distance,41.5,0.9754030648759576
+0,Diff. Limit,Fraction,Radial distance,41.75,0.9756636179174107
+0,Diff. Limit,Fraction,Radial distance,42.0,0.9759368700747328
+0,Diff. Limit,Fraction,Radial distance,42.25,0.976218946723901
+0,Diff. Limit,Fraction,Radial distance,42.5,0.9765053445566856
+0,Diff. Limit,Fraction,Radial distance,42.75,0.9767917685133436
+0,Diff. Limit,Fraction,Radial distance,43.0,0.9770741633568516
+0,Diff. Limit,Fraction,Radial distance,43.25,0.9773484874384826
+0,Diff. Limit,Fraction,Radial distance,43.5,0.9776113880601722
+0,Diff. Limit,Fraction,Radial distance,43.75,0.9778604160722308
+0,Diff. Limit,Fraction,Radial distance,44.0,0.978093837923075
+0,Diff. Limit,Fraction,Radial distance,44.25,0.9783108773593113
+0,Diff. Limit,Fraction,Radial distance,44.5,0.978511954100135
+0,Diff. Limit,Fraction,Radial distance,44.75,0.9786977340190489
+0,Diff. Limit,Fraction,Radial distance,45.0,0.9788693618126681
+0,Diff. Limit,Fraction,Radial distance,45.25,0.9790289651891639
+0,Diff. Limit,Fraction,Radial distance,45.5,0.9791789564206734
+0,Diff. Limit,Fraction,Radial distance,45.75,0.9793218470047856
+0,Diff. Limit,Fraction,Radial distance,46.0,0.9794601176272046
+0,Diff. Limit,Fraction,Radial distance,46.25,0.9795961473953338
+0,Diff. Limit,Fraction,Radial distance,46.5,0.9797322747734157
+0,Diff. Limit,Fraction,Radial distance,46.75,0.9798711587207823
+0,Diff. Limit,Fraction,Radial distance,47.0,0.9800151465266653
+0,Diff. Limit,Fraction,Radial distance,47.25,0.9801658698907347
+0,Diff. Limit,Fraction,Radial distance,47.5,0.9803244076612826
+0,Diff. Limit,Fraction,Radial distance,47.75,0.9804918927984295
+0,Diff. Limit,Fraction,Radial distance,48.0,0.9806700115737897
+0,Diff. Limit,Fraction,Radial distance,48.25,0.9808588988588309
+0,Diff. Limit,Fraction,Radial distance,48.5,0.9810576227453748
+0,Diff. Limit,Fraction,Radial distance,48.75,0.9812655843112239
+0,Diff. Limit,Fraction,Radial distance,49.0,0.9814819671154211
+0,Diff. Limit,Fraction,Radial distance,49.25,0.9817055576810918
+0,Diff. Limit,Fraction,Radial distance,49.5,0.9819346489715433
+0,Diff. Limit,Fraction,Radial distance,49.75,0.982167242869424
+0,Diff. Limit,Fraction,Radial distance,50.0,0.9824012035819719
+0,Diff. Limit,Fraction,Radial distance,50.25,0.9826349132765487
+0,Diff. Limit,Fraction,Radial distance,50.5,0.982866806805901
+0,Diff. Limit,Fraction,Radial distance,50.75,0.9830949007472508
+0,Diff. Limit,Fraction,Radial distance,51.0,0.983317199887927
+0,Diff. Limit,Fraction,Radial distance,51.25,0.9835319382492106
+0,Diff. Limit,Fraction,Radial distance,51.5,0.983737971381244
+0,Diff. Limit,Fraction,Radial distance,51.75,0.9839339909695962
+0,Diff. Limit,Fraction,Radial distance,52.0,0.9841185175746688
+0,Diff. Limit,Fraction,Radial distance,52.25,0.9842905977985829
+0,Diff. Limit,Fraction,Radial distance,52.5,0.9844498783928244
+0,Diff. Limit,Fraction,Radial distance,52.75,0.9845966159860733
+0,Diff. Limit,Fraction,Radial distance,53.0,0.9847310558012335
+0,Diff. Limit,Fraction,Radial distance,53.25,0.9848540473132504
+0,Diff. Limit,Fraction,Radial distance,53.5,0.9849677197068679
+0,Diff. Limit,Fraction,Radial distance,53.75,0.9850743831999357
+0,Diff. Limit,Fraction,Radial distance,54.0,0.9851765219845141
+0,Diff. Limit,Fraction,Radial distance,54.25,0.9852770847084481
+0,Diff. Limit,Fraction,Radial distance,54.5,0.9853790253844235
+0,Diff. Limit,Fraction,Radial distance,54.75,0.9854851345261835
+0,Diff. Limit,Fraction,Radial distance,55.0,0.985597793854008
+0,Diff. Limit,Fraction,Radial distance,55.25,0.9857188342684277
+0,Diff. Limit,Fraction,Radial distance,55.5,0.9858493488589044
+0,Diff. Limit,Fraction,Radial distance,55.75,0.9859893306309446
+0,Diff. Limit,Fraction,Radial distance,56.0,0.9861384035066614
+0,Diff. Limit,Fraction,Radial distance,56.25,0.9862962247962377
+0,Diff. Limit,Fraction,Radial distance,56.5,0.9864612736873446
+0,Diff. Limit,Fraction,Radial distance,56.75,0.986631537728522
+0,Diff. Limit,Fraction,Radial distance,57.0,0.9868056664149029
+0,Diff. Limit,Fraction,Radial distance,57.25,0.9869823498331526
+0,Diff. Limit,Fraction,Radial distance,57.5,0.9871603365323038
+0,Diff. Limit,Fraction,Radial distance,57.75,0.9873389121615701
+0,Diff. Limit,Fraction,Radial distance,58.0,0.9875175227371877
+0,Diff. Limit,Fraction,Radial distance,58.25,0.9876956912726174
+0,Diff. Limit,Fraction,Radial distance,58.5,0.9878732966395504
+0,Diff. Limit,Fraction,Radial distance,58.75,0.9880503498204629
+0,Diff. Limit,Fraction,Radial distance,59.0,0.9882267516334308
+0,Diff. Limit,Fraction,Radial distance,59.25,0.9884014409495274
+0,Diff. Limit,Fraction,Radial distance,59.5,0.9885731689844256
+0,Diff. Limit,Fraction,Radial distance,59.75,0.9887416029104292
+0,Diff. Limit,Fraction,Radial distance,60.0,0.988905473182646
+0,Diff. Limit,Fraction,Radial distance,60.25,0.989062832565622
+0,Diff. Limit,Fraction,Radial distance,60.5,0.9892126757730031
+0,Diff. Limit,Fraction,Radial distance,60.75,0.9893543892759336
+0,Diff. Limit,Fraction,Radial distance,61.0,0.9894875887371053
+0,Diff. Limit,Fraction,Radial distance,61.25,0.989612206875749
+0,Diff. Limit,Fraction,Radial distance,61.5,0.9897288922177404
+0,Diff. Limit,Fraction,Radial distance,61.75,0.9898393480940642
+0,Diff. Limit,Fraction,Radial distance,62.0,0.9899455228180536
+0,Diff. Limit,Fraction,Radial distance,62.25,0.9900497371358628
+0,Diff. Limit,Fraction,Radial distance,62.5,0.990155007562316
+0,Diff. Limit,Fraction,Radial distance,62.75,0.9902637199917866
+0,Diff. Limit,Fraction,Radial distance,63.0,0.9903777678033134
+0,Diff. Limit,Fraction,Radial distance,63.25,0.9904993726641096
+0,Diff. Limit,Fraction,Radial distance,63.5,0.990629931043953
+0,Diff. Limit,Fraction,Radial distance,63.75,0.9907696959613557
+0,Diff. Limit,Fraction,Radial distance,64.0,0.9909182636710131
+0,Diff. Limit,Fraction,Radial distance,64.25,0.9910749183479605
+0,Diff. Limit,Fraction,Radial distance,64.5,0.9912386887353306
+0,Diff. Limit,Fraction,Radial distance,64.75,0.9914077740893618
+0,Diff. Limit,Fraction,Radial distance,65.0,0.9915801242144789
+0,Diff. Limit,Fraction,Radial distance,65.25,0.9917540885133108
+0,Diff. Limit,Fraction,Radial distance,65.5,0.991927844789005
+0,Diff. Limit,Fraction,Radial distance,65.75,0.9920996308485873
+0,Diff. Limit,Fraction,Radial distance,66.0,0.9922685097398685
+0,Diff. Limit,Fraction,Radial distance,66.25,0.99243351431785
+0,Diff. Limit,Fraction,Radial distance,66.5,0.9925935961144654
+0,Diff. Limit,Fraction,Radial distance,66.75,0.9927485148901849
+0,Diff. Limit,Fraction,Radial distance,67.0,0.9928983673627529
+0,Diff. Limit,Fraction,Radial distance,67.25,0.9930432962755065
+0,Diff. Limit,Fraction,Radial distance,67.5,0.993183025331893
+0,Diff. Limit,Fraction,Radial distance,67.75,0.9933174604897432
+0,Diff. Limit,Fraction,Radial distance,68.0,0.9934473736771358
+0,Diff. Limit,Fraction,Radial distance,68.25,0.9935733576426667
+0,Diff. Limit,Fraction,Radial distance,68.5,0.9936958114734453
+0,Diff. Limit,Fraction,Radial distance,68.75,0.9938152171700547
+0,Diff. Limit,Fraction,Radial distance,69.0,0.9939324090351004
+0,Diff. Limit,Fraction,Radial distance,69.25,0.9940485971767125
+0,Diff. Limit,Fraction,Radial distance,69.5,0.9941651536745446
+0,Diff. Limit,Fraction,Radial distance,69.75,0.9942831473244377
+0,Diff. Limit,Fraction,Radial distance,70.0,0.994403205191172
+0,Diff. Limit,Fraction,Radial distance,70.25,0.9945264987392475
+0,Diff. Limit,Fraction,Radial distance,70.5,0.9946542744647093
+0,Diff. Limit,Fraction,Radial distance,70.75,0.9947872888475013
+0,Diff. Limit,Fraction,Radial distance,71.0,0.9949254332408574
+0,Diff. Limit,Fraction,Radial distance,71.25,0.9950684509623262
+0,Diff. Limit,Fraction,Radial distance,71.5,0.9952172493696171
+0,Diff. Limit,Fraction,Radial distance,71.75,0.9953707740022663
+0,Diff. Limit,Fraction,Radial distance,72.0,0.995527045444073
+0,Diff. Limit,Fraction,Radial distance,72.25,0.995689588555598
+0,Diff. Limit,Fraction,Radial distance,72.5,0.995850300770095
+0,Diff. Limit,Fraction,Radial distance,72.75,0.9959854604376439
+0,Diff. Limit,Fraction,Radial distance,73.0,0.9960923766538083
+0,Diff. Limit,Fraction,Radial distance,73.25,0.9961813213736512
+0,Diff. Limit,Fraction,Radial distance,73.5,0.9962678150053067
+0,Diff. Limit,Fraction,Radial distance,73.75,0.9963572930964556
+0,Diff. Limit,Fraction,Radial distance,74.0,0.9964487165867719
+0,Diff. Limit,Fraction,Radial distance,74.25,0.9965423531527138
+0,Diff. Limit,Fraction,Radial distance,74.5,0.9966367542646105
+0,Diff. Limit,Fraction,Radial distance,74.75,0.9967292537444107
+0,Diff. Limit,Fraction,Radial distance,75.0,0.9968199824620907
+0,Diff. Limit,Fraction,Radial distance,75.25,0.9969104349028967
+0,Diff. Limit,Fraction,Radial distance,75.5,0.9970019978989151
+0,Diff. Limit,Fraction,Radial distance,75.75,0.9970902735748505
+0,Diff. Limit,Fraction,Radial distance,76.0,0.9971693039395664
+0,Diff. Limit,Fraction,Radial distance,76.25,0.9972353793802856
+0,Diff. Limit,Fraction,Radial distance,76.5,0.9972909342895713
+0,Diff. Limit,Fraction,Radial distance,76.75,0.9973413467766855
+0,Diff. Limit,Fraction,Radial distance,77.0,0.9973899408439998
+0,Diff. Limit,Fraction,Radial distance,77.25,0.9974372622411926
+0,Diff. Limit,Fraction,Radial distance,77.5,0.9974817492486489
+0,Diff. Limit,Fraction,Radial distance,77.75,0.9975219366873593
+0,Diff. Limit,Fraction,Radial distance,78.0,0.9975575147989254
+0,Diff. Limit,Fraction,Radial distance,78.25,0.997589648678316
+0,Diff. Limit,Fraction,Radial distance,78.5,0.9976200171017633
+0,Diff. Limit,Fraction,Radial distance,78.75,0.9976503324200934
+0,Diff. Limit,Fraction,Radial distance,79.0,0.9976820163601756
+0,Diff. Limit,Fraction,Radial distance,79.25,0.9977160029043917
+0,Diff. Limit,Fraction,Radial distance,79.5,0.9977527860387365
+0,Diff. Limit,Fraction,Radial distance,79.75,0.9977923765638794
+0,Diff. Limit,Fraction,Radial distance,80.0,0.9978343508185783
+0,Diff. Limit,Fraction,Radial distance,80.25,0.9978779238604786
+0,Diff. Limit,Fraction,Radial distance,80.5,0.9979220583177236
+0,Diff. Limit,Fraction,Radial distance,80.75,0.9979657268795354
+0,Diff. Limit,Fraction,Radial distance,81.0,0.9980080535723118
+0,Diff. Limit,Fraction,Radial distance,81.25,0.9980485693027801
+0,Diff. Limit,Fraction,Radial distance,81.5,0.9980871295342024
+0,Diff. Limit,Fraction,Radial distance,81.75,0.9981238856427095
+0,Diff. Limit,Fraction,Radial distance,82.0,0.9981589697246435
+0,Diff. Limit,Fraction,Radial distance,82.25,0.9981924219706436
+0,Diff. Limit,Fraction,Radial distance,82.5,0.998224126532733
+0,Diff. Limit,Fraction,Radial distance,82.75,0.9982540692795955
+0,Diff. Limit,Fraction,Radial distance,83.0,0.9982824446711132
+0,Diff. Limit,Fraction,Radial distance,83.25,0.9983098598216307
+0,Diff. Limit,Fraction,Radial distance,83.5,0.9983371308454327
+0,Diff. Limit,Fraction,Radial distance,83.75,0.9983651494761988
+0,Diff. Limit,Fraction,Radial distance,84.0,0.9983945078922172
+0,Diff. Limit,Fraction,Radial distance,84.25,0.9984254739175086
+0,Diff. Limit,Fraction,Radial distance,84.5,0.9984579572218095
+0,Diff. Limit,Fraction,Radial distance,84.75,0.9984918016257068
+0,Diff. Limit,Fraction,Radial distance,85.0,0.9985269277218471
+0,Diff. Limit,Fraction,Radial distance,85.25,0.9985634839581522
+0,Diff. Limit,Fraction,Radial distance,85.5,0.9986016998014504
+0,Diff. Limit,Fraction,Radial distance,85.75,0.998641736525057
+0,Diff. Limit,Fraction,Radial distance,86.0,0.9986833721699477
+0,Diff. Limit,Fraction,Radial distance,86.25,0.9987259798660855
+0,Diff. Limit,Fraction,Radial distance,86.5,0.998768579330537
+0,Diff. Limit,Fraction,Radial distance,86.75,0.9988101488425231
+0,Diff. Limit,Fraction,Radial distance,87.0,0.9988499702209507
+0,Diff. Limit,Fraction,Radial distance,87.25,0.9988878757740559
+0,Diff. Limit,Fraction,Radial distance,87.5,0.9989242770093666
+0,Diff. Limit,Fraction,Radial distance,87.75,0.9989599399732905
+0,Diff. Limit,Fraction,Radial distance,88.0,0.9989958080548522
+0,Diff. Limit,Fraction,Radial distance,88.25,0.9990325114544744
+0,Diff. Limit,Fraction,Radial distance,88.5,0.9990703017594066
+0,Diff. Limit,Fraction,Radial distance,88.75,0.999108967594571
+0,Diff. Limit,Fraction,Radial distance,89.0,0.9991480629387661
+0,Diff. Limit,Fraction,Radial distance,89.25,0.9991870566790527
+0,Diff. Limit,Fraction,Radial distance,89.5,0.9992257113454568
+0,Diff. Limit,Fraction,Radial distance,89.75,0.999264077818963
+0,Diff. Limit,Fraction,Radial distance,90.0,0.9993024869741466
+0,Diff. Limit,Fraction,Radial distance,90.25,0.9993412416251463
+0,Diff. Limit,Fraction,Radial distance,90.5,0.9993805128681844
+0,Diff. Limit,Fraction,Radial distance,90.75,0.9994202158390563
+0,Diff. Limit,Fraction,Radial distance,91.0,0.9994599246564201
+0,Diff. Limit,Fraction,Radial distance,91.25,0.9994989497525935
+0,Diff. Limit,Fraction,Radial distance,91.5,0.999536442364108
+0,Diff. Limit,Fraction,Radial distance,91.75,0.9995717348589352
+0,Diff. Limit,Fraction,Radial distance,92.0,0.9996044609506775
+0,Diff. Limit,Fraction,Radial distance,92.25,0.9996347086326818
+0,Diff. Limit,Fraction,Radial distance,92.5,0.9996627624906624
+0,Diff. Limit,Fraction,Radial distance,92.75,0.9996889755309818
+0,Diff. Limit,Fraction,Radial distance,93.0,0.9997135517633986
+0,Diff. Limit,Fraction,Radial distance,93.25,0.9997365329963237
+0,Diff. Limit,Fraction,Radial distance,93.5,0.9997577638807578
+0,Diff. Limit,Fraction,Radial distance,93.75,0.9997769759862378
+0,Diff. Limit,Fraction,Radial distance,94.0,0.9997939030967585
+0,Diff. Limit,Fraction,Radial distance,94.25,0.9998084701046487
+0,Diff. Limit,Fraction,Radial distance,94.5,0.9998208633679465
+0,Diff. Limit,Fraction,Radial distance,94.75,0.99983153617815
+0,Diff. Limit,Fraction,Radial distance,95.0,0.9998412016580175
+0,Diff. Limit,Fraction,Radial distance,95.25,0.999850653860101
+0,Diff. Limit,Fraction,Radial distance,95.5,0.9998606610614895
+0,Diff. Limit,Fraction,Radial distance,95.75,0.9998717213344115
+0,Diff. Limit,Fraction,Radial distance,96.0,0.9998840160644888
+0,Diff. Limit,Fraction,Radial distance,96.25,0.9998973129154334
+0,Diff. Limit,Fraction,Radial distance,96.5,0.9999110861341381
+0,Diff. Limit,Fraction,Radial distance,96.75,0.9999246465681213
+0,Diff. Limit,Fraction,Radial distance,97.0,0.9999372809262871
+0,Diff. Limit,Fraction,Radial distance,97.25,0.9999484281215015
+0,Diff. Limit,Fraction,Radial distance,97.5,0.9999577315012328
+0,Diff. Limit,Fraction,Radial distance,97.75,0.9999651223535716
+0,Diff. Limit,Fraction,Radial distance,98.0,0.9999707509191509
+0,Diff. Limit,Fraction,Radial distance,98.25,0.9999749597830618
+0,Diff. Limit,Fraction,Radial distance,98.5,0.9999781660846482
+0,Diff. Limit,Fraction,Radial distance,98.75,0.9999807746120067
+0,Diff. Limit,Fraction,Radial distance,99.0,0.9999831109076306
+0,Diff. Limit,Fraction,Radial distance,99.25,0.9999853793082745
+0,Diff. Limit,Fraction,Radial distance,99.5,0.9999876624184597
+0,Diff. Limit,Fraction,Radial distance,99.75,0.9999898983481375
+0,Diff. Limit,Fraction,Radial distance,100.0,0.9999920782877396
+1,"0.0000, 0.5000 (deg)",Fraction,Radial distance,0.0,0.0
+1,"0.0000, 0.5000 (deg)",Fraction,Radial distance,0.25,4.638131951565072e-05
+1,"0.0000, 0.5000 (deg)",Fraction,Radial distance,0.5,0.00016114072206096144
+1,"0.0000, 0.5000 (deg)",Fraction,Radial distance,0.75,0.0003647882189352922
+1,"0.0000, 0.5000 (deg)",Fraction,Radial distance,1.0,0.0006243318421540034
+1,"0.0000, 0.5000 (deg)",Fraction,Radial distance,1.25,0.0009261893152462066
+1,"0.0000, 0.5000 (deg)",Fraction,Radial distance,1.5,0.0012609916689172685
+1,"0.0000, 0.5000 (deg)",Fraction,Radial distance,1.75,0.0016127056904902055
+1,"0.0000, 0.5000 (deg)",Fraction,Radial distance,2.0,0.0019722293744642936
+1,"0.0000, 0.5000 (deg)",Fraction,Radial distance,2.25,0.0023372892229138005
+1,"0.0000, 0.5000 (deg)",Fraction,Radial distance,2.5,0.0027128491470661677
+1,"0.0000, 0.5000 (deg)",Fraction,Radial distance,2.75,0.003114595941886037
+1,"0.0000, 0.5000 (deg)",Fraction,Radial distance,3.0,0.003567218722272916
+1,"0.0000, 0.5000 (deg)",Fraction,Radial distance,3.25,0.004100799663416387
+1,"0.0000, 0.5000 (deg)",Fraction,Radial distance,3.5,0.004754900817242619
+1,"0.0000, 0.5000 (deg)",Fraction,Radial distance,3.75,0.005578589645219749
+1,"0.0000, 0.5000 (deg)",Fraction,Radial distance,4.0,0.00662164324944444
+1,"0.0000, 0.5000 (deg)",Fraction,Radial distance,4.25,0.007930483862331814
+1,"0.0000, 0.5000 (deg)",Fraction,Radial distance,4.5,0.009546540212806777
+1,"0.0000, 0.5000 (deg)",Fraction,Radial distance,4.75,0.011516256699454299
+1,"0.0000, 0.5000 (deg)",Fraction,Radial distance,5.0,0.013878536494905362
+1,"0.0000, 0.5000 (deg)",Fraction,Radial distance,5.25,0.01664741560402723
+1,"0.0000, 0.5000 (deg)",Fraction,Radial distance,5.5,0.01983354096496075
+1,"0.0000, 0.5000 (deg)",Fraction,Radial distance,5.75,0.023442810129983865
+1,"0.0000, 0.5000 (deg)",Fraction,Radial distance,6.0,0.027463367103069698
+1,"0.0000, 0.5000 (deg)",Fraction,Radial distance,6.25,0.03187385243346606
+1,"0.0000, 0.5000 (deg)",Fraction,Radial distance,6.5,0.03664677795918868
+1,"0.0000, 0.5000 (deg)",Fraction,Radial distance,6.75,0.041753852405935835
+1,"0.0000, 0.5000 (deg)",Fraction,Radial distance,7.0,0.047161555368386364
+1,"0.0000, 0.5000 (deg)",Fraction,Radial distance,7.25,0.05283042212486186
+1,"0.0000, 0.5000 (deg)",Fraction,Radial distance,7.5,0.05873642664082508
+1,"0.0000, 0.5000 (deg)",Fraction,Radial distance,7.75,0.06486323314952055
+1,"0.0000, 0.5000 (deg)",Fraction,Radial distance,8.0,0.07119515298136235
+1,"0.0000, 0.5000 (deg)",Fraction,Radial distance,8.25,0.07773283602101747
+1,"0.0000, 0.5000 (deg)",Fraction,Radial distance,8.5,0.08449065220506391
+1,"0.0000, 0.5000 (deg)",Fraction,Radial distance,8.75,0.09149027607888022
+1,"0.0000, 0.5000 (deg)",Fraction,Radial distance,9.0,0.09876619577846762
+1,"0.0000, 0.5000 (deg)",Fraction,Radial distance,9.25,0.10636446408740761
+1,"0.0000, 0.5000 (deg)",Fraction,Radial distance,9.5,0.11433085692980303
+1,"0.0000, 0.5000 (deg)",Fraction,Radial distance,9.75,0.12271298778518129
+1,"0.0000, 0.5000 (deg)",Fraction,Radial distance,10.0,0.13156048851084803
+1,"0.0000, 0.5000 (deg)",Fraction,Radial distance,10.25,0.14091478423251325
+1,"0.0000, 0.5000 (deg)",Fraction,Radial distance,10.5,0.15080348763625853
+1,"0.0000, 0.5000 (deg)",Fraction,Radial distance,10.75,0.1612334136284667
+1,"0.0000, 0.5000 (deg)",Fraction,Radial distance,11.0,0.17221268321621017
+1,"0.0000, 0.5000 (deg)",Fraction,Radial distance,11.25,0.1837354774972801
+1,"0.0000, 0.5000 (deg)",Fraction,Radial distance,11.5,0.19574358174825393
+1,"0.0000, 0.5000 (deg)",Fraction,Radial distance,11.75,0.20817598746244115
+1,"0.0000, 0.5000 (deg)",Fraction,Radial distance,12.0,0.2209744482172966
+1,"0.0000, 0.5000 (deg)",Fraction,Radial distance,12.25,0.23405849325564862
+1,"0.0000, 0.5000 (deg)",Fraction,Radial distance,12.5,0.24733091240058627
+1,"0.0000, 0.5000 (deg)",Fraction,Radial distance,12.75,0.26068252394131886
+1,"0.0000, 0.5000 (deg)",Fraction,Radial distance,13.0,0.2740185885321505
+1,"0.0000, 0.5000 (deg)",Fraction,Radial distance,13.25,0.287254480972907
+1,"0.0000, 0.5000 (deg)",Fraction,Radial distance,13.5,0.30031336241385437
+1,"0.0000, 0.5000 (deg)",Fraction,Radial distance,13.75,0.3131327592590648
+1,"0.0000, 0.5000 (deg)",Fraction,Radial distance,14.0,0.3256636883080403
+1,"0.0000, 0.5000 (deg)",Fraction,Radial distance,14.25,0.3378726949972015
+1,"0.0000, 0.5000 (deg)",Fraction,Radial distance,14.5,0.3497535929317868
+1,"0.0000, 0.5000 (deg)",Fraction,Radial distance,14.75,0.361323675885014
+1,"0.0000, 0.5000 (deg)",Fraction,Radial distance,15.0,0.37260444714311375
+1,"0.0000, 0.5000 (deg)",Fraction,Radial distance,15.25,0.38363275826655224
+1,"0.0000, 0.5000 (deg)",Fraction,Radial distance,15.5,0.3944639797074239
+1,"0.0000, 0.5000 (deg)",Fraction,Radial distance,15.75,0.40514989277701274
+1,"0.0000, 0.5000 (deg)",Fraction,Radial distance,16.0,0.41574205449371193
+1,"0.0000, 0.5000 (deg)",Fraction,Radial distance,16.25,0.42629406802598185
+1,"0.0000, 0.5000 (deg)",Fraction,Radial distance,16.5,0.43684389493117604
+1,"0.0000, 0.5000 (deg)",Fraction,Radial distance,16.75,0.44741945339315
+1,"0.0000, 0.5000 (deg)",Fraction,Radial distance,17.0,0.45804706663275147
+1,"0.0000, 0.5000 (deg)",Fraction,Radial distance,17.25,0.46873778523686704
+1,"0.0000, 0.5000 (deg)",Fraction,Radial distance,17.5,0.4794863169237402
+1,"0.0000, 0.5000 (deg)",Fraction,Radial distance,17.75,0.49027417457966777
+1,"0.0000, 0.5000 (deg)",Fraction,Radial distance,18.0,0.5010793785496649
+1,"0.0000, 0.5000 (deg)",Fraction,Radial distance,18.25,0.5118772574800268
+1,"0.0000, 0.5000 (deg)",Fraction,Radial distance,18.5,0.5226267563544938
+1,"0.0000, 0.5000 (deg)",Fraction,Radial distance,18.75,0.53328408515396
+1,"0.0000, 0.5000 (deg)",Fraction,Radial distance,19.0,0.5438116124337735
+1,"0.0000, 0.5000 (deg)",Fraction,Radial distance,19.25,0.5541655239732844
+1,"0.0000, 0.5000 (deg)",Fraction,Radial distance,19.5,0.5643026173732794
+1,"0.0000, 0.5000 (deg)",Fraction,Radial distance,19.75,0.5741919327221281
+1,"0.0000, 0.5000 (deg)",Fraction,Radial distance,20.0,0.5838037121309968
+1,"0.0000, 0.5000 (deg)",Fraction,Radial distance,20.25,0.5931088053071857
+1,"0.0000, 0.5000 (deg)",Fraction,Radial distance,20.5,0.6020835675124684
+1,"0.0000, 0.5000 (deg)",Fraction,Radial distance,20.75,0.6107158146111709
+1,"0.0000, 0.5000 (deg)",Fraction,Radial distance,21.0,0.6190049441812103
+1,"0.0000, 0.5000 (deg)",Fraction,Radial distance,21.25,0.6269477227329521
+1,"0.0000, 0.5000 (deg)",Fraction,Radial distance,21.5,0.6345483610280508
+1,"0.0000, 0.5000 (deg)",Fraction,Radial distance,21.75,0.6418262737054055
+1,"0.0000, 0.5000 (deg)",Fraction,Radial distance,22.0,0.6488038384041422
+1,"0.0000, 0.5000 (deg)",Fraction,Radial distance,22.25,0.6555078794154923
+1,"0.0000, 0.5000 (deg)",Fraction,Radial distance,22.5,0.6619741654119152
+1,"0.0000, 0.5000 (deg)",Fraction,Radial distance,22.75,0.668236141498592
+1,"0.0000, 0.5000 (deg)",Fraction,Radial distance,23.0,0.6743256088643201
+1,"0.0000, 0.5000 (deg)",Fraction,Radial distance,23.25,0.6802790627358271
+1,"0.0000, 0.5000 (deg)",Fraction,Radial distance,23.5,0.6861270365123241
+1,"0.0000, 0.5000 (deg)",Fraction,Radial distance,23.75,0.691890931700459
+1,"0.0000, 0.5000 (deg)",Fraction,Radial distance,24.0,0.6975858800785969
+1,"0.0000, 0.5000 (deg)",Fraction,Radial distance,24.25,0.7032211067419921
+1,"0.0000, 0.5000 (deg)",Fraction,Radial distance,24.5,0.7087984559104414
+1,"0.0000, 0.5000 (deg)",Fraction,Radial distance,24.75,0.7143097059765334
+1,"0.0000, 0.5000 (deg)",Fraction,Radial distance,25.0,0.7197408724156938
+1,"0.0000, 0.5000 (deg)",Fraction,Radial distance,25.25,0.7250757738498164
+1,"0.0000, 0.5000 (deg)",Fraction,Radial distance,25.5,0.7302948897122991
+1,"0.0000, 0.5000 (deg)",Fraction,Radial distance,25.75,0.7353789074862458
+1,"0.0000, 0.5000 (deg)",Fraction,Radial distance,26.0,0.7403173951066699
+1,"0.0000, 0.5000 (deg)",Fraction,Radial distance,26.25,0.7451019329813656
+1,"0.0000, 0.5000 (deg)",Fraction,Radial distance,26.5,0.749726089719447
+1,"0.0000, 0.5000 (deg)",Fraction,Radial distance,26.75,0.7541939862390783
+1,"0.0000, 0.5000 (deg)",Fraction,Radial distance,27.0,0.758514221134405
+1,"0.0000, 0.5000 (deg)",Fraction,Radial distance,27.25,0.762697320518502
+1,"0.0000, 0.5000 (deg)",Fraction,Radial distance,27.5,0.7667576481586817
+1,"0.0000, 0.5000 (deg)",Fraction,Radial distance,27.75,0.7707094558178349
+1,"0.0000, 0.5000 (deg)",Fraction,Radial distance,28.0,0.774562384678176
+1,"0.0000, 0.5000 (deg)",Fraction,Radial distance,28.25,0.7783224818319298
+1,"0.0000, 0.5000 (deg)",Fraction,Radial distance,28.5,0.7819921649475908
+1,"0.0000, 0.5000 (deg)",Fraction,Radial distance,28.75,0.7855686158608568
+1,"0.0000, 0.5000 (deg)",Fraction,Radial distance,29.0,0.7890432189341668
+1,"0.0000, 0.5000 (deg)",Fraction,Radial distance,29.25,0.7924023925499553
+1,"0.0000, 0.5000 (deg)",Fraction,Radial distance,29.5,0.7956319131668239
+1,"0.0000, 0.5000 (deg)",Fraction,Radial distance,29.75,0.7987195913432598
+1,"0.0000, 0.5000 (deg)",Fraction,Radial distance,30.0,0.8016569978691046
+1,"0.0000, 0.5000 (deg)",Fraction,Radial distance,30.25,0.8044402850654921
+1,"0.0000, 0.5000 (deg)",Fraction,Radial distance,30.5,0.8070716395311854
+1,"0.0000, 0.5000 (deg)",Fraction,Radial distance,30.75,0.8095623260965845
+1,"0.0000, 0.5000 (deg)",Fraction,Radial distance,31.0,0.8119307434361227
+1,"0.0000, 0.5000 (deg)",Fraction,Radial distance,31.25,0.8142003268950092
+1,"0.0000, 0.5000 (deg)",Fraction,Radial distance,31.5,0.8163974862354351
+1,"0.0000, 0.5000 (deg)",Fraction,Radial distance,31.75,0.8185475918240188
+1,"0.0000, 0.5000 (deg)",Fraction,Radial distance,32.0,0.8206736242932814
+1,"0.0000, 0.5000 (deg)",Fraction,Radial distance,32.25,0.8227945310177252
+1,"0.0000, 0.5000 (deg)",Fraction,Radial distance,32.5,0.8249223867860381
+1,"0.0000, 0.5000 (deg)",Fraction,Radial distance,32.75,0.8270603110376219
+1,"0.0000, 0.5000 (deg)",Fraction,Radial distance,33.0,0.8292038274712771
+1,"0.0000, 0.5000 (deg)",Fraction,Radial distance,33.25,0.8313426896765684
+1,"0.0000, 0.5000 (deg)",Fraction,Radial distance,33.5,0.8334611963244677
+1,"0.0000, 0.5000 (deg)",Fraction,Radial distance,33.75,0.8355426333516862
+1,"0.0000, 0.5000 (deg)",Fraction,Radial distance,34.0,0.8375714159451025
+1,"0.0000, 0.5000 (deg)",Fraction,Radial distance,34.25,0.8395362480641669
+1,"0.0000, 0.5000 (deg)",Fraction,Radial distance,34.5,0.8414310502588033
+1,"0.0000, 0.5000 (deg)",Fraction,Radial distance,34.75,0.84325579847482
+1,"0.0000, 0.5000 (deg)",Fraction,Radial distance,35.0,0.8450193503759608
+1,"0.0000, 0.5000 (deg)",Fraction,Radial distance,35.25,0.8467355219471121
+1,"0.0000, 0.5000 (deg)",Fraction,Radial distance,35.5,0.8484218244215879
+1,"0.0000, 0.5000 (deg)",Fraction,Radial distance,35.75,0.8500983643415992
+1,"0.0000, 0.5000 (deg)",Fraction,Radial distance,36.0,0.8517821273933638
+1,"0.0000, 0.5000 (deg)",Fraction,Radial distance,36.25,0.8534819716290173
+1,"0.0000, 0.5000 (deg)",Fraction,Radial distance,36.5,0.8552034568015597
+1,"0.0000, 0.5000 (deg)",Fraction,Radial distance,36.75,0.8569464933877327
+1,"0.0000, 0.5000 (deg)",Fraction,Radial distance,37.0,0.8586989672197609
+1,"0.0000, 0.5000 (deg)",Fraction,Radial distance,37.25,0.860442916167944
+1,"0.0000, 0.5000 (deg)",Fraction,Radial distance,37.5,0.8621564511990364
+1,"0.0000, 0.5000 (deg)",Fraction,Radial distance,37.75,0.8638151639084298
+1,"0.0000, 0.5000 (deg)",Fraction,Radial distance,38.0,0.8653990086966884
+1,"0.0000, 0.5000 (deg)",Fraction,Radial distance,38.25,0.8668949750904198
+1,"0.0000, 0.5000 (deg)",Fraction,Radial distance,38.5,0.8682949781470737
+1,"0.0000, 0.5000 (deg)",Fraction,Radial distance,38.75,0.8695993543862927
+1,"0.0000, 0.5000 (deg)",Fraction,Radial distance,39.0,0.8708213011406778
+1,"0.0000, 0.5000 (deg)",Fraction,Radial distance,39.25,0.8719830660790465
+1,"0.0000, 0.5000 (deg)",Fraction,Radial distance,39.5,0.8731126907639394
+1,"0.0000, 0.5000 (deg)",Fraction,Radial distance,39.75,0.8742415222346399
+1,"0.0000, 0.5000 (deg)",Fraction,Radial distance,40.0,0.8753985765828772
+1,"0.0000, 0.5000 (deg)",Fraction,Radial distance,40.25,0.8766087909840184
+1,"0.0000, 0.5000 (deg)",Fraction,Radial distance,40.5,0.8778901515506164
+1,"0.0000, 0.5000 (deg)",Fraction,Radial distance,40.75,0.8792511733489401
+1,"0.0000, 0.5000 (deg)",Fraction,Radial distance,41.0,0.8806892173725936
+1,"0.0000, 0.5000 (deg)",Fraction,Radial distance,41.25,0.8821900891821598
+1,"0.0000, 0.5000 (deg)",Fraction,Radial distance,41.5,0.8837324018966394
+1,"0.0000, 0.5000 (deg)",Fraction,Radial distance,41.75,0.8852894821887732
+1,"0.0000, 0.5000 (deg)",Fraction,Radial distance,42.0,0.8868343692967858
+1,"0.0000, 0.5000 (deg)",Fraction,Radial distance,42.25,0.8883420654791732
+1,"0.0000, 0.5000 (deg)",Fraction,Radial distance,42.5,0.8897927686673552
+1,"0.0000, 0.5000 (deg)",Fraction,Radial distance,42.75,0.8911763090709566
+1,"0.0000, 0.5000 (deg)",Fraction,Radial distance,43.0,0.8924916433575901
+1,"0.0000, 0.5000 (deg)",Fraction,Radial distance,43.25,0.8937458232429252
+1,"0.0000, 0.5000 (deg)",Fraction,Radial distance,43.5,0.8949528352514635
+1,"0.0000, 0.5000 (deg)",Fraction,Radial distance,43.75,0.8961326800779806
+1,"0.0000, 0.5000 (deg)",Fraction,Radial distance,44.0,0.8973067625043845
+1,"0.0000, 0.5000 (deg)",Fraction,Radial distance,44.25,0.8984923383041133
+1,"0.0000, 0.5000 (deg)",Fraction,Radial distance,44.5,0.8996987287050926
+1,"0.0000, 0.5000 (deg)",Fraction,Radial distance,44.75,0.9009302269412846
+1,"0.0000, 0.5000 (deg)",Fraction,Radial distance,45.0,0.9021842156158808
+1,"0.0000, 0.5000 (deg)",Fraction,Radial distance,45.25,0.9034467874811689
+1,"0.0000, 0.5000 (deg)",Fraction,Radial distance,45.5,0.9046998679154044
+1,"0.0000, 0.5000 (deg)",Fraction,Radial distance,45.75,0.9059231088415683
+1,"0.0000, 0.5000 (deg)",Fraction,Radial distance,46.0,0.9070951219870856
+1,"0.0000, 0.5000 (deg)",Fraction,Radial distance,46.25,0.9082010239879481
+1,"0.0000, 0.5000 (deg)",Fraction,Radial distance,46.5,0.9092345532409396
+1,"0.0000, 0.5000 (deg)",Fraction,Radial distance,46.75,0.9101968995233956
+1,"0.0000, 0.5000 (deg)",Fraction,Radial distance,47.0,0.9110979935967604
+1,"0.0000, 0.5000 (deg)",Fraction,Radial distance,47.25,0.9119580747351814
+1,"0.0000, 0.5000 (deg)",Fraction,Radial distance,47.5,0.9128013774861059
+1,"0.0000, 0.5000 (deg)",Fraction,Radial distance,47.75,0.9136539511446222
+1,"0.0000, 0.5000 (deg)",Fraction,Radial distance,48.0,0.9145418114800541
+1,"0.0000, 0.5000 (deg)",Fraction,Radial distance,48.25,0.915482502627741
+1,"0.0000, 0.5000 (deg)",Fraction,Radial distance,48.5,0.9164844144238823
+1,"0.0000, 0.5000 (deg)",Fraction,Radial distance,48.75,0.9175453002943993
+1,"0.0000, 0.5000 (deg)",Fraction,Radial distance,49.0,0.9186527082085446
+1,"0.0000, 0.5000 (deg)",Fraction,Radial distance,49.25,0.9197850410271239
+1,"0.0000, 0.5000 (deg)",Fraction,Radial distance,49.5,0.9209159638812983
+1,"0.0000, 0.5000 (deg)",Fraction,Radial distance,49.75,0.9220176594943326
+1,"0.0000, 0.5000 (deg)",Fraction,Radial distance,50.0,0.9230635344994119
+1,"0.0000, 0.5000 (deg)",Fraction,Radial distance,50.25,0.9240377413849802
+1,"0.0000, 0.5000 (deg)",Fraction,Radial distance,50.5,0.9249348938566124
+1,"0.0000, 0.5000 (deg)",Fraction,Radial distance,50.75,0.9257621041988436
+1,"0.0000, 0.5000 (deg)",Fraction,Radial distance,51.0,0.9265386924500494
+1,"0.0000, 0.5000 (deg)",Fraction,Radial distance,51.25,0.9272922929428463
+1,"0.0000, 0.5000 (deg)",Fraction,Radial distance,51.5,0.9280539769171696
+1,"0.0000, 0.5000 (deg)",Fraction,Radial distance,51.75,0.9288561637140293
+1,"0.0000, 0.5000 (deg)",Fraction,Radial distance,52.0,0.929729152949437
+1,"0.0000, 0.5000 (deg)",Fraction,Radial distance,52.25,0.9306896508569309
+1,"0.0000, 0.5000 (deg)",Fraction,Radial distance,52.5,0.9317397899409537
+1,"0.0000, 0.5000 (deg)",Fraction,Radial distance,52.75,0.9328654221169508
+1,"0.0000, 0.5000 (deg)",Fraction,Radial distance,53.0,0.9340403210708321
+1,"0.0000, 0.5000 (deg)",Fraction,Radial distance,53.25,0.9352298759560229
+1,"0.0000, 0.5000 (deg)",Fraction,Radial distance,53.5,0.9363924660679698
+1,"0.0000, 0.5000 (deg)",Fraction,Radial distance,53.75,0.937487334177891
+1,"0.0000, 0.5000 (deg)",Fraction,Radial distance,54.0,0.9384789855792038
+1,"0.0000, 0.5000 (deg)",Fraction,Radial distance,54.25,0.9393452474940559
+1,"0.0000, 0.5000 (deg)",Fraction,Radial distance,54.5,0.940084261752087
+1,"0.0000, 0.5000 (deg)",Fraction,Radial distance,54.75,0.9407133967084591
+1,"0.0000, 0.5000 (deg)",Fraction,Radial distance,55.0,0.941262337658522
+1,"0.0000, 0.5000 (deg)",Fraction,Radial distance,55.25,0.941772695318277
+1,"0.0000, 0.5000 (deg)",Fraction,Radial distance,55.5,0.94229690969735
+1,"0.0000, 0.5000 (deg)",Fraction,Radial distance,55.75,0.9428833206435604
+1,"0.0000, 0.5000 (deg)",Fraction,Radial distance,56.0,0.9435730376263987
+1,"0.0000, 0.5000 (deg)",Fraction,Radial distance,56.25,0.9443952367711312
+1,"0.0000, 0.5000 (deg)",Fraction,Radial distance,56.5,0.9453566163799072
+1,"0.0000, 0.5000 (deg)",Fraction,Radial distance,56.75,0.9464443617171895
+1,"0.0000, 0.5000 (deg)",Fraction,Radial distance,57.0,0.9476267092816834
+1,"0.0000, 0.5000 (deg)",Fraction,Radial distance,57.25,0.9488582615608582
+1,"0.0000, 0.5000 (deg)",Fraction,Radial distance,57.5,0.9500852537964496
+1,"0.0000, 0.5000 (deg)",Fraction,Radial distance,57.75,0.9512572582740382
+1,"0.0000, 0.5000 (deg)",Fraction,Radial distance,58.0,0.952330260096451
+1,"0.0000, 0.5000 (deg)",Fraction,Radial distance,58.25,0.953271061553421
+1,"0.0000, 0.5000 (deg)",Fraction,Radial distance,58.5,0.9540722061505739
+1,"0.0000, 0.5000 (deg)",Fraction,Radial distance,58.75,0.9547458785387105
+1,"0.0000, 0.5000 (deg)",Fraction,Radial distance,59.0,0.9553231967665881
+1,"0.0000, 0.5000 (deg)",Fraction,Radial distance,59.25,0.9558512046936105
+1,"0.0000, 0.5000 (deg)",Fraction,Radial distance,59.5,0.9563833534409855
+1,"0.0000, 0.5000 (deg)",Fraction,Radial distance,59.75,0.9569681526188397
+1,"0.0000, 0.5000 (deg)",Fraction,Radial distance,60.0,0.9576476787292806
+1,"0.0000, 0.5000 (deg)",Fraction,Radial distance,60.25,0.9584525684613386
+1,"0.0000, 0.5000 (deg)",Fraction,Radial distance,60.5,0.9593860473574307
+1,"0.0000, 0.5000 (deg)",Fraction,Radial distance,60.75,0.9604309779923768
+1,"0.0000, 0.5000 (deg)",Fraction,Radial distance,61.0,0.9615515727403018
+1,"0.0000, 0.5000 (deg)",Fraction,Radial distance,61.25,0.9626970369647082
+1,"0.0000, 0.5000 (deg)",Fraction,Radial distance,61.5,0.9638125268150671
+1,"0.0000, 0.5000 (deg)",Fraction,Radial distance,61.75,0.9648465226170854
+1,"0.0000, 0.5000 (deg)",Fraction,Radial distance,62.0,0.9657593266256437
+1,"0.0000, 0.5000 (deg)",Fraction,Radial distance,62.25,0.9665265207182949
+1,"0.0000, 0.5000 (deg)",Fraction,Radial distance,62.5,0.9671474927342741
+1,"0.0000, 0.5000 (deg)",Fraction,Radial distance,62.75,0.9676456543227041
+1,"0.0000, 0.5000 (deg)",Fraction,Radial distance,63.0,0.9680641498851923
+1,"0.0000, 0.5000 (deg)",Fraction,Radial distance,63.25,0.9684594400332116
+1,"0.0000, 0.5000 (deg)",Fraction,Radial distance,63.5,0.9688900035695457
+1,"0.0000, 0.5000 (deg)",Fraction,Radial distance,63.75,0.969410375321753
+1,"0.0000, 0.5000 (deg)",Fraction,Radial distance,64.0,0.9700589742552332
+1,"0.0000, 0.5000 (deg)",Fraction,Radial distance,64.25,0.9708565169899881
+1,"0.0000, 0.5000 (deg)",Fraction,Radial distance,64.5,0.9718010910352226
+1,"0.0000, 0.5000 (deg)",Fraction,Radial distance,64.75,0.9728633307611406
+1,"0.0000, 0.5000 (deg)",Fraction,Radial distance,65.0,0.9739953869627921
+1,"0.0000, 0.5000 (deg)",Fraction,Radial distance,65.25,0.975137067195961
+1,"0.0000, 0.5000 (deg)",Fraction,Radial distance,65.5,0.9762259586438927
+1,"0.0000, 0.5000 (deg)",Fraction,Radial distance,65.75,0.9772054413569381
+1,"0.0000, 0.5000 (deg)",Fraction,Radial distance,66.0,0.9780411836481347
+1,"0.0000, 0.5000 (deg)",Fraction,Radial distance,66.25,0.9787171535490834
+1,"0.0000, 0.5000 (deg)",Fraction,Radial distance,66.5,0.9792375024358143
+1,"0.0000, 0.5000 (deg)",Fraction,Radial distance,66.75,0.9796376019362079
+1,"0.0000, 0.5000 (deg)",Fraction,Radial distance,67.0,0.979969473134137
+1,"0.0000, 0.5000 (deg)",Fraction,Radial distance,67.25,0.9802954309876126
+1,"0.0000, 0.5000 (deg)",Fraction,Radial distance,67.5,0.9806806095951498
+1,"0.0000, 0.5000 (deg)",Fraction,Radial distance,67.75,0.9811800321851897
+1,"0.0000, 0.5000 (deg)",Fraction,Radial distance,68.0,0.9818225607744808
+1,"0.0000, 0.5000 (deg)",Fraction,Radial distance,68.25,0.9826185098522352
+1,"0.0000, 0.5000 (deg)",Fraction,Radial distance,68.5,0.9835577654082299
+1,"0.0000, 0.5000 (deg)",Fraction,Radial distance,68.75,0.9845974339295224
+1,"0.0000, 0.5000 (deg)",Fraction,Radial distance,69.0,0.9856802746836814
+1,"0.0000, 0.5000 (deg)",Fraction,Radial distance,69.25,0.9867410362988821
+1,"0.0000, 0.5000 (deg)",Fraction,Radial distance,69.5,0.9877133028821383
+1,"0.0000, 0.5000 (deg)",Fraction,Radial distance,69.75,0.9885457226548178
+1,"0.0000, 0.5000 (deg)",Fraction,Radial distance,70.0,0.989212387509981
+1,"0.0000, 0.5000 (deg)",Fraction,Radial distance,70.25,0.989710813446104
+1,"0.0000, 0.5000 (deg)",Fraction,Radial distance,70.5,0.9900620968687123
+1,"0.0000, 0.5000 (deg)",Fraction,Radial distance,70.75,0.9903169868740297
+1,"0.0000, 0.5000 (deg)",Fraction,Radial distance,71.0,0.9905395857692444
+1,"0.0000, 0.5000 (deg)",Fraction,Radial distance,71.25,0.9908016329013579
+1,"0.0000, 0.5000 (deg)",Fraction,Radial distance,71.5,0.9911770128523886
+1,"0.0000, 0.5000 (deg)",Fraction,Radial distance,71.75,0.9917095061936113
+1,"0.0000, 0.5000 (deg)",Fraction,Radial distance,72.0,0.9924198215088466
+1,"0.0000, 0.5000 (deg)",Fraction,Radial distance,72.25,0.9933569500483328
+1,"0.0000, 0.5000 (deg)",Fraction,Radial distance,72.5,0.9944162263452739
+1,"0.0000, 0.5000 (deg)",Fraction,Radial distance,72.75,0.9952917618971627
+1,"0.0000, 0.5000 (deg)",Fraction,Radial distance,73.0,0.9958593034843176
+1,"0.0000, 0.5000 (deg)",Fraction,Radial distance,73.25,0.9961557792288082
+1,"0.0000, 0.5000 (deg)",Fraction,Radial distance,73.5,0.9963565078086142
+1,"0.0000, 0.5000 (deg)",Fraction,Radial distance,73.75,0.996534012085856
+1,"0.0000, 0.5000 (deg)",Fraction,Radial distance,74.0,0.9966866697659099
+1,"0.0000, 0.5000 (deg)",Fraction,Radial distance,74.25,0.9968224702210693
+1,"0.0000, 0.5000 (deg)",Fraction,Radial distance,74.5,0.9969470192978491
+1,"0.0000, 0.5000 (deg)",Fraction,Radial distance,74.75,0.9970622435284594
+1,"0.0000, 0.5000 (deg)",Fraction,Radial distance,75.0,0.9971718653052478
+1,"0.0000, 0.5000 (deg)",Fraction,Radial distance,75.25,0.9972780036537143
+1,"0.0000, 0.5000 (deg)",Fraction,Radial distance,75.5,0.9973798769012622
+1,"0.0000, 0.5000 (deg)",Fraction,Radial distance,75.75,0.9974763203467334
+1,"0.0000, 0.5000 (deg)",Fraction,Radial distance,76.0,0.9975661265528208
+1,"0.0000, 0.5000 (deg)",Fraction,Radial distance,76.25,0.9976482607242237
+1,"0.0000, 0.5000 (deg)",Fraction,Radial distance,76.5,0.997722843219158
+1,"0.0000, 0.5000 (deg)",Fraction,Radial distance,76.75,0.9977908043504178
+1,"0.0000, 0.5000 (deg)",Fraction,Radial distance,77.0,0.9978533667116081
+1,"0.0000, 0.5000 (deg)",Fraction,Radial distance,77.25,0.9979114120633636
+1,"0.0000, 0.5000 (deg)",Fraction,Radial distance,77.5,0.9979652769415263
+1,"0.0000, 0.5000 (deg)",Fraction,Radial distance,77.75,0.9980144473997422
+1,"0.0000, 0.5000 (deg)",Fraction,Radial distance,78.0,0.9980583203810763
+1,"0.0000, 0.5000 (deg)",Fraction,Radial distance,78.25,0.9980966465037104
+1,"0.0000, 0.5000 (deg)",Fraction,Radial distance,78.5,0.9981303795724634
+1,"0.0000, 0.5000 (deg)",Fraction,Radial distance,78.75,0.9981611607605431
+1,"0.0000, 0.5000 (deg)",Fraction,Radial distance,79.0,0.9981909878999564
+1,"0.0000, 0.5000 (deg)",Fraction,Radial distance,79.25,0.9982215412082789
+1,"0.0000, 0.5000 (deg)",Fraction,Radial distance,79.5,0.9982540315244807
+1,"0.0000, 0.5000 (deg)",Fraction,Radial distance,79.75,0.9982889516824826
+1,"0.0000, 0.5000 (deg)",Fraction,Radial distance,80.0,0.9983263590046133
+1,"0.0000, 0.5000 (deg)",Fraction,Radial distance,80.25,0.9983659980999531
+1,"0.0000, 0.5000 (deg)",Fraction,Radial distance,80.5,0.998407423117084
+1,"0.0000, 0.5000 (deg)",Fraction,Radial distance,80.75,0.998450029605541
+1,"0.0000, 0.5000 (deg)",Fraction,Radial distance,81.0,0.9984930602731712
+1,"0.0000, 0.5000 (deg)",Fraction,Radial distance,81.25,0.998535649621368
+1,"0.0000, 0.5000 (deg)",Fraction,Radial distance,81.5,0.9985769124524476
+1,"0.0000, 0.5000 (deg)",Fraction,Radial distance,81.75,0.9986160144265189
+1,"0.0000, 0.5000 (deg)",Fraction,Radial distance,82.0,0.9986523136688047
+1,"0.0000, 0.5000 (deg)",Fraction,Radial distance,82.25,0.9986853889716378
+1,"0.0000, 0.5000 (deg)",Fraction,Radial distance,82.5,0.9987151270581387
+1,"0.0000, 0.5000 (deg)",Fraction,Radial distance,82.75,0.9987416650519478
+1,"0.0000, 0.5000 (deg)",Fraction,Radial distance,83.0,0.998765323197292
+1,"0.0000, 0.5000 (deg)",Fraction,Radial distance,83.25,0.9987865012386367
+1,"0.0000, 0.5000 (deg)",Fraction,Radial distance,83.5,0.9988055508540844
+1,"0.0000, 0.5000 (deg)",Fraction,Radial distance,83.75,0.9988227325407806
+1,"0.0000, 0.5000 (deg)",Fraction,Radial distance,84.0,0.9988382127428773
+1,"0.0000, 0.5000 (deg)",Fraction,Radial distance,84.25,0.9988521614410553
+1,"0.0000, 0.5000 (deg)",Fraction,Radial distance,84.5,0.998864823355369
+1,"0.0000, 0.5000 (deg)",Fraction,Radial distance,84.75,0.9988765957694237
+1,"0.0000, 0.5000 (deg)",Fraction,Radial distance,85.0,0.9988879801716012
+1,"0.0000, 0.5000 (deg)",Fraction,Radial distance,85.25,0.998899535191533
+1,"0.0000, 0.5000 (deg)",Fraction,Radial distance,85.5,0.9989116993603301
+1,"0.0000, 0.5000 (deg)",Fraction,Radial distance,85.75,0.9989247473613828
+1,"0.0000, 0.5000 (deg)",Fraction,Radial distance,86.0,0.9989387127319659
+1,"0.0000, 0.5000 (deg)",Fraction,Radial distance,86.25,0.9989534795746892
+1,"0.0000, 0.5000 (deg)",Fraction,Radial distance,86.5,0.998968836541131
+1,"0.0000, 0.5000 (deg)",Fraction,Radial distance,86.75,0.998984619183969
+1,"0.0000, 0.5000 (deg)",Fraction,Radial distance,87.0,0.9990007444813849
+1,"0.0000, 0.5000 (deg)",Fraction,Radial distance,87.25,0.9990172350836843
+1,"0.0000, 0.5000 (deg)",Fraction,Radial distance,87.5,0.9990341712721815
+1,"0.0000, 0.5000 (deg)",Fraction,Radial distance,87.75,0.999051640504134
+1,"0.0000, 0.5000 (deg)",Fraction,Radial distance,88.0,0.9990696887502373
+1,"0.0000, 0.5000 (deg)",Fraction,Radial distance,88.25,0.9990883156824206
+1,"0.0000, 0.5000 (deg)",Fraction,Radial distance,88.5,0.9991074831233274
+1,"0.0000, 0.5000 (deg)",Fraction,Radial distance,88.75,0.9991271241327592
+1,"0.0000, 0.5000 (deg)",Fraction,Radial distance,89.0,0.9991471742362157
+1,"0.0000, 0.5000 (deg)",Fraction,Radial distance,89.25,0.999167566861081
+1,"0.0000, 0.5000 (deg)",Fraction,Radial distance,89.5,0.9991881806204728
+1,"0.0000, 0.5000 (deg)",Fraction,Radial distance,89.75,0.9992088366428598
+1,"0.0000, 0.5000 (deg)",Fraction,Radial distance,90.0,0.9992292986283068
+1,"0.0000, 0.5000 (deg)",Fraction,Radial distance,90.25,0.9992493399597249
+1,"0.0000, 0.5000 (deg)",Fraction,Radial distance,90.5,0.9992687512457985
+1,"0.0000, 0.5000 (deg)",Fraction,Radial distance,90.75,0.9992873529570774
+1,"0.0000, 0.5000 (deg)",Fraction,Radial distance,91.0,0.9993050609760231
+1,"0.0000, 0.5000 (deg)",Fraction,Radial distance,91.25,0.9993218824340093
+1,"0.0000, 0.5000 (deg)",Fraction,Radial distance,91.5,0.9993379148486948
+1,"0.0000, 0.5000 (deg)",Fraction,Radial distance,91.75,0.9993532603634034
+1,"0.0000, 0.5000 (deg)",Fraction,Radial distance,92.0,0.9993680004069141
+1,"0.0000, 0.5000 (deg)",Fraction,Radial distance,92.25,0.9993821786761792
+1,"0.0000, 0.5000 (deg)",Fraction,Radial distance,92.5,0.9993958612526547
+1,"0.0000, 0.5000 (deg)",Fraction,Radial distance,92.75,0.9994091743157727
+1,"0.0000, 0.5000 (deg)",Fraction,Radial distance,93.0,0.9994223432359525
+1,"0.0000, 0.5000 (deg)",Fraction,Radial distance,93.25,0.9994357020968151
+1,"0.0000, 0.5000 (deg)",Fraction,Radial distance,93.5,0.9994497198717509
+1,"0.0000, 0.5000 (deg)",Fraction,Radial distance,93.75,0.9994648841073779
+1,"0.0000, 0.5000 (deg)",Fraction,Radial distance,94.0,0.9994816519780527
+1,"0.0000, 0.5000 (deg)",Fraction,Radial distance,94.25,0.9995003784741501
+1,"0.0000, 0.5000 (deg)",Fraction,Radial distance,94.5,0.9995212626720471
+1,"0.0000, 0.5000 (deg)",Fraction,Radial distance,94.75,0.9995443463736549
+1,"0.0000, 0.5000 (deg)",Fraction,Radial distance,95.0,0.9995695331490546
+1,"0.0000, 0.5000 (deg)",Fraction,Radial distance,95.25,0.9995966261074815
+1,"0.0000, 0.5000 (deg)",Fraction,Radial distance,95.5,0.9996253420560366
+1,"0.0000, 0.5000 (deg)",Fraction,Radial distance,95.75,0.9996553764085667
+1,"0.0000, 0.5000 (deg)",Fraction,Radial distance,96.0,0.9996863868611059
+1,"0.0000, 0.5000 (deg)",Fraction,Radial distance,96.25,0.9997179634361244
+1,"0.0000, 0.5000 (deg)",Fraction,Radial distance,96.5,0.999749605962978
+1,"0.0000, 0.5000 (deg)",Fraction,Radial distance,96.75,0.9997807401674603
+1,"0.0000, 0.5000 (deg)",Fraction,Radial distance,97.0,0.9998107253858075
+1,"0.0000, 0.5000 (deg)",Fraction,Radial distance,97.25,0.9998388988201753
+1,"0.0000, 0.5000 (deg)",Fraction,Radial distance,97.5,0.999864621868131
+1,"0.0000, 0.5000 (deg)",Fraction,Radial distance,97.75,0.9998874024353475
+1,"0.0000, 0.5000 (deg)",Fraction,Radial distance,98.0,0.9999069354196412
+1,"0.0000, 0.5000 (deg)",Fraction,Radial distance,98.25,0.9999231394259208
+1,"0.0000, 0.5000 (deg)",Fraction,Radial distance,98.5,0.9999361770428461
+1,"0.0000, 0.5000 (deg)",Fraction,Radial distance,98.75,0.9999463852753082
+1,"0.0000, 0.5000 (deg)",Fraction,Radial distance,99.0,0.9999542549353545
+1,"0.0000, 0.5000 (deg)",Fraction,Radial distance,99.25,0.9999603263579333
+1,"0.0000, 0.5000 (deg)",Fraction,Radial distance,99.5,0.9999651217636439
+1,"0.0000, 0.5000 (deg)",Fraction,Radial distance,99.75,0.999969063977135
+1,"0.0000, 0.5000 (deg)",Fraction,Radial distance,100.0,0.9999725735996036

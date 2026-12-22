@@ -1,0 +1,318 @@
+System/Prescription Data
+
+File : cylinder_anamorphic_focus.zmx
+Title: 
+Date : 22/12/2026
+
+
+GENERAL LENS DATA:
+
+Surfaces                : 	               5
+Stop                    : 	               1
+System Aperture         : 	Entrance Pupil Diameter = 	8
+Fast Semi-Diameters     :	On 
+Field Unpolarized       :	On
+Convert thin film phase to ray equivalent :	On 
+J/E Conversion Method   :	X Axis Reference  
+Glass Catalogs          : 	SCHOTT 
+Ray Aiming              :	Off
+Apodization             : 	Uniform, factor = 	   0.00000E+00
+Reference OPD           :	Exit Pupil  
+Paraxial Rays Setting   :	Ignore Coordinate Breaks  
+Method to Compute F/#   :	Tracing Rays  
+Method to Compute Huygens Integral   : Auto
+Print Coordinate Breaks :	On
+Multi-Threading         :	On
+OPD Modulo 2 Pi         :	Off
+Temperature (C)         : 	    2.00000E+01
+Pressure (ATM)          : 	    1.00000E+00
+Adjust Index Data To Environment  :	Off
+Effective Focal Length  :	             100	(in air at system temperature and pressure)
+Effective Focal Length  :	             100	(in image space)
+Back Focal Length       :	        48.72574
+Total Track             :	        102.7257
+Image Space F/#         :	            12.5
+Paraxial Working F/#    :	        8.076675
+Working F/#             :	        8.025231
+Image Space NA          :	      0.03996804
+Object Space NA         :	           4e-10
+Stop Radius             :	               4
+Paraxial Image Height   :	        1.745506
+Paraxial Magnification  :	               0
+Entrance Pupil Diameter :	               8
+Entrance Pupil Position :	               0
+Exit Pupil Diameter     :	               8
+Exit Pupil Position     :	       -99.99996
+Field Type              : 	Angle in degrees
+Maximum Radial Field    :	               1
+Primary Wavelength [µm] :	         0.58756
+Angular Magnification   :	               1
+Lens Units              :	   Millimeters
+Source Units            :	   Watts 
+Analysis Units          :	   Watts/cm^2 
+Afocal Mode Units       :	   milliradians
+MTF Units               :	   cycles/millimeter 
+Include Calculated Data in Session File  :	On 
+Include Calculated Data in Session File  :	On 
+ 
+Fields          : 2
+Field Type              : 	Angle in degrees
+ #  	   X-Value     	  Y-Value     	   Weight
+ 1 	      0.000000 	      0.000000 	      1.000000
+ 2 	      0.000000 	      1.000000 	      1.000000
+ 
+Vignetting Factors
+ #     	VDX     	VDY     	VCX     	VCY     	VAN
+ 1 	 0.000000 	 0.000000 	 0.000000 	 0.000000 	 0.000000
+ 2 	 0.000000 	 0.000000 	 0.000000 	 0.000000 	 0.000000
+ 
+Wavelengths     : 1
+Units: µm
+ #       	Value       	Weight
+ 1 	      0.587560 	      1.000000
+ 
+Predicted coordinate ABCD matrix:
+A = 	       51.36
+B = 	           0
+C = 	           0
+D = 	         100
+ 
+SURFACE DATA SUMMARY:
+
+Surf       	Type        	Radius        	Thickness           	Glass      	  Clear Diam   	  Chip Zone  	  Mech Diam       	   Conic        	Comment
+ OBJ	 STANDARD	       Infinity	       Infinity	                     	             0	             0	             0	              0	 
+ STO	 TOROIDAL	       51.68001	              4	                N-BK7	      35.92102	             0	      35.92102	              0	 
+   2	 STANDARD	       Infinity	             46	                     	      35.92102	             0	      35.92102	              0	 
+   3	 TOROIDAL	       Infinity	              4	                N-BK7	      35.92102	             0	      35.92102	              0	 
+   4	 STANDARD	       Infinity	        48.7257	                     	      35.92102	             0	      35.92102	              0	 
+ IMA	 STANDARD	       Infinity	               	                     	      3.506683	             0	      3.506683	              0	 
+ 
+
+
+SURFACE DATA DETAIL:
+
+Surface OBJ STANDARD 
+
+Surface STO TOROIDAL 
+Extrapolate?             :                0
+Radius of Rotation       :                0
+Coefficient on y^2       :                0
+Coefficient on y^4       :                0
+Coefficient on y^6       :                0
+Coefficient on y^8       :                0
+Coefficient on y^10      :                0
+Coefficient on y^12      :                0
+Coefficient on y^14      :                0
+Number of terms          :                0
+Normalization Radius     :              100
+Aperture                 : Rectangular Aperture
+X Half Width             :             12.7
+Y Half Width             :             12.7
+
+Surface   2 STANDARD 
+Aperture                 : Rectangular Aperture
+X Half Width             :             12.7
+Y Half Width             :             12.7
+
+Surface   3 TOROIDAL 
+Extrapolate?             :                0
+Radius of Rotation       :        26.544337
+Coefficient on y^2       :                0
+Coefficient on y^4       :                0
+Coefficient on y^6       :                0
+Coefficient on y^8       :                0
+Coefficient on y^10      :                0
+Coefficient on y^12      :                0
+Coefficient on y^14      :                0
+Number of terms          :                0
+Normalization Radius     :              100
+Aperture                 : Rectangular Aperture
+X Half Width             :             12.7
+Y Half Width             :             12.7
+
+Surface   4 STANDARD 
+Aperture                 : Rectangular Aperture
+X Half Width             :             12.7
+Y Half Width             :             12.7
+
+Surface IMA STANDARD 
+ 
+EDGE THICKNESS DATA:
+
+Surf        	 X-Edge        	 Y-Edge
+ STO 	      4.000000 	      0.778668
+   2 	     52.998959 	     46.000000
+   3 	     -2.998959 	      4.000000
+   4 	     48.725700 	     48.725700
+ IMA 	      0.000000 	      0.000000
+ 
+SOLVE AND VARIABLE DATA:
+
+ Semi Diameter   1      : Fixed
+ Semi Diameter   2      : Fixed
+ Semi Diameter   3      : Fixed
+ Semi Diameter   4      : Fixed
+ 
+INDEX OF REFRACTION DATA:
+
+System Temperature:   20.0000 Celsius
+System Pressure   :    1.0000 Atmospheres
+Absolute air index:    1.000272 at wavelength 0.587560 µm
+Index data is relative to air at the system temperature and pressure.
+Wavelengths are measured in air at the system temperature and pressure.
+ 
+Surf                 	 Glass 	   Temp      	Pres  	   0.58756000
+   0 	                       	  20.00 	    1.00  	  1.0000000000	
+   1 	                 N-BK7 	  20.00 	    1.00  	  1.5168001097	 step 0.5 available        
+   2 	                       	  20.00 	    1.00  	  1.0000000000	
+   3 	                 N-BK7 	  20.00 	    1.00  	  1.5168001097	 step 0.5 available        
+   4 	                       	  20.00 	    1.00  	  1.0000000000	
+   5 	                       	  20.00 	    1.00  	  1.0000000000	
+ 
+THERMAL COEFFICIENT OF EXPANSION DATA:
+
+Surf                  	 Glass     	   TCE * 10E-6
+  0  	                         	  0.0000000000
+  1  	                 N-BK7   	  7.1000000000	 step 0.5 available        
+  2  	                         	  0.0000000000
+  3  	                 N-BK7   	  7.1000000000	 step 0.5 available        
+  4  	                         	  0.0000000000
+  5  	                         	  0.0000000000
+ 
+GLOBAL VERTEX COORDINATES, ORIENTATIONS, AND ROTATION/OFFSET MATRICES:
+
+Reference Surface: 1
+
+Surf           	R11           	R12            	R13                 	X          	   Tilt X
+               	R21            	R22            	R23                 	Y          	   Tilt Y
+               	R31            	R32            	R33                 	Z          	   Tilt Z
+
+  1 	  1.0000000000 	  0.0000000000 	  0.0000000000 	  0.000000000E+00 	  0.000000000E+00 	
+    	  0.0000000000 	  1.0000000000 	  0.0000000000 	  0.000000000E+00 	  0.000000000E+00
+    	  0.0000000000 	  0.0000000000 	  1.0000000000 	  0.000000000E+00 	  0.000000000E+00
+
+  2 	  1.0000000000 	  0.0000000000 	  0.0000000000 	  0.000000000E+00 	  0.000000000E+00 	
+    	  0.0000000000 	  1.0000000000 	  0.0000000000 	  0.000000000E+00 	  0.000000000E+00
+    	  0.0000000000 	  0.0000000000 	  1.0000000000 	  4.000000000E+00 	  0.000000000E+00
+
+  3 	  1.0000000000 	  0.0000000000 	  0.0000000000 	  0.000000000E+00 	  0.000000000E+00 	
+    	  0.0000000000 	  1.0000000000 	  0.0000000000 	  0.000000000E+00 	  0.000000000E+00
+    	  0.0000000000 	  0.0000000000 	  1.0000000000 	  5.000000000E+01 	  0.000000000E+00
+
+  4 	  1.0000000000 	  0.0000000000 	  0.0000000000 	  0.000000000E+00 	  0.000000000E+00 	
+    	  0.0000000000 	  1.0000000000 	  0.0000000000 	  0.000000000E+00 	  0.000000000E+00
+    	  0.0000000000 	  0.0000000000 	  1.0000000000 	  5.400000000E+01 	  0.000000000E+00
+
+  5 	  1.0000000000 	  0.0000000000 	  0.0000000000 	  0.000000000E+00 	  0.000000000E+00 	
+    	  0.0000000000 	  1.0000000000 	  0.0000000000 	  0.000000000E+00 	  0.000000000E+00
+    	  0.0000000000 	  0.0000000000 	  1.0000000000 	  1.027257000E+02 	  0.000000000E+00
+
+ 
+GLOBAL SURFACE CENTER OF CURVATURE POINTS:
+
+Reference Surface: 1
+
+Surf             	X              	Y              	Z
+  1              	-              	-              	- 	
+  2              	-              	-              	- 	
+  3              	-              	-              	- 	
+  4              	-              	-              	- 	
+  5              	-              	-              	- 	
+ 
+ELEMENT VOLUME DATA:
+
+For centered elements with plane or spherical circular faces, exact
+volumes are computed by assuming edges are squared up to the larger
+of the front and back radial aperture.
+
+For all other elements, approximate volumes are numerically integrated
+to 0.1% accuracy. Zero volume means the volume cannot be accurately computed.
+
+Single elements that are duplicated in the Lens Data Editor
+for ray tracing purposes may be listed more than once yielding
+incorrect total mass estimates.
+
+                            	 Volume cc   	Density g/cc       	Mass g
+Element surf   1 to 2   	      2.242267 	      2.510000 	      5.628089
+Element surf   3 to 4   	      1.903461 	      2.510000 	      4.777687
+Total Mass:                                           	     10.405776
+ 
+F/# DATA:
+
+F/# calculations consider vignetting factors and ignore surface apertures.
+
+     Wavelength:	     	    0.587560    	
+#	            Field       	Tan       	Sag
+1	        0.0000 (deg):	  12.4753 	   6.3721
+2	        1.0000 (deg):	  12.4721 	   6.3714
+ 
+CARDINAL POINTS:
+
+Object space positions are measured with respect to surface 1.
+Image space positions are measured with respect to the image surface.
+The index in both the object space and image space is considered.
+
+                                 	Object Space           	Image Space
+W = 	0.587560	(Primary)
+Focal Length          : 	        -100.000000 	         100.000000
+Focal Planes          : 	        -100.000000 	           0.000039
+Principal Planes      : 	           0.000000 	         -99.999961
+Anti-Principal Planes : 	        -200.000000 	         100.000039
+Nodal Planes          : 	           0.000000 	         -99.999961
+Anti-Nodal Planes     : 	        -200.000000 	         100.000039
+ 
+PHYSICAL OPTICS PROPAGATION SETTINGS SUMMARY:
+
+ OBJ STANDARD                    
+Use Rays To Propagate To Next Surface  : Off
+Recompute Pilot Beam                   : Off
+Do Not Rescale Beam Size Using Ray Data: Off
+Use Angular Spectrum Propagator        : Off
+Use X-Axis Reference                   : Off
+Output Pilot Radius                    : Best Fit
+ STO TOROIDAL                    
+Use Rays To Propagate To Next Surface  : Off
+Recompute Pilot Beam                   : Off
+Do Not Rescale Beam Size Using Ray Data: Off
+Use Angular Spectrum Propagator        : Off
+Use X-Axis Reference                   : Off
+Output Pilot Radius                    : Best Fit
+   2 STANDARD                    
+Use Rays To Propagate To Next Surface  : Off
+Recompute Pilot Beam                   : Off
+Do Not Rescale Beam Size Using Ray Data: Off
+Use Angular Spectrum Propagator        : Off
+Use X-Axis Reference                   : Off
+Output Pilot Radius                    : Best Fit
+   3 TOROIDAL                    
+Use Rays To Propagate To Next Surface  : Off
+Recompute Pilot Beam                   : Off
+Do Not Rescale Beam Size Using Ray Data: Off
+Use Angular Spectrum Propagator        : Off
+Use X-Axis Reference                   : Off
+Output Pilot Radius                    : Best Fit
+   4 STANDARD                    
+Use Rays To Propagate To Next Surface  : Off
+Recompute Pilot Beam                   : Off
+Do Not Rescale Beam Size Using Ray Data: Off
+Use Angular Spectrum Propagator        : Off
+Use X-Axis Reference                   : Off
+Output Pilot Radius                    : Best Fit
+ IMA STANDARD                    
+Use Rays To Propagate To Next Surface  : Off
+Recompute Pilot Beam                   : Off
+Do Not Rescale Beam Size Using Ray Data: Off
+Use Angular Spectrum Propagator        : Off
+Use X-Axis Reference                   : Off
+Output Pilot Radius                    : Best Fit
+ 
+FILES USED:
+
+Zemax File
+  cylinder_anamorphic_focus.zmx
+Glass Catalogs
+  SCHOTT.AGF
+Coating Data
+  COATING.DAT
+ABg Data
+  ABG_DATA.DAT

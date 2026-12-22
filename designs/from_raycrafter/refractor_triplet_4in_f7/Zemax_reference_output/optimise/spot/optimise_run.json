@@ -1,0 +1,42 @@
+{
+ "criterion": "spot",
+ "wizard": {
+  "Type": 0,
+  "Data": 1,
+  "Reference": 0,
+  "PupilIntegrationMethod": 0,
+  "Ring": 5,
+  "Arm": 0,
+  "IsGlassUsed": true,
+  "GlassMin": 2.7432,
+  "GlassMax": 1000000.0,
+  "GlassEdge": 2.7432,
+  "IsAirUsed": true,
+  "AirMin": 0.36576,
+  "AirMax": 1000000.0,
+  "AirEdge": 0.36576,
+  "rings": 6
+ },
+ "merit_wavelengths": [
+  1
+ ],
+ "wavelength_weights": [
+  1.0,
+  1.0,
+  1.0
+ ],
+ "variable_asphere_terms": [],
+ "variable_radii_surfaces": [
+  1,
+  2,
+  3,
+  4,
+  5,
+  6
+ ],
+ "variable_thickness_surface": 6,
+ "initial_merit": 0.0004640122613050495,
+ "final_merit": 0.0003501581151850194,
+ "targets": 62,
+ "variables": 7
+}

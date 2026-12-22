@@ -1,0 +1,49 @@
+{
+ "criterion": "wavefront",
+ "wizard": {
+  "Type": 0,
+  "Data": 0,
+  "Reference": 0,
+  "PupilIntegrationMethod": 0,
+  "Ring": 5,
+  "Arm": 0,
+  "IsGlassUsed": true,
+  "GlassMin": 0.0,
+  "GlassMax": 1000000.0,
+  "GlassEdge": 2.032,
+  "IsAirUsed": false,
+  "AirMin": 0.36576,
+  "AirMax": 1000000.0,
+  "AirEdge": 0.36576,
+  "rings": 6
+ },
+ "merit_wavelengths": "all",
+ "wavelength_weights": [
+  1.0,
+  1.0,
+  1.0
+ ],
+ "variable_asphere_terms": [
+  [
+   2,
+   2
+  ],
+  [
+   2,
+   3
+  ],
+  [
+   2,
+   4
+  ]
+ ],
+ "variable_radii_surfaces": [
+  1,
+  6
+ ],
+ "variable_thickness_surface": 7,
+ "initial_merit": 0.08776559228954152,
+ "final_merit": 0.08198399052522266,
+ "targets": 94,
+ "variables": 6
+}

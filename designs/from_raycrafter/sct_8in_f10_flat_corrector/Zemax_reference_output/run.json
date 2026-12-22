@@ -1,0 +1,76 @@
+{
+ "design": "sct_8in_f10_flat_corrector",
+ "zmx": "sct_8in_f10_flat_corrector.zmx",
+ "zmx_sha256": "25969e985a754875f86232a6c1b16bd8cb9fcdb1cd709d643a06c45c536b96ae",
+ "date": "2026-12-22",
+ "time": "19:19",
+ "versions": {
+  "zospy": "2.2.0",
+  "opticstudio": "24.1.3"
+ },
+ "settings": {
+  "zmx": "sct_8in_f10_flat_corrector.zmx",
+  "as_exported": {
+   "field_type": "Angle",
+   "fields_y": [
+    0.0,
+    0.25
+   ],
+   "afocal_image_space": false,
+   "wavelengths_um": [
+    0.5875618,
+    0.4861327,
+    0.6562725
+   ],
+   "aperture_type": "FloatByStopSize",
+   "aperture_value": 101.6
+  },
+  "sampling": {
+   "ray_rings": 12,
+   "fft_pupil": "S_256x256",
+   "wavefront_map": "S_64x64",
+   "huygens_pupil": "S_128x128",
+   "huygens_image": "S_128x128",
+   "huygens_image_delta_um": [
+    30.0,
+    30.0
+   ],
+   "mtf_max_per_mm": 170.0,
+   "focus_range_mm": 2.0,
+   "encircled_energy": true
+  },
+  "chromatic": {
+   "reason": "raycrafter #421: each line's focus in Zemax, the corrector's colour"
+  },
+  "mtf_reference": {
+   "fields": [
+    1
+   ],
+   "huygens_pupil": "S_512x512",
+   "huygens_image": "S_512x512",
+   "huygens_image_delta_um": [
+    11.0
+   ],
+   "fft_pupil": "S_2048x2048",
+   "mtf_max_per_mm": 45.0,
+   "reason": "raycrafter #440: which MTF is right far from focus. A Huygens window about 3 times the spot's diameter (largest spot radius 920 um), so a frequency step of about 1/5.6 mm; the FFT MTF again on a 2048 pupil"
+  }
+ },
+ "failed_steps": [],
+ "warnings": [
+  "as_exported/field_+0_deg/diffraction_encircled_energy: Zemax says 'Sampling too low, data inaccurate!'",
+  "as_exported/field_+0p25_deg/diffraction_encircled_energy: Zemax says 'Sampling too low, data inaccurate!'"
+ ],
+ "duplicate_fields_skipped": [],
+ "zmx_export": {
+  "raycrafter": "sct_8in_f10_flat_corrector.raycrafter",
+  "raycrafter_sha256": "6a1cbba0f46a373b7c47458ef3ad6658e07f0367b44bf324402f11e174313b44",
+  "zmx": "sct_8in_f10_flat_corrector.zmx",
+  "zmx_sha256": "25969e985a754875f86232a6c1b16bd8cb9fcdb1cd709d643a06c45c536b96ae",
+  "versions": {
+   "optiland": "0.7.0",
+   "raycrafter": "0.0.16.dev616+gc6495907b",
+   "raycrafter_commit": "c6495907bb43bc7f6528fd9dda1fa8ffd3a66629"
+  }
+ }
+}
