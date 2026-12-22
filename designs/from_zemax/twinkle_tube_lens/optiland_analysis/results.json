@@ -1,6 +1,6 @@
 {
  "versions": {
-  "optiland": "0.6.3"
+  "optiland": "0.7.0"
  },
  "figs": {
   "layout": "figs/layout.png",
@@ -17,6 +17,8 @@
  "fields_deg": [
   0.0
  ],
+ "fields_set_as_for_zemax": false,
+ "field_unit": "deg",
  "EPD_mm": 4.39,
  "surfaces_zemax": 11,
  "surfaces_optiland": 11,
@@ -178,7 +180,7 @@
  ],
  "wavefront": {
   "works": true,
-  "on_axis_strehl": 0.998172728714191
+  "on_axis_strehl": 0.9981727287142147
  },
  "EFL_mm": -378.8245356081577,
  "semi_diameter_check": [

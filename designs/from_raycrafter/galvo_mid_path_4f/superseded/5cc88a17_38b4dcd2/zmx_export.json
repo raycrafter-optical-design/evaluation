@@ -1,0 +1,11 @@
+{
+ "raycrafter": "galvo_mid_path_4f.raycrafter",
+ "raycrafter_sha256": "367eaa1a549bde1130ebed5794dc970924314a8feaa2ab548fc019161131a428",
+ "zmx": "galvo_mid_path_4f.zmx",
+ "zmx_sha256": "38b4dcd25d9e6c6ed6072eca5d7d7bd96093a9a3bfcc196a5f94283ac71fcde4",
+ "versions": {
+  "optiland": "0.6.3",
+  "raycrafter": "0.0.16.dev509+g5cc88a17c",
+  "raycrafter_commit": "5cc88a17cfd1c81740f66c2451de289b172c3831"
+ }
+}

@@ -1,11 +1,12 @@
 {
  "versions": {
-  "optiland": "0.6.3"
+  "optiland": "0.7.0"
  },
  "figs": {
   "layout": "figs/layout.png",
   "rms_spot": "figs/rms_spot.png",
-  "spots": "figs/spots.png"
+  "spots": "figs/spots.png",
+  "layout_3d_png": "figs/layout_3d.png"
  },
  "zmx": "Relay-f100-f100-custom-SphA.zmx",
  "wavelengths_um": [
@@ -15,6 +16,7 @@
  "fields_deg": [
   0.0
  ],
+ "fields_set_as_for_zemax": false,
  "field_unit": "deg",
  "EPD_mm": 15.0,
  "surfaces_zemax": 13,

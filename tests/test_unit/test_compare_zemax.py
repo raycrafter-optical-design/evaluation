@@ -413,17 +413,20 @@ def test_the_object_medium_of_the_real_coverslip_export_is_a_glass_row():
     import json
     from pathlib import Path
 
+    from latest_zemax_output import latest_zemax_output
+
     folder = Path(__file__).resolve().parents[2] / "designs/from_raycrafter"
     design = folder / "immersion_object_under_coverslip"
     system = json.loads(
-        (design / "Zemax_reference_output/as_exported/system.json").read_text(encoding="utf-8")
+        (latest_zemax_output(design) / "as_exported/system.json").read_text(encoding="utf-8")
     )
     (row,) = compare_zemax.object_medium_row(system, 1.3346833)
     assert row["glass"] == "1.33,55.9 (object medium)"
     assert row["zemax"] == pytest.approx(1.3346833, abs=1e-6)
     air_object = json.loads(
         (
-            folder / "immersion_achromat_into_water/Zemax_reference_output/as_exported/system.json"
+            latest_zemax_output(folder / "immersion_achromat_into_water")
+            / "as_exported/system.json"
         ).read_text(encoding="utf-8")
     )
     assert compare_zemax.object_medium_row(air_object, 1.0) == []

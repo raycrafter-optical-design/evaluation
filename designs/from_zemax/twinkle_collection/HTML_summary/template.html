@@ -57,8 +57,8 @@
   <p>Full details are in <code>upstream/optiland_issues_found.md</code> (issues 5 to 10 are new with these designs).</p>
   <ul class="issue-list">
     <li><b>9. 2D layout mangles folded systems.</b> This page draws its own projection. <span class="chip warn">Worked around</span></li>
-    <li><b>25. B270 is a four-decimal table.</b> 8.1e-5 to 1.1e-4 below Zemax's index. <span class="chip bad">Open</span></li>
-    <li><b>26. Seidel sums ignore the asphere's r<sup>4</sup> term.</b> With it the sizes agree to 5e-4. <span class="chip bad">Open</span></li>
+    <li><b>25. B270 was a four-decimal table.</b> Fixed in 0.7.0 (Schott's formula): the index matches Zemax's. <span class="chip ok">Fixed upstream</span></li>
+    <li><b>26. Seidel sums ignored the asphere's r<sup>4</sup> term.</b> Fixed in 0.7.0: the sizes match. <span class="chip ok">Fixed upstream</span></li>
       </ul>
 </section>
 
@@ -87,5 +87,5 @@
 <pre>export UV_PROJECT_ENVIRONMENT=~/uv_venvs/evaluation_mac
 uv run python -m evaluation_tools.from_zemax.analyze_zmx designs/from_zemax/twinkle_collection   # about 1 to 3 minutes
 uv run python -m evaluation_tools.build_summary                    # regenerates all HTML</pre>
-  <p><code>zemax_text.py</code> holds the workarounds for features Optiland ignores (tilted surfaces, pickups, configurations). <code>analyze_zmx.py</code> runs the analysis and <code>pages/generic_page.py</code> writes this page. The Zemax files come from the <a href="https://github.com/BrainCOGS/Microscope/tree/b9e40b9a5b3840203f54d78f5532f09e14fbfb07/zemax">TWINKLE repository</a>.</p>
+  <p><code>zemax_text.py</code> holds the workarounds for features Optiland ignores (pickups of coordinate breaks, configurations). <code>analyze_zmx.py</code> runs the analysis and <code>pages/generic_page.py</code> writes this page. The Zemax files come from the <a href="https://github.com/BrainCOGS/Microscope/tree/b9e40b9a5b3840203f54d78f5532f09e14fbfb07/zemax">TWINKLE repository</a>.</p>
 </section>

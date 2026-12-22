@@ -2,10 +2,10 @@
  "raycrafter": "cylinder_anamorphic_focus.raycrafter",
  "raycrafter_sha256": "19d36e962157bc55d76ff1535b78f9adfc9780af3871315e45ce520b7ad38df3",
  "zmx": "cylinder_anamorphic_focus.zmx",
- "zmx_sha256": "50d34a8a387c64156869b6c29025038b65788ae84476b39d52fdd95b00b64f89",
+ "zmx_sha256": "3547ca6ffcdbcb4f8491776acff5ce64f20f2c4b7706379f07994bf4bdba7b81",
  "versions": {
-  "optiland": "0.6.3",
-  "raycrafter": "0.0.16.dev254+gaaa2405c1",
-  "raycrafter_commit": "aaa2405c17e10527580e46de220103d09d251aa7"
+  "optiland": "0.7.0",
+  "raycrafter": "0.0.16.dev616+gc6495907b",
+  "raycrafter_commit": "c6495907bb43bc7f6528fd9dda1fa8ffd3a66629"
  }
 }

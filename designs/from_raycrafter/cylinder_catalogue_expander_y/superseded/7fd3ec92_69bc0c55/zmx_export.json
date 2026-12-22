@@ -1,0 +1,11 @@
+{
+ "raycrafter": "cylinder_catalogue_expander_y.raycrafter",
+ "raycrafter_sha256": "310d13356e427205cc9c855e69f5578fc6feb7a9cdc0bf607b651b483ef2e3f6",
+ "zmx": "cylinder_catalogue_expander_y.zmx",
+ "zmx_sha256": "69bc0c55ca7e21b47a3c75789a67e69dcb955988c122fbf211d9089b2f90048f",
+ "versions": {
+  "optiland": "0.6.3",
+  "raycrafter": "0.0.16.dev440+g7fd3ec92d",
+  "raycrafter_commit": "7fd3ec92d42f9f11342373e74882825a143d5856"
+ }
+}

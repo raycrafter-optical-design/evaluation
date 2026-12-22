@@ -2,10 +2,10 @@
  "raycrafter": "cylinder_pcx.raycrafter",
  "raycrafter_sha256": "694442c6aa1d9df0179744ea6dba9acf57498d1492a141e268f5e269f760a643",
  "zmx": "cylinder_pcx.zmx",
- "zmx_sha256": "03bbacdc7a20e2a51bc22158c3130e8f601766e5cd7342ef99e51165a1d9e560",
+ "zmx_sha256": "2d561c6557480659786844d4c02e2eed740d2d2bef2bd4fd91f2730743e43d59",
  "versions": {
-  "optiland": "0.6.3",
-  "raycrafter": "0.0.16.dev192+g86b74d3de",
-  "raycrafter_commit": "86b74d3de0bf22254a4d5381e6cc9a674a0d8b71"
+  "optiland": "0.7.0",
+  "raycrafter": "0.0.16.dev616+gc6495907b",
+  "raycrafter_commit": "c6495907bb43bc7f6528fd9dda1fa8ffd3a66629"
  }
 }

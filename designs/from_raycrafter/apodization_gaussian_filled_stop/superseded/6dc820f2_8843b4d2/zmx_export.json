@@ -1,0 +1,11 @@
+{
+ "raycrafter": "apodization_gaussian_filled_stop.raycrafter",
+ "raycrafter_sha256": "1d0f3501138cab2c74df60d7f1bc56553a233b1211ade4e4219fc6abf3248239",
+ "zmx": "apodization_gaussian_filled_stop.zmx",
+ "zmx_sha256": "8843b4d2179472257d2b0b427c1db63159ea31a700cce26aa4a37c11135b6550",
+ "versions": {
+  "optiland": "0.6.3",
+  "raycrafter": "0.0.11.dev62+g6dc820f2c",
+  "raycrafter_commit": "6dc820f2c8e082a640cb49aeae4b075d239d60f6"
+ }
+}

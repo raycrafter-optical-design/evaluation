@@ -1,8 +1,8 @@
 {
  "versions": {
-  "optiland": "0.6.3",
-  "raycrafter": "0.0.16.dev563+gfdc0e8a86",
-  "raycrafter_commit": "fdc0e8a866d63e140706cfdf322203b0e6e262d8",
+  "optiland": "0.7.0",
+  "raycrafter": "0.0.16.dev616+gc6495907b",
+  "raycrafter_commit": "c6495907bb43bc7f6528fd9dda1fa8ffd3a66629",
   "zospy": "2.2.0",
   "opticstudio": "24.1.3"
  },
@@ -97,7 +97,7 @@
    },
    "divergence_urad_through": {
     "zemax": 4.051248364852035e-12,
-    "raycrafter": 2.662603750262352e-12
+    "raycrafter": 2.878415104255066e-12
    },
    "rms_wavefront_waves": {
     "declined": "No diffraction image: the output is collimated (see the Strehl ratio against field angle)",
@@ -105,7 +105,7 @@
    },
    "strehl": {
     "zemax": 1.0,
-    "raycrafter": 1.0000000000000049,
+    "raycrafter": 1.0000000000000044,
     "raycrafter_equal_amplitude": 1.0000000000000018
    },
    "pupil_mapping_residual": 0.957269140313253,
@@ -152,7 +152,7 @@
    },
    "divergence_urad": {
     "zemax": 6.659551664682299e-12,
-    "raycrafter": 1.396391449447503e-10
+    "raycrafter": 1.3962087266440847e-10
    },
    "rays_compared": 127,
    "ray_position_worst_difference_mm": 1.3323138880397957e-14,
@@ -212,7 +212,7 @@
    },
    "divergence_urad": {
     "zemax": 9.078573281818778e-12,
-    "raycrafter": 1.4774416747137712e-11
+    "raycrafter": 1.478926969932116e-11
    },
    "rays_compared": 127,
    "ray_position_worst_difference_mm": 6.233089088255905e-15,
@@ -223,13 +223,6 @@
   "count": 1,
   "position_worst_difference_mm": 0.0,
   "outline_not_compared": "no Zemax_layouts/layouts.json"
- },
- "figs": {
-  "layout": "figs/layout.png",
-  "spots": "figs/spots.png",
-  "ray_differences": "figs/ray_differences.png",
-  "layout_3d": "figs/layout_3d.png",
-  "stopped_rays": "figs/stopped_rays.png"
  },
  "zernike": [
   {
@@ -284,8 +277,14 @@
    ],
    "raycrafter_rms_waves": 0.0,
    "worst_difference_waves": 0.0,
-   "worst_term": 2,
-   "raycrafter_version": "0.0.16.dev570+gb93b616a6"
+   "worst_term": 2
   }
- ]
+ ],
+ "figs": {
+  "layout": "figs/layout.png",
+  "spots": "figs/spots.png",
+  "ray_differences": "figs/ray_differences.png",
+  "layout_3d": "figs/layout_3d.png",
+  "stopped_rays": "figs/stopped_rays.png"
+ }
 }

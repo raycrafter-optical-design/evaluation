@@ -2,10 +2,10 @@
  "raycrafter": "refractor_triplet_4in_f7.raycrafter",
  "raycrafter_sha256": "a0129bd8babdae02eb6a235be9f325b588812e8b5b3f16f8aa1f89afad904de5",
  "zmx": "refractor_triplet_4in_f7.zmx",
- "zmx_sha256": "cae8fc35a0ecba04fc65e0e4d8d75498d957f40aead92e730e1546609d03952f",
+ "zmx_sha256": "6794ce4ea288c589adf501af3985ceaa6016fc16e20b5c1c2e4511e8e2470751",
  "versions": {
-  "optiland": "0.6.3",
-  "raycrafter": "0.0.16.dev320+gd9d17c3a3",
-  "raycrafter_commit": "d9d17c3a3234a4640d65df8f2f11ebea0ff13a4a"
+  "optiland": "0.7.0",
+  "raycrafter": "0.0.16.dev616+gc6495907b",
+  "raycrafter_commit": "c6495907bb43bc7f6528fd9dda1fa8ffd3a66629"
  }
 }

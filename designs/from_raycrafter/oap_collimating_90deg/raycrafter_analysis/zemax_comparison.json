@@ -1,8 +1,8 @@
 {
  "versions": {
-  "optiland": "0.6.3",
-  "raycrafter": "0.0.16.dev563+gfdc0e8a86",
-  "raycrafter_commit": "fdc0e8a866d63e140706cfdf322203b0e6e262d8",
+  "optiland": "0.7.0",
+  "raycrafter": "0.0.16.dev616+gc6495907b",
+  "raycrafter_commit": "c6495907bb43bc7f6528fd9dda1fa8ffd3a66629",
   "zospy": "2.2.0",
   "opticstudio": "24.1.3"
  },
@@ -103,12 +103,6 @@
   "position_worst_difference_mm": 0.0,
   "outline_not_compared": "no Zemax_layouts/layouts.json"
  },
- "figs": {
-  "layout": "figs/layout.png",
-  "spots": "figs/spots.png",
-  "ray_differences": "figs/ray_differences.png",
-  "layout_3d": "figs/layout_3d.png"
- },
  "zernike": [
   {
    "field": "0 mm",
@@ -137,8 +131,38 @@
     0.0
    ],
    "zemax_rms_waves": 1e-08,
-   "declined": "The wavefront jumps from ray to ray: Zernike terms cannot describe it",
-   "raycrafter_version": "0.0.16.dev570+gb93b616a6"
+   "raycrafter_waves": [
+    -4.1618251749185106e-11,
+    -2.2251981969347207e-12,
+    1.2759285843743876e-12,
+    -6.149712481390729e-12,
+    2.532198688014899e-12,
+    -4.333622551294928e-12,
+    -2.3469814448901453e-12,
+    3.4976735765668013e-13,
+    5.274360898291033e-13,
+    -3.756979593049652e-12,
+    -4.088783891755335e-12,
+    1.5239908885382839e-12,
+    7.861799941000129e-15,
+    1.42996582379571e-14,
+    -1.9165142903306233e-12,
+    -5.174814113438898e-13,
+    7.484236993137275e-13,
+    -4.61167920099468e-13,
+    2.9652377828814257e-12,
+    2.148809002547512e-12,
+    6.949950155963967e-13
+   ],
+   "raycrafter_rms_waves": 4.687045844410888e-11,
+   "worst_difference_waves": 6.149712481390729e-12,
+   "worst_term": 4
   }
- ]
+ ],
+ "figs": {
+  "layout": "figs/layout.png",
+  "spots": "figs/spots.png",
+  "ray_differences": "figs/ray_differences.png",
+  "layout_3d": "figs/layout_3d.png"
+ }
 }

@@ -8,7 +8,6 @@ import pytest
 from evaluation_tools.from_zemax.zemax_text import (
     apply_pickups,
     configuration_values,
-    expand_surface_tilts,
     galvo_surface_index,
     set_galvo_angle,
     split_surfaces,
@@ -71,32 +70,6 @@ def test_pickup_follows_the_source_value():
 def test_apply_pickups_leaves_blocks_without_pickups_alone():
     _, blocks, _ = split_surfaces(SYNTHETIC)
     assert apply_pickups(blocks)[0] == blocks[0]
-
-
-def test_surface_tilts_become_coordinate_breaks_in_the_right_place():
-    _, blocks, _ = split_surfaces(expand_surface_tilts(SYNTHETIC))
-    types = [re.search(r"TYPE (\w+)", b).group(1) for b in blocks]
-    # mode 1 puts a break before surface 4; mode 2 puts one after surface 5
-    assert types == [
-        "STANDARD",
-        "COORDBRK",
-        "STANDARD",
-        "COORDBRK",
-        "COORDBRK",
-        "STANDARD",
-        "STANDARD",
-        "COORDBRK",
-    ]
-    assert not re.search(r"(?m)^\s+SCBD ", "".join(blocks))  # only the comment mentions it
-    assert re.search(r"PARM 2 -0.37", blocks[4]) and re.search(r"PARM 3 45.0", blocks[4])
-    # the mode 2 break carries the surface's thickness and the surface itself none
-    assert re.search(r"DISZ 50.0", blocks[7]) and re.search(r"DISZ 0.0", blocks[6])
-
-
-def test_surfaces_are_renumbered_after_insertion():
-    expanded = expand_surface_tilts(SYNTHETIC)
-    numbers = [int(n) for n in re.findall(r"(?m)^SURF (\d+)", expanded)]
-    assert numbers == list(range(len(numbers)))
 
 
 def test_rms_spot_and_wavefront_are_read_from_zemax_listings(tmp_path):

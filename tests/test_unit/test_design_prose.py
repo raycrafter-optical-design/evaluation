@@ -29,6 +29,16 @@ CLOSED_ISSUES = {repo: set(CLOSED[repo]) for repo in ("raycrafter", "evaluation"
 DESIGNS = [folder for kind in DESIGN_KINDS for folder in design_folders(kind, REPO_ROOT)]
 
 
+def skip_until_compared(design_dir: Path) -> None:
+    """Skip a design made in RayCrafter whose export is new and not yet run in Zemax: it has no
+    comparison and no page, so its text is checked again once Zemax has been run on it."""
+    waiting = (design_dir / "superseded").is_dir() and not (
+        design_dir / "raycrafter_analysis" / "zemax_comparison.json"
+    ).exists()
+    if waiting:
+        pytest.skip("a new export waits for a Zemax run: no comparison, no page")
+
+
 def test_a_number_is_within_its_rounding_of_one_in_the_pool():
     pool = np.sort(np.array([0.0023, 41.3, 0.12]))
 
@@ -83,6 +93,7 @@ def test_a_closed_issue_called_not_located_is_reported():
 
 @pytest.mark.parametrize("design_dir", DESIGNS, ids=lambda folder: folder.name)
 def test_every_number_in_a_designs_text_is_in_its_data(design_dir):
+    skip_until_compared(design_dir)
     allowed = EXCEPTIONS.get(design_dir.name, {})
     texts = prose_of(design_dir)
     unmatched = [
@@ -99,6 +110,7 @@ def test_every_number_in_a_designs_text_is_in_its_data(design_dir):
 
 @pytest.mark.parametrize("design_dir", DESIGNS, ids=lambda folder: folder.name)
 def test_every_exception_is_still_used(design_dir):
+    skip_until_compared(design_dir)
     texts = prose_of(design_dir)
     used = {written for _, written in unmatched_numbers(texts, design_numbers(design_dir))}
     stale = set(EXCEPTIONS.get(design_dir.name, {})) - used

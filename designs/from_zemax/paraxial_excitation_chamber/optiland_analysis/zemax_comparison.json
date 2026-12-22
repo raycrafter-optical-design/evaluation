@@ -1,6 +1,6 @@
 {
  "versions": {
-  "optiland": "0.6.3",
+  "optiland": "0.7.0",
   "zospy": "2.2.0",
   "opticstudio": "24.1.3"
  },
@@ -12,6 +12,9 @@
  "own_fields": {
   "wavelength_um": 0.587,
   "field_unit": "mm",
+  "folded": false,
+  "zemax_apodized": false,
+  "optiland_apodized": false,
   "glasses": [
    {
     "surface": 3,
@@ -55,19 +58,19 @@
     "blocked_zemax_image_aperture_counted": 0,
     "ray_radius_worst_difference_mm": 3.259270578800065e-06,
     "vertex_worst_difference_mm": 0.0,
-    "opd_worst_difference_waves": 0.0001730375650421112,
+    "opd_worst_difference_waves": 0.00040902293892247643,
     "rms_wavefront_zemax_waves": 0.14577740670996828,
-    "rms_wavefront_optiland_opd_waves": 0.14588205973934418,
+    "rms_wavefront_optiland_opd_waves": 0.14587113943165264,
     "glass_transmission_optiland": 1.0,
-    "strehl_optiland_fft_over_transmission": 0.4528347625898031,
-    "zernike_worst_difference_waves": 0.00011214938819659181,
+    "strehl_optiland_fft_over_transmission": 0.4529367433347991,
+    "zernike_worst_difference_waves": 0.00020556626082912643,
     "strehl_zemax_huygens": 0.448,
-    "strehl_optiland_fft": 0.4528347625898031,
+    "strehl_optiland_fft": 0.4529367433347991,
     "mtf_worst_difference": {
-     "tangential": 0.002397058071158961,
-     "sagittal": 0.002397058071158961
+     "tangential": 0.0024109768364272283,
+     "sagittal": 0.0024109768364272283
     },
-    "strehl_optiland_huygens": 0.4528347631535658,
+    "strehl_optiland_huygens": 0.4529367433377853,
     "through_focus": {
      "best_focus_zemax_mm": 0.0,
      "best_focus_optiland_mm": 0.0,
@@ -248,21 +251,19 @@
     "blocked_zemax_image_aperture_counted": 0,
     "ray_radius_worst_difference_mm": 3.259270580535656e-06,
     "vertex_worst_difference_mm": 0.0,
-    "opd_worst_difference_waves": 12.381204675250274,
+    "opd_worst_difference_waves": 27.608992055304427,
     "rms_wavefront_zemax_waves": 0.1457774067099525,
-    "rms_wavefront_optiland_opd_waves": 3.5634668906934763,
+    "rms_wavefront_optiland_opd_waves": 3.5634621311511245,
     "glass_transmission_optiland": 1.0,
-    "strehl_optiland_fft_over_transmission": 0.014272266400011092,
-    "zernike_worst_difference_waves": 2.6685475057577275,
+    "strehl_optiland_fft_over_transmission": 0.014279181114831849,
+    "zernike_worst_difference_waves": 4.660349905628056,
     "strehl_zemax_huygens": 0.448,
-    "strehl_optiland_fft": 0.014272266400011092,
+    "strehl_optiland_fft": 0.014279181114831849,
     "mtf_worst_difference": {
-     "tangential": 0.8566765886972836,
-     "sagittal": 0.7767017872055765
+     "tangential": 0.8566623251945203,
+     "sagittal": 0.7766943801249835
     },
-    "strehl_optiland_huygens": {
-     "error": "ValueError: No valid ray samples found for chief-ray wavefront."
-    },
+    "strehl_optiland_huygens": 0.014395472326450326,
     "through_focus": {
      "best_focus_zemax_mm": 0.0,
      "best_focus_optiland_mm": 0.0,
@@ -429,8 +430,6 @@
     }
    }
   ],
-  "wavefront_default_refused": "ValueError: No valid ray samples found for chief-ray wavefront.",
-  "wavefront_strategy": "centroid",
   "scan": {
    "field_mm": [
     0.0,
@@ -480,29 +479,51 @@
      0.1457774067099525
     ],
     "optiland_piston_and_tilt_removed": [
-     0.14588205973934418,
-     0.16332660329926427,
-     0.20896793349457174,
-     0.2732877189373671,
-     0.3518153006294879,
-     0.4433740828299038,
-     0.5480437569192502,
-     0.6662714719713995,
-     0.7985453838850547,
-     0.9452877026456831,
-     1.1068301038981656,
-     1.2834183314585774,
-     1.475225335726287,
-     1.6823651875313674,
-     1.9049051831123642,
-     2.1428755876269743,
-     2.396277197723079,
-     2.6650871119450867,
-     2.9492631045526694,
-     3.2487469394809745,
-     3.5634668906934763
+     0.14587113943165264,
+     0.16331661159102062,
+     0.20895956659111287,
+     0.2732806108354283,
+     0.3518090067705994,
+     0.44336830108137326,
+     0.5480383010701775,
+     0.6662662281122153,
+     0.7985402812565165,
+     0.9452826963518995,
+     1.106825164795017,
+     1.2834134402172068,
+     1.4752204792504524,
+     1.6823603567373493,
+     1.904900371629588,
+     2.142870790856349,
+     2.39627241230209,
+     2.6650823354007462,
+     2.9492583350051143,
+     3.2487421754990877,
+     3.5634621311511245
     ],
-    "optiland_own_error": "ValueError: No valid ray samples found for chief-ray wavefront."
+    "optiland_own": [
+     0.42316694083504774,
+     0.49663133781785196,
+     0.6724205265941521,
+     0.8966347007879792,
+     1.1471614537789618,
+     1.4169284039467223,
+     1.7041236412278806,
+     2.008845003262263,
+     2.3319056442102704,
+     2.6743596684071305,
+     3.037296708266931,
+     3.4217492087318497,
+     3.828651684502522,
+     4.258825652418216,
+     4.712977728544681,
+     5.191704466757126,
+     5.69550045394867,
+     6.224767712291998,
+     6.779825311092345,
+     7.360918585484779,
+     7.968227654244872
+    ]
    },
    "rms_spot_mm": {
     "zemax": [
@@ -534,7 +555,7 @@
      0.00366499789838781,
      0.0036649978983877857,
      0.003664997898387811,
-     0.0036649978983877957,
+     0.003664997898387799,
      0.0036649978983877636,
      0.003664997898387805,
      0.00366499789838778,
@@ -542,9 +563,9 @@
      0.003664997898387775,
      0.003664997898387804,
      0.003664997898387885,
-     0.003664997898387826,
+     0.0036649978983878014,
      0.003664997898387772,
-     0.003664997898387767,
+     0.0036649978983877515,
      0.003664997898387856,
      0.0036649978983878855,
      0.003664997898387709,
@@ -552,26 +573,26 @@
      0.0036649978983877636
     ],
     "optiland_rays": [
-     0.003148599972052892,
+     0.003148599972052891,
      0.003148599972052891,
      0.0031485999720529258,
-     0.0031485999720529006,
+     0.0031485999720528997,
      0.0031485999720528854,
      0.0031485999720529067,
-     0.003148599972052882,
+     0.0031485999720528815,
      0.0031485999720528924,
      0.0031485999720528347,
      0.0031485999720528694,
      0.0031485999720529045,
-     0.003148599972052864,
+     0.0031485999720528637,
      0.003148599972052824,
-     0.0031485999720528785,
      0.0031485999720528715,
-     0.003148599972052933,
-     0.0031485999720529526,
-     0.003148599972052903,
-     0.0031485999720528668,
-     0.003148599972052827,
+     0.0031485999720528715,
+     0.003148599972052895,
+     0.003148599972052952,
+     0.0031485999720529028,
+     0.0031485999720528663,
+     0.0031485999720528264,
      0.003148599972052998
     ]
    }
@@ -580,19 +601,19 @@
   "distortion": {
    "f_tan": {
     "zemax_at_edge_percent": 1.7763568394002505e-14,
-    "optiland_at_edge_percent": -0.2539768208274059,
-    "worst_difference_percent": 0.2539768208274237
+    "optiland_at_edge_percent": 0.0,
+    "worst_difference_percent": 4.5547611266351924e-14
    },
    "f_theta": {
     "zemax_at_edge_percent": 0.33247854725762993,
-    "optiland_at_edge_percent": -1.77635683940025e-14,
-    "worst_difference_percent": 0.3324785472576477
+    "optiland_at_edge_percent": 0.3324490705513917,
+    "worst_difference_percent": 2.9476706238207306e-05
    },
    "grid": {
     "zemax_largest_percent": 0.0,
-    "optiland_largest_percent": 0.12695615596504317,
-    "optiland_largest_real_x_mm": 3.5355339059327378,
-    "optiland_largest_ideal_x_mm": 3.5400281896423866
+    "optiland_largest_percent": 2.51214793389404e-14,
+    "optiland_largest_real_x_mm": 3.535533905932738,
+    "optiland_largest_ideal_x_mm": 3.5355339059327378
    }
   },
   "field_curvature": {

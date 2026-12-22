@@ -1,8 +1,8 @@
 {
  "versions": {
-  "optiland": "0.6.3",
-  "raycrafter": "0.0.16.dev563+gfdc0e8a86",
-  "raycrafter_commit": "fdc0e8a866d63e140706cfdf322203b0e6e262d8",
+  "optiland": "0.7.0",
+  "raycrafter": "0.0.16.dev616+gc6495907b",
+  "raycrafter_commit": "c6495907bb43bc7f6528fd9dda1fa8ffd3a66629",
   "zospy": "2.2.0",
   "opticstudio": "24.1.3"
  },
@@ -798,23 +798,6 @@
   "worst_surface_difference_mm": 8.000000072116986e-10,
   "worst_total_difference_mm": 8.000000072116986e-10
  },
- "figs": {
-  "layout": "figs/layout.png",
-  "spots": "figs/spots.png",
-  "ray_differences": "figs/ray_differences.png",
-  "layout_3d": "figs/layout_3d.png",
-  "stopped_rays": "figs/stopped_rays.png",
-  "grid_distortion": "figs/grid_distortion.png",
-  "image_simulation": "figs/image_simulation.png",
-  "rms_vs_field": "figs/rms_vs_field.png",
-  "wavefront_vs_field": "figs/wavefront_vs_field.png",
-  "distortion": "figs/distortion.png",
-  "field_curvature": "figs/field_curvature.png",
-  "mtf_field_1": "figs/mtf_field_1.png",
-  "colour_mtf_field_1": "figs/colour_mtf_field_1.png",
-  "mtf_field_2": "figs/mtf_field_2.png",
-  "colour_mtf_field_2": "figs/colour_mtf_field_2.png"
- },
  "zernike": [
   {
    "field": "0 deg",
@@ -868,8 +851,7 @@
    ],
    "raycrafter_rms_waves": 1.6920040764674307,
    "worst_difference_waves": 4.5223238487324124e-09,
-   "worst_term": 4,
-   "raycrafter_version": "0.0.16.dev570+gb93b616a6"
+   "worst_term": 4
   },
   {
    "field": "0.25 deg",
@@ -898,8 +880,7 @@
     0.0
    ],
    "zemax_rms_waves": 1.84970696,
-   "declined": "Zernike terms need the whole pupil: some of this field's light is cut off",
-   "raycrafter_version": "0.0.16.dev570+gb93b616a6"
+   "declined": "Zernike terms need the whole pupil: some of this field's light is cut off"
   },
   {
    "field": "0.5 deg",
@@ -928,8 +909,24 @@
     0.0
    ],
    "zemax_rms_waves": 2.27108856,
-   "declined": "Zernike terms need the whole pupil: some of this field's light is cut off",
-   "raycrafter_version": "0.0.16.dev570+gb93b616a6"
+   "declined": "Zernike terms need the whole pupil: some of this field's light is cut off"
   }
- ]
+ ],
+ "figs": {
+  "layout": "figs/layout.png",
+  "spots": "figs/spots.png",
+  "ray_differences": "figs/ray_differences.png",
+  "layout_3d": "figs/layout_3d.png",
+  "stopped_rays": "figs/stopped_rays.png",
+  "grid_distortion": "figs/grid_distortion.png",
+  "image_simulation": "figs/image_simulation.png",
+  "rms_vs_field": "figs/rms_vs_field.png",
+  "wavefront_vs_field": "figs/wavefront_vs_field.png",
+  "distortion": "figs/distortion.png",
+  "field_curvature": "figs/field_curvature.png",
+  "mtf_field_1": "figs/mtf_field_1.png",
+  "colour_mtf_field_1": "figs/colour_mtf_field_1.png",
+  "mtf_field_2": "figs/mtf_field_2.png",
+  "colour_mtf_field_2": "figs/colour_mtf_field_2.png"
+ }
 }

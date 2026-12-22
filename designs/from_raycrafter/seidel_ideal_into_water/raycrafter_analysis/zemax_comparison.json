@@ -1,8 +1,8 @@
 {
  "versions": {
-  "optiland": "0.6.3",
-  "raycrafter": "0.0.16.dev563+gfdc0e8a86",
-  "raycrafter_commit": "fdc0e8a866d63e140706cfdf322203b0e6e262d8",
+  "optiland": "0.7.0",
+  "raycrafter": "0.0.16.dev616+gc6495907b",
+  "raycrafter_commit": "c6495907bb43bc7f6528fd9dda1fa8ffd3a66629",
   "zospy": "2.2.0",
   "opticstudio": "24.1.3"
  },
@@ -594,7 +594,7 @@
     0.00015604053105127078,
     0.0001560245242064752,
     0.0001560063917324627,
-    0.00015598612102565466,
+    0.0001559861210256547,
     0.0001559637242439065,
     0.00015593919329765228,
     0.0001559125467353545,
@@ -636,18 +636,18 @@
     8.995544010762591e-06,
     8.99554401071124e-06,
     8.995544010725767e-06,
-    8.995544010765024e-06,
+    8.995544010747631e-06,
     8.9955440106849e-06,
     8.995544010686067e-06,
     8.995544010714886e-06,
     8.99554401069887e-06,
     8.995544010760345e-06,
-    8.995544010690305e-06,
+    8.995544010694674e-06,
     8.995544010715274e-06,
     8.995544010886417e-06,
     8.995544010847166e-06,
     8.995544010783821e-06,
-    8.99554401061991e-06,
+    8.99554401066007e-06,
     8.995544010664837e-06,
     8.995544010770625e-06,
     8.995544010591399e-06,
@@ -734,17 +734,6 @@
    "sign_slips": []
   }
  },
- "figs": {
-  "layout": "figs/layout.png",
-  "spots": "figs/spots.png",
-  "ray_differences": "figs/ray_differences.png",
-  "rms_vs_field": "figs/rms_vs_field.png",
-  "wavefront_vs_field": "figs/wavefront_vs_field.png",
-  "mtf_field_1": "figs/mtf_field_1.png",
-  "colour_mtf_field_1": "figs/colour_mtf_field_1.png",
-  "mtf_field_2": "figs/mtf_field_2.png",
-  "colour_mtf_field_2": "figs/colour_mtf_field_2.png"
- },
  "zernike": [
   {
    "field": "0 deg",
@@ -798,8 +787,7 @@
    ],
    "raycrafter_rms_waves": 0.00015609282597029838,
    "worst_difference_waves": 7.828201882394625e-07,
-   "worst_term": 4,
-   "raycrafter_version": "0.0.16.dev570+gb93b616a6"
+   "worst_term": 4
   },
   {
    "field": "3 deg",
@@ -853,8 +841,18 @@
    ],
    "raycrafter_rms_waves": 0.0001556690789883937,
    "worst_difference_waves": 7.769937790256718e-07,
-   "worst_term": 4,
-   "raycrafter_version": "0.0.16.dev570+gb93b616a6"
+   "worst_term": 4
   }
- ]
+ ],
+ "figs": {
+  "layout": "figs/layout.png",
+  "spots": "figs/spots.png",
+  "ray_differences": "figs/ray_differences.png",
+  "rms_vs_field": "figs/rms_vs_field.png",
+  "wavefront_vs_field": "figs/wavefront_vs_field.png",
+  "mtf_field_1": "figs/mtf_field_1.png",
+  "colour_mtf_field_1": "figs/colour_mtf_field_1.png",
+  "mtf_field_2": "figs/mtf_field_2.png",
+  "colour_mtf_field_2": "figs/colour_mtf_field_2.png"
+ }
 }

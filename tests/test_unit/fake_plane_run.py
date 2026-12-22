@@ -10,6 +10,7 @@ import shutil
 from pathlib import Path
 
 import numpy as np
+from latest_zemax_output import latest_zemax_output
 from raycrafter import Bench
 
 from evaluation_tools.from_raycrafter.compare_zemax import drawn_rays
@@ -76,9 +77,7 @@ def make_run(tmp_path: Path, plane_mm: float, system: str = EVALUATION_PLANE) ->
     run = {"versions": {"opticstudio": "fake"}, "date": "2026-12-05", "warnings": []}
     run |= {"failed_steps": [], "settings": settings}
     (output / "run.json").write_text(json.dumps(run))
-    description = json.loads(
-        (DESIGN / "Zemax_reference_output/as_exported/system.json").read_text()
-    )
+    description = json.loads((latest_zemax_output(DESIGN) / "as_exported/system.json").read_text())
     description["afocal_image_space"] = False
     (output / system / "system.json").write_text(json.dumps(description))
 

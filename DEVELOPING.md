@@ -70,8 +70,8 @@ evaluation_tools/
                            the band: the numbers the plots, notes and the page box use (no verdicts, no tolerances)
   reference_guard.py       pre-commit hook: Zemax reference output is only ever added to
   from_zemax/              designs made in Zemax:
-    load_system.py           Zemax file to Optiland, with the local Optiland patches
-    zemax_text.py            fixes to the .ZMX text before Optiland reads it
+    load_system.py           Zemax file to Optiland (the place for any local Optiland patch; none on 0.7.0)
+    zemax_text.py            fixes to the .ZMX text before Optiland reads it (a galvo configuration and its pickups)
     analyze_zmx.py           generic Optiland analysis; analyze_smod45.py is SMOD4.5's own
     analyze_raycrafter.py    RayCrafter's numbers for a design with a raycrafter.json (SMOD4.5's bespoke page;
                              RayCrafter does the calculating); any other design is skipped with a message

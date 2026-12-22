@@ -225,6 +225,7 @@ def build_design(design_dir: Path, write: bool = True) -> dict:
         .replace("@@TOOLS@@", "RayCrafter and a surrogate in Optiland")
         .replace("@@ZEMAX_SOURCE@@", ZEMAX_SOURCE)
         .replace("@@LEDE@@", design["lede"])
+        .replace("@@OPTILAND_VERSION@@", html.escape(design["optiland_version"]))
         .replace("@@META@@", meta_html(design, comparison, run))
         .replace("@@NAV@@", navigation_html(body))
         .replace("@@NOT_WORKING@@", not_working_html(design, raycrafter_first(run["failing"])))

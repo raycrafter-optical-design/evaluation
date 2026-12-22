@@ -1,8 +1,8 @@
 {
  "versions": {
-  "optiland": "0.6.3",
-  "raycrafter": "0.0.16.dev563+gfdc0e8a86",
-  "raycrafter_commit": "fdc0e8a866d63e140706cfdf322203b0e6e262d8"
+  "optiland": "0.7.0",
+  "raycrafter": "0.0.16.dev616+gc6495907b",
+  "raycrafter_commit": "c6495907bb43bc7f6528fd9dda1fa8ffd3a66629"
  },
  "raycrafter_branch": "dev (not the release on PyPI)",
  "import_notes": [
@@ -273,11 +273,6 @@
        "design": "twinkle_tube_lens",
        "zemax_huygens": 1.0,
        "exit_pupil_position_mm": 648.8479044047237
-      },
-      {
-       "design": "fold_twinkle_tube_lens",
-       "zemax_huygens": 1.0,
-       "exit_pupil_position_mm": 386.62361863412593
       }
      ]
     }
@@ -1602,11 +1597,6 @@
        "design": "twinkle_tube_lens",
        "zemax_huygens": 1.0,
        "exit_pupil_position_mm": 648.8479044047237
-      },
-      {
-       "design": "fold_twinkle_tube_lens",
-       "zemax_huygens": 1.0,
-       "exit_pupil_position_mm": 386.62361863412593
       }
      ]
     }

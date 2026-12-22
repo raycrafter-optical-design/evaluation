@@ -1,8 +1,8 @@
 {
  "versions": {
-  "optiland": "0.6.3",
-  "raycrafter": "0.0.16.dev563+gfdc0e8a86",
-  "raycrafter_commit": "fdc0e8a866d63e140706cfdf322203b0e6e262d8",
+  "optiland": "0.7.0",
+  "raycrafter": "0.0.16.dev616+gc6495907b",
+  "raycrafter_commit": "c6495907bb43bc7f6528fd9dda1fa8ffd3a66629",
   "zospy": "2.2.0",
   "opticstudio": "24.1.3"
  },
@@ -565,7 +565,7 @@
     16.77860007165946
    ],
    "raycrafter": [
-    2.6221755070571272e-11,
+    2.5135583359837353e-11,
     0.825751471303533,
     1.6528803395467537,
     2.481388254828725,
@@ -637,16 +637,6 @@
    ]
   }
  },
- "figs": {
-  "layout": "figs/layout.png",
-  "spots": "figs/spots.png",
-  "ray_differences": "figs/ray_differences.png",
-  "layout_3d": "figs/layout_3d.png",
-  "rms_vs_field": "figs/rms_vs_field.png",
-  "wavefront_vs_field": "figs/wavefront_vs_field.png",
-  "mtf_field_1": "figs/mtf_field_1.png",
-  "colour_mtf_field_1": "figs/colour_mtf_field_1.png"
- },
  "zernike": [
   {
    "field": "0 deg",
@@ -675,8 +665,32 @@
     0.0
    ],
    "zemax_rms_waves": 0.0,
-   "declined": "The wavefront jumps from ray to ray: Zernike terms cannot describe it",
-   "raycrafter_version": "0.0.16.dev570+gb93b616a6"
+   "raycrafter_waves": [
+    1.800102475955738e-11,
+    -4.460086651055993e-13,
+    2.4651848676344132e-12,
+    -2.195075057994783e-13,
+    1.1191850103548777e-12,
+    -7.895767156507966e-13,
+    -1.7285476567946383e-12,
+    1.036628582072077e-12,
+    -5.038742790050701e-13,
+    -1.5635113619225079e-13,
+    1.1952964746311287e-12,
+    4.3868320161549064e-13,
+    -5.2197322477612374e-14,
+    8.161230355913884e-13,
+    5.781818535082928e-13,
+    4.550127575464748e-13,
+    -2.9986018103440923e-12,
+    3.474679714740007e-14,
+    -1.0192090773452597e-12,
+    2.2978097789703835e-13,
+    -9.237075072738661e-13
+   ],
+   "raycrafter_rms_waves": 2.5265637720594173e-11,
+   "worst_difference_waves": 2.9986018103440923e-12,
+   "worst_term": 17
   },
   {
    "field": "1 deg",
@@ -730,8 +744,17 @@
    ],
    "raycrafter_rms_waves": 16.778616457566006,
    "worst_difference_waves": 1.4695381636564697e-07,
-   "worst_term": 14,
-   "raycrafter_version": "0.0.16.dev570+gb93b616a6"
+   "worst_term": 14
   }
- ]
+ ],
+ "figs": {
+  "layout": "figs/layout.png",
+  "spots": "figs/spots.png",
+  "ray_differences": "figs/ray_differences.png",
+  "layout_3d": "figs/layout_3d.png",
+  "rms_vs_field": "figs/rms_vs_field.png",
+  "wavefront_vs_field": "figs/wavefront_vs_field.png",
+  "mtf_field_1": "figs/mtf_field_1.png",
+  "colour_mtf_field_1": "figs/colour_mtf_field_1.png"
+ }
 }

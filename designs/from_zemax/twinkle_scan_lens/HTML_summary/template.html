@@ -17,12 +17,12 @@
   <h2>Optiland issues found</h2>
   <p>Full details are in <code>upstream/optiland_issues_found.md</code> (issues 5 to 10 are new with these designs).</p>
   <ul class="issue-list">
-    <li><b>5. Surface tilts (SCBD) ignored.</b> The tilted dichroic loads untilted, with no warning. <span class="chip warn">Patched locally</span></li>
-    <li><b>6. Parameter pickups (PPAR) ignored.</b> Only matters when a value is edited. <span class="chip warn">Patched locally</span></li>
+    <li><b>5. Surface tilts (SCBD) were ignored.</b> Fixed in 0.7.0, which loads the tilted dichroic tilted; our patch is removed. <span class="chip ok">Fixed upstream</span></li>
+    <li><b>6. Parameter pickups (PPAR) of coordinate breaks ignored.</b> 0.7.0 reads radius pickups but not these. Only matters when a value is edited. <span class="chip warn">Patched locally</span></li>
     <li><b>7. Multi-configuration data dropped.</b> Only configuration 1 loads; the galvo angles are configurations. <span class="chip warn">Worked around</span></li>
     <li><b>8. Paraxial engine refuses tilted systems.</b> Blocks wavefront, PSF and Strehl on the tilted galvo systems. <span class="chip bad">Open</span></li>
     <li><b>9. 2D layout mangles folded systems.</b> This page draws its own projection. <span class="chip warn">Worked around</span></li>
-    <li><b>24. Field curvature is wrong after a fold.</b> It reads global axes. Grid distortion had the same fault and is fixed on main. With our Zemax run: <span class="chip bad">Open</span></li>
+    <li><b>24. Field curvature was wrong after a fold.</b> It read global axes, as grid distortion did. Both are fixed in 0.7.0: field curvature now matches our Zemax run. <span class="chip ok">Fixed upstream</span></li>
   </ul>
 </section>
 
@@ -65,5 +65,5 @@ uv run python -m evaluation_tools.from_zemax.analyze_zmx designs/from_zemax/twin
 uv run python -m evaluation_tools.from_zemax.compare_optiland designs/from_zemax/twinkle_scan_lens
 uv run python -m evaluation_tools.from_zemax.compare_raycrafter designs/from_zemax/twinkle_scan_lens
 uv run python -m evaluation_tools.build_summary                    # regenerates all HTML</pre>
-  <p><code>zemax_text.py</code> holds the workarounds for features Optiland ignores (tilted surfaces, pickups, configurations). <code>analyze_zmx.py</code> runs the analysis and <code>pages/generic_page.py</code> writes this page. The Zemax files come from the <a href="https://github.com/BrainCOGS/Microscope/tree/b9e40b9a5b3840203f54d78f5532f09e14fbfb07/zemax">TWINKLE repository</a>.</p>
+  <p><code>zemax_text.py</code> holds the workarounds for features Optiland ignores (pickups of coordinate breaks, configurations). <code>analyze_zmx.py</code> runs the analysis and <code>pages/generic_page.py</code> writes this page. The Zemax files come from the <a href="https://github.com/BrainCOGS/Microscope/tree/b9e40b9a5b3840203f54d78f5532f09e14fbfb07/zemax">TWINKLE repository</a>.</p>
 </section>

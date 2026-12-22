@@ -67,11 +67,11 @@ def test_the_file_holds_thorlabs_published_numbers(part):
 
 
 @pytest.mark.parametrize("part", PARTS)
-def test_reading_the_file_expands_the_decentre_into_a_coordinate_break(part, tmp_path):
+def test_the_decentre_is_left_for_optiland_to_read(part, tmp_path):
+    # Optiland 0.7.0 reads SCBD itself (evaluation#23): the next test checks where it puts it.
     prepared = prepare_zmx(oap_file(part), tmp_path).read_text(encoding="utf-8")
 
-    assert not re.search(r"(?m)^\s+SCBD ", prepared)
-    assert "tilt/decenter expanded from SCBD" in prepared
+    assert re.search(r"(?m)^\s+SCBD 1 ", prepared)
 
 
 # Optiland warns that its scalar first-order (paraxial) results treat a decentred surface as

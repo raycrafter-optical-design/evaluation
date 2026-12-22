@@ -1,0 +1,11 @@
+{
+ "raycrafter": "cylinder_crossed_pair.raycrafter",
+ "raycrafter_sha256": "72f74198b4201b09eb1dc92be1f690d79f176dbb8ed9917478c46cc927ddfd6b",
+ "zmx": "cylinder_crossed_pair.zmx",
+ "zmx_sha256": "669ef5a4ca9a633277f33442bb0fdc71f8261e1d8758f6ef10a31bb19422612a",
+ "versions": {
+  "optiland": "0.6.3",
+  "raycrafter": "0.0.16.dev192+g86b74d3de",
+  "raycrafter_commit": "86b74d3de0bf22254a4d5381e6cc9a674a0d8b71"
+ }
+}

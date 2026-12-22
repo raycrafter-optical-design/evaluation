@@ -1,6 +1,9 @@
-"""Tests for preparing Zemax files for Optiland: unfolding a fold, and the thin-lens patch."""
+"""Tests for preparing Zemax files for Optiland: unfolding a fold, and the patches Optiland no
+longer needs."""
 
-from optiland.interactions.thin_lens_interaction_model import ThinLensInteractionModel
+import numpy as np
+from optiland.optic import Optic
+from optiland.rays import RealRays
 
 from evaluation_tools.from_zemax import load_system
 
@@ -38,13 +41,30 @@ def test_unfolding_drops_the_coordinate_breaks_and_turns_thicknesses_positive():
     assert text.rstrip().endswith("DMFS")
 
 
-def test_the_thin_lens_patch_can_be_switched_off_again():
-    load_system.use_thin_lens_patch(True)
-    patched = ThinLensInteractionModel.interact_real_rays
-    load_system.use_thin_lens_patch(False)
-    released = ThinLensInteractionModel.interact_real_rays
-    load_system.use_thin_lens_patch(True)
+def test_optilands_thin_lens_keeps_a_ray_travelling_towards_minus_z():
+    # Why load_system has no thin-lens patch any more (evaluation#21, released in Optiland 0.7.0):
+    # 0.6.3 sent such a ray back the way it came (N > 0), as after a fold mirror.
+    optic = Optic()
+    optic.surfaces.add(index=0, radius=np.inf, thickness=np.inf)
+    optic.surfaces.add(index=1, surface_type="paraxial", f=12.5, thickness=12.5, is_stop=True)
+    optic.surfaces.add(index=2)
+    rays = RealRays(
+        x=[1.0], y=[0.0], z=[0.0], L=[0.0], M=[0.0], N=[-1.0], intensity=[1.0], wavelength=[0.55]
+    )
+    out = optic.surfaces[1].interaction_model.interact_real_rays(rays)
 
-    assert patched is load_system._interact_real_rays_fixed
-    assert released is load_system._ORIGINAL_INTERACT_REAL_RAYS
-    assert patched is not released
+    assert float(np.asarray(out.N)[0]) < 0
+    assert float(np.asarray(out.L)[0]) < 0  # bent towards the axis: a converging lens
+
+
+def test_the_prepared_file_keeps_ignored_surfaces_and_surface_tilts(tmp_path):
+    # Optiland 0.7.0 reads both itself (evaluation#48, #23), so the file is passed on as it is.
+    source = tmp_path / "lens.zmx"
+    text = FOLDED.replace(
+        "SURF 4\n", "SURF 4\n  HIDE 0 0 0 0 0 1 0 0 0 0\n  SCBD 1 0 0 0 0 5 0 0\n"
+    )
+    source.write_text(text, encoding="utf-8")
+
+    prepared = load_system.prepare_zmx(source, tmp_path / "work").read_text(encoding="utf-8")
+
+    assert prepared == text

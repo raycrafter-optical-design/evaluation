@@ -2,9 +2,6 @@
  "_how": "Numbers in a design's hand-written text that no analysis file or table cell of the design holds, by design, each with the reason. test_design_prose.py fails for any other such number (it is probably stale) and for an entry that is no longer needed.",
  "SMOD4.5": {
   "493": "z of the fold mirror in the layout figure's caption: read off Zemax's file",
-  "168": "y of the focus in the layout figure's caption: read off Zemax's file",
-  "20.6": "footprint 4.5 mm x 250/54 on the axis: arithmetic from the design's beam",
-  "0.4751": "the Zemax file's image semi-diameter (surface data, not an analysis result)",
   "2026": "OpticStudio's release year in the page's text, a name"
  },
  "US005899585_Example01P": {
@@ -24,8 +21,7 @@
  },
  "twinkle_collection": {
   "22.2": "OpticStudio's version of the authors' older check, a name",
-  "45": "the 45 degree fold mirror, a design parameter",
-  "8.1e-5": "B270's index difference from Zemax's, in the template's issue note (raycrafter #216); the analysis holds 1.1e-4 only"
+  "45": "the 45 degree fold mirror, a design parameter"
  },
  "twinkle_excitation": {
   "22.2": "OpticStudio's version of the authors' older check, a name",
@@ -100,5 +96,8 @@
   "0.4714": "a RayCrafter probe at the pinned commit (review of PR #166), not stored in the analysis files: RayCrafter's map RMS, waves, at another sampling (trace_wavefronts, 64 or 513 rays across) or Zemax's on-axis map (Zemax_reference_output, field_+0_deg/wavefront_map_grid.csv), which no row scores",
   "0.4790": "a RayCrafter probe at the pinned commit (review of PR #166), not stored in the analysis files: RayCrafter's map RMS, waves, at another sampling (trace_wavefronts, 64 or 513 rays across) or Zemax's on-axis map (Zemax_reference_output, field_+0_deg/wavefront_map_grid.csv), which no row scores",
   "0.4724": "a RayCrafter probe at the pinned commit (review of PR #166), not stored in the analysis files: RayCrafter's map RMS, waves, at another sampling (trace_wavefronts, 64 or 513 rays across) or Zemax's on-axis map (Zemax_reference_output, field_+0_deg/wavefront_map_grid.csv), which no row scores"
+ },
+ "US08964096-2": {
+  "1.4e-7": "issue 33's result on Optiland 0.6.3 (its four causes put in one at a time), quoted as history: not in this design's data"
  }
 }

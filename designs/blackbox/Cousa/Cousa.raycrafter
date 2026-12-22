@@ -1,7 +1,7 @@
 {
   "format": "raycrafter-project",
   "format_version": 35,
-  "written_by": "RayCrafter 0.0.16.dev509+g5cc88a17c",
+  "written_by": "RayCrafter 0.0.16.dev616+gc6495907b",
   "elements": [
     {
       "type": "black_box",
@@ -197,15 +197,6 @@
   "detector": null,
   "fields_fill_stop": false,
   "stop_fill_fraction": 1.0,
-  "scan_mirror": {
-    "enabled": false,
-    "minor_diameter_mm": 10.0,
-    "thickness_mm": 0.0,
-    "max_scan_angle_deg": 5.0,
-    "laser_diameter_mm": 4.0,
-    "angle_count": 3,
-    "underfilled": false
-  },
   "beam_profile": "uniform",
   "gaussian_fill_factor": 1.0,
   "source_medium": "air",

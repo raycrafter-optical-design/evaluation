@@ -2,10 +2,10 @@
  "raycrafter": "refractor_achromat_4in_f10.raycrafter",
  "raycrafter_sha256": "461b8c129954d25d9c7fdb55ddb973ccae1ccacc736473a660473b05209ee8fa",
  "zmx": "refractor_achromat_4in_f10.zmx",
- "zmx_sha256": "76db319620fd95b47bc35122cbdf7d383056e975164160e4c82f82b494e92e3c",
+ "zmx_sha256": "334648d966b0be1a8b375bafd78ef19b3fddffb684a3128f54bfae42ffd2b839",
  "versions": {
-  "optiland": "0.6.3",
-  "raycrafter": "0.0.16.dev320+gd9d17c3a3",
-  "raycrafter_commit": "d9d17c3a3234a4640d65df8f2f11ebea0ff13a4a"
+  "optiland": "0.7.0",
+  "raycrafter": "0.0.16.dev616+gc6495907b",
+  "raycrafter_commit": "c6495907bb43bc7f6528fd9dda1fa8ffd3a66629"
  }
 }

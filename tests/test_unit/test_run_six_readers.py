@@ -5,15 +5,16 @@ from __future__ import annotations
 from pathlib import Path
 
 import numpy as np
+from latest_zemax_output import latest_zemax_output
 
 from evaluation_tools.from_zemax import zemax_reference as zemax
 from evaluation_tools.from_zemax.extra_fields import read_extra_fields, stopped
 from evaluation_tools.mtf_plot import plot_zemax_mtf
 
 ROOT = Path(__file__).resolve().parents[2] / "designs"
-KEPLER = ROOT / "from_raycrafter/keplerian_telescope_no_eye/Zemax_reference_output/as_exported"
+KEPLER = latest_zemax_output(ROOT / "from_raycrafter/keplerian_telescope_no_eye") / "as_exported"
 US = ROOT / "from_zemax/US005899585_Example01P/Zemax_reference_output/own_fields"
-ACL = ROOT / "from_raycrafter/asphere_ACL2520U/Zemax_reference_output/as_exported"
+ACL = latest_zemax_output(ROOT / "from_raycrafter/asphere_ACL2520U") / "as_exported"
 
 
 def test_keplerian_extra_fields_are_the_two_angles_with_their_rays():

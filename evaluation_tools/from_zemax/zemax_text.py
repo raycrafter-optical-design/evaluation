@@ -1,14 +1,17 @@
-"""Text-level fixes for Zemax features that Optiland 0.6.3 silently ignores.
+"""Text-level fixes for Zemax features that Optiland 0.7.0 does not reproduce.
 
-Optiland's Zemax reader skips three things the TWINKLE designs rely on. Each has an issue entry
-in ``upstream/optiland_issues_found.md``. Here we rewrite the (UTF-8) ``.zmx`` text before it is loaded:
+The TWINKLE designs scan a galvo through Zemax configurations, which Optiland does not read. Each
+problem has an entry in ``upstream/optiland_issues_found.md``. Here we rewrite the (UTF-8) ``.zmx``
+text before it is loaded:
 
-* ``SCBD``: a tilt/decenter attached to an ordinary surface (the tilted dichroic). We turn it
-  into an explicit ``COORDBRK`` surface placed in front of that surface.
-* ``PPAR``: a parameter pickup (the galvo return tilt is minus the galvo tilt). We re-evaluate
-  the pickups after the file has been edited.
 * ``MNUM`` / ``PRAM``: multi-configuration data (the galvo angle). Optiland loads configuration 1
   only. We list the configuration values and write any one of them into the text.
+* ``PPAR``: a parameter pickup (the galvo return tilt is minus the galvo tilt). Optiland 0.7.0
+  reads pickups, but not those of a coordinate break, so we re-evaluate them after the file has
+  been edited.
+
+(``SCBD`` surface tilts and surfaces set to be ignored were also handled here until Optiland 0.7.0
+read them itself: evaluation#23 and #48.)
 
 The multi-configuration operand is not named in the file in a form we can decode, so
 :func:`galvo_surface_index` assumes it is parameter 3 (tilt about x) of the surface that other
@@ -95,69 +98,3 @@ def set_galvo_angle(text: str, angle_deg: float) -> str:
     header, blocks, tail = split_surfaces(text)
     blocks[galvo] = _set_parameter(blocks[galvo], "PARM 3", angle_deg)
     return join_surfaces(header, apply_pickups(blocks), tail)
-
-
-# --------------------------------------------------------- ignored surfaces ---
-def drop_ignored_surfaces(text: str, ignored: list[int]) -> str:
-    """Return ``text`` without the surfaces Zemax is set to ignore, thickness and all.
-
-    Optiland's reader traces them (evaluation#48). Zemax leaves out the whole surface: in the
-    relay design the distance from the first surface to the stop is shorter by the thicknesses of
-    the four ignored ones.
-
-    Parameters
-    ----------
-    text : str
-        The ``.zmx`` text.
-    ignored : list of int
-        Surface numbers as the file counts them (``zemax_glass.ignored_surfaces``).
-    """
-    if not ignored:
-        return text
-    header, blocks, tail = split_surfaces(text)
-    kept = [block for number, block in enumerate(blocks) if number not in ignored]
-    return join_surfaces(header, kept, tail)
-
-
-# ------------------------------------------------------------------- SCBD ---
-def expand_surface_tilts(text: str) -> str:
-    """Turn each ``SCBD`` (surface tilt/decenter) into a ``COORDBRK`` surface.
-
-    ``SCBD mode a b dx_mm dy_mm tilt_x_deg tilt_y_deg tilt_z_deg``. Mode 1 is a tilt applied
-    *before* the surface: a break is inserted in front of it. Mode 2 is applied *after* the
-    surface: a break is inserted behind it and takes over the surface's thickness, so the
-    next surface is placed along the returned axis. Together they tilt a plate (both faces
-    tilted, axis restored afterwards), which is how the TWINKLE dichroic is modelled.
-
-    The mode meaning is inferred from the dichroic, where a +45 degree mode-1 tilt is followed
-    by a -45 degree mode-2 tilt on the back face; it reproduces Zemax's stored semi-diameters.
-    """
-    header, blocks, tail = split_surfaces(text)
-    expanded: list[str] = []
-    for block in blocks:
-        match = re.search(r"(?m)^\s+SCBD (\S+) \S+ \S+ (\S+) (\S+) (\S+) (\S+) (\S+)", block)
-        if not match:
-            expanded.append(block)
-            continue
-        mode = int(match.group(1))
-        dx, dy, tilt_x, tilt_y, tilt_z = (float(value) for value in match.groups()[1:])
-        block = re.sub(r"(?m)^\s+SCBD .*\n", "", block)
-        if mode == 1:
-            expanded.append(_coordinate_break_block(dx, dy, tilt_x, tilt_y, tilt_z, 0.0))
-            expanded.append(block)
-        else:
-            thickness = _get_parameter(block, "DISZ") or 0.0
-            expanded.append(_set_parameter(block, "DISZ", 0.0))
-            expanded.append(_coordinate_break_block(dx, dy, tilt_x, tilt_y, tilt_z, thickness))
-    return join_surfaces(header, expanded, tail)
-
-
-def _coordinate_break_block(
-    dx: float, dy: float, tx: float, ty: float, tz: float, thickness_mm: float
-) -> str:
-    """A minimal ``COORDBRK`` surface block (order 0: decenter, then tilt x, y, z), then move on."""
-    return (
-        "SURF 0\n  COMM tilt/decenter expanded from SCBD\n  TYPE COORDBRK\n"
-        f"  PARM 1 {dx!r}\n  PARM 2 {dy!r}\n  PARM 3 {tx!r}\n  PARM 4 {ty!r}\n"
-        f'  PARM 5 {tz!r}\n  PARM 6 0\n  DISZ {thickness_mm!r}\n  DIAM 0 0 0 0 1 ""\n'
-    )

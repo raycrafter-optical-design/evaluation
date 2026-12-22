@@ -1,6 +1,6 @@
 {
  "versions": {
-  "optiland": "0.6.3",
+  "optiland": "0.7.0",
   "zospy": "2.2.0",
   "opticstudio": "24.1.3"
  },
@@ -11,6 +11,9 @@
  "own_fields": {
   "wavelength_um": 0.5875618,
   "field_unit": "deg",
+  "folded": false,
+  "zemax_apodized": false,
+  "optiland_apodized": false,
   "glasses": [
    {
     "surface": 1,
@@ -48,7 +51,7 @@
    },
    "f_number": {
     "zemax": 125.69985056822627,
-    "optiland": -125.69985056822439
+    "optiland": 125.69985056822439
    },
    "exit_pupil_diameter_mm": {
     "zemax": 14.993540662816734,
@@ -93,10 +96,10 @@
    ],
    "optiland": [
     -0.005550501100747002,
-    -0.0,
-    -0.0,
-    -0.0,
-    -0.0
+    0.0,
+    0.0,
+    0.0,
+    0.0
    ]
   }
  },
@@ -106,6 +109,6 @@
   "zernike_worst_difference_waves": 26.14778376221907,
   "zernike_sign_turned_worst_difference_waves": 9.778093001955313e-08,
   "rms_wavefront_zemax_waves": 7.660277071540585,
-  "rms_wavefront_optiland_waves": 7.660277014736206
+  "rms_wavefront_optiland_waves": 7.660277014736205
  }
 }

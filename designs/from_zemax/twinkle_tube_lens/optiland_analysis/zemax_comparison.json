@@ -1,6 +1,6 @@
 {
  "versions": {
-  "optiland": "0.6.3",
+  "optiland": "0.7.0",
   "zospy": "2.2.0",
   "opticstudio": "24.1.3"
  },
@@ -90,8 +90,8 @@
     "vertex_worst_difference_mm": 7.225253852919675e-14,
     "rms_wavefront_zemax_waves": 2.4678068582056707e-05,
     "wavefront": {
-     "opd_worst_difference_waves": 6.861755276254882e-10,
-     "rms_waves": 2.4678155632111632e-05
+     "opd_worst_difference_waves": 6.239055543223347e-10,
+     "rms_waves": 2.4678329852309136e-05
     }
    },
    {
@@ -117,8 +117,8 @@
     "vertex_worst_difference_mm": 7.225253852919675e-14,
     "rms_wavefront_zemax_waves": 2.4678068582056707e-05,
     "wavefront": {
-     "opd_worst_difference_waves": 6.861755276254882e-10,
-     "rms_waves": 2.4678155632111632e-05
+     "opd_worst_difference_waves": 6.239055543223347e-10,
+     "rms_waves": 2.4678329852309136e-05
     }
    },
    {
@@ -282,8 +282,8 @@
     "vertex_worst_difference_mm": 7.225253852919675e-14,
     "rms_wavefront_zemax_waves": 2.4678082098340638e-05,
     "wavefront": {
-     "opd_worst_difference_waves": 5.405454918172353e-10,
-     "rms_waves": 2.4678162325259042e-05
+     "opd_worst_difference_waves": 4.5141464539630565e-10,
+     "rms_waves": 2.4678332227726368e-05
     }
    },
    {
@@ -309,8 +309,8 @@
     "vertex_worst_difference_mm": 7.225253852919675e-14,
     "rms_wavefront_zemax_waves": 2.4678082098340638e-05,
     "wavefront": {
-     "opd_worst_difference_waves": 5.405454918172353e-10,
-     "rms_waves": 2.4678162325259042e-05
+     "opd_worst_difference_waves": 4.5141464539630565e-10,
+     "rms_waves": 2.4678332227726368e-05
     }
    },
    {
@@ -400,6 +400,9 @@
  "field_sweep": {
   "wavelength_um": 0.92,
   "field_unit": "deg",
+  "folded": true,
+  "zemax_apodized": false,
+  "optiland_apodized": false,
   "glasses": [
    {
     "surface": 7,
@@ -437,7 +440,7 @@
    },
    "f_number": {
     "zemax": 86.29260492213169,
-    "optiland": -86.2926049221316
+    "optiland": 86.2926049221316
    },
    "exit_pupil_diameter_mm": {
     "zemax": 7.519331701466327,
@@ -461,19 +464,19 @@
     "blocked_differently": 0,
     "zemax_rms_spot_operand_mm": 2.1461465423643483e-05,
     "zemax_rms_spot_own_rays_mm": 2.239317149229732e-05,
-    "opd_worst_difference_waves": 9.716035343491263e-10,
+    "opd_worst_difference_waves": 4.991261404836342e-10,
     "rms_wavefront_zemax_waves": 2.467811399666735e-05,
-    "rms_wavefront_optiland_opd_waves": 2.4678129963549925e-05,
+    "rms_wavefront_optiland_opd_waves": 2.4678387466132563e-05,
     "glass_transmission_optiland": 0.9981719225243282,
-    "strehl_optiland_fft_over_transmission": 1.0000008119391097,
-    "zernike_worst_difference_waves": 3.945924165093726e-09,
+    "strehl_optiland_fft_over_transmission": 1.0000008119390935,
+    "zernike_worst_difference_waves": 3.871128524628024e-09,
     "strehl_zemax_huygens": 1.0,
-    "strehl_optiland_fft": 0.9981727329791503,
+    "strehl_optiland_fft": 0.9981727329791341,
     "mtf_worst_difference": {
-     "tangential": 0.002444844401080337,
-     "sagittal": 0.0024448444010806147
+     "tangential": 0.0024448444010790327,
+     "sagittal": 0.0024448444010791437
     },
-    "strehl_optiland_huygens": 0.9981727329793617
+    "strehl_optiland_huygens": 0.9981727329793461
    },
    {
     "field_deg": 0.7,
@@ -487,19 +490,19 @@
     "blocked_differently": 0,
     "zemax_rms_spot_operand_mm": 0.00034871360833554243,
     "zemax_rms_spot_own_rays_mm": 0.0003489543717561372,
-    "opd_worst_difference_waves": 1.019949523385806e-09,
+    "opd_worst_difference_waves": 1.3857442518335438e-09,
     "rms_wavefront_zemax_waves": 0.0004662765788586032,
-    "rms_wavefront_optiland_opd_waves": 0.00046627563041983747,
+    "rms_wavefront_optiland_opd_waves": 0.000466275540286003,
     "glass_transmission_optiland": 0.9981731689184211,
-    "strehl_optiland_fft_over_transmission": 0.9999918144528801,
-    "zernike_worst_difference_waves": 3.3172444589265942e-09,
+    "strehl_optiland_fft_over_transmission": 0.9999918144526055,
+    "zernike_worst_difference_waves": 3.317745556787716e-09,
     "strehl_zemax_huygens": 1.0,
-    "strehl_optiland_fft": 0.9981649983249131,
+    "strehl_optiland_fft": 0.998164998324639,
     "mtf_worst_difference": {
-     "tangential": 0.0024459497929935348,
-     "sagittal": 0.0024448266456090217
+     "tangential": 0.002445949793012381,
+     "sagittal": 0.002444826645533138
     },
-    "strehl_optiland_huygens": 0.9984055113960424
+    "strehl_optiland_huygens": 0.9984052950608442
    },
    {
     "field_deg": 1.4,
@@ -513,19 +516,19 @@
     "blocked_differently": 0,
     "zemax_rms_spot_operand_mm": 0.0013847544115770842,
     "zemax_rms_spot_own_rays_mm": 0.0013875372653187426,
-    "opd_worst_difference_waves": 9.900821104809332e-10,
+    "opd_worst_difference_waves": 1.2968038483329725e-09,
     "rms_wavefront_zemax_waves": 0.0018026863084494265,
-    "rms_wavefront_optiland_opd_waves": 0.0018026821246514967,
+    "rms_wavefront_optiland_opd_waves": 0.0018026821642123118,
     "glass_transmission_optiland": 0.9981769097043913,
-    "strehl_optiland_fft_over_transmission": 0.9998711533602931,
-    "zernike_worst_difference_waves": 4.680568064977535e-09,
+    "strehl_optiland_fft_over_transmission": 0.999871153358534,
+    "zernike_worst_difference_waves": 4.667772723100631e-09,
     "strehl_zemax_huygens": 1.0,
-    "strehl_optiland_fft": 0.9980482979637428,
+    "strehl_optiland_fft": 0.998048297961987,
     "mtf_worst_difference": {
-     "tangential": 0.0024438102327871136,
-     "sagittal": 0.0024445787694634125
+     "tangential": 0.0024438102326761746,
+     "sagittal": 0.0024445787694149512
     },
-    "strehl_optiland_huygens": 0.999011276981916
+    "strehl_optiland_huygens": 0.999010425592521
    },
    {
     "field_deg": 2.1,
@@ -539,19 +542,19 @@
     "blocked_differently": 0,
     "zemax_rms_spot_operand_mm": 0.003112729752488927,
     "zemax_rms_spot_own_rays_mm": 0.0031198206665133876,
-    "opd_worst_difference_waves": 1.5271600407873454e-09,
+    "opd_worst_difference_waves": 1.421296655888804e-09,
     "rms_wavefront_zemax_waves": 0.004035510881803292,
-    "rms_wavefront_optiland_opd_waves": 0.004035501419290088,
+    "rms_wavefront_optiland_opd_waves": 0.00403550137407638,
     "glass_transmission_optiland": 0.9981831496968113,
-    "strehl_optiland_fft_over_transmission": 0.9993562829402873,
-    "zernike_worst_difference_waves": 4.394915075815156e-09,
+    "strehl_optiland_fft_over_transmission": 0.9993562829409307,
+    "zernike_worst_difference_waves": 4.363395258229642e-09,
     "strehl_zemax_huygens": 0.999,
-    "strehl_optiland_fft": 0.9975406021746338,
+    "strehl_optiland_fft": 0.997540602175276,
     "mtf_worst_difference": {
-     "tangential": 0.0024433491306320443,
-     "sagittal": 0.0024435135575975597
+     "tangential": 0.002443349130374778,
+     "sagittal": 0.002443513557664423
     },
-    "strehl_optiland_huygens": 0.9997101156665965
+    "strehl_optiland_huygens": 0.9997082541018323
    },
    {
     "field_deg": 2.8,
@@ -565,19 +568,19 @@
     "blocked_differently": 0,
     "zemax_rms_spot_operand_mm": 0.005533092008645749,
     "zemax_rms_spot_own_rays_mm": 0.005546226043285224,
-    "opd_worst_difference_waves": 1.0044350629012655e-09,
+    "opd_worst_difference_waves": 1.2807086302926707e-09,
     "rms_wavefront_zemax_waves": 0.007172677592753627,
-    "rms_wavefront_optiland_opd_waves": 0.007172660642747429,
+    "rms_wavefront_optiland_opd_waves": 0.007172660537406097,
     "glass_transmission_optiland": 0.998191896931649,
-    "strehl_optiland_fft_over_transmission": 0.9979716046116591,
-    "zernike_worst_difference_waves": 6.965284340889826e-09,
+    "strehl_optiland_fft_over_transmission": 0.9979716046110172,
+    "zernike_worst_difference_waves": 6.96021827258319e-09,
     "strehl_zemax_huygens": 0.998,
-    "strehl_optiland_fft": 0.9961671690912336,
+    "strehl_optiland_fft": 0.9961671690905929,
     "mtf_worst_difference": {
-     "tangential": 0.002435825301124017,
-     "sagittal": 0.0024406409708589705
+     "tangential": 0.0024358252995014262,
+     "sagittal": 0.0024406409698395637
     },
-    "strehl_optiland_huygens": 1.0000285641031208
+    "strehl_optiland_huygens": 1.000025395575942
    }
   ],
   "scan": {
@@ -629,50 +632,50 @@
      0.007172677592753627
     ],
     "optiland_piston_and_tilt_removed": [
-     2.4678129963549925e-05,
-     4.0952318450677425e-05,
-     9.317447920612304e-05,
-     0.0001817286834432817,
-     0.00030614194382016374,
-     0.00046627563041983747,
-     0.0006621009555744427,
-     0.0008936257776679706,
-     0.001160873974806065,
-     0.0014638792522001106,
-     0.0018026821246514967,
-     0.0021773297124605753,
-     0.002587874416686187,
-     0.0030343746493563147,
-     0.0035168939487081846,
-     0.004035501419116839,
-     0.004590271639869884,
-     0.005181284239561439,
-     0.005808625112882424,
-     0.006472385031950608,
-     0.007172660642747429
+     2.4678387466132563e-05,
+     4.095219125395025e-05,
+     9.317432504593663e-05,
+     0.00018172873900273935,
+     0.0003061419400419327,
+     0.000466275540286003,
+     0.0006621009692437211,
+     0.0008936257537633081,
+     0.0011608740777076757,
+     0.0014638791828985973,
+     0.0018026821642123118,
+     0.002177329573870623,
+     0.0025878744502775743,
+     0.003034374602459405,
+     0.003516893889615636,
+     0.004035501383623396,
+     0.004590271406105067,
+     0.005181284289688737,
+     0.005808625017115516,
+     0.006472384908781206,
+     0.007172660537406097
     ],
     "optiland_own": [
-     7.130569566483856e-05,
-     0.00011099167184704445,
-     0.00022732319131989128,
-     0.0004196729383229749,
-     0.0006884728350070936,
-     0.0010339387463720248,
-     0.001456187074749593,
-     0.0019553067079205936,
-     0.002531381382716501,
-     0.0031844988003919203,
-     0.003914758709437574,
-     0.004722265410063621,
-     0.005607137937828094,
-     0.006569502812505697,
-     0.007609500670509213,
-     0.008727281804217083,
-     0.009923007724083012,
-     0.011196853033005659,
-     0.012549001902356307,
-     0.013979653394889015,
-     0.015489016140756384
+     7.130551296455914e-05,
+     0.00011099128044664287,
+     0.00022732326153471872,
+     0.00041967325957607886,
+     0.0006884730495531562,
+     0.0010339391239532994,
+     0.0014561879227344332,
+     0.0019553064499823417,
+     0.0025313807460781946,
+     0.003184499879930104,
+     0.00391475841119376,
+     0.004722265960941752,
+     0.0056071375619091614,
+     0.006569503475210801,
+     0.0076095013943638466,
+     0.008727281732014393,
+     0.009923007831110615,
+     0.011196852396886982,
+     0.012549002383412552,
+     0.013979653453927899,
+     0.015489015985795062
     ]
    },
    "rms_spot_mm": {
@@ -723,26 +726,26 @@
      0.005793149693569315
     ],
     "optiland_rays": [
-     2.146146542269766e-05,
-     2.689802784653933e-05,
+     2.1461465422697656e-05,
+     2.6898027846539326e-05,
      6.167208209642402e-05,
      0.00012874107935695553,
      0.00022470659896952402,
-     0.00034871360833261996,
-     0.0005005254394019821,
-     0.0006800597753841166,
+     0.00034871360833261985,
+     0.000500525439401982,
+     0.0006800597753841165,
      0.0008872837198484197,
      0.0011221835923888037,
-     0.0013847544115734515,
+     0.0013847544115734513,
      0.00167499567691903,
-     0.0019929094853487666,
-     0.002338499616752206,
-     0.002711771059731063,
+     0.001992909485348766,
+     0.0023384996167522057,
+     0.0027117710597310625,
      0.003112729752486598,
-     0.0035413824354842876,
-     0.003997736565309384,
+     0.003541382435484287,
+     0.0039977365653093835,
      0.004481800263561656,
-     0.004993582286677312,
+     0.004993582286677311,
      0.005533092008642449
     ]
    }
@@ -761,8 +764,8 @@
    },
    "grid": {
     "zemax_largest_percent": 0.314945,
-    "optiland_largest_percent": 105.78353582758896,
-    "optiland_largest_real_x_mm": 1.5150818059323683,
+    "optiland_largest_percent": 0.31469430696316825,
+    "optiland_largest_real_x_mm": 13.074865423182208,
     "optiland_largest_ideal_x_mm": 13.095482249340849
    }
   },
@@ -772,8 +775,8 @@
     -1.28541680695927
    ],
    "optiland_own_at_edge_mm": [
-    -2.575790979918179e-16,
-    -7.451041028888594e-08
+    -1.445242507905489,
+    -1.2854168291400858
    ],
    "optiland_rays_at_edge_mm": [
     -1.445242539740415,
@@ -794,17 +797,20 @@
     0.000175
    ],
    "optiland": [
-    -1.4921721754479162e-06,
-    2.4102800567530763e-06,
-    5.343201363757108e-06,
+    -1.492172175447916e-06,
+    2.410280056753076e-06,
+    5.343201363757107e-06,
     -2.189572179064255e-05,
-    -0.00017542755760064946
+    -0.0001754275576006494
    ]
   }
  },
  "field_sweep_flat_image": {
   "wavelength_um": 0.92,
   "field_unit": "deg",
+  "folded": true,
+  "zemax_apodized": false,
+  "optiland_apodized": false,
   "glasses": [
    {
     "surface": 7,
@@ -842,7 +848,7 @@
    },
    "f_number": {
     "zemax": 86.29260492213169,
-    "optiland": -86.2926049221316
+    "optiland": 86.2926049221316
    },
    "exit_pupil_diameter_mm": {
     "zemax": 7.519331701466327,
@@ -866,19 +872,19 @@
     "blocked_differently": 0,
     "zemax_rms_spot_operand_mm": 2.1461465426786243e-05,
     "zemax_rms_spot_own_rays_mm": 2.2393171498386283e-05,
-    "opd_worst_difference_waves": 7.862445598012455e-10,
+    "opd_worst_difference_waves": 4.870424715657309e-10,
     "rms_wavefront_zemax_waves": 2.4678134296639368e-05,
-    "rms_wavefront_optiland_opd_waves": 2.467808868452909e-05,
+    "rms_wavefront_optiland_opd_waves": 2.4678387743552306e-05,
     "glass_transmission_optiland": 0.9981719225243282,
-    "strehl_optiland_fft_over_transmission": 1.000000811939107,
-    "zernike_worst_difference_waves": 3.8263069085777215e-09,
+    "strehl_optiland_fft_over_transmission": 1.0000008119390964,
+    "zernike_worst_difference_waves": 3.7443619626181595e-09,
     "strehl_zemax_huygens": 1.0,
-    "strehl_optiland_fft": 0.9981727329791477,
+    "strehl_optiland_fft": 0.9981727329791371,
     "mtf_worst_difference": {
-     "tangential": 0.002444844401079921,
-     "sagittal": 0.002444844401080365
+     "tangential": 0.002444844401078783,
+     "sagittal": 0.0024448444010790327
     },
-    "strehl_optiland_huygens": 0.9981727329793437
+    "strehl_optiland_huygens": 0.9981727329793467
    },
    {
     "field_deg": 0.7,
@@ -892,19 +898,19 @@
     "blocked_differently": 0,
     "zemax_rms_spot_operand_mm": 6.70456595500969e-05,
     "zemax_rms_spot_own_rays_mm": 6.828699010102725e-05,
-    "opd_worst_difference_waves": 1.1270875537126163e-09,
+    "opd_worst_difference_waves": 1.7564622009273996e-09,
     "rms_wavefront_zemax_waves": 6.582959947688031e-05,
-    "rms_wavefront_optiland_opd_waves": 6.582934790458455e-05,
+    "rms_wavefront_optiland_opd_waves": 6.582948097928716e-05,
     "glass_transmission_optiland": 0.9981731689184211,
-    "strehl_optiland_fft_over_transmission": 1.0000001992060128,
-    "zernike_worst_difference_waves": 2.493162838905613e-09,
+    "strehl_optiland_fft_over_transmission": 1.0000001992060354,
+    "zernike_worst_difference_waves": 2.4719343505509605e-09,
     "strehl_zemax_huygens": 1.0,
-    "strehl_optiland_fft": 0.9981733677605181,
+    "strehl_optiland_fft": 0.9981733677605408,
     "mtf_worst_difference": {
-     "tangential": 0.002445005139982026,
-     "sagittal": 0.0024448437225231545
+     "tangential": 0.0024450051399761696,
+     "sagittal": 0.002444843722537393
     },
-    "strehl_optiland_huygens": 0.9981227962828272
+    "strehl_optiland_huygens": 0.9981225864167368
    },
    {
     "field_deg": 1.4,
@@ -918,19 +924,19 @@
     "blocked_differently": 0,
     "zemax_rms_spot_operand_mm": 0.0002082667520905969,
     "zemax_rms_spot_own_rays_mm": 0.00020990014130535162,
-    "opd_worst_difference_waves": 1.0088246663010007e-09,
+    "opd_worst_difference_waves": 1.4821628224065148e-09,
     "rms_wavefront_zemax_waves": 0.00026076342617185525,
-    "rms_wavefront_optiland_opd_waves": 0.0002607625406357831,
+    "rms_wavefront_optiland_opd_waves": 0.00026076247855242387,
     "glass_transmission_optiland": 0.9981769097043913,
-    "strehl_optiland_fft_over_transmission": 0.9999962997414955,
-    "zernike_worst_difference_waves": 4.979911325228071e-09,
+    "strehl_optiland_fft_over_transmission": 0.9999962997416566,
+    "zernike_worst_difference_waves": 5.035650626586158e-09,
     "strehl_zemax_huygens": 1.0,
-    "strehl_optiland_fft": 0.9981732161917922,
+    "strehl_optiland_fft": 0.998173216191953,
     "mtf_worst_difference": {
-     "tangential": 0.00244542425755806,
-     "sagittal": 0.0024448344017801993
+     "tangential": 0.0024454242575745744,
+     "sagittal": 0.002444834401769125
     },
-    "strehl_optiland_huygens": 0.9979709621931532
+    "strehl_optiland_huygens": 0.99797012334438
    },
    {
     "field_deg": 2.1,
@@ -944,19 +950,19 @@
     "blocked_differently": 0,
     "zemax_rms_spot_operand_mm": 0.0004440010235042853,
     "zemax_rms_spot_own_rays_mm": 0.0004462312505095331,
-    "opd_worst_difference_waves": 1.4561872239710755e-09,
+    "opd_worst_difference_waves": 1.5625634844189384e-09,
     "rms_wavefront_zemax_waves": 0.0005905167275327247,
-    "rms_wavefront_optiland_opd_waves": 0.0005905145942900436,
+    "rms_wavefront_optiland_opd_waves": 0.0005905145242498732,
     "glass_transmission_optiland": 0.9981831496968113,
-    "strehl_optiland_fft_over_transmission": 0.9999829441483301,
-    "zernike_worst_difference_waves": 4.385465929038034e-09,
+    "strehl_optiland_fft_over_transmission": 0.9999829441486364,
+    "zernike_worst_difference_waves": 4.388904912856615e-09,
     "strehl_zemax_huygens": 1.0,
-    "strehl_optiland_fft": 0.9981661248330707,
+    "strehl_optiland_fft": 0.9981661248333764,
     "mtf_worst_difference": {
-     "tangential": 0.0024458996296341518,
-     "sagittal": 0.002444794824148333
+     "tangential": 0.00244589962965594,
+     "sagittal": 0.0024447948241551887
     },
-    "strehl_optiland_huygens": 0.9977111760979686
+    "strehl_optiland_huygens": 0.9977092909995797
    },
    {
     "field_deg": 2.8,
@@ -970,19 +976,19 @@
     "blocked_differently": 0,
     "zemax_rms_spot_operand_mm": 0.0007734360528666572,
     "zemax_rms_spot_own_rays_mm": 0.000776491712884365,
-    "opd_worst_difference_waves": 1.1280077115427556e-09,
+    "opd_worst_difference_waves": 1.5278539302861563e-09,
     "rms_wavefront_zemax_waves": 0.0010521983312367267,
-    "rms_wavefront_optiland_opd_waves": 0.001052194478564237,
+    "rms_wavefront_optiland_opd_waves": 0.0010521944909762679,
     "glass_transmission_optiland": 0.998191896931649,
-    "strehl_optiland_fft_over_transmission": 0.9999498979415705,
-    "zernike_worst_difference_waves": 7.035182968974721e-09,
+    "strehl_optiland_fft_over_transmission": 0.9999498979408573,
+    "zernike_worst_difference_waves": 7.023624643251399e-09,
     "strehl_zemax_huygens": 1.0,
-    "strehl_optiland_fft": 0.998141885462905,
+    "strehl_optiland_fft": 0.9981418854621932,
     "mtf_worst_difference": {
-     "tangential": 0.002446107331175562,
-     "sagittal": 0.002444689275674733
+     "tangential": 0.002446107331284225,
+     "sagittal": 0.002444689275927947
     },
-    "strehl_optiland_huygens": 0.9973334047387833
+    "strehl_optiland_huygens": 0.9973300592141718
    }
   ],
   "scan": {
@@ -1034,50 +1040,50 @@
      0.0010521983312367267
     ],
     "optiland_piston_and_tilt_removed": [
-     2.467808868452909e-05,
-     2.4287386897278104e-05,
-     2.4829957175267038e-05,
-     3.0678569859396054e-05,
-     4.4543161059294696e-05,
-     6.582934790458455e-05,
-     9.351686786870822e-05,
-     0.00012705648875657605,
-     0.00016618736706777715,
-     0.00021077939308122582,
-     0.0002607625406357831,
-     0.00031609565460342503,
-     0.00037675296031436866,
-     0.0004427167011679248,
-     0.0005139740586995106,
-     0.0005905145940888633,
-     0.0006723298633042863,
-     0.0007594124000503219,
-     0.0008517550844382349,
-     0.0009493512410263651,
-     0.001052194478564237
+     2.4678387743552306e-05,
+     2.4287207395780437e-05,
+     2.4829823667708476e-05,
+     3.067857586817542e-05,
+     4.4543325853694806e-05,
+     6.582948097928716e-05,
+     9.351682119907543e-05,
+     0.00012705646405653182,
+     0.00016618727641441416,
+     0.00021077944228029488,
+     0.00026076247855242387,
+     0.0003160956941805323,
+     0.00037675289499495656,
+     0.00044271669569599285,
+     0.0005139739514981005,
+     0.0005905145171757481,
+     0.000672329934536921,
+     0.0007594124212692373,
+     0.0008517551688585306,
+     0.0009493513867255893,
+     0.0010521944909762679
     ],
     "optiland_own": [
-     7.130561396460411e-05,
-     7.178447356984648e-05,
-     7.522711281809444e-05,
-     8.662814090847128e-05,
-     0.00011041302600709535,
-     0.00014771698992513649,
-     0.00019771653220431484,
-     0.0002594247482451439,
-     0.0003321721297577385,
-     0.0004155542589674143,
-     0.0005093239320820759,
-     0.0006133284413795428,
-     0.0007274638049016424,
-     0.0008516586644562532,
-     0.0009858569352314164,
-     0.0011300146810469486,
-     0.0012840951292242555,
-     0.0014480637099855307,
-     0.0016218899262189735,
-     0.0018055428415793449,
-     0.0019989928307672157
+     7.130538412851128e-05,
+     7.178396682475963e-05,
+     7.522714120250018e-05,
+     8.662832482327495e-05,
+     0.00011041301715511114,
+     0.0001477169454981142,
+     0.00019771614798414703,
+     0.00025942488348267386,
+     0.0003321725221709279,
+     0.00041555347184574714,
+     0.0005093240985187312,
+     0.0006133280122469078,
+     0.0007274640915046598,
+     0.0008516581418344651,
+     0.0009858563142263303,
+     0.0011300147054724957,
+     0.0012840950113613772,
+     0.001448064204925569,
+     0.0016218895344994584,
+     0.0018055427635797715,
+     0.0019989930860234628
     ]
    },
    "rms_spot_mm": {
@@ -1128,27 +1134,27 @@
      0.0008482894824831677
     ],
     "optiland_rays": [
-     2.146146542568374e-05,
-     2.3155290685882636e-05,
+     2.1461465425683738e-05,
+     2.315529068588263e-05,
      2.83866802015353e-05,
-     3.739298853003888e-05,
+     3.7392988530038876e-05,
      5.02787767954055e-05,
-     6.704565955204429e-05,
-     8.76665411714311e-05,
-     0.00011211564793969947,
+     6.704565955204428e-05,
+     8.766654117143108e-05,
+     0.00011211564793969946,
      0.00014037387728982797,
-     0.00017242759712297976,
+     0.00017242759712297973,
      0.00020826675209390246,
-     0.00024788344923537634,
-     0.00029127104456838415,
-     0.0003384235755521215,
+     0.0002478834492353763,
+     0.0002912710445683841,
+     0.00033842357555212145,
      0.0003893354095200019,
      0.00044400102350650666,
      0.0005024148641050218,
-     0.0005645712566352003,
+     0.0005645712566352002,
      0.0006304643452228137,
-     0.0007000880526164794,
-     0.0007734360528695254
+     0.0007000880526164793,
+     0.0007734360528695252
     ]
    }
   },
@@ -1166,8 +1172,8 @@
    },
    "grid": {
     "zemax_largest_percent": 0.0816,
-    "optiland_largest_percent": 100.00000000000001,
-    "optiland_largest_real_x_mm": 0.0,
+    "optiland_largest_percent": 0.08153061986556848,
+    "optiland_largest_real_x_mm": 13.090140284766692,
     "optiland_largest_ideal_x_mm": 13.095482249340849
    }
   },
@@ -1177,8 +1183,8 @@
     0.23087311639374408
    ],
    "optiland_own_at_edge_mm": [
-    4.550939010110019e-18,
-    1.338277870798439e-08
+    0.07104744399487918,
+    0.2308730941784227
    ],
    "optiland_rays_at_edge_mm": [
     0.07104738488384102,
@@ -1199,11 +1205,11 @@
     0.000175
    ],
    "optiland": [
-    -1.4921721754479162e-06,
-    2.4102800567530763e-06,
-    5.343201363757108e-06,
+    -1.492172175447916e-06,
+    2.410280056753076e-06,
+    5.343201363757107e-06,
     -2.189572179064255e-05,
-    -0.00017542755760064946
+    -0.0001754275576006494
    ]
   }
  }

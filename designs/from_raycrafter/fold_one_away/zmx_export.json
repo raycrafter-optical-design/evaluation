@@ -2,10 +2,10 @@
  "raycrafter": "fold_one_away.raycrafter",
  "raycrafter_sha256": "43bb06b4aca29e3fdd5c337c45809530f81c249cd20d47e1807fc8e595155d27",
  "zmx": "fold_one_away.zmx",
- "zmx_sha256": "634c059834d11299b98662008c8362f92298e891a9153d7fb1561ef883f33255",
+ "zmx_sha256": "48967eda814bd7b472d7e2bc2838db8ead9f748159ab433d592351e46217323b",
  "versions": {
-  "optiland": "0.6.3",
-  "raycrafter": "0.0.11.dev62+g6dc820f2c",
-  "raycrafter_commit": "6dc820f2c8e082a640cb49aeae4b075d239d60f6"
+  "optiland": "0.7.0",
+  "raycrafter": "0.0.16.dev616+gc6495907b",
+  "raycrafter_commit": "c6495907bb43bc7f6528fd9dda1fa8ffd3a66629"
  }
 }

@@ -1,6 +1,6 @@
 # Optiland analysis: twinkle_tube_lens
 
-Our best attempt to make Optiland (0.6.3) reproduce what Zemax stores for `../just_tubelens.ZMX`, with the local workarounds in `evaluation_tools/from_zemax/zemax_text.py` and `load_system.py` (tilted surfaces, pickups, galvo configurations, thin-lens patch). Regenerate everything with
+Our best attempt to make Optiland (0.7.0) reproduce what Zemax stores for `../just_tubelens.ZMX`, with the local workarounds in `evaluation_tools/from_zemax/zemax_text.py` and `load_system.py` (pickups and galvo configurations). Regenerate everything with
 `uv run python -m evaluation_tools.from_zemax.analyze_zmx designs/from_zemax/twinkle_tube_lens`.
 
 | File | What it is |

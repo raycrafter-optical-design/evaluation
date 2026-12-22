@@ -1,6 +1,6 @@
 {
  "versions": {
-  "optiland": "0.6.3"
+  "optiland": "0.7.0"
  },
  "figs": {
   "layout": "figs/layout.png",
@@ -23,6 +23,7 @@
   3.0,
   6.0
  ],
+ "fields_set_as_for_zemax": false,
  "field_unit": "deg",
  "EPD_mm": 6.0,
  "surfaces_zemax": 17,
@@ -269,7 +270,7 @@
  ],
  "wavefront": {
   "works": true,
-  "on_axis_strehl": 0.9284019310591358
+  "on_axis_strehl": 0.9284019310459379
  },
  "EFL_mm": -4.194252717534851,
  "semi_diameter_check": [
@@ -317,37 +318,37 @@
  "spot_reference": {
   "kind": "airy",
   "label": "Airy radius",
-  "radius_um": 0.8385006360984596,
-  "image_NA": 0.5819912102519829
+  "radius_um": 0.8385006360984633,
+  "image_NA": 0.5819912102519803
  },
  "field_scan": [
   {
    "field_deg": 0.0,
-   "rms_um": 0.38085415598573213,
+   "rms_um": 0.3808541559856138,
    "chief_y_mm": 0.0,
    "rays_reaching_image": 1801
   },
   {
    "field_deg": 1.0,
-   "rms_um": 0.38214698378067197,
+   "rms_um": 0.3821469837805986,
    "chief_y_mm": -0.07320081526557942,
    "rays_reaching_image": 1801
   },
   {
    "field_deg": 2.0,
-   "rms_um": 0.38711031218724773,
+   "rms_um": 0.38711031218718167,
    "chief_y_mm": -0.14638719312040394,
    "rays_reaching_image": 1801
   },
   {
    "field_deg": 3.0,
-   "rms_um": 0.39891399130684974,
+   "rms_um": 0.3989139913065758,
    "chief_y_mm": -0.2195450173152267,
    "rays_reaching_image": 1801
   },
   {
    "field_deg": 6.0,
-   "rms_um": 0.5262516762310422,
+   "rms_um": 0.5262516762310192,
    "chief_y_mm": -0.4387180253850147,
    "rays_reaching_image": 1801
   }

@@ -1,6 +1,6 @@
 # Optiland analysis: SMOD4.5
 
-Our best attempt to make Optiland (0.6.3, with the local thin-lens patch in `evaluation_tools/from_zemax/load_system.py`) match the Zemax output. Regenerate everything with
+Our best attempt to make Optiland (0.7.0, as released; `evaluation_tools/from_zemax/load_system.py` prepares the file) match the Zemax output. Regenerate everything with
 `uv run python -m evaluation_tools.from_zemax.analyze_smod45 designs/from_zemax/SMOD4.5` (about 2 minutes).
 
 | File | What it is |

@@ -22,7 +22,7 @@
  ],
  "zmx": "STN012326-S02.zmx",
  "zemax_version": "OpticStudio 24.1.3",
- "optiland_version": "0.6.3",
+ "optiland_version": "0.7.0",
  "source": "https://www.thorlabs.com/item/LSM54-850",
  "raycrafter": "built from parts in RayCrafter and compared with our Zemax run",
  "lede": "The LSM54-850 black box with two lenses added behind it. RayCrafter, built from parts: rays within 7.3e-11 mm of Zemax's, the same 46 of 331 stopped at 14.5 deg; only the MTF is partial (0.006). Seidel sums: none for a box, not scored (Zemax warns its table is invalid). Optiland refuses the vendor's file; its surrogate fails OPD, MTF and the paraxial numbers (issue 45), and RMS spot (issue 48).<!--more-->Evaluation #34. RayCrafter is given the box as a part (vendor Whitebox) and the lenses from its Thorlabs catalogue at Zemax's positions (<code>design.json</code>, <code>raycrafter_lenses</code>; <code>blackbox/raycrafter_bench.py</code>); the first ACT508-500-B is turned round, so the crown sides of the pair face. Its packaged surrogate is the one validated here (SHA-256 on the RayCrafter section). Evaluation #34. The vendor's file is not changed on disk: <code>make_zemax_reference.py</code> inserts the lenses (<code>inserted_surfaces</code> in <code>zemax_analyses.json</code>), and Optiland is built from Zemax's record of the result. The lenses are from SMOD4.5's file (an ACT508-500-B pair and an AC508-075-B), each with its rim. The OPD fails because Optiland's paraxial trace passes through the box, which puts its exit pupil, and so its reference sphere, in the wrong place; with this much aberration that matters.",
@@ -41,8 +41,8 @@
   },
   {
    "what": "Optiland: RMS spot against field, RmsSpotSizeVsField as it comes.",
-   "detail": "38.28 % off. Optiland counts every ray alike; Zemax weights each by the Gaussian beam. Weighted so, Optiland's own rays match.<!--more-->Optiland gives each ray its intensity in the Gaussian beam but takes a plain mean of the ray positions; the spot is set by the focusing lens's spherical aberration, which is largest at the pupil's edge, where the beam is weak.",
-   "cause": "Optiland's RMS spot ignores the pupil apodization (issue 48).",
+   "detail": "8.1 % (Partial) off. Optiland 0.7.0 weights each ray by the Gaussian beam, as Zemax does (issue 48), which closed most of the gap; the rest is not located. Optiland's own rays, weighted as Zemax's, match.<!--more-->Optiland 0.6.3 took a plain mean of the ray positions, though the spot is set by the focusing lens's spherical aberration, which is largest at the pupil's edge, where the beam is weak. 0.7.0 weights each ray by its intensity in the beam. What is left may be the rays RmsSpotSizeVsField sums (equal-area hexapolar rings, a different meaning: upstream/optiland_issues_found.md, \"Meanings that differ\"); it is not located.",
+   "cause": "Not located; the beam weighting Optiland's RMS spot lacked (issue 48) is fixed in 0.7.0.",
    "issue": "48"
   },
   {

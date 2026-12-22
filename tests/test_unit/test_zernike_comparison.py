@@ -5,6 +5,7 @@ from pathlib import Path
 from types import SimpleNamespace
 
 import pytest
+from latest_zemax_output import latest_zemax_output
 
 from evaluation_tools.from_raycrafter.zernike_comparison import compare_zernike
 from evaluation_tools.from_zemax.zemax_reference import zernike_coefficients
@@ -12,7 +13,7 @@ from evaluation_tools.pages import zernike_section
 
 REPO = Path(__file__).resolve().parents[2]
 BICONVEX = REPO / "designs/from_raycrafter/100mm_TL_biconvex_obj_at_infinity"
-FOLDER = BICONVEX / "Zemax_reference_output/as_exported"
+FOLDER = latest_zemax_output(BICONVEX) / "as_exported"
 
 
 class FakeBench:

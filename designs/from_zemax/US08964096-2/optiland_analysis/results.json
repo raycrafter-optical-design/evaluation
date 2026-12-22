@@ -1,6 +1,6 @@
 {
  "versions": {
-  "optiland": "0.6.3"
+  "optiland": "0.7.0"
  },
  "figs": {
   "layout": "figs/layout.png",
@@ -20,6 +20,7 @@
   16.0,
   23.0
  ],
+ "fields_set_as_for_zemax": false,
  "field_unit": "deg",
  "EPD_mm": 1.5,
  "surfaces_zemax": 17,
@@ -266,9 +267,9 @@
  ],
  "wavefront": {
   "works": true,
-  "on_axis_strehl": 0.04678991430207557
+  "on_axis_strehl": 0.02770894117435498
  },
- "EFL_mm": 51.35696701262726,
+ "EFL_mm": 91.46314999000755,
  "semi_diameter_check": [
   {
    "excluded_reason": null,
@@ -276,7 +277,7 @@
    "optiland_surface": 7,
    "comment": "",
    "zemax_mm": 11.82087729806,
-   "optiland_mm": 11.820857067951822
+   "optiland_mm": 17.027384293301928
   },
   {
    "excluded_reason": null,
@@ -284,7 +285,7 @@
    "optiland_surface": 16,
    "comment": "",
    "zemax_mm": 21.28153557605,
-   "optiland_mm": 21.355557245468916
+   "optiland_mm": 37.51036807226867
   }
  ],
  "transmission_vs_field": {
@@ -294,35 +295,35 @@
    23.0
   ],
   "fraction": [
-   1.0,
-   0.9329404592562487,
-   0.7470026417394838
+   0.20869741922373503,
+   0.2781954887218045,
+   0.358260516155253
   ]
  },
  "spot_reference": {
   "kind": "airy",
   "label": "Airy radius",
-  "radius_um": 1.0758621154374866,
-  "image_NA": 0.33313999336639505
+  "radius_um": NaN,
+  "image_NA": NaN
  },
  "field_scan": [
   {
    "field_deg": 0.0,
-   "rms_um": 5.372639380228841,
+   "rms_um": 9351.122835414979,
    "chief_y_mm": 0.0,
-   "rays_reaching_image": 1801
+   "rays_reaching_image": 721
   },
   {
    "field_deg": 16.0,
-   "rms_um": 27.913841809715652,
-   "chief_y_mm": 14.53292075193854,
-   "rays_reaching_image": 1801
+   "rms_um": 9752.12155253036,
+   "chief_y_mm": 14.416889651425418,
+   "rays_reaching_image": 1045
   },
   {
    "field_deg": 23.0,
-   "rms_um": 92.23277655782128,
-   "chief_y_mm": 21.27761826918222,
-   "rays_reaching_image": 1801
+   "rms_um": 8214.206836154723,
+   "chief_y_mm": 21.204551636803757,
+   "rays_reaching_image": 1237
   }
  ],
  "glb": "model.glb"

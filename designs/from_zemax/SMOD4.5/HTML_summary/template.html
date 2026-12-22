@@ -44,9 +44,9 @@
 <header class="top">
   <p class="eyebrow">Optiland and RayCrafter vs Zemax</p>
   <h1>SMOD4.5: Optiland and RayCrafter against Zemax</h1>
-  <p class="lede">A galvo scan system (4.5 mm beam, 54 mm scan lens, 250 mm tube lens, 45° fold, ideal objective) compared with our own Zemax run. Both tools trace every ray as Zemax does. Optiland's wavefront is wrong off axis (12 waves). RayCrafter's is only just within 0.01 waves; its one-wavelength MTF fails. Optiland's RMS spot is 44 % off: its reader ignores the file's Gaussian beam (issue 117).</p>
+  <p class="lede">A galvo scan system (4.5 mm beam, 54 mm scan lens, 250 mm tube lens, 45° fold, ideal objective) compared with our own Zemax run. Both tools trace every ray as Zemax does. Optiland's wavefront is wrong off axis (12 waves). RayCrafter's is only just within 0.01 waves; its one-wavelength MTF fails. Optiland 0.7.0 reads the file's Gaussian beam (issue 117), so its RMS spot now matches.</p>
   <div class="meta">
-    <span>optiland <b>0.6.3</b></span>
+    <span>optiland <b>0.7.0</b></span>
     <span>λ <b>0.85 (primary), 0.94, 1.10 µm</b></span>
     <span>scan <b>0–10° (Zemax fields 0, 5, 6.5, 7, 10°)</b></span>
     <span>Zemax run <b>$ZEMAX_RUN_WHEN</b></span>
@@ -121,8 +121,8 @@
   <table class="status-table">
     <thead><tr><th>Requirement</th><th>Status</th><th>Notes</th></tr></thead>
     <tbody>
-      <tr><td><a href="#back-aperture">Back-aperture footprint &amp; conjugation, all λ</a></td><td><span class="chip warn">Works, patched</span></td><td>Needed a local fix to optiland's ideal-lens model after the fold mirror.</td></tr>
-      <tr><td><a href="#fov">Field of view, footprint in focal plane</a></td><td><span class="chip warn">Works, patched</span></td><td>Same fix. Without it the image height is 2.7 mm instead of 0.47 mm.</td></tr>
+      <tr><td><a href="#back-aperture">Back-aperture footprint &amp; conjugation, all λ</a></td><td><span class="chip ok">Works</span></td><td>Optiland 0.7.0 traces the ideal lens after the fold mirror (issue 1); the local fix it needed before is gone.</td></tr>
+      <tr><td><a href="#fov">Field of view, footprint in focal plane</a></td><td><span class="chip ok">Works</span></td><td>Same: before 0.7.0 the image height was 2.7 mm instead of 0.47 mm.</td></tr>
       <tr><td><a href="#rms">RMS spot vs field vs diffraction limit, all λ</a></td><td><span class="chip ok">Works</span></td><td>Geometric RMS spot radius against the Airy radius.</td></tr>
       <tr><td><a href="#rms">RMS wavefront vs field</a></td><td><span class="chip bad">Blocked</span></td><td>Valid on axis only. Off-axis values are an artefact.</td></tr>
       <tr><td><a href="#strehl">Strehl ratio vs field, all λ</a></td><td><span class="chip bad">Blocked</span></td><td>Valid on axis only. Same cause as RMS wavefront.</td></tr>
@@ -166,7 +166,7 @@
 </section>
 
 <section id="back-aperture">
-  <div class="title-row"><h2>Back-aperture footprint and conjugation</h2><span class="chip warn">Works, patched</span></div>
+  <div class="title-row"><h2>Back-aperture footprint and conjugation</h2><span class="chip ok">Works</span></div>
   <p class="req">Requirement: footprint of the back aperture, check conjugation, all wavelengths</p>
   <p>Rays from a filled 4.5 mm pupil at the galvo, traced to the objective's back aperture (Zemax surface 21) for scan angles from −10° to +10°. If the galvo were imaged exactly onto the back aperture, every footprint would be centred and the beam would not walk.</p>
   <figure><div class="plate"><img src="../optiland_analysis/figs/ba_footprint.png" alt="Three panels, one per wavelength, showing outlines of the beam footprint on the back aperture for seven scan angles, against a 20 mm dashed circle"></div>
@@ -181,7 +181,7 @@
 </section>
 
 <section id="fov">
-  <div class="title-row"><h2>Field of view at the focal plane</h2><span class="chip warn">Works, patched</span></div>
+  <div class="title-row"><h2>Field of view at the focal plane</h2><span class="chip ok">Works</span></div>
   <p class="req">Requirement: field of view size, footprint in the focal plane</p>
   <p>The Zemax file defines fields along y only. The system is rotationally symmetric up to the fold mirror, which is flat, so here chief rays are traced on an 11 × 11 grid of x and y scan angles over ±10° to show the full 2D scanned field.</p>
   <figure><div class="plate" style="max-width:560px"><img src="../optiland_analysis/figs/fov.png" alt="Grid of chief-ray landing points in the focal plane, spanning about plus or minus 470 micrometres in x and y, with slightly pulled-in corners"></div>
@@ -279,7 +279,7 @@
 
 <section id="step">
   <div class="title-row"><h2>STEP export</h2><span class="chip">Not available</span></div>
-  <p>optiland 0.6.3 has no STEP or other CAD export. The closest it offers is the 3D mesh above, which can be exported from VTK as glTF, STL or OBJ: triangulated surfaces with no exact geometry or lens edges. This was listed as "eventually", so nothing more was attempted.</p>
+  <p>optiland 0.7.0 has no STEP or other CAD export. The closest it offers is the 3D mesh above, which can be exported from VTK as glTF, STL or OBJ: triangulated surfaces with no exact geometry or lens edges. This was listed as "eventually", so nothing more was attempted.</p>
 </section>
 
 <section id="lens-data">
@@ -301,7 +301,7 @@ $LENS_ROWS
   <h2>optiland issues found</h2>
   <p>Full details, repro code and suggested fixes are in <code>upstream/optiland_issues_found.md</code>.</p>
   <ul class="issue-list">
-    <li><b>1. Ideal lens reverses rays after a mirror.</b> optiland's thin-lens model forces rays to travel in +z. After the fold mirror they travel in −z, so they were sent backwards: 10° landed at 2.7 mm instead of 0.47 mm. <span class="chip warn">Patched locally</span></li>
+    <li><b>1. Ideal lens reverses rays after a mirror.</b> optiland's thin-lens model forces rays to travel in +z. After the fold mirror they travel in −z, so they were sent backwards: 10° landed at 2.7 mm instead of 0.47 mm. Fixed in 0.7.0 for real rays. <span class="chip ok">Fixed upstream</span></li>
     <li><b>2. Paraxial engine is wrong with a fold mirror.</b> The exit pupil and the reference image height are wrong in the folded file, which breaks distortion and grid distortion. <span class="chip warn">Worked around by unfolding</span></li>
     <li><b>3. Ideal lens is not perfect off axis.</b> Its optical-path term is correct only for an on-axis point. This blocks RMS wavefront, Strehl, PSF and MTF for any design with a paraxial objective, and telecentric layouts fail outright. RayCrafter works around it for its own wavefront, Strehl and PSF, not for the MTF. <span class="chip bad">Open upstream</span></li>
     <li><b>4. Surface comments dropped on import.</b> Cosmetic; re-attached from the .ZMX for this page. <span class="chip warn">Worked around</span></li>
@@ -315,7 +315,7 @@ $LENS_ROWS
 uv run python -m evaluation_tools.from_zemax.analyze_smod45 designs/from_zemax/SMOD4.5   # about 2 minutes
 uv run python -m evaluation_tools.from_zemax.analyze_raycrafter designs/from_zemax/SMOD4.5   # a few seconds
 uv run python -m evaluation_tools.build_summary                # regenerates all HTML</pre>
-  <p><code>load_system.py</code> holds the thin-lens patch and the unfolding step. <code>analyze_smod45.py</code> runs every Optiland analysis, <code>analyze_raycrafter.py</code> asks RayCrafter (pinned in <code>pyproject.toml</code>) for its numbers, and <code>build_summary.py</code> writes this page.</p>
+  <p><code>load_system.py</code> holds the unfolding step. <code>analyze_smod45.py</code> runs every Optiland analysis, <code>analyze_raycrafter.py</code> asks RayCrafter (pinned in <code>pyproject.toml</code>) for its numbers, and <code>build_summary.py</code> writes this page.</p>
 </section>
 
 <footer>Generated $GENERATED. $VERSIONS. Zemax values come from the exported plots in <code>Authors_reference_output/</code>.</footer>

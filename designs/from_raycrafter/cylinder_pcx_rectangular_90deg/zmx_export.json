@@ -2,10 +2,10 @@
  "raycrafter": "cylinder_pcx_rectangular_90deg.raycrafter",
  "raycrafter_sha256": "e84acd58397ba906a790c8c7820fac17a07456e5fc8bf433f8f38b5507f1b56c",
  "zmx": "cylinder_pcx_rectangular_90deg.zmx",
- "zmx_sha256": "6b74e7ef839cadfffdaccdba49bc2c97707f8d12caf4af4f447627d96d9a8108",
+ "zmx_sha256": "99d1e93a69fdcb38be84ea3f6792f4224b079dad03a86d920a51ad80e5b50ad8",
  "versions": {
-  "optiland": "0.6.3",
-  "raycrafter": "0.0.16.dev262+g11901e848",
-  "raycrafter_commit": "11901e848b21f3be877cfbd977419b619f94e86d"
+  "optiland": "0.7.0",
+  "raycrafter": "0.0.16.dev616+gc6495907b",
+  "raycrafter_commit": "c6495907bb43bc7f6528fd9dda1fa8ffd3a66629"
  }
 }

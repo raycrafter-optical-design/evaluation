@@ -1,6 +1,6 @@
 {
  "versions": {
-  "optiland": "0.6.3"
+  "optiland": "0.7.0"
  },
  "figs": {
   "layout": "figs/layout.png",
@@ -17,6 +17,8 @@
  "fields_deg": [
   0.0
  ],
+ "fields_set_as_for_zemax": false,
+ "field_unit": "deg",
  "EPD_mm": 4.39,
  "surfaces_zemax": 14,
  "surfaces_optiland": 14,

@@ -1,0 +1,11 @@
+{
+ "raycrafter": "keplerian_telescope_no_eye.raycrafter",
+ "raycrafter_sha256": "723a0273c6c5c08edfd9fcef5edee01133ff607f9b5ef999841a0fadce29ab99",
+ "zmx": "keplerian_telescope_no_eye.zmx",
+ "zmx_sha256": "3a7fae0efba532a6ffebde7541f31ceaf7837452b327ff66060355174730857b",
+ "versions": {
+  "optiland": "0.6.3",
+  "raycrafter": "0.0.11.dev62+g6dc820f2c",
+  "raycrafter_commit": "6dc820f2c8e082a640cb49aeae4b075d239d60f6"
+ }
+}

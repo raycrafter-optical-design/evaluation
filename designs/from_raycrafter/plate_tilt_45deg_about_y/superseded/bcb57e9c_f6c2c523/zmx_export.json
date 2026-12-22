@@ -1,0 +1,11 @@
+{
+ "raycrafter": "plate_tilt_45deg_about_y.raycrafter",
+ "raycrafter_sha256": "181b0334cb6338f1b6f2982da4d52058f7b1b3e6c6bf26821ca4f896fd0cec8e",
+ "zmx": "plate_tilt_45deg_about_y.zmx",
+ "zmx_sha256": "f6c2c5232d61d2c8cb2ffe9b7c51952a5f0f973f3afedec3498c68036b4ac8cf",
+ "versions": {
+  "optiland": "0.6.3",
+  "raycrafter": "0.0.16.dev539+gbcb57e9c3",
+  "raycrafter_commit": "bcb57e9c35f2f597f5b495aea3355895ed592d60"
+ }
+}

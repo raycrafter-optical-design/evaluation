@@ -1,0 +1,11 @@
+{
+ "raycrafter": "sct_14in_f10.raycrafter",
+ "raycrafter_sha256": "e90a5e2d1be5778a2886f6a757405421395f8938af0da83805114177c1a3d6fb",
+ "zmx": "sct_14in_f10.zmx",
+ "zmx_sha256": "bd708ed6e40ceb79643e865e4356b9f4b3bb374675b89c8ed6f90ef883cfc3d5",
+ "versions": {
+  "optiland": "0.6.3",
+  "raycrafter": "0.0.16.dev440+g7fd3ec92d",
+  "raycrafter_commit": "7fd3ec92d42f9f11342373e74882825a143d5856"
+ }
+}

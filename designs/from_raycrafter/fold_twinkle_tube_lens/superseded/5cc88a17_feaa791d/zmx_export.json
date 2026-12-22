@@ -1,0 +1,11 @@
+{
+ "raycrafter": "fold_twinkle_tube_lens.raycrafter",
+ "raycrafter_sha256": "165c68aae0d912438b22eefd4ce52de5c9b9fdb4deed2eeeba078b9476a09bf8",
+ "zmx": "fold_twinkle_tube_lens.zmx",
+ "zmx_sha256": "feaa791d1d9244f5499bc3504fa9f86fd324cc58e223705543b1685e1b417cb9",
+ "versions": {
+  "optiland": "0.6.3",
+  "raycrafter": "0.0.16.dev509+g5cc88a17c",
+  "raycrafter_commit": "5cc88a17cfd1c81740f66c2451de289b172c3831"
+ }
+}

@@ -2,10 +2,10 @@
  "raycrafter": "xy_galvos_close_coupled.raycrafter",
  "raycrafter_sha256": "10bf4b364670d0b3166150f7755b0282fe8bb7858d0d210b8cd2176b6140ef08",
  "zmx": "xy_galvos_close_coupled.zmx",
- "zmx_sha256": "03fcc8be583128a5aa1dcadde5102e187247f34291ad0472726212ac9d3ed7e8",
+ "zmx_sha256": "eff99a2796f618fb955126fd2c069e8845fb44dbb423ac39aab2d45362c55ad6",
  "versions": {
-  "optiland": "0.6.3",
-  "raycrafter": "0.0.16.dev509+g5cc88a17c",
-  "raycrafter_commit": "5cc88a17cfd1c81740f66c2451de289b172c3831"
+  "optiland": "0.7.0",
+  "raycrafter": "0.0.16.dev616+gc6495907b",
+  "raycrafter_commit": "c6495907bb43bc7f6528fd9dda1fa8ffd3a66629"
  }
 }

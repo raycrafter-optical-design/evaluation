@@ -114,7 +114,16 @@ def test_the_committed_copies_are_those_written_now(tmp_path) -> None:
     for relative in files:
         assert (tmp_path / relative).read_bytes() == (P.DESIGN_DIR / relative).read_bytes()
     assert zemax_settings.PERTURBED in zemax_settings.ADDED_STEPS
-    assert zemax_settings.pending_reason(P.DESIGN_DIR) is None
+    # The step does not make the design pending: its settings are those of its last run (the
+    # run of the export before, while Zemax has not been run on the present one).
+    from latest_zemax_output import latest_zemax_output
+
+    copy = tmp_path / "copy"
+    (copy / "Zemax_reference_output").mkdir(parents=True)
+    (copy / "zemax_analyses.json").write_bytes((P.DESIGN_DIR / "zemax_analyses.json").read_bytes())
+    run = latest_zemax_output(P.DESIGN_DIR) / "run.json"
+    (copy / "Zemax_reference_output" / "run.json").write_bytes(run.read_bytes())
+    assert zemax_settings.pending_reason(copy) is None
 
 
 @pytest.mark.parametrize("perturbation", P.PERTURBATIONS, ids=lambda each: each.name)

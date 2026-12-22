@@ -8,9 +8,9 @@ Outputs go to ``<design>/optiland_analysis/`` (figures in ``figs/``, numbers in
 ``results.json`` and three CSVs). This is SMOD4.5's own analysis, made before the generic one
 (``analyze_zmx.py``); the comparison with our own Zemax run is ``compare_optiland.py``.
 
-The system is loaded twice: **folded**, as in the Zemax file (with the thin-lens patch of
-``load_system``), and **unfolded**, with the fold mirror replaced by straight propagation, which
-is optically the same but lets Optiland's paraxial engine (pupils, focal length, distortion) run.
+The system is loaded twice: **folded**, as in the Zemax file, and **unfolded**, with the fold
+mirror replaced by straight propagation, which is optically the same but lets Optiland's paraxial
+engine (pupils, focal length, distortion) run.
 """
 
 from __future__ import annotations
@@ -616,7 +616,7 @@ def main(design_dir: Path) -> None:
     optiland_output.configure(design_dir)
     started = time.time()
     zmx_path, work_dir = optiland_output.ZMX_SOURCE, optiland_output.OUT
-    folded = load(zmx_path, work_dir)  # as in Zemax, with the thin-lens patch
+    folded = load(zmx_path, work_dir)  # as in Zemax
     unfolded = load(zmx_path, work_dir, unfolded=True)  # the fold replaced by straight propagation
     results: dict = {"figs": {}, "timings": {}}
     results["versions"] = {"optiland": metadata.version("optiland")}

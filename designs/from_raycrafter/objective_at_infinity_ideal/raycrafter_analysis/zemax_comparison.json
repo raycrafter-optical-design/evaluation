@@ -1,8 +1,8 @@
 {
  "versions": {
-  "optiland": "0.6.3",
-  "raycrafter": "0.0.16.dev563+gfdc0e8a86",
-  "raycrafter_commit": "fdc0e8a866d63e140706cfdf322203b0e6e262d8",
+  "optiland": "0.7.0",
+  "raycrafter": "0.0.16.dev616+gc6495907b",
+  "raycrafter_commit": "c6495907bb43bc7f6528fd9dda1fa8ffd3a66629",
   "zospy": "2.2.0",
   "opticstudio": "24.1.3"
  },
@@ -73,11 +73,11 @@
     "raycrafter_vignetting_share": 1.0
    },
    "rays_compared": 331,
-   "ray_position_worst_difference_mm": 3.4684476073050936e-15,
-   "ray_slope_worst_difference": 7.636567207590431e-17,
+   "ray_position_worst_difference_mm": 4.002966042486721e-15,
+   "ray_slope_worst_difference": 8.777083671441753e-17,
    "divergence_urad": {
     "zemax": 2.2983756541818938e-11,
-    "raycrafter": 2.1204645097889395e-11
+    "raycrafter": 2.4980847372107788e-11
    },
    "rms_wavefront_waves": {
     "declined": "No diffraction image: the output is collimated (see the Strehl ratio against field angle)",
@@ -85,7 +85,7 @@
    },
    "strehl": {
     "zemax": 1.0,
-    "raycrafter": 0.9999999999999698,
+    "raycrafter": 0.9999999999999707,
     "raycrafter_equal_amplitude": 0.9999999999999696
    },
    "pupil_mapping_residual": 0.7600196998581237,
@@ -109,7 +109,7 @@
    },
    "chief_ray_mm": {
     "zemax": -1.2500000000000002,
-    "raycrafter": -1.25
+    "raycrafter": -1.2500000000000002
    },
    "light_through": {
     "zemax_rays_through": 331,
@@ -129,7 +129,7 @@
    "ray_slope_worst_difference": 9.992007221626408e-17,
    "divergence_urad": {
     "zemax": 1.7947221126429065e-11,
-    "raycrafter": 3.821134798975383e-11
+    "raycrafter": 3.926311100115139e-11
    },
    "rms_wavefront_waves": {
     "declined": "No diffraction image: the output is collimated (see the Strehl ratio against field angle)",
@@ -137,7 +137,7 @@
    },
    "strehl": {
     "zemax": 1.0,
-    "raycrafter": 0.9999999999999714,
+    "raycrafter": 0.999999999999972,
     "raycrafter_equal_amplitude": 0.9999999999999696
    },
    "pupil_mapping_residual": 1.3125,
@@ -181,7 +181,7 @@
    "ray_slope_worst_difference": 1.0087920413118927e-16,
    "divergence_urad": {
     "zemax": 1.6886138341379474e-11,
-    "raycrafter": 7.852593705130835e-11
+    "raycrafter": 7.972348900424529e-11
    },
    "rms_wavefront_waves": {
     "declined": "No diffraction image: the output is collimated (see the Strehl ratio against field angle)",
@@ -208,13 +208,6 @@
    "raycrafter": 4.388541835720876e-14
   },
   "height_worst_difference_percent": 3.469446951953614e-14
- },
- "figs": {
-  "layout": "figs/layout.png",
-  "spots": "figs/spots.png",
-  "ray_differences": "figs/ray_differences.png",
-  "height_distortion": "figs/height_distortion.png",
-  "grid_distortion": "figs/grid_distortion.png"
  },
  "zernike": [
   {
@@ -269,8 +262,7 @@
    ],
    "raycrafter_rms_waves": 0.0,
    "worst_difference_waves": 4e-08,
-   "worst_term": 4,
-   "raycrafter_version": "0.0.16.dev570+gb93b616a6"
+   "worst_term": 4
   },
   {
    "field": "0.25 mm",
@@ -300,32 +292,31 @@
    ],
    "zemax_rms_waves": 4e-08,
    "raycrafter_waves": [
-    -1.3610998166936085e-11,
-    -1.1853409929134729e-13,
-    -2.401430743864332e-14,
-    -7.177667198026669e-13,
-    3.6101621419458116e-14,
-    1.0082599289133214e-13,
-    5.702550778223885e-13,
-    1.180854484055184e-13,
-    4.034539567431095e-13,
-    3.855718869106795e-14,
-    -4.487374162390778e-13,
-    5.384580125113967e-13,
-    -1.0501518980879832e-13,
-    6.694207335968919e-13,
-    -1.3464801625828557e-13,
-    8.413203956950707e-14,
-    -4.4354734078372954e-14,
-    -5.627053736118054e-14,
-    -1.070826029871537e-12,
-    -1.1908593774810196e-13,
-    2.8950814083106247e-13
+    -8.464568625764491e-13,
+    -1.1853409929134804e-13,
+    -9.79472907075743e-14,
+    -7.773216264564969e-13,
+    3.6101621419458495e-14,
+    1.881679541734047e-13,
+    4.80735872191379e-13,
+    1.180854484055185e-13,
+    4.999737702113971e-13,
+    3.855718869106784e-14,
+    -5.104876681393499e-13,
+    6.295929093187681e-13,
+    -1.050151898087988e-13,
+    5.669864426934997e-13,
+    -1.34648016258284e-13,
+    8.413203956950626e-14,
+    -1.262402963983504e-13,
+    -5.627053736117942e-14,
+    -9.809501456883696e-13,
+    -1.1908593774810193e-13,
+    1.8390964547621718e-13
    ],
-   "raycrafter_rms_waves": 7.638412456179369e-12,
-   "worst_difference_waves": 4.0000717766719806e-08,
-   "worst_term": 4,
-   "raycrafter_version": "0.0.16.dev570+gb93b616a6"
+   "raycrafter_rms_waves": 7.666113562049159e-12,
+   "worst_difference_waves": 4.000077732162646e-08,
+   "worst_term": 4
   },
   {
    "field": "0.5 mm",
@@ -354,8 +345,39 @@
     0.0
    ],
    "zemax_rms_waves": 4e-08,
-   "declined": "The wavefront jumps from ray to ray: Zernike terms cannot describe it",
-   "raycrafter_version": "0.0.16.dev570+gb93b616a6"
+   "raycrafter_waves": [
+    5.347529352411349e-12,
+    7.240767662216049e-14,
+    2.978061560194629e-13,
+    3.884801569444273e-14,
+    3.9843062426508113e-14,
+    7.782129997096163e-13,
+    -5.029325416806752e-13,
+    3.667484767950535e-14,
+    -5.177823945459176e-13,
+    9.060222854718973e-14,
+    3.4970322488630746e-13,
+    -5.1164960891852335e-14,
+    7.767451266387157e-15,
+    9.092709852886144e-14,
+    8.563182912582264e-15,
+    -4.9365444453595256e-14,
+    2.3566270852056926e-13,
+    -2.1117303856633336e-14,
+    -1.6075693053192653e-13,
+    -9.700369114130858e-16,
+    -7.954739872032789e-13
+   ],
+   "raycrafter_rms_waves": 7.863898558496314e-12,
+   "worst_difference_waves": 2.99999611519843e-08,
+   "worst_term": 4
   }
- ]
+ ],
+ "figs": {
+  "layout": "figs/layout.png",
+  "spots": "figs/spots.png",
+  "ray_differences": "figs/ray_differences.png",
+  "height_distortion": "figs/height_distortion.png",
+  "grid_distortion": "figs/grid_distortion.png"
+ }
 }

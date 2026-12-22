@@ -1,0 +1,11 @@
+{
+ "raycrafter": "ideal_lens_behind_aberrated_singlet.raycrafter",
+ "raycrafter_sha256": "53a128452762245c08ce78947233063b671b23b82c2925d3be0cb8e6c308d6cb",
+ "zmx": "ideal_lens_behind_aberrated_singlet.zmx",
+ "zmx_sha256": "129bb5035748514869836685cfc62090f6db1fdfe54334f07bbff383cf8049d1",
+ "versions": {
+  "optiland": "0.6.3",
+  "raycrafter": "0.0.11.dev62+g6dc820f2c",
+  "raycrafter_commit": "6dc820f2c8e082a640cb49aeae4b075d239d60f6"
+ }
+}

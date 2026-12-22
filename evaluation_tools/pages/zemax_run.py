@@ -217,8 +217,12 @@ def ray_rows(results: dict, beams: list[dict], other_wavelengths: list[dict]) ->
 
 def blocked_rays_rows(beams: list[dict]) -> list[dict]:
     """The share of rays one tool stops and the other does not; none if neither stops any."""
+    # Optiland's count matters too: on Optiland 0.7.0 US08964096-2's glass LASFN8 becomes n 1.5,
+    # and Optiland loses 270 of 331 rays at 0 deg where Zemax loses none.
     if not any(
-        beam.get("blocked_zemax") or beam.get("blocked_zemax_image_aperture_counted")
+        beam.get("blocked_zemax")
+        or beam.get("blocked_zemax_image_aperture_counted")
+        or beam.get("blocked_optiland")
         for beam in beams
     ):
         return []

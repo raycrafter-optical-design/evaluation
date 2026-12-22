@@ -29,13 +29,13 @@ Thorlabs' file has one field, at 0 deg. Zemax is given 0 and 1 deg: `own_fields.
 
 For a collimated beam on the axis the reflected rays all meet at one point: RMS spot 0 on
 axis (a paraboloid has no spherical aberration for a collimated beam at any offset). At 1 degree
-the spot shows coma. Optiland, with `SCBD` expanded into a coordinate break by
-`zemax_text.expand_surface_tilts` (upstream issue 5), puts every on-axis ray at y = -152.4 mm,
+the spot shows coma. Optiland, which reads the `SCBD` decentre itself since 0.7.0 (upstream issue 5; until then
+`zemax_text` expanded it into a coordinate break), puts every on-axis ray at y = -152.4 mm,
 z = 76.2 mm in front of the mirror's vertex plane (its parent focal point); tests/test_unit/test_thorlabs_oap.py checks this.
 
 **Pass:** Zemax reads the file with no warning; the on-axis RMS spot is under 0.01 um; the
 focus is where the test says; and RayCrafter and Optiland agree with Zemax on the 1 degree spot.
-Optiland read as released (without the `SCBD` expansion) ignores the decentre, so the beam meets
-the paraboloid on its own axis and the aperture is in the wrong place. RayCrafter (since raycrafter #376) imports the file; it is given the same two fields, written into
+Optiland 0.6.3 as released (without our `SCBD` expansion) ignored the decentre, so the beam met
+the paraboloid on its own axis and the aperture was in the wrong place. RayCrafter (since raycrafter #376) imports the file; it is given the same two fields, written into
 a copy of the file so that its import places each beam (`compare_raycrafter.import_system`). Both are results
 to show, per CLAUDE.md "Failures must be prominent".

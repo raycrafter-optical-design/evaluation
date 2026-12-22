@@ -135,10 +135,10 @@ def test_zemax_images_are_read_in_mm(tmp_path: Path) -> None:
 def test_zemax_panels_agree_on_the_top_left_square() -> None:
     # An image turns the board half a turn, which keeps the top-left square white; a flip in
     # one axis makes it black. All three of Zemax's panels must agree (Rob's run, 2026-12-14).
-    folder = (
-        Path(__file__).resolve().parents[2]
-        / "designs/from_raycrafter/asphere_AL7560/Zemax_reference_output/image_simulation"
-    )
+    from latest_zemax_output import latest_zemax_output
+
+    design = Path(__file__).resolve().parents[2] / "designs/from_raycrafter/asphere_AL7560"
+    folder = latest_zemax_output(design) / "image_simulation"
     record, images = zemax_images(folder)
     half = record["image_half_mm"]  # where the board's corner lands
     x, y = -half * 7 / 8, half * 7 / 8  # the middle of its top-left square

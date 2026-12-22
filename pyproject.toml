@@ -10,8 +10,8 @@ version = "0.1.0"
 # RayCrafter does all the RayCrafter calculations here and is pinned to one commit, which every
 # result records: change the commit to evaluate a newer one, then re-run the analyses.
 dependencies = [
-  "optiland>=0.6.3,<0.7",
-  "raycrafter @ git+https://github.com/raycrafter-optical-design/raycrafter.git@b93b616a6f89d180526259ecc59f35ba83ddd67d",
+  "optiland>=0.7.0,<0.8",
+  "raycrafter @ git+https://github.com/raycrafter-optical-design/raycrafter.git@c6495907bb43bc7f6528fd9dda1fa8ffd3a66629",
   "numpy",
   "matplotlib",
   "scipy",

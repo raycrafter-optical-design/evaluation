@@ -8,18 +8,8 @@ import pytest
 from evaluation_tools.from_raycrafter.export_zmx import only_expected
 from evaluation_tools.from_zemax import zemax_reference
 from evaluation_tools.from_zemax.compare_raycrafter import carried_fan, shared_pupil_fan
-from evaluation_tools.from_zemax.zemax_text import drop_ignored_surfaces
 from evaluation_tools.pages import zemax_run_cases
 from evaluation_tools.pages.rows import first_order_row
-
-TEXT = "HEAD\nSURF 0\n  DISZ 1\nSURF 1\n  DISZ 4\nSURF 2\n  DISZ 2\nTOL TOFF\n"
-
-
-def test_an_ignored_surface_goes_with_its_thickness_and_the_rest_are_renumbered():
-    assert (
-        drop_ignored_surfaces(TEXT, [1]) == "HEAD\nSURF 0\n  DISZ 1\nSURF 1\n  DISZ 2\nTOL TOFF\n"
-    )
-    assert drop_ignored_surfaces(TEXT, []) == TEXT
 
 
 def test_traced_surfaces_leave_out_coordinate_breaks_and_ignored_ones():

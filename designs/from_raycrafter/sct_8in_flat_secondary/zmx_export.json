@@ -2,10 +2,10 @@
  "raycrafter": "sct_8in_flat_secondary.raycrafter",
  "raycrafter_sha256": "f72b826793b4b0910d96131c7b816aa4153cb3da1d5f3c03cc8c4a68f8343b96",
  "zmx": "sct_8in_flat_secondary.zmx",
- "zmx_sha256": "4bb1ec1ceed2d35d64ab82eb245d0fc91ea902145e3e4a502aedd24ee04ea4b6",
+ "zmx_sha256": "fe586641527c2101415d116eb18e62b83ec32e7c6130a56a81ffdfdd7ec5f0e3",
  "versions": {
-  "optiland": "0.6.3",
-  "raycrafter": "0.0.16.dev440+g7fd3ec92d",
-  "raycrafter_commit": "7fd3ec92d42f9f11342373e74882825a143d5856"
+  "optiland": "0.7.0",
+  "raycrafter": "0.0.16.dev616+gc6495907b",
+  "raycrafter_commit": "c6495907bb43bc7f6528fd9dda1fa8ffd3a66629"
  }
 }

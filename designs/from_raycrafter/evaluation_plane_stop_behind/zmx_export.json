@@ -2,10 +2,10 @@
  "raycrafter": "evaluation_plane_stop_behind.raycrafter",
  "raycrafter_sha256": "7ca6c3ca705d56cfc01cafc828708c2eb05f24e9eaf92d582f26feee60f09f84",
  "zmx": "evaluation_plane_stop_behind.zmx",
- "zmx_sha256": "8965c3dee37aec595274eb0b56e180b25c64f194c20f20ab68ccd5764da87682",
+ "zmx_sha256": "071f2bb9911c36cef9779e390f10ede35a948ff9124c1b6a7bed715799a1ad0e",
  "versions": {
-  "optiland": "0.6.3",
-  "raycrafter": "0.0.11.dev62+g6dc820f2c",
-  "raycrafter_commit": "6dc820f2c8e082a640cb49aeae4b075d239d60f6"
+  "optiland": "0.7.0",
+  "raycrafter": "0.0.16.dev616+gc6495907b",
+  "raycrafter_commit": "c6495907bb43bc7f6528fd9dda1fa8ffd3a66629"
  }
 }

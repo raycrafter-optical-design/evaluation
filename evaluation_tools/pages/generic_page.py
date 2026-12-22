@@ -7,7 +7,8 @@ head, contents rail, header, footer, 3D viewer script) and fills the placeholder
 
 Placeholders in the template: ``@@ZEMAX_RUN@@`` (the comparison with our own Zemax run, see
 ``zemax_run.py``; its verdicts are then the design's), ``@@TALLY@@``, ``@@VERDICT_ROWS@@``, ``@@EXCLUDED@@``,
-``@@LENS_ROWS@@``, ``@@SD_ROWS@@`` and ``$GENERATED``.
+``@@LENS_ROWS@@``, ``@@SD_ROWS@@`` and ``$GENERATED``. The frame's footer names the design's
+``optiland_version``.
 """
 
 from __future__ import annotations
@@ -221,6 +222,7 @@ def build_design(design_dir: Path, write: bool = True) -> dict:
         )
         .replace("@@ZEMAX_SOURCE@@", OUR_RUN_SOURCE if run else AUTHORS_SOURCE)
         .replace("@@LEDE@@", design["lede"])
+        .replace("@@OPTILAND_VERSION@@", html.escape(design["optiland_version"]))
         .replace("@@META@@", meta_html(design, results, run))
         .replace("@@NAV@@", navigation_html(body))
         .replace(

@@ -224,3 +224,13 @@ def test_a_black_boxs_seidel_refusal_has_no_verdict_where_zemax_warns_its_table_
 
     assert (found["result"], found["difference"]) == (None, "not comparable")
     assert message in found["note"] and warning in found["note"]
+
+
+def test_rays_only_optiland_stops_are_a_row():
+    # Zemax stops none; Optiland (0.7.0, a glass read as n 1.5) stops most: that must be scored.
+    beams = [{"rays": 331, "blocked_zemax": 0, "blocked_optiland": 270, "blocked_differently": 270}]
+    [stopped] = zemax_run.blocked_rays_rows(beams)
+
+    assert stopped["result"] == "fail"
+    assert "270 of 331" in stopped["note"]
+    assert zemax_run.blocked_rays_rows([{**beams[0], "blocked_optiland": 0}]) == []

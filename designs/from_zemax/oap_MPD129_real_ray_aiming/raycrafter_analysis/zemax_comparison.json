@@ -1,8 +1,8 @@
 {
  "versions": {
-  "optiland": "0.6.3",
-  "raycrafter": "0.0.16.dev563+gfdc0e8a86",
-  "raycrafter_commit": "fdc0e8a866d63e140706cfdf322203b0e6e262d8"
+  "optiland": "0.7.0",
+  "raycrafter": "0.0.16.dev616+gc6495907b",
+  "raycrafter_commit": "c6495907bb43bc7f6528fd9dda1fa8ffd3a66629"
  },
  "raycrafter_branch": "dev (not the release on PyPI)",
  "import_notes": [
@@ -56,7 +56,7 @@
      "rms_wavefront_waves": {
       "zemax": 1.6311647439034893e-11,
       "raycrafter": 2.831462164928938e-11,
-      "raycrafter_reported": 2.8309692611207193e-11
+      "raycrafter_reported": 2.698185187626588e-11
      }
     },
     "rays_by_ray": {
@@ -269,7 +269,7 @@
     NaN
    ],
    "raycrafter": [
-    2.7958422728808497e-11,
+    2.698185187626588e-11,
     0.8243757275061226,
     1.6473773674179306,
     2.4690065789399807,

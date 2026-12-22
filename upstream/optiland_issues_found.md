@@ -9,7 +9,7 @@
   - Objective: Zemax `PARAXIAL` surface, f = 12.5 mm, at the back aperture.
   - Image plane at the back focal plane.
   - Fields 0–10° (angle, y only). Wavelengths 0.94, 0.85 (primary) and 1.10 µm.
-- **Working code / workarounds:** `evaluation_tools/from_zemax/load_system.py`. SMOD4.5 analysis script: `evaluation_tools/from_zemax/analyze_smod45.py`.
+- **Working code / workarounds:** `evaluation_tools/from_zemax/load_system.py` (on 0.7.0 no patch of Optiland is left there; `zemax_text.py` still writes a galvo configuration and its pickups into the text). SMOD4.5 analysis script: `evaluation_tools/from_zemax/analyze_smod45.py`.
 
 **Reference numbers from Zemax:**
 
@@ -26,11 +26,13 @@ Each entry is tracked by an issue labelled [`Upstream`](https://github.com/raycr
 
 ---
 
-## 1. `ThinLensInteractionModel` reverses rays travelling in −z (after a mirror) — CONFIRMED, patched locally
+## 1. `ThinLensInteractionModel` reverses rays travelling in −z (after a mirror) — CONFIRMED; real rays fixed in 0.7.0, local patch removed
 
 **Tracked in:** [#21](https://github.com/raycrafter-optical-design/evaluation/issues/21)
 
 **Upstream:** commit [a9e544a2](https://github.com/optiland/optiland/commit/a9e544a2e058f1c1b64606e9ce90e6dc103efee1) (#1109, whose PR page is gone; fixed for real rays, released in 0.7.0), [#1210](https://github.com/optiland/optiland/issues/1210) (paraxial path).
+
+**0.7.0 (2026-12-22):** [`repro_thin_lens_backward_rays.py`](repro_thin_lens_backward_rays.py) keeps N negative (prints `[-0.0797] [-0.9968]`), so `load_system.use_thin_lens_patch` is deleted. The paraxial path (#1210) is still open.
 
 **File:** `optiland/interactions/thin_lens_interaction_model.py`, `interact_real_rays`.
 
@@ -225,7 +227,7 @@ and the lens should add `W(a, V - 1/f) - W(a, V)`. With a = 0 and V = 0 that is 
 
 ---
 
-## 5. Zemax `SCBD` (surface tilt/decenter) is ignored on import — CONFIRMED, patched locally
+## 5. Zemax `SCBD` (surface tilt/decenter) is ignored on import — CONFIRMED; fixed in 0.7.0, local patch removed
 
 **Tracked in:** [#23](https://github.com/raycrafter-optical-design/evaluation/issues/23)
 
@@ -235,13 +237,13 @@ and the lens should add `W(a, V - 1/f) - W(a, V)`. With a = 0 and V = 0 that is 
 
 **Symptom:** the reader has no handler for the `SCBD` line, so a tilted surface is loaded untilted, with no warning. Downstream semi-diameters are wrong: surface 36 comes out 10.24 mm against Zemax's stored 11.03 mm. Zemax's own value matches once the tilt is applied.
 
-**Workaround:** `zemax_text.expand_surface_tilts` rewrites each `SCBD` as an explicit `COORDBRK` surface before loading (mode 1 before the surface, mode 2 after it, taking over its thickness). With it all ten automatic semi-diameters on the excitation path agree to 0.14% or better. The mode meaning is inferred from this one file, so it needs testing on others.
+**Workaround (removed 2026-12-22):** `zemax_text.expand_surface_tilts` rewrote each `SCBD` as an explicit `COORDBRK` surface before loading (mode 1 before the surface, mode 2 after it, taking over its thickness). With it all ten automatic semi-diameters on the excitation path agreed to 0.14% or better. On 0.7.0, Optiland reading the `SCBD` lines itself puts nine rays per file on the image at exactly the same points as the expansion did, in `twinkle_excitation` (both modes) and the three Thorlabs OAP files (mode 1, a decenter), so the expansion is deleted.
 
 ## 6. Zemax parameter pickups (`PPAR`) are ignored — CONFIRMED (matters when a value is edited)
 
 **Tracked in:** [#23](https://github.com/raycrafter-optical-design/evaluation/issues/23)
 
-**Upstream:** **released in 0.7.0 (2026-12-20).** [#1254](https://github.com/optiland/optiland/issues/1254), closed (split out of #1247), by [PR #1388](https://github.com/optiland/optiland/pull/1388), which reads pickups into `optic.pickups`. Not yet tried on the TWINKLE files.
+**Upstream:** **released in 0.7.0 (2026-12-20), but not for coordinate breaks.** [#1254](https://github.com/optiland/optiland/issues/1254), closed (split out of #1247), by [PR #1388](https://github.com/optiland/optiland/pull/1388), which reads pickups into `optic.pickups`. Tried on `twinkle_excitation` on 2026-12-22: of its twelve `PPAR` lines (all on coordinate-break tilts and decenters) none is read; `optic.pickups` holds only the file's one radius pickup. With the galvo angle set to −10° in the text and no `apply_pickups`, the image moves by up to 50 mm. Our workaround stays.
 
 Values stored in the file are loaded as numbers, so an unedited file is right. A pickup (the galvo return tilt is −1 × the galvo tilt) is lost, so editing the galvo angle in Optiland leaves the return break at its old value. Workaround: `zemax_text.apply_pickups`. RayCrafter should keep pickups if it lets the user edit a design.
 
@@ -712,7 +714,7 @@ On main this raises `ValueError: Surface 1: glass SF5 is not in the GCAT catalog
 
 **Symptom:** a surface set to "Ignore This Surface" (the sixth number of its `HIDE` line is 1) is loaded as an ordinary one, with no warning. On `relay_custom_spha`, where four glass surfaces are ignored, Optiland's marginal ray is 15.85 mm from the axis at the image against Zemax's 7.49 mm. OpticStudio 24.1.3 reports exactly those four surfaces as ignored (`system.json` of the run).
 
-**Our patch:** `load_system.load` takes the flagged surfaces out, thickness and all (`zemax_text.drop_ignored_surfaces`). With it, 331 rays agree with Zemax's to 1e-14 mm.
+**Our patch (removed 2026-12-22):** `load_system.load` took the flagged surfaces out, thickness and all (`zemax_text.drop_ignored_surfaces`). With it, 331 rays agreed with Zemax's to 1e-14 mm. On 0.7.0 the repro gives the same system with the flag as with the surfaces removed, so the patch is deleted.
 
 **Repro and fix:** [`repro_zemax_ignored_surface.py`](repro_zemax_ignored_surface.py); [`patches/zemax_ignored_surface.master.patch`](patches/zemax_ignored_surface.master.patch), `.0.6.3.patch`.
 
@@ -759,6 +761,8 @@ On main this raises `ValueError: Surface 1: glass SF5 is not in the GCAT catalog
 **On main (cd0a7569)** the strict GCAT resolution (#942) turns a name that Optiland's database spells differently into a model glass of nd 1.5, vd 40 with only an `OptilandMaterialWarning`: K50 and BASF2 become 1.5 (index off by -0.023 and -0.16), the focal length of US02158507-1 is 17.25 against 24.10 mm, and the Optiland column goes from 1/5/8 to 1/0/13 (US08964096-2: 0/2/12 to 0/0/14, LASFN8 off by 0.33). Opt-in AGF reading (#952) would resolve these names exactly.
 
 **Repro:** [`repro_zemax_glass_catalogue_choice.py`](repro_zemax_glass_catalogue_choice.py). Fix: use the line's nd/vd only where a candidate agrees with it (2e-3), else the first catalogue in GCAT order ([`patches/zemax_glass_catalogue_order.master.patch`](patches/zemax_glass_catalogue_order.master.patch), `.0.6.3.patch`).
+
+**Released in 0.7.0 (2026-12-22), and worse for some names** (comment on #95). The strict GCAT lookup now refuses a name that is in none of the file's GCAT catalogues under Optiland's names, or, if the GLAS line carries OpticStudio's placeholder n_d 1.5, V_d 40, builds a model glass of n_d 1.5 with only a warning. With `GCAT SCHOTT OHARA HIKARI MISC INFRARED`: N-BK7 and BASF2 load as before; K50, SILICA and GERMANIUM (all found by 0.6.3) are refused with no numbers on the line and become n_d 1.50000 with the placeholder. SILICA and GERMANIUM are in Optiland's database, so Zemax's catalogue names apparently do not match Optiland's folders. RayCrafter (dev 4ecee36f on) writes its own n_d and V_d on each GLAS line of a glass it has before Optiland reads the file (`zmx_optiland_text.with_glass_numbers`). Here the Optiland column of US02158507-1 and US08964096-2 shows Optiland as released. Repro: [`repro_zemax_glass_lookup.py`](repro_zemax_glass_lookup.py).
 
 ## 33. US08964096-2 (F/1.5 prime, stop in the middle): four separate causes, not one — CONFIRMED (overview)
 
@@ -944,6 +948,18 @@ Also: the *Seidel coefficients, sizes* row fails because of the r^4 term (entry 
 **Repro:** [`repro_zemax_writer_drops_apertures.py`](repro_zemax_writer_drops_apertures.py).
 
 **Fix:** raise `NotImplementedError` naming the surface and aperture type, and write no file; an `UnclippedAperture` blocks no rays and is still left out silently. An error rather than a warning because the file would be a different lens, and the writer already raises for a geometry it cannot write; the CODE V writer warns, so the maintainers may prefer that. [`patches/zemax_writer_unsupported_apertures.master.patch`](patches/zemax_writer_unsupported_apertures.master.patch) (with tests; against `master` ac229d06) and [`.0.6.3.patch`](patches/zemax_writer_unsupported_apertures.0.6.3.patch).
+
+## 50. `EvenAsphere` warns "invalid value encountered in sqrt" for rays that miss it — CONFIRMED (cause located)
+
+**Tracked in:** [#223](https://github.com/raycrafter-optical-design/evaluation/issues/223).
+
+**Upstream:** not filed. Nothing found on 2026-12-22 (searched "invalid value encountered in sqrt", "EvenAsphere warning", "_base_terms"). Same on 0.6.3 and 0.7.0; `master` f7caec88 still has the bare root.
+
+**File:** `optiland/geometries/even_asphere.py`, `EvenAsphere._base_terms`: `be.sqrt(1 - (1 + k) r**2 / R**2)` of a negative number for a ray beyond the base conic.
+
+**Symptom:** a `RuntimeWarning` on every trace in which a ray misses an even asphere. The rays are rightly lost (NaN); only the warning is wrong, and `StandardGeometry` stays quiet for the same rays and conic. On 0.7.0 a plain `Optic.trace` takes the compiled trace plan and does not warn; any trace on the Python path (a surface or geometry subclass, as in RayCrafter) does. RayCrafter quietens it with `_QuietEvenAsphere` (its `optiland_fix.md`).
+
+**Repro:** [`repro_even_asphere_sqrt_warning.py`](repro_even_asphere_sqrt_warning.py). Fix: take the root under `np.errstate(invalid="ignore")` on the NumPy backend.
 
 ## Meanings that differ from Zemax's (not bugs), found with the TWINKLE designs
 

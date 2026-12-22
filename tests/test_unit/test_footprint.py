@@ -533,6 +533,7 @@ def test_each_chosen_surface_is_the_one_zemax_already_measured_at_its_own_rays()
     import csv
     import warnings
 
+    from latest_zemax_output import latest_zemax_output
     from raycrafter import Bench
 
     from evaluation_tools.designs import design_folders, load_json
@@ -550,7 +551,7 @@ def test_each_chosen_surface_is_the_one_zemax_already_measured_at_its_own_rays()
             bench.load_project(design / load_json(design / RECORD_FILE)["raycrafter"])
             _, result = raycrafter_footprint(bench, entry)
             assert result is not None, f"{design.name}: RayCrafter declines {entry}"
-            path = design / "Zemax_reference_output" / "as_exported" / "surfaces.csv"
+            path = latest_zemax_output(design) / "as_exported" / "surfaces.csv"
             if not path.exists():
                 continue  # no Zemax run yet: only that RayCrafter takes the surface is checked
             rows = list(csv.DictReader(path.open(encoding="utf-8")))

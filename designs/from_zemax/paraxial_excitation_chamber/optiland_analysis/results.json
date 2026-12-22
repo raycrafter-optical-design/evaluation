@@ -1,11 +1,12 @@
 {
  "versions": {
-  "optiland": "0.6.3"
+  "optiland": "0.7.0"
  },
  "figs": {
   "layout": "figs/layout.png",
   "rms_spot": "figs/rms_spot.png",
-  "spots": "figs/spots.png"
+  "spots": "figs/spots.png",
+  "layout_3d_png": "figs/layout_3d.png"
  },
  "zmx": "Paraxial-NA0.15-f50mm-n1.52-30mm.ZMX",
  "wavelengths_um": [
@@ -16,6 +17,7 @@
   0.0,
   5.0
  ],
+ "fields_set_as_for_zemax": false,
  "field_unit": "mm",
  "EPD_mm": 15.0,
  "surfaces_zemax": 5,
@@ -93,8 +95,8 @@
   }
  ],
  "wavefront": {
-  "works": false,
-  "error": "ValueError: No valid ray samples found for chief-ray wavefront."
+  "works": true,
+  "on_axis_strehl": 0.450815905072239
  },
  "EFL_mm": 50.0,
  "semi_diameter_check": [
