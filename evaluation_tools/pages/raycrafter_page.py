@@ -62,6 +62,7 @@ from evaluation_tools.pages.rows import (
     not_compared_html,
     row,
 )
+from evaluation_tools.pages.seidel_ideal_section import seidel_ideal_rows
 from evaluation_tools.pages.seidel_section import seidel_rows
 from evaluation_tools.pages.spider_section import spider_rows
 from evaluation_tools.pages.working_conditions import conditions_of
@@ -183,6 +184,7 @@ def verdict_rows(results: dict) -> list[dict]:
     rows += scan_configuration_rows(results.get("scan_configurations", []))
     rows += footprint_rows(results.get("footprints", []), mirrored_pupil(fields))
     rows += seidel_rows(results.get("seidel"))
+    rows += seidel_ideal_rows(results.get("seidel_ideal"))
     rows += plate_tilt_rows(results.get("plate_tilt"))
     rows += spider_rows(results.get("spider"))
     if "per_ray_opd" in results:  # the ideal-lens probe (raycrafter #217)

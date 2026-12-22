@@ -100,7 +100,7 @@ evaluation_tools/
                              the chief ray at named surfaces and the rays stopped
     zemax_spider.py          the opt-in spider step (`"spider"`, raycrafter #393): the on-axis light through over a
                              fine pupil grid, and single rays aimed either side of a vane's edge (not yet run in Zemax)
-    zemax_seidel.py          S1 to S5 of each surface read finely from a run's seidel.txt (its waves table)
+    zemax_seidel.py          S1 to S5 of each surface read finely from a run's seidel.txt (its waves table), and CL, CT (its mm table)
     zemax_evaluation_plane.py  that run's dummy surface at an evaluation plane: the system cut off there, or analysed there (raycrafter #245)
     zemax_inserted_surfaces.py  lenses inserted behind a black box before the run (a box in a system, evaluation #34)
     zemax_replaced_glass.py  a glass of the vendor's file replaced by a model glass before the run (Cousa's SEAWATER by water)
@@ -162,6 +162,9 @@ evaluation_tools/
     plate_tilt_designs.py, plate_tilt_comparison.py   a flat plate tilted in converging light (raycrafter #425): the
                              two .raycrafter, and the chief ray, spot widths and Zernike Z4-Z6 against Zemax's (design.json
                              `"compare_plate_tilt"`; rows in pages/plate_tilt_section.py)
+    seidel_ideal_designs.py, seidel_ideal_comparison.py   Seidel coefficients of designs with an ideal lens (raycrafter
+                             #232, part 3): the three .raycrafter, and Bench.seidel's S1 to S5, CL and CT against
+                             Zemax's seidel.txt (design.json `"compare_seidel_ideal"`; rows in pages/seidel_ideal_section.py)
     spider_comparison.py     Bench.psf's fraction_through and the obstruction's rule against Zemax's spider step
     saved_shapes.py          what Zemax's saved_by_zemax.zmx holds and system.json does not, for the prescription:
                              a toroid's radius of rotation (a cylinder turned by 90), SQAP rectangles, OBSC obstructions

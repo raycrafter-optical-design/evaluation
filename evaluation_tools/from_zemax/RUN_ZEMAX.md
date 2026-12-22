@@ -119,6 +119,19 @@ uv run make_zemax_reference.py plate_tilt_45deg_about_y plate_tilt_30deg_about_x
 uv run make_zemax_reference.py plate_tilt_45deg_about_y plate_tilt_30deg_about_x
 ```
 
+## Seidel coefficients with an ideal lens (`seidel_*`, raycrafter #232)
+
+Three designs in `designs/from_raycrafter/`: an f = 100 singlet then an f = 150 ideal lens, an f = -200 ideal lens
+(the stop) then the singlet, and an f = 100 ideal lens into water in F, d and C light. Ordinary runs (no new step: the
+`seidel` scan writes `as_exported/seidel.txt`, the Seidel Coefficients window's text, which holds S1 to S5, CL and CT
+of every surface). Each design's `zemax_analyses.md` has RayCrafter's expected numbers and the pass rule. In the
+`from_zemax` folder:
+
+```
+uv run make_zemax_reference.py seidel_singlet_then_ideal seidel_ideal_stop_then_singlet seidel_ideal_into_water --list
+uv run make_zemax_reference.py seidel_singlet_then_ideal seidel_ideal_stop_then_singlet seidel_ideal_into_water
+```
+
 ## Light guides (`light_guide_*`, raycrafter #330)
 
 Four fibre-end designs in `designs/from_raycrafter/`. Zemax is not asked for its field analyses (a

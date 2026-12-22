@@ -23,6 +23,9 @@ import re
 from typing import Any
 
 TERMS = ("S1", "S2", "S3", "S4", "S5")
+# The two colour columns after them in the mm table: axial (CLA) and lateral (CTR) colour, in mm.
+# Zemax gives them to six decimals only (its waves table's W020 and W111 are not read).
+COLOUR_TERMS = ("CL", "CT")
 # S (mm) = factor x wavelength (mm) x the wavefront coefficient (waves) of Zemax's second table,
 # in the order of TERMS: W040 = S1 / 8, W131 = S2 / 2, W222 = S3 / 2, W220P = S4 / 4, W311 = S5 / 2.
 WAVE_FACTORS = (8.0, 2.0, 2.0, 4.0, 2.0)
@@ -81,7 +84,8 @@ def parse_seidel_text(text: str, wavelength_um: float) -> list[dict[str, Any]]:
         ``TOT``), ``comment``, ``S1_mm`` ... ``S5_mm`` (from whichever table gives the term
         more finely: the waves table, but for a coefficient of 1000 waves or more, which Zemax
         prints to three figures), ``S1_rounding_mm`` ... (half a unit of the last place printed,
-        in mm) and ``S1_printed_mm`` ... (the mm table).
+        in mm) and ``S1_printed_mm`` ... (the mm table); and ``CL_mm``, ``CT_mm`` (axial and
+        lateral colour, the mm table's last two columns) with ``CL_rounding_mm``, ``CT_rounding_mm``.
 
     Raises
     ------
@@ -115,5 +119,8 @@ def parse_seidel_text(text: str, wavelength_um: float) -> list[dict[str, Any]]:
             row[f"{term}_rounding_mm"] = min(waves_rounding, printed_rounding)
         for index, term in enumerate(TERMS):
             row[f"{term}_printed_mm"] = float(in_mm[index])
+        for index, term in enumerate(COLOUR_TERMS, start=len(TERMS)):
+            row[f"{term}_mm"] = float(in_mm[index])
+            row[f"{term}_rounding_mm"] = rounding_of(in_mm[index])
         rows.append(row)
     return rows

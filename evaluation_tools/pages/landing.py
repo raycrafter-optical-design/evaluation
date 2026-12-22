@@ -30,6 +30,7 @@ RAYCRAFTER_GROUPS = {
     "stops_clipping": "Stops and clipping",
     "light_guide_throughput": "Light guide throughput",
     "plate_tilt": "Tilted plates in converging light",
+    "seidel_ideal": "Seidel coefficients with ideal lenses",
 }
 
 # A design of the "black_box_benches" group is made in RayCrafter (its folder, URL and counts are

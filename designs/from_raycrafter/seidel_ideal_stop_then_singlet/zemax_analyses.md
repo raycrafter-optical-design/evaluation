@@ -1,0 +1,44 @@
+# Zemax analyses: an ideal lens as the stop, then a singlet
+
+What Zemax is asked for and why. The settings are in `zemax_analyses.json`. A person runs
+`evaluation_tools/from_zemax/make_zemax_reference.py` (`RUN_ZEMAX.md` beside it); this design is picked up
+by `--pending`. Nothing is set by hand in OpticStudio, and the script needed no new step: every run already
+saves the Seidel Coefficients window's text (`as_exported/seidel.txt`, the `seidel` scan), and
+`from_zemax/zemax_seidel.py` reads it (S1 to S5 from its waves table, CL and CT from its mm table; the new
+reading of CL and CT is written against the text of the earlier runs, not yet against one with a Paraxial surface).
+
+## The design
+
+An ideal (paraxial) lens of f = -200 mm is the stop, under an 8 mm collimated beam of 587.6 nm light, fields 0 and 3
+degrees; a Thorlabs LA1509-A (convex face to the beam) sits 40 mm behind it, and the image plane is at the paraxial
+focus (z = 221.688 mm). The export writes a `PARAXIAL` surface 1 with the stop on it. Rebuilt by
+`uv run python -m evaluation_tools.from_raycrafter.seidel_ideal_designs`.
+
+## What is tested ([raycrafter #232](https://github.com/raycrafter-optical-design/raycrafter/issues/232), part 3)
+
+The stop shift through a Paraxial surface: the chief ray reaches the singlet off axis through the ideal lens, so coma, astigmatism and distortion appear from 0, and Zemax must carry the stop through its Paraxial surface the same way.
+
+Compared by `from_raycrafter/seidel_ideal_comparison.py` (`"compare_seidel_ideal"` in `design.json`; rows in
+`pages/seidel_ideal_section.py`): per surface and summed S1 to S5, CL and CT, Zemax's rows paired in order with
+RayCrafter's (one Zemax surface for each RayCrafter row, then the image).
+
+## Expected (RayCrafter, branch `seidel-ideal-232` of raycrafter, not yet on dev; mm)
+
+| Surface | S1 | S2 | S3 | S4 | S5 |
+|---|---|---|---|---|---|
+| Paraxial f = -200 mm (Zemax STO) | 0 | 0 | 0 | 0 | 0 |
+| LA1509-A front (Zemax 2) | 1.982477e-3 | 1.630756e-3 | 1.341436e-3 | 2.906787e-4 | 1.342553e-3 |
+| LA1509-A back (Zemax 3) | 5.97449e-5 | -6.657116e-5 | 7.417737e-5 | 0 | -8.265265e-5 |
+| Sum | 2.042222e-3 | 1.564185e-3 | 1.415613e-3 | 2.906787e-4 | 1.259901e-3 |
+
+CL and CT are 0 (one wavelength). The stop is 40 mm in front of the singlet, which is what makes its S2, S3 and S5
+different from those of the same singlet as the stop.
+
+## Pass
+
+Each term of each real surface, and of the sums, within 1 % or 1e-6 mm, whichever is larger
+(`tolerances.SEIDEL_IDEAL`). **A term that agrees only with RayCrafter's sign turned over is a sign slip, named,
+not a pass.** The Paraxial surface's row is reported, not scored: OpticStudio's help lists "paraxial" among the
+surfaces its Seidel analysis does not describe adequately, and earlier runs print "Surface N is an unsupported type"
+and zeros for it. A nonzero row would not be a failure of RayCrafter's trace, but it is named on the page and
+changes the sums as printed; the sums are compared with the Paraxial rows left out as well as in.

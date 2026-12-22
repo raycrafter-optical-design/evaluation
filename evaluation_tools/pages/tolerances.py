@@ -498,6 +498,17 @@ SEIDEL = Tolerance(
     "Zemax prints Seidel coefficients to six decimals. S is 1e-5: no yardstick beyond printed "
     "precision, limits unchanged (evaluation #160).",
 )
+# Raycrafter #232 (part 3), the limit Rob set for the Seidel coefficients of designs with an ideal
+# lens: each term within 1 % or 1e-6 mm, whichever is larger. The difference is counted in units
+# of that allowance (``seidel_ideal_comparison.difference_in_allowances``), so 1 is the limit.
+SEIDEL_IDEAL = Tolerance(
+    1.0,
+    10,
+    "x allowed",
+    "Each Seidel term within 1 % or 1e-6 mm, whichever is larger (raycrafter #232): the "
+    "difference is counted in those allowances, so 1 is a match. S is 10 allowances: no "
+    "yardstick beyond that, limits unchanged (evaluation #160).",
+)
 # ------------------------------------------------------------------ a tilted plate ---
 # Raycrafter #425 (stage 4), the limits Rob set for the check of a plate tilted in a converging
 # beam. The widths are of a spot of a few micrometres, so they are compared as percentages; the

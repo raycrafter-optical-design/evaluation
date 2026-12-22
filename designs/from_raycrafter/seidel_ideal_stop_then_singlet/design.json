@@ -1,0 +1,18 @@
+{
+ "name": "seidel_ideal_stop_then_singlet",
+ "group": "seidel_ideal",
+ "title": "Seidel terms: an ideal lens as the stop, then a singlet",
+ "summary": "An ideal (paraxial) lens of f = -200 mm is the stop under an 8 mm collimated beam of 587.6 nm light, at 0 and 3 degrees; a Thorlabs LA1509-A (convex face to the beam) sits 40 mm behind it, and the image plane is at the paraxial focus (z = 221.688 mm).",
+ "tests": "The stop shift through an ideal lens (raycrafter #232, part 3): the chief ray reaches the singlet off axis through the Paraxial surface, so S2, S3 and S5 appear from 0. RayCrafter's Seidel coefficients against Zemax's.",
+ "raycrafter_issues": [
+  232
+ ],
+ "raycrafter_project": "seidel_ideal_stop_then_singlet.raycrafter",
+ "zmx": "seidel_ideal_stop_then_singlet.zmx",
+ "wavelengths_um": [
+  0.5876
+ ],
+ "lede": "Not yet run in Zemax. It must give the singlet's S1 to S5, with the stop in front of it, as RayCrafter does; the Paraxial row is reported, whatever Zemax prints.",
+ "findings": [],
+ "compare_seidel_ideal": true
+}

@@ -1,0 +1,18 @@
+{
+ "name": "seidel_singlet_then_ideal",
+ "group": "seidel_ideal",
+ "title": "Seidel terms: a singlet, then an ideal lens",
+ "summary": "A Thorlabs LA1509-A (f = 100 mm plano-convex, convex face to the beam) is the stop under a 12 mm collimated beam of 587.6 nm light, at 0 and 3 degrees. An ideal (paraxial) lens of f = 150 mm sits 60 mm behind its back face, and the image plane is at the paraxial focus (z = 103.465 mm).",
+ "tests": "RayCrafter's Seidel coefficients (raycrafter #232, part 3) against Zemax's Seidel Coefficients window: the signs and sizes of a real singlet's surfaces, and what Zemax prints for a Paraxial surface (RayCrafter: 0 in S1 to S5).",
+ "raycrafter_issues": [
+  232
+ ],
+ "raycrafter_project": "seidel_singlet_then_ideal.raycrafter",
+ "zmx": "seidel_singlet_then_ideal.zmx",
+ "wavelengths_um": [
+  0.5876
+ ],
+ "lede": "Not yet run in Zemax. It must give the singlet's S1 to S5 as RayCrafter does, surface by surface and summed; the Paraxial row is reported, whatever Zemax prints.",
+ "findings": [],
+ "compare_seidel_ideal": true
+}

@@ -104,6 +104,17 @@ shift: 0.670 mm in x, 0.396 mm in y), spot widths and Zernike astigmatism. Compa
 `from_raycrafter/plate_tilt_comparison.py` (`"compare_plate_tilt"` in `design.json`); not yet run in Zemax.
 `python -m evaluation_tools.from_raycrafter.plate_tilt_designs` rebuilds their projects.
 
+`seidel_singlet_then_ideal`, `seidel_ideal_stop_then_singlet` and `seidel_ideal_into_water` (added 2026-12-22, raycrafter
+#232 part 3, group "Seidel coefficients with ideal lenses") check RayCrafter's Seidel coefficients of designs with an ideal
+lens against Zemax's Seidel Coefficients window: a Thorlabs LA1509-A (f = 100) as the stop with an f = 150 ideal lens 60 mm
+behind it; an f = -200 ideal lens as the stop with the LA1509-A 40 mm behind it (the stop shift through a Paraxial
+surface); and an f = 100 ideal lens into water in F, d and C light (CL = -1.12e-3 mm). RayCrafter's own terms for an ideal lens
+(S1 to S5 all 0, colour from the media either side) are on branch `seidel-ideal-232` of raycrafter, not yet on dev: until
+the pin has them the rows say RayCrafter declines. Each term within 1 % or 1e-6 mm; the Paraxial surface's row (Zemax
+may print zeros and an "unsupported type" warning) is reported, not scored, and the sums are compared with and without it.
+Compared by `from_raycrafter/seidel_ideal_comparison.py` (`"compare_seidel_ideal"`); not yet run in Zemax.
+`python -m evaluation_tools.from_raycrafter.seidel_ideal_designs` rebuilds their projects.
+
 Added 2026-12-16 (night batch), each built with the pinned RayCrafter's `Bench`:
 `newtonian_200mm_f5` (raycrafter #369, #377; group "Curved mirrors") is the Newtonian instrument, 200 mm
 F/5 at prime focus, its diagonal's offset off, its four spider vanes (at 45 degrees) written as a turned spider since raycrafter #418 (before, they were

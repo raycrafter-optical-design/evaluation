@@ -71,6 +71,7 @@ from evaluation_tools.from_raycrafter.scan_configurations import (
     put_scanners_at_rest,
 )
 from evaluation_tools.from_raycrafter.seidel_comparison import compare_seidel
+from evaluation_tools.from_raycrafter.seidel_ideal_comparison import compare_seidel_ideal
 from evaluation_tools.from_raycrafter.spider_comparison import compare_spider
 from evaluation_tools.from_raycrafter.spot_convergence import (
     declined,
@@ -720,6 +721,9 @@ class Comparison:
         seidel = compare_seidel(self.design_dir, self.bench)
         if seidel:  # designs that ask for Zemax's Seidel table (raycrafter #381)
             result["seidel"] = seidel
+        seidel_ideal = compare_seidel_ideal(self.design_dir, self.bench)
+        if seidel_ideal:  # designs with an ideal lens, against Zemax's Seidel table (#232)
+            result["seidel_ideal"] = seidel_ideal
         plate_tilt = compare_plate_tilt(self.design_dir, self.bench)
         if plate_tilt:  # designs with a tilted plate in a converging beam (raycrafter #425)
             result["plate_tilt"] = plate_tilt
