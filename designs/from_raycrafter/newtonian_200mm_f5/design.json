@@ -19,5 +19,18 @@
  "export_leaves_out": [
   "- which lenses form an assembly (they come back as separate lenses)",
   "- the instrument's recipe (its inputs: it comes back as plain elements)"
+ ],
+ "not_working": [
+  {
+   "what": "MTF (Partial).",
+   "cause": "Not located (<a href=\"https://github.com/raycrafter-optical-design/evaluation/issues/141\">evaluation #141</a>).",
+   "ref": "evaluation #141",
+   "rows": {
+    "raycrafter": [
+     "MTF (one wavelength), every field",
+     "MTF (all wavelengths), every field"
+    ]
+   }
+  }
  ]
 }

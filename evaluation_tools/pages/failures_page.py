@@ -1,14 +1,15 @@
 """The "Failures by cause" page, ``failures/index.html``.
 
 It lists every partial and fail row of the landing page's counts (the rows ``scoreboard.py``
-prints) and groups them by the quantity they are of and by what the data says they are due to
+prints) and groups them by the quantity they are of and by what they are due to
 (``failure_causes.py``). Three figures show the pattern (``failures_plots.py``): bars of rows by
-cause, a quantity-by-cause heat map and a design-by-quantity matrix; below them each cause has a
-collapsible list, a line for each row linked to its place on the design's page. RayCrafter is the
-main section; Optiland and the black-box surrogates are tabs (``failures/tabs.js``).
+kind of cause, a quantity-by-kind heat map and a design-by-quantity matrix; below them each cause
+has a collapsible list, a line for each row linked to its place on the design's page, under the
+cause's one name (``problem_names.py``). RayCrafter is the main section; Optiland and the
+black-box surrogates are tabs (``failures/tabs.js``).
 
 No verdict is worked out here: the rows are those of the entries ``build_summary.build_entries``
-returns, and the causes are read from their notes.
+returns, and the causes are those the design's page records, else what the row's note says.
 """
 
 from __future__ import annotations
@@ -18,14 +19,14 @@ from collections import Counter
 from datetime import date
 from pathlib import Path
 
-from evaluation_tools import failures_plots
+from evaluation_tools import failures_plots, problem_names
 from evaluation_tools.failure_causes import (
-    CAUSES,
+    GROUPS,
     LINEAR_MAPPING,
     NONE,
-    cause_of,
-    issue_url,
+    cause_record,
     quantity_of,
+    recorded_causes,
 )
 from evaluation_tools.pages import site_frame
 from evaluation_tools.pages.comparison import STATUS_CLASS, STATUS_LABEL
@@ -48,9 +49,10 @@ FIGURES = (
     ("matrix", "design_matrix", "Design against quantity"),
 )
 LEDE = (
-    "Every partial and fail row, grouped by what it is of and what the data says it is due to. "
-    "A cause is only what a row's note already records; where it records none, the row is "
-    "listed under <b>No cause recorded</b>."
+    "Every partial and fail row, grouped by what it is of and what it is due to. A cause is "
+    "what the design's page records, or the row's note; where neither names one, the row is "
+    "listed under <b>No cause recorded</b>. A cause not yet located names the issue that "
+    "investigates it."
 )
 
 
@@ -92,17 +94,20 @@ def collect(entries: list[dict], root: Path) -> list[dict]:
     Returns
     -------
     list of dict
-        ``tool``, ``design``, ``title``, ``kind``, ``label``, ``result``, ``quantity``, ``cause``,
-        ``issue``, ``difference`` and ``href`` (the row's place on its design's page).
+        ``tool``, ``design``, ``title``, ``kind`` (of design), ``label``, ``result``,
+        ``quantity``, ``cause`` (the key of ``failure_causes.CAUSES``), ``issue``, ``cause_kind``,
+        ``cause_name``, ``group`` (the cause's kind, or ``NONE``), ``difference`` and ``href`` (the
+        row's place on its design's page).
     """
     records = []
     for entry in entries:
         scores = scoreboard().design_scores(entry)
+        recorded = recorded_causes(entry["design"])
         page_path = root / page_link(entry)
         ids = page_ids(page_path.read_text(encoding="utf-8")) if page_path.exists() else []
         for tool, scored in scores["tools"].items():
             for row in scored["rows"]:
-                cause, issue = cause_of(row)
+                cause = cause_record(row, tool, recorded)
                 anchor = target_of(
                     row["label"], "raycrafter" if tool == "raycrafter" else "optiland", ids
                 )
@@ -115,8 +120,11 @@ def collect(entries: list[dict], root: Path) -> list[dict]:
                         "label": row["label"],
                         "result": row["result"],
                         "quantity": quantity_of(row["label"]),
-                        "cause": cause,
-                        "issue": issue,
+                        "cause": cause.key,
+                        "issue": cause.issue,
+                        "cause_kind": cause.kind,
+                        "cause_name": cause.name,
+                        "group": cause.kind or NONE,
                         "difference": difference_of(row, tool),
                         "href": f"../{page_link(entry)}" + (f"#{anchor}" if anchor else ""),
                     }
@@ -133,12 +141,12 @@ def counts_by(records: list[dict], key: str) -> dict[str, dict[str, int]]:
 
 
 def cause_quantity_counts(records: list[dict]) -> dict[str, dict[str, dict[str, int]]]:
-    """``{quantity: {cause: {"fail": n, "partial": n}}}`` for a table of the counts."""
+    """``{quantity: {kind of cause: {"fail": n, "partial": n}}}`` for a table of the counts."""
     table: dict[str, dict[str, Counter]] = {}
     for record in records:
         if record["result"] == "unsure":  # listed apart, not a failure (evaluation #160)
             continue
-        cell = table.setdefault(record["quantity"], {}).setdefault(record["cause"], Counter())
+        cell = table.setdefault(record["quantity"], {}).setdefault(record["group"], Counter())
         cell[record["result"]] += 1
     return {
         quantity: {cause: {"fail": c["fail"], "partial": c["partial"]} for cause, c in row.items()}
@@ -158,38 +166,66 @@ def row_html(record: dict, show_design: bool = True) -> str:
     )
 
 
-def cause_header_html(cause: str, issue: str, records: list[dict]) -> str:
-    """The heading of a cause's group: its name, counts and, for an issue, its link."""
+def cause_header_html(records: list[dict]) -> str:
+    """The heading of a cause's group: its one name (with its issue, linked), its kind and its
+    counts."""
+    first = records[0]
     fails = sum(r["result"] == "fail" for r in records)
     partials = len(records) - fails
-    name = html.escape(CAUSES[cause][0])
-    if issue:
-        url = issue_url(issue)
-        prefix = "../" if url.startswith("upstream/") else ""
-        name += f': <a href="{prefix}{html.escape(url)}">{html.escape(issue)}</a>'
+    issue = first["issue"]
+    if (
+        issue
+        and problem_names.is_known(issue)
+        and first["cause_name"] == problem_names.name_of(issue)
+    ):
+        name = problem_names.label_html(issue, depth=1)
+    elif issue:  # a note's rule (Zemax's linear pupil mapping, ...) that cites an issue
+        url = problem_names.tag_of(issue)[1] if problem_names.is_known(issue) else ""
+        url = url or problem_names.github_url(issue)
+        url = url if url.startswith("http") else f"../{url}"
+        name = (
+            f"{html.escape(first['cause_name'])} ("
+            f'<a href="{html.escape(url)}">{html.escape(issue)}</a>)'
+        )
+    else:
+        name = html.escape(first["cause_name"])
+    kind = (
+        f' <span class="src">{html.escape(first["cause_kind"])}</span>'
+        if first["cause_kind"]
+        else ""
+    )
     return (
-        f"<summary><b>{name}</b> "
+        f"<summary><b>{name}</b>{kind} "
         f'<span class="count bad">{fails} fail</span> '
         f'<span class="count warn">{partials} partial</span></summary>'
     )
 
 
 def cause_lists_html(records: list[dict]) -> str:
-    """A collapsible list for each cause (each cited issue its own group), open only for "no
-    cause recorded"; failing rows first."""
-    groups: dict[tuple[str, str], list[dict]] = {}
+    """A collapsible list for each cause, by kind (``failure_causes.GROUPS``) and then by the
+    rows it covers, the most first; open only for "no cause recorded" and Zemax's linear pupil
+    mapping; failing rows first in each."""
+    groups: dict[tuple[str, str, str], list[dict]] = {}
     for record in records:
-        groups.setdefault((record["cause"], record["issue"]), []).append(record)
-    order = list(CAUSES)
+        key = (record["group"], record["cause_name"], record["issue"])
+        groups.setdefault(key, []).append(record)
+    order = list(GROUPS)
     parts = []
-    for (cause, issue), group in sorted(
-        groups.items(), key=lambda g: (order.index(g[0][0]), g[0][1])
+    for (group_name, _name, _issue), group in sorted(
+        groups.items(),
+        key=lambda g: (
+            order.index(g[0][0]),
+            -sum(r["result"] == "fail" for r in g[1]),
+            -len(g[1]),
+            g[0][1],
+        ),
     ):
         group.sort(key=lambda r: (r["result"] != "fail", r["design"], r["label"]))
-        opened = " open" if cause in (NONE, LINEAR_MAPPING) else ""
+        linear_mapping = any(r["cause"] == LINEAR_MAPPING for r in group)
+        opened = " open" if group_name == NONE or linear_mapping else ""
         items = "\n".join(row_html(record) for record in group)
         parts.append(
-            f'<details class="cause"{opened}>{cause_header_html(cause, issue, group)}'
+            f'<details class="cause"{opened}>{cause_header_html(group)}'
             f'<ul class="rowlist">\n{items}\n</ul></details>'
         )
     return "\n".join(parts)

@@ -42,6 +42,7 @@ NOT_LOCATED = re.compile(
     r"not located|not yet established|still open|is open|\bopen\b(?! the)", flags=re.IGNORECASE
 )
 ISSUE_LINK = re.compile(r"\b(raycrafter|evaluation) #(\d+)")
+MACHINE_KEYS = ("issue", "ref", "kind", "rows")
 
 
 def prose_of(design_dir: Path) -> dict[str, str]:
@@ -51,9 +52,10 @@ def prose_of(design_dir: Path) -> dict[str, str]:
     if "lede" in design:
         texts["lede"] = design["lede"]
     for index, item in enumerate(design.get("not_working", [])):
-        # "issue" is the number of an issue in upstream/, a name and not a result
+        # "issue" is the number of an issue in upstream/, a name and not a result; "ref",
+        # "kind" and "rows" are the cause's record (failure_causes.recorded_causes), not prose
         texts[f"not_working[{index}]"] = " ".join(
-            str(value) for key, value in item.items() if key != "issue"
+            str(value) for key, value in item.items() if key not in MACHINE_KEYS
         )
     for index, finding in enumerate(design.get("findings", [])):
         texts[f"findings[{index}]"] = finding

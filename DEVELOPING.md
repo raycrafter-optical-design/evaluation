@@ -18,7 +18,8 @@ index.html, style.css      landing page (generated: four tiles and the progress 
 progress_charts.js         draws the progress charts as SVG (landing page and each design's page): zoom, hover, enlarge
 progress/history.json      every past result scored with today's rules, for those charts (evaluation_tools/progress.py)
 designs/<kind>/index.html  each kind's section page (generated); upstream/index.html: upstream issues page
-failures/                  index.html: "Failures by cause" (generated), figs/: its figures, tabs.js: its tool tabs
+failures/                  index.html: "Failures by cause" (generated), figs/: its figures, tabs.js: its tool tabs,
+                           causes.json: name and kind of each cause that is not an Optiland problem
 log.md                     decision log: what was decided and why
 upstream/
   FILING.md                how to file upstream issues and PRs (search, drafts, PR branch, rebase)
@@ -43,7 +44,8 @@ evaluation_tools/
   refraction.py            undoing a refraction: a ray's direction before a surface, from Zemax's after it
   build_summary.py         builds every page, the landing page and the redirects
   publish_pages.py         builds the site, gathers what the pages link to, pushes it to gh-pages
-  failure_causes.py        the quantity and the cause of each partial or fail row, read from its note (rules and their test)
+  failure_causes.py        the quantity and the cause of each partial or fail row: design.json's not_working[].rows first, else the note's rules
+  problem_names.py         one visible name per problem ("issue 3", "evaluation #12" -> "ideal-lens path off axis (optiland#1248)"), applied by pages/output.write_page
   failures_plots.py        the figures of failures/index.html (pages/failures_page.py builds the page)
   drift.py                 the drift guard: rows whose difference grew more than twice since the previous
                            pin, from the git history of verdict_rows.json (which build_summary writes)

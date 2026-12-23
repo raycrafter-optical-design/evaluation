@@ -15,5 +15,18 @@
  ],
  "lede": "A concave spherical mirror at F/5, traced unfolded by RayCrafter and by real reflection in Zemax. Since raycrafter #390 both stop the same 37 rays at the rim off axis, and rays and spots match (0.0627825 mm on axis). Off axis the RMS wavefront matches at the nodes of Zemax's Wavefront Map; the gap seen before came from that map's sampling of the cut pupil. MTF Partial (0.0061).",
  "findings": [],
- "compare_seidel": true
+ "compare_seidel": true,
+ "not_working": [
+  {
+   "what": "MTF (Partial).",
+   "cause": "Not located (<a href=\"https://github.com/raycrafter-optical-design/evaluation/issues/141\">evaluation #141</a>).",
+   "ref": "evaluation #141",
+   "rows": {
+    "raycrafter": [
+     "MTF (one wavelength), every field",
+     "MTF (all wavelengths), every field"
+    ]
+   }
+  }
+ ]
 }

@@ -1,22 +1,43 @@
-"""What a row that does not match is a row of, and what the data already says it is due to.
+"""What a row that does not match is a row of, and what it is due to.
 
 Every partial or fail row gets two labels, for the "Failures by cause" page
 (``pages/failures_page.py``):
 
 * its **quantity** (RMS wavefront, Strehl ratio, MTF, ...), normalised from the row's title
   (``quantity_of``);
-* its **cause** (``cause_of``), read only from what the row's note already says: an issue it
-  links, Zemax disagreeing with itself, a definition or convention it names, and so on. A row
-  whose note records no cause is "no cause recorded". No cause is guessed: when unsure, ``NONE``.
+* its **cause** (``cause_record``), from, in this order:
 
-The rules are ordered tables of patterns, first match wins, so that each row is in exactly one
-group. Nothing here changes a verdict.
+  1. the design's own record: each entry of ``not_working`` in its ``design.json`` may name the
+     rows it explains, ``"rows": {"optiland": ["OPD of every ray", ...], "raycrafter": [...]}``
+     (exact row titles; on a black-box page "optiland" is the surrogate), and its cause:
+     ``"issue": "3"`` (an Optiland problem), or ``"ref": "raycrafter #440"`` (an issue named in
+     ``failures/causes.json``), or, for a cause with no issue, ``"name"`` and ``"kind"``;
+  2. failing that, what the row's note already says (``cause_of``): an issue it links, Zemax
+     disagreeing with itself, a definition or convention it names, and so on.
+
+  A row with neither is "no cause recorded". No cause is guessed: where the evidence names
+  none, the row is given the open issue that investigates it, or left unrecorded.
+
+Each cause has a **kind** (``KINDS``), so that problems can be counted by sort:
+
+* ``optics``: the trace or an analysis gives a wrong number, or none where Zemax gives one;
+* ``file``: reading or writing a Zemax file (a refusal, an ignored keyword, a wrong glass);
+* ``definition``: the two programs, or our comparison, measure the quantity differently;
+* ``zemax``: Zemax's own shortcut, sampling or disagreement with itself;
+* ``under investigation``: not located; the issue named is the open investigation.
+
+An Optiland problem's name and kind are in ``upstream/upstream_status.json``, any other issue's in
+``failures/causes.json`` (both read by ``problem_names.py``). The note rules are ordered tables of
+patterns, first match wins, so that each row is in exactly one group. Nothing here changes a
+verdict.
 """
 
 from __future__ import annotations
 
 import re
+from dataclasses import dataclass
 
+from evaluation_tools import problem_names
 from evaluation_tools.pages.rows import summary_of
 
 # ---------------------------------------------------------------------------- quantities ---
@@ -58,7 +79,9 @@ SAMPLING = "sampling"
 CONVENTION = "convention"
 BLACKBOX = "blackbox"
 LINEAR_MAPPING = "zemax_linear_mapping"
+RECORDED = "recorded"
 NONE = "none"
+KINDS = problem_names.KINDS
 
 # key: (title on the page, one-line meaning). In the order the page shows them.
 CAUSES: dict[str, tuple[str, str]] = {
@@ -73,7 +96,28 @@ CAUSES: dict[str, tuple[str, str]] = {
     SAMPLING: ("Sampling or precision", "sampling, weighting or printed precision"),
     CONVENTION: ("Sign or convention", "signs, axes or units differ"),
     BLACKBOX: ("Black box or surrogate", "Zemax's lens cannot be read"),
+    RECORDED: ("Recorded on the design's page", "design.json's not_working names the row"),
     NONE: ("No cause recorded", "the note names no cause"),
+}
+
+# The groups of the page's figures: each kind of cause, then the rows with none.
+GROUPS: dict[str, str] = {
+    "optics": "Optics: a wrong number",
+    "file": "File: reading or writing",
+    "under investigation": "Under investigation",
+    "definition": "Defined differently",
+    "zemax": "Zemax's own shortcut or spread",
+    NONE: "No cause recorded",
+}
+
+# The kind of each cause read from a note's wording (one named by an issue takes the issue's).
+KIND_OF_RULE = {
+    LINEAR_MAPPING: "zemax",
+    DISAGREES: "zemax",
+    BLACKBOX: "file",
+    DEFINITION: "definition",
+    SAMPLING: "zemax",
+    CONVENTION: "definition",
 }
 
 # Text rules on a row's short note (what the page shows; never the collapsed detail), first match
@@ -100,10 +144,12 @@ ISSUE_PATTERN = re.compile(r"\b(raycrafter|evaluation) #(\d+)|(?<!not )\bissue (
 def issues_in(note: str) -> list[str]:
     """The issues a note cites, in order, as "raycrafter #N", "evaluation #N" or "problem N"
     (a numbered Optiland problem of ``upstream/optiland_issues_found.md``, written there as
-    "issue N"), without those that are context only (``CONTEXT_ISSUES``)."""
+    "issue N", or cited by the one evaluation issue that tracks it), without those that are
+    context only (``CONTEXT_ISSUES``)."""
     found = []
     for match in ISSUE_PATTERN.finditer(note):
         name = f"{match[1]} #{match[2]}" if match[1] else f"problem {match[3]}"
+        name = problem_names.canonical(name)  # "evaluation #81" is problem 35
         if name not in CONTEXT_ISSUES and name not in found:
             found.append(name)
     return found
@@ -130,8 +176,8 @@ def cause_of(row: dict) -> tuple[str, str]:
     -------
     tuple of (str, str)
         The key of ``CAUSES``, and the issue the note cites first ("" if it cites none). Zemax's
-        linear pupil mapping, Zemax disagreeing with itself and a black box come before an issue; an issue before the
-        wording rules; ``NONE`` where the note names nothing.
+        linear pupil mapping, Zemax disagreeing with itself and a black box come before an
+        issue; an issue before the wording rules; ``NONE`` where the note names nothing.
     """
     note = summary_of(row.get("note", ""))
     text = f"{row['label']}. {note}"
@@ -146,3 +192,108 @@ def cause_of(row: dict) -> tuple[str, str]:
         if re.search(pattern, note):
             return cause, ""
     return NONE, ""
+
+
+@dataclass(frozen=True)
+class Cause:
+    """What a row is due to.
+
+    Attributes
+    ----------
+    key : str
+        The key of ``CAUSES``: ``RECORDED`` for a cause the design's page records, else the note
+        rule that found it, or ``NONE``.
+    issue : str
+        Its issue, as ``problem_names.canonical`` spells it ("problem 3", "raycrafter #440"),
+        or "".
+    kind : str
+        One of ``KINDS``, or "" (no cause, or an issue whose kind is not recorded).
+    name : str
+        The name a page shows: the issue's (``problem_names.name_of``), else the record's own
+        name, else the title of the note rule.
+    """
+
+    key: str
+    issue: str
+    kind: str
+    name: str
+
+
+def _issue_cause(key: str, issue: str) -> Cause:
+    """A cause named by an issue: its name and kind come from the issue's record, where it has
+    one."""
+    if problem_names.is_known(issue):
+        return Cause(key, issue, problem_names.kind_of(issue), problem_names.name_of(issue))
+    return Cause(key, issue, KIND_OF_RULE.get(key, ""), CAUSES[key][0])
+
+
+def recorded_causes(design: dict) -> dict[tuple[str, str], Cause]:
+    """The causes a design's page records for its rows: ``{(tool, row title): Cause}``.
+
+    Parameters
+    ----------
+    design : dict
+        The design's ``design.json``. Each ``not_working`` entry with ``rows`` names the rows it
+        explains, by tool ("optiland", "raycrafter"; "optiland" is the surrogate on a black-box
+        page), and its cause: ``issue`` (an Optiland problem's number), ``ref`` (an issue in
+        ``failures/causes.json``, or an Optiland problem written "issue N") or ``name`` and
+        ``kind`` (a cause with no issue).
+
+    Raises
+    ------
+    ValueError
+        If an entry with rows names no cause, an unknown issue or kind, or a row twice.
+    """
+    found: dict[tuple[str, str], Cause] = {}
+    for number, item in enumerate(design.get("not_working", []), start=1):
+        if not item.get("rows"):
+            continue
+        where = f"{design.get('name', '?')}: not_working item {number}"
+        reference = item.get("ref") or (f"problem {item['issue']}" if item.get("issue") else "")
+        if reference:
+            reference = problem_names.canonical(reference)
+            if not problem_names.is_known(reference):
+                raise ValueError(f"{where} names {reference!r}, which has no name and kind")
+            cause = Cause(
+                RECORDED,
+                reference,
+                problem_names.kind_of(reference),
+                problem_names.name_of(reference),
+            )
+        elif item.get("name") and item.get("kind"):
+            cause = Cause(RECORDED, "", item["kind"], item["name"])
+        else:
+            raise ValueError(f"{where} has rows but no issue, ref, or name and kind")
+        if cause.kind not in KINDS:
+            raise ValueError(f"{where}: kind {cause.kind!r} is not one of {KINDS}")
+        for tool, labels in item["rows"].items():
+            for label in labels:
+                if (tool, label) in found:
+                    raise ValueError(f"{where} names {tool} row {label!r} a second time")
+                found[(tool, label)] = cause
+    return found
+
+
+def cause_record(
+    row: dict, tool: str = "", recorded: dict[tuple[str, str], Cause] | None = None
+) -> Cause:
+    """The cause of a row that does not match: the design's record first, then its note.
+
+    Parameters
+    ----------
+    row : dict
+        A verdict row: ``label`` and, where it has one, ``note``.
+    tool : str
+        "optiland", "raycrafter" or "surrogate" (looked up as "optiland").
+    recorded : dict, optional
+        The design's ``recorded_causes``.
+    """
+    lookup = "optiland" if tool == "surrogate" else tool
+    if recorded and (lookup, row["label"]) in recorded:
+        return recorded[(lookup, row["label"])]
+    key, issue = cause_of(row)
+    if key == NONE:
+        return Cause(NONE, "", "", CAUSES[NONE][0])
+    if issue and key == ISSUE:
+        return _issue_cause(key, issue)
+    return Cause(key, issue, KIND_OF_RULE.get(key, ""), CAUSES[key][0])

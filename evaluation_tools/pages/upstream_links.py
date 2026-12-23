@@ -27,10 +27,15 @@ def upstream_links_html(issue_number: str) -> str:
 
 
 def link_upstream_issues(page: str) -> str:
-    """Add an upstream line to every ``<li><b>N. ...`` entry of the page's issue list."""
-    return re.sub(
-        r"(<li><b>(\d+)\. .*?)(</li>)",
-        lambda m: m.group(1) + " " + upstream_links_html(m.group(2)) + m.group(3),
-        page,
-        flags=re.S,
-    )
+    """Give every ``<li><b>N. ...`` entry of the page's issue list the problem's one name in
+    place of its number ("issue N", which ``problem_names.name_references`` shows by name when
+    the page is written) and an upstream line."""
+
+    def entry(match: re.Match) -> str:
+        number = match.group(2)
+        upstream = upstream_links_html(number).replace(
+            '<span class="src">', f'<span class="src">issue {number} · ', 1
+        )
+        return f"<li><b>{match.group(3)}{match.group(4)} {upstream}{match.group(5)}"
+
+    return re.sub(r"(<li><b>(\d+)\. )(.*?)(</b>.*?)(</li>)", entry, page, flags=re.S)

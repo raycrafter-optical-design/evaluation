@@ -15,5 +15,19 @@
  "lede": "A dry patent objective from RayCrafter's Other catalogue behind its cover glass, object in air, imaged at infinity. The export is read as meant; prescription, glass, focal length and distortion match. <strong>Two rows fail</strong>, both footprint limits at the front face (RayCrafter keeps rays Zemax's aperture cuts). Rays ray by ray and rays stopped match since the pupil-sign fix (<a href=\"https://github.com/raycrafter-optical-design/raycrafter/issues/325\">raycrafter #325</a>).",
  "export_expected_numpy_warnings": [
   "divide by zero encountered in divide"
+ ],
+ "not_working": [
+  {
+   "what": "Footprint limits at the front face (Fail).",
+   "cause": "RayCrafter keeps rays that Zemax's aperture cuts, so the extremes are taken over different rays.",
+   "name": "footprint extremes over different rays",
+   "kind": "definition",
+   "rows": {
+    "raycrafter": [
+     "Footprint at surface 3 (front face of the first lens): ray X and Y limits",
+     "Footprint at surface 3 (front face of the first lens): largest radius"
+    ]
+   }
+  }
  ]
 }

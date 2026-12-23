@@ -7,5 +7,17 @@
  "zmx": "keplerian_telescope_no_eye.zmx",
  "wavelengths_um": [
   0.555
+ ],
+ "not_working": [
+  {
+   "what": "Divergence at the extra fields (Partial).",
+   "cause": "Not located (<a href=\"https://github.com/raycrafter-optical-design/evaluation/issues/141\">evaluation #141</a>).",
+   "ref": "evaluation #141",
+   "rows": {
+    "raycrafter": [
+     "Extra fields: divergence of the leaving light"
+    ]
+   }
+  }
  ]
 }

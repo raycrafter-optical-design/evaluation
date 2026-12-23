@@ -18,7 +18,28 @@
    "what": "Optiland: wavefront or MTF off the axis, behind the ideal lens.",
    "detail": "On the axis Optiland's wavefront, Strehl and MTF match Zemax. At 5 mm the MTF is out by up to 0.86.",
    "cause": "Optiland's paraxial lens gets the off-axis optical path wrong (issue 3).",
-   "issue": "3"
+   "issue": "3",
+   "rows": {
+    "optiland": [
+     "OPD of every ray",
+     "Zernike coefficients (37 standard)",
+     "RMS wavefront against field, from Optiland's OPD",
+     "RMS wavefront against field, RmsWavefrontErrorVsField as it comes",
+     "Strehl ratio, FFTPSF, glass absorption divided out",
+     "Strehl ratio, FFTPSF as it comes",
+     "MTF, tangential and sagittal, every field"
+    ]
+   }
+  },
+  {
+   "what": "Optiland: refractive index of the model glass (Partial).",
+   "cause": "Optiland reads a model glass with a slightly different dispersion (issue 31).",
+   "issue": "31",
+   "rows": {
+    "optiland": [
+     "Refractive index of each glass"
+    ]
+   }
   }
  ],
  "row_notes": {

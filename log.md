@@ -857,3 +857,22 @@ three lines would mostly move the image.
 ## 2026-12-23: Site clarity fixes (evaluation #225, WP1): drift guard off the landing page, figure axes at least S
 **Decision:** the drift guard stays a command (`uv run python -m evaluation_tools.drift`, also the last line of `scoreboard`), not a paragraph on the public landing page. On Optiland's against-field figures, a field-curvature or distortion panel whose curves all lie within the quantity's scale S spans ±S about them (`compare_optiland.at_least_scale`), and the RMS spot panel leaves room above the largest spot. An MTF row that fails because RayCrafter gives no MTF at a field says so in its difference cell and note ("0.0117 at 0 deg; none at 1 deg"); the verdict rule (a field with no number fails the row) is unchanged. A design.json `zemax_version` of `unknown` hides the file's version where our own run's is shown.
 **Why:** a maintainer's note read as a result; an axis fitted to two curves 2e-5 mm apart made a match look like a gap; the OAP pages called a 0.0117 difference (under S = 0.03) a Fail without saying the Fail was the missing field; "Zemax OpticStudio (not yet run) (file)" read as if Zemax had not been run.
+
+## 2026-12-23: One visible name per problem (#225)
+**Decision:** Every problem has one short name (`name` in `upstream/upstream_status.json`), shown as
+"name (tag)": the tag is the upstream issue (optiland#N), else the evaluation issue tracking it.
+Sources keep writing "issue N", "problem N" or "evaluation #N"; `problem_names.name_references`
+rewrites them when `pages/output.write_page` writes a page, and the name links to the problem's row
+on the upstream page. Causes that are not Optiland problems are named in `failures/causes.json`.
+**Why:** one problem showed under four names on the site. Rewriting at the single write point keeps
+the sources short and makes a forgotten page impossible; a test fails if a number is shown bare.
+
+## 2026-12-23: Structured causes: `not_working[].rows` (#225, #104)
+**Decision:** a `not_working` entry may name the rows it explains, `rows: {tool: [row titles]}`,
+with its cause as `issue` (an Optiland problem), `ref` (a RayCrafter or evaluation issue, e.g. the
+open one investigating it, evaluation #141) or `name` + `kind`. Kinds: optics, file, definition,
+zemax, under investigation. `failure_causes.cause_record` reads these before the note rules; a
+surrogate reads Optiland's. A test fails on a Fail row with no recorded cause, except those in
+`tests/test_unit/fail_cause_exceptions.json`, each with its reason; that list may only shrink.
+**Why:** causes were guessed from note text, so 28 Optiland rows and 66 RayCrafter rows had none and
+WP3 could not count Fails by cause. Never invent a cause: unknown ones name the investigating issue.

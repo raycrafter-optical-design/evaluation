@@ -12,5 +12,19 @@
  "wavelengths_um": [
   0.52
  ],
- "lede": "A patent water-immersion objective from RayCrafter's Other catalogue, object in water, imaged at infinity. <strong>Four rows fail</strong>: three footprint rows at the front face and Zemax's settings row (RMSField aborts). Rays ray by ray and rays stopped match since the pupil-sign fix (<a href=\"https://github.com/raycrafter-optical-design/raycrafter/issues/325\">raycrafter #325</a>). The prescription, glass and focal length match."
+ "lede": "A patent water-immersion objective from RayCrafter's Other catalogue, object in water, imaged at infinity. <strong>Four rows fail</strong>: three footprint rows at the front face and Zemax's settings row (RMSField aborts). Rays ray by ray and rays stopped match since the pupil-sign fix (<a href=\"https://github.com/raycrafter-optical-design/raycrafter/issues/325\">raycrafter #325</a>). The prescription, glass and focal length match.",
+ "not_working": [
+  {
+   "what": "Footprint limits at the front face (Fail).",
+   "cause": "RayCrafter keeps rays that Zemax's aperture cuts, so the extremes are taken over different rays.",
+   "name": "footprint extremes over different rays",
+   "kind": "definition",
+   "rows": {
+    "raycrafter": [
+     "Footprint at surface 1 (front face (the lens in the water)): ray X and Y limits",
+     "Footprint at surface 1 (front face (the lens in the water)): largest radius"
+    ]
+   }
+  }
+ ]
 }
