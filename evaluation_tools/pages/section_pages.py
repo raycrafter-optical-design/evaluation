@@ -41,20 +41,17 @@ SECTION_TITLES = {
 
 SECTION_LEDES = {
     FROM_ZEMAX: (
-        "Designs made in Zemax. Can Optiland, and RayCrafter where it can load the file, read the "
-        "Zemax file and give what Zemax gives? Each count is of the rows of that tool's "
-        "comparison, as on the design's page."
+        "Testing the accuracy with which Optiland and RayCrafter can load Zemax files and "
+        "replicate its output."
     ),
     FROM_RAYCRAFTER: (
-        "Designs made in RayCrafter, grouped by what each tests. Does the Zemax file RayCrafter "
-        "exports give, in Zemax, what RayCrafter says it should? A design Zemax has not been run "
-        "on has no page yet."
+        "Do RayCrafter optical designs give the same results when exported to Zemax?"
     ),
     BLACKBOX_KIND: (
-        "A vendor's black-box lens, which only Zemax can trace, compared through a surrogate "
-        "fitted to rays through it. RayCrafter builds each design from its surrogate parts. "
-        "Optiland cannot read a vendor's Zemax black box (no program other than Zemax can), so it "
-        "is not compared. One sub-section for each black box, with its designs under it."
+        "Zemax can render vendors' lens prescriptions using encrypted \u201cblack boxes\u201d. "
+        "RayCrafter cannot import these, but it is possible to build surrogates of them via Zemax "
+        "that will import into RayCrafter. This page validates these so-called "
+        "\u201cwhite boxes\u201d."
     ),
 }
 

@@ -793,7 +793,8 @@ Also: the *Seidel coefficients, sizes* row fails because of the r^4 term (entry 
 
 **Tracked in:** [#81](https://github.com/raycrafter-optical-design/evaluation/issues/81)
 
-**Upstream:** not filed; no duplicate found (searched 2026-12-23). Reproduction: [`repro_real_image_height_robust_aiming.py`](repro_real_image_height_robust_aiming.py), run `python upstream/repro_real_image_height_robust_aiming.py`.
+**Upstream:** filed 2026-12-23: [#1451](https://github.com/optiland/optiland/issues/1451) (ours) and
+[PR #1465](https://github.com/optiland/optiland/pull/1465) (ours), open. Reproduction: [`repro_real_image_height_robust_aiming.py`](repro_real_image_height_robust_aiming.py), run `python upstream/repro_real_image_height_robust_aiming.py`.
 
 **Symptom:** the field angle is solved with a chief ray through the paraxial entrance pupil centre. With `set_aiming("robust")` the traced chief ray goes through the stop centre, so with pupil aberration a requested 6 mm lands at 6.0163 mm (singlet, stop 20 mm behind). RayCrafter re-solves the angle itself (raycrafter#204).
 
