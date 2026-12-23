@@ -5,7 +5,8 @@ A row is only set aside here if it passes checks, so that this cannot hide a fai
 
 * its note says how the definitions differ (not that a fault is the cause);
 * the tool gave a number (a refusal, or no number, still fails);
-* the same quantity is still scored like for like: for Optiland's own analyses by another row of
+* the same quantity is still scored like for like, and does not fail there (if it does, the
+  definition is not the whole difference): for Optiland's own analyses by another row of
   the table, for the focal length by Zemax's own rays.
 
 An analysis that means the same thing as Zemax's stays scored, however it is called:
@@ -33,9 +34,12 @@ LIKE_FOR_LIKE = {
     ),
     "Strehl ratio, FFTPSF as it comes": "Strehl ratio, FFTPSF, glass absorption",
 }
-SCORED = ("match", "partial", "fail")
+EXPLAINED = ("match", "partial")  # what the like-for-like row must come to
 # How such a row's note starts; a note that blames a fault instead leaves the row scored.
 DIFFERENT_MEANING = "A different meaning"
+
+# Starts the note of a row that stays scored because its like-for-like row fails too.
+NOT_ALL = "Only part of the difference is a different meaning: the like-for-like row fails too. "
 
 PARENT_FOCAL_LENGTH = (
     "A different definition: Zemax gives the parent parabola's focal length, RayCrafter the "
@@ -50,8 +54,8 @@ def set_aside(entry: dict) -> dict:
 
 def optiland_definitions(rows: list[dict]) -> list[dict]:
     """Optiland's rows, with its own analyses that define a quantity differently set aside
-    where the like-for-like row is in the table and scored."""
-    scored = [entry["label"] for entry in rows if entry["result"] in SCORED]
+    where the like-for-like row is in the table and does not fail."""
+    explained = [entry["label"] for entry in rows if entry["result"] in EXPLAINED]
 
     def differs(entry: dict) -> bool:
         partner = LIKE_FOR_LIKE.get(entry["label"])
@@ -59,10 +63,24 @@ def optiland_definitions(rows: list[dict]) -> list[dict]:
             partner
             and DIFFERENT_MEANING in entry["note"]
             and math.isfinite(entry.get("delta", math.nan))
-            and any(label.startswith(partner) for label in scored)
+            and any(label.startswith(partner) for label in explained)
         )
 
-    return [set_aside(entry) if differs(entry) else entry for entry in rows]
+    failing = [entry["label"] for entry in rows if entry["result"] == "fail"]
+
+    def judged(entry: dict) -> dict:
+        if differs(entry):
+            return set_aside(entry)
+        partner = LIKE_FOR_LIKE.get(entry["label"])
+        if (
+            partner
+            and DIFFERENT_MEANING in entry["note"]
+            and any(label.startswith(partner) for label in failing)
+        ):
+            return entry | {"note": NOT_ALL + entry["note"]}
+        return entry
+
+    return [judged(entry) for entry in rows]
 
 
 def focal_lengths_from_rays_mm(folder: Path) -> list[float]:

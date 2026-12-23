@@ -64,7 +64,7 @@
 },
 "optiland|from_zemax/SMOD4.5|RMS wavefront against field, RmsWavefrontErrorVsField as it comes": {
 "delta": 46.14163751514257,
-"result": "definition",
+"result": "fail",
 "route_b": 0.001
 },
 "optiland|from_zemax/SMOD4.5|RMS wavefront against field, from Optiland's OPD": {
@@ -94,7 +94,7 @@
 },
 "optiland|from_zemax/SMOD4.5|Strehl ratio, FFTPSF as it comes": {
 "delta": 0.9413017505124518,
-"result": "definition",
+"result": "fail",
 "route_b": 0.005
 },
 "optiland|from_zemax/SMOD4.5|Strehl ratio, FFTPSF, glass absorption and apodization divided out": {
@@ -144,7 +144,7 @@
 },
 "optiland|from_zemax/US005899585_Example01P|RMS wavefront against field, RmsWavefrontErrorVsField as it comes": {
 "delta": 4.034423219389801,
-"result": "definition",
+"result": "fail",
 "route_b": 0.001
 },
 "optiland|from_zemax/US005899585_Example01P|RMS wavefront against field, from Optiland's OPD": {
@@ -359,7 +359,7 @@
 },
 "optiland|from_zemax/paraxial_excitation_chamber|RMS wavefront against field, RmsWavefrontErrorVsField as it comes": {
 "delta": 7.82245024753492,
-"result": "definition",
+"result": "fail",
 "route_b": 0.001
 },
 "optiland|from_zemax/paraxial_excitation_chamber|RMS wavefront against field, from Optiland's OPD": {
@@ -384,7 +384,7 @@
 },
 "optiland|from_zemax/paraxial_excitation_chamber|Strehl ratio, FFTPSF as it comes": {
 "delta": 0.43372081888516817,
-"result": "definition",
+"result": "fail",
 "route_b": 0.005
 },
 "optiland|from_zemax/paraxial_excitation_chamber|Strehl ratio, FFTPSF, glass absorption divided out": {
@@ -544,7 +544,7 @@
 },
 "optiland|from_zemax/scan_and_tube_lens_20240508|RMS wavefront against field, RmsWavefrontErrorVsField as it comes": {
 "delta": 31.00801343552923,
-"result": "definition",
+"result": "fail",
 "route_b": 0.001
 },
 "optiland|from_zemax/scan_and_tube_lens_20240508|RMS wavefront against field, from Optiland's OPD": {
@@ -574,7 +574,7 @@
 },
 "optiland|from_zemax/scan_and_tube_lens_20240508|Strehl ratio, FFTPSF as it comes": {
 "delta": 0.9610654577550909,
-"result": "definition",
+"result": "fail",
 "route_b": 0.005
 },
 "optiland|from_zemax/scan_and_tube_lens_20240508|Strehl ratio, FFTPSF, glass absorption divided out": {

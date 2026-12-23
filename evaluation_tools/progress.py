@@ -145,7 +145,15 @@ def score(design_dir: Path) -> dict | None:
     try:
         with contextlib.redirect_stdout(io.StringIO()):
             entry = build_design(design_dir, write=False)
-    except (KeyError, TypeError, ValueError, AttributeError, IndexError, FileNotFoundError):
+    except (
+        SystemExit,
+        KeyError,
+        TypeError,
+        ValueError,
+        AttributeError,
+        IndexError,
+        FileNotFoundError,
+    ):
         return None
     own = "surrogate" if design_dir.parent.name == BLACKBOX else "optiland"
     return {
@@ -155,9 +163,10 @@ def score(design_dir: Path) -> dict | None:
     }
 
 
-def commits_of(root: Path, after: str | None = None) -> list[tuple[str, str]]:
-    """``(commit, date)`` of each commit of ``main`` that changed a design, oldest first."""
-    span = f"{after}..{BRANCH}" if after else BRANCH
+def commits_of(root: Path, after: str | None = None, last: str = BRANCH) -> list[tuple[str, str]]:
+    """``(commit, date)`` of each commit of ``main`` that changed a design, oldest first, up to
+    ``last``."""
+    span = f"{after}..{last}" if after else last
     log = git(root, "log", "--first-parent", "--reverse", "--format=%H %cI", span, "--", "designs")
     return [tuple(line.split()) for line in log.splitlines()]
 
@@ -251,6 +260,16 @@ def extended(root: Path, history: dict) -> dict:
         return history
     points = changes_only(history["points"] + score_commits(root, commits))
     return {"last_commit": commits[-1][0], "until": commits[-1][1], "points": points}
+
+
+def is_stale(root: Path) -> bool:
+    """Whether scoring every commit again gives other counts than the stored file has: the rules
+    have changed since it was written (30 s; ``publish_pages.py`` then refuses to publish)."""
+    history = read(root)
+    if not history["last_commit"]:
+        return False
+    again = changes_only(score_commits(root, commits_of(root, last=history["last_commit"])))
+    return again != history["points"]
 
 
 def refused_now(root: Path) -> set[str]:

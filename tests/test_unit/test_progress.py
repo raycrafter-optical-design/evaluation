@@ -94,6 +94,26 @@ def test_a_file_optiland_refuses_today_is_one_fail_at_every_date(tmp_path):
     assert drawn[OTHER] == before[OTHER]
 
 
+def test_a_history_scored_with_other_rules_is_stale(tmp_path, monkeypatch):
+    (tmp_path / "progress").mkdir()
+    counts = {LENS: {"optiland": [1, 0, 2]}}
+    stored = {"last_commit": "c", "until": "2026-12-01T00:00:00+00:00", "points": [point(counts)]}
+    (tmp_path / progress.HISTORY).write_text(json.dumps(stored))
+    monkeypatch.setattr(progress, "commits_of", lambda root, last: [(last, "a date")])
+    monkeypatch.setattr(progress, "score_commits", lambda root, commits: [point(counts)])
+    assert not progress.is_stale(tmp_path)
+    monkeypatch.setattr(progress, "score_commits", lambda root, commits: [point({})])
+    assert progress.is_stale(tmp_path)
+
+
+def test_a_design_whose_build_exits_is_not_scored(tmp_path, monkeypatch):
+    def exits(design_dir, write):
+        raise SystemExit("no single .zmx")
+
+    monkeypatch.setattr("evaluation_tools.build_summary.build_design", exits)
+    assert progress.score(tmp_path / "designs" / LENS) is None
+
+
 def test_a_design_with_no_scored_row_does_not_count_as_matching():
     counts = {LENS: {"optiland": [0, 0, 0]}, "from_zemax/b": {"optiland": [4, 0, 0]}}
     compared = progress_section.tool_counts(point(counts), "optiland")

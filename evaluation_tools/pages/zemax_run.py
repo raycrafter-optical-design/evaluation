@@ -357,7 +357,7 @@ def optiland_spot_rows(field_systems: list[dict], fields: list[dict]) -> list[di
                 unlit
                 or "A different meaning: the spot is about the chief ray, not the centroid, its "
                 "hexapolar rings count the pupil's edge too much, and rays an aperture stops do "
-                "not count. Set as Zemax's, Optiland's spot analysis matches",
+                "not count (no number where all are stopped). Set as Zemax's, Optiland's spot analysis matches",
                 skip_missing=True,
             ),
         ]
@@ -410,7 +410,8 @@ def optiland_wavefront_rows(field_systems: list[dict], other_wavelengths: list[d
                 "RMS wavefront against field, RmsWavefrontErrorVsField as it comes",
                 joined(as_it_comes, "optiland_own"),
                 joined(as_it_comes, "zemax"),
-                "A different meaning: piston and tilt are kept",
+                "A different meaning: piston and tilt are kept, and the rings of rays are weighted "
+                "evenly, which counts the pupil's edge too much",
             )
         )
     return rows
