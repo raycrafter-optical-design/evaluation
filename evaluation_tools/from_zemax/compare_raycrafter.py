@@ -56,6 +56,7 @@ from evaluation_tools.designs import single_file
 from evaluation_tools.differences import largest_size, worst_absolute
 from evaluation_tools.from_raycrafter import folds
 from evaluation_tools.from_raycrafter.blocked_rays import through
+from evaluation_tools.from_raycrafter.image_rays import drawn_rays
 from evaluation_tools.from_raycrafter.overlays import field_curvature_overlay
 from evaluation_tools.from_raycrafter.spot_convergence import (
     ray_fan_at_pupil_points,
@@ -64,6 +65,7 @@ from evaluation_tools.from_raycrafter.spot_convergence import (
 from evaluation_tools.from_raycrafter.strehl_evidence import strehl_on_zemax_grid
 from evaluation_tools.from_raycrafter.wavefront_map_fit import raycrafter_map_rms_waves
 from evaluation_tools.from_raycrafter.wavefront_map_nodes import map_is_too_coarse, node_comparison
+from evaluation_tools.from_zemax import collection
 from evaluation_tools.from_zemax import zemax_reference as zemax
 from evaluation_tools.from_zemax.analyze_raycrafter import SETTINGS_FILE, widen_paraxial_lenses
 from evaluation_tools.from_zemax.compare_optiland import area_weighted_rms, hexapolar_weights
@@ -81,6 +83,7 @@ from evaluation_tools.from_zemax.pupil_share import pupil_share
 from evaluation_tools.from_zemax.raycrafter_rays_focus import (
     rays_one_by_one,
     through_focus_of_field,
+    zemax_rays_at_image,
 )
 from evaluation_tools.from_zemax.zemax_settings import planned_systems
 from evaluation_tools.grid_distortion_plot import grid_distortion_comparison_figure
@@ -618,6 +621,7 @@ def compare_fields(bench: Bench, design_dir: Path, system: str | None = None) ->
     # RayCrafter's spots drawn with Zemax's rings, so that its rays pair with Zemax's one by one
     rings = run["settings"]["sampling"].get("ray_rings")
     spots = bench.spots(rings=rings) if rings else []
+    collection_optic = collection.settings(design_dir) is not None
     stopped_at_deg = {
         float(row["field"]): abs(float(angle))
         for row, angle in zip(numbers, angles)
@@ -743,6 +747,17 @@ def compare_fields(bench: Bench, design_dir: Path, system: str | None = None) ->
             entry["rays_by_ray"] = rays_one_by_one(
                 spots[index], rays[number["field"]], description, rings
             ) | {"field": float(field)}
+            if collection_optic:  # its footprint on the detector (evaluation #225, WP3d)
+                entry["detector_footprint"] = collection.detector_entry(
+                    float(field),
+                    collection.footprint_size(*drawn_rays(spots[index])[:, :2].T),
+                    collection.footprint_size(
+                        *zemax_rays_at_image(rays[number["field"]], description)[
+                            through(rays[number["field"]]), :2
+                        ].T
+                    ),
+                    "raycrafter",
+                )
         if "with_apertures" not in entry:  # Zemax's operand counts the rays that apertures stop
             focus = through_focus_of_field(bench, index, number["field"], folder, description)
             if focus is not None:
@@ -807,6 +822,13 @@ def compare_fields(bench: Bench, design_dir: Path, system: str | None = None) ->
                 bench, index, details, number["exit_pupil_position_mm"]
             )
         result["fields"].append(entry)
+    if collection_optic:  # its footprints on the surfaces that matter (evaluation #225, WP3d)
+        result["surface_footprints"] = collection.raycrafter_surface_footprints(
+            bench,
+            design_dir,
+            system,
+            {row["field"]: index for row, index in zip(numbers, indices)},
+        )
     return result
 
 

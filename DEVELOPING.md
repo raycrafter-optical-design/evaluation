@@ -57,7 +57,8 @@ evaluation_tools/
   pop_comparison.py        checks a design's POP result (round pupil, sampling, the rays' cutoff), compares its
                            MTF with RayCrafter's and Zemax's two, writes raycrafter_analysis/pop/ (json, plots)
   retired.py               reads progress/retired.json; load_results drops the retired fields and quantities from a
-                           design's results wherever they are scored, and note_html says so on the page
+                           design's results wherever they are scored, export_retired a whole superseded export,
+                           without_retired_rows the rows retired by a word of their title, and note_html says so
   progress.py              scores the results of every past commit with today's rules, into progress/history.json
                            (--rescore after a rule changes); pages/progress_section.py makes the charts of it
   scoreboard.py            prints the landing page's counts and every row that does not match
@@ -121,6 +122,8 @@ evaluation_tools/
     pupil_share.py           the share of a hexapolar pupil that gets through, with the range its
                              rings allow (evaluation #59)
     compare_optiland.py, compare_raycrafter.py   each tool against that run
+    collection.py            a collection optic's numbers (design.json "collection"): its footprint on the detector
+                             and on the surfaces that matter, from Zemax's run (#225, WP3d)
     raycrafter_rays_focus.py  Zemax's saved rays and RMS-spot-against-focus curves paired with RayCrafter's, for
                              compare_raycrafter.compare_fields (black boxes too): each field's `rays_by_ray` and
                              `through_focus`, and each other wavelength's `rays_by_ray` (evaluation #180)
@@ -226,6 +229,7 @@ evaluation_tools/
                            Strehl rows where its Huygens PSF disagrees with its wavefront map, #84),
                            opd_probe_rows.py (the ideal-lens probe's rows),
                            footprint_section.py (the footprint diagram's rows and figures),
+                           collection_rows.py (a collection optic's collection and footprint rows),
                            seidel_section.py, zernike_section.py and spider_section.py (the Seidel,
                            Zernike and spider rows),
                            evaluation_plane_section.py (the evaluation plane's rows),

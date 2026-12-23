@@ -17,7 +17,7 @@ import math
 import numpy as np
 
 from evaluation_tools.differences import largest, worst_absolute, worst_relative_percent
-from evaluation_tools.pages import definitions, tolerances, zemax_run_cases
+from evaluation_tools.pages import collection_rows, definitions, tolerances, zemax_run_cases
 from evaluation_tools.pages.rows import (
     DETAIL_MARK,
     failed,
@@ -147,6 +147,7 @@ def optiland_rows(results: dict) -> list[dict]:
         if with_distortion:
             rows += distortion_rows(with_distortion)
         rows += seidel_rows(field_systems)
+        rows += collection_rows.optiland_collection_rows(field_systems)  # evaluation #225
     if "own_fields_afocal" in results:
         rows += zemax_run_cases.afocal_rows(results["own_fields_afocal"])
     return definitions.optiland_definitions(rows)

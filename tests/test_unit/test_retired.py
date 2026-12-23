@@ -132,9 +132,20 @@ def test_the_committed_list_names_real_designs_and_fields():
     for case in entries:
         folder = REPO_ROOT / "designs" / case["design"]
         assert (folder / "design.json").exists(), case["design"]
-        assert case["quantities"] in (retired.ALL, retired.DIFFRACTION)
+        assert case["quantities"] in (retired.ALL, retired.DIFFRACTION, retired.ROWS)
         assert case["kind"] in ("a", "b")
         assert len(case["reason"]) <= 300, case["design"]  # it is shown on the page
+        if case["quantities"] == retired.ROWS:
+            assert case["rows"] and "fields" not in case, case["design"]
+            continue
+        if "zmx_sha256" in case:  # a whole export, set aside in superseded/ when it was replaced
+            assert "fields" not in case, case["design"]
+            records = list(folder.glob("superseded/*/zmx_export.json"))
+            assert any(
+                json.loads(path.read_text(encoding="utf-8"))["zmx_sha256"] == case["zmx_sha256"]
+                for path in records
+            ), f"{case['design']}: no superseded export {case['zmx_sha256'][:8]}"
+            continue
         for name in case["fields"]:
             value = retired.field_number(name)
             unit = name.split()[-1]
@@ -150,3 +161,105 @@ def test_the_committed_list_names_real_designs_and_fields():
 def test_the_oaps_whole_retired_field_is_named_for_their_header():
     assert retired.whole_fields("from_zemax/thorlabs_oap_MPD129-G01") == ["1 deg"]
     assert retired.whole_fields("from_raycrafter/cylinder_pcx") == []  # diffraction only
+
+
+def rows_entry(design, words):
+    return {
+        "design": design,
+        "rows": words,
+        "quantities": retired.ROWS,
+        "kind": "a",
+        "reason": "A collector forms no image.",
+        "date": "2026-12-23",
+    }
+
+
+def verdict(label, result):
+    return {"label": label, "result": result}
+
+
+def test_retired_rows_go_by_a_word_of_their_title_for_both_tools(tmp_path):
+    key = "from_zemax/collector"
+    write_list(tmp_path, rows_entry(key, ["wavefront", "MTF"]))
+    folder = design_dir(tmp_path, key)
+    words = retired.retired_row_words(folder, tmp_path)
+    rows = [
+        verdict("Wavefront against Zemax's Wavefront Map, node by node, every field", "fail"),
+        verdict("MTF, tangential and sagittal, every field", "partial"),
+        verdict("Rays at the image, ray by ray", "match"),
+    ]
+    assert [row["label"] for row in retired.without_retired_rows(rows, words)] == [
+        "Rays at the image, ray by ray"
+    ]
+    other = design_dir(tmp_path, "from_zemax/another")
+    assert retired.without_retired_rows(rows, retired.retired_row_words(other, tmp_path)) == rows
+
+
+def test_retiring_rows_makes_no_step_in_the_history(tmp_path):
+    # Before: the file had a wavefront row (failing at first, then matching); after: it is gone.
+    key = "from_zemax/collector"
+    write_list(tmp_path, rows_entry(key, ["wavefront"]))
+    words = retired.retired_row_words(design_dir(tmp_path, key), tmp_path)
+    rays = verdict("Rays at the image, ray by ray", "match")
+    history = [
+        [rays, verdict("Wavefront against Zemax's Wavefront Map, node by node", "fail")],
+        [rays, verdict("Wavefront against Zemax's Wavefront Map, node by node", "match")],
+        [rays],  # the date the rows were retired: no such row any more
+    ]
+    scored = [tally_counts(retired.without_retired_rows(rows, words)) for rows in history]
+    assert scored[0] == scored[1] == scored[2]
+
+
+def test_a_retired_export_is_not_scored_at_any_date(tmp_path):
+    # A design made in RayCrafter whose export was replaced: its old comparison, read again at
+    # any past date, gives no counts, as if Zemax had not been run; the new export is scored.
+    key = "from_raycrafter/plate"
+    write_list(
+        tmp_path,
+        {
+            "design": key,
+            "zmx_sha256": "old",
+            "quantities": "all",
+            "kind": "a",
+            "reason": "Not realistic use.",
+            "date": "2026-12-23",
+        },
+    )
+    folder = design_dir(tmp_path, key)
+    assert retired.export_retired({"zmx_sha256": "old"}, folder, tmp_path)
+    assert retired.export_retired({"zmx_sha256": "new"}, folder, tmp_path) is None
+    assert retired.export_retired({}, folder, tmp_path) is None
+    # field entries are not touched by an export's entry
+    results = {"zmx_sha256": "old", "fields": [{"field": 0.0, "strehl": {"zemax": 0.001}}]}
+    assert retired.without_retired(results, folder, tmp_path) is results
+
+
+def test_the_old_plate_in_water_is_retired_and_the_new_one_is_not():
+    folder = REPO_ROOT / "designs" / "from_raycrafter" / "plate_tilt_in_water"
+    old = (
+        folder
+        / "superseded"
+        / "5f368290_4285ed8b"
+        / "raycrafter_analysis"
+        / "zemax_comparison.json"
+    )
+    assert retired.export_retired(json.loads(old.read_text(encoding="utf-8")), folder)
+    record = json.loads((folder / "zmx_export.json").read_text(encoding="utf-8"))
+    assert retired.export_retired({"zmx_sha256": record["zmx_sha256"]}, folder) is None
+
+
+def test_the_collectors_wavefront_rows_are_retired():
+    folder = REPO_ROOT / "designs" / "from_zemax" / "twinkle_collection"
+    words = retired.retired_row_words(folder)
+    kept = retired.without_retired_rows(
+        [
+            verdict("Wavefront against Zemax's Wavefront Map, node by node, every field", "match"),
+            verdict("Footprint on the detector, every field", "match"),
+            verdict("Share of the light that gets through", "match"),
+        ],
+        words,
+    )
+    assert [row["label"] for row in kept] == [
+        "Footprint on the detector, every field",
+        "Share of the light that gets through",
+    ]

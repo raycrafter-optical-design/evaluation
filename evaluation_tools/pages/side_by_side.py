@@ -99,16 +99,29 @@ QUANTITIES: list[Quantity] = [
         optiland={"Rays stopped by apertures, ray by ray": "every traced ray"},
         raycrafter={"Ray fan: pupil points with a ray in one program only, every field": "ray fan"},
     ),
+    # A collection optic's collection and footprints (evaluation #225, WP3d): Optiland's share
+    # is of Zemax's own rays, RayCrafter's from its vignetting analysis.
     Quantity(
         "Share of the light that gets through",
+        optiland={"Share of the light that gets through": "Zemax's rays"},
         raycrafter={
             "Share of the light that gets through": "",
             "Extra fields: share of the light that gets through": "extra fields",
         },
     ),
     Quantity(
+        "Footprint on the detector",
+        optiland={"Footprint on the detector, every field": ""},
+        raycrafter={"Footprint on the detector, every field": ""},
+    ),
+    Quantity(
         "Largest ray radius on every surface",
         optiland={"Largest ray radius on every surface": ""},
+        raycrafter={
+            "Footprint on the surfaces that matter, fields with no ray stopped": (
+                "surfaces that matter, fields with no ray stopped"
+            )
+        },
     ),
     Quantity("RMS spot of Zemax's rays", optiland={"RMS spot of the same rays": ""}),
     Quantity(
