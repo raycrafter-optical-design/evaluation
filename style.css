@@ -100,6 +100,23 @@ details figure { opacity: .9; }
 /* A full verdict table, closed by default: the partial and fail rows are shown outside it. */
 details.drilldown { border: 1px solid var(--rule); border-radius: 6px; padding: .6rem 1rem; margin: .8rem 0; background: var(--surface); }
 details.drilldown summary { color: var(--accent); }
+/* The made-in-RayCrafter page: a drill-down for each group of designs, its counts in the summary,
+   under a jump list of the groups and "Open all" / "Close all" (pages/section_pages.py) */
+details.design-group { padding: .5rem .8rem; scroll-margin-top: 1rem; }
+details.design-group > summary { list-style: none; display: flex; flex-wrap: wrap; align-items: baseline; gap: .2rem 1rem; color: var(--ink); }
+details.design-group > summary::before { content: "\25B8"; color: var(--accent); }
+details.design-group[open] > summary::before { content: "\25BE"; }
+details.design-group > summary::-webkit-details-marker { display: none; }
+details.design-group > summary b { font-size: 16px; }
+details.design-group .group-n { color: var(--muted); font-weight: 500; }
+details.design-group .rows-line { font: 400 14.5px/1.4 var(--font-body); }
+details.design-group .scroll { margin-top: .5rem; }
+.group-jump { margin: 1rem 0; }
+.group-jump ul { columns: 2 18rem; column-gap: 2rem; margin: .5rem 0 0; padding-left: 1.2rem; font-size: 15px; }
+.group-jump li { break-inside: avoid; }
+.group-jump li .count { font-size: 14px; margin-left: .3rem; }
+.group-buttons { display: flex; flex-wrap: wrap; align-items: baseline; gap: .4rem .8rem; font-size: 14.5px; color: var(--muted); }
+.group-buttons button { font: 500 14px/1.2 var(--font-display); color: var(--accent); background: var(--surface); border: 1px solid var(--rule); border-radius: 4px; padding: .3rem .7rem; cursor: pointer; }
 code, kbd { font-family: var(--font-mono); font-size: .9em; background: var(--code-bg); padding: .08em .35em; border-radius: 3px; }
 pre { font: 13px/1.5 var(--font-mono); background: var(--code-bg); padding: 1rem; border-radius: 6px; overflow-x: auto; }
 #viewer { position: relative; width: 100%; aspect-ratio: 16 / 9; max-width: 100%; border: 1px solid var(--rule); border-radius: 6px; overflow: hidden; background: #dfe7ec; }
@@ -142,7 +159,6 @@ footer { padding-top: 2rem; color: var(--muted); font-size: 14px; }
 /* At a glance: each tool's counts, coloured as the chips are: match, partial, fail. */
 table.glance td { vertical-align: middle; }
 table.glance td:first-child { width: 42%; }
-table.glance tr.group-row th { background: var(--bg); color: var(--ink); font-size: 13px; padding-top: 1rem; }
 table.glance td .src { margin-top: .15rem; }
 .glance-row { display: flex; flex-wrap: wrap; align-items: baseline; gap: .1rem 1rem; padding: .15rem 0; font-variant-numeric: tabular-nums; }
 .tool-label { font: 600 11px/1 var(--font-display); letter-spacing: .06em; text-transform: uppercase; color: var(--muted); min-width: 5.8rem; }

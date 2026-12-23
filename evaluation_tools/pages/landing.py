@@ -144,10 +144,13 @@ def is_waiting(entry: dict) -> bool:
     return False
 
 
-def glance_row_html(entry: dict, records: list[dict] | None = None, depth: int = 2) -> str:
+def glance_row_html(
+    entry: dict, records: list[dict] | None = None, depth: int = 2, anchor: str = ""
+) -> str:
     """One design's row: its title, linked to its page, with its one-line summary under it, and
     each tool's counts, each with its main cause under it where ``records`` (every record of
-    ``failures_page.collect``) are given; ``depth`` is how far down the page is."""
+    ``failures_page.collect``) are given; ``depth`` is how far down the page is. ``anchor``, where
+    given, is the row's ``id``, so that a link can point at it."""
     title = html.escape(entry["design"]["title"])
     summary = html.escape(entry["design"]["summary"])
     if is_waiting(entry):
@@ -188,14 +191,11 @@ def glance_row_html(entry: dict, records: list[dict] | None = None, depth: int =
             f'<a href="{html.escape(page_link(entry))}#zemax-disagrees">'
             f"{html.escape(entry['zemax_spread'])}</a></span>"
         )
+    row_id = f' id="{html.escape(anchor)}"' if anchor else ""
     return (
-        f'    <tr><td>{link}<span class="src">{summary}</span>{spread}</td><td>{counts}</td></tr>'
+        f"    <tr{row_id}><td>{link}"
+        f'<span class="src">{summary}</span>{spread}</td><td>{counts}</td></tr>'
     )
-
-
-def group_row_html(heading: str) -> str:
-    """A heading row spanning the table."""
-    return f'    <tr class="group-row"><th colspan="2">{html.escape(heading)}</th></tr>'
 
 
 def group_key(entry: dict) -> str | None:
