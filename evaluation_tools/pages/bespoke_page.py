@@ -24,13 +24,12 @@ from evaluation_tools.pages.comparison import (
     verdict_rows_html,
     verdicts,
 )
-from evaluation_tools.pages.concise import more_html, split_more
 from evaluation_tools.pages.design_layout import move_layout_first, move_section_before
 from evaluation_tools.pages.downloads import insert_downloads
+from evaluation_tools.pages.not_working_box import box_html
 from evaluation_tools.pages.output import write_page
 from evaluation_tools.pages.progress_section import insert_design_progress
-from evaluation_tools.pages.row_links import link_label
-from evaluation_tools.pages.upstream_links import link_upstream_issues, upstream_links_html
+from evaluation_tools.pages.upstream_links import link_upstream_issues
 from evaluation_tools.raycrafter_label import raycrafter_label
 
 
@@ -60,74 +59,6 @@ def lens_rows_html(rows: list[dict]) -> str:
             + "</tr>"
         )
     return "\n".join(out)
-
-
-AGAINST_OUR_RUN = "Every failing row of the tables below, against our own Zemax run."
-
-
-def not_working_html(failing: dict[str, list[dict]], footnote: str = AGAINST_OUR_RUN) -> str:
-    """The box at the top of the page: every failing row of each tool, from the verdicts.
-
-    ``failing`` maps a tool's name to its failing rows (``zemax_run_page.failing_rows``), and
-    ``footnote`` says what they are. Empty if nothing fails.
-    """
-    items = "".join(
-        f"<li>{tool}: {link_label(html.escape(entry['label']), entry['label'], tool.lower())}, "
-        f"{html.escape(entry['what'])}</li>"
-        for tool, entries in failing.items()
-        for entry in entries
-    )
-    if not items:
-        return ""
-    return (
-        '<section id="not-working" style="padding-block:1.4rem .4rem;border-bottom:0">'
-        '<div class="callout"><strong class="h">Not working on this page</strong>'
-        f"<ul>{items}</ul>"
-        f'<p class="src">{footnote}</p>'
-        "</div></section>\n\n"
-    )
-
-
-def known_causes_items(design: dict) -> str:
-    """The list items of what is known about the failures, written by hand in ``design.json``
-    (``not_working``: what and cause, with detail and issue where there are any); empty if
-    there are none.
-
-    Raises
-    ------
-    ValueError
-        If an item has no ``what`` or no ``cause``, naming the design.
-    """
-    items = []
-    for number, item in enumerate(design.get("not_working", []), start=1):
-        missing = [key for key in ("what", "cause") if not item.get(key)]
-        if missing:
-            raise ValueError(
-                f"{design.get('name', '?')}: not_working item {number} in design.json has no "
-                f"{' or '.join(missing)}"
-            )
-        shown, hidden = split_more(item.get("detail", ""))
-        issue = item.get("issue")
-        items.append(
-            f"<li><b>{item['what']}</b> {shown} "
-            f"<i>Cause: {item['cause']}</i> "
-            f"{upstream_links_html(issue) if issue else ''}"
-            f"{more_html(hidden)}</li>"
-        )
-    return "".join(items)
-
-
-def known_causes_html(design: dict) -> str:
-    """The box "What we know about them" below the "Not working" box (``known_causes_items``);
-    empty if the design has nothing written."""
-    items = known_causes_items(design)
-    if not items:
-        return ""
-    style = "padding-block:0 .4rem;border-bottom:0"
-    return (
-        f'<section id="known-causes" style="{style}"><div class="callout info">'
-        f'<strong class="h">What we know about them</strong><ul>{items}</ul></div></section>'
-    )
 
 
 def versions_text(design: dict, results: dict, raycrafter_results: dict | None) -> str:
@@ -232,7 +163,7 @@ def build_design(design_dir: Path, write: bool = True) -> dict:
     )
     template = template_verdicts_drilldown(template, rows)
     if run:  # the box of what fails comes straight after the header, above the layout
-        box = not_working_html(run["failing"]) + known_causes_html(design)
+        box = box_html(design, run["not_matching"], design_dir=design_dir)
         template = template.replace("</header>\n", "</header>\n\n" + box, 1)
     page = (
         template.replace("@@ZEMAX_RUN@@", run["html"] if run else "")

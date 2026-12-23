@@ -14,9 +14,9 @@ from evaluation_tools.from_raycrafter.folds import (
     zemax_layouts,
 )
 from evaluation_tools.pages.concise import more_html, split_more
-from evaluation_tools.pages.row_links import link_label
-from evaluation_tools.pages.rows import failure_phrase, infinite_in_both
-from evaluation_tools.pages.zemax_run_page import figure_html
+from evaluation_tools.pages.not_working_box import box_html
+from evaluation_tools.pages.rows import infinite_in_both
+from evaluation_tools.pages.zemax_run_page import figure_html, not_matching_rows
 
 ISSUES = "https://github.com/raycrafter-optical-design/raycrafter/issues"
 SIDE_VIEW = "view_x0_y0"  # shown at the top of every page made in RayCrafter
@@ -47,23 +47,22 @@ def tested_html(design: dict) -> str:
 """
 
 
-def not_working_html(design: dict, rows: list[dict]) -> str:
-    """The box at the top of a page: every failing row, and what is known about the failures
-    (``findings`` in ``design.json``, the design's own HTML, as its lede is, so that links in it
-    are links). Empty if nothing fails."""
-    failing = [entry for entry in rows if entry["result"] == "fail"]
-    if not failing:
-        return ""
-    items = "".join(
-        f"<li>{link_label(html.escape(entry['label']), entry['label'])}: "
-        f"{html.escape(failure_phrase(str(entry['difference']), entry.get('note', '')))}</li>"
-        for entry in failing
-    )
+def not_working_html(design: dict, rows: list[dict], design_dir: Path | None = None) -> str:
+    """The box at the top of a page (``not_working_box.box_html``): every Fail, grouped by
+    problem, with what ``design.json`` knows of each (``not_working``), and ``findings`` (the
+    design's own HTML, as its lede is, so that links in it are links). Empty if nothing fails
+    and nothing is written."""
+    not_matching = not_matching_rows(rows)
     findings = "".join(f"<p>{text}</p>" for text in design.get("findings", []))
-    return (
-        '<section style="border-bottom:0;padding-bottom:0">'
-        '<div class="callout"><strong class="h">Not working on this page</strong>'
-        f"<ul>{items}</ul>{findings}</div></section>"
+    if not any(entry["result"] == "fail" for entry in not_matching):
+        findings = ""  # as before: the findings explain Fails
+    return box_html(
+        design,
+        {"RayCrafter": not_matching},
+        "Every Fail of the tables below, grouped by problem.",
+        design_dir,
+        link_tools={"RayCrafter": ""},
+        findings=findings,
     )
 
 

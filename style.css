@@ -233,3 +233,27 @@ figure.progress-chart.enlarged { position: fixed; inset: 2vmin; z-index: 50; dis
 .progress-plate .series { fill: none; stroke-width: 2; }
 .progress-plate .brush { fill: var(--accent); opacity: .15; }
 .progress-tip { position: absolute; top: 14px; pointer-events: none; white-space: nowrap; font-size: 13px; line-height: 1.45; background: var(--surface); border: 1px solid var(--rule); border-radius: 4px; padding: .35rem .6rem; }
+
+/* Problems, not rows (#225): the landing page's "Why Optiland and RayCrafter differ", the
+   problem headline on tiles and section pages, and the cause line under a design's counts. */
+#why-differ .why-tool { background: var(--surface); border: 1px solid var(--rule); border-radius: 6px; padding: .8rem 1.1rem .4rem; margin: 1rem 0; }
+#why-differ h3 { margin: .1rem 0 .5rem; font-size: 1.15rem; }
+table.why td, table.why th { padding: .4rem .6rem; }
+table.why td.spawn { white-space: nowrap; font-weight: 600; color: var(--bad); }
+table.why td.designs { font-size: 14px; }
+table.why tr.loose td { color: var(--muted); }
+.kind { font-size: 14px; font-style: italic; color: var(--muted); white-space: nowrap; }
+.residual { font-size: 15.5px; margin: .6rem 0 .3rem; }
+.tool-summary { margin: .5rem 0 .7rem; }
+.tool-summary .tool-label { display: block; margin-bottom: .15rem; }
+.headline { font-weight: 600; line-height: 1.35; }
+.rows-line { font-size: 14px; color: var(--muted); line-height: 1.4; }
+.rows-line .count { font-weight: 500; margin-right: .5rem; }
+.why-note { font-size: 14px; color: var(--muted); }
+.cause-row { font-size: 14px; color: var(--ink); padding: 0 0 .35rem 6.8rem; line-height: 1.4; }
+.section-summary { background: var(--surface); border: 1px solid var(--rule); border-radius: 6px; padding: .8rem 1.1rem; margin: 1.2rem 0; }
+/* The "Not working" box: one item for each problem, its rows on one line. */
+#not-working li.problem { margin-bottom: .55rem; }
+#not-working .spawn { font-weight: 600; color: var(--bad); white-space: nowrap; }
+#not-working .spawn.partial { color: var(--warn); }
+#not-working .why { margin-top: .15rem; }

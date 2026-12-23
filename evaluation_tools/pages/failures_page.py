@@ -19,7 +19,7 @@ from collections import Counter
 from datetime import date
 from pathlib import Path
 
-from evaluation_tools import failures_plots, problem_names
+from evaluation_tools import failures_plots
 from evaluation_tools.failure_causes import (
     GROUPS,
     LINEAR_MAPPING,
@@ -28,7 +28,7 @@ from evaluation_tools.failure_causes import (
     quantity_of,
     recorded_causes,
 )
-from evaluation_tools.pages import site_frame
+from evaluation_tools.pages import site_frame, why_differ
 from evaluation_tools.pages.comparison import STATUS_CLASS, STATUS_LABEL
 from evaluation_tools.pages.landing import page_link
 from evaluation_tools.pages.output import write_page
@@ -172,23 +172,7 @@ def cause_header_html(records: list[dict]) -> str:
     first = records[0]
     fails = sum(r["result"] == "fail" for r in records)
     partials = len(records) - fails
-    issue = first["issue"]
-    if (
-        issue
-        and problem_names.is_known(issue)
-        and first["cause_name"] == problem_names.name_of(issue)
-    ):
-        name = problem_names.label_html(issue, depth=1)
-    elif issue:  # a note's rule (Zemax's linear pupil mapping, ...) that cites an issue
-        url = problem_names.tag_of(issue)[1] if problem_names.is_known(issue) else ""
-        url = url or problem_names.github_url(issue)
-        url = url if url.startswith("http") else f"../{url}"
-        name = (
-            f"{html.escape(first['cause_name'])} ("
-            f'<a href="{html.escape(url)}">{html.escape(issue)}</a>)'
-        )
-    else:
-        name = html.escape(first["cause_name"])
+    name = why_differ.cause_name_html(first["cause_name"], first["issue"], depth=1)
     kind = (
         f' <span class="src">{html.escape(first["cause_kind"])}</span>'
         if first["cause_kind"]
@@ -295,19 +279,37 @@ def build_figures(records: list[dict], folder: Path) -> dict[str, dict[str, str]
 
 
 def tile_html(records: list[dict]) -> str:
-    """The landing page's tile: RayCrafter's partial and fail rows and how many have no cause."""
-    mine = [r for r in records if r["tool"] == "raycrafter" and r["result"] != "unsure"]
-    fails = sum(r["result"] == "fail" for r in mine)
-    unexplained = sum(r["cause"] == NONE for r in mine)
+    """The landing page's tile: for each tool the page has a tab for, its problems (causes) and
+    its partial and fail rows, and how many have no cause recorded (in muted ink: a gap in the
+    record, not a failure of its own)."""
+    lines = []
+    problems = 0
+    unexplained = 0
+    for tool, name in scoreboard().TOOLS:
+        mine = [r for r in records if r["tool"] == tool and r["result"] != "unsure"]
+        if not mine:
+            continue
+        fails = sum(r["result"] == "fail" for r in mine)
+        causes = len(why_differ.problems_of(mine))
+        problems += causes
+        unexplained += sum(r["cause"] == NONE for r in mine)
+        lines.append(
+            f'<div class="tool-summary"><span class="tool-label">{name}</span>'
+            f'<div class="headline">{why_differ.plural(causes, "cause")} → '
+            f'<span class="count bad">{fails} fail</span>, '
+            f'<span class="count warn">{len(mine) - fails} partial</span> rows</div></div>'
+        )
+    if unexplained:
+        lines.append(
+            f'<p class="count-extra">{why_differ.plural(unexplained, "row")} with no cause '
+            "recorded</p>"
+        )
     return (
         '<a class="tile" href="failures/index.html"><h2>Failures by cause</h2>'
-        f'<span class="n">{len(mine)} <small>rows</small></span>'
-        "<p>RayCrafter's partial and fail rows, by quantity and by what they are due to.</p>"
-        f'<div class="glance-row"><span class="tool-label">RayCrafter</span>'
-        f'<span class="count bad">{fails} fail</span>'
-        f'<span class="count warn">{len(mine) - fails} partial</span></div>'
-        f'<div class="glance-row"><span class="tool-label">No cause recorded</span>'
-        f'<span class="count bad">{unexplained} rows</span></div></a>'
+        f'<span class="n">{problems} <small>causes</small></span>'
+        "<p>Every partial and fail row of each tool, grouped by what it is due to.</p>"
+        + "".join(lines)
+        + "</a>"
     )
 
 

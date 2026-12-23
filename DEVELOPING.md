@@ -233,6 +233,12 @@ evaluation_tools/
                            and the landing page's one-line note; verdicts and tolerances untouched),
                            zemax_pop_section.py (its part for Zemax's Physical Optics Propagation MTF, from pop_mtf.json),
                            landing.py (table rows), home_page.py, section_pages.py, site_frame.py,
+                           why_differ.py (problems, not rows, #225: the landing page's "Why Optiland and
+                           RayCrafter differ" panel, the problem headlines of the tiles and section pages, the
+                           main cause under each design's counts, and what would remain if the problems
+                           reported were fixed), not_working_box.py (a design page's "Not working" box: one
+                           item per problem, "1 problem → N Fails" and its rows, with Zemax's own numbers at a
+                           field where design.json's not_working entry names one, `zemax_field`),
                            upstream_page.py, redirects.py, upstream_links.py,
                            design_layout.py (moves a page's layout section to its top),
                            page_wrapper.html

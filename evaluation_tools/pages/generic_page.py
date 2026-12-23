@@ -20,14 +20,6 @@ from pathlib import Path
 
 from evaluation_tools.designs import load_json
 from evaluation_tools.pages import zemax_run_page, zemax_spread
-from evaluation_tools.pages.bespoke_page import (
-    AGAINST_OUR_RUN,
-    known_causes_html,
-    known_causes_items,
-)
-from evaluation_tools.pages.bespoke_page import (
-    not_working_html as bespoke_not_working_html,
-)
 from evaluation_tools.pages.comparison import (
     evaluate_rows,
     format_value,
@@ -39,6 +31,7 @@ from evaluation_tools.pages.comparison import (
 )
 from evaluation_tools.pages.design_layout import move_layout_first, move_section_before
 from evaluation_tools.pages.downloads import insert_downloads
+from evaluation_tools.pages.not_working_box import AGAINST_OUR_RUN, box_html
 from evaluation_tools.pages.output import write_page
 from evaluation_tools.pages.progress_section import insert_design_progress
 from evaluation_tools.pages.upstream_links import link_upstream_issues
@@ -136,28 +129,17 @@ def raycrafter_layout_html(design_dir: Path) -> str:
 
 
 def not_working_html(
-    design: dict, failing: dict[str, list[dict]] | None, zemax_run: bool = True
+    design: dict,
+    not_matching: dict[str, list[dict]] | None,
+    zemax_run: bool = True,
+    design_dir: Path | None = None,
 ) -> str:
-    """The box at the top of the page.
-
-    The "Not working" box is the failing rows of every table (``failing``, from the verdicts), as
-    it is on every page: it cannot disagree with them. What is known about the failures, written
-    by hand in ``design.json`` (``not_working``: what, detail, cause, issue), follows in a box of
-    its own, "What we know about them". Without a Zemax run, ``failing`` is RayCrafter's refusal
-    of the file where it refuses it (``zemax_run=False``), else None: then the hand-written list
-    alone is shown, as the old box.
-    """
-    if failing is None:
-        lis = known_causes_items(design)
-        if not lis:
-            return ""
-        return (
-            '<section id="not-working" style="padding-block:1.4rem .4rem;border-bottom:0">'
-            '<div class="callout"><strong class="h">Not working on this page</strong>'
-            f"<ul>{lis}</ul></div></section>"
-        )
-    footnote = AGAINST_OUR_RUN if zemax_run else "Every failing row of the tables below."
-    return bespoke_not_working_html(failing, footnote) + known_causes_html(design)
+    """The box at the top of the page (``not_working_box.box_html``): every Fail of every
+    table, grouped by problem, with what the design's page knows of each. ``not_matching`` is
+    each tool's partial and fail rows; without a Zemax run, RayCrafter's refusal of the file
+    where it refuses it (``zemax_run=False``), else None: then the hand-written list alone."""
+    footnote = AGAINST_OUR_RUN if zemax_run else "Every Fail of the tables below, by problem."
+    return box_html(design, not_matching or {}, footnote, design_dir)
 
 
 def navigation_html(body: str) -> str:
@@ -269,8 +251,9 @@ def build_design(design_dir: Path, write: bool = True) -> dict:
             "@@NOT_WORKING@@",
             not_working_html(
                 design,
-                run["failing"] if run else refused["failing"] if refused else None,
+                run["not_matching"] if run else refused["not_matching"] if refused else None,
                 zemax_run=bool(run),
+                design_dir=design_dir,
             ),
         )
         .replace("@@BODY@@", body)

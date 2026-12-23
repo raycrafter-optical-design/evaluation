@@ -15,17 +15,18 @@ from datetime import date
 from pathlib import Path
 
 from evaluation_tools.designs import BLACKBOX, FROM_RAYCRAFTER, FROM_ZEMAX
-from evaluation_tools.pages import site_frame
+from evaluation_tools.pages import failures_page, site_frame, why_differ
 from evaluation_tools.pages.landing import (
     BENCHES_GROUP,
     BENCHES_HEADING,
     RAYCRAFTER_GROUPS,
-    counts_html,
     glance_row_html,
     group_key,
     group_row_html,
     is_waiting,
+    records_of,
     section_kind,
+    summary_html,
 )
 from evaluation_tools.pages.output import write_page
 
@@ -131,11 +132,34 @@ def tile_note(kind: str, members: list[dict]) -> str:
     )
 
 
-def tile_html(kind: str, entries: list[dict], root_prefix: str = "") -> str:
-    """One tile of the landing page: the kind's name, its number of designs and its counts."""
+def tool_records(members: list[dict], records: list[dict]) -> dict[str, list[dict]]:
+    """The records (``failures_page.collect``) of a section's designs, by tool line:
+    "RayCrafter", and "Optiland" (the surrogates', for the black boxes)."""
+    lines: dict[str, list[dict]] = {"RayCrafter": [], "Optiland": []}
+    for entry in members:
+        for tool, mine in records_of(entry, records).items():
+            lines[tool] += mine
+    return lines
+
+
+def summaries_html(kind: str, members: list[dict], records: list[dict]) -> str:
+    """Each tool's summary of a section: its problems first, then its row counts
+    (``landing.summary_html``)."""
+    by_tool = tool_records(members, records)
+    return "".join(
+        summary_html(tool, why_differ.headline(by_tool[tool]), counts)
+        for tool, counts in tile_counts(kind, members)
+    )
+
+
+def tile_html(
+    kind: str, entries: list[dict], root_prefix: str = "", records: list[dict] | None = None
+) -> str:
+    """One tile of the landing page: the kind's name, its number of designs and, for each tool,
+    its problems and its row counts (``records``: every record of ``failures_page.collect``)."""
     members = section_entries(entries, kind)
     noun = "design" if len(members) == 1 else "designs"
-    counts = "".join(counts_html(tool, counts) for tool, counts in tile_counts(kind, members))
+    counts = summaries_html(kind, members, records or [])
     return (
         f'<a class="tile" href="{root_prefix}designs/{kind}/index.html">'
         f"<h2>{html.escape(SECTION_TITLES[kind])}</h2>"
@@ -154,39 +178,60 @@ def table_html(rows: list[str]) -> str:
     )
 
 
-def rows_from_section_page(entries: list[dict], kind: str) -> list[str]:
+def rows_from_section_page(entries: list[dict], kind: str, records: list[dict]) -> list[str]:
     """Design rows whose links are relative to ``designs/<kind>/index.html``."""
     return [
         row.replace(f'href="designs/{kind}/', 'href="')
-        for row in (glance_row_html(entry) for entry in entries)
+        for row in (glance_row_html(entry, records, depth=2) for entry in entries)
     ]
 
 
-def zemax_body(entries: list[dict]) -> str:
-    """The table of designs made in Zemax."""
+def section_summary_html(kind: str, members: list[dict], records: list[dict]) -> str:
+    """The top of a section page: each tool's problems and row counts over the section."""
+    if not members:
+        return ""
+    return (
+        f'<section id="summary" class="section-summary">{summaries_html(kind, members, records)}'
+        "</section>\n"
+    )
+
+
+def zemax_body(entries: list[dict], records: list[dict] | None = None) -> str:
+    """The table of designs made in Zemax. ``records``: as ``build_section_pages`` takes them."""
+    records = records or []
     members = section_entries(entries, FROM_ZEMAX)
     if not members:
         return EMPTY_SECTION
-    rows = rows_from_section_page(members, FROM_ZEMAX)
-    return f'<section id="designs">\n{table_html(rows)}\n</section>'
+    rows = rows_from_section_page(members, FROM_ZEMAX, records)
+    return (
+        section_summary_html(FROM_ZEMAX, members, records)
+        + f'<section id="designs">\n{table_html(rows)}\n</section>'
+    )
 
 
-def raycrafter_body(entries: list[dict]) -> str:
-    """The table of designs made in RayCrafter, under the headings of ``RAYCRAFTER_GROUPS``."""
+def raycrafter_body(entries: list[dict], records: list[dict] | None = None) -> str:
+    """The table of designs made in RayCrafter, under the headings of ``RAYCRAFTER_GROUPS``.
+    ``records``: as ``build_section_pages`` takes them."""
+    records = records or []
     members = section_entries(entries, FROM_RAYCRAFTER)
     rows: list[str] = []
     for key, title in [*RAYCRAFTER_GROUPS.items(), (None, "Other")]:
         group = [entry for entry in members if group_key(entry) == key]
         if group:
             rows.append(group_row_html(title))
-            rows += rows_from_section_page(group, FROM_RAYCRAFTER)
+            rows += rows_from_section_page(group, FROM_RAYCRAFTER, records)
     if not rows:
         return EMPTY_SECTION
-    return f'<section id="designs">\n{table_html(rows)}\n</section>'
+    return (
+        section_summary_html(FROM_RAYCRAFTER, members, records)
+        + f'<section id="designs">\n{table_html(rows)}\n</section>'
+    )
 
 
-def blackbox_body(entries: list[dict]) -> str:
-    """One sub-section for each black box, each with a table of its designs."""
+def blackbox_body(entries: list[dict], records: list[dict] | None = None) -> str:
+    """One sub-section for each black box, each with a table of its designs. ``records``: as
+    ``build_section_pages`` takes them."""
+    records = records or []
     members = section_entries(entries, BLACKBOX_KIND)
     if not members:
         return NO_BLACK_BOXES
@@ -198,21 +243,29 @@ def blackbox_body(entries: list[dict]) -> str:
         designs = [entry for entry in members if black_box_name(entry) == name]
         rows = [
             row.replace(f'href="designs/{FROM_RAYCRAFTER}/', f'href="../{FROM_RAYCRAFTER}/')
-            for row in rows_from_section_page(designs, BLACKBOX_KIND)
+            for row in rows_from_section_page(designs, BLACKBOX_KIND, records)
         ]
         anchor = re.sub(r"[^A-Za-z0-9_-]+", "-", name).strip("-")
         parts.append(
             f'<section id="box-{anchor}" class="blackbox-group">\n  <h2>{html.escape(name)}</h2>\n'
             f"{table_html(rows)}\n</section>"
         )
-    return "\n\n".join(parts)
+    return section_summary_html(BLACKBOX_KIND, members, records) + "\n\n".join(parts)
 
 
 BODIES = {FROM_ZEMAX: zemax_body, FROM_RAYCRAFTER: raycrafter_body, BLACKBOX_KIND: blackbox_body}
 
 
-def build_section_pages(entries: list[dict], root: Path) -> list[Path]:
-    """Write ``designs/<kind>/index.html`` for each kind; return the paths written."""
+def build_section_pages(
+    entries: list[dict], root: Path, records: list[dict] | None = None
+) -> list[Path]:
+    """Write ``designs/<kind>/index.html`` for each kind; return the paths written.
+
+    ``records`` are those of ``failures_page.collect`` (each partial or fail row with its cause),
+    collected here if not given.
+    """
+    if records is None:
+        records = failures_page.collect(entries, root)
     written = []
     for kind, body in BODIES.items():
         page = site_frame.render_page(
@@ -222,7 +275,7 @@ def build_section_pages(entries: list[dict], root: Path) -> list[Path]:
             eyebrow="RayCrafter evaluation",
             heading=SECTION_TITLES[kind],
             lede=SECTION_LEDES[kind],
-            body=body(entries),
+            body=body(entries, records),
             date=date.today().isoformat(),
         )
         folder = root / "designs" / kind

@@ -62,7 +62,7 @@ def test_the_page_of_a_refused_design_has_one_optiland_fail(design_dir):
     run = zemax_run_page.build(design_dir)
 
     assert (run["counts"]["match"], run["counts"]["partial"], run["counts"]["fail"]) == (0, 0, 1)
-    assert len(run["failing"]["Optiland"]) == 1
+    assert len(run["not_matching"]["Optiland"]) == 1
     assert "one Fail" in run["html"]
     assert "Optiland, RayCrafter" not in run["html"]  # Optiland was tested on no system
 

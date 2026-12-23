@@ -19,7 +19,7 @@ from evaluation_tools.pages import (
     tolerances,
     zemax_run_cases,
 )
-from evaluation_tools.pages.bespoke_page import known_causes_items
+from evaluation_tools.pages.not_working_box import box_html, check_entries
 
 
 def test_the_vendor_file_optiland_refuses_is_a_failing_row():
@@ -178,10 +178,11 @@ def test_the_rms_spot_rows_name_the_ignored_gaussian_beam():
 
 def test_a_known_cause_needs_no_detail_or_issue():
     # "RayCrafter: not compared." on the black-box pages has neither, and stopped the build
-    items = known_causes_items(
-        {"not_working": [{"what": "RayCrafter: not compared.", "cause": "it cannot load it."}]}
+    box = box_html(
+        {"not_working": [{"what": "RayCrafter: not compared.", "cause": "it cannot load it."}]},
+        {"RayCrafter": [], "Optiland": []},
     )
-    assert items == ("<li><b>RayCrafter: not compared.</b>  <i>Cause: it cannot load it.</i> </li>")
+    assert "<li><b>RayCrafter: not compared.</b>  <i>Cause: it cannot load it.</i> </li>" in box
 
 
 def test_a_black_box_not_yet_compared_is_listed_without_a_page(tmp_path):
@@ -196,7 +197,7 @@ def test_a_black_box_not_yet_compared_is_listed_without_a_page(tmp_path):
 def test_a_known_cause_without_a_cause_names_the_design():
     design = {"name": "box", "not_working": [{"what": "Spot."}]}
     with pytest.raises(ValueError, match="box: not_working item 1 in design.json has no cause"):
-        known_causes_items(design)
+        check_entries(design)
 
 
 def test_a_black_box_run_in_zemax_but_not_compared_says_so(tmp_path):

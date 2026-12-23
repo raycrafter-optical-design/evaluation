@@ -17,7 +17,6 @@ from evaluation_tools.differences import largest
 from evaluation_tools.from_raycrafter.export_record import RECORD_FILE
 from evaluation_tools.from_zemax import black_box_splice
 from evaluation_tools.pages import definitions, linear_mapping, tolerances, zemax_spread
-from evaluation_tools.pages.bespoke_page import known_causes_html
 from evaluation_tools.pages.comparison import tally_counts, verdicts
 from evaluation_tools.pages.cut_beam_rows import cut_beam_rows
 from evaluation_tools.pages.downloads import insert_downloads
@@ -583,7 +582,7 @@ def build_design(design_dir: Path, write: bool = True) -> dict:
         .replace("@@LEDE@@", design.get("lede", design["summary"]))
         .replace("@@META@@", "\n".join(f"    <span>{part}</span>" for part in meta))
         .replace("@@NAV@@", navigation)
-        .replace("@@NOT_WORKING@@", not_working_html(design, rows) + known_causes_html(design))
+        .replace("@@NOT_WORKING@@", not_working_html(design, rows, design_dir))
         .replace("@@BODY@@", body)
     )
     page = re.sub(r"<!--VIEWER-->.*?<!--/VIEWER-->", "", page, flags=re.S)

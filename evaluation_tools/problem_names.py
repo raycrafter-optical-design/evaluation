@@ -46,10 +46,13 @@ UPSTREAM_ISSUE = re.compile(r"^#(\d+)$")
 
 @cache
 def problems() -> dict[str, dict]:
-    """Every numbered Optiland problem: ``{number: {name, kind, tracked, links, upstream}}``.
+    """Every numbered Optiland problem: ``{number: {name, kind, tracked, links, upstream,
+    status}}``.
 
     ``tracked`` is the number of the evaluation issue that tracks it ("" if none), ``links``
-    its upstream links and ``upstream`` the upstream issue to name it by ("" if none is filed).
+    its upstream links, ``upstream`` the upstream issue to name it by ("" if none is filed) and
+    ``status`` where it stands upstream (unfiled, filed, accepted, merged; unfiled if
+    ``upstream_status.json`` does not list it).
     """
     markdown = (UPSTREAM / "optiland_issues_found.md").read_text(encoding="utf-8")
     statuses = json.loads((UPSTREAM / "upstream_status.json").read_text("utf-8"))["statuses"]
@@ -69,6 +72,7 @@ def problems() -> dict[str, dict]:
             "tracked": tracked.group(1) if tracked else "",
             "links": own,
             "upstream": record.get("upstream", first),
+            "status": record.get("status", "unfiled"),
         }
     return found
 
@@ -129,6 +133,15 @@ def kind_of(reference: str) -> str:
     if is_problem(reference):
         return problems()[reference.split()[1]]["kind"]
     return other_causes().get(reference, {}).get("kind", "")
+
+
+def status_of(reference: str) -> str:
+    """Where an Optiland problem stands upstream (``upstream/upstream_status.json``): unfiled,
+    filed, accepted or merged; "" for a reference that is not an Optiland problem."""
+    reference = canonical(reference)
+    if not is_problem(reference):
+        return ""
+    return problems()[reference.split()[1]]["status"]
 
 
 def github_url(reference: str) -> str:

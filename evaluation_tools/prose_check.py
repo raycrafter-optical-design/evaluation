@@ -42,7 +42,7 @@ NOT_LOCATED = re.compile(
     r"not located|not yet established|still open|is open|\bopen\b(?! the)", flags=re.IGNORECASE
 )
 ISSUE_LINK = re.compile(r"\b(raycrafter|evaluation) #(\d+)")
-MACHINE_KEYS = ("issue", "ref", "kind", "rows")
+MACHINE_KEYS = ("issue", "ref", "kind", "rows", "zemax_field")
 
 
 def prose_of(design_dir: Path) -> dict[str, str]:
@@ -53,7 +53,8 @@ def prose_of(design_dir: Path) -> dict[str, str]:
         texts["lede"] = design["lede"]
     for index, item in enumerate(design.get("not_working", [])):
         # "issue" is the number of an issue in upstream/, a name and not a result; "ref",
-        # "kind" and "rows" are the cause's record (failure_causes.recorded_causes), not prose
+        # "kind" and "rows" are the cause's record (failure_causes.recorded_causes), and
+        # "zemax_field" a folder of Zemax's run (pages/not_working_box.py), not prose
         texts[f"not_working[{index}]"] = " ".join(
             str(value) for key, value in item.items() if key not in MACHINE_KEYS
         )

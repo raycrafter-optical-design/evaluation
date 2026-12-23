@@ -876,3 +876,7 @@ surrogate reads Optiland's. A test fails on a Fail row with no recorded cause, e
 `tests/test_unit/fail_cause_exceptions.json`, each with its reason; that list may only shrink.
 **Why:** causes were guessed from note text, so 28 Optiland rows and 66 RayCrafter rows had none and
 WP3 could not count Fails by cause. Never invent a cause: unknown ones name the investigating issue.
+
+## 2026-12-23: Count problems, not rows; what "reported upstream" means (#225)
+**Decision:** the landing page leads with "Why Optiland and RayCrafter differ" (designs made in Zemax): per tool, one row per problem with a Fail, "1 problem → N Fails", and "If the N problems reported upstream were fixed, X of Y Fails would remain". Reported upstream = an Optiland problem whose status in upstream_status.json is filed, accepted or merged; for RayCrafter, a raycrafter issue whose kind is optics, file or under investigation (a definition or Zemax's shortcut is not a bug to fix). Tiles and section pages lead with problems; each design line names its main cause. A design's "Not working" box has one item per problem (the "What we know about them" box is merged into it). The OAP items quote Zemax's own RMS wavefront and spot at 1 degree from its files (`zemax_field`).
+**Why:** one wavefront bug fails 7 Optiland rows per design, so row counts made Optiland look far worse than its few problems (Rob: it must be clear that ONE problem spawns several Fails). Partial-only problems are listed on Failures by cause, not in the panel, to keep it short.
