@@ -333,8 +333,8 @@ def tool_table_html(records: list[dict], tool: str, depth: int) -> str:
 WHY_PROSE = (
     "Both tools read the same Zemax files. RayCrafter is built on Optiland and developed "
     "against Zemax, and it carries fixes Optiland has not taken up yet. Most of Optiland's "
-    "Fails come from a few problems, each failing several rows. A problem reading or writing "
-    "the Zemax file is of kind <i>file</i>, not an optical error."
+    '"Fails" come from a few problems, each leading to several failure incidents. A problem '
+    "reading or writing the Zemax file is of kind <i>file</i>, not an optical error."
 )
 
 KINDS_NOTE = (
@@ -366,7 +366,7 @@ def panel_html(records: list[dict], depth: int = 0) -> str:
     )
     return (
         '<section id="why-differ">\n  <h2>Why Optiland and RayCrafter differ</h2>\n'
-        f"  <p>{WHY_PROSE} The tables are of the designs made in Zemax.</p>\n"
+        f"  <p>{WHY_PROSE}</p>\n"
         f'{tables}\n  <p class="why-note">{severity.SHORT}</p>\n'
         f'  <p class="why-note">{KINDS_NOTE}</p>\n'
         "</section>"
