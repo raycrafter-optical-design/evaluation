@@ -2,6 +2,7 @@
 
 import json
 import subprocess
+from pathlib import Path
 
 from evaluation_tools import progress
 from evaluation_tools.pages import progress_section
@@ -15,13 +16,13 @@ def point(designs: dict, date: str = "2026-12-01T00:00:00+00:00", **more) -> dic
 
 
 def test_packing_the_history_loses_nothing():
-    one = {LENS: {"optiland": [1, 0, 2]}, OTHER: {"raycrafter": [3, 0, 0]}}
-    two = {LENS: {"optiland": [2, 0, 1]}, OTHER: {"raycrafter": [3, 0, 0]}}
+    one = {LENS: {"optiland": [1, 0, 2, 1, 1]}, OTHER: {"raycrafter": [3, 0, 0, 0, 0]}}
+    two = {LENS: {"optiland": [2, 0, 1, 0, 1]}, OTHER: {"raycrafter": [3, 0, 0, 0, 0]}}
     points = [point(one), point(two), point({LENS: two[LENS]}), point(one)]
 
     stored = progress.packed(points)
 
-    assert stored[1]["designs"] == {LENS: {"optiland": [2, 0, 1]}}
+    assert stored[1]["designs"] == {LENS: {"optiland": [2, 0, 1, 0, 1]}}
     assert stored[2]["designs"] == {OTHER: None}
     assert progress.unpacked(json.loads(json.dumps(stored))) == points
 
@@ -82,21 +83,21 @@ def test_a_file_optiland_refuses_today_is_one_fail_at_every_date(tmp_path):
     (folder / "results.json").write_text('{"import_refused": "no such glass"}')
     (tmp_path / "progress").mkdir()
     before = {
-        LENS: {"raycrafter": [4, 3, 1], "optiland": [1, 5, 6]},
-        OTHER: {"optiland": [1, 0, 2]},
+        LENS: {"raycrafter": [4, 3, 1, 0, 1], "optiland": [1, 5, 6, 2, 4]},
+        OTHER: {"optiland": [1, 0, 2, 2, 0]},
     }
     stored = {"last_commit": None, "until": "2026-12-02T00:00:00+00:00", "points": [point(before)]}
     (tmp_path / progress.HISTORY).write_text(json.dumps(stored))
 
     drawn = progress.load(tmp_path)[0]["designs"]
 
-    assert drawn[LENS] == {"raycrafter": [4, 3, 1], "optiland": [0, 0, 1]}
+    assert drawn[LENS] == {"raycrafter": [4, 3, 1, 0, 1], "optiland": [0, 0, 1, 1, 0]}
     assert drawn[OTHER] == before[OTHER]
 
 
 def test_a_history_scored_with_other_rules_is_stale(tmp_path, monkeypatch):
     (tmp_path / "progress").mkdir()
-    counts = {LENS: {"optiland": [1, 0, 2]}}
+    counts = {LENS: {"optiland": [1, 0, 2, 2, 0]}}
     stored = {"last_commit": "c", "until": "2026-12-01T00:00:00+00:00", "points": [point(counts)]}
     (tmp_path / progress.HISTORY).write_text(json.dumps(stored))
     monkeypatch.setattr(progress, "commits_of", lambda root, last: [(last, "a date")])
@@ -115,20 +116,58 @@ def test_a_design_whose_build_exits_is_not_scored(tmp_path, monkeypatch):
 
 
 def test_a_design_with_no_scored_row_does_not_count_as_matching():
-    counts = {LENS: {"optiland": [0, 0, 0]}, "from_zemax/b": {"optiland": [4, 0, 0]}}
+    counts = {LENS: {"optiland": [0, 0, 0, 0, 0]}, "from_zemax/b": {"optiland": [4, 0, 0, 0, 0]}}
     compared = progress_section.tool_counts(point(counts), "optiland")
     assert progress_section.design_values(compared) == [1, 1, 1]
 
 
 def test_rows_are_a_share_of_all_scored_rows():
-    assert progress_section.row_values([[6, 1, 1], [0, 0, 2]], "share") == [30.0, 10.0]
-    assert progress_section.row_values([[6, 1, 1], [0, 0, 2]], "rows") == [3, 1]
-    assert progress_section.row_values([], "rows") == [None, None]
+    counts = [[6, 1, 1, 0, 1], [0, 0, 2, 2, 0]]  # 2 Failures and 1 Discrepancy in 10 rows
+    assert progress_section.row_values(counts, "share") == [20.0, 10.0, 10.0]
+    assert progress_section.row_values(counts, "rows") == [2, 1, 1]
+    assert progress_section.row_values([], "rows") == [None, None, None]
+
+
+def test_the_charts_draw_both_tiers_of_a_fail():
+    names = [line["name"] for line in progress_section.ROW_LINES]
+    assert names == ["Failures", "Discrepancies", "partial"]
+    points = [point({LENS: {"optiland": [1, 0, 3, 2, 1]}}, until="2026-12-03T00:00:00+00:00")]
+    shown = progress_section.design_section_html(points, LENS)
+    assert "Failures" in shown and "Discrepancies" in shown
+
+
+def test_a_design_is_scored_with_the_tiers_of_its_fails(monkeypatch):
+    rows = [
+        {"label": "Strehl ratio", "result": "fail", "delta": 0.3, "fail_limit": 0.05},
+        {"label": "Chief ray", "result": "fail", "delta": 2.0, "fail_limit": 1.0},
+        {"label": "Ray fan", "result": "partial"},
+    ]
+    entry = {"counts": {"match": 4, "partial": 1, "fail": 2}, "rows": rows}
+    monkeypatch.setattr("evaluation_tools.build_summary.build_design", lambda d, write: entry)
+    assert progress.score(Path("designs") / LENS) == {"optiland": [4, 1, 2, 1, 1]}
+
+
+def test_a_refused_file_is_a_failure():
+    assert progress.ONE_FAIL[progress.FAIL] == progress.ONE_FAIL[progress.FAILURE] == 1
+
+
+def test_the_tiers_of_every_stored_point_add_up_to_its_fails():
+    """At every date, for every design and tool, the Failures and the Discrepancies are the
+    Fails (evaluation #225, WP4b): the history was scored with the severity of each Fail."""
+    for stored in progress.read(progress.REPO_ROOT)["points"]:
+        for design, counts in stored["designs"].items():
+            for tool, numbers in counts.items():
+                assert len(numbers) == 5, (stored["commit"], design, tool)
+                failures, discrepancies = numbers[progress.FAILURE], numbers[progress.DISCREPANCY]
+                assert failures + discrepancies == numbers[progress.FAIL], (
+                    stored["commit"],
+                    design,
+                )
 
 
 def test_a_design_page_has_the_section_only_with_a_history():
     until = "2026-12-03T00:00:00+00:00"
-    points = [point({LENS: {"optiland": [1, 0, 2]}}, until=until)]
+    points = [point({LENS: {"optiland": [1, 0, 2, 2, 0]}}, until=until)]
     assert progress_section.design_section_html(points, OTHER) == ""
     shown = progress_section.design_section_html(points, LENS)
     assert "Optiland: rows not matching Zemax" in shown and "RayCrafter:" not in shown
