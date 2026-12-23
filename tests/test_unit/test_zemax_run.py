@@ -241,9 +241,10 @@ def test_rays_only_optiland_stops_are_a_row():
 
 
 def test_an_mtf_missing_at_one_field_fails_and_says_why_first():
-    # thorlabs_oap_MPD129-G01: on axis 0.0117 from Zemax (under the fail limit), none at 1 deg.
-    # The Fail is the missing MTF, so the difference cell and the note name it, not the 0.0117.
-    reason = "The aberrations at 550 nm are too large for a diffraction MTF: see the spot diagram"
+    # On axis 0.0117 from Zemax (under the fail limit), none at 1 deg for a reason other than
+    # too large aberrations (those are not comparable instead: test_too_aberrated.py). The Fail
+    # is the missing MTF, so the difference cell and the note name it, not the 0.0117.
+    reason = "No MTF where the image surface is tilted"
     fields = [
         {"field_deg": 0.0, "mtf_worst_difference": {"tangential": 0.0117, "sagittal": 0.01}},
         {"field_deg": 1.0, "mtf_worst_difference": {"none": reason}},

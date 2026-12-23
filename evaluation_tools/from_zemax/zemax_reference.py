@@ -137,6 +137,18 @@ def zernike_coefficients(path: Path) -> np.ndarray:
     return np.array([float(value) for value in found])
 
 
+def zernike_rms_waves(path: Path) -> float | None:
+    """The RMS wavefront (waves, to centroid) of a ``zernike_standard.txt``, from the integration
+    of the rays (the listing's first "RMS (to centroid)"; the second is of the fitted
+    coefficients); None if the file is missing or has none."""
+    if not path.exists():
+        return None
+    found = re.search(
+        r"RMS \(to centroid\)\s*:\s*([-+0-9.Ee]+)\s*waves", path.read_text(encoding="utf-8")
+    )
+    return float(found.group(1)) if found else None
+
+
 def largest_zernike_waves(coefficients: np.ndarray) -> float:
     """The size of Zemax's largest term of Z2 to Z21 (waves): the terms and the yardstick
     RayCrafter's Zernike rows use (piston is no aberration)."""

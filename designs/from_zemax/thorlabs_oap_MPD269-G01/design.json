@@ -11,17 +11,15 @@
   "optiland_version": "0.7.1",
   "source": "Thorlabs MPD269-G01 product page, Zemax file as downloaded (committed with Rob's agreement, 2026-12-15); see log.md",
   "analysis": "generic",
-  "lede": "Both tools trace this off-axis parabola as Zemax does: rays land within 1e-11 mm of Zemax's, on axis and at 1 degree. RayCrafter's MTF and Strehl rows Fail as it gives none at 1 degree (aberrations too large); on axis its MTF is within 0.0068 (<a href=\"https://github.com/raycrafter-optical-design/raycrafter/issues/409\">raycrafter #409</a>). Optiland's exit pupil is 45.72 mm against 30.48 mm (cause not located); its OPD and MTF fail too.<!--more-->Not scored: RayCrafter's focal length, the reflected one, as Zemax gives the parent's (76.2 mm). On a perfect mirror (both Strehl 1.0 on axis) RayCrafter's on-axis MTF differs from Zemax's by 0.0068, cause not found. Zemax's RMS spot at 1 degree is 287.6 um. The cutoffs agree (1/(lambda N)), and RayCrafter's MTF equals its round-pupil diffraction limit; Zemax's lies above it in the mid band, which points to how each weights the OAP's non-round cone. Optiland is given the file's surface decentre (SCBD) expanded; its focal length is of opposite sign to Zemax's, the same size (the row compares sizes, so this does not fail it). RayCrafter imports a copy of the file with Zemax's two fields, so that each beam pivots where Zemax puts the pupil.",
+  "lede": "Both tools trace this off-axis parabola as Zemax does: rays land within 1e-11 mm of Zemax's at both fields. At 1 degree the wavefront is too aberrated for diffraction, so RayCrafter's Strehl ratio and MTF are not comparable there; on axis its MTF is within 0.0068 (Partial, <a href=\"https://github.com/raycrafter-optical-design/raycrafter/issues/409\">raycrafter #409</a>). Optiland's exit pupil is 45.72 mm against 30.48 mm (cause not located); its OPD and MTF fail too.<!--more-->Not scored: RayCrafter's focal length, the reflected one, as Zemax gives the parent's (76.2 mm). On a perfect mirror (both Strehl 1.0 on axis) RayCrafter's on-axis MTF differs from Zemax's by 0.0068, cause not found. Zemax's RMS spot at 1 degree is 287.6 um. The cutoffs agree (1/(lambda N)), and RayCrafter's MTF equals its round-pupil diffraction limit; Zemax's lies above it in the mid band, which points to how each weights the OAP's non-round cone. Optiland is given the file's surface decentre (SCBD) expanded; its focal length is of opposite sign to Zemax's, the same size (the row compares sizes, so this does not fail it). Optiland's Strehl ratio and MTF are still scored at 1 degree, against Zemax's numbers there (log.md, 2026-12-23). RayCrafter imports a copy of the file with Zemax's two fields, so that each beam pivots where Zemax puts the pupil.",
   "viewer": false,
   "not_working": [
     {
-      "what": "RayCrafter: MTF and Strehl ratio at 1 degree.",
-      "cause": "At 1 degree RayCrafter declines the diffraction calculation, as the wavefront is far too aberrated for one; Zemax still gives a number, so each of these rows fails (<a href=\"https://github.com/raycrafter-optical-design/raycrafter/issues/440\">raycrafter #440</a>).",
-      "ref": "raycrafter #440",
-      "zemax_field": "own_fields/field_+1_deg",
+      "what": "RayCrafter: MTF on axis.",
+      "cause": "On a perfect mirror RayCrafter's on-axis MTF differs from Zemax's FFT MTF by up to 0.0068; cause not found (<a href=\"https://github.com/raycrafter-optical-design/raycrafter/issues/409\">raycrafter #409</a>).",
+      "ref": "raycrafter #409",
       "rows": {
         "raycrafter": [
-          "Strehl ratio, fields RayCrafter gives none at",
           "MTF plot (one wavelength)",
           "MTF plot (all wavelengths)"
         ]
@@ -40,6 +38,12 @@
           "MTF, tangential and sagittal, every field"
         ]
       }
+    },
+    {
+      "what": "Not comparable: Strehl ratio and MTF at 1 degree.",
+      "cause": "The wavefront there is far too aberrated for a diffraction calculation: RayCrafter declines one, and Zemax's own numbers are no reference either. RayCrafter's rows are scored on axis only, not failed (<a href=\"https://github.com/raycrafter-optical-design/raycrafter/issues/551\">raycrafter #551</a>).",
+      "ref": "raycrafter #551",
+      "zemax_field": "own_fields/field_+1_deg"
     }
   ]
 }

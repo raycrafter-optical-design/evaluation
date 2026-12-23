@@ -173,7 +173,11 @@ def residual_sentence(records: list[dict], tool: str) -> str:
     """The computed sentence under a tool's table, as HTML."""
     result = residual(records, tool)
     name = TOOL_NAMES[tool]
-    where = "filed as RayCrafter issues" if tool == "raycrafter" else "reported upstream"
+    where = (
+        ("filed as a RayCrafter issue" if result.reported == 1 else "filed as RayCrafter issues")
+        if tool == "raycrafter"
+        else "reported upstream"
+    )
     problems = "problem" if result.reported == 1 else "problems"
     verb = "was" if result.reported == 1 else "were"
     sentence = (
@@ -257,9 +261,9 @@ def headline(records: list[dict]) -> str:
     return text if fails or loose else "no Fail"
 
 
-def tool_table_html(records: list[dict], tool: str, depth: int) -> str:
+def tool_table_html(records: list[dict], tool: str, depth: int, extra: str = "") -> str:
     """One tool's part of the panel: its headline, its problems that fail a row, a line for the
-    problems that are only partial, and the residual sentence."""
+    problems that are only partial, and the residual sentence; then ``extra`` (HTML)."""
     problems = problems_of(records)
     failing = [p for p in problems if p.fails]
     partial_only = [p for p in problems if not p.fails]
@@ -284,7 +288,7 @@ def tool_table_html(records: list[dict], tool: str, depth: int) -> str:
         '<div class="scroll"><table class="why">'
         "<thead><tr><th>Problem</th><th>Kind</th><th>Rows</th><th>Designs</th>"
         f"<th>Upstream</th></tr></thead><tbody>\n{rows}\n</tbody></table></div>"
-        f'<p class="residual">{residual_sentence(records, tool)}</p>{partial_line}</div>'
+        f'<p class="residual">{residual_sentence(records, tool)}</p>{partial_line}{extra}</div>'
     )
 
 
@@ -322,7 +326,36 @@ def surrogate_line(records: list[dict], depth: int) -> str:
     )
 
 
-def panel_html(records: list[dict], depth: int = 0) -> str:
+def not_comparable_line(entries: list[dict], depth: int) -> str:
+    """A line under RayCrafter's table: the designs made in Zemax where some of its rows leave a
+    field out as too aberrated for a diffraction calculation in either program (the rows'
+    ``not_comparable``, ``diffraction_rows.is_too_aberrated``), so that a reader knows these are
+    not counted as Fails; "" where there are none."""
+    found: dict[str, list[str]] = {}
+    for entry in entries:
+        if entry["kind"] != FROM_ZEMAX:
+            continue
+        for row in entry.get("raycrafter_rows", []):
+            if row.get("not_comparable"):
+                found.setdefault(entry["dir_name"], []).append(row["label"])
+    if not found:
+        return ""
+    designs = ", ".join(
+        f'<a href="{html.escape(design_href({"design": name, "kind": FROM_ZEMAX}, depth))}">'
+        f"{html.escape(name)}</a>"
+        for name in found
+    )
+    rows = sum(len(labels) for labels in found.values())
+    return (
+        f'<p class="src">Not counted as Fails: on {designs}, {plural(rows, "row")} of '
+        "RayCrafter's are scored without a field too aberrated for a diffraction calculation in "
+        "either program, which is not comparable ("
+        '<a href="https://github.com/raycrafter-optical-design/raycrafter/issues/551">'
+        "raycrafter #551</a>).</p>"
+    )
+
+
+def panel_html(records: list[dict], depth: int = 0, entries: list[dict] | None = None) -> str:
     """The landing page's panel "Why Optiland and RayCrafter differ", for the designs made in
     Zemax (the files both tools read): for each tool its problems, how many rows each fails,
     and what would remain if the reported ones were fixed.
@@ -333,10 +366,16 @@ def panel_html(records: list[dict], depth: int = 0) -> str:
         Every record of ``failures_page.collect``.
     depth : int
         How many folders down the page is (0: the landing page).
+    entries : list of dict, optional
+        The built designs (``build_summary.build_entries``), for the RayCrafter rows that leave
+        a field out as not comparable (``not_comparable_line``).
     """
     from_zemax = [r for r in records if r["kind"] == FROM_ZEMAX]
+    extra = {"raycrafter": not_comparable_line(entries or [], depth)}
     tables = "".join(
-        tool_table_html([r for r in from_zemax if r["tool"] == tool], tool, depth)
+        tool_table_html(
+            [r for r in from_zemax if r["tool"] == tool], tool, depth, extra.get(tool, "")
+        )
         for tool in ("optiland", "raycrafter")
         if scored([r for r in from_zemax if r["tool"] == tool])
     )
