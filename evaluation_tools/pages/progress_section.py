@@ -145,7 +145,8 @@ def summary_html(points: list[dict]) -> str:
         "to show all.</p>\n"
         '  <details class="more"><summary>More detail</summary>Optiland is run only on the designs '
         "made in Zemax; RayCrafter also on its own and the black boxes. The black boxes' "
-        "surrogates are not counted as Optiland. Two patent lenses that Optiland "
+        "surrogates in Optiland are not counted at any date: Optiland cannot read a black box. "
+        "Two patent lenses that Optiland "
         "0.7.1 refuses count as one failing row each at every date: 0.7.0 read them, but with "
         "placeholder glass data. The short dips in the number of designs are "
         "designs exported again by a newer RayCrafter and waiting for Zemax to be run on them. "

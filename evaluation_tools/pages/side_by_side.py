@@ -535,6 +535,7 @@ def section_html(
     recorded: dict,
     raycrafter_first: bool = False,
     why_missing: dict[str, str] | None = None,
+    columns: tuple[str, ...] | None = None,
 ) -> str:
     """The section of the page with the side-by-side table.
 
@@ -551,15 +552,21 @@ def section_html(
     why_missing : dict, optional
         ``{tool: why}`` where a tool has no row of most quantities for one reason (it refuses
         the file, or was not compared): the tooltip of its "—" in place of the general one.
+    columns : tuple of str, optional
+        The tools shown; default both. A black box shows RayCrafter's alone, as Optiland is not
+        compared there.
     """
     why_missing = why_missing or {}
-    columns = ("raycrafter", "optiland") if raycrafter_first else TOOLS
+    if columns is None:
+        columns = ("raycrafter", "optiland") if raycrafter_first else TOOLS
     merged_rows = merge(rows_by_tool)
     open_rows = sorted(
         (row for row in merged_rows if not row.matches()), key=lambda row: row.worst()
     )
     matching = [row for row in merged_rows if row.matches()]
     names = " and ".join(TOOL_NAMES[tool] for tool in columns)
+    if len(columns) == 1:  # its own table, row by row, has the plain heading
+        names += ", quantity by quantity,"
     parts = [
         f'<section id="side-by-side">\n  <h2>{names} against Zemax</h2>',
         f"  <p>One row per quantity, each against our own Zemax run. A result links to its row "
@@ -569,11 +576,14 @@ def section_html(
     if open_rows:
         parts.append(table_of(open_rows, columns, recorded, why_missing))
     else:
-        parts.append('  <p class="src">Every quantity matches Zemax in both tools.</p>')
+        everyone = "in both tools" if len(columns) > 1 else f"in {TOOL_NAMES[columns[0]]}"
+        parts.append(f'  <p class="src">Every quantity matches Zemax {everyone}.</p>')
     if matching:
         count = len(matching)
-        everywhere = all(row.entries[tool] for row in matching for tool in TOOLS)
+        everywhere = all(row.entries[tool] for row in matching for tool in columns)
         where = "both tools" if everywhere else "every tool that scores them"
+        if len(columns) == 1:
+            where = TOOL_NAMES[columns[0]]
         more = "more " if open_rows else ""
         summary = f"{count} {more}{'quantity' if count == 1 else 'quantities'}, matching in {where}"
         parts.append(

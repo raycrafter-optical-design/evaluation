@@ -574,10 +574,12 @@ def side_by_side_html(
     optiland_refused: bool,
     design: dict,
     raycrafter_first: bool,
+    optiland_shown: bool = True,
 ) -> str:
     """The side-by-side section (``side_by_side.section_html``): both tools' rows, those
     RayCrafter does not score included, each tool's counts above it, and why a tool has no row
-    where one reason covers them all."""
+    where one reason covers them all. Without ``optiland_shown`` (a black box), RayCrafter's
+    column alone."""
     why_missing = {}
     if optiland_refused:
         why_missing["optiland"] = "Optiland refuses the file, so nothing else of it is compared"
@@ -585,7 +587,7 @@ def side_by_side_html(
         why_missing["raycrafter"] = "RayCrafter was not compared: it refuses this file"
     elif raycrafter.get("import_refused"):
         why_missing["raycrafter"] = "RayCrafter refuses the file, so nothing else of it is compared"
-    counts = {"optiland": tally_counts(ours)}
+    counts = {"optiland": tally_counts(ours)} if optiland_shown else {}
     if raycrafter is not None:
         counts["raycrafter"] = tally_counts(theirs)
     order = ("raycrafter", "optiland") if raycrafter_first else ("optiland", "raycrafter")
@@ -601,6 +603,7 @@ def side_by_side_html(
         recorded_causes(design),
         raycrafter_first=raycrafter_first,
         why_missing=why_missing,
+        columns=None if optiland_shown else ("raycrafter",),
     )
 
 
@@ -610,6 +613,7 @@ def build(
     raycrafter_intro: str = "",
     tolerance_overrides: dict[str, tolerances.Tolerance] | None = None,
     raycrafter_first: bool = False,
+    optiland_not_compared: str = "",
 ) -> dict | None:
     """The block of a page, and the counts for the landing page; None if there is no Zemax run.
 
@@ -621,14 +625,18 @@ def build(
     one under RayCrafter's heading (a black box built in RayCrafter from parts), and
     ``tolerance_overrides`` replaces some of the shared tolerances in the rows of both tools
     (``tolerances.SURROGATE``). ``raycrafter_first`` puts RayCrafter's column and counts first
-    (a black-box page).
+    (a black-box page). ``optiland_not_compared`` (a sentence) says why Optiland is not compared
+    on this design (a black box, ``retired.tool_retired``): its section is that sentence alone,
+    and it has no column, rows, figures or counts. Its comparison file is still read where
+    RayCrafter's rows use Zemax's numbers stored there (``zemax_trusted``).
 
     Returns
     -------
     dict or None
-        ``html``, ``counts`` (Optiland), ``raycrafter_counts`` (absent if RayCrafter was not
-        compared), ``rows`` and ``raycrafter_rows`` (the rows behind the counts, see
-        ``comparison.verdicts``), ``not_matching`` (the partial and fail rows of each tool,
+        ``html``, ``counts`` (Optiland; absent with ``optiland_not_compared``),
+        ``raycrafter_counts`` (absent if RayCrafter was not compared), ``rows`` and
+        ``raycrafter_rows`` (the rows behind the counts, see ``comparison.verdicts``),
+        ``not_matching`` (the partial and fail rows of each tool,
         with their differences) and ``versions``.
     """
     optiland_path = design_dir / "optiland_analysis" / COMPARISON
@@ -667,9 +675,12 @@ def build(
         )
     if spread:
         theirs_html += "\n" + spread["section"]
+    if optiland_not_compared:
+        ours = []
     shown = (*GALVO_SYSTEMS, *FIELD_SYSTEMS, "own_fields_afocal")
     compared = raycrafter or {}
-    optiland_refused = bool(optiland.get("import_refused"))
+    # Not compared at all is, for the systems and side-by-side tables, like refusing the file
+    optiland_refused = bool(optiland.get("import_refused")) or bool(optiland_not_compared)
     systems = [s for s in shown if s in (compared if optiland_refused else optiland)]
     folder = f"{REPOSITORY}/designs/{design_dir.parent.name}/{design_dir.name}"
     when = run_when(design_dir) or optiland["zemax_run"]
@@ -692,16 +703,36 @@ def build(
             "authored, so nothing of it can be compared with Zemax: one Fail.</p>"
         )
     side_html = side_by_side_html(
-        ours, theirs, theirs_unscored, raycrafter, optiland_refused, design, raycrafter_first
+        ours,
+        theirs,
+        theirs_unscored,
+        raycrafter,
+        optiland_refused,
+        design,
+        raycrafter_first,
+        optiland_shown=not optiland_not_compared,
+    )
+    optiland_section = (
+        f'<section id="verdict-optiland">\n  <h2>Optiland</h2>\n  <p>{optiland_not_compared}</p>'
+        "\n</section>"
+        if optiland_not_compared
+        else f"""<section id="verdict-optiland">
+  <h2>Optiland against Zemax</h2>
+  {intro}
+{table_html(ours, "optiland", closed=True)}
+</section>"""
+    )
+    optiland_plots = (
+        ""
+        if optiland_not_compared
+        else optiland_figures_html(
+            optiland["figs"], has_ideal_lens(design_dir), psf_figure_ids(compared)
+        )
     )
     body = f"""{retired.note_html(design_dir)}
 {side_html}
 
-<section id="verdict-optiland">
-  <h2>Optiland against Zemax</h2>
-  {intro}
-{table_html(ours, "optiland", closed=True)}
-</section>
+{optiland_section}
 
 {theirs_html}
 
@@ -715,18 +746,18 @@ def build(
 {systems_html(systems, compared, optiland_refused)}
 </section>
 
-{optiland_figures_html(optiland["figs"], has_ideal_lens(design_dir), psf_figure_ids(compared))}
+{optiland_plots}
 
 {raycrafter_plots}
 """
     result = {
         "html": body,
-        "counts": tally_counts(ours),
-        "rows": verdicts(ours),
-        "not_matching": {"Optiland": not_matching_rows(ours)},
+        "not_matching": {} if optiland_not_compared else {"Optiland": not_matching_rows(ours)},
         "versions": {"opticstudio": optiland["versions"]["opticstudio"]},
         "when": run_when(design_dir),
     }
+    if not optiland_not_compared:
+        result |= {"counts": tally_counts(ours), "rows": verdicts(ours)}
     if spread:
         result["zemax_spread"] = spread
     if raycrafter:

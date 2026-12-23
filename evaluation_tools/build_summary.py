@@ -87,11 +87,11 @@ def build_entries(root: Path = REPO_ROOT, write: bool = True) -> list[dict]:
         entries.append(entry | {"kind": BLACKBOX})
         if not write:
             continue
-        if "counts" in entry:
+        if "raycrafter_counts" in entry:
             print("wrote", design_dir / "HTML_summary" / "index.html")
         else:
             print(
-                f"{design_dir.name}: surrogate not compared with Zemax yet; no page",
+                f"{design_dir.name}: not compared with Zemax yet; no page",
                 file=sys.stderr,
             )
     return entries

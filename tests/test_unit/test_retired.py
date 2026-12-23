@@ -131,6 +131,11 @@ def test_the_committed_list_names_real_designs_and_fields():
     assert entries, "progress/retired.json is empty"
     for case in entries:
         folder = REPO_ROOT / "designs" / case["design"]
+        if case["quantities"] == retired.TOOL:  # a whole tool, on every design of a kind
+            assert case["design"] in ("from_zemax", "from_raycrafter", "blackbox"), case["design"]
+            assert case["tools"] and "fields" not in case and case["kind"] in ("a", "b")
+            assert len(case["reason"]) <= 300, case["design"]
+            continue
         assert (folder / "design.json").exists(), case["design"]
         assert case["quantities"] in (retired.ALL, retired.DIFFRACTION, retired.ROWS)
         assert case["kind"] in ("a", "b")
@@ -359,3 +364,80 @@ def test_the_new_lenses_of_lsm54_850_in_system_are_not_retired():
     assert "AC508-150-B" in json.dumps(settings["inserted_surfaces"])
     design = json.loads((folder / "design.json").read_text(encoding="utf-8"))
     assert [lens["part_number"] for lens in design["raycrafter_lenses"]][-1] == "AC508-150-B"
+
+
+def test_the_surrogate_in_optiland_is_retired_on_every_black_box_at_every_date(
+    tmp_path, monkeypatch
+):
+    # WP3f: Optiland cannot read a vendor's black box. A black box's results, of any date, give
+    # RayCrafter's counts only, so the charts have no surrogate line and no step where it went;
+    # a design made in Zemax keeps Optiland.
+    from evaluation_tools import progress
+    from evaluation_tools.pages import blackbox_page
+
+    case = {
+        "design": "blackbox",
+        "tools": ["surrogate"],
+        "quantities": retired.TOOL,
+        "kind": "a",
+        "reason": "Optiland cannot read a vendor's black box.",
+        "date": "2026-12-23",
+    }
+    write_list(tmp_path, case)
+    box = design_dir(tmp_path, "blackbox/box")
+    assert retired.tool_retired(box, "surrogate", tmp_path) == case
+    assert retired.tool_retired(box, "raycrafter", tmp_path) is None
+    assert retired.tool_retired(design_dir(tmp_path, OAP), "surrogate", tmp_path) is None
+    assert retired.note_html(box) == ""  # said in the page's own Optiland section instead
+
+    calls = []
+
+    def build(design_dir, **options):
+        calls.append(options["optiland_not_compared"])
+        counts = {"match": 1, "partial": 0, "fail": 0}
+        run = {"raycrafter_counts": counts, "raycrafter_rows": []}
+        if not options["optiland_not_compared"]:
+            run |= {"counts": counts, "rows": []}
+        return run
+
+    monkeypatch.setattr(retired, "entries", lambda root=REPO_ROOT: [case])
+    monkeypatch.setattr(blackbox_page.zemax_run_page, "build", build)
+    (box / "design.json").write_text(json.dumps({"name": "box", "title": "Box"}), "utf-8")
+    for folder in ("optiland_analysis", "raycrafter_analysis"):
+        (box / folder).mkdir()
+    (box / "optiland_analysis" / "zemax_comparison.json").write_text(
+        json.dumps({"surrogate": {}}), "utf-8"
+    )
+    monkeypatch.setattr(blackbox_page, "surrogate_intro", lambda comparison: "")
+    monkeypatch.setattr(blackbox_page, "raycrafter_intro", lambda comparison: "")
+    (box / "raycrafter_analysis" / "zemax_comparison.json").write_text("{}", "utf-8")
+    assert progress.score(box) == {"raycrafter": [1, 0, 0]}
+    assert calls == [blackbox_page.OPTILAND_NOT_COMPARED]
+
+
+def test_the_committed_list_retires_the_surrogate_on_every_black_box():
+    for name in ("Cousa", "LSM04-BB", "LSM54-850", "SL50-2P2"):
+        folder = REPO_ROOT / "designs" / "blackbox" / name
+        assert retired.tool_retired(folder, "surrogate")
+    assert (
+        retired.tool_retired(REPO_ROOT / "designs" / "from_zemax" / "SMOD4.5", "surrogate") is None
+    )
+
+
+def test_a_black_box_page_has_no_optiland_rows_or_counts():
+    from evaluation_tools.pages import blackbox_page
+
+    folder = REPO_ROOT / "designs" / "blackbox" / "LSM04-BB"
+    entry = blackbox_page.build_design(folder, write=False)
+    assert "counts" not in entry and "rows" not in entry
+    assert entry["raycrafter_counts"]["match"] > 0
+    run = blackbox_page.zemax_run_page.build(
+        folder,
+        tolerance_overrides=blackbox_page.tolerances.SURROGATE,
+        raycrafter_first=True,
+        optiland_not_compared=blackbox_page.OPTILAND_NOT_COMPARED,
+    )
+    assert "counts" not in run and "Optiland" not in run["not_matching"]
+    assert blackbox_page.OPTILAND_NOT_COMPARED in run["html"]
+    assert "Optiland against Zemax" not in run["html"]
+    assert "<th>Optiland</th>" not in run["html"]  # the side-by-side table: RayCrafter alone

@@ -1,5 +1,5 @@
 {
- "description": "Comparisons taken out of every score, at every date, because they mean nothing as set up (evaluation_tools/retired.py; evaluation #225, WP3c). quantities: all (the field is gone; with zmx_sha256 and no fields, the whole export; with inserted_surfaces_sha256, the whole Zemax run of a black box with the lenses it hashes, WP3e) or diffraction (its Strehl ratio, PSF and diffraction MTF) or rows (every row of either tool whose title has one of the words in rows; WP3d). kind: a, a field we added that is not realistic use; b, kept on purpose to test something else.",
+ "description": "Comparisons taken out of every score, at every date, because they mean nothing as set up (evaluation_tools/retired.py; evaluation #225, WP3c). quantities: all (the field is gone; with zmx_sha256 and no fields, the whole export; with inserted_surfaces_sha256, the whole Zemax run of a black box with the lenses it hashes, WP3e) or diffraction (its Strehl ratio, PSF and diffraction MTF) or rows (every row of either tool whose title has one of the words in rows; WP3d) or tool (the whole comparison of each tool in tools, on every design of the kind named as design; WP3f). kind: a, a field we added that is not realistic use; b, kept on purpose to test something else.",
  "retired": [
   {
    "design": "from_zemax/thorlabs_oap_MPD129-G01",
@@ -191,6 +191,16 @@
    "quantities": "all",
    "kind": "a",
    "reason": "Not realistic use: the focusing lens was AC508-075-B, an f/2.7 achromat at a 28 mm beam, where Zemax gives 2 to 3 waves RMS and a Strehl ratio of 0.005 to 0.016. Replaced by AC508-150-B (RayCrafter: 0.13 to 0.54 waves RMS); Zemax's run of it is pending.",
+   "date": "2026-12-23"
+  },
+  {
+   "design": "blackbox",
+   "tools": [
+    "surrogate"
+   ],
+   "quantities": "tool",
+   "kind": "a",
+   "reason": "Optiland cannot read a vendor's Zemax black box (no program other than Zemax can). The surrogate in Optiland tested our ray-transfer plugin inside Optiland: 8 of its 13 Fails were Optiland's paraxial trace skipping our surface (#119), 5 the refused file.",
    "date": "2026-12-23"
   }
  ]

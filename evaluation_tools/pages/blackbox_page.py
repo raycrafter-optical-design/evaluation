@@ -3,10 +3,14 @@
 RayCrafter comes first (CLAUDE.md): at the top, Zemax's 2D layout of the box above RayCrafter's
 (``layouts_html``, at one scale), then RayCrafter's comparison with Zemax
 (``raycrafter_analysis/zemax_comparison.json``, written by ``blackbox/raycrafter_comparison.py``:
-the design built in RayCrafter from parts), and only then the comparison of the lens's surrogate,
-in Optiland, with our own Zemax run of the vendor's black box
-(``optiland_analysis/zemax_comparison.json``, written by ``blackbox/compare_zemax.py``), in the
-shared page frame. Both tools' rows are held to the surrogate's limits (``tolerances.SURROGATE``).
+the design built in RayCrafter from parts), in the shared page frame, held to the surrogate's
+limits (``tolerances.SURROGATE``).
+
+Optiland is not compared (evaluation #225, WP3f; ``progress/retired.json``): it cannot read a
+vendor's black box, and the surrogate in Optiland tested our ray-transfer plugin, not Optiland.
+The page says so in one line (``OPTILAND_NOT_COMPARED``). ``blackbox/compare_zemax.py`` still
+writes ``optiland_analysis/zemax_comparison.json``: it holds the surrogate's own checks against
+Zemax, the run's facts shown under the title, and Zemax's numbers that RayCrafter's rows use.
 ``HTML_summary/template.html`` holds the design's own sections, with ``@@ZEMAX_RUN@@`` where the
 verdict tables and figures go and ``$GENERATED`` for the date. ``design.json`` gives the title,
 summary, lede and the hand-written causes (``not_working``) that the "Not working" box groups
@@ -40,6 +44,11 @@ ZEMAX_LAYOUT = Path("Zemax_layouts") / "cross_section.png"  # save_zemax_layouts
 PAGE_FOLDER = "HTML_summary"  # where index.html is: the cropped picture goes beside it
 RAYCRAFTER_COMPARISON = Path("raycrafter_analysis") / "zemax_comparison.json"
 RAYCRAFTER_LAYOUT = Path("raycrafter_analysis") / "figs" / "layout.png"
+OPTILAND = "surrogate"  # the name of Optiland's comparison of a black box in retired.json
+OPTILAND_NOT_COMPARED = (
+    "Optiland cannot read a vendor's Zemax black box (no program other than Zemax can), so it "
+    "is not compared."
+)
 
 
 def layouts_html(design_dir: Path) -> str:
@@ -167,7 +176,6 @@ def meta_html(design: dict, comparison: dict, run: dict) -> str:
     surrogate = comparison["surrogate"]
     fields = ", ".join(f"{field['field_deg']:g}" for field in system["fields"])
     parts = [
-        f"optiland <b>{html.escape(comparison['versions']['optiland'])}</b>",
         *([raycrafter_label(run["versions"])] if "raycrafter_commit" in run["versions"] else []),
         f"λ <b>{system['wavelength_um']:g} µm</b> (primary)",
         f"fields <b>{fields}°</b>",
@@ -186,7 +194,8 @@ def build_design(design_dir: Path, write: bool = True) -> dict:
     """Write ``HTML_summary/index.html`` of one black-box lens; return its landing entry.
 
     With ``write=False`` nothing is written: only the entry is returned (``scoreboard.py``).
-    A design whose surrogate has not been compared with Zemax yet (Zemax not run, or not
+    The entry has RayCrafter's counts only: Optiland is not compared on a black box
+    (``retired.tool_retired``). A design not compared with Zemax yet (Zemax not run, or not
     compared since), or whose Zemax run is retired (``retired.run_retired``: the lenses behind
     the box were changed since), has no counts and no page: it is listed as waiting.
     """
@@ -196,11 +205,13 @@ def build_design(design_dir: Path, write: bool = True) -> dict:
         # Zemax had not been run, until Zemax is run on the new system
         return {"design": design, "dir_name": design_dir.name, "new_system": True}
     path = design_dir / COMPARISON
-    if not path.exists():
+    raycrafter_path = design_dir / RAYCRAFTER_COMPARISON
+    optiland_retired = retired.tool_retired(design_dir, OPTILAND) is not None
+    compared = path.exists() and (raycrafter_path.exists() or not optiland_retired)
+    if not compared:
         zemax_run = (design_dir / "Zemax_reference_output" / "run.json").exists()
         return {"design": design, "dir_name": design_dir.name, "zemax_run": zemax_run}
     comparison = load_json(path)
-    raycrafter_path = design_dir / RAYCRAFTER_COMPARISON
     run = zemax_run_page.build(
         design_dir,
         optiland_intro=surrogate_intro(comparison),
@@ -209,13 +220,11 @@ def build_design(design_dir: Path, write: bool = True) -> dict:
         else "",
         tolerance_overrides=tolerances.SURROGATE,
         raycrafter_first=True,
+        optiland_not_compared=OPTILAND_NOT_COMPARED if optiland_retired else "",
     )
-    entry = {
-        "design": design,
-        "counts": run["counts"],
-        "rows": run["rows"],
-        "dir_name": design_dir.name,
-    }
+    entry = {"design": design, "dir_name": design_dir.name}
+    if "counts" in run:  # the surrogate in Optiland, where it is not retired (a past version)
+        entry |= {"counts": run["counts"], "rows": run["rows"]}
     if "raycrafter_counts" in run:
         entry |= {
             "raycrafter_counts": run["raycrafter_counts"],
