@@ -75,7 +75,7 @@ def sum_counts(entries: list[dict], key: str) -> dict[str, int]:
     that have ``key`` counts (``comparison.tally_counts``)."""
     return {
         status: sum(entry[key].get(status, 0) for entry in entries if key in entry)
-        for status in ("match", "partial", "fail", "unsure", "improvable")
+        for status in ("match", "partial", "fail", "unsure", "improvable", "definition")
     }
 
 

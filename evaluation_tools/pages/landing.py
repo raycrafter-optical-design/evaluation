@@ -72,6 +72,8 @@ def counts_html(tool: str, counts: dict[str, int]) -> str:
         extra.append(f"{counts['improvable']} can be improved")
     if counts.get("unsure"):
         extra.append(f'<span class="count unsure">{counts["unsure"]} Zemax unsure</span>')
+    if counts.get("definition"):
+        extra.append(f"{counts['definition']} defined differently")
     if extra:
         parts.append(f'<span class="count-extra">({", ".join(extra)})</span>')
     return (

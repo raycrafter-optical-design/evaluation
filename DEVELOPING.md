@@ -204,7 +204,8 @@ evaluation_tools/
                            against our own Zemax run: Optiland's), zemax_run_raycrafter.py (RayCrafter's),
                            zemax_run_ray_rows.py (RayCrafter's rays ray by ray and RMS spot against focus, designs made in Zemax and black boxes),
                            zemax_run_cases.py (rows only some
-                           designs have), zemax_run_page.py (those rows as tables, with the
+                           designs have), definitions.py (rows shown but not scored, as the tool defines the
+                           quantity differently, #225), zemax_run_page.py (those rows as tables, with the
                            plots, as a page's block), rows.py, tolerances.py, bespoke_page.py, generic_page.py,
                            blackbox_page.py (a black-box lens's page),
                            diffraction_rows.py (MTF rows against Zemax's Huygens MTF where its pupil mapping is uneven, #86,

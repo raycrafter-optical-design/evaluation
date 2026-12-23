@@ -17,7 +17,7 @@ import math
 import numpy as np
 
 from evaluation_tools.differences import largest, worst_absolute, worst_relative_percent
-from evaluation_tools.pages import tolerances, zemax_run_cases
+from evaluation_tools.pages import definitions, tolerances, zemax_run_cases
 from evaluation_tools.pages.rows import (
     DETAIL_MARK,
     failed,
@@ -149,7 +149,7 @@ def optiland_rows(results: dict) -> list[dict]:
         rows += seidel_rows(field_systems)
     if "own_fields_afocal" in results:
         rows += zemax_run_cases.afocal_rows(results["own_fields_afocal"])
-    return rows
+    return definitions.optiland_definitions(rows)
 
 
 def ray_rows(results: dict, beams: list[dict], other_wavelengths: list[dict]) -> list[dict]:
@@ -355,9 +355,9 @@ def optiland_spot_rows(field_systems: list[dict], fields: list[dict]) -> list[di
                 joined(scans, "optiland_own"),
                 joined(scans, "zemax"),
                 unlit
-                or zemax_run_cases.apodization_unweighted_note(field_systems)
-                or "Equal weights on hexapolar rings count the pupil's edge too much, and only the "
-                "rays that get through count",
+                or "A different meaning: the spot is about the chief ray, not the centroid, its "
+                "hexapolar rings count the pupil's edge too much, and rays an aperture stops do "
+                "not count. Set as Zemax's, Optiland's spot analysis matches",
                 skip_missing=True,
             ),
         ]

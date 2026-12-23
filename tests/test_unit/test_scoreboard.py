@@ -65,6 +65,7 @@ def test_totals_sum_each_tool_over_designs():
         "partial": 1,
         "fail": 3,
         "unsure": 0,
+        "definition": 0,
         "improvable": 0,
     }
     assert totals(all_scores, "optiland") == {
@@ -72,6 +73,7 @@ def test_totals_sum_each_tool_over_designs():
         "partial": 0,
         "fail": 1,
         "unsure": 0,
+        "definition": 0,
         "improvable": 0,
     }
 
