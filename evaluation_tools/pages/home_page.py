@@ -21,20 +21,18 @@ from evaluation_tools.raycrafter_label import raycrafter_label
 from evaluation_tools.versions import versions
 
 INTRO = (
-    'How closely do <a href="https://github.com/optiland/optiland">Optiland</a>, and '
-    '<a href="https://github.com/raycrafter-optical-design/raycrafter">RayCrafter</a> built on '
-    "it, reproduce what Zemax OpticStudio gives? Each design was made in Zemax, made in "
-    "RayCrafter, or is a vendor's black box."
+    'These pages show how closely <a href="https://github.com/raycrafter-optical-design/raycrafter">'
+    "RayCrafter</a> and its raytracing engine, "
+    '<a href="https://github.com/optiland/optiland">Optiland</a>, reproduce results from Zemax '
+    "OpticStudio."
 )
 
 
 def meta_html(pinned: dict[str, str]) -> str:
-    """The line under the lede: which RayCrafter and Optiland are pinned. A page's results may
-    be from an earlier RayCrafter, and each page names its own."""
+    """The line under the lede: which RayCrafter and Optiland are pinned."""
     return (
         f"<span>pinned: {raycrafter_label(pinned)}</span>"
         f"<span>optiland <b>{pinned['optiland']}</b></span>"
-        "<span>each page names its own</span>"
     )
 
 
