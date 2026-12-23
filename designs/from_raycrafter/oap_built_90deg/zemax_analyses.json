@@ -28,7 +28,8 @@
    "grid_distortion"
   ],
   "geometric_mtf": {
-   "sample_size": "S_128x128",
+   "max_per_mm": 50.0,
+   "sample_size": "S_1024x1024",
    "multiply_by_diffraction_limit": true
   }
  }

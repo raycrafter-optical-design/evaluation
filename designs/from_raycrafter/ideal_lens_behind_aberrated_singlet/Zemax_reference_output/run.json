@@ -3,7 +3,7 @@
  "zmx": "ideal_lens_behind_aberrated_singlet.zmx",
  "zmx_sha256": "3dba5d133ebb5ef19ebb0a3a801bbdd9a38d2d2fd4bef9c8aaa8ca8ec21829bd",
  "date": "2026-12-23",
- "time": "21:11",
+ "time": "21:44",
  "versions": {
   "zospy": "2.2.0",
   "opticstudio": "24.1.3"
@@ -41,7 +41,8 @@
    "focus_range_mm": 1.0,
    "rays_at_paraxial_surface": true,
    "geometric_mtf": {
-    "sample_size": "S_128x128",
+    "max_per_mm": 44.0,
+    "sample_size": "S_1024x1024",
     "multiply_by_diffraction_limit": true
    }
   },

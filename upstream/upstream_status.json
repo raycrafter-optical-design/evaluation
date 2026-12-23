@@ -393,6 +393,15 @@
    "note": "Our PR #1259, merged 2026-12-01; released in 0.7.0.",
    "name": "legacy WAVL line",
    "kind": "file"
+  },
+  "52": {
+   "status": "unfiled",
+   "note": "Draft ready, next to be filed; no duplicate found 2026-12-23. No scored row; RayCrafter's import works around it (raycrafter #557).",
+   "found": "2026-12-23",
+   "complexity": "low",
+   "importance": "medium",
+   "name": "floating stop aimed at clear aperture",
+   "kind": "optics"
   }
  }
 }

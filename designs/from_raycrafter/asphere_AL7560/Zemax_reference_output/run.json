@@ -3,7 +3,7 @@
  "zmx": "asphere_AL7560.zmx",
  "zmx_sha256": "dfc6a19559d16f8891704f0060180984d8d996d56691140625fde21415d74c3f",
  "date": "2026-12-23",
- "time": "21:10",
+ "time": "21:43",
  "versions": {
   "zospy": "2.2.0",
   "opticstudio": "24.1.3"
@@ -36,7 +36,8 @@
    "mtf_max_per_mm": 1830.0,
    "focus_range_mm": 0.1,
    "geometric_mtf": {
-    "sample_size": "S_128x128",
+    "max_per_mm": 170.0,
+    "sample_size": "S_1024x1024",
     "multiply_by_diffraction_limit": true
    }
   },

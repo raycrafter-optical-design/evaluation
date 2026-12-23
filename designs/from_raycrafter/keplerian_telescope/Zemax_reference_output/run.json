@@ -3,7 +3,7 @@
  "zmx": "keplerian_telescope.zmx",
  "zmx_sha256": "3576ecba61d18331faf22752ba5c5112013daa5c57a63dddbde3953d2930ac0c",
  "date": "2026-12-23",
- "time": "21:12",
+ "time": "21:45",
  "versions": {
   "zospy": "2.2.0",
   "opticstudio": "24.1.3"
@@ -36,7 +36,8 @@
    "mtf_max_per_mm": 200.0,
    "focus_range_mm": 2.0,
    "geometric_mtf": {
-    "sample_size": "S_128x128",
+    "max_per_mm": 44.0,
+    "sample_size": "S_1024x1024",
     "multiply_by_diffraction_limit": true
    }
   },
