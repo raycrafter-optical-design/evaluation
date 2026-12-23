@@ -1,0 +1,407 @@
+From 84cc03d5cf353d1e777303e3c0859e3298ae6394 Mon Sep 17 00:00:00 2001
+From: Rob Campbell <raacampbell@users.noreply.github.com>
+Date: Wed, 23 Dec 2026 20:35:10 +0000
+Subject: [PATCH] fix(fields): aim the real-image-height chief ray with the
+ active ray aimer
+
+RealImageHeightField solved each field with a chief ray aimed at the center of
+the paraxial entrance pupil, whatever ray aiming was set. With iterative or
+robust aiming the traced chief ray crosses the center of the stop instead, so
+with pupil aberration it missed the requested image height.
+
+The field solve now aims its trial chief rays with the configured aimer when
+the aiming is not paraxial. Paraxial results are unchanged.
+
+Fixes #1451
+
+Co-Authored-By: Claude Opus 5.6 <noreply@anthropic.com>
+---
+ .../implicit_differentiation.rst              |  14 +-
+ optiland/fields/field_types/_chief_aiming.py  | 132 ++++++++++++++++++
+ .../fields/field_types/real_image_height.py   |  46 ++++--
+ tests/test_real_image_height_ray_aiming.py    | 119 ++++++++++++++++
+ 4 files changed, 294 insertions(+), 17 deletions(-)
+ create mode 100644 optiland/fields/field_types/_chief_aiming.py
+ create mode 100644 tests/test_real_image_height_ray_aiming.py
+
+diff --git a/docs/developers_guide/implicit_differentiation.rst b/docs/developers_guide/implicit_differentiation.rst
+index 7e776ca16..4f0bd3d17 100644
+--- a/docs/developers_guide/implicit_differentiation.rst
++++ b/docs/developers_guide/implicit_differentiation.rst
+@@ -110,12 +110,14 @@ correction is added, so the launch values do not change.
+ Chief-ray and coordinate conventions of the field solve
+ -------------------------------------------------------
+ 
+-The chief ray of :class:`RealImageHeightField` is constructed by aiming at
+-the **paraxial entrance-pupil center**. This is not exact stop-center aiming:
+-in systems with strong pupil aberration or a tilted/decentered stop, the
+-traced ray does not necessarily cross the physical stop at its center. Exact
+-nested stop-center aiming is a separate problem handled by the ray-aiming
+-machinery.
++The chief ray of :class:`RealImageHeightField` follows the ray aiming mode of the
++system. With paraxial aiming it is aimed at the **paraxial entrance-pupil
++center**: in systems with strong pupil aberration or a tilted/decentered stop,
++the traced ray does not necessarily cross the physical stop at its center. With
++any other mode, such as iterative or robust, the field solve aims each trial
++chief ray with that mode, so the ray that is traced lands at the requested
++height. The aiming solve is then nested in the field solve, and its implicit
++derivative is part of the field Jacobian.
+ 
+ The requested image height :math:`(h_x, h_y)` is defined in the **global**
+ ``x``/``y`` coordinates of the chief ray's traced intercept on the image
+diff --git a/optiland/fields/field_types/_chief_aiming.py b/optiland/fields/field_types/_chief_aiming.py
+new file mode 100644
+index 000000000..176989701
+--- /dev/null
++++ b/optiland/fields/field_types/_chief_aiming.py
+@@ -0,0 +1,132 @@
++"""Chief Ray Aiming for Field Solves
++
++A field that is defined by its image height is solved with trial chief rays. This
++module aims those rays with the ray aiming mode of the system, so that the field
++solve and the ray trace use the same chief ray.
++
++Ray aimers read their seed rays from the field definition. While a trial chief ray
++is aimed, the field definition must take the field coordinates it is given as the
++trial field parameters: solving for them again would never end. The flag read by
++:func:`is_aiming_trial_chief` tells it so.
++"""
++
++from __future__ import annotations
++
++from contextvars import ContextVar
++from typing import TYPE_CHECKING
++
++import optiland.backend as be
++from optiland import _epoch
++from optiland.utils import machine_eps
++
++try:
++    import torch
++except (ImportError, ModuleNotFoundError):
++    torch = None
++
++if TYPE_CHECKING:
++    from optiland._types import BEArray
++    from optiland.optic import Optic
++    from optiland.rays.ray_aiming.base import BaseRayAimer
++
++# Trial chief rays are aimed to this fraction of the configured tolerance, so that the
++# aiming error stays below the tolerance of the field solve.
++_AIMING_TOL_FACTOR = 1e-3
++
++_aiming_trial_chief: ContextVar[bool] = ContextVar(
++    "optiland_aiming_trial_chief", default=False
++)
++
++
++def is_aiming_trial_chief() -> bool:
++    """Whether a ray aimer is aiming a trial chief ray in this context."""
++    return _aiming_trial_chief.get()
++
++
++def uses_ray_aiming(optic: Optic) -> bool:
++    """Whether the system aims its rays with anything but the paraxial aimer."""
++    tracer = getattr(optic, "ray_tracer", None)
++    config = getattr(tracer, "ray_aiming_config", None)
++    return config is not None and config["mode"] != "paraxial"
++
++
++def chief_ray_tolerance(optic: Optic) -> float:
++    """Tolerance to which the chief ray is known: 0 for paraxial aiming."""
++    if not uses_ray_aiming(optic):
++        return 0.0
++    return optic.ray_tracer.ray_aiming_config["tol"]
++
++
++def _create_chief_aimer(optic: Optic) -> BaseRayAimer:
++    """Create an aimer of the configured mode for trial chief rays.
++
++    It is separate from the ray generator's own aimer, which may be running when
++    a field is solved and whose stored solutions belong to normalized fields.
++    """
++    config = dict(optic.ray_tracer.ray_aiming_config)
++    # Each trial has new field parameters, so a result cache would never be hit.
++    config.pop("cache", None)
++    tol = config["tol"]
++    reachable = machine_eps(be.array([0.0])) ** 0.75
++    config["tol"] = min(tol, max(tol * _AIMING_TOL_FACTOR, reachable))
++
++    generator = type(optic.ray_tracer.ray_generator)(optic)
++    generator.set_ray_aiming(**config)
++    return generator.aimer
++
++
++def _chief_aimer(optic: Optic) -> BaseRayAimer:
++    """The aimer for trial chief rays, one per evaluation epoch.
++
++    Sharing it lets the robust aimer start from the solutions of earlier trials.
++    """
++    epoch = _epoch.current()
++    if epoch is None:
++        return _create_chief_aimer(optic)
++    key = ("chief_aimer", _epoch.numeric_context())
++    return epoch.get_or_compute(optic, key, lambda: _create_chief_aimer(optic))
++
++
++def aim_chief_rays(
++    optic: Optic, field_x: BEArray, field_y: BEArray, seed: tuple
++) -> tuple:
++    """Aim trial chief rays with the ray aiming mode of the system.
++
++    Args:
++        optic: The optical system.
++        field_x: The x field parameters of the trial.
++        field_y: The y field parameters of the trial.
++        seed: Launch state ``(x, y, z, L, M, N)`` of the chief rays aimed at the
++            paraxial entrance pupil.
++
++    Returns:
++        tuple: The aimed launch state ``(x, y, z, L, M, N)``.
++
++    Raises:
++        ValueError: If the aimer finds no chief ray.
++    """
++    aimer = _chief_aimer(optic)
++    zeros = be.zeros_like(field_x)
++
++    def aim(guess: tuple) -> tuple:
++        return aimer.aim_rays(
++            (field_x, field_y),
++            optic.primary_wavelength,
++            (zeros, zeros),
++            initial_guess=guess,
++        )
++
++    token = _aiming_trial_chief.set(True)
++    try:
++        if be.get_backend() != "torch" or not torch.is_grad_enabled():
++            return aim(seed)
++        # A fallback of the aimer may drop the graph of the field parameters. So
++        # solve without a graph, then aim once more from the solution, with the
++        # components that hold the field taken from the seed.
++        with torch.no_grad():
++            solved = aim(seed)
++        if optic.object_surface.is_infinite:
++            return aim((*solved[:3], *seed[3:]))
++        return aim((*seed[:3], *solved[3:]))
++    finally:
++        _aiming_trial_chief.reset(token)
+diff --git a/optiland/fields/field_types/real_image_height.py b/optiland/fields/field_types/real_image_height.py
+index 2d60cc661..a8c1845fd 100644
+--- a/optiland/fields/field_types/real_image_height.py
++++ b/optiland/fields/field_types/real_image_height.py
+@@ -57,6 +57,12 @@
+     solve_2x2,
+ )
+ 
++from ._chief_aiming import (
++    aim_chief_rays,
++    chief_ray_tolerance,
++    is_aiming_trial_chief,
++    uses_ray_aiming,
++)
+ from .base import BaseFieldDefinition
+ from .paraxial_image_height import ParaxialImageHeightField
+ 
+@@ -130,14 +136,18 @@ class RealImageHeightField(BaseFieldDefinition):
+         local to the image surface.
+ 
+     Note:
+-        The chief ray is constructed by aiming at the *paraxial* entrance-pupil
+-        center. This is **not** exact stop-center aiming: in systems with
+-        strong pupil aberration or a tilted/decentered stop, the traced ray
+-        does not necessarily cross the physical stop at its center. Exact
+-        aiming through the local stop center for arbitrary tilted/decentered
+-        systems (which requires a nested field-plus-ray-aiming solve and
+-        accounts for pupil aberration) is deliberately out of scope here; see
+-        the ray-aiming machinery for that problem.
++        The field solve uses the chief ray of the ray aiming mode set with
++        ``optic.ray_tracer.set_aiming``, at the primary wavelength, so the
++        chief ray that is traced lands at the requested height:
++
++        - ``"paraxial"`` (the default) aims at the *paraxial* entrance-pupil
++          center. In systems with strong pupil aberration or a
++          tilted/decentered stop, this ray does not necessarily cross the
++          physical stop at its center.
++        - Any other mode, such as ``"iterative"`` or ``"robust"``, aims each
++          trial chief ray with that mode, which for these two is through the
++          center of the stop. The height is then met to the larger of the
++          solver's own tolerance and the ray aiming tolerance.
+     """
+ 
+     def __init__(self, max_iter: int = 20) -> None:
+@@ -367,7 +377,9 @@ def _solve_field_parameters_primal(self, optic, qx, qy, target_x, target_y):
+             _FieldSolveResult: Solved parameters, final residuals, per-field
+             convergence mask, iteration count and the final Broyden Jacobian.
+         """
++        # An aimed chief ray is only as exact as the ray aiming tolerance.
+         tol = self._residual_tolerance(target_x, target_y, qx)
++        tol = max(tol, chief_ray_tolerance(optic))
+ 
+         rx, ry = self._image_residual(optic, qx, qy, target_x, target_y)
+         J11, J12, J21, J22 = self._initial_fd_jacobian(
+@@ -412,9 +424,13 @@ def _solve_field_parameters_primal(self, optic, qx, qy, target_x, target_y):
+ 
+                 trial_x = qx - alpha * dq_x
+                 trial_y = qy - alpha * dq_y
+-                try_rx, try_ry = self._image_residual(
+-                    optic, trial_x, trial_y, target_x, target_y
+-                )
++                try:
++                    try_rx, try_ry = self._image_residual(
++                        optic, trial_x, trial_y, target_x, target_y
++                    )
++                except ValueError:
++                    # The aimer found no chief ray: the step was too long.
++                    try_rx = try_ry = be.full_like(qx, be.nan)
+                 new_err_sq = try_rx**2 + try_ry**2
+ 
+                 improved = be.logical_and(
+@@ -610,6 +626,9 @@ def _field_parameters(self, optic, Hx, Hy):
+                 the implicit derivative is undefined.
+             ValueError: If the paraxial seed or the field Jacobian is singular.
+         """
++        if is_aiming_trial_chief():
++            return Hx, Hy
++
+         self._reject_folded_use(optic)
+         target_x, target_y = self._targets(optic, Hx, Hy)
+         qx0, qy0 = self._initial_field_parameters(optic, target_x, target_y)
+@@ -701,6 +720,11 @@ def _generate_chief_rays(self, optic, val_x, val_y):
+         M = (y1 - y0) / mag
+         N = (z1 - z0) / mag
+ 
++        if uses_ray_aiming(optic):
++            x0, y0, z0, L, M, N = aim_chief_rays(
++                optic, val_x, val_y, (x0, y0, z0, L, M, N)
++            )
++
+         intensity = be.ones_like(x0)
+         wavelength = be.full_like(x0, optic.primary_wavelength)
+ 
+diff --git a/tests/test_real_image_height_ray_aiming.py b/tests/test_real_image_height_ray_aiming.py
+new file mode 100644
+index 000000000..825541ca3
+--- /dev/null
++++ b/tests/test_real_image_height_ray_aiming.py
+@@ -0,0 +1,119 @@
++"""Real-image-height fields with non-paraxial ray aiming.
++
++The field solve must use the chief ray that is traced. With iterative or robust
++aiming that ray crosses the center of the stop, not the center of the paraxial
++entrance pupil, and the two differ when the pupil is aberrated.
++"""
++
++from __future__ import annotations
++
++import pytest
++
++import optiland.backend as be
++from optiland._epoch import evaluation_epoch
++from optiland.optic import Optic
++from optiland.samples import objectives
++
++from .nr_implicit_test_utils import backend_state
++from .utils import assert_allclose
++
++WAVELENGTH = 0.55
++MAX_HEIGHT = 6.0
++STOP_INDEX = 3
++AIMING_MODES = ["iterative", "robust"]
++
++
++def build_rear_stop_singlet(mode: str, *, finite: bool = False, tol: float = 1e-6):
++    """Singlet with the stop 20 mm behind it, so its entrance pupil is aberrated."""
++    optic = Optic()
++    optic.surfaces.add(index=0, thickness=200.0 if finite else be.inf)
++    optic.surfaces.add(index=1, radius=50.0, thickness=5.0, material="N-BK7")
++    optic.surfaces.add(index=2, radius=-50.0, thickness=20.0)
++    optic.surfaces.add(index=STOP_INDEX, thickness=60.0, is_stop=True)
++    optic.surfaces.add(index=4)
++    optic.set_aperture("EPD", 6.0)
++    optic.fields.set_type("real_image_height")
++    optic.fields.add(y=0.0)
++    optic.fields.add(y=MAX_HEIGHT)
++    optic.wavelengths.add(WAVELENGTH, is_primary=True)
++    optic.ray_tracer.set_aiming(mode, tol=tol)
++    return optic
++
++
++@pytest.mark.parametrize("finite", [False, True], ids=["infinite", "finite"])
++@pytest.mark.parametrize("mode", AIMING_MODES)
++def test_traced_chief_ray_reaches_requested_height(set_test_backend, mode, finite):
++    optic = build_rear_stop_singlet(mode, finite=finite)
++    Hx = be.array([0.0, 0.0, 0.3])
++    Hy = be.array([0.0, 1.0, -0.8])
++
++    rays = optic.trace_generic(Hx, Hy, 0.0, 0.0, WAVELENGTH)
++
++    # The paraxial chief ray would miss the last two heights by 0.01 mm or more.
++    assert_allclose(rays.x, MAX_HEIGHT * Hx, atol=5e-6)
++    assert_allclose(rays.y, MAX_HEIGHT * Hy, atol=5e-6)
++    stop = optic.surfaces[STOP_INDEX]
++    assert_allclose(stop.x, be.zeros_like(Hx), atol=2e-6)
++    assert_allclose(stop.y, be.zeros_like(Hy), atol=2e-6)
++
++
++@pytest.mark.parametrize("cache", [False, True])
++def test_changing_the_aiming_mode_changes_the_field_solve(set_test_backend, cache):
++    """The field follows the mode in use, and paraxial aiming keeps its own ray."""
++    optic = build_rear_stop_singlet("paraxial")
++    before = optic.trace_generic(0.0, 1.0, 0.0, 0.0, WAVELENGTH)
++    assert_allclose(before.y, [MAX_HEIGHT], atol=1e-9)
++    paraxial_stop_y = be.to_numpy(optic.surfaces[STOP_INDEX].y)
++    assert abs(paraxial_stop_y[0]) > 0.01
++
++    optic.ray_tracer.set_aiming("robust", cache=cache)
++    aimed = optic.trace_generic(0.0, 1.0, 0.0, 0.0, WAVELENGTH)
++    assert_allclose(aimed.y, [MAX_HEIGHT], atol=5e-6)
++
++    optic.ray_tracer.set_aiming("paraxial")
++    after = optic.trace_generic(0.0, 1.0, 0.0, 0.0, WAVELENGTH)
++    assert be.to_numpy(after.y)[0] == be.to_numpy(before.y)[0]
++    assert be.to_numpy(optic.surfaces[STOP_INDEX].y)[0] == paraxial_stop_y[0]
++
++
++def test_robust_fallback_solves_where_the_paraxial_chief_ray_fails(set_test_backend):
++    """The robust aimer's march over the field works on trial field parameters."""
++    optic = objectives.WideAngle170FOV()
++    optic.fields.set_type("real_image_height")
++    optic.fields.fields = []
++    optic.fields.add(y=0.0)
++    optic.fields.add(y=0.15)
++    optic.ray_tracer.set_aiming("robust")
++
++    # Solve the field alone: tracing would march to it several times.
++    field = optic.fields.field_definition
++    with evaluation_epoch():
++        qx, qy = field._field_parameters(optic, be.array([0.0]), be.array([1.0]))
++        _, y_image = field._trace_chief_to_image(optic, qx, qy)
++
++    assert_allclose(y_image, [0.15], atol=5e-6)
++
++
++@pytest.mark.parametrize("finite", [False, True], ids=["infinite", "finite"])
++@pytest.mark.parametrize("mode", AIMING_MODES)
++def test_field_parameter_gradient_matches_finite_difference(mode, finite):
++    torch = pytest.importorskip("torch")
++
++    def solved_parameter(radius):
++        optic = build_rear_stop_singlet(mode, finite=finite, tol=1e-9)
++        optic.surfaces[1].geometry.radius = radius
++        field = optic.fields.field_definition
++        _, qy = field._field_parameters(optic, be.array([0.3]), be.array([0.8]))
++        return qy.sum()
++
++    with backend_state("torch"):
++        radius = torch.tensor(50.0, dtype=torch.float64, requires_grad=True)
++        (gradient,) = torch.autograd.grad(solved_parameter(radius), radius)
++
++        step = 1e-2
++        with torch.no_grad():
++            plus = solved_parameter(radius.detach() + step)
++            minus = solved_parameter(radius.detach() - step)
++        expected = float(plus - minus) / (2.0 * step)
++
++    assert float(gradient) == pytest.approx(expected, rel=1e-5)

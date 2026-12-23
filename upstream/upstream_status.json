@@ -251,8 +251,8 @@
    "kind": "file"
   },
   "35": {
-   "status": "unfiled",
-   "note": "Draft ready, next to be filed; no duplicate found 2026-12-23. It is why US005899585_Example01P fails off axis.",
+   "status": "accepted",
+   "note": "Our report #1451, fix accepted by the maintainer; our PR #1465 is open (2026-12-23). It is why US005899585_Example01P fails off axis.",
    "found": "2026-12-03",
    "complexity": "medium",
    "importance": "high",
