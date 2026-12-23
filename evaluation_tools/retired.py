@@ -24,6 +24,14 @@ Two more forms (WP3d):
   (``twinkle_collection``, a collector, has no wavefront). Applied to the rows
   (``without_retired_rows``), as the numbers behind them have changed names over time.
 
+And one for a black box in a system (WP3e):
+
+* ``"inserted_surfaces_sha256": "..."`` with ``"quantities": "all"`` and no fields: a whole Zemax
+  run of a design whose ``inserted_surfaces`` (the lenses put behind the box) were then changed
+  (``LSM54-850-in-system`` with its AC508-075-B). The hash is of those settings as the run's
+  ``run.json`` records them (``inserted_surfaces_sha256``). Every comparison of that run, of either
+  tool, is not scored at any date (``run_retired``), as if Zemax had not been run.
+
 The list is applied wherever a comparison is read to be scored (``load_results``): the pages, the
 scoreboard, and every past result the progress charts score again (``progress.py``). So removing
 a case makes no step in the charts ("removal of these does not represent progress", Rob), and an
@@ -33,6 +41,7 @@ old analysis file read again cannot bring it back.
 from __future__ import annotations
 
 import copy
+import hashlib
 import html
 import json
 import re
@@ -44,6 +53,7 @@ RETIRED = Path("progress") / "retired.json"
 ALL = "all"
 DIFFRACTION = "diffraction"
 ROWS = "rows"
+INSERTED = "inserted_surfaces_sha256"
 FIELD_KEYS = ("field", "field_deg", "field_mm")
 # Per-field entries of a design made in RayCrafter that its rows always read: a retired one is
 # kept as "not run", which those rows leave out (``raycrafter_image_rows``).
@@ -89,6 +99,31 @@ def export_retired(results: dict, design_dir: Path, root: Path = REPO_ROOT) -> d
             entry
             for entry in for_design(design_dir, root)
             if sha256 and entry.get("zmx_sha256") == sha256
+        ),
+        None,
+    )
+
+
+def inserted_surfaces_sha256(settings: dict) -> str | None:
+    """SHA-256 of a run's ``inserted_surfaces`` (keys sorted, as JSON), or None if it has none."""
+    plan = settings.get("inserted_surfaces")
+    if plan is None:
+        return None
+    return hashlib.sha256(json.dumps(plan, sort_keys=True).encode()).hexdigest()
+
+
+def run_retired(design_dir: Path, root: Path = REPO_ROOT) -> dict | None:
+    """The entry that retires the design's Zemax run (``Zemax_reference_output/run.json``, by the
+    ``inserted_surfaces`` it was made with), or None: the run is current, or there is none."""
+    run_path = design_dir / "Zemax_reference_output" / "run.json"
+    if not run_path.exists():
+        return None
+    sha256 = inserted_surfaces_sha256(load_json(run_path).get("settings") or {})
+    return next(
+        (
+            entry
+            for entry in for_design(design_dir, root)
+            if sha256 and entry.get(INSERTED) == sha256
         ),
         None,
     )
@@ -239,6 +274,8 @@ def _what(entry: dict) -> str:
         return "Rows about " + ", ".join(entry["rows"]) + ", both tools"
     if "zmx_sha256" in entry:
         return f"The export {entry['zmx_sha256'][:8]}, every comparison"
+    if INSERTED in entry:
+        return f"The Zemax run with the lenses {entry[INSERTED][:8]}, every comparison"
     scope = "every comparison" if entry["quantities"] == ALL else "no Strehl ratio, PSF or MTF"
     return f"{', '.join(entry['fields'])}: {scope}"
 
@@ -264,6 +301,8 @@ def still_in_the_run(entry: dict, design_dir: Path) -> bool:
     """Whether a retired field is still one of the current Zemax run's. A field retired with
     every comparison (``"all"``) that a later run no longer has is history only: the progress
     charts still leave it out, but today's page has nothing of it to explain."""
+    if INSERTED in entry:
+        return run_retired(design_dir) is not None
     if entry["quantities"] != ALL or "fields" not in entry:
         return True
     run = fields_run(design_dir)

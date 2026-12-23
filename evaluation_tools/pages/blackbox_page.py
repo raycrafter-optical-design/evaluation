@@ -20,6 +20,7 @@ import re
 from datetime import date
 from pathlib import Path
 
+from evaluation_tools import retired
 from evaluation_tools.designs import load_json
 from evaluation_tools.pages import crop_layout, tolerances, zemax_run_page
 from evaluation_tools.pages.concise import MORE_MARK
@@ -186,9 +187,14 @@ def build_design(design_dir: Path, write: bool = True) -> dict:
 
     With ``write=False`` nothing is written: only the entry is returned (``scoreboard.py``).
     A design whose surrogate has not been compared with Zemax yet (Zemax not run, or not
-    compared since) has no counts and no page: it is listed as waiting.
+    compared since), or whose Zemax run is retired (``retired.run_retired``: the lenses behind
+    the box were changed since), has no counts and no page: it is listed as waiting.
     """
     design = load_json(design_dir / "design.json")
+    if retired.run_retired(design_dir):
+        # a run of lenses since replaced (progress/retired.json): not scored at any date, as if
+        # Zemax had not been run, until Zemax is run on the new system
+        return {"design": design, "dir_name": design_dir.name, "new_system": True}
     path = design_dir / COMPARISON
     if not path.exists():
         zemax_run = (design_dir / "Zemax_reference_output" / "run.json").exists()
