@@ -99,6 +99,6 @@ Up to 190 waves across the pupil radius need 2048 x 2048 pupil points for the MT
 
 ## Result at the pin with #551 (evaluation #225, WP8)
 
-RayCrafter dev 54b0ced7 (with #551): its geometric MTF is within 0.0027, 0.0036, 0.0027 and 0.0066
+RayCrafter dev 54b0ced7 (with #551): its geometric MTF is within 0.0041, 0.0056, 0.0041 and 0.0115
 of Zemax's Geometric MTF at 0, 0.5, 1 and 2 degrees, so the pass holds (the row is Partial against
-the MTF's 0.005 match limit, at 2 degrees, sagittal).
+the MTF's 0.005 match limit, at 2 degrees, sagittal). Scored at Zemax's own frequencies (its `geometric_mtf.txt`) since evaluation #256; against its plot series it was 0.0027, 0.0036, 0.0027 and 0.0066.

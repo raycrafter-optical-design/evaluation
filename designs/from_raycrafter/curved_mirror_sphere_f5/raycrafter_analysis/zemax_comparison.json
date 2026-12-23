@@ -7,7 +7,7 @@
   "opticstudio": "24.1.3"
  },
  "raycrafter_branch": "dev (not the release on PyPI)",
- "zemax_run": "2026-12-15",
+ "zemax_run": "2026-12-23",
  "zemax_warnings": [],
  "zemax_failed_steps": [],
  "zmx_sha256": "83812d02e3e7fd069c0fe50f54f0fe3eaa3053ae6e151fda07cd3a10f0ae15ef",
@@ -209,13 +209,28 @@
     "tangential": 0.005475652275499621,
     "frequencies_compared": 100,
     "sagittal": 0.005475652275499621,
-    "cutoff_not_comparable": "Zemax's curve fades into noise well before its cutoff (an aberrated pupil)"
+    "cutoff_not_comparable": "Zemax's curve fades into noise well before its cutoff (an aberrated pupil)",
+    "geometric": {
+     "tangential": 0.024243772171335637,
+     "frequencies_compared": 27,
+     "sagittal": 0.024243772171336525
+    }
    },
    "all_wavelengths_mtf": {
     "tangential": 0.005475652275499621,
     "frequencies_compared": 100,
     "sagittal": 0.005475652275499621,
-    "cutoff_not_comparable": "Zemax's curve fades into noise well before its cutoff (an aberrated pupil)"
+    "cutoff_not_comparable": "Zemax's curve fades into noise well before its cutoff (an aberrated pupil)",
+    "geometric": {
+     "tangential": 0.024243772171335637,
+     "frequencies_compared": 27,
+     "sagittal": 0.024243772171336525
+    }
+   },
+   "geometric_mtf": {
+    "tangential": 0.008215287097355972,
+    "frequencies_compared": 96,
+    "sagittal": 0.008215287097355972
    }
   },
   {
@@ -390,13 +405,28 @@
     "tangential": 0.004070935255591546,
     "frequencies_compared": 100,
     "sagittal": 0.006057818750599853,
-    "cutoff_not_comparable": "Zemax's curve fades into noise well before its cutoff (an aberrated pupil)"
+    "cutoff_not_comparable": "Zemax's curve fades into noise well before its cutoff (an aberrated pupil)",
+    "geometric": {
+     "tangential": 0.02961310131831968,
+     "frequencies_compared": 27,
+     "sagittal": 0.024893114799674487
+    }
    },
    "all_wavelengths_mtf": {
     "tangential": 0.004070935255591546,
     "frequencies_compared": 100,
     "sagittal": 0.006057818750599853,
-    "cutoff_not_comparable": "Zemax's curve fades into noise well before its cutoff (an aberrated pupil)"
+    "cutoff_not_comparable": "Zemax's curve fades into noise well before its cutoff (an aberrated pupil)",
+    "geometric": {
+     "tangential": 0.02961310131831968,
+     "frequencies_compared": 27,
+     "sagittal": 0.024893114799674487
+    }
+   },
+   "geometric_mtf": {
+    "tangential": 0.008214698734672843,
+    "frequencies_compared": 86,
+    "sagittal": 0.008396397215974627
    }
   },
   {
@@ -566,7 +596,9 @@
     "geometric_instead": "Too aberrated for a diffraction MTF (550 nm): geometric"
    },
    "geometric_mtf": {
-    "not_compared": "Zemax's Geometric MTF not yet run"
+    "tangential": 0.008841196464649315,
+    "frequencies_compared": 73,
+    "sagittal": 0.008236766268331697
    }
   }
  ],

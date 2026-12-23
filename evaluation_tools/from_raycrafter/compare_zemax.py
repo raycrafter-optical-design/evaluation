@@ -1023,7 +1023,6 @@ class Comparison:
             self.details(index),
             self.run["settings"],
             is_geometric(self.bench.mtf(index)),
-            self.mtf,
         )
         if geometric:
             result["geometric_mtf"] = geometric

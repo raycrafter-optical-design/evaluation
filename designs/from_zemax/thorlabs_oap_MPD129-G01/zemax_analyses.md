@@ -95,6 +95,6 @@ below Zemax's Huygens PSF (Partial) and agree with the Strehl ratio of Zemax's o
 
 ## Result at the pin with #551 (evaluation #225, WP8)
 
-RayCrafter dev 54b0ced7 (with #551): its geometric MTF is within 0.0107, 0.0085 and 0.0060 of Zemax's
+RayCrafter dev 54b0ced7 (with #551): its geometric MTF is within 0.0107, 0.0085 and 0.0061 of Zemax's
 Geometric MTF at 0, 0.006 and 0.012 degree, so the pass holds (the row is Partial against the MTF's
-0.005 match limit; the most on the axis, where both are the diffraction limit: raycrafter #409).
+0.005 match limit; the most on the axis, where both are the diffraction limit: raycrafter #409). Scored at Zemax's own frequencies (its `geometric_mtf.txt`) since evaluation #256; against its plot series it was 0.0107, 0.0085 and 0.0060.

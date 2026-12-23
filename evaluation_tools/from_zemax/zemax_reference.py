@@ -126,6 +126,27 @@ def curves(path: Path) -> dict[str, tuple[np.ndarray, np.ndarray]]:
     return {name: tuple(np.array(points).T) for name, points in found.items()}
 
 
+def mtf_text(path: Path) -> dict[str, tuple[np.ndarray, np.ndarray]]:
+    """The MTF of one field as Zemax prints it in its text output (``geometric_mtf.txt``):
+    ``{"Tangential": (frequency, value), "Sagittal": (frequency, value)}``, at Zemax's own
+    frequencies, with the values as printed (signed).
+
+    The table starts after the header line ``Spatial Frequency<tab>Tangential<tab>Sagittal``.
+    The ``*_curves.csv`` beside it is Zemax's plot series, drawn between these frequencies.
+    """
+    rows: list[list[float]] = []
+    in_table = False
+    for line in path.read_text(encoding="utf-8").splitlines():
+        if line.startswith("Spatial Frequency\t"):
+            in_table = True
+        elif in_table and line.strip():
+            rows.append([float(value) for value in line.split()])
+    if not rows:
+        raise ValueError(f"no MTF table in {path}")
+    table = np.array(rows)
+    return {"Tangential": (table[:, 0], table[:, 1]), "Sagittal": (table[:, 0], table[:, 2])}
+
+
 def grid(path: Path) -> np.ndarray:
     """The values of a ``*_grid.csv``."""
     return np.loadtxt(path, delimiter=",", comments="#")

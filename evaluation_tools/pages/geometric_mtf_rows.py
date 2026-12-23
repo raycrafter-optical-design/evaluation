@@ -20,7 +20,8 @@ NOT_COMPARED_LABEL = "Geometric MTF, fields with no Zemax Geometric MTF to compa
 # (``failure_causes``), and raycrafter #551 added the quantity, it is not a cause.
 GEOMETRIC_NOTE = (
     "RayCrafter's geometric MTF (from where its rays land, times the diffraction limit) against "
-    "Zemax's Geometric MTF with “Multiply by diffraction limit”, at RayCrafter's own frequencies"
+    "Zemax's Geometric MTF with “Multiply by diffraction limit”, at Zemax's own frequencies, as "
+    "far as RayCrafter's curve goes"
 )
 
 

@@ -7,7 +7,7 @@
   "opticstudio": "24.1.3"
  },
  "raycrafter_branch": "dev (not the release on PyPI)",
- "zemax_run": "2026-12-16",
+ "zemax_run": "2026-12-23",
  "zemax_warnings": [],
  "zemax_failed_steps": [],
  "zmx_sha256": "fe5653fd1992466208dd0b0fb912bf18142adee0f14696443210e7efb92301dd",
@@ -283,6 +283,11 @@
     "cutoff_per_mm": {
      "zemax": 811.2644918130637,
      "raycrafter": 816.9276729671433
+    },
+    "geometric": {
+     "tangential": 0.0047451535804710065,
+     "frequencies_compared": 6,
+     "sagittal": 2.5982465023388635e-05
     }
    },
    "all_wavelengths_mtf": {
@@ -292,7 +297,17 @@
     "cutoff_per_mm": {
      "zemax": 811.2644918130637,
      "raycrafter": 816.9276729671433
+    },
+    "geometric": {
+     "tangential": 0.0047451535804710065,
+     "frequencies_compared": 6,
+     "sagittal": 2.5982465023388635e-05
     }
+   },
+   "geometric_mtf": {
+    "tangential": 0.004820352098074521,
+    "frequencies_compared": 100,
+    "sagittal": 2.2812993406340354e-05
    }
   },
   {
@@ -510,7 +525,9 @@
     "geometric_instead": "Too aberrated for a diffraction MTF (550 nm): geometric"
    },
    "geometric_mtf": {
-    "not_compared": "Zemax's Geometric MTF not yet run"
+    "tangential": 0.01237169972047314,
+    "frequencies_compared": 44,
+    "sagittal": 0.049563483983249626
    }
   }
  ],

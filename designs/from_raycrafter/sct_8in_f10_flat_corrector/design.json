@@ -14,7 +14,7 @@
   0.6562725,
   0.4861327
  ],
- "lede": "A Schmidt-Cassegrain RayCrafter designs live from its aperture and focal ratios. The expected numbers and passes are in zemax_analyses.md.",
+ "lede": "A Schmidt-Cassegrain RayCrafter designs live from its aperture and focal ratios. The expected numbers and passes are in zemax_analyses.md. The geometric MTF is within 0.0062 of Zemax's re-run (Partial; the 0.03 pass holds).",
  "findings": [],
  "export_leaves_out": [
   "- which wavelength each field has (they come back as the angles at the main wavelength, plus an on-axis field for each other wavelength)",
@@ -22,6 +22,16 @@
   "- the instrument's recipe (its inputs: it comes back as plain elements)"
  ],
  "not_working": [
+  {
+   "what": "RayCrafter: geometric MTF (Partial).",
+   "cause": "RayCrafter's geometric MTF is within 0.0062 of Zemax's re-run Geometric MTF at both fields, at Zemax's own frequencies: inside the 0.03 pass, over the 0.005 match limit. Not located (<a href=\"https://github.com/raycrafter-optical-design/evaluation/issues/253\">evaluation #253</a>).",
+   "ref": "evaluation #253",
+   "rows": {
+    "raycrafter": [
+     "Geometric MTF, every field"
+    ]
+   }
+  },
   {
    "what": "Zemax's settings row (Fail).",
    "cause": "Zemax warns that its sampling is too low for the diffraction encircled energy.",

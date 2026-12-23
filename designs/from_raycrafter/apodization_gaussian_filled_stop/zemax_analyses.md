@@ -38,5 +38,9 @@ Strehl and MTF are within a few per cent (the sampling differs).
 RayCrafter's Save ZMX now writes a marked source-plane surface 1, 20 mm in front of the stop
 (raycrafter #555), so the stop and the lens are surfaces 2 and 3. The beam and apodization are
 unchanged. A Zemax output is of one file, so the earlier run and its comparison are in
-`superseded/92b19748_d3357bf7/`, and the design has no verdict until Zemax is run on this export.
+`superseded/92b19748_d3357bf7/`, and the design had no verdict until Zemax was run on this export.
 At the new pin, against that earlier run, every row matched (19 of 19).
+
+## Result: Zemax run of 2026-12-23 (eb40f33ac), RayCrafter dev 54b0ced7
+
+Zemax's first run of this export: all 19 rows Match, as against the earlier run. The export's surface 1 is the marked source plane (flat, 20 mm in front of the stop); the comparison now leaves it out of the prescription, as it does a stop at the source (`folds.is_marked_source_plane`).

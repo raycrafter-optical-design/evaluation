@@ -13,9 +13,19 @@
  "wavelengths_um": [
   0.55
  ],
- "lede": "Thorlabs' MPD129-G01 imported and exported again with its stop on the mirror surface: off the axis Zemax must give the Thorlabs file's own spot and chief ray (zemax_analyses.md).",
+ "lede": "Thorlabs' MPD129-G01 imported and exported again with its stop on the mirror surface: off the axis Zemax must give the Thorlabs file's own spot and chief ray (zemax_analyses.md). Fail: the geometric MTF at 1 degree, 0.0650 from Zemax's at its first null (sagittal, 3 cycles/mm; evaluation #256).",
  "findings": [],
  "not_working": [
+  {
+   "what": "RayCrafter: geometric MTF at 1 degree (Fail).",
+   "cause": "At Zemax's own frequencies RayCrafter's geometric MTF is within 0.026 of Zemax's re-run at 1 degree (0.0048 on the axis), except at the MTF's first null, sagittal 3 cycles/mm, where Zemax's null is shallower (0.0650). Under investigation: the depth of that null (<a href=\"https://github.com/raycrafter-optical-design/evaluation/issues/256\">evaluation #256</a>).",
+   "ref": "evaluation #256",
+   "rows": {
+    "raycrafter": [
+     "Geometric MTF, every field"
+    ]
+   }
+  },
   {
    "what": "MTF on the axis (Partial).",
    "cause": "Zemax's FFT MTF of the off-axis parabola behaves as for a round pupil; RayCrafter's agrees with a direct Huygens sum (<a href=\"https://github.com/raycrafter-optical-design/raycrafter/issues/409\">raycrafter #409</a>).",
