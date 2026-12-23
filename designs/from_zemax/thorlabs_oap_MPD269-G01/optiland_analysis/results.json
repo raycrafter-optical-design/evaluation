@@ -15,7 +15,8 @@
  "primary_um": 0.55,
  "fields_deg": [
   0.0,
-  1.0
+  0.0045,
+  0.009
  ],
  "fields_set_as_for_zemax": true,
  "field_unit": "deg",
@@ -89,9 +90,11 @@
  "transmission_vs_field": {
   "field_deg": [
    0.0,
-   1.0
+   0.0045,
+   0.009
   ],
   "fraction": [
+   1.0,
    1.0,
    1.0
   ]
@@ -110,9 +113,15 @@
    "rays_reaching_image": 1801
   },
   {
-   "field_deg": 1.0,
-   "rms_um": 282.18629761348456,
-   "chief_y_mm": 2.637924415570197,
+   "field_deg": 0.0045,
+   "rms_um": 1.3021966572103805,
+   "chief_y_mm": 0.011968998087127147,
+   "rays_reaching_image": 1801
+  },
+  {
+   "field_deg": 0.009,
+   "rms_um": 2.6040858206255204,
+   "chief_y_mm": 0.023937056795759304,
    "rays_reaching_image": 1801
   }
  ],

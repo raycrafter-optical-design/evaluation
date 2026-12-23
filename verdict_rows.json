@@ -593,17 +593,17 @@
 "route_b": 0.0001
 },
 "optiland|from_zemax/thorlabs_oap_MPD129-G01|Largest ray radius on every surface": {
-"delta": 1.8169203685781623e-14,
+"delta": 2.470419702138571e-14,
 "result": "match",
 "route_b": 1e-06
 },
 "optiland|from_zemax/thorlabs_oap_MPD129-G01|MTF, tangential and sagittal, every field": {
-"delta": 0.002445052766830741,
+"delta": 0.002827062870217001,
 "result": "match",
 "route_b": 0.005
 },
 "optiland|from_zemax/thorlabs_oap_MPD129-G01|OPD of every ray": {
-"delta": 1.0335167065601456e-10,
+"delta": 7.393420340595647e-05,
 "result": "match",
 "route_b": 0.005
 },
@@ -613,7 +613,7 @@
 "route_b": 1e-09
 },
 "optiland|from_zemax/thorlabs_oap_MPD129-G01|RMS spot against field, RmsSpotSizeVsField as it comes": {
-"delta": 5.191029834661354,
+"delta": 5.191953523108217,
 "result": "definition",
 "route_b": 0.1
 },
@@ -628,17 +628,17 @@
 "route_b": 0.1
 },
 "optiland|from_zemax/thorlabs_oap_MPD129-G01|RMS wavefront against field, RmsWavefrontErrorVsField as it comes": {
-"delta": 1.294391099006095,
+"delta": 0.015784324284526724,
 "result": "definition",
 "route_b": 0.001
 },
 "optiland|from_zemax/thorlabs_oap_MPD129-G01|RMS wavefront against field, from Optiland's OPD": {
-"delta": 0.09552633405892053,
-"result": "partial",
+"delta": 0.0008865907631828984,
+"result": "match",
 "route_b": 0.001
 },
 "optiland|from_zemax/thorlabs_oap_MPD129-G01|Ray directions at the image": {
-"delta": 1.0269562977782698e-15,
+"delta": 1.3322676295501878e-15,
 "result": "match",
 "route_b": 1e-09
 },
@@ -648,42 +648,42 @@
 "route_b": 1e-06
 },
 "optiland|from_zemax/thorlabs_oap_MPD129-G01|Seidel coefficients, sizes": {
-"delta": 4.715468853895566e-07,
+"delta": 3.8173075010404533e-07,
 "result": "match",
 "route_b": 1e-06
 },
 "optiland|from_zemax/thorlabs_oap_MPD129-G01|Strehl ratio, FFTPSF as it comes": {
-"delta": 0.0,
+"delta": 0.006599889951795279,
 "result": "definition",
 "route_b": 0.005
 },
 "optiland|from_zemax/thorlabs_oap_MPD129-G01|Strehl ratio, FFTPSF, glass absorption divided out": {
-"delta": 0.0,
-"result": "match",
+"delta": 0.006599889951795279,
+"result": "partial",
 "route_b": 0.005
 },
 "optiland|from_zemax/thorlabs_oap_MPD129-G01|Zernike coefficients (37 standard)": {
-"delta": 4.222296275455324e-11,
+"delta": 2.590945607387502e-05,
 "result": "match",
 "route_b": 0.001
 },
 "optiland|from_zemax/thorlabs_oap_MPD269-G01|Focal length, f-number, exit pupil": {
-"delta": 50.011247061892014,
+"delta": 50.01124745988308,
 "result": "fail",
 "route_b": 0.0001
 },
 "optiland|from_zemax/thorlabs_oap_MPD269-G01|Largest ray radius on every surface": {
-"delta": 1.1489354294979238e-14,
+"delta": 6.324107904021048e-14,
 "result": "match",
 "route_b": 1e-06
 },
 "optiland|from_zemax/thorlabs_oap_MPD269-G01|MTF, tangential and sagittal, every field": {
-"delta": 0.0024469919138412066,
+"delta": 0.002876426978169311,
 "result": "match",
 "route_b": 0.005
 },
 "optiland|from_zemax/thorlabs_oap_MPD269-G01|OPD of every ray": {
-"delta": 2.842170943040401e-10,
+"delta": 4.983655669965614e-05,
 "result": "match",
 "route_b": 0.005
 },
@@ -693,7 +693,7 @@
 "route_b": 1e-09
 },
 "optiland|from_zemax/thorlabs_oap_MPD269-G01|RMS spot against field, RmsSpotSizeVsField as it comes": {
-"delta": 4.932711710820925,
+"delta": 4.933144884691054,
 "result": "definition",
 "route_b": 0.1
 },
@@ -708,42 +708,42 @@
 "route_b": 0.1
 },
 "optiland|from_zemax/thorlabs_oap_MPD269-G01|RMS wavefront against field, RmsWavefrontErrorVsField as it comes": {
-"delta": 1.736743486063883,
+"delta": 0.015943181792134248,
 "result": "definition",
 "route_b": 0.001
 },
 "optiland|from_zemax/thorlabs_oap_MPD269-G01|RMS wavefront against field, from Optiland's OPD": {
-"delta": 0.060978783408380366,
-"result": "partial",
+"delta": 0.00038379052102352484,
+"result": "match",
 "route_b": 0.001
 },
 "optiland|from_zemax/thorlabs_oap_MPD269-G01|Ray directions at the image": {
-"delta": 1.0547118733938987e-15,
+"delta": 1.1518563880486e-15,
 "result": "match",
 "route_b": 1e-09
 },
 "optiland|from_zemax/thorlabs_oap_MPD269-G01|Rays at the image, ray by ray": {
-"delta": 1.1292944123686952e-13,
+"delta": 1.249660255593373e-13,
 "result": "match",
 "route_b": 1e-06
 },
 "optiland|from_zemax/thorlabs_oap_MPD269-G01|Seidel coefficients, sizes": {
-"delta": 4.905821239836912e-07,
+"delta": 4.121805336023993e-07,
 "result": "match",
 "route_b": 1e-06
 },
 "optiland|from_zemax/thorlabs_oap_MPD269-G01|Strehl ratio, FFTPSF as it comes": {
-"delta": 0.0,
+"delta": 0.006745238787232266,
 "result": "definition",
 "route_b": 0.005
 },
 "optiland|from_zemax/thorlabs_oap_MPD269-G01|Strehl ratio, FFTPSF, glass absorption divided out": {
-"delta": 0.0,
-"result": "match",
+"delta": 0.006745238787232266,
+"result": "partial",
 "route_b": 0.005
 },
 "optiland|from_zemax/thorlabs_oap_MPD269-G01|Zernike coefficients (37 standard)": {
-"delta": 6.009802884419785e-11,
+"delta": 1.930422163824025e-05,
 "result": "match",
 "route_b": 0.001
 },
@@ -1653,7 +1653,7 @@
 "route_b": 0.0
 },
 "raycrafter|from_raycrafter/100mm_TL_biconvex_obj_at_infinity|Zernike terms Z2 to Z21 (Zernike Standard)": {
-"delta": 2.271147611729532e-07,
+"delta": 2.2711476146438675e-07,
 "result": "match",
 "route_b": 0.001
 },
@@ -7782,6 +7782,176 @@
 "result": "match",
 "route_b": 0.0
 },
+"raycrafter|from_raycrafter/mtf_far_from_focus_f10|Chief ray at the image, every field": {
+"delta": 0.0,
+"result": "match",
+"route_b": 1e-06
+},
+"raycrafter|from_raycrafter/mtf_far_from_focus_f10|Focal length and f-number": {
+"delta": 0.0,
+"result": "match",
+"route_b": 0.0001
+},
+"raycrafter|from_raycrafter/mtf_far_from_focus_f10|MTF (all wavelengths), every field": {
+"delta": 0.0005809314738433443,
+"result": "match",
+"route_b": 0.005
+},
+"raycrafter|from_raycrafter/mtf_far_from_focus_f10|MTF (one wavelength), every field": {
+"delta": 0.0005809314738433443,
+"result": "match",
+"route_b": 0.005
+},
+"raycrafter|from_raycrafter/mtf_far_from_focus_f10|RMS spot against focus, every field": {
+"delta": 1.8368068827550583e-13,
+"result": "match",
+"route_b": 0.1
+},
+"raycrafter|from_raycrafter/mtf_far_from_focus_f10|RMS spot radius, every field": {
+"delta": 0.0,
+"result": "match",
+"route_b": 0.1
+},
+"raycrafter|from_raycrafter/mtf_far_from_focus_f10|RMS wavefront, every field": {
+"delta": 6.304601285478384e-10,
+"result": "match",
+"route_b": 0.001
+},
+"raycrafter|from_raycrafter/mtf_far_from_focus_f10|Ray fans, tangential and sagittal": {
+"delta": 8.881784197001252e-16,
+"result": "match",
+"route_b": 1e-06
+},
+"raycrafter|from_raycrafter/mtf_far_from_focus_f10|Rays at the image, ray by ray: position": {
+"delta": 1.4043333874306805e-15,
+"result": "match",
+"route_b": 1e-06
+},
+"raycrafter|from_raycrafter/mtf_far_from_focus_f10|Rays at the image, ray by ray: slope": {
+"delta": 5.003707553108401e-17,
+"result": "match",
+"route_b": 1e-08
+},
+"raycrafter|from_raycrafter/mtf_far_from_focus_f10|Share of the pupil's rays that get through the apertures": {
+"delta": 0.0,
+"result": "match",
+"route_b": 0.5
+},
+"raycrafter|from_raycrafter/mtf_far_from_focus_f10|Strehl ratio, every field": {
+"delta": 0.00024179921581159123,
+"result": "match",
+"route_b": 0.005
+},
+"raycrafter|from_raycrafter/mtf_far_from_focus_f10|Surfaces: curvatures and conics": {
+"delta": 0.0,
+"result": "match",
+"route_b": 1e-12
+},
+"raycrafter|from_raycrafter/mtf_far_from_focus_f10|Surfaces: thicknesses, gaps and semi-diameters": {
+"delta": 0.0,
+"result": "match",
+"route_b": 1e-09
+},
+"raycrafter|from_raycrafter/mtf_far_from_focus_f10|Zemax reads the aperture, fields, wavelength and afocal setting that were meant": {
+"delta": 0.0,
+"result": "match",
+"route_b": 0.0
+},
+"raycrafter|from_raycrafter/mtf_far_from_focus_f10|Zernike terms Z2 to Z21 (Zernike Standard)": {
+"delta": 2.3732926734965076e-09,
+"result": "match",
+"route_b": 0.001
+},
+"raycrafter|from_raycrafter/mtf_far_from_focus_f50|Chief ray at the image, every field": {
+"delta": 0.0,
+"result": "match",
+"route_b": 1e-06
+},
+"raycrafter|from_raycrafter/mtf_far_from_focus_f50|Focal length and f-number": {
+"delta": 0.0,
+"result": "match",
+"route_b": 0.0001
+},
+"raycrafter|from_raycrafter/mtf_far_from_focus_f50|MTF (all wavelengths), cutoff frequency, every field": {
+"delta": 0.6986030519608555,
+"result": "match",
+"route_b": 2.0
+},
+"raycrafter|from_raycrafter/mtf_far_from_focus_f50|MTF (all wavelengths), every field": {
+"delta": 0.0022207875116193043,
+"result": "match",
+"route_b": 0.005
+},
+"raycrafter|from_raycrafter/mtf_far_from_focus_f50|MTF (one wavelength), cutoff frequency, every field": {
+"delta": 0.6986030519608555,
+"result": "match",
+"route_b": 2.0
+},
+"raycrafter|from_raycrafter/mtf_far_from_focus_f50|MTF (one wavelength), every field": {
+"delta": 0.0022207875116193043,
+"result": "match",
+"route_b": 0.005
+},
+"raycrafter|from_raycrafter/mtf_far_from_focus_f50|RMS spot against focus, every field": {
+"delta": 9.235837992257502e-14,
+"result": "match",
+"route_b": 0.1
+},
+"raycrafter|from_raycrafter/mtf_far_from_focus_f50|RMS spot radius, every field": {
+"delta": 0.0,
+"result": "match",
+"route_b": 0.1
+},
+"raycrafter|from_raycrafter/mtf_far_from_focus_f50|RMS wavefront, every field": {
+"delta": 3.080979915637272e-12,
+"result": "match",
+"route_b": 0.001
+},
+"raycrafter|from_raycrafter/mtf_far_from_focus_f50|Ray fans, tangential and sagittal": {
+"delta": 2.220446049250313e-16,
+"result": "match",
+"route_b": 1e-06
+},
+"raycrafter|from_raycrafter/mtf_far_from_focus_f50|Rays at the image, ray by ray: position": {
+"delta": 3.3306690738754696e-16,
+"result": "match",
+"route_b": 1e-06
+},
+"raycrafter|from_raycrafter/mtf_far_from_focus_f50|Rays at the image, ray by ray: slope": {
+"delta": 9.381951662078253e-18,
+"result": "match",
+"route_b": 1e-08
+},
+"raycrafter|from_raycrafter/mtf_far_from_focus_f50|Share of the pupil's rays that get through the apertures": {
+"delta": 0.0,
+"result": "match",
+"route_b": 0.5
+},
+"raycrafter|from_raycrafter/mtf_far_from_focus_f50|Strehl ratio, every field": {
+"delta": 0.010250371197501162,
+"result": "partial",
+"route_b": 0.005
+},
+"raycrafter|from_raycrafter/mtf_far_from_focus_f50|Surfaces: curvatures and conics": {
+"delta": 0.0,
+"result": "match",
+"route_b": 1e-12
+},
+"raycrafter|from_raycrafter/mtf_far_from_focus_f50|Surfaces: thicknesses, gaps and semi-diameters": {
+"delta": 0.0,
+"result": "match",
+"route_b": 1e-09
+},
+"raycrafter|from_raycrafter/mtf_far_from_focus_f50|Zemax reads the aperture, fields, wavelength and afocal setting that were meant": {
+"delta": 0.0,
+"result": "match",
+"route_b": 0.0
+},
+"raycrafter|from_raycrafter/mtf_far_from_focus_f50|Zernike terms Z2 to Z21 (Zernike Standard)": {
+"delta": 9.018470692456759e-10,
+"result": "match",
+"route_b": 0.001
+},
 "raycrafter|from_raycrafter/newtonian_200mm_f5_spider_0deg|Chief ray at the image, every field": {
 "delta": 1.7706724975141697e-11,
 "result": "match",
@@ -12553,7 +12723,7 @@
 "route_b": 0.005
 },
 "raycrafter|from_zemax/thorlabs_oap_MPD129-G01|Chief ray at the image, every field": {
-"delta": 2.8946844921051706e-12,
+"delta": 1.0656926729968319e-13,
 "result": "match",
 "route_b": 1e-06
 },
@@ -12578,17 +12748,17 @@
 "route_b": 0.1
 },
 "raycrafter|from_zemax/thorlabs_oap_MPD129-G01|RMS spot against focus, every field": {
-"delta": 3.914188212344651e-11,
+"delta": 1.8499379523246665e-09,
 "result": "match",
 "route_b": 0.1
 },
 "raycrafter|from_zemax/thorlabs_oap_MPD129-G01|RMS wavefront against field": {
-"delta": 5.333539476737315e-07,
+"delta": 8.712995963611192e-09,
 "result": "match",
 "route_b": 0.001
 },
 "raycrafter|from_zemax/thorlabs_oap_MPD129-G01|Ray fan (tangential), every field": {
-"delta": 7.409305339647058e-14,
+"delta": 8.96348967271976e-14,
 "result": "match",
 "route_b": 1e-06
 },
@@ -12598,22 +12768,22 @@
 "route_b": 0.0
 },
 "raycrafter|from_zemax/thorlabs_oap_MPD129-G01|Rays at the image, ray by ray: position": {
-"delta": 6.271890652610176e-14,
+"delta": 1.8279995572868884e-13,
 "result": "match",
 "route_b": 1e-06
 },
 "raycrafter|from_zemax/thorlabs_oap_MPD129-G01|Rays at the image, ray by ray: slope": {
-"delta": 1.2906342661267445e-15,
+"delta": 9.498679620636124e-12,
 "result": "match",
 "route_b": 1e-08
 },
 "raycrafter|from_zemax/thorlabs_oap_MPD129-G01|Strehl ratio, every field": {
-"delta": 1.1102230246251565e-15,
+"delta": 0.003284577857589288,
 "result": "match",
 "route_b": 0.005
 },
 "raycrafter|from_zemax/thorlabs_oap_MPD269-G01|Chief ray at the image, every field": {
-"delta": 7.765788012648045e-12,
+"delta": 5.6402799097909906e-14,
 "result": "match",
 "route_b": 1e-06
 },
@@ -12638,17 +12808,17 @@
 "route_b": 0.1
 },
 "raycrafter|from_zemax/thorlabs_oap_MPD269-G01|RMS spot against focus, every field": {
-"delta": 6.7261062740869204e-12,
+"delta": 5.681661258041519e-10,
 "result": "match",
 "route_b": 0.1
 },
 "raycrafter|from_zemax/thorlabs_oap_MPD269-G01|RMS wavefront against field": {
-"delta": 4.6198720937695725e-07,
+"delta": 1.5593039212613569e-07,
 "result": "match",
 "route_b": 0.001
 },
 "raycrafter|from_zemax/thorlabs_oap_MPD269-G01|Ray fan (tangential), every field": {
-"delta": 1.265764817562006e-13,
+"delta": 1.5085849236484705e-13,
 "result": "match",
 "route_b": 1e-06
 },
@@ -12658,17 +12828,17 @@
 "route_b": 0.0
 },
 "raycrafter|from_zemax/thorlabs_oap_MPD269-G01|Rays at the image, ray by ray: position": {
-"delta": 1.23217751144508e-13,
+"delta": 1.9859273398970383e-13,
 "result": "match",
 "route_b": 1e-06
 },
 "raycrafter|from_zemax/thorlabs_oap_MPD269-G01|Rays at the image, ray by ray: slope": {
-"delta": 9.790051449744585e-16,
+"delta": 8.501532811102095e-13,
 "result": "match",
 "route_b": 1e-08
 },
 "raycrafter|from_zemax/thorlabs_oap_MPD269-G01|Strehl ratio, every field": {
-"delta": 8.881784197001252e-16,
+"delta": 0.003944979018066758,
 "result": "match",
 "route_b": 0.005
 },

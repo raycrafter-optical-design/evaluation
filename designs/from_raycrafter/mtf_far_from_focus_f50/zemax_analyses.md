@@ -20,3 +20,15 @@ The largest difference is 0.038 at 6.47 cycles/mm; the cutoff is 34.0 cycles/mm 
 31.8 on the h/R axis (Zemax's curves go to 34).
 
 **Pass:** as for the pair: Zemax's Huygens MTF within 0.01 of one row, at every frequency of the table.
+
+## Result: Zemax's run of 2026-12-23 (OpticStudio 24.1.3; no failed step, no warning)
+
+**The issue is right** by the rule above: Zemax's Huygens MTF is within 0.0098 of the h/R row at
+every frequency of the table (0.849, 0.619, 0.406, 0.249, 0.148, 0.090, 0.061, 0.050, 0.050), and
+0.029 from the h/f row. It ends at 31.7 cycles/mm, h/R's cutoff (31.8), not h/f's (34.0). Zemax's
+FFT MTF follows h/f (within 0.003; cutoff 33.8), so it shares RayCrafter's approximation.
+
+The comparison (`compare_zemax`) scores the MTF rows against Zemax's FFT MTF, so they match
+(0.0022); against the Huygens MTF RayCrafter is 0.029 away. The Strehl ratio row is Partial
+(0.0103): Zemax's Huygens PSF gives 0.329, its Wavefront Map 0.3218, RayCrafter 0.3187, and the
+exact value for this pure defocus (W020 = 0.557 waves, sinc squared) is 0.3167 ([evaluation #243](https://github.com/raycrafter-optical-design/evaluation/issues/243)).

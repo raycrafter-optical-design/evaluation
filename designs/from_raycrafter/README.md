@@ -236,7 +236,8 @@ rebuilds them, with a RayCrafter that has catalogue cylinders on `PYTHONPATH` un
 from focus") are an ideal f = 100 mm lens, the stop, under a collimated 10 or 2 mm beam at 587.6 nm, the image
 plane 7 mm beyond the focus. RayCrafter scales the MTF's frequency axis by the rays' angles (h/f); the reference
 sphere centred on the image plane, 107 mm from the lens, gives h/R, 1.07 times smaller. Zemax's Huygens MTF
-decides; each `zemax_analyses.md` has both curves. Not yet run in Zemax.
+decides; each `zemax_analyses.md` has both curves. Run in Zemax on 2026-12-23: at f/50 Zemax's Huygens MTF
+follows h/R (cutoff 31.7 cycles/mm, not 34.0), at f/10 neither curve; its FFT MTF follows h/f at both.
 `python -m evaluation_tools.from_raycrafter.defocus_mtf_designs` rebuilds their projects.
 
 ```

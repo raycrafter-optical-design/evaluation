@@ -263,3 +263,24 @@ def test_the_collectors_wavefront_rows_are_retired():
         "Footprint on the detector, every field",
         "Share of the light that gets through",
     ]
+
+
+def test_a_whole_field_the_current_run_no_longer_has_is_not_explained_on_the_page(tmp_path):
+    # The OAPs' 1 deg field is retired at every date; once Zemax's run is of 0, 0.006 and
+    # 0.012 deg, today's page has nothing of it to explain (the charts still leave it out).
+    folder = design_dir(tmp_path, OAP)
+    gone, kept = entry(OAP, ["1 deg"]), entry(OAP, ["1 deg"], retired.DIFFRACTION)
+    assert retired.fields_run(folder) is None
+    assert retired.still_in_the_run(gone, folder)  # no run: say so
+    for name in ("field_+0_deg", "field_+0p006_deg", "field_+0p012_deg"):
+        (folder / "Zemax_reference_output" / "own_fields" / name).mkdir(parents=True)
+    assert retired.fields_run(folder) == pytest.approx([0.0, 0.006, 0.012])
+    assert not retired.still_in_the_run(gone, folder)
+    assert retired.still_in_the_run(kept, folder)  # only its diffraction numbers go
+    (folder / "Zemax_reference_output" / "own_fields" / "field_+1_deg").mkdir()
+    assert retired.still_in_the_run(gone, folder)
+
+
+def test_the_oaps_pages_no_longer_explain_the_1_degree_field():
+    for name in ("thorlabs_oap_MPD129-G01", "thorlabs_oap_MPD269-G01"):
+        assert retired.note_html(REPO_ROOT / "designs" / "from_zemax" / name) == ""

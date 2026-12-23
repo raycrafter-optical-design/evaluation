@@ -12,5 +12,18 @@
  "wavelengths_um": [
   0.5876
  ],
- "findings": []
+ "findings": [],
+ "lede": "Zemax traces the export as RayCrafter does (rays to 3e-16 mm). RayCrafter's MTF matches Zemax's FFT MTF (0.0022), which shares its h/f frequency axis; Zemax's Huygens MTF ends at 31.7 cycles/mm, not 34.0, and lies within 0.010 of the h/R axis of <a href=\"https://github.com/raycrafter-optical-design/raycrafter/issues/558\">raycrafter #558</a>. The Strehl ratio is Partial (0.0103): Zemax's Huygens PSF is 0.012 above the exact 0.3167 (<a href=\"https://github.com/raycrafter-optical-design/evaluation/issues/243\">evaluation #243</a>).<!--more-->The image plane is 0.557 waves of defocus from the focus (Zemax's Z4, 0.16069 waves RMS, is what that gives), so the exact Strehl ratio is sinc squared of 0.557, 0.3167. RayCrafter gives 0.3187, the Strehl ratio of Zemax's own Wavefront Map is 0.3218 and its Huygens PSF 0.329. The MTF rows are scored against Zemax's FFT MTF, as wherever Zemax's pupil mapping is even, so they do not test raycrafter #558: RayCrafter's MTF is 0.029 from Zemax's Huygens MTF, whose cutoff, 31.7 cycles/mm, is h/R's (31.8), not h/f's (34.0). Zemax's FFT MTF follows h/f to 0.003.",
+ "not_working": [
+  {
+   "what": "Strehl ratio (Partial).",
+   "cause": "Zemax's Huygens Strehl ratio, 0.329, is 0.012 above the exact value for this defocus, 0.3167; RayCrafter's is 0.3187 (<a href=\"https://github.com/raycrafter-optical-design/evaluation/issues/243\">evaluation #243</a>).",
+   "ref": "evaluation #243",
+   "rows": {
+    "raycrafter": [
+     "Strehl ratio, every field"
+    ]
+   }
+  }
+ ]
 }

@@ -32,10 +32,10 @@ an OAP is not used so far off its axis. Zemax's own field scan (`optiland_analys
 `own_fields.scan`) is linear in field: 1.1049 waves at 0.05 degree (22.10 waves per degree; 21.73 at 1 degree). So 0.0045 and 0.009 degree give about
 0.099 and 0.199 waves RMS, a Strehl ratio of about 0.68 and 0.21: a small field where the
 mirror is near the diffraction limit, and one where it is clearly not. 1 degree is retired from
-the scores at every date (`progress/retired.json`). Until Zemax is run on the new fields, the
-page shows the old run at 0 degree only.
+the scores at every date (`progress/retired.json`). Zemax was run on the new fields on
+2026-12-23: see "Result" at the end.
 
-## Expected (by geometry; not yet confirmed by Zemax)
+## Expected (by geometry; confirmed by Zemax)
 
 For a collimated beam on the axis the reflected rays all meet at one point: RMS spot 0 on
 axis (a paraboloid has no spherical aberration for a collimated beam at any offset). Off the axis
@@ -72,3 +72,23 @@ were not applied, so the axis shows that the setting took.
 `geometric_mtf_worst_difference` for each field in `raycrafter_analysis/zemax_comparison.json`:
 within 0.03 at every one of RayCrafter's frequencies up to Zemax's 300 cycles/mm, both
 azimuths, at every field.
+
+## Result: Zemax's run of 2026-12-23 (OpticStudio 24.1.3; no failed step, no warning)
+
+As expected. On the axis the RMS spot is 3.0e-11 um. At 0.0045 and 0.009 degree Zemax gives
+0.0989 and 0.1977 waves RMS (Wavefront Map), a Huygens Strehl ratio of 0.682 and 0.211
+(expected 0.679 and 0.207) and an RMS spot of 1.327 and 2.654 um. Its FFT MTF at 200 cycles/mm,
+tangential, is 0.421 and 0.166 (expected 0.421 and 0.171).
+
+Zemax's Geometric MTF, tangential, against RayCrafter dev's expected numbers above: at 100
+cycles/mm 0.652 and 0.374 (0.648, 0.372), at 200 0.265 and 0.075 (0.263, 0.075), at 300 0.047
+and 0.016 (0.047, 0.016). On the axis at 200 cycles/mm it is 0.544 and 0.540 (tangential,
+sagittal), the diffraction limit, so "Multiply by diffraction limit" took. The pass rule (within
+0.03 at every frequency) is scored once the RayCrafter pin has #551 (evaluation #225, WP8); at
+these points every value is within 0.005.
+
+At the pin (492ce4a9, without #551) both tools trace Zemax's rays to 1e-11 mm. RayCrafter's
+Strehl ratios (0.678, 0.207) match; its MTF is within 0.0055 to 0.0068 of Zemax's FFT MTF at
+the three fields (Partial, raycrafter #409). Optiland's Strehl ratios (0.676, 0.204) are 0.0067
+below Zemax's Huygens PSF (Partial) and agree with the Strehl ratio of Zemax's own Wavefront Map
+(0.677, 0.206).
