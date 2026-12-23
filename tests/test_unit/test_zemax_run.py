@@ -23,6 +23,17 @@ def test_status_is_computed_from_the_tolerances():
     assert rows.status_of(math.inf, TENTH_AND_ONE) == "fail"
 
 
+def test_a_closed_table_holds_every_row_once_the_failures_first():
+    table_rows = [
+        rows.row("good", 0.0, TENTH_AND_ONE),
+        rows.row("bad", 5.0, TENTH_AND_ONE),
+    ]
+    page = zemax_run_page.table_html(table_rows, "optiland", closed=True)
+    assert page.startswith('  <details class="drilldown"><summary>Optiland\'s 2 rows')
+    assert page.index('id="row-optiland-bad"') < page.index('id="row-optiland-good"')
+    assert 'class="tally"' not in page  # the counts are above the side-by-side table
+
+
 def test_a_missing_run_gives_no_block(tmp_path):
     assert zemax_run_page.build(tmp_path) is None
 
@@ -34,11 +45,12 @@ def test_table_has_every_row_and_its_status():
     ]
     page = zemax_run_page.table_html(table_rows)
     assert "good &lt;one&gt;" in page and "a note" in page
-    # The fail row is shown outside the drill-down; the drill-down holds every row.
+    # The fail row is shown outside the drill-down; the drill-down holds the matching row: each
+    # row once (#225, WP7), with the id the side-by-side table links to.
     visible, drill_down = page.split("<details", 1)
     assert "bad" in visible and "good" not in visible.split("Not matching")[1]
-    assert drill_down.count("<tr><td>") == 2
-    assert page.count("<tr><td>") == 3
+    assert drill_down.count('<tr id="row-raycrafter-good-one"><td>') == 1
+    assert page.count('<tr id="row-raycrafter-') == 2
     assert ">Match</span>" in page and ">Fail</span>" in page
     assert "S = 1 mm" in page and "Match within 0.1 mm" in page
 

@@ -242,12 +242,12 @@ def verdicts(rows: list[dict], key: str = "result") -> list[dict]:
 
 
 def drilldown_html(table_of: Callable[[list[dict]], str], rows: list[dict]) -> str:
-    """A verdict table with its partial and fail rows always visible, and every row in a
-    drill-down, closed by default.
+    """A verdict table with its partial and fail rows always visible, and the matching rows in a
+    drill-down, closed by default; each row is shown once (#225, WP7).
 
     A failure is never hidden (CLAUDE.md, "Failures must be prominent"): the rows that do not
     match come first, outside any drill-down, then those not scored because the tool defines the
-    quantity differently, in a visible table of their own. The whole table, matches included, is in a
+    quantity differently, in a visible table of their own. The rows that match are in a
     ``<details>`` that the reader opens for the detail.
 
     Parameters
@@ -280,10 +280,16 @@ def drilldown_html(table_of: Callable[[list[dict]], str], rows: list[dict]) -> s
             "difference is not an error, but expect it if you compare the two numbers.</p>\n"
             + table_of(different)
         )
+    shown = {id(row) for row in open_rows + different}
+    matching = [row for row in rows if id(row) not in shown]
+    if not matching:
+        return visible
+    count = len(matching)
+    more = "more " if shown else ""
     return (
         f"{visible}\n"
-        f'  <details class="drilldown"><summary>All {len(rows)} rows, matches included</summary>\n'
-        f"{table_of(rows)}\n  </details>"
+        f'  <details class="drilldown"><summary>{count} {more}{"row" if count == 1 else "rows"}, '
+        f"all matching</summary>\n{table_of(matching)}\n  </details>"
     )
 
 

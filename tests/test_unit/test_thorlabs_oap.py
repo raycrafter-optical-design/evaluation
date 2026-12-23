@@ -160,7 +160,7 @@ def test_raycrafter_imports_the_file_and_its_rays_land_where_zemaxs_do(part):
         (oap_folder(part) / "raycrafter_analysis" / "zemax_comparison.json").read_text("utf-8")
     )
     assert "import_refused" not in recorded
-    section, rows, spread = zemax_run_page.raycrafter_html(recorded, {})
+    section, rows, spread, unscored = zemax_run_page.raycrafter_html(recorded, {})
     results = {row["label"]: row["result"] for row in rows}
     assert IMPORT_REFUSED not in results
     for label in (

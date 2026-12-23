@@ -235,6 +235,8 @@ evaluation_tools/
                            raycrafter_page.py (the page and its verdict assembly), raycrafter_rows.py and
                            raycrafter_image_rows.py (its rows: ray, light and glass; spot, wavefront, MTF), raycrafter_sections.py, cut_beam_rows.py, light_guide_rows.py (a light guide's rows, loss table and method text),
                            row_links.py (each verdict row's label links to the plot or table it comes from),
+                           side_by_side.py (a design's two tools in one table, one row per quantity, matched by an
+                           explicit list of row titles; each result links to its row in the tool's own table, #225 WP7),
                            working_conditions.py (Zemax's NA and wavelength for the scales S that depend on them),
                            verdict_tags.py (the "Zemax shortcut" tag on a row),
                            zemax_spread.py (the "Zemax disagrees with itself" box under a page's lede, its section

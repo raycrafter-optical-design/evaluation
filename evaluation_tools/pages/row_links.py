@@ -148,6 +148,13 @@ def link_label(label_html: str, label: str, tool: str = "") -> str:
     return f'<a class="row-link" href="{address}">{label_html}</a>'
 
 
+def row_anchor(tool: str, label: str) -> str:
+    """The id of a tool's row in its own verdict table (or its "Not compared" list), which the
+    side-by-side table (``side_by_side``) links to."""
+    slug = re.sub(r"[^a-z0-9]+", "-", label.lower()).strip("-")
+    return f"row-{tool}-{slug}"
+
+
 def candidates(label: str, tool: str) -> list[str]:
     """The ids (or id prefixes) that a row might link to, best first."""
     last_resort = LAST_RESORT_RAYCRAFTER if tool == "raycrafter" else LAST_RESORT

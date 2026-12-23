@@ -12,9 +12,11 @@ from pathlib import Path
 
 from evaluation_tools import retired
 from evaluation_tools.designs import load_json
+from evaluation_tools.failure_causes import recorded_causes
 from evaluation_tools.pages import (
     definitions,
     raycrafter_curved,
+    side_by_side,
     tolerances,
     zemax_run_cases,
     zemax_spread,
@@ -34,7 +36,7 @@ from evaluation_tools.pages.psf_caption import (
     optiland_caption,
 )
 from evaluation_tools.pages.psf_caption import raycrafter_caption as raycrafter_psf_caption
-from evaluation_tools.pages.row_links import link_label
+from evaluation_tools.pages.row_links import link_label, row_anchor
 from evaluation_tools.pages.rows import (
     detail_html,
     failure_phrase,
@@ -43,6 +45,7 @@ from evaluation_tools.pages.rows import (
     summary_of,
     tolerance_footnote,
 )
+from evaluation_tools.pages.side_by_side import TOOL_NAMES
 from evaluation_tools.pages.verdict_tags import tags_html
 from evaluation_tools.pages.working_conditions import conditions_of
 from evaluation_tools.pages.zemax_run import (
@@ -65,11 +68,23 @@ from evaluation_tools.raycrafter_label import version_callout
 
 
 # ------------------------------------------------------------------------- HTML ---
-def table_html(rows: list[dict], tool: str = "raycrafter") -> str:
-    """A tool's tally, then its verdict table: the rows that do not match, then every row in a
-    drill-down (see ``comparison.drilldown_html``)."""
-    tally = f'  <div class="tally">{tally_html(tally_counts(rows))}</div>\n'
-    return tally + drilldown_html(lambda part: verdict_table_of(part, tool), rows)
+def table_html(rows: list[dict], tool: str = "raycrafter", closed: bool = False) -> str:
+    """A tool's verdict table.
+
+    By default its tally, then the rows that do not match, and the rest in a drill-down (see
+    ``comparison.drilldown_html``). ``closed``: the whole table in one closed drill-down, the
+    rows that do not match first, for a page whose side-by-side table (``side_by_side``) shows
+    the results and counts and links to these rows for their notes and scales.
+    """
+    if not closed:
+        tally = f'  <div class="tally">{tally_html(tally_counts(rows))}</div>\n'
+        return tally + drilldown_html(lambda part: verdict_table_of(part, tool), rows)
+    ordered = sorted(rows, key=side_by_side.rank_of)
+    return (
+        f'  <details class="drilldown"><summary>{TOOL_NAMES[tool]}\'s {len(rows)} '
+        f"{'row' if len(rows) == 1 else 'rows'}, with notes and scales</summary>\n"
+        f"{verdict_table_of(ordered, tool)}\n  </details>"
+    )
 
 
 def verdict_table_of(rows: list[dict], tool: str = "raycrafter") -> str:
@@ -93,8 +108,9 @@ def verdict_table_of(rows: list[dict], tool: str = "raycrafter") -> str:
             f"{STATUS_LABEL[entry['result']]}</span>{tags_html(entry)}"
         )
         row_class = ' class="flagged"' if entry.get("flag") else ""
+        anchor = row_anchor(tool, entry["label"])
         lines.append(
-            f"    <tr{row_class}><td>"
+            f'    <tr id="{anchor}"{row_class}><td>'
             f'{link_label(html.escape(entry["label"]), entry["label"], tool)}{note}</td><td class="num">'
             f'{html.escape(entry["difference"])}</td><td class="num">'
             f"{scale_cell(entry)}</td><td>{chip}</td></tr>"
@@ -345,14 +361,14 @@ def strehl_sections_html(raycrafter: dict) -> str:
     return "\n".join(sections)
 
 
-def refusal_section_html(raycrafter: dict, rows: list[dict]) -> str:
+def refusal_section_html(raycrafter: dict, rows: list[dict], closed: bool = False) -> str:
     """RayCrafter's section where it refuses the file as authored: the Fail row with its message,
-    and nothing else, as nothing else can be compared."""
+    and nothing else, as nothing else can be compared. ``closed`` as ``table_html`` takes it."""
     return f"""<section id="verdict-raycrafter">
   <h2>RayCrafter against Zemax</h2>
   {version_callout(raycrafter["versions"])}
   <p>RayCrafter refuses the file as authored, so nothing of it can be compared with Zemax.</p>
-{table_html(rows)}
+{table_html(rows, closed=closed)}
 </section>"""
 
 
@@ -395,11 +411,14 @@ def raycrafter_html(
     row_notes: dict[str, str] | None = None,
     intro: str = "",
     pop_folder: Path | None = None,
-) -> tuple[str, list[dict], dict | None]:
-    """RayCrafter's section, its rows, and the "Zemax disagrees with itself" parts of the page
-    (``zemax_spread.parts_for``; None if the design is not affected); a short note where it was
-    not compared. ``intro`` (HTML) goes under the heading, for a design RayCrafter is not given
-    as a file (a black box, built from parts), whose notes say how it was built."""
+    closed: bool = False,
+) -> tuple[str, list[dict], dict | None, list[dict]]:
+    """RayCrafter's section, its rows, the "Zemax disagrees with itself" parts of the page
+    (``zemax_spread.parts_for``; None if the design is not affected) and the rows it does not
+    score (listed apart as "Not compared"); a short note where it was not compared. ``intro``
+    (HTML) goes under the heading, for a design RayCrafter is not given as a file (a black box,
+    built from parts), whose notes say how it was built. ``closed``: its tables closed
+    (``table_html``), below a side-by-side table."""
     if raycrafter is None:
         return (
             '<section id="verdict-raycrafter">\n  <h2>RayCrafter against Zemax</h2>\n'
@@ -407,10 +426,11 @@ def raycrafter_html(
             "at the top of the page).</p>\n</section>",
             [],
             None,
+            [],
         )
     if raycrafter.get("import_refused"):
         refused = zemax_run_cases.with_notes(import_refused_rows(raycrafter), row_notes or {})
-        return refusal_section_html(raycrafter, refused), refused, None
+        return refusal_section_html(raycrafter, refused, closed), refused, None, []
     spread_summary = zemax_spread.summarise(raycrafter)
     # The file as authored comes first, apart from any adjusted system: its galvo scan, and
     # its curved image where it has one. Notes are checked against every row at once.
@@ -446,14 +466,14 @@ def raycrafter_html(
         authored = raycrafter_curved.section_html(
             raycrafter,
             authored_rows,
-            table_html(authored_rows),
+            table_html(authored_rows, closed=closed),
             figure_html,
             psf_figure_html(
                 raycrafter["figs"], "curved_psf_section", psf_sections_of(raycrafter, CURVED)
             ),
         )
     elif authored_rows:
-        authored = f"  <h3>The file as authored</h3>\n{table_html(authored_rows)}\n"
+        authored = f"  <h3>The file as authored</h3>\n{table_html(authored_rows, closed=closed)}\n"
     else:
         authored = ""
     authored += left_out_note_html(raycrafter)
@@ -475,7 +495,7 @@ def raycrafter_html(
         if "surrogate" in raycrafter
         else (f"  <p>The rows below are on a system with a flat image.{galvo}</p>\n")
     )
-    flat_rows = f"{lead}{table_html(rows)}" if rows else ""
+    flat_rows = f"{lead}{table_html(rows, closed=closed)}" if rows else ""
     notes = "".join(f"<li>{html.escape(n)}</li>" for n in raycrafter["import_notes"])
     intro_html = f"  {intro}\n" if intro else ""
     notes_title = (
@@ -490,12 +510,13 @@ def raycrafter_html(
 {intro_html}  {version_callout(raycrafter["versions"])}
 {authored}{flat_heading}
 {flat_rows}
-{not_compared_html(unscored)}
+{not_compared_html(unscored, "raycrafter")}
   <details><summary>{notes_title}</summary><ul>{notes}</ul></details>
 </section>
 {strehl_sections_html(raycrafter)}""",
         authored_rows + rows,
         spread,
+        unscored,
     )
 
 
@@ -541,19 +562,62 @@ def psf_figure_ids(raycrafter: dict) -> dict[str, str]:
     return ids
 
 
+def side_by_side_html(
+    ours: list[dict],
+    theirs: list[dict],
+    theirs_unscored: list[dict],
+    raycrafter: dict | None,
+    optiland_refused: bool,
+    design: dict,
+    raycrafter_first: bool,
+) -> str:
+    """The side-by-side section (``side_by_side.section_html``): both tools' rows, those
+    RayCrafter does not score included, each tool's counts above it, and why a tool has no row
+    where one reason covers them all."""
+    why_missing = {}
+    if optiland_refused:
+        why_missing["optiland"] = "Optiland refuses the file, so nothing else of it is compared"
+    if raycrafter is None:
+        why_missing["raycrafter"] = "RayCrafter was not compared: it refuses this file"
+    elif raycrafter.get("import_refused"):
+        why_missing["raycrafter"] = "RayCrafter refuses the file, so nothing else of it is compared"
+    counts = {"optiland": tally_counts(ours)}
+    if raycrafter is not None:
+        counts["raycrafter"] = tally_counts(theirs)
+    order = ("raycrafter", "optiland") if raycrafter_first else ("optiland", "raycrafter")
+    tallies = "\n".join(
+        f'  <p class="tally-name">{TOOL_NAMES[tool]}</p>\n'
+        f'  <div class="tally">{tally_html(counts[tool])}</div>'
+        for tool in order
+        if tool in counts
+    )
+    return side_by_side.section_html(
+        {"optiland": ours, "raycrafter": theirs + theirs_unscored},
+        f'  <div class="tallies">\n{tallies}\n  </div>',
+        recorded_causes(design),
+        raycrafter_first=raycrafter_first,
+        why_missing=why_missing,
+    )
+
+
 def build(
     design_dir: Path,
     optiland_intro: str | None = None,
     raycrafter_intro: str = "",
     tolerance_overrides: dict[str, tolerances.Tolerance] | None = None,
+    raycrafter_first: bool = False,
 ) -> dict | None:
     """The block of a page, and the counts for the landing page; None if there is no Zemax run.
+
+    The block opens with the two tools side by side, quantity by quantity (``side_by_side``),
+    then each tool's own table, closed, with the notes and scales its results link to.
 
     ``optiland_intro`` replaces the paragraph that says what the Optiland column is (for a
     black-box lens: a surrogate in Optiland, not the vendor's file), ``raycrafter_intro`` adds
     one under RayCrafter's heading (a black box built in RayCrafter from parts), and
     ``tolerance_overrides`` replaces some of the shared tolerances in the rows of both tools
-    (``tolerances.SURROGATE``).
+    (``tolerances.SURROGATE``). ``raycrafter_first`` puts RayCrafter's column and counts first
+    (a black-box page).
 
     Returns
     -------
@@ -584,12 +648,13 @@ def build(
         tolerances.overridden(tolerance_overrides or {}),
         tolerances.working_conditions(conditions),
     ):
-        theirs_html, theirs, spread = raycrafter_html(
+        theirs_html, theirs, spread, theirs_unscored = raycrafter_html(
             raycrafter,
             optiland,
             row_notes.get("raycrafter", {}),
             raycrafter_intro,
             design_dir / "Zemax_reference_output" / "pop",
+            closed=True,
         )
     if spread:
         theirs_html += "\n" + spread["section"]
@@ -617,11 +682,16 @@ def build(
             f"<p>Optiland {html.escape(optiland['versions']['optiland'])} refuses the file as "
             "authored, so nothing of it can be compared with Zemax: one Fail.</p>"
         )
+    side_html = side_by_side_html(
+        ours, theirs, theirs_unscored, raycrafter, optiland_refused, design, raycrafter_first
+    )
     body = f"""{retired.note_html(design_dir)}
+{side_html}
+
 <section id="verdict-optiland">
   <h2>Optiland against Zemax</h2>
   {intro}
-{table_html(ours, "optiland")}
+{table_html(ours, "optiland", closed=True)}
 </section>
 
 {theirs_html}

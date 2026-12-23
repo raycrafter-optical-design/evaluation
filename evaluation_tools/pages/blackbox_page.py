@@ -134,8 +134,8 @@ def surrogate_intro(comparison: dict) -> str:
 
 def ordered_body(design_dir: Path, body: str) -> str:
     """The page's sections in the order CLAUDE.md asks for: the two layouts, then RayCrafter
-    against Zemax, then the rest (the surrogate in Optiland), with how Zemax was run before the
-    reproduction.
+    against Zemax (the side-by-side table, RayCrafter's column first, then its own table), then
+    the rest (the surrogate in Optiland), with how Zemax was run before the reproduction.
 
     Where RayCrafter was compared, its section (``verdict-raycrafter``, from the shared run
     block) is moved up; where not, the shared block's note (which speaks of a file RayCrafter
@@ -149,6 +149,7 @@ def ordered_body(design_dir: Path, body: str) -> str:
     if compared:
         body = layouts_html(design_dir) + body
         body = move_section_before(body, "verdict-raycrafter", "surrogate")
+        body = move_section_before(body, "side-by-side", "verdict-raycrafter")
     else:
         body = layouts_html(design_dir) + raycrafter_html(design_dir) + generic.sub("", body)
     return move_section_before(body, "zemax-run", "reproduce")
@@ -201,6 +202,7 @@ def build_design(design_dir: Path, write: bool = True) -> dict:
         if raycrafter_path.exists()
         else "",
         tolerance_overrides=tolerances.SURROGATE,
+        raycrafter_first=True,
     )
     entry = {
         "design": design,

@@ -14,7 +14,7 @@ from evaluation_tools.pages.row_links import (
 )
 
 # A verdict row: a table row whose label cell is first and which ends in a result chip.
-ROW = re.compile(r"<tr><td>(.*?)</td>.*?</tr>", re.S)
+ROW = re.compile(r"<tr(?: id=\"row-[^\"]+\")?><td>(.*?)</td>.*?</tr>", re.S)
 PAGES = [
     design_dir / "HTML_summary" / "index.html"
     for kind in DESIGN_KINDS
