@@ -15,5 +15,18 @@
  "export_leaves_out": [
   "- the evaluation plane (the export does not carry it; `zemax_analyses.json` says where it is)"
  ],
- "lede": "RayCrafter's evaluation plane (<a href=\"https://github.com/raycrafter-optical-design/raycrafter/issues/245\">raycrafter #245</a>) in front of a stop behind the focus, against Zemax's whole system analysed at a dummy surface there. Rays and RMS spot agree to 1e-9 mm. Zemax's wavefront, Strehl ratio and MTF at that surface leave out the defocus to the paraxial focus, so they are shown, not scored. The f-number differs by 0.23 % (paraxial against real pupil)."
+ "lede": "RayCrafter's evaluation plane (<a href=\"https://github.com/raycrafter-optical-design/raycrafter/issues/245\">raycrafter #245</a>) in front of a stop behind the focus, against Zemax's whole system analysed at a dummy surface there. Rays and RMS spot agree to 1e-9 mm. Zemax's wavefront, Strehl ratio and MTF at that surface leave out the defocus to the paraxial focus, so they are shown, not scored. The f-number differs by 0.23 % (paraxial against real pupil).",
+ "not_working": [
+  {
+   "what": "RayCrafter: MTF (Partial).",
+   "cause": "RayCrafter's MTF now lays the pupil on the reference sphere (<a href=\"https://github.com/raycrafter-optical-design/raycrafter/issues/558\">raycrafter #558</a>), as Zemax's Huygens MTF does; these rows are still scored against Zemax's FFT MTF, which does not. They matched before that change. The reference is to be decided (<a href=\"https://github.com/raycrafter-optical-design/evaluation/issues/260\">evaluation #260</a>).",
+   "ref": "evaluation #260",
+   "rows": {
+    "raycrafter": [
+     "MTF (one wavelength), every field",
+     "MTF (all wavelengths), every field"
+    ]
+   }
+  }
+ ]
 }

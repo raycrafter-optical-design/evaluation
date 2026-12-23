@@ -13,5 +13,18 @@
   0.5876
  ],
  "findings": [],
- "lede": "Zemax traces the export as RayCrafter does (rays to 1e-15 mm), and every row matches. RayCrafter's MTF matches Zemax's FFT MTF (0.0006), which shares its h/f frequency axis. Zemax's Huygens MTF follows neither axis of <a href=\"https://github.com/raycrafter-optical-design/raycrafter/issues/558\">raycrafter #558</a> within 0.01 (0.038 from h/f, 0.054 from h/R), so this design does not settle the issue.<!--more-->Zemax's Huygens MTF has its first minimum at 1.91 cycles/mm (h/f gives 1.89, h/R 1.77) and its second at 3.31 (its FFT MTF's is at 3.49), and its minima are shallower than the FFT MTF's. The MTF rows are scored against Zemax's FFT MTF, as wherever Zemax's pupil mapping is even, so they do not test raycrafter #558; RayCrafter's MTF, at its three frequencies below 6 cycles/mm, is 0.014 from Zemax's Huygens MTF. The f/50 pair gives the clearer answer. Strehl ratio: Zemax 0.000, RayCrafter 0.00024 (exact, for 13.9 waves of defocus, 3.5e-05)."
+ "lede": "Zemax traces the export as RayCrafter does (rays to 1e-15 mm). The MTF Fails: RayCrafter's now follows the h/R axis of <a href=\"https://github.com/raycrafter-optical-design/raycrafter/issues/558\">raycrafter #558</a> and is 0.062 from Zemax's FFT MTF, which keeps h/f. Zemax's Huygens MTF follows neither axis within 0.01 (0.038 from h/f, 0.054 from h/R), so this design does not settle which is right; the f/50 one does.<!--more-->Zemax's Huygens MTF has its first minimum at 1.91 cycles/mm (h/f gives 1.89, h/R 1.77) and its second at 3.31 (its FFT MTF's is at 3.49), and its minima are shallower than the FFT MTF's. The MTF rows are scored against Zemax's FFT MTF, as wherever Zemax's pupil mapping is even. Strehl ratio: Zemax 0.000, RayCrafter 0.00024 (exact, for 13.9 waves of defocus, 3.5e-05).",
+ "not_working": [
+  {
+   "what": "RayCrafter: MTF.",
+   "cause": "RayCrafter's MTF is 0.062 from Zemax's FFT MTF and 0.056 from its Huygens MTF, which are 0.037 apart. It changed with <a href=\"https://github.com/raycrafter-optical-design/raycrafter/issues/558\">raycrafter #558</a>; which to score against is to be decided (<a href=\"https://github.com/raycrafter-optical-design/evaluation/issues/260\">evaluation #260</a>).",
+   "ref": "evaluation #260",
+   "rows": {
+    "raycrafter": [
+     "MTF (one wavelength), every field",
+     "MTF (all wavelengths), every field"
+    ]
+   }
+  }
+ ]
 }

@@ -193,6 +193,8 @@ evaluation_tools/
                              surface (raycrafter #525, #201, #195)
     defocus_mtf_designs.py   an ideal lens with the image 7 mm beyond focus, f/10 and f/50 (raycrafter #558): their
                              .raycrafter (run to rebuild them)
+    rectangular_opening_designs.py   a rectangular aperture and a rectangular glass block in a wide beam (raycrafter
+                             #23): its .raycrafter (run to rebuild it)
     seidel_ideal_designs.py, seidel_ideal_comparison.py   Seidel coefficients of designs with an ideal lens (raycrafter
                              #232, part 3): the three .raycrafter, and Bench.seidel's S1 to S5, CL and CT against
                              Zemax's seidel.txt (design.json `"compare_seidel_ideal"`; rows in pages/seidel_ideal_section.py)

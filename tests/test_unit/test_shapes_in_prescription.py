@@ -99,6 +99,20 @@ def test_a_rectangular_lens_is_measured_by_its_rectangle():
     assert result["semi_diameter_worst_difference_mm"] == pytest.approx(2.5)
 
 
+def test_a_rectangular_aperture_and_window_are_surfaces_measured_by_their_rectangles():
+    # They have no diameter in the project (raycrafter #23): the aperture was taken for an open
+    # one and left out, and the window could not be read.
+    folder = find_design("rectangular_aperture_and_block")
+    project = load_json(folder / "rectangular_aperture_and_block.raycrafter")
+    aperture, front, back, lens = compare_zemax.project_surfaces(project)
+    assert aperture["rectangle_half_mm"] == [10.0, 6.0]
+    assert front["rectangle_half_mm"] == back["rectangle_half_mm"] == [7.0, 12.5]
+    assert [each["semi_diameter_mm"] for each in (aperture, front, back)] == [None] * 3
+    assert lens["semi_diameter_mm"] == 25.0
+    gaps_mm = [each["thickness_mm"] for each in (aperture, front, back, lens)]
+    assert gaps_mm == pytest.approx([40.0, 25.0, 15.0, 100.0])
+
+
 def test_the_saved_file_s_shapes_are_read_by_surface():
     text = "\n".join(
         [

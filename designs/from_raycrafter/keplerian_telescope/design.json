@@ -14,7 +14,7 @@
  "not_working": [
   {
    "what": "RayCrafter: geometric MTF (Partial).",
-   "cause": "RayCrafter's geometric MTF is within 0.0166 of Zemax's re-run Geometric MTF at 1.5 degrees (0.0016 on the axis), at Zemax's own frequencies: inside the 0.03 pass, over the 0.005 match limit. Not located (<a href=\"https://github.com/raycrafter-optical-design/evaluation/issues/253\">evaluation #253</a>).",
+   "cause": "RayCrafter's geometric MTF is within 0.0167 of Zemax's re-run Geometric MTF at 1.5 degrees (0.0016 on the axis), at Zemax's own frequencies: inside the 0.03 pass, over the 0.005 match limit. Not located (<a href=\"https://github.com/raycrafter-optical-design/evaluation/issues/253\">evaluation #253</a>).",
    "ref": "evaluation #253",
    "rows": {
     "raycrafter": [
@@ -33,5 +33,5 @@
    }
   }
  ],
- "lede": "A Keplerian telescope with an ideal eye lens, exported by RayCrafter and traced by Zemax. Rays match. Partial: the geometric MTF at 1.5 degrees, 0.0166 from Zemax's re-run (the 0.03 pass holds), the Zernike terms off axis (raycrafter #510) and the RMS wavefront against field."
+ "lede": "A Keplerian telescope with an ideal eye lens, exported by RayCrafter and traced by Zemax. Rays match. Partial: the geometric MTF at 1.5 degrees, 0.0167 from Zemax's re-run (the 0.03 pass holds), the Zernike terms off axis (raycrafter #510) and the RMS wavefront against field."
 }

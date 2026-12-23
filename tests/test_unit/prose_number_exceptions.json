@@ -64,9 +64,6 @@
   "183": "window of Zemax's Huygens MTF run, from Zemax's run settings and output",
   "512": "samples of Zemax's Huygens MTF run, from Zemax's run settings and output"
  },
- "fold_clipping_mirror": {
-  "0.0097": "plane-fit residual of Zemax's pupil mapping, from Zemax's run output, not in the comparison JSON"
- },
  "fold_periscope_clipping_mirror": {
   "0.157": "Zemax's Huygens Strehl of fold_clipping_mirror (one mirror), a number of another design"
  },
@@ -105,8 +102,7 @@
  },
  "mtf_far_from_focus_f50": {
   "0.3167": "the exact Strehl ratio of this pure defocus, sinc squared of W020 (evaluation #243)",
-  "0.557": "waves of defocus, W020 = h^2/2 (1/f - 1/R) / wavelength, arithmetic from the design (Zemax's Z4, 0.16069 waves RMS, is W020 / (2 sqrt 3))",
-  "31.8": "cycles/mm: the cutoff the h/R axis predicts (zemax_analyses.md)"
+  "0.557": "waves of defocus, W020 = h^2/2 (1/f - 1/R) / wavelength, arithmetic from the design (Zemax's Z4, 0.16069 waves RMS, is W020 / (2 sqrt 3))"
  },
  "FTH100-1064": {
   "16.5": "degrees, where the box's rims stop the first rays: a trace through the surrogate (none at 16 deg); the comparison's own scan is in whole degrees",

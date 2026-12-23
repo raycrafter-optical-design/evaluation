@@ -1,11 +1,11 @@
 {
   "format": "raycrafter-project",
   "format_version": 35,
-  "written_by": "RayCrafter 0.1.8.dev35+g54b0ced74",
+  "written_by": "RayCrafter 0.1.8.dev65+g7d02fc043",
   "elements": [
     {
       "type": "black_box",
-      "front_z_mm": 17.8,
+      "front_z_mm": 17.799999999999997,
       "part_number": "Thorlabs LSM54-850",
       "flipped": false,
       "medium_after": "air",

@@ -98,7 +98,8 @@ def worst_field(fields: list[dict]) -> dict | None:
 
 
 def note_for(design: str, results: dict, explained: bool | None = None) -> str:
-    """The note to add to the design's MTF rows ("" if the design is not one of evaluation #141's).
+    """The note to add to the design's MTF rows ("" if the design is not one of evaluation #141's,
+    or if the difference is now above the one that was forced: the test was of another row).
 
     The short part gives the cause and the size of Zemax's own departure from a linear mapping;
     the number from #141 is that of the same row set forced onto the linear mapping. ``explained``
@@ -109,6 +110,11 @@ def note_for(design: str, results: dict, explained: bool | None = None) -> str:
     forced = FORCED_MAPPING.get(design)
     field = worst_field(results["fields"]) if forced else None
     if forced is None or field is None:
+        return ""
+    difference = max(field["mtf"]["tangential"], field["mtf"]["sagittal"])
+    if forced["kind"] != "null" and difference > forced["before"] + QUOTED_ROUNDING:
+        # RayCrafter's MTF has moved since the test of evaluation #141 (raycrafter #558 laid the
+        # pupil on the reference sphere, evaluation #260), so its numbers are not of this row.
         return ""
     unit = results["field_unit"]
     residual = field["pupil_mapping_residual"]

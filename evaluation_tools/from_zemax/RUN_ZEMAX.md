@@ -533,3 +533,13 @@ design's `zemax_analyses.md`. It adds `probe/` to the run that is there and has 
 ```
 uv run make_zemax_reference.py --only probe parabolic_scan_engine
 ```
+
+## A rectangular aperture and glass block (raycrafter #23)
+
+`rectangular_aperture_and_block` (in `designs/from_raycrafter/`), an ordinary run with no new step. Its
+`zemax_analyses.md` has RayCrafter's expected numbers and the pass rule. In the `from_zemax` folder:
+
+```
+uv run make_zemax_reference.py rectangular_aperture_and_block --list
+uv run make_zemax_reference.py rectangular_aperture_and_block
+```
