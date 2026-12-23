@@ -146,6 +146,18 @@ def test_the_committed_list_names_real_designs_and_fields():
                 for path in records
             ), f"{case['design']}: no superseded export {case['zmx_sha256'][:8]}"
             continue
+        if retired.INSERTED in case:  # a whole run of a black box, now or later in superseded/
+            assert "fields" not in case, case["design"]
+            runs = list(folder.glob("Zemax_reference_output/run.json"))
+            runs += list(folder.glob("superseded/*/run.json"))
+            assert any(
+                retired.inserted_surfaces_sha256(
+                    json.loads(path.read_text(encoding="utf-8")).get("settings") or {}
+                )
+                == case[retired.INSERTED]
+                for path in runs
+            ), f"{case['design']}: no Zemax run with the lenses {case[retired.INSERTED][:8]}"
+            continue
         for name in case["fields"]:
             value = retired.field_number(name)
             unit = name.split()[-1]
@@ -284,3 +296,66 @@ def test_a_whole_field_the_current_run_no_longer_has_is_not_explained_on_the_pag
 def test_the_oaps_pages_no_longer_explain_the_1_degree_field():
     for name in ("thorlabs_oap_MPD129-G01", "thorlabs_oap_MPD269-G01"):
         assert retired.note_html(REPO_ROOT / "designs" / "from_zemax" / name) == ""
+
+
+def write_run(folder, lenses):
+    """A black box's ``Zemax_reference_output/run.json``, made with ``lenses`` inserted."""
+    output = folder / "Zemax_reference_output"
+    output.mkdir(parents=True, exist_ok=True)
+    settings = {"inserted_surfaces": {"after_surface": 4, "thickness_mm": 1.0, "surfaces": lenses}}
+    (output / "run.json").write_text(json.dumps({"settings": settings}), encoding="utf-8")
+    return retired.inserted_surfaces_sha256(settings)
+
+
+def test_a_retired_run_of_a_black_box_in_a_system_is_not_scored_at_any_date(tmp_path, monkeypatch):
+    # LSM54-850-in-system's focusing lens was replaced: the run made with the old lens, read
+    # again at any past date, gives no counts (no step in the history); a run of the new lens
+    # is scored. The design is listed as waiting for Zemax.
+    from evaluation_tools import progress
+    from evaluation_tools.designs import BLACKBOX
+    from evaluation_tools.pages import landing
+
+    key = "blackbox/box-in-system"
+    folder = design_dir(tmp_path, key)
+    design = {"name": "box-in-system", "title": "A box in a system", "summary": "Lenses."}
+    (folder / "design.json").write_text(json.dumps(design), encoding="utf-8")
+    old_lens = [{"comment": "focusing lens (old)", "radius_mm": 51.8, "thickness_mm": 64.4}]
+    new_lens = [{"comment": "focusing lens (new)", "radius_mm": 112.2, "thickness_mm": 144.9}]
+    old_sha256 = write_run(folder, old_lens)
+    case = {
+        "design": key,
+        retired.INSERTED: old_sha256,
+        "quantities": "all",
+        "kind": "a",
+        "reason": "Not realistic use.",
+        "date": "2026-12-23",
+    }
+    write_list(tmp_path, case)
+    assert retired.run_retired(folder, tmp_path) == case
+    assert retired.still_in_the_run(case, folder) is False  # REPO_ROOT's list does not name it
+
+    monkeypatch.setattr(retired, "entries", lambda root=REPO_ROOT: [case])
+    from evaluation_tools.pages import blackbox_page
+
+    entry = blackbox_page.build_design(folder, write=False) | {"kind": BLACKBOX}
+    assert "counts" not in entry and "raycrafter_counts" not in entry
+    assert "Awaiting a Zemax run of the changed system." in landing.glance_row_html(entry)
+    assert progress.score(folder) == {}  # left out of the chart at every date: no step
+    assert retired.still_in_the_run(case, folder)  # the page would explain it
+
+    write_run(folder, new_lens)
+    assert retired.run_retired(folder) is None
+    assert not retired.still_in_the_run(case, folder)
+    (folder / "Zemax_reference_output" / "run.json").unlink()
+    assert retired.run_retired(folder) is None  # no run at all
+
+
+def test_the_new_lenses_of_lsm54_850_in_system_are_not_retired():
+    folder = REPO_ROOT / "designs" / "blackbox" / "LSM54-850-in-system"
+    settings = json.loads((folder / "zemax_analyses.json").read_text(encoding="utf-8"))
+    now = retired.inserted_surfaces_sha256(settings)
+    gone = [case.get(retired.INSERTED) for case in retired.for_design(folder)]
+    assert gone and now not in gone
+    assert "AC508-150-B" in json.dumps(settings["inserted_surfaces"])
+    design = json.loads((folder / "design.json").read_text(encoding="utf-8"))
+    assert [lens["part_number"] for lens in design["raycrafter_lenses"]][-1] == "AC508-150-B"

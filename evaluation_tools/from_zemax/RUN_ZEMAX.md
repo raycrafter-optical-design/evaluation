@@ -185,7 +185,22 @@ uv run make_zemax_reference.py --pending
 ```
 
 `twinkle_collection` needs no run: its new collection and footprint rows read the run already made, and
-`wavefront_map` only went back to `skip`. `LSM54-850-in-system` is unchanged until Rob chooses its focusing lens.
+`wavefront_map` only went back to `skip`.
+
+## The black box in a system with AC508-150-B (evaluation #225, WP3e)
+
+`LSM54-850-in-system` (in `designs/blackbox/`) now has Thorlabs' AC508-150-B as its focusing lens, not
+AC508-075-B (2 to 3 waves RMS), with the image 144.92 mm behind it. Only its `inserted_surfaces` and
+sampling changed, so `--pending` finds it and moves the old run to `superseded/<date>_settings_changed/`.
+Its 2D layout is of the old lenses, so it is saved again. In the `from_zemax` folder:
+
+```
+uv run make_zemax_reference.py --pending --list     # LSM54-850-in-system: settings changed since the run
+uv run make_zemax_reference.py --pending
+uv run save_zemax_layouts.py LSM54-850-in-system
+```
+
+RayCrafter's expected numbers and the pass rule are in its `zemax_analyses.md`.
 
 ## Light guides (`light_guide_*`, raycrafter #330)
 

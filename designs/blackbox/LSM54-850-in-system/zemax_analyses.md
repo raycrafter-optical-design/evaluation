@@ -16,10 +16,11 @@ Gaussian beam are the vendor's.
 | Surfaces | Part | Where |
 |---|---|---|
 | 5 to 10 | tube lens: two ACT508-500-B, back to back (f = 250 mm) | its front focus on the box's image (305.29 mm behind the output plane) |
-| 11 to 13 | focusing lens: AC508-075-B, crown side to the beam | at the image of the stop (291.77 mm behind the tube lens) |
-| 14 | the vendor's image surface, flat | 64.4 mm behind the focusing lens, where the RMS spot is smallest on axis |
+| 11 to 13 | focusing lens: AC508-150-B, crown side to the beam | at the image of the stop (291.77 mm behind the tube lens) |
+| 14 | the vendor's image surface, flat | 144.92 mm behind the focusing lens, where the RMS wavefront is smallest on axis |
 
-The prescriptions are from SMOD4.5's file (surfaces 10 to 15 and 3 to 5, the second flipped). Every
+The tube lens's prescription is from SMOD4.5's file (surfaces 10 to 15, the second flipped); the focusing lens's is
+Thorlabs' AC508-150-B as RayCrafter's catalogue has it. Every
 inserted surface has a 25.4 mm semi-diameter, fixed, with a floating aperture: the 2-inch parts'
 rims. Spacings were worked out in Optiland at 0.85 um from the surrogate's paraxial data (the box's
 exit pupil is 1107 mm in front of the stop).
@@ -27,8 +28,37 @@ exit pupil is 1107 mm in front of the stop).
 ## What it is for
 
 Evaluation #34: a surrogate that matches when the box is alone can still fail among other parts.
-Here the tube lens's rim clips the edge of the 14.5 degree beam (about 13 % of its rays, in
-Optiland), so what vignettes depends on where the surrogate puts the rays leaving the box. The run
-is `own_fields`, as for the box alone, with footprints at the stop and on the front of each lens.
-The image is blurred by the focusing lens's spherical aberration (about 63 um RMS), so the Huygens
-PSF is sampled over 0.5 mm and the MTF to 100 cycles/mm.
+Here the tube lens's rim clips the edge of the 14.5 degree beam (19 of RayCrafter's 127 rays), so
+what vignettes depends on where the surrogate puts the rays leaving the box. The run is
+`own_fields`, as for the box alone, with footprints at the stop and on the front of each lens.
+
+## The focusing lens: AC508-150-B since 2026-12-23 (evaluation #225)
+
+Until 2026-12-23 the focusing lens was SMOD4.5's AC508-075-B: an f/2.7 achromat at this 28 mm beam,
+where Zemax gave 2 to 3 waves RMS and a Strehl ratio of 0.005 to 0.016. No diffraction number means
+much there. Rob chose AC508-150-B instead, about f/5.4. That run (2026-12-05) is retired at every date
+(`progress/retired.json`, by the hash of its `inserted_surfaces`), so the history has no step.
+
+The lens's front stays where the old one's was. The image is at RayCrafter's best focus on axis by
+RMS wavefront (`Bench.autofocus("wavefront")`), 144.92 mm behind its back vertex. The Airy radius is
+about 6 um, so the Huygens PSF is sampled at 1 um (256 um across), and the MTF is
+asked for to 200 cycles/mm (the cutoff is about 216).
+
+## Expected (RayCrafter, pin 492ce4a9)
+
+The bench of `blackbox/raycrafter_bench.py` with this lens and image plane, primary wavelength
+(0.85 um):
+
+| | 0 deg | 10.25 deg | 14.5 deg |
+|---|---|---|---|
+| RMS wavefront (`Bench.psf`, mean and tilt removed) | 0.131 waves | 0.377 waves | 0.541 waves |
+| Strehl ratio | 0.50 | 0.24 | 0.07 |
+| Chief ray at the image, y | 0 mm | -5.832 mm | -8.243 mm |
+| Rays through the tube lens's rim (`summary`) | 127 of 127 | 127 of 127 | 108 of 127 |
+| Light through (`Bench.psf`, `fraction_through`) | 1 | 1 | 0.942 |
+
+## Pass
+
+The run inserts every surface and reads it back without an error, and Zemax's RMS wavefront is about
+0.13, 0.38 and 0.54 waves at the three fields (within about 0.05). If it is far from that, the run is
+not of the system this file is meant to be. The rows themselves are scored as before.
