@@ -201,6 +201,7 @@ def compare_diffraction(
         # With another reference point than Zemax's, piston and tilt (the first three) differ.
         first = 0 if strategy == "chief_ray" else 3
         row["zernike_worst_difference_waves"] = float(np.max(np.abs(ours - coefficients)[first:]))
+        row["zemax_largest_zernike_waves"] = zemax.largest_zernike_waves(coefficients)
     if strehl_asked:
         row["strehl_zemax_huygens"] = zemax.huygens_strehl(details / "huygens_psf.txt")
         row["strehl_optiland_fft"] = fft_strehl

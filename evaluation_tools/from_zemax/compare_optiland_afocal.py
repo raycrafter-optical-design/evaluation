@@ -55,6 +55,8 @@ def compare_afocal(design_dir: Path, source: Path, work: Path) -> tuple[dict, st
         "zernike_sign_turned_worst_difference_waves": float(
             np.max(np.abs(-zernikes - coefficients))
         ),
+        "zemax_opd_rms_waves": zemax.rms_opd_waves(rays),
+        "zemax_largest_zernike_waves": zemax.largest_zernike_waves(coefficients),
         "rms_wavefront_zemax_waves": numbers[0]["rms_wavefront_centroid_waves"],
         "rms_wavefront_optiland_waves": rms_wavefront(op, 0.0, afocal=True),
     }

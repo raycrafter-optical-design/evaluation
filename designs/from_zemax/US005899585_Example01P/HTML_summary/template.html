@@ -13,7 +13,7 @@
   <p>Full details are in <code>upstream/optiland_issues_found.md</code>. Causes found by putting Zemax's value in one at a time.</p>
   <ul class="issue-list">
     <li><b>16. A floating stop was read at half its size.</b> Fixed in 0.7.0: the exit pupil and f-number now match Zemax's. <span class="chip ok">Fixed upstream</span></li>
-    <li><b>38. Ray aiming of the file (RAIM) was ignored.</b> Fixed in 0.7.0: the file's real aiming is read. At the edge of the field the rays still differ from Zemax's (cause not located). <span class="chip ok">Fixed upstream</span></li>
+    <li><b>38. Ray aiming of the file (RAIM) was ignored.</b> Fixed in 0.7.0: the file's real aiming is read. At the edge of the field the rays still differ from Zemax's, as the field solve ignores that aiming (issue 35). <span class="chip ok">Fixed upstream</span></li>
     <li><b>41. Robust aiming failed with a floating stop.</b> Fixed in 0.7.0. <span class="chip ok">Fixed upstream</span></li>
     <li><b>39. f-number and entrance pupil are arrays for a floating stop.</b> Made this row an error before the comparison code was changed. <span class="chip warn">Evaluation fixed</span></li>
   </ul>

@@ -63,7 +63,7 @@ def test_one_field_without_a_number_fails_the_row_wherever_it_is():
     fields = [{"opd": 0.0001}, {"opd": math.nan}, {"opd": 0.0002}]
     worst = rows.largest_of(fields, "opd")
     assert math.isnan(worst)
-    assert rows.row("OPD", worst, tolerances.WAVES)["result"] == "fail"
+    assert rows.row("OPD", worst, tolerances.OPD_PER_RAY)["result"] == "fail"
 
 
 def test_fields_with_no_light_can_be_left_out_where_the_row_says_so():

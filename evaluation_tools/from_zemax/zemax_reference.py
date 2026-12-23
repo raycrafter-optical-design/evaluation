@@ -137,6 +137,19 @@ def zernike_coefficients(path: Path) -> np.ndarray:
     return np.array([float(value) for value in found])
 
 
+def largest_zernike_waves(coefficients: np.ndarray) -> float:
+    """The size of Zemax's largest term of Z2 to Z21 (waves): the terms and the yardstick
+    RayCrafter's Zernike rows use (piston is no aberration)."""
+    return float(np.max(np.abs(coefficients[1:21])))
+
+
+def rms_opd_waves(rays: dict[str, np.ndarray]) -> float:
+    """The RMS of Zemax's OPD (waves, about the chief ray) over the rays that get through; 0 for
+    none, which leaves a tolerance at its fixed limit."""
+    through = (rays["vignetteCode"] == 0) & np.isfinite(rays["opd"])
+    return float(np.sqrt(np.mean(rays["opd"][through] ** 2))) if through.any() else 0.0
+
+
 def huygens_strehl(path: Path) -> float:
     """The Strehl ratio (three decimals) of a ``huygens_psf.txt``."""
     return float(re.search(r"Strehl ratio:\s*([\d.]+)", path.read_text(encoding="utf-8")).group(1))

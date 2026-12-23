@@ -79,10 +79,12 @@
     "ray_radius_worst_difference_mm": 1.7763568394002505e-14,
     "vertex_worst_difference_mm": 5.684341886080802e-14,
     "opd_worst_difference_waves": 2.3961329950264414,
+    "zemax_opd_rms_waves": 16.655598042508114,
     "rms_wavefront_zemax_waves": 7.66027701480426,
     "rms_wavefront_optiland_opd_waves": 8.354724882349815,
     "rms_spot_optiland_mm": 5.299017399193918,
-    "zernike_worst_difference_waves": 0.7957947756022694
+    "zernike_worst_difference_waves": 0.7957947756022694,
+    "zemax_largest_zernike_waves": 7.65978832
    }
   ],
   "other_wavelengths": [],
@@ -108,6 +110,8 @@
   "opd_sign_turned_worst_difference_waves": 1.9690057229126978e-07,
   "zernike_worst_difference_waves": 26.14778376221907,
   "zernike_sign_turned_worst_difference_waves": 9.778093001955313e-08,
+  "zemax_opd_rms_waves": 16.655598163139768,
+  "zemax_largest_zernike_waves": 7.65978838,
   "rms_wavefront_zemax_waves": 7.660277071540585,
   "rms_wavefront_optiland_waves": 7.660277014736205
  }

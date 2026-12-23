@@ -419,6 +419,7 @@ def compare_fields(
             if refusal:  # another reference point: only what is left without piston and tilt
                 difference = zemax.without_piston_and_tilt(difference, traced["px"], traced["py"])
             row["opd_worst_difference_waves"] = float(np.max(np.abs(difference)))
+            row["zemax_opd_rms_waves"] = zemax.rms_opd_waves(traced)
             row["rms_wavefront_zemax_waves"] = number["rms_wavefront_centroid_waves"]
             row["rms_wavefront_optiland_opd_waves"] = rms_wavefront(op, hy, strategy=strategy)
         if not scanned:

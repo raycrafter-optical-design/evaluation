@@ -12,7 +12,7 @@ import pytest
 
 from evaluation_tools import drift, pop_comparison, pop_mtf
 from evaluation_tools.from_zemax import zemax_pop
-from evaluation_tools.pages import tolerances, zemax_pop_section
+from evaluation_tools.pages import rows, tolerances, zemax_pop_section, zemax_run
 from evaluation_tools.pages.rows import is_improvable, status_of
 from evaluation_tools.pages.working_conditions import conditions_of
 
@@ -382,3 +382,46 @@ def test_the_page_shows_pop_only_where_its_comparison_exists(tmp_path):
     section = zemax_pop_section.pop_section_html(zemax_pop_section.read_result(folder))
     assert "MTF by Physical Optics Propagation" in section and "More detail" in section
     assert "not scored" in section and "pop_mtf_field_1.png" in section
+
+
+# ------------------------------------------------------ one scale for both tools (#225) ---
+def optiland_wave_rows(**field):
+    """Optiland's OPD and Zernike rows of one field."""
+    found = zemax_run.optiland_spot_rows([{"fields": [field]}], [field])
+    return {row["label"]: row for row in found}
+
+
+def test_optilands_wave_rows_take_a_share_of_zemaxs_value_as_raycrafters_do():
+    # thorlabs_oap_MPD129-G01 at 1 deg: a wavefront of 17.5 waves
+    wide = optiland_wave_rows(
+        opd_worst_difference_waves=0.1,
+        zemax_opd_rms_waves=17.5,
+        zernike_worst_difference_waves=0.1487,
+        zemax_largest_zernike_waves=16.05,
+        zemax_rms_spot_operand_mm=0.0,
+    )
+    assert {row["result"] for row in wide.values()} == {"partial"}
+    assert all("within 1 % of" in row["note"] for row in wide.values())
+
+    # the same differences on a wavefront near the diffraction limit still fail
+    small = optiland_wave_rows(
+        opd_worst_difference_waves=0.1,
+        zemax_opd_rms_waves=0.1,
+        zernike_worst_difference_waves=0.1487,
+        zemax_largest_zernike_waves=0.1,
+        zemax_rms_spot_operand_mm=0.0,
+    )
+    assert {row["result"] for row in small.values()} == {"fail"}
+
+
+def test_each_field_is_held_to_its_own_value():
+    # a large wavefront at one field must not excuse an error at another
+    row = rows.share_row("OPD", [0.1, 0.1], [50.0, 0.1], tolerances.OPD_PER_RAY, "its RMS")
+    assert row["result"] == "fail"
+
+
+def test_a_surrogates_wave_limits_do_not_grow_with_the_wavefront():
+    with tolerances.overridden(tolerances.SURROGATE):
+        for tolerance in (tolerances.ZERNIKE, tolerances.OPD_PER_RAY):
+            row = rows.share_row("OPD", [0.05], [100.0], tolerance, "its RMS")
+            assert row["result"] == "fail"
