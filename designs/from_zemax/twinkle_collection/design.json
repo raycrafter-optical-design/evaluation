@@ -21,7 +21,7 @@
     "surface": 5,
     "label": "first lens (LA1384-A), front",
     "raycrafter": {
-     "element": 1,
+     "element": 2,
      "surface": 0
     }
    },
@@ -29,7 +29,7 @@
     "surface": 8,
     "label": "second lens (LB1607-A), back",
     "raycrafter": {
-     "element": 2,
+     "element": 3,
      "surface": 1
     }
    },
@@ -37,7 +37,7 @@
     "surface": 12,
     "label": "filter, front",
     "raycrafter": {
-     "element": 4,
+     "element": 5,
      "surface": 0
     }
    },
@@ -45,7 +45,7 @@
     "surface": 14,
     "label": "aspheric condenser, front",
     "raycrafter": {
-     "element": 5,
+     "element": 6,
      "surface": 0
     }
    },
@@ -53,7 +53,7 @@
     "surface": 16,
     "label": "detector aperture, 2.5 mm radius",
     "raycrafter": {
-     "element": 6,
+     "element": 7,
      "surface": 0
     }
    }
