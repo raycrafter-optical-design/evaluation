@@ -11,6 +11,7 @@
   "evaluation #234": {"name": "Optiland's exit pupil, OPD and MTF of an off-axis parabola", "kind": "under investigation"},
   "evaluation #235": {"name": "ray slopes of US02158507-1", "kind": "under investigation"},
   "evaluation #253": {"name": "geometric MTF of a strongly aberrated singlet", "kind": "under investigation"},
+  "evaluation #256": {"name": "geometric MTF of a spot many waves wide", "kind": "under investigation"},
   "evaluation #243": {"name": "Zemax's Huygens Strehl ratio far from focus", "kind": "zemax"},
   "raycrafter #199": {"name": "Strehl and wavefront behind a fast ideal objective", "kind": "under investigation"},
   "raycrafter #236": {"name": "Zemax's Huygens PSF does not conserve energy", "kind": "zemax"},

@@ -43,6 +43,10 @@ The same mirrors behind a flat plate: the spheres' spherical aberration, uncorre
 
 ## Geometric MTF ([raycrafter #551](https://github.com/raycrafter-optical-design/raycrafter/issues/551); evaluation #225, WP8)
 
-At 0 and 0.25 degrees the aberrations are too large for a diffraction MTF, so RayCrafter (since raycrafter #551) gives its geometric MTF there: from where the rays land, times the diffraction limit. It is compared only with Zemax's Geometric MTF, asked for here (`sampling.geometric_mtf`: a 128 x 128 pupil of rays, "Multiply by diffraction limit" on, to the design's `mtf_max_per_mm`). Until Zemax has run it, the page shows that row with no verdict.
+At 0 and 0.25 degrees the aberrations are too large for a diffraction MTF, so RayCrafter (since raycrafter #551) gives its geometric MTF there: from where the rays land, times the diffraction limit. It is compared only with Zemax's Geometric MTF, asked for here (`sampling.geometric_mtf`: a 128 x 128 pupil of rays, "Multiply by diffraction limit" on, to the design's `mtf_max_per_mm`).
 
 **Pass:** RayCrafter's geometric MTF within 0.03 of Zemax's at every one of its frequencies up to Zemax's last, both azimuths, at those fields.
+
+## Result: Zemax run of 2026-12-23 (eb40f33ac), RayCrafter dev 54b0ced7
+
+**The pass fails at both fields.** Zemax has no point below 2 cycles/mm, but RayCrafter's curve already falls to 0.30 at 0.7 cycles/mm (the spot is 1.8 mm wide). At 2 cycles/mm, RayCrafter gives 0.142 and Zemax 0.206, where Zemax's FFT MTF gives 0.093. At 4 cycles/mm they agree (0.063 and 0.064 in size). Scored against Zemax's plotted curve, which is drawn straight from 1 to 0.206: 0.5340 and 0.5296. The row Fails. Cause not located ([evaluation #256](https://github.com/raycrafter-optical-design/evaluation/issues/256)): Zemax computes its Geometric MTF at only 80 to 100 round steps up to `mtf_max_per_mm`, and where it differs, Zemax's own FFT MTF is mostly nearer RayCrafter's. RayCrafter's curve does not change with a finer pupil grid (129 to 513 rays across).

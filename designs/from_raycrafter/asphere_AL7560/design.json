@@ -13,11 +13,21 @@
  "wavelengths_um": [
   0.5876
  ],
- "lede": "The asphere AL7560, exported by RayCrafter and traced by Zemax. The surfaces are read as written. Rays, RMS spot radius and field curvature match. Not all matches: the MTF on the axis differs by 0.016. The RMS wavefront now matches.",
+ "lede": "The asphere AL7560, exported by RayCrafter and traced by Zemax. The surfaces are read as written. Rays, RMS spot radius and field curvature match. Not all matches: the MTF on the axis differs by 0.016. The RMS wavefront now matches. Fail: the geometric MTF at 1 degree, 0.4704 from Zemax's (evaluation #256).",
  "findings": [
   "RMS wavefront of a strongly aberrated image: RayCrafter now measures the phase about a sphere at the exit pupil, as Zemax does (<a href=\"https://github.com/raycrafter-optical-design/raycrafter/issues/199\">raycrafter #199</a>), so the two agree to within the match threshold of 0.001 waves, at Zemax's 6.57 waves at the largest field (the row was Partial with the pupil sum over a square grid; RayCrafter now integrates over polar Gauss-Legendre points, <a href=\\\"https://github.com/raycrafter-optical-design/raycrafter/issues/271\\\">raycrafter #271</a>)."
  ],
  "not_working": [
+  {
+   "what": "RayCrafter: geometric MTF at 1 degree (Fail).",
+   "cause": "RayCrafter's geometric MTF is 0.4704 from Zemax's Geometric MTF at 1 degree (0.0053 on the axis). Zemax samples that curve coarsely, and Zemax's own FFT MTF is nearer RayCrafter's. Not located (<a href=\"https://github.com/raycrafter-optical-design/evaluation/issues/256\">evaluation #256</a>).",
+   "ref": "evaluation #256",
+   "rows": {
+    "raycrafter": [
+     "Geometric MTF, every field"
+    ]
+   }
+  },
   {
    "what": "RayCrafter: MTF on axis.",
    "cause": "On the axis RayCrafter's MTF differs from Zemax's FFT MTF by 0.0212, where Zemax's own rays map the pupil unevenly (residual 0.016, over 0.005); Zemax's FFT MTF assumes an even mapping (<a href=\"https://github.com/raycrafter-optical-design/evaluation/issues/86\">evaluation #86</a>).",

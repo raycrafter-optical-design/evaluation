@@ -13,9 +13,19 @@
  "wavelengths_um": [
   0.55
  ],
- "lede": "An off-axis parabola built in RayCrafter, the part of Thorlabs' MPD129-G01. Rays and spots match: a point on the axis, coma off it. The focal length is not scored, as Zemax gives the parent's. Partial: the on-axis MTF, as for Thorlabs' file (raycrafter #409).",
+ "lede": "An off-axis parabola built in RayCrafter, the part of Thorlabs' MPD129-G01. Rays and spots match: a point on the axis, coma off it. The focal length is not scored, as Zemax gives the parent's. Partial: the on-axis MTF, as for Thorlabs' file (raycrafter #409). Fail: the geometric MTF at 1 degree, 0.7183 from Zemax's (evaluation #256).",
  "findings": [],
  "not_working": [
+  {
+   "what": "RayCrafter: geometric MTF at 1 degree (Fail).",
+   "cause": "RayCrafter's geometric MTF is 0.7183 from Zemax's Geometric MTF at 1 degree (0.0107 on the axis). Zemax samples that curve coarsely, and Zemax's own FFT MTF is nearer RayCrafter's. Not located (<a href=\"https://github.com/raycrafter-optical-design/evaluation/issues/256\">evaluation #256</a>).",
+   "ref": "evaluation #256",
+   "rows": {
+    "raycrafter": [
+     "Geometric MTF, every field"
+    ]
+   }
+  },
   {
    "what": "MTF on the axis (Partial).",
    "cause": "Zemax's FFT MTF of the off-axis parabola behaves as for a round pupil; RayCrafter's agrees with a direct Huygens sum (<a href=\"https://github.com/raycrafter-optical-design/raycrafter/issues/409\">raycrafter #409</a>).",

@@ -2277,6 +2277,11 @@
 "result": "match",
 "route_b": 0.0001
 },
+"raycrafter|from_raycrafter/Galilean_telescope|Geometric MTF, every field": {
+"delta": 0.12709636295487048,
+"result": "fail",
+"route_b": 0.005
+},
 "raycrafter|from_raycrafter/Galilean_telescope|Grid distortion, largest": {
 "delta": 3.5103696927052397e-07,
 "result": "match",
@@ -2360,6 +2365,101 @@
 "raycrafter|from_raycrafter/Galilean_telescope|Zernike terms Z2 to Z21 (Zernike Standard)": {
 "delta": 0.012863083283701116,
 "result": "partial",
+"route_b": 0.001
+},
+"raycrafter|from_raycrafter/apodization_gaussian_filled_stop|Chief ray at the image, every field": {
+"delta": 0.0,
+"result": "match",
+"route_b": 1e-06
+},
+"raycrafter|from_raycrafter/apodization_gaussian_filled_stop|Focal length and f-number": {
+"delta": 1.0000000982834933e-05,
+"result": "match",
+"route_b": 0.0001
+},
+"raycrafter|from_raycrafter/apodization_gaussian_filled_stop|MTF (all wavelengths), cutoff frequency, every field": {
+"delta": 0.6919866231715588,
+"result": "match",
+"route_b": 2.0
+},
+"raycrafter|from_raycrafter/apodization_gaussian_filled_stop|MTF (all wavelengths), every field": {
+"delta": 0.002260098150883072,
+"result": "match",
+"route_b": 0.005
+},
+"raycrafter|from_raycrafter/apodization_gaussian_filled_stop|MTF (one wavelength), cutoff frequency, every field": {
+"delta": 0.6919866231715588,
+"result": "match",
+"route_b": 2.0
+},
+"raycrafter|from_raycrafter/apodization_gaussian_filled_stop|MTF (one wavelength), every field": {
+"delta": 0.002260098150883072,
+"result": "match",
+"route_b": 0.005
+},
+"raycrafter|from_raycrafter/apodization_gaussian_filled_stop|RMS spot against focus, every field": {
+"delta": 1.5590128865702873e-05,
+"result": "match",
+"route_b": 0.1
+},
+"raycrafter|from_raycrafter/apodization_gaussian_filled_stop|RMS spot radius, every field": {
+"delta": 0.0,
+"result": "match",
+"route_b": 0.1
+},
+"raycrafter|from_raycrafter/apodization_gaussian_filled_stop|RMS wavefront, every field": {
+"delta": 1.1435293822970038e-09,
+"result": "match",
+"route_b": 0.001
+},
+"raycrafter|from_raycrafter/apodization_gaussian_filled_stop|Ray fans, tangential and sagittal": {
+"delta": 4.54377424574659e-09,
+"result": "match",
+"route_b": 1e-06
+},
+"raycrafter|from_raycrafter/apodization_gaussian_filled_stop|Rays at the image, ray by ray: position": {
+"delta": 4.54377424574659e-09,
+"result": "match",
+"route_b": 1e-06
+},
+"raycrafter|from_raycrafter/apodization_gaussian_filled_stop|Rays at the image, ray by ray: slope": {
+"delta": 5.625357436811473e-09,
+"result": "match",
+"route_b": 1e-08
+},
+"raycrafter|from_raycrafter/apodization_gaussian_filled_stop|Refractive index of each glass": {
+"delta": 0.0,
+"result": "match",
+"route_b": 1e-06
+},
+"raycrafter|from_raycrafter/apodization_gaussian_filled_stop|Share of the pupil's rays that get through the apertures": {
+"delta": 0.0,
+"result": "match",
+"route_b": 0.5
+},
+"raycrafter|from_raycrafter/apodization_gaussian_filled_stop|Strehl ratio, every field": {
+"delta": 0.0002596036522376499,
+"result": "match",
+"route_b": 0.005
+},
+"raycrafter|from_raycrafter/apodization_gaussian_filled_stop|Surfaces: curvatures and conics": {
+"delta": 0.0,
+"result": "match",
+"route_b": 1e-12
+},
+"raycrafter|from_raycrafter/apodization_gaussian_filled_stop|Surfaces: thicknesses, gaps and semi-diameters": {
+"delta": 0.0,
+"result": "match",
+"route_b": 1e-09
+},
+"raycrafter|from_raycrafter/apodization_gaussian_filled_stop|Zemax reads the aperture, fields, wavelength and afocal setting that were meant": {
+"delta": 0.0,
+"result": "match",
+"route_b": 0.0
+},
+"raycrafter|from_raycrafter/apodization_gaussian_filled_stop|Zernike terms Z2 to Z21 (Zernike Standard)": {
+"delta": 1.9642105499387275e-08,
+"result": "match",
 "route_b": 0.001
 },
 "raycrafter|from_raycrafter/apodization_gaussian_no_stop|Chief ray at the image, every field": {
@@ -3211,6 +3311,11 @@
 "delta": 2.220446049250313e-14,
 "result": "match",
 "route_b": 0.0001
+},
+"raycrafter|from_raycrafter/asphere_AL7560|Geometric MTF, every field": {
+"delta": 0.47040962267242414,
+"result": "fail",
+"route_b": 0.005
 },
 "raycrafter|from_raycrafter/asphere_AL7560|Grid distortion, largest": {
 "delta": 4.180474980723051e-06,
@@ -4241,6 +4346,11 @@
 "delta": 0.0,
 "result": "match",
 "route_b": 1e-09
+},
+"raycrafter|from_raycrafter/curved_mirror_sphere_f5|Geometric MTF, every field": {
+"delta": 0.10021634207824537,
+"result": "fail",
+"route_b": 0.005
 },
 "raycrafter|from_raycrafter/curved_mirror_sphere_f5|Grid distortion, largest": {
 "delta": 2.544438577956125e-14,
@@ -6987,6 +7097,11 @@
 "result": "match",
 "route_b": 0.0001
 },
+"raycrafter|from_raycrafter/ideal_lens_behind_aberrated_singlet|Geometric MTF, every field": {
+"delta": 0.09819926756639763,
+"result": "fail",
+"route_b": 0.005
+},
 "raycrafter|from_raycrafter/ideal_lens_behind_aberrated_singlet|Grid distortion, largest": {
 "delta": 1.3886480764724318e-06,
 "result": "match",
@@ -7686,6 +7801,11 @@
 "delta": 1.1102230246251565e-14,
 "result": "match",
 "route_b": 0.0001
+},
+"raycrafter|from_raycrafter/keplerian_telescope|Geometric MTF, every field": {
+"delta": 0.2746356723330322,
+"result": "fail",
+"route_b": 0.005
 },
 "raycrafter|from_raycrafter/keplerian_telescope|Grid distortion, largest": {
 "delta": 3.427216736895389e-05,
@@ -8442,6 +8562,11 @@
 "result": "match",
 "route_b": 1e-09
 },
+"raycrafter|from_raycrafter/oap_built_90deg|Geometric MTF, every field": {
+"delta": 0.7183322954272243,
+"result": "fail",
+"route_b": 0.005
+},
 "raycrafter|from_raycrafter/oap_built_90deg|MTF (all wavelengths), cutoff frequency, every field": {
 "delta": 0.6980684118718328,
 "result": "match",
@@ -8646,6 +8771,11 @@
 "delta": 0.0,
 "result": "match",
 "route_b": 1e-09
+},
+"raycrafter|from_raycrafter/oap_stop_pivot_MPD129|Geometric MTF, every field": {
+"delta": 0.7304932624577912,
+"result": "fail",
+"route_b": 0.005
 },
 "raycrafter|from_raycrafter/oap_stop_pivot_MPD129|MTF (all wavelengths), cutoff frequency, every field": {
 "delta": 0.6980684118718328,
@@ -10981,6 +11111,11 @@
 "delta": 0.0,
 "result": "match",
 "route_b": 1e-09
+},
+"raycrafter|from_raycrafter/sct_8in_f10_flat_corrector|Geometric MTF, every field": {
+"delta": 0.5340159477640938,
+"result": "fail",
+"route_b": 0.005
 },
 "raycrafter|from_raycrafter/sct_8in_f10_flat_corrector|Grid distortion, largest": {
 "delta": 2.5695008659849805e-05,

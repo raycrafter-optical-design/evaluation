@@ -7,7 +7,7 @@
   "opticstudio": "24.1.3"
  },
  "raycrafter_branch": "dev (not the release on PyPI)",
- "zemax_run": "2026-12-22",
+ "zemax_run": "2026-12-23",
  "zemax_warnings": [
   "as_exported/field_+0_deg/diffraction_encircled_energy: Zemax says 'Sampling too low, data inaccurate!'",
   "as_exported/field_+0p25_deg/diffraction_encircled_energy: Zemax says 'Sampling too low, data inaccurate!'"
@@ -288,7 +288,9 @@
     "geometric_instead": "Too aberrated for a diffraction MTF (587.562 nm): geometric"
    },
    "geometric_mtf": {
-    "not_compared": "Zemax's Geometric MTF not yet run"
+    "tangential": 0.5340159477624077,
+    "frequencies_compared": 83,
+    "sagittal": 0.5340159477640938
    }
   },
   {
@@ -437,7 +439,9 @@
     "geometric_instead": "Too aberrated for a diffraction MTF (587.562 nm): geometric"
    },
    "geometric_mtf": {
-    "not_compared": "Zemax's Geometric MTF not yet run"
+    "tangential": 0.5292790641394312,
+    "frequencies_compared": 83,
+    "sagittal": 0.5295725416586151
    }
   }
  ],

@@ -32,6 +32,7 @@ from typing import Any
 import matplotlib.pyplot as plt
 from raycrafter import Bench
 from raycrafter.core import mirror_outline, scene
+from raycrafter.core.zmx_import_surfaces import SOURCE_PLANE_MARKER
 
 from evaluation_tools import plot_style  # noqa: F401 - the site's lettering on every figure
 from evaluation_tools.designs import load_json
@@ -187,6 +188,26 @@ def is_source_stop(surface: dict, project: dict) -> bool:
     )
 
 
+def is_marked_source_plane(surface: dict, project: dict) -> bool:
+    """Whether Zemax's first surface is the source plane the export marks (raycrafter #548, #555).
+
+    Beams that fill a stop behind the source get a flat surface at the source plane, in the
+    source medium, whose comment holds RayCrafter's ``SOURCE_PLANE_MARKER``; its thickness leads
+    to the first element. It is not an element of the design.
+    """
+    first = first_element(project)
+    if "source_z_mm" not in project or first is None:
+        return False
+    gap_mm = first["front_z_mm"] - project["source_z_mm"]
+    return (
+        SOURCE_PLANE_MARKER in (surface.get("comment") or "")
+        and not surface["is_stop"]
+        and surface["radius_mm"] is None
+        and in_source_medium(bool(surface["material"]), project)
+        and abs(surface["thickness_mm"] - gap_mm) < 1e-6
+    )
+
+
 def virtual_stop_pivot_z(surface: dict, project: dict) -> float | None:
     """Where (the project's z, mm) Zemax's first surface puts a virtual stop, or None.
 
@@ -220,7 +241,8 @@ def straight_path(system: dict, project: dict) -> tuple[list[dict], list[dict], 
     project : dict
         The ``.raycrafter`` project. If its first element is a flat mirror, the file has a flat
         dummy surface in front of it; a stop at the source is a surface of its own too, and so
-        are a virtual stop and the source plane behind it. None is an element of the design.
+        are a marked source plane, and a virtual stop and the source plane behind it. None is
+        an element of the design.
 
     Returns
     -------
@@ -245,7 +267,7 @@ def straight_path(system: dict, project: dict) -> tuple[list[dict], list[dict], 
         between = between[1:]
         if not dummy:
             z, between = between[0]["thickness_mm"], between[1:]
-    elif is_source_stop(between[0], project):
+    elif is_source_stop(between[0], project) or is_marked_source_plane(between[0], project):
         z, between = between[0]["thickness_mm"], between[1:]
     for number, surface in enumerate(between):
         # Zemax does not give a black box's own thickness (None); the plane in front of a box

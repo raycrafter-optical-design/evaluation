@@ -7,7 +7,7 @@
   "opticstudio": "24.1.3"
  },
  "raycrafter_branch": "dev (not the release on PyPI)",
- "zemax_run": "2026-12-22",
+ "zemax_run": "2026-12-23",
  "zemax_warnings": [
   "as_exported/field_+1_deg/fft_mtf: Zemax says 'Sampling too low, data inaccurate!'"
  ],
@@ -290,6 +290,15 @@
     "cutoff_per_mm": {
      "zemax": 1815.2633859549753,
      "raycrafter": 1826.3478792765336
+    },
+    "geometric": {
+     "tangential": 0.12136662361108153,
+     "frequencies_compared": 100,
+     "sagittal": 0.1213666236110813,
+     "cutoff_per_mm": {
+      "zemax": 1788.8730890044292,
+      "raycrafter": 1826.3478792765336
+     }
     }
    },
    "all_wavelengths_mtf": {
@@ -299,6 +308,24 @@
     "cutoff_per_mm": {
      "zemax": 1815.2633859549753,
      "raycrafter": 1826.3478792765336
+    },
+    "geometric": {
+     "tangential": 0.12136662361108153,
+     "frequencies_compared": 100,
+     "sagittal": 0.1213666236110813,
+     "cutoff_per_mm": {
+      "zemax": 1788.8730890044292,
+      "raycrafter": 1826.3478792765336
+     }
+    }
+   },
+   "geometric_mtf": {
+    "tangential": 0.005273118581267666,
+    "frequencies_compared": 83,
+    "sagittal": 0.005273118581267555,
+    "cutoff_per_mm": {
+     "zemax": 1788.8730890044292,
+     "raycrafter": 564.5586061844958
     }
    }
   },
@@ -517,7 +544,10 @@
     "not_comparable": "Zemax says its sampling is too low at this field"
    },
    "geometric_mtf": {
-    "not_compared": "Zemax's Geometric MTF not yet run"
+    "tangential": 0.47040962267242414,
+    "frequencies_compared": 65,
+    "sagittal": 0.3951722409159153,
+    "cutoff_not_comparable": "Zemax's curve fades into noise well before its cutoff (an aberrated pupil)"
    }
   }
  ],

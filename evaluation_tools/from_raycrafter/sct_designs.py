@@ -383,8 +383,7 @@ def markdown(telescope: Telescope, numbers: dict[str, float]) -> str:
             "RayCrafter (since raycrafter #551) gives its geometric MTF there: from where the rays "
             "land, times the diffraction limit. It is compared only with Zemax's Geometric MTF, "
             'asked for here (`sampling.geometric_mtf`: a 128 x 128 pupil of rays, "Multiply by '
-            "diffraction limit\" on, to the design's `mtf_max_per_mm`). Until Zemax has run it, "
-            "the page shows that row with no verdict.",
+            "diffraction limit\" on, to the design's `mtf_max_per_mm`).",
             "",
             "**Pass:** RayCrafter's geometric MTF within 0.03 of Zemax's at every one of its "
             "frequencies up to Zemax's last, both azimuths, at those fields.",

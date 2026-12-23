@@ -74,6 +74,39 @@ def test_the_stop_at_the_source_is_in_the_source_medium() -> None:
     assert not folds.is_source_stop(in_water, PROJECT)
 
 
+def test_the_marked_source_plane_in_front_of_a_stop_is_dropped() -> None:
+    # raycrafter #555: beams that fill a stop behind the source get a flat surface at the source
+    # plane, marked in its comment, whose thickness leads to the first element (the stop).
+    marker = "RayCrafter source plane"
+    project = {
+        "source_z_mm": 0.0,
+        "elements": [
+            {"type": "aperture", "front_z_mm": 20.0, "diameter_mm": 11.0},
+            {"type": "lens", "front_z_mm": 30.0},
+        ],
+    }
+    plane = {**surface(1, thickness=20.0), "comment": marker}
+    system = {
+        "surfaces": [
+            surface(0),
+            plane,
+            surface(2, thickness=10.0, stop=True),
+            surface(3, 50.0, 5.0, "N-BK7"),
+            surface(4, None, 90.0),
+            surface(5),
+        ]
+    }
+
+    surfaces, _, _ = folds.straight_path(system, project)
+
+    assert folds.is_marked_source_plane(plane, project)
+    assert [each["surface"] for each in surfaces] == [2, 3, 4]
+    assert surfaces[0]["z_mm"] == 20.0
+    # without the marker, or not as far from the first element as the source, it is a surface
+    assert not folds.is_marked_source_plane({**plane, "comment": ""}, project)
+    assert not folds.is_marked_source_plane({**plane, "thickness_mm": 15.0}, project)
+
+
 def test_a_virtual_stop_and_the_source_plane_behind_it_are_dropped() -> None:
     # raycrafter #433: beams pivoting 30 mm behind the source get a stop there, whose thickness
     # leads back to the source plane, 45 mm in front of the lens.

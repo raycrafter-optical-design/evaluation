@@ -13,6 +13,16 @@
  ],
  "not_working": [
   {
+   "what": "RayCrafter: geometric MTF at 1.5 degrees (Fail).",
+   "cause": "RayCrafter's geometric MTF is 0.2746 from Zemax's Geometric MTF at 1.5 degrees (0.0010 on the axis). Zemax samples that curve coarsely, and Zemax's own FFT MTF is nearer RayCrafter's. Not located (<a href=\"https://github.com/raycrafter-optical-design/evaluation/issues/256\">evaluation #256</a>).",
+   "ref": "evaluation #256",
+   "rows": {
+    "raycrafter": [
+     "Geometric MTF, every field"
+    ]
+   }
+  },
+  {
    "what": "Zernike terms off axis (Partial).",
    "cause": "Zemax adds another phase at the ideal lens, which RayCrafter does not copy, on purpose (<a href=\"https://github.com/raycrafter-optical-design/raycrafter/issues/510\">raycrafter #510</a>).",
    "ref": "raycrafter #510",
@@ -22,5 +32,6 @@
     ]
    }
   }
- ]
+ ],
+ "lede": "A Keplerian telescope with an ideal eye lens, exported by RayCrafter and traced by Zemax. Rays match. Fail: the geometric MTF at 1.5 degrees, 0.2746 from Zemax's (evaluation #256). Partial: the Zernike terms off axis (raycrafter #510) and the RMS wavefront against field."
 }

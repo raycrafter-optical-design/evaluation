@@ -96,8 +96,11 @@ Chromatic analyses (one wavelength) and coatings (none).
 At 0, 5 and 10 degrees the aberrations are too large for a diffraction MTF, so RayCrafter (since raycrafter
 #551) gives its geometric MTF there: from where the rays land, times the diffraction limit. It is
 compared only with Zemax's Geometric MTF, asked for here (`sampling.geometric_mtf`: a 128 x 128
-pupil of rays, "Multiply by diffraction limit" on, to the design's `mtf_max_per_mm`). Until Zemax
-has run it, the page shows that row with no verdict.
+pupil of rays, "Multiply by diffraction limit" on, to the design's `mtf_max_per_mm`).
 
 **Pass:** RayCrafter's geometric MTF within 0.03 of Zemax's at every one of its frequencies up to
 Zemax's last, both azimuths, at those fields.
+
+## Result: Zemax run of 2026-12-23 (eb40f33ac), RayCrafter dev 54b0ced7
+
+**The pass fails at every field.** At Zemax's own frequencies (every 2 cycles/mm), RayCrafter's geometric MTF is up to 0.082, 0.068 and 0.044 from Zemax's at 0, 5 and 10 degrees, worst at 2 cycles/mm (on the axis RayCrafter 0.767, Zemax 0.685, Zemax's FFT MTF 0.775). Scored: 0.0982, 0.0904 and 0.0828. The row Fails. Cause not located ([evaluation #256](https://github.com/raycrafter-optical-design/evaluation/issues/256)): Zemax computes its Geometric MTF at only 80 to 100 round steps up to `mtf_max_per_mm`, and where it differs, Zemax's own FFT MTF is mostly nearer RayCrafter's. RayCrafter's curve does not change with a finer pupil grid (129 to 513 rays across).

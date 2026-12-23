@@ -13,10 +13,20 @@
  "wavelengths_um": [
   0.55
  ],
- "lede": "A concave spherical mirror at F/5, traced unfolded by RayCrafter and by real reflection in Zemax. Since raycrafter #390 both stop the same 37 rays at the rim off axis, and rays and spots match (0.0627825 mm on axis). Off axis the RMS wavefront matches at the nodes of Zemax's Wavefront Map; the gap seen before came from that map's sampling of the cut pupil. MTF Partial (0.0061).<!--more-->At 0.5 deg the aberrations are too large for a diffraction calculation: RayCrafter bounds the Strehl ratio (below 0.35; Zemax 0.031, Match, raycrafter #551) and gives its geometric MTF, not scored until Zemax's Geometric MTF is run.",
+ "lede": "A concave spherical mirror at F/5, traced unfolded by RayCrafter and by real reflection in Zemax. Since raycrafter #390 both stop the same 37 rays at the rim off axis, and rays and spots match (0.0627825 mm on axis). Off axis the RMS wavefront matches at the nodes of Zemax's Wavefront Map. MTF Partial (0.0061). Fail: the geometric MTF, 0.1002 from Zemax's on the axis (evaluation #256).<!--more-->Off axis, the gap seen before in the RMS wavefront came from the Wavefront Map's sampling of the cut pupil. At 0.5 deg the aberrations are too large for a diffraction calculation: RayCrafter bounds the Strehl ratio (below 0.35; Zemax 0.031, Match, raycrafter #551) and gives its geometric MTF, which differs from Zemax's Geometric MTF at every field.",
  "findings": [],
  "compare_seidel": true,
  "not_working": [
+  {
+   "what": "RayCrafter: geometric MTF at every field (Fail).",
+   "cause": "RayCrafter's geometric MTF is 0.1002, 0.0960 and 0.0866 from Zemax's Geometric MTF at 0, 0.25 and 0.5 degrees. Zemax's curve is not smooth where RayCrafter's is, and Zemax's own FFT MTF is nearer RayCrafter's. Not located (<a href=\"https://github.com/raycrafter-optical-design/evaluation/issues/256\">evaluation #256</a>).",
+   "ref": "evaluation #256",
+   "rows": {
+    "raycrafter": [
+     "Geometric MTF, every field"
+    ]
+   }
+  },
   {
    "what": "MTF (Partial).",
    "cause": "Not located (<a href=\"https://github.com/raycrafter-optical-design/evaluation/issues/141\">evaluation #141</a>).",
