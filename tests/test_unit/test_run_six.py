@@ -51,7 +51,18 @@ def test_the_oaps_ask_for_a_geometric_mtf_multiplied_by_the_diffraction_limit(de
     plan = json.loads((folder / "zemax_analyses.json").read_text())["sampling"]["geometric_mtf"]
     assert plan["multiply_by_diffraction_limit"] is True
     assert plan["sample_size"] == "S_128x128"
-    assert plan["max_per_mm"] <= 30
+    # Within the range of the design's FFT MTF: at the realistic fields (about 0.1 and 0.2 waves
+    # RMS) the geometric MTF is checked where the diffraction MTF is (raycrafter #551)
+    sampling = json.loads((folder / "zemax_analyses.json").read_text())["sampling"]
+    assert 100 <= plan["max_per_mm"] <= sampling["mtf_max_per_mm"]
+
+
+def test_the_aberrated_singlet_asks_for_zemaxs_geometric_mtf():
+    # 100mm_TL_biconvex_obj_at_infinity (23 to 24 waves RMS): where raycrafter #551 gives a
+    # geometric MTF in place of the diffraction MTF, Zemax's Geometric MTF checks it
+    folder = reference.find_design("100mm_TL_biconvex_obj_at_infinity")
+    sampling = json.loads((folder / "zemax_analyses.json").read_text())["sampling"]
+    assert sampling["geometric_mtf"]["max_per_mm"] == sampling["mtf_max_per_mm"]
 
 
 def test_a_larger_huygens_mtf_pupil_keeps_the_pixel_of_the_mtfs_nyquist():

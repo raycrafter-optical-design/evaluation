@@ -12,21 +12,15 @@ The rows come from the verdicts, so the box cannot disagree with the tables. Par
 named under their cause where the cause also fails a row, or where the design's page records
 it; they are never listed on their own.
 
-An entry may also name a field of Zemax's own run, ``"zemax_field": "own_fields/field_+1_deg"``
-(a folder of ``Zemax_reference_output/``): the item then quotes Zemax's RMS wavefront (from its
-Zernike listing, integrated over the rays) and RMS spot there, read from the files, so that a
-reader can see why a tool declines a diffraction calculation there.
 """
 
 from __future__ import annotations
 
 import html
 import re
-from pathlib import Path
 
 from evaluation_tools import problem_names
 from evaluation_tools.failure_causes import NONE, Cause, cause_record, recorded_causes
-from evaluation_tools.from_zemax import zemax_reference
 from evaluation_tools.pages.concise import more_html, split_more
 from evaluation_tools.pages.row_links import link_label
 from evaluation_tools.pages.rows import linked, summary_of
@@ -35,9 +29,6 @@ from evaluation_tools.pages.why_differ import cause_name_html, plural, spawn_phr
 
 AGAINST_OUR_RUN = "Every Fail of the tables below, against our own Zemax run, grouped by problem."
 DESIGN_PAGE_DEPTH = 4  # designs/<kind>/<name>/HTML_summary/index.html
-# The diffraction limit by Maréchal's criterion: a Strehl ratio of 0.8 is an RMS wavefront of
-# about 0.07 waves. Quoted beside Zemax's own RMS wavefront where a tool declines diffraction.
-MARECHAL_WAVES = 0.07
 # Issue references, for a bracket that cites nothing else
 REFERENCES = re.compile(
     r"(?:(?:issue|problem) \d+|(?:raycrafter|evaluation) #\d+|optiland#\d+)[,;]?\s*"
@@ -54,26 +45,6 @@ def check_entries(design: dict) -> None:
                 f"{design.get('name', '?')}: not_working item {number} in design.json has no "
                 f"{' or '.join(missing)}"
             )
-
-
-def zemax_numbers_html(design_dir: Path | None, folder: str) -> str:
-    """Zemax's own RMS wavefront and RMS spot in one field folder of its run, as a sentence;
-    "" where the files are not there."""
-    if design_dir is None or not folder:
-        return ""
-    where = zemax_reference.reference_folder(design_dir) / folder
-    zernike, spot = where / "zernike_standard.txt", where / "spot.txt"
-    if not (zernike.exists() and spot.exists()):
-        return ""
-    wavefront_waves = zemax_reference.zernike_rms_waves(zernike)  # integrated over the rays
-    if wavefront_waves is None:
-        return ""
-    spot_um = zemax_reference.spot_rms_mm(spot) * 1000
-    field = folder.rsplit("field_", 1)[-1].replace("_deg", " degree").lstrip("+")
-    return (
-        f" Zemax's own run at {html.escape(field)}: RMS wavefront {wavefront_waves:.1f} waves "
-        f"(diffraction-limited is below {MARECHAL_WAVES:g} waves), RMS spot {spot_um:.1f} µm."
-    )
 
 
 def entry_matches(item: dict, cause: Cause) -> bool:
@@ -131,20 +102,16 @@ def rows_line_html(rows: list[tuple[str, str, dict]]) -> str:
     return "; ".join(parts)
 
 
-def entry_text_html(item: dict, cause: Cause, design_dir: Path | None) -> str:
+def entry_text_html(item: dict, cause: Cause) -> str:
     """What is wrong, in plain words: the entry's cause (less its own issue, which the name
-    gives), the visible part of its detail, Zemax's own numbers where it names a field, and the
-    rest of the detail collapsed."""
+    gives), the visible part of its detail, and the rest of the detail collapsed."""
     shown, hidden = split_more(item.get("detail", ""))
     text = without_own_reference(item["cause"], cause)
     text = text[:1].upper() + text[1:]  # a cause may be written mid-sentence ("not located; ...")
-    numbers = zemax_numbers_html(design_dir, item.get("zemax_field", ""))
-    return f'<div class="why">{text} {shown}{numbers}</div>{more_html(hidden)}'
+    return f'<div class="why">{text} {shown}</div>{more_html(hidden)}'
 
 
-def problem_item_html(
-    cause: Cause, rows: list[tuple[str, str, dict]], items: list[dict], design_dir: Path | None
-) -> str:
+def problem_item_html(cause: Cause, rows: list[tuple[str, str, dict]], items: list[dict]) -> str:
     """One problem's item: its name and kind, "1 problem → N Fails" and its rows, then what is
     wrong (its ``not_working`` entries; else the first row's note)."""
     fails = sum(row["result"] == "fail" for _t, _l, row in rows)
@@ -153,7 +120,7 @@ def problem_item_html(
     kind = f' <span class="kind">{html.escape(cause.kind)}</span>' if cause.kind else ""
     spawn_class = "spawn" if fails else "spawn partial"
     if items:
-        why = "".join(entry_text_html(item, cause, design_dir) for item in items)
+        why = "".join(entry_text_html(item, cause) for item in items)
     else:
         note = summary_of(rows[0][2].get("note", ""))
         note = note[:1].upper() + note[1:]  # a note may start mid-sentence ("a black box ...")
@@ -173,14 +140,12 @@ def loose_item_html(tool: str, link_tool: str, row: dict) -> str:
     )
 
 
-def known_item_html(item: dict, design_dir: Path | None = None) -> str:
-    """An entry of ``not_working`` that explains no row shown: what, detail and cause, and
-    Zemax's own numbers where it names a field (a field not comparable, for instance)."""
+def known_item_html(item: dict) -> str:
+    """An entry of ``not_working`` that explains no row shown: what, detail and cause."""
     shown, hidden = split_more(item.get("detail", ""))
     issue = item.get("issue")
-    numbers = zemax_numbers_html(design_dir, item.get("zemax_field", ""))
     return (
-        f"<li><b>{item['what']}</b> {shown} <i>Cause: {item['cause']}</i>{numbers} "
+        f"<li><b>{item['what']}</b> {shown} <i>Cause: {item['cause']}</i> "
         f"{upstream_links_html(issue) if issue else ''}{more_html(hidden)}</li>"
     )
 
@@ -232,7 +197,6 @@ def box_html(
     design: dict,
     rows_by_tool: dict[str, list[dict]],
     footnote: str = AGAINST_OUR_RUN,
-    design_dir: Path | None = None,
     link_tools: dict[str, str] | None = None,
     findings: str = "",
 ) -> str:
@@ -248,8 +212,6 @@ def box_html(
         ``what``, ``note``), in the order the page shows the tools.
     footnote : str
         What the rows are.
-    design_dir : pathlib.Path, optional
-        The design's folder, for Zemax's own numbers (``zemax_field``).
     link_tools : dict, optional
         As ``group_rows`` takes it.
     findings : str
@@ -275,10 +237,10 @@ def box_html(
         used.update(matched)
         fails += sum(row["result"] == "fail" for _t, _l, row in rows)
         shown_problems += has_fail
-        items.append(problem_item_html(cause, rows, [entries[i] for i in matched], design_dir))
+        items.append(problem_item_html(cause, rows, [entries[i] for i in matched]))
     items += [loose_item_html(*row) for row in loose]
     fails += len(loose)
-    known = [known_item_html(item, design_dir) for i, item in enumerate(entries) if i not in used]
+    known = [known_item_html(item) for i, item in enumerate(entries) if i not in used]
     if not items and not known and not findings:
         return ""
     if fails or not rows_by_tool:  # no rows at all (no Zemax run): what is written is the list

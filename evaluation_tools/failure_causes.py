@@ -136,10 +136,7 @@ TEXT_RULES: list[tuple[str, str]] = [
 ]
 
 # Issues that a note cites as context, not as the cause of the difference.
-CONTEXT_ISSUES = {
-    "raycrafter #243",  # the plane (piston, tilt) removed from both wavefronts
-    "raycrafter #551",  # a field too aberrated to compare (diffraction_rows.is_too_aberrated)
-}
+CONTEXT_ISSUES = {"raycrafter #243"}  # the plane (piston, tilt) removed from both wavefronts
 
 ISSUE_PATTERN = re.compile(r"\b(raycrafter|evaluation) #(\d+)|(?<!not )\bissue (\d+)")
 

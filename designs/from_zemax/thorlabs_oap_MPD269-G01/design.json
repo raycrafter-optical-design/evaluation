@@ -1,7 +1,7 @@
 {
   "name": "thorlabs_oap_MPD269-G01",
   "title": "Thorlabs MPD269-G01: 50.8 mm 90 degree off-axis parabolic mirror, RFL 152.4 mm",
-  "summary": "A 90 degree off-axis parabolic mirror (parent focal length 76.2 mm) as Thorlabs' own Zemax file builds it: a decentred paraboloid, an offset aperture and a fold, under a collimated 45.72 mm beam at 0 and 1 degrees.",
+  "summary": "A 90 degree off-axis parabolic mirror (parent focal length 76.2 mm) as Thorlabs' own Zemax file builds it: a decentred paraboloid, an offset aperture and a fold, under a collimated 45.72 mm beam on the axis and at 0.0045 and 0.009 degree.",
   "zmx": "MPD269-G01-Zemax-ZMX.zmx",
   "wavelengths_um": [
     0.55
@@ -11,7 +11,7 @@
   "optiland_version": "0.7.1",
   "source": "Thorlabs MPD269-G01 product page, Zemax file as downloaded (committed with Rob's agreement, 2026-12-15); see log.md",
   "analysis": "generic",
-  "lede": "Both tools trace this off-axis parabola as Zemax does: rays land within 1e-11 mm of Zemax's at both fields. At 1 degree the wavefront is too aberrated for diffraction, so RayCrafter's Strehl ratio and MTF are not comparable there; on axis its MTF is within 0.0068 (Partial, <a href=\"https://github.com/raycrafter-optical-design/raycrafter/issues/409\">raycrafter #409</a>). Optiland's exit pupil is 45.72 mm against 30.48 mm (cause not located); its OPD and MTF fail too.<!--more-->Not scored: RayCrafter's focal length, the reflected one, as Zemax gives the parent's (76.2 mm). On a perfect mirror (both Strehl 1.0 on axis) RayCrafter's on-axis MTF differs from Zemax's by 0.0068, cause not found. Zemax's RMS spot at 1 degree is 287.6 um. The cutoffs agree (1/(lambda N)), and RayCrafter's MTF equals its round-pupil diffraction limit; Zemax's lies above it in the mid band, which points to how each weights the OAP's non-round cone. Optiland is given the file's surface decentre (SCBD) expanded; its focal length is of opposite sign to Zemax's, the same size (the row compares sizes, so this does not fail it). Optiland's Strehl ratio and MTF are still scored at 1 degree, against Zemax's numbers there (log.md, 2026-12-23). RayCrafter imports a copy of the file with Zemax's two fields, so that each beam pivots where Zemax puts the pupil.",
+  "lede": "Both tools trace this mirror as Zemax does: rays land within 1e-11 mm of Zemax's. The 1 degree field (21.7 waves RMS in Zemax) was not realistic use and is retired at every date; until Zemax is run at 0.0045 and 0.009 degree only the axis is scored. On axis RayCrafter's MTF is within 0.0068 (Partial, <a href=\"https://github.com/raycrafter-optical-design/raycrafter/issues/409\">raycrafter #409</a>). Optiland's exit pupil is 45.72 mm against 30.48 mm (cause not located).<!--more-->Not scored: RayCrafter's focal length, the reflected one, as Zemax gives the parent's (76.2 mm). On a perfect mirror (both Strehl 1.0 on axis) RayCrafter's on-axis MTF differs from Zemax's by 0.0068, cause not found. The cutoffs agree (1/(lambda N)), and RayCrafter's MTF equals its round-pupil diffraction limit; Zemax's lies above it in the mid band, which points to how each weights the OAP's non-round cone. Optiland is given the file's surface decentre (SCBD) expanded; its focal length is of opposite sign to Zemax's, the same size (the row compares sizes, so this does not fail it). The new fields give about 0.1 and 0.2 waves RMS (zemax_analyses.md). RayCrafter imports a copy of the file with Zemax's fields, so that each beam pivots where Zemax puts the pupil.",
   "viewer": false,
   "not_working": [
     {
@@ -26,24 +26,15 @@
       }
     },
     {
-      "what": "Optiland: exit pupil, and OPD and MTF at 1 degree.",
+      "what": "Optiland: exit pupil.",
       "cause": "Not located; its rays match Zemax's (<a href=\"https://github.com/raycrafter-optical-design/evaluation/issues/234\">evaluation #234</a>).",
       "ref": "evaluation #234",
       "rows": {
         "optiland": [
           "Focal length, f-number, exit pupil",
-          "OPD of every ray",
-          "Zernike coefficients (37 standard)",
-          "RMS wavefront against field, from Optiland's OPD",
-          "MTF, tangential and sagittal, every field"
+          "RMS wavefront against field, from Optiland's OPD"
         ]
       }
-    },
-    {
-      "what": "Not comparable: Strehl ratio and MTF at 1 degree.",
-      "cause": "The wavefront there is far too aberrated for a diffraction calculation: RayCrafter declines one, and Zemax's own numbers are no reference either. RayCrafter's rows are scored on axis only, not failed (<a href=\"https://github.com/raycrafter-optical-design/raycrafter/issues/551\">raycrafter #551</a>).",
-      "ref": "raycrafter #551",
-      "zemax_field": "own_fields/field_+1_deg"
     }
   ]
 }

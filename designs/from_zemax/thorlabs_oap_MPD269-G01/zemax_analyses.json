@@ -6,7 +6,8 @@
   "add_missing_fields": true,
   "fields_y": [
    0,
-   1
+   0.0045,
+   0.009
   ],
   "wavelengths_um": [
    0.55
@@ -27,7 +28,7 @@
    "grid_distortion"
   ],
   "geometric_mtf": {
-   "max_per_mm": 15,
+   "max_per_mm": 300,
    "sample_size": "S_128x128",
    "multiply_by_diffraction_limit": true
   }

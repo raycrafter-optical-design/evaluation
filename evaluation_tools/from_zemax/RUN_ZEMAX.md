@@ -143,27 +143,34 @@ uv run make_zemax_reference.py seidel_singlet_then_ideal seidel_ideal_stop_then_
 uv run make_zemax_reference.py seidel_singlet_then_ideal seidel_ideal_stop_then_singlet seidel_ideal_into_water
 ```
 
-## Floating stops, the geometric MTF, the MTF far from focus (raycrafter #557, #560, #558)
+## Floating stops, the geometric MTF, the MTF far from focus, the OAPs' fields (raycrafter #557, #560, #558, #551; evaluation #225)
 
-Six designs, all ordinary runs (no new step); each design's `zemax_analyses.md` has the numbers
+Seven designs, all ordinary runs (no new step); each design's `zemax_analyses.md` has the numbers
 expected and what counts as a pass. In the `from_zemax` folder:
 
 ```
-uv run make_zemax_reference.py floating_stop_diam5_clap12p7 floating_stop_diam12p7_clap5 mtf_far_from_focus_f10 mtf_far_from_focus_f50 --list
-uv run make_zemax_reference.py floating_stop_diam5_clap12p7 floating_stop_diam12p7_clap5 mtf_far_from_focus_f10 mtf_far_from_focus_f50
-uv run make_zemax_reference.py thorlabs_oap_MPD129-G01 thorlabs_oap_MPD269-G01 --overwrite
+uv run make_zemax_reference.py --pending --list     # the seven, and why each is pending
+uv run make_zemax_reference.py --pending
 ```
+
+Each design whose settings changed has its old output moved to `superseded/<date>_settings_changed/`
+first (nothing is deleted).
 
 - `floating_stop_*` (#557, in `designs/from_zemax/`): a curved front stop floated by its size whose
   clear aperture (CLAP) is not its semi-diameter (DIAM). Afterwards, on any machine,
   `uv run python -m evaluation_tools.from_zemax.floating_stop_fill` says which one Zemax fills.
 - `mtf_far_from_focus_*` (#558): an ideal lens with the image plane 7 mm beyond focus; FFT and
   Huygens MTF. The f/10 one asks for a 1024 x 1024 FFT pupil and is the slower.
-- `thorlabs_oap_MPD129-G01`, `MPD269-G01` (#560): run again with Zemax's Geometric MTF added
-  (`sampling.geometric_mtf`: multiplied by the diffraction limit, 128 x 128 rays). The earlier run
-  is moved to `superseded/`. Its setting names (`SampleSize`, `MultiplyByDiffractionLimit`) are
-  not yet checked in Zemax: if one is wrong, `geometric_mtf` is `FAILED` in `run.log` with the
-  name, and everything else is written.
+- `thorlabs_oap_MPD129-G01`, `MPD269-G01` (evaluation #225, raycrafter #560, #551): the 1 degree
+  field (16 and 22 waves RMS) is replaced by realistic ones, 0.006 and 0.012 degree (MPD269: 0.0045
+  and 0.009), about 0.1 and 0.2 waves RMS; Zemax's Geometric MTF is added (multiplied by the
+  diffraction limit, 128 x 128 rays).
+- `100mm_TL_biconvex_obj_at_infinity` (raycrafter #551, in `designs/from_raycrafter/`): Zemax's
+  Geometric MTF added, to 10 cycles/mm, against which RayCrafter's geometric MTF (dev) is checked.
+
+The Geometric MTF's setting names (`SampleSize`, `MultiplyByDiffractionLimit`) are not yet checked
+in Zemax: if one is wrong, `geometric_mtf` is `FAILED` in `run.log` with the name, and everything
+else is written.
 
 ## Light guides (`light_guide_*`, raycrafter #330)
 

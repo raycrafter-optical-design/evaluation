@@ -17,6 +17,8 @@ lightbox.js                click-to-enlarge for every figure (loaded by every pa
 index.html, style.css      landing page (generated: four tiles and the progress charts) and the shared style
 progress_charts.js         draws the progress charts as SVG (landing page and each design's page): zoom, hover, enlarge
 progress/history.json      every past result scored with today's rules, for those charts (evaluation_tools/progress.py)
+progress/retired.json      comparisons retired as not meaningful (a field far from any realistic use): not scored at
+                           any date, by today's pages or by progress.py (evaluation_tools/retired.py)
 designs/<kind>/index.html  each kind's section page (generated); upstream/index.html: upstream issues page
 failures/                  index.html: "Failures by cause" (generated), figs/: its figures, tabs.js: its tool tabs,
                            causes.json: name and kind of each cause that is not an Optiland problem
@@ -54,6 +56,8 @@ evaluation_tools/
                            (shown in "Zemax against itself", not scored)
   pop_comparison.py        checks a design's POP result (round pupil, sampling, the rays' cutoff), compares its
                            MTF with RayCrafter's and Zemax's two, writes raycrafter_analysis/pop/ (json, plots)
+  retired.py               reads progress/retired.json; load_results drops the retired fields and quantities from a
+                           design's results wherever they are scored, and note_html says so on the page
   progress.py              scores the results of every past commit with today's rules, into progress/history.json
                            (--rescore after a rule changes); pages/progress_section.py makes the charts of it
   scoreboard.py            prints the landing page's counts and every row that does not match
@@ -242,8 +246,7 @@ evaluation_tools/
                            RayCrafter differ" panel, the problem headlines of the tiles and section pages, the
                            main cause under each design's counts, and what would remain if the problems
                            reported were fixed), not_working_box.py (a design page's "Not working" box: one
-                           item per problem, "1 problem → N Fails" and its rows, with Zemax's own numbers at a
-                           field where design.json's not_working entry names one, `zemax_field`),
+                           item per problem, "1 problem → N Fails" and its rows),
                            upstream_page.py, redirects.py, upstream_links.py,
                            design_layout.py (moves a page's layout section to its top),
                            crop_layout.py (Zemax's pictures cut to their drawing at build time, into HTML_summary/:

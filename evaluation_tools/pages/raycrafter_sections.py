@@ -48,7 +48,7 @@ def tested_html(design: dict) -> str:
 """
 
 
-def not_working_html(design: dict, rows: list[dict], design_dir: Path | None = None) -> str:
+def not_working_html(design: dict, rows: list[dict]) -> str:
     """The box at the top of a page (``not_working_box.box_html``): every Fail, grouped by
     problem, with what ``design.json`` knows of each (``not_working``), and ``findings`` (the
     design's own HTML, as its lede is, so that links in it are links). Empty if nothing fails
@@ -61,7 +61,6 @@ def not_working_html(design: dict, rows: list[dict], design_dir: Path | None = N
         design,
         {"RayCrafter": not_matching},
         "Every Fail of the tables below, grouped by problem.",
-        design_dir,
         link_tools={"RayCrafter": ""},
         findings=findings,
     )
