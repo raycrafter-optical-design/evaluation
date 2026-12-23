@@ -263,14 +263,17 @@ def raycrafter_figures_html(figures: dict[str, str], system: str, sections: list
     )
 
 
-def systems_html(systems: list[str], raycrafter: dict) -> str:
-    """The table of how Zemax was run: which systems, and which tool each tests."""
+def systems_html(systems: list[str], raycrafter: dict, optiland_refused: bool = False) -> str:
+    """The table of how Zemax was run: which systems, and which tool each tests (RayCrafter alone
+    where Optiland refuses the file)."""
     rows = []
     for system in systems:
         title, what = SYSTEM_TITLES[system]
         tools = "Optiland" + (", RayCrafter" if system in raycrafter else "")
         if system == "as_authored_flat_image" and system in raycrafter:
             tools = "Optiland, RayCrafter (equivalent beams)"
+        if optiland_refused:
+            tools = tools.removeprefix("Optiland, ")
         rows.append(f"    <tr><td>{title}</td><td>{what}</td><td>{tools}</td></tr>")
     return (
         '  <div class="scroll"><table>\n'
@@ -552,8 +555,9 @@ def build(
     if spread:
         theirs_html += "\n" + spread["section"]
     shown = (*GALVO_SYSTEMS, *FIELD_SYSTEMS, "own_fields_afocal")
-    systems = [s for s in shown if s in optiland]
     compared = raycrafter or {}
+    optiland_refused = bool(optiland.get("import_refused"))
+    systems = [s for s in shown if s in (compared if optiland_refused else optiland)]
     folder = f"{REPOSITORY}/designs/{design_dir.parent.name}/{design_dir.name}"
     when = run_when(design_dir) or optiland["zemax_run"]
     system = next((s for s in ("field_sweep_flat_image", "own_fields") if s in compared), "")
@@ -569,6 +573,11 @@ def build(
   {html.escape(optiland["versions"]["opticstudio"])}) over every galvo angle or field of every
   system below.</p>"""
     )
+    if optiland_refused:
+        intro = (
+            f"<p>Optiland {html.escape(optiland['versions']['optiland'])} refuses the file as "
+            "authored, so nothing of it can be compared with Zemax: one Fail.</p>"
+        )
     body = f"""<section id="verdict-optiland">
   <h2>Optiland against Zemax</h2>
   {intro}
@@ -584,7 +593,7 @@ def build(
   What is asked for, and which tool each result tests, is in
   <a href="{folder}/zemax_analyses.md">zemax_analyses.md</a>; every file is in
   <a href="{folder}/Zemax_reference_output">Zemax_reference_output</a>.</p>
-{systems_html(systems, compared)}
+{systems_html(systems, compared, optiland_refused)}
 </section>
 
 {optiland_figures_html(optiland["figs"], has_ideal_lens(design_dir), psf_figure_ids(compared))}

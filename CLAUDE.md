@@ -44,7 +44,7 @@ hidden, worked round or left to the reader to piece together.**
 
 - **Compare the file as authored.** If a tool cannot represent something in it, run it anyway,
   score the difference, and show the **Fail** rows and plots first. If the tool refuses the file,
-  that is a Fail row with its message.
+  that is one Fail row with its message, and no other row: never score an older version's numbers.
 - **An adjusted system is extra, never a substitute.** A comparison on a simplified or altered file
   (an image made flat, a mirror unfolded, a lens widened, equivalent beams) tests the rest of the
   tool. It comes after the as-authored result, says that it is not the file as authored, and its

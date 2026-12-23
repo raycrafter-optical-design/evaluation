@@ -102,6 +102,18 @@ def vendor_file_rows(results: dict) -> list[dict]:
     return rows
 
 
+def import_refused_rows(results: dict, label: str) -> list[dict]:
+    """One failing row, called ``label``, with a tool's message where it refuses the file it is
+    compared on, the file as authored; none otherwise.
+
+    It is one Fail however much could have been compared: rows for what was never computed would
+    count a single refusal many times (evaluation #225).
+    """
+    if results.get("import_refused"):
+        return [failed(label, "refused", results["import_refused"])]
+    return []
+
+
 def refused_wavefront_rows(field_systems: list[dict]) -> list[dict]:
     """A failing row where Optiland's default wavefront reference refuses a system."""
     refused = [s for s in field_systems if "wavefront_default_refused" in s]

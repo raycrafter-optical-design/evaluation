@@ -834,3 +834,8 @@ three lines would mostly move the image.
 ## 2026-12-23: Optiland 0.7.1: the Optiland columns of two patent lenses stay at 0.7.0
 **Decision (agent, for Rob to confirm):** Optiland 0.7.1 refuses `US02158507-1` and `US08964096-2`, as it lacks K50, BASF2 and LASFN8 and no longer models them from OpticStudio's placeholder numbers (our optiland#1429). Their stored 0.7.0 results are kept, and the pages say so. Everything else was run again on 0.7.1.
 **Why:** the refusal is right, but the pages are built round Optiland's numbers, and 0.7.0's show why the change was needed. Leaving the Optiland column out would need pages without it.
+
+## 2026-12-23: A file a tool refuses to load is one Fail
+**Decision (Rob):** where Optiland refuses a design's file, its column is one Fail row with the message, as RayCrafter's already was, and nothing else is scored. `US02158507-1` and `US08964096-2` go from 28 Fails and 1 Match to 2 Fails; Optiland's total on the designs made in Zemax goes from 136/19/88 to 135/19/62. RayCrafter's column is unchanged (evaluation #225).
+**Why:** the pages scored 0.7.0's numbers for files 0.7.1 will not read, so two refusals were counted as 28 failures, which reads as optical error. The 0.7.0 numbers stay in git history (78a084c1).
+**Supersedes:** 2026-12-23, "Optiland 0.7.1: the Optiland columns of two patent lenses stay at 0.7.0".

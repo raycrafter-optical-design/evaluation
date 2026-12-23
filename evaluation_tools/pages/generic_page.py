@@ -88,7 +88,10 @@ def lens_rows_html(results: dict) -> str:
     lines = []
     for row in results["lens_table"]:
         radius = format_value(row["radius_mm"])
-        optiland_radius = format_value(row["optiland_radius_mm"])
+        # No such number where Optiland refuses the file (None is a flat surface)
+        optiland_radius = (
+            format_value(row["optiland_radius_mm"]) if "optiland_radius_mm" in row else "not read"
+        )
         thickness = "∞" if row["thickness_mm"] is None else format_value(row["thickness_mm"], 4)
         glass = "MIRROR" if row["is_mirror"] else (row["glass"] or "")
         semi = format_value(row["diam_mm"], 3) + ("" if row["diam_is_automatic"] else " (fixed)")
@@ -104,6 +107,16 @@ def lens_rows_html(results: dict) -> str:
             f'<td class="num">{semi}</td><td class="num">{aperture}</td></tr>'
         )
     return "\n".join(lines)
+
+
+def without_optiland_sections(body: str) -> str:
+    """A template's body without the sections made from Optiland's trace (its layout and spots,
+    the stored semi-diameters), for a file Optiland refuses (evaluation #225)."""
+    for section_id in ("layout", "stored-semi-diameters"):
+        body = re.sub(
+            rf'<section id="{section_id}"[^>]*>.*?</section>\n*', "", body, count=1, flags=re.S
+        )
+    return body
 
 
 def not_working_html(
@@ -143,16 +156,18 @@ def navigation_html(body: str) -> str:
 
 def meta_html(design: dict, results: dict, run: dict | None) -> str:
     """The row of small facts under the title; ``run`` is our own Zemax run, if any."""
-    wavelengths = ", ".join(f"{w:g}" for w in results["wavelengths_um"])
-    unit = "°" if results.get("field_unit", "deg") == "deg" else " mm"
-    fields = ", ".join(f"{f:g}" for f in results["fields_deg"])
+    refused = "import_refused" in results  # then nothing of the system is known from Optiland
+    wavelengths_um = design["wavelengths_um"] if refused else results["wavelengths_um"]
+    wavelengths = ", ".join(f"{w:g}" for w in wavelengths_um)
     parts = [
         f"optiland <b>{html.escape(design['optiland_version'])}</b>",
         f"λ <b>{wavelengths} µm</b>",
         f"Zemax <b>{html.escape(design['zemax_version'])}</b>" + (" (file)" if run else ""),
-        f"EPD <b>{results['EPD_mm']:g} mm</b>",
-        f"fields <b>{fields}{unit}</b>",
     ]
+    if not refused:
+        unit = "°" if results.get("field_unit", "deg") == "deg" else " mm"
+        fields = ", ".join(f"{f:g}" for f in results["fields_deg"])
+        parts += [f"EPD <b>{results['EPD_mm']:g} mm</b>", f"fields <b>{fields}{unit}</b>"]
     if run and run["when"]:
         parts.append(f"Zemax run <b>{html.escape(run['when'])}</b>")
     if run:
@@ -199,6 +214,8 @@ def build_design(design_dir: Path, write: bool = True) -> dict:
     body = move_layout_first(
         (design_dir / "HTML_summary" / "template.html").read_text(encoding="utf-8")
     )
+    if "import_refused" in results:
+        body = without_optiland_sections(body)
     body = template_verdicts_drilldown(body, rows)
     body = (
         body.replace("@@ZEMAX_RUN@@", run["html"] if run else refused["html"] if refused else "")

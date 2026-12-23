@@ -8,10 +8,10 @@
  ],
  "raycrafter": "compared with our Zemax run; spots apart",
  "zemax_version": "OpticStudio (not yet run)",
- "optiland_version": "0.7.0",
+ "optiland_version": "0.7.1",
  "source": "Reiley's patent-lens collection (MIT licence), via the lens_vault",
  "analysis": "generic",
- "lede": "A two-lens objective with its stop on the front surface and Zemax's real ray aiming on (raycrafter #204). Optiland 0.7.1 refuses the file, as it lacks K50 and BASF2 (issue 32); its rows are 0.7.0's, which read them as an index of 1.5. RayCrafter has Zemax's glass data (raycrafter #216): RMS spot within 0.8 % (Partial); RMS wavefront within 0.0006 waves, a Match since raycrafter #271.<!--more-->A two-lens objective with its stop on the front surface and Zemax's real ray aiming on, compared with our own Zemax run as written and with ray aiming off (<a href=\"https://github.com/raycrafter-optical-design/raycrafter/issues/204\">raycrafter #204</a>). As expected, aiming makes no difference in Zemax: RMS spot 9.64 and 9.68 µm at 10 degrees. Optiland and RayCrafter place every surface as Zemax does, but Optiland 0.7.0 does not find K50 and BASF2 and builds each as a model glass from the file's placeholder numbers, an index of 1.5 (issue 32; 0.6.3 took them from Sumita's catalogue, within 0.00047 of Zemax's): BASF2 is 0.164 low, so its focal length is 28 % off and nearly every row fails. Its BK7 is still Sumita's, 0.00047 from Zemax's. RayCrafter now has Zemax's glass data (<a href=\"https://github.com/raycrafter-optical-design/raycrafter/issues/216\">raycrafter #216</a>): its focal length and f-number match to 3e-9, its RMS spot is within 0.8 % of Zemax's (Partial) and its RMS wavefront within 0.0006 waves, which matches since <a href=\"https://github.com/raycrafter-optical-design/raycrafter/issues/271\">raycrafter #271</a> sums it over polar Gauss-Legendre points instead of the PSF's square grid (0.0012 waves before).",
+ "lede": "A two-lens objective with its stop on the front surface and Zemax's real ray aiming on (raycrafter #204). Optiland 0.7.1 refuses the file, as it lacks K50 and BASF2 (issue 32): one Fail. RayCrafter has Zemax's glass data (raycrafter #216): RMS spot within 0.8 % (Partial); RMS wavefront within 0.0006 waves, a Match since raycrafter #271.<!--more-->A two-lens objective with its stop on the front surface and Zemax's real ray aiming on, compared with our own Zemax run as written and with ray aiming off (<a href=\"https://github.com/raycrafter-optical-design/raycrafter/issues/204\">raycrafter #204</a>). As expected, aiming makes no difference in Zemax: RMS spot 9.64 and 9.68 µm at 10 degrees. Optiland 0.7.1 refuses the file, as its catalogues lack K50 and BASF2 (issue 32), so nothing of it is compared. RayCrafter now has Zemax's glass data (<a href=\"https://github.com/raycrafter-optical-design/raycrafter/issues/216\">raycrafter #216</a>): its focal length and f-number match to 3e-9, its RMS spot is within 0.8 % of Zemax's (Partial) and its RMS wavefront within 0.0006 waves, which matches since <a href=\"https://github.com/raycrafter-optical-design/raycrafter/issues/271\">raycrafter #271</a> sums it over polar Gauss-Legendre points instead of the PSF's square grid (0.0012 waves before).",
  "viewer": false,
  "not_working": [
   {
@@ -21,10 +21,15 @@
    "issue": ""
   },
   {
-   "what": "Optiland: refuses the file (0.7.1); 0.7.0 made two glasses a model glass of index 1.5.",
-   "detail": "K50 and BASF2 have an index of 1.5, so the focal length is 28 % off and nearly every row fails.<!--more-->K50 and BASF2 have an index of 1.5, BASF2 0.164 below Zemax's, so the focal length is 28 % off and the rays, spots, wavefront, Seidel sums and Zernike terms fail. BK7 is Sumita's, 0.00047 below Zemax's. Cause in full: Optiland 0.7.0's Zemax reader does not find K50 and BASF2 in its catalogues and builds a model glass from the file's placeholder index and Abbe number; BK7 it takes from Sumita's catalogue, though the file names only Schott's (issue 32).",
+   "what": "Optiland: refuses the file.",
+   "detail": "Nothing of the file can be compared, so it is one Fail.<!--more-->Optiland 0.7.0 read K50 and BASF2 as a model glass of index 1.5, from the file's placeholder numbers, and nearly every row failed; those numbers are in this repository's history (evaluation #225).",
    "cause": "Its catalogues lack K50 and BASF2 (issue 32).",
    "issue": ""
   }
- ]
+ ],
+ "row_notes": {
+  "optiland": {
+   "Import of the file as authored": "Its catalogues lack K50 and BASF2 (issue 32)"
+  }
+ }
 }

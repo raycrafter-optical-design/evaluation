@@ -15,7 +15,7 @@
     <li><b>36. Field vignetting decenter ignored.</b> The file moves each field's pupil window (VDX, VDY); Optiland drops it (0.6.3 also compressed it twice; fixed in 0.7.0). On 0.6.3, at 23 degrees 143 of 331 rays passed, against 331 in Zemax. <span class="chip bad">Open</span></li>
     <li><b>42. Rays are lost where lens rims overlap.</b> 9 of 331 rays at 16 degrees take the far side of a sphere. <span class="chip bad">Open</span></li>
     <li><b>37. Thickness solve ignored.</b> The image distance has a marginal-ray solve that Zemax re-solves (9.1e-5 mm). <span class="chip bad">Open</span></li>
-    <li><b>32. Glass catalogue chosen by a placeholder nd/vd.</b> On 0.7.0 LASFN8 becomes a model glass of index 1.5, 0.335 below Zemax's, and every Optiland row fails. <span class="chip bad">Open</span></li>
+    <li><b>32. Glass missing from Optiland's catalogues.</b> LASFN8: 0.7.0 made it a model glass of index 1.5; 0.7.1 refuses the file. <span class="chip bad">Refused</span></li>
     <li><b>26. Seidel sums ignored the asphere's r<sup>4</sup> term.</b> Fixed in 0.7.0. <span class="chip ok">Fixed upstream</span></li>
     <li><b>33. Overview.</b> On 0.6.3 these four causes, put in one at a time, brought every ray to within 1.4e-7 mm. <span class="chip warn">Explained</span></li>
   </ul>
@@ -35,7 +35,7 @@
 
 <section id="lens-data">
   <h2>Lens data</h2>
-  <p>Prescription as stored in the Zemax file. The Optiland radius is read back from the loaded model, so a difference would show an import error.</p>
+  <p>Prescription as stored in the Zemax file. Optiland refuses the file, so there is no radius read back from it.</p>
   <div class="scroll"><table>
   <thead><tr><th class="num">Zemax #</th><th>Comment</th><th>Type</th><th class="num">Radius, Zemax (mm)</th><th class="num">Radius, Optiland (mm)</th><th class="num">Thickness (mm)</th><th>Glass</th><th class="num">Semi-diameter (mm)</th><th class="num">Clear aperture (mm)</th></tr></thead>
   <tbody>

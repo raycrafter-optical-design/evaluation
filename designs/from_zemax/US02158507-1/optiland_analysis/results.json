@@ -1,30 +1,11 @@
 {
  "versions": {
-  "optiland": "0.7.0"
+  "optiland": "0.7.1"
  },
- "figs": {
-  "layout": "figs/layout.png",
-  "rms_spot": "figs/rms_spot.png",
-  "spots": "figs/spots.png",
-  "layout_3d_png": "figs/layout_3d.png"
- },
+ "figs": {},
  "zmx": "US02158507-1.zmx",
- "wavelengths_um": [
-  0.4861327,
-  0.5875618,
-  0.6562725
- ],
- "primary_um": 0.5875618,
- "fields_deg": [
-  0.0,
-  7.0,
-  10.0
- ],
- "fields_set_as_for_zemax": false,
- "field_unit": "deg",
- "EPD_mm": 2.032,
+ "import_refused": "Surface 1: glass K50 is not in the GCAT catalogs ['schott', 'sumita'] and the file gives no nd/vd to model it from. (nd = 1.5, vd = 40 is OpticStudio's placeholder.)",
  "surfaces_zemax": 7,
- "surfaces_optiland": 7,
  "lens_table": [
   {
    "zemax": 0,
@@ -37,7 +18,6 @@
    "diam_is_automatic": true,
    "clear_aperture_mm": null,
    "is_stop": false,
-   "optiland_radius_mm": null,
    "is_mirror": false
   },
   {
@@ -51,7 +31,6 @@
    "diam_is_automatic": false,
    "clear_aperture_mm": 1.5,
    "is_stop": true,
-   "optiland_radius_mm": 5.2831915418,
    "is_mirror": false
   },
   {
@@ -65,7 +44,6 @@
    "diam_is_automatic": false,
    "clear_aperture_mm": 1.5,
    "is_stop": false,
-   "optiland_radius_mm": -9.474076835400002,
    "is_mirror": false
   },
   {
@@ -79,7 +57,6 @@
    "diam_is_automatic": false,
    "clear_aperture_mm": 1.5,
    "is_stop": false,
-   "optiland_radius_mm": 49.53198127620001,
    "is_mirror": false
   },
   {
@@ -93,7 +70,6 @@
    "diam_is_automatic": false,
    "clear_aperture_mm": 1.5,
    "is_stop": false,
-   "optiland_radius_mm": 5.4355967488,
    "is_mirror": false
   },
   {
@@ -107,7 +83,6 @@
    "diam_is_automatic": false,
    "clear_aperture_mm": 1.3,
    "is_stop": false,
-   "optiland_radius_mm": 3.0505380442,
    "is_mirror": false
   },
   {
@@ -121,62 +96,8 @@
    "diam_is_automatic": true,
    "clear_aperture_mm": null,
    "is_stop": false,
-   "optiland_radius_mm": null,
    "is_mirror": false
   }
  ],
- "wavefront": {
-  "works": true,
-  "on_axis_strehl": 0.0014075095982321866
- },
- "EFL_mm": 17.25420316288457,
- "semi_diameter_check": [
-  {
-   "excluded_reason": null,
-   "zemax_surface": 6,
-   "optiland_surface": 6,
-   "comment": "",
-   "zemax_mm": 4.361275859915,
-   "optiland_mm": 4.697160144258292
-  }
- ],
- "transmission_vs_field": {
-  "field_deg": [
-   0.0,
-   7.0,
-   10.0
-  ],
-  "fraction": [
-   1.0,
-   1.0,
-   1.0
-  ]
- },
- "spot_reference": {
-  "kind": "airy",
-  "label": "Airy radius",
-  "radius_um": 5.9936526429131645,
-  "image_NA": 0.059798710294595346
- },
- "field_scan": [
-  {
-   "field_deg": 0.0,
-   "rms_um": 227.9645518683825,
-   "chief_y_mm": 0.0,
-   "rays_reaching_image": 1801
-  },
-  {
-   "field_deg": 7.0,
-   "rms_um": 233.41004369803923,
-   "chief_y_mm": 2.963842886219579,
-   "rays_reaching_image": 1801
-  },
-  {
-   "field_deg": 10.0,
-   "rms_um": 237.5386316655864,
-   "chief_y_mm": 4.3034453435405196,
-   "rays_reaching_image": 1801
-  }
- ],
- "glb": "model.glb"
+ "semi_diameter_check": []
 }
