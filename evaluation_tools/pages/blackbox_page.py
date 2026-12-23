@@ -9,7 +9,8 @@ in Optiland, with our own Zemax run of the vendor's black box
 shared page frame. Both tools' rows are held to the surrogate's limits (``tolerances.SURROGATE``).
 ``HTML_summary/template.html`` holds the design's own sections, with ``@@ZEMAX_RUN@@`` where the
 verdict tables and figures go and ``$GENERATED`` for the date. ``design.json`` gives the title,
-summary, lede and the hand-written "What we know about them" list (``not_working``).
+summary, lede and the hand-written causes (``not_working``) that the "Not working" box groups
+the rows by (``not_working_box.py``).
 """
 
 from __future__ import annotations
@@ -229,7 +230,10 @@ def build_design(design_dir: Path, write: bool = True) -> dict:
         .replace("@@OPTILAND_VERSION@@", html.escape(design["optiland_version"]))
         .replace("@@META@@", meta_html(design, comparison, run))
         .replace("@@NAV@@", navigation_html(body))
-        .replace("@@NOT_WORKING@@", not_working_html(design, raycrafter_first(run["failing"])))
+        .replace(
+            "@@NOT_WORKING@@",
+            not_working_html(design, raycrafter_first(run["not_matching"]), design_dir=design_dir),
+        )
         .replace("@@BODY@@", body)
     )
     page = re.sub(r"<!--VIEWER-->.*?<!--/VIEWER-->", "", page, flags=re.S)  # no 3D viewer

@@ -142,10 +142,10 @@ def test_a_share_outside_zemaxs_range_fails_and_the_note_gives_both_ranges():
 
 
 def test_the_not_working_box_lists_every_failing_row_of_each_tool():
-    from evaluation_tools.pages.bespoke_page import not_working_html
+    from evaluation_tools.pages.not_working_box import box_html
 
-    failing = {
-        "Optiland": zemax_run_page.failing_rows(
+    not_matching = {
+        "Optiland": zemax_run_page.not_matching_rows(
             [
                 {"label": "A <x>", "result": "fail", "difference": "3 waves", "note": ""},
                 {"label": "G", "result": "fail", "difference": "fails", "note": "boom"},
@@ -154,12 +154,12 @@ def test_the_not_working_box_lists_every_failing_row_of_each_tool():
         ),
         "RayCrafter": [],
     }
-    box = not_working_html(failing)
+    box = box_html({}, not_matching)
     assert "Not working on this page" in box and "A &lt;x&gt;" in box and "3 waves" in box
     assert ">G</a>, gives no number (boom)" in box
     assert "differs by fails" not in box
     assert "B" not in box.split("<ul>")[1].split("</ul>")[0]
-    assert not_working_html({"Optiland": [], "RayCrafter": []}) == ""
+    assert box_html({}, {"Optiland": [], "RayCrafter": []}) == ""
 
 
 def test_a_declined_psf_with_the_rms_given_is_compared_with_zemax_map_not_failed():
@@ -187,22 +187,26 @@ def test_no_map_row_where_the_psf_was_not_declined():
     assert zemax_run_cases.wavefront_map_rows({"field_unit": "deg", "fields": []}) == []
 
 
-def test_the_not_working_box_of_a_generic_page_is_the_rows_and_the_causes_follow():
+def test_the_not_working_box_of_a_generic_page_lists_rows_and_unmatched_causes():
     from evaluation_tools.pages.generic_page import not_working_html
 
     design = {
         "not_working": [{"what": "A cause.", "detail": "Details.", "cause": "Known.", "issue": ""}]
     }
-    failing = {"RayCrafter": [{"label": "RMS spot against field", "what": "differs by 6 %"}]}
+    failing = {
+        "RayCrafter": [
+            {"label": "RMS spot against field", "what": "differs by 6 %", "result": "fail"}
+        ]
+    }
 
     page = not_working_html(design, failing)
-    box, known = page.split('id="known-causes"')
 
-    assert "RMS spot against field" in box and "differs by 6 %" in box
-    assert "A cause." not in box  # the hand-written text is not in the box of rows
-    assert "A cause." in known
-    # no failing row: no box of rows, whatever the hand-written text says
-    assert 'id="not-working"' not in not_working_html(design, {"RayCrafter": []})
+    assert "RMS spot against field" in page and "differs by 6 %" in page
+    # a hand-written entry that names no row is still shown, after the rows
+    assert page.index("RMS spot against field") < page.index("A cause.")
+    # no failing row: the hand-written text alone, not as "Not working"
+    quiet = not_working_html(design, {"RayCrafter": []})
+    assert "A cause." in quiet and "Not working on this page" not in quiet
 
 
 def test_a_black_boxs_missing_seidel_sums_are_a_failing_row_with_raycrafters_words():

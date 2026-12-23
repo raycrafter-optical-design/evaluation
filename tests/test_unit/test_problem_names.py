@@ -90,3 +90,40 @@ def test_no_built_page_shows_a_problem_by_its_number():
         text = html.unescape(re.sub(r"<[^>]+>", " ", text))
         shown += [f"{page.relative_to(REPO_ROOT)}: {m.group(0)}" for m in raw.finditer(text)]
     assert not shown, "\n".join(shown)
+
+
+def test_a_name_already_written_before_its_reference_is_not_given_again():
+    # "exit pupil at the image (issue 30)": the note's own words are the problem's name
+    name = problem_names.name_of("problem 30")
+    named = name_references(f"<p>Wrong, {name} (issue 30); see above.</p>", depth=0)
+    text = html.unescape(re.sub(r"<[^>]+>", "", named))
+    assert text.count(name) == 1
+    assert problem_names.tag_of("problem 30")[0] in text
+    # a label whose tag links to our upstream page is left as it is
+    label = label_html("problem 35", depth=0, tag_to_row=True)
+    assert 'href="upstream/index.html#problem-35">evaluation #81' in label
+    assert name_references(f"<p>{label}</p>", depth=0) == f"<p>{label}</p>"
+
+
+def test_no_built_page_follows_a_name_with_itself():
+    pages = [
+        REPO_ROOT / "index.html",
+        REPO_ROOT / "failures" / "index.html",
+        REPO_ROOT / "upstream" / "index.html",
+        *sorted(REPO_ROOT.glob("designs/*/index.html")),
+        *sorted(REPO_ROOT.glob("designs/*/*/HTML_summary/index.html")),
+    ]
+    names = {problem["name"] for problem in problem_names.problems().values()}
+    names |= {cause["name"] for cause in problem_names.other_causes().values()}
+    doubled = []
+    for page in pages:
+        if not page.exists():
+            continue
+        text = html.unescape(re.sub(r"<[^>]+>", "", page.read_text(encoding="utf-8")))
+        text = re.sub(r"\s+", " ", text)
+        doubled += [
+            f"{page.relative_to(REPO_ROOT)}: {name}"
+            for name in names
+            if f"{name} ({name}," in text or f"{name} ({name})" in text
+        ]
+    assert not doubled, "\n".join(doubled)

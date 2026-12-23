@@ -349,7 +349,8 @@ def refused_before_zemax(design_dir: Path) -> dict | None:
     -------
     dict or None
         ``html`` (RayCrafter's section), ``raycrafter_counts``, ``raycrafter_rows``,
-        ``failing`` (``{"RayCrafter": ...}``, for the "Not working" box) and ``versions``.
+        ``not_matching`` (``{"RayCrafter": ...}``, its partial and fail rows, for the "Not
+        working" box) and ``versions``.
     """
     path = design_dir / "raycrafter_analysis" / COMPARISON
     if not path.exists():
@@ -365,7 +366,7 @@ def refused_before_zemax(design_dir: Path) -> dict | None:
         "html": refusal_section_html(raycrafter, rows),
         "raycrafter_counts": tally_counts(rows),
         "raycrafter_rows": verdicts(rows),
-        "failing": {"RayCrafter": failing_rows(rows)},
+        "not_matching": {"RayCrafter": not_matching_rows(rows)},
         "versions": {k: raycrafter["versions"][k] for k in ("raycrafter", "raycrafter_commit")},
     }
 
@@ -480,12 +481,18 @@ def raycrafter_html(
     )
 
 
-def failing_rows(rows: list[dict]) -> list[dict]:
-    """The label and what is wrong (``rows.failure_phrase``) of each failing row, for a page's "Not working" box."""
+def not_matching_rows(rows: list[dict]) -> list[dict]:
+    """The label, verdict, note and what is wrong (``rows.failure_phrase``) of each partial and
+    failing row, for a page's "Not working" box (``not_working_box.box_html``)."""
     return [
-        {"label": entry["label"], "what": failure_phrase(entry["difference"], entry["note"])}
+        {
+            "label": entry["label"],
+            "result": entry["result"],
+            "note": entry.get("note", ""),
+            "what": failure_phrase(str(entry["difference"]), entry.get("note", "")),
+        }
         for entry in rows
-        if entry["result"] == "fail"
+        if entry["result"] in ("fail", "partial")
     ]
 
 
@@ -535,8 +542,8 @@ def build(
     dict or None
         ``html``, ``counts`` (Optiland), ``raycrafter_counts`` (absent if RayCrafter was not
         compared), ``rows`` and ``raycrafter_rows`` (the rows behind the counts, see
-        ``comparison.verdicts``), ``failing`` (the failing rows of each tool, with their
-        differences) and ``versions``.
+        ``comparison.verdicts``), ``not_matching`` (the partial and fail rows of each tool,
+        with their differences) and ``versions``.
     """
     optiland_path = design_dir / "optiland_analysis" / COMPARISON
     raycrafter_path = design_dir / "raycrafter_analysis" / COMPARISON
@@ -615,7 +622,7 @@ def build(
         "html": body,
         "counts": tally_counts(ours),
         "rows": verdicts(ours),
-        "failing": {"Optiland": failing_rows(ours)},
+        "not_matching": {"Optiland": not_matching_rows(ours)},
         "versions": {"opticstudio": optiland["versions"]["opticstudio"]},
         "when": run_when(design_dir),
     }
@@ -624,7 +631,7 @@ def build(
     if raycrafter:
         result["raycrafter_counts"] = tally_counts(theirs)
         result["raycrafter_rows"] = verdicts(theirs)
-        result["failing"]["RayCrafter"] = failing_rows(theirs)
+        result["not_matching"]["RayCrafter"] = not_matching_rows(theirs)
         result["versions"].update(
             {k: raycrafter["versions"][k] for k in ("raycrafter", "raycrafter_commit")}
         )

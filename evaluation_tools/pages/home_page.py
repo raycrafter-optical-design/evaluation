@@ -8,7 +8,13 @@ from datetime import date
 from pathlib import Path
 
 from evaluation_tools import progress
-from evaluation_tools.pages import failures_page, progress_section, section_pages, site_frame
+from evaluation_tools.pages import (
+    failures_page,
+    progress_section,
+    section_pages,
+    site_frame,
+    why_differ,
+)
 from evaluation_tools.pages.output import write_page
 from evaluation_tools.raycrafter_label import raycrafter_label
 from evaluation_tools.versions import versions
@@ -54,7 +60,7 @@ LEGEND = (
 )
 
 
-def build_landing(entries: list[dict], root: Path) -> None:
+def build_landing(entries: list[dict], root: Path, records: list[dict] | None = None) -> None:
     """Write ``index.html`` in the repository root: a short intro, a tile for each kind of design
     (``section_pages.tile_html``) and the progress charts.
 
@@ -65,10 +71,19 @@ def build_landing(entries: list[dict], root: Path) -> None:
         designs made in Zemax only) and, where RayCrafter was compared, ``raycrafter_counts``.
     root : pathlib.Path
         The repository root.
+    records : list of dict, optional
+        Each partial or fail row with its cause (``failures_page.collect``); collected if not
+        given.
     """
-    tiles = "".join(section_pages.tile_html(kind, entries) for kind in section_pages.SECTION_TITLES)
-    tiles += failures_page.tile_html(failures_page.collect(entries, root))
+    if records is None:
+        records = failures_page.collect(entries, root)
+    tiles = "".join(
+        section_pages.tile_html(kind, entries, records=records)
+        for kind in section_pages.SECTION_TITLES
+    )
+    tiles += failures_page.tile_html(records)
     body = (
+        f"{why_differ.panel_html(records)}\n\n"
         f'<section id="kinds">\n  <div class="tiles">{tiles}</div>\n'
         "  <p>Each page gives the verdict first (match, partial or fail, from stated tolerances), "
         'then the evidence. <a href="upstream/index.html">Upstream issues found</a> lists what we '

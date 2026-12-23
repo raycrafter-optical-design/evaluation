@@ -6,6 +6,7 @@ from __future__ import annotations
 import html
 
 from evaluation_tools.designs import BLACKBOX, FROM_RAYCRAFTER, FROM_ZEMAX
+from evaluation_tools.pages import why_differ
 from evaluation_tools.pages.comparison import STATUS_CLASS
 
 # The groups of the designs made in RayCrafter, in the order the page shows them. Each design
@@ -54,10 +55,11 @@ def page_link(entry: dict) -> str:
     return f"designs/{entry['kind']}/{entry['dir_name']}/HTML_summary/index.html"
 
 
-def counts_html(tool: str, counts: dict[str, int]) -> str:
-    """One tool's counts, each coloured as its chip is: "11 match", "3 partial", "5 fail", then
-    in brackets, where there are any, "12 can be improved" and "3 Zemax unsure" (counted apart:
-    a row where Zemax's own two methods differ by more than S is in neither of the first three).
+def count_parts(counts: dict[str, int]) -> str:
+    """One tool's row counts, each coloured as its chip is: "11 match", "3 partial", "5 fail",
+    then in brackets, where there are any, "12 can be improved" and "3 Zemax unsure" (counted
+    apart: a row where Zemax's own two methods differ by more than S is in neither of the first
+    three).
 
     A count of zero is muted. The words are written as well as coloured, so the view does not
     rest on colour alone.
@@ -76,11 +78,38 @@ def counts_html(tool: str, counts: dict[str, int]) -> str:
         extra.append(f"{counts['definition']} defined differently")
     if extra:
         parts.append(f'<span class="count-extra">({", ".join(extra)})</span>')
+    return "".join(parts)
+
+
+def counts_html(tool: str, counts: dict[str, int], cause_line: str = "") -> str:
+    """One tool's row counts (``count_parts``) on one line, and under them, where it has one,
+    the line naming its main cause (``why_differ.design_cause_html``)."""
     return (
         f'<div class="glance-row"><span class="tool-label">{tool}</span>'
-        + "".join(parts)
+        + count_parts(counts)
         + "</div>"
+        + (f'<div class="cause-row">{cause_line}</div>' if cause_line else "")
     )
+
+
+def summary_html(tool: str, problems: str, counts: dict[str, int]) -> str:
+    """One tool's summary on a tile or a section page: its problems first ("4 problems → 10
+    Fails in 5 designs", ``why_differ.headline``), then its row counts, smaller."""
+    return (
+        f'<div class="tool-summary"><span class="tool-label">{tool}</span>'
+        f'<div class="headline">{problems}</div>'
+        f'<div class="rows-line">Rows: {count_parts(counts)}</div></div>'
+    )
+
+
+def records_of(entry: dict, records: list[dict]) -> dict[str, list[dict]]:
+    """A design's records (``failures_page.collect``) by the line they are shown on:
+    "RayCrafter", and "Optiland" (the surrogate's, for a black box)."""
+    mine = [r for r in records if r["design"] == entry["dir_name"] and r["kind"] == entry["kind"]]
+    return {
+        "RayCrafter": [r for r in mine if r["tool"] == "raycrafter"],
+        "Optiland": [r for r in mine if r["tool"] in ("optiland", "surrogate")],
+    }
 
 
 def is_waiting(entry: dict) -> bool:
@@ -91,9 +120,10 @@ def is_waiting(entry: dict) -> bool:
     return entry["kind"] == BLACKBOX and "counts" not in entry
 
 
-def glance_row_html(entry: dict) -> str:
+def glance_row_html(entry: dict, records: list[dict] | None = None, depth: int = 2) -> str:
     """One design's row: its title, linked to its page, with its one-line summary under it, and
-    each tool's counts."""
+    each tool's counts, each with its main cause under it where ``records`` (every record of
+    ``failures_page.collect``) are given; ``depth`` is how far down the page is."""
     title = html.escape(entry["design"]["title"])
     summary = html.escape(entry["design"]["summary"])
     if is_waiting(entry):
@@ -107,10 +137,17 @@ def glance_row_html(entry: dict) -> str:
         link = f"<b>{title}</b>"
     else:
         counts = ""
+        by_line = records_of(entry, records or [])
+
+        def cause_line(tool: str) -> str:
+            return why_differ.design_cause_html(by_line[tool], depth)
+
         if "raycrafter_counts" in entry:
-            counts += counts_html("RayCrafter", entry["raycrafter_counts"])
+            counts += counts_html(
+                "RayCrafter", entry["raycrafter_counts"], cause_line("RayCrafter")
+            )
         if entry["kind"] in (FROM_ZEMAX, BLACKBOX):  # a black box: its surrogate, in Optiland
-            counts += counts_html("Optiland", entry["counts"])
+            counts += counts_html("Optiland", entry["counts"], cause_line("Optiland"))
         link = f'<a href="{html.escape(page_link(entry))}">{title}</a>'
     spread = ""
     if entry.get("zemax_spread"):

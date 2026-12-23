@@ -16,8 +16,9 @@
   "not_working": [
     {
       "what": "RayCrafter: MTF and Strehl ratio at 1 degree.",
-      "cause": "RayCrafter gives none, as the wavefront is too steep to sample; Zemax gives them (<a href=\"https://github.com/raycrafter-optical-design/raycrafter/issues/440\">raycrafter #440</a>).",
+      "cause": "At 1 degree RayCrafter declines the diffraction calculation, as the wavefront is far too aberrated for one; Zemax still gives a number, so each of these rows fails (<a href=\"https://github.com/raycrafter-optical-design/raycrafter/issues/440\">raycrafter #440</a>).",
       "ref": "raycrafter #440",
+      "zemax_field": "own_fields/field_+1_deg",
       "rows": {
         "raycrafter": [
           "Strehl ratio, fields RayCrafter gives none at",

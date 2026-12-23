@@ -32,6 +32,7 @@ from evaluation_tools.designs import (
 )
 from evaluation_tools.pages import bespoke_page, blackbox_page, generic_page, raycrafter_page
 from evaluation_tools.pages.failures_page import build_failures_page
+from evaluation_tools.pages.failures_page import collect as collect_causes
 from evaluation_tools.pages.home_page import build_landing
 from evaluation_tools.pages.redirects import write_redirects
 from evaluation_tools.pages.section_pages import build_section_pages
@@ -105,11 +106,12 @@ def main(root: Path = REPO_ROOT) -> None:
         The repository root.
     """
     entries = build_entries(root)
-    build_landing(entries, root)  # reads the previous snapshot before it is replaced below
+    records = collect_causes(entries, root)  # each partial or fail row with its cause
+    build_landing(entries, root, records)  # reads the previous snapshot before it is replaced below
     print("wrote", drift.write_snapshot(entries, root))
     print("wrote", root / "index.html")
     for path in [
-        *build_section_pages(entries, root),
+        *build_section_pages(entries, root, records),
         build_upstream_page(root),
         build_failures_page(entries, root),
     ]:
