@@ -81,7 +81,15 @@ def sum_counts(entries: list[dict], key: str) -> dict[str, int]:
     (``landing.with_tiers``)."""
     summed = {
         status: sum(entry[key].get(status, 0) for entry in entries if key in entry)
-        for status in ("match", "partial", "fail", "unsure", "improvable", "definition")
+        for status in (
+            "match",
+            "partial",
+            "fail",
+            "unsure",
+            "improvable",
+            "definition",
+            "another view",
+        )
     }
     rows = [row for entry in entries if key in entry for row in entry.get(ROWS_OF_COUNTS[key], [])]
     return with_tiers(summed, rows)

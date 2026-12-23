@@ -54,12 +54,14 @@
    }
   },
   {
-   "what": "RayCrafter: RMS wavefront off axis (Partial).",
+   "what": "RayCrafter: OPD of every ray off axis (Fail); RMS wavefront and Zernike terms (Partial).",
    "cause": "Not located (<a href=\"https://github.com/raycrafter-optical-design/evaluation/issues/141\">evaluation #141</a>).",
    "ref": "evaluation #141",
    "rows": {
     "raycrafter": [
-     "RMS wavefront against field"
+     "RMS wavefront against field",
+     "OPD of every ray",
+     "Zernike terms Z2 to Z21 (Zernike Standard)"
     ]
    }
   }

@@ -103,6 +103,26 @@
     0.0,
     0.0
    ]
+  },
+  "same_quantities": {
+   "field_unit": "deg",
+   "fields": [
+    {
+     "field_deg": 0.0,
+     "chief_ray": {
+      "zemax_mm": 0.0,
+      "optiland_mm": 0.0,
+      "optiland_blocked": false,
+      "zemax_blocked": false
+     },
+     "ray_fan": {
+      "worst_difference_mm": 8.881784197001252e-15,
+      "points": 101,
+      "compared": 101,
+      "blocked_optiland_only": 0
+     }
+    }
+   ]
   }
  },
  "own_fields_afocal": {

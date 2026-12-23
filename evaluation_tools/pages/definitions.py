@@ -21,7 +21,7 @@ from pathlib import Path
 
 from evaluation_tools.from_zemax import zemax_reference as zemax
 from evaluation_tools.pages import tolerances
-from evaluation_tools.pages.rows import DEFINITION, DETAIL_MARK, with_detail
+from evaluation_tools.pages.rows import ANOTHER_VIEW, DEFINITION, DETAIL_MARK, ORDER, with_detail
 
 # Optiland's own analysis: the start of the label of the row that scores the same quantity with
 # Zemax's definition.
@@ -34,6 +34,25 @@ LIKE_FOR_LIKE = {
     ),
     "Strehl ratio, FFTPSF as it comes": "Strehl ratio, FFTPSF, glass absorption",
 }
+# Every row that scores again, its own way, a quantity another row of the same tool scores: that
+# row's label (its start). Shown, not counted, where it adds no failure (``another_view``; #225,
+# WP5). LIKE_FOR_LIKE's are among them.
+OPTILAND_VIEWS = LIKE_FOR_LIKE | {
+    "Field curvature, FieldCurvature as it comes": "Field curvature, from Optiland's rays",
+    "Afocal: OPD of every ray, afocal=True as it comes": "Afocal: OPD of every ray, sign turned",
+    "Afocal: Zernike coefficients, afocal=True as it comes": (
+        "Afocal: Zernike coefficients, sign turned"
+    ),
+}
+# RayCrafter's MTF of every wavelength, compared only where the design has one wavelength, so
+# with the same Zemax curve as its one-wavelength row (``compare_raycrafter.compare_fields``).
+RAYCRAFTER_VIEWS = {
+    "MTF plot (all wavelengths)": "MTF plot (one wavelength)",
+    "Curved image, as in the file: MTF plot (all wavelengths)": (
+        "Curved image, as in the file: MTF plot (one wavelength)"
+    ),
+}
+ANOTHER_VIEW_NOTE = 'Another view of the row "{}", which is counted: shown, not counted. '
 EXPLAINED = ("match", "partial")  # what the like-for-like row must come to
 # How such a row's note starts; a note that blames a fault instead leaves the row scored.
 DIFFERENT_MEANING = "A different meaning"
@@ -79,6 +98,32 @@ def optiland_definitions(rows: list[dict]) -> list[dict]:
         ):
             return entry | {"note": NOT_ALL + entry["note"]}
         return entry
+
+    return another_view([judged(entry) for entry in rows], OPTILAND_VIEWS)
+
+
+def another_view(rows: list[dict], views: dict[str, str]) -> list[dict]:
+    """The rows, with each that scores again a quantity its partner row scores (``views``:
+    label to the start of the partner's label) shown but not counted, where it adds no
+    failure: it is no worse than its partner (evaluation #225, WP5).
+
+    One error is then counted once, in the like-for-like row. A row worse than its partner
+    stays counted, as a fault only it shows would otherwise leave the counts (the afocal
+    sign of ``afocal=True``, issue 29); so does a row whose partner is not in the table, and
+    one already set aside as a different definition.
+    """
+    results = {entry["label"]: entry["result"] for entry in rows}
+
+    def judged(entry: dict) -> dict:
+        partner = views.get(entry["label"])
+        if not partner or entry["result"] not in ORDER:
+            return entry
+        found = [label for label in results if label.startswith(partner)]
+        partner_results = [results[label] for label in found if results[label] in ORDER]
+        if not partner_results or ORDER[entry["result"]] > max(ORDER[r] for r in partner_results):
+            return entry
+        note = entry["note"].removeprefix(NOT_ALL)
+        return entry | {"result": ANOTHER_VIEW, "note": ANOTHER_VIEW_NOTE.format(found[0]) + note}
 
     return [judged(entry) for entry in rows]
 

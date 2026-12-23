@@ -355,6 +355,56 @@
     -0.014208025052068057,
     -0.6057595391795246
    ]
+  },
+  "same_quantities": {
+   "field_unit": "mm",
+   "fields": [
+    {
+     "field_mm": 0.0,
+     "chief_ray": {
+      "zemax_mm": 0.0,
+      "optiland_mm": 0.0,
+      "optiland_blocked": false,
+      "zemax_blocked": false
+     },
+     "ray_fan": {
+      "worst_difference_mm": 3.5301045575586443e-06,
+      "points": 101,
+      "compared": 101,
+      "blocked_optiland_only": 0
+     }
+    },
+    {
+     "field_mm": 15.12,
+     "chief_ray": {
+      "zemax_mm": 15.119999999998209,
+      "optiland_mm": 15.120150915380126,
+      "optiland_blocked": false,
+      "zemax_blocked": false
+     },
+     "ray_fan": {
+      "worst_difference_mm": 2.1270330474720822e-05,
+      "points": 101,
+      "compared": 93,
+      "blocked_optiland_only": 0
+     }
+    },
+    {
+     "field_mm": 21.6,
+     "chief_ray": {
+      "zemax_mm": 21.599999999995,
+      "optiland_mm": 21.605917612421777,
+      "optiland_blocked": false,
+      "zemax_blocked": false
+     },
+     "ray_fan": {
+      "worst_difference_mm": 0.0005905129422956179,
+      "points": 101,
+      "compared": 55,
+      "blocked_optiland_only": 0
+     }
+    }
+   ]
   }
  }
 }

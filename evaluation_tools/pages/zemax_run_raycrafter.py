@@ -11,7 +11,13 @@ import math
 import numpy as np
 
 from evaluation_tools.differences import largest, worst_absolute
-from evaluation_tools.pages import collection_rows, tolerances, zemax_run_cases
+from evaluation_tools.pages import (
+    collection_rows,
+    definitions,
+    same_quantity_rows,
+    tolerances,
+    zemax_run_cases,
+)
 from evaluation_tools.pages.diffraction_rows import (
     RAYCRAFTER_STREHL_NOTE,
     mtf_rows_by_field,
@@ -123,6 +129,7 @@ def raycrafter_rows(results: dict, optiland: dict, system: str = "") -> list[dic
     if "vignetting" in sweep:
         rows.append(vignetting_row(sweep["vignetting"]))
     rows += collection_rows.raycrafter_collection_rows(sweep)  # evaluation #225, WP3d
+    rows += same_quantity_rows.raycrafter_rows(sweep)  # Optiland's quantities too (#225, WP5)
     if "extra_fields" in sweep:
         rows.append(
             extra_fields_row(
@@ -131,7 +138,7 @@ def raycrafter_rows(results: dict, optiland: dict, system: str = "") -> list[dic
                 sweep.get("first_angle_with_stopped_rays_deg"),
             )
         )
-    return rows
+    return definitions.another_view(rows, definitions.RAYCRAFTER_VIEWS)  # #225, WP5
 
 
 def zemax_onset_of_stopping(extras: list[dict], cut_deg: float | None) -> str:

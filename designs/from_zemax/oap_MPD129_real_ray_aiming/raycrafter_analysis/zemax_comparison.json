@@ -388,6 +388,159 @@
     "raycrafter_equal_amplitude": null,
     "raycrafter_declined": "The aberrations are too large for a diffraction calculation: far below the diffraction limit. The spot diagram is the better guide"
    }
-  ]
+  ],
+  "same_quantities": {
+   "field_unit": "deg",
+   "fields": [
+    {
+     "field_deg": 0.0,
+     "zemax_opd_rms_waves": 2.2257585115395987e-11,
+     "opd_rays_compared": 63,
+     "opd_rays_zemax": 63,
+     "opd_worst_difference_waves": 9.043271182401276e-11,
+     "opd_rms_difference_waves": 3.475679008005527e-11,
+     "rms_spot_same_rays_raycrafter_mm": 1.3650783628320523e-14,
+     "rms_spot_same_rays_zemax_mm": 1.2799475369581966e-14,
+     "rays_raycrafter": 469,
+     "rays_zemax": 63
+    },
+    {
+     "field_deg": 1.0,
+     "zemax_opd_rms_waves": 46389.29786517285,
+     "opd_rays_compared": 63,
+     "opd_rays_zemax": 63,
+     "opd_worst_difference_waves": 56565.06153690701,
+     "opd_rms_difference_waves": 46366.5544044337,
+     "rms_spot_same_rays_raycrafter_mm": 0.14596012787001003,
+     "rms_spot_same_rays_zemax_mm": 0.1336396935423213,
+     "rays_raycrafter": 469,
+     "rays_zemax": 63
+    }
+   ],
+   "zernike": [
+    {
+     "field": "0 deg",
+     "source": "own_fields/field_+0_deg/zernike_standard.txt",
+     "zemax_waves": [
+      3e-08,
+      0.0,
+      -2e-08,
+      7e-08,
+      0.0,
+      6e-08,
+      -6e-08,
+      0.0,
+      -1.1e-07,
+      0.0,
+      3e-08,
+      -1e-08,
+      0.0,
+      -9e-08,
+      0.0,
+      0.0,
+      -2e-08,
+      0.0,
+      0.0,
+      0.0,
+      4e-08
+     ],
+     "raycrafter_waves": [
+      -1.8894480454770143e-11,
+      -2.4093300325214214e-12,
+      7.247656372172994e-13,
+      1.816412513791675e-12,
+      -1.6583030493089028e-12,
+      2.2534180100534853e-12,
+      2.3300735550929167e-12,
+      6.950826181462161e-13,
+      1.3777971687865077e-12,
+      -5.276765918802649e-13,
+      4.350486247749493e-12,
+      -1.3622088076864466e-12,
+      -9.019686980539352e-14,
+      -5.735424694749163e-13,
+      2.054266872715246e-13,
+      9.55732450546798e-13,
+      1.2603028466801084e-14,
+      -1.791019821021465e-13,
+      -2.8946201829780004e-12,
+      1.2761691377912396e-12,
+      -1.3228219709892619e-12
+     ],
+     "worst_difference_waves": 1.1000137779716879e-07,
+     "worst_term": 9,
+     "field_deg": 0.0
+    },
+    {
+     "field": "1 deg",
+     "source": "own_fields/field_+1_deg/zernike_standard.txt",
+     "zemax_waves": [
+      -21540.27122511,
+      0.03396961,
+      -4861.13122791,
+      -2349.2909807,
+      -0.02801876,
+      3158.96256048,
+      -12278.21247736,
+      0.60792829,
+      10663.54672336,
+      0.22502473,
+      8568.87242531,
+      -11596.95881962,
+      -0.64499217,
+      10168.53389574,
+      -0.39586129,
+      0.184885,
+      -5056.75338051,
+      -0.31527597,
+      4740.52770779,
+      -0.2989821,
+      -4161.020351
+     ],
+     "raycrafter_waves": [
+      0.5121235406390559,
+      -2.40168995802037e-13,
+      -1.6056331173259504,
+      0.34159216888329874,
+      -1.6899806207226753e-13,
+      16.062635012636655,
+      -0.5731725133044923,
+      -1.8903628662414462e-13,
+      -1.5211131535137463,
+      -2.4166918466406173e-12,
+      0.03555662977251923,
+      -0.07944751622931019,
+      6.453162657016343e-13,
+      -0.14992062350184127,
+      4.558731864223731e-13,
+      -4.601874437071274e-13,
+      -0.0029682577218578046,
+      -7.499105503239178e-13,
+      0.009484092297828931,
+      -1.0998528476857672e-12,
+      0.015080631456547554
+     ],
+     "worst_difference_waves": 12277.639304846696,
+     "worst_term": 7,
+     "field_deg": 1.0
+    }
+   ],
+   "seidel": {
+    "signs": {
+     "S1": 1.0,
+     "S2": 1.0,
+     "S3": 1.0,
+     "S4": 1.0,
+     "S5": 1.0
+    },
+    "declined": "Seidel coefficients are not worked out for an off-axis parabola",
+    "raycrafter_full_field": "",
+    "zemax_warning": "Surface 3 is an unsupported type and may invalidate the results."
+   },
+   "glasses": {
+    "paired": true,
+    "glasses": []
+   }
+  }
  }
 }

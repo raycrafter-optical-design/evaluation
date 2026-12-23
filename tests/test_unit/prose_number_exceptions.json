@@ -13,7 +13,6 @@
   "1.52": "the refractive index in the file's name, quoted against the glass's n_d"
  },
  "relay_custom_spha": {
-  "0.087": "Zernike 11 of the afocal wavefront in Optiland's analysis, a number of the template's explanation",
   "14.98": "the ray fan's old error, quoted as history of the fix (raycrafter #212)"
  },
  "scan_and_tube_lens_20240508": {
@@ -95,10 +94,6 @@
   "0.4714": "a RayCrafter probe at the pinned commit (review of PR #166), not stored in the analysis files: RayCrafter's map RMS, waves, at another sampling (trace_wavefronts, 64 or 513 rays across) or Zemax's on-axis map (Zemax_reference_output, field_+0_deg/wavefront_map_grid.csv), which no row scores",
   "0.4790": "a RayCrafter probe at the pinned commit (review of PR #166), not stored in the analysis files: RayCrafter's map RMS, waves, at another sampling (trace_wavefronts, 64 or 513 rays across) or Zemax's on-axis map (Zemax_reference_output, field_+0_deg/wavefront_map_grid.csv), which no row scores",
   "0.4724": "a RayCrafter probe at the pinned commit (review of PR #166), not stored in the analysis files: RayCrafter's map RMS, waves, at another sampling (trace_wavefronts, 64 or 513 rays across) or Zemax's on-axis map (Zemax_reference_output, field_+0_deg/wavefront_map_grid.csv), which no row scores"
- },
- "US08964096-2": {
-  "9.1e-5": "the image distance Zemax re-solves (37.184420 mm) against the one stored in the file (37.184511 mm), problem 37: it was in Optiland 0.7.0's comparison, which is no longer kept as 0.7.1 refuses the file (evaluation #225)",
-  "0.026": "RayCrafter's RMS wavefront difference before raycrafter #218, waves, quoted as history: not in this design's data"
  },
  "mtf_far_from_focus_f10": {
   "0.038": "largest gap between Zemax's Huygens MTF (huygens_mtf_curves.csv) and zemax_analyses.md's h/f row, read at that table's frequencies",

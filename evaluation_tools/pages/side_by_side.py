@@ -24,9 +24,10 @@ from dataclasses import dataclass, field
 
 from evaluation_tools.failure_causes import NONE, Cause, cause_record
 from evaluation_tools.pages import severity
-from evaluation_tools.pages.comparison import DEFINITION, STATUS_CLASS
+from evaluation_tools.pages.comparison import STATUS_CLASS
 from evaluation_tools.pages.raycrafter_curved import PREFIX as CURVED_PREFIX
 from evaluation_tools.pages.row_links import link_label, row_anchor
+from evaluation_tools.pages.rows import ANOTHER_VIEW, DEFINITION
 from evaluation_tools.pages.why_differ import cause_name_html
 
 DESIGN_PAGE_DEPTH = 4  # designs/<kind>/<name>/HTML_summary/index.html
@@ -66,7 +67,11 @@ QUANTITIES: list[Quantity] = [
         raycrafter={"Import of the file as authored, with its tilted galvo": "tilted galvo"},
     ),
     Quantity("Position of every surface", optiland={"Position of every surface": ""}),
-    Quantity("Refractive index of each glass", optiland={"Refractive index of each glass": ""}),
+    Quantity(
+        "Refractive index of each glass",
+        optiland={"Refractive index of each glass": ""},
+        raycrafter={"Refractive index of each glass": ""},  # #225, WP5
+    ),
     Quantity(
         "Focal length and f-number",
         optiland={"Focal length, f-number, exit pupil": "and exit pupil"},
@@ -75,7 +80,7 @@ QUANTITIES: list[Quantity] = [
     Quantity(
         "Seidel coefficients",
         optiland={"Seidel coefficients, sizes": ""},
-        raycrafter={"Seidel coefficients": ""},
+        raycrafter={"Seidel coefficients": "", "Seidel sums S1 to S5": ""},
     ),
     Quantity(
         "Rays at the image, position",
@@ -87,12 +92,20 @@ QUANTITIES: list[Quantity] = [
         optiland={"Ray directions at the image": ""},
         raycrafter={"Rays at the image, ray by ray: slope": ""},
     ),
-    Quantity("Chief ray at the image", raycrafter={"Chief ray at the image, every field": ""}),
+    Quantity(
+        "Chief ray at the image",
+        optiland={"Chief ray at the image, every field": ""},  # #225, WP5
+        raycrafter={"Chief ray at the image, every field": ""},
+    ),
     Quantity(
         "Beam angle of each field (fields given as image heights)",
         raycrafter={"Beam angle of each field (fields given as image heights)": ""},
     ),
-    Quantity("Ray fan", raycrafter={"Ray fan (tangential), every field": ""}),
+    Quantity(
+        "Ray fan",
+        optiland={"Ray fan (tangential), every field": ""},  # #225, WP5
+        raycrafter={"Ray fan (tangential), every field": ""},
+    ),
     # The same question, which rays one program stops and the other does not, asked of every
     # traced ray (Optiland's row) and of the ray fan's pupil points (RayCrafter's).
     Quantity(
@@ -124,7 +137,11 @@ QUANTITIES: list[Quantity] = [
             )
         },
     ),
-    Quantity("RMS spot of Zemax's rays", optiland={"RMS spot of the same rays": ""}),
+    Quantity(
+        "RMS spot of Zemax's rays",
+        optiland={"RMS spot of the same rays": ""},
+        raycrafter={"RMS spot of the same rays": ""},  # #225, WP5
+    ),
     Quantity(
         "RMS spot against field",
         optiland={
@@ -139,6 +156,9 @@ QUANTITIES: list[Quantity] = [
         optiland={
             "RMS spot through focus, every field": "every field",
             "RMS spot through focus, every galvo angle": "every galvo angle",
+            # #225, WP5: at Zemax's own focus offsets, as RayCrafter's
+            "RMS spot against focus, every field": "every field",
+            "RMS spot against focus, fields with no ray stopped": "fields with no ray stopped",
         },
         raycrafter={
             "RMS spot against focus, every field": "every field",
@@ -158,10 +178,18 @@ QUANTITIES: list[Quantity] = [
         "Wavefront, point by point",
         optiland={"OPD of every ray": "every ray"},
         raycrafter={
-            "Wavefront against Zemax's Wavefront Map, node by node, every field": "map nodes"
+            "OPD of every ray": "every ray",  # #225, WP5
+            "Wavefront against Zemax's Wavefront Map, node by node, every field": "map nodes",
         },
     ),
-    Quantity("Zernike coefficients", optiland={"Zernike coefficients (37 standard)": ""}),
+    Quantity(
+        "Zernike coefficients",
+        optiland={"Zernike coefficients (37 standard)": ""},
+        raycrafter={  # #225, WP5
+            "Zernike terms Z2 to Z21 (Zernike Standard)": "",
+            "Zernike terms of fields RayCrafter refuses": "fields it refuses",
+        },
+    ),
     Quantity(
         "RMS wavefront against field",
         optiland={
@@ -264,7 +292,15 @@ QUANTITIES: list[Quantity] = [
 TOOLS = ("optiland", "raycrafter")
 TOOL_NAMES = {"optiland": "Optiland", "raycrafter": "RayCrafter"}
 # Worst first: the order of the rows that do not match
-SEVERITY = {"fail": 0, "partial": 1, "unsure": 2, DEFINITION: 3, None: 4, "match": 5}
+SEVERITY = {
+    "fail": 0,
+    "partial": 1,
+    "unsure": 2,
+    DEFINITION: 3,
+    ANOTHER_VIEW: 3,
+    None: 4,
+    "match": 5,
+}
 
 
 @dataclass
@@ -424,11 +460,45 @@ def entry_html(tool: str, entry: Entry, show_variant: bool) -> str:
     )
 
 
-def missing_html(tool: str, why_missing: dict[str, str]) -> str:
+# Why a tool has no row of a quantity the other scores, where it is not the design's own reason
+# (a refusal): the quantities still scored for one tool only (evaluation #225, WP5).
+UNSCORED: dict[str, dict[str, str]] = {
+    "Position of every surface": {
+        "raycrafter": "RayCrafter keeps only the surfaces that bend light, not Zemax's dummy and "
+        "stop surfaces, so its surfaces are not paired with Zemax's one by one; its rays at the "
+        "image, which every surface's place decides, are compared ray by ray"
+    },
+    "Largest ray radius on every surface": {
+        "raycrafter": "RayCrafter's surfaces are not paired with Zemax's one by one (it keeps only "
+        "those that bend light); its footprint on chosen surfaces is compared where a design "
+        "names them (a collection optic)"
+    },
+    "Best focus": {
+        "raycrafter": "Not scored apart: the RMS spot against focus row compares the whole curve, "
+        "its lowest point included"
+    },
+    "Beam angle of each field (fields given as image heights)": {
+        "optiland": "Optiland is given Zemax's image heights as they are; RayCrafter turns each "
+        "into a beam angle, which is what this row checks"
+    },
+    "MTF, all wavelengths": {
+        "optiland": "Optiland's MTF is compared at the primary wavelength only"
+    },
+    "Share of the light that gets through": {
+        "optiland": "Optiland's share of the light is compared only on a collection optic"
+    },
+}
+
+
+def missing_html(tool: str, why_missing: dict[str, str], quantity: str = "") -> str:
     """The "—" of a tool with no row of a quantity, the reason as its tooltip."""
-    why = why_missing.get(tool) or (
-        f"{TOOL_NAMES[tool]}'s table has no row for this quantity on this design: the two tools "
-        "are not yet scored on the same quantities (evaluation #225)"
+    why = (
+        why_missing.get(tool)
+        or UNSCORED.get(quantity, {}).get(tool)
+        or (
+            f"{TOOL_NAMES[tool]}'s table has no row for this quantity on this design (it was not "
+            "asked for here, or the tool gives none)"
+        )
     )
     return f'<span class="missing" title="{html.escape(why)}">—</span>'
 
@@ -476,7 +546,8 @@ def row_html(
         entries = merged_row.entries[tool]
         label = f' data-label="{TOOL_NAMES[tool]}"'
         if not entries:
-            cells.append(f'<td class="tool-cell"{label}>{missing_html(tool, why_missing)}</td>')
+            missing = missing_html(tool, why_missing, merged_row.title)
+            cells.append(f'<td class="tool-cell"{label}>{missing}</td>')
             continue
         several = len(entries) > 1
         cells.append(
@@ -487,7 +558,7 @@ def row_html(
         causes[tool] = [
             cause_record(entry.row, tool, recorded)
             for entry in entries
-            if entry.row["result"] in ("fail", "partial", "unsure", DEFINITION)
+            if entry.row["result"] in ("fail", "partial", "unsure", DEFINITION, ANOTHER_VIEW)
         ]
     first_tool = next(tool for tool in columns if merged_row.entries[tool])
     first = merged_row.entries[first_tool][0].row["label"]

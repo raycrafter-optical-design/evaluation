@@ -250,7 +250,12 @@ def test_rays_only_optiland_stops_are_a_row():
 
     assert stopped["result"] == "fail"
     assert "270 of 331" in stopped["note"]
-    assert zemax_run.blocked_rays_rows([{**beams[0], "blocked_optiland": 0}]) == []
+    # Scored on every design, also where neither stops a ray (evaluation #225, WP5).
+    [none] = zemax_run.blocked_rays_rows(
+        [{**beams[0], "blocked_optiland": 0, "blocked_differently": 0}]
+    )
+    assert none["result"] == "match" and "0 of 331" in none["note"]
+    assert zemax_run.blocked_rays_rows([]) == []
 
 
 def test_an_mtf_missing_at_one_field_fails_and_says_why_first():

@@ -126,6 +126,11 @@ evaluation_tools/
     compare_optiland.py, compare_raycrafter.py   each tool against that run
     collection.py            a collection optic's numbers (design.json "collection"): its footprint on the detector
                              and on the surfaces that matter, from Zemax's run (#225, WP3d)
+    same_quantities.py       the numbers that score each tool on a quantity only the other had (#225, WP5):
+                             RayCrafter's OPD of every ray, RMS spot of Zemax's rays, Zernike terms, Seidel sums and
+                             glass indices; Optiland's chief ray, ray fan and RMS spot against focus. Kept under
+                             "same_quantities" in each tool's zemax_comparison.json; both compare scripts call it,
+                             or run `python -m evaluation_tools.from_zemax.same_quantities designs/from_zemax/<name>`
     raycrafter_rays_focus.py  Zemax's saved rays and RMS-spot-against-focus curves paired with RayCrafter's, for
                              compare_raycrafter.compare_fields (black boxes too): each field's `rays_by_ray` and
                              `through_focus`, and each other wavelength's `rays_by_ray` (evaluation #180)
@@ -225,7 +230,7 @@ evaluation_tools/
                            zemax_run_ray_rows.py (RayCrafter's rays ray by ray and RMS spot against focus, designs made in Zemax and black boxes),
                            zemax_run_cases.py (rows only some
                            designs have), definitions.py (rows shown but not scored, as the tool defines the
-                           quantity differently, #225), zemax_run_page.py (those rows as tables, with the
+                           quantity differently, #225, or as another view of a scored row, "another view", WP5), zemax_run_page.py (those rows as tables, with the
                            plots, as a page's block), rows.py, tolerances.py, bespoke_page.py, generic_page.py,
                            blackbox_page.py (a black-box lens's page),
                            diffraction_rows.py (MTF rows against Zemax's Huygens MTF where its pupil mapping is uneven, #86,
@@ -234,6 +239,7 @@ evaluation_tools/
                            opd_probe_rows.py (the ideal-lens probe's rows),
                            footprint_section.py (the footprint diagram's rows and figures),
                            collection_rows.py (a collection optic's collection and footprint rows),
+                           same_quantity_rows.py (the rows of same_quantities.py's numbers, #225, WP5),
                            seidel_section.py, zernike_section.py and spider_section.py (the Seidel,
                            Zernike and spider rows),
                            evaluation_plane_section.py (the evaluation plane's rows),
