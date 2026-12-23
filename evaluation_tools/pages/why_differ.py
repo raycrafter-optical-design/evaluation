@@ -332,7 +332,7 @@ def tool_table_html(records: list[dict], tool: str, depth: int) -> str:
 # #225: why the two tools' counts differ, in under 400 characters.
 WHY_PROSE = (
     "Both tools read the same Zemax files. RayCrafter is built on Optiland and developed "
-    "against Zemax, so it carries fixes Optiland has not taken up yet. Most of Optiland's "
+    "against Zemax, and it carries fixes Optiland has not taken up yet. Most of Optiland's "
     "Fails come from a few problems, each failing several rows. A problem reading or writing "
     "the Zemax file is of kind <i>file</i>, not an optical error."
 )
