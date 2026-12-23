@@ -16,3 +16,5 @@ RayCrafter (at the version and commit recorded in the results) on the `.raycraft
 | `figs/field_curvature.png` | RayCrafter's own plot, with Zemax's points over it |
 | `figs/mtf_field_1.png` | RayCrafter's own plot, with Zemax's points over it |
 | `figs/colour_mtf_field_1.png` | RayCrafter's own plot, with Zemax's points over it |
+| `figs/mtf_field_2.png` | RayCrafter's own plot, with Zemax's points over it |
+| `figs/colour_mtf_field_2.png` | RayCrafter's own plot, with Zemax's points over it |

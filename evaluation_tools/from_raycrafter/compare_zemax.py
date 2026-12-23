@@ -53,6 +53,11 @@ from evaluation_tools.from_raycrafter.footprint_comparison import (
     footprint_entries,
     footprint_figures,
 )
+from evaluation_tools.from_raycrafter.geometric_mtf import (
+    geometric_mtf_entry,
+    instead_of_diffraction,
+    is_geometric,
+)
 from evaluation_tools.from_raycrafter.image_rays import (
     MAX_PLACING,
     drawn_rays,
@@ -84,6 +89,7 @@ from evaluation_tools.from_raycrafter.spot_convergence import (
 )
 from evaluation_tools.from_raycrafter.strehl_evidence import (
     equal_amplitude_rays,
+    strehl_bound_of,
     strehl_on_zemax_grid,
 )
 from evaluation_tools.from_raycrafter.wavefront_map_nodes import stopped_field_wavefront
@@ -1010,6 +1016,17 @@ class Comparison:
         result["pupil_density_spread"] = zemax.pupil_density_spread(traced)
         result["mtf"] = self.zemax_mtf(index, self.bench.mtf)
         result["all_wavelengths_mtf"] = self.zemax_mtf(index, self.bench.polychromatic_mtf)
+        # RayCrafter's geometric MTF only against Zemax's Geometric MTF (raycrafter #551, WP8).
+        geometric = geometric_mtf_entry(
+            self.bench,
+            index,
+            self.details(index),
+            self.run["settings"],
+            is_geometric(self.bench.mtf(index)),
+            self.mtf,
+        )
+        if geometric:
+            result["geometric_mtf"] = geometric
         return result
 
     def zemax_mtf(self, index: int, ours: Any) -> dict[str, Any]:
@@ -1022,6 +1039,8 @@ class Comparison:
         for warning in self.run["warnings"]:
             if warning.startswith(folder) and "Sampling too low" in warning:
                 return {"not_comparable": "Zemax says its sampling is too low at this field"}
+        if is_geometric(ours(index)):  # never against Zemax's FFT or Huygens MTF (#551, WP8)
+            return instead_of_diffraction(ours(index))
         result = self.mtf(ours(index), zemax.curves(curves))
         # Zemax's Huygens MTF, where it was asked for: it makes no assumption about the pupil
         # mapping, so it is the comparison where that mapping is uneven (#86).
@@ -1048,8 +1067,9 @@ class Comparison:
             result["zemax_two_methods"] = mtf_two_methods(
                 ours(index), zemax.curves(curves), huygens
             )
-        # Zemax's Geometric MTF (rays only, no diffraction), where it was asked for (raycrafter
-        # #176): stated beside RayCrafter's, not scored.
+        # Zemax's Geometric MTF (rays only), where it was asked for (raycrafter #176), against
+        # RayCrafter's diffraction MTF: stated beside it, not scored. RayCrafter's own geometric
+        # MTF is compared with it in ``geometric_mtf`` (raycrafter #551).
         geometric_path = self.details(index) / "geometric_mtf_curves.csv"
         if geometric_path.exists() and "tangential" in result:
             result["geometric"] = self.mtf(ours(index), zemax.curves(geometric_path))
@@ -1131,6 +1151,10 @@ class Comparison:
         largest = angle_deg or abs(chief_ray_angle_deg(state, state.fields[-1])) or 1.0
         sweep = self.bench.wavefront_vs_field(0, max_angle_deg=largest, points=2)
         ours = float(sweep.strehl[0][-1 if angle_deg else 0])
+        bounds = np.asarray(getattr(sweep, "strehl_bound", []), dtype=float)
+        bound = strehl_bound_of(bounds[0][-1 if angle_deg else 0]) if bounds.size else None
+        if bound is not None:  # too aberrated: only a bound (raycrafter #551)
+            return {"zemax": theirs, "raycrafter_bound": bound}
         if not np.isfinite(ours):
             return declined(sweep.notes[-1]) | {"zemax": theirs}
         with equal_amplitude_rays():  # as Zemax's Huygens PSF sums them: evidence only

@@ -92,3 +92,9 @@ Strehl ratios (0.682, 0.213) match; its MTF is within 0.0097 to 0.0117 of Zemax'
 the three fields (Partial, raycrafter #409). Optiland's Strehl ratios (0.678, 0.210) are 0.0066
 below Zemax's Huygens PSF (Partial) and agree with the Strehl ratio of Zemax's own Wavefront Map
 (0.677, 0.210).
+
+## Result at the pin with #551 (evaluation #225, WP8)
+
+RayCrafter dev 54b0ced7 (with #551): its geometric MTF is within 0.0107, 0.0085 and 0.0060 of Zemax's
+Geometric MTF at 0, 0.006 and 0.012 degree, so the pass holds (the row is Partial against the MTF's
+0.005 match limit; the most on the axis, where both are the diffraction limit: raycrafter #409).

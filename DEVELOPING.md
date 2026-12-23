@@ -166,7 +166,10 @@ evaluation_tools/
                              launched at Zemax's own pupil points where rays are stopped (#231); and the ray fans
                              traced at Zemax's own pupil points (#111)
     strehl_evidence.py       RayCrafter's Strehl ratio on Zemax's Huygens pixel grid, and the evidence
-                             where Zemax's Huygens PSF disagrees with its own wavefront map (#84)
+                             where Zemax's Huygens PSF disagrees with its own wavefront map (#84); where
+                             RayCrafter only bounds it (raycrafter #551), the bound, from the result's field
+    geometric_mtf.py         RayCrafter's geometric MTF (raycrafter #551) against Zemax's Geometric MTF
+                             only, never its FFT or Huygens MTF; "not yet run" where Zemax has none
     opd_probe.py             RayCrafter's per-ray phase against Zemax's OPD in its two Paraxial OPD
                              modes: the ideal-lens probe (raycrafter #217)
     mtf_cutoff.py            where Zemax's MTF ends, if its table shows it
@@ -241,6 +244,8 @@ evaluation_tools/
                            footprint_section.py (the footprint diagram's rows and figures),
                            collection_rows.py (a collection optic's collection and footprint rows),
                            same_quantity_rows.py (the rows of same_quantities.py's numbers, #225, WP5),
+                           geometric_mtf_rows.py (RayCrafter's geometric MTF against Zemax's Geometric MTF,
+                           raycrafter #551, WP8; diffraction_rows.py scores a Strehl bound one-sided),
                            seidel_section.py, zernike_section.py and spider_section.py (the Seidel,
                            Zernike and spider rows),
                            evaluation_plane_section.py (the evaluation plane's rows),

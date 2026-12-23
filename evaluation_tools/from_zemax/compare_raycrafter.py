@@ -35,7 +35,6 @@ Writes ``raycrafter_analysis/zemax_comparison.json`` and ``raycrafter_analysis/f
 
 from __future__ import annotations
 
-import inspect
 import json
 import math
 import sys
@@ -56,6 +55,11 @@ from evaluation_tools.designs import single_file
 from evaluation_tools.differences import largest_size, worst_absolute
 from evaluation_tools.from_raycrafter import folds
 from evaluation_tools.from_raycrafter.blocked_rays import through
+from evaluation_tools.from_raycrafter.geometric_mtf import (
+    geometric_mtf_entry,
+    instead_of_diffraction,
+    is_geometric,
+)
 from evaluation_tools.from_raycrafter.image_rays import drawn_rays
 from evaluation_tools.from_raycrafter.overlays import field_curvature_overlay
 from evaluation_tools.from_raycrafter.spot_convergence import (
@@ -440,6 +444,16 @@ def compare_mtf(result: Any, theirs: dict) -> dict:
     """
     if not len(result.frequency):
         return {"none": result.unavailable_reason or "empty, with no reason given"}
+    if is_geometric(result):  # never against Zemax's FFT or Huygens MTF (raycrafter #551, WP8)
+        return instead_of_diffraction(result)
+    return compare_geometric_mtf(result, theirs)
+
+
+def compare_geometric_mtf(result: Any, theirs: dict) -> dict:
+    """As ``compare_mtf``, for any MTF RayCrafter gives, its geometric one included: the caller
+    pairs a geometric MTF with Zemax's Geometric MTF (``geometric_mtf.geometric_mtf_entry``)."""
+    if not len(result.frequency):
+        return {"none": result.unavailable_reason or "empty, with no reason given"}
     differences = {}
     for name in ("tangential", "sagittal"):
         frequency, values = theirs[name.capitalize()]
@@ -447,39 +461,6 @@ def compare_mtf(result: Any, theirs: dict) -> dict:
         zemax_there = np.interp(result.frequency[inside], frequency, values)
         differences[name] = worst(getattr(result, name)[inside], zemax_there)
     return differences
-
-
-def geometric_mtf_and_strehl_bound(bench: Bench, index: int, details: Path) -> dict[str, Any]:
-    """RayCrafter's numbers for a field too aberrated for a diffraction calculation (raycrafter
-    #551, checked by #560), where Zemax made a Geometric MTF (``geometric_mtf`` in the settings):
-    its geometric MTF against Zemax's, and its Strehl ratio where it is reported as about 0. Only
-    those fields are worked out (a PSF more for every field of every design would be slow).
-
-    Returns
-    -------
-    dict
-        Empty where Zemax has no Geometric MTF. Else ``geometric_mtf_worst_difference`` (as
-        ``compare_mtf``), ``geometric_mtf_is_geometric`` (False if RayCrafter gave its diffraction MTF
-        instead) and, where RayCrafter bounds the Strehl ratio, ``strehl_about_zero`` (its Strehl
-        ratio, 0, and the bound below which it lies; a RayCrafter before #551 has no bound).
-        A RayCrafter before #551, which has no geometric MTF, gives only
-        ``geometric_mtf_not_compared`` with the reason, rather than stopping the comparison.
-    """
-    found: dict[str, Any] = {}
-    path = details / "geometric_mtf_curves.csv"
-    if not path.exists():
-        return found
-    if "geometric" not in inspect.signature(bench.mtf).parameters:
-        found["geometric_mtf_not_compared"] = "this RayCrafter has no geometric MTF (#551)"
-        return found
-    ours = bench.mtf(index, geometric=True)
-    found["geometric_mtf_worst_difference"] = compare_mtf(ours, zemax.curves(path))
-    found["geometric_mtf_is_geometric"] = bool(ours.geometric)
-    psf = bench.psf(index)
-    bound = float(getattr(psf, "strehl_bound", math.nan))
-    if math.isfinite(bound):
-        found["strehl_about_zero"] = {"raycrafter": float(psf.strehl), "raycrafter_bound": bound}
-    return found
 
 
 def chief_ray_comparison(
@@ -611,12 +592,19 @@ def compare_fields(bench: Bench, design_dir: Path, system: str | None = None) ->
         strehl_path = folder / "strehl_vs_field_curves.csv"
         if strehl_path.exists():  # where the design asked Zemax for it
             strehl = zemax.curves(strehl_path)
+            # Where RayCrafter only bounds the Strehl ratio (raycrafter #551), its 0 is not a
+            # value: the bound is kept beside it, and the value left out.
+            bounds = np.asarray(wavefront.strehl_bound, dtype=float)
+            bounds = bounds[wavefront_row] if bounds.ndim == 2 and bounds.size else None
+            values = np.asarray(wavefront.strehl[wavefront_row], dtype=float)
+            if bounds is not None:
+                values = np.where(np.isfinite(bounds), np.nan, values)
             result["strehl"] = {
                 "zemax_from_rms_wavefront": next(iter(strehl.values()))[1].tolist(),
-                "raycrafter": at_zemax_fields(
-                    wavefront.strehl[wavefront_row], wavefront.angles_deg
-                ),
+                "raycrafter": at_zemax_fields(values, wavefront.angles_deg),
             }
+            if bounds is not None and np.isfinite(bounds).any():
+                result["strehl"]["raycrafter_bound"] = at_zemax_fields(bounds, wavefront.angles_deg)
     rays = zemax.rays_by(folder / "rays_at_image.csv", "field")
     # RayCrafter's spots drawn with Zemax's rings, so that its rays pair with Zemax's one by one
     rings = run["settings"]["sampling"].get("ray_rings")
@@ -778,26 +766,27 @@ def compare_fields(bench: Bench, design_dir: Path, system: str | None = None) ->
         entry["ray_fan_one_program_percent"] = one_program_percent(
             fan.pupil, fan.tangential_error, pupil, theirs_um
         )
+        ours_mtf = bench.mtf(index)
         if (details / "fft_mtf_curves.csv").exists():
             # How uneven Zemax's own pupil mapping is, which its FFT MTF assumes is linear (#86).
             entry["pupil_mapping_residual"] = zemax.pupil_mapping_residual(rays[number["field"]])
             entry["pupil_density_spread"] = zemax.pupil_density_spread(rays[number["field"]])
             theirs = zemax.curves(details / "fft_mtf_curves.csv")
-            entry["mtf_worst_difference"] = compare_mtf(bench.mtf(index), theirs)
+            entry["mtf_worst_difference"] = compare_mtf(ours_mtf, theirs)
             if len(wavelengths_um) == 1:  # Zemax's MTF is of one wavelength
                 entry["all_wavelengths_mtf_worst_difference"] = compare_mtf(
                     bench.polychromatic_mtf(index), theirs
                 )
-            if (details / "huygens_mtf_curves.csv").exists():
+            if (details / "huygens_mtf_curves.csv").exists() and not is_geometric(ours_mtf):
                 # Zemax's Huygens MTF follows the rays' directions, not a linear mapping (#86).
                 huygens = zemax.curves(details / "huygens_mtf_curves.csv")
-                entry["huygens_mtf_worst_difference"] = compare_mtf(bench.mtf(index), huygens)
+                entry["huygens_mtf_worst_difference"] = compare_mtf(ours_mtf, huygens)
                 entry["zemax_fft_vs_huygens_mtf"] = zemax.fft_huygens_difference(theirs, huygens)
                 entry["huygens_mtf_outside_zemax_range"] = zemax.outside_zemax_range(
-                    bench.mtf(index), theirs, huygens
+                    ours_mtf, theirs, huygens
                 )
                 # Both Zemax numbers and RayCrafter's where they differ most, for the notes.
-                entry["zemax_two_methods_mtf"] = mtf_two_methods(bench.mtf(index), theirs, huygens)
+                entry["zemax_two_methods_mtf"] = mtf_two_methods(ours_mtf, theirs, huygens)
                 reason = huygens_mtf_untrusted_reason(
                     run["settings"]["sampling"],
                     int(number["field"]),
@@ -809,7 +798,12 @@ def compare_fields(bench: Bench, design_dir: Path, system: str | None = None) ->
                     entry["huygens_all_wavelengths_mtf_worst_difference"] = compare_mtf(
                         bench.polychromatic_mtf(index), huygens
                     )
-        entry.update(geometric_mtf_and_strehl_bound(bench, index, details))
+        # RayCrafter's geometric MTF only against Zemax's Geometric MTF (raycrafter #551, WP8).
+        geometric = geometric_mtf_entry(
+            bench, index, details, run["settings"], is_geometric(ours_mtf), compare_geometric_mtf
+        )
+        if geometric:
+            entry["geometric_mtf_worst_difference"] = geometric
         if rms_given:
             against_map = rms_wavefront_against_map(
                 bench, index, details / "wavefront_map_grid.csv"

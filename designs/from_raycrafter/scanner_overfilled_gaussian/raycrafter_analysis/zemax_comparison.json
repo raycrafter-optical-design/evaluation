@@ -1,12 +1,12 @@
 {
  "versions": {
   "optiland": "0.7.1",
-  "raycrafter": "0.1.7",
-  "raycrafter_commit": "492ce4a91233460fede006bb950dd9830d791bcf",
+  "raycrafter": "0.1.8.dev35+g54b0ced74",
+  "raycrafter_commit": "54b0ced741802af370c8598d50c2f7d23a913cf9",
   "zospy": "2.2.0",
   "opticstudio": "24.1.3"
  },
- "raycrafter_branch": "release v0.1.7 (on PyPI)",
+ "raycrafter_branch": "dev (not the release on PyPI)",
  "zemax_run": "2026-12-21",
  "zemax_warnings": [],
  "zemax_failed_steps": [],

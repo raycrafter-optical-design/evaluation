@@ -19,6 +19,11 @@ from evaluation_tools.pages.diffraction_rows import (
     strehl_fails,
     strehl_rows,
 )
+from evaluation_tools.pages.geometric_mtf_rows import (
+    geometric_mtf_rows,
+    instead_fields,
+    instead_note,
+)
 from evaluation_tools.pages.raycrafter_rows import (
     compared,
     declined_note,
@@ -578,6 +583,11 @@ def mtf_rows(fields: list[dict], afocal: bool, unit: str = "deg") -> list[dict]:
         reasons = [entry["declined"] for entry in entries if "declined" in entry]
         unsure = {entry["not_comparable"] for entry in entries if "not_comparable" in entry}
         note = join_notes(declined_note(reasons, len(entries)), *sorted(unsure))
+        # Where RayCrafter gave its geometric MTF instead (raycrafter #551): its own rows below.
+        instead = instead_fields(
+            [(f"{field['field']:g} {unit}", field[key]) for field in fields if key in field]
+        )
+        note = join_notes(note, instead_note(instead))
         note = join_notes(note, geometric_note(numbers, unit))
         if not numbers:
             rows.append(not_given(label, note or "No frequency inside Zemax's range"))
@@ -609,6 +619,13 @@ def mtf_rows(fields: list[dict], afocal: bool, unit: str = "deg") -> list[dict]:
                     + "; ".join(f"{c['raycrafter']:.0f} and {c['zemax']:.0f}" for c in cutoffs),
                 )
             )
+    rows += geometric_mtf_rows(
+        [
+            (f"{field['field']:g} {unit}", field["geometric_mtf"])
+            for field in fields
+            if "geometric_mtf" in field
+        ]
+    )
     return rows
 
 
