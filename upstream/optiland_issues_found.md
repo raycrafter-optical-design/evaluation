@@ -982,6 +982,18 @@ Also: the *Seidel coefficients, sizes* row fails because of the r^4 term (entry 
 
 **Repro:** [`repro_zemax_legacy_wavl.py`](repro_zemax_legacy_wavl.py): 0.7.0 gives every wavelength with its weight.
 
+## 52. Real ray aiming with "float by stop size" fills the stop's clear aperture, not its semi-diameter — CONFIRMED in Zemax
+
+**Tracked in:** [#259](https://github.com/raycrafter-optical-design/evaluation/issues/259) (the issue to file is drafted there); the Zemax evidence is [#244](https://github.com/raycrafter-optical-design/evaluation/issues/244).
+
+**Upstream:** not filed; no duplicate found (searched 2026-12-23: "float by stop size", "FloatByStopStrategy", "clear aperture stop aiming", open and closed). Related, closed: [#1303](https://github.com/optiland/optiland/issues/1303) (whose fix kept the stop's own aperture first) and [#928](https://github.com/optiland/optiland/issues/928) (the reader's floating-stop pupil). Still so on `main` a20e313.
+
+**File:** `FloatByStopStrategy.calculate_stop_radius` returns the stop surface's physical aperture (`r_max`, or the mean of `x_max` and `y_max`) before half the aperture value.
+
+**Symptom:** with a floating stop whose clear aperture is not its semi-diameter, the paraxial pupil uses the stop diameter but the real rays fill the clear aperture. Zemax (OpticStudio 24.1.3, the probes `floating_stop_diam5_clap12p7` and `floating_stop_diam12p7_clap5`) fills the semi-diameter, and the clear aperture only clips: with DIAM 5 under CLAP 12.7 Optiland's on-axis marginal ray lands at -1.0712 mm at the image, Zemax's at -0.1820 mm; with DIAM 12.7 over CLAP 5 no ray is stopped, where Zemax's clear aperture stops 408 of 469. RayCrafter's import fills the stop to `DIAM` itself (raycrafter #557). No scored evaluation row.
+
+**Repro:** [`repro_floating_stop_clear_aperture.py`](repro_floating_stop_clear_aperture.py): prints 12.7000 and 2.5000 mm at the stop where Zemax gives 5.0000. Fix: for a floating stop, return half the aperture value; the physical aperture still clips in the trace.
+
 ## Meanings that differ from Zemax's (not bugs), found with the TWINKLE designs
 
 - **RMS wavefront:** `OPD.rms()` and `RmsWavefrontErrorVsField` keep piston and tilt, and weigh hexapolar rays equally. Zemax's default removes piston and tilt. On the scan lens axis: 0.157 against 0.0730 waves. From Optiland's OPD, with Zemax's meaning: 0.0730. On the parabolas the even weighting is nearly all of it (at 1 deg, waves: MPD129-G01 17.515 as it comes, 17.403 without piston and tilt, 16.220 with the rings also weighted by area, Zemax 16.221; MPD269-G01 23.470, 23.404, 21.801, Zemax 21.733).
