@@ -23,7 +23,6 @@ Nothing here changes a verdict or a count of rows.
 from __future__ import annotations
 
 import html
-import re
 from dataclasses import dataclass, field
 
 from evaluation_tools import problem_names
@@ -164,6 +163,12 @@ def spawn_phrase(problems: int, fails: int, partials: int = 0) -> str:
     return f"{plural(problems, 'problem')} → {', '.join(rows) or 'no Fail'}"
 
 
+def rows_phrase(fails: int, partials: int = 0) -> str:
+    """ "21 Fails", "7 Fails, 3 Partials": the rows of one problem, where the problem is given
+    (a row of a table of problems)."""
+    return spawn_phrase(1, fails, partials).split(" → ", 1)[1]
+
+
 def residual_sentence(records: list[dict], tool: str) -> str:
     """The computed sentence under a tool's table, as HTML."""
     result = residual(records, tool)
@@ -196,13 +201,11 @@ def cause_name_html(name: str, issue: str, depth: int, link_upstream: bool = Tru
     "rule (issue)"; a cause with no issue as its name.
 
     With ``link_upstream=False`` (the landing page, which sends readers to our Upstream issues
-    page rather than to Optiland's tracker) an Optiland problem's tag is plain text.
+    page rather than to Optiland's tracker) an Optiland problem's tag links to its row there;
+    every tag is a link either way.
     """
     if issue and problem_names.is_known(issue) and name == problem_names.name_of(issue):
-        if not link_upstream and problem_names.is_problem(issue):
-            label = problem_names.label_html(issue, depth)
-            return re.sub(r'<a class="ref" href="[^"]*">([^<]*)</a>', r"\1", label)
-        return problem_names.label_html(issue, depth)
+        return problem_names.label_html(issue, depth, tag_to_row=not link_upstream)
     if issue:
         url = problem_names.tag_of(issue)[1] if problem_names.is_known(issue) else ""
         url = url or problem_names.github_url(issue)
@@ -212,16 +215,19 @@ def cause_name_html(name: str, issue: str, depth: int, link_upstream: bool = Tru
 
 
 def upstream_cell(problem: Problem) -> str:
-    """Where a problem stands: an Optiland problem's upstream status as a chip; otherwise what
-    sort of issue holds it."""
+    """Where a problem stands, as a chip: an Optiland problem's upstream status (unfiled, filed,
+    accepted, merged); else, neutral, the tracker that holds it ("RayCrafter", "our issue") or
+    "no issue"."""
     status = problem_names.status_of(problem.issue) if problem.issue else ""
     if status:
         return f'<span class="chip {status}">{status}</span>'
     if problem.issue.startswith("raycrafter #"):
-        return "RayCrafter issue"
-    if problem.issue.startswith("evaluation #"):
-        return "evaluation issue"
-    return "—"
+        holder = "RayCrafter"
+    elif problem.issue.startswith("evaluation #"):
+        holder = "our issue"
+    else:
+        holder = "no issue"
+    return f'<span class="chip neutral">{holder}</span>'
 
 
 def problem_row_html(problem: Problem, depth: int) -> str:
@@ -233,7 +239,7 @@ def problem_row_html(problem: Problem, depth: int) -> str:
     return (
         f"<tr><td>{cause_name_html(problem.name, problem.issue, depth, link_upstream=False)}</td>"
         f'<td><span class="kind">{html.escape(problem.kind)}</span></td>'
-        f'<td class="spawn">{spawn_phrase(1, len(problem.fails), len(problem.partials))}</td>'
+        f'<td class="spawn">{rows_phrase(len(problem.fails), len(problem.partials))}</td>'
         f'<td class="designs">{designs}</td><td>{upstream_cell(problem)}</td></tr>'
     )
 

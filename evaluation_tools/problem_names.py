@@ -179,21 +179,49 @@ def _relative(url: str, depth: int) -> str:
     return url if url.startswith("http") else "../" * depth + url
 
 
-def label_html(reference: str, depth: int = 0, in_parentheses: bool = False) -> str:
+def label_html(
+    reference: str, depth: int = 0, in_parentheses: bool = False, tag_to_row: bool = False
+) -> str:
     """The label as HTML: the name (linked to the problem's row on the upstream page, for an
     Optiland problem) and the tag (linked to GitHub). Inside parentheses it reads "name, tag"
-    so that the brackets do not nest; else "name (tag)"."""
+    so that the brackets do not nest; else "name (tag)".
+
+    With ``tag_to_row`` an Optiland problem's tag links to its row on our upstream page too,
+    not to GitHub (the landing page links no Optiland issue directly). The tag is a link either
+    way, so ``name_references`` never names it a second time.
+    """
     reference = canonical(reference)
     tag, url = tag_of(reference)
     name = html.escape(name_of(reference))
     if is_problem(reference):
-        row = _relative(f"upstream/index.html#problem-{reference.split()[1]}", depth)
-        name = f'<a href="{html.escape(row)}">{name}</a>'
+        row = f"upstream/index.html#problem-{reference.split()[1]}"
+        name = f'<a href="{html.escape(_relative(row, depth))}">{name}</a>'
+        if tag_to_row:
+            url = row
     if not tag:
         return name
     # class "ref": a label already made is not made again (``LINK_REFERENCE`` needs a bare <a>)
     tag_link = f'<a class="ref" href="{html.escape(_relative(url, depth))}">{html.escape(tag)}</a>'
     return f"{name}, {tag_link}" if in_parentheses else f"{name} ({tag_link})"
+
+
+def tag_html(reference: str, depth: int) -> str:
+    """The tag of a problem alone, linked ("optiland#1248"); its name, linked, where it has no
+    tag."""
+    reference = canonical(reference)
+    tag, url = tag_of(reference)
+    if not tag:
+        return label_html(reference, depth)
+    return f'<a class="ref" href="{html.escape(_relative(url, depth))}">{html.escape(tag)}</a>'
+
+
+def _follows_its_name(context: str, reference: str) -> bool:
+    """Whether the bracket a reference opens or sits in comes straight after the problem's own
+    name ("exit pupil at the image (issue 30)"), so that naming it again would double it."""
+    opening = context.rfind("(")
+    if opening < 0:
+        return False
+    return context[:opening].rstrip().lower().endswith(name_of(reference).lower())
 
 
 # A reference to an Optiland problem in running text: "issue 3", "problem 3", "issues 16 and
@@ -225,6 +253,8 @@ def _name_in_text(text: str, before: str, depth: int) -> str:
         reference = canonical(f"problem {match.group(3)}" if match.group(3) else match.group(0))
         if not is_problem(reference):
             return match.group(0)
+        if inside and _follows_its_name(context, reference):
+            return tag_html(reference, depth)  # the text already gives the name: never twice
         return label_html(reference, depth, inside)
 
     return TEXT_REFERENCE.sub(replace, text)

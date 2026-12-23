@@ -140,6 +140,7 @@ def entry_text_html(item: dict, cause: Cause, design_dir: Path | None) -> str:
     rest of the detail collapsed."""
     shown, hidden = split_more(item.get("detail", ""))
     text = without_own_reference(item["cause"], cause)
+    text = text[:1].upper() + text[1:]  # a cause may be written mid-sentence ("not located; ...")
     numbers = zemax_numbers_html(design_dir, item.get("zemax_field", ""))
     return f'<div class="why">{text} {shown}{numbers}</div>{more_html(hidden)}'
 

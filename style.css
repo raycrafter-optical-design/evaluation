@@ -242,6 +242,7 @@ table.why td, table.why th { padding: .4rem .6rem; }
 table.why td.spawn { white-space: nowrap; font-weight: 600; color: var(--bad); }
 table.why td.designs { font-size: 14px; }
 table.why tr.loose td { color: var(--muted); }
+.chip.neutral { color: var(--muted); background: var(--code-bg); }
 .kind { font-size: 14px; font-style: italic; color: var(--muted); white-space: nowrap; }
 .residual { font-size: 15.5px; margin: .6rem 0 .3rem; }
 .tool-summary { margin: .5rem 0 .7rem; }
