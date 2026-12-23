@@ -11,8 +11,8 @@
  "not_working": [
   {
    "what": "Divergence at the extra fields (Partial).",
-   "cause": "Not located (<a href=\"https://github.com/raycrafter-optical-design/evaluation/issues/141\">evaluation #141</a>).",
-   "ref": "evaluation #141",
+   "cause": "Not located; perhaps the definition, as on the main divergence row (<a href=\"https://github.com/raycrafter-optical-design/evaluation/issues/270\">evaluation #270</a>).",
+   "ref": "evaluation #270",
    "rows": {
     "raycrafter": [
      "Extra fields: divergence of the leaving light"

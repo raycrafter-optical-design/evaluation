@@ -56,7 +56,7 @@ def test_every_fail_has_a_recorded_cause_and_every_partial_a_cause(entries):
     unexplained = sorted(set(missing) - set(exceptions))
     assert not unexplained, (
         "These rows have no cause. Name each in its design.json (not_working[].rows) with an "
-        "issue, a ref (the open issue that investigates it, e.g. evaluation #141) or a name and "
+        "issue, a ref (the open issue that investigates it, e.g. evaluation #263) or a name and "
         "kind; never guess one:\n" + "\n".join(f"{missing[k]}: {k}" for k in unexplained)
     )
     stale = sorted(set(exceptions) - set(missing))

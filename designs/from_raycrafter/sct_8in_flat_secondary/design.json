@@ -24,8 +24,8 @@
  "not_working": [
   {
    "what": "MTF (Partial).",
-   "cause": "Not located (<a href=\"https://github.com/raycrafter-optical-design/evaluation/issues/141\">evaluation #141</a>).",
-   "ref": "evaluation #141",
+   "cause": "Not located: mirror systems, on axis too, where Zemax's pupil mapping is nearly linear (<a href=\"https://github.com/raycrafter-optical-design/evaluation/issues/265\">evaluation #265</a>).",
+   "ref": "evaluation #265",
    "rows": {
     "raycrafter": [
      "MTF (one wavelength), every field",

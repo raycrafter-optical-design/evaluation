@@ -1,4 +1,4 @@
-"""The MTF rows whose difference from Zemax is mostly Zemax's own approximation (evaluation #141).
+"""The MTF rows whose difference from Zemax is mostly Zemax's own approximation (evaluation #263).
 
 Zemax's FFT MTF takes the direction cosine as linear in the pupil coordinate. RayCrafter uses the
 real cosines. Where Zemax's own rays depart from a linear mapping, the RayCrafter minus Zemax MTF
@@ -15,7 +15,7 @@ RayCrafter is unchanged: it keeps the real cosines, as the more exact of the two
 reads the note's phrase as the cause "Zemax's FFT MTF: linear pupil mapping".
 
 What is read from the data: the departure from a linear mapping (``pupil_mapping_residual``) and
-the difference, at each field. What is quoted from evaluation #141 (a scratch run that is not kept
+the difference, at each field. What is quoted from evaluation #263 (a scratch run that is not kept
 in the comparison data): the largest difference before and after RayCrafter is forced onto the
 linear mapping (``FORCED_MAPPING``).
 """
@@ -25,12 +25,12 @@ from __future__ import annotations
 from evaluation_tools.pages import tolerances
 from evaluation_tools.pages.rows import DETAIL_MARK, join_notes
 
-ISSUE_URL = "https://github.com/raycrafter-optical-design/evaluation/issues/141"
+ISSUE_URL = "https://github.com/raycrafter-optical-design/evaluation/issues/263"
 FLAG = "Zemax shortcut"
 # The phrase ``failure_causes`` looks for.
 CAUSE_PHRASE = "linear pupil mapping"
 
-# Design -> (largest difference before, after; what remains). Evaluation #141, section C.
+# Design -> (largest difference before, after; what remains). Evaluation #263 (section C of #141).
 # "closed": the test brings every field within the match limit (``tolerances.MTF.match``), so the
 # difference is fully explained, route (c); "rim": a rim cuts the pupil, so it is much smaller but
 # not within the limit, and the row stays as the scale S makes it; "null": the field with the
@@ -98,10 +98,10 @@ def worst_field(fields: list[dict]) -> dict | None:
 
 
 def note_for(design: str, results: dict, explained: bool | None = None) -> str:
-    """The note to add to the design's MTF rows ("" if the design is not one of evaluation #141's).
+    """The note to add to the design's MTF rows ("" if the design is not one of evaluation #263's).
 
     The short part gives the cause and the size of Zemax's own departure from a linear mapping;
-    the number from #141 is that of the same row set forced onto the linear mapping. ``explained``
+    the number from #263 is that of the same row set forced onto the linear mapping. ``explained``
     says whether the row is a Match by route (c) (default: ``is_explained(design)``).
     """
     if explained is None:
@@ -115,7 +115,7 @@ def note_for(design: str, results: dict, explained: bool | None = None) -> str:
     summary = (
         f"Zemax's FFT MTF assumes a {CAUSE_PHRASE}; its own rays depart from it by "
         f"{residual:.4f} at {field['field']:g} {unit} (limit "
-        f"{tolerances.PUPIL_MAPPING_UNEVEN:g}) (evaluation #141). "
+        f"{tolerances.PUPIL_MAPPING_UNEVEN:g}) (evaluation #263). "
         f"With RayCrafter forced onto that mapping the largest difference falls "
         f"{OUTCOME[forced['kind']].format(**forced)}"
         + (
@@ -131,7 +131,7 @@ def note_for(design: str, results: dict, explained: bool | None = None) -> str:
     )
     detail = (
         "The FFT MTF takes the direction cosine as linear in the pupil coordinate, and a "
-        "constant pupil weight. RayCrafter uses the real cosines. In evaluation #141 the "
+        "constant pupil weight. RayCrafter uses the real cosines. In evaluation #263 the "
         "RayCrafter minus Zemax difference correlates 0.98 with Zemax's own departure from "
         "linear (a plane fit of L, M on px, py) over 58 fields. In a scratch run RayCrafter's "
         "MTF used the least-squares plane instead of the real cosines; the largest difference "
@@ -145,7 +145,7 @@ def note_for(design: str, results: dict, explained: bool | None = None) -> str:
 
 
 def annotate_rows(rows: list[dict], design: str, results: dict) -> list[dict]:
-    """The verdict rows with, on each MTF "every field" row of one of evaluation #141's designs
+    """The verdict rows with, on each MTF "every field" row of one of evaluation #263's designs
     that does not match, a note about the shortcut. Where the shortcut fully explains the design's
     difference (``is_explained``) the row is a Match by route (c): ``route`` "shortcut", the
     ``flag`` "Zemax shortcut", and its ``delta`` is kept. Differences are untouched."""

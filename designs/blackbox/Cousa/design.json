@@ -23,8 +23,8 @@
  "not_working": [
   {
    "what": "RayCrafter: ray slopes at the image (Partial).",
-   "cause": "Not located (<a href=\"https://github.com/raycrafter-optical-design/evaluation/issues/141\">evaluation #141</a>).",
-   "ref": "evaluation #141",
+   "cause": "Not located: only at 0.91 and 0.93 \u00b5m, not at the main wavelength (<a href=\"https://github.com/raycrafter-optical-design/evaluation/issues/272\">evaluation #272</a>).",
+   "ref": "evaluation #272",
    "rows": {
     "raycrafter": [
      "Rays at the image, ray by ray: slope"
