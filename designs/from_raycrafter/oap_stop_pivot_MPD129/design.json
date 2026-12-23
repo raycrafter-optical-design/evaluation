@@ -13,6 +13,6 @@
  "wavelengths_um": [
   0.55
  ],
- "lede": "Thorlabs' MPD129-G01 imported and exported again with its stop on the mirror surface: off the axis Zemax must give the Thorlabs file's own spot and chief ray (zemax_analyses.md). Not yet run in Zemax.",
+ "lede": "Thorlabs' MPD129-G01 imported and exported again with its stop on the mirror surface: off the axis Zemax must give the Thorlabs file's own spot and chief ray (zemax_analyses.md).",
  "findings": []
 }

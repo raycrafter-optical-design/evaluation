@@ -16,7 +16,6 @@
  "wavelengths_um": [
   0.79
  ],
- "lede": "Not yet run in Zemax.",
  "findings": [],
  "export_leaves_out": [
   "- the shape of scanner mirrors' plates (each is written as the rectangle that holds it)",

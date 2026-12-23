@@ -826,3 +826,7 @@ three lines would mostly move the image.
 ## 2026-12-22: The divergence of a scanned beam is compared as the angle to its own direction
 **Decision (Rob):** for scan positions with an afocal image space, Zemax's afocal RMS spot radius is divided by its stretch on a flat surface before it is compared with `Bench.collimation` (raycrafter #500). The stretch is worked out from Zemax's own rays (`scan_configurations.afocal_spot_stretch`); the figure as Zemax gives it is kept in the comparison (`zemax_afocal_spot_urad`).
 **Why:** Zemax measures a beam leaving at an angle across a surface square to the axis, 1/cos larger in the tilt's plane (1.5 % at 10 degrees both ways); RayCrafter gives the angle itself. The two parabolic scan engines go from 1.5 % (Partial) to 0.05 % (Match).
+
+## 2026-12-23: Ideal-lens designs keep their small wavefront differences
+**Decision (Rob):** RayCrafter does not copy the phase Zemax adds at an ideal (Paraxial) lens. The Zernike, RMS wavefront, Strehl and per-ray rows of `fold_SMOD45`, `Galilean_telescope`, `keplerian_telescope` and `ideal_lens_behind_aberrated_singlet` stay Partial or Fail, and the pages say why. No tolerance was changed.
+**Why:** Zemax's rule is now known and reproduces its per-ray phase to 0.0002 waves, but its phase agrees less well with the directions of the rays than RayCrafter's on three of the four designs (raycrafter #510, #511).

@@ -1,0 +1,243 @@
+{
+ "status": "",
+ "aperture_type": "EntrancePupilDiameter",
+ "aperture_value": 8.0,
+ "apodization": "Uniform",
+ "apodization_factor": 0.0,
+ "field_type": "Angle",
+ "field_normalization": "Radial",
+ "fields": [
+  {
+   "x": 0.0,
+   "y": 0.0
+  },
+  {
+   "x": 0.0,
+   "y": 0.5
+  }
+ ],
+ "wavelengths_um": [
+  {
+   "wavelength": 0.5875617999999999,
+   "primary": true
+  },
+  {
+   "wavelength": 0.4861327,
+   "primary": false
+  },
+  {
+   "wavelength": 0.6562725,
+   "primary": false
+  }
+ ],
+ "afocal_image_space": false,
+ "ray_aiming": "Off",
+ "opd_reference": "ExitPupil",
+ "configurations": [
+  {
+   "operand": "MOFF",
+   "parameters": [
+    0,
+    0
+   ],
+   "values": [
+    ""
+   ]
+  }
+ ],
+ "surfaces": [
+  {
+   "surface": 0,
+   "type": "Standard",
+   "comment": "",
+   "radius_mm": null,
+   "thickness_mm": null,
+   "conic": 0.0,
+   "material": "",
+   "material_catalogue": "AMTIR.AGF",
+   "coating": "",
+   "semi_diameter_mm": null,
+   "is_stop": false,
+   "semi_diameter_solve": "Automatic",
+   "aperture_type": "None",
+   "ignored": "False",
+   "material_solve": "Fixed",
+   "index": 1.0
+  },
+  {
+   "surface": 1,
+   "type": "Toroidal",
+   "comment": "LK1662L1-A",
+   "radius_mm": null,
+   "thickness_mm": 2.0,
+   "conic": 0.0,
+   "material": "N-BK7",
+   "material_catalogue": "SCHOTT.AGF",
+   "coating": "",
+   "semi_diameter_mm": 14.866068747318506,
+   "is_stop": true,
+   "semi_diameter_solve": "Fixed",
+   "aperture_type": "RectangularAperture",
+   "ignored": "False",
+   "material_solve": "Fixed",
+   "index": 1.5168000345005883
+  },
+  {
+   "surface": 2,
+   "type": "Standard",
+   "comment": "",
+   "radius_mm": null,
+   "thickness_mm": 47.797512,
+   "conic": 0.0,
+   "material": "",
+   "material_catalogue": "AMTIR.AGF",
+   "coating": "",
+   "semi_diameter_mm": 14.866068747318506,
+   "is_stop": false,
+   "semi_diameter_solve": "Fixed",
+   "aperture_type": "RectangularAperture",
+   "ignored": "False",
+   "material_solve": "Fixed",
+   "index": 1.0
+  },
+  {
+   "surface": 3,
+   "type": "Toroidal",
+   "comment": "ACY254-100-A",
+   "radius_mm": null,
+   "thickness_mm": 5.48,
+   "conic": 0.0,
+   "material": "N-BK7",
+   "material_catalogue": "SCHOTT.AGF",
+   "coating": "",
+   "semi_diameter_mm": 11.685,
+   "is_stop": false,
+   "semi_diameter_solve": "Fixed",
+   "aperture_type": "CircularAperture",
+   "aperture_min_radius_mm": 0.0,
+   "aperture_max_radius_mm": 11.685,
+   "ignored": "False",
+   "material_solve": "Fixed",
+   "index": 1.5168000345005883
+  },
+  {
+   "surface": 4,
+   "type": "Toroidal",
+   "comment": "",
+   "radius_mm": null,
+   "thickness_mm": 3.97,
+   "conic": 0.0,
+   "material": "N-SF2",
+   "material_catalogue": "SCHOTT.AGF",
+   "coating": "",
+   "semi_diameter_mm": 11.685,
+   "is_stop": false,
+   "semi_diameter_solve": "Fixed",
+   "aperture_type": "CircularAperture",
+   "aperture_min_radius_mm": 0.0,
+   "aperture_max_radius_mm": 11.685,
+   "ignored": "False",
+   "material_solve": "Fixed",
+   "index": 1.6476897745794499
+  },
+  {
+   "surface": 5,
+   "type": "Toroidal",
+   "comment": "",
+   "radius_mm": null,
+   "thickness_mm": 20.0,
+   "conic": 0.0,
+   "material": "",
+   "material_catalogue": "AMTIR.AGF",
+   "coating": "",
+   "semi_diameter_mm": 11.685,
+   "is_stop": false,
+   "semi_diameter_solve": "Fixed",
+   "aperture_type": "CircularAperture",
+   "aperture_min_radius_mm": 0.0,
+   "aperture_max_radius_mm": 11.685,
+   "ignored": "False",
+   "material_solve": "Fixed",
+   "index": 1.0
+  },
+  {
+   "surface": 6,
+   "type": "Standard",
+   "comment": "AC254-100-A",
+   "radius_mm": 62.749999999999936,
+   "thickness_mm": 4.0,
+   "conic": 0.0,
+   "material": "N-BK7",
+   "material_catalogue": "SCHOTT.AGF",
+   "coating": "",
+   "semi_diameter_mm": 12.7,
+   "is_stop": false,
+   "semi_diameter_solve": "Fixed",
+   "aperture_type": "CircularAperture",
+   "aperture_min_radius_mm": 0.0,
+   "aperture_max_radius_mm": 12.7,
+   "ignored": "False",
+   "material_solve": "Fixed",
+   "index": 1.5168000345005883
+  },
+  {
+   "surface": 7,
+   "type": "Standard",
+   "comment": "",
+   "radius_mm": -45.70999999999993,
+   "thickness_mm": 2.5,
+   "conic": 0.0,
+   "material": "SF5",
+   "material_catalogue": "SCHOTT.AGF",
+   "coating": "",
+   "semi_diameter_mm": 12.7,
+   "is_stop": false,
+   "semi_diameter_solve": "Fixed",
+   "aperture_type": "CircularAperture",
+   "aperture_min_radius_mm": 0.0,
+   "aperture_max_radius_mm": 12.7,
+   "ignored": "False",
+   "material_solve": "Fixed",
+   "index": 1.6726974920306559
+  },
+  {
+   "surface": 8,
+   "type": "Standard",
+   "comment": "",
+   "radius_mm": -128.22999999999936,
+   "thickness_mm": 96.37157784721194,
+   "conic": 0.0,
+   "material": "",
+   "material_catalogue": "AMTIR.AGF",
+   "coating": "",
+   "semi_diameter_mm": 12.7,
+   "is_stop": false,
+   "semi_diameter_solve": "Fixed",
+   "aperture_type": "CircularAperture",
+   "aperture_min_radius_mm": 0.0,
+   "aperture_max_radius_mm": 12.7,
+   "ignored": "False",
+   "material_solve": "Fixed",
+   "index": 1.0
+  },
+  {
+   "surface": 9,
+   "type": "Standard",
+   "comment": "",
+   "radius_mm": null,
+   "thickness_mm": null,
+   "conic": 0.0,
+   "material": "",
+   "material_catalogue": "AMTIR.AGF",
+   "coating": "",
+   "semi_diameter_mm": 0.9046884237502835,
+   "is_stop": false,
+   "semi_diameter_solve": "Automatic",
+   "aperture_type": "None",
+   "ignored": "False",
+   "material_solve": "Fixed",
+   "index": 1.0
+  }
+ ],
+ "flagged_ignored_in_file": []
+}

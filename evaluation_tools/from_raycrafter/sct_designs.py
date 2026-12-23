@@ -262,8 +262,8 @@ def design_record(telescope: Telescope, numbers: dict[str, float]) -> dict:
         "zmx": f"{telescope.name}.zmx",
         "wavelengths_um": [round(nm / 1000, 7) for nm in WAVELENGTHS_NM],
         "lede": (
-            "A Schmidt-Cassegrain RayCrafter designs live from its aperture and focal ratios, not "
-            "yet run in Zemax; the expected numbers and passes are in zemax_analyses.md."
+            "A Schmidt-Cassegrain RayCrafter designs live from its aperture and focal ratios. "
+            "The expected numbers and passes are in zemax_analyses.md."
         ),
         "findings": [],
         "export_leaves_out": [

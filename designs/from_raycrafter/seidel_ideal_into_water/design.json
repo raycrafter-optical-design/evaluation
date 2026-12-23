@@ -14,7 +14,7 @@
   0.48613,
   0.65627
  ],
- "lede": "Not yet run in Zemax. RayCrafter gives the lens an axial and a lateral colour from the water's dispersion; Zemax's table may print 0 for a Paraxial surface, which the page reports.",
+ "lede": "An ideal lens with air in front and water behind: rays, index, spots and wavefront match. RayCrafter also gives the lens an axial and a lateral colour from the water's dispersion; Zemax prints 0 for a Paraxial surface, so those two are not scored.",
  "findings": [],
  "compare_seidel_ideal": true,
  "export_leaves_out": [

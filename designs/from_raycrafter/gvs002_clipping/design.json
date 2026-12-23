@@ -13,7 +13,6 @@
  "wavelengths_um": [
   0.55
  ],
- "lede": "Not yet run in Zemax.",
  "findings": [],
  "export_leaves_out": [
   "- which lenses form an assembly (they come back as separate lenses)",

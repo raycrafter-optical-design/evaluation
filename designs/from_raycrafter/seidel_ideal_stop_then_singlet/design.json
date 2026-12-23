@@ -12,7 +12,7 @@
  "wavelengths_um": [
   0.5876
  ],
- "lede": "Not yet run in Zemax. It must give the singlet's S1 to S5, with the stop in front of it, as RayCrafter does; the Paraxial row is reported, whatever Zemax prints.",
+ "lede": "Zemax must give the singlet's S1 to S5, with the stop in front of it, as RayCrafter does; the Paraxial row is reported, whatever Zemax prints.",
  "findings": [],
  "compare_seidel_ideal": true
 }

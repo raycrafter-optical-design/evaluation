@@ -1,0 +1,22 @@
+Listing of Spot Diagram Data
+
+File : xy_galvos_close_coupled.zmx
+Title: 
+Date : 22/12/2026
+Configuration 1 of 9
+
+Angle in degrees
+Image units: Millimeters
+Reference  : Centroid
+Reference  : Centroid
+Surface    : Image
+Wavelength : Monochromatic at 0.55 µm
+
+                              	X                	Y
+Field coordinate  :	  0.00000000E+00	  0.00000000E+00
+Image coordinate  :	 -6.85463139E+00	 -6.84360548E+00
+RMS Spot Radius   :	  1.14055813E+02 µm
+RMS Spot X Size   :	  6.50455846E+01 µm
+RMS Spot Y Size   :	  9.36899162E+01 µm
+Max Spot Radius   :	  2.37742102E+02 µm
+

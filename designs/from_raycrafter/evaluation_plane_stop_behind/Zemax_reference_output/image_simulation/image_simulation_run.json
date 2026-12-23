@@ -1,0 +1,81 @@
+{
+ "field_type": "Angle",
+ "field_units": "deg",
+ "picture": {
+  "squares": 8,
+  "ima_pixels": 160,
+  "bmp_pixels": 512
+ },
+ "wavelength_number": 1,
+ "per_analysis": {
+  "geometric_image_analysis": {
+   "zemax_analysis": "GeometricImageAnalysis",
+   "settings": {
+    "Wavelength": 1,
+    "Field": 1,
+    "File": "raycrafter_chessboard.IMA",
+    "FieldSize": 0.35355451245500963,
+    "ImageSize": 1.5252176381150395,
+    "NumberOfPixels": 256,
+    "RaysX1000": 2000,
+    "ShowAs": "GreyScale",
+    "Source": "Uniform",
+    "Reference": "ChiefRay",
+    "DeleteVignetted": true,
+    "UsePixelInterpolation": true
+   },
+   "messages": []
+  },
+  "image_simulation_geometric": {
+   "zemax_analysis": "ImageSimulation",
+   "settings": {
+    "InputFile": "raycrafter_chessboard.BMP",
+    "OutputFile": "raycrafter_chessboard_image_simulation_geometric.BMP",
+    "Field": 1,
+    "FieldHeight": 0.35355451245500963,
+    "Aberrations": "Geometric",
+    "ShowAs": "SimulatedImage",
+    "UseRelativeIllumination": true,
+    "ApplyFixedApertures": true
+   },
+   "messages": [],
+   "read_back": {
+    "PixelSize": 0.0,
+    "XPixels": 0,
+    "YPixels": 0,
+    "FieldHeight": 0.35355451245500963
+   },
+   "output_bitmap_written": true,
+   "data_grids": 0,
+   "data_grids_rgb": 0
+  },
+  "image_simulation_diffraction": {
+   "zemax_analysis": "ImageSimulation",
+   "settings": {
+    "InputFile": "raycrafter_chessboard.BMP",
+    "OutputFile": "raycrafter_chessboard_image_simulation_diffraction.BMP",
+    "Field": 1,
+    "FieldHeight": 0.35355451245500963,
+    "Aberrations": "Diffraction",
+    "ShowAs": "SimulatedImage",
+    "UseRelativeIllumination": true,
+    "ApplyFixedApertures": true
+   },
+   "messages": [],
+   "read_back": {
+    "PixelSize": 0.0,
+    "XPixels": 0,
+    "YPixels": 0,
+    "FieldHeight": 0.35355451245500963
+   },
+   "output_bitmap_written": true,
+   "data_grids": 0,
+   "data_grids_rgb": 0
+  }
+ },
+ "failed": [],
+ "field_number": 1,
+ "system": "the file as it is",
+ "picture_width": 0.35355451245500963,
+ "image_half_mm": 0.6932807445977451
+}

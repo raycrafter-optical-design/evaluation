@@ -178,8 +178,8 @@ def design_record(telescope: Telescope, numbers: dict[str, float]) -> dict:
         "zmx": f"{telescope.name}.zmx",
         "wavelengths_um": [WAVELENGTH_NM / 1000],
         "lede": (
-            "The Hubble Space Telescope as RayCrafter builds it from a published prescription, "
-            "not yet run in Zemax; the expected numbers and passes are in zemax_analyses.md."
+            "The Hubble Space Telescope as RayCrafter builds it from a published prescription. "
+            "The expected numbers and passes are in zemax_analyses.md."
         ),
         "findings": [],
         "export_leaves_out": [

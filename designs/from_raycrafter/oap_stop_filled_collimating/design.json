@@ -13,6 +13,6 @@
  "wavelengths_um": [
   0.55
  ],
- "lede": "A collimating off-axis parabola that is the stop the fields fill: the same rays must pass and land in the same places in Zemax as in RayCrafter (zemax_analyses.md). Not yet run in Zemax.",
+ "lede": "A collimating off-axis parabola that is the stop the fields fill: the same rays must pass and land in the same places in Zemax as in RayCrafter (zemax_analyses.md).",
  "findings": []
 }

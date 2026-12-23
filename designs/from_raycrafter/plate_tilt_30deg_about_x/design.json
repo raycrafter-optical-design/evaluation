@@ -12,7 +12,7 @@
  "wavelengths_um": [
   0.55
  ],
- "lede": "A flat plate turned about x, which shifts the beam in y, in a converging beam. Not yet run in Zemax: it must give RayCrafter's chief ray, spot widths and Zernike astigmatism.",
+ "lede": "A flat plate turned about x, which shifts the beam in y, in a converging beam. Zemax must give RayCrafter's chief ray, spot widths and Zernike astigmatism.",
  "findings": [],
  "compare_plate_tilt": true,
  "export_expected_first_order_warning": true

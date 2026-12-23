@@ -1,0 +1,139 @@
+{
+ "versions": {
+  "optiland": "0.7.0",
+  "raycrafter": "0.1.1.dev557+g92b197487",
+  "raycrafter_commit": "92b19748771213eaaa5a8ed03c82953e33561d2d",
+  "zospy": "2.2.0",
+  "opticstudio": "24.1.3"
+ },
+ "raycrafter_branch": "dev (not the release on PyPI)",
+ "zemax_run": "2026-12-22",
+ "zemax_warnings": [],
+ "zemax_failed_steps": [],
+ "zmx_sha256": "cce0ba26700e3687242fe4a5633ef04305aa416109f75096ec2e0fcb36b0792d",
+ "field_unit": "deg",
+ "afocal": false,
+ "prescription": {
+  "surfaces": [
+   {
+    "surface": 1,
+    "type": "Standard",
+    "is_stop": true,
+    "zemax_index": 1.6700270465473996,
+    "zemax_catalogue": "SCHOTT.AGF",
+    "zemax_radius_mm": -13.529999999999998,
+    "radius_mm": -13.529999999999998,
+    "x_radius_mm": null,
+    "thickness_mm": 1.5,
+    "material": "N-BAF10",
+    "conic": 0.0,
+    "semi_diameter_mm": 6.35,
+    "rectangle_half_mm": null
+   },
+   {
+    "surface": 2,
+    "type": "Standard",
+    "is_stop": false,
+    "zemax_index": 1.8051741184501493,
+    "zemax_catalogue": "SCHOTT.AGF",
+    "zemax_radius_mm": 14.250000000000007,
+    "radius_mm": 14.250000000000007,
+    "x_radius_mm": null,
+    "thickness_mm": 3.0,
+    "material": "N-SF6HT",
+    "conic": 0.0,
+    "semi_diameter_mm": 6.35,
+    "rectangle_half_mm": null
+   },
+   {
+    "surface": 3,
+    "type": "Standard",
+    "is_stop": false,
+    "zemax_index": 1.0,
+    "zemax_catalogue": "AMTIR.AGF",
+    "zemax_radius_mm": 87.89999999999976,
+    "radius_mm": 87.89999999999976,
+    "x_radius_mm": null,
+    "thickness_mm": 205.5,
+    "material": "",
+    "conic": 0.0,
+    "semi_diameter_mm": 6.35,
+    "rectangle_half_mm": null
+   }
+  ],
+  "glasses_agree": true,
+  "curvature_worst_difference_per_mm": 0.0,
+  "thickness_worst_difference_mm": 0.0,
+  "conic_worst_difference": 0.0,
+  "semi_diameter_worst_difference_mm": 0.0
+ },
+ "glasses": [
+  {
+   "glass": "N-BAF10",
+   "zemax": 1.6700270465473996,
+   "raycrafter": 1.6700270465473999
+  },
+  {
+   "glass": "N-SF6HT",
+   "zemax": 1.8051741184501493,
+   "raycrafter": 1.8051741184501493
+  }
+ ],
+ "first_order": {
+  "effective_focal_length_mm": {
+   "zemax": -20.08582153389223,
+   "raycrafter": -20.085821533892222
+  }
+ },
+ "fields": [
+  {
+   "field": 0.0
+  }
+ ],
+ "cut_beam": {
+  "solve": "none",
+  "zemax_rays_through": 8911,
+  "zemax_rays_traced": 30301,
+  "raycrafter_rays_through": 8911,
+  "light_share": {
+   "zemax_share": {
+    "estimate": 0.29702500000000004,
+    "low": 0.291625,
+    "high": 0.30252500000000004
+   },
+   "raycrafter_vignetting_share": 0.29500000000000004
+  },
+  "radius_mm": {
+   "zemax": 64.28261012495362,
+   "raycrafter": 64.54210448414686
+  },
+  "divergence_urad": {
+   "zemax": 191968.01856943843,
+   "raycrafter": 192674.78627526577
+  },
+  "rms_spot_mm": {
+   "zemax": 44.81590134336933,
+   "raycrafter": 45.13480674414046
+  },
+  "entrance": {
+   "beam_diameter_mm": 20.0,
+   "zemax_diameter_between_mm": [
+    10.800000000000002,
+    10.999999999999998
+   ],
+   "raycrafter_diameter_mm": 10.8,
+   "f_numbers": {
+    "raycrafter": 1.8597982901752057,
+    "zemax_image_space": 1.0042910766946114,
+    "zemax_working": 1.0042910766946116,
+    "zemax_image_space_float_by_stop": 1.581560750700176,
+    "zemax_working_float_by_stop": 1.5758325307173282
+   }
+  }
+ },
+ "figs": {
+  "layout": "figs/layout.png",
+  "spots": "figs/spots.png",
+  "stopped_rays": "figs/stopped_rays.png"
+ }
+}
