@@ -1,0 +1,150 @@
+"""Rows where a tool and Zemax define the quantity differently: shown, with the difference and the
+reason, but not counted as match, partial or fail (evaluation #225).
+
+A row is only set aside here if it passes checks, so that this cannot hide a failure:
+
+* its note says how the definitions differ (not that a fault is the cause);
+* the tool gave a number (a refusal, or no number, still fails);
+* the same quantity is still scored like for like, and does not fail there (if it does, the
+  definition is not the whole difference): for Optiland's own analyses by another row of
+  the table, for the focal length by Zemax's own rays.
+
+An analysis that means the same thing as Zemax's stays scored, however it is called:
+``FieldCurvature``, and the afocal wavefront, whose sign contradicts Optiland's own default.
+"""
+
+from __future__ import annotations
+
+import json
+import math
+from pathlib import Path
+
+from evaluation_tools.from_zemax import zemax_reference as zemax
+from evaluation_tools.pages import tolerances
+from evaluation_tools.pages.rows import DEFINITION, DETAIL_MARK, with_detail
+
+# Optiland's own analysis: the start of the label of the row that scores the same quantity with
+# Zemax's definition.
+LIKE_FOR_LIKE = {
+    "RMS spot against field, RmsSpotSizeVsField as it comes": (
+        "RMS spot against field, from Optiland's rays"
+    ),
+    "RMS wavefront against field, RmsWavefrontErrorVsField as it comes": (
+        "RMS wavefront against field, from Optiland's OPD"
+    ),
+    "Strehl ratio, FFTPSF as it comes": "Strehl ratio, FFTPSF, glass absorption",
+}
+EXPLAINED = ("match", "partial")  # what the like-for-like row must come to
+# How such a row's note starts; a note that blames a fault instead leaves the row scored.
+DIFFERENT_MEANING = "A different meaning"
+
+# Starts the note of a row that stays scored because its like-for-like row fails too.
+NOT_ALL = "Only part of the difference is a different meaning: the like-for-like row fails too. "
+
+PARENT_FOCAL_LENGTH = (
+    "A different definition: Zemax gives the parent parabola's focal length, RayCrafter the "
+    "reflected one, which is what Zemax's own chief ray shows"
+)
+
+
+def set_aside(entry: dict) -> dict:
+    """The row with the status "different definition" in place of its verdict."""
+    return entry | {"result": DEFINITION}
+
+
+def optiland_definitions(rows: list[dict]) -> list[dict]:
+    """Optiland's rows, with its own analyses that define a quantity differently set aside
+    where the like-for-like row is in the table and does not fail."""
+    explained = [entry["label"] for entry in rows if entry["result"] in EXPLAINED]
+
+    def differs(entry: dict) -> bool:
+        partner = LIKE_FOR_LIKE.get(entry["label"])
+        return bool(
+            partner
+            and DIFFERENT_MEANING in entry["note"]
+            and math.isfinite(entry.get("delta", math.nan))
+            and any(label.startswith(partner) for label in explained)
+        )
+
+    failing = [entry["label"] for entry in rows if entry["result"] == "fail"]
+
+    def judged(entry: dict) -> dict:
+        if differs(entry):
+            return set_aside(entry)
+        partner = LIKE_FOR_LIKE.get(entry["label"])
+        if (
+            partner
+            and DIFFERENT_MEANING in entry["note"]
+            and any(label.startswith(partner) for label in failing)
+        ):
+            return entry | {"note": NOT_ALL + entry["note"]}
+        return entry
+
+    return [judged(entry) for entry in rows]
+
+
+def focal_lengths_from_rays_mm(folder: Path) -> list[float]:
+    """The focal length each off-axis field of a Zemax run implies, from its chief ray.
+
+    For an object at infinity it is the chief ray's height at the image over the tangent of the
+    field angle; for collimated light from an object height, that height over the tangent of the
+    angle the chief ray leaves at. Empty where neither applies (axis only, or a finite image of
+    a finite object).
+    """
+    path = folder / "fields.csv"
+    if not path.exists():
+        return []
+    afocal = json.loads((folder / "system.json").read_text(encoding="utf-8")).get(
+        "afocal_image_space", False
+    )
+    found = []
+    for field in zemax.read_table(path):
+        if field.get("field_y_deg") and not afocal:
+            slope = math.tan(math.radians(field["field_y_deg"]))
+            found.append(abs(field["chief_y_mm"] / slope))
+        elif field.get("field_y_mm") and afocal and field["chief_m"]:
+            found.append(abs(field["field_y_mm"] * field["chief_n"] / field["chief_m"]))
+    return [value for value in found if math.isfinite(value)]
+
+
+def raycrafter_definitions(rows: list[dict], first_order: dict, folder: Path) -> list[dict]:
+    """RayCrafter's rows, with a failing focal length set aside where Zemax's own rays give
+    RayCrafter's number and not the one Zemax reports.
+
+    Parameters
+    ----------
+    rows : list of dict
+        The verdict rows.
+    first_order : dict
+        ``effective_focal_length_mm`` and maybe ``f_number``, each with ``raycrafter`` and
+        ``zemax``.
+    folder : pathlib.Path
+        The Zemax output of the system (``fields.csv``, ``system.json``).
+    """
+    if "effective_focal_length_mm" not in first_order:
+        return rows
+    implied = focal_lengths_from_rays_mm(folder)
+    limit = tolerances.scale_of(tolerances.FIRST_ORDER) / 100
+    ours = abs(first_order["effective_focal_length_mm"]["raycrafter"])
+    reported = abs(first_order["effective_focal_length_mm"]["zemax"])
+
+    def near(value: float, reference: float) -> bool:
+        return abs(value / reference - 1) <= limit
+
+    explained = bool(implied) and all(
+        near(ours, value) and not near(reported, value) for value in implied
+    )
+    if explained and "f_number" in first_order:
+        # The f-number is the focal length over the beam: it must differ by the same factor.
+        f_number = first_order["f_number"]
+        explained = near(f_number["raycrafter"] / f_number["zemax"], ours / reported)
+    if not explained:
+        return rows
+    values = ", ".join(f"{value:.4g}" for value in implied)
+    note = f"{PARENT_FOCAL_LENGTH} ({values} mm)"
+    return [
+        set_aside(entry) | {"note": with_detail(note, entry["note"].replace(DETAIL_MARK, ". "))}
+        if entry["label"].startswith("Focal length") and entry["result"] == "fail"
+        else entry
+        for entry in rows
+    ]

@@ -13,11 +13,23 @@ import re
 from collections.abc import Callable
 
 from evaluation_tools.pages.row_links import link_label
-from evaluation_tools.pages.rows import is_improvable
+from evaluation_tools.pages.rows import DEFINITION, is_improvable
 from evaluation_tools.pages.verdict_tags import tags_html
 
-STATUS_LABEL = {"match": "Match", "partial": "Partial", "fail": "Fail", "unsure": "Zemax unsure"}
-STATUS_CLASS = {"match": "ok", "partial": "warn", "fail": "bad", "unsure": "unsure"}
+STATUS_LABEL = {
+    "match": "Match",
+    "partial": "Partial",
+    "fail": "Fail",
+    "unsure": "Zemax unsure",
+    DEFINITION: "Different definition",
+}
+STATUS_CLASS = {
+    "match": "ok",
+    "partial": "warn",
+    "fail": "bad",
+    "unsure": "unsure",
+    DEFINITION: "definition",
+}
 
 
 def resolve(reference: str, documents: dict[str, dict]) -> float:
@@ -198,10 +210,12 @@ def tally_counts(rows: list[dict], key: str = "result") -> dict[str, int]:
 
     ``match``, ``partial`` and ``fail`` count the rows as the landing page shows them; ``unsure``
     counts the rows where Zemax's own two methods differ by more than S (Zemax cannot referee),
-    separately; ``improvable`` counts the rows flagged "can be improved" (any status but unsure:
-    ``rows.is_improvable``), and so overlaps the others (evaluation #160).
+    separately, and so does ``definition`` for the rows whose quantity the tool defines
+    differently (``pages/definitions.py``); ``improvable`` counts the rows flagged "can be
+    improved" (any status but those two: ``rows.is_improvable``), and so overlaps the others
+    (evaluation #160).
     """
-    counts = {"match": 0, "partial": 0, "fail": 0, "unsure": 0, "improvable": 0}
+    counts = {"match": 0, "partial": 0, "fail": 0, "unsure": 0, "improvable": 0, DEFINITION: 0}
     for row in rows:
         if key in row:
             counts[row[key]] += 1
@@ -236,7 +250,8 @@ def drilldown_html(table_of: Callable[[list[dict]], str], rows: list[dict]) -> s
     drill-down, closed by default.
 
     A failure is never hidden (CLAUDE.md, "Failures must be prominent"): the rows that do not
-    match come first, outside any drill-down. The whole table, matches included, is in a
+    match come first, outside any drill-down, then those not scored because the tool defines the
+    quantity differently, in a visible table of their own. The whole table, matches included, is in a
     ``<details>`` that the reader opens for the detail.
 
     Parameters
@@ -247,10 +262,11 @@ def drilldown_html(table_of: Callable[[list[dict]], str], rows: list[dict]) -> s
         The verdict rows, each with a ``result``, and a ``raycrafter_result`` where RayCrafter
         is compared too. A row is shown outside the drill-down if either tool does not match.
     """
+    different = [row for row in rows if row["result"] == DEFINITION]
     open_rows = [
         row
         for row in rows
-        if row["result"] != "match"
+        if row["result"] not in ("match", DEFINITION)
         or row.get("raycrafter_result", "match") != "match"
         or row.get("route") == "shortcut"
     ]
@@ -260,7 +276,14 @@ def drilldown_html(table_of: Callable[[list[dict]], str], rows: list[dict]) -> s
             "only through a Zemax shortcut.</p>\n" + table_of(open_rows)
         )
     else:
-        visible = '  <p class="src">Every row matches Zemax.</p>'
+        scored = "scored row" if different else "row"
+        visible = f'  <p class="src">Every {scored} matches Zemax.</p>'
+    if different:
+        visible += (
+            '\n  <p class="src">Not scored: the tool defines these differently from Zemax, so the '
+            "difference is not an error, but expect it if you compare the two numbers.</p>\n"
+            + table_of(different)
+        )
     return (
         f"{visible}\n"
         f'  <details class="drilldown"><summary>All {len(rows)} rows, matches included</summary>\n'
@@ -297,13 +320,15 @@ def template_verdicts_drilldown(body: str, rows: list[dict]) -> str:
 
 def tally_html(counts: dict[str, int]) -> str:
     """The tally boxes: matching, partial and failing, then (where there are any) the rows that
-    can be improved and those where Zemax is unsure, which are counted apart (evaluation #160)."""
+    can be improved, those where Zemax is unsure and those defined differently, which are counted
+    apart (evaluation #160, #225)."""
     labels = {
         "match": "matching",
         "partial": "partial",
         "fail": "failing",
         "improvable": "can be improved",
         "unsure": "Zemax unsure",
+        DEFINITION: "different definition",
     }
     colours = {
         "match": "ok",
@@ -311,6 +336,7 @@ def tally_html(counts: dict[str, int]) -> str:
         "fail": "bad",
         "improvable": "accent",
         "unsure": "unsure",
+        DEFINITION: "muted",
     }
     shown = [k for k in labels if k in ("match", "partial", "fail") or counts.get(k, 0)]
     return "".join(

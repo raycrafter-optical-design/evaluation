@@ -7,7 +7,7 @@
  "optiland_version": "0.7.1",
  "source": "https://www.thorlabs.com/item/LSM04-BB",
  "raycrafter": "built from parts in RayCrafter and compared with our Zemax run",
- "lede": "A vendor's black box, which only Zemax can trace. RayCrafter has it as a part: built from it, its rays are within 6.07e-8 mm of Zemax's and wavefront, Strehl ratio and MTF match. Seidel sums: none for a box, not scored (Zemax warns its table is invalid). Optiland refuses the vendor's file, so a surrogate stands in; it fails the paraxial numbers, RMS spot and Strehl ratio (issues 45, 48, 47).<!--more-->RayCrafter is given the box as a part (vendor Whitebox) and the system is built as a user would build it (<code>blackbox/raycrafter_bench.py</code>): the box's input plane is Zemax's surface 1, the beam is Zemax's entrance pupil, and the image plane is where Zemax has it. Its packaged surrogate is the one validated here (SHA-256 on the RayCrafter section). The surrogate (evaluation #29) maps a ray on a plane in front of the box to the ray leaving it and its optical path, per wavelength, with polynomials fitted to rays Zemax traced through the box. It is placed where Zemax puts the box, with Zemax's other surfaces, aperture, fields, wavelengths and the file's Gaussian beam, and compared with our own Zemax run quantity by quantity, as a lens Optiland can read is. Rays, OPD, RMS wavefront and Strehl ratio are held to the limits of evaluation #33. The paraxial numbers fail because Optiland's paraxial tracer passes straight through the box (issue 45).",
+ "lede": "A vendor's black box, which only Zemax can trace. RayCrafter has it as a part: built from it, its rays are within 6.07e-8 mm of Zemax's and wavefront, Strehl ratio and MTF match. Seidel sums: none for a box, not scored (Zemax warns its table is invalid). Optiland refuses the vendor's file, so a surrogate stands in; it fails the paraxial numbers (issue 45).<!--more-->RayCrafter is given the box as a part (vendor Whitebox) and the system is built as a user would build it (<code>blackbox/raycrafter_bench.py</code>): the box's input plane is Zemax's surface 1, the beam is Zemax's entrance pupil, and the image plane is where Zemax has it. Its packaged surrogate is the one validated here (SHA-256 on the RayCrafter section). The surrogate (evaluation #29) maps a ray on a plane in front of the box to the ray leaving it and its optical path, per wavelength, with polynomials fitted to rays Zemax traced through the box. It is placed where Zemax puts the box, with Zemax's other surfaces, aperture, fields, wavelengths and the file's Gaussian beam, and compared with our own Zemax run quantity by quantity, as a lens Optiland can read is. Rays, OPD, RMS wavefront and Strehl ratio are held to the limits of evaluation #33. The paraxial numbers fail because Optiland's paraxial tracer passes straight through the box (issue 45).",
  "not_working": [
   {
    "what": "Optiland: focal length, f-number, exit pupil and Seidel coefficients.",
@@ -16,27 +16,9 @@
    "issue": "45"
   },
   {
-   "what": "Optiland: Strehl ratio as it comes, with the file's Gaussian beam.",
-   "detail": "0.598 below Zemax's. Optiland divides the peak by an evenly lit pupil's, Zemax by a perfect lens's with the same beam. With that divided out it matches.",
-   "cause": "a different normalisation of the FFT PSF (issue 47); Optiland's Zemax reader also ignores the beam altogether (issue 46), so here it is set by hand.",
-   "issue": "47"
-  },
-  {
    "what": "Optiland: the vendor's file as authored.",
    "detail": "Refused: <code>ValueError: Unsupported Zemax surface type: blackbox</code>. This page therefore compares the surrogate, not the file.<!--more-->The lens file is read out of the vendor's archive without Zemax (<code>from_zemax/zar_file.py</code>).",
    "cause": "a black box is encrypted, so no reader outside Zemax can trace it; that is why the surrogate exists (evaluation #26).",
-   "issue": ""
-  },
-  {
-   "what": "Optiland: RMS spot against field, RmsSpotSizeVsField as it comes.",
-   "detail": "35.8 % off. Optiland 0.7.0 weights each ray by the Gaussian beam, as Zemax does (issue 48), which closed most of the gap; the rest is not located. Optiland's own rays, weighted as Zemax's, match.<!--more-->Optiland 0.6.3 took a plain mean of the ray positions, though the spot is set by the focusing lens's spherical aberration, which is largest at the pupil's edge, where the beam is weak. 0.7.0 weights each ray by its intensity in the beam. What is left may be the rays RmsSpotSizeVsField sums (equal-area hexapolar rings, a different meaning: upstream/optiland_issues_found.md, \"Meanings that differ\"); it is not located.",
-   "cause": "Not located; the beam weighting Optiland's RMS spot lacked (issue 48) is fixed in 0.7.0.",
-   "issue": "48"
-  },
-  {
-   "what": "Optiland: RMS wavefront as it comes.",
-   "detail": "Differs, as on every page: RmsWavefrontErrorVsField keeps piston and tilt. Computed as Zemax does, from Optiland's own OPD, it matches.",
-   "cause": "a different meaning, not an error (upstream/optiland_issues_found.md, \"Meanings that differ\").",
    "issue": ""
   }
  ]

@@ -16,7 +16,7 @@ from evaluation_tools.designs import load_json
 from evaluation_tools.differences import largest
 from evaluation_tools.from_raycrafter.export_record import RECORD_FILE
 from evaluation_tools.from_zemax import black_box_splice
-from evaluation_tools.pages import linear_mapping, tolerances, zemax_spread
+from evaluation_tools.pages import definitions, linear_mapping, tolerances, zemax_spread
 from evaluation_tools.pages.comparison import tally_counts, verdicts
 from evaluation_tools.pages.cut_beam_rows import cut_beam_rows
 from evaluation_tools.pages.design_progress import insert_design_progress
@@ -539,6 +539,11 @@ def build_design(design_dir: Path, write: bool = True) -> dict:
     )
     with tolerances.working_conditions(conditions):
         rows = zemax_spread.annotate_rows(verdict_rows(results), zemax_spread.summarise(results))
+        rows = definitions.raycrafter_definitions(
+            rows,
+            results.get("first_order", {}),
+            design_dir / "Zemax_reference_output" / "as_exported",
+        )
     rows = linear_mapping.annotate_rows(rows, design_dir.name, results)
     scored = [row for row in rows if row["result"]]
     entry |= {"raycrafter_counts": tally_counts(scored), "raycrafter_rows": verdicts(scored)}

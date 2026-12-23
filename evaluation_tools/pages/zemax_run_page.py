@@ -11,7 +11,13 @@ import html
 from pathlib import Path
 
 from evaluation_tools.designs import load_json
-from evaluation_tools.pages import raycrafter_curved, tolerances, zemax_run_cases, zemax_spread
+from evaluation_tools.pages import (
+    definitions,
+    raycrafter_curved,
+    tolerances,
+    zemax_run_cases,
+    zemax_spread,
+)
 from evaluation_tools.pages.comparison import (
     STATUS_CLASS,
     STATUS_LABEL,
@@ -396,6 +402,10 @@ def raycrafter_html(
         ),
         row_notes or {},
     )
+    if pop_folder and "own_fields" in raycrafter:
+        noted = definitions.raycrafter_definitions(
+            noted, raycrafter["own_fields"], pop_folder.parent / "own_fields"
+        )
     authored_rows, rows = noted[:galvo_count], noted[galvo_count:]
     # Rows with no verdict (not comparable) are listed apart and explained, not counted.
     unscored = [entry for entry in authored_rows + rows if not entry["result"]]

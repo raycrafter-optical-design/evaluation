@@ -61,6 +61,7 @@ section { padding-block: 2.6rem 1rem; border-bottom: 1px solid var(--rule); scro
 .chip.warn { color: var(--warn); background: var(--warn-bg); }
 .chip.bad { color: var(--bad); background: var(--bad-bg); }
 .chip.unsure { color: var(--unsure); background: var(--unsure-bg); }
+.chip.definition { color: var(--muted); background: var(--code-bg); }
 .title-row { display: flex; flex-wrap: wrap; align-items: center; gap: .6rem 1rem; margin-bottom: .3rem; }
 .scroll { overflow-x: auto; }
 table { border-collapse: collapse; width: 100%; font-size: 14.5px; }

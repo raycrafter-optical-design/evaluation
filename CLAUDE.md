@@ -49,6 +49,11 @@ hidden, worked round or left to the reader to piece together.**
   (an image made flat, a mirror unfolded, a lens widened, equivalent beams) tests the rest of the
   tool. It comes after the as-authored result, says that it is not the file as authored, and its
   matches do not replace the failures.
+- **A different definition is shown, not scored.** Where a tool defines a quantity differently
+  from Zemax, the row gets "different definition" and is left out of the counts
+  (`pages/definitions.py`). Only if its note says how, the same quantity is scored like for like
+  and does not fail there, and a check has shown that the definition explains the whole
+  difference. A bug, a refusal or an unexplained difference stays a Fail.
 - **Say it where it is seen:** in the "Not working on this page" box and the page's lede, as well
   as in the tables, so that the counts on the landing page include it.
 - **Example (what went wrong).** The TWINKLE scan lens file has a curved image surface, and

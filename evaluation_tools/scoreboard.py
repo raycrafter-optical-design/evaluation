@@ -29,7 +29,7 @@ from evaluation_tools import drift
 from evaluation_tools.build_summary import build_entries
 from evaluation_tools.designs import BLACKBOX, REPO_ROOT
 
-STATUSES = ("match", "partial", "fail", "unsure", "improvable")
+STATUSES = ("match", "partial", "fail", "unsure", "improvable", "definition")
 # A black-box lens's counts are of its surrogate (in Optiland), held to #33's limits, not of
 # Optiland as released, so they are kept apart from Optiland's
 TOOLS = (("raycrafter", "RayCrafter"), ("optiland", "Optiland"), ("surrogate", "Surrogate"))
@@ -59,7 +59,10 @@ def design_scores(entry: dict) -> dict:
     for tool, (counts_key, rows_key) in sources.items():
         if counts_key not in entry:
             continue
-        not_matching = [row for row in entry.get(rows_key, []) if row["result"] != "match"]
+        # A row the tool defines differently is counted apart, and is not a failure (#225)
+        not_matching = [
+            row for row in entry.get(rows_key, []) if row["result"] not in ("match", "definition")
+        ]
         scores["tools"][tool] = {"counts": entry[counts_key], "rows": not_matching}
     return scores
 
@@ -83,6 +86,8 @@ def counts_text(counts: dict[str, int]) -> str:
         extra.append(f"{counts['improvable']} can be improved")
     if counts.get("unsure"):
         extra.append(f"{counts['unsure']} Zemax unsure")
+    if counts.get("definition"):
+        extra.append(f"{counts['definition']} defined differently")
     return f"{text} ({', '.join(extra)})" if extra else text
 
 

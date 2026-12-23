@@ -24,6 +24,9 @@ from evaluation_tools.pages.tolerances import Tolerance
 # its largest difference is one Zemax cannot judge, and a Fail where Zemax is clear still fails
 # (evaluation #160).
 ORDER = {"match": 0, "partial": 1, "unsure": 2, "fail": 3}
+# The status of a row whose quantity the tool and Zemax define differently: shown, not counted
+# (``pages/definitions.py``, evaluation #225).
+DEFINITION = "definition"
 
 
 def status_of(difference: float, tolerance: Tolerance) -> str:
@@ -44,7 +47,7 @@ def is_improvable(entry: dict) -> bool:
     where Zemax cannot referee. A Partial or Fail always is; a Match only if it passed by S / 100
     and not by precision (evaluation #160)."""
     result = entry.get("result")
-    if entry.get("route") == "shortcut" or result in (None, "unsure"):
+    if entry.get("route") == "shortcut" or result in (None, "unsure", DEFINITION):
         return False
     if result in ("partial", "fail"):
         return True

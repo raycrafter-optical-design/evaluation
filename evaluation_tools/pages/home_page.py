@@ -38,13 +38,15 @@ def intro_html(pinned: dict[str, str]) -> str:
 
 LEGEND = (
     '<section id="legend">\n  <h2>What the verdicts mean</h2>\n'
-    "  <p>Each quantity has a scale <b>S</b>, the smallest difference that matters. A row is "
-    "<b>Match</b> within S/100, within numerical precision, or where a verified Zemax shortcut "
-    "explains it (tagged <i>Zemax shortcut</i>); <b>Partial</b> within S; "
-    "<b>Fail</b> beyond. Where Zemax's own two methods differ by more than S the row is "
-    "<b>Zemax unsure</b>, counted apart. <i>Can be improved</i> tags rows beyond precision "
-    "that are not a Zemax shortcut.</p>\n"
-    '  <details class="more"><summary>More detail</summary>S is the depth of focus '
+    "  <p>Each quantity has a scale <b>S</b>, the smallest difference that matters. "
+    "<b>Match</b>: within S/100, within numerical precision, or explained by a <i>Zemax "
+    "shortcut</i>. <b>Partial</b>: within S. <b>Fail</b>: beyond. Not counted in these: "
+    "<b>Zemax unsure</b> (its own two methods differ by more than S) and <b>different "
+    "definition</b> (the tool means something else by the quantity).</p>\n"
+    '  <details class="more"><summary>More detail</summary><i>Can be improved</i> tags '
+    "rows beyond precision that are not a Zemax shortcut. A row is a different definition only "
+    "where the same quantity is also scored like for like. "
+    "S is the depth of focus "
     "(wavelength / NA squared) for focus and axial positions, the Airy radius (0.61 wavelength / "
     "NA) for ray positions, 10 % for an RMS spot, 1 % for focal length and f-number, 0.01 waves "
     "(or 1 % of Zemax's value where larger) for RMS wavefront, 0.05 for the Strehl ratio and "

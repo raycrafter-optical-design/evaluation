@@ -64,6 +64,7 @@ def test_rows_with_manual_status_and_tally():
         "partial": 0,
         "fail": 1,
         "unsure": 0,
+        "definition": 0,
         "improvable": 1,
     }
     assert "chip bad" in verdict_rows_html(rows)

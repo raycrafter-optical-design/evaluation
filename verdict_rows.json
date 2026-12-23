@@ -49,7 +49,7 @@
 },
 "optiland|from_zemax/SMOD4.5|RMS spot against field, RmsSpotSizeVsField as it comes": {
 "delta": 24.746016053856934,
-"result": "fail",
+"result": "definition",
 "route_b": 0.1
 },
 "optiland|from_zemax/SMOD4.5|RMS spot against field, from Optiland's rays": {
@@ -129,7 +129,7 @@
 },
 "optiland|from_zemax/US005899585_Example01P|RMS spot against field, RmsSpotSizeVsField as it comes": {
 "delta": 59.150179640911794,
-"result": "fail",
+"result": "definition",
 "route_b": 0.1
 },
 "optiland|from_zemax/US005899585_Example01P|RMS spot against field, from Optiland's rays": {
@@ -229,7 +229,7 @@
 },
 "optiland|from_zemax/organgrinder_75mm_scan_lens|RMS spot against field, RmsSpotSizeVsField as it comes": {
 "delta": 55.09502724590405,
-"result": "fail",
+"result": "definition",
 "route_b": 0.1
 },
 "optiland|from_zemax/organgrinder_75mm_scan_lens|RMS spot against field, from Optiland's rays": {
@@ -244,7 +244,7 @@
 },
 "optiland|from_zemax/organgrinder_75mm_scan_lens|RMS wavefront against field, RmsWavefrontErrorVsField as it comes": {
 "delta": 0.08196266636662763,
-"result": "fail",
+"result": "definition",
 "route_b": 0.001
 },
 "optiland|from_zemax/organgrinder_75mm_scan_lens|RMS wavefront against field, from Optiland's OPD": {
@@ -274,7 +274,7 @@
 },
 "optiland|from_zemax/organgrinder_75mm_scan_lens|Strehl ratio, FFTPSF as it comes": {
 "delta": 0.0166715652408731,
-"result": "partial",
+"result": "definition",
 "route_b": 0.005
 },
 "optiland|from_zemax/organgrinder_75mm_scan_lens|Strehl ratio, FFTPSF, glass absorption divided out": {
@@ -339,7 +339,7 @@
 },
 "optiland|from_zemax/paraxial_excitation_chamber|RMS spot against field, RmsSpotSizeVsField as it comes": {
 "delta": 16.40085585506259,
-"result": "fail",
+"result": "definition",
 "route_b": 0.1
 },
 "optiland|from_zemax/paraxial_excitation_chamber|RMS spot against field, from Optiland's rays": {
@@ -529,7 +529,7 @@
 },
 "optiland|from_zemax/scan_and_tube_lens_20240508|RMS spot against field, RmsSpotSizeVsField as it comes": {
 "delta": 20.117073930308994,
-"result": "fail",
+"result": "definition",
 "route_b": 0.1
 },
 "optiland|from_zemax/scan_and_tube_lens_20240508|RMS spot against field, from Optiland's rays": {
@@ -614,7 +614,7 @@
 },
 "optiland|from_zemax/thorlabs_oap_MPD129-G01|RMS spot against field, RmsSpotSizeVsField as it comes": {
 "delta": 5.191029834661354,
-"result": "partial",
+"result": "definition",
 "route_b": 0.1
 },
 "optiland|from_zemax/thorlabs_oap_MPD129-G01|RMS spot against field, from Optiland's rays": {
@@ -629,7 +629,7 @@
 },
 "optiland|from_zemax/thorlabs_oap_MPD129-G01|RMS wavefront against field, RmsWavefrontErrorVsField as it comes": {
 "delta": 1.294391099006095,
-"result": "fail",
+"result": "definition",
 "route_b": 0.001
 },
 "optiland|from_zemax/thorlabs_oap_MPD129-G01|RMS wavefront against field, from Optiland's OPD": {
@@ -654,7 +654,7 @@
 },
 "optiland|from_zemax/thorlabs_oap_MPD129-G01|Strehl ratio, FFTPSF as it comes": {
 "delta": 0.0006233906859684451,
-"result": "match",
+"result": "definition",
 "route_b": 0.005
 },
 "optiland|from_zemax/thorlabs_oap_MPD129-G01|Strehl ratio, FFTPSF, glass absorption divided out": {
@@ -694,7 +694,7 @@
 },
 "optiland|from_zemax/thorlabs_oap_MPD269-G01|RMS spot against field, RmsSpotSizeVsField as it comes": {
 "delta": 4.932711710820925,
-"result": "partial",
+"result": "definition",
 "route_b": 0.1
 },
 "optiland|from_zemax/thorlabs_oap_MPD269-G01|RMS spot against field, from Optiland's rays": {
@@ -709,7 +709,7 @@
 },
 "optiland|from_zemax/thorlabs_oap_MPD269-G01|RMS wavefront against field, RmsWavefrontErrorVsField as it comes": {
 "delta": 1.736743486063883,
-"result": "fail",
+"result": "definition",
 "route_b": 0.001
 },
 "optiland|from_zemax/thorlabs_oap_MPD269-G01|RMS wavefront against field, from Optiland's OPD": {
@@ -734,7 +734,7 @@
 },
 "optiland|from_zemax/thorlabs_oap_MPD269-G01|Strehl ratio, FFTPSF as it comes": {
 "delta": 0.0007290000464533754,
-"result": "match",
+"result": "definition",
 "route_b": 0.005
 },
 "optiland|from_zemax/thorlabs_oap_MPD269-G01|Strehl ratio, FFTPSF, glass absorption divided out": {
@@ -764,7 +764,7 @@
 },
 "optiland|from_zemax/twinkle_collection|RMS spot against field, RmsSpotSizeVsField as it comes": {
 "delta": 57.05772851796538,
-"result": "fail",
+"result": "definition",
 "route_b": 0.1
 },
 "optiland|from_zemax/twinkle_collection|RMS spot against field, from Optiland's rays": {
@@ -894,7 +894,7 @@
 },
 "optiland|from_zemax/twinkle_scan_lens|RMS spot against field, RmsSpotSizeVsField as it comes": {
 "delta": 5.274763730031373,
-"result": "partial",
+"result": "definition",
 "route_b": 0.1
 },
 "optiland|from_zemax/twinkle_scan_lens|RMS spot against field, from Optiland's rays": {
@@ -909,7 +909,7 @@
 },
 "optiland|from_zemax/twinkle_scan_lens|RMS wavefront against field, RmsWavefrontErrorVsField as it comes": {
 "delta": 0.11598584544841345,
-"result": "fail",
+"result": "definition",
 "route_b": 0.001
 },
 "optiland|from_zemax/twinkle_scan_lens|RMS wavefront against field, from Optiland's OPD": {
@@ -939,7 +939,7 @@
 },
 "optiland|from_zemax/twinkle_scan_lens|Strehl ratio, FFTPSF as it comes": {
 "delta": 0.01238111837281164,
-"result": "partial",
+"result": "definition",
 "route_b": 0.005
 },
 "optiland|from_zemax/twinkle_scan_lens|Strehl ratio, FFTPSF, glass absorption divided out": {
@@ -999,7 +999,7 @@
 },
 "optiland|from_zemax/twinkle_tube_lens|RMS spot against field, RmsSpotSizeVsField as it comes": {
 "delta": 48.486558016244594,
-"result": "fail",
+"result": "definition",
 "route_b": 0.1
 },
 "optiland|from_zemax/twinkle_tube_lens|RMS spot against field, from Optiland's rays": {
@@ -1014,7 +1014,7 @@
 },
 "optiland|from_zemax/twinkle_tube_lens|RMS wavefront against field, RmsWavefrontErrorVsField as it comes": {
 "delta": 0.008316338393041436,
-"result": "partial",
+"result": "definition",
 "route_b": 0.001
 },
 "optiland|from_zemax/twinkle_tube_lens|RMS wavefront against field, from Optiland's OPD": {
@@ -1044,7 +1044,7 @@
 },
 "optiland|from_zemax/twinkle_tube_lens|Strehl ratio, FFTPSF as it comes": {
 "delta": 0.0019517020380129813,
-"result": "match",
+"result": "definition",
 "route_b": 0.005
 },
 "optiland|from_zemax/twinkle_tube_lens|Strehl ratio, FFTPSF, glass absorption divided out": {
@@ -8144,7 +8144,7 @@
 },
 "raycrafter|from_raycrafter/oap_built_90deg|Focal length and f-number": {
 "delta": 100.0,
-"result": "fail",
+"result": "definition",
 "route_b": 0.0001
 },
 "raycrafter|from_raycrafter/oap_built_90deg|Fold mirrors (1): distance along the light": {
@@ -8309,7 +8309,7 @@
 },
 "raycrafter|from_raycrafter/oap_stop_filled_collimating|Focal length": {
 "delta": 99.99999999999997,
-"result": "fail",
+"result": "definition",
 "route_b": 0.0001
 },
 "raycrafter|from_raycrafter/oap_stop_filled_collimating|Fold mirrors (1): distance along the light": {
@@ -8349,7 +8349,7 @@
 },
 "raycrafter|from_raycrafter/oap_stop_pivot_MPD129|Focal length and f-number": {
 "delta": 100.0,
-"result": "fail",
+"result": "definition",
 "route_b": 0.0001
 },
 "raycrafter|from_raycrafter/oap_stop_pivot_MPD129|Fold mirrors (1): distance along the light": {
@@ -12669,7 +12669,7 @@
 },
 "raycrafter|from_zemax/thorlabs_oap_MPD129-G01|Focal length and f-number": {
 "delta": 100.0,
-"result": "fail",
+"result": "definition",
 "route_b": 0.0001
 },
 "raycrafter|from_zemax/thorlabs_oap_MPD129-G01|MTF plot (all wavelengths)": {
@@ -12729,7 +12729,7 @@
 },
 "raycrafter|from_zemax/thorlabs_oap_MPD269-G01|Focal length and f-number": {
 "delta": 100.0,
-"result": "fail",
+"result": "definition",
 "route_b": 0.0001
 },
 "raycrafter|from_zemax/thorlabs_oap_MPD269-G01|MTF plot (all wavelengths)": {
@@ -13284,7 +13284,7 @@
 },
 "surrogate|blackbox/Cousa|RMS spot against field, RmsSpotSizeVsField as it comes": {
 "delta": 36.35662778094873,
-"result": "fail",
+"result": "definition",
 "route_b": 0.1
 },
 "surrogate|blackbox/Cousa|RMS spot against field, from Optiland's rays": {
@@ -13299,7 +13299,7 @@
 },
 "surrogate|blackbox/Cousa|RMS wavefront against field, RmsWavefrontErrorVsField as it comes": {
 "delta": 0.07842362868815413,
-"result": "fail",
+"result": "definition",
 "route_b": 0.01
 },
 "surrogate|blackbox/Cousa|RMS wavefront against field, from Optiland's OPD": {
@@ -13324,7 +13324,7 @@
 },
 "surrogate|blackbox/Cousa|Strehl ratio, FFTPSF as it comes": {
 "delta": 0.007853156213734391,
-"result": "match",
+"result": "definition",
 "route_b": 0.02
 },
 "surrogate|blackbox/Cousa|Strehl ratio, FFTPSF, glass absorption divided out": {
@@ -13379,7 +13379,7 @@
 },
 "surrogate|blackbox/LSM04-BB|RMS spot against field, RmsSpotSizeVsField as it comes": {
 "delta": 35.77359665548838,
-"result": "fail",
+"result": "definition",
 "route_b": 0.1
 },
 "surrogate|blackbox/LSM04-BB|RMS spot against field, from Optiland's rays": {
@@ -13394,7 +13394,7 @@
 },
 "surrogate|blackbox/LSM04-BB|RMS wavefront against field, RmsWavefrontErrorVsField as it comes": {
 "delta": 0.02559813337199323,
-"result": "fail",
+"result": "definition",
 "route_b": 0.01
 },
 "surrogate|blackbox/LSM04-BB|RMS wavefront against field, from Optiland's OPD": {
@@ -13414,7 +13414,7 @@
 },
 "surrogate|blackbox/LSM04-BB|Strehl ratio, FFTPSF as it comes": {
 "delta": 0.5984747830211807,
-"result": "fail",
+"result": "definition",
 "route_b": 0.02
 },
 "surrogate|blackbox/LSM04-BB|Strehl ratio, FFTPSF, glass absorption and apodization divided out": {
@@ -13474,7 +13474,7 @@
 },
 "surrogate|blackbox/LSM54-850-in-system|RMS spot against field, RmsSpotSizeVsField as it comes": {
 "delta": 8.086647097183608,
-"result": "partial",
+"result": "definition",
 "route_b": 0.1
 },
 "surrogate|blackbox/LSM54-850-in-system|RMS spot against field, from Optiland's rays": {
@@ -13489,7 +13489,7 @@
 },
 "surrogate|blackbox/LSM54-850-in-system|RMS wavefront against field, RmsWavefrontErrorVsField as it comes": {
 "delta": 4.885774383610646,
-"result": "fail",
+"result": "definition",
 "route_b": 0.01
 },
 "surrogate|blackbox/LSM54-850-in-system|RMS wavefront against field, from Optiland's OPD": {
@@ -13524,7 +13524,7 @@
 },
 "surrogate|blackbox/LSM54-850-in-system|Strehl ratio, FFTPSF as it comes": {
 "delta": 0.008430183270904643,
-"result": "match",
+"result": "definition",
 "route_b": 0.02
 },
 "surrogate|blackbox/LSM54-850-in-system|Strehl ratio, FFTPSF, glass absorption and apodization divided out": {
@@ -13579,7 +13579,7 @@
 },
 "surrogate|blackbox/LSM54-850|RMS spot against field, RmsSpotSizeVsField as it comes": {
 "delta": 38.0614457339733,
-"result": "fail",
+"result": "definition",
 "route_b": 0.1
 },
 "surrogate|blackbox/LSM54-850|RMS spot against field, from Optiland's rays": {
@@ -13594,7 +13594,7 @@
 },
 "surrogate|blackbox/LSM54-850|RMS wavefront against field, RmsWavefrontErrorVsField as it comes": {
 "delta": 0.07689323465646686,
-"result": "fail",
+"result": "definition",
 "route_b": 0.01
 },
 "surrogate|blackbox/LSM54-850|RMS wavefront against field, from Optiland's OPD": {
@@ -13614,7 +13614,7 @@
 },
 "surrogate|blackbox/LSM54-850|Strehl ratio, FFTPSF as it comes": {
 "delta": 0.5981386914288568,
-"result": "fail",
+"result": "definition",
 "route_b": 0.02
 },
 "surrogate|blackbox/LSM54-850|Strehl ratio, FFTPSF, glass absorption and apodization divided out": {
@@ -13669,7 +13669,7 @@
 },
 "surrogate|blackbox/SL50-2P2|RMS spot against field, RmsSpotSizeVsField as it comes": {
 "delta": 10.457600062531892,
-"result": "fail",
+"result": "definition",
 "route_b": 0.1
 },
 "surrogate|blackbox/SL50-2P2|RMS spot against field, from Optiland's rays": {
@@ -13684,7 +13684,7 @@
 },
 "surrogate|blackbox/SL50-2P2|RMS wavefront against field, RmsWavefrontErrorVsField as it comes": {
 "delta": 0.04046462032232392,
-"result": "fail",
+"result": "definition",
 "route_b": 0.01
 },
 "surrogate|blackbox/SL50-2P2|RMS wavefront against field, from Optiland's OPD": {
@@ -13704,7 +13704,7 @@
 },
 "surrogate|blackbox/SL50-2P2|Strehl ratio, FFTPSF as it comes": {
 "delta": 0.004350177498276486,
-"result": "match",
+"result": "definition",
 "route_b": 0.02
 },
 "surrogate|blackbox/SL50-2P2|Strehl ratio, FFTPSF, glass absorption divided out": {

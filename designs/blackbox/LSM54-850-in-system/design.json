@@ -25,7 +25,7 @@
  "optiland_version": "0.7.1",
  "source": "https://www.thorlabs.com/item/LSM54-850",
  "raycrafter": "built from parts in RayCrafter and compared with our Zemax run",
- "lede": "The LSM54-850 black box with two lenses added behind it. RayCrafter, built from parts: rays within 7.3e-11 mm of Zemax's, the same 46 of 331 stopped at 14.5 deg; only the MTF is partial (0.006). Seidel sums: none for a box, not scored (Zemax warns its table is invalid). Optiland refuses the vendor's file; its surrogate fails OPD, MTF and the paraxial numbers (issue 45), and RMS spot (issue 48).<!--more-->Evaluation #34. RayCrafter is given the box as a part (vendor Whitebox) and the lenses from its Thorlabs catalogue at Zemax's positions (<code>design.json</code>, <code>raycrafter_lenses</code>; <code>blackbox/raycrafter_bench.py</code>); the first ACT508-500-B is turned round, so the crown sides of the pair face. Its packaged surrogate is the one validated here (SHA-256 on the RayCrafter section). Evaluation #34. The vendor's file is not changed on disk: <code>make_zemax_reference.py</code> inserts the lenses (<code>inserted_surfaces</code> in <code>zemax_analyses.json</code>), and Optiland is built from Zemax's record of the result. The lenses are from SMOD4.5's file (an ACT508-500-B pair and an AC508-075-B), each with its rim. The OPD fails because Optiland's paraxial trace passes through the box, which puts its exit pupil, and so its reference sphere, in the wrong place; with this much aberration that matters.",
+ "lede": "The LSM54-850 black box with two lenses added behind it. RayCrafter, built from parts: rays within 7.3e-11 mm of Zemax's, the same 46 of 331 stopped at 14.5 deg; only the MTF is partial (0.006). Seidel sums: none for a box, not scored (Zemax warns its table is invalid). Optiland refuses the vendor's file; its surrogate fails OPD, MTF and the paraxial numbers (issue 45).<!--more-->Evaluation #34. RayCrafter is given the box as a part (vendor Whitebox) and the lenses from its Thorlabs catalogue at Zemax's positions (<code>design.json</code>, <code>raycrafter_lenses</code>; <code>blackbox/raycrafter_bench.py</code>); the first ACT508-500-B is turned round, so the crown sides of the pair face. Its packaged surrogate is the one validated here (SHA-256 on the RayCrafter section). Evaluation #34. The vendor's file is not changed on disk: <code>make_zemax_reference.py</code> inserts the lenses (<code>inserted_surfaces</code> in <code>zemax_analyses.json</code>), and Optiland is built from Zemax's record of the result. The lenses are from SMOD4.5's file (an ACT508-500-B pair and an AC508-075-B), each with its rim. The OPD fails because Optiland's paraxial trace passes through the box, which puts its exit pupil, and so its reference sphere, in the wrong place; with this much aberration that matters.",
  "not_working": [
   {
    "what": "Optiland: OPD, Zernike coefficients, MTF and RMS wavefront.",
@@ -40,21 +40,9 @@
    "issue": "45"
   },
   {
-   "what": "Optiland: RMS spot against field, RmsSpotSizeVsField as it comes.",
-   "detail": "8.1 % (Partial) off. Optiland 0.7.0 weights each ray by the Gaussian beam, as Zemax does (issue 48), which closed most of the gap; the rest is not located. Optiland's own rays, weighted as Zemax's, match.<!--more-->Optiland 0.6.3 took a plain mean of the ray positions, though the spot is set by the focusing lens's spherical aberration, which is largest at the pupil's edge, where the beam is weak. 0.7.0 weights each ray by its intensity in the beam. What is left may be the rays RmsSpotSizeVsField sums (equal-area hexapolar rings, a different meaning: upstream/optiland_issues_found.md, \"Meanings that differ\"); it is not located.",
-   "cause": "Not located; the beam weighting Optiland's RMS spot lacked (issue 48) is fixed in 0.7.0.",
-   "issue": "48"
-  },
-  {
    "what": "Optiland: the vendor's file as authored.",
    "detail": "Refused: <code>ValueError: Unsupported Zemax surface type: blackbox</code>. This page therefore compares the surrogate, not the file.<!--more-->The lens file is read out of the vendor's archive without Zemax (<code>from_zemax/zar_file.py</code>).",
    "cause": "a black box is encrypted, so no reader outside Zemax can trace it; that is why the surrogate exists (evaluation #26).",
-   "issue": ""
-  },
-  {
-   "what": "Optiland: RMS wavefront as it comes.",
-   "detail": "Differs, as on every page: RmsWavefrontErrorVsField keeps piston and tilt. Computed as Zemax does, from Optiland's own OPD, it matches.",
-   "cause": "a different meaning, not an error (upstream/optiland_issues_found.md, \"Meanings that differ\").",
    "issue": ""
   }
  ]

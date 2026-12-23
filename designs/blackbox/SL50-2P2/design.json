@@ -20,12 +20,6 @@
    "detail": "Refused: <code>ValueError: Unsupported Zemax surface type: blackbox</code>. This page therefore compares the surrogate, not the file.<!--more-->Both the lens file in the vendor's archive (read without Zemax, <code>from_zemax/zar_file.py</code>) and the vendor's loose download are refused.",
    "cause": "a black box is encrypted, so no reader outside Zemax can trace it; that is why the surrogate exists (evaluation #26).",
    "issue": ""
-  },
-  {
-   "what": "Optiland: RMS spot and RMS wavefront as they come.",
-   "detail": "Differ, as on every page: RmsSpotSizeVsField weights hexapolar rings evenly, and RmsWavefrontErrorVsField keeps piston and tilt. Computed as Zemax does, from Optiland's own rays, both match.",
-   "cause": "different meanings, not errors (upstream/optiland_issues_found.md, \"Meanings that differ\").",
-   "issue": ""
   }
  ],
  "row_notes": {
