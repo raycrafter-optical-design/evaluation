@@ -1,11 +1,11 @@
 {
  "raycrafter": "plate_tilt_in_water.raycrafter",
- "raycrafter_sha256": "7ea0e6360301eb495c3bb21fc7349f2cf1a9dfa073f8b4bfa531ad10e50c7c9a",
+ "raycrafter_sha256": "aa83ed90242f7b64e02d56dce9179d9844810e2d1cad2bdc6e873c8bda427be2",
  "zmx": "plate_tilt_in_water.zmx",
- "zmx_sha256": "4285ed8bd33d3adb31568d835c9ec4b0419abaeb952c21525e2d525481db7a86",
+ "zmx_sha256": "6d7c1666fd3fb29b1dc44b736590428d6af12a8269446e4595f30656a133dbaa",
  "versions": {
-  "optiland": "0.7.0",
-  "raycrafter": "0.1.6.dev72+g5f3682907",
-  "raycrafter_commit": "5f3682907dbca657a7f025c6d1b5a58c7a00aadc"
+  "optiland": "0.7.1",
+  "raycrafter": "0.1.7",
+  "raycrafter_commit": "492ce4a91233460fede006bb950dd9830d791bcf"
  }
 }

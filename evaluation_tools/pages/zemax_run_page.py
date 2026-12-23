@@ -412,6 +412,7 @@ def raycrafter_html(
     intro: str = "",
     pop_folder: Path | None = None,
     closed: bool = False,
+    retired_words: tuple[str, ...] = (),
 ) -> tuple[str, list[dict], dict | None, list[dict]]:
     """RayCrafter's section, its rows, the "Zemax disagrees with itself" parts of the page
     (``zemax_spread.parts_for``; None if the design is not affected) and the rows it does not
@@ -434,10 +435,13 @@ def raycrafter_html(
     spread_summary = zemax_spread.summarise(raycrafter)
     # The file as authored comes first, apart from any adjusted system: its galvo scan, and
     # its curved image where it has one. Notes are checked against every row at once.
-    galvo_count = len(authored_galvo_rows(raycrafter))
+    galvo_count = len(retired.without_retired_rows(authored_galvo_rows(raycrafter), retired_words))
     noted = zemax_run_cases.with_notes(
         zemax_spread.annotate_rows(
-            authored_galvo_rows(raycrafter) + raycrafter_rows(raycrafter, optiland),
+            retired.without_retired_rows(
+                authored_galvo_rows(raycrafter) + raycrafter_rows(raycrafter, optiland),
+                retired_words,
+            ),
             spread_summary,
         ),
         row_notes or {},
@@ -638,12 +642,16 @@ def build(
     )
     design = load_json(design_dir / "design.json")
     row_notes = design.get("row_notes", {})
+    retired_words = retired.retired_row_words(design_dir)  # rows that mean nothing here
     conditions = conditions_of(design, raycrafter, optiland)
     with (
         tolerances.overridden(tolerance_overrides or {}),
         tolerances.working_conditions(conditions),
     ):
-        ours = zemax_run_cases.with_notes(optiland_rows(optiland), row_notes.get("optiland", {}))
+        ours = zemax_run_cases.with_notes(
+            retired.without_retired_rows(optiland_rows(optiland), retired_words),
+            row_notes.get("optiland", {}),
+        )
     with (
         tolerances.overridden(tolerance_overrides or {}),
         tolerances.working_conditions(conditions),
@@ -655,6 +663,7 @@ def build(
             raycrafter_intro,
             design_dir / "Zemax_reference_output" / "pop",
             closed=True,
+            retired_words=retired_words,
         )
     if spread:
         theirs_html += "\n" + spread["section"]

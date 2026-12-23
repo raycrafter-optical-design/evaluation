@@ -1,8 +1,8 @@
 {
  "name": "plate_tilt_in_water",
  "group": "plate_tilt",
- "title": "A 3 mm plate turned 20 degrees about x, water in front and air behind",
- "summary": "A Thorlabs AC254-100-A with a 10 mm collimated beam of 550 nm light, water behind it up to a 3 mm N-BK7 window turned 20 degrees about x, and air from there to the image.",
+ "title": "A 3 mm plate turned 6 degrees about x, water in front and air behind",
+ "summary": "A Thorlabs AC254-100-A with a 10 mm collimated beam of 550 nm light, water behind it up to a 3 mm N-BK7 window turned 6 degrees about x, and air from there to the image, at the best focus.",
  "tests": "A tilted plate with a different medium on each side (raycrafter #525): the export writes the media, the coordinate breaks and the plate, and Zemax must trace them to the same rays.",
  "raycrafter_issues": [
   525,
@@ -11,9 +11,9 @@
  "wavelengths_um": [
   0.55
  ],
- "lede": "The export is right: Zemax's chief ray, spot widths and rays match RayCrafter's (<a href=\"https://github.com/raycrafter-optical-design/raycrafter/issues/525\">raycrafter #525</a>).",
+ "lede": "A misaligned window in water, about 0.22 waves RMS: the export of a tilted plate with a different medium on each side (<a href=\"https://github.com/raycrafter-optical-design/raycrafter/issues/525\">raycrafter #525</a>). Zemax has not been run on it yet.<!--more-->Until 2026-12-23 the window was turned 20 degrees, 2.7 waves RMS, where no Strehl ratio or MTF meant anything; that run is retired at every date (evaluation #225).",
  "findings": [
-  "The wavefront and Zernike terms failed until RayCrafter 0.1.7 (<a href=\"https://github.com/raycrafter-optical-design/raycrafter/issues/542\">raycrafter #542</a>): it looked for the exit pupil as if the ray on the axis stayed there, which this plate turns. It now takes the pupil where two real rays cross, as Zemax does (123.165 mm in front of the image)."
+  "The wavefront and Zernike terms failed until RayCrafter 0.1.7 (<a href=\"https://github.com/raycrafter-optical-design/raycrafter/issues/542\">raycrafter #542</a>): it looked for the exit pupil as if the ray on the axis stayed there, which this plate turns. It now takes the pupil where two real rays cross, as Zemax does (123.165 mm in front of the image, on the file turned 20 degrees)."
  ],
  "compare_plate_tilt": true,
  "export_expected_first_order_warning": true,
@@ -22,18 +22,5 @@
  ],
  "raycrafter_project": "plate_tilt_in_water.raycrafter",
  "zmx": "plate_tilt_in_water.zmx",
- "not_working": [
-  {
-   "what": "MTF and the plate's Zernike terms (Partial).",
-   "cause": "Not located (<a href=\"https://github.com/raycrafter-optical-design/evaluation/issues/141\">evaluation #141</a>).",
-   "ref": "evaluation #141",
-   "rows": {
-    "raycrafter": [
-     "MTF (one wavelength), every field",
-     "MTF (all wavelengths), every field",
-     "Plate: Zernike defocus and astigmatism (Z4, Z5, Z6)"
-    ]
-   }
-  }
- ]
+ "not_working": []
 }

@@ -29,7 +29,7 @@ import matplotlib.pyplot as plt
 import numpy as np
 from optiland import analysis
 
-from evaluation_tools.from_zemax import optiland_output
+from evaluation_tools.from_zemax import collection, optiland_output
 from evaluation_tools.from_zemax import zemax_reference as zemax
 from evaluation_tools.from_zemax.compare_optiland_afocal import compare_afocal
 from evaluation_tools.from_zemax.compare_optiland_wavefront import (
@@ -321,6 +321,20 @@ def compare_surfaces(op: Any, design_dir: Path, system: str, field: dict) -> dic
     }
 
 
+def optiland_detector_footprint(op: Any, field: float, traced: dict) -> dict:
+    """The footprint on the image plane of the rays Optiland gets there (light left on the
+    surface in front of the image, so before the image surface's own aperture), against
+    Zemax's (``collection.py``)."""
+    x, y = local_xy(op, len(op.surfaces) - 1)
+    reach = to_np(op.surfaces[-2].intensity).ravel() > 0
+    return collection.detector_entry(
+        field,
+        collection.footprint_size(x[reach], y[reach]),
+        collection.zemax_detector_footprint(traced),
+        "optiland",
+    )
+
+
 def has(folder: Path, name: str) -> bool:
     """Whether Zemax was asked for this analysis (in this folder)."""
     return (folder / name).exists()
@@ -367,6 +381,7 @@ def compare_fields(
     # A design with no scan against field still has the OPD of its rays and its fields' numbers.
     opd_asked = wavefront_asked or not scanned
     strategy, refusal = wavefront_strategy(op, rays[first["field"]], wavelength)
+    collection_optic = collection.settings(design_dir) is not None  # evaluation #225, WP3d
 
     result: dict[str, Any] = {
         "wavelength_um": wavelength,
@@ -407,6 +422,8 @@ def compare_fields(
         hy = field / largest
         traced = rays[number["field"]]
         row = {f"field_{unit}": field, **ray_differences(op, hy, traced)}
+        if collection_optic:  # its footprint on the detector, from the rays just traced
+            row["detector_footprint"] = optiland_detector_footprint(op, field, traced)
         # Zemax against itself: its RMS operand, and its own rays weighed by area and, as the
         # operand does, by the file's apodization
         row["zemax_rms_spot_operand_mm"] = number["rms_spot_centroid_mm"]

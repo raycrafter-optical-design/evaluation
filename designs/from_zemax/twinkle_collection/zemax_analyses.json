@@ -35,7 +35,8 @@
    "strehl_vs_field",
    "grid_distortion",
    "field_curvature_distortion_f_tan",
-   "field_curvature_distortion_f_theta"
+   "field_curvature_distortion_f_theta",
+   "wavefront_map"
   ]
  }
 }

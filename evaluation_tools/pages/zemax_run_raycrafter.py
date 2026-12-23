@@ -11,7 +11,7 @@ import math
 import numpy as np
 
 from evaluation_tools.differences import largest, worst_absolute
-from evaluation_tools.pages import tolerances, zemax_run_cases
+from evaluation_tools.pages import collection_rows, tolerances, zemax_run_cases
 from evaluation_tools.pages.diffraction_rows import (
     RAYCRAFTER_STREHL_NOTE,
     mtf_rows_by_field,
@@ -121,6 +121,7 @@ def raycrafter_rows(results: dict, optiland: dict, system: str = "") -> list[dic
         rows += raycrafter_distortion_rows(sweep)
     if "vignetting" in sweep:
         rows.append(vignetting_row(sweep["vignetting"]))
+    rows += collection_rows.raycrafter_collection_rows(sweep)  # evaluation #225, WP3d
     if "extra_fields" in sweep:
         rows.append(
             extra_fields_row(

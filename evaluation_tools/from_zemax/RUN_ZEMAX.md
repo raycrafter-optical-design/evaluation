@@ -172,6 +172,21 @@ The Geometric MTF's setting names (`SampleSize`, `MultiplyByDiffractionLimit`) a
 in Zemax: if one is wrong, `geometric_mtf` is `FAILED` in `run.log` with the name, and everything
 else is written.
 
+## The tilted plate in water at a realistic tilt (evaluation #225, WP3d)
+
+`plate_tilt_in_water` (in `designs/from_raycrafter/`) is now turned 6 degrees, not 20, with the image at the best
+focus: about 0.22 waves RMS, a misaligned window. It is a new export (the old one and its run are in
+`superseded/5f368290_4285ed8b/`), so it is an ordinary run with no new step. Its `zemax_analyses.md` has RayCrafter's
+expected numbers and the pass rule. In the `from_zemax` folder:
+
+```
+uv run make_zemax_reference.py --pending --list     # plate_tilt_in_water: no run yet
+uv run make_zemax_reference.py --pending
+```
+
+`twinkle_collection` needs no run: its new collection and footprint rows read the run already made, and
+`wavefront_map` only went back to `skip`. `LSM54-850-in-system` is unchanged until Rob chooses its focusing lens.
+
 ## Light guides (`light_guide_*`, raycrafter #330)
 
 Four fibre-end designs in `designs/from_raycrafter/`. Zemax is not asked for its field analyses (a

@@ -13,6 +13,17 @@ Strehl ratio, PSF and diffraction MTF only; a geometric MTF stays, as it means s
 aberration). ``kind`` is the audit's (evaluation #225, WP3c): ``a``, a field we added that is not
 realistic use; ``b``, a case kept on purpose to test something else.
 
+Two more forms (WP3d):
+
+* ``"zmx_sha256": "..."`` with ``"quantities": "all"`` and no fields: a whole export of a design
+  made in RayCrafter, replaced by a realistic one (``plate_tilt_in_water`` at 20 degrees). A
+  comparison of that export is not scored at any date (``export_retired``), as if Zemax had not
+  been run on it.
+* ``"rows": ["wavefront", ...]`` with ``"quantities": "rows"``: every row of either tool whose
+  title has one of the words (case ignored), for a quantity the design cannot mean anything for
+  (``twinkle_collection``, a collector, has no wavefront). Applied to the rows
+  (``without_retired_rows``), as the numbers behind them have changed names over time.
+
 The list is applied wherever a comparison is read to be scored (``load_results``): the pages, the
 scoreboard, and every past result the progress charts score again (``progress.py``). So removing
 a case makes no step in the charts ("removal of these does not represent progress", Rob), and an
@@ -32,6 +43,7 @@ from evaluation_tools.designs import REPO_ROOT, load_json
 RETIRED = Path("progress") / "retired.json"
 ALL = "all"
 DIFFRACTION = "diffraction"
+ROWS = "rows"
 FIELD_KEYS = ("field", "field_deg", "field_mm")
 # Per-field entries of a design made in RayCrafter that its rows always read: a retired one is
 # kept as "not run", which those rows leave out (``raycrafter_image_rows``).
@@ -63,8 +75,38 @@ def whole_fields(key: str, root: Path = REPO_ROOT) -> list[str]:
         name
         for entry in entries(root)
         if entry["design"] == key and entry["quantities"] == ALL
-        for name in entry["fields"]
+        for name in entry.get("fields", [])
     ]
+
+
+def export_retired(results: dict, design_dir: Path, root: Path = REPO_ROOT) -> dict | None:
+    """The entry that retires the export a comparison is of (its ``zmx_sha256``), or None."""
+    sha256 = results.get("zmx_sha256")
+    return next(
+        (
+            entry
+            for entry in for_design(design_dir, root)
+            if sha256 and entry.get("zmx_sha256") == sha256
+        ),
+        None,
+    )
+
+
+def retired_row_words(design_dir: Path, root: Path = REPO_ROOT) -> tuple[str, ...]:
+    """The words of the design's retired rows, in lower case (empty if none are retired)."""
+    return tuple(
+        word.lower()
+        for entry in for_design(design_dir, root)
+        if entry["quantities"] == ROWS
+        for word in entry["rows"]
+    )
+
+
+def without_retired_rows(rows: list[dict], words: tuple[str, ...]) -> list[dict]:
+    """The verdict rows whose title has none of the retired ``words`` (``retired_row_words``)."""
+    if not words:
+        return rows
+    return [row for row in rows if not any(word in row["label"].lower() for word in words)]
 
 
 def field_number(text: str) -> float:
@@ -107,7 +149,7 @@ def without_retired(results: dict, design_dir: Path, root: Path = REPO_ROOT) -> 
     out over every field together (a worst difference over the fields) cannot be split, and stay.
     The input is not changed.
     """
-    retired = for_design(design_dir, root)
+    retired = [entry for entry in for_design(design_dir, root) if "fields" in entry]
     if not retired:
         return results
     results = copy.deepcopy(results)
@@ -189,6 +231,16 @@ def _renumbered_figures(figures: dict, kept_numbers: list[int]) -> dict:
     return renumbered
 
 
+def _what(entry: dict) -> str:
+    """What an entry takes out, in a few words."""
+    if entry["quantities"] == ROWS:
+        return "Rows about " + ", ".join(entry["rows"]) + ", both tools"
+    if "zmx_sha256" in entry:
+        return f"The export {entry['zmx_sha256'][:8]}, every comparison"
+    scope = "every comparison" if entry["quantities"] == ALL else "no Strehl ratio, PSF or MTF"
+    return f"{', '.join(entry['fields'])}: {scope}"
+
+
 def load_results(path: Path, design_dir: Path) -> dict:
     """A design's ``zemax_comparison.json``, without its retired cases (``without_retired``)."""
     return without_retired(json.loads(path.read_text(encoding="utf-8")), design_dir)
@@ -201,10 +253,7 @@ def note_html(design_dir: Path) -> str:
     if not found:
         return ""
     items = "".join(
-        f"<li>{html.escape(', '.join(entry['fields']))}: "
-        f"{'every comparison' if entry['quantities'] == ALL else 'no Strehl ratio, PSF or MTF'}"
-        f". {html.escape(entry['reason'])}</li>"
-        for entry in found
+        f"<li>{html.escape(_what(entry))}. {html.escape(entry['reason'])}</li>" for entry in found
     )
     return (
         '<div class="retired"><p class="src"><b>Not scored here, at any date</b> '

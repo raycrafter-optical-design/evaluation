@@ -752,6 +752,11 @@
 "result": "match",
 "route_b": 0.0001
 },
+"optiland|from_zemax/twinkle_collection|Footprint on the detector, every field": {
+"delta": 1.288293027812415e-09,
+"result": "match",
+"route_b": 1e-06
+},
 "optiland|from_zemax/twinkle_collection|Largest ray radius on every surface": {
 "delta": 8.392964545578252e-08,
 "result": "match",
@@ -801,6 +806,11 @@
 "delta": 3.449060505256174e-07,
 "result": "match",
 "route_b": 1e-06
+},
+"optiland|from_zemax/twinkle_collection|Share of the light that gets through": {
+"delta": 0.0,
+"result": "match",
+"route_b": 0.0
 },
 "optiland|from_zemax/twinkle_excitation|Best focus, every galvo angle": {
 "delta": 0.0,
@@ -9642,126 +9652,6 @@
 "result": "match",
 "route_b": 0.001
 },
-"raycrafter|from_raycrafter/plate_tilt_in_water|Chief ray at the image, every field": {
-"delta": 1.4732215447565977e-07,
-"result": "match",
-"route_b": 1e-06
-},
-"raycrafter|from_raycrafter/plate_tilt_in_water|Focal length and f-number": {
-"delta": 4.22799906196758e-07,
-"result": "match",
-"route_b": 0.0001
-},
-"raycrafter|from_raycrafter/plate_tilt_in_water|MTF (all wavelengths), cutoff frequency, every field": {
-"delta": 0.632850659578077,
-"result": "match",
-"route_b": 2.0
-},
-"raycrafter|from_raycrafter/plate_tilt_in_water|MTF (all wavelengths), every field": {
-"delta": 0.013357219058890347,
-"result": "partial",
-"route_b": 0.005
-},
-"raycrafter|from_raycrafter/plate_tilt_in_water|MTF (one wavelength), cutoff frequency, every field": {
-"delta": 0.632850659578077,
-"result": "match",
-"route_b": 2.0
-},
-"raycrafter|from_raycrafter/plate_tilt_in_water|MTF (one wavelength), every field": {
-"delta": 0.013357219058890347,
-"result": "partial",
-"route_b": 0.005
-},
-"raycrafter|from_raycrafter/plate_tilt_in_water|Plate: RMS spot radius": {
-"delta": 3.72897803831578e-06,
-"result": "match",
-"route_b": 1.0
-},
-"raycrafter|from_raycrafter/plate_tilt_in_water|Plate: RMS spot x width": {
-"delta": 9.734956735615775e-06,
-"result": "match",
-"route_b": 1.0
-},
-"raycrafter|from_raycrafter/plate_tilt_in_water|Plate: RMS spot y width": {
-"delta": 1.176924127458964e-05,
-"result": "match",
-"route_b": 1.0
-},
-"raycrafter|from_raycrafter/plate_tilt_in_water|Plate: Zernike defocus and astigmatism (Z4, Z5, Z6)": {
-"delta": 0.002516716680645459,
-"result": "partial",
-"route_b": 0.001
-},
-"raycrafter|from_raycrafter/plate_tilt_in_water|Plate: chief ray's landing point (x, y)": {
-"delta": 1.4732215447565977e-07,
-"result": "match",
-"route_b": 0.001
-},
-"raycrafter|from_raycrafter/plate_tilt_in_water|RMS spot against focus, every field": {
-"delta": 5.118479410251346e-06,
-"result": "match",
-"route_b": 0.1
-},
-"raycrafter|from_raycrafter/plate_tilt_in_water|RMS spot radius, every field": {
-"delta": 0.0,
-"result": "match",
-"route_b": 0.1
-},
-"raycrafter|from_raycrafter/plate_tilt_in_water|RMS wavefront, every field": {
-"delta": 4.5107364510244e-08,
-"result": "match",
-"route_b": 0.001
-},
-"raycrafter|from_raycrafter/plate_tilt_in_water|Ray fans, tangential and sagittal": {
-"delta": 2.2840181301830853e-08,
-"result": "match",
-"route_b": 1e-06
-},
-"raycrafter|from_raycrafter/plate_tilt_in_water|Rays at the image, ray by ray: position": {
-"delta": 1.6518361078965427e-07,
-"result": "match",
-"route_b": 1e-06
-},
-"raycrafter|from_raycrafter/plate_tilt_in_water|Rays at the image, ray by ray: slope": {
-"delta": 1.7505994570621297e-09,
-"result": "match",
-"route_b": 1e-08
-},
-"raycrafter|from_raycrafter/plate_tilt_in_water|Refractive index of each glass": {
-"delta": 4.1666079475533024e-09,
-"result": "match",
-"route_b": 1e-06
-},
-"raycrafter|from_raycrafter/plate_tilt_in_water|Share of the pupil's rays that get through the apertures": {
-"delta": 0.0,
-"result": "match",
-"route_b": 0.5
-},
-"raycrafter|from_raycrafter/plate_tilt_in_water|Strehl ratio, every field": {
-"delta": 1.773744234027149e-05,
-"result": "match",
-"route_b": 0.005
-},
-"raycrafter|from_raycrafter/plate_tilt_in_water|Surfaces: curvatures and conics": {
-"delta": 0.0,
-"result": "match",
-"route_b": 1e-12
-},
-"raycrafter|from_raycrafter/plate_tilt_in_water|Surfaces: thicknesses, gaps and semi-diameters": {
-"delta": 7.105427357601002e-15,
-"result": "match",
-"route_b": 1e-09
-},
-"raycrafter|from_raycrafter/plate_tilt_in_water|Zemax reads the aperture, fields, wavelength and afocal setting that were meant": {
-"delta": 0.0,
-"result": "match",
-"route_b": 0.0
-},
-"raycrafter|from_raycrafter/plate_tilt_in_water|Zernike terms Z2 to Z21 (Zernike Standard)": {
-"delta": 5.465022434592015e-08,
-"result": "match",
-"route_b": 0.001
-},
 "raycrafter|from_raycrafter/refractor_achromat_12in_f4|Chief ray at the image, every field": {
 "delta": 1.7763568394002505e-15,
 "result": "match",
@@ -12792,6 +12682,16 @@
 "result": "match",
 "route_b": 0.0001
 },
+"raycrafter|from_zemax/twinkle_collection|Footprint on the detector, every field": {
+"delta": 1.2882885869203164e-09,
+"result": "match",
+"route_b": 1e-06
+},
+"raycrafter|from_zemax/twinkle_collection|Footprint on the surfaces that matter, fields with no ray stopped": {
+"delta": 5.8632828147835166e-08,
+"result": "match",
+"route_b": 0.01
+},
 "raycrafter|from_zemax/twinkle_collection|RMS spot against field": {
 "delta": 0.0,
 "result": "match",
@@ -12826,11 +12726,6 @@
 "delta": 0.0,
 "result": "match",
 "route_b": 0.5
-},
-"raycrafter|from_zemax/twinkle_collection|Wavefront against Zemax's Wavefront Map, node by node, every field": {
-"delta": 0.0013674488680389851,
-"result": "match",
-"route_b": 0.005
 },
 "raycrafter|from_zemax/twinkle_excitation|As authored: galvo scan: RMS spot": {
 "delta": 0.0,

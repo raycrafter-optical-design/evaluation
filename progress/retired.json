@@ -1,5 +1,5 @@
 {
- "description": "Comparisons taken out of every score, at every date, because they mean nothing as set up (evaluation_tools/retired.py; evaluation #225, WP3c). quantities: all (the field is gone) or diffraction (its Strehl ratio, PSF and diffraction MTF). kind: a, a field we added that is not realistic use; b, kept on purpose to test something else.",
+ "description": "Comparisons taken out of every score, at every date, because they mean nothing as set up (evaluation_tools/retired.py; evaluation #225, WP3c). quantities: all (the field is gone; with zmx_sha256 and no fields, the whole export) or diffraction (its Strehl ratio, PSF and diffraction MTF) or rows (every row of either tool whose title has one of the words in rows; WP3d). kind: a, a field we added that is not realistic use; b, kept on purpose to test something else.",
  "retired": [
   {
    "design": "from_zemax/thorlabs_oap_MPD129-G01",
@@ -158,6 +158,31 @@
    "quantities": "diffraction",
    "kind": "b",
    "reason": "A cylinder makes a line focus, not a point: against a sphere the wavefront is 327 waves RMS in Zemax, so no Strehl ratio means anything. The rays and spots are compared.",
+   "date": "2026-12-23"
+  },
+  {
+   "design": "from_raycrafter/plate_tilt_in_water",
+   "zmx_sha256": "4285ed8bd33d3adb31568d835c9ec4b0419abaeb952c21525e2d525481db7a86",
+   "quantities": "all",
+   "kind": "a",
+   "reason": "Not realistic use: the window turned 20 degrees, 1 mm from focus, where Zemax gives 2.75 waves RMS and a Strehl ratio of 0.001. Replaced by 6 degrees at the focus (about 0.22 waves RMS); Zemax's run of it is pending.",
+   "date": "2026-12-23"
+  },
+  {
+   "design": "from_zemax/twinkle_collection",
+   "rows": [
+    "wavefront",
+    "zernike",
+    "opd",
+    "strehl",
+    "mtf",
+    "psf",
+    "huygens",
+    "diffraction"
+   ],
+   "quantities": "rows",
+   "kind": "a",
+   "reason": "A collection optic forms no image, so its wavefront (300 to 940 waves) means nothing. It is scored on the light that reaches the detector and the size of its footprints instead.",
    "date": "2026-12-23"
   }
  ]

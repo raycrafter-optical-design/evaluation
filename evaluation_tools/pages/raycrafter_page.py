@@ -536,6 +536,9 @@ def build_design(design_dir: Path, write: bool = True) -> dict:
         # an older export was run, and moved to superseded/ when RayCrafter wrote a new one
         return entry | {"new_export": (design_dir / "superseded").is_dir()}
     results = retired.load_results(path, design_dir)  # progress/retired.json, at every date
+    if retired.export_retired(results, design_dir):
+        # an export replaced by a realistic one: not scored at any date, as if never run
+        return entry | {"new_export": True}
     conditions = conditions_of(
         design, results, reference=design_dir / "Zemax_reference_output" / "as_exported"
     )
