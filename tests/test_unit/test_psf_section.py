@@ -5,7 +5,6 @@ import numpy as np
 import pytest
 
 from evaluation_tools.pages.psf_caption import (
-    OPTILAND_ISSUE,
     has_ideal_lens,
     optiland_caption,
     raycrafter_caption,
@@ -117,7 +116,7 @@ def test_the_optiland_caption_says_optiland_only_and_links_the_ideal_lens_issue_
     text = optiland_caption(True, "fig-psf_section")
 
     assert text.startswith("Optiland only (not RayCrafter)")
-    assert f'href="{OPTILAND_ISSUE}"' in text
+    assert "ideal-lens problem (issue 3)" in text  # named on the page by problem_names
     assert 'href="#fig-psf_section"' in text
 
 

@@ -59,10 +59,15 @@ def test_the_vendor_file_stays_a_failing_row_without_the_archive(tmp_path):
     assert "vendor/" in row["note"]
 
 
-def test_issue_24_is_named_only_where_the_light_meets_a_mirror():
-    assert "issue 24" in zemax_run_cases.grid_distortion_note([{"folded": True}])
-    assert "issue 24" in zemax_run_cases.grid_distortion_note([{}])  # recorded before "folded"
-    assert "not issue 24" in zemax_run_cases.grid_distortion_note([{"folded": False}])
+def test_the_fold_is_named_only_where_the_light_meets_a_mirror():
+    # Issue 24 was fixed in Optiland 0.7.0: the note no longer blames it (#225)
+    for systems in ([{"folded": True}], [{}]):  # {}: recorded before "folded"
+        note = zemax_run_cases.grid_distortion_note(systems)
+        assert "evaluation #231" in note and "evaluation #232" in note
+        assert "issue 24" not in note
+    unfolded = zemax_run_cases.grid_distortion_note([{"folded": False}])
+    assert "No fold here" in unfolded and "evaluation #232" in unfolded
+    assert "evaluation #231" not in unfolded
 
 
 def test_surrogate_limits_apply_only_inside_the_block():
@@ -161,9 +166,10 @@ def test_a_black_box_page_shows_the_layouts_then_raycrafter_then_optiland(tmp_pa
 
 
 def test_the_rms_spot_rows_name_the_ignored_gaussian_beam():
-    # A Zemax file with a Gaussian beam read by Optiland, which drops it (evaluation #117)
+    # A Zemax file with a Gaussian beam read by Optiland, which drops it (problem 46, tracked in
+    # evaluation #117; the note cited "issue 117", a problem that does not exist)
     dropped = [{"zemax_apodized": True, "optiland_apodized": False}]
-    assert "issue 117" in zemax_run_cases.apodization_ignored_note(dropped)
+    assert "issue 46" in zemax_run_cases.apodization_ignored_note(dropped)
     # The surrogate's system is given the beam by hand; an evenly lit file has nothing to say
     for system in ({"zemax_apodized": True, "optiland_apodized": True}, {"zemax_apodized": False}):
         assert zemax_run_cases.apodization_ignored_note([system]) == ""

@@ -1,0 +1,9 @@
+{
+ "description": "Rows that do not match Zemax and have no cause recorded (test_causes_recorded.py): tool|kind/design|row title, with the reason. The list may only shrink: give a row a cause in its design.json (not_working[].rows) and remove it here.",
+ "exceptions": {
+  "raycrafter|from_raycrafter/objective_olympus_lumplfln40xw|Zemax reads the aperture, fields, wavelength and afocal setting that were meant": "Zemax aborts its RMS spot, RMS wavefront and Strehl field analyses on the export ('Computation aborted; invalid results!'); whether the export or Zemax is at fault is not located, and no issue investigates it yet.",
+  "raycrafter|from_raycrafter/objective_olympus_lumplfln40xw|Footprint at surface 1 (front face (the lens in the water)): rim rays, one by one": "The two programs get different rim rays to the front face (84 against 76 at field 3); the page names no cause and no issue investigates it.",
+  "raycrafter|from_raycrafter/objective_olympus_xlumplfln20xw|Zemax reads the aperture, fields, wavelength and afocal setting that were meant": "As for objective_olympus_lumplfln40xw: Zemax aborts its RMS field analyses on the export; not located.",
+  "raycrafter|from_raycrafter/objective_olympus_xlumplfln20xw|Footprint at surface 1 (front face (the lens in the water)): rim rays, one by one": "The two programs get different rim rays to the front face (78 against 95 at field 2, 59 against 85 at field 3); the page names no cause and no issue investigates it."
+ }
+}

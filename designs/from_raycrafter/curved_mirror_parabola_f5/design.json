@@ -15,5 +15,18 @@
  ],
  "lede": "A concave parabolic mirror at F/5, traced unfolded by RayCrafter and by real reflection in Zemax. Since raycrafter #390 (rims inclusive to 1e-9 mm) both stop the same 37 rays at the rim off axis, and rays and spots match. The RMS wavefront at the nodes of Zemax's Wavefront Map matches too. Partial: the MTF (0.0053).",
  "findings": [],
- "compare_seidel": true
+ "compare_seidel": true,
+ "not_working": [
+  {
+   "what": "MTF (Partial).",
+   "cause": "Not located (<a href=\"https://github.com/raycrafter-optical-design/evaluation/issues/141\">evaluation #141</a>).",
+   "ref": "evaluation #141",
+   "rows": {
+    "raycrafter": [
+     "MTF (one wavelength), every field",
+     "MTF (all wavelengths), every field"
+    ]
+   }
+  }
+ ]
 }

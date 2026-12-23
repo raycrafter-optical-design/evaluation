@@ -21,13 +21,29 @@
    "what": "Optiland: wavefront, PSF and Strehl with the galvo tilted.",
    "detail": "Refused. With the galvo straight they run, and the OPD agrees with Zemax.",
    "cause": "Optiland's paraxial engine (issue 8; upstream roadmap #865).",
-   "issue": "8"
+   "issue": "8",
+   "rows": {
+    "optiland": [
+     "Wavefront with the galvo tilted"
+    ]
+   }
   },
   {
    "what": "Optiland: galvo angles on import.",
    "detail": "Only configuration 1 loads, so the other galvo angles are lost with no message unless our workaround writes each angle into the file first.",
    "cause": "Optiland's Zemax reader drops multi-configuration data (issue 7). Tilted surfaces (issue 5) are read since 0.7.0.",
    "issue": "7"
+  },
+  {
+   "what": "RayCrafter: MTF on the curved image (Partial).",
+   "cause": "Not located (<a href=\"https://github.com/raycrafter-optical-design/evaluation/issues/141\">evaluation #141</a>).",
+   "ref": "evaluation #141",
+   "rows": {
+    "raycrafter": [
+     "Curved image, as in the file: MTF plot (one wavelength)",
+     "Curved image, as in the file: MTF plot (all wavelengths)"
+    ]
+   }
   }
  ]
 }

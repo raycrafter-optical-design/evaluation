@@ -14,5 +14,17 @@
   0.55
  ],
  "lede": "A collimating off-axis parabola that is the stop the fields fill: the same rays must pass and land in the same places in Zemax as in RayCrafter (zemax_analyses.md).",
- "findings": []
+ "findings": [],
+ "not_working": [
+  {
+   "what": "Divergence of the light leaving the stopped fields (Fail).",
+   "cause": "A relative difference between two near-zero divergences, not a difference in the rays, which agree one by one (<a href=\"https://github.com/raycrafter-optical-design/raycrafter/issues/406\">raycrafter #406</a>).",
+   "ref": "raycrafter #406",
+   "rows": {
+    "raycrafter": [
+     "Divergence of the leaving light, fields with rays stopped, against Zemax's own rays"
+    ]
+   }
+  }
+ ]
 }

@@ -25,25 +25,55 @@
  "optiland_version": "0.7.1",
  "source": "https://www.thorlabs.com/item/LSM54-850",
  "raycrafter": "built from parts in RayCrafter and compared with our Zemax run",
- "lede": "The LSM54-850 black box with two lenses added behind it. RayCrafter, built from parts: rays within 7.3e-11 mm of Zemax's, the same 46 of 331 stopped at 14.5 deg; only the MTF is partial (0.006). Seidel sums: none for a box, not scored (Zemax warns its table is invalid). Optiland refuses the vendor's file; its surrogate fails OPD, Zernike, MTF and the paraxial numbers (issue 45).<!--more-->Evaluation #34. RayCrafter is given the box as a part (vendor Whitebox) and the lenses from its Thorlabs catalogue at Zemax's positions (<code>design.json</code>, <code>raycrafter_lenses</code>; <code>blackbox/raycrafter_bench.py</code>); the first ACT508-500-B is turned round, so the crown sides of the pair face. Its packaged surrogate is the one validated here (SHA-256 on the RayCrafter section). Evaluation #34. The vendor's file is not changed on disk: <code>make_zemax_reference.py</code> inserts the lenses (<code>inserted_surfaces</code> in <code>zemax_analyses.json</code>), and Optiland is built from Zemax's record of the result. The lenses are from SMOD4.5's file (an ACT508-500-B pair and an AC508-075-B), each with its rim. The OPD fails because Optiland's paraxial trace passes through the box, which puts its exit pupil, and so its reference sphere, in the wrong place; with this much aberration that matters.",
+ "lede": "The LSM54-850 black box with two lenses behind it. RayCrafter, built from parts: rays within 7.3e-11 mm of Zemax's, the same 46 of 331 stopped at 14.5 deg; only the MTF is partial (0.006). Seidel sums are not scored (Zemax warns its table is invalid). Optiland refuses the vendor's file; its surrogate fails OPD, Zernike, MTF and the paraxial numbers (issue 45).<!--more-->Evaluation #34. RayCrafter is given the box as a part (vendor Whitebox) and the lenses from its Thorlabs catalogue at Zemax's positions (<code>design.json</code>, <code>raycrafter_lenses</code>; <code>blackbox/raycrafter_bench.py</code>); the first ACT508-500-B is turned round, so the crown sides of the pair face. Its packaged surrogate is the one validated here (SHA-256 on the RayCrafter section). Evaluation #34. The vendor's file is not changed on disk: <code>make_zemax_reference.py</code> inserts the lenses (<code>inserted_surfaces</code> in <code>zemax_analyses.json</code>), and Optiland is built from Zemax's record of the result. The lenses are from SMOD4.5's file (an ACT508-500-B pair and an AC508-075-B), each with its rim. The OPD fails because Optiland's paraxial trace passes through the box, which puts its exit pupil, and so its reference sphere, in the wrong place; with this much aberration that matters.",
  "not_working": [
   {
    "what": "Optiland: OPD, Zernike coefficients, MTF and RMS wavefront.",
    "detail": "OPD up to 1.25 waves off; RMS wavefront within 10 %, so partial. With Zemax's exit pupil given to Optiland, the OPD agrees.<!--more-->Optiland's reference sphere runs from the image point to the paraxial exit pupil. Its paraxial trace passes straight through the box, so the exit pupil is in the wrong place. The box alone focuses almost perfectly and this does not show; here the focusing lens's spherical aberration makes it matter. Checked by giving Optiland Zemax's exit pupil (evaluation #119).",
    "cause": "Optiland's paraxial tracer ignores a surface's interaction model (issue 45).",
-   "issue": "45"
+   "issue": "45",
+   "rows": {
+    "optiland": [
+     "OPD of every ray",
+     "Zernike coefficients (37 standard)",
+     "MTF, tangential and sagittal, every field",
+     "RMS wavefront against field, from Optiland's OPD"
+    ]
+   }
   },
   {
    "what": "Optiland: focal length, f-number, exit pupil and Seidel coefficients.",
    "detail": "Wrong: focal length 806 mm against Zemax's -16.14 mm, and the Seidel sums 0.7564 mm off. Every real-ray quantity, which is what the surrogate is, agrees.<!--more-->Optiland's paraxial tracer passes paraxial rays straight through a surface with a custom interaction model, so the box has no power in it and only the inserted lenses count.",
    "cause": "Optiland's paraxial tracer ignores a surface's interaction model (issue 45).",
-   "issue": "45"
+   "issue": "45",
+   "rows": {
+    "optiland": [
+     "Focal length, f-number, exit pupil",
+     "Seidel coefficients, sizes"
+    ]
+   }
   },
   {
    "what": "Optiland: the vendor's file as authored.",
    "detail": "Refused: <code>ValueError: Unsupported Zemax surface type: blackbox</code>. This page therefore compares the surrogate, not the file.<!--more-->The lens file is read out of the vendor's archive without Zemax (<code>from_zemax/zar_file.py</code>).",
    "cause": "a black box is encrypted, so no reader outside Zemax can trace it; that is why the surrogate exists (evaluation #26).",
-   "issue": ""
+   "issue": "",
+   "ref": "evaluation #26",
+   "rows": {
+    "optiland": [
+     "Import of the vendor's file as authored"
+    ]
+   }
+  },
+  {
+   "what": "RayCrafter: MTF (Partial).",
+   "cause": "Not located (<a href=\"https://github.com/raycrafter-optical-design/evaluation/issues/141\">evaluation #141</a>).",
+   "ref": "evaluation #141",
+   "rows": {
+    "raycrafter": [
+     "MTF plot (one wavelength)"
+    ]
+   }
   }
  ]
 }

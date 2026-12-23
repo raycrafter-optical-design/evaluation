@@ -61,16 +61,22 @@ def joined(note: str, design_note: str | None) -> str:
 
 
 def grid_distortion_note(field_systems: list[dict]) -> str:
-    """Why Optiland's grid distortion differs from Zemax's, where its f-tan curve need not.
+    """Why Optiland's grid distortion differs from Zemax's.
 
-    Issue 24 (global axes read after a fold) explains it only where the light meets a mirror. A
-    comparison written before ``folded`` was recorded is taken to be folded, as before.
+    The fault of issue 24 (global axes read after a fold) was fixed in Optiland 0.7.0. What is
+    left is not located: about 1 to 2 % of the largest distortion on every design, folded or
+    not (evaluation #232). Behind a fold Optiland's f-tan distortion differs too, and matches
+    with the fold taken out (evaluation #231). A comparison written before ``folded`` was
+    recorded is taken to be folded, as before.
     """
     if any(system.get("folded", True) for system in field_systems):
-        return "After a fold, x is read in global axes (issue 24)"
+        return (
+            "Not located (evaluation #232). Behind a fold Optiland's f-tan distortion differs "
+            "too, and matches unfolded (evaluation #231)"
+        )
     return (
-        "No fold here, so not issue 24. Optiland's f-tan distortion of the same rays is the row "
-        "above; the cause of this difference is not located"
+        "No fold here. Optiland's f-tan distortion of the same rays is the row above; the cause "
+        "of this difference is not located (evaluation #232)"
     )
 
 
@@ -401,6 +407,6 @@ def apodization_ignored_note(field_systems: list[dict]) -> str:
     if any(s.get("zemax_apodized") and not s.get("optiland_apodized") for s in field_systems):
         return (
             "Zemax weights each ray by the file's Gaussian beam (GFAC); Optiland's reader ignores "
-            "it and lights the pupil evenly (issue 117)"
+            "it and lights the pupil evenly (issue 46)"
         )
     return ""

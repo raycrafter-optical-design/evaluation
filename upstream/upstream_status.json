@@ -1,296 +1,398 @@
 {
- "description": "Where each numbered problem of upstream/optiland_issues_found.md stands, for the page upstream/index.html. status is one of unfiled (draft ready), filed (an upstream issue or PR is open), accepted (a maintainer acknowledged it), merged (an upstream PR fixing it is merged, whether from our report or already there); overview is not a report. The upstream links come from upstream_issues.json. A problem absent here counts as unfiled. An unfiled problem also has found (the date it was first written up), complexity (low, medium, high: the work left to file or fix it) and importance (low, medium, high: how far it can mislead a user), by which the page sorts. Edit here; build_summary.py reads it.",
+ "description": "Where each numbered problem of upstream/optiland_issues_found.md stands, for the page upstream/index.html. status is one of unfiled (draft ready), filed (an upstream issue or PR is open), accepted (a maintainer acknowledged it), merged (an upstream PR fixing it is merged, whether from our report or already there); overview is not a report. The upstream links come from upstream_issues.json. A problem absent here counts as unfiled. An unfiled problem also has found (the date it was first written up), complexity (low, medium, high: the work left to file or fix it) and importance (low, medium, high: how far it can mislead a user), by which the page sorts. Edit here; build_summary.py reads it. name is the problem's short visible name on every page and kind what sort of problem it is (optics: a wrong number; file: reading or writing a Zemax file), both read by evaluation_tools/problem_names.py; upstream, where given, is the upstream issue the pages name it by (else the first issue in upstream_issues.json).",
  "statuses": {
   "1": {
    "status": "merged",
-   "note": "Real-ray path fixed by commit a9e544a2 (#1109; the PR page is gone), released in 0.7.0; the paraxial path is open in #1210."
+   "note": "Real-ray path fixed by commit a9e544a2 (#1109; the PR page is gone), released in 0.7.0; the paraxial path is open in #1210.",
+   "name": "ideal lens after a mirror",
+   "kind": "optics"
   },
   "2": {
    "status": "filed",
-   "note": "Open in #1210."
+   "note": "Open in #1210.",
+   "name": "paraxial trace after a fold",
+   "kind": "optics"
   },
   "3": {
    "status": "accepted",
-   "note": "#1248 taken by the maintainer (2026-11-26); our proposed fix is posted there."
+   "note": "#1248 taken by the maintainer (2026-11-26); our proposed fix is posted there.",
+   "name": "ideal-lens path off axis",
+   "kind": "optics"
   },
   "4": {
    "status": "accepted",
-   "note": "#1249 (ours) is labelled good first issue; another user offered to take it. No PR yet."
+   "note": "#1249 (ours) is labelled good first issue; another user offered to take it. No PR yet.",
+   "name": "surface comments dropped",
+   "kind": "file"
   },
   "5": {
    "status": "merged",
-   "note": "SCBD read by PR #1266 on main (2026-12-08, released in 0.7.0); #1247 closed. Its other parts were split out: pickups #1254 (problem 6), multi-configuration #1255 (problem 7), warnings #1252."
+   "note": "SCBD read by PR #1266 on main (2026-12-08, released in 0.7.0); #1247 closed. Its other parts were split out: pickups #1254 (problem 6), multi-configuration #1255 (problem 7), warnings #1252.",
+   "name": "surface tilts ignored",
+   "kind": "file"
   },
   "6": {
    "status": "merged",
-   "note": "Split out of #1247 (closed) as #1254; pickups are read since another user's PR #1388, released in 0.7.0."
+   "note": "Split out of #1247 (closed) as #1254; pickups are read since another user's PR #1388, released in 0.7.0.",
+   "name": "pickups ignored",
+   "kind": "file"
   },
   "7": {
    "status": "filed",
-   "note": "Split out of #1247 (closed) as #1255, open."
+   "note": "Split out of #1247 (closed) as #1255, open.",
+   "name": "configurations dropped",
+   "kind": "file"
   },
   "8": {
    "status": "filed",
-   "note": "Roadmap #865 has our comment; also #1210."
+   "note": "Roadmap #865 has our comment; also #1210.",
+   "name": "no wavefront when tilted",
+   "kind": "optics"
   },
   "9": {
    "status": "unfiled",
    "note": "Draft ready; the evaluation issue says not to file yet.",
    "found": "2026-11-25",
    "complexity": "high",
-   "importance": "low"
+   "importance": "low",
+   "name": "2D drawing of folds",
+   "kind": "optics"
   },
   "10": {
    "status": "unfiled",
    "note": "Draft ready; the evaluation issue says not to file yet.",
    "found": "2026-11-25",
    "complexity": "high",
-   "importance": "low"
+   "importance": "low",
+   "name": "3D viewer of folds",
+   "kind": "optics"
   },
   "11": {
    "status": "unfiled",
    "note": "Draft ready (found in RayCrafter, 2026-11-29).",
    "found": "2026-11-29",
    "complexity": "medium",
-   "importance": "low"
+   "importance": "low",
+   "name": "no way to ask what data a glass has",
+   "kind": "file"
   },
   "12": {
    "status": "merged",
-   "note": "Our report #1258; fixed by another user's PR #1274 on main (2026-12-06), released in 0.7.0."
+   "note": "Our report #1258; fixed by another user's PR #1274 on main (2026-12-06), released in 0.7.0.",
+   "name": "FFT MTF cutoff",
+   "kind": "optics"
   },
   "13": {
    "status": "merged",
-   "note": "Found already fixed on main (PR #1181, 2026-11-20); released in 0.7.0."
+   "note": "Found already fixed on main (PR #1181, 2026-11-20); released in 0.7.0.",
+   "name": "toroid parameters read one place late",
+   "kind": "file"
   },
   "14": {
    "status": "unfiled",
    "note": "Draft ready.",
    "found": "2026-12-01",
    "complexity": "low",
-   "importance": "low"
+   "importance": "low",
+   "name": "writer omits a fixed semi-diameter",
+   "kind": "file"
   },
   "15": {
    "status": "merged",
    "note": "Our report #1383 and our PR #1384, merged 2026-12-17; released in 0.7.0.",
    "found": "2026-12-01",
    "complexity": "low",
-   "importance": "low"
+   "importance": "low",
+   "name": "writer saves UTF-8",
+   "kind": "file"
   },
   "16": {
    "status": "merged",
-   "note": "Fixed on main, released in 0.7.0; no PR recorded here."
+   "note": "Fixed on main, released in 0.7.0; no PR recorded here.",
+   "name": "floating stop size",
+   "kind": "file"
   },
   "17": {
    "status": "merged",
-   "note": "Our report #1261; fixed by PR #1262 on main (2026-12-01), released in 0.7.0."
+   "note": "Our report #1261; fixed by PR #1262 on main (2026-12-01), released in 0.7.0.",
+   "name": "SF5, SF10, SF11 data",
+   "kind": "file"
   },
   "18": {
    "status": "merged",
-   "note": "Found already fixed on main (PR #1192, 2026-11-17); released in 0.7.0."
+   "note": "Found already fixed on main (PR #1192, 2026-11-17); released in 0.7.0.",
+   "name": "ray missing an asphere",
+   "kind": "optics"
   },
   "19": {
    "status": "merged",
-   "note": "Our report #1356 and our PR #1358, merged 2026-12-17 after a rebase onto master; released in 0.7.0."
+   "note": "Our report #1356 and our PR #1358, merged 2026-12-17 after a rebase onto master; released in 0.7.0.",
+   "name": "writer drops tiny aspheric terms",
+   "kind": "file"
   },
   "20": {
    "status": "merged",
-   "note": "Found already fixed on main (PR #1131, 2026-11-10); released in 0.7.0."
+   "note": "Found already fixed on main (PR #1131, 2026-11-10); released in 0.7.0.",
+   "name": "asphere r² term",
+   "kind": "optics"
   },
   "21": {
    "status": "merged",
-   "note": "Fixed on main (#931/PR #954, #928/PRs #929, #1017); released in 0.7.0."
+   "note": "Fixed on main (#931/PR #954, #928/PRs #929, #1017); released in 0.7.0.",
+   "name": "SQAP and semi-diameters skipped",
+   "kind": "file"
   },
   "22": {
    "status": "merged",
-   "note": "Our issue #1250; fixed by another user's PR #1256 on main (2026-12-02), released in 0.7.0."
+   "note": "Our issue #1250; fixed by another user's PR #1256 on main (2026-12-02), released in 0.7.0.",
+   "name": "Material() is slow",
+   "kind": "optics"
   },
   "23": {
    "status": "merged",
    "note": "GCAT fixed on main by PR #942 (not ours, merged 2026-10-14). PARM 2: our report #1381 and our PR #1382, merged 2026-12-17. Both released in 0.7.0.",
    "found": "2026-12-01",
    "complexity": "low",
-   "importance": "medium"
+   "importance": "medium",
+   "name": "writer names no glass catalogue",
+   "kind": "file"
   },
   "24": {
    "status": "merged",
    "note": "Our report #1298; fixed by our PR #1299 on main (2026-12-09), released in 0.7.0. PR #1217 fixed the related GridDistortion fault.",
    "found": "2026-12-01",
    "complexity": "low",
-   "importance": "high"
+   "importance": "high",
+   "name": "field curvature after a fold",
+   "kind": "optics"
   },
   "25": {
    "status": "merged",
    "note": "Our report #1370 and our PR #1372, merged 2026-12-17 (Schott's catalogue formula); released in 0.7.0.",
    "found": "2026-12-02",
    "complexity": "low",
-   "importance": "medium"
+   "importance": "medium",
+   "name": "B270 glass table",
+   "kind": "file"
   },
   "26": {
    "status": "merged",
    "note": "Reported by another user as #1288; fixed by our PR #1301 on main (2026-12-09), released in 0.7.0.",
    "found": "2026-12-02",
    "complexity": "low",
-   "importance": "high"
+   "importance": "high",
+   "name": "Seidel of aspheres",
+   "kind": "optics"
   },
   "27": {
    "status": "merged",
    "note": "Our report #1293; fixed by our PR #1295 on main (2026-12-09), released in 0.7.0. Fields of type real_image_height were #1306, fixed by PR #1332, also in 0.7.0.",
    "found": "2026-12-02",
    "complexity": "low",
-   "importance": "high"
+   "importance": "high",
+   "name": "heights taken as degrees",
+   "kind": "optics"
   },
   "28": {
    "status": "merged",
-   "note": "Our report #1285; fixed by our PR #1286 on main (2026-12-08), released in 0.7.0."
+   "note": "Our report #1285; fixed by our PR #1286 on main (2026-12-08), released in 0.7.0.",
+   "name": "ignored surfaces traced",
+   "kind": "file"
   },
   "29": {
    "status": "unfiled",
    "note": "Draft ready; cause not located.",
    "found": "2026-12-02",
    "complexity": "high",
-   "importance": "medium"
+   "importance": "medium",
+   "name": "afocal wavefront sign",
+   "kind": "optics"
   },
   "30": {
    "status": "unfiled",
    "note": "Draft ready; cause not located.",
    "found": "2026-12-02",
    "complexity": "high",
-   "importance": "medium"
+   "importance": "medium",
+   "name": "exit pupil at the image",
+   "kind": "optics"
   },
   "31": {
    "status": "unfiled",
    "note": "Draft ready; the write side is not yet checked in Zemax.",
    "found": "2026-12-02",
    "complexity": "medium",
-   "importance": "low"
+   "importance": "low",
+   "name": "model glass dispersion",
+   "kind": "file"
   },
   "32": {
    "status": "merged",
    "note": "Our report #1428 and PR #1429, merged and released in 0.7.1 (2026-12-22): a glass Optiland lacks is refused, not made n = 1.5.",
    "found": "2026-12-03",
    "complexity": "medium",
-   "importance": "high"
+   "importance": "high",
+   "name": "glass not in catalogues",
+   "kind": "file",
+   "upstream": "#1428"
   },
   "33": {
    "status": "overview",
-   "note": "An overview of four separate problems; it has no report of its own."
+   "note": "An overview of four separate problems; it has no report of its own.",
+   "name": "US08964096-2: four causes"
   },
   "34": {
    "status": "unfiled",
    "note": "Draft ready; search upstream first.",
    "found": "2026-12-03",
    "complexity": "medium",
-   "importance": "high"
+   "importance": "high",
+   "name": "SF3 resolves to LASF35",
+   "kind": "file"
   },
   "35": {
    "status": "unfiled",
    "note": "Draft ready, next to be filed; no duplicate found 2026-12-23. It is why US005899585_Example01P fails off axis.",
    "found": "2026-12-03",
    "complexity": "medium",
-   "importance": "high"
+   "importance": "high",
+   "name": "image-height field aiming",
+   "kind": "optics"
   },
   "36": {
    "status": "unfiled",
    "note": "The double compression is fixed (PR #937, released in 0.7.0); the decenter is not.",
    "found": "2026-12-04",
    "complexity": "medium",
-   "importance": "high"
+   "importance": "high",
+   "name": "vignetting factors ignored",
+   "kind": "file"
   },
   "37": {
    "status": "unfiled",
    "note": "Draft ready; related #1252 (warn on skipped keywords).",
    "found": "2026-12-04",
    "complexity": "high",
-   "importance": "low"
+   "importance": "low",
+   "name": "thickness solves ignored",
+   "kind": "file"
   },
   "38": {
    "status": "merged",
    "note": "Our report #1393 and our PR #1394, merged; released in 0.7.0.",
    "found": "2026-12-04",
    "complexity": "medium",
-   "importance": "high"
+   "importance": "high",
+   "name": "file's ray aiming ignored",
+   "kind": "file"
   },
   "39": {
    "status": "merged",
    "note": "Our report #1391 and our PR #1392, merged; released in 0.7.0.",
    "found": "2026-12-04",
    "complexity": "low",
-   "importance": "low"
+   "importance": "low",
+   "name": "FNO() and EPD() return arrays",
+   "kind": "optics"
   },
   "40": {
    "status": "merged",
-   "note": "Our report #1283; fixed by our PR #1284 on main (2026-12-08), released in 0.7.0."
+   "note": "Our report #1283; fixed by our PR #1284 on main (2026-12-08), released in 0.7.0.",
+   "name": "glass catalogue order differs by machine",
+   "kind": "file"
   },
   "41": {
    "status": "merged",
    "note": "Reported by another user (#1303) and fixed by PR #1336 on main (2026-12-11), released in 0.7.0.",
    "found": "2026-12-04",
    "complexity": "low",
-   "importance": "medium"
+   "importance": "medium",
+   "name": "robust aiming crash",
+   "kind": "optics"
   },
   "42": {
    "status": "unfiled",
    "note": "Draft ready.",
    "found": "2026-12-04",
    "complexity": "medium",
-   "importance": "high"
+   "importance": "high",
+   "name": "far side of a sphere",
+   "kind": "optics"
   },
   "43": {
    "status": "merged",
-   "note": "Found already fixed on main; released in 0.7.0."
+   "note": "Found already fixed on main; released in 0.7.0.",
+   "name": "AbbeMaterialE drops V_e",
+   "kind": "file"
   },
   "44": {
    "status": "accepted",
    "note": "Part of #1248, taken by the maintainer (2026-11-26). Our note on the medium case is drafted, not yet posted there.",
    "found": "2026-12-04",
    "complexity": "low",
-   "importance": "medium"
+   "importance": "medium",
+   "name": "ideal lens in a medium",
+   "kind": "optics"
   },
   "45": {
    "status": "unfiled",
    "note": "",
    "found": "2026-12-05",
    "complexity": "high",
-   "importance": "medium"
+   "importance": "medium",
+   "name": "paraxial trace skips the box",
+   "kind": "optics"
   },
   "46": {
    "status": "merged",
    "note": "Our report #1278; fixed by our PR #1279 on main (2026-12-08), released in 0.7.0.",
    "found": "2026-12-05",
    "complexity": "low",
-   "importance": "high"
+   "importance": "high",
+   "name": "apodization ignored on import",
+   "kind": "file"
   },
   "47": {
    "status": "unfiled",
    "note": "",
    "found": "2026-12-05",
    "complexity": "medium",
-   "importance": "low"
+   "importance": "low",
+   "name": "apodized Strehl reference",
+   "kind": "optics"
   },
   "48": {
    "status": "merged",
    "note": "Our #1361 and our fix PR #1362, merged 2026-12-15; released in 0.7.0.",
    "found": "2026-12-05",
    "complexity": "low",
-   "importance": "medium"
+   "importance": "medium",
+   "name": "RMS spot ignores apodization",
+   "kind": "optics"
   },
   "49": {
    "status": "merged",
    "note": "Our report #1418 and fix PR #1419 (raises an error), merged and released in 0.7.1 (2026-12-22).",
    "found": "2026-12-20",
    "complexity": "low",
-   "importance": "low"
+   "importance": "low",
+   "name": "writer drops apertures",
+   "kind": "file"
   },
   "50": {
    "status": "unfiled",
    "note": "",
    "found": "2026-12-22",
    "complexity": "low",
-   "importance": "low"
+   "importance": "low",
+   "name": "asphere warns for rays that miss it",
+   "kind": "optics"
   },
   "51": {
    "status": "merged",
-   "note": "Our PR #1259, merged 2026-12-01; released in 0.7.0."
+   "note": "Our PR #1259, merged 2026-12-01; released in 0.7.0.",
+   "name": "legacy WAVL line",
+   "kind": "file"
   }
  }
 }

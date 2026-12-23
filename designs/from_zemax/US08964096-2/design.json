@@ -17,14 +17,25 @@
   {
    "what": "RayCrafter: the RMS spot against field differs slightly (Partial).",
    "detail": "RMS spot against field up to 0.35 % from Zemax's; every other row matches.<!--more-->RMS spot against field up to 0.35 % from Zemax's (41.3 µm in both at 23 degrees); the rays themselves agree to 0.3 nm, ray by ray, with no pupil point with a ray in one program only. Cause in full: Not located. The RMS spot was about half of Zemax's off axis before <a href=\"https://github.com/raycrafter-optical-design/raycrafter/issues/204\">raycrafter #204</a> aimed at the file's entrance pupil.",
-   "cause": "Not located; the rays themselves agree.",
-   "issue": ""
+   "cause": "Not located; the rays themselves agree (<a href=\"https://github.com/raycrafter-optical-design/evaluation/issues/141\">evaluation #141</a>).",
+   "issue": "",
+   "ref": "evaluation #141",
+   "rows": {
+    "raycrafter": [
+     "RMS spot against field"
+    ]
+   }
   },
   {
    "what": "Optiland: refuses the file.",
    "detail": "Nothing of the file can be compared, so it is one Fail.<!--more-->Optiland 0.7.0 read LASFN8 as a model glass of index 1.5, from the file's placeholder numbers, and nearly every row failed; those numbers are in this repository's history (evaluation #225).",
    "cause": "Its catalogues lack LASFN8 (issue 32).",
-   "issue": ""
+   "issue": "32",
+   "rows": {
+    "optiland": [
+     "Import of the file as authored"
+    ]
+   }
   }
  ],
  "row_notes": {

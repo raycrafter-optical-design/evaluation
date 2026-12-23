@@ -18,5 +18,18 @@
   "- which wavelength each field has (they come back as the angles at the main wavelength, plus an on-axis field for each other wavelength)",
   "- which lenses form an assembly (they come back as separate lenses)",
   "- the instrument's recipe (its inputs: it comes back as plain elements)"
+ ],
+ "not_working": [
+  {
+   "what": "MTF (Partial).",
+   "cause": "Not located (<a href=\"https://github.com/raycrafter-optical-design/evaluation/issues/141\">evaluation #141</a>).",
+   "ref": "evaluation #141",
+   "rows": {
+    "raycrafter": [
+     "MTF (one wavelength), every field",
+     "MTF (all wavelengths), every field"
+    ]
+   }
+  }
  ]
 }

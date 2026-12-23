@@ -14,5 +14,18 @@
   0.55
  ],
  "lede": "Thorlabs' MPD129-G01 imported and exported again with its stop on the mirror surface: off the axis Zemax must give the Thorlabs file's own spot and chief ray (zemax_analyses.md).",
- "findings": []
+ "findings": [],
+ "not_working": [
+  {
+   "what": "MTF on the axis (Partial).",
+   "cause": "Zemax's FFT MTF of the off-axis parabola behaves as for a round pupil; RayCrafter's agrees with a direct Huygens sum (<a href=\"https://github.com/raycrafter-optical-design/raycrafter/issues/409\">raycrafter #409</a>).",
+   "ref": "raycrafter #409",
+   "rows": {
+    "raycrafter": [
+     "MTF (one wavelength), every field",
+     "MTF (all wavelengths), every field"
+    ]
+   }
+  }
+ ]
 }

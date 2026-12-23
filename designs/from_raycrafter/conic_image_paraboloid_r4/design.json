@@ -15,5 +15,30 @@
   "Tangential field curvature: RayCrafter gives where two close rays cross, measured from the image surface. Zemax's number is what the same rays give if the surface's own slope is left out, which matters on a surface this steep. The sagittal curves match."
  ],
  "raycrafter_project": "conic_image_paraboloid_r4.raycrafter",
- "zmx": "conic_image_paraboloid_r4.zmx"
+ "zmx": "conic_image_paraboloid_r4.zmx",
+ "not_working": [
+  {
+   "what": "Tangential field curvature (Partial).",
+   "cause": "Zemax leaves out the image surface's own slope, which matters on a surface this steep; RayCrafter measures from the surface.",
+   "name": "field curvature on a steep image surface",
+   "kind": "definition",
+   "rows": {
+    "raycrafter": [
+     "Field curvature, change from the axis",
+     "Field curvature"
+    ]
+   }
+  },
+  {
+   "what": "MTF (Partial).",
+   "cause": "Not located (<a href=\"https://github.com/raycrafter-optical-design/evaluation/issues/141\">evaluation #141</a>).",
+   "ref": "evaluation #141",
+   "rows": {
+    "raycrafter": [
+     "MTF (one wavelength), every field",
+     "MTF (all wavelengths), every field"
+    ]
+   }
+  }
+ ]
 }

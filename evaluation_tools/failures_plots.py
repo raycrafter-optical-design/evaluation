@@ -1,13 +1,14 @@
 """The three figures of the "Failures by cause" page, drawn with matplotlib on a white plate.
 
-* ``cause_bars``: how many partial and fail rows each cause has (stacked bars);
-* ``heat_map``: quantity (rows) against cause (columns), one grid for fails and one for partials;
+* ``cause_bars``: how many partial and fail rows each kind of cause has (stacked bars);
+* ``heat_map``: quantity (rows) against kind of cause (columns), a grid for fails and one for
+  partials;
 * ``design_matrix``: which designs fail or are partial in which quantity (a dot each).
 
 The colours are the site's: fail is ``style.css``'s ``--bad`` red and partial its ``--warn`` amber
 (a lighter amber, which reads on white where the brown text colour does not). Every cell and dot
 also carries its count or a shape, so nothing rests on colour alone. All take the records built by
-``pages/failures_page.collect`` (``quantity``, ``cause``, ``result``, ``design`` and ``kind``).
+``pages/failures_page.collect`` (``quantity``, ``group``, ``result``, ``design`` and ``kind``).
 """
 
 from __future__ import annotations
@@ -22,7 +23,7 @@ import matplotlib.pyplot as plt  # noqa: E402
 import numpy as np  # noqa: E402
 from matplotlib.colors import LinearSegmentedColormap  # noqa: E402
 
-from evaluation_tools.failure_causes import CAUSES, NONE, QUANTITIES  # noqa: E402
+from evaluation_tools.failure_causes import GROUPS, NONE, QUANTITIES  # noqa: E402
 
 FAIL_COLOUR = "#a32a2a"
 PARTIAL_COLOUR = "#e3a21a"
@@ -40,9 +41,10 @@ def _save(figure: plt.Figure, path: Path) -> None:
 
 
 def used_causes(records: list[dict]) -> list[str]:
-    """The causes that some record has, in the page's order."""
-    present = {record["cause"] for record in records}
-    return [cause for cause in CAUSES if cause in present]
+    """The kinds of cause that some record has (``failure_causes.GROUPS``), in the page's
+    order."""
+    present = {record["group"] for record in records}
+    return [group for group in GROUPS if group in present]
 
 
 def used_quantities(records: list[dict]) -> list[str]:
@@ -56,8 +58,8 @@ def used_quantities(records: list[dict]) -> list[str]:
 def cause_bars(records: list[dict], path: Path, title: str) -> None:
     """Stacked horizontal bars: fail and partial rows for each cause, with their counts."""
     causes = used_causes(records)
-    fails = [sum(r["cause"] == c and r["result"] == "fail" for r in records) for c in causes]
-    partials = [sum(r["cause"] == c and r["result"] == "partial" for r in records) for c in causes]
+    fails = [sum(r["group"] == c and r["result"] == "fail" for r in records) for c in causes]
+    partials = [sum(r["group"] == c and r["result"] == "partial" for r in records) for c in causes]
     figure, axes = plt.subplots(figsize=(7.2, 0.55 * len(causes) + 1.1))
     positions = np.arange(len(causes))
     axes.barh(positions, fails, color=FAIL_COLOUR, label="fail", height=0.62)
@@ -93,7 +95,7 @@ def cause_bars(records: list[dict], path: Path, title: str) -> None:
             color=MUTED,
             fontsize=9,
         )
-    axes.set_yticks(positions, [CAUSES[c][0] for c in causes], fontsize=10)
+    axes.set_yticks(positions, [GROUPS[c] for c in causes], fontsize=10)
     for label, cause in zip(axes.get_yticklabels(), causes, strict=True):
         if cause == NONE:
             label.set_fontweight("bold")
@@ -120,7 +122,7 @@ def heat_map(records: list[dict], path: Path, title: str) -> None:
             [
                 [
                     sum(
-                        r["quantity"] == q and r["cause"] == c and r["result"] == status
+                        r["quantity"] == q and r["group"] == c and r["result"] == status
                         for r in records
                     )
                     for c in causes
@@ -132,7 +134,7 @@ def heat_map(records: list[dict], path: Path, title: str) -> None:
         shade = np.where(counts > 0, 0.35 + 0.65 * counts / max(counts.max(), 1), 0.0)
         axes.imshow(shade, cmap=colours, vmin=0, vmax=1, aspect="auto")
         axes.set_xticks(
-            range(len(causes)), [CAUSES[c][0] for c in causes], rotation=40, ha="right", fontsize=9
+            range(len(causes)), [GROUPS[c] for c in causes], rotation=40, ha="right", fontsize=9
         )
         axes.set_yticks(range(len(quantities)), quantities, fontsize=10)
         axes.set_xticks(np.arange(-0.5, len(causes)), minor=True)

@@ -14,5 +14,18 @@
   0.55
  ],
  "lede": "An off-axis parabola built in RayCrafter, the part of Thorlabs' MPD129-G01. Rays and spots match: a point on the axis, coma off it. The focal length is not scored, as Zemax gives the parent's. Partial: the on-axis MTF, as for Thorlabs' file (raycrafter #409).",
- "findings": []
+ "findings": [],
+ "not_working": [
+  {
+   "what": "MTF on the axis (Partial).",
+   "cause": "Zemax's FFT MTF of the off-axis parabola behaves as for a round pupil; RayCrafter's agrees with a direct Huygens sum (<a href=\"https://github.com/raycrafter-optical-design/raycrafter/issues/409\">raycrafter #409</a>).",
+   "ref": "raycrafter #409",
+   "rows": {
+    "raycrafter": [
+     "MTF (one wavelength), every field",
+     "MTF (all wavelengths), every field"
+    ]
+   }
+  }
+ ]
 }

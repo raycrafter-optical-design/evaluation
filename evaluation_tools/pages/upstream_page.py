@@ -18,6 +18,7 @@ import re
 from datetime import date
 from pathlib import Path
 
+from evaluation_tools import problem_names
 from evaluation_tools.pages import site_frame
 from evaluation_tools.pages.output import write_page
 
@@ -184,7 +185,8 @@ def sort_menu_html() -> str:
 
 
 def row_html(problem: dict) -> str:
-    """One problem's row: number, title with its note, status chip, upstream links, our issue."""
+    """One problem's row: number, its one name (``problem_names``, as every page names it) with
+    the full title and its note under it, status chip, upstream links, our issue."""
     issue = problem["issue"]
     ours = f'<a href="{EVALUATION_REPOSITORY}/issues/{issue}">#{issue}</a>' if issue else ""
     anchor = f"{EVALUATION_REPOSITORY}/blob/main/upstream/optiland_issues_found.md"
@@ -194,9 +196,11 @@ def row_html(problem: dict) -> str:
     if unfiled:
         note += ratings_html(problem)
     keys = sort_keys_html(problem) if unfiled else ""
+    name = problem_names.name_of(f"problem {problem['number']}")
+    title = f'<span class="src">{html.escape(problem["title"])}</span>'
     return (
         f'    <tr id="problem-{problem["number"]}"{keys}><td class="num">{problem["number"]}</td>'
-        f'<td><a href="{anchor}">{html.escape(problem["title"])}</a>{note}</td>'
+        f'<td><a href="{anchor}">{html.escape(name)}</a>{title}{note}</td>'
         f'<td><span class="chip {status}">{STATUS_LABEL[status]}</span></td>'
         f"<td>{links_html(problem['links'])}</td><td>{ours}</td></tr>"
     )

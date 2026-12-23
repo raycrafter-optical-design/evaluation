@@ -13,12 +13,10 @@ from evaluation_tools.from_zemax import zemax_reference
 from evaluation_tools.from_zemax.zemax_glass import zmx_text
 from evaluation_tools.pages.concise import MORE_MARK
 
-OPTILAND_ISSUE = "https://github.com/raycrafter-optical-design/evaluation/issues/12"
-
 
 def has_ideal_lens(design_dir: Path) -> bool:
     """Whether the design's Zemax file has an ideal (paraxial) surface, the surface type whose
-    off-axis optical path Optiland gets wrong (evaluation #12).
+    off-axis optical path Optiland gets wrong (problem 3).
 
     A black-box lens has no Zemax file in git (the vendor's is not committed), so the surface
     types of our Zemax run are read instead.
@@ -85,16 +83,16 @@ def raycrafter_caption(sections: list[dict]) -> str:
 
 def optiland_caption(ideal_lens: bool, raycrafter_figure_id: str | None) -> str:
     """The caption of Optiland's MTF and PSF figure, as HTML: it is Optiland alone, where the
-    off-axis PSF fails (the ideal lens, evaluation #12) and where RayCrafter's PSF is."""
+    off-axis PSF fails (the ideal lens, problem 3; the page names it by
+    ``problem_names``) and where RayCrafter's PSF is."""
     text = html.escape(
         "Optiland only (not RayCrafter): MTF and a section of Optiland's Huygens PSF (scaled to "
         "its peak) at three fields, against Zemax's."
     )
     if ideal_lens:
         text += (
-            " Where the off-axis PSF fails, that is Optiland's ideal-lens problem (the optical "
-            f'path across a paraxial surface off axis, <a href="{OPTILAND_ISSUE}">evaluation '
-            "#12</a>), not the design's."
+            " Where the off-axis PSF fails, that is Optiland's ideal-lens problem (issue 3), "
+            "not the design's."
         )
     if raycrafter_figure_id:
         text += (
