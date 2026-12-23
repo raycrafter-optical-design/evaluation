@@ -1,4 +1,4 @@
-{"last_commit": "aa530448074ff5b29cc7caa41126c6a24710d2a9", "until": "2026-12-23T18:18:52Z", "points": [
+{"last_commit": "034b074da635724742f0ebc075e1388fbeb883de", "until": "2026-12-23T18:31:41Z", "points": [
 {"commit":"a4d0779ac8","date":"2026-11-25T09:45:15Z","designs":{},"not_scored":[]},
 {"commit":"8ff0d8db05","date":"2026-12-01T19:45:30Z","designs":{"from_zemax/twinkle_collection":{"optiland":[4,1,0]},"from_zemax/twinkle_excitation":{"optiland":[10,0,0]},"from_zemax/twinkle_scan_lens":{"optiland":[2,0,0]},"from_zemax/twinkle_tube_lens":{"optiland":[2,0,0]}},"not_scored":["from_zemax/SMOD4.5"]},
 {"commit":"d34d65c5b4","date":"2026-12-01T23:30:11Z","designs":{"from_zemax/SMOD4.5":{"raycrafter":[8,3,0],"optiland":[8,2,2]},"from_zemax/twinkle_scan_lens":null,"from_zemax/twinkle_tube_lens":null},"not_scored":["from_zemax/twinkle_scan_lens","from_zemax/twinkle_tube_lens"]},
@@ -87,5 +87,6 @@
 {"commit":"8b9d617c00","date":"2026-12-23T00:46:48Z","designs":{"from_raycrafter/objective_at_infinity_AC254-050-A":{"raycrafter":[13,1,0]},"from_raycrafter/objective_nikon_cfi75_lwd16xw":{"raycrafter":[20,0,2]}},"not_scored":[]},
 {"commit":"1652d4486f","date":"2026-12-23T00:54:41Z","designs":{"from_raycrafter/conic_image_paraboloid_r4":{"raycrafter":[20,5,0]},"from_raycrafter/two_folds_in_water":{"raycrafter":[27,0,0]}},"not_scored":[]},
 {"commit":"78a084c1c3","date":"2026-12-23T03:41:44Z","designs":{"from_zemax/SMOD4.5":{"raycrafter":[12,1,1],"optiland":[10,2,8]},"from_zemax/scan_and_tube_lens_20240508":{"raycrafter":[13,1,0],"optiland":[10,0,10]}},"not_scored":[]},
-{"commit":"5028cfd5ed","date":"2026-12-23T10:50:18Z","designs":{"from_zemax/US02158507-1":{"raycrafter":[4,3,1],"optiland":[0,0,1]},"from_zemax/US08964096-2":{"raycrafter":[7,1,0],"optiland":[0,0,1]}},"not_scored":[]}
+{"commit":"5028cfd5ed","date":"2026-12-23T10:50:18Z","designs":{"from_zemax/US02158507-1":{"raycrafter":[4,3,1],"optiland":[0,0,1]},"from_zemax/US08964096-2":{"raycrafter":[7,1,0],"optiland":[0,0,1]}},"not_scored":[]},
+{"commit":"034b074da6","date":"2026-12-23T18:31:41Z","designs":{"from_zemax/twinkle_collection":{"raycrafter":[11,0,0],"optiland":[11,1,0]}},"not_scored":[]}
 ]}

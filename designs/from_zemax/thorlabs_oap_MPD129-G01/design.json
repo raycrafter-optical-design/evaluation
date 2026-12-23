@@ -11,12 +11,12 @@
   "optiland_version": "0.7.1",
   "source": "Thorlabs MPD129-G01 product page, Zemax file as downloaded (committed with Rob's agreement, 2026-12-15); see log.md",
   "analysis": "generic",
-  "lede": "Both tools trace this mirror as Zemax does: rays land within 1e-11 mm of Zemax's. The 1 degree field (16.1 waves RMS in Zemax) was not realistic use and is retired at every date; until Zemax is run at 0.006 and 0.012 degree only the axis is scored. On axis RayCrafter's MTF is within 0.0117 (Partial, <a href=\"https://github.com/raycrafter-optical-design/raycrafter/issues/409\">raycrafter #409</a>). Optiland's exit pupil is 22.86 mm against 15.24 mm (cause not located).<!--more-->Not scored: RayCrafter's focal length, the reflected one, as Zemax gives the parent's (25.4 mm). On a perfect mirror (both Strehl 1.0 on axis) RayCrafter's on-axis MTF differs from Zemax's by 0.0117, cause not found. The cutoffs agree (1/(lambda N)), and RayCrafter's MTF equals its round-pupil diffraction limit; Zemax's lies above it in the mid band, which points to how each weights the OAP's non-round cone. Optiland is given the file's surface decentre (SCBD) expanded; its focal length is of opposite sign to Zemax's, the same size (the row compares sizes, so this does not fail it). The new fields give about 0.1 and 0.2 waves RMS (zemax_analyses.md). RayCrafter imports a copy of the file with Zemax's fields, so that each beam pivots where Zemax puts the pupil.",
+  "lede": "Both tools trace this mirror as Zemax does (rays within 1e-11 mm) at 0, 0.006 and 0.012 degree, where Zemax's Strehl ratio is 1.000, 0.685 and 0.214. RayCrafter's MTF is within 0.0117 of Zemax's FFT MTF (Partial, <a href=\"https://github.com/raycrafter-optical-design/raycrafter/issues/409\">raycrafter #409</a>). Optiland's Strehl ratio is up to 0.0066 below Zemax's Huygens one (Partial) and its exit pupil is 22.86 mm against 15.24 mm (<a href=\"https://github.com/raycrafter-optical-design/evaluation/issues/234\">evaluation #234</a>).<!--more-->Zemax's run of 2026-12-23 gives 0.099 and 0.198 waves RMS at the two fields off the axis, as aimed (zemax_analyses.md); the 1 degree field of the earlier runs is retired at every date. RayCrafter's Strehl ratios (0.682, 0.213) match Zemax's Huygens PSF. Optiland's (0.678, 0.210) agree with the Strehl ratio of Zemax's own wavefront map (0.677, 0.210): Zemax's Huygens PSF, which prints three decimals, is a little above its own wavefront. RayCrafter's MTF differs from Zemax's FFT MTF by 0.0097 to 0.0117 at every field, the largest on the axis, where the mirror is perfect: the cutoffs agree, and RayCrafter's MTF equals its round-pupil diffraction limit; Zemax's lies above it in the mid band, which points to how each weights the OAP's non-round cone. Zemax's Geometric MTF is in the run but is not compared until the RayCrafter pin has a geometric MTF (raycrafter #551). Not scored: RayCrafter's focal length, the reflected one, as Zemax gives the parent's (25.4 mm). Optiland reads the file's surface decentre (SCBD) itself; its focal length is of opposite sign to Zemax's, the same size (the row compares sizes, so this does not fail it). RayCrafter imports a copy of the file with Zemax's fields, so that each beam pivots where Zemax puts the pupil.",
   "viewer": false,
   "not_working": [
     {
-      "what": "RayCrafter: MTF on axis.",
-      "cause": "On a perfect mirror RayCrafter's on-axis MTF differs from Zemax's FFT MTF by up to 0.0117; cause not found (<a href=\"https://github.com/raycrafter-optical-design/raycrafter/issues/409\">raycrafter #409</a>).",
+      "what": "RayCrafter: MTF at every field.",
+      "cause": "RayCrafter's MTF differs from Zemax's FFT MTF by up to 0.0117, the most on the axis, where the mirror is perfect; cause not found (<a href=\"https://github.com/raycrafter-optical-design/raycrafter/issues/409\">raycrafter #409</a>).",
       "ref": "raycrafter #409",
       "rows": {
         "raycrafter": [
@@ -31,8 +31,7 @@
       "ref": "evaluation #234",
       "rows": {
         "optiland": [
-          "Focal length, f-number, exit pupil",
-          "RMS wavefront against field, from Optiland's OPD"
+          "Focal length, f-number, exit pupil"
         ]
       }
     }

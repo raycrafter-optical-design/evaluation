@@ -64,6 +64,13 @@ within 0.03 of it. Strehl ratio "about 0" on the axis and at 2 degrees (bounds 0
 **Pass:** RayCrafter's geometric MTF within 0.03 of Zemax's at each of its frequencies to 10
 cycles/mm, both azimuths, every field (`compare_zemax` stores it as the MTF entry's `geometric`).
 
+**Result (Zemax's run of 2026-12-23, no failed step):** Zemax's Geometric MTF on the axis is
+0.472, 0.004, 0.065, 0.082 and 0.004 at 1, 2, 4, 6 and 10 cycles/mm, both azimuths, within 0.002
+of the numbers expected; the other fields are within 0.03 of it (the largest gap, 0.026, at 4
+cycles/mm, 2 degrees, tangential). RayCrafter at the pin (492ce4a9) has no geometric MTF, so
+nothing is compared yet: that waits for the pin to move to a `dev` with #551 (evaluation #225,
+WP8). The diffraction rows stay retired; every other row matches as before.
+
 ## Sampling
 
 Up to 190 waves across the pupil radius need 2048 x 2048 pupil points for the MTF (0.2 waves a point).

@@ -50,6 +50,8 @@ FIELD_KEYS = ("field", "field_deg", "field_mm")
 ALWAYS_READ = ("strehl", "mtf", "all_wavelengths_mtf")
 # The figures of one field, numbered from 1 in field order (``compare_raycrafter``)
 FIELD_FIGURE = re.compile(r"^(?P<stem>.*field_)(?P<number>\d+)$")
+# A field's folder in a Zemax run: field_+0p006_deg, field_-2_mm
+RUN_FIELD = re.compile(r"^field_([-+]?[0-9p]+)_(?:deg|mm)$")
 
 
 def entries(root: Path = REPO_ROOT) -> list[dict]:
@@ -246,10 +248,32 @@ def load_results(path: Path, design_dir: Path) -> dict:
     return without_retired(json.loads(path.read_text(encoding="utf-8")), design_dir)
 
 
+def fields_run(design_dir: Path) -> list[float] | None:
+    """The fields of the design's current Zemax run, from its folders ``field_+0p006_deg``
+    (in their own unit); None if it has no run or no such folder."""
+    reference = design_dir / "Zemax_reference_output"
+    values = [
+        float(found.group(1).replace("p", "."))
+        for folder in reference.glob("*/field_*")
+        if folder.is_dir() and (found := RUN_FIELD.match(folder.name))
+    ]
+    return sorted(values) or None
+
+
+def still_in_the_run(entry: dict, design_dir: Path) -> bool:
+    """Whether a retired field is still one of the current Zemax run's. A field retired with
+    every comparison (``"all"``) that a later run no longer has is history only: the progress
+    charts still leave it out, but today's page has nothing of it to explain."""
+    if entry["quantities"] != ALL or "fields" not in entry:
+        return True
+    run = fields_run(design_dir)
+    return run is None or any(same_field(value, entry["fields"]) for value in run)
+
+
 def note_html(design_dir: Path) -> str:
     """A short paragraph for the design's page: what was taken out of its scores, and why; ""
-    if nothing was."""
-    found = for_design(design_dir)
+    if nothing was, or if only fields the current Zemax run no longer has were."""
+    found = [entry for entry in for_design(design_dir) if still_in_the_run(entry, design_dir)]
     if not found:
         return ""
     items = "".join(

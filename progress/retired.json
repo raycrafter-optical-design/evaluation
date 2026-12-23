@@ -8,7 +8,7 @@
    ],
    "quantities": "all",
    "kind": "a",
-   "reason": "Not realistic use: an off-axis parabola 1 degree off its axis, where Zemax gives 16.1 waves RMS and a 145 um spot. Replaced by 0.006 and 0.012 degree (about 0.1 and 0.2 waves RMS); Zemax's run of them is pending.",
+   "reason": "Not realistic use: an off-axis parabola 1 degree off its axis, where Zemax gives 16.1 waves RMS and a 145 um spot. Replaced by 0.006 and 0.012 degree; Zemax's run of 2026-12-23 gives 0.099 and 0.198 waves RMS there.",
    "date": "2026-12-23"
   },
   {
@@ -18,7 +18,7 @@
    ],
    "quantities": "all",
    "kind": "a",
-   "reason": "Not realistic use: an off-axis parabola 1 degree off its axis, where Zemax gives 21.7 waves RMS and a 288 um spot. Replaced by 0.0045 and 0.009 degree (about 0.1 and 0.2 waves RMS); Zemax's run of them is pending.",
+   "reason": "Not realistic use: an off-axis parabola 1 degree off its axis, where Zemax gives 21.7 waves RMS and a 288 um spot. Replaced by 0.0045 and 0.009 degree; Zemax's run of 2026-12-23 gives 0.099 and 0.198 waves RMS there.",
    "date": "2026-12-23"
   },
   {

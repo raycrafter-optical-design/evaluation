@@ -2,7 +2,8 @@
 
 The pair of `../floating_stop_diam5_clap12p7/` (raycrafter #557): the same file with the stop's
 fixed semi-diameter 12.7 mm (`DIAM 12.7 1`, the lens's rim, as Save ZMX writes it) and its clear
-aperture made 5 mm (`CLAP 0.0 5.0`). Read, run and judged as described there. Not yet run.
+aperture made 5 mm (`CLAP 0.0 5.0`). Read, run and judged as described there. Run on 2026-12-23: Zemax fills DIAM, as for the
+pair (its "Result").
 
 Here the two answers differ also in the rays stopped: if Zemax fills the semi-diameter, real
 aiming puts the rim at 12.7 mm and the 5 mm clear aperture stops rings 5 to 12 (5.29 mm and

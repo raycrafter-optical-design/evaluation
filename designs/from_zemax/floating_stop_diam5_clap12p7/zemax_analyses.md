@@ -2,7 +2,7 @@
 
 What Zemax is asked for and why. The settings are in `zemax_analyses.json`. A person runs
 `evaluation_tools/from_zemax/make_zemax_reference.py` (`RUN_ZEMAX.md` beside it), which writes
-`Zemax_reference_output/`. Not yet run. This is a probe, not a lens: no page is built for it (no
+`Zemax_reference_output/`. Run on 2026-12-23 (see "Result" at the end). This is a probe, not a lens: no page is built for it (no
 `design.json`, like `coordbrk_tilt_order`). Its pair is `../floating_stop_diam12p7_clap5/`.
 
 ## The design
@@ -48,3 +48,11 @@ stop and the EPDI within 0.01 mm of that row. **DIAM:** Optiland and RayCrafter 
 such a file: an `Upstream` draft for Optiland (evaluation repo), and RayCrafter's import should fill
 the semi-diameter. **CLAP:** nothing to fix; RayCrafter's import may fill such a stop. The two
 designs must give the same answer; if not, or if neither, read the numbers.
+
+## Result: Zemax's run of 2026-12-23 (OpticStudio 24.1.3; no failed step, no warning)
+
+**DIAM**, for both designs: `floating_stop_fill` prints `VERDICT: DIAM`. Zemax fills the stop
+surface's semi-diameter: here 5.000 mm on the stop at both fields, an EPD of 10.000 mm and no ray
+stopped; on the pair, 12.700 mm, 25.400 mm and 408 of 469 rays stopped by the 5 mm clear aperture,
+as predicted. Optiland and RayCrafter, which fill the clear aperture, differ from Zemax on such a
+file: [evaluation #244](https://github.com/raycrafter-optical-design/evaluation/issues/244) (an `Upstream` draft for Optiland, still to write; RayCrafter's import, raycrafter #557).

@@ -2,7 +2,7 @@
 
 What Zemax is asked for and why. The settings are in `zemax_analyses.json`. A person runs
 `evaluation_tools/from_zemax/make_zemax_reference.py` (`RUN_ZEMAX.md` beside it), which writes
-`Zemax_reference_output/`. Not yet run. Its pair is `../mtf_far_from_focus_f50/`.
+`Zemax_reference_output/`. Run on 2026-12-23 (see "Result" at the end). Its pair is `../mtf_far_from_focus_f50/`.
 `python -m evaluation_tools.from_raycrafter.defocus_mtf_designs` rebuilds both projects.
 
 ## The design
@@ -45,3 +45,17 @@ the h/R row at every frequency of the table (RayCrafter then differs from it by 
 #558 is fixed); **RayCrafter is right** if Zemax's Huygens MTF is within 0.01 of the h/f row at every frequency (RayCrafter's
 own points within 0.02). Zemax's FFT MTF says which axis Zemax's own fast method uses; if it follows h/f
 while the Huygens MTF follows h/R, the FFT MTF shares RayCrafter's approximation there.
+
+## Result: Zemax's run of 2026-12-23 (OpticStudio 24.1.3; no failed step, no warning)
+
+**Neither row** of the table: Zemax's Huygens MTF (in steps of 0.02 cycles/mm, not 0.24) is
+0.038 from the h/f row (at 2.5 cycles/mm) and 0.054 from the h/R row, read at the table's
+frequencies: 0.869, 0.548, 0.366, 0.198, 0.086, 0.033, 0.101, 0.049, 0.012, 0.015. Its first
+minimum is at 1.91 cycles/mm (h/f), its second at 3.31 (the FFT MTF's is at 3.49; h/R would give
+3.26), and its minima are shallow. Zemax's FFT MTF follows h/f, within 0.0022 of that row. So
+this design does not settle raycrafter #558; the f/50 pair does.
+
+The comparison (`compare_zemax`) scores the MTF rows against Zemax's FFT MTF, so they match
+(0.0006); against the Huygens MTF RayCrafter's three points are 0.014 away. Every other row
+matches. Strehl ratio: Zemax's Huygens PSF 0.000, RayCrafter 0.00024 (exact, for 13.9 waves of
+defocus: 3.5e-05).

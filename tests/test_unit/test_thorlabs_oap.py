@@ -143,7 +143,7 @@ def test_optiland_is_given_the_fields_zemax_is_given(part, tmp_path):
 def test_optilands_results_were_made_with_the_fields_of_zemaxs_run(part):
     # Fails if give_fields_set_for_zemax is removed from analyze_zmx (#198); compare_optiland's
     # call is checked in test_compare_zemax.py. The results are of the fields of the Zemax run
-    # they are compared with (run.json), until the run of the new settings is in.
+    # they are compared with (run.json): Zemax's run of 2026-12-23, at the new fields.
     results_file = oap_folder(part) / "optiland_analysis" / "results.json"
     run = json.loads((oap_folder(part) / "Zemax_reference_output" / "run.json").read_text("utf-8"))
     fields = json.loads(results_file.read_text("utf-8"))["fields_deg"]
