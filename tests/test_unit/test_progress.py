@@ -76,6 +76,24 @@ def test_a_folder_without_git_history_draws_the_stored_points(tmp_path, monkeypa
     assert progress.load(tmp_path) == [point({}, until="2026-12-02T00:00:00+00:00")]
 
 
+def test_a_file_optiland_refuses_today_is_one_fail_at_every_date(tmp_path):
+    folder = tmp_path / "designs" / LENS / "optiland_analysis"
+    folder.mkdir(parents=True)
+    (folder / "results.json").write_text('{"import_refused": "no such glass"}')
+    (tmp_path / "progress").mkdir()
+    before = {
+        LENS: {"raycrafter": [4, 3, 1], "optiland": [1, 5, 6]},
+        OTHER: {"optiland": [1, 0, 2]},
+    }
+    stored = {"last_commit": None, "until": "2026-12-02T00:00:00+00:00", "points": [point(before)]}
+    (tmp_path / progress.HISTORY).write_text(json.dumps(stored))
+
+    drawn = progress.load(tmp_path)[0]["designs"]
+
+    assert drawn[LENS] == {"raycrafter": [4, 3, 1], "optiland": [0, 0, 1]}
+    assert drawn[OTHER] == before[OTHER]
+
+
 def test_a_design_with_no_scored_row_does_not_count_as_matching():
     counts = {LENS: {"optiland": [0, 0, 0]}, "from_zemax/b": {"optiland": [4, 0, 0]}}
     compared = progress_section.tool_counts(point(counts), "optiland")

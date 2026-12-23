@@ -37,6 +37,7 @@ from evaluation_tools.designs import BLACKBOX, FROM_RAYCRAFTER, FROM_ZEMAX, REPO
 HISTORY = Path("progress") / "history.json"
 BRANCH = "origin/main"
 STATUSES = ("match", "partial", "fail")
+ONE_FAIL = (0, 0, 1)  # the counts of a file a tool refuses to load
 KINDS = (FROM_ZEMAX, FROM_RAYCRAFTER, BLACKBOX)
 # Files a verdict is worked out from; everything else in a design (rays, maps, pictures) is large
 NEEDED_NAMES = ("fields.csv", "template.html")
@@ -252,6 +253,36 @@ def extended(root: Path, history: dict) -> dict:
     return {"last_commit": commits[-1][0], "until": commits[-1][1], "points": points}
 
 
+def refused_now(root: Path) -> set[str]:
+    """The designs (``kind/name``) whose file Optiland refuses to load today."""
+    return {
+        f"{path.parents[2].name}/{path.parents[1].name}"
+        for path in root.glob("designs/*/*/optiland_analysis/results.json")
+        if "import_refused" in json.loads(path.read_text(encoding="utf-8"))
+    }
+
+
+def with_refusals(points: list[dict], refused: set[str]) -> list[dict]:
+    """The points with Optiland's result on each ``refused`` design as one Fail at every date.
+
+    An older Optiland that did read such a file filled in the missing glass with placeholder
+    numbers, so its rows were never a comparison of the same lens. Counting them until the day
+    the newer Optiland refused the file would draw a change of rule as progress (evaluation #225).
+    """
+    return [
+        point
+        | {
+            "designs": {
+                design: counts | {"optiland": list(ONE_FAIL)}
+                if design in refused and "optiland" in counts
+                else counts
+                for design, counts in point["designs"].items()
+            }
+        }
+        for point in points
+    ]
+
+
 @lru_cache
 def load(root: Path) -> list[dict]:
     """The points to draw, each with ``until``, the date of the newest commit scored.
@@ -259,7 +290,8 @@ def load(root: Path) -> list[dict]:
     Commits newer than the stored file are scored too, without writing it, so that a published
     page is up to date. Where git has not the history (a shallow clone, a test's folder), the
     stored points are all there is. A warning says if the rules have changed since the file was
-    written, as its points were then scored with the old ones.
+    written, as its points were then scored with the old ones. A file Optiland refuses today is
+    one Fail at every date (``with_refusals``); the stored file keeps what was scored.
     """
     history = read(root)
     if history["last_commit"]:
@@ -274,7 +306,8 @@ def load(root: Path) -> list[dict]:
             history = extended(root, history)
         except subprocess.CalledProcessError:
             pass
-    return [point | {"until": history["until"]} for point in history["points"]]
+    points = with_refusals(history["points"], refused_now(root))
+    return [point | {"until": history["until"]} for point in points]
 
 
 def main() -> None:
