@@ -145,3 +145,20 @@ def test_panel_splits_fails_and_the_residual_counts_failures():
 
 def test_meaning_is_short():
     assert not long_blocks(f"<p>{severity.MEANING}</p><p>{severity.SHORT}</p>")
+
+
+def test_a_strehl_or_mtf_more_than_a_tenth_off_is_a_failure():
+    # Rob, 2026-12-23: Strehl and MTF lie between 0 and 1, so their Fails cannot reach 10 x S;
+    # one more than 0.1 off is a Failure whatever its ratio (S = 0.05 here: 0.43 is 8.6 x S)
+    scale = Tolerance(5e-4, 0.05, "", "a synthetic Strehl tolerance")
+    assert tolerances.BOUNDED_FAILURE == 0.1
+    assert severity.tier_of(row("Strehl ratio, every field", 0.43, scale)) == severity.FAILURE
+    assert (
+        severity.tier_of(row("MTF (one wavelength), every field", 0.12, scale)) == severity.FAILURE
+    )
+    # at or below 0.1 the ratio decides, as for any row
+    assert severity.tier_of(row("Strehl ratio, every field", 0.076, scale)) == severity.DISCREPANCY
+    assert severity.tier_of(row("MTF, every field", 0.1, scale)) == severity.DISCREPANCY
+    # an MTF cutoff frequency is in cycles/mm, not bounded by 1
+    cutoff = Tolerance(0.01, 1.0, "cycles/mm", "a synthetic cutoff tolerance")
+    assert severity.tier_of(row("MTF cutoff frequency", 3.0, cutoff)) == severity.DISCREPANCY

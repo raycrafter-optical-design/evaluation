@@ -1,5 +1,5 @@
-"""The severity of a Fail: a Discrepancy or a Failure (evaluation #225, WP4; proposed, pending
-Rob).
+"""The severity of a Fail: a Discrepancy or a Failure (evaluation #225, WP4; Rob agreed,
+2026-12-23).
 
 A Fail 1.5 times the scale S and one 30 times S used to get the same red chip. The severity is a
 label on a Fail, worked out from numbers every row already has; it is **never a new verdict**: a
@@ -7,9 +7,10 @@ Fail stays a Fail, in every count and in ``verdict_rows.json``.
 
 * **Discrepancy**: the difference is beyond the row's fail limit S but at most
   ``tolerances.SEVERITY_FACTOR`` (10) times it. It takes a careful measurement to see.
-* **Failure**: beyond ten times S; or the tool gives no number where Zemax gives one (a refusal
-  of the file, a field with no value, a ray blocked in one program only); or the row fails for a
-  reason other than the size of its difference.
+* **Failure**: beyond ten times S; or a Strehl ratio or MTF (bounded by 1) more than
+  ``tolerances.BOUNDED_FAILURE`` (0.1) off; or the tool gives no number where Zemax gives one
+  (a refusal of the file, a field with no value, a ray blocked in one program only); or the row
+  fails for a reason other than the size of its difference.
 
 The ratio of a row (``fail_ratio``) is its difference over its fail limit. Where a row's limit
 grows with Zemax's own value (``fail_fraction``: RMS wavefront, Zernike, per-ray OPD), each point
@@ -51,6 +52,16 @@ def fail_ratio(entry: dict) -> float:
     return abs(float(delta)) / float(limit)
 
 
+def is_bounded(entry: dict) -> bool:
+    """Whether a row is a Strehl ratio or an MTF value, a number between 0 and 1 (not an MTF
+    cutoff frequency, which is in cycles/mm), with a finite difference."""
+    label = str(entry.get("label") or entry.get("title") or "")
+    delta = entry.get("delta")
+    if not isinstance(delta, (int, float)) or not math.isfinite(delta):
+        return False
+    return "Strehl" in label or ("MTF" in label and "cutoff" not in label.lower())
+
+
 def tier_of(entry: dict, result_key: str = "result") -> str | None:
     """A Fail's tier, ``DISCREPANCY`` or ``FAILURE``; None for a row that is not a Fail.
 
@@ -66,6 +77,8 @@ def tier_of(entry: dict, result_key: str = "result") -> str | None:
     if entry.get(result_key) != "fail":
         return None
     ratio = fail_ratio(entry) if result_key == "result" else math.inf
+    if is_bounded(entry) and abs(entry["delta"]) > tolerances.BOUNDED_FAILURE:
+        return FAILURE
     if 1.0 < ratio <= tolerances.SEVERITY_FACTOR:
         return DISCREPANCY
     return FAILURE
@@ -124,12 +137,14 @@ def split_text(counts: dict[str, int]) -> str:
 # For "What the verdicts mean" on the landing page (one paragraph, under 400 characters).
 MEANING = (
     f"How bad a Fail is: a <b>Discrepancy</b> up to {tolerances.SEVERITY_FACTOR:g} × S takes a "
-    "careful measurement to see. Beyond that, or where the tool gives no number (or refuses the "
+    "careful measurement to see. Beyond that, a Strehl ratio or MTF more than "
+    f"{tolerances.BOUNDED_FAILURE:g} off, or where the tool gives no number (or refuses the "
     "file) where Zemax gives one, it is a <b>Failure</b>, obvious in a real system. Both are "
     "Fails, and counted as Fails: the severity is a label, not another verdict."
 )
 # The line under the landing page's panel "Why Optiland and RayCrafter differ".
 SHORT = (
-    f"<i>Failure</i>: beyond {tolerances.SEVERITY_FACTOR:g} × S, or no number where Zemax gives "
-    f"one; <i>Discrepancy</i>: between S and {tolerances.SEVERITY_FACTOR:g} × S. Both are Fails."
+    f"<i>Failure</i>: beyond {tolerances.SEVERITY_FACTOR:g} × S, a Strehl ratio or MTF more than "
+    f"{tolerances.BOUNDED_FAILURE:g} off, or no number where Zemax gives one; "
+    f"<i>Discrepancy</i>: between S and {tolerances.SEVERITY_FACTOR:g} × S. Both are Fails."
 )
