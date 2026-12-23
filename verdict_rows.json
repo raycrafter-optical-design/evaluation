@@ -12674,12 +12674,12 @@
 },
 "raycrafter|from_zemax/thorlabs_oap_MPD129-G01|MTF plot (all wavelengths)": {
 "delta": 0.0117247303106804,
-"result": "fail",
+"result": "partial",
 "route_b": 0.005
 },
 "raycrafter|from_zemax/thorlabs_oap_MPD129-G01|MTF plot (one wavelength)": {
 "delta": 0.0117247303106804,
-"result": "fail",
+"result": "partial",
 "route_b": 0.005
 },
 "raycrafter|from_zemax/thorlabs_oap_MPD129-G01|RMS spot against field": {
@@ -12734,12 +12734,12 @@
 },
 "raycrafter|from_zemax/thorlabs_oap_MPD269-G01|MTF plot (all wavelengths)": {
 "delta": 0.00681737510076641,
-"result": "fail",
+"result": "partial",
 "route_b": 0.005
 },
 "raycrafter|from_zemax/thorlabs_oap_MPD269-G01|MTF plot (one wavelength)": {
 "delta": 0.00681737510076641,
-"result": "fail",
+"result": "partial",
 "route_b": 0.005
 },
 "raycrafter|from_zemax/thorlabs_oap_MPD269-G01|RMS spot against field": {

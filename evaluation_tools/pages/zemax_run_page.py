@@ -377,11 +377,13 @@ def raycrafter_html(
     row_notes: dict[str, str] | None = None,
     intro: str = "",
     pop_folder: Path | None = None,
+    design_dir: Path | None = None,
 ) -> tuple[str, list[dict], dict | None]:
     """RayCrafter's section, its rows, and the "Zemax disagrees with itself" parts of the page
     (``zemax_spread.parts_for``; None if the design is not affected); a short note where it was
     not compared. ``intro`` (HTML) goes under the heading, for a design RayCrafter is not given
-    as a file (a black box, built from parts), whose notes say how it was built."""
+    as a file (a black box, built from parts), whose notes say how it was built. ``design_dir``
+    is read for Zemax's own numbers at a field too aberrated to compare."""
     if raycrafter is None:
         return (
             '<section id="verdict-raycrafter">\n  <h2>RayCrafter against Zemax</h2>\n'
@@ -399,7 +401,8 @@ def raycrafter_html(
     galvo_count = len(authored_galvo_rows(raycrafter))
     noted = zemax_run_cases.with_notes(
         zemax_spread.annotate_rows(
-            authored_galvo_rows(raycrafter) + raycrafter_rows(raycrafter, optiland),
+            authored_galvo_rows(raycrafter)
+            + raycrafter_rows(raycrafter, optiland, design_dir=design_dir),
             spread_summary,
         ),
         row_notes or {},
@@ -415,7 +418,7 @@ def raycrafter_html(
     rows = [entry for entry in rows if entry["result"]]
     curved_all = (
         zemax_spread.annotate_rows(
-            raycrafter_curved.labelled(raycrafter_rows(raycrafter, optiland, CURVED)),
+            raycrafter_curved.labelled(raycrafter_rows(raycrafter, optiland, CURVED, design_dir)),
             spread_summary,
         )
         if CURVED in raycrafter
@@ -569,6 +572,7 @@ def build(
             row_notes.get("raycrafter", {}),
             raycrafter_intro,
             design_dir / "Zemax_reference_output" / "pop",
+            design_dir,
         )
     if spread:
         theirs_html += "\n" + spread["section"]

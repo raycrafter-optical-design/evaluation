@@ -227,7 +227,17 @@ def tally_counts(rows: list[dict], key: str = "result") -> dict[str, int]:
 
 
 # What else a verdict keeps of its row, for the "Failures by cause" page (``pages/failures_page.py``).
-VERDICT_EXTRAS = ("difference", "tolerance", "note", "delta", "route_b", "route", "flag")
+# not_comparable: the fields left out of a row as too aberrated (diffraction_rows.is_too_aberrated)
+VERDICT_EXTRAS = (
+    "difference",
+    "tolerance",
+    "note",
+    "delta",
+    "route_b",
+    "route",
+    "flag",
+    "not_comparable",
+)
 
 
 def verdicts(rows: list[dict], key: str = "result") -> list[dict]:

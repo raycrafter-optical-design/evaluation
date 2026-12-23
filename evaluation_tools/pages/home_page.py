@@ -43,8 +43,9 @@ LEGEND = (
     "  <p>Each quantity has a scale <b>S</b>, the smallest difference that matters. "
     "<b>Match</b>: within S/100, within numerical precision, or explained by a <i>Zemax "
     "shortcut</i>. <b>Partial</b>: within S. <b>Fail</b>: beyond. Not counted in these: "
-    "<b>Zemax unsure</b> (its own two methods differ by more than S) and <b>different "
-    "definition</b> (the tool means something else by the quantity).</p>\n"
+    "<b>Zemax unsure</b> (its own two methods differ by more than S), <b>different "
+    "definition</b> (the tool means another quantity) and <b>not comparable</b> "
+    "(a field too aberrated for diffraction).</p>\n"
     '  <details class="more"><summary>More detail</summary><i>Can be improved</i> tags '
     "rows beyond precision that are not a Zemax shortcut. A row is a different definition only "
     "where the same quantity is also scored like for like. "
@@ -83,7 +84,7 @@ def build_landing(entries: list[dict], root: Path, records: list[dict] | None = 
     )
     tiles += failures_page.tile_html(records)
     body = (
-        f"{why_differ.panel_html(records)}\n\n"
+        f"{why_differ.panel_html(records, entries=entries)}\n\n"
         f'<section id="kinds">\n  <div class="tiles">{tiles}</div>\n'
         "  <p>Each page gives the verdict first (match, partial or fail, from stated tolerances), "
         'then the evidence. <a href="upstream/index.html">Upstream issues found</a> lists what we '

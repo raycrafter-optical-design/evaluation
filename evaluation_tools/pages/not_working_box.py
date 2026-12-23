@@ -42,7 +42,6 @@ MARECHAL_WAVES = 0.07
 REFERENCES = re.compile(
     r"(?:(?:issue|problem) \d+|(?:raycrafter|evaluation) #\d+|optiland#\d+)[,;]?\s*"
 )
-RMS_CENTROID = re.compile(r"RMS \(to centroid\)\s*:\s*([-+0-9.Ee]+)\s*waves")
 
 
 def check_entries(design: dict) -> None:
@@ -66,11 +65,9 @@ def zemax_numbers_html(design_dir: Path | None, folder: str) -> str:
     zernike, spot = where / "zernike_standard.txt", where / "spot.txt"
     if not (zernike.exists() and spot.exists()):
         return ""
-    # The first "RMS (to centroid)" of the listing is the one integrated over the rays
-    found = RMS_CENTROID.search(zernike.read_text(encoding="utf-8"))
-    if not found:
+    wavefront_waves = zemax_reference.zernike_rms_waves(zernike)  # integrated over the rays
+    if wavefront_waves is None:
         return ""
-    wavefront_waves = float(found.group(1))
     spot_um = zemax_reference.spot_rms_mm(spot) * 1000
     field = folder.rsplit("field_", 1)[-1].replace("_deg", " degree").lstrip("+")
     return (
@@ -176,12 +173,14 @@ def loose_item_html(tool: str, link_tool: str, row: dict) -> str:
     )
 
 
-def known_item_html(item: dict) -> str:
-    """An entry of ``not_working`` that explains no row shown: what, detail and cause."""
+def known_item_html(item: dict, design_dir: Path | None = None) -> str:
+    """An entry of ``not_working`` that explains no row shown: what, detail and cause, and
+    Zemax's own numbers where it names a field (a field not comparable, for instance)."""
     shown, hidden = split_more(item.get("detail", ""))
     issue = item.get("issue")
+    numbers = zemax_numbers_html(design_dir, item.get("zemax_field", ""))
     return (
-        f"<li><b>{item['what']}</b> {shown} <i>Cause: {item['cause']}</i> "
+        f"<li><b>{item['what']}</b> {shown} <i>Cause: {item['cause']}</i>{numbers} "
         f"{upstream_links_html(issue) if issue else ''}{more_html(hidden)}</li>"
     )
 
@@ -279,7 +278,7 @@ def box_html(
         items.append(problem_item_html(cause, rows, [entries[i] for i in matched], design_dir))
     items += [loose_item_html(*row) for row in loose]
     fails += len(loose)
-    known = [known_item_html(item) for i, item in enumerate(entries) if i not in used]
+    known = [known_item_html(item, design_dir) for i, item in enumerate(entries) if i not in used]
     if not items and not known and not findings:
         return ""
     if fails or not rows_by_tool:  # no rows at all (no Zemax run): what is written is the list
