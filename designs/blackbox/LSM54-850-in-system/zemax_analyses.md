@@ -62,3 +62,18 @@ The bench of `blackbox/raycrafter_bench.py` with this lens and image plane, prim
 The run inserts every surface and reads it back without an error, and Zemax's RMS wavefront is about
 0.13, 0.38 and 0.54 waves at the three fields (within about 0.05). If it is far from that, the run is
 not of the system this file is meant to be. The rows themselves are scored as before.
+
+## Result: Zemax's run of 2026-12-23 (OpticStudio 24.1.3; no failed step)
+
+As expected. The run's one warning is the insertion of surfaces 5 to 13, which the settings ask for. Zemax
+gives 0.131, 0.376 and 0.541 waves RMS (Zernike Standard, to centroid) at 0, 10.25 and 14.5 deg (expected 0.131, 0.377 and 0.541), and
+Huygens Strehl ratios of 0.505, 0.238 and 0.067 (expected 0.50, 0.24 and 0.07). Its Wavefront Map's Strehl
+ratios are lower (0.471, 0.140, 0.032). At 14.5 deg Zemax stops 46 of its 331 pupil points, the same 46 as
+RayCrafter. The 2D layout was saved again with the new lens.
+
+At the pin (492ce4a9) every one of RayCrafter's 15 scored rows matches
+(`raycrafter_analysis/zemax_comparison.json`): rays at the image within 1.4e-10 mm, the RMS wavefront within
+0.0022 waves, the Strehl ratio within 0.0039 (RayCrafter 0.501, 0.236, 0.066) and the MTF within 0.00498, just
+inside the match limit of 0.005. With AC508-075-B the MTF row was Partial (evaluation #141). Seidel sums are
+not scored: RayCrafter has none for a black box, and Zemax warns that the box may invalidate its table.
+Optiland is not compared on a black box (evaluation #225, WP3f).

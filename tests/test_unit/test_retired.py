@@ -154,7 +154,10 @@ def test_the_committed_list_names_real_designs_and_fields():
         if retired.INSERTED in case:  # a whole run of a black box, now or later in superseded/
             assert "fields" not in case, case["design"]
             runs = list(folder.glob("Zemax_reference_output/run.json"))
+            # make_zemax_reference.py moves a replaced run, folder and all, to
+            # superseded/<date>_settings_changed/Zemax_reference_output/
             runs += list(folder.glob("superseded/*/run.json"))
+            runs += list(folder.glob("superseded/*/Zemax_reference_output/run.json"))
             assert any(
                 retired.inserted_surfaces_sha256(
                     json.loads(path.read_text(encoding="utf-8")).get("settings") or {}

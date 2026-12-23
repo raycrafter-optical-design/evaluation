@@ -11,9 +11,9 @@
  "wavelengths_um": [
   0.55
  ],
- "lede": "A misaligned window in water, about 0.22 waves RMS: the export of a tilted plate with a different medium on each side (<a href=\"https://github.com/raycrafter-optical-design/raycrafter/issues/525\">raycrafter #525</a>). Zemax has not been run on it yet.<!--more-->Until 2026-12-23 the window was turned 20 degrees, 2.7 waves RMS, where no Strehl ratio or MTF meant anything; that run is retired at every date (evaluation #225).",
+ "lede": "A misaligned window in water: the export of a tilted plate with a different medium on each side (<a href=\"https://github.com/raycrafter-optical-design/raycrafter/issues/525\">raycrafter #525</a>). Zemax traces it as RayCrafter does: rays within 6.7e-8 mm, 0.2166 waves RMS and Z6 -0.2130 in both, Strehl ratio 0.189 against 0.193. All 24 rows match.<!--more-->Zemax's run of 2026-12-23. The chief ray lands 3.3211 mm off the axis in both programs; a medium put on the wrong side of the plate would move it by millimetres. Zemax's own Wavefront Map gives a Strehl ratio of 0.1886, below its Huygens PSF and next to RayCrafter's. Until 2026-12-23 the window was turned 20 degrees, 2.7 waves RMS, where no Strehl ratio or MTF meant anything; that run is retired at every date (evaluation #225).",
  "findings": [
-  "The wavefront and Zernike terms failed until RayCrafter 0.1.7 (<a href=\"https://github.com/raycrafter-optical-design/raycrafter/issues/542\">raycrafter #542</a>): it looked for the exit pupil as if the ray on the axis stayed there, which this plate turns. It now takes the pupil where two real rays cross, as Zemax does (123.165 mm in front of the image, on the file turned 20 degrees)."
+  "The wavefront and Zernike terms failed until RayCrafter 0.1.7 (<a href=\"https://github.com/raycrafter-optical-design/raycrafter/issues/542\">raycrafter #542</a>): it looked for the exit pupil as if the ray on the axis stayed there, which this plate turns. It now takes the pupil where two real rays cross, as Zemax does."
  ],
  "compare_plate_tilt": true,
  "export_expected_first_order_warning": true,

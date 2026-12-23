@@ -127,7 +127,7 @@
       "type": "lens",
       "part": {
         "vendor": "Thorlabs",
-        "part_number": "AC508-075-B",
+        "part_number": "AC508-150-B",
         "mount_type": null,
         "clear_diameter_mm": 50.8
       },
@@ -135,8 +135,8 @@
       "flipped": false,
       "surfaces": [
         {
-          "radius_mm": 51.80000000000001,
-          "thickness_after_mm": 12.0,
+          "radius_mm": 112.21000000000005,
+          "thickness_after_mm": 8.2,
           "material_after": "N-LAK22",
           "conic": 0.0,
           "aspheric_coefficients": [],
@@ -145,7 +145,7 @@
           "cylinder": false
         },
         {
-          "radius_mm": -93.10999999999957,
+          "radius_mm": -95.93999999999974,
           "thickness_after_mm": 5.0,
           "material_after": "N-SF6HT",
           "conic": 0.0,
@@ -155,8 +155,8 @@
           "cylinder": false
         },
         {
-          "radius_mm": -291.07000000000244,
-          "thickness_after_mm": 62.29496592848,
+          "radius_mm": -325.09999999999667,
+          "thickness_after_mm": 144.3196208188,
           "material_after": "air",
           "conic": 0.0,
           "aspheric_coefficients": [],
@@ -288,7 +288,7 @@
     }
   ],
   "selected_field": 0,
-  "image_z_mm": 770.5600090027348,
+  "image_z_mm": 847.2800090027348,
   "image_tangential_radius_mm": null,
   "image_sagittal_radius_mm": null,
   "image_conic": 0.0,
