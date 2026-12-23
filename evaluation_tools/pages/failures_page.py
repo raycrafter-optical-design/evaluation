@@ -28,7 +28,7 @@ from evaluation_tools.failure_causes import (
     quantity_of,
     recorded_causes,
 )
-from evaluation_tools.pages import site_frame, why_differ
+from evaluation_tools.pages import severity, site_frame, why_differ
 from evaluation_tools.pages.comparison import STATUS_CLASS, STATUS_LABEL
 from evaluation_tools.pages.landing import page_link
 from evaluation_tools.pages.output import write_page
@@ -95,10 +95,12 @@ def collect(entries: list[dict], root: Path) -> list[dict]:
     Returns
     -------
     list of dict
-        ``tool``, ``design``, ``title``, ``kind`` (of design), ``label``, ``result``,
-        ``quantity``, ``cause`` (the key of ``failure_causes.CAUSES``), ``issue``, ``cause_kind``,
-        ``cause_name``, ``group`` (the cause's kind, or ``NONE``), ``difference`` and ``href`` (the
-        row's place on its design's page).
+        ``tool``, ``design``, ``title``, ``kind`` (of design), ``label``, ``result``, ``tier``
+        (a Fail's severity, ``pages/severity.py``; None for any other row), ``ratio`` (a Fail's
+        difference over S, as text), ``quantity``, ``cause`` (the key of
+        ``failure_causes.CAUSES``), ``issue``, ``cause_kind``, ``cause_name``, ``group`` (the
+        cause's kind, or ``NONE``), ``difference`` and ``href`` (the row's place on its design's
+        page).
     """
     records = []
     for entry in entries:
@@ -120,6 +122,8 @@ def collect(entries: list[dict], root: Path) -> list[dict]:
                         "kind": entry["kind"],
                         "label": row["label"],
                         "result": row["result"],
+                        "tier": severity.tier_of(row),
+                        "ratio": severity.ratio_text(row) if row["result"] == "fail" else "",
                         "quantity": quantity_of(row["label"]),
                         "cause": cause.key,
                         "issue": cause.issue,
@@ -156,11 +160,15 @@ def cause_quantity_counts(records: list[dict]) -> dict[str, dict[str, dict[str, 
 
 
 def row_html(record: dict, show_design: bool = True) -> str:
-    """One row of a cause's list: its verdict, design, quantity and key number, as one line."""
-    chip_class = STATUS_CLASS[record["result"]]
+    """One row of a cause's list: its verdict (a Fail's as its severity, with its ratio to S),
+    design, quantity and key number, as one line."""
+    tier = record.get("tier")
+    chip_class = severity.TIER_CLASS[tier] if tier else STATUS_CLASS[record["result"]]
+    chip_text = severity.TIER_LABEL[tier] if tier else STATUS_LABEL[record["result"]]
+    hover = f' title="Fail, {html.escape(record["ratio"])}"' if tier else ""
     difference = f"Δ {html.escape(record['difference'])}" if record["difference"] else ""
     return (
-        f'<li><span class="chip {chip_class}">{STATUS_LABEL[record["result"]].lower()}</span> '
+        f'<li><span class="chip {chip_class}"{hover}>{chip_text.lower()}</span> '
         f'<a href="{html.escape(record["href"])}">{html.escape(record["title"])}</a> '
         f'<span class="src">{html.escape(record["label"])}</span> '
         f'<span class="num">{difference}</span></li>'
@@ -239,8 +247,10 @@ def tool_section_html(tool: str, records: list[dict], figure_names: dict[str, st
     fails = sum(r["result"] == "fail" for r in records)
     partials = len(records) - fails
     unexplained = sum(r["cause"] == NONE for r in records)
+    split = severity.split_text(Counter(r["tier"] for r in records if r.get("tier")))
+    split = f' <span class="count-tiers">({split})</span>' if split else ""
     summary = (
-        f'<p class="failsummary"><span class="count bad">{fails} fail</span> '
+        f'<p class="failsummary"><span class="count bad">{fails} fail</span>{split} '
         f'<span class="count warn">{partials} partial</span>'
         f" · <b>{unexplained}</b> with no cause recorded</p>"
     )

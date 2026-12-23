@@ -247,6 +247,9 @@ evaluation_tools/
                            explicit list of row titles; each result links to its row in the tool's own table, #225 WP7),
                            working_conditions.py (Zemax's NA and wavelength for the scales S that depend on them),
                            verdict_tags.py (the "Zemax shortcut" tag on a row),
+                           severity.py (the severity of a Fail, #225 WP4: a Discrepancy up to
+                           tolerances.SEVERITY_FACTOR (10) times S, a Failure beyond or with no number;
+                           a label on the chips and counts, never a new verdict),
                            zemax_spread.py (the "Zemax disagrees with itself" box under a page's lede, its section
                            "Zemax against itself", the extra sentence in the MTF, Strehl and RMS wavefront rows' notes
                            and the landing page's one-line note; verdicts and tolerances untouched),

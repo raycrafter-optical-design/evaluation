@@ -51,7 +51,8 @@ def test_table_has_every_row_and_its_status():
     assert "bad" in visible and "good" not in visible.split("Not matching")[1]
     assert drill_down.count('<tr id="row-raycrafter-good-one"><td>') == 1
     assert page.count('<tr id="row-raycrafter-') == 2
-    assert ">Match</span>" in page and ">Fail</span>" in page
+    # A Fail shows its severity (#225, WP4): 5 is five times S = 1, a Discrepancy
+    assert ">Match</span>" in page and ">Discrepancy</span>" in page
     assert "S = 1 mm" in page and "Match within 0.1 mm" in page
 
 

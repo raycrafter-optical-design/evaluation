@@ -27,6 +27,7 @@ from dataclasses import dataclass, field
 
 from evaluation_tools import problem_names
 from evaluation_tools.designs import FROM_ZEMAX
+from evaluation_tools.pages import severity
 
 NO_CAUSE = "none"  # failure_causes.NONE (not imported: failure_causes imports pages.rows)
 REPORTED_STATUSES = ("filed", "accepted", "merged")
@@ -106,6 +107,8 @@ class Residual:
         The problems reported (``is_reported``) that fail at least one row.
     remaining : int
         The Fails left if those were fixed.
+    remaining_failures : int
+        Of those, the Failures (beyond ten times S, or no number; ``pages/severity.py``).
     unfiled : int
         Optiland only: the numbered Optiland problems not yet filed that fail a row.
     remaining_if_filed : int
@@ -115,6 +118,7 @@ class Residual:
     fails: int
     reported: int
     remaining: int
+    remaining_failures: int = 0
     unfiled: int = 0
     remaining_if_filed: int = 0
 
@@ -133,6 +137,13 @@ def residual(records: list[dict], tool: str) -> Residual:
     fails = sum(r["result"] == "fail" for r in scored(records))
     reported = [p for p in failing if is_reported(p, tool)]
     remaining = fails - sum(len(p.fails) for p in reported)
+    fixed = {id(record) for p in reported for record in p.fails}
+    remaining_failures = sum(
+        record["result"] == "fail"
+        and record.get("tier") == severity.FAILURE
+        and id(record) not in fixed
+        for record in scored(records)
+    )
     unfiled = [
         p
         for p in failing
@@ -142,9 +153,29 @@ def residual(records: list[dict], tool: str) -> Residual:
         fails,
         len(reported),
         remaining,
+        remaining_failures,
         len(unfiled),
         remaining - sum(len(p.fails) for p in unfiled),
     )
+
+
+def tiers_phrase(records: list[dict], bracketed: bool = True) -> str:
+    """How some rows' Fails split by severity, "(5 Failures, 2 Discrepancies)" (without the
+    brackets if not ``bracketed``), as HTML, each coloured as its chip (``pages/severity.py``);
+    "" where none is a Fail. A label on the Fails, not a count of its own: the two add up to
+    the Fails."""
+    parts = []
+    for tier in severity.TIERS:
+        count = sum(record.get("tier") == tier for record in records)
+        if count:
+            parts.append(
+                f'<span class="count {severity.TIER_CLASS[tier]}">'
+                f"{severity.split_text({tier: count})}</span>"
+            )
+    if not parts:
+        return ""
+    joined = ", ".join(parts)
+    return f'<span class="count-tiers">{f"({joined})" if bracketed else joined}</span>'
 
 
 def plural(count: int, noun: str) -> str:
@@ -184,6 +215,8 @@ def residual_sentence(records: list[dict], tool: str) -> str:
         f"If the {result.reported} {problems} {where} {verb} fixed, "
         f"<b>{result.remaining} of {name}'s {result.fails} Fails</b> would remain"
     )
+    if result.remaining:
+        sentence += f" ({result.remaining_failures} of them Failures)"
     if result.unfiled:
         found = "problem" if result.unfiled == 1 else "problems"
         sentence += (
@@ -243,7 +276,8 @@ def problem_row_html(problem: Problem, depth: int) -> str:
     return (
         f"<tr><td>{cause_name_html(problem.name, problem.issue, depth, link_upstream=False)}</td>"
         f'<td><span class="kind">{html.escape(problem.kind)}</span></td>'
-        f'<td class="spawn">{rows_phrase(len(problem.fails), len(problem.partials))}</td>'
+        f'<td class="spawn">{rows_phrase(len(problem.fails), len(problem.partials))}'
+        f"{tiers_phrase(problem.fails)}</td>"
         f'<td class="designs">{designs}</td><td>{upstream_cell(problem)}</td></tr>'
     )
 
@@ -272,7 +306,8 @@ def tool_table_html(records: list[dict], tool: str, depth: int) -> str:
     if loose:
         rows += (
             f'\n<tr class="loose"><td>No cause recorded</td><td></td>'
-            f'<td class="spawn">{plural(len(loose), "Fail")}</td><td></td><td></td></tr>'
+            f'<td class="spawn">{plural(len(loose), "Fail")}{tiers_phrase(loose)}</td>'
+            "<td></td><td></td></tr>"
         )
     partial_line = ""
     if partial_only:
@@ -283,8 +318,10 @@ def tool_table_html(records: list[dict], tool: str, depth: int) -> str:
             f'({plural(partial_rows, "row")}): see <a href="{"../" * depth}failures/index.html">'
             "Failures by cause</a>.</p>"
         )
+    split = tiers_phrase([r for r in scored(records) if r["result"] == "fail"], bracketed=False)
+    split_line = f'<p class="why-split">Its Fails: {split}.</p>' if split else ""
     return (
-        f'<div class="why-tool"><h3>{TOOL_NAMES[tool]}: {headline(records)}</h3>'
+        f'<div class="why-tool"><h3>{TOOL_NAMES[tool]}: {headline(records)}</h3>{split_line}'
         '<div class="scroll"><table class="why">'
         "<thead><tr><th>Problem</th><th>Kind</th><th>Rows</th><th>Designs</th>"
         f"<th>Upstream</th></tr></thead><tbody>\n{rows}\n</tbody></table></div>"
@@ -330,7 +367,8 @@ def panel_html(records: list[dict], depth: int = 0) -> str:
     return (
         '<section id="why-differ">\n  <h2>Why Optiland and RayCrafter differ</h2>\n'
         f"  <p>{WHY_PROSE} The tables are of the designs made in Zemax.</p>\n"
-        f'{tables}\n  <p class="why-note">{KINDS_NOTE}</p>\n'
+        f'{tables}\n  <p class="why-note">{severity.SHORT}</p>\n'
+        f'  <p class="why-note">{KINDS_NOTE}</p>\n'
         "</section>"
     )
 

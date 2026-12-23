@@ -27,6 +27,7 @@ from evaluation_tools.pages.landing import (
     records_of,
     section_kind,
     summary_html,
+    with_tiers,
 )
 from evaluation_tools.pages.output import write_page
 
@@ -70,13 +71,20 @@ def section_entries(entries: list[dict], kind: str) -> list[dict]:
     return [entry for entry in entries if section_kind(entry) == kind]
 
 
+# The verdict rows behind each key of counts in an entry (``comparison.verdicts``)
+ROWS_OF_COUNTS = {"counts": "rows", "raycrafter_counts": "raycrafter_rows"}
+
+
 def sum_counts(entries: list[dict], key: str) -> dict[str, int]:
     """The match, partial, fail, Zemax unsure and can-be-improved rows summed over the entries
-    that have ``key`` counts (``comparison.tally_counts``)."""
-    return {
+    that have ``key`` counts (``comparison.tally_counts``), and the severity of their Fails
+    (``landing.with_tiers``)."""
+    summed = {
         status: sum(entry[key].get(status, 0) for entry in entries if key in entry)
         for status in ("match", "partial", "fail", "unsure", "improvable", "definition")
     }
+    rows = [row for entry in entries if key in entry for row in entry.get(ROWS_OF_COUNTS[key], [])]
+    return with_tiers(summed, rows)
 
 
 def black_box_name(entry: dict) -> str:

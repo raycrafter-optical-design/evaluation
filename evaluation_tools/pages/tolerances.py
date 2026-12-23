@@ -146,6 +146,19 @@ def partial_limit(tolerance: Tolerance) -> float:
     return max(scale_of(tolerance), match_limit(tolerance))
 
 
+# ------------------------------------------------------- the severity of a Fail ---
+# Evaluation #225, WP4 (proposed, pending Rob): a Fail is a Discrepancy where its difference is
+# at most SEVERITY_FACTOR times the row's fail limit S, and a Failure beyond that, or where the
+# tool gives no number (or refuses the file) where Zemax gives one. The tier is a label on a Fail,
+# never a new verdict: a Fail stays a Fail and is counted as one (``pages/severity.py``).
+SEVERITY_FACTOR = 10.0
+SEVERITY_REASON = (
+    "S is the smallest difference that matters. A difference an order of magnitude past it is "
+    "visible without careful measurement: obvious in a real system. Between S and ten times S it "
+    "takes a careful measurement to see."
+)
+
+
 # ----------------------------------------------------------- the system itself ---
 # Evaluation #160: for the quantities of the system itself (read back, not computed: glass index,
 # surface positions, prescription, warnings) there is no physical yardstick, so today's limits are
