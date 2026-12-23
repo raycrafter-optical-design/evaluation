@@ -178,8 +178,15 @@ def meta_html(design: dict, results: dict, run: dict | None) -> str:
     parts = [
         f"optiland <b>{html.escape(design['optiland_version'])}</b>",
         f"λ <b>{wavelengths} µm</b>",
-        f"Zemax <b>{html.escape(design['zemax_version'])}</b>" + (" (file)" if run else ""),
     ]
+    # The OpticStudio version that saved the file, where it is known ("unknown" in design.json
+    # otherwise: then only our own run's version is shown)
+    if design["zemax_version"] != "unknown":
+        parts.append(
+            f"Zemax <b>{html.escape(design['zemax_version'])}</b>" + (" (file)" if run else "")
+        )
+    elif not run:
+        parts.append("Zemax version of the file <b>unknown</b>")
     if not refused:
         unit = "°" if results.get("field_unit", "deg") == "deg" else " mm"
         fields = ", ".join(f"{f:g}" for f in results["fields_deg"])

@@ -156,8 +156,10 @@ Optiland problems and their reproductions, and `log.md` the decisions.
   design or the RayCrafter pin. pytest, a pre-commit hook and `make_zemax_reference.py` check it.
 - **RayCrafter** is run on a design only where it can load it, and is compared with
   `Zemax_reference_output/`. Only designs that largely work in Optiland are worth processing.
-- The page style matches the original Artifacts (IBM Plex, teal accent, white figure plates,
-  light and dark), not the RayCrafter docs site.
+- The pages use the shared RayCrafter theme (raycrafter.org/theme/theme.css, linked before
+  `style.css`): EB Garamond, warm paper and sepia ink, light only, as the software and its
+  documentation; figures sit on white plates. Colours go through the variables at the top of
+  `style.css`, and a program's colour in a figure through `plot_style.py`.
 - Files under about 1000 lines.
 
 

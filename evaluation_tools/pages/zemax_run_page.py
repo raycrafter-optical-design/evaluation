@@ -144,8 +144,7 @@ def optiland_figures_html(
     if "galvo" in figures:
         parts += [
             '<section id="optiland-galvo">\n  <h2>Optiland: galvo scan</h2>\n'
-            "  <p>The file exactly as authored. Open circles and black dots are Zemax, blue is "
-            "Optiland.</p>",
+            "  <p>The file exactly as authored. Red open circles are Zemax, amber is Optiland.</p>",
             figure_html(
                 folder,
                 figures["galvo"],
@@ -171,8 +170,10 @@ def optiland_figures_html(
             figure_html(
                 folder,
                 figures[f"{system}_fields"],
-                "Against field angle. Blue: from Optiland's rays and OPD with Zemax's meaning. "
-                "Orange: Optiland's own analysis as it comes, where it differs.",
+                "Against field. Red markers: Zemax. Amber lines: Optiland, from its rays and OPD "
+                "with Zemax's meaning. Dark brown lines: Optiland's own analysis as it comes, "
+                "where it differs. Solid and dashed lines of one colour are tangential and "
+                "sagittal (field curvature) or f-tan and f-theta (distortion).",
             ),
         ]
         if f"{system}_diffraction" in figures:

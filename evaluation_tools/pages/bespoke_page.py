@@ -31,6 +31,7 @@ from evaluation_tools.pages.output import write_page
 from evaluation_tools.pages.progress_section import insert_design_progress
 from evaluation_tools.pages.row_links import link_label
 from evaluation_tools.pages.upstream_links import link_upstream_issues, upstream_links_html
+from evaluation_tools.raycrafter_label import raycrafter_label
 
 
 def lens_rows_html(rows: list[dict]) -> str:
@@ -143,6 +144,27 @@ def versions_text(design: dict, results: dict, raycrafter_results: dict | None) 
     return html.escape(text)
 
 
+def meta_versions_html(
+    design: dict, results: dict, raycrafter_results: dict | None, run: dict | None
+) -> str:
+    """The versions in the row of small facts under a bespoke page's title: Optiland's and
+    RayCrafter's as their results recorded them, and the OpticStudio of our own Zemax run."""
+    optiland = results.get("versions", {}).get("optiland") or design["optiland_version"]
+    parts = [f"optiland <b>{html.escape(optiland)}</b>"]
+    run_versions = run.get("versions", {}) if run else {}
+    # The RayCrafter rows shown come from our Zemax run's comparison where there is one
+    raycrafter_versions = (
+        run_versions
+        if "raycrafter_commit" in run_versions
+        else (raycrafter_results or {}).get("versions", {})
+    )
+    if "raycrafter_commit" in raycrafter_versions:
+        parts.append(raycrafter_label(raycrafter_versions))
+    if "opticstudio" in run_versions:
+        parts.append(f"Zemax <b>{html.escape(run_versions['opticstudio'])}</b> (our run)")
+    return "\n    ".join(f"<span>{part}</span>" for part in parts)
+
+
 def chart_data(results: dict, zemax_digitised: dict, raycrafter_results: dict | None) -> dict:
     """Data for the two SVG charts: Zemax curves (digitised), Optiland's points and, where
     there are any, RayCrafter's."""
@@ -223,6 +245,7 @@ def build_design(design_dir: Path, write: bool = True) -> dict:
         .replace("$GENERATED", date.today().isoformat())
         .replace("$ZEMAX_RUN_WHEN", html.escape(run["when"]) if run else "date not recorded")
         .replace("$VERSIONS", versions_text(design, results, raycrafter))
+        .replace("$META_VERSIONS", meta_versions_html(design, results, raycrafter, run))
         .replace("@@CHART_DATA@@", json.dumps(chart_data(results, digitised, raycrafter)))
     )
     page = move_section_before(link_upstream_issues(page), "zemax-run", "reproduce")

@@ -6,7 +6,7 @@
  "wavelengths_um": [
   0.546074
  ],
- "raycrafter": "dev branch compared on the file's own fields; see the page",
+ "raycrafter": "compared with our Zemax run on the file's own fields",
  "zemax_version": "OpticStudio 22.2.1",
  "optiland_version": "0.7.1",
  "source": "https://github.com/BrainCOGS/Microscope/tree/b9e40b9a5b3840203f54d78f5532f09e14fbfb07/zemax",

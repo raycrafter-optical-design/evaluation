@@ -17,6 +17,7 @@ from evaluation_tools.pages.diffraction_rows import (
     mtf_rows_by_field,
     strehl_fails,
     strehl_rows,
+    weights_the_pupil_differently,
 )
 from evaluation_tools.pages.rows import (
     DETAIL_MARK,
@@ -565,10 +566,25 @@ def mtf_rows(found: list[dict], key: str, label: str, extra: str, unit: str = "d
     ]
     note = extra
     if missing:
-        note = f"{note} None at all for {len(missing)} of {len(found)} fields.".strip()
+        # The Fail is RayCrafter giving no MTF where Zemax gives one, not the size of the
+        # difference at the other fields: the difference cell and the note say so first
+        missing_fields = ", ".join(f"{field[f'field_{unit}']:g} {unit}" for field in missing)
+        reason = missing[0][key]["none"].rstrip(".")
+        note = (
+            f"RayCrafter gives no MTF at {missing_fields}, where Zemax gives one, which fails "
+            f"the row (RayCrafter: “{reason}”). {note}"
+        ).strip()
     rows = mtf_rows_by_field(label, per_field, note)
     if missing:
         rows[0]["result"] = "fail"
+        # The fields of the scored row: those not left to the "not comparable" row
+        compared = ", ".join(
+            entry["field"] for entry in per_field if not weights_the_pupil_differently(entry)
+        )
+        if compared and "delta" in rows[0]:  # a scored row, not the "not comparable" one
+            rows[0]["difference"] = (
+                f"{rows[0]['difference']} at {compared}; none at {missing_fields}"
+            )
     return rows
 
 
