@@ -1,10 +1,10 @@
 {
  "versions": {
-  "optiland": "0.7.0",
-  "raycrafter": "0.1.6.dev72+g5f3682907",
-  "raycrafter_commit": "5f3682907dbca657a7f025c6d1b5a58c7a00aadc"
+  "optiland": "0.7.1",
+  "raycrafter": "0.1.7",
+  "raycrafter_commit": "492ce4a91233460fede006bb950dd9830d791bcf"
  },
- "raycrafter_branch": "dev (not the release on PyPI)",
+ "raycrafter_branch": "release v0.1.7 (on PyPI)",
  "import_notes": [
   "6 lens(es) are not in the catalogue and were named \"Imported lens N\".",
   "The stop (surface 7) is in air, and the file gives it no aperture, so it blocks no light with aiming off; it was not imported as an element.",

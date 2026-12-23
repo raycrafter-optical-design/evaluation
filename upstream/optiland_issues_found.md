@@ -100,6 +100,8 @@ These are consistent with Zemax (0.475 mm semi-diameter) and with the unfolded m
 
 **Seen again** (`scan_and_tube_lens_20240508`, Zemax run 6): after its 45 degree fold Optiland 0.6.3 puts the exit pupil 94.83 mm from the image and 99.89 mm across; unfolded it gives Zemax's 5.74 and 8.21 mm. The design's first-order row fails (1553 %), its distortion analyses give no number, and the wrong reference sphere adds to its OPD rows.
 
+**0.7.1 (2026-12-23), partly better:** behind a fold and an ideal lens the size of the focal length and of the exit pupil is right, so the first-order rows of `scan_and_tube_lens_20240508` and `SMOD4.5` match (they failed by 1553 % and 91 %); the sign after a fold is still turned over ([`repro_fold_paraxial.py`](repro_fold_paraxial.py)). #1210 is still open.
+
 **Upstream:** [#1210](https://github.com/optiland/optiland/issues/1210).
 
 **Symptom:** paraxial quantities differ between the folded file and an optically identical unfolded version. The unfolded version replaces the flat mirror with a dummy plane and makes the thicknesses after it positive (`unfold_text()` in `load_system.py`). This holds with or without the issue-1 patch, because the paraxial tracer has its own path.
@@ -750,11 +752,11 @@ On main this raises `ValueError: Surface 1: glass SF5 is not in the GCAT catalog
 
 **Symptom, writing:** the writer saves it as `GLAS MODEL ...` with nd and Vd recomputed; see #47.
 
-## 32. The Zemax reader takes OpticStudio's placeholder nd/vd for the glass's own — CONFIRMED, filed (optiland#1428, PR #1429)
+## 32. The Zemax reader takes OpticStudio's placeholder nd/vd for the glass's own — CONFIRMED; fixed in 0.7.1 (optiland#1428, PR #1429)
 
 **Tracked in:** [#95](https://github.com/raycrafter-optical-design/evaluation/issues/95).
 
-**Upstream:** filed 2026-12-22 as [#1428](https://github.com/optiland/optiland/issues/1428), with our fix [PR #1429](https://github.com/optiland/optiland/pull/1429) (branch `fix/zemax-placeholder-nd-vd-1428` on our fork, on `master` c866836a; open). Related upstream: #722 (the nd/vd round-trip rule), #942 (strict resolution from the file's GCAT), #952 (AGF catalogues, `agf_dirs`).
+**Upstream:** **released in 0.7.1 (2026-12-22).** Filed 2026-12-22 as [#1428](https://github.com/optiland/optiland/issues/1428), with our fix [PR #1429](https://github.com/optiland/optiland/pull/1429) (branch `fix/zemax-placeholder-nd-vd-1428` on our fork, on `master` c866836a; merged). Related upstream: #722 (the nd/vd round-trip rule), #942 (strict resolution from the file's GCAT), #952 (AGF catalogues, `agf_dirs`).
 
 **Symptom:** `US02158507-1` and `US08964096-2` have `GCAT SCHOTT SUMITA` and name `BK7`, `K50`, `BASF2`, `LASFN8`. OpticStudio resolves a name in the GCAT catalogues in order. The nd and vd on a catalogue glass's GLAS line are placeholders (`1.5 4.0E+1`), but Optiland picks among the catalogues by closeness to them, so BK7 becomes Sumita's K-BK7 (1.51633) instead of Schott's (1.5168), 4.7e-4 lower (0.6.3 and main alike). `K50` (OpticStudio: SUMITA K-PBK50) is 7e-5 off in the database data; `LASFN8` (K-LaSFn8) is 3.3e-6 off, the same AGF-against-refractiveindex.info family as B270 (#80). (An earlier version of this entry said the file lists only SCHOTT; it lists `SCHOTT SUMITA`.)
 
@@ -763,6 +765,8 @@ On main this raises `ValueError: Surface 1: glass SF5 is not in the GCAT catalog
 **Repro:** [`repro_zemax_glass_catalogue_choice.py`](repro_zemax_glass_catalogue_choice.py). Fix (2026-12-22, replaces an earlier draft with a tolerance): beside a glass name, 1.5 / 40 counts as no nd/vd, so GCAT order decides, and a glass in no catalogue is refused by name instead of modelled at 1.5. An explicit model glass is kept. [`patches/zemax_placeholder_nd_vd.master.patch`](patches/zemax_placeholder_nd_vd.master.patch) (with tests, on `master` c866836a), [`.0.7.0.patch`](patches/zemax_placeholder_nd_vd.0.7.0.patch).
 
 **Released in 0.7.0 (2026-12-22), and worse for some names** (comment on #95). The strict GCAT lookup now refuses a name that is in none of the file's GCAT catalogues under Optiland's names, or, if the GLAS line carries OpticStudio's placeholder n_d 1.5, V_d 40, builds a model glass of n_d 1.5 with only a warning. With `GCAT SCHOTT OHARA HIKARI MISC INFRARED`: N-BK7 and BASF2 load as before; K50, SILICA and GERMANIUM (all found by 0.6.3) are refused with no numbers on the line and become n_d 1.50000 with the placeholder. That it refuses a glass it does not know is by design (optiland#942: as strict as Zemax; `agf_dirs` reads Zemax's own glass files), not a bug to report: Optiland's database names these glasses otherwise (`SiO2`, `Ge`) and files them as crystals, not under MISC or INFRARED. Only the placeholder is. RayCrafter (dev 4ecee36f on) writes its own n_d and V_d on each GLAS line of a glass it has before Optiland reads the file (`zmx_optiland_text.with_glass_numbers`). Here the Optiland column of US02158507-1 and US08964096-2 shows Optiland as released. Repro: [`repro_zemax_glass_lookup.py`](repro_zemax_glass_lookup.py).
+
+**0.7.1 (2026-12-23):** `BK7` beside the placeholder is Schott's N-BK7 (1.5168), and K50, BASF2, LASFN8, SILICA and GERMANIUM are refused by name. So Optiland no longer reads US02158507-1 and US08964096-2 at all: their Optiland columns are kept from 0.7.0.
 
 ## 33. US08964096-2 (F/1.5 prime, stop in the middle): four separate causes, not one — CONFIRMED (overview)
 
@@ -939,7 +943,7 @@ Also: the *Seidel coefficients, sizes* row fails because of the r^4 term (entry 
 
 **Tracked in:** [#218](https://github.com/raycrafter-optical-design/evaluation/issues/218).
 
-**Upstream:** ours, filed 2026-12-22: [#1418](https://github.com/optiland/optiland/issues/1418), fix in [PR #1419](https://github.com/optiland/optiland/pull/1419) (open). No earlier report found (searched "polygon aperture zemax", "aperture silently dropped", "save_zemax_file aperture", "UnionAperture export"; again on 2026-12-22). Same on 0.6.3, 0.7.0 and master ac229d06.
+**Upstream:** **released in 0.7.1 (2026-12-22).** Ours, filed 2026-12-22: [#1418](https://github.com/optiland/optiland/issues/1418), fix in [PR #1419](https://github.com/optiland/optiland/pull/1419) (merged). No earlier report found (searched "polygon aperture zemax", "aperture silently dropped", "save_zemax_file aperture", "UnionAperture export"; again on 2026-12-22). Same on 0.6.3, 0.7.0 and master ac229d06.
 
 **File:** `optiland/fileio/zemax/writer/encoder.py`, `ZemaxFileEncoder._encode_physical_aperture`: an aperture that is none of the kinds it knows falls through.
 

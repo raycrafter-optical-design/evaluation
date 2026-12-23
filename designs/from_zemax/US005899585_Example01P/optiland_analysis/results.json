@@ -1,6 +1,6 @@
 {
  "versions": {
-  "optiland": "0.7.0"
+  "optiland": "0.7.1"
  },
  "figs": {
   "layout": "figs/layout.png",
@@ -382,14 +382,14 @@
   },
   {
    "field_deg": 15.12,
-   "rms_um": 123.1142576563981,
-   "chief_y_mm": 15.120150915111816,
+   "rms_um": 123.11425765633803,
+   "chief_y_mm": 15.120150915380119,
    "rays_reaching_image": 1801
   },
   {
    "field_deg": 21.6,
-   "rms_um": 431.84471456030667,
-   "chief_y_mm": 21.60591760990084,
+   "rms_um": 431.84471455969685,
+   "chief_y_mm": 21.605917612421763,
    "rays_reaching_image": 1801
   }
  ],

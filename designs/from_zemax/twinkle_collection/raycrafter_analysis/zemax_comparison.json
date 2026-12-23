@@ -1,10 +1,10 @@
 {
  "versions": {
-  "optiland": "0.7.0",
-  "raycrafter": "0.1.6.dev72+g5f3682907",
-  "raycrafter_commit": "5f3682907dbca657a7f025c6d1b5a58c7a00aadc"
+  "optiland": "0.7.1",
+  "raycrafter": "0.1.7",
+  "raycrafter_commit": "492ce4a91233460fede006bb950dd9830d791bcf"
  },
- "raycrafter_branch": "dev (not the release on PyPI)",
+ "raycrafter_branch": "release v0.1.7 (on PyPI)",
  "import_notes": [
   "2 lens(es) are not in the catalogue and were named \"Imported lens N\".",
   "Surface 17, the image surface, has a 5 mm round aperture. It was imported as the image's clear aperture: rays that reach the image outside it are stopped.",
@@ -176,10 +176,10 @@
     "ray_fan_one_program_percent": 0.0,
     "rms_wavefront_map_waves": {
      "zemax": 302.5964895054638,
-     "raycrafter": 310.24840376547564,
-     "raycrafter_reported": 309.96986826615563,
+     "raycrafter": 310.24840376547587,
+     "raycrafter_reported": 309.9698682661559,
      "node_by_node": {
-      "rms_difference_waves": 0.000789877145987778,
+      "rms_difference_waves": 0.0007898771459973206,
       "nodes": 3001,
       "nodes_missing_in_raycrafter": 0,
       "worst_node_waves": 0.01750024591069632,
@@ -311,14 +311,14 @@
     "ray_fan_one_program_percent": 0.0,
     "rms_wavefront_map_waves": {
      "zemax": 409.37797040813956,
-     "raycrafter": 398.5514963852881,
-     "raycrafter_reported": 379.7069510150382,
+     "raycrafter": 398.55149638528815,
+     "raycrafter_reported": 379.7069510150383,
      "node_by_node": {
-      "rms_difference_waves": 0.0008197215650195485,
+      "rms_difference_waves": 0.0008197215656815723,
       "nodes": 1807,
       "nodes_missing_in_raycrafter": 0,
       "worst_node_waves": 0.013421960691403001,
-      "x_spacing": 1.672873068907153,
+      "x_spacing": 1.6728730689071425,
       "median_step_waves": 35.17805447699993
      }
     }
@@ -446,14 +446,14 @@
     "ray_fan_one_program_percent": 0.0,
     "rms_wavefront_map_waves": {
      "zemax": 568.8916739269697,
-     "raycrafter": 570.1478731214885,
-     "raycrafter_reported": 554.0425296795648,
+     "raycrafter": 570.1478731214887,
+     "raycrafter_reported": 554.0425296795652,
      "node_by_node": {
-      "rms_difference_waves": 0.0007417370986864658,
+      "rms_difference_waves": 0.0007417370972489446,
       "nodes": 1521,
       "nodes_missing_in_raycrafter": 0,
-      "worst_node_waves": 0.008420177412062912,
-      "x_spacing": 1.9757155165169684,
+      "worst_node_waves": 0.008420177464131484,
+      "x_spacing": 1.9757155165169809,
       "median_step_waves": 53.493631733999905
      }
     }
@@ -471,14 +471,14 @@
      "zemax_spot_diagram_mm": 1.3736372799999998,
      "rms_wavefront_waves": {
       "zemax": 771.1653707911468,
-      "raycrafter": 768.4289858393449,
-      "raycrafter_reported": 763.4056267070697,
+      "raycrafter": 768.428985839345,
+      "raycrafter_reported": 763.4056267070699,
       "node_by_node": {
-       "rms_difference_waves": 0.0013674488714111835,
+       "rms_difference_waves": 0.0013674488680389851,
        "nodes": 1544,
        "nodes_missing_in_raycrafter": 0,
        "worst_node_waves": 0.02478838508932313,
-       "x_spacing": 1.8909899544937367,
+       "x_spacing": 1.8909899544937498,
        "median_step_waves": 75.73975754600002
       }
      }
@@ -500,14 +500,14 @@
     "ray_fan_one_program_percent": 0.0,
     "rms_wavefront_map_waves": {
      "zemax": 771.1653707911468,
-     "raycrafter": 768.4289858393449,
-     "raycrafter_reported": 763.4056267070697,
+     "raycrafter": 768.428985839345,
+     "raycrafter_reported": 763.4056267070699,
      "node_by_node": {
-      "rms_difference_waves": 0.0013674488714111835,
+      "rms_difference_waves": 0.0013674488680389851,
       "nodes": 1544,
       "nodes_missing_in_raycrafter": 0,
       "worst_node_waves": 0.02478838508932313,
-      "x_spacing": 1.8909899544937367,
+      "x_spacing": 1.8909899544937498,
       "median_step_waves": 75.73975754600002
      }
     }
@@ -599,14 +599,14 @@
      "zemax_spot_diagram_mm": 0.821669706,
      "rms_wavefront_waves": {
       "zemax": 527.848726957275,
-      "raycrafter": 509.33739195983566,
-      "raycrafter_reported": 486.45993446343357,
+      "raycrafter": 509.33739195983594,
+      "raycrafter_reported": 486.4599344634338,
       "node_by_node": {
-       "rms_difference_waves": 0.0006045033830117255,
+       "rms_difference_waves": 0.0006045033768565822,
        "nodes": 207,
        "nodes_missing_in_raycrafter": 0,
        "worst_node_waves": 0.0031391155775963853,
-       "x_spacing": 2.894283448590471,
+       "x_spacing": 2.8942834485904703,
        "median_step_waves": 117.4309478350001
       }
      }
@@ -628,14 +628,14 @@
     "ray_fan_one_program_percent": 0.0,
     "rms_wavefront_map_waves": {
      "zemax": 527.848726957275,
-     "raycrafter": 509.33739195983566,
-     "raycrafter_reported": 486.45993446343357,
+     "raycrafter": 509.33739195983594,
+     "raycrafter_reported": 486.4599344634338,
      "node_by_node": {
-      "rms_difference_waves": 0.0006045033830117255,
+      "rms_difference_waves": 0.0006045033768565822,
       "nodes": 207,
       "nodes_missing_in_raycrafter": 0,
       "worst_node_waves": 0.0031391155775963853,
-      "x_spacing": 2.894283448590471,
+      "x_spacing": 2.8942834485904703,
       "median_step_waves": 117.4309478350001
      }
     }

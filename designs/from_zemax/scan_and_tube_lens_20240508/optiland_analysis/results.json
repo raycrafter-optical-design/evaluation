@@ -1,6 +1,6 @@
 {
  "versions": {
-  "optiland": "0.7.0"
+  "optiland": "0.7.1"
  },
  "figs": {
   "layout": "figs/layout.png",
@@ -270,9 +270,9 @@
  ],
  "wavefront": {
   "works": true,
-  "on_axis_strehl": 0.9284019310459379
+  "on_axis_strehl": 0.9284338397946291
  },
- "EFL_mm": -4.194252717534851,
+ "EFL_mm": 4.194436744044569,
  "semi_diameter_check": [
   {
    "excluded_reason": null,

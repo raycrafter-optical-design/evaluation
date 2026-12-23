@@ -11,9 +11,9 @@
  "wavelengths_um": [
   0.55
  ],
- "lede": "Not all matches: the wavefront is wrong (Zernike terms Fail) because RayCrafter puts the exit pupil in the wrong place behind this plate (<a href=\"https://github.com/raycrafter-optical-design/raycrafter/issues/542\">raycrafter #542</a>). The export is right: Zemax's chief ray, spot widths and rays match RayCrafter's (<a href=\"https://github.com/raycrafter-optical-design/raycrafter/issues/525\">raycrafter #525</a>).",
+ "lede": "The export is right: Zemax's chief ray, spot widths and rays match RayCrafter's (<a href=\"https://github.com/raycrafter-optical-design/raycrafter/issues/525\">raycrafter #525</a>).",
  "findings": [
-  "RayCrafter looks for the exit pupil as if the ray on the axis stayed there. This plate turns that ray, so the reference sphere of the wavefront is wrong, and the RMS wavefront and Zernike terms with it (<a href=\"https://github.com/raycrafter-optical-design/raycrafter/issues/542\">raycrafter #542</a>, open). Given Zemax's exit pupil, RayCrafter's Zernike terms match."
+  "The wavefront and Zernike terms failed until RayCrafter 0.1.7 (<a href=\"https://github.com/raycrafter-optical-design/raycrafter/issues/542\">raycrafter #542</a>): it looked for the exit pupil as if the ray on the axis stayed there, which this plate turns. It now takes the pupil where two real rays cross, as Zemax does (123.165 mm in front of the image)."
  ],
  "compare_plate_tilt": true,
  "export_expected_first_order_warning": true,

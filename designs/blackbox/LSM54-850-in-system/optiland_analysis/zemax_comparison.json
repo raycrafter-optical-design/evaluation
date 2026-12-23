@@ -1,6 +1,6 @@
 {
  "versions": {
-  "optiland": "0.7.0",
+  "optiland": "0.7.1",
   "zospy": "2.2.0",
   "opticstudio": "24.1.3"
  },
@@ -163,7 +163,7 @@
     "strehl_zemax_huygens": 0.004,
     "strehl_optiland_fft": 0.0025113999504682632,
     "mtf_worst_difference": {
-     "tangential": 0.06306571538808649,
+     "tangential": 0.06288209807410125,
      "sagittal": 0.15551761580362666
     },
     "strehl_optiland_huygens": 0.0014878606226468632

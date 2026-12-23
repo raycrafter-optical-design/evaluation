@@ -830,3 +830,7 @@ three lines would mostly move the image.
 ## 2026-12-23: Ideal-lens designs keep their small wavefront differences
 **Decision (Rob):** RayCrafter does not copy the phase Zemax adds at an ideal (Paraxial) lens. The Zernike, RMS wavefront, Strehl and per-ray rows of `fold_SMOD45`, `Galilean_telescope`, `keplerian_telescope` and `ideal_lens_behind_aberrated_singlet` stay Partial or Fail, and the pages say why. No tolerance was changed.
 **Why:** Zemax's rule is now known and reproduces its per-ray phase to 0.0002 waves, but its phase agrees less well with the directions of the rays than RayCrafter's on three of the four designs (raycrafter #510, #511).
+
+## 2026-12-23: Optiland 0.7.1: the Optiland columns of two patent lenses stay at 0.7.0
+**Decision (agent, for Rob to confirm):** Optiland 0.7.1 refuses `US02158507-1` and `US08964096-2`, as it lacks K50, BASF2 and LASFN8 and no longer models them from OpticStudio's placeholder numbers (our optiland#1429). Their stored 0.7.0 results are kept, and the pages say so. Everything else was run again on 0.7.1.
+**Why:** the refusal is right, but the pages are built round Optiland's numbers, and 0.7.0's show why the change was needed. Leaving the Optiland column out would need pages without it.

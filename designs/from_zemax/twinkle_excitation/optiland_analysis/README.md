@@ -1,6 +1,6 @@
 # Optiland analysis: twinkle_excitation
 
-Our best attempt to make Optiland (0.7.0) reproduce what Zemax stores for `../excitation_twinkle.ZMX`, with the local workarounds in `evaluation_tools/from_zemax/zemax_text.py` and `load_system.py` (pickups and galvo configurations). Regenerate everything with
+Our best attempt to make Optiland (0.7.1) reproduce what Zemax stores for `../excitation_twinkle.ZMX`, with the local workarounds in `evaluation_tools/from_zemax/zemax_text.py` and `load_system.py` (pickups and galvo configurations). Regenerate everything with
 `uv run python -m evaluation_tools.from_zemax.analyze_zmx designs/from_zemax/twinkle_excitation`.
 
 | File | What it is |

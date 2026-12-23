@@ -1,6 +1,6 @@
 # Optiland analysis: relay_custom_spha
 
-Our best attempt to make Optiland (0.7.0) reproduce Zemax for `../Relay-f100-f100-custom-SphA.zmx`, with the file preparation of `evaluation_tools/from_zemax/load_system.py`. Regenerate with `analyze_zmx` and then `compare_optiland` on this design (see the root README).
+Our best attempt to make Optiland (0.7.1) reproduce Zemax for `../Relay-f100-f100-custom-SphA.zmx`, with the file preparation of `evaluation_tools/from_zemax/load_system.py`. Regenerate with `analyze_zmx` and then `compare_optiland` on this design (see the root README).
 
 | File | What it is |
 |---|---|

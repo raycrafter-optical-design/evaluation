@@ -165,8 +165,8 @@
    "importance": "low"
   },
   "32": {
-   "status": "filed",
-   "note": "Filed 2026-12-22: issue #1428 and our PR #1429 (open).",
+   "status": "merged",
+   "note": "Our report #1428 and PR #1429, merged and released in 0.7.1 (2026-12-22): a glass Optiland lacks is refused, not made n = 1.5.",
    "found": "2026-12-03",
    "complexity": "medium",
    "importance": "high"
@@ -275,8 +275,8 @@
    "importance": "medium"
   },
   "49": {
-   "status": "filed",
-   "note": "Our report #1418 and our fix PR #1419 (raises an error), both open (2026-12-22).",
+   "status": "merged",
+   "note": "Our report #1418 and fix PR #1419 (raises an error), merged and released in 0.7.1 (2026-12-22).",
    "found": "2026-12-20",
    "complexity": "low",
    "importance": "low"
@@ -288,6 +288,9 @@
    "complexity": "low",
    "importance": "low"
   },
-  "51": {"status": "merged", "note": "Our PR #1259, merged 2026-12-01; released in 0.7.0."}
+  "51": {
+   "status": "merged",
+   "note": "Our PR #1259, merged 2026-12-01; released in 0.7.0."
+  }
  }
 }

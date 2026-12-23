@@ -8,7 +8,7 @@
  ],
  "raycrafter": "dev branch traces the curved image",
  "zemax_version": "OpticStudio 22.2.1",
- "optiland_version": "0.7.0",
+ "optiland_version": "0.7.1",
  "source": "https://github.com/BrainCOGS/Microscope/tree/b9e40b9a5b3840203f54d78f5532f09e14fbfb07/zemax",
  "semi_diameter_excluded": {
   "4": "The stored Zemax value (2.2278 mm) is close to the bare beam radius (2.195 mm), what a mirror at normal incidence would give, not the 1.414 x larger footprint on a 45 degree mirror. Every later surface agrees to four digits; we think the value was not refreshed after the break was inserted, but the cause is not established."

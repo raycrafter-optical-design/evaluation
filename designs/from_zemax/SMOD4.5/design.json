@@ -4,7 +4,7 @@
  "summary": "Galvo scan system: 4.5 mm beam, 54 mm scan lens, 250 mm tube lens, 45° fold mirror and an ideal 12.5 mm objective.",
  "zmx": "20260930 SMOD4.5_54SL_250TL.ZMX",
  "zemax_version": "OpticStudio 2026 R1",
- "optiland_version": "0.7.0",
+ "optiland_version": "0.7.1",
  "wavelengths_um": [
   0.85,
   0.94,

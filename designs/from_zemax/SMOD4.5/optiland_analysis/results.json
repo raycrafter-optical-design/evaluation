@@ -18,17 +18,17 @@
  },
  "timings": {
   "layout": 0.3,
-  "back_aperture": 103.2,
+  "back_aperture": 136.6,
   "fov": 0.4,
-  "zemax_comparison": 0.3,
-  "builtin": 1.2,
-  "3d": 382.2,
-  "rms": 1.7,
-  "strehl": 0.9,
-  "total": 490.3
+  "zemax_comparison": 0.2,
+  "builtin": 0.9,
+  "3d": 333.7,
+  "rms": 1.6,
+  "strehl": 0.8,
+  "total": 474.8
  },
  "versions": {
-  "optiland": "0.7.0"
+  "optiland": "0.7.1"
  },
  "wavelengths_um": [
   0.94,

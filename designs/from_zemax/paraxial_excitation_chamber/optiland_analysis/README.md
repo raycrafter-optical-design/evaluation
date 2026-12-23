@@ -1,6 +1,6 @@
 # Optiland analysis: paraxial_excitation_chamber
 
-Our best attempt to make Optiland (0.7.0) reproduce Zemax for `../Paraxial-NA0.15-f50mm-n1.52-30mm.ZMX`, with the file preparation of `evaluation_tools/from_zemax/load_system.py`. Regenerate with `analyze_zmx` and then `compare_optiland` on this design (see the root README).
+Our best attempt to make Optiland (0.7.1) reproduce Zemax for `../Paraxial-NA0.15-f50mm-n1.52-30mm.ZMX`, with the file preparation of `evaluation_tools/from_zemax/load_system.py`. Regenerate with `analyze_zmx` and then `compare_optiland` on this design (see the root README).
 
 | File | What it is |
 |---|---|

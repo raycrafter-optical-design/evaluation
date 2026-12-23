@@ -1,10 +1,10 @@
 {
  "versions": {
-  "optiland": "0.7.0",
-  "raycrafter": "0.1.6.dev72+g5f3682907",
-  "raycrafter_commit": "5f3682907dbca657a7f025c6d1b5a58c7a00aadc"
+  "optiland": "0.7.1",
+  "raycrafter": "0.1.7",
+  "raycrafter_commit": "492ce4a91233460fede006bb950dd9830d791bcf"
  },
- "raycrafter_branch": "dev (not the release on PyPI)",
+ "raycrafter_branch": "release v0.1.7 (on PyPI)",
  "import_notes": [
   "5 lens(es) are not in the catalogue and were named \"Imported lens N\".",
   "Surface 1 (\"MEASURED: ~2.0mm beam\") has a 2 mm round aperture in air at or in front of the source plane, narrower than the 4.39 mm beam. It clips the beam as it enters, so the beams were made 2 mm wide, as in Zemax.",
@@ -43,8 +43,8 @@
     },
     "rms_wavefront_waves": {
      "zemax": 0.012258240951589002,
-     "raycrafter": 0.011728329668914348,
-     "raycrafter_reported": 0.011822639851742853
+     "raycrafter": 0.012739150591007256,
+     "raycrafter_reported": 0.012842143991173406
     },
     "zemax_from_listings": true
    },
@@ -71,7 +71,7 @@
     },
     "rms_wavefront_waves": {
      "zemax": NaN,
-     "raycrafter": 0.01213763026904306
+     "raycrafter": 0.012973202375203606
     },
     "zemax_from_listings": true
    },
@@ -98,8 +98,8 @@
     },
     "rms_wavefront_waves": {
      "zemax": 0.007459413159882414,
-     "raycrafter": 0.008747209556965178,
-     "raycrafter_reported": 0.008743397520998853
+     "raycrafter": 0.009201374360722481,
+     "raycrafter_reported": 0.009197899171288399
     },
     "zemax_from_listings": true
    },
@@ -126,7 +126,7 @@
     },
     "rms_wavefront_waves": {
      "zemax": NaN,
-     "raycrafter": 0.006210984293483332
+     "raycrafter": 0.006414239619866705
     },
     "zemax_from_listings": true
    },
@@ -153,8 +153,8 @@
     },
     "rms_wavefront_waves": {
      "zemax": 0.003243092745677426,
-     "raycrafter": 0.004172873245377183,
-     "raycrafter_reported": 0.0042027315384952505
+     "raycrafter": 0.00423326761373684,
+     "raycrafter_reported": 0.004263283110853632
     },
     "zemax_from_listings": true
    },
@@ -181,7 +181,7 @@
     },
     "rms_wavefront_waves": {
      "zemax": NaN,
-     "raycrafter": 0.0028066522515963884
+     "raycrafter": 0.002795428798721221
     },
     "zemax_from_listings": true
    },
@@ -208,8 +208,8 @@
     },
     "rms_wavefront_waves": {
      "zemax": 0.002917505117814195,
-     "raycrafter": 0.0025195812306037504,
-     "raycrafter_reported": 0.002451116766965793
+     "raycrafter": 0.002486096694935552,
+     "raycrafter_reported": 0.0024177263239847013
     },
     "zemax_from_listings": true
    },
@@ -236,8 +236,8 @@
     },
     "rms_wavefront_waves": {
      "zemax": 0.003972492174490547,
-     "raycrafter": 0.0038380476270547807,
-     "raycrafter_reported": 0.0037925533658689343
+     "raycrafter": 0.0037806120680664622,
+     "raycrafter_reported": 0.003735616847319621
     },
     "zemax_from_listings": true
    },
@@ -264,7 +264,7 @@
     },
     "rms_wavefront_waves": {
      "zemax": NaN,
-     "raycrafter": 0.004363921664783548
+     "raycrafter": 0.004291186214697889
     },
     "zemax_from_listings": true
    },
@@ -291,8 +291,8 @@
     },
     "rms_wavefront_waves": {
      "zemax": 0.004469375838100901,
-     "raycrafter": 0.004583520220326899,
-     "raycrafter_reported": 0.004588733707923546
+     "raycrafter": 0.004504142540795484,
+     "raycrafter_reported": 0.004509288162130171
     },
     "zemax_from_listings": true
    },
@@ -319,7 +319,7 @@
     },
     "rms_wavefront_waves": {
      "zemax": NaN,
-     "raycrafter": 0.0044233303961101885
+     "raycrafter": 0.004349526357183924
     },
     "zemax_from_listings": true
    },
@@ -346,8 +346,8 @@
     },
     "rms_wavefront_waves": {
      "zemax": 0.004172282640732489,
-     "raycrafter": 0.003910402417897548,
-     "raycrafter_reported": 0.0039028331915138743
+     "raycrafter": 0.003851482765679186,
+     "raycrafter_reported": 0.0038438843753788444
     },
     "zemax_from_listings": true
    },
@@ -374,7 +374,7 @@
     },
     "rms_wavefront_waves": {
      "zemax": NaN,
-     "raycrafter": 0.003174474072750657
+     "raycrafter": 0.0031306231239591775
     },
     "zemax_from_listings": true
    },
@@ -401,8 +401,8 @@
     },
     "rms_wavefront_waves": {
      "zemax": 0.0032308992628594397,
-     "raycrafter": 0.0026730785386061026,
-     "raycrafter_reported": 0.0026413857806408246
+     "raycrafter": 0.0026371949322335415,
+     "raycrafter_reported": 0.002605294514157063
     },
     "zemax_from_listings": true
    },
@@ -429,7 +429,7 @@
     },
     "rms_wavefront_waves": {
      "zemax": NaN,
-     "raycrafter": 0.003022711757676323
+     "raycrafter": 0.0030098310834277974
     },
     "zemax_from_listings": true
    },
@@ -456,8 +456,8 @@
     },
     "rms_wavefront_waves": {
      "zemax": 0.0037246247751379353,
-     "raycrafter": 0.004423684996266234,
-     "raycrafter_reported": 0.004456771007434367
+     "raycrafter": 0.004484897604175217,
+     "raycrafter_reported": 0.004518091646157398
     },
     "zemax_from_listings": true
    },
@@ -484,7 +484,7 @@
     },
     "rms_wavefront_waves": {
      "zemax": NaN,
-     "raycrafter": 0.006538194169356641
+     "raycrafter": 0.006746907614033541
     },
     "zemax_from_listings": true
    },
@@ -511,8 +511,8 @@
     },
     "rms_wavefront_waves": {
      "zemax": 0.007542358742849386,
-     "raycrafter": 0.00915276431568598,
-     "raycrafter_reported": 0.009151566110432373
+     "raycrafter": 0.00962000209605248,
+     "raycrafter_reported": 0.009619097706793719
     },
     "zemax_from_listings": true
    },
@@ -539,7 +539,7 @@
     },
     "rms_wavefront_waves": {
      "zemax": NaN,
-     "raycrafter": 0.012515025334817229
+     "raycrafter": 0.013371791635355547
     },
     "zemax_from_listings": true
    },
@@ -566,8 +566,8 @@
     },
     "rms_wavefront_waves": {
      "zemax": 0.014240045751090287,
-     "raycrafter": 0.011781928578409422,
-     "raycrafter_reported": 0.011798343029319517
+     "raycrafter": 0.012824018337320992,
+     "raycrafter_reported": 0.01284188068813261
     },
     "zemax_from_listings": true
    }

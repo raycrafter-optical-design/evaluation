@@ -1,6 +1,6 @@
 {
  "versions": {
-  "optiland": "0.7.0",
+  "optiland": "0.7.1",
   "zospy": "2.2.0",
   "opticstudio": "24.1.3"
  },
@@ -725,7 +725,7 @@
   {
    "file": "Cousa_BlackBox.zmx",
    "in_archive": false,
-   "refused": "ValueError: Unsupported Zemax surface type: blackbox",
+   "refused": "ValueError: Surface 5: glass SEAWATER is not in the GCAT catalogs ['schott', 'misc'] and the file gives no nd/vd to model it from. (nd = 1.5, vd = 40 is OpticStudio's place",
    "is_the_design_file": true
   }
  ]

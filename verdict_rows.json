@@ -1,6 +1,6 @@
 {
-"optiland_version": "0.7.0",
-"raycrafter_pin": "5f3682907dbca657a7f025c6d1b5a58c7a00aadc",
+"optiland_version": "0.7.1",
+"raycrafter_pin": "492ce4a91233460fede006bb950dd9830d791bcf",
 "rows": {
 "optiland|from_zemax/SMOD4.5|Distortion, f-tan and f-theta": {
 "delta": 0.007927893602829425,
@@ -18,8 +18,8 @@
 "route_b": 0.01
 },
 "optiland|from_zemax/SMOD4.5|Focal length, f-number, exit pupil": {
-"delta": 91.08472862296931,
-"result": "fail",
+"delta": 0.0009178562669243107,
+"result": "match",
 "route_b": 0.0001
 },
 "optiland|from_zemax/SMOD4.5|Grid distortion, largest": {
@@ -33,12 +33,12 @@
 "route_b": 1e-06
 },
 "optiland|from_zemax/SMOD4.5|MTF, tangential and sagittal, every field": {
-"delta": 0.9502564747731224,
+"delta": 0.9502564671180412,
 "result": "fail",
 "route_b": 0.005
 },
 "optiland|from_zemax/SMOD4.5|OPD of every ray": {
-"delta": 129.4544675902559,
+"delta": 129.4542831056756,
 "result": "fail",
 "route_b": 0.001
 },
@@ -63,12 +63,12 @@
 "route_b": 0.1
 },
 "optiland|from_zemax/SMOD4.5|RMS wavefront against field, RmsWavefrontErrorVsField as it comes": {
-"delta": 46.14168130584308,
+"delta": 46.14163751514257,
 "result": "fail",
 "route_b": 0.001
 },
 "optiland|from_zemax/SMOD4.5|RMS wavefront against field, from Optiland's OPD": {
-"delta": 12.006003557176781,
+"delta": 12.00598615725044,
 "result": "fail",
 "route_b": 0.001
 },
@@ -88,22 +88,22 @@
 "route_b": 1e-06
 },
 "optiland|from_zemax/SMOD4.5|Seidel coefficients, sizes": {
-"delta": 0.001394826184223633,
+"delta": 0.0005725953139038321,
 "result": "fail",
 "route_b": 1e-06
 },
 "optiland|from_zemax/SMOD4.5|Strehl ratio, FFTPSF as it comes": {
-"delta": 0.9413017487840885,
+"delta": 0.9413017505124518,
 "result": "fail",
 "route_b": 0.005
 },
 "optiland|from_zemax/SMOD4.5|Strehl ratio, FFTPSF, glass absorption and apodization divided out": {
-"delta": 0.9386671919945336,
+"delta": 0.9386671964041677,
 "result": "fail",
 "route_b": 0.005
 },
 "optiland|from_zemax/SMOD4.5|Zernike coefficients (37 standard)": {
-"delta": 39.564397093937195,
+"delta": 39.56436782149904,
 "result": "fail",
 "route_b": 0.001
 },
@@ -113,12 +113,12 @@
 "route_b": 0.0001
 },
 "optiland|from_zemax/US005899585_Example01P|Largest ray radius on every surface": {
-"delta": 0.008497208980262627,
+"delta": 0.008497208980244864,
 "result": "fail",
 "route_b": 1e-06
 },
 "optiland|from_zemax/US005899585_Example01P|OPD of every ray": {
-"delta": 0.11043012334457813,
+"delta": 0.11042999622220151,
 "result": "fail",
 "route_b": 0.001
 },
@@ -128,37 +128,37 @@
 "route_b": 1e-09
 },
 "optiland|from_zemax/US005899585_Example01P|RMS spot against field, RmsSpotSizeVsField as it comes": {
-"delta": 59.150179523252476,
+"delta": 59.150179640911794,
 "result": "fail",
 "route_b": 0.1
 },
 "optiland|from_zemax/US005899585_Example01P|RMS spot against field, from Optiland's rays": {
-"delta": 0.11329507750936774,
+"delta": 0.1132950775087016,
 "result": "partial",
 "route_b": 0.1
 },
 "optiland|from_zemax/US005899585_Example01P|RMS spot of the same rays": {
-"delta": 0.1156894394539254,
+"delta": 0.11568943713724522,
 "result": "partial",
 "route_b": 0.1
 },
 "optiland|from_zemax/US005899585_Example01P|RMS wavefront against field, RmsWavefrontErrorVsField as it comes": {
-"delta": 4.034423258603134,
+"delta": 4.034423219389801,
 "result": "fail",
 "route_b": 0.001
 },
 "optiland|from_zemax/US005899585_Example01P|RMS wavefront against field, from Optiland's OPD": {
-"delta": 0.6486079292769951,
+"delta": 0.648607924943307,
 "result": "fail",
 "route_b": 0.001
 },
 "optiland|from_zemax/US005899585_Example01P|Ray directions at the image": {
-"delta": 0.00015577670236210928,
+"delta": 0.00015577670236144314,
 "result": "fail",
 "route_b": 1e-09
 },
 "optiland|from_zemax/US005899585_Example01P|Rays at the image, ray by ray": {
-"delta": 0.008497208980262627,
+"delta": 0.008497208980244864,
 "result": "fail",
 "route_b": 1e-06
 },
@@ -178,7 +178,7 @@
 "route_b": 1e-06
 },
 "optiland|from_zemax/US005899585_Example01P|Zernike coefficients (37 standard)": {
-"delta": 0.03424562236693962,
+"delta": 0.03424553770540406,
 "result": "fail",
 "route_b": 0.001
 },
@@ -623,8 +623,8 @@
 "route_b": 0.01
 },
 "optiland|from_zemax/scan_and_tube_lens_20240508|Focal length, f-number, exit pupil": {
-"delta": 1553.05700957965,
-"result": "fail",
+"delta": 3.567171288354487e-05,
+"result": "match",
 "route_b": 0.0001
 },
 "optiland|from_zemax/scan_and_tube_lens_20240508|Grid distortion, largest": {
@@ -638,12 +638,12 @@
 "route_b": 1e-06
 },
 "optiland|from_zemax/scan_and_tube_lens_20240508|MTF, tangential and sagittal, every field": {
-"delta": 0.9694913117651209,
+"delta": 0.969491518635683,
 "result": "fail",
 "route_b": 0.005
 },
 "optiland|from_zemax/scan_and_tube_lens_20240508|OPD of every ray": {
-"delta": 86.06091386615556,
+"delta": 86.06091047715093,
 "result": "fail",
 "route_b": 0.001
 },
@@ -668,12 +668,12 @@
 "route_b": 0.1
 },
 "optiland|from_zemax/scan_and_tube_lens_20240508|RMS wavefront against field, RmsWavefrontErrorVsField as it comes": {
-"delta": 31.0080106012763,
+"delta": 31.00801343552923,
 "result": "fail",
 "route_b": 0.001
 },
 "optiland|from_zemax/scan_and_tube_lens_20240508|RMS wavefront against field, from Optiland's OPD": {
-"delta": 8.434497199225056,
+"delta": 8.434499172615435,
 "result": "fail",
 "route_b": 0.001
 },
@@ -693,22 +693,22 @@
 "route_b": 1e-06
 },
 "optiland|from_zemax/scan_and_tube_lens_20240508|Seidel coefficients, sizes": {
-"delta": 0.000379522807140693,
+"delta": 0.0014699381285532929,
 "result": "fail",
 "route_b": 1e-06
 },
 "optiland|from_zemax/scan_and_tube_lens_20240508|Strehl ratio, FFTPSF as it comes": {
-"delta": 0.9610655601530587,
+"delta": 0.9610654577550909,
 "result": "fail",
 "route_b": 0.005
 },
 "optiland|from_zemax/scan_and_tube_lens_20240508|Strehl ratio, FFTPSF, glass absorption divided out": {
-"delta": 0.9610032302449737,
+"delta": 0.961003126553555,
 "result": "fail",
 "route_b": 0.005
 },
 "optiland|from_zemax/scan_and_tube_lens_20240508|Zernike coefficients (37 standard)": {
-"delta": 26.49197311442215,
+"delta": 26.491978154400613,
 "result": "fail",
 "route_b": 0.001
 },
@@ -1213,7 +1213,7 @@
 "route_b": 0.005
 },
 "raycrafter|blackbox/Cousa|MTF plot (one wavelength)": {
-"delta": 0.0025152198241969598,
+"delta": 0.0025152198242463925,
 "result": "match",
 "route_b": 0.005
 },
@@ -1228,7 +1228,7 @@
 "route_b": 0.1
 },
 "raycrafter|blackbox/Cousa|RMS wavefront against field": {
-"delta": 0.0003446002954452937,
+"delta": 0.00034460029534297276,
 "result": "match",
 "route_b": 0.01
 },
@@ -1253,7 +1253,7 @@
 "route_b": 1e-06
 },
 "raycrafter|blackbox/Cousa|Strehl ratio, every field": {
-"delta": 0.004578627745813857,
+"delta": 0.00457862773564055,
 "result": "match",
 "route_b": 0.02
 },
@@ -1438,7 +1438,7 @@
 "route_b": 0.005
 },
 "raycrafter|blackbox/LSM54-850|MTF plot (one wavelength)": {
-"delta": 0.0029452411309052184,
+"delta": 0.0029452411319092486,
 "result": "match",
 "route_b": 0.005
 },
@@ -1453,7 +1453,7 @@
 "route_b": 0.1
 },
 "raycrafter|blackbox/LSM54-850|RMS wavefront against field": {
-"delta": 3.433126799512465e-08,
+"delta": 3.428632093516182e-08,
 "result": "match",
 "route_b": 0.01
 },
@@ -1478,7 +1478,7 @@
 "route_b": 1e-06
 },
 "raycrafter|blackbox/LSM54-850|Strehl ratio, every field": {
-"delta": 0.004835483517832473,
+"delta": 0.004835483515613581,
 "result": "match",
 "route_b": 0.02
 },
@@ -1808,12 +1808,12 @@
 "route_b": 0.005
 },
 "raycrafter|from_raycrafter/250mm_TL_achro_obj_at_infinity|MTF (all wavelengths), every field": {
-"delta": 0.005974427137340088,
+"delta": 0.0059744271372973445,
 "result": "match",
 "route_b": 0.005
 },
 "raycrafter|from_raycrafter/250mm_TL_achro_obj_at_infinity|MTF (one wavelength), every field": {
-"delta": 0.005974427137340088,
+"delta": 0.0059744271372973445,
 "result": "match",
 "route_b": 0.005
 },
@@ -1863,7 +1863,7 @@
 "route_b": 0.5
 },
 "raycrafter|from_raycrafter/250mm_TL_achro_obj_at_infinity|Strehl ratio, every field": {
-"delta": 0.004399250754418271,
+"delta": 0.0043992507531501746,
 "result": "match",
 "route_b": 0.005
 },
@@ -2293,7 +2293,7 @@
 "route_b": 2.0
 },
 "raycrafter|from_raycrafter/apodization_gaussian_filled_stop|MTF (all wavelengths), every field": {
-"delta": 0.0022600981505210282,
+"delta": 0.002260098150883072,
 "result": "match",
 "route_b": 0.005
 },
@@ -2303,7 +2303,7 @@
 "route_b": 2.0
 },
 "raycrafter|from_raycrafter/apodization_gaussian_filled_stop|MTF (one wavelength), every field": {
-"delta": 0.0022600981505210282,
+"delta": 0.002260098150883072,
 "result": "match",
 "route_b": 0.005
 },
@@ -2348,7 +2348,7 @@
 "route_b": 0.5
 },
 "raycrafter|from_raycrafter/apodization_gaussian_filled_stop|Strehl ratio, every field": {
-"delta": 0.0002596036522500844,
+"delta": 0.0002596036522376499,
 "result": "match",
 "route_b": 0.005
 },
@@ -2388,7 +2388,7 @@
 "route_b": 2.0
 },
 "raycrafter|from_raycrafter/apodization_gaussian_no_stop|MTF (all wavelengths), every field": {
-"delta": 0.001844931220657764,
+"delta": 0.0018449312240982896,
 "result": "match",
 "route_b": 0.005
 },
@@ -2398,7 +2398,7 @@
 "route_b": 2.0
 },
 "raycrafter|from_raycrafter/apodization_gaussian_no_stop|MTF (one wavelength), every field": {
-"delta": 0.001844931220657764,
+"delta": 0.0018449312240982896,
 "result": "match",
 "route_b": 0.005
 },
@@ -2413,7 +2413,7 @@
 "route_b": 0.1
 },
 "raycrafter|from_raycrafter/apodization_gaussian_no_stop|RMS wavefront, every field": {
-"delta": 1.2534862037227867e-11,
+"delta": 1.0408202077982764e-12,
 "result": "match",
 "route_b": 0.001
 },
@@ -2443,7 +2443,7 @@
 "route_b": 0.5
 },
 "raycrafter|from_raycrafter/apodization_gaussian_no_stop|Strehl ratio, every field": {
-"delta": 0.0006148545596168509,
+"delta": 0.0006148545519976123,
 "result": "match",
 "route_b": 0.005
 },
@@ -2463,7 +2463,7 @@
 "route_b": 0.0
 },
 "raycrafter|from_raycrafter/apodization_gaussian_no_stop|Zernike terms Z2 to Z21 (Zernike Standard)": {
-"delta": 4.063555332500801e-09,
+"delta": 4.067882461433747e-09,
 "result": "match",
 "route_b": 0.001
 },
@@ -2708,7 +2708,7 @@
 "route_b": 0.1
 },
 "raycrafter|from_raycrafter/asphere_ACL2520U_flipped|RMS wavefront against field": {
-"delta": 6.648363523709122e-06,
+"delta": 6.648363466865703e-06,
 "result": "match",
 "route_b": 0.001
 },
@@ -3233,7 +3233,7 @@
 "route_b": 2.0
 },
 "raycrafter|from_raycrafter/asphere_AL7560|MTF (all wavelengths), every field": {
-"delta": 0.021194151727547794,
+"delta": 0.02119415172722705,
 "result": "partial",
 "route_b": 0.005
 },
@@ -3243,7 +3243,7 @@
 "route_b": 2.0
 },
 "raycrafter|from_raycrafter/asphere_AL7560|MTF (one wavelength), every field": {
-"delta": 0.021194151727547794,
+"delta": 0.02119415172722705,
 "result": "partial",
 "route_b": 0.005
 },
@@ -3263,7 +3263,7 @@
 "route_b": 0.1
 },
 "raycrafter|from_raycrafter/asphere_AL7560|RMS wavefront against field": {
-"delta": 1.8347290870801558e-05,
+"delta": 1.834729057437201e-05,
 "result": "match",
 "route_b": 0.001
 },
@@ -3293,7 +3293,7 @@
 "route_b": 0.5
 },
 "raycrafter|from_raycrafter/asphere_AL7560|Strehl ratio, every field": {
-"delta": 0.005212038400341443,
+"delta": 0.0052120384010557325,
 "result": "partial",
 "route_b": 0.005
 },
@@ -3313,7 +3313,7 @@
 "route_b": 0.0
 },
 "raycrafter|from_raycrafter/asphere_AL7560|Zernike terms Z2 to Z21 (Zernike Standard)": {
-"delta": 6.890566870459969e-05,
+"delta": 6.89056683522149e-05,
 "result": "match",
 "route_b": 0.001
 },
@@ -4133,12 +4133,12 @@
 "route_b": 0.005
 },
 "raycrafter|from_raycrafter/curved_mirror_sphere_f5_stop_at_centre|MTF (all wavelengths), every field": {
-"delta": 0.005624678383979731,
+"delta": 0.005624678381275783,
 "result": "partial",
 "route_b": 0.005
 },
 "raycrafter|from_raycrafter/curved_mirror_sphere_f5_stop_at_centre|MTF (one wavelength), every field": {
-"delta": 0.005624678383979731,
+"delta": 0.005624678381275783,
 "result": "partial",
 "route_b": 0.005
 },
@@ -4158,7 +4158,7 @@
 "route_b": 0.1
 },
 "raycrafter|from_raycrafter/curved_mirror_sphere_f5_stop_at_centre|RMS wavefront against field": {
-"delta": 6.810694761494318e-07,
+"delta": 6.810691497438626e-07,
 "result": "match",
 "route_b": 0.001
 },
@@ -4193,7 +4193,7 @@
 "route_b": 0.5
 },
 "raycrafter|from_raycrafter/curved_mirror_sphere_f5_stop_at_centre|Strehl ratio, every field": {
-"delta": 0.005262346244675441,
+"delta": 0.005262346245009892,
 "result": "partial",
 "route_b": 0.005
 },
@@ -4478,7 +4478,7 @@
 "route_b": 2.0
 },
 "raycrafter|from_raycrafter/cylinder_anamorphic_focus|MTF (all wavelengths), every field": {
-"delta": 0.0019069810509591,
+"delta": 0.001906981049611206,
 "result": "match",
 "route_b": 0.005
 },
@@ -4488,7 +4488,7 @@
 "route_b": 2.0
 },
 "raycrafter|from_raycrafter/cylinder_anamorphic_focus|MTF (one wavelength), every field": {
-"delta": 0.0019069810509591,
+"delta": 0.001906981049611206,
 "result": "match",
 "route_b": 0.005
 },
@@ -4508,7 +4508,7 @@
 "route_b": 0.1
 },
 "raycrafter|from_raycrafter/cylinder_anamorphic_focus|RMS wavefront against field": {
-"delta": 1.0056018527604405e-05,
+"delta": 1.0056018906690056e-05,
 "result": "match",
 "route_b": 0.001
 },
@@ -4538,7 +4538,7 @@
 "route_b": 0.5
 },
 "raycrafter|from_raycrafter/cylinder_anamorphic_focus|Strehl ratio, every field": {
-"delta": 0.01005040689397435,
+"delta": 0.010050406894394792,
 "result": "partial",
 "route_b": 0.005
 },
@@ -4593,22 +4593,22 @@
 "route_b": 0.005
 },
 "raycrafter|from_raycrafter/cylinder_catalogue_expander_x|MTF (all wavelengths), cutoff frequency, every field": {
-"delta": 0.40138467128294497,
+"delta": 0.40138467128292277,
 "result": "match",
 "route_b": 2.0
 },
 "raycrafter|from_raycrafter/cylinder_catalogue_expander_x|MTF (all wavelengths), every field": {
-"delta": 0.013753283627007562,
+"delta": 0.01375328362604622,
 "result": "unsure",
 "route_b": 0.005
 },
 "raycrafter|from_raycrafter/cylinder_catalogue_expander_x|MTF (one wavelength), cutoff frequency, every field": {
-"delta": 0.40138467128294497,
+"delta": 0.40138467128292277,
 "result": "match",
 "route_b": 2.0
 },
 "raycrafter|from_raycrafter/cylinder_catalogue_expander_x|MTF (one wavelength), every field": {
-"delta": 0.013753283627007562,
+"delta": 0.01375328362604622,
 "result": "unsure",
 "route_b": 0.005
 },
@@ -4628,7 +4628,7 @@
 "route_b": 0.1
 },
 "raycrafter|from_raycrafter/cylinder_catalogue_expander_x|RMS wavefront against field": {
-"delta": 3.5940091566877275e-05,
+"delta": 3.5940094847752846e-05,
 "result": "match",
 "route_b": 0.001
 },
@@ -4658,7 +4658,7 @@
 "route_b": 0.5
 },
 "raycrafter|from_raycrafter/cylinder_catalogue_expander_x|Strehl ratio, every field": {
-"delta": 0.0001857227579889001,
+"delta": 0.00018572275520334358,
 "result": "match",
 "route_b": 0.005
 },
@@ -5448,12 +5448,12 @@
 "route_b": 0.005
 },
 "raycrafter|from_raycrafter/fold_SMOD45|MTF (all wavelengths), other fields": {
-"delta": 0.12525701933083372,
+"delta": 0.12525701933098016,
 "result": "unsure",
 "route_b": 0.005
 },
 "raycrafter|from_raycrafter/fold_SMOD45|MTF (one wavelength), other fields": {
-"delta": 0.12525701933083372,
+"delta": 0.12525701933098016,
 "result": "unsure",
 "route_b": 0.005
 },
@@ -5473,7 +5473,7 @@
 "route_b": 0.1
 },
 "raycrafter|from_raycrafter/fold_SMOD45|RMS wavefront against field": {
-"delta": 0.009208936669366452,
+"delta": 0.00920893667173392,
 "result": "partial",
 "route_b": 0.001
 },
@@ -5503,7 +5503,7 @@
 "route_b": 0.5
 },
 "raycrafter|from_raycrafter/fold_SMOD45|Strehl ratio, every field": {
-"delta": 0.047501559384283354,
+"delta": 0.0475015593833667,
 "result": "partial",
 "route_b": 0.005
 },
@@ -5523,7 +5523,7 @@
 "route_b": 0.0
 },
 "raycrafter|from_raycrafter/fold_SMOD45|Zernike terms Z2 to Z21 (Zernike Standard)": {
-"delta": 0.011748394220435882,
+"delta": 0.011748394220481831,
 "result": "fail",
 "route_b": 0.001
 },
@@ -5578,7 +5578,7 @@
 "route_b": 2.0
 },
 "raycrafter|from_raycrafter/fold_clipping_mirror|MTF (all wavelengths), every field": {
-"delta": 0.015646269996310025,
+"delta": 0.015646269995007622,
 "result": "partial",
 "route_b": 0.005
 },
@@ -5588,7 +5588,7 @@
 "route_b": 2.0
 },
 "raycrafter|from_raycrafter/fold_clipping_mirror|MTF (one wavelength), every field": {
-"delta": 0.015646269996310025,
+"delta": 0.015646269995007622,
 "result": "partial",
 "route_b": 0.005
 },
@@ -5608,7 +5608,7 @@
 "route_b": 1.0
 },
 "raycrafter|from_raycrafter/fold_clipping_mirror|RMS wavefront, fields with rays stopped, against Zemax's Wavefront Map": {
-"delta": 2.4980998380996766e-09,
+"delta": 2.5422004501507445e-09,
 "result": "match",
 "route_b": 0.001
 },
@@ -5643,7 +5643,7 @@
 "route_b": 0.5
 },
 "raycrafter|from_raycrafter/fold_clipping_mirror|Strehl ratio, fields where Zemax's Huygens PSF is consistent": {
-"delta": 0.0001762014025997738,
+"delta": 0.00017620140381602312,
 "result": "match",
 "route_b": 0.005
 },
@@ -5663,7 +5663,7 @@
 "route_b": 0.0
 },
 "raycrafter|from_raycrafter/fold_clipping_mirror|Zernike terms Z2 to Z21 (Zernike Standard)": {
-"delta": 4.0197124934193695e-09,
+"delta": 4.0095005822415875e-09,
 "result": "match",
 "route_b": 0.001
 },
@@ -5718,7 +5718,7 @@
 "route_b": 2.0
 },
 "raycrafter|from_raycrafter/fold_one_away|MTF (all wavelengths), every field": {
-"delta": 0.010097236146729402,
+"delta": 0.010097236146550934,
 "result": "match",
 "route_b": 0.005
 },
@@ -5728,7 +5728,7 @@
 "route_b": 2.0
 },
 "raycrafter|from_raycrafter/fold_one_away|MTF (one wavelength), every field": {
-"delta": 0.010097236146729402,
+"delta": 0.010097236146550934,
 "result": "match",
 "route_b": 0.005
 },
@@ -5748,7 +5748,7 @@
 "route_b": 1.0
 },
 "raycrafter|from_raycrafter/fold_one_away|RMS wavefront, fields with rays stopped, against Zemax's Wavefront Map": {
-"delta": 2.4361223205371374e-08,
+"delta": 2.4371518247967572e-08,
 "result": "match",
 "route_b": 0.001
 },
@@ -5783,7 +5783,7 @@
 "route_b": 0.5
 },
 "raycrafter|from_raycrafter/fold_one_away|Strehl ratio, fields where Zemax's Huygens PSF is consistent": {
-"delta": 0.0001762013750663538,
+"delta": 0.0001762013733379586,
 "result": "match",
 "route_b": 0.005
 },
@@ -5803,7 +5803,7 @@
 "route_b": 0.0
 },
 "raycrafter|from_raycrafter/fold_one_away|Zernike terms Z2 to Z21 (Zernike Standard)": {
-"delta": 3.9571297974494435e-09,
+"delta": 3.967341713831396e-09,
 "result": "match",
 "route_b": 0.001
 },
@@ -5998,7 +5998,7 @@
 "route_b": 2.0
 },
 "raycrafter|from_raycrafter/fold_out_of_plane|MTF (all wavelengths), every field": {
-"delta": 0.010097236140141339,
+"delta": 0.010097236141920068,
 "result": "match",
 "route_b": 0.005
 },
@@ -6008,7 +6008,7 @@
 "route_b": 2.0
 },
 "raycrafter|from_raycrafter/fold_out_of_plane|MTF (one wavelength), every field": {
-"delta": 0.010097236140141339,
+"delta": 0.010097236141920068,
 "result": "match",
 "route_b": 0.005
 },
@@ -6028,7 +6028,7 @@
 "route_b": 1.0
 },
 "raycrafter|from_raycrafter/fold_out_of_plane|RMS wavefront, fields with rays stopped, against Zemax's Wavefront Map": {
-"delta": 2.4379996466095122e-08,
+"delta": 2.4402317833072118e-08,
 "result": "match",
 "route_b": 0.001
 },
@@ -6063,7 +6063,7 @@
 "route_b": 0.5
 },
 "raycrafter|from_raycrafter/fold_out_of_plane|Strehl ratio, every field": {
-"delta": 0.0008247283790689397,
+"delta": 0.0008247283787332638,
 "result": "match",
 "route_b": 0.005
 },
@@ -6083,7 +6083,7 @@
 "route_b": 0.0
 },
 "raycrafter|from_raycrafter/fold_out_of_plane|Zernike terms Z2 to Z21 (Zernike Standard)": {
-"delta": 3.985497879638311e-09,
+"delta": 3.995709790816093e-09,
 "result": "match",
 "route_b": 0.001
 },
@@ -6138,7 +6138,7 @@
 "route_b": 2.0
 },
 "raycrafter|from_raycrafter/fold_periscope_clipping_mirror|MTF (all wavelengths), every field": {
-"delta": 0.015646269984647354,
+"delta": 0.015646269983556005,
 "result": "partial",
 "route_b": 0.005
 },
@@ -6148,7 +6148,7 @@
 "route_b": 2.0
 },
 "raycrafter|from_raycrafter/fold_periscope_clipping_mirror|MTF (one wavelength), every field": {
-"delta": 0.015646269984647354,
+"delta": 0.015646269983556005,
 "result": "partial",
 "route_b": 0.005
 },
@@ -6168,7 +6168,7 @@
 "route_b": 1.0
 },
 "raycrafter|from_raycrafter/fold_periscope_clipping_mirror|RMS wavefront, fields with rays stopped, against Zemax's Wavefront Map": {
-"delta": 2.576127144937601e-09,
+"delta": 2.534527920872165e-09,
 "result": "match",
 "route_b": 0.001
 },
@@ -6203,7 +6203,7 @@
 "route_b": 0.5
 },
 "raycrafter|from_raycrafter/fold_periscope_clipping_mirror|Strehl ratio, every field": {
-"delta": 0.0032172062591962203,
+"delta": 0.003217206258504829,
 "result": "match",
 "route_b": 0.005
 },
@@ -6278,7 +6278,7 @@
 "route_b": 2.0
 },
 "raycrafter|from_raycrafter/fold_periscope|MTF (all wavelengths), every field": {
-"delta": 0.01009723614858006,
+"delta": 0.010097236147313879,
 "result": "match",
 "route_b": 0.005
 },
@@ -6288,7 +6288,7 @@
 "route_b": 2.0
 },
 "raycrafter|from_raycrafter/fold_periscope|MTF (one wavelength), every field": {
-"delta": 0.01009723614858006,
+"delta": 0.010097236147313879,
 "result": "match",
 "route_b": 0.005
 },
@@ -6308,7 +6308,7 @@
 "route_b": 1.0
 },
 "raycrafter|from_raycrafter/fold_periscope|RMS wavefront, fields with rays stopped, against Zemax's Wavefront Map": {
-"delta": 2.4363345840772155e-08,
+"delta": 2.438695473339081e-08,
 "result": "match",
 "route_b": 0.001
 },
@@ -6343,7 +6343,7 @@
 "route_b": 0.5
 },
 "raycrafter|from_raycrafter/fold_periscope|Strehl ratio, every field": {
-"delta": 0.000824728377487427,
+"delta": 0.0008247283791801008,
 "result": "match",
 "route_b": 0.005
 },
@@ -6543,7 +6543,7 @@
 "route_b": 2.0
 },
 "raycrafter|from_raycrafter/galvo_mid_path_4f|MTF (all wavelengths), every field": {
-"delta": 0.0024862425991637183,
+"delta": 0.002486242598883498,
 "result": "match",
 "route_b": 0.005
 },
@@ -6553,7 +6553,7 @@
 "route_b": 2.0
 },
 "raycrafter|from_raycrafter/galvo_mid_path_4f|MTF (one wavelength), every field": {
-"delta": 0.0024862425991637183,
+"delta": 0.002486242598883498,
 "result": "match",
 "route_b": 0.005
 },
@@ -6568,7 +6568,7 @@
 "route_b": 0.1
 },
 "raycrafter|from_raycrafter/galvo_mid_path_4f|RMS wavefront, every field": {
-"delta": 1.925732455443363e-10,
+"delta": 1.9358003394698287e-10,
 "result": "match",
 "route_b": 0.001
 },
@@ -6613,7 +6613,7 @@
 "route_b": 0.5
 },
 "raycrafter|from_raycrafter/galvo_mid_path_4f|Strehl ratio, every field": {
-"delta": 7.011404764056817e-05,
+"delta": 7.011404813284106e-05,
 "result": "match",
 "route_b": 0.005
 },
@@ -6633,7 +6633,7 @@
 "route_b": 0.0
 },
 "raycrafter|from_raycrafter/galvo_mid_path_4f|Zernike terms Z2 to Z21 (Zernike Standard)": {
-"delta": 4.209810331931574e-09,
+"delta": 4.207765007951947e-09,
 "result": "match",
 "route_b": 0.001
 },
@@ -6773,22 +6773,22 @@
 "route_b": 0.005
 },
 "raycrafter|from_raycrafter/hubble_corrected|MTF (all wavelengths), cutoff frequency, every field": {
-"delta": 0.5051848374946211,
+"delta": 0.505184837500261,
 "result": "match",
 "route_b": 2.0
 },
 "raycrafter|from_raycrafter/hubble_corrected|MTF (all wavelengths), every field": {
-"delta": 0.003547675065040029,
+"delta": 0.0035476750673658908,
 "result": "match",
 "route_b": 0.005
 },
 "raycrafter|from_raycrafter/hubble_corrected|MTF (one wavelength), cutoff frequency, every field": {
-"delta": 0.5051848374946211,
+"delta": 0.505184837500261,
 "result": "match",
 "route_b": 2.0
 },
 "raycrafter|from_raycrafter/hubble_corrected|MTF (one wavelength), every field": {
-"delta": 0.003547675065040029,
+"delta": 0.0035476750673658908,
 "result": "match",
 "route_b": 0.005
 },
@@ -6798,7 +6798,7 @@
 "route_b": 1.0
 },
 "raycrafter|from_raycrafter/hubble_corrected|RMS wavefront, fields with rays stopped, against Zemax's Wavefront Map": {
-"delta": 3.535869905202382e-08,
+"delta": 3.217723240633852e-08,
 "result": "match",
 "route_b": 0.001
 },
@@ -6828,7 +6828,7 @@
 "route_b": 0.5
 },
 "raycrafter|from_raycrafter/hubble_corrected|Strehl ratio, every field": {
-"delta": 0.012983486367704966,
+"delta": 0.01298348631839076,
 "result": "partial",
 "route_b": 0.005
 },
@@ -6998,12 +6998,12 @@
 "route_b": 0.005
 },
 "raycrafter|from_raycrafter/ideal_lens_behind_aberrated_singlet|Per-ray OPD against Zemax's mode 1 (as exported), all rays, every field": {
-"delta": 0.24257471549088214,
+"delta": 0.24257471549093784,
 "result": "partial",
 "route_b": 0.005
 },
 "raycrafter|from_raycrafter/ideal_lens_behind_aberrated_singlet|Per-ray OPD against Zemax's mode 1 (as exported), sagittal fan (py = 0), every field": {
-"delta": 0.17286277643820178,
+"delta": 0.17286277643844347,
 "result": "partial",
 "route_b": 0.005
 },
@@ -7028,7 +7028,7 @@
 "route_b": 0.1
 },
 "raycrafter|from_raycrafter/ideal_lens_behind_aberrated_singlet|RMS wavefront against field": {
-"delta": 0.014506093422033572,
+"delta": 0.01450609342204956,
 "result": "partial",
 "route_b": 0.001
 },
@@ -7073,7 +7073,7 @@
 "route_b": 0.0
 },
 "raycrafter|from_raycrafter/ideal_lens_behind_aberrated_singlet|Zernike terms Z2 to Z21 (Zernike Standard)": {
-"delta": 0.1363936225094283,
+"delta": 0.13639362250943118,
 "result": "partial",
 "route_b": 0.001
 },
@@ -7093,7 +7093,7 @@
 "route_b": 2.0
 },
 "raycrafter|from_raycrafter/immersion_achromat_into_water|MTF (all wavelengths), every field": {
-"delta": 0.002556090674785322,
+"delta": 0.0025560906749178547,
 "result": "match",
 "route_b": 0.005
 },
@@ -7103,7 +7103,7 @@
 "route_b": 2.0
 },
 "raycrafter|from_raycrafter/immersion_achromat_into_water|MTF (one wavelength), every field": {
-"delta": 0.002556090674785322,
+"delta": 0.0025560906749178547,
 "result": "match",
 "route_b": 0.005
 },
@@ -7148,7 +7148,7 @@
 "route_b": 0.5
 },
 "raycrafter|from_raycrafter/immersion_achromat_into_water|Strehl ratio, every field": {
-"delta": 0.0003286403031766971,
+"delta": 0.0003286403035260843,
 "result": "match",
 "route_b": 0.005
 },
@@ -7478,7 +7478,7 @@
 "route_b": 2.0
 },
 "raycrafter|from_raycrafter/immersion_object_under_coverslip|MTF (all wavelengths), every field": {
-"delta": 0.003729560792564812,
+"delta": 0.0037295607925118546,
 "result": "match",
 "route_b": 0.005
 },
@@ -7488,7 +7488,7 @@
 "route_b": 2.0
 },
 "raycrafter|from_raycrafter/immersion_object_under_coverslip|MTF (one wavelength), every field": {
-"delta": 0.003729560792564812,
+"delta": 0.0037295607925118546,
 "result": "match",
 "route_b": 0.005
 },
@@ -8313,7 +8313,7 @@
 "route_b": 0.1
 },
 "raycrafter|from_raycrafter/oap_built_90deg|RMS wavefront against field": {
-"delta": 8.004830043262245e-07,
+"delta": 8.004835230224217e-07,
 "result": "match",
 "route_b": 0.001
 },
@@ -8358,7 +8358,7 @@
 "route_b": 0.0
 },
 "raycrafter|from_raycrafter/oap_built_90deg|Zernike terms Z2 to Z21 (Zernike Standard)": {
-"delta": 1.4695381636564697e-07,
+"delta": 1.4695413463883256e-07,
 "result": "match",
 "route_b": 0.001
 },
@@ -8398,7 +8398,7 @@
 "route_b": 0.5
 },
 "raycrafter|from_raycrafter/oap_collimating_90deg|Strehl ratio, every field": {
-"delta": 8.881784197001252e-16,
+"delta": 4.440892098500626e-16,
 "result": "match",
 "route_b": 0.005
 },
@@ -9018,7 +9018,7 @@
 "route_b": 0.5
 },
 "raycrafter|from_raycrafter/objective_olympus_uplsapo10x|Strehl ratio, every field": {
-"delta": 0.010574189862468275,
+"delta": 0.01057418986256653,
 "result": "partial",
 "route_b": 0.005
 },
@@ -9503,7 +9503,7 @@
 "route_b": 0.5
 },
 "raycrafter|from_raycrafter/parabolic_scan_engine|Strehl ratio, every field": {
-"delta": 7.481165840750315e-05,
+"delta": 7.481165803879808e-05,
 "result": "match",
 "route_b": 0.005
 },
@@ -9523,7 +9523,7 @@
 "route_b": 0.0
 },
 "raycrafter|from_raycrafter/parabolic_scan_engine|Zernike terms Z2 to Z21 (Zernike Standard)": {
-"delta": 9.565944939024117e-09,
+"delta": 9.566382302772037e-09,
 "result": "match",
 "route_b": 0.001
 },
@@ -9543,7 +9543,7 @@
 "route_b": 2.0
 },
 "raycrafter|from_raycrafter/plate_tilt_30deg_about_x|MTF (all wavelengths), every field": {
-"delta": 0.0030033397790729666,
+"delta": 0.002384502724338544,
 "result": "match",
 "route_b": 0.005
 },
@@ -9553,7 +9553,7 @@
 "route_b": 2.0
 },
 "raycrafter|from_raycrafter/plate_tilt_30deg_about_x|MTF (one wavelength), every field": {
-"delta": 0.0030033397790729666,
+"delta": 0.002384502724338544,
 "result": "match",
 "route_b": 0.005
 },
@@ -9593,7 +9593,7 @@
 "route_b": 0.1
 },
 "raycrafter|from_raycrafter/plate_tilt_30deg_about_x|RMS wavefront, every field": {
-"delta": 0.00015127191789315875,
+"delta": 1.9615808977135885e-11,
 "result": "match",
 "route_b": 0.001
 },
@@ -9623,7 +9623,7 @@
 "route_b": 0.5
 },
 "raycrafter|from_raycrafter/plate_tilt_30deg_about_x|Strehl ratio, every field": {
-"delta": 0.005926484374309204,
+"delta": 0.006694190433218339,
 "result": "partial",
 "route_b": 0.005
 },
@@ -9643,7 +9643,7 @@
 "route_b": 0.0
 },
 "raycrafter|from_raycrafter/plate_tilt_30deg_about_x|Zernike terms Z2 to Z21 (Zernike Standard)": {
-"delta": 0.00011918946929630192,
+"delta": 4.967144565668283e-09,
 "result": "match",
 "route_b": 0.001
 },
@@ -9663,7 +9663,7 @@
 "route_b": 2.0
 },
 "raycrafter|from_raycrafter/plate_tilt_45deg_about_y|MTF (all wavelengths), every field": {
-"delta": 0.002802490257002299,
+"delta": 0.0028024902570920607,
 "result": "match",
 "route_b": 0.005
 },
@@ -9673,7 +9673,7 @@
 "route_b": 2.0
 },
 "raycrafter|from_raycrafter/plate_tilt_45deg_about_y|MTF (one wavelength), every field": {
-"delta": 0.002802490257002299,
+"delta": 0.0028024902570920607,
 "result": "match",
 "route_b": 0.005
 },
@@ -9713,7 +9713,7 @@
 "route_b": 0.1
 },
 "raycrafter|from_raycrafter/plate_tilt_45deg_about_y|RMS wavefront, every field": {
-"delta": 2.7169932970139143e-12,
+"delta": 4.308942092023926e-12,
 "result": "match",
 "route_b": 0.001
 },
@@ -9743,7 +9743,7 @@
 "route_b": 0.5
 },
 "raycrafter|from_raycrafter/plate_tilt_45deg_about_y|Strehl ratio, every field": {
-"delta": 0.0016657722716275497,
+"delta": 0.0016657722731828611,
 "result": "match",
 "route_b": 0.005
 },
@@ -9763,7 +9763,7 @@
 "route_b": 0.0
 },
 "raycrafter|from_raycrafter/plate_tilt_45deg_about_y|Zernike terms Z2 to Z21 (Zernike Standard)": {
-"delta": 8.936534191469891e-09,
+"delta": 8.936797736731894e-09,
 "result": "match",
 "route_b": 0.001
 },
@@ -9778,22 +9778,22 @@
 "route_b": 0.0001
 },
 "raycrafter|from_raycrafter/plate_tilt_in_water|MTF (all wavelengths), cutoff frequency, every field": {
-"delta": 0.6328299471038079,
+"delta": 0.632850659578077,
 "result": "match",
 "route_b": 2.0
 },
 "raycrafter|from_raycrafter/plate_tilt_in_water|MTF (all wavelengths), every field": {
-"delta": 0.014247855491132666,
+"delta": 0.013357219058890347,
 "result": "partial",
 "route_b": 0.005
 },
 "raycrafter|from_raycrafter/plate_tilt_in_water|MTF (one wavelength), cutoff frequency, every field": {
-"delta": 0.6328299471038079,
+"delta": 0.632850659578077,
 "result": "match",
 "route_b": 2.0
 },
 "raycrafter|from_raycrafter/plate_tilt_in_water|MTF (one wavelength), every field": {
-"delta": 0.014247855491132666,
+"delta": 0.013357219058890347,
 "result": "partial",
 "route_b": 0.005
 },
@@ -9833,8 +9833,8 @@
 "route_b": 0.1
 },
 "raycrafter|from_raycrafter/plate_tilt_in_water|RMS wavefront, every field": {
-"delta": 0.025342110932665474,
-"result": "partial",
+"delta": 4.5107364510244e-08,
+"result": "match",
 "route_b": 0.001
 },
 "raycrafter|from_raycrafter/plate_tilt_in_water|Ray fans, tangential and sagittal": {
@@ -9863,7 +9863,7 @@
 "route_b": 0.5
 },
 "raycrafter|from_raycrafter/plate_tilt_in_water|Strehl ratio, every field": {
-"delta": 7.230875903074677e-06,
+"delta": 1.773744234027149e-05,
 "result": "match",
 "route_b": 0.005
 },
@@ -9883,8 +9883,8 @@
 "route_b": 0.0
 },
 "raycrafter|from_raycrafter/plate_tilt_in_water|Zernike terms Z2 to Z21 (Zernike Standard)": {
-"delta": 0.03342259372500889,
-"result": "fail",
+"delta": 5.465022434592015e-08,
+"result": "match",
 "route_b": 0.001
 },
 "raycrafter|from_raycrafter/refractor_achromat_12in_f4|Chief ray at the image, every field": {
@@ -10918,22 +10918,22 @@
 "route_b": 0.005
 },
 "raycrafter|from_raycrafter/sct_8in_f10|MTF (all wavelengths), cutoff frequency, every field": {
-"delta": 0.4451163808732561,
+"delta": 0.4451163808732339,
 "result": "match",
 "route_b": 2.0
 },
 "raycrafter|from_raycrafter/sct_8in_f10|MTF (all wavelengths), every field": {
-"delta": 0.004129085310686065,
+"delta": 0.004129085315502823,
 "result": "match",
 "route_b": 0.005
 },
 "raycrafter|from_raycrafter/sct_8in_f10|MTF (one wavelength), cutoff frequency, every field": {
-"delta": 0.4451163808732561,
+"delta": 0.4451163808732339,
 "result": "match",
 "route_b": 2.0
 },
 "raycrafter|from_raycrafter/sct_8in_f10|MTF (one wavelength), every field": {
-"delta": 0.004129085310686065,
+"delta": 0.004129085315502823,
 "result": "match",
 "route_b": 0.005
 },
@@ -10943,7 +10943,7 @@
 "route_b": 1.0
 },
 "raycrafter|from_raycrafter/sct_8in_f10|RMS wavefront, fields with rays stopped, against Zemax's Wavefront Map": {
-"delta": 0.00011613526189174772,
+"delta": 0.00011613855551162455,
 "result": "match",
 "route_b": 0.001
 },
@@ -10978,7 +10978,7 @@
 "route_b": 0.5
 },
 "raycrafter|from_raycrafter/sct_8in_f10|Strehl ratio, every field": {
-"delta": 0.005152869298857901,
+"delta": 0.005152869286891834,
 "result": "partial",
 "route_b": 0.005
 },
@@ -12348,7 +12348,7 @@
 "route_b": 0.005
 },
 "raycrafter|from_zemax/SMOD4.5|MTF plot (one wavelength)": {
-"delta": 0.11917080290904114,
+"delta": 0.11917080290946269,
 "result": "unsure",
 "route_b": 0.005
 },
@@ -12363,7 +12363,7 @@
 "route_b": 0.1
 },
 "raycrafter|from_zemax/SMOD4.5|RMS wavefront against field": {
-"delta": 0.008670988157495396,
+"delta": 0.008670988158523296,
 "result": "partial",
 "route_b": 0.001
 },
@@ -12388,7 +12388,7 @@
 "route_b": 1e-08
 },
 "raycrafter|from_zemax/SMOD4.5|Strehl ratio, every field": {
-"delta": 0.07612755298735302,
+"delta": 0.07612755299180324,
 "result": "fail",
 "route_b": 0.005
 },
@@ -12553,7 +12553,7 @@
 "route_b": 0.005
 },
 "raycrafter|from_zemax/organgrinder_75mm_scan_lens|MTF plot (one wavelength)": {
-"delta": 0.002750208581430824,
+"delta": 0.002750208580992536,
 "result": "match",
 "route_b": 0.005
 },
@@ -12568,7 +12568,7 @@
 "route_b": 0.1
 },
 "raycrafter|from_zemax/organgrinder_75mm_scan_lens|RMS wavefront against field": {
-"delta": 4.77901537787595e-11,
+"delta": 4.766718270099446e-11,
 "result": "match",
 "route_b": 0.001
 },
@@ -12593,7 +12593,7 @@
 "route_b": 1e-08
 },
 "raycrafter|from_zemax/organgrinder_75mm_scan_lens|Strehl ratio, every field": {
-"delta": 0.003540356508951459,
+"delta": 0.0035403565089400235,
 "result": "match",
 "route_b": 0.005
 },
@@ -12953,7 +12953,7 @@
 "route_b": 0.5
 },
 "raycrafter|from_zemax/twinkle_collection|Wavefront against Zemax's Wavefront Map, node by node, every field": {
-"delta": 0.0013674488714111835,
+"delta": 0.0013674488680389851,
 "result": "match",
 "route_b": 0.005
 },
@@ -12963,7 +12963,7 @@
 "route_b": 0.1
 },
 "raycrafter|from_zemax/twinkle_excitation|As authored: galvo scan: RMS wavefront": {
-"delta": 0.0024581171726808654,
+"delta": 0.002077643353203093,
 "result": "partial",
 "route_b": 0.001
 },
@@ -12983,7 +12983,7 @@
 "route_b": 0.1
 },
 "raycrafter|from_zemax/twinkle_scan_lens|As authored: galvo scan: RMS wavefront": {
-"delta": 0.0008651955605261386,
+"delta": 0.0008651955517881976,
 "result": "match",
 "route_b": 0.001
 },
@@ -13178,7 +13178,7 @@
 "route_b": 0.1
 },
 "raycrafter|from_zemax/twinkle_tube_lens|As authored: galvo scan: RMS wavefront": {
-"delta": 1.2045743275871865e-05,
+"delta": 1.2045743421565218e-05,
 "result": "match",
 "route_b": 0.001
 },
@@ -13228,12 +13228,12 @@
 "route_b": 0.005
 },
 "raycrafter|from_zemax/twinkle_tube_lens|Curved image, as in the file: MTF plot (all wavelengths)": {
-"delta": 0.008450125946872361,
+"delta": 0.008450125947087161,
 "result": "partial",
 "route_b": 0.005
 },
 "raycrafter|from_zemax/twinkle_tube_lens|Curved image, as in the file: MTF plot (one wavelength)": {
-"delta": 0.008450125946872361,
+"delta": 0.008450125947087161,
 "result": "partial",
 "route_b": 0.005
 },
@@ -13248,7 +13248,7 @@
 "route_b": 0.1
 },
 "raycrafter|from_zemax/twinkle_tube_lens|Curved image, as in the file: RMS wavefront against field": {
-"delta": 3.4991588523415607e-08,
+"delta": 3.499321080124851e-08,
 "result": "match",
 "route_b": 0.001
 },
@@ -13273,7 +13273,7 @@
 "route_b": 1e-08
 },
 "raycrafter|from_zemax/twinkle_tube_lens|Curved image, as in the file: Strehl ratio, every field": {
-"delta": 0.00035610623517789985,
+"delta": 0.00035610623569060085,
 "result": "match",
 "route_b": 0.005
 },
