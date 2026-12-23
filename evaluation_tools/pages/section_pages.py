@@ -41,9 +41,8 @@ SECTION_TITLES = {
 
 SECTION_LEDES = {
     FROM_ZEMAX: (
-        "Designs made in Zemax. Can Optiland, and RayCrafter where it can load the file, read the "
-        "Zemax file and give what Zemax gives? Each count is of the rows of that tool's "
-        "comparison, as on the design's page."
+        "Testing the accuracy with which Optiland and RayCrafter can load Zemax files and "
+        "replicate its output."
     ),
     FROM_RAYCRAFTER: (
         "Designs made in RayCrafter, grouped by what each tests. Does the Zemax file RayCrafter "
