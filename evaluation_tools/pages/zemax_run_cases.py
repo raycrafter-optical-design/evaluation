@@ -16,10 +16,10 @@ from evaluation_tools.pages.rows import (
     failed,
     infinite_in_both,
     join_notes,
-    largest_of,
     number,
     reported_wavefront_note,
     row,
+    share_row,
     spot_row,
     wavefront_row,
 )
@@ -179,20 +179,39 @@ def field_focus_rows(fields: list[dict]) -> list[dict]:
 
 def afocal_rows(afocal: dict) -> list[dict]:
     """Optiland's plane-reference wavefront against Zemax's afocal image space."""
-    results = [afocal]
     rows = []
-    for key, label in (("opd", "OPD of every ray"), ("zernike", "Zernike coefficients")):
+    for key, label, tolerance, reference, of_what in (
+        (
+            "opd",
+            "OPD of every ray",
+            tolerances.OPD_PER_RAY,
+            "zemax_opd_rms_waves",
+            "Zemax's RMS OPD",
+        ),
+        (
+            "zernike",
+            "Zernike coefficients",
+            tolerances.ZERNIKE,
+            "zemax_largest_zernike_waves",
+            "Zemax's largest term",
+        ),
+    ):
+        references = [afocal.get(reference, 0.0)]
         rows += [
-            row(
+            share_row(
                 f"Afocal: {label}, afocal=True as it comes",
-                largest_of(results, f"{key}_worst_difference_waves"),
-                tolerances.WAVES,
+                [afocal[f"{key}_worst_difference_waves"]],
+                references,
+                tolerance,
+                of_what,
                 "The sign is opposite to Zemax's (issue 29)",
             ),
-            row(
+            share_row(
                 f"Afocal: {label}, sign turned",
-                largest_of(results, f"{key}_sign_turned_worst_difference_waves"),
-                tolerances.WAVES,
+                [afocal[f"{key}_sign_turned_worst_difference_waves"]],
+                references,
+                tolerance,
+                of_what,
             ),
         ]
     rows.append(

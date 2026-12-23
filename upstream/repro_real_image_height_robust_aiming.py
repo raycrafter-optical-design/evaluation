@@ -7,7 +7,7 @@ ray through the centre of the stop instead. With pupil aberration these are diff
 so the chief ray does not land at the requested height.
 
 Lens: a N-BK7 biconvex singlet with the stop 20 mm behind it (EPD 6 mm, object at infinity).
-Needs only Optiland (tested with 0.6.3).
+Needs only Optiland (tested with 0.6.3 and 0.7.1).
 
 Run:  python upstream/repro_real_image_height_robust_aiming.py
 """

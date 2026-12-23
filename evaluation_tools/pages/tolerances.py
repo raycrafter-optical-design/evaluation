@@ -350,20 +350,14 @@ COLLIMATED_DIVERGENCE = Tolerance(
 )
 
 # ----------------------------------------------------------- wavefront and PSF ---
-WAVES = Tolerance(
-    1e-3,
-    1e-2,
-    "waves",
-    "λ/1000 is rounding. S is λ/100, as for the RMS wavefront, well below the λ/14 of a "
-    "diffraction limit (evaluation #160).",
-)
 # Evaluation #74 (Rob's decision, 2026-12-03): the flat 0.01 waves failed wavefronts of tens of
 # waves on differences of about 1 % (100mm_TL_biconvex: 0.21 waves of 23; asphere_Edmund67248_
 # flipped: 1.1 of 72). Such wavefronts are sensitive to sampling and give no diffraction image
 # anyway. A row now fails only beyond max(0.01 waves, 1 % of Zemax's value); the match threshold
 # is unchanged, so those rows become Partial, not Match. One tolerance for the quantity, so
-# Optiland's RMS wavefront rows use it too (``rows.wavefront_row``). OPD rows keep WAVES; RayCrafter's
-# Zernike rows have ZERNIKE, the same rule against the field's largest term.
+# Optiland's RMS wavefront rows use it too (``rows.wavefront_row``). The Zernike rows of both tools
+# have ZERNIKE and their per-ray OPD rows OPD_PER_RAY, the same rule against the field's largest
+# term and its RMS OPD. (Until evaluation #225 Optiland's kept the flat 0.01 waves.)
 RMS_WAVEFRONT = Tolerance(
     1e-3,
     1e-2,
@@ -566,6 +560,12 @@ ZEMAX_SELF_AGREEMENT = 0.1
 # Evaluation #160: the surrogate is judged on the same scale S as the other columns (the Airy
 # radius for ray positions, 10 % for the spot); its #33 limits are its route (b), and where its
 # own Partial limit is wider than the shared S (waves) that stays its S, so no Partial gets worse.
+SURROGATE_WAVES = Tolerance(
+    1e-2,
+    2e-2,
+    "waves",
+    "Evaluation #33: wave metrics within 0.01 waves; 0.02 is the per-ray limit used elsewhere.",
+)
 SURROGATE = {
     "RAY_POSITION": Tolerance(
         1e-4,
@@ -593,12 +593,8 @@ SURROGATE = {
     "SURFACE_POSITION": Tolerance(
         1e-6, 1e-3, "mm", "The surrogate's planes are placed from Zemax's surfaces: rounding."
     ),
-    "WAVES": Tolerance(
-        1e-2,
-        2e-2,
-        "waves",
-        "Evaluation #33: wave metrics within 0.01 waves; 0.02 is the per-ray limit used elsewhere.",
-    ),
+    "ZERNIKE": SURROGATE_WAVES,
+    "OPD_PER_RAY": SURROGATE_WAVES,
     "RMS_WAVEFRONT": Tolerance(
         1e-2,
         2e-2,

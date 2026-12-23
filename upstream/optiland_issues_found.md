@@ -793,9 +793,11 @@ Also: the *Seidel coefficients, sizes* row fails because of the r^4 term (entry 
 
 **Tracked in:** [#81](https://github.com/raycrafter-optical-design/evaluation/issues/81)
 
-**Upstream:** not filed (Rob to search first). Reproduction: [`repro_real_image_height_robust_aiming.py`](repro_real_image_height_robust_aiming.py), run `python upstream/repro_real_image_height_robust_aiming.py`.
+**Upstream:** not filed; no duplicate found (searched 2026-12-23). Reproduction: [`repro_real_image_height_robust_aiming.py`](repro_real_image_height_robust_aiming.py), run `python upstream/repro_real_image_height_robust_aiming.py`.
 
 **Symptom:** the field angle is solved with a chief ray through the paraxial entrance pupil centre. With `set_aiming("robust")` the traced chief ray goes through the stop centre, so with pupil aberration a requested 6 mm lands at 6.0163 mm (singlet, stop 20 mm behind). RayCrafter re-solves the angle itself (raycrafter#204).
+
+**Seen in a real design** (2026-12-23, Optiland 0.7.1): it is why `US005899585_Example01P` fails off axis, recorded until then as "cause not located". The file gives its fields as real image heights, with real ray aiming. The chief ray asked for at 21.6 mm lands at 21.6059 mm, and the worst ray is 8.5 µm from Zemax's; with the field moved until the chief ray lands at 21.6 mm (normalised field 0.999726), every ray agrees to 0.03 µm. Still on `master` dbc1214b.
 
 ## 36. The Zemax reader ignores the field vignetting decenter (VDX, VDY) and tilt (VAN); 0.6.3 also applies the compression twice — CONFIRMED against Zemax
 

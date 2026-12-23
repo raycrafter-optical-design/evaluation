@@ -327,6 +327,31 @@ def wavefront_row(
     return result
 
 
+def share_row(
+    label: str,
+    differences: list[float],
+    references: list[float],
+    tolerance: Tolerance,
+    of_what: str,
+    note: str = "",
+) -> dict:
+    """A row of one difference per field, each failing only beyond the larger of S and the
+    tolerance's ``fail_fraction`` of that field's own Zemax value (``status_by_value``).
+
+    ``of_what`` names that value, for the note of a row it keeps from failing.
+    """
+    difference = largest(differences)
+    result = row(label, difference, tolerance, note)
+    result["result"] = status_by_value(differences, references, tolerance)
+    if result["result"] != status_of(difference, tolerance):
+        result["note"] = join_notes(
+            note,
+            f"Over {number(tolerances.partial_limit(tolerance))} waves but within "
+            f"{number(100 * tolerance.fail_fraction)} % of {of_what}, so not a fail",
+        )
+    return result
+
+
 def status_by_value(differences: object, references: object, tolerance: Tolerance) -> str:
     """The worst status of some differences, each against S or ``fail_fraction`` of its own
     reference value (Zemax's), whichever is larger: "match", "partial" or "fail". A difference

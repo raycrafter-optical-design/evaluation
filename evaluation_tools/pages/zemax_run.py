@@ -25,6 +25,7 @@ from evaluation_tools.pages.rows import (
     joined,
     largest_of,
     row,
+    share_row,
     spot_row,
     wavefront_row,
 )
@@ -312,20 +313,27 @@ def first_order_rows(field_systems: list[dict]) -> list[dict]:
 def optiland_spot_rows(field_systems: list[dict], fields: list[dict]) -> list[dict]:
     """OPD and Zernike of the same rays, and RMS spot against field."""
     rows = []
-    if any("opd_worst_difference_waves" in field for field in fields):
+    # The tolerances of RayCrafter's per-ray OPD and Zernike rows (evaluation #225)
+    with_opd = [field for field in fields if "opd_worst_difference_waves" in field]
+    with_zernikes = [field for field in fields if "zernike_worst_difference_waves" in field]
+    if with_opd:
         rows.append(
-            row(
+            share_row(
                 "OPD of every ray",
-                largest_of(fields, "opd_worst_difference_waves"),
-                tolerances.WAVES,
+                [field["opd_worst_difference_waves"] for field in with_opd],
+                [field.get("zemax_opd_rms_waves", 0.0) for field in with_opd],
+                tolerances.OPD_PER_RAY,
+                "Zemax's RMS OPD at the field",
             )
         )
-    if any("zernike_worst_difference_waves" in field for field in fields):
+    if with_zernikes:
         rows.append(
-            row(
+            share_row(
                 "Zernike coefficients (37 standard)",
-                largest_of(fields, "zernike_worst_difference_waves"),
-                tolerances.WAVES,
+                [field["zernike_worst_difference_waves"] for field in with_zernikes],
+                [field.get("zemax_largest_zernike_waves", 0.0) for field in with_zernikes],
+                tolerances.ZERNIKE,
+                "the field's largest Zemax term",
             )
         )
     trusted, gap = zemax_trusted(fields)

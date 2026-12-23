@@ -40,7 +40,7 @@
 "optiland|from_zemax/SMOD4.5|OPD of every ray": {
 "delta": 129.4542831056756,
 "result": "fail",
-"route_b": 0.001
+"route_b": 0.005
 },
 "optiland|from_zemax/SMOD4.5|Position of every surface": {
 "delta": 2.2737367544323206e-13,
@@ -120,7 +120,7 @@
 "optiland|from_zemax/US005899585_Example01P|OPD of every ray": {
 "delta": 0.11042999622220151,
 "result": "fail",
-"route_b": 0.001
+"route_b": 0.005
 },
 "optiland|from_zemax/US005899585_Example01P|Position of every surface": {
 "delta": 0.0,
@@ -179,7 +179,7 @@
 },
 "optiland|from_zemax/US005899585_Example01P|Zernike coefficients (37 standard)": {
 "delta": 0.03424553770540406,
-"result": "fail",
+"result": "partial",
 "route_b": 0.001
 },
 "optiland|from_zemax/organgrinder_75mm_scan_lens|Distortion, f-tan and f-theta": {
@@ -220,7 +220,7 @@
 "optiland|from_zemax/organgrinder_75mm_scan_lens|OPD of every ray": {
 "delta": 4.6870720082914374e-09,
 "result": "match",
-"route_b": 0.001
+"route_b": 0.005
 },
 "optiland|from_zemax/organgrinder_75mm_scan_lens|Position of every surface": {
 "delta": 0.0,
@@ -330,7 +330,7 @@
 "optiland|from_zemax/paraxial_excitation_chamber|OPD of every ray": {
 "delta": 27.608992055304427,
 "result": "fail",
-"route_b": 0.001
+"route_b": 0.005
 },
 "optiland|from_zemax/paraxial_excitation_chamber|Position of every surface": {
 "delta": 0.0,
@@ -400,12 +400,12 @@
 "optiland|from_zemax/relay_custom_spha|Afocal: OPD of every ray, afocal=True as it comes": {
 "delta": 53.069472264535136,
 "result": "fail",
-"route_b": 0.001
+"route_b": 0.005
 },
 "optiland|from_zemax/relay_custom_spha|Afocal: OPD of every ray, sign turned": {
 "delta": 1.9690057229126978e-07,
 "result": "match",
-"route_b": 0.001
+"route_b": 0.005
 },
 "optiland|from_zemax/relay_custom_spha|Afocal: RMS wavefront, from Optiland's OPD": {
 "delta": 5.6804379866548516e-08,
@@ -435,7 +435,7 @@
 "optiland|from_zemax/relay_custom_spha|OPD of every ray": {
 "delta": 2.3961329950264414,
 "result": "fail",
-"route_b": 0.001
+"route_b": 0.005
 },
 "optiland|from_zemax/relay_custom_spha|Position of every surface": {
 "delta": 5.684341886080802e-14,
@@ -520,7 +520,7 @@
 "optiland|from_zemax/scan_and_tube_lens_20240508|OPD of every ray": {
 "delta": 86.06091047715093,
 "result": "fail",
-"route_b": 0.001
+"route_b": 0.005
 },
 "optiland|from_zemax/scan_and_tube_lens_20240508|Position of every surface": {
 "delta": 1.6077746776921858e-13,
@@ -605,7 +605,7 @@
 "optiland|from_zemax/thorlabs_oap_MPD129-G01|OPD of every ray": {
 "delta": 0.40545724972544406,
 "result": "fail",
-"route_b": 0.001
+"route_b": 0.005
 },
 "optiland|from_zemax/thorlabs_oap_MPD129-G01|Position of every surface": {
 "delta": 1.5553014349171384e-15,
@@ -664,7 +664,7 @@
 },
 "optiland|from_zemax/thorlabs_oap_MPD129-G01|Zernike coefficients (37 standard)": {
 "delta": 0.14866900429789093,
-"result": "fail",
+"result": "partial",
 "route_b": 0.001
 },
 "optiland|from_zemax/thorlabs_oap_MPD269-G01|Focal length, f-number, exit pupil": {
@@ -685,7 +685,7 @@
 "optiland|from_zemax/thorlabs_oap_MPD269-G01|OPD of every ray": {
 "delta": 0.48450720945745474,
 "result": "fail",
-"route_b": 0.001
+"route_b": 0.005
 },
 "optiland|from_zemax/thorlabs_oap_MPD269-G01|Position of every surface": {
 "delta": 1.4210854715202004e-14,
@@ -744,7 +744,7 @@
 },
 "optiland|from_zemax/thorlabs_oap_MPD269-G01|Zernike coefficients (37 standard)": {
 "delta": 0.196793108920858,
-"result": "fail",
+"result": "partial",
 "route_b": 0.001
 },
 "optiland|from_zemax/twinkle_collection|Focal length, f-number, exit pupil": {
@@ -885,7 +885,7 @@
 "optiland|from_zemax/twinkle_scan_lens|OPD of every ray": {
 "delta": 2.7574560967913442e-08,
 "result": "match",
-"route_b": 0.001
+"route_b": 0.005
 },
 "optiland|from_zemax/twinkle_scan_lens|Position of every surface": {
 "delta": 5.4765085859577405e-14,
@@ -990,7 +990,7 @@
 "optiland|from_zemax/twinkle_tube_lens|OPD of every ray": {
 "delta": 1.7564622009273996e-09,
 "result": "match",
-"route_b": 0.001
+"route_b": 0.005
 },
 "optiland|from_zemax/twinkle_tube_lens|Position of every surface": {
 "delta": 1.2079578999727126e-13,
