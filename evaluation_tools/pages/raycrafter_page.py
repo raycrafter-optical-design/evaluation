@@ -12,6 +12,7 @@ import re
 from datetime import date
 from pathlib import Path
 
+from evaluation_tools import retired
 from evaluation_tools.designs import load_json
 from evaluation_tools.differences import largest
 from evaluation_tools.from_raycrafter.export_record import RECORD_FILE
@@ -478,6 +479,7 @@ def body_html(design_dir: Path, design: dict, results: dict, rows: list[dict]) -
   the largest difference over every field ({", ".join(labels)}).</p>
 {merged_fields_html(results)}{table_html(scored)}
 {not_compared_html([entry for entry in rows if not entry["result"]])}
+{retired.note_html(design_dir)}
 </section>
 
 {strehl_explanation(results)}
@@ -533,7 +535,7 @@ def build_design(design_dir: Path, write: bool = True) -> dict:
     if not path.exists():
         # an older export was run, and moved to superseded/ when RayCrafter wrote a new one
         return entry | {"new_export": (design_dir / "superseded").is_dir()}
-    results = load_json(path)
+    results = retired.load_results(path, design_dir)  # progress/retired.json, at every date
     conditions = conditions_of(
         design, results, reference=design_dir / "Zemax_reference_output" / "as_exported"
     )
@@ -582,7 +584,7 @@ def build_design(design_dir: Path, write: bool = True) -> dict:
         .replace("@@LEDE@@", design.get("lede", design["summary"]))
         .replace("@@META@@", "\n".join(f"    <span>{part}</span>" for part in meta))
         .replace("@@NAV@@", navigation)
-        .replace("@@NOT_WORKING@@", not_working_html(design, rows, design_dir))
+        .replace("@@NOT_WORKING@@", not_working_html(design, rows))
         .replace("@@BODY@@", body)
     )
     page = re.sub(r"<!--VIEWER-->.*?<!--/VIEWER-->", "", page, flags=re.S)

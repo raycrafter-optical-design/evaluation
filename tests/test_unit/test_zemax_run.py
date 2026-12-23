@@ -241,10 +241,9 @@ def test_rays_only_optiland_stops_are_a_row():
 
 
 def test_an_mtf_missing_at_one_field_fails_and_says_why_first():
-    # On axis 0.0117 from Zemax (under the fail limit), none at 1 deg for a reason other than
-    # too large aberrations (those are not comparable instead: test_too_aberrated.py). The Fail
-    # is the missing MTF, so the difference cell and the note name it, not the 0.0117.
-    reason = "No MTF where the image surface is tilted"
+    # thorlabs_oap_MPD129-G01: on axis 0.0117 from Zemax (under the fail limit), none at 1 deg.
+    # The Fail is the missing MTF, so the difference cell and the note name it, not the 0.0117.
+    reason = "The aberrations at 550 nm are too large for a diffraction MTF: see the spot diagram"
     fields = [
         {"field_deg": 0.0, "mtf_worst_difference": {"tangential": 0.0117, "sagittal": 0.01}},
         {"field_deg": 1.0, "mtf_worst_difference": {"none": reason}},
@@ -278,3 +277,12 @@ def test_the_scale_column_shows_s_and_a_footnote_gives_the_share_of_zemax_rule()
     assert "1 % of Zemax's value if larger" in entry["tolerance_detail"]
     assert "* S is 1 % of Zemax's own value" in tolerance_footnote([entry])
     assert tolerance_footnote([{"tolerance": ""}]) == ""
+
+
+def test_an_mtf_row_with_no_field_given_is_one_fail():
+    # An old result (2 December) where RayCrafter gave no MTF at any field: one Fail, not a crash
+    from evaluation_tools.pages.zemax_run_raycrafter import mtf_rows
+
+    found = [{"field_deg": 0.0, "mtf_worst_difference": {"none": "No MTF here."}}]
+    rows = mtf_rows(found, "mtf_worst_difference", "MTF plot (one wavelength)", "")
+    assert [row["result"] for row in rows] == ["fail"]

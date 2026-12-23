@@ -10,6 +10,7 @@ from __future__ import annotations
 import html
 from pathlib import Path
 
+from evaluation_tools import retired
 from evaluation_tools.designs import load_json
 from evaluation_tools.pages import (
     definitions,
@@ -394,13 +395,11 @@ def raycrafter_html(
     row_notes: dict[str, str] | None = None,
     intro: str = "",
     pop_folder: Path | None = None,
-    design_dir: Path | None = None,
 ) -> tuple[str, list[dict], dict | None]:
     """RayCrafter's section, its rows, and the "Zemax disagrees with itself" parts of the page
     (``zemax_spread.parts_for``; None if the design is not affected); a short note where it was
     not compared. ``intro`` (HTML) goes under the heading, for a design RayCrafter is not given
-    as a file (a black box, built from parts), whose notes say how it was built. ``design_dir``
-    is read for Zemax's own numbers at a field too aberrated to compare."""
+    as a file (a black box, built from parts), whose notes say how it was built."""
     if raycrafter is None:
         return (
             '<section id="verdict-raycrafter">\n  <h2>RayCrafter against Zemax</h2>\n'
@@ -418,8 +417,7 @@ def raycrafter_html(
     galvo_count = len(authored_galvo_rows(raycrafter))
     noted = zemax_run_cases.with_notes(
         zemax_spread.annotate_rows(
-            authored_galvo_rows(raycrafter)
-            + raycrafter_rows(raycrafter, optiland, design_dir=design_dir),
+            authored_galvo_rows(raycrafter) + raycrafter_rows(raycrafter, optiland),
             spread_summary,
         ),
         row_notes or {},
@@ -435,7 +433,7 @@ def raycrafter_html(
     rows = [entry for entry in rows if entry["result"]]
     curved_all = (
         zemax_spread.annotate_rows(
-            raycrafter_curved.labelled(raycrafter_rows(raycrafter, optiland, CURVED, design_dir)),
+            raycrafter_curved.labelled(raycrafter_rows(raycrafter, optiland, CURVED)),
             spread_summary,
         )
         if CURVED in raycrafter
@@ -569,8 +567,11 @@ def build(
     raycrafter_path = design_dir / "raycrafter_analysis" / COMPARISON
     if not optiland_path.exists():
         return None
-    optiland = load_json(optiland_path)
-    raycrafter = load_json(raycrafter_path) if raycrafter_path.exists() else None
+    # Without the cases retired as meaningless, at every date (progress/retired.json)
+    optiland = retired.load_results(optiland_path, design_dir)
+    raycrafter = (
+        retired.load_results(raycrafter_path, design_dir) if raycrafter_path.exists() else None
+    )
     design = load_json(design_dir / "design.json")
     row_notes = design.get("row_notes", {})
     conditions = conditions_of(design, raycrafter, optiland)
@@ -589,7 +590,6 @@ def build(
             row_notes.get("raycrafter", {}),
             raycrafter_intro,
             design_dir / "Zemax_reference_output" / "pop",
-            design_dir,
         )
     if spread:
         theirs_html += "\n" + spread["section"]
@@ -617,7 +617,8 @@ def build(
             f"<p>Optiland {html.escape(optiland['versions']['optiland'])} refuses the file as "
             "authored, so nothing of it can be compared with Zemax: one Fail.</p>"
         )
-    body = f"""<section id="verdict-optiland">
+    body = f"""{retired.note_html(design_dir)}
+<section id="verdict-optiland">
   <h2>Optiland against Zemax</h2>
   {intro}
 {table_html(ours, "optiland")}

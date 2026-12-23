@@ -25,14 +25,6 @@ how far it can be trusted as a reference (evaluation #84 and #86).
 * **Strehl ratio** (``strehl_rows``): at a field where Zemax reports a positive exit pupil
   position and its Huygens PSF is reproduced by RayCrafter's with the reference sphere reversed,
   the row is "not comparable", and the page explains why (``strehl_explanation_html``).
-* **Too aberrated** (``is_too_aberrated``): a field where RayCrafter declines the Strehl ratio
-  or the MTF because the wavefront is too steep to sample ("The aberrations are too large for a
-  diffraction calculation", raycrafter's ``TOO_ABERRATED_PSF_REASON`` and ``mtf.py``) is "not
-  comparable": left out of the row, which is scored on its other fields, like a field where
-  Zemax is unsure; a row with no other field has no verdict. Zemax's own number there is no
-  reference either (the off-axis parabolas at 1 degree: 16.1 waves RMS, a Huygens window
-  smaller than the spot, an FFT MTF that aliases; log.md, 2026-12-23). Any other refusal still
-  fails the row. Revisited when raycrafter #551 (Strehl ratio about 0, a geometric MTF) lands.
 """
 
 from __future__ import annotations
@@ -40,7 +32,6 @@ from __future__ import annotations
 import html
 import json
 import math
-import re
 from pathlib import Path
 
 from evaluation_tools.designs import REPO_ROOT
@@ -122,62 +113,6 @@ STREHL_FAILS_NOTE = (
     "the Strehl ratio fails too, so the wavefront differs and the FFT method does not explain "
     "the MTF difference ({differences})"
 )
-
-
-# RayCrafter's reason for declining a diffraction quantity where the wavefront is too steep to
-# sample: "The aberrations are too large for a diffraction calculation: ..." (wavefront.py's
-# TOO_ABERRATED_PSF_REASON), "The aberrations at 550 nm are too large for a diffraction MTF: ..."
-# (mtf.py), and an older Strehl wording, "... where the aberrations are too large for the
-# calculation (far below the diffraction limit)". Narrow on purpose: any other refusal fails.
-TOO_ABERRATED_REASON = re.compile(
-    r"\baberrations(?: at [^.:;]+?)? are too large for (?:a diffraction\b|the calculation\b)",
-    re.IGNORECASE,
-)
-TOO_ABERRATED_NOTE = (
-    "Not comparable at {fields}{numbers}, too aberrated for a diffraction calculation in either "
-    "program, so left out of the score; see raycrafter #551"
-    f"{DETAIL_MARK}RayCrafter declines: “{{reason}}”. Zemax still gives a number there, but so "
-    "far from the diffraction limit its own is no reference either (on the off-axis parabolas "
-    "its Huygens PSF window is smaller than the spot and its FFT MTF aliases; log.md, "
-    "2026-12-23). Revisited when raycrafter #551 gives a Strehl ratio of about 0 and a "
-    "geometric MTF."
-)
-
-
-def is_too_aberrated(reason: str) -> bool:
-    """Whether RayCrafter's reason for giving no Strehl ratio, PSF or MTF at a field is that the
-    wavefront there is too steep to sample (``TOO_ABERRATED_REASON``): such a field is not
-    comparable, not a Fail. Any other reason is False."""
-    return bool(TOO_ABERRATED_REASON.search(reason or ""))
-
-
-def too_aberrated_note(fields: list[str], reason: str, zemax_waves: dict | None = None) -> str:
-    """The note for fields left out as too aberrated: "Not comparable at 1 deg: 16.1 waves RMS
-    (Zemax), too aberrated ...", with Zemax's own RMS wavefront where ``zemax_waves`` (field
-    name -> waves) has it, and RayCrafter's ``reason`` in the detail."""
-    known = [(field, (zemax_waves or {}).get(field)) for field in fields]
-    known = [(field, waves) for field, waves in known if waves is not None]
-    numbers = ""
-    if known:
-        numbers = ": " + ", ".join(f"{waves:.1f}" for _field, waves in known) + " waves RMS (Zemax)"
-        if len(known) < len(fields):
-            numbers += " at " + ", ".join(field for field, _waves in known)
-    return TOO_ABERRATED_NOTE.format(
-        fields=", ".join(fields), numbers=numbers, reason=reason.rstrip(".")
-    )
-
-
-def not_comparable_row(label: str, fields: list[str], note: str) -> dict:
-    """A row with no verdict, every field of which is not comparable (``is_too_aberrated``): shown
-    with the other unscored rows, never a Match."""
-    return {
-        "label": label,
-        "difference": f"not comparable at {', '.join(fields)}",
-        "tolerance": "",
-        "note": note,
-        "result": None,
-        "not_comparable": fields,
-    }
 
 
 NOT_COMPARABLE_NOTE = (
@@ -477,7 +412,6 @@ def strehl_rows(
     note: str,
     section: str = "",
     declined_fails: bool = False,
-    zemax_waves: dict | None = None,
 ) -> list[dict]:
     """The Strehl rows of a design: one verdict row for the fields that can be compared, and a row
     with no verdict, "not comparable", for those where Zemax's Huygens PSF disagrees with its own
@@ -497,10 +431,6 @@ def strehl_rows(
     declined_fails : bool
         Whether a field RayCrafter gives no Strehl ratio at (``declined``) fails the row, as it does
         where Zemax's file was made in Zemax and RayCrafter must read it; else the caller says.
-        A field declined as too aberrated (``is_too_aberrated``) is not comparable instead: left
-        out of the verdict row, which says so, or, if no field is left, a row with no verdict.
-    zemax_waves : dict, optional
-        Zemax's own RMS wavefront (waves) by field name, quoted for a too-aberrated field.
 
     Returns
     -------
@@ -531,35 +461,14 @@ def strehl_rows(
             verdict["note"] = join_notes(note, weighting)
         verdict = zemax_unsure_strehl(verdict, strehl_by_field, field_names, inconsistent)
         rows.append(verdict)
-    declined = [i for i, entry in enumerate(strehl_by_field) if "declined" in entry]
-    aberrated = [i for i in declined if is_too_aberrated(strehl_by_field[i]["declined"])]
-    refused = [strehl_by_field[i]["declined"] for i in declined if i not in aberrated]
-    if declined_fails and aberrated:
-        names = [field_names[i] for i in aberrated]
-        aberrated_note = too_aberrated_note(
-            names, strehl_by_field[aberrated[0]]["declined"], zemax_waves
-        )
-        if rows:
-            scored_names = [
-                field_names[i]
-                for i, entry in enumerate(strehl_by_field)
-                if i not in inconsistent and "raycrafter" in entry and "zemax" in entry
-            ]
-            rows[0]["difference"] = (
-                f"{rows[0]['difference']} at {', '.join(scored_names)}; "
-                f"not comparable at {', '.join(names)}"
-            )
-            rows[0]["note"] = join_notes(rows[0]["note"], aberrated_note)
-            rows[0]["not_comparable"] = names
-        else:
-            rows.append(not_comparable_row("Strehl ratio, every field", names, aberrated_note))
-    if declined_fails and refused:
+    declined = [entry["declined"] for entry in strehl_by_field if "declined" in entry]
+    if declined_fails and declined:
         rows.append(
             failed(
                 "Strehl ratio, fields RayCrafter gives none at",
                 "none",
-                f"RayCrafter gives none at {len(refused)} of {len(strehl_by_field)} fields: "
-                f"“{refused[0]}”",
+                f"RayCrafter gives none at {len(declined)} of {len(strehl_by_field)} fields: "
+                f"“{declined[0]}”",
             )
         )
     if inconsistent:

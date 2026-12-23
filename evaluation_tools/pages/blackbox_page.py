@@ -232,7 +232,7 @@ def build_design(design_dir: Path, write: bool = True) -> dict:
         .replace("@@NAV@@", navigation_html(body))
         .replace(
             "@@NOT_WORKING@@",
-            not_working_html(design, raycrafter_first(run["not_matching"]), design_dir=design_dir),
+            not_working_html(design, raycrafter_first(run["not_matching"])),
         )
         .replace("@@BODY@@", body)
     )

@@ -7,21 +7,16 @@ in ``zemax_run_cases.py``. Statuses are computed, never typed in.
 from __future__ import annotations
 
 import math
-from pathlib import Path
 
 import numpy as np
 
 from evaluation_tools.differences import largest, worst_absolute
-from evaluation_tools.from_zemax import zemax_reference
 from evaluation_tools.pages import tolerances, zemax_run_cases
 from evaluation_tools.pages.diffraction_rows import (
     RAYCRAFTER_STREHL_NOTE,
-    is_too_aberrated,
     mtf_rows_by_field,
-    not_comparable_row,
     strehl_fails,
     strehl_rows,
-    too_aberrated_note,
     weights_the_pupil_differently,
 )
 from evaluation_tools.pages.rows import (
@@ -60,13 +55,10 @@ F_NUMBER_WORKING_NOTE = (
 )
 
 
-def raycrafter_rows(
-    results: dict, optiland: dict, system: str = "", design_dir: Path | None = None
-) -> list[dict]:
+def raycrafter_rows(results: dict, optiland: dict, system: str = "") -> list[dict]:
     """The verdict rows of RayCrafter, for whichever systems it was compared on; or, with
     ``system``, for that system with fields alone. The galvo scan of the file as authored is
-    not among them: it is shown apart, first (``authored_galvo_rows``). ``design_dir``, where
-    given, is read for Zemax's own RMS wavefront at a field too aberrated to compare."""
+    not among them: it is shown apart, first (``authored_galvo_rows``)."""
     alone = bool(system)
     system = system or next(
         (name for name in ("field_sweep_flat_image", "own_fields") if name in results), ""
@@ -124,11 +116,7 @@ def raycrafter_rows(
     rows += raycrafter_spot_and_wavefront_rows(sweep, optiland_fields)
     rows += focus_rows(sweep)
     rows += zemax_run_cases.wavefront_map_rows(sweep)
-    rows += raycrafter_diffraction_rows(
-        sweep["fields"],
-        sweep["field_unit"],
-        zemax_wavefront_by_field(design_dir, system, sweep["fields"], sweep["field_unit"]),
-    )
+    rows += raycrafter_diffraction_rows(sweep["fields"], sweep["field_unit"])
     if "distortion_worst_difference_percent" in sweep:
         rows += raycrafter_distortion_rows(sweep)
     if "vignetting" in sweep:
@@ -311,41 +299,12 @@ def with_stopped_fields(
     return ours, theirs, note
 
 
-def zemax_wavefront_by_field(
-    design_dir: Path | None, system: str, fields: list[dict], unit: str
-) -> dict[str, float]:
-    """Zemax's own RMS wavefront (waves, from its Zernike listing) at each field where RayCrafter
-    declines a diffraction quantity as too aberrated, by field name ("1 deg"); empty without
-    ``design_dir`` or the files."""
-    if design_dir is None:
-        return {}
-    found = {}
-    for field in fields:
-        reasons = [
-            field[key].get("declined") or field[key].get("none") or ""
-            for key in ("strehl", "mtf_worst_difference", "all_wavelengths_mtf_worst_difference")
-            if isinstance(field.get(key), dict)
-        ]
-        if not any(is_too_aberrated(reason) for reason in reasons):
-            continue
-        value = field[f"field_{unit}"]
-        folder = zemax_reference.field_folder(design_dir, system, value, unit)
-        waves = zemax_reference.zernike_rms_waves(folder / "zernike_standard.txt")
-        if waves is not None:
-            found[f"{value:g} {unit}"] = waves
-    return found
-
-
-def raycrafter_diffraction_rows(
-    fields: list[dict], unit: str = "deg", zemax_waves: dict[str, float] | None = None
-) -> list[dict]:
+def raycrafter_diffraction_rows(fields: list[dict], unit: str = "deg") -> list[dict]:
     """Strehl ratio and the two MTF plots, every field.
 
     The Strehl ratio is RayCrafter's on Zemax's pixel grid; a field where Zemax's Huygens PSF
     disagrees with its own wavefront map is "not comparable" (``diffraction_rows``). An MTF
-    difference that would Fail where Zemax's own pupil mapping is uneven is Partial. A field
-    RayCrafter declines as too aberrated is not comparable (``diffraction_rows.is_too_aberrated``);
-    ``zemax_waves`` gives Zemax's own RMS wavefront there by field name, for the note.
+    difference that would Fail where Zemax's own pupil mapping is uneven is Partial.
     """
     rows = []
     with_strehl = [field for field in fields if "strehl" in field]
@@ -357,7 +316,6 @@ def raycrafter_diffraction_rows(
             "the section “Strehl ratio: Zemax's Huygens PSF disagrees with Zemax's own "
             "wavefront map”",
             declined_fails=True,
-            zemax_waves=zemax_waves,
         )
     for key, label, extra in (
         ("mtf_worst_difference", "MTF plot (one wavelength)", ""),
@@ -365,7 +323,7 @@ def raycrafter_diffraction_rows(
     ):
         found = [field for field in fields if key in field]
         if found:
-            rows += mtf_rows(found, key, label, extra, unit, zemax_waves)
+            rows += mtf_rows(found, key, label, extra, unit)
     return rows
 
 
@@ -586,33 +544,17 @@ def huygens_numbers(field: dict, key: str) -> dict:
     return numbers | {"huygens_difference": difference}
 
 
-def mtf_rows(
-    found: list[dict],
-    key: str,
-    label: str,
-    extra: str,
-    unit: str = "deg",
-    zemax_waves: dict[str, float] | None = None,
-) -> list[dict]:
+def mtf_rows(found: list[dict], key: str, label: str, extra: str, unit: str = "deg") -> list[dict]:
     """The MTF rows from the fields that have ``key``; failing if some fields have no MTF at all
-    (their entry says why, as "none"), unless RayCrafter's reason is that the wavefront is too
-    aberrated (``is_too_aberrated``): such a field is not comparable, left out of the row and
-    named in it, and a row with no other field has no verdict. Where Zemax's own pupil mapping
-    is uneven, the field is compared with Zemax's Huygens MTF if there is one, else a difference
-    that would Fail is Partial unless its Strehl ratio fails too, and a field where Zemax's FFT
-    and Huygens MTFs weight the pupil differently is "not comparable" in a row of its own
-    (``diffraction_rows.mtf_rows_by_field``). ``zemax_waves``: Zemax's RMS wavefront by field
-    name, for the note of a too-aberrated field."""
-
-    def name(field: dict) -> str:
-        return f"{field[f'field_{unit}']:g} {unit}"
-
-    declined = [field for field in found if "none" in field[key]]
-    aberrated = [field for field in declined if is_too_aberrated(field[key]["none"])]
-    missing = [field for field in declined if field not in aberrated]
+    (their entry says why, as "none"). Where Zemax's own pupil mapping is uneven, the field is
+    compared with Zemax's Huygens MTF if there is one, else a difference that would Fail is
+    Partial unless its Strehl ratio fails too, and a field where Zemax's FFT and Huygens MTFs
+    weight the pupil differently is "not comparable" in a row of its own
+    (``diffraction_rows.mtf_rows_by_field``)."""
+    missing = [field for field in found if "none" in field[key]]
     per_field = [
         {
-            "field": name(field),
+            "field": f"{field[f'field_{unit}']:g} {unit}",
             "difference": largest(field[key].values()),
             "residual": field.get("pupil_mapping_residual", float("nan")),
             "strehl_fails": strehl_fails(field.get("strehl", {})),
@@ -626,36 +568,24 @@ def mtf_rows(
     if missing:
         # The Fail is RayCrafter giving no MTF where Zemax gives one, not the size of the
         # difference at the other fields: the difference cell and the note say so first
-        missing_fields = ", ".join(name(field) for field in missing)
+        missing_fields = ", ".join(f"{field[f'field_{unit}']:g} {unit}" for field in missing)
         reason = missing[0][key]["none"].rstrip(".")
         note = (
             f"RayCrafter gives no MTF at {missing_fields}, where Zemax gives one, which fails "
             f"the row (RayCrafter: “{reason}”). {note}"
         ).strip()
-    aberrated_names = [name(field) for field in aberrated]
-    if aberrated:
-        note = join_notes(
-            note, too_aberrated_note(aberrated_names, aberrated[0][key]["none"], zemax_waves)
-        )
-    if not per_field:
-        if missing:
-            return [failed(label, "none", note)]
-        return [not_comparable_row(label, aberrated_names, note)]
+    if not per_field:  # no field has an MTF: the refusal is the row
+        return [failed(label, "none", note)]
     rows = mtf_rows_by_field(label, per_field, note)
     if missing:
         rows[0]["result"] = "fail"
-    if aberrated:
-        rows[0]["not_comparable"] = aberrated_names
-    if missing or aberrated:
         # The fields of the scored row: those not left to the "not comparable" row
         compared = ", ".join(
             entry["field"] for entry in per_field if not weights_the_pupil_differently(entry)
         )
         if compared and "delta" in rows[0]:  # a scored row, not the "not comparable" one
             rows[0]["difference"] = (
-                f"{rows[0]['difference']} at {compared}"
-                + (f"; none at {missing_fields}" if missing else "")
-                + (f"; not comparable at {', '.join(aberrated_names)}" if aberrated else "")
+                f"{rows[0]['difference']} at {compared}; none at {missing_fields}"
             )
     return rows
 

@@ -732,20 +732,20 @@ def test_an_mtf_is_compared_at_raycrafters_own_frequencies():
 
 
 def test_raycrafter_imports_the_file_with_the_fields_zemax_is_given(tmp_path):
-    # Thorlabs' OAP file has one field, at 0 deg; Zemax is given 0 and 1 deg
+    # Thorlabs' OAP file has one field, at 0 deg; Zemax is given 0, 0.006 and 0.012 deg
     # (own_fields.set_fields, add_missing_fields), and RayCrafter must trace the same (#196).
-    # Each beam is placed by RayCrafter's own import, so the 1 deg beam pivots where Zemax puts
-    # the pupil (25.4 mm beyond the mirror): its chief ray lands where Zemax's does.
+    # Each beam is placed by RayCrafter's own import. Zemax's chief ray at the new fields is not
+    # in yet (its run of 1 deg put it at 0.8793 mm, which RayCrafter matched within 1e-6 mm);
+    # until then it is checked against RFL x tan(field), 50.8 mm x tan(0.012 deg).
     from evaluation_tools.designs import REPO_ROOT
 
     design = REPO_ROOT / "designs" / "from_zemax" / "thorlabs_oap_MPD129-G01"
     bench, notes = compare_raycrafter.import_system(design)
 
-    assert [field.angle_deg for field in bench.fields] == [0.0, 1.0]
+    assert [field.angle_deg for field in bench.fields] == [0.0, 0.006, 0.012]
     assert "Given: the fields Zemax is given" in notes[-1]
-    zemax_chief_y_mm = 0.8793081385234099  # Zemax_reference_output/own_fields/fields.csv
-    assert abs(bench.summary().chief_ray_image_mm[1][1]) == pytest.approx(
-        zemax_chief_y_mm, abs=1e-6
+    assert abs(bench.summary().chief_ray_image_mm[2][1]) == pytest.approx(
+        50.8 * math.tan(math.radians(0.012)), rel=1e-3
     )
 
 

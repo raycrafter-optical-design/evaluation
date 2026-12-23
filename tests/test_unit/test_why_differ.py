@@ -114,7 +114,6 @@ DESIGN = {
             "what": "RayCrafter: diffraction at 1 degree.",
             "cause": "Declined there; Zemax gives a number (raycrafter #440).",
             "ref": "raycrafter #440",
-            "zemax_field": "own_fields/field_+1_deg",
             "rows": {"raycrafter": ["Strehl ratio", "MTF plot (one wavelength)", "RMS wavefront"]},
         },
         {"what": "Optiland: a note with no rows.", "cause": "Written by hand."},
@@ -122,19 +121,7 @@ DESIGN = {
 }
 
 
-def write_zemax_field(design_dir):
-    folder = design_dir / "Zemax_reference_output" / "own_fields" / "field_+1_deg"
-    folder.mkdir(parents=True)
-    (folder / "zernike_standard.txt").write_text(
-        "RMS (to chief)               :\t   16.19991308 waves\n"
-        "RMS (to centroid)            :\t   16.11145649 waves\n",
-        encoding="utf-8",
-    )
-    (folder / "spot.txt").write_text("RMS Spot Radius   :\t  1.44804066E+02 µm\n", "utf-8")
-
-
-def test_one_problem_is_one_item_that_says_how_many_rows_it_fails(tmp_path):
-    write_zemax_field(tmp_path)
+def test_one_problem_is_one_item_that_says_how_many_rows_it_fails():
     rows = {
         "RayCrafter": [
             row("Strehl ratio"),
@@ -145,7 +132,7 @@ def test_one_problem_is_one_item_that_says_how_many_rows_it_fails(tmp_path):
         ]
     }
 
-    box = not_working_box.box_html(DESIGN, rows, design_dir=tmp_path)
+    box = not_working_box.box_html(DESIGN, rows)
     items = box.split("<li")[1:]
 
     assert box.count('class="problem"') == 1
@@ -153,8 +140,6 @@ def test_one_problem_is_one_item_that_says_how_many_rows_it_fails(tmp_path):
     assert "Strehl ratio" in items[0] and "MTF plot (one wavelength)" in items[0]
     assert "RMS wavefront (partial)" in items[0]
     assert "(raycrafter #440)" not in items[0].split('class="why"')[1]  # the name gives it
-    # Zemax's own numbers come from its files, not from the prose
-    assert "RMS wavefront 16.1 waves" in items[0] and "RMS spot 144.8 µm" in items[0]
     assert "Ray fan</a>, differs by 2" in items[1]
     assert "Focal length" not in box
     assert "<b>1 problem → 2 Fails; 1 Fail with no cause</b>" in box
@@ -170,15 +155,14 @@ def test_a_problem_that_only_makes_rows_partial_is_not_called_not_working():
     assert "1 problem → 1 Partial" in box
 
 
-def test_each_item_stays_under_the_note_length_limit(tmp_path):
+def test_each_item_stays_under_the_note_length_limit():
     from evaluation_tools.note_length import long_blocks
 
-    write_zemax_field(tmp_path)
     rows = {"RayCrafter": [row(f"Strehl ratio, field {n}") for n in range(3)]}
     design = {"name": "x", "not_working": [dict(DESIGN["not_working"][0], rows={})]}
     design["not_working"][0]["rows"] = {"raycrafter": [r["label"] for r in rows["RayCrafter"]]}
 
-    box = not_working_box.box_html(design, rows, design_dir=tmp_path)
+    box = not_working_box.box_html(design, rows)
 
     assert "Strehl ratio (3 rows)" in box  # rows with the same short title are one link
     assert not long_blocks(box)

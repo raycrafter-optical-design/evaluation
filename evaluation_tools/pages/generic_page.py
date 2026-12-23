@@ -18,6 +18,7 @@ import re
 from datetime import date
 from pathlib import Path
 
+from evaluation_tools import retired
 from evaluation_tools.designs import load_json
 from evaluation_tools.pages import zemax_run_page, zemax_spread
 from evaluation_tools.pages.comparison import (
@@ -132,14 +133,13 @@ def not_working_html(
     design: dict,
     not_matching: dict[str, list[dict]] | None,
     zemax_run: bool = True,
-    design_dir: Path | None = None,
 ) -> str:
     """The box at the top of the page (``not_working_box.box_html``): every Fail of every
     table, grouped by problem, with what the design's page knows of each. ``not_matching`` is
     each tool's partial and fail rows; without a Zemax run, RayCrafter's refusal of the file
     where it refuses it (``zemax_run=False``), else None: then the hand-written list alone."""
     footnote = AGAINST_OUR_RUN if zemax_run else "Every Fail of the tables below, by problem."
-    return box_html(design, not_matching or {}, footnote, design_dir)
+    return box_html(design, not_matching or {}, footnote)
 
 
 def navigation_html(body: str) -> str:
@@ -171,8 +171,12 @@ def meta_html(design: dict, results: dict, run: dict | None) -> str:
         parts.append("Zemax version of the file <b>unknown</b>")
     if not refused:
         unit = "°" if results.get("field_unit", "deg") == "deg" else " mm"
-        fields = ", ".join(f"{f:g}" for f in results["fields_deg"])
-        parts += [f"EPD <b>{results['EPD_mm']:g} mm</b>", f"fields <b>{fields}{unit}</b>"]
+        gone = retired.whole_fields(f"from_zemax/{design['name']}")  # progress/retired.json
+        kept = [f for f in results["fields_deg"] if not retired.same_field(f, gone)]
+        fields = f"fields <b>{', '.join(f'{f:g}' for f in kept)}{unit}</b>"
+        if len(kept) < len(results["fields_deg"]):
+            fields += f" ({', '.join(gone)} retired)"
+        parts += [f"EPD <b>{results['EPD_mm']:g} mm</b>", fields]
     if run and run["when"]:
         parts.append(f"Zemax run <b>{html.escape(run['when'])}</b>")
     if run:
@@ -246,7 +250,6 @@ def build_design(design_dir: Path, write: bool = True) -> dict:
                 design,
                 run["not_matching"] if run else refused["not_matching"] if refused else None,
                 zemax_run=bool(run),
-                design_dir=design_dir,
             ),
         )
         .replace("@@BODY@@", body)

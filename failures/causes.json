@@ -3,6 +3,7 @@
  "causes": {
   "evaluation #26": {"name": "black box: no reader outside Zemax", "kind": "file"},
   "evaluation #72": {"name": "Zemax's RMS operand counts stopped rays", "kind": "zemax"},
+  "evaluation #86": {"name": "Zemax's FFT MTF where the pupil mapping is uneven", "kind": "zemax"},
   "evaluation #141": {"name": "cause under investigation", "kind": "under investigation"},
   "evaluation #231": {"name": "Optiland's distortion behind a fold", "kind": "optics"},
   "evaluation #232": {"name": "Optiland's grid distortion", "kind": "under investigation"},

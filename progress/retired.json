@@ -1,0 +1,164 @@
+{
+ "description": "Comparisons taken out of every score, at every date, because they mean nothing as set up (evaluation_tools/retired.py; evaluation #225, WP3c). quantities: all (the field is gone) or diffraction (its Strehl ratio, PSF and diffraction MTF). kind: a, a field we added that is not realistic use; b, kept on purpose to test something else.",
+ "retired": [
+  {
+   "design": "from_zemax/thorlabs_oap_MPD129-G01",
+   "fields": [
+    "1 deg"
+   ],
+   "quantities": "all",
+   "kind": "a",
+   "reason": "Not realistic use: an off-axis parabola 1 degree off its axis, where Zemax gives 16.1 waves RMS and a 145 um spot. Replaced by 0.006 and 0.012 degree (about 0.1 and 0.2 waves RMS); Zemax's run of them is pending.",
+   "date": "2026-12-23"
+  },
+  {
+   "design": "from_zemax/thorlabs_oap_MPD269-G01",
+   "fields": [
+    "1 deg"
+   ],
+   "quantities": "all",
+   "kind": "a",
+   "reason": "Not realistic use: an off-axis parabola 1 degree off its axis, where Zemax gives 21.7 waves RMS and a 288 um spot. Replaced by 0.0045 and 0.009 degree (about 0.1 and 0.2 waves RMS); Zemax's run of them is pending.",
+   "date": "2026-12-23"
+  },
+  {
+   "design": "from_raycrafter/oap_built_90deg",
+   "fields": [
+    "1 deg"
+   ],
+   "quantities": "diffraction",
+   "kind": "b",
+   "reason": "Kept to test where the beams pivot (raycrafter #406): the chief ray and spot at 1 degree. Zemax gives 16.7 waves RMS there, so no diffraction number means anything.",
+   "date": "2026-12-23"
+  },
+  {
+   "design": "from_raycrafter/oap_stop_pivot_MPD129",
+   "fields": [
+    "1 deg"
+   ],
+   "quantities": "diffraction",
+   "kind": "b",
+   "reason": "Kept to test where the beams pivot (raycrafter #406): the chief ray and spot at 1 degree. Zemax gives 16.1 waves RMS there, so no diffraction number means anything.",
+   "date": "2026-12-23"
+  },
+  {
+   "design": "from_raycrafter/oap_stop_filled_collimating",
+   "fields": [
+    "0.5 mm"
+   ],
+   "quantities": "diffraction",
+   "kind": "b",
+   "reason": "Kept to test how the field fills the mirror's stop (raycrafter #406): the rays stopped. Zemax gives 11.3 waves RMS there, so no diffraction number means anything.",
+   "date": "2026-12-23"
+  },
+  {
+   "design": "from_raycrafter/100mm_TL_biconvex_obj_at_infinity",
+   "fields": [
+    "0 deg",
+    "0.5 deg",
+    "1 deg",
+    "2 deg"
+   ],
+   "quantities": "diffraction",
+   "kind": "b",
+   "reason": "A singlet kept for its large spherical aberration (23 to 24 waves RMS in Zemax): rays, spots and focus are compared, diffraction numbers are not. Zemax's Geometric MTF is asked for (raycrafter #551).",
+   "date": "2026-12-23"
+  },
+  {
+   "design": "from_raycrafter/Galilean_telescope",
+   "fields": [
+    "1.5 deg"
+   ],
+   "quantities": "diffraction",
+   "kind": "b",
+   "reason": "Kept for the off-axis rays through a negative lens. Zemax gives 4.6 waves RMS and a Strehl ratio of 0.001 there, so no diffraction number means anything.",
+   "date": "2026-12-23"
+  },
+  {
+   "design": "from_raycrafter/keplerian_telescope",
+   "fields": [
+    "1.5 deg"
+   ],
+   "quantities": "diffraction",
+   "kind": "b",
+   "reason": "Kept for the off-axis rays through two doublets and an eye. Zemax gives 8.2 waves RMS and a Strehl ratio of 0.000 there, so no diffraction number means anything.",
+   "date": "2026-12-23"
+  },
+  {
+   "design": "from_raycrafter/keplerian_telescope_no_eye",
+   "fields": [
+    "1.5 deg"
+   ],
+   "quantities": "diffraction",
+   "kind": "b",
+   "reason": "Kept for the off-axis rays of an afocal export. Zemax gives 8.3 waves RMS there, so no diffraction number means anything.",
+   "date": "2026-12-23"
+  },
+  {
+   "design": "from_raycrafter/asphere_AL7560",
+   "fields": [
+    "1 deg"
+   ],
+   "quantities": "diffraction",
+   "kind": "b",
+   "reason": "Kept for the off-axis rays through a fast asphere. Zemax gives 6.9 waves RMS and a Strehl ratio of 0.002 there, and says its MTF sampling is too low, so no diffraction number means anything.",
+   "date": "2026-12-23"
+  },
+  {
+   "design": "from_raycrafter/sct_8in_f10_flat_corrector",
+   "fields": [
+    "0 deg",
+    "0.25 deg"
+   ],
+   "quantities": "diffraction",
+   "kind": "b",
+   "reason": "A flat corrector kept on purpose, to show the spheres' spherical aberration uncorrected (raycrafter #421). Zemax gives 6.4 to 6.5 waves RMS, so no diffraction number means anything.",
+   "date": "2026-12-23"
+  },
+  {
+   "design": "from_raycrafter/ideal_lens_behind_aberrated_singlet",
+   "fields": [
+    "0 deg",
+    "5 deg",
+    "10 deg"
+   ],
+   "quantities": "diffraction",
+   "kind": "b",
+   "reason": "Strongly aberrated on purpose, to test the phase of an ideal lens (raycrafter #217). Zemax gives 15 to 19 waves RMS, so no diffraction number means anything.",
+   "date": "2026-12-23"
+  },
+  {
+   "design": "from_raycrafter/cylinder_crossed_pair",
+   "fields": [
+    "0 deg",
+    "1 deg"
+   ],
+   "quantities": "diffraction",
+   "kind": "b",
+   "reason": "Cylinders make a line focus, not a point: against a sphere the wavefront is 33 waves RMS in Zemax, so no Strehl ratio means anything. The rays and spots are compared.",
+   "date": "2026-12-23"
+  },
+  {
+   "design": "from_raycrafter/cylinder_pcx",
+   "fields": [
+    "0 deg",
+    "1 deg"
+   ],
+   "quantities": "diffraction",
+   "kind": "b",
+   "reason": "A cylinder makes a line focus, not a point: against a sphere the wavefront is 64 waves RMS in Zemax, so no Strehl ratio means anything. The rays and spots are compared.",
+   "date": "2026-12-23"
+  },
+  {
+   "design": "from_raycrafter/cylinder_pcx_rectangular_90deg",
+   "fields": [
+    "0 deg",
+    "1 deg"
+   ],
+   "quantities": "diffraction",
+   "kind": "b",
+   "reason": "A cylinder makes a line focus, not a point: against a sphere the wavefront is 327 waves RMS in Zemax, so no Strehl ratio means anything. The rays and spots are compared.",
+   "date": "2026-12-23"
+  }
+ ]
+}

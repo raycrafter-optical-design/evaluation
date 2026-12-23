@@ -163,7 +163,7 @@ def build_design(design_dir: Path, write: bool = True) -> dict:
     )
     template = template_verdicts_drilldown(template, rows)
     if run:  # the box of what fails comes straight after the header, above the layout
-        box = box_html(design, run["not_matching"], design_dir=design_dir)
+        box = box_html(design, run["not_matching"])
         template = template.replace("</header>\n", "</header>\n\n" + box, 1)
     page = (
         template.replace("@@ZEMAX_RUN@@", run["html"] if run else "")

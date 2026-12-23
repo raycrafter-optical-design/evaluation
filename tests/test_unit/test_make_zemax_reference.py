@@ -941,16 +941,24 @@ def test_add_missing_fields_never_drops_a_field_of_the_file():
         reference.set_own_fields(fields_run(THORLABS_OAP_SETTINGS, FakeFields([0.0, 1.0, 2.0])))
 
 
+# The OAPs' realistic fields, about 0.1 and 0.2 waves RMS (evaluation #225, WP3c): the 1 deg
+# field of their first run is retired (progress/retired.json)
+OAP_FIELDS = {"MPD129-G01": "0, 0.006, 0.012", "MPD269-G01": "0, 0.0045, 0.009"}
+
+
 @pytest.mark.parametrize("part", ["MPD129-G01", "MPD269-G01"])
 def test_the_plan_says_which_fields_zemax_is_given(part, capsys):
     design = zemax_settings.find_design(f"thorlabs_oap_{part}")
     settings = zemax_settings.load_settings(design)
-    assert settings["own_fields"] | THORLABS_OAP_SETTINGS == settings["own_fields"]
+    fields = [float(value) for value in OAP_FIELDS[part].split(", ")]
+    assert (
+        settings["own_fields"] | THORLABS_OAP_SETTINGS | {"fields_y": fields}
+        == settings["own_fields"]
+    )
     zemax_settings.list_plan(design, settings)
     out = capsys.readouterr().out
-    assert "fields set through Zemax to 0, 1 deg" in out
+    assert f"fields set through Zemax to {OAP_FIELDS[part]} deg" in out
     assert "those the file lacks are added" in out
-    assert "at 0, 1 deg:" in out
 
 
 def test_the_plan_of_a_design_with_its_own_fields_says_nothing_of_setting_them(capsys):

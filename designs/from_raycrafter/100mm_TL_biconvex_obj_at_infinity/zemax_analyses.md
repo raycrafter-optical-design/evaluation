@@ -37,6 +37,7 @@ The run refuses to start unless the file fits `zmx_export.json`, the record of i
 | D5 | Ray fans and OPD fans | `field_*/ray_fan*`, `opd_fan*` | plot (ray fan) |
 | D6 | Wavefront map, 37 standard Zernikes | `field_*/` | no |
 | D7 | FFT MTF | `field_*/fft_mtf*` | plot |
+| D8 | Geometric MTF, to 10 cycles/mm, 128 x 128 rays, times the diffraction limit | `field_*/geometric_mtf*` | geometric MTF (raycrafter #551) |
 | D9 | RMS spot against focus, +/-5 mm | `rms_spot_vs_focus*` | plot |
 | D10 | Seidel coefficients | `seidel.txt` | no |
 
@@ -45,6 +46,23 @@ The run refuses to start unless the file fits `zmx_export.json`, the record of i
 ## Look at first
 
 The spots and rays. Wavefront numbers are hundreds of waves and the Strehl ratio is not meaningful.
+
+## Geometric MTF ([raycrafter #551](https://github.com/raycrafter-optical-design/raycrafter/issues/551), [#560](https://github.com/raycrafter-optical-design/raycrafter/issues/560))
+
+Added 2026-12-23 (evaluation #225, WP3c). The aberrations (23 to 24 waves RMS in Zemax) are kept
+on purpose, so no diffraction number is scored here (`progress/retired.json`). RayCrafter (dev
+since raycrafter #551) gives a geometric MTF in place of the diffraction MTF it refuses, and a
+Strehl ratio of about 0 where its bound from the rays is at most 0.01. Zemax's Geometric MTF is
+asked for at every field (`sampling.geometric_mtf`: to 10 cycles/mm, 128 x 128 rays, "Multiply by
+diffraction limit" on), so that the same Zemax run checks it.
+
+**Expected (RayCrafter dev 7c4b9fcb):** geometric MTF, tangential, on the axis: 0.472, 0.002,
+0.066, 0.082 and 0.004 at 1, 2, 4, 6 and 10 cycles/mm (the sagittal the same); the other fields
+within 0.03 of it. Strehl ratio "about 0" on the axis and at 2 degrees (bounds 0.0098 and
+0.0054); at 0.5 and 1 degree the bound (0.013) is above 0.01, so RayCrafter gives no number.
+
+**Pass:** RayCrafter's geometric MTF within 0.03 of Zemax's at each of its frequencies to 10
+cycles/mm, both azimuths, every field (`compare_zemax` stores it as the MTF entry's `geometric`).
 
 ## Sampling
 
