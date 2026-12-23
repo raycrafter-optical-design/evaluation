@@ -277,3 +277,37 @@ table.why tr.loose td { color: var(--muted); }
   table.why td:first-child { display: block; }
   table.why td.designs { display: block; }
 }
+/* The side-by-side table of a design's page (pages/side_by_side.py): one row per quantity, each
+   tool's result in its cell (linked to its row in the tool's own table), then the cause. */
+.tallies { display: grid; grid-template-columns: max-content 1fr; align-items: center; gap: .5rem 1rem; margin: 1rem 0 1.2rem; }
+.tallies .tally-name { margin: 0; }
+.tallies .tally { margin: 0; gap: .4rem; }
+.tallies .tally div { min-width: 0; padding: .3rem .7rem; display: flex; align-items: baseline; gap: .4rem; }
+.tallies .tally b { display: inline; font-size: 1.15rem; }
+table.side-by-side { table-layout: fixed; }
+table.side-by-side th:nth-child(1) { width: 27%; }
+table.side-by-side th:nth-child(2), table.side-by-side th:nth-child(3) { width: 24%; }
+table.side-by-side tbody th { font: 500 15px/1.35 var(--font-body); letter-spacing: 0; text-transform: none; color: var(--ink); }
+table.side-by-side tbody th a { color: inherit; }
+table.side-by-side .entry + .entry { margin-top: .45rem; }
+table.side-by-side .entry a { text-decoration: none; color: var(--ink); display: inline-flex; flex-wrap: wrap; align-items: baseline; gap: .1rem .45rem; }
+table.side-by-side .entry a:hover .diff { color: var(--accent); text-decoration: underline; }
+table.side-by-side .diff { font: 13.5px/1.3 var(--font-mono); font-variant-numeric: tabular-nums; overflow-wrap: anywhere; }
+table.side-by-side .variant { display: block; font-size: 13.5px; line-height: 1.3; color: var(--muted); margin-top: .1rem; }
+table.side-by-side .missing { color: var(--muted); cursor: help; }
+table.side-by-side .cause-cell { font-size: 14.5px; line-height: 1.4; }
+table.side-by-side .cause + .cause { margin-top: .3rem; }
+table.side-by-side .cause .tool, table.side-by-side .no-cause { color: var(--muted); }
+tr[id^="row-"]:target, p[id^="row-"]:target { background: var(--code-bg); }
+/* On a phone each quantity is a block: its name, each tool's result labelled, then the cause. */
+@media (max-width: 640px) {
+  .tallies { grid-template-columns: 1fr; gap: .3rem; }
+  table.side-by-side, table.side-by-side tbody { display: block; }
+  table.side-by-side thead { display: none; }
+  table.side-by-side tr { display: grid; grid-template-columns: 1fr 1fr; gap: .3rem .8rem; padding: .7rem 0; border-bottom: 1px solid var(--rule); }
+  table.side-by-side th, table.side-by-side td { display: block; width: auto !important; border: 0; padding: 0; }
+  table.side-by-side tbody th, table.side-by-side td.cause-cell { grid-column: 1 / -1; }
+  table.side-by-side tbody th { font-weight: 600; }
+  table.side-by-side td[data-label]::before { content: attr(data-label); display: block; font: 600 11px/1.4 var(--font-display); letter-spacing: .06em; text-transform: uppercase; color: var(--muted); }
+  table.side-by-side td.cause-cell:empty { display: none; }
+}

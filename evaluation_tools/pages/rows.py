@@ -16,6 +16,7 @@ from evaluation_tools.differences import (
     worst_relative_percent,
 )
 from evaluation_tools.pages import tolerances
+from evaluation_tools.pages.row_links import row_anchor
 from evaluation_tools.pages.tolerances import Tolerance
 
 # How bad each status is, to take the worst of several fields. "unsure" (Zemax's own two methods
@@ -440,13 +441,18 @@ def largest_of(entries: list[dict], key: str, skip_missing: bool = False) -> flo
     return largest((entry[key] for entry in entries if key in entry), skip_missing)
 
 
-def not_compared_html(rows: list[dict]) -> str:
+def not_compared_html(rows: list[dict], tool: str = "") -> str:
     """A callout for the rows that have no verdict (``result`` None), with their notes: what a
-    tool declines to give, or what cannot be compared."""
+    tool declines to give, or what cannot be compared. With a ``tool``, each row has the id a
+    side-by-side table links to (``row_links.row_anchor``)."""
     if not rows:
         return ""
+
+    def anchor(label: str) -> str:
+        return f' id="{row_anchor(tool, label)}"' if tool else ""
+
     items = "".join(
-        f"<p><strong>{html.escape(entry['label'])}</strong>: "
+        f"<p{anchor(entry['label'])}><strong>{html.escape(entry['label'])}</strong>: "
         f"{linked(summary_of(entry['note']))}{detail_html(entry['note'])}</p>"
         for entry in rows
     )

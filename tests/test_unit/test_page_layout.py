@@ -21,7 +21,9 @@ def test_drilldown_shows_a_failure_of_either_tool_outside_it():
     visible, drill_down = drilldown_html(_labels, rows).split("<details", 1)
     assert "optiland-fails" in visible and "raycrafter-partial" in visible
     assert "both-match" not in visible
-    assert all(row["label"] in drill_down for row in rows)
+    # Each row once: the drill-down holds only the rows that match (#225, WP7)
+    assert "both-match" in drill_down and "fails" not in drill_down and "partial" not in drill_down
+    assert "1 more row, all matching" in drill_down
 
 
 def test_drilldown_says_when_every_row_matches():
