@@ -20,9 +20,9 @@ from evaluation_tools.pages.landing import (
     BENCHES_GROUP,
     BENCHES_HEADING,
     RAYCRAFTER_GROUPS,
+    count_parts,
     glance_row_html,
     group_key,
-    group_row_html,
     is_waiting,
     records_of,
     section_kind,
@@ -219,22 +219,111 @@ def zemax_body(entries: list[dict], records: list[dict] | None = None) -> str:
     )
 
 
+# Opens and closes the groups of the made-in-RayCrafter page (``raycrafter_body``): the "Open all"
+# and "Close all" buttons (hidden without the script, as they would do nothing), and the group a
+# link points into (a group in the jump list, or a design's row), on load and on later clicks.
+GROUPS_SCRIPT = """  <script>
+  (function () {
+    var groups = Array.prototype.slice.call(document.querySelectorAll("details.design-group"));
+    Array.prototype.slice.call(document.querySelectorAll("[data-groups]")).forEach(function (button) {
+      button.hidden = false;
+      button.addEventListener("click", function () {
+        var open = button.getAttribute("data-groups") === "open";
+        groups.forEach(function (group) { group.open = open; });
+      });
+    });
+    function openTarget() {
+      var target = location.hash && document.getElementById(decodeURIComponent(location.hash.slice(1)));
+      for (var node = target; node; node = node.parentElement) {
+        if (node.tagName === "DETAILS") { node.open = true; }
+      }
+      if (target) { target.scrollIntoView({block: target.tagName === "TR" ? "center" : "start"}); }
+    }
+    window.addEventListener("hashchange", openTarget);
+    openTarget();
+  })();
+  </script>"""
+
+
+def group_anchor(key: str | None) -> str:
+    """The ``id`` of a group's drill-down on the made-in-RayCrafter page; "Other" for no group."""
+    return f"group-{key or 'other'}"
+
+
+def design_anchor(entry: dict) -> str:
+    """The ``id`` of a design's row on its section page: a link to it opens the row's group."""
+    return f"design-{entry['dir_name']}"
+
+
+def group_counts_html(group: list[dict]) -> str:
+    """A group's counts in its drill-down's summary: its number of designs (and how many await a
+    Zemax run), then RayCrafter's rows summed over it, with the Fails' Failure / Discrepancy
+    split (``sum_counts``, ``landing.count_parts``)."""
+    waiting = sum(1 for entry in group if is_waiting(entry))
+    noun = "design" if len(group) == 1 else "designs"
+    designs = f"{len(group)} {noun}" + (f", {waiting} awaiting a Zemax run" if waiting else "")
+    parts = [f'<span class="group-n">{designs}</span>']
+    if waiting < len(group):
+        parts.append(
+            f'<span class="rows-line">{count_parts(sum_counts(group, "raycrafter_counts"))}</span>'
+        )
+    return "".join(parts)
+
+
+def group_html(key: str | None, title: str, group: list[dict], records: list[dict]) -> str:
+    """One group of designs made in RayCrafter as a drill-down: its title and counts as the
+    summary, its rows in a table under it; open by default where the group has a Fail."""
+    has_fail = sum_counts(group, "raycrafter_counts")["fail"] > 0
+    rows = [
+        row.replace(f'href="designs/{FROM_RAYCRAFTER}/', 'href="')
+        for row in (
+            glance_row_html(entry, records, depth=2, anchor=design_anchor(entry)) for entry in group
+        )
+    ]
+    return (
+        f'<details class="drilldown design-group" id="{group_anchor(key)}"'
+        f"{' open' if has_fail else ''}>\n"
+        f"  <summary><b>{html.escape(title)}</b>{group_counts_html(group)}</summary>\n"
+        f"{table_html(rows)}\n</details>"
+    )
+
+
+def group_controls_html(groups: list[tuple[str | None, str, list[dict]]]) -> str:
+    """The top of the made-in-RayCrafter table: a jump list of the groups (a group with a Fail
+    marked by its count) and the "Open all" / "Close all" buttons."""
+    links = []
+    for key, title, group in groups:
+        fails = sum_counts(group, "raycrafter_counts")["fail"]
+        mark = f' <span class="count bad">{fails} fail</span>' if fails else ""
+        links.append(f'<li><a href="#{group_anchor(key)}">{html.escape(title)}</a>{mark}</li>')
+    return (
+        '<nav class="group-jump" aria-label="Groups of designs">\n'
+        '  <div class="group-buttons">'
+        '<button type="button" data-groups="open" hidden>Open all</button>'
+        '<button type="button" data-groups="close" hidden>Close all</button>'
+        "<span>Groups with a Fail start open.</span></div>\n"
+        f"  <ul>{''.join(links)}</ul>\n</nav>"
+    )
+
+
 def raycrafter_body(entries: list[dict], records: list[dict] | None = None) -> str:
-    """The table of designs made in RayCrafter, under the headings of ``RAYCRAFTER_GROUPS``.
-    ``records``: as ``build_section_pages`` takes them."""
+    """The designs made in RayCrafter, a drill-down for each group of ``RAYCRAFTER_GROUPS`` (and
+    "Other"), under a jump list of the groups and "Open all" / "Close all" buttons
+    (``group_controls_html``). ``records``: as ``build_section_pages`` takes them."""
     records = records or []
     members = section_entries(entries, FROM_RAYCRAFTER)
-    rows: list[str] = []
+    groups = []
     for key, title in [*RAYCRAFTER_GROUPS.items(), (None, "Other")]:
         group = [entry for entry in members if group_key(entry) == key]
         if group:
-            rows.append(group_row_html(title))
-            rows += rows_from_section_page(group, FROM_RAYCRAFTER, records)
-    if not rows:
+            groups.append((key, title, group))
+    if not groups:
         return EMPTY_SECTION
+    drilldowns = "\n".join(group_html(key, title, group, records) for key, title, group in groups)
     return (
         section_summary_html(FROM_RAYCRAFTER, members, records)
-        + f'<section id="designs">\n{table_html(rows)}\n</section>'
+        + f'<section id="designs">\n{group_controls_html(groups)}\n{drilldowns}\n'
+        + f"{GROUPS_SCRIPT}\n</section>"
     )
 
 

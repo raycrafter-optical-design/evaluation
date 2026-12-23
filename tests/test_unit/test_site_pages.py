@@ -79,6 +79,64 @@ def test_black_boxes_are_sub_sectioned_with_their_designs_under_each():
     assert "Optiland" not in section_pages.summaries_html(BLACKBOX_KIND, entries, [])
 
 
+def ray_design(dir_name, group, fail=0, rows=()):
+    return {
+        "design": {"title": dir_name.title(), "summary": "S.", "group": group},
+        "kind": FROM_RAYCRAFTER,
+        "dir_name": dir_name,
+        "raycrafter_counts": {"match": 5, "partial": 1, "fail": fail},
+        "raycrafter_rows": list(rows),
+    }
+
+
+def test_each_raycrafter_group_is_a_drilldown_open_only_where_it_has_a_fail():
+    failing_row = {"label": "Strehl", "raycrafter_result": "fail", "result": "fail"}
+    entries = [
+        ray_design("fold_a", "folds"),
+        ray_design("fold_b", "folds", fail=1, rows=[failing_row]),
+        ray_design("asphere_a", "aspheres"),
+        ray_design("loose", "no_such_group"),
+        {
+            "design": {"title": "Waiting", "summary": "S.", "group": "aspheres"},
+            "kind": FROM_RAYCRAFTER,
+            "dir_name": "waiting",
+        },
+    ]
+    page = section_pages.raycrafter_body(entries)
+    groups = re.findall(r'<details class="drilldown design-group" id="([^"]+)"( open)?>', page)
+    # in the order of RAYCRAFTER_GROUPS, "Other" last; open only where the group has a Fail
+    assert groups == [("group-aspheres", ""), ("group-folds", " open"), ("group-other", "")]
+
+    folds = page.split('id="group-folds"')[1].split("</details>")[0]
+    summary = folds.split("</summary>")[0]
+    assert "<b>Folds</b>" in summary and "2 designs" in summary
+    assert "10 match" in summary and "1 fail" in summary
+    assert "Fold_A" in folds and "Fold_B" in folds and "Asphere_A" not in folds
+    assert 'id="design-fold_b"' in folds  # a link to a design's row opens its group (script)
+    aspheres = page.split('id="group-aspheres"')[1].split("</summary>")[0]
+    assert "2 designs, 1 awaiting a Zemax run" in aspheres
+
+    # the jump list names every group, before the groups, with its Fails; and the buttons
+    jump = page.split('<nav class="group-jump"')[1].split("</nav>")[0]
+    assert page.index("group-jump") < page.index("design-group")
+    assert [link for link in re.findall(r'href="#(group-[^"]+)"', jump)] == [
+        name for name, _ in groups
+    ]
+    assert '<span class="count bad">1 fail</span>' in jump
+    assert 'data-groups="open"' in jump and 'data-groups="close"' in jump
+    assert section_pages.GROUPS_SCRIPT in page
+    # every design is still listed, once
+    for entry in entries:
+        assert page.count(f'id="design-{entry["dir_name"]}"') == 1
+
+
+def test_the_group_counts_are_the_sum_of_the_designs_counts():
+    entries = [ray_design("a", "folds", fail=2), ray_design("b", "folds", fail=1)]
+    summed = section_pages.sum_counts(entries, "raycrafter_counts")
+    assert (summed["match"], summed["partial"], summed["fail"]) == (10, 2, 3)
+    assert landing.count_parts(summed) in section_pages.group_counts_html(entries)
+
+
 def test_section_pages_link_to_designs_relatively_and_to_the_other_pages(tmp_path):
     section_pages.build_section_pages(ENTRIES, tmp_path)
     zemax = (tmp_path / "designs" / "from_zemax" / "index.html").read_text(encoding="utf-8")
