@@ -140,3 +140,32 @@ def test_a_black_box_gets_zemax_s_2d_layout_and_a_folded_design_its_3d_views():
     assert list(save_zemax_layouts.views_of({"zar": "vendor/lens.zar"})) == ["cross_section"]
     assert list(save_zemax_layouts.views_of({"zmx": "fold.zmx"})) == list(save_zemax_layouts.VIEWS)
     assert {"SL50-2P2", "LSM54-850", "LSM04-BB"} <= set(save_zemax_layouts.default_designs())
+
+
+# evaluation #256: the eight designs whose geometric MTF rows failed ask Zemax again, to about
+# 8 / (Zemax's RMS spot radius, um) at the worst field, with many more rays.
+GEOMETRIC_MTF_RERUN = {
+    "asphere_AL7560": (170.0, 47.81),
+    "curved_mirror_sphere_f5": (100.0, 70.44),
+    "Galilean_telescope": (65.0, 122.12),
+    "ideal_lens_behind_aberrated_singlet": (44.0, 180.61),
+    "keplerian_telescope": (44.0, 183.35),
+    "oap_built_90deg": (50.0, 151.26),
+    "oap_stop_pivot_MPD129": (50.0, 144.80),
+    "sct_8in_f10_flat_corrector": (15.0, 536.17),
+}
+
+
+@pytest.mark.parametrize("design", sorted(GEOMETRIC_MTF_RERUN))
+def test_the_failing_geometric_mtfs_ask_for_a_range_near_eight_rms_radii(design):
+    folder = reference.find_design(design)
+    sampling = json.loads((folder / "zemax_analyses.json").read_text())["sampling"]
+    plan = sampling["geometric_mtf"]
+    max_per_mm, rms_um = GEOMETRIC_MTF_RERUN[design]
+    assert plan["max_per_mm"] == max_per_mm <= sampling["mtf_max_per_mm"]
+    assert 0.85 < max_per_mm / (8000.0 / rms_um) < 1.15
+    assert plan["sample_size"] == "S_1024x1024"
+    assert plan["multiply_by_diffraction_limit"] is True
+    (geometric,) = [a for a in beam_analyses(sampling, 1) if a[0] == "geometric_mtf"]
+    assert geometric[2]["MaximumFrequency"] == max_per_mm
+    assert geometric[2]["SampleSize"] == "S_1024x1024"

@@ -28,7 +28,8 @@
   "mtf_max_per_mm": 390.0,
   "focus_range_mm": 1.5,
   "geometric_mtf": {
-   "sample_size": "S_128x128",
+   "max_per_mm": 100.0,
+   "sample_size": "S_1024x1024",
    "multiply_by_diffraction_limit": true
   }
  },
