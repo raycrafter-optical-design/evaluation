@@ -31,7 +31,8 @@
   "focus_range_mm": 1.0,
   "rays_at_paraxial_surface": true,
   "geometric_mtf": {
-   "sample_size": "S_128x128",
+   "max_per_mm": 44.0,
+   "sample_size": "S_1024x1024",
    "multiply_by_diffraction_limit": true
   }
  },

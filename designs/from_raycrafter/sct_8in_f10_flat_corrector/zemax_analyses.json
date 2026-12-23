@@ -29,7 +29,8 @@
   "focus_range_mm": 2.0,
   "encircled_energy": true,
   "geometric_mtf": {
-   "sample_size": "S_128x128",
+   "max_per_mm": 15.0,
+   "sample_size": "S_1024x1024",
    "multiply_by_diffraction_limit": true
   }
  },
