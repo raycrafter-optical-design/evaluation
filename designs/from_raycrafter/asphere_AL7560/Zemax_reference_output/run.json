@@ -2,8 +2,8 @@
  "design": "asphere_AL7560",
  "zmx": "asphere_AL7560.zmx",
  "zmx_sha256": "dfc6a19559d16f8891704f0060180984d8d996d56691140625fde21415d74c3f",
- "date": "2026-12-22",
- "time": "22:40",
+ "date": "2026-12-23",
+ "time": "21:10",
  "versions": {
   "zospy": "2.2.0",
   "opticstudio": "24.1.3"
@@ -34,7 +34,11 @@
     1.412
    ],
    "mtf_max_per_mm": 1830.0,
-   "focus_range_mm": 0.1
+   "focus_range_mm": 0.1,
+   "geometric_mtf": {
+    "sample_size": "S_128x128",
+    "multiply_by_diffraction_limit": true
+   }
   },
   "image_simulation": {
    "reason": "A chessboard's image beside RayCrafter's image simulation (evaluation #176): the design forms an image."

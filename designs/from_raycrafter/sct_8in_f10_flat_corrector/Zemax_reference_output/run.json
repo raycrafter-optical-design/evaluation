@@ -2,8 +2,8 @@
  "design": "sct_8in_f10_flat_corrector",
  "zmx": "sct_8in_f10_flat_corrector.zmx",
  "zmx_sha256": "25969e985a754875f86232a6c1b16bd8cb9fcdb1cd709d643a06c45c536b96ae",
- "date": "2026-12-22",
- "time": "19:19",
+ "date": "2026-12-23",
+ "time": "21:13",
  "versions": {
   "zospy": "2.2.0",
   "opticstudio": "24.1.3"
@@ -37,7 +37,11 @@
    ],
    "mtf_max_per_mm": 170.0,
    "focus_range_mm": 2.0,
-   "encircled_energy": true
+   "encircled_energy": true,
+   "geometric_mtf": {
+    "sample_size": "S_128x128",
+    "multiply_by_diffraction_limit": true
+   }
   },
   "chromatic": {
    "reason": "raycrafter #421: each line's focus in Zemax, the corrector's colour"

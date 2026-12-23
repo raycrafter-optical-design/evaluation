@@ -2,8 +2,8 @@
  "design": "keplerian_telescope",
  "zmx": "keplerian_telescope.zmx",
  "zmx_sha256": "3576ecba61d18331faf22752ba5c5112013daa5c57a63dddbde3953d2930ac0c",
- "date": "2026-12-22",
- "time": "23:04",
+ "date": "2026-12-23",
+ "time": "21:12",
  "versions": {
   "zospy": "2.2.0",
   "opticstudio": "24.1.3"
@@ -34,7 +34,11 @@
     3.0
    ],
    "mtf_max_per_mm": 200.0,
-   "focus_range_mm": 2.0
+   "focus_range_mm": 2.0,
+   "geometric_mtf": {
+    "sample_size": "S_128x128",
+    "multiply_by_diffraction_limit": true
+   }
   },
   "image_simulation": {
    "reason": "A chessboard's image beside RayCrafter's image simulation (evaluation #176): the design forms an image."

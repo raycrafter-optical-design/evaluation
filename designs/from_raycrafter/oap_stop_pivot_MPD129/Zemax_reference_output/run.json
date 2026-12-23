@@ -2,8 +2,8 @@
  "design": "oap_stop_pivot_MPD129",
  "zmx": "oap_stop_pivot_MPD129.zmx",
  "zmx_sha256": "086bf1278f770a424bae5b70a3d495569800ed23e3feb06b3eb19b1df3a80daf",
- "date": "2026-12-17",
- "time": "00:20",
+ "date": "2026-12-23",
+ "time": "21:13",
  "versions": {
   "zospy": "2.2.0",
   "opticstudio": "24.1.3"
@@ -36,7 +36,24 @@
     "field_curvature_distortion_f_tan",
     "field_curvature_distortion_f_theta",
     "grid_distortion"
-   ]
+   ],
+   "geometric_mtf": {
+    "sample_size": "S_128x128",
+    "multiply_by_diffraction_limit": true
+   }
+  },
+  "mtf_reference": {
+   "fields": [
+    2
+   ],
+   "huygens_pupil": "S_512x512",
+   "huygens_image": "S_512x512",
+   "huygens_image_delta_um": [
+    2.6
+   ],
+   "fft_pupil": "S_2048x2048",
+   "mtf_max_per_mm": 190.0,
+   "reason": "raycrafter #440: which MTF is right far from focus. A Huygens window about 3 times the spot's diameter (largest spot radius 220 um), so a frequency step of about 1/1.3 mm; the FFT MTF again on a 2048 pupil"
   }
  },
  "failed_steps": [],
