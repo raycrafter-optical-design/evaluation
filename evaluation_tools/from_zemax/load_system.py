@@ -91,6 +91,20 @@ def load(
     )
 
 
+def refusal_of(zmx_source: Path, work_dir: Path) -> str:
+    """Why Optiland refuses to read a file (its message); empty if it reads it.
+
+    A refused file leaves nothing to compare, so the analyses record this message and the page
+    shows it as one Fail row (evaluation #225). Only ``ValueError``, which Optiland's reader
+    raises for a file it will not read, is a refusal; any other error is a fault to be seen.
+    """
+    try:
+        load(zmx_source, work_dir)
+    except ValueError as error:
+        return str(error)
+    return ""
+
+
 def prepare_zmx(
     zmx_source: Path,
     work_dir: Path,

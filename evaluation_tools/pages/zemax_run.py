@@ -115,7 +115,11 @@ def zemax_trusted(fields: list[dict]) -> tuple[bool, float]:
 
 # ----------------------------------------------------------------------- Optiland ---
 def optiland_rows(results: dict) -> list[dict]:
-    """The verdict rows of Optiland, for whichever systems the design was run as."""
+    """The verdict rows of Optiland, for whichever systems the design was run as; one Fail row
+    alone where Optiland refuses the file, as nothing else can be compared."""
+    refused = zemax_run_cases.import_refused_rows(results, IMPORT_REFUSED)
+    if refused:
+        return refused
     galvo = [
         configuration
         for system in GALVO_SYSTEMS

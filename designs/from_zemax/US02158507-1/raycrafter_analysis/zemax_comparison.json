@@ -11,6 +11,7 @@
   "The file has Zemax's ray aiming on (real), which makes no difference here: the stop is at the front, so the beams have the file's pupil as it is."
  ],
  "figs": {
+  "layout": "figs/layout.png",
   "rms_vs_field": "figs/rms_vs_field.png",
   "wavefront_vs_field": "figs/wavefront_vs_field.png"
  },

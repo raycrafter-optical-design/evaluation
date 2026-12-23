@@ -14,6 +14,7 @@
   "The file has no ray aiming and its stop is behind the front of the first lens, so, as in Zemax, each beam has the file's entrance pupil diameter and is aimed at the centre of the paraxial entrance pupil; it is not aimed to fill the stop, so off-axis beams may be vignetted or miss the stop's centre (#204)."
  ],
  "figs": {
+  "layout": "figs/layout.png",
   "rms_vs_field": "figs/rms_vs_field.png",
   "wavefront_vs_field": "figs/wavefront_vs_field.png"
  },

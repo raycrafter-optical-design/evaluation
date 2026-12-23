@@ -43,7 +43,7 @@ from evaluation_tools.from_zemax.compare_optiland_wavefront import (
     trace,
     wavefront_strategy,
 )
-from evaluation_tools.from_zemax.load_system import load
+from evaluation_tools.from_zemax.load_system import load, refusal_of
 from evaluation_tools.from_zemax.make_zemax_reference import FIELD_SCAN_POINTS
 from evaluation_tools.from_zemax.optiland_fields import give_fields_set_for_zemax
 from evaluation_tools.from_zemax.optiland_output import local_xy, save, to_np
@@ -905,7 +905,10 @@ def main(design_dir: Path, loader: SystemLoader | None = None) -> None:
     }
     with tempfile.TemporaryDirectory() as temporary:
         work = Path(temporary)
-        systems = planned_systems(run["settings"])
+        refusal = "" if loader is not None else refusal_of(source, work)
+        if refusal:  # nothing else can be compared (evaluation #225)
+            results["import_refused"] = refusal
+        systems = [] if refusal else planned_systems(run["settings"])
         if "as_authored" in systems:
             results["as_authored"] = compare_galvo(design_dir, "as_authored", source, work)
             results["figs"]["galvo"] = galvo_figure(results["as_authored"])
@@ -918,7 +921,7 @@ def main(design_dir: Path, loader: SystemLoader | None = None) -> None:
                 reference / "as_authored_flat_image" / "system.zmx",
                 work,
             )
-        for system in planned_systems(run["settings"]):
+        for system in systems:
             if system not in FIELD_SYSTEMS:
                 continue
             results[system], data = compare_fields(design_dir, system, source, work, loader)

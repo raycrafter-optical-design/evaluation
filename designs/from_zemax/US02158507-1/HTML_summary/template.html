@@ -12,8 +12,8 @@
   <h2>Optiland issues found</h2>
   <p>Full details are in <code>upstream/optiland_issues_found.md</code>. Causes found by putting Zemax's value in one at a time.</p>
   <ul class="issue-list">
-    <li><b>38. Ray aiming of the file (RAIM) was ignored.</b> Fixed in 0.7.0. The rays now differ because of the glasses (issue 32). <span class="chip ok">Fixed upstream</span></li>
-    <li><b>32. Glass catalogue chosen by a placeholder nd/vd.</b> BK7 is Sumita's K-BK7, 4.7e-4 below Zemax's Schott BK7. On 0.7.0 K50 and BASF2 become a model glass of index 1.5. <span class="chip bad">Open</span></li>
+    <li><b>38. Ray aiming of the file (RAIM) was ignored.</b> Fixed in 0.7.0. <span class="chip ok">Fixed upstream</span></li>
+    <li><b>32. Glass missing from Optiland's catalogues.</b> K50 and BASF2: 0.7.0 made each a model glass of index 1.5; 0.7.1 refuses the file. <span class="chip bad">Refused</span></li>
   </ul>
 </section>
 
@@ -31,7 +31,7 @@
 
 <section id="lens-data">
   <h2>Lens data</h2>
-  <p>Prescription as stored in the Zemax file. The Optiland radius is read back from the loaded model, so a difference would show an import error.</p>
+  <p>Prescription as stored in the Zemax file. Optiland refuses the file, so there is no radius read back from it.</p>
   <div class="scroll"><table>
   <thead><tr><th class="num">Zemax #</th><th>Comment</th><th>Type</th><th class="num">Radius, Zemax (mm)</th><th class="num">Radius, Optiland (mm)</th><th class="num">Thickness (mm)</th><th>Glass</th><th class="num">Semi-diameter (mm)</th><th class="num">Clear aperture (mm)</th></tr></thead>
   <tbody>

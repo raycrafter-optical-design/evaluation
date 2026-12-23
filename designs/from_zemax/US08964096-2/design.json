@@ -8,10 +8,10 @@
  ],
  "raycrafter": "compared with our Zemax run; fails off axis (#204)",
  "zemax_version": "OpticStudio (not yet run)",
- "optiland_version": "0.7.0",
+ "optiland_version": "0.7.1",
  "source": "Reiley's patent-lens collection (MIT licence), via the lens_vault",
  "analysis": "generic",
- "lede": "An F/1.5 photographic prime to 23 degrees with its stop in air and Zemax's ray aiming off (raycrafter #204). RayCrafter agrees: rays to 0.3 nm, RMS wavefront to 0.0006 waves, RMS spot against field to 0.35 % (Partial). Optiland 0.7.1 refuses the file, as it lacks LASFN8 (issue 32); its rows are 0.7.0's, which read it as an index of 1.5.<!--more-->An F/1.5 photographic prime to 23 degrees with its stop in air in the middle and Zemax's ray aiming off, compared with our own Zemax run as written and with real ray aiming (<a href=\"https://github.com/raycrafter-optical-design/raycrafter/issues/204\">raycrafter #204</a>). Its glasses are Hikari, Hoya, CDGM and Sumita as well as Schott, but the file lists only the Schott catalogue, so Zemax was told to load the others. RayCrafter now aims at the file's entrance pupil, as Zemax does with aiming off, and its chief rays and ray fan agree to 0.3 nm (0.03 µm until the import kept the file's image distance, <a href=\"https://github.com/raycrafter-optical-design/raycrafter/issues/491\">raycrafter #491</a>), its RMS spot against field to 0.35 % (41.3 µm in both at 23 degrees; it was half of Zemax's off axis before) and its focal length and f-number match. Its RMS wavefront against field is within 0.0006 waves of Zemax's (it failed at 0.026 waves before raycrafter #218 took the exit pupil of its pivoted beams where Zemax has it, <a href=\"https://github.com/raycrafter-optical-design/raycrafter/issues/218\">raycrafter #218</a>). Optiland 0.7.0 does not find LASFN8 and builds it as a model glass from the file's placeholder numbers, an index of 1.5, 0.335 below Zemax's (issue 32; 0.6.3 found it, within 1e-5): its focal length is 91.5 against 51.4 mm, its apertures stop 270 of the 331 rays on axis, and every Optiland row fails.",
+ "lede": "An F/1.5 photographic prime to 23 degrees with its stop in air and Zemax's ray aiming off (raycrafter #204). RayCrafter agrees: rays to 0.3 nm, RMS wavefront to 0.0006 waves, RMS spot against field to 0.35 % (Partial). Optiland 0.7.1 refuses the file, as it lacks LASFN8 (issue 32): one Fail.<!--more-->An F/1.5 photographic prime to 23 degrees with its stop in air in the middle and Zemax's ray aiming off, compared with our own Zemax run as written and with real ray aiming (<a href=\"https://github.com/raycrafter-optical-design/raycrafter/issues/204\">raycrafter #204</a>). Its glasses are Hikari, Hoya, CDGM and Sumita as well as Schott, but the file lists only the Schott catalogue, so Zemax was told to load the others. RayCrafter now aims at the file's entrance pupil, as Zemax does with aiming off, and its chief rays and ray fan agree to 0.3 nm (0.03 µm until the import kept the file's image distance, <a href=\"https://github.com/raycrafter-optical-design/raycrafter/issues/491\">raycrafter #491</a>), its RMS spot against field to 0.35 % (41.3 µm in both at 23 degrees; it was half of Zemax's off axis before) and its focal length and f-number match. Its RMS wavefront against field is within 0.0006 waves of Zemax's (it failed at 0.026 waves before raycrafter #218 took the exit pupil of its pivoted beams where Zemax has it, <a href=\"https://github.com/raycrafter-optical-design/raycrafter/issues/218\">raycrafter #218</a>). Optiland 0.7.1 refuses the file, as its catalogues lack LASFN8 (issue 32), so nothing of it is compared.",
  "viewer": false,
  "not_working": [
   {
@@ -21,10 +21,15 @@
    "issue": ""
   },
   {
-   "what": "Optiland: refuses the file (0.7.1); 0.7.0 made LASFN8 a model glass of index 1.5.",
-   "detail": "Its index is 1.5, so the focal length is 91.5 against 51.4 mm and every Optiland row fails.<!--more-->LASFN8's index is 1.5, 0.335 below Zemax's, so the focal length is 91.5 against 51.4 mm and the apertures stop 270 of the 331 rays on axis: every Optiland row fails. On 0.6.3, which found the glass, its rays at the image differed from Zemax's by the four causes of issue 33. Cause in full: Optiland 0.7.0's Zemax reader does not find LASFN8 in its catalogues and builds a model glass from the file's placeholder index and Abbe number (issue 32). The rays' earlier difference has the four causes of issue 33.",
+   "what": "Optiland: refuses the file.",
+   "detail": "Nothing of the file can be compared, so it is one Fail.<!--more-->Optiland 0.7.0 read LASFN8 as a model glass of index 1.5, from the file's placeholder numbers, and nearly every row failed; those numbers are in this repository's history (evaluation #225).",
    "cause": "Its catalogues lack LASFN8 (issue 32).",
    "issue": ""
   }
- ]
+ ],
+ "row_notes": {
+  "optiland": {
+   "Import of the file as authored": "Its catalogues lack LASFN8 (issue 32)"
+  }
+ }
 }

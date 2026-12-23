@@ -33,7 +33,7 @@ from evaluation_tools.from_zemax import digitise_svg, optiland_output
 from evaluation_tools.from_zemax.draw_layout import draw_layout
 from evaluation_tools.from_zemax.duplicate_fields import distinct_field_numbers
 from evaluation_tools.from_zemax.export_3d import export_3d
-from evaluation_tools.from_zemax.load_system import load
+from evaluation_tools.from_zemax.load_system import load, refusal_of
 from evaluation_tools.from_zemax.optiland_fields import give_fields_set_for_zemax, settings_of
 from evaluation_tools.from_zemax.optiland_output import image_na, local_xy, save, to_np
 from evaluation_tools.from_zemax.zemax_glass import ignored_surfaces, zmx_text
@@ -323,6 +323,22 @@ def chief_ray_figure(angles: list[float], position_mm: list[float], results: dic
 
 
 # --------------------------------------------------------------------- driver ---
+def refused_results(zmx_name: str, zemax_surfaces: list[dict], refusal: str) -> dict:
+    """``results.json`` of a file Optiland refuses: its message, and the prescription as the file
+    has it (no Optiland numbers, and no figures, as there is no system to trace)."""
+    return {
+        "versions": {"optiland": metadata.version("optiland")},
+        "figs": {},
+        "zmx": zmx_name,
+        "import_refused": refusal,
+        "surfaces_zemax": len(zemax_surfaces),
+        "lens_table": [
+            {**surface, "is_mirror": surface["glass"] == "MIRROR"} for surface in zemax_surfaces
+        ],
+        "semi_diameter_check": [],
+    }
+
+
 def lens_table(op, zemax_surfaces: list[dict]) -> list[dict]:
     """Prescription as Zemax states it, with Optiland's radius next to it for checking."""
     rows = []
@@ -574,6 +590,13 @@ def main(design_dir: Path) -> None:
     zemax_surfaces = traced_zemax_surfaces(text)
     design = json.loads((design_dir / "design.json").read_text(encoding="utf-8"))
 
+    refusal = refusal_of(zmx_path, work_dir)
+    if refusal:  # nothing else can be analysed (evaluation #225)
+        results = refused_results(zmx_path.name, zemax_surfaces, refusal)
+        (work_dir / "results.json").write_text(json.dumps(results, indent=1), encoding="utf-8")
+        write_comparison(design_dir, results)
+        print(f"Optiland refuses {zmx_path.name}: {refusal}")
+        return
     op = load(zmx_path, work_dir)
     # Where Zemax is given fields the file lacks (own_fields.set_fields), Optiland traces them too
     fields_set = give_fields_set_for_zemax(op, settings_of(design_dir))
