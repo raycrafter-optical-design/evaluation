@@ -7,31 +7,6 @@
  "optiland_version": "0.7.1",
  "source": "https://www.thorlabs.com/item/LSM54-850",
  "raycrafter": "built from parts in RayCrafter and compared with our Zemax run",
- "lede": "A vendor's black box, which only Zemax can trace. RayCrafter has it as a part: built from it, its rays are within 2.26e-10 mm of Zemax's and wavefront, Strehl ratio and MTF match. Seidel sums: none for a box, not scored (Zemax warns its table is invalid). Optiland refuses the vendor's file, so a surrogate stands in; it fails the paraxial numbers (issue 45).<!--more-->RayCrafter is given the box as a part (vendor Whitebox) and the system is built as a user would build it (<code>blackbox/raycrafter_bench.py</code>): the box's input plane is Zemax's surface 1, the beam is Zemax's entrance pupil, and the image plane is where Zemax has it. Its packaged surrogate is the one validated here (SHA-256 on the RayCrafter section). The surrogate (evaluation #29) maps a ray on a plane in front of the box to the ray leaving it and its optical path, per wavelength, with polynomials fitted to rays Zemax traced through the box. It is placed where Zemax puts the box, with Zemax's other surfaces, aperture, fields, wavelengths and the file's Gaussian beam, and compared with our own Zemax run quantity by quantity, as a lens Optiland can read is. Rays, OPD, RMS wavefront and Strehl ratio are held to the limits of evaluation #33. The paraxial numbers fail because Optiland's paraxial tracer passes straight through the box (issue 45).",
- "not_working": [
-  {
-   "what": "Optiland: focal length, f-number, exit pupil and Seidel coefficients.",
-   "detail": "No number (focal length -inf, Seidel NaN). Every real-ray quantity, which is what the surrogate is, agrees.<!--more-->Optiland's paraxial tracer passes paraxial rays straight through a surface with a custom interaction model, so a black box (or any such surface) has no power in it.",
-   "cause": "Optiland's paraxial tracer ignores a surface's interaction model (issue 45).",
-   "issue": "45",
-   "rows": {
-    "optiland": [
-     "Focal length, f-number, exit pupil",
-     "Seidel coefficients, sizes"
-    ]
-   }
-  },
-  {
-   "what": "Optiland: the vendor's file as authored.",
-   "detail": "Refused: <code>ValueError: Unsupported Zemax surface type: blackbox</code>. This page therefore compares the surrogate, not the file.<!--more-->The lens file is read out of the vendor's archive without Zemax (<code>from_zemax/zar_file.py</code>).",
-   "cause": "a black box is encrypted, so no reader outside Zemax can trace it; that is why the surrogate exists (evaluation #26).",
-   "issue": "",
-   "ref": "evaluation #26",
-   "rows": {
-    "optiland": [
-     "Import of the vendor's file as authored"
-    ]
-   }
-  }
- ]
+ "lede": "A vendor's black box, which only Zemax can trace. RayCrafter has it as a part: built from it, its rays are within 2.26e-10 mm of Zemax's and wavefront, Strehl ratio and MTF match. Seidel sums: none for a box, not scored (Zemax warns its table is invalid). Optiland cannot read a vendor's black box, so it is not compared.<!--more-->RayCrafter is given the box as a part (vendor Whitebox) and the system is built as a user would build it (<code>blackbox/raycrafter_bench.py</code>): the box's input plane is Zemax's surface 1, the beam is Zemax's entrance pupil, and the image plane is where Zemax has it. Its packaged surrogate is the one validated here (SHA-256 on the RayCrafter section). The surrogate (evaluation #29) maps a ray on a plane in front of the box to the ray leaving it and its optical path, per wavelength, with polynomials fitted to rays Zemax traced through the box. Rays, RMS wavefront and Strehl ratio are held to the limits of evaluation #33.",
+ "not_working": []
 }

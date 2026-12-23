@@ -59,6 +59,7 @@ evaluation_tools/
   retired.py               reads progress/retired.json; load_results drops the retired fields and quantities from a
                            design's results wherever they are scored, export_retired a whole superseded export,
                            run_retired a black box's whole Zemax run made with lenses since replaced,
+                           tool_retired a whole tool on a kind of design (the surrogate in Optiland),
                            without_retired_rows the rows retired by a word of their title, and note_html says so
   progress.py              scores the results of every past commit with today's rules, into progress/history.json
                            (--rescore after a rule changes); pages/progress_section.py makes the charts of it
@@ -210,7 +211,9 @@ evaluation_tools/
     fit_blackbox.py          fits the samples (merging band runs), writes the surrogate file, reports the error and PASS or FAIL
     optiland_import.py       the surrogate as a surface of a pure Optiland system (#32)
     surrogate_system.py      our Zemax run's system rebuilt in Optiland, the surrogate on the box (#33)
-    compare_zemax.py         that system against our Zemax run, as compare_optiland does for a file
+    compare_zemax.py         that system against our Zemax run, as compare_optiland does for a file; not scored
+                             (Optiland is not compared on a black box, WP3f), kept for the surrogate's
+                             fit checks and Zemax's numbers that RayCrafter's rows read
     raycrafter_bench.py      the same design built in RayCrafter from parts, as a user would: the box
                              from its Whitebox catalogue, lenses and a cover glass behind it, Zemax's beam and
                              image plane (the evaluation plane where the image is nearer than RayCrafter allows)
@@ -303,7 +306,8 @@ designs/blackbox/<lens>/   (a vendor's black-box lens, e.g. Thorlabs SL50-2P2, o
   Zemax_reference_output/  Zemax through the vendor's box; ground truth, never edited
                            (a second reference set of the same box, e.g. `Cousa_wide_field`, is its own
                            folder with only zemax_analyses.*, naming `../Cousa/vendor/`: no page)
-  optiland_analysis/       the surrogate in Optiland against that output (README.md lists the files)
+  optiland_analysis/       the surrogate in Optiland against that output (README.md lists the files); not
+                           scored or shown (retired.tool_retired), read for the facts under the page's title
   <lens>.raycrafter        the bench built in RayCrafter from parts (the page's download; written by
                            raycrafter_comparison.py, or `--bench-only` to write just it)
   raycrafter_analysis/     the design built in RayCrafter from parts against that output (README.md lists the files)

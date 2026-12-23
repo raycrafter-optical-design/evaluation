@@ -76,7 +76,7 @@ Which folder a design is in says what it is evidence for.
 - **`designs/blackbox/<lens>/`: a vendor's black-box lens** (evaluation #26). Zemax traces it
   without showing what is inside; a surrogate fitted to rays through it must give what Zemax gives.
   The vendor's archive goes in the design's git-ignored `vendor/` and is never committed.
-  **A black-box page puts RayCrafter first**, in this order:
+  **A black-box page puts RayCrafter first**, and compares RayCrafter alone, in this order:
   1. Near the top, the 2D layout plots from Zemax and from RayCrafter, one above the other, at
      the same scale. People look at these first and care most about them. Zemax's picture is
      a whole page: `pages/crop_layout.py` crops its blank rows at build time into
@@ -84,9 +84,11 @@ Which folder a design is in says what it is evidence for.
      so z matches RayCrafter's plot. RayCrafter's ray diagrams are drawn by `ray_diagram.py`,
      coloured by angle for a one-wavelength scan.
   2. RayCrafter's comparison with Zemax (its rows and stats).
-  3. After that, Optiland's comparison: the surrogate in Optiland, and the Fail row for the
-     vendor's file as authored. Black boxes are new, and few will expect them to work in
-     Optiland.
+  3. After that, one line, not scored: "Optiland cannot read a vendor's Zemax black box (no
+     program other than Zemax can), so it is not compared." The surrogate in Optiland tested
+     our ray-transfer plugin inside Optiland, not Optiland, so it is not scored at any date
+     (`progress/retired.json`; evaluation #225, WP3f). `blackbox/compare_zemax.py` still runs:
+     it checks the surrogate's fit against Zemax and keeps Zemax's numbers RayCrafter's rows use.
 
   The failures still go in the "Not working on this page" box and the lede (see "Failures must
   be prominent"). RayCrafter cannot read the vendor's file, so its side is built from parts, as a

@@ -309,23 +309,6 @@ KINDS_NOTE = (
 )
 
 
-def surrogate_line(records: list[dict], depth: int) -> str:
-    """One line for the black-box surrogates in Optiland, kept apart from Optiland as released."""
-    mine = [r for r in records if r["tool"] == "surrogate"]
-    if not scored(mine):
-        return ""
-    names = "; ".join(
-        cause_name_html(p.name, p.issue, depth, link_upstream=False)
-        for p in problems_of(mine)
-        if p.fails
-    )
-    return (
-        f'<p class="why-note">Black boxes, through a surrogate in Optiland: {headline(mine)} '
-        f"({names}). They are counted apart from Optiland as released; see "
-        f'<a href="{"../" * depth}designs/blackbox/index.html">Black boxes</a>.</p>'
-    )
-
-
 def panel_html(records: list[dict], depth: int = 0) -> str:
     """The landing page's panel "Why Optiland and RayCrafter differ", for the designs made in
     Zemax (the files both tools read): for each tool its problems, how many rows each fails,
@@ -347,7 +330,7 @@ def panel_html(records: list[dict], depth: int = 0) -> str:
     return (
         '<section id="why-differ">\n  <h2>Why Optiland and RayCrafter differ</h2>\n'
         f"  <p>{WHY_PROSE} The tables are of the designs made in Zemax.</p>\n"
-        f'{tables}\n  <p class="why-note">{KINDS_NOTE}</p>\n{surrogate_line(records, depth)}'
+        f'{tables}\n  <p class="why-note">{KINDS_NOTE}</p>\n'
         "</section>"
     )
 

@@ -103,20 +103,20 @@ def summary_html(tool: str, problems: str, counts: dict[str, int]) -> str:
 
 def records_of(entry: dict, records: list[dict]) -> dict[str, list[dict]]:
     """A design's records (``failures_page.collect``) by the line they are shown on:
-    "RayCrafter", and "Optiland" (the surrogate's, for a black box)."""
+    "RayCrafter", and "Optiland" (none for a black box, where it is not compared)."""
     mine = [r for r in records if r["design"] == entry["dir_name"] and r["kind"] == entry["kind"]]
     return {
         "RayCrafter": [r for r in mine if r["tool"] == "raycrafter"],
-        "Optiland": [r for r in mine if r["tool"] in ("optiland", "surrogate")],
+        "Optiland": [r for r in mine if r["tool"] == "optiland"],
     }
 
 
 def is_waiting(entry: dict) -> bool:
     """Whether a design has nothing compared yet, so no page: one made in RayCrafter that Zemax
-    has not been run on, or a black box whose surrogate has not been compared with Zemax."""
-    if entry["kind"] == FROM_RAYCRAFTER:
+    has not been run on, or a black box RayCrafter has not been compared with Zemax on."""
+    if entry["kind"] in (FROM_RAYCRAFTER, BLACKBOX):
         return "raycrafter_counts" not in entry
-    return entry["kind"] == BLACKBOX and "counts" not in entry
+    return False
 
 
 def glance_row_html(entry: dict, records: list[dict] | None = None, depth: int = 2) -> str:
@@ -147,7 +147,7 @@ def glance_row_html(entry: dict, records: list[dict] | None = None, depth: int =
             counts += counts_html(
                 "RayCrafter", entry["raycrafter_counts"], cause_line("RayCrafter")
             )
-        if entry["kind"] in (FROM_ZEMAX, BLACKBOX):  # a black box: its surrogate, in Optiland
+        if entry["kind"] == FROM_ZEMAX:  # not a black box: Optiland cannot read one
             counts += counts_html("Optiland", entry["counts"], cause_line("Optiland"))
         link = f'<a href="{html.escape(page_link(entry))}">{title}</a>'
     spread = ""

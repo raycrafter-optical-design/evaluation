@@ -32,6 +32,13 @@ And one for a black box in a system (WP3e):
   ``run.json`` records them (``inserted_surfaces_sha256``). Every comparison of that run, of either
   tool, is not scored at any date (``run_retired``), as if Zemax had not been run.
 
+And one for a whole tool on a kind of design (WP3f):
+
+* ``"design": "blackbox"`` (a kind, not one design) with ``"quantities": "tool"`` and
+  ``"tools": ["surrogate"]``: that tool's comparison is not scored on any design of the kind, at
+  any date (``tool_retired``). Optiland cannot read a vendor's black box; the surrogate in
+  Optiland tested our ray-transfer plugin inside Optiland, not Optiland.
+
 The list is applied wherever a comparison is read to be scored (``load_results``): the pages, the
 scoreboard, and every past result the progress charts score again (``progress.py``). So removing
 a case makes no step in the charts ("removal of these does not represent progress", Rob), and an
@@ -54,6 +61,7 @@ ALL = "all"
 DIFFRACTION = "diffraction"
 ROWS = "rows"
 INSERTED = "inserted_surfaces_sha256"
+TOOL = "tool"
 FIELD_KEYS = ("field", "field_deg", "field_mm")
 # Per-field entries of a design made in RayCrafter that its rows always read: a retired one is
 # kept as "not run", which those rows leave out (``raycrafter_image_rows``).
@@ -77,8 +85,22 @@ def design_key(design_dir: Path) -> str:
 
 
 def for_design(design_dir: Path, root: Path = REPO_ROOT) -> list[dict]:
-    """The entries of one design."""
-    return [entry for entry in entries(root) if entry["design"] == design_key(design_dir)]
+    """The entries of one design, and those of its whole kind (``"design": "blackbox"``)."""
+    names = (design_key(design_dir), design_dir.parent.name)
+    return [entry for entry in entries(root) if entry["design"] in names]
+
+
+def tool_retired(design_dir: Path, tool: str, root: Path = REPO_ROOT) -> dict | None:
+    """The entry that retires a whole tool's comparison of the design (``"quantities":
+    "tool"``), or None."""
+    return next(
+        (
+            entry
+            for entry in for_design(design_dir, root)
+            if entry["quantities"] == TOOL and tool in entry["tools"]
+        ),
+        None,
+    )
 
 
 def whole_fields(key: str, root: Path = REPO_ROOT) -> list[str]:
@@ -312,7 +334,12 @@ def still_in_the_run(entry: dict, design_dir: Path) -> bool:
 def note_html(design_dir: Path) -> str:
     """A short paragraph for the design's page: what was taken out of its scores, and why; ""
     if nothing was, or if only fields the current Zemax run no longer has were."""
-    found = [entry for entry in for_design(design_dir) if still_in_the_run(entry, design_dir)]
+    # A retired tool is said in its own section of the page (``zemax_run_page.build``)
+    found = [
+        entry
+        for entry in for_design(design_dir)
+        if entry["quantities"] != TOOL and still_in_the_run(entry, design_dir)
+    ]
     if not found:
         return ""
     items = "".join(

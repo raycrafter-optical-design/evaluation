@@ -42,7 +42,7 @@ def box(name, dir_name, black_box=None):
         "design": design,
         "kind": BLACKBOX_KIND,
         "dir_name": dir_name,
-        "counts": {"match": 14, "partial": 1, "fail": 6},
+        "raycrafter_counts": {"match": 14, "partial": 1, "fail": 0},
     }
 
 
@@ -75,6 +75,8 @@ def test_black_boxes_are_sub_sectioned_with_their_designs_under_each():
     assert 'href="LSM04-BB/HTML_summary/index.html"' in page  # relative to designs/blackbox/
     assert "3 <small>designs</small>" in section_pages.tile_html(BLACKBOX_KIND, entries)
     assert "2 black boxes" in section_pages.tile_html(BLACKBOX_KIND, entries)
+    # Optiland is not compared on a black box (evaluation #225, WP3f): RayCrafter's line alone
+    assert "Optiland" not in section_pages.summaries_html(BLACKBOX_KIND, entries, [])
 
 
 def test_section_pages_link_to_designs_relatively_and_to_the_other_pages(tmp_path):

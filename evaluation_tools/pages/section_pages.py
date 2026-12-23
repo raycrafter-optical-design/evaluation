@@ -51,10 +51,9 @@ SECTION_LEDES = {
     ),
     BLACKBOX_KIND: (
         "A vendor's black-box lens, which only Zemax can trace, compared through a surrogate "
-        "fitted to rays through it. RayCrafter builds each design from its surrogate parts; the "
-        "Optiland counts are of the same surrogate in Optiland, so they include Optiland's own "
-        "failings (such as its paraxial trace). One sub-section for each black box, with its "
-        "designs under it."
+        "fitted to rays through it. RayCrafter builds each design from its surrogate parts. "
+        "Optiland cannot read a vendor's Zemax black box (no program other than Zemax can), so it "
+        "is not compared. One sub-section for each black box, with its designs under it."
     ),
 }
 
@@ -99,13 +98,12 @@ def tile_counts(kind: str, entries: list[dict]) -> list[tuple[str, dict[str, int
         return [("RayCrafter", sum_counts(entries, "raycrafter_counts"))] if entries else []
     if not entries:
         return []
-    lines = (
+    # Optiland is not compared on a black box: it cannot read one (evaluation #225, WP3f)
+    return (
         [("RayCrafter", sum_counts(entries, "raycrafter_counts"))]
         if any("raycrafter_counts" in entry for entry in entries)
         else []
     )
-    # Optiland runs the same surrogate as RayCrafter: the black box itself only Zemax can trace.
-    return lines + [("Optiland", sum_counts(entries, "counts"))]
 
 
 def tile_note(kind: str, members: list[dict]) -> str:
@@ -127,14 +125,13 @@ def tile_note(kind: str, members: list[dict]) -> str:
         f", and {benches} bench{'es' if benches != 1 else ''} made in RayCrafter" if benches else ""
     )
     return (
-        f"{boxes} black box{plural}, tested through a surrogate in RayCrafter and Optiland"
-        f"{bench_note}{suffix}."
+        f"{boxes} black box{plural}, tested through a surrogate in RayCrafter{bench_note}{suffix}."
     )
 
 
 def tool_records(members: list[dict], records: list[dict]) -> dict[str, list[dict]]:
     """The records (``failures_page.collect``) of a section's designs, by tool line:
-    "RayCrafter", and "Optiland" (the surrogates', for the black boxes)."""
+    "RayCrafter", and "Optiland" (none for the black boxes, where it is not compared)."""
     lines: dict[str, list[dict]] = {"RayCrafter": [], "Optiland": []}
     for entry in members:
         for tool, mine in records_of(entry, records).items():
