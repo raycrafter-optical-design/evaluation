@@ -15,7 +15,7 @@
  "viewer": false,
  "not_working": [
   {
-   "what": "RayCrafter: ray slopes at the image (Fail); RMS spot and ray fan, a little (Partial).",
+   "what": "RayCrafter: ray slopes at the image and OPD of every ray (Fail); RMS spot, ray fan and Zernike terms, a little (Partial).",
    "detail": "Ray by ray, slopes at the image differ by up to 0.000709 (fail limit 1e-05) and positions by 0.554 µm; RMS spot against field up to 0.724 % from Zemax's. The focal length matches to 3e-9.",
    "cause": "Not located; left after the glass data were made Zemax's (<a href=\"https://github.com/raycrafter-optical-design/raycrafter/issues/216\">raycrafter #216</a>); investigated in <a href=\"https://github.com/raycrafter-optical-design/evaluation/issues/235\">evaluation #235</a>.",
    "issue": "",
@@ -25,7 +25,10 @@
      "Rays at the image, ray by ray: slope",
      "Rays at the image, ray by ray: position",
      "Ray fan (tangential), every field",
-     "RMS spot against field"
+     "RMS spot against field",
+     "OPD of every ray",
+     "RMS spot of the same rays",
+     "Zernike terms Z2 to Z21 (Zernike Standard)"
     ]
    }
   },

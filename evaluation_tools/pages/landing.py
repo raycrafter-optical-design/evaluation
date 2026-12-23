@@ -79,6 +79,8 @@ def count_parts(counts: dict[str, int]) -> str:
         extra.append(f'<span class="count unsure">{counts["unsure"]} Zemax unsure</span>')
     if counts.get("definition"):
         extra.append(f"{counts['definition']} defined differently")
+    if counts.get("another view"):
+        extra.append(f"{counts['another view']} not counted (another view)")
     if extra:
         parts.append(f'<span class="count-extra">({", ".join(extra)})</span>')
     return "".join(parts)

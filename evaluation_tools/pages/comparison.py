@@ -13,7 +13,7 @@ import re
 from collections.abc import Callable
 
 from evaluation_tools.pages.row_links import link_label
-from evaluation_tools.pages.rows import DEFINITION, is_improvable
+from evaluation_tools.pages.rows import ANOTHER_VIEW, DEFINITION, NOT_COUNTED, is_improvable
 
 STATUS_LABEL = {
     "match": "Match",
@@ -21,6 +21,7 @@ STATUS_LABEL = {
     "fail": "Fail",
     "unsure": "Zemax unsure",
     DEFINITION: "Different definition",
+    ANOTHER_VIEW: "Not counted",
 }
 STATUS_CLASS = {
     "match": "ok",
@@ -28,6 +29,7 @@ STATUS_CLASS = {
     "fail": "bad",
     "unsure": "unsure",
     DEFINITION: "definition",
+    ANOTHER_VIEW: "definition",
 }
 
 
@@ -211,7 +213,15 @@ def tally_counts(rows: list[dict], key: str = "result") -> dict[str, int]:
     improved" (any status but those two: ``rows.is_improvable``), and so overlaps the others
     (evaluation #160).
     """
-    counts = {"match": 0, "partial": 0, "fail": 0, "unsure": 0, "improvable": 0, DEFINITION: 0}
+    counts = {
+        "match": 0,
+        "partial": 0,
+        "fail": 0,
+        "unsure": 0,
+        "improvable": 0,
+        DEFINITION: 0,
+        ANOTHER_VIEW: 0,
+    }
     for row in rows:
         if key in row:
             counts[row[key]] += 1
@@ -268,11 +278,11 @@ def drilldown_html(table_of: Callable[[list[dict]], str], rows: list[dict]) -> s
         The verdict rows, each with a ``result``, and a ``raycrafter_result`` where RayCrafter
         is compared too. A row is shown outside the drill-down if either tool does not match.
     """
-    different = [row for row in rows if row["result"] == DEFINITION]
+    different = [row for row in rows if row["result"] in NOT_COUNTED]
     open_rows = [
         row
         for row in rows
-        if row["result"] not in ("match", DEFINITION)
+        if row["result"] not in ("match", *NOT_COUNTED)
         or row.get("raycrafter_result", "match") != "match"
         or row.get("route") == "shortcut"
     ]
@@ -287,8 +297,8 @@ def drilldown_html(table_of: Callable[[list[dict]], str], rows: list[dict]) -> s
     if different:
         visible += (
             '\n  <p class="src">Not scored: the tool defines these differently from Zemax, so the '
-            "difference is not an error, but expect it if you compare the two numbers.</p>\n"
-            + table_of(different)
+            "difference is not an error, but expect it if you compare the two numbers; or the "
+            "row is another view of one that is scored.</p>\n" + table_of(different)
         )
     shown = {id(row) for row in open_rows + different}
     matching = [row for row in rows if id(row) not in shown]
@@ -341,6 +351,7 @@ def tally_html(counts: dict[str, int]) -> str:
         "fail": "failing",
         "unsure": "Zemax unsure",
         DEFINITION: "different definition",
+        ANOTHER_VIEW: "another view, not counted",
     }
     colours = {
         "match": "ok",
@@ -348,6 +359,7 @@ def tally_html(counts: dict[str, int]) -> str:
         "fail": "bad",
         "unsure": "unsure",
         DEFINITION: "muted",
+        ANOTHER_VIEW: "muted",
     }
     shown = [k for k in labels if k in ("match", "partial", "fail") or counts.get(k, 0)]
     return "".join(

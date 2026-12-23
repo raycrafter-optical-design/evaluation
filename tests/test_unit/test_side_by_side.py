@@ -69,7 +69,7 @@ def test_the_mapping_is_exact_not_fuzzy():
     # A title is matched exactly: a near miss, or the other tool's title, is not listed.
     assert lookup("Focal length and f-number ", "raycrafter") is None
     assert lookup("Focal length and f-number", "optiland") is None
-    assert lookup("Chief ray at the image, every field", "optiland") is None
+    assert lookup("Seidel sums S1 to S5", "optiland") is None
 
 
 def test_a_curved_image_row_is_its_quantity_as_in_the_file():

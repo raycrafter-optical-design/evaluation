@@ -46,20 +46,21 @@ def asks_for_seidel(design_dir: Path) -> bool:
     return path.exists() and bool(load_json(path).get("compare_seidel"))
 
 
-def zemax_rows(design_dir: Path) -> tuple[list[dict[str, Any]], str] | None:
+def zemax_rows(design_dir: Path, system: str = SYSTEM) -> tuple[list[dict[str, Any]], str] | None:
     """Zemax's rows (surfaces, then ``TOT``) and the file they come from; None before a run.
+    ``system`` is the folder of the run (a design made in Zemax has ``own_fields`` and others).
 
     Each row has ``label`` (as the text has it: ``STO``, ``2``, ``IMA``, ``TOT``), ``comment``,
     ``S1_mm`` ... and ``S1_rounding_mm`` ... (``zemax_seidel.parse_seidel_text``).
     """
     folder = zemax.reference_folder(design_dir)
-    text = folder / SYSTEM / "seidel.txt"
+    text = folder / system / "seidel.txt"
     if not text.exists():
         return None
-    system = load_json(folder / SYSTEM / "system.json")
-    wavelength_um = next(w["wavelength"] for w in system["wavelengths_um"] if w["primary"])
+    description = load_json(folder / system / "system.json")
+    wavelength_um = next(w["wavelength"] for w in description["wavelengths_um"] if w["primary"])
     rows = parse_seidel_text(text.read_text(encoding="utf-8"), wavelength_um)
-    return rows, f"{SYSTEM}/seidel.txt"
+    return rows, f"{system}/seidel.txt"
 
 
 def terms_mm(row: dict[str, Any], key: str = "{}_mm") -> np.ndarray:
@@ -77,7 +78,13 @@ def opposite_signs(label: str, ours: np.ndarray, theirs: np.ndarray, limit: floa
     ]
 
 
-def compare_seidel(design_dir: Path, bench: Bench, limit_mm: float = 1e-6) -> dict | None:
+def compare_seidel(
+    design_dir: Path,
+    bench: Bench,
+    limit_mm: float = 1e-6,
+    system: str = SYSTEM,
+    asked: bool = False,
+) -> dict | None:
     """RayCrafter's Seidel coefficients against Zemax's, or None if the design does not ask.
 
     Parameters
@@ -89,6 +96,11 @@ def compare_seidel(design_dir: Path, bench: Bench, limit_mm: float = 1e-6) -> di
         design's largest field, as Zemax uses its primary wavelength and largest field).
     limit_mm : float
         The difference beyond which a sign slip is looked for (the match limit of the rows).
+    system : str
+        The folder of Zemax's run: ``as_exported`` here, ``own_fields`` or another for a design
+        made in Zemax (``from_zemax/same_quantities.py``, evaluation #225).
+    asked : bool
+        Compare whatever ``design.json`` says (a design made in Zemax is always compared).
 
     Returns
     -------
@@ -98,13 +110,13 @@ def compare_seidel(design_dir: Path, bench: Bench, limit_mm: float = 1e-6) -> di
         paired where they can be), ``paired``, ``totals``, the worst differences, the sign
         mapping and ``opposite_signs``.
     """
-    if not asks_for_seidel(design_dir):
+    if not (asked or asks_for_seidel(design_dir)):
         return None
     result: dict[str, Any] = {"signs": RAYCRAFTER_TO_ZEMAX_SIGN}
     seidel = bench.seidel(0)
     if seidel.unavailable_reason:
         result["declined"] = seidel.unavailable_reason
-    found = zemax_rows(design_dir)
+    found = zemax_rows(design_dir, system)
     if found is None:
         result["not_run"] = "Zemax has not been run on this design"
         return result

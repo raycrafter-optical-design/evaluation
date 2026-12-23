@@ -39,6 +39,7 @@ def test_each_tool_is_scored_on_its_own():
         "fail": 0,
         "unsure": 0,
         "definition": 0,
+        "another view": 0,
         "improvable": 1,  # a Partial is beyond the match limit and not a Zemax shortcut
     }
     table = comparison.verdict_head_html(rows) + comparison.verdict_rows_html(rows)

@@ -64,6 +64,34 @@ def local_xy(op: Any, surface_index: int) -> tuple[np.ndarray, np.ndarray]:
     return local[:, 0], local[:, 1]
 
 
+def on_shifted_image(
+    op: Any, x: np.ndarray, y: np.ndarray, direction: np.ndarray, shift: float
+) -> tuple[np.ndarray, np.ndarray]:
+    """Where rays leaving the image surface at (``x``, ``y``), in its own axes, along
+    ``direction`` (3, rays) meet that surface moved ``shift`` along its axis, as Zemax moves it
+    in its analyses through focus.
+
+    On a flat image the rays travel ``shift`` along the axis; on a curved one each meets the
+    moved surface at its own sag there, found by repeated substitution (evaluation #225, WP5:
+    taking the sag where the ray left gave the TWINKLE curved images up to 0.7 % off).
+    """
+    geometry = op.surfaces[-1].geometry
+    slope_x, slope_y = direction[0] / direction[2], direction[1] / direction[2]
+
+    def sag(u: np.ndarray, v: np.ndarray) -> np.ndarray:
+        return np.asarray(to_np(geometry.sag(u, v)), dtype=float) * np.ones_like(u)
+
+    start = sag(x, y)
+    travel = np.full_like(x, shift, dtype=float)
+    for _ in range(50):
+        xs, ys = x + slope_x * travel, y + slope_y * travel
+        updated = sag(xs, ys) + shift - start
+        if np.max(np.abs(updated - travel), initial=0.0) < 1e-13:
+            break
+        travel = updated
+    return x + slope_x * travel, y + slope_y * travel
+
+
 def image_na(op: Any, wavelength_um: float) -> float:
     """Image-space numerical aperture: the sine of the angle of the on-axis marginal ray to the
     image surface's own axis."""

@@ -17,7 +17,13 @@ import math
 import numpy as np
 
 from evaluation_tools.differences import largest, worst_absolute, worst_relative_percent
-from evaluation_tools.pages import collection_rows, definitions, tolerances, zemax_run_cases
+from evaluation_tools.pages import (
+    collection_rows,
+    definitions,
+    same_quantity_rows,
+    tolerances,
+    zemax_run_cases,
+)
 from evaluation_tools.pages.rows import (
     DETAIL_MARK,
     failed,
@@ -148,6 +154,7 @@ def optiland_rows(results: dict) -> list[dict]:
             rows += distortion_rows(with_distortion)
         rows += seidel_rows(field_systems)
         rows += collection_rows.optiland_collection_rows(field_systems)  # evaluation #225
+        rows += same_quantity_rows.optiland_rows(field_systems, rows)  # #225, WP5
     if "own_fields_afocal" in results:
         rows += zemax_run_cases.afocal_rows(results["own_fields_afocal"])
     return definitions.optiland_definitions(rows)
@@ -222,15 +229,11 @@ def ray_rows(results: dict, beams: list[dict], other_wavelengths: list[dict]) ->
 
 
 def blocked_rays_rows(beams: list[dict]) -> list[dict]:
-    """The share of rays one tool stops and the other does not; none if neither stops any."""
+    """The share of rays one tool stops and the other does not, scored on every design as
+    RayCrafter's ray-fan row is, also where neither stops any (evaluation #225, WP5)."""
     # Optiland's count matters too: on Optiland 0.7.0 US08964096-2's glass LASFN8 becomes n 1.5,
     # and Optiland loses 270 of 331 rays at 0 deg where Zemax loses none.
-    if not any(
-        beam.get("blocked_zemax")
-        or beam.get("blocked_zemax_image_aperture_counted")
-        or beam.get("blocked_optiland")
-        for beam in beams
-    ):
+    if not beams or not all("blocked_differently" in beam for beam in beams):
         return []
     # Where Zemax's count includes the image aperture, only the totals can be compared.
     stopped_differently = sum(

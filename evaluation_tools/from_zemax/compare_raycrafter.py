@@ -65,7 +65,7 @@ from evaluation_tools.from_raycrafter.spot_convergence import (
 from evaluation_tools.from_raycrafter.strehl_evidence import strehl_on_zemax_grid
 from evaluation_tools.from_raycrafter.wavefront_map_fit import raycrafter_map_rms_waves
 from evaluation_tools.from_raycrafter.wavefront_map_nodes import map_is_too_coarse, node_comparison
-from evaluation_tools.from_zemax import collection
+from evaluation_tools.from_zemax import collection, same_quantities
 from evaluation_tools.from_zemax import zemax_reference as zemax
 from evaluation_tools.from_zemax.analyze_raycrafter import SETTINGS_FILE, widen_paraxial_lenses
 from evaluation_tools.from_zemax.compare_optiland import area_weighted_rms, hexapolar_weights
@@ -1790,6 +1790,7 @@ def main(design_dir: Path) -> None:
         bench, _ = open_bench(design_dir)
         results[GALVO_SYSTEM] = compare_galvo(bench, design_dir)
         results["figs"]["galvo_scan"] = galvo_figure(results[GALVO_SYSTEM], output)
+    same_quantities.add_raycrafter(design_dir, results)  # Optiland's quantities too (#225)
     write_results(results, output)
 
 

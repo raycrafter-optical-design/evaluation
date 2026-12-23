@@ -29,7 +29,7 @@ import matplotlib.pyplot as plt
 import numpy as np
 from optiland import analysis
 
-from evaluation_tools.from_zemax import collection, optiland_output
+from evaluation_tools.from_zemax import collection, optiland_output, same_quantities
 from evaluation_tools.from_zemax import zemax_reference as zemax
 from evaluation_tools.from_zemax.compare_optiland_afocal import compare_afocal
 from evaluation_tools.from_zemax.compare_optiland_wavefront import (
@@ -46,7 +46,7 @@ from evaluation_tools.from_zemax.compare_optiland_wavefront import (
 from evaluation_tools.from_zemax.load_system import load, refusal_of
 from evaluation_tools.from_zemax.make_zemax_reference import FIELD_SCAN_POINTS
 from evaluation_tools.from_zemax.optiland_fields import give_fields_set_for_zemax
-from evaluation_tools.from_zemax.optiland_output import local_xy, save, to_np
+from evaluation_tools.from_zemax.optiland_output import local_xy, on_shifted_image, save, to_np
 from evaluation_tools.from_zemax.zemax_settings import planned_systems
 from evaluation_tools.pages import tolerances
 from evaluation_tools.pages.working_conditions import conditions_of
@@ -214,21 +214,22 @@ def compare_geometry(op: Any, rows: list[dict[str, float]], real_surfaces: list[
 
 def spot_through_focus(op: Any, hy: float, focus_mm: np.ndarray) -> np.ndarray:
     """RMS spot radius (mm) about the centroid at each shift of the image along its axis,
-    over a uniformly lit pupil.
+    each ray weighted by its share of the pupil and, as in ``rms_spot``, by the intensity the
+    system's apodization gives it (1 where it has none).
 
     As in Zemax's RMS analyses and operands, every ray counts, including those an aperture
     stops (checked on the TWINKLE excitation path, where a 1 mm aperture stops most of the
     beam: counted so, Optiland gives Zemax's values to 1e-12 µm). The rays are carried on in
-    straight lines from the image surface.
+    straight lines from the image surface to it moved (``on_shifted_image``).
     """
     trace(op, hy, QUADRATURE["px"], QUADRATURE["py"])
     x, y = local_xy(op, len(op.surfaces) - 1)
     direction = arriving_directions(op)
-    weight = QUADRATURE["weight"]
+    weight = QUADRATURE["weight"] * apodization_intensity(op, QUADRATURE["px"], QUADRATURE["py"])
+    weight = weight / weight.sum()
     values = []
     for shift in focus_mm:
-        xs = x + direction[0] / direction[2] * shift
-        ys = y + direction[1] / direction[2] * shift
+        xs, ys = on_shifted_image(op, x, y, direction, shift)
         square = (xs - weight @ xs) ** 2 + (ys - weight @ ys) ** 2
         values.append(np.sqrt(weight @ square))
     return np.array(values)
@@ -983,6 +984,8 @@ def main(design_dir: Path, loader: SystemLoader | None = None) -> None:
         if "own_fields_afocal" in systems:
             results["own_fields_afocal"], figure = compare_afocal(design_dir, source, work)
             results["figs"]["own_fields_afocal"] = figure
+    if loader is None:  # the quantities RayCrafter's comparison scores too (evaluation #225)
+        same_quantities.add_optiland(design_dir, results)
     path = optiland_output.OUT / "zemax_comparison.json"
     path.write_text(json.dumps(results, indent=1) + "\n", encoding="utf-8")
     print("wrote", path)

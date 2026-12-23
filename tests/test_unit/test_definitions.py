@@ -35,7 +35,6 @@ def test_it_is_set_aside_when_it_matches_too():
     "rows",
     [
         [spot(OWN)],  # nothing scores the quantity like for like
-        [spot(FROM_RAYS), spot(OWN)],  # it fails like for like too: not the whole difference
         [spot(FROM_RAYS, 0.0), spot(OWN, note="")],  # no reason given
         [spot(FROM_RAYS, 0.0), spot(OWN, note="The beam is dropped (issue 46)")],  # a fault
         [spot(FROM_RAYS, 0.0), spot(OWN, math.nan)],  # no number
@@ -46,9 +45,15 @@ def test_it_still_fails_without_a_partner_a_reason_or_a_number(rows):
     assert results(rows)[-1] == "fail"
 
 
-def test_a_failing_partner_is_named_in_the_note():
+def test_beside_a_failing_partner_it_is_another_view_not_counted():
+    # The error is counted once, in the like-for-like row (evaluation #225, WP5).
     rows = definitions.optiland_definitions([spot(FROM_RAYS), spot(OWN)])
-    assert rows[1]["result"] == "fail" and rows[1]["note"].startswith(definitions.NOT_ALL)
+    assert rows[1]["result"] == "another view"
+    assert rows[1]["note"].startswith("Another view of the row")
+    assert NOT_ALL_TEXT not in rows[1]["note"]
+
+
+NOT_ALL_TEXT = definitions.NOT_ALL.strip()
 
 
 def test_an_analysis_with_zemaxs_meaning_stays_scored():

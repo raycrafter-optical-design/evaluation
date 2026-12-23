@@ -56,7 +56,9 @@
      "RMS spot against field, from Optiland's rays",
      "RMS wavefront against field, from Optiland's OPD",
      "RMS wavefront against field, RmsWavefrontErrorVsField as it comes",
-     "Seidel coefficients, sizes"
+     "Seidel coefficients, sizes",
+     "Chief ray at the image, every field",
+     "Ray fan (tangential), every field"
     ]
    }
   },

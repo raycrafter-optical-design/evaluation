@@ -28,6 +28,11 @@ ORDER = {"match": 0, "partial": 1, "unsure": 2, "fail": 3}
 # The status of a row whose quantity the tool and Zemax define differently: shown, not counted
 # (``pages/definitions.py``, evaluation #225).
 DEFINITION = "definition"
+# The status of a row that scores again what another row of the same tool already scores (an
+# Optiland analysis "as it comes" beside its like-for-like row): shown, not counted
+# (``pages/definitions.another_view``, evaluation #225, WP5).
+ANOTHER_VIEW = "another view"
+NOT_COUNTED = (DEFINITION, ANOTHER_VIEW)
 
 
 def status_of(difference: float, tolerance: Tolerance) -> str:
@@ -48,7 +53,7 @@ def is_improvable(entry: dict) -> bool:
     explained by a verified Zemax shortcut, and not one where Zemax cannot referee. A Partial or
     Fail always is; a Match only if it passed by S / 100 and not by precision (evaluation #160)."""
     result = entry.get("result")
-    if entry.get("route") == "shortcut" or result in (None, "unsure", DEFINITION):
+    if entry.get("route") == "shortcut" or result in (None, "unsure", *NOT_COUNTED):
         return False
     if result in ("partial", "fail"):
         return True
