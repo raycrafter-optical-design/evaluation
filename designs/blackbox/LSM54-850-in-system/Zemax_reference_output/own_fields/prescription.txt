@@ -2,7 +2,7 @@ System/Prescription Data
 
 File : STN012326-S02.zmx
 Title: LSM54-850
-Date : 05/12/2026
+Date : 23/12/2026
 
 
 GENERAL LENS DATA:
@@ -27,26 +27,26 @@ OPD Modulo 2 Pi         :	Off
 Temperature (C)         : 	    2.00000E+01
 Pressure (ATM)          : 	    1.00000E+00
 Adjust Index Data To Environment  :	Off
-Effective Focal Length  :	        -16.1407	(in air at system temperature and pressure)
-Effective Focal Length  :	        -16.1407	(in image space)
-Back Focal Length       :	        65.69035
-Total Track             :	          770.56
-Image Space F/#         :	        2.690116
-Paraxial Working F/#    :	        2.690116
-Working F/#             :	        2.630592
-Image Space NA          :	        0.182736
+Effective Focal Length  :	       -32.68431	(in air at system temperature and pressure)
+Effective Focal Length  :	       -32.68431	(in image space)
+Back Focal Length       :	        145.2579
+Total Track             :	          847.28
+Image Space F/#         :	        5.447385
+Paraxial Working F/#    :	        5.447385
+Working F/#             :	        5.425471
+Image Space NA          :	      0.09140294
 Object Space NA         :	           3e-10
 Stop Radius             :	               3
-Paraxial Image Height   :	        4.174268
+Paraxial Image Height   :	        8.452737
 Paraxial Magnification  :	               0
 Entrance Pupil Diameter :	               6
 Entrance Pupil Position :	               0
-Exit Pupil Diameter     :	        28.25342
-Exit Pupil Position     :	       -74.71461
+Exit Pupil Diameter     :	        28.11819
+Exit Pupil Position     :	       -152.8327
 Field Type              : 	Angle in degrees
 Maximum Radial Field    :	            14.5
 Primary Wavelength [µm] :	            0.85
-Angular Magnification   :	      -0.2123637
+Angular Magnification   :	       -0.213385
 Lens Units              :	   Millimeters
 Source Units            :	   Watts 
 Analysis Units          :	   Watts/cm^2 
@@ -76,10 +76,10 @@ Units: µm
  3 	      0.950000 	      1.000000
  
 Predicted coordinate ABCD matrix:
-A = 	      -15.87
+A = 	      -32.61
 B = 	           0
 C = 	           0
-D = 	      -15.87
+D = 	      -32.61
  
 SURFACE DATA SUMMARY:
 
@@ -95,10 +95,10 @@ Surf       	Type        	Radius        	Thickness           	Glass      	  Clear
    8	 STANDARD	        233.813	       6.000001	                N-SK2	          50.8	             0	          50.8	              0	 tube lens (ACT508-500-B pair)
    9	 STANDARD	      -192.8349	       6.000003	                N-SF5	          50.8	             0	          50.8	              0	 tube lens (ACT508-500-B pair)
   10	 STANDARD	       2471.073	         291.77	                     	          50.8	             0	          50.8	              0	 tube lens (ACT508-500-B pair)
-  11	 STANDARD	           51.8	             12	              N-LAK22	          50.8	             0	          50.8	              0	 focusing lens (AC508-075-B)
-  12	 STANDARD	         -93.11	              5	              N-SF6HT	          50.8	             0	          50.8	              0	 focusing lens (AC508-075-B)
-  13	 STANDARD	        -291.07	           64.4	                     	          50.8	             0	          50.8	              0	 focusing lens (AC508-075-B)
- IMA	 STANDARD	       Infinity	               	                     	      8.332199	             0	      8.332199	              0	 
+  11	 STANDARD	         112.21	            8.2	              N-LAK22	          50.8	             0	          50.8	              0	 focusing lens (AC508-150-B)
+  12	 STANDARD	         -95.94	              5	              N-SF6HT	          50.8	             0	          50.8	              0	 focusing lens (AC508-150-B)
+  13	 STANDARD	         -325.1	         144.92	                     	          50.8	             0	          50.8	              0	 focusing lens (AC508-150-B)
+ IMA	 STANDARD	       Infinity	               	                     	      16.67757	             0	      16.67757	              0	 
  
 
 
@@ -141,15 +141,15 @@ Surface  10 STANDARD tube lens (ACT508-500-B pair)
 Aperture                 : Floating Aperture
 Maximum Radius           :             25.4
 
-Surface  11 STANDARD focusing lens (AC508-075-B)
+Surface  11 STANDARD focusing lens (AC508-150-B)
 Aperture                 : Floating Aperture
 Maximum Radius           :             25.4
 
-Surface  12 STANDARD focusing lens (AC508-075-B)
+Surface  12 STANDARD focusing lens (AC508-150-B)
 Aperture                 : Floating Aperture
 Maximum Radius           :             25.4
 
-Surface  13 STANDARD focusing lens (AC508-075-B)
+Surface  13 STANDARD focusing lens (AC508-150-B)
 Aperture                 : Floating Aperture
 Maximum Radius           :             25.4
 
@@ -167,10 +167,10 @@ Surf           	Edge
    7 	      4.767488
    8 	      2.936108
    9 	      7.810698
-  10 	    298.294355
-  11 	      1.813624
-  12 	      7.421102
-  13 	     65.510374
+  10 	    294.552043
+  11 	      1.864024
+  12 	      7.429620
+  13 	    145.913767
  IMA 	      0.000000
  
 SOLVE AND VARIABLE DATA:
@@ -202,14 +202,14 @@ Surf                 	 Glass 	   Temp      	Pres  	   0.75000000	   0.85000000	 
    2 	                       	  20.00 	    1.00  	  1.0000000000	  1.0000000000	  1.0000000000	
    3 	                       	  20.00 	    1.00  	  1.0000000000	  1.0000000000	  1.0000000000	
    4 	                       	  20.00 	    1.00  	  1.0000000000	  1.0000000000	  1.0000000000	
-   5 	                 N-SF5 	  20.00 	    1.00  	  1.6609254997	  1.6566859503	  1.6535348339	 step 0.5 available      
-   6 	                 N-SK2 	  20.00 	    1.00  	  1.6009642126	  1.5985136881	  1.5966170161	 step 0.5 available      
+   5 	                 N-SF5 	  20.00 	    1.00  	  1.6609254997	  1.6566859503	  1.6535348339	 step 0.5 available        
+   6 	                 N-SK2 	  20.00 	    1.00  	  1.6009642126	  1.5985136881	  1.5966170161	 step 0.5 available        
    7 	                       	  20.00 	    1.00  	  1.0000000000	  1.0000000000	  1.0000000000	
-   8 	                 N-SK2 	  20.00 	    1.00  	  1.6009642126	  1.5985136881	  1.5966170161	 step 0.5 available      
-   9 	                 N-SF5 	  20.00 	    1.00  	  1.6609254997	  1.6566859503	  1.6535348339	 step 0.5 available      
+   8 	                 N-SK2 	  20.00 	    1.00  	  1.6009642126	  1.5985136881	  1.5966170161	 step 0.5 available        
+   9 	                 N-SF5 	  20.00 	    1.00  	  1.6609254997	  1.6566859503	  1.6535348339	 step 0.5 available        
   10 	                       	  20.00 	    1.00  	  1.0000000000	  1.0000000000	  1.0000000000	
-  11 	               N-LAK22 	  20.00 	    1.00  	  1.6441404965	  1.6414574891	  1.6393706527	        
-  12 	               N-SF6HT 	  20.00 	    1.00  	  1.7876595747	  1.7815497400	  1.7771273602	        
+  11 	               N-LAK22 	  20.00 	    1.00  	  1.6441404965	  1.6414574891	  1.6393706527	          
+  12 	               N-SF6HT 	  20.00 	    1.00  	  1.7876595747	  1.7815497400	  1.7771273602	          
   13 	                       	  20.00 	    1.00  	  1.0000000000	  1.0000000000	  1.0000000000	
   14 	                       	  20.00 	    1.00  	  1.0000000000	  1.0000000000	  1.0000000000	
  
@@ -221,14 +221,14 @@ Surf                  	 Glass     	   TCE * 10E-6
   2  	                         	  0.0000000000
   3  	                         	  0.0000000000
   4  	                         	  0.0000000000
-  5  	                 N-SF5   	  7.9400000000	 step 0.5 available      
-  6  	                 N-SK2   	  6.0000000000	 step 0.5 available      
+  5  	                 N-SF5   	  7.9400000000	 step 0.5 available        
+  6  	                 N-SK2   	  6.0000000000	 step 0.5 available        
   7  	                         	  0.0000000000
-  8  	                 N-SK2   	  6.0000000000	 step 0.5 available      
-  9  	                 N-SF5   	  7.9400000000	 step 0.5 available      
+  8  	                 N-SK2   	  6.0000000000	 step 0.5 available        
+  9  	                 N-SF5   	  7.9400000000	 step 0.5 available        
  10  	                         	  0.0000000000
- 11  	               N-LAK22   	  6.6000000000	        
- 12  	               N-SF6HT   	  9.0300000000	        
+ 11  	               N-LAK22   	  6.6000000000	          
+ 12  	               N-SF6HT   	  9.0300000000	          
  13  	                         	  0.0000000000
  14  	                         	  0.0000000000
  
@@ -280,21 +280,21 @@ Surf           	R11           	R12            	R13                 	X          	
     	  0.0000000000 	  1.0000000000 	  0.0000000000 	  0.000000000E+00 	  0.000000000E+00
     	  0.0000000000 	  0.0000000000 	  1.0000000000 	  3.973900090E+02 	  0.000000000E+00
 
- 11 	  1.0000000000 	  0.0000000000 	  0.0000000000 	  0.000000000E+00 	  0.000000000E+00 	focusing lens (AC508-075-B)
+ 11 	  1.0000000000 	  0.0000000000 	  0.0000000000 	  0.000000000E+00 	  0.000000000E+00 	focusing lens (AC508-150-B)
     	  0.0000000000 	  1.0000000000 	  0.0000000000 	  0.000000000E+00 	  0.000000000E+00
     	  0.0000000000 	  0.0000000000 	  1.0000000000 	  6.891600090E+02 	  0.000000000E+00
 
- 12 	  1.0000000000 	  0.0000000000 	  0.0000000000 	  0.000000000E+00 	  0.000000000E+00 	focusing lens (AC508-075-B)
+ 12 	  1.0000000000 	  0.0000000000 	  0.0000000000 	  0.000000000E+00 	  0.000000000E+00 	focusing lens (AC508-150-B)
     	  0.0000000000 	  1.0000000000 	  0.0000000000 	  0.000000000E+00 	  0.000000000E+00
-    	  0.0000000000 	  0.0000000000 	  1.0000000000 	  7.011600090E+02 	  0.000000000E+00
+    	  0.0000000000 	  0.0000000000 	  1.0000000000 	  6.973600090E+02 	  0.000000000E+00
 
- 13 	  1.0000000000 	  0.0000000000 	  0.0000000000 	  0.000000000E+00 	  0.000000000E+00 	focusing lens (AC508-075-B)
+ 13 	  1.0000000000 	  0.0000000000 	  0.0000000000 	  0.000000000E+00 	  0.000000000E+00 	focusing lens (AC508-150-B)
     	  0.0000000000 	  1.0000000000 	  0.0000000000 	  0.000000000E+00 	  0.000000000E+00
-    	  0.0000000000 	  0.0000000000 	  1.0000000000 	  7.061600090E+02 	  0.000000000E+00
+    	  0.0000000000 	  0.0000000000 	  1.0000000000 	  7.023600090E+02 	  0.000000000E+00
 
  14 	  1.0000000000 	  0.0000000000 	  0.0000000000 	  0.000000000E+00 	  0.000000000E+00 	
     	  0.0000000000 	  1.0000000000 	  0.0000000000 	  0.000000000E+00 	  0.000000000E+00
-    	  0.0000000000 	  0.0000000000 	  1.0000000000 	  7.705600090E+02 	  0.000000000E+00
+    	  0.0000000000 	  0.0000000000 	  1.0000000000 	  8.472800090E+02 	  0.000000000E+00
 
  
 GLOBAL SURFACE CENTER OF CURVATURE POINTS:
@@ -312,9 +312,9 @@ Surf             	X              	Y              	Z
   8 	  0.0000000000 	  0.0000000000 	619.2030250109 	tube lens (ACT508-500-B pair)
   9 	  0.0000000000 	  0.0000000000 	198.5550787864 	tube lens (ACT508-500-B pair)
  10 	  0.0000000000 	  0.0000000000 	2868.4634573825 	tube lens (ACT508-500-B pair)
- 11 	  0.0000000000 	  0.0000000000 	740.9600090027 	focusing lens (AC508-075-B)
- 12 	  0.0000000000 	  0.0000000000 	608.0500090027 	focusing lens (AC508-075-B)
- 13 	  0.0000000000 	  0.0000000000 	415.0900090027 	focusing lens (AC508-075-B)
+ 11 	  0.0000000000 	  0.0000000000 	801.3700090027 	focusing lens (AC508-150-B)
+ 12 	  0.0000000000 	  0.0000000000 	601.4200090027 	focusing lens (AC508-150-B)
+ 13 	  0.0000000000 	  0.0000000000 	377.2600090027 	focusing lens (AC508-150-B)
  14              	-              	-              	- 	
  
 ELEMENT VOLUME DATA:
@@ -335,9 +335,9 @@ Element surf   5 to 6   	     13.993487 	      2.858000 	     39.993385
 Element surf   6 to 7   	      9.059858 	      3.550000 	     32.162495
 Element surf   8 to 9   	      9.059858 	      3.550000 	     32.162495
 Element surf   9 to 10  	     13.993487 	      2.858000 	     39.993385
-Element surf  11 to 12  	     14.176314 	      3.768000 	     53.416352
-Element surf  12 to 13  	     12.565387 	      3.369000 	     42.332787
-Total Mass:                                           	    240.060899
+Element surf  11 to 12  	     10.232976 	      3.768000 	     38.557855
+Element surf  12 to 13  	     12.575870 	      3.369000 	     42.368105
+Total Mass:                                           	    225.237720
  
 F/# DATA:
 
@@ -345,9 +345,9 @@ F/# calculations consider vignetting factors and ignore surface apertures.
 
      Wavelength:	     	    0.750000    	     	    0.850000    	     	    0.950000    	
 #	            Field       	Tan       	Sag      	Tan       	Sag      	Tan       	Sag
-1	          0.00 (deg):	   2.6243 	   2.6243	   2.6306 	   2.6306	   2.6371 	   2.6371
-2	         10.25 (deg):	   2.6577 	   2.6344	   2.6624 	   2.6402	   2.6680 	   2.6464
-3	         14.50 (deg):	   2.6930 	   2.6446	   2.6959 	   2.6499	   2.7004 	   2.6557
+1	          0.00 (deg):	   5.4228 	   5.4228	   5.4255 	   5.4255	   5.4329 	   5.4329
+2	         10.25 (deg):	   5.4924 	   5.4427	   5.4914 	   5.4442	   5.4965 	   5.4508
+3	         14.50 (deg):	   5.5689 	   5.4637	   5.5636 	   5.4639	   5.5659 	   5.4697
  
 CARDINAL POINTS:
 
@@ -357,28 +357,28 @@ The index in both the object space and image space is considered.
 
                                  	Object Space           	Image Space
 W = 	0.750000	
-Focal Length          : 	          16.100432 	         -16.100432
-Focal Planes          : 	          -3.412502 	           1.115935
-Principal Planes      : 	         -19.512933 	          17.216366
-Anti-Principal Planes : 	          12.687930 	         -14.984497
-Nodal Planes          : 	         -19.512933 	          17.216366
-Anti-Nodal Planes     : 	          12.687930 	         -14.984497
+Focal Length          : 	          32.663935 	         -32.663935
+Focal Planes          : 	          -6.963444 	           0.251360
+Principal Planes      : 	         -39.627378 	          32.915294
+Anti-Principal Planes : 	          25.700491 	         -32.412575
+Nodal Planes          : 	         -39.627378 	          32.915294
+Anti-Nodal Planes     : 	          25.700491 	         -32.412575
 
 W = 	0.850000	(Primary)
-Focal Length          : 	          16.140695 	         -16.140695
-Focal Planes          : 	          -3.427698 	           1.290353
-Principal Planes      : 	         -19.568393 	          17.431048
-Anti-Principal Planes : 	          12.712997 	         -14.850342
-Nodal Planes          : 	         -19.568393 	          17.431048
-Anti-Nodal Planes     : 	          12.712997 	         -14.850342
+Focal Length          : 	          32.684308 	         -32.684308
+Focal Planes          : 	          -6.974342 	           0.337902
+Principal Planes      : 	         -39.658650 	          33.022209
+Anti-Principal Planes : 	          25.709966 	         -32.346406
+Nodal Planes          : 	         -39.658650 	          33.022209
+Anti-Nodal Planes     : 	          25.709966 	         -32.346406
 
 W = 	0.950000	
-Focal Length          : 	          16.181671 	         -16.181671
-Focal Planes          : 	          -3.471497 	           1.452082
-Principal Planes      : 	         -19.653168 	          17.633753
-Anti-Principal Planes : 	          12.710174 	         -14.729589
-Nodal Planes          : 	         -19.653168 	          17.633753
-Anti-Nodal Planes     : 	          12.710174 	         -14.729589
+Focal Length          : 	          32.731681 	         -32.731681
+Focal Planes          : 	          -7.020368 	           0.514037
+Principal Planes      : 	         -39.752050 	          33.245718
+Anti-Principal Planes : 	          25.711313 	         -32.217644
+Nodal Planes          : 	         -39.752050 	          33.245718
+Anti-Nodal Planes     : 	          25.711313 	         -32.217644
  
 PHYSICAL OPTICS PROPAGATION SETTINGS SUMMARY:
 
@@ -459,21 +459,21 @@ Do Not Rescale Beam Size Using Ray Data: Off
 Use Angular Spectrum Propagator        : Off
 Use X-Axis Reference                   : Off
 Output Pilot Radius                    : Best Fit
-  11 STANDARDfocusing lens (AC508-0
+  11 STANDARDfocusing lens (AC508-1
 Use Rays To Propagate To Next Surface  : Off
 Recompute Pilot Beam                   : Off
 Do Not Rescale Beam Size Using Ray Data: Off
 Use Angular Spectrum Propagator        : Off
 Use X-Axis Reference                   : Off
 Output Pilot Radius                    : Best Fit
-  12 STANDARDfocusing lens (AC508-0
+  12 STANDARDfocusing lens (AC508-1
 Use Rays To Propagate To Next Surface  : Off
 Recompute Pilot Beam                   : Off
 Do Not Rescale Beam Size Using Ray Data: Off
 Use Angular Spectrum Propagator        : Off
 Use X-Axis Reference                   : Off
 Output Pilot Radius                    : Best Fit
-  13 STANDARDfocusing lens (AC508-0
+  13 STANDARDfocusing lens (AC508-1
 Use Rays To Propagate To Next Surface  : Off
 Recompute Pilot Beam                   : Off
 Do Not Rescale Beam Size Using Ray Data: Off

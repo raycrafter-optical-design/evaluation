@@ -1,0 +1,152 @@
+{
+ "design": "LSM54-850-in-system",
+ "zmx": "STN012326-S02.zmx",
+ "zmx_sha256": "fa46c491f3a6b21d97cb14ab8a90356e2d746cf3db269436b935f8da3e9531e9",
+ "date": "2026-12-05",
+ "time": "15:22",
+ "versions": {
+  "zospy": "2.2.0",
+  "opticstudio": "24.1.3"
+ },
+ "settings": {
+  "zar": "../LSM54-850/vendor/LSM54-850-Zemax-ZAR---Forward-Black-Box.zar",
+  "zar_source": "https://www.thorlabs.com/item/LSM54-850",
+  "zmx": "STN012326-S02.zmx",
+  "inserted_surfaces": {
+   "after_surface": 4,
+   "thickness_mm": 305.29,
+   "surfaces": [
+    {
+     "comment": "tube lens (ACT508-500-B pair)",
+     "radius_mm": -2471.0734483797155,
+     "thickness_mm": 6.0000031589044935,
+     "material": "N-SF5",
+     "semi_diameter_mm": 25.4
+    },
+    {
+     "comment": "tube lens (ACT508-500-B pair)",
+     "radius_mm": 192.83492705740593,
+     "thickness_mm": 6.000001342462984,
+     "material": "N-SK2",
+     "semi_diameter_mm": 25.4
+    },
+    {
+     "comment": "tube lens (ACT508-500-B pair)",
+     "radius_mm": -233.81302050948844,
+     "thickness_mm": 2.0,
+     "semi_diameter_mm": 25.4
+    },
+    {
+     "comment": "tube lens (ACT508-500-B pair)",
+     "radius_mm": 233.81302050948844,
+     "thickness_mm": 6.000001342462984,
+     "material": "N-SK2",
+     "semi_diameter_mm": 25.4
+    },
+    {
+     "comment": "tube lens (ACT508-500-B pair)",
+     "radius_mm": -192.83492705740593,
+     "thickness_mm": 6.0000031589044935,
+     "material": "N-SF5",
+     "semi_diameter_mm": 25.4
+    },
+    {
+     "comment": "tube lens (ACT508-500-B pair)",
+     "radius_mm": 2471.0734483797155,
+     "thickness_mm": 291.77,
+     "semi_diameter_mm": 25.4
+    },
+    {
+     "comment": "focusing lens (AC508-075-B)",
+     "radius_mm": 51.80000000000001,
+     "thickness_mm": 12.0,
+     "material": "N-LAK22",
+     "semi_diameter_mm": 25.4
+    },
+    {
+     "comment": "focusing lens (AC508-075-B)",
+     "radius_mm": -93.10999999999957,
+     "thickness_mm": 5.0,
+     "material": "N-SF6HT",
+     "semi_diameter_mm": 25.4
+    },
+    {
+     "comment": "focusing lens (AC508-075-B)",
+     "radius_mm": -291.07000000000244,
+     "thickness_mm": 64.4,
+     "semi_diameter_mm": 25.4
+    }
+   ]
+  },
+  "own_fields": {
+   "field_type": "Angle",
+   "fields_y": [
+    0,
+    10.2530483272,
+    14.5
+   ]
+  },
+  "sampling": {
+   "wavelength": 2,
+   "ray_rings": 10,
+   "fft_pupil": "S_256x256",
+   "wavefront_map": "S_64x64",
+   "huygens_pupil": "S_256x256",
+   "huygens_image": "S_256x256",
+   "huygens_image_delta_um": 2.0,
+   "mtf_max_per_mm": 100.0,
+   "focus_range_mm": 0.5,
+   "scan_wavelengths": [
+    1,
+    3
+   ]
+  },
+  "footprint": [
+   {
+    "surface": 1,
+    "label": "stop (scan mirror's place, input plane)"
+   },
+   {
+    "surface": 5,
+    "label": "front of the tube lens"
+   },
+   {
+    "surface": 11,
+    "label": "front of the focusing lens"
+   }
+  ]
+ },
+ "failed_steps": [],
+ "warnings": [
+  "Surfaces [5, 6, 7, 8, 9, 10, 11, 12, 13] inserted into the file, as the settings ask"
+ ],
+ "duplicate_fields_skipped": [],
+ "archive": {
+  "zar": "../LSM54-850/vendor/LSM54-850-Zemax-ZAR---Forward-Black-Box.zar",
+  "zar_sha256": "4b16d0dc4b7b0c5e2dfd9ff9d854994a1590e87630c9b41e3cef622fe9afe16f",
+  "status": "Okay",
+  "files_in_archive": [
+   "STN012326-S02.zmx",
+   "STN012326-S02.ZDA",
+   "SCHOTT.AGF",
+   "COATING.DAT",
+   "ABG_DATA.DAT",
+   "LSM54-850.ZBB"
+  ],
+  "error": null,
+  "restored": [
+   "STN012326-S02.ZDA",
+   "STN012326-S02.zmx"
+  ],
+  "black_boxes": {
+   "placed": [],
+   "in_zemax": [
+    {
+     "name": "LSM54-850.ZBB",
+     "bytes": 66396,
+     "sha256": "cc9c2c85977ddc74015b52e1f4970a4f43ecdedfb3564926460fd6e5518c9db8"
+    }
+   ]
+  }
+ }
+}
