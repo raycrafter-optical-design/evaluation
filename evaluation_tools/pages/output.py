@@ -11,13 +11,13 @@ from evaluation_tools.pages.row_links import resolve_row_links
 STYLE_LINK = re.compile(r'<link rel="stylesheet" href="((?:\.\./)*)style\.css">')
 
 
-SHARED_SCRIPTS = ("lightbox.js", "open_in_raycrafter.js")
+SHARED_SCRIPTS = ("lightbox.js", "open_in_raycrafter.js", "progress_charts.js")
 
 
 def add_lightbox(page: str) -> str:
     """``page`` with the shared scripts loaded before ``</body>``: ``lightbox.js`` (click a
-    figure to enlarge it) and ``open_in_raycrafter.js`` (the "Open in RayCrafter" buttons,
-    raycrafter #292).
+    figure to enlarge it), ``open_in_raycrafter.js`` (the "Open in RayCrafter" buttons,
+    raycrafter #292) and ``progress_charts.js`` (the progress charts).
 
     The scripts sit beside ``style.css`` in the repository root, so their relative path is the
     stylesheet link's. A page with no such link (a fragment) is left alone.

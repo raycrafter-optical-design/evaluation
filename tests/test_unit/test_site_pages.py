@@ -9,7 +9,6 @@ import pytest
 from evaluation_tools import build_summary
 from evaluation_tools.designs import DESIGN_KINDS, FROM_RAYCRAFTER, FROM_ZEMAX, REPO_ROOT
 from evaluation_tools.pages import landing, section_pages, site_frame, upstream_page
-from evaluation_tools.pages.design_progress import insert_design_progress
 from evaluation_tools.pages.output import write_page
 from evaluation_tools.pages.section_pages import BLACKBOX_KIND
 
@@ -139,10 +138,8 @@ def test_the_landing_page_has_no_pull_request_links_and_links_the_graphs():
     page = (REPO_ROOT / "index.html").read_text(encoding="utf-8")
     assert "/pull/" not in page and "github.com/optiland" not in page.split("</header>")[1]
     assert "progress_by_design" not in page  # each design's graph is on its own page
-    for name in ("progress_normalised.png", "progress_totals.png"):
-        # The graphs are copied in by track_progress.py, outside this repository, and are not
-        # committed: publish_pages.py refuses to publish while one the page shows is missing.
-        assert f'src="progress/{name}"' in page
+    assert 'class="progress-charts"' in page and 'src="progress_charts.js"' in page
+    assert ".png" not in page.split('id="progress"')[1]
 
 
 # ------------------------------------------------------------------ upstream issues ---
@@ -291,17 +288,3 @@ def test_write_page_adds_open_in_raycrafter_once_after_the_lightbox(tmp_path):
     assert once.index("lightbox.js") < once.index("open_in_raycrafter.js") < once.index("</body>")
     write_page(tmp_path / "q.html", once)  # rewriting a page changes nothing
     assert (tmp_path / "q.html").read_text() == once
-
-
-def test_a_design_page_shows_its_progress_graph_only_when_the_file_exists(tmp_path):
-    design_dir = tmp_path / "designs" / "from_zemax" / "a_design"
-    design_dir.mkdir(parents=True)
-    page = "<main><footer>f</footer></main>"
-    assert insert_design_progress(page, design_dir) == page
-
-    graph = tmp_path / "progress" / "by_design" / "a_design.png"
-    graph.parent.mkdir(parents=True)
-    graph.write_bytes(b"png")
-    shown = insert_design_progress(page, design_dir)
-    assert 'src="../../../../progress/by_design/a_design.png"' in shown
-    assert shown.index("Progress") < shown.index("<footer")

@@ -38,6 +38,18 @@ from evaluation_tools.pages.section_pages import build_section_pages
 from evaluation_tools.pages.upstream_page import build_upstream_page
 
 
+def build_design(design_dir: Path, write: bool = True) -> dict:
+    """Build one design, whichever kind it is, and return its landing-page entry."""
+    kind = design_dir.parent.name
+    if kind == FROM_RAYCRAFTER:
+        return raycrafter_page.build_design(design_dir, write=write)
+    if kind == BLACKBOX:
+        return blackbox_page.build_design(design_dir, write=write)
+    # A design with "analysis": "generic" was analysed by from_zemax/analyze_zmx.py.
+    generic = load_json(design_dir / "design.json").get("analysis") == "generic"
+    return (generic_page if generic else bespoke_page).build_design(design_dir, write=write)
+
+
 def build_entries(root: Path = REPO_ROOT, write: bool = True) -> list[dict]:
     """Build every design and return its landing-page entry, with ``kind`` added.
 
@@ -56,15 +68,12 @@ def build_entries(root: Path = REPO_ROOT, write: bool = True) -> list[dict]:
     """
     entries = []
     for design_dir in design_folders(FROM_ZEMAX, root):
-        # A design with "analysis": "generic" was analysed by from_zemax/analyze_zmx.py.
-        generic = load_json(design_dir / "design.json").get("analysis") == "generic"
-        build_design = generic_page.build_design if generic else bespoke_page.build_design
         entry = build_design(design_dir, write=write)
         entries.append(entry | {"kind": FROM_ZEMAX})
         if write:
             print("wrote", design_dir / "HTML_summary" / "index.html")
     for design_dir in design_folders(FROM_RAYCRAFTER, root):
-        entry = raycrafter_page.build_design(design_dir, write=write)
+        entry = build_design(design_dir, write=write)
         entries.append(entry | {"kind": FROM_RAYCRAFTER})
         if not write:
             continue
@@ -73,7 +82,7 @@ def build_entries(root: Path = REPO_ROOT, write: bool = True) -> list[dict]:
         else:
             print(f"{design_dir.name}: no comparison with Zemax yet; no page", file=sys.stderr)
     for design_dir in design_folders(BLACKBOX, root):
-        entry = blackbox_page.build_design(design_dir, write=write)
+        entry = build_design(design_dir, write=write)
         entries.append(entry | {"kind": BLACKBOX})
         if not write:
             continue

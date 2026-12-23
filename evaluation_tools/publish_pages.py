@@ -156,8 +156,14 @@ def main(arguments: list[str] | None = None) -> int:
     arguments = sys.argv[1:] if arguments is None else arguments
     dry_run = "--dry-run" in arguments
     commit = "" if dry_run else refuse_if_not_published_commit()
-    from evaluation_tools import build_summary
+    from evaluation_tools import build_summary, progress
 
+    if progress.is_stale(REPO_ROOT):
+        print(
+            "The verdict rules have changed since progress/history.json was written: run "
+            "python -m evaluation_tools.progress --rescore and commit it. Nothing published."
+        )
+        return 1
     build_summary.main()
     files, missing = gather()
     size_mb = sum(path.stat().st_size for path in files) / 1e6

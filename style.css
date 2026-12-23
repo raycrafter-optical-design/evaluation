@@ -209,3 +209,27 @@ tr.flagged > td:first-child { border-left: 4px solid var(--warn); background: va
 .open-in-raycrafter[hidden] { display: none; }
 .open-button { font: inherit; text-align: left; cursor: pointer; }
 .open-note { flex-basis: 100%; margin: 0; font: 13px/1.4 var(--font-mono); color: var(--muted); }
+
+/* The progress charts (progress_charts.js) */
+.progress-bar { display: flex; flex-wrap: wrap; gap: .5rem 1rem; margin: .8rem 0; }
+.progress-choice { display: inline-flex; }
+.progress-choice button, .progress-head button { font: 600 13px/1 var(--font-display); color: var(--ink); background: var(--surface); border: 1px solid var(--rule); padding: .45rem .7rem; cursor: pointer; }
+.progress-choice button + button { border-left: 0; }
+.progress-choice button[aria-pressed="true"] { background: var(--accent); color: var(--surface); }
+.progress-head button { border-radius: 4px; padding: .3rem .55rem; }
+.progress-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 400px), 1fr)); gap: 1rem; }
+figure.progress-chart { margin: 0; min-width: 0; background: var(--plate); border: 1px solid var(--rule); border-radius: 6px; padding: .7rem .8rem; opacity: 1; }
+figure.progress-chart.enlarged { position: fixed; inset: 2vmin; z-index: 50; display: flex; flex-direction: column; box-shadow: 0 0 0 100vmax rgb(0 0 0 / .55); }
+.progress-head { display: flex; justify-content: space-between; align-items: baseline; gap: .8rem; margin: 0; color: var(--ink); }
+.progress-legend { display: flex; flex-wrap: wrap; gap: .1rem 1rem; font-size: 13px; color: var(--muted); }
+.progress-legend i, .progress-tip i { display: inline-block; width: 16px; border-top: 2px solid; margin-right: .4rem; vertical-align: middle; }
+.progress-plate { position: relative; height: 240px; }
+.enlarged .progress-plate { flex: 1; height: auto; min-height: 0; }
+.progress-plate svg { position: absolute; inset: 0; width: 100%; height: 100%; touch-action: pan-y; cursor: crosshair; user-select: none; }
+.progress-plate text { font: 11.5px var(--font-body); fill: var(--muted); }
+.progress-plate text.end { fill: var(--ink); font-size: 12.5px; }
+.progress-plate .grid { stroke: #e8e4da; }
+.progress-plate .cursor { stroke: var(--muted); }
+.progress-plate .series { fill: none; stroke-width: 2; }
+.progress-plate .brush { fill: var(--accent); opacity: .15; }
+.progress-tip { position: absolute; top: 14px; pointer-events: none; white-space: nowrap; font-size: 13px; line-height: 1.45; background: var(--surface); border: 1px solid var(--rule); border-radius: 4px; padding: .35rem .6rem; }

@@ -19,7 +19,6 @@ from evaluation_tools.from_zemax import black_box_splice
 from evaluation_tools.pages import definitions, linear_mapping, tolerances, zemax_spread
 from evaluation_tools.pages.comparison import tally_counts, verdicts
 from evaluation_tools.pages.cut_beam_rows import cut_beam_rows
-from evaluation_tools.pages.design_progress import insert_design_progress
 from evaluation_tools.pages.downloads import insert_downloads
 from evaluation_tools.pages.evaluation_plane_section import evaluation_plane_rows
 from evaluation_tools.pages.footprint_section import footprint_figures_html, footprint_rows
@@ -27,6 +26,7 @@ from evaluation_tools.pages.light_guide_rows import light_guide_rows, losses_htm
 from evaluation_tools.pages.opd_probe_rows import opd_probe_rows
 from evaluation_tools.pages.output import write_page
 from evaluation_tools.pages.plate_tilt_section import plate_tilt_rows
+from evaluation_tools.pages.progress_section import insert_design_progress
 from evaluation_tools.pages.raycrafter_image_rows import (
     distortion_rows,
     extra_field_rows,
