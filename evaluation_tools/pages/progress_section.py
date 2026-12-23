@@ -17,9 +17,13 @@ TOOL_NAMES = {
     "optiland": "Optiland",
     "surrogate": "Surrogate in Optiland",
 }
-# Checked with a colour-blindness validator on white; the grey line is also dashed
+# Checked with a colour-blindness validator on white; the grey line is also dashed. A Fail is a
+# Failure or a Discrepancy (``pages/severity.py``): the two lines add up to the failing rows. The
+# Discrepancy line has the colour of its chip (``--disc`` in style.css), dashed, so that it is
+# told from the Failures' red without colour.
 ROW_LINES = [
-    {"name": "failing", "colour": "#b3261e"},
+    {"name": "Failures", "colour": "#b3261e"},
+    {"name": "Discrepancies", "colour": "#9a4a0c", "dashed": True},
     {"name": "partial", "colour": "#d98a00"},
 ]
 DESIGN_LINES = [
@@ -40,7 +44,8 @@ def milliseconds(date: str) -> int:
 
 
 def tool_counts(point: dict, tool: str, scope: str = "all") -> list[list[int]]:
-    """``[match, partial, fail]`` of each design a tool has scored rows for at one point."""
+    """``[match, partial, fail, failure, discrepancy]`` of each design a tool has scored rows for
+    at one point (``progress.score``)."""
     return [
         counts[tool]
         for design, counts in point["designs"].items()
@@ -49,14 +54,16 @@ def tool_counts(point: dict, tool: str, scope: str = "all") -> list[list[int]]:
 
 
 def row_values(counts: list[list[int]], measure: str) -> list[float | None]:
-    """Failing and partial rows, as a number or as a percentage of all rows."""
-    match, partial, fail = (sum(each[status] for each in counts) for status in range(3))
-    total = match + partial + fail
+    """The Failures, Discrepancies and partial rows (``ROW_LINES``), as a number or as a
+    percentage of all rows."""
+    summed = [sum(each[place] for each in counts) for place in range(5)]
+    total = summed[progress.MATCH] + summed[progress.PARTIAL] + summed[progress.FAIL]
     if not total:
-        return [None, None]
+        return [None] * len(ROW_LINES)
+    shown = [summed[progress.FAILURE], summed[progress.DISCREPANCY], summed[progress.PARTIAL]]
     if measure == "rows":
-        return [fail, partial]
-    return [round(100 * fail / total, 1), round(100 * partial / total, 1)]
+        return shown
+    return [round(100 * value / total, 1) for value in shown]
 
 
 def design_values(counts: list[list[int]]) -> list[float | None]:
@@ -65,8 +72,8 @@ def design_values(counts: list[list[int]]) -> list[float | None]:
         return [None] * 3
     return [
         len(counts),
-        sum(fail == 0 for _match, _partial, fail in counts),
-        sum(partial == fail == 0 for _match, partial, fail in counts),
+        sum(each[progress.FAIL] == 0 for each in counts),
+        sum(each[progress.PARTIAL] == each[progress.FAIL] == 0 for each in counts),
     ]
 
 
@@ -141,14 +148,19 @@ def summary_html(points: list[dict]) -> str:
         '<section id="progress" class="progress">\n  <h2>Progress</h2>\n'
         '  <details class="drilldown" open><summary>Charts</summary>\n'
         "  <p>Every past result, scored with today's rules, so a step is a change in the results "
-        "or the designs, not in how they are judged. Drag across a chart to zoom in; double-click "
+        "or the designs, not in how they are judged. A failing row is a Failure or a "
+        "Discrepancy, as on the pages. Drag across a chart to zoom in; double-click "
         "to show all.</p>\n"
         '  <details class="more"><summary>More detail</summary>Optiland is run only on the designs '
         "made in Zemax; RayCrafter also on its own and the black boxes. The black boxes' "
         "surrogates in Optiland are not counted at any date: Optiland cannot read a black box. "
         "Two patent lenses that Optiland "
-        "0.7.1 refuses count as one failing row each at every date: 0.7.0 read them, but with "
-        "placeholder glass data. The short dips in the number of designs are "
+        "0.7.1 refuses count as one Failure each at every date: 0.7.0 read them, but with "
+        "placeholder glass data. A row that scores again what another row of the same tool "
+        "scores (another view) is not counted at any date. The rows added on 23 December to score "
+        "both tools on the same quantities start there, as each tool had to be run again to make "
+        "them: 66 of RayCrafter's (4 Discrepancies) and 30 of Optiland's (1 Discrepancy). "
+        "The short dips in the number of designs are "
         "designs exported again by a newer RayCrafter and waiting for Zemax to be run on them. "
         "A result too old for today's code is left out "
         "(a few designs, before 4 December).</details>\n"

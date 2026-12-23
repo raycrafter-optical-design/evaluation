@@ -5,8 +5,10 @@ failure). The results of every commit are in git, so the rules in use now can be
 them: the charts then show how the results changed, and not when a rule did (evaluation #225).
 
 ``progress/history.json`` holds the counts of the designs at each commit of ``main`` where any
-count changed (``packed``: only the designs that changed). It is text, and is committed. Two
-commands write it, from the repository root::
+count changed (``packed``: only the designs that changed). It is text, and is committed. A tool's
+counts on a design are ``[match, partial, fail, failure, discrepancy]``: the last two split the
+Fails by severity (``pages/severity.py``; evaluation #225, WP4b), so they always add up to the
+third. Two commands write it, from the repository root::
 
     uv run python -m evaluation_tools.progress            # add the commits since the last one
     uv run python -m evaluation_tools.progress --rescore  # all of them: after a rule changes
@@ -37,7 +39,9 @@ from evaluation_tools.designs import BLACKBOX, FROM_RAYCRAFTER, FROM_ZEMAX, REPO
 HISTORY = Path("progress") / "history.json"
 BRANCH = "origin/main"
 STATUSES = ("match", "partial", "fail")
-ONE_FAIL = (0, 0, 1)  # the counts of a file a tool refuses to load
+# The positions in a tool's counts; the Fails' tiers follow the statuses (``score``)
+MATCH, PARTIAL, FAIL, FAILURE, DISCREPANCY = range(5)
+ONE_FAIL = (0, 0, 1, 1, 0)  # the counts of a file a tool refuses to load: a Failure
 KINDS = (FROM_ZEMAX, FROM_RAYCRAFTER, BLACKBOX)
 # Files a verdict is worked out from; everything else in a design (rays, maps, pictures) is large
 NEEDED_NAMES = ("fields.csv", "template.html")
@@ -138,9 +142,11 @@ def _field(entry: dict) -> tuple:
 
 
 def score(design_dir: Path) -> dict | None:
-    """``{tool: [match, partial, fail]}`` of one design with today's rules; None if its files are
-    too old to score. A design not compared with Zemax yet gives an empty dict."""
+    """``{tool: [match, partial, fail, failure, discrepancy]}`` of one design with today's rules
+    (the Fails split by their severity, ``pages/severity.py``); None if its files are too old to
+    score. A design not compared with Zemax yet gives an empty dict."""
     from evaluation_tools.build_summary import build_design
+    from evaluation_tools.pages import severity
 
     try:
         with contextlib.redirect_stdout(io.StringIO()):
@@ -156,11 +162,18 @@ def score(design_dir: Path) -> dict | None:
     ):
         return None
     own = "surrogate" if design_dir.parent.name == BLACKBOX else "optiland"
-    return {
-        tool: [entry[key][status] for status in STATUSES]
-        for tool, key in (("raycrafter", "raycrafter_counts"), (own, "counts"))
-        if key in entry
-    }
+    scored = {}
+    for tool, key, rows in (
+        ("raycrafter", "raycrafter_counts", "raycrafter_rows"),
+        (own, "counts", "rows"),
+    ):
+        if key in entry:
+            tiers = severity.tier_counts(entry.get(rows, []))
+            counts = [entry[key][status] for status in STATUSES]
+            scored[tool] = counts + [tiers[severity.FAILURE], tiers[severity.DISCREPANCY]]
+            if counts[FAIL] != tiers[severity.FAILURE] + tiers[severity.DISCREPANCY]:
+                raise ValueError(f"{design_dir}: {tool}'s Fails and their tiers differ")
+    return scored
 
 
 def commits_of(root: Path, after: str | None = None, last: str = BRANCH) -> list[tuple[str, str]]:

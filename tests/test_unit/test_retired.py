@@ -414,7 +414,7 @@ def test_the_surrogate_in_optiland_is_retired_on_every_black_box_at_every_date(
     monkeypatch.setattr(blackbox_page, "surrogate_intro", lambda comparison: "")
     monkeypatch.setattr(blackbox_page, "raycrafter_intro", lambda comparison: "")
     (box / "raycrafter_analysis" / "zemax_comparison.json").write_text("{}", "utf-8")
-    assert progress.score(box) == {"raycrafter": [1, 0, 0]}
+    assert progress.score(box) == {"raycrafter": [1, 0, 0, 0, 0]}
     assert calls == [blackbox_page.OPTILAND_NOT_COMPARED]
 
 

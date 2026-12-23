@@ -16,7 +16,8 @@ git-ignored: `publish_pages.py` publishes it to the `gh-pages` branch.
 lightbox.js                click-to-enlarge for every figure (loaded by every page)
 index.html, style.css      landing page (generated: four tiles and the progress charts) and the shared style
 progress_charts.js         draws the progress charts as SVG (landing page and each design's page): zoom, hover, enlarge
-progress/history.json      every past result scored with today's rules, for those charts (evaluation_tools/progress.py)
+progress/history.json      every past result scored with today's rules, for those charts (evaluation_tools/progress.py):
+                           match, partial, fail and the Fails' split into Failures and Discrepancies
 progress/retired.json      comparisons retired as not meaningful (a field far from any realistic use): not scored at
                            any date, by today's pages or by progress.py (evaluation_tools/retired.py)
 designs/<kind>/index.html  each kind's section page (generated); upstream/index.html: upstream issues page
