@@ -1,6 +1,6 @@
 # Zemax reference output: 100mm_TL_biconvex_obj_at_infinity
 
-Written by `evaluation_tools/from_zemax/make_zemax_reference.py` from `100mm_TL_biconvex_obj_at_infinity.zmx` with OpticStudio 24.1.3 on 2026-12-22. Ground truth: do not edit. What each analysis is for is in `../zemax_analyses.md`.
+Written by `evaluation_tools/from_zemax/make_zemax_reference.py` from `100mm_TL_biconvex_obj_at_infinity.zmx` with OpticStudio 24.1.3 on 2026-12-23. Ground truth: do not edit. What each analysis is for is in `../zemax_analyses.md`.
 
 Text files are Zemax's own, as UTF-8 and without the folder of the file. `_curves.csv` and `_grid.csv` are the same plots in full precision. Lengths are in mm unless the column says otherwise; `opd` is in waves; `ErrorCode` and `vignetteCode` are 0 for a ray that gets through.
 
@@ -10,6 +10,8 @@ Steps that failed: 0. Warnings: 0 (see `run.json`).
 |---|
 | `as_exported/field_+0_deg/fft_mtf.txt` |
 | `as_exported/field_+0_deg/fft_mtf_curves.csv` |
+| `as_exported/field_+0_deg/geometric_mtf.txt` |
+| `as_exported/field_+0_deg/geometric_mtf_curves.csv` |
 | `as_exported/field_+0_deg/opd_fan.txt` |
 | `as_exported/field_+0_deg/opd_fan_curves.csv` |
 | `as_exported/field_+0_deg/ray_fan.txt` |
@@ -20,6 +22,8 @@ Steps that failed: 0. Warnings: 0 (see `run.json`).
 | `as_exported/field_+0_deg/zernike_standard.txt` |
 | `as_exported/field_+0p5_deg/fft_mtf.txt` |
 | `as_exported/field_+0p5_deg/fft_mtf_curves.csv` |
+| `as_exported/field_+0p5_deg/geometric_mtf.txt` |
+| `as_exported/field_+0p5_deg/geometric_mtf_curves.csv` |
 | `as_exported/field_+0p5_deg/opd_fan.txt` |
 | `as_exported/field_+0p5_deg/opd_fan_curves.csv` |
 | `as_exported/field_+0p5_deg/ray_fan.txt` |
@@ -30,6 +34,8 @@ Steps that failed: 0. Warnings: 0 (see `run.json`).
 | `as_exported/field_+0p5_deg/zernike_standard.txt` |
 | `as_exported/field_+1_deg/fft_mtf.txt` |
 | `as_exported/field_+1_deg/fft_mtf_curves.csv` |
+| `as_exported/field_+1_deg/geometric_mtf.txt` |
+| `as_exported/field_+1_deg/geometric_mtf_curves.csv` |
 | `as_exported/field_+1_deg/opd_fan.txt` |
 | `as_exported/field_+1_deg/opd_fan_curves.csv` |
 | `as_exported/field_+1_deg/ray_fan.txt` |
@@ -40,6 +46,8 @@ Steps that failed: 0. Warnings: 0 (see `run.json`).
 | `as_exported/field_+1_deg/zernike_standard.txt` |
 | `as_exported/field_+2_deg/fft_mtf.txt` |
 | `as_exported/field_+2_deg/fft_mtf_curves.csv` |
+| `as_exported/field_+2_deg/geometric_mtf.txt` |
+| `as_exported/field_+2_deg/geometric_mtf_curves.csv` |
 | `as_exported/field_+2_deg/opd_fan.txt` |
 | `as_exported/field_+2_deg/opd_fan_curves.csv` |
 | `as_exported/field_+2_deg/ray_fan.txt` |

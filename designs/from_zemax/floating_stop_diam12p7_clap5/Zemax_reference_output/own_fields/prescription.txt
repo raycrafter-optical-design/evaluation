@@ -1,0 +1,265 @@
+System/Prescription Data
+
+File : floating_stop_diam12p7_clap5.zmx
+Title: floating_stop_diam12p7_clap5
+Date : 23/12/2026
+
+
+GENERAL LENS DATA:
+
+Surfaces                : 	               3
+Stop                    : 	               1
+System Aperture         : 	Float By Stop Size = 	12.7
+Fast Semi-Diameters     :	On 
+Field Unpolarized       :	On
+Convert thin film phase to ray equivalent :	On 
+J/E Conversion Method   :	X Axis Reference  
+Glass Catalogs          : 	SCHOTT INFRARED MISC 
+Ray Aiming              :	Real Reference, Cache On
+Robust Ray Aiming       :	On
+X Pupil Shift           :               0
+Y Pupil Shift           :               0
+Z Pupil Shift           :               0
+X Pupil Compress        :               0
+Y Pupil Compress        :               0
+Apodization             : 	Uniform, factor = 	   0.00000E+00
+Reference OPD           :	Exit Pupil  
+Paraxial Rays Setting   :	Ignore Coordinate Breaks  
+Method to Compute F/#   :	Tracing Rays  
+Method to Compute Huygens Integral   : Auto
+Print Coordinate Breaks :	On
+Multi-Threading         :	On
+OPD Modulo 2 Pi         :	Off
+Temperature (C)         : 	    2.00000E+01
+Pressure (ATM)          : 	    1.00000E+00
+Adjust Index Data To Environment  :	Off
+Effective Focal Length  :	        99.33505	(in air at system temperature and pressure)
+Effective Focal Length  :	        99.33505	(in image space)
+Back Focal Length       :	        98.14919
+Total Track             :	             300
+Image Space F/#         :	        3.910829
+Paraxial Working F/#    :	         11.3137
+Working F/#             :	        10.78349
+Image Space NA          :	      0.04415113
+Object Space NA         :	      0.08436482
+Stop Radius             :	            12.7
+Paraxial Image Height   :	         9.57893
+Paraxial Magnification  :	       -1.915786
+Entrance Pupil Diameter :	            25.4
+Entrance Pupil Position :	               0
+Exit Pupil Diameter     :	        25.70689
+Exit Pupil Position     :	        -298.806
+Field Type              : 	Object height in Millimeters
+Maximum Radial Field    :	               5
+Primary Wavelength [µm] :	            0.55
+Angular Magnification   :	       0.9880621
+Lens Units              :	   Millimeters
+Source Units            :	   Watts 
+Analysis Units          :	   Watts/cm^2 
+Afocal Mode Units       :	   milliradians
+MTF Units               :	   cycles/millimeter 
+Include Calculated Data in Session File  :	On 
+Include Calculated Data in Session File  :	On 
+ 
+Fields          : 2
+Field Type              : 	Object height in Millimeters
+ #  	   X-Value     	  Y-Value     	   Weight
+ 1 	      0.000000 	      0.000000 	      1.000000
+ 2 	      0.000000 	      5.000000 	      1.000000
+ 
+Vignetting Factors
+ #     	VDX     	VDY     	VCX     	VCY     	VAN
+ 1 	 0.000000 	 0.000000 	 0.000000 	 0.000000 	 0.000000
+ 2 	 0.000000 	 0.000000 	 0.000000 	 0.000000 	 0.000000
+ 
+Wavelengths     : 1
+Units: µm
+ #       	Value       	Weight
+ 1 	      0.550000 	      1.000000
+ 
+Predicted coordinate ABCD matrix:
+A = 	      -1.968
+B = 	           0
+C = 	           0
+D = 	      -1.968
+ 
+SURFACE DATA SUMMARY:
+
+Surf       	Type        	Radius        	Thickness           	Glass      	  Clear Diam   	  Chip Zone  	  Mech Diam       	   Conic        	Comment
+ OBJ	 STANDARD	       Infinity	            150	                     	            10	             0	            10	              0	 
+ STO	 STANDARD	          102.4	           3.58	                N-BK7	          25.4	             0	          25.4	              0	 LB1676-A front, the stop: fixed semi-diameter (DIAM) 12.7 mm over a clear aperture (CLAP) of 5 mm
+   2	 STANDARD	         -102.4	         296.42	                     	          25.4	             0	          25.4	              0	 
+ IMA	 STANDARD	       Infinity	               	                     	       21.7806	             0	       21.7806	              0	 
+ 
+
+
+SURFACE DATA DETAIL:
+
+Surface OBJ STANDARD 
+
+Surface STO STANDARD LB1676-A front, the stop: fixed semi-diameter (DIAM) 12.7 mm over a clear aperture (CLAP) of 5 mm
+Aperture                 : Circular Aperture
+Minimum Radius           :                0
+Maximum Radius           :                5
+
+Surface   2 STANDARD 
+Aperture                 : Circular Aperture
+Minimum Radius           :                0
+Maximum Radius           :             12.7
+
+Surface IMA STANDARD 
+ 
+EDGE THICKNESS DATA:
+
+Surf           	Edge
+ OBJ 	    150.122143
+ STO 	      2.667256
+   2 	    297.210601
+ IMA 	      0.000000
+ 
+SOLVE AND VARIABLE DATA:
+
+ Semi Diameter   1      : Fixed
+ Semi Diameter   2      : Fixed
+ 
+INDEX OF REFRACTION DATA:
+
+System Temperature:   20.0000 Celsius
+System Pressure   :    1.0000 Atmospheres
+Absolute air index:    1.000273 at wavelength 0.550000 µm
+Index data is relative to air at the system temperature and pressure.
+Wavelengths are measured in air at the system temperature and pressure.
+ 
+Surf                 	 Glass 	   Temp      	Pres  	   0.55000000
+   0 	                       	  20.00 	    1.00  	  1.0000000000	
+   1 	                 N-BK7 	  20.00 	    1.00  	  1.5185223876	 step 0.5 available        
+   2 	                       	  20.00 	    1.00  	  1.0000000000	
+   3 	                       	  20.00 	    1.00  	  1.0000000000	
+ 
+THERMAL COEFFICIENT OF EXPANSION DATA:
+
+Surf                  	 Glass     	   TCE * 10E-6
+  0  	                         	  0.0000000000
+  1  	                 N-BK7   	  7.1000000000	 step 0.5 available        
+  2  	                         	  0.0000000000
+  3  	                         	  0.0000000000
+ 
+GLOBAL VERTEX COORDINATES, ORIENTATIONS, AND ROTATION/OFFSET MATRICES:
+
+Reference Surface: 1
+
+Surf           	R11           	R12            	R13                 	X          	   Tilt X
+               	R21            	R22            	R23                 	Y          	   Tilt Y
+               	R31            	R32            	R33                 	Z          	   Tilt Z
+
+  0 	  1.0000000000 	  0.0000000000 	  0.0000000000 	  0.000000000E+00 	  0.000000000E+00 	
+    	  0.0000000000 	  1.0000000000 	  0.0000000000 	  0.000000000E+00 	  0.000000000E+00
+    	  0.0000000000 	  0.0000000000 	  1.0000000000 	 -1.500000000E+02 	  0.000000000E+00
+
+  1 	  1.0000000000 	  0.0000000000 	  0.0000000000 	  0.000000000E+00 	  0.000000000E+00 	LB1676-A front, the stop: fixed semi-diameter (DIAM) 12.7 mm over a clear aperture (CLAP) of 5 mm
+    	  0.0000000000 	  1.0000000000 	  0.0000000000 	  0.000000000E+00 	  0.000000000E+00
+    	  0.0000000000 	  0.0000000000 	  1.0000000000 	  0.000000000E+00 	  0.000000000E+00
+
+  2 	  1.0000000000 	  0.0000000000 	  0.0000000000 	  0.000000000E+00 	  0.000000000E+00 	
+    	  0.0000000000 	  1.0000000000 	  0.0000000000 	  0.000000000E+00 	  0.000000000E+00
+    	  0.0000000000 	  0.0000000000 	  1.0000000000 	  3.580000000E+00 	  0.000000000E+00
+
+  3 	  1.0000000000 	  0.0000000000 	  0.0000000000 	  0.000000000E+00 	  0.000000000E+00 	
+    	  0.0000000000 	  1.0000000000 	  0.0000000000 	  0.000000000E+00 	  0.000000000E+00
+    	  0.0000000000 	  0.0000000000 	  1.0000000000 	  3.000000000E+02 	  0.000000000E+00
+
+ 
+GLOBAL SURFACE CENTER OF CURVATURE POINTS:
+
+Reference Surface: 1
+
+Surf             	X              	Y              	Z
+  0              	-              	-              	- 	
+  1 	  0.0000000000 	  0.0000000000 	102.4000000000 	LB1676-A front, the stop: fixed semi-diameter (DIAM) 12.7 mm over a clear aperture (CLAP) of 5 mm
+  2 	  0.0000000000 	  0.0000000000 	-98.8200000000 	
+  3              	-              	-              	- 	
+ 
+ELEMENT VOLUME DATA:
+
+For centered elements with plane or spherical circular faces, exact
+volumes are computed by assuming edges are squared up to the larger
+of the front and back radial aperture.
+
+For all other elements, approximate volumes are numerically integrated
+to 0.1% accuracy. Zero volume means the volume cannot be accurately computed.
+
+Single elements that are duplicated in the Lens Data Editor
+for ray tracing purposes may be listed more than once yielding
+incorrect total mass estimates.
+
+                            	 Volume cc   	Density g/cc       	Mass g
+Element surf   1 to 2   	      1.556876 	      2.510000 	      3.907760
+Total Mass:                                           	      3.907760
+ 
+F/# DATA:
+
+F/# calculations consider vignetting factors and ignore surface apertures.
+
+     Wavelength:	     	    0.550000    	
+#	            Field       	Tan       	Sag
+1	           0.0000 mm:	  10.7835 	  10.7835
+2	           5.0000 mm:	  10.7358 	  10.7622
+ 
+CARDINAL POINTS:
+
+Object space positions are measured with respect to surface 1.
+Image space positions are measured with respect to the image surface.
+The index in both the object space and image space is considered.
+
+                                 	Object Space           	Image Space
+W = 	0.550000	(Primary)
+Focal Length          : 	         -99.335048 	          99.335048
+Focal Planes          : 	         -98.149192 	        -198.270808
+Principal Planes      : 	           1.185856 	        -297.605856
+Anti-Principal Planes : 	        -197.484241 	         -98.935759
+Nodal Planes          : 	           1.185856 	        -297.605856
+Anti-Nodal Planes     : 	        -197.484241 	         -98.935759
+ 
+PHYSICAL OPTICS PROPAGATION SETTINGS SUMMARY:
+
+ OBJ STANDARD                    
+Use Rays To Propagate To Next Surface  : Off
+Recompute Pilot Beam                   : Off
+Do Not Rescale Beam Size Using Ray Data: Off
+Use Angular Spectrum Propagator        : Off
+Use X-Axis Reference                   : Off
+Output Pilot Radius                    : Best Fit
+ STO STANDARDLB1676-A front, the st
+Use Rays To Propagate To Next Surface  : Off
+Recompute Pilot Beam                   : Off
+Do Not Rescale Beam Size Using Ray Data: Off
+Use Angular Spectrum Propagator        : Off
+Use X-Axis Reference                   : Off
+Output Pilot Radius                    : Best Fit
+   2 STANDARD                    
+Use Rays To Propagate To Next Surface  : Off
+Recompute Pilot Beam                   : Off
+Do Not Rescale Beam Size Using Ray Data: Off
+Use Angular Spectrum Propagator        : Off
+Use X-Axis Reference                   : Off
+Output Pilot Radius                    : Best Fit
+ IMA STANDARD                    
+Use Rays To Propagate To Next Surface  : Off
+Recompute Pilot Beam                   : Off
+Do Not Rescale Beam Size Using Ray Data: Off
+Use Angular Spectrum Propagator        : Off
+Use X-Axis Reference                   : Off
+Output Pilot Radius                    : Best Fit
+ 
+FILES USED:
+
+Zemax File
+  floating_stop_diam12p7_clap5.zmx
+Glass Catalogs
+  SCHOTT.AGF
+  INFRARED.AGF
+  MISC.AGF
+Coating Data
+  COATING.DAT
+ABg Data
+  ABG_DATA.DAT

@@ -2,7 +2,7 @@ RMS Wave Error vs. Field
 
 File : MPD129-G01-Zemax-ZMX.zmx
 Title: Ø25.4 mm, RFL = 50.8 mm, 90° OAP, Protected Aluminum
-Date : 16/12/2026
+Date : 23/12/2026
 
 
 RMS units are in waves.
@@ -12,7 +12,7 @@ Field is oriented along the +y direction.
 
        Field	   0.5500
     0.000000	   0.0000 
-    0.250000	   4.1080 
-    0.500000	   8.1812 
-    0.750000	  12.2189 
-    1.000000	  16.2209 
+    0.003000	   0.0495 
+    0.006000	   0.0990 
+    0.009000	   0.1485 
+    0.012000	   0.1980 

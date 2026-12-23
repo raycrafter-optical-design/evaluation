@@ -2,7 +2,7 @@ RMS Spot Radius vs. Field
 
 File : MPD269-G01-Zemax-ZMX.zmx
 Title: Ø50.8 mm, RFL = 152.4 mm, 90° OAP, Protected Aluminum
-Date : 16/12/2026
+Date : 23/12/2026
 
 
 RMS units are in µm.
@@ -12,7 +12,7 @@ Field is oriented along the +y direction.
 
        Field	   0.5500
     0.000000	   0.0000 
-    0.250000	  70.4364 
-    0.500000	 139.9769 
-    0.750000	 208.6553 
-    1.000000	 276.5040 
+    0.002250	   0.6380 
+    0.004500	   1.2760 
+    0.006750	   1.9138 
+    0.009000	   2.5516 
