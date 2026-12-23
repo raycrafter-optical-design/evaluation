@@ -145,12 +145,12 @@ def blocked_ray_counts(bench: Bench, design_dir: Path, sweep: dict) -> list[dict
     numbers = zemax.read_table(folder / "fields.csv")
     rays = zemax.rays_by(folder / "rays_at_image.csv", "field")
     found = []
-    for number, field in zip(numbers, sweep["fields"]):
+    # The beams' angles, also where Zemax gives the fields as image heights
+    for number, angle in zip(numbers, sweep["field_angle_deg"]["zemax"]):
         traced = rays[number["field"]]
         zemax_stops = ~through(traced)
         if not zemax_stops.any():
             continue
-        angle = float(field["field_deg"])
         index = comparison.field_index(bench, angle, bench.fields[0].wavelength_nm, 1e-6)
         ours = stopped_at_pupil_points(bench, index, angle, traced["px"], traced["py"])
         found.append(
@@ -263,7 +263,7 @@ def compare(design_dir: Path) -> Path:
     results["figs"] |= psf_figures
     results["figs"] |= strehl_spread_figure(
         [
-            (field["field_deg"], field["strehl"])
+            (field[f"field_{sweep['field_unit']}"], field["strehl"])
             for field in sweep["fields"]
             if isinstance(field.get("strehl"), dict)
         ],

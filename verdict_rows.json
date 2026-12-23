@@ -1337,6 +1337,76 @@
 "result": "match",
 "route_b": 0.02
 },
+"raycrafter|blackbox/FTH100-1064|Chief ray at the image, every field": {
+"delta": 4.816342880076263e-10,
+"result": "match",
+"route_b": 0.0001
+},
+"raycrafter|blackbox/FTH100-1064|Distortion, f-tan and f-theta": {
+"delta": 8.731176446533269e-08,
+"result": "match",
+"route_b": 0.005
+},
+"raycrafter|blackbox/FTH100-1064|Field curvature": {
+"delta": 0.0006673128107151927,
+"result": "match",
+"route_b": 0.01
+},
+"raycrafter|blackbox/FTH100-1064|Field curvature, change from the axis": {
+"delta": 0.0006673375629255851,
+"result": "match",
+"route_b": 0.01
+},
+"raycrafter|blackbox/FTH100-1064|Focal length and f-number": {
+"delta": 5.182709816864417e-08,
+"result": "match",
+"route_b": 0.0001
+},
+"raycrafter|blackbox/FTH100-1064|Grid distortion, largest": {
+"delta": 2.056005143913353e-07,
+"result": "match",
+"route_b": 0.005
+},
+"raycrafter|blackbox/FTH100-1064|MTF plot (one wavelength)": {
+"delta": 0.003893490497388963,
+"result": "match",
+"route_b": 0.005
+},
+"raycrafter|blackbox/FTH100-1064|RMS spot against field": {
+"delta": 0.0,
+"result": "match",
+"route_b": 0.1
+},
+"raycrafter|blackbox/FTH100-1064|RMS wavefront against field": {
+"delta": 0.0006928856783465914,
+"result": "match",
+"route_b": 0.01
+},
+"raycrafter|blackbox/FTH100-1064|Ray fan (tangential), every field": {
+"delta": 1.5223498017746806e-09,
+"result": "match",
+"route_b": 0.0001
+},
+"raycrafter|blackbox/FTH100-1064|Ray fan: pupil points with a ray in one program only, every field": {
+"delta": 0.0,
+"result": "match",
+"route_b": 0.0
+},
+"raycrafter|blackbox/FTH100-1064|Rays at the image, ray by ray: position": {
+"delta": 1.4925494819508088e-09,
+"result": "match",
+"route_b": 0.0001
+},
+"raycrafter|blackbox/FTH100-1064|Rays at the image, ray by ray: slope": {
+"delta": 1.137247948823638e-11,
+"result": "match",
+"route_b": 1e-06
+},
+"raycrafter|blackbox/FTH100-1064|Strehl ratio, every field": {
+"delta": 0.005646655902726949,
+"result": "match",
+"route_b": 0.02
+},
 "raycrafter|blackbox/LSM04-BB|Chief ray at the image, every field": {
 "delta": 2.0831371294605106e-08,
 "result": "match",
@@ -1634,6 +1704,86 @@
 },
 "raycrafter|blackbox/SL50-2P2|Strehl ratio, every field": {
 "delta": 0.0019879067616279666,
+"result": "match",
+"route_b": 0.02
+},
+"raycrafter|blackbox/TL200-2P2|Beam angle of each field (fields given as image heights)": {
+"delta": 0.0,
+"result": "match",
+"route_b": 1e-06
+},
+"raycrafter|blackbox/TL200-2P2|Chief ray at the image, every field": {
+"delta": 5.522437440674821e-08,
+"result": "match",
+"route_b": 0.0001
+},
+"raycrafter|blackbox/TL200-2P2|Distortion, f-tan and f-theta": {
+"delta": 2.3932745912724762e-05,
+"result": "match",
+"route_b": 0.005
+},
+"raycrafter|blackbox/TL200-2P2|Field curvature": {
+"delta": 0.00033196600961704625,
+"result": "match",
+"route_b": 0.01
+},
+"raycrafter|blackbox/TL200-2P2|Field curvature, change from the axis": {
+"delta": 0.0003857377677939089,
+"result": "match",
+"route_b": 0.01
+},
+"raycrafter|blackbox/TL200-2P2|Focal length and f-number": {
+"delta": 2.0660947019912612e-05,
+"result": "match",
+"route_b": 0.0001
+},
+"raycrafter|blackbox/TL200-2P2|Grid distortion, largest": {
+"delta": 2.1319798353736097e-05,
+"result": "match",
+"route_b": 0.005
+},
+"raycrafter|blackbox/TL200-2P2|MTF plot (one wavelength)": {
+"delta": 0.0029405120300003418,
+"result": "match",
+"route_b": 0.005
+},
+"raycrafter|blackbox/TL200-2P2|RMS spot against field": {
+"delta": 0.0,
+"result": "match",
+"route_b": 0.1
+},
+"raycrafter|blackbox/TL200-2P2|RMS spot against focus, every field": {
+"delta": 0.0003432343945032747,
+"result": "match",
+"route_b": 0.1
+},
+"raycrafter|blackbox/TL200-2P2|RMS wavefront against field": {
+"delta": 7.11626252836578e-05,
+"result": "match",
+"route_b": 0.01
+},
+"raycrafter|blackbox/TL200-2P2|Ray fan (tangential), every field": {
+"delta": 4.263215611644e-07,
+"result": "match",
+"route_b": 0.0001
+},
+"raycrafter|blackbox/TL200-2P2|Ray fan: pupil points with a ray in one program only, every field": {
+"delta": 0.0,
+"result": "match",
+"route_b": 0.0
+},
+"raycrafter|blackbox/TL200-2P2|Rays at the image, ray by ray: position": {
+"delta": 4.130336127740646e-07,
+"result": "match",
+"route_b": 0.0001
+},
+"raycrafter|blackbox/TL200-2P2|Rays at the image, ray by ray: slope": {
+"delta": 1.586208891663749e-09,
+"result": "match",
+"route_b": 1e-06
+},
+"raycrafter|blackbox/TL200-2P2|Strehl ratio, every field": {
+"delta": 0.003992708195542982,
 "result": "match",
 "route_b": 0.02
 },

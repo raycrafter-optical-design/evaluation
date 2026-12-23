@@ -174,11 +174,12 @@ def meta_html(design: dict, comparison: dict, run: dict) -> str:
     """The row of small facts under the title."""
     system = comparison["own_fields"]
     surrogate = comparison["surrogate"]
-    fields = ", ".join(f"{field['field_deg']:g}" for field in system["fields"])
+    unit = system["field_unit"]
+    fields = ", ".join(f"{field[f'field_{unit}']:g}" for field in system["fields"])
     parts = [
         *([raycrafter_label(run["versions"])] if "raycrafter_commit" in run["versions"] else []),
         f"λ <b>{system['wavelength_um']:g} µm</b> (primary)",
-        f"fields <b>{fields}°</b>",
+        f"fields <b>{fields}{'°' if unit == 'deg' else ' mm (image height)'}</b>",
         f"surrogate <b>{surrogate['wavelengths_um'][0]:g} to {surrogate['wavelengths_um'][1]:g} "
         "µm</b>",
         f"Zemax <b>{html.escape(run['versions']['opticstudio'])}</b> (our run)",

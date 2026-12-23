@@ -1,14 +1,17 @@
 """The black box surrogate, on a synthetic lens whose answer is known."""
 
+import json
+
 import numpy as np
 import pytest
 
-from evaluation_tools.blackbox import surrogate_file
+from evaluation_tools.blackbox import fit_blackbox, surrogate_file
 from evaluation_tools.blackbox.fit_blackbox import (
     box_length_mm,
     choose_order,
     largest,
     launched,
+    own_field_angles_deg,
     reference_check,
     root_mean_square,
     zemax_blocked,
@@ -214,6 +217,32 @@ def test_the_check_against_zemaxs_reference_rays_runs_and_finds_the_lens_right()
     assert result["rays"] == 3 and result["rays_compared"] == int((~blocked).sum())
     assert result["image_max_mm"] < 1e-6
     assert result["rays_wrongly_passed_or_blocked"] == 0
+
+
+def test_the_files_own_fields_are_the_angles_zemax_was_given(tmp_path, monkeypatch):
+    """TL200-2P2's image heights (mm) were once read as degrees, and FTH100-1064's reference
+    fields as its file's single field on axis: both failed the check against Zemax's rays."""
+    angles = {"field_type": "Angle", "fields": [{"x": 0.0, "y": 0.0}, {"x": 3.0, "y": 4.0}]}
+    heights = {"field_type": "RealImageHeight", "fields": [{"x": 0.0, "y": 11.0}]}
+    assert own_field_angles_deg({"settings_as_authored": angles}) == [0.0, 5.0]
+
+    info = {"settings_as_authored": heights, "field_angles_deg": [3.2]}
+    assert own_field_angles_deg(info) == [3.2]
+    with pytest.raises(ValueError, match="no angles recorded"):
+        own_field_angles_deg({"settings_as_authored": heights, "field_angles_deg": None})
+
+    # Mirrors removed, sampled before the angles were recorded: from the design's settings
+    (tmp_path / "scanner").mkdir()
+    settings = {"own_fields": {"fields_y": [0, 14.14, 20]}}
+    (tmp_path / "scanner" / "zemax_analyses.json").write_text(json.dumps(settings))
+    monkeypatch.setattr(fit_blackbox, "DESIGNS", tmp_path)
+    info = {
+        "name": "scanner",
+        "settings_as_authored": {"field_type": "Angle", "fields": [{"x": 0.0, "y": 0.0}]},
+        "unfolded_before_box": {"surfaces_removed": 11},
+        "field_angles_deg": None,
+    }
+    assert own_field_angles_deg(info) == [0.0, 14.14, 20.0]
 
 
 def test_the_fit_checks_give_the_worst_error_over_the_wavelengths():

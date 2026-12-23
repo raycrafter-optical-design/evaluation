@@ -54,11 +54,38 @@ CLIPPING_ORDER = 4
 # Spread allowed in the box's length as worked out from different rays
 LENGTH_TOLERANCE_MM = 1e-8
 PROVENANCE = "vendor-bbl-derived"
+DESIGNS = Path(__file__).resolve().parents[2] / "designs" / "blackbox"
 # What a surrogate must meet to be taken (evaluation #33: rays within 0.1 um of Zemax's, wave
 # metrics within 0.01 waves), in the whole sampled domain, in the leave-one-out interpolation and
 # against Zemax's own reference rays
 IMAGE_LIMIT_MM = 1e-4
 PATH_LIMIT_WAVES = 1e-2
+
+
+def own_field_angles_deg(info: dict[str, Any]) -> list[float]:
+    """The angles to the axis (degrees) of the lens file's own fields, as Zemax traced them.
+
+    ``settings_as_authored`` has them only where the vendor's file gives angles and the sampler
+    left them alone. ``field_angles_deg`` has them where the file gives image heights (TL200-2P2)
+    or its scan is in mirrors that the sampler removed (FTH100-1064). The FTH100-1064 samples of
+    2026-12-18 were made before the sampler recorded the latter, so for them the angles are read
+    where the sampler took them from: ``own_fields`` of the design's settings.
+
+    Raises
+    ------
+    ValueError
+        If the fields are not angles and the samples do not say which angles were used.
+    """
+    if info.get("field_angles_deg"):
+        return [abs(float(angle)) for angle in info["field_angles_deg"]]
+    if info.get("unfolded_before_box"):
+        settings_file = DESIGNS / info["name"] / "zemax_analyses.json"
+        settings = json.loads(settings_file.read_text(encoding="utf-8"))
+        return [abs(float(angle)) for angle in settings["own_fields"]["fields_y"]]
+    authored = info["settings_as_authored"]
+    if "Angle" not in str(authored.get("field_type", "Angle")):
+        raise ValueError(f"no angles recorded for fields of type {authored['field_type']}")
+    return [math.hypot(field["x"], field["y"]) for field in authored["fields"]]
 
 
 def band_folders(samples: Path) -> list[Path]:
@@ -306,7 +333,7 @@ def fit_wavelength(
 
     authored = info["settings_as_authored"]
     own_radius = entrance_pupil_radius_mm(authored, info["surfaces"])
-    own_sine = math.sin(math.radians(max(math.hypot(f["x"], f["y"]) for f in authored["fields"])))
+    own_sine = math.sin(math.radians(max(own_field_angles_deg(info))))
     test = sets["test"][0]
     own = (np.hypot(test[:, 0], test[:, 1]) <= own_radius) & (
         np.hypot(test[:, 2], test[:, 3]) <= own_sine
@@ -555,7 +582,7 @@ def reference_check(surrogate: Surrogate, info: dict[str, Any], data: Any) -> di
     pupil = data["reference_pupil"]
     authored = info["settings_as_authored"]
     radius = entrance_pupil_radius_mm(authored, info["surfaces"])
-    largest_field_deg = max(math.hypot(f["x"], f["y"]) for f in authored["fields"])
+    largest_field_deg = max(own_field_angles_deg(info))
     to_image_mm = surrogate.image_z_mm - surrogate.output_plane_z_mm
     result = {"rays": 0, "rays_compared": 0, "image_max_mm": 0.0}
     result["rays_wrongly_passed_or_blocked"] = 0

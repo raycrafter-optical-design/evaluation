@@ -86,21 +86,28 @@ def apodization_intensity(op: Any, px: np.ndarray, py: np.ndarray) -> np.ndarray
     return np.broadcast_to(intensity, np.shape(px)).astype(float)
 
 
-def apodization_strehl_reference(op: Any) -> float:
+def apodization_strehl_reference(op: Any, hy: float = 0.0) -> float:
     """The Strehl ratio Optiland gives a perfect pupil with the system's apodization: 1 without.
 
     Optiland normalises its PSFs by a uniform pupil of unit amplitude (``FFTPSF``), Zemax by the
     perfect pupil of the same apodization. The peak of a perfect pupil is the square of the sum of
     its amplitudes, so the ratio of the two references is the square of the mean amplitude over
     the pupil. Dividing Optiland's Strehl ratio by it gives Zemax's meaning.
+
+    Both programs take the reference over the part of the pupil that is lit, so rays stopped at
+    the normalised field ``hy`` are left out of the mean: FTH100-1064's rims stop a fifth of the
+    beam at 20 deg, at its weak edge, and the mean over the whole pupil gave 0.768 for 0.699.
     """
     if getattr(op, "apodization", None) is None:
         return 1.0
     steps = np.linspace(-1.0, 1.0, APODIZATION_GRID_POINTS)
     px, py = np.meshgrid(steps, steps)
     inside = px**2 + py**2 <= 1.0
-    amplitude = np.sqrt(apodization_intensity(op, px[inside], py[inside]))
-    return float(np.mean(amplitude) ** 2)
+    px, py = px[inside], py[inside]
+    amplitude = np.sqrt(apodization_intensity(op, px, py))
+    op.trace_generic(np.zeros_like(px), np.full_like(px, hy), px, py, op.primary_wavelength)
+    lit = to_np(op.surfaces[-1].intensity).ravel() > 0
+    return float(np.mean(amplitude[lit]) ** 2) if lit.any() else float("nan")
 
 
 def same_ray_opd(
@@ -175,7 +182,7 @@ def compare_diffraction(
         transmission = float(to_np(op.surfaces[-1].intensity).ravel()[0])
         row["glass_transmission_optiland"] = transmission
         # The reference of the Strehl ratio: Zemax's has the same absorption and apodization
-        reference = apodization_strehl_reference(op)
+        reference = apodization_strehl_reference(op, hy)
         if reference < 1.0:
             row["strehl_apodization_reference"] = reference
         row["strehl_optiland_fft_over_transmission"] = (

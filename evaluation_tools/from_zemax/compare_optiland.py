@@ -98,19 +98,22 @@ def ray_differences(
     Zemax gives direction cosines reversed after an odd number of mirrors, so directions are
     compared with the sign that makes the chief rays agree. A ray an aperture stops is still
     traced on by both (Zemax marks it with the surface's number, Optiland with no intensity), so
-    positions are compared for every ray, and the spots for the rays that get through.
+    positions are compared for every ray, and the spots for the rays that get through. A ray
+    Zemax lost on the way (an error, ``zemax.rays_by``) has no position to compare; whether
+    Optiland stops it too is counted.
     """
     trace(op, hy, rays["px"], rays["py"], wavelength)
     x, y = local_xy(op, len(op.surfaces) - 1)
     ours_blocked = to_np(op.surfaces[-1].intensity).ravel() <= 0
-    theirs_blocked = rays["vignetteCode"] != 0
+    reaches = rays["reaches_image"]
+    theirs_blocked = (rays["vignetteCode"] != 0) | ~reaches
     through = ~theirs_blocked
     directions = image_directions(op)
     theirs = np.stack([rays["L"], rays["M"], rays["N"]])
     theirs = theirs * np.sign(np.dot(theirs[:, 0], directions[:, 0]))
     return {
-        "position_mm": float(np.max(np.hypot(x - rays["X"], y - rays["Y"]))),
-        "direction_cosine": float(np.max(np.abs(directions - theirs))),
+        "position_mm": float(np.max(np.hypot(x - rays["X"], y - rays["Y"])[reaches])),
+        "direction_cosine": float(np.max(np.abs(directions - theirs)[:, reaches])),
         "rms_spot_same_rays_zemax_mm": rms_about_centroid(rays["X"][through], rays["Y"][through]),
         "rms_spot_same_rays_optiland_mm": rms_about_centroid(x[through], y[through]),
         "rays": int(len(x)),
@@ -302,19 +305,27 @@ def compare_galvo(design_dir: Path, system: str, source: Path, work: Path) -> di
     return {"configurations": rows, "glasses": glasses}
 
 
-def compare_surfaces(op: Any, design_dir: Path, system: str, field: dict) -> dict:
-    """At one field: where each surface is, and how far the rays reach on it."""
+def compare_surfaces(
+    op: Any, design_dir: Path, system: str, field: dict, reaches: np.ndarray
+) -> dict:
+    """At one field: where each surface is, and how far the rays reach on it.
+
+    ``reaches`` says which rays of the last trace Zemax traced to the image: its largest radii
+    are of those only, and it does not count the others as vignetted.
+    """
     folder = zemax.reference_folder(design_dir) / system
     description = json.loads((folder / "system.json").read_text(encoding="utf-8"))
     real = [r["surface"] for r in zemax.traced_surfaces(description)][1:]
     here = [r for r in zemax.read_table(folder / "surfaces.csv") if r["field"] == field["field"]]
     radii = {int(r["surface"]): r["max_radius_mm"] for r in here}
     # the rays of the last trace, which is that of this field
-    ours = [float(np.nanmax(np.hypot(*local_xy(op, i)))) for i in range(1, len(op.surfaces))]
+    ours = [
+        float(np.nanmax(np.hypot(*local_xy(op, i))[reaches])) for i in range(1, len(op.surfaces))
+    ]
     image = here[-1]
     return {
         # Zemax counts the image surface's own aperture only when tracing to its number
-        "blocked_zemax_image_aperture_counted": int(image["vignetted"]),
+        "blocked_zemax_image_aperture_counted": int(image["vignetted"]) + int((~reaches).sum()),
         "ray_radius_worst_difference_mm": max(
             abs(mine - radii[surface]) for mine, surface in zip(ours, real)
         ),
@@ -432,13 +443,15 @@ def compare_fields(
         row["zemax_rms_spot_own_rays_mm"] = area_weighted_rms(traced, intensity=intensity)
         data["spots"][field] = local_xy(op, len(op.surfaces) - 1)
         if has(folder, "surfaces.csv"):
-            row.update(compare_surfaces(op, design_dir, system, number))
+            row.update(compare_surfaces(op, design_dir, system, number, traced["reaches_image"]))
         if opd_asked:
             opd = same_ray_opd(op, hy, traced, strategy=strategy)
             difference = opd - traced["opd"]
             if refusal:  # another reference point: only what is left without piston and tilt
                 difference = zemax.without_piston_and_tilt(difference, traced["px"], traced["py"])
-            row["opd_worst_difference_waves"] = float(np.max(np.abs(difference)))
+            row["opd_worst_difference_waves"] = float(
+                np.max(np.abs(difference[traced["reaches_image"]]))
+            )
             row["zemax_opd_rms_waves"] = zemax.rms_opd_waves(traced)
             row["rms_wavefront_zemax_waves"] = number["rms_wavefront_centroid_waves"]
             row["rms_wavefront_optiland_opd_waves"] = rms_wavefront(op, hy, strategy=strategy)
@@ -452,7 +465,7 @@ def compare_fields(
         result["fields"].append(row)
 
     if scanned:
-        scan = zemax.read_table(folder / "field_scan.csv")
+        scan = zemax.field_scan(folder / "field_scan.csv")
         data["scan"] = {key: zemax.column(scan, key) for key in scan[0]}
         result["scan"] = compare_scan(op, data, wavefront_asked, strategy)
     result["other_wavelengths"] = compare_wavelengths(op, folder, values, largest, wavefront_asked)
@@ -481,19 +494,19 @@ def compare_wavelengths(
         if not (rays_path.exists() and scan_path.exists()):
             continue
         rays = zemax.rays_by(rays_path, "field")
-        fields = {
-            row["field"]: row["field_y_deg"] for row in zemax.read_table(folder / "fields.csv")
-        }
+        numbers = zemax.read_table(folder / "fields.csv")
+        unit = zemax.field_unit(numbers)  # degrees, or mm of image height
+        fields = {row["field"]: row[f"field_y_{unit}"] for row in numbers}
         worst = max(
             ray_differences(op, fields[field] / largest, traced, wavelength)["position_mm"]
             for field, traced in rays.items()
         )
-        scan = zemax.read_table(scan_path)
-        heights = [row["field_y_deg"] / largest for row in scan]
+        scan = zemax.field_scan(scan_path)
+        heights = [row[f"field_y_{unit}"] / largest for row in scan]
         row = {
             "wavelength_um": wavelength,
             "ray_position_worst_difference_mm": worst,
-            "field_deg": [row["field_y_deg"] for row in scan],
+            f"field_{unit}": [row[f"field_y_{unit}"] for row in scan],
             "rms_spot_mm": {
                 "zemax": zemax.column(scan, "rms_spot_centroid_mm").tolist(),
                 "optiland_rays": [rms_spot(op, hy, wavelength) for hy in heights],
@@ -626,16 +639,25 @@ def compare_field_curvature(op: Any, folder: Path, data: dict, largest: float) -
     curve = zemax.curves(folder / "field_curvature_distortion_f_tan_curves.csv")
     angles, zemax_tangential = curve["Tan Shift"]
     _, zemax_sagittal = curve["Sag Shift"]
+    fields = angles / largest  # normalised, as Optiland takes them
+    if data.get("unit") == "mm" and zemax.axis_in_degrees(
+        folder / "field_curvature_distortion_f_tan_curves.csv"
+    ):
+        # Fields given as real image heights, drawn against the angle: back to the height of each
+        # angle, which Zemax's own f-tan distortion of the same rays gives
+        percent = curve["Distortion"][1]
+        heights = np.tan(np.radians(angles)) * (1.0 + percent / 100.0)
+        fields = heights / heights[-1]
     # At the primary wavelength, as Zemax's plot is (the default's first wavelength is not the
     # primary one in every file: organgrinder_75mm_scan_lens's 0.78 um shifted it by 0.12 mm).
     own = analysis.FieldCurvature(
         op, wavelengths=[op.primary_wavelength], num_points=len(angles)
     ).data[0]
     tangential, sagittal = [], []
-    for angle in angles:
+    for hy in fields:
         shifts = []
         for px, py, row in ((0.0, 1e-4, 1), (1e-4, 0.0, 0)):
-            trace(op, angle / largest, np.array([-px, px]), np.array([-py, py]))
+            trace(op, hy, np.array([-px, px]), np.array([-py, py]))
             x, y = local_xy(op, len(op.surfaces) - 1)
             z = local_z(op)
             direction = image_directions(op)
