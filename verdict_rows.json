@@ -1783,7 +1783,7 @@
 "route_b": 0.0001
 },
 "raycrafter|from_raycrafter/100mm_TL_biconvex_obj_at_infinity|Geometric MTF, every field": {
-"delta": 0.006584544489348575,
+"delta": 0.011460842056416022,
 "result": "partial",
 "route_b": 0.005
 },
@@ -2278,8 +2278,8 @@
 "route_b": 0.0001
 },
 "raycrafter|from_raycrafter/Galilean_telescope|Geometric MTF, every field": {
-"delta": 0.12709636295487048,
-"result": "fail",
+"delta": 0.005785773279092493,
+"result": "partial",
 "route_b": 0.005
 },
 "raycrafter|from_raycrafter/Galilean_telescope|Grid distortion, largest": {
@@ -3313,8 +3313,8 @@
 "route_b": 0.0001
 },
 "raycrafter|from_raycrafter/asphere_AL7560|Geometric MTF, every field": {
-"delta": 0.47040962267242414,
-"result": "fail",
+"delta": 0.014728395083254409,
+"result": "partial",
 "route_b": 0.005
 },
 "raycrafter|from_raycrafter/asphere_AL7560|Grid distortion, largest": {
@@ -4348,8 +4348,8 @@
 "route_b": 1e-09
 },
 "raycrafter|from_raycrafter/curved_mirror_sphere_f5|Geometric MTF, every field": {
-"delta": 0.10021634207824537,
-"result": "fail",
+"delta": 0.008841196464649315,
+"result": "partial",
 "route_b": 0.005
 },
 "raycrafter|from_raycrafter/curved_mirror_sphere_f5|Grid distortion, largest": {
@@ -7098,8 +7098,8 @@
 "route_b": 0.0001
 },
 "raycrafter|from_raycrafter/ideal_lens_behind_aberrated_singlet|Geometric MTF, every field": {
-"delta": 0.09819926756639763,
-"result": "fail",
+"delta": 0.019366866797068227,
+"result": "partial",
 "route_b": 0.005
 },
 "raycrafter|from_raycrafter/ideal_lens_behind_aberrated_singlet|Grid distortion, largest": {
@@ -7803,8 +7803,8 @@
 "route_b": 0.0001
 },
 "raycrafter|from_raycrafter/keplerian_telescope|Geometric MTF, every field": {
-"delta": 0.2746356723330322,
-"result": "fail",
+"delta": 0.01662068808550632,
+"result": "partial",
 "route_b": 0.005
 },
 "raycrafter|from_raycrafter/keplerian_telescope|Grid distortion, largest": {
@@ -8563,7 +8563,7 @@
 "route_b": 1e-09
 },
 "raycrafter|from_raycrafter/oap_built_90deg|Geometric MTF, every field": {
-"delta": 0.7183322954272243,
+"delta": 0.049563483983249626,
 "result": "fail",
 "route_b": 0.005
 },
@@ -8773,7 +8773,7 @@
 "route_b": 1e-09
 },
 "raycrafter|from_raycrafter/oap_stop_pivot_MPD129|Geometric MTF, every field": {
-"delta": 0.7304932624577912,
+"delta": 0.06502887528663519,
 "result": "fail",
 "route_b": 0.005
 },
@@ -11113,8 +11113,8 @@
 "route_b": 1e-09
 },
 "raycrafter|from_raycrafter/sct_8in_f10_flat_corrector|Geometric MTF, every field": {
-"delta": 0.5340159477640938,
-"result": "fail",
+"delta": 0.006177048483364918,
+"result": "partial",
 "route_b": 0.005
 },
 "raycrafter|from_raycrafter/sct_8in_f10_flat_corrector|Grid distortion, largest": {
@@ -13293,7 +13293,7 @@
 "route_b": 0.0001
 },
 "raycrafter|from_zemax/thorlabs_oap_MPD129-G01|Geometric MTF, every field": {
-"delta": 0.01069156678413119,
+"delta": 0.010689349647553525,
 "result": "partial",
 "route_b": 0.005
 },
@@ -13373,7 +13373,7 @@
 "route_b": 0.0001
 },
 "raycrafter|from_zemax/thorlabs_oap_MPD269-G01|Geometric MTF, every field": {
-"delta": 0.004670341940803957,
+"delta": 0.004661079508556765,
 "result": "match",
 "route_b": 0.005
 },

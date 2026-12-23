@@ -156,9 +156,9 @@
     "geometric_instead": "Too aberrated for a diffraction MTF (555 nm): geometric"
    },
    "geometric_mtf": {
-    "tangential": 0.002663739580350751,
-    "frequencies_compared": 70,
-    "sagittal": 0.0026637395803508603
+    "tangential": 0.004103166309592329,
+    "frequencies_compared": 100,
+    "sagittal": 0.0041031663095923345
    }
   },
   {
@@ -247,9 +247,9 @@
     "geometric_instead": "Too aberrated for a diffraction MTF (555 nm): geometric"
    },
    "geometric_mtf": {
-    "tangential": 0.0015181788546515338,
-    "frequencies_compared": 70,
-    "sagittal": 0.0035818238998618374
+    "tangential": 0.0034795603960259434,
+    "frequencies_compared": 100,
+    "sagittal": 0.005583676893713162
    }
   },
   {
@@ -338,9 +338,9 @@
     "geometric_instead": "Too aberrated for a diffraction MTF (555 nm): geometric"
    },
    "geometric_mtf": {
-    "tangential": 0.0026856803159341566,
-    "frequencies_compared": 70,
-    "sagittal": 0.0026943420576290046
+    "tangential": 0.003471725599704323,
+    "frequencies_compared": 100,
+    "sagittal": 0.004131504369452227
    }
   },
   {
@@ -429,9 +429,9 @@
     "geometric_instead": "Too aberrated for a diffraction MTF (555 nm): geometric"
    },
    "geometric_mtf": {
-    "tangential": 0.0008205353660343251,
-    "frequencies_compared": 72,
-    "sagittal": 0.006584544489348575
+    "tangential": 0.0034341619924744826,
+    "frequencies_compared": 100,
+    "sagittal": 0.011460842056416022
    }
   }
  ],

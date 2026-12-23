@@ -121,14 +121,13 @@ with its own ray grid (#256), so Zemax is asked again, with finer settings, befo
 No ZOS-API setting for the frequency step is known here (the script sets none): Zemax chooses it. In
 every Geometric MTF it has made here (12 designs), the step is the smallest 1, 2 or 5 times a power
 of ten that is at least a hundredth of the maximum frequency. So 44 cycles/mm should give a step of
-0.5 cycles/mm and 88 frequencies (before: 2 and 100).
+0.5 cycles/mm and 88 frequencies (before: 2 and 100). It did.
 
 **Expected:** if Zemax's coarse sampling caused the Fails, its new curve comes within 0.03 of
 RayCrafter's at every field, as the pass rule above asks. If it is still more than 0.03 away, the
 cause is not the sampling, and #256 stays open. The settings changed, so `--pending` runs the whole
-design again; nothing else was changed, so the other analyses should repeat. No verdict changes
-until that run.
+design again; nothing else was changed, so the other analyses should repeat. The result is below.
 
-## Result: Zemax run of 2026-12-23 (eb40f33ac), RayCrafter dev 54b0ced7
+## Result: Zemax's re-run of 2026-12-23 (b4adadd7b), RayCrafter dev 54b0ced7
 
-**The pass fails at every field.** At Zemax's own frequencies (every 2 cycles/mm), RayCrafter's geometric MTF is up to 0.082, 0.068 and 0.044 from Zemax's at 0, 5 and 10 degrees, worst at 2 cycles/mm (on the axis RayCrafter 0.767, Zemax 0.685, Zemax's FFT MTF 0.775). Scored: 0.0982, 0.0904 and 0.0828. The row Fails. Cause not located ([evaluation #256](https://github.com/raycrafter-optical-design/evaluation/issues/256)): Zemax computes its Geometric MTF at only 80 to 100 round steps up to `mtf_max_per_mm`, and where it differs, Zemax's own FFT MTF is mostly nearer RayCrafter's. RayCrafter's curve does not change with a finer pupil grid (129 to 513 rays across).
+**The pass holds at every field.** At Zemax's frequencies (every 0.5 cycles/mm to 44), RayCrafter's geometric MTF is within 0.0029, 0.0046 and 0.0194 of Zemax's at 0, 5 and 10 degrees (10 degrees, tangential, 0.5 cycles/mm: 0.927 against 0.908). The row "Geometric MTF, every field" is Partial against the MTF's 0.005 match limit. Scored at Zemax's own frequencies (its `geometric_mtf.txt`), as far as RayCrafter's curve goes, as the pass rule says; before, the row used Zemax's plot series between them. Zemax's first run (eb40f33ac: every 2 cycles/mm to 200, 128 x 128 rays) was 0.082, 0.068 and 0.044 away at its own frequencies (scored 0.0982), so that Fail was Zemax's coarse sampling ([evaluation #256](https://github.com/raycrafter-optical-design/evaluation/issues/256)).

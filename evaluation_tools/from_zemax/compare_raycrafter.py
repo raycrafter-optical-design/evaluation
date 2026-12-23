@@ -446,14 +446,6 @@ def compare_mtf(result: Any, theirs: dict) -> dict:
         return {"none": result.unavailable_reason or "empty, with no reason given"}
     if is_geometric(result):  # never against Zemax's FFT or Huygens MTF (raycrafter #551, WP8)
         return instead_of_diffraction(result)
-    return compare_geometric_mtf(result, theirs)
-
-
-def compare_geometric_mtf(result: Any, theirs: dict) -> dict:
-    """As ``compare_mtf``, for any MTF RayCrafter gives, its geometric one included: the caller
-    pairs a geometric MTF with Zemax's Geometric MTF (``geometric_mtf.geometric_mtf_entry``)."""
-    if not len(result.frequency):
-        return {"none": result.unavailable_reason or "empty, with no reason given"}
     differences = {}
     for name in ("tangential", "sagittal"):
         frequency, values = theirs[name.capitalize()]
@@ -800,7 +792,7 @@ def compare_fields(bench: Bench, design_dir: Path, system: str | None = None) ->
                     )
         # RayCrafter's geometric MTF only against Zemax's Geometric MTF (raycrafter #551, WP8).
         geometric = geometric_mtf_entry(
-            bench, index, details, run["settings"], is_geometric(ours_mtf), compare_geometric_mtf
+            bench, index, details, run["settings"], is_geometric(ours_mtf)
         )
         if geometric:
             entry["geometric_mtf_worst_difference"] = geometric

@@ -81,13 +81,30 @@ GEOMETRIC_MTF_RERUN = (
     "chooses it. In every Geometric MTF it has made here (12 designs), the step is the "
     "smallest 1, 2 or 5 times a power of ten that is at least a hundredth of the maximum "
     "frequency. So 15 cycles/mm should give a step of 0.2 cycles/mm and 75 frequencies "
-    "(before: 2 and 85).",
+    "(before: 2 and 85). It did.",
     "",
     "**Expected:** if Zemax's coarse sampling caused the Fails, its new curve comes within "
     "0.03 of RayCrafter's at every field, as the pass rule above asks. If it is still more "
     "than 0.03 away, the cause is not the sampling, and #256 stays open. The settings "
     "changed, so `--pending` runs the whole design again; nothing else was changed, so the "
-    "other analyses should repeat. No verdict changes until that run.",
+    "other analyses should repeat. The result is below.",
+)
+# The flat plate's result on Zemax's re-run (evaluation #256), for zemax_analyses.md.
+GEOMETRIC_MTF_RESULT = (
+    "## Result: Zemax's re-run of 2026-12-23 (b4adadd7b), RayCrafter dev 54b0ced7",
+    "",
+    (
+        "**The pass holds at both fields.** At Zemax's frequencies (every 0.2 cycles/mm to 15; "
+        "RayCrafter's curve ends at 5.7, so 28 are compared), RayCrafter's geometric MTF is "
+        "within 0.0062 and 0.0056 of Zemax's at 0 and 0.25 degrees. The row \"Geometric MTF, every "
+        "field\" is Partial against the MTF's 0.005 match limit. Scored at Zemax's own frequencies "
+        "(its `geometric_mtf.txt`), as far as RayCrafter's curve goes, as the pass rule says; "
+        "before, the row used Zemax's plot series between them. Zemax's first run (eb40f33ac: "
+        "every 2 cycles/mm to 170, 128 x 128 rays) had no point below 2 cycles/mm, where "
+        "RayCrafter's curve already falls to 0.30, and was 0.064 and 0.065 away at its own "
+        "frequencies (scored 0.5340), so that Fail was Zemax's coarse sampling ([evaluation "
+        "#256](https://github.com/raycrafter-optical-design/evaluation/issues/256))."
+    ),
 )
 
 
@@ -429,6 +446,8 @@ def markdown(telescope: Telescope, numbers: dict[str, float]) -> str:
             "frequencies up to Zemax's last, both azimuths, at those fields.",
             "",
             *GEOMETRIC_MTF_RERUN,
+            "",
+            *GEOMETRIC_MTF_RESULT,
         ]
     if telescope.optimise:
         lines += [

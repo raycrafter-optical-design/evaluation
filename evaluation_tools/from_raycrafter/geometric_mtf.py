@@ -11,7 +11,8 @@ FFT or Huygens MTF works out, so:
   comparison records ``geometric_instead`` (RayCrafter's own note), not a difference from
   Zemax's FFT or Huygens MTF (``instead_of_diffraction``);
 * RayCrafter's geometric MTF is compared with Zemax's Geometric MTF where the run has one made
-  with "Multiply by diffraction limit", as RayCrafter's is (``geometric_mtf_entry``);
+  with "Multiply by diffraction limit", as RayCrafter's is (``geometric_mtf_entry``), at Zemax's
+  own frequencies (``at_zemax_frequencies``, evaluation #256);
 * where RayCrafter gives its geometric MTF and the run has no such Zemax Geometric MTF, the entry
   says why it is not compared (``not_compared``), and the page shows a row with no verdict.
 
@@ -23,10 +24,11 @@ from __future__ import annotations
 
 import copy
 from pathlib import Path
-from typing import TYPE_CHECKING, Any, Callable
+from typing import TYPE_CHECKING, Any
 
 import numpy as np
 
+from evaluation_tools.differences import worst_absolute
 from evaluation_tools.from_zemax import zemax_reference as zemax
 
 if TYPE_CHECKING:  # the pages read this module's names without RayCrafter
@@ -42,6 +44,8 @@ NOT_MULTIPLIED = (
     "geometric MTF applies"
 )
 ZEMAX_FILE = "geometric_mtf_curves.csv"
+# Zemax's Geometric MTF as it printed it, at its own frequencies: what is scored (#256).
+ZEMAX_TEXT_FILE = "geometric_mtf.txt"
 # Zemax's MTFs with diffraction, whose comparison a geometric MTF of RayCrafter's stands in for
 ZEMAX_MTF_FILES = ("fft_mtf_curves.csv", "huygens_mtf_curves.csv", ZEMAX_FILE)
 INSTEAD_TEXT = "RayCrafter's geometric MTF, too aberrated for a diffraction MTF"
@@ -86,13 +90,50 @@ def multiplied_by_diffraction_limit(settings: dict) -> bool:
     return isinstance(plan, dict) and bool(plan.get("multiply_by_diffraction_limit"))
 
 
+def at_zemax_frequencies(result: Any, zemax_table: dict) -> dict[str, Any]:
+    """Worst difference of RayCrafter's geometric MTF from Zemax's at Zemax's own frequencies.
+
+    The pass rule in each ``zemax_analyses.md`` asks for agreement "at every one of its
+    frequencies": the frequencies of Zemax's text output (``geometric_mtf.txt``), not its plot
+    series, which is drawn between them (evaluation #256). RayCrafter's curve is read at each of
+    them by straight lines between its own points, which lie closer together there than Zemax's
+    on every design compared. Only Zemax's frequencies up to RayCrafter's last are compared: past
+    it RayCrafter gives no number (``as_far_as_given``), which is not a difference.
+
+    Parameters
+    ----------
+    result : MtfResult
+        RayCrafter's geometric MTF, as far as it gives it.
+    zemax_table : dict
+        Zemax's table (``zemax_reference.mtf_text``). Zemax prints a signed number; its size is
+        the MTF, as RayCrafter's is.
+
+    Returns
+    -------
+    dict
+        ``tangential`` and ``sagittal`` (worst absolute difference), ``frequencies_compared``
+        (Zemax's frequencies compared, not counting 0), or ``none`` with RayCrafter's reason
+        where it gives no curve.
+    """
+    frequency = np.asarray(result.frequency, dtype=float)
+    if not frequency.size:
+        return {"none": result.unavailable_reason or "empty, with no reason given"}
+    differences: dict[str, Any] = {}
+    for name in ("tangential", "sagittal"):
+        zemax_frequency, zemax_values = zemax_table[name.capitalize()]
+        inside = zemax_frequency <= frequency[-1]
+        ours = np.interp(zemax_frequency[inside], frequency, getattr(result, name))
+        differences[name] = worst_absolute(ours, np.abs(zemax_values[inside]))
+        differences["frequencies_compared"] = int(np.count_nonzero(zemax_frequency[inside] > 0))
+    return differences
+
+
 def geometric_mtf_entry(
     bench: Bench,
     index: int,
     details: Path,
     settings: dict,
     gave_geometric: bool,
-    compare: Callable[[Any, dict], dict],
 ) -> dict[str, Any]:
     """RayCrafter's geometric MTF of one field against Zemax's Geometric MTF.
 
@@ -108,20 +149,19 @@ def geometric_mtf_entry(
         The settings the Zemax run used (``run.json``'s ``settings``).
     gave_geometric : bool
         Whether RayCrafter gave its geometric MTF at this field when asked for its MTF.
-    compare : callable
-        The caller's comparison of an MTF result with Zemax's curves (worst difference by
-        azimuth).
 
     Returns
     -------
     dict
-        The comparison where Zemax has a Geometric MTF made with "Multiply by diffraction
-        limit"; else, where RayCrafter gave its geometric MTF, ``not_compared`` and the reason;
-        else empty (no row), as also where Zemax made no MTF at the field.
+        The comparison at Zemax's own frequencies (``at_zemax_frequencies``) where Zemax has a
+        Geometric MTF made with "Multiply by diffraction limit"; else, where RayCrafter gave its
+        geometric MTF, ``not_compared`` and the reason; else empty (no row), as also where Zemax
+        made no MTF at the field.
     """
-    path = details / ZEMAX_FILE
+    path = details / ZEMAX_TEXT_FILE
     if path.exists() and multiplied_by_diffraction_limit(settings):
-        return compare(as_far_as_given(bench.mtf(index, geometric=True)), zemax.curves(path))
+        ours = as_far_as_given(bench.mtf(index, geometric=True))
+        return at_zemax_frequencies(ours, zemax.mtf_text(path))
     # Only where Zemax was asked for an MTF at the field: where it made none (an authored file's
     # field no MTF is compared at), there is no MTF row to say anything in.
     zemax_has_mtf = any((details / name).exists() for name in ZEMAX_MTF_FILES)

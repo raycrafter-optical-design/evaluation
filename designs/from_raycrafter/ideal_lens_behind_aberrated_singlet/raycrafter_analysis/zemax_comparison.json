@@ -226,9 +226,9 @@
     "geometric_instead": "Too aberrated for a diffraction MTF (555 nm): geometric"
    },
    "geometric_mtf": {
-    "tangential": 0.09819926756639741,
-    "frequencies_compared": 93,
-    "sagittal": 0.09819926756639763
+    "tangential": 0.0029247974849939355,
+    "frequencies_compared": 57,
+    "sagittal": 0.0029247974849939424
    }
   },
   {
@@ -371,9 +371,9 @@
     "geometric_instead": "Too aberrated for a diffraction MTF (555 nm): geometric"
    },
    "geometric_mtf": {
-    "tangential": 0.04872925525968552,
-    "frequencies_compared": 69,
-    "sagittal": 0.0903846112948562
+    "tangential": 0.0035431331046650028,
+    "frequencies_compared": 44,
+    "sagittal": 0.004610234446760717
    }
   },
   {
@@ -522,9 +522,9 @@
     "not_comparable": "Zemax says its sampling is too low at this field"
    },
    "geometric_mtf": {
-    "tangential": 0.08284541232732157,
-    "frequencies_compared": 60,
-    "sagittal": 0.04619306027760439
+    "tangential": 0.019366866797068227,
+    "frequencies_compared": 30,
+    "sagittal": 0.00532142496579413
    }
   }
  ],

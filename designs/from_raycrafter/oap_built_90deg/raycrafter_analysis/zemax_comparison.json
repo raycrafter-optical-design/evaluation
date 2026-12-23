@@ -285,13 +285,9 @@
      "raycrafter": 816.9276729671433
     },
     "geometric": {
-     "tangential": 0.010691932929615677,
-     "frequencies_compared": 100,
-     "sagittal": 0.00898997639668242,
-     "cutoff_per_mm": {
-      "zemax": 816.0974775386328,
-      "raycrafter": 816.9276729671433
-     }
+     "tangential": 0.0047451535804710065,
+     "frequencies_compared": 6,
+     "sagittal": 2.5982465023388635e-05
     }
    },
    "all_wavelengths_mtf": {
@@ -303,23 +299,15 @@
      "raycrafter": 816.9276729671433
     },
     "geometric": {
-     "tangential": 0.010691932929615677,
-     "frequencies_compared": 100,
-     "sagittal": 0.00898997639668242,
-     "cutoff_per_mm": {
-      "zemax": 816.0974775386328,
-      "raycrafter": 816.9276729671433
-     }
+     "tangential": 0.0047451535804710065,
+     "frequencies_compared": 6,
+     "sagittal": 2.5982465023388635e-05
     }
    },
    "geometric_mtf": {
-    "tangential": 0.010691932929615455,
+    "tangential": 0.004820352098074521,
     "frequencies_compared": 100,
-    "sagittal": 0.008989976396682448,
-    "cutoff_per_mm": {
-     "zemax": 816.0974775386328,
-     "raycrafter": 816.9276729671433
-    }
+    "sagittal": 2.2812993406340354e-05
    }
   },
   {
@@ -537,13 +525,9 @@
     "geometric_instead": "Too aberrated for a diffraction MTF (550 nm): geometric"
    },
    "geometric_mtf": {
-    "tangential": 0.610750528579454,
-    "frequencies_compared": 100,
-    "sagittal": 0.7183322954272243,
-    "cutoff_per_mm": {
-     "zemax": 822.9437621778231,
-     "raycrafter": 22.47078485172687
-    }
+    "tangential": 0.01237169972047314,
+    "frequencies_compared": 44,
+    "sagittal": 0.049563483983249626
    }
   }
  ],

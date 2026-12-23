@@ -13,6 +13,7 @@ from evaluation_tools.from_raycrafter.geometric_mtf import (
     NOT_COMPARED,
     NOT_MULTIPLIED,
     NOT_YET_RUN,
+    at_zemax_frequencies,
     geometric_mtf_entry,
 )
 from evaluation_tools.from_raycrafter.strehl_evidence import strehl_bound_of
@@ -77,11 +78,24 @@ def test_a_geometric_mtf_is_never_compared_with_zemaxs_fft_mtf(tmp_path):
     assert compare_mtf(FakeBench().mtf(0), theirs)["tangential"] == pytest.approx(0.2)
 
 
-def test_raycrafters_geometric_mtf_is_scored_against_zemaxs_geometric_mtf(tmp_path):
-    from evaluation_tools.from_zemax.compare_raycrafter import compare_geometric_mtf
+def write_text_table(folder, rows):
+    """A Zemax ``geometric_mtf.txt``: its header, then ``(frequency, tangential, sagittal)``."""
+    lines = [
+        "Polychromatic Geometric MTF",
+        "",
+        "Spatial Frequency units are cycles per mm.",
+        "Modulation is relative to 1.0.",
+        "",
+        "Field: 1.0000 (deg)",
+        "Spatial Frequency\t  Tangential\t    Sagittal",
+    ]
+    lines += [f"{f:17.6f}\t{t:12.6f}\t{s:12.6f}" for f, t, s in rows]
+    (folder / "geometric_mtf.txt").write_text("\n".join(lines) + "\n", encoding="utf-8")
 
+
+def test_raycrafters_geometric_mtf_is_scored_against_zemaxs_geometric_mtf(tmp_path):
     def entry(bench, settings, gave):
-        return geometric_mtf_entry(bench, 1, tmp_path, settings, gave, compare_geometric_mtf)
+        return geometric_mtf_entry(bench, 1, tmp_path, settings, gave)
 
     # No Zemax Geometric MTF: nothing where RayCrafter gave its diffraction MTF, and "not yet
     # run" where it gave its geometric one
@@ -90,13 +104,46 @@ def test_raycrafters_geometric_mtf_is_scored_against_zemaxs_geometric_mtf(tmp_pa
     write_curves(tmp_path, 0.0, "fft_mtf_curves.csv")
     assert entry(FakeBench(True), MULTIPLIED, True) == {NOT_COMPARED: NOT_YET_RUN}
     write_curves(tmp_path, 0.02)
+    write_text_table(tmp_path, [(f, 1 - f / 10 + 0.02, 1 - f / 10 + 0.02) for f in range(9)])
     found = entry(FakeBench(), MULTIPLIED, False)
-    assert found == pytest.approx({"tangential": 0.02, "sagittal": 0.02})
+    assert found == pytest.approx({"tangential": 0.02, "sagittal": 0.02, "frequencies_compared": 8})
     # Zemax's made without "Multiply by diffraction limit" is not RayCrafter's quantity
     assert entry(FakeBench(), {"sampling": {"geometric_mtf": True}}, False) == {}
     assert entry(FakeBench(True), {"sampling": {"geometric_mtf": True}}, True) == {
         NOT_COMPARED: NOT_MULTIPLIED
     }
+
+
+def test_the_geometric_mtf_is_scored_at_zemaxs_own_frequencies_not_its_plot(tmp_path):
+    """Evaluation #256: Zemax's plot series is drawn between its frequencies (and clipped at 0),
+    so a gap between them is not Zemax's. Only the frequencies of its text output are scored,
+    with the size of its signed number, and only as far as RayCrafter's curve goes."""
+    # The plot series is 0.5 off RayCrafter's line between Zemax's points; the table is not.
+    write_curves(tmp_path, 0.5)
+    write_text_table(
+        tmp_path,
+        [(0.0, 1.0, 1.0), (4.0, 0.61, 0.6), (8.0, -0.2, 0.2), (12.0, 0.9, 0.9)],
+    )
+    found = geometric_mtf_entry(FakeBench(), 1, tmp_path, MULTIPLIED, False)
+    # 4 c/mm: 0.6 against 0.61; 8 c/mm: 0.2 against |-0.2|; 12 c/mm is past RayCrafter's last
+    # frequency (10), where it gives no number, so 0.9 is not compared.
+    assert found == pytest.approx({"tangential": 0.01, "sagittal": 0.0, "frequencies_compared": 2})
+    # RayCrafter gives no curve: its reason
+    empty = FakeBench().mtf(0)
+    empty.frequency = np.array([])
+    empty.unavailable_reason = "no light"
+    assert at_zemax_frequencies(empty, zemax.mtf_text(tmp_path / "geometric_mtf.txt")) == {
+        "none": "no light"
+    }
+
+
+def test_zemaxs_mtf_text_is_read_at_its_own_frequencies(tmp_path):
+    write_text_table(tmp_path, [(0.0, 1.0, 1.0), (0.5, 0.932808, -0.0779)])
+    table = zemax.mtf_text(tmp_path / "geometric_mtf.txt")
+    frequency, sagittal = table["Sagittal"]
+    assert frequency.tolist() == [0.0, 0.5]
+    assert sagittal.tolist() == [1.0, -0.0779]  # as printed: signed
+    assert table["Tangential"][1][1] == pytest.approx(0.932808)
 
 
 def test_the_geometric_mtf_rows():
