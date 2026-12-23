@@ -35,7 +35,7 @@ from evaluation_tools.pages.not_working_box import AGAINST_OUR_RUN, box_html
 from evaluation_tools.pages.output import write_page
 from evaluation_tools.pages.progress_section import insert_design_progress
 from evaluation_tools.pages.upstream_links import link_upstream_issues
-from evaluation_tools.raycrafter_label import raycrafter_label, tools_label
+from evaluation_tools.raycrafter_label import raycrafter_label
 
 FRAME_PATH = Path(__file__).with_name("page_wrapper.html")
 AUTHORS_SOURCE = (
@@ -234,14 +234,7 @@ def build_design(design_dir: Path, write: bool = True) -> dict:
     frame = FRAME_PATH.read_text(encoding="utf-8")
     page = (
         frame.replace("@@TITLE@@", html.escape(design["title"]))
-        .replace(
-            "@@TOOLS@@",
-            f"Optiland and {tools_label(run['versions'])}"
-            if run and "raycrafter_counts" in run
-            else f"Optiland and {tools_label(refused['versions'])}"
-            if refused
-            else "Optiland",
-        )
+        .replace("@@KIND@@", "Made in Zemax")
         .replace("@@ZEMAX_SOURCE@@", OUR_RUN_SOURCE if run else AUTHORS_SOURCE)
         .replace("@@LEDE@@", design["lede"])
         .replace("@@OPTILAND_VERSION@@", html.escape(design["optiland_version"]))

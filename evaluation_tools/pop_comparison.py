@@ -337,6 +337,7 @@ def draw(bench: Any, index: int, curves: dict, output: Path, field: int) -> str:
     relative to ``raycrafter_analysis/``."""
     import matplotlib.pyplot as plt
 
+    from evaluation_tools import plot_style  # noqa: F401 - the site's lettering on every figure
     from evaluation_tools.mtf_plot import plot_pop_mtf, plot_zemax_mtf
 
     figure = bench.plot("mtf", index)

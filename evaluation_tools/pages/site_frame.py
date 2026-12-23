@@ -40,7 +40,7 @@ FRAME = """<!doctype html>
   <p class="eyebrow">@@EYEBROW@@</p>
   <h1>@@HEADING@@</h1>
   <p class="lede">@@LEDE@@</p>
-</header>
+@@META@@</header>
 
 @@BODY@@
 
@@ -70,9 +70,19 @@ def site_bar_html(current: str, depth: int) -> str:
 
 
 def render_page(
-    *, key: str, depth: int, title: str, eyebrow: str, heading: str, lede: str, body: str, date: str
+    *,
+    key: str,
+    depth: int,
+    title: str,
+    eyebrow: str,
+    heading: str,
+    lede: str,
+    body: str,
+    date: str,
+    meta: str = "",
 ) -> str:
-    """A site page: the bar, a header with a short lede, then ``body`` (HTML)."""
+    """A site page: the bar, a header with a short lede and, where given, a ``meta`` line (HTML
+    spans, as on a design's page), then ``body`` (HTML)."""
     return (
         FRAME.replace("@@TITLE@@", html.escape(title))
         .replace("@@ROOT@@", root_prefix(depth))
@@ -80,6 +90,7 @@ def render_page(
         .replace("@@EYEBROW@@", html.escape(eyebrow))
         .replace("@@HEADING@@", html.escape(heading))
         .replace("@@LEDE@@", lede)
+        .replace("@@META@@", f'  <div class="meta">{meta}</div>\n' if meta else "")
         .replace("@@BODY@@", body)
         .replace("@@DATE@@", date)
     )

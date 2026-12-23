@@ -59,3 +59,12 @@ def test_cropped_layout_writes_a_copy_and_leaves_the_source(tmp_path) -> None:
     with Image.open(written) as image:
         assert image.size[1] < 1400
     assert source.read_bytes() == before
+
+
+def test_a_view_shown_alone_is_cut_to_its_ink_on_every_side_without_the_axis_triad() -> None:
+    page = np.full((1000, 1400, 3), 255, np.uint8)
+    page[400:500, 600:900] = 0  # the drawing
+    page[930:970, 20:60] = 0  # Zemax's axis triad, bottom left
+    cropped = crop_layout.crop_to_ink(Image.fromarray(page))
+    pad = round(crop_layout.PADDING_FRACTION * 1400)
+    assert cropped.size == (300 + 2 * pad, 100 + 2 * pad)

@@ -58,7 +58,7 @@ def page_link(entry: dict) -> str:
 
 def count_parts(counts: dict[str, int]) -> str:
     """One tool's row counts, each coloured as its chip is: "11 match", "3 partial", "5 fail",
-    then in brackets, where there are any, "12 can be improved" and "3 Zemax unsure" (counted
+    then in brackets, where there are any, "3 Zemax unsure" and "2 defined differently" (counted
     apart: a row where Zemax's own two methods differ by more than S is in neither of the first
     three).
 
@@ -71,8 +71,6 @@ def count_parts(counts: dict[str, int]) -> str:
         for status in ("match", "partial", "fail")
     ]
     extra = []
-    if counts.get("improvable"):
-        extra.append(f"{counts['improvable']} can be improved")
     if counts.get("unsure"):
         extra.append(f'<span class="count unsure">{counts["unsure"]} Zemax unsure</span>')
     if counts.get("definition"):
@@ -153,9 +151,9 @@ def glance_row_html(entry: dict, records: list[dict] | None = None, depth: int =
     spread = ""
     if entry.get("zemax_spread"):
         spread = (
-            '<span class="src"><strong>'
+            '<span class="src">'
             f'<a href="{html.escape(page_link(entry))}#zemax-disagrees">'
-            f"{html.escape(entry['zemax_spread'])}</a></strong></span>"
+            f"{html.escape(entry['zemax_spread'])}</a></span>"
         )
     return (
         f'    <tr><td>{link}<span class="src">{summary}</span>{spread}</td><td>{counts}</td></tr>'

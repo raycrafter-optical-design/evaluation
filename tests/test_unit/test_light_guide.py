@@ -416,7 +416,8 @@ def test_the_throughput_verdict_is_match_to_half_a_point_partial_to_two(differen
     rows = light_guide_rows(guide_with(0.60, 0.60 + difference, 0.0))
 
     assert rows[0]["result"] == result
-    assert rows[0]["tolerance"] == "0.5 / 2 % points"
+    assert rows[0]["tolerance"] == "S = 2 % points"
+    assert rows[0]["tolerance_detail"] == "Match within 0.5 % points, partial within 2 % points"
 
 
 @pytest.mark.parametrize(
@@ -427,7 +428,8 @@ def test_the_same_rays_verdict_is_match_to_a_tenth_of_a_percent_partial_to_one(s
     rows = light_guide_rows(guide_with(0.5, 0.5, share))
 
     assert rows[1]["result"] == result
-    assert rows[1]["tolerance"] == "0.1 / 1 % of rays"
+    assert rows[1]["tolerance"] == "S = 1 % of rays"
+    assert rows[1]["tolerance_detail"] == "Match within 0.1 % of rays, partial within 1 % of rays"
 
 
 # ------------------------------------------------------------- RayCrafter against Zemax ---

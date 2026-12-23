@@ -23,12 +23,14 @@ import matplotlib.pyplot as plt  # noqa: E402
 import numpy as np  # noqa: E402
 from matplotlib.colors import LinearSegmentedColormap  # noqa: E402
 
+from evaluation_tools import plot_style  # noqa: E402, F401 - the site's lettering
 from evaluation_tools.failure_causes import GROUPS, NONE, QUANTITIES  # noqa: E402
 
 FAIL_COLOUR = "#a32a2a"
 PARTIAL_COLOUR = "#e3a21a"
-INK = "#15212b"
-MUTED = "#55636e"
+# The site's ink and muted ink (style.css --ink, --muted).
+INK = "#3b2f22"
+MUTED = "#66553f"
 FAIL_MAP = LinearSegmentedColormap.from_list("fail", ["#ffffff", "#e8a3a3", FAIL_COLOUR])
 PARTIAL_MAP = LinearSegmentedColormap.from_list("partial", ["#ffffff", "#f5d98e", "#d18f0a"])
 DPI = 160
@@ -98,8 +100,10 @@ def cause_bars(records: list[dict], path: Path, title: str) -> None:
     axes.set_yticks(positions, [GROUPS[c] for c in causes], fontsize=10)
     for label, cause in zip(axes.get_yticklabels(), causes, strict=True):
         if cause == NONE:
-            label.set_fontweight("bold")
-            label.set_color(FAIL_COLOUR)
+            # A row without a recorded cause is a gap in our records, not a worse failure:
+            # muted ink, as on the landing page's tile (#225).
+            label.set_fontstyle("italic")
+            label.set_color(MUTED)
     axes.invert_yaxis()
     axes.set_xlabel("rows that do not match Zemax", color=MUTED)
     axes.set_title(title, loc="left", fontsize=11, color=INK)
@@ -219,12 +223,12 @@ def design_matrix(records: list[dict], path: Path, title: str) -> None:
                     zorder=4,
                     fontweight="bold",
                 )
-    axes.set_yticks(range(len(designs)), designs, fontsize=8)
-    axes.set_xticks(range(len(quantities)), quantities, rotation=40, ha="left", fontsize=9)
+    axes.set_yticks(range(len(designs)), designs, fontsize=10)
+    axes.set_xticks(range(len(quantities)), quantities, rotation=40, ha="left", fontsize=10)
     axes.xaxis.tick_top()
     axes.set_xlim(-0.6, len(quantities) - 0.4)
     axes.set_ylim(len(designs) - 0.5, -0.5)
-    axes.grid(color="#e3e8eb", linewidth=0.8, zorder=0)
+    axes.grid(color="#ece4d4", linewidth=0.8, zorder=0)
     axes.tick_params(length=0)
     for side in axes.spines.values():
         side.set_visible(False)

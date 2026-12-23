@@ -290,6 +290,11 @@ def test_the_box_says_when_only_the_mtf_is_zemax_spread_and_the_strehl_is_not():
 def test_box_and_section_go_where_they_are_seen():
     page_html = '<header></header><p class="lede">The lede <b>text</b>.</p><main></main>'
     assert page.insert_callout(page_html, "<BOX>").index("<BOX>") == page_html.index("</p>") + 4
+    # In a page's header, under the lede and its line of versions
+    header = '<header class="top"><p class="lede">L.</p><div class="meta">v</div>\n</header>'
+    assert page.insert_callout(header, "<BOX>").endswith(
+        '<div class="meta">v</div>\n<BOX></header>'
+    )
     body = '<section id="verdict">a</section><section id="plots">b</section>'
     assert (
         page.insert_section(body, "<S>")

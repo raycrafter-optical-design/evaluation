@@ -46,6 +46,7 @@ import numpy as np
 from raycrafter import Bench
 from raycrafter.lenscatalog import catalog as packaged
 
+from evaluation_tools import plot_style  # noqa: F401 - the site's lettering on every figure
 from evaluation_tools.blackbox import raycrafter_bench, surrogate_system
 from evaluation_tools.from_raycrafter.blocked_rays import through
 from evaluation_tools.from_zemax import compare_raycrafter as comparison

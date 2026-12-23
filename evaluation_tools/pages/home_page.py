@@ -19,22 +19,21 @@ from evaluation_tools.pages.output import write_page
 from evaluation_tools.raycrafter_label import raycrafter_label
 from evaluation_tools.versions import versions
 
-INTRO_START = (
-    'For each optical design, how closely does <a href="https://github.com/optiland/optiland">'
-    'Optiland</a>, and <a href="https://github.com/raycrafter-optical-design/raycrafter">'
-    "RayCrafter</a> built on it, reproduce what Zemax OpticStudio gives? "
-)
-INTRO_END = (
-    "The designs are in three groups: made in Zemax, made in RayCrafter, and vendors' black boxes."
+INTRO = (
+    'How closely do <a href="https://github.com/optiland/optiland">Optiland</a>, and '
+    '<a href="https://github.com/raycrafter-optical-design/raycrafter">RayCrafter</a> built on '
+    "it, reproduce what Zemax OpticStudio gives? Each design was made in Zemax, made in "
+    "RayCrafter, or is a vendor's black box."
 )
 
 
-def intro_html(pinned: dict[str, str]) -> str:
-    """The lede, saying which RayCrafter is pinned; a page's results may be from an earlier
-    one, and each page names its own."""
+def meta_html(pinned: dict[str, str]) -> str:
+    """The line under the lede: which RayCrafter and Optiland are pinned. A page's results may
+    be from an earlier RayCrafter, and each page names its own."""
     return (
-        f"{INTRO_START}Pinned: {raycrafter_label(pinned)}; each page names the RayCrafter "
-        f"its results came from. {INTRO_END}"
+        f"<span>pinned: {raycrafter_label(pinned)}</span>"
+        f"<span>optiland <b>{pinned['optiland']}</b></span>"
+        "<span>each page names its own</span>"
     )
 
 
@@ -46,8 +45,7 @@ LEGEND = (
     "<b>Zemax unsure</b> (its own two methods differ by more than S), <b>different "
     "definition</b> (the tool means another quantity) and <b>not comparable</b> "
     "(a field too aberrated for diffraction).</p>\n"
-    '  <details class="more"><summary>More detail</summary><i>Can be improved</i> tags '
-    "rows beyond precision that are not a Zemax shortcut. A row is a different definition only "
+    '  <details class="more"><summary>More detail</summary>A row is a different definition only '
     "where the same quantity is also scored like for like. "
     "S is the depth of focus "
     "(wavelength / NA squared) for focus and axial positions, the Airy radius (0.61 wavelength / "
@@ -97,7 +95,8 @@ def build_landing(entries: list[dict], root: Path, records: list[dict] | None = 
         title="Optiland and RayCrafter against Zemax",
         eyebrow="RayCrafter evaluation",
         heading="Optiland and RayCrafter against Zemax",
-        lede=intro_html(versions()),
+        lede=INTRO,
+        meta=meta_html(versions()),
         body=body,
         date=date.today().isoformat(),
     )

@@ -40,7 +40,8 @@ evaluation_tools/
   designs.py               where designs are, by kind
   versions.py              the Optiland and RayCrafter versions that made a result
   raycrafter_label.py      how pages name that RayCrafter: release tag (v0.0.10) or dev commit
-  plot_style.py            one colour and marker per program (Zemax red, RayCrafter blue, Optiland amber) on every plot
+  plot_style.py            one colour and marker per program (Zemax red, RayCrafter blue, Optiland amber) on every plot,
+                           and the site's serif lettering (set on import: every module that draws imports it)
   refraction.py            undoing a refraction: a ray's direction before a surface, from Zemax's after it
   build_summary.py         builds every page, the landing page and the redirects
   publish_pages.py         builds the site, gathers what the pages link to, pushes it to gh-pages
@@ -231,7 +232,7 @@ evaluation_tools/
                            raycrafter_image_rows.py (its rows: ray, light and glass; spot, wavefront, MTF), raycrafter_sections.py, cut_beam_rows.py, light_guide_rows.py (a light guide's rows, loss table and method text),
                            row_links.py (each verdict row's label links to the plot or table it comes from),
                            working_conditions.py (Zemax's NA and wavelength for the scales S that depend on them),
-                           verdict_tags.py (the "can be improved" and "Zemax shortcut" tags on a row),
+                           verdict_tags.py (the "Zemax shortcut" tag on a row),
                            zemax_spread.py (the "Zemax disagrees with itself" box under a page's lede, its section
                            "Zemax against itself", the extra sentence in the MTF, Strehl and RMS wavefront rows' notes
                            and the landing page's one-line note; verdicts and tolerances untouched),
@@ -245,6 +246,8 @@ evaluation_tools/
                            field where design.json's not_working entry names one, `zemax_field`),
                            upstream_page.py, redirects.py, upstream_links.py,
                            design_layout.py (moves a page's layout section to its top),
+                           crop_layout.py (Zemax's pictures cut to their drawing at build time, into HTML_summary/:
+                           a black box's cross-section, and the saved views of a design made in RayCrafter),
                            page_wrapper.html
 
 designs/from_zemax/<name>/
@@ -276,7 +279,7 @@ designs/from_raycrafter/<name>/   (designs/from_raycrafter/README.md has more)
   raycrafter_layout.png    folded designs: RayCrafter's picture of the same
   thorlabs_file/           clipped_negative_lens only: Zemax on the vendor's file of the lens
   raycrafter_analysis/     RayCrafter against that output (README.md lists the files)
-  HTML_summary/index.html  generated page
+  HTML_summary/index.html  generated page; zemax_view_*.png beside it, Zemax_layouts/ cut to the drawing (generated)
 
 designs/blackbox/<lens>/   (a vendor's black-box lens, e.g. Thorlabs SL50-2P2, or a system built
                            round one, e.g. LSM54-850-in-system: design.json's black_box names the

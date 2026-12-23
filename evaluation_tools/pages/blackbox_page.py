@@ -224,7 +224,7 @@ def build_design(design_dir: Path, write: bool = True) -> dict:
     frame = FRAME_PATH.read_text(encoding="utf-8")
     page = (
         frame.replace("@@TITLE@@", html.escape(design["title"]))
-        .replace("@@TOOLS@@", "RayCrafter and a surrogate in Optiland")
+        .replace("@@KIND@@", "Black box")
         .replace("@@ZEMAX_SOURCE@@", ZEMAX_SOURCE)
         .replace("@@LEDE@@", design["lede"])
         .replace("@@OPTILAND_VERSION@@", html.escape(design["optiland_version"]))

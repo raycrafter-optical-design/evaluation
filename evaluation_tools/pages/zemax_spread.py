@@ -399,14 +399,15 @@ def callout_html(
             "no Zemax spread to show for it.</li>"
         )
     return f"""
-  <div class="callout warn" id="{CALLOUT_ID}"><strong class="h">Zemax disagrees with itself here,
-  so "matching Zemax" is not well defined</strong>
-  <p>Zemax's FFT and Huygens methods differ by more than the scale S, so a single Zemax
-  number is not the whole truth. A row that is not a match there is labelled <b>Zemax
-  unsure</b>, counted apart from the failures. Inside the band between the two, RayCrafter is
-  no further from either than they are from each other; outside it, it is further from both. The
-  numbers are in <a href="#{SECTION_ID}">Zemax against itself</a>.</p>
-  <ul>{"".join(items)}</ul></div>
+  <div class="callout warn" id="{CALLOUT_ID}"><strong class="h">Zemax disagrees with itself here</strong>
+  <p>Zemax's own two methods differ by more than the scale S, so a row that does not match
+  there is <b>Zemax unsure</b>, counted apart from the failures
+  (<a href="#{SECTION_ID}">Zemax against itself</a>).</p>
+  <details class="more"><summary>More detail</summary>
+  <p>Zemax's FFT and Huygens methods differ by more than S, so a single Zemax number is not the
+  whole truth. Inside the band between the two, RayCrafter is no further from either than they
+  are from each other; outside it, it is further from both.</p>
+  <ul>{"".join(items)}</ul></details></div>
 """
 
 
@@ -538,12 +539,14 @@ def section_html(summary: dict, quantities: list[str]) -> str:
 
 
 def insert_callout(page: str, callout: str) -> str:
-    """The page with ``callout`` straight after its lede paragraph (at the top of the body if
-    there is no lede)."""
+    """The page with ``callout`` at the end of its header, under the lede and the line of versions
+    (straight after the lede where the header does not close after it)."""
     found = LEDE.search(page)
     if not found:
         raise ValueError("the page has no lede to put the Zemax-disagrees box after")
-    return page[: found.end()] + callout + page[found.end() :]
+    end = page.find("</header>", found.end())
+    at = end if end != -1 else found.end()
+    return page[:at] + callout + page[at:]
 
 
 def insert_section(body: str, section: str) -> str:

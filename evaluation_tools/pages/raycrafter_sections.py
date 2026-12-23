@@ -13,6 +13,7 @@ from evaluation_tools.from_raycrafter.folds import (
     layouts_problem,
     zemax_layouts,
 )
+from evaluation_tools.pages import crop_layout
 from evaluation_tools.pages.concise import more_html, split_more
 from evaluation_tools.pages.not_working_box import box_html
 from evaluation_tools.pages.rows import infinite_in_both
@@ -170,7 +171,18 @@ def zemax_side_view_html(design_dir: Path) -> str:
         return ""
     if not (design_dir / LAYOUTS_FOLDER / f"{SIDE_VIEW}.png").is_file():
         return ""
-    return figure_html(LAYOUTS_FOLDER, f"{SIDE_VIEW}.png", VIEW_CAPTIONS[SIDE_VIEW])
+    return zemax_view_html(design_dir, SIDE_VIEW)
+
+
+def zemax_view_html(design_dir: Path, name: str) -> str:
+    """One of Zemax's saved views as a figure, cut to its drawing at build time
+    (``crop_layout.cropped_view``), so that it fills its plate."""
+    source = design_dir / LAYOUTS_FOLDER / f"{name}.png"
+    try:
+        cropped = crop_layout.cropped_view(source, design_dir / "HTML_summary")
+    except OSError:  # not a picture PIL can read: shown as it is
+        return figure_html(LAYOUTS_FOLDER, source.name, VIEW_CAPTIONS[name])
+    return figure_html("HTML_summary", cropped.name, VIEW_CAPTIONS[name])
 
 
 def design_layout_html(design_dir: Path, design: dict, results: dict) -> str:
@@ -213,7 +225,7 @@ def straight_layout_html(design_dir: Path) -> str:
 """
     layouts = zemax_layouts(design_dir)
     views = [
-        figure_html(LAYOUTS_FOLDER, f"{name}.png", VIEW_CAPTIONS[name])
+        zemax_view_html(design_dir, name)
         for name in STRAIGHT_VIEWS
         if name in layouts.get("views_saved", VIEW_CAPTIONS)
         and (design_dir / LAYOUTS_FOLDER / f"{name}.png").is_file()
@@ -260,11 +272,7 @@ def zemax_layouts_html(design_dir: Path, results: dict) -> str:
     ]
     missing = [name for name in VIEW_CAPTIONS if name not in saved]
     # The side view is at the top of the page ("The design"); showing it again here would repeat it.
-    views = [
-        figure_html(LAYOUTS_FOLDER, f"{name}.png", VIEW_CAPTIONS[name])
-        for name in saved
-        if name != SIDE_VIEW
-    ]
+    views = [zemax_view_html(design_dir, name) for name in saved if name != SIDE_VIEW]
     note = (
         '  <div class="callout"><strong class="h">Zemax views not saved</strong>'
         f"<p>{html.escape(', '.join(missing))}</p></div>\n"

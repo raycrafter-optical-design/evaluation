@@ -10,9 +10,45 @@ program's data in a figure.
 Spot diagrams are the exception to the marker shapes (``spot_marks``): Zemax is a hollow ring
 drawn underneath and the tool tested a small filled dot on top, so that agreement reads as a dot
 in each ring.
+
+**Lettering.** Importing this module sets matplotlib's font to the site's (``SITE_FONTS``, the
+order of ``style.css``'s ``--font-body``: EB Garamond where installed, else the first serif of the
+list the machine has), so every figure changes in one place. A module that draws a figure
+imports it, even if it uses no colour from it.
 """
 
 from __future__ import annotations
+
+import matplotlib
+
+# The fonts of style.css's --font-body, then serifs that most machines have. Matplotlib uses the
+# first one installed, and the next for a character it lacks (Baskerville has no arrow); DejaVu,
+# matplotlib's own, comes last so that every character is drawn. Mathematical text is in STIX, a
+# serif that matches.
+SITE_FONTS = [
+    "EB Garamond",
+    "Baskerville",
+    "Palatino Linotype",
+    "Palatino",
+    "Georgia",
+    "Times New Roman",
+    "DejaVu Serif",
+    "DejaVu Sans",
+]
+
+
+def use_site_lettering() -> None:
+    """Set matplotlib's default font to the site's serif (``SITE_FONTS``, those installed)."""
+    from matplotlib import font_manager
+
+    installed = {font.name for font in font_manager.fontManager.ttflist}
+    matplotlib.rcParams["font.family"] = [name for name in SITE_FONTS if name in installed]
+    matplotlib.rcParams["mathtext.fontset"] = "stix"
+    # The serif fonts' letters are smaller than DejaVu Sans's: one point up keeps them legible.
+    matplotlib.rcParams["font.size"] = 11
+
+
+use_site_lettering()
 
 ZEMAX_COLOUR = "#d62728"
 RAYCRAFTER_COLOUR = "#0072b2"

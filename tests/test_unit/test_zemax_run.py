@@ -40,7 +40,7 @@ def test_table_has_every_row_and_its_status():
     assert drill_down.count("<tr><td>") == 2
     assert page.count("<tr><td>") == 3
     assert ">Match</span>" in page and ">Fail</span>" in page
-    assert "0.1 / 1 mm" in page
+    assert "S = 1 mm" in page and "Match within 0.1 mm" in page
 
 
 def test_zemax_disagreeing_with_itself_is_not_used_to_score():
@@ -265,3 +265,16 @@ def test_a_failure_phrase_without_missing_points_is_unchanged():
     assert rows.failure_phrase("none", "RayCrafter gives none") == (
         "gives no number (RayCrafter gives none)"
     )
+
+
+def test_the_scale_column_shows_s_and_a_footnote_gives_the_share_of_zemax_rule() -> None:
+    from evaluation_tools.pages import tolerances
+    from evaluation_tools.pages.rows import row, tolerance_footnote
+
+    entry = row(
+        "RMS wavefront", 0.001, tolerances.Tolerance(1e-3, 1e-2, "waves", "", fail_fraction=0.01)
+    )
+    assert entry["tolerance"] == "S = 0.01 waves*"
+    assert "1 % of Zemax's value if larger" in entry["tolerance_detail"]
+    assert "* S is 1 % of Zemax's own value" in tolerance_footnote([entry])
+    assert tolerance_footnote([{"tolerance": ""}]) == ""
