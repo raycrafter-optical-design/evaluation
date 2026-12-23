@@ -210,7 +210,10 @@ QUANTITIES: list[Quantity] = [
             ),
             "Strehl ratio, FFTPSF as it comes": "FFTPSF as it comes",
         },
-        raycrafter={"Strehl ratio, every field": ""},
+        raycrafter={
+            "Strehl ratio, every field": "",
+            "Strehl ratio, fields where RayCrafter gives only a bound": "where only a bound",
+        },
     ),
     Quantity(
         "MTF, one wavelength",
@@ -222,6 +225,15 @@ QUANTITIES: list[Quantity] = [
         },
     ),
     Quantity("MTF, all wavelengths", raycrafter={"MTF plot (all wavelengths)": ""}),
+    Quantity(
+        "Geometric MTF",
+        raycrafter={
+            "Geometric MTF, every field": "",
+            "Geometric MTF, fields with no Zemax Geometric MTF to compare with": (
+                "no Zemax Geometric MTF"
+            ),
+        },
+    ),
     Quantity(
         "Distortion, f-tan and f-theta",
         optiland={"Distortion, f-tan and f-theta": ""},
@@ -483,6 +495,10 @@ UNSCORED: dict[str, dict[str, str]] = {
     },
     "MTF, all wavelengths": {
         "optiland": "Optiland's MTF is compared at the primary wavelength only"
+    },
+    "Geometric MTF": {
+        "optiland": "Only Optiland's diffraction MTF is compared, with Zemax's FFT MTF; its "
+        "geometric MTF is not asked for here"
     },
     "Share of the light that gets through": {
         "optiland": "Optiland's share of the light is compared only on a collection optic"

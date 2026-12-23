@@ -13,7 +13,7 @@
  "wavelengths_um": [
   0.55
  ],
- "lede": "A concave spherical mirror at F/5, traced unfolded by RayCrafter and by real reflection in Zemax. Since raycrafter #390 both stop the same 37 rays at the rim off axis, and rays and spots match (0.0627825 mm on axis). Off axis the RMS wavefront matches at the nodes of Zemax's Wavefront Map; the gap seen before came from that map's sampling of the cut pupil. MTF Partial (0.0061).",
+ "lede": "A concave spherical mirror at F/5, traced unfolded by RayCrafter and by real reflection in Zemax. Since raycrafter #390 both stop the same 37 rays at the rim off axis, and rays and spots match (0.0627825 mm on axis). Off axis the RMS wavefront matches at the nodes of Zemax's Wavefront Map; the gap seen before came from that map's sampling of the cut pupil. MTF Partial (0.0061).<!--more-->At 0.5 deg the aberrations are too large for a diffraction calculation: RayCrafter bounds the Strehl ratio (below 0.35; Zemax 0.031, Match, raycrafter #551) and gives its geometric MTF, not scored until Zemax's Geometric MTF is run.",
  "findings": [],
  "compare_seidel": true,
  "not_working": [

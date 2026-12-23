@@ -90,3 +90,14 @@ diffraction limit and not the point of this design.
 ## Left out
 
 Chromatic analyses (one wavelength) and coatings (none).
+
+## Geometric MTF ([raycrafter #551](https://github.com/raycrafter-optical-design/raycrafter/issues/551); evaluation #225, WP8)
+
+At 0, 5 and 10 degrees the aberrations are too large for a diffraction MTF, so RayCrafter (since raycrafter
+#551) gives its geometric MTF there: from where the rays land, times the diffraction limit. It is
+compared only with Zemax's Geometric MTF, asked for here (`sampling.geometric_mtf`: a 128 x 128
+pupil of rays, "Multiply by diffraction limit" on, to the design's `mtf_max_per_mm`). Until Zemax
+has run it, the page shows that row with no verdict.
+
+**Pass:** RayCrafter's geometric MTF within 0.03 of Zemax's at every one of its frequencies up to
+Zemax's last, both azimuths, at those fields.

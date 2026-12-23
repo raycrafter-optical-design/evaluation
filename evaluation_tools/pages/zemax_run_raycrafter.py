@@ -11,6 +11,7 @@ import math
 import numpy as np
 
 from evaluation_tools.differences import largest, worst_absolute
+from evaluation_tools.from_raycrafter.geometric_mtf import GEOMETRIC_INSTEAD
 from evaluation_tools.pages import (
     collection_rows,
     definitions,
@@ -25,6 +26,11 @@ from evaluation_tools.pages.diffraction_rows import (
     strehl_rows,
     weights_the_pupil_differently,
 )
+from evaluation_tools.pages.geometric_mtf_rows import (
+    geometric_mtf_rows,
+    instead_fields,
+    instead_note,
+)
 from evaluation_tools.pages.rows import (
     DETAIL_MARK,
     WAVEFRONT_MAP_PLANE_NOTE,
@@ -34,6 +40,7 @@ from evaluation_tools.pages.rows import (
     join_notes,
     joined,
     largest_of,
+    not_given,
     reported_wavefront_note,
     row,
     spot_row,
@@ -333,6 +340,13 @@ def raycrafter_diffraction_rows(fields: list[dict], unit: str = "deg") -> list[d
         found = [field for field in fields if key in field]
         if found:
             rows += mtf_rows(found, key, label, extra, unit)
+    rows += geometric_mtf_rows(
+        [
+            (f"{field[f'field_{unit}']:g} {unit}", field["geometric_mtf_worst_difference"])
+            for field in fields
+            if "geometric_mtf_worst_difference" in field
+        ]
+    )
     return rows
 
 
@@ -560,6 +574,15 @@ def mtf_rows(found: list[dict], key: str, label: str, extra: str, unit: str = "d
     Partial unless its Strehl ratio fails too, and a field where Zemax's FFT and Huygens MTFs
     weight the pupil differently is "not comparable" in a row of its own
     (``diffraction_rows.mtf_rows_by_field``)."""
+    # Where RayCrafter gave its geometric MTF instead (raycrafter #551): not a refusal, and not
+    # compared with Zemax's FFT or Huygens MTF; its own rows (``geometric_mtf_rows``).
+    instead = instead_fields(
+        [(f"{field[f'field_{unit}']:g} {unit}", field[key]) for field in found]
+    )
+    found = [field for field in found if GEOMETRIC_INSTEAD not in field[key]]
+    extra = join_notes(extra, instead_note(instead))
+    if not found:
+        return [not_given(label, extra)]
     missing = [field for field in found if "none" in field[key]]
     per_field = [
         {

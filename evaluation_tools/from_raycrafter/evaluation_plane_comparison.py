@@ -32,6 +32,7 @@ from evaluation_tools.designs import load_json
 from evaluation_tools.from_raycrafter.blocked_rays import through
 from evaluation_tools.from_raycrafter.compare_zemax import Comparison, declined
 from evaluation_tools.from_raycrafter.spot_convergence import rms_spot_at_pupil_points
+from evaluation_tools.from_raycrafter.strehl_evidence import strehl_bound_of
 from evaluation_tools.from_raycrafter.wavefront_map_nodes import stopped_field_wavefront
 from evaluation_tools.from_zemax import zemax_reference as zemax
 from evaluation_tools.from_zemax.compare_optiland import area_weighted_rms, hexapolar_weights
@@ -179,6 +180,9 @@ class WholeDesignComparison(PlaneComparison):
         if not path.exists():
             return {"not_run": "Zemax was not asked for an FFT PSF"}
         peak = zemax.fft_psf_peak(path)
+        bound = strehl_bound_of(getattr(psf, "strehl_bound", np.nan))
+        if bound is not None:  # too aberrated: only a bound (raycrafter #551)
+            return {"zemax": peak, "raycrafter_bound": bound}
         if not np.isfinite(psf.strehl):
             return declined("RayCrafter gives no Strehl ratio here") | {"zemax": peak}
         return {"zemax": peak, "raycrafter": float(psf.strehl)}
