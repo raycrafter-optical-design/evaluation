@@ -10,8 +10,10 @@
  "wavelengths_um": [
   0.5876
  ],
- "lede": "The image surface is a paraboloid with a fourth-order term. Zemax must land the chief rays where RayCrafter does, which shows whether each term of the surface reached the file.",
- "findings": [],
+ "lede": "The rays land on the same points of the image surface in both programs, to rounding, so its conic and fourth-order terms are in the file (<a href=\"https://github.com/raycrafter-optical-design/raycrafter/issues/195\">raycrafter #195</a>). Not all matches: the tangential field curvature differs (Partial), as do the MTF and the Strehl ratio.",
+ "findings": [
+  "Tangential field curvature: RayCrafter gives where two close rays cross, measured from the image surface. Zemax's number is what the same rays give if the surface's own slope is left out, which matters on a surface this steep. The sagittal curves match."
+ ],
  "raycrafter_project": "conic_image_paraboloid_r4.raycrafter",
  "zmx": "conic_image_paraboloid_r4.zmx"
 }

@@ -1,0 +1,368 @@
+System/Prescription Data
+
+File : plate_tilt_in_water.zmx
+Title: 
+Date : 23/12/2026
+
+
+GENERAL LENS DATA:
+
+Surfaces                : 	               8
+Stop                    : 	               1
+System Aperture         : 	Entrance Pupil Diameter = 	10
+Fast Semi-Diameters     :	On 
+Field Unpolarized       :	On
+Convert thin film phase to ray equivalent :	On 
+J/E Conversion Method   :	X Axis Reference  
+Glass Catalogs          : 	SCHOTT INFRARED MISC 
+Ray Aiming              :	Off
+Apodization             : 	Uniform, factor = 	   0.00000E+00
+Reference OPD           :	Exit Pupil  
+Paraxial Rays Setting   :	Ignore Coordinate Breaks  
+Method to Compute F/#   :	Tracing Rays  
+Method to Compute Huygens Integral   : Auto
+Print Coordinate Breaks :	On
+Multi-Threading         :	On
+OPD Modulo 2 Pi         :	Off
+Temperature (C)         : 	    2.00000E+01
+Pressure (ATM)          : 	    1.00000E+00
+Adjust Index Data To Environment  :	Off
+Effective Focal Length  :	         134.009	(in air at system temperature and pressure)
+Effective Focal Length  :	         134.009	(in image space)
+Back Focal Length       :	        95.62389
+Total Track             :	        141.6155
+Image Space F/#         :	         13.4009
+Paraxial Working F/#    :	         13.4009
+Working F/#             :	        13.04591
+Image Space NA          :	      0.03728499
+Object Space NA         :	           5e-10
+Stop Radius             :	               5
+Paraxial Image Height   :	               0
+Paraxial Magnification  :	               0
+Entrance Pupil Diameter :	              10
+Entrance Pupil Position :	               0
+Exit Pupil Diameter     :	         9.56102
+Exit Pupil Position     :	       -123.1648
+Field Type              : 	Angle in degrees
+Maximum Radial Field    :	               0
+Primary Wavelength [µm] :	            0.55
+Angular Magnification   :	       0.9980879
+Lens Units              :	   Millimeters
+Source Units            :	   Watts 
+Analysis Units          :	   Watts/cm^2 
+Afocal Mode Units       :	   milliradians
+MTF Units               :	   cycles/millimeter 
+Include Calculated Data in Session File  :	On 
+Include Calculated Data in Session File  :	On 
+ 
+Fields          : 1
+Field Type              : 	Angle in degrees
+ #  	   X-Value     	  Y-Value     	   Weight
+ 1 	      0.000000 	      0.000000 	      1.000000
+ 
+Vignetting Factors
+ #     	VDX     	VDY     	VCX     	VCY     	VAN
+ 1 	 0.000000 	 0.000000 	 0.000000 	 0.000000 	 0.000000
+ 
+Wavelengths     : 1
+Units: µm
+ #       	Value       	Weight
+ 1 	      0.550000 	      1.000000
+ 
+Predicted coordinate ABCD matrix:
+A = 	         128
+B = 	           0
+C = 	           0
+D = 	       131.9
+ 
+SURFACE DATA SUMMARY:
+
+Surf       	Type        	Radius        	Thickness           	Glass      	  Clear Diam   	  Chip Zone  	  Mech Diam       	   Conic        	Comment
+ OBJ	 STANDARD	       Infinity	       Infinity	                     	             0	             0	             0	              0	 
+ STO	 STANDARD	          62.75	              4	                N-BK7	          25.4	             0	          25.4	              0	 AC254-100-A
+   2	 STANDARD	         -45.71	            2.5	                  SF5	          25.4	             0	          25.4	              0	 
+   3	 STANDARD	        -128.23	       43.40373	 1.333399, 55.853821	          25.4	             0	          25.4	              0	 RayCrafter material WATER - RayCrafter medium
+   4	 COORDBRK	              -	              0	                     	             -	             -	             -	              -	 
+   5	 STANDARD	       Infinity	              3	                N-BK7	          25.4	             0	          25.4	              0	 
+   6	 STANDARD	       Infinity	              0	                     	          25.4	             0	          25.4	              0	 
+   7	 COORDBRK	              -	       88.71173	                     	             -	             -	             -	              -	 
+ IMA	 STANDARD	       Infinity	               	                     	      22.41473	             0	      22.41473	              0	 
+ 
+
+
+SURFACE DATA DETAIL:
+
+Surface OBJ STANDARD 
+
+Surface STO STANDARD AC254-100-A
+Aperture                 : Circular Aperture
+Minimum Radius           :                0
+Maximum Radius           :             12.7
+
+Surface   2 STANDARD 
+Aperture                 : Circular Aperture
+Minimum Radius           :                0
+Maximum Radius           :             12.7
+
+Surface   3 STANDARD RayCrafter material WATER - RayCrafter medium
+Aperture                 : Circular Aperture
+Minimum Radius           :                0
+Maximum Radius           :             12.7
+
+Surface   4 COORDBRK 
+Decenter X               :                0
+Decenter Y               :                0
+Tilt About X             :               20
+Tilt About Y             :                0
+Tilt About Z             :                0
+Order                    : Decenter then tilt
+
+Surface   5 STANDARD 
+Aperture                 : Circular Aperture
+Minimum Radius           :                0
+Maximum Radius           :             12.7
+
+Surface   6 STANDARD 
+Aperture                 : Circular Aperture
+Minimum Radius           :                0
+Maximum Radius           :             12.7
+
+Surface   7 COORDBRK 
+Decenter X               :               -0
+Decenter Y               :        1.0919107
+Tilt About X             :              -20
+Tilt About Y             :               -0
+Tilt About Z             :                0
+Order                    : Decenter then tilt
+
+Surface IMA STANDARD 
+ 
+EDGE THICKNESS DATA:
+
+Surf        	 X-Edge        	 Y-Edge
+ STO 	      0.901679 	      0.901679
+   2 	      3.669245 	      3.669245
+   3 	     44.034192 	     44.034192
+   4 	      0.000000 	      0.000000
+   5 	      3.000000 	      3.000000
+   6 	      0.000000 	      0.000000
+   7 	     88.711733 	     88.711733
+ IMA 	      0.000000 	      0.000000
+ 
+SOLVE AND VARIABLE DATA:
+
+ Semi Diameter   1      : Fixed
+ Semi Diameter   2      : Fixed
+ Semi Diameter   3      : Fixed
+ Semi Diameter   5      : Fixed
+ Semi Diameter   6      : Fixed
+ 
+INDEX OF REFRACTION DATA:
+
+System Temperature:   20.0000 Celsius
+System Pressure   :    1.0000 Atmospheres
+Absolute air index:    1.000273 at wavelength 0.550000 µm
+Index data is relative to air at the system temperature and pressure.
+Wavelengths are measured in air at the system temperature and pressure.
+ 
+Surf                 	 Glass 	   Temp      	Pres  	   0.55000000
+   0 	                       	  20.00 	    1.00  	  1.0000000000	
+   1 	                 N-BK7 	  20.00 	    1.00  	  1.5185223876	 step 0.5 available        
+   2 	                   SF5 	  20.00 	    1.00  	  1.6771178435	 lead containing glass type        
+   3              	   <MODEL>	  20.00 	   1.00 	  1.3346833332	
+   4 	               <CRD BRK>        	        	  1.3346833332	
+   5 	                 N-BK7 	  20.00 	    1.00  	  1.5185223876	 step 0.5 available        
+   6 	                       	  20.00 	    1.00  	  1.0000000000	
+   7 	               <CRD BRK>        	        	  1.0000000000	
+   8 	                       	  20.00 	    1.00  	  1.0000000000	
+ 
+THERMAL COEFFICIENT OF EXPANSION DATA:
+
+Surf                  	 Glass     	   TCE * 10E-6
+  0  	                         	  0.0000000000
+  1  	                 N-BK7   	  7.1000000000	 step 0.5 available        
+  2  	                   SF5   	  8.2000000000	 lead containing glass type        
+  3                 	 <MODEL> 	  0.0000000000
+  4 	               <CRD BRK>  	  0.0000000000
+  5  	                 N-BK7   	  7.1000000000	 step 0.5 available        
+  6  	                         	  0.0000000000
+  7 	               <CRD BRK>  	  0.0000000000
+  8  	                         	  0.0000000000
+ 
+GLOBAL VERTEX COORDINATES, ORIENTATIONS, AND ROTATION/OFFSET MATRICES:
+
+Reference Surface: 1
+
+Surf           	R11           	R12            	R13                 	X          	   Tilt X
+               	R21            	R22            	R23                 	Y          	   Tilt Y
+               	R31            	R32            	R33                 	Z          	   Tilt Z
+
+  1 	  1.0000000000 	  0.0000000000 	  0.0000000000 	  0.000000000E+00 	  0.000000000E+00 	AC254-100-A
+    	  0.0000000000 	  1.0000000000 	  0.0000000000 	  0.000000000E+00 	  0.000000000E+00
+    	  0.0000000000 	  0.0000000000 	  1.0000000000 	  0.000000000E+00 	  0.000000000E+00
+
+  2 	  1.0000000000 	  0.0000000000 	  0.0000000000 	  0.000000000E+00 	  0.000000000E+00 	
+    	  0.0000000000 	  1.0000000000 	  0.0000000000 	  0.000000000E+00 	  0.000000000E+00
+    	  0.0000000000 	  0.0000000000 	  1.0000000000 	  4.000000000E+00 	  0.000000000E+00
+
+  3 	  1.0000000000 	  0.0000000000 	  0.0000000000 	  0.000000000E+00 	  0.000000000E+00 	RayCrafter material WATER - RayCrafter medium
+    	  0.0000000000 	  1.0000000000 	  0.0000000000 	  0.000000000E+00 	  0.000000000E+00
+    	  0.0000000000 	  0.0000000000 	  1.0000000000 	  6.500000000E+00 	  0.000000000E+00
+
+  4 	  1.0000000000 	  0.0000000000 	  0.0000000000 	  0.000000000E+00 	  2.000000000E+01 	
+    	  0.0000000000 	  0.9396926208 	 -0.3420201433 	  0.000000000E+00 	  0.000000000E+00
+    	  0.0000000000 	  0.3420201433 	  0.9396926208 	  4.990373334E+01 	  0.000000000E+00
+
+  5 	  1.0000000000 	  0.0000000000 	  0.0000000000 	  0.000000000E+00 	  2.000000000E+01 	
+    	  0.0000000000 	  0.9396926208 	 -0.3420201433 	  0.000000000E+00 	  0.000000000E+00
+    	  0.0000000000 	  0.3420201433 	  0.9396926208 	  4.990373334E+01 	  0.000000000E+00
+
+  6 	  1.0000000000 	  0.0000000000 	  0.0000000000 	  0.000000000E+00 	  2.000000000E+01 	
+    	  0.0000000000 	  0.9396926208 	 -0.3420201433 	 -1.026060430E+00 	  0.000000000E+00
+    	  0.0000000000 	  0.3420201433 	  0.9396926208 	  5.272281120E+01 	  0.000000000E+00
+
+  7 	  1.0000000000 	  0.0000000000 	  0.0000000000 	  0.000000000E+00 	  0.000000000E+00 	
+    	  0.0000000000 	  1.0000000000 	  0.0000000000 	 -2.220446049E-16 	  0.000000000E+00
+    	  0.0000000000 	  0.0000000000 	  1.0000000000 	  5.309626666E+01 	  0.000000000E+00
+
+  8 	  1.0000000000 	  0.0000000000 	  0.0000000000 	  0.000000000E+00 	  0.000000000E+00 	
+    	  0.0000000000 	  1.0000000000 	  0.0000000000 	 -2.220446049E-16 	  0.000000000E+00
+    	  0.0000000000 	  0.0000000000 	  1.0000000000 	  1.418080000E+02 	  0.000000000E+00
+
+ 
+GLOBAL SURFACE CENTER OF CURVATURE POINTS:
+
+Reference Surface: 1
+
+Surf             	X              	Y              	Z
+  1 	  0.0000000000 	  0.0000000000 	 62.7500000000 	AC254-100-A
+  2 	  0.0000000000 	  0.0000000000 	-41.7100000000 	
+  3 	  0.0000000000 	  0.0000000000 	-121.7300000000 	RayCrafter material WATER - RayCrafter medium
+  4              	-              	-              	- 	
+  5              	-              	-              	- 	
+  6              	-              	-              	- 	
+  7              	-              	-              	- 	
+  8              	-              	-              	- 	
+ 
+ELEMENT VOLUME DATA:
+
+For centered elements with plane or spherical circular faces, exact
+volumes are computed by assuming edges are squared up to the larger
+of the front and back radial aperture.
+
+For all other elements, approximate volumes are numerically integrated
+to 0.1% accuracy. Zero volume means the volume cannot be accurately computed.
+
+Single elements that are duplicated in the Lens Data Editor
+for ray tracing purposes may be listed more than once yielding
+incorrect total mass estimates.
+
+                            	 Volume cc   	Density g/cc       	Mass g
+Element surf   1 to 2   	      1.246058 	      2.510000 	      3.127605
+Element surf   2 to 3   	      1.560080 	      4.070000 	      6.349527
+Element surf   3 to 4   	      0.000000 	      0.000000 	      0.000000
+Element surf   4 to 5   	      0.000000 	      0.000000 	      0.000000
+Element surf   5 to 6   	      1.520122 	      2.510000 	      3.815507
+Total Mass:                                           	     13.292639
+ 
+F/# DATA:
+
+F/# calculations consider vignetting factors and ignore surface apertures.
+
+     Wavelength:	     	    0.550000    	
+#	            Field       	Tan       	Sag
+1	        0.0000 (deg):	  12.7033 	  13.4180
+ 
+CARDINAL POINTS:
+
+Object space positions are measured with respect to surface 1.
+Image space positions are measured with respect to the image surface.
+The index in both the object space and image space is considered.
+
+                                 	Object Space           	Image Space
+W = 	0.550000	(Primary)
+Focal Length          : 	        -134.008980 	         134.008980
+Focal Planes          : 	        -133.752740 	           6.912155
+Principal Planes      : 	           0.256239 	        -127.096825
+Anti-Principal Planes : 	        -267.761720 	         140.921135
+Nodal Planes          : 	           0.256239 	        -127.096825
+Anti-Nodal Planes     : 	        -267.761720 	         140.921135
+ 
+PHYSICAL OPTICS PROPAGATION SETTINGS SUMMARY:
+
+ OBJ STANDARD                    
+Use Rays To Propagate To Next Surface  : Off
+Recompute Pilot Beam                   : Off
+Do Not Rescale Beam Size Using Ray Data: Off
+Use Angular Spectrum Propagator        : Off
+Use X-Axis Reference                   : Off
+Output Pilot Radius                    : Best Fit
+ STO STANDARD         AC254-100-A
+Use Rays To Propagate To Next Surface  : Off
+Recompute Pilot Beam                   : Off
+Do Not Rescale Beam Size Using Ray Data: Off
+Use Angular Spectrum Propagator        : Off
+Use X-Axis Reference                   : Off
+Output Pilot Radius                    : Best Fit
+   2 STANDARD                    
+Use Rays To Propagate To Next Surface  : Off
+Recompute Pilot Beam                   : Off
+Do Not Rescale Beam Size Using Ray Data: Off
+Use Angular Spectrum Propagator        : Off
+Use X-Axis Reference                   : Off
+Output Pilot Radius                    : Best Fit
+   3 STANDARDRayCrafter material WA
+Use Rays To Propagate To Next Surface  : Off
+Recompute Pilot Beam                   : Off
+Do Not Rescale Beam Size Using Ray Data: Off
+Use Angular Spectrum Propagator        : Off
+Use X-Axis Reference                   : Off
+Output Pilot Radius                    : Best Fit
+   4 COORDBRK                    
+Use Rays To Propagate To Next Surface  : Off
+Recompute Pilot Beam                   : Off
+Do Not Rescale Beam Size Using Ray Data: Off
+Use Angular Spectrum Propagator        : Off
+Use X-Axis Reference                   : Off
+Output Pilot Radius                    : Best Fit
+   5 STANDARD                    
+Use Rays To Propagate To Next Surface  : Off
+Recompute Pilot Beam                   : Off
+Do Not Rescale Beam Size Using Ray Data: Off
+Use Angular Spectrum Propagator        : Off
+Use X-Axis Reference                   : Off
+Output Pilot Radius                    : Best Fit
+   6 STANDARD                    
+Use Rays To Propagate To Next Surface  : Off
+Recompute Pilot Beam                   : Off
+Do Not Rescale Beam Size Using Ray Data: Off
+Use Angular Spectrum Propagator        : Off
+Use X-Axis Reference                   : Off
+Output Pilot Radius                    : Best Fit
+   7 COORDBRK                    
+Use Rays To Propagate To Next Surface  : Off
+Recompute Pilot Beam                   : Off
+Do Not Rescale Beam Size Using Ray Data: Off
+Use Angular Spectrum Propagator        : Off
+Use X-Axis Reference                   : Off
+Output Pilot Radius                    : Best Fit
+ IMA STANDARD                    
+Use Rays To Propagate To Next Surface  : Off
+Recompute Pilot Beam                   : Off
+Do Not Rescale Beam Size Using Ray Data: Off
+Use Angular Spectrum Propagator        : Off
+Use X-Axis Reference                   : Off
+Output Pilot Radius                    : Best Fit
+ 
+FILES USED:
+
+Zemax File
+  plate_tilt_in_water.zmx
+Glass Catalogs
+  SCHOTT.AGF
+  INFRARED.AGF
+  MISC.AGF
+Coating Data
+  COATING.DAT
+ABg Data
+  ABG_DATA.DAT

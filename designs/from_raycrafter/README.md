@@ -295,5 +295,5 @@ of the 331 rays RayCrafter's face does (127 through) in every configuration. Not
 `plate_tilt_in_water`, `two_folds_in_water` and `conic_image_paraboloid_r4` (added 2026-12-23) test three things
 RayCrafter's ZMX export learnt: a tilted plate with water in front and air behind (raycrafter #525, group "Tilted plates
 in converging light"), fold mirrors that stand in water (#201, "Folds"), and a conic and aspheric image surface (#195,
-"Curved image surfaces"). Not yet run in Zemax. `python -m evaluation_tools.from_raycrafter.liquid_and_curved_image_designs`
+"Curved image surfaces"). Run in Zemax on 2026-12-23: the exports are right; `plate_tilt_in_water` showed raycrafter #542. `python -m evaluation_tools.from_raycrafter.liquid_and_curved_image_designs`
 rebuilds their projects.
