@@ -7,7 +7,7 @@
   0.5875618
  ],
  "raycrafter": "compared with our Zemax run; fails off axis (#204)",
- "zemax_version": "OpticStudio (not yet run)",
+ "zemax_version": "unknown",
  "optiland_version": "0.7.1",
  "source": "Reiley's patent-lens collection (MIT licence), via the lens_vault",
  "analysis": "generic",

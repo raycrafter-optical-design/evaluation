@@ -314,10 +314,12 @@ uv run python -m evaluation_tools.build_summary                # all pages
 uv run python -m evaluation_tools.publish_pages --dry-run      # build, and check every link
 uv run python -m evaluation_tools.publish_pages                # publish the site to gh-pages
 uv run python -m evaluation_tools.scoreboard                   # counts and non-matching rows, as text
+uv run python -m evaluation_tools.drift                        # the drift guard: rows whose difference grew
+                                                               # more than twice since the previous pin
 python3 -m http.server                                         # preview at http://localhost:8000
 ```
 
-The generated HTML is committed, so Pages needs no build step.
+The generated HTML is not committed: `publish_pages.py` builds it and pushes it to `gh-pages`.
 
 
 ## A local, unfinished RayCrafter

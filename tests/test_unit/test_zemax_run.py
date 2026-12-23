@@ -234,3 +234,29 @@ def test_rays_only_optiland_stops_are_a_row():
     assert stopped["result"] == "fail"
     assert "270 of 331" in stopped["note"]
     assert zemax_run.blocked_rays_rows([{**beams[0], "blocked_optiland": 0}]) == []
+
+
+def test_an_mtf_missing_at_one_field_fails_and_says_why_first():
+    # thorlabs_oap_MPD129-G01: on axis 0.0117 from Zemax (under the fail limit), none at 1 deg.
+    # The Fail is the missing MTF, so the difference cell and the note name it, not the 0.0117.
+    reason = "The aberrations at 550 nm are too large for a diffraction MTF: see the spot diagram"
+    fields = [
+        {"field_deg": 0.0, "mtf_worst_difference": {"tangential": 0.0117, "sagittal": 0.01}},
+        {"field_deg": 1.0, "mtf_worst_difference": {"none": reason}},
+    ]
+    [mtf] = zemax_run_raycrafter.mtf_rows(fields, "mtf_worst_difference", "MTF plot", "")
+
+    assert mtf["result"] == "fail"
+    assert mtf["difference"] == "0.0117 at 0 deg; none at 1 deg"
+    assert mtf["note"].startswith("RayCrafter gives no MTF at 1 deg")
+    assert reason in mtf["note"]
+    assert rows.failure_phrase(mtf["difference"]) == (
+        "gives no number at 1 deg; differs by 0.0117 at 0 deg"
+    )
+
+
+def test_a_failure_phrase_without_missing_points_is_unchanged():
+    assert rows.failure_phrase("0.4898") == "differs by 0.4898"
+    assert rows.failure_phrase("none", "RayCrafter gives none") == (
+        "gives no number (RayCrafter gives none)"
+    )

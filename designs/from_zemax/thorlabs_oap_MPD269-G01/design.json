@@ -7,11 +7,11 @@
     0.55
   ],
   "raycrafter": "imports the file as authored (raycrafter #376), given the fields Zemax is given",
-  "zemax_version": "OpticStudio (not yet run)",
+  "zemax_version": "unknown",
   "optiland_version": "0.7.1",
   "source": "Thorlabs MPD269-G01 product page, Zemax file as downloaded (committed with Rob's agreement, 2026-12-15); see log.md",
   "analysis": "generic",
-  "lede": "RayCrafter and Optiland trace this off-axis parabola as Zemax does: rays land where Zemax's do to 1e-11 mm, on axis and at 1 degree. Fail: the on-axis MTF, 0.0068 from Zemax's on a perfect mirror (both Strehl 1.0), cause not found (<a href=\"https://github.com/raycrafter-optical-design/raycrafter/issues/409\">raycrafter #409</a>).<!--more-->Not scored: RayCrafter's focal length, the reflected one, as Zemax gives the parent's (76.2 mm). At 1 degree RayCrafter also gives no MTF or Strehl ratio (aberrations too large for its diffraction calculation), which are Fail rows too. Zemax's RMS spot at 1 degree is 287.6 um. The cutoffs agree (1/(lambda N)), and RayCrafter's MTF equals its round-pupil diffraction limit; Zemax's lies above it in the mid band, which points to how each weights the OAP's non-round cone. Optiland is given the file's surface decentre (SCBD) expanded; its focal length is of opposite sign to Zemax's. RayCrafter imports a copy of the file with Zemax's two fields, so that each beam pivots where Zemax puts the pupil.",
+  "lede": "Both tools trace this off-axis parabola as Zemax does: rays land within 1e-11 mm of Zemax's, on axis and at 1 degree. RayCrafter's MTF and Strehl rows Fail as it gives none at 1 degree (aberrations too large); on axis its MTF is within 0.0068 (<a href=\"https://github.com/raycrafter-optical-design/raycrafter/issues/409\">raycrafter #409</a>). Optiland's exit pupil is 45.72 mm against 30.48 mm (cause not located); its OPD and MTF fail too.<!--more-->Not scored: RayCrafter's focal length, the reflected one, as Zemax gives the parent's (76.2 mm). On a perfect mirror (both Strehl 1.0 on axis) RayCrafter's on-axis MTF differs from Zemax's by 0.0068, cause not found. Zemax's RMS spot at 1 degree is 287.6 um. The cutoffs agree (1/(lambda N)), and RayCrafter's MTF equals its round-pupil diffraction limit; Zemax's lies above it in the mid band, which points to how each weights the OAP's non-round cone. Optiland is given the file's surface decentre (SCBD) expanded; its focal length is of opposite sign to Zemax's, the same size (the row compares sizes, so this does not fail it). RayCrafter imports a copy of the file with Zemax's two fields, so that each beam pivots where Zemax puts the pupil.",
   "viewer": false,
   "not_working": []
 }

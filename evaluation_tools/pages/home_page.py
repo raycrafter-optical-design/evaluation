@@ -7,7 +7,7 @@ from __future__ import annotations
 from datetime import date
 from pathlib import Path
 
-from evaluation_tools import drift, progress
+from evaluation_tools import progress
 from evaluation_tools.pages import failures_page, progress_section, section_pages, site_frame
 from evaluation_tools.pages.output import write_page
 from evaluation_tools.raycrafter_label import raycrafter_label
@@ -54,22 +54,6 @@ LEGEND = (
 )
 
 
-def drift_html(entries: list[dict], root: Path) -> str:
-    """One line: how many rows' differences grew more than twice since the previous RayCrafter
-    pin (``drift.py``), linked to the scoreboard command that lists them; "" before there is an
-    earlier stored result."""
-    found, compared = drift.drifted(entries, root)
-    if not compared:
-        return ""
-    if not found:
-        return "  <p>Drift guard: no row's difference grew more than twice since the previous pin.</p>\n"
-    return (
-        f"  <p><b>Drift guard: {len(found)} rows</b> grew by more than twice since the previous "
-        "pin, even if still a Match. List them with <code>uv run python -m "
-        "evaluation_tools.drift</code>.</p>\n"
-    )
-
-
 def build_landing(entries: list[dict], root: Path) -> None:
     """Write ``index.html`` in the repository root: a short intro, a tile for each kind of design
     (``section_pages.tile_html``) and the progress charts.
@@ -89,8 +73,7 @@ def build_landing(entries: list[dict], root: Path) -> None:
         "  <p>Each page gives the verdict first (match, partial or fail, from stated tolerances), "
         'then the evidence. <a href="upstream/index.html">Upstream issues found</a> lists what we '
         "found in Optiland and where each report stands.</p>\n"
-        f"{drift_html(entries, root)}</section>\n\n{LEGEND}\n\n"
-        + progress_section.summary_html(progress.load(root))
+        f"</section>\n\n{LEGEND}\n\n" + progress_section.summary_html(progress.load(root))
     )
     page = site_frame.render_page(
         key="home",

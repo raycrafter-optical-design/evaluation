@@ -396,7 +396,12 @@ def failed(label: str, what: str, note: str) -> dict:
 
 def failure_phrase(difference: str, note: str = "") -> str:
     """How a failing row reads in a "Not working on this page" item: "differs by 3 waves" if the
-    row has a number, else "gives no number" with the row's note (the reason) in brackets."""
+    row has a number, else "gives no number" with the row's note (the reason) in brackets. A
+    row that fails because the tool gives no number at some points ("0.01 at 0 deg; none at
+    1 deg") says that first, as it is the reason for the Fail."""
+    partly = re.match(r"([-−+]?\.?\d.*?) at (.+?); none at (.+)$", difference)
+    if partly:
+        return f"gives no number at {partly[3]}; differs by {partly[1]} at {partly[2]}"
     if re.match(r"[-−+]?\.?\d", difference):
         return f"differs by {difference}"
     note = summary_of(note)

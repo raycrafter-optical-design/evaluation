@@ -48,6 +48,8 @@ from evaluation_tools.from_zemax.make_zemax_reference import FIELD_SCAN_POINTS
 from evaluation_tools.from_zemax.optiland_fields import give_fields_set_for_zemax
 from evaluation_tools.from_zemax.optiland_output import local_xy, save, to_np
 from evaluation_tools.from_zemax.zemax_settings import planned_systems
+from evaluation_tools.pages import tolerances
+from evaluation_tools.pages.working_conditions import conditions_of
 from evaluation_tools.plot_style import (
     OPTILAND_COLOUR,
     OPTILAND_SECOND_COLOUR,
@@ -744,9 +746,31 @@ def spots_figure(design_dir: Path, source: Path, work: Path, angles: list[float]
     return save(figure, "zemax_galvo_spots")
 
 
-def field_figure(data: dict, system: str) -> str:
+def at_least_scale(axes: Any, scale: float) -> None:
+    """Widen the y axis to the scale S around the middle of the plotted curves where they all lie
+    within S of each other.
+
+    Otherwise matplotlib fits the axis to the curves, so two that agree well within S (2e-5 mm
+    of field curvature against an S of 0.03 mm) look like a gap between two flat lines."""
+    values = [np.asarray(line.get_ydata(), dtype=float) for line in axes.get_lines()]
+    if not values:
+        return
+    finite = np.concatenate([np.ravel(value) for value in values])
+    finite = finite[np.isfinite(finite)]
+    if not finite.size or not (np.isfinite(scale) and scale > 0):
+        return
+    low, high = finite.min(), finite.max()
+    if high - low < scale:
+        middle = (low + high) / 2
+        axes.set_ylim(middle - scale, middle + scale)
+        axes.ticklabel_format(axis="y", useOffset=False)
+
+
+def field_figure(data: dict, system: str, conditions: Any = None) -> str:
     """Against field: RMS spot, then whichever of RMS wavefront, field curvature, distortion and
-    the share of light through there is."""
+    the share of light through there is. ``conditions`` (``tolerances.WorkingConditions``) give
+    the field curvature's scale S; where every curve of a panel lies within S, the axis spans
+    S (``at_least_scale``), so a match looks like one."""
     scan, ours = data["scan"], data["scan_optiland"]
     unit = data["unit"]
     angle = scan[f"field_y_{unit}"]
@@ -764,7 +788,11 @@ def field_figure(data: dict, system: str) -> str:
         if panel == "spot":
             ax.plot(angle, 1000 * ours["spot_mm"], **OPTILAND_LINE, label="Optiland")
             ax.plot(angle, 1000 * scan["rms_spot_centroid_mm"], **ZEMAX_MARK, label="Zemax")
-            ax.set_ylim(bottom=0)
+            # Room above the largest spot, so Zemax's markers are not cut by the top of the axes
+            largest_um = np.nanmax(1000 * np.r_[ours["spot_mm"], scan["rms_spot_centroid_mm"]])
+            ax.set_ylim(
+                0, 1.15 * largest_um if np.isfinite(largest_um) and largest_um > 0 else None
+            )
             style(ax, field_label, "RMS spot radius (µm)", "RMS spot about the centroid")
         elif panel == "wavefront":
             label = "Optiland OPD, piston and tilt removed"
@@ -778,6 +806,8 @@ def field_figure(data: dict, system: str) -> str:
             style(ax, field_label, "RMS wavefront (waves)", "RMS wavefront error")
         elif panel == "curvature":
             curvature_panel(ax, data["field_curvature"], field_label)
+            with tolerances.working_conditions(conditions):
+                at_least_scale(ax, tolerances.scale_of(tolerances.FIELD_CURVATURE))
         elif panel == "distortion":
             for (key, name), dashes in zip(
                 (("f_tan", "f-tan"), ("f_theta", "f-theta")), ("-", "--")
@@ -787,6 +817,7 @@ def field_figure(data: dict, system: str) -> str:
                 ax.plot(angles, mine, color=OPTILAND_COLOUR, lw=2, ls=dashes, label=label)
                 mark = {**ZEMAX_MARK, "marker": "o" if key == "f_tan" else "s"}
                 ax.plot(angles[::10], theirs[::10], **mark, label=f"Zemax, {name}")
+            at_least_scale(ax, tolerances.scale_of(tolerances.DISTORTION))
             style(ax, field_label, "Distortion (%)", "Distortion")
         else:
             illumination_panel(ax, data)
@@ -927,7 +958,8 @@ def main(design_dir: Path, loader: SystemLoader | None = None) -> None:
                 continue
             results[system], data = compare_fields(design_dir, system, source, work, loader)
             if "scan" in data:
-                results["figs"][f"{system}_fields"] = field_figure(data, system)
+                conditions = conditions_of({}, {system: results[system]})
+                results["figs"][f"{system}_fields"] = field_figure(data, system, conditions)
             figure = diffraction_figure(data, system)
             if figure:
                 results["figs"][f"{system}_diffraction"] = figure
