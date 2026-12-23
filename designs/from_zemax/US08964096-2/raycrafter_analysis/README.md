@@ -7,3 +7,4 @@ RayCrafter (its `dev` branch, at the commit pinned in `pyproject.toml` and recor
 |---|---|
 | `zemax_comparison.json` | Versions, import notes, the field angles of both programs, and every number beside Zemax's |
 | `figs/rms_vs_field.png`, `figs/wavefront_vs_field.png` | RayCrafter's own plots, with Zemax's points over them |
+| `figs/layout.png` | RayCrafter's ray diagram, the page's layout, as Optiland refuses the file |

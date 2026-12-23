@@ -87,6 +87,7 @@ from evaluation_tools.image_simulation_figure import FOLDER as IMAGE_SIMULATION_
 from evaluation_tools.image_simulation_figure import image_simulation_figure
 from evaluation_tools.mtf_plot import plot_zemax_mtf
 from evaluation_tools.plot_style import RAYCRAFTER_COLOUR, ZEMAX_MARKS
+from evaluation_tools.ray_diagram import ray_diagram
 from evaluation_tools.raycrafter_label import branch_text
 from evaluation_tools.refraction import direction_before, sphere_normals
 from evaluation_tools.strehl_plot import strehl_spread_figure
@@ -1629,6 +1630,50 @@ def galvo_figure(galvo: dict, output: Path) -> str:
     return save(figure, output, "galvo_scan")
 
 
+def layout_figure(bench: Bench, output: Path) -> str:
+    """RayCrafter's ray diagram, fitted to the system: from just before the first part to just
+    after the image, as high as the parts and rays there, both axes to one scale.
+
+    RayCrafter's own window is at least 64 mm high, in which a 3 mm lens cannot be seen.
+    """
+    figure = ray_diagram(bench)
+    axes = figure.axes[0]
+    front_z_mm = min(element.front_z_mm for element in bench.elements)
+    length_mm = float(bench.image_z_mm) - front_z_mm
+    left_mm = front_z_mm - 0.1 * length_mm
+    right_mm = float(bench.image_z_mm) + 0.05 * length_mm
+    # The height of each ray inside the window (a ray starts far to the left of it)
+    inside_mm = np.linspace(left_mm, float(bench.image_z_mm), 50)
+    heights_mm = [element.clear_diameter_mm / 2 for element in bench.elements]
+    for line in axes.lines:
+        z_mm, y_mm = np.ravel(line.get_xdata()), np.ravel(line.get_ydata())
+        if len(z_mm) > 1 and np.all(np.diff(z_mm) > 0):
+            y_inside_mm = np.interp(inside_mm, z_mm, y_mm, left=np.nan, right=np.nan)
+            if np.any(np.isfinite(y_inside_mm)):
+                heights_mm.append(float(np.nanmax(np.abs(y_inside_mm))))
+    half_height_mm = 1.25 * max(heights_mm)
+    for text in axes.texts:  # the image's label sits near the top of RayCrafter's own window
+        z_mm, y_mm = text.get_position()
+        if y_mm > half_height_mm:
+            text.set_position((z_mm, 0.92 * half_height_mm))
+    axes.set_xlim(left_mm, right_mm)
+    axes.set_ylim(-half_height_mm, half_height_mm)
+    axes.set_aspect("equal")
+    width_inches = 12.0
+    figure.set_size_inches(
+        width_inches, 1.0 + width_inches * 2 * half_height_mm / (right_mm - left_mm)
+    )
+    return save(figure, output, "layout")
+
+
+def optiland_refuses(design_dir: Path) -> bool:
+    """Whether Optiland's stored comparison is a refusal of the file (``compare_optiland``)."""
+    path = design_dir / "optiland_analysis" / "zemax_comparison.json"
+    return path.exists() and bool(
+        json.loads(path.read_text(encoding="utf-8")).get("import_refused")
+    )
+
+
 def main(design_dir: Path) -> None:
     """Compare everything for one design."""
     warnings.filterwarnings("ignore")
@@ -1650,8 +1695,11 @@ def main(design_dir: Path) -> None:
     # file is then opened only by authored_galvo_results, which records a refusal as a Fail row.
     if (zemax.reference_folder(design_dir) / system_of(design_dir)).exists():
         bench, results["import_notes"] = open_bench(design_dir, imported=imported)
+        # The page's layout is Optiland's; where Optiland refuses the file, RayCrafter draws it
+        # (before the comparison, which may change the bench's fields; evaluation #225).
+        layout = {"layout": layout_figure(bench, output)} if optiland_refuses(design_dir) else {}
         results[system_of(design_dir)] = compare_fields(bench, design_dir)
-        results["figs"] = overlay_figures(bench, design_dir, output)
+        results["figs"] = layout | overlay_figures(bench, design_dir, output)
         sweep = results[system_of(design_dir)]
         psf_figures, sweep["psf_sections"] = psf_section_figures(
             bench, design_dir, output, system_of(design_dir)

@@ -119,6 +119,22 @@ def without_optiland_sections(body: str) -> str:
     return body
 
 
+def raycrafter_layout_html(design_dir: Path) -> str:
+    """The layout section as RayCrafter draws it, for a file Optiland refuses; "" if RayCrafter
+    has drawn none (``compare_raycrafter``)."""
+    path = design_dir / "raycrafter_analysis" / zemax_run_page.COMPARISON
+    figure = load_json(path).get("figs", {}).get("layout") if path.exists() else None
+    if not figure:
+        return ""
+    drawn = zemax_run_page.figure_html(
+        "raycrafter_analysis",
+        figure,
+        "RayCrafter's own ray diagram, as Optiland refuses the file. Light travels from left to "
+        "right.",
+    )
+    return f'<section id="layout">\n  <h2>System layout</h2>\n{drawn}\n</section>\n\n'
+
+
 def not_working_html(
     design: dict, failing: dict[str, list[dict]] | None, zemax_run: bool = True
 ) -> str:
@@ -215,7 +231,7 @@ def build_design(design_dir: Path, write: bool = True) -> dict:
         (design_dir / "HTML_summary" / "template.html").read_text(encoding="utf-8")
     )
     if "import_refused" in results:
-        body = without_optiland_sections(body)
+        body = raycrafter_layout_html(design_dir) + without_optiland_sections(body)
     body = template_verdicts_drilldown(body, rows)
     body = (
         body.replace("@@ZEMAX_RUN@@", run["html"] if run else refused["html"] if refused else "")

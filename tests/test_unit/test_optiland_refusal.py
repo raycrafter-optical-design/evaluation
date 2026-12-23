@@ -65,3 +65,25 @@ def test_the_page_of_a_refused_design_has_one_optiland_fail(design_dir):
     assert len(run["failing"]["Optiland"]) == 1
     assert "one Fail" in run["html"]
     assert "Optiland, RayCrafter" not in run["html"]  # Optiland was tested on no system
+
+
+def test_a_refused_designs_layout_is_raycrafters(tmp_path):
+    folder = tmp_path / "raycrafter_analysis"
+    folder.mkdir()
+    comparison = folder / "zemax_comparison.json"
+
+    comparison.write_text(json.dumps({"figs": {}}))
+    assert generic_page.raycrafter_layout_html(tmp_path) == ""
+
+    comparison.write_text(json.dumps({"figs": {"layout": "figs/layout.png"}}))
+    layout = generic_page.raycrafter_layout_html(tmp_path)
+    assert layout.count('<section id="layout">') == 1
+    assert "../raycrafter_analysis/figs/layout.png" in layout
+
+
+@pytest.mark.parametrize("design_dir", REFUSED_DESIGNS, ids=lambda folder: folder.name)
+def test_every_refused_design_raycrafter_loads_has_a_layout(design_dir):
+    comparison = design_dir / "raycrafter_analysis" / "zemax_comparison.json"
+    if "import_refused" in json.loads(comparison.read_text(encoding="utf-8")):
+        pytest.skip("RayCrafter refuses the file too")
+    assert generic_page.raycrafter_layout_html(design_dir)
