@@ -1,0 +1,41 @@
+# Zemax analyses: A cage cube with the source plane on its entry face, the beams in water, filling a stop behind the lens
+
+What Zemax is asked for and why. The settings are in `zemax_analyses.json`. A person runs
+`evaluation_tools/from_zemax/make_zemax_reference.py` (`RUN_ZEMAX.md` beside it), which writes
+`Zemax_reference_output/`. Not yet run.
+
+## The design
+
+`cube_source_on_entry_face_in_water` with an 8 mm aperture 10 mm behind the AC254-100-A
+(z = 87.3 mm) as the stop, which the fields fill: a Thorlabs DFM1/M cage cube with the source
+plane on its entry face, beams of 550 nm at 0 and 2 degrees in water, the image 95 mm behind the
+lens. The export sets the aperture as Float By Stop Size with real ray aiming. Rebuilt by
+`uv run python -m evaluation_tools.from_raycrafter.source_plane_designs`.
+
+## What is tested ([raycrafter #552](https://github.com/raycrafter-optical-design/raycrafter/issues/552))
+
+A source plane on a face where the medium ends, with the stop behind the lens. The exported file
+used to mark no source plane where there was no gap in front of the first element, so the import
+put the beams at the lens, in air, without the cube's openings (1.28 mm off). Does Zemax image
+the chief ray where the bench does, and does RayCrafter's import of the export (re-run by
+`zmx_round_trip.py`) stop and place the same rays as Zemax?
+
+## Run
+
+On the Zemax PC, in `evaluation\evaluation_tools\from_zemax`:
+`uv run make_zemax_reference.py cube_source_on_entry_face_in_water_filled_stop`. Then, on any
+machine: `uv run python -m evaluation_tools.from_raycrafter.compare_zemax
+cube_source_on_entry_face_in_water_filled_stop`.
+
+## Expected (RayCrafter, pin 7d02fc04)
+
+Chief ray at the image: 0 and 4.553122 mm at 0 and 2 degrees. Every ray of the filled stop gets
+through (331 of 331 at Zemax's 10-ring grid); the import of the export gives the same chief ray
+to 1e-15 mm. Optiland 0.7.1's trace of the export gives 4.553098 mm and stops the 60 rays of the
+grid's outer ring at 2 degrees: they lie on the stop's rim, where rounding decides. The
+`Round trip: rays stopped` row counts no ray on the rim and says how many there were in its note.
+
+**Pass:** no `as_exported:` warning; the three `Round trip:` rows match (chief ray and ray
+positions within 1e-6 mm of Zemax's, no ray inside the rim stopped by one program and not the
+other), and the bench's own chief-ray row matches. **Fail:** a chief ray 1.28 mm off, or rays
+inside the rim stopped by the cube's openings in one program only.

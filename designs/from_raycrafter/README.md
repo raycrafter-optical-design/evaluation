@@ -147,6 +147,16 @@ RayCrafter's chief rays (24.554922 mm at 2 degrees), not those of the angles tak
 2026-12-21 does.
 `python -m evaluation_tools.from_raycrafter.source_medium_designs` rebuilds its project.
 
+`cube_source_on_entry_face_in_water` and `cube_source_on_entry_face_in_water_filled_stop` (added 2026-12-23,
+raycrafter #552, group "Immersion") have a DFM1/M cage cube with the source plane on its entry face, 5 mm beams at 0
+and 2 degrees that start in water, and an AC254-100-A behind the cube; the second has an 8 mm stop behind the lens,
+filled by the fields. `aperture_in_front_of_source_tilted_beams` (group "Stops and clipping") has a 3 mm aperture 8 mm
+in front of the source plane cutting 4 mm beams at 0, 4 and 8 degrees. Each is also scored on RayCrafter's import of
+its export (`"compare_zmx_round_trip"` in `design.json`; `from_raycrafter/zmx_round_trip.py`), the operation #552
+fixed: Zemax must give the bench's chief rays (4.616149 and 4.553122 mm at 2 degrees; 6.857907 and 13.705229 mm at 4
+and 8 degrees) and stop the same rays as the import. Not yet run in Zemax.
+`python -m evaluation_tools.from_raycrafter.source_plane_designs` rebuilds their projects.
+
 `virtual_stop_US08964096-2` (added 2026-12-21, raycrafter #433, group "Stops and clipping") is the patent
 lens of `designs/from_zemax/US08964096-2` imported, its beams pivoting in its paraxial entrance pupil, 29.59 mm
 inside the lens, and written with a virtual stop there: a flat surface 1 at the pivot, then -29.59 mm back to the

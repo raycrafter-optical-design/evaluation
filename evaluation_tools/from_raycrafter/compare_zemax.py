@@ -94,6 +94,7 @@ from evaluation_tools.from_raycrafter.strehl_evidence import (
 )
 from evaluation_tools.from_raycrafter.wavefront_map_nodes import stopped_field_wavefront
 from evaluation_tools.from_raycrafter.zernike_comparison import compare_zernike
+from evaluation_tools.from_raycrafter.zmx_round_trip import compare_zmx_round_trip
 from evaluation_tools.from_zemax import zemax_reference as zemax
 from evaluation_tools.from_zemax.compare_optiland import area_weighted_rms, hexapolar_weights
 from evaluation_tools.from_zemax.extra_fields import read_extra_fields
@@ -762,6 +763,9 @@ class Comparison:
         plate_tilt = compare_plate_tilt(self.design_dir, self.bench)
         if plate_tilt:  # designs with a tilted plate in a converging beam (raycrafter #425)
             result["plate_tilt"] = plate_tilt
+        round_trip = compare_zmx_round_trip(self.design_dir, saved)
+        if round_trip:  # the exported file imported again, against Zemax (raycrafter #552)
+            result["zmx_round_trip"] = round_trip
         spider = compare_spider(self.design_dir, self.bench)
         if spider:  # designs with a spider checked by rays (raycrafter #393)
             result["spider"] = spider

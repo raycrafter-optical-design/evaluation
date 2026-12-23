@@ -1,0 +1,24 @@
+{
+ "name": "cube_source_on_entry_face_in_water_filled_stop",
+ "group": "immersion",
+ "title": "A cage cube with the source plane on its entry face, the beams in water, filling a stop behind the lens",
+ "summary": "As cube_source_on_entry_face_in_water, with an 8 mm aperture 10 mm behind the AC254-100-A as the stop, which the fields fill: a Thorlabs DFM1/M cage cube with the source plane on its entry face, beams of 550 nm at 0 and 2 degrees that start in water, the image 95 mm behind the lens.",
+ "tests": "A source plane on a face where the medium ends, with the stop behind the lens and filled by the fields (raycrafter #552). The file used to mark no source plane where there was no gap in front of the first element, so the import put the beams at the lens, in air, without the cube's openings (1.28 mm off). The export is compared with Zemax, and so is RayCrafter's import of it.",
+ "raycrafter_issues": [
+  552
+ ],
+ "raycrafter_project": "cube_source_on_entry_face_in_water_filled_stop.raycrafter",
+ "zmx": "cube_source_on_entry_face_in_water_filled_stop.zmx",
+ "wavelengths_um": [
+  0.55
+ ],
+ "export_leaves_out": [
+  "- which lenses form an assembly (they come back as separate lenses)",
+  "- the instrument's recipe (its inputs: it comes back as plain elements)",
+  "- the exact outline of the cage cubes' openings (each is written as the largest round aperture inside it)",
+  "- the exact dispersion of a medium or window material that Zemax does not hold under RayCrafter's name (it is a model glass fitted to RayCrafter's index at the design's wavelengths: Zemax's index agrees there, and is within about 1e-4 between them)"
+ ],
+ "lede": "Beams in water from a cage cube's entry face, filling a stop behind the lens. Zemax must give the bench's chief rays, and so must RayCrafter's import of the exported file (raycrafter #552).",
+ "findings": [],
+ "compare_zmx_round_trip": true
+}
