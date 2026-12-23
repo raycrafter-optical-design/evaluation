@@ -1,4 +1,4 @@
-"""The highlighted note on the MTF rows that Zemax's linear pupil mapping explains (evaluation #141)."""
+"""The highlighted note on the MTF rows that Zemax's linear pupil mapping explains (evaluation #263)."""
 
 from evaluation_tools.failure_causes import LINEAR_MAPPING, cause_of
 from evaluation_tools.pages import linear_mapping
@@ -41,7 +41,7 @@ def test_a_difference_the_shortcut_fully_explains_is_a_match_tagged_zemax_shortc
     assert annotated["result"] == "match" and annotated["route"] == "shortcut"
     assert annotated["difference"] == "0.0101"
     assert annotated["flag"] == linear_mapping.FLAG == "Zemax shortcut"
-    assert cause_of(annotated) == (LINEAR_MAPPING, "evaluation #141")
+    assert cause_of(annotated) == (LINEAR_MAPPING, "evaluation #263")
     assert "0.0097 at 2 deg" in summary_of(annotated["note"])
     assert "from 0.0101 to 0.0039" in summary_of(annotated["note"])
     assert not is_improvable(annotated)  # a shortcut is not ours to improve
@@ -57,7 +57,7 @@ def test_a_difference_the_shortcut_only_partly_explains_keeps_its_verdict():
 
 
 def test_a_row_that_moved_since_it_was_verified_is_not_route_c():
-    # #141 forced fold_one_away's 0.0101; a later run that makes it 0.025 is not that row, so the
+    # #263 forced fold_one_away's 0.0101; a later run that makes it 0.025 is not that row, so the
     # quoted test no longer explains it and it keeps its own verdict
     [annotated] = linear_mapping.annotate_rows([row(delta=0.025)], "fold_one_away", RESULTS)
 

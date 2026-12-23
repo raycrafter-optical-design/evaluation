@@ -16,10 +16,10 @@
  "not_working": [
   {
    "what": "RayCrafter: the RMS spot against field differs slightly (Partial).",
-   "detail": "RMS spot against field up to 0.35 % from Zemax's; every other row matches.<!--more-->RMS spot against field up to 0.35 % from Zemax's (41.3 µm in both at 23 degrees); the rays themselves agree to 0.3 nm, ray by ray, with no pupil point with a ray in one program only. Cause in full: Not located. The RMS spot was about half of Zemax's off axis before <a href=\"https://github.com/raycrafter-optical-design/raycrafter/issues/204\">raycrafter #204</a> aimed at the file's entrance pupil.",
-   "cause": "Not located; the rays themselves agree (<a href=\"https://github.com/raycrafter-optical-design/evaluation/issues/141\">evaluation #141</a>).",
+   "detail": "RMS spot against field up to 0.35 % from Zemax's; every other row matches.<!--more-->RMS spot against field up to 0.35 % from Zemax's (41.3 µm in both at 23 degrees); the rays themselves agree to 0.3 nm, ray by ray, with no pupil point with a ray in one program only. Cause in full: not located; only the field at 10.35 deg differs. The RMS spot was about half of Zemax's off axis before <a href=\"https://github.com/raycrafter-optical-design/raycrafter/issues/204\">raycrafter #204</a> aimed at the file's entrance pupil.",
+   "cause": "Not located: only the field at 10.35 deg differs (<a href=\"https://github.com/raycrafter-optical-design/evaluation/issues/268\">evaluation #268</a>).",
    "issue": "",
-   "ref": "evaluation #141",
+   "ref": "evaluation #268",
    "rows": {
     "raycrafter": [
      "RMS spot against field"

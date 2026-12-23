@@ -18,8 +18,8 @@
  "not_working": [
   {
    "what": "MTF (Partial).",
-   "cause": "Not located (<a href=\"https://github.com/raycrafter-optical-design/evaluation/issues/141\">evaluation #141</a>).",
-   "ref": "evaluation #141",
+   "cause": "Not located; likely Zemax's FFT MTF and its linear pupil mapping (0.0167 at 3 deg), not tested (<a href=\"https://github.com/raycrafter-optical-design/evaluation/issues/266\">evaluation #266</a>).",
+   "ref": "evaluation #266",
    "rows": {
     "raycrafter": [
      "MTF (one wavelength), every field",

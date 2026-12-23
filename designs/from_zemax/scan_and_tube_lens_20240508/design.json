@@ -55,8 +55,8 @@
   },
   {
    "what": "RayCrafter: OPD of every ray off axis (Fail); RMS wavefront and Zernike terms (Partial).",
-   "cause": "Not located (<a href=\"https://github.com/raycrafter-optical-design/evaluation/issues/141\">evaluation #141</a>).",
-   "ref": "evaluation #141",
+   "cause": "Not located: the rays agree, the optical path through the ideal lens does not, more so off axis (<a href=\"https://github.com/raycrafter-optical-design/evaluation/issues/267\">evaluation #267</a>).",
+   "ref": "evaluation #267",
    "rows": {
     "raycrafter": [
      "RMS wavefront against field",

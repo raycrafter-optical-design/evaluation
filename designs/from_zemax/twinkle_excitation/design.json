@@ -52,8 +52,8 @@
   },
   {
    "what": "RayCrafter: RMS wavefront in the galvo scan (Partial).",
-   "cause": "Not located (<a href=\"https://github.com/raycrafter-optical-design/evaluation/issues/141\">evaluation #141</a>).",
-   "ref": "evaluation #141",
+   "cause": "Not located (<a href=\"https://github.com/raycrafter-optical-design/evaluation/issues/269\">evaluation #269</a>).",
+   "ref": "evaluation #269",
    "rows": {
     "raycrafter": [
      "As authored: galvo scan: RMS wavefront"

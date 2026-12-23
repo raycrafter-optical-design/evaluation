@@ -60,8 +60,8 @@ LEDE = (
 LINEAR_MAPPING_EXPLAINER = (
     '<div class="callout warn" id="linear-mapping">'
     '<strong class="h">Zemax\'s FFT MTF: linear pupil mapping '
-    '(<a href="https://github.com/raycrafter-optical-design/evaluation/issues/141">'
-    "evaluation #141</a>)</strong>"
+    '(<a href="https://github.com/raycrafter-optical-design/evaluation/issues/263">'
+    "evaluation #263</a>)</strong>"
     "<p>Zemax's FFT MTF takes a shortcut: it treats each ray's direction as changing in a "
     "straight line across the pupil. RayCrafter traces the real directions, so here it is the "
     "more exact of the two. The gap between them follows how far Zemax's shortcut is off "
