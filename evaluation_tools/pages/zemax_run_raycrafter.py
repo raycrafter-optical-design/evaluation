@@ -23,6 +23,7 @@ from evaluation_tools.pages.rows import (
     DETAIL_MARK,
     WAVEFRONT_MAP_PLANE_NOTE,
     failed,
+    fails_outright,
     first_order_row,
     join_notes,
     joined,
@@ -385,7 +386,7 @@ def chief_ray_at_image_row(sweep: dict) -> dict:
         note,
     )
     if one_blocks:
-        verdict["result"] = "fail"
+        fails_outright(verdict)
         verdict["note"] += (
             f". Only one program blocks the chief ray at {named_angles(one_blocks, unit)}: "
             "a failure"
@@ -456,7 +457,7 @@ def authored_galvo_rows(results: dict) -> list[dict]:
     if missing:
         named = ", ".join(f"{angle['galvo_angle_deg']:g}" for angle in missing)
         for chief_row in chief_rows:
-            chief_row["result"] = "fail"
+            fails_outright(chief_row)
             chief_row["note"] += (
                 f". RayCrafter gives no chief ray at {named} degrees; the difference is over the "
                 "other angles"
@@ -464,7 +465,7 @@ def authored_galvo_rows(results: dict) -> list[dict]:
     if zemax_only:
         named = ", ".join(f"{angle['galvo_angle_deg']:g}" for angle in zemax_only)
         for chief_row in chief_rows:
-            chief_row["result"] = "fail"
+            fails_outright(chief_row)
             chief_row["note"] += (
                 f". Zemax blocks the chief ray at {named} degrees and RayCrafter does not"
             )
@@ -579,7 +580,7 @@ def mtf_rows(found: list[dict], key: str, label: str, extra: str, unit: str = "d
         return [failed(label, "none", note)]
     rows = mtf_rows_by_field(label, per_field, note)
     if missing:
-        rows[0]["result"] = "fail"
+        fails_outright(rows[0])
         # The fields of the scored row: those not left to the "not comparable" row
         compared = ", ".join(
             entry["field"] for entry in per_field if not weights_the_pupil_differently(entry)

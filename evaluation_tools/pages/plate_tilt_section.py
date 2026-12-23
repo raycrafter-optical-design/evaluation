@@ -11,7 +11,7 @@ from typing import Any
 
 from evaluation_tools.from_raycrafter.plate_tilt_comparison import ZERNIKE_NAMES
 from evaluation_tools.pages import tolerances
-from evaluation_tools.pages.rows import not_given, row, status_by_value, with_detail
+from evaluation_tools.pages.rows import not_given, row, score_by_value, with_detail
 
 CHIEF_RAY = "Plate: chief ray's landing point (x, y)"
 WIDTHS = {
@@ -96,7 +96,8 @@ def plate_tilt_rows(entry: dict[str, Any] | None) -> list[dict[str, Any]]:
         ),
     )
     # Fails beyond 0.01 waves or 1 % of Zemax's largest term, whichever is larger (#504).
-    scored["result"] = status_by_value(
+    score_by_value(
+        scored,
         [entry["zernike_worst_waves"]],
         [max(abs(value) for value in theirs_zernike.values())],
         tolerances.ZERNIKE,

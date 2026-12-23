@@ -223,7 +223,17 @@ def tally_counts(rows: list[dict], key: str = "result") -> dict[str, int]:
 
 
 # What else a verdict keeps of its row, for the "Failures by cause" page (``pages/failures_page.py``).
-VERDICT_EXTRAS = ("difference", "tolerance", "note", "delta", "route_b", "route", "flag")
+VERDICT_EXTRAS = (
+    "difference",
+    "tolerance",
+    "note",
+    "delta",
+    "route_b",
+    "route",
+    "flag",
+    "fail_limit",
+    "fail_ratio",
+)
 
 
 def verdicts(rows: list[dict], key: str = "result") -> list[dict]:
@@ -321,7 +331,8 @@ def template_verdicts_drilldown(body: str, rows: list[dict]) -> str:
 
 
 def tally_html(counts: dict[str, int]) -> str:
-    """The tally boxes: matching, partial and failing, then (where there are any) the rows where
+    """The tally boxes: matching, partial and failing (with how the Fails split by severity,
+    where ``counts`` has it), then (where there are any) the rows where
     Zemax is unsure and those defined differently, which are counted apart (evaluation #160,
     #225)."""
     labels = {
@@ -341,9 +352,23 @@ def tally_html(counts: dict[str, int]) -> str:
     shown = [k for k in labels if k in ("match", "partial", "fail") or counts.get(k, 0)]
     return "".join(
         f'<div><b style="color:var(--{colours[k]})">{counts.get(k, 0)}</b>'
-        f"<span>{labels[k]}</span></div>"
+        f"<span>{labels[k]}{_tiers_text(counts) if k == 'fail' else ''}</span></div>"
         for k in shown
     )
+
+
+def _tiers_text(counts: dict[str, int]) -> str:
+    """ ": 5 Failures, 2 Discrepancies" after "failing", where the counts carry the severity of
+    their Fails (``pages/severity.py``, added by the caller); "" otherwise."""
+    parts = []
+    for key, one, many in (
+        ("failure", "Failure", "Failures"),
+        ("discrepancy", "Discrepancy", "Discrepancies"),
+    ):
+        count = counts.get(key, 0)
+        if count and counts.get("fail"):
+            parts.append(f"{count} {one if count == 1 else many}")
+    return f": {', '.join(parts)}" if parts else ""
 
 
 def tallies_html(counts_by_tool: dict[str, dict[str, int]]) -> str:

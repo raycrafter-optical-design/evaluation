@@ -23,7 +23,8 @@ import html
 from dataclasses import dataclass, field
 
 from evaluation_tools.failure_causes import NONE, Cause, cause_record
-from evaluation_tools.pages.comparison import DEFINITION, STATUS_CLASS, STATUS_LABEL
+from evaluation_tools.pages import severity
+from evaluation_tools.pages.comparison import DEFINITION, STATUS_CLASS
 from evaluation_tools.pages.raycrafter_curved import PREFIX as CURVED_PREFIX
 from evaluation_tools.pages.row_links import link_label, row_anchor
 from evaluation_tools.pages.why_differ import cause_name_html
@@ -286,7 +287,7 @@ class MergedRow:
         """Every entry of both tools."""
         return [entry for tool in TOOLS for entry in self.entries[tool]]
 
-    def worst(self) -> int:
+    def worst(self) -> float:
         """The rank (``SEVERITY``) of its worst entry."""
         return min(rank_of(entry.row) for entry in self.all_entries())
 
@@ -295,11 +296,14 @@ class MergedRow:
         return self.worst() == SEVERITY["match"]
 
 
-def rank_of(row: dict) -> int:
+def rank_of(row: dict) -> float:
     """A row's place in ``SEVERITY``; a match through a Zemax shortcut is shown with the rows
-    that do not match, as the tables always have."""
+    that do not match, as the tables always have. A Fail that is a Discrepancy comes after the
+    Failures and before the Partials (``pages/severity.py``)."""
     if row["result"] == "match" and row.get("route") == "shortcut":
         return SEVERITY[None]
+    if severity.tier_of(row) == severity.DISCREPANCY:
+        return SEVERITY["fail"] + 0.5
     return SEVERITY.get(row["result"], SEVERITY[None])
 
 
@@ -391,11 +395,11 @@ def one_tool_only(merged_rows: list[MergedRow]) -> dict[str, list[str]]:
 
 # ----------------------------------------------------------------------------------- HTML ---
 def chip_html(row: dict) -> str:
-    """A row's verdict as a chip ("not scored" where it has none)."""
+    """A row's verdict as a chip ("not scored" where it has none); a Fail shows its severity."""
     result = row["result"]
     if result not in STATUS_CLASS:
         return f'<span class="chip definition">{NOT_SCORED}</span>'
-    return f'<span class="chip {STATUS_CLASS[result]}">{STATUS_LABEL[result]}</span>'
+    return severity.chip_html(row)  # a Fail as its tier, Discrepancy or Failure (WP4)
 
 
 def entry_html(tool: str, entry: Entry, show_variant: bool) -> str:

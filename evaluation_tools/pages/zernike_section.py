@@ -20,7 +20,7 @@ from evaluation_tools.pages.rows import (
     not_given,
     number,
     row,
-    status_by_value,
+    score_by_value,
     status_of,
     summary_of,
     with_detail,
@@ -64,7 +64,8 @@ def zernike_rows(entries: list[dict[str, Any]] | None) -> list[dict[str, Any]]:
                 details,
             ),
         )
-        scored["result"] = status_by_value(
+        score_by_value(
+            scored,
             [entry["worst_difference_waves"] for entry in compared],
             [largest_zemax_term(entry) for entry in compared],
             tolerance,

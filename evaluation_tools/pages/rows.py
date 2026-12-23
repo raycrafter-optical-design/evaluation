@@ -80,7 +80,9 @@ def tolerance_footnote(rows: list[dict]) -> str:
         return ""
     text = (
         "S is the smallest difference that matters: Match within S / 100 (or the numerical "
-        "precision), Partial within S, Fail beyond. Hover a scale for its match limit."
+        "precision), Partial within S, Fail beyond: a Discrepancy up to "
+        f"{tolerances.SEVERITY_FACTOR:g} × S, a Failure beyond that or with no number. Hover a "
+        "scale for its match limit, a Fail for its multiple of S."
     )
     fractions = sorted({entry["fail_fraction"] for entry in rows if entry.get("fail_fraction")})
     if fractions:
@@ -113,6 +115,8 @@ def row(label: str, difference: float, tolerance: Tolerance, note: str = "") -> 
         "result": status_of(difference, tolerance),
         "delta": difference,
         "route_b": float(tolerance.match),
+        # S as a number, the fail limit, for the severity of a Fail (``pages/severity.py``)
+        "fail_limit": float(tolerances.partial_limit(tolerance)),
     }
 
 
@@ -347,7 +351,7 @@ def wavefront_row(
         return result
     ours_array, theirs_array = pair
     differences = np.abs(ours_array - theirs_array)
-    result["result"] = status_by_value(differences, theirs_array, tolerance)
+    score_by_value(result, differences, theirs_array, tolerance)
     if status_of(difference, tolerance) != result["result"]:
         result["note"] = _sentences(
             note,
@@ -372,7 +376,7 @@ def share_row(
     """
     difference = largest(differences)
     result = row(label, difference, tolerance, note)
-    result["result"] = status_by_value(differences, references, tolerance)
+    score_by_value(result, differences, references, tolerance)
     if result["result"] != status_of(difference, tolerance):
         result["note"] = join_notes(
             note,
@@ -399,12 +403,48 @@ def status_by_value(differences: object, references: object, tolerance: Toleranc
     return "match"
 
 
+def ratio_by_value(differences: object, references: object, tolerance: Tolerance) -> float:
+    """The largest of the differences, each over its own fail limit (S or ``fail_fraction`` of
+    its reference value, whichever is larger, as ``status_by_value``): how far past its limit
+    the worst point is. Infinite where a difference is not a number."""
+    differences = np.abs(np.asarray(differences, dtype=float))
+    allowed = np.maximum(
+        tolerances.partial_limit(tolerance),
+        tolerance.fail_fraction * np.abs(np.asarray(references, dtype=float)),
+    )
+    if not differences.size:
+        return 0.0
+    if not np.isfinite(differences).all():
+        return math.inf
+    with np.errstate(divide="ignore", invalid="ignore"):
+        ratios = np.where(allowed > 0, differences / allowed, np.where(differences > 0, np.inf, 0))
+    return float(np.max(ratios))
+
+
+def score_by_value(
+    entry: dict, differences: object, references: object, tolerance: Tolerance
+) -> dict:
+    """Set a row's ``result`` by ``status_by_value`` and its ``fail_ratio`` by
+    ``ratio_by_value`` (each point against its own fail limit), and return the row."""
+    entry["result"] = status_by_value(differences, references, tolerance)
+    entry["fail_ratio"] = ratio_by_value(differences, references, tolerance)
+    return entry
+
+
+def fails_outright(entry: dict) -> dict:
+    """Make a row a Fail whatever the size of its difference: the tool gives no number (or a ray
+    is blocked in one program only) where Zemax gives one. Its severity is a Failure
+    (``pages/severity.py``), as its ``fail_ratio`` is infinite. Returns the row."""
+    entry["result"] = "fail"
+    entry["fail_ratio"] = math.inf
+    return entry
+
+
 def with_missing_points(found: dict, missing: int, compared: int) -> dict:
     """A row worked out on the points where the tool has a number, now a Fail because it has
     none at ``missing`` of the ``compared`` points Zemax has: the difference it shows is that at
     the other points, and says so."""
-    result = dict(found)
-    result["result"] = "fail"
+    result = fails_outright(dict(found))
     result["difference"] = (
         f"{found['difference']} at the other points; none at {missing} of {compared}"
     )

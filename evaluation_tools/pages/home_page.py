@@ -12,6 +12,7 @@ from evaluation_tools.pages import (
     failures_page,
     progress_section,
     section_pages,
+    severity,
     site_frame,
     why_differ,
 )
@@ -44,6 +45,7 @@ LEGEND = (
     "shortcut</i>. <b>Partial</b>: within S. <b>Fail</b>: beyond. Not counted in these: "
     "<b>Zemax unsure</b> (its own two methods differ by more than S) and <b>different "
     "definition</b> (the tool means another quantity).</p>\n"
+    f"  <p>{severity.MEANING}</p>\n"
     '  <details class="more"><summary>More detail</summary>A row is a different definition only '
     "where the same quantity is also scored like for like. "
     "S is the depth of focus "
@@ -53,7 +55,8 @@ LEGEND = (
     "0.03 for the MTF. The NA and the wavelength are Zemax's own. Every other quantity keeps "
     "its earlier limit as both precision and S. One scale serves RayCrafter, Optiland and the "
     "surrogates (evaluation #160). Each limit and its reason is in "
-    "<code>evaluation_tools/pages/tolerances.py</code>.</details>\n"
+    "<code>evaluation_tools/pages/tolerances.py</code>. The severity of a Fail is set against "
+    "the same S; its factor, and why, are there too (evaluation #225).</details>\n"
     "</section>"
 )
 
@@ -83,7 +86,8 @@ def build_landing(entries: list[dict], root: Path, records: list[dict] | None = 
     body = (
         f"{why_differ.panel_html(records)}\n\n"
         f'<section id="kinds">\n  <div class="tiles">{tiles}</div>\n'
-        "  <p>Each page gives the verdict first (match, partial or fail, from stated tolerances), "
+        "  <p>Each page gives the verdict first (match, partial or fail, from stated tolerances; "
+        "a fail as a discrepancy or a failure), "
         'then the evidence. <a href="upstream/index.html">Upstream issues found</a> lists what we '
         "found in Optiland and where each report stands.</p>\n"
         f"</section>\n\n{LEGEND}\n\n" + progress_section.summary_html(progress.load(root))

@@ -16,14 +16,13 @@ from evaluation_tools.failure_causes import recorded_causes
 from evaluation_tools.pages import (
     definitions,
     raycrafter_curved,
+    severity,
     side_by_side,
     tolerances,
     zemax_run_cases,
     zemax_spread,
 )
 from evaluation_tools.pages.comparison import (
-    STATUS_CLASS,
-    STATUS_LABEL,
     drilldown_html,
     tally_counts,
     tally_html,
@@ -77,7 +76,7 @@ def table_html(rows: list[dict], tool: str = "raycrafter", closed: bool = False)
     the results and counts and links to these rows for their notes and scales.
     """
     if not closed:
-        tally = f'  <div class="tally">{tally_html(tally_counts(rows))}</div>\n'
+        tally = f'  <div class="tally">{tally_html(tally_counts(rows) | severity.tier_counts(rows))}</div>\n'
         return tally + drilldown_html(lambda part: verdict_table_of(part, tool), rows)
     ordered = sorted(rows, key=side_by_side.rank_of)
     return (
@@ -103,10 +102,7 @@ def verdict_table_of(rows: list[dict], tool: str = "raycrafter") -> str:
             if entry["note"]
             else ""
         )
-        chip = (
-            f'<span class="chip {STATUS_CLASS[entry["result"]]}">'
-            f"{STATUS_LABEL[entry['result']]}</span>{tags_html(entry)}"
-        )
+        chip = f"{severity.chip_html(entry)}{tags_html(entry)}"
         row_class = ' class="flagged"' if entry.get("flag") else ""
         anchor = row_anchor(tool, entry["label"])
         lines.append(
@@ -587,9 +583,10 @@ def side_by_side_html(
         why_missing["raycrafter"] = "RayCrafter was not compared: it refuses this file"
     elif raycrafter.get("import_refused"):
         why_missing["raycrafter"] = "RayCrafter refuses the file, so nothing else of it is compared"
-    counts = {"optiland": tally_counts(ours)} if optiland_shown else {}
+    # Each tool's counts, with how its Fails split by severity (``pages/severity.py``)
+    counts = {"optiland": tally_counts(ours) | severity.tier_counts(ours)} if optiland_shown else {}
     if raycrafter is not None:
-        counts["raycrafter"] = tally_counts(theirs)
+        counts["raycrafter"] = tally_counts(theirs) | severity.tier_counts(theirs)
     order = ("raycrafter", "optiland") if raycrafter_first else ("optiland", "raycrafter")
     tallies = "\n".join(
         f'  <p class="tally-name">{TOOL_NAMES[tool]}</p>\n'
