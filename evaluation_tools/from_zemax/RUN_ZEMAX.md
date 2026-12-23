@@ -167,6 +167,18 @@ first (nothing is deleted).
   diffraction limit, 128 x 128 rays).
 - `100mm_TL_biconvex_obj_at_infinity` (raycrafter #551, in `designs/from_raycrafter/`): Zemax's
   Geometric MTF added, to 10 cycles/mm, against which RayCrafter's geometric MTF (dev) is checked.
+- `configurations_two_lenses`, `configurations_tilted_model_glass_plate` (raycrafter #524, in
+  `designs/from_zemax/`): files with three configurations whose rows change thicknesses (one picked
+  up), a curvature, a conic, a glass, a model glass's index and Abbe number, a semi-diameter,
+  coordinate-break tilts (one followed), the aperture, field angles and the wavelength. System
+  `own_fields_configurations` makes each configuration current and writes its surfaces, fields and
+  rays, and the file is saved once as Zemax writes it. Afterwards, on any machine,
+  `uv run python -m evaluation_tools.from_zemax.configuration_import` scores RayCrafter's import of
+  each configuration.
+- `cube_source_on_entry_face_in_water`, `..._filled_stop`, `aperture_in_front_of_source_tilted_beams`
+  (raycrafter #552, in `designs/from_raycrafter/`): a source plane on a face where the water ends,
+  and an aperture in front of the source plane. `compare_zemax` also scores RayCrafter's import of
+  the export against Zemax (`Round trip:` rows).
 
 The Geometric MTF's setting names (`SampleSize`, `MultiplyByDiffractionLimit`) are not yet checked
 in Zemax: if one is wrong, `geometric_mtf` is `FAILED` in `run.log` with the name, and everything
@@ -508,6 +520,7 @@ Write its `zemax_analyses.md` (what and why) and `zemax_analyses.json` (settings
 | `as_exported.also_quick_focus` | Zemax's Quick Focus, and the thickness it gives |
 | `as_exported.also_paraxial_opd_mode_0` | repeats everything with every Paraxial surface set to OPD mode 0 through the ZOS-API (the export has mode 1; raycrafter #217) |
 | `as_exported.also_each_configuration`, `configurations` | a design with a scanning mirror part way along the path (one configuration per scan position, raycrafter #387): system `as_exported_configurations` goes through every configuration and writes each field's numbers and rays (`configurations.csv`, `rays_at_image.csv`) and its beam's analysis windows (`configuration_<n>/field_<angle>_deg/`); each scanner's break tilt (`PRAM`) is read back in every configuration, with a warning if it is not the operand's value or never changes, and one if the file has other than `configurations` of them (`zemax_configurations.py`) |
+| `own_fields.also_each_configuration`, `configurations` | a file with its own configurations (raycrafter #524): system `own_fields_configurations` saves the file as Zemax writes it, then makes each configuration current and writes `configuration_<n>/system.json` (its surfaces, fields, wavelengths, aperture and each coordinate break's parameters), each field's numbers and rays (`configurations.csv`, `rays_at_image.csv`), with a warning if every configuration is the same (`zemax_configurations.py`) |
 | `sampling.geometric_mtf` | Zemax's Geometric MTF at each beam: `true` (Zemax's own settings, to `mtf_max_per_mm`) or `{max_per_mm, sample_size, multiply_by_diffraction_limit}`, each set through the ZOS-API (`SampleSize`, `MultiplyByDiffractionLimit`; raycrafter #560) |
 | `sampling.encircled_energy` | Zemax's Diffraction Encircled Energy at each beam (`diffraction_encircled_energy`, FFT, sampled as `fft_pupil`, at Zemax's default reference): an obstructed pupil (raycrafter #374) |
 | `sampling.huygens_mtf` | Zemax's Huygens MTF at each beam (evaluation #86), for a design where Zemax's FFT MTF is itself an approximation: its own rays depart from a plane in (px, py) by over 0.005. Pupil and image sampling as the Huygens PSF's; the image pixel is that of Nyquist at `mtf_max_per_mm` unless `huygens_mtf_image_delta_um` says |

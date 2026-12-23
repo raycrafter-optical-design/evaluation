@@ -1,0 +1,11 @@
+{
+ "raycrafter": "aperture_in_front_of_source_tilted_beams.raycrafter",
+ "raycrafter_sha256": "dcdc2821ef86eb140507ce8a477ce9039de2bd4245d34ddcd24cdd482ffd034b",
+ "zmx": "aperture_in_front_of_source_tilted_beams.zmx",
+ "zmx_sha256": "b442e2fb20afa60ea68a1f96de8fc71f09c81b20356d56e7ac55c68b62cb4c86",
+ "versions": {
+  "optiland": "0.7.1",
+  "raycrafter": "0.1.8.dev65+g7d02fc043",
+  "raycrafter_commit": "7d02fc04306ea3f6a7775c049239f2346ef7adf7"
+ }
+}

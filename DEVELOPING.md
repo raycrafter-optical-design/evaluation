@@ -110,6 +110,12 @@ evaluation_tools/
     zemax_rays.py            that run's ray traces and numbers of one field or configuration
     zemax_configurations.py  that run's numbers, rays and analysis windows of every configuration of an exported
                              file (a scanning mirror part way along the path, raycrafter #387)
+                             and, for a file with its own configurations, each one's system, fields and rays (raycrafter #524)
+    configuration_designs.py the two multi-configuration probes of raycrafter #524 (`designs/from_zemax/configurations_*`):
+                             RayCrafter's Save ZMX plus the configurations' rows (run to rebuild them)
+    configuration_import.py  RayCrafter's import of each configuration of them against Zemax's: the rows as Zemax applies
+                             them, the numbers, and RayCrafter's parser on Zemax's saved copy; writes
+                             raycrafter_analysis/configuration_import.json
     zemax_footprint.py       that run's Footprint Diagram text and rim rays at the surfaces a design names
     zemax_probe.py           the opt-in probe step (`"probe"`, raycrafter #367): other exports of one design traced,
                              the chief ray at named surfaces and the rays stopped
@@ -193,6 +199,11 @@ evaluation_tools/
                              surface (raycrafter #525, #201, #195)
     defocus_mtf_designs.py   an ideal lens with the image 7 mm beyond focus, f/10 and f/50 (raycrafter #558): their
                              .raycrafter (run to rebuild them)
+    source_plane_designs.py  a source plane on a cage cube's entry face, the beams in water (with and without a filled
+                             stop), and an aperture in front of the source plane (raycrafter #552): their .raycrafter
+    zmx_round_trip.py        RayCrafter's import of the exported .zmx against Zemax, at Zemax's pupil points: chief rays,
+                             rays stopped, ray positions (design.json `"compare_zmx_round_trip"`; rows in
+                             pages/zmx_round_trip_rows.py)
     seidel_ideal_designs.py, seidel_ideal_comparison.py   Seidel coefficients of designs with an ideal lens (raycrafter
                              #232, part 3): the three .raycrafter, and Bench.seidel's S1 to S5, CL and CT against
                              Zemax's seidel.txt (design.json `"compare_seidel_ideal"`; rows in pages/seidel_ideal_section.py)
@@ -338,6 +349,10 @@ designs/from_zemax/coordbrk_tilt_order/   a probe, not a lens: a hand-written `.
 designs/from_zemax/floating_stop_*/   probes like it: an LB1676-A front stop floated by its size, DIAM 5 under CLAP 12.7 and the
                            reverse (RayCrafter's Save ZMX output, the stop's DIAM and CLAP edited by hand), zemax_analyses.*,
                            no design.json; `floating_stop_fill.py` decides from Zemax's output (raycrafter #557)
+
+designs/from_zemax/configurations_*/   probes like them: RayCrafter's Save ZMX of a lens with three configurations added
+                           (`configuration_designs.py`), zemax_analyses.*, no design.json; `configuration_import.py`
+                           scores them (raycrafter #524)
 
 designs/SMOD4.5/, designs/twinkle_excitation/
                            redirects only: the designs' old addresses, linked from Optiland's
