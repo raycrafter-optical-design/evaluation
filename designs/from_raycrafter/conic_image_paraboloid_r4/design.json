@@ -1,0 +1,17 @@
+{
+ "name": "conic_image_paraboloid_r4",
+ "group": "image_surface",
+ "title": "A paraboloid with an r^4 term as the image surface",
+ "summary": "A Thorlabs AC254-100-A with a 10 mm beam at 587.6 nm, 0, 5 and 10 degrees, onto a concave image surface: R = -40 mm, conic constant -1, r^4 term -2e-6 per mm^3.",
+ "tests": "A conic and aspheric image surface (raycrafter #195), written as Zemax's EVENASPH: rays must land on the same surface at the same points.",
+ "raycrafter_issues": [
+  195
+ ],
+ "wavelengths_um": [
+  0.5876
+ ],
+ "lede": "The image surface is a paraboloid with a fourth-order term. Zemax must land the chief rays where RayCrafter does, which shows whether each term of the surface reached the file.",
+ "findings": [],
+ "raycrafter_project": "conic_image_paraboloid_r4.raycrafter",
+ "zmx": "conic_image_paraboloid_r4.zmx"
+}

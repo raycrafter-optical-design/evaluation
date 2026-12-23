@@ -164,6 +164,8 @@ evaluation_tools/
     plate_tilt_designs.py, plate_tilt_comparison.py   a flat plate tilted in converging light (raycrafter #425): the
                              two .raycrafter, and the chief ray, spot widths and Zernike Z4-Z6 against Zemax's (design.json
                              `"compare_plate_tilt"`; rows in pages/plate_tilt_section.py)
+    liquid_and_curved_image_designs.py   the .raycrafter of a tilted plate and two folds in water, and of a conic image
+                             surface (raycrafter #525, #201, #195)
     seidel_ideal_designs.py, seidel_ideal_comparison.py   Seidel coefficients of designs with an ideal lens (raycrafter
                              #232, part 3): the three .raycrafter, and Bench.seidel's S1 to S5, CL and CT against
                              Zemax's seidel.txt (design.json `"compare_seidel_ideal"`; rows in pages/seidel_ideal_section.py)

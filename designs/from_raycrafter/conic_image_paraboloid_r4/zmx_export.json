@@ -1,0 +1,11 @@
+{
+ "raycrafter": "conic_image_paraboloid_r4.raycrafter",
+ "raycrafter_sha256": "54b3cdd32023c8107c224814014b7a351438e2fdc152ef5a327f3d7ead6e0fcb",
+ "zmx": "conic_image_paraboloid_r4.zmx",
+ "zmx_sha256": "d53c6f8b9db5bef229ab514bfd98f61b08874944fb8ac604cb108f68b0bba92e",
+ "versions": {
+  "optiland": "0.7.0",
+  "raycrafter": "0.1.6.dev72+g5f3682907",
+  "raycrafter_commit": "5f3682907dbca657a7f025c6d1b5a58c7a00aadc"
+ }
+}

@@ -30,6 +30,7 @@ RAYCRAFTER_GROUPS = {
     "stops_clipping": "Stops and clipping",
     "light_guide_throughput": "Light guide throughput",
     "plate_tilt": "Tilted plates in converging light",
+    "image_surface": "Curved image surfaces",
     "seidel_ideal": "Seidel coefficients with ideal lenses",
 }
 

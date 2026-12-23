@@ -1,7 +1,7 @@
 {
   "format": "raycrafter-project",
   "format_version": 35,
-  "written_by": "RayCrafter 0.1.1.dev557+g92b197487",
+  "written_by": "RayCrafter 0.1.6.dev72+g5f3682907",
   "elements": [
     {
       "type": "black_box",
@@ -192,6 +192,8 @@
   "image_z_mm": 115.11649244890911,
   "image_tangential_radius_mm": null,
   "image_sagittal_radius_mm": null,
+  "image_conic": 0.0,
+  "image_aspheric_coefficients": [],
   "image_semi_aperture_mm": null,
   "image_gap_locked": false,
   "source_z_mm": 0.0,

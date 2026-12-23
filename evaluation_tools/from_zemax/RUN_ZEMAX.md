@@ -119,6 +119,17 @@ uv run make_zemax_reference.py plate_tilt_45deg_about_y plate_tilt_30deg_about_x
 uv run make_zemax_reference.py plate_tilt_45deg_about_y plate_tilt_30deg_about_x
 ```
 
+## Water round plates and mirrors, and a conic image (raycrafter #525, #201, #195)
+
+Three designs in `designs/from_raycrafter/`, all ordinary runs (no new step). Each design's `zemax_analyses.md` has
+RayCrafter's expected numbers and the pass rule. In the `from_zemax` folder:
+
+```
+uv run make_zemax_reference.py plate_tilt_in_water two_folds_in_water conic_image_paraboloid_r4 --list
+uv run make_zemax_reference.py plate_tilt_in_water two_folds_in_water conic_image_paraboloid_r4
+uv run save_zemax_layouts.py two_folds_in_water
+```
+
 ## Seidel coefficients with an ideal lens (`seidel_*`, raycrafter #232)
 
 Three designs in `designs/from_raycrafter/`: an f = 100 singlet then an f = 150 ideal lens, an f = -200 ideal lens
