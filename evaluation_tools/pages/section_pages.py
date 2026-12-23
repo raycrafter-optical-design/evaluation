@@ -45,9 +45,7 @@ SECTION_LEDES = {
         "replicate its output."
     ),
     FROM_RAYCRAFTER: (
-        "Designs made in RayCrafter, grouped by what each tests. Does the Zemax file RayCrafter "
-        "exports give, in Zemax, what RayCrafter says it should? A design Zemax has not been run "
-        "on has no page yet."
+        "Do RayCrafter optical designs give the same results when exported to Zemax?"
     ),
     BLACKBOX_KIND: (
         "A vendor's black-box lens, which only Zemax can trace, compared through a surrogate "
