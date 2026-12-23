@@ -39,8 +39,9 @@ The first minimum is at 1.89 cycles/mm on the h/f axis and 1.77 on the h/R axis;
 against 159 cycles/mm.
 
 **Pass** (after `compare_zemax`; `raycrafter_analysis/zemax_comparison.json`, the field's `mtf`,
-`huygens` for the Huygens MTF): **the issue is right** if Zemax's Huygens MTF is within 0.01 of the h/R
-row (RayCrafter then differs from it by 0.058 at 1.70 cycles/mm: the MTF row fails, as it should until
-#558 is fixed); **RayCrafter is right** if Zemax's Huygens MTF is within 0.01 of the h/f row (RayCrafter's
+`huygens` for the Huygens MTF; Zemax's curve, in steps of 0.244 cycles/mm, read at the table's
+frequencies by linear interpolation): **the issue is right** if Zemax's Huygens MTF is within 0.01 of
+the h/R row at every frequency of the table (RayCrafter then differs from it by 0.058 at 1.70 cycles/mm: the MTF row fails, as it should until
+#558 is fixed); **RayCrafter is right** if Zemax's Huygens MTF is within 0.01 of the h/f row at every frequency (RayCrafter's
 own points within 0.02). Zemax's FFT MTF says which axis Zemax's own fast method uses; if it follows h/f
 while the Huygens MTF follows h/R, the FFT MTF shares RayCrafter's approximation there.

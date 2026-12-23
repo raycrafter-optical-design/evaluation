@@ -244,3 +244,19 @@ def test_raycrafters_geometric_mtf_is_scored_against_zemaxs_with_its_strehl_boun
     )
     assert found["strehl_about_zero"] == {"raycrafter": 0.0, "raycrafter_bound": 0.00056}
     assert "strehl_about_zero" not in geometric_mtf_and_strehl_bound(FakeBench(None), 1, tmp_path)
+
+
+class BenchBefore551(FakeBench):
+    """A RayCrafter before #551: its ``mtf`` takes no ``geometric`` argument."""
+
+    def mtf(self, index):
+        return super().mtf(index)
+
+
+def test_a_raycrafter_without_a_geometric_mtf_is_left_uncompared(tmp_path):
+    # The pin before #551 must not stop the design's whole comparison with a TypeError.
+    from evaluation_tools.from_zemax.compare_raycrafter import geometric_mtf_and_strehl_bound
+
+    write_curves(tmp_path, 0.0)
+    found = geometric_mtf_and_strehl_bound(BenchBefore551(None), 1, tmp_path)
+    assert set(found) == {"geometric_mtf_not_compared"}

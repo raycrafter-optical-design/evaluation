@@ -35,6 +35,7 @@ Writes ``raycrafter_analysis/zemax_comparison.json`` and ``raycrafter_analysis/f
 
 from __future__ import annotations
 
+import inspect
 import json
 import math
 import sys
@@ -458,10 +459,15 @@ def geometric_mtf_and_strehl_bound(bench: Bench, index: int, details: Path) -> d
         ``compare_mtf``), ``geometric_mtf_is_geometric`` (False if RayCrafter gave its diffraction MTF
         instead) and, where RayCrafter bounds the Strehl ratio, ``strehl_about_zero`` (its Strehl
         ratio, 0, and the bound below which it lies; a RayCrafter before #551 has no bound).
+        A RayCrafter before #551, which has no geometric MTF, gives only
+        ``geometric_mtf_not_compared`` with the reason, rather than stopping the comparison.
     """
     found: dict[str, Any] = {}
     path = details / "geometric_mtf_curves.csv"
     if not path.exists():
+        return found
+    if "geometric" not in inspect.signature(bench.mtf).parameters:
+        found["geometric_mtf_not_compared"] = "this RayCrafter has no geometric MTF (#551)"
         return found
     ours = bench.mtf(index, geometric=True)
     found["geometric_mtf_worst_difference"] = compare_mtf(ours, zemax.curves(path))
