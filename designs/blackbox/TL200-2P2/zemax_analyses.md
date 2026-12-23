@@ -1,0 +1,34 @@
+# Zemax analyses: Thorlabs TL200-2P2 (black box, reverse direction)
+
+What Zemax is asked for and why. The settings are in `zemax_analyses.json`. A person runs
+`evaluation_tools/from_zemax/make_zemax_reference.py` (`RUN_ZEMAX.md` beside it), which writes
+`Zemax_reference_output/`. For the new boxes, `evaluation_tools/blackbox/run_new_boxes.py` runs
+every Zemax step in one command.
+
+## The design
+
+Thorlabs' reverse black-box file of the TL200-2P2 tube lens
+([product page](https://www.thorlabs.com/item/TL200-2P2)),
+`TL200-2P2-Zemax-ZAR---Reverse-Black-Box.zar`, unchanged. It is not in git: it goes in `vendor/`.
+The script unpacks it, gives Zemax its black box (`.ZBB`) and loads `TL200-2P2-rev_BB.ZMX`.
+In this file collimated light enters from the stop's side and is focused to an image behind the
+box. The file has an entrance pupil of 20 mm on a flat stop in front of the
+lens, wavelengths 0.68, 0.8, 1.0, 1.3 and 1.6 um (primary 0.8), and Zemax traces through the box
+without showing what is inside.
+
+The fields are **real image heights**, 0, 6, 10 and 11 mm (11 mm is 3.156 deg in object space).
+The run keeps them so (`"field_type": "RealImageHeight"`). Zemax draws its field curvature and
+distortion against the field angle, not the height, and says so in its text ("Field units have
+been changed from real image height to field angle"); the comparison reads those curves in degrees
+(`zemax_reference.axis_in_degrees`). The sampler, which needs angles, replaces the heights by the
+angles of the chief rays that reach them (`blackbox/prepare_box.py`).
+
+## What it is for
+
+Evaluation #33: the surrogate fitted to rays through this box must give what Zemax gives through
+the box itself, and RayCrafter, with the box as a part, must too. The run is `own_fields`, at the
+file's primary wavelength: spot diagrams, ray and OPD fans, wavefront maps, FFT MTF (to 100
+cycles/mm) and Huygens PSF at each field; RMS spot, RMS wavefront, Strehl ratio, field curvature
+and distortion against field; RMS spot against focus; footprints at the stop and just after the
+box; and rays at the other wavelengths (`scan_wavelengths`). A chessboard's image is asked for
+too (`image_simulation`, evaluation #176).
