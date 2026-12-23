@@ -45,8 +45,8 @@
   },
   {
    "what": "Rays stopped by apertures and mirrors (Partial).",
-   "cause": "Not located (<a href=\"https://github.com/raycrafter-optical-design/evaluation/issues/141\">evaluation #141</a>).",
-   "ref": "evaluation #141",
+   "cause": "Not located: two pupil points that Zemax stops and RayCrafter passes (<a href=\"https://github.com/raycrafter-optical-design/evaluation/issues/271\">evaluation #271</a>).",
+   "ref": "evaluation #271",
    "rows": {
     "raycrafter": [
      "Rays stopped by apertures and mirrors"
