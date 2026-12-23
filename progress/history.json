@@ -1,4 +1,4 @@
-{"last_commit": "0d6e7bdca7543d98d1d9af4789444392cc0f9e85", "until": "2026-12-23T18:55:39Z", "points": [
+{"last_commit": "e9436fc8a7257013faf1695c896c03b2aebfb587", "until": "2026-12-23T19:22:30Z", "points": [
 {"commit":"a4d0779ac8","date":"2026-11-25T09:45:15Z","designs":{},"not_scored":[]},
 {"commit":"8ff0d8db05","date":"2026-12-01T19:45:30Z","designs":{"from_zemax/twinkle_collection":{"optiland":[4,1,0]},"from_zemax/twinkle_excitation":{"optiland":[10,0,0]},"from_zemax/twinkle_scan_lens":{"optiland":[2,0,0]},"from_zemax/twinkle_tube_lens":{"optiland":[2,0,0]}},"not_scored":["from_zemax/SMOD4.5"]},
 {"commit":"d34d65c5b4","date":"2026-12-01T23:30:11Z","designs":{"from_zemax/SMOD4.5":{"raycrafter":[8,3,0],"optiland":[8,2,2]},"from_zemax/twinkle_scan_lens":null,"from_zemax/twinkle_tube_lens":null},"not_scored":["from_zemax/twinkle_scan_lens","from_zemax/twinkle_tube_lens"]},
@@ -87,5 +87,6 @@
 {"commit":"78a084c1c3","date":"2026-12-23T03:41:44Z","designs":{"from_zemax/SMOD4.5":{"raycrafter":[12,1,1],"optiland":[10,2,8]},"from_zemax/scan_and_tube_lens_20240508":{"raycrafter":[13,1,0],"optiland":[10,0,10]}},"not_scored":[]},
 {"commit":"5028cfd5ed","date":"2026-12-23T10:50:18Z","designs":{"from_zemax/US02158507-1":{"raycrafter":[4,3,1],"optiland":[0,0,1]},"from_zemax/US08964096-2":{"raycrafter":[7,1,0],"optiland":[0,0,1]}},"not_scored":[]},
 {"commit":"034b074da6","date":"2026-12-23T18:31:41Z","designs":{"from_zemax/twinkle_collection":{"raycrafter":[11,0,0],"optiland":[11,1,0]}},"not_scored":[]},
-{"commit":"d825106b2f","date":"2026-12-23T18:46:30Z","designs":{"from_raycrafter/mtf_far_from_focus_f10":{"raycrafter":[16,0,0]},"from_raycrafter/mtf_far_from_focus_f50":{"raycrafter":[17,1,0]}},"not_scored":[]}
+{"commit":"d825106b2f","date":"2026-12-23T18:46:30Z","designs":{"from_raycrafter/mtf_far_from_focus_f10":{"raycrafter":[16,0,0]},"from_raycrafter/mtf_far_from_focus_f50":{"raycrafter":[17,1,0]}},"not_scored":[]},
+{"commit":"e9436fc8a7","date":"2026-12-23T19:22:30Z","designs":{"blackbox/LSM54-850-in-system":{"raycrafter":[14,1,0]}},"not_scored":[]}
 ]}

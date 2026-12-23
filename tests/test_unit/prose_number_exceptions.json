@@ -85,7 +85,7 @@
  },
  "LSM54-850-in-system": {
   "250": "the tube lens's focal length, as Thorlabs gives it (two ACT508-500-B): a part's name, not a result",
-  "25.4": "the lenses' clear radius, set in zemax_analyses.json (inserted_surfaces), not an analysis result"
+  "0.376": "Zemax's RMS wavefront (to centroid) at 10.25 deg, 0.3757 waves, in Zemax_reference_output/own_fields/field_+10p253_deg/zernike_standard.txt: Zemax's run against the expected 0.377 of zemax_analyses.md, not a row's number"
  },
  "cousa_with_achromat_scan_engine": {
   "10.11": "the farthest ray at the vendor's stop in Zemax's run, mm (as_exported/surfaces.csv, surface 11), not in the comparison file",

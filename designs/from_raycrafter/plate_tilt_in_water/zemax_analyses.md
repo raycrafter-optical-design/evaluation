@@ -1,7 +1,7 @@
 # Zemax analyses: a 3 mm plate turned 6 degrees about x, water in front and air behind
 
 What Zemax is asked for and why. The settings are in `zemax_analyses.json`. A person runs
-`evaluation_tools/from_zemax/make_zemax_reference.py` (`RUN_ZEMAX.md` beside it); this design is picked up
+`evaluation_tools/from_zemax/make_zemax_reference.py` (`RUN_ZEMAX.md` beside it); this design was picked up
 by `--pending`. Nothing is set by hand in OpticStudio, and the script needed no new step.
 
 ## The design
@@ -60,3 +60,14 @@ The file opens without an error, Zemax shows water in front of the plate and air
 `plate_tilt_30deg_about_x` hold (`tolerances.PLATE_SPOT`, `PLATE_SHIFT`, `WAVES`): the chief ray within 1 µm in x and
 in y, the RMS radius and both widths within 1 %, and Z4, Z5 and Z6 within 0.01 waves. Zemax's RMS wavefront should be
 about 0.22 waves; if it is far from that, the run is not of the realistic case this file is meant to be.
+
+## Result: Zemax's run of 2026-12-23 (OpticStudio 24.1.3; no failed step, no warning)
+
+As expected. Zemax reads water (n = 1.334683) in front of the plate and air behind it. Its RMS wavefront
+is 0.2166 waves and its Huygens Strehl ratio 0.193 (expected 0.2166 and 0.189); its own Wavefront Map gives
+0.1886. The chief ray lands at (0.000000, 3.321126) mm, the RMS radius is 11.850 µm, the widths 8.383 and
+8.375 µm, and Z4, Z5, Z6 are 0.0166, 0 and -0.2130 waves, each as RayCrafter expected.
+
+At the pin (492ce4a9) every one of RayCrafter's 24 rows matches (`raycrafter_analysis/zemax_comparison.json`):
+the chief ray within 4.3e-8 mm, rays at the image within 6.7e-8 mm, Z4 to Z6 within 1.8e-6 waves, the RMS
+wavefront within 1.5e-8 waves, the Strehl ratio within 0.0039 (RayCrafter 0.1891) and the MTF within 0.0026.

@@ -165,7 +165,7 @@
    "zmx_sha256": "4285ed8bd33d3adb31568d835c9ec4b0419abaeb952c21525e2d525481db7a86",
    "quantities": "all",
    "kind": "a",
-   "reason": "Not realistic use: the window turned 20 degrees, 1 mm from focus, where Zemax gives 2.75 waves RMS and a Strehl ratio of 0.001. Replaced by 6 degrees at the focus (about 0.22 waves RMS); Zemax's run of it is pending.",
+   "reason": "Not realistic use: the window turned 20 degrees, 1 mm from focus, where Zemax gives 2.75 waves RMS and a Strehl ratio of 0.001. Replaced by 6 degrees at the focus; Zemax's run of 2026-12-23 gives 0.216 waves RMS and a Strehl ratio of 0.193 there.",
    "date": "2026-12-23"
   },
   {
@@ -190,7 +190,7 @@
    "inserted_surfaces_sha256": "3b6f30df8ebe74f21d0e3e02675422dae941e76aa50ab9de1408e044ce884708",
    "quantities": "all",
    "kind": "a",
-   "reason": "Not realistic use: the focusing lens was AC508-075-B, an f/2.7 achromat at a 28 mm beam, where Zemax gives 2 to 3 waves RMS and a Strehl ratio of 0.005 to 0.016. Replaced by AC508-150-B (RayCrafter: 0.13 to 0.54 waves RMS); Zemax's run of it is pending.",
+   "reason": "Not realistic use: the focusing lens was AC508-075-B, an f/2.7 achromat at a 28 mm beam, where Zemax gives 2 to 3 waves RMS and a Strehl ratio of 0.005 to 0.016. Replaced by AC508-150-B; Zemax's run of 2026-12-23 gives 0.131 to 0.541 waves RMS and a Strehl ratio of 0.067 to 0.505 there.",
    "date": "2026-12-23"
   },
   {
