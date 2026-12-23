@@ -32,3 +32,11 @@ Strehl and MTF are within a few per cent (the sampling differs).
   `field_+0_deg/fft_mtf_with_limit.txt`.
 - `as_exported_set_apodization/`: the same with the apodization set through Zemax itself, so that
   its numbers and its syntax are there however it read the export's line.
+
+## New export (RayCrafter dev 54b0ced7, evaluation #225, WP8)
+
+RayCrafter's Save ZMX now writes a marked source-plane surface 1, 20 mm in front of the stop
+(raycrafter #555), so the stop and the lens are surfaces 2 and 3. The beam and apodization are
+unchanged. A Zemax output is of one file, so the earlier run and its comparison are in
+`superseded/92b19748_d3357bf7/`, and the design has no verdict until Zemax is run on this export.
+At the new pin, against that earlier run, every row matched (19 of 19).

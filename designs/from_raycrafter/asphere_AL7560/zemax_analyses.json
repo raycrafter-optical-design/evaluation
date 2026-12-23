@@ -24,7 +24,11 @@
    1.412
   ],
   "mtf_max_per_mm": 1830.0,
-  "focus_range_mm": 0.1
+  "focus_range_mm": 0.1,
+  "geometric_mtf": {
+   "sample_size": "S_128x128",
+   "multiply_by_diffraction_limit": true
+  }
  },
  "image_simulation": {
   "reason": "A chessboard's image beside RayCrafter's image simulation (evaluation #176): the design forms an image."

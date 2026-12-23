@@ -17,6 +17,7 @@ Nothing here decides a verdict: ``pages/strehl_rows.py`` does, from the numbers 
 
 from __future__ import annotations
 
+import math
 import warnings
 from contextlib import contextmanager
 from functools import lru_cache
@@ -26,11 +27,27 @@ from typing import Any, Iterator
 import numpy as np
 from raycrafter import Bench
 from raycrafter.core import wavefront
+from raycrafter.core.strehl_bound import is_known
 
 from evaluation_tools.designs import DESIGN_KINDS, design_folders
 from evaluation_tools.from_zemax import zemax_reference as zemax
 
 SAME_MAP_WAVES = 1e-6  # two wavefront maps this close are one wavefront (Zemax prints 1e-12)
+
+
+def strehl_bound_of(bound: Any) -> float | None:
+    """RayCrafter's upper bound on a Strehl ratio too aberrated to work out (raycrafter #551),
+    from the result's own field (``PsfResult.strehl_bound``, or one value of
+    ``WavefrontVsFieldResult.strehl_bound``), never from its wording.
+
+    Returns
+    -------
+    float or None
+        The bound; None where RayCrafter worked the Strehl ratio out (the bound is NaN), or where
+        the bound says nothing (RayCrafter's ``strehl_bound.is_known``: a bound of 1).
+    """
+    value = float(bound)
+    return value if math.isfinite(value) and is_known(value) else None
 
 
 @contextmanager
@@ -121,7 +138,9 @@ def strehl_on_zemax_grid(
         ``raycrafter_on_grid_reversed``. Where Zemax made them, at either sign of its exit pupil
         position: ``zemax_wavefront_map_strehl`` and ``zemax_fft_psf_peak``.
         ``same_wavefront_map_elsewhere`` (positive exit pupil position only) lists other designs' fields with
-        this wavefront map. Where RayCrafter gives no PSF, ``declined`` is its reason.
+        this wavefront map. Where RayCrafter gives no PSF, ``declined`` is its reason, or, where
+        the aberrations are too large to work the Strehl ratio out and RayCrafter bounds it
+        (raycrafter #551), ``raycrafter_bound``, the most it can be (``strehl_bound_of``).
     """
     huygens = details / "huygens_psf.txt"
     result: dict[str, Any] = {
@@ -131,6 +150,9 @@ def strehl_on_zemax_grid(
     }
     psf = bench.psf(index, pixel_um=result["pixel_um"])
     if not np.isfinite(psf.strehl_on_grid):
+        bound = strehl_bound_of(getattr(psf, "strehl_bound", math.nan))
+        if bound is not None:  # scored one-sided: Zemax's at most the bound (evaluation #225, WP8)
+            return result | {"raycrafter_bound": bound}
         return result | {"declined": psf.unavailable_reason or "no Strehl ratio"}
     result["raycrafter"] = float(psf.strehl_on_grid)
     result["raycrafter_peak"] = float(psf.strehl)

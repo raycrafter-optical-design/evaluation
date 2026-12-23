@@ -7,5 +7,17 @@
  "zmx": "100mm_TL_biconvex_obj_at_infinity.zmx",
  "wavelengths_um": [
   0.555
+ ],
+ "not_working": [
+  {
+   "what": "RayCrafter: geometric MTF at 2 degrees (Partial).",
+   "cause": "RayCrafter's geometric MTF is 0.0066 from Zemax's Geometric MTF at 2 degrees, sagittal (within 0.0036 elsewhere); not located (<a href=\"https://github.com/raycrafter-optical-design/evaluation/issues/253\">evaluation #253</a>).",
+   "ref": "evaluation #253",
+   "rows": {
+    "raycrafter": [
+     "Geometric MTF, every field"
+    ]
+   }
+  }
  ]
 }

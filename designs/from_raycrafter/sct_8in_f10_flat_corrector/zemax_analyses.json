@@ -27,10 +27,26 @@
   ],
   "mtf_max_per_mm": 170.0,
   "focus_range_mm": 2.0,
-  "encircled_energy": true
+  "encircled_energy": true,
+  "geometric_mtf": {
+   "sample_size": "S_128x128",
+   "multiply_by_diffraction_limit": true
+  }
  },
  "chromatic": {
   "reason": "raycrafter #421: each line's focus in Zemax, the corrector's colour"
  },
- "mtf_reference": {"fields": [1], "huygens_pupil": "S_512x512", "huygens_image": "S_512x512", "huygens_image_delta_um": [11.0], "fft_pupil": "S_2048x2048", "mtf_max_per_mm": 45.0, "reason": "raycrafter #440: which MTF is right far from focus. A Huygens window about 3 times the spot's diameter (largest spot radius 920 um), so a frequency step of about 1/5.6 mm; the FFT MTF again on a 2048 pupil"}
+ "mtf_reference": {
+  "fields": [
+   1
+  ],
+  "huygens_pupil": "S_512x512",
+  "huygens_image": "S_512x512",
+  "huygens_image_delta_um": [
+   11.0
+  ],
+  "fft_pupil": "S_2048x2048",
+  "mtf_max_per_mm": 45.0,
+  "reason": "raycrafter #440: which MTF is right far from focus. A Huygens window about 3 times the spot's diameter (largest spot radius 920 um), so a frequency step of about 1/5.6 mm; the FFT MTF again on a 2048 pupil"
+ }
 }

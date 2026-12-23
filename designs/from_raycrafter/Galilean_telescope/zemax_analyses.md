@@ -71,3 +71,14 @@ At 1.5 degrees the blur is 0.3 mm, or 74 waves across the pupil radius, so the p
 - **Coatings and transmission:** the export has no coatings.
 - **Flat-image and field-sweep versions** (as for the designs made in Zemax): the image is already
   flat, and the file has its own fields.
+
+## Geometric MTF ([raycrafter #551](https://github.com/raycrafter-optical-design/raycrafter/issues/551); evaluation #225, WP8)
+
+At 1.5 degrees the aberrations are too large for a diffraction MTF, so RayCrafter (since raycrafter
+#551) gives its geometric MTF there: from where the rays land, times the diffraction limit. It is
+compared only with Zemax's Geometric MTF, asked for here (`sampling.geometric_mtf`: a 128 x 128
+pupil of rays, "Multiply by diffraction limit" on, to the design's `mtf_max_per_mm`). Until Zemax
+has run it, the page shows that row with no verdict.
+
+**Pass:** RayCrafter's geometric MTF within 0.03 of Zemax's at every one of its frequencies up to
+Zemax's last, both azimuths, at those fields.

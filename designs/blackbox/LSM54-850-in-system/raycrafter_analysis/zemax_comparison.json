@@ -1,10 +1,10 @@
 {
  "versions": {
   "optiland": "0.7.1",
-  "raycrafter": "0.1.7",
-  "raycrafter_commit": "492ce4a91233460fede006bb950dd9830d791bcf"
+  "raycrafter": "0.1.8.dev35+g54b0ced74",
+  "raycrafter_commit": "54b0ced741802af370c8598d50c2f7d23a913cf9"
  },
- "raycrafter_branch": "release v0.1.7 (on PyPI)",
+ "raycrafter_branch": "dev (not the release on PyPI)",
  "surrogate": {
   "part_number": "Thorlabs LSM54-850",
   "packaged_sha256": "cd85b3c24f1e19e90d85fdb1369ab0da4ad4b98d8244cd84714e7ed4dc1c19f2",
@@ -675,7 +675,7 @@
     0.20324084265929782,
     0.16559883857307517,
     0.12998776297991338,
-    0.09960007595603257,
+    0.09960007490067956,
     0.0800865279755207,
     0.06587555715953947
    ]

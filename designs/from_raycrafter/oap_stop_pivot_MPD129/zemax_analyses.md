@@ -44,3 +44,14 @@ pivots the beams at P: it does not ignore the break's decentre). **Expected to f
 Thorlabs' file and `oap_built_90deg`: the focal length row (Zemax gives the parent's, 25.4 mm),
 the on-axis MTF ([raycrafter #409](https://github.com/raycrafter-optical-design/raycrafter/issues/409)),
 and at 1 degree the MTF and Strehl ratio, which RayCrafter does not give.
+
+## Geometric MTF ([raycrafter #551](https://github.com/raycrafter-optical-design/raycrafter/issues/551); evaluation #225, WP8)
+
+At 1 degree the aberrations are too large for a diffraction MTF, so RayCrafter (since raycrafter
+#551) gives its geometric MTF there: from where the rays land, times the diffraction limit. It is
+compared only with Zemax's Geometric MTF, asked for here (`sampling.geometric_mtf`: a 128 x 128
+pupil of rays, "Multiply by diffraction limit" on, to the design's `mtf_max_per_mm`). Until Zemax
+has run it, the page shows that row with no verdict.
+
+**Pass:** RayCrafter's geometric MTF within 0.03 of Zemax's at every one of its frequencies up to
+Zemax's last, both azimuths, at those fields.

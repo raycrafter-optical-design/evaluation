@@ -461,6 +461,9 @@ def strehl_rows(
             verdict["note"] = join_notes(note, weighting)
         verdict = zemax_unsure_strehl(verdict, strehl_by_field, field_names, inconsistent)
         rows.append(verdict)
+    bound_row = strehl_bound_row(strehl_by_field, field_names)
+    if bound_row:
+        rows.append(bound_row)
     declined = [entry["declined"] for entry in strehl_by_field if "declined" in entry]
     if declined_fails and declined:
         rows.append(
@@ -494,6 +497,47 @@ def strehl_rows(
             }
         )
     return rows
+
+
+STREHL_BOUND_LABEL = "Strehl ratio, fields where RayCrafter gives only a bound"
+STREHL_BOUND_NOTE = (
+    "Too aberrated for RayCrafter to work the Strehl ratio out, so it gives the most it can be. "
+    "Scored one-sided: a Match where Zemax's Huygens Strehl ratio is at most "
+    "the bound, else the amount Zemax is above it"
+)
+
+
+def bound_text(bound: float) -> str:
+    """A bound as RayCrafter shows it: "≈ 0 (< 0.01)" where it is at most 0.01, else "< 0.03"."""
+    return "≈ 0 (< 0.01)" if bound <= 0.01 else f"< {bound:.2g}"
+
+
+def strehl_bound_row(strehl_by_field: list[dict], field_names: list[str]) -> dict | None:
+    """The Strehl row of the fields where RayCrafter gives only an upper bound (raycrafter #551:
+    ``raycrafter_bound`` in a field's entry), or None where there is none.
+
+    One-sided (evaluation #225, WP8): the difference is how far Zemax's Huygens Strehl ratio is
+    above the bound, 0 where it is at most the bound (a Match). Above it, the usual Strehl
+    tolerance decides between Partial and Fail; a bound that Zemax exceeds is never a Match.
+    """
+    bounded = [
+        (name, entry)
+        for name, entry in zip(field_names, strehl_by_field, strict=True)
+        if "raycrafter_bound" in entry and "zemax" in entry
+    ]
+    if not bounded:
+        return None
+    above = max(max(0.0, entry["zemax"] - entry["raycrafter_bound"]) for _, entry in bounded)
+    listed = "; ".join(
+        f"{name}: Zemax {entry['zemax']:.3f}, RayCrafter {bound_text(entry['raycrafter_bound'])}"
+        for name, entry in bounded
+    )
+    verdict = row(
+        STREHL_BOUND_LABEL, above, tolerances.STREHL, f"{STREHL_BOUND_NOTE}{DETAIL_MARK}{listed}"
+    )
+    if above > 0 and verdict["result"] == "match":
+        verdict["result"] = "partial"
+    return verdict
 
 
 # RayCrafter's PSF conserves energy (raycrafter #236); Zemax's Huygens PSF gives every ray the same
