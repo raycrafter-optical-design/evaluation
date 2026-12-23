@@ -101,6 +101,7 @@ designs/blackbox/*/vendor/
 /upstream/index.html
 /failures/index.html
 /failures/figs/
+# The old progress graphs (2026_RayCrafter/track_progress.py), no longer shown
 /progress/*.png
 /progress/by_design/
 /designs/*/index.html

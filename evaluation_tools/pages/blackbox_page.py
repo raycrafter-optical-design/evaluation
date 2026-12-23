@@ -26,6 +26,7 @@ from evaluation_tools.pages.design_layout import move_section_before
 from evaluation_tools.pages.downloads import insert_downloads
 from evaluation_tools.pages.generic_page import FRAME_PATH, navigation_html, not_working_html
 from evaluation_tools.pages.output import write_page
+from evaluation_tools.pages.progress_section import insert_design_progress
 from evaluation_tools.pages.upstream_links import link_upstream_issues
 from evaluation_tools.raycrafter_label import raycrafter_label
 
@@ -238,5 +239,6 @@ def build_design(design_dir: Path, write: bool = True) -> dict:
     page = page.replace("$GENERATED", date.today().isoformat())
     page = link_upstream_issues(page)
     page = insert_downloads(page, design_dir)
+    page = insert_design_progress(page, design_dir)
     write_page(design_dir / "HTML_summary" / "index.html", page)
     return entry

@@ -14,9 +14,9 @@ git-ignored: `publish_pages.py` publishes it to the `gh-pages` branch.
 
 ```
 lightbox.js                click-to-enlarge for every figure (loaded by every page)
-index.html, style.css      landing page (generated: four tiles and the summary graphs) and the shared style
-progress/                  progress_normalised.png, progress_totals.png: the landing page's graphs; by_design/<design>.png: one per
-                           design, on its page (2026_RayCrafter/track_progress.py writes them)
+index.html, style.css      landing page (generated: four tiles and the progress charts) and the shared style
+progress_charts.js         draws the progress charts as SVG (landing page and each design's page): zoom, hover, enlarge
+progress/history.json      every past result scored with today's rules, for those charts (evaluation_tools/progress.py)
 designs/<kind>/index.html  each kind's section page (generated); upstream/index.html: upstream issues page
 failures/                  index.html: "Failures by cause" (generated), figs/: its figures, tabs.js: its tool tabs
 log.md                     decision log: what was decided and why
@@ -51,6 +51,8 @@ evaluation_tools/
                            (shown in "Zemax against itself", not scored)
   pop_comparison.py        checks a design's POP result (round pupil, sampling, the rays' cutoff), compares its
                            MTF with RayCrafter's and Zemax's two, writes raycrafter_analysis/pop/ (json, plots)
+  progress.py              scores the results of every past commit with today's rules, into progress/history.json
+                           (--rescore after a rule changes); pages/progress_section.py makes the charts of it
   scoreboard.py            prints the landing page's counts and every row that does not match
   note_length.py           finds text blocks on a page longer than 400 visible characters (outside <details>);
                            run by tests/test_unit/test_note_length.py over every committed page

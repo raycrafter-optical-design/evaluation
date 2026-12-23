@@ -26,9 +26,9 @@ from evaluation_tools.pages.comparison import (
 )
 from evaluation_tools.pages.concise import more_html, split_more
 from evaluation_tools.pages.design_layout import move_layout_first, move_section_before
-from evaluation_tools.pages.design_progress import insert_design_progress
 from evaluation_tools.pages.downloads import insert_downloads
 from evaluation_tools.pages.output import write_page
+from evaluation_tools.pages.progress_section import insert_design_progress
 from evaluation_tools.pages.row_links import link_label
 from evaluation_tools.pages.upstream_links import link_upstream_issues, upstream_links_html
 

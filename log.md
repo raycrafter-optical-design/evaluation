@@ -849,3 +849,7 @@ three lines would mostly move the image.
 **Why:** those rows scored the same rays twice, and no reason for scoring them was recorded. The RMS spot's difference was shown to be all definition and sampling (`optiland_issues_found.md`, "Meanings that differ").
 **Still scored:** `FieldCurvature` (it means what Zemax's does), the afocal sign (a bug, issue 29), and the focal length of `oap_collimating_90deg` (one field on the axis, so Zemax's rays cannot show it).
 **Effect:** designs made in Zemax: Optiland 135/22/59 to 132/16/41, RayCrafter 183/16/12 to 183/16/10. Made in RayCrafter: 20 to 17 Fails. Surrogates: 73/6/30 to 70/5/19.
+
+## 2026-12-23: The progress charts score every past result with today's rules
+**Decision (Rob):** the charts are SVG drawn in the page from `progress/history.json` (text, 60 kB), not PNGs. `evaluation_tools/progress.py` scores the results of every commit of `main` with the rules in use now. After a rule changes, run it with `--rescore` (30 s); building the pages warns if that was not done, and adds newer commits by itself.
+**Why:** the old graphs read the verdicts off past pages, so a changed tolerance looked like progress, and they stopped on 5 December, soon after which the pages left `main`. Zemax's own numbers that old files lack are taken from today's; a result that still cannot be scored is left out, never guessed.

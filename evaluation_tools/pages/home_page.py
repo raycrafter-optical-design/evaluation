@@ -1,9 +1,5 @@
 """The landing page, ``index.html`` in the repository root: a short intro, a tile for each kind of
-design with its counts, and the summary graphs in ``progress/``.
-
-The graphs are written by ``2026_RayCrafter/track_progress.py`` (outside this repository); it
-copies ``progress_normalised.png`` and ``progress_totals.png`` into
-``progress/`` here (and one graph per design, ``progress/by_design/``, shown on its page).
+design with its counts, and the progress charts (``progress_section.py``).
 """
 
 from __future__ import annotations
@@ -11,8 +7,8 @@ from __future__ import annotations
 from datetime import date
 from pathlib import Path
 
-from evaluation_tools import drift
-from evaluation_tools.pages import failures_page, section_pages, site_frame
+from evaluation_tools import drift, progress
+from evaluation_tools.pages import failures_page, progress_section, section_pages, site_frame
 from evaluation_tools.pages.output import write_page
 from evaluation_tools.raycrafter_label import raycrafter_label
 from evaluation_tools.versions import versions
@@ -74,27 +70,9 @@ def drift_html(entries: list[dict], root: Path) -> str:
     )
 
 
-def progress_html() -> str:
-    """The summary graphs: written by ``track_progress.py`` into ``progress/``."""
-    return (
-        '<section id="progress" class="progress">\n  <h2>Progress</h2>\n'
-        "  <p>The first graph does not grow as designs are added: rows as a share of all rows, "
-        "and how many designs have no failing row or match on every row.</p>\n"
-        '    <figure><div class="plate"><img src="progress/progress_normalised.png" '
-        'alt="Failing and partial rows as a share of all rows, and designs with no failing row or '
-        'every row matching, over time, for RayCrafter and Optiland"></div>'
-        "<figcaption>Normalised progress: share of rows, and designs passing.</figcaption></figure>\n"
-        '    <figure><div class="plate"><img src="progress/progress_totals.png" '
-        'alt="Rows not matching Zemax over time, for RayCrafter and Optiland, and the number of '
-        'designs compared"></div>'
-        "<figcaption>Failing and partial rows over time, all designs.</figcaption></figure>\n"
-        "</section>"
-    )
-
-
 def build_landing(entries: list[dict], root: Path) -> None:
     """Write ``index.html`` in the repository root: a short intro, a tile for each kind of design
-    (``section_pages.tile_html``) and the summary graphs.
+    (``section_pages.tile_html``) and the progress charts.
 
     Parameters
     ----------
@@ -111,7 +89,8 @@ def build_landing(entries: list[dict], root: Path) -> None:
         "  <p>Each page gives the verdict first (match, partial or fail, from stated tolerances), "
         'then the evidence. <a href="upstream/index.html">Upstream issues found</a> lists what we '
         "found in Optiland and where each report stands.</p>\n"
-        f"{drift_html(entries, root)}</section>\n\n{LEGEND}\n\n" + progress_html()
+        f"{drift_html(entries, root)}</section>\n\n{LEGEND}\n\n"
+        + progress_section.summary_html(progress.load(root))
     )
     page = site_frame.render_page(
         key="home",
