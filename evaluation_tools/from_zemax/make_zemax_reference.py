@@ -30,6 +30,10 @@ A design is analysed as one or more *systems*, each in a folder of its own. Desi
     ``own_fields.set_fields`` asks, the file's fields are given the values of ``fields_y`` first
     (``set_own_fields``), and where ``own_fields.add_missing_fields`` also asks, those the file
     lacks are added; otherwise ``fields_y`` is only checked.
+``own_fields_configurations``
+    Where asked for (``own_fields.also_each_configuration``), the file in each of its own
+    configurations in turn, the whole system read back in each, and the file as Zemax saves it:
+    ``zemax_configurations.py``, raycrafter #524.
 ``own_fields_afocal``
     As ``own_fields``, with "Afocal Image Space" ticked, so that the wavefront of a nearly
     collimated output is measured from a plane.
@@ -113,6 +117,7 @@ from evaluation_tools.from_zemax.zemax_archive import (  # noqa: E402
 )
 from evaluation_tools.from_zemax.zemax_chromatic import do_chromatic  # noqa: E402
 from evaluation_tools.from_zemax.zemax_configurations import (  # noqa: E402
+    read_back_each_configuration,
     trace_each_configuration,
 )
 from evaluation_tools.from_zemax.zemax_evaluation_plane import (  # noqa: E402
@@ -152,6 +157,7 @@ from evaluation_tools.from_zemax.zemax_sections import do_sections  # noqa: E402
 from evaluation_tools.from_zemax.zemax_settings import (  # noqa: E402
     CHROMATIC,
     EACH_CONFIGURATION,
+    EACH_OWN_CONFIGURATION,
     EVALUATION_PLANE,
     EVALUATION_PLANE_WHOLE,
     FIELD_UNITS,
@@ -1004,6 +1010,23 @@ def do_each_configuration(run: Run, source: Path, name: str) -> None:
     LOG.info("  %d configurations", count)
 
 
+def do_each_own_configuration(run: Run, source: Path, name: str) -> None:
+    """A file made in Zemax in each of its own configurations, read back in each
+    (``zemax_configurations.read_back_each_configuration``), and the file as Zemax saves it;
+    the number of configurations is checked against the settings' ``configurations``."""
+    LOG.info("==== %s", name)
+    run.attempt(f"{name} saved by Zemax", lambda: save_as_zemax_writes_it(run, source, name))
+    system = open_design(run, source)
+    run.write_json(f"{name}/system.json", system)
+    expected = run.settings["own_fields"].get("configurations")
+    found = run.oss.MCE.NumberOfConfigurations
+    if expected is not None and found != expected:
+        run.warn(f"{name}: the file has {found} configurations; the design says {expected}")
+    unit = FIELD_UNITS[system["field_type"]]
+    count = read_back_each_configuration(run, name, read_system, numbered_fields, unit)
+    LOG.info("  %d configurations", count)
+
+
 def quick_focus(run: Run) -> None:
     """Zemax's Quick Focus: smallest RMS spot radius about the centroid, by the last thickness."""
     tool = run.oss.Tools.OpenQuickFocus()
@@ -1354,6 +1377,9 @@ def do_design(
             do_light_guide_system(run, design_dir, source, "as_exported")
             if LIGHT_GUIDE_RAYS in settings
             else do_own_fields(run, source, "as_exported")
+        ),
+        EACH_OWN_CONFIGURATION: lambda: do_each_own_configuration(
+            run, source, EACH_OWN_CONFIGURATION
         ),
         "own_fields_afocal": lambda: do_own_fields_afocal(run, source, "own_fields_afocal"),
         FLOAT_BY_STOP: lambda: do_float_by_stop_size(run, source, FLOAT_BY_STOP),

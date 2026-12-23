@@ -3,6 +3,8 @@
 
 from types import SimpleNamespace
 
+import pytest
+
 from evaluation_tools.from_zemax import zemax_configurations, zemax_settings
 from evaluation_tools.from_zemax.zemax_settings import beam_analyses, planned_systems
 
@@ -136,3 +138,95 @@ def test_each_scanner_tilt_is_read_back_and_a_tilt_that_never_changes_is_warned_
     # Configurations 1 and 3 leave surface 11 at 0, not the operand's +5 and -5.
     assert sum("surface 11 parameter 3 is 0.0, not the operand's" in w for w in run.warnings) == 2
     assert not any("surface 9" in w for w in run.warnings)
+
+
+# ----------------------------------------------- a file made in Zemax (raycrafter #524) ---
+def test_a_file_made_in_zemax_is_run_in_each_configuration_only_when_the_settings_ask():
+    settings = {"own_fields": {"field_type": "Angle"}, "sampling": SAMPLING}
+    assert zemax_settings.EACH_OWN_CONFIGURATION not in planned_systems(settings)
+    settings["own_fields"]["also_each_configuration"] = True
+    assert planned_systems(settings) == ["own_fields", zemax_settings.EACH_OWN_CONFIGURATION]
+    # A design made in RayCrafter keeps its own step, as before.
+    exported = {"as_exported": {"also_each_configuration": True}, "sampling": SAMPLING}
+    assert planned_systems(exported) == ["as_exported", zemax_settings.EACH_CONFIGURATION]
+
+
+def fake_system(run):
+    """``read_system`` of a system whose second field and wavelength change with the
+    configuration, with a coordinate break at surface 1."""
+    current = run.oss.MCE.current
+    return {
+        "fields": [{"x": 0.0, "y": 0.0}, {"x": 0.0, "y": float(current)}],
+        "wavelengths_um": [{"wavelength": 0.5 + current / 10, "primary": True}],
+        "surfaces": [
+            {"surface": 0, "type": "Standard"},
+            {"surface": 1, "type": "Coordinate Break"},
+            {"surface": 2, "type": "Standard", "thickness_mm": 10.0 * current},
+        ],
+    }
+
+
+def fake_fields(system):
+    """``numbered_fields``: (number, (x, y, Hx, Hy)), normalised by the largest."""
+    largest = max(field["y"] for field in system["fields"])
+    return [
+        (number, (0.0, field["y"], 0.0, field["y"] / largest))
+        for number, field in enumerate(system["fields"], start=1)
+    ]
+
+
+def test_each_configuration_of_a_file_made_in_zemax_is_read_back_at_its_own_fields(monkeypatch):
+    run = FakeRun(count=3)
+    run.warnings = []
+    run.warn = run.warnings.append
+    run.json = {}
+    run.write_json = lambda relative, content: run.json.__setitem__(relative, content)
+    monkeypatch.setattr(
+        zemax_configurations,
+        "beam_numbers",
+        lambda run, hx, hy: {"chief_y_mm": 10.0 * run.oss.MCE.current + hy},
+    )
+    monkeypatch.setattr(
+        zemax_configurations, "trace_pupil", lambda run, hx, hy, surface: [{"Y": hy}]
+    )
+    monkeypatch.setattr(zemax_configurations, "check_same_ray", lambda *arguments: None)
+    monkeypatch.setattr(
+        zemax_configurations,
+        "read_parameter",
+        lambda run, surface, parameter: run.oss.MCE.current * 100 + parameter,
+    )
+
+    count = zemax_configurations.read_back_each_configuration(
+        run, "own_fields_configurations", fake_system, fake_fields, "deg"
+    )
+
+    assert count == 3
+    system = run.json["own_fields_configurations/configuration_2/system.json"]
+    assert system["surfaces"][2]["thickness_mm"] == 20.0
+    assert system["coordinate_break_parameters"] == {"1": [201, 202, 203, 204, 205, 206]}
+    numbers = run.written["own_fields_configurations/configurations.csv"]
+    # Each configuration at its own fields and wavelength, its numbers taken with it current.
+    assert [(row["configuration"], row["field_y_deg"]) for row in numbers] == [
+        (1, 0.0), (1, 1.0), (2, 0.0), (2, 2.0), (3, 0.0), (3, 3.0),
+    ]  # fmt: skip
+    assert [row["wavelength_um"] for row in numbers[::2]] == pytest.approx([0.6, 0.7, 0.8])
+    assert [row["chief_y_mm"] for row in numbers] == [10.0, 11.0, 20.0, 21.0, 30.0, 31.0]
+    assert len(run.written["own_fields_configurations/rays_at_image.csv"]) == 6
+    assert not run.warnings
+
+
+def test_a_file_whose_configurations_all_read_back_the_same_is_warned_of(monkeypatch):
+    run = FakeRun(count=2)
+    run.warnings = []
+    run.warn = run.warnings.append
+    run.write_json = lambda relative, content: None
+    monkeypatch.setattr(zemax_configurations, "beam_numbers", lambda run, hx, hy: {})
+    monkeypatch.setattr(zemax_configurations, "trace_pupil", lambda *arguments: [])
+    monkeypatch.setattr(zemax_configurations, "read_parameter", lambda *arguments: 0.0)
+    same = {"fields": [{"x": 0.0, "y": 1.0}], "wavelengths_um": [], "surfaces": []}
+
+    zemax_configurations.read_back_each_configuration(
+        run, "own_fields_configurations", lambda run: dict(same), fake_fields, "deg"
+    )
+
+    assert any("the same in every configuration" in warning for warning in run.warnings)
