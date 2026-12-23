@@ -49,7 +49,7 @@ def test_every_problem_and_every_other_cause_has_a_name_and_a_kind():
 
 def test_a_label_is_the_name_then_the_upstream_issue():
     assert label_text("issue 3") == f"{problem_names.name_of('problem 3')} (optiland#1248)"
-    assert label_text("problem 35") == f"{problem_names.name_of('problem 35')} (evaluation #81)"
+    assert label_text("problem 34") == f"{problem_names.name_of('problem 34')} (evaluation #79)"
     linked = label_html("problem 3", depth=2)
     assert 'href="../../upstream/index.html#problem-3"' in linked
     assert 'class="ref" href="https://github.com/optiland/optiland/issues/1248"' in linked
@@ -100,8 +100,8 @@ def test_a_name_already_written_before_its_reference_is_not_given_again():
     assert text.count(name) == 1
     assert problem_names.tag_of("problem 30")[0] in text
     # a label whose tag links to our upstream page is left as it is
-    label = label_html("problem 35", depth=0, tag_to_row=True)
-    assert 'href="upstream/index.html#problem-35">evaluation #81' in label
+    label = label_html("problem 34", depth=0, tag_to_row=True)
+    assert 'href="upstream/index.html#problem-34">evaluation #79' in label
     assert name_references(f"<p>{label}</p>", depth=0) == f"<p>{label}</p>"
 
 
