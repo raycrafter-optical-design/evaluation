@@ -1,0 +1,16 @@
+{
+ "name": "mtf_far_from_focus_f50",
+ "group": "mtf_far_from_focus",
+ "title": "Diffraction MTF far from focus, f/50",
+ "summary": "An ideal lens (f = 100 mm) as the stop, under a collimated 2 mm beam on the axis at 587.6 nm (f/50); the image plane 7 mm beyond the focus (about 0.6 waves of defocus).",
+ "tests": "The diffraction MTF on a plane far from focus (raycrafter #558): RayCrafter scales the MTF's frequency axis by the rays' angles (h/f); the pupil's reference sphere, centred on the image plane 107 mm from the lens, gives h/R. If the issue is right, Zemax's Huygens MTF lies on RayCrafter's curve with its frequency axis shrunk by 1.07.",
+ "raycrafter_issues": [
+  558
+ ],
+ "raycrafter_project": "mtf_far_from_focus_f50.raycrafter",
+ "zmx": "mtf_far_from_focus_f50.zmx",
+ "wavelengths_um": [
+  0.5876
+ ],
+ "findings": []
+}

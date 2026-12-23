@@ -1,0 +1,11 @@
+{
+ "raycrafter": "mtf_far_from_focus_f50.raycrafter",
+ "raycrafter_sha256": "8cdbdc550b5b46ce2bf4799610c2a27e9f9fefa0e8d42745dceb512e88cee1e7",
+ "zmx": "mtf_far_from_focus_f50.zmx",
+ "zmx_sha256": "f9ab4bb5824b749f32d19c44df04246c91df8d85ca4d3db735e97edc06b0f594",
+ "versions": {
+  "optiland": "0.7.1",
+  "raycrafter": "0.1.7",
+  "raycrafter_commit": "492ce4a91233460fede006bb950dd9830d791bcf"
+ }
+}

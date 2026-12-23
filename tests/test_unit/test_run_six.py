@@ -28,6 +28,32 @@ def test_the_geometric_mtf_is_asked_for_only_when_the_settings_say_so():
     assert geometric[2] == {"Field": 2, "Wavelength": 1, "MaximumFrequency": 100.0}
 
 
+def test_the_geometric_mtf_can_set_its_range_sampling_and_diffraction_limit():
+    # raycrafter #560: MPD129-G01 at 1 degree, against RayCrafter's geometric MTF, which is
+    # always multiplied by the diffraction limit; Zemax's own default is not relied on.
+    plan = {"max_per_mm": 30, "sample_size": "S_128x128", "multiply_by_diffraction_limit": True}
+    asked = beam_analyses({**SAMPLING, "geometric_mtf": plan}, 2)
+    (geometric,) = [analysis for analysis in asked if analysis[0] == "geometric_mtf"]
+    assert geometric[2] == {
+        "Field": 2,
+        "Wavelength": 1,
+        "MaximumFrequency": 30,
+        "SampleSize": "S_128x128",
+        "MultiplyByDiffractionLimit": True,
+    }
+    (fft,) = [analysis for analysis in asked if analysis[0] == "fft_mtf"]
+    assert fft[2]["MaximumFrequency"] == 100.0  # the FFT MTF keeps the design's range
+
+
+@pytest.mark.parametrize("design", ["thorlabs_oap_MPD129-G01", "thorlabs_oap_MPD269-G01"])
+def test_the_oaps_ask_for_a_geometric_mtf_multiplied_by_the_diffraction_limit(design):
+    folder = reference.find_design(design)
+    plan = json.loads((folder / "zemax_analyses.json").read_text())["sampling"]["geometric_mtf"]
+    assert plan["multiply_by_diffraction_limit"] is True
+    assert plan["sample_size"] == "S_128x128"
+    assert plan["max_per_mm"] <= 30
+
+
 def test_a_larger_huygens_mtf_pupil_keeps_the_pixel_of_the_mtfs_nyquist():
     sampling = {**SAMPLING, "huygens_mtf": True, "huygens_mtf_pupil": "S_512x512"}
     pupil, image, delta = zemax_settings.huygens_mtf_grid(sampling, 1)

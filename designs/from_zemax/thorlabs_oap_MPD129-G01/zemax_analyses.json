@@ -25,6 +25,11 @@
    "field_curvature_distortion_f_tan",
    "field_curvature_distortion_f_theta",
    "grid_distortion"
-  ]
+  ],
+  "geometric_mtf": {
+   "max_per_mm": 30,
+   "sample_size": "S_128x128",
+   "multiply_by_diffraction_limit": true
+  }
  }
 }

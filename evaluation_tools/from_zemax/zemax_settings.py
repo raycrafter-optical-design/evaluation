@@ -392,10 +392,7 @@ def beam_analyses(sampling: dict[str, Any], field: int) -> list[tuple[str, str, 
     if sampling.get("huygens_mtf"):
         analyses.append(huygens_mtf_analysis(sampling, one, field))
     if sampling.get("geometric_mtf"):
-        # Zemax's Geometric MTF (a ray-count transform with no diffraction): the method RayCrafter's
-        # MTF is nearest where the spot is many Airy radii (evaluation #86, raycrafter #176).
-        geometric = {**one, "MaximumFrequency": sampling["mtf_max_per_mm"]}
-        analyses.append(("geometric_mtf", "GeometricMtf", geometric))
+        analyses.append(geometric_mtf_analysis(sampling, one))
     if sampling.get("encircled_energy"):
         # Zemax's Diffraction Encircled Energy (from its FFT PSF, at its default reference), for
         # a pupil with a hole in it (an obstruction, raycrafter #374), whose light the MTF alone
@@ -409,6 +406,31 @@ def beam_analyses(sampling: dict[str, Any], field: int) -> list[tuple[str, str, 
         limit = {**one, **pupil, "MaximumFrequency": sampling["mtf_max_per_mm"]}
         analyses.append(("fft_mtf_with_limit", "FftMtf", {**limit, "ShowDiffractionLimit": True}))
     return without_skipped(analyses, sampling)
+
+
+def geometric_mtf_analysis(
+    sampling: dict[str, Any], one: dict[str, Any]
+) -> tuple[str, str, dict[str, Any]]:
+    """Zemax's Geometric MTF of one beam: (file name, Zemax's name, settings).
+
+    A ray-count transform: the method RayCrafter's diffraction MTF is nearest where the spot is
+    many Airy radii (evaluation #86, raycrafter #176), and RayCrafter's own geometric MTF (raycrafter
+    #551, #560). ``geometric_mtf`` is ``true`` (Zemax's own settings, to the design's
+    ``mtf_max_per_mm``) or a dictionary that sets them: ``max_per_mm`` (else the design's),
+    ``sample_size`` (the pupil's rays, e.g. ``"S_128x128"``) and
+    ``multiply_by_diffraction_limit`` (Zemax's "Multiply by diffraction limit", which RayCrafter's
+    geometric MTF always applies). ``SampleSize`` and ``MultiplyByDiffractionLimit`` are the ZOS-API
+    names believed right (not yet run in Zemax, 2026-12-23); a name the analysis lacks stops that
+    analysis with an error (``zemax_windows.set_setting``), so none is skipped unseen.
+    """
+    plan = sampling["geometric_mtf"]
+    plan = plan if isinstance(plan, dict) else {}
+    values = {**one, "MaximumFrequency": plan.get("max_per_mm", sampling["mtf_max_per_mm"])}
+    if "sample_size" in plan:
+        values["SampleSize"] = plan["sample_size"]
+    if "multiply_by_diffraction_limit" in plan:
+        values["MultiplyByDiffractionLimit"] = bool(plan["multiply_by_diffraction_limit"])
+    return ("geometric_mtf", "GeometricMtf", values)
 
 
 def huygens_mtf_grid(sampling: dict[str, Any], field: int) -> tuple[str, str, float]:

@@ -445,6 +445,34 @@ def compare_mtf(result: Any, theirs: dict) -> dict:
     return differences
 
 
+def geometric_mtf_and_strehl_bound(bench: Bench, index: int, details: Path) -> dict[str, Any]:
+    """RayCrafter's numbers for a field too aberrated for a diffraction calculation (raycrafter
+    #551, checked by #560), where Zemax made a Geometric MTF (``geometric_mtf`` in the settings):
+    its geometric MTF against Zemax's, and its Strehl ratio where it is reported as about 0. Only
+    those fields are worked out (a PSF more for every field of every design would be slow).
+
+    Returns
+    -------
+    dict
+        Empty where Zemax has no Geometric MTF. Else ``geometric_mtf_worst_difference`` (as
+        ``compare_mtf``), ``geometric_mtf_is_geometric`` (False if RayCrafter gave its diffraction MTF
+        instead) and, where RayCrafter bounds the Strehl ratio, ``strehl_about_zero`` (its Strehl
+        ratio, 0, and the bound below which it lies; a RayCrafter before #551 has no bound).
+    """
+    found: dict[str, Any] = {}
+    path = details / "geometric_mtf_curves.csv"
+    if not path.exists():
+        return found
+    ours = bench.mtf(index, geometric=True)
+    found["geometric_mtf_worst_difference"] = compare_mtf(ours, zemax.curves(path))
+    found["geometric_mtf_is_geometric"] = bool(ours.geometric)
+    psf = bench.psf(index)
+    bound = float(getattr(psf, "strehl_bound", math.nan))
+    if math.isfinite(bound):
+        found["strehl_about_zero"] = {"raycrafter": float(psf.strehl), "raycrafter_bound": bound}
+    return found
+
+
 def chief_ray_comparison(
     summary: Any, indices: list[int], numbers: list[dict], rays: dict, unit: str
 ) -> dict:
@@ -760,6 +788,7 @@ def compare_fields(bench: Bench, design_dir: Path, system: str | None = None) ->
                     entry["huygens_all_wavelengths_mtf_worst_difference"] = compare_mtf(
                         bench.polychromatic_mtf(index), huygens
                     )
+        entry.update(geometric_mtf_and_strehl_bound(bench, index, details))
         if rms_given:
             against_map = rms_wavefront_against_map(
                 bench, index, details / "wavefront_map_grid.csv"

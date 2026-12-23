@@ -143,6 +143,28 @@ uv run make_zemax_reference.py seidel_singlet_then_ideal seidel_ideal_stop_then_
 uv run make_zemax_reference.py seidel_singlet_then_ideal seidel_ideal_stop_then_singlet seidel_ideal_into_water
 ```
 
+## Floating stops, the geometric MTF, the MTF far from focus (raycrafter #557, #560, #558)
+
+Six designs, all ordinary runs (no new step); each design's `zemax_analyses.md` has the numbers
+expected and what counts as a pass. In the `from_zemax` folder:
+
+```
+uv run make_zemax_reference.py floating_stop_diam5_clap12p7 floating_stop_diam12p7_clap5 mtf_far_from_focus_f10 mtf_far_from_focus_f50 --list
+uv run make_zemax_reference.py floating_stop_diam5_clap12p7 floating_stop_diam12p7_clap5 mtf_far_from_focus_f10 mtf_far_from_focus_f50
+uv run make_zemax_reference.py thorlabs_oap_MPD129-G01 thorlabs_oap_MPD269-G01 --overwrite
+```
+
+- `floating_stop_*` (#557, in `designs/from_zemax/`): a curved front stop floated by its size whose
+  clear aperture (CLAP) is not its semi-diameter (DIAM). Afterwards, on any machine,
+  `uv run python -m evaluation_tools.from_zemax.floating_stop_fill` says which one Zemax fills.
+- `mtf_far_from_focus_*` (#558): an ideal lens with the image plane 7 mm beyond focus; FFT and
+  Huygens MTF. The f/10 one asks for a 1024 x 1024 FFT pupil and is the slower.
+- `thorlabs_oap_MPD129-G01`, `MPD269-G01` (#560): run again with Zemax's Geometric MTF added
+  (`sampling.geometric_mtf`: multiplied by the diffraction limit, 128 x 128 rays). The earlier run
+  is moved to `superseded/`. Its setting names (`SampleSize`, `MultiplyByDiffractionLimit`) are
+  not yet checked in Zemax: if one is wrong, `geometric_mtf` is `FAILED` in `run.log` with the
+  name, and everything else is written.
+
 ## Light guides (`light_guide_*`, raycrafter #330)
 
 Four fibre-end designs in `designs/from_raycrafter/`. Zemax is not asked for its field analyses (a
@@ -449,6 +471,7 @@ Write its `zemax_analyses.md` (what and why) and `zemax_analyses.json` (settings
 | `as_exported.also_quick_focus` | Zemax's Quick Focus, and the thickness it gives |
 | `as_exported.also_paraxial_opd_mode_0` | repeats everything with every Paraxial surface set to OPD mode 0 through the ZOS-API (the export has mode 1; raycrafter #217) |
 | `as_exported.also_each_configuration`, `configurations` | a design with a scanning mirror part way along the path (one configuration per scan position, raycrafter #387): system `as_exported_configurations` goes through every configuration and writes each field's numbers and rays (`configurations.csv`, `rays_at_image.csv`) and its beam's analysis windows (`configuration_<n>/field_<angle>_deg/`); each scanner's break tilt (`PRAM`) is read back in every configuration, with a warning if it is not the operand's value or never changes, and one if the file has other than `configurations` of them (`zemax_configurations.py`) |
+| `sampling.geometric_mtf` | Zemax's Geometric MTF at each beam: `true` (Zemax's own settings, to `mtf_max_per_mm`) or `{max_per_mm, sample_size, multiply_by_diffraction_limit}`, each set through the ZOS-API (`SampleSize`, `MultiplyByDiffractionLimit`; raycrafter #560) |
 | `sampling.encircled_energy` | Zemax's Diffraction Encircled Energy at each beam (`diffraction_encircled_energy`, FFT, sampled as `fft_pupil`, at Zemax's default reference): an obstructed pupil (raycrafter #374) |
 | `sampling.huygens_mtf` | Zemax's Huygens MTF at each beam (evaluation #86), for a design where Zemax's FFT MTF is itself an approximation: its own rays depart from a plane in (px, py) by over 0.005. Pupil and image sampling as the Huygens PSF's; the image pixel is that of Nyquist at `mtf_max_per_mm` unless `huygens_mtf_image_delta_um` says |
 | `sampling.huygens_mtf_pupil`, `huygens_mtf_image` | the Huygens MTF's own pupil and image sampling (default: the Huygens PSF's). The MTF is the transform of the PSF on a window of image samples x pixel, so its frequency step is 1/window: `huygens_trust.py` scores it only for a step of at most 10 cycles/mm and a window of at least twice the spot (#86) |

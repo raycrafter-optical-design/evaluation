@@ -33,6 +33,7 @@ RAYCRAFTER_GROUPS = {
     "plate_tilt": "Tilted plates in converging light",
     "image_surface": "Curved image surfaces",
     "seidel_ideal": "Seidel coefficients with ideal lenses",
+    "mtf_far_from_focus": "Diffraction MTF far from focus",
 }
 
 # A design of the "black_box_benches" group is made in RayCrafter (its folder, URL and counts are

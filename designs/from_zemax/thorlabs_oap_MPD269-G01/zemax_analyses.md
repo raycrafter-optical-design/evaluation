@@ -39,3 +39,25 @@ Optiland 0.6.3 as released (without our `SCBD` expansion) ignored the decentre, 
 the paraboloid on its own axis and the aperture was in the wrong place. RayCrafter (since raycrafter #376) imports the file; it is given the same two fields, written into
 a copy of the file so that its import places each beam (`compare_raycrafter.import_system`). Both are results
 to show, per CLAUDE.md "Failures must be prominent".
+
+
+## Geometric MTF and the Strehl ratio of about 0 ([raycrafter #560](https://github.com/raycrafter-optical-design/raycrafter/issues/560))
+
+At 1 degree the wavefront is too steep for a diffraction calculation (RMS 21.73 waves in
+RayCrafter, 21.63 in Zemax's map): RayCrafter (dev since raycrafter #551) reports its Strehl
+ratio as about 0 and gives a geometric MTF, from where the rays land, multiplied by the
+diffraction limit. Zemax's Geometric MTF is asked for at both fields (`sampling.geometric_mtf`):
+to 15 cycles/mm, a 128 x 128 pupil of rays, and "Multiply by diffraction limit" set on through
+the ZOS-API (`zemax_settings.geometric_mtf_analysis`; its setting names are not yet checked in
+Zemax). The FFT MTF and the rest keep their settings; the run is pending because the settings
+changed, and the earlier run goes to `superseded/`.
+
+**Expected (RayCrafter dev b33f3158), 1 degree:** Strehl ratio 0 (bound 0.00019; Zemax's Huygens
+PSF gave 0.000); geometric MTF at 1 / 2 / 3 cycles/mm: tangential 0.443 / 0.149 / 0.044, sagittal 0.388 / 0.128 / 0.040.
+On the axis it is the diffraction limit, 0.964 (tangential) and 0.965 (sagittal) at 15 cycles/mm: Zemax's would be 1.000 there if the diffraction
+limit were not applied, so the axis shows that the setting took.
+
+**Pass:** `compare_raycrafter` (with a RayCrafter that has #551) writes
+`geometric_mtf_worst_difference` for each field in `raycrafter_analysis/zemax_comparison.json`:
+within 0.03 at every one of RayCrafter's frequencies up to Zemax's 15 cycles/mm, both azimuths,
+at 0 and 1 degree; and `strehl_about_zero` at 1 degree, against Zemax's 0.000.

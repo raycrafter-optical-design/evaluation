@@ -88,6 +88,8 @@ evaluation_tools/
     zemax_settings.py        what that run does for each design
     coordbrk_tilt_order.py   which order Zemax turns a coordinate break's tilts in: the four predictions, and the decision
                              on a run of `designs/from_zemax/coordbrk_tilt_order` (and the exit direction of `oap_collimating_90deg`), evaluation #202
+    floating_stop_fill.py    which size Zemax fills for a floating stop whose clear aperture is not its semi-diameter:
+                             the two answers, and the decision on a run of `designs/from_zemax/floating_stop_*` (raycrafter #557)
     zemax_light_guide.py     that run's direct trace of a light guide's ray set (`light_guide_rays` in the settings;
                              numpy only, as the Zemax PC has no scipy)
     zemax_pop.py             the opt-in Physical Optics Propagation step (`"pop"` in zemax_analyses.json, #160)
@@ -170,6 +172,8 @@ evaluation_tools/
                              `"compare_plate_tilt"`; rows in pages/plate_tilt_section.py)
     liquid_and_curved_image_designs.py   the .raycrafter of a tilted plate and two folds in water, and of a conic image
                              surface (raycrafter #525, #201, #195)
+    defocus_mtf_designs.py   an ideal lens with the image 7 mm beyond focus, f/10 and f/50 (raycrafter #558): their
+                             .raycrafter (run to rebuild them)
     seidel_ideal_designs.py, seidel_ideal_comparison.py   Seidel coefficients of designs with an ideal lens (raycrafter
                              #232, part 3): the three .raycrafter, and Bench.seidel's S1 to S5, CL and CT against
                              Zemax's seidel.txt (design.json `"compare_seidel_ideal"`; rows in pages/seidel_ideal_section.py)
@@ -298,6 +302,10 @@ designs/blackbox/<lens>/   (a vendor's black-box lens, e.g. Thorlabs SL50-2P2, o
 designs/from_zemax/coordbrk_tilt_order/   a probe, not a lens: a hand-written `.zmx` (never saved by Zemax) of one coordinate
                            break tilted about all three axes, with zemax_analyses.* and no design.json (no page, as for
                            Cousa_wide_field); `coordbrk_tilt_order.py` decides from Zemax's output (evaluation #202)
+
+designs/from_zemax/floating_stop_*/   probes like it: an LB1676-A front stop floated by its size, DIAM 5 under CLAP 12.7 and the
+                           reverse (RayCrafter's Save ZMX output, the stop's DIAM and CLAP edited by hand), zemax_analyses.*,
+                           no design.json; `floating_stop_fill.py` decides from Zemax's output (raycrafter #557)
 
 designs/SMOD4.5/, designs/twinkle_excitation/
                            redirects only: the designs' old addresses, linked from Optiland's

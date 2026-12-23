@@ -232,6 +232,13 @@ power section, at 90 degrees they lie along their axes. Their `sections` step co
 lengths at every wavelength (`step_checks.py`). `python -m evaluation_tools.from_raycrafter.cylinder_designs`
 rebuilds them, with a RayCrafter that has catalogue cylinders on `PYTHONPATH` until the pin reaches it.
 
+`mtf_far_from_focus_f10` and `mtf_far_from_focus_f50` (added 2026-12-23, raycrafter #558, group "Diffraction MTF far
+from focus") are an ideal f = 100 mm lens, the stop, under a collimated 10 or 2 mm beam at 587.6 nm, the image
+plane 7 mm beyond the focus. RayCrafter scales the MTF's frequency axis by the rays' angles (h/f); the reference
+sphere centred on the image plane, 107 mm from the lens, gives h/R, 1.07 times smaller. Zemax's Huygens MTF
+decides; each `zemax_analyses.md` has both curves. Not yet run in Zemax.
+`python -m evaluation_tools.from_raycrafter.defocus_mtf_designs` rebuilds their projects.
+
 ```
 <name>/
   <name>.raycrafter        the design, as saved by RayCrafter
