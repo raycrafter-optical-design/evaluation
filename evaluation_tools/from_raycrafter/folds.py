@@ -33,6 +33,7 @@ import matplotlib.pyplot as plt
 from raycrafter import Bench
 from raycrafter.core import mirror_outline, scene
 
+from evaluation_tools import plot_style  # noqa: F401 - the site's lettering on every figure
 from evaluation_tools.designs import load_json
 from evaluation_tools.differences import largest
 from evaluation_tools.from_raycrafter.export_record import fingerprint

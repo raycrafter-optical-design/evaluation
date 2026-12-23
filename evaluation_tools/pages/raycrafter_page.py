@@ -68,7 +68,7 @@ from evaluation_tools.pages.spider_section import spider_rows
 from evaluation_tools.pages.working_conditions import conditions_of
 from evaluation_tools.pages.zemax_run_page import figure_html, run_when, table_html
 from evaluation_tools.pages.zernike_section import zernike_rows
-from evaluation_tools.raycrafter_label import raycrafter_label, tools_label, version_callout
+from evaluation_tools.raycrafter_label import raycrafter_label, version_callout
 
 FRAME_PATH = Path(__file__).with_name("page_wrapper.html")
 REPOSITORY = "https://github.com/raycrafter-optical-design/evaluation/blob/main"
@@ -576,7 +576,7 @@ def build_design(design_dir: Path, write: bool = True) -> dict:
     )
     page = (
         frame.replace("@@TITLE@@", html.escape(design["title"]))
-        .replace("@@TOOLS@@", tools_label(versions))
+        .replace("@@KIND@@", "Made in RayCrafter")
         # The lede is the design's own HTML (links to issues), as on the pages of designs made
         # in Zemax (``generic_page``).
         .replace("@@LEDE@@", design.get("lede", design["summary"]))

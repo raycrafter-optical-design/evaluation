@@ -48,6 +48,7 @@ FIGURES = (
     ("heat", "heat_map", "Quantity against cause"),
     ("matrix", "design_matrix", "Design against quantity"),
 )
+TALL = ' class="tall"'  # a figure with a row of the grid to itself, at its full height
 LEDE = (
     "Every partial and fail row, grouped by what it is of and what it is due to. A cause is "
     "what the design's page records, or the row's note; where neither names one, the row is "
@@ -246,9 +247,10 @@ def tool_section_html(tool: str, records: list[dict], figure_names: dict[str, st
     explainer = (
         LINEAR_MAPPING_EXPLAINER if any(r["cause"] == LINEAR_MAPPING for r in records) else ""
     )
+    # The design matrix has a line for each design: a row of the grid to itself, its full height
     figures = "".join(
-        f'<figure><div class="plate"><img src="figs/{figure_names[key]}" '
-        f'alt="{html.escape(title)}: {name}"></div></figure>'
+        f'<figure{TALL if key == "matrix" else ""}><div class="plate">'
+        f'<img src="figs/{figure_names[key]}" alt="{html.escape(title)}: {name}"></div></figure>'
         for key, _function, title in FIGURES
     )
     return (

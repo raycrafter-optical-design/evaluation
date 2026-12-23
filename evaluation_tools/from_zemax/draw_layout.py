@@ -14,6 +14,7 @@ import matplotlib.pyplot as plt
 import numpy as np
 from matplotlib.patches import Polygon
 
+from evaluation_tools import plot_style  # noqa: F401 - the site's lettering on every figure
 from evaluation_tools.from_zemax.optiland_output import to_np
 
 GLASS_COLOUR = "#9fc3d6"
@@ -91,7 +92,7 @@ def draw_layout(op, zemax_surfaces: list[dict], fields: list[float], title: str)
             ) @ rotation
             radius[index] = max(radius[index], np.nanmax(np.hypot(local[:, 0], local[:, 1])))
 
-    fig, ax = plt.subplots(figsize=(13, 7))
+    fig, ax = plt.subplots(figsize=(9, 5))  # small enough that its lettering reads on the page
     outlines: list[np.ndarray | None] = [None]
     for index in range(1, len(op.surfaces)):
         surface, info = op.surfaces[index], zemax_surfaces[index]
@@ -148,9 +149,31 @@ def draw_layout(op, zemax_surfaces: list[dict], fields: list[float], title: str)
     ax.set_aspect("equal")
     ax.set_xlabel("in-plane axis 1 (mm)")
     ax.set_ylabel("in-plane axis 2 (mm)")
-    ax.set_title(
-        title + " (blue: glass, thick black: mirrors, brown: ideal lens, dashed: image plane)",
-        fontsize=9,
-    )
+    first_step = project(paths[0][0][1]) - project(paths[0][0][0])
+    ax.set_title(f"{title}\n{layout_key(zemax_surfaces, first_step)}")
     ax.grid(alpha=0.25)
     return fig
+
+
+def entry_side(step: np.ndarray) -> str:
+    """The side of the drawing light comes in from, given the first step of a ray on the page
+    (x to the right, y up): "the left", "the upper right" and so on."""
+    angle = np.degrees(np.arctan2(-step[1], -step[0])) % 360  # where the light comes from
+    sides = ["the right", "the upper right", "the top", "the upper left", "the left",
+             "the lower left", "the bottom", "the lower right"]  # fmt: skip
+    return sides[int(((angle + 22.5) % 360) // 45)]
+
+
+def layout_key(zemax_surfaces: list[dict], first_step: np.ndarray) -> str:
+    """The line under the layout's title: where light comes in and only the kinds of surface
+    this design has (glass, mirrors, ideal lenses; the image plane always), #225."""
+    parts = [f"light from {entry_side(first_step)}"]
+    glasses = {info["glass"] for info in zemax_surfaces[1:-1]}
+    if glasses - {"", None, "MIRROR"}:
+        parts.append("blue: glass")
+    if "MIRROR" in glasses:
+        parts.append("thick black: mirrors")
+    if any(info["type"] == "PARAXIAL" for info in zemax_surfaces[1:]):
+        parts.append("brown: ideal lens")
+    parts.append("dashed: image plane")
+    return "; ".join(parts)

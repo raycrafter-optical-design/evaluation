@@ -36,11 +36,6 @@ def branch_text(versions: dict[str, str]) -> str:
     return f"release {tag} (on PyPI)" if tag else "dev (not the release on PyPI)"
 
 
-def tools_label(versions: dict[str, str]) -> str:
-    """Plain text for the page header: ``RayCrafter v0.0.10`` or ``RayCrafter (dev)``."""
-    return f"RayCrafter {release_tag(versions)}" if release_tag(versions) else "RayCrafter (dev)"
-
-
 def version_callout(versions: dict[str, str]) -> str:
     """The box at the top of a RayCrafter-against-Zemax section: which RayCrafter was tested."""
     if release_tag(versions):

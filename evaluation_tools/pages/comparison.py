@@ -14,7 +14,6 @@ from collections.abc import Callable
 
 from evaluation_tools.pages.row_links import link_label
 from evaluation_tools.pages.rows import DEFINITION, is_improvable
-from evaluation_tools.pages.verdict_tags import tags_html
 
 STATUS_LABEL = {
     "match": "Match",
@@ -163,12 +162,9 @@ def _chip_html(status: str) -> str:
 
 
 def _tool_cell_html(text: str, difference: str, status: str) -> str:
-    """One tool's cell: its values, then how far from Zemax they are, the verdict and, where the
-    row can be improved, that tag (a row that is not a match; ``rows.is_improvable``)."""
-    tags = tags_html({"result": status})
+    """One tool's cell: its values, then how far from Zemax they are and the verdict."""
     return (
-        f'<td class="num">{text}<span class="src">Δ {difference} {_chip_html(status)}{tags}'
-        "</span></td>"
+        f'<td class="num">{text}<span class="src">Δ {difference} {_chip_html(status)}</span></td>'
     )
 
 
@@ -329,14 +325,13 @@ def template_verdicts_drilldown(body: str, rows: list[dict]) -> str:
 
 
 def tally_html(counts: dict[str, int]) -> str:
-    """The tally boxes: matching, partial and failing, then (where there are any) the rows that
-    can be improved, those where Zemax is unsure and those defined differently, which are counted
-    apart (evaluation #160, #225)."""
+    """The tally boxes: matching, partial and failing, then (where there are any) the rows where
+    Zemax is unsure and those defined differently, which are counted apart (evaluation #160,
+    #225)."""
     labels = {
         "match": "matching",
         "partial": "partial",
         "fail": "failing",
-        "improvable": "can be improved",
         "unsure": "Zemax unsure",
         DEFINITION: "different definition",
     }
@@ -344,7 +339,6 @@ def tally_html(counts: dict[str, int]) -> str:
         "match": "ok",
         "partial": "warn",
         "fail": "bad",
-        "improvable": "accent",
         "unsure": "unsure",
         DEFINITION: "muted",
     }

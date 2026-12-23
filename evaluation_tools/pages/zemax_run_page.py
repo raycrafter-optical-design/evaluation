@@ -40,6 +40,7 @@ from evaluation_tools.pages.rows import (
     linked,
     not_compared_html,
     summary_of,
+    tolerance_footnote,
 )
 from evaluation_tools.pages.verdict_tags import tags_html
 from evaluation_tools.pages.working_conditions import conditions_of
@@ -88,21 +89,37 @@ def verdict_table_of(rows: list[dict], tool: str = "raycrafter") -> str:
         )
         chip = (
             f'<span class="chip {STATUS_CLASS[entry["result"]]}">'
-            f"{STATUS_LABEL[entry['result']]}</span>{tags_html(entry, depth=4)}"
+            f"{STATUS_LABEL[entry['result']]}</span>{tags_html(entry)}"
         )
         row_class = ' class="flagged"' if entry.get("flag") else ""
         lines.append(
             f"    <tr{row_class}><td>"
             f'{link_label(html.escape(entry["label"]), entry["label"], tool)}{note}</td><td class="num">'
             f'{html.escape(entry["difference"])}</td><td class="num">'
-            f"{html.escape(entry['tolerance'])}</td><td>{chip}</td></tr>"
+            f"{scale_cell(entry)}</td><td>{chip}</td></tr>"
         )
+    footnote = tolerance_footnote(rows)
     return (
         '  <div class="scroll"><table>\n  <thead><tr><th>Quantity</th>'
         '<th class="num">Largest difference from Zemax</th>'
-        '<th class="num">Match / partial within</th><th>Result</th></tr></thead>\n  <tbody>\n'
+        '<th class="num">Scale</th><th>Result</th></tr></thead>\n  <tbody>\n'
         + "\n".join(lines)
         + "\n  </tbody></table></div>"
+        + (f'\n  <p class="table-note">{html.escape(footnote)}</p>' if footnote else "")
+    )
+
+
+def scale_cell(entry: dict) -> str:
+    """A row's scale S as shown ("S = 0.02 waves"), with its match limit as hover text."""
+    detail = entry.get("tolerance_detail")
+    title = f' title="{html.escape(detail)}"' if detail else ""
+    # "S = 0.02 waves" stays on one line; a long unit ("percentage points") may wrap after "S = 0.05".
+    words = entry["tolerance"].split(" ")
+    split_at = 3 if len(" ".join(words[3:])) > 8 else len(words)
+    head, unit = " ".join(words[:split_at]), " ".join(words[split_at:])
+    return (
+        f'<span class="scale"{title}><span class="scale-value">{html.escape(head)}</span>'
+        f"{' ' + html.escape(unit) if unit else ''}</span>"
     )
 
 

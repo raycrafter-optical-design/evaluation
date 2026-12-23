@@ -40,6 +40,7 @@ from typing import Any
 import matplotlib.pyplot as plt
 import numpy as np
 
+from evaluation_tools import plot_style  # noqa: F401 - the site's lettering on every figure
 from evaluation_tools.from_zemax import zemax_reference as zemax
 
 FOLDER = "image_simulation"

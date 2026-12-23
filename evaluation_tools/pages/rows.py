@@ -42,10 +42,10 @@ def status_of(difference: float, tolerance: Tolerance) -> str:
 
 
 def is_improvable(entry: dict) -> bool:
-    """Whether a verdict row is flagged "can be improved": beyond today's Match limit (the
-    numerical precision, ``route_b``), not explained by a verified Zemax shortcut, and not one
-    where Zemax cannot referee. A Partial or Fail always is; a Match only if it passed by S / 100
-    and not by precision (evaluation #160)."""
+    """Whether a verdict row "can be improved" (counted by the scoreboard, no longer shown on the
+    pages, #225): beyond today's Match limit (the numerical precision, ``route_b``), not
+    explained by a verified Zemax shortcut, and not one where Zemax cannot referee. A Partial or
+    Fail always is; a Match only if it passed by S / 100 and not by precision (evaluation #160)."""
     result = entry.get("result")
     if entry.get("route") == "shortcut" or result in (None, "unsure", DEFINITION):
         return False
@@ -68,20 +68,46 @@ def number(value: float) -> str:
     return text.replace("-", "−")
 
 
+# Marks a scale S that grows to a share of Zemax's own value where that is larger.
+FRACTION_MARK = "*"
+
+
+def tolerance_footnote(rows: list[dict]) -> str:
+    """The note under a verdict table: what S is and, where a row's S is marked, the share of
+    Zemax's value it grows to ("" if no row has a scale)."""
+    if not any(entry.get("tolerance") for entry in rows):
+        return ""
+    text = (
+        "S is the smallest difference that matters: Match within S / 100 (or the numerical "
+        "precision), Partial within S, Fail beyond. Hover a scale for its match limit."
+    )
+    fractions = sorted({entry["fail_fraction"] for entry in rows if entry.get("fail_fraction")})
+    if fractions:
+        shares = " or ".join(f"{number(100 * fraction)} %" for fraction in fractions)
+        text += f" {FRACTION_MARK} S is {shares} of Zemax's own value where that is larger."
+    return text
+
+
 def row(label: str, difference: float, tolerance: Tolerance, note: str = "") -> dict:
     """A verdict row: the largest difference from Zemax, its tolerance, and the status."""
     difference = float(difference)
     unit = tolerance.unit
-    shown = (
-        f"{number(tolerances.match_limit(tolerance))} / "
-        f"{number(tolerances.partial_limit(tolerance))} {unit}"
-    ).strip()
+    # The table shows only the scale S; the match limit is in the cell's hover text and the
+    # share-of-Zemax rule in a footnote under the table (``tolerance_footnote``, #225).
+    shown = f"S = {number(tolerances.partial_limit(tolerance))} {unit}".strip()
+    limits = (
+        f"Match within {number(tolerances.match_limit(tolerance))} {unit}".strip()
+        + f", partial within {number(tolerances.partial_limit(tolerance))} {unit}".rstrip()
+    )
     if tolerance.fail_fraction:
-        shown += f", or {number(100 * tolerance.fail_fraction)} % of Zemax's if larger, to fail"
+        shown += FRACTION_MARK
+        limits += f", or {number(100 * tolerance.fail_fraction)} % of Zemax's value if larger"
     return {
         "label": label,
         "difference": f"{number(difference)} {unit}".strip(),
         "tolerance": shown,
+        "tolerance_detail": limits,
+        "fail_fraction": tolerance.fail_fraction,
         "note": note,
         "result": status_of(difference, tolerance),
         "delta": difference,

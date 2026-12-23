@@ -49,3 +49,15 @@ def test_curves_that_agree_within_the_scale_are_drawn_on_an_axis_of_that_scale()
     assert apart.get_ylim() == before
     plt.close(figure)
     plt.close(apart_figure)
+
+
+def test_figures_are_lettered_in_the_sites_serif_with_a_font_for_every_character() -> None:
+    import matplotlib
+
+    from evaluation_tools import plot_style
+
+    plot_style.use_site_lettering()
+    families = matplotlib.rcParams["font.family"]
+    assert families[0] in plot_style.SITE_FONTS[:-2] or families[0].startswith("DejaVu")
+    assert families[-1] == "DejaVu Sans"  # the last fallback, which has every character used
+    assert "sans-serif" not in families

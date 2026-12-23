@@ -15,6 +15,7 @@ matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 import numpy as np
 
+from evaluation_tools import plot_style  # noqa: F401 - the site's lettering on every figure
 from evaluation_tools.designs import single_file
 
 # Set by configure(); the analyses write their files here.
