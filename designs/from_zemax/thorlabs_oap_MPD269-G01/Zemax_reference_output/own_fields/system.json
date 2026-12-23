@@ -13,7 +13,11 @@
   },
   {
    "x": 0.0,
-   "y": 1.0
+   "y": 0.0045
+  },
+  {
+   "x": 0.0,
+   "y": 0.009
   }
  ],
  "wavelengths_um": [
@@ -122,7 +126,7 @@
    "material": "",
    "material_catalogue": "AMTIR.AGF",
    "coating": "",
-   "semi_diameter_mm": 3.0734644140325713,
+   "semi_diameter_mm": 0.028067180839037323,
    "is_stop": false,
    "semi_diameter_solve": "Automatic",
    "aperture_type": "None",

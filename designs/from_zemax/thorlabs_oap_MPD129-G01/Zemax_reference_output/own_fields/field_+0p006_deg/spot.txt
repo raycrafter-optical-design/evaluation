@@ -1,0 +1,22 @@
+Listing of Spot Diagram Data
+
+File : MPD129-G01-Zemax-ZMX.zmx
+Title: Ø25.4 mm, RFL = 50.8 mm, 90° OAP, Protected Aluminum
+Date : 23/12/2026
+
+
+Angle in degrees
+Image units: Millimeters
+Reference  : Centroid
+Reference  : Centroid
+Surface    : Image
+Wavelength : Monochromatic at 0.55 µm
+
+                              	X                	Y
+Field coordinate  :	  0.00000000E+00	  6.00000000E-03
+Image coordinate  :	  6.49089879E-18	  5.39225990E-03
+RMS Spot Radius   :	  8.90968091E-01 µm
+RMS Spot X Size   :	  6.33719746E-01 µm
+RMS Spot Y Size   :	  6.26277433E-01 µm
+Max Spot Radius   :	  1.39579107E+00 µm
+

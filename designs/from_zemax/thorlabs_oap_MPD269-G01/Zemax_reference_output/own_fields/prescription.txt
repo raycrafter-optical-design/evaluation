@@ -2,7 +2,7 @@ System/Prescription Data
 
 File : MPD269-G01-Zemax-ZMX.zmx
 Title: Ø50.8 mm, RFL = 152.4 mm, 90° OAP, Protected Aluminum
-Date : 16/12/2026
+Date : 23/12/2026
 
 
 LENS NOTES:
@@ -42,14 +42,14 @@ Working F/#             :	        3.342858
 Image Space NA          :	       0.2873479
 Object Space NA         :	       2.286e-09
 Stop Radius             :	           22.86
-Paraxial Image Height   :	        1.330076
+Paraxial Image Height   :	      0.01196947
 Paraxial Magnification  :	               0
 Entrance Pupil Diameter :	           45.72
 Entrance Pupil Position :	           152.4
 Exit Pupil Diameter     :	        30.47771
 Exit Pupil Position     :	           101.6
 Field Type              : 	Angle in degrees
-Maximum Radial Field    :	               1
+Maximum Radial Field    :	           0.009
 Primary Wavelength [µm] :	            0.55
 Angular Magnification   :	              -1
 Lens Units              :	   Millimeters
@@ -60,16 +60,18 @@ MTF Units               :	   cycles/millimeter
 Include Calculated Data in Session File  :	On 
 Include Calculated Data in Session File  :	On 
  
-Fields          : 2
+Fields          : 3
 Field Type              : 	Angle in degrees
  #  	   X-Value     	  Y-Value     	   Weight
  1 	      0.000000 	      0.000000 	      1.000000
- 2 	      0.000000 	      1.000000 	      1.000000
+ 2 	      0.000000 	      0.004500 	      1.000000
+ 3 	      0.000000 	      0.009000 	      1.000000
  
 Vignetting Factors
  #     	VDX     	VDY     	VCX     	VCY     	VAN
  1 	 0.000000 	 0.000000 	 0.000000 	 0.000000 	 0.000000
  2 	 0.000000 	 0.000000 	 0.000000 	 0.000000 	 0.000000
+ 3 	 0.000000 	 0.000000 	 0.000000 	 0.000000 	 0.000000
  
 Wavelengths     : 1
 Units: µm
@@ -89,7 +91,7 @@ Surf       	Type        	Radius        	Thickness           	Glass      	  Clear
    1	 STANDARD	       Infinity	          152.4	                     	          50.8	             0	          50.8	              0	 MPD269-G01
  STO	 STANDARD	         -152.4	          -76.2	               MIRROR	         304.8	             0	          50.8	             -1	 
    3	 COORDBRK	              -	              0	                     	             -	             -	             -	              -	 
- IMA	 STANDARD	       Infinity	               	                     	      6.146929	             0	      6.146929	              0	 
+ IMA	 STANDARD	       Infinity	               	                     	    0.05613436	             0	    0.05613436	              0	 
  
 
 
@@ -215,7 +217,8 @@ F/# calculations consider vignetting factors and ignore surface apertures.
      Wavelength:	     	    0.550000    	
 #	            Field       	Tan       	Sag
 1	        0.0000 (deg):	   3.3338 	   3.3614
-2	        1.0000 (deg):	   3.3622 	   3.2768
+2	        0.0045 (deg):	   3.3339 	   3.3610
+3	        0.0090 (deg):	   3.3340 	   3.3606
  
 CARDINAL POINTS:
 
