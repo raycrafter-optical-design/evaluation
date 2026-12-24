@@ -53,3 +53,13 @@ cutoff within 1 %.
 | field | largest MTF difference | cutoff, Zemax and RayCrafter |
 |---|---|---|
 | 0 | 0.0026 | 31.75, 31.78 (0.07 %) |
+
+## Zemax's Huygens integral forced to planar ([evaluation #288](https://github.com/raycrafter-optical-design/evaluation/issues/288))
+
+`sampling.huygens_integral` is `ForcePlanar` (set through Zemax, read back, status checked). Zemax's Huygens Strehl
+under Auto is 0.3294 (the exact value for this pure defocus is 0.3167, [evaluation #243](https://github.com/raycrafter-optical-design/evaluation/issues/243)).
+
+Prediction: **0.2732** with the planar integral. If it stays at 0.3294, Auto already is planar here and the planar
+integral does not explain #243.
+
+**Not yet run with these settings.**

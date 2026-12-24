@@ -14,7 +14,19 @@ Opt-in, in a design's ``zemax_analyses.json``::
 
 ``fields`` are the field numbers of the Zemax file (the same numbers as ``fields.csv``);
 ``sampling`` is the number of points across the beam array (a size OpticStudio offers: 32 to
-16384), default 1024.
+16384), default 1024. One optional key, for a design whose first run (36 pixels across the pupil)
+could not referee:
+
+* ``array_width_pupil_diameters``: the start array's width, in entrance-pupil diameters, set by
+  hand after OpticStudio has worked out its own (which is about 28 diameters wide: at 1024 points
+  only 36 across the pupil). A smaller number puts more pixels across the pupil. Near the focus
+  POP's grid is the far field of the start array, so its pixel is about wavelength x focal length
+  / array width: a narrower start array gives a coarser image pixel (and a wider window).
+  ``pop_comparison.pop_trust`` says afterwards whether that pixel is fine enough for the cutoff.
+
+The image grid is written whole, never binned: the MTF is worked out from it (``pop_mtf.py``), and
+averaging blocks of pixels would multiply that MTF by the block's own (a sinc), several hundredths
+at the cutoff. A 2048-point grid is about 24 MB gzipped.
 
 Sources, as this could not be tried against OpticStudio when it was written:
 
@@ -73,7 +85,12 @@ def pop_plan(settings: dict[str, Any]) -> dict[str, Any]:
     sampling = plan.get("sampling", DEFAULT_SAMPLING)
     if not (isinstance(sampling, int) and sampling >= 32):
         raise SystemExit("pop: 'sampling' must be an integer of at least 32.")
-    return {"fields": fields, "sampling": sampling}
+    width = plan.get("array_width_pupil_diameters")
+    if width is not None and not (
+        isinstance(width, (int, float)) and not isinstance(width, bool) and width >= 1.0
+    ):
+        raise SystemExit("pop: 'array_width_pupil_diameters' must be a number of 1 or more.")
+    return {"fields": fields, "sampling": sampling, "array_width_pupil_diameters": width}
 
 
 def member_names(enumeration: Any) -> list[str]:
@@ -144,6 +161,8 @@ def run_pop_field(
     section that focuses and one that does not, and POP then keeps the lens's coarse grid at the
     line focus (the light sheet's first run, 2026-12-20: 24 um pixels across a 3.4 um sheet).
     """
+    if array_width_mm is None and plan.get("array_width_pupil_diameters"):
+        array_width_mm = float(plan["array_width_pupil_diameters"]) * 2.0 * semi_diameter_mm
     uniform, record["beam_types"] = uniform_beam_type(run)
     analysis = run.oss.Analyses.New_Analysis_SettingsFirst(
         run.zos.ZOSAPI.Analysis.AnalysisIDM.PhysicalOpticsPropagation
@@ -250,6 +269,7 @@ def do_pop(run: Any, plan: dict[str, Any]) -> None:
     record: dict[str, Any] = {
         "fields": plan["fields"],
         "sampling": plan["sampling"],
+        "array_width_pupil_diameters": plan.get("array_width_pupil_diameters"),
         "semi_diameter_mm": semi_diameter_mm,
         "wavelength_number": run.wavelength,
         "per_field": {},

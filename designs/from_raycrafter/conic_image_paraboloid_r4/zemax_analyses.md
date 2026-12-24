@@ -48,3 +48,16 @@ with RayCrafter as it is now, the tangent-plane finding is wrong for this design
 Zemax's two MTFs disagree, so the row reads unsure. The prediction failed: Zemax's Huygens MTF agrees neither with RayCrafter as it is now
 nor as it was (0.02 off the FFT MTF at 10 degrees), so neither "tangent-plane finding right" nor "wrong" follows ([evaluation #264](https://github.com/raycrafter-optical-design/evaluation/issues/264), open). RayCrafter's MTF is
 0.0011 and 0.0058 (5 degrees) and 0.010 and 0.0146 (10 degrees) from Zemax's FFT MTF.
+
+## Geometric MTF on the curved image ([raycrafter #570](https://github.com/raycrafter-optical-design/raycrafter/issues/570), [evaluation #264](https://github.com/raycrafter-optical-design/evaluation/issues/264))
+
+Zemax's Geometric MTF is asked for (`sampling.geometric_mtf`: to 180 cycles/mm, a 1024 x 1024 pupil of rays, multiplied
+by the diffraction limit), at 0, 5 and 10 degrees. No curved design had one. The image's tilt at the 10 degree chief
+ray is about 25 degrees (slope -0.463, cosine 0.908), so a Geometric MTF measured along the surface rather than across
+the axis would have its tangential frequencies scaled by about 9 %.
+
+Question: does Zemax count the rays' positions on the plane across the axis (RayCrafter's spot positions are those),
+or on the surface's tangent plane? There is no prediction number: the tangential curve at 10 degrees, compared with
+RayCrafter's, tells (a 9 % shift in frequency, not a difference in depth). It needs no new step.
+
+**Not yet run with these settings.**

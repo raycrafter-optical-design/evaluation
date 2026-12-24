@@ -118,3 +118,19 @@ with Zemax's curve drawn over them, so that what is checked is what its window s
 
 `optiland_analysis/zemax_comparison.json` and `raycrafter_analysis/zemax_comparison.json`, with the
 plots in their `figs/`.
+
+## The stop moved onto the galvo ([evaluation #269](https://github.com/raycrafter-optical-design/evaluation/issues/269))
+
+Not part of the reference run: `stop_on_galvo` is added to the run that exists, with
+`--only stop_on_galvo twinkle_scan_lens` (written to `Zemax_reference_output/stop_on_galvo/as_authored_flat_image/`,
+laid out as `as_authored_flat_image`). The file as authored with a flat image, every configuration, after the stop is
+moved from surface 16 (behind the lenses) to surface 4 (the galvo mirror) through Zemax, read back (`moved_stop.json`),
+then Zemax's own status and a trace of five rays checked: the bench's equivalent beams use the galvo as the stop, and
+the reference sphere of the wavefront is taken about the stop's image.
+
+Prediction (RMS wavefront, `configurations.csv`: `rms_wavefront_centroid_waves` and `..._chief_waves`) at galvo 0, 1, ...,
+8 degrees: **0.073021, 0.073660, 0.075593, 0.078852, 0.083476, 0.089496, 0.096926, 0.105765, 0.116024 waves.** If Zemax
+gives these to 1e-5, the Partial row of #269 is the reference sphere's stop, and matches like for like; if not, that
+finding is wrong.
+
+**Not yet run.**

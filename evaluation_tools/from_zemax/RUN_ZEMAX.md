@@ -594,3 +594,47 @@ uv run make_zemax_reference.py --pending
 
 Not asked for on a design with an odd number of mirrors (`fold_one_up`, `fold_one_away`,
 `fold_clipping_mirror`): Zemax's Huygens PSF has the wrong sign there (evaluation #84), and so has its MTF.
+
+
+## The Huygens integral, finite objects, the stop on the galvo, POP on a stop behind a plane, the RMS method (evaluation #288 #269 #275 #294, raycrafter #570 #572)
+
+Written on 2026-12-24 **without Zemax at hand**, from ZOSPy 2.2.0's stubs and the calls the script already makes; none
+of it has run. Every step that changes a system **reads Zemax's own status afterwards** (empty or "Okay") **and traces
+the chief ray and four rays at half the pupil to the image**, and stops with Zemax's message if either fails
+(`zemax_variants.require_okay`): an invalid system traces no rays, which would look like a failure of RayCrafter. Every
+value set is read back. A step that fails is named in `run.json` (or `<step>/<step>_run.log`) and the rest still run.
+
+**1. Designs that need a full run (`--pending`).** Their settings changed, so each old output is moved to
+`superseded/<date>_settings_changed/` first. `--pending --list` lists exactly these six:
+
+- `immersion_collimated_from_water`, `mtf_far_from_focus_f50`, `immersion_object_under_coverslip`
+  (`sampling.huygens_integral`, #288): the Huygens integral set to `ForceSpherical`, `ForcePlanar`, `ForcePlanar` through
+  `SystemData.Advanced.HuygensIntegralMethod` on every load of the file, read back as `Spherical` / `Planar`
+  (`system.json` has `huygens_integral`). Predicted on-axis Huygens Strehl: 0.2504 (was 0.2616), 0.2732 (was 0.3294),
+  0.9589 (was 0.961). The pupil of `immersion_collimated_from_water` is back at 128 x 128.
+- `objective_olympus_xlumplfln20xw`, `objective_olympus_lumplfln40xw` (`sampling.rms_method`: `RectArray`, #294): the RMS
+  analyses use the rectangular array instead of Gaussian quadrature, which traced rays the file cannot take and aborted
+  the three `RMSField` steps. Expected: they succeed, RMS spot near 72 / 56 / 80 urad at 0 / 0.33 / 0.66 mm
+  (xlumplfln20xw), on-axis RMS wavefront about 0.18 waves; if one still aborts, put its name under `sampling.skip`.
+- `conic_image_paraboloid_r4` (`sampling.geometric_mtf`, raycrafter #570): Zemax's Geometric MTF on the curved image.
+
+**2. Steps added to a design already run (`--only`).** They write a folder of their own and change nothing else:
+
+```
+uv run make_zemax_reference.py US02158507-1 --only finite_object --list
+uv run make_zemax_reference.py US02158507-1 --only finite_object
+uv run make_zemax_reference.py twinkle_scan_lens --only stop_on_galvo
+uv run make_zemax_reference.py evaluation_plane_stop_behind --only pop
+```
+
+- `finite_object` (raycrafter #572): the file at its own fields with the object 300 mm away and ray aiming `off` and
+  `real`, each system loaded afresh, saved as `system.zmx` and analysed as `own_fields` (`finite_object/object_300mm_aiming_<setting>/`).
+- `stop_on_galvo` (#269): the galvo scan with a flat image and the stop moved from surface 16 to the galvo mirror
+  (surface 4) (`stop_on_galvo/as_authored_flat_image/`, `moved_stop.json` says where the stop was). Predicted RMS
+  wavefront at galvo 0 to 8 degrees: 0.073021, 0.073660, 0.075593, 0.078852, 0.083476, 0.089496, 0.096926, 0.105765, 0.116024
+  waves.
+- `pop` (#275): POP of fields 1 and 2 on 2048 points, the start array set to 14 pupil diameters by hand, the image
+  grid written whole, about 24 MB a field (`pop/`). Afterwards, on any machine,
+  `uv run python -m evaluation_tools.pop_comparison designs/from_raycrafter/evaluation_plane_stop_behind` says whether it can referee.
+
+Each design's `zemax_analyses.md` has what is asked, why, and what each outcome means.

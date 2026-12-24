@@ -67,3 +67,12 @@ and Huygens image ask Zemax for its own range, as its units change when the imag
 - **Chromatic analyses:** one wavelength (520 nm, the catalogue file's).
 - **A cover glass:** the patent design has none.
 - **Coatings and transmission:** the export has no coatings.
+
+## RMS by a rectangular array, not Gaussian quadrature ([evaluation #294](https://github.com/raycrafter-optical-design/evaluation/issues/294))
+
+`sampling.rms_method` is `RectArray` (was `GaussQuad`), as for `objective_olympus_xlumplfln20xw`: Zemax's quadrature
+traces rays this file's hemispherical second surface cannot take (60 rays with `ErrorCode` 2 in the earlier run), so
+the `RMSField` steps aborted. Expected: they now give a curve over the whole field with no abort message and no failed
+step in `run.json`; if one still aborts, the three names go under `sampling.skip` with #294 as the reason.
+
+**Not yet run with these settings.**

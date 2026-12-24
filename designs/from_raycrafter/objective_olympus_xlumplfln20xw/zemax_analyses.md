@@ -79,3 +79,16 @@ investigation reopens. RayCrafter's 0.23408 stands either way.
 
 **Run 2026-12-24 17:59.** Three as_exported RMSField steps failed ("Computation aborted; invalid results!"), as in every earlier run of this design. Zemax's on-axis Huygens Strehl ratio on a 256 x 256 pupil is **0.244**, against 0.254 at 128 x 128 and the **0.2444** predicted
 by the rule (its 1/63 pupil grid with the outer half spacing left out; a test the rule was not fitted to); 0.236 would have meant Zemax's Huygens was converged and the rule wrong. RayCrafter's 0.2341 stands, now 0.0099 below Zemax's (was 0.0199) ([evaluation #287](https://github.com/raycrafter-optical-design/evaluation/issues/287)). The row stays Partial.
+
+## RMS by a rectangular array, not Gaussian quadrature ([evaluation #294](https://github.com/raycrafter-optical-design/evaluation/issues/294))
+
+`sampling.rms_method` is `RectArray` (was Zemax's Gaussian quadrature, `GaussQuad`) for every RMS analysis. Quadrature
+traces the whole pupil including the stopped rays, and above Hy 0.35 some rays miss surface 2 (`ErrorCode` 2): the
+operand is then exactly 0 and the three `RMSField` steps abort ("Computation aborted; invalid results!").
+
+Expected: the `RMSField` files hold a curve from 0 to 0.66 mm with no abort message and `run.json` has no failed step;
+the RMS spot is near the Spot Diagram's 72 / 56 / 80 urad at 0 / 0.33 / 0.66 mm, with no jump to 0.6 mrad near
+0.23 mm; the on-axis RMS wavefront is about 0.18 waves (0.1818). If it still aborts, the failure is in aiming the
+rays that cannot be traced, not in the quadrature: the three names go under `sampling.skip`, with #294 as the reason.
+
+**Not yet run with these settings.**

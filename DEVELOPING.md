@@ -101,6 +101,8 @@ evaluation_tools/
                              the two answers, and the decision on a run of `designs/from_zemax/floating_stop_*` (raycrafter #557)
     zemax_light_guide.py     that run's direct trace of a light guide's ray set (`light_guide_rays` in the settings;
                              numpy only, as the Zemax PC has no scipy)
+    zemax_variants.py        that run's variants that check Zemax's own status after a change: the Huygens integral (`sampling.huygens_integral`, #288),
+                             the object at a finite distance (`finite_object`, raycrafter #572), the stop moved (`stop_on_galvo`, #269)
     zemax_pop.py             the opt-in Physical Optics Propagation step (`"pop"` in zemax_analyses.json, #160)
     zemax_image_simulation.py  the opt-in chessboard step (`"image_simulation"`, #176): Geometric Image Analysis, Image Simulation
     zemax_archive.py         that run's opening of a vendor archive (.zar) or loose download (.zmx, .ZBB, .ZDA): black boxes placed (and, for a bench with a black box, spliced into its export)

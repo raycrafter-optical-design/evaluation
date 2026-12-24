@@ -44,3 +44,10 @@ As fold_one_up: Zemax has the exit pupil at a positive position.
 **Pass:** the run has `fft_psf.txt` (and `_grid.csv`) at every field, with a Strehl ratio. Nothing
 is compared by pass or fail: the question is whether Zemax's FFT Strehl agrees with RayCrafter's (and
 with the Strehl of Zemax's own wavefront map) where Zemax's Huygens PSF does not.
+
+## Zemax's Huygens integral forced to planar ([evaluation #288](https://github.com/raycrafter-optical-design/evaluation/issues/288))
+
+`sampling.huygens_integral` is `ForcePlanar` (set through Zemax, read back, status checked). Prediction (on-axis
+Huygens Strehl): **0.9589**, against 0.961 under Auto. The difference is small; it tests whether Auto is spherical here.
+
+**Not yet run with these settings.**

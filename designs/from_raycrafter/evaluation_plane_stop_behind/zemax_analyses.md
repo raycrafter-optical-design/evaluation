@@ -68,3 +68,25 @@ cutoff within 1 %.
 |---|---|---|
 | 0 | 0.0019 | 98.91, 98.77 (0.14 %) |
 | 0.25 | 0.0067 | 98.89, 99.55 (0.66 %) |
+
+## Physical Optics Propagation, to say which reference sphere is right ([evaluation #275](https://github.com/raycrafter-optical-design/evaluation/issues/275), [evaluation #160](https://github.com/raycrafter-optical-design/evaluation/issues/160))
+
+Not part of the reference run: `pop` is added to the run that exists, with `--only pop evaluation_plane_stop_behind`
+(`Zemax_reference_output/pop/`). Zemax puts this exit pupil 204.8 mm beyond the image, where its Huygens MTF may use
+a reversed reference sphere ([evaluation #84](https://github.com/raycrafter-optical-design/evaluation/issues/84)); POP carries the wave itself and uses neither shortcut.
+
+Why the settings differ from the first POP runs (SMOD4.5, fold_SMOD45, asphere_ACL2520U, which could not referee: 36
+pixels across the pupil, and an image pixel too coarse for the cutoff): 2048 points, and the start array set by hand to
+14 entrance-pupil diameters (OpticStudio's own is 28) after it has worked out its own, so about 146 pixels across the
+pupil. Near the focus POP's grid is the far field of the start array, so the narrower array makes the image pixel
+coarser (about twice OpticStudio's own); its Nyquist frequency must stay above the 99 cycles/mm cutoff. The image grid is
+written whole (about 24 MB a field): averaging blocks of pixels would lower the MTF. Fields 1 and 2 (0 and
+0.25 degrees). The surface range is OpticStudio's: the entrance pupil to the image. `pop_run.json` records the array
+widths (OpticStudio's and the one set), and `python -m evaluation_tools.pop_comparison` says whether the result can
+referee (pixels across the pupil, the image pixel against the cutoff, the MTF past it).
+
+Prediction: POP's MTF at 0.25 degrees tangential within about 0.003 of RayCrafter with equal-amplitude rays and the
+reversed reference sphere (0.0027 from Zemax's Huygens MTF). If POP cannot referee again, nothing changes: the guard of
+#278 is extended to an exit pupil beyond the image only if POP confirms.
+
+**Not yet run.**

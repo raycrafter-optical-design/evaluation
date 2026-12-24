@@ -43,6 +43,17 @@ A design is analysed as one or more *systems*, each in a folder of its own. Desi
     every system has the paraxial marginal ray's height at each surface (operand PARY) beside the
     real rays' reach.
 
+Added to a design already run (``--only <step>``, like ``pop``), where its settings ask:
+
+``finite_object/``
+    The file at its own fields with the object at a finite distance and each ray aiming setting in
+    turn (``zemax_variants.py``, raycrafter #572).
+``stop_on_galvo/``
+    The galvo scan with a flat image and the stop on the galvo mirror (evaluation #269).
+
+Both, and ``sampling.huygens_integral`` (the Huygens integral set through Zemax on every load,
+evaluation #288), read Zemax's own status after the change and stop that step if it is not Okay.
+
 Designs made in RayCrafter (``designs/from_raycrafter/``) have:
 
 ``as_exported``
@@ -161,6 +172,7 @@ from evaluation_tools.from_zemax.zemax_settings import (  # noqa: E402
     EVALUATION_PLANE,
     EVALUATION_PLANE_WHOLE,
     FIELD_UNITS,
+    FINITE_OBJECT,
     FLOAT_BY_STOP,
     IMAGE_SIMULATION,
     LIGHT_GUIDE_RAYS,
@@ -177,6 +189,7 @@ from evaluation_tools.from_zemax.zemax_settings import (  # noqa: E402
     SECTIONS,
     SET_APODIZATION,
     SPIDER,
+    STOP_ON_GALVO,
     angle_label,
     beam_analyses,
     chosen_configurations,
@@ -188,9 +201,15 @@ from evaluation_tools.from_zemax.zemax_settings import (  # noqa: E402
     pending_designs,
     planned_systems,
     set_old_run_aside,
+    stop_on_galvo_plan,
     wavelength_number,
 )
 from evaluation_tools.from_zemax.zemax_spider import do_spider, spider_plan  # noqa: E402
+from evaluation_tools.from_zemax.zemax_variants import (  # noqa: E402
+    do_finite_object,
+    move_stop,
+    set_huygens_integral,
+)
 from evaluation_tools.from_zemax.zemax_windows import (  # noqa: E402
     plain,
     run_analysis,
@@ -407,6 +426,7 @@ def read_system(run: Run) -> dict[str, Any]:
         "afocal_image_space": read_cell(lambda: plain(data.Aperture.AFocalImageSpace)),
         "ray_aiming": read_cell(lambda: str(data.RayAiming.RayAiming)),
         "opd_reference": read_cell(lambda: str(data.Advanced.ReferenceOPD)),
+        "huygens_integral": read_cell(lambda: str(data.Advanced.HuygensIntegralMethod)),
         "configurations": configurations,
         "surfaces": read_surfaces(run),
     }
@@ -458,6 +478,7 @@ def open_design(run: Run, source: Path) -> dict[str, Any]:
     inserted_surfaces.apply(run)  # a black box inside a system (evaluation #34)
     unfold_scanner(run.zos, run.oss, run.settings)  # before the fields: it drops configurations
     set_own_fields(run)
+    set_huygens_integral(run)  # only where sampling.huygens_integral asks (evaluation #288)
     system = read_system(run)
     flagged = ignored_surfaces(source.read_bytes())  # numbered as in the file
     system["flagged_ignored_in_file"] = inserted_surfaces.renumbered(flagged, run.settings)
@@ -586,13 +607,23 @@ def flatten_image(run: Run) -> None:
         raise RuntimeError("the image surface is still curved")
 
 
-def do_as_authored(run: Run, source: Path, folder: str) -> None:
-    """The file exactly as it is, or with a flat image surface, in each configuration."""
+def do_as_authored(run: Run, source: Path, folder: str, stop_surface: int | None = None) -> None:
+    """The file exactly as it is, or with a flat image surface, in each configuration.
+
+    ``stop_surface`` (the ``stop_on_galvo`` step, evaluation #269) moves the stop onto that
+    surface first, through Zemax (``zemax_variants.move_stop``), and the folder says so.
+    """
     LOG.info("==== %s", folder)
     wanted = run.settings["as_authored"]
     system = open_design(run, source)
+    changed = False
     if folder.endswith("flat_image"):
         flatten_image(run)
+        changed = True
+    if stop_surface is not None:
+        run.write_json(f"{folder}/moved_stop.json", move_stop(run, stop_surface))
+        changed = True
+    if changed:
         run.oss.save_as(run.path(f"{folder}/system.zmx").resolve())
         system = read_system(run)
     run.write_json(f"{folder}/system.json", system)
@@ -1139,6 +1170,28 @@ def do_mtf_reference_step(run: Run, source: Path) -> None:
     do_mtf_reference(run, run.settings[MTF_REFERENCE], run.settings["sampling"])
 
 
+def do_stop_on_galvo_step(run: Run, source: Path) -> None:
+    """The galvo scan with a flat image and the stop on the galvo mirror, every configuration
+    (``zemax_variants.move_stop``, evaluation #269); in ``stop_on_galvo/``."""
+    plan = stop_on_galvo_plan(run.settings)
+    do_as_authored(
+        run, source, f"{STOP_ON_GALVO}/as_authored_flat_image", stop_surface=plan["stop_surface"]
+    )
+
+
+def do_finite_object_step(run: Run, source: Path) -> None:
+    """The file with its object at a finite distance and each ray aiming setting in turn, all
+    its own fields (``zemax_variants.do_finite_object``, raycrafter #572); in
+    ``finite_object/``."""
+
+    def analyse(name: str) -> None:
+        system = read_system(run)
+        run.write_json(f"{name}/system.json", system)
+        do_surfaces_and_fields(run, name, system)
+
+    do_finite_object(run, lambda: open_design(run, source), analyse)
+
+
 def scan_fields(run: Run, relative: str, largest: float, unit: str, wavelength: int) -> None:
     """Numbers along y, from the axis to the largest field, at one wavelength."""
     scan = []
@@ -1397,6 +1450,8 @@ def do_design(
         PERTURBED: lambda: do_perturbed_step(run, source),
         LIGHT_SHEET: lambda: do_light_sheet_step(run, source),
         MTF_REFERENCE: lambda: do_mtf_reference_step(run, source),
+        FINITE_OBJECT: lambda: do_finite_object_step(run, source),
+        STOP_ON_GALVO: lambda: do_stop_on_galvo_step(run, source),
         EVALUATION_PLANE: lambda: do_evaluation_plane(run, source, EVALUATION_PLANE),
         EVALUATION_PLANE_WHOLE: lambda: do_evaluation_plane_whole(
             run, source, EVALUATION_PLANE_WHOLE
@@ -1490,6 +1545,8 @@ ADDED_STEP_FUNCTIONS = {
     PERTURBED: do_perturbed_step,
     LIGHT_SHEET: do_light_sheet_step,
     MTF_REFERENCE: do_mtf_reference_step,
+    FINITE_OBJECT: do_finite_object_step,
+    STOP_ON_GALVO: do_stop_on_galvo_step,
 }
 
 
@@ -1582,8 +1639,9 @@ def main() -> int:
         "Propagation; image_simulation: Zemax's images of a chessboard; spider: the spider "
         "checked with rays; probe: other exports traced; perturbed: copies with a lens out "
         "of place; light_sheet: POP through a line focus; mtf_reference: Huygens and finer "
-        "FFT MTF of chosen fields; each where its zemax_analyses.json asks for it); the run is "
-        "not replaced",
+        "FFT MTF of chosen fields; finite_object: the object at a finite distance, each ray "
+        "aiming in turn; stop_on_galvo: the galvo scan with the stop on the galvo; each where "
+        "its zemax_analyses.json asks for it); the run is not replaced",
     )
     options = parser.parse_args()
     logging.basicConfig(level=logging.WARNING, format="%(message)s", stream=sys.stdout)

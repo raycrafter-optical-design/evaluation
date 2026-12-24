@@ -30,5 +30,13 @@
    "fft_mtf",
    "huygens_psf"
   ]
+ },
+ "finite_object": {
+  "distance_mm": 300.0,
+  "ray_aiming": [
+   "off",
+   "real"
+  ],
+  "reason": "raycrafter #572: does Zemax fill a curved front stop (R 5.283 mm, ENPD 2.032 mm) for a finite object as RayCrafter now does for an infinite one? The object at 300 mm, real aiming and aiming off, at the file's own fields."
  }
 }
