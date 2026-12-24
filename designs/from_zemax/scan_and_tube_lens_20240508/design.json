@@ -55,8 +55,8 @@
   },
   {
    "what": "RayCrafter: OPD of every ray off axis (Fail); RMS wavefront and Zernike terms (Partial).",
-   "cause": "Not located: the rays agree, the optical path through the ideal lens does not, more so off axis (<a href=\"https://github.com/raycrafter-optical-design/evaluation/issues/267\">evaluation #267</a>).",
-   "ref": "evaluation #267",
+   "cause": "Zemax adds another phase at the ideal lens (OPD mode 1), which RayCrafter does not copy, on purpose. The rays agree; with Zemax's rule RayCrafter matches every ray to 5e-6 waves (<a href=\"https://github.com/raycrafter-optical-design/raycrafter/issues/510\">raycrafter #510</a>, found in <a href=\"https://github.com/raycrafter-optical-design/evaluation/issues/267\">evaluation #267</a>).",
+   "ref": "raycrafter #510",
    "rows": {
     "raycrafter": [
      "RMS wavefront against field",

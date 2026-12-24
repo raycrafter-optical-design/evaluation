@@ -14268,12 +14268,12 @@
 "route_b": 0.0001
 },
 "raycrafter|from_zemax/twinkle_scan_lens|Galvo scan: RMS spot": {
-"delta": 0.43690968371001837,
-"result": "partial",
+"delta": 0.0,
+"result": "match",
 "route_b": 0.1
 },
 "raycrafter|from_zemax/twinkle_scan_lens|Galvo scan: RMS wavefront": {
-"delta": 0.001459319128153072,
+"delta": 0.0019643377643541043,
 "result": "partial",
 "route_b": 0.001
 },
@@ -14518,7 +14518,7 @@
 "route_b": 0.1
 },
 "raycrafter|from_zemax/twinkle_tube_lens|Galvo scan: RMS wavefront": {
-"delta": 2.0722525767113802e-07,
+"delta": 3.1238317097317427e-07,
 "result": "match",
 "route_b": 0.001
 },

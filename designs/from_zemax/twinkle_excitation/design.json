@@ -52,8 +52,8 @@
   },
   {
    "what": "RayCrafter: RMS wavefront in the galvo scan (Partial).",
-   "cause": "Not located (<a href=\"https://github.com/raycrafter-optical-design/evaluation/issues/269\">evaluation #269</a>).",
-   "ref": "evaluation #269",
+   "cause": "Two conventions together: Zemax's objective sits 1.148 mm from RayCrafter's (<a href=\"https://github.com/raycrafter-optical-design/raycrafter/issues/425\">raycrafter #425</a>) and Zemax adds another phase at the ideal lens (<a href=\"https://github.com/raycrafter-optical-design/raycrafter/issues/510\">raycrafter #510</a>); a row takes one cause, cited as #425. They explain -8 to +8 degrees to 2.5e-5 waves.<!--more-->At +-9 and +-10 degrees the tube lens's rim cuts the pupil and 1.6e-4 waves are left, likely which rays the rim passes, not shown (<a href=\"https://github.com/raycrafter-optical-design/evaluation/issues/269\">evaluation #269</a>).",
+   "ref": "raycrafter #425",
    "rows": {
     "raycrafter": [
      "As authored: galvo scan: RMS wavefront"

@@ -19,7 +19,7 @@
   "evaluation #266": {"name": "MTF behind an ideal lens that is the stop", "kind": "under investigation"},
   "evaluation #267": {"name": "optical path through an ideal lens off axis", "kind": "under investigation"},
   "evaluation #268": {"name": "RMS spot at one field of US08964096-2 (found: raycrafter #568; kept so that older commits score)", "kind": "optics"},
-  "evaluation #269": {"name": "spot and wavefront in a galvo scan", "kind": "under investigation"},
+  "evaluation #269": {"name": "galvo scan wavefront: reference sphere about a different stop (decision pending)", "kind": "under investigation"},
   "evaluation #270": {"name": "afocal divergence: Zemax's projected angles", "kind": "definition"},
   "evaluation #271": {"name": "grazing rays at the rim (left out of the stopped-rays row; kept so that older commits score)", "kind": "definition"},
   "evaluation #272": {"name": "black-box ray slopes at the other wavelengths (found: raycrafter #569; kept so that older commits score)", "kind": "file"},
