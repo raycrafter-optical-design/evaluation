@@ -57,4 +57,4 @@ gives the same chief rays to 5e-6 mm.
 
 ## Result (Zemax run of 2026-12-24)
 
-**Pass.** `configuration_import` passes all three checks. PRAM with a PPAR follower, MIND, MABB and THIC are what Zemax applies in each configuration. The chief rays agree to 0.0000 µm and the RMS spots to four decimals, and RayCrafter reads Zemax's saved copy as the original.
+**Pass.** `configuration_import` passes all three checks. PRAM with a PPAR follower, MIND, MABB and THIC are what Zemax applies in each configuration. The chief rays agree to 0.0000 µm and the RMS spots to about 1e-15 mm, and RayCrafter reads Zemax's saved copy as the original.

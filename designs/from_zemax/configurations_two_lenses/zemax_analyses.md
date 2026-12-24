@@ -78,6 +78,6 @@ differ while every row agrees is a fault of the import itself.
 
 ## Result (Zemax run of 2026-12-24)
 
-**Pass.** `configuration_import` passes all three checks. Every editor row (THIC with a PZUP follower, CRVT, CONN, GLSS, SDIA, APER, XFIE, YFIE, WAVE) is what Zemax applies in each configuration. The chief rays agree to 0.0000 µm, the RMS spots to four decimals, and the focal lengths are 57.54231, 50.98779 and 72.00532 mm in both programs. RayCrafter reads Zemax's saved copy as the original. Zemax saves the rows as written, except that it quotes a GLSS glass name.
+**Pass.** `configuration_import` passes all three checks. Every editor row (THIC with a PZUP follower, CRVT, CONN, GLSS, SDIA, APER, XFIE, YFIE, WAVE) is what Zemax applies in each configuration. The chief rays agree to 0.0000 µm, the RMS spots to about 1e-15 mm, and the focal lengths are 57.54231, 50.98779 and 72.00532 mm in both programs. RayCrafter reads Zemax's saved copy as the original. Zemax saves the rows as written, except that it quotes a GLSS glass name.
 
 The ZOS-API reports a field's or wavelength's number from 0 (XFIE 1 and YFIE 2 for the file's rows 2 and 3, WAVE 0 for wavelength 1), where the file counts from 1; the check allows for that.

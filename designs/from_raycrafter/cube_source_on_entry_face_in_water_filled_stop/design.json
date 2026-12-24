@@ -23,7 +23,7 @@
  "compare_zmx_round_trip": true,
  "not_working": [
   {
-   "what": "RayCrafter: MTF (Fail) and its cutoff (Partial).",
+   "what": "RayCrafter: MTF (Fail), its cutoff and the f-number (Partial).",
    "cause": "Not located. Part of it is raycrafter #558 (the MTF on the reference sphere, against Zemax's FFT MTF); the rest is being investigated in <a href=\"https://github.com/raycrafter-optical-design/evaluation/issues/275\">evaluation #275</a>. This design tests the import, which matches.",
    "ref": "evaluation #275",
    "rows": {
@@ -31,7 +31,8 @@
      "MTF (one wavelength), every field",
      "MTF (all wavelengths), every field",
      "MTF (one wavelength), cutoff frequency, every field",
-     "MTF (all wavelengths), cutoff frequency, every field"
+     "MTF (all wavelengths), cutoff frequency, every field",
+     "Focal length and f-number"
     ]
    }
   }

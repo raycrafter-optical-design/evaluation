@@ -231,6 +231,7 @@ def without_stop_behind_front_surfaces(between: list[dict], project: dict) -> li
     is_that_stop = (
         stop["is_stop"]
         and stop["radius_mm"] is None
+        and stop.get("aperture_type", "None") == "None"  # the export's stop has no aperture
         and in_source_medium(bool(stop["material"]), project)
         and abs(stop["thickness_mm"] - (behind["front_z_mm"] - source_z)) < 1e-6
     )

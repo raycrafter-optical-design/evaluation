@@ -43,4 +43,4 @@ Zemax reads the file as the old import did, and the export would need changing.
 
 ## Result (Zemax run of 2026-12-24)
 
-**Pass.** Zemax images the 2 degree chief ray at 4.616149 mm, where the bench does, so the beams start in water. RayCrafter's import of the export gives the same, to 1.4e-8 mm (water is written as a model glass), and every ray of Zemax's 331 gets through in all three. The MTF rows are Partial, cause not located (evaluation #275).
+**Pass.** Zemax images the 2 degree chief ray at 4.616149 mm, where the bench does, so the beams start in water. RayCrafter's import of the export gives the same, to 1.4e-8 mm (water is written as a model glass), and every ray of Zemax's 331 gets through in Zemax, on the bench and in the import. The MTF and Strehl ratio rows are Partial, cause not located (evaluation #275).
