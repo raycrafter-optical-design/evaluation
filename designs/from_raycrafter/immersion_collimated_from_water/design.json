@@ -20,7 +20,7 @@
  "not_working": [
   {
    "what": "RayCrafter: MTF (Partial).",
-   "cause": "RayCrafter's MTF now lays the pupil on the reference sphere (<a href=\"https://github.com/raycrafter-optical-design/raycrafter/issues/558\">raycrafter #558</a>), as Zemax's Huygens MTF does; these rows are still scored against Zemax's FFT MTF, which does not. They matched before that change. The reference is to be decided (<a href=\"https://github.com/raycrafter-optical-design/evaluation/issues/260\">evaluation #260</a>).",
+   "cause": "RayCrafter's MTF lays the pupil on the reference sphere (<a href=\"https://github.com/raycrafter-optical-design/raycrafter/issues/558\">raycrafter #558</a>), as Zemax's Huygens MTF does, which is now the reference (<a href=\"https://github.com/raycrafter-optical-design/evaluation/issues/260\">evaluation #260</a>). Zemax has not been run for one here yet (<a href=\"https://github.com/raycrafter-optical-design/raycrafter/issues/567\">raycrafter #567</a>), so the row still compares with its FFT MTF, which does not.",
    "ref": "evaluation #260",
    "rows": {
     "raycrafter": [

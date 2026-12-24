@@ -250,7 +250,7 @@ evaluation_tools/
                            quantity differently, #225, or as another view of a scored row, "another view", WP5), zemax_run_page.py (those rows as tables, with the
                            plots, as a page's block), rows.py, tolerances.py, bespoke_page.py, generic_page.py,
                            blackbox_page.py (a black-box lens's page),
-                           diffraction_rows.py (MTF rows against Zemax's Huygens MTF where its pupil mapping is uneven, #86,
+                           diffraction_rows.py (MTF rows against Zemax's Huygens MTF where there is a trusted one, #86 and #260,
                            and "not comparable" where Zemax's two MTF methods weight the pupil differently;
                            Strehl rows where its Huygens PSF disagrees with its wavefront map, #84),
                            opd_probe_rows.py (the ideal-lens probe's rows),

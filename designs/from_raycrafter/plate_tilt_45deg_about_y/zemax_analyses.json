@@ -19,7 +19,7 @@
   "huygens_pupil": "S_128x128",
   "huygens_image": "S_128x128",
   "huygens_image_delta_um": 0.0,
-  "mtf_max_per_mm": 0.0,
+  "mtf_max_per_mm": 220.0,
   "focus_range_mm": 1.0,
   "skip": [
    "field_curvature_distortion_f_tan",
@@ -28,6 +28,10 @@
    "rms_spot_vs_field",
    "rms_wavefront_vs_field",
    "strehl_vs_field"
-  ]
+  ],
+  "huygens_mtf": true,
+  "huygens_mtf_pupil": "S_512x512",
+  "huygens_mtf_image": "S_512x512",
+  "huygens_mtf_image_delta_um": 2.0
  }
 }

@@ -44,3 +44,20 @@ The import of the export gives the same chief rays and stops the same 331-point 
 positions within 1e-6 mm of Zemax's, no ray stopped by one program and not the other), and so do
 the bench's own chief-ray and stopped-rays rows. **Fail:** every ray through (331 per field) would
 mean Zemax ignores a surface in front of the stop surface, and the export would need changing.
+
+## Huygens MTF ([evaluation #260](https://github.com/raycrafter-optical-design/evaluation/issues/260), [raycrafter #567](https://github.com/raycrafter-optical-design/raycrafter/issues/567))
+
+Zemax's Huygens MTF is the reference for RayCrafter's (it follows the reference sphere, raycrafter
+#558). It is asked for on a 512 x 512 pupil and a 4.1 mm image window (512 x 8 um): light
+outside the window raises the curve by about 0.4 / (cutoff x window), here under 0.0025. The wavefront map, FFT and Huygens PSF pupils are finer than in the first run too (evaluation #275).
+
+RayCrafter (pin 7d02fc04), tangential then sagittal at three frequencies (cycles/mm), and its cutoff:
+
+| field | | | | cutoff |
+|---|---|---|---|---|
+| 0 | 5.1: 0.782, 0.782 | 12.7: 0.397, 0.397 | 25.4: 0.124, 0.124 | 55.4 |
+| 4 | 5.4: 0.831, 0.800 | 13.5: 0.548, 0.458 | 26.9: 0.264, 0.184 | 55.3 |
+| 8 | 5.1: 0.837, 0.871 | 12.7: 0.590, 0.671 | 25.5: 0.272, 0.390 | 55.2 |
+
+**Pass:** RayCrafter within 0.01 of Zemax's Huygens MTF at every frequency of every field, and the
+cutoff within 1 %. **Not yet run with these settings.**

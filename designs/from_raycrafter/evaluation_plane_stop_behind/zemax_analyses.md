@@ -45,3 +45,19 @@ be (the 8 mm beam), the cone at the plane is two thirds as wide as the stopped o
 ## Tolerances
 
 As for the image-plane checks (`evaluation_tools/pages/tolerances.py`).
+
+## Huygens MTF ([evaluation #260](https://github.com/raycrafter-optical-design/evaluation/issues/260), [raycrafter #567](https://github.com/raycrafter-optical-design/raycrafter/issues/567))
+
+Zemax's Huygens MTF is the reference for RayCrafter's (it follows the reference sphere, raycrafter
+#558). It is asked for on a 512 x 512 pupil and a 2 mm image window (512 x 4 um): light
+outside the window raises the curve by about 0.4 / (cutoff x window), here under 0.0025.
+
+RayCrafter (pin 7d02fc04), tangential then sagittal at three frequencies (cycles/mm), and its cutoff:
+
+| field | | | | cutoff |
+|---|---|---|---|---|
+| 0 | 9.9: 0.750, 0.750 | 24.7: 0.258, 0.258 | 49.5: 0.055, 0.055 | 98.9 |
+| 0.25 | 9.9: 0.753, 0.783 | 24.8: 0.439, 0.393 | 49.7: 0.240, 0.171 | 99.7 |
+
+**Pass:** RayCrafter within 0.01 of Zemax's Huygens MTF at every frequency of every field, and the
+cutoff within 1 %. **Not yet run with these settings.**

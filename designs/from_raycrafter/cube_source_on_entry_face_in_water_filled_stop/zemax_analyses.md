@@ -40,3 +40,19 @@ grid's outer ring at 2 degrees: they lie on the stop's rim, where rounding decid
 positions within 1e-6 mm of Zemax's, no ray inside the rim stopped by one program and not the
 other), and the bench's own chief-ray row matches. **Fail:** a chief ray 1.28 mm off, or rays
 inside the rim stopped by the cube's openings in one program only.
+
+## Huygens MTF ([evaluation #260](https://github.com/raycrafter-optical-design/evaluation/issues/260), [raycrafter #567](https://github.com/raycrafter-optical-design/raycrafter/issues/567))
+
+Zemax's Huygens MTF is the reference for RayCrafter's (it follows the reference sphere, raycrafter
+#558). It is asked for on a 512 x 512 pupil and a 1.3 mm image window (512 x 2.5 um): light
+outside the window raises the curve by about 0.4 / (cutoff x window), here under 0.0025. The wavefront map, FFT and Huygens PSF pupils are finer than in the first run too (evaluation #275).
+
+RayCrafter (pin 7d02fc04), tangential then sagittal at three frequencies (cycles/mm), and its cutoff:
+
+| field | | | | cutoff |
+|---|---|---|---|---|
+| 0 | 16.7: 0.043, 0.043 | 41.7: 0.005, 0.005 | 83.4: 0.001, 0.001 | 170.9 |
+| 2 | 16.7: 0.032, 0.055 | 41.7: 0.014, 0.012 | 83.5: 0.007, 0.004 | 170.7 |
+
+**Pass:** RayCrafter within 0.01 of Zemax's Huygens MTF at every frequency of every field, and the
+cutoff within 1 %. **Not yet run with these settings.**

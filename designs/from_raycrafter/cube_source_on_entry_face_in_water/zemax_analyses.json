@@ -15,12 +15,12 @@
  },
  "sampling": {
   "ray_rings": 10,
-  "fft_pupil": "S_128x128",
-  "wavefront_map": "S_64x64",
-  "huygens_pupil": "S_64x64",
-  "huygens_image": "S_64x64",
+  "fft_pupil": "S_512x512",
+  "wavefront_map": "S_128x128",
+  "huygens_pupil": "S_256x256",
+  "huygens_image": "S_128x128",
   "huygens_image_delta_um": 0.0,
-  "mtf_max_per_mm": 0.0,
+  "mtf_max_per_mm": 100.0,
   "focus_range_mm": 1.0,
   "skip": [
    "field_curvature_distortion_f_tan",
@@ -29,6 +29,10 @@
    "rms_spot_vs_field",
    "rms_wavefront_vs_field",
    "strehl_vs_field"
-  ]
+  ],
+  "huygens_mtf": true,
+  "huygens_mtf_pupil": "S_512x512",
+  "huygens_mtf_image": "S_512x512",
+  "huygens_mtf_image_delta_um": 4.0
  }
 }

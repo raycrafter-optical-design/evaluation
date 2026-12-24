@@ -41,7 +41,6 @@
   "6.3": "frequency step of Zemax's Huygens MTF run, worked out from its window"
  },
  "asphere_Edmund67248": {
-  "124": "window of Zemax's Huygens MTF run, from Zemax's run settings and output",
   "512": "samples of Zemax's Huygens MTF run, from Zemax's run settings and output",
   "58": "frequency step of Zemax's Huygens MTF run, worked out from its window",
   "67248": "the lens's part number"
@@ -93,7 +92,6 @@
   "0.4724": "a RayCrafter probe at the pinned commit (review of PR #166), not stored in the analysis files: RayCrafter's map RMS, waves, at another sampling (trace_wavefronts, 64 or 513 rays across) or Zemax's on-axis map (Zemax_reference_output, field_+0_deg/wavefront_map_grid.csv), which no row scores"
  },
  "mtf_far_from_focus_f10": {
-  "0.038": "largest gap between Zemax's Huygens MTF (huygens_mtf_curves.csv) and zemax_analyses.md's h/f row, read at that table's frequencies",
   "1.91": "cycles/mm: the first minimum of Zemax's Huygens MTF, read off huygens_mtf_curves.csv",
   "1.77": "cycles/mm: the first minimum the h/R axis predicts (zemax_analyses.md)",
   "3.31": "cycles/mm: the second minimum of Zemax's Huygens MTF, read off huygens_mtf_curves.csv",
@@ -102,7 +100,8 @@
  },
  "mtf_far_from_focus_f50": {
   "0.3167": "the exact Strehl ratio of this pure defocus, sinc squared of W020 (evaluation #243)",
-  "0.557": "waves of defocus, W020 = h^2/2 (1/f - 1/R) / wavelength, arithmetic from the design (Zemax's Z4, 0.16069 waves RMS, is W020 / (2 sqrt 3))"
+  "0.557": "waves of defocus, W020 = h^2/2 (1/f - 1/R) / wavelength, arithmetic from the design (Zemax's Z4, 0.16069 waves RMS, is W020 / (2 sqrt 3))",
+  "0.331": "the Strehl ratio of a plane-wave model of Zemax's Huygens PSF with the pupil one sample of 128 smaller (log.md, 2026-12-24, evaluation #260)"
  },
  "FTH100-1064": {
   "16.5": "degrees, where the box's rims stop the first rays: a trace through the surrogate (none at 16 deg); the comparison's own scan is in whole degrees",

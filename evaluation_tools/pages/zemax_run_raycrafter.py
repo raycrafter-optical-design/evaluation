@@ -21,6 +21,7 @@ from evaluation_tools.pages import (
 )
 from evaluation_tools.pages.diffraction_rows import (
     RAYCRAFTER_STREHL_NOTE,
+    huygens_mtf_has_the_wrong_sign,
     mtf_rows_by_field,
     strehl_fails,
     strehl_rows,
@@ -550,7 +551,8 @@ def huygens_numbers(field: dict, key: str) -> dict:
     """The Huygens MTF entries of one field's ``mtf_row_by_field`` input, if Zemax gave a Huygens
     MTF for it: RayCrafter's worst difference from it (the ``key`` with ``huygens_`` before it)
     and how far Zemax's own FFT and Huygens MTFs differ. A Huygens MTF whose grid is too coarse
-    or too small (``huygens_trust``) is not scored: its difference and the reason are kept for
+    or too small (``huygens_trust``), or whose PSF has the wrong sign
+    (``huygens_mtf_has_the_wrong_sign``), is not scored: its difference and the reason are kept for
     the note (``huygens_untrusted_difference``, ``huygens_untrusted``)."""
     huygens = field.get(f"huygens_{key}")
     if huygens is None or "none" in huygens:
@@ -559,19 +561,23 @@ def huygens_numbers(field: dict, key: str) -> dict:
     if "huygens_mtf_outside_zemax_range" in field:
         numbers["outside_range"] = largest(field["huygens_mtf_outside_zemax_range"].values())
     difference = largest(huygens.values())
-    if "huygens_mtf_untrusted" in field:
+    untrusted = field.get("huygens_mtf_untrusted") or huygens_mtf_has_the_wrong_sign(
+        field.get("strehl", {})
+    )
+    if untrusted:
         return numbers | {
             "huygens_untrusted_difference": difference,
-            "huygens_untrusted": field["huygens_mtf_untrusted"],
+            "huygens_untrusted": untrusted,
         }
     return numbers | {"huygens_difference": difference}
 
 
 def mtf_rows(found: list[dict], key: str, label: str, extra: str, unit: str = "deg") -> list[dict]:
     """The MTF rows from the fields that have ``key``; failing if some fields have no MTF at all
-    (their entry says why, as "none"). Where Zemax's own pupil mapping is uneven, the field is
-    compared with Zemax's Huygens MTF if there is one, else a difference that would Fail is
-    Partial unless its Strehl ratio fails too, and a field where Zemax's FFT and Huygens MTFs
+    (their entry says why, as "none"). A field is compared with Zemax's Huygens MTF if
+    there is one that can be trusted (evaluation #260), else a difference that would Fail where
+    Zemax's own pupil mapping is uneven is Partial unless its Strehl ratio fails too, and a field
+    where Zemax's FFT and Huygens MTFs
     weight the pupil differently is "not comparable" in a row of its own
     (``diffraction_rows.mtf_rows_by_field``)."""
     # Where RayCrafter gave its geometric MTF instead (raycrafter #551): not a refusal, and not

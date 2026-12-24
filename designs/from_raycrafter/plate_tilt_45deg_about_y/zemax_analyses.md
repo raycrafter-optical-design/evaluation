@@ -55,3 +55,18 @@ All of these within the limits the page uses (`tolerances.PLATE_SPOT`, `PLATE_SH
 **A sign slip is not a pass but is named:** if Zemax's landing point or its Zernike terms agree with RayCrafter's with
 the sign turned over, the row says so (the sign of the shift depends on how Zemax turns about y, which this
 tests for the first time).
+
+## Huygens MTF ([evaluation #260](https://github.com/raycrafter-optical-design/evaluation/issues/260), [raycrafter #567](https://github.com/raycrafter-optical-design/raycrafter/issues/567))
+
+Zemax's Huygens MTF is the reference for RayCrafter's (it follows the reference sphere, raycrafter
+#558). It is asked for on a 512 x 512 pupil and a 1 mm image window (512 x 2 um): light
+outside the window raises the curve by about 0.4 / (cutoff x window), here under 0.0025.
+
+RayCrafter (pin 7d02fc04), tangential then sagittal at three frequencies (cycles/mm), and its cutoff:
+
+| field | | | | cutoff |
+|---|---|---|---|---|
+| 0 | 20: 0.764, 0.405 | 50: 0.386, 0.091 | 100: 0.133, 0.013 | 200.7 |
+
+**Pass:** RayCrafter within 0.01 of Zemax's Huygens MTF at every frequency of every field, and the
+cutoff within 1 %. **Not yet run with these settings.**

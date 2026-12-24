@@ -17,6 +17,7 @@ from evaluation_tools.pages.diffraction_rows import (
     strehl_is_inconsistent,
     strehl_rows,
 )
+from evaluation_tools.pages.raycrafter_image_rows import huygens_numbers, mtf_reference_entry
 
 
 def mtf_field(name: str, difference: float, residual: float) -> dict:
@@ -218,12 +219,37 @@ def test_a_huygens_mtf_that_agrees_makes_a_field_a_match_whatever_the_fft_differ
     assert result["result"] == "match"
 
 
-def test_the_huygens_mtf_is_not_used_where_the_pupil_mapping_is_even():
-    # the FFT MTF is the comparison at an even field; Zemax's own difference is still reported
-    result = mtf_row_by_field("MTF", [huygens_field("0 deg", 0.001, 0.5, 0.002, 0.5)])
+def test_the_huygens_mtf_is_the_reference_where_the_pupil_mapping_is_even_too():
+    # mtf_far_from_focus_f50 (#260): even mapping, but the FFT MTF keeps h/f' away from the focus
+    field = huygens_field("0 deg", 0.0358, 0.004, 0.00001, 0.0265)
+    result = mtf_row_by_field("MTF", [field])
     assert result["result"] == "match"
-    assert "0.500" in result["note"]
-    assert "not its FFT MTF" not in result["note"]
+    assert "0.036" in result["note"] and "not its FFT MTF" in result["note"]
+    # and a difference from it is scored, however well the FFT MTF agrees
+    assert mtf_row_by_field("MTF", [huygens_field("0 deg", 0.001, 0.2, 0.002, 0.01)])["result"] == (
+        "fail"
+    )
+
+
+def test_the_cutoff_is_read_from_the_same_zemax_mtf_as_the_curve():
+    huygens = {"tangential": 0.004, "sagittal": 0.004, "frequencies_compared": 100}
+    huygens["cutoff_per_mm"] = {"zemax": 31.7, "raycrafter": 31.8}
+    entry = {
+        "tangential": 0.036,
+        "cutoff_per_mm": {"zemax": 33.8, "raycrafter": 31.8},
+        "huygens": huygens,
+        "zemax_fft_vs_huygens": {"tangential": 0.03, "sagittal": 0.03},
+    }
+    assert mtf_reference_entry(entry, {}) is huygens
+    coarse = entry | {"huygens_untrusted": "its window is too small"}
+    assert mtf_reference_entry(coarse, {}) is coarse
+    # one mirror: Zemax's Huygens PSF has its reference sphere reversed (#84), and so has its MTF
+    one_mirror = strehl(0.077, 0.090, 39.06, 0.0348, 0.0038)
+    assert strehl_is_inconsistent(one_mirror)
+    assert mtf_reference_entry(entry, one_mirror) is entry
+    assert "#84" in huygens_numbers(entry, one_mirror)["huygens_untrusted"]
+    del entry["huygens"]
+    assert mtf_reference_entry(entry, {}) is entry
 
 
 def test_the_strehl_guard_and_the_partial_stopgap_apply_only_without_a_huygens_mtf():

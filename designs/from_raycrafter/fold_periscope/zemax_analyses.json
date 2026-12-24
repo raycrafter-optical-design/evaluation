@@ -25,7 +25,11 @@
   ],
   "mtf_max_per_mm": 100.0,
   "focus_range_mm": 3.0,
-  "fft_psf": true
+  "fft_psf": true,
+  "huygens_mtf": true,
+  "huygens_mtf_pupil": "S_512x512",
+  "huygens_mtf_image": "S_512x512",
+  "huygens_mtf_image_delta_um": 4.0
  },
  "image_simulation": {
   "reason": "A chessboard's image beside RayCrafter's image simulation (evaluation #176): the design forms an image."

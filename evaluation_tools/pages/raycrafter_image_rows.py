@@ -14,6 +14,7 @@ from evaluation_tools.differences import worst_absolute
 from evaluation_tools.pages import tolerances
 from evaluation_tools.pages.diffraction_rows import (
     RAYCRAFTER_STREHL_NOTE,
+    huygens_mtf_has_the_wrong_sign,
     mtf_rows_by_field,
     strehl_explanation_html,
     strehl_fails,
@@ -535,12 +536,13 @@ def strehl_explanation(results: dict) -> str:
     )
 
 
-def huygens_numbers(entry: dict) -> dict:
+def huygens_numbers(entry: dict, strehl: dict) -> dict:
     """The Huygens MTF entries of one field's ``mtf_row_by_field`` input, if Zemax gave a Huygens
     MTF for it and there is a number: RayCrafter's worst difference from it and how far Zemax's
     own FFT and Huygens MTFs differ. A Huygens MTF whose grid is too coarse or too small
-    (``huygens_trust``) is not scored: its difference and the reason are kept for the note
-    (``huygens_untrusted_difference``, ``huygens_untrusted``)."""
+    (``huygens_trust``), or whose PSF has the wrong sign by the field's ``strehl`` entry
+    (``huygens_mtf_has_the_wrong_sign``), is not scored: its difference and the reason are kept
+    for the note (``huygens_untrusted_difference``, ``huygens_untrusted``)."""
     huygens = entry.get("huygens")
     if huygens is None or "tangential" not in huygens or huygens["frequencies_compared"] <= 0:
         return {}
@@ -548,20 +550,27 @@ def huygens_numbers(entry: dict) -> dict:
     if "outside_zemax_range" in entry:
         numbers["outside_range"] = max(entry["outside_zemax_range"].values())
     difference = max(huygens["tangential"], huygens["sagittal"])
-    if "huygens_untrusted" in entry:
+    untrusted = entry.get("huygens_untrusted") or huygens_mtf_has_the_wrong_sign(strehl)
+    if untrusted:
         return numbers | {
             "huygens_untrusted_difference": difference,
-            "huygens_untrusted": entry["huygens_untrusted"],
+            "huygens_untrusted": untrusted,
         }
     return numbers | {"huygens_difference": difference}
 
 
-def mtf_rows(fields: list[dict], afocal: bool, unit: str = "deg") -> list[dict]:
-    """The two MTF plots, each against Zemax's FFT MTF.
+def mtf_reference_entry(entry: dict, strehl: dict) -> dict:
+    """The comparison of a field's MTF that is scored: with Zemax's Huygens MTF where there is one
+    that can be trusted, else with its FFT MTF (``entry`` itself)."""
+    return entry["huygens"] if "huygens_difference" in huygens_numbers(entry, strehl) else entry
 
-    Where Zemax's own pupil mapping is uneven, a field is compared with Zemax's Huygens MTF if
-    there is one; else a difference that would Fail is Partial, unless its Strehl ratio fails
-    too (``diffraction_rows.mtf_row_by_field``).
+
+def mtf_rows(fields: list[dict], afocal: bool, unit: str = "deg") -> list[dict]:
+    """The two MTF plots, each against Zemax's Huygens MTF where there is one that can be trusted
+    (evaluation #260), else against its FFT MTF; the cutoff frequency likewise.
+
+    Without a Huygens MTF, a difference that would Fail where Zemax's own pupil mapping is uneven
+    is Partial, unless its Strehl ratio fails too (``diffraction_rows.mtf_row_by_field``).
     """
     if afocal:
         return []
@@ -601,13 +610,16 @@ def mtf_rows(fields: list[dict], afocal: bool, unit: str = "deg") -> list[dict]:
                     "residual": field.get("pupil_mapping_residual", float("nan")),
                     "strehl_fails": strehl_fails(field.get("strehl", {})),
                     "density_spread": field.get("pupil_density_spread", float("nan")),
-                    **huygens_numbers(entry),
+                    **huygens_numbers(entry, field.get("strehl", {})),
                 }
                 for field, entry in numbers
             ],
             join_notes("At RayCrafter's own frequencies", note),
         )
-        cutoffs = [entry["cutoff_per_mm"] for _, entry in numbers if "cutoff_per_mm" in entry]
+        references = [
+            mtf_reference_entry(entry, field.get("strehl", {})) for field, entry in numbers
+        ]
+        cutoffs = [entry["cutoff_per_mm"] for entry in references if "cutoff_per_mm" in entry]
         if cutoffs:
             rows.append(
                 row(
