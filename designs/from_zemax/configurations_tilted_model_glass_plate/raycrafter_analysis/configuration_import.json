@@ -1,0 +1,543 @@
+{
+ "design": "configurations_tilted_model_glass_plate",
+ "versions": {
+  "optiland": "0.7.1",
+  "raycrafter": "0.1.8.dev65+g7d02fc043",
+  "raycrafter_commit": "7d02fc04306ea3f6a7775c049239f2346ef7adf7"
+ },
+ "rows_as_applied": [
+  {
+   "configuration": 1,
+   "row": "PRAM 4 parameter 3",
+   "raycrafter_reads": 10.0,
+   "zemax_holds": 10.0,
+   "pass": true
+  },
+  {
+   "configuration": 1,
+   "row": "PRAM 7 parameter 2",
+   "raycrafter_reads": 0.3526539614169,
+   "zemax_holds": 0.3526539614169,
+   "pass": true
+  },
+  {
+   "configuration": 1,
+   "row": "MIND 5",
+   "raycrafter_reads": 1.5168,
+   "zemax_holds": 1.5168,
+   "pass": true
+  },
+  {
+   "configuration": 1,
+   "row": "MABB 5",
+   "raycrafter_reads": 64.17,
+   "zemax_holds": 64.17,
+   "pass": true
+  },
+  {
+   "configuration": 1,
+   "row": "THIC 7",
+   "raycrafter_reads": 62.283,
+   "zemax_holds": 62.283,
+   "pass": true
+  },
+  {
+   "configuration": 2,
+   "row": "PRAM 4 parameter 3",
+   "raycrafter_reads": 20.0,
+   "zemax_holds": 20.0,
+   "pass": true
+  },
+  {
+   "configuration": 2,
+   "row": "PRAM 7 parameter 2",
+   "raycrafter_reads": 0.7279404685324,
+   "zemax_holds": 0.7279404685324,
+   "pass": true
+  },
+  {
+   "configuration": 2,
+   "row": "MIND 5",
+   "raycrafter_reads": 1.6,
+   "zemax_holds": 1.6,
+   "pass": true
+  },
+  {
+   "configuration": 2,
+   "row": "MABB 5",
+   "raycrafter_reads": 40.0,
+   "zemax_holds": 40.0,
+   "pass": true
+  },
+  {
+   "configuration": 2,
+   "row": "THIC 7",
+   "raycrafter_reads": 62.29,
+   "zemax_holds": 62.29,
+   "pass": true
+  },
+  {
+   "configuration": 3,
+   "row": "PRAM 4 parameter 3",
+   "raycrafter_reads": 30.0,
+   "zemax_holds": 30.0,
+   "pass": true
+  },
+  {
+   "configuration": 3,
+   "row": "PRAM 7 parameter 2",
+   "raycrafter_reads": 1.154700538379,
+   "zemax_holds": 1.154700538379,
+   "pass": true
+  },
+  {
+   "configuration": 3,
+   "row": "MIND 5",
+   "raycrafter_reads": 1.7,
+   "zemax_holds": 1.7,
+   "pass": true
+  },
+  {
+   "configuration": 3,
+   "row": "MABB 5",
+   "raycrafter_reads": 30.0,
+   "zemax_holds": 30.0,
+   "pass": true
+  },
+  {
+   "configuration": 3,
+   "row": "THIC 7",
+   "raycrafter_reads": 62.231,
+   "zemax_holds": 62.231,
+   "pass": true
+  },
+  {
+   "configuration": 1,
+   "row": "PPAR: break 7's tilt is minus break 4's",
+   "raycrafter_reads": -10.0,
+   "zemax_holds": -10.0,
+   "pass": true
+  },
+  {
+   "configuration": 2,
+   "row": "PPAR: break 7's tilt is minus break 4's",
+   "raycrafter_reads": -20.0,
+   "zemax_holds": -20.0,
+   "pass": true
+  },
+  {
+   "configuration": 3,
+   "row": "PPAR: break 7's tilt is minus break 4's",
+   "raycrafter_reads": -30.0,
+   "zemax_holds": -30.0,
+   "pass": true
+  }
+ ],
+ "numbers": [
+  {
+   "configuration": 1,
+   "field": 1,
+   "raycrafter": {
+    "field_x_deg": 0.0,
+    "field_y_deg": 0.0,
+    "wavelength_um": 0.55,
+    "entrance_pupil_diameter_mm": 10.0,
+    "effective_focal_length_mm": 100.0354710927187,
+    "chief_x_mm": 0.0,
+    "chief_y_mm": -0.12057719376050735,
+    "rms_spot_mm": 0.0005497518124981107
+   },
+   "zemax": {
+    "field_x_deg": 0.0,
+    "field_y_deg": 0.0,
+    "wavelength_um": 0.55,
+    "entrance_pupil_diameter_mm": 10.0,
+    "effective_focal_length_mm": 100.03547109271868,
+    "chief_x_mm": 0.0,
+    "chief_y_mm": -0.12057719376048395,
+    "rms_spot_mm": 0.0005497518124989553
+   },
+   "chief_ray_difference_mm": 2.3397950243975174e-14,
+   "rms_spot_difference_mm": 8.44593492366208e-16,
+   "focal_length_difference": 2.220446049250313e-16,
+   "checks": {
+    "fields": true,
+    "wavelength": true,
+    "entrance_pupil": true,
+    "chief_ray": true,
+    "rms_spot": true
+   },
+   "pass": true
+  },
+  {
+   "configuration": 1,
+   "field": 2,
+   "raycrafter": {
+    "field_x_deg": 0.0,
+    "field_y_deg": 1.0,
+    "wavelength_um": 0.55,
+    "entrance_pupil_diameter_mm": 10.0,
+    "effective_focal_length_mm": 100.0354710927187,
+    "chief_x_mm": 0.0,
+    "chief_y_mm": 1.6247772232581899,
+    "rms_spot_mm": 0.0012829439083427454
+   },
+   "zemax": {
+    "field_x_deg": 0.0,
+    "field_y_deg": 1.0,
+    "wavelength_um": 0.55,
+    "entrance_pupil_diameter_mm": 10.0,
+    "effective_focal_length_mm": 100.03547109271868,
+    "chief_x_mm": 0.0,
+    "chief_y_mm": 1.6247772232582145,
+    "rms_spot_mm": 0.001282943908341875
+   },
+   "chief_ray_difference_mm": 2.4646951146678475e-14,
+   "rms_spot_difference_mm": 8.70397504071363e-16,
+   "focal_length_difference": 2.220446049250313e-16,
+   "checks": {
+    "fields": true,
+    "wavelength": true,
+    "entrance_pupil": true,
+    "chief_ray": true,
+    "rms_spot": true
+   },
+   "pass": true
+  },
+  {
+   "configuration": 2,
+   "field": 1,
+   "raycrafter": {
+    "field_x_deg": 0.0,
+    "field_y_deg": 0.0,
+    "wavelength_um": 0.55,
+    "entrance_pupil_diameter_mm": 10.0,
+    "effective_focal_length_mm": 100.0354710927187,
+    "chief_x_mm": 0.0,
+    "chief_y_mm": -0.2736482706226035,
+    "rms_spot_mm": 0.0017492659495539828
+   },
+   "zemax": {
+    "field_x_deg": 0.0,
+    "field_y_deg": 0.0,
+    "wavelength_um": 0.55,
+    "entrance_pupil_diameter_mm": 10.0,
+    "effective_focal_length_mm": 100.03547109271868,
+    "chief_x_mm": 0.0,
+    "chief_y_mm": -0.27364827062260283,
+    "rms_spot_mm": 0.0017492659495555688
+   },
+   "chief_ray_difference_mm": 6.661338147750939e-16,
+   "rms_spot_difference_mm": 1.5859709379117959e-15,
+   "focal_length_difference": 2.220446049250313e-16,
+   "checks": {
+    "fields": true,
+    "wavelength": true,
+    "entrance_pupil": true,
+    "chief_ray": true,
+    "rms_spot": true
+   },
+   "pass": true
+  },
+  {
+   "configuration": 2,
+   "field": 2,
+   "raycrafter": {
+    "field_x_deg": 0.0,
+    "field_y_deg": 1.0,
+    "wavelength_um": 0.55,
+    "entrance_pupil_diameter_mm": 10.0,
+    "effective_focal_length_mm": 100.0354710927187,
+    "chief_x_mm": 0.0,
+    "chief_y_mm": 1.4710186597977821,
+    "rms_spot_mm": 0.0017696266216324825
+   },
+   "zemax": {
+    "field_x_deg": 0.0,
+    "field_y_deg": 1.0,
+    "wavelength_um": 0.55,
+    "entrance_pupil_diameter_mm": 10.0,
+    "effective_focal_length_mm": 100.03547109271868,
+    "chief_x_mm": 0.0,
+    "chief_y_mm": 1.471018659797795,
+    "rms_spot_mm": 0.0017696266216332345
+   },
+   "chief_ray_difference_mm": 1.2878587085651816e-14,
+   "rms_spot_difference_mm": 7.520026268359459e-16,
+   "focal_length_difference": 2.220446049250313e-16,
+   "checks": {
+    "fields": true,
+    "wavelength": true,
+    "entrance_pupil": true,
+    "chief_ray": true,
+    "rms_spot": true
+   },
+   "pass": true
+  },
+  {
+   "configuration": 3,
+   "field": 1,
+   "raycrafter": {
+    "field_x_deg": 0.0,
+    "field_y_deg": 0.0,
+    "wavelength_um": 0.55,
+    "entrance_pupil_diameter_mm": 10.0,
+    "effective_focal_length_mm": 100.0354710927187,
+    "chief_x_mm": 0.0,
+    "chief_y_mm": -0.4686871005405354,
+    "rms_spot_mm": 0.003933087511252492
+   },
+   "zemax": {
+    "field_x_deg": 0.0,
+    "field_y_deg": 0.0,
+    "wavelength_um": 0.55,
+    "entrance_pupil_diameter_mm": 10.0,
+    "effective_focal_length_mm": 100.03547109271868,
+    "chief_x_mm": 0.0,
+    "chief_y_mm": -0.4686871005402956,
+    "rms_spot_mm": 0.0039330875112535395
+   },
+   "chief_ray_difference_mm": 2.398081733190338e-13,
+   "rms_spot_difference_mm": 1.0477729794899915e-15,
+   "focal_length_difference": 2.220446049250313e-16,
+   "checks": {
+    "fields": true,
+    "wavelength": true,
+    "entrance_pupil": true,
+    "chief_ray": true,
+    "rms_spot": true
+   },
+   "pass": true
+  },
+  {
+   "configuration": 3,
+   "field": 2,
+   "raycrafter": {
+    "field_x_deg": 0.0,
+    "field_y_deg": 1.0,
+    "wavelength_um": 0.55,
+    "entrance_pupil_diameter_mm": 10.0,
+    "effective_focal_length_mm": 100.0354710927187,
+    "chief_x_mm": 0.0,
+    "chief_y_mm": 1.274840317914729,
+    "rms_spot_mm": 0.0037933472253504326
+   },
+   "zemax": {
+    "field_x_deg": 0.0,
+    "field_y_deg": 1.0,
+    "wavelength_um": 0.55,
+    "entrance_pupil_diameter_mm": 10.0,
+    "effective_focal_length_mm": 100.03547109271868,
+    "chief_x_mm": 0.0,
+    "chief_y_mm": 1.274840317914929,
+    "rms_spot_mm": 0.0037933472253497205
+   },
+   "chief_ray_difference_mm": 2.000621890374532e-13,
+   "rms_spot_difference_mm": 7.121039868884793e-16,
+   "focal_length_difference": 2.220446049250313e-16,
+   "checks": {
+    "fields": true,
+    "wavelength": true,
+    "entrance_pupil": true,
+    "chief_ray": true,
+    "rms_spot": true
+   },
+   "pass": true
+  }
+ ],
+ "saved_copy": {
+  "count": 3,
+  "active": 1,
+  "zemax_count": 3,
+  "rows": [
+   {
+    "operand": "PRAM",
+    "parameters": [
+     4,
+     3
+    ],
+    "configuration": 1,
+    "zemax_reports": "1.00000000E+01",
+    "raycrafter_reads": "1.000000000000E+01",
+    "pass": true
+   },
+   {
+    "operand": "PRAM",
+    "parameters": [
+     4,
+     3
+    ],
+    "configuration": 2,
+    "zemax_reports": "2.00000000E+01",
+    "raycrafter_reads": "2.000000000000E+01",
+    "pass": true
+   },
+   {
+    "operand": "PRAM",
+    "parameters": [
+     4,
+     3
+    ],
+    "configuration": 3,
+    "zemax_reports": "3.00000000E+01",
+    "raycrafter_reads": "3.000000000000E+01",
+    "pass": true
+   },
+   {
+    "operand": "PRAM",
+    "parameters": [
+     7,
+     2
+    ],
+    "configuration": 1,
+    "zemax_reports": "3.52653961E-01",
+    "raycrafter_reads": "3.526539614169E-01",
+    "pass": true
+   },
+   {
+    "operand": "PRAM",
+    "parameters": [
+     7,
+     2
+    ],
+    "configuration": 2,
+    "zemax_reports": "7.27940469E-01",
+    "raycrafter_reads": "7.279404685324E-01",
+    "pass": true
+   },
+   {
+    "operand": "PRAM",
+    "parameters": [
+     7,
+     2
+    ],
+    "configuration": 3,
+    "zemax_reports": "1.15470054E+00",
+    "raycrafter_reads": "1.154700538379E+00",
+    "pass": true
+   },
+   {
+    "operand": "MIND",
+    "parameters": [
+     5,
+     0
+    ],
+    "configuration": 1,
+    "zemax_reports": "1.51680000E+00",
+    "raycrafter_reads": "1.516800000000E+00",
+    "pass": true
+   },
+   {
+    "operand": "MIND",
+    "parameters": [
+     5,
+     0
+    ],
+    "configuration": 2,
+    "zemax_reports": "1.60000000E+00",
+    "raycrafter_reads": "1.600000000000E+00",
+    "pass": true
+   },
+   {
+    "operand": "MIND",
+    "parameters": [
+     5,
+     0
+    ],
+    "configuration": 3,
+    "zemax_reports": "1.70000000E+00",
+    "raycrafter_reads": "1.700000000000E+00",
+    "pass": true
+   },
+   {
+    "operand": "MABB",
+    "parameters": [
+     5,
+     0
+    ],
+    "configuration": 1,
+    "zemax_reports": "6.41700000E+01",
+    "raycrafter_reads": "6.417000000000E+01",
+    "pass": true
+   },
+   {
+    "operand": "MABB",
+    "parameters": [
+     5,
+     0
+    ],
+    "configuration": 2,
+    "zemax_reports": "4.00000000E+01",
+    "raycrafter_reads": "4.000000000000E+01",
+    "pass": true
+   },
+   {
+    "operand": "MABB",
+    "parameters": [
+     5,
+     0
+    ],
+    "configuration": 3,
+    "zemax_reports": "3.00000000E+01",
+    "raycrafter_reads": "3.000000000000E+01",
+    "pass": true
+   },
+   {
+    "operand": "THIC",
+    "parameters": [
+     7,
+     0
+    ],
+    "configuration": 1,
+    "zemax_reports": "6.22830000E+01",
+    "raycrafter_reads": "6.228300000000E+01",
+    "pass": true
+   },
+   {
+    "operand": "THIC",
+    "parameters": [
+     7,
+     0
+    ],
+    "configuration": 2,
+    "zemax_reports": "6.22900000E+01",
+    "raycrafter_reads": "6.229000000000E+01",
+    "pass": true
+   },
+   {
+    "operand": "THIC",
+    "parameters": [
+     7,
+     0
+    ],
+    "configuration": 3,
+    "zemax_reports": "6.22310000E+01",
+    "raycrafter_reads": "6.223100000000E+01",
+    "pass": true
+   }
+  ],
+  "imports": [
+   {
+    "configuration": 1,
+    "largest_difference": 0.0,
+    "pass": true
+   },
+   {
+    "configuration": 2,
+    "largest_difference": 0.0,
+    "pass": true
+   },
+   {
+    "configuration": 3,
+    "largest_difference": 0.0,
+    "pass": true
+   }
+  ],
+  "pass": true
+ },
+ "pass": {
+  "rows_as_applied": true,
+  "numbers": true,
+  "saved_copy": true
+ }
+}

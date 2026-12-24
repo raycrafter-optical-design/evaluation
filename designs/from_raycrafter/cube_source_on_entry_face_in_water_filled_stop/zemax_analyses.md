@@ -39,3 +39,7 @@ grid's outer ring at 2 degrees: they lie on the stop's rim, where rounding decid
 positions within 1e-6 mm of Zemax's, no ray inside the rim stopped by one program and not the
 other), and the bench's own chief-ray row matches. **Fail:** a chief ray 1.28 mm off, or rays
 inside the rim stopped by the cube's openings in one program only.
+
+## Result (Zemax run of 2026-12-24)
+
+**Pass.** Zemax images the 2 degree chief ray at 4.553122 mm, where the bench does, and RayCrafter's import of the export gives the same, to 2.2e-8 mm, with every ray through. The MTF rows Fail, and their cutoffs and the f-number (0.089 %) are Partial, cause not located (evaluation #275).

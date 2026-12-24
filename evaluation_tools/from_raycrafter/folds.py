@@ -179,18 +179,67 @@ def is_source_stop(surface: dict, project: dict) -> bool:
     """Whether Zemax's first surface only marks where the beam starts: a flat stop in the source
     medium (air unless the project names one, raycrafter #489) as far in front of the first
     element as the project's source is. An obstruction is an element (raycrafter #374): the
-    stop is never on it."""
+    stop is never on it. On a first aperture (a cage cube's entry face on the source plane,
+    raycrafter #549) it is a surface of its own at gap 0, with no aperture of its own."""
     first = first_element(project)
     if "source_z_mm" not in project or first is None:
         return False
     gap_mm = first["front_z_mm"] - project["source_z_mm"]
+    # On an aperture (a cage cube's entry face, raycrafter #549) the stop is a surface of its own
+    # at gap 0, with no aperture: the aperture is the next surface.
+    on_aperture = (
+        first["type"] == "aperture"
+        and abs(gap_mm) < 1e-6
+        and surface.get("aperture_type", "None") == "None"
+    )
     return (
         surface["is_stop"]
         and surface["radius_mm"] is None
         and in_source_medium(bool(surface["material"]), project)
-        and (first["type"] in ("lens", "paraxial", "obstruction") or is_curved_mirror(first))
+        and (
+            first["type"] in ("lens", "paraxial", "obstruction")
+            or is_curved_mirror(first)
+            or on_aperture
+        )
         and abs(surface["thickness_mm"] - gap_mm) < 1e-6
     )
+
+
+def without_stop_behind_front_surfaces(between: list[dict], project: dict) -> list[dict]:
+    """Zemax's surfaces with the stop the export puts at the source plane, behind the apertures
+    and obstructions in front of it (raycrafter #553, #561), taken out; ``between`` as it is if
+    there is none.
+
+    That stop is a flat surface in the source medium, its thickness the gap from the source plane
+    to the next element. It is no element of the design: the gap of the surface in front of it,
+    to the source plane, and its own make the project's gap from that surface to the next.
+    """
+    if "source_z_mm" not in project:
+        return between
+    source_z = project["source_z_mm"]
+    elements = project["elements"]
+    in_front = 0
+    while (
+        in_front < len(elements)
+        and elements[in_front]["type"] in ("aperture", "obstruction")
+        and elements[in_front]["front_z_mm"] <= source_z + 1e-9
+    ):
+        in_front += 1
+    if not 0 < in_front < min(len(elements), len(between)):
+        return between
+    stop, behind = between[in_front], elements[in_front]
+    is_that_stop = (
+        stop["is_stop"]
+        and stop["radius_mm"] is None
+        and stop.get("aperture_type", "None") == "None"  # the export's stop has no aperture
+        and in_source_medium(bool(stop["material"]), project)
+        and abs(stop["thickness_mm"] - (behind["front_z_mm"] - source_z)) < 1e-6
+    )
+    if not is_that_stop:
+        return between
+    joined = {**between[in_front - 1]}
+    joined["thickness_mm"] = joined["thickness_mm"] + stop["thickness_mm"]
+    return [*between[: in_front - 1], joined, *between[in_front + 1 :]]
 
 
 def is_marked_source_plane(surface: dict, project: dict) -> bool:
@@ -274,6 +323,8 @@ def straight_path(system: dict, project: dict) -> tuple[list[dict], list[dict], 
             z, between = between[0]["thickness_mm"], between[1:]
     elif is_source_stop(between[0], project) or is_marked_source_plane(between[0], project):
         z, between = between[0]["thickness_mm"], between[1:]
+    else:
+        between = without_stop_behind_front_surfaces(between, project)
     for number, surface in enumerate(between):
         # Zemax does not give a black box's own thickness (None); the plane in front of a box
         # has a negative gap in the vendor's files (its back aperture is inside the barrel), which

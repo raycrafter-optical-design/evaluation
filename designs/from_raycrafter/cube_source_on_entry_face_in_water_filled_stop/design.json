@@ -20,5 +20,21 @@
  ],
  "lede": "Beams in water from a cage cube's entry face, filling a stop behind the lens. Zemax must give the bench's chief rays, and so must RayCrafter's import of the exported file (raycrafter #552).",
  "findings": [],
- "compare_zmx_round_trip": true
+ "compare_zmx_round_trip": true,
+ "not_working": [
+  {
+   "what": "RayCrafter: MTF (Fail), its cutoff and the f-number (Partial).",
+   "cause": "Not located. Part of it is raycrafter #558 (the MTF on the reference sphere, against Zemax's FFT MTF); the rest is being investigated in <a href=\"https://github.com/raycrafter-optical-design/evaluation/issues/275\">evaluation #275</a>. This design tests the import, which matches.",
+   "ref": "evaluation #275",
+   "rows": {
+    "raycrafter": [
+     "MTF (one wavelength), every field",
+     "MTF (all wavelengths), every field",
+     "MTF (one wavelength), cutoff frequency, every field",
+     "MTF (all wavelengths), cutoff frequency, every field",
+     "Focal length and f-number"
+    ]
+   }
+  }
+ ]
 }

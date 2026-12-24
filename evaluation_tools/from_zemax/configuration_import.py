@@ -65,6 +65,8 @@ FOCAL_LENGTH_TOLERANCE = 1e-4
 # Zemax's saved copy writes every value to 13 significant figures, so each configuration of it
 # imports to the numbers of the file Zemax was given to rounding (mm, degrees, um).
 SAVED_COPY_SAME = 1e-9
+# Editor operands whose first number the ZOS-API reports from 0 (``saved_copy_check``).
+ZERO_BASED_IN_ZOS_API = ("XFIE", "YFIE", "WAVE")
 # A tilted plate's paraxial focal length is not a quantity either program defines well: Zemax's
 # and RayCrafter's are those of the system with the plate straight. Shown, not scored.
 FOCAL_LENGTH_SCORED = {"configurations_two_lenses": True}
@@ -282,6 +284,11 @@ def saved_copy_check(zmx: Path, output: Path) -> dict[str, Any]:
     rows = []
     for operand in reported:
         first, second = (int(value) for value in operand["parameters"])
+        # The ZOS-API's editor reports a field's or wavelength's number from 0, where the file's
+        # rows count from 1 (Zemax run of 2026-12-24: XFIE 1 and YFIE 2 for the file's rows 2 and
+        # 3, which change fields 2 and 3; WAVE 0 for wavelength 1). Surfaces are not shifted.
+        if operand["operand"] in ZERO_BASED_IN_ZOS_API:
+            first += 1
         for configuration, cell in enumerate(operand["values"], start=1):
             read = [
                 row
