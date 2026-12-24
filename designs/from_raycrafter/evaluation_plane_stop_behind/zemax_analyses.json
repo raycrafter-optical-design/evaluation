@@ -37,5 +37,15 @@
  },
  "image_simulation": {
   "reason": "A chessboard's image beside RayCrafter's image simulation (evaluation #176): the design forms an image."
+ },
+ "pop": {
+  "fields": [
+   1,
+   2
+  ],
+  "sampling": 2048,
+  "array_width_pupil_diameters": 14,
+  "bin_pixels": 4,
+  "reason": "evaluation #275: which sign of the reference sphere is right for Zemax's Huygens MTF when the exit pupil lies 204.8 mm beyond the image. The first POP runs (evaluation #160) had 36 pixels across the pupil; this one has about 146 (2048 points over 14 pupil diameters, 28 diameters by OpticStudio's own choice), and the image grid is written binned by 4."
  }
 }

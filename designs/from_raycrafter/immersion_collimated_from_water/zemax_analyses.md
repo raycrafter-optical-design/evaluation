@@ -75,3 +75,16 @@ spherical**. RayCrafter's sphere Strehl stands either way (it agrees with the va
 
 **Run 2026-12-24 17:54 (no failed step).** Zemax's on-axis Huygens Strehl ratio on a 256 x 256 pupil is **0.256** (0.262 at 128 x 128): the **0.2563** predicted if Zemax's integral is planar, not the 0.2451 if spherical ([evaluation #288](https://github.com/raycrafter-optical-design/evaluation/issues/288)).
 RayCrafter's 0.2412 is 0.0148 below it, and the row is Partial (it read unsure at 0.0208: Zemax's own Strehl numbers no longer differ by more than S on axis; at 4 degrees they still do).
+
+## Zemax's Huygens integral forced to spherical ([evaluation #288](https://github.com/raycrafter-optical-design/evaluation/issues/288))
+
+`sampling.huygens_integral` is `ForceSpherical` (set through Zemax on every load, read back, and Zemax's own status
+checked: `make_zemax_reference.py`, `zemax_variants.set_huygens_integral`). The Huygens PSF's pupil is back at
+128 x 128, so that the only change from the Auto run at 128 x 128 (0.2616, now in `superseded/`) is the integral; the
+256 x 256 run above (0.256) stays there too.
+
+Prediction (on-axis Huygens Strehl): **0.2504** if Zemax's Auto is its planar integral here. If it stays near 0.262,
+the planar finding of #288 is wrong. (For later: spherical at 1024 x 1024 should give 0.2408.) RayCrafter's sphere
+Strehl stands either way: it matches the value converged from Zemax's own OPD.
+
+**Not yet run with these settings.**

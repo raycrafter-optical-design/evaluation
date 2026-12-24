@@ -39,3 +39,21 @@ RayCrafter's values now (dev, hexapolar pupil, primary wavelength). A pass is ea
 | 0 | 0 | 0.37 | 1.00 |
 | 7 | 2.9847 | 3.78 | 1.00 |
 | 10 | 4.3349 | 10.76 | 1.00 |
+
+## The object at 300 mm, with and without real aiming ([raycrafter #572](https://github.com/raycrafter-optical-design/raycrafter/issues/572), [evaluation #235](https://github.com/raycrafter-optical-design/evaluation/issues/235))
+
+Not part of the reference run: `finite_object` is added to the run that exists, with
+`--only finite_object US02158507-1` (written to `Zemax_reference_output/finite_object/`). Two systems, each loaded afresh:
+the file's own fields (0, 7, 10 degrees) with the object surface's thickness set to 300 mm and read back, ray aiming
+set to `off` and to `real` and read back, then Zemax's own status and a trace of the chief ray and four rays at half the
+pupil to the image (the step stops with Zemax's message if either fails), the system saved as `system.zmx`, and
+everything done for `own_fields` (`surfaces.csv`, `rays_at_image.csv`, `fields.csv`, spot).
+
+Why: RayCrafter fills a curved front stop to its real marginal ray for an infinite object with real aiming (#572), and
+leaves a finite object unfilled. The question is whether Zemax fills it for a finite object too. Read the stop's row
+of `surfaces.csv` (`max_radius_mm`, field 3) and the rays' reach: for an infinite object the rim rays at 10 degrees land
+at +-1.016 mm on the stop surface with real aiming, and at -0.999 / +1.034 mm with aiming off. If the 300 mm
+real run lands at +-1.016 mm again (and differs from the aiming-off run), Zemax fills the finite case and RayCrafter
+should too. If the two runs agree, aiming makes no difference for a finite object.
+
+**Not yet run.**

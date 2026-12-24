@@ -22,7 +22,8 @@
   "huygens_image": "S_128x128",
   "huygens_image_delta_um": 0.0,
   "mtf_max_per_mm": 0.0,
-  "focus_range_mm": 10.0
+  "focus_range_mm": 10.0,
+  "rms_method": "RectArray"
  },
  "footprint": [
   {

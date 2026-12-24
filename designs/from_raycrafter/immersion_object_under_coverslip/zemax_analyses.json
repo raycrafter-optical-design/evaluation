@@ -29,6 +29,7 @@
    "rms_wavefront_vs_field",
    "strehl_vs_field"
   ],
-  "fft_psf": true
+  "fft_psf": true,
+  "huygens_integral": "ForcePlanar"
  }
 }

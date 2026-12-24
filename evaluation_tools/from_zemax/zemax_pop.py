@@ -14,7 +14,16 @@ Opt-in, in a design's ``zemax_analyses.json``::
 
 ``fields`` are the field numbers of the Zemax file (the same numbers as ``fields.csv``);
 ``sampling`` is the number of points across the beam array (a size OpticStudio offers: 32 to
-16384), default 1024.
+16384), default 1024. Two optional keys, for a design whose first run (36 pixels across the pupil)
+could not referee:
+
+* ``array_width_pupil_diameters``: the start array's width, in entrance-pupil diameters, set by
+  hand after OpticStudio has worked out its own (which is about 28 diameters wide: at 1024 points
+  only 36 across the pupil). OpticStudio scales the image's window with it (the pilot beam), so a
+  smaller number puts more pixels across the pupil and a smaller window round the focus;
+* ``bin_pixels``: the image grid is written as the mean of blocks of this many pixels square (a
+  divisor of the sampling), so that a 2048-point run does not write 100 MB. The pixel size and
+  the grid size in the file are those of the binned grid; the power is unchanged.
 
 Sources, as this could not be tried against OpticStudio when it was written:
 
@@ -73,7 +82,20 @@ def pop_plan(settings: dict[str, Any]) -> dict[str, Any]:
     sampling = plan.get("sampling", DEFAULT_SAMPLING)
     if not (isinstance(sampling, int) and sampling >= 32):
         raise SystemExit("pop: 'sampling' must be an integer of at least 32.")
-    return {"fields": fields, "sampling": sampling}
+    width = plan.get("array_width_pupil_diameters")
+    if width is not None and not (
+        isinstance(width, (int, float)) and not isinstance(width, bool) and width >= 1.0
+    ):
+        raise SystemExit("pop: 'array_width_pupil_diameters' must be a number of 1 or more.")
+    bin_pixels = plan.get("bin_pixels", 1)
+    if not (isinstance(bin_pixels, int) and bin_pixels >= 1 and sampling % bin_pixels == 0):
+        raise SystemExit("pop: 'bin_pixels' must be a whole number that divides the sampling.")
+    return {
+        "fields": fields,
+        "sampling": sampling,
+        "array_width_pupil_diameters": width,
+        "bin_pixels": bin_pixels,
+    }
 
 
 def member_names(enumeration: Any) -> list[str]:
@@ -144,6 +166,8 @@ def run_pop_field(
     section that focuses and one that does not, and POP then keeps the lens's coarse grid at the
     line focus (the light sheet's first run, 2026-12-20: 24 um pixels across a 3.4 um sheet).
     """
+    if array_width_mm is None and plan.get("array_width_pupil_diameters"):
+        array_width_mm = float(plan["array_width_pupil_diameters"]) * 2.0 * semi_diameter_mm
     uniform, record["beam_types"] = uniform_beam_type(run)
     analysis = run.oss.Analyses.New_Analysis_SettingsFirst(
         run.zos.ZOSAPI.Analysis.AnalysisIDM.PhysicalOpticsPropagation
@@ -194,16 +218,29 @@ def run_pop_field(
             run.warn(f"pop field {field}: Zemax says {results.GetMessageAt(index).Text!r}")
         if relative is None:
             relative = f"{POP_FOLDER}/field_{field}_irradiance.csv.gz"
-        write_irradiance(run, relative, results, field)
+        write_irradiance(run, relative, results, field, int(plan.get("bin_pixels", 1)))
     finally:
         analysis.Close()
 
 
-def write_irradiance(run: Any, relative: str, results: Any, field: int) -> None:
+def bin_grid(values: Any, factor: int) -> Any:
+    """The mean of each block of ``factor`` x ``factor`` pixels of a grid whose sides ``factor``
+    divides: the same irradiance on pixels ``factor`` times larger (the power is unchanged)."""
+    rows, columns = values.shape
+    if rows % factor or columns % factor:
+        raise ValueError(f"a {rows} x {columns} grid cannot be binned by {factor}")
+    blocks = values.reshape(rows // factor, factor, columns // factor, factor)
+    return blocks.mean(axis=(1, 3))
+
+
+def write_irradiance(
+    run: Any, relative: str, results: Any, field: int, bin_pixels: int = 1
+) -> None:
     """Write the first data grid of a POP result: ``# key: value`` lines (pixel size in mm, size,
     wavelength, field), then one line per row of the grid, full precision, gzipped (the grid is
     about 15 MB of text; the compressed file has no timestamp, so the same grid gives the same
-    bytes).
+    bytes). With ``bin_pixels`` above 1 the grid is binned first (``bin_grid``): the header's pixel
+    size, first pixel's centre and size are those of the binned grid, and ``bin_pixels`` is added.
 
     Raises
     ------
@@ -216,18 +253,27 @@ def write_irradiance(run: Any, relative: str, results: Any, field: int) -> None:
         raise RuntimeError("the POP result has no data grid")
     grid = results.GetDataGrid(0)
     values = np.array(grid.Values, dtype=float)
+    dx_mm, dy_mm, min_x_mm, min_y_mm = grid.Dx, grid.Dy, grid.MinX, grid.MinY
+    if bin_pixels > 1:
+        values = bin_grid(values, bin_pixels)
+        # the centre of the first block is half a block, less half a pixel, from the first pixel
+        min_x_mm += (bin_pixels - 1) * dx_mm / 2.0
+        min_y_mm += (bin_pixels - 1) * dy_mm / 2.0
+        dx_mm, dy_mm = dx_mm * bin_pixels, dy_mm * bin_pixels
     header = {
         "description": grid.Description,
         "value_label": grid.ValueLabel,
         "field": field,
         "wavelength_number": run.wavelength,
-        "dx_mm": grid.Dx,
-        "dy_mm": grid.Dy,
-        "min_x_mm": grid.MinX,
-        "min_y_mm": grid.MinY,
-        "nx": grid.Nx,
-        "ny": grid.Ny,
+        "dx_mm": dx_mm,
+        "dy_mm": dy_mm,
+        "min_x_mm": min_x_mm,
+        "min_y_mm": min_y_mm,
+        "nx": values.shape[1],
+        "ny": values.shape[0],
     }
+    if bin_pixels > 1:
+        header["bin_pixels"] = bin_pixels
     lines = [f"# {key}: {value}\n" for key, value in header.items()]
     lines += [",".join(f"{value:.12g}" for value in row) + "\n" for row in values]
     with run.path(relative).open("wb") as raw:
@@ -250,6 +296,8 @@ def do_pop(run: Any, plan: dict[str, Any]) -> None:
     record: dict[str, Any] = {
         "fields": plan["fields"],
         "sampling": plan["sampling"],
+        "array_width_pupil_diameters": plan.get("array_width_pupil_diameters"),
+        "bin_pixels": plan.get("bin_pixels", 1),
         "semi_diameter_mm": semi_diameter_mm,
         "wavelength_number": run.wavelength,
         "per_field": {},

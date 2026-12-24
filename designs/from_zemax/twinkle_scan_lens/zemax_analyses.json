@@ -39,5 +39,9 @@
  },
  "image_simulation": {
   "reason": "A chessboard's image beside RayCrafter's image simulation (evaluation #176): the design forms an image."
+ },
+ "stop_on_galvo": {
+  "stop_surface": 4,
+  "reason": "evaluation #269: the file's stop is surface 16, behind the lenses; the bench's equivalent beams use the galvo (surface 4, the mirror between the tilt breaks) as the stop. The reference sphere of the wavefront is taken about the stop's image."
  }
 }

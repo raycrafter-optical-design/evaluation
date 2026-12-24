@@ -62,6 +62,12 @@ MTF_REFERENCE = "mtf_reference"
 # Each section's focal lengths at each wavelength, for cylindrical lenses (``zemax_sections.py``,
 # raycrafter #365): opt-in and added like POP.
 SECTIONS = "sections"
+# The design as it is, with a finite object distance and each ray-aiming setting in turn
+# (``zemax_variants.do_finite_object``, raycrafter #572): opt-in and added like POP.
+FINITE_OBJECT = "finite_object"
+# The galvo scan with the stop moved onto the galvo mirror (``zemax_variants.move_stop``,
+# evaluation #269): opt-in and added like POP.
+STOP_ON_GALVO = "stop_on_galvo"
 # Steps that ``--only`` adds to a design already run, and that do not make it pending.
 ADDED_STEPS = (
     POP,
@@ -74,7 +80,12 @@ ADDED_STEPS = (
     PERTURBED,
     LIGHT_SHEET,
     MTF_REFERENCE,
+    FINITE_OBJECT,
+    STOP_ON_GALVO,
 )
+# Zemax's setting of the Huygens integral (System Explorer, Advanced): the name in a design's
+# ``sampling.huygens_integral``, and the member of ZOSAPI's ``HuygensIntegralSettings`` it sets.
+HUYGENS_INTEGRAL_MEMBERS = {"Auto": "Auto", "ForcePlanar": "Planar", "ForceSpherical": "Spherical"}
 # A light guide's ray set traced through the exported file, in place of the field analyses (a
 # fibre end has none that mean anything): ``zemax_light_guide.py``, raycrafter #330.
 LIGHT_GUIDE_RAYS = "light_guide_rays"
@@ -343,6 +354,85 @@ def planned_systems(settings: dict[str, Any]) -> list[str]:
     return names
 
 
+def huygens_integral_member(sampling: dict[str, Any]) -> str | None:
+    """The member of ZOSAPI's ``HuygensIntegralSettings`` that ``sampling.huygens_integral`` asks
+    for, or None where it is absent (the file's own setting, ``Auto``, is then left untouched).
+
+    ``Auto`` lets Zemax choose between its planar and spherical Huygens integrals; ``ForcePlanar``
+    and ``ForceSpherical`` fix it (evaluation #288). Zemax's own names are ``Planar`` and
+    ``Spherical`` (ZOSPy 2.2.0's stubs); the settings use the names of the issue.
+
+    Raises
+    ------
+    SystemExit
+        If the value is not one of ``HUYGENS_INTEGRAL_MEMBERS``.
+    """
+    if "huygens_integral" not in sampling:
+        return None
+    asked = sampling["huygens_integral"]
+    if asked not in HUYGENS_INTEGRAL_MEMBERS:
+        raise SystemExit(
+            f"huygens_integral: {asked!r} is not one of {tuple(HUYGENS_INTEGRAL_MEMBERS)}."
+        )
+    return HUYGENS_INTEGRAL_MEMBERS[asked]
+
+
+def status_problem(status: Any) -> str | None:
+    """Why Zemax's own status of the system (``update_status``) says it cannot be traced, or None
+    if it says it can.
+
+    OpticStudio returns an empty text (or "Okay") for a valid system, and a message otherwise: an
+    invalid system traces no rays, which looks like a failure of the tool being tested. A step
+    that changes a system reads this after the change and stops with the message.
+    """
+    text = "" if status is None else str(status).strip()
+    return None if text.lower() in ("", "okay") else text
+
+
+def finite_object_plan(settings: dict[str, Any]) -> dict[str, Any]:
+    """The design's ``finite_object`` settings, checked: ``distance_mm`` (the object surface's
+    thickness) and ``ray_aiming`` (a list of ``RAY_AIMING_SETTINGS``, one system for each).
+
+    Raises
+    ------
+    SystemExit
+        If the distance is not a positive number or a ray-aiming setting is unknown.
+    """
+    plan = settings[FINITE_OBJECT]
+    distance = plan.get("distance_mm")
+    if not isinstance(distance, (int, float)) or isinstance(distance, bool) or distance <= 0:
+        raise SystemExit("finite_object: 'distance_mm' must be a positive number.")
+    aiming = plan.get("ray_aiming")
+    if not aiming or not isinstance(aiming, list) or set(aiming) - set(RAY_AIMING_SETTINGS):
+        raise SystemExit(f"finite_object: 'ray_aiming' must list some of {RAY_AIMING_SETTINGS}.")
+    if "own_fields" not in settings:
+        raise SystemExit("finite_object: the design has no own_fields (the file's own fields).")
+    return {"distance_mm": float(distance), "ray_aiming": list(aiming)}
+
+
+def finite_object_system_name(plan: dict[str, Any], setting: str) -> str:
+    """The folder (inside ``finite_object/``) of one ray-aiming setting of the plan."""
+    return f"{FINITE_OBJECT}/object_{plan['distance_mm']:g}mm_aiming_{setting}"
+
+
+def stop_on_galvo_plan(settings: dict[str, Any]) -> dict[str, Any]:
+    """The design's ``stop_on_galvo`` settings, checked: ``stop_surface``, the surface (the
+    galvo mirror) that becomes the system's stop.
+
+    Raises
+    ------
+    SystemExit
+        If the surface is not a positive integer, or the design has no ``as_authored`` scan.
+    """
+    plan = settings[STOP_ON_GALVO]
+    surface = plan.get("stop_surface")
+    if not isinstance(surface, int) or isinstance(surface, bool) or surface < 1:
+        raise SystemExit("stop_on_galvo: 'stop_surface' must be a surface number (1 or more).")
+    if "as_authored" not in settings:
+        raise SystemExit("stop_on_galvo: only a design with an as_authored galvo scan has one.")
+    return {"stop_surface": surface}
+
+
 def wavelength_number(sampling: dict[str, Any]) -> int:
     """The wavelength analysed; the run stops if it is not the file's primary one."""
     return sampling.get("wavelength", PRIMARY)
@@ -515,12 +605,29 @@ def psf_sampling(name: str) -> str:
     return name if name.startswith("PsfS_") else "Psf" + name
 
 
+RMS_METHODS = ("GaussQuad", "RectArray")  # members of ZOSAPI's RMS ``Method`` (ZOSPy 2.2.0 stubs)
+
+
 def rms_settings(sampling: dict[str, Any]) -> dict[str, Any]:
-    """How every RMS is worked out: about the centroid, by Gaussian quadrature."""
+    """How every RMS is worked out: about the centroid, by Gaussian quadrature unless
+    ``sampling.rms_method`` says ``RectArray``.
+
+    Gaussian quadrature traces the whole pupil, stopped rays included, so one ray Zemax cannot
+    trace makes the operand 0 and aborts RMSField (evaluation #294, objective_olympus_*); the
+    rectangular array is Zemax's recommended method for a vignetted pupil.
+
+    Raises
+    ------
+    SystemExit
+        If ``rms_method`` is not one of ``RMS_METHODS``.
+    """
+    method = sampling.get("rms_method", "GaussQuad")
+    if method not in RMS_METHODS:
+        raise SystemExit(f"rms_method: {method!r} is not one of {RMS_METHODS}.")
     return {
         "Wavelength": wavelength_number(sampling),
         "RayDensity": "RayDens_12",
-        "Method": "GaussQuad",
+        "Method": method,
         "ReferTo": "Centroid",
     }
 
@@ -663,6 +770,12 @@ def list_plan(design_dir: Path, settings: dict[str, Any]) -> None:
     reason = pending_reason(design_dir)
     if reason:
         print(f"  why: {reason}")
+    integral = huygens_integral_member(sampling)
+    if integral:
+        print(
+            f"  Huygens integral set through Zemax to {integral} on every load (System Explorer, "
+            "Advanced), read back, then Zemax's own status"
+        )
     if sampling.get("sagittal_fan_points"):
         print(f"  sagittal fan: {sampling['sagittal_fan_points']} rays at each field")
     if sampling.get("rays_at_paraxial_surface"):
@@ -721,13 +834,42 @@ def list_plan(design_dir: Path, settings: dict[str, Any]) -> None:
         if name == QUICK_FOCUS:
             print("    Quick Focus (spot size radial, centroid): thickness, first-order numbers")
             continue
+        if name == FINITE_OBJECT:
+            plan = finite_object_plan(settings)
+            print(
+                f"    the file at its own fields with the object {plan['distance_mm']:g} mm away "
+                f"and ray aiming {', '.join(plan['ray_aiming'])} (one system each, set through "
+                "Zemax, each followed by Zemax's own status and a chief-ray trace): "
+                f"{FINITE_OBJECT}/ (or alone, on a design already run: --only {FINITE_OBJECT}). "
+                "Not yet run in Zemax"
+            )
+            continue
+        if name == STOP_ON_GALVO:
+            plan = stop_on_galvo_plan(settings)
+            print(
+                f"    the galvo scan with a flat image and the stop on surface "
+                f"{plan['stop_surface']} (set through Zemax, followed by Zemax's own status and a "
+                f"chief-ray trace), every configuration: {STOP_ON_GALVO}/ (or alone, on a design "
+                f"already run: --only {STOP_ON_GALVO}). Not yet run in Zemax"
+            )
+            continue
         if name == POP:
             pop = settings[POP]
             print(
                 f"    Physical Optics Propagation of a uniform beam from the entrance pupil to the "
                 f"image, fields {', '.join(str(n) for n in pop['fields'])}, "
-                f"{pop.get('sampling', 1024)} points across: pop/field_<n>_irradiance.csv.gz "
-                "(or alone, on a design already run: --only pop)"
+                f"{pop.get('sampling', 1024)} points across"
+                + (
+                    f", start array {pop['array_width_pupil_diameters']:g} pupil diameters wide"
+                    if pop.get("array_width_pupil_diameters")
+                    else ""
+                )
+                + (
+                    f", image grid binned {pop['bin_pixels']} x {pop['bin_pixels']}"
+                    if pop.get("bin_pixels", 1) > 1
+                    else ""
+                )
+                + ": pop/field_<n>_irradiance.csv.gz (or alone, on a design already run: --only pop)"
             )
             continue
         if name == IMAGE_SIMULATION:
