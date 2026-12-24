@@ -59,6 +59,7 @@ from evaluation_tools.from_raycrafter.geometric_mtf import (
     instead_of_diffraction,
     is_geometric,
 )
+from evaluation_tools.from_raycrafter.grazing_rays import left_out_as_grazing
 from evaluation_tools.from_raycrafter.image_rays import (
     MAX_PLACING,
     drawn_rays,
@@ -880,6 +881,26 @@ class Comparison:
             }
         return entry
 
+    def note_grazing_points(self, result: dict[str, Any], index: int, traced: dict) -> None:
+        """Record in ``rays_stopped`` how many of the points that one program stops and the other
+        passes are grazing (``grazing_rays``), so that the row leaves them out.
+
+        Called only where RayCrafter's pupil is Zemax's (not a Gaussian beam on a scanner,
+        ``scanned_pupil``, whose rays are launched at other points). The count is used only
+        if the launch at Zemax's points finds the same number of points as the pairing did.
+        """
+        stopped = result["rays_stopped"]
+        same_points = result.get("raycrafter_at_zemax_pupil_points")
+        differ = stopped.get("differ", same_points["disagree"] if same_points else 0)
+        if not differ:
+            return
+        grazing = left_out_as_grazing(
+            self.bench, index, traced["px"], traced["py"], through(traced)
+        )
+        if grazing and grazing["left_out"] and grazing["differ"] == differ:
+            stopped["grazing_left_out"] = grazing["left_out"]
+            stopped["grazing_inset_mm"] = grazing["inset_mm"]
+
     def first_order(self) -> dict[str, Any]:
         """Focal length and f-number, or the angular magnification of an afocal system."""
         summary, first = self.bench.summary(), self.numbers[0]
@@ -1026,6 +1047,8 @@ class Comparison:
                 # A design may skip Zemax's spot through focus (``zemax_analyses.json``).
                 if (self.folder / "rms_spot_vs_focus_curves.csv").exists():
                     result["through_focus"] = self.through_focus(index)
+        if at_points is None:
+            self.note_grazing_points(result, index, traced)
         if not self.swept and np.isfinite(psf.rms_wavefront_waves):
             result["rms_wavefront_waves"] = {
                 "zemax": number["rms_wavefront_centroid_waves"],

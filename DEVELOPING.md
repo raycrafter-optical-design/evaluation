@@ -164,6 +164,8 @@ evaluation_tools/
     folds.py                 what fold mirrors change: Zemax's surfaces along a straight path
                              (a curved mirror stays a surface of it)
     blocked_rays.py          pairing the rays where apertures stop some of them
+    grazing_rays.py          the points one program stops and the other passes that graze the same rim in both
+                             (within the stop-fill inset): left out of the count of the stopped-rays row (#271)
     scan_configurations.py   a scanning mirror part way along the path (raycrafter #387): the bench at rest against the
                              file as saved, and each scan position against Zemax's configuration of it
     image_rays.py            RayCrafter's rays against Zemax's one by one (`pair_ray_differences`) and its RMS spot against
