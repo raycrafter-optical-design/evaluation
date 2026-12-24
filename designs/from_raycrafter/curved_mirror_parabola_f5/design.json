@@ -13,20 +13,7 @@
  "wavelengths_um": [
   0.55
  ],
- "lede": "A concave parabolic mirror at F/5, traced unfolded by RayCrafter and by real reflection in Zemax. Since raycrafter #390 (rims inclusive to 1e-9 mm) both stop the same 37 rays at the rim off axis, and rays and spots match. The RMS wavefront at the nodes of Zemax's Wavefront Map matches too. Partial: the MTF (0.0053).",
+ "lede": "A concave parabolic mirror at F/5, traced unfolded by RayCrafter and by real reflection in Zemax. Since raycrafter #390 (rims inclusive to 1e-9 mm) both stop the same 37 rays at the rim off axis, and rays, spots, the RMS wavefront and the MTF match.<!--more-->The RMS wavefront is that at the nodes of Zemax's Wavefront Map. The MTF matches Zemax's FFT MTF, now run on a pupil twice as fine (evaluation #265).",
  "findings": [],
- "compare_seidel": true,
- "not_working": [
-  {
-   "what": "MTF (Partial).",
-   "cause": "Not located: mirror systems, on axis too, where Zemax's pupil mapping is nearly linear (<a href=\"https://github.com/raycrafter-optical-design/evaluation/issues/265\">evaluation #265</a>).",
-   "ref": "evaluation #265",
-   "rows": {
-    "raycrafter": [
-     "MTF (one wavelength), every field",
-     "MTF (all wavelengths), every field"
-    ]
-   }
-  }
- ]
+ "compare_seidel": true
 }

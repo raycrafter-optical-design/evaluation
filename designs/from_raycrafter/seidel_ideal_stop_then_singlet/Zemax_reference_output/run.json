@@ -2,8 +2,8 @@
  "design": "seidel_ideal_stop_then_singlet",
  "zmx": "seidel_ideal_stop_then_singlet.zmx",
  "zmx_sha256": "2193d93d9a6c487fb09b3987241489db4cbb88323a835b9099f58e309c436f12",
- "date": "2026-12-22",
- "time": "23:08",
+ "date": "2026-12-24",
+ "time": "18:01",
  "versions": {
   "zospy": "2.2.0",
   "opticstudio": "24.1.3"
@@ -27,10 +27,10 @@
    "ray_rings": 20,
    "fft_pupil": "S_256x256",
    "wavefront_map": "S_64x64",
-   "huygens_pupil": "S_128x128",
+   "huygens_pupil": "S_256x256",
    "huygens_image": "S_128x128",
    "huygens_image_delta_um": 0.0,
-   "mtf_max_per_mm": 0.0,
+   "mtf_max_per_mm": 100.0,
    "focus_range_mm": 1.0,
    "skip": [
     "field_curvature_distortion_f_tan",
@@ -39,7 +39,11 @@
     "rms_spot_vs_field",
     "rms_wavefront_vs_field",
     "strehl_vs_field"
-   ]
+   ],
+   "huygens_mtf": true,
+   "huygens_mtf_pupil": "S_512x512",
+   "huygens_mtf_image": "S_512x512",
+   "huygens_mtf_image_delta_um": 2.0
   }
  },
  "failed_steps": [],

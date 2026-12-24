@@ -10,7 +10,7 @@
  "wavelengths_um": [
   0.5876
  ],
- "lede": "The rays land on the same points of the image surface in both programs, to rounding, so its conic and fourth-order terms are in the file (<a href=\"https://github.com/raycrafter-optical-design/raycrafter/issues/195\">raycrafter #195</a>). Not all matches: the tangential field curvature differs (Partial), as do the MTF and the Strehl ratio.<!--more-->The MTF is still 0.0146 from Zemax's after raycrafter #570; a Zemax Huygens MTF run is the next test (evaluation #264).",
+ "lede": "The rays land on the same points of the image surface in both programs, to rounding, so its conic and fourth-order terms are in the file (<a href=\"https://github.com/raycrafter-optical-design/raycrafter/issues/195\">raycrafter #195</a>). Not all matches: the tangential field curvature differs (Partial), as does the Strehl ratio, and the MTF is unsure (Zemax's own MTFs disagree).<!--more-->The MTF is 0.0146 from Zemax's FFT MTF after raycrafter #570. Zemax's Huygens MTF, run for this (<a href=\"https://github.com/raycrafter-optical-design/evaluation/issues/264\">evaluation #264</a>), agrees on axis (0.002) but is 0.363 and 0.362 from RayCrafter at 5 and 10 degrees, and from its own FFT MTF: it was predicted within 0.006.",
  "findings": [
   "Tangential field curvature: RayCrafter gives where two close rays cross, measured from the image surface. Zemax's number is what the same rays give if the surface's own slope is left out, which matters on a surface this steep. The sagittal curves match."
  ],
@@ -30,8 +30,8 @@
    }
   },
   {
-   "what": "MTF (Partial).",
-   "cause": "Not located: since <a href=\"https://github.com/raycrafter-optical-design/raycrafter/issues/570\">raycrafter #570</a> laid the MTF on the image surface's tangent plane, RayCrafter's MTF is still up to 0.0146 from Zemax's FFT MTF. This design has no Zemax Huygens MTF yet, the next test (<a href=\"https://github.com/raycrafter-optical-design/evaluation/issues/264\">evaluation #264</a>).",
+   "what": "MTF (unsure).",
+   "cause": "Not located. RayCrafter is 0.0146 from Zemax's FFT MTF since <a href=\"https://github.com/raycrafter-optical-design/raycrafter/issues/570\">raycrafter #570</a>, but Zemax's Huygens MTF, run for this, is 0.363 and 0.362 from RayCrafter at 5 and 10 degrees, and 0.363 and 0.393 from Zemax's own FFT MTF, so neither is a reference (<a href=\"https://github.com/raycrafter-optical-design/evaluation/issues/264\">evaluation #264</a>).",
    "ref": "evaluation #264",
    "rows": {
     "raycrafter": [

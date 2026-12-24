@@ -36,6 +36,8 @@
   "raycrafter #568": {"name": "RMS spot on the plain grid when a rim cuts a sliver of the pupil", "kind": "optics"},
   "raycrafter #569": {"name": "model glass for water off at the design's wavelengths", "kind": "file"},
   "raycrafter #572": {"name": "real ray aiming onto a curved front stop", "kind": "file"},
-  "evaluation #287": {"name": "Zemax's Huygens Strehl ratio: its pupil grid stops half a spacing short of the rim", "kind": "zemax"}
+  "evaluation #287": {"name": "Zemax's Huygens Strehl ratio: its pupil grid stops half a spacing short of the rim", "kind": "zemax"},
+  "evaluation #288": {"name": "Zemax's Huygens Strehl ratio on focal designs: its planar integral", "kind": "zemax"},
+  "evaluation #293": {"name": "MTF cutoff read from a Zemax table that ends at a null", "kind": "definition"}
  }
 }

@@ -73,4 +73,5 @@ The Huygens PSF is asked for on a 256 x 256 pupil (was 128 x 128); the Huygens M
 Prediction (on-axis Huygens Strehl, now 0.2616 at S_128): **0.2563 if Zemax's Huygens integral is planar, 0.2451 if
 spherical**. RayCrafter's sphere Strehl stands either way (it agrees with the value converged from Zemax's own OPD).
 
-**Not yet run with these settings.**
+**Run 2026-12-24 17:54 (no failed step).** Zemax's on-axis Huygens Strehl ratio on a 256 x 256 pupil is **0.256** (0.262 at 128 x 128): the **0.2563** predicted if Zemax's integral is planar, not the 0.2451 if spherical ([evaluation #288](https://github.com/raycrafter-optical-design/evaluation/issues/288)).
+RayCrafter's 0.2412 is 0.0148 below it, and the row is Partial (it read unsure at 0.0208: Zemax's own Strehl numbers no longer differ by more than S on axis; at 4 degrees they still do).

@@ -3,7 +3,7 @@
  "zmx": "cube_source_on_entry_face_in_water_filled_stop.zmx",
  "zmx_sha256": "d47710b331d2c287e80843d8b3dc371aae2204342562c9d988c00c76cede36ac",
  "date": "2026-12-24",
- "time": "01:14",
+ "time": "17:38",
  "versions": {
   "zospy": "2.2.0",
   "opticstudio": "24.1.3"
@@ -41,9 +41,9 @@
     "strehl_vs_field"
    ],
    "huygens_mtf": true,
-   "huygens_mtf_pupil": "S_512x512",
-   "huygens_mtf_image": "S_512x512",
-   "huygens_mtf_image_delta_um": 2.5
+   "huygens_mtf_pupil": "S_1024x1024",
+   "huygens_mtf_image": "S_1024x1024",
+   "huygens_mtf_image_delta_um": 1.25
   }
  },
  "failed_steps": [],

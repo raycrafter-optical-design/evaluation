@@ -319,7 +319,7 @@
    },
    "strehl": {
     "zemax": 0.468,
-    "pixel_um": 0.86,
+    "pixel_um": 0.43,
     "exit_pupil_position_mm": -124.79022982753354,
     "raycrafter": 0.45134737154942856,
     "raycrafter_peak": 0.45134737154942856,
@@ -633,7 +633,7 @@
    },
    "strehl": {
     "zemax": 0.668,
-    "pixel_um": 0.86,
+    "pixel_um": 0.43,
     "exit_pupil_position_mm": -124.79022982753354,
     "raycrafter": 0.6581809345206217,
     "raycrafter_peak": 0.6582833960705383,
@@ -947,7 +947,7 @@
    },
    "strehl": {
     "zemax": 0.876,
-    "pixel_um": 0.86,
+    "pixel_um": 0.43,
     "exit_pupil_position_mm": -124.79022982753354,
     "raycrafter": 0.8746318957023075,
     "raycrafter_peak": 0.8746594404370451,

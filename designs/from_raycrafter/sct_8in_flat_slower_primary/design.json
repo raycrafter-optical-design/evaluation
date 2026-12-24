@@ -20,18 +20,5 @@
   "- which wavelength each field has (they come back as the angles at the main wavelength, plus an on-axis field for each other wavelength)",
   "- which lenses form an assembly (they come back as separate lenses)",
   "- the instrument's recipe (its inputs: it comes back as plain elements)"
- ],
- "not_working": [
-  {
-   "what": "MTF (Partial).",
-   "cause": "Not located: mirror systems, on axis too, where Zemax's pupil mapping is nearly linear (<a href=\"https://github.com/raycrafter-optical-design/evaluation/issues/265\">evaluation #265</a>).",
-   "ref": "evaluation #265",
-   "rows": {
-    "raycrafter": [
-     "MTF (one wavelength), every field",
-     "MTF (all wavelengths), every field"
-    ]
-   }
-  }
  ]
 }

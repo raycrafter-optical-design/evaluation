@@ -2,8 +2,8 @@
  "design": "finite_object_distortion",
  "zmx": "finite_object_distortion.zmx",
  "zmx_sha256": "1925f9f5fa554c1d8994365275f7cd2d9e77a0ffe4199c51ddf63b25de9adb3f",
- "date": "2026-12-22",
- "time": "22:43",
+ "date": "2026-12-24",
+ "time": "17:51",
  "versions": {
   "zospy": "2.2.0",
   "opticstudio": "24.1.3"
@@ -35,7 +35,11 @@
    "huygens_image": "S_128x128",
    "huygens_image_delta_um": 1.0,
    "mtf_max_per_mm": 300.0,
-   "focus_range_mm": 2.0
+   "focus_range_mm": 2.0,
+   "huygens_mtf": true,
+   "huygens_mtf_pupil": "S_512x512",
+   "huygens_mtf_image": "S_1024x1024",
+   "huygens_mtf_image_delta_um": 1.0
   },
   "image_simulation": {
    "reason": "A chessboard's image beside RayCrafter's image simulation (evaluation #176): the design forms an image."

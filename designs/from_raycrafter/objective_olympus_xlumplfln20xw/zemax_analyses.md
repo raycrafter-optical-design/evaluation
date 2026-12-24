@@ -2,7 +2,7 @@
 
 What Zemax is asked for and why. The settings are in `zemax_analyses.json`. A person runs
 `evaluation_tools/from_zemax/make_zemax_reference.py` (`RUN_ZEMAX.md` beside it), which writes
-`Zemax_reference_output/`. Not yet run.
+`Zemax_reference_output/`. Run 2026-12-24 (the settings of the investigate round, at the end).
 
 ## The design
 
@@ -77,4 +77,5 @@ Prediction (on axis): **0.2444 at S_256**, 0.2366 at S_1024, converged 0.2341. I
 Huygens is converged there, the rule (its 1/63 pupil grid with the outer half spacing left out) is wrong and the
 investigation reopens. RayCrafter's 0.23408 stands either way.
 
-**Not yet run with these settings.**
+**Run 2026-12-24 17:59.** Three as_exported RMSField steps failed ("Computation aborted; invalid results!"), as in every earlier run of this design. Zemax's on-axis Huygens Strehl ratio on a 256 x 256 pupil is **0.244**, against 0.254 at 128 x 128 and the **0.2444** predicted
+by the rule (its 1/63 pupil grid with the outer half spacing left out; a test the rule was not fitted to); 0.236 would have meant Zemax's Huygens was converged and the rule wrong. RayCrafter's 0.2341 stands, now 0.0099 below Zemax's (was 0.0199) ([evaluation #287](https://github.com/raycrafter-optical-design/evaluation/issues/287)). The row stays Partial.
