@@ -87,6 +87,15 @@ UNTRUSTED_HUYGENS_NOTE = (
     "value only every 1/window, so one with too coarse or small a grid is judged once Zemax is run "
     "with a finer one"
 )
+UNEXPLAINED_HUYGENS_NOTE = (
+    "Against the FFT MTF at {fields}: Zemax's Huygens MTF is unexplained there (#264), {differences} from "
+    "RayCrafter, not scored"
+    f"{DETAIL_MARK}Why: {{reasons}}. Zemax's own FFT and Huygens MTFs differ there (below), and "
+    "the transform of its own Huygens PSF follows the FFT MTF and RayCrafter's, not the Huygens "
+    "MTF (checked on conic_image_paraboloid_r4 at 5 deg); no frequency scale reproduces the "
+    "Huygens MTF. The operator decided (2026-12-24) to score such a field against the FFT MTF "
+    "and to keep the Huygens MTF in the figure"
+)
 OWN_DIFFERENCE_NOTE = (
     f"{DETAIL_MARK}Zemax's own FFT and Huygens MTFs differ from each other by {{differences}} "
     "at {fields} (largest of the two azimuths)"
@@ -194,7 +203,10 @@ def mtf_row_by_field(label: str, per_field: list[dict], note: str = "") -> dict:
         (how far Zemax's own two MTFs differ). ``strehl_fails`` (``strehl_fails``: True where the
         field's Strehl ratio fails; absent counts as False) matters only without a Huygens MTF.
         ``huygens_untrusted`` (why the field's Huygens MTF is too coarse to be a reference) and
-        ``huygens_untrusted_difference`` put it in the note without scoring it.
+        ``huygens_untrusted_difference`` put it in the note without scoring it; so do
+        ``huygens_unexplained`` (the chief ray meets a curved image off its normal, where the
+        Huygens MTF is unexplained: the field is scored against the FFT MTF, evaluation #264)
+        and ``huygens_unexplained_difference``.
     note : str
         The row's note.
 
@@ -237,6 +249,7 @@ def mtf_row_by_field(label: str, per_field: list[dict], note: str = "") -> dict:
             and math.isfinite(spread)
             and spread > tolerances.scale_of(tolerances.MTF)
             and not entry.get("huygens_untrusted")  # a coarse Huygens MTF is no second method
+            and not entry.get("huygens_unexplained")  # nor one that is scored against nothing
             and not (math.isfinite(outside) and outside > spread)
         ):
             status = "unsure"
@@ -272,6 +285,17 @@ def mtf_row_by_field(label: str, per_field: list[dict], note: str = "") -> dict:
                     f"{entry['field']}: {entry['huygens_untrusted']}" for entry in untrusted
                 ),
                 differences=_numbers(untrusted, "huygens_untrusted_difference"),
+            )
+        )
+    unexplained = [entry for entry in per_field if entry.get("huygens_unexplained")]
+    if unexplained:
+        explanations.append(
+            UNEXPLAINED_HUYGENS_NOTE.format(
+                fields=", ".join(entry["field"] for entry in unexplained),
+                reasons="; ".join(
+                    f"{entry['field']}: {entry['huygens_unexplained']}" for entry in unexplained
+                ),
+                differences=_numbers(unexplained, "huygens_unexplained_difference"),
             )
         )
     if unsure:

@@ -593,7 +593,9 @@ def huygens_numbers(entry: dict, strehl: dict) -> dict:
     own FFT and Huygens MTFs differ. A Huygens MTF whose grid is too coarse or too small
     (``huygens_trust``), or whose PSF has the wrong sign by the field's ``strehl`` entry
     (``huygens_mtf_has_the_wrong_sign``), is not scored: its difference and the reason are kept
-    for the note (``huygens_untrusted_difference``, ``huygens_untrusted``)."""
+    for the note (``huygens_untrusted_difference``, ``huygens_untrusted``). So is one on a curved
+    image surface met off its normal (``huygens_trust.huygens_mtf_unexplained_reason``): the same
+    in ``huygens_unexplained_difference`` and ``huygens_unexplained``."""
     huygens = entry.get("huygens")
     if huygens is None or "tangential" not in huygens or huygens["frequencies_compared"] <= 0:
         return {}
@@ -601,6 +603,11 @@ def huygens_numbers(entry: dict, strehl: dict) -> dict:
     if "outside_zemax_range" in entry:
         numbers["outside_range"] = max(entry["outside_zemax_range"].values())
     difference = max(huygens["tangential"], huygens["sagittal"])
+    if entry.get("huygens_unexplained"):  # scored against the FFT MTF (evaluation #264)
+        return numbers | {
+            "huygens_unexplained_difference": difference,
+            "huygens_unexplained": entry["huygens_unexplained"],
+        }
     untrusted = entry.get("huygens_untrusted") or huygens_mtf_has_the_wrong_sign(strehl)
     if untrusted:
         return numbers | {
