@@ -97,7 +97,10 @@
   "0.054": "the largest difference of Zemax's Huygens MTF from the exact curve (h/R, zemax_analyses.md), up to 6 cycles/mm, in the run of 2026-12-23"
  },
  "mtf_far_from_focus_f50": {
-  "0.3167": "the exact Strehl ratio of this pure defocus, sinc squared of W020 (evaluation #243)"
+  "0.3167": "the exact Strehl ratio of this pure defocus, sinc squared of W020 (evaluation #243)",
+  "0.557": "waves of defocus, W020 = h^2/2 (1/f - 1/R) / wavelength, arithmetic from the design (Zemax's Z4, 0.16069 waves RMS, is W020 / (2 sqrt 3))",
+  "0.331": "the Strehl ratio of a plane-wave model of Zemax's Huygens PSF with the pupil one sample of 128 smaller (log.md, 2026-12-24, evaluation #260)",
+  "0.273": "the on-axis Huygens Strehl ratio of the #288 test with Zemax's integral forced to planar (superseded/2026-12-24_huygens_integral_test/Zemax_reference_output/as_exported/field_+0_deg/huygens_psf.txt); not the reference"
  },
  "FTH100-1064": {
   "16.5": "degrees, where the box's rims stop the first rays: a trace through the surrogate (none at 16 deg); the comparison's own scan is in whole degrees",
@@ -111,5 +114,11 @@
  },
  "conic_image_paraboloid_r4": {
   "0.908": "the cosine of the image surface's tilt at the 10 degree chief ray (slope -0.463, from the file's surface): Zemax's geometric MTF is RayCrafter's at this times the frequency (evaluation #264)"
+ },
+ "immersion_collimated_from_water": {
+  "0.250": "the on-axis Huygens Strehl ratio of the #288 test with Zemax's integral forced to spherical (superseded/2026-12-24_huygens_integral_test/Zemax_reference_output/as_exported/field_+0_deg/huygens_psf.txt); not the reference"
+ },
+ "immersion_object_under_coverslip": {
+  "0.959": "the on-axis Huygens Strehl ratio of the #288 test with Zemax's integral forced to planar (superseded/2026-12-24_huygens_integral_test/Zemax_reference_output/as_exported/field_+0_mm/huygens_psf.txt); not the reference"
  }
 }

@@ -2,7 +2,7 @@
 
 What Zemax is asked for and why. The settings are in `zemax_analyses.json`. A person runs
 `evaluation_tools/from_zemax/make_zemax_reference.py` (`RUN_ZEMAX.md` beside it), which writes
-`Zemax_reference_output/`. Run 2026-12-22, and again on 2026-12-24 (#288).
+`Zemax_reference_output/`. Run 2026-12-22 (the reference); a test run of 2026-12-24 (#288) is kept in `superseded/`.
 
 ## The design
 
@@ -45,12 +45,16 @@ As fold_one_up: Zemax has the exit pupil at a positive position.
 is compared by pass or fail: the question is whether Zemax's FFT Strehl agrees with RayCrafter's (and
 with the Strehl of Zemax's own wavefront map) where Zemax's Huygens PSF does not.
 
-## Zemax's Huygens integral forced to planar ([evaluation #288](https://github.com/raycrafter-optical-design/evaluation/issues/288))
+## Test run: Zemax's Huygens integral forced to planar ([evaluation #288](https://github.com/raycrafter-optical-design/evaluation/issues/288))
 
-`sampling.huygens_integral` is `ForcePlanar` (set through Zemax, read back, status checked). Prediction (on-axis
-Huygens Strehl): **0.9589**, against 0.961 under Auto. The difference is small; it tests whether Auto is spherical here.
+A diagnostic test, not the reference: it is kept as #288 evidence in `superseded/2026-12-24_huygens_integral_test/Zemax_reference_output/`, and the
+reference is the Auto run of 2026-12-22 (`Zemax_reference_output/`, restored on 2026-12-24 by the operator's decision; the
+settings have no `huygens_integral`). The test had `sampling.huygens_integral` set to `ForcePlanar` (set through Zemax, read
+back, status checked). Prediction (on-axis Huygens Strehl): **0.9589**, against 0.961 under Auto. The difference is small; it
+tested whether Auto is spherical here.
 
-**Run 2026-12-24 19:18 (no failed step, no warning; `system.json` reads the integral back as Planar).** Zemax's on-axis Huygens
-Strehl ratio is **0.959**: the **0.9589** predicted for the planar integral (0.961 under Auto, now in `superseded/`), so Auto was spherical here
-([evaluation #288](https://github.com/raycrafter-optical-design/evaluation/issues/288)). RayCrafter's 0.9543 is 0.0047 from it (Match). The sign test of #84 agrees: against this Huygens grid RayCrafter as it is differs by
-0.0214 and with the reference sphere reversed by 0.0450 (under Auto: 0.0587 and 0.0024), so the Strehl row is no longer set aside as a reversed sphere and is scored.
+**Test run 2026-12-24 19:18 (no failed step, no warning; `system.json` reads the integral back as Planar).** Zemax's on-axis Huygens
+Strehl ratio is **0.959**: the **0.9589** predicted for the planar integral (0.961 under Auto), so Auto is spherical here
+([evaluation #288](https://github.com/raycrafter-optical-design/evaluation/issues/288)). RayCrafter's 0.9543 is 0.0047 from it. The sign test of #84 agrees: against the planar grid RayCrafter as it is differs by
+0.0214 and with the reference sphere reversed by 0.0450 (against the Auto grid: 0.0587 and 0.0024). Not scored: against the Auto reference the
+Strehl row stays set aside as a reversed sphere (#84), as before the test.

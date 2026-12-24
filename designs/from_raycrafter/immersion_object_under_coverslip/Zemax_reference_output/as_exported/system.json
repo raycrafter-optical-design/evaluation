@@ -21,7 +21,6 @@
  "afocal_image_space": false,
  "ray_aiming": "Off",
  "opd_reference": "ExitPupil",
- "huygens_integral": "Planar",
  "configurations": [
   {
    "operand": "MOFF",

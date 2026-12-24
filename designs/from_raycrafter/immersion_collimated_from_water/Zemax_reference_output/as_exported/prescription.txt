@@ -20,7 +20,7 @@ Apodization             : 	Gaussian, factor = 	   1.00000E+00
 Reference OPD           :	Exit Pupil  
 Paraxial Rays Setting   :	Ignore Coordinate Breaks  
 Method to Compute F/#   :	Tracing Rays  
-Method to Compute Huygens Integral   : Force Spherical
+Method to Compute Huygens Integral   : Auto
 Print Coordinate Breaks :	On
 Multi-Threading         :	On
 OPD Modulo 2 Pi         :	Off

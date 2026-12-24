@@ -448,8 +448,15 @@ def settings_of(name):
         ("immersion_object_under_coverslip", "Planar"),
     ],
 )
-def test_the_designs_of_evaluation_288_set_the_huygens_integral(design, member):
-    assert huygens_integral_member(settings_of(design)["sampling"]) == member
+def test_the_designs_of_evaluation_288_keep_auto_and_their_forced_test_runs(design, member):
+    # The forced-integral runs of 2026-12-24 were tests for #288, not references: the reference
+    # is Zemax's Auto run again (no ``huygens_integral``), and the test is kept in superseded/.
+    assert huygens_integral_member(settings_of(design)["sampling"]) is None
+    test_run = find_design(design) / "superseded" / "2026-12-24_huygens_integral_test"
+    used = json.loads(
+        (test_run / "Zemax_reference_output" / "run.json").read_text(encoding="utf-8")
+    )
+    assert huygens_integral_member(used["settings"]["sampling"]) == member
 
 
 @pytest.mark.parametrize(

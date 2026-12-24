@@ -2,8 +2,8 @@
  "design": "immersion_object_under_coverslip",
  "zmx": "immersion_object_under_coverslip.zmx",
  "zmx_sha256": "b92abf16f4c5079d8bff9e15dc08c74ced3c6b4344210c40ad5623ec29074bca",
- "date": "2026-12-24",
- "time": "19:18",
+ "date": "2026-12-22",
+ "time": "23:03",
  "versions": {
   "zospy": "2.2.0",
   "opticstudio": "24.1.3"
@@ -39,8 +39,7 @@
     "rms_wavefront_vs_field",
     "strehl_vs_field"
    ],
-   "fft_psf": true,
-   "huygens_integral": "ForcePlanar"
+   "fft_psf": true
   }
  },
  "failed_steps": [],

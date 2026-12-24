@@ -67,5 +67,5 @@ Zemax's own rays at 10 degrees (`rays_at_image.csv`, Y and Z in the surface's fr
 tangent plane follows RayCrafter's (0.004 at worst) and is 0.084 from Zemax's. RayCrafter's tangential curve at 10 degrees is Zemax's at 0.908 times the frequency
 (the surface's tilt there is 25 degrees, cosine 0.9076; Zemax(f) = RayCrafter(0.908 f), 0.0265 at worst, against 0.084 unscaled). The sagittal is not scaled, and its 0.0386 is at the first null (Zemax 0.057 where RayCrafter and the same rays give 0.095 at 10 cycles/mm).
 So the handover had it the other way round: RayCrafter's geometric MTF is on the tangent plane (as its diffraction MTF is since raycrafter #570),
-Zemax's Geometric MTF is not, although its Huygens and FFT MTFs are (Zemax's Huygens MTF, 0.363 away from its FFT MTF, still unexplained: evaluation #264). The row Fails (0.084); the check is the one-off
+Zemax's Geometric MTF is not, although its FFT MTF is (raycrafter #570; its Huygens MTF off axis, 0.363 away from its FFT MTF, is still unexplained: evaluation #264). The row Fails (0.084); the check is the one-off
 reconstruction described here, not a stored comparison.

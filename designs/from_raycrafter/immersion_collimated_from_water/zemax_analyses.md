@@ -75,19 +75,22 @@ spherical**. RayCrafter's sphere Strehl stands either way (it agrees with the va
 
 **Run 2026-12-24 17:54 (no failed step).** Zemax's on-axis Huygens Strehl ratio on a 256 x 256 pupil is **0.256** (0.262 at 128 x 128): the **0.2563** predicted if Zemax's integral is planar, not the 0.2451 if spherical ([evaluation #288](https://github.com/raycrafter-optical-design/evaluation/issues/288)).
 RayCrafter's 0.2412 is 0.0148 below it, and the row is Partial (it read unsure at 0.0208: Zemax's own Strehl numbers no longer differ by more than S on axis; at 4 degrees they still do).
+**This run, with Zemax's Auto integral, is the reference** (`Zemax_reference_output/`): it was set aside for the test below and restored on 2026-12-24 by the operator's decision.
 
-## Zemax's Huygens integral forced to spherical ([evaluation #288](https://github.com/raycrafter-optical-design/evaluation/issues/288))
+## Test run: Zemax's Huygens integral forced to spherical ([evaluation #288](https://github.com/raycrafter-optical-design/evaluation/issues/288))
 
-`sampling.huygens_integral` is `ForceSpherical` (set through Zemax on every load, read back, and Zemax's own status
-checked: `make_zemax_reference.py`, `zemax_variants.set_huygens_integral`). The Huygens PSF's pupil is back at
-128 x 128, so that the only change from the Auto run at 128 x 128 (0.2616, now in `superseded/`) is the integral; the
-256 x 256 run above (0.256) stays there too.
+A diagnostic test, not the reference: it is kept as #288 evidence in `superseded/2026-12-24_huygens_integral_test/Zemax_reference_output/`, and the settings are back to
+the Auto run above (no `huygens_integral`, Huygens pupil 256 x 256). The test had `sampling.huygens_integral` set to
+`ForceSpherical` (set through Zemax on every load, read back, and Zemax's own status checked: `make_zemax_reference.py`,
+`zemax_variants.set_huygens_integral`), with the Huygens PSF's pupil at 128 x 128, so that the only change from the Auto
+run at 128 x 128 (0.2616, in `superseded/2026-12-24_settings_changed/`) was the integral.
 
 Prediction (on-axis Huygens Strehl): **0.2504** if Zemax's Auto is its planar integral here. If it stays near 0.262,
 the planar finding of #288 is wrong. (For later: spherical at 1024 x 1024 should give 0.2408.) RayCrafter's sphere
 Strehl stands either way: it matches the value converged from Zemax's own OPD.
 
-**Run 2026-12-24 19:17 (no failed step, no warning; `system.json` reads the integral back as Spherical).** Zemax's on-axis Huygens
+**Test run 2026-12-24 19:17 (no failed step, no warning; `system.json` reads the integral back as Spherical).** Zemax's on-axis Huygens
 Strehl ratio on the 128 x 128 pupil is **0.250**: the **0.2504** predicted for the spherical integral, and not the 0.262 of Auto
-(0.256 at 256 x 256), which is therefore the planar integral here ([evaluation #288](https://github.com/raycrafter-optical-design/evaluation/issues/288)). RayCrafter's 0.2412 is 0.0088 below it (Partial; 0.0148 from the
-Auto 0.256): the rest is Zemax's pupil grid (rim, [evaluation #288](https://github.com/raycrafter-optical-design/evaluation/issues/288) and evaluation #287), which RayCrafter does not have.
+(0.256 at 256 x 256), which is therefore the planar integral here ([evaluation #288](https://github.com/raycrafter-optical-design/evaluation/issues/288)). RayCrafter's 0.2412 is 0.0088 below it
+(0.0148 below the Auto 0.256 of the reference): the rest is Zemax's pupil grid (rim, [evaluation #288](https://github.com/raycrafter-optical-design/evaluation/issues/288) and evaluation #287), which RayCrafter does not have.
+Not scored: the page compares RayCrafter with the Auto run (Strehl ratio Partial, 0.0148).
