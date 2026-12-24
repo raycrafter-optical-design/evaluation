@@ -998,6 +998,18 @@ Also: the *Seidel coefficients, sizes* row fails because of the r^4 term (entry 
 
 **Repro:** [`repro_floating_stop_clear_aperture.py`](repro_floating_stop_clear_aperture.py): prints 12.7000 and 2.5000 mm at the stop where Zemax gives 5.0000. Fix: for a floating stop, return half the aperture value; the physical aperture still clips in the trace.
 
+## 53. The Seidel coefficients of an ideal lens are not 0 — CONFIRMED against Zemax, cause located
+
+**Tracked in:** [#285](https://github.com/raycrafter-optical-design/evaluation/issues/285); the Zemax evidence is [#233](https://github.com/raycrafter-optical-design/evaluation/issues/233).
+
+**Upstream:** [#1489](https://github.com/optiland/optiland/issues/1489) (ours, 2026-12-24). Our fix is on the branch `fix/ideal-lens-seidel-1489`.
+
+**Symptom:** S5 (distortion) differs from Zemax's by 0.000572 on SMOD4.5 and by 0.001470 on scan_and_tube_lens_20240508, which both have an ideal objective. S1 to S4 match.
+
+**Cause:** `ThirdOrderAberrations` treats a `paraxial` surface as one that refracts or reflects. `_DC_term` adds the change in the chief ray's squared slope, so S5 is wrong at any ideal lens that bends the chief ray. With another index behind the lens, or a reflective lens, S3 is wrong too.
+
+**Repro and fix:** [`repro_seidel_ideal_lens.py`](repro_seidel_ideal_lens.py) (0.7.1 and `master` 10ee9b14); [`patches/seidel_ideal_lens.master.patch`](patches/seidel_ideal_lens.master.patch), which returns 0 from the five terms there. With it S1 to S5 match Zemax's to 4e-7 on both designs.
+
 ## Meanings that differ from Zemax's (not bugs), found with the TWINKLE designs
 
 - **RMS wavefront:** `OPD.rms()` and `RmsWavefrontErrorVsField` keep piston and tilt, and weigh hexapolar rays equally. Zemax's default removes piston and tilt. On the scan lens axis: 0.157 against 0.0730 waves. From Optiland's OPD, with Zemax's meaning: 0.0730. On the parabolas the even weighting is nearly all of it (at 1 deg, waves: MPD129-G01 17.515 as it comes, 17.403 without piston and tilt, 16.220 with the rings also weighted by area, Zemax 16.221; MPD269-G01 23.470, 23.404, 21.801, Zemax 21.733).

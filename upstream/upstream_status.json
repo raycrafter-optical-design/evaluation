@@ -402,6 +402,15 @@
    "importance": "medium",
    "name": "floating stop aimed at clear aperture",
    "kind": "optics"
+  },
+  "53": {
+   "status": "filed",
+   "note": "Our report #1489 (2026-12-24); our PR is ready to open.",
+   "found": "2026-12-24",
+   "complexity": "low",
+   "importance": "medium",
+   "name": "Seidel terms of an ideal lens",
+   "kind": "optics"
   }
  }
 }

@@ -444,6 +444,13 @@
     "our fix, merged, released in 0.7.1"
    ]
   ],
-  "51": [["PR #1259", "https://github.com/optiland/optiland/pull/1259", "our fix, merged"]]
+  "51": [["PR #1259", "https://github.com/optiland/optiland/pull/1259", "our fix, merged"]],
+  "53": [
+   [
+    "#1489",
+    "https://github.com/optiland/optiland/issues/1489",
+    "ours"
+   ]
+  ]
  }
 }
