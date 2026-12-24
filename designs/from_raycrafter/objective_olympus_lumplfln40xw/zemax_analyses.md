@@ -76,3 +76,7 @@ the `RMSField` steps aborted. Expected: they now give a curve over the whole fie
 step in `run.json`; if one still aborts, the three names go under `sampling.skip` with #294 as the reason.
 
 **Not yet run with these settings.**
+
+## RMS against field: skipped (#294, 2026-12-24)
+
+`rms_method: RectArray` (the #294 proposal) made Zemax hang in `as_exported/rms_spot_vs_field` on objective_olympus_lumplfln40xw (Rob's run of 2026-12-24, stopped after about 45 minutes). The three RMSField steps (`rms_spot_vs_field`, `rms_wavefront_vs_field`, `strehl_vs_field`) are therefore skipped, #294's fallback: Zemax's Gaussian quadrature aborts on this file because rays beyond Hy ≈ 0.35 miss surface 2, and the rectangular array does not finish. RMS against field can be scored from Zemax's field scan up to 0.231 mm (Hy 0.35), as for FTH100-1064 (follow-up, #294). Skipping steps does not supersede the run.

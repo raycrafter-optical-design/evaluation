@@ -455,8 +455,14 @@ def test_the_designs_of_evaluation_288_set_the_huygens_integral(design, member):
 @pytest.mark.parametrize(
     "design", ["objective_olympus_xlumplfln20xw", "objective_olympus_lumplfln40xw"]
 )
-def test_the_olympus_objectives_use_zemaxs_rectangular_array_for_their_rms(design):
-    assert rms_settings(settings_of(design)["sampling"])["Method"] == "RectArray"
+def test_the_olympus_objectives_skip_zemaxs_rms_against_field(design):
+    # RectArray hung Zemax on these files (2026-12-24, #294): the sweep is skipped instead,
+    # and the other RMS steps keep Zemax's Gaussian quadrature.
+    sampling = settings_of(design)["sampling"]
+    assert {"rms_spot_vs_field", "rms_wavefront_vs_field", "strehl_vs_field"} <= set(
+        sampling["skip"]
+    )
+    assert rms_settings(sampling)["Method"] == "GaussQuad"
 
 
 def test_the_added_steps_of_the_designs_are_valid_plans():
@@ -478,16 +484,15 @@ def test_the_geometric_mtf_is_asked_for_on_the_curved_image():
     assert "geometric_mtf" in [name for name, _, _ in beam]
 
 
-def test_the_designs_that_need_a_full_run_are_pending_and_the_added_steps_are_not():
+def test_the_added_steps_and_a_longer_skip_list_make_no_design_pending():
+    # Which designs wait for a full run changes as runs are committed; what must hold is that
+    # the --only steps and a grown skip list (the Olympus objectives, #294) supersede no run.
     pending = zemax_settings.pending_designs()
     for design in (
-        "immersion_collimated_from_water",
-        "mtf_far_from_focus_f50",
-        "immersion_object_under_coverslip",
+        "US02158507-1",
+        "twinkle_scan_lens",
+        "evaluation_plane_stop_behind",
         "objective_olympus_xlumplfln20xw",
         "objective_olympus_lumplfln40xw",
-        "conic_image_paraboloid_r4",
     ):
-        assert design in pending
-    for design in ("US02158507-1", "twinkle_scan_lens", "evaluation_plane_stop_behind"):
-        assert design not in pending  # run with --only: they add to the reference run
+        assert design not in pending  # run with --only, or only steps skipped
