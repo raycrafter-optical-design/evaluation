@@ -11738,8 +11738,8 @@
 "route_b": 1e-08
 },
 "raycrafter|from_raycrafter/sct_8in_f10_flat_corrector|Rays stopped by apertures and mirrors": {
-"delta": 0.42643923240938164,
-"result": "partial",
+"delta": 0.0,
+"result": "match",
 "route_b": 0.0
 },
 "raycrafter|from_raycrafter/sct_8in_f10_flat_corrector|Refractive index of each glass": {

@@ -301,7 +301,9 @@
     "zemax": 60,
     "raycrafter": 58,
     "differ": 2,
-    "zemax_all_traced": 60
+    "zemax_all_traced": 60,
+    "grazing_left_out": 2,
+    "grazing_inset_mm": 1.0159999994652225e-05
    },
    "chief_ray_mm": {
     "zemax": 8.288268316999275,
