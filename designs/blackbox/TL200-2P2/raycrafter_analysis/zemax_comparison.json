@@ -13,7 +13,7 @@
   "same": true
  },
  "import_notes": [
-  "Built from parts, as a user would: Thorlabs TL200-2P2 (vendor Whitebox) with its front at z = 189.059 mm.",
+  "Built from parts, as a user would: Thorlabs TL200-2P2 (vendor Whitebox) with its front at z = 189.059 mm (it comes on the bench flipped: turned back to the way Zemax has it).",
   "Built from parts, as a user would: source plane at z = 0 mm, image plane at z = 408.509 mm."
  ],
  "own_fields": {

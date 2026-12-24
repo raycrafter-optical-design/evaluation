@@ -231,11 +231,12 @@ def test_a_box_that_comes_flipped_is_turned_back_to_the_way_zemax_runs_it(
     # light; Zemax's run has the light enter as the vendor fitted the box
     monkeypatch.setattr(whitebox, "is_usually_flipped", lambda part_number: True)
 
-    bench, _ = raycrafter_bench.build(design_folder(tmp_path))
+    bench, notes = raycrafter_bench.build(design_folder(tmp_path))
 
     box = bench.elements[0]
     assert box.flipped is False
     assert (box.front_z_mm, box.back_z_mm) == (5.0, 10.0)
+    assert "turned back" in notes[0]
 
 
 def test_a_box_whose_input_plane_is_not_zemaxs_surface_1_is_refused(tmp_path, synthetic_box):
