@@ -54,3 +54,7 @@ gives the same chief rays to 5e-6 mm.
 
 **Pass:** as `configurations_two_lenses` (one command checks both designs), without the EFL. In
 `rows_as_applied`, the return break's tilt must be minus the plate's in every configuration.
+
+## Result (Zemax run of 2026-12-24)
+
+**Pass.** `configuration_import` passes all three checks. PRAM with a PPAR follower, MIND, MABB and THIC are what Zemax applies in each configuration. The chief rays agree to 0.0000 µm and the RMS spots to four decimals, and RayCrafter reads Zemax's saved copy as the original.

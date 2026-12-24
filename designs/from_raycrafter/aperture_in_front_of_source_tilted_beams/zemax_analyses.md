@@ -43,3 +43,7 @@ The import of the export gives the same chief rays and stops the same 331-point 
 positions within 1e-6 mm of Zemax's, no ray stopped by one program and not the other), and so do
 the bench's own chief-ray and stopped-rays rows. **Fail:** every ray through (331 per field) would
 mean Zemax ignores a surface in front of the stop surface, and the export would need changing.
+
+## Result (Zemax run of 2026-12-24)
+
+**Pass.** Zemax lets 169, 168 and 138 of its 331 rays through at 0, 4 and 8 degrees. The bench and RayCrafter's import of the export stop the same rays, and the others land within 2e-14 mm of Zemax's. The f-number Fails by definition: RayCrafter's is that of the 3 mm the aperture lets through, f/33.35, Zemax's that of its 4 mm entrance pupil, f/25.01. The MTF rows are Partial, cause not located (evaluation #275).

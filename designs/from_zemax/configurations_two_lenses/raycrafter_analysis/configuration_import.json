@@ -1,0 +1,927 @@
+{
+ "design": "configurations_two_lenses",
+ "versions": {
+  "optiland": "0.7.1",
+  "raycrafter": "0.1.8.dev65+g7d02fc043",
+  "raycrafter_commit": "7d02fc04306ea3f6a7775c049239f2346ef7adf7"
+ },
+ "rows_as_applied": [
+  {
+   "configuration": 1,
+   "row": "THIC 3",
+   "raycrafter_reads": 11.75,
+   "zemax_holds": 11.75,
+   "pass": true
+  },
+  {
+   "configuration": 1,
+   "row": "THIC 6",
+   "raycrafter_reads": 39.924,
+   "zemax_holds": 39.924,
+   "pass": true
+  },
+  {
+   "configuration": 1,
+   "row": "CRVT 6",
+   "raycrafter_reads": 0.0,
+   "zemax_holds": 0.0,
+   "pass": true
+  },
+  {
+   "configuration": 1,
+   "row": "CONN 5",
+   "raycrafter_reads": 0.0,
+   "zemax_holds": 0.0,
+   "pass": true
+  },
+  {
+   "configuration": 1,
+   "row": "GLSS 5",
+   "raycrafter_reads": "N-BK7",
+   "zemax_holds": "N-BK7",
+   "pass": true
+  },
+  {
+   "configuration": 1,
+   "row": "SDIA 5",
+   "raycrafter_reads": 12.7,
+   "zemax_holds": 12.7,
+   "pass": true
+  },
+  {
+   "configuration": 1,
+   "row": "APER 0",
+   "raycrafter_reads": 10.0,
+   "zemax_holds": 10.0,
+   "pass": true
+  },
+  {
+   "configuration": 1,
+   "row": "XFIE 2",
+   "raycrafter_reads": 0.0,
+   "zemax_holds": 0.0,
+   "pass": true
+  },
+  {
+   "configuration": 1,
+   "row": "YFIE 3",
+   "raycrafter_reads": 2.0,
+   "zemax_holds": 2.0,
+   "pass": true
+  },
+  {
+   "configuration": 1,
+   "row": "WAVE 1",
+   "raycrafter_reads": 0.5876,
+   "zemax_holds": 0.5876,
+   "pass": true
+  },
+  {
+   "configuration": 2,
+   "row": "THIC 3",
+   "raycrafter_reads": 20.0,
+   "zemax_holds": 20.0,
+   "pass": true
+  },
+  {
+   "configuration": 2,
+   "row": "THIC 6",
+   "raycrafter_reads": 27.158,
+   "zemax_holds": 27.158,
+   "pass": true
+  },
+  {
+   "configuration": 2,
+   "row": "CRVT 6",
+   "raycrafter_reads": -0.002,
+   "zemax_holds": -0.002,
+   "pass": true
+  },
+  {
+   "configuration": 2,
+   "row": "CONN 5",
+   "raycrafter_reads": -0.5,
+   "zemax_holds": -0.5,
+   "pass": true
+  },
+  {
+   "configuration": 2,
+   "row": "GLSS 5",
+   "raycrafter_reads": "N-SF11",
+   "zemax_holds": "N-SF11",
+   "pass": true
+  },
+  {
+   "configuration": 2,
+   "row": "SDIA 5",
+   "raycrafter_reads": 11.0,
+   "zemax_holds": 11.0,
+   "pass": true
+  },
+  {
+   "configuration": 2,
+   "row": "APER 0",
+   "raycrafter_reads": 8.0,
+   "zemax_holds": 8.0,
+   "pass": true
+  },
+  {
+   "configuration": 2,
+   "row": "XFIE 2",
+   "raycrafter_reads": 0.5,
+   "zemax_holds": 0.5,
+   "pass": true
+  },
+  {
+   "configuration": 2,
+   "row": "YFIE 3",
+   "raycrafter_reads": 3.0,
+   "zemax_holds": 3.0,
+   "pass": true
+  },
+  {
+   "configuration": 2,
+   "row": "WAVE 1",
+   "raycrafter_reads": 0.55,
+   "zemax_holds": 0.55,
+   "pass": true
+  },
+  {
+   "configuration": 3,
+   "row": "THIC 3",
+   "raycrafter_reads": 30.0,
+   "zemax_holds": 30.0,
+   "pass": true
+  },
+  {
+   "configuration": 3,
+   "row": "THIC 6",
+   "raycrafter_reads": 24.466,
+   "zemax_holds": 24.466,
+   "pass": true
+  },
+  {
+   "configuration": 3,
+   "row": "CRVT 6",
+   "raycrafter_reads": 0.004,
+   "zemax_holds": 0.004,
+   "pass": true
+  },
+  {
+   "configuration": 3,
+   "row": "CONN 5",
+   "raycrafter_reads": -1.0,
+   "zemax_holds": -1.0,
+   "pass": true
+  },
+  {
+   "configuration": 3,
+   "row": "GLSS 5",
+   "raycrafter_reads": "N-BAF10",
+   "zemax_holds": "N-BAF10",
+   "pass": true
+  },
+  {
+   "configuration": 3,
+   "row": "SDIA 5",
+   "raycrafter_reads": 10.0,
+   "zemax_holds": 10.0,
+   "pass": true
+  },
+  {
+   "configuration": 3,
+   "row": "APER 0",
+   "raycrafter_reads": 6.0,
+   "zemax_holds": 6.0,
+   "pass": true
+  },
+  {
+   "configuration": 3,
+   "row": "XFIE 2",
+   "raycrafter_reads": 1.0,
+   "zemax_holds": 1.0,
+   "pass": true
+  },
+  {
+   "configuration": 3,
+   "row": "YFIE 3",
+   "raycrafter_reads": 1.5,
+   "zemax_holds": 1.5,
+   "pass": true
+  },
+  {
+   "configuration": 3,
+   "row": "WAVE 1",
+   "raycrafter_reads": 0.65,
+   "zemax_holds": 0.65,
+   "pass": true
+  },
+  {
+   "configuration": 1,
+   "row": "PZUP: surface 4's thickness is surface 3's",
+   "raycrafter_reads": 11.75,
+   "zemax_holds": 11.75,
+   "pass": true
+  },
+  {
+   "configuration": 2,
+   "row": "PZUP: surface 4's thickness is surface 3's",
+   "raycrafter_reads": 20.0,
+   "zemax_holds": 20.0,
+   "pass": true
+  },
+  {
+   "configuration": 3,
+   "row": "PZUP: surface 4's thickness is surface 3's",
+   "raycrafter_reads": 30.0,
+   "zemax_holds": 30.0,
+   "pass": true
+  }
+ ],
+ "numbers": [
+  {
+   "configuration": 1,
+   "field": 1,
+   "raycrafter": {
+    "field_x_deg": 0.0,
+    "field_y_deg": 0.0,
+    "wavelength_um": 0.5876,
+    "entrance_pupil_diameter_mm": 10.0,
+    "effective_focal_length_mm": 57.54230842556214,
+    "chief_x_mm": 0.0,
+    "chief_y_mm": 0.0,
+    "rms_spot_mm": 0.0014516091098339574
+   },
+   "zemax": {
+    "field_x_deg": 0.0,
+    "field_y_deg": 0.0,
+    "wavelength_um": 0.5876,
+    "entrance_pupil_diameter_mm": 10.0,
+    "effective_focal_length_mm": 57.54230842556213,
+    "chief_x_mm": 0.0,
+    "chief_y_mm": 0.0,
+    "rms_spot_mm": 0.0014516091098309826
+   },
+   "chief_ray_difference_mm": 0.0,
+   "rms_spot_difference_mm": 2.974833920865727e-15,
+   "focal_length_difference": 2.220446049250313e-16,
+   "checks": {
+    "fields": true,
+    "wavelength": true,
+    "entrance_pupil": true,
+    "chief_ray": true,
+    "rms_spot": true,
+    "focal_length": true
+   },
+   "pass": true
+  },
+  {
+   "configuration": 1,
+   "field": 2,
+   "raycrafter": {
+    "field_x_deg": 0.0,
+    "field_y_deg": 1.0,
+    "wavelength_um": 0.5876,
+    "entrance_pupil_diameter_mm": 10.0,
+    "effective_focal_length_mm": 57.54230842556214,
+    "chief_x_mm": 0.0,
+    "chief_y_mm": 1.0034452953641626,
+    "rms_spot_mm": 0.00206819963717843
+   },
+   "zemax": {
+    "field_x_deg": 0.0,
+    "field_y_deg": 1.0,
+    "wavelength_um": 0.5876,
+    "entrance_pupil_diameter_mm": 10.0,
+    "effective_focal_length_mm": 57.54230842556213,
+    "chief_x_mm": 0.0,
+    "chief_y_mm": 1.0034452953641626,
+    "rms_spot_mm": 0.002068199637177995
+   },
+   "chief_ray_difference_mm": 0.0,
+   "rms_spot_difference_mm": 4.349819116011844e-16,
+   "focal_length_difference": 2.220446049250313e-16,
+   "checks": {
+    "fields": true,
+    "wavelength": true,
+    "entrance_pupil": true,
+    "chief_ray": true,
+    "rms_spot": true,
+    "focal_length": true
+   },
+   "pass": true
+  },
+  {
+   "configuration": 1,
+   "field": 3,
+   "raycrafter": {
+    "field_x_deg": 0.0,
+    "field_y_deg": 2.0,
+    "wavelength_um": 0.5876,
+    "entrance_pupil_diameter_mm": 10.0,
+    "effective_focal_length_mm": 57.54230842556214,
+    "chief_x_mm": 0.0,
+    "chief_y_mm": 2.00677357683201,
+    "rms_spot_mm": 0.004797490418613157
+   },
+   "zemax": {
+    "field_x_deg": 0.0,
+    "field_y_deg": 2.0,
+    "wavelength_um": 0.5876,
+    "entrance_pupil_diameter_mm": 10.0,
+    "effective_focal_length_mm": 57.54230842556213,
+    "chief_x_mm": 0.0,
+    "chief_y_mm": 2.0067735768320096,
+    "rms_spot_mm": 0.0047974904186122505
+   },
+   "chief_ray_difference_mm": 4.440892098500626e-16,
+   "rms_spot_difference_mm": 9.063930161978817e-16,
+   "focal_length_difference": 2.220446049250313e-16,
+   "checks": {
+    "fields": true,
+    "wavelength": true,
+    "entrance_pupil": true,
+    "chief_ray": true,
+    "rms_spot": true,
+    "focal_length": true
+   },
+   "pass": true
+  },
+  {
+   "configuration": 2,
+   "field": 1,
+   "raycrafter": {
+    "field_x_deg": 0.0,
+    "field_y_deg": 0.0,
+    "wavelength_um": 0.55,
+    "entrance_pupil_diameter_mm": 8.0,
+    "effective_focal_length_mm": 50.987791573310865,
+    "chief_x_mm": 0.0,
+    "chief_y_mm": 0.0,
+    "rms_spot_mm": 0.0008695272417939801
+   },
+   "zemax": {
+    "field_x_deg": 0.0,
+    "field_y_deg": 0.0,
+    "wavelength_um": 0.55,
+    "entrance_pupil_diameter_mm": 8.0,
+    "effective_focal_length_mm": 50.98779157331087,
+    "chief_x_mm": 0.0,
+    "chief_y_mm": 0.0,
+    "rms_spot_mm": 0.0008695272417937615
+   },
+   "chief_ray_difference_mm": 0.0,
+   "rms_spot_difference_mm": 2.185751579730777e-16,
+   "focal_length_difference": 1.1102230246251565e-16,
+   "checks": {
+    "fields": true,
+    "wavelength": true,
+    "entrance_pupil": true,
+    "chief_ray": true,
+    "rms_spot": true,
+    "focal_length": true
+   },
+   "pass": true
+  },
+  {
+   "configuration": 2,
+   "field": 2,
+   "raycrafter": {
+    "field_x_deg": 0.5,
+    "field_y_deg": 1.0,
+    "wavelength_um": 0.55,
+    "entrance_pupil_diameter_mm": 8.0,
+    "effective_focal_length_mm": 50.987791573310865,
+    "chief_x_mm": 0.44478972352327595,
+    "chief_y_mm": 0.8896472009950862,
+    "rms_spot_mm": 0.0010666162155575523
+   },
+   "zemax": {
+    "field_x_deg": 0.5,
+    "field_y_deg": 1.0,
+    "wavelength_um": 0.55,
+    "entrance_pupil_diameter_mm": 8.0,
+    "effective_focal_length_mm": 50.98779157331087,
+    "chief_x_mm": 0.444789723523276,
+    "chief_y_mm": 0.8896472009950862,
+    "rms_spot_mm": 0.001066616215558484
+   },
+   "chief_ray_difference_mm": 5.551115123125783e-17,
+   "rms_spot_difference_mm": 9.317633470340425e-16,
+   "focal_length_difference": 1.1102230246251565e-16,
+   "checks": {
+    "fields": true,
+    "wavelength": true,
+    "entrance_pupil": true,
+    "chief_ray": true,
+    "rms_spot": true,
+    "focal_length": true
+   },
+   "pass": true
+  },
+  {
+   "configuration": 2,
+   "field": 3,
+   "raycrafter": {
+    "field_x_deg": 0.0,
+    "field_y_deg": 3.0,
+    "wavelength_um": 0.55,
+    "entrance_pupil_diameter_mm": 8.0,
+    "effective_focal_length_mm": 50.987791573310865,
+    "chief_x_mm": 0.0,
+    "chief_y_mm": 2.6681637560963147,
+    "rms_spot_mm": 0.0035237504073392955
+   },
+   "zemax": {
+    "field_x_deg": 0.0,
+    "field_y_deg": 3.0,
+    "wavelength_um": 0.55,
+    "entrance_pupil_diameter_mm": 8.0,
+    "effective_focal_length_mm": 50.98779157331087,
+    "chief_x_mm": 0.0,
+    "chief_y_mm": 2.6681637560963156,
+    "rms_spot_mm": 0.003523750407339801
+   },
+   "chief_ray_difference_mm": 8.881784197001252e-16,
+   "rms_spot_difference_mm": 5.056718932472393e-16,
+   "focal_length_difference": 1.1102230246251565e-16,
+   "checks": {
+    "fields": true,
+    "wavelength": true,
+    "entrance_pupil": true,
+    "chief_ray": true,
+    "rms_spot": true,
+    "focal_length": true
+   },
+   "pass": true
+  },
+  {
+   "configuration": 3,
+   "field": 1,
+   "raycrafter": {
+    "field_x_deg": 0.0,
+    "field_y_deg": 0.0,
+    "wavelength_um": 0.65,
+    "entrance_pupil_diameter_mm": 6.0,
+    "effective_focal_length_mm": 72.00531973569794,
+    "chief_x_mm": 0.0,
+    "chief_y_mm": 0.0,
+    "rms_spot_mm": 0.00012955292172599667
+   },
+   "zemax": {
+    "field_x_deg": 0.0,
+    "field_y_deg": 0.0,
+    "wavelength_um": 0.65,
+    "entrance_pupil_diameter_mm": 6.0,
+    "effective_focal_length_mm": 72.00531973569794,
+    "chief_x_mm": 0.0,
+    "chief_y_mm": 0.0,
+    "rms_spot_mm": 0.00012955292172587012
+   },
+   "chief_ray_difference_mm": 0.0,
+   "rms_spot_difference_mm": 1.265534985833705e-16,
+   "focal_length_difference": 0.0,
+   "checks": {
+    "fields": true,
+    "wavelength": true,
+    "entrance_pupil": true,
+    "chief_ray": true,
+    "rms_spot": true,
+    "focal_length": true
+   },
+   "pass": true
+  },
+  {
+   "configuration": 3,
+   "field": 2,
+   "raycrafter": {
+    "field_x_deg": 1.0,
+    "field_y_deg": 1.0,
+    "wavelength_um": 0.65,
+    "entrance_pupil_diameter_mm": 6.0,
+    "effective_focal_length_mm": 72.00531973569794,
+    "chief_x_mm": 1.2566963169043839,
+    "chief_y_mm": 1.2566963169043839,
+    "rms_spot_mm": 0.0006165648641738992
+   },
+   "zemax": {
+    "field_x_deg": 1.0,
+    "field_y_deg": 1.0,
+    "wavelength_um": 0.65,
+    "entrance_pupil_diameter_mm": 6.0,
+    "effective_focal_length_mm": 72.00531973569794,
+    "chief_x_mm": 1.2566963169043839,
+    "chief_y_mm": 1.2566963169043839,
+    "rms_spot_mm": 0.000616564864173952
+   },
+   "chief_ray_difference_mm": 0.0,
+   "rms_spot_difference_mm": 5.2800645800044066e-17,
+   "focal_length_difference": 0.0,
+   "checks": {
+    "fields": true,
+    "wavelength": true,
+    "entrance_pupil": true,
+    "chief_ray": true,
+    "rms_spot": true,
+    "focal_length": true
+   },
+   "pass": true
+  },
+  {
+   "configuration": 3,
+   "field": 3,
+   "raycrafter": {
+    "field_x_deg": 0.0,
+    "field_y_deg": 1.5,
+    "wavelength_um": 0.65,
+    "entrance_pupil_diameter_mm": 6.0,
+    "effective_focal_length_mm": 72.00531973569794,
+    "chief_x_mm": 0.0,
+    "chief_y_mm": 1.885267348891748,
+    "rms_spot_mm": 0.0006839786735027255
+   },
+   "zemax": {
+    "field_x_deg": 0.0,
+    "field_y_deg": 1.5,
+    "wavelength_um": 0.65,
+    "entrance_pupil_diameter_mm": 6.0,
+    "effective_focal_length_mm": 72.00531973569794,
+    "chief_x_mm": 0.0,
+    "chief_y_mm": 1.8852673488917477,
+    "rms_spot_mm": 0.0006839786735034488
+   },
+   "chief_ray_difference_mm": 2.220446049250313e-16,
+   "rms_spot_difference_mm": 7.2327126926508e-16,
+   "focal_length_difference": 0.0,
+   "checks": {
+    "fields": true,
+    "wavelength": true,
+    "entrance_pupil": true,
+    "chief_ray": true,
+    "rms_spot": true,
+    "focal_length": true
+   },
+   "pass": true
+  }
+ ],
+ "saved_copy": {
+  "count": 3,
+  "active": 1,
+  "zemax_count": 3,
+  "rows": [
+   {
+    "operand": "THIC",
+    "parameters": [
+     3,
+     0
+    ],
+    "configuration": 1,
+    "zemax_reports": "1.17500000E+01",
+    "raycrafter_reads": "1.175000000000E+01",
+    "pass": true
+   },
+   {
+    "operand": "THIC",
+    "parameters": [
+     3,
+     0
+    ],
+    "configuration": 2,
+    "zemax_reports": "2.00000000E+01",
+    "raycrafter_reads": "2.000000000000E+01",
+    "pass": true
+   },
+   {
+    "operand": "THIC",
+    "parameters": [
+     3,
+     0
+    ],
+    "configuration": 3,
+    "zemax_reports": "3.00000000E+01",
+    "raycrafter_reads": "3.000000000000E+01",
+    "pass": true
+   },
+   {
+    "operand": "THIC",
+    "parameters": [
+     6,
+     0
+    ],
+    "configuration": 1,
+    "zemax_reports": "3.99240000E+01",
+    "raycrafter_reads": "3.992400000000E+01",
+    "pass": true
+   },
+   {
+    "operand": "THIC",
+    "parameters": [
+     6,
+     0
+    ],
+    "configuration": 2,
+    "zemax_reports": "2.71580000E+01",
+    "raycrafter_reads": "2.715800000000E+01",
+    "pass": true
+   },
+   {
+    "operand": "THIC",
+    "parameters": [
+     6,
+     0
+    ],
+    "configuration": 3,
+    "zemax_reports": "2.44660000E+01",
+    "raycrafter_reads": "2.446600000000E+01",
+    "pass": true
+   },
+   {
+    "operand": "CRVT",
+    "parameters": [
+     6,
+     0
+    ],
+    "configuration": 1,
+    "zemax_reports": "0.00000000E+00",
+    "raycrafter_reads": "0.000000000000E+00",
+    "pass": true
+   },
+   {
+    "operand": "CRVT",
+    "parameters": [
+     6,
+     0
+    ],
+    "configuration": 2,
+    "zemax_reports": "-2.00000000E-03",
+    "raycrafter_reads": "-2.000000000000E-03",
+    "pass": true
+   },
+   {
+    "operand": "CRVT",
+    "parameters": [
+     6,
+     0
+    ],
+    "configuration": 3,
+    "zemax_reports": "4.00000000E-03",
+    "raycrafter_reads": "4.000000000000E-03",
+    "pass": true
+   },
+   {
+    "operand": "CONN",
+    "parameters": [
+     5,
+     0
+    ],
+    "configuration": 1,
+    "zemax_reports": "0.00000000E+00",
+    "raycrafter_reads": "0.000000000000E+00",
+    "pass": true
+   },
+   {
+    "operand": "CONN",
+    "parameters": [
+     5,
+     0
+    ],
+    "configuration": 2,
+    "zemax_reports": "-5.00000000E-01",
+    "raycrafter_reads": "-5.000000000000E-01",
+    "pass": true
+   },
+   {
+    "operand": "CONN",
+    "parameters": [
+     5,
+     0
+    ],
+    "configuration": 3,
+    "zemax_reports": "-1.00000000E+00",
+    "raycrafter_reads": "-1.000000000000E+00",
+    "pass": true
+   },
+   {
+    "operand": "GLSS",
+    "parameters": [
+     5,
+     0
+    ],
+    "configuration": 1,
+    "zemax_reports": "N-BK7",
+    "raycrafter_reads": "N-BK7",
+    "pass": true
+   },
+   {
+    "operand": "GLSS",
+    "parameters": [
+     5,
+     0
+    ],
+    "configuration": 2,
+    "zemax_reports": "N-SF11",
+    "raycrafter_reads": "N-SF11",
+    "pass": true
+   },
+   {
+    "operand": "GLSS",
+    "parameters": [
+     5,
+     0
+    ],
+    "configuration": 3,
+    "zemax_reports": "N-BAF10",
+    "raycrafter_reads": "N-BAF10",
+    "pass": true
+   },
+   {
+    "operand": "SDIA",
+    "parameters": [
+     5,
+     0
+    ],
+    "configuration": 1,
+    "zemax_reports": "1.27000000E+01",
+    "raycrafter_reads": "1.270000000000E+01",
+    "pass": true
+   },
+   {
+    "operand": "SDIA",
+    "parameters": [
+     5,
+     0
+    ],
+    "configuration": 2,
+    "zemax_reports": "1.10000000E+01",
+    "raycrafter_reads": "1.100000000000E+01",
+    "pass": true
+   },
+   {
+    "operand": "SDIA",
+    "parameters": [
+     5,
+     0
+    ],
+    "configuration": 3,
+    "zemax_reports": "1.00000000E+01",
+    "raycrafter_reads": "1.000000000000E+01",
+    "pass": true
+   },
+   {
+    "operand": "APER",
+    "parameters": [
+     0,
+     0
+    ],
+    "configuration": 1,
+    "zemax_reports": "1.00000000E+01",
+    "raycrafter_reads": "1.000000000000E+01",
+    "pass": true
+   },
+   {
+    "operand": "APER",
+    "parameters": [
+     0,
+     0
+    ],
+    "configuration": 2,
+    "zemax_reports": "8.00000000E+00",
+    "raycrafter_reads": "8.000000000000E+00",
+    "pass": true
+   },
+   {
+    "operand": "APER",
+    "parameters": [
+     0,
+     0
+    ],
+    "configuration": 3,
+    "zemax_reports": "6.00000000E+00",
+    "raycrafter_reads": "6.000000000000E+00",
+    "pass": true
+   },
+   {
+    "operand": "XFIE",
+    "parameters": [
+     2,
+     0
+    ],
+    "configuration": 1,
+    "zemax_reports": "0.00000000E+00",
+    "raycrafter_reads": "0.000000000000E+00",
+    "pass": true
+   },
+   {
+    "operand": "XFIE",
+    "parameters": [
+     2,
+     0
+    ],
+    "configuration": 2,
+    "zemax_reports": "5.00000000E-01",
+    "raycrafter_reads": "5.000000000000E-01",
+    "pass": true
+   },
+   {
+    "operand": "XFIE",
+    "parameters": [
+     2,
+     0
+    ],
+    "configuration": 3,
+    "zemax_reports": "1.00000000E+00",
+    "raycrafter_reads": "1.000000000000E+00",
+    "pass": true
+   },
+   {
+    "operand": "YFIE",
+    "parameters": [
+     3,
+     0
+    ],
+    "configuration": 1,
+    "zemax_reports": "2.00000000E+00",
+    "raycrafter_reads": "2.000000000000E+00",
+    "pass": true
+   },
+   {
+    "operand": "YFIE",
+    "parameters": [
+     3,
+     0
+    ],
+    "configuration": 2,
+    "zemax_reports": "3.00000000E+00",
+    "raycrafter_reads": "3.000000000000E+00",
+    "pass": true
+   },
+   {
+    "operand": "YFIE",
+    "parameters": [
+     3,
+     0
+    ],
+    "configuration": 3,
+    "zemax_reports": "1.50000000E+00",
+    "raycrafter_reads": "1.500000000000E+00",
+    "pass": true
+   },
+   {
+    "operand": "WAVE",
+    "parameters": [
+     1,
+     0
+    ],
+    "configuration": 1,
+    "zemax_reports": "5.87600000E-01",
+    "raycrafter_reads": "5.876000000000E-01",
+    "pass": true
+   },
+   {
+    "operand": "WAVE",
+    "parameters": [
+     1,
+     0
+    ],
+    "configuration": 2,
+    "zemax_reports": "5.50000000E-01",
+    "raycrafter_reads": "5.500000000000E-01",
+    "pass": true
+   },
+   {
+    "operand": "WAVE",
+    "parameters": [
+     1,
+     0
+    ],
+    "configuration": 3,
+    "zemax_reports": "6.50000000E-01",
+    "raycrafter_reads": "6.500000000000E-01",
+    "pass": true
+   }
+  ],
+  "imports": [
+   {
+    "configuration": 1,
+    "largest_difference": 0.0,
+    "pass": true
+   },
+   {
+    "configuration": 2,
+    "largest_difference": 0.0,
+    "pass": true
+   },
+   {
+    "configuration": 3,
+    "largest_difference": 0.0,
+    "pass": true
+   }
+  ],
+  "pass": true
+ },
+ "pass": {
+  "rows_as_applied": true,
+  "numbers": true,
+  "saved_copy": true
+ }
+}

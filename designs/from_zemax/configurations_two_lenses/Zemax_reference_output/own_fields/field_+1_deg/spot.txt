@@ -1,0 +1,22 @@
+Listing of Spot Diagram Data
+
+File : configurations_two_lenses.zmx
+Title: 
+Date : 24/12/2026
+Configuration 1 of 3
+
+Angle in degrees
+Image units: Millimeters
+Reference  : Centroid
+Reference  : Centroid
+Surface    : Image
+Wavelength : Monochromatic at 0.5876 µm
+
+                              	X                	Y
+Field coordinate  :	  0.00000000E+00	  1.00000000E+00
+Image coordinate  :	  6.92493785E-22	  1.00489341E+00
+RMS Spot Radius   :	  2.41600019E+00 µm
+RMS Spot X Size   :	  1.48247871E+00 µm
+RMS Spot Y Size   :	  1.90769856E+00 µm
+Max Spot Radius   :	  7.18969324E+00 µm
+

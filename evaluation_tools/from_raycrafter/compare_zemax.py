@@ -30,6 +30,7 @@ matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 import numpy as np
 from raycrafter import Bench
+from raycrafter.core import cage_cubes, project_file
 from raycrafter.core.fields import chief_ray_angle_deg
 from raycrafter.core.optic_builder import build_optic
 from raycrafter.lenscatalog import whitebox
@@ -328,6 +329,16 @@ def project_surfaces(project: dict) -> list[dict[str, Any]]:
     return rows
 
 
+def with_cube_openings(project: dict) -> dict:
+    """The project with each cage cube as the round apertures of its openings, as Save ZMX
+    writes it (RayCrafter's own ``cage_cubes.with_round_openings``, #471); the same project if
+    it has no cube. A cube section is no surface itself: only its openings are."""
+    if not any(element["type"] == "cube_section" for element in project["elements"]):
+        return project
+    state = project_file.project_from_dict(project)
+    return {**project, **project_file.project_to_dict(cage_cubes.with_round_openings(state))}
+
+
 def glass_names_agree(ours: dict, theirs: dict) -> bool:
     """Whether a surface's glass has the same name in the project and in Zemax.
 
@@ -487,10 +498,14 @@ def pair_glass_indices(
 def glass_indices(bench: Bench, project: dict, system: dict) -> list[dict[str, Any]]:
     """The index of every glass at Zemax's primary wavelength: RayCrafter's and Zemax's."""
     wavelength_um = primary_wavelength_um(system)
-    optic_surfaces = build_optic(bench.state()).surfaces.surfaces
-    surfaces = optic_surfaces[1:-1]  # not object or image
+    # A cage cube as the openings Save ZMX writes, as the project is (``with_cube_openings``).
+    # The object's medium is the bench's own: with the source plane on a cube's entry face, that
+    # opening would stand in front of it, in air (Save ZMX's ``_put_object_in``, raycrafter #549).
+    opened = build_optic(cage_cubes.with_round_openings(bench.state())).surfaces.surfaces
+    surfaces = opened[1:-1]  # not object or image
     indices = [float(np.ravel(each.material_post.n(wavelength_um))[0]) for each in surfaces]
-    object_index = float(np.ravel(optic_surfaces[0].material_post.n(wavelength_um))[0])
+    object_surface = build_optic(bench.state()).surfaces.surfaces[0]
+    object_index = float(np.ravel(object_surface.material_post.n(wavelength_um))[0])
     return object_medium_row(system, object_index) + pair_glass_indices(indices, project, system)
 
 
@@ -707,7 +722,7 @@ class Comparison:
 
     def results(self) -> dict[str, Any]:
         """Every number, beside Zemax's."""
-        project = load_json(self.design_dir / self.record["raycrafter"])
+        project = with_cube_openings(load_json(self.design_dir / self.record["raycrafter"]))
         result: dict[str, Any] = {
             "versions": {**versions(), **self.run["versions"]},
             "raycrafter_branch": branch_text(versions()),
