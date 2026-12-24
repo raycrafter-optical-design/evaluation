@@ -18,11 +18,11 @@
   "evaluation #265": {"name": "MTF of mirror telescopes", "kind": "under investigation"},
   "evaluation #266": {"name": "MTF behind an ideal lens that is the stop", "kind": "under investigation"},
   "evaluation #267": {"name": "optical path through an ideal lens off axis", "kind": "under investigation"},
-  "evaluation #268": {"name": "RMS spot at one field of US08964096-2", "kind": "under investigation"},
+  "evaluation #268": {"name": "RMS spot at one field of US08964096-2 (found: raycrafter #568; kept so that older commits score)", "kind": "optics"},
   "evaluation #269": {"name": "spot and wavefront in a galvo scan", "kind": "under investigation"},
-  "evaluation #270": {"name": "divergence of an afocal telescope's light", "kind": "under investigation"},
-  "evaluation #271": {"name": "pupil points stopped in one program only", "kind": "under investigation"},
-  "evaluation #272": {"name": "black-box ray slopes at the other wavelengths", "kind": "under investigation"},
+  "evaluation #270": {"name": "afocal divergence: Zemax's projected angles", "kind": "definition"},
+  "evaluation #271": {"name": "grazing rays at the rim", "kind": "definition"},
+  "evaluation #272": {"name": "black-box ray slopes at the other wavelengths (found: raycrafter #569; kept so that older commits score)", "kind": "file"},
   "evaluation #275": {"name": "small MTF and Strehl ratio differences from Zemax's Huygens results", "kind": "under investigation"},
   "evaluation #243": {"name": "Zemax's Huygens Strehl ratio far from focus", "kind": "zemax"},
   "raycrafter #199": {"name": "Strehl and wavefront behind a fast ideal objective", "kind": "under investigation"},
@@ -32,6 +32,8 @@
   "raycrafter #409": {"name": "Zemax's FFT MTF of an off-axis parabola", "kind": "zemax"},
   "raycrafter #425": {"name": "Zemax's axis behind a tilted plate", "kind": "definition"},
   "raycrafter #440": {"name": "no MTF or Strehl where the wavefront is too steep", "kind": "optics"},
-  "raycrafter #510": {"name": "Zemax's phase at an ideal lens", "kind": "definition"}
+  "raycrafter #510": {"name": "Zemax's phase at an ideal lens", "kind": "definition"},
+  "raycrafter #568": {"name": "RMS spot on the plain grid when a rim cuts a sliver of the pupil", "kind": "optics"},
+  "raycrafter #569": {"name": "model glass for water off at the design's wavelengths", "kind": "file"}
  }
 }
