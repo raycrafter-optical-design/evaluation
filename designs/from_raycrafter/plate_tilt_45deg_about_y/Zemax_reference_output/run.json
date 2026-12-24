@@ -2,8 +2,8 @@
  "design": "plate_tilt_45deg_about_y",
  "zmx": "plate_tilt_45deg_about_y.zmx",
  "zmx_sha256": "13f44e26bdbc58b58ae924bd5962cb6722195aa683a26534283c3991ffa63ac2",
- "date": "2026-12-22",
- "time": "23:08",
+ "date": "2026-12-24",
+ "time": "01:32",
  "versions": {
   "zospy": "2.2.0",
   "opticstudio": "24.1.3"
@@ -29,7 +29,7 @@
    "huygens_pupil": "S_128x128",
    "huygens_image": "S_128x128",
    "huygens_image_delta_um": 0.0,
-   "mtf_max_per_mm": 0.0,
+   "mtf_max_per_mm": 220.0,
    "focus_range_mm": 1.0,
    "skip": [
     "field_curvature_distortion_f_tan",
@@ -38,7 +38,11 @@
     "rms_spot_vs_field",
     "rms_wavefront_vs_field",
     "strehl_vs_field"
-   ]
+   ],
+   "huygens_mtf": true,
+   "huygens_mtf_pupil": "S_512x512",
+   "huygens_mtf_image": "S_512x512",
+   "huygens_mtf_image_delta_um": 2.0
   }
  },
  "failed_steps": [],

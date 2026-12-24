@@ -559,8 +559,8 @@ uv run make_zemax_reference.py rectangular_aperture_and_block
 
 ## Huygens MTF of eleven designs (evaluation #260 and #275, raycrafter #567)
 
-The Huygens MTF is the reference for RayCrafter's MTF. These designs have none yet, or one on too coarse
-a pupil. An ordinary run with no new step; the Huygens MTFs (512 x 512) are the slow part. Each old
+**Run on 2026-12-24.** The Huygens MTF is the reference for RayCrafter's MTF. These designs had none, or one
+on too coarse a pupil. An ordinary run with no new step; the Huygens MTFs (512 x 512) are the slow part. Each old
 output is moved to `superseded/<date>_settings_changed/`. In the `from_zemax` folder:
 
 ```

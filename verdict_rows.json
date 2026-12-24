@@ -2528,23 +2528,23 @@
 "route_b": 0.0001
 },
 "raycrafter|from_raycrafter/aperture_in_front_of_source_tilted_beams|MTF (all wavelengths), cutoff frequency, every field": {
-"delta": 1.8469020771978206,
+"delta": 0.6725606800724093,
 "result": "match",
 "route_b": 2.0
 },
 "raycrafter|from_raycrafter/aperture_in_front_of_source_tilted_beams|MTF (all wavelengths), every field": {
-"delta": 0.015450633993204732,
-"result": "partial",
+"delta": 0.0035497864713210925,
+"result": "match",
 "route_b": 0.005
 },
 "raycrafter|from_raycrafter/aperture_in_front_of_source_tilted_beams|MTF (one wavelength), cutoff frequency, every field": {
-"delta": 1.8469020771978206,
+"delta": 0.6725606800724093,
 "result": "match",
 "route_b": 2.0
 },
 "raycrafter|from_raycrafter/aperture_in_front_of_source_tilted_beams|MTF (one wavelength), every field": {
-"delta": 0.015450633993204732,
-"result": "partial",
+"delta": 0.0035497864713210925,
+"result": "match",
 "route_b": 0.005
 },
 "raycrafter|from_raycrafter/aperture_in_front_of_source_tilted_beams|RMS spot radius, fields with rays stopped, against Zemax's own rays": {
@@ -2553,7 +2553,7 @@
 "route_b": 1.0
 },
 "raycrafter|from_raycrafter/aperture_in_front_of_source_tilted_beams|RMS wavefront, fields with rays stopped, against Zemax's Wavefront Map": {
-"delta": 1.8255544853573724e-09,
+"delta": 0.00012797339699163746,
 "result": "match",
 "route_b": 0.001
 },
@@ -2603,7 +2603,7 @@
 "route_b": 0.5
 },
 "raycrafter|from_raycrafter/aperture_in_front_of_source_tilted_beams|Strehl ratio, every field": {
-"delta": 0.018652628450571418,
+"delta": 0.01665262845057147,
 "result": "partial",
 "route_b": 0.005
 },
@@ -4313,23 +4313,23 @@
 "route_b": 0.0001
 },
 "raycrafter|from_raycrafter/cube_source_on_entry_face_in_water_filled_stop|MTF (all wavelengths), cutoff frequency, every field": {
-"delta": 2.6289542850498338,
-"result": "partial",
+"delta": 0.09851815444115175,
+"result": "match",
 "route_b": 2.0
 },
 "raycrafter|from_raycrafter/cube_source_on_entry_face_in_water_filled_stop|MTF (all wavelengths), every field": {
-"delta": 0.030388159403986453,
-"result": "fail",
+"delta": 0.009161813200988737,
+"result": "partial",
 "route_b": 0.005
 },
 "raycrafter|from_raycrafter/cube_source_on_entry_face_in_water_filled_stop|MTF (one wavelength), cutoff frequency, every field": {
-"delta": 2.6289542850498338,
-"result": "partial",
+"delta": 0.09851815444115175,
+"result": "match",
 "route_b": 2.0
 },
 "raycrafter|from_raycrafter/cube_source_on_entry_face_in_water_filled_stop|MTF (one wavelength), every field": {
-"delta": 0.030388159403986453,
-"result": "fail",
+"delta": 0.009161813200988737,
+"result": "partial",
 "route_b": 0.005
 },
 "raycrafter|from_raycrafter/cube_source_on_entry_face_in_water_filled_stop|RMS spot against field": {
@@ -4338,7 +4338,7 @@
 "route_b": 0.1
 },
 "raycrafter|from_raycrafter/cube_source_on_entry_face_in_water_filled_stop|RMS spot against focus, every field": {
-"delta": 9.877453510528871e-06,
+"delta": 9.877453496772567e-06,
 "result": "match",
 "route_b": 0.1
 },
@@ -4393,7 +4393,7 @@
 "route_b": 0.5
 },
 "raycrafter|from_raycrafter/cube_source_on_entry_face_in_water_filled_stop|Strehl ratio, every field": {
-"delta": 0.0005238144095440003,
+"delta": 0.0010663455634873364,
 "result": "match",
 "route_b": 0.005
 },
@@ -4413,7 +4413,7 @@
 "route_b": 0.0
 },
 "raycrafter|from_raycrafter/cube_source_on_entry_face_in_water_filled_stop|Zernike terms Z2 to Z21 (Zernike Standard)": {
-"delta": 2.3387656855611283e-07,
+"delta": 2.3387657099860348e-07,
 "result": "match",
 "route_b": 0.001
 },
@@ -4428,23 +4428,23 @@
 "route_b": 0.0001
 },
 "raycrafter|from_raycrafter/cube_source_on_entry_face_in_water|MTF (all wavelengths), cutoff frequency, every field": {
-"delta": 1.9989174587783598,
+"delta": 0.05904988593090632,
 "result": "match",
 "route_b": 2.0
 },
 "raycrafter|from_raycrafter/cube_source_on_entry_face_in_water|MTF (all wavelengths), every field": {
-"delta": 0.01161143602859721,
-"result": "partial",
+"delta": 0.003141210759235402,
+"result": "match",
 "route_b": 0.005
 },
 "raycrafter|from_raycrafter/cube_source_on_entry_face_in_water|MTF (one wavelength), cutoff frequency, every field": {
-"delta": 1.9989174587783598,
+"delta": 0.05904988593090632,
 "result": "match",
 "route_b": 2.0
 },
 "raycrafter|from_raycrafter/cube_source_on_entry_face_in_water|MTF (one wavelength), every field": {
-"delta": 0.01161143602859721,
-"result": "partial",
+"delta": 0.003141210759235402,
+"result": "match",
 "route_b": 0.005
 },
 "raycrafter|from_raycrafter/cube_source_on_entry_face_in_water|RMS spot against field": {
@@ -4508,8 +4508,8 @@
 "route_b": 0.5
 },
 "raycrafter|from_raycrafter/cube_source_on_entry_face_in_water|Strehl ratio, every field": {
-"delta": 0.0054625298987407145,
-"result": "partial",
+"delta": 0.00244630774777245,
+"result": "match",
 "route_b": 0.005
 },
 "raycrafter|from_raycrafter/cube_source_on_entry_face_in_water|Surfaces: curvatures and conics": {
@@ -5673,12 +5673,12 @@
 "route_b": 1e-06
 },
 "raycrafter|from_raycrafter/evaluation_plane_stop_behind|Evaluation plane, Zemax's whole system analysed there: MTF (all wavelengths), cutoff frequency, every field": {
-"delta": 0.1639731282730983,
+"delta": 0.16128153357022335,
 "result": "match",
 "route_b": 2.0
 },
 "raycrafter|from_raycrafter/evaluation_plane_stop_behind|Evaluation plane, Zemax's whole system analysed there: MTF (one wavelength), cutoff frequency, every field": {
-"delta": 0.1639731282730983,
+"delta": 0.16128153357022335,
 "result": "match",
 "route_b": 2.0
 },
@@ -5718,22 +5718,22 @@
 "route_b": 0.005
 },
 "raycrafter|from_raycrafter/evaluation_plane_stop_behind|MTF (all wavelengths), cutoff frequency, every field": {
-"delta": 0.948644418607425,
+"delta": 0.6614774989617933,
 "result": "match",
 "route_b": 2.0
 },
 "raycrafter|from_raycrafter/evaluation_plane_stop_behind|MTF (all wavelengths), every field": {
-"delta": 0.009799073987104112,
+"delta": 0.00670540862329605,
 "result": "partial",
 "route_b": 0.005
 },
 "raycrafter|from_raycrafter/evaluation_plane_stop_behind|MTF (one wavelength), cutoff frequency, every field": {
-"delta": 0.948644418607425,
+"delta": 0.6614774989617933,
 "result": "match",
 "route_b": 2.0
 },
 "raycrafter|from_raycrafter/evaluation_plane_stop_behind|MTF (one wavelength), every field": {
-"delta": 0.009799073987104112,
+"delta": 0.00670540862329605,
 "result": "partial",
 "route_b": 0.005
 },
@@ -6583,23 +6583,23 @@
 "route_b": 0.005
 },
 "raycrafter|from_raycrafter/fold_out_of_plane|MTF (all wavelengths), cutoff frequency, every field": {
-"delta": 5.90373136478517,
-"result": "fail",
+"delta": 0.1295424044428395,
+"result": "match",
 "route_b": 2.0
 },
 "raycrafter|from_raycrafter/fold_out_of_plane|MTF (all wavelengths), every field": {
-"delta": 0.1060417843206353,
-"result": "partial",
+"delta": 0.006255392762136158,
+"result": "unsure",
 "route_b": 0.005
 },
 "raycrafter|from_raycrafter/fold_out_of_plane|MTF (one wavelength), cutoff frequency, every field": {
-"delta": 5.90373136478517,
-"result": "fail",
+"delta": 0.1295424044428395,
+"result": "match",
 "route_b": 2.0
 },
 "raycrafter|from_raycrafter/fold_out_of_plane|MTF (one wavelength), every field": {
-"delta": 0.1060417843206353,
-"result": "partial",
+"delta": 0.006255392762136158,
+"result": "unsure",
 "route_b": 0.005
 },
 "raycrafter|from_raycrafter/fold_out_of_plane|RMS spot against focus, fields with no ray stopped": {
@@ -6723,23 +6723,23 @@
 "route_b": 0.005
 },
 "raycrafter|from_raycrafter/fold_periscope_clipping_mirror|MTF (all wavelengths), cutoff frequency, every field": {
-"delta": 5.806724140346553,
-"result": "fail",
+"delta": 0.2646161595403984,
+"result": "match",
 "route_b": 2.0
 },
 "raycrafter|from_raycrafter/fold_periscope_clipping_mirror|MTF (all wavelengths), every field": {
-"delta": 0.04990671413387038,
-"result": "partial",
+"delta": 0.004866677453317703,
+"result": "match",
 "route_b": 0.005
 },
 "raycrafter|from_raycrafter/fold_periscope_clipping_mirror|MTF (one wavelength), cutoff frequency, every field": {
-"delta": 5.806724140346553,
-"result": "fail",
+"delta": 0.2646161595403984,
+"result": "match",
 "route_b": 2.0
 },
 "raycrafter|from_raycrafter/fold_periscope_clipping_mirror|MTF (one wavelength), every field": {
-"delta": 0.04990671413387038,
-"result": "partial",
+"delta": 0.004866677453317703,
+"result": "match",
 "route_b": 0.005
 },
 "raycrafter|from_raycrafter/fold_periscope_clipping_mirror|RMS spot against focus, fields with no ray stopped": {
@@ -6863,23 +6863,23 @@
 "route_b": 0.005
 },
 "raycrafter|from_raycrafter/fold_periscope|MTF (all wavelengths), cutoff frequency, every field": {
-"delta": 5.903731364803699,
-"result": "fail",
+"delta": 0.1295424045394844,
+"result": "match",
 "route_b": 2.0
 },
 "raycrafter|from_raycrafter/fold_periscope|MTF (all wavelengths), every field": {
-"delta": 0.10604178432383313,
-"result": "partial",
+"delta": 0.006255392781183811,
+"result": "unsure",
 "route_b": 0.005
 },
 "raycrafter|from_raycrafter/fold_periscope|MTF (one wavelength), cutoff frequency, every field": {
-"delta": 5.903731364803699,
-"result": "fail",
+"delta": 0.1295424045394844,
+"result": "match",
 "route_b": 2.0
 },
 "raycrafter|from_raycrafter/fold_periscope|MTF (one wavelength), every field": {
-"delta": 0.10604178432383313,
-"result": "partial",
+"delta": 0.006255392781183811,
+"result": "unsure",
 "route_b": 0.005
 },
 "raycrafter|from_raycrafter/fold_periscope|RMS spot against focus, fields with no ray stopped": {
@@ -7778,23 +7778,23 @@
 "route_b": 0.0001
 },
 "raycrafter|from_raycrafter/immersion_collimated_from_water|MTF (all wavelengths), cutoff frequency, every field": {
-"delta": 2.087886581198939,
-"result": "partial",
+"delta": 0.12683651239464577,
+"result": "match",
 "route_b": 2.0
 },
 "raycrafter|from_raycrafter/immersion_collimated_from_water|MTF (all wavelengths), every field": {
-"delta": 0.0118902709851606,
-"result": "partial",
+"delta": 0.0016494662632211554,
+"result": "match",
 "route_b": 0.005
 },
 "raycrafter|from_raycrafter/immersion_collimated_from_water|MTF (one wavelength), cutoff frequency, every field": {
-"delta": 2.087886581198939,
-"result": "partial",
+"delta": 0.12683651239464577,
+"result": "match",
 "route_b": 2.0
 },
 "raycrafter|from_raycrafter/immersion_collimated_from_water|MTF (one wavelength), every field": {
-"delta": 0.0118902709851606,
-"result": "partial",
+"delta": 0.0016494662632211554,
+"result": "match",
 "route_b": 0.005
 },
 "raycrafter|from_raycrafter/immersion_collimated_from_water|RMS spot against field": {
@@ -8508,13 +8508,13 @@
 "route_b": 0.0001
 },
 "raycrafter|from_raycrafter/mtf_far_from_focus_f10|MTF (all wavelengths), every field": {
-"delta": 0.055752727111741784,
-"result": "fail",
+"delta": 0.014433902769643944,
+"result": "unsure",
 "route_b": 0.005
 },
 "raycrafter|from_raycrafter/mtf_far_from_focus_f10|MTF (one wavelength), every field": {
-"delta": 0.055752727111741784,
-"result": "fail",
+"delta": 0.014433902769643944,
+"result": "unsure",
 "route_b": 0.005
 },
 "raycrafter|from_raycrafter/mtf_far_from_focus_f10|RMS spot against focus, every field": {
@@ -8588,23 +8588,23 @@
 "route_b": 0.0001
 },
 "raycrafter|from_raycrafter/mtf_far_from_focus_f50|MTF (all wavelengths), cutoff frequency, every field": {
-"delta": 0.1320133047982397,
+"delta": 0.06574748772802952,
 "result": "match",
 "route_b": 2.0
 },
 "raycrafter|from_raycrafter/mtf_far_from_focus_f50|MTF (all wavelengths), every field": {
-"delta": 0.009393958776222844,
-"result": "partial",
+"delta": 0.0025500322675944265,
+"result": "match",
 "route_b": 0.005
 },
 "raycrafter|from_raycrafter/mtf_far_from_focus_f50|MTF (one wavelength), cutoff frequency, every field": {
-"delta": 0.1320133047982397,
+"delta": 0.06574748772802952,
 "result": "match",
 "route_b": 2.0
 },
 "raycrafter|from_raycrafter/mtf_far_from_focus_f50|MTF (one wavelength), every field": {
-"delta": 0.009393958776222844,
-"result": "partial",
+"delta": 0.0025500322675944265,
+"result": "match",
 "route_b": 0.005
 },
 "raycrafter|from_raycrafter/mtf_far_from_focus_f50|RMS spot against focus, every field": {
@@ -10438,23 +10438,23 @@
 "route_b": 0.0001
 },
 "raycrafter|from_raycrafter/plate_tilt_45deg_about_y|MTF (all wavelengths), cutoff frequency, every field": {
-"delta": 0.9829668425308968,
+"delta": 0.06643130991355051,
 "result": "match",
 "route_b": 2.0
 },
 "raycrafter|from_raycrafter/plate_tilt_45deg_about_y|MTF (all wavelengths), every field": {
-"delta": 0.0054057287689529,
-"result": "partial",
+"delta": 0.0026939224015431473,
+"result": "match",
 "route_b": 0.005
 },
 "raycrafter|from_raycrafter/plate_tilt_45deg_about_y|MTF (one wavelength), cutoff frequency, every field": {
-"delta": 0.9829668425308968,
+"delta": 0.06643130991355051,
 "result": "match",
 "route_b": 2.0
 },
 "raycrafter|from_raycrafter/plate_tilt_45deg_about_y|MTF (one wavelength), every field": {
-"delta": 0.0054057287689529,
-"result": "partial",
+"delta": 0.0026939224015431473,
+"result": "match",
 "route_b": 0.005
 },
 "raycrafter|from_raycrafter/plate_tilt_45deg_about_y|Plate: RMS spot radius": {

@@ -13,18 +13,5 @@
   0.5876
  ],
  "findings": [],
- "lede": "Zemax traces the export as RayCrafter does (rays to 1e-15 mm). The MTF Fails: it is 0.056 from Zemax's Huygens MTF. That curve is itself 0.054 from the exact one for this ideal lens (h/R, <a href=\"https://github.com/raycrafter-optical-design/raycrafter/issues/558\">raycrafter #558</a>), so it does not settle which is right; the f/50 design does. A run with a finer pupil is awaited.<!--more-->Zemax's Huygens MTF has its first minimum at 1.91 cycles/mm (h/f gives 1.89, h/R 1.77) and its second at 3.31 (its FFT MTF's is at 3.49), and its minima are shallower than the FFT MTF's. The MTF rows are scored against Zemax's Huygens MTF (evaluation #260); its FFT MTF, which keeps h/f, is 0.062 away. Strehl ratio: Zemax 0.000, RayCrafter 0.00024 (exact, for 13.9 waves of defocus, 3.5e-05).",
- "not_working": [
-  {
-   "what": "RayCrafter: MTF.",
-   "cause": "RayCrafter's MTF is 0.056 from Zemax's Huygens MTF, which is itself 0.054 from the exact curve; no grid tried in a model of it gives Zemax's curve. A run with a finer pupil will show whether sampling is the cause (<a href=\"https://github.com/raycrafter-optical-design/evaluation/issues/260\">evaluation #260</a>, <a href=\"https://github.com/raycrafter-optical-design/raycrafter/issues/567\">raycrafter #567</a>).",
-   "ref": "evaluation #260",
-   "rows": {
-    "raycrafter": [
-     "MTF (one wavelength), every field",
-     "MTF (all wavelengths), every field"
-    ]
-   }
-  }
- ]
+ "lede": "Zemax traces the export as RayCrafter does (rays to 1e-15 mm). RayCrafter's MTF is 0.014 from Zemax's Huygens MTF, and the row reads Zemax unsure, as Zemax's FFT MTF is 0.050 from its own Huygens MTF. Zemax's curve is itself 0.017 from the exact one for this ideal lens; with a coarser grid it was 0.054 away. RayCrafter is within 0.003 of the exact one.<!--more-->The exact curve is that of 13.9 waves of defocus on the reference sphere (h/R, <a href=\"https://github.com/raycrafter-optical-design/raycrafter/issues/558\">raycrafter #558</a>). Its FFT MTF, which keeps h/f, is 0.062 from RayCrafter's. Strehl ratio: Zemax 0.000, RayCrafter 0.00024 (exact, 3.5e-05)."
 }

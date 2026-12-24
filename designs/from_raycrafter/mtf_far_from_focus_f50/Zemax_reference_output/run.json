@@ -2,8 +2,8 @@
  "design": "mtf_far_from_focus_f50",
  "zmx": "mtf_far_from_focus_f50.zmx",
  "zmx_sha256": "f9ab4bb5824b749f32d19c44df04246c91df8d85ca4d3db735e97edc06b0f594",
- "date": "2026-12-23",
- "time": "18:16",
+ "date": "2026-12-24",
+ "time": "01:30",
  "versions": {
   "zospy": "2.2.0",
   "opticstudio": "24.1.3"
@@ -30,9 +30,9 @@
    "huygens_image": "S_128x128",
    "huygens_image_delta_um": 4,
    "huygens_mtf": true,
-   "huygens_mtf_pupil": "S_128x128",
-   "huygens_mtf_image": "S_256x256",
-   "huygens_mtf_image_delta_um": 8,
+   "huygens_mtf_pupil": "S_512x512",
+   "huygens_mtf_image": "S_512x512",
+   "huygens_mtf_image_delta_um": 10,
    "mtf_max_per_mm": 34,
    "focus_range_mm": 10,
    "skip": [

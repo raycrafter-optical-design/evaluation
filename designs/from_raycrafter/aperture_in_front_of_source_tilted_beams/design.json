@@ -28,13 +28,11 @@
    }
   },
   {
-   "what": "RayCrafter: MTF and Strehl ratio (Partial).",
-   "cause": "Not located. Part of it is raycrafter #558 (the MTF on the reference sphere, against Zemax's FFT MTF); the rest is being investigated in <a href=\"https://github.com/raycrafter-optical-design/evaluation/issues/275\">evaluation #275</a>. This design tests the import, which matches.",
+   "what": "RayCrafter: Strehl ratio (Partial).",
+   "cause": "Not located. On the axis Zemax disagrees with itself: 0.468 from its Huygens PSF, 0.4537 from its Wavefront Map; RayCrafter gives 0.4513. A finer pupil did not change that (<a href=\"https://github.com/raycrafter-optical-design/evaluation/issues/275\">evaluation #275</a>). The MTF matches Zemax's Huygens MTF.",
    "ref": "evaluation #275",
    "rows": {
     "raycrafter": [
-     "MTF (one wavelength), every field",
-     "MTF (all wavelengths), every field",
      "Strehl ratio, every field"
     ]
    }

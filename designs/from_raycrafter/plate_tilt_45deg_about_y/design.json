@@ -15,18 +15,5 @@
  "lede": "A flat plate turned about y, which shifts the beam in x, in a converging beam. Zemax must give RayCrafter's chief ray, spot widths and Zernike astigmatism.",
  "findings": [],
  "compare_plate_tilt": true,
- "export_expected_first_order_warning": true,
- "not_working": [
-  {
-   "what": "RayCrafter: MTF (Partial).",
-   "cause": "RayCrafter's MTF lays the pupil on the reference sphere (<a href=\"https://github.com/raycrafter-optical-design/raycrafter/issues/558\">raycrafter #558</a>), as Zemax's Huygens MTF does, which is now the reference (<a href=\"https://github.com/raycrafter-optical-design/evaluation/issues/260\">evaluation #260</a>). Zemax has not been run for one here yet (<a href=\"https://github.com/raycrafter-optical-design/raycrafter/issues/567\">raycrafter #567</a>), so the row still compares with its FFT MTF, which does not.",
-   "ref": "evaluation #260",
-   "rows": {
-    "raycrafter": [
-     "MTF (one wavelength), every field",
-     "MTF (all wavelengths), every field"
-    ]
-   }
-  }
- ]
+ "export_expected_first_order_warning": true
 }

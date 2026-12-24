@@ -46,4 +46,10 @@ RayCrafter (pin 7d02fc04), tangential then sagittal at three frequencies (cycles
 | 0 | 3.4: 0.687, 0.687 | 8.5: 0.220, 0.220 | 17: 0.044, 0.044 | 31.8 |
 
 **Pass:** RayCrafter within 0.01 of Zemax's Huygens MTF at every frequency of every field, and the
-cutoff within 1 %. **Not yet run with these settings.**
+cutoff within 1 %.
+
+**Result, Zemax's run of 2026-12-24: passed** (OpticStudio's own output, no failed step, no warning).
+
+| field | largest MTF difference | cutoff, Zemax and RayCrafter |
+|---|---|---|
+| 0 | 0.0026 | 31.75, 31.78 (0.07 %) |
