@@ -16,7 +16,10 @@ Zemax's output holds no ray positions at the surfaces (``rays_at_image.csv`` is 
 ``surfaces.csv`` only the extents), so Zemax's ray is the one RayCrafter traces from the same
 pupil point with the inset undone: the outermost ring on the stop's edge, as Zemax puts it. That
 reproduces what ``surfaces.csv`` holds of Zemax's own trace (``sct_8in_f10_flat_corrector``:
-0 / 37 / 56 / 60 rays stopped at the first surfaces at 0.25 deg, as Zemax counts them).
+0 / 37 / 56 / 60 rays stopped at the first surfaces at 0.25 deg, as Zemax counts them). It is
+not exact everywhere (on some objectives it stops a few more rim points than Zemax does), so a
+point is left out only where that model gives Zemax's own verdict: undoing the inset must be
+what turns RayCrafter's verdict into Zemax's.
 Where RayCrafter does not aim at the stop (the fields do not fill it, or a light guide sets
 the light), it has no inset and nothing is left out.
 """
@@ -119,7 +122,9 @@ def grazing_points(
 
     The rim is that of the surface at which the stopping program stops the point (Zemax:
     ``zemax_like``'s first stop; RayCrafter: its own). The distance is of each program's ray to
-    that rim, outside or inside. A point is left out only if both are at most ``inset_mm``.
+    that rim, outside or inside. A point is left out only if both are at most ``inset_mm``, and
+    ``zemax_like`` stops or passes it as Zemax does (otherwise the model of Zemax's ray is not
+    Zemax's there, and the inset is not shown to be the cause).
 
     Parameters
     ----------
@@ -144,12 +149,15 @@ def grazing_points(
     # Zemax's own verdict decides whether it stops; the surface comes from its rays.
     zemax_stop = np.where(zemax_through, -1, theirs_stop)
     differ = (ours_stop >= 0) != (~zemax_through)
+    # The model of Zemax's ray gives Zemax's own verdict.
+    modelled = (theirs_stop >= 0) == ~zemax_through
     grazing = np.zeros(len(zemax_through), dtype=bool)
     if inset_mm <= 0.0:
         return grazing
     surface = np.where(zemax_through, ours_stop, zemax_stop)  # that of the program that stops
-    for number in np.unique(surface[differ & (surface >= 0)]):
-        rows = np.flatnonzero(differ & (surface == number))
+    candidates = differ & modelled
+    for number in np.unique(surface[candidates & (surface >= 0)]):
+        rows = np.flatnonzero(candidates & (surface == number))
         near = np.ones(len(rows), dtype=bool)
         for rays in (raycrafter[number], zemax_like[number]):
             miss = distance_to_rim(rays.aperture, rays.x[rows], rays.y[rows], 2.0 * inset_mm)

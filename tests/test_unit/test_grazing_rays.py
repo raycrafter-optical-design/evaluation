@@ -92,6 +92,14 @@ def test_a_larger_miss_in_either_program_still_counts():
     assert grazing_points(through, ours, theirs, INSET_MM).tolist() == [True, False, False, True]
 
 
+def test_a_point_whose_modelled_zemax_ray_does_not_give_zemaxs_verdict_still_counts():
+    # RayCrafter stops it 5e-6 mm outside the rim, and the inset undone puts Zemax's ray 3e-6 mm
+    # outside as well: the model says Zemax stops it too, but Zemax passes it. Undoing the inset
+    # does not explain the difference, so it counts.
+    through, ours, theirs = two_rim_traces([RIM_MM + 3e-6], [RIM_MM + 5e-6], [True])
+    assert grazing_points(through, ours, theirs, INSET_MM).tolist() == [False]
+
+
 def test_a_ray_near_a_different_rim_still_counts():
     # Zemax's ray is 6.7e-7 mm outside the first rim and stopped there; RayCrafter's ray is 1 mm
     # inside it. It is also, in the second surface's axes, 1e-6 mm from the second rim, but that
