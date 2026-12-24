@@ -7,10 +7,11 @@ how far it can be trusted as a reference (evaluation #84, #86 and #260).
   Huygens MTF does not: it takes the pupil index as linear in the direction cosine, and it scales
   the frequencies by the rays' own angles (h/f'), not by the reference sphere centred on the image
   (h/R), so it is off where the image is away from the focus (raycrafter #558, evaluation #260).
-  The Huygens MTF is not exact either: it gives each ray of its uniform pupil grid the same amplitude, so it weights the pupil by the density of
-  rays in direction cosine, where conservation of energy gives the square root of it (log,
-  2026-12-04, review of round 4). Where that density varies strongly (a high-NA ideal lens) the
-  difference from it overstates RayCrafter's; the note says so. Where the pupil mapping is uneven and there is no
+  The Huygens MTF is not exact either: it gives each ray of its uniform pupil grid the same
+  amplitude, so it weights the pupil by the density of rays in direction cosine, where
+  conservation of energy gives the square root of it (log, 2026-12-04, review of round 4). Where
+  that density varies strongly (a high-NA ideal lens) the difference from it overstates
+  RayCrafter's; the note says so. Where the pupil mapping is uneven and there is no
   Huygens MTF, or only one whose grid is too coarse or too small (``huygens_trust``: a window under
   twice the spot, a frequency step over 10 cycles/mm), the interim rule holds: a difference
   beyond the Fail threshold is Partial, with the cause and the number. That threshold is fixed: a
