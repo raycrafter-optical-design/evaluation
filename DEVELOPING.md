@@ -199,6 +199,8 @@ evaluation_tools/
                              surface (raycrafter #525, #201, #195)
     defocus_mtf_designs.py   an ideal lens with the image 7 mm beyond focus, f/10 and f/50 (raycrafter #558): their
                              .raycrafter (run to rebuild them)
+    rectangular_opening_designs.py   a rectangular aperture and a rectangular glass block in a wide beam (raycrafter
+                             #23): its .raycrafter (run to rebuild it)
     source_plane_designs.py  a source plane on a cage cube's entry face, the beams in water (with and without a filled
                              stop), and an aperture in front of the source plane (raycrafter #552): their .raycrafter
     zmx_round_trip.py        RayCrafter's import of the exported .zmx against Zemax, at Zemax's pupil points: chief rays,

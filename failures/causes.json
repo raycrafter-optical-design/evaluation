@@ -12,6 +12,7 @@
   "evaluation #235": {"name": "ray slopes of US02158507-1", "kind": "under investigation"},
   "evaluation #253": {"name": "geometric MTF inside the pass, over the match limit", "kind": "under investigation"},
   "evaluation #256": {"name": "the depth of the MTF's first null at 1 degree (sagittal 3 c/mm)", "kind": "under investigation"},
+  "evaluation #260": {"name": "MTF scored against Zemax's FFT MTF; RayCrafter's follows the reference sphere, as its Huygens MTF", "kind": "definition"},
   "evaluation #263": {"name": "Zemax's FFT MTF: linear pupil mapping", "kind": "zemax"},
   "evaluation #264": {"name": "MTF on a curved image", "kind": "under investigation"},
   "evaluation #265": {"name": "MTF of mirror telescopes", "kind": "under investigation"},

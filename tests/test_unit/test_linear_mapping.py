@@ -90,3 +90,15 @@ def test_the_visible_note_is_short():
     for design in linear_mapping.FORCED_MAPPING:
         note = summary_of(linear_mapping.note_for(design, RESULTS))
         assert len(note) <= 400, design
+
+
+def test_a_difference_grown_past_the_one_tested_has_no_note():
+    # raycrafter #558 moved the fold designs' MTF (evaluation #260): the test of evaluation #141,
+    # "from 0.0156 to 0.0069", was of another row, whatever its kind.
+    def results(difference):
+        mtf = {"tangential": difference, "sagittal": 0.001}
+        field = {"field": 2.0, "mtf": mtf, "pupil_mapping_residual": 0.0093}
+        return {"field_unit": "deg", "fields": [field]}
+
+    assert "0.0156" in linear_mapping.note_for("fold_clipping_mirror", results(0.0156))
+    assert linear_mapping.note_for("fold_clipping_mirror", results(0.050)) == ""

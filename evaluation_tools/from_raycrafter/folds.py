@@ -143,8 +143,13 @@ def is_spider_of_body(surface: dict, surfaces: list[dict]) -> bool:
 
 
 def is_open_aperture(element: dict) -> bool:
-    """Whether an element is an aperture with no opening size: it stops no light."""
-    return element.get("type") == "aperture" and element.get("diameter_mm") is None
+    """Whether an element is an aperture with no opening size, round or rectangular: it stops no
+    light."""
+    return (
+        element.get("type") == "aperture"
+        and element.get("diameter_mm") is None
+        and element.get("rectangle_mm") is None
+    )
 
 
 def first_element(project: dict) -> dict | None:

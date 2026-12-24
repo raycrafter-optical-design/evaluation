@@ -284,17 +284,19 @@ def project_surfaces(project: dict) -> list[dict[str, Any]]:
         conics = [each.get("conic", 0.0) for each in own]
         # A part with a size for each face (a catalogue objective's surfaces, raycrafter #318)
         # is exported with those sizes; a face without one has the part's clear diameter.
-        semi_diameters = [
-            diameter / 2 if each.get("semi_aperture_mm") is None else each["semi_aperture_mm"]
-            for each in own
-        ]
+        if element.get("rectangle_mm"):
+            # Zemax's semi-diameter of a rectangular lens is the circle round its corners. A
+            # rectangular window or aperture has no diameter in the project (raycrafter #23).
+            semi_diameters = [None] * len(own)
+        else:
+            semi_diameters = [
+                diameter / 2 if each.get("semi_aperture_mm") is None else each["semi_aperture_mm"]
+                for each in own
+            ]
         if folds.is_curved_mirror(element) and element.get("shape") != "round":
             # Zemax's semi-diameter of a rectangle or ellipse is no measure of it; its outline
             # is compared among the mirrors (``folds.compare_mirrors``).
             semi_diameters = [None]
-        if element.get("rectangle_mm"):
-            # Zemax's semi-diameter of a rectangular lens is the circle round its corners.
-            semi_diameters = [None] * len(own)
         if element.get("flipped"):
             radii = [None if radius is None else -radius for radius in reversed(radii)]
             x_radii = [None if radius is None else -radius for radius in reversed(x_radii)]

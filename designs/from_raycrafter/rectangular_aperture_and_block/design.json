@@ -1,0 +1,17 @@
+{
+ "name": "rectangular_aperture_and_block",
+ "group": "stops_clipping",
+ "title": "Rectangular aperture and glass block in a wide beam",
+ "summary": "A collimated 30 mm beam at 587.6 nm, 0 and 8 degrees (in y), through a 20 x 12 mm aperture and a 14 x 25 mm N-BK7 block 25 mm thick, focused by an ideal lens (f = 100 mm).",
+ "tests": "Rectangular apertures and windows, exported as SQAP (raycrafter #23). The aperture cuts the beam in y and the block cuts it in x: Zemax must stop the same rays, and its MTF must be that of a 14 x 12 mm opening.",
+ "raycrafter_issues": [
+  23
+ ],
+ "raycrafter_project": "rectangular_aperture_and_block.raycrafter",
+ "zmx": "rectangular_aperture_and_block.zmx",
+ "wavelengths_um": [
+  0.5876
+ ],
+ "lede": "Awaiting a Zemax run. A rectangular aperture and a rectangular glass block, each exported as SQAP: Zemax must cut the beam where RayCrafter does. The expected numbers are in zemax_analyses.md.",
+ "findings": []
+}

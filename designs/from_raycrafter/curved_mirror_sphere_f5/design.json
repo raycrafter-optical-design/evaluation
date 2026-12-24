@@ -13,7 +13,7 @@
  "wavelengths_um": [
   0.55
  ],
- "lede": "A concave spherical mirror at F/5, traced unfolded by RayCrafter and by real reflection in Zemax. Since raycrafter #390 both stop the same 37 rays at the rim off axis, and rays and spots match (0.0627825 mm on axis). Off axis the RMS wavefront matches at the nodes of Zemax's Wavefront Map. MTF Partial (0.0061). The geometric MTF is within 0.0088 of Zemax's re-run (Partial; the 0.03 pass holds).<!--more-->Off axis, the gap seen before in the RMS wavefront came from the Wavefront Map's sampling of the cut pupil. At 0.5 deg the aberrations are too large for a diffraction calculation: RayCrafter bounds the Strehl ratio (below 0.35; Zemax 0.031, Match, raycrafter #551) and gives its geometric MTF, within 0.0088 of Zemax's re-run Geometric MTF at every field.",
+ "lede": "A concave spherical mirror at F/5, traced unfolded by RayCrafter and by real reflection in Zemax. Since raycrafter #390 both stop the same 37 rays at the rim off axis, and rays and spots match (0.0627825 mm on axis). Off axis the RMS wavefront matches at the nodes of Zemax's Wavefront Map. MTF Partial (0.0063). The geometric MTF is within 0.0088 of Zemax's re-run (Partial; the 0.03 pass holds).<!--more-->Off axis, the gap seen before in the RMS wavefront came from the Wavefront Map's sampling of the cut pupil. At 0.5 deg the aberrations are too large for a diffraction calculation: RayCrafter bounds the Strehl ratio (below 0.35; Zemax 0.031, Match, raycrafter #551) and gives its geometric MTF, within 0.0088 of Zemax's re-run Geometric MTF at every field.",
  "findings": [],
  "compare_seidel": true,
  "not_working": [

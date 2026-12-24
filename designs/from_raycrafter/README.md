@@ -244,11 +244,17 @@ rebuilds them, with a RayCrafter that has catalogue cylinders on `PYTHONPATH` un
 
 `mtf_far_from_focus_f10` and `mtf_far_from_focus_f50` (added 2026-12-23, raycrafter #558, group "Diffraction MTF far
 from focus") are an ideal f = 100 mm lens, the stop, under a collimated 10 or 2 mm beam at 587.6 nm, the image
-plane 7 mm beyond the focus. RayCrafter scales the MTF's frequency axis by the rays' angles (h/f); the reference
+plane 7 mm beyond the focus. RayCrafter scaled the MTF's frequency axis by the rays' angles (h/f) before #558; the reference
 sphere centred on the image plane, 107 mm from the lens, gives h/R, 1.07 times smaller. Zemax's Huygens MTF
 decides; each `zemax_analyses.md` has both curves. Run in Zemax on 2026-12-23: at f/50 Zemax's Huygens MTF
 follows h/R (cutoff 31.7 cycles/mm, not 34.0), at f/10 neither curve; its FFT MTF follows h/f at both.
 `python -m evaluation_tools.from_raycrafter.defocus_mtf_designs` rebuilds their projects.
+
+`rectangular_aperture_and_block` (added 2026-12-23, raycrafter #23, group "Stops and clipping") is a 20 x 12 mm
+rectangular aperture and a 14 x 25 mm N-BK7 block in a collimated 30 mm beam, then an ideal f = 100 mm lens. The
+aperture cuts the beam in y and the block cuts it in x (`SQAP`), so Zemax checks both rectangles and which way round
+each is. `python -m evaluation_tools.from_raycrafter.rectangular_opening_designs` rebuilds its project.
+Not yet run in Zemax.
 
 ```
 <name>/
