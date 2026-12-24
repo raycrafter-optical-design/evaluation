@@ -42,3 +42,16 @@ not a pass.** The Paraxial surface's row is reported, not scored: OpticStudio's 
 surfaces its Seidel analysis does not describe adequately, and earlier runs print "Surface N is an unsupported type"
 and zeros for it. A nonzero row would not be a failure of RayCrafter's trace, but it is named on the page and
 changes the sums as printed; the sums are compared with the Paraxial rows left out as well as in.
+
+## Settings asked for in the investigate round ([evaluation #266](https://github.com/raycrafter-optical-design/evaluation/issues/266))
+
+Zemax's Huygens MTF is asked for ([evaluation #266](https://github.com/raycrafter-optical-design/evaluation/issues/266)), on a 512 x 512 pupil and a 512 x 512 image of 2.0 um pixels (a 1.02 mm
+window, 3 times the 3 degree spot's diameter; Nyquist 250 cycles/mm), and the Huygens PSF on a 256 x 256 pupil (was 128).
+`mtf_max_per_mm` is 100 (0 left Zemax its own default, 99; the cutoff is 96).
+
+Prediction: **MTF** RayCrafter within 0.005 of Zemax's Huygens MTF at 0 and 3 degrees; if not, RayCrafter's pupil on the
+reference sphere (raycrafter #558) is in question for this design. **Strehl** ([evaluation #288](https://github.com/raycrafter-optical-design/evaluation/issues/288)'s note): 0.4969 under Auto (0.5040 if
+Zemax's integral were spherical), against 0.507 now and 0.4902 to 0.4924 converged from Zemax's own OPD. If it stays near
+0.507 the gap is in Zemax's Huygens method; if it moves towards 0.49 it was the sampling.
+
+**Not yet run with these settings.**

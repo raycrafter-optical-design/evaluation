@@ -16,7 +16,7 @@
  },
  "sampling": {
   "ray_rings": 12,
-  "fft_pupil": "S_256x256",
+  "fft_pupil": "S_512x512",
   "wavefront_map": "S_64x64",
   "huygens_pupil": "S_128x128",
   "huygens_image": "S_128x128",
@@ -26,7 +26,8 @@
    1.5
   ],
   "mtf_max_per_mm": 390.0,
-  "focus_range_mm": 0.2
+  "focus_range_mm": 0.2,
+  "zernike_pupil": "S_256x256"
  },
  "image_simulation": {
   "reason": "A chessboard's image beside RayCrafter's image simulation (evaluation #176): the design forms an image."

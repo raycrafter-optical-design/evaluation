@@ -32,3 +32,15 @@ At 10 degrees a term that did not reach the file shows as y = 16.973174 mm (no r
 
 The file opens without an error, the chief ray's height is within 1e-5 mm, and the RMS spot radius is within 0.5 %, for
 each field.
+
+## Settings asked for in the investigate round ([evaluation #264](https://github.com/raycrafter-optical-design/evaluation/issues/264))
+
+Zemax's Huygens MTF is asked for ([evaluation #264](https://github.com/raycrafter-optical-design/evaluation/issues/264), [raycrafter #570](https://github.com/raycrafter-optical-design/raycrafter/issues/570)), on a 512 x 512 pupil and a
+512 x 512 image of 2.5 um pixels: a 1.28 mm window (9 times the 10 degree spot's diameter, frequency step 0.78 cycles/mm,
+Nyquist 200 cycles/mm). `mtf_max_per_mm` is 180 (0 left Zemax its own default, which was also 180).
+
+Prediction: with raycrafter #570 pinned, RayCrafter is within about 0.006 of Zemax's Huygens MTF at 0, 5 and 10 degrees;
+as it is now (pin 1e2e4e03) about 0.02 off in the tangential at 10 degrees and 0.003 at 5. If Zemax's Huygens MTF agrees
+with RayCrafter as it is now, the tangent-plane finding is wrong for this design: reopen it.
+
+**Not yet run with these settings.**

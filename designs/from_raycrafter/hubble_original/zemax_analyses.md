@@ -42,3 +42,11 @@ The primary as flown (conic -1.013236, Table E-2), with the spherical aberration
 - Diffraction encircled energy at the two radii within 0.02.
 - Seidel S_I sum within 2 % (of its value without the mirrors' difference: for the corrected primary it is near zero, so within 0.01 waves' worth).
 - The standard set (spot, wavefront, Strehl, MTF, encircled energy) within the usual tolerances of the comparison pages.
+
+## Settings asked for in the investigate round ([evaluation #265](https://github.com/raycrafter-optical-design/evaluation/issues/265))
+
+Zemax's Huygens MTF is asked for on a 512 x 512 pupil and a 512 x 512 image of 6.5 um pixels (a 3.3 mm window, 4.7 times the largest spot's diameter; Nyquist 77 cycles/mm, above the design's `mtf_max_per_mm`). (`mtf_max_per_mm` 76; [evaluation #265](https://github.com/raycrafter-optical-design/evaluation/issues/265).) The FFT MTF stays as it was, so the two can be compared: Zemax's frequency axis is short by 0.435 % on axis.
+
+Prediction (evaluation #265): each field's Huygens MTF is within about 0.003 of RayCrafter's MTF at 385 rays across the pupil (the Newtonian's axis with its vanes included; at 129 rays the coma fields can be up to about 0.005 further off). If a Huygens MTF is more than 0.005 from RayCrafter on axis, the causes found do not account for that design: reopen it.
+
+**Not yet run with these settings.**

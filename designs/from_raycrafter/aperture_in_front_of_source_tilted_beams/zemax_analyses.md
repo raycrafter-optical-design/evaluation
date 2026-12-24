@@ -72,3 +72,12 @@ cutoff within 1 %.
 | 0 | 0.0024 | 55.56, 55.36 (0.36 %) |
 | 4 | 0.0027 | 55.56, 55.20 (0.64 %) |
 | 8 | 0.0035 | 55.56, 55.18 (0.67 %) |
+
+## Settings asked for in the investigate round ([evaluation #275](https://github.com/raycrafter-optical-design/evaluation/issues/275))
+
+The Huygens PSF is asked for on a 1024 x 1024 pupil (was 256 x 256) ([evaluation #275](https://github.com/raycrafter-optical-design/evaluation/issues/275), item 2); the Huygens MTF keeps its own grid.
+
+Prediction: Zemax's on-axis Huygens Strehl (0.468 now; converged 0.4541, its Wavefront Map 0.4537) moves towards 0.454; if it
+does, the rim sampling of the Huygens PSF is confirmed. The Huygens-or-Wavefront-Map scoring decision does not depend on it.
+
+**Not yet run with these settings.**

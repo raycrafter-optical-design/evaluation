@@ -102,3 +102,12 @@ Up to 190 waves across the pupil radius need 2048 x 2048 pupil points for the MT
 RayCrafter dev 54b0ced7 (with #551): its geometric MTF is within 0.0041, 0.0056, 0.0041 and 0.0115
 of Zemax's Geometric MTF at 0, 0.5, 1 and 2 degrees, so the pass holds (the row is Partial against
 the MTF's 0.005 match limit, at 2 degrees, sagittal). Scored at Zemax's own frequencies (its `geometric_mtf.txt`) since evaluation #256; against its plot series it was 0.0027, 0.0036, 0.0027 and 0.0066.
+
+## Settings asked for in the investigate round ([evaluation #256](https://github.com/raycrafter-optical-design/evaluation/issues/256))
+
+Zemax's Geometric MTF is asked for on a 1024 x 1024 pupil (was 128 x 128), the optional item of [evaluation #256](https://github.com/raycrafter-optical-design/evaluation/issues/256).
+
+Prediction: if the sampling was the cause, Zemax gives about 0.006 at 1.9 cycles/mm and 0.014 at 1.8 (against 0.0007 and
+0.0099 now).
+
+**Not yet run with these settings.**

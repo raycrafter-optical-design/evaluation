@@ -31,8 +31,8 @@
    "strehl_vs_field"
   ],
   "huygens_mtf": true,
-  "huygens_mtf_pupil": "S_512x512",
-  "huygens_mtf_image": "S_512x512",
-  "huygens_mtf_image_delta_um": 2.5
+  "huygens_mtf_pupil": "S_1024x1024",
+  "huygens_mtf_image": "S_1024x1024",
+  "huygens_mtf_image_delta_um": 1.25
  }
 }
