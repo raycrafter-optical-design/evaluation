@@ -116,6 +116,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
 
 from evaluation_tools.blackbox.prepare_box import Probe, unfold_before_box  # noqa: E402
 from evaluation_tools.from_raycrafter.export_record import RECORD_FILE  # noqa: E402
+from evaluation_tools.from_zemax import zemax_box_check  # noqa: E402
 from evaluation_tools.from_zemax import zemax_inserted_surfaces as inserted_surfaces  # noqa: E402
 from evaluation_tools.from_zemax.duplicate_fields import (  # noqa: E402
     distinct_field_numbers,
@@ -771,6 +772,8 @@ def do_own_fields(run: Run, source: Path, name: str) -> None:
     system = open_design(run, source)
     if name == "as_exported":
         check_as_expected(run, system)
+        if has_spliced_box(run.settings):
+            zemax_box_check.check_boxes_read(run, system, name)
     elif [f["y"] for _, f in numbered_fields_of_file(system)] != run.settings[name]["fields_y"]:
         run.warn(f"{name}: the fields are {system['fields']}")
     wanted_um = run.settings[name].get("wavelengths_um")

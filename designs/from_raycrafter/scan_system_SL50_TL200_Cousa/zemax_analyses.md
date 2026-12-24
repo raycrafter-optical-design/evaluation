@@ -1,0 +1,105 @@
+# Zemax analyses: galvo pair, SL50-2P2, TL200-2P2 and Cousa
+
+What Zemax is asked for and why. The settings are in `zemax_analyses.json`. A person runs
+`evaluation_tools/from_zemax/make_zemax_reference.py` (`RUN_ZEMAX.md` beside it), which writes
+`Zemax_reference_output/`. Not yet run.
+
+## The design
+
+Two ScannerMAX Saturn 5B-5mm galvo mirrors (the fast one, then the slow one, 8.7 mm apart along
+the path, each turning the light by 90 degrees), then three vendors' black boxes: a Thorlabs
+SL50-2P2 scan lens (f = 50 mm), a Thorlabs TL200-2P2 tube lens (f = 200 mm) **turned round**
+(used from its focus side, so that the light leaves it collimated), and Pacific Optica's Cousa
+objective (EFL 20 mm, NA 0.5). A 4.9 mm Gaussian beam (fill factor 1) at 920 nm; each galvo scans
+-10 to +10 degrees (optical). The 11 scan positions (fast, slow) are (-10, -10 / 0 / +10),
+(0, -10 / -5 / 0 / +5 / +10) and (+10, -10 / 0 / +10): the export writes each as a Zemax
+configuration (the same as `xy_galvos_close_coupled`). The scan lens and tube lens magnify the
+beam 4 times, so it fills the Cousa's 10 mm back aperture (19.6 mm across), at 1/4 of the scan angle.
+
+## What is tested
+
+A RayCrafter bench with three vendors' black boxes behind a scanner is exported and traced by
+Zemax with the vendors' own files. RayCrafter cannot write a black box to a `.zmx`, so the exported
+file has three flat surfaces in each box's place, and `make_zemax_reference.py` replaces each set
+by the vendor's input plane, black-box surface and output plane before Zemax loads the file
+(`black_box_splice.py`). The boxes are RayCrafter's packaged surrogates in RayCrafter's numbers and
+the vendors' real boxes in Zemax's: how well do the surrogates behave one behind another, with the
+tube lens turned round, and with the beam scanned by two galvos?
+
+- **SL50-2P2**: the vendor's "Forward" file (`designs/blackbox/SL50-2P2/vendor/`). Its back
+  aperture plane is 37.837 mm in front of the box, which puts it between the two galvos' mirrors
+  on the bench (19.8 mm along the path, the mirrors at 15.4 and 24.1 mm): the gap from the second
+  mirror to it is -4.349 mm in the file, as the Cousa's -1 mm in front of its box.
+- **TL200-2P2, turned round**: RayCrafter's surrogate is of Thorlabs' "Reverse" file (collimated
+  light in, focus behind), and a box turned round on the bench is its inverse. Zemax is given the
+  "Forward" file of the same lens (`designs/blackbox/TL200-2P2/vendor/`, `TL200-2P2_BB.ZMX`, its
+  box `TL200-2P2.ZBB`), which is that lens used from the focus side: its black-box surface is where
+  the light enters (the placeholder has no gap before it: the vendor's object surface is moved
+  onto it), and the box is 38.55 mm long in both files. The first row of the page for this box
+  is therefore whether the inverse of the Reverse surrogate is the Forward box.
+- **Cousa**: as in `cousa_with_*_scan_engine` (`designs/blackbox/Cousa/vendor/`), with its 10 mm
+  stop on the back aperture plane.
+
+The image plane is where the bench has it, 20.4 mm behind the Cousa, not at Zemax's best focus.
+
+## Expected (RayCrafter at the pin)
+
+| Scan position (fast, slow) | Light through | RMS wavefront | Strehl |
+|---|---|---|---|
+| (0, 0) | 88.8 % | 0.188 waves | 0.2265 |
+| (0, -5), (0, +5) | 87.9 %, 87.4 % | 0.185, 0.186 waves | 0.233, 0.228 |
+| (0, -10), (0, +10) | 84.6 %, 83.0 % | 0.183, 0.173 waves | 0.240, 0.280 |
+| (-10, 0), (+10, 0) | 83.4 %, 83.6 % | 0.180, 0.180 waves | 0.257, 0.258 |
+| (+-10, +-10), four corners | none | none | none |
+
+The four corners are outside the SL50-2P2 surrogate's fitted field (sine of the angle 0.2385; the
+corner beam is at 0.2420): RayCrafter stops every ray there. Zemax's box has no such limit written
+in it, so those four positions may differ strongly (rays stopped; no numbers in RayCrafter to
+compare). This is a finding about the surrogate, not a fault of the run.
+
+## How to run it, and what counts as a pass
+
+On the Zemax PC, in `evaluation_tools/from_zemax` (RUN_ZEMAX.md, "Three vendors' black boxes behind a
+scanner"):
+
+```
+uv run make_zemax_reference.py scan_system_SL50_TL200_Cousa --list      # what it will do; no Zemax needed
+uv run make_zemax_reference.py scan_system_SL50_TL200_Cousa
+```
+
+(`--pending` does the same while nothing else is waiting.) The script needs the vendors' files in
+the three black-box designs' `vendor/` folders (SL50-2P2's and TL200-2P2's archives, the Cousa
+download; the Cousa's SHA-256 checked); it stops, saying where to download them, if one is not
+there. It unpacks each archive with Zemax's own tool, which places the boxes `SL50-2P2.ZBB`,
+`TL200-2P2.ZBB` (new: the Forward box) and `Cousa_BlackBox.ZBB` in Zemax's `BlackBoxes` folder
+(one of the same name already there is kept, not replaced, and refused if it differs), splices the
+vendors' surfaces into the exported file in a temporary folder, and gives *that* to Zemax. It
+writes `Zemax_reference_output/` (and `run.json`, which records each vendor file, the boxes Zemax
+traced and the SHA-256 of the file it was given).
+
+A pass is a run in which:
+
+- no step failed, and `run.json` has no warning (a warning means Zemax read the file as other than
+  meant, or that it holds other than three black-box surfaces; both are the first row of the page).
+  The step "as_exported black boxes: status and check rays" is Zemax's own verdict on the loaded
+  file (its status, and a chief ray and four half-pupil rays reaching the image in the first
+  configuration);
+- `as_exported/system.json` has three surfaces of type "Black Box Lens", `SL50-2P2.ZBB`,
+  `TL200-2P2.ZBB` and `Cousa_BlackBox.ZBB`, in that order, and 11 configurations
+  (`as_exported/configurations.csv`); each scanner's `PRAM` is read back in every configuration
+  (a warning if it never changes);
+- `as_exported/fields.csv` has the entrance pupil 7.35 mm (the export's stop is 1.5 times the
+  beam, with Gaussian apodization of factor 2.25: the beam's 4.9 mm is its 1/e^2 width);
+- then `compare_zemax` and `build_summary` give every row of the page Match, or a Partial or Fail
+  that is explained on the page. A Fail against a surrogate is a finding about RayCrafter's
+  surrogate in this system, not a fault of the run.
+
+Expect a long run: 11 configurations, each analysed with the sampling of the Cousa benches (Huygens
+256 x 256, FFT 512 x 512).
+
+## Where to read it in the output
+
+- What Zemax read, and the surfaces it traced (the boxes are surfaces 17, 20 and 23 of the 26): `as_exported/system.json`, `as_exported/prescription.txt`,
+  `as_exported/surfaces.csv`.
+- Each scan position's rays, spot, wavefront, Strehl and MTF: `as_exported/configurations.csv`,
+  `as_exported/rays_at_image.csv` and `as_exported/configuration_<n>/`.

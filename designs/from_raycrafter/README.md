@@ -59,6 +59,13 @@ exported file has a placeholder for it (`from_raycrafter/black_box_export.py`), 
 (`from_zemax/black_box_splice.py`; the vendor's files stay in `designs/blackbox/Cousa/vendor/`,
 never committed).
 
+`scan_system_SL50_TL200_Cousa` (added 2026-12-24, the operator's bench) is a pair of ScannerMAX Saturn 5B-5mm
+galvos in front of three vendors' black boxes: Thorlabs' SL50-2P2 scan lens, its TL200-2P2 tube lens turned
+round, and Pacific Optica's Cousa, at 920 nm, 11 scan positions (a Zemax configuration each). Like the Cousa
+benches above it is listed under the black boxes ("Benches with a vendor's black box") but is a design made in
+RayCrafter. The export has a placeholder for each box; for the box turned round Zemax is given the vendor's
+Forward file of the same lens. Not run in Zemax yet (`zemax_analyses.md` says what is expected).
+
 `objective_olympus_xlumplfln20xw`, `objective_nikon_cfi75_lwd16xw` and `objective_olympus_lumplfln40xw`
 (added 2026-12-08, raycrafter #318, 2p_tissue_phantom #3) are the patent water-immersion objectives of
 RayCrafter's Other catalogue, each with its object in the patent's water and its image at infinity
