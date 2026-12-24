@@ -1,0 +1,477 @@
+diff --git a/optiland/psf/huygens_fresnel.py b/optiland/psf/huygens_fresnel.py
+index 6b913495..1dd1a047 100644
+--- a/optiland/psf/huygens_fresnel.py
++++ b/optiland/psf/huygens_fresnel.py
+@@ -28,6 +28,7 @@ from optiland.psf.base import BasePSF
+ from optiland.psf.huygens_fresnel_strategies import (
+     NumbaSummation,
+     TorchSummation,
++    _require_sphere,
+ )
+ from optiland.wavefront import Wavefront
+ 
+@@ -171,7 +172,10 @@ class ScalarHuygensPSF(BasePSF):
+         self.normalization = normalization
+ 
+         self._summation_strategy = self._create_summation_strategy()
+-        radii = [self.get_data(self.fields[0], wp).radius for wp in self.wavelengths]
++        radii = [
++            _require_sphere(self.get_data(self.fields[0], wp)).radius
++            for wp in self.wavelengths
++        ]
+         self._spectrum = PSFSpectrum(self, radii)
+         self.psf = self._compute_psf()
+ 
+@@ -417,7 +421,7 @@ class ScalarHuygensPSF(BasePSF):
+                 fields=[(0, 0)],
+                 wavelengths=[wavelength_um],
+             )
+-            data = wf.get_data((0, 0), wavelength_um)
++            data = _require_sphere(wf.get_data((0, 0), wavelength_um))
+ 
+         pupil_opd_ideal = be.zeros_like(data.opd)  # ideal case has no OPD
+         image_x, image_y, image_z = image_vertex_grid(self.optic)
+diff --git a/optiland/psf/huygens_fresnel_strategies.py b/optiland/psf/huygens_fresnel_strategies.py
+index bf800ef1..157f126b 100644
+--- a/optiland/psf/huygens_fresnel_strategies.py
++++ b/optiland/psf/huygens_fresnel_strategies.py
+@@ -15,6 +15,7 @@ Kramer Harrison, 2025
+ from __future__ import annotations
+ 
+ from abc import ABC, abstractmethod
++from typing import TYPE_CHECKING
+ 
+ import numpy as np
+ from numba import njit, prange
+@@ -22,6 +23,21 @@ from numba import njit, prange
+ import optiland.backend as be
+ from optiland.backend._torch import loaded_torch
+ 
++if TYPE_CHECKING:
++    from optiland.wavefront.wavefront_data import WavefrontData
++
++
++def _require_sphere(data: WavefrontData) -> WavefrontData:
++    """Return the data if its reference is a sphere, where the sum starts."""
++    if data.reference_center is None:
++        raise ValueError(
++            "The Huygens PSF needs a wavefront on a reference sphere, but this "
++            "one was measured against a plane: either afocal=True was given, or "
++            "the exit pupil is too close to the image. Use FFTPSF with one "
++            "wavelength instead."
++        )
++    return data
++
+ 
+ class HuygensFresnelSummation(ABC):
+     """Abstract base class for Huygens-Fresnel summation strategies."""
+diff --git a/optiland/psf/vectorial_huygens.py b/optiland/psf/vectorial_huygens.py
+index 03dfe1af..07f14df7 100644
+--- a/optiland/psf/vectorial_huygens.py
++++ b/optiland/psf/vectorial_huygens.py
+@@ -15,6 +15,7 @@ from __future__ import annotations
+ 
+ import optiland.backend as be
+ from optiland.psf.huygens_fresnel import ScalarHuygensPSF, image_vertex_grid
++from optiland.psf.huygens_fresnel_strategies import _require_sphere
+ from optiland.wavefront import Wavefront
+ 
+ 
+@@ -133,7 +134,7 @@ class VectorialHuygensPSF(ScalarHuygensPSF):
+                 fields=[(0, 0)],
+                 wavelengths=[wavelength_um],
+             )
+-            data = wf.get_data((0, 0), wavelength_um)
++            data = _require_sphere(wf.get_data((0, 0), wavelength_um))
+ 
+         if data.E_exits is None:
+             raise ValueError(
+diff --git a/optiland/wavefront/_beam_reference.py b/optiland/wavefront/_beam_reference.py
+new file mode 100644
+index 00000000..36bcf9fe
+--- /dev/null
++++ b/optiland/wavefront/_beam_reference.py
+@@ -0,0 +1,80 @@
++"""Checks that the chief-ray reference sphere is large enough for the beam.
++
++The sphere passes through the exit pupil. With the exit pupil at or near the image it
++is smaller than the beam, and a ray that misses it has no optical path to it.
++"""
++
++from __future__ import annotations
++
++from typing import TYPE_CHECKING
++
++import optiland.backend as be
++
++from ._strategy_options import warn_caller
++from .reference_geometry import (
++    PlanarReference,
++    ReferenceGeometry,
++    SphericalReference,
++    TelecentricSphericalReference,
++    _closest_approach,
++)
++
++if TYPE_CHECKING:
++    from optiland._types import BEArrayT
++    from optiland.rays.real_rays import RealRays
++
++
++def missed_by(sphere: SphericalReference, rays: RealRays) -> BEArrayT:
++    """Return a mask of the rays whose line does not meet the sphere.
++
++    Args:
++        sphere: The reference sphere. Every ray misses one of zero radius: it is a
++            point, with no surface to measure a wavefront against.
++        rays: The rays at the image surface. A ray that failed to trace (NaN) does
++            not count as a miss.
++
++    Returns:
++        The mask, one entry per ray.
++    """
++    _, q = _closest_approach(rays, sphere.center)
++    return (q > sphere.radius**2) | ((sphere.radius == 0) & be.isfinite(q))
++
++
++def reference_for_beam(
++    geometry: ReferenceGeometry,
++    chief_ray: RealRays,
++    rays: RealRays,
++    intensity: BEArrayT,
++    field: tuple[float, float],
++) -> ReferenceGeometry:
++    """Use a plane, with a warning, where the beam misses the reference sphere.
++
++    Args:
++        geometry: The reference from the chief ray.
++        chief_ray: The traced chief ray at the image surface.
++        rays: The traced rays at the image surface.
++        intensity: The intensity of the rays. Vignetted rays are not considered.
++        field: The field coordinates, for the warning.
++
++    Returns:
++        The given reference if every ray meets it. Otherwise the plane through the
++        chief-ray image point, normal to the chief ray.
++    """
++    # The radius of the telecentric reference only places the pupil samples. The
++    # sphere it stands for is infinite, so no ray misses it.
++    if not isinstance(geometry, SphericalReference) or isinstance(
++        geometry, TelecentricSphericalReference
++    ):
++        return geometry
++    if not be.any(missed_by(geometry, rays) & (intensity > 0)):
++        return geometry
++
++    radius = float(be.to_numpy(geometry.radius))
++    warn_caller(
++        f"The reference sphere at field {tuple(field)} is too small for the beam: the "
++        f"exit pupil is {radius:.3g} mm from the image point, and some rays miss the "
++        "sphere. The wavefront is measured against a plane instead, as with "
++        "afocal=True."
++    )
++    normal = (chief_ray.L, chief_ray.M, chief_ray.N)
++    return PlanarReference(geometry.center, tuple(c.reshape(()) for c in normal))
+diff --git a/optiland/wavefront/_strategy_options.py b/optiland/wavefront/_strategy_options.py
+index 9f749f3f..6f3f86b3 100644
+--- a/optiland/wavefront/_strategy_options.py
++++ b/optiland/wavefront/_strategy_options.py
+@@ -80,8 +80,17 @@ def warn_unknown_options(
+         else:
+             message += did_you_mean(name, [*sorted(options), *_ANALYSIS_OPTIONS], n=1)
+ 
++    warn_caller(message)
++
++
++def warn_caller(message: str) -> None:
++    """Give a `UserWarning` that points at the caller's own line.
++
++    Args:
++        message: The text of the warning.
++    """
+     # The depth of the call differs between the analyses, so look for the first line
+-    # outside the package: that is the one to correct.
++    # outside the package: that is the one to look at.
+     stacklevel = 1
+     frame = inspect.currentframe()
+     while frame and frame.f_globals.get("__name__", "").startswith("optiland."):
+diff --git a/optiland/wavefront/reference_geometry.py b/optiland/wavefront/reference_geometry.py
+index 7e03262d..cfe2d664 100644
+--- a/optiland/wavefront/reference_geometry.py
++++ b/optiland/wavefront/reference_geometry.py
+@@ -17,6 +17,27 @@ if TYPE_CHECKING:
+     from optiland._types import BEArrayT, RealRaysT
+ 
+ 
++def _closest_approach(
++    rays: RealRaysT, center: tuple[float, float, float]
++) -> tuple[BEArrayT, BEArrayT]:
++    """Return where the line of each ray passes closest to a point.
++
++    Args:
++        rays: The rays at the image surface.
++        center: (x, y, z) coordinates of the point.
++
++    Returns:
++        The signed distance along the ray from its closest approach to its position,
++        and the squared distance of the closest approach from the point.
++    """
++    x, y, z = rays.x - center[0], rays.y - center[1], rays.z - center[2]
++    norm = be.sqrt(rays.L**2 + rays.M**2 + rays.N**2)
++    L, M, N = rays.L / norm, rays.M / norm, rays.N / norm
++    h = L * x + M * y + N * z
++    q = (M * z - N * y) ** 2 + (N * x - L * z) ** 2 + (L * y - M * x) ** 2
++    return h, q
++
++
+ class ReferenceGeometry(ABC):
+     """Abstract base class for reference geometries."""
+ 
+@@ -125,20 +146,11 @@ class SphericalReference(ReferenceGeometry):
+         """
+         R = abs(self._radius)
+ 
+-        x, y, z = (
+-            rays.x - self.center[0],
+-            rays.y - self.center[1],
+-            rays.z - self.center[2],
+-        )
+-        norm = be.sqrt(rays.L**2 + rays.M**2 + rays.N**2)
+-        L, M, N = rays.L / norm, rays.M / norm, rays.N / norm
+-        h = L * x + M * y + N * z
++        h, q = _closest_approach(rays, self.center)
+         if R == 0:
+             # Both roots coincide at h after clamping the discriminant -q.
+             return n_medium * h
+-        q_over_R = (
+-            (M * z - N * y) ** 2 + (N * x - L * z) ** 2 + (L * y - M * x) ** 2
+-        ) / R
++        q_over_R = q / R
+         root = be.sqrt(be.maximum(1 - q_over_R / R, 0))
+         # Retain path_length's clamped discriminant and first-forward-root
+         # convention for rays outside the reference sphere as well.
+diff --git a/optiland/wavefront/strategy.py b/optiland/wavefront/strategy.py
+index 44260aba..cc8ff41c 100644
+--- a/optiland/wavefront/strategy.py
++++ b/optiland/wavefront/strategy.py
+@@ -20,6 +20,7 @@ from ..fields.field_types import (
+     ParaxialImageHeightField,
+     RealImageHeightField,
+ )
++from ._beam_reference import reference_for_beam
+ from ._strategy_options import warn_unknown_options
+ from .reference_geometry import (
+     PlanarReference,
+@@ -289,12 +290,7 @@ class ChiefRayStrategy(ReferenceStrategy):
+         )
+         geometry = self._create_reference_geometry(self._chief_ray)
+ 
+-        # 2. Use relative paths so a large common geometric term cancels
+-        # before floating-point subtraction of chief and sample OPDs.
+-        opd_img_ref = geometry._relative_path_length(self._chief_ray, self.n_image)
+-        opd_ref = self._chief_ray.opd - opd_img_ref
+-
+-        # 3. Trace the full grid of rays for the field
++        # 2. Trace the full grid of rays for the field
+         rays = self.optic.trace(
+             *field,
+             wavelength,
+@@ -303,8 +299,12 @@ class ChiefRayStrategy(ReferenceStrategy):
+             retain_launch=True,
+         )
+         intensity = self.optic.surfaces.intensity[-1, :]
++        geometry = reference_for_beam(geometry, self._chief_ray, rays, intensity, field)
+ 
+-        # 4. Compute OPD for all rays
++        # 3. Compute the OPDs with relative paths, so a large common geometric term
++        # cancels before the chief and sample OPDs are subtracted.
++        opd_img_ref = geometry._relative_path_length(self._chief_ray, self.n_image)
++        opd_ref = self._chief_ray.opd - opd_img_ref
+         opd_img = geometry.path_length(rays, self.n_image)
+         opd = rays.opd - geometry._relative_path_length(rays, self.n_image)
+ 
+@@ -312,7 +312,7 @@ class ChiefRayStrategy(ReferenceStrategy):
+         rays._launch_state = None
+         self._chief_ray._launch_state = None
+ 
+-        # 5. Normalize OPD and calculate pupil coordinates
++        # 4. Normalize OPD and calculate pupil coordinates
+         opd_wv = (opd_ref - opd) / (wavelength * 1e-3)
+         t = opd_img / self.n_image
+         pupil_x = rays.x - t * rays.L
+@@ -334,7 +334,7 @@ class ChiefRayStrategy(ReferenceStrategy):
+         pupil_z = be.where(valid_mask, pupil_z, be.zeros_like(pupil_z))
+         intensity = be.where(valid_mask, intensity, be.zeros_like(intensity))
+ 
+-        # 6. Handle polarization data if available
++        # 5. Handle polarization data if available
+         kwargs = {}
+         prt_matrix = getattr(rays, "p", None)
+         exit_fields = getattr(rays, "get_exit_fields", None)
+diff --git a/optiland/wavefront/wavefront.py b/optiland/wavefront/wavefront.py
+index 6618599e..304ab5c7 100644
+--- a/optiland/wavefront/wavefront.py
++++ b/optiland/wavefront/wavefront.py
+@@ -46,6 +46,8 @@ class Wavefront:
+         strategy (str): The calculation strategy to use. Supported options are
+             "chief_ray", "centroid_sphere", and "best_fit_sphere".
+             Defaults to "chief_ray".
++        afocal (bool): If True, uses a plane as the reference instead of a
++            sphere. Defaults to False.
+         remove_tilt (bool): If True, removes tilt from the OPD data. The
+             piston stays. Defaults to False.
+         **kwargs: Additional keyword arguments passed to the strategy:
+@@ -61,6 +63,10 @@ class Wavefront:
+         `distribution`. For example, if `distribution` is `hexapolar`, `num_rays`
+         specifies the number of rings, whereas when `distribution` is `uniform`, it
+         specifies the total number of rays per axis.
++
++        The "chief_ray" reference sphere passes through the exit pupil. If the exit
++        pupil is so close to the image that a ray misses the sphere, that field is
++        measured against a plane, as with `afocal=True`, and a `UserWarning` says so.
+     """
+ 
+     def __init__(
+diff --git a/tests/wavefront/test_exit_pupil_at_image.py b/tests/wavefront/test_exit_pupil_at_image.py
+new file mode 100644
+index 00000000..914b98d7
+--- /dev/null
++++ b/tests/wavefront/test_exit_pupil_at_image.py
+@@ -0,0 +1,137 @@
++"""The chief-ray reference where the exit pupil is at, or very near, the image."""
++
++from __future__ import annotations
++
++import warnings
++
++import numpy as np
++import pytest
++
++import optiland.backend as be
++from optiland.materials import IdealMaterial
++from optiland.optic import Optic
++from optiland.psf import FFTPSF, HuygensPSF
++from optiland.rays import PolarizationState
++from optiland.wavefront import Wavefront
++from optiland.wavefront._beam_reference import reference_for_beam
++from optiland.wavefront.reference_geometry import (
++    PlanarReference,
++    SphericalReference,
++    TelecentricSphericalReference,
++)
++from tests.utils import assert_allclose
++
++WAVELENGTH = 0.55
++TOO_SMALL = "reference sphere at field .* is too small for the beam"
++
++
++def weak_lens(stop_to_image, clear_radius=None):
++    """A weak negative lens (f = -2000 mm): a 15 mm beam that is nearly collimated.
++
++    The stop follows the lens, so the exit pupil is ``stop_to_image`` from the image.
++    """
++    optic = Optic()
++    optic.surfaces.add(index=0, thickness=np.inf)
++    optic.surfaces.add(
++        index=1,
++        radius=-1000,
++        thickness=2,
++        material=IdealMaterial(1.5),
++        aperture=None if clear_radius is None else 2 * clear_radius,
++    )
++    optic.surfaces.add(index=2, thickness=100 - stop_to_image)
++    optic.surfaces.add(index=3, thickness=stop_to_image, is_stop=True)
++    optic.surfaces.add(index=4)
++    optic.set_aperture("EPD", 15)
++    optic.fields.set_type("angle")
++    optic.fields.add(y=0)
++    optic.fields.add(y=2)
++    optic.wavelengths.add(WAVELENGTH, is_primary=True)
++    return optic
++
++
++def wavefront_data(optic, field=(0, 0), **options):
++    wavefront = Wavefront(optic, [field], [WAVELENGTH], num_rays=6, **options)
++    return wavefront.get_data(field, WAVELENGTH)
++
++
++@pytest.mark.parametrize("field", [(0, 0), (0, 1)])
++@pytest.mark.parametrize("stop_to_image", [0, 0.001, 1, 7])
++def test_sphere_smaller_than_beam_gives_the_plane(
++    set_test_backend, stop_to_image, field
++):
++    optic = weak_lens(stop_to_image)
++    with pytest.warns(UserWarning, match=TOO_SMALL) as caught:
++        data = wavefront_data(optic, field)
++    plane = wavefront_data(optic, field, afocal=True)
++
++    assert caught[0].filename == __file__
++    assert np.isinf(data.radius)
++    assert data.reference_center is None
++    for name in ("opd", "pupil_x", "pupil_y", "pupil_z", "intensity"):
++        assert_allclose(getattr(data, name), getattr(plane, name))
++
++
++def test_opd_does_not_depend_on_where_the_nearby_stop_is(set_test_backend):
++    """The rays are the same, so the edge of the pupil has the same OPD."""
++    for stop_to_image in (0, 1):
++        with pytest.warns(UserWarning, match=TOO_SMALL):
++            data = wavefront_data(weak_lens(stop_to_image))
++        edge = np.argmax(be.to_numpy(data.pupil_x**2 + data.pupil_y**2))
++        assert_allclose(data.opd[edge], -26.86, atol=0.01)
++
++
++@pytest.mark.parametrize("stop_to_image", [10, 60])
++def test_sphere_that_every_ray_meets_is_kept(set_test_backend, stop_to_image):
++    with warnings.catch_warnings():
++        warnings.simplefilter("error", UserWarning)
++        data = wavefront_data(weak_lens(stop_to_image))
++    assert_allclose(data.radius, stop_to_image)
++    distance = be.sqrt(data.pupil_x**2 + data.pupil_y**2 + (data.pupil_z - 102) ** 2)
++    assert_allclose(distance, be.full_like(distance, stop_to_image), atol=1e-9)
++
++
++def test_vignetted_rays_do_not_count(set_test_backend):
++    """The beam is 7.5 mm in radius, but only 4 mm of it gets through the lens."""
++    with warnings.catch_warnings():
++        warnings.simplefilter("error", UserWarning)
++        data = wavefront_data(weak_lens(5, clear_radius=4))
++    assert_allclose(data.radius, 5)
++    assert np.any(be.to_numpy(data.intensity) == 0)
++
++
++def test_infinite_sphere_is_never_replaced(set_test_backend):
++    """The radius of the telecentric reference only places the pupil samples."""
++    optic = weak_lens(1)
++    chief = optic.trace_generic(0, 0, 0, 0, WAVELENGTH)
++    rays = optic.trace(0, 0, WAVELENGTH, 6, "hexapolar")
++    center, radius = (0.0, 0.0, 102.0), 1.0
++
++    infinite = TelecentricSphericalReference(center, radius)
++    assert reference_for_beam(infinite, chief, rays, rays.i, (0, 0)) is infinite
++
++    sphere = SphericalReference(center, radius)
++    with pytest.warns(UserWarning, match=TOO_SMALL):
++        plane = reference_for_beam(sphere, chief, rays, rays.i, (0, 0))
++    assert isinstance(plane, PlanarReference)
++
++
++@pytest.mark.parametrize("field", [(0, 0), (0, 1)])
++@pytest.mark.parametrize("polarized", [False, True])
++def test_huygens_psf_says_that_it_needs_a_sphere(set_test_backend, polarized, field):
++    optic = weak_lens(0)
++    if polarized:
++        optic.updater.set_polarization(PolarizationState(is_polarized=False))
++    with (
++        pytest.warns(UserWarning, match=TOO_SMALL),
++        pytest.raises(ValueError, match="needs a wavefront on a reference sphere"),
++    ):
++        HuygensPSF(optic, field, WAVELENGTH, num_rays=16, image_size=16)
++
++
++def test_fft_psf_uses_the_plane(set_test_backend):
++    optic = weak_lens(1)
++    with pytest.warns(UserWarning, match=TOO_SMALL):
++        psf = FFTPSF(optic, (0, 0), WAVELENGTH, num_rays=32).psf
++    plane = FFTPSF(optic, (0, 0), WAVELENGTH, num_rays=32, afocal=True).psf
++    assert_allclose(psf, plane)

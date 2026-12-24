@@ -143,7 +143,7 @@ for unf in (False, True):
 
 **Seen again** (`scan_and_tube_lens_20240508`, Zemax run 6, ideal 12.5 mm objective at NA 0.58, behind a fold so issue 2 also applies): Optiland's OPD differs from Zemax's by 0.05 waves on axis and 12.7, 26.2, 40.4 and 86.1 waves at 1, 2, 3 and 6 deg; RMS wavefront 8.50 against 0.0665 waves and Strehl 0.0017 against 0.797 at 6 deg.
 
-**Upstream:** [#1248](https://github.com/optiland/optiland/issues/1248) (ours), and [PR #1484](https://github.com/optiland/optiland/pull/1484) (ours), open since 2026-12-24. The maintainer accepted the approach: `V` from a paraxial trace, `a` from each ray's own slope. With the PR the repro gives 0 at every field, and Optiland's OPD is within 0.113 waves RMS of Zemax's at 10° on SMOD4.5 (46.2 on `master`), and 0.031 on axis (0.008 on `master`; the beam there is aberrated).
+**Upstream:** [#1248](https://github.com/optiland/optiland/issues/1248) (ours), and [PR #1484](https://github.com/optiland/optiland/pull/1484) (ours), merged 2026-12-24, in no release yet. The maintainer accepted the approach: `V` from a paraxial trace, `a` from each ray's own slope. With the PR the repro gives 0 at every field, and Optiland's OPD is within 0.113 waves RMS of Zemax's at 10° on SMOD4.5 (46.2 on `master`), and 0.031 on axis (0.008 on `master`; the beam there is aberrated).
 
 This is the issue that currently blocks the RMS-wavefront-vs-field and Strehl-vs-field requirements.
 
@@ -724,7 +724,7 @@ On main this raises `ValueError: Surface 1: glass SF5 is not in the GCAT catalog
 
 **Tracked in:** [#96](https://github.com/raycrafter-optical-design/evaluation/issues/96). Until 2026-12-24 this entry read "the afocal wavefront has the opposite sign", which was the symptom.
 
-**Upstream:** [#1485](https://github.com/optiland/optiland/issues/1485) (ours, 2026-12-24). Our fix is [PR #1487](https://github.com/optiland/optiland/pull/1487), open. [#915](https://github.com/optiland/optiland/issues/915), fixed by [#916](https://github.com/optiland/optiland/pull/916), is the same problem for a finite object.
+**Upstream:** [#1485](https://github.com/optiland/optiland/issues/1485) (ours, 2026-12-24). Our fix is [PR #1487](https://github.com/optiland/optiland/pull/1487), merged 2026-12-24, in no release yet. [#915](https://github.com/optiland/optiland/issues/915), fixed by [#916](https://github.com/optiland/optiland/pull/916), is the same problem for a finite object.
 
 **Symptom:** `relay_custom_spha`, on axis: with `afocal=True` Optiland's OPD of Zemax's 331 rays is minus Zemax's (afocal image space) to 2e-7 waves, and its 37 Zernike coefficients likewise to 1e-7. Ray positions and slopes are right.
 
@@ -736,7 +736,7 @@ On main this raises `ValueError: Surface 1: glass SF5 is not in the GCAT catalog
 
 **Tracked in:** [#291](https://github.com/raycrafter-optical-design/evaluation/issues/291) (split from #96 on 2026-12-24).
 
-**Upstream:** [#1486](https://github.com/optiland/optiland/issues/1486) (ours, 2026-12-24). It is a question; we wait for the answer before a PR.
+**Upstream:** [#1486](https://github.com/optiland/optiland/issues/1486) (ours, 2026-12-24). The maintainer chose a plane reference with a warning. Our fix is [PR #1497](https://github.com/optiland/optiland/pull/1497), open; diff in `patches/exit_pupil_at_image.master.patch`. With it and PR #1487 the relay's marginal OPD is 26.5347 waves, as Zemax's. If every ray reaches the sphere nothing changes, so an exit pupil just outside the beam still gives a large OPD.
 
 **Symptom:** the same system, whose stop is its image: `paraxial.XPL()` is 0, and the default chief-ray reference gives a marginal OPD of 28.93 waves where Zemax (24.1.3, whether or not the image space is afocal) gives 26.53. RMS wavefront 8.35 against 7.66 waves; Zernikes out by up to 0.80 waves. A reference sphere of radius zero means nothing; Zemax in effect refers to a plane.
 
@@ -888,7 +888,7 @@ Also: the *Seidel coefficients, sizes* row fails because of the r^4 term (entry 
 
 **Tracked in:** [#51](https://github.com/raycrafter-optical-design/evaluation/issues/51) (a comment on [optiland#1248](https://github.com/optiland/optiland/issues/1248)).
 
-**Upstream:** part of [optiland#1248](https://github.com/optiland/optiland/issues/1248) (ours), fixed by [PR #1484](https://github.com/optiland/optiland/pull/1484) (ours), open since 2026-12-24. With the PR the repro gives 0 waves RMS in water and the MTF of the lens in air (0.39).
+**Upstream:** part of [optiland#1248](https://github.com/optiland/optiland/issues/1248) (ours), fixed by [PR #1484](https://github.com/optiland/optiland/pull/1484) (ours), merged 2026-12-24, in no release yet. With the PR the repro gives 0 waves RMS in water and the MTF of the lens in air (0.39).
 
 **Symptom:** `ThinLensInteractionModel` bends rays with the indices either side but adds `f - sqrt(h^2 + f^2)`, the path for air, so an f = 100 mm ideal lens with water behind it gives 0.31 waves RMS on axis and an FFT MTF of 0.003 at half the cutoff (0.39 in air).
 
@@ -1002,7 +1002,7 @@ Also: the *Seidel coefficients, sizes* row fails because of the r^4 term (entry 
 
 **Tracked in:** [#285](https://github.com/raycrafter-optical-design/evaluation/issues/285); the Zemax evidence is [#233](https://github.com/raycrafter-optical-design/evaluation/issues/233).
 
-**Upstream:** [#1489](https://github.com/optiland/optiland/issues/1489) (ours, 2026-12-24). Our fix is [PR #1490](https://github.com/optiland/optiland/pull/1490), open.
+**Upstream:** [#1489](https://github.com/optiland/optiland/issues/1489) (ours, 2026-12-24). Our fix is [PR #1490](https://github.com/optiland/optiland/pull/1490), merged 2026-12-24, in no release yet.
 
 **Symptom:** S5 (distortion) differs from Zemax's by 0.000572 on SMOD4.5 and by 0.001470 on scan_and_tube_lens_20240508, which both have an ideal objective. S1 to S4 match.
 

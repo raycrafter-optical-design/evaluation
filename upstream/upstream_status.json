@@ -14,8 +14,8 @@
    "kind": "optics"
   },
   "3": {
-   "status": "accepted",
-   "note": "Our report #1248, fix accepted by the maintainer; our PR #1484 is open (2026-12-24).",
+   "status": "merged",
+   "note": "Our report #1248 and our PR #1484, merged 2026-12-24, in no release yet.",
    "name": "ideal-lens path off axis",
    "kind": "optics"
   },
@@ -200,8 +200,8 @@
    "kind": "file"
   },
   "29": {
-   "status": "filed",
-   "note": "Our report #1485 (2026-12-24); our PR #1487 is open.",
+   "status": "merged",
+   "note": "Our report #1485 and our PR #1487, merged 2026-12-24, in no release yet.",
    "found": "2026-12-02",
    "complexity": "high",
    "importance": "medium",
@@ -209,8 +209,8 @@
    "kind": "optics"
   },
   "30": {
-   "status": "filed",
-   "note": "Our report #1486 (2026-12-24), a question; no PR until the maintainers answer.",
+   "status": "accepted",
+   "note": "Our report #1486; the maintainer chose a plane with a warning (2026-12-24). Our PR #1497 is open.",
    "found": "2026-12-02",
    "complexity": "high",
    "importance": "medium",
@@ -326,8 +326,8 @@
    "kind": "file"
   },
   "44": {
-   "status": "accepted",
-   "note": "Part of our report #1248, accepted by the maintainer; our PR #1484 is open (2026-12-24) and covers it.",
+   "status": "merged",
+   "note": "Part of our report #1248; our PR #1484, merged 2026-12-24, in no release yet.",
    "found": "2026-12-04",
    "complexity": "low",
    "importance": "medium",
@@ -404,8 +404,8 @@
    "kind": "optics"
   },
   "53": {
-   "status": "filed",
-   "note": "Our report #1489 (2026-12-24); our PR #1490 is open.",
+   "status": "merged",
+   "note": "Our report #1489 and our PR #1490, merged 2026-12-24, in no release yet.",
    "found": "2026-12-24",
    "complexity": "low",
    "importance": "medium",
