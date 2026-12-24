@@ -200,8 +200,8 @@
    "kind": "file"
   },
   "29": {
-   "status": "unfiled",
-   "note": "Issue draft and fix ready; cause located.",
+   "status": "filed",
+   "note": "Our report #1485 (2026-12-24); our PR #1487 is open.",
    "found": "2026-12-02",
    "complexity": "high",
    "importance": "medium",
@@ -209,8 +209,8 @@
    "kind": "optics"
   },
   "30": {
-   "status": "unfiled",
-   "note": "Issue draft ready (a question); cause located.",
+   "status": "filed",
+   "note": "Our report #1486 (2026-12-24), a question; no PR until the maintainers answer.",
    "found": "2026-12-02",
    "complexity": "high",
    "importance": "medium",

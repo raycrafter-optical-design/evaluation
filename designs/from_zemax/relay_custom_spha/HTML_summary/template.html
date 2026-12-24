@@ -14,8 +14,8 @@
   <p>Full details are in <code>upstream/optiland_issues_found.md</code>.</p>
   <ul class="issue-list">
     <li><b>28. Ignored surfaces were traced.</b> The file's two doublets are set to be ignored. Fixed in 0.7.0; our patch is removed. <span class="chip ok">Fixed upstream</span></li>
-    <li><b>29. The afocal wavefront has the opposite sign.</b> OPD and Zernikes are otherwise Zemax's. <span class="chip bad">Open</span></li>
-    <li><b>30. The default wavefront is wrong with the exit pupil at the image.</b> Up to 2.4 waves of OPD. <span class="chip bad">Open</span></li>
+    <li><b>29. The rays are launched backwards.</b> Their optical paths are negative, so the afocal OPD and Zernikes have the opposite sign to Zemax's. Reported as <a href="https://github.com/optiland/optiland/issues/1485">#1485</a>; our fix is <a href="https://github.com/optiland/optiland/pull/1487">PR #1487</a>. <span class="chip bad">Open</span></li>
+    <li><b>30. The default wavefront is wrong with the exit pupil at the image.</b> Up to 2.4 waves of OPD. The reference sphere's radius is all but zero. Reported as <a href="https://github.com/optiland/optiland/issues/1486">#1486</a>; PR #1487 does not fix it. <span class="chip bad">Open</span></li>
   </ul>
 </section>
 

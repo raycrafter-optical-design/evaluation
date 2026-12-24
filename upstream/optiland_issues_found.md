@@ -724,7 +724,7 @@ On main this raises `ValueError: Surface 1: glass SF5 is not in the GCAT catalog
 
 **Tracked in:** [#96](https://github.com/raycrafter-optical-design/evaluation/issues/96). Until 2026-12-24 this entry read "the afocal wavefront has the opposite sign", which was the symptom.
 
-**Upstream:** not filed; no duplicate found (2026-12-24). [#915](https://github.com/optiland/optiland/issues/915), fixed by [#916](https://github.com/optiland/optiland/pull/916), is the same problem for a finite object.
+**Upstream:** [#1485](https://github.com/optiland/optiland/issues/1485) (ours, 2026-12-24). Our fix is [PR #1487](https://github.com/optiland/optiland/pull/1487), open. [#915](https://github.com/optiland/optiland/issues/915), fixed by [#916](https://github.com/optiland/optiland/pull/916), is the same problem for a finite object.
 
 **Symptom:** `relay_custom_spha`, on axis: with `afocal=True` Optiland's OPD of Zemax's 331 rays is minus Zemax's (afocal image space) to 2e-7 waves, and its 37 Zernike coefficients likewise to 1e-7. Ray positions and slopes are right.
 
@@ -736,7 +736,7 @@ On main this raises `ValueError: Surface 1: glass SF5 is not in the GCAT catalog
 
 **Tracked in:** [#291](https://github.com/raycrafter-optical-design/evaluation/issues/291) (split from #96 on 2026-12-24).
 
-**Upstream:** not filed; no duplicate found (2026-12-24).
+**Upstream:** [#1486](https://github.com/optiland/optiland/issues/1486) (ours, 2026-12-24). It is a question; we wait for the answer before a PR.
 
 **Symptom:** the same system, whose stop is its image: `paraxial.XPL()` is 0, and the default chief-ray reference gives a marginal OPD of 28.93 waves where Zemax (24.1.3, whether or not the image space is afocal) gives 26.53. RMS wavefront 8.35 against 7.66 waves; Zernikes out by up to 0.80 waves. A reference sphere of radius zero means nothing; Zemax in effect refers to a plane.
 
