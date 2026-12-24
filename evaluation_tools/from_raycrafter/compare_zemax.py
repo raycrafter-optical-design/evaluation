@@ -32,6 +32,7 @@ import numpy as np
 from raycrafter import Bench
 from raycrafter.core import cage_cubes, project_file
 from raycrafter.core.fields import chief_ray_angle_deg
+from raycrafter.core.image_surface import image_normal, image_shape
 from raycrafter.core.optic_builder import build_optic
 from raycrafter.lenscatalog import whitebox
 
@@ -105,7 +106,10 @@ from evaluation_tools.from_raycrafter.zmx_round_trip import compare_zmx_round_tr
 from evaluation_tools.from_zemax import zemax_reference as zemax
 from evaluation_tools.from_zemax.compare_optiland import area_weighted_rms, hexapolar_weights
 from evaluation_tools.from_zemax.extra_fields import read_extra_fields
-from evaluation_tools.from_zemax.huygens_trust import huygens_mtf_untrusted_reason
+from evaluation_tools.from_zemax.huygens_trust import (
+    huygens_mtf_unexplained_reason,
+    huygens_mtf_untrusted_reason,
+)
 from evaluation_tools.from_zemax.pupil_share import pupil_share
 from evaluation_tools.from_zemax.zemax_settings import FIELD_UNITS, angle_label
 from evaluation_tools.grid_distortion_plot import grid_distortion_comparison_figure
@@ -1124,6 +1128,9 @@ class Comparison:
             )
             if reason:
                 result["huygens_untrusted"] = reason
+            unexplained = self.huygens_mtf_unexplained(index)
+            if unexplained:
+                result["huygens_unexplained"] = unexplained
             result["zemax_fft_vs_huygens"] = zemax.fft_huygens_difference(
                 zemax.curves(curves), huygens
             )
@@ -1143,6 +1150,16 @@ class Comparison:
         if geometric_path.exists() and "tangential" in result:
             result["geometric"] = self.mtf(ours(index), zemax.curves(geometric_path))
         return result
+
+    def huygens_mtf_unexplained(self, index: int) -> str | None:
+        """Why Zemax's Huygens MTF is not the reference at a field, where the image surface is
+        curved and the chief ray meets it off its normal (evaluation #264), else None. The
+        normal is the surface's at RayCrafter's chief point, the direction Zemax's chief ray."""
+        shape = image_shape(self.bench.state())
+        number = self.numbers[index]
+        normal = image_normal(shape, *self.chief_ray_mm(index))
+        direction = np.array([number["chief_l"], number["chief_m"], number["chief_n"]])
+        return huygens_mtf_unexplained_reason(not shape.is_flat, normal, direction)
 
     def ray_fan(self, index: int) -> tuple[float | None, list[str]]:
         """Worst difference (mm) of both ray fans (Zemax's are in um), and the fans whose every

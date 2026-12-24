@@ -58,3 +58,46 @@ def test_an_untrusted_huygens_mtf_leaves_the_row_as_it_was_without_one():
     result = mtf_row_by_field("MTF", [entry])
     assert result["result"] == "partial" and float(result["difference"]) == 0.060
     assert "not scored" in result["note"] and "0.178" in result["note"]
+
+
+# The unexplained Huygens MTF on a curved, tilted image (evaluation #264).
+SLOPED = np.array([0.0, -0.2, 1.0]) / np.linalg.norm([0.0, -0.2, 1.0])  # a curved image's normal
+CHIEF_OFF_AXIS = np.array([0.0, 0.17, 0.985])
+
+
+def test_a_curved_image_met_off_its_normal_does_not_use_the_huygens_mtf():
+    reason = trust.huygens_mtf_unexplained_reason(True, SLOPED, CHIEF_OFF_AXIS)
+    assert reason is not None and "curved image" in reason and "deg off" in reason
+
+
+def test_the_angle_is_that_of_the_chief_ray_with_the_normal():
+    straight = trust.chief_ray_tilt_deg(None, np.array([0.0, 0.0, 1.0]))
+    assert straight == 0.0
+    assert abs(trust.chief_ray_tilt_deg(SLOPED, CHIEF_OFF_AXIS) - 21.1) < 0.5  # 9.8 + 11.3 deg
+
+
+def test_the_huygens_mtf_is_kept_on_axis_and_on_a_flat_image():
+    on_axis = np.array([0.0, 0.0, 1.0])
+    assert trust.huygens_mtf_unexplained_reason(True, None, on_axis) is None  # curved, no tilt
+    assert trust.huygens_mtf_unexplained_reason(True, on_axis, on_axis) is None
+    assert trust.huygens_mtf_unexplained_reason(False, None, CHIEF_OFF_AXIS) is None  # flat
+
+
+def test_such_a_field_is_scored_against_the_fft_mtf_and_not_called_unsure():
+    entry = {
+        "field": "5 deg",
+        "difference": 0.0146,  # from Zemax's FFT MTF
+        "huygens_unexplained_difference": 0.363,
+        "huygens_unexplained": "the chief ray is 7.6 deg off the curved image's normal",
+        "fft_vs_huygens": 0.363,  # Zemax's own two methods apart: unsure, were it a reference
+    }
+    result = mtf_row_by_field("MTF", [entry])
+    assert result["result"] == "partial" and float(result["difference"]) == 0.0146
+    assert (
+        "#264" in result["note"] and "0.363" in result["note"] and "unexplained" in result["note"]
+    )
+    # the same field with a Huygens MTF that is scored stays unsure, as before
+    scored = {k: v for k, v in entry.items() if "unexplained" not in k}
+    scored["huygens_difference"] = 0.363
+    scored["residual"] = 0.0
+    assert mtf_row_by_field("MTF", [scored])["result"] == "unsure"

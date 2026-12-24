@@ -625,6 +625,7 @@
       "raycrafter": 171.1181836911879
      }
     },
+    "huygens_unexplained": "the chief ray is 7.6 deg off the curved image's normal",
     "zemax_fft_vs_huygens": {
      "tangential": 0.36311218090865194,
      "sagittal": 0.2330292085384184
@@ -673,6 +674,7 @@
       "raycrafter": 171.1181836911879
      }
     },
+    "huygens_unexplained": "the chief ray is 7.6 deg off the curved image's normal",
     "zemax_fft_vs_huygens": {
      "tangential": 0.36311218090865194,
      "sagittal": 0.2330292085384184
@@ -929,6 +931,7 @@
       "raycrafter": 174.0885661868282
      }
     },
+    "huygens_unexplained": "the chief ray is 15.0 deg off the curved image's normal",
     "zemax_fft_vs_huygens": {
      "tangential": 0.3927428877335556,
      "sagittal": 0.2984573742448775
@@ -977,6 +980,7 @@
       "raycrafter": 174.0885661868282
      }
     },
+    "huygens_unexplained": "the chief ray is 15.0 deg off the curved image's normal",
     "zemax_fft_vs_huygens": {
      "tangential": 0.3927428877335556,
      "sagittal": 0.2984573742448775
