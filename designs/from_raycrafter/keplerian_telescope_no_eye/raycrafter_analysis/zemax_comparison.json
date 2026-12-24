@@ -177,7 +177,8 @@
    },
    "divergence_urad_same_rays": {
     "zemax": 261.1898511547995,
-    "raycrafter": 261.1898511539305
+    "raycrafter": 261.1898511539305,
+    "zemax_definition": 261.18985342808986
    },
    "strehl": {
     "zemax": 0.209,
@@ -229,7 +230,8 @@
    },
    "divergence_urad_same_rays": {
     "zemax": 9659.362744947266,
-    "raycrafter": 9659.362744947917
+    "raycrafter": 9659.362744947917,
+    "zemax_definition": 9729.102104836604
    },
    "strehl": {
     "declined": "No Strehl ratio where the aberrations are too large for the calculation (far below the diffraction limit)",
@@ -361,7 +363,8 @@
    },
    "divergence_urad_same_rays": {
     "zemax": 2824.3302787141897,
-    "raycrafter": 2824.330278714876
+    "raycrafter": 2824.330278714876,
+    "zemax_definition": 2828.2836169854027
    },
    "rms_wavefront_waves": {
     "zemax": 2.3187363941223023,
@@ -394,7 +397,8 @@
    },
    "divergence_urad_same_rays": {
     "zemax": 6900.255573850372,
-    "raycrafter": 6900.255573851137
+    "raycrafter": 6900.255573851137,
+    "zemax_definition": 6926.522725289267
    },
    "rms_wavefront_waves": {
     "zemax": 5.701847225948728,

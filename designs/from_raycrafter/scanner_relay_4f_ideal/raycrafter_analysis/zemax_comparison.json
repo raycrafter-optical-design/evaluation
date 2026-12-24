@@ -126,7 +126,8 @@
    },
    "divergence_urad_same_rays": {
     "zemax": 3.76652728512734e-12,
-    "raycrafter": 4.530144158203748e-12
+    "raycrafter": 4.530144158203748e-12,
+    "zemax_definition": 3.76652728512734e-12
    },
    "rms_wavefront_waves": {
     "declined": "No diffraction image: the output is collimated (see the Strehl ratio against field angle)",

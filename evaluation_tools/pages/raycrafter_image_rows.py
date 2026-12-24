@@ -212,11 +212,36 @@ def same_rays_row(label: str, entries: list[dict]) -> list[dict]:
     """The like-for-like row of a divergence row (``label``): RayCrafter's definition on Zemax's
     own rays against RayCrafter's at the same pupil points. It is what lets
     ``definitions.divergence_definitions`` set the divergence row aside as a different definition.
-    Empty where the analysis has no such numbers (an older one) or RayCrafter gave none."""
+    Empty where the analysis has no such numbers (an older one) or RayCrafter gave none.
+
+    The row also carries ``definition_leftover`` (percent, None where the analysis lacks Zemax's
+    definition on its rays): how far RayCrafter's own divergence is from Zemax's operand taken over
+    to RayCrafter's definition, by the ratio of the two definitions on Zemax's own rays. Near 0,
+    the definition is the whole difference; otherwise something else differs as well.
+    """
     pairs = [entry.get("divergence_urad_same_rays") for entry in entries]
     if not pairs or any(not pair or pair["raycrafter"] is None for pair in pairs):
         return []
-    return [divergence_row(label + SAME_RAYS_SUFFIX, pairs, SAME_RAYS_NOTE)]
+    found = divergence_row(label + SAME_RAYS_SUFFIX, pairs, SAME_RAYS_NOTE)
+    return [found | {"definition_leftover": definition_leftover(entries)}]
+
+
+def definition_leftover(entries: list[dict]) -> float | None:
+    """The largest difference (percent) of RayCrafter's divergence from Zemax's operand times the
+    ratio of RayCrafter's definition to Zemax's on Zemax's own rays (``same_rays_row``); None
+    where an entry lacks Zemax's definition on its rays (an analysis made before it was kept)."""
+    pairs = []
+    for entry in entries:
+        own, same = entry["divergence_urad"], entry["divergence_urad_same_rays"]
+        if not same.get("zemax_definition"):
+            return None
+        pairs.append(
+            {
+                "raycrafter": own["raycrafter"],
+                "zemax": own["zemax"] * same["zemax"] / same["zemax_definition"],
+            }
+        )
+    return relative_percent(pairs)
 
 
 def own_rays_note(fields: list[dict]) -> str:

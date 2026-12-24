@@ -445,7 +445,8 @@
    },
    "divergence_urad_same_rays": {
     "zemax": 44.09171625739617,
-    "raycrafter": 44.091722115489546
+    "raycrafter": 44.091722115489546,
+    "zemax_definition": 44.091716275390546
    },
    "rms_wavefront_waves": {
     "declined": "No diffraction image: the output is collimated (see the Strehl ratio against field angle)",
@@ -501,7 +502,8 @@
    },
    "divergence_urad_through": {
     "zemax": 68.27351372735518,
-    "raycrafter": 68.27346443004821
+    "raycrafter": 68.27346443004821,
+    "zemax_definition": 68.30414805969643
    },
    "rms_wavefront_waves": {
     "declined": "No diffraction image: the output is collimated (see the Strehl ratio against field angle)",
@@ -557,7 +559,8 @@
    },
    "divergence_urad_through": {
     "zemax": 193.86154608122402,
-    "raycrafter": 193.8615390800761
+    "raycrafter": 193.8615390800761,
+    "zemax_definition": 194.25951288587655
    },
    "rms_wavefront_waves": {
     "declined": "No diffraction image: the output is collimated (see the Strehl ratio against field angle)",

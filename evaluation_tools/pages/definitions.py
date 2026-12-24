@@ -74,13 +74,20 @@ DIVERGENCE_LABELS = (
     "Extra fields: divergence of the leaving light",
 )
 SAME_RAYS_SUFFIX = ", RayCrafter's definition on Zemax's own rays"
-# The note of such a row, saying how the definitions differ ({} is the like-for-like difference).
+# The note of such a row, saying how the definitions differ ({} is what is left of the difference
+# once Zemax's number is taken over to RayCrafter's definition, ``definition_leftover``).
 DIVERGENCE_DEFINITION = (
     "A different definition: Zemax takes the RMS of each ray's projected angles atan(L/N) and "
     "atan(M/N) about their mean, RayCrafter the RMS angle to the mean direction, which counts "
-    "sideways spread about 1/cos(theta) smaller off axis. RayCrafter's definition on Zemax's "
-    "own rays gives RayCrafter's number to {}, so the definition is the whole difference "
-    "(evaluation #270)"
+    "sideways spread about 1/cos(theta) smaller off axis. On Zemax's own rays the two "
+    "definitions differ by the same amount, to within {} (evaluation #270)"
+)
+
+# Starts the note of a divergence row that stays scored because the definitions do not account for
+# all of the difference ({} is what is left, ``definition_leftover``).
+DIVERGENCE_NOT_ALL = (
+    "Only part of the difference is a different definition: taken over to RayCrafter's "
+    "definition on Zemax's own rays, Zemax's number is still {} off. "
 )
 
 
@@ -215,13 +222,17 @@ def raycrafter_definitions(rows: list[dict], first_order: dict, folder: Path) ->
 
 def divergence_definitions(rows: list[dict]) -> list[dict]:
     """RayCrafter's divergence rows of collimated light, with a row that is not a match set aside
-    as a different definition where its like-for-like row does not fail (evaluation #270).
+    as a different definition where its like-for-like row does not fail and the definition
+    accounts for the whole difference (evaluation #270).
 
     The like-for-like row applies RayCrafter's definition to Zemax's own rays (and RayCrafter's at
-    the same pupil points), so it differs from Zemax only by the rays. If it matches or is
-    partial, the whole difference is the definition. If it fails, the row stays scored, and its
-    note says that only part of the difference is a different meaning. A row that matches, or has
-    no like-for-like row, is left as it is.
+    the same pupil points), so it differs from Zemax only by the rays. It does not show that the
+    definition is the whole difference: that is its ``definition_leftover``, what is left once
+    Zemax's operand is taken over to RayCrafter's definition by the two definitions' ratio on
+    Zemax's own rays, which must be within a match (``tolerances.RMS_SPOT``). If the like-for-like
+    row fails, or the leftover is larger, the row stays scored and its note says that only part of
+    the difference is a different meaning. A row that matches, or has no like-for-like row or no
+    leftover (an older analysis), is left as it is.
     """
     by_label = {entry["label"]: entry for entry in rows}
 
@@ -231,9 +242,14 @@ def divergence_definitions(rows: list[dict]) -> list[dict]:
         partner = by_label.get(entry["label"] + SAME_RAYS_SUFFIX)
         if partner is None or partner["result"] not in ORDER:
             return entry
+        leftover = partner.get("definition_leftover")
+        if leftover is None:
+            return entry
         if partner["result"] == "fail":
             return entry | {"note": NOT_ALL + entry["note"]}
-        note = DIVERGENCE_DEFINITION.format(f"{partner['delta']:.2g} %")
+        if leftover > tolerances.match_limit(tolerances.RMS_SPOT):
+            return entry | {"note": DIVERGENCE_NOT_ALL.format(f"{leftover:.2g} %") + entry["note"]}
+        note = DIVERGENCE_DEFINITION.format(f"{leftover:.1g} %")
         detail = entry["note"].replace(DETAIL_MARK, ". ")
         return set_aside(entry) | {"note": with_detail(note, detail)}
 

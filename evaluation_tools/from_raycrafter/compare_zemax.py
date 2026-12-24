@@ -87,6 +87,7 @@ from evaluation_tools.from_raycrafter.spot_convergence import (
     is_not_yet_refusal,
     ray_fan_at_pupil_points,
     rms_angle_urad,
+    rms_projected_angle_urad,
     rms_spot_at_pupil_points,
 )
 from evaluation_tools.from_raycrafter.strehl_evidence import (
@@ -554,12 +555,17 @@ def divergence_on_zemax_rays(
 
     The rays are summed with the hexapolar weights of Zemax's pupil points, so the two numbers
     differ only by the rays. ``raycrafter`` is None if none of RayCrafter's rays get through.
+    ``zemax_definition`` is Zemax's definition (``rms_projected_angle_urad``) on the same rays of
+    Zemax: with ``zemax``, how much the definitions alone differ, which is what lets a divergence
+    row be set aside as a different definition (``definitions.divergence_definitions``, #270).
     """
     weight = hexapolar_weights(traced["px"], traced["py"])
     kept = through(traced)
+    directions = directions_before_image(traced, system)[kept]
     return {
-        "zemax": rms_angle_urad(directions_before_image(traced, system)[kept], weight[kept]),
+        "zemax": rms_angle_urad(directions, weight[kept]),
         "raycrafter": divergence_at_pupil_points(bench, index, traced["px"], traced["py"], weight),
+        "zemax_definition": rms_projected_angle_urad(directions, weight[kept]),
     }
 
 

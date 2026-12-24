@@ -170,6 +170,24 @@ def rms_angle_urad(directions: np.ndarray, weight: np.ndarray) -> float:
     return float(1e6 * np.sqrt(share @ angle**2))
 
 
+def rms_projected_angle_urad(directions: np.ndarray, weight: np.ndarray) -> float:
+    """Zemax's divergence of collimated light (urad): the RMS about their weighted mean of each
+    ray's projected angles atan(L/N) and atan(M/N), x and y summed (evaluation #270).
+
+    Parameters
+    ----------
+    directions : numpy.ndarray
+        ``(n, 3)``: each ray's direction (need not be of unit length).
+    weight : numpy.ndarray
+        The share of the pupil each ray stands for; normalised here.
+    """
+    share = weight / weight.sum()
+    angle_x = np.arctan2(directions[:, 0], directions[:, 2])
+    angle_y = np.arctan2(directions[:, 1], directions[:, 2])
+    spread = (angle_x - share @ angle_x) ** 2 + (angle_y - share @ angle_y) ** 2
+    return float(1e6 * np.sqrt(share @ spread))
+
+
 def divergence_at_pupil_points(
     bench: Bench,
     field_index: int,

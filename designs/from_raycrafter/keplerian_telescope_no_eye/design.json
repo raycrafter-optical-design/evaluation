@@ -11,7 +11,7 @@
  "not_working": [
   {
    "what": "Divergence of the leaving light, every field and the extra fields (a different definition, not scored).",
-   "cause": "Zemax takes the RMS of the projected angles atan(L/N), atan(M/N), RayCrafter the angle to the mean direction: -0.14, -0.38 and -0.72 % at 0.75, 1.2 and 1.5 degrees. On Zemax's own rays RayCrafter's definition gives RayCrafter's number, so this is the whole difference (<a href=\"https://github.com/raycrafter-optical-design/evaluation/issues/270\">evaluation #270</a>).",
+   "cause": "Zemax takes the RMS of the projected angles atan(L/N), atan(M/N), RayCrafter the angle to the mean direction: -0.14, -0.38 and -0.72 % at 0.75, 1.2 and 1.5 degrees. On Zemax's own rays the two definitions differ by the same amounts, to within 0.0005 %, so this is the whole difference (<a href=\"https://github.com/raycrafter-optical-design/evaluation/issues/270\">evaluation #270</a>).",
    "ref": "evaluation #270",
    "rows": {
     "raycrafter": [

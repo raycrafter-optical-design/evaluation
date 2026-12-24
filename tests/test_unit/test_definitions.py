@@ -123,8 +123,13 @@ def divergence(label, difference):
     )
 
 
-def same_rays(label, difference):
-    return divergence(label + definitions.SAME_RAYS_SUFFIX, difference)
+def same_rays(label, difference, leftover=4e-4):
+    """The like-for-like row, with what is left of the difference once Zemax's number is taken
+    over to RayCrafter's definition (keplerian_telescope_no_eye: 4e-4 %; None: an older
+    analysis that lacks it)."""
+    return divergence(label + definitions.SAME_RAYS_SUFFIX, difference) | {
+        "definition_leftover": leftover
+    }
 
 
 def divergence_results(rows):
@@ -167,6 +172,46 @@ def test_a_divergence_whose_same_rays_row_fails_stays_scored():
     assert found[1]["result"] == "fail"
 
 
+def test_a_divergence_the_definitions_do_not_wholly_explain_stays_scored():
+    # The rays agree, but taken over to RayCrafter's definition Zemax's number is still 0.3 % off
+    # (a sampling or a fault of RayCrafter's own sum): not the whole difference.
+    rows = [divergence(EVERY_FIELD, 0.72), same_rays(EVERY_FIELD, 1e-9, leftover=0.3)]
+
+    found = definitions.divergence_definitions(rows)
+
+    assert found[0]["result"] == "partial"
+    assert found[0]["note"].startswith("Only part of the difference is a different definition")
+    assert "0.3 %" in found[0]["note"]
+
+
+def test_a_divergence_from_an_analysis_without_zemaxs_definition_stays_scored():
+    rows = [divergence(EVERY_FIELD, 0.72), same_rays(EVERY_FIELD, 1e-9, leftover=None)]
+
+    assert divergence_results(rows)[EVERY_FIELD] == "partial"
+
+
+def test_the_leftover_takes_zemaxs_operand_over_to_raycrafters_definition():
+    from evaluation_tools.pages.raycrafter_image_rows import definition_leftover, same_rays_row
+
+    # keplerian_telescope_no_eye at 1.5 deg: Zemax's operand, RayCrafter's own number, and both
+    # definitions on Zemax's own rays.
+    field = {
+        "divergence_urad": {"zemax": 9701.572509354051, "raycrafter": 9631.991468882065},
+        "divergence_urad_same_rays": {
+            "zemax": 9659.362744947266,
+            "raycrafter": 9659.362744947917,
+            "zemax_definition": 9729.102104836604,
+        },
+    }
+    assert definition_leftover([field]) < 1e-3
+    assert same_rays_row(EVERY_FIELD, [field])[0]["definition_leftover"] < 1e-3
+    # RayCrafter's own number 0.5 % off: the definitions no longer explain it
+    field["divergence_urad"]["raycrafter"] *= 1.005
+    assert definition_leftover([field]) == pytest.approx(0.5, rel=1e-2)
+    del field["divergence_urad_same_rays"]["zemax_definition"]
+    assert definition_leftover([field]) is None
+
+
 def test_a_divergence_without_a_same_rays_row_stays_scored():
     assert divergence_results([divergence(EVERY_FIELD, 0.72)]) == {EVERY_FIELD: "partial"}
 
@@ -196,7 +241,10 @@ def test_zemaxs_projected_angles_count_sideways_spread_larger_by_one_over_cos_th
     # Rays leaving 15.7 degrees off axis (the 1.5 degree field of the Keplerian telescope), with a
     # spread across the beam: RayCrafter's RMS angle to the mean direction against the RMS of
     # Zemax's projected angles atan(L/N), atan(M/N) (evaluation #270).
-    from evaluation_tools.from_raycrafter.spot_convergence import rms_angle_urad
+    from evaluation_tools.from_raycrafter.spot_convergence import (
+        rms_angle_urad,
+        rms_projected_angle_urad,
+    )
 
     theta = math.radians(15.7)
     offsets = np.linspace(-1e-3, 1e-3, 41)  # rad of sideways (x) spread
@@ -213,3 +261,4 @@ def test_zemaxs_projected_angles_count_sideways_spread_larger_by_one_over_cos_th
     ratio = zemax_urad / rms_angle_urad(directions, weight)
 
     assert ratio == pytest.approx(1 / math.cos(theta), rel=1e-3)
+    assert rms_projected_angle_urad(directions, weight) == pytest.approx(zemax_urad, rel=1e-12)
