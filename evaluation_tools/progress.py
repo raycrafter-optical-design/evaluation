@@ -181,7 +181,9 @@ def commits_of(root: Path, after: str | None = None, last: str = BRANCH) -> list
     ``last``."""
     span = f"{after}..{last}" if after else last
     log = git(root, "log", "--first-parent", "--reverse", "--format=%H %cI", span, "--", "designs")
-    return [tuple(line.split()) for line in log.splitlines()]
+    # Newer versions of git write UTC as "Z", older ones as "+00:00": one spelling, so that the
+    # stored history is not taken for stale on a computer with the other git.
+    return [tuple(line.replace("+00:00", "Z").split()) for line in log.splitlines()]
 
 
 def score_commits(root: Path, commits: list[tuple[str, str]]) -> list[dict]:

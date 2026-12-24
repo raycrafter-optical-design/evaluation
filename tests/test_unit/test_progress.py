@@ -107,6 +107,13 @@ def test_a_history_scored_with_other_rules_is_stale(tmp_path, monkeypatch):
     assert progress.is_stale(tmp_path)
 
 
+def test_a_utc_date_is_the_same_whichever_git_wrote_it(tmp_path, monkeypatch):
+    # "Z" from a newer git and "+00:00" from an older one made the stored history look stale.
+    for written in ("2026-12-23T23:52:34Z", "2026-12-23T23:52:34+00:00"):
+        monkeypatch.setattr(progress, "git", lambda *arguments, date=written: f"abc {date}\n")
+        assert progress.commits_of(tmp_path) == [("abc", "2026-12-23T23:52:34Z")]
+
+
 def test_a_design_whose_build_exits_is_not_scored(tmp_path, monkeypatch):
     def exits(design_dir, write):
         raise SystemExit("no single .zmx")
