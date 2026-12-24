@@ -154,7 +154,7 @@ filled by the fields. `aperture_in_front_of_source_tilted_beams` (group "Stops a
 in front of the source plane cutting 4 mm beams at 0, 4 and 8 degrees. Each is also scored on RayCrafter's import of
 its export (`"compare_zmx_round_trip"` in `design.json`; `from_raycrafter/zmx_round_trip.py`), the operation #552
 fixed: Zemax must give the bench's chief rays (4.616149 and 4.553122 mm at 2 degrees; 6.857907 and 13.705229 mm at 4
-and 8 degrees) and stop the same rays as the import. Not yet run in Zemax.
+and 8 degrees) and stop the same rays as the import. Run in Zemax on 2026-12-24: passed.
 `python -m evaluation_tools.from_raycrafter.source_plane_designs` rebuilds their projects.
 
 `virtual_stop_US08964096-2` (added 2026-12-21, raycrafter #433, group "Stops and clipping") is the patent
@@ -254,7 +254,7 @@ follows h/R (cutoff 31.7 cycles/mm, not 34.0), at f/10 neither curve; its FFT MT
 rectangular aperture and a 14 x 25 mm N-BK7 block in a collimated 30 mm beam, then an ideal f = 100 mm lens. The
 aperture cuts the beam in y and the block cuts it in x (`SQAP`), so Zemax checks both rectangles and which way round
 each is. `python -m evaluation_tools.from_raycrafter.rectangular_opening_designs` rebuilds its project.
-Not yet run in Zemax.
+Run in Zemax on 2026-12-24: passed.
 
 ```
 <name>/

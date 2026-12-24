@@ -20,9 +20,9 @@
   "huygens_image": "S_128x128",
   "huygens_image_delta_um": 8,
   "huygens_mtf": true,
-  "huygens_mtf_pupil": "S_256x256",
-  "huygens_mtf_image": "S_256x256",
-  "huygens_mtf_image_delta_um": 16,
+  "huygens_mtf_pupil": "S_512x512",
+  "huygens_mtf_image": "S_512x512",
+  "huygens_mtf_image_delta_um": 8,
   "mtf_max_per_mm": 6,
   "focus_range_mm": 10,
   "skip": [

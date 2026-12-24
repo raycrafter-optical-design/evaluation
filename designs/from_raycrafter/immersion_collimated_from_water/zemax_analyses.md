@@ -39,3 +39,20 @@ water on surface 1 as well.)
 A pass for #489: no warning, and the chief rays at the image are 24.5549218 and 49.1963847 mm,
 RayCrafter's to 2e-7 mm. Every row matches but the Strehl ratio, which is unsure: Zemax's Huygens
 PSF and its wavefront map disagree by more than RayCrafter's value differs from either.
+
+## Huygens MTF ([evaluation #260](https://github.com/raycrafter-optical-design/evaluation/issues/260), [raycrafter #567](https://github.com/raycrafter-optical-design/raycrafter/issues/567))
+
+Zemax's Huygens MTF is the reference for RayCrafter's (it follows the reference sphere, raycrafter
+#558). It is asked for on a 512 x 512 pupil and a 5.1 mm image window (512 x 10 um): light
+outside the window raises the curve by about 0.4 / (cutoff x window), here under 0.0025.
+
+RayCrafter (pin 7d02fc04), tangential then sagittal at three frequencies (cycles/mm), and its cutoff:
+
+| field | | | | cutoff |
+|---|---|---|---|---|
+| 0 | 3.4: 0.773, 0.773 | 8.5: 0.266, 0.266 | 17: 0.008, 0.008 | 34.5 |
+| 2 | 3.4: 0.862, 0.814 | 8.5: 0.504, 0.366 | 17.1: 0.152, 0.059 | 34.5 |
+| 4 | 3.4: 0.903, 0.905 | 8.6: 0.641, 0.646 | 17.2: 0.264, 0.268 | 34.4 |
+
+**Pass:** RayCrafter within 0.01 of Zemax's Huygens MTF at every frequency of every field, and the
+cutoff within 1 %. **Not yet run with these settings.**

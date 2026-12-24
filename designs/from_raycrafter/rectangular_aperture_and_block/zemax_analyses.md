@@ -2,7 +2,10 @@
 
 What Zemax is asked for and why. The settings are in `zemax_analyses.json`. A person runs
 `evaluation_tools/from_zemax/make_zemax_reference.py` (`RUN_ZEMAX.md` beside it), which writes
-`Zemax_reference_output/`. **Not yet run.**
+`Zemax_reference_output/`. **Run on 2026-12-24** (no failed step, no warning); **passed**: 366 and 381 of 469
+rays stopped, the same rays as RayCrafter; Zemax's FFT MTF on the axis within 0.0090 of the exact lines and
+RayCrafter's within 0.0019 of Zemax's at every field. The f-number differs by definition, as below.
+
 `python -m evaluation_tools.from_raycrafter.rectangular_opening_designs` rebuilds the project.
 
 ## The design

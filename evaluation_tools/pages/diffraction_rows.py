@@ -1,16 +1,18 @@
 """Verdict rows for the MTF and the Strehl ratio that depend on what Zemax's own output says about
-how far it can be trusted as a reference (evaluation #84 and #86).
+how far it can be trusted as a reference (evaluation #84, #86 and #260).
 
-* **MTF** (``mtf_row_by_field``): Zemax's FFT MTF takes the pupil index as linear in the direction
-  cosine. Where Zemax's own rays at the image say that is not so (``pupil_mapping_residual``,
-  over ``tolerances.PUPIL_MAPPING_UNEVEN``) and Zemax's Huygens MTF exists (it follows the rays'
-  directions), RayCrafter's MTF is compared with the Huygens MTF, with the same tolerances; the
-  FFT difference stays in the note beside it. The Huygens MTF is not exact either: it gives each
-  ray of its uniform pupil grid the same amplitude, so it weights the pupil by the density of
-  rays in direction cosine, where conservation of energy gives the square root of it (log,
-  2026-12-04, review of round 4). Where that density varies strongly (a high-NA ideal lens) the
-  difference from it overstates RayCrafter's; the note says so. Where the pupil mapping is uneven and there is no
-  Huygens MTF, or one whose grid is too coarse or too small (``huygens_trust``: a window under
+* **MTF** (``mtf_row_by_field``): where Zemax's Huygens MTF exists and its grid can be trusted
+  (``huygens_trust``), RayCrafter's MTF is compared with it, with the same tolerances; the FFT
+  difference stays in the note beside it. Zemax's FFT MTF makes two approximations that the
+  Huygens MTF does not: it takes the pupil index as linear in the direction cosine, and it scales
+  the frequencies by the rays' own angles (h/f'), not by the reference sphere centred on the image
+  (h/R), so it is off where the image is away from the focus (raycrafter #558, evaluation #260).
+  The Huygens MTF is not exact either: it gives each ray of its uniform pupil grid the same
+  amplitude, so it weights the pupil by the density of rays in direction cosine, where
+  conservation of energy gives the square root of it (log, 2026-12-04, review of round 4). Where
+  that density varies strongly (a high-NA ideal lens) the difference from it overstates
+  RayCrafter's; the note says so. Where the pupil mapping is uneven and there is no
+  Huygens MTF, or only one whose grid is too coarse or too small (``huygens_trust``: a window under
   twice the spot, a frequency step over 10 cycles/mm), the interim rule holds: a difference
   beyond the Fail threshold is Partial, with the cause and the number. That threshold is fixed: a
   tolerance that grew with the departure would hide a difference the FFT method does not
@@ -66,13 +68,13 @@ RAYCRAFTER_STREHL_NOTE = (
     "decimals."
 )
 HUYGENS_NOTE = (
-    "Against Zemax's Huygens MTF, not its FFT MTF, at {fields}, where Zemax's own rays do not "
-    "follow the pupil mapping the FFT MTF assumes (evaluation #86). Difference from the "
-    "Huygens MTF {differences}"
-    f"{DETAIL_MARK}The FFT MTF takes the pupil index as linear in the direction cosine; Zemax's "
-    "rays depart from that by {residuals}, from a plane fit of L and M on px, py, over half "
-    f"their range (limit "
-    f"{tolerances.PUPIL_MAPPING_UNEVEN:g}). The Huygens MTF follows the rays' own directions, "
+    "Against Zemax's Huygens MTF, not its FFT MTF, at {fields} (evaluation #260). Difference "
+    "from the Huygens MTF {differences}"
+    f"{DETAIL_MARK}The FFT MTF scales its frequencies by the rays' own angles, not by the "
+    "reference sphere centred on the image, and takes the pupil index as linear in the direction "
+    "cosine (Zemax's rays depart from that by {residuals}, from a plane fit of L and M on px, "
+    f"py, over half their range; uneven over {tolerances.PUPIL_MAPPING_UNEVEN:g}). "
+    "The Huygens MTF makes neither approximation, "
     "but gives every ray the same amplitude, so it weights the pupil by the density of rays in "
     "direction cosine where conservation of energy gives its square root, so it is itself "
     "approximate. The difference from the FFT MTF, not scored there, is {fft_differences} "
@@ -82,7 +84,8 @@ UNTRUSTED_HUYGENS_NOTE = (
     "Zemax's Huygens MTF is not scored at {fields} ({reasons}); the differences from it "
     f"({{differences}}) are shown, not judged (evaluation #86)"
     f"{DETAIL_MARK}A Huygens MTF is the transform of its PSF on a window of that size and has a "
-    "value only every 1/window; it is judged once Zemax is run with a finer grid"
+    "value only every 1/window, so one with too coarse or small a grid is judged once Zemax is run "
+    "with a finer one"
 )
 OWN_DIFFERENCE_NOTE = (
     f"{DETAIL_MARK}Zemax's own FFT and Huygens MTFs differ from each other by {{differences}} "
@@ -198,9 +201,9 @@ def mtf_row_by_field(label: str, per_field: list[dict], note: str = "") -> dict:
     Returns
     -------
     dict
-        A verdict row against ``tolerances.MTF`` whose result is the worst of its fields'. At a
-        field with an uneven pupil mapping the Huygens MTF is the comparison when there is one;
-        without it, a field that would Fail is Partial, unless its Strehl ratio fails too.
+        A verdict row against ``tolerances.MTF`` whose result is the worst of its fields'. A
+        trusted Huygens MTF is the comparison wherever there is one; without it, a field with an
+        uneven pupil mapping that would Fail is Partial, unless its Strehl ratio fails too.
     """
     scored, statuses, huygens_used, softened, kept, unsure = [], [], [], [], [], []
     for entry in per_field:
@@ -208,7 +211,7 @@ def mtf_row_by_field(label: str, per_field: list[dict], note: str = "") -> dict:
         residual = entry.get("residual", math.nan)
         uneven = residual > tolerances.PUPIL_MAPPING_UNEVEN
         huygens = entry.get("huygens_difference")
-        if uneven and huygens is not None:
+        if huygens is not None:
             difference = huygens
             huygens_used.append(entry)
         status = status_of(difference, tolerances.MTF)
@@ -403,6 +406,18 @@ def strehl_is_inconsistent(strehl: dict) -> bool:
         (strehl.get("exit_pupil_position_mm") or 0.0) > 0
         and reversed_sphere <= tolerances.STREHL_SIGN_GRID_AGREES
         and as_is >= tolerances.STREHL_SIGN_RATIO * reversed_sphere
+    )
+
+
+def huygens_mtf_has_the_wrong_sign(strehl: dict) -> str | None:
+    """Why the Huygens MTF of a field cannot be a reference although its grid is fine: it is the
+    transform of the Huygens PSF, which there disagrees with Zemax's own wavefront map
+    (``strehl_is_inconsistent``: an odd number of mirrors, evaluation #84). None if it can."""
+    if not strehl_is_inconsistent(strehl):
+        return None
+    return (
+        "it is made from Zemax's Huygens PSF, which has its reference sphere reversed there "
+        "(evaluation #84)"
     )
 
 

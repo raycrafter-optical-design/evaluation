@@ -179,19 +179,16 @@ def is_source_stop(surface: dict, project: dict) -> bool:
     """Whether Zemax's first surface only marks where the beam starts: a flat stop in the source
     medium (air unless the project names one, raycrafter #489) as far in front of the first
     element as the project's source is. An obstruction is an element (raycrafter #374): the
-    stop is never on it. On a first aperture (a cage cube's entry face on the source plane,
-    raycrafter #549) it is a surface of its own at gap 0, with no aperture of its own."""
+    stop is never on it. In front of a first aperture, or on it at gap 0 (a cage cube's entry
+    face on the source plane, raycrafter #549), it is a surface with no aperture of its own."""
     first = first_element(project)
     if "source_z_mm" not in project or first is None:
         return False
     gap_mm = first["front_z_mm"] - project["source_z_mm"]
-    # On an aperture (a cage cube's entry face, raycrafter #549) the stop is a surface of its own
-    # at gap 0, with no aperture: the aperture is the next surface.
-    on_aperture = (
-        first["type"] == "aperture"
-        and abs(gap_mm) < 1e-6
-        and surface.get("aperture_type", "None") == "None"
-    )
+    # The stop at a source in front of an aperture (rectangular_aperture_and_block, raycrafter #23)
+    # or on one (a cage cube's entry face, at gap 0, #549) is a surface of its own with no
+    # aperture: the aperture is the next surface.
+    before_aperture = first["type"] == "aperture" and surface.get("aperture_type", "None") == "None"
     return (
         surface["is_stop"]
         and surface["radius_mm"] is None
@@ -199,7 +196,7 @@ def is_source_stop(surface: dict, project: dict) -> bool:
         and (
             first["type"] in ("lens", "paraxial", "obstruction")
             or is_curved_mirror(first)
-            or on_aperture
+            or before_aperture
         )
         and abs(surface["thickness_mm"] - gap_mm) < 1e-6
     )

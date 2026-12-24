@@ -43,3 +43,19 @@ inside the rim stopped by the cube's openings in one program only.
 ## Result (Zemax run of 2026-12-24)
 
 **Pass.** Zemax images the 2 degree chief ray at 4.553122 mm, where the bench does, and RayCrafter's import of the export gives the same, to 2.2e-8 mm, with every ray through. The MTF rows Fail, and their cutoffs and the f-number (0.089 %) are Partial, cause not located (evaluation #275).
+
+## Huygens MTF ([evaluation #260](https://github.com/raycrafter-optical-design/evaluation/issues/260), [raycrafter #567](https://github.com/raycrafter-optical-design/raycrafter/issues/567))
+
+Zemax's Huygens MTF is the reference for RayCrafter's (it follows the reference sphere, raycrafter
+#558). It is asked for on a 512 x 512 pupil and a 1.3 mm image window (512 x 2.5 um): light
+outside the window raises the curve by about 0.4 / (cutoff x window), here under 0.0025. The wavefront map, FFT and Huygens PSF pupils are finer than in the first run too (evaluation #275).
+
+RayCrafter (pin 7d02fc04), tangential then sagittal at three frequencies (cycles/mm), and its cutoff:
+
+| field | | | | cutoff |
+|---|---|---|---|---|
+| 0 | 16.7: 0.043, 0.043 | 41.7: 0.005, 0.005 | 83.4: 0.001, 0.001 | 170.9 |
+| 2 | 16.7: 0.032, 0.055 | 41.7: 0.014, 0.012 | 83.5: 0.007, 0.004 | 170.7 |
+
+**Pass:** RayCrafter within 0.01 of Zemax's Huygens MTF at every frequency of every field, and the
+cutoff within 1 %. **Not yet run with these settings.**

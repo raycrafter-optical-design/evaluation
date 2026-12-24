@@ -445,9 +445,9 @@ OPD_PER_RAY = Tolerance(
     fail_fraction=0.01,
 )
 # Zemax's FFT MTF takes the pupil index as linear in the direction cosine (evaluation #86). Where
-# its own rays say that is not so (residual above this), the FFT MTF is itself an approximation,
-# and RayCrafter's MTF is compared with Zemax's Huygens MTF, which makes no such assumption, with
-# the MTF tolerances below (no new tolerance). Only for a design without a Huygens MTF is a
+# its own rays say that is not so (residual above this), the FFT MTF is itself an approximation.
+# A trusted Huygens MTF is the reference wherever there is one (evaluation #260), with the MTF
+# tolerances (no new tolerance). Only for a design without one is a
 # difference from the FFT MTF Partial, not Fail, as an interim rule (not applied where the field's
 # Strehl ratio fails too, ``diffraction_rows.strehl_fails``). A fixed threshold on Zemax's own rays,
 # not one that grows with the departure.

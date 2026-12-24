@@ -523,7 +523,7 @@ Write its `zemax_analyses.md` (what and why) and `zemax_analyses.json` (settings
 | `own_fields.also_each_configuration`, `configurations` | a file with its own configurations (raycrafter #524): system `own_fields_configurations` saves the file as Zemax writes it, then makes each configuration current and writes `configuration_<n>/system.json` (its surfaces, fields, wavelengths, aperture and each coordinate break's parameters), each field's numbers and rays (`configurations.csv`, `rays_at_image.csv`), with a warning if every configuration is the same (`zemax_configurations.py`) |
 | `sampling.geometric_mtf` | Zemax's Geometric MTF at each beam: `true` (Zemax's own settings, to `mtf_max_per_mm`) or `{max_per_mm, sample_size, multiply_by_diffraction_limit}`, each set through the ZOS-API (`SampleSize`, `MultiplyByDiffractionLimit`; raycrafter #560) |
 | `sampling.encircled_energy` | Zemax's Diffraction Encircled Energy at each beam (`diffraction_encircled_energy`, FFT, sampled as `fft_pupil`, at Zemax's default reference): an obstructed pupil (raycrafter #374) |
-| `sampling.huygens_mtf` | Zemax's Huygens MTF at each beam (evaluation #86), for a design where Zemax's FFT MTF is itself an approximation: its own rays depart from a plane in (px, py) by over 0.005. Pupil and image sampling as the Huygens PSF's; the image pixel is that of Nyquist at `mtf_max_per_mm` unless `huygens_mtf_image_delta_um` says |
+| `sampling.huygens_mtf` | Zemax's Huygens MTF at each beam: the reference for RayCrafter's MTF where it can be trusted (evaluation #86, #260). Ask for it where the FFT MTF is an approximation: the image away from the focus, or rays that depart from a plane in (px, py) by over 0.005; not with an odd number of mirrors (#84). Light outside the window raises the curve by about 0.4 / (cutoff x window): keep that under 0.0025. Pupil and image sampling as the Huygens PSF's; the image pixel is that of Nyquist at `mtf_max_per_mm` unless `huygens_mtf_image_delta_um` says |
 | `sampling.huygens_mtf_pupil`, `huygens_mtf_image` | the Huygens MTF's own pupil and image sampling (default: the Huygens PSF's). The MTF is the transform of the PSF on a window of image samples x pixel, so its frequency step is 1/window: `huygens_trust.py` scores it only for a step of at most 10 cycles/mm and a window of at least twice the spot (#86) |
 | `sampling.fft_psf` | Zemax's FFT PSF at each beam (its text has no Strehl ratio; the grid's largest value is it, `zemax_reference.fft_psf_peak`): `true` (pupil and image sampled as `fft_pupil`) or `{"pupil": ..., "image": ...}` (evaluation #84) |
 | `sampling.rays_at_paraxial_surface` | at each Paraxial surface, the rays of every field (the pupil points of `rays_at_image.csv`): position on it and on the surface before it, direction before and after the surface, Zemax's optical path (`OPTH`) to the surface before and to it, and the OPD the batch ray trace gives there (`rays_at_paraxial_surface_<n>.csv`; raycrafter #233) |
@@ -556,3 +556,17 @@ uv run make_zemax_reference.py --only probe parabolic_scan_engine
 uv run make_zemax_reference.py rectangular_aperture_and_block --list
 uv run make_zemax_reference.py rectangular_aperture_and_block
 ```
+
+## Huygens MTF of eleven designs (evaluation #260 and #275, raycrafter #567)
+
+The Huygens MTF is the reference for RayCrafter's MTF. These designs have none yet, or one on too coarse
+a pupil. An ordinary run with no new step; the Huygens MTFs (512 x 512) are the slow part. Each old
+output is moved to `superseded/<date>_settings_changed/`. In the `from_zemax` folder:
+
+```
+uv run make_zemax_reference.py --pending --list     # the eleven, and why each is pending
+uv run make_zemax_reference.py --pending
+```
+
+Not asked for on a design with an odd number of mirrors (`fold_one_up`, `fold_one_away`,
+`fold_clipping_mirror`): Zemax's Huygens PSF has the wrong sign there (evaluation #84), and so has its MTF.

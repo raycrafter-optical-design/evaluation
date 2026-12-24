@@ -44,3 +44,19 @@ Zemax reads the file as the old import did, and the export would need changing.
 ## Result (Zemax run of 2026-12-24)
 
 **Pass.** Zemax images the 2 degree chief ray at 4.616149 mm, where the bench does, so the beams start in water. RayCrafter's import of the export gives the same, to 1.4e-8 mm (water is written as a model glass), and every ray of Zemax's 331 gets through in Zemax, on the bench and in the import. The MTF and Strehl ratio rows are Partial, cause not located (evaluation #275).
+
+## Huygens MTF ([evaluation #260](https://github.com/raycrafter-optical-design/evaluation/issues/260), [raycrafter #567](https://github.com/raycrafter-optical-design/raycrafter/issues/567))
+
+Zemax's Huygens MTF is the reference for RayCrafter's (it follows the reference sphere, raycrafter
+#558). It is asked for on a 512 x 512 pupil and a 2 mm image window (512 x 4 um): light
+outside the window raises the curve by about 0.4 / (cutoff x window), here under 0.0025. The wavefront map, FFT and Huygens PSF pupils are finer than in the first run too (evaluation #275).
+
+RayCrafter (pin 7d02fc04), tangential then sagittal at three frequencies (cycles/mm), and its cutoff:
+
+| field | | | | cutoff |
+|---|---|---|---|---|
+| 0 | 9.1: 0.283, 0.283 | 22.7: 0.069, 0.069 | 45.4: 0.018, 0.018 | 91.6 |
+| 2 | 9.1: 0.429, 0.348 | 22.8: 0.069, 0.079 | 45.7: 0.020, 0.003 | 92 |
+
+**Pass:** RayCrafter within 0.01 of Zemax's Huygens MTF at every frequency of every field, and the
+cutoff within 1 %. **Not yet run with these settings.**

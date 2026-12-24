@@ -32,3 +32,18 @@ The comparison (`compare_zemax`) scores the MTF rows against Zemax's FFT MTF, so
 (0.0022); against the Huygens MTF RayCrafter is 0.029 away. The Strehl ratio row is Partial
 (0.0103): Zemax's Huygens PSF gives 0.329, its Wavefront Map 0.3218, RayCrafter 0.3187, and the
 exact value for this pure defocus (W020 = 0.557 waves, sinc squared) is 0.3167 ([evaluation #243](https://github.com/raycrafter-optical-design/evaluation/issues/243)).
+
+## Huygens MTF ([evaluation #260](https://github.com/raycrafter-optical-design/evaluation/issues/260), [raycrafter #567](https://github.com/raycrafter-optical-design/raycrafter/issues/567))
+
+Zemax's Huygens MTF is the reference for RayCrafter's (it follows the reference sphere, raycrafter
+#558). It is asked for on a 512 x 512 pupil and a 5.1 mm image window (512 x 10 um): light
+outside the window raises the curve by about 0.4 / (cutoff x window), here under 0.0025.
+
+RayCrafter (pin 7d02fc04), tangential then sagittal at three frequencies (cycles/mm), and its cutoff:
+
+| field | | | | cutoff |
+|---|---|---|---|---|
+| 0 | 3.4: 0.687, 0.687 | 8.5: 0.220, 0.220 | 17: 0.044, 0.044 | 31.8 |
+
+**Pass:** RayCrafter within 0.01 of Zemax's Huygens MTF at every frequency of every field, and the
+cutoff within 1 %. **Not yet run with these settings.**

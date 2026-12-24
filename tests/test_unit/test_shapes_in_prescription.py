@@ -113,6 +113,17 @@ def test_a_rectangular_aperture_and_window_are_surfaces_measured_by_their_rectan
     assert gaps_mm == pytest.approx([40.0, 25.0, 15.0, 100.0])
 
 
+def test_rectangles_match_zemax_s_and_the_source_s_stop_is_left_out():
+    project, system = project_and_system("rectangular_aperture_and_block")
+    result = compare_zemax.compare_prescription(project, system)
+    assert len(result["surfaces"]) == 4
+    assert matches(result)
+    turned = copy.deepcopy(project)
+    turned["elements"][0]["rectangle_mm"] = [12.0, 20.0]
+    result = compare_zemax.compare_prescription(turned, system)
+    assert result["semi_diameter_worst_difference_mm"] == pytest.approx(4.0)
+
+
 def test_the_saved_file_s_shapes_are_read_by_surface():
     text = "\n".join(
         [
