@@ -1,7 +1,7 @@
 {
  "name": "US02158507-1",
  "title": "US 2,158,507 (small objective, stop at the front lens, ray aiming real)",
- "summary": "A two-lens objective with its stop on the front surface and Zemax's real ray aiming on. With the stop at the front, aiming is expected to make no difference (the run checks this): RayCrafter does not fill the stop here and uses the file's entrance pupil as it is (raycrafter #204). Run again with ray aiming off.",
+ "summary": "A two-lens objective with its stop on its curved front surface and Zemax's real ray aiming on. RayCrafter fills the stop as Zemax's real aiming does (raycrafter #572), and every RayCrafter row matches. Zemax's own run with aiming off differs by 7.09e-4 in ray slope at the image: that is the aiming's effect.",
  "zmx": "US02158507-1.zmx",
  "wavelengths_um": [
   0.5875618
@@ -11,27 +11,9 @@
  "optiland_version": "0.7.1",
  "source": "Reiley's patent-lens collection (MIT licence), via the lens_vault",
  "analysis": "generic",
- "lede": "A two-lens objective, stop on the front surface, real ray aiming (raycrafter #204). Optiland 0.7.1 refuses the file, as it lacks K50 and BASF2 (issue 32): one Fail. RayCrafter has Zemax's glass data (raycrafter #216): ray slopes at the image are up to 0.000709 apart (Fail), RMS spot within 0.724 % (Partial), RMS wavefront within 0.0006 waves (Match).<!--more-->A two-lens objective with its stop on the front surface and Zemax's real ray aiming on, compared with our own Zemax run as written and with ray aiming off (<a href=\"https://github.com/raycrafter-optical-design/raycrafter/issues/204\">raycrafter #204</a>). As expected, aiming makes no difference in Zemax: RMS spot 9.64 and 9.68 µm at 10 degrees. Optiland 0.7.1 refuses the file, as its catalogues lack K50 and BASF2 (issue 32), so nothing of it is compared. RayCrafter now has Zemax's glass data (<a href=\"https://github.com/raycrafter-optical-design/raycrafter/issues/216\">raycrafter #216</a>): its focal length and f-number match to 3e-9, its RMS spot is within 0.8 % of Zemax's (Partial) and its RMS wavefront within 0.0006 waves, which matches since <a href=\"https://github.com/raycrafter-optical-design/raycrafter/issues/271\">raycrafter #271</a> sums it over polar Gauss-Legendre points instead of the PSF's square grid (0.0012 waves before).",
+ "lede": "A two-lens objective, stop on the front surface, real ray aiming (raycrafter #204). Optiland 0.7.1 refuses the file, as it lacks K50 and BASF2 (issue 32): one Fail. RayCrafter fills the curved stop as Zemax's real aiming does (raycrafter #572, #573): all 13 rows match.<!--more-->A two-lens objective with its stop on the front surface and Zemax's real ray aiming on, compared with our own Zemax run as written and with ray aiming off (<a href=\"https://github.com/raycrafter-optical-design/raycrafter/issues/204\">raycrafter #204</a>). Aiming matters here, as the stop is curved: Zemax fills it to the real marginal ray, and RayCrafter did not until <a href=\"https://github.com/raycrafter-optical-design/raycrafter/issues/572\">raycrafter #572</a>. Zemax's own run with aiming off differs in ray slope at the image by 7.09e-4. Optiland 0.7.1 refuses the file, as its catalogues lack K50 and BASF2 (issue 32), so nothing of it is compared. RayCrafter now has Zemax's glass data (<a href=\"https://github.com/raycrafter-optical-design/raycrafter/issues/216\">raycrafter #216</a>): its focal length and f-number match to 3e-9, its rays, RMS spot and RMS wavefront agree with Zemax's as authored; the wavefront within 0.0006 waves, which matches since <a href=\"https://github.com/raycrafter-optical-design/raycrafter/issues/271\">raycrafter #271</a> sums it over polar Gauss-Legendre points instead of the PSF's square grid (0.0012 waves before).",
  "viewer": false,
  "not_working": [
-  {
-   "what": "RayCrafter: ray slopes at the image and OPD of every ray (Fail); RMS spot, ray fan and Zernike terms, a little (Partial).",
-   "detail": "Ray by ray, slopes at the image differ by up to 0.000709 (fail limit 1e-05) and positions by 0.554 µm; RMS spot against field up to 0.724 % from Zemax's. The focal length matches to 3e-9.",
-   "cause": "Not located; left after the glass data were made Zemax's (<a href=\"https://github.com/raycrafter-optical-design/raycrafter/issues/216\">raycrafter #216</a>); investigated in <a href=\"https://github.com/raycrafter-optical-design/evaluation/issues/235\">evaluation #235</a>.",
-   "issue": "",
-   "ref": "evaluation #235",
-   "rows": {
-    "raycrafter": [
-     "Rays at the image, ray by ray: slope",
-     "Rays at the image, ray by ray: position",
-     "Ray fan (tangential), every field",
-     "RMS spot against field",
-     "OPD of every ray",
-     "RMS spot of the same rays",
-     "Zernike terms Z2 to Z21 (Zernike Standard)"
-    ]
-   }
-  },
   {
    "what": "Optiland: refuses the file.",
    "detail": "Nothing of the file can be compared, so it is one Fail.<!--more-->Optiland 0.7.0 read K50 and BASF2 as a model glass of index 1.5, from the file's placeholder numbers, and nearly every row failed; those numbers are in this repository's history (evaluation #225).",

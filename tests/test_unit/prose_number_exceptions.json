@@ -104,5 +104,8 @@
  "FTH100-1064": {
   "16.5": "degrees, where the box's rims stop the first rays: a trace through the surrogate (none at 16 deg); the comparison's own scan is in whole degrees",
   "14.43": "degrees, the corner of Zemax's grid distortion in x and y (grid_distortion.txt in Zemax_reference_output), 20 deg on the diagonal"
+ },
+ "US02158507-1": {
+  "7.09e-4": "the largest difference in ray slope at the image (L/N, M/N in rays_at_image.csv) between Zemax's two runs, own_fields and own_fields_ray_aiming_off: what real aiming changes in Zemax (evaluation #235, raycrafter #572)"
  }
 }
