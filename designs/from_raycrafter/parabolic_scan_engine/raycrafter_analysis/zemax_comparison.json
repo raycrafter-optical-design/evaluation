@@ -109,6 +109,10 @@
     "zemax": 15.61894072803507,
     "raycrafter": 15.618940725837348
    },
+   "divergence_urad_same_rays": {
+    "zemax": 15.900831632964449,
+    "raycrafter": 15.900831632896086
+   },
    "rms_wavefront_waves": {
     "declined": "No diffraction image: the output is collimated (see the Strehl ratio against field angle)",
     "zemax": 0.007398721547193659
