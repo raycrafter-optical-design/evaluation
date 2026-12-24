@@ -52,7 +52,7 @@
   },
   {
    "what": "Optiland: Seidel coefficients (S5, distortion).",
-   "cause": "Optiland gives the ideal lens a distortion term, which should be 0 (issue 53). With our fix, reported as <a href=\"https://github.com/optiland/optiland/issues/1489\">optiland #1489</a>, S1 to S5 match Zemax's.",
+   "cause": "Optiland gives the ideal lens a distortion term, which should be 0 (issue 53). With our fix (<a href=\"https://github.com/optiland/optiland/issues/1489\">optiland #1489</a>, <a href=\"https://github.com/optiland/optiland/pull/1490\">PR #1490</a>) S1 to S5 match Zemax's.",
    "issue": "53",
    "rows": {
     "optiland": [

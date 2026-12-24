@@ -1002,7 +1002,7 @@ Also: the *Seidel coefficients, sizes* row fails because of the r^4 term (entry 
 
 **Tracked in:** [#285](https://github.com/raycrafter-optical-design/evaluation/issues/285); the Zemax evidence is [#233](https://github.com/raycrafter-optical-design/evaluation/issues/233).
 
-**Upstream:** [#1489](https://github.com/optiland/optiland/issues/1489) (ours, 2026-12-24). Our fix is on the branch `fix/ideal-lens-seidel-1489`.
+**Upstream:** [#1489](https://github.com/optiland/optiland/issues/1489) (ours, 2026-12-24). Our fix is [PR #1490](https://github.com/optiland/optiland/pull/1490), open.
 
 **Symptom:** S5 (distortion) differs from Zemax's by 0.000572 on SMOD4.5 and by 0.001470 on scan_and_tube_lens_20240508, which both have an ideal objective. S1 to S4 match.
 
