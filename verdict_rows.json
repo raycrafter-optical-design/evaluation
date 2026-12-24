@@ -3977,6 +3977,11 @@
 "result": "match",
 "route_b": 0.0001
 },
+"raycrafter|from_raycrafter/conic_image_paraboloid_r4|Geometric MTF, every field": {
+"delta": 0.0840748264787291,
+"result": "fail",
+"route_b": 0.005
+},
 "raycrafter|from_raycrafter/conic_image_paraboloid_r4|Grid distortion, largest": {
 "delta": 2.6190416806848305e-05,
 "result": "match",

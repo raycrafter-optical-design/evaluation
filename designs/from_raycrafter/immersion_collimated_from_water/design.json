@@ -20,7 +20,7 @@
  "not_working": [
   {
    "what": "Strehl ratio (Partial).",
-   "cause": "Zemax's Huygens integral. On the axis its Huygens Strehl ratio, 0.256 on a finer pupil, is the value predicted for its planar integral, not for a spherical one; RayCrafter's 0.2412 is taken from the OPD on the exit-pupil sphere and agrees with the value converged from Zemax's own OPD (<a href=\"https://github.com/raycrafter-optical-design/evaluation/issues/288\">evaluation #288</a>).",
+   "cause": "Zemax's Huygens integral. On the axis its Huygens Strehl ratio, 0.256 on a finer pupil, is the value predicted for its planar integral; a test run forced to spherical gave the 0.250 predicted for that (kept in superseded/). RayCrafter's 0.2412 is taken from the OPD on the exit-pupil sphere and agrees with the value converged from Zemax's own OPD (<a href=\"https://github.com/raycrafter-optical-design/evaluation/issues/288\">evaluation #288</a>).",
    "ref": "evaluation #288",
    "rows": {
     "raycrafter": [

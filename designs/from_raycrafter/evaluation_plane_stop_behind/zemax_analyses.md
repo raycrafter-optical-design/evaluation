@@ -89,4 +89,20 @@ Prediction: POP's MTF at 0.25 degrees tangential within about 0.003 of RayCrafte
 reversed reference sphere (0.0027 from Zemax's Huygens MTF). If POP cannot referee again, nothing changes: the guard of
 #278 is extended to an exit pupil beyond the image only if POP confirms.
 
-**Not yet run.**
+**Run 2026-12-24 (OpticStudio 24.1.3, no failed step; `pop/pop_run.json`: 2048 points, 14 pupil diameters (169.7 mm), OpticStudio's own 486.3 mm).** Fields 0 and 0.25 degrees, the image grid written whole (two `.csv.gz`, about 20 MB each; committed like the earlier POP grids).
+`python -m evaluation_tools.pop_comparison designs/from_raycrafter/evaluation_plane_stop_behind` (`raycrafter_analysis/pop/pop_mtf.json`) says **POP can referee here:** 146 pixels across the pupil
+(the first POP runs had 36), the beam a round top hat (power 1.0004 and 0.988 of the circle's), the image pixel 0.49 and 0.26 um (Nyquist 1027 and 1888 cycles/mm against the rays' cutoff of 99), the MTF beyond the
+cutoff 1.7e-4 and 1.4e-3, edge energy 0.2 and 0.3 %. Worst differences from POP up to about 99 cycles/mm:
+
+| field, azimuth | RayCrafter | Zemax FFT | Zemax Huygens | closest |
+|---|---|---|---|---|
+| 0 degrees | 0.0037 | 0.0086 | 0.0038 | RayCrafter |
+| 0.25 degrees, tangential | 0.0073 | 0.0044 | 0.0133 | Zemax FFT |
+| 0.25 degrees, sagittal | 0.0017 | 0.0028 | 0.0028 | RayCrafter |
+
+The prediction **missed**: POP is not within 0.003 of RayCrafter with equal-amplitude rays and the reversed reference sphere (one-off check with `evaluation_tools.from_raycrafter.strehl_evidence`'s two switches on `Bench.mtf`):
+0.0045 at 0 degrees, 0.0112 at 0.25 degrees tangential, 0.0016 sagittal; that variant is 0.0027 from Zemax's Huygens MTF, as predicted. RayCrafter as it is, with its own sphere, is nearer POP than the reversed one
+(0.0037 against 0.0054 on the axis; 0.0073 against 0.0102 tangential at 0.25 degrees). So POP does not show that Zemax's Huygens MTF has the reversed sphere here: it is the furthest from POP at the one place
+it could show it (0.0133 tangential at 0.25 degrees, above S = 0.005), but Zemax's FFT MTF is the furthest on the axis (0.0086), and no method is within 0.005 of POP everywhere. The guard of #278 is **not extended** to an exit pupil
+beyond the image (the operator's rule: only if POP confirms). The row of this design (MTF, scored against the Huygens MTF: 0.0019 and 0.0067) is unchanged; RayCrafter is no further from POP than Zemax's Huygens MTF is, except the 0.0073 against the FFT's 0.0044
+tangentially at 0.25 degrees (evaluation #275).

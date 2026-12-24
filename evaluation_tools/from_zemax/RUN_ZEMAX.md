@@ -598,8 +598,11 @@ Not asked for on a design with an odd number of mirrors (`fold_one_up`, `fold_on
 
 ## The Huygens integral, finite objects, the stop on the galvo, POP on a stop behind a plane, the RMS method (evaluation #288 #269 #275 #294, raycrafter #570 #572)
 
-Written on 2026-12-24 **without Zemax at hand**, from ZOSPy 2.2.0's stubs and the calls the script already makes; none
-of it has run. Every step that changes a system **reads Zemax's own status afterwards** (empty or "Okay") **and traces
+**Run on 2026-12-24** (19:00 to 20:33; the Olympus objectives were stopped, #294). The three forced-integral runs (1.
+below) were tests for #288: they are kept in each design's `superseded/2026-12-24_huygens_integral_test/`, and the Auto
+runs they replaced are the references again (`log.md`, 2026-12-24).
+
+Written on 2026-12-24 **without Zemax at hand**, from ZOSPy 2.2.0's stubs and the calls the script already makes. Every step that changes a system **reads Zemax's own status afterwards** (empty or "Okay") **and traces
 the chief ray and four rays at half the pupil to the image**, and stops with Zemax's message if either fails
 (`zemax_variants.require_okay`): an invalid system traces no rays, which would look like a failure of RayCrafter. Every
 value set is read back. A step that fails is named in `run.json` (or `<step>/<step>_run.log`) and the rest still run.

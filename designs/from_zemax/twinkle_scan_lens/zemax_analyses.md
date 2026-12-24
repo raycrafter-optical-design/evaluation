@@ -133,4 +133,20 @@ Prediction (RMS wavefront, `configurations.csv`: `rms_wavefront_centroid_waves` 
 gives these to 1e-5, the Partial row of #269 is the reference sphere's stop, and matches like for like; if not, that
 finding is wrong.
 
-**Not yet run.**
+**Run 2026-12-24 20:32 (no failed step; `moved_stop.json`: surface 16 to 4).** Zemax's RMS wavefront (about the centroid), galvo 0 to 8 degrees, against the prediction (RayCrafter's equivalent beams) and the run with the file's stop:
+
+| galvo (degrees) | file's stop (surface 16) | stop on the galvo | predicted | Zemax - predicted |
+|---|---|---|---|---|
+| 0 | 0.072302 | 0.073021 | 0.073021 | -4.6e-7 |
+| 1 | 0.072930 | 0.073661 | 0.073660 | +1.3e-6 |
+| 2 | 0.074826 | 0.075596 | 0.075593 | +3.5e-6 |
+| 3 | 0.078017 | 0.078860 | 0.078852 | +7.9e-6 |
+| 4 | 0.082537 | 0.083492 | 0.083476 | +1.6e-5 |
+| 5 | 0.088407 | 0.089526 | 0.089496 | +3.0e-5 |
+| 6 | 0.095626 | 0.096979 | 0.096926 | +5.3e-5 |
+| 7 | 0.104179 | 0.105853 | 0.105765 | +8.8e-5 |
+| 8 | 0.114059 | 0.116196 | 0.116024 | +1.7e-4 |
+
+Against RayCrafter's own numbers (the comparison's) the difference is 3.5e-11 waves on the axis and 1.7e-4 at 8 degrees (0.0020 with the file's stop, the Partial row). **The prediction holds to 1e-5 up to 3 degrees and to 1.7e-4
+(0.15 %) at 8 degrees:** the reference sphere's stop is the cause of nearly all of the row's 0.0020 (91 % at 8 degrees), and the rest grows with the angle. This is a different system (the file's stop is on surface 16), so the Partial row
+(file as authored) is not rescored on it; whether to show it as a definition is the operator's decision (evaluation #269).

@@ -42,7 +42,7 @@
   },
   {
    "what": "RayCrafter: RMS wavefront in the galvo scan, equivalent beams (Partial).",
-   "cause": "The reference sphere is about a different stop: the bench's exit pupil is 1422.5 mm from the image, Zemax's galvo file has its STOP on surface 16 and an exit pupil of about 94 to 96 mm. With that radius RayCrafter leaves 2.3e-11 waves or less. Whether to show this as a definition or run Zemax again is pending (<a href=\"https://github.com/raycrafter-optical-design/evaluation/issues/269\">evaluation #269</a>).",
+   "cause": "The reference sphere is about a different stop: the bench's exit pupil is 1422.5 mm from the image, the file's STOP is on surface 16 (exit pupil about 94 to 96 mm). With the stop moved to the galvo, Zemax gives RayCrafter's numbers to 3.5e-11 waves on the axis and 1.7e-4 at 8 degrees (0.0020 with the file's stop). Whether to show this as a definition is pending (<a href=\"https://github.com/raycrafter-optical-design/evaluation/issues/269\">evaluation #269</a>).",
    "ref": "evaluation #269",
    "rows": {
     "raycrafter": [

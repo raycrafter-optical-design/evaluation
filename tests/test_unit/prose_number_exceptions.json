@@ -99,13 +99,26 @@
  "mtf_far_from_focus_f50": {
   "0.3167": "the exact Strehl ratio of this pure defocus, sinc squared of W020 (evaluation #243)",
   "0.557": "waves of defocus, W020 = h^2/2 (1/f - 1/R) / wavelength, arithmetic from the design (Zemax's Z4, 0.16069 waves RMS, is W020 / (2 sqrt 3))",
-  "0.331": "the Strehl ratio of a plane-wave model of Zemax's Huygens PSF with the pupil one sample of 128 smaller (log.md, 2026-12-24, evaluation #260)"
+  "0.331": "the Strehl ratio of a plane-wave model of Zemax's Huygens PSF with the pupil one sample of 128 smaller (log.md, 2026-12-24, evaluation #260)",
+  "0.273": "the on-axis Huygens Strehl ratio of the #288 test with Zemax's integral forced to planar (superseded/2026-12-24_huygens_integral_test/Zemax_reference_output/as_exported/field_+0_deg/huygens_psf.txt); not the reference"
  },
  "FTH100-1064": {
   "16.5": "degrees, where the box's rims stop the first rays: a trace through the surrogate (none at 16 deg); the comparison's own scan is in whole degrees",
   "14.43": "degrees, the corner of Zemax's grid distortion in x and y (grid_distortion.txt in Zemax_reference_output), 20 deg on the diagonal"
  },
  "US02158507-1": {
-  "7.09e-4": "the largest difference in ray slope at the image (L/N, M/N in rays_at_image.csv) between Zemax's two runs, own_fields and own_fields_ray_aiming_off: what real aiming changes in Zemax (evaluation #235, raycrafter #572)"
+  "7.09e-4": "the largest difference in ray slope at the image (L/N, M/N in rays_at_image.csv) between Zemax's two runs, own_fields and own_fields_ray_aiming_off: what real aiming changes in Zemax (evaluation #235, raycrafter #572)",
+  "1.0163": "mm, the rim of the beam on the stop surface with the object at 300 mm and real aiming, every field (Zemax_reference_output/finite_object/object_300mm_aiming_real/surfaces.csv, max_radius_mm, 1.016334)",
+  "0.9995": "mm, the rim ray at -y on the stop surface at 10 degrees with the object at 300 mm and aiming off (finite_object/object_300mm_aiming_off/surfaces.csv, y_min_mm)",
+  "1.0344": "mm, the rim ray at +y on the stop surface at 10 degrees with the object at 300 mm and aiming off (finite_object/object_300mm_aiming_off/surfaces.csv, y_max_mm, 1.034375)"
+ },
+ "conic_image_paraboloid_r4": {
+  "0.908": "the cosine of the image surface's tilt at the 10 degree chief ray (slope -0.463, from the file's surface): Zemax's geometric MTF is RayCrafter's at this times the frequency (evaluation #264)"
+ },
+ "immersion_collimated_from_water": {
+  "0.250": "the on-axis Huygens Strehl ratio of the #288 test with Zemax's integral forced to spherical (superseded/2026-12-24_huygens_integral_test/Zemax_reference_output/as_exported/field_+0_deg/huygens_psf.txt); not the reference"
+ },
+ "immersion_object_under_coverslip": {
+  "0.959": "the on-axis Huygens Strehl ratio of the #288 test with Zemax's integral forced to planar (superseded/2026-12-24_huygens_integral_test/Zemax_reference_output/as_exported/field_+0_mm/huygens_psf.txt); not the reference"
  }
 }

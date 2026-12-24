@@ -56,4 +56,10 @@ at +-1.016 mm on the stop surface with real aiming, and at -0.999 / +1.034 mm wi
 real run lands at +-1.016 mm again (and differs from the aiming-off run), Zemax fills the finite case and RayCrafter
 should too. If the two runs agree, aiming makes no difference for a finite object.
 
-**Not yet run.**
+**Run 2026-12-24 20:32 (no failed step).** At 300 mm, **Zemax's real aiming fills the curved stop for a finite object too:** the rim rays of the pupil land at +-1.016334 mm on the stop
+surface at 0, 7 and 10 degrees (`surfaces.csv`, `max_radius_mm`, `y_min_mm`, `y_max_mm`), the predicted +-1.016 mm, and the same at every field. With aiming off they land at -1.004493 / +1.028760 (7 degrees)
+and -0.999500 / +1.034375 mm (10 degrees), within 4e-4 mm of the infinite object's -0.999188 / +1.034016 mm. So aiming makes a difference for a finite object (0.034 mm at the rim at 10 degrees), and Zemax fills the stop.
+RayCrafter at the pin imports the saved `system.zmx` (object points, the curved stop not filled for a finite object, as its note says) and traces the same 331 rays as Zemax's `rays_at_image.csv`
+(a one-off check with `raycrafter_rays_focus.rays_one_by_one`, no stored comparison): against **aiming off** it differs by at most 1.3e-8 mm in position and 1e-9 in slope (0, 7, 10 degrees: 4e-9, 1e-8, 1.3e-8 mm); against
+**real aiming** by 3.3e-7, 1.5e-4 and 9.4e-4 mm in position and 4.8e-6, 4.5e-4 and 6.3e-4 in slope. That is the size of the infinite-object case before raycrafter #572 (slope 7.1e-4 at 10 degrees). The finite case is therefore not yet
+reproduced: filling the stop for a finite object (ENPD or object NA) would be the same change as #572 made.
