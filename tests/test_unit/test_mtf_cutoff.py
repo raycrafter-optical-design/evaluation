@@ -3,7 +3,11 @@
 import numpy as np
 import pytest
 
-from evaluation_tools.from_raycrafter.mtf_cutoff import cutoff_is_readable, zemax_cutoff_per_mm
+from evaluation_tools.from_raycrafter.mtf_cutoff import (
+    cutoff_is_readable,
+    stops_on_a_null,
+    zemax_cutoff_per_mm,
+)
 
 FREQUENCY = np.arange(0.0, 101.0, 10.0)
 
@@ -61,3 +65,25 @@ def test_the_same_rule_reads_a_round_pupil_just_short_of_its_edge() -> None:
     read = zemax_cutoff_per_mm([(frequency, round_pupil(363.0, frequency))])
 
     assert read == pytest.approx(363.0, rel=3e-3) and read < 363.0
+
+
+def test_a_table_that_stops_on_a_null_short_of_raycrafters_cutoff_shows_no_cutoff() -> None:
+    """Evaluation #293 (finite_object_distortion, 0 mm): Zemax's Huygens table ends at 300
+    cycles/mm on a null (9e-05) after a 5e-3 lobe; RayCrafter's cutoff is 344."""
+    frequency = np.array([0.0, 275.0, 288.0, 297.0, 299.0, 300.0])
+    values = np.array([1.0, 1e-4, 5e-3, 1.7e-3, 4.8e-4, 9e-5])
+    curves = [(frequency, values), (frequency, values)]
+
+    assert zemax_cutoff_per_mm(curves) == pytest.approx(300.0, abs=0.1)  # the table's end
+    assert stops_on_a_null(curves, expected_cutoff_per_mm=344.0)
+
+
+def test_a_table_that_reaches_raycrafters_cutoff_still_shows_it() -> None:
+    """asphere_ACL2520U: Zemax's last sample, 0 at 1610 cycles/mm, is past RayCrafter's 1607.6."""
+    frequency = np.array([0.0, 1590.0, 1600.0, 1610.0])
+    values = np.array([1.0, 3e-4, 1.05e-4, 0.0])
+    reaches = [(frequency, values)]
+    stays = [(frequency, np.array([1.0, 3e-4, 0.0, 0.0]))]
+
+    assert not stops_on_a_null(reaches, expected_cutoff_per_mm=1607.6)
+    assert not stops_on_a_null(stays, expected_cutoff_per_mm=1700.0)

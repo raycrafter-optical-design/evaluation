@@ -5912,20 +5912,10 @@
 "result": "match",
 "route_b": 0.005
 },
-"raycrafter|from_raycrafter/finite_object_distortion|MTF (all wavelengths), cutoff frequency, every field": {
-"delta": 14.81217182977086,
-"result": "fail",
-"route_b": 2.0
-},
 "raycrafter|from_raycrafter/finite_object_distortion|MTF (all wavelengths), every field": {
 "delta": 0.011740383100328655,
 "result": "partial",
 "route_b": 0.005
-},
-"raycrafter|from_raycrafter/finite_object_distortion|MTF (one wavelength), cutoff frequency, every field": {
-"delta": 14.81217182977086,
-"result": "fail",
-"route_b": 2.0
 },
 "raycrafter|from_raycrafter/finite_object_distortion|MTF (one wavelength), every field": {
 "delta": 0.011740383100328655,

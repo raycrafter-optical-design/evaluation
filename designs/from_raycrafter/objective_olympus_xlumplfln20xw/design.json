@@ -39,7 +39,7 @@
   },
   {
    "what": "Strehl ratio (Partial).",
-   "cause": "Zemax's sampling. On the axis RayCrafter's 0.234 is the Strehl ratio converged from Zemax's own OPD. Zemax's Huygens figure, 0.244 on a finer pupil, is the value predicted from its pupil grid leaving out the outer half spacing of the pupil, where the wavefront is steepest (<a href=\"https://github.com/raycrafter-optical-design/evaluation/issues/287\">evaluation #287</a>). How to score it is not yet decided.",
+   "cause": "Zemax's sampling. On the axis RayCrafter's 0.234 is the Strehl ratio converged from Zemax's own OPD. Zemax's Huygens figure, 0.244 on a finer pupil, is the value predicted from its pupil grid leaving out the outer half spacing of the pupil, where the wavefront is steepest (<a href=\"https://github.com/raycrafter-optical-design/evaluation/issues/287\">evaluation #287</a>). Scoring it against the converged value is decided, not yet applied.",
    "ref": "evaluation #287",
    "rows": {
     "raycrafter": [

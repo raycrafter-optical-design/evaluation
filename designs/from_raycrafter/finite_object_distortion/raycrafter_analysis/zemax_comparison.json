@@ -262,10 +262,7 @@
      "tangential": 0.002981901972855361,
      "frequencies_compared": 87,
      "sagittal": 0.002981901972870793,
-     "cutoff_per_mm": {
-      "zemax": 299.973486416724,
-      "raycrafter": 344.40607466852344
-     }
+     "cutoff_not_comparable": "Zemax's table ends on a null, short of RayCrafter's cutoff, so it does not show where its curve ends (evaluation #293)"
     },
     "zemax_fft_vs_huygens": {
      "tangential": 0.013834898406072882,
@@ -300,10 +297,7 @@
      "tangential": 0.002981901972855361,
      "frequencies_compared": 87,
      "sagittal": 0.002981901972870793,
-     "cutoff_per_mm": {
-      "zemax": 299.973486416724,
-      "raycrafter": 344.40607466852344
-     }
+     "cutoff_not_comparable": "Zemax's table ends on a null, short of RayCrafter's cutoff, so it does not show where its curve ends (evaluation #293)"
     },
     "zemax_fft_vs_huygens": {
      "tangential": 0.013834898406072882,

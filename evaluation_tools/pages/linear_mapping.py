@@ -10,7 +10,7 @@ verified Zemax approximation is a Match, route (c) of the verdicts. Verified mea
 RayCrafter onto the shortcut brings the design's largest difference within the match limit
 (``FORCED_MAPPING``, kind "closed"). Such a row is tagged "Zemax shortcut" so that it stays visible,
 and is not flagged "can be improved". A design whose forced difference is still above the limit
-(kind "rim" or "null") keeps its Partial and a note that says what the shortcut explains.
+(kind "rim") keeps its Partial and a note that says what the shortcut explains.
 RayCrafter is unchanged: it keeps the real cosines, as the more exact of the two. ``failure_causes``
 reads the note's phrase as the cause "Zemax's FFT MTF: linear pupil mapping".
 
@@ -33,9 +33,7 @@ CAUSE_PHRASE = "linear pupil mapping"
 # Design -> (largest difference before, after; what remains). Evaluation #263 (section C of #141).
 # "closed": the test brings every field within the match limit (``tolerances.MTF.match``), so the
 # difference is fully explained, route (c); "rim": a rim cuts the pupil, so it is much smaller but
-# not within the limit, and the row stays as the scale S makes it; "null": the field with the
-# largest difference is a sampling artefact at an MTF null, the others are as the test says (before,
-# after at the other fields), so it is not fully explained either.
+# not within the limit, and the row stays as the scale S makes it.
 FORCED_MAPPING: dict[str, dict] = {
     "100mm_TL_asphere_obj_at_infinity": {"before": 0.0147, "after": 0.0039, "kind": "closed"},
     "250mm_TL_achro_obj_at_infinity": {"before": 0.0078, "after": 0.0038, "kind": "closed"},
@@ -51,9 +49,6 @@ FORCED_MAPPING: dict[str, dict] = {
 OUTCOME = {
     "closed": "from {before:.4f} to {after:.4f}, within the match limit",
     "rim": "from {before:.4f} to {after:.4f}, not within the match limit (a rim cuts the pupil)",
-    "null": (
-        "at the other fields from {before:.4f} to {after:.4f} (4 mm: sampling at an MTF null)"
-    ),
 }
 
 
@@ -109,7 +104,7 @@ def note_for(design: str, results: dict, explained: bool | None = None) -> str:
     if forced is None or field is None:
         return ""
     difference = max(field["mtf"]["tangential"], field["mtf"]["sagittal"])
-    if forced["kind"] != "null" and difference > forced["before"] + QUOTED_ROUNDING:
+    if difference > forced["before"] + QUOTED_ROUNDING:
         # RayCrafter's MTF has moved since the test of evaluation #263 (raycrafter #558 laid the
         # pupil on the reference sphere, evaluation #260), so its numbers are not of this row.
         return ""

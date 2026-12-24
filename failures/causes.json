@@ -38,6 +38,6 @@
   "raycrafter #572": {"name": "real ray aiming onto a curved front stop", "kind": "file"},
   "evaluation #287": {"name": "Zemax's Huygens Strehl ratio: its pupil grid stops half a spacing short of the rim", "kind": "zemax"},
   "evaluation #288": {"name": "Zemax's Huygens Strehl ratio on focal designs: its planar integral", "kind": "zemax"},
-  "evaluation #293": {"name": "MTF cutoff read from a Zemax table that ends at a null", "kind": "definition"}
+  "evaluation #293": {"name": "MTF cutoff read from a Zemax table that ends at a null (fixed in #295; kept so that older commits score)", "kind": "definition"}
  }
 }

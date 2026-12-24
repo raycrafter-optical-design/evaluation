@@ -14,7 +14,7 @@
  "wavelengths_um": [
   0.55
  ],
- "lede": "An F/5 Newtonian at prime focus, built by RayCrafter's instrument. Since raycrafter #418 its four vanes, off Zemax's arm directions, are in the exported file (a spider between coordinate breaks that turn it about z); the old export, which left them out, and its Zemax output are in superseded/. Expected numbers are in zemax_analyses.md.",
+ "lede": "An F/5 Newtonian at prime focus, built by RayCrafter's instrument. Since raycrafter #418 its four vanes, off Zemax's arm directions, are in the exported file (a spider between coordinate breaks that turn it about z); the old export, which left them out, and its Zemax output are in superseded/. The MTF is Partial, 0.0066 from Zemax's Huygens MTF; not located (<a href=\"https://github.com/raycrafter-optical-design/evaluation/issues/265\">evaluation #265</a>).",
  "findings": [],
  "export_leaves_out": [
   "- which lenses form an assembly (they come back as separate lenses)",

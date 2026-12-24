@@ -46,6 +46,26 @@ def zemax_cutoff_per_mm(curves: list[tuple[np.ndarray, np.ndarray]]) -> float | 
     return max(crossings)
 
 
+def stops_on_a_null(
+    curves: list[tuple[np.ndarray, np.ndarray]], expected_cutoff_per_mm: float
+) -> bool:
+    """True where a curve first reaches nothing at the last sample of a table that ends short of
+    ``expected_cutoff_per_mm`` (RayCrafter's own cutoff).
+
+    Such a table shows the curve reach nothing but not stay there: its last sample may be a null
+    between side lobes, not the cutoff (evaluation #293: a Huygens table that ends at 300 cycles/mm
+    on a null, 9e-05 after a 5e-3 lobe, against RayCrafter's 344). As where the curve is still
+    above nothing at the end, Zemax was asked for less than the cutoff, and the table does not
+    show where it is. A table that reaches RayCrafter's cutoff is read as before.
+    """
+    for frequency, values in curves:
+        above = np.nonzero(np.asarray(values) > NOTHING)[0]
+        last_sample = len(values) - 1
+        if above.size and above[-1] == last_sample - 1 and frequency[-1] < expected_cutoff_per_mm:
+            return True
+    return False
+
+
 def cutoff_is_readable(curves: list[tuple[np.ndarray, np.ndarray]], cutoff_per_mm: float) -> bool:
     """True if some curve rises above ``READABLE_ABOVE`` between ``READABLE_AT`` of the cutoff
     and the cutoff.
