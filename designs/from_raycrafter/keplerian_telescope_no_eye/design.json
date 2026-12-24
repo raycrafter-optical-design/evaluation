@@ -18,6 +18,16 @@
      "Extra fields: divergence of the leaving light"
     ]
    }
+  },
+  {
+   "what": "RayCrafter: Strehl ratio (Partial).",
+   "cause": "Not located. On the axis RayCrafter gives 0.2036 and Zemax's Huygens PSF 0.209, 0.0054 apart (the limit for a match is 0.005). Giving every ray the same amplitude, as Zemax's Huygens sum does, gives 0.2061 and does not close it (<a href=\"https://github.com/raycrafter-optical-design/evaluation/issues/275\">evaluation #275</a>). The RMS wavefront and the Zernike terms match.",
+   "ref": "evaluation #275",
+   "rows": {
+    "raycrafter": [
+     "Strehl ratio, every field"
+    ]
+   }
   }
  ]
 }
