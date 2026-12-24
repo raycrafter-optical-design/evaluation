@@ -33,6 +33,9 @@ Each thing is written once, so that nothing can drift between this repository an
   `Fixed on main`, then `released`, and closed only once RayCrafter and this repository use that
   release without our workaround, evaluation is re-tested and the site is published
   (`upstream/FILING.md`, "After filing").
+- **A difference from Zemax whose cause is not known** gets an issue labelled `Explore further`
+  (e.g. #275). The rows it explains name that issue as their cause (`"ref"` in the design's
+  `not_working`, with kind `under investigation` in `failures/causes.json`); no cause is guessed.
 - **Preparing Zemax files** (tilts, pickups, configurations, unfolding) is done here
   (`from_zemax/load_system.prepare_zmx`) until RayCrafter needs it; then it moves there and is deleted here.
 
