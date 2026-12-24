@@ -1040,3 +1040,15 @@ A model of the f/50 design's sum with the pupil one sample of 128 smaller gives 
 ## 2026-12-24: linear mapping: fold_clipping_mirror and fold_periscope_clipping_mirror leave #263; finite_object_distortion's numbers refreshed (#263)
 **Decision:** the two fold clipping-mirror designs are removed from `FORCED_MAPPING`; finite_object_distortion's stored pair is 0.0105 to 0.0036 (was 0.0097 to 0.0040), both at pin 1e2e4e03: the largest difference at its other fields today, and forced onto the plane of the rays' own cosines (investigation on #263, re-run in the PR's review). Nothing else changes: scoreboard `--json` before and after is identical except that note text.
 **Why:** the independent review rebuilt all 2300 rows with and without the two designs: no result, route, flag or note changed (RayCrafter's MTF moved since the test, so their notes were already dropped). The "null" kind skips the check that drops a stale note, so the page kept 0.0097. Making that kind check its number was not done: it needs its own rule for which field is compared.
+
+## 2026-12-24: Round 2, RayCrafter pin moved to dev 09470dd1
+**Decision:** Pin moved from 1e2e4e03 to 09470dd1 (raycrafter #570, #571, #572, #573). RayCrafter total 2497/105/35 -> 2507/97/33. Exports unchanged. Matches now: curved-image MTF of twinkle_tube_lens and twinkle_scan_lens, US02158507-1 (13/0/0), keplerian_telescope_no_eye Strehl.
+**Why:** Each change was reviewed before the move; no Match became Partial or Fail. The rows that now match no longer cite evaluation #264, #235 or #275.
+
+## 2026-12-24: Olympus 20x Strehl cited to evaluation #287
+**Decision:** objective_olympus_xlumplfln20xw's Strehl row (Partial, 0.008 -> 0.0199) names evaluation #287, "under investigation".
+**Why:** The old 0.008 only sat near Zemax because of grid error in the field sweep (fixed in raycrafter #571); the converged value is 0.234 against Zemax's Huygens 0.254. The issue carries the label Explained, which does not yet fit; relabel when the cause is known.
+
+## 2026-12-24: US02158507-1 aiming is not "no difference"
+**Decision:** Pages say RayCrafter reproduces Zemax's real ray aiming (raycrafter #572), not that aiming makes no difference.
+**Why:** Zemax's own aiming-off run differs by 7.09e-4 in ray slope at the image; that difference is the aiming, which RayCrafter now follows.

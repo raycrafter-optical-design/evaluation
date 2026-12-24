@@ -12,7 +12,7 @@
  "wavelengths_um": [
   0.52
  ],
- "lede": "A patent water-immersion objective from RayCrafter's Other catalogue, object in water, imaged at infinity. <strong>Five rows fail</strong>: three footprint rows at the front face, the semi-diameters of surfaces 2 and 3 (Zemax's API gave none) and Zemax's settings row (RMSField aborts). Strehl is partial. Rays ray by ray and rays stopped match since the pupil-sign fix (<a href=\"https://github.com/raycrafter-optical-design/raycrafter/issues/325\">raycrafter #325</a>).",
+ "lede": "A patent water-immersion objective from RayCrafter's Other catalogue, object in water, imaged at infinity. <strong>Five rows fail</strong>: three footprint rows at the front face, the semi-diameters of surfaces 2 and 3 (Zemax's API gave none) and Zemax's settings row (RMSField aborts). Strehl is partial (<a href=\"https://github.com/raycrafter-optical-design/evaluation/issues/287\">evaluation #287</a>).<!--more-->RayCrafter's converged on-axis Strehl is 0.020 below Zemax's Huygens; the cause is under investigation. Rays ray by ray and rays stopped match since the pupil-sign fix (<a href=\"https://github.com/raycrafter-optical-design/raycrafter/issues/325\">raycrafter #325</a>).",
  "not_working": [
   {
    "what": "Footprint limits at the front face (Fail).",
@@ -34,6 +34,16 @@
    "rows": {
     "raycrafter": [
      "Surfaces: thicknesses, gaps and semi-diameters"
+    ]
+   }
+  },
+  {
+   "what": "Strehl ratio (Partial).",
+   "cause": "Not located. RayCrafter's converged Strehl on the axis is 0.234 (every quadrature density) and Zemax's Huygens gives 0.254, 0.020 apart; equal ray amplitudes make no difference (<a href=\"https://github.com/raycrafter-optical-design/evaluation/issues/287\">evaluation #287</a>).",
+   "ref": "evaluation #287",
+   "rows": {
+    "raycrafter": [
+     "Strehl ratio, every field"
     ]
    }
   }

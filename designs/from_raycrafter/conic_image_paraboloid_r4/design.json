@@ -10,7 +10,7 @@
  "wavelengths_um": [
   0.5876
  ],
- "lede": "The rays land on the same points of the image surface in both programs, to rounding, so its conic and fourth-order terms are in the file (<a href=\"https://github.com/raycrafter-optical-design/raycrafter/issues/195\">raycrafter #195</a>). Not all matches: the tangential field curvature differs (Partial), as do the MTF and the Strehl ratio.",
+ "lede": "The rays land on the same points of the image surface in both programs, to rounding, so its conic and fourth-order terms are in the file (<a href=\"https://github.com/raycrafter-optical-design/raycrafter/issues/195\">raycrafter #195</a>). Not all matches: the tangential field curvature differs (Partial), as do the MTF and the Strehl ratio.<!--more-->The MTF stays Partial after raycrafter #570 (0.0146 from Zemax's), until a Zemax Huygens run (evaluation #264).",
  "findings": [
   "Tangential field curvature: RayCrafter gives where two close rays cross, measured from the image surface. Zemax's number is what the same rays give if the surface's own slope is left out, which matters on a surface this steep. The sagittal curves match."
  ],
