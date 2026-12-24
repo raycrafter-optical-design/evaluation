@@ -47,7 +47,7 @@ FORCED_MAPPING: dict[str, dict] = {
     "fold_out_of_plane": {"before": 0.0101, "after": 0.0039, "kind": "closed"},
     "fold_periscope": {"before": 0.0101, "after": 0.0039, "kind": "closed"},
     "cut_cone_object_point": {"before": 0.0067, "after": 0.0054, "kind": "rim"},
-    "finite_object_distortion": {"before": 0.0105, "after": 0.0040, "kind": "null"},
+    "finite_object_distortion": {"before": 0.0105, "after": 0.0036, "kind": "null"},
 }
 OUTCOME = {
     "closed": "from {before:.4f} to {after:.4f}, within the match limit",

@@ -1021,7 +1021,7 @@ A model of the f/50 design's sum with the pupil one sample of 128 smaller gives 
 **Why:** the like-for-like row compares rays only (RayCrafter's definition on both programs' rays at Zemax's 331 points), so it could not show the definition was the whole difference, and RayCrafter's own number is a different sum (9632 against 9659 urad at 1.5 deg). On three Olympus objectives the inset undone stops 4 to 9 more rim points than Zemax, so the model of Zemax's ray is not exact everywhere.
 
 ## 2026-12-24: scan_and_tube_lens_20240508's ideal-lens rows cite raycrafter #510 (#267)
-**Decision:** the OPD of every ray, RMS wavefront against field and Zernike Z2 to Z21 rows (RayCrafter) name `raycrafter #510` (kind definition), as keplerian_telescope, Galilean_telescope and fold_SMOD45 do. Verdicts stay as they are.
+**Decision:** the OPD of every ray, RMS wavefront against field and Zernike Z2 to Z21 rows (RayCrafter) name `raycrafter #510` (kind definition), as keplerian_telescope, Galilean_telescope and fold_SMOD45 do; the lede says so. `evaluation #267` in `causes.json` becomes "found: raycrafter #510", kind definition, as #268 and #272 did. Verdicts stay as they are.
 **Why:** swapping Zemax's OPD-mode-1 rule (raycrafter #511) into RayCrafter, nothing else changed, gives every ray to 5e-6 waves at 0 to 6 deg; the RMS wavefront and Zernike rows follow (5e-8 waves, independent review). RayCrafter keeps its own rule (Rob's decision in #510).
 **Supersedes:** the "not located" cause of #267 in this design.
 
@@ -1037,6 +1037,6 @@ A model of the f/50 design's sum with the pupil one sample of 128 smaller gives 
 **Decision:** the row names `raycrafter #425`; #510 is named in its note, as a row takes one cause. Verdict stays Partial.
 **Why:** the objective's place (#425) and Zemax's ideal-lens phase rule (#510) together explain -8 to +8 deg to 2.5e-5 waves; neither alone does. At +-9 and +-10 deg (rim-cut pupil) 1.6e-4 waves are left, likely which rays the rim passes, not shown.
 
-## 2026-12-24: linear mapping: fold_clipping_mirror and fold_periscope_clipping_mirror leave #263; finite_object_distortion "before" 0.0097 to 0.0105 (#263)
-**Decision:** the two fold clipping-mirror designs are removed from `FORCED_MAPPING`; finite_object_distortion's stored "before" is 0.0105, the largest difference at its other fields today. Nothing else changes: scoreboard `--json` before and after is identical except that note text.
+## 2026-12-24: linear mapping: fold_clipping_mirror and fold_periscope_clipping_mirror leave #263; finite_object_distortion's numbers refreshed (#263)
+**Decision:** the two fold clipping-mirror designs are removed from `FORCED_MAPPING`; finite_object_distortion's stored pair is 0.0105 to 0.0036 (was 0.0097 to 0.0040), both at pin 1e2e4e03: the largest difference at its other fields today, and forced onto the plane of the rays' own cosines (investigation on #263, re-run in the PR's review). Nothing else changes: scoreboard `--json` before and after is identical except that note text.
 **Why:** the independent review rebuilt all 2300 rows with and without the two designs: no result, route, flag or note changed (RayCrafter's MTF moved since the test, so their notes were already dropped). The "null" kind skips the check that drops a stale note, so the page kept 0.0097. Making that kind check its number was not done: it needs its own rule for which field is compared.
