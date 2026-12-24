@@ -1052,3 +1052,7 @@ A model of the f/50 design's sum with the pupil one sample of 128 smaller gives 
 ## 2026-12-24: US02158507-1 aiming is not "no difference"
 **Decision:** Pages say RayCrafter reproduces Zemax's real ray aiming (raycrafter #572), not that aiming makes no difference.
 **Why:** Zemax's own aiming-off run differs by 7.09e-4 in ray slope at the image; that difference is the aiming, which RayCrafter now follows.
+
+## 2026-12-24: Zemax's run of Cousa and Cousa_wide_field with the refitted water compared (#272, raycrafter #569)
+**Decision:** Rob's run (finished 2026-12-24 16:34, "No step failed") is the reference of both designs; the old runs are in `superseded/`. At the pin (84d04087) Cousa's "Rays at the image, ray by ray: slope" is 7.4e-08, 2.3e-07 and 1.5e-07 at 0.91, 0.92 and 0.93 um (before 2.46e-06 and 2.57e-06 at 0.91 and 0.93), so the finding of #272 stands. Cousa is 15 match, 0 partial, 0 fail (it was 14/1/0 before the refit); `reference_overlap` says OVERLAP PASS. `retired.json` keeps its entry (it retires the old glass by hash) with the reason updated; `failures/causes.json` already holds #272 as found.
+**Why:** the slope came from the model glass for the water, not the surrogate; with the glass within 6.4e-7 of RayCrafter's water the slopes fall by a factor of 10 to 30.

@@ -208,7 +208,7 @@
    "replaced_glass_sha256": "aaeb61c867cdabbd5ff86780d730c2128b03bab05af3f9deea5d92d7bc4b3dda",
    "quantities": "all",
    "kind": "a",
-   "reason": "The model glass written for the water in this run (nd 1.333662, Vd 64.3) missed RayCrafter's water by 7e-6 at 0.91 and 0.93 um (raycrafter #569, evaluation #272). Replaced by a refit; the design waits for a new Zemax run.",
+   "reason": "The model glass written for the water in this run (nd 1.333662, Vd 64.3) missed RayCrafter's water by 7e-6 at 0.91 and 0.93 um (raycrafter #569, evaluation #272). Replaced by a refit; Zemax's run of 2026-12-24 with it gives ray slopes at the image of 7.4e-08 to 2.3e-07 at 0.91, 0.92 and 0.93 um.",
    "date": "2026-12-24"
   }
  ]

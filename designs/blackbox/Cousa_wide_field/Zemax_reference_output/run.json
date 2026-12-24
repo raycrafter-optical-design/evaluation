@@ -2,8 +2,8 @@
  "design": "Cousa_wide_field",
  "zmx": "../Cousa/vendor/Cousa_BlackBox.zmx",
  "zmx_sha256": "50c1e0ec9e79d504ceba6e9825ba3bd10874949c15c98225a71dedd484df6860",
- "date": "2026-12-13",
- "time": "21:42",
+ "date": "2026-12-24",
+ "time": "16:34",
  "versions": {
   "zospy": "2.2.0",
   "opticstudio": "24.1.3"
@@ -26,9 +26,9 @@
     6,
     7
    ],
-   "nd": 1.3336619881797667,
-   "vd": 64.31180297565543,
-   "dpgf": -0.19036775937422235,
+   "nd": 1.3337519158512512,
+   "vd": 68.74980740819277,
+   "dpgf": -0.2401314782129419,
    "to": "RayCrafter's water (Daimon and Masumura, 20 C) as a model glass fitted at 0.91, 0.92 and 0.93 um",
    "reason": "the file's SEAWATER stands for the tissue behind the coverslip, not an immersion medium; Rob chose to give Zemax the water RayCrafter has, so that both use one medium"
   },
@@ -84,7 +84,7 @@
  },
  "failed_steps": [],
  "warnings": [
-  "Glass SEAWATER on surfaces [5, 6, 7] replaced by RayCrafter's water (Daimon and Masumura, 20 C) as a model glass fitted at 0.91, 0.92 and 0.93 um (nd 1.3336619881797667, Vd 64.31180297565543, dPgF -0.19036775937422235): the file's SEAWATER stands for the tissue behind the coverslip, not an immersion medium; Rob chose to give Zemax the water RayCrafter has, so that both use one medium"
+  "Glass SEAWATER on surfaces [5, 6, 7] replaced by RayCrafter's water (Daimon and Masumura, 20 C) as a model glass fitted at 0.91, 0.92 and 0.93 um (nd 1.3337519158512512, Vd 68.74980740819277, dPgF -0.2401314782129419): the file's SEAWATER stands for the tissue behind the coverslip, not an immersion medium; Rob chose to give Zemax the water RayCrafter has, so that both use one medium"
  ],
  "duplicate_fields_skipped": [],
  "archive": {

@@ -39,3 +39,7 @@ answer there to check it against.
 so this design is pending again and its run of 2026-12-13 (the old glass) moves to `superseded/`
 when it is re-run. Do not read the overlap check of `Cousa` against an old run of either design:
 run both, then `python -m evaluation_tools.blackbox.reference_overlap Cousa Cousa_wide_field +3_deg`.
+
+Result (2026-12-24): both designs were re-run with the refitted water. The run of 2026-12-13 is in
+`superseded/2026-12-13_settings_changed/`, and `reference_overlap Cousa Cousa_wide_field +3_deg`
+says OVERLAP PASS (12 files, limit 1e-06 of the largest value).
