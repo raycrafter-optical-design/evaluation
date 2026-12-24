@@ -605,7 +605,7 @@ the chief ray and four rays at half the pupil to the image**, and stops with Zem
 value set is read back. A step that fails is named in `run.json` (or `<step>/<step>_run.log`) and the rest still run.
 
 **1. Designs that need a full run (`--pending`).** Their settings changed, so each old output is moved to
-`superseded/<date>_settings_changed/` first. Besides the sixteen of the investigate round:
+`superseded/<date>_settings_changed/` first. `--pending --list` lists exactly these six:
 
 - `immersion_collimated_from_water`, `mtf_far_from_focus_f50`, `immersion_object_under_coverslip`
   (`sampling.huygens_integral`, #288): the Huygens integral set to `ForceSpherical`, `ForcePlanar`, `ForcePlanar` through
