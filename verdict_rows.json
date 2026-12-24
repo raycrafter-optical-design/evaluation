@@ -3988,23 +3988,23 @@
 "route_b": 0.005
 },
 "raycrafter|from_raycrafter/conic_image_paraboloid_r4|MTF (all wavelengths), cutoff frequency, every field": {
-"delta": 1.4544068289672252,
+"delta": 1.9562562657715166,
 "result": "match",
 "route_b": 2.0
 },
 "raycrafter|from_raycrafter/conic_image_paraboloid_r4|MTF (all wavelengths), every field": {
-"delta": 0.3632155438461091,
-"result": "unsure",
+"delta": 0.014602226711603578,
+"result": "partial",
 "route_b": 0.005
 },
 "raycrafter|from_raycrafter/conic_image_paraboloid_r4|MTF (one wavelength), cutoff frequency, every field": {
-"delta": 1.4544068289672252,
+"delta": 1.9562562657715166,
 "result": "match",
 "route_b": 2.0
 },
 "raycrafter|from_raycrafter/conic_image_paraboloid_r4|MTF (one wavelength), every field": {
-"delta": 0.3632155438461091,
-"result": "unsure",
+"delta": 0.014602226711603578,
+"result": "partial",
 "route_b": 0.005
 },
 "raycrafter|from_raycrafter/conic_image_paraboloid_r4|RMS spot against field": {
