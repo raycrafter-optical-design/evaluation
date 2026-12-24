@@ -230,6 +230,10 @@
     "zemax": 1.94114645334008,
     "raycrafter": 1.941146453308282
    },
+   "divergence_urad_same_rays": {
+    "zemax": 2.0206155625057542,
+    "raycrafter": 2.0206155624931323
+   },
    "strehl": {
     "zemax": 0.998,
     "raycrafter": 0.9984210826846822,
@@ -278,6 +282,10 @@
     "zemax": 5.86678996111589,
     "raycrafter": 5.8666890067087945
    },
+   "divergence_urad_same_rays": {
+    "zemax": 5.97791607973887,
+    "raycrafter": 5.977916079735746
+   },
    "strehl": {
     "zemax": 0.989,
     "raycrafter": 0.9922930327804669,
@@ -325,6 +333,10 @@
    "divergence_urad": {
     "zemax": 16.5652637044528,
     "raycrafter": 16.563771424313657
+   },
+   "divergence_urad_same_rays": {
+    "zemax": 16.71305883483563,
+    "raycrafter": 16.71305883484278
    },
    "strehl": {
     "zemax": 0.898,

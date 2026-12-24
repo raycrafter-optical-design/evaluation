@@ -2147,6 +2147,11 @@
 "result": "match",
 "route_b": 0.1
 },
+"raycrafter|from_raycrafter/4f_scan_system|Divergence of the leaving light, every field, RayCrafter's definition on Zemax's own rays": {
+"delta": 6.246558825750981e-10,
+"result": "match",
+"route_b": 0.1
+},
 "raycrafter|from_raycrafter/4f_scan_system|Evaluation plane, Zemax's image moved there: Chief ray at the plane, every field": {
 "delta": 1.7763568394002505e-15,
 "result": "match",
@@ -2349,6 +2354,11 @@
 },
 "raycrafter|from_raycrafter/Galilean_beam_expander|Divergence of the leaving light, every field": {
 "delta": 2.276401289691421e-10,
+"result": "match",
+"route_b": 0.1
+},
+"raycrafter|from_raycrafter/Galilean_beam_expander|Divergence of the leaving light, every field, RayCrafter's definition on Zemax's own rays": {
+"delta": 2.1527224447481785e-11,
 "result": "match",
 "route_b": 0.1
 },
@@ -8169,7 +8179,12 @@
 },
 "raycrafter|from_raycrafter/keplerian_telescope_no_eye|Divergence of the leaving light, every field": {
 "delta": 0.71721404344397,
-"result": "partial",
+"result": "definition",
+"route_b": 0.1
+},
+"raycrafter|from_raycrafter/keplerian_telescope_no_eye|Divergence of the leaving light, every field, RayCrafter's definition on Zemax's own rays": {
+"delta": 3.327116360196669e-10,
+"result": "match",
 "route_b": 0.1
 },
 "raycrafter|from_raycrafter/keplerian_telescope_no_eye|Extra fields: chief ray at the image": {
@@ -8179,7 +8194,12 @@
 },
 "raycrafter|from_raycrafter/keplerian_telescope_no_eye|Extra fields: divergence of the leaving light": {
 "delta": 0.3797504476710789,
-"result": "partial",
+"result": "definition",
+"route_b": 0.1
+},
+"raycrafter|from_raycrafter/keplerian_telescope_no_eye|Extra fields: divergence of the leaving light, RayCrafter's definition on Zemax's own rays": {
+"delta": 2.4291679778798425e-11,
+"result": "match",
 "route_b": 0.1
 },
 "raycrafter|from_raycrafter/keplerian_telescope_no_eye|Extra fields: share of the pupil's rays that get through": {
@@ -9147,6 +9167,11 @@
 "result": "match",
 "route_b": 0.1
 },
+"raycrafter|from_raycrafter/oap_collimating_90deg|Divergence of the leaving light, every field, RayCrafter's definition on Zemax's own rays": {
+"delta": 0.0,
+"result": "match",
+"route_b": 0.1
+},
 "raycrafter|from_raycrafter/oap_collimating_90deg|Focal length": {
 "delta": 100.0,
 "result": "fail",
@@ -9362,6 +9387,11 @@
 "result": "match",
 "route_b": 0.1
 },
+"raycrafter|from_raycrafter/objective_at_infinity_AC254-050-A|Divergence of the leaving light, every field, RayCrafter's definition on Zemax's own rays": {
+"delta": 3.0034989606519957e-05,
+"result": "match",
+"route_b": 0.1
+},
 "raycrafter|from_raycrafter/objective_at_infinity_AC254-050-A|Focal length": {
 "delta": 3.3306690738754696e-14,
 "result": "match",
@@ -9432,6 +9462,11 @@
 "result": "match",
 "route_b": 0.1
 },
+"raycrafter|from_raycrafter/objective_at_infinity_ideal|Divergence of the leaving light, every field, RayCrafter's definition on Zemax's own rays": {
+"delta": 0.0,
+"result": "match",
+"route_b": 0.1
+},
 "raycrafter|from_raycrafter/objective_at_infinity_ideal|Focal length": {
 "delta": 0.0,
 "result": "match",
@@ -9494,6 +9529,11 @@
 },
 "raycrafter|from_raycrafter/objective_nikon_cfi75_lwd16xw|Divergence of the leaving light, fields with no ray stopped": {
 "delta": 0.00019707423076775754,
+"result": "match",
+"route_b": 0.1
+},
+"raycrafter|from_raycrafter/objective_nikon_cfi75_lwd16xw|Divergence of the leaving light, fields with no ray stopped, RayCrafter's definition on Zemax's own rays": {
+"delta": 0.00020404545713059719,
 "result": "match",
 "route_b": 0.1
 },
@@ -9607,6 +9647,11 @@
 "result": "match",
 "route_b": 0.1
 },
+"raycrafter|from_raycrafter/objective_olympus_lumplfln40xw|Divergence of the leaving light, fields with no ray stopped, RayCrafter's definition on Zemax's own rays": {
+"delta": 1.3286154110225823e-05,
+"result": "match",
+"route_b": 0.1
+},
 "raycrafter|from_raycrafter/objective_olympus_lumplfln40xw|Divergence of the leaving light, fields with rays stopped, against Zemax's own rays": {
 "delta": 7.22056099022872e-05,
 "result": "match",
@@ -9709,6 +9754,11 @@
 },
 "raycrafter|from_raycrafter/objective_olympus_uplsapo10x|Divergence of the leaving light, fields with no ray stopped": {
 "delta": 3.225694866770823e-06,
+"result": "match",
+"route_b": 0.1
+},
+"raycrafter|from_raycrafter/objective_olympus_uplsapo10x|Divergence of the leaving light, fields with no ray stopped, RayCrafter's definition on Zemax's own rays": {
+"delta": 5.8499273203338475e-06,
 "result": "match",
 "route_b": 0.1
 },
@@ -9834,6 +9884,11 @@
 },
 "raycrafter|from_raycrafter/objective_olympus_xlumplfln20xw|Divergence of the leaving light, fields with no ray stopped": {
 "delta": 1.9931405725870377e-05,
+"result": "match",
+"route_b": 0.1
+},
+"raycrafter|from_raycrafter/objective_olympus_xlumplfln20xw|Divergence of the leaving light, fields with no ray stopped, RayCrafter's definition on Zemax's own rays": {
+"delta": 4.0521834332452045e-06,
 "result": "match",
 "route_b": 0.1
 },
@@ -10172,6 +10227,11 @@
 "result": "match",
 "route_b": 0.1
 },
+"raycrafter|from_raycrafter/parabolic_scan_engine_catalogue|Divergence of the leaving light, every field, RayCrafter's definition on Zemax's own rays": {
+"delta": 1.8980372828991676e-10,
+"result": "match",
+"route_b": 0.1
+},
 "raycrafter|from_raycrafter/parabolic_scan_engine_catalogue|Fold mirrors (4): distance along the light": {
 "delta": 2.842170943040401e-14,
 "result": "match",
@@ -10244,6 +10304,11 @@
 },
 "raycrafter|from_raycrafter/parabolic_scan_engine|Divergence of the leaving light, every field": {
 "delta": 1.4070877796257264e-08,
+"result": "match",
+"route_b": 0.1
+},
+"raycrafter|from_raycrafter/parabolic_scan_engine|Divergence of the leaving light, every field, RayCrafter's definition on Zemax's own rays": {
+"delta": 4.2993386628609187e-10,
 "result": "match",
 "route_b": 0.1
 },
@@ -11483,6 +11548,11 @@
 "route_b": 1e-06
 },
 "raycrafter|from_raycrafter/scanner_relay_4f_ideal|Divergence of the leaving light, every field": {
+"delta": 0.0,
+"result": "match",
+"route_b": 0.1
+},
+"raycrafter|from_raycrafter/scanner_relay_4f_ideal|Divergence of the leaving light, every field, RayCrafter's definition on Zemax's own rays": {
 "delta": 0.0,
 "result": "match",
 "route_b": 0.1
