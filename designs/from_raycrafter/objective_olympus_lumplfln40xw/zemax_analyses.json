@@ -23,7 +23,11 @@
   "huygens_image_delta_um": 0.0,
   "mtf_max_per_mm": 0.0,
   "focus_range_mm": 10.0,
-  "rms_method": "RectArray"
+  "skip": [
+   "rms_spot_vs_field",
+   "rms_wavefront_vs_field",
+   "strehl_vs_field"
+  ]
  },
  "footprint": [
   {
