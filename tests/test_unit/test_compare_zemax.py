@@ -473,6 +473,29 @@ def test_divergence_rows_split_clear_and_stopped_fields() -> None:
     assert divergence_rows([clear])[0]["label"].endswith("every field")
 
 
+def test_divergence_rows_have_a_like_for_like_row_on_zemaxs_own_rays() -> None:
+    from evaluation_tools.pages.definitions import SAME_RAYS_SUFFIX
+    from evaluation_tools.pages.raycrafter_image_rows import divergence_rows, extra_field_rows
+
+    pair = {"zemax": 2820.0, "raycrafter": 2815.0}
+    same = {"zemax": 2824.3, "raycrafter": 2824.3}
+    field = {"field": 0.75, "divergence_urad": pair, "divergence_urad_same_rays": same}
+    chief = {"zemax": 1.0, "raycrafter": 1.0}
+    extra = {**field, "chief_ray_mm": chief, "light_through": {}}
+
+    rows = divergence_rows([field])
+    extra_rows = extra_field_rows([extra], afocal=True)
+
+    assert [entry["label"] for entry in rows][1] == rows[0]["label"] + SAME_RAYS_SUFFIX
+    assert rows[1]["result"] == "match"
+    assert any(
+        entry["label"] == "Extra fields: divergence of the leaving light" + SAME_RAYS_SUFFIX
+        for entry in extra_rows
+    )
+    # an analysis made before the rows existed has none
+    assert len(divergence_rows([{"field": 0.75, "divergence_urad": pair}])) == 1
+
+
 def test_optiland_is_given_the_fields_zemax_was_given_when_fields_are_compared(
     monkeypatch, tmp_path
 ):

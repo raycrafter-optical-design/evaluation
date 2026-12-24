@@ -32,6 +32,15 @@ And one for a black box in a system (WP3e):
   ``run.json`` records them (``inserted_surfaces_sha256``). Every comparison of that run, of either
   tool, is not scored at any date (``run_retired``), as if Zemax had not been run.
 
+And one for a black box run with a stand-in glass since replaced (evaluation #272):
+
+* ``"replaced_glass_sha256": "..."`` with ``"quantities": "all"`` and no fields: a whole Zemax
+  run made with the model glass that stood in for the file's SEAWATER (``replaced_glass`` in
+  ``zemax_analyses.json``) before it was refitted (``Cousa``: the water of raycrafter #569).
+  The hash is of the glass's surfaces, nd, vd and dPgF as the run's ``run.json`` records them
+  (``replaced_glass_sha256``); the words ``to`` and ``reason`` are not in it. Like the lenses
+  above, it retires that run at every date (``run_retired``).
+
 And one for a whole tool on a kind of design (WP3f):
 
 * ``"design": "blackbox"`` (a kind, not one design) with ``"quantities": "tool"`` and
@@ -61,6 +70,7 @@ ALL = "all"
 DIFFRACTION = "diffraction"
 ROWS = "rows"
 INSERTED = "inserted_surfaces_sha256"
+REPLACED_GLASS = "replaced_glass_sha256"
 TOOL = "tool"
 FIELD_KEYS = ("field", "field_deg", "field_mm")
 # Per-field entries of a design made in RayCrafter that its rows always read: a retired one is
@@ -134,18 +144,34 @@ def inserted_surfaces_sha256(settings: dict) -> str | None:
     return hashlib.sha256(json.dumps(plan, sort_keys=True).encode()).hexdigest()
 
 
+def replaced_glass_sha256(settings: dict) -> str | None:
+    """SHA-256 of a run's stand-in glass (its surfaces and nd, vd and dPgF, as JSON), or None if
+    it has none. The words ``from``, ``to`` and ``reason`` are left out: they say nothing of the
+    glass Zemax traced."""
+    plan = settings.get("replaced_glass")
+    if plan is None:
+        return None
+    numbers = {key: plan[key] for key in ("surfaces", "nd", "vd", "dpgf")}
+    return hashlib.sha256(json.dumps(numbers, sort_keys=True).encode()).hexdigest()
+
+
 def run_retired(design_dir: Path, root: Path = REPO_ROOT) -> dict | None:
     """The entry that retires the design's Zemax run (``Zemax_reference_output/run.json``, by the
-    ``inserted_surfaces`` it was made with), or None: the run is current, or there is none."""
+    ``inserted_surfaces`` or the ``replaced_glass`` it was made with), or None: the run is
+    current, or there is none."""
     run_path = design_dir / "Zemax_reference_output" / "run.json"
     if not run_path.exists():
         return None
-    sha256 = inserted_surfaces_sha256(load_json(run_path).get("settings") or {})
+    settings = load_json(run_path).get("settings") or {}
+    hashes = {
+        INSERTED: inserted_surfaces_sha256(settings),
+        REPLACED_GLASS: replaced_glass_sha256(settings),
+    }
     return next(
         (
             entry
             for entry in for_design(design_dir, root)
-            if sha256 and entry.get(INSERTED) == sha256
+            if any(sha and entry.get(key) == sha for key, sha in hashes.items())
         ),
         None,
     )
@@ -298,6 +324,8 @@ def _what(entry: dict) -> str:
         return f"The export {entry['zmx_sha256'][:8]}, every comparison"
     if INSERTED in entry:
         return f"The Zemax run with the lenses {entry[INSERTED][:8]}, every comparison"
+    if REPLACED_GLASS in entry:
+        return f"The Zemax run with the water glass {entry[REPLACED_GLASS][:8]}, every comparison"
     scope = "every comparison" if entry["quantities"] == ALL else "no Strehl ratio, PSF or MTF"
     return f"{', '.join(entry['fields'])}: {scope}"
 
@@ -323,7 +351,7 @@ def still_in_the_run(entry: dict, design_dir: Path) -> bool:
     """Whether a retired field is still one of the current Zemax run's. A field retired with
     every comparison (``"all"``) that a later run no longer has is history only: the progress
     charts still leave it out, but today's page has nothing of it to explain."""
-    if INSERTED in entry:
+    if INSERTED in entry or REPLACED_GLASS in entry:
         return run_retired(design_dir) is not None
     if entry["quantities"] != ALL or "fields" not in entry:
         return True

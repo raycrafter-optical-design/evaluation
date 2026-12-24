@@ -483,6 +483,27 @@ The first run (2026-12-13) was at the file's own 0 to 3 deg: `fields_y` was only
 set. `own_fields.set_fields` now sets them. Delete that run's `Zemax_reference_output\` before
 running again (it was never committed), and check the folders above are there.
 
+## Cousa's water, refitted (evaluation #272, raycrafter #569)
+
+`Cousa` and `Cousa_wide_field` (in `designs/blackbox/`) are asked for again: the model glass that
+stands in for the file's SEAWATER is refitted to RayCrafter's water (nd 1.33375, Vd 68.75, dPgF
+-0.240; it was 1.33366, 64.3, -0.190 and missed the water by 7e-6 at 0.91 and 0.93 um). Nothing
+else is new. The settings changed, so `--pending` lists exactly these two and moves each old
+output to `superseded/<date>_settings_changed/` before writing the new one. Pull the Dropbox
+checkout first. In the `from_zemax` folder:
+
+```
+uv run make_zemax_reference.py --pending --list     # the two, "settings changed ... replaced_glass"
+uv run make_zemax_reference.py --pending
+```
+
+Each design's `zemax_analyses.md` has the numbers expected. The pass for `Cousa`: "Rays at the image,
+ray by ray: slope" below 1e-6 at 0.91, 0.92 and 0.93 um (predicted at most about 2.6e-7; before,
+2.57e-6). If it stays near 2.5e-6, the finding of #272 is wrong. Until then the `Cousa` page
+waits ("Awaiting a Zemax run of the changed system"), as the old run is retired
+(`progress/retired.json`). Afterwards, on any machine, `python -m
+evaluation_tools.blackbox.reference_overlap Cousa Cousa_wide_field +3_deg` must say `OVERLAP PASS`.
+
 ## Pictures of the layout
 
 `uv run save_zemax_layouts.py` saves Zemax's 3D layout of every folded design made in RayCrafter,

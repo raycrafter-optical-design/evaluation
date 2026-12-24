@@ -59,6 +59,7 @@ from evaluation_tools.from_raycrafter.geometric_mtf import (
     instead_of_diffraction,
     is_geometric,
 )
+from evaluation_tools.from_raycrafter.grazing_rays import left_out_as_grazing
 from evaluation_tools.from_raycrafter.image_rays import (
     MAX_PLACING,
     drawn_rays,
@@ -86,6 +87,7 @@ from evaluation_tools.from_raycrafter.spot_convergence import (
     is_not_yet_refusal,
     ray_fan_at_pupil_points,
     rms_angle_urad,
+    rms_projected_angle_urad,
     rms_spot_at_pupil_points,
 )
 from evaluation_tools.from_raycrafter.strehl_evidence import (
@@ -545,6 +547,28 @@ def directions_before_image(rays: dict[str, np.ndarray], system: dict) -> np.nda
     return direction_before(after, normal, ratio)
 
 
+def divergence_on_zemax_rays(
+    bench: Bench, system: dict, index: int, traced: dict[str, np.ndarray]
+) -> dict[str, float | None]:
+    """RayCrafter's definition of the divergence (RMS angle to the mean direction, urad) on
+    Zemax's own rays that get through, and on RayCrafter's rays launched at the same pupil points.
+
+    The rays are summed with the hexapolar weights of Zemax's pupil points, so the two numbers
+    differ only by the rays. ``raycrafter`` is None if none of RayCrafter's rays get through.
+    ``zemax_definition`` is Zemax's definition (``rms_projected_angle_urad``) on the same rays of
+    Zemax: with ``zemax``, how much the definitions alone differ, which is what lets a divergence
+    row be set aside as a different definition (``definitions.divergence_definitions``, #270).
+    """
+    weight = hexapolar_weights(traced["px"], traced["py"])
+    kept = through(traced)
+    directions = directions_before_image(traced, system)[kept]
+    return {
+        "zemax": rms_angle_urad(directions, weight[kept]),
+        "raycrafter": divergence_at_pupil_points(bench, index, traced["px"], traced["py"], weight),
+        "zemax_definition": rms_projected_angle_urad(directions, weight[kept]),
+    }
+
+
 def geometric_slopes(rays: dict[str, np.ndarray], system: dict) -> tuple[np.ndarray, np.ndarray]:
     """dx/dz and dy/dz of Zemax's rays in front of the image (``directions_before_image``)."""
     direction = directions_before_image(rays, system)
@@ -841,6 +865,9 @@ class Comparison:
                 "zemax": 1000 * number["rms_spot_centroid_afocal_units"],
                 "raycrafter": self.bench.collimation(index).divergence_urad,
             }
+            entry["divergence_urad_same_rays"] = divergence_on_zemax_rays(
+                self.bench, self.system, index, traced
+            )
         else:
             entry["rms_spot_mm"] = {
                 "zemax": number["rms_spot_centroid_mm"],
@@ -859,6 +886,26 @@ class Comparison:
                 "raycrafter": float(swept.rms_waves[0][-1]),
             }
         return entry
+
+    def note_grazing_points(self, result: dict[str, Any], index: int, traced: dict) -> None:
+        """Record in ``rays_stopped`` how many of the points that one program stops and the other
+        passes are grazing (``grazing_rays``), so that the row leaves them out.
+
+        Called only where RayCrafter's pupil is Zemax's (not a Gaussian beam on a scanner,
+        ``scanned_pupil``, whose rays are launched at other points). The count is used only
+        if the launch at Zemax's points finds the same number of points as the pairing did.
+        """
+        stopped = result["rays_stopped"]
+        same_points = result.get("raycrafter_at_zemax_pupil_points")
+        differ = stopped.get("differ", same_points["disagree"] if same_points else 0)
+        if not differ:
+            return
+        grazing = left_out_as_grazing(
+            self.bench, index, traced["px"], traced["py"], through(traced)
+        )
+        if grazing and grazing["left_out"] and grazing["differ"] == differ:
+            stopped["grazing_left_out"] = grazing["left_out"]
+            stopped["grazing_inset_mm"] = grazing["inset_mm"]
 
     def first_order(self) -> dict[str, Any]:
         """Focal length and f-number, or the angular magnification of an afocal system."""
@@ -965,20 +1012,16 @@ class Comparison:
                 "zemax": 1000 * number["rms_spot_centroid_afocal_units"],
                 "raycrafter": self.bench.collimation(index).divergence_urad,
             }
+            # RayCrafter's definition of the divergence on Zemax's own rays, and on RayCrafter's
+            # launched at the same pupil points, summed the same way. Where apertures stop rays,
+            # Zemax's operand counts those too (evaluation #72) and gives 0 where one of them
+            # cannot be traced, so this is also the number to compare there; elsewhere it is the
+            # like-for-like row that shows the definition is the whole difference (#270).
+            same_rays = divergence_on_zemax_rays(self.bench, self.system, index, traced)
             if not through(traced).all():
-                # Zemax's operand counts the rays that apertures stop (evaluation #72), and gives
-                # 0 where one of them cannot be traced: its own rays that get through instead,
-                # and RayCrafter's launched at the same pupil points, summed the same way.
-                weight = hexapolar_weights(traced["px"], traced["py"])
-                kept = through(traced)
-                result["divergence_urad_through"] = {
-                    "zemax": rms_angle_urad(
-                        directions_before_image(traced, self.system)[kept], weight[kept]
-                    ),
-                    "raycrafter": divergence_at_pupil_points(
-                        self.bench, index, traced["px"], traced["py"], weight
-                    ),
-                }
+                result["divergence_urad_through"] = same_rays
+            else:
+                result["divergence_urad_same_rays"] = same_rays
         else:
             kept = through(traced)
             result["rms_spot_mm"] = {
@@ -1010,6 +1053,8 @@ class Comparison:
                 # A design may skip Zemax's spot through focus (``zemax_analyses.json``).
                 if (self.folder / "rms_spot_vs_focus_curves.csv").exists():
                     result["through_focus"] = self.through_focus(index)
+        if at_points is None:
+            self.note_grazing_points(result, index, traced)
         if not self.swept and np.isfinite(psf.rms_wavefront_waves):
             result["rms_wavefront_waves"] = {
                 "zemax": number["rms_wavefront_centroid_waves"],

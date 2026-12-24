@@ -12,6 +12,7 @@ import numpy as np
 
 from evaluation_tools.differences import worst_absolute
 from evaluation_tools.pages import tolerances
+from evaluation_tools.pages.definitions import SAME_RAYS_SUFFIX
 from evaluation_tools.pages.diffraction_rows import (
     RAYCRAFTER_STREHL_NOTE,
     huygens_mtf_has_the_wrong_sign,
@@ -152,24 +153,8 @@ def divergence_rows(fields: list[dict]) -> list[dict]:
     if clear:
         which = "fields with no ray stopped" if stopped else "every field"
         label = f"Divergence of the leaving light, {which}"
-        note = (
-            "RayCrafter: RMS angle to the mean direction. Zemax: its RMS spot radius, which "
-            "is an angle when the image space is afocal"
-        )
-        pairs = [entry["divergence_urad"] for entry in clear]
-        found = row(label, relative_percent(pairs), tolerances.RMS_SPOT, note)
-        if found["result"] != "match":
-            # As the scan positions' row: two divergences under 0.1 urad apart match whatever
-            # the percentage (oap_collimating_90deg: 2e-10 against Zemax's 5e-8 urad, rounding).
-            found = spot_row(
-                label,
-                [pair["raycrafter"] for pair in pairs],
-                [pair["zemax"] for pair in pairs],
-                note,
-                tolerance=tolerances.DIVERGENCE,
-                floor_text=f"{tolerances.DIVERGENCE.floor:g} urad",
-            )
-        rows.append(found)
+        rows.append(divergence_row(label, [entry["divergence_urad"] for entry in clear]))
+        rows += same_rays_row(label, clear)
     if stopped:
         pairs = [entry["divergence_urad_through"] for entry in stopped]
         listed = "; ".join(
@@ -193,6 +178,70 @@ def divergence_rows(fields: list[dict]) -> list[dict]:
             )
         )
     return rows
+
+
+DIVERGENCE_NOTE = (
+    "RayCrafter: RMS angle to the mean direction. Zemax: its RMS spot radius, which "
+    "is an angle when the image space is afocal"
+)
+SAME_RAYS_NOTE = (
+    "RayCrafter's definition (RMS angle to the mean direction) on Zemax's own traced rays, "
+    "against RayCrafter's at the same pupil points, summed with the same weights: only the rays "
+    "differ (evaluation #270)"
+)
+
+
+def divergence_row(label: str, pairs: list[dict], note: str = DIVERGENCE_NOTE) -> dict:
+    """One row comparing divergences (urad): by percentage, and where that does not match by
+    the difference itself, as two divergences under 0.1 urad apart match whatever the percentage
+    (oap_collimating_90deg: 2e-10 against Zemax's 5e-8 urad, rounding)."""
+    found = row(label, relative_percent(pairs), tolerances.RMS_SPOT, note)
+    if found["result"] != "match":
+        found = spot_row(
+            label,
+            [pair["raycrafter"] for pair in pairs],
+            [pair["zemax"] for pair in pairs],
+            note,
+            tolerance=tolerances.DIVERGENCE,
+            floor_text=f"{tolerances.DIVERGENCE.floor:g} urad",
+        )
+    return found
+
+
+def same_rays_row(label: str, entries: list[dict]) -> list[dict]:
+    """The like-for-like row of a divergence row (``label``): RayCrafter's definition on Zemax's
+    own rays against RayCrafter's at the same pupil points. It is what lets
+    ``definitions.divergence_definitions`` set the divergence row aside as a different definition.
+    Empty where the analysis has no such numbers (an older one) or RayCrafter gave none.
+
+    The row also carries ``definition_leftover`` (percent, None where the analysis lacks Zemax's
+    definition on its rays): how far RayCrafter's own divergence is from Zemax's operand taken over
+    to RayCrafter's definition, by the ratio of the two definitions on Zemax's own rays. Near 0,
+    the definition is the whole difference; otherwise something else differs as well.
+    """
+    pairs = [entry.get("divergence_urad_same_rays") for entry in entries]
+    if not pairs or any(not pair or pair["raycrafter"] is None for pair in pairs):
+        return []
+    found = divergence_row(label + SAME_RAYS_SUFFIX, pairs, SAME_RAYS_NOTE)
+    return [found | {"definition_leftover": definition_leftover(entries)}]
+
+
+def definition_leftover(entries: list[dict]) -> float | None:
+    """The largest difference (percent) of RayCrafter's divergence from Zemax's operand times the
+    ratio of RayCrafter's definition to Zemax's on Zemax's own rays (``same_rays_row``); None
+    where an entry lacks Zemax's definition on its rays (an analysis made before it was kept)."""
+    pairs = []
+    for entry in entries:
+        own, same = entry["divergence_urad"], entry["divergence_urad_same_rays"]
+        if not same.get("zemax_definition"):
+            return None
+        pairs.append(
+            {
+                "raycrafter": own["raycrafter"],
+                "zemax": own["zemax"] * same["zemax"] / same["zemax_definition"],
+            }
+        )
+    return relative_percent(pairs)
 
 
 def own_rays_note(fields: list[dict]) -> str:
@@ -410,14 +459,16 @@ def extra_field_rows(extras: list[dict], afocal: bool, scan: dict | None = None)
         )
     ]
     if afocal:
+        label = "Extra fields: divergence of the leaving light"
         rows.append(
             row(
-                "Extra fields: divergence of the leaving light",
+                label,
                 relative_percent([entry["divergence_urad"] for entry in extras]),
                 tolerances.RMS_SPOT,
                 note,
             )
         )
+        rows += same_rays_row(label, extras)
     else:
         rows.append(
             unless_scanned(

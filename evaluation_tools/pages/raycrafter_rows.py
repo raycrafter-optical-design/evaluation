@@ -9,6 +9,7 @@ from __future__ import annotations
 from pathlib import Path
 
 from evaluation_tools.differences import largest, worst_absolute, worst_relative_percent
+from evaluation_tools.from_raycrafter.grazing_rays import INSET_FRACTION
 from evaluation_tools.from_raycrafter.spot_convergence import is_not_yet_refusal
 from evaluation_tools.pages import tolerances
 from evaluation_tools.pages.rows import (
@@ -266,7 +267,22 @@ def stopped_counts(entry: dict) -> dict | None:
         "zemax": stopped["zemax_all_traced"],
         "raycrafter": points - same_points["rays_through"],
         "differ": same_points["disagree"],
+        **{k: v for k, v in stopped.items() if k.startswith("grazing_")},
     }
+
+
+def grazing_note(stopped: list[dict]) -> str:
+    """How many points were left out as grazing (``grazing_rays``), and the inset used; empty
+    where none were."""
+    left_out = sum(s.get("grazing_left_out", 0) for s in stopped)
+    if not left_out:
+        return ""
+    inset = max(s["grazing_inset_mm"] for s in stopped if s.get("grazing_left_out"))
+    fraction = f"{INSET_FRACTION:.0e}".replace("e-0", "e-")
+    return (
+        f"; {left_out} grazing {'point' if left_out == 1 else 'points'} left out (within "
+        f"{fraction} of the stop radius, {inset:.3g} mm, of the same rim in both programs)"
+    )
 
 
 def stopped_rows(fields: list[dict]) -> list[dict]:
@@ -281,13 +297,19 @@ def stopped_rows(fields: list[dict]) -> list[dict]:
             # Points that one program stops and the other lets through; where the file gives only
             # the counts, the difference of the counts.
             largest(
-                100 * s.get("differ", abs(s["zemax"] - s["raycrafter"])) / s["points"]
+                100
+                * (
+                    s.get("differ", abs(s["zemax"] - s["raycrafter"]))
+                    - s.get("grazing_left_out", 0)
+                )
+                / s["points"]
                 for s in stopped
             ),
             tolerances.BLOCKED_RAYS,
             "Of the pupil points both trace, Zemax / RayCrafter stop: "
             + ", ".join(f"{s['zemax']} / {s['raycrafter']} of {s['points']}" for s in stopped)
             + ". Counted are points stopped by one program and not the other"
+            + grazing_note(stopped)
             + (MIRRORED_PUPIL_NOTE if mirrored_pupil(fields) else ""),
         )
     ]
