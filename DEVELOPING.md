@@ -105,7 +105,9 @@ evaluation_tools/
                              the object at a finite distance (`finite_object`, raycrafter #572), the stop moved (`stop_on_galvo`, #269)
     zemax_pop.py             the opt-in Physical Optics Propagation step (`"pop"` in zemax_analyses.json, #160)
     zemax_image_simulation.py  the opt-in chessboard step (`"image_simulation"`, #176): Geometric Image Analysis, Image Simulation
-    zemax_archive.py         that run's opening of a vendor archive (.zar) or loose download (.zmx, .ZBB, .ZDA): black boxes placed (and, for a bench with a black box, spliced into its export)
+    zemax_archive.py         that run's opening of a vendor archive (.zar) or loose download (.zmx, .ZBB, .ZDA): black boxes placed (and, for a bench with black boxes, spliced into its export)
+    zemax_box_check.py       that run's check of a bench with black boxes spliced in: one black-box surface for each box,
+                             Zemax's own status and a trace of check rays (not yet run in Zemax)
     zar_file.py              a vendor archive read without Zemax (its LZW), for Optiland
     zemax_glass.py           that run's glass index tables and ignored surfaces
     zemax_windows.py         that run's analysis windows and the files they become
@@ -151,8 +153,9 @@ evaluation_tools/
   from_raycrafter/         designs made in RayCrafter:
     export_zmx.py            writes the .zmx (or --check)
     export_record.py         ties the .zmx to its .raycrafter; also a pre-commit hook
-    black_box_export.py      a bench with a vendor's black box (last on the bench): RayCrafter exports what is
-                             in front of it, three flat surfaces stand in the box's place (cousa_with_*_scan_engine)
+    black_box_export.py      a bench with vendors' black boxes (the last elements on the bench, one or more, one
+                             perhaps turned round): RayCrafter exports what is in front of them, three flat
+                             surfaces stand in each box's place (cousa_with_*_scan_engine, scan_system_SL50_TL200_Cousa)
     compare_zemax.py         RayCrafter against our Zemax run of the export
     light_guide_designs.py   the four light-guide designs (fibre end onto a detector), built with RayCrafter's
                              Bench: their .raycrafter, ray set and zemax_analyses.json (run it to rebuild them)

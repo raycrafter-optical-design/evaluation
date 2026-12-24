@@ -6,6 +6,7 @@ from __future__ import annotations
 import json
 import warnings
 from pathlib import Path
+from types import SimpleNamespace
 
 import pytest
 from raycrafter import Bench
@@ -76,7 +77,7 @@ def test_a_box_with_a_part_behind_it_is_not_exported():
         black_box_export.export_with_boxes(bench, lambda each: "")
 
 
-def test_two_boxes_or_a_box_alone_are_not_exported():
+def test_a_box_alone_is_not_exported():
     bench = Bench(empty=True)
     bench.set_field(0, wavelength_nm=920.0)
     bench.add_lens(whitebox.surrogate(PART).name, front_z_mm=10.0, vendor="Whitebox")
@@ -188,3 +189,222 @@ def test_the_page_says_zemax_was_given_the_export_with_the_vendors_box_put_in(na
     plain = REPO_ROOT / DESIGNS_FOLDER / FROM_RAYCRAFTER / "keplerian_telescope"
     said = raycrafter_page.zemax_source_html(plain, "keplerian_telescope.zmx")
     assert "exactly as exported" in said
+
+
+# ---- three boxes behind a scanner, the second turned round (scan_system_SL50_TL200_Cousa)
+
+SCAN_SYSTEM = "scan_system_SL50_TL200_Cousa"
+TURNED_PART = "Thorlabs TL200-2P2" + splice.TURNED_ROUND_SUFFIX
+
+
+def test_the_scan_systems_export_has_each_boxs_placeholder_in_order_with_the_benchs_gaps():
+    bench = loaded(SCAN_SYSTEM)
+    scan_lens, tube_lens, objective = black_box_export.black_boxes(bench)
+    assert tube_lens.flipped and not scan_lens.flipped and not objective.flipped
+    mirror = bench.elements[1]
+    text = export_zmx.export_text(project_of(SCAN_SYSTEM))
+    assert splice.placeholder_parts(text) == [
+        "Thorlabs SL50-2P2",
+        TURNED_PART,
+        "Pacific Optica Cousa",
+    ]
+    blocks = splice.split_surfaces(text)[1]
+    first = splice.placeholder_at(blocks, "Thorlabs SL50-2P2")
+    gaps = [splice.thickness_of(block) for block in blocks]
+    sl50, tl200, cousa = (
+        whitebox.surrogate(box.part_number) for box in (scan_lens, tube_lens, objective)
+    )
+    sl50_in = scan_lens.front_z_mm - sl50.lens_front_z_mm
+    # The scan lens's back aperture plane is behind the first mirror and in front of the second's
+    # place: the gap from the second mirror is negative, and the plane is where the box says.
+    assert sl50_in < mirror.back_z_mm
+    assert mirror.back_z_mm + gaps[first - 1] == pytest.approx(sl50_in, abs=1e-9)
+    assert gaps[first : first + 3] == pytest.approx(
+        [
+            sl50.lens_front_z_mm,
+            sl50.output_plane_z_mm - sl50.lens_front_z_mm,
+            tube_lens.front_z_mm - (sl50_in + sl50.output_plane_z_mm),
+        ],
+        abs=1e-9,
+    )
+    # The tube lens turned round: its box is where its front is, no gap before it, the same
+    # length as the surrogate's body, and the gap behind it runs to the objective's plane.
+    body = tl200.output_plane_z_mm - tl200.lens_front_z_mm
+    cousa_in = objective.front_z_mm - cousa.lens_front_z_mm
+    assert gaps[first + 3 : first + 6] == pytest.approx(
+        [0.0, body, cousa_in - (tube_lens.front_z_mm + body)], abs=1e-9
+    )
+    assert gaps[first + 6 : first + 9] == pytest.approx(
+        [
+            cousa.lens_front_z_mm,
+            cousa.output_plane_z_mm - cousa.lens_front_z_mm,
+            bench.image_z_mm - cousa_in - cousa.output_plane_z_mm,
+        ],
+        abs=1e-9,
+    )
+
+
+def test_a_single_box_with_room_before_it_is_exported_as_before():
+    # The input plane is far enough behind the lens: the export's own gap is kept (no correction).
+    for name in BENCHES:
+        text = export_zmx.export_text(project_of(name))
+        bench = loaded(name)
+        box = black_box_export.black_boxes(bench)[0]
+        blocks = splice.split_surfaces(text)[1]
+        first = splice.placeholder_at(blocks, PART)
+        gap = splice.thickness_of(blocks[first - 1])
+        assert gap == pytest.approx(
+            black_box_export.input_plane_z_mm(box) - bench.elements[-2].back_z_mm, abs=1e-9
+        )
+        assert gap > black_box_export.NEAREST_IMAGE_MM
+
+
+def test_a_part_behind_one_of_several_boxes_is_not_exported():
+    bench = loaded(SCAN_SYSTEM)
+    bench.add_lens("AC254-100-A", front_z_mm=bench.elements[-1].back_z_mm + 10.0)
+    with pytest.raises(ValueError, match="elements behind it"):
+        black_box_export.export_with_boxes(bench, lambda each: "")
+
+
+def test_a_box_that_starts_in_front_of_the_end_of_the_box_before_it_is_not_exported():
+    bench = loaded(SCAN_SYSTEM)
+    scan_lens, tube_lens, objective = black_box_export.black_boxes(bench)
+    # The tube lens inside the scan lens's body.
+    tube_lens = SimpleNamespace(
+        index=tube_lens.index,
+        is_black_box=True,
+        flipped=True,
+        part_number=tube_lens.part_number,
+        front_z_mm=scan_lens.front_z_mm + 20.0,
+    )
+    stand_in = SimpleNamespace(
+        elements=[bench.elements[0], scan_lens, tube_lens, objective],
+        evaluation_plane=None,
+        image_z_mm=bench.image_z_mm,
+    )
+    with pytest.raises(ValueError, match="starts in front of the end"):
+        black_box_export.check_exportable(stand_in)
+
+
+def test_the_gap_before_the_boxes_is_corrected_only_if_the_export_has_the_gap_expected():
+    bench = loaded(SCAN_SYSTEM)
+    with pytest.raises(ValueError, match="gap before the boxes cannot be set"):
+        black_box_export.export_with_boxes(
+            bench,
+            lambda each: (
+                export_zmx.export_text(project_of(SCAN_SYSTEM))
+                .replace("DISZ -4.34916590949674", "DISZ 2.0")
+                .replace("BLACK BOX PLACEHOLDER", "x")
+            ),
+        )
+
+
+# ---- the comparison's prescription of the scan system against a file with the boxes in
+
+
+def system_of(text: str) -> dict:
+    """``system.json``'s surfaces as far as the comparison reads them, from the text of a ``.zmx``
+    (a black box's own thickness is not given by Zemax). A placeholder's middle surface is read
+    as the black box it stands for."""
+    surfaces = []
+    for number, block in enumerate(splice.split_surfaces(text)[1]):
+        kind = {"COORDBRK": "Coordinate Break", "BLACKBOX": "Black Box Lens"}.get(
+            splice.value_of(block, "TYPE"), "Standard"
+        )
+        if splice.comment_of(block).startswith(splice.PLACEHOLDER) and (
+            splice.comment_of(block).endswith(": " + splice.ROLES[1])
+        ):
+            kind = "Black Box Lens"
+        curvature = float((splice.value_of(block, "CURV") or "0").split()[0])
+        diameter = splice.value_of(block, "DIAM")
+        thickness = splice.value_of(block, "DISZ")
+        surfaces.append(
+            {
+                "surface": number,
+                "type": kind,
+                "comment": splice.comment_of(block),
+                "radius_mm": None if curvature == 0 else 1 / curvature,
+                "thickness_mm": None
+                if kind == "Black Box Lens" or thickness.strip().upper() == "INFINITY"
+                else float(thickness),
+                "conic": 0.0,
+                "material": "MIRROR"
+                if (splice.value_of(block, "GLAS") or "").startswith("MIRROR")
+                else "",
+                "material_catalogue": "",
+                "coating": "",
+                "semi_diameter_mm": float(diameter.split()[0]) if diameter else 0.0,
+                "is_stop": any(line.strip() == "STOP" for line in block),
+                "aperture_type": "None",
+                "index": 1.0,
+                "material_solve": "Fixed",
+            }
+        )
+    return {"surfaces": surfaces}
+
+
+def test_the_prescription_of_the_scan_system_is_the_files_gap_for_gap():
+    project = json.loads(project_of(SCAN_SYSTEM).read_text(encoding="utf-8"))
+    system = system_of(export_zmx.export_text(project_of(SCAN_SYSTEM)))
+    result = compare_zemax.compare_prescription(project, system)
+    assert result["thickness_worst_difference_mm"] == pytest.approx(0.0, abs=1e-9)
+    assert result["semi_diameter_worst_difference_mm"] == pytest.approx(0.0, abs=1e-9)
+    boxes = [row for row in result["surfaces"] if row["type"] == folds.BLACK_BOX]
+    assert len(boxes) == 3  # and the gap in front of the first is the file's negative one
+    assert min(row["thickness_mm"] for row in result["surfaces"]) < 0
+
+
+def test_a_box_turned_round_enters_where_its_front_is_and_leaves_one_body_behind_it():
+    project = json.loads(project_of(SCAN_SYSTEM).read_text(encoding="utf-8"))
+    box = project["elements"][3]
+    assert box["flipped"]
+    surrogate = whitebox.surrogate(box["part_number"])
+    body = surrogate.output_plane_z_mm - surrogate.lens_front_z_mm
+    assert compare_zemax.entry_z_mm(box) == box["front_z_mm"]
+    rows = compare_zemax.black_box_rows(box, next_z_mm=box["front_z_mm"] + body + 50.0)
+    assert [row["thickness_mm"] for row in rows] == pytest.approx([0.0, body, 50.0])
+
+
+VENDOR_FILES = {
+    "Thorlabs SL50-2P2": (
+        "blackbox/SL50-2P2/vendor/SL50-2P2-Zemax-ZAR---Forward-Direction.zar",
+        "SL50-2P2_BB.ZMX",
+    ),
+    TURNED_PART: (
+        "blackbox/TL200-2P2/vendor/TL200-2P2-Zemax-ZAR---Forward-Black-Box.zar",
+        "TL200-2P2_BB.ZMX",
+    ),
+}
+COUSA_FILE = "blackbox/Cousa/vendor/Cousa_BlackBox.zmx"
+
+
+@pytest.mark.skipif(
+    not all(
+        (REPO_ROOT / DESIGNS_FOLDER / path).is_file()
+        for path in [COUSA_FILE, *(archive for archive, _ in VENDOR_FILES.values())]
+    ),
+    reason="the vendors' files are not in git (each black-box design's vendor/ folder)",
+)
+def test_the_vendors_own_files_splice_into_the_scan_systems_export_and_match_its_prescription():
+    """No Zemax: the real SL50-2P2 and TL200-2P2 (Forward) archives and the Cousa lens file give
+    the geometry RayCrafter's boxes have, and the file with them in has the project's gaps."""
+    from evaluation_tools.from_zemax import zar_file
+
+    text = splice.read_zmx_text(project_of(SCAN_SYSTEM).with_suffix(".zmx"))
+    for part, (archive, name) in VENDOR_FILES.items():
+        files = zar_file.read_archive(REPO_ROOT / DESIGNS_FOLDER / archive)
+        text = splice.spliced(text, zmx_text_of(files[name]), part)
+    cousa = splice.read_zmx_text(REPO_ROOT / DESIGNS_FOLDER / COUSA_FILE)
+    text = splice.spliced(text, cousa, "Pacific Optica Cousa")
+    assert not splice.has_placeholder(text)
+    assert text.count("TYPE BLACKBOX") == 3
+    project = json.loads(project_of(SCAN_SYSTEM).read_text(encoding="utf-8"))
+    result = compare_zemax.compare_prescription(project, system_of(text))
+    assert result["thickness_worst_difference_mm"] == pytest.approx(0.0, abs=1e-9)
+
+
+def zmx_text_of(data: bytes) -> str:
+    """The text of a vendor's lens file as unpacked from its archive."""
+    from evaluation_tools.from_zemax.zemax_glass import zmx_text
+
+    return zmx_text(data).replace("\r\n", "\n")

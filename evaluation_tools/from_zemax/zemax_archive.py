@@ -30,7 +30,9 @@ A bench made in RayCrafter with a vendor's black box on it (``cousa_with_*_scan_
 vendor files of its own: its settings' ``black_box_files`` name, for each box, the black-box design
 (``../../blackbox/Cousa``) whose ``vendor/`` holds them. Its exported ``.zmx`` has a placeholder in
 the box's place, and ``opened_lens_file`` gives Zemax that file with the vendor's surfaces spliced
-in (``black_box_splice.py``), the box given to Zemax by the same rule, and records both.
+in (``black_box_splice.py``), the box given to Zemax by the same rule, and records both. A
+bench may have several boxes (``scan_system_SL50_TL200_Cousa``), and may use a lens's other file
+(its "Forward" archive) for one turned round: ``vendor_designs`` says how.
 
 Nothing here reads or alters the contents of a black box.
 """
@@ -130,13 +132,20 @@ def has_spliced_box(settings: dict[str, Any]) -> bool:
 def vendor_designs(design_dir: Path, settings: dict[str, Any]) -> dict[str, tuple[Path, dict]]:
     """The black-box designs a bench's boxes come from: part number -> (folder, its settings).
 
+    A part's entry is the black-box design's folder, relative to the bench's. Where the bench
+    uses the vendor's other file of the same lens (a tube lens turned round, whose placeholder is
+    named for the part with ``black_box_splice.TURNED_ROUND_SUFFIX``), the entry is instead
+    ``{"design": folder, "zar": ..., "zmx": ...}``: the archive and the lens file inside it, in
+    that design's ``vendor/``, are used in place of the ones its own settings name.
+
     Raises
     ------
     SystemExit
         If a named design has no ``zemax_analyses.json`` or is not a black-box design.
     """
     found = {}
-    for part, relative in settings[BOX_FILES_KEY].items():
+    for part, entry in settings[BOX_FILES_KEY].items():
+        relative = entry["design"] if isinstance(entry, dict) else entry
         folder = Path(os.path.normpath(design_dir / relative))
         path = folder / "zemax_analyses.json"
         if not path.is_file():
@@ -144,6 +153,10 @@ def vendor_designs(design_dir: Path, settings: dict[str, Any]) -> dict[str, tupl
         vendor_settings = json.loads(path.read_text(encoding="utf-8"))
         if not is_black_box(vendor_settings):
             raise SystemExit(f"{BOX_FILES_KEY}: {folder.name} names no vendor files for {part}")
+        if isinstance(entry, dict):
+            vendor_settings = vendor_settings | {
+                key: value for key, value in entry.items() if key != "design"
+            }
         found[part] = (folder, vendor_settings)
     return found
 

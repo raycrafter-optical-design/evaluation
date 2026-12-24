@@ -1,0 +1,40 @@
+{
+ "zmx": "scan_system_SL50_TL200_Cousa.zmx",
+ "black_box_files": {
+  "Thorlabs SL50-2P2": "../../blackbox/SL50-2P2",
+  "Thorlabs TL200-2P2 (turned round)": {
+   "design": "../../blackbox/TL200-2P2",
+   "zar": "vendor/TL200-2P2-Zemax-ZAR---Forward-Black-Box.zar",
+   "zmx": "TL200-2P2_BB.ZMX"
+  },
+  "Pacific Optica Cousa": "../../blackbox/Cousa"
+ },
+ "as_exported": {
+  "field_type": "Angle",
+  "fields_y": [
+   0.0
+  ],
+  "afocal_image_space": false,
+  "wavelengths_um": [
+   0.92
+  ],
+  "aperture_type": "EntrancePupilDiameter",
+  "aperture_value": 7.3500000000000005,
+  "apodization": {
+   "type": "Gaussian",
+   "factor": 2.25
+  },
+  "also_each_configuration": true,
+  "configurations": 11
+ },
+ "sampling": {
+  "ray_rings": 10,
+  "fft_pupil": "S_512x512",
+  "wavefront_map": "S_64x64",
+  "huygens_pupil": "S_256x256",
+  "huygens_image": "S_128x128",
+  "huygens_image_delta_um": 0.5,
+  "mtf_max_per_mm": 1000.0,
+  "focus_range_mm": 0.2
+ }
+}

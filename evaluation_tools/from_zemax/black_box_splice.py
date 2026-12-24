@@ -29,6 +29,10 @@ from evaluation_tools.from_zemax.zemax_glass import zmx_text
 
 PLACEHOLDER = "BLACK BOX PLACEHOLDER"
 ROLES = ("back aperture plane", "box", "output plane")
+# A box turned round on the bench (a tube lens used from its focus side) is a different vendor
+# file (the "Forward" file of the same lens, whose black-box surface is where the light enters),
+# so its placeholder is named for the part with this suffix, and its first plane has no gap.
+TURNED_ROUND_SUFFIX = " (turned round)"
 BOX_TYPE = "BLACKBOX"
 GEOMETRY_TOLERANCE_MM = 1e-9
 # Lines of a vendor surface that are not kept: ids and labels the file's own numbering uses, and
@@ -188,7 +192,10 @@ def spliced(exported_text: str, vendor_text: str, part_number: str) -> str:
     vendor_text : str
         The vendor's lens file (``read_zmx_text``).
     part_number : str
-        The part named in the placeholder, e.g. ``"Pacific Optica Cousa"``.
+        The part named in the placeholder, e.g. ``"Pacific Optica Cousa"``. For a box turned round
+        on the bench it ends with ``TURNED_ROUND_SUFFIX``, and ``vendor_text`` is the vendor's
+        file of the lens used that way: its first surface (an object a focal length in front of
+        the box) is given the placeholder's gap to the box, and only the box's length is checked.
 
     Returns
     -------
@@ -199,8 +206,8 @@ def spliced(exported_text: str, vendor_text: str, part_number: str) -> str:
     ------
     ValueError
         If the file has no placeholder for the part, or the vendor's two first thicknesses are not
-        those the placeholder has (RayCrafter's box would be somewhere else), or the vendor's
-        file is not a box with a plane each side.
+        those the placeholder has (RayCrafter's box would be somewhere else; for a box turned round,
+        only the second), or the vendor's file is not a box with a plane each side.
     """
     header, blocks, trailer = split_surfaces(exported_text)
     first = placeholder_at(blocks, part_number)
@@ -208,14 +215,24 @@ def spliced(exported_text: str, vendor_text: str, part_number: str) -> str:
         raise ValueError(f"the file has no placeholder for {part_number}")
     standing_in = blocks[first : first + 3]
     plane_in, box, plane_out = vendor_surfaces(vendor_text)
-    for role, theirs, ours in zip(ROLES, (plane_in, box), standing_in, strict=False):
+    # A box turned round: the vendor's first surface is where its object is (a focal distance in
+    # front of the box), which RayCrafter's box does not know. The plane keeps the placeholder's
+    # gap to the box (none), and only the box's own length is checked.
+    turned_round = part_number.endswith(TURNED_ROUND_SUFFIX)
+    to_check = [(ROLES[1], box, standing_in[1])]
+    if not turned_round:
+        to_check.insert(0, (ROLES[0], plane_in, standing_in[0]))
+    for role, theirs, ours in to_check:
         if abs(thickness_of(theirs) - thickness_of(ours)) > GEOMETRY_TOLERANCE_MM:
             raise ValueError(
                 f"{part_number}, {role}: the vendor's file has {thickness_of(theirs)} mm to the "
                 f"next surface, RayCrafter's box {thickness_of(ours)} mm"
             )
+    first_plane = kept_lines(plane_in)
+    if turned_round:
+        first_plane = with_thickness(first_plane, thickness_of(standing_in[0]))
     replaced = [
-        kept_lines(plane_in),
+        first_plane,
         kept_lines(box),
         with_thickness(kept_lines(plane_out), thickness_of(standing_in[2])),
     ]

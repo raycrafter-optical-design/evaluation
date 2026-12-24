@@ -399,6 +399,33 @@ traced (`archive.black_box_files`) and the size and SHA-256 of the file Zemax wa
 `as_exported/saved_by_zemax.zmx` is kept: it would hold the vendor's surfaces. Nothing is done by
 hand.
 
+## Three vendors' black boxes behind a scanner (`scan_system_SL50_TL200_Cousa`)
+
+One design in `designs/from_raycrafter/`: two ScannerMAX Saturn 5B-5mm galvos, then Thorlabs' SL50-2P2 scan
+lens, its TL200-2P2 tube lens turned round, and Pacific Optica's Cousa, each box a placeholder in the
+exported file as above, spliced before Zemax loads it. Three things are new and none has run in Zemax:
+
+- **Several boxes.** `black_box_files` names each; the vendors' three archives and the Cousa download must
+  be in the black-box designs' `vendor/` folders (`SL50-2P2`, `TL200-2P2`, `Cousa`); the script stops, saying
+  where to download, if one is not.
+- **The tube lens turned round** is the vendor's *Forward* archive of the same lens
+  (`TL200-2P2-Zemax-ZAR---Forward-Black-Box.zar`, box `TL200-2P2.ZBB`), not the Reverse one the
+  `TL200-2P2` design uses. Its entry in `black_box_files` names it (`{"design": ..., "zar": ..., "zmx": ...}`).
+  Its black-box surface is where the light enters; the vendor's object surface in front of it is kept with
+  no gap. The script checks the box's length (38.55 mm) against RayCrafter's.
+- **A check on the loaded file** (`zemax_box_check.py`): Zemax must hold one black-box surface for each box,
+  report no status message, and trace a chief ray and four half-pupil rays to the image (the step
+  "as_exported black boxes: status and check rays"; a failure is listed at the end and the rest still runs).
+
+```
+uv run make_zemax_reference.py --pending --list     # scan_system_SL50_TL200_Cousa: no run yet
+uv run make_zemax_reference.py scan_system_SL50_TL200_Cousa
+```
+
+Eleven configurations (the scan positions), each analysed as in the Cousa benches: expect a long run. The
+design's `zemax_analyses.md` has RayCrafter's expected numbers and what counts as a pass. Wait for Dropbox
+afterwards; nothing else is to be done by hand.
+
 ## Cousa: the Zemax steps, in order
 
 Cousa (Pacific Optica, a loose download) needs these runs. Each folder is the one named in

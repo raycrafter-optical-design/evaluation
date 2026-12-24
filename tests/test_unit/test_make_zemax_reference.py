@@ -167,9 +167,15 @@ def test_a_bench_with_a_vendors_box_spliced_in_is_not_saved_by_zemax(tmp_path, m
     # The file Zemax is given holds the vendor's surfaces, which are never committed.
     _, analyses = run_as_exported(tmp_path, monkeypatch, exported_settings(), system_as_read())
     assert "as_exported/saved_by_zemax" in analyses
+    checked = []
+    monkeypatch.setattr(
+        reference.zemax_box_check, "check_boxes_read", lambda *arguments: checked.append(arguments)
+    )
+    assert checked == []  # a design without boxes is not asked
     settings = exported_settings() | {"black_box_files": {"Maker Box": "../../blackbox/Box"}}
-    _, analyses = run_as_exported(tmp_path / "bench", monkeypatch, settings, system_as_read())
+    run, analyses = run_as_exported(tmp_path / "bench", monkeypatch, settings, system_as_read())
     assert "as_exported/saved_by_zemax" not in analyses
+    assert [arguments[0] for arguments in checked] == [run]  # Zemax's verdict on the loaded bench
 
 
 def test_a_design_with_only_the_axis_has_no_field_scan(tmp_path, monkeypatch):

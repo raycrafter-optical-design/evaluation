@@ -204,3 +204,145 @@ def test_a_vendor_file_that_puts_the_box_elsewhere_stops_the_run_and_frees_zemax
         with zemax_archive.opened_lens_file(zos, oss, design, settings):
             raise AssertionError("must not be opened")
     assert oss.emptied.count == 1
+
+
+# ---- a box turned round, and several boxes in one bench
+
+TURNED = PART + splice.TURNED_ROUND_SUFFIX
+# The vendor's other file of the same lens: an object in front of the box (180.9 mm away, which
+# RayCrafter's box does not know), the box (the same 65 mm long), and a stop behind it.
+VENDOR_TURNED = """VERS 220726 2908 129307 L129307
+MODE SEQ
+SURF 0
+  SSID 0
+  TYPE STANDARD
+  SLAB 4
+  DISZ 180.918
+  DIAM 11 0 0 0 1 ""
+SURF 1
+  SSID 1
+  COMM Box_forward.ZBB
+  TYPE BLACKBOX
+  DISZ 65
+  CLAP 0 25 0
+SURF 2
+  SSID 2
+  STOP
+  TYPE STANDARD
+  DISZ 189.059
+  FLAP 0 25 0
+SURF 3
+  SSID 3
+  TYPE STANDARD
+  DISZ 0
+"""
+
+
+def two_boxes_text() -> str:
+    """A lens, the placeholder of a box, then one of a box turned round, then the image."""
+    blocks = splice.split_surfaces("\n".join(LENS_SURFACES) + "\n")[1]
+    blocks = [
+        *blocks,
+        *splice.placeholder_blocks(PART, 3, (-1.0, 65.0, 100.0)),
+        *splice.placeholder_blocks(TURNED, 6, (0.0, 65.0, 20.0)),
+        [line.format(n=9) for line in IMAGE],
+    ]
+    return splice.joined(["VERS 240000"], blocks, [])
+
+
+def test_the_placeholders_of_two_boxes_are_found_in_order_and_each_is_spliced_alone():
+    text = two_boxes_text()
+    assert splice.placeholder_parts(text) == [PART, TURNED]
+    merged = splice.spliced(text, VENDOR, PART)
+    assert splice.placeholder_parts(merged) == [TURNED]
+    merged = splice.spliced(merged, VENDOR_TURNED, TURNED)
+    assert splice.placeholder_parts(merged) == []
+    blocks = splice.split_surfaces(merged)[1]
+    assert [splice.comment_of(block) for block in blocks[3:9]] == [
+        "Back Aperture plane",
+        "Box.ZBB",
+        "",
+        "",
+        "Box_forward.ZBB",
+        "",
+    ]
+    assert [splice.thickness_of(block) for block in blocks[3:9]] == [
+        -1.0,
+        65.0,
+        100.0,
+        0.0,
+        65.0,
+        20.0,
+    ]
+
+
+def test_a_box_turned_round_has_no_gap_before_its_box_whatever_the_vendors_object_distance():
+    merged = splice.spliced(two_boxes_text(), VENDOR_TURNED, TURNED)
+    blocks = splice.split_surfaces(merged)[1]
+    first = splice.placeholder_at(splice.split_surfaces(two_boxes_text())[1], PART)
+    plane, box, behind = blocks[first + 3 : first + 6]
+    assert splice.thickness_of(plane) == 0.0  # the vendor's 180.918 is not kept
+    assert splice.value_of(box, "TYPE") == "BLACKBOX"
+    assert splice.thickness_of(behind) == 20.0  # the placeholder's, not the vendor's 189.059
+    assert "STOP" not in "".join(behind) and "FLAP 0 25 0" in "".join(behind)
+
+
+def test_a_box_turned_round_is_checked_for_its_own_length_only():
+    blocks = splice.split_surfaces("\n".join(LENS_SURFACES) + "\n")[1]
+    shorter = splice.joined(
+        ["VERS 240000"],
+        [
+            *blocks,
+            *splice.placeholder_blocks(TURNED, 3, (0.0, 64.0, 20.0)),
+            [line.format(n=6) for line in IMAGE],
+        ],
+        [],
+    )
+    with pytest.raises(ValueError, match="box.*65.0 mm.*RayCrafter's box 64"):
+        splice.spliced(shorter, VENDOR_TURNED, TURNED)
+
+
+def test_a_part_without_the_suffix_is_checked_before_the_box_too():
+    # The vendor's object distance (180.918) is not RayCrafter's -1 mm: not a box turned round.
+    with pytest.raises(ValueError, match="back aperture plane.*180.918"):
+        splice.spliced(two_boxes_text(), VENDOR_TURNED, PART)
+
+
+def test_a_bench_of_two_boxes_one_turned_round_is_given_to_zemax_with_both_boxes_in(tmp_path):
+    design, settings = bench_design(tmp_path)
+    boxes = tmp_path / "designs" / "blackbox" / "Box"
+    (boxes / "vendor" / "BoxForward.zmx").write_bytes(VENDOR_TURNED.encode("utf-16"))
+    (boxes / "vendor" / "BoxForward.ZBB").write_bytes(b"forward box")
+    (design / "bench.zmx").write_text(two_boxes_text(), encoding="utf-8")
+    settings = {
+        "zmx": "bench.zmx",
+        zemax_archive.BOX_FILES_KEY: {
+            PART: "../../blackbox/Box",
+            TURNED: {
+                "design": "../../blackbox/Box",
+                "zmx": "vendor/BoxForward.zmx",
+                "zbb": "vendor/BoxForward.ZBB",
+            },
+        },
+    }
+    assert zemax_archive.vendor_file_problem(design, settings) is None
+    zos, oss = stand_in_zemax(tmp_path)
+    with zemax_archive.opened_lens_file(zos, oss, design, settings) as (source, record):
+        merged = source.read_text(encoding="utf-8")
+        assert merged.count("TYPE BLACKBOX") == 2 and not splice.has_placeholder(merged)
+        assert "Box_forward.ZBB" in merged and "Box.ZBB" in merged
+        assert set(record["black_box_files"]) == {PART, TURNED}
+        assert record["black_box_files"][TURNED]["vendor_design"]["zbb"] == "vendor/BoxForward.ZBB"
+        assert record["black_box_files"][TURNED]["loose_files"]["zbb"]["name"] == "BoxForward.ZBB"
+    assert (tmp_path / "Zemax" / "BlackBoxes" / "Box.ZBB").read_bytes() == b"box"
+    assert (tmp_path / "Zemax" / "BlackBoxes" / "BoxForward.ZBB").read_bytes() == b"forward box"
+    assert oss.emptied.count == 1
+
+
+def test_a_box_that_is_in_the_settings_but_not_in_the_file_stops_the_run(tmp_path):
+    design, settings = bench_design(tmp_path)  # its file has the one placeholder
+    settings[zemax_archive.BOX_FILES_KEY][TURNED] = "../../blackbox/Box"
+    zos, oss = stand_in_zemax(tmp_path)
+    with pytest.raises(SystemExit, match="placeholders for"):
+        with zemax_archive.opened_lens_file(zos, oss, design, settings):
+            raise AssertionError("must not be opened")

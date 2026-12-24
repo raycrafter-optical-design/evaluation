@@ -1,0 +1,11 @@
+{
+ "raycrafter": "scan_system_SL50_TL200_Cousa.raycrafter",
+ "raycrafter_sha256": "64996c00b549474b0431f130118315521fa9a83ceecfedf451c841145339344d",
+ "zmx": "scan_system_SL50_TL200_Cousa.zmx",
+ "zmx_sha256": "07f6dd098a410ab1541ee782c09eb4aebadd912c0e7713cd26bf0512c43f4192",
+ "versions": {
+  "optiland": "0.7.1",
+  "raycrafter": "0.1.8.dev88+g84d040876",
+  "raycrafter_commit": "84d04087645bc348b8fb453d158310853e78ddef"
+ }
+}

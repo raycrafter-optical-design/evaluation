@@ -308,3 +308,38 @@ def test_the_stretch_of_a_tilted_beam_on_a_flat_surface_is_found_from_its_rays(t
         "X": np.zeros(24),
     }
     assert scan_configurations.afocal_spot_stretch(rays) == pytest.approx(stretch, rel=1e-6)
+
+
+def scan_entry(configuration, raycrafter_chief_mm, zemax_chief_mm=(0.5, 0.0)):
+    """One compared scan position, as ``compare_configurations`` gives it; NaN where RayCrafter
+    traces no ray (all its spot's rays stopped)."""
+    dark = not np.isfinite(raycrafter_chief_mm[0])
+    entry = {
+        "configuration": configuration,
+        "scan_angles_deg": [10.0, 10.0 * configuration],
+        "field": 0.0,
+        "rays_paired": 0 if dark else 61,
+        "rays_stopped": {"zemax_all_traced": 0, "raycrafter": 61 if dark else 0},
+        "rms_spot_mm": {"zemax": 0.002, "raycrafter": float("nan") if dark else 0.002},
+    }
+    for number, key in enumerate(("chief_x_mm", "chief_y_mm")):
+        entry[key] = {"zemax": zemax_chief_mm[number], "raycrafter": raycrafter_chief_mm[number]}
+    if not dark:
+        entry |= {"rays_compared": 61, "ray_position_worst_difference_mm": 1e-12}
+    return entry
+
+
+def test_a_scan_position_raycrafter_leaves_dark_is_its_own_fail_and_the_others_are_compared():
+    # A beam outside a black box's fitted field (raycrafter #575): RayCrafter traces nothing,
+    # so its chief ray is NaN. It must fail by name, not turn the chief-ray row into "none".
+    nan = float("nan")
+    entries = [scan_entry(1, (nan, nan)), scan_entry(2, (0.5, 0.0)), scan_entry(3, (0.5, 0.0))]
+
+    rows = scan_configuration_rows(entries)
+
+    assert rows[0]["label"] == "Scan positions: RayCrafter traces light at every one"
+    assert rows[0]["result"] == "fail"
+    assert "configuration 1 (10, 10)" in rows[0]["note"]
+    assert "reaches it at 1 of these 1" in rows[0]["note"]
+    assert [each["result"] for each in rows[1:]] == ["match", "match", "match"]
+    assert "2 configurations (scan positions) where RayCrafter has light" in rows[1]["note"]

@@ -1,0 +1,16 @@
+{
+ "name": "scan_system_SL50_TL200_Cousa",
+ "group": "black_box_benches",
+ "title": "Galvo pair, SL50-2P2, TL200-2P2 and Cousa",
+ "summary": "Two ScannerMAX Saturn 5B-5mm galvos (fast, then slow) scan a 4.9 mm Gaussian beam at 920 nm by -10 to +10 degrees (optical) through three vendors' black boxes: Thorlabs' SL50-2P2 scan lens, its TL200-2P2 tube lens turned round, and Pacific Optica's Cousa objective. RayCrafter uses its three surrogates; Zemax the vendors' own files.",
+ "tests": "Three vendor black boxes one behind another, behind a scanner: do RayCrafter's surrogates (the tube lens turned round) give what Zemax's real boxes give at 11 scan positions, with the beam filling the Cousa's 20 mm back aperture? The four corner positions are outside the SL50-2P2 surrogate's fitted field.",
+ "raycrafter_project": "scan_system_SL50_TL200_Cousa.raycrafter",
+ "zmx": "scan_system_SL50_TL200_Cousa.zmx",
+ "wavelengths_um": [
+  0.92
+ ],
+ "export_leaves_out": [
+  "- which lenses form an assembly (they come back as separate lenses)",
+  "- the shape of scanner mirrors' plates (each is written as the rectangle that holds it)"
+ ]
+}

@@ -211,9 +211,13 @@ def is_black_box(element: dict) -> bool:
 
 def entry_z_mm(element: dict) -> float:
     """z of the plane where light enters an element: its front, or for a black box its input
-    plane (where the vendor's file has its back aperture, ``lens_front_z_mm`` from the front).
-    For a tilted plate, where its front face crosses the axis (``tilted_plate_overhang_mm``)."""
+    plane (where the vendor's file has its back aperture, ``lens_front_z_mm`` from the front; for
+    a box turned round, the box itself, where the vendor's other file has it, as
+    ``black_box_export`` writes it). For a tilted plate, where its front face crosses the axis
+    (``tilted_plate_overhang_mm``)."""
     if is_black_box(element):
+        if element.get("flipped"):
+            return element["front_z_mm"]
         return element["front_z_mm"] - whitebox.surrogate(element["part_number"]).lens_front_z_mm
     return element["front_z_mm"] - tilted_plate_overhang_mm(element)
 
@@ -241,15 +245,15 @@ def tilted_plate_overhang_mm(element: dict) -> float:
 def black_box_rows(element: dict, next_z_mm: float) -> list[dict[str, Any]]:
     """The three surfaces Zemax has for a black box, as the vendor's file does: the plane the
     rays enter (a gap of ``lens_front_z_mm`` to the box's own surface, which is behind the plane
-    when negative), the box, and the plane they leave. What is inside is not a surface, and
+    when negative; none for a box turned round), the box, and the plane they leave. What is inside is not a surface, and
     RayCrafter gives no radius, glass or size for any of these (``None`` is not compared)."""
     surrogate = whitebox.surrogate(element["part_number"])
-    output_z_mm = entry_z_mm(element) + surrogate.output_plane_z_mm
-    gaps_mm = [
-        surrogate.lens_front_z_mm,
-        surrogate.output_plane_z_mm - surrogate.lens_front_z_mm,
-        next_z_mm - output_z_mm,
-    ]
+    body_mm = surrogate.output_plane_z_mm - surrogate.lens_front_z_mm
+    if element.get("flipped"):  # the box first, then its body, then the plane they leave at
+        gaps_mm = [0.0, body_mm, next_z_mm - (element["front_z_mm"] + body_mm)]
+    else:
+        output_z_mm = entry_z_mm(element) + surrogate.output_plane_z_mm
+        gaps_mm = [surrogate.lens_front_z_mm, body_mm, next_z_mm - output_z_mm]
     last_material = element.get("medium_after") or "air"
     return [
         {
