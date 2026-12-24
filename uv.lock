@@ -547,7 +547,7 @@ requires-dist = [
     { name = "optiland", specifier = "==0.7.1" },
     { name = "pre-commit", marker = "extra == 'dev'" },
     { name = "pytest", marker = "extra == 'dev'" },
-    { name = "raycrafter", git = "https://github.com/raycrafter-optical-design/raycrafter.git?rev=853362851acca5a0b0d9fbd51e13dd72a1eaf4ec" },
+    { name = "raycrafter", git = "https://github.com/raycrafter-optical-design/raycrafter.git?rev=23c2d9b0949461524897e580c0b69a1fcc14131c" },
     { name = "ruff", marker = "extra == 'dev'" },
     { name = "scipy" },
 ]
@@ -1983,7 +1983,7 @@ wheels = [
 [[package]]
 name = "raycrafter"
 version = "0.1.8.dev88+g84d040876"
-source = { git = "https://github.com/raycrafter-optical-design/raycrafter.git?rev=853362851acca5a0b0d9fbd51e13dd72a1eaf4ec#853362851acca5a0b0d9fbd51e13dd72a1eaf4ec" }
+source = { git = "https://github.com/raycrafter-optical-design/raycrafter.git?rev=23c2d9b0949461524897e580c0b69a1fcc14131c#23c2d9b0949461524897e580c0b69a1fcc14131c" }
 dependencies = [
     { name = "ipykernel" },
     { name = "markdown" },
