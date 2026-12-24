@@ -1045,9 +1045,9 @@ A model of the f/50 design's sum with the pupil one sample of 128 smaller gives 
 **Decision:** Pin moved from 1e2e4e03 to 84d04087: raycrafter #570, #571, #572, #573 (dev 09470dd1), then two commits that touch only the GUI. Every design re-run: those run at 09470dd1 give the same numbers at 84d04087. The black boxes, oap_MPD129_real_ray_aiming and coordbrk_tilt_order had been left at 1e2e4e03; re-run, only the black boxes' field-sweep Strehl ratio moves (#571), by up to 0.006 (0.012 on LSM54-850-in-system, which waits for a Zemax run), and no verdict. RayCrafter total 2497/105/35 -> 2507/97/33. Exports unchanged. Matches now: curved-image MTF of twinkle_tube_lens and twinkle_scan_lens, US02158507-1 (13/0/0), keplerian_telescope_no_eye Strehl.
 **Why:** Each change was reviewed before the move; no Match became Partial or Fail. The rows that now match no longer cite evaluation #264, #235 or #275.
 
-## 2026-12-24: Olympus 20x Strehl cited to evaluation #287
-**Decision:** objective_olympus_xlumplfln20xw's Strehl row (Partial, 0.008 -> 0.0199) names evaluation #287, "under investigation".
-**Why:** The old 0.008 only sat near Zemax because of grid error in the field sweep (fixed in raycrafter #571); the converged value is 0.234 against Zemax's Huygens 0.254. The issue carries the label Explained, which does not yet fit; relabel when the cause is known.
+## 2026-12-24: Olympus 20x Strehl: Zemax's sampling (evaluation #287)
+**Decision:** objective_olympus_xlumplfln20xw's Strehl row (Partial, 0.008 -> 0.0199 with raycrafter #571) names evaluation #287, kind "zemax". The verdict stays Partial: whether to score against a Strehl ratio converged from Zemax's own OPD is Rob's call.
+**Why:** investigation and independent review on #287 (labelled Explained): RayCrafter's 0.23408 on the axis is the Strehl ratio converged from Zemax's own OPD fan (also its Zernike fit, 0.2342); Zemax's Huygens 0.254 is reproduced, with its whole 128 x 128 PSF, by its pupil grid (spacing 1/63 of the radius) leaving out the points within half a spacing of the rim, where the wavefront is steepest. A Zemax run with a finer Huygens pupil would confirm it (predicted 0.237 at 1024). The old 0.008 sat near Zemax only through the sweep's grid error.
 
 ## 2026-12-24: US02158507-1 aiming is not "no difference"
 **Decision:** Pages say RayCrafter reproduces Zemax's real ray aiming (raycrafter #572), not that aiming makes no difference.

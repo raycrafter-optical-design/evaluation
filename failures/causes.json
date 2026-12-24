@@ -1,145 +1,40 @@
 {
  "description": "The causes of rows that differ from Zemax that are not Optiland problems (those are named in upstream/upstream_status.json): a RayCrafter or evaluation issue, by its reference. name is the short name every page shows, followed by the reference; kind is one of optics (a wrong number, or none where Zemax gives one), file (reading or writing a Zemax file), definition (the two programs, or the comparison, measure it differently), zemax (Zemax's own shortcut, sampling or disagreement), under investigation (the issue is the open investigation). Read by evaluation_tools/problem_names.py; a design's not_working entries name the rows each explains (failure_causes.py).",
  "causes": {
-  "evaluation #26": {
-   "name": "black box: no reader outside Zemax",
-   "kind": "file"
-  },
-  "evaluation #72": {
-   "name": "Zemax's RMS operand counts stopped rays",
-   "kind": "zemax"
-  },
-  "evaluation #86": {
-   "name": "Zemax's FFT MTF where the pupil mapping is uneven",
-   "kind": "zemax"
-  },
-  "evaluation #141": {
-   "name": "cause under investigation (split into #263 to #272; kept so that older commits score)",
-   "kind": "under investigation"
-  },
-  "evaluation #231": {
-   "name": "Optiland's distortion behind a fold",
-   "kind": "optics"
-  },
-  "evaluation #232": {
-   "name": "Optiland's grid distortion",
-   "kind": "under investigation"
-  },
-  "evaluation #233": {
-   "name": "Optiland's Seidel S5 behind an ideal objective",
-   "kind": "under investigation"
-  },
-  "evaluation #234": {
-   "name": "Optiland's exit pupil, OPD and MTF of an off-axis parabola",
-   "kind": "under investigation"
-  },
-  "evaluation #235": {
-   "name": "ray slopes of US02158507-1 (found: raycrafter #572, real ray aiming; kept so that older commits score)",
-   "kind": "optics"
-  },
-  "evaluation #253": {
-   "name": "geometric MTF inside the pass, over the match limit",
-   "kind": "under investigation"
-  },
-  "evaluation #256": {
-   "name": "the depth of the MTF's first null at 1 degree (sagittal 3 c/mm)",
-   "kind": "under investigation"
-  },
-  "evaluation #260": {
-   "name": "MTF waiting for a Zemax run with a (finer) Huygens MTF (run on 2026-12-24; kept so that older commits score)",
-   "kind": "definition"
-  },
-  "evaluation #263": {
-   "name": "Zemax's FFT MTF: linear pupil mapping",
-   "kind": "zemax"
-  },
-  "evaluation #264": {
-   "name": "MTF on a curved image",
-   "kind": "under investigation"
-  },
-  "evaluation #265": {
-   "name": "MTF of mirror telescopes",
-   "kind": "under investigation"
-  },
-  "evaluation #266": {
-   "name": "MTF behind an ideal lens that is the stop",
-   "kind": "under investigation"
-  },
-  "evaluation #267": {
-   "name": "optical path through an ideal lens off axis (found: raycrafter #510; kept so that older commits score)",
-   "kind": "definition"
-  },
-  "evaluation #268": {
-   "name": "RMS spot at one field of US08964096-2 (found: raycrafter #568; kept so that older commits score)",
-   "kind": "optics"
-  },
-  "evaluation #269": {
-   "name": "galvo scan wavefront: reference sphere about a different stop (decision pending)",
-   "kind": "under investigation"
-  },
-  "evaluation #270": {
-   "name": "afocal divergence: Zemax's projected angles",
-   "kind": "definition"
-  },
-  "evaluation #271": {
-   "name": "grazing rays at the rim (left out of the stopped-rays row; kept so that older commits score)",
-   "kind": "definition"
-  },
-  "evaluation #272": {
-   "name": "black-box ray slopes at the other wavelengths (found: raycrafter #569; kept so that older commits score)",
-   "kind": "file"
-  },
-  "evaluation #275": {
-   "name": "small MTF and Strehl ratio differences from Zemax's Huygens results",
-   "kind": "under investigation"
-  },
-  "evaluation #243": {
-   "name": "Zemax's Huygens Strehl ratio far from focus",
-   "kind": "zemax"
-  },
-  "raycrafter #199": {
-   "name": "Strehl and wavefront behind a fast ideal objective",
-   "kind": "under investigation"
-  },
-  "raycrafter #236": {
-   "name": "Zemax's Huygens PSF does not conserve energy",
-   "kind": "zemax"
-  },
-  "raycrafter #325": {
-   "name": "pupil labelled the other way round",
-   "kind": "definition"
-  },
-  "raycrafter #406": {
-   "name": "two near-zero divergences compared relatively",
-   "kind": "definition"
-  },
-  "raycrafter #409": {
-   "name": "Zemax's FFT MTF of an off-axis parabola",
-   "kind": "zemax"
-  },
-  "raycrafter #425": {
-   "name": "Zemax's axis behind a tilted plate",
-   "kind": "definition"
-  },
-  "raycrafter #440": {
-   "name": "no MTF or Strehl where the wavefront is too steep",
-   "kind": "optics"
-  },
-  "raycrafter #510": {
-   "name": "Zemax's phase at an ideal lens",
-   "kind": "definition"
-  },
-  "raycrafter #568": {
-   "name": "RMS spot on the plain grid when a rim cuts a sliver of the pupil",
-   "kind": "optics"
-  },
-  "raycrafter #569": {
-   "name": "model glass for water off at the design's wavelengths",
-   "kind": "file"
-  },
-  "evaluation #287": {
-   "name": "Strehl ratio of objective_olympus_xlumplfln20xw below Zemax's Huygens",
-   "kind": "under investigation"
-  }
+  "evaluation #26": {"name": "black box: no reader outside Zemax", "kind": "file"},
+  "evaluation #72": {"name": "Zemax's RMS operand counts stopped rays", "kind": "zemax"},
+  "evaluation #86": {"name": "Zemax's FFT MTF where the pupil mapping is uneven", "kind": "zemax"},
+  "evaluation #141": {"name": "cause under investigation (split into #263 to #272; kept so that older commits score)", "kind": "under investigation"},
+  "evaluation #231": {"name": "Optiland's distortion behind a fold", "kind": "optics"},
+  "evaluation #232": {"name": "Optiland's grid distortion", "kind": "under investigation"},
+  "evaluation #233": {"name": "Optiland's Seidel S5 behind an ideal objective", "kind": "under investigation"},
+  "evaluation #234": {"name": "Optiland's exit pupil, OPD and MTF of an off-axis parabola", "kind": "under investigation"},
+  "evaluation #235": {"name": "ray slopes of US02158507-1 (found: raycrafter #572, real ray aiming; kept so that older commits score)", "kind": "optics"},
+  "evaluation #253": {"name": "geometric MTF inside the pass, over the match limit", "kind": "under investigation"},
+  "evaluation #256": {"name": "the depth of the MTF's first null at 1 degree (sagittal 3 c/mm)", "kind": "under investigation"},
+  "evaluation #260": {"name": "MTF waiting for a Zemax run with a (finer) Huygens MTF (run on 2026-12-24; kept so that older commits score)", "kind": "definition"},
+  "evaluation #263": {"name": "Zemax's FFT MTF: linear pupil mapping", "kind": "zemax"},
+  "evaluation #264": {"name": "MTF on a curved image", "kind": "under investigation"},
+  "evaluation #265": {"name": "MTF of mirror telescopes", "kind": "under investigation"},
+  "evaluation #266": {"name": "MTF behind an ideal lens that is the stop", "kind": "under investigation"},
+  "evaluation #267": {"name": "optical path through an ideal lens off axis (found: raycrafter #510; kept so that older commits score)", "kind": "definition"},
+  "evaluation #268": {"name": "RMS spot at one field of US08964096-2 (found: raycrafter #568; kept so that older commits score)", "kind": "optics"},
+  "evaluation #269": {"name": "galvo scan wavefront: reference sphere about a different stop (decision pending)", "kind": "under investigation"},
+  "evaluation #270": {"name": "afocal divergence: Zemax's projected angles", "kind": "definition"},
+  "evaluation #271": {"name": "grazing rays at the rim (left out of the stopped-rays row; kept so that older commits score)", "kind": "definition"},
+  "evaluation #272": {"name": "black-box ray slopes at the other wavelengths (found: raycrafter #569; kept so that older commits score)", "kind": "file"},
+  "evaluation #275": {"name": "small MTF and Strehl ratio differences from Zemax's Huygens results", "kind": "under investigation"},
+  "evaluation #243": {"name": "Zemax's Huygens Strehl ratio far from focus", "kind": "zemax"},
+  "raycrafter #199": {"name": "Strehl and wavefront behind a fast ideal objective", "kind": "under investigation"},
+  "raycrafter #236": {"name": "Zemax's Huygens PSF does not conserve energy", "kind": "zemax"},
+  "raycrafter #325": {"name": "pupil labelled the other way round", "kind": "definition"},
+  "raycrafter #406": {"name": "two near-zero divergences compared relatively", "kind": "definition"},
+  "raycrafter #409": {"name": "Zemax's FFT MTF of an off-axis parabola", "kind": "zemax"},
+  "raycrafter #425": {"name": "Zemax's axis behind a tilted plate", "kind": "definition"},
+  "raycrafter #440": {"name": "no MTF or Strehl where the wavefront is too steep", "kind": "optics"},
+  "raycrafter #510": {"name": "Zemax's phase at an ideal lens", "kind": "definition"},
+  "raycrafter #568": {"name": "RMS spot on the plain grid when a rim cuts a sliver of the pupil", "kind": "optics"},
+  "raycrafter #569": {"name": "model glass for water off at the design's wavelengths", "kind": "file"},
+  "evaluation #287": {"name": "Zemax's Huygens Strehl ratio: its pupil grid stops half a spacing short of the rim", "kind": "zemax"}
  }
 }
