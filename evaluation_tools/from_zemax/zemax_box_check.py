@@ -11,8 +11,9 @@ is read for Zemax's own verdict before anything is analysed:
 - Zemax holds one black-box surface for every box the settings name (``black_box_files``): a
   warning in ``run.json`` if not, which is the first row of the page;
 - Zemax's status is empty or "Okay", and the chief ray and four rays at half the pupil, in the
-  first configuration, reach the image. If not, this step fails with Zemax's message and the
-  analyses still run (a failed step is listed at the end of the run).
+  configuration the file is saved in (the scanners at rest), reach the image. If not, this step
+  fails with Zemax's message and the analyses still run (a failed step is listed at the end of
+  the run).
 
 NOT YET RUN IN ZEMAX: written on 2026-12-24 without OpticStudio at hand, from what
 ``zemax_variants.py`` already does and what ``system.json`` of the Cousa benches records

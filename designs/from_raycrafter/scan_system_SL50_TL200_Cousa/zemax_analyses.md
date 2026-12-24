@@ -14,7 +14,8 @@ objective (EFL 20 mm, NA 0.5). A 4.9 mm Gaussian beam (fill factor 1) at 920 nm;
 -10 to +10 degrees (optical). The 11 scan positions (fast, slow) are (-10, -10 / 0 / +10),
 (0, -10 / -5 / 0 / +5 / +10) and (+10, -10 / 0 / +10): the export writes each as a Zemax
 configuration (the same as `xy_galvos_close_coupled`). The scan lens and tube lens magnify the
-beam 4 times, so it fills the Cousa's 10 mm back aperture (19.6 mm across), at 1/4 of the scan angle.
+beam 4 times, to 19.6 mm across, so it fills the Cousa's back aperture (20 mm across: a stop of 10 mm
+radius), at 1/4 of the scan angle.
 
 ## What is tested
 
@@ -37,8 +38,8 @@ tube lens turned round, and with the beam scanned by two galvos?
   the light enters (the placeholder has no gap before it: the vendor's object surface is moved
   onto it), and the box is 38.55 mm long in both files. The first row of the page for this box
   is therefore whether the inverse of the Reverse surrogate is the Forward box.
-- **Cousa**: as in `cousa_with_*_scan_engine` (`designs/blackbox/Cousa/vendor/`), with its 10 mm
-  stop on the back aperture plane.
+- **Cousa**: as in `cousa_with_*_scan_engine` (`designs/blackbox/Cousa/vendor/`), with its stop of
+  10 mm radius on the back aperture plane.
 
 The image plane is where the bench has it, 20.4 mm behind the Cousa, not at Zemax's best focus.
 
@@ -55,7 +56,17 @@ The image plane is where the bench has it, 20.4 mm behind the Cousa, not at Zema
 The four corners are outside the SL50-2P2 surrogate's fitted field (sine of the angle 0.2385; the
 corner beam is at 0.2420): RayCrafter stops every ray there. Zemax's box has no such limit written
 in it, so those four positions may differ strongly (rays stopped; no numbers in RayCrafter to
-compare). This is a finding about the surrogate, not a fault of the run.
+compare). This is a finding about the surrogate, not a fault of the run: the fitted field is 1.2 times
+the largest field of Thorlabs' file (11.5 degrees), a sampling margin, not a limit of the lens
+(raycrafter #575). The page shows these four as one Fail row, "Scan positions: RayCrafter traces
+light at every one", and compares the other rows at the seven positions with light.
+
+Two smaller differences are known before the run. The beam's Gaussian wings reach beyond the
+13 mm radius the TL200-2P2 surrogate was fitted to on its collimated side, so RayCrafter stops
+1 to 13 % of the rays of the side positions there (raycrafter #575); they are outside the Cousa's
+stop, so the light through is not changed. The galvo plates are polygons in RayCrafter and the
+rectangles that hold them in the export: at (0, +5) and (0, +10) the rectangle passes 0.4 and 0.7 %
+more of the light (Gaussian-weighted, 81 x 81 pupil points), the same at the other positions.
 
 ## How to run it, and what counts as a pass
 
@@ -82,8 +93,8 @@ A pass is a run in which:
 - no step failed, and `run.json` has no warning (a warning means Zemax read the file as other than
   meant, or that it holds other than three black-box surfaces; both are the first row of the page).
   The step "as_exported black boxes: status and check rays" is Zemax's own verdict on the loaded
-  file (its status, and a chief ray and four half-pupil rays reaching the image in the first
-  configuration);
+  file (its status, and a chief ray and four half-pupil rays reaching the image in the
+  configuration the file is saved in, the scanners at rest);
 - `as_exported/system.json` has three surfaces of type "Black Box Lens", `SL50-2P2.ZBB`,
   `TL200-2P2.ZBB` and `Cousa_BlackBox.ZBB`, in that order, and 11 configurations
   (`as_exported/configurations.csv`); each scanner's `PRAM` is read back in every configuration

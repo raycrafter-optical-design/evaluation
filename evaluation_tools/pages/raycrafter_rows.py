@@ -6,6 +6,7 @@ in ``raycrafter_image_rows.py``.
 
 from __future__ import annotations
 
+import math
 from pathlib import Path
 
 from evaluation_tools.differences import largest, worst_absolute, worst_relative_percent
@@ -489,6 +490,12 @@ def scan_configuration_rows(entries: list[dict]) -> list[dict]:
     not be compared (an entry with a ``problem``) is one Fail row that gives the reasons."""
     problems = [entry for entry in entries if "problem" in entry]
     entries = [entry for entry in entries if "problem" not in entry]
+    # A scan position where RayCrafter traces no ray at all (its chief ray has no place at the
+    # image: e.g. a beam outside the field a black box's surrogate was fitted to, raycrafter
+    # #575) is one Fail row that names it; the other rows compare the positions with light, so
+    # that one dark position does not hide how the others compare.
+    dark = [entry for entry in entries if not is_lit_in_raycrafter(entry)]
+    entries = [entry for entry in entries if is_lit_in_raycrafter(entry)]
     rows = (
         [
             failed(
@@ -508,11 +515,15 @@ def scan_configuration_rows(entries: list[dict]) -> list[dict]:
         if problems
         else []
     )
+    if dark:
+        rows.append(dark_positions_row(dark))
     if not entries:
         return rows
     note = (
         f"Each of Zemax's {len({entry['configuration'] for entry in entries})} configurations "
-        "(scan positions) against RayCrafter's field at the same scan angles"
+        "(scan positions)"
+        + (" where RayCrafter has light" if dark else "")
+        + " against RayCrafter's field at the same scan angles"
     )
     rows += [
         row(
@@ -571,3 +582,27 @@ def scan_configuration_rows(entries: list[dict]) -> list[dict]:
             )
         )
     return rows
+
+
+def is_lit_in_raycrafter(entry: dict) -> bool:
+    """Whether RayCrafter traces light to the image at a scan position: its chief ray has a
+    place there (``scan_configuration_rows``)."""
+    return all(math.isfinite(entry[key]["raycrafter"]) for key in AXES)
+
+
+def dark_positions_row(dark: list[dict]) -> dict:
+    """The Fail row of the scan positions where RayCrafter traces no ray to the image, and at
+    how many of them Zemax's chief ray gets there."""
+    positions = ", ".join(
+        f"{entry['configuration']} ({', '.join(f'{angle:g}' for angle in entry['scan_angles_deg'])})"
+        for entry in dark
+    )
+    reaching = sum(all(math.isfinite(entry[key]["zemax"]) for key in AXES) for entry in dark)
+    return failed(
+        "Scan positions: RayCrafter traces light at every one",
+        "none",
+        f"RayCrafter traces no ray to the image at configuration{'s' if len(dark) > 1 else ''} "
+        f"{positions} (scan angles, deg); "
+        f"Zemax's chief ray reaches it at {reaching} of these {len(dark)}. One cause: a beam "
+        "outside the field a black box's surrogate was fitted to (raycrafter #575)",
+    )
