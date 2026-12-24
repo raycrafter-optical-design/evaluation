@@ -66,7 +66,11 @@ from evaluation_tools.from_raycrafter.image_rays import (
     pair_ray_differences,
     through_focus_against_curve,
 )
-from evaluation_tools.from_raycrafter.mtf_cutoff import cutoff_is_readable, zemax_cutoff_per_mm
+from evaluation_tools.from_raycrafter.mtf_cutoff import (
+    cutoff_is_readable,
+    stops_on_a_null,
+    zemax_cutoff_per_mm,
+)
 from evaluation_tools.from_raycrafter.overlays import (
     field_curvature_overlay,
     per_mm,
@@ -1250,13 +1254,18 @@ class Comparison:
         # shows its cutoff.
         their_curves = [theirs["Tangential"], theirs["Sagittal"]]
         cutoff = zemax_cutoff_per_mm(their_curves)
+        our_curves = [(ours.frequency, ours.tangential), (ours.frequency, ours.sagittal)]
+        our_cutoff = zemax_cutoff_per_mm(our_curves) or float(ours.frequency[-1])
         if cutoff is not None and not cutoff_is_readable(their_curves, cutoff):
             result["cutoff_not_comparable"] = (
                 "Zemax's curve fades into noise well before its cutoff (an aberrated pupil)"
             )
+        elif cutoff is not None and stops_on_a_null(their_curves, our_cutoff):
+            result["cutoff_not_comparable"] = (
+                "Zemax's table ends on a null, short of RayCrafter's cutoff, so it does not show "
+                "where its curve ends (evaluation #293)"
+            )
         elif cutoff is not None:
-            our_curves = [(ours.frequency, ours.tangential), (ours.frequency, ours.sagittal)]
-            our_cutoff = zemax_cutoff_per_mm(our_curves) or float(ours.frequency[-1])
             result["cutoff_per_mm"] = {"zemax": cutoff, "raycrafter": our_cutoff}
         return result
 

@@ -110,4 +110,5 @@ Zemax's Geometric MTF is asked for on a 1024 x 1024 pupil (was 128 x 128), the o
 Prediction: if the sampling was the cause, Zemax gives about 0.006 at 1.9 cycles/mm and 0.014 at 1.8 (against 0.0007 and
 0.0099 now).
 
-**Not yet run with these settings.**
+**Run 2026-12-24 17:23 (no failed step).** At 1024 x 1024 (was 128 x 128) Zemax's sagittal Geometric MTF at 2 degrees is 0.00986 at 1.8 cycles/mm and 0.00067 at 1.9 (0.00989 and 0.00069 before); the prediction if the sampling
+were the cause was 0.014 and 0.006. So Zemax's pupil sampling is ruled out ([evaluation #253](https://github.com/raycrafter-optical-design/evaluation/issues/253), [evaluation #256](https://github.com/raycrafter-optical-design/evaluation/issues/256)); the row is unchanged, Partial at 0.0115.

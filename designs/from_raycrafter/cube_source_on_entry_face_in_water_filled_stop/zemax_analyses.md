@@ -2,7 +2,7 @@
 
 What Zemax is asked for and why. The settings are in `zemax_analyses.json`. A person runs
 `evaluation_tools/from_zemax/make_zemax_reference.py` (`RUN_ZEMAX.md` beside it), which writes
-`Zemax_reference_output/`. Not yet run.
+`Zemax_reference_output/`. Run 2026-12-24 (the settings of the investigate round, at the end).
 
 ## The design
 
@@ -75,4 +75,6 @@ The Huygens MTF is asked for on a 1024 x 1024 pupil and a 1024 x 1024 image of 1
 Prediction: if Zemax's Huygens MTF at 6.8 cycles/mm sagittal moves from 0.0505 towards 0.043 (the exact-pupil value from
 Zemax's own Zernike fit), the cause is Zemax's sampling; if it stays, look elsewhere.
 
-**Not yet run with these settings.**
+**Run 2026-12-24 17:38 (no failed step).** At 1024 x 1024 (pupil and image) Zemax's Huygens MTF at 2 degrees, sagittal, 6.62 cycles/mm falls from 0.0697 to 0.0677 and its value at 6.8 cycles/mm by about 0.0016
+(0.0531 to 0.0516 between its samples), not towards the 0.043 predicted for the exact pupil: so Zemax's sampling is at most a small part of the difference, and "look elsewhere" applies ([evaluation #275](https://github.com/raycrafter-optical-design/evaluation/issues/275), item 1). The worst difference
+of RayCrafter's MTF from Zemax's Huygens MTF falls from 0.0092 to 0.0078, still Partial.

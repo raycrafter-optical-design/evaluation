@@ -1,6 +1,6 @@
 # Zemax reference output: hubble_original
 
-Written by `evaluation_tools/from_zemax/make_zemax_reference.py` from `hubble_original.zmx` with OpticStudio 24.1.3 on 2026-12-19. Ground truth: do not edit. What each analysis is for is in `../zemax_analyses.md`.
+Written by `evaluation_tools/from_zemax/make_zemax_reference.py` from `hubble_original.zmx` with OpticStudio 24.1.3 on 2026-12-24. Ground truth: do not edit. What each analysis is for is in `../zemax_analyses.md`.
 
 Text files are Zemax's own, as UTF-8 and without the folder of the file. `_curves.csv` and `_grid.csv` are the same plots in full precision. Lengths are in mm unless the column says otherwise; `opd` is in waves; `ErrorCode` and `vignetteCode` are 0 for a ray that gets through.
 
@@ -12,6 +12,8 @@ Steps that failed: 0. Warnings: 0 (see `run.json`).
 | `as_exported/field_+0_deg/diffraction_encircled_energy_curves.csv` |
 | `as_exported/field_+0_deg/fft_mtf.txt` |
 | `as_exported/field_+0_deg/fft_mtf_curves.csv` |
+| `as_exported/field_+0_deg/huygens_mtf.txt` |
+| `as_exported/field_+0_deg/huygens_mtf_curves.csv` |
 | `as_exported/field_+0_deg/huygens_psf.txt` |
 | `as_exported/field_+0_deg/huygens_psf_grid.csv` |
 | `as_exported/field_+0_deg/opd_fan.txt` |
@@ -26,6 +28,8 @@ Steps that failed: 0. Warnings: 0 (see `run.json`).
 | `as_exported/field_+0p05_deg/diffraction_encircled_energy_curves.csv` |
 | `as_exported/field_+0p05_deg/fft_mtf.txt` |
 | `as_exported/field_+0p05_deg/fft_mtf_curves.csv` |
+| `as_exported/field_+0p05_deg/huygens_mtf.txt` |
+| `as_exported/field_+0p05_deg/huygens_mtf_curves.csv` |
 | `as_exported/field_+0p05_deg/huygens_psf.txt` |
 | `as_exported/field_+0p05_deg/huygens_psf_grid.csv` |
 | `as_exported/field_+0p05_deg/opd_fan.txt` |

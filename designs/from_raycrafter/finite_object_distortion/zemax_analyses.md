@@ -20,4 +20,7 @@ window, so a frequency step of about 1 cycles/mm, fine enough to resolve the nul
 Prediction: if the Huygens nulls sit at RayCrafter's frequencies (within about 0.05 cycles/mm), the offset near the nulls is
 Zemax's FFT MTF.
 
-**Not yet run with these settings.**
+**Run 2026-12-24 17:51 (no failed step).** Zemax's Huygens nulls (70 matched, frequency step about 1 cycle/mm) sit at RayCrafter's with no systematic offset (mean 0.0, mean absolute 1.0 cycle/mm, about
+its own step), where its FFT MTF's lie 1.0 cycle/mm low on average (73 matched). The prediction asked for 0.05 cycle/mm, which RayCrafter's own frequency step of 3.4 cannot show. RayCrafter is within 0.003 of the
+Huygens MTF at 0 to 3 mm (0.0105 from the FFT MTF at most), so that offset was Zemax's FFT MTF ([evaluation #263](https://github.com/raycrafter-optical-design/evaluation/issues/263)). At 4 mm sagittal it is 0.0117 (a null 0.5 cycle/mm from RayCrafter's, half a step)
+and at 5 mm 0.0073 and 0.0059; those are not explained. New: the cutoff-frequency rows fail (14.8 %) because the comparison reads the end of Zemax's table, which is on a null, as its cutoff ([evaluation #293](https://github.com/raycrafter-optical-design/evaluation/issues/293)).

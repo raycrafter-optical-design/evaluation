@@ -43,4 +43,8 @@ Prediction: with raycrafter #570 pinned, RayCrafter is within about 0.006 of Zem
 as it is now (pin 1e2e4e03) about 0.02 off in the tangential at 10 degrees and 0.003 at 5. If Zemax's Huygens MTF agrees
 with RayCrafter as it is now, the tangent-plane finding is wrong for this design: reopen it.
 
-**Not yet run with these settings.**
+**Run 2026-12-24 17:25 (no failed step).** Zemax's Huygens MTF against RayCrafter at the pin (84d04087): 0.002 at 0 degrees, as predicted
+(within about 0.006). At 5 and 10 degrees it is 0.363 and 0.362 from RayCrafter (tangential), and 0.363 and 0.393 from Zemax's own FFT MTF:
+Zemax's two MTFs disagree, so the row reads unsure. The prediction failed: Zemax's Huygens MTF agrees neither with RayCrafter as it is now
+nor as it was (0.02 off the FFT MTF at 10 degrees), so neither "tangent-plane finding right" nor "wrong" follows ([evaluation #264](https://github.com/raycrafter-optical-design/evaluation/issues/264), open). RayCrafter's MTF is
+0.0011 and 0.0058 (5 degrees) and 0.010 and 0.0146 (10 degrees) from Zemax's FFT MTF.

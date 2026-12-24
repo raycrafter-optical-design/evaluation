@@ -2,7 +2,7 @@
 
 What Zemax is asked for and why. The settings are in `zemax_analyses.json`. A person runs
 `evaluation_tools/from_zemax/make_zemax_reference.py` (`RUN_ZEMAX.md` beside it), which writes
-`Zemax_reference_output/`. Not yet run.
+`Zemax_reference_output/`. Run 2026-12-24 (the settings of the investigate round, at the end).
 
 ## The design
 
@@ -80,4 +80,5 @@ The Huygens PSF is asked for on a 1024 x 1024 pupil (was 256 x 256) ([evaluation
 Prediction: Zemax's on-axis Huygens Strehl (0.468 now; converged 0.4541, its Wavefront Map 0.4537) moves towards 0.454; if it
 does, the rim sampling of the Huygens PSF is confirmed. The Huygens-or-Wavefront-Map scoring decision does not depend on it.
 
-**Not yet run with these settings.**
+**Run 2026-12-24 17:24 (no failed step).** Zemax's on-axis Huygens Strehl ratio is 0.468 at 1024 x 1024 (0.468 at 256 x 256, 0.470 at 64 x 64). Predicted: towards 0.454 if the rim sampling of the Huygens PSF were the cause.
+It did not move, so that is not confirmed; the converged value from Zemax's own OPD, 0.4541, and its Wavefront Map, 0.4537, still differ from its Huygens PSF by 0.014 ([evaluation #275](https://github.com/raycrafter-optical-design/evaluation/issues/275), item 2; open). RayCrafter's row is unchanged, Partial at 0.0167.

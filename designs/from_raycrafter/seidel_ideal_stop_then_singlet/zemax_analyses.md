@@ -54,4 +54,7 @@ reference sphere (raycrafter #558) is in question for this design. **Strehl** ([
 Zemax's integral were spherical), against 0.507 now and 0.4902 to 0.4924 converged from Zemax's own OPD. If it stays near
 0.507 the gap is in Zemax's Huygens method; if it moves towards 0.49 it was the sampling.
 
-**Not yet run with these settings.**
+**Run 2026-12-24 18:01 (no failed step).** **MTF:** Zemax's Huygens MTF is 0.0076 from RayCrafter on axis and 0.0185 (tangential; 0.015 sagittal) at 3 degrees, against 0.0022 and 0.0162
+from its FFT MTF. Predicted: within 0.005 at both. It failed, and the Huygens MTF is further from RayCrafter than the FFT MTF is at 3 degrees: the linear pupil mapping does not explain it, and
+RayCrafter's pupil on the reference sphere (raycrafter #558) is in question for this design ([evaluation #266](https://github.com/raycrafter-optical-design/evaluation/issues/266), open). **Strehl:** the Huygens PSF on a 256 x 256 pupil gives 0.497 (was 0.507 at 128 x 128), the 0.4969 predicted for the
+planar (Auto) integral, not the 0.5040 of the spherical one ([evaluation #288](https://github.com/raycrafter-optical-design/evaluation/issues/288)); RayCrafter's 0.4948 is now a Match (it was Partial, 0.0122 from 0.507).

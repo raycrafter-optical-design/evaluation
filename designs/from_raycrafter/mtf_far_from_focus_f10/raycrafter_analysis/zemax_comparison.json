@@ -209,6 +209,11 @@
       "raycrafter": 0.18332374389024836,
       "gap": 0.04992700749908385
      }
+    },
+    "geometric": {
+     "tangential": 0.027653809855763357,
+     "frequencies_compared": 12,
+     "sagittal": 0.02765380985575195
     }
    },
    "all_wavelengths_mtf": {
@@ -243,7 +248,17 @@
       "raycrafter": 0.18332374389024836,
       "gap": 0.04992700749908385
      }
+    },
+    "geometric": {
+     "tangential": 0.027653809855763357,
+     "frequencies_compared": 12,
+     "sagittal": 0.02765380985575195
     }
+   },
+   "geometric_mtf": {
+    "tangential": 0.01911129604520904,
+    "frequencies_compared": 48,
+    "sagittal": 0.01911129604520906
    }
   }
  ],

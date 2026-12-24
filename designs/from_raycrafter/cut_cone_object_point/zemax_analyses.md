@@ -88,4 +88,6 @@ Zemax's Huygens MTF is asked for ([evaluation #263](https://github.com/raycrafte
 Prediction: the FFT MTF moves by no more than 0.001, which rules out Zemax's FFT sampling as the cause of the 0.0043;
 RayCrafter is within 0.005 of the Huygens MTF. If it is not, the remainder is in RayCrafter: reopen it.
 
-**Not yet run with these settings.**
+**Run 2026-12-24 17:40 (no failed step).** The FFT MTF on a 512 x 512 pupil moves by up to 0.0021 from the 256 x 256 one (predicted: no more than 0.001), so Zemax's FFT sampling accounts for some of the 0.0043,
+not all. Zemax's Huygens MTF is 0.0061 from RayCrafter on axis, 0.0048 and 0.0061 (tangential, sagittal) at 1 mm (predicted: within 0.005): a little above, so the remainder is not shown to be
+in Zemax; open ([evaluation #263](https://github.com/raycrafter-optical-design/evaluation/issues/263)). The row stays Partial (0.0061, against the Huygens MTF; it was 0.0066 against the FFT MTF).

@@ -46,4 +46,7 @@ Zemax's Huygens MTF is asked for on a 512 x 512 pupil and a 512 x 512 image of 1
 
 Prediction (evaluation #265): each field's Huygens MTF is within about 0.003 of RayCrafter's MTF at 385 rays across the pupil (the Newtonian's axis with its vanes included; at 129 rays the coma fields can be up to about 0.005 further off). If a Huygens MTF is more than 0.005 from RayCrafter on axis, the causes found do not account for that design: reopen it.
 
-**Not yet run with these settings.**
+**Run 2026-12-24 17:58 (no failed step).** Zemax's Huygens MTF is 0.0047 from RayCrafter on axis (the vanes included), 0.0035 at 0.25 degrees and
+0.0066 at 0.5 degrees (tangential; sagittal 0.0047, 0.0036 and 0.0050); its FFT MTF: 0.0083, 0.0043 and 0.0049. Predicted: within about 0.003, up to about 0.005 further
+at the coma fields at 129 rays. The axis is within the 0.005 the investigation allowed; the row stays Partial at 0.0066 ([evaluation #265](https://github.com/raycrafter-optical-design/evaluation/issues/265)). The Huygens
+cutoff, 362.15 cycles/mm, is 0.10 % above RayCrafter's; the FFT MTF's, 359.92, is 0.5 % below.

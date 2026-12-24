@@ -2,8 +2,8 @@
  "design": "sct_8in_flat_secondary",
  "zmx": "sct_8in_flat_secondary.zmx",
  "zmx_sha256": "fe586641527c2101415d116eb18e62b83ec32e7c6130a56a81ffdfdd7ec5f0e3",
- "date": "2026-12-22",
- "time": "19:19",
+ "date": "2026-12-24",
+ "time": "17:59",
  "versions": {
   "zospy": "2.2.0",
   "opticstudio": "24.1.3"
@@ -37,7 +37,11 @@
    ],
    "mtf_max_per_mm": 852.0,
    "focus_range_mm": 0.5,
-   "encircled_energy": true
+   "encircled_energy": true,
+   "huygens_mtf": true,
+   "huygens_mtf_pupil": "S_512x512",
+   "huygens_mtf_image": "S_512x512",
+   "huygens_mtf_image_delta_um": 0.58
   },
   "chromatic": {
    "reason": "raycrafter #421: each line's focus in Zemax, the corrector's colour"

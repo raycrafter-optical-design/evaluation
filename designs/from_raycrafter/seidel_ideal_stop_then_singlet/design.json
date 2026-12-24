@@ -18,7 +18,7 @@
  "not_working": [
   {
    "what": "MTF (Partial).",
-   "cause": "Not located; likely Zemax's FFT MTF and its linear pupil mapping (0.0167 at 3 deg), not tested (<a href=\"https://github.com/raycrafter-optical-design/evaluation/issues/266\">evaluation #266</a>).",
+   "cause": "Not located. Zemax's Huygens MTF, run for this (<a href=\"https://github.com/raycrafter-optical-design/evaluation/issues/266\">evaluation #266</a>), is 0.0076 from RayCrafter on axis and 0.0185 at 3 deg, not within 0.005 as predicted and further than its FFT MTF (0.0162): the linear pupil mapping does not explain it, and RayCrafter's pupil on the reference sphere (<a href=\"https://github.com/raycrafter-optical-design/raycrafter/issues/558\">raycrafter #558</a>) is in question for this design.",
    "ref": "evaluation #266",
    "rows": {
     "raycrafter": [

@@ -50,4 +50,7 @@ form (cutoff 362.73 cycles/mm), depends on its pupil sampling.
 Prediction: if the S_512 FFT MTF still has the axis at 0.9956 of the closed form, the factor is not from sampling; if it
 moves to 1.000, it is.
 
-**Not yet run with these settings.**
+**Run 2026-12-24 17:38 (no failed step).** The FFT MTF on a 512 x 512 pupil: fitting a diffraction-limited circular-pupil MTF to the axis curve gives a cutoff of 362.02 cycles/mm,
+0.9980 of the closed form's 362.73 (at 256 x 256: 361.13, 0.9956). So the frequency-axis factor is not unchanged at 0.9956 and did not move to 1.000: it fell from 0.44 % short to 0.20 % short when the
+pupil was doubled, as a sampling error that halves with the sampling would (a 1024 x 1024 run would settle it), so it is consistent with Zemax's FFT sampling ([evaluation #265](https://github.com/raycrafter-optical-design/evaluation/issues/265); predicted either unchanged, "not sampling", or 1.000, "sampling"). The largest change
+of the axis curve is 0.0016. RayCrafter's MTF rows are now Match (0.0014 on axis, 0.0050 and 0.0044 at 0.25 and 0.5 degrees from Zemax's FFT MTF; they were Partial at 0.0053).

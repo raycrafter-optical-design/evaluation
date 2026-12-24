@@ -24,7 +24,7 @@
  "not_working": [
   {
    "what": "RayCrafter: MTF (Partial).",
-   "cause": "Not located: RayCrafter's MTF is up to 0.0092 from Zemax's Huygens MTF, far from focus (Strehl ratio under 0.01). The cutoffs match (<a href=\"https://github.com/raycrafter-optical-design/evaluation/issues/275\">evaluation #275</a>). This design tests the import, which matches.",
+   "cause": "Not located: RayCrafter's MTF is up to 0.0078 from Zemax's Huygens MTF, far from focus (Strehl ratio under 0.01). A pupil and image twice as fine moved Zemax's 2 deg sagittal MTF at 6.8 cycles/mm by only about 0.002, not towards the value of an exact pupil. The cutoffs match (<a href=\"https://github.com/raycrafter-optical-design/evaluation/issues/275\">evaluation #275</a>). This design tests the import, which matches.",
    "ref": "evaluation #275",
    "rows": {
     "raycrafter": [

@@ -2,8 +2,8 @@
  "design": "hubble_original",
  "zmx": "hubble_original.zmx",
  "zmx_sha256": "53dcdc01e9613d746a65a080b7086869a020d698f8103fe052e85e873967e11a",
- "date": "2026-12-19",
- "time": "17:45",
+ "date": "2026-12-24",
+ "time": "17:52",
  "versions": {
   "zospy": "2.2.0",
   "opticstudio": "24.1.3"
@@ -35,7 +35,11 @@
    ],
    "mtf_max_per_mm": 76.0,
    "focus_range_mm": 5.0,
-   "encircled_energy": true
+   "encircled_energy": true,
+   "huygens_mtf": true,
+   "huygens_mtf_pupil": "S_512x512",
+   "huygens_mtf_image": "S_512x512",
+   "huygens_mtf_image_delta_um": 6.5
   }
  },
  "failed_steps": [],

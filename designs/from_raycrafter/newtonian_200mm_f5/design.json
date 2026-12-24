@@ -14,7 +14,7 @@
  "wavelengths_um": [
   0.55
  ],
- "lede": "Awaiting a Zemax run on the new export. An F/5 Newtonian at prime focus, built by RayCrafter's instrument. Since raycrafter #418 its four vanes, off Zemax's arm directions, are in the exported file (a spider between coordinate breaks that turn it about z); the old export, which left them out, and its Zemax output are in superseded/. Expected numbers are in zemax_analyses.md.",
+ "lede": "An F/5 Newtonian at prime focus, built by RayCrafter's instrument. Since raycrafter #418 its four vanes, off Zemax's arm directions, are in the exported file (a spider between coordinate breaks that turn it about z); the old export, which left them out, and its Zemax output are in superseded/. The MTF is Partial, 0.0066 from Zemax's Huygens MTF; not located (<a href=\"https://github.com/raycrafter-optical-design/evaluation/issues/265\">evaluation #265</a>).",
  "findings": [],
  "export_leaves_out": [
   "- which lenses form an assembly (they come back as separate lenses)",
@@ -23,7 +23,7 @@
  "not_working": [
   {
    "what": "MTF (Partial).",
-   "cause": "Not located: mirror systems, on axis too, where Zemax's pupil mapping is nearly linear (<a href=\"https://github.com/raycrafter-optical-design/evaluation/issues/265\">evaluation #265</a>).",
+   "cause": "Not located. Zemax's Huygens MTF is 0.0047 from RayCrafter on axis, 0.0035 at 0.25 deg and 0.0066 at 0.5 deg; its FFT MTF, 0.0083, 0.0043 and 0.0049, is not closer at the coma fields (<a href=\"https://github.com/raycrafter-optical-design/evaluation/issues/265\">evaluation #265</a>).",
    "ref": "evaluation #265",
    "rows": {
     "raycrafter": [

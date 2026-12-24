@@ -95,4 +95,6 @@ Prediction (exact, 2 J1(x)/x times the f/10 diffraction limit): 0.9746 at 0.2, 0
 0.05 or more at 1.8 or 3.2, or reads low at 0.2, its Geometric MTF fills nulls in general and the "zemax" cause is confirmed
 for #256 and #253; if within 0.005 everywhere, the fill is specific to those spots.
 
-**Not yet run with these settings.**
+**Run 2026-12-24 17:54 (no failed step).** Zemax's Geometric MTF (1024 x 1024 pupil, step 0.2 cycles/mm), exact value in brackets: 0.9687 at 0.2 (0.9746), 0.5016 at 1.0 (0.502), **0.0254 at 1.8** (0.025), 0.0880 at 2.0 (0.0906), **0.0207 at 3.2** (0.0018).
+Zemax is within 0.003 of the exact curve at most frequencies but off by up to 0.019 (at 3.2, and 0.018 at 1.6, the other way) and reads 0.006 low at 0.2: neither "0.05 or more" (a fill in general) nor "within 0.005 everywhere"
+(the fill specific to those spots) from [evaluation #256](https://github.com/raycrafter-optical-design/evaluation/issues/256): it fills the nulls, to 0.019. RayCrafter's row, new, is Partial at 0.0191 (0 degrees; it had no Zemax Geometric MTF to meet before).
