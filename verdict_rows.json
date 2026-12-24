@@ -4338,7 +4338,7 @@
 "route_b": 0.1
 },
 "raycrafter|from_raycrafter/cube_source_on_entry_face_in_water_filled_stop|RMS spot against focus, every field": {
-"delta": 9.877453496772567e-06,
+"delta": 9.877453510528871e-06,
 "result": "match",
 "route_b": 0.1
 },
@@ -4413,7 +4413,7 @@
 "route_b": 0.0
 },
 "raycrafter|from_raycrafter/cube_source_on_entry_face_in_water_filled_stop|Zernike terms Z2 to Z21 (Zernike Standard)": {
-"delta": 2.3387657099860348e-07,
+"delta": 2.3387656855611283e-07,
 "result": "match",
 "route_b": 0.001
 },

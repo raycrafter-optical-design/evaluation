@@ -14,6 +14,7 @@ from evaluation_tools.from_zemax.configuration_import import (
     DESIGNS,
     FROM_ZEMAX,
     OUTPUT,
+    ZERO_BASED_IN_ZOS_API,
     check_design,
     raycrafter_numbers,
     report,
@@ -100,13 +101,13 @@ def system_from_text(text: str) -> dict:
 
 def editor_as_reported(text: str) -> list[dict]:
     """``system.json``'s ``configurations``: each operand and its cell in each configuration,
-    as Zemax reports them (text, nine significant figures)."""
+    as Zemax reports them (text, nine significant figures): a field's or wavelength's number
+    from 0, as the ZOS-API gives it (Zemax run of 2026-12-24)."""
     configurations = read_configurations(text)
     found = {}
     for row in configurations.rows:
         second = row.second_number if row.operand == "PRAM" else 0
-        # Zemax's API counts fields and wavelengths from 0, its file from 1.
-        first = row.first_number - (row.operand in ("XFIE", "YFIE", "WAVE"))
+        first = row.first_number - (row.operand in ZERO_BASED_IN_ZOS_API)
         entry = found.setdefault(
             row.target,
             {"operand": row.operand, "parameters": [first, second], "values": []},

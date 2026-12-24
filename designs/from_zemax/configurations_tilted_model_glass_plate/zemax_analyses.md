@@ -2,7 +2,7 @@
 
 What Zemax is asked for and why. The settings are in `zemax_analyses.json`. A person runs
 `evaluation_tools/from_zemax/make_zemax_reference.py` (`RUN_ZEMAX.md` beside it), which writes
-`Zemax_reference_output/`. **Run on 2026-12-24** (no failed step, no warning); **passed**: all three checks. This is a probe, not a lens: no page is built for it (no
+`Zemax_reference_output/`. Not yet run. This is a probe, not a lens: no page is built for it (no
 `design.json`). Its pair, with the method, is `../configurations_two_lenses/`.
 
 ## The design
@@ -54,3 +54,7 @@ gives the same chief rays to 5e-6 mm.
 
 **Pass:** as `configurations_two_lenses` (one command checks both designs), without the EFL. In
 `rows_as_applied`, the return break's tilt must be minus the plate's in every configuration.
+
+## Result (Zemax run of 2026-12-24)
+
+**Pass.** `configuration_import` passes all three checks. PRAM with a PPAR follower, MIND, MABB and THIC are what Zemax applies in each configuration. The chief rays agree to 0.0000 µm and the RMS spots to about 1e-15 mm, and RayCrafter reads Zemax's saved copy as the original.

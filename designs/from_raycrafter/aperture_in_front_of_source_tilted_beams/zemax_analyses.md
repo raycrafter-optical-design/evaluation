@@ -2,8 +2,7 @@
 
 What Zemax is asked for and why. The settings are in `zemax_analyses.json`. A person runs
 `evaluation_tools/from_zemax/make_zemax_reference.py` (`RUN_ZEMAX.md` beside it), which writes
-`Zemax_reference_output/`. **Run on 2026-12-24** (no failed step, no warning); **passed**: chief rays, rays
-stopped and the three round-trip rows match. The MTF differs (evaluation #275), which the pass rule does not cover.
+`Zemax_reference_output/`. Not yet run.
 
 ## The design
 
@@ -44,6 +43,10 @@ The import of the export gives the same chief rays and stops the same 331-point 
 positions within 1e-6 mm of Zemax's, no ray stopped by one program and not the other), and so do
 the bench's own chief-ray and stopped-rays rows. **Fail:** every ray through (331 per field) would
 mean Zemax ignores a surface in front of the stop surface, and the export would need changing.
+
+## Result (Zemax run of 2026-12-24)
+
+**Pass.** Zemax lets 169, 168 and 138 of its 331 rays through at 0, 4 and 8 degrees. The bench and RayCrafter's import of the export stop the same rays, and the others land within 2e-14 mm of Zemax's. The f-number Fails by definition: RayCrafter's is that of the 3 mm the aperture lets through, f/33.35, Zemax's that of its 4 mm entrance pupil, f/25.01. The MTF and Strehl ratio rows are Partial, cause not located (evaluation #275).
 
 ## Huygens MTF ([evaluation #260](https://github.com/raycrafter-optical-design/evaluation/issues/260), [raycrafter #567](https://github.com/raycrafter-optical-design/raycrafter/issues/567))
 

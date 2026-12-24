@@ -33,9 +33,17 @@ Each thing is written once, so that nothing can drift between this repository an
   `Fixed on main`, then `released`, and closed only once RayCrafter and this repository use that
   release without our workaround, evaluation is re-tested and the site is published
   (`upstream/FILING.md`, "After filing").
-- **A difference from Zemax whose cause is not known** gets an issue labelled `Explore further`
-  (e.g. #275). The rows it explains name that issue as their cause (`"ref"` in the design's
-  `not_working`, with kind `under investigation` in `failures/causes.json`); no cause is guessed.
+- **An issue about a difference from Zemax is labelled by what happens next:**
+  - `Explore further`: the cause is not known (e.g. #275). The rows it explains name that issue
+    as their cause (`"ref"` in the design's `not_working`, with kind `under investigation` in
+    `failures/causes.json`); no cause is guessed.
+  - `Develop solution`: the cause is known and something must change (RayCrafter, this
+    repository, or a patch for Optiland, which also takes `Upstream`).
+  - `Explained`: the cause is known and nothing on our side will change (a definition, or
+    Zemax's own shortcut); the page says why.
+  - `design-question`: a decision is needed first; then `Develop solution`.
+
+  Relabel as the issue moves on: once the cause is found, `Explore further` comes off.
 - **Preparing Zemax files** (tilts, pickups, configurations, unfolding) is done here
   (`from_zemax/load_system.prepare_zmx`) until RayCrafter needs it; then it moves there and is deleted here.
 

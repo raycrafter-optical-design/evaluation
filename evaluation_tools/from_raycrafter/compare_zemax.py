@@ -30,6 +30,7 @@ matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 import numpy as np
 from raycrafter import Bench
+from raycrafter.core import cage_cubes, project_file
 from raycrafter.core.fields import chief_ray_angle_deg
 from raycrafter.core.optic_builder import build_optic
 from raycrafter.lenscatalog import whitebox
@@ -262,11 +263,7 @@ def project_surfaces(project: dict) -> list[dict[str, Any]]:
     it; a flat mirror is no surface here (take it out first, ``folds.without_flat_mirrors``).
     """
     rows: list[dict[str, Any]] = []
-    elements = [
-        element
-        for element in folds.with_cube_openings(project)
-        if not folds.is_open_aperture(element)
-    ]
+    elements = [element for element in project["elements"] if not folds.is_open_aperture(element)]
     for number, element in enumerate(elements):
         last = number == len(elements) - 1
         next_z = project["image_z_mm"] if last else entry_z_mm(elements[number + 1])
@@ -288,7 +285,7 @@ def project_surfaces(project: dict) -> list[dict[str, Any]]:
         conics = [each.get("conic", 0.0) for each in own]
         # A part with a size for each face (a catalogue objective's surfaces, raycrafter #318)
         # is exported with those sizes; a face without one has the part's clear diameter.
-        if element.get("rectangle_mm") or element.get("type") == folds.CUBE_FACE:
+        if element.get("rectangle_mm"):
             # Zemax's semi-diameter of a rectangular lens is the circle round its corners. A
             # rectangular window or aperture has no diameter in the project (raycrafter #23).
             semi_diameters = [None] * len(own)
@@ -330,6 +327,16 @@ def project_surfaces(project: dict) -> list[dict[str, Any]]:
                 }
             )
     return rows
+
+
+def with_cube_openings(project: dict) -> dict:
+    """The project with each cage cube as the round apertures of its openings, as Save ZMX
+    writes it (RayCrafter's own ``cage_cubes.with_round_openings``, #471); the same project if
+    it has no cube. A cube section is no surface itself: only its openings are."""
+    if not any(element["type"] == "cube_section" for element in project["elements"]):
+        return project
+    state = project_file.project_from_dict(project)
+    return {**project, **project_file.project_to_dict(cage_cubes.with_round_openings(state))}
 
 
 def glass_names_agree(ours: dict, theirs: dict) -> bool:
@@ -491,10 +498,14 @@ def pair_glass_indices(
 def glass_indices(bench: Bench, project: dict, system: dict) -> list[dict[str, Any]]:
     """The index of every glass at Zemax's primary wavelength: RayCrafter's and Zemax's."""
     wavelength_um = primary_wavelength_um(system)
-    optic_surfaces = build_optic(bench.state()).surfaces.surfaces
-    surfaces = optic_surfaces[1:-1]  # not object or image
+    # A cage cube as the openings Save ZMX writes, as the project is (``with_cube_openings``).
+    # The object's medium is the bench's own: with the source plane on a cube's entry face, that
+    # opening would stand in front of it, in air (Save ZMX's ``_put_object_in``, raycrafter #549).
+    opened = build_optic(cage_cubes.with_round_openings(bench.state())).surfaces.surfaces
+    surfaces = opened[1:-1]  # not object or image
     indices = [float(np.ravel(each.material_post.n(wavelength_um))[0]) for each in surfaces]
-    object_index = float(np.ravel(optic_surfaces[0].material_post.n(wavelength_um))[0])
+    object_surface = build_optic(bench.state()).surfaces.surfaces[0]
+    object_index = float(np.ravel(object_surface.material_post.n(wavelength_um))[0])
     return object_medium_row(system, object_index) + pair_glass_indices(indices, project, system)
 
 
@@ -711,7 +722,7 @@ class Comparison:
 
     def results(self) -> dict[str, Any]:
         """Every number, beside Zemax's."""
-        project = load_json(self.design_dir / self.record["raycrafter"])
+        project = with_cube_openings(load_json(self.design_dir / self.record["raycrafter"]))
         result: dict[str, Any] = {
             "versions": {**versions(), **self.run["versions"]},
             "raycrafter_branch": branch_text(versions()),
