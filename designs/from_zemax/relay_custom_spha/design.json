@@ -17,7 +17,7 @@
   {
    "what": "Optiland: the default wavefront with the exit pupil at the image.",
    "detail": "OPD and Zernike coefficients differ from Zemax's by up to 2.4 and 0.8 waves.",
-   "cause": "not located; the reference sphere's radius is all but zero here (issue 30).",
+   "cause": "the reference sphere passes through the exit pupil, so its radius is all but zero here (issue 30).",
    "issue": "30",
    "rows": {
     "optiland": [
@@ -30,7 +30,7 @@
   {
    "what": "Optiland: the sign of the afocal wavefront.",
    "detail": "With afocal=True the OPD and Zernikes are Zemax's with the opposite sign.",
-   "cause": "not located (issue 29).",
+   "cause": "the rays are launched backwards, so every optical path is negative (issue 29).",
    "issue": "29",
    "rows": {
     "optiland": [
