@@ -15,7 +15,7 @@
     "Field": 1,
     "File": "raycrafter_chessboard.IMA",
     "FieldSize": 4.244579791735757,
-    "ImageSize": 1.626363022600206,
+    "ImageSize": 1.6263630223939882,
     "NumberOfPixels": 256,
     "RaysX1000": 2000,
     "ShowAs": "GreyScale",
@@ -75,6 +75,7 @@
  },
  "failed": [],
  "field_number": 1,
+ "system": "the file as it is",
  "picture_width": 4.244579791735757,
- "image_half_mm": 0.7392559193637299
+ "image_half_mm": 0.7392559192699946
 }

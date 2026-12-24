@@ -2,7 +2,7 @@ Listing of Zernike Standard Coefficient Data
 
 File : Cousa_BlackBox.zmx
 Title: 
-Date : 13/12/2026
+Date : 24/12/2026
 
 
 Note that RMS (to chief) is the RMS of the OPD after subtracting out piston.
@@ -18,35 +18,35 @@ OPD referenced to chief ray.
 Surface                      :	Image
 Field                        :	4.0000 (deg)
 Wavelength                   :	0.9200 µm
-Peak to Valley (to chief)    :	    1.09095349 waves
-Peak to Valley (to centroid) :	    0.61610575 waves
+Peak to Valley (to chief)    :	    1.09095352 waves
+Peak to Valley (to centroid) :	    0.61610073 waves
 
 From integration of the rays:
-RMS (to chief)               :	    0.17574428 waves
-RMS (to centroid)            :	    0.09062273 waves
-Variance                     :	    0.00821248 waves squared
-Strehl Ratio (Est)           :	    0.72309427
+RMS (to chief)               :	    0.17574370 waves
+RMS (to centroid)            :	    0.09062160 waves
+Variance                     :	    0.00821227 waves squared
+Strehl Ratio (Est)           :	    0.72310012
 
 From integration of the fitted coefficients:
-RMS (to chief)               :	    0.17607261 waves
-RMS (to centroid)            :	    0.09076815 waves
-Variance                     :	    0.00823886 waves squared
-Strehl Ratio (Est)           :	    0.72234163
+RMS (to chief)               :	    0.17607203 waves
+RMS (to centroid)            :	    0.09076702 waves
+Variance                     :	    0.00823865 waves squared
+Strehl Ratio (Est)           :	    0.72234750
 
 RMS fit error                :	    0.00193560 waves
 Maximum fit error            :	    0.01213241 waves
 
-Z   1	    0.15318247	:	  1
+Z   1	    0.15317995	:	  1
 Z   2	    0.00000000	:	   4^(1/2) (p) * COS (A)
-Z   3	    0.15087314	:	   4^(1/2) (p) * SIN (A)
-Z   4	    0.06861528	:	   3^(1/2) (2p^2 - 1)
+Z   3	    0.15087315	:	   4^(1/2) (p) * SIN (A)
+Z   4	    0.06861377	:	   3^(1/2) (2p^2 - 1)
 Z   5	    0.00000000	:	   6^(1/2) (p^2) * SIN (2A)
-Z   6	   -0.00229113	:	   6^(1/2) (p^2) * COS (2A)
-Z   7	    0.05443733	:	   8^(1/2) (3p^3 - 2p) * SIN (A)
+Z   6	   -0.00229111	:	   6^(1/2) (p^2) * COS (2A)
+Z   7	    0.05443734	:	   8^(1/2) (3p^3 - 2p) * SIN (A)
 Z   8	    0.00000000	:	   8^(1/2) (3p^3 - 2p) * COS (A)
 Z   9	   -0.01073085	:	   8^(1/2) (p^3) * SIN (3A)
 Z  10	    0.00000000	:	   8^(1/2) (p^3) * COS (3A)
-Z  11	   -0.01404120	:	   5^(1/2) (6p^4 - 6p^2 + 1)
+Z  11	   -0.01404124	:	   5^(1/2) (6p^4 - 6p^2 + 1)
 Z  12	   -0.00685662	:	  10^(1/2) (4p^4 - 3p^2) * COS (2A)
 Z  13	    0.00000000	:	  10^(1/2) (4p^4 - 3p^2) * SIN (2A)
 Z  14	    0.00059369	:	  10^(1/2) (p^4) * COS (4A)

@@ -1262,6 +1262,81 @@
 "result": "match",
 "route_b": 0.001
 },
+"raycrafter|blackbox/Cousa|Chief ray at the image, every field": {
+"delta": 2.0082923324338253e-08,
+"result": "match",
+"route_b": 0.0001
+},
+"raycrafter|blackbox/Cousa|Distortion, f-tan and f-theta": {
+"delta": 0.0006420639054876276,
+"result": "match",
+"route_b": 0.005
+},
+"raycrafter|blackbox/Cousa|Field curvature": {
+"delta": 0.0004251263966046357,
+"result": "match",
+"route_b": 0.01
+},
+"raycrafter|blackbox/Cousa|Field curvature, change from the axis": {
+"delta": 0.0008020588453875955,
+"result": "match",
+"route_b": 0.01
+},
+"raycrafter|blackbox/Cousa|Focal length and f-number": {
+"delta": 8.286552999337005e-07,
+"result": "match",
+"route_b": 0.0001
+},
+"raycrafter|blackbox/Cousa|Grid distortion, largest": {
+"delta": 0.000641237489775015,
+"result": "match",
+"route_b": 0.005
+},
+"raycrafter|blackbox/Cousa|MTF plot (one wavelength)": {
+"delta": 0.0025109106193919872,
+"result": "match",
+"route_b": 0.005
+},
+"raycrafter|blackbox/Cousa|RMS spot against field": {
+"delta": 0.0,
+"result": "match",
+"route_b": 0.1
+},
+"raycrafter|blackbox/Cousa|RMS spot against focus, every field": {
+"delta": 0.004711068723823686,
+"result": "match",
+"route_b": 0.1
+},
+"raycrafter|blackbox/Cousa|RMS wavefront against field": {
+"delta": 0.00029116122862561655,
+"result": "match",
+"route_b": 0.01
+},
+"raycrafter|blackbox/Cousa|Ray fan (tangential), every field": {
+"delta": 1.0726030308383372e-07,
+"result": "match",
+"route_b": 0.0001
+},
+"raycrafter|blackbox/Cousa|Ray fan: pupil points with a ray in one program only, every field": {
+"delta": 0.0,
+"result": "match",
+"route_b": 0.0
+},
+"raycrafter|blackbox/Cousa|Rays at the image, ray by ray: position": {
+"delta": 8.656065486611908e-08,
+"result": "match",
+"route_b": 0.0001
+},
+"raycrafter|blackbox/Cousa|Rays at the image, ray by ray: slope": {
+"delta": 2.33589394493805e-07,
+"result": "match",
+"route_b": 1e-06
+},
+"raycrafter|blackbox/Cousa|Strehl ratio, every field": {
+"delta": 0.0045786277471410175,
+"result": "match",
+"route_b": 0.02
+},
 "raycrafter|blackbox/FTH100-1064|Chief ray at the image, every field": {
 "delta": 4.816342880076263e-10,
 "result": "match",

@@ -504,6 +504,9 @@ waits ("Awaiting a Zemax run of the changed system"), as the old run is retired
 (`progress/retired.json`). Afterwards, on any machine, `python -m
 evaluation_tools.blackbox.reference_overlap Cousa Cousa_wide_field +3_deg` must say `OVERLAP PASS`.
 
+Done on 2026-12-24: the slopes are 7.4e-8, 2.3e-7 and 1.5e-7 at 0.91, 0.92 and 0.93 um (Match),
+and the overlap check passes. Nothing here needs running again.
+
 ## Pictures of the layout
 
 `uv run save_zemax_layouts.py` saves Zemax's 3D layout of every folded design made in RayCrafter,

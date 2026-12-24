@@ -161,7 +161,7 @@
    "radius_mm": null,
    "thickness_mm": 0.35,
    "conic": 0.0,
-   "material": "1.33,64.3",
+   "material": "1.33,68.7",
    "material_catalogue": "AMTIR.AGF",
    "coating": "",
    "semi_diameter_mm": 3.3,
@@ -172,10 +172,10 @@
    "aperture_max_radius_mm": 3.3,
    "ignored": "False",
    "material_solve": "MaterialModel",
-   "model_nd": 1.33366198818,
-   "model_vd": 64.3118029757,
-   "model_dpgf": -0.190367759374,
-   "index": 1.3266780522020052
+   "model_nd": 1.33375191585,
+   "model_vd": 68.7498074082,
+   "model_dpgf": -0.240131478213,
+   "index": 1.3266782228749905
   },
   {
    "surface": 6,
@@ -184,7 +184,7 @@
    "radius_mm": null,
    "thickness_mm": 0.0,
    "conic": 0.0,
-   "material": "1.33,64.3",
+   "material": "1.33,68.7",
    "material_catalogue": "AMTIR.AGF",
    "coating": "",
    "semi_diameter_mm": 3.3,
@@ -193,10 +193,10 @@
    "aperture_type": "FloatingAperture",
    "ignored": "False",
    "material_solve": "MaterialModel",
-   "model_nd": 1.33366198818,
-   "model_vd": 64.3118029757,
-   "model_dpgf": -0.190367759374,
-   "index": 1.3266780522020052
+   "model_nd": 1.33375191585,
+   "model_vd": 68.7498074082,
+   "model_dpgf": -0.240131478213,
+   "index": 1.3266782228749905
   },
   {
    "surface": 7,
@@ -205,7 +205,7 @@
    "radius_mm": null,
    "thickness_mm": null,
    "conic": 0.0,
-   "material": "1.33,64.3",
+   "material": "1.33,68.7",
    "material_catalogue": "AMTIR.AGF",
    "coating": "",
    "semi_diameter_mm": 3.3,
@@ -214,10 +214,10 @@
    "aperture_type": "None",
    "ignored": "False",
    "material_solve": "MaterialModel",
-   "model_nd": 1.33366198818,
-   "model_vd": 64.3118029757,
-   "model_dpgf": -0.190367759374,
-   "index": 1.3266780522020052
+   "model_nd": 1.33375191585,
+   "model_vd": 68.7498074082,
+   "model_dpgf": -0.240131478213,
+   "index": 1.3266782228749905
   }
  ],
  "flagged_ignored_in_file": []

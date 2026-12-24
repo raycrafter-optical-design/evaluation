@@ -66,8 +66,8 @@ visible is for using the objective backwards) in two bands that meet at 0.78 um,
 
 The water was refitted (above), so this run replaces the one of 2026-12-06, which is retired at
 every date (`progress/retired.json`) and moves to `superseded/` when the new run is made.
-RayCrafter expects, at the pin, the same numbers as before except the ray slopes at the image:
-"Rays at the image, ray by ray: slope" below 1e-6 at 0.91, 0.92 and 0.93 um (predicted at most
-about 2.6e-7 from the glass's residual against RayCrafter's water, +2.07e-7, -6.41e-7 and
-+4.26e-7). A slope that stays near 2.5e-6 means the finding of #272 (the model glass, not the
-surrogate) is wrong.
+Result: Zemax's run finished on 2026-12-24 ("No step failed"). At the pin (84d04087), "Rays at the image, ray by
+ray: slope" is 7.4e-08 at 0.91 um, 2.3e-07 at 0.92 um (worst over the five fields) and 1.5e-07
+at 0.93 um, below the 1e-6 that counts as a pass and within the predicted 2.6e-7 (before:
+2.46e-06 and 2.57e-06 at 0.91 and 0.93 um). Every row matches (15 of 15). The old run is in
+`superseded/2026-12-06_settings_changed/`.
