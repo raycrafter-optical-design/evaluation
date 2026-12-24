@@ -1437,15 +1437,21 @@ def with_apertures(row: dict, details: Path, bench: Bench, index: int) -> None:
 
 
 def compare_galvo(bench: Bench, design_dir: Path) -> dict:
-    """The galvo scan, with a beam at the equivalent angle for each galvo angle."""
+    """The galvo scan, with a beam at the equivalent angle for each galvo angle.
+
+    Each beam is round across itself (``round_across_beam``): Zemax's galvo file defines its
+    beam as ENPD from infinity, round before the flat galvo mirror, and RayCrafter's own galvo
+    import (``zmx_galvo``) does the same. A beam round on the pupil plane is 1/cos(angle) wider
+    in one direction at the equivalent angle, which made the RMS spot up to 0.44 % low (#269).
+    """
     folder = zemax.reference_folder(design_dir) / GALVO_SYSTEM
     numbers = zemax.read_table(folder / "configurations.csv")
     seen: dict[float, dict] = {row["galvo_angle_deg"]: row for row in numbers}
     angles = sorted(angle for angle in seen if angle >= 0)
     bench.remove_fields(list(range(1, len(bench.fields))))
-    bench.set_field(0, angle_deg=equivalent_angle_deg(angles[0]))
+    bench.set_field(0, angle_deg=equivalent_angle_deg(angles[0]), round_across_beam=True)
     for angle in angles[1:]:
-        bench.add_field(angle_deg=equivalent_angle_deg(angle))
+        bench.add_field(angle_deg=equivalent_angle_deg(angle), round_across_beam=True)
     summary = bench.summary()
     rows = [
         {

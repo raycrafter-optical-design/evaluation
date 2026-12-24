@@ -764,3 +764,36 @@ def test_the_fields_written_into_a_copy_of_a_file_replace_its_own_as_zemax_is_gi
         compare_raycrafter.with_fields_y(text.replace("VDXN 0", "VDXN 0.2"), [0.0, 1.0], True)
     with pytest.raises(ValueError, match="not angles"):
         compare_raycrafter.with_fields_y(text.replace("FTYP 0", "FTYP 1"), [0.0, 1.0], True)
+
+
+def test_equivalent_galvo_beams_are_round_across_the_beam(monkeypatch, tmp_path):
+    # Zemax's galvo beam is ENPD from infinity: round across itself, as RayCrafter's own galvo
+    # import makes it. Round on the pupil plane it is 1/cos wider at the equivalent angle, which
+    # made the RMS spot up to 0.44 % low (evaluation #269).
+    zemax_configurations(monkeypatch, [configuration(0.0, 0.0), configuration(8.0, 19.4)])
+    made = []
+
+    class Bench:
+        fields = [SimpleNamespace(angle_deg=0.0)]
+
+        def remove_fields(self, indices):
+            pass
+
+        def set_field(self, index, **changes):
+            made.append(changes)
+
+        def add_field(self, **changes):
+            made.append(changes)
+
+        def summary(self):
+            return SimpleNamespace(
+                chief_ray_image_mm=[(0.0, 0.0), (0.0, 19.4)], rms_spot_radius_um=[0.0, 19.4]
+            )
+
+        def psf(self, index):
+            return SimpleNamespace(rms_wavefront_waves=0.05)
+
+    compare_raycrafter.compare_galvo(Bench(), tmp_path)
+
+    assert len(made) == 2
+    assert all(changes["round_across_beam"] is True for changes in made)

@@ -21,6 +21,12 @@ RESULTS = {
 }
 
 
+def rim_results(difference):
+    mtf = {"tangential": difference, "sagittal": 0.001}
+    field = {"field": 2.0, "mtf": mtf, "pupil_mapping_residual": 0.0093}
+    return {"field_unit": "deg", "fields": [field]}
+
+
 def row(label="MTF (one wavelength), every field", result="partial", delta=0.0101):
     return {
         "label": label,
@@ -48,11 +54,13 @@ def test_a_difference_the_shortcut_fully_explains_is_a_match_tagged_zemax_shortc
 
 
 def test_a_difference_the_shortcut_only_partly_explains_keeps_its_verdict():
-    # fold_clipping_mirror: a rim cuts the pupil, and forced it only falls to 0.0069, over 0.005
-    [annotated] = linear_mapping.annotate_rows([row()], "fold_clipping_mirror", RESULTS)
+    # cut_cone_object_point: a rim cuts the pupil, and forced it only falls to 0.0054, over 0.005
+    [annotated] = linear_mapping.annotate_rows(
+        [row(delta=0.0067)], "cut_cone_object_point", rim_results(0.0067)
+    )
 
     assert annotated["result"] == "partial" and "route" not in annotated and "flag" not in annotated
-    assert "from 0.0156 to 0.0069" in summary_of(annotated["note"])
+    assert "from 0.0067 to 0.0054" in summary_of(annotated["note"])
     assert is_improvable(annotated)
 
 
@@ -69,7 +77,7 @@ def test_a_row_that_moved_since_it_was_verified_is_not_route_c():
 def test_only_the_closed_designs_are_route_c():
     explained = {d for d in linear_mapping.FORCED_MAPPING if linear_mapping.is_explained(d)}
     assert "fold_one_away" in explained and "asphere_AL2550G" in explained
-    assert not explained & {"fold_clipping_mirror", "cut_cone_object_point"}
+    assert not explained & {"cut_cone_object_point"}
     assert "finite_object_distortion" not in explained  # its worst field is a sampling artefact
 
 
@@ -94,11 +102,6 @@ def test_the_visible_note_is_short():
 
 def test_a_difference_grown_past_the_one_tested_has_no_note():
     # raycrafter #558 moved the fold designs' MTF (evaluation #260): the test of evaluation #141,
-    # "from 0.0156 to 0.0069", was of another row, whatever its kind.
-    def results(difference):
-        mtf = {"tangential": difference, "sagittal": 0.001}
-        field = {"field": 2.0, "mtf": mtf, "pupil_mapping_residual": 0.0093}
-        return {"field_unit": "deg", "fields": [field]}
-
-    assert "0.0156" in linear_mapping.note_for("fold_clipping_mirror", results(0.0156))
-    assert linear_mapping.note_for("fold_clipping_mirror", results(0.050)) == ""
+    # "from 0.0067 to 0.0054", was of another row, whatever its kind.
+    assert "0.0067" in linear_mapping.note_for("cut_cone_object_point", rim_results(0.0067))
+    assert linear_mapping.note_for("cut_cone_object_point", rim_results(0.050)) == ""

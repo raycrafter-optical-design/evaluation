@@ -4531,11 +4531,11 @@
     },
     "rms_spot_mm": {
      "zemax": 0.015117208809156858,
-     "raycrafter": 0.015114817253540353
+     "raycrafter": 0.015117208809159252
     },
     "rms_wavefront_waves": {
      "zemax": 0.07293014190632592,
-     "raycrafter": 0.07363802854424148
+     "raycrafter": 0.07366048341487211
     },
     "equivalent_angle_deg": 1.414177660951948
    },
@@ -4558,11 +4558,11 @@
     },
     "rms_spot_mm": {
      "zemax": 0.015497580828237071,
-     "raycrafter": 0.015488133842734045
+     "raycrafter": 0.015497580828240421
     },
     "rms_wavefront_waves": {
      "zemax": 0.07482551499637632,
-     "raycrafter": 0.07550604895799692
+     "raycrafter": 0.07559318258889189
     },
     "equivalent_angle_deg": 2.82813986744283
    },
@@ -4585,11 +4585,11 @@
     },
     "rms_spot_mm": {
      "zemax": 0.01612928169995616,
-     "raycrafter": 0.016108493600402708
+     "raycrafter": 0.016129281699958763
     },
     "rms_wavefront_waves": {
      "zemax": 0.07801705775178949,
-     "raycrafter": 0.07866591128794076
+     "raycrafter": 0.07885178289173089
     },
     "equivalent_angle_deg": 4.241670935281773
    },
@@ -4612,11 +4612,11 @@
     },
     "rms_spot_mm": {
      "zemax": 0.017006894245332627,
-     "raycrafter": 0.016971177812675473
+     "raycrafter": 0.01700689424533461
     },
     "rms_wavefront_waves": {
      "zemax": 0.08253717290940585,
-     "raycrafter": 0.0831711274775474
+     "raycrafter": 0.08347592713954503
     },
     "equivalent_angle_deg": 5.654554720574264
    },
@@ -4639,11 +4639,11 @@
     },
     "rms_spot_mm": {
      "zemax": 0.018119606332972014,
-     "raycrafter": 0.018066497615685653
+     "raycrafter": 0.018119606332975925
     },
     "rms_wavefront_waves": {
      "zemax": 0.08840667669651205,
-     "raycrafter": 0.08907228238312548
+     "raycrafter": 0.08949645922851635
     },
     "equivalent_angle_deg": 7.066574389261594
    },
@@ -4666,11 +4666,11 @@
     },
     "rms_spot_mm": {
      "zemax": 0.01944951683184752,
-     "raycrafter": 0.019378253696608262
+     "raycrafter": 0.019449516831849853
     },
     "rms_wavefront_waves": {
      "zemax": 0.09562596570562758,
-     "raycrafter": 0.09640804753713968
+     "raycrafter": 0.09692646021896538
     },
     "equivalent_angle_deg": 8.477512185929957
    },
@@ -4693,11 +4693,11 @@
     },
     "rms_spot_mm": {
      "zemax": 0.020970926891005746,
-     "raycrafter": 0.020883227138511207
+     "raycrafter": 0.020970926891011068
     },
     "rms_wavefront_waves": {
      "zemax": 0.10417933941528326,
-     "raycrafter": 0.10520884436664564
+     "raycrafter": 0.10576546252620816
     },
     "equivalent_angle_deg": 9.887149201653878
    },
@@ -4720,11 +4720,11 @@
     },
     "rms_spot_mm": {
      "zemax": 0.022651258962711845,
-     "raycrafter": 0.022552293418821524
+     "raycrafter": 0.02265125896272296
     },
     "rms_wavefront_waves": {
      "zemax": 0.11405918292055717,
-     "raycrafter": 0.11551850204871024
+     "raycrafter": 0.11602352068491127
     },
     "equivalent_angle_deg": 11.295265140641167
    }
