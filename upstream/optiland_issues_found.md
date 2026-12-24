@@ -720,17 +720,17 @@ On main this raises `ValueError: Surface 1: glass SF5 is not in the GCAT catalog
 
 **Repro and fix:** [`repro_zemax_ignored_surface.py`](repro_zemax_ignored_surface.py); [`patches/zemax_ignored_surface.master.patch`](patches/zemax_ignored_surface.master.patch), `.0.6.3.patch`.
 
-## 29. The afocal wavefront (`afocal=True`) has the opposite sign to Zemax's and to the default's — CONFIRMED against Zemax
+## 29. Rays from an object at infinity are launched backwards when the entrance pupil is in front of the launch plane — CONFIRMED against Zemax, cause located
 
-**Tracked in:** [#96](https://github.com/raycrafter-optical-design/evaluation/issues/96) (together with entry 30).
+**Tracked in:** [#96](https://github.com/raycrafter-optical-design/evaluation/issues/96) (together with entry 30). Until 2026-12-24 this entry read "the afocal wavefront has the opposite sign", which was the symptom.
 
-**Upstream:** not filed. [#866](https://github.com/optiland/optiland/issues/866) is about `PlanarReference.path_length` with near-parallel rays, and does not name the sign.
+**Upstream:** not filed; no duplicate found (2026-12-24). [#915](https://github.com/optiland/optiland/issues/915), fixed by [#916](https://github.com/optiland/optiland/pull/916), is the same problem for a finite object.
 
-**Symptom:** `relay_custom_spha`, on axis: with `afocal=True` Optiland's OPD of Zemax's 331 rays is minus Zemax's (afocal image space) to 2e-7 waves, and its 37 Zernike coefficients likewise to 1e-7. On every other design the default (sphere) wavefront has Zemax's sign.
+**Symptom:** `relay_custom_spha`, on axis: with `afocal=True` Optiland's OPD of Zemax's 331 rays is minus Zemax's (afocal image space) to 2e-7 waves, and its 37 Zernike coefficients likewise to 1e-7. Ray positions and slopes are right.
 
-**Repro:** `upstream/repro_afocal_wavefront.py`: the marginal ray's OPD is 26.5347 waves in Zemax and -26.5347 from Optiland.
+**Cause:** the rays start one entrance pupil diameter in front of the lens. With the stop beyond a focus, the entrance pupil can be further in front than that, and `ParaxialRayAimer` sends each ray back towards it, with N = -1. The ray is on the right line, but its optical path is negative. The sign of `PlanarReference` is right.
 
-**Cause:** not located; `wavefront/reference_geometry.py`, the sign of `PlanarReference.path_length` against `SphericalReference.path_length`, is where to look.
+**Repro and fix:** [`repro_backward_launch.py`](repro_backward_launch.py) (0.7.1 and `master` a89fcbe0), [`repro_afocal_wavefront.py`](repro_afocal_wavefront.py); [`patches/backward_launch.master.patch`](patches/backward_launch.master.patch). With the patch the marginal ray's OPD is +26.5347 waves, as in Zemax.
 
 ## 30. The default wavefront is wrong where the exit pupil is at the image — CONFIRMED against Zemax (cause not located)
 
@@ -739,6 +739,8 @@ On main this raises `ValueError: Surface 1: glass SF5 is not in the GCAT catalog
 **Upstream:** not searched beyond "afocal wavefront" and "telecentric".
 
 **Symptom:** the same system, whose stop is its image: `paraxial.XPL()` is 0, and the default chief-ray reference gives a marginal OPD of 28.93 waves where Zemax (24.1.3, whether or not the image space is afocal) gives 26.53. RMS wavefront 8.35 against 7.66 waves; Zernikes out by up to 0.80 waves. A reference sphere of radius zero means nothing; Zemax in effect refers to a plane.
+
+**With entry 29 fixed** this becomes -28.93 waves: the backward launch hid that the sign is wrong here too. So the default stays a Fail until this is fixed as well.
 
 **Repro:** `upstream/repro_afocal_wavefront.py`.
 

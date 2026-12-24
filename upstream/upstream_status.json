@@ -201,16 +201,16 @@
   },
   "29": {
    "status": "unfiled",
-   "note": "Draft ready; cause not located.",
+   "note": "Issue draft and fix ready; cause located.",
    "found": "2026-12-02",
    "complexity": "high",
    "importance": "medium",
-   "name": "afocal wavefront sign",
+   "name": "rays launched backwards",
    "kind": "optics"
   },
   "30": {
    "status": "unfiled",
-   "note": "Draft ready; cause not located.",
+   "note": "Separate from 29; no draft, cause not located.",
    "found": "2026-12-02",
    "complexity": "high",
    "importance": "medium",
