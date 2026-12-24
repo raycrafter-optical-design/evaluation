@@ -135,7 +135,7 @@ for unf in (False, True):
 
 ---
 
-## 3. Paraxial (thin) lens is not aberration-free off-axis: big spurious RMS WFE, near-zero Strehl — CONFIRMED (cause not located)
+## 3. Paraxial (thin) lens is not aberration-free off-axis: big spurious RMS WFE, near-zero Strehl — CONFIRMED (cause located)
 
 **Seen again** (`paraxial_excitation_chamber`, against OpticStudio 24.1.3): behind a paraxial lens, telecentric, the wavefront on axis agrees with Zemax to 2e-4 waves; at a 5 mm image height Optiland (0.6.3, `strategy="centroid"`) gives 3.56 waves RMS against Zemax's 0.146. The default strategy refuses the system (exit pupil at infinity), which is also upstream [#1110](https://github.com/optiland/optiland/issues/1110), closed 2026-11-10, after 0.6.3; not tried on `main` here.
 
@@ -143,7 +143,7 @@ for unf in (False, True):
 
 **Seen again** (`scan_and_tube_lens_20240508`, Zemax run 6, ideal 12.5 mm objective at NA 0.58, behind a fold so issue 2 also applies): Optiland's OPD differs from Zemax's by 0.05 waves on axis and 12.7, 26.2, 40.4 and 86.1 waves at 1, 2, 3 and 6 deg; RMS wavefront 8.50 against 0.0665 waves and Strehl 0.0017 against 0.797 at 6 deg.
 
-**Upstream:** [#1248](https://github.com/optiland/optiland/issues/1248), taken by the maintainer (2026-11-26); our proposed fix posted there 2026-11-29.
+**Upstream:** [#1248](https://github.com/optiland/optiland/issues/1248) (ours), and [PR #1484](https://github.com/optiland/optiland/pull/1484) (ours), open since 2026-12-24. The maintainer accepted the approach: `V` from a paraxial trace, `a` from each ray's own slope. With the PR the repro gives 0 at every field, and Optiland's OPD is within 0.113 waves RMS of Zemax's at 10° on SMOD4.5 (46.2 on `master`), and 0.031 on axis (0.008 on `master`; the beam there is aberrated).
 
 This is the issue that currently blocks the RMS-wavefront-vs-field and Strehl-vs-field requirements.
 
@@ -884,7 +884,7 @@ Also: the *Seidel coefficients, sizes* row fails because of the r^4 term (entry 
 
 **Tracked in:** [#51](https://github.com/raycrafter-optical-design/evaluation/issues/51) (a comment on [optiland#1248](https://github.com/optiland/optiland/issues/1248)).
 
-**Upstream:** part of [optiland#1248](https://github.com/optiland/optiland/issues/1248) (ours), acknowledged and taken by the maintainer (2026-11-26). Our comment on the medium case is drafted, not yet posted there. Same on main.
+**Upstream:** part of [optiland#1248](https://github.com/optiland/optiland/issues/1248) (ours), fixed by [PR #1484](https://github.com/optiland/optiland/pull/1484) (ours), open since 2026-12-24. With the PR the repro gives 0 waves RMS in water and the MTF of the lens in air (0.39).
 
 **Symptom:** `ThinLensInteractionModel` bends rays with the indices either side but adds `f - sqrt(h^2 + f^2)`, the path for air, so an f = 100 mm ideal lens with water behind it gives 0.31 waves RMS on axis and an FFT MTF of 0.003 at half the cutoff (0.39 in air).
 

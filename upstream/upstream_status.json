@@ -15,7 +15,7 @@
   },
   "3": {
    "status": "accepted",
-   "note": "#1248 taken by the maintainer (2026-11-26); our proposed fix is posted there.",
+   "note": "Our report #1248, fix accepted by the maintainer; our PR #1484 is open (2026-12-24).",
    "name": "ideal-lens path off axis",
    "kind": "optics"
   },
@@ -327,7 +327,7 @@
   },
   "44": {
    "status": "accepted",
-   "note": "Part of #1248, taken by the maintainer (2026-11-26). Our note on the medium case is drafted, not yet posted there.",
+   "note": "Part of our report #1248, accepted by the maintainer; our PR #1484 is open (2026-12-24) and covers it.",
    "found": "2026-12-04",
    "complexity": "low",
    "importance": "medium",

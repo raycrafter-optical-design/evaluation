@@ -1,0 +1,455 @@
+diff --git a/docs/developers_guide/interaction_models.rst b/docs/developers_guide/interaction_models.rst
+index 321f831a..fcd3a115 100644
+--- a/docs/developers_guide/interaction_models.rst
++++ b/docs/developers_guide/interaction_models.rst
+@@ -24,6 +24,8 @@ ThinLensInteractionModel
+ 
+ The `ThinLensInteractionModel` is used for paraxial surfaces. It simplifies the surface to an ideal thin lens with a given focal length.
+ 
++A refracting thin lens adds the optical path that turns the arriving wave into a perfect one, at every field, object distance and refractive index. That path depends on the wave and not only on the ray height: its vergence comes from a paraxial trace of the surfaces before the lens, and its direction from the slope of each ray. A reflecting thin lens adds the path that is exact for collimated light on axis in air.
++
+ AbbeLensInteractionModel
+ ------------------------
+ 
+diff --git a/optiland/interactions/thin_lens_interaction_model.py b/optiland/interactions/thin_lens_interaction_model.py
+index 37be4fad..f6dea737 100644
+--- a/optiland/interactions/thin_lens_interaction_model.py
++++ b/optiland/interactions/thin_lens_interaction_model.py
+@@ -11,15 +11,72 @@ from __future__ import annotations
+ from typing import TYPE_CHECKING
+ 
+ import optiland.backend as be
++from optiland._epoch import epoch_memo
+ from optiland.interactions.base import BaseInteractionModel
++from optiland.materials.base import _uniform_scalar
++from optiland.paraxial_path import (
++    _power_follows_travel_direction,
++    build_paraxial_path,
++)
++from optiland.rays.paraxial_rays import ParaxialRays
+ 
+ if TYPE_CHECKING:
+     # pragma: no cover
++    from optiland._types import BEArray
+     from optiland.coatings import BaseCoating
++    from optiland.rays import RealRays
+     from optiland.scatter import BaseBSDF
+     from optiland.surfaces import Surface
+ 
+ 
++def _wave_path(
++    ax: BEArray, ay: BEArray, vergence: BEArray, x: BEArray, y: BEArray
++) -> BEArray:
++    """Path of a perfect wave across the lens plane, from its value at the vertex.
++
++    The rays of the wave have the slopes ``(ax + vergence * x, ay + vergence * y)``.
++    The form is finite and exact for a plane wave (``vergence = 0``).
++
++    Args:
++        ax: Slope in x of the wave at the lens vertex.
++        ay: Slope in y of the wave at the lens vertex.
++        vergence: Change of the slope per unit of height.
++        x: The x coordinates on the lens.
++        y: The y coordinates on the lens.
++
++    Returns:
++        The geometric path, to be multiplied by the refractive index.
++    """
++    at_point = be.sqrt((ax + vergence * x) ** 2 + (ay + vergence * y) ** 2 + 1)
++    at_vertex = be.sqrt(ax**2 + ay**2 + 1)
++    return (vergence * (x**2 + y**2) + 2 * (ax * x + ay * y)) / (at_point + at_vertex)
++
++
++def _light_path_to(surface: Surface) -> list[Surface]:
++    """The surfaces the light meets, from the object to ``surface`` inclusive.
++
++    The steps of a sequence are views that link to the step before them. A
++    sequence can omit the object, but its rays still start there.
++
++    Args:
++        surface: The last surface of the path.
++
++    Returns:
++        The surfaces, in the order of travel.
++    """
++    path = [surface]
++    while (step := getattr(path[0], "previous_view", None)) is not None:
++        path.insert(0, step)
++
++    first = getattr(path[0], "base_surface", path[0])
++    chain = [first]
++    while chain[0].previous_surface is not None:
++        chain.insert(0, chain[0].previous_surface)
++    if first is path[0]:
++        return chain[:-1] + path
++    return [chain[0]] + (path[1:] if chain[0] is first else path)
++
++
+ class ThinLensInteractionModel(BaseInteractionModel):
+     """Interaction model for a thin lens."""
+ 
+@@ -54,9 +111,10 @@ class ThinLensInteractionModel(BaseInteractionModel):
+     def interact_real_rays(self, rays):
+         """Interacts the rays with the surface by either reflecting or refracting
+ 
+-        Note that phase is added assuming a thin lens as a phase
+-        transformation. A cosine correction is applied for rays propagating
+-        off-axis. This correction is equivalent to the ray z direction cosine.
++        The path that a refracting lens adds turns the arriving spherical or
++        plane wave into the perfect wave that leaves the lens, for every field,
++        object distance and medium. A reflecting lens adds the path that is
++        exact for collimated light on axis in air.
+ 
+         Args:
+             rays: The rays.
+@@ -65,14 +123,16 @@ class ThinLensInteractionModel(BaseInteractionModel):
+             RealRays: The refracted rays.
+ 
+         """
+-        # A zero-power lens adds no phase; inf - inf would destroy the OPD.
+-        if not be.isinf(self.f):
+-            h2 = rays.x**2 + rays.y**2
+-            rays.opd = rays.opd + self.f - be.copysign(be.sqrt(h2 + self.f**2), self.f)
+-
+         n1, n2 = self._real_indices(rays)
+         if self.is_reflective:
+             n2 = n1
++            # A zero-power lens adds no phase; inf - inf would destroy the OPD.
++            if not be.isinf(self.f):
++                h2 = rays.x**2 + rays.y**2
++                path = self.f - be.copysign(be.sqrt(h2 + self.f**2), self.f)
++                rays.opd = rays.opd + path
++        else:
++            rays.opd = rays.opd + self._refracted_path(rays, n1, n2)
+         # Capture this surface's incident direction, not a previous bend's.
+         rays.normalize()
+         rays.L0, rays.M0, rays.N0 = (
+@@ -112,6 +172,93 @@ class ThinLensInteractionModel(BaseInteractionModel):
+         # Scatter must also act on the outgoing ray rather than be overwritten.
+         return self._apply_coating_and_bsdf(rays, nx=0, ny=0, nz=1)
+ 
++    def _refracted_path(self, rays: RealRays, n1: BEArray, n2: BEArray) -> BEArray:
++        """Optical path that the refracting lens adds to each ray.
++
++        A ray does not carry the vergence of its wave, so the vergence comes
++        from a paraxial trace. The slope of the wave at the vertex then follows
++        from the slope of the ray itself, so each ray is independent of the
++        others. For a perfect wave, all rays give the same slope.
++
++        Args:
++            rays: The incident rays, in the local frame of the lens.
++            n1: Refractive index before the lens.
++            n2: Refractive index after the lens.
++
++        Returns:
++            The optical path, zero at the lens vertex.
++        """
++        x, y = rays.x, rays.y
++        # One element is enough for one wavelength, and gives the same bits.
++        wavelength = _uniform_scalar(rays.w)
++        vergence = self._incident_vergence(rays.w if wavelength is None else wavelength)
++        # Slopes per unit of travel, so a beam along local -z needs no other case.
++        ax = rays.L / be.abs(rays.N) - vergence * x
++        ay = rays.M / be.abs(rays.N) - vergence * y
++
++        # The lens bends optical slopes: n2 * s2 = n1 * s1 - (x, y) / f.
++        ratio = n1 / n2
++        vergence_out = (n1 * vergence - 1 / self.f) / n2
++        return n2 * _wave_path(
++            ratio * ax, ratio * ay, vergence_out, x, y
++        ) - n1 * _wave_path(ax, ay, vergence, x, y)
++
++    @epoch_memo()
++    def _incident_vergence(self, wavelength: float | BEArray) -> BEArray:
++        """Vergence at the lens of the wave from the axial object point.
++
++        This is the slope per unit of height of a paraxial ray, traced through
++        the surfaces before the lens. It is positive for a diverging wave and
++        zero for collimated light. Without an object at a finite distance, the
++        light is collimated before the first surface.
++
++        Args:
++            wavelength: One wavelength, or one for each ray, in micrometers.
++
++        Returns:
++            The vergence, for one wavelength or for each ray.
++        """
++        surfaces = _light_path_to(self.parent_surface)
++        path = build_paraxial_path(surfaces)
++        positions = be.ravel(path.axial_positions)
++
++        # Two rays per wavelength: a grating deflects both, and their difference
++        # leaves only the vergence.
++        w = be.as_array_1d(wavelength)
++        one, zero = be.ones_like(w), be.zeros_like(w)
++        ray, reference = be.concatenate([one, zero]), be.concatenate([zero, zero])
++        # None if the first surface is not an object: it then acts on the light.
++        infinite_object = getattr(surfaces[0], "is_infinite", None)
++        finite_object = infinite_object is False
++        height, slope = (reference, ray) if finite_object else (ray, reference)
++        rays = ParaxialRays(height, slope, reference, be.concatenate([w, w]))
++
++        start = 1 if infinite_object else 0
++        for k, surface in enumerate(surfaces):
++            if k > start:
++                model = surface.material_pre.propagation_model
++                distance = positions[k] - positions[k - 1]
++                rays.y, rays.u = model.paraxial_transfer(rays.y, rays.u, distance)
++            if start <= k < len(surfaces) - 1:
++                # Each surface refracts in its own frame, whose z axis can point
++                # against the unfolded axis.
++                sign = (
++                    path.parity_before[k]
++                    if _power_follows_travel_direction(surface)
++                    else path.orientation_sign[k]
++                )
++                rays.u = sign * rays.u
++                rays = surface.interaction_model.interact_paraxial_rays(rays)
++                rays.u = sign * rays.u
++
++        count = len(w)
++        height = rays.y[:count] - rays.y[count:]
++        slope = rays.u[:count] - rays.u[count:]
++        # At an image of the object the vergence is infinite. The path tends to
++        # zero there, which a very large vergence gives too.
++        height = be.where(height == 0, 1e-12, height)
++        return path.parity_before[-1] * slope / height
++
+     def interact_paraxial_rays(self, rays):
+         """Traces paraxial rays through the surface.
+ 
+diff --git a/tests/test_thin_lens_interaction_model.py b/tests/test_thin_lens_interaction_model.py
+index 77c755fb..d41f5106 100644
+--- a/tests/test_thin_lens_interaction_model.py
++++ b/tests/test_thin_lens_interaction_model.py
+@@ -13,6 +13,7 @@ from optiland.materials import IdealMaterial
+ from optiland.optic import Optic
+ from optiland.rays import ParaxialRays, RealRays
+ from optiland.surfaces import Surface
++from optiland.wavefront import Wavefront
+ 
+ from .utils import assert_allclose
+ 
+@@ -422,3 +423,222 @@ class TestThinLensInteractionModel:
+         data = surface.interaction_model.to_dict()
+         data["material_pre"] = None
+         assert surface.interaction_model.from_dict(data, None)
++
++
++WAVELENGTH = 0.85
++
++
++def ideal_lens_system(
++    object_distance=be.inf,
++    image_distance=12.5,
++    n_image=1.0,
++    focal_length=12.5,
++    stop_distance=0.0,
++    field=("angle", 5.0),
++):
++    """An ideal lens behind the stop, with a field on axis and one off axis."""
++    lens = Optic()
++    lens.surfaces.add(index=0, thickness=object_distance)
++    lens.surfaces.add(index=1, thickness=stop_distance, is_stop=True)
++    lens.surfaces.add(
++        index=2,
++        surface_type="paraxial",
++        f=focal_length,
++        thickness=image_distance,
++        material=IdealMaterial(n_image),
++    )
++    lens.surfaces.add(index=3)
++    lens.set_aperture(aperture_type="EPD", value=4.0)
++    lens.fields.set_type(field_type=field[0])
++    lens.fields.add(y=0)
++    lens.fields.add(y=field[1])
++    lens.wavelengths.add(value=WAVELENGTH, is_primary=True)
++    return lens
++
++
++def rms_wavefront(lens, field):
++    """RMS wavefront error in waves."""
++    wavefront = Wavefront(lens, num_rays=8, distribution="hexapolar")
++    opd = be.to_numpy(wavefront.get_data(field, WAVELENGTH).opd)
++    return float(opd.std())
++
++
++def singlet_and_ideal_lens():
++    """An aberrated, dispersive singlet that leaves a converging beam."""
++    lens = Optic()
++    lens.surfaces.add(index=0, thickness=60.0)
++    lens.surfaces.add(index=1, radius=30.0, thickness=4.0, material="N-SF11")
++    lens.surfaces.add(index=2, radius=-40.0, thickness=5.0, is_stop=True)
++    lens.surfaces.add(index=3, surface_type="paraxial", f=20.0, thickness=10.0)
++    lens.surfaces.add(index=4)
++    lens.set_aperture(aperture_type="EPD", value=6.0)
++    lens.fields.set_type(field_type="object_height")
++    lens.fields.add(y=0)
++    lens.fields.add(y=3)
++    lens.wavelengths.add(value=WAVELENGTH, is_primary=True)
++    return lens
++
++
++class TestRefractedPath:
++    """An ideal lens images every object point without wavefront error."""
++
++    @pytest.mark.parametrize("field", [(0, 0), (0, 1)], ids=["axis", "off_axis"])
++    @pytest.mark.parametrize("stop_distance", [0.0, 12.5, 30.0])
++    def test_collimated_light(self, stop_distance, field, set_test_backend):
++        lens = ideal_lens_system(stop_distance=stop_distance)
++        assert rms_wavefront(lens, field) < 1e-5
++
++    @pytest.mark.parametrize("field", [(0, 0), (0, 1)], ids=["axis", "off_axis"])
++    def test_finite_object(self, field, set_test_backend):
++        lens = ideal_lens_system(25.0, 25.0, field=("object_height", 2.0))
++        assert rms_wavefront(lens, field) < 1e-5
++
++    @pytest.mark.parametrize("field", [(0, 0), (0, 1)], ids=["axis", "off_axis"])
++    def test_image_in_a_medium(self, field, set_test_backend):
++        lens = ideal_lens_system(image_distance=12.5 * 1.33, n_image=1.33)
++        assert rms_wavefront(lens, field) < 1e-5
++
++    @pytest.mark.parametrize("focal_length", [12.5, -12.5])
++    def test_collimated_light_on_axis_in_air_is_unchanged(
++        self, focal_length, set_test_backend
++    ):
++        """On axis in air the path is f - sqrt(r^2 + f^2), with the sign of f."""
++        lens = ideal_lens_system(focal_length=focal_length)
++        height = be.linspace(-2.0, 2.0, 9)
++        zero = be.zeros_like(height)
++        one = be.ones_like(height)
++        rays = RealRays(
++            height, 0.5 * height, zero, zero, zero, one, one, WAVELENGTH * one
++        )
++        lens.surfaces[2].interaction_model.interact_real_rays(rays)
++
++        r2 = height**2 + (0.5 * height) ** 2
++        root = be.copysign(be.sqrt(r2 + focal_length**2), be.array(focal_length))
++        assert_allclose(rays.opd, focal_length - root, rtol=0, atol=1e-13)
++
++    @pytest.mark.parametrize("field", [(0, 0), (0, 1)], ids=["axis", "off_axis"])
++    @pytest.mark.parametrize("rx", [math.pi / 2, -math.pi / 2])
++    def test_finite_object_after_a_fold(self, rx, field, set_test_backend):
++        """The vergence keeps its sign after a mirror, for both lens mounts."""
++        lens = Optic()
++        lens.surfaces.add(index=0, x=0.0, y=0.0, z=-20.0)
++        lens.surfaces.add(
++            index=1, x=0.0, y=0.0, z=0.0, rx=math.pi / 4, material="mirror"
++        )
++        lens.surfaces.add(
++            index=2,
++            surface_type="paraxial",
++            f=12.5,
++            is_stop=True,
++            x=0.0,
++            y=5.0,
++            z=0.0,
++            rx=rx,
++        )
++        lens.surfaces.add(index=3, x=0.0, y=30.0, z=0.0, rx=rx)
++        lens.set_aperture(aperture_type="EPD", value=4.0)
++        lens.fields.set_type(field_type="object_height")
++        lens.fields.add(y=0)
++        lens.fields.add(y=1)
++        lens.wavelengths.add(value=WAVELENGTH, is_primary=True)
++
++        model = lens.surfaces[2].interaction_model
++        assert_allclose(model._incident_vergence(WAVELENGTH), 1 / 25.0)
++        assert rms_wavefront(lens, field) < 1e-5
++
++    def test_vergence_matches_the_paraxial_trace(self, set_test_backend):
++        lens = singlet_and_ideal_lens()
++        y, u = lens.paraxial.trace_generic(0.0, 0.01, -60.0, WAVELENGTH)
++        vergence = lens.surfaces[3].interaction_model._incident_vergence(WAVELENGTH)
++        assert_allclose(vergence, u[2] / y[3])
++
++    def test_each_ray_is_independent(self, set_test_backend):
++        """Tracing a ray alone or in a bundle of two colors gives one path."""
++        lens = singlet_and_ideal_lens()
++        height = be.array([0.1, 0.4, 0.8, -0.6])
++        wavelengths = be.array([0.5, 0.85, 0.5, 0.85])
++        zero, one = be.zeros_like(height), be.ones_like(height)
++        slope = be.sin(height / 60.0), be.cos(height / 60.0)
++
++        def trace(pick):
++            rays = RealRays(
++                zero[pick],
++                zero[pick],
++                zero[pick] - 60.0,
++                zero[pick],
++                slope[0][pick],
++                slope[1][pick],
++                one[pick],
++                wavelengths[pick],
++            )
++            return be.to_numpy(lens.surfaces.trace(rays).opd)
++
++        together = trace(slice(None))
++        alone = [trace(slice(k, k + 1))[0] for k in range(4)]
++        assert_allclose(together, alone, rtol=0, atol=1e-12)
++
++    def test_lens_at_an_intermediate_image(self, set_test_backend):
++        """The vergence is infinite at a field lens, and the path stays finite."""
++        lens = Optic()
++        lens.surfaces.add(index=0, thickness=be.inf)
++        lens.surfaces.add(
++            index=1, surface_type="paraxial", f=20.0, thickness=20.0, is_stop=True
++        )
++        lens.surfaces.add(index=2, surface_type="paraxial", f=10.0, thickness=20.0)
++        lens.surfaces.add(index=3, surface_type="paraxial", f=10.0, thickness=20.0)
++        lens.surfaces.add(index=4)
++        lens.set_aperture(aperture_type="EPD", value=4.0)
++        lens.fields.set_type(field_type="angle")
++        lens.fields.add(y=0)
++        lens.fields.add(y=3)
++        lens.wavelengths.add(value=WAVELENGTH, is_primary=True)
++        assert rms_wavefront(lens, (0, 0)) < 1e-5
++        assert rms_wavefront(lens, (0, 1)) < 1e-5
++
++    @pytest.mark.parametrize("steps", [[0, 1, 2, 3], [1, 2, 3]])
++    def test_sequence_with_a_finite_object(self, steps, set_test_backend):
++        """A sequence sees the object of its base optic, also if it omits it."""
++        lens = ideal_lens_system(25.0, 25.0, field=("object_height", 2.0))
++        sequence = lens.add_sequence("imaging", steps)
++        model = sequence.surfaces[-2].interaction_model
++        assert_allclose(model._incident_vergence(WAVELENGTH), 1 / 25.0)
++
++        rays = lens.trace(0.0, 1.0, WAVELENGTH, 6, "hexapolar")
++        sequenced = sequence.trace(0.0, 1.0, WAVELENGTH, 6, "hexapolar")
++        assert_allclose(sequenced.opd, rays.opd, rtol=0, atol=1e-12)
++
++    def test_second_pass_of_a_sequence(self, set_test_backend):
++        """The second pass sees the lens, then the mirror, before it."""
++        lens = Optic()
++        lens.surfaces.add(index=0, thickness=be.inf)
++        lens.surfaces.add(
++            index=1, surface_type="paraxial", f=25.0, thickness=10.0, is_stop=True
++        )
++        lens.surfaces.add(index=2)
++        lens.set_aperture(aperture_type="EPD", value=4.0)
++        lens.fields.set_type(field_type="angle")
++        lens.fields.add(y=0)
++        lens.wavelengths.add(value=WAVELENGTH, is_primary=True)
++        sequence = lens.add_sequence("double_pass", [0, 1, (2, "reflect"), 1])
++
++        model = sequence.surfaces[-1].interaction_model
++        # The focus is 25 mm from the lens, and the light has travelled 20 mm.
++        assert_allclose(model._incident_vergence(WAVELENGTH), -1 / 5.0)
++
++    def test_surfaces_without_an_object(self, set_test_backend):
++        """The first surface of a bare chain acts on collimated light."""
++        air = IdealMaterial(1.0)
++        first = Surface(
++            None,
++            air,
++            Plane(CoordinateSystem()),
++            interaction_model=ThinLensInteractionModel(None, 20.0, False),
++        )
++        second = Surface(
++            first,
++            air,
++            Plane(CoordinateSystem(z=5.0)),
++            interaction_model=ThinLensInteractionModel(None, 30.0, False),
++        )
++        vergence = second.interaction_model._incident_vergence(WAVELENGTH)
++        assert_allclose(vergence, -1 / 15.0)
