@@ -986,3 +986,19 @@ A model of the f/50 design's sum with the pupil one sample of 128 smaller gives 
 ## 2026-12-24: Zemax's Huygens MTF on eleven designs: ten pass, f/10 is Zemax's sampling (evaluation #260, raycrafter #567)
 **Decision:** no scoring rule or tolerance changed. Ten designs pass (within 0.01, cutoffs within 1 %). `mtf_far_from_focus_f10` does not (0.0144) and reads "Zemax unsure" by the existing rule, as do the two periscopes' MTF rows (0.0063 from the Huygens MTF, whose FFT MTF is 0.105 from it). The filled stop's f-number is recorded as a definition: Zemax's is paraxial. What is left (a filled stop's MTF, 0.0092; the evaluation plane's, 0.0067; one Strehl ratio, 0.017) is under evaluation #275, not explained.
 **Why:** with a finer grid Zemax's f/10 curve went from 0.054 to 0.017 from the exact one, and RayCrafter is within 0.003 of the exact one, so that difference is Zemax's. RayCrafter's paraxial trace gives Zemax's f-numbers to nine digits. Giving every ray the same amplitude, as Zemax's Huygens sum does, halves the periscopes' MTF difference (0.0063 to 0.0034) but not the filled stop's.
+
+## 2026-12-24: US08964096-2's RMS spot at 10.35 deg is RayCrafter's plain-grid fallback (#268)
+**Decision:** the two "RMS spot against field" Partials name raycrafter #568 (kind optics), not the investigation #268.
+**Why:** at 10.35 deg a rim cuts about 3e-6 of the pupil and stops RayCrafter's drawn rim ray, but its lit-pupil grid sees no cut, so it measures on the 65-across plain grid (0.16 % of the area missing), 0.36 % low. A converged Gauss-Legendre sum over RayCrafter's own rays gives Zemax's number to 0.001 % on both designs. A ray stopped in one program only, and Zemax's sampling, are ruled out.
+
+## 2026-12-24: keplerian divergence is a difference of definition (#270)
+**Decision:** the cause of the extra-field divergence row is kind definition; the row stays scored until it has a note naming both definitions and a like-for-like row (the "different definition" rule).
+**Why:** Zemax's afocal RMS spot (RSCE) is the RMS of the projected angles atan(L/N), atan(M/N) about the centroid, Gaussian quadrature 6 x 12; applied to RayCrafter's rays it gives Zemax's numbers to 1e-13, and RayCrafter's angle to the mean direction gives RayCrafter's. Their ratio is the whole difference (0, -0.14, -0.38, -0.72 % at 0 to 1.5 deg). Confirmed by an independent re-run.
+
+## 2026-12-24: sct_8in_f10_flat_corrector's two extra stopped rays are grazing rays (#271)
+**Decision:** cause kind definition (each program places the pupil's edge differently); the row stays Partial pending Rob's choice (design-question on #271).
+**Why:** at 0.25 deg the points px = +-1, py = 0 meet the corrector's 101.6 mm rim 0.67 nm outside in Zemax and 9.5 nm inside in RayCrafter, whose outer ring is at 1 - 1e-7 of the stop (raycrafter #239). Rims are identical; with that factor at 1 the counts agree at both fields. Confirmed by an independent re-run.
+
+## 2026-12-24: Cousa's slopes at 0.91 and 0.93 um come from the model glass for water (#272)
+**Decision:** the slope Partial names raycrafter #569 (kind file), not the surrogate.
+**Why:** Zemax's run used the model glass RayCrafter's `model_glass_for` wrote for water (nd 1.333662, Vd 64.31), which misses RayCrafter's water by -6.9e-6 and +7.2e-6 at 0.91 and 0.93 um. Carrying Zemax's rays into RayCrafter's water predicts the slopes ray by ray and leaves 1.5e-10; the surrogate's fit error is 3e-8 mm at all three wavelengths. A fix needs a new Zemax run of Cousa.

@@ -23,8 +23,8 @@
  "not_working": [
   {
    "what": "RayCrafter: ray slopes at the image (Partial).",
-   "cause": "Not located: only at 0.91 and 0.93 \u00b5m, not at the main wavelength (<a href=\"https://github.com/raycrafter-optical-design/evaluation/issues/272\">evaluation #272</a>).",
-   "ref": "evaluation #272",
+   "cause": "The model glass written for the water in Zemax's run misses RayCrafter's water by 7e-6 at 0.91 and 0.93 \u00b5m (<a href=\"https://github.com/raycrafter-optical-design/raycrafter/issues/569\">raycrafter #569</a>, found in <a href=\"https://github.com/raycrafter-optical-design/evaluation/issues/272\">evaluation #272</a>); correcting for it leaves 1.5e-10.",
+   "ref": "raycrafter #569",
    "rows": {
     "raycrafter": [
      "Rays at the image, ray by ray: slope"

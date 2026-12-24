@@ -21,8 +21,8 @@
  "not_working": [
   {
    "what": "RMS spot against field (Partial).",
-   "cause": "Not located: only the field at 10.35 deg differs (<a href=\"https://github.com/raycrafter-optical-design/evaluation/issues/268\">evaluation #268</a>).",
-   "ref": "evaluation #268",
+   "cause": "RayCrafter falls back to a plain grid of rays, which reads it low, when a rim cuts a sliver of the pupil, as at 10.35 deg (<a href=\"https://github.com/raycrafter-optical-design/raycrafter/issues/568\">raycrafter #568</a>, found in <a href=\"https://github.com/raycrafter-optical-design/evaluation/issues/268\">evaluation #268</a>).",
+   "ref": "raycrafter #568",
    "rows": {
     "raycrafter": [
      "RMS spot against field"

@@ -45,7 +45,7 @@
   },
   {
    "what": "Rays stopped by apertures and mirrors (Partial).",
-   "cause": "Not located: two pupil points that Zemax stops and RayCrafter passes (<a href=\"https://github.com/raycrafter-optical-design/evaluation/issues/271\">evaluation #271</a>).",
+   "cause": "Two grazing rays at 0.25 deg: Zemax stops them under a nanometre outside the corrector's 101.6 mm rim; RayCrafter, whose outer ring sits 1e-7 inside the stop on purpose, passes them just inside (<a href=\"https://github.com/raycrafter-optical-design/evaluation/issues/271\">evaluation #271</a>).",
    "ref": "evaluation #271",
    "rows": {
     "raycrafter": [

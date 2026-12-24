@@ -11,7 +11,7 @@
  "not_working": [
   {
    "what": "Divergence at the extra fields (Partial).",
-   "cause": "Not located; perhaps the definition, as on the main divergence row (<a href=\"https://github.com/raycrafter-optical-design/evaluation/issues/270\">evaluation #270</a>).",
+   "cause": "A different definition: Zemax takes the RMS of the projected angles atan(L/N) and atan(M/N), RayCrafter the angle to the mean direction; on the same rays this is the whole difference (<a href=\"https://github.com/raycrafter-optical-design/evaluation/issues/270\">evaluation #270</a>). Scored until there is a like-for-like row.",
    "ref": "evaluation #270",
    "rows": {
     "raycrafter": [
