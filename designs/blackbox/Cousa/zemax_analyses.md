@@ -30,8 +30,10 @@ The 0.35 mm of SEAWATER after the coverslip stands for the tissue the air object
 it is not an immersion medium. RayCrafter has water (Daimon and Masumura, 20 C), not sea water,
 so, by Rob's decision (2026-12-06), Zemax is given that water: the script sets surfaces 5, 6 and
 7 to a model glass whose index is RayCrafter's at 0.91, 0.92 and 0.93 um, exactly as RayCrafter
-exports water in the designs made in RayCrafter (`model_glass_for`; nd 1.33366, Vd 64.3, dPgF
--0.190), reads every value back and stops if one differs (`zemax_replaced_glass.py`). `run.json`
+exports water in the designs made in RayCrafter (`model_glass_for`; nd 1.33375, Vd 68.75, dPgF
+-0.240, within 6.5e-7 of RayCrafter's water at all three wavelengths since raycrafter #569; the
+run of 2026-12-06 had nd 1.33366, Vd 64.3, dPgF -0.190, which missed it by 7e-6 at 0.91 and
+0.93 um, evaluation #272), reads every value back and stops if one differs (`zemax_replaced_glass.py`). `run.json`
 says so as a warning, and the page says so. Nothing else of the file is changed. Zemax's index of
 the replaced glass at 0.91 to 1.12 um is tabulated (`index_wavelengths_um`, `glass_indices.csv`)
 to check it against RayCrafter's water.
@@ -59,3 +61,13 @@ Not part of this run: it is fitted from rays Zemax traces through the box
 visible is for using the objective backwards) in two bands that meet at 0.78 um, 0.405 to
 0.78 and 0.78 to 1.30 um (0.40 um was refused by the box), a 13 mm radius pupil and fields to
 7 deg (a point 2 mm off the axis is 5.7 deg; the vendor says the scan is usable to 5 deg).
+
+## The run of 2026-12-24 (evaluation #272)
+
+The water was refitted (above), so this run replaces the one of 2026-12-06, which is retired at
+every date (`progress/retired.json`) and moves to `superseded/` when the new run is made.
+RayCrafter expects, at the pin, the same numbers as before except the ray slopes at the image:
+"Rays at the image, ray by ray: slope" below 1e-6 at 0.91, 0.92 and 0.93 um (predicted at most
+about 2.6e-7 from the glass's residual against RayCrafter's water, +2.07e-7, -6.41e-7 and
++4.26e-7). A slope that stays near 2.5e-6 means the finding of #272 (the model glass, not the
+surrogate) is wrong.

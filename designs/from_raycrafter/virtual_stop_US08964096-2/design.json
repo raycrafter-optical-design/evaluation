@@ -16,18 +16,7 @@
  "wavelengths_um": [
   0.587562
  ],
- "lede": "The patent lens US08964096-2 imported and exported again with a virtual stop at its beams' pivot, inside the lens. Zemax pivots the beams there: its chief rays are RayCrafter's to 5e-8 mm. Partial: the RMS spot against field, as for the patent file itself.",
+ "lede": "The patent lens US08964096-2 imported and exported again with a virtual stop at its beams' pivot, inside the lens. Zemax pivots the beams there: its chief rays are RayCrafter's to 5e-8 mm. Every row matches, the RMS spot against field to 0.01 %, as for the patent file itself.",
  "findings": [],
- "not_working": [
-  {
-   "what": "RMS spot against field (Partial).",
-   "cause": "RayCrafter falls back to a plain grid of rays, which reads it low, when a rim cuts a sliver of the pupil, as at 10.35 deg (<a href=\"https://github.com/raycrafter-optical-design/raycrafter/issues/568\">raycrafter #568</a>, found in <a href=\"https://github.com/raycrafter-optical-design/evaluation/issues/268\">evaluation #268</a>).",
-   "ref": "raycrafter #568",
-   "rows": {
-    "raycrafter": [
-     "RMS spot against field"
-    ]
-   }
-  }
- ]
+ "not_working": []
 }

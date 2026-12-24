@@ -1,5 +1,5 @@
 {
- "description": "Comparisons taken out of every score, at every date, because they mean nothing as set up (evaluation_tools/retired.py; evaluation #225, WP3c). quantities: all (the field is gone; with zmx_sha256 and no fields, the whole export; with inserted_surfaces_sha256, the whole Zemax run of a black box with the lenses it hashes, WP3e) or diffraction (its Strehl ratio, PSF and diffraction MTF) or rows (every row of either tool whose title has one of the words in rows; WP3d) or tool (the whole comparison of each tool in tools, on every design of the kind named as design; WP3f). kind: a, a field we added that is not realistic use; b, kept on purpose to test something else.",
+ "description": "Comparisons taken out of every score, at every date, because they mean nothing as set up (evaluation_tools/retired.py; evaluation #225, WP3c). quantities: all (the field is gone; with zmx_sha256 and no fields, the whole export; with inserted_surfaces_sha256 or replaced_glass_sha256, the whole Zemax run of a black box with the lenses it hashes, WP3e) or diffraction (its Strehl ratio, PSF and diffraction MTF) or rows (every row of either tool whose title has one of the words in rows; WP3d) or tool (the whole comparison of each tool in tools, on every design of the kind named as design; WP3f). kind: a, a field we added that is not realistic use; b, kept on purpose to test something else.",
  "retired": [
   {
    "design": "from_zemax/thorlabs_oap_MPD129-G01",
@@ -202,6 +202,14 @@
    "kind": "a",
    "reason": "Optiland cannot read a vendor's Zemax black box (no program other than Zemax can). The surrogate in Optiland tested our ray-transfer plugin inside Optiland: 8 of its 13 Fails were Optiland's paraxial trace skipping our surface (#119), 5 the refused file.",
    "date": "2026-12-23"
+  },
+  {
+   "design": "blackbox/Cousa",
+   "replaced_glass_sha256": "aaeb61c867cdabbd5ff86780d730c2128b03bab05af3f9deea5d92d7bc4b3dda",
+   "quantities": "all",
+   "kind": "a",
+   "reason": "The model glass written for the water in this run (nd 1.333662, Vd 64.3) missed RayCrafter's water by 7e-6 at 0.91 and 0.93 um (raycrafter #569, evaluation #272). Replaced by a refit; the design waits for a new Zemax run.",
+   "date": "2026-12-24"
   }
  ]
 }

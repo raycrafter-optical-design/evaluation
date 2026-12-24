@@ -166,6 +166,19 @@ def test_the_committed_list_names_real_designs_and_fields():
                 for path in runs
             ), f"{case['design']}: no Zemax run with the lenses {case[retired.INSERTED][:8]}"
             continue
+        if retired.REPLACED_GLASS in case:  # a whole run of a black box with a stand-in glass
+            assert "fields" not in case, case["design"]
+            runs = list(folder.glob("Zemax_reference_output/run.json"))
+            runs += list(folder.glob("superseded/*/run.json"))
+            runs += list(folder.glob("superseded/*/Zemax_reference_output/run.json"))
+            assert any(
+                retired.replaced_glass_sha256(
+                    json.loads(path.read_text(encoding="utf-8")).get("settings") or {}
+                )
+                == case[retired.REPLACED_GLASS]
+                for path in runs
+            ), f"{case['design']}: no Zemax run with the glass {case[retired.REPLACED_GLASS][:8]}"
+            continue
         for name in case["fields"]:
             value = retired.field_number(name)
             unit = name.split()[-1]
@@ -444,3 +457,67 @@ def test_a_black_box_page_has_no_optiland_rows_or_counts():
     assert blackbox_page.OPTILAND_NOT_COMPARED in run["html"]
     assert "Optiland against Zemax" not in run["html"]
     assert "<th>Optiland</th>" not in run["html"]  # the side-by-side table: RayCrafter alone
+
+
+def write_glass_run(folder, glass):
+    """A black box's ``Zemax_reference_output/run.json``, made with the stand-in ``glass``."""
+    output = folder / "Zemax_reference_output"
+    output.mkdir(parents=True, exist_ok=True)
+    plan = {"from": "SEAWATER", "surfaces": [5, 6, 7], "to": "water", "reason": "one medium"}
+    settings = {"replaced_glass": plan | glass}
+    (output / "run.json").write_text(json.dumps({"settings": settings}), encoding="utf-8")
+    return retired.replaced_glass_sha256(settings)
+
+
+def test_a_run_made_with_a_stand_in_glass_since_refitted_is_not_scored_at_any_date(
+    tmp_path, monkeypatch
+):
+    # Cousa's water (evaluation #272): the run made with the glass that missed RayCrafter's water
+    # by 7e-6 gives no counts, at any date; the design waits for a run with the refitted glass.
+    from evaluation_tools import progress
+    from evaluation_tools.designs import BLACKBOX
+    from evaluation_tools.pages import blackbox_page, landing
+
+    key = "blackbox/box-in-water"
+    folder = design_dir(tmp_path, key)
+    design = {"name": "box-in-water", "title": "A box in water", "summary": "Water."}
+    (folder / "design.json").write_text(json.dumps(design), encoding="utf-8")
+    old_glass = {"nd": 1.333662, "vd": 64.31, "dpgf": -0.19}
+    new_glass = {"nd": 1.333752, "vd": 68.75, "dpgf": -0.24}
+    old_sha256 = write_glass_run(folder, old_glass)
+    case = {
+        "design": key,
+        retired.REPLACED_GLASS: old_sha256,
+        "quantities": "all",
+        "kind": "a",
+        "reason": "The glass missed the water.",
+        "date": "2026-12-24",
+    }
+    write_list(tmp_path, case)
+    assert retired.run_retired(folder, tmp_path) == case
+
+    monkeypatch.setattr(retired, "entries", lambda root=REPO_ROOT: [case])
+    entry = blackbox_page.build_design(folder, write=False) | {"kind": BLACKBOX}
+    assert "raycrafter_counts" not in entry
+    assert "Awaiting a Zemax run of the changed system." in landing.glance_row_html(entry)
+    assert progress.score(folder) == {}
+    assert retired.still_in_the_run(case, folder)
+
+    # the words of the plan are not in the hash; only the glass Zemax traced is
+    assert write_glass_run(folder, old_glass | {"nd": 1.333662}) == old_sha256
+    write_glass_run(folder, new_glass)
+    assert retired.run_retired(folder) is None
+    assert not retired.still_in_the_run(case, folder)
+
+
+def test_the_refitted_water_of_the_cousa_designs_is_not_retired_and_is_raycrafters():
+    from raycrafter.core.zmx_media import model_glass_for
+
+    nd, vd, dpgf = model_glass_for("water", [0.91, 0.92, 0.93])
+    for name in ("Cousa", "Cousa_wide_field"):
+        folder = REPO_ROOT / "designs" / "blackbox" / name
+        settings = json.loads((folder / "zemax_analyses.json").read_text(encoding="utf-8"))
+        glass = settings["replaced_glass"]
+        assert (glass["nd"], glass["vd"], glass["dpgf"]) == (nd, vd, dpgf), name
+        gone = [case.get(retired.REPLACED_GLASS) for case in retired.for_design(folder)]
+        assert retired.replaced_glass_sha256(settings) not in gone

@@ -16,9 +16,9 @@
    6,
    7
   ],
-  "nd": 1.3336619881797667,
-  "vd": 64.31180297565543,
-  "dpgf": -0.19036775937422235,
+  "nd": 1.3337519158512512,
+  "vd": 68.74980740819277,
+  "dpgf": -0.2401314782129419,
   "to": "RayCrafter's water (Daimon and Masumura, 20 C) as a model glass fitted at 0.91, 0.92 and 0.93 um",
   "reason": "the file's SEAWATER stands for the tissue behind the coverslip, not an immersion medium; Rob chose to give Zemax the water RayCrafter has, so that both use one medium"
  },

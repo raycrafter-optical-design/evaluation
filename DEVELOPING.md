@@ -59,7 +59,7 @@ evaluation_tools/
                            MTF with RayCrafter's and Zemax's two, writes raycrafter_analysis/pop/ (json, plots)
   retired.py               reads progress/retired.json; load_results drops the retired fields and quantities from a
                            design's results wherever they are scored, export_retired a whole superseded export,
-                           run_retired a black box's whole Zemax run made with lenses since replaced,
+                           run_retired a black box's whole Zemax run made with lenses (or a stand-in glass) since replaced,
                            tool_retired a whole tool on a kind of design (the surrogate in Optiland),
                            without_retired_rows the rows retired by a word of their title, and note_html says so
   progress.py              scores the results of every past commit with today's rules, into progress/history.json

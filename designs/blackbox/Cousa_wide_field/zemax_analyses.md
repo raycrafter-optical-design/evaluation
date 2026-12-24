@@ -32,3 +32,10 @@ for 5 deg. Only the per-field files are compared for the overlap.
 **The surrogate is not probed again.** It was sampled to 7 deg (`sample_blackbox.py`,
 `SAMPLED_FIELD_DEG`), so 4 and 5 deg are inside its fitted domain; what was missing is Zemax's own
 answer there to check it against.
+
+## The water was refitted (evaluation #272)
+
+`replaced_glass` is now the refit of raycrafter #569, as in `Cousa` (its nd, Vd and dPgF changed),
+so this design is pending again and its run of 2026-12-13 (the old glass) moves to `superseded/`
+when it is re-run. Do not read the overlap check of `Cousa` against an old run of either design:
+run both, then `python -m evaluation_tools.blackbox.reference_overlap Cousa Cousa_wide_field +3_deg`.
