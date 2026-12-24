@@ -2,7 +2,7 @@
 
 What Zemax is asked for and why. The settings are in `zemax_analyses.json`. A person runs
 `evaluation_tools/from_zemax/make_zemax_reference.py` (`RUN_ZEMAX.md` beside it), which writes
-`Zemax_reference_output/`. Not yet run. This is a probe, not a lens: no page is built for it (no
+`Zemax_reference_output/`. **Run on 2026-12-24** (no failed step, no warning); **passed**: all three checks. This is a probe, not a lens: no page is built for it (no
 `design.json`, like `floating_stop_*`). Its pair is `../configurations_tilted_model_glass_plate/`.
 
 ## The design

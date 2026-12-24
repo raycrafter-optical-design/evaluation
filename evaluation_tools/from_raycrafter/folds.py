@@ -31,7 +31,8 @@ from typing import Any
 
 import matplotlib.pyplot as plt
 from raycrafter import Bench
-from raycrafter.core import mirror_outline, scene
+from raycrafter.core import cage_cubes, mirror_outline, scene
+from raycrafter.core.state_elements import PlacedCubeSection
 from raycrafter.core.zmx_import_surfaces import SOURCE_PLANE_MARKER
 
 from evaluation_tools import plot_style  # noqa: F401 - the site's lettering on every figure
@@ -40,6 +41,7 @@ from evaluation_tools.differences import largest
 from evaluation_tools.from_raycrafter.export_record import fingerprint
 
 MIRROR_TYPE = "fold_mirror"  # of an element in a project file
+CUBE_FACE = "cube_face"  # of an element made by with_cube_openings, never in a project
 BLACK_BOX = "Black Box Lens"  # of a surface in Zemax's system.json
 LAYOUTS_FOLDER = "Zemax_layouts"
 # The comments of an off-axis parabola's two breaks in RayCrafter's export (see the module text).
@@ -152,6 +154,42 @@ def is_open_aperture(element: dict) -> bool:
     )
 
 
+def with_cube_openings(project: dict) -> list[dict]:
+    """The project's elements, each part of a cage cube (raycrafter #450) as the surfaces the
+    export writes for it: a round aperture at each opening, the largest inside its outline, and
+    in front of them the face the light enters, if a medium other than air ends there
+    (raycrafter #552; ``CUBE_FACE``, whose size is not compared)."""
+    elements: list[dict] = []
+    medium = project.get("source_medium") or "air"
+    for element in project["elements"]:
+        if element.get("type") == "cube_section":
+            front_mm = element["front_z_mm"]
+            section = PlacedCubeSection(
+                z=front_mm,
+                part_number=element["part_number"],
+                entry_face=element["entry_face"],
+                roll=element["roll"],
+                holder=element["holder"],
+                turned=element.get("turned", False),
+                from_mm=element.get("from_mm", 0.0),
+                to_mm=element["to_mm"],
+            )
+            if medium.lower() != "air":
+                elements.append({"type": CUBE_FACE, "front_z_mm": front_mm, "diameter_mm": None})
+            elements += [
+                {
+                    "type": "aperture",
+                    "front_z_mm": front_mm + float(depth_mm),
+                    "diameter_mm": 2 * float(radii_mm.min()),
+                }
+                for depth_mm, radii_mm in cage_cubes.section_planes(section)
+            ]
+        else:
+            elements.append(element)
+        medium = element.get("medium_after") or "air"
+    return elements
+
+
 def first_element(project: dict) -> dict | None:
     """The project's first element that is a surface of the file: neither a flat mirror nor an
     open aperture (one with no diameter, which the export leaves out of the file). A curved
@@ -159,7 +197,7 @@ def first_element(project: dict) -> dict | None:
     return next(
         (
             element
-            for element in project["elements"]
+            for element in with_cube_openings(project)
             if not is_flat_mirror(element) and not is_open_aperture(element)
         ),
         None,
@@ -179,17 +217,45 @@ def is_source_stop(surface: dict, project: dict) -> bool:
     """Whether Zemax's first surface only marks where the beam starts: a flat stop in the source
     medium (air unless the project names one, raycrafter #489) as far in front of the first
     element as the project's source is. An obstruction is an element (raycrafter #374): the
-    stop is never on it."""
+    stop is never on it. An aperture may be the stop itself, but its surface then has its
+    opening: a stop with no opening in front of one is the source's (raycrafter #23)."""
     first = first_element(project)
     if "source_z_mm" not in project or first is None:
         return False
     gap_mm = first["front_z_mm"] - project["source_z_mm"]
+    bare_stop_at_aperture = (
+        first["type"] in ("aperture", CUBE_FACE) and surface.get("aperture_type") == "None"
+    )
     return (
         surface["is_stop"]
         and surface["radius_mm"] is None
         and in_source_medium(bool(surface["material"]), project)
-        and (first["type"] in ("lens", "paraxial", "obstruction") or is_curved_mirror(first))
+        and (
+            first["type"] in ("lens", "paraxial", "obstruction")
+            or is_curved_mirror(first)
+            or bare_stop_at_aperture
+        )
         and abs(surface["thickness_mm"] - gap_mm) < 1e-6
+    )
+
+
+def is_source_stop_behind(surface: dict, path_mm: float, project: dict) -> bool:
+    """Whether a surface ``path_mm`` behind the first element only marks the source plane, which
+    the elements so far are in front of (raycrafter #552): a flat stop with no opening."""
+    first = first_element(project)
+    if "source_z_mm" not in project or first is None:
+        return False
+    return (
+        surface["is_stop"]
+        and surface["radius_mm"] is None
+        and not surface["material"]
+        and surface.get("aperture_type") == "None"
+        and path_mm > 0
+        and abs(first["front_z_mm"] + path_mm - project["source_z_mm"]) < 1e-6
+        and not any(
+            abs(element["front_z_mm"] - project["source_z_mm"]) < 1e-6
+            for element in with_cube_openings(project)
+        )
     )
 
 
@@ -292,7 +358,9 @@ def straight_path(system: dict, project: dict) -> tuple[list[dict], list[dict], 
             # The written gap reaches the parent's vertex plane; the path's ends at P.
             point = oap_point_mm(between, number + 1)
             thickness = math.dist(point, surface["global_vertex_mm"])
-        if is_oap_stop(between, number):
+        if surfaces and is_source_stop_behind(surface, z - surfaces[0]["z_mm"], project):
+            surfaces[-1]["thickness_mm"] += thickness
+        elif is_oap_stop(between, number):
             pass  # not an element: its gap (to P) is counted in z
         elif surface["material"] == "MIRROR" and surface["radius_mm"] is not None:
             # A curved mirror: a surface met with the sign in front of it; the light goes back.

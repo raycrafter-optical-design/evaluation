@@ -2,7 +2,8 @@
 
 What Zemax is asked for and why. The settings are in `zemax_analyses.json`. A person runs
 `evaluation_tools/from_zemax/make_zemax_reference.py` (`RUN_ZEMAX.md` beside it), which writes
-`Zemax_reference_output/`. Not yet run.
+`Zemax_reference_output/`. **Run on 2026-12-24** (no failed step, no warning); **passed**: chief rays, rays
+stopped and the three round-trip rows match. The MTF differs (evaluation #275), which the pass rule does not cover.
 
 ## The design
 

@@ -105,9 +105,11 @@ def editor_as_reported(text: str) -> list[dict]:
     found = {}
     for row in configurations.rows:
         second = row.second_number if row.operand == "PRAM" else 0
+        # Zemax's API counts fields and wavelengths from 0, its file from 1.
+        first = row.first_number - (row.operand in ("XFIE", "YFIE", "WAVE"))
         entry = found.setdefault(
             row.target,
-            {"operand": row.operand, "parameters": [row.first_number, second], "values": []},
+            {"operand": row.operand, "parameters": [first, second], "values": []},
         )
         cell = row.value_text if row.operand == "GLSS" else f"{row.value:.8E}"
         entry["values"].append(cell)

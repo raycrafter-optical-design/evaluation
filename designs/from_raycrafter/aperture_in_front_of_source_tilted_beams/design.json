@@ -3,7 +3,7 @@
  "group": "stops_clipping",
  "title": "An aperture in front of the source plane clipping tilted beams",
  "summary": "A 3 mm aperture at z = 12 mm, the source plane 8 mm behind it and a Thorlabs AC254-100-A at z = 40 mm, under collimated 4 mm beams of 550 nm light at 0, 4 and 8 degrees; the image at the best focus. The aperture narrows every beam, and cuts the 8 degree one on its side too.",
- "tests": "An aperture in front of the source plane (raycrafter #552, from #561's review): the bench clips the rays carried back to it, as Zemax clips them coming from the object. RayCrafter's import used to leave such an aperture out, so every ray got through; it now keeps it in front of the source plane. Which rays get through, and where they land, are compared for the export and for RayCrafter's import of it.",
+ "tests": "An aperture in front of the source plane (raycrafter #552): the bench clips the rays carried back to it, as Zemax clips them coming from the object. RayCrafter's import used to leave such an aperture out, so every ray got through; it now keeps it in front of the source plane. Which rays get through, and where they land, are compared for the export and for RayCrafter's import of it.",
  "raycrafter_issues": [
   552
  ],
@@ -12,7 +12,31 @@
  "wavelengths_um": [
   0.55
  ],
- "lede": "An aperture in front of the source plane cuts tilted beams, the steepest most. Zemax must stop the same rays as the bench, and so must RayCrafter's import of the exported file (raycrafter #552).",
+ "lede": "An aperture in front of the source plane cuts tilted beams, the steepest most. Zemax stops the same rays as the bench and as RayCrafter's import of the exported file: 162, 163 and 193 of 331 (raycrafter #552). The MTF and Strehl ratio are Partial (evaluation #275).",
  "findings": [],
- "compare_zmx_round_trip": true
+ "compare_zmx_round_trip": true,
+ "not_working": [
+  {
+   "what": "RayCrafter: f-number.",
+   "cause": "Zemax divides the focal length by the beam as set (25.0), RayCrafter by the light that gets through (33.3). The focal length matches.",
+   "name": "f-number of a beam that apertures cut",
+   "kind": "definition",
+   "rows": {
+    "raycrafter": [
+     "Focal length and f-number"
+    ]
+   }
+  },
+  {
+   "what": "RayCrafter: MTF (Partial).",
+   "cause": "Not located. RayCrafter's MTF is up to 0.0155 from Zemax's FFT MTF; part of it came with raycrafter #558 (<a href=\"https://github.com/raycrafter-optical-design/evaluation/issues/275\">evaluation #275</a>).",
+   "ref": "evaluation #275",
+   "rows": {
+    "raycrafter": [
+     "MTF (one wavelength), every field",
+     "MTF (all wavelengths), every field"
+    ]
+   }
+  }
+ ]
 }

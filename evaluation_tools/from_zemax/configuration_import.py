@@ -65,6 +65,9 @@ FOCAL_LENGTH_TOLERANCE = 1e-4
 # Zemax's saved copy writes every value to 13 significant figures, so each configuration of it
 # imports to the numbers of the file Zemax was given to rounding (mm, degrees, um).
 SAVED_COPY_SAME = 1e-9
+# Zemax's API gives the field or wavelength of these rows counted from 0; its own saved file counts
+# from 1 (seen in the run of 2026-12-24: XFIE [1, 0] is the file's "XFIE 2").
+COUNTED_FROM_ZERO = ("XFIE", "YFIE", "WAVE")
 # A tilted plate's paraxial focal length is not a quantity either program defines well: Zemax's
 # and RayCrafter's are those of the system with the plate straight. Shown, not scored.
 FOCAL_LENGTH_SCORED = {"configurations_two_lenses": True}
@@ -282,6 +285,8 @@ def saved_copy_check(zmx: Path, output: Path) -> dict[str, Any]:
     rows = []
     for operand in reported:
         first, second = (int(value) for value in operand["parameters"])
+        if operand["operand"] in COUNTED_FROM_ZERO:
+            first += 1
         for configuration, cell in enumerate(operand["values"], start=1):
             read = [
                 row

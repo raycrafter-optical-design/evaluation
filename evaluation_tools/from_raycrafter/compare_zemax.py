@@ -262,7 +262,11 @@ def project_surfaces(project: dict) -> list[dict[str, Any]]:
     it; a flat mirror is no surface here (take it out first, ``folds.without_flat_mirrors``).
     """
     rows: list[dict[str, Any]] = []
-    elements = [element for element in project["elements"] if not folds.is_open_aperture(element)]
+    elements = [
+        element
+        for element in folds.with_cube_openings(project)
+        if not folds.is_open_aperture(element)
+    ]
     for number, element in enumerate(elements):
         last = number == len(elements) - 1
         next_z = project["image_z_mm"] if last else entry_z_mm(elements[number + 1])
@@ -284,7 +288,7 @@ def project_surfaces(project: dict) -> list[dict[str, Any]]:
         conics = [each.get("conic", 0.0) for each in own]
         # A part with a size for each face (a catalogue objective's surfaces, raycrafter #318)
         # is exported with those sizes; a face without one has the part's clear diameter.
-        if element.get("rectangle_mm"):
+        if element.get("rectangle_mm") or element.get("type") == folds.CUBE_FACE:
             # Zemax's semi-diameter of a rectangular lens is the circle round its corners. A
             # rectangular window or aperture has no diameter in the project (raycrafter #23).
             semi_diameters = [None] * len(own)

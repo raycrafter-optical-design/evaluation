@@ -12,6 +12,19 @@
  "wavelengths_um": [
   0.5876
  ],
- "lede": "Awaiting a Zemax run. A rectangular aperture and a rectangular glass block, each exported as SQAP: Zemax must cut the beam where RayCrafter does. The expected numbers are in zemax_analyses.md.",
- "findings": []
+ "lede": "A rectangular aperture and a rectangular glass block, each exported as SQAP. Zemax cuts the beam where RayCrafter does: the same 366 of 469 rays are stopped on the axis and 381 at 8 degrees, and rays, MTF and Strehl ratio match. Only the f-number differs, by definition: 3.33 in Zemax, 6.91 in RayCrafter.",
+ "findings": [],
+ "not_working": [
+  {
+   "what": "RayCrafter: f-number.",
+   "cause": "Zemax divides the focal length by the beam as set (3.33), RayCrafter by the circle with the area of the light that gets through (6.91). The focal length matches.",
+   "name": "f-number of a beam that apertures cut",
+   "kind": "definition",
+   "rows": {
+    "raycrafter": [
+     "Focal length and f-number"
+    ]
+   }
+  }
+ ]
 }

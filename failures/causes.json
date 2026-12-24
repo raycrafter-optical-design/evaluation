@@ -23,6 +23,7 @@
   "evaluation #270": {"name": "divergence of an afocal telescope's light", "kind": "under investigation"},
   "evaluation #271": {"name": "pupil points stopped in one program only", "kind": "under investigation"},
   "evaluation #272": {"name": "black-box ray slopes at the other wavelengths", "kind": "under investigation"},
+  "evaluation #275": {"name": "MTF and Strehl ratio of the source-plane designs", "kind": "under investigation"},
   "evaluation #243": {"name": "Zemax's Huygens Strehl ratio far from focus", "kind": "zemax"},
   "raycrafter #199": {"name": "Strehl and wavefront behind a fast ideal objective", "kind": "under investigation"},
   "raycrafter #236": {"name": "Zemax's Huygens PSF does not conserve energy", "kind": "zemax"},

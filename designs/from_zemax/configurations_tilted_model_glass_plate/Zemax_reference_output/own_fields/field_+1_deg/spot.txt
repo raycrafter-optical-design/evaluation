@@ -1,0 +1,22 @@
+Listing of Spot Diagram Data
+
+File : configurations_tilted_model_glass_plate.zmx
+Title: 
+Date : 24/12/2026
+Configuration 1 of 3
+
+Angle in degrees
+Image units: Millimeters
+Reference  : Centroid
+Reference  : Centroid
+Surface    : Image
+Wavelength : Monochromatic at 0.55 µm
+
+                              	X                	Y
+Field coordinate  :	  0.00000000E+00	  1.00000000E+00
+Image coordinate  :	 -2.29392435E-17	  1.62480606E+00
+RMS Spot Radius   :	  1.41549998E+00 µm
+RMS Spot X Size   :	  9.90009121E-01 µm
+RMS Spot Y Size   :	  1.01169271E+00 µm
+Max Spot Radius   :	  2.46496361E+00 µm
+
