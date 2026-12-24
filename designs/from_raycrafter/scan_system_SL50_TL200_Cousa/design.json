@@ -12,5 +12,65 @@
  "export_leaves_out": [
   "- which lenses form an assembly (they come back as separate lenses)",
   "- the shape of scanner mirrors' plates (each is written as the rectangle that holds it)"
+ ],
+ "raycrafter_issues": [
+  575
+ ],
+ "lede": "Two galvos and three black boxes (the TL200-2P2 turned round), 11 scan positions. At the seven where RayCrafter has light, the rays that get through in both match Zemax's to 1e-7 mm and the RMS spot to a tenth of a percent: the Forward TL200 box is the turned-round surrogate. <strong>The four corners fail</strong>: Zemax traces light there, RayCrafter's SL50-2P2 surrogate none (<a href=\"https://github.com/raycrafter-optical-design/raycrafter/issues/575\">raycrafter #575</a>).<!--more-->Zemax's box has no field limit written in it: at the corners 82 to 84 of 331 pupil points get through (about 27 % of its pupil, 42 % on the axis), with a Strehl ratio of 0.357 to 0.358 and an RMS spot of 4.4 to 4.6 um of its own rays. RayCrafter's lit positions have a Strehl ratio of 0.23 to 0.28 against Zemax's Huygens 0.20 to 0.23 (Zemax's own Strehl numbers differ by 0.098 on the axis: Zemax unsure). MTF and Zernike terms Fail (<a href=\"https://github.com/raycrafter-optical-design/evaluation/issues/303\">evaluation #303</a>), the f-number is a definition (stop against beam), and Zemax's RMS-against-field steps aborted (<a href=\"https://github.com/raycrafter-optical-design/evaluation/issues/294\">evaluation #294</a>).",
+ "not_working": [
+  {
+   "what": "The four corner scan positions (-10, -10), (-10, 10), (10, -10), (10, 10) (Fail).",
+   "cause": "The corner beam meets the SL50-2P2 at 14.11 deg and its surrogate is fitted to 13.80 deg, so every ray is outside the fit and is not traced on. Zemax's box has no such limit and traces light at all four (<a href=\"https://github.com/raycrafter-optical-design/raycrafter/issues/575\">raycrafter #575</a>).",
+   "ref": "raycrafter #575",
+   "rows": {
+    "raycrafter": [
+     "Scan positions: RayCrafter traces light at every one"
+    ]
+   }
+  },
+  {
+   "what": "Zemax's RMS-against-field steps aborted (Fail).",
+   "cause": "Zemax's RMS operands trace the whole pupil without the apertures, and 162 of the 331 rays on the axis are ones it cannot trace (an ErrorCode), so the sweep gives up, as in the three other runs that have such rays (<a href=\"https://github.com/raycrafter-optical-design/evaluation/issues/294\">evaluation #294</a>). The three steps are skipped from now on; no other number is affected.",
+   "ref": "evaluation #294",
+   "rows": {
+    "raycrafter": [
+     "Zemax reads the aperture, fields, wavelength and afocal setting that were meant"
+    ]
+   }
+  },
+  {
+   "what": "Focal length and f-number (Fail).",
+   "cause": "Zemax's Image Space F/# is the focal length over its stop (7.35 mm, 1.5 times the 4.9 mm beam); RayCrafter's is over the beam: 0.6808 x 1.5 = 1.0212, RayCrafter's number.",
+   "name": "f-number of a Gaussian beam in a wider stop",
+   "kind": "definition",
+   "rows": {
+    "raycrafter": [
+     "Focal length and f-number"
+    ]
+   }
+  },
+  {
+   "what": "Ray slope at the image (Partial, 3.1e-7).",
+   "cause": "The three surrogates are fits to the vendors' boxes: the Cousa's alone leaves 2.3e-7 in ray slope on its own page, where the surrogate limit (1e-6) applies. The bench is held to the tighter limit of a design made in RayCrafter.",
+   "name": "black box surrogate's fit",
+   "kind": "file",
+   "rows": {
+    "raycrafter": [
+     "Rays at the image, ray by ray: slope"
+    ]
+   }
+  },
+  {
+   "what": "MTF (Fail, 0.072 from Zemax's FFT MTF) and Zernike terms (Fail).",
+   "cause": "Not known. Zemax's own Strehl numbers differ by 0.098 here and its Zernike fit is of a pupil the mirror plate clips (<a href=\"https://github.com/raycrafter-optical-design/evaluation/issues/303\">evaluation #303</a>).",
+   "ref": "evaluation #303",
+   "rows": {
+    "raycrafter": [
+     "MTF (one wavelength), every field",
+     "MTF (all wavelengths), every field",
+     "Zernike terms Z2 to Z21 (Zernike Standard)"
+    ]
+   }
+  }
  ]
 }

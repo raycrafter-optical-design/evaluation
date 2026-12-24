@@ -1046,13 +1046,17 @@ class Comparison:
             if stops_rays_at(spot, traced, pattern_size):
                 # The same rays in both programs: RayCrafter's launched at Zemax's pupil points
                 # (raycrafter #231); Zemax's hexapolar rings do not meet a rim that cuts the cone.
+                # Where Zemax's pupil is not RayCrafter's (a Gaussian beam on a scanner), the
+                # points are mapped into RayCrafter's (``scanned_pupil``).
+                mapped = scanned_pupil.mapped_points(self.bench, index, self.system, traced)
                 result["raycrafter_at_zemax_pupil_points"] = rms_spot_at_pupil_points(
                     self.bench,
                     index,
-                    traced["px"],
-                    traced["py"],
+                    traced["px"] if mapped is None else mapped[0],
+                    traced["py"] if mapped is None else mapped[1],
                     hexapolar_weights(traced["px"], traced["py"]),
                     through(traced),
+                    None if mapped is None else mapped[2],
                 )
             fine = fine_rms_spot(self.bench, index)
             result["raycrafter_fine_rms_spot_mm"], result["raycrafter_fine_rms_pattern"] = fine
@@ -1182,9 +1186,19 @@ class Comparison:
             try:
                 # RayCrafter's rays at Zemax's own pupil points: the same rays, nothing interpolated
                 # (evaluation #111). Zemax's points are 0.02 apart and RayCrafter's 0.05.
-                ours = ray_fan_at_pupil_points(
-                    self.bench, index, pupil, sagittal=name == "Sagittal"
+                # Where Zemax's pupil is wider than RayCrafter's (a Gaussian beam on a scanner),
+                # its axis is mapped into RayCrafter's (``scanned_pupil``).
+                mapped = scanned_pupil.fan_at_zemax_pupil(
+                    self.bench, index, self.system, pupil, name == "Sagittal"
                 )
+                ours = ray_fan_at_pupil_points(
+                    self.bench,
+                    index,
+                    pupil if mapped is None else mapped[0],
+                    sagittal=name == "Sagittal",
+                )
+                if mapped is not None:
+                    ours = np.where(mapped[1], ours, np.nan)  # beyond RayCrafter's reach: stopped
                 if not traced.any() and not np.isfinite(ours).any():
                     blocked.append(name.lower())
                     continue

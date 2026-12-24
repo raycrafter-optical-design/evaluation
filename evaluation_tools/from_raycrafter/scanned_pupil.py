@@ -41,10 +41,16 @@ def zemax_pupil_over_beam(system: dict, light: Any) -> float | None:
 
 
 def raycrafter_pupil(
-    state: Any, light: Any, system: dict, pupil_x: np.ndarray, pupil_y: np.ndarray
+    state: Any,
+    light: Any,
+    system: dict,
+    pupil_x: np.ndarray,
+    pupil_y: np.ndarray,
+    even_if_same: bool = False,
 ) -> tuple[np.ndarray, np.ndarray, np.ndarray] | None:
     """Zemax's normalised pupil points in RayCrafter's normalised pupil (``launch_rays``), and
-    which of them are within RayCrafter's reach; None where the two pupils are the same.
+    which of them are within RayCrafter's reach; None where the two pupils are the same (unless
+    ``even_if_same``: the points are then Zemax's own, and RayCrafter's rays are launched at them).
 
     Zemax's point ``(px, py)`` is ``ratio * (px, py)`` beam radii from the beam's centre
     (``ratio`` its pupil over the beam). RayCrafter's pupil reaches ``launch_window`` radii
@@ -59,7 +65,7 @@ def raycrafter_pupil(
         return None
     window = scanners.launch_window(state, light)
     across, along = window if window is not None else (1.0, 1.0)
-    if max(abs(ratio - across), abs(ratio - along)) < SAME:
+    if max(abs(ratio - across), abs(ratio - along)) < SAME and not even_if_same:
         return None
     x, y = ratio * np.asarray(pupil_x, dtype=float), ratio * np.asarray(pupil_y, dtype=float)
     if window is not None:
@@ -73,18 +79,33 @@ def raycrafter_pupil(
     return x, y, inside
 
 
-def rays_at_zemax_points(
+def mapped_points(
     bench: Bench, field_index: int, system: dict, traced: dict[str, np.ndarray]
+) -> tuple[np.ndarray, np.ndarray, np.ndarray] | None:
+    """Zemax's pupil points (``traced["px"]``, ``["py"]``) in RayCrafter's normalised pupil, and
+    which of them it reaches (``raycrafter_pupil``); None where the two pupils are the same."""
+    state = evaluated_state(bench.state())
+    return raycrafter_pupil(state, state.fields[field_index], system, traced["px"], traced["py"])
+
+
+def rays_at_zemax_points(
+    bench: Bench,
+    field_index: int,
+    system: dict,
+    traced: dict[str, np.ndarray],
+    even_if_same: bool = False,
 ) -> dict[str, Any] | None:
     """RayCrafter's rays launched at Zemax's pupil points (``traced["px"]``, ``["py"]``), where
-    the two pupils differ (``raycrafter_pupil``); None where they do not.
+    the two pupils differ (``raycrafter_pupil``); None where they do not, unless ``even_if_same``
+    (for a field whose spot RayCrafter has refitted to the opening, so that its pattern is no
+    longer Zemax's grid).
 
     Returns ``rays`` (``(n, 4)``: x, y, dx/dz, dy/dz at the image, NaN where stopped) and
     ``through`` (bool, a point outside RayCrafter's reach counting as stopped).
     """
     state = evaluated_state(bench.state())
     light = state.fields[field_index]
-    mapped = raycrafter_pupil(state, light, system, traced["px"], traced["py"])
+    mapped = raycrafter_pupil(state, light, system, traced["px"], traced["py"], even_if_same)
     if mapped is None:
         return None
     x, y, inside = mapped
@@ -104,6 +125,34 @@ def rays_at_zemax_points(
         rays_out[rows, 3] = positions[:, 3] / positions[:, 4]
         through[rows] = kept
     return {"rays": rays_out, "through": through}
+
+
+def fan_at_zemax_pupil(
+    bench: Bench, field_index: int, system: dict, pupil: np.ndarray, sagittal: bool
+) -> tuple[np.ndarray, np.ndarray] | None:
+    """Where Zemax's ray fan points are in RayCrafter's normalised pupil, and which are within
+    RayCrafter's reach; None where the two pupils are the same.
+
+    Zemax's fan axis runs to the edge of its (widened) pupil, RayCrafter's to its own reach
+    (``raycrafter_pupil``). The fan stays along its axis: if the mapping turns it (a scanner
+    whose tilt is not along y), a ``ValueError`` says so, as ``ray_fan_at_pupil_points`` does.
+    """
+    state = evaluated_state(bench.state())
+    light = state.fields[field_index]
+    pupil = np.asarray(pupil, dtype=float)
+    zeros = np.zeros_like(pupil)
+    mapped = raycrafter_pupil(
+        state, light, system, *((pupil, zeros) if sagittal else (zeros, pupil))
+    )
+    if mapped is None:
+        return None
+    x, y, inside = mapped
+    along, off = (x, y) if sagittal else (y, x)
+    if np.abs(off).max(initial=0.0) > 1e-9:
+        raise ValueError(
+            "RayCrafter's pupil is turned against Zemax's: the fan is not along an axis"
+        )
+    return along, inside
 
 
 def pair_at_zemax_points(

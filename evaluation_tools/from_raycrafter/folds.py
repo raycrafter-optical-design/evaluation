@@ -404,6 +404,21 @@ def half_sizes_mm(mirror: dict) -> tuple[float, float]:
     return (along, across) if sideways else (across, along)
 
 
+def first_surface_z_mm(surfaces: list[dict]) -> float:
+    """The distance along the path (mm) from which the mirrors' places are measured: that of
+    RayCrafter's first element.
+
+    Normally Zemax's first surface of ``straight_path``. When a vendor's black box is the first
+    element, the export writes the plane of the box's back aperture in front of it as a surface
+    of its own (a flat placeholder, 37.8 mm in front of the SL50-2P2, between the scanner's two
+    mirrors). That plane is no element of the design: RayCrafter's black box starts at the box
+    surface behind it, so the distances are measured from there.
+    """
+    if len(surfaces) > 1 and surfaces[0]["type"] != BLACK_BOX and surfaces[1]["type"] == BLACK_BOX:
+        return surfaces[1]["z_mm"]
+    return surfaces[0]["z_mm"]
+
+
 def compare_mirrors(
     project: dict, system: dict, layouts: dict | None, layouts_note: str = ""
 ) -> dict[str, Any]:
@@ -429,8 +444,9 @@ def compare_mirrors(
     first = first_element(project)
     if first is None or not surfaces:
         raise ValueError("no surface but flat mirrors: nothing to measure their places from")
+    reference_z_mm = first_surface_z_mm(surfaces)
     positions = [
-        abs((mine["front_z_mm"] - first["front_z_mm"]) - (their["z_mm"] - surfaces[0]["z_mm"]))
+        abs((mine["front_z_mm"] - first["front_z_mm"]) - (their["z_mm"] - reference_z_mm))
         for mine, their in zip(ours, theirs)
     ]
     result: dict[str, Any] = {"count": len(ours), "position_worst_difference_mm": max(positions)}

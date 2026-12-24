@@ -140,3 +140,17 @@ def test_a_gap_the_exporter_put_on_the_mirror_goes_to_the_surface_in_front() -> 
     surfaces, _, _ = folds.straight_path(system, PROJECT)
 
     assert surfaces[1]["thickness_mm"] == 160.0
+
+
+def test_mirrors_are_measured_from_the_black_box_not_the_plane_in_front_of_it() -> None:
+    # The export writes the box's back aperture plane (37.8 mm in front of a Thorlabs SL50-2P2,
+    # between a scanner's two mirrors) as a flat surface before the box; RayCrafter's black
+    # box starts behind it (the scan_system_SL50_TL200_Cousa bench: the mirrors were 37.84 mm off).
+    plane = {"type": "Standard", "z_mm": 19.8}
+    box = {"type": folds.BLACK_BOX, "z_mm": 57.6}
+    lens = {"type": "Standard", "z_mm": 5.0}
+
+    assert folds.first_surface_z_mm([plane, box, plane]) == 57.6
+    assert folds.first_surface_z_mm([box, plane]) == 57.6
+    assert folds.first_surface_z_mm([lens, plane]) == 5.0
+    assert folds.first_surface_z_mm([lens]) == 5.0
