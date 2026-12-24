@@ -864,11 +864,6 @@ def list_plan(design_dir: Path, settings: dict[str, Any]) -> None:
                     if pop.get("array_width_pupil_diameters")
                     else ""
                 )
-                + (
-                    f", image grid binned {pop['bin_pixels']} x {pop['bin_pixels']}"
-                    if pop.get("bin_pixels", 1) > 1
-                    else ""
-                )
                 + ": pop/field_<n>_irradiance.csv.gz (or alone, on a design already run: --only pop)"
             )
             continue

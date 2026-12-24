@@ -336,39 +336,19 @@ def test_a_finite_object_system_that_zemax_calls_invalid_is_recorded_and_the_oth
 
 
 # ---------------------------------------------------------------------------------- POP ---
-def test_the_pop_plan_checks_the_array_width_and_the_binning():
+def test_the_pop_plan_checks_the_array_width():
     plan = zemax_pop.pop_plan(
-        {
-            "pop": {
-                "fields": [1],
-                "sampling": 2048,
-                "array_width_pupil_diameters": 14,
-                "bin_pixels": 4,
-            }
-        }
+        {"pop": {"fields": [1], "sampling": 2048, "array_width_pupil_diameters": 14}}
     )
-    assert plan["array_width_pupil_diameters"] == 14 and plan["bin_pixels"] == 4
-    plain = zemax_pop.pop_plan({"pop": {"fields": [1]}})
-    assert plain["array_width_pupil_diameters"] is None and plain["bin_pixels"] == 1
-    for bad in (
-        {"fields": [1], "array_width_pupil_diameters": 0.5},
-        {"fields": [1], "bin_pixels": 3},  # 1024 is not a multiple of 3
-        {"fields": [1], "bin_pixels": 0},
-    ):
+    assert plan == {"fields": [1], "sampling": 2048, "array_width_pupil_diameters": 14}
+    assert zemax_pop.pop_plan({"pop": {"fields": [1]}})["array_width_pupil_diameters"] is None
+    for bad in (0.5, True, "14"):
         with pytest.raises(SystemExit):
-            zemax_pop.pop_plan({"pop": bad})
+            zemax_pop.pop_plan({"pop": {"fields": [1], "array_width_pupil_diameters": bad}})
 
 
-def test_binning_a_grid_keeps_its_power_and_moves_its_first_pixel_to_the_first_blocks_centre():
-    values = np.arange(16, dtype=float).reshape(4, 4)
-    binned = zemax_pop.bin_grid(values, 2)
-    assert binned.tolist() == [[2.5, 4.5], [10.5, 12.5]]
-    assert binned.mean() == values.mean()
-    with pytest.raises(ValueError):
-        zemax_pop.bin_grid(values, 3)
-
-
-def test_a_binned_pop_grid_is_written_with_the_binned_pixel_size(tmp_path):
+def test_a_pop_grid_is_written_whole_as_zemax_gives_it(tmp_path):
+    """Never binned: averaging blocks of pixels would lower the MTF worked out from the grid."""
     from evaluation_tools import pop_mtf
 
     grid = SimpleNamespace(
@@ -384,21 +364,13 @@ def test_a_binned_pop_grid_is_written_with_the_binned_pixel_size(tmp_path):
     )
     results = SimpleNamespace(NumberOfDataGrids=1, GetDataGrid=lambda index: grid)
     run = SimpleNamespace(wavelength=1, path=lambda relative: tmp_path / relative)
-    zemax_pop.write_irradiance(run, "field_1_irradiance.csv.gz", results, 1, bin_pixels=2)
+    zemax_pop.write_irradiance(run, "field_1_irradiance.csv.gz", results, 1)
     values, header = pop_mtf.read_irradiance(tmp_path / "field_1_irradiance.csv.gz")
-    assert values.tolist() == [[2.5, 4.5], [10.5, 12.5]]
-    assert (header["dx_mm"], header["nx"], header["ny"], header["bin_pixels"]) == (
-        "1.0",
-        "2",
-        "2",
-        "2",
-    )
-    assert header["min_x_mm"] == "-0.75"  # the centre of the first 2 x 2 block
+    assert values.tolist() == np.arange(16, dtype=float).reshape(4, 4).tolist()
+    assert (header["dx_mm"], header["nx"], header["min_x_mm"]) == ("0.5", "4", "-1.0")
 
 
-def test_the_array_width_asked_in_pupil_diameters_is_set_in_mm_and_the_grid_is_binned(
-    monkeypatch,
-):
+def test_the_array_width_asked_in_pupil_diameters_is_set_in_mm(monkeypatch):
     class Settings:
         """Records what POP is told; every other setting is a harmless object."""
 
@@ -452,15 +424,15 @@ def test_the_array_width_asked_in_pupil_diameters_is_set_in_mm_and_the_grid_is_b
     monkeypatch.setattr(
         zemax_pop,
         "write_irradiance",
-        lambda run, relative, results, field, bins: written.append(bins),
+        lambda run, relative, results, field: written.append(field),
     )
-    plan = {"sampling": 2048, "array_width_pupil_diameters": 14, "bin_pixels": 4}
+    plan = {"sampling": 2048, "array_width_pupil_diameters": 14}
     record: dict = {}
     zemax_pop.run_pop_field(run, 2, plan, 6.0, record)
     assert (settings.XWidth, settings.YWidth) == (168.0, 168.0)  # 14 x 12 mm
     assert record["array_width_auto_mm"] == [510.0, 510.0]
     assert record["array_width_mm"] == [168.0, 168.0]
-    assert settings.values[:2] == [6.0, 6.0] and written == [4]
+    assert settings.values[:2] == [6.0, 6.0] and written == [2]
 
 
 # --------------------------------------------------------------------- the designs ---
@@ -493,8 +465,8 @@ def test_the_added_steps_of_the_designs_are_valid_plans():
     assert finite_object_plan(us)["ray_aiming"] == ["off", "real"]
     assert stop_on_galvo_plan(settings_of("twinkle_scan_lens")) == {"stop_surface": 4}
     pop = zemax_pop.pop_plan(settings_of("evaluation_plane_stop_behind"))
-    assert pop["fields"] == [1, 2] and pop["bin_pixels"] == 4
-    assert pop["sampling"] % pop["bin_pixels"] == 0
+    assert pop["fields"] == [1, 2] and pop["sampling"] == 2048
+    assert pop["array_width_pupil_diameters"] == 14
 
 
 def test_the_geometric_mtf_is_asked_for_on_the_curved_image():

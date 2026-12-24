@@ -633,8 +633,8 @@ uv run make_zemax_reference.py evaluation_plane_stop_behind --only pop
   (surface 4) (`stop_on_galvo/as_authored_flat_image/`, `moved_stop.json` says where the stop was). Predicted RMS
   wavefront at galvo 0 to 8 degrees: 0.073021, 0.073660, 0.075593, 0.078852, 0.083476, 0.089496, 0.096926, 0.105765, 0.116024
   waves.
-- `pop` (#275): POP of fields 1 and 2 on 2048 points, the start array set to 14 pupil diameters by hand and the image
-  grid written binned 4 x 4 (`pop/`). Afterwards, on any machine,
+- `pop` (#275): POP of fields 1 and 2 on 2048 points, the start array set to 14 pupil diameters by hand, the image
+  grid written whole, about 24 MB a field (`pop/`). Afterwards, on any machine,
   `uv run python -m evaluation_tools.pop_comparison designs/from_raycrafter/evaluation_plane_stop_behind` says whether it can referee.
 
 Each design's `zemax_analyses.md` has what is asked, why, and what each outcome means.

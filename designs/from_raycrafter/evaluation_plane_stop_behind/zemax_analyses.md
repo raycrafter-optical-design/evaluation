@@ -78,8 +78,9 @@ a reversed reference sphere ([evaluation #84](https://github.com/raycrafter-opti
 Why the settings differ from the first POP runs (SMOD4.5, fold_SMOD45, asphere_ACL2520U, which could not referee: 36
 pixels across the pupil, and an image pixel too coarse for the cutoff): 2048 points, and the start array set by hand to
 14 entrance-pupil diameters (OpticStudio's own is 28) after it has worked out its own, so about 146 pixels across the
-pupil. The image window scales with the start array (the pilot beam), so the image grid is written as the mean of 4 x 4
-blocks (512 x 512; its pixel is in the file, and its Nyquist frequency must be above the 99 cycles/mm cutoff) to keep the file small. Fields 1 and 2 (0 and
+pupil. Near the focus POP's grid is the far field of the start array, so the narrower array makes the image pixel
+coarser (about twice OpticStudio's own); its Nyquist frequency must stay above the 99 cycles/mm cutoff. The image grid is
+written whole (about 24 MB a field): averaging blocks of pixels would lower the MTF. Fields 1 and 2 (0 and
 0.25 degrees). The surface range is OpticStudio's: the entrance pupil to the image. `pop_run.json` records the array
 widths (OpticStudio's and the one set), and `python -m evaluation_tools.pop_comparison` says whether the result can
 referee (pixels across the pupil, the image pixel against the cutoff, the MTF past it).
