@@ -87,4 +87,7 @@ Prediction (on-axis Huygens Strehl): **0.2504** if Zemax's Auto is its planar in
 the planar finding of #288 is wrong. (For later: spherical at 1024 x 1024 should give 0.2408.) RayCrafter's sphere
 Strehl stands either way: it matches the value converged from Zemax's own OPD.
 
-**Not yet run with these settings.**
+**Run 2026-12-24 19:17 (no failed step, no warning; `system.json` reads the integral back as Spherical).** Zemax's on-axis Huygens
+Strehl ratio on the 128 x 128 pupil is **0.250**: the **0.2504** predicted for the spherical integral, and not the 0.262 of Auto
+(0.256 at 256 x 256), which is therefore the planar integral here ([evaluation #288](https://github.com/raycrafter-optical-design/evaluation/issues/288)). RayCrafter's 0.2412 is 0.0088 below it (Partial; 0.0148 from the
+Auto 0.256): the rest is Zemax's pupil grid (rim, [evaluation #288](https://github.com/raycrafter-optical-design/evaluation/issues/288) and evaluation #287), which RayCrafter does not have.

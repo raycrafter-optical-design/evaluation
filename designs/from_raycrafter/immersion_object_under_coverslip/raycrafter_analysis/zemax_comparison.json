@@ -7,7 +7,7 @@
   "opticstudio": "24.1.3"
  },
  "raycrafter_branch": "dev (not the release on PyPI)",
- "zemax_run": "2026-12-22",
+ "zemax_run": "2026-12-24",
  "zemax_warnings": [],
  "zemax_failed_steps": [],
  "zmx_sha256": "b92abf16f4c5079d8bff9e15dc08c74ced3c6b4344210c40ad5623ec29074bca",
@@ -331,16 +331,16 @@
     "raycrafter": 0.03442206031424972
    },
    "strehl": {
-    "zemax": 0.961,
+    "zemax": 0.959,
     "pixel_um": 0.877,
     "exit_pupil_position_mm": 1.422489388823563,
     "raycrafter": 0.9542836688139378,
     "raycrafter_peak": 0.9542836688139378,
     "raycrafter_equal_amplitude": 0.9541180635246036,
-    "grid_difference_as_is": 0.05869338713164899,
-    "grid_difference_reversed": 0.0023724143244701346,
+    "grid_difference_as_is": 0.021400429097472293,
+    "grid_difference_reversed": 0.045035800569739326,
     "raycrafter_on_grid_reversed": 0.9617672109112521,
-    "zemax_huygens_grid_peak": 0.960984768554,
+    "zemax_huygens_grid_peak": 0.958903993611,
     "zemax_wavefront_map_strehl": 0.9540313135905951,
     "zemax_fft_psf_peak": 0.95434700285,
     "same_wavefront_map_elsewhere": []

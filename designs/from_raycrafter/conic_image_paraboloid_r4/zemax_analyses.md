@@ -60,4 +60,12 @@ Question: does Zemax count the rays' positions on the plane across the axis (Ray
 or on the surface's tangent plane? There is no prediction number: the tangential curve at 10 degrees, compared with
 RayCrafter's, tells (a 9 % shift in frequency, not a difference in depth). It needs no new step.
 
-**Not yet run with these settings.**
+**Run 2026-12-24 19:16 (no failed step).** Zemax's Geometric MTF (to 180 cycles/mm, multiplied by the diffraction limit) is saved at 0, 5 and 10 degrees.
+RayCrafter's is 0.0015 from it on the axis, and 0.0146 (tangential) and 0.0058 (sagittal) at 5 degrees; at 10 degrees 0.0841 and 0.0386 (to 48.6 cycles/mm,
+where RayCrafter's curve stops). **Zemax counts the rays' positions across the axis (the image surface's local x, y), not along its tangent plane:** the geometric MTF of
+Zemax's own rays at 10 degrees (`rays_at_image.csv`, Y and Z in the surface's frame) on the plane across the axis follows Zemax's tangential curve (0.006 rms, 0.026 at worst, where the curve is near a null), and on the
+tangent plane follows RayCrafter's (0.004 at worst) and is 0.084 from Zemax's. RayCrafter's tangential curve at 10 degrees is Zemax's at 0.908 times the frequency
+(the surface's tilt there is 25 degrees, cosine 0.9076; Zemax(f) = RayCrafter(0.908 f), 0.0265 at worst, against 0.084 unscaled). The sagittal is not scaled, and its 0.0386 is at the first null (Zemax 0.057 where RayCrafter and the same rays give 0.095 at 10 cycles/mm).
+So the handover had it the other way round: RayCrafter's geometric MTF is on the tangent plane (as its diffraction MTF is since raycrafter #570),
+Zemax's Geometric MTF is not, although its Huygens and FFT MTFs are (Zemax's Huygens MTF, 0.363 away from its FFT MTF, still unexplained: evaluation #264). The row Fails (0.084); the check is the one-off
+reconstruction described here, not a stored comparison.

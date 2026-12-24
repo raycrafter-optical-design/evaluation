@@ -3977,6 +3977,11 @@
 "result": "match",
 "route_b": 0.0001
 },
+"raycrafter|from_raycrafter/conic_image_paraboloid_r4|Geometric MTF, every field": {
+"delta": 0.0840748264787291,
+"result": "fail",
+"route_b": 0.005
+},
 "raycrafter|from_raycrafter/conic_image_paraboloid_r4|Grid distortion, largest": {
 "delta": 2.6190416806848305e-05,
 "result": "match",
@@ -7853,7 +7858,7 @@
 "route_b": 0.5
 },
 "raycrafter|from_raycrafter/immersion_collimated_from_water|Strehl ratio, every field": {
-"delta": 0.014821886723709488,
+"delta": 0.008821886723709482,
 "result": "partial",
 "route_b": 0.005
 },
@@ -8136,6 +8141,11 @@
 "delta": 0.0,
 "result": "match",
 "route_b": 0.5
+},
+"raycrafter|from_raycrafter/immersion_object_under_coverslip|Strehl ratio, every field": {
+"delta": 0.004716331186062184,
+"result": "match",
+"route_b": 0.005
 },
 "raycrafter|from_raycrafter/immersion_object_under_coverslip|Surfaces: curvatures and conics": {
 "delta": 0.0,
@@ -8613,23 +8623,23 @@
 "route_b": 0.0001
 },
 "raycrafter|from_raycrafter/mtf_far_from_focus_f50|MTF (all wavelengths), cutoff frequency, every field": {
-"delta": 0.06574748772802952,
-"result": "match",
+"delta": 6.464121602355133,
+"result": "fail",
 "route_b": 2.0
 },
 "raycrafter|from_raycrafter/mtf_far_from_focus_f50|MTF (all wavelengths), every field": {
-"delta": 0.0025500322675944265,
-"result": "match",
+"delta": 0.021938333832179857,
+"result": "unsure",
 "route_b": 0.005
 },
 "raycrafter|from_raycrafter/mtf_far_from_focus_f50|MTF (one wavelength), cutoff frequency, every field": {
-"delta": 0.06574748772802952,
-"result": "match",
+"delta": 6.464121602355133,
+"result": "fail",
 "route_b": 2.0
 },
 "raycrafter|from_raycrafter/mtf_far_from_focus_f50|MTF (one wavelength), every field": {
-"delta": 0.0025500322675944265,
-"result": "match",
+"delta": 0.021938333832179857,
+"result": "unsure",
 "route_b": 0.005
 },
 "raycrafter|from_raycrafter/mtf_far_from_focus_f50|RMS spot against focus, every field": {
@@ -8668,7 +8678,7 @@
 "route_b": 0.5
 },
 "raycrafter|from_raycrafter/mtf_far_from_focus_f50|Strehl ratio, every field": {
-"delta": 0.010250371197501162,
+"delta": 0.04574962880249883,
 "result": "partial",
 "route_b": 0.005
 },

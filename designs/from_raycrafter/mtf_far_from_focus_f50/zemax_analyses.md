@@ -62,4 +62,10 @@ under Auto is 0.3294 (the exact value for this pure defocus is 0.3167, [evaluati
 Prediction: **0.2732** with the planar integral. If it stays at 0.3294, Auto already is planar here and the planar
 integral does not explain #243.
 
-**Not yet run with these settings.**
+**Run 2026-12-24 19:18 (no failed step, no warning; `system.json` reads the integral back as Planar).** Zemax's on-axis Huygens
+Strehl ratio is **0.273**: the **0.2732** predicted for the planar integral (0.3294 under Auto, now in `superseded/`).
+So Zemax's Auto was not planar here but spherical ([evaluation #288](https://github.com/raycrafter-optical-design/evaluation/issues/288)). The Huygens MTF moved with it: its cutoff is now
+34.0 cycles/mm (it was 31.7, the h/R value, under Auto), as the FFT MTF's (33.8), against RayCrafter's 31.8, and it is 0.0219 from RayCrafter's
+(it was 0.0026). Zemax's FFT and Huygens MTFs are now 0.039 apart (at 8.2 cycles/mm: 0.272 and 0.233), so the MTF rows read unsure and the cutoff
+row Fails (6.464 %). RayCrafter's Strehl ratio, 0.3187, is 0.0457 from 0.273 (Partial; 0.0103 from the Auto 0.329).
+The settings now committed score RayCrafter against the integral Zemax does *not* use under Auto here: these verdict changes come from that setting alone.

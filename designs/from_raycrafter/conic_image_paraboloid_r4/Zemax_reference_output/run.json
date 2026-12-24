@@ -3,7 +3,7 @@
  "zmx": "conic_image_paraboloid_r4.zmx",
  "zmx_sha256": "d53c6f8b9db5bef229ab514bfd98f61b08874944fb8ac604cb108f68b0bba92e",
  "date": "2026-12-24",
- "time": "17:25",
+ "time": "19:16",
  "versions": {
   "zospy": "2.2.0",
   "opticstudio": "24.1.3"
@@ -36,7 +36,12 @@
    "huygens_mtf": true,
    "huygens_mtf_pupil": "S_512x512",
    "huygens_mtf_image": "S_512x512",
-   "huygens_mtf_image_delta_um": 2.5
+   "huygens_mtf_image_delta_um": 2.5,
+   "geometric_mtf": {
+    "max_per_mm": 180,
+    "sample_size": "S_1024x1024",
+    "multiply_by_diffraction_limit": true
+   }
   }
  },
  "failed_steps": [],

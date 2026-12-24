@@ -13,12 +13,25 @@
   0.5876
  ],
  "findings": [],
- "lede": "Zemax traces the export as RayCrafter does (rays to 3e-16 mm). RayCrafter's MTF is within 0.0026 of Zemax's Huygens MTF and the cutoffs match (both 31.8 cycles/mm). The Strehl ratio is Partial (0.0103): Zemax's Huygens PSF is 0.012 above the exact 0.3167 (evaluation #243).<!--more-->The image plane is 0.557 waves of defocus from the focus (Zemax's Z4, 0.16069 waves RMS, is what that gives), so the exact Strehl ratio is sinc squared of 0.557, 0.3167. RayCrafter gives 0.3187, the Strehl ratio of Zemax's own Wavefront Map is 0.3218 and its Huygens PSF 0.329. The MTF rows are scored against Zemax's Huygens MTF (evaluation #260); its FFT MTF is 0.036 away, as it follows the h/f axis (cutoff 33.8 cycles/mm; <a href=\"https://github.com/raycrafter-optical-design/raycrafter/issues/558\">raycrafter #558</a>). Zemax's Huygens PSF still has a coarse pupil grid: a model with a pupil one sample smaller gives a Strehl ratio of 0.331, near Zemax's 0.329.",
+ "lede": "Zemax traces the export as RayCrafter does (rays to 3e-16 mm). Zemax's Huygens integral is now forced to planar (<a href=\"https://github.com/raycrafter-optical-design/evaluation/issues/288\">evaluation #288</a>), which follows the h/f axis: its Huygens MTF ends at 34 cycles/mm, RayCrafter's (h/R) at 32. The MTF rows are unsure (0.022) and the cutoff Fails (6.5 %); the Strehl ratio is Partial (0.0457).<!--more-->Under Auto, Zemax's integral was spherical here: its Huygens MTF agreed with RayCrafter's and its Strehl ratio was higher (that run is in superseded/). Forced planar, its Strehl ratio is 0.273, as predicted. The exact value for this defocus is 0.3167 and RayCrafter's 0.3187 (<a href=\"https://github.com/raycrafter-optical-design/evaluation/issues/243\">evaluation #243</a>).",
  "not_working": [
   {
+   "what": "MTF (unsure) and its cutoff (Fail).",
+   "cause": "Zemax's Huygens integral was forced to planar (the settings now committed): its Huygens MTF follows the h/f axis, 34 cycles/mm; RayCrafter's follows the exit-pupil sphere, 32. Under Auto, Zemax was spherical here and agreed with RayCrafter (<a href=\"https://github.com/raycrafter-optical-design/evaluation/issues/288\">evaluation #288</a>).",
+   "ref": "evaluation #288",
+   "rows": {
+    "raycrafter": [
+     "MTF (one wavelength), every field",
+     "MTF (all wavelengths), every field",
+     "MTF (one wavelength), cutoff frequency, every field",
+     "MTF (all wavelengths), cutoff frequency, every field"
+    ]
+   }
+  },
+  {
    "what": "Strehl ratio (Partial).",
-   "cause": "Zemax's Huygens Strehl ratio, 0.329, is 0.012 above the exact value for this defocus, 0.3167; RayCrafter's is 0.3187 (<a href=\"https://github.com/raycrafter-optical-design/evaluation/issues/243\">evaluation #243</a>).",
-   "ref": "evaluation #243",
+   "cause": "Zemax's Huygens integral, forced to planar: its Strehl ratio is 0.273, as predicted (higher under Auto). RayCrafter's 0.3187 is next to the exact 0.3167 for this defocus (<a href=\"https://github.com/raycrafter-optical-design/evaluation/issues/288\">evaluation #288</a>).",
+   "ref": "evaluation #288",
    "rows": {
     "raycrafter": [
      "Strehl ratio, every field"
