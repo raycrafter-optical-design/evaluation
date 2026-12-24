@@ -1043,7 +1043,7 @@ A model of the f/50 design's sum with the pupil one sample of 128 smaller gives 
 
 ## 2026-12-24: Round 2, RayCrafter pin moved to dev 84d04087
 **Decision:** Pin moved from 1e2e4e03 to 84d04087: raycrafter #570, #571, #572, #573 (dev 09470dd1), then two commits that touch only the GUI. Every design re-run: those run at 09470dd1 give the same numbers at 84d04087. The black boxes, oap_MPD129_real_ray_aiming and coordbrk_tilt_order had been left at 1e2e4e03; re-run, only the black boxes' field-sweep Strehl ratio moves (#571), by up to 0.006 (0.012 on LSM54-850-in-system, which waits for a Zemax run), and no verdict. RayCrafter total 2497/105/35 -> 2507/97/33. Exports unchanged. Matches now: curved-image MTF of twinkle_tube_lens and twinkle_scan_lens, US02158507-1 (13/0/0), keplerian_telescope_no_eye Strehl.
-**Why:** Each change was reviewed before the move; no Match became Partial or Fail. The rows that now match no longer cite evaluation #264, #235 or #275.
+**Why:** Each change was reviewed before the move; no Match became Partial or Fail. The rows that now match no longer cite evaluation #264, #235 or #275. `evaluation #235` in `causes.json` becomes "found: raycrafter #572", kind file (the ZMX import), as #268 and #272 did; `raycrafter #572` gets its own entry.
 
 ## 2026-12-24: Olympus 20x Strehl: Zemax's sampling (evaluation #287)
 **Decision:** objective_olympus_xlumplfln20xw's Strehl row (Partial, 0.008 -> 0.0199 with raycrafter #571) names evaluation #287, kind "zemax". The verdict stays Partial: whether to score against a Strehl ratio converged from Zemax's own OPD is Rob's call.
