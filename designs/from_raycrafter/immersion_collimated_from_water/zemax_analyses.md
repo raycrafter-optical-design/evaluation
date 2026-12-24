@@ -64,3 +64,13 @@ cutoff within 1 %.
 | 0 | 0.0016 | 34.36, 34.41 (0.13 %) |
 | 2 | 0.0015 | 34.34, 34.37 (0.10 %) |
 | 4 | 0.0008 | 34.25, 34.29 (0.13 %) |
+
+## Settings asked for in the investigate round ([evaluation #288](https://github.com/raycrafter-optical-design/evaluation/issues/288))
+
+The Huygens PSF is asked for on a 256 x 256 pupil (was 128 x 128); the Huygens MTF has its own grid and is unchanged
+([evaluation #288](https://github.com/raycrafter-optical-design/evaluation/issues/288)). It needs no new step.
+
+Prediction (on-axis Huygens Strehl, now 0.2616 at S_128): **0.2563 if Zemax's Huygens integral is planar, 0.2451 if
+spherical**. RayCrafter's sphere Strehl stands either way (it agrees with the value converged from Zemax's own OPD).
+
+**Not yet run with these settings.**

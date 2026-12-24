@@ -53,3 +53,11 @@ its measuring rays round the shadow it read 8.812 um.
 **Pass:** no `as_exported:` warning; EFL 1000 mm; the stopped-rays RMS spot row within its
 tolerance; the rays that get through in both programs within 1e-4 mm. The rays-stopped row matches
 (the same rays stopped at every field).
+
+## Settings asked for in the investigate round ([evaluation #265](https://github.com/raycrafter-optical-design/evaluation/issues/265))
+
+Zemax's Huygens MTF is asked for on a 512 x 512 pupil and a 512 x 512 image of 1.25 um pixels (a 640 um window, 6.6 times the largest spot's diameter; Nyquist 400 cycles/mm, above the design's `mtf_max_per_mm`). (`mtf_max_per_mm` 390; [evaluation #265](https://github.com/raycrafter-optical-design/evaluation/issues/265).) The FFT MTF stays as it was, so the two can be compared: Zemax's frequency axis is short by 0.435 % on axis.
+
+Prediction (evaluation #265): each field's Huygens MTF is within about 0.003 of RayCrafter's MTF at 385 rays across the pupil (the Newtonian's axis with its vanes included; at 129 rays the coma fields can be up to about 0.005 further off). If a Huygens MTF is more than 0.005 from RayCrafter on axis, the causes found do not account for that design: reopen it.
+
+**Not yet run with these settings.**

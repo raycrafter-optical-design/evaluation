@@ -15,13 +15,18 @@
  },
  "sampling": {
   "ray_rings": 96,
-  "fft_pupil": "S_256x256",
+  "fft_pupil": "S_512x512",
   "wavefront_map": "S_64x64",
   "huygens_pupil": "S_128x128",
   "huygens_image": "S_128x128",
   "huygens_image_delta_um": 2.0,
   "mtf_max_per_mm": 500.0,
-  "focus_range_mm": 10.0
+  "focus_range_mm": 10.0,
+  "zernike_pupil": "S_256x256",
+  "huygens_mtf": true,
+  "huygens_mtf_pupil": "S_512x512",
+  "huygens_mtf_image": "S_512x512",
+  "huygens_mtf_image_delta_um": 1.0
  },
  "image_simulation": {
   "reason": "A chessboard's image beside RayCrafter's image simulation (evaluation #176): the design forms an image."

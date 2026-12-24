@@ -78,3 +78,14 @@ agree to a few per cent of 343 cycles/mm, much less than the 27 % between the cu
 
 - **Chromatic analyses:** the design has one wavelength.
 - **Coatings and transmission:** the export has no coatings.
+
+## Settings asked for in the investigate round ([evaluation #263](https://github.com/raycrafter-optical-design/evaluation/issues/263))
+
+Zemax's Huygens MTF is asked for ([evaluation #263](https://github.com/raycrafter-optical-design/evaluation/issues/263)), on a 512 x 512 pupil and a 512 x 512 image of 1.0 um pixels (a 0.51 mm window,
+10 times the spot's diameter; Nyquist 500 cycles/mm, as `mtf_max_per_mm`), and the FFT MTF on a 512 x 512 pupil (was 256;
+`zernike_pupil` keeps the Zernike fit at 256).
+
+Prediction: the FFT MTF moves by no more than 0.001, which rules out Zemax's FFT sampling as the cause of the 0.0043;
+RayCrafter is within 0.005 of the Huygens MTF. If it is not, the remainder is in RayCrafter: reopen it.
+
+**Not yet run with these settings.**

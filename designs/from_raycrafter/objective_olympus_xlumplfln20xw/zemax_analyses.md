@@ -67,3 +67,14 @@ and Huygens image ask Zemax for its own range, as its units change when the imag
 - **Chromatic analyses:** one wavelength (520 nm, the catalogue file's).
 - **A cover glass:** the patent design has none.
 - **Coatings and transmission:** the export has no coatings.
+
+## Settings asked for in the investigate round ([evaluation #287](https://github.com/raycrafter-optical-design/evaluation/issues/287))
+
+The Huygens PSF is asked for on a 256 x 256 pupil (was 128 x 128), the image settings unchanged ([evaluation #287](https://github.com/raycrafter-optical-design/evaluation/issues/287)). [evaluation #287](https://github.com/raycrafter-optical-design/evaluation/issues/287) also
+suggests 1024 x 1024, but a run has one value; 256 is the sharper test, as the rule's two predictions differ most there.
+
+Prediction (on axis): **0.2444 at S_256**, 0.2366 at S_1024, converged 0.2341. If S_256 gives about 0.236 instead, Zemax's
+Huygens is converged there, the rule (its 1/63 pupil grid with the outer half spacing left out) is wrong and the
+investigation reopens. RayCrafter's 0.23408 stands either way.
+
+**Not yet run with these settings.**

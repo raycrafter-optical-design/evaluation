@@ -83,3 +83,16 @@ cutoff within 1 %.
 
 Zemax's curve is 0.017 from the exact one (up to 6 cycles/mm), against 0.054 with the coarser grid of
 2026-12-23; RayCrafter's points are within 0.003 of it. So the difference left is Zemax's sampling.
+
+## Settings asked for in the investigate round ([evaluation #256](https://github.com/raycrafter-optical-design/evaluation/issues/256))
+
+Zemax's Geometric MTF is asked for ([evaluation #256](https://github.com/raycrafter-optical-design/evaluation/issues/256), [evaluation #253](https://github.com/raycrafter-optical-design/evaluation/issues/253)): 20 cycles/mm, a 1024 x 1024 pupil, multiplied by the diffraction
+limit; Zemax should step every 0.2 cycles/mm, and its rays there are a uniform disk. The setting names (`SampleSize`,
+`MultiplyByDiffractionLimit`) are those the 100mm_TL_biconvex run used.
+
+Prediction (exact, 2 J1(x)/x times the f/10 diffraction limit): 0.9746 at 0.2, 0.502 at 1.0, **0.025 at 1.8**, 0.0906 at 2.0,
+**0.0018 at 3.2** cycles/mm (3.2 is on the second null, 3.190); RayCrafter is within 0.001 of that. If Zemax gives about
+0.05 or more at 1.8 or 3.2, or reads low at 0.2, its Geometric MTF fills nulls in general and the "zemax" cause is confirmed
+for #256 and #253; if within 0.005 everywhere, the fill is specific to those spots.
+
+**Not yet run with these settings.**

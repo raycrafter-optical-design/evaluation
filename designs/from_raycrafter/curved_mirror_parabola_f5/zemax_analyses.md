@@ -40,3 +40,14 @@ S5 0. Zemax's `seidel.txt` of the earlier run agrees within 6e-10 mm, with the s
 
 **Pass:** "Seidel coefficients S1 to S5, surface by surface" and "Seidel sums S1 to S5" within
 1e-6 mm (Match), with no sign slip; Zemax's S1 under 1e-6 mm.
+
+## Settings asked for in the investigate round ([evaluation #265](https://github.com/raycrafter-optical-design/evaluation/issues/265))
+
+The FFT MTF is asked for on a 512 x 512 pupil (was 256 x 256; `zernike_pupil` keeps the Zernike fit at 256) ([evaluation #265](https://github.com/raycrafter-optical-design/evaluation/issues/265)).
+One-mirror designs have no trusted Huygens MTF (#84), so this tests whether Zemax's FFT MTF on axis, 0.9956 of the closed
+form (cutoff 362.73 cycles/mm), depends on its pupil sampling.
+
+Prediction: if the S_512 FFT MTF still has the axis at 0.9956 of the closed form, the factor is not from sampling; if it
+moves to 1.000, it is.
+
+**Not yet run with these settings.**

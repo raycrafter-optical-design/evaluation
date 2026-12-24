@@ -40,3 +40,11 @@ A flat secondary at normal incidence (a flat mirror RayCrafter has allowed since
 - The central obstruction: Zemax's spot and PSF lose the same share of the light (the obstruction's surface in the export is a circular obscuration).
 - Seidel sums (`zemax_seidel`, where run) within 2 % of RayCrafter's.
 - The standard set (spot, wavefront, Strehl, MTF, encircled energy) within the usual tolerances of the comparison pages.
+
+## Settings asked for in the investigate round ([evaluation #265](https://github.com/raycrafter-optical-design/evaluation/issues/265))
+
+Zemax's Huygens MTF is asked for on a 512 x 512 pupil and a 512 x 512 image of 0.58 um pixels (a 297 um window, 4.3 times the largest spot's diameter; Nyquist 862 cycles/mm, above the design's `mtf_max_per_mm`). (`mtf_max_per_mm` 852; [evaluation #265](https://github.com/raycrafter-optical-design/evaluation/issues/265).) The FFT MTF stays as it was, so the two can be compared: Zemax's frequency axis is short by 0.435 % on axis.
+
+Prediction (evaluation #265): each field's Huygens MTF is within about 0.003 of RayCrafter's MTF at 385 rays across the pupil (the Newtonian's axis with its vanes included; at 129 rays the coma fields can be up to about 0.005 further off). If a Huygens MTF is more than 0.005 from RayCrafter on axis, the causes found do not account for that design: reopen it.
+
+**Not yet run with these settings.**

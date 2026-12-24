@@ -66,3 +66,13 @@ cutoff within 1 %.
 |---|---|---|
 | 0 | 0.0057 | 170.65, 170.75 (0.06 %) |
 | 2 | 0.0092 | 170.34, 170.50 (0.10 %) |
+
+## Settings asked for in the investigate round ([evaluation #275](https://github.com/raycrafter-optical-design/evaluation/issues/275))
+
+The Huygens MTF is asked for on a 1024 x 1024 pupil and a 1024 x 1024 image of 1.25 um pixels (was 512 x 512 of 2.5: the same
+1.28 mm window) ([evaluation #275](https://github.com/raycrafter-optical-design/evaluation/issues/275), item 1; the 2 degree sagittal MTF is the row).
+
+Prediction: if Zemax's Huygens MTF at 6.8 cycles/mm sagittal moves from 0.0505 towards 0.043 (the exact-pupil value from
+Zemax's own Zernike fit), the cause is Zemax's sampling; if it stays, look elsewhere.
+
+**Not yet run with these settings.**
