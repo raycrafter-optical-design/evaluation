@@ -73,6 +73,12 @@ def test_dates_issue_numbers_and_list_numbers_are_not_results():
     assert numbers_in(text) == ["12.5"]
 
 
+def test_an_exponent_that_ends_a_sentence_is_kept_whole():
+    text = "<p>The slopes differ by 7.09e-4. Optiland refuses the file; 2e−6. Then 3. Next</p>"
+
+    assert numbers_in(text) == ["7.09e-4", "2e-6"]
+
+
 def test_a_number_nothing_holds_is_reported_with_its_text():
     pool = np.array([22.5, 23.9])
     texts = {"lede": "The spot is 23.9 against 22.5 um, 47.5 % off."}

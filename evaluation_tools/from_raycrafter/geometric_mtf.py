@@ -96,9 +96,13 @@ def at_zemax_frequencies(result: Any, zemax_table: dict) -> dict[str, Any]:
     The pass rule in each ``zemax_analyses.md`` asks for agreement "at every one of its
     frequencies": the frequencies of Zemax's text output (``geometric_mtf.txt``), not its plot
     series, which is drawn between them (evaluation #256). RayCrafter's curve is read at each of
-    them by straight lines between its own points, which lie closer together there than Zemax's
-    on every design compared. Only Zemax's frequencies up to RayCrafter's last are compared: past
-    it RayCrafter gives no number (``as_far_as_given``), which is not a difference.
+    them by straight lines between its own points. Those points are not always closer together
+    than Zemax's: on the axes RayCrafter's step is about 8 c/mm and Zemax's 0.5 c/mm, so the
+    line between two of RayCrafter's points can miss a feature Zemax resolves. The modulus is
+    read straight across a sign change, so a null is not drawn down to zero, which can move
+    RayCrafter towards Zemax (+0.023 at the off-axis parabola's null). Only Zemax's frequencies
+    up to RayCrafter's last are compared: past it RayCrafter gives no number
+    (``as_far_as_given``), which is not a difference.
 
     Parameters
     ----------

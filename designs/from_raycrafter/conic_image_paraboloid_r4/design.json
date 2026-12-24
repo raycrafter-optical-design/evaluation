@@ -10,7 +10,7 @@
  "wavelengths_um": [
   0.5876
  ],
- "lede": "The rays land on the same points of the image surface in both programs, to rounding, so its conic and fourth-order terms are in the file (<a href=\"https://github.com/raycrafter-optical-design/raycrafter/issues/195\">raycrafter #195</a>). Not all matches: the tangential field curvature differs (Partial), as do the MTF and the Strehl ratio.",
+ "lede": "The rays land on the same points of the image surface in both programs, to rounding, so its conic and fourth-order terms are in the file (<a href=\"https://github.com/raycrafter-optical-design/raycrafter/issues/195\">raycrafter #195</a>). Not all matches: the tangential field curvature differs (Partial), as do the MTF and the Strehl ratio.<!--more-->The MTF is still 0.0146 from Zemax's after raycrafter #570; a Zemax Huygens MTF run is the next test (evaluation #264).",
  "findings": [
   "Tangential field curvature: RayCrafter gives where two close rays cross, measured from the image surface. Zemax's number is what the same rays give if the surface's own slope is left out, which matters on a surface this steep. The sagittal curves match."
  ],
@@ -31,7 +31,7 @@
   },
   {
    "what": "MTF (Partial).",
-   "cause": "Not located: only the tangential MTF drifts, growing with field, on the curved image (<a href=\"https://github.com/raycrafter-optical-design/evaluation/issues/264\">evaluation #264</a>).",
+   "cause": "Not located: since <a href=\"https://github.com/raycrafter-optical-design/raycrafter/issues/570\">raycrafter #570</a> laid the MTF on the image surface's tangent plane, RayCrafter's MTF is still up to 0.0146 from Zemax's FFT MTF. This design has no Zemax Huygens MTF yet, the next test (<a href=\"https://github.com/raycrafter-optical-design/evaluation/issues/264\">evaluation #264</a>).",
    "ref": "evaluation #264",
    "rows": {
     "raycrafter": [

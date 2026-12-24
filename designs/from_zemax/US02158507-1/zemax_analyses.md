@@ -7,9 +7,11 @@ The `.zmx` is the file from the lens_vault, unchanged.
 ## The design
 
 The file has an entrance pupil diameter of 2.032 mm (the stop on the first surface), fields at 0, 7 and
-10 degrees and ray aiming real (RAIM 2). With the stop at the front of the first lens, RayCrafter (dev,
-#204) does not fill the stop and uses the file's pupil, so aiming should make no difference to the
-numbers. `own_fields_ray_aiming_off` shows that in Zemax.
+10 degrees and ray aiming real (RAIM 2). The stop is the curved front surface, so real aiming moves the
+rays: Zemax fills the stop to the real on-axis marginal ray. RayCrafter (#204) used the file's pupil over the
+vertex plane, as Zemax does with aiming off, until raycrafter #572 (and #573 for its Seidel terms); now every
+row matches. `own_fields_ray_aiming_off` is Zemax's own run with aiming off; it differs from the as-authored
+run by 7.09e-4 in ray slope at the image.
 
 ## What Zemax is asked for
 

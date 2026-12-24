@@ -35,7 +35,8 @@ ISSUE_WORDS = re.compile(
     r"(?:issues?|#|PR|round|run)\s*\d+(?:\s*(?:to|and|,)\s*\d+)*", flags=re.IGNORECASE
 )
 DATE = re.compile(r"\d{4}-\d{2}-\d{2}")
-LIST_NUMBER = re.compile(r"(?<![\d.])\d{1,2}\.(?=\s+[A-Z])")
+# Not the exponent of a number that ends a sentence ("by 7.09e-4. Optiland"), which is a result.
+LIST_NUMBER = re.compile(r"(?<![\d.e\-−])\d{1,2}\.(?=\s+[A-Z])")
 # A quantity may be quoted in another unit: mm and um, a fraction and a percentage, nm.
 UNIT_SCALES = (1, 1e3, 1e-3, 100, 1e-2, 1e6, 1e-6, 1e9)
 NOT_LOCATED = re.compile(
