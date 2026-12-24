@@ -28,6 +28,9 @@ PARAXIAL_OPD_MODE_0 = "as_exported_paraxial_opd_mode_0"
 # Every configuration of an exported file in turn: a scanning mirror part way along the path is
 # one configuration per scan position (``zemax_configurations.py``, raycrafter #387).
 EACH_CONFIGURATION = "as_exported_configurations"
+# Every configuration of a file made in Zemax in turn, the system read back in each (a zoom's
+# positions; raycrafter #524): ``zemax_configurations.read_back_each_configuration``.
+EACH_OWN_CONFIGURATION = "own_fields_configurations"
 # Evaluating at a plane inside the design (raycrafter #245): the image moved there, and the whole
 # system with the analyses taken at a dummy surface (``zemax_evaluation_plane.py``).
 EVALUATION_PLANE = "as_exported_evaluation_plane"
@@ -305,6 +308,8 @@ def planned_systems(settings: dict[str, Any]) -> list[str]:
     for name in ("own_fields", "as_exported"):
         if name in settings:
             names.append(name)
+    if settings.get("own_fields", {}).get("also_each_configuration"):
+        names.append(EACH_OWN_CONFIGURATION)
     if settings.get("own_fields", {}).get("also_afocal"):
         names.append("own_fields_afocal")
     for setting in settings.get("own_fields", {}).get("also_ray_aiming", []):
@@ -702,6 +707,15 @@ def list_plan(design_dir: Path, settings: dict[str, Any]) -> None:
                 "numbers and rays of each field (configurations.csv, rays_at_image.csv) and "
                 "configuration_<n>/field_<angle>_<unit>/:",
                 ", ".join(a[0] for a in beam_analyses(sampling, 1)),
+            )
+            continue
+        if name == EACH_OWN_CONFIGURATION:
+            expected = settings["own_fields"].get("configurations", "every")
+            print(
+                f"    each of the file's {expected} configurations in turn, the system read back "
+                "in each (configuration_<n>/system.json), and the numbers and rays of its own "
+                "fields (configurations.csv, rays_at_image.csv); the file as Zemax saves it "
+                "(saved_by_zemax.zmx)"
             )
             continue
         if name == QUICK_FOCUS:

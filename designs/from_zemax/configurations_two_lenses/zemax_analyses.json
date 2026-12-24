@@ -1,0 +1,43 @@
+{
+ "zmx": "configurations_two_lenses.zmx",
+ "own_fields": {
+  "field_type": "Angle",
+  "fields_y": [
+   0.0,
+   1.0,
+   2.0
+  ],
+  "wavelengths_um": [
+   0.5876
+  ],
+  "also_each_configuration": true,
+  "configurations": 3
+ },
+ "sampling": {
+  "ray_rings": 10,
+  "fft_pupil": "S_64x64",
+  "wavefront_map": "S_64x64",
+  "huygens_pupil": "S_64x64",
+  "huygens_image": "S_64x64",
+  "huygens_image_delta_um": 0,
+  "mtf_max_per_mm": 0,
+  "focus_range_mm": 1,
+  "skip": [
+   "field_curvature_distortion_f_tan",
+   "field_curvature_distortion_f_theta",
+   "grid_distortion",
+   "rms_spot_vs_field",
+   "rms_wavefront_vs_field",
+   "strehl_vs_field",
+   "rms_spot_vs_focus",
+   "rms_wavefront_vs_focus",
+   "seidel",
+   "ray_fan",
+   "opd_fan",
+   "wavefront_map",
+   "zernike_standard",
+   "fft_mtf",
+   "huygens_psf"
+  ]
+ }
+}
