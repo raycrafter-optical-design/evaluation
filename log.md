@@ -1036,3 +1036,7 @@ A model of the f/50 design's sum with the pupil one sample of 128 smaller gives 
 ## 2026-12-24: twinkle_excitation "As authored: galvo scan: RMS wavefront" cites raycrafter #425 and #510 (#269)
 **Decision:** the row names `raycrafter #425`; #510 is named in its note, as a row takes one cause. Verdict stays Partial.
 **Why:** the objective's place (#425) and Zemax's ideal-lens phase rule (#510) together explain -8 to +8 deg to 2.5e-5 waves; neither alone does. At +-9 and +-10 deg (rim-cut pupil) 1.6e-4 waves are left, likely which rays the rim passes, not shown.
+
+## 2026-12-24: linear mapping: fold_clipping_mirror and fold_periscope_clipping_mirror leave #263; finite_object_distortion "before" 0.0097 to 0.0105 (#263)
+**Decision:** the two fold clipping-mirror designs are removed from `FORCED_MAPPING`; finite_object_distortion's stored "before" is 0.0105, the largest difference at its other fields today. Nothing else changes: scoreboard `--json` before and after is identical except that note text.
+**Why:** the independent review rebuilt all 2300 rows with and without the two designs: no result, route, flag or note changed (RayCrafter's MTF moved since the test, so their notes were already dropped). The "null" kind skips the check that drops a stale note, so the page kept 0.0097. Making that kind check its number was not done: it needs its own rule for which field is compared.
