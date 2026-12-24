@@ -23,15 +23,23 @@
  "compare_zmx_round_trip": true,
  "not_working": [
   {
-   "what": "RayCrafter: MTF (Fail), its cutoff and the f-number (Partial).",
-   "cause": "Not located. Part of it is raycrafter #558 (the MTF on the reference sphere, against Zemax's FFT MTF); the rest is being investigated in <a href=\"https://github.com/raycrafter-optical-design/evaluation/issues/275\">evaluation #275</a>. This design tests the import, which matches.",
+   "what": "RayCrafter: MTF (Partial).",
+   "cause": "Not located: RayCrafter's MTF is up to 0.0092 from Zemax's Huygens MTF, far from focus (Strehl ratio under 0.01). The cutoffs match (<a href=\"https://github.com/raycrafter-optical-design/evaluation/issues/275\">evaluation #275</a>). This design tests the import, which matches.",
    "ref": "evaluation #275",
    "rows": {
     "raycrafter": [
      "MTF (one wavelength), every field",
-     "MTF (all wavelengths), every field",
-     "MTF (one wavelength), cutoff frequency, every field",
-     "MTF (all wavelengths), cutoff frequency, every field",
+     "MTF (all wavelengths), every field"
+    ]
+   }
+  },
+  {
+   "what": "Focal length and f-number: the f-number (Partial).",
+   "cause": "Zemax's f-number is paraxial: the focal length over the beam that fills the stop by paraxial optics, f/10.891. RayCrafter's is over the beam its real rays need to fill it, f/10.901. The focal lengths agree.",
+   "name": "f-number of a filled stop: Zemax's is paraxial",
+   "kind": "definition",
+   "rows": {
+    "raycrafter": [
      "Focal length and f-number"
     ]
    }

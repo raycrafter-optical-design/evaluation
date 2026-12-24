@@ -2,8 +2,8 @@
  "design": "fold_periscope_clipping_mirror",
  "zmx": "fold_periscope_clipping_mirror.zmx",
  "zmx_sha256": "64b4ddeb99960243be0a7c2ad270f6b098df3d0e79000710175ae6b9dc44e5e3",
- "date": "2026-12-22",
- "time": "23:01",
+ "date": "2026-12-24",
+ "time": "01:28",
  "versions": {
   "zospy": "2.2.0",
   "opticstudio": "24.1.3"
@@ -35,7 +35,11 @@
    ],
    "mtf_max_per_mm": 100.0,
    "focus_range_mm": 3.0,
-   "fft_psf": true
+   "fft_psf": true,
+   "huygens_mtf": true,
+   "huygens_mtf_pupil": "S_512x512",
+   "huygens_mtf_image": "S_512x512",
+   "huygens_mtf_image_delta_um": 4.0
   },
   "image_simulation": {
    "reason": "A chessboard's image beside RayCrafter's image simulation (evaluation #176): the design forms an image."

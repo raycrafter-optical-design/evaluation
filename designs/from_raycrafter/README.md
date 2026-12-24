@@ -248,6 +248,7 @@ plane 7 mm beyond the focus. RayCrafter scaled the MTF's frequency axis by the r
 sphere centred on the image plane, 107 mm from the lens, gives h/R, 1.07 times smaller. Zemax's Huygens MTF
 decides; each `zemax_analyses.md` has both curves. Run in Zemax on 2026-12-23: at f/50 Zemax's Huygens MTF
 follows h/R (cutoff 31.7 cycles/mm, not 34.0), at f/10 neither curve; its FFT MTF follows h/f at both.
+With a finer grid (2026-12-24) RayCrafter is 0.0026 from it at f/50, and at f/10 it comes near h/R (0.017).
 `python -m evaluation_tools.from_raycrafter.defocus_mtf_designs` rebuilds their projects.
 
 `rectangular_aperture_and_block` (added 2026-12-23, raycrafter #23, group "Stops and clipping") is a 20 x 12 mm

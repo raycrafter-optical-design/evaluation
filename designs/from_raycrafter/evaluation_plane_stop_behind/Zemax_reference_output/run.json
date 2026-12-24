@@ -2,8 +2,8 @@
  "design": "evaluation_plane_stop_behind",
  "zmx": "evaluation_plane_stop_behind.zmx",
  "zmx_sha256": "3c04f8b37d6a3a46204b70659cf9d17546106d116134c582bc27b3950a99a298",
- "date": "2026-12-22",
- "time": "22:43",
+ "date": "2026-12-24",
+ "time": "01:15",
  "versions": {
   "zospy": "2.2.0",
   "opticstudio": "24.1.3"
@@ -30,8 +30,12 @@
    "huygens_pupil": "S_128x128",
    "huygens_image": "S_128x128",
    "huygens_image_delta_um": 0.0,
-   "mtf_max_per_mm": 0.0,
-   "focus_range_mm": 20.0
+   "mtf_max_per_mm": 110.0,
+   "focus_range_mm": 20.0,
+   "huygens_mtf": true,
+   "huygens_mtf_pupil": "S_512x512",
+   "huygens_mtf_image": "S_512x512",
+   "huygens_mtf_image_delta_um": 4.0
   },
   "evaluation_plane": {
    "z_mm": 250.31953842941235,

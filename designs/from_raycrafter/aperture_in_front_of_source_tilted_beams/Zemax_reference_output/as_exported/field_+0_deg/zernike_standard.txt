@@ -18,14 +18,14 @@ OPD referenced to chief ray.
 Surface                      :	Image
 Field                        :	0.0000 (deg)
 Wavelength                   :	0.5500 µm
-Peak to Valley (to chief)    :	    0.46935352 waves
-Peak to Valley (to centroid) :	    0.46935352 waves
+Peak to Valley (to chief)    :	    0.47021667 waves
+Peak to Valley (to centroid) :	    0.47021667 waves
 
 From integration of the rays:
-RMS (to chief)               :	    0.13582981 waves
-RMS (to centroid)            :	    0.13582981 waves
-Variance                     :	    0.01844974 waves squared
-Strehl Ratio (Est)           :	    0.48269688
+RMS (to chief)               :	    0.13579185 waves
+RMS (to centroid)            :	    0.13579185 waves
+Variance                     :	    0.01843943 waves squared
+Strehl Ratio (Est)           :	    0.48289338
 
 From integration of the fitted coefficients:
 RMS (to chief)               :	    0.24120354 waves
