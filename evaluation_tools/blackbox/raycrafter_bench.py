@@ -306,8 +306,19 @@ def build(design_dir: Path, system: str = SYSTEM) -> tuple[Bench, list[str]]:
     part = box_part_number(bench, design.get("black_box") or design["name"])
     box_front_mm = bench_z(z[box])
     element = place(bench, part, box_front_mm, WHITEBOX)
+    turned_back = ""
+    if element.flipped:
+        # A tube lens comes on the bench flipped (raycrafter 85336285): its image side to the
+        # light, for a scanning microscope. Zemax's run sends the light into the box as the
+        # vendor fitted it, from the collimated side, so turn it back, as a user would.
+        element = bench.flip_lens(element.index)
+        if abs(element.front_z_mm - box_front_mm) > PLACEMENT_TOLERANCE_MM:
+            raise ValueError(f"turning {part} back moved it to {element.front_z_mm}")
+        turned_back = " (it comes on the bench flipped: turned back to the way Zemax has it)"
     check_box_geometry(part, element.back_z_mm, z[box] - z[1], bench_z(z[box + 1]))
-    notes.append(f"{part} (vendor {WHITEBOX}) with its front at z = {element.front_z_mm:g} mm")
+    notes.append(
+        f"{part} (vendor {WHITEBOX}) with its front at z = {element.front_z_mm:g} mm{turned_back}"
+    )
     for lens in design.get("raycrafter_lenses", []):
         front_mm = bench_z(z[lens["first_surface"]])
         element = place(bench, lens["part_number"], front_mm)
