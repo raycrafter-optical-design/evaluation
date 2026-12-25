@@ -1,15 +1,19 @@
 # Zemax reference output: scan_system_SL50_TL200_Cousa
 
-Written by `evaluation_tools/from_zemax/make_zemax_reference.py` from `scan_system_SL50_TL200_Cousa.zmx` with the vendor's black box put in place of its placeholder (the vendor's files are not kept in git; their SHA-256 and the file Zemax was given are in `run.json`) with OpticStudio 24.1.3 on 2026-12-24. Ground truth: do not edit. What each analysis is for is in `../zemax_analyses.md`.
+Written by `evaluation_tools/from_zemax/make_zemax_reference.py` from `scan_system_SL50_TL200_Cousa.zmx` with the vendor's black box put in place of its placeholder (the vendor's files are not kept in git; their SHA-256 and the file Zemax was given are in `run.json`) with OpticStudio 24.1.3 on 2026-12-25. Ground truth: do not edit. What each analysis is for is in `../zemax_analyses.md`.
 
 Text files are Zemax's own, as UTF-8 and without the folder of the file. `_curves.csv` and `_grid.csv` are the same plots in full precision. Lengths are in mm unless the column says otherwise; `opd` is in waves; `ErrorCode` and `vignetteCode` are 0 for a ray that gets through.
 
-Steps that failed: 3. Warnings: 3 (see `run.json`).
+Steps that failed: 0. Warnings: 0 (see `run.json`).
 
 | File |
 |---|
 | `as_exported/field_+0_deg/fft_mtf.txt` |
 | `as_exported/field_+0_deg/fft_mtf_curves.csv` |
+| `as_exported/field_+0_deg/fft_psf.txt` |
+| `as_exported/field_+0_deg/fft_psf_grid.csv` |
+| `as_exported/field_+0_deg/huygens_mtf.txt` |
+| `as_exported/field_+0_deg/huygens_mtf_curves.csv` |
 | `as_exported/field_+0_deg/huygens_psf.txt` |
 | `as_exported/field_+0_deg/huygens_psf_grid.csv` |
 | `as_exported/field_+0_deg/opd_fan.txt` |
@@ -28,15 +32,16 @@ Steps that failed: 3. Warnings: 3 (see `run.json`).
 | `as_exported/grid_distortion.txt` |
 | `as_exported/prescription.txt` |
 | `as_exported/rays_at_image.csv` |
-| `as_exported/rms_spot_vs_field.txt` |
 | `as_exported/rms_spot_vs_focus.txt` |
-| `as_exported/rms_wavefront_vs_field.txt` |
 | `as_exported/seidel.txt` |
-| `as_exported/strehl_vs_field.txt` |
 | `as_exported/surfaces.csv` |
 | `as_exported/system.json` |
 | `as_exported_configurations/configuration_1/field_+0_deg/fft_mtf.txt` |
 | `as_exported_configurations/configuration_1/field_+0_deg/fft_mtf_curves.csv` |
+| `as_exported_configurations/configuration_1/field_+0_deg/fft_psf.txt` |
+| `as_exported_configurations/configuration_1/field_+0_deg/fft_psf_grid.csv` |
+| `as_exported_configurations/configuration_1/field_+0_deg/huygens_mtf.txt` |
+| `as_exported_configurations/configuration_1/field_+0_deg/huygens_mtf_curves.csv` |
 | `as_exported_configurations/configuration_1/field_+0_deg/huygens_psf.txt` |
 | `as_exported_configurations/configuration_1/field_+0_deg/huygens_psf_grid.csv` |
 | `as_exported_configurations/configuration_1/field_+0_deg/opd_fan.txt` |
@@ -49,6 +54,10 @@ Steps that failed: 3. Warnings: 3 (see `run.json`).
 | `as_exported_configurations/configuration_1/field_+0_deg/zernike_standard.txt` |
 | `as_exported_configurations/configuration_10/field_+0_deg/fft_mtf.txt` |
 | `as_exported_configurations/configuration_10/field_+0_deg/fft_mtf_curves.csv` |
+| `as_exported_configurations/configuration_10/field_+0_deg/fft_psf.txt` |
+| `as_exported_configurations/configuration_10/field_+0_deg/fft_psf_grid.csv` |
+| `as_exported_configurations/configuration_10/field_+0_deg/huygens_mtf.txt` |
+| `as_exported_configurations/configuration_10/field_+0_deg/huygens_mtf_curves.csv` |
 | `as_exported_configurations/configuration_10/field_+0_deg/huygens_psf.txt` |
 | `as_exported_configurations/configuration_10/field_+0_deg/huygens_psf_grid.csv` |
 | `as_exported_configurations/configuration_10/field_+0_deg/opd_fan.txt` |
@@ -61,6 +70,10 @@ Steps that failed: 3. Warnings: 3 (see `run.json`).
 | `as_exported_configurations/configuration_10/field_+0_deg/zernike_standard.txt` |
 | `as_exported_configurations/configuration_11/field_+0_deg/fft_mtf.txt` |
 | `as_exported_configurations/configuration_11/field_+0_deg/fft_mtf_curves.csv` |
+| `as_exported_configurations/configuration_11/field_+0_deg/fft_psf.txt` |
+| `as_exported_configurations/configuration_11/field_+0_deg/fft_psf_grid.csv` |
+| `as_exported_configurations/configuration_11/field_+0_deg/huygens_mtf.txt` |
+| `as_exported_configurations/configuration_11/field_+0_deg/huygens_mtf_curves.csv` |
 | `as_exported_configurations/configuration_11/field_+0_deg/huygens_psf.txt` |
 | `as_exported_configurations/configuration_11/field_+0_deg/huygens_psf_grid.csv` |
 | `as_exported_configurations/configuration_11/field_+0_deg/opd_fan.txt` |
@@ -73,6 +86,10 @@ Steps that failed: 3. Warnings: 3 (see `run.json`).
 | `as_exported_configurations/configuration_11/field_+0_deg/zernike_standard.txt` |
 | `as_exported_configurations/configuration_2/field_+0_deg/fft_mtf.txt` |
 | `as_exported_configurations/configuration_2/field_+0_deg/fft_mtf_curves.csv` |
+| `as_exported_configurations/configuration_2/field_+0_deg/fft_psf.txt` |
+| `as_exported_configurations/configuration_2/field_+0_deg/fft_psf_grid.csv` |
+| `as_exported_configurations/configuration_2/field_+0_deg/huygens_mtf.txt` |
+| `as_exported_configurations/configuration_2/field_+0_deg/huygens_mtf_curves.csv` |
 | `as_exported_configurations/configuration_2/field_+0_deg/huygens_psf.txt` |
 | `as_exported_configurations/configuration_2/field_+0_deg/huygens_psf_grid.csv` |
 | `as_exported_configurations/configuration_2/field_+0_deg/opd_fan.txt` |
@@ -85,6 +102,10 @@ Steps that failed: 3. Warnings: 3 (see `run.json`).
 | `as_exported_configurations/configuration_2/field_+0_deg/zernike_standard.txt` |
 | `as_exported_configurations/configuration_3/field_+0_deg/fft_mtf.txt` |
 | `as_exported_configurations/configuration_3/field_+0_deg/fft_mtf_curves.csv` |
+| `as_exported_configurations/configuration_3/field_+0_deg/fft_psf.txt` |
+| `as_exported_configurations/configuration_3/field_+0_deg/fft_psf_grid.csv` |
+| `as_exported_configurations/configuration_3/field_+0_deg/huygens_mtf.txt` |
+| `as_exported_configurations/configuration_3/field_+0_deg/huygens_mtf_curves.csv` |
 | `as_exported_configurations/configuration_3/field_+0_deg/huygens_psf.txt` |
 | `as_exported_configurations/configuration_3/field_+0_deg/huygens_psf_grid.csv` |
 | `as_exported_configurations/configuration_3/field_+0_deg/opd_fan.txt` |
@@ -97,6 +118,10 @@ Steps that failed: 3. Warnings: 3 (see `run.json`).
 | `as_exported_configurations/configuration_3/field_+0_deg/zernike_standard.txt` |
 | `as_exported_configurations/configuration_4/field_+0_deg/fft_mtf.txt` |
 | `as_exported_configurations/configuration_4/field_+0_deg/fft_mtf_curves.csv` |
+| `as_exported_configurations/configuration_4/field_+0_deg/fft_psf.txt` |
+| `as_exported_configurations/configuration_4/field_+0_deg/fft_psf_grid.csv` |
+| `as_exported_configurations/configuration_4/field_+0_deg/huygens_mtf.txt` |
+| `as_exported_configurations/configuration_4/field_+0_deg/huygens_mtf_curves.csv` |
 | `as_exported_configurations/configuration_4/field_+0_deg/huygens_psf.txt` |
 | `as_exported_configurations/configuration_4/field_+0_deg/huygens_psf_grid.csv` |
 | `as_exported_configurations/configuration_4/field_+0_deg/opd_fan.txt` |
@@ -109,6 +134,10 @@ Steps that failed: 3. Warnings: 3 (see `run.json`).
 | `as_exported_configurations/configuration_4/field_+0_deg/zernike_standard.txt` |
 | `as_exported_configurations/configuration_5/field_+0_deg/fft_mtf.txt` |
 | `as_exported_configurations/configuration_5/field_+0_deg/fft_mtf_curves.csv` |
+| `as_exported_configurations/configuration_5/field_+0_deg/fft_psf.txt` |
+| `as_exported_configurations/configuration_5/field_+0_deg/fft_psf_grid.csv` |
+| `as_exported_configurations/configuration_5/field_+0_deg/huygens_mtf.txt` |
+| `as_exported_configurations/configuration_5/field_+0_deg/huygens_mtf_curves.csv` |
 | `as_exported_configurations/configuration_5/field_+0_deg/huygens_psf.txt` |
 | `as_exported_configurations/configuration_5/field_+0_deg/huygens_psf_grid.csv` |
 | `as_exported_configurations/configuration_5/field_+0_deg/opd_fan.txt` |
@@ -121,6 +150,10 @@ Steps that failed: 3. Warnings: 3 (see `run.json`).
 | `as_exported_configurations/configuration_5/field_+0_deg/zernike_standard.txt` |
 | `as_exported_configurations/configuration_6/field_+0_deg/fft_mtf.txt` |
 | `as_exported_configurations/configuration_6/field_+0_deg/fft_mtf_curves.csv` |
+| `as_exported_configurations/configuration_6/field_+0_deg/fft_psf.txt` |
+| `as_exported_configurations/configuration_6/field_+0_deg/fft_psf_grid.csv` |
+| `as_exported_configurations/configuration_6/field_+0_deg/huygens_mtf.txt` |
+| `as_exported_configurations/configuration_6/field_+0_deg/huygens_mtf_curves.csv` |
 | `as_exported_configurations/configuration_6/field_+0_deg/huygens_psf.txt` |
 | `as_exported_configurations/configuration_6/field_+0_deg/huygens_psf_grid.csv` |
 | `as_exported_configurations/configuration_6/field_+0_deg/opd_fan.txt` |
@@ -133,6 +166,10 @@ Steps that failed: 3. Warnings: 3 (see `run.json`).
 | `as_exported_configurations/configuration_6/field_+0_deg/zernike_standard.txt` |
 | `as_exported_configurations/configuration_7/field_+0_deg/fft_mtf.txt` |
 | `as_exported_configurations/configuration_7/field_+0_deg/fft_mtf_curves.csv` |
+| `as_exported_configurations/configuration_7/field_+0_deg/fft_psf.txt` |
+| `as_exported_configurations/configuration_7/field_+0_deg/fft_psf_grid.csv` |
+| `as_exported_configurations/configuration_7/field_+0_deg/huygens_mtf.txt` |
+| `as_exported_configurations/configuration_7/field_+0_deg/huygens_mtf_curves.csv` |
 | `as_exported_configurations/configuration_7/field_+0_deg/huygens_psf.txt` |
 | `as_exported_configurations/configuration_7/field_+0_deg/huygens_psf_grid.csv` |
 | `as_exported_configurations/configuration_7/field_+0_deg/opd_fan.txt` |
@@ -145,6 +182,10 @@ Steps that failed: 3. Warnings: 3 (see `run.json`).
 | `as_exported_configurations/configuration_7/field_+0_deg/zernike_standard.txt` |
 | `as_exported_configurations/configuration_8/field_+0_deg/fft_mtf.txt` |
 | `as_exported_configurations/configuration_8/field_+0_deg/fft_mtf_curves.csv` |
+| `as_exported_configurations/configuration_8/field_+0_deg/fft_psf.txt` |
+| `as_exported_configurations/configuration_8/field_+0_deg/fft_psf_grid.csv` |
+| `as_exported_configurations/configuration_8/field_+0_deg/huygens_mtf.txt` |
+| `as_exported_configurations/configuration_8/field_+0_deg/huygens_mtf_curves.csv` |
 | `as_exported_configurations/configuration_8/field_+0_deg/huygens_psf.txt` |
 | `as_exported_configurations/configuration_8/field_+0_deg/huygens_psf_grid.csv` |
 | `as_exported_configurations/configuration_8/field_+0_deg/opd_fan.txt` |
@@ -157,6 +198,10 @@ Steps that failed: 3. Warnings: 3 (see `run.json`).
 | `as_exported_configurations/configuration_8/field_+0_deg/zernike_standard.txt` |
 | `as_exported_configurations/configuration_9/field_+0_deg/fft_mtf.txt` |
 | `as_exported_configurations/configuration_9/field_+0_deg/fft_mtf_curves.csv` |
+| `as_exported_configurations/configuration_9/field_+0_deg/fft_psf.txt` |
+| `as_exported_configurations/configuration_9/field_+0_deg/fft_psf_grid.csv` |
+| `as_exported_configurations/configuration_9/field_+0_deg/huygens_mtf.txt` |
+| `as_exported_configurations/configuration_9/field_+0_deg/huygens_mtf_curves.csv` |
 | `as_exported_configurations/configuration_9/field_+0_deg/huygens_psf.txt` |
 | `as_exported_configurations/configuration_9/field_+0_deg/huygens_psf_grid.csv` |
 | `as_exported_configurations/configuration_9/field_+0_deg/opd_fan.txt` |
@@ -170,5 +215,9 @@ Steps that failed: 3. Warnings: 3 (see `run.json`).
 | `as_exported_configurations/configurations.csv` |
 | `as_exported_configurations/rays_at_image.csv` |
 | `as_exported_configurations/system.json` |
+| `mtf_reference/field_1_fft_mtf.txt` |
+| `mtf_reference/field_1_fft_mtf_curves.csv` |
+| `mtf_reference/field_1_huygens_mtf.txt` |
+| `mtf_reference/field_1_huygens_mtf_curves.csv` |
 | `run.json` |
 | `run.log` |
