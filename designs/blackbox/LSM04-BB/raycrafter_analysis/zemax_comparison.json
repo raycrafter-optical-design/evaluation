@@ -10,8 +10,7 @@
   "packaged_sha256": "3187771ae24e98807318bdd9b6bf0d95ae76d32f5b917025037577459346d77f",
   "validated_file": "LSM04-BB.json",
   "validated_sha256": "3187771ae24e98807318bdd9b6bf0d95ae76d32f5b917025037577459346d77f",
-  "same": true,
-  "kept_from_earlier_run": true
+  "same": true
  },
  "import_notes": [
   "Built from parts, as a user would: Thorlabs LSM04-BB (vendor Whitebox) with its front at z = 14.4 mm.",

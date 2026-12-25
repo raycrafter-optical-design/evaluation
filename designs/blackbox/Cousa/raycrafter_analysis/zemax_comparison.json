@@ -10,8 +10,7 @@
   "packaged_sha256": "23b2f6456266f7d4c6544e2ef4ece18f3a135ee5ff1da05bb47cb2920cd56852",
   "validated_file": "Cousa.json",
   "validated_sha256": "23b2f6456266f7d4c6544e2ef4ece18f3a135ee5ff1da05bb47cb2920cd56852",
-  "same": true,
-  "kept_from_earlier_run": true
+  "same": true
  },
  "import_notes": [
   "Built from parts, as a user would: Pacific Optica Cousa (vendor Whitebox) with its front at z = 1 mm.",

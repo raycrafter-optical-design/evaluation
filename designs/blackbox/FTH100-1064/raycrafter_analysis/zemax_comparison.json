@@ -10,8 +10,7 @@
   "packaged_sha256": "c95f44906853eb0c6b88e4a854c3991504d14bcc6aec65fbf50392fe58915eef",
   "validated_file": "FTH100-1064.json",
   "validated_sha256": "c95f44906853eb0c6b88e4a854c3991504d14bcc6aec65fbf50392fe58915eef",
-  "same": true,
-  "kept_from_earlier_run": true
+  "same": true
  },
  "import_notes": [
   "Built from parts, as a user would: Thorlabs FTH100-1064 (vendor Whitebox) with its front at z = 39 mm.",

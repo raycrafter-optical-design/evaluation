@@ -10,8 +10,7 @@
   "packaged_sha256": "cd85b3c24f1e19e90d85fdb1369ab0da4ad4b98d8244cd84714e7ed4dc1c19f2",
   "validated_file": "LSM54-850.json",
   "validated_sha256": "cd85b3c24f1e19e90d85fdb1369ab0da4ad4b98d8244cd84714e7ed4dc1c19f2",
-  "same": true,
-  "kept_from_earlier_run": true
+  "same": true
  },
  "import_notes": [
   "Built from parts, as a user would: Thorlabs LSM54-850 (vendor Whitebox) with its front at z = 17.8 mm.",
