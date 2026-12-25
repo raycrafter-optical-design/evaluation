@@ -37,10 +37,12 @@ beside the run, which it does not change, and nothing in it is scored.
 NOT YET RUN IN ZEMAX: written on 2026-12-25 without OpticStudio at hand. Every call mirrors one
 that has run: ``InsertNewSurfaceAt`` (``zemax_inserted_surfaces``), ``ChangeType`` with
 ``GetSurfaceTypeSettings`` (``zemax_probe``; ``SurfaceType.CoordinateBreak`` and ``Standard`` are
-members in ZOSPy 2.2.0's stubs), a ``Par`` cell's ``DoubleValue`` (read in
+members in ZOSPy 2.2.0's stubs; the converted file of ``parabolic_scan_engine``'s probe shows
+``ChangeType`` at work), a ``Par`` cell's ``DoubleValue`` (read in
 ``make_zemax_reference.tilt_about_x_deg``; set as ``IntegerValue`` is in
 ``set_paraxial_opd_mode``, where Zemax's refusal of a double for an integer cell showed the setter
-at work), ``Thickness`` and ``Radius`` (the field sweep, ``flatten_image``), ``TypeName``
+at work; never yet set, so ``set_parameter`` falls back on the surface's ``SurfaceData``),
+``Thickness`` and ``Radius`` (the field sweep, ``flatten_image``), ``TypeName``
 (``read_surfaces``: "Coordinate Break", "Standard") and ``GetGlobalMatrix`` (``surface_rows``).
 ZOSPy is not imported here, so this can be tested anywhere.
 """
@@ -76,6 +78,8 @@ VALUE_TOLERANCE = 1e-9  # a value read back against the one set (mm or degrees)
 RAY_DIRECTION_TOLERANCE = 1e-6  # the chief ray's direction cosine on the plane against P's
 # The cells of a coordinate break (``LDE.SurfaceColumn``), as in the file's PARM 1 to 6
 DECENTRE_Y_COLUMN, TILT_ABOUT_X_COLUMN = "Par2", "Par3"
+# The same two as ``ISurfaceCoordinateBreak`` properties (ZOSPy 2.2.0's stubs), the second way
+DECENTRE_Y_PROPERTY, TILT_ABOUT_X_PROPERTY = "Decenter_Y", "TiltAbout_X"
 COORDINATE_BREAK, STANDARD = "CoordinateBreak", "Standard"  # ``LDE.SurfaceType`` members
 COORDINATE_BREAK_NAME, STANDARD_NAME = "Coordinate Break", "Standard"  # their ``TypeName``
 COMMENT = "tangent plane, evaluation #264"
@@ -277,12 +281,13 @@ def one_plane(
     flatten_to_standard(run, image)
     require_okay(run, f"{folder} flat image")
 
+    # Saved before the geometry is checked, so that a plane Zemax put elsewhere can be looked at.
+    run.oss.save_as(run.path(f"{folder}/system.zmx").resolve())
+    run.write_json(f"{folder}/system.json", read_system(run))
     record = check_plane(run, image, plane, vertex_before, before, hx, hy)
     record.update(
         {"gap_before_mm": gap[0], "gap_mm": gap[1], "status": str(run.oss.update_status())}
     )
-    run.oss.save_as(run.path(f"{folder}/system.zmx").resolve())
-    run.write_json(f"{folder}/system.json", read_system(run))
     run.write_json(f"{folder}/tangent_plane.json", {**plane, **record})
     write_analyses(run, folder, plane_analyses(sampling, plane["field"]))
 
@@ -315,29 +320,63 @@ def insert_coordinate_break(run: Run, number: int, plane: dict[str, Any]) -> Non
         raise RuntimeError(f"surface {number} is a {row.TypeName}, not a coordinate break")
     row.Comment = COMMENT
     row.Thickness = 0.0
-    columns = run.zos.ZOSAPI.Editors.LDE.SurfaceColumn
-    for column, value in (
-        (DECENTRE_Y_COLUMN, plane["chief_y_mm"]),
-        (TILT_ABOUT_X_COLUMN, plane["tilt_about_x_deg"]),
+    for column, name, value in (
+        (DECENTRE_Y_COLUMN, DECENTRE_Y_PROPERTY, plane["chief_y_mm"]),
+        (TILT_ABOUT_X_COLUMN, TILT_ABOUT_X_PROPERTY, plane["tilt_about_x_deg"]),
     ):
-        cell = row.GetSurfaceCell(getattr(columns, column))
-        cell.DoubleValue = float(value)
-    run.oss.update_status()
-    for column, value in (
-        (DECENTRE_Y_COLUMN, plane["chief_y_mm"]),
-        (TILT_ABOUT_X_COLUMN, plane["tilt_about_x_deg"]),
-    ):
-        held = float(row.GetSurfaceCell(getattr(columns, column)).DoubleValue)
-        if abs(held - value) > VALUE_TOLERANCE:
-            raise RuntimeError(f"the coordinate break's {column} is {held}, not {value}")
+        set_parameter(run, row, column, name, float(value))
     if abs(float(row.Thickness)) > VALUE_TOLERANCE:
         raise RuntimeError(f"the coordinate break's thickness is {row.Thickness} mm, not 0")
     if lde.NumberOfSurfaces - 1 != number + 1:
         raise RuntimeError("the image surface is not right behind the coordinate break")
 
 
+def parameter_held(run: Run, row: Any, column: str) -> float:
+    """A coordinate break's parameter as the lens data holds it, read as a double cell (the read
+    that has run: ``make_zemax_reference.tilt_about_x_deg``, ``coordinate_break_parameters``)."""
+    return float(
+        row.GetSurfaceCell(getattr(run.zos.ZOSAPI.Editors.LDE.SurfaceColumn, column)).DoubleValue
+    )
+
+
+def set_parameter(run: Run, row: Any, column: str, name: str, value: float) -> None:
+    """Set one of a coordinate break's parameters and read it back.
+
+    First as the editor cell's ``DoubleValue`` (``Par2`` and ``Par3`` of a coordinate break are
+    double cells: Zemax's committed runs read them so; its setter refused a double only for an
+    integer cell, ``set_paraxial_opd_mode``). Never yet set in a run, so if Zemax refuses that or
+    does not hold the value, then through the surface's own properties (``SurfaceData``, which
+    ZOSPy casts to ``ISurfaceCoordinateBreak``: ``Decenter_Y``, ``TiltAbout_X``). The log says
+    which way took.
+
+    Raises
+    ------
+    RuntimeError
+        If neither way leaves the value in the lens data.
+    """
+    cell = row.GetSurfaceCell(getattr(run.zos.ZOSAPI.Editors.LDE.SurfaceColumn, column))
+    try:
+        cell.DoubleValue = value
+        run.oss.update_status()
+        held = parameter_held(run, row, column)
+        if abs(held - value) <= VALUE_TOLERANCE:
+            LOG.info("  coordinate break %s = %r (as the cell's DoubleValue)", column, held)
+            return
+        problem = f"the cell holds {held}"
+    except Exception as error:  # noqa: BLE001  (tried the other way below; both are logged)
+        problem = f"setting the cell failed: {error}"
+    LOG.info("  coordinate break %s: %s; set as SurfaceData.%s instead", column, problem, name)
+    setattr(row.SurfaceData, name, value)
+    run.oss.update_status()
+    held = parameter_held(run, row, column)
+    if abs(held - value) > VALUE_TOLERANCE:
+        raise RuntimeError(f"the coordinate break's {column} is {held}, not {value} ({problem})")
+    LOG.info("  coordinate break %s = %r (as SurfaceData.%s)", column, held, name)
+
+
 def flatten_to_standard(run: Run, image: int) -> None:
-    """Make the image a flat Standard surface (no conic or aspheric term left), read back."""
+    """Make the image a flat Standard surface (no aspheric term left; a conic does nothing at zero
+    curvature), read back."""
     row = run.oss.LDE.GetSurfaceAt(image)
     surface_types = run.zos.ZOSAPI.Editors.LDE.SurfaceType
     row.ChangeType(row.GetSurfaceTypeSettings(getattr(surface_types, STANDARD)))

@@ -196,14 +196,56 @@ TYPE_NAMES = {"CoordinateBreak": "Coordinate Break", "Standard": "Standard"}
 
 
 class Cell:
+    """An editor cell; ``refuse`` makes its ``DoubleValue`` setter raise (a Zemax that will not
+    take a coordinate break's parameter as a double)."""
+
+    refuse = False
+
     def __init__(self):
-        self.DoubleValue = 0.0
+        self.held = 0.0
+
+    @property
+    def DoubleValue(self):  # noqa: N802  (Zemax's names)
+        return self.held
+
+    @DoubleValue.setter
+    def DoubleValue(self, value):  # noqa: N802
+        if Cell.refuse:
+            raise ValueError("Expected Integer, got 'Double'")
+        self.held = value
+
+
+class CoordinateBreakData:
+    """``SurfaceData`` of a coordinate break, as ZOSPy casts it: properties over the cells."""
+
+    def __init__(self, row):
+        self.row = row
+
+    @property
+    def Decenter_Y(self):  # noqa: N802
+        return self.row.GetSurfaceCell("Par2").held
+
+    @Decenter_Y.setter
+    def Decenter_Y(self, value):  # noqa: N802
+        self.row.GetSurfaceCell("Par2").held = value
+
+    @property
+    def TiltAbout_X(self):  # noqa: N802
+        return self.row.GetSurfaceCell("Par3").held
+
+    @TiltAbout_X.setter
+    def TiltAbout_X(self, value):  # noqa: N802
+        self.row.GetSurfaceCell("Par3").held = value
 
 
 class Row:
     def __init__(self, type_name="Standard", thickness=0.0, radius=math.inf):
         self.TypeName, self.Thickness, self.Radius, self.Comment = type_name, thickness, radius, ""
         self.cells = {}
+
+    @property
+    def SurfaceData(self):  # noqa: N802
+        return CoordinateBreakData(self)
 
     def GetSurfaceTypeSettings(self, member):  # noqa: N802  (Zemax's names)
         return member
@@ -399,3 +441,23 @@ def test_a_system_zemax_calls_invalid_stops_each_part_and_nothing_is_analysed(
     run, analysed = run_step(tmp_path, monkeypatch, Oss(Lde(), status="Surface 4: bad"))
     assert len(run.failed) == 3 and all("Surface 4: bad" in m for _, m in run.failed)
     assert analysed == []
+
+
+def test_a_cell_that_refuses_a_double_is_set_through_the_surfaces_own_data(tmp_path, monkeypatch):
+    monkeypatch.setattr(Cell, "refuse", True)
+    oss = Oss(Lde())
+    run, analysed = run_step(tmp_path, monkeypatch, oss)
+    assert run.failed == []
+    assert [folder for folder, _ in analysed][1:] == [
+        "tangent_plane_image/field_+5_deg",
+        "tangent_plane_image/field_+10_deg",
+    ]
+    assert oss.LDE.rows[4].GetSurfaceCell("Par2").held == pytest.approx(16.946449040094215)
+
+
+def test_a_plane_that_fails_its_check_is_still_saved(tmp_path, monkeypatch):
+    oss = Oss(Lde(tilt_sign=-1.0))
+    run, _ = run_step(tmp_path, monkeypatch, oss)
+    assert [path.parent.name for path in oss.saved] == ["field_+5_deg", "field_+10_deg"]
+    assert "tangent_plane_image/field_+5_deg/system.json" in run.written
+    assert "tangent_plane_image/field_+5_deg/tangent_plane.json" not in run.written
