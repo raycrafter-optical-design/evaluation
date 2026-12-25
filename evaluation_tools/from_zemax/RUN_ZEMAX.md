@@ -623,6 +623,25 @@ Not asked for on a design with an odd number of mirrors (`fold_one_up`, `fold_on
 `fold_clipping_mirror`): Zemax's Huygens PSF has the wrong sign there (evaluation #84), and so has its MTF.
 
 
+## A curved image replaced by its tangent plane (evaluation #264): a test, run by name
+
+Written on 2026-12-25 **without Zemax at hand**; not yet run. Not picked up by `--pending` (it is added to the run of
+`conic_image_paraboloid_r4` that exists, in `Zemax_reference_output/tangent_plane_image/`, and changes nothing else):
+
+```
+uv run make_zemax_reference.py conic_image_paraboloid_r4 --only tangent_plane_image --list
+uv run make_zemax_reference.py conic_image_paraboloid_r4 --only tangent_plane_image
+```
+
+For 5 and 10 degrees in turn, from the file afresh, through Zemax (`zemax_tangent_plane.py`): the gap in front of the
+image is shortened by the sag where the chief ray meets the paraboloid (P), a coordinate break (decentre y 8.656909 /
+16.946449 mm, tilt about x -12.4955 / -24.8250 degrees) is put in front of the image, and the image is made a flat
+Standard surface. Zemax's status is read after each change and must be Okay, with five rays traced (`require_okay`);
+Zemax's global matrix must put the new image at P along the paraboloid's normal, and the chief ray must meet it at its
+vertex. Then Zemax's FFT MTF, Huygens MTF and Huygens PSF of that field, with the design's own settings, in
+`tangent_plane_image/field_+5_deg/` and `field_+10_deg/` (with `system.zmx`, `system.json`, `tangent_plane.json`); and the
+same three on the paraboloid at 0 degrees (`paraboloid_field_+0_deg/`), as a control. The design's `zemax_analyses.md` has the question, the predictions and what each outcome means.
+
 ## The Huygens integral, finite objects, the stop on the galvo, POP on a stop behind a plane, the RMS method (evaluation #288 #269 #275 #294, raycrafter #570 #572)
 
 **Run on 2026-12-24** (19:00 to 20:33; the Olympus objectives were stopped, #294). The three forced-integral runs (1.

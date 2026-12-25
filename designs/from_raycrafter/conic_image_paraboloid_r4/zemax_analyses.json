@@ -32,5 +32,30 @@
    "sample_size": "S_1024x1024",
    "multiply_by_diffraction_limit": true
   }
+ },
+ "tangent_plane_image": {
+  "image_surface": 4,
+  "control_fields": [
+   1
+  ],
+  "planes": [
+   {
+    "field": 2,
+    "field_y_deg": 5.0,
+    "chief_y_mm": 8.656908518587056,
+    "sag_mm": -0.9480084399824751,
+    "slope": -0.22161284577873755,
+    "tilt_about_x_deg": -12.495531765099036
+   },
+   {
+    "field": 3,
+    "field_y_deg": 10.0,
+    "chief_y_mm": 16.946449040094215,
+    "sag_mm": -3.7547238457613936,
+    "slope": -0.4625949653396671,
+    "tilt_about_x_deg": -24.825023490753544
+   }
+  ],
+  "reason": "evaluation #264: is Zemax's off-axis Huygens MTF, 0.36 from its own FFT MTF, about the image being tilted to the chief ray or about it being curved? A test, not a reference."
  }
 }

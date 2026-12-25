@@ -71,6 +71,9 @@ STOP_ON_GALVO = "stop_on_galvo"
 # Copies of a design with one build error each, traced through focus at RayCrafter's field points
 # (``zemax_tolerancing.py``, raycrafter #257): opt-in and added like POP.
 TOLERANCING = "tolerancing"
+# A curved image replaced by its tangent plane at a field's chief ray (``zemax_tangent_plane.py``,
+# evaluation #264): opt-in and added like POP.
+TANGENT_PLANE_IMAGE = "tangent_plane_image"
 # Steps that ``--only`` adds to a design already run, and that do not make it pending.
 ADDED_STEPS = (
     POP,
@@ -86,6 +89,7 @@ ADDED_STEPS = (
     FINITE_OBJECT,
     STOP_ON_GALVO,
     TOLERANCING,
+    TANGENT_PLANE_IMAGE,
 )
 # Zemax's setting of the Huygens integral (System Explorer, Advanced): the name in a design's
 # ``sampling.huygens_integral``, and the member of ZOSAPI's ``HuygensIntegralSettings`` it sets.
@@ -855,6 +859,16 @@ def list_plan(design_dir: Path, settings: dict[str, Any]) -> None:
                 f"{plan['stop_surface']} (set through Zemax, followed by Zemax's own status and a "
                 f"chief-ray trace), every configuration: {STOP_ON_GALVO}/ (or alone, on a design "
                 f"already run: --only {STOP_ON_GALVO}). Not yet run in Zemax"
+            )
+            continue
+        if name == TANGENT_PLANE_IMAGE:
+            plan = settings[TANGENT_PLANE_IMAGE]
+            fields = ", ".join(str(plane["field"]) for plane in plan["planes"])
+            print(
+                f"    a test: the image made its tangent plane at the chief ray of field {fields} "
+                "(a coordinate break and a flat image, each change checked by Zemax), FFT and "
+                f"Huygens MTF and Huygens PSF there and at field {plan.get('control_fields')} as "
+                f"it is: {TANGENT_PLANE_IMAGE}/ (--only {TANGENT_PLANE_IMAGE}). Not yet run in Zemax"
             )
             continue
         if name == POP:

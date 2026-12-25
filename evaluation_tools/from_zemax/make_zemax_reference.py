@@ -54,9 +54,14 @@ Added to a design already run (``--only <step>``, like ``pop``), where its setti
     Copies of the design with one build error each, their RMS wavefront through focus at
     RayCrafter's tolerancing field points (``zemax_tolerancing.py``, raycrafter #257); done with
     the first run of a new design too.
+``tangent_plane_image/``
+    A curved image replaced, field by field, by its tangent plane at the chief ray (a coordinate
+    break and a flat image), with Zemax's two MTFs and its Huygens PSF there
+    (``zemax_tangent_plane.py``, evaluation #264). A test, not a reference.
 
-Both, and ``sampling.huygens_integral`` (the Huygens integral set through Zemax on every load,
-evaluation #288), read Zemax's own status after the change and stop that step if it is not Okay.
+``finite_object``, ``stop_on_galvo``, ``tangent_plane_image`` and ``sampling.huygens_integral``
+(the Huygens integral set through Zemax on every load, evaluation #288) read Zemax's own status
+after the change and stop that step if it is not Okay.
 
 Designs made in RayCrafter (``designs/from_raycrafter/``) have:
 
@@ -195,6 +200,7 @@ from evaluation_tools.from_zemax.zemax_settings import (  # noqa: E402
     SET_APODIZATION,
     SPIDER,
     STOP_ON_GALVO,
+    TANGENT_PLANE_IMAGE,
     TOLERANCING,
     angle_label,
     beam_analyses,
@@ -211,6 +217,9 @@ from evaluation_tools.from_zemax.zemax_settings import (  # noqa: E402
     wavelength_number,
 )
 from evaluation_tools.from_zemax.zemax_spider import do_spider, spider_plan  # noqa: E402
+from evaluation_tools.from_zemax.zemax_tangent_plane import (  # noqa: E402
+    do_tangent_plane_image,
+)
 from evaluation_tools.from_zemax.zemax_tolerancing import do_tolerancing  # noqa: E402
 from evaluation_tools.from_zemax.zemax_variants import (  # noqa: E402
     do_finite_object,
@@ -1195,6 +1204,13 @@ def do_stop_on_galvo_step(run: Run, source: Path) -> None:
     )
 
 
+def do_tangent_plane_image_step(run: Run, source: Path) -> None:
+    """The exported file with its curved image replaced by the tangent plane at each planned
+    field's chief ray, and the file as it is at the control fields (``zemax_tangent_plane.py``,
+    evaluation #264); in ``tangent_plane_image/``."""
+    do_tangent_plane_image(run, lambda: open_design(run, source), read_system)
+
+
 def do_finite_object_step(run: Run, source: Path) -> None:
     """The file with its object at a finite distance and each ray aiming setting in turn, all
     its own fields (``zemax_variants.do_finite_object``, raycrafter #572); in
@@ -1469,6 +1485,7 @@ def do_design(
         MTF_REFERENCE: lambda: do_mtf_reference_step(run, source),
         FINITE_OBJECT: lambda: do_finite_object_step(run, source),
         STOP_ON_GALVO: lambda: do_stop_on_galvo_step(run, source),
+        TANGENT_PLANE_IMAGE: lambda: do_tangent_plane_image_step(run, source),
         EVALUATION_PLANE: lambda: do_evaluation_plane(run, source, EVALUATION_PLANE),
         EVALUATION_PLANE_WHOLE: lambda: do_evaluation_plane_whole(
             run, source, EVALUATION_PLANE_WHOLE
@@ -1565,6 +1582,7 @@ ADDED_STEP_FUNCTIONS = {
     MTF_REFERENCE: do_mtf_reference_step,
     FINITE_OBJECT: do_finite_object_step,
     STOP_ON_GALVO: do_stop_on_galvo_step,
+    TANGENT_PLANE_IMAGE: do_tangent_plane_image_step,
 }
 
 
@@ -1659,7 +1677,8 @@ def main() -> int:
         "of place; light_sheet: POP through a line focus; mtf_reference: Huygens and finer "
         "FFT MTF of chosen fields; finite_object: the object at a finite distance, each ray "
         "aiming in turn; stop_on_galvo: the galvo scan with the stop on the galvo; tolerancing: "
-        "copies with one build error each, through focus; each where "
+        "copies with one build error each, through focus; tangent_plane_image: a curved image "
+        "replaced by its tangent plane at the chief ray, MTFs and PSF there; each where "
         "its zemax_analyses.json asks for it); the run is not replaced",
     )
     options = parser.parse_args()
