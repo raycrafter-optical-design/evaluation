@@ -1182,3 +1182,10 @@ error of our code is still raised.
 **Why:** without output from Zemax there is no verdict to give, and Optiland crashes on this file.
 Rejected: an Optiland comparison on a copy without the conic pickups, which would not be the file as
 authored. The crash has no `Upstream` issue: it is an error, not a wrong number.
+
+## 2026-12-25: What the two Optiland pull requests hold (evaluation #14, #202)
+**Decision:** #14 adds only a Python warning and `MaterialFile.dispersion_formula`; no other
+properties. #202 covers the order flag in the reader (tilts and decenters) and the writer.
+**Why:** `spectral_range("n"/"k")` is already public (0.7.1) and says what the other private reads
+did. Changing only the reader's tilt order, as first drafted, would break order-flag-1 breaks
+(read right now) and Optiland's own save and load of a surface tilted about two axes.

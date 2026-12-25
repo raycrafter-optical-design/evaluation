@@ -287,20 +287,19 @@ On the collection optics, `op.draw()` shows rays rising to 45 mm above the axis 
 
 `OpticViewer3D` draws the rays up to the galvo mirror and then stops, and several elements appear in the wrong places. The same viewer is correct for the collection optics and the tube lens. The ray coordinates themselves are right (the projected layout from the same coordinates shows the full path), so the fault seems to be in the viewer. See the excitation page.
 
-## 11. No public way to ask what data a material has, and missing `k` prints to stdout — CONFIRMED
+## 11. A missing `k` is printed to stdout, and nothing says whether n comes from a formula — CONFIRMED
 
-**Tracked in:** [#14](https://github.com/raycrafter-optical-design/evaluation/issues/14)
+**Tracked in:** [#14](https://github.com/raycrafter-optical-design/evaluation/issues/14) (the issue to file and the pull request are drafted there).
 
-**Upstream:** not yet filed (found in RayCrafter, 2026-11-29; draft for Rob).
+**Upstream:** not filed. A patch is ready: [`patches/material_data_queries.master.patch`](patches/material_data_queries.master.patch) (made on `master` 2c59d383) and [`.0.7.1.patch`](patches/material_data_queries.0.7.1.patch).
 
-**Symptom:** `Material("CaF2").k(0.555)`, which every ray trace through the glass calls, prints `WARNING: No extinction coefficient data found for Malitson.yml. Assuming it is 0.` to standard output (not `warnings` or `logging`). That corrupts protocols using standard output, such as an MCP server on stdio. Nothing public says whether a material has absorption data, or over which wavelengths it or its dispersion formula hold (`min_wavelength` and `max_wavelength` are None for N-BK7).
+**Symptom:** `Material("CaF2").k(0.555)`, which every ray trace through the glass calls, `print`s `WARNING: No extinction coefficient data found for Malitson.yml. Assuming it is 0.` to standard output, not through `warnings`. That corrupts protocols using standard output, such as an MCP server on stdio. Nothing public says whether n follows a dispersion formula or is interpolated between samples.
 
-```python
-from optiland.materials import Material
+**What is already public** (0.7.1; an earlier draft here said nothing was): `spectral_range("n")` and `spectral_range("k")` give the wavelengths of the data, and `spectral_range("k")` is None where there is no extinction data. `min_wavelength` and `max_wavelength` of `Material` are lookup filters, not data ranges.
 
-Material("CaF2").k(0.555)  # prints
-print(Material("N-BK7").min_wavelength, Material("N-BK7").max_wavelength)  # None None
-```
+**Fix in the patch:** an `OptilandMaterialWarning`, once per material, and a read-only `MaterialFile.dispersion_formula` ("formula 2", or None for a table).
+
+**Repro:** [`repro_material_data_queries.py`](repro_material_data_queries.py).
 
 ## 12. `FFTMTF`'s cutoff ignores an aperture that blocks the edge of the pupil — CONFIRMED
 
@@ -1032,15 +1031,19 @@ Also: the *Seidel coefficients, sizes* row fails because of the r^4 term (entry 
 
 **Repro:** [`repro_distortion_after_fold.py`](repro_distortion_after_fold.py) (an ideal lens, f = 12.5 mm, the fold 5000 mm from the origin; 0.7.1 and `master` 2c59d383 give the same): -0.0516 % at 5 degrees behind the fold, where it should be 0 (and 0.0516 % as `GridDistortion`'s largest); 0.0000 % unfolded, and 0.0001 % with the probe at 1e-7. Fix: a larger default probe (1e-6 to 1e-5 of the field: its third-order error is then below 1e-10 of the distortion), or one scaled to the image's distance from the origin. A larger probe alone moves the rounding to `Distortion`'s first sample, at normalised field 1e-10 (`linspace(1e-10, 1, num_points)`): with the probe at 1e-5 that sample reads +0.0516 % behind the fold, so it would need the same change. Reproduced independently 2026-12-25 (review of PR #310) with a different script: same -0.051573 %.
 
-## 56. The Zemax reader turns a coordinate break's tilts in the wrong order — CONFIRMED in Zemax, cause located
+## 56. Coordinate breaks are not read or written in Zemax's order of tilts and decenters — CONFIRMED in Zemax, cause located
 
-**Tracked in:** [#202](https://github.com/raycrafter-optical-design/evaluation/issues/202) (the issue to file is drafted there).
+**Tracked in:** [#202](https://github.com/raycrafter-optical-design/evaluation/issues/202) (the issue to file and the pull request are drafted there).
 
-**Upstream:** not filed; no duplicate found (searched 2026-12-16 and 2026-12-25). The drafted diff was made on `master` ba55d86a and no longer applies on 2c59d383: it must be made again before filing.
+**Upstream:** not filed; no duplicate found (searched 2026-12-16 and 2026-12-25). A patch is ready: [`patches/zemax_break_order.master.patch`](patches/zemax_break_order.master.patch) (made on `master` 2c59d383) and [`.0.7.1.patch`](patches/zemax_break_order.0.7.1.patch).
 
-**Symptom:** the reader gives a `COORDBRK`'s three tilts to `CoordinateSystem`, which turns by Rz.Ry.Rx. Zemax turns by Rx.Ry.Rz (`designs/from_zemax/coordbrk_tilt_order`, to 6e-16). They agree if only one tilt is not zero. A break tilted about two axes puts everything after it on the wrong axes, with no warning.
+**Symptom:** with order flag (`PARM 6`) 0, Zemax decenters, then tilts by Rx.Ry.Rz (`designs/from_zemax/coordbrk_tilt_order`, to 6e-16); otherwise it tilts by Rz.Ry.Rx, then decenters (User's Manual, "The order flag"; not run in Zemax by us). The reader gives the three tilts to `CoordinateSystem`, which is Rz.Ry.Rx, and ignores the flag; the writer writes those angles as order-0 tilts and closes with their negatives, also at order 0. A break of order 0 tilted about two axes puts everything after it on the wrong axes, with no warning. Single tilts are not affected.
 
-**Repro:** [`repro_zemax_break_tilt_order.py`](repro_zemax_break_tilt_order.py), the same on 0.7.1 and `master` 2c59d383: a collimating off-axis parabola with tilts -90, -90 gives NaN, and a focusing one turned 45 degrees misses its focus by 1.2e5 µm. Built through Optiland's API both are right.
+**Checked (2026-12-25):** on the 29 files with breaks that have Zemax's global matrices (`surfaces.csv`), `master` is off by 236 to 610 mm on three (`oap_collimating_90deg` and both parabolic scan engines) and the patched reader agrees on all 29 (axes to 6e-16).
+
+**Repro:** [`repro_zemax_break_tilt_order.py`](repro_zemax_break_tilt_order.py), the same on 0.7.1 and `master` 2c59d383: a collimating off-axis parabola with tilts -90, -90 gives NaN, a focusing one turned 45 degrees misses its focus by 1.2e5 µm, the way back with order flag 1 does not return, and a saved tilted surface has the wrong axes in Zemax.
+
+**Also seen, not in the patch:** the writer puts a tilted surface's thickness on the surface, before the return break, so Zemax would take it along the tilted axis and everything after moves sideways (10 mm behind a 0.3 rad tilt: 2.96 mm). It saves no design of ours: RayCrafter writes its own breaks.
 
 ## Meanings that differ from Zemax's (not bugs), found with the TWINKLE designs
 

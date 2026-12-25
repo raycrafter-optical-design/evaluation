@@ -1,0 +1,507 @@
+diff --git a/optiland/fileio/zemax/_tilts.py b/optiland/fileio/zemax/_tilts.py
+new file mode 100644
+index 0000000..c453722
+--- /dev/null
++++ b/optiland/fileio/zemax/_tilts.py
+@@ -0,0 +1,39 @@
++"""The order of the tilts of a Zemax coordinate break.
++
++With order flag (``PARM 6``) 0, a break tilts about X, then the new Y, then the new
++Z: the matrix ``Rx @ Ry @ Rz``. With any other value it tilts about Z, then the new
++Y, then the new X: ``Rz @ Ry @ Rx``, which is what ``CoordinateSystem`` does with its
++own angles. In SciPy's notation these are the sequences ``"XYZ"`` and ``"xyz"``.
++"""
++
++from __future__ import annotations
++
++import warnings
++
++from scipy.spatial.transform import Rotation
++
++
++def reorder_tilts(
++    tilts_deg: tuple[float, float, float], from_order: str, to_order: str
++) -> tuple[float, float, float]:
++    """Give the angles of the same rotation in another Euler sequence.
++
++    Args:
++        tilts_deg: Angles about x, y and z, in degrees.
++        from_order: SciPy sequence of ``tilts_deg``, ``"XYZ"`` or ``"xyz"``.
++        to_order: SciPy sequence of the result, ``"XYZ"`` or ``"xyz"``.
++
++    Returns:
++        Angles about x, y and z in degrees. With at most one tilt that is not zero
++        the two sequences agree, and the angles are returned as they are.
++    """
++    if sum(tilt != 0.0 for tilt in tilts_deg) <= 1:
++        return tilts_deg
++    with warnings.catch_warnings():
++        # At gimbal lock SciPy picks one of the pairs of angles that give the
++        # same rotation, which is all that is needed here.
++        warnings.filterwarnings("ignore", message="Gimbal lock")
++        angles = Rotation.from_euler(from_order, tilts_deg, degrees=True).as_euler(
++            to_order, degrees=True
++        )
++    return tuple(float(angle) for angle in angles)
+diff --git a/optiland/fileio/zemax/reader/converter.py b/optiland/fileio/zemax/reader/converter.py
+index 7016e96..34e5cde 100644
+--- a/optiland/fileio/zemax/reader/converter.py
++++ b/optiland/fileio/zemax/reader/converter.py
+@@ -17,6 +17,7 @@ import optiland.backend as be
+ from optiland.apodization import GaussianApodization
+ from optiland.coordinate_system import CoordinateSystem
+ from optiland.fileio.base import BaseOpticReader
++from optiland.fileio.zemax._tilts import reorder_tilts
+ from optiland.fileio.zemax.model import ZemaxDataModel
+ from optiland.fileio.zemax.reader._pickups import add_pickups
+ from optiland.fileio.zemax.reader.parser import ZemaxDataParser
+@@ -155,27 +156,37 @@ class ZemaxToOpticConverter(BaseOpticReader):
+         return optic_index
+ 
+     def _consume_coordinate_break(self, surf: dict[str, Any]) -> None:
+-        """Fold a COORDBRK surface's transform into the running CoordinateSystem."""
+-        dx = float(surf.get("param_0", 0.0))
+-        dy = float(surf.get("param_1", 0.0))
+-        dz = float(surf.get("thickness", 0.0))
+-        rx = be.deg2rad(surf.get("param_2", 0.0))
+-        ry = be.deg2rad(surf.get("param_3", 0.0))
+-        rz = be.deg2rad(surf.get("param_4", 0.0))
++        """Fold a COORDBRK surface's transform into the running CoordinateSystem.
+ 
+-        # Chain: first apply rotations/decenters, then thickness (Z)
++        With order flag (``PARM 6``) 0 the break decenters, then tilts; with any
++        other value it tilts, then decenters in the tilted axes. The thickness
++        comes last either way.
++        """
++        decenter = (float(surf.get("param_0", 0.0)), float(surf.get("param_1", 0.0)))
++        dz = float(surf.get("thickness", 0.0))
++        tilts_deg = tuple(float(surf.get(f"param_{n}", 0.0)) for n in (2, 3, 4))
++        decenter_first = float(surf.get("param_5", 0.0)) == 0.0
++        if decenter_first:
++            # The order of the tilts depends on the flag too (see reorder_tilts).
++            tilts_deg = reorder_tilts(tilts_deg, "XYZ", "xyz")
++        rx, ry, rz = (be.deg2rad(tilt) for tilt in tilts_deg)
++
++        no_decenter = (0.0, 0.0)
++        before, after = (
++            (decenter, no_decenter) if decenter_first else (no_decenter, decenter)
++        )
++        # Chain: decenter and tilt in their order, then the thickness (Z)
+         cs_rot = CoordinateSystem(
+-            x=dx,
+-            y=dy,
+-            z=0.0,
++            x=before[0],
++            y=before[1],
+             rx=rx,
+             ry=ry,
+             rz=rz,
+             reference_cs=self.current_cs,
+         )
+         self.current_cs = CoordinateSystem(
+-            x=0.0,
+-            y=0.0,
++            x=after[0],
++            y=after[1],
+             z=dz,
+             reference_cs=cs_rot,
+         )
+diff --git a/optiland/fileio/zemax/reader/parser.py b/optiland/fileio/zemax/reader/parser.py
+index 2a9920e..e47ed8b 100644
+--- a/optiland/fileio/zemax/reader/parser.py
++++ b/optiland/fileio/zemax/reader/parser.py
+@@ -554,9 +554,8 @@ class ZemaxDataParser:
+         The codes are those of OpticStudio's surface properties (ZPL
+         ``SETSURFACEPROPERTY``): order 0 decenters then tilts, and 1 tilts
+         then decenters; after status 0 is explicit, and other values pick up
+-        or reverse a surface's tilt and decenter. The reader resolves neither
+-        and decenters before it tilts, so it warns where that can change the
+-        result. Other ``SCBD`` lines are not read, and warn too.
++        or reverse a surface's tilt and decenter. The reader does not resolve
++        those, and warns. Other ``SCBD`` lines are not read, and warn too.
+         """
+         values = [float(v) for v in data[1:9]]
+         values += [0.0] * (8 - len(values))
+@@ -577,14 +576,6 @@ class ZemaxDataParser:
+                 "does not resolve; it uses the values in the file as explicit.",
+                 stacklevel=4,
+             )
+-        # With a single decenter or tilt, the order changes nothing.
+-        if order != 0 and sum(v != 0.0 for v in values[3:8]) > 1:
+-            warnings.warn(
+-                f"Surface {surface}: SCBD order {order} (tilt, then decenter) is "
+-                "not supported; the reader decenters, then tilts, which can place "
+-                "the surface wrongly.",
+-                stacklevel=4,
+-            )
+         self._current_surf_data[key] = {
+             "param_0": values[3],
+             "param_1": values[4],
+diff --git a/optiland/fileio/zemax/writer/formatter.py b/optiland/fileio/zemax/writer/formatter.py
+index 608ac46..65d4263 100644
+--- a/optiland/fileio/zemax/writer/formatter.py
++++ b/optiland/fileio/zemax/writer/formatter.py
+@@ -22,6 +22,7 @@ from optiland.fileio.common import (
+     validate_material_propagation,
+     warn_pickups_solves,
+ )
++from optiland.fileio.zemax._tilts import reorder_tilts
+ from optiland.fileio.zemax.model import ZemaxDataModel
+ from optiland.fileio.zemax.surfaces import (
+     CoordinateBreakSurfaceHandler,
+@@ -216,6 +217,9 @@ class OpticToZemaxConverter:
+                     rx_deg=-cs_angles[0],
+                     ry_deg=-cs_angles[1],
+                     rz_deg=-cs_angles[2],
++                    # Tilt, then decenter: in this order the negated values
++                    # undo the break in front of the surface.
++                    order=1,
+                 )
+                 output_idx += 1
+ 
+@@ -238,7 +242,10 @@ class OpticToZemaxConverter:
+         return optiland_type
+ 
+     def _coordinate_break_angles(self, cs: Any) -> tuple[float, float, float] | None:
+-        """Return (rx, ry, rz) in degrees if *cs* has a non-trivial transform."""
++        """Return a coordinate break's tilts in degrees, for order flag 0.
++
++        None if *cs* has neither a tilt nor a decenter.
++        """
+         has_tilt = any(
+             abs(float(getattr(cs, attr, 0.0))) > 1e-12 for attr in ("rx", "ry", "rz")
+         )
+@@ -247,11 +254,8 @@ class OpticToZemaxConverter:
+         )
+         if not (has_tilt or has_decenter):
+             return None
+-        return (
+-            math.degrees(float(cs.rx)),
+-            math.degrees(float(cs.ry)),
+-            math.degrees(float(cs.rz)),
+-        )
++        tilts_deg = tuple(math.degrees(float(a)) for a in (cs.rx, cs.ry, cs.rz))
++        return reorder_tilts(tilts_deg, "xyz", "XYZ")
+ 
+     def _encode_surface_body(
+         self,
+diff --git a/tests/test_fileio/test_zemax_break_order.py b/tests/test_fileio/test_zemax_break_order.py
+new file mode 100644
+index 0000000..0f44982
+--- /dev/null
++++ b/tests/test_fileio/test_zemax_break_order.py
+@@ -0,0 +1,215 @@
++"""The order of the decenters and tilts of a Zemax coordinate break.
++
++With order flag (``PARM 6``) 0, a break decenters, then tilts about X, the new Y and
++the new Z. With any other value it tilts about Z, the new Y and the new X, then
++decenters. A break that does one thing only is the same in both, so a chain of such
++breaks says what one break with several must do.
++"""
++
++from __future__ import annotations
++
++import warnings
++
++import numpy as np
++import pytest
++from scipy.spatial.transform import Rotation
++
++import optiland.backend as be
++from optiland.fileio import load_zemax_file, save_zemax_file
++from optiland.fileio.zemax.writer.formatter import OpticToZemaxConverter
++from optiland.optic import Optic
++from optiland.rays import RealRays
++from tests.utils import assert_allclose
++
++_HEADER = """VERS 240000 3 0
++MODE SEQ
++UNIT MM X W X CM MR CPMM
++ENPD 10
++WAVM 1 0.55 1
++PWAV 1
++FTYP 0 0 1 1 0 0 0
++XFLN 0
++YFLN 0
++"""
++
++
++def _surf(index: int, *lines: str) -> str:
++    return f"SURF {index}\n" + "".join(f"  {line}\n" for line in lines)
++
++
++def _plane(index: int, thickness: str) -> str:
++    return _surf(index, "TYPE STANDARD", "CURV 0.0", f"DISZ {thickness}")
++
++
++def _break(
++    index: int, thickness: str, dx=0.0, dy=0.0, tx=0.0, ty=0.0, tz=0.0, order=0
++) -> str:
++    values = (dx, dy, tx, ty, tz, order)
++    parms = [f"PARM {n} {value}" for n, value in enumerate(values, start=1)]
++    return _surf(index, "TYPE COORDBRK", *parms, f"DISZ {thickness}")
++
++
++def _write(tmp_path, name: str, *surfaces: str) -> str:
++    path = tmp_path / f"{name}.zmx"
++    path.write_text(_HEADER + "".join(surfaces), encoding="utf-8")
++    return str(path)
++
++
++def _frame(optic, index: int = -1):
++    """Origin and axes (columns) of a surface, in global coordinates."""
++    origin, axes = optic.surfaces[index].geometry.cs.get_effective_transform()
++    return be.to_numpy(origin), be.to_numpy(axes)
++
++
++def _assert_same_frame(first, second) -> None:
++    assert_allclose(first[0], second[0], atol=1e-9)
++    assert_allclose(first[1], second[1], atol=1e-9)
++
++
++@pytest.mark.parametrize("order", [0, 1])
++@pytest.mark.parametrize(
++    "dx, dy, tx, ty, tz",
++    [
++        (1.0, 2.0, 30.0, 40.0, 50.0),
++        (0.0, 0.0, -90.0, -90.0, 0.0),
++        (1.0, 2.0, 90.0, -45.0, 90.0),
++        (1.0, 2.0, 20.0, 0.0, 0.0),
++    ],
++)
++def test_one_break_is_a_chain_of_single_steps(
++    tmp_path, set_test_backend, order, dx, dy, tx, ty, tz
++):
++    one = _write(
++        tmp_path,
++        "one",
++        _plane(0, "0"),
++        _break(1, "7", dx=dx, dy=dy, tx=tx, ty=ty, tz=tz, order=order),
++        _plane(2, "0"),
++    )
++    decenter = {"dx": dx, "dy": dy}
++    tilts = [{"tx": tx}, {"ty": ty}, {"tz": tz}]
++    steps = [decenter, *tilts] if order == 0 else [*tilts[::-1], decenter]
++    chain = _write(
++        tmp_path,
++        "chain",
++        _plane(0, "0"),
++        *(
++            _break(number, "7" if number == len(steps) else "0", **step)
++            for number, step in enumerate(steps, start=1)
++        ),
++        _plane(len(steps) + 1, "0"),
++    )
++
++    _assert_same_frame(
++        _frame(load_zemax_file(one)), _frame(load_zemax_file(chain))
++    )
++
++
++def test_break_of_order_1_with_negated_values_returns(tmp_path, set_test_backend):
++    """The way back that OpticStudio's manual describes for a compound break."""
++    values = {"dx": 1.0, "dy": 2.0, "tx": 30.0, "ty": 40.0, "tz": 50.0}
++    path = _write(
++        tmp_path,
++        "return",
++        _plane(0, "0"),
++        _break(1, "0", **values),
++        _break(2, "0", **{key: -value for key, value in values.items()}, order=1),
++        _plane(3, "0"),
++    )
++
++    _assert_same_frame(_frame(load_zemax_file(path)), (np.zeros(3), np.eye(3)))
++
++
++def test_collimating_off_axis_parabola_with_two_tilts(tmp_path, set_test_backend):
++    """Light from the focus of a parabola leaves along its axis, as the file says.
++
++    The parent paraboloid (focal length 25.4 mm, vertex at x = -25.4) has its axis
++    along x. A point source at the focus, the origin, sends rays along +z to the mirror
++    at (0, 0, 50.8). The mirror's axes are turned by -90 about x and then -90 about the
++    new y, which points its z along -x. Every ray must leave along +x.
++    """
++    focal = 25.4
++    path = _write(
++        tmp_path,
++        "oap",
++        _plane(0, "0"),
++        _break(1, "0", dx=-focal, tx=-90.0, ty=-90.0),
++        _surf(
++            2,
++            "TYPE STANDARD",
++            f"CURV {-1 / (2 * focal)!r}",
++            "CONI -1",
++            "GLAS MIRROR 0 0 1.5 40 0 0 0 0 0 0",
++            f"DISZ {-focal}",
++        ),
++        _break(3, f"{-2 * focal}", dy=-2 * focal, tz=-90.0),
++        _plane(4, "0"),
++    )
++    with warnings.catch_warnings():
++        # The image frame is at gimbal lock, which the reader reports.
++        warnings.simplefilter("ignore", UserWarning)
++        optic = load_zemax_file(path)
++
++    slopes = np.array([[0.0, 0.0], [0.1, 0.0], [0.0, 0.1], [-0.12, -0.08]])
++    direction = np.column_stack([slopes, np.ones(len(slopes))])
++    direction /= np.linalg.norm(direction, axis=1)[:, None]
++    count = len(direction)
++    rays = RealRays(
++        *(be.zeros(count) for _ in range(3)),
++        *(be.array(column) for column in direction.T),
++        be.ones(count),
++        be.full((count,), 0.55),
++    )
++    optic.surfaces.trace(rays)
++    image = optic.surfaces[-1]
++    outgoing = np.column_stack([be.to_numpy(v) for v in (image.L, image.M, image.N)])
++
++    assert_allclose(outgoing, np.tile([1.0, 0.0, 0.0], (count, 1)), atol=1e-6)
++
++
++def _tilted_optic(rx: float, ry: float, rz: float) -> Optic:
++    """A tilted and decentred plane with no thickness, then the image."""
++    optic = Optic()
++    optic.surfaces.add(index=0, thickness=be.inf)
++    optic.surfaces.add(index=1, thickness=5.0, is_stop=True)
++    optic.surfaces.add(index=2, thickness=0.0, x=1.0, y=2.0, rx=rx, ry=ry, rz=rz)
++    optic.surfaces.add(index=3)
++    optic.set_aperture("EPD", 2.0)
++    optic.fields.set_type("angle")
++    optic.fields.add(y=0.0)
++    optic.wavelengths.add(0.55, is_primary=True)
++    return optic
++
++
++@pytest.mark.parametrize("angles", [(0.3, 0.4, 0.2), (0.3, 0.0, 0.0)])
++def test_writer_gives_the_tilts_in_zemax_order(set_test_backend, angles):
++    model = OpticToZemaxConverter(_tilted_optic(*angles)).convert()
++    before, after = (
++        surface for surface in model.surfaces.values() if surface["TYPE"] == "COORDBRK"
++    )
++    tilts = [before[f"PARM_{n}"] for n in (3, 4, 5)]
++
++    # Order 0 is about X, the new Y and the new Z; Optiland's angles are about
++    # the fixed axes.
++    assert before["PARM_6"] == 0
++    assert_allclose(
++        Rotation.from_euler("XYZ", tilts, degrees=True).as_matrix(),
++        Rotation.from_euler("xyz", angles).as_matrix(),
++        atol=1e-12,
++    )
++    assert after["PARM_6"] == 1
++    assert_allclose([after[f"PARM_{n}"] for n in (3, 4, 5)], [-t for t in tilts])
++
++
++def test_tilted_surface_survives_a_save_and_load(tmp_path, set_test_backend):
++    optic = _tilted_optic(0.3, 0.4, 0.2)
++    path = str(tmp_path / "tilted.zmx")
++    save_zemax_file(optic, path)
++    loaded = load_zemax_file(path)
++
++    # The tilted surface, and the one after it, back on the first axis.
++    for index in (2, 3):
++        assert_allclose(_frame(loaded, index)[1], _frame(optic, index)[1], atol=1e-9)
++        assert_allclose(
++            _frame(loaded, index)[0][:2], _frame(optic, index)[0][:2], atol=1e-9
++        )
+diff --git a/tests/test_fileio/test_zemax_tilt_decenter.py b/tests/test_fileio/test_zemax_tilt_decenter.py
+index 98b2012..a0cc9b0 100644
+--- a/tests/test_fileio/test_zemax_tilt_decenter.py
++++ b/tests/test_fileio/test_zemax_tilt_decenter.py
+@@ -44,8 +44,11 @@ def _plane(index: int, thickness: str, *extra: str) -> str:
+     )
+ 
+ 
+-def _break(index: int, thickness: str, dx=0.0, dy=0.0, tx=0.0, ty=0.0, tz=0.0) -> str:
+-    params = [f"PARM {i} {v}" for i, v in enumerate((dx, dy, tx, ty, tz, 0), start=1)]
++def _break(
++    index: int, thickness: str, dx=0.0, dy=0.0, tx=0.0, ty=0.0, tz=0.0, order=0
++) -> str:
++    values = (dx, dy, tx, ty, tz, order)
++    params = [f"PARM {i} {v}" for i, v in enumerate(values, start=1)]
+     return _surf(index, "TYPE COORDBRK", *params, f"DISZ {thickness}")
+ 
+ 
+@@ -68,14 +71,14 @@ def _with_scbd(tmp_path, before: str, after: str) -> str:
+     )
+ 
+ 
+-def _with_breaks(tmp_path, dx, dy, tx, ty, tz, back_tx) -> str:
++def _with_breaks(tmp_path, dx, dy, tx, ty, tz, back_tx, order=0) -> str:
+     """The same plate, written with explicit coordinate break surfaces."""
+     return _write(
+         tmp_path,
+         "coordbrk",
+         _plane(0, "INFINITY"),
+         _plane(1, "10", "STOP"),
+-        _break(2, "0", dx=dx, dy=dy, tx=tx, ty=ty, tz=tz),
++        _break(2, "0", dx=dx, dy=dy, tx=tx, ty=ty, tz=tz, order=order),
+         _plane(3, "5", _GLASS),
+         _plane(4, "0"),
+         _break(5, "20", tx=back_tx),
+@@ -92,6 +95,7 @@ def _image_points(optic) -> be.ndarray:
+     return be.array(points)
+ 
+ 
++@pytest.mark.parametrize("order", [0, 1])
+ @pytest.mark.parametrize(
+     "dx, dy, tx, ty, tz",
+     [
+@@ -100,16 +104,18 @@ def _image_points(optic) -> be.ndarray:
+     ],
+ )
+ def test_scbd_traces_like_coordinate_breaks(
+-    tmp_path, set_test_backend, dx, dy, tx, ty, tz
++    tmp_path, set_test_backend, dx, dy, tx, ty, tz, order
+ ):
+     scbd = load_zemax_file(
+         _with_scbd(
+             tmp_path,
+-            f"SCBD 1 0 0 {dx} {dy} {tx} {ty} {tz}",
++            f"SCBD 1 {order} 0 {dx} {dy} {tx} {ty} {tz}",
+             f"SCBD 2 0 0 0 0 {-tx} 0 0",
+         )
+     )
+-    breaks = load_zemax_file(_with_breaks(tmp_path, dx, dy, tx, ty, tz, -tx))
++    breaks = load_zemax_file(
++        _with_breaks(tmp_path, dx, dy, tx, ty, tz, -tx, order=order)
++    )
+ 
+     # Coordinate breaks fold into the next surface, so both load the same surfaces.
+     assert scbd.surfaces.num_surfaces == breaks.surfaces.num_surfaces
+@@ -144,6 +150,9 @@ def _scbd_warnings(path: str) -> list[str]:
+         ("SCBD 1 0 0 0 -0.37 45 0 0", "SCBD 2 0 0 0 0 -45 0 0"),
+         # Tilted then decentered, but a single tilt: the order changes nothing.
+         ("SCBD 1 1 0 0 0 45 0 0", "SCBD 2 1 0 0 0 -45 0 0"),
++        # Tilted then decentered, with more than one of them.
++        ("SCBD 1 1 0 0 -0.37 45 0 0", "SCBD 2 0 0 0 0 -45 0 0"),
++        ("SCBD 1 0 0 0 0 45 0 0", "SCBD 2 1 0 0 0 -45 10 0"),
+     ],
+ )
+ def test_scbd_that_is_read_as_written_does_not_warn(
+@@ -165,23 +174,6 @@ def test_scbd_pickup_or_reverse_after_surface_warns(
+     assert f"SCBD status {status}" in messages[0]
+ 
+ 
+-@pytest.mark.parametrize(
+-    "before, after, surface",
+-    [
+-        ("SCBD 1 1 0 0 -0.37 45 0 0", "SCBD 2 0 0 0 0 -45 0 0", 2),
+-        ("SCBD 1 0 0 0 0 45 0 0", "SCBD 2 1 0 0 0 -45 10 0", 3),
+-    ],
+-)
+-def test_scbd_tilt_then_decenter_warns(
+-    tmp_path, set_test_backend, before, after, surface
+-):
+-    messages = _scbd_warnings(_with_scbd(tmp_path, before, after))
+-
+-    assert len(messages) == 1
+-    assert messages[0].startswith(f"Surface {surface}:")
+-    assert "SCBD order 1" in messages[0]
+-
+-
+ def test_scbd_line_of_another_kind_warns(tmp_path, set_test_backend):
+     path = _write(
+         tmp_path,
