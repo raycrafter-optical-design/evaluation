@@ -518,6 +518,8 @@ def test_the_refitted_water_of_the_cousa_designs_is_not_retired_and_is_raycrafte
         folder = REPO_ROOT / "designs" / "blackbox" / name
         settings = json.loads((folder / "zemax_analyses.json").read_text(encoding="utf-8"))
         glass = settings["replaced_glass"]
-        assert (glass["nd"], glass["vd"], glass["dpgf"]) == (nd, vd, dpgf), name
+        # The fit differs in its last digits between macOS, Linux and Windows.
+        fitted = pytest.approx((nd, vd, dpgf), rel=1e-9)
+        assert (glass["nd"], glass["vd"], glass["dpgf"]) == fitted, name
         gone = [case.get(retired.REPLACED_GLASS) for case in retired.for_design(folder)]
         assert retired.replaced_glass_sha256(settings) not in gone
