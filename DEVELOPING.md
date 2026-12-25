@@ -23,6 +23,7 @@ progress/retired.json      comparisons retired as not meaningful (a field far fr
 designs/<kind>/index.html  each kind's section page (generated); upstream/index.html: upstream issues page
 failures/                  index.html: "Failures by cause" (generated), figs/: its figures, tabs.js: its tool tabs,
                            causes.json: name and kind of each cause that is not an Optiland problem
+issue_pictures/issue_<N>/  pictures shown in a GitHub issue, which cannot be uploaded by script
 log.md                     decision log: what was decided and why
 upstream/
   FILING.md                how to file upstream issues and PRs (search, drafts, PR branch, rebase)
