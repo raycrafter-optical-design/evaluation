@@ -1,0 +1,37 @@
+{
+ "zmx": "partly_filled_stop_oap_disc.zmx",
+ "as_exported": {
+  "field_type": "ObjectHeight",
+  "fields_y": [
+   0.0,
+   0.5
+  ],
+  "afocal_image_space": true,
+  "wavelengths_um": [
+   0.55
+  ],
+  "aperture_type": "FloatByStopSize",
+  "aperture_value": 8.889999999999999
+ },
+ "sampling": {
+  "ray_rings": 12,
+  "fft_pupil": "S_64x64",
+  "wavefront_map": "S_64x64",
+  "huygens_pupil": "S_64x64",
+  "huygens_image": "S_64x64",
+  "huygens_image_delta_um": 0.0,
+  "mtf_max_per_mm": 0.0,
+  "focus_range_mm": 10.0,
+  "skip": [
+   "field_curvature_distortion_f_tan",
+   "field_curvature_distortion_f_theta",
+   "grid_distortion",
+   "rms_spot_vs_field",
+   "rms_wavefront_vs_field",
+   "strehl_vs_field",
+   "rms_spot_vs_focus",
+   "fft_mtf",
+   "huygens_psf"
+  ]
+ }
+}

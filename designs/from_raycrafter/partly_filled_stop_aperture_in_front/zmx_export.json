@@ -1,0 +1,11 @@
+{
+ "raycrafter": "partly_filled_stop_aperture_in_front.raycrafter",
+ "raycrafter_sha256": "65259ef649ef884448b968ef5ad3e7d158e93ed77ef6a64ff626bcb1e42c5144",
+ "zmx": "partly_filled_stop_aperture_in_front.zmx",
+ "zmx_sha256": "8ac57b0b1f56676151e3a676f78b2ce5515c06560999ac181b1a36cbcf63be38",
+ "versions": {
+  "optiland": "0.7.1",
+  "raycrafter": "0.1.8.dev97+g23c2d9b09",
+  "raycrafter_commit": "23c2d9b0949461524897e580c0b69a1fcc14131c"
+ }
+}

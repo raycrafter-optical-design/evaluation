@@ -1,0 +1,23 @@
+{
+ "name": "seidel_converging_beam_LA1509-A",
+ "group": "seidel_vergent_beams",
+ "title": "Seidel terms: a converging beam launched 100 mm in front of a singlet",
+ "summary": "A Thorlabs LA1509-A (f = 100 mm plano-convex) 100 mm behind the source plane, under an 8 mm beam converging at 2 dioptres, at 587.6 nm with 486.1 and 656.3 nm on the axis, and at 1 degree; it reaches the lens 6.4 mm wide, converging at 2.5 dioptres. The image is at the paraxial focus.",
+ "tests": "RayCrafter's Seidel coefficients of a beam with vergence launched in front of the first lens (raycrafter #539): they used to take the beam as launched, not as it reaches the lens (S1 4.96e-4 mm, now 2.02e-4). S1 to S5, CL and CT against Zemax's Seidel Coefficients window.",
+ "raycrafter_issues": [
+  539
+ ],
+ "raycrafter_project": "seidel_converging_beam_LA1509-A.raycrafter",
+ "zmx": "seidel_converging_beam_LA1509-A.zmx",
+ "wavelengths_um": [
+  0.5876,
+  0.4861,
+  0.6563
+ ],
+ "export_leaves_out": [
+  "- which wavelength each field has (they come back as the angles at the main wavelength, plus an on-axis field for each other wavelength)"
+ ],
+ "lede": "A converging beam launched in front of an LA1509-A. Zemax must give RayCrafter's Seidel terms of the beam as it reaches the lens, not as it was launched (raycrafter #539).",
+ "findings": [],
+ "compare_seidel_ideal": true
+}
