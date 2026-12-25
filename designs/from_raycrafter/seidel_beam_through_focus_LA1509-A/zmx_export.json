@@ -1,0 +1,11 @@
+{
+ "raycrafter": "seidel_beam_through_focus_LA1509-A.raycrafter",
+ "raycrafter_sha256": "45feeee937fc575b289b23e8b9276632dc8ce326cec5b693b7506f0d9196a946",
+ "zmx": "seidel_beam_through_focus_LA1509-A.zmx",
+ "zmx_sha256": "5405f39583881854a736282e5770e987a0942640396c4a95766096297016960c",
+ "versions": {
+  "optiland": "0.7.1",
+  "raycrafter": "0.1.8.dev97+g23c2d9b09",
+  "raycrafter_commit": "23c2d9b0949461524897e580c0b69a1fcc14131c"
+ }
+}

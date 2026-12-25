@@ -520,6 +520,10 @@ def test_the_designs_footprint_settings_name_real_raycrafter_surfaces():
         "objective_nikon_cfi75_lwd16xw",
         "objective_olympus_lumplfln40xw",
         "objective_olympus_uplsapo10x",
+        # The stops the fields fill only in part (raycrafter #564)
+        "partly_filled_stop_lens_back_face",
+        "partly_filled_stop_aperture_in_front",
+        "partly_filled_stop_aperture_behind",
     }
     for entries in chosen.values():
         assert all({"surface", "label", "raycrafter"} <= set(entry) for entry in entries)

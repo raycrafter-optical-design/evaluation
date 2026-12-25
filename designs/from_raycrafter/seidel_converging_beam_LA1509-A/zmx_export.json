@@ -1,0 +1,11 @@
+{
+ "raycrafter": "seidel_converging_beam_LA1509-A.raycrafter",
+ "raycrafter_sha256": "7dc2e465a5af7018dd03f5208799e57d5da77ddaa60eff4ac7783fa4b1021e21",
+ "zmx": "seidel_converging_beam_LA1509-A.zmx",
+ "zmx_sha256": "7cae88a042a1331e1db5f5c4fb789ad188502964d5ac6c3cc8bcc4fcbecd808d",
+ "versions": {
+  "optiland": "0.7.1",
+  "raycrafter": "0.1.8.dev97+g23c2d9b09",
+  "raycrafter_commit": "23c2d9b0949461524897e580c0b69a1fcc14131c"
+ }
+}

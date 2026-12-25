@@ -668,3 +668,23 @@ uv run make_zemax_reference.py evaluation_plane_stop_behind --only pop
   `uv run python -m evaluation_tools.pop_comparison designs/from_raycrafter/evaluation_plane_stop_behind` says whether it can referee.
 
 Each design's `zemax_analyses.md` has what is asked, why, and what each outcome means.
+
+## Floating stops inside the system and filled in part; Seidel of a vergent beam (raycrafter #563, #564, #539)
+
+Seven new designs, ordinary runs (no new step); `--pending --list` lists exactly these:
+
+```
+uv run make_zemax_reference.py --pending --list
+uv run make_zemax_reference.py --pending
+```
+
+- `floating_stop_back_face_diam5_clap12p7` (#563, in `designs/from_zemax/`): the #557 probe with the stop on the lens's
+  back face, DIAM 5 under CLAP 12.7.
+- `partly_filled_stop_lens_back_face`, `partly_filled_stop_aperture_in_front`, `partly_filled_stop_aperture_behind`,
+  `partly_filled_stop_oap_disc` (#564): Save ZMX of a stop the fields fill to 0.6 of its radius, with a footprint at the
+  stop for the first three. Afterwards, on any machine, `uv run python -m evaluation_tools.from_zemax.floating_stop_fill`
+  says which size Zemax fills, for these and the #563 probe.
+- `seidel_converging_beam_LA1509-A`, `seidel_beam_through_focus_LA1509-A` (#539): a beam with vergence launched in front
+  of an LA1509-A; Zemax's `seidel.txt` decides.
+
+Each design's `zemax_analyses.md` has the numbers expected and what each outcome means.

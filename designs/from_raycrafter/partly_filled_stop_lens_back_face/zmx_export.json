@@ -1,0 +1,11 @@
+{
+ "raycrafter": "partly_filled_stop_lens_back_face.raycrafter",
+ "raycrafter_sha256": "6d9ffcccf6ac83d6498ac234cde8591b1c905061ddf8d7406bd8aab44062c974",
+ "zmx": "partly_filled_stop_lens_back_face.zmx",
+ "zmx_sha256": "125679202c5f43febc9ab73ef029f0ea1a08873a75952b56811854743814f5a6",
+ "versions": {
+  "optiland": "0.7.1",
+  "raycrafter": "0.1.8.dev97+g23c2d9b09",
+  "raycrafter_commit": "23c2d9b0949461524897e580c0b69a1fcc14131c"
+ }
+}

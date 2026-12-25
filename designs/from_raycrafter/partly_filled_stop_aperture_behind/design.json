@@ -1,0 +1,18 @@
+{
+ "name": "partly_filled_stop_aperture_behind",
+ "group": "stops_clipping",
+ "title": "An aperture behind a lens as the stop, the fields filling 0.6 of it",
+ "summary": "A Thorlabs AC254-100-A at z = 40 mm, then a 10 mm aperture in air 13.5 mm behind it as the stop, the fields filling 0.6 of it (3 mm), under collimated beams of 550 nm at 0 and 2 degrees from a source plane 20 mm in front of the lens; the image at the best focus.",
+ "tests": "A stop the fields fill only in part (raycrafter #564): Save ZMX writes the part they fill as the floating stop's semi-diameter (DIAM) under the rim's clear aperture (CLAP). Zemax fills the semi-diameter on a lens's front (evaluation #244); here it must give the bench's entrance pupil and ray heights on the stop. <!--more-->`floating_stop_fill` decides from the run which size Zemax fills; RayCrafter's import of the export is compared too.",
+ "raycrafter_issues": [
+  564
+ ],
+ "raycrafter_project": "partly_filled_stop_aperture_behind.raycrafter",
+ "zmx": "partly_filled_stop_aperture_behind.zmx",
+ "wavelengths_um": [
+  0.55
+ ],
+ "lede": "An aperture behind an AC254-100-A is the stop, which the fields fill only in part. Zemax must fill the part Save ZMX writes as the stop's semi-diameter, as the bench does, not the aperture's rim (raycrafter #564).",
+ "findings": [],
+ "compare_zmx_round_trip": true
+}

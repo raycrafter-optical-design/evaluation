@@ -85,7 +85,10 @@ def test_the_zemax_settings_say_what_the_export_says(design_dir):
     assert expected["field_type"] == {"0": "Angle", "1": "ObjectHeight"}[lines["FTYP"][0]]
     if expected["aperture_type"] == "FloatByStopSize":  # the value is the stop's semi-diameter
         assert "FLOA" in lines
-        assert set(stop_semi_diameters_mm(zmx)) == {expected["aperture_value"]}
+        semi_diameter_mm, *clear_aperture_mm = stop_semi_diameters_mm(zmx)
+        assert semi_diameter_mm == expected["aperture_value"]
+        # Equal, or wider where the fields fill only part of the stop (raycrafter #564).
+        assert all(radius_mm >= semi_diameter_mm for radius_mm in clear_aperture_mm)
     else:
         keyword = {"EntrancePupilDiameter": "ENPD", "ObjectSpaceNA": "OBNA"}
         assert float(lines[keyword[expected["aperture_type"]]][0]) == expected["aperture_value"]

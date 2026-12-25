@@ -1,0 +1,18 @@
+{
+ "name": "partly_filled_stop_oap_disc",
+ "group": "stops_clipping",
+ "title": "Collimating off-axis parabola as the stop, the fields filling 0.6 of its disc",
+ "summary": "As oap_stop_filled_collimating (a collimating 90 degree off-axis parabola, RFL 50.8 mm, 25.4 mm across, the stop), with the fields filling 0.6 of its stop disc (8.89 of 14.8167 mm): points on the parent's focus and 0.5 mm beside it, 550 nm; the light leaves collimated, 100 mm to the image plane.",
+ "tests": "An off-axis parabola's stop disc filled only in part (raycrafter #564): Save ZMX writes the part the fields fill as the disc's semi-diameter. Zemax must give the bench's pupil and rays; no ray reaches the mirror's rim, which cut 134 of 469 rays when the disc was filled. <!--more-->`floating_stop_fill` decides from the run which size Zemax fills; RayCrafter's import of the export is compared too.",
+ "raycrafter_issues": [
+  564
+ ],
+ "raycrafter_project": "partly_filled_stop_oap_disc.raycrafter",
+ "zmx": "partly_filled_stop_oap_disc.zmx",
+ "wavelengths_um": [
+  0.55
+ ],
+ "lede": "A collimating off-axis parabola whose stop disc the fields fill only in part. Zemax must fill the part Save ZMX writes as the disc's semi-diameter, as the bench does, and land the rays where the bench does (raycrafter #564).",
+ "findings": [],
+ "compare_zmx_round_trip": true
+}

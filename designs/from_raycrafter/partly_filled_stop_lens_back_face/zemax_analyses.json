@@ -1,0 +1,47 @@
+{
+ "zmx": "partly_filled_stop_lens_back_face.zmx",
+ "as_exported": {
+  "field_type": "Angle",
+  "fields_y": [
+   0.0,
+   2.0
+  ],
+  "afocal_image_space": false,
+  "wavelengths_um": [
+   0.55
+  ],
+  "aperture_type": "FloatByStopSize",
+  "aperture_value": 7.619999999999999
+ },
+ "sampling": {
+  "ray_rings": 12,
+  "fft_pupil": "S_64x64",
+  "wavefront_map": "S_64x64",
+  "huygens_pupil": "S_64x64",
+  "huygens_image": "S_64x64",
+  "huygens_image_delta_um": 0.0,
+  "mtf_max_per_mm": 0.0,
+  "focus_range_mm": 1.0,
+  "skip": [
+   "field_curvature_distortion_f_tan",
+   "field_curvature_distortion_f_theta",
+   "grid_distortion",
+   "rms_spot_vs_field",
+   "rms_wavefront_vs_field",
+   "strehl_vs_field",
+   "rms_spot_vs_focus",
+   "fft_mtf",
+   "huygens_psf"
+  ]
+ },
+ "footprint": [
+  {
+   "surface": 4,
+   "label": "AC254-100-A, back (the stop)",
+   "raycrafter": {
+    "element": 0,
+    "surface": 2
+   }
+  }
+ ]
+}

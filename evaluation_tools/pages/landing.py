@@ -33,6 +33,7 @@ RAYCRAFTER_GROUPS = {
     "plate_tilt": "Tilted plates in converging light",
     "image_surface": "Curved image surfaces",
     "seidel_ideal": "Seidel coefficients with ideal lenses",
+    "seidel_vergent_beams": "Seidel coefficients of converging and diverging beams",
     "mtf_far_from_focus": "Diffraction MTF far from focus",
 }
 

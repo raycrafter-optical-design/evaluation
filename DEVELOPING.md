@@ -98,7 +98,8 @@ evaluation_tools/
     coordbrk_tilt_order.py   which order Zemax turns a coordinate break's tilts in: the four predictions, and the decision
                              on a run of `designs/from_zemax/coordbrk_tilt_order` (and the exit direction of `oap_collimating_90deg`), evaluation #202
     floating_stop_fill.py    which size Zemax fills for a floating stop whose clear aperture is not its semi-diameter:
-                             the two answers, and the decision on a run of `designs/from_zemax/floating_stop_*` (raycrafter #557)
+                             the two answers, and the decision on a run of `designs/from_zemax/floating_stop_*` (raycrafter
+                             #557, #563) and of `designs/from_raycrafter/partly_filled_stop_*` (#564)
     zemax_light_guide.py     that run's direct trace of a light guide's ray set (`light_guide_rays` in the settings;
                              numpy only, as the Zemax PC has no scipy)
     zemax_variants.py        that run's variants that check Zemax's own status after a change: the Huygens integral (`sampling.huygens_integral`, #288),
@@ -210,6 +211,10 @@ evaluation_tools/
                              #23): its .raycrafter (run to rebuild it)
     source_plane_designs.py  a source plane on a cage cube's entry face, the beams in water (with and without a filled
                              stop), and an aperture in front of the source plane (raycrafter #552): their .raycrafter
+    partly_filled_stop_designs.py   stops the fields fill to 0.6 of their radius: a lens's back face, an aperture in front
+                             of and behind a lens, an off-axis parabola's disc (raycrafter #564): their .raycrafter
+    vergent_beam_seidel_designs.py   a beam with vergence launched in front of an LA1509-A, converging and through a
+                             focus (raycrafter #539): their .raycrafter
     zmx_round_trip.py        RayCrafter's import of the exported .zmx against Zemax, at Zemax's pupil points: chief rays,
                              rays stopped, ray positions (design.json `"compare_zmx_round_trip"`; rows in
                              pages/zmx_round_trip_rows.py)
@@ -357,7 +362,8 @@ designs/from_zemax/coordbrk_tilt_order/   a probe, not a lens: a hand-written `.
 
 designs/from_zemax/floating_stop_*/   probes like it: an LB1676-A front stop floated by its size, DIAM 5 under CLAP 12.7 and the
                            reverse (RayCrafter's Save ZMX output, the stop's DIAM and CLAP edited by hand), zemax_analyses.*,
-                           no design.json; `floating_stop_fill.py` decides from Zemax's output (raycrafter #557)
+                           no design.json; `floating_stop_fill.py` decides from Zemax's output (raycrafter #557). The
+                           `_back_face_` one has the stop moved to the lens's back face by hand (raycrafter #563)
 
 designs/from_zemax/configurations_*/   probes like them: RayCrafter's Save ZMX of a lens with three configurations added
                            (`configuration_designs.py`), zemax_analyses.*, no design.json; `configuration_import.py`

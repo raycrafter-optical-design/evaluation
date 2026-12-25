@@ -1,0 +1,23 @@
+{
+ "name": "seidel_beam_through_focus_LA1509-A",
+ "group": "seidel_vergent_beams",
+ "title": "Seidel terms: a beam through a focus on its way to a singlet",
+ "summary": "A Thorlabs LA1509-A (f = 100 mm plano-convex) 400 mm behind the source plane, under an 8 mm beam converging at 5 dioptres, at 587.6 nm with 486.1 and 656.3 nm on the axis, and at 1 degree; it comes to a focus 200 mm on and reaches the lens 8 mm wide, diverging at 5 dioptres. The image is at the paraxial focus.",
+ "tests": "RayCrafter's Seidel coefficients of a beam that passes a focus before the first lens (raycrafter #539): the marginal ray reaches the lens below the axis, which turns the signs of S2, S5 and CT. S1 to S5, CL and CT against Zemax's Seidel Coefficients window.",
+ "raycrafter_issues": [
+  539
+ ],
+ "raycrafter_project": "seidel_beam_through_focus_LA1509-A.raycrafter",
+ "zmx": "seidel_beam_through_focus_LA1509-A.zmx",
+ "wavelengths_um": [
+  0.5876,
+  0.4861,
+  0.6563
+ ],
+ "export_leaves_out": [
+  "- which wavelength each field has (they come back as the angles at the main wavelength, plus an on-axis field for each other wavelength)"
+ ],
+ "lede": "A converging beam launched far in front of an LA1509-A passes a focus on the way. Zemax must give RayCrafter's Seidel terms, with the signs the focus turns (raycrafter #539).",
+ "findings": [],
+ "compare_seidel_ideal": true
+}
