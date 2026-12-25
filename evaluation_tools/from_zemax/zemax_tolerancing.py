@@ -38,8 +38,8 @@ Every call here is one that an earlier step has made in Zemax: the thickness rea
 Focus with its criterion found by name, and the RMS wavefront scan through focus (``perturbed``,
 ``zemax_perturbed.py``); RWCE, REAX and REAY at a field point (``zemax_rays.beam_numbers``); a
 field added and its X and Y read back (``make_zemax_reference.set_own_fields``); the field type
-and normalisation read (``read_system``); the status (``require_okay``). NOT YET RUN IN ZEMAX as a
-step.
+and normalisation read (``read_system``); the status (``require_okay``). First run as a
+step on 2026-12-25 (OpticStudio 24.1.3, ``250mm_TL_achro_obj_at_infinity``), with no failed step.
 """
 
 from __future__ import annotations

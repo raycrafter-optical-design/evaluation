@@ -207,7 +207,7 @@ FFT MTF on the axis are those of the first run (`superseded/2026-12-24_settings_
 | FFT MTF, 512 pupil, to 1200 | 0.5858 | about 1000 | the scale does not follow `MaximumFrequency` |
 | FFT MTF, 2048 pupil, to 1200 | 0.5867 | about 1000 | nor does it come from the sampling |
 | FFT PSF, 512 | | | its rings are 1.089 times farther out than the Huygens PSF's |
-| RayCrafter | 0.6463 | 1070 | 0.0083 from the Huygens MTF at worst (148 cycles/mm) |
+| RayCrafter | 0.6463 | 1070 | 0.0084 from the Huygens MTF at worst (150 cycles/mm; the row scores 0.0083, on the plotted curve) |
 
 So Zemax's FFT keeps its scale (1.084 at a 512 pupil, 1.082 at 2048) on this pupil whatever it is
 asked; why is not known. Off the axis the Huygens MTF follows the first run's Huygens PSF (within

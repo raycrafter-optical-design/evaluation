@@ -16,6 +16,13 @@ Image Simulation gives only its bitmap (``zemax_image_simulation``), which fills
 picture's image: it is framed by where Zemax's chief ray of the picture's corner lands, which the
 same run bears out (organgrinder's corner squares reach the bitmap's corners).
 
+Image Simulation takes each PSF over a window of ``ImageSampling`` pixels of the bitmap (32 by
+default) and cuts off what lies outside, so at its defaults a board that is blurred away comes out
+sharp. With a window that holds the blur (at least 99.8 % of its rays) its geometric image washes
+out as RayCrafter's and Geometric Image Analysis's do (four designs, run of 2026-12-25,
+evaluation #193). It is the window, not the pupil sampling raised with it: Zemax's own ray fan cut
+to 32 pixels leaves the board sharp however finely the pupil is sampled.
+
 Each panel is drawn in mm on the image plane, and scaled to its own brightest (the 99.5th
 percentile), as the programs measure light in different units. Where RayCrafter cannot make the
 image (a fold mirror that cuts the light), its panel says why, and Zemax's are still shown.

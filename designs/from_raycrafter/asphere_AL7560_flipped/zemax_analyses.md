@@ -47,3 +47,14 @@ give 0.04 to 0.12; the diffraction panel should stay near 1.00.
 **Pass rule and when it comes in:** as on `asphere_ACL2520U_flipped`. The script moves the first
 run's `image_simulation/` to `superseded/2026-12-22_image_simulation_settings_changed/` itself,
 and the new run is the reference.
+
+**Run 2026-12-25 11:06 (no failed step, `not_taken` empty): the default PSF window was the cause.** With the window
+asked for, Image Simulation, geometric, washes the board out as RayCrafter and Geometric Image Analysis do. The
+diffraction one, left at Zemax's defaults, stays sharp, and reads back `ImageSampling` S_32x32, `PupilSampling` S_32x32 and 3 x 3 PSFs.
+
+| Panel | Board contrast, 2026-12-22 | 2026-12-25 |
+|---|---|---|
+| RayCrafter | 0.049 | 0.049 |
+| Geometric Image Analysis | 0.061 | 0.064 |
+| Image Simulation, geometric | 1.000 | 0.063 (predicted 0.04 to 0.12) |
+| Image Simulation, diffraction | 1.000 | 1.000 |

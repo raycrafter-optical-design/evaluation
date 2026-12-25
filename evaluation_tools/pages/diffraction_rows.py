@@ -94,12 +94,14 @@ UNTRUSTED_HUYGENS_NOTE = (
     "with a finer one"
 )
 UNEXPLAINED_HUYGENS_NOTE = (
-    "Against the FFT MTF at {fields}: Zemax's Huygens MTF is unexplained there (#264), {differences} from "
-    "RayCrafter, not scored"
+    "Against the FFT MTF at {fields}: Zemax's Huygens MTF goes wrong on a curved image met off its "
+    "normal (#264); it is {differences} from RayCrafter, not scored"
     f"{DETAIL_MARK}Why: {{reasons}}. Zemax's own FFT and Huygens MTFs differ there (below), and "
     "the transform of its own Huygens PSF follows the FFT MTF and RayCrafter's, not the Huygens "
-    "MTF (checked on conic_image_paraboloid_r4 at 5 deg); no frequency scale reproduces the "
-    "Huygens MTF. The operator decided (2026-12-24) to score such a field against the FFT MTF "
+    "MTF (checked on conic_image_paraboloid_r4 at 5 deg). With that design's image replaced by its "
+    "flat tangent plane, at the same angle to the chief ray, the Huygens MTF is within 0.02 of the "
+    "FFT MTF and 0.007 of RayCrafter's (Zemax run of 2026-12-25): the curved surface upsets it, "
+    "not the tilt. How is not known. The operator decided (2026-12-24) to score such a field against the FFT MTF "
     "and to keep the Huygens MTF in the figure"
 )
 OWN_DIFFERENCE_NOTE = (
@@ -211,7 +213,7 @@ def mtf_row_by_field(label: str, per_field: list[dict], note: str = "") -> dict:
         ``huygens_untrusted`` (why the field's Huygens MTF is too coarse to be a reference) and
         ``huygens_untrusted_difference`` put it in the note without scoring it; so do
         ``huygens_unexplained`` (the chief ray meets a curved image off its normal, where the
-        Huygens MTF is unexplained: the field is scored against the FFT MTF, evaluation #264)
+        Huygens MTF is no reference: the field is scored against the FFT MTF, evaluation #264)
         and ``huygens_unexplained_difference``. ``zemax_curve``, if given, is which listing of
         Zemax's MTF the field was scored against (``zemax_curve_note``).
     note : str

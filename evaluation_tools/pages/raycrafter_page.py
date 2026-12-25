@@ -68,7 +68,12 @@ from evaluation_tools.pages.seidel_section import seidel_rows
 from evaluation_tools.pages.spider_section import spider_rows
 from evaluation_tools.pages.tolerancing_section import tolerancing_rows
 from evaluation_tools.pages.working_conditions import conditions_of
-from evaluation_tools.pages.zemax_run_page import figure_html, run_when, table_html
+from evaluation_tools.pages.zemax_run_page import (
+    IMAGE_SIMULATION_WINDOW,
+    figure_html,
+    run_when,
+    table_html,
+)
 from evaluation_tools.pages.zernike_section import zernike_rows
 from evaluation_tools.pages.zmx_round_trip_rows import zmx_round_trip_rows
 from evaluation_tools.raycrafter_label import raycrafter_label, version_callout
@@ -246,7 +251,7 @@ def figures_html(figures: dict[str, str], field_labels: list[str]) -> str:
             "A chessboard imaged by RayCrafter (geometric, one wavelength) and by Zemax: Geometric "
             "Image Analysis (its picture even in field angle, so straighter through a scan lens), "
             "and Image Simulation geometric and with diffraction. Each panel is "
-            "scaled to its own brightest. Not scored."
+            "scaled to its own brightest. Not scored. " + IMAGE_SIMULATION_WINDOW
         ),
         "grid_distortion": (
             "Grid distortion: the image of a square grid of field points in both programs (offsets "
