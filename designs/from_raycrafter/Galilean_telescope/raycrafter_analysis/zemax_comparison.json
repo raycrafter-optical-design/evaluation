@@ -1,8 +1,8 @@
 {
  "versions": {
   "optiland": "0.7.1",
-  "raycrafter": "0.1.8.dev157+g4b8f893d3",
-  "raycrafter_commit": "4b8f893d3efebf16b9f9e11fe5c0a6691e859d26",
+  "raycrafter": "0.1.8.dev206+g082c8a17a",
+  "raycrafter_commit": "082c8a17afcaaea64d67e82adabcbb1c01ae417e",
   "zospy": "2.2.0",
   "opticstudio": "24.1.3"
  },
@@ -249,35 +249,53 @@
    "pupil_mapping_residual": 0.0009164938448312462,
    "pupil_density_spread": 1.0105908655060065,
    "mtf": {
-    "tangential": 0.0051637248802891555,
+    "tangential": 0.0051637248802839375,
     "frequencies_compared": 38,
-    "sagittal": 0.005162178452312621,
+    "sagittal": 0.0051621784523124825,
     "zemax_curve": {
      "read": "printed table"
     },
+    "exact": {
+     "slope_miss_of_limit": 0.004650520474548921,
+     "ripples_per_step": 0.06720942793356088,
+     "converged_to": 5.071251631997946e-06,
+     "every_ray_the_same": 0.0032567426824554524,
+     "tangential": 0.00045378219198462244,
+     "sagittal": 0.0004551093280555779,
+     "zemax_fft": 0.005612731361669954
+    },
     "geometric": {
-     "tangential": 0.010532263010585463,
+     "tangential": 0.010532263010588128,
      "frequencies_compared": 12,
-     "sagittal": 0.010534362189751068
+     "sagittal": 0.010534362189749624
     }
    },
    "all_wavelengths_mtf": {
-    "tangential": 0.0051637248802891555,
+    "tangential": 0.0051637248802839375,
     "frequencies_compared": 38,
-    "sagittal": 0.005162178452312621,
+    "sagittal": 0.0051621784523124825,
     "zemax_curve": {
      "read": "printed table"
     },
+    "exact": {
+     "slope_miss_of_limit": 0.004650520474548921,
+     "ripples_per_step": 0.06720942793356088,
+     "converged_to": 5.071251631997946e-06,
+     "every_ray_the_same": 0.0032567426824554524,
+     "tangential": 0.00045378219198462244,
+     "sagittal": 0.0004551093280555779,
+     "zemax_fft": 0.005612731361669954
+    },
     "geometric": {
-     "tangential": 0.010532263010585463,
+     "tangential": 0.010532263010588128,
      "frequencies_compared": 12,
-     "sagittal": 0.010534362189751068
+     "sagittal": 0.010534362189749624
     }
    },
    "geometric_mtf": {
-    "tangential": 0.0018557587034802037,
+    "tangential": 0.0018557587034799816,
     "frequencies_compared": 65,
-    "sagittal": 0.001855296583751831
+    "sagittal": 0.0018552965837513868
    }
   },
   {
@@ -422,7 +440,7 @@
    "geometric_mtf": {
     "tangential": 0.006348845740598685,
     "frequencies_compared": 38,
-    "sagittal": 0.0012099996549108094
+    "sagittal": 0.001209999654910865
    }
   }
  ],

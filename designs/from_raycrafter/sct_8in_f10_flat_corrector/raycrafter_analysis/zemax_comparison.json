@@ -1,8 +1,8 @@
 {
  "versions": {
   "optiland": "0.7.1",
-  "raycrafter": "0.1.8.dev157+g4b8f893d3",
-  "raycrafter_commit": "4b8f893d3efebf16b9f9e11fe5c0a6691e859d26",
+  "raycrafter": "0.1.8.dev206+g082c8a17a",
+  "raycrafter_commit": "082c8a17afcaaea64d67e82adabcbb1c01ae417e",
   "zospy": "2.2.0",
   "opticstudio": "24.1.3"
  },
@@ -289,9 +289,9 @@
     "geometric_instead": "Too aberrated for a diffraction MTF (587.562 nm): geometric"
    },
    "geometric_mtf": {
-    "tangential": 0.0071791944334852215,
+    "tangential": 0.007179194433485225,
     "frequencies_compared": 28,
-    "sagittal": 0.007179173407200262
+    "sagittal": 0.007179173407200258
    }
   },
   {
@@ -445,9 +445,9 @@
     "geometric_instead": "Too aberrated for a diffraction MTF (587.562 nm): geometric"
    },
    "geometric_mtf": {
-    "tangential": 0.0052281078393040525,
+    "tangential": 0.0052281078393041636,
     "frequencies_compared": 28,
-    "sagittal": 0.00575151299598431
+    "sagittal": 0.005751512995984309
    }
   }
  ],

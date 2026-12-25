@@ -1,8 +1,8 @@
 {
  "versions": {
   "optiland": "0.7.1",
-  "raycrafter": "0.1.8.dev157+g4b8f893d3",
-  "raycrafter_commit": "4b8f893d3efebf16b9f9e11fe5c0a6691e859d26",
+  "raycrafter": "0.1.8.dev206+g082c8a17a",
+  "raycrafter_commit": "082c8a17afcaaea64d67e82adabcbb1c01ae417e",
   "zospy": "2.2.0",
   "opticstudio": "24.1.3"
  },
@@ -288,21 +288,39 @@
    "pupil_mapping_residual": 0.0016574111598068226,
    "pupil_density_spread": 1.0219278406637518,
    "mtf": {
-    "tangential": 0.008328399537478548,
+    "tangential": 0.008328399537479186,
     "frequencies_compared": 13,
-    "sagittal": 0.00832345544887278,
+    "sagittal": 0.008323455448878414,
     "zemax_curve": {
      "read": "plotted series",
      "why": "table only 1.67 times finer"
+    },
+    "exact": {
+     "slope_miss_of_limit": 0.0051922166388811706,
+     "ripples_per_step": 0.4773977990908443,
+     "converged_to": 4.883957683367085e-06,
+     "every_ray_the_same": 0.002305513113478347,
+     "tangential": 0.00011472037844673794,
+     "sagittal": 0.00011635759300103465,
+     "zemax_fft": 0.008314778449245469
     }
    },
    "all_wavelengths_mtf": {
-    "tangential": 0.008328399537478548,
+    "tangential": 0.008328399537479186,
     "frequencies_compared": 13,
-    "sagittal": 0.00832345544887278,
+    "sagittal": 0.008323455448878414,
     "zemax_curve": {
      "read": "plotted series",
      "why": "table only 1.67 times finer"
+    },
+    "exact": {
+     "slope_miss_of_limit": 0.0051922166388811706,
+     "ripples_per_step": 0.4773977990908443,
+     "converged_to": 4.883957683367085e-06,
+     "every_ray_the_same": 0.002305513113478347,
+     "tangential": 0.00011472037844673794,
+     "sagittal": 0.00011635759300103465,
+     "zemax_fft": 0.008314778449245469
     }
    }
   },
@@ -521,21 +539,39 @@
    "pupil_mapping_residual": 0.004082560558959868,
    "pupil_density_spread": 1.0325322738899674,
    "mtf": {
-    "tangential": 0.005792289799279565,
+    "tangential": 0.005792289799280315,
     "frequencies_compared": 13,
-    "sagittal": 0.007395684508479772,
+    "sagittal": 0.007395684508488376,
     "zemax_curve": {
      "read": "plotted series",
      "why": "table only 1.67 times finer"
+    },
+    "exact": {
+     "slope_miss_of_limit": 0.006370186563008238,
+     "ripples_per_step": 0.48100931333805896,
+     "converged_to": 5.147350619784342e-06,
+     "every_ray_the_same": 0.0017136172433493968,
+     "tangential": 0.00010906464021080697,
+     "sagittal": 0.00011327630146589635,
+     "zemax_fft": 0.007390414816369928
     }
    },
    "all_wavelengths_mtf": {
-    "tangential": 0.005792289799279565,
+    "tangential": 0.005792289799280315,
     "frequencies_compared": 13,
-    "sagittal": 0.007395684508479772,
+    "sagittal": 0.007395684508488376,
     "zemax_curve": {
      "read": "plotted series",
      "why": "table only 1.67 times finer"
+    },
+    "exact": {
+     "slope_miss_of_limit": 0.006370186563008238,
+     "ripples_per_step": 0.48100931333805896,
+     "converged_to": 5.147350619784342e-06,
+     "every_ray_the_same": 0.0017136172433493968,
+     "tangential": 0.00010906464021080697,
+     "sagittal": 0.00011327630146589635,
+     "zemax_fft": 0.007390414816369928
     }
    }
   },
@@ -754,21 +790,39 @@
    "pupil_mapping_residual": 0.006518628480092128,
    "pupil_density_spread": 1.0454614656947592,
    "mtf": {
-    "tangential": 0.00117204128969646,
+    "tangential": 0.0011720412896983057,
     "frequencies_compared": 13,
-    "sagittal": 0.004571551353731662,
+    "sagittal": 0.004571551353722558,
     "zemax_curve": {
      "read": "plotted series",
      "why": "table only 1.67 times finer"
+    },
+    "exact": {
+     "slope_miss_of_limit": 0.008697239769200331,
+     "ripples_per_step": 0.4795024082254855,
+     "converged_to": 5.6360706943913656e-06,
+     "every_ray_the_same": 0.0026300005953874273,
+     "tangential": 0.00012084385745436948,
+     "sagittal": 9.6112220043643e-05,
+     "zemax_fft": 0.004570840120780517
     }
    },
    "all_wavelengths_mtf": {
-    "tangential": 0.00117204128969646,
+    "tangential": 0.0011720412896983057,
     "frequencies_compared": 13,
-    "sagittal": 0.004571551353731662,
+    "sagittal": 0.004571551353722558,
     "zemax_curve": {
      "read": "plotted series",
      "why": "table only 1.67 times finer"
+    },
+    "exact": {
+     "slope_miss_of_limit": 0.008697239769200331,
+     "ripples_per_step": 0.4795024082254855,
+     "converged_to": 5.6360706943913656e-06,
+     "every_ray_the_same": 0.0026300005953874273,
+     "tangential": 0.00012084385745436948,
+     "sagittal": 9.6112220043643e-05,
+     "zemax_fft": 0.004570840120780517
     }
    }
   },
@@ -987,21 +1041,39 @@
    "pupil_mapping_residual": 0.011424652202723337,
    "pupil_density_spread": 1.0787658277244052,
    "mtf": {
-    "tangential": 0.00876402008901922,
+    "tangential": 0.008764020089019553,
     "frequencies_compared": 13,
-    "sagittal": 0.012002185108776403,
+    "sagittal": 0.012002185108776958,
     "zemax_curve": {
      "read": "plotted series",
      "why": "table only 1.67 times finer"
+    },
+    "exact": {
+     "slope_miss_of_limit": 0.012275975558360375,
+     "ripples_per_step": 0.5530564486976092,
+     "converged_to": 4.522343016378182e-06,
+     "every_ray_the_same": 0.004450834518549496,
+     "tangential": 0.00017405085804501463,
+     "sagittal": 0.00010341277779880864,
+     "zemax_fft": 0.012026240437758351
     }
    },
    "all_wavelengths_mtf": {
-    "tangential": 0.00876402008901922,
+    "tangential": 0.008764020089019553,
     "frequencies_compared": 13,
-    "sagittal": 0.012002185108776403,
+    "sagittal": 0.012002185108776958,
     "zemax_curve": {
      "read": "plotted series",
      "why": "table only 1.67 times finer"
+    },
+    "exact": {
+     "slope_miss_of_limit": 0.012275975558360375,
+     "ripples_per_step": 0.5530564486976092,
+     "converged_to": 4.522343016378182e-06,
+     "every_ray_the_same": 0.004450834518549496,
+     "tangential": 0.00017405085804501463,
+     "sagittal": 0.00010341277779880864,
+     "zemax_fft": 0.012026240437758351
     }
    }
   }
