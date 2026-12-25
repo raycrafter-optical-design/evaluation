@@ -1,8 +1,8 @@
 {
  "versions": {
   "optiland": "0.7.1",
-  "raycrafter": "0.1.8.dev97+g23c2d9b09",
-  "raycrafter_commit": "23c2d9b0949461524897e580c0b69a1fcc14131c",
+  "raycrafter": "0.1.8.dev157+g4b8f893d3",
+  "raycrafter_commit": "4b8f893d3efebf16b9f9e11fe5c0a6691e859d26",
   "zospy": "2.2.0",
   "opticstudio": "24.1.3"
  },
@@ -86,7 +86,7 @@
  "first_order": {
   "angular_magnification": {
    "zemax": 0.12499999999999994,
-   "raycrafter": 0.12499999999994733
+   "raycrafter": 0.12499999999986881
   }
  },
  "fields": [
@@ -118,15 +118,15 @@
     "raycrafter_vignetting_share": 1.0
    },
    "rays_compared": 331,
-   "ray_position_worst_difference_mm": 1.55228078484454e-13,
+   "ray_position_worst_difference_mm": 8.897757045906612e-14,
    "ray_slope_worst_difference": 1.3668035872266427e-17,
    "divergence_urad": {
     "zemax": 3.424622727705744e-12,
-    "raycrafter": 2.913683223997327e-12
+    "raycrafter": 3.0294924727211886e-12
    },
    "divergence_urad_same_rays": {
     "zemax": 3.76652728512734e-12,
-    "raycrafter": 4.530144158203748e-12,
+    "raycrafter": 4.689712867793104e-12,
     "zemax_definition": 3.76652728512734e-12
    },
    "rms_wavefront_waves": {
@@ -135,10 +135,10 @@
    },
    "strehl": {
     "zemax": 1.0,
-    "raycrafter": 1.0000000000000013,
-    "raycrafter_equal_amplitude": 1.0000000000000036,
-    "zemax_converged_strehl": 0.9999999999999996,
-    "zemax_converged_even_weight": 0.9999999999999996,
+    "raycrafter": 1.0000000000000009,
+    "raycrafter_equal_amplitude": 0.9999999999999989,
+    "zemax_converged_strehl": 1.0000000000000009,
+    "zemax_converged_even_weight": 1.0000000000000004,
     "zemax_converged_at_centre": 0.9999999999999996,
     "zemax_converged_rim": 1.0,
     "zemax_converged_rim_spread": 0.0,
@@ -180,11 +180,11 @@
    "field": 0.0,
    "chief_x_mm": {
     "zemax": -8.881784197001252e-15,
-    "raycrafter": -1.7763568394002505e-15
+    "raycrafter": 3.552713678800501e-15
    },
    "chief_y_mm": {
     "zemax": -3.552713678800501e-15,
-    "raycrafter": -3.552713678800501e-15
+    "raycrafter": 0.0
    },
    "rays_paired": true,
    "rays_stopped": {
@@ -195,13 +195,13 @@
     "zemax_all_traced": 0
    },
    "divergence_urad": {
-    "zemax": 8.357494339060889e-12,
-    "raycrafter": 8.918655922550219e-11
+    "zemax": 8.357474771492185e-12,
+    "raycrafter": 5.310965716811251e-11
    },
    "zemax_afocal_spot_urad": 8.36335180447642e-12,
    "rays_compared": 331,
-   "ray_position_worst_difference_mm": 1.6724189742859351e-13,
-   "ray_slope_worst_difference": 4.291468873614597e-17
+   "ray_position_worst_difference_mm": 1.1002663064695586e-13,
+   "ray_slope_worst_difference": 3.5381555418772973e-17
   },
   {
    "configuration": 2,
@@ -212,11 +212,11 @@
    "field": 0.0,
    "chief_x_mm": {
     "zemax": -8.881784197001252e-15,
-    "raycrafter": 0.0
+    "raycrafter": 3.552713678800501e-15
    },
    "chief_y_mm": {
     "zemax": 0.0,
-    "raycrafter": -1.7763568394002505e-15
+    "raycrafter": 0.0
    },
    "rays_paired": true,
    "rays_stopped": {
@@ -227,13 +227,13 @@
     "zemax_all_traced": 0
    },
    "divergence_urad": {
-    "zemax": 5.4525067996133915e-12,
-    "raycrafter": 5.128087692493156e-11
+    "zemax": 5.452506658322594e-12,
+    "raycrafter": 5.901693986334869e-11
    },
    "zemax_afocal_spot_urad": 5.454181306377194e-12,
    "rays_compared": 331,
-   "ray_position_worst_difference_mm": 1.7975686784865234e-13,
-   "ray_slope_worst_difference": 2.797157557069881e-17
+   "ray_position_worst_difference_mm": 1.0646292071052483e-13,
+   "ray_slope_worst_difference": 4.563344992840996e-17
   },
   {
    "configuration": 3,
@@ -244,7 +244,7 @@
    "field": 0.0,
    "chief_x_mm": {
     "zemax": -1.1102230246251565e-14,
-    "raycrafter": -1.7763568394002505e-15
+    "raycrafter": 3.552713678800501e-15
    },
    "chief_y_mm": {
     "zemax": 0.0,
@@ -259,13 +259,13 @@
     "zemax_all_traced": 0
    },
    "divergence_urad": {
-    "zemax": 5.138546452767967e-12,
-    "raycrafter": 1.7082372672850333e-11
+    "zemax": 5.138546458699922e-12,
+    "raycrafter": 1.454273050350419e-11
    },
    "zemax_afocal_spot_urad": 5.139338943295971e-12,
    "rays_compared": 331,
-   "ray_position_worst_difference_mm": 1.68794213553349e-13,
-   "ray_slope_worst_difference": 2.4532694666933986e-17
+   "ray_position_worst_difference_mm": 1.03578512786223e-13,
+   "ray_slope_worst_difference": 2.4296039347076465e-17
   },
   {
    "configuration": 4,
@@ -276,7 +276,7 @@
    "field": 0.0,
    "chief_x_mm": {
     "zemax": -8.881784197001252e-15,
-    "raycrafter": -1.7763568394002505e-15
+    "raycrafter": 3.552713678800501e-15
    },
    "chief_y_mm": {
     "zemax": 0.0,
@@ -291,13 +291,13 @@
     "zemax_all_traced": 0
    },
    "divergence_urad": {
-    "zemax": 5.628083034348942e-12,
-    "raycrafter": 5.1646279034661945e-11
+    "zemax": 5.628082886832363e-12,
+    "raycrafter": 5.590348416732774e-11
    },
    "zemax_afocal_spot_urad": 5.62981167373688e-12,
    "rays_compared": 331,
-   "ray_position_worst_difference_mm": 1.798078767874318e-13,
-   "ray_slope_worst_difference": 5.989194037114866e-17
+   "ray_position_worst_difference_mm": 1.0771520874041253e-13,
+   "ray_slope_worst_difference": 4.869600850199926e-17
   },
   {
    "configuration": 5,
@@ -308,10 +308,106 @@
    "field": 0.0,
    "chief_x_mm": {
     "zemax": -8.881784197001252e-15,
-    "raycrafter": -3.552713678800501e-15
+    "raycrafter": 3.552713678800501e-15
    },
    "chief_y_mm": {
     "zemax": 3.552713678800501e-15,
+    "raycrafter": -3.552713678800501e-15
+   },
+   "rays_paired": true,
+   "rays_stopped": {
+    "points": 331,
+    "zemax": 0,
+    "raycrafter": 0,
+    "differ": 0,
+    "zemax_all_traced": 0
+   },
+   "divergence_urad": {
+    "zemax": 8.528981058158752e-12,
+    "raycrafter": 6.270114635222236e-11
+   },
+   "zemax_afocal_spot_urad": 8.53498327868546e-12,
+   "rays_compared": 331,
+   "ray_position_worst_difference_mm": 1.0334977821307842e-13,
+   "ray_slope_worst_difference": 1.041412166211372e-16
+  },
+  {
+   "configuration": 6,
+   "scan_angles_deg": [
+    -4.0,
+    -8.0
+   ],
+   "field": 0.0,
+   "chief_x_mm": {
+    "zemax": 1.9984014443252818e-15,
+    "raycrafter": -3.552713678800501e-15
+   },
+   "chief_y_mm": {
+    "zemax": 0.0,
+    "raycrafter": 3.552713678800501e-15
+   },
+   "rays_paired": true,
+   "rays_stopped": {
+    "points": 331,
+    "zemax": 0,
+    "raycrafter": 0,
+    "differ": 0,
+    "zemax_all_traced": 0
+   },
+   "divergence_urad": {
+    "zemax": 5.589655460015487e-12,
+    "raycrafter": 4.4455187737873355e-11
+   },
+   "zemax_afocal_spot_urad": 5.593207073962503e-12,
+   "rays_compared": 331,
+   "ray_position_worst_difference_mm": 9.89073510192532e-14,
+   "ray_slope_worst_difference": 4.3885418357208765e-17
+  },
+  {
+   "configuration": 7,
+   "scan_angles_deg": [
+    -4.0,
+    -4.0
+   ],
+   "field": 0.0,
+   "chief_x_mm": {
+    "zemax": 1.9984014443252818e-15,
+    "raycrafter": -2.6645352591003757e-15
+   },
+   "chief_y_mm": {
+    "zemax": 2.220446049250313e-15,
+    "raycrafter": -1.7763568394002505e-15
+   },
+   "rays_paired": true,
+   "rays_stopped": {
+    "points": 331,
+    "zemax": 0,
+    "raycrafter": 0,
+    "differ": 0,
+    "zemax_all_traced": 0
+   },
+   "divergence_urad": {
+    "zemax": 5.36063511674832e-12,
+    "raycrafter": 1.0736153346670967e-10
+   },
+   "zemax_afocal_spot_urad": 5.361634116024891e-12,
+   "rays_compared": 331,
+   "ray_position_worst_difference_mm": 9.812261384728012e-14,
+   "ray_slope_worst_difference": 4.5236053827798003e-17
+  },
+  {
+   "configuration": 8,
+   "scan_angles_deg": [
+    -4.0,
+    0.0
+   ],
+   "field": 0.0,
+   "chief_x_mm": {
+    "zemax": 1.9984014443252818e-15,
+    "raycrafter": -2.6645352591003757e-15
+   },
+   "chief_y_mm": {
+    "zemax": 0.0,
     "raycrafter": 0.0
    },
    "rays_paired": true,
@@ -323,109 +419,13 @@
     "zemax_all_traced": 0
    },
    "divergence_urad": {
-    "zemax": 8.528999863851271e-12,
-    "raycrafter": 5.926961643348235e-11
-   },
-   "zemax_afocal_spot_urad": 8.53498327868546e-12,
-   "rays_compared": 331,
-   "ray_position_worst_difference_mm": 1.723157696571004e-13,
-   "ray_slope_worst_difference": 9.72064493212764e-17
-  },
-  {
-   "configuration": 6,
-   "scan_angles_deg": [
-    -4.0,
-    -8.0
-   ],
-   "field": 0.0,
-   "chief_x_mm": {
-    "zemax": 1.9984014443252818e-15,
-    "raycrafter": 4.440892098500626e-15
-   },
-   "chief_y_mm": {
-    "zemax": 0.0,
-    "raycrafter": -3.907985046680551e-14
-   },
-   "rays_paired": true,
-   "rays_stopped": {
-    "points": 331,
-    "zemax": 0,
-    "raycrafter": 0,
-    "differ": 0,
-    "zemax_all_traced": 0
-   },
-   "divergence_urad": {
-    "zemax": 5.5896544468340586e-12,
-    "raycrafter": 4.565470606763293e-11
-   },
-   "zemax_afocal_spot_urad": 5.593207073962503e-12,
-   "rays_compared": 331,
-   "ray_position_worst_difference_mm": 1.7270731571806094e-13,
-   "ray_slope_worst_difference": 4.220764384040162e-17
-  },
-  {
-   "configuration": 7,
-   "scan_angles_deg": [
-    -4.0,
-    -4.0
-   ],
-   "field": 0.0,
-   "chief_x_mm": {
-    "zemax": 1.9984014443252818e-15,
-    "raycrafter": 3.552713678800501e-15
-   },
-   "chief_y_mm": {
-    "zemax": 2.220446049250313e-15,
-    "raycrafter": -3.730349362740526e-14
-   },
-   "rays_paired": true,
-   "rays_stopped": {
-    "points": 331,
-    "zemax": 0,
-    "raycrafter": 0,
-    "differ": 0,
-    "zemax_all_traced": 0
-   },
-   "divergence_urad": {
-    "zemax": 5.360635738441522e-12,
-    "raycrafter": 1.1476112550684277e-10
-   },
-   "zemax_afocal_spot_urad": 5.361634116024891e-12,
-   "rays_compared": 331,
-   "ray_position_worst_difference_mm": 1.7340930211884845e-13,
-   "ray_slope_worst_difference": 4.86032246606382e-17
-  },
-  {
-   "configuration": 8,
-   "scan_angles_deg": [
-    -4.0,
-    0.0
-   ],
-   "field": 0.0,
-   "chief_x_mm": {
-    "zemax": 1.9984014443252818e-15,
-    "raycrafter": 2.6645352591003757e-15
-   },
-   "chief_y_mm": {
-    "zemax": 0.0,
-    "raycrafter": -4.019436694230464e-14
-   },
-   "rays_paired": true,
-   "rays_stopped": {
-    "points": 331,
-    "zemax": 0,
-    "raycrafter": 0,
-    "differ": 0,
-    "zemax_all_traced": 0
-   },
-   "divergence_urad": {
-    "zemax": 4.861272078898214e-12,
-    "raycrafter": 3.9497479596395733e-11
+    "zemax": 4.861272100336399e-12,
+    "raycrafter": 4.244363345302112e-11
    },
    "zemax_afocal_spot_urad": 4.8614570351641305e-12,
    "rays_compared": 331,
-   "ray_position_worst_difference_mm": 1.6967055793347498e-13,
-   "ray_slope_worst_difference": 2.0113817612349072e-17
+   "ray_position_worst_difference_mm": 9.541202673798768e-14,
+   "ray_slope_worst_difference": 2.1942709178604383e-17
   },
   {
    "configuration": 9,
@@ -436,11 +436,11 @@
    "field": 0.0,
    "chief_x_mm": {
     "zemax": 1.1102230246251565e-15,
-    "raycrafter": 3.552713678800501e-15
+    "raycrafter": -4.440892098500626e-15
    },
    "chief_y_mm": {
     "zemax": -2.220446049250313e-15,
-    "raycrafter": -4.263256414560601e-14
+    "raycrafter": 0.0
    },
    "rays_paired": true,
    "rays_stopped": {
@@ -451,13 +451,13 @@
     "zemax_all_traced": 0
    },
    "divergence_urad": {
-    "zemax": 5.554826666196314e-12,
-    "raycrafter": 5.97699436153778e-11
+    "zemax": 5.55482708080113e-12,
+    "raycrafter": 4.953821742452826e-11
    },
    "zemax_afocal_spot_urad": 5.5558821311282055e-12,
    "rays_compared": 331,
-   "ray_position_worst_difference_mm": 1.697559685776131e-13,
-   "ray_slope_worst_difference": 3.291406376790657e-17
+   "ray_position_worst_difference_mm": 8.972360635741536e-14,
+   "ray_slope_worst_difference": 3.141717836627692e-17
   },
   {
    "configuration": 10,
@@ -468,11 +468,11 @@
    "field": 0.0,
    "chief_x_mm": {
     "zemax": 1.9984014443252818e-15,
-    "raycrafter": 3.552713678800501e-15
+    "raycrafter": -3.552713678800501e-15
    },
    "chief_y_mm": {
     "zemax": 0.0,
-    "raycrafter": -4.884981308350689e-14
+    "raycrafter": 0.0
    },
    "rays_paired": true,
    "rays_stopped": {
@@ -483,13 +483,13 @@
     "zemax_all_traced": 0
    },
    "divergence_urad": {
-    "zemax": 6.132425360418071e-12,
-    "raycrafter": 4.461737906801724e-11
+    "zemax": 6.1324264893073286e-12,
+    "raycrafter": 4.548476086874332e-11
    },
    "zemax_afocal_spot_urad": 6.136322635301144e-12,
    "rays_compared": 331,
-   "ray_position_worst_difference_mm": 1.697908177178668e-13,
-   "ray_slope_worst_difference": 8.355534721610419e-17
+   "ray_position_worst_difference_mm": 1.0636284239232482e-13,
+   "ray_slope_worst_difference": 6.397344083151129e-17
   },
   {
    "configuration": 11,
@@ -515,13 +515,13 @@
     "zemax_all_traced": 0
    },
    "divergence_urad": {
-    "zemax": 6.220852648644413e-12,
-    "raycrafter": 3.117215419091069e-12
+    "zemax": 6.220852158118928e-12,
+    "raycrafter": 3.3114125901158377e-12
    },
    "zemax_afocal_spot_urad": 6.224679339135129e-12,
    "rays_compared": 331,
-   "ray_position_worst_difference_mm": 1.5617614268432542e-13,
-   "ray_slope_worst_difference": 3.47568634605727e-17
+   "ray_position_worst_difference_mm": 1.0703194880791218e-13,
+   "ray_slope_worst_difference": 4.163336342344337e-17
   },
   {
    "configuration": 12,
@@ -536,7 +536,7 @@
    },
    "chief_y_mm": {
     "zemax": -4.440892098500626e-16,
-    "raycrafter": 0.0
+    "raycrafter": 4.440892098500626e-16
    },
    "rays_paired": true,
    "rays_stopped": {
@@ -547,13 +547,13 @@
     "zemax_all_traced": 0
    },
    "divergence_urad": {
-    "zemax": 4.816577340579047e-12,
-    "raycrafter": 8.004172498906318e-12
+    "zemax": 4.816552490246793e-12,
+    "raycrafter": 1.3323036222364641e-11
    },
    "zemax_afocal_spot_urad": 4.8171800211760594e-12,
    "rays_compared": 331,
-   "ray_position_worst_difference_mm": 1.5836746749156414e-13,
-   "ray_slope_worst_difference": 2.7894008272968644e-17
+   "ray_position_worst_difference_mm": 9.353324242696294e-14,
+   "ray_slope_worst_difference": 2.0816681711721685e-17
   },
   {
    "configuration": 13,
@@ -580,11 +580,11 @@
    },
    "divergence_urad": {
     "zemax": 3.424622727705744e-12,
-    "raycrafter": 2.913683223997327e-12
+    "raycrafter": 3.0294924727211886e-12
    },
    "zemax_afocal_spot_urad": 3.424622727705744e-12,
    "rays_compared": 331,
-   "ray_position_worst_difference_mm": 1.55228078484454e-13,
+   "ray_position_worst_difference_mm": 8.897757045906612e-14,
    "ray_slope_worst_difference": 1.3668035872266427e-17
   },
   {
@@ -600,7 +600,7 @@
    },
    "chief_y_mm": {
     "zemax": 4.440892098500626e-16,
-    "raycrafter": 0.0
+    "raycrafter": -4.440892098500626e-16
    },
    "rays_paired": true,
    "rays_stopped": {
@@ -611,13 +611,13 @@
     "zemax_all_traced": 0
    },
    "divergence_urad": {
-    "zemax": 4.730155105411785e-12,
-    "raycrafter": 8.081562181994677e-12
+    "zemax": 4.730130691462627e-12,
+    "raycrafter": 1.3575854039991873e-11
    },
    "zemax_afocal_spot_urad": 4.730746528737425e-12,
    "rays_compared": 331,
-   "ray_position_worst_difference_mm": 1.5430614348596787e-13,
-   "ray_slope_worst_difference": 2.1733253756880713e-17
+   "ray_position_worst_difference_mm": 8.597456997229401e-14,
+   "ray_slope_worst_difference": 1.962615573354719e-17
   },
   {
    "configuration": 15,
@@ -632,7 +632,7 @@
    },
    "chief_y_mm": {
     "zemax": -3.552713678800501e-15,
-    "raycrafter": 0.0
+    "raycrafter": -8.881784197001252e-16
    },
    "rays_paired": true,
    "rays_stopped": {
@@ -643,13 +643,13 @@
     "zemax_all_traced": 0
    },
    "divergence_urad": {
-    "zemax": 6.284027065256197e-12,
-    "raycrafter": 6.909984603925081e-11
+    "zemax": 6.2840265711383924e-12,
+    "raycrafter": 6.474783184534336e-11
    },
    "zemax_afocal_spot_urad": 6.287892636519578e-12,
    "rays_compared": 331,
-   "ray_position_worst_difference_mm": 1.547528241290794e-13,
-   "ray_slope_worst_difference": 2.1544120232613907e-17
+   "ray_position_worst_difference_mm": 1.0569696372053442e-13,
+   "ray_slope_worst_difference": 2.7755575615628914e-17
   },
   {
    "configuration": 16,
@@ -660,11 +660,11 @@
    "field": 0.0,
    "chief_x_mm": {
     "zemax": -1.9984014443252818e-15,
-    "raycrafter": -4.440892098500626e-15
+    "raycrafter": 3.552713678800501e-15
    },
    "chief_y_mm": {
     "zemax": 0.0,
-    "raycrafter": -3.907985046680551e-14
+    "raycrafter": 3.552713678800501e-15
    },
    "rays_paired": true,
    "rays_stopped": {
@@ -675,13 +675,13 @@
     "zemax_all_traced": 0
    },
    "divergence_urad": {
-    "zemax": 5.423307704252109e-12,
-    "raycrafter": 4.5279847283919754e-11
+    "zemax": 5.423308724553811e-12,
+    "raycrafter": 4.4493794791935654e-11
    },
    "zemax_afocal_spot_urad": 5.426754750191027e-12,
    "rays_compared": 331,
-   "ray_position_worst_difference_mm": 1.5338509587737478e-13,
-   "ray_slope_worst_difference": 4.1777673608052095e-17
+   "ray_position_worst_difference_mm": 9.584511068019423e-14,
+   "ray_slope_worst_difference": 4.3885418357208765e-17
   },
   {
    "configuration": 17,
@@ -692,170 +692,10 @@
    "field": 0.0,
    "chief_x_mm": {
     "zemax": -1.9984014443252818e-15,
-    "raycrafter": -3.552713678800501e-15
+    "raycrafter": 2.6645352591003757e-15
    },
    "chief_y_mm": {
     "zemax": 2.220446049250313e-15,
-    "raycrafter": -3.730349362740526e-14
-   },
-   "rays_paired": true,
-   "rays_stopped": {
-    "points": 331,
-    "zemax": 0,
-    "raycrafter": 0,
-    "differ": 0,
-    "zemax_all_traced": 0
-   },
-   "divergence_urad": {
-    "zemax": 5.433164526087056e-12,
-    "raycrafter": 1.1460576716161208e-10
-   },
-   "zemax_afocal_spot_urad": 5.434172455957984e-12,
-   "rays_compared": 331,
-   "ray_position_worst_difference_mm": 1.5479105106402015e-13,
-   "ray_slope_worst_difference": 4.86032246606382e-17
-  },
-  {
-   "configuration": 18,
-   "scan_angles_deg": [
-    4.0,
-    0.0
-   ],
-   "field": 0.0,
-   "chief_x_mm": {
-    "zemax": -1.9984014443252818e-15,
-    "raycrafter": -2.6645352591003757e-15
-   },
-   "chief_y_mm": {
-    "zemax": 0.0,
-    "raycrafter": -4.019436694230464e-14
-   },
-   "rays_paired": true,
-   "rays_stopped": {
-    "points": 331,
-    "zemax": 0,
-    "raycrafter": 0,
-    "differ": 0,
-    "zemax_all_traced": 0
-   },
-   "divergence_urad": {
-    "zemax": 4.6709752325944785e-12,
-    "raycrafter": 3.804125915561489e-11
-   },
-   "zemax_afocal_spot_urad": 4.671152950150374e-12,
-   "rays_compared": 331,
-   "ray_position_worst_difference_mm": 1.5085966033246326e-13,
-   "ray_slope_worst_difference": 2.1277074694434023e-17
-  },
-  {
-   "configuration": 19,
-   "scan_angles_deg": [
-    4.0,
-    4.0
-   ],
-   "field": 0.0,
-   "chief_x_mm": {
-    "zemax": -1.1102230246251565e-15,
-    "raycrafter": -3.552713678800501e-15
-   },
-   "chief_y_mm": {
-    "zemax": -2.220446049250313e-15,
-    "raycrafter": -4.263256414560601e-14
-   },
-   "rays_paired": true,
-   "rays_stopped": {
-    "points": 331,
-    "zemax": 0,
-    "raycrafter": 0,
-    "differ": 0,
-    "zemax_all_traced": 0
-   },
-   "divergence_urad": {
-    "zemax": 5.452250231573982e-12,
-    "raycrafter": 5.974845707440848e-11
-   },
-   "zemax_afocal_spot_urad": 5.4532864365406915e-12,
-   "rays_compared": 331,
-   "ray_position_worst_difference_mm": 1.4672159092163698e-13,
-   "ray_slope_worst_difference": 2.7097246932071044e-17
-  },
-  {
-   "configuration": 20,
-   "scan_angles_deg": [
-    4.0,
-    8.0
-   ],
-   "field": 0.0,
-   "chief_x_mm": {
-    "zemax": -1.9984014443252818e-15,
-    "raycrafter": -3.552713678800501e-15
-   },
-   "chief_y_mm": {
-    "zemax": 0.0,
-    "raycrafter": -4.884981308350689e-14
-   },
-   "rays_paired": true,
-   "rays_stopped": {
-    "points": 331,
-    "zemax": 0,
-    "raycrafter": 0,
-    "differ": 0,
-    "zemax_all_traced": 0
-   },
-   "divergence_urad": {
-    "zemax": 5.771950199365648e-12,
-    "raycrafter": 4.460777152713041e-11
-   },
-   "zemax_afocal_spot_urad": 5.775618301233204e-12,
-   "rays_compared": 331,
-   "ray_position_worst_difference_mm": 1.4850385673900395e-13,
-   "ray_slope_worst_difference": 8.333897564733124e-17
-  },
-  {
-   "configuration": 21,
-   "scan_angles_deg": [
-    8.0,
-    -8.0
-   ],
-   "field": 0.0,
-   "chief_x_mm": {
-    "zemax": 8.881784197001252e-15,
-    "raycrafter": 5.329070518200751e-15
-   },
-   "chief_y_mm": {
-    "zemax": -3.552713678800501e-15,
-    "raycrafter": -3.552713678800501e-15
-   },
-   "rays_paired": true,
-   "rays_stopped": {
-    "points": 331,
-    "zemax": 0,
-    "raycrafter": 0,
-    "differ": 0,
-    "zemax_all_traced": 0
-   },
-   "divergence_urad": {
-    "zemax": 7.065885965709708e-12,
-    "raycrafter": 8.697602570526951e-11
-   },
-   "zemax_afocal_spot_urad": 7.0708417770334596e-12,
-   "rays_compared": 331,
-   "ray_position_worst_difference_mm": 1.6873344702683533e-13,
-   "ray_slope_worst_difference": 4.654751537338637e-17
-  },
-  {
-   "configuration": 22,
-   "scan_angles_deg": [
-    8.0,
-    -4.0
-   ],
-   "field": 0.0,
-   "chief_x_mm": {
-    "zemax": 8.881784197001252e-15,
-    "raycrafter": 5.329070518200751e-15
-   },
-   "chief_y_mm": {
-    "zemax": 0.0,
     "raycrafter": -1.7763568394002505e-15
    },
    "rays_paired": true,
@@ -867,24 +707,24 @@
     "zemax_all_traced": 0
    },
    "divergence_urad": {
-    "zemax": 5.073909856886025e-12,
-    "raycrafter": 4.521642954325416e-11
+    "zemax": 5.433164220961536e-12,
+    "raycrafter": 1.0737281253466978e-10
    },
-   "zemax_afocal_spot_urad": 5.0754679910194015e-12,
+   "zemax_afocal_spot_urad": 5.434172455957984e-12,
    "rays_compared": 331,
-   "ray_position_worst_difference_mm": 1.6237883758700547e-13,
-   "ray_slope_worst_difference": 3.8163916471489756e-17
+   "ray_position_worst_difference_mm": 9.77520953480902e-14,
+   "ray_slope_worst_difference": 4.5236053827798003e-17
   },
   {
-   "configuration": 23,
+   "configuration": 18,
    "scan_angles_deg": [
-    8.0,
+    4.0,
     0.0
    ],
    "field": 0.0,
    "chief_x_mm": {
-    "zemax": 1.1102230246251565e-14,
-    "raycrafter": 5.329070518200751e-15
+    "zemax": -1.9984014443252818e-15,
+    "raycrafter": 2.6645352591003757e-15
    },
    "chief_y_mm": {
     "zemax": 0.0,
@@ -899,12 +739,172 @@
     "zemax_all_traced": 0
    },
    "divergence_urad": {
-    "zemax": 4.834464406433675e-12,
-    "raycrafter": 2.5303112530360307e-11
+    "zemax": 4.670975253113221e-12,
+    "raycrafter": 3.904013662851661e-11
+   },
+   "zemax_afocal_spot_urad": 4.671152950150374e-12,
+   "rays_compared": 331,
+   "ray_position_worst_difference_mm": 9.180946994883758e-14,
+   "ray_slope_worst_difference": 2.110382192020081e-17
+  },
+  {
+   "configuration": 19,
+   "scan_angles_deg": [
+    4.0,
+    4.0
+   ],
+   "field": 0.0,
+   "chief_x_mm": {
+    "zemax": -1.1102230246251565e-15,
+    "raycrafter": 4.440892098500626e-15
+   },
+   "chief_y_mm": {
+    "zemax": -2.220446049250313e-15,
+    "raycrafter": 0.0
+   },
+   "rays_paired": true,
+   "rays_stopped": {
+    "points": 331,
+    "zemax": 0,
+    "raycrafter": 0,
+    "differ": 0,
+    "zemax_all_traced": 0
+   },
+   "divergence_urad": {
+    "zemax": 5.4522505689988085e-12,
+    "raycrafter": 4.953400973634365e-11
+   },
+   "zemax_afocal_spot_urad": 5.4532864365406915e-12,
+   "rays_compared": 331,
+   "ray_position_worst_difference_mm": 9.272854936269103e-14,
+   "ray_slope_worst_difference": 3.141717836627692e-17
+  },
+  {
+   "configuration": 20,
+   "scan_angles_deg": [
+    4.0,
+    8.0
+   ],
+   "field": 0.0,
+   "chief_x_mm": {
+    "zemax": -1.9984014443252818e-15,
+    "raycrafter": 3.552713678800501e-15
+   },
+   "chief_y_mm": {
+    "zemax": 0.0,
+    "raycrafter": 0.0
+   },
+   "rays_paired": true,
+   "rays_stopped": {
+    "points": 331,
+    "zemax": 0,
+    "raycrafter": 0,
+    "differ": 0,
+    "zemax_all_traced": 0
+   },
+   "divergence_urad": {
+    "zemax": 5.771951240544782e-12,
+    "raycrafter": 4.542843005143685e-11
+   },
+   "zemax_afocal_spot_urad": 5.775618301233204e-12,
+   "rays_compared": 331,
+   "ray_position_worst_difference_mm": 1.0905803898850005e-13,
+   "ray_slope_worst_difference": 6.397344083151129e-17
+  },
+  {
+   "configuration": 21,
+   "scan_angles_deg": [
+    8.0,
+    -8.0
+   ],
+   "field": 0.0,
+   "chief_x_mm": {
+    "zemax": 8.881784197001252e-15,
+    "raycrafter": 3.552713678800501e-15
+   },
+   "chief_y_mm": {
+    "zemax": -3.552713678800501e-15,
+    "raycrafter": 0.0
+   },
+   "rays_paired": true,
+   "rays_stopped": {
+    "points": 331,
+    "zemax": 0,
+    "raycrafter": 0,
+    "differ": 0,
+    "zemax_all_traced": 0
+   },
+   "divergence_urad": {
+    "zemax": 7.065869941784311e-12,
+    "raycrafter": 5.120885860462499e-11
+   },
+   "zemax_afocal_spot_urad": 7.0708417770334596e-12,
+   "rays_compared": 331,
+   "ray_position_worst_difference_mm": 1.0923150274288001e-13,
+   "ray_slope_worst_difference": 3.5381555418772973e-17
+  },
+  {
+   "configuration": 22,
+   "scan_angles_deg": [
+    8.0,
+    -4.0
+   ],
+   "field": 0.0,
+   "chief_x_mm": {
+    "zemax": 8.881784197001252e-15,
+    "raycrafter": 3.1086244689504383e-15
+   },
+   "chief_y_mm": {
+    "zemax": 0.0,
+    "raycrafter": 0.0
+   },
+   "rays_paired": true,
+   "rays_stopped": {
+    "points": 331,
+    "zemax": 0,
+    "raycrafter": 0,
+    "differ": 0,
+    "zemax_all_traced": 0
+   },
+   "divergence_urad": {
+    "zemax": 5.073909723748089e-12,
+    "raycrafter": 5.285224082489348e-11
+   },
+   "zemax_afocal_spot_urad": 5.0754679910194015e-12,
+   "rays_compared": 331,
+   "ray_position_worst_difference_mm": 1.1335328148862669e-13,
+   "ray_slope_worst_difference": 4.0608835428777945e-17
+  },
+  {
+   "configuration": 23,
+   "scan_angles_deg": [
+    8.0,
+    0.0
+   ],
+   "field": 0.0,
+   "chief_x_mm": {
+    "zemax": 1.1102230246251565e-14,
+    "raycrafter": 3.9968028886505635e-15
+   },
+   "chief_y_mm": {
+    "zemax": 0.0,
+    "raycrafter": 0.0
+   },
+   "rays_paired": true,
+   "rays_stopped": {
+    "points": 331,
+    "zemax": 0,
+    "raycrafter": 0,
+    "differ": 0,
+    "zemax_all_traced": 0
+   },
+   "divergence_urad": {
+    "zemax": 4.83446441203402e-12,
+    "raycrafter": 2.3918566847913e-11
    },
    "zemax_afocal_spot_urad": 4.835209998559668e-12,
    "rays_compared": 331,
-   "ray_position_worst_difference_mm": 1.6184660507125258e-13,
+   "ray_position_worst_difference_mm": 1.03578512786223e-13,
    "ray_slope_worst_difference": 2.42861286636753e-17
   },
   {
@@ -916,7 +916,7 @@
    "field": 0.0,
    "chief_x_mm": {
     "zemax": 8.881784197001252e-15,
-    "raycrafter": 7.105427357601002e-15
+    "raycrafter": 3.1086244689504383e-15
    },
    "chief_y_mm": {
     "zemax": 0.0,
@@ -931,13 +931,13 @@
     "zemax_all_traced": 0
    },
    "divergence_urad": {
-    "zemax": 5.302078631089454e-12,
-    "raycrafter": 4.5303166507433637e-11
+    "zemax": 5.30207849084627e-12,
+    "raycrafter": 5.275190098950306e-11
    },
    "zemax_afocal_spot_urad": 5.303707119112248e-12,
    "rays_compared": 331,
-   "ray_position_worst_difference_mm": 1.6581127907582976e-13,
-   "ray_slope_worst_difference": 6.059128614320848e-17
+   "ray_position_worst_difference_mm": 1.0056439133676179e-13,
+   "ray_slope_worst_difference": 5.0515910130503314e-17
   },
   {
    "configuration": 25,
@@ -948,11 +948,11 @@
    "field": 0.0,
    "chief_x_mm": {
     "zemax": 8.881784197001252e-15,
-    "raycrafter": 7.105427357601002e-15
+    "raycrafter": 3.552713678800501e-15
    },
    "chief_y_mm": {
     "zemax": 3.552713678800501e-15,
-    "raycrafter": 0.0
+    "raycrafter": -3.552713678800501e-15
    },
    "rays_paired": true,
    "rays_stopped": {
@@ -963,13 +963,13 @@
     "zemax_all_traced": 0
    },
    "divergence_urad": {
-    "zemax": 6.915439045736546e-12,
-    "raycrafter": 6.238222962334491e-11
+    "zemax": 6.915423945273782e-12,
+    "raycrafter": 6.291229694988439e-11
    },
    "zemax_afocal_spot_urad": 6.920293845717155e-12,
    "rays_compared": 331,
-   "ray_position_worst_difference_mm": 1.5987458268926304e-13,
-   "ray_slope_worst_difference": 9.868122050982123e-17
+   "ray_position_worst_difference_mm": 1.0516572583878545e-13,
+   "ray_slope_worst_difference": 1.068792401855795e-16
   }
  ],
  "mirrors": {
