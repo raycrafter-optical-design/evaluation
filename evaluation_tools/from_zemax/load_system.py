@@ -12,6 +12,7 @@ their fixes were released in 0.7.0.
 from __future__ import annotations
 
 import re
+import traceback
 from pathlib import Path
 
 from optiland.fileio import load_zemax_file
@@ -92,16 +93,22 @@ def load(
 
 
 def refusal_of(zmx_source: Path, work_dir: Path) -> str:
-    """Why Optiland refuses to read a file (its message); empty if it reads it.
+    """Why Optiland does not read a file (its message); empty if it reads it.
 
-    A refused file leaves nothing to compare, so the analyses record this message and the page
-    shows it as one Fail row (evaluation #225). Only ``ValueError``, which Optiland's reader
-    raises for a file it will not read, is a refusal; any other error is a fault to be seen.
+    A file that is not read leaves nothing to compare, so the analyses record this message and
+    the page shows it as one Fail row (evaluation #225). A ``ValueError`` is a refusal: Optiland's
+    reader raises it for a file it will not read. Any other error counts only where Optiland's own
+    code raised it, a crash of its reader (evaluation #5); one of ours is a fault to be seen.
     """
     try:
         load(zmx_source, work_dir)
     except ValueError as error:
         return str(error)
+    except Exception as error:  # noqa: BLE001 (raised again unless it is Optiland's)
+        raised_in = Path(traceback.extract_tb(error.__traceback__)[-1].filename)
+        if "optiland" not in raised_in.parts:
+            raise
+        return f"Optiland's reader crashed: {type(error).__name__}: {error}"
     return ""
 
 

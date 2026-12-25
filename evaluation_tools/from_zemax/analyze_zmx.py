@@ -65,6 +65,8 @@ def parse_zemax_surfaces(text: str) -> list[dict]:
         curvature = float((field("CURV") or "0").split()[0])
         diam = (field("DIAM") or "0 0").split()
         glass = (field("GLAS") or "").split()
+        if glass[:2] == ["___BLANK", "2"]:  # no glass of its own: solve 2 picks up a surface's
+            glass = [f"as surface {glass[2]}"]
         aperture = field("CLAP") or field("FLAP")
         surfaces.append(
             {

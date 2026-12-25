@@ -1,0 +1,26 @@
+@@ZEMAX_RUN@@
+<section id="issues">
+  <h2>Loading the file</h2>
+  <p>Both programs met trouble with the values this file picks up from other surfaces.</p>
+  <ul class="issue-list">
+    <li><b>Optiland stops while it loads the file.</b> The return pass picks up every value of the lens surfaces, conic constants included, and Optiland's flat surface has no conic constant to pick up. It also reads one configuration only, the one the file is saved in.</li>
+    <li><b>RayCrafter misread it at first.</b> Material picked up from a surface in air was read as glass, and in configuration 1 the return lenses kept the other configuration's curvatures. Both are fixed in RayCrafter (<a href="https://github.com/raycrafter-optical-design/raycrafter/issues/585">raycrafter #585</a>).</li>
+  </ul>
+</section>
+
+<section id="lens-data">
+  <h2>Lens data</h2>
+  <p>Prescription as stored in the Zemax file (configuration 2). Coordinate breaks are left out.</p>
+  <div class="scroll"><table>
+  <thead><tr><th class="num">Zemax #</th><th>Comment</th><th>Type</th><th class="num">Radius, Zemax (mm)</th><th class="num">Radius, Optiland (mm)</th><th class="num">Thickness (mm)</th><th>Glass</th><th class="num">Semi-diameter (mm)</th><th class="num">Clear aperture (mm)</th></tr></thead>
+  <tbody>
+@@LENS_ROWS@@
+  </tbody></table></div>
+</section>
+
+<section id="reproduce" style="border-bottom:0">
+  <h2>Reproduce</h2>
+<pre>export UV_PROJECT_ENVIRONMENT=~/uv_venvs/evaluation_mac
+uv run python -m evaluation_tools.from_zemax.analyze_zmx designs/from_zemax/double_pass_relay_1300nm
+uv run python -m evaluation_tools.build_summary                    # regenerates all HTML</pre>
+</section>

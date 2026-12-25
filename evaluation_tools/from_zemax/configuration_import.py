@@ -3,7 +3,8 @@
 RayCrafter imports configuration ``k`` of a multi-configuration file
 (``Bench.from_zmx(path, configuration=k)``) by writing the editor's values for ``k`` into the
 file's text (``raycrafter.core.zmx_configurations.with_configuration``). The two designs of
-``configuration_designs.py`` use every operand it writes. ``make_zemax_reference.py``'s system
+``configuration_designs.py`` use every operand it writes, and the double-pass relay, a user's
+file, has curvatures that are picked up (evaluation #5). ``make_zemax_reference.py``'s system
 ``own_fields_configurations`` reads each configuration back from Zemax's lens data. Three checks:
 
 1. **Zemax applies each row as RayCrafter reads it** (:func:`rows_as_applied`): in configuration
@@ -41,11 +42,12 @@ from raycrafter.api import Bench
 from raycrafter.core.zmx_configurations import read_configurations
 from raycrafter.core.zmx_errors import read_zmx_text
 
-from evaluation_tools.designs import REPO_ROOT
+from evaluation_tools.designs import REPO_ROOT, single_file
 from evaluation_tools.versions import versions
 
 FROM_ZEMAX = REPO_ROOT / "designs" / "from_zemax"
-DESIGNS = ("configurations_two_lenses", "configurations_tilted_model_glass_plate")
+DOUBLE_PASS = "double_pass_relay_1300nm"
+DESIGNS = ("configurations_two_lenses", "configurations_tilted_model_glass_plate", DOUBLE_PASS)
 SYSTEM = "own_fields_configurations"
 OUTPUT = Path("Zemax_reference_output") / SYSTEM
 RESULT = Path("raycrafter_analysis") / "configuration_import.json"
@@ -69,7 +71,10 @@ SAVED_COPY_SAME = 1e-9
 ZERO_BASED_IN_ZOS_API = ("XFIE", "YFIE", "WAVE")
 # A tilted plate's paraxial focal length is not a quantity either program defines well: Zemax's
 # and RayCrafter's are those of the system with the plate straight. Shown, not scored.
-FOCAL_LENGTH_SCORED = {"configurations_two_lenses": True}
+FOCAL_LENGTH_SCORED = {"configurations_two_lenses": True, DOUBLE_PASS: True}
+# The double pass: each surface the light meets on its way back, and the one whose curvature it
+# picks up, which configuration 1 turns over (raycrafter #585).
+RETURN_SURFACES = {27: 22, 28: 21, 29: 20, 30: 19, 31: 18, 32: 17}
 
 
 # ------------------------------------------------------------------------- reading ---
@@ -159,24 +164,38 @@ def pickups_followed(design: str, output: Path, count: int) -> list[dict[str, An
     found = []
     for configuration in range(1, count + 1):
         system = zemax_system(output, configuration)
-        if design == "configurations_two_lenses":  # surface 4 picks up surface 3's thickness
-            source = system["surfaces"][3]["thickness_mm"]
-            follower = system["surfaces"][4]["thickness_mm"]
-            name, expected = "PZUP: surface 4's thickness is surface 3's", source
-        else:  # the return break's tilt (break 7, parameter 3) is minus the plate's (break 4)
-            parameters = system["coordinate_break_parameters"]
-            follower = parameters["7"][2]
-            name, expected = "PPAR: break 7's tilt is minus break 4's", -parameters["4"][2]
-        found.append(
-            {
-                "configuration": configuration,
-                "row": name,
-                "raycrafter_reads": expected,
-                "zemax_holds": follower,
-                "pass": same(follower, expected, VALUE_TOLERANCE),
-            }
-        )
+        for name, expected, follower in pickups_of(design, system):
+            found.append(
+                {
+                    "configuration": configuration,
+                    "row": name,
+                    "raycrafter_reads": expected,
+                    "zemax_holds": follower,
+                    "pass": same(follower, expected, VALUE_TOLERANCE),
+                }
+            )
     return found
+
+
+def pickups_of(design: str, system: dict[str, Any]) -> list[tuple[str, float, float]]:
+    """A design's pickups in one configuration as Zemax holds it: the name of each, the value
+    its source gives and the value it has."""
+    surfaces = system["surfaces"]
+    if design == "configurations_two_lenses":  # surface 4 picks up surface 3's thickness
+        name = "PZUP: surface 4's thickness is surface 3's"
+        return [(name, surfaces[3]["thickness_mm"], surfaces[4]["thickness_mm"])]
+    if design == DOUBLE_PASS:
+        return [
+            (
+                f"CURV: surface {number}'s curvature is surface {source}'s",
+                curvature(surfaces[source]["radius_mm"]),
+                curvature(surfaces[number]["radius_mm"]),
+            )
+            for number, source in RETURN_SURFACES.items()
+        ]
+    # The return break's tilt (break 7, parameter 3) is minus the plate's (break 4)
+    parameters = system["coordinate_break_parameters"]
+    return [("PPAR: break 7's tilt is minus break 4's", -parameters["4"][2], parameters["7"][2])]
 
 
 # ------------------------------------------- 2. RayCrafter's import against Zemax's run ---
@@ -346,7 +365,7 @@ def saved_copy_check(zmx: Path, output: Path) -> dict[str, Any]:
 def check_design(design: str) -> dict[str, Any]:
     """All three checks of one design, from its Zemax run."""
     folder = FROM_ZEMAX / design
-    zmx = folder / f"{design}.zmx"
+    zmx = single_file(folder, ".zmx")
     output = folder / OUTPUT
     text = read_zmx_text(zmx)
     count = read_configurations(text).count
@@ -412,7 +431,7 @@ def report(result: dict[str, Any]) -> str:
 
 
 def main() -> None:
-    """Check both designs that have been run, write their results and print them."""
+    """Check every design that has been run, write their results and print them."""
     for design in DESIGNS:
         folder = FROM_ZEMAX / design
         if not (folder / OUTPUT / "configurations.csv").exists():
