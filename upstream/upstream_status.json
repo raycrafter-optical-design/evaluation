@@ -209,8 +209,8 @@
    "kind": "optics"
   },
   "30": {
-   "status": "accepted",
-   "note": "Our report #1486; the maintainer chose a plane with a warning (2026-12-24). Our PR #1497 is open.",
+   "status": "merged",
+   "note": "Our report #1486; the maintainer chose a plane with a warning. Our PR #1497, merged 2026-12-25, in no release yet.",
    "found": "2026-12-02",
    "complexity": "high",
    "importance": "medium",
@@ -251,8 +251,8 @@
    "kind": "file"
   },
   "35": {
-   "status": "accepted",
-   "note": "Our report #1451, fix accepted by the maintainer; our PR #1465 is open (2026-12-23). It is why US005899585_Example01P fails off axis.",
+   "status": "merged",
+   "note": "Our report #1451, our PR #1465 merged 2026-12-24, in no release yet. It is why US005899585_Example01P fails off axis.",
    "found": "2026-12-03",
    "complexity": "medium",
    "importance": "high",
@@ -429,6 +429,15 @@
    "importance": "medium",
    "name": "distortion probe lost behind a fold",
    "kind": "optics"
+  },
+  "56": {
+   "status": "unfiled",
+   "note": "Draft ready in evaluation #202; its diff must be made again on the current master. No duplicate found 2026-12-25. Confirmed in Zemax; RayCrafter reads coordinate breaks itself.",
+   "found": "2026-12-16",
+   "complexity": "low",
+   "importance": "high",
+   "name": "coordinate break tilt order",
+   "kind": "file"
   }
  }
 }

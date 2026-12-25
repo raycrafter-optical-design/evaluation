@@ -11,6 +11,8 @@
   - Fields 0–10° (angle, y only). Wavelengths 0.94, 0.85 (primary) and 1.10 µm.
 - **Working code / workarounds:** `evaluation_tools/from_zemax/load_system.py` (on 0.7.0 no patch of Optiland is left there; `zemax_text.py` still writes a galvo configuration and its pickups into the text). SMOD4.5 analysis script: `evaluation_tools/from_zemax/analyze_smod45.py`.
 
+- **Checked again 2026-12-25:** every `repro_*.py` here, on 0.7.1 (our pin, the latest release) and on `master` 2c59d383. Those marked released behave as fixed on 0.7.1; 3, 29, 30, 35, 44 and 53 are fixed on `master` only. All the others give the same result on both.
+
 **Reference numbers from Zemax:**
 
 - Image semi-diameter is 0.4751 mm, from `DIAM` on the last surface. That includes the marginal rays, so it's an upper bound for the chief ray.
@@ -616,9 +618,9 @@ On main this raises `ValueError: Surface 1: glass SF5 is not in the GCAT catalog
 
 **Upstream:** **released in 0.7.0 (2026-12-20).** [PR #1131](https://github.com/optiland/optiland/pull/1131), merged 2026-11-10 (checked 2026-12-01). Nothing to file.
 
-**Symptom:** with R = 25.97 mm and an r² coefficient of 1e-3, `paraxial.f2()` stays 49.993 mm; on main it is 47.525 mm.
+**Symptom:** with R = 25.97 mm and an r² coefficient of 1e-3, `paraxial.f2()` stays 49.993 mm; on 0.7.1 it is 47.525 mm.
 
-**Workaround:** none: RayCrafter refuses surfaces with an r² term.
+**Workaround:** none. RayCrafter still refuses an r² term on a curved base, but for a reason of its own: it takes 1 / radius as the vertex curvature itself.
 
 ## 21. The Zemax reader skips `SQAP` and the semi-diameter of non-stop surfaces — CONFIRMED, fixed on main
 
@@ -628,7 +630,7 @@ On main this raises `ValueError: Surface 1: glass SF5 is not in the GCAT catalog
 
 **Symptom:** rectangular apertures and `DIAM` are dropped without a warning, so rays are not blocked where Zemax blocks them. Reproduction in the tracking issue (with issue 4, `COMM`).
 
-**Workaround:** RayCrafter, `core/zmx_import.py`, "what Optiland does not read".
+**Workaround:** RayCrafter, `core/zmx_import_surfaces.py`, `read_surface_extras`; from 0.7.0 only its `COMM` part is needed for this.
 
 ## 22. `Material(name)` takes about 4 ms on every call — CONFIRMED, fixed on main
 
@@ -638,7 +640,7 @@ On main this raises `ValueError: Surface 1: glass SF5 is not in the GCAT catalog
 
 **Symptom:** every call searches the catalogue and re-reads the glass's YAML file; rebuilding a system from names is dominated by it.
 
-**Workaround:** RayCrafter, `core/optic_builder.py`, `glass` (one shared object per glass).
+**Workaround:** none left. RayCrafter makes its catalogue glasses without this lookup (`core/glass_catalogues.py`), and 0.7.1 takes 0.18 ms per call.
 
 ## 23. The Zemax writer names no `GCAT` for glasses given by name, and no `PARM 2` for `PARAXIAL` — CONFIRMED
 
@@ -652,7 +654,7 @@ On main this raises `ValueError: Surface 1: glass SF5 is not in the GCAT catalog
 
 **Repro:** [`repro_zemax_writer_gcat_paraxial_parm2.py`](repro_zemax_writer_gcat_paraxial_parm2.py).
 
-**Workaround:** RayCrafter, `core/zmx_export.py`, `set_glass_catalogues` and `set_paraxial_opd_mode`.
+**Workaround:** none left (`set_paraxial_opd_mode` was deleted with 0.7.0). `set_glass_catalogues` stays in RayCrafter's `core/zmx_export.py` because its glasses are a class of its own, whose catalogue Optiland's writer cannot know.
 
 ## 27. Distortion analyses treat fields given as heights in mm as angles in degrees — CONFIRMED in Zemax
 
@@ -736,7 +738,7 @@ On main this raises `ValueError: Surface 1: glass SF5 is not in the GCAT catalog
 
 **Tracked in:** [#291](https://github.com/raycrafter-optical-design/evaluation/issues/291) (split from #96 on 2026-12-24).
 
-**Upstream:** [#1486](https://github.com/optiland/optiland/issues/1486) (ours, 2026-12-24). The maintainer chose a plane reference with a warning. Our fix is [PR #1497](https://github.com/optiland/optiland/pull/1497), open; diff in `patches/exit_pupil_at_image.master.patch`. With it and PR #1487 the relay's marginal OPD is 26.5347 waves, as Zemax's. If every ray reaches the sphere nothing changes, so an exit pupil just outside the beam still gives a large OPD.
+**Upstream:** [#1486](https://github.com/optiland/optiland/issues/1486) (ours, 2026-12-24). The maintainer chose a plane reference with a warning. Our fix is [PR #1497](https://github.com/optiland/optiland/pull/1497), merged 2026-12-25, in no release yet; diff in `patches/exit_pupil_at_image.master.patch`. With it and PR #1487 the relay's marginal OPD is 26.5347 waves, as Zemax's. If every ray reaches the sphere nothing changes, so an exit pupil just outside the beam still gives a large OPD.
 
 **Symptom:** the same system, whose stop is its image: `paraxial.XPL()` is 0, and the default chief-ray reference gives a marginal OPD of 28.93 waves where Zemax (24.1.3, whether or not the image space is afocal) gives 26.53. RMS wavefront 8.35 against 7.66 waves; Zernikes out by up to 0.80 waves. A reference sphere of radius zero means nothing; Zemax in effect refers to a plane.
 
@@ -798,17 +800,17 @@ Also: the *Seidel coefficients, sizes* row fails because of the r^4 term (entry 
 **Tracked in:** [#81](https://github.com/raycrafter-optical-design/evaluation/issues/81)
 
 **Upstream:** filed 2026-12-23: [#1451](https://github.com/optiland/optiland/issues/1451) (ours) and
-[PR #1465](https://github.com/optiland/optiland/pull/1465) (ours), open. Reproduction: [`repro_real_image_height_robust_aiming.py`](repro_real_image_height_robust_aiming.py), run `python upstream/repro_real_image_height_robust_aiming.py`.
+[PR #1465](https://github.com/optiland/optiland/pull/1465) (ours), merged 2026-12-24, in no release yet. Reproduction: [`repro_real_image_height_robust_aiming.py`](repro_real_image_height_robust_aiming.py), run `python upstream/repro_real_image_height_robust_aiming.py`.
 
 **Symptom:** the field angle is solved with a chief ray through the paraxial entrance pupil centre. With `set_aiming("robust")` the traced chief ray goes through the stop centre, so with pupil aberration a requested 6 mm lands at 6.0163 mm (singlet, stop 20 mm behind). RayCrafter re-solves the angle itself (raycrafter#204).
 
-**Seen in a real design** (2026-12-23, Optiland 0.7.1): it is why `US005899585_Example01P` fails off axis, recorded until then as "cause not located". The file gives its fields as real image heights, with real ray aiming. The chief ray asked for at 21.6 mm lands at 21.6059 mm, and the worst ray is 8.5 µm from Zemax's; with the field moved until the chief ray lands at 21.6 mm (normalised field 0.999726), every ray agrees to 0.03 µm. Still on `master` dbc1214b.
+**Seen in a real design** (2026-12-23, Optiland 0.7.1): it is why `US005899585_Example01P` fails off axis, recorded until then as "cause not located". The file gives its fields as real image heights, with real ray aiming. The chief ray asked for at 21.6 mm lands at 21.6059 mm, and the worst ray is 8.5 µm from Zemax's; with the field moved until the chief ray lands at 21.6 mm (normalised field 0.999726), every ray agrees to 0.03 µm. On `master` 2c59d383 the repro gives 6.0000 mm for the 6 mm field.
 
 ## 36. The Zemax reader ignores the field vignetting decenter (VDX, VDY) and tilt (VAN); 0.6.3 also applies the compression twice — CONFIRMED against Zemax
 
 **Tracked in:** [#92](https://github.com/raycrafter-optical-design/evaluation/issues/92) (PR against main, diff and tests ready).
 
-**Upstream:** not filed. The double application is fixed on main by optiland PR #937, released in 0.7.0; the decenter is not (main still prints "Vignette decentering is not supported.", checked cd0a7569, 2026-12-04).
+**Upstream:** not filed. The double application is fixed on main by optiland PR #937, released in 0.7.0; the decenter is not (main still prints "Vignette decentering is not supported.", checked 2c59d383, 2026-12-25, where the patch still applies to the package).
 
 **Symptom:** OpticStudio's field vignetting maps the normalized pupil as p' = VD + (1 - VC) p after rotating by VAN (the `VDXN`, `VDYN`, `VCXN`, `VCYN`, `VANN` lines). Optiland's reader keeps VC only (`Field.vx`, `vy`); 0.6.3 also scales by (1 - VC)^2. On US08964096-2, the 23 degree field passes the apertures with 331 of 331 rays through Zemax's window and 143 of 331 as Optiland reads the file.
 
@@ -950,7 +952,7 @@ Also: the *Seidel coefficients, sizes* row fails because of the r^4 term (entry 
 
 **Tracked in:** [#218](https://github.com/raycrafter-optical-design/evaluation/issues/218).
 
-**Upstream:** **released in 0.7.1 (2026-12-22).** Ours, filed 2026-12-22: [#1418](https://github.com/optiland/optiland/issues/1418), fix in [PR #1419](https://github.com/optiland/optiland/pull/1419) (merged). No earlier report found (searched "polygon aperture zemax", "aperture silently dropped", "save_zemax_file aperture", "UnionAperture export"; again on 2026-12-22). Same on 0.6.3, 0.7.0 and master ac229d06.
+**Upstream:** **released in 0.7.1 (2026-12-22).** Ours, filed 2026-12-22: [#1418](https://github.com/optiland/optiland/issues/1418), fix in [PR #1419](https://github.com/optiland/optiland/pull/1419) (merged). No earlier report found (searched "polygon aperture zemax", "aperture silently dropped", "save_zemax_file aperture", "UnionAperture export"; again on 2026-12-22). Same on 0.6.3, 0.7.0 and master ac229d06. RayCrafter reads a rectangle from an Optiland JSON file again; it refuses an ellipse because it has no such aperture.
 
 **File:** `optiland/fileio/zemax/writer/encoder.py`, `ZemaxFileEncoder._encode_physical_aperture`: an aperture that is none of the kinds it knows falls through.
 
@@ -1030,6 +1032,16 @@ Also: the *Seidel coefficients, sizes* row fails because of the r^4 term (entry 
 
 **Repro:** [`repro_distortion_after_fold.py`](repro_distortion_after_fold.py) (an ideal lens, f = 12.5 mm, the fold 5000 mm from the origin; 0.7.1 and `master` 2c59d383 give the same): -0.0516 % at 5 degrees behind the fold, where it should be 0 (and 0.0516 % as `GridDistortion`'s largest); 0.0000 % unfolded, and 0.0001 % with the probe at 1e-7. Fix: a larger default probe (1e-6 to 1e-5 of the field: its third-order error is then below 1e-10 of the distortion), or one scaled to the image's distance from the origin. A larger probe alone moves the rounding to `Distortion`'s first sample, at normalised field 1e-10 (`linspace(1e-10, 1, num_points)`): with the probe at 1e-5 that sample reads +0.0516 % behind the fold, so it would need the same change. Reproduced independently 2026-12-25 (review of PR #310) with a different script: same -0.051573 %.
 
+## 56. The Zemax reader turns a coordinate break's tilts in the wrong order — CONFIRMED in Zemax, cause located
+
+**Tracked in:** [#202](https://github.com/raycrafter-optical-design/evaluation/issues/202) (the issue to file is drafted there).
+
+**Upstream:** not filed; no duplicate found (searched 2026-12-16 and 2026-12-25). The drafted diff was made on `master` ba55d86a and no longer applies on 2c59d383: it must be made again before filing.
+
+**Symptom:** the reader gives a `COORDBRK`'s three tilts to `CoordinateSystem`, which turns by Rz.Ry.Rx. Zemax turns by Rx.Ry.Rz (`designs/from_zemax/coordbrk_tilt_order`, to 6e-16). They agree if only one tilt is not zero. A break tilted about two axes puts everything after it on the wrong axes, with no warning.
+
+**Repro:** [`repro_zemax_break_tilt_order.py`](repro_zemax_break_tilt_order.py), the same on 0.7.1 and `master` 2c59d383: a collimating off-axis parabola with tilts -90, -90 gives NaN, and a focusing one turned 45 degrees misses its focus by 1.2e5 µm. Built through Optiland's API both are right.
+
 ## Meanings that differ from Zemax's (not bugs), found with the TWINKLE designs
 
 - **RMS wavefront:** `OPD.rms()` and `RmsWavefrontErrorVsField` keep piston and tilt, and weigh hexapolar rays equally. Zemax's default removes piston and tilt. On the scan lens axis: 0.157 against 0.0730 waves. From Optiland's OPD, with Zemax's meaning: 0.0730. On the parabolas the even weighting is nearly all of it (at 1 deg, waves: MPD129-G01 17.515 as it comes, 17.403 without piston and tilt, 16.220 with the rings also weighted by area, Zemax 16.221; MPD269-G01 23.470, 23.404, 21.801, Zemax 21.733).
@@ -1055,7 +1067,7 @@ Also: the *Seidel coefficients, sizes* row fails because of the r^4 term (entry 
 
 (Issues 5 to 10 were added with the TWINKLE designs, 11 from RayCrafter. For those, 8 matters most: it blocks every PSF-based comparison on tilted systems, and 5 and 7 are silent wrong answers.)
 
-1. **Issue 3** (paraxial lens off-axis OPD + telecentric wavefront). This blocks the Strehl and RMS-WFE requirements for any design that uses an ideal objective.
-2. **Issue 1** (thin lens with N < 0). It's small and well understood: a one-function fix plus a test.
+1. **Issue 3** (paraxial lens off-axis OPD). Fixed on `master` (2026-12-24); waits for a release.
+2. **Issue 1** (thin lens with N < 0). Released in 0.7.0 for real rays.
 3. **Issue 2** (paraxial engine with folds). This blocks distortion and grid distortion on folded files. The workaround is to unfold.
 4. **Issue 4** (comments). Cosmetic, but needed for usable prescription reports.
