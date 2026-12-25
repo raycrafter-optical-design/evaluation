@@ -379,6 +379,10 @@
     "cutoff_per_mm": {
      "zemax": 12.501781077460508,
      "raycrafter": 12.583039673779478
+    },
+    "zemax_curve": {
+     "read": "plotted series",
+     "why": "table only 0.87 times finer"
     }
    },
    "all_wavelengths_mtf": {
@@ -388,6 +392,10 @@
     "cutoff_per_mm": {
      "zemax": 12.501781077460508,
      "raycrafter": 12.583039673779478
+    },
+    "zemax_curve": {
+     "read": "plotted series",
+     "why": "table only 0.87 times finer"
     }
    }
   },
@@ -632,6 +640,10 @@
     "cutoff_per_mm": {
      "zemax": 12.462466939770081,
      "raycrafter": 12.468017085938605
+    },
+    "zemax_curve": {
+     "read": "plotted series",
+     "why": "table only 0.87 times finer"
     }
    },
    "all_wavelengths_mtf": {
@@ -641,6 +653,10 @@
     "cutoff_per_mm": {
      "zemax": 12.462466939770081,
      "raycrafter": 12.468017085938605
+    },
+    "zemax_curve": {
+     "read": "plotted series",
+     "why": "table only 0.87 times finer"
     }
    }
   },
@@ -885,6 +901,10 @@
     "cutoff_per_mm": {
      "zemax": 11.30672044339894,
      "raycrafter": 11.341479479246965
+    },
+    "zemax_curve": {
+     "read": "plotted series",
+     "why": "table only 0.87 times finer"
     }
    },
    "all_wavelengths_mtf": {
@@ -894,6 +914,10 @@
     "cutoff_per_mm": {
      "zemax": 11.30672044339894,
      "raycrafter": 11.341479479246965
+    },
+    "zemax_curve": {
+     "read": "plotted series",
+     "why": "table only 0.87 times finer"
     }
    }
   }

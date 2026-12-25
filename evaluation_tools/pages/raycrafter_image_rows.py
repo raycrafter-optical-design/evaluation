@@ -668,6 +668,21 @@ def huygens_numbers(entry: dict, strehl: dict) -> dict:
     return numbers | {"huygens_difference": difference}
 
 
+# Where Zemax's MTF is read from its printed table, its cutoff is still read from its plotted
+# series (``compare_zemax.Comparison.mtf``).
+CUTOFF_READ_NOTE = (
+    f"{DETAIL_MARK}Zemax's cutoff is read from its plotted series, at every field "
+    "(evaluation #263)."
+)
+
+
+def zemax_curve_read(entry: dict, strehl: dict) -> str | None:
+    """Which listing of Zemax's MTF (printed table or plotted series) a field's scored
+    comparison read (``zemax_reference.mtf_to_compare``); None for a comparison made before it
+    was recorded."""
+    return mtf_reference_entry(entry, strehl).get("zemax_curve", {}).get("read")
+
+
 def mtf_reference_entry(entry: dict, strehl: dict) -> dict:
     """The comparison of a field's MTF that is scored: with Zemax's Huygens MTF where there is one
     that can be trusted, else with its FFT MTF (``entry`` itself)."""
@@ -719,6 +734,7 @@ def mtf_rows(fields: list[dict], afocal: bool, unit: str = "deg") -> list[dict]:
                     "residual": field.get("pupil_mapping_residual", float("nan")),
                     "strehl_fails": strehl_fails(field.get("strehl", {})),
                     "density_spread": field.get("pupil_density_spread", float("nan")),
+                    "zemax_curve": zemax_curve_read(entry, field.get("strehl", {})),
                     **huygens_numbers(entry, field.get("strehl", {})),
                 }
                 for field, entry in numbers
@@ -737,7 +753,8 @@ def mtf_rows(fields: list[dict], afocal: bool, unit: str = "deg") -> list[dict]:
                     tolerances.MTF_CUTOFF,
                     "Of the fields where Zemax's table reaches beyond the cutoff. "
                     "Cycles/mm, RayCrafter then Zemax: "
-                    + "; ".join(f"{c['raycrafter']:.0f} and {c['zemax']:.0f}" for c in cutoffs),
+                    + "; ".join(f"{c['raycrafter']:.0f} and {c['zemax']:.0f}" for c in cutoffs)
+                    + CUTOFF_READ_NOTE,
                 )
             )
     rows += geometric_mtf_rows(

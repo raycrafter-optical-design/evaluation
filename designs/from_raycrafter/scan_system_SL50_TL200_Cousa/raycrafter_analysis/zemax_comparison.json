@@ -239,16 +239,22 @@
    "pupil_mapping_residual": 3.980302065228476e-05,
    "pupil_density_spread": 1.0004748021697503,
    "mtf": {
-    "tangential": 0.0718278404965294,
+    "tangential": 0.07183311167082385,
     "frequencies_compared": 93,
-    "sagittal": 0.0718278404939548,
-    "cutoff_not_comparable": "Zemax's table ends on a null, short of RayCrafter's cutoff, so it does not show where its curve ends (evaluation #293)"
+    "sagittal": 0.07183311166947476,
+    "cutoff_not_comparable": "Zemax's table ends on a null, short of RayCrafter's cutoff, so it does not show where its curve ends (evaluation #293)",
+    "zemax_curve": {
+     "read": "printed table"
+    }
    },
    "all_wavelengths_mtf": {
-    "tangential": 0.0718278404965294,
+    "tangential": 0.07183311167082385,
     "frequencies_compared": 93,
-    "sagittal": 0.0718278404939548,
-    "cutoff_not_comparable": "Zemax's table ends on a null, short of RayCrafter's cutoff, so it does not show where its curve ends (evaluation #293)"
+    "sagittal": 0.07183311166947476,
+    "cutoff_not_comparable": "Zemax's table ends on a null, short of RayCrafter's cutoff, so it does not show where its curve ends (evaluation #293)",
+    "zemax_curve": {
+     "read": "printed table"
+    }
    }
   }
  ],

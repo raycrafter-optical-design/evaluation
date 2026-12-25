@@ -227,7 +227,8 @@ def compare_mtf(
     op: Any, hy: float, wavelength: float, details: Path, data: dict, field: float, strategy: str
 ) -> dict:
     """Optiland's FFT MTF against Zemax's: the worst difference of each direction."""
-    zemax_mtf = zemax.curves(details / "fft_mtf_curves.csv")
+    # Zemax's printed table where it is its plotted series, only finer (#263, #275)
+    zemax_mtf = zemax.mtf_to_compare(details, "fft")[0]
     mtf = FFTMTF(
         op,
         fields=[(0, hy)],

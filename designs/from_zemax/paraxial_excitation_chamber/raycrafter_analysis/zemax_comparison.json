@@ -228,6 +228,10 @@
     "ray_fan_one_program_percent": 0.0,
     "pupil_mapping_residual": 0.002995942654728038,
     "pupil_density_spread": 1.0399965239027633,
+    "mtf_zemax_curve": {
+     "read": "plotted series",
+     "why": "table only 1.67 times finer"
+    },
     "mtf_worst_difference": {
      "tangential": 0.003712112688160879,
      "sagittal": 0.003712112688160879
@@ -240,6 +244,7 @@
      "zemax": 0.448,
      "pixel_um": 0.25,
      "exit_pupil_position_mm": 10000000000.0,
+     "zemax_converged_not_computed": "Gaussian apodization without its factor in system.json (an older run): re-run Zemax, or take it from the lens file (with_apodization_factor)",
      "raycrafter": 0.4502441529223594,
      "raycrafter_peak": 0.4502441529223594,
      "raycrafter_equal_amplitude": 0.45308360517014307,
@@ -437,6 +442,10 @@
     "ray_fan_one_program_percent": 0.0,
     "pupil_mapping_residual": 0.0029959426547282253,
     "pupil_density_spread": 1.0399965239027635,
+    "mtf_zemax_curve": {
+     "read": "plotted series",
+     "why": "table only 1.67 times finer"
+    },
     "mtf_worst_difference": {
      "tangential": 0.003712112688158853,
      "sagittal": 0.0037121126883302297

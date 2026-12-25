@@ -294,6 +294,10 @@
      "zemax": 1596.9366126243417,
      "raycrafter": 1607.6256846208832
     },
+    "zemax_curve": {
+     "read": "plotted series",
+     "why": "table only 1.08 times finer"
+    },
     "huygens": {
      "tangential": 0.009191724041347604,
      "frequencies_compared": 100,
@@ -301,6 +305,10 @@
      "cutoff_per_mm": {
       "zemax": 1604.9006029170196,
       "raycrafter": 1607.6256846208832
+     },
+     "zemax_curve": {
+      "read": "plotted series",
+      "why": "table only 2.69 times finer"
      }
     },
     "zemax_fft_vs_huygens": {
@@ -342,6 +350,10 @@
      "zemax": 1596.9366126243417,
      "raycrafter": 1607.6256846208832
     },
+    "zemax_curve": {
+     "read": "plotted series",
+     "why": "table only 1.08 times finer"
+    },
     "huygens": {
      "tangential": 0.009191724041347604,
      "frequencies_compared": 100,
@@ -349,6 +361,10 @@
      "cutoff_per_mm": {
       "zemax": 1604.9006029170196,
       "raycrafter": 1607.6256846208832
+     },
+     "zemax_curve": {
+      "read": "plotted series",
+      "why": "table only 2.69 times finer"
      }
     },
     "zemax_fft_vs_huygens": {
@@ -602,6 +618,10 @@
      "zemax": 1597.1426300368569,
      "raycrafter": 1607.5889542688506
     },
+    "zemax_curve": {
+     "read": "plotted series",
+     "why": "table only 1.08 times finer"
+    },
     "huygens": {
      "tangential": 0.0318472719844366,
      "frequencies_compared": 100,
@@ -609,6 +629,10 @@
      "cutoff_per_mm": {
       "zemax": 1604.9041561183292,
       "raycrafter": 1607.5889542688506
+     },
+     "zemax_curve": {
+      "read": "plotted series",
+      "why": "table only 2.69 times finer"
      }
     },
     "zemax_fft_vs_huygens": {
@@ -653,6 +677,10 @@
      "zemax": 1597.1426300368569,
      "raycrafter": 1607.5889542688506
     },
+    "zemax_curve": {
+     "read": "plotted series",
+     "why": "table only 1.08 times finer"
+    },
     "huygens": {
      "tangential": 0.0318472719844366,
      "frequencies_compared": 100,
@@ -660,6 +688,10 @@
      "cutoff_per_mm": {
       "zemax": 1604.9041561183292,
       "raycrafter": 1607.5889542688506
+     },
+     "zemax_curve": {
+      "read": "plotted series",
+      "why": "table only 2.69 times finer"
      }
     },
     "zemax_fft_vs_huygens": {

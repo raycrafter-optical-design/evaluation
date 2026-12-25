@@ -77,6 +77,10 @@
     "ray_fan_one_program_percent": 80.48780487804879,
     "pupil_mapping_residual": 0.0856989985878699,
     "pupil_density_spread": 1.736313473419609,
+    "mtf_zemax_curve": {
+     "read": "plotted series",
+     "why": "table only 1.39 times finer"
+    },
     "mtf_worst_difference": {
      "tangential": 0.9725664947343057,
      "sagittal": 0.15589777649416564
@@ -89,6 +93,7 @@
      "zemax": 1.0,
      "pixel_um": 0.25,
      "exit_pupil_position_mm": 0.0,
+     "zemax_converged_not_computed": "the light of Zemax's Wavefront Map is not a centred disc",
      "raycrafter": 0.9999999999999989,
      "raycrafter_peak": 0.9999999999999989,
      "raycrafter_equal_amplitude": 0.9999999999999747,
@@ -137,6 +142,10 @@
     "ray_fan_one_program_percent": 80.48780487804879,
     "pupil_mapping_residual": 0.08478872904690381,
     "pupil_density_spread": 1.7196366030697856,
+    "mtf_zemax_curve": {
+     "read": "plotted series",
+     "why": "table only 1.39 times finer"
+    },
     "mtf_worst_difference": {
      "geometric_instead": "Too aberrated for a diffraction MTF (550 nm): geometric"
     },

@@ -289,6 +289,7 @@
     "zemax": 1.0,
     "pixel_um": 0.25,
     "exit_pupil_position_mm": -999.9999999996512,
+    "zemax_converged_not_computed": "the light of Zemax's Wavefront Map is not a centred disc",
     "raycrafter": 1.0000000000000058,
     "raycrafter_peak": 1.0000000000000058,
     "raycrafter_equal_amplitude": 1.000000000000076,
@@ -303,6 +304,10 @@
     "cutoff_per_mm": {
      "zemax": 359.8512261765794,
      "raycrafter": 360.2065383958936
+    },
+    "zemax_curve": {
+     "read": "plotted series",
+     "why": "table only 1.30 times finer"
     }
    },
    "all_wavelengths_mtf": {
@@ -312,6 +317,10 @@
     "cutoff_per_mm": {
      "zemax": 359.8512261765794,
      "raycrafter": 360.2065383958936
+    },
+    "zemax_curve": {
+     "read": "plotted series",
+     "why": "table only 1.30 times finer"
     }
    }
   },
@@ -554,6 +563,10 @@
     "cutoff_per_mm": {
      "zemax": 359.90712167058786,
      "raycrafter": 361.9581068401229
+    },
+    "zemax_curve": {
+     "read": "plotted series",
+     "why": "table only 1.30 times finer"
     }
    },
    "all_wavelengths_mtf": {
@@ -563,6 +576,10 @@
     "cutoff_per_mm": {
      "zemax": 359.90712167058786,
      "raycrafter": 361.9581068401229
+    },
+    "zemax_curve": {
+     "read": "plotted series",
+     "why": "table only 1.30 times finer"
     }
    }
   },
@@ -805,6 +822,10 @@
     "cutoff_per_mm": {
      "zemax": 359.89066215705,
      "raycrafter": 361.95829992375167
+    },
+    "zemax_curve": {
+     "read": "plotted series",
+     "why": "table only 1.30 times finer"
     }
    },
    "all_wavelengths_mtf": {
@@ -814,6 +835,10 @@
     "cutoff_per_mm": {
      "zemax": 359.89066215705,
      "raycrafter": 361.95829992375167
+    },
+    "zemax_curve": {
+     "read": "plotted series",
+     "why": "table only 1.30 times finer"
     }
    }
   }

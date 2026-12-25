@@ -286,6 +286,7 @@
     "zemax": 1.0,
     "pixel_um": 0.5,
     "exit_pupil_position_mm": -625.0,
+    "zemax_converged_not_computed": "the light of Zemax's Wavefront Map is not a centred disc",
     "raycrafter": 0.9999999999999993,
     "raycrafter_peak": 0.9999999999999993,
     "raycrafter_equal_amplitude": 1.0000000000000844,
@@ -300,6 +301,10 @@
     "cutoff_per_mm": {
      "zemax": 359.2489930699599,
      "raycrafter": 360.8923334976143
+    },
+    "zemax_curve": {
+     "read": "plotted series",
+     "why": "table only 1.24 times finer"
     }
    },
    "all_wavelengths_mtf": {
@@ -309,6 +314,10 @@
     "cutoff_per_mm": {
      "zemax": 359.2489930699599,
      "raycrafter": 360.8923334976143
+    },
+    "zemax_curve": {
+     "read": "plotted series",
+     "why": "table only 1.24 times finer"
     }
    }
   },
@@ -548,6 +557,10 @@
     "cutoff_per_mm": {
      "zemax": 359.22648200261324,
      "raycrafter": 360.89224629601284
+    },
+    "zemax_curve": {
+     "read": "plotted series",
+     "why": "table only 1.24 times finer"
     }
    },
    "all_wavelengths_mtf": {
@@ -557,6 +570,10 @@
     "cutoff_per_mm": {
      "zemax": 359.22648200261324,
      "raycrafter": 360.89224629601284
+    },
+    "zemax_curve": {
+     "read": "plotted series",
+     "why": "table only 1.24 times finer"
     }
    }
   }

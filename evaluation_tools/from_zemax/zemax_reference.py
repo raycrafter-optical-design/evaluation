@@ -11,11 +11,26 @@ from pathlib import Path
 from typing import Any
 
 import numpy as np
+from scipy.interpolate import CubicSpline
 
 from evaluation_tools.from_zemax.zemax_glass import zmx_text
 from evaluation_tools.from_zemax.zemax_settings import OUTPUT_FOLDER, angle_label
 
 RAY_COLUMNS = ("px", "py", "X", "Y", "Z", "L", "M", "N", "opd", "vignetteCode")
+
+# Zemax's printed MTF table is read in place of its plotted series where it is at least this many
+# times finer (in frequency step) and the series' points lie on it to TABLE_AGREES: the series is
+# then the table resampled (``mtf_to_compare``; evaluation #263, #275). In the committed runs
+# every table at least 3 times finer lies within 1e-4 of its series; the 14 fields whose series
+# is 1.1e-3 to 0.04 off its table all have a table less than 1.5 times finer, and TABLE_AGREES
+# alone keeps the series there. TABLE_FINER is a margin both reviews asked for, not a line the
+# data draws: the 113 tables 1.5 to 3 times finer all lie within 5e-4 of their series too, and
+# keep the series (read there, curved_mirror_parabola_f5's MTF would go 0.00497 to 0.00508,
+# over the 0.005 match limit: a verdict for the operator, evaluation #316).
+TABLE_FINER = 3.0
+TABLE_AGREES = 1e-3
+PRINTED_TABLE = "printed table"
+PLOTTED_SERIES = "plotted series"
 
 
 def reference_folder(design_dir: Path) -> Path:
@@ -147,7 +162,8 @@ def curves(path: Path) -> dict[str, tuple[np.ndarray, np.ndarray]]:
 
 
 def mtf_text(path: Path) -> dict[str, tuple[np.ndarray, np.ndarray]]:
-    """The MTF of one field as Zemax prints it in its text output (``geometric_mtf.txt``):
+    """The MTF of one field as Zemax prints it in its text output (``geometric_mtf.txt``, and
+    ``fft_mtf.txt`` and ``huygens_mtf.txt`` through ``mtf_to_compare``):
     ``{"Tangential": (frequency, value), "Sagittal": (frequency, value)}``, at Zemax's own
     frequencies, with the values as printed (signed).
 
@@ -165,6 +181,57 @@ def mtf_text(path: Path) -> dict[str, tuple[np.ndarray, np.ndarray]]:
         raise ValueError(f"no MTF table in {path}")
     table = np.array(rows)
     return {"Tangential": (table[:, 0], table[:, 1]), "Sagittal": (table[:, 0], table[:, 2])}
+
+
+def mtf_to_compare(details: Path, method: str) -> tuple[dict[str, tuple], dict[str, str]]:
+    """Zemax's FFT or Huygens MTF of one field, as the comparisons read it: its printed table
+    (``<method>_mtf.txt``) where that is the same curve as its plotted series
+    (``<method>_mtf_curves.csv``), only finer; else the plotted series.
+
+    The plotted series is Zemax's curve resampled for drawing. Where it is much coarser than the
+    table, reading it linearly between its points runs straight across a null of the MTF and
+    makes a difference that is not there (evaluation #263: 0.0117 where the table gives 0.0038).
+    The table is read only where it is at least ``TABLE_FINER`` times finer and every point of
+    the series lies within ``TABLE_AGREES`` of a cubic spline through it, as far as the series
+    goes: then the series holds nothing the table does not (evaluation #275). Elsewhere the
+    series, which every comparison read until then, is kept: where the two differ by more (some
+    FFT runs, up to 0.04), they are not the same curve sampled twice.
+
+    Parameters
+    ----------
+    details : pathlib.Path
+        The field's folder of Zemax analyses.
+    method : str
+        ``"fft"`` or ``"huygens"``.
+
+    Returns
+    -------
+    tuple of (dict, dict)
+        The curves, ``{"Tangential": (frequency, value), "Sagittal": (...)}`` as ``curves()``
+        gives them, and which was read: ``{"read": PRINTED_TABLE or PLOTTED_SERIES}``, with
+        ``"why"`` where the series is kept beside a table.
+    """
+    series = curves(details / f"{method}_mtf_curves.csv")
+    table_path = details / f"{method}_mtf.txt"
+    if not table_path.exists():
+        return series, {"read": PLOTTED_SERIES, "why": "no printed table"}
+    try:
+        table = mtf_text(table_path)
+    except ValueError:  # an afocal run prints angular frequencies, under another header
+        return series, {"read": PLOTTED_SERIES, "why": "no table in cycles/mm"}
+    for name in ("Tangential", "Sagittal"):
+        table_frequency, table_values = table[name]
+        series_frequency, series_values = series[name]
+        finer = np.median(np.diff(series_frequency)) / np.median(np.diff(table_frequency))
+        if finer < TABLE_FINER:
+            return series, {"read": PLOTTED_SERIES, "why": f"table only {finer:.2f} times finer"}
+        if table_frequency[-1] < series_frequency[-1] - 1e-9:
+            return series, {"read": PLOTTED_SERIES, "why": "table ends before the series"}
+        spline = CubicSpline(table_frequency, table_values)
+        apart = float(np.max(np.abs(spline(series_frequency) - series_values)))
+        if apart > TABLE_AGREES:
+            return series, {"read": PLOTTED_SERIES, "why": f"series {apart:.1e} off the table"}
+    return table, {"read": PRINTED_TABLE}
 
 
 def axis_in_degrees(path: Path) -> bool:

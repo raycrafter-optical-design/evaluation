@@ -212,7 +212,8 @@ def mtf_row_by_field(label: str, per_field: list[dict], note: str = "") -> dict:
         ``huygens_untrusted_difference`` put it in the note without scoring it; so do
         ``huygens_unexplained`` (the chief ray meets a curved image off its normal, where the
         Huygens MTF is unexplained: the field is scored against the FFT MTF, evaluation #264)
-        and ``huygens_unexplained_difference``.
+        and ``huygens_unexplained_difference``. ``zemax_curve``, if given, is which listing of
+        Zemax's MTF the field was scored against (``zemax_curve_note``).
     note : str
         The row's note.
 
@@ -323,9 +324,35 @@ def mtf_row_by_field(label: str, per_field: list[dict], note: str = "") -> dict:
                 differences=_numbers(own, "fft_vs_huygens"),
             )
         )
+    read = zemax_curve_note(per_field)
+    if read:
+        explanations.append(read)
     if explanations:
         result["note"] = join_notes(note, *explanations)
     return result
+
+
+def zemax_curve_note(per_field: list[dict]) -> str:
+    """Which of Zemax's two listings of its MTF a row read at its fields, as "More detail": the
+    printed table where it is the plotted series, only finer, else the plotted series
+    (``zemax_reference.mtf_to_compare``; evaluation #263, #275). "" where no field says.
+
+    Parameters
+    ----------
+    per_field : list of dict
+        ``field`` (its name) and ``zemax_curve`` (``zemax_reference.PRINTED_TABLE`` or
+        ``PLOTTED_SERIES``, the listing of the curve the field is scored against) for each field.
+    """
+    read: dict[str, list[str]] = {}
+    for entry in per_field:
+        if entry.get("zemax_curve"):
+            read.setdefault(entry["zemax_curve"], []).append(entry["field"])
+    if not read:
+        return ""
+    if len(read) == 1:
+        return f"{DETAIL_MARK}Zemax's curve is read from its {next(iter(read))} (evaluation #263)."
+    parts = [f"its {listing} at {', '.join(fields)}" for listing, fields in sorted(read.items())]
+    return f"{DETAIL_MARK}Zemax's curve is read from {'; from '.join(parts)} (evaluation #263)."
 
 
 def weights_the_pupil_differently(entry: dict) -> bool:

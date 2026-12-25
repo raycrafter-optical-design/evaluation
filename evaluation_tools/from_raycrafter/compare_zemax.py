@@ -1143,13 +1143,21 @@ class Comparison:
                 return {"not_comparable": "Zemax says its sampling is too low at this field"}
         if is_geometric(ours(index)):  # never against Zemax's FFT or Huygens MTF (#551, WP8)
             return instead_of_diffraction(ours(index))
-        result = self.mtf(ours(index), zemax.curves(curves))
+        # Zemax's printed table where it is its plotted series, only finer (#263, #275)
+        fft, fft_read = zemax.mtf_to_compare(self.details(index), "fft")
+        result = self.mtf(ours(index), fft, cutoff_from=zemax.curves(curves))
+        if "tangential" in result:
+            result["zemax_curve"] = fft_read
         # Zemax's Huygens MTF, where it was asked for: it makes no assumption about the pupil
         # mapping, so it is the comparison where that mapping is uneven (#86).
         huygens_path = self.details(index) / "huygens_mtf_curves.csv"
         if huygens_path.exists() and "tangential" in result:
-            huygens = zemax.curves(huygens_path)
-            result["huygens"] = self.mtf(ours(index), huygens)
+            huygens, huygens_read = zemax.mtf_to_compare(self.details(index), "huygens")
+            result["huygens"] = self.mtf(
+                ours(index), huygens, cutoff_from=zemax.curves(huygens_path)
+            )
+            if "tangential" in result["huygens"]:
+                result["huygens"]["zemax_curve"] = huygens_read
             reason = huygens_mtf_untrusted_reason(
                 self.run["settings"]["sampling"],
                 int(self.numbers[index]["field"]),
@@ -1160,18 +1168,12 @@ class Comparison:
             unexplained = self.huygens_mtf_unexplained(index)
             if unexplained:
                 result["huygens_unexplained"] = unexplained
-            result["zemax_fft_vs_huygens"] = zemax.fft_huygens_difference(
-                zemax.curves(curves), huygens
-            )
+            result["zemax_fft_vs_huygens"] = zemax.fft_huygens_difference(fft, huygens)
             # Whether RayCrafter lies between Zemax's two curves, which weight the pupil
             # differently where its ray density in direction cosine varies (#86).
-            result["outside_zemax_range"] = zemax.outside_zemax_range(
-                ours(index), zemax.curves(curves), huygens
-            )
+            result["outside_zemax_range"] = zemax.outside_zemax_range(ours(index), fft, huygens)
             # Both Zemax numbers and RayCrafter's where they differ most, for the notes.
-            result["zemax_two_methods"] = mtf_two_methods(
-                ours(index), zemax.curves(curves), huygens
-            )
+            result["zemax_two_methods"] = mtf_two_methods(ours(index), fft, huygens)
         # Zemax's Geometric MTF (rays only), where it was asked for (raycrafter #176), against
         # RayCrafter's diffraction MTF: stated beside it, not scored. RayCrafter's own geometric
         # MTF is compared with it in ``geometric_mtf`` (raycrafter #551).
@@ -1292,8 +1294,18 @@ class Comparison:
             "raycrafter_equal_amplitude": float(equal.strehl[0][-1 if angle_deg else 0]),
         } | converged
 
-    def mtf(self, ours: Any, theirs: dict) -> dict[str, Any]:
-        """Worst difference of an MTF at RayCrafter's frequencies, as far as Zemax's go."""
+    def mtf(self, ours: Any, theirs: dict, cutoff_from: dict | None = None) -> dict[str, Any]:
+        """Worst difference of an MTF at RayCrafter's frequencies, as far as Zemax's go, and
+        the cutoff of Zemax's curves ``cutoff_from`` (``theirs`` if not given).
+
+        The cutoff is read from Zemax's plotted series even where the difference is read from
+        its finer printed table (``zemax_reference.mtf_to_compare``): the rules that read it
+        (``mtf_cutoff``: where the curve reaches nothing, whether it still shows the cutoff,
+        whether it ends on a null) were set on the series, and the table, five times finer,
+        puts two samples on finite_object_distortion's null at 300 cycles/mm where the series
+        puts one (a false Fail of 14.9 %, evaluation #263, #293). The cutoff is good to about
+        1 %, a step of the series 0.3 to 0.5 %: the table adds nothing to it.
+        """
         if not len(ours.frequency):
             return declined(ours.unavailable_reason)
         if self.afocal:
@@ -1310,7 +1322,8 @@ class Comparison:
         # are read by the same rule, where they reach nothing (raycrafter #391: RayCrafter's own
         # end, the cone's edge, lies about 0.2 % beyond that), and only where Zemax's still
         # shows its cutoff.
-        their_curves = [theirs["Tangential"], theirs["Sagittal"]]
+        drawn = theirs if cutoff_from is None else cutoff_from
+        their_curves = [drawn["Tangential"], drawn["Sagittal"]]
         cutoff = zemax_cutoff_per_mm(their_curves)
         our_curves = [(ours.frequency, ours.tangential), (ours.frequency, ours.sagittal)]
         our_cutoff = zemax_cutoff_per_mm(our_curves) or float(ours.frequency[-1])

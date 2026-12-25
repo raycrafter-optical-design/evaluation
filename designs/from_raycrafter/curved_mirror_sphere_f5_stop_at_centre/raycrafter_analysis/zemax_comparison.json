@@ -224,13 +224,21 @@
     "tangential": 0.00458724737145233,
     "frequencies_compared": 100,
     "sagittal": 0.00458724737145233,
-    "cutoff_not_comparable": "Zemax's curve fades into noise well before its cutoff (an aberrated pupil)"
+    "cutoff_not_comparable": "Zemax's curve fades into noise well before its cutoff (an aberrated pupil)",
+    "zemax_curve": {
+     "read": "plotted series",
+     "why": "table only 1.30 times finer"
+    }
    },
    "all_wavelengths_mtf": {
     "tangential": 0.00458724737145233,
     "frequencies_compared": 100,
     "sagittal": 0.00458724737145233,
-    "cutoff_not_comparable": "Zemax's curve fades into noise well before its cutoff (an aberrated pupil)"
+    "cutoff_not_comparable": "Zemax's curve fades into noise well before its cutoff (an aberrated pupil)",
+    "zemax_curve": {
+     "read": "plotted series",
+     "why": "table only 1.30 times finer"
+    }
    }
   },
   {
@@ -388,13 +396,21 @@
     "tangential": 0.0045129559296811506,
     "frequencies_compared": 100,
     "sagittal": 0.004515613910090532,
-    "cutoff_not_comparable": "Zemax's curve fades into noise well before its cutoff (an aberrated pupil)"
+    "cutoff_not_comparable": "Zemax's curve fades into noise well before its cutoff (an aberrated pupil)",
+    "zemax_curve": {
+     "read": "plotted series",
+     "why": "table only 1.30 times finer"
+    }
    },
    "all_wavelengths_mtf": {
     "tangential": 0.0045129559296811506,
     "frequencies_compared": 100,
     "sagittal": 0.004515613910090532,
-    "cutoff_not_comparable": "Zemax's curve fades into noise well before its cutoff (an aberrated pupil)"
+    "cutoff_not_comparable": "Zemax's curve fades into noise well before its cutoff (an aberrated pupil)",
+    "zemax_curve": {
+     "read": "plotted series",
+     "why": "table only 1.30 times finer"
+    }
    }
   },
   {
@@ -549,13 +565,21 @@
     "tangential": 0.004547679999200638,
     "frequencies_compared": 100,
     "sagittal": 0.00459032965487155,
-    "cutoff_not_comparable": "Zemax's curve fades into noise well before its cutoff (an aberrated pupil)"
+    "cutoff_not_comparable": "Zemax's curve fades into noise well before its cutoff (an aberrated pupil)",
+    "zemax_curve": {
+     "read": "plotted series",
+     "why": "table only 1.30 times finer"
+    }
    },
    "all_wavelengths_mtf": {
     "tangential": 0.004547679999200638,
     "frequencies_compared": 100,
     "sagittal": 0.00459032965487155,
-    "cutoff_not_comparable": "Zemax's curve fades into noise well before its cutoff (an aberrated pupil)"
+    "cutoff_not_comparable": "Zemax's curve fades into noise well before its cutoff (an aberrated pupil)",
+    "zemax_curve": {
+     "read": "plotted series",
+     "why": "table only 1.30 times finer"
+    }
    }
   }
  ],

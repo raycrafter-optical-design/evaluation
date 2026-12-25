@@ -215,6 +215,10 @@
     "frequencies_compared": 100,
     "sagittal": 0.006338825259570746,
     "cutoff_not_comparable": "Zemax's curve fades into noise well before its cutoff (an aberrated pupil)",
+    "zemax_curve": {
+     "read": "plotted series",
+     "why": "table only 1.30 times finer"
+    },
     "geometric": {
      "tangential": 0.02336011606759647,
      "frequencies_compared": 27,
@@ -226,6 +230,10 @@
     "frequencies_compared": 100,
     "sagittal": 0.006338825259570746,
     "cutoff_not_comparable": "Zemax's curve fades into noise well before its cutoff (an aberrated pupil)",
+    "zemax_curve": {
+     "read": "plotted series",
+     "why": "table only 1.30 times finer"
+    },
     "geometric": {
      "tangential": 0.02336011606759647,
      "frequencies_compared": 27,
@@ -411,6 +419,10 @@
     "frequencies_compared": 100,
     "sagittal": 0.00414635295648802,
     "cutoff_not_comparable": "Zemax's curve fades into noise well before its cutoff (an aberrated pupil)",
+    "zemax_curve": {
+     "read": "plotted series",
+     "why": "table only 1.30 times finer"
+    },
     "geometric": {
      "tangential": 0.02897737605880138,
      "frequencies_compared": 27,
@@ -422,6 +434,10 @@
     "frequencies_compared": 100,
     "sagittal": 0.00414635295648802,
     "cutoff_not_comparable": "Zemax's curve fades into noise well before its cutoff (an aberrated pupil)",
+    "zemax_curve": {
+     "read": "plotted series",
+     "why": "table only 1.30 times finer"
+    },
     "geometric": {
      "tangential": 0.02897737605880138,
      "frequencies_compared": 27,
