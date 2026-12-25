@@ -68,6 +68,9 @@ FINITE_OBJECT = "finite_object"
 # The galvo scan with the stop moved onto the galvo mirror (``zemax_variants.move_stop``,
 # evaluation #269): opt-in and added like POP.
 STOP_ON_GALVO = "stop_on_galvo"
+# Copies of a design with one build error each, traced through focus at RayCrafter's field points
+# (``zemax_tolerancing.py``, raycrafter #257): opt-in and added like POP.
+TOLERANCING = "tolerancing"
 # Steps that ``--only`` adds to a design already run, and that do not make it pending.
 ADDED_STEPS = (
     POP,
@@ -82,6 +85,7 @@ ADDED_STEPS = (
     MTF_REFERENCE,
     FINITE_OBJECT,
     STOP_ON_GALVO,
+    TOLERANCING,
 )
 # Zemax's setting of the Huygens integral (System Explorer, Advanced): the name in a design's
 # ``sampling.huygens_integral``, and the member of ZOSAPI's ``HuygensIntegralSettings`` it sets.
@@ -938,6 +942,11 @@ def list_plan(design_dir: Path, settings: dict[str, Any]) -> None:
                 "wavefront, then Quick Focus on the wavefront: perturbed/ (or alone, on a design "
                 "already run: --only perturbed). Not yet run in Zemax"
             )
+            continue
+        if name == TOLERANCING:
+            from evaluation_tools.from_zemax.zemax_tolerancing import plan_text
+
+            print(plan_text(settings))
             continue
         if name == MTF_REFERENCE:
             fields = ", ".join(str(field) for field in settings[MTF_REFERENCE]["fields"])

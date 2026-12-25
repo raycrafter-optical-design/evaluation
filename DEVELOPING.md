@@ -124,6 +124,9 @@ evaluation_tools/
     zemax_footprint.py       that run's Footprint Diagram text and rim rays at the surfaces a design names
     zemax_probe.py           the opt-in probe step (`"probe"`, raycrafter #367): other exports of one design traced,
                              the chief ray at named surfaces and the rays stopped
+    zemax_tolerancing.py     the opt-in tolerancing step (`"tolerancing"`, raycrafter #257): copies of a design with one
+                             build error each, status Okay, Quick Focus, RWCE through focus at RayCrafter's field points
+                             (not yet run in Zemax)
     zemax_spider.py          the opt-in spider step (`"spider"`, raycrafter #393): the on-axis light through over a
                              fine pupil grid, and single rays aimed either side of a vane's edge (not yet run in Zemax)
     zemax_seidel.py          S1 to S5 of each surface read finely from a run's seidel.txt (its waves table), and CL, CT (its mm table)
@@ -224,6 +227,12 @@ evaluation_tools/
                              #232, part 3): the three .raycrafter, and Bench.seidel's S1 to S5, CL and CT against
                              Zemax's seidel.txt (design.json `"compare_seidel_ideal"`; rows in pages/seidel_ideal_section.py)
     spider_comparison.py     Bench.psf's fraction_through and the obstruction's rule against Zemax's spider step
+    perturbed_designs.py     a design's export with one lens's build errors written in (decentre, tilt, turn as
+                             coordinate breaks; gap, centre thickness, focal length, wedge), and cylinder_crossed_pair's
+                             comparison (raycrafter #402)
+    tolerancing_designs.py   stage A of raycrafter #257: scan lens D's .raycrafter, the one-error files of it and of
+                             250mm_TL_achro_obj_at_infinity, and evaluate_errors against Zemax's tolerancing step
+                             (rows in pages/tolerancing_section.py)
     saved_shapes.py          what Zemax's saved_by_zemax.zmx holds and system.json does not, for the prescription:
                              a toroid's radius of rotation (a cylinder turned by 90), SQAP rectangles, OBSC obstructions
     footprint_comparison.py  RayCrafter's Bench.footprint_diagram against Zemax's Footprint Diagram (raycrafter #238)
@@ -273,8 +282,8 @@ evaluation_tools/
                            same_quantity_rows.py (the rows of same_quantities.py's numbers, #225, WP5),
                            geometric_mtf_rows.py (RayCrafter's geometric MTF against Zemax's Geometric MTF,
                            raycrafter #551, WP8; diffraction_rows.py scores a Strehl bound one-sided),
-                           seidel_section.py, zernike_section.py and spider_section.py (the Seidel,
-                           Zernike and spider rows),
+                           seidel_section.py, zernike_section.py, spider_section.py and
+                           tolerancing_section.py (the Seidel, Zernike, spider and tolerance-build rows),
                            evaluation_plane_section.py (the evaluation plane's rows),
                            raycrafter_curved.py (RayCrafter failing on a curved image),
                            psf_caption.py (the words under RayCrafter's PSF figure, and the link from Optiland's),
@@ -325,6 +334,9 @@ designs/from_raycrafter/<name>/   (designs/from_raycrafter/README.md has more)
   zmx_export.json          fingerprints of both files and the RayCrafter commit (generated)
   zemax_step_checks.json   refractors, SCTs and cylinder_catalogue_*: step_checks.py's reading of `chromatic`,
                            `optimise` and `sections`
+  tolerancing/             250mm_TL_achro_obj_at_infinity and tolerancing_scan_lens_D: the export with one build error
+                           each, errors.json (each file's errors) and raycrafter_predictions.json (written before
+                           Zemax's run; tolerancing_designs.py)
   design.json, zemax_analyses.md/.json   as above; the settings also say what Zemax should read
   Zemax_reference_output/  what Zemax gives for that .zmx; ground truth, never edited
   superseded/              older exports, each with the Zemax output that belongs to it

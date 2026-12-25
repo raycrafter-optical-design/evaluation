@@ -1,0 +1,88 @@
+[
+ {
+  "file": "250mm_TL_achro_obj_at_infinity.zmx",
+  "element": null,
+  "lens": "",
+  "errors": {}
+ },
+ {
+  "file": "tolerancing/lens1_decentre_y_plus.zmx",
+  "element": 0,
+  "lens": "ACT508-250-A",
+  "errors": {
+   "decentre_y_mm": 0.05
+  }
+ },
+ {
+  "file": "tolerancing/lens1_decentre_y_minus.zmx",
+  "element": 0,
+  "lens": "ACT508-250-A",
+  "errors": {
+   "decentre_y_mm": -0.05
+  }
+ },
+ {
+  "file": "tolerancing/lens1_tilt_x_plus.zmx",
+  "element": 0,
+  "lens": "ACT508-250-A",
+  "errors": {
+   "tilt_x_deg": 0.05
+  }
+ },
+ {
+  "file": "tolerancing/lens1_tilt_x_minus.zmx",
+  "element": 0,
+  "lens": "ACT508-250-A",
+  "errors": {
+   "tilt_x_deg": -0.05
+  }
+ },
+ {
+  "file": "tolerancing/lens1_wedge_x_plus.zmx",
+  "element": 0,
+  "lens": "ACT508-250-A",
+  "errors": {
+   "wedge_x_deg": 0.05
+  }
+ },
+ {
+  "file": "tolerancing/lens1_wedge_x_minus.zmx",
+  "element": 0,
+  "lens": "ACT508-250-A",
+  "errors": {
+   "wedge_x_deg": -0.05
+  }
+ },
+ {
+  "file": "tolerancing/lens1_centre_thickness_plus.zmx",
+  "element": 0,
+  "lens": "ACT508-250-A",
+  "errors": {
+   "centre_thickness_mm": 0.2
+  }
+ },
+ {
+  "file": "tolerancing/lens1_centre_thickness_minus.zmx",
+  "element": 0,
+  "lens": "ACT508-250-A",
+  "errors": {
+   "centre_thickness_mm": -0.2
+  }
+ },
+ {
+  "file": "tolerancing/lens1_focal_length_plus.zmx",
+  "element": 0,
+  "lens": "ACT508-250-A",
+  "errors": {
+   "focal_length_percent": 1.0
+  }
+ },
+ {
+  "file": "tolerancing/lens1_focal_length_minus.zmx",
+  "element": 0,
+  "lens": "ACT508-250-A",
+  "errors": {
+   "focal_length_percent": -1.0
+  }
+ }
+]

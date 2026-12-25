@@ -29,6 +29,7 @@ from __future__ import annotations
 
 import csv
 import json
+import re
 import sys
 from dataclasses import dataclass
 from pathlib import Path
@@ -143,12 +144,14 @@ def with_lens_moved(text: str, first: int, last: int, errors: dict[str, float]) 
         # Zemax turns about x then the new y; RayCrafter about y then x (``rotation_xy``)
         raise ValueError("a tilt about both x and y is turned in a different order")
     header, blocks, tail = split_surfaces(text)
+    blocks, stop = _stop_kept_in_place(header, blocks, first, last)
     thickness = sum(_parameter(blocks[number], "DISZ") for number in range(first, last))
     gap = _parameter(blocks[last], "DISZ")
     half = 0.5 * thickness
     undone = tuple(-tilt for tilt in tilts)
     moved = [
         *blocks[:first],
+        *stop,
         coordinate_break("decentre, to the lens's middle", half, decentre),
         coordinate_break("tilt and turn, back to its front", -half, tilts_deg=tilts),
         *blocks[first:last],
@@ -160,6 +163,121 @@ def with_lens_moved(text: str, first: int, last: int, errors: dict[str, float]) 
         *blocks[last + 1 :],
     ]
     return join_surfaces(header, moved, tail)
+
+
+STOP_LINE = re.compile(r"(?m)^\s+STOP\s*\n")
+
+
+def _stop_kept_in_place(
+    header: str, blocks: list[str], first: int, last: int
+) -> tuple[list[str], list[str]]:
+    """The blocks with the stop taken off the lens to be moved, if it is on one of its
+    surfaces, and the surface to put in front of the lens's breaks that holds it: a plane where
+    the lens's front was. RayCrafter's light is set by its source, so it does not move with the
+    lens (raycrafter #257: the stop on AC254's front face would carry a 40 mm beam with it).
+    Only for a file whose aperture is the entrance pupil's diameter, which a plane stop keeps."""
+    held = [number for number in range(first, last + 1) if STOP_LINE.search(blocks[number])]
+    if not held:
+        return blocks, []
+    if not re.search(r"(?m)^ENPD ", header):
+        raise ValueError("the stop is on the lens, and the aperture is not an entrance pupil")
+    if held[0] != first:
+        raise ValueError("the stop is on a surface inside the lens")
+    blocks = list(blocks)
+    blocks[first] = STOP_LINE.sub("", blocks[first], count=1)
+    plane = "SURF 0\n  COMM the stop, kept in place\n  TYPE STANDARD\n  STOP\n  CURV 0.0\n"
+    return blocks, [plane + "  DISZ 0.0\n"]
+
+
+# The errors ``with_lens_moved`` writes as coordinate breaks round the whole lens, and those
+# ``with_errors`` writes by changing the lens's own surfaces (raycrafter #257).
+MISALIGNMENTS = ("decentre_x_mm", "decentre_y_mm", "tilt_x_deg", "tilt_y_deg", "turn_deg")
+LENS_CHANGES = (
+    "gap_mm",
+    "centre_thickness_mm",
+    "focal_length_percent",
+    "wedge_x_deg",
+    "wedge_y_deg",
+)
+
+
+def _with_curvature_scaled(block: str, scale: float) -> str:
+    """The surface with its curvature divided by ``scale`` (its radius times ``scale``); a flat
+    one stays flat. Only the first number of the ``CURV`` line changes."""
+    lines = block.splitlines(keepends=True)
+    for number, line in enumerate(lines):
+        words = line.split()
+        if words[:1] == ["CURV"]:
+            curvature = float(words[1]) / scale
+            rest = " ".join(words[2:])
+            lines[number] = f"  CURV {curvature!r}{' ' + rest if rest else ''}\n"
+            return "".join(lines)
+    raise ValueError("no CURV in the surface")
+
+
+def _has_glass(block: str) -> bool:
+    return any(line.split()[:1] == ["GLAS"] for line in block.splitlines())
+
+
+def with_errors(text: str, first: int, last: int, errors: dict[str, float]) -> str:
+    """The file's text with surfaces ``first`` to ``last`` (one lens, in the order the light
+    meets them) given the build errors of ``raycrafter.core.perturbation``:
+
+    - ``gap_mm``: the air behind the lens (the last surface's thickness) longer by it;
+    - ``centre_thickness_mm``: the first glass (the first surface's thickness) thicker by it;
+    - ``focal_length_percent``: every radius of the lens times (1 + it / 100), so each
+      curvature divided by that (conics and aspheric terms kept, as RayCrafter keeps them);
+    - ``wedge_x_deg``, ``wedge_y_deg``: the back surface turned about its own vertex, by a
+      coordinate break in front of it (inside the glass, whose medium a break keeps) and one
+      after it that turns back, which carries the gap behind;
+    - decentres, tilts and the turn: ``with_lens_moved``.
+
+    A thicker lens or gap moves everything behind it, the image included, as RayCrafter's
+    ``perturbed`` does. A wedge is not written together with a misalignment (the breaks would
+    have to nest), nor about both x and y (Zemax turns about x then the new y; RayCrafter's
+    ``rotation_xy`` about y then x).
+    """
+    unknown = set(errors) - set(MISALIGNMENTS) - set(LENS_CHANGES)
+    if unknown:
+        raise ValueError(f"not written: {sorted(unknown)}")
+    wedge = (errors.get("wedge_x_deg", 0.0), errors.get("wedge_y_deg", 0.0))
+    moved = {name: value for name, value in errors.items() if name in MISALIGNMENTS and value}
+    if any(wedge) and moved:
+        raise ValueError("a wedge is not written together with a misalignment")
+    if all(wedge):
+        raise ValueError("a wedge about both x and y is turned in a different order")
+    header, blocks, tail = split_surfaces(text)
+    if not _has_glass(blocks[first]) or _has_glass(blocks[last]):
+        raise ValueError(f"surfaces {first} to {last} are not one lens in air")
+    if any(wedge) and STOP_LINE.search(blocks[last]):
+        raise ValueError("the stop is on the surface the wedge turns")
+    blocks = list(blocks)
+    if errors.get("gap_mm"):
+        gap_mm = _parameter(blocks[last], "DISZ") + errors["gap_mm"]
+        blocks[last] = _with_thickness(blocks[last], gap_mm)
+    if errors.get("centre_thickness_mm"):
+        glass_mm = _parameter(blocks[first], "DISZ") + errors["centre_thickness_mm"]
+        if glass_mm <= 0.0:
+            raise ValueError("the centre-thickness error leaves no glass")
+        blocks[first] = _with_thickness(blocks[first], glass_mm)
+    if errors.get("focal_length_percent"):
+        scale = 1.0 + errors["focal_length_percent"] / 100.0
+        for number in range(first, last + 1):
+            blocks[number] = _with_curvature_scaled(blocks[number], scale)
+    if any(wedge):
+        gap_mm = _parameter(blocks[last], "DISZ")
+        blocks[last : last + 1] = [
+            coordinate_break("wedge: the back surface turned", 0.0, tilts_deg=(*wedge, 0.0)),
+            _with_thickness(blocks[last], 0.0),
+            coordinate_break(
+                "wedge undone, on to the next",
+                gap_mm,
+                tilts_deg=(-wedge[0], -wedge[1], 0.0),
+                order=1,
+            ),
+        ]
+    text = join_surfaces(header, blocks, tail)
+    return with_lens_moved(text, first, last, moved) if moved else text
 
 
 def relative_path(perturbation: Perturbation) -> str:
