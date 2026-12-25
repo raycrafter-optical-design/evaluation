@@ -17,7 +17,9 @@
    0.009710183265987929
   ],
   "refocus_mm": -0.015400791562285576,
-  "refocus_converged": true
+  "refocus_converged": true,
+  "refocus_fine_mm": -0.015400791562285576,
+  "refocus_fine_converged": true
  },
  {
   "file": "tolerancing/lens1_decentre_y_plus.zmx",
@@ -37,7 +39,9 @@
    0.016794980611513022
   ],
   "refocus_mm": -0.0022084044919665757,
-  "refocus_converged": true
+  "refocus_converged": true,
+  "refocus_fine_mm": -0.0022084044919665757,
+  "refocus_fine_converged": true
  },
  {
   "file": "tolerancing/lens1_decentre_y_minus.zmx",
@@ -57,7 +61,9 @@
    0.0168153330353504
   ],
   "refocus_mm": -0.002208404491170768,
-  "refocus_converged": true
+  "refocus_converged": true,
+  "refocus_fine_mm": -0.002208404491170768,
+  "refocus_fine_converged": true
  },
  {
   "file": "tolerancing/lens1_tilt_x_plus.zmx",
@@ -77,7 +83,9 @@
    0.015738701081884295
   ],
   "refocus_mm": 0.010944948036524238,
-  "refocus_converged": true
+  "refocus_converged": true,
+  "refocus_fine_mm": 0.010944948036524238,
+  "refocus_fine_converged": true
  },
  {
   "file": "tolerancing/lens1_tilt_x_minus.zmx",
@@ -97,7 +105,9 @@
    0.015746645072100527
   ],
   "refocus_mm": 0.010944948131850651,
-  "refocus_converged": true
+  "refocus_converged": true,
+  "refocus_fine_mm": 0.010944948131850651,
+  "refocus_fine_converged": true
  },
  {
   "file": "tolerancing/lens1_wedge_x_plus.zmx",
@@ -117,7 +127,9 @@
    0.01740256422628247
   ],
   "refocus_mm": 0.018953038960432878,
-  "refocus_converged": true
+  "refocus_converged": true,
+  "refocus_fine_mm": 0.018953038960432878,
+  "refocus_fine_converged": true
  },
  {
   "file": "tolerancing/lens1_wedge_x_minus.zmx",
@@ -137,7 +149,9 @@
    0.017405225798148315
   ],
   "refocus_mm": 0.018953038934114375,
-  "refocus_converged": true
+  "refocus_converged": true,
+  "refocus_fine_mm": 0.018953038934114375,
+  "refocus_fine_converged": true
  },
  {
   "file": "tolerancing/lens1_gap_plus.zmx",
@@ -157,7 +171,9 @@
    0.012861739761047219
   ],
   "refocus_mm": -0.17254404952177538,
-  "refocus_converged": true
+  "refocus_converged": true,
+  "refocus_fine_mm": -0.17254404952177538,
+  "refocus_fine_converged": true
  },
  {
   "file": "tolerancing/lens1_gap_minus.zmx",
@@ -177,7 +193,9 @@
    0.00882329365846528
   ],
   "refocus_mm": 0.15675989460697792,
-  "refocus_converged": true
+  "refocus_converged": true,
+  "refocus_fine_mm": 0.15675989460697792,
+  "refocus_fine_converged": true
  },
  {
   "file": "tolerancing/lens1_centre_thickness_plus.zmx",
@@ -197,7 +215,9 @@
    0.016007620476757817
   ],
   "refocus_mm": -0.3797009559737603,
-  "refocus_converged": true
+  "refocus_converged": true,
+  "refocus_fine_mm": -0.37967572794593707,
+  "refocus_fine_converged": true
  },
  {
   "file": "tolerancing/lens1_centre_thickness_minus.zmx",
@@ -217,7 +237,9 @@
    0.008866692362238082
   ],
   "refocus_mm": 0.37492259257413707,
-  "refocus_converged": true
+  "refocus_converged": true,
+  "refocus_fine_mm": 0.37494757424047975,
+  "refocus_fine_converged": true
  },
  {
   "file": "tolerancing/lens1_focal_length_plus.zmx",
@@ -237,7 +259,9 @@
    0.033075607218756485
   ],
   "refocus_mm": -1.2772602953767773,
-  "refocus_converged": true
+  "refocus_converged": true,
+  "refocus_fine_mm": -1.2769619949492608,
+  "refocus_fine_converged": true
  },
  {
   "file": "tolerancing/lens1_focal_length_minus.zmx",
@@ -257,7 +281,9 @@
    0.02053508873026767
   ],
   "refocus_mm": 1.3179968762751173,
-  "refocus_converged": true
+  "refocus_converged": true,
+  "refocus_fine_mm": 1.318232739583948,
+  "refocus_fine_converged": true
  },
  {
   "file": "tolerancing/lens2_decentre_y_plus.zmx",
@@ -277,7 +303,9 @@
    0.009100833047423635
   ],
   "refocus_mm": -0.013041108754975994,
-  "refocus_converged": true
+  "refocus_converged": true,
+  "refocus_fine_mm": -0.013041108754975994,
+  "refocus_fine_converged": true
  },
  {
   "file": "tolerancing/lens2_decentre_y_minus.zmx",
@@ -297,7 +325,9 @@
    0.010956645731126794
   ],
   "refocus_mm": -0.013041108737979812,
-  "refocus_converged": true
+  "refocus_converged": true,
+  "refocus_fine_mm": -0.013041108737979812,
+  "refocus_fine_converged": true
  },
  {
   "file": "tolerancing/lens2_tilt_x_plus.zmx",
@@ -317,7 +347,9 @@
    0.01098383688967568
   ],
   "refocus_mm": -0.007742801337428773,
-  "refocus_converged": true
+  "refocus_converged": true,
+  "refocus_fine_mm": -0.007742801337428773,
+  "refocus_fine_converged": true
  },
  {
   "file": "tolerancing/lens2_tilt_x_minus.zmx",
@@ -337,7 +369,9 @@
    0.009932393539851408
   ],
   "refocus_mm": -0.007742801259951193,
-  "refocus_converged": true
+  "refocus_converged": true,
+  "refocus_fine_mm": -0.007742801259951193,
+  "refocus_fine_converged": true
  },
  {
   "file": "tolerancing/lens2_wedge_x_plus.zmx",
@@ -357,7 +391,9 @@
    0.01013389087801625
   ],
   "refocus_mm": -0.003562597295683645,
-  "refocus_converged": true
+  "refocus_converged": true,
+  "refocus_fine_mm": -0.003562597295683645,
+  "refocus_fine_converged": true
  },
  {
   "file": "tolerancing/lens2_wedge_x_minus.zmx",
@@ -377,7 +413,9 @@
    0.013846056240782577
   ],
   "refocus_mm": -0.0035625973940227595,
-  "refocus_converged": true
+  "refocus_converged": true,
+  "refocus_fine_mm": -0.0035625973940227595,
+  "refocus_fine_converged": true
  },
  {
   "file": "tolerancing/lens2_gap_plus.zmx",
@@ -397,7 +435,9 @@
    0.013469924011445438
   ],
   "refocus_mm": -0.13210674883220008,
-  "refocus_converged": true
+  "refocus_converged": true,
+  "refocus_fine_mm": -0.13210674883220008,
+  "refocus_fine_converged": true
  },
  {
   "file": "tolerancing/lens2_gap_minus.zmx",
@@ -417,7 +457,9 @@
    0.008783534862050557
   ],
   "refocus_mm": 0.1181671817820984,
-  "refocus_converged": true
+  "refocus_converged": true,
+  "refocus_fine_mm": 0.1181671817820984,
+  "refocus_fine_converged": true
  },
  {
   "file": "tolerancing/lens2_centre_thickness_plus.zmx",
@@ -437,7 +479,9 @@
    0.021286056325156826
   ],
   "refocus_mm": -0.28037981049760674,
-  "refocus_converged": true
+  "refocus_converged": true,
+  "refocus_fine_mm": -0.28036791230607605,
+  "refocus_fine_converged": true
  },
  {
   "file": "tolerancing/lens2_centre_thickness_minus.zmx",
@@ -457,7 +501,9 @@
    0.010940571948113932
   ],
   "refocus_mm": 0.2831628249109599,
-  "refocus_converged": true
+  "refocus_converged": true,
+  "refocus_fine_mm": 0.28317793720805184,
+  "refocus_fine_converged": true
  },
  {
   "file": "tolerancing/lens2_focal_length_plus.zmx",
@@ -477,7 +523,9 @@
    0.010081835944109718
   ],
   "refocus_mm": 0.1504001746011454,
-  "refocus_converged": true
+  "refocus_converged": true,
+  "refocus_fine_mm": 0.1504001746011454,
+  "refocus_fine_converged": true
  },
  {
   "file": "tolerancing/lens2_focal_length_minus.zmx",
@@ -497,7 +545,9 @@
    0.009500603829743416
   ],
   "refocus_mm": -0.18575068747776413,
-  "refocus_converged": true
+  "refocus_converged": true,
+  "refocus_fine_mm": -0.18576227870903494,
+  "refocus_fine_converged": true
  },
  {
   "file": "tolerancing/lens3_decentre_y_plus.zmx",
@@ -517,7 +567,9 @@
    0.019026158917223018
   ],
   "refocus_mm": 0.0013066330412812022,
-  "refocus_converged": true
+  "refocus_converged": true,
+  "refocus_fine_mm": 0.0013066330412812022,
+  "refocus_fine_converged": true
  },
  {
   "file": "tolerancing/lens3_decentre_y_minus.zmx",
@@ -537,7 +589,9 @@
    0.01902341117343257
   ],
   "refocus_mm": 0.001306633054298345,
-  "refocus_converged": true
+  "refocus_converged": true,
+  "refocus_fine_mm": 0.001306633054298345,
+  "refocus_fine_converged": true
  },
  {
   "file": "tolerancing/lens3_tilt_x_plus.zmx",
@@ -557,7 +611,9 @@
    0.012566829965105563
   ],
   "refocus_mm": 0.0,
-  "refocus_converged": true
+  "refocus_converged": true,
+  "refocus_fine_mm": -0.0003352891783379164,
+  "refocus_fine_converged": true
  },
  {
   "file": "tolerancing/lens3_tilt_x_minus.zmx",
@@ -577,7 +633,9 @@
    0.011276613779260149
   ],
   "refocus_mm": 0.0,
-  "refocus_converged": true
+  "refocus_converged": true,
+  "refocus_fine_mm": -0.0003352892130692453,
+  "refocus_fine_converged": true
  },
  {
   "file": "tolerancing/lens3_wedge_x_plus.zmx",
@@ -597,7 +655,9 @@
    0.012549549055917283
   ],
   "refocus_mm": -0.005621528595895597,
-  "refocus_converged": true
+  "refocus_converged": true,
+  "refocus_fine_mm": -0.005621528595895597,
+  "refocus_fine_converged": true
  },
  {
   "file": "tolerancing/lens3_wedge_x_minus.zmx",
@@ -617,7 +677,9 @@
    0.012543644268035642
   ],
   "refocus_mm": -0.00562152862636367,
-  "refocus_converged": true
+  "refocus_converged": true,
+  "refocus_fine_mm": -0.00562152862636367,
+  "refocus_fine_converged": true
  },
  {
   "file": "tolerancing/lens3_gap_plus.zmx",
@@ -637,7 +699,9 @@
    0.009607935860865403
   ],
   "refocus_mm": -0.0278485215843034,
-  "refocus_converged": true
+  "refocus_converged": true,
+  "refocus_fine_mm": -0.0278485215843034,
+  "refocus_fine_converged": true
  },
  {
   "file": "tolerancing/lens3_gap_minus.zmx",
@@ -657,7 +721,9 @@
    0.009827693600101049
   ],
   "refocus_mm": -0.003085398126643213,
-  "refocus_converged": true
+  "refocus_converged": true,
+  "refocus_fine_mm": -0.003085398126643213,
+  "refocus_fine_converged": true
  },
  {
   "file": "tolerancing/lens3_centre_thickness_plus.zmx",
@@ -677,7 +743,9 @@
    0.020713528660210267
   ],
   "refocus_mm": -0.31082260164942,
-  "refocus_converged": true
+  "refocus_converged": true,
+  "refocus_fine_mm": -0.31080731586627053,
+  "refocus_fine_converged": true
  },
  {
   "file": "tolerancing/lens3_centre_thickness_minus.zmx",
@@ -697,7 +765,9 @@
    0.01063732788733426
   ],
   "refocus_mm": 0.31313181262567014,
-  "refocus_converged": true
+  "refocus_converged": true,
+  "refocus_fine_mm": 0.3131499474254724,
+  "refocus_fine_converged": true
  },
  {
   "file": "tolerancing/lens3_focal_length_plus.zmx",
@@ -717,7 +787,9 @@
    0.03961459862400098
   ],
   "refocus_mm": 1.124358985118306,
-  "refocus_converged": true
+  "refocus_converged": true,
+  "refocus_fine_mm": 1.1245432882064392,
+  "refocus_fine_converged": true
  },
  {
   "file": "tolerancing/lens3_focal_length_minus.zmx",
@@ -737,7 +809,9 @@
    0.05268735036685211
   ],
   "refocus_mm": -1.1166274303646446,
-  "refocus_converged": true
+  "refocus_converged": true,
+  "refocus_fine_mm": -1.1163663561342787,
+  "refocus_fine_converged": true
  },
  {
   "file": "tolerancing/lens4_decentre_y_plus.zmx",
@@ -757,7 +831,9 @@
    0.010907394808685028
   ],
   "refocus_mm": -0.006306027257664937,
-  "refocus_converged": true
+  "refocus_converged": true,
+  "refocus_fine_mm": -0.006306027257664937,
+  "refocus_fine_converged": true
  },
  {
   "file": "tolerancing/lens4_decentre_y_minus.zmx",
@@ -777,7 +853,9 @@
    0.010265355403136051
   ],
   "refocus_mm": -0.006306027253742741,
-  "refocus_converged": true
+  "refocus_converged": true,
+  "refocus_fine_mm": -0.006306027253742741,
+  "refocus_fine_converged": true
  },
  {
   "file": "tolerancing/lens4_tilt_x_plus.zmx",
@@ -797,7 +875,9 @@
    0.010785294953073447
   ],
   "refocus_mm": -0.014254525876197022,
-  "refocus_converged": true
+  "refocus_converged": true,
+  "refocus_fine_mm": -0.014254525876197022,
+  "refocus_fine_converged": true
  },
  {
   "file": "tolerancing/lens4_tilt_x_minus.zmx",
@@ -817,7 +897,9 @@
    0.00904563020738893
   ],
   "refocus_mm": -0.014254525923092842,
-  "refocus_converged": true
+  "refocus_converged": true,
+  "refocus_fine_mm": -0.014254525923092842,
+  "refocus_fine_converged": true
  },
  {
   "file": "tolerancing/lens4_wedge_x_plus.zmx",
@@ -837,7 +919,9 @@
    0.011466045906464219
   ],
   "refocus_mm": 0.0,
-  "refocus_converged": true
+  "refocus_converged": true,
+  "refocus_fine_mm": -0.0002292491920456996,
+  "refocus_fine_converged": true
  },
  {
   "file": "tolerancing/lens4_wedge_x_minus.zmx",
@@ -857,7 +941,9 @@
    0.01148332876545861
   ],
   "refocus_mm": 0.0,
-  "refocus_converged": true
+  "refocus_converged": true,
+  "refocus_fine_mm": -0.00022924917135469514,
+  "refocus_fine_converged": true
  },
  {
   "file": "tolerancing/lens4_gap_plus.zmx",
@@ -877,7 +963,9 @@
    0.009648973311631203
   ],
   "refocus_mm": -0.018715260343753926,
-  "refocus_converged": true
+  "refocus_converged": true,
+  "refocus_fine_mm": -0.018715260343753926,
+  "refocus_fine_converged": true
  },
  {
   "file": "tolerancing/lens4_gap_minus.zmx",
@@ -897,7 +985,9 @@
    0.009777297008357121
   ],
   "refocus_mm": -0.012120582649572498,
-  "refocus_converged": true
+  "refocus_converged": true,
+  "refocus_fine_mm": -0.012120582649572498,
+  "refocus_fine_converged": true
  },
  {
   "file": "tolerancing/lens4_centre_thickness_plus.zmx",
@@ -917,7 +1007,9 @@
    0.00957229135682014
   ],
   "refocus_mm": -0.020496992628011412,
-  "refocus_converged": true
+  "refocus_converged": true,
+  "refocus_fine_mm": -0.020496992628011412,
+  "refocus_fine_converged": true
  },
  {
   "file": "tolerancing/lens4_centre_thickness_minus.zmx",
@@ -937,7 +1029,9 @@
    0.00988044932745159
   ],
   "refocus_mm": -0.010597528488517582,
-  "refocus_converged": true
+  "refocus_converged": true,
+  "refocus_fine_mm": -0.010597528488517582,
+  "refocus_fine_converged": true
  },
  {
   "file": "tolerancing/lens4_focal_length_plus.zmx",
@@ -957,7 +1051,9 @@
    0.01215997975360338
   ],
   "refocus_mm": 0.8608739141357091,
-  "refocus_converged": true
+  "refocus_converged": true,
+  "refocus_fine_mm": 0.8609911136919095,
+  "refocus_fine_converged": true
  },
  {
   "file": "tolerancing/lens4_focal_length_minus.zmx",
@@ -977,7 +1073,9 @@
    0.023936955484576278
   ],
   "refocus_mm": -0.8674668575633291,
-  "refocus_converged": true
+  "refocus_converged": true,
+  "refocus_fine_mm": -0.8673163768578434,
+  "refocus_fine_converged": true
  },
  {
   "file": "tolerancing/lens5_decentre_y_plus.zmx",
@@ -997,7 +1095,9 @@
    0.010179752978228969
   ],
   "refocus_mm": -0.005474402680533785,
-  "refocus_converged": true
+  "refocus_converged": true,
+  "refocus_fine_mm": -0.005474402680533785,
+  "refocus_fine_converged": true
  },
  {
   "file": "tolerancing/lens5_decentre_y_minus.zmx",
@@ -1017,7 +1117,9 @@
    0.011380885640152742
   ],
   "refocus_mm": -0.005474402727088545,
-  "refocus_converged": true
+  "refocus_converged": true,
+  "refocus_fine_mm": -0.005474402727088545,
+  "refocus_fine_converged": true
  },
  {
   "file": "tolerancing/lens5_tilt_x_plus.zmx",
@@ -1037,7 +1139,9 @@
    0.011373183520831926
   ],
   "refocus_mm": -0.009258378099161746,
-  "refocus_converged": true
+  "refocus_converged": true,
+  "refocus_fine_mm": -0.009258378099161746,
+  "refocus_fine_converged": true
  },
  {
   "file": "tolerancing/lens5_tilt_x_minus.zmx",
@@ -1057,7 +1161,9 @@
    0.009383207322076802
   ],
   "refocus_mm": -0.009258378163963243,
-  "refocus_converged": true
+  "refocus_converged": true,
+  "refocus_fine_mm": -0.009258378163963243,
+  "refocus_fine_converged": true
  },
  {
   "file": "tolerancing/lens5_wedge_x_plus.zmx",
@@ -1077,7 +1183,9 @@
    0.009808761943280246
   ],
   "refocus_mm": -0.014539214551689383,
-  "refocus_converged": true
+  "refocus_converged": true,
+  "refocus_fine_mm": -0.014539214551689383,
+  "refocus_fine_converged": true
  },
  {
   "file": "tolerancing/lens5_wedge_x_minus.zmx",
@@ -1097,7 +1205,9 @@
    0.009736345532555401
   ],
   "refocus_mm": -0.014539214543503931,
-  "refocus_converged": true
+  "refocus_converged": true,
+  "refocus_fine_mm": -0.014539214543503931,
+  "refocus_fine_converged": true
  },
  {
   "file": "tolerancing/lens5_centre_thickness_plus.zmx",
@@ -1117,7 +1227,9 @@
    0.009710571870112743
   ],
   "refocus_mm": -0.08534337119965585,
-  "refocus_converged": true
+  "refocus_converged": true,
+  "refocus_fine_mm": -0.08534337119965585,
+  "refocus_fine_converged": true
  },
  {
   "file": "tolerancing/lens5_centre_thickness_minus.zmx",
@@ -1137,7 +1249,9 @@
    0.009710117756285086
   ],
   "refocus_mm": 0.054552362803633514,
-  "refocus_converged": true
+  "refocus_converged": true,
+  "refocus_fine_mm": 0.054552362803633514,
+  "refocus_fine_converged": true
  },
  {
   "file": "tolerancing/lens5_focal_length_plus.zmx",
@@ -1157,7 +1271,9 @@
    0.022980946078078514
   ],
   "refocus_mm": 0.8633885061109936,
-  "refocus_converged": true
+  "refocus_converged": true,
+  "refocus_fine_mm": 0.8634827199958863,
+  "refocus_fine_converged": true
  },
  {
   "file": "tolerancing/lens5_focal_length_minus.zmx",
@@ -1177,6 +1293,8 @@
    0.012647129456603514
   ],
   "refocus_mm": -0.8645181765742791,
-  "refocus_converged": true
+  "refocus_converged": true,
+  "refocus_fine_mm": -0.864351858602106,
+  "refocus_fine_converged": true
  }
 ]

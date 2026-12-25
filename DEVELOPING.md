@@ -125,8 +125,8 @@ evaluation_tools/
     zemax_probe.py           the opt-in probe step (`"probe"`, raycrafter #367): other exports of one design traced,
                              the chief ray at named surfaces and the rays stopped
     zemax_tolerancing.py     the opt-in tolerancing step (`"tolerancing"`, raycrafter #257): copies of a design with one
-                             build error each, status Okay, Quick Focus, RWCE through focus at RayCrafter's field points
-                             (not yet run in Zemax)
+                             build error each, status Okay, Quick Focus, a field added at the farthest diagonal, chief
+                             rays, RWCE through focus at RayCrafter's field points (not yet run in Zemax)
     zemax_spider.py          the opt-in spider step (`"spider"`, raycrafter #393): the on-axis light through over a
                              fine pupil grid, and single rays aimed either side of a vane's edge (not yet run in Zemax)
     zemax_seidel.py          S1 to S5 of each surface read finely from a run's seidel.txt (its waves table), and CL, CT (its mm table)

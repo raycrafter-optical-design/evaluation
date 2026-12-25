@@ -28,6 +28,11 @@ KIND_WORDS = {
     "focal_length_percent": "a lens's focal length off",
 }
 REFOCUS = "Tolerancing builds: refocus of each build (where the worst field is least bad)"
+# How far the chief ray of a point at the largest angle to the axis may be from that of the
+# file's own largest field, as a share of its height, on the design's own (round) file: Zemax's
+# rounding is some 1e-12, and a diagonal at another angle, or a wrong normalisation, moves it by
+# some 1e-3 (``tolerancing_designs.field_check``).
+FIELD_CHECK_LIMIT = 1e-6
 
 
 def _label(kind: str) -> str:
@@ -69,6 +74,29 @@ def tolerancing_rows(entry: dict[str, Any] | None) -> list[dict[str, Any]]:
                 ),
             )
         ]
+    check = entry.get("field_check", {})
+    if "missing" in check or not check.get("largest_relative_difference", math.inf) <= (
+        FIELD_CHECK_LIMIT
+    ):
+        return [
+            failed(
+                "Tolerancing builds: RMS wavefront per field and refocus",
+                "none",
+                with_detail(
+                    "Zemax's field points are not shown to be RayCrafter's: "
+                    + check.get(
+                        "missing",
+                        f"chief rays at the largest angle off by "
+                        f"{check.get('largest_relative_difference', math.nan):.2g} of their "
+                        "height",
+                    )
+                    + f", a fault in the request ({ISSUE})",
+                    "tolerancing_designs.field_check: on the design's own file, every point at "
+                    "the largest angle to the axis must have its chief ray as high on the image "
+                    "as the file's own largest field.",
+                ),
+            )
+        ]
     missing = _missing(files)
     if missing:
         return [
@@ -101,7 +129,8 @@ def tolerancing_rows(entry: dict[str, Any] | None) -> list[dict[str, Any]]:
                 ),
             )
         )
-    differences = [abs(each["zemax_refocus_mm"] - each["refocus_mm"]) for each in files]
+    # RayCrafter's refocus run on past its 1e-3 mm stop (tolerancing_designs.raycrafter_build)
+    differences = [abs(each["zemax_refocus_mm"] - each["refocus_fine_mm"]) for each in files]
     worst = files[max(range(len(files)), key=differences.__getitem__)]
     rows.append(
         row(
@@ -110,9 +139,11 @@ def tolerancing_rows(entry: dict[str, Any] | None) -> list[dict[str, Any]]:
             tolerances.BEST_FOCUS,
             with_detail(
                 f"{len(files)} builds; the largest difference is {worst['file']}'s: "
-                f"Zemax {worst['zemax_refocus_mm']:+.5f} mm, RayCrafter {worst['refocus_mm']:+.5f} mm",
+                f"Zemax {worst['zemax_refocus_mm']:+.5f} mm, RayCrafter "
+                f"{worst['refocus_fine_mm']:+.5f} mm",
                 "Zemax's is where the largest of its 13 fields' curves (each variance fitted by "
-                "a parabola) is least; RayCrafter stops refocusing within 1e-3 mm.",
+                "a parabola) is least. RayCrafter's is its own refocus run on to 1e-5 mm: it "
+                "stops at 1e-3 mm, above the match limit where the depth of focus is short.",
             ),
         )
     )

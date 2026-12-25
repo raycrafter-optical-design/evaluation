@@ -17,16 +17,19 @@ file's errors, so that the comparison does not depend on a later tolerance table
 Zemax, on each file (``from_zemax/zemax_tolerancing.py``): its status must be Okay, Quick Focus on
 the RMS wavefront puts the image near focus, and the RMS wavefront from the centroid (RWCE) of
 each of RayCrafter's 13 field points is read with the image moved in steps either side. The
-points are RayCrafter's grid lights, each as Zemax's normalised field: a beam's x and y angles
-(whose tangents are its slopes, as in Zemax) over the file's largest field.
+points are RayCrafter's grid lights, each as Zemax's field angles: a beam's x and y angles (whose
+tangents are its slopes, as in Zemax). The diagonals reach past the file's largest field in x
+and y angle, so the step adds a field there first; the chief rays it reads show that the points
+are RayCrafter's (``field_check``). Every error is symmetric under x -> -x, and so is the set of
+points, so Zemax's sign of x (shown only for y so far) cannot change a row.
 
 ``compare`` then sets beside RayCrafter's build (``evaluate_errors``, refocus alone):
 
 - each field's RMS wavefront at RayCrafter's refocused plane, Zemax's read off its own curve (a
   parabola through the five steps nearest that plane);
 - the refocus: where the largest of Zemax's own curves (each field's variance, a parabola in the
-  image's position) is least, against RayCrafter's refocus. Both are the move of the image from
-  where the file has it.
+  image's position) is least, against RayCrafter's refocus run on past its 1e-3 mm stop
+  (``FINE_REFOCUS_TOLERANCE_MM``). Both are the move of the image from where the file has it.
 
 Run from the repository root::
 
@@ -40,11 +43,13 @@ files, settings and predictions.
 
 from __future__ import annotations
 
+import contextlib
 import csv
 import json
 import math
 import re
 import sys
+from collections.abc import Iterator
 from dataclasses import dataclass
 from pathlib import Path
 from typing import Any
@@ -262,9 +267,12 @@ def error_entries(state) -> list[dict[str, Any]]:
 
 
 def zemax_fields(state, text: str) -> list[list[float]]:
-    """RayCrafter's grid of fields (``tolerancing.field_grid``), each as Zemax's normalised field
-    (Hx, Hy): the beam's angles in x and y (``BeamField.angle_x_deg``, ``angle_deg``, whose
-    tangents are its slopes, as Zemax's field angles are) over the file's largest field."""
+    """RayCrafter's grid of fields (``tolerancing.field_grid``), each as Zemax's field angles in
+    degrees (x, y): the beam's angles in x and y (``BeamField.angle_x_deg``, ``angle_deg``, whose
+    tangents are its slopes, as Zemax's field angles are). Checked: the file's largest field is
+    the grid's largest angle to the axis. The diagonal points reach a little past it in x and y
+    angle (1.0062 of it at 11 degrees): the Zemax step adds a field there
+    (``zemax_tolerancing``)."""
     from raycrafter.core.state import BeamField
     from raycrafter.core.tolerancing import field_grid
 
@@ -283,10 +291,15 @@ def zemax_fields(state, text: str) -> list[list[float]]:
         )
     if not all(isinstance(light, BeamField) for light in grid.lights):
         raise ValueError("only beams are written as Zemax's field angles here")
-    return [
-        [light.angle_x_deg / largest_deg + 0.0, light.angle_deg / largest_deg + 0.0]
-        for light in grid.lights
-    ]
+    return [[light.angle_x_deg + 0.0, light.angle_deg + 0.0] for light in grid.lights]
+
+
+def off_axis_deg(x_deg: float, y_deg: float) -> float:
+    """The angle to the axis (degrees) of a beam with Zemax's field angles x and y (degrees),
+    whose tangents are its slopes."""
+    return math.degrees(
+        math.atan(math.hypot(math.tan(math.radians(x_deg)), math.tan(math.radians(y_deg))))
+    )
 
 
 def file_texts(design: ToleranceDesign, state) -> tuple[list[dict[str, Any]], dict[str, str]]:
@@ -319,7 +332,7 @@ def write_files(design: ToleranceDesign) -> list[str]:
     settings = json.loads(settings_path.read_text(encoding="utf-8"))
     settings[FOLDER] = {
         "files": [entry["file"] for entry in entries],
-        "fields": zemax_fields(state, text),
+        "fields_deg": zemax_fields(state, text),
         "scan_reach_mm": design.scan_reach_mm,
         "scan_step_mm": design.scan_step_mm,
         "reason": (
@@ -337,9 +350,35 @@ def _write_json(path: Path, content: Any) -> None:
 
 
 # --------------------------------------------------------------------------- RayCrafter ---
+# RayCrafter stops refocusing a build once a step would move its plane by less than
+# ``tolerancing.REFOCUS_TOLERANCE_MM`` (1e-3 mm), so its refocus is within about that of the
+# plane its own criterion picks. That is above the refocus row's match limit where the depth of
+# focus is short (0.87 um on the achromat, a hundredth of 87 um), so a row could be Partial by
+# the stop alone. The refocus compared is therefore RayCrafter's own refocus run on to
+# ``FINE_REFOCUS_TOLERANCE_MM``: the same criterion and steps, stopped later. Its RMS rows are the
+# build as RayCrafter gives it, each set beside Zemax's at the same plane.
+FINE_REFOCUS_TOLERANCE_MM = 1e-5
+
+
+@contextlib.contextmanager
+def _refocus_stopped_at(tolerance_mm: float) -> Iterator[None]:
+    """RayCrafter's tolerancing refocus stopped at ``tolerance_mm`` for the duration."""
+    from raycrafter.core import tolerancing
+
+    if not hasattr(tolerancing, "REFOCUS_TOLERANCE_MM"):
+        raise AttributeError("RayCrafter's tolerancing has no REFOCUS_TOLERANCE_MM to tighten")
+    kept = tolerancing.REFOCUS_TOLERANCE_MM
+    tolerancing.REFOCUS_TOLERANCE_MM = tolerance_mm
+    try:
+        yield
+    finally:
+        tolerancing.REFOCUS_TOLERANCE_MM = kept
+
+
 def raycrafter_build(state, entry: dict[str, Any]) -> dict[str, Any]:
     """RayCrafter's build of one file (``evaluate_errors``, the image plane refocused alone):
-    each grid field's RMS wavefront (waves) and the refocus (mm, from where the build put it)."""
+    each grid field's RMS wavefront (waves) and the refocus (mm, from where the build put it),
+    and the same refocus run on to ``FINE_REFOCUS_TOLERANCE_MM`` (``refocus_fine_mm``)."""
     from raycrafter.core.perturbation import ElementErrors
     from raycrafter.core.tolerance_analyses import evaluate_errors
 
@@ -347,11 +386,15 @@ def raycrafter_build(state, entry: dict[str, Any]) -> dict[str, Any]:
         {} if entry["element"] is None else {entry["element"]: ElementErrors(**entry["errors"])}
     )
     build = evaluate_errors(state, errors, compensator_gaps=[])["build"]
+    with _refocus_stopped_at(FINE_REFOCUS_TOLERANCE_MM):
+        fine = evaluate_errors(state, errors, compensator_gaps=[])["build"]
     return {
         "file": entry["file"],
         "rms_wavefront_waves": [field["rms_wavefront_waves"] for field in build["fields"]],
         "refocus_mm": build["refocus_mm"],
         "refocus_converged": build.get("refocus_converged", True),
+        "refocus_fine_mm": fine["refocus_mm"],
+        "refocus_fine_converged": fine.get("refocus_converged", True),
     }
 
 
@@ -408,6 +451,55 @@ def kind_of(entry: dict[str, Any]) -> str:
     return next(iter(entry["errors"]), "design")
 
 
+def field_check(folder: Path, design_file: str, fields_deg: list[list[float]]) -> dict[str, Any]:
+    """Whether Zemax's field points are RayCrafter's, from the chief rays of the design's own
+    file (``chief_rays.csv``, ``quick_focus.csv``). The design is round, so every point at the
+    largest angle to the axis (the edges of x and y and the diagonals) has its chief ray at the
+    same height on the image as the file's own largest field had before the step added a field:
+    a diagonal at another angle (a different convention of field angle), or every point moved
+    (the normalisation), shows as a difference.
+
+    Returns
+    -------
+    dict
+        ``largest_relative_difference`` and ``points`` (how many were checked), or ``missing``.
+    """
+    rows = _csv_rows(folder / OUTPUT / "chief_rays.csv")
+    foci = [
+        row for row in _csv_rows(folder / OUTPUT / "quick_focus.csv") if row["file"] == design_file
+    ]
+    chiefs = {int(row["field"]): row for row in rows if row["file"] == design_file}
+    if not foci or len(chiefs) != len(fields_deg):
+        return {"missing": f"Zemax gave no chief rays of {design_file}"}
+    try:
+        reference_mm = math.hypot(
+            float(foci[0]["largest_own_field_chief_x_mm"]),
+            float(foci[0]["largest_own_field_chief_y_mm"]),
+        )
+        largest_deg = max(off_axis_deg(*point) for point in fields_deg)
+        heights_mm = [
+            math.hypot(float(chiefs[number]["chief_x_mm"]), float(chiefs[number]["chief_y_mm"]))
+            for number, point in enumerate(fields_deg, start=1)
+            if abs(off_axis_deg(*point) - largest_deg) < 1e-9
+        ]
+    except (KeyError, ValueError):
+        return {"missing": f"Zemax gave no number for some chief ray of {design_file}"}
+    if not reference_mm > 0.0 or not all(math.isfinite(height) for height in heights_mm):
+        return {"missing": f"Zemax's chief rays of {design_file} are not usable"}
+    return {
+        "largest_relative_difference": max(abs(h - reference_mm) for h in heights_mm)
+        / reference_mm,
+        "points": len(heights_mm),
+    }
+
+
+def _csv_rows(path: Path) -> list[dict[str, str]]:
+    if not path.exists():
+        return []
+    with path.open(encoding="utf-8", newline="") as handle:
+        return list(csv.DictReader(handle))
+
+
 def compare(design: ToleranceDesign) -> dict[str, Any]:
     """Each file's RayCrafter build beside Zemax's curves (module docstring); ``not_run`` with
     RayCrafter's predictions until Zemax has been run with the step."""
@@ -420,6 +512,7 @@ def compare(design: ToleranceDesign) -> dict[str, Any]:
             "not_run": "Zemax has not been run with the tolerancing step yet",
             "files": [{**b, "kind": kind_of(e)} for b, e in zip(builds, entries, strict=True)],
         }
+    settings = json.loads((design.folder / SETTINGS_FILE).read_text(encoding="utf-8"))
     scans = read_scan(scan_path)
     results = []
     for entry, build in zip(entries, builds, strict=True):
@@ -435,7 +528,12 @@ def compare(design: ToleranceDesign) -> dict[str, Any]:
         ]
         result["zemax_refocus_mm"] = minimax_focus_mm(fields)
         results.append(result)
-    return {"files": results}
+    return {
+        "files": results,
+        "field_check": field_check(
+            design.folder, entries[0]["file"], settings[FOLDER]["fields_deg"]
+        ),
+    }
 
 
 def compare_tolerancing(design_dir: Path) -> dict[str, Any] | None:
@@ -460,8 +558,11 @@ def markdown_section(design: ToleranceDesign) -> str:
         "and - its tolerance (`tolerancing/errors.json`; written by "
         "`evaluation_tools/from_raycrafter/tolerancing_designs.py` from Zemax's conventions, "
         "not by RayCrafter). On each, Zemax checks the status is Okay, runs Quick Focus on the "
-        "RMS wavefront, and reads the RMS wavefront from the centroid (RWCE) at RayCrafter's 13 "
-        "field points (`fields` in the settings) with the image moved "
+        "RMS wavefront, adds a field at the farthest diagonal (RayCrafter's diagonals are at the "
+        "largest angle to the axis, so a little past the largest field in x and y angle), reads "
+        "the chief rays, and reads the RMS "
+        "wavefront from the centroid (RWCE) at RayCrafter's 13 field points (`fields_deg` in the "
+        "settings) with the image moved "
         f"{design.scan_step_mm:g} mm at a time over {design.scan_reach_mm:g} mm either way.",
         "",
         "**Predictions** (RayCrafter's `evaluate_errors`, refocus alone; all 13 fields in "
@@ -485,10 +586,14 @@ def markdown_section(design: ToleranceDesign) -> str:
         "wavefront, Zemax's read off its curve at RayCrafter's refocused plane, a Match on "
         "`RMS_WAVEFRONT` (within 1e-3 waves); the refocus, where the largest of Zemax's curves "
         "is least, a Match on `BEST_FOCUS` (within the larger of 1e-4 mm and a hundredth of the "
-        "depth of focus). RayCrafter stops refocusing within 1e-3 mm, so a refocus Partial by "
-        "less than that says nothing. A dry run with RayCrafter's own RMS wavefront through focus "
-        "in place of Zemax's (each build's image moved as the scan moves it) matches on every "
-        "row: within 5e-7 waves, and the refocus within 7e-4 mm.",
+        "depth of focus: 0.87 um on the achromat). RayCrafter stops refocusing within 1e-3 mm, "
+        "so the refocus compared is its own run on to 1e-5 mm (`refocus_fine_mm` in the "
+        "predictions). A dry run with RayCrafter's own RMS wavefront through focus in place of "
+        "Zemax's (each build's image moved and traced again, about where Quick Focus would put "
+        "it) matches on every row: within 4e-7 waves, and the refocus within 1.2e-4 mm (7e-4 mm "
+        "with RayCrafter's refocus as it stops). On the design's own file, every point at the "
+        "largest angle to the axis must have its chief ray as high on the image as the file's "
+        "largest field (to 1e-6 of it), or the rows are one Fail: the points are not RayCrafter's.",
         "",
         "**Other outcomes:** the design's own file off, but its builds' changes from it right: "
         "the standard set's wavefront, not the builds. One kind of error off on every lens: "

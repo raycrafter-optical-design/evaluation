@@ -729,6 +729,8 @@
     ],
     "refocus_mm": -0.3198021390203394,
     "refocus_converged": true,
+    "refocus_fine_mm": -0.32027464176309195,
+    "refocus_fine_converged": true,
     "kind": "design"
    },
    {
@@ -750,6 +752,8 @@
     ],
     "refocus_mm": -0.3209332251274759,
     "refocus_converged": true,
+    "refocus_fine_mm": -0.32140907234941096,
+    "refocus_fine_converged": true,
     "kind": "decentre_y_mm"
    },
    {
@@ -771,6 +775,8 @@
     ],
     "refocus_mm": -0.32093322512673694,
     "refocus_converged": true,
+    "refocus_fine_mm": -0.32140907234651195,
+    "refocus_fine_converged": true,
     "kind": "decentre_y_mm"
    },
    {
@@ -792,6 +798,8 @@
     ],
     "refocus_mm": -0.3301486345868625,
     "refocus_converged": true,
+    "refocus_fine_mm": -0.3308593342295012,
+    "refocus_fine_converged": true,
     "kind": "tilt_x_deg"
    },
    {
@@ -813,6 +821,8 @@
     ],
     "refocus_mm": -0.3301486345880562,
     "refocus_converged": true,
+    "refocus_fine_mm": -0.3308593342338213,
+    "refocus_fine_converged": true,
     "kind": "tilt_x_deg"
    },
    {
@@ -834,6 +844,8 @@
     ],
     "refocus_mm": -0.3274647355952425,
     "refocus_converged": true,
+    "refocus_fine_mm": -0.32816934933850916,
+    "refocus_fine_converged": true,
     "kind": "wedge_x_deg"
    },
    {
@@ -855,6 +867,8 @@
     ],
     "refocus_mm": -0.327464735595413,
     "refocus_converged": true,
+    "refocus_fine_mm": -0.3281693493399871,
+    "refocus_fine_converged": true,
     "kind": "wedge_x_deg"
    },
    {
@@ -876,6 +890,8 @@
     ],
     "refocus_mm": -0.45009462087756447,
     "refocus_converged": true,
+    "refocus_fine_mm": -0.45009462087756447,
+    "refocus_fine_converged": true,
     "kind": "centre_thickness_mm"
    },
    {
@@ -897,6 +913,8 @@
     ],
     "refocus_mm": -0.19027389581731313,
     "refocus_converged": true,
+    "refocus_fine_mm": -0.19065746121049187,
+    "refocus_fine_converged": true,
     "kind": "centre_thickness_mm"
    },
    {
@@ -918,6 +936,8 @@
     ],
     "refocus_mm": 2.1690708847938254,
     "refocus_converged": true,
+    "refocus_fine_mm": 2.1690708847938254,
+    "refocus_fine_converged": true,
     "kind": "focal_length_percent"
    },
    {
@@ -939,6 +959,8 @@
     ],
     "refocus_mm": -2.8096124014953716,
     "refocus_converged": true,
+    "refocus_fine_mm": -2.8096231696400196,
+    "refocus_fine_converged": true,
     "kind": "focal_length_percent"
    }
   ]
