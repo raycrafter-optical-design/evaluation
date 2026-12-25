@@ -121,3 +121,26 @@ def test_the_row_scores_the_number_at_zemax_points_not_optilands_own_grid() -> N
 def test_a_result_from_before_has_no_grid_row() -> None:
     # Only Optiland's own grid: no like-for-like number, so no verdict either way
     assert grid_row({"zemax_largest_percent": 3.1392, "optiland_largest_percent": 3.1003}) is None
+
+
+def test_a_value_that_is_not_finite_is_left_out_of_the_largest(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    # The middle point is 0 / 0, or x / 0 if its chief ray lands a rounding error away from the
+    # fitted origin; GridDistortion itself counts only finite values, and so must this
+    from optiland.analysis.distortion_strategies import RotationalDistortionModel
+
+    lens = singlet()
+    listing = tmp_path / "grid_distortion.txt"
+    write_zemax_placed_listing(listing)
+    expected = at_zemax_points(lens, listing)["optiland_largest_percent"]
+
+    percent = RotationalDistortionModel.percent
+
+    def with_an_infinite_middle(self, result, *, signed=False):
+        values = np.array(percent(self, result, signed=signed), dtype=float)
+        values[values.size // 2] = np.inf  # the middle point of the 13 x 13 grid
+        return values
+
+    monkeypatch.setattr(RotationalDistortionModel, "percent", with_an_infinite_middle)
+    assert at_zemax_points(lens, listing)["optiland_largest_percent"] == pytest.approx(expected)

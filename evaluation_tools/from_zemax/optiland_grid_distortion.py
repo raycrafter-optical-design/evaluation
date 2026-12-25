@@ -43,9 +43,10 @@ def at_zemax_points(op: Any, listing_path: Path) -> dict[str, float]:
     -------
     dict
         ``optiland_largest_percent``: Optiland's largest distortion over Zemax's points (the
-        middle point, 0/0, left out); ``optiland_at_zemax_corner_percent`` and
-        ``zemax_at_corner_percent``: both at Zemax's corner (its point at the largest field,
-        radially, +x +y); ``zemax_corner_field``: that point's x field (degrees or mm);
+        middle point, 0/0, and any value that is not finite, left out);
+        ``optiland_at_zemax_corner_percent`` and ``zemax_at_corner_percent``: both at Zemax's
+        corner (its point at the largest field, radially, +x +y); ``zemax_corner_field``: that
+        point's x field (degrees or mm);
         ``optiland_max_field``: the field Optiland normalises by (the same units).
     """
     zemax_grid = read_zemax_grid(listing_path)
@@ -62,6 +63,9 @@ def at_zemax_points(op: Any, listing_path: Path) -> dict[str, float]:
     )
     with np.errstate(invalid="ignore", divide="ignore"):  # the middle point is 0 / 0
         percent = to_np(model.percent(result, signed=False)).reshape(zemax_grid.field_x.shape)
+    # As GridDistortion does, only finite values count: the middle point is 0 / 0, or x / 0
+    # if its chief ray lands a rounding error away from the fitted origin
+    finite = np.isfinite(percent)
 
     # Zemax's corner: the largest radial field, and of those the one at +x, +y
     radial = np.hypot(zemax_grid.field_x, zemax_grid.field_y)
@@ -69,7 +73,7 @@ def at_zemax_points(op: Any, listing_path: Path) -> dict[str, float]:
     score = np.where(outermost, zemax_grid.field_x + zemax_grid.field_y, -np.inf)
     corner = np.unravel_index(np.argmax(score), score.shape)
     return {
-        "optiland_largest_percent": float(np.nanmax(percent)),
+        "optiland_largest_percent": float(np.max(percent[finite])),
         "optiland_at_zemax_corner_percent": float(percent[corner]),
         "zemax_at_corner_percent": float(abs(zemax_grid.distortion_percent[corner])),
         "zemax_corner_field": float(zemax_grid.field_x[corner]),

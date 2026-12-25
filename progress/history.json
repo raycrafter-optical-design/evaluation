@@ -1,4 +1,4 @@
-{"last_commit": "a072a03896e14fe0cd98a73209d1041a5eb5975b", "until": "2026-12-25T01:24:07Z", "points": [
+{"last_commit": "fa91ee0a52fef2ab4b4293590ff63680761c992e", "until": "2026-12-25T01:41:48Z", "points": [
 {"commit":"a4d0779ac8","date":"2026-11-25T09:45:15Z","designs":{},"not_scored":[]},
 {"commit":"8ff0d8db05","date":"2026-12-01T19:45:30Z","designs":{"from_zemax/twinkle_collection":{"optiland":[4,1,0,0,0]},"from_zemax/twinkle_excitation":{"optiland":[10,0,0,0,0]},"from_zemax/twinkle_scan_lens":{"optiland":[2,0,0,0,0]},"from_zemax/twinkle_tube_lens":{"optiland":[2,0,0,0,0]}},"not_scored":["from_zemax/SMOD4.5"]},
 {"commit":"d34d65c5b4","date":"2026-12-01T23:30:11Z","designs":{"from_zemax/SMOD4.5":{"raycrafter":[8,3,0,0,0],"optiland":[8,2,2,2,0]},"from_zemax/twinkle_scan_lens":null,"from_zemax/twinkle_tube_lens":null},"not_scored":["from_zemax/twinkle_scan_lens","from_zemax/twinkle_tube_lens"]},
