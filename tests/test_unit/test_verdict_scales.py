@@ -370,6 +370,14 @@ def test_the_pop_text_says_which_program_it_is_nearest_and_why_it_cannot_referee
     assert "can referee" in zemax_pop_section.short_html(pop_result([]))
 
 
+def test_the_pop_text_says_who_chose_the_start_array():
+    result = pop_result([])
+    assert "OpticStudio chose" in zemax_pop_section.detail_html(result)
+    result["pop_settings"]["array_width_pupil_diameters"] = 6
+    detail = zemax_pop_section.detail_html(result)
+    assert "set to 6 pupil diameters" in detail and "OpticStudio chose" not in detail
+
+
 def test_the_page_shows_pop_only_where_its_comparison_exists(tmp_path):
     folder = tmp_path / "Zemax_reference_output" / "pop"
     folder.mkdir(parents=True)

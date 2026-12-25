@@ -3,7 +3,8 @@
  "pop_settings": {
   "sampling": 2048,
   "semi_diameter_mm": 6.062428216799597,
-  "beam": "Top Hat, waist set to the pupil semi-diameter"
+  "beam": "Top Hat, waist set to the pupil semi-diameter",
+  "array_width_pupil_diameters": 14
  },
  "fields": [
   {

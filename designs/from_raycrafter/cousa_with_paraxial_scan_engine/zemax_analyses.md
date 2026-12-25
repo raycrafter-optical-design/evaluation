@@ -76,8 +76,8 @@ A pass is a run in which:
 ## Relative illumination ([evaluation #194](https://github.com/raycrafter-optical-design/evaluation/issues/194))
 
 Added to the run that exists: `uv run make_zemax_reference.py cousa_with_paraxial_scan_engine --only relative_illumination`
-(`Zemax_reference_output/relative_illumination/`). Not run yet: a new step, written without Zemax at hand
-(`zemax_relative_illumination.py`). It is not scored.
+(`Zemax_reference_output/relative_illumination/`; `zemax_relative_illumination.py`). Run on 2026-12-25; the result is at the
+end. It is not scored.
 
 **Question.** Zemax's Image Simulation of the chessboard is flat to the corner here (every white square at the same grey level,
 of 29, so to about 3 %), with its relative illumination switched on. RayCrafter's (since raycrafter #582) falls to 0.987 at the
@@ -105,3 +105,14 @@ leave out: it moves them by 0.001 at most.
 **Within 0.008 of A:** Zemax's flat picture is its own rule applied to ideal lenses, not a fault of RayCrafter's: #194's remainder
 here is `Explained`. **Within 0.008 of B:** Zemax agrees with RayCrafter, and its flat picture is only its 29 grey levels: also
 explained. **Near C, or anything else:** neither rule; #194 stays `Explore further` with the curve as evidence.
+
+**Result, Zemax's run of 2026-12-25: A.** No failed step, status "Okay" (empty). Zemax's relative illumination *rises*
+to 1.008 at 7.5 degrees (A 1.008, B 0.982), and is 1.006 at the corner square, 6.6 degrees (B 0.986). So Zemax's flat picture is its
+own solid-angle rule applied to ideal lenses, and RayCrafter's 0.987 is the light per image area: a difference of definition that
+real lenses do not show (`FTH100-1064`: the two agree within 0.0008 up to 16 degrees).
+
+**The three densities say nothing about convergence.** Zemax held 50, 100 and 200 (read back), yet the three curves are
+identical to the last digit, as on `FTH100-1064`, where the pupil is cut at 20 degrees and
+a finer grid must change them: the analysis does
+not use the setting as it is given here. The rule "100 and 200 within 0.005" is therefore met but is no evidence. What stands
+in for it: the curve is smooth (second differences under 1e-5) and equals A, worked out from Zemax's rays alone.

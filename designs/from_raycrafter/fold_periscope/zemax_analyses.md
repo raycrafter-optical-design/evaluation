@@ -46,8 +46,8 @@ cutoff within 1 %.
 
 ## Physical Optics Propagation at 2 degrees ([raycrafter #581](https://github.com/raycrafter-optical-design/raycrafter/issues/581), [evaluation #266](https://github.com/raycrafter-optical-design/evaluation/issues/266))
 
-Added to the run that exists: `uv run make_zemax_reference.py fold_periscope --only pop` (`Zemax_reference_output/pop/`). Not
-run yet; the step itself has run on other designs. It is not scored.
+Added to the run that exists: `uv run make_zemax_reference.py fold_periscope --only pop` (`Zemax_reference_output/pop/`). Run on
+2026-12-25; the result is at the end. It is not scored.
 
 **Question.** At 2 degrees the second doublet's rim, 182 mm from the image, cuts 29 % of the light. RayCrafter's MTF, and
 Zemax's FFT and Huygens MTF, treat the pupil as cut sharply on the exit pupil, which leaves out the rim's own diffraction.
@@ -85,3 +85,15 @@ On any machine, after the run (the MTF at each frequency, then the power, pixel 
 ```
 uv run python -c "from evaluation_tools import pop_mtf as p; from pathlib import Path; f = Path('designs/from_raycrafter/fold_periscope/Zemax_reference_output/pop/field_2_irradiance.csv.gz'); print(*[(v, p.mtf_at(f, v)) for v in (9.7, 15.4, 17.8, 25.1, 29.9)], sep='\n'); g = p.grid_numbers(*p.read_irradiance(f)); print(g['power'] / 12.566371, g['pixel_um'], g['window_um'])"
 ```
+
+**Result, Zemax's run of 2026-12-25: the rim diffracts where it is.** The run is usable: no failed step; window 1.22 x 1.24 mm
+(smaller than the 4 mm expected, pixel 0.60 um); power 0.710 of the beam's; S within 0.005 of its row at all five.
+
+| cycles/mm | 9.7 | 15.4 | 17.8 | 25.1 | 29.9 |
+|---|---|---|---|---|---|
+| T, Zemax's POP | 0.136 | 0.063 | **0.014** | **0.039** | 0.034 |
+| S, Zemax's POP | 0.340 | 0.117 | 0.081 | 0.049 | 0.043 |
+
+T is within 0.002 of the first row at 17.8 and 25.1 (0.028 and 0.023 from the second), so raycrafter #581 is confirmed and stays a
+known problem. RayCrafter's MTF is up to 0.031 from POP's, Zemax's Huygens MTF 0.029, its FFT MTF 0.114
+(`raycrafter_analysis/pop/pop_mtf.json`, on the page).

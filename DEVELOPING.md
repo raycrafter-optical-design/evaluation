@@ -110,7 +110,7 @@ evaluation_tools/
                              the object at a finite distance (`finite_object`, raycrafter #572), the stop moved (`stop_on_galvo`, #269)
     zemax_tangent_plane.py   that run's test of a curved image replaced by its tangent plane at a field's chief ray
                              (`tangent_plane_image`, `--only`, #264): a coordinate break and a flat image, checked by Zemax's own geometry
-    zemax_relative_illumination.py  the opt-in Relative Illumination step (`"relative_illumination"`, `--only`, #194; not yet run in Zemax)
+    zemax_relative_illumination.py  the opt-in Relative Illumination step (`"relative_illumination"`, `--only`, #194; Zemax ignores its ray density)
     zemax_pop.py             the opt-in Physical Optics Propagation step (`"pop"` in zemax_analyses.json, #160)
     zemax_image_simulation.py  the opt-in chessboard step (`"image_simulation"`, #176): Geometric Image Analysis, Image Simulation
     zemax_archive.py         that run's opening of a vendor archive (.zar) or loose download (.zmx, .ZBB, .ZDA): black boxes placed (and, for a bench with black boxes, spliced into its export)

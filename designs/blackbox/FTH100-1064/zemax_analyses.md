@@ -49,8 +49,8 @@ too (`image_simulation`, evaluation #176).
 ## Relative illumination ([evaluation #194](https://github.com/raycrafter-optical-design/evaluation/issues/194))
 
 Added to the run that exists: `uv run make_zemax_reference.py FTH100-1064 --only relative_illumination`
-(`Zemax_reference_output/relative_illumination/`). Not run yet: a new step, written without Zemax at hand
-(`zemax_relative_illumination.py`). It is not scored.
+(`Zemax_reference_output/relative_illumination/`; `zemax_relative_illumination.py`). Run on 2026-12-25; the result is at the
+end. It is not scored.
 
 **Question.** Along the chessboard's diagonal Zemax's Image Simulation is darker than RayCrafter's (since raycrafter #582) at
 mid-field, though they agree at the corner. Is that Zemax's relative illumination, or something its Image Simulation adds?
@@ -80,3 +80,24 @@ leave out: it moves them by 0.001 at most.
 extra darkening at mid-field is made by its Image Simulation: that part of #194 is Zemax's. **Within 0.010 of its Image
 Simulation's row (0.970, 0.918):** Zemax counts something RayCrafter does not; #194 stays `Explore further`, with a
 curve to fit it to. **Neither:** the same, and the two Zemax analyses disagree with each other.
+
+**Result, Zemax's run of 2026-12-25: A.** No failed step, status "Okay" (empty).
+
+| | 7.8 deg | 12.8 deg | 14.14 deg | 17.7 deg | 20 deg |
+|---|---|---|---|---|---|
+| Zemax's Relative Illumination | 0.987 | 0.966 | 0.959 | 0.930 | 0.853 |
+| **A**, as above | 0.988 | 0.967 | 0.959 | 0.937 (uncut) | 0.919 (uncut) |
+
+Up to 16 degrees it is within 0.0008 of A everywhere. So Zemax's own relative illumination agrees with RayCrafter's rule, and its
+Image Simulation darkens the mid-field (0.970, 0.918) by itself; how is not known, and nothing in RayCrafter follows from it.
+
+At 20 degrees "about 0.73" was wrong: it counted the stopped rays alike. Zemax weights the pupil with the beam's Gaussian
+squared, exp(-4 r^2): its Effective F/# on the axis is 16.83, against 16.82 with that weight and 8.33 without. With it 0.928 of the
+light gets through at 20 degrees (committed rays), times 0.919 is 0.853, as Zemax has. Uncut fields are not changed by it.
+
+**The three densities say nothing about convergence.** Zemax held 50, 100 and 200 (read back), yet the three curves are
+identical to the last digit, also at 20 degrees, where the pupil is cut and
+a finer grid must change them: the analysis does
+not use the setting as it is given here. The rule "100 and 200 within 0.005" is therefore met but is no evidence. What stands in
+for it: the curve is smooth (second differences under 7e-5 below 16 degrees; twinkle_collection's is uneven by 0.01) and
+within 0.0008 of a value worked out from Zemax's rays alone. The verdict does not rest on the setting.

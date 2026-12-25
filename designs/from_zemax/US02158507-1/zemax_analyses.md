@@ -67,6 +67,7 @@ reproduced: filling the stop for a finite object (ENPD or object NA) would be th
 **Since (RayCrafter dev 0bd8efcb, 2026-12-25, raycrafter #572 closed):** with real aiming, an ENPD or F/# aperture on a
 curved front stop is filled for an object at any distance. On this run's saved `system.zmx` the rim rays land at
 +-1.016334 mm on the stop at 0, 7 and 10 degrees (within 1e-7 mm of Zemax) and at the image within 1e-8 mm of Zemax's
-real-aiming rays; aiming off is unchanged. An object-space NA is still left unfilled, on purpose (raycrafter #572).
+real-aiming rays; aiming off is unchanged. An object-space NA is still left unfilled there; Zemax fills it
+too (`front_stop_curved_object_na`, run of 2026-12-25; raycrafter #572).
 The evaluation pin (23c2d9b0) is older than that merge, so the numbers above for "RayCrafter at the pin" stay as they
 are until the pin moves.
