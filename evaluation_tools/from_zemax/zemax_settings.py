@@ -892,6 +892,8 @@ def list_plan(design_dir: Path, settings: dict[str, Any]) -> None:
                 "Analysis, Image Simulation geometric and diffraction), primary wavelength: "
                 "image_simulation/ (or alone, on a design already run: --only image_simulation)"
             )
+            for analysis, given in settings[IMAGE_SIMULATION].get("settings", {}).items():
+                print(f"      {analysis}: " + ", ".join(f"{k} {v}" for k, v in given.items()))
             continue
         if name == SPIDER:
             spider = settings[SPIDER]

@@ -22,6 +22,8 @@ from evaluation_tools.from_zemax.zemax_image_simulation import (  # noqa: E402
     largest_field,
     nearest_field_number,
     picture_width,
+    run_one,
+    settings_not_taken,
     write_bmp,
 )
 from evaluation_tools.from_zemax.zemax_settings import planned_systems  # noqa: E402
@@ -219,3 +221,189 @@ def test_zemax_bitmap_is_framed_by_the_corner(tmp_path: Path) -> None:
 
 def test_largest_field() -> None:
     assert largest_field({"fields": [{"x": 0, "y": 0}, {"x": 3, "y": 4}]}) == 5
+
+
+class FakeEnum:
+    """A stand-in for a ZOS-API enumeration member: its ``str`` is its name, as pythonnet's."""
+
+    def __init__(self, name: str) -> None:
+        self.name = name
+
+    def __str__(self) -> str:
+        return self.name
+
+
+def enumeration(*names: str) -> type:
+    """A class whose members are instances of itself, so ``set_setting`` finds them on the
+    type of the current value."""
+    kind = type("Enumeration", (FakeEnum,), {})
+    for name in names:
+        setattr(kind, name, kind(name))
+    return kind
+
+
+SampleSizes = enumeration("S_32x32", "S_512x512", "S_2048x2048")
+Aberrations = enumeration("Geometric", "Diffraction")
+ShowAs = enumeration("SimulatedImage")
+
+
+class FakeImageSimulationSettings:
+    """Image Simulation's settings as the ZOS-API gives them, with Zemax's defaults; ``clamp``
+    stands for an OpticStudio that holds a smaller ImageSampling than it is given."""
+
+    def __init__(self, clamp: bool = False) -> None:
+        self._clamp = clamp
+        self._wavelength = 0
+        self.InputFile = ""
+        self.OutputFile = ""
+        self.FieldHeight = 0.0
+        self.Field = SimpleNamespace(SetFieldNumber=lambda number: None)
+        self.Aberrations = Aberrations.Geometric
+        self.ShowAs = ShowAs.SimulatedImage
+        self.PupilSampling = SampleSizes.S_32x32
+        self._image_sampling = SampleSizes.S_32x32
+        self.PSFXPoints = 5
+        self.PSFYPoints = 5
+        self.UseRelativeIllumination = False
+        self.ApplyFixedApertures = False
+        self.PixelSize = 0.0
+        self.XPixels = 0
+        self.YPixels = 0
+
+    @property
+    def ImageSampling(self) -> FakeEnum:  # noqa: N802 - the ZOS-API's name
+        return self._image_sampling
+
+    @ImageSampling.setter
+    def ImageSampling(self, value: FakeEnum) -> None:  # noqa: N802
+        self._image_sampling = SampleSizes.S_512x512 if self._clamp else value
+
+    def SetWavelengthNumber(self, number: int) -> None:  # noqa: N802
+        self._wavelength = number
+
+    def GetWavelengthNumber(self) -> int:  # noqa: N802
+        return self._wavelength
+
+
+def fake_zemax(tmp_path: Path, settings: FakeImageSimulationSettings) -> SimpleNamespace:
+    """A ``Run`` with one Image Simulation window that writes its output bitmap."""
+    images = tmp_path / "images"
+    images.mkdir()
+
+    def apply() -> None:
+        write_bmp(images / settings.OutputFile, squares=2, pixels=4)
+
+    analysis = SimpleNamespace(
+        GetSettings=lambda: settings,
+        ApplyAndWaitForCompletion=apply,
+        GetResults=lambda: SimpleNamespace(
+            NumberOfMessages=0, NumberOfDataGrids=0, NumberOfDataGridsRgb=0
+        ),
+        Close=lambda: None,
+    )
+    output = tmp_path / "output"
+
+    def path(relative: str) -> Path:
+        target = output / relative
+        target.parent.mkdir(parents=True, exist_ok=True)
+        return target
+
+    return SimpleNamespace(
+        wavelength=1,
+        zos=SimpleNamespace(
+            ZOSAPI=SimpleNamespace(
+                Analysis=SimpleNamespace(AnalysisIDM=SimpleNamespace(ImageSimulation="IS"))
+            )
+        ),
+        oss=SimpleNamespace(
+            Analyses=SimpleNamespace(New_Analysis_SettingsFirst=lambda k: analysis)
+        ),
+        path=path,
+        images=images,
+    )
+
+
+def sampled_plan() -> dict:
+    return image_simulation_plan(
+        {
+            "image_simulation": {
+                "settings": {
+                    "image_simulation_geometric": {
+                        "ImageSampling": "S_2048x2048",
+                        "PupilSampling": "S_512x512",
+                        "PSFXPoints": 7,
+                        "PSFYPoints": 7,
+                    }
+                }
+            }
+        }
+    )
+
+
+def test_image_simulation_sampling_is_set_and_read_back(tmp_path: Path) -> None:
+    # evaluation #193: the first runs passed no sampling and read back only the pixel size.
+    settings = FakeImageSimulationSettings()
+    run = fake_zemax(tmp_path, settings)
+    name, values = analysis_values("image_simulation_geometric", sampled_plan(), run, 1.4, 1, 0.2)
+    entry: dict = {}
+    run_one(run, "image_simulation_geometric", name, values, run.images, entry)
+    for read in (entry["read_back_as_set"], entry["read_back"]):
+        assert read["ImageSampling"] == "S_2048x2048" and read["PupilSampling"] == "S_512x512"
+        assert read["PSFXPoints"] == 7 and read["PSFYPoints"] == 7
+        assert read["Aberrations"] == "Geometric" and read["WavelengthNumber"] == 1
+        assert set(read) >= {"PixelSize", "XPixels", "YPixels", "FieldHeight"}
+    assert entry["not_taken"] == {}
+    assert run.path("image_simulation/image_simulation_geometric.bmp").exists()
+
+
+def test_a_sampling_zemax_does_not_hold_fails_the_step_but_keeps_the_image(
+    tmp_path: Path,
+) -> None:
+    settings = FakeImageSimulationSettings(clamp=True)
+    run = fake_zemax(tmp_path, settings)
+    name, values = analysis_values("image_simulation_geometric", sampled_plan(), run, 1.4, 1, 0.2)
+    entry: dict = {}
+    with pytest.raises(RuntimeError, match="ImageSampling"):
+        run_one(run, "image_simulation_geometric", name, values, run.images, entry)
+    assert entry["not_taken"] == {"ImageSampling": ["S_2048x2048", "S_512x512"]}
+    assert run.path("image_simulation/image_simulation_geometric.bmp").exists()
+
+
+def test_settings_not_taken_compares_like_with_like() -> None:
+    asked = {"ImageSampling": "S_512x512", "PSFXPoints": 7, "Field": 1, "FieldHeight": 1.5}
+    held = {
+        "ImageSampling": "ZOSAPI.Analysis.SampleSizes.S_512x512",
+        "PSFXPoints": 7,
+        "FieldHeight": 1.5,
+    }
+    assert settings_not_taken(asked, held) == {}
+    assert settings_not_taken(
+        {"UseRelativeIllumination": True}, {"UseRelativeIllumination": False}
+    ) == {"UseRelativeIllumination": [True, False]}
+
+
+def test_blurred_designs_ask_for_a_psf_window_that_holds_their_blur() -> None:
+    # evaluation #193: the window (ImageSampling bitmap pixels) must hold the geometric blur,
+    # or Image Simulation shows the board nearly sharp. Checked against Zemax's own largest
+    # spot radius: the window must span 1.8 of it (90 % of the spot's diameter; the outermost
+    # rays carry little light, and S_2048x2048 holds 99.8 % of the asphere's axial blur).
+    from latest_zemax_output import latest_zemax_output
+
+    root = Path(__file__).resolve().parents[2] / "designs/from_raycrafter"
+    for design in ("asphere_ACL2520U_flipped", "finite_object_distortion_defocused"):
+        settings = json.loads((root / design / "zemax_analyses.json").read_text())
+        plan = image_simulation_plan(settings)
+        geometric = plan["settings"]["image_simulation_geometric"]
+        window_pixels = int(geometric["ImageSampling"].split("x")[-1])
+        record = json.loads(
+            (latest_zemax_output(root / design) / "image_simulation" / RECORD).read_text()
+        )
+        pixel_mm = 2 * record["image_half_mm"] / record["picture"]["bmp_pixels"]
+        largest_spot_mm = 0.0
+        for spot in (latest_zemax_output(root / design) / "as_exported").glob("field_*/spot.txt"):
+            for line in spot.read_text(encoding="utf-8").splitlines():
+                if line.startswith("Max Spot Radius"):
+                    largest_spot_mm = max(largest_spot_mm, float(line.split()[-2]) / 1000)
+        assert largest_spot_mm > 0, design
+        assert window_pixels * pixel_mm >= 1.8 * largest_spot_mm, design
+        assert "image_simulation_diffraction" not in plan["settings"], design
