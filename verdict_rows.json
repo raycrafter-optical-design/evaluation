@@ -5083,12 +5083,12 @@
 "route_b": 1e-06
 },
 "raycrafter|from_raycrafter/cylinder_anamorphic_focus|Distortion, f-tan": {
-"delta": 5.629488452544955e-12,
+"delta": 5.597683436025201e-12,
 "result": "match",
 "route_b": 0.005
 },
 "raycrafter|from_raycrafter/cylinder_anamorphic_focus|Distortion, f-theta": {
-"delta": 9.604239322238972e-11,
+"delta": 9.61008695039324e-11,
 "result": "match",
 "route_b": 0.005
 },
@@ -5108,7 +5108,7 @@
 "route_b": 0.0001
 },
 "raycrafter|from_raycrafter/cylinder_anamorphic_focus|Grid distortion, largest": {
-"delta": 4.337749721763928e-06,
+"delta": 4.3377496342367206e-06,
 "result": "match",
 "route_b": 0.005
 },
@@ -5118,7 +5118,7 @@
 "route_b": 2.0
 },
 "raycrafter|from_raycrafter/cylinder_anamorphic_focus|MTF (all wavelengths), every field": {
-"delta": 0.00012378502143062242,
+"delta": 0.0001237850214310665,
 "result": "match",
 "route_b": 0.005
 },
@@ -5128,7 +5128,7 @@
 "route_b": 2.0
 },
 "raycrafter|from_raycrafter/cylinder_anamorphic_focus|MTF (one wavelength), every field": {
-"delta": 0.00012378502143062242,
+"delta": 0.0001237850214310665,
 "result": "match",
 "route_b": 0.005
 },
@@ -5138,7 +5138,7 @@
 "route_b": 0.1
 },
 "raycrafter|from_raycrafter/cylinder_anamorphic_focus|RMS spot against focus, every field": {
-"delta": 2.121991542305602e-05,
+"delta": 2.1219915409899068e-05,
 "result": "match",
 "route_b": 0.1
 },
@@ -5148,7 +5148,7 @@
 "route_b": 0.1
 },
 "raycrafter|from_raycrafter/cylinder_anamorphic_focus|RMS wavefront against field": {
-"delta": 1.005601843045989e-05,
+"delta": 1.0056018906690056e-05,
 "result": "match",
 "route_b": 0.001
 },
@@ -5178,7 +5178,7 @@
 "route_b": 0.5
 },
 "raycrafter|from_raycrafter/cylinder_anamorphic_focus|Strehl ratio, every field": {
-"delta": 0.010050406894395403,
+"delta": 0.010050406894394792,
 "result": "partial",
 "route_b": 0.005
 },
@@ -7828,22 +7828,22 @@
 "route_b": 0.0001
 },
 "raycrafter|from_raycrafter/immersion_collimated_from_water|MTF (all wavelengths), cutoff frequency, every field": {
-"delta": 0.21561968478733817,
+"delta": 0.2156196847879377,
 "result": "match",
 "route_b": 2.0
 },
 "raycrafter|from_raycrafter/immersion_collimated_from_water|MTF (all wavelengths), every field": {
-"delta": 1.593062460958361e-05,
+"delta": 1.593062496441089e-05,
 "result": "match",
 "route_b": 0.005
 },
 "raycrafter|from_raycrafter/immersion_collimated_from_water|MTF (one wavelength), cutoff frequency, every field": {
-"delta": 0.21561968478733817,
+"delta": 0.2156196847879377,
 "result": "match",
 "route_b": 2.0
 },
 "raycrafter|from_raycrafter/immersion_collimated_from_water|MTF (one wavelength), every field": {
-"delta": 1.593062460958361e-05,
+"delta": 1.593062496441089e-05,
 "result": "match",
 "route_b": 0.005
 },
@@ -7853,7 +7853,7 @@
 "route_b": 0.1
 },
 "raycrafter|from_raycrafter/immersion_collimated_from_water|RMS spot against focus, every field": {
-"delta": 0.0001564403227347365,
+"delta": 0.00015644032264431815,
 "result": "match",
 "route_b": 0.1
 },
@@ -7863,7 +7863,7 @@
 "route_b": 0.1
 },
 "raycrafter|from_raycrafter/immersion_collimated_from_water|RMS wavefront against field": {
-"delta": 2.5075479498370967e-07,
+"delta": 2.50754795094732e-07,
 "result": "match",
 "route_b": 0.001
 },
@@ -7893,8 +7893,8 @@
 "route_b": 0.5
 },
 "raycrafter|from_raycrafter/immersion_collimated_from_water|Strehl ratio, every field": {
-"delta": 0.012658020150911553,
-"result": "partial",
+"delta": 0.002793314007079606,
+"result": "match",
 "route_b": 0.005
 },
 "raycrafter|from_raycrafter/immersion_collimated_from_water|Surfaces: curvatures and conics": {
@@ -7913,7 +7913,7 @@
 "route_b": 0.0
 },
 "raycrafter|from_raycrafter/immersion_collimated_from_water|Zernike terms Z2 to Z21 (Zernike Standard)": {
-"delta": 2.618206555726754e-07,
+"delta": 2.6182065601676463e-07,
 "result": "match",
 "route_b": 0.001
 },

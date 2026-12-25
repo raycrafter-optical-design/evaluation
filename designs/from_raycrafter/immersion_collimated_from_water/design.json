@@ -15,18 +15,6 @@
  "export_leaves_out": [
   "- the exact dispersion of a medium or window material that Zemax does not hold under RayCrafter's name (it is a model glass fitted to RayCrafter's index at the design's wavelengths: Zemax's index agrees there, and is within about 1e-4 between them)"
  ],
- "lede": "Collimated beams starting in water, in front of an achromat: Zemax takes their field angles as angles in the water, as RayCrafter does (raycrafter #489). The MTF matches. The Strehl ratio is Partial at 2 degrees, 0.0127 below Zemax's Huygens PSF, not located (<a href=\"https://github.com/raycrafter-optical-design/evaluation/issues/275\">evaluation #275</a>); on the axis it matches the value converged from Zemax's own OPD (<a href=\"https://github.com/raycrafter-optical-design/evaluation/issues/288\">evaluation #288</a>).<!--more-->On the axis the converged value is 0.2394 and RayCrafter's 0.2411; Zemax's Huygens 0.256 is its planar integral's prediction.",
- "findings": [],
- "not_working": [
-  {
-   "what": "Strehl ratio (Partial).",
-   "cause": "Off the axis, not located (<a href=\"https://github.com/raycrafter-optical-design/evaluation/issues/275\">evaluation #275</a>): at 2 degrees RayCrafter's 0.4613 is below Zemax's Huygens 0.474, the reference there. On the axis the row is scored against the 0.2394 converged from Zemax's OPD, which RayCrafter's 0.2411 matches; Zemax's Huygens 0.256 there is its planar integral (a run forced to spherical gave the predicted 0.250, <a href=\"https://github.com/raycrafter-optical-design/evaluation/issues/288\">evaluation #288</a>).",
-   "ref": "evaluation #275",
-   "rows": {
-    "raycrafter": [
-     "Strehl ratio, every field"
-    ]
-   }
-  }
- ]
+ "lede": "Collimated beams starting in water, in front of an achromat: Zemax takes their field angles as angles in the water, as RayCrafter does (raycrafter #489). The MTF matches, and the Strehl ratio matches the value converged from Zemax's own OPD; Zemax's Huygens PSF reads higher, summing over a plane (<a href=\"https://github.com/raycrafter-optical-design/evaluation/issues/288\">evaluation #288</a>).<!--more-->At 0, 2 and 4 degrees the converged value is 0.2394, 0.4596 and 0.7177, RayCrafter's 0.2411, 0.4613 and 0.7205, Zemax's Huygens 0.256, 0.474 and 0.721.",
+ "findings": []
 }

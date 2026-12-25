@@ -29,8 +29,8 @@
   },
   {
    "what": "RayCrafter: Strehl ratio (Partial).",
-   "cause": "Not located, off the axis: at 4 degrees RayCrafter's 0.6582 is 0.0098 below Zemax's Huygens 0.668 (its Wavefront Map gives 0.6513). On the axis the row is scored against the Strehl ratio converged from Zemax's own OPD, 0.4546, which RayCrafter's 0.4513 matches: Zemax's Huygens figure there, 0.468, stays the same on a pupil four times finer, so its pupil grid does not explain it (<a href=\"https://github.com/raycrafter-optical-design/evaluation/issues/275\">evaluation #275</a>, <a href=\"https://github.com/raycrafter-optical-design/evaluation/issues/287\">evaluation #287</a>).",
-   "ref": "evaluation #275",
+   "cause": "At 4 degrees the row is scored against Zemax's Huygens PSF, 0.668, which sums its rays over a plane (<a href=\"https://github.com/raycrafter-optical-design/evaluation/issues/288\">evaluation #288</a>). The value converged from Zemax's own rays is 0.660 there, and RayCrafter gives 0.658.",
+   "ref": "evaluation #288",
    "rows": {
     "raycrafter": [
      "Strehl ratio, every field"

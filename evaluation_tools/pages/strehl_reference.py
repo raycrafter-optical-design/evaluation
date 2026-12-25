@@ -57,6 +57,10 @@ OFF_AXIS_NOTE = (
     f"{off_axis.GRID_RMS_OF_PEAK:g} of the peak and its peak to {off_axis.GRID_PEAK:g}, and the "
     f"pupil's density varies at most {off_axis.DENSITY_SPREAD:g} times. "
 )
+PLANAR_NOTE = (
+    "At {fields} Zemax sums its rays over a plane, not the reference sphere (evaluation #288): it "
+    "is that sum which gives its PSF back. The converged value is still the sphere's. "
+)
 EVEN_WEIGHT_NOTE = "Every ray counted the same, as Zemax does, gives {even}. "
 WEIGHT_NOTE = (
     "Each part of the pupil counts by √J of the reference sphere, which conserves the light "
@@ -170,6 +174,11 @@ def reference_note(scored: list[dict], field_names: list[str]) -> str:
                 huygens=numbers(there, "zemax_huygens", 3),
                 rms=f"{max(entry.get('zemax_converged_grid_rms', 0.0) for _, entry in there):.0e}",
             )
+            planar = [
+                name for name, entry in there if entry.get("zemax_converged_grid_sum") == "planar"
+            ]
+            if planar:
+                detail += PLANAR_NOTE.format(fields=", ".join(planar))
             if all("zemax_converged_even_weight" in entry for _, entry in there):
                 detail += EVEN_WEIGHT_NOTE.format(
                     even=numbers(there, "zemax_converged_even_weight", 4)
