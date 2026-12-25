@@ -1,0 +1,12 @@
+file,criterion,surface,thickness_before_mm,thickness_after_mm,largest_own_field_x_deg,largest_own_field_y_deg,largest_own_field_chief_x_mm,largest_own_field_chief_y_mm,field_added,largest_field_deg,status
+250mm_TL_achro_obj_at_infinity.zmx,RMSWavefront,3,241.32346472516883,241.1482804631826,0.0,2.0,0.0,8.721952770704139,True,2.000406206038604,Okay
+tolerancing/lens1_decentre_y_plus.zmx,RMSWavefront,8,248.97346472516884,248.7990215582702,0.0,2.0,0.0,8.772052804751977,True,2.000406206038604,Okay
+tolerancing/lens1_decentre_y_minus.zmx,RMSWavefront,8,248.97346472516884,248.79757151341374,0.0,2.0,0.0,8.671853687098237,True,2.000406206038604,Okay
+tolerancing/lens1_tilt_x_plus.zmx,RMSWavefront,8,248.97346472516884,248.79270220815252,0.0,2.0,0.0,8.722602812344608,True,2.000406206038604,Okay
+tolerancing/lens1_tilt_x_minus.zmx,RMSWavefront,8,248.97346472516884,248.8035864777534,0.0,2.0,0.0,8.72129339503027,True,2.000406206038604,Okay
+tolerancing/lens1_wedge_x_plus.zmx,RMSWavefront,5,241.32346472516883,241.14127914426751,0.0,2.0,0.0,8.859029821061446,True,2.000406206038604,Okay
+tolerancing/lens1_wedge_x_minus.zmx,RMSWavefront,5,241.32346472516883,241.1547808388404,0.0,2.0,0.0,8.584866476878068,True,2.000406206038604,Okay
+tolerancing/lens1_centre_thickness_plus.zmx,RMSWavefront,3,241.32346472516883,241.01844899179702,0.0,2.0,0.0,8.721981059556523,True,2.000406206038604,Okay
+tolerancing/lens1_centre_thickness_minus.zmx,RMSWavefront,3,241.32346472516883,241.27811193093873,0.0,2.0,0.0,8.721924563195664,True,2.000406206038604,Okay
+tolerancing/lens1_focal_length_plus.zmx,RMSWavefront,3,241.32346472516883,243.63868662018828,0.0,2.0,0.0,8.808900236042765,True,2.000406206038604,Okay
+tolerancing/lens1_focal_length_minus.zmx,RMSWavefront,3,241.32346472516883,238.65785860214152,0.0,2.0,0.0,8.635005153990356,True,2.000406206038604,Okay

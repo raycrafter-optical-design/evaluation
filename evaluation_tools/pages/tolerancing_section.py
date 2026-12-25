@@ -53,6 +53,28 @@ def _missing(files: list[dict[str, Any]]) -> list[str]:
     ]
 
 
+def _error_effect_note(chosen: list[dict[str, Any]], files: list[dict[str, Any]]) -> str:
+    """How far the errors of one kind move any field's RMS wavefront (waves) in RayCrafter, from
+    the design as built, so that a reader can see whether the row could show an error missing;
+    "" for the design itself."""
+    design = next((each for each in files if each["kind"] == "design"), None)
+    if design is None or design in chosen:
+        return ""
+    effect = max(
+        abs(value - unchanged)
+        for each in chosen
+        for value, unchanged in zip(
+            each["rms_wavefront_waves"], design["rms_wavefront_waves"], strict=True
+        )
+    )
+    if effect > tolerances.RMS_WAVEFRONT.match:
+        return f"The error moves a field's RMS by up to {effect:.2g} waves"
+    return (
+        f"The error moves no field's RMS by more than {effect:.2g} waves, under the match limit "
+        "(both programs refocus): the refocus row is what tests it"
+    )
+
+
 def tolerancing_rows(entry: dict[str, Any] | None) -> list[dict[str, Any]]:
     """The rows of ``results["tolerancing"]``; none for a design that has no such step."""
     if not entry:
@@ -116,14 +138,16 @@ def tolerancing_rows(entry: dict[str, Any] | None) -> list[dict[str, Any]]:
         ours = [value for each in chosen for value in each["rms_wavefront_waves"]]
         theirs = [value for each in chosen for value in each["zemax_rms_wavefront_waves"]]
         fields = len(chosen[0]["rms_wavefront_waves"])
+        effect = _error_effect_note(chosen, files)
         rows.append(
             wavefront_row(
                 _label(kind),
                 ours,
                 theirs,
                 with_detail(
-                    f"{len(chosen)} builds, {fields} fields each, at RayCrafter's refocused plane "
-                    f"({ISSUE})",
+                    f"{len(chosen)} build{'s' if len(chosen) > 1 else ''}, {fields} fields each, "
+                    f"at RayCrafter's refocused plane ({ISSUE})"
+                    + (f". {effect}" if effect else ""),
                     "Zemax's RWCE is read off its curve through focus (a parabola through the "
                     "five nearest steps); RayCrafter's is evaluate_errors', refocus alone.",
                 ),

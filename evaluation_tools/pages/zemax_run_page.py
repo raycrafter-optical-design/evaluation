@@ -231,6 +231,11 @@ def optiland_figures_html(
     return "\n".join(parts)
 
 
+# Shown under every chessboard figure: Zemax's Image Simulation at its defaults (evaluation #193)
+IMAGE_SIMULATION_WINDOW = (
+    "Image Simulation cuts off a blur wider than its PSF window (32 pixels by default), and "
+    "then looks too sharp (#193)."
+)
 RAYCRAFTER_CAPTIONS = {
     "galvo_scan": "Galvo scan with beams at the equivalent angles.",
     "rms_vs_field": "RMS spot radius against field angle.",
@@ -240,7 +245,7 @@ RAYCRAFTER_CAPTIONS = {
         "A chessboard imaged by RayCrafter (geometric, one wavelength) and by Zemax: Geometric "
         "Image Analysis (its picture even in field angle, so straighter through a scan lens), "
         "and Image Simulation geometric and with diffraction. Each panel is "
-        "scaled to its own brightest. Not scored."
+        "scaled to its own brightest. Not scored. " + IMAGE_SIMULATION_WINDOW
     ),
     "grid_distortion": (
         "Grid distortion: the image of a square grid of field points in both programs (offsets "
