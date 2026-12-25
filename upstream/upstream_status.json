@@ -219,10 +219,10 @@
   },
   "31": {
    "status": "planned",
-   "note": "We will send a pull request so that a model glass is written as Zemax writes it, with the glass's own numbers. First, Zemax is asked how it reads Optiland's MODEL line. RayCrafter corrects the line in its own exports.",
+   "note": "Issue and pull request drafted, waiting to be checked and filed. Today the file holds the index at the primary wavelength, so it reads back as a different glass. RayCrafter corrects the line in its own exports.",
    "found": "2026-12-02",
-   "complexity": "medium",
-   "importance": "low",
+   "complexity": "low",
+   "importance": "medium",
    "name": "model glass dispersion",
    "kind": "file"
   },
