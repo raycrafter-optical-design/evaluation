@@ -312,11 +312,84 @@
   "source": "as_exported/seidel.txt",
   "warning": "",
   "raycrafter_wavelength_nm": 587.6,
-  "paired": false,
-  "surfaces": [],
+  "ideal_lens": false,
+  "left_out": [
+   "STO"
+  ],
+  "paired": true,
+  "surfaces": [
+   {
+    "raycrafter_label": "LA1509-A front",
+    "zemax_surface": "2",
+    "zemax_comment": "LA1509-A",
+    "raycrafter_mm": [
+     0.0002507552391662569,
+     0.00015402413749274777,
+     9.460793325500828e-05,
+     3.224517138244163e-05,
+     7.791837209473433e-05,
+     -0.0014800133109081136,
+     -0.0009090847890092
+    ],
+    "zemax_mm": [
+     8.84173472e-05,
+     8.38716736e-05,
+     7.956104e-05,
+     3.22451376e-05,
+     0.00010605827439999999,
+     -0.00092,
+     -0.000873
+    ]
+   },
+   {
+    "raycrafter_label": "LA1509-A back",
+    "zemax_surface": "3",
+    "zemax_comment": "",
+    "raycrafter_mm": [
+     0.00024497650306165255,
+     2.441124023555639e-07,
+     2.432513495644571e-10,
+     -0.0,
+     2.423933314265811e-13,
+     -0.00099357146930124,
+     -9.90066864584374e-07
+    ],
+    "zemax_mm": [
+     0.00011323757119999999,
+     1.621776e-07,
+     0.0,
+     -0.0,
+     0.0,
+     -0.000662,
+     -1e-06
+    ]
+   }
+  ],
   "paraxial": [],
   "sign_slips": [],
-  "pairing": "RayCrafter has 2 rows, Zemax 3 surfaces before the image: only the sums are compared",
+  "sums_real": {
+   "raycrafter_mm": [
+    0.0004957317422279095,
+    0.00015426824989510333,
+    9.460817650635784e-05,
+    3.224517138244163e-05,
+    7.791837233712766e-05,
+    -0.0024735847802093537,
+    -0.0009100748558737844
+   ],
+   "zemax_mm": [
+    0.0002016549184,
+    8.40338512e-05,
+    7.956104e-05,
+    3.22451376e-05,
+    0.00010605827439999999,
+    -0.001582,
+    -0.000874
+   ],
+   "difference_in_allowances": 59.32176594265968,
+   "sign_slips": []
+  },
+  "worst_surface_in_allowances": 64.73958131683257,
   "sums_all": {
    "raycrafter_mm": [
     0.00020165615884236085,

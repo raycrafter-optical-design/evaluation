@@ -204,6 +204,8 @@ evaluation_tools/
     strehl_evidence.py       RayCrafter's Strehl ratio on Zemax's Huygens pixel grid, and the evidence
                              where Zemax's Huygens PSF disagrees with its own wavefront map (#84); where
                              RayCrafter only bounds it (raycrafter #551), the bound, from the result's field
+    sweep_side.py            RayCrafter's field sweeps taken to the side of the axis Zemax's object point is
+                             on, for designs not symmetric about their axis (#319)
     geometric_mtf.py         RayCrafter's geometric MTF (raycrafter #551) against Zemax's Geometric MTF
                              only, never its FFT or Huygens MTF; "not yet run" where Zemax has none
     opd_probe.py             RayCrafter's per-ray phase against Zemax's OPD in its two Paraxial OPD

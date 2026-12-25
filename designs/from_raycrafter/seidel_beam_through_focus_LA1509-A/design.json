@@ -17,19 +17,8 @@
  "export_leaves_out": [
   "- which wavelength each field has (they come back as the angles at the main wavelength, plus an on-axis field for each other wavelength)"
  ],
- "lede": "A converging beam launched far in front of an LA1509-A passes a focus on the way. The Seidel sums match Zemax's, each within 0.04 %: RayCrafter takes the beam as it reaches the lens (<a href=\"https://github.com/raycrafter-optical-design/raycrafter/issues/539\">raycrafter #539</a>). The terms of each surface are not paired yet, and fail (<a href=\"https://github.com/raycrafter-optical-design/evaluation/issues/320\">evaluation #320</a>).",
+ "lede": "A converging beam launched far in front of an LA1509-A passes a focus on the way. The Seidel terms of each lens surface and their sums match Zemax's: RayCrafter takes the beam as it reaches the lens (<a href=\"https://github.com/raycrafter-optical-design/raycrafter/issues/539\">raycrafter #539</a>).",
  "findings": [],
  "compare_seidel_ideal": true,
- "not_working": [
-  {
-   "what": "Seidel terms of each lens surface (Fail: not paired).",
-   "cause": "A gap in this comparison: Zemax also lists the flat stop at the source plane, whose terms are all zero, so the surfaces are not paired one by one (<a href=\"https://github.com/raycrafter-optical-design/evaluation/issues/320\">evaluation #320</a>).",
-   "ref": "evaluation #320",
-   "rows": {
-    "raycrafter": [
-     "Ideal-lens design: Seidel terms of the real surfaces"
-    ]
-   }
-  }
- ]
+ "not_working": []
 }

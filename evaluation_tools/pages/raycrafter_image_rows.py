@@ -353,12 +353,13 @@ HEIGHT_SCAN_LEFT_OUT_NOTE = (
     "From {first_mm:g} mm rays are stopped and Zemax's operand counts "
     "them (evaluation #72), so {counted} points are not scored; from {invalid} it gives 0, "
     "no value"
-    "{detail}Heights turned into angles by the tangent rule from the largest field. Not scored, "
-    "Zemax's operand against RayCrafter: {listed}"
+    "{detail}Heights turned into angles by the tangent rule from the largest field, and swept on "
+    "Zemax's side of the axis. Not scored, Zemax's operand against RayCrafter: {listed}"
 )
 HEIGHT_SCAN_COMPLETE_NOTE = (
     "Every height is scored"
-    f"{DETAIL_MARK}Heights turned into angles by the tangent rule from the largest field"
+    f"{DETAIL_MARK}Heights turned into angles by the tangent rule from the largest field, "
+    "and swept on Zemax's side of the axis"
 )
 
 

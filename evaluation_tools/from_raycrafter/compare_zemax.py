@@ -101,6 +101,7 @@ from evaluation_tools.from_raycrafter.strehl_evidence import (
     strehl_bound_of,
     strehl_on_zemax_grid,
 )
+from evaluation_tools.from_raycrafter.sweep_side import object_points_swept_to
 from evaluation_tools.from_raycrafter.tolerancing_designs import compare_tolerancing
 from evaluation_tools.from_raycrafter.wavefront_map_nodes import stopped_field_wavefront
 from evaluation_tools.from_raycrafter.zernike_comparison import compare_zernike
@@ -1315,11 +1316,14 @@ class Comparison:
         # is read at this field's own angle, as RayCrafter defines it (an object point's is that
         # of its chief ray). Its last point is that angle; on the axis, its first.
         state = self.bench.state()
-        # The sweep swings field 0 out to one side and reads its first wavelength: this assumes
-        # a design symmetric about the axis, at one wavelength, as afocal ones here are.
+        # The sweep swings field 0 and reads its first wavelength: this assumes a design at one
+        # wavelength, as afocal ones here are. An object point is swung on this field's side of
+        # the axis (``object_points_swept_to``).
+        height_mm = getattr(state.fields[index], "height_y_mm", 0.0)
         angle_deg = abs(chief_ray_angle_deg(state, state.fields[index]))
         largest = angle_deg or abs(chief_ray_angle_deg(state, state.fields[-1])) or 1.0
-        sweep = self.bench.wavefront_vs_field(0, max_angle_deg=largest, points=2)
+        with object_points_swept_to(height_mm):
+            sweep = self.bench.wavefront_vs_field(0, max_angle_deg=largest, points=2)
         ours = float(sweep.strehl[0][-1 if angle_deg else 0])
         bounds = np.asarray(getattr(sweep, "strehl_bound", []), dtype=float)
         bound = strehl_bound_of(bounds[0][-1 if angle_deg else 0]) if bounds.size else None
@@ -1330,7 +1334,8 @@ class Comparison:
             return {"zemax": theirs, "raycrafter_bound": bound} | converged
         if not np.isfinite(ours):
             return declined(sweep.notes[-1]) | {"zemax": theirs} | converged
-        with equal_amplitude_rays():  # as Zemax's Huygens PSF sums them: evidence only
+        # as Zemax's Huygens PSF sums them: evidence only
+        with equal_amplitude_rays(), object_points_swept_to(height_mm):
             equal = self.bench.wavefront_vs_field(0, max_angle_deg=largest, points=2)
         return {
             "zemax": theirs,
@@ -1414,7 +1419,9 @@ class Comparison:
 
         RayCrafter sweeps field 0 by its chief ray's angle; Zemax's heights are turned into
         angles by the tangent rule from the largest field (``angle_of_field``: an object height
-        goes as the tangent of the chief ray's angle). Zemax's operand is 0 where a ray it needs
+        goes as the tangent of the chief ray's angle), and its sweeps are taken on the side of
+        the axis Zemax's heights are on (evaluation #319, ``object_points_swept_to``).
+        Zemax's operand is 0 where a ray it needs
         cannot be traced, which is not a value (``zemax_reference.field_scan``: NaN), and it
         counts the rays its apertures stop (evaluation #72), so from the first angle where
         either program stops rays its values are left out of the comparison and kept as
@@ -1432,10 +1439,14 @@ class Comparison:
         widest = int(np.argmax(field_angles_deg))
         rows = zemax.field_scan(self.folder / "field_scan.csv")
         heights_mm = zemax.column(rows, "field_y_mm")
+        if heights_mm.min() < 0.0 < heights_mm.max():
+            raise ValueError("Zemax's field scan crosses the axis: one sweep cannot follow it")
+        side_mm = float(heights_mm[np.argmax(np.abs(heights_mm))])
         slope = math.tan(math.radians(largest_deg)) / abs(self.field_values[widest])
         angles_deg = np.degrees(np.arctan(slope * np.abs(heights_mm)))
         points = 10 * (len(rows) - 1) + 1  # finer, as the heights are interpolated
-        wavefront = self.bench.wavefront_vs_field(0, max_angle_deg=largest_deg, points=points)
+        with object_points_swept_to(side_mm):
+            wavefront = self.bench.wavefront_vs_field(0, max_angle_deg=largest_deg, points=points)
         scan: dict[str, Any] = {
             "zemax": zemax.column(rows, "rms_wavefront_centroid_waves").tolist(),
             "raycrafter": np.interp(
@@ -1454,9 +1465,10 @@ class Comparison:
         clear_at_deg = [
             angle for number, angle, rays in numbered if number in clear and through(rays).all()
         ]
-        first_deg = first_angle_with_stopped_rays(
-            stopped_at_deg, self.bench, 0, largest_deg, points, clear_at_deg
-        )
+        with object_points_swept_to(side_mm):  # the vignetting, on the same side
+            first_deg = first_angle_with_stopped_rays(
+                stopped_at_deg, self.bench, 0, largest_deg, points, clear_at_deg
+            )
         result: dict[str, Any] = {
             "field_mm": heights_mm.tolist(),
             "field_deg": angles_deg.tolist(),

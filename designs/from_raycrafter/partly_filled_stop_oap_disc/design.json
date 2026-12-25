@@ -12,19 +12,8 @@
  "wavelengths_um": [
   0.55
  ],
- "lede": "A collimating off-axis parabola whose stop disc the fields fill only in part. Zemax fills the part Save ZMX writes as the disc's semi-diameter, as the bench does, and its rays land where the bench's do (raycrafter #564). <strong>One row fails</strong>, the RMS wavefront against field, by a fault of this comparison (evaluation #319).",
+ "lede": "A collimating off-axis parabola whose stop disc the fields fill only in part. Zemax fills the part Save ZMX writes as the disc's semi-diameter, as the bench does, and its rays land where the bench's do (raycrafter #564).",
  "findings": [],
  "compare_zmx_round_trip": true,
- "not_working": [
-  {
-   "what": "RMS wavefront against field (Fail, 0.110 waves at 0.5 mm).",
-   "cause": "A fault of this comparison, not of either program: Zemax's scan goes to +0.5 mm and RayCrafter's is read at -0.5 mm, which differ on an off-axis parabola. At +0.5 mm the two programs' optical paths agree ray by ray to 1e-5 waves (<a href=\"https://github.com/raycrafter-optical-design/evaluation/issues/319\">evaluation #319</a>).",
-   "ref": "evaluation #319",
-   "rows": {
-    "raycrafter": [
-     "RMS wavefront against field"
-    ]
-   }
-  }
- ]
+ "not_working": []
 }

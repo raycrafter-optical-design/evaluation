@@ -4,8 +4,15 @@ on the file (evaluation #294): compared as FTH100-1064's scan is, up to where ra
 from __future__ import annotations
 
 import math
+from contextlib import nullcontext
 
-from evaluation_tools.from_raycrafter.compare_zemax import rms_field_unavailable
+import pytest
+from raycrafter.core import vignetting, wavefront_results
+
+from evaluation_tools.designs import REPO_ROOT
+from evaluation_tools.from_raycrafter import compare_zemax
+from evaluation_tools.from_raycrafter.compare_zemax import Comparison, rms_field_unavailable
+from evaluation_tools.from_raycrafter.sweep_side import object_points_swept_to
 from evaluation_tools.pages.raycrafter_image_rows import height_scan_row, wavefront_rows
 
 NAN = math.nan
@@ -72,3 +79,42 @@ def test_rmsfield_is_unavailable_where_its_step_failed_or_is_skipped():
     ran = {"failed_steps": [], "settings": {"sampling": {}}}
     assert rms_field_unavailable(failed) and rms_field_unavailable(skipped)
     assert not rms_field_unavailable(ran)
+
+
+# A collimating off-axis parabola: not symmetric about its axis, so the side of the object matters.
+OAP = REPO_ROOT / "designs" / "from_raycrafter" / "partly_filled_stop_oap_disc"
+
+
+@pytest.fixture(scope="module")
+def oap() -> Comparison:
+    return Comparison(OAP)
+
+
+def test_the_scan_of_an_off_axis_parabola_is_read_on_zemax_s_side_of_the_axis(oap):
+    """Zemax's scan goes to +0.5 mm; RayCrafter's sweep alone would go to -0.5 mm and fail by
+    0.11 waves there (evaluation #319)."""
+    scan = oap.height_scan()
+    assert scan["field_mm"][-1] == 0.5
+    assert height_scan_row(scan)["result"] == "match"
+    at_half = scan["rms_wavefront_waves"]
+    assert at_half["raycrafter"][-1] == pytest.approx(at_half["zemax"][-1], abs=1e-4)
+
+
+def test_the_other_side_of_the_axis_still_fails(oap, monkeypatch):
+    """A swapped sign on RayCrafter's side is a difference the row shows."""
+    monkeypatch.setattr(compare_zemax, "object_points_swept_to", lambda height_mm: nullcontext())
+    assert height_scan_row(oap.height_scan())["result"] == "fail"
+
+
+def test_the_sweeps_are_turned_for_object_points_above_the_axis_and_put_back(oap):
+    state = oap.bench.state()
+    point = state.fields[0]
+    originals = (wavefront_results.swung_to_angle, vignetting.swung_to_angle)
+    for module in (wavefront_results, vignetting):
+        assert module.swung_to_angle(state, point, 0.5).height_y_mm < 0.0
+    with object_points_swept_to(0.5):
+        for module in (wavefront_results, vignetting):
+            assert module.swung_to_angle(state, point, 0.5).height_y_mm > 0.0
+    assert (wavefront_results.swung_to_angle, vignetting.swung_to_angle) == originals
+    with object_points_swept_to(-0.5):  # RayCrafter's own side: nothing is touched
+        assert (wavefront_results.swung_to_angle, vignetting.swung_to_angle) == originals
