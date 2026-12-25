@@ -2,7 +2,9 @@
  "_how": "Numbers in a design's hand-written text that no analysis file or table cell of the design holds, by design, each with the reason. test_design_prose.py fails for any other such number (it is probably stale) and for an entry that is no longer needed.",
  "SMOD4.5": {
   "493": "z of the fold mirror in the layout figure's caption: read off Zemax's file",
-  "2026": "OpticStudio's release year in the page's text, a name"
+  "2026": "OpticStudio's release year in the page's text, a name",
+  "0.043": "the phase's share of the Strehl ratio's difference at 10 deg (0.4035 to 0.3608), worked out from Zemax's own rays (raycrafter #199 and its independent review); no analysis file holds it",
+  "0.037": "the pupil weight's share of the Strehl ratio's difference at 10 deg (0.3608 to 0.3237), worked out from Zemax's own rays (raycrafter #199 and its independent review); no analysis file holds it"
  },
  "US005899585_Example01P": {
   "47.5": "the earlier scan cut's result, quoted as history of why the cut moved (evaluation #72)",
@@ -38,7 +40,10 @@
  "asphere_ACL2520U": {
   "0.31": "pixel size of Zemax's Huygens MTF run, from Zemax's run settings and output",
   "512": "samples of Zemax's Huygens MTF run, from Zemax's run settings and output",
-  "6.3": "frequency step of Zemax's Huygens MTF run, worked out from its window"
+  "6.3": "frequency step of Zemax's Huygens MTF run, worked out from its window",
+  "0.057": "Zemax's Huygens MTF at 1 deg against the MTF worked out from Zemax's own rays (raycrafter #199 and its independent review); no analysis file holds it",
+  "0.052": "Zemax's FFT MTF at 1 deg against the MTF worked out from Zemax's own rays (raycrafter #199 and its independent review); no analysis file holds it",
+  "0.001": "RayCrafter's MTF against the MTF worked out from Zemax's own rays (raycrafter #199 and its independent review); no analysis file holds it"
  },
  "asphere_Edmund67248": {
   "512": "samples of Zemax's Huygens MTF run, from Zemax's run settings and output",
@@ -61,7 +66,9 @@
   "0.042": "Strehl of Zemax's Huygens grid for either sign of the reference sphere, from Zemax's run output, not in the comparison JSON",
   "0.8247": "tan of the ray angle over the pupil radius, from Zemax's own rays (review of round 4)",
   "183": "window of Zemax's Huygens MTF run, from Zemax's run settings and output",
-  "512": "samples of Zemax's Huygens MTF run, from Zemax's run settings and output"
+  "512": "samples of Zemax's Huygens MTF run, from Zemax's run settings and output",
+  "0.352": "Strehl ratio at 10 deg with a phase recovered from the directions of Zemax's own rays, worked out from Zemax's own rays (raycrafter #199 and its independent review); no analysis file holds it",
+  "0.359": "Strehl ratio at 10 deg with a phase recovered from the directions of Zemax's own rays, worked out from Zemax's own rays (raycrafter #199 and its independent review); no analysis file holds it"
  },
  "fold_periscope_clipping_mirror": {
   "0.157": "Zemax's Huygens Strehl of fold_clipping_mirror (one mirror), a number of another design",

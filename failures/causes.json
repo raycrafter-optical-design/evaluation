@@ -25,7 +25,7 @@
   "evaluation #272": {"name": "black-box ray slopes at the other wavelengths (found: raycrafter #569; kept so that older commits score)", "kind": "file"},
   "evaluation #275": {"name": "small Strehl ratio differences from Zemax's Huygens results, off the axis (the MTF rows: evaluation #312)", "kind": "under investigation"},
   "evaluation #243": {"name": "Zemax's Huygens Strehl ratio far from focus", "kind": "zemax"},
-  "raycrafter #199": {"name": "Strehl and wavefront behind a fast ideal objective", "kind": "under investigation"},
+  "raycrafter #199": {"name": "Strehl and wavefront behind a fast ideal objective (found: raycrafter #510 and #236; kept so that older commits score)", "kind": "definition"},
   "raycrafter #236": {"name": "Zemax's Huygens PSF does not conserve energy", "kind": "zemax"},
   "raycrafter #325": {"name": "pupil labelled the other way round", "kind": "definition"},
   "raycrafter #406": {"name": "two near-zero divergences compared relatively", "kind": "definition"},
