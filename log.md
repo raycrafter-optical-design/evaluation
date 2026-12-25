@@ -1150,3 +1150,10 @@ A model of the f/50 design's sum with the pupil one sample of 128 smaller gives 
 ## 2026-12-25: Zemax run of the added steps compared: tangent plane (#264), Image Simulation's window (#193), tolerance builds (raycrafter #257)
 **Decision:** no verdict rule changes. `conic_image_paraboloid_r4`: on the flat tangent plane Zemax's Huygens MTF is within 0.0089 (5 deg) and 0.0199 (10 deg) of its own FFT MTF, against 0.363 and 0.395 on the paraboloid, so by the pass rule (0.02) the anomaly comes with the curved surface, not the tilt; the rows there stay scored against the FFT MTF. Image Simulation with a PSF window that holds the blur (at least 99.8 % of its rays) gives a board contrast of 0.05 to 0.07 on all four designs of #193 (1.00 at its default, S_32x32), as Geometric Image Analysis and RayCrafter do: every chessboard's caption now says so. The achromat's 11 tolerance builds match (RMS wavefront within 4e-7 waves, refocus within 0.10 um): 7 new Match rows.
 **Why:** the 10 degree margin is thin (0.0199 against 0.02), but the tilt predicted about 0.39 there. The 0.0199 is not left over from the anomaly: RayCrafter, laid out as a Huygens MTF is, is within 0.007 of Zemax's Huygens MTF on the plane, so Zemax's FFT MTF is the one apart there, and most of the row's 0.0146 is Zemax's own (`causes.json`: #264 is now kind `zemax`). Shown on one surface (R -40 mm, conic -1, with a fourth-order term); a sphere was not run, and what Zemax's Huygens MTF does on a curved surface is still not known. The first Image Simulation runs are in `superseded/2026-12-22_image_simulation_settings_changed/`.
+
+## 2026-12-25: Settled issues are closed, and minor ones are asked about first
+**Decision (operator):** an `Explained` issue is closed once its page gives the cause. A very minor
+problem gets one issue labelled `question` and `minor`, and nobody works on it until the human has
+chosen between fixing and closing it.
+**Why:** the list stayed near 50 open issues for weeks, though more were closed than opened:
+settled ones stayed open, and small finds became issues of their own.
