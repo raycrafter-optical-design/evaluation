@@ -29,8 +29,13 @@ This module works that number out from Zemax's committed output only (no RayCraf
 The number is given only where the checks hold, else the reason (``not_computed``): one
 wavelength in Zemax's Huygens PSF and an OPD fan at it; both fans, and both halves of each, the
 same (the field is round the axis); Zemax's Wavefront Map, at every point with light, the fitted
-fan (so the wavefront has no other term); and its light a centred disc. Nothing here decides a
-verdict: ``pages/diffraction_rows.py`` does.
+fan (so the wavefront has no other term); its light a centred disc; and every ray Zemax traced
+at the field (``rays_at_image.csv``) either through or stopped by an aperture, none it could not
+trace (``ErrorCode``): where rays are lost, the edge of the light is where Zemax's trace breaks
+down, not a rim its OPD describes (evaluation #294). These are the guards proposed for the
+off-axis fields on raycrafter #465, as they apply on the axis: a field cut by a round aperture is
+still a centred disc, whose rim is integrated to; Zemax's fit to its wavefront is checked by its
+own map. Nothing here decides a verdict: ``pages/diffraction_rows.py`` does.
 """
 
 from __future__ import annotations
@@ -58,9 +63,11 @@ FAN_SYMMETRY_WAVES = 1e-6
 FIT_WAVES = 1e-4
 FIT_DEGREE = 12
 # Zemax's Wavefront Map agrees with the fitted fan to this (waves) at every point with light,
-# after its piston: 0.002 waves of another term would move a Strehl ratio by under (2 pi 0.002)^2,
-# 1.6e-4. A larger departure means the wavefront is not the fan's alone (a decentred part).
-MAP_WAVES = 2e-3
+# after its piston: 0.001 waves of another term would move a Strehl ratio by under (2 pi 0.001)^2,
+# 4e-5 (the limit raycrafter #465's review set on Zemax's Zernike fit). A larger departure means
+# the wavefront is not the fan's alone (a decentred part). On every on-axis folder with a value
+# the departure is at most 1.4e-6 waves (2026-12-25).
+MAP_WAVES = 1e-3
 QUADRATURE_POINTS = 1000
 SEARCH_POINTS = 800
 
@@ -204,6 +211,33 @@ def rim_of_light(map_grid: np.ndarray) -> tuple[float, float] | None:
     return farthest_lit, nearest_dark
 
 
+def rays_zemax_could_not_trace(details: Path) -> int | None:
+    """How many of Zemax's rays at the on-axis field (``rays_at_image.csv`` beside the field's
+    folder, the rows whose field point is 0, 0) carry an ``ErrorCode``: rays it could not trace
+    (a missed surface, total internal reflection), not rays an aperture stops. None where there
+    is no such file."""
+    path = details.parent / "rays_at_image.csv"
+    if not path.exists():
+        return None
+    rows = zemax.read_table(path)
+    if not rows:
+        return None
+    # the field point's columns are field_x_deg / field_y_deg or field_x_mm / field_y_mm
+    x_key = next(key for key in rows[0] if key.startswith("field_x"))
+    y_key = next(key for key in rows[0] if key.startswith("field_y"))
+    on_axis = [row for row in rows if row[x_key] == 0 and row[y_key] == 0]
+    return sum(1 for row in on_axis if row["ErrorCode"] != 0)
+
+
+def system_description(details: Path) -> dict | None:
+    """The run's ``system.json``: beside the field's folder, or one folder up (a configuration's
+    folder); None if there is none."""
+    for folder in (details.parent, details.parent.parent):
+        if (folder / "system.json").exists():
+            return json.loads((folder / "system.json").read_text(encoding="utf-8"))
+    return None
+
+
 def amplitude_of(description: dict) -> Callable[[np.ndarray], np.ndarray]:
     """The amplitude across Zemax's normalised pupil: the square root of
     ``zemax_reference.apodization_intensity`` (exp(-G ρ²) for a Gaussian of factor G)."""
@@ -275,7 +309,15 @@ def converged_axial_strehl(details: Path) -> dict:
             f"Zemax's Wavefront Map departs from its OPD fan by {np.max(np.abs(departure)):.1e} "
             "waves: the wavefront is not the fan's alone"
         )
-    description = json.loads((details.parent / "system.json").read_text(encoding="utf-8"))
+    lost = rays_zemax_could_not_trace(details)
+    if lost:
+        return refused(
+            f"Zemax could not trace {lost} of its rays at this field (ErrorCode): the edge of "
+            "its light is not a rim its OPD describes (evaluation #294)"
+        )
+    description = system_description(details)
+    if description is None:
+        return refused("no system.json for this run")
     try:
         amplitude = amplitude_of(description)
         amplitude(np.array([0.5]))

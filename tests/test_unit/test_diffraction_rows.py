@@ -419,7 +419,10 @@ def test_the_converged_value_is_not_the_reference_where_the_rim_is_not_known_wel
     # cut_cone_object_point: the Strehl ratio moves 0.0097 between the bounds on its rim
     cut = converged_field(0.174, 0.1749, 0.1809, spread=0.0097)
     (row,) = strehl_rows([cut], ["0 deg"], "note")
-    assert row["result"] == "match" and "converged" not in row["note"]  # Huygens, as before
+    assert row["result"] == "match"  # against Huygens, as before
+    # the row says which reference the axis used, and why not the converged value
+    assert "against Zemax's Huygens figure" in summary_of(row["note"])
+    assert "0.1809, is not used" in row["note"] and "moves by 0.0097" in row["note"]
     assert (
         strehl_rows([converged_field(0.174, 0.1749, 0.1809, spread=0.002)], ["0"], "n")[0]["result"]
         == "partial"
@@ -462,3 +465,21 @@ def test_the_equal_amplitude_note_says_not_only_where_the_numbers_differ():
     (row,) = strehl_rows(fields, ["0 deg"], "note")
     assert "0 deg: 0.0326 from Zemax's, the same as it is" in row["note"]
     assert "not 0.0326" not in row["note"]
+
+
+def test_an_axis_with_no_converged_value_says_why_under_more_detail_only():
+    # scan_system_SL50_TL200_Cousa: Zemax could not trace 162 of its rays on the axis (#294)
+    field = {
+        "zemax": 0.201,
+        "raycrafter": 0.2336,
+        "raycrafter_equal_amplitude": 0.2336,
+        "zemax_converged_not_computed": "Zemax could not trace 162 of its rays at this field",
+    }
+    (row,) = strehl_rows([field], ["0 deg"], "note")
+    assert summary_of(row["note"]).startswith("note")
+    assert "Huygens figure" not in summary_of(row["note"])  # nothing new to see: as before
+    assert "reference is Zemax's Huygens figure, 0.201" in row["note"]
+    assert "could not trace 162" in row["note"]
+    # off the axis nothing was tried, so nothing is said
+    (row,) = strehl_rows([{"zemax": 0.5, "raycrafter": 0.5}], ["2 deg"], "note")
+    assert row["note"] == "note"

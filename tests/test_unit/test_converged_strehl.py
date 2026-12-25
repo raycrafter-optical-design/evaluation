@@ -141,3 +141,26 @@ def test_no_converged_value_off_the_axis(tmp_path):
     moved = details.with_name("field_+2_deg")
     details.rename(moved)
     assert converged_axial_strehl(moved) == {"zemax_converged_not_computed": "not on the axis"}
+
+
+def test_no_converged_value_where_zemax_could_not_trace_rays_of_the_field(tmp_path):
+    # scan_system_SL50_TL200_Cousa: 162 of Zemax's 331 rays on the axis carry an ErrorCode, so
+    # the edge of its light is where its trace breaks down, not a rim (evaluation #294)
+    details = zemax_output(tmp_path / "lost", lambda rho: 0.2 * rho**2)
+    header = "field,field_x_deg,field_y_deg,px,py,X,Y,Z,L,M,N,opd,ErrorCode,vignetteCode"
+    rays = [header, "1,0,0,0,0,0,0,0,0,0,1,0,0,0", "1,0,0,1,0,0,0,0,0,0,1,0,2,0"]
+    rays.append("2,0,1,1,0,0,0,0,0,0,1,0,6,0")  # another field's lost ray does not count
+    (details.parent / "rays_at_image.csv").write_text("\n".join(rays) + "\n", encoding="utf-8")
+    result = converged_axial_strehl(details)
+    assert "could not trace 1 of its rays" in result["zemax_converged_not_computed"]
+    # a ray stopped by an aperture (vignetteCode) is not lost: the rim is integrated to
+    rays[2] = "1,0,0,1,0,0,0,0,0,0,1,0,0,3"
+    stopped = zemax_output(tmp_path / "stopped", lambda rho: 0.2 * rho**2)
+    (stopped.parent / "rays_at_image.csv").write_text("\n".join(rays) + "\n", encoding="utf-8")
+    assert "zemax_converged_strehl" in converged_axial_strehl(stopped)
+
+
+def test_a_configuration_s_folder_reads_the_run_s_system_json_one_folder_up(tmp_path):
+    details = zemax_output(tmp_path / "run" / "configuration_3", lambda rho: 0.2 * rho**2)
+    (details.parent / "system.json").rename(tmp_path / "run" / "system.json")
+    assert "zemax_converged_strehl" in converged_axial_strehl(details)

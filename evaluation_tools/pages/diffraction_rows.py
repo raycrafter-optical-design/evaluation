@@ -52,6 +52,7 @@ from evaluation_tools.pages.rows import (
     join_notes,
     row,
     status_of,
+    with_detail,
 )
 from evaluation_tools.zemax_spread import strehl_spread
 
@@ -420,10 +421,15 @@ def strehl_fails(strehl: dict) -> bool:
 
 
 # ------------------------------------------------------------------------- Strehl ---
-# The converged reference is used only where the rim of a cut pupil is known well enough: the
-# Strehl ratio at the two bounds on the rim (``zemax_converged_rim_spread``) differs by at most
-# half the match limit, so that the reference itself is known to a quarter of it (an uncut pupil:
-# 0). Where it is not, Zemax's Huygens figure stays the reference.
+# The converged reference is used only where the rim of a cut pupil is known well enough. Its
+# rim lies between two points of Zemax's Wavefront Map, and the value is worked out at their
+# middle, so it is uncertain by half of how far it moves between them
+# (``zemax_converged_rim_spread``). That uncertainty must be at most a quarter of the match
+# limit: the 4:1 ratio of a reference's uncertainty to the tolerance it judges by that is usual
+# in calibration. So the spread may be at most half the match limit (an uncut pupil: 0). Where it
+# is larger, Zemax's Huygens figure stays the reference. (Review of PR #311: on the designs of
+# 2026-12-25 the spreads are 0.0021, aperture_in_front_of_source_tilted_beams, used, and 0.0097,
+# cut_cone_object_point, not used.)
 CONVERGED_RIM_SPREAD = tolerances.STREHL.match / 2
 CONVERGED_NOTE = (
     "Axis: against the Strehl ratio converged from Zemax's OPD"
@@ -436,6 +442,33 @@ CONVERGED_NOTE = (
     "the rim of the light of its Wavefront Map, with the file's apodization, read at its largest "
     "value as a Strehl ratio is. Elsewhere the reference is Zemax's Huygens figure."
 )
+# Where a field on the axis keeps Zemax's Huygens figure although a converged value was tried
+HUYGENS_ON_AXIS_NOTE = (
+    "On the axis ({field}) the reference is Zemax's Huygens figure, {huygens:.3f}: {reason}."
+)
+RIM_NOT_PINNED_SUMMARY = (
+    "Axis: against Zemax's Huygens figure, as the rim of its light is not pinned down"
+)
+
+
+def why_not_converged(strehl: dict) -> str | None:
+    """Why an on-axis field keeps Zemax's Huygens figure as its reference: the reason no
+    converged value was worked out, or that its cut rim moves it too far
+    (``CONVERGED_RIM_SPREAD``); None where the converged value is the reference, or where none
+    was tried (off the axis)."""
+    if "zemax" not in strehl or converged_reference(strehl) is not None:
+        return None
+    if "zemax_converged_not_computed" in strehl:
+        reason = strehl["zemax_converged_not_computed"]
+        return f"no value converged from its OPD was worked out, as {reason}"
+    spread = strehl.get("zemax_converged_rim_spread")
+    if spread is None:
+        return None
+    return (
+        f"the value converged from its OPD, {strehl['zemax_converged_strehl']:.4f}, is not used, "
+        "as the rim of its cut pupil lies between two points of its Wavefront Map and the value "
+        f"moves by {spread:.4f} between them, more than half the match limit (evaluation #287)"
+    )
 
 
 def converged_reference(strehl: dict) -> float | None:
@@ -468,16 +501,32 @@ def left_out_as_inconsistent(strehl: dict) -> bool:
 
 
 def converged_note(scored: list[dict], field_names: list[str]) -> str:
-    """The note that says where the reference is the converged value, with both numbers; empty
-    where no field is scored against it."""
+    """The note that says which reference each field is scored against: where it is the
+    converged value, with both numbers; where an on-axis field keeps Zemax's Huygens figure, why
+    (``why_not_converged``). Empty where every field is against Zemax's Huygens figure and none
+    on the axis tried another."""
     chosen = [i for i, entry in enumerate(scored) if entry.get("reference") == "converged"]
-    if not chosen:
-        return ""
-    return CONVERGED_NOTE.format(
-        fields=", ".join(field_names[i] for i in chosen),
-        converged=", ".join(f"{scored[i]['zemax']:.4f}" for i in chosen),
-        huygens=", ".join(f"{scored[i]['zemax_huygens']:.3f}" for i in chosen),
-    )
+    kept = [(i, why_not_converged(entry)) for i, entry in enumerate(scored)]
+    kept_notes = [
+        HUYGENS_ON_AXIS_NOTE.format(field=field_names[i], huygens=scored[i]["zemax"], reason=reason)
+        for i, reason in kept
+        if reason
+    ]
+    notes = []
+    if chosen:
+        notes.append(
+            CONVERGED_NOTE.format(
+                fields=", ".join(field_names[i] for i in chosen),
+                converged=", ".join(f"{scored[i]['zemax']:.4f}" for i in chosen),
+                huygens=", ".join(f"{scored[i]['zemax_huygens']:.3f}" for i in chosen),
+            )
+        )
+    if kept_notes:
+        # Visible only where a converged value exists but its rim is not pinned down
+        pinned = all("zemax_converged_rim_spread" not in scored[i] for i, reason in kept if reason)
+        summary = "" if pinned or chosen else RIM_NOT_PINNED_SUMMARY
+        notes.append(with_detail(summary, " ".join(kept_notes)))
+    return join_notes(*notes) if notes else ""
 
 
 def strehl_is_inconsistent(strehl: dict) -> bool:
