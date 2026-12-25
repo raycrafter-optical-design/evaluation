@@ -2,9 +2,7 @@
  "_how": "Numbers in a design's hand-written text that no analysis file or table cell of the design holds, by design, each with the reason. test_design_prose.py fails for any other such number (it is probably stale) and for an entry that is no longer needed.",
  "SMOD4.5": {
   "493": "z of the fold mirror in the layout figure's caption: read off Zemax's file",
-  "2026": "OpticStudio's release year in the page's text, a name",
-  "0.043": "the phase's share of the Strehl ratio's difference at 10 deg (0.4035 to 0.3608), worked out from Zemax's own rays (raycrafter #199 and its independent review); no analysis file holds it",
-  "0.037": "the pupil weight's share of the Strehl ratio's difference at 10 deg (0.3608 to 0.3237), worked out from Zemax's own rays (raycrafter #199 and its independent review); no analysis file holds it"
+  "2026": "OpticStudio's release year in the page's text, a name"
  },
  "US005899585_Example01P": {
   "47.5": "the earlier scan cut's result, quoted as history of why the cut moved (evaluation #72)",
@@ -41,9 +39,7 @@
   "0.31": "pixel size of Zemax's Huygens MTF run, from Zemax's run settings and output",
   "512": "samples of Zemax's Huygens MTF run, from Zemax's run settings and output",
   "6.3": "frequency step of Zemax's Huygens MTF run, worked out from its window",
-  "0.057": "Zemax's Huygens MTF at 1 deg against the MTF worked out from Zemax's own rays (raycrafter #199 and its independent review); no analysis file holds it",
-  "0.052": "Zemax's FFT MTF at 1 deg against the MTF worked out from Zemax's own rays (raycrafter #199 and its independent review); no analysis file holds it",
-  "0.001": "RayCrafter's MTF against the MTF worked out from Zemax's own rays (raycrafter #199 and its independent review); no analysis file holds it"
+  "0.057": "Zemax's Huygens MTF at 1 deg against the MTF worked out from Zemax's own rays (raycrafter #199 and its independent review); no analysis file holds it"
  },
  "asphere_Edmund67248": {
   "512": "samples of Zemax's Huygens MTF run, from Zemax's run settings and output",
@@ -72,9 +68,7 @@
  },
  "fold_periscope_clipping_mirror": {
   "0.157": "Zemax's Huygens Strehl of fold_clipping_mirror (one mirror), a number of another design",
-  "0.0054": "Zemax's MTF against the MTF worked out from Zemax's own rays and OPD (evaluation #312 and its independent review); no analysis file holds it",
-  "0.051": "Zemax's MTF against the MTF worked out from Zemax's own rays and OPD (evaluation #312 and its independent review); no analysis file holds it",
-  "0.0008": "RayCrafter's MTF against the MTF worked out from Zemax's own rays and OPD (evaluation #312 and its independent review); no analysis file holds it"
+  "0.0054": "Zemax's MTF against the MTF worked out from Zemax's own rays and OPD (evaluation #312 and its independent review); no analysis file holds it"
  },
  "ideal_lens_behind_aberrated_singlet": {
   "0.68": "the per-ray phase before raycrafter #233 (third field), quoted as history of the fix",
@@ -124,9 +118,7 @@
   "0.967": "the light per image area at 12.8 deg, worked out from the chief rays of Zemax's field_scan.csv (zemax_analyses.md, evaluation #194)",
   "0.966": "Zemax's Relative Illumination over its value on the axis, Zemax_reference_output/relative_illumination/ray_density_200_curves.csv (evaluation #194)",
   "0.987": "Zemax's Relative Illumination over its value on the axis, Zemax_reference_output/relative_illumination/ray_density_200_curves.csv (evaluation #194)",
-  "0.988": "the light per image area, worked out from the chief rays of Zemax's field_scan.csv (zemax_analyses.md, evaluation #194)",
-  "0.0056": "Zemax's MTF against the MTF worked out from Zemax's own rays and OPD (evaluation #312 and its independent review); no analysis file holds it",
-  "0.0011": "RayCrafter's MTF against the MTF worked out from Zemax's own rays and OPD (evaluation #312 and its independent review); no analysis file holds it"
+  "0.988": "the light per image area, worked out from the chief rays of Zemax's field_scan.csv (zemax_analyses.md, evaluation #194)"
  },
  "US02158507-1": {
   "7.09e-4": "the largest difference in ray slope at the image (L/N, M/N in rays_at_image.csv) between Zemax's two runs, own_fields and own_fields_ray_aiming_off: what real aiming changes in Zemax (evaluation #235, raycrafter #572)",
@@ -163,8 +155,7 @@
  "curved_mirror_sphere_f5": {
   "0.948": "the transfer of Zemax's own rays at 0.5 degrees, tangential, 1 cycle/mm, worked out for evaluation #253 (Zemax's own rays_at_image.csv fitted in the pupil and integrated over it); no analysis file holds it",
   "0.935": "Zemax's Geometric MTF as its geometric_mtf.txt prints it at that frequency, beside the transfer of its own rays (evaluation #256) (0.9345 at 0.5 degrees, tangential, 1 cycle/mm)",
-  "0.0051": "Zemax's plotted FFT MTF against the MTF worked out for evaluation #265 from Zemax's own rays and OPD (its independent review of 2026-12-25); no analysis file holds it",
-  "0.0049": "Zemax's plotted FFT MTF against the MTF worked out for evaluation #265 from Zemax's own rays and OPD (its independent review of 2026-12-25); no analysis file holds it"
+  "0.0051": "Zemax's plotted FFT MTF against the MTF worked out for evaluation #265 from Zemax's own rays and OPD (its independent review of 2026-12-25); no analysis file holds it"
  },
  "oap_built_90deg": {
   "0.078": "Zemax's Geometric MTF at 1 degree, sagittal, 3 cycles/mm (geometric_mtf.txt), beside the transfer of its own rays (evaluation #256)",
@@ -197,65 +188,27 @@
  "fold_periscope": {
   "17.8": "cycles/mm, the frequency the pass rule of raycrafter #581 reads",
   "0.711": "the share of the light the rim passes, from the review of evaluation #266 (zemax_analyses.md)",
-  "0.096": "Strehl ratio at 2 deg, worked out from Zemax's own rays with the light conserved (independent review of evaluation #266); no analysis file holds it",
-  "0.095": "RayCrafter's Strehl ratio at 2 deg since raycrafter #580 (its handoff: 0.0949)",
-  "0.0024": "RayCrafter's MTF at 2 deg against the MTF worked out from Zemax's own rays with the light conserved (independent review of evaluation #266); no analysis file holds it",
   "0.0165": "Zemax's Huygens MTF at 2 deg against the MTF worked out from Zemax's own rays with the light conserved (independent review of evaluation #266); no analysis file holds it",
   "0.098": "as 0.096, with the rim's own diffraction (raycrafter #581)"
  },
  "hubble_original": {
-  "0.0088": "Zemax's Huygens MTF against the MTF worked out for evaluation #265 from Zemax's own rays and OPD (its independent review of 2026-12-25); no analysis file holds it",
   "0.0076": "Zemax's Huygens MTF against the MTF worked out for evaluation #265 from Zemax's own rays and OPD (its independent review of 2026-12-25); no analysis file holds it"
- },
- "newtonian_200mm_f5": {
-  "0.0068": "Zemax's Huygens MTF against the MTF worked out for evaluation #265 from Zemax's own rays and OPD (its independent review of 2026-12-25); no analysis file holds it",
-  "0.0043": "Zemax's Huygens MTF against the MTF worked out for evaluation #265 from Zemax's own rays and OPD (its independent review of 2026-12-25); no analysis file holds it",
-  "0.0076": "Zemax's Huygens MTF against the MTF worked out for evaluation #265 from Zemax's own rays and OPD (its independent review of 2026-12-25); no analysis file holds it"
- },
- "newtonian_200mm_f5_spider_45deg": {
-  "0.0068": "Zemax's Huygens MTF against the MTF worked out for evaluation #265 from Zemax's own rays and OPD (its independent review of 2026-12-25); no analysis file holds it",
-  "0.0043": "Zemax's Huygens MTF against the MTF worked out for evaluation #265 from Zemax's own rays and OPD (its independent review of 2026-12-25); no analysis file holds it",
-  "0.0076": "Zemax's Huygens MTF against the MTF worked out for evaluation #265 from Zemax's own rays and OPD (its independent review of 2026-12-25); no analysis file holds it"
- },
- "rectangular_aperture_and_block": {
-  "0.0085": "Zemax's MTF against the MTF worked out from Zemax's own rays and OPD (evaluation #312 and its independent review); no analysis file holds it",
-  "0.004": "RayCrafter's MTF against the MTF worked out from Zemax's own rays and OPD (evaluation #312 and its independent review); no analysis file holds it"
  },
  "sct_8in_flat_secondary": {
-  "0.0074": "Zemax's MTF against the MTF worked out from Zemax's own rays and OPD (evaluation #312 and its independent review); no analysis file holds it",
-  "0.0032": "RayCrafter's MTF against the MTF worked out from Zemax's own rays and OPD (evaluation #312 and its independent review); no analysis file holds it"
- },
- "cube_source_on_entry_face_in_water_filled_stop": {
-  "0.0008": "RayCrafter's MTF against the MTF worked out from Zemax's own rays and OPD (evaluation #312 and its independent review); no analysis file holds it"
+  "0.0074": "Zemax's MTF against the MTF worked out from Zemax's own rays and OPD (evaluation #312 and its independent review); no analysis file holds it"
  },
  "evaluation_plane_stop_behind": {
-  "0.0082": "Zemax's MTF against the MTF worked out from Zemax's own rays and OPD (evaluation #312 and its independent review); no analysis file holds it",
-  "0.0007": "RayCrafter's MTF against the MTF worked out from Zemax's own rays and OPD (evaluation #312 and its independent review); no analysis file holds it",
-  "0.0054": "Zemax's POP against the MTF worked out from Zemax's own rays and OPD (evaluation #312 and its independent review); no analysis file holds it"
+  "0.0082": "Zemax's MTF against the MTF worked out from Zemax's own rays and OPD (evaluation #312 and its independent review); no analysis file holds it"
  },
  "finite_object_distortion": {
-  "0.0056": "Zemax's MTF against the MTF worked out from Zemax's own rays and OPD (evaluation #312 and its independent review); no analysis file holds it",
-  "0.0124": "Zemax's MTF against the MTF worked out from Zemax's own rays and OPD (evaluation #312 and its independent review); no analysis file holds it",
-  "0.001": "RayCrafter's MTF against the MTF worked out from Zemax's own rays and OPD (evaluation #312 and its independent review); no analysis file holds it"
+  "0.0124": "Zemax's MTF against the MTF worked out from Zemax's own rays and OPD (evaluation #312 and its independent review); no analysis file holds it"
  },
  "fold_out_of_plane": {
-  "0.096": "Strehl ratio at 2 deg, worked out from Zemax's own rays with the light conserved (independent review of evaluation #266); no analysis file holds it",
-  "0.095": "RayCrafter's Strehl ratio at 2 deg since raycrafter #580 (its handoff: 0.0949)",
-  "0.0024": "RayCrafter's MTF at 2 deg against the MTF worked out from Zemax's own rays with the light conserved (independent review of evaluation #266); no analysis file holds it",
   "0.0165": "Zemax's Huygens MTF at 2 deg against the MTF worked out from Zemax's own rays with the light conserved (independent review of evaluation #266); no analysis file holds it"
  },
  "double_pass_relay_1300nm": {
   "331": "the rays Zemax traced in each configuration (rays_at_image.csv)",
-  "1e-6": "mm, the largest distance between RayCrafter's and Zemax's rays at the image, both configurations (evaluation #5)",
   "3.76": "mm, twice the largest ray height at the image in Zemax's run (own_fields_configurations/rays_at_image.csv: 1.8798 and 1.8036 mm)",
   "3.61": "mm, twice the largest ray height at the image in Zemax's run (own_fields_configurations/rays_at_image.csv: 1.8798 and 1.8036 mm)"
- },
- "seidel_ideal_stop_then_singlet": {
-  "0.0062": "Zemax's Huygens MTF against the MTF worked out from Zemax's own rays (independent review of evaluation #266); no analysis file holds it",
-  "0.0096": "Zemax's Huygens MTF against the MTF worked out from Zemax's own rays (independent review of evaluation #266); no analysis file holds it",
-  "0.0015": "Zemax's FFT MTF against the MTF worked out from Zemax's own rays (independent review of evaluation #266); no analysis file holds it",
-  "0.0072": "Zemax's FFT MTF against the MTF worked out from Zemax's own rays (independent review of evaluation #266); no analysis file holds it",
-  "0.0005": "RayCrafter's MTF against the MTF worked out from Zemax's own rays (independent review of evaluation #266); no analysis file holds it",
-  "2e-11": "waves RMS, the phase from Zemax's ray directions against its OPD (independent review of evaluation #266)"
  }
 }
