@@ -10,12 +10,12 @@ that exists, and changes nothing else there.
 
 Opt-in, in a design's ``zemax_analyses.json`` (run with ``--only relative_illumination``)::
 
-    "relative_illumination": {"ray_densities": [50, 200], "field_density": 49, "reason": "..."}
+    "relative_illumination": {"ray_densities": [50, 100, 200], "field_density": 49, "reason": "..."}
 
 ``ray_densities``
     Rays across the pupil, one analysis for each. Zemax counts rays on a square grid: at 50 its
-    curve for twinkle_collection is uneven by about 0.01. Two densities show how much of a
-    difference is that.
+    curve for twinkle_collection is uneven by about 0.01, so the finer ones are read, and two
+    that agree show that they are fine enough.
 ``field_density``
     The number of steps from the axis to the largest field.
 
@@ -25,7 +25,8 @@ analysis), and ``relative_illumination_run.json`` with the settings Zemax held, 
 NOT YET RUN IN ZEMAX: written on 2026-12-25 without OpticStudio at hand. The analysis and its
 ``RayDensity`` and ``FieldDensity`` ran on twinkle_collection; the other names are ZOSPy 2.2.0's
 (``IAS_RelativeIllumination`` in its stubs). The largest ray density OpticStudio takes is not known:
-one it does not hold fails alone, and the others are still written.
+one it does not hold, or refuses with an error, fails alone (the record has its message), and the
+others are still written.
 """
 
 from __future__ import annotations
@@ -91,6 +92,9 @@ def run_one_density(
         record["data_series"] = int(results.NumberOfDataSeries)
         if not record["data_series"]:
             raise RuntimeError(f"{relative}: Zemax gave no curve")
+    except Exception as error:
+        record["error"] = str(error)  # a refused setting raises before ``held`` is recorded
+        raise
     finally:
         analysis.Close()
 

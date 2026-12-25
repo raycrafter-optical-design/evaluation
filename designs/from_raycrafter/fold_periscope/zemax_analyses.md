@@ -68,6 +68,9 @@ Expected at the image: a pixel near 2 um and a window near 4 mm (at least 1 mm i
 | T, a sharp edge on the exit pupil | 0.124 | 0.084 | **0.042** | **0.016** | 0.014 |
 | S, either model (within 0.003) | 0.340 | 0.120 | 0.084 | 0.053 | 0.046 |
 
+A second model, written from scratch in the review of evaluation #317, gives every number within 0.001. Cutting the rim in
+steps as coarse as POP's grid there (about 27 um) moves none by more than 0.0003, so these settings can tell the two rows apart.
+
 **First, is the run usable?** All of: no failed step; the window at least 1 mm; the power in the image 0.71 (within 0.02) of
 the beam's (pi x 2.0^2 mm^2), as the rim passes 0.711 of the light (1.00 means POP ignored the rim, and the run says
 nothing); S within 0.01 of its row at all five frequencies.

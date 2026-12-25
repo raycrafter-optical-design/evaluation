@@ -47,10 +47,12 @@ def test_the_designs_ask_for_it(design):
 
 
 class FakeSettings:
-    """An analysis's settings; ``RayDensity`` above ``largest`` is not taken."""
+    """An analysis's settings; ``RayDensity`` above ``largest`` is cut to it, or raises an error
+    (``refuses``)."""
 
-    def __init__(self, largest):
+    def __init__(self, largest, refuses=False):
         self.largest = largest
+        self.refuses = refuses
         self.density = 10
         self.FieldDensity = 10
         self.UsePolarization = True
@@ -69,10 +71,12 @@ class FakeSettings:
 
     @RayDensity.setter
     def RayDensity(self, value):
+        if self.refuses and value > self.largest:
+            raise ValueError("value is out of range")
         self.density = min(value, self.largest)
 
 
-def fake_run(tmp_path, monkeypatch, largest=1000, series=1):
+def fake_run(tmp_path, monkeypatch, largest=1000, series=1, refuses=False):
     """A ``Run`` whose OpticStudio gives one curve; the windows opened are in ``run.windows``."""
     monkeypatch.setattr(step, "require_okay", lambda run, name: None)
     monkeypatch.setattr(step, "write_text", lambda run, relative, results: run.path(relative))
@@ -81,7 +85,7 @@ def fake_run(tmp_path, monkeypatch, largest=1000, series=1):
 
     def new_analysis(kind):
         assert kind == "RelativeIllumination"
-        settings = FakeSettings(largest)
+        settings = FakeSettings(largest, refuses)
         results = SimpleNamespace(NumberOfMessages=0, NumberOfDataSeries=series)
         window = SimpleNamespace(
             settings=settings,
@@ -131,6 +135,16 @@ def test_a_density_zemax_does_not_hold_fails_alone(tmp_path, monkeypatch):
     assert run.failed == ["relative_illumination/ray_density_200"]
     record = record_of(tmp_path)
     assert record["per_density"]["200"]["held"]["RayDensity"] == 100
+    assert record["per_density"]["50"]["data_series"] == 1
+
+
+def test_a_density_zemax_refuses_with_an_error_fails_alone_and_is_explained(tmp_path, monkeypatch):
+    run = fake_run(tmp_path, monkeypatch, largest=100, refuses=True)
+    step.do_relative_illumination(run)
+    assert run.failed == ["relative_illumination/ray_density_200"]
+    assert all(window.closed for window in run.windows)
+    record = record_of(tmp_path)
+    assert record["per_density"]["200"] == {"error": "value is out of range"}
     assert record["per_density"]["50"]["data_series"] == 1
 
 

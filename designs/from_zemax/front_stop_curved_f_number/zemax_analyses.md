@@ -44,5 +44,5 @@ answer. **A valid run** has no failed step, `status` empty or "Okay" in both `sy
 field, and `UNFILLED` with aiming off. Otherwise the aiming-on numbers say nothing.
 
 **REAL (pass):** RayCrafter dev is right; nothing to change. **UNFILLED** or **PARAXIAL:** the import's rule must not be used
-for an F/# (reopen raycrafter #572). **WORKING:** RayCrafter and Optiland give a file with an F/# and a finite object too
+for an F/# (raycrafter #572). **WORKING:** RayCrafter and Optiland give a file with an F/# and a finite object too
 narrow a pupil: a new issue, for both; aiming off then reads `none`, as its answer here has the infinite-conjugate pupil.

@@ -69,10 +69,12 @@ for real lenses. The pictures are the white squares on the diagonal against the 
 At 20 degrees 0.80 of the pupil gets through (committed rays), so A predicts about 0.73 there; RayCrafter's picture
 has it cut a little at 17.7 degrees too, so A is below 0.937 there.
 
-**A usable run:** `status` empty or "Okay" and nothing in `failed` in `relative_illumination_run.json`, and the curves at 50 and
-200 rays across within 0.01 of each other. If Zemax does not hold 200, that one fails alone; then read the 50 curve as an
-average over a degree. Zemax scales its curve to its largest value: divide by its value on the axis (`Rel. Ill` against
-`Y Field` in `ray_density_200_curves.csv`).
+**A usable run:** `status` empty or "Okay" and nothing in `failed` in `relative_illumination_run.json`, and the curves at 100 and
+200 rays across within 0.005 of each other at the angles read. The 50-ray curve is only the density known to run: Zemax's count of
+rays makes it uneven by about 0.01 (twinkle_collection), too coarse to judge by. If Zemax refuses 200, that one fails alone; then
+read the 100 curve, averaged over a degree. Zemax scales its curve to its largest value: divide by its value on the axis (`Rel. Ill`
+against `Y Field` in `ray_density_200_curves.csv`). The beam is Gaussian in the file (apodization factor 1), which the numbers above
+leave out: it moves them by 0.001 at most.
 
 **Within 0.010 of A at 7.8, 12.8 and 14.14 degrees (predicted):** Zemax's own relative illumination agrees with RayCrafter's, and the
 extra darkening at mid-field is made by its Image Simulation: that part of #194 is Zemax's. **Within 0.010 of its Image

@@ -38,4 +38,4 @@ answer. **A valid run** has no failed step, `status` empty or "Okay" in both `sy
 field, and `SAME` with aiming off. Otherwise the aiming-on numbers say nothing.
 
 **Pass:** `SAME` with aiming on and off: nothing to change, and the note stands. **none** with aiming on and `SAME` with it
-off: Zemax's aiming does change a flat front, the note is wrong, and raycrafter #572 is reopened with these numbers.
+off: Zemax's aiming does change a flat front, the note is wrong, and must be corrected (raycrafter #572).

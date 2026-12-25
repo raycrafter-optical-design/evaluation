@@ -95,10 +95,12 @@ A and B are equal for real lenses. They differ here because the scan engine's tw
 which map tangents of angles and do not keep the light's solid angle times area. A is the likelier: on `twinkle_collection`
 Zemax's printed relative illumination is exactly 1 / (its Effective F/#)^2, a solid angle at the image.
 
-**A usable run:** `status` empty or "Okay" and nothing in `failed` in `relative_illumination_run.json`, and the curves at 50 and
-200 rays across within 0.01 of each other. If Zemax does not hold 200, that one fails alone; then read the 50 curve as an
-average over a degree. Zemax scales its curve to its largest value: divide by its value on the axis (`Rel. Ill` against
-`Y Field` in `ray_density_200_curves.csv`).
+**A usable run:** `status` empty or "Okay" and nothing in `failed` in `relative_illumination_run.json`, and the curves at 100 and
+200 rays across within 0.005 of each other at the angles read. The 50-ray curve is only the density known to run: Zemax's count of
+rays makes it uneven by about 0.01 (twinkle_collection), too coarse to judge by. If Zemax refuses 200, that one fails alone; then
+read the 100 curve, averaged over a degree. Zemax scales its curve to its largest value: divide by its value on the axis (`Rel. Ill`
+against `Y Field` in `ray_density_200_curves.csv`). The beam is Gaussian in the file (apodization factor 1), which the numbers above
+leave out: it moves them by 0.001 at most.
 
 **Within 0.008 of A:** Zemax's flat picture is its own rule applied to ideal lenses, not a fault of RayCrafter's: #194's remainder
 here is `Explained`. **Within 0.008 of B:** Zemax agrees with RayCrafter, and its flat picture is only its 29 grey levels: also

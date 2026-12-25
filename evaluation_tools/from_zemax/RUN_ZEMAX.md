@@ -734,6 +734,6 @@ uv run make_zemax_reference.py cousa_with_paraxial_scan_engine FTH100-1064 --onl
   on any machine, `uv run python -m evaluation_tools.from_zemax.front_stop_fill` says which.
 - `fold_periscope --only pop` (raycrafter #581): POP of field 2, 2048 points; about 20 MB is written. The step has run before.
 - `--only relative_illumination` (evaluation #194): **a new step, not yet run in Zemax**. It reads Zemax's status, traces five
-  rays, then runs Relative Illumination at 50 and at 200 rays across the pupil, each setting read back. A density
-  OpticStudio does not take fails alone (`relative_illumination_run.json` says what it held). Both designs need the vendor
+  rays, then runs Relative Illumination at 50, 100 and 200 rays across the pupil, each setting read back. A density
+  OpticStudio does not take fails alone (`relative_illumination_run.json` says what it held, or its error). Both designs need the vendor
   files their earlier runs used (`designs/blackbox/Cousa/vendor/`, `designs/blackbox/FTH100-1064/vendor/`).
