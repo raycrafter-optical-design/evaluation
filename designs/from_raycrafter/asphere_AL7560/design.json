@@ -13,15 +13,15 @@
  "wavelengths_um": [
   0.5876
  ],
- "lede": "The asphere AL7560, exported by RayCrafter and traced by Zemax. The surfaces are read as written. Rays, RMS spot radius and field curvature match. Not all matches: the MTF on the axis differs by 0.016. The RMS wavefront now matches. The geometric MTF is within 0.0147 of Zemax's re-run (Partial; the 0.03 pass holds).",
+ "lede": "The asphere AL7560, exported by RayCrafter and traced by Zemax. The surfaces are read as written. Rays, RMS spot radius and field curvature match. Not all matches: the MTF on the axis differs by 0.016. The RMS wavefront now matches. The geometric MTF is within 0.0190 of Zemax's re-run, which reads low at its first step (Partial; the 0.03 pass holds; evaluation #256).",
  "findings": [
   "RMS wavefront of a strongly aberrated image: RayCrafter now measures the phase about a sphere at the exit pupil, as Zemax does (<a href=\"https://github.com/raycrafter-optical-design/raycrafter/issues/199\">raycrafter #199</a>), so the two agree to within the match threshold of 0.001 waves, at Zemax's 6.57 waves at the largest field (the row was Partial with the pupil sum over a square grid; RayCrafter now integrates over polar Gauss-Legendre points, <a href=\\\"https://github.com/raycrafter-optical-design/raycrafter/issues/271\\\">raycrafter #271</a>)."
  ],
  "not_working": [
   {
    "what": "RayCrafter: geometric MTF (Partial).",
-   "cause": "RayCrafter's geometric MTF is within 0.0147 of Zemax's re-run Geometric MTF at 1 degree (0.0058 on the axis), at Zemax's own frequencies: inside the 0.03 pass, over the 0.005 match limit. Not located (<a href=\"https://github.com/raycrafter-optical-design/evaluation/issues/253\">evaluation #253</a>).",
-   "ref": "evaluation #253",
+   "cause": "Zemax's Geometric MTF reads low at its first step: at 1 degree, tangential, 2 cycles/mm, Zemax's own rays give 0.883, as RayCrafter's do, and Zemax prints 0.864. RayCrafter's transfer at Zemax's frequencies is within 0.0190 of Zemax's (0.0056 on the axis), so the row is Zemax's (<a href=\"https://github.com/raycrafter-optical-design/evaluation/issues/256\">evaluation #256</a>).",
+   "ref": "evaluation #256",
    "rows": {
     "raycrafter": [
      "Geometric MTF, every field"

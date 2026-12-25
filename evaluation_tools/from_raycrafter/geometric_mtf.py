@@ -12,7 +12,8 @@ FFT or Huygens MTF works out, so:
   Zemax's FFT or Huygens MTF (``instead_of_diffraction``);
 * RayCrafter's geometric MTF is compared with Zemax's Geometric MTF where the run has one made
   with "Multiply by diffraction limit", as RayCrafter's is (``geometric_mtf_entry``), at Zemax's
-  own frequencies (``at_zemax_frequencies``, evaluation #256);
+  own frequencies (``at_zemax_frequencies``, evaluation #256), where RayCrafter works it out
+  itself (``asked_at``, evaluation #253) rather than being read between its own points;
 * where RayCrafter gives its geometric MTF and the run has no such Zemax Geometric MTF, the entry
   says why it is not compared (``not_compared``), and the page shows a row with no verdict.
 
@@ -23,6 +24,8 @@ Nothing is worked out here: both programs' numbers are their own. Both compariso
 from __future__ import annotations
 
 import copy
+from collections.abc import Iterator
+from contextlib import contextmanager
 from pathlib import Path
 from typing import TYPE_CHECKING, Any
 
@@ -90,24 +93,68 @@ def multiplied_by_diffraction_limit(settings: dict) -> bool:
     return isinstance(plan, dict) and bool(plan.get("multiply_by_diffraction_limit"))
 
 
+@contextmanager
+def asked_at(frequencies: np.ndarray) -> Iterator[None]:
+    """While open, RayCrafter's geometric MTF is worked out at ``frequencies`` (cycles/mm) in
+    place of its own (evaluation #253).
+
+    ``Bench.mtf(geometric=True)`` chooses its own frequencies (``raycrafter.core.geometric_mtf.
+    frequencies``: 101 from 0 to where the curve has faded) and takes no others. Its transfer,
+    the sum over the rays at each frequency, and the diffraction limit it is multiplied by, are
+    RayCrafter's own at any frequency; only the list of frequencies is swapped here, so nothing
+    is worked out in this repository. Reading RayCrafter's curve between its own points instead
+    was off by up to 0.023 where the curve bends or crosses a null (evaluation #253). This goes
+    once RayCrafter takes the frequencies itself (``Bench.mtf(frequencies=...)``).
+    """
+    from raycrafter.core import mtf as raycrafter_mtf  # only where RayCrafter is installed
+
+    module = raycrafter_mtf.geometric_mtf
+    own = module.frequencies
+    module.frequencies = lambda waves, cutoff, count: np.asarray(frequencies, dtype=float)
+    try:
+        yield
+    finally:
+        module.frequencies = own
+
+
+def zemax_frequencies_within(result: Any, zemax_table: dict) -> np.ndarray:
+    """Zemax's frequencies, of both azimuths, up to the last of RayCrafter's own: past it
+    RayCrafter gives no number (``as_far_as_given``), which is not a difference.
+
+    Parameters
+    ----------
+    result : MtfResult
+        RayCrafter's geometric MTF at its own frequencies, as far as it gives it.
+    zemax_table : dict
+        Zemax's table (``zemax_reference.mtf_text``).
+
+    Returns
+    -------
+    numpy.ndarray
+        The frequencies (cycles/mm), sorted, each once; empty where RayCrafter gives no curve.
+    """
+    frequency = np.asarray(result.frequency, dtype=float)
+    if not frequency.size:
+        return frequency
+    every = np.concatenate([zemax_table[name][0] for name in ("Tangential", "Sagittal")])
+    return np.unique(every[every <= frequency[-1]])
+
+
 def at_zemax_frequencies(result: Any, zemax_table: dict) -> dict[str, Any]:
     """Worst difference of RayCrafter's geometric MTF from Zemax's at Zemax's own frequencies.
 
     The pass rule in each ``zemax_analyses.md`` asks for agreement "at every one of its
     frequencies": the frequencies of Zemax's text output (``geometric_mtf.txt``), not its plot
-    series, which is drawn between them (evaluation #256). RayCrafter's curve is read at each of
-    them by straight lines between its own points. Those points are not always closer together
-    than Zemax's: on the axes RayCrafter's step is about 8 c/mm and Zemax's 0.5 c/mm, so the
-    line between two of RayCrafter's points can miss a feature Zemax resolves. The modulus is
-    read straight across a sign change, so a null is not drawn down to zero, which can move
-    RayCrafter towards Zemax (+0.023 at the off-axis parabola's null). Only Zemax's frequencies
-    up to RayCrafter's last are compared: past it RayCrafter gives no number
-    (``as_far_as_given``), which is not a difference.
+    series, which is drawn between them (evaluation #256). ``result`` is RayCrafter's geometric
+    MTF worked out at those frequencies (``asked_at``, ``zemax_frequencies_within``), so each
+    is compared with RayCrafter's own number there; none is read between two of RayCrafter's
+    points (evaluation #253). A frequency where RayCrafter gives no number (NaN, too few rays
+    for so fine a pattern) is not compared, nor is any of Zemax's beyond ``result``'s last.
 
     Parameters
     ----------
     result : MtfResult
-        RayCrafter's geometric MTF, as far as it gives it.
+        RayCrafter's geometric MTF at Zemax's frequencies.
     zemax_table : dict
         Zemax's table (``zemax_reference.mtf_text``). Zemax prints a signed number; its size is
         the MTF, as RayCrafter's is.
@@ -125,11 +172,32 @@ def at_zemax_frequencies(result: Any, zemax_table: dict) -> dict[str, Any]:
     differences: dict[str, Any] = {}
     for name in ("tangential", "sagittal"):
         zemax_frequency, zemax_values = zemax_table[name.capitalize()]
-        inside = zemax_frequency <= frequency[-1]
-        ours = np.interp(zemax_frequency[inside], frequency, getattr(result, name))
-        differences[name] = worst_absolute(ours, np.abs(zemax_values[inside]))
-        differences["frequencies_compared"] = int(np.count_nonzero(zemax_frequency[inside] > 0))
+        ours_by_frequency = dict(zip(frequency, np.asarray(getattr(result, name), dtype=float)))
+        ours = np.array([ours_by_frequency.get(f, np.nan) for f in zemax_frequency])
+        given = np.isfinite(ours)
+        differences[name] = worst_absolute(ours[given], np.abs(zemax_values[given]))
+        differences["frequencies_compared"] = int(np.count_nonzero(zemax_frequency[given] > 0))
     return differences
+
+
+def at_frequencies(bench: Bench, index: int, frequencies: np.ndarray) -> Any:
+    """RayCrafter's geometric MTF of one field worked out at ``frequencies`` (``asked_at``).
+
+    Raises
+    ------
+    RuntimeError
+        If RayCrafter gave its curve at other frequencies: the swap in ``asked_at`` no longer
+        reaches it, and the comparison would quietly be of something else.
+    """
+    with asked_at(frequencies):
+        result = bench.mtf(index, geometric=True)
+    given = np.asarray(result.frequency, dtype=float)
+    if given.size and not np.array_equal(given, frequencies):
+        raise RuntimeError(
+            "RayCrafter's geometric MTF did not take the frequencies asked for (evaluation #253): "
+            "update from_raycrafter/geometric_mtf.asked_at"
+        )
+    return result
 
 
 def geometric_mtf_entry(
@@ -164,8 +232,12 @@ def geometric_mtf_entry(
     """
     path = details / ZEMAX_TEXT_FILE
     if path.exists() and multiplied_by_diffraction_limit(settings):
-        ours = as_far_as_given(bench.mtf(index, geometric=True))
-        return at_zemax_frequencies(ours, zemax.mtf_text(path))
+        zemax_table = zemax.mtf_text(path)
+        own = as_far_as_given(bench.mtf(index, geometric=True))
+        frequencies = zemax_frequencies_within(own, zemax_table)
+        if not frequencies.size:
+            return at_zemax_frequencies(own, zemax_table)  # no curve: RayCrafter's reason
+        return at_zemax_frequencies(at_frequencies(bench, index, frequencies), zemax_table)
     # Only where Zemax was asked for an MTF at the field: where it made none (an authored file's
     # field no MTF is compared at), there is no MTF row to say anything in.
     zemax_has_mtf = any((details / name).exists() for name in ZEMAX_MTF_FILES)

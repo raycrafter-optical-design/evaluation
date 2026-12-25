@@ -23,7 +23,7 @@
  "not_working": [
   {
    "what": "RayCrafter: geometric MTF (Partial).",
-   "cause": "Zemax's Geometric MTF reads low at its first step: at 10 degrees, tangential, 0.5 cycles/mm, Zemax's own rays give 0.928 and Zemax prints 0.908. RayCrafter's transfer summed at Zemax's frequencies is within 0.0196 of Zemax's, and its curve as read within 0.0034 of that, so the row's 0.0193 is Zemax's (<a href=\"https://github.com/raycrafter-optical-design/evaluation/issues/256\">evaluation #256</a>).",
+   "cause": "Zemax's Geometric MTF reads low at its first step: at 10 degrees, tangential, 0.5 cycles/mm, Zemax's own rays give 0.927, as RayCrafter's do, and Zemax prints 0.908. RayCrafter's transfer at Zemax's frequencies is within 0.0196 of Zemax's, so the row is Zemax's (<a href=\"https://github.com/raycrafter-optical-design/evaluation/issues/256\">evaluation #256</a>).",
    "ref": "evaluation #256",
    "rows": {
     "raycrafter": [
