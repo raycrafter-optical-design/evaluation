@@ -1,0 +1,22 @@
+Listing of Spot Diagram Data
+
+File : send_light_back_telescope.zmx
+Title: 
+Date : 25/12/2026
+
+
+Angle in degrees
+Image units: Millimeters
+Reference  : Centroid
+Reference  : Centroid
+Surface    : Image
+Wavelength : Monochromatic at 0.5876 µm
+
+                              	X                	Y
+Field coordinate  :	  0.00000000E+00	  5.00000000E-01
+Image coordinate  :	 -3.54201387E-17	  1.30744441E+00
+RMS Spot Radius   :	  1.70167318E+00 µm
+RMS Spot X Size   :	  1.16690717E+00 µm
+RMS Spot Y Size   :	  1.23855531E+00 µm
+Max Spot Radius   :	  3.33881442E+00 µm
+
