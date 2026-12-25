@@ -62,8 +62,8 @@
   },
   {
    "what": "Optiland: f-tan and f-theta distortion, and grid distortion (Partial).",
-   "cause": "The fold: with it taken out Optiland matches Zemax (<a href=\"https://github.com/raycrafter-optical-design/evaluation/issues/231\">evaluation #231</a>).",
-   "ref": "evaluation #231",
+   "cause": "Optiland sets the plate scale with a chief ray so near the axis that, behind the fold, rounding in the trace changes the scale (issue 55). With a larger near-axis ray it matches Zemax, as it does unfolded.",
+   "issue": "55",
    "rows": {
     "optiland": [
      "Distortion, f-tan and f-theta",

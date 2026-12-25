@@ -420,6 +420,15 @@
    "importance": "medium",
    "name": "exit pupil of an off-axis parabola",
    "kind": "optics"
+  },
+  "55": {
+   "status": "unfiled",
+   "note": "Draft ready, for the human coder to file; no duplicate found 2026-12-25. Offsets the distortion rows of SMOD4.5 and scan_and_tube_lens_20240508 behind their fold; RayCrafter is not affected.",
+   "found": "2026-12-25",
+   "complexity": "low",
+   "importance": "medium",
+   "name": "distortion probe lost behind a fold",
+   "kind": "optics"
   }
  }
 }

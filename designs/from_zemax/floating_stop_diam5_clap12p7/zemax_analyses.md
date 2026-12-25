@@ -56,3 +56,8 @@ surface's semi-diameter: here 5.000 mm on the stop at both fields, an EPD of 10.
 stopped; on the pair, 12.700 mm, 25.400 mm and 408 of 469 rays stopped by the 5 mm clear aperture,
 as predicted. Optiland and RayCrafter, which fill the clear aperture, differ from Zemax on such a
 file: [evaluation #244](https://github.com/raycrafter-optical-design/evaluation/issues/244) (an `Upstream` draft for Optiland, still to write; RayCrafter's import, raycrafter #557).
+
+**Since:** RayCrafter's import fills a floating stop to its semi-diameter (raycrafter #557, closed 2026-12-23; in the
+evaluation pin 23c2d9b0). On this file its on-axis ray (0, 1) lands at -0.18200 mm at the image, Zemax's DIAM row, and
+on the pair the 5 mm clear aperture stops the rim ray as Zemax's does. Optiland's side is problem 52, drafted in
+[evaluation #259](https://github.com/raycrafter-optical-design/evaluation/issues/259).

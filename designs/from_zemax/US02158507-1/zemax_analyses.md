@@ -49,8 +49,8 @@ set to `off` and to `real` and read back, then Zemax's own status and a trace of
 pupil to the image (the step stops with Zemax's message if either fails), the system saved as `system.zmx`, and
 everything done for `own_fields` (`surfaces.csv`, `rays_at_image.csv`, `fields.csv`, spot).
 
-Why: RayCrafter fills a curved front stop to its real marginal ray for an infinite object with real aiming (#572), and
-leaves a finite object unfilled. The question is whether Zemax fills it for a finite object too. Read the stop's row
+Why: RayCrafter filled a curved front stop to its real marginal ray for an infinite object with real aiming (#572), and
+left a finite object unfilled (it fills one since; see the end of this section). The question is whether Zemax fills it for a finite object too. Read the stop's row
 of `surfaces.csv` (`max_radius_mm`, field 3) and the rays' reach: for an infinite object the rim rays at 10 degrees land
 at +-1.016 mm on the stop surface with real aiming, and at -0.999 / +1.034 mm with aiming off. If the 300 mm
 real run lands at +-1.016 mm again (and differs from the aiming-off run), Zemax fills the finite case and RayCrafter
@@ -63,3 +63,10 @@ RayCrafter at the pin imports the saved `system.zmx` (object points, the curved 
 (a one-off check with `raycrafter_rays_focus.rays_one_by_one`, no stored comparison): against **aiming off** it differs by at most 1.3e-8 mm in position and 1e-9 in slope (0, 7, 10 degrees: 4e-9, 1e-8, 1.3e-8 mm); against
 **real aiming** by 3.3e-7, 1.5e-4 and 9.4e-4 mm in position and 4.8e-6, 4.5e-4 and 6.3e-4 in slope. That is the size of the infinite-object case before raycrafter #572 (slope 7.1e-4 at 10 degrees). The finite case is therefore not yet
 reproduced: filling the stop for a finite object (ENPD or object NA) would be the same change as #572 made.
+
+**Since (RayCrafter dev 0bd8efcb, 2026-12-25, raycrafter #572 closed):** with real aiming, an ENPD or F/# aperture on a
+curved front stop is filled for an object at any distance. On this run's saved `system.zmx` the rim rays land at
++-1.016334 mm on the stop at 0, 7 and 10 degrees (within 1e-7 mm of Zemax) and at the image within 1e-8 mm of Zemax's
+real-aiming rays; aiming off is unchanged. An object-space NA is still left unfilled, on purpose (raycrafter #572).
+The evaluation pin (23c2d9b0) is older than that merge, so the numbers above for "RayCrafter at the pin" stay as they
+are until the pin moves.
