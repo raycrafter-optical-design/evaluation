@@ -747,15 +747,19 @@ On main this raises `ValueError: Surface 1: glass SF5 is not in the GCAT catalog
 
 **Repro:** [`repro_exit_pupil_at_image.py`](repro_exit_pupil_at_image.py), [`repro_afocal_wavefront.py`](repro_afocal_wavefront.py).
 
-## 31. A model glass is read with a slightly different dispersion, and written back as `MODEL` — read CONFIRMED against Zemax, write not checked in Zemax
+## 31. A model glass is read with a slightly different dispersion, and written back with the wrong numbers — read CONFIRMED against Zemax, write CONFIRMED, cause located
 
 **Tracked in:** [#47](https://github.com/raycrafter-optical-design/evaluation/issues/47) (the writer).
 
-**Upstream:** fix planned (decided 2026-12-25): a pull request for the writer, once Zemax has shown how it reads `MODEL`.
+**Upstream:** not filed; no duplicate found (searched 2026-12-25: "model glass", "___BLANK", "zemax writer", "zmx export", "MODEL glass", "compute_abbe_number", open and closed issues, PRs and discussions). An issue and a pull request are drafted: [`patches/zemax_writer_model_glass.master.patch`](patches/zemax_writer_model_glass.master.patch) (with tests, on `master` 2c59d383) and [`.0.7.1.patch`](patches/zemax_writer_model_glass.0.7.1.patch). Related: [#1282](https://github.com/optiland/optiland/issues/1282) (reading Vd = 0; its reporter found that OpticStudio takes it as a constant index).
 
 **Symptom, reading:** `___BLANK` with nd 1.56, Vd 64.167336, dPgF -0.0009 (`paraxial_excitation_chamber`): Optiland's index is off Zemax's by -1.7e-6 at 587.6 nm, +2.4e-5 at 488 nm and +1.7e-4 at 920 nm. dPgF is not the reason: set to 0, Zemax's index moves by only 2e-6 at 488 nm and 1.5e-5 at 920 nm. At the design's 587 nm it moves rays at the image by 3.3 nm. This is Optiland's model of the dispersion, a difference rather than a bug.
 
-**Symptom, writing:** the writer saves it as `GLAS MODEL ...` with nd and Vd recomputed; see #47.
+**Symptom, writing** (0.7.1 and `master` 2c59d383): a glass without a catalog entry is saved as `GLAS MODEL` with its index at the **primary wavelength** as nd, a recomputed Vd and no dPgF (`writer/formatter.py`, `_format_glass`). `AbbeMaterial(1.56, 64.17)` saved with a 1.064 µm primary wavelength reads back with index 1.540063 instead of 1.549942, focal length 47.12 mm instead of 46.28. A material without dispersion gets Vd 99.99.
+
+**Fix in the patch:** `GLAS ___BLANK 1 0 nd Vd dPgF`, as Zemax writes it, with the numbers the material was built from (others: d-line nd and Vd, 0 without dispersion). The reader still drops dPgF, which the patch leaves alone. No Zemax run was needed: Zemax's own saved files hold this line, e.g. `designs/from_raycrafter/immersion_diamond_window/Zemax_reference_output/as_exported/saved_by_zemax.zmx`. What Zemax makes of `MODEL` was not tried, and the report does not say.
+
+**Repro:** [`repro_zemax_writer_model_glass.py`](repro_zemax_writer_model_glass.py).
 
 ## 32. The Zemax reader takes OpticStudio's placeholder nd/vd for the glass's own — CONFIRMED; fixed in 0.7.1 (optiland#1428, PR #1429)
 
