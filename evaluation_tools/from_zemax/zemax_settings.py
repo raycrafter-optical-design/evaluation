@@ -77,6 +77,8 @@ TANGENT_PLANE_IMAGE = "tangent_plane_image"
 # Zemax's Relative Illumination of a design already run (``zemax_relative_illumination.py``,
 # evaluation #194): opt-in and added like POP.
 RELATIVE_ILLUMINATION = "relative_illumination"
+# Rays at fields beyond the file's own (``zemax_wide_fields.py``): opt-in and added like POP.
+WIDE_FIELDS = "wide_fields"
 # Steps that ``--only`` adds to a design already run, and that do not make it pending.
 ADDED_STEPS = (
     POP,
@@ -94,6 +96,7 @@ ADDED_STEPS = (
     TOLERANCING,
     TANGENT_PLANE_IMAGE,
     RELATIVE_ILLUMINATION,
+    WIDE_FIELDS,
 )
 # Zemax's setting of the Huygens integral (System Explorer, Advanced): the name in a design's
 # ``sampling.huygens_integral``, and the member of ZOSAPI's ``HuygensIntegralSettings`` it sets.
@@ -335,7 +338,8 @@ def pending_designs(parents: list[Path] = DESIGNS) -> list[str]:
 
 def designs_without_layouts(parents: list[Path] = DESIGNS) -> list[str]:
     """The folded designs made in RayCrafter (``fold_*``) and the black-box lenses (``designs/
-    blackbox/``) that have no ``Zemax_layouts/layouts.json``: ``save_zemax_layouts.py`` is the
+    blackbox/``) that have no ``Zemax_layouts/layouts.json``, or one that says no picture could
+    be saved: ``save_zemax_layouts.py`` is the
     Zemax step for them, apart from the reference run."""
     candidates = [path for parent in parents for path in parent.glob("fold_*")]
     candidates += [
@@ -346,8 +350,15 @@ def designs_without_layouts(parents: list[Path] = DESIGNS) -> list[str]:
         for path in candidates
         if path.is_dir()
         and (path.name.startswith("fold_") or (path / "design.json").exists())
-        and not (path / "Zemax_layouts" / "layouts.json").exists()
+        and not has_layout_picture(path / "Zemax_layouts" / "layouts.json")
     )
+
+
+def has_layout_picture(record: Path) -> bool:
+    """Whether ``layouts.json`` exists and does not say that no picture was saved."""
+    if not record.exists():
+        return False
+    return json.loads(record.read_text(encoding="utf-8")).get("views_saved") != []
 
 
 def planned_systems(settings: dict[str, Any]) -> list[str]:
@@ -938,6 +949,13 @@ def list_plan(design_dir: Path, settings: dict[str, Any]) -> None:
                 f"{', '.join(str(n) for n in plan['ray_densities'])}: {RELATIVE_ILLUMINATION}/ "
                 f"(or alone, on a design already run: --only {RELATIVE_ILLUMINATION}). Not yet "
                 "run in Zemax"
+            )
+            continue
+        if name == WIDE_FIELDS:
+            fields = "; ".join(f"({x:g}, {y:g})" for x, y in settings[WIDE_FIELDS]["fields"])
+            print(
+                f"    rays at fields beyond the file's own, (x, y) = {fields}: {WIDE_FIELDS}/ (or "
+                f"alone, on a design already run: --only {WIDE_FIELDS})"
             )
             continue
         if name == POP:

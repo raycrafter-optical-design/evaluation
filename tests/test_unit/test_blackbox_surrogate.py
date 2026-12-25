@@ -218,6 +218,17 @@ def test_the_check_against_zemaxs_reference_rays_runs_and_finds_the_lens_right()
     assert result["image_max_mm"] < 1e-6
     assert result["rays_wrongly_passed_or_blocked"] == 0
 
+    # The same rays as a wide field on x: a check that read only hy would launch them on the axis
+    wide = {
+        "reference_pupil": pupil[:, ::-1],
+        "reference_wide_w1_f1_x": image[:, 1],
+        "reference_wide_w1_f1_y": image[:, 0],
+        "reference_wide_w1_f1_error": data["reference_w1_f1_error"],
+        "reference_wide_w1_f1_vignette": data["reference_w1_f1_vignette"],
+    }
+    info["reference_wide"] = [{"wavelength": 1, "field": 1, "hx": 1.0, "hy": 0.0, "um": 0.8}]
+    assert reference_check(surrogate, info, wide, "reference_wide")["image_max_mm"] < 1e-6
+
 
 def test_the_files_own_fields_are_the_angles_zemax_was_given(tmp_path, monkeypatch):
     """TL200-2P2's image heights (mm) were once read as degrees, and FTH100-1064's reference

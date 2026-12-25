@@ -71,3 +71,15 @@ ray: slope" is 7.4e-08 at 0.91 um, 2.3e-07 at 0.92 um (worst over the five field
 at 0.93 um, below the 1e-6 that counts as a pass and within the predicted 2.6e-7 (before:
 2.46e-06 and 2.57e-06 at 0.91 and 0.93 um). Every row matches (15 of 15). The old run is in
 `superseded/2026-12-06_settings_changed/`.
+
+## Wider sampling (waiting for Zemax)
+
+The box is sampled again, to 8.5 deg, the pupil as it was, in both bands (now 7 deg; `blackbox/sampling_domain.py`), as the corner of the vendor's
+usable +-5 deg scan is at 7.06 deg.
+`wide_fields` adds Zemax's own rays at 8 deg, near the new edge, to `Zemax_reference_output/wide_fields/`; nothing
+else there changes. Zemax's error code of every ray is kept. Every blocked ray so far had error 6, also those the rim
+plainly stops; another code would mean another cause. If the rays stop before the new edge, that is a result.
+
+**The new fit replaces the old one only if** it passes evaluation #33's limits (`fit_blackbox.py`) **and** is no worse than
+the old one within the old range, both measured on the old samples' test rays: image, path, and rays wrongly passed or
+blocked. The old samples are kept (`blackbox_files/superseded/`).

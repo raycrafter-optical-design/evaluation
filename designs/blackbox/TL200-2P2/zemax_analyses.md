@@ -2,8 +2,8 @@
 
 What Zemax is asked for and why. The settings are in `zemax_analyses.json`. A person runs
 `evaluation_tools/from_zemax/make_zemax_reference.py` (`RUN_ZEMAX.md` beside it), which writes
-`Zemax_reference_output/`. For the new boxes, `evaluation_tools/blackbox/run_new_boxes.py` runs
-every Zemax step in one command.
+`Zemax_reference_output/`. `evaluation_tools/from_zemax/run_zemax_session.py` runs
+every Zemax step that is waiting in one command.
 
 ## The design
 
@@ -32,3 +32,15 @@ cycles/mm) and Huygens PSF at each field; RMS spot, RMS wavefront, Strehl ratio,
 and distortion against field; RMS spot against focus; footprints at the stop and just after the
 box; and rays at the other wavelengths (`scan_wavelengths`). A chessboard's image is asked for
 too (`image_simulation`, evaluation #176).
+
+## Wider sampling (waiting for Zemax)
+
+The box is sampled again, to 5 deg and a pupil radius of 16 mm (now 3.79 deg, 13 mm; `blackbox/sampling_domain.py`), as every ray of its own beam still
+passed at the edge, and the wings of a Gaussian beam from a scan system pass 13 mm.
+`wide_fields` adds Zemax's own rays at 16.5 mm of image height (about 4.7 deg), near the new edge, to `Zemax_reference_output/wide_fields/`; nothing
+else there changes. Zemax's error code of every ray is kept. Every blocked ray so far had error 6, also those the rim
+plainly stops; another code would mean another cause. If the rays stop before the new edge, that is a result.
+
+**The new fit replaces the old one only if** it passes evaluation #33's limits (`fit_blackbox.py`) **and** is no worse than
+the old one within the old range, both measured on the old samples' test rays: image, path, and rays wrongly passed or
+blocked. The old samples are kept (`blackbox_files/superseded/`).

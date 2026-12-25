@@ -8,8 +8,10 @@ import sys
 from pathlib import Path
 from types import SimpleNamespace
 
+import numpy as np
 import pytest
 
+from evaluation_tools.blackbox.sampling_domain import SAMPLED_FIELD_DEG
 from evaluation_tools.blackbox.surrogate_file import INTERPOLATION_FEWEST
 
 # The script is run as one and imports its neighbour by name
@@ -47,7 +49,7 @@ def test_cousa_has_a_visible_band_and_an_infrared_one():
 
 
 def test_cousas_field_covers_a_point_two_millimetres_off_axis_at_its_focal_length():
-    assert sampling.SAMPLED_FIELD_DEG["Cousa"] > math.degrees(math.atan(2.0 / 20.03))  # 5.7 deg
+    assert SAMPLED_FIELD_DEG["Cousa"] > math.degrees(math.atan(2.0 / 20.03))  # 5.7 deg
 
 
 def refusing_probe(
@@ -198,20 +200,217 @@ def test_a_float_by_stop_size_file_is_widened_at_the_stop_and_the_vendors_usable
     domain = sampling.widen(
         probe, SETTINGS | {"aperture_type": "FloatByStopSize", "aperture_value": 10.0}, "Cousa"
     )
-    assert domain == {"pupil_radius_mm": 13.0, "largest_field_deg": 7.0}
+    assert domain == {"pupil_radius_mm": 13.0, "largest_field_deg": 8.5}
     assert surfaces[1].SemiDiameter == 13.0
     assert surfaces[1].MechanicalSemiDiameter == 13.0  # widened with it (Cousa's was 10 mm)
     assert surfaces[1].ApertureData.CurrentTypeSettings._S_CircularAperture.MaximumRadius == 13.0
-    assert fields[-1].Y == 7.0 and probe.oss.SystemData.Aperture.ApertureValue == 10.0
+    assert fields[-1].Y == 8.5 and probe.oss.SystemData.Aperture.ApertureValue == 10.0
 
 
 def test_an_entrance_pupil_file_is_widened_as_before_and_a_field_by_the_usual_factor():
     probe, surfaces, fields = stand_in_probe("EntrancePupilDiameter", 4.0)
     settings = SETTINGS | {"aperture_type": "EntrancePupilDiameter", "aperture_value": 4.0}
-    domain = sampling.widen(probe, settings, "SL50-2P2")
+    domain = sampling.widen(probe, settings, "FTH100-1064")
     assert domain == {"pupil_radius_mm": 5.0, "largest_field_deg": pytest.approx(3.6)}
     assert probe.oss.SystemData.Aperture.ApertureValue == 10.0
     assert surfaces[1].SemiDiameter == 10.0  # the stop is left alone
+
+
+@pytest.mark.parametrize(
+    ("name", "own_radius_mm", "own_field_deg", "radius_mm", "field_deg"),
+    [
+        ("SL50-2P2", 2.0, 11.5, 6.0, 16.5),
+        ("TL200-2P2", 10.0, 3.156, 16.0, 5.0),
+        ("LSM04-BB", 2.0, 10.6, 5.0, 16.0),
+        ("LSM54-850", 3.0, 14.5, 6.0, 21.0),
+        ("FTH100-1064", 6.0, 20.0, 9.0, 24.0),  # not widened: as it was sampled
+    ],
+)
+def test_each_box_is_sampled_as_far_as_was_decided(
+    name, own_radius_mm, own_field_deg, radius_mm, field_deg
+):
+    probe, _surfaces, _fields = stand_in_probe("EntrancePupilDiameter", 2 * own_radius_mm)
+    settings = {
+        "field_type": "Angle",
+        "fields": [{"x": 0.0, "y": own_field_deg}],
+        "aperture_type": "EntrancePupilDiameter",
+        "aperture_value": 2 * own_radius_mm,
+    }
+    domain = sampling.widen(probe, settings, name)
+    assert domain["pupil_radius_mm"] == pytest.approx(radius_mm)
+    assert domain["largest_field_deg"] == pytest.approx(field_deg)
+
+
+def test_the_codes_of_the_blocked_rays_are_kept_apart():
+    def trace(rays, surface, wave):
+        errors = [0, 6, 0, 3] if surface > 1 else [0, 0, 0, 3]
+        vignettes = [0, 0, 3, 0] if surface > 1 else [0] * 4
+        numbers = dict.fromkeys(("x", "y", "z", "l", "m", "n", "opd"), 1.0)
+        return [{**numbers, "error": e, "vignette": v} for e, v in zip(errors, vignettes)]
+
+    sampled = sampling.trace_samples(SimpleNamespace(trace=trace), np.zeros((4, 4)), 3, 1)
+
+    assert sampled["error"].tolist() == [0, 6, 0, 3]
+    assert sampling.blocked_by_code(sampled) == {
+        "error 6, vignetting 0": 1,
+        "error 0, vignetting 3": 1,
+        "error 3, vignetting 0": 1,
+        "of these, not launched": 1,
+    }
+
+
+def test_a_wide_field_is_read_as_the_angle_zemax_launches_it_at():
+    def trace(rays, surface, wave, scale=1.0):
+        out = []
+        for hx, hy, _px, _py in rays:
+            x, y = (math.tan(math.radians(11.5 * h * scale)) for h in (hx, hy))
+            n = 1 / math.sqrt(1 + x * x + y * y)
+            out.append({"error": 0, "l": x * n, "m": y * n, "n": n})
+        return out
+
+    settings = {"field_type": "Angle", "fields": [{"x": 0, "y": 11.5}], "primary_wavelength": 2}
+    points = [(0.0, 16.0), (10.15, 10.0)]
+    (tall, skew) = sampling.wide_field_angles(SimpleNamespace(trace=trace), settings, points)
+    assert tall == {"x": 0.0, "y": pytest.approx(16.0)}
+    assert skew == {"x": pytest.approx(10.15), "y": pytest.approx(10.0)}
+
+    other = SimpleNamespace(trace=lambda *a: trace(*a, scale=0.9))
+    with pytest.raises(RuntimeError, match="asked for"):
+        sampling.wide_field_angles(other, settings, points)
+    heights = settings | {"field_type": "RealImageHeight"}  # there the angle is the answer
+    assert sampling.wide_field_angles(other, heights, points)[0]["y"] == pytest.approx(14.4)
+
+
+def write_run(folder: Path, text: str, samples: bool = True) -> None:
+    folder.mkdir(parents=True, exist_ok=True)
+    (folder / "info.json").write_text(text)
+    if samples:
+        (folder / "samples.npz").write_text(text)
+
+
+def test_earlier_samples_are_set_aside_by_a_run_that_worked_and_left_alone_by_one_that_failed(
+    tmp_path,
+):
+    output = tmp_path / "samples_range"
+    here = output / "Cousa" / "infrared"
+    write_run(here, "old")
+    write_run(output / "Cousa" / "visible", "other band")
+
+    write_run(tmp_path / "failed", "failed", samples=False)
+    sampling.keep_run(output, Path("Cousa/infrared"), tmp_path / "failed", worked=False)
+    assert (here / "samples.npz").read_text() == (here / "info.json").read_text() == "old"
+    assert (here / "info_failed.json").read_text() == "failed"
+
+    for text in ("new", "newer"):
+        write_run(tmp_path / text, text)
+        sampling.keep_run(output, Path("Cousa/infrared"), tmp_path / text, worked=True)
+        assert (here / "samples.npz").read_text() == text
+    aside = tmp_path / "superseded" / "samples_range" / "Cousa"
+    assert sorted(path.read_text() for path in aside.glob("infrared_*/samples.npz")) == [
+        "new",
+        "old",
+    ]
+    assert (output / "Cousa" / "visible" / "samples.npz").read_text() == "other band"
+
+
+class EmptyBox:
+    """A stand-in for OpticStudio and the probe with a "box" that is 10 mm of air and stops rays
+    further than 7 mm from the axis: enough to run a whole sampling."""
+
+    def __init__(self) -> None:
+        self.fields = [SimpleNamespace(X=0.0, Y=y) for y in (0.0, 11.5)]
+        self.aperture = SimpleNamespace(ApertureType="EntrancePupilDiameter", ApertureValue=4.0)
+        self.oss = SimpleNamespace(
+            SystemData=SimpleNamespace(
+                Aperture=self.aperture,
+                Fields=SimpleNamespace(
+                    NumberOfFields=2, GetField=lambda number: self.fields[number - 1]
+                ),
+            )
+        )
+
+    def status(self):
+        return "Okay"
+
+    def settings(self):
+        return {
+            "field_type": "Angle",
+            "fields": [{"x": each.X, "y": each.Y} for each in self.fields],
+            "aperture_type": "EntrancePupilDiameter",
+            "aperture_value": self.aperture.ApertureValue,
+            "wavelengths_um": [0.68, 0.8],
+            "primary_wavelength": 2,
+        }
+
+    def surfaces(self):
+        kinds = ("Standard", "Standard", "Black Box Lens", "Standard", "Standard")
+        return [{"surface": n, "type": k, "is_stop": n == 1} for n, k in enumerate(kinds)]
+
+    def trace(self, rays, surface, wave, from_surface=None):
+        out = []
+        for ray in rays:
+            if from_surface is None:
+                hx, hy, px, py = ray
+                largest = math.radians(self.fields[-1].Y)
+                tx, ty = math.tan(hx * largest), math.tan(hy * largest)
+                n = 1 / math.sqrt(1 + tx * tx + ty * ty)
+                radius = self.aperture.ApertureValue / 2
+                x, y, l_, m = px * radius, py * radius, tx * n, ty * n
+            else:
+                x, y, _z, l_, m, n = ray
+            z = 10.0 if surface > 1 else 0.0
+            x, y = x + z * l_ / n, y + z * m / n
+            error = 6 if surface > 1 and math.hypot(x, y) > 7.0 else 0
+            numbers = {"x": x, "y": y, "z": 0.0, "l": l_, "m": m, "n": n, "opd": z / n}
+            out.append(numbers | {"error": error, "vignette": 0})
+        return out
+
+    def operand(self, name, int1=0, int2=0, *data):
+        if name != "OPTH":
+            return 0.0
+        start, end = self.trace([data], 1, 1)[0], self.trace([data], 3, 1)[0]
+        return end["opd"] + start["l"] * start["x"] + start["m"] * start["y"]
+
+
+def test_a_whole_sampling_of_a_design_can_be_read_by_the_fit(monkeypatch, tmp_path):
+    import contextlib
+
+    from evaluation_tools.blackbox.fit_blackbox import load_samples
+    from evaluation_tools.blackbox.sampling_domain import sampled_as_asked
+
+    box = EmptyBox()
+    replacements = {
+        "Probe": lambda zos, oss: box,
+        "read_settings": lambda probe: box.settings(),
+        "read_surfaces": lambda probe: box.surfaces(),
+        "unfold_before_box": lambda probe: None,
+        "fields_as_angles": lambda probe: None,  # the fields are angles
+        "opened_lens_file": lambda *a: contextlib.nullcontext(("box.zmx", {})),
+        "load_lens_file": lambda probe, source: None,
+        "load_settings": lambda folder: {
+            "zar": "vendor/box.zar",
+            "wide_fields": {"fields": [[0, 14.1], [10.15, 10]]},
+        },
+        "FIT_RAYS": 200,
+        "TEST_RAYS": 50,
+    }
+    for name, value in replacements.items():
+        monkeypatch.setattr(sampling, name, value)
+
+    zos = SimpleNamespace(version="24")
+    assert sampling.sample_design(zos, None, Path("SL50-2P2"), tmp_path / "samples", False)
+
+    folder = tmp_path / "samples" / "SL50-2P2"
+    info, data = load_samples(folder)
+    assert sampled_as_asked(folder, "SL50-2P2")
+    assert info["domain"] == {"pupil_radius_mm": 6.0, "largest_field_deg": 16.5}
+    assert data["w1_fit_error"].shape == (400,)  # twice the usual number
+    blocked = info["wavelengths"][0]["fit_rays_blocked_by_code"]
+    assert blocked == {"error 6, vignetting 0": int((data["w1_fit_error"] == 6).sum())}
+    assert [row["field"] for row in info["reference_wide"]] == [1, 2, 1, 2]
+    # the skew field starts at the file's own pupil, and moves by its own angle in x
+    moved = data["reference_wide_w2_f2_x"][0] - 2.0 * data["reference_pupil"][0, 0]
+    assert moved == pytest.approx(10.0 * math.tan(math.radians(10.15)))
 
 
 def test_a_domain_zemax_does_not_launch_stops_the_sampling():

@@ -40,5 +40,9 @@
  ],
  "image_simulation": {
   "reason": "A chessboard's image beside RayCrafter's image simulation (evaluation #176): the design forms an image."
+ },
+ "wide_fields": {
+  "fields": [[0, 13.8], [0, 14.1], [0, 16], [10.15, 10]],
+  "reason": "Rays near the edge of the wider sampling (16.5 deg). (10.15, 10) deg is 14.1 deg from the axis: the corner of a galvo pair scanned +-10 deg."
  }
 }

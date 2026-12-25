@@ -15,7 +15,8 @@ Run on the Windows PC that has OpticStudio::
 With ``--design`` the lens is that of a design in ``designs/blackbox/``, opened as
 ``make_zemax_reference.py`` opens it (``zemax_archive.opened_lens_file``: an archive, or a loose
 lens file, black box and ``.ZDA`` in the design's ``vendor/``). The results are in
-``samples/<design>/`` (or ``samples_range/``).
+``samples/<design>/`` (or ``samples_range/``). Samples already there are never lost
+(``keep_run``): they are moved to ``superseded/`` once the new run has worked.
 
 With ``--range`` each lens is sampled at ``RANGES``' wavelengths as well as its file's own, with
 fewer rays at each, into ``samples_range/``: to find out how the surrogate can be interpolated in
@@ -31,7 +32,8 @@ saved to ``samples/<archive>/samples.npz``, with what is needed to read it in ``
 
 The rays cover more than the file's own pupil and fields, so that a surrogate can be used with a
 wider beam, or with the scan mirror moved. To reach them the entrance pupil and the largest field
-are widened; nothing else in the system is changed, and nothing is saved over it.
+are widened (how far, by lens: ``sampling_domain.py``); nothing else in the system is changed,
+and nothing is saved over it.
 
 The optical path comes from the batch trace by field and pupil coordinates: at a surface short of
 the image its "OPD" is the path from the ray's point on surface 1 (probe results, 261204). Before
@@ -42,11 +44,14 @@ and against a trace from position and direction. A lens that fails the check is 
 from __future__ import annotations
 
 import argparse
+import datetime
 import json
 import math
+import shutil
 import sys
 import tempfile
 import traceback
+from collections import Counter
 from pathlib import Path
 from typing import Any
 
@@ -71,6 +76,7 @@ from evaluation_tools.blackbox.pupil import (  # noqa: E402
     STOP_SURFACE,
     entrance_pupil_radius_mm,
 )
+from evaluation_tools.blackbox.sampling_domain import sampling_request  # noqa: E402
 from evaluation_tools.from_zemax import zemax_replaced_glass  # noqa: E402
 from evaluation_tools.from_zemax.zemax_archive import (  # noqa: E402
     black_box_folder,
@@ -79,13 +85,11 @@ from evaluation_tools.from_zemax.zemax_archive import (  # noqa: E402
     restore_archive,
 )
 from evaluation_tools.from_zemax.zemax_settings import find_design, load_settings  # noqa: E402
+from evaluation_tools.from_zemax.zemax_wide_fields import WIDE_FIELDS, wide_field_points  # noqa: E402
 
-# The sampled domain, relative to the file's own pupil and largest field
-PUPIL_MARGIN_MM = 3.0  # added to the file's entrance pupil radius
-FIELD_FACTOR = 1.2  # times the file's largest field angle
-
-FIT_RAYS = 100_000  # per wavelength
-TEST_RAYS = 20_000  # per wavelength, drawn separately, to measure the error of a fit
+# Per wavelength, times the lens's own ``sampling_domain.RAYS_FACTOR``
+FIT_RAYS = 100_000
+TEST_RAYS = 20_000  # drawn separately, to measure the error of a fit
 CHECK_RAYS = 40
 # Wavelengths that must be sampled themselves, not interpolated (Rob, 261204), and some between
 # 0.80 and 0.92 um, in every lens
@@ -111,11 +115,6 @@ REQUIRED_BY_LENS = {
     "FTH100": [1.064],
 }
 BETWEEN_BY_LENS = {"Cousa": [0.86, 1.00, 1.20], "FTH100": []}
-# The largest field angle (degrees) to sample, where the vendor gives a usable range wider than
-# ``FIELD_FACTOR`` times the file's own (Cousa: scan +-3 deg nominal, +-5 deg usable; 7 deg
-# covers a point 2 mm off the axis at f = 20.03 mm, which is 5.7 deg, when it is used backwards,
-# raycrafter #299)
-SAMPLED_FIELD_DEG = {"Cousa": 7.0}
 # A lens used outside the range of its vendor's file is sampled in more than one run, one per
 # band, as Zemax holds 24 wavelengths at most. ``RANGES`` is the first band (``INFRARED``); the
 # others are explicit lists, um (``--range`` runs them all, ``--band`` one). Their samples go in
@@ -180,7 +179,9 @@ def trace_samples(probe: Probe, rays: np.ndarray, after: int, wave: int) -> dict
 
     Rays that Zemax could not trace have a non-zero ``error`` and NaN numbers. A ray that a
     surface aperture vignetted keeps error 0 and its numbers, with that surface's number as
-    ``vignette``; ``fit_blackbox.zemax_blocked`` counts both as blocked.
+    ``vignette``; ``fit_blackbox.zemax_blocked`` counts both as blocked. ``error_at_stop`` is the
+    error Zemax gave already at surface 1: such a ray was never launched, so the lens did not
+    stop it.
     """
     starts, ends = [], []
     for first in range(0, len(rays), CHUNK):
@@ -201,8 +202,23 @@ def trace_samples(probe: Probe, rays: np.ndarray, after: int, wave: int) -> dict
         "output": np.column_stack([column(ends, key) for key in RAY_KEYS]),
         "path_mm": column(ends, "opd"),
         "error": error,
+        "error_at_stop": np.array([a["error"] for a in starts], dtype=np.int32),
         "vignette": np.array([b["vignette"] for b in ends], dtype=np.int32),
     }
+
+
+def blocked_by_code(sampled: dict[str, np.ndarray]) -> dict[str, int]:
+    """How many of the sampled rays did not get through, by the codes Zemax gave them.
+
+    In every lens sampled in December 2026 each such ray had error 6 and vignetting 0, also the
+    ones the lens's rim plainly stops. Another code at a wider field would mean another cause,
+    such as a ray that Zemax cannot trace; each ray's own codes are in ``samples.npz``.
+    """
+    codes = zip(sampled["error"].tolist(), sampled["vignette"].tolist(), strict=True)
+    counts = Counter(code for code in codes if code != (0, 0))
+    named = {f"error {e}, vignetting {v}": count for (e, v), count in counts.most_common()}
+    never_launched = int((sampled["error_at_stop"] != 0).sum())
+    return named | ({"of these, not launched": never_launched} if never_launched else {})
 
 
 def check_samples(probe: Probe, rays: np.ndarray, box: int, wave: int) -> dict[str, Any]:
@@ -279,17 +295,17 @@ def set_stop_radius(zos: Any, probe: Probe, radius_mm: float) -> None:
 def widen(probe: Probe, settings: dict[str, Any], name: str = "") -> dict[str, float]:
     """Enlarge the entrance pupil and the largest field to the domain to be sampled.
 
-    The largest field is ``FIELD_FACTOR`` times the file's, or the lens's own
-    (``SAMPLED_FIELD_DEG``) where the vendor's usable range is wider.
+    How far is said by ``sampling_domain.sampling_request``, by the lens's ``name``.
     """
     if "Angle" not in str(settings["field_type"]):
         raise RuntimeError(f"expected field angles, not {settings['field_type']}")
+    asked = sampling_request(name)
     own_radius_mm = entrance_pupil_radius_mm(settings, read_surfaces(probe))
-    radius_mm = own_radius_mm + PUPIL_MARGIN_MM
-    largest_deg = max(math.hypot(f["x"], f["y"]) for f in settings["fields"]) * FIELD_FACTOR
-    for part, sampled_deg in SAMPLED_FIELD_DEG.items():
-        if part.lower() in name.lower():
-            largest_deg = max(largest_deg, sampled_deg)
+    radius_mm = own_radius_mm + asked["pupil_margin_mm"]
+    own_largest_deg = max(math.hypot(f["x"], f["y"]) for f in settings["fields"])
+    largest_deg = own_largest_deg * asked["field_factor"]
+    if asked["field_at_least_deg"]:
+        largest_deg = max(largest_deg, asked["field_at_least_deg"])
     data = probe.oss.SystemData
     if str(settings["aperture_type"]) == FLOAT_BY_STOP_SIZE:
         set_stop_radius(probe.zos, probe, radius_mm)
@@ -524,8 +540,41 @@ def reference_pupil() -> np.ndarray:
     return np.vstack([quadrature, grid])
 
 
+def wide_field_angles(
+    probe: Probe, settings: dict[str, Any], points: list[tuple[float, float]]
+) -> list[dict[str, float]]:
+    """The angles (degrees, ``x`` and ``y``) of a design's ``wide_fields`` (points in the file's own
+    field unit, degrees or mm of image height), read from Zemax's chief rays at the stop. To be
+    asked before heights are replaced by angles (``fields_as_angles``).
+
+    Raises
+    ------
+    RuntimeError
+        If a chief ray is not traced, or the file's fields are angles and Zemax does not launch
+        the one asked for.
+    """
+    largest = max(math.hypot(f["x"], f["y"]) for f in settings["fields"])
+    chief_rays = [(x / largest, y / largest, 0.0, 0.0) for x, y in points]
+    traced = probe.trace(chief_rays, STOP_SURFACE, settings["primary_wavelength"])
+    if any(ray["error"] or not ray["n"] for ray in traced):
+        raise RuntimeError(f"wide_fields: a chief ray was not traced: {points}, {traced}")
+    angles = [
+        {axis: math.degrees(math.atan2(ray[cosine], ray["n"])) for axis, cosine in ("xl", "ym")}
+        for ray in traced
+    ]
+    if "Angle" in str(settings["field_type"]):
+        for (x, y), found in zip(points, angles, strict=True):
+            if max(abs(found["x"] - x), abs(found["y"] - y)) > 1e-9:
+                raise RuntimeError(f"wide_fields: asked for ({x}, {y}) deg, launched {found}")
+    return angles
+
+
 def reference(
-    probe: Probe, settings: dict[str, Any], wavelengths_um: list[float], to_surface: int
+    probe: Probe,
+    settings: dict[str, Any],
+    wavelengths_um: list[float],
+    to_surface: int,
+    wide_fields: list[dict[str, float]] | None = None,
 ) -> tuple[list[dict[str, Any]], dict[str, np.ndarray]]:
     """Zemax's own numbers for the file as it is: what a surrogate is to be validated against.
 
@@ -536,17 +585,23 @@ def reference(
     (``box + 2``): the file's image for the Thorlabs boxes, where the fit's air propagation
     (``fit_blackbox.reference_check``) lands, and the front of Cousa's coverslip, where the glass
     and water that follow are not the surrogate's business.
+
+    With ``wide_fields`` (degrees) the rays are of those fields instead, which the file does not
+    have, and the arrays are called ``reference_wide_w...``: they test the part of the domain
+    beyond the file's largest field.
     """
+    kind = "reference" if wide_fields is None else "reference_wide"
+    fields = settings["fields"] if wide_fields is None else wide_fields
     image = to_surface
     largest = max(math.hypot(f["x"], f["y"]) for f in settings["fields"])
     pupil = reference_pupil()
     rows, arrays = [], {}
     for wave, um in enumerate(wavelengths_um, start=1):
-        for number, field in enumerate(settings["fields"], start=1):
+        for number, field in enumerate(fields, start=1):
             hx, hy = field["x"] / largest, field["y"] / largest
             rays = [(hx, hy, float(px), float(py)) for px, py in pupil]
             traced = probe.trace(rays, image, wave)
-            prefix = f"reference_w{wave}_f{number}_"
+            prefix = f"{kind}_w{wave}_f{number}_"
             for key in (*RAY_KEYS, "opd", "error", "vignette"):
                 arrays[prefix + key] = np.array(
                     [np.nan if r[key] is None else r[key] for r in traced], dtype=float
@@ -578,6 +633,10 @@ def traced_message(wavelength_um: float, entry: dict[str, Any], counts: dict[str
         f"({100 * entry[f'{name}_rays_traced'] / count:.0f} %)"
         for name, count in counts.items()
     ]
+    codes = entry.get("fit_rays_blocked_by_code")
+    if codes:
+        listed = "; ".join(f"{name}: {count}" for name, count in codes.items())
+        parts[-1] += f" (fit rays not traced, by Zemax's codes: {listed})"
     return f"{wavelength_um:g} um: traced {' and '.join(parts)}; the rest are outside the box's accepted rays"
 
 
@@ -588,17 +647,22 @@ def sample_system(
     over_range: bool,
     band: str = INFRARED,
     field_angles: list[float] | None = None,
+    wide_fields: list[tuple[float, float]] | None = None,
 ) -> dict[str, Any]:
     """Check, then sample, the loaded system at each wavelength.
 
     With ``over_range`` the wavelengths are those of the lens's ``band`` (``range_wavelengths``);
     a black box that refuses the shortest ones of a band is sampled from the shortest it takes
     (``fall_back_to_working``), which is written to ``info.json`` as ``wavelength_fall_back``.
+    ``wide_fields`` are the design's (``zemax_wide_fields``), in the file's own field unit.
     """
     settings_as_authored = read_settings(probe)
     unfolded = unfold_before_box(probe)
     if field_angles:
         set_field_angles(probe, field_angles)
+    wide_angles: list[dict[str, float]] = []
+    if wide_fields:
+        wide_angles = wide_field_angles(probe, read_settings(probe), wide_fields)
     field_angles_deg = field_angles or fields_as_angles(probe)
     surfaces = read_surfaces(probe)
     settings = read_settings(probe)
@@ -611,6 +675,7 @@ def sample_system(
         "settings_as_authored": settings_as_authored,
         "unfolded_before_box": unfolded,
         "field_angles_deg": field_angles_deg,  # None where the file gives angles itself
+        "sampling_request": sampling_request(name_of_lens),
         "operands": {name: probe.operand(name) for name in OPERANDS},
         "box_surface": box,
         "output_surface": box + 1,
@@ -634,11 +699,18 @@ def sample_system(
                 info["wavelength_fall_back"] = fall_back
         set_wavelengths(probe, wavelengths_um)
         check_traceable(probe, f"after setting the sampling wavelengths {wavelengths_um} um")
+    rays_factor = info["sampling_request"]["rays_factor"]
+    counts = {name: round(count * rays_factor) for name, count in counts.items()}
     # Before the pupil and fields are widened: the file's own
     if box + 2 >= len(surfaces):
         raise RuntimeError(f"expected a surface behind the box's output plane, not {surfaces[-1]}")
     reference_rows, reference_arrays = reference(probe, settings, wavelengths_um, box + 2)
     info["reference"] = reference_rows
+    if wide_angles:
+        info["reference_wide"], wide_arrays = reference(
+            probe, settings, wavelengths_um, box + 2, wide_angles
+        )
+        reference_arrays |= wide_arrays
     info["domain"] = widen(probe, settings, name_of_lens)
     check_traceable(probe, f"after widening the pupil and field to {info['domain']}")
     check_domain(probe, info["domain"], waves=len(wavelengths_um))
@@ -659,6 +731,7 @@ def sample_system(
         for name, rays in drawn.items():
             sampled = trace_samples(probe, rays, box + 1, wave)
             entry[f"{name}_rays_traced"] = int((sampled["error"] == 0).sum())
+            entry[f"{name}_rays_blocked_by_code"] = blocked_by_code(sampled)
             arrays.update({f"w{wave}_{name}_{key}": value for key, value in sampled.items()})
         info["wavelengths"].append(entry)
         print(f"    {traced_message(wavelength_um, entry, counts)}")
@@ -666,30 +739,59 @@ def sample_system(
     return info
 
 
+def keep_run(output: Path, relative: Path, new: Path, worked: bool) -> None:
+    """Put a finished run's files (in the folder ``new``) in ``output / relative``.
+
+    Samples that are there already are kept: a run that worked first moves them to
+    ``superseded/<output's name>/<relative>_<their date>/`` beside ``output``. A run that failed
+    leaves them where they are and adds only its own record, as ``info_failed.json``.
+    """
+    destination = output / relative
+    if (destination / "samples.npz").exists():
+        if not worked:
+            shutil.copyfile(new / "info.json", destination / "info_failed.json")
+            print(f"    the earlier samples are left as they were in {destination}")
+            return
+        made = datetime.date.fromtimestamp((destination / "samples.npz").stat().st_mtime)
+        parent = output.parent / "superseded" / output.name / relative.parent
+        name, number = f"{relative.name}_{made.isoformat()}", 1
+        while (parent / name).exists():
+            number += 1
+            name = f"{relative.name}_{made.isoformat()}_{number}"
+        (parent / name).mkdir(parents=True)
+        # Only this run's own files: a lens with bands has their folders beside them
+        for path in [p for p in destination.iterdir() if p.is_file()]:
+            path.rename(parent / name / path.name)
+        print(f"    the earlier samples are now in {parent / name}")
+    destination.mkdir(parents=True, exist_ok=True)
+    for path in new.iterdir():
+        shutil.copyfile(path, destination / path.name)
+
+
 def sample_archive(zos: Any, oss: Any, archive: Path, output: Path, over_range: bool) -> bool:
     """Restore, load and sample one archive; return whether it worked."""
     print(archive.name)
     probe = Probe(zos, oss)
-    destination = output / archive.stem
-    destination.mkdir(parents=True, exist_ok=True)
     information: dict[str, Any] = {"archive": archive.name, "opticstudio": str(zos.version)}
     with tempfile.TemporaryDirectory(ignore_cleanup_errors=True) as temporary:
-        folder = Path(temporary) / "restored"
+        folder, new = Path(temporary) / "restored", Path(temporary) / "new"
         folder.mkdir()
+        new.mkdir()
         try:
             restored = restore_archive(oss, archive, folder)
             information["black_boxes"] = black_boxes_for_zemax(
                 folder, black_box_folder(zos), restored["files_in_archive"]
             )
             load_system(probe, folder)
-            information.update(sample_system(probe, destination, archive.stem, over_range))
+            information.update(sample_system(probe, new, archive.stem, over_range))
             worked = True
         except Exception:  # noqa: BLE001  (OpticStudio raises .NET exceptions of many kinds)
             information["failed"] = traceback.format_exc()
             print(information["failed"])
             worked = False
         oss.new()  # let go of the files before the temporary folder is removed
-    (destination / "info.json").write_text(json.dumps(information, indent=1), encoding="utf-8")
+        (new / "info.json").write_text(json.dumps(information, indent=1), encoding="utf-8")
+        keep_run(output, Path(archive.stem), new, worked)
     return worked
 
 
@@ -716,33 +818,46 @@ def sample_design(
     banded = over_range and len(band_names(design_dir.name)) > 1
     worked = True
     for band in names:
-        destination = output / design_dir.name / (band if banded else "")
-        destination.mkdir(parents=True, exist_ok=True)
         if banded:
             print(f"  band {band}")
-        information: dict[str, Any] = {"name": design_dir.name, "opticstudio": str(zos.version)}
-        try:
-            settings = load_settings(design_dir)
-            information["archive"] = Path(settings.get("zar") or settings["zmx"]).name
-            with opened_lens_file(zos, oss, design_dir, settings) as (source, record):
-                information["vendor_files"] = record
-                load_lens_file(probe, source)
-                if zemax_replaced_glass.SETTING in settings:  # as make_zemax_reference runs it
-                    plan = settings[zemax_replaced_glass.SETTING]
-                    information["replaced_glass"] = zemax_replaced_glass.replace_glass(
-                        zos, probe.oss, plan
-                    )
-                own = settings.get("own_fields", {})
-                angles = own["fields_y"] if own.get("unfold_before_box") else None
-                information.update(
-                    sample_system(probe, destination, design_dir.name, over_range, band, angles)
-                )
-        except (Exception, SystemExit):  # noqa: BLE001  (OpticStudio raises .NET exceptions of many kinds)
-            information["failed"] = traceback.format_exc()
-            print(information["failed"])
-            worked = False
-        (destination / "info.json").write_text(json.dumps(information, indent=1), encoding="utf-8")
+        with tempfile.TemporaryDirectory(ignore_cleanup_errors=True) as temporary:
+            new = Path(temporary)
+            information = sample_opened_design(zos, oss, probe, design_dir, new, over_range, band)
+            (new / "info.json").write_text(json.dumps(information, indent=1), encoding="utf-8")
+            band_worked = "failed" not in information
+            relative = Path(design_dir.name) / band if banded else Path(design_dir.name)
+            keep_run(output, relative, new, band_worked)
+        worked = worked and band_worked
     return worked
+
+
+def sample_opened_design(
+    zos: Any, oss: Any, probe: Probe, design_dir: Path, new: Path, over_range: bool, band: str
+) -> dict[str, Any]:
+    """Open a design's vendor files afresh and sample one band into the folder ``new``; return
+    what goes in ``info.json``, with ``failed`` (the traceback) if it did not work."""
+    information: dict[str, Any] = {"name": design_dir.name, "opticstudio": str(zos.version)}
+    try:
+        settings = load_settings(design_dir)
+        information["archive"] = Path(settings.get("zar") or settings["zmx"]).name
+        with opened_lens_file(zos, oss, design_dir, settings) as (source, record):
+            information["vendor_files"] = record
+            load_lens_file(probe, source)
+            if zemax_replaced_glass.SETTING in settings:  # as make_zemax_reference runs it
+                plan = settings[zemax_replaced_glass.SETTING]
+                information["replaced_glass"] = zemax_replaced_glass.replace_glass(
+                    zos, probe.oss, plan
+                )
+            own = settings.get("own_fields", {})
+            angles = own["fields_y"] if own.get("unfold_before_box") else None
+            wide = wide_field_points(settings) if WIDE_FIELDS in settings else None
+            information.update(
+                sample_system(probe, new, design_dir.name, over_range, band, angles, wide)
+            )
+    except (Exception, SystemExit):  # noqa: BLE001  (OpticStudio raises .NET exceptions of many kinds)
+        information["failed"] = traceback.format_exc()
+        print(information["failed"])
+    return information
 
 
 def main() -> int:

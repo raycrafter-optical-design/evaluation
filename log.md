@@ -1199,3 +1199,7 @@ a tilted one are a separate fault, to be reported by itself if at all.
 **Why:** `spectral_range("n"/"k")` and `coefficients` are already public (0.7.1) and say what we read
 privately; a first draft added `MaterialFile.dispersion_formula`, dropped at the second reading.
 Changing only the reader's tilt order would break order-flag-1 breaks and Optiland's own save and load.
+
+## 2026-12-25: Black boxes sampled wider, and one command for the Zemax PC (raycrafter #575)
+**Decision:** SL50-2P2, Cousa (both bands), TL200-2P2, LSM04-BB and LSM54-850 are sampled further (`blackbox/sampling_domain.py` has each limit and its reason); FTH100-1064 is not. Zemax's own rays near the new edges are an added step, `wide_fields`, not fields of the run. `run_zemax_session.py` works out what waits for Zemax and runs it; it replaces `run_new_boxes.py`. A new fit replaces the old one only if it passes #33's limits and is no worse within the old range.
+**Why:** 91 to 100 % of each lens's own beam still passed in the last tenth of the field, so the limit was ours; on FTH100 59 % did. Extrapolating was rejected: the rays extrapolate well, where the lens cuts them does not. Fields added to the run itself would replace a good reference run, and where a lens cuts the beam Zemax's analyses against field give up (FTH100-1064). Cousa's visible band is widened with the infrared: the two are fitted together only if they have one domain.

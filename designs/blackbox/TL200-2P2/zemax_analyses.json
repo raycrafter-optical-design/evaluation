@@ -40,5 +40,9 @@
   ],
   "image_simulation": {
     "reason": "A chessboard's image beside RayCrafter's image simulation (evaluation #176): the design forms an image."
+  },
+  "wide_fields": {
+    "fields": [[0, 16.5]],
+    "reason": "Rays near the edge of the wider sampling (5 deg): an image height of 16.5 mm is about 4.7 deg."
   }
 }

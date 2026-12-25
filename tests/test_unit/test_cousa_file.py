@@ -120,7 +120,7 @@ def test_the_design_file_of_a_loose_download_is_not_called_a_loose_download():
 
 
 def test_a_loose_black_box_gets_zemax_s_2d_layout():
-    assert list(save_zemax_layouts.views_of({"zbb": "vendor/x.ZBB"})) == ["cross_section"]
+    assert save_zemax_layouts.box_attempts({"zbb": "vendor/x.ZBB"})[0].name == "cross_section"
 
 
 def test_the_pupil_of_a_file_as_authored():
