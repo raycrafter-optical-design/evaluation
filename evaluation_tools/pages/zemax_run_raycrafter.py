@@ -32,6 +32,7 @@ from evaluation_tools.pages.geometric_mtf_rows import (
     instead_fields,
     instead_note,
 )
+from evaluation_tools.pages.mtf_reference import exact_numbers
 from evaluation_tools.pages.rows import (
     DETAIL_MARK,
     WAVEFRONT_MAP_PLANE_NOTE,
@@ -602,7 +603,8 @@ def zemax_curve_read(field: dict, key: str) -> str | None:
 
 def mtf_rows(found: list[dict], key: str, label: str, extra: str, unit: str = "deg") -> list[dict]:
     """The MTF rows from the fields that have ``key``; failing if some fields have no MTF at all
-    (their entry says why, as "none"). A field is compared with Zemax's Huygens MTF if
+    (their entry says why, as "none"). A field is compared with the exact MTF of Zemax's own rays
+    where that is known (``mtf_reference.py``, evaluation #265), else with Zemax's Huygens MTF if
     there is one that can be trusted (evaluation #260), else a difference that would Fail where
     Zemax's own pupil mapping is uneven is Partial unless its Strehl ratio fails too, and a field
     where Zemax's FFT and Huygens MTFs
@@ -627,6 +629,7 @@ def mtf_rows(found: list[dict], key: str, label: str, extra: str, unit: str = "d
             "density_spread": field.get("pupil_density_spread", float("nan")),
             "zemax_curve": zemax_curve_read(field, key),
             **huygens_numbers(field, key),
+            **exact_numbers(field.get(f"exact_{key}")),
         }
         for field in found
         if "none" not in field[key]

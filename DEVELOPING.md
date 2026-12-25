@@ -98,6 +98,11 @@ evaluation_tools/
                              hold (one: the same sum gives Zemax's whole Huygens PSF back; raycrafter #465)
     pupil_weight.py          how much each part of the pupil counts in those two: sqrt(J) of the exit-pupil
                              reference sphere, which conserves the light (raycrafter #580, #583)
+    exact_mtf.py             the exact MTF of Zemax's own saved rays, and the guards that say where it can be
+                             the reference of an MTF row (evaluation #265); uses neither RayCrafter nor Optiland
+    pupil_overlap.py         its integral: a pupil's overlap with itself, between its edges
+    zemax_light.py           its edges: Zemax's rays taken back through the apertures of saved_by_zemax.zmx
+    exact_mtf_comparison.py  RayCrafter's and Zemax's MTFs against it, for both comparisons
     optiland_fields.py       Optiland given the fields Zemax is given where the settings set them (`own_fields.set_fields`)
     image_height_angles.py   the beam angle of a field given as a real image height (RayCrafter's chief
                              ray lands there), and RayCrafter's rays at Zemax's pupil points at that angle
@@ -288,7 +293,8 @@ evaluation_tools/
                            diffraction_rows.py (MTF rows against Zemax's Huygens MTF where there is a trusted one, #86 and #260,
                            and "not comparable" where Zemax's two MTF methods weight the pupil differently;
                            Strehl rows where its Huygens PSF disagrees with its wavefront map, #84),
-                           strehl_reference.py (which of Zemax's Strehl ratios a field is scored against:
+                           mtf_reference.py (which MTF a field is scored against: the exact one of Zemax's rays
+                           or Zemax's own), strehl_reference.py (which of Zemax's Strehl ratios a field is scored against:
                            converged from its OPD or its Huygens PSF, and the note that says so, #287),
                            opd_probe_rows.py (the ideal-lens probe's rows),
                            footprint_section.py (the footprint diagram's rows and figures),

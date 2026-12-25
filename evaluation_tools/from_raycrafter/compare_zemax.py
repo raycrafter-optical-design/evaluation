@@ -107,6 +107,11 @@ from evaluation_tools.from_raycrafter.zernike_comparison import compare_zernike
 from evaluation_tools.from_raycrafter.zmx_round_trip import compare_zmx_round_trip
 from evaluation_tools.from_zemax import zemax_reference as zemax
 from evaluation_tools.from_zemax.compare_optiland import area_weighted_rms, hexapolar_weights
+from evaluation_tools.from_zemax.exact_mtf_comparison import (
+    against_exact,
+    exact_curves,
+    one_wavelength,
+)
 from evaluation_tools.from_zemax.extra_fields import read_extra_fields
 from evaluation_tools.from_zemax.huygens_trust import (
     huygens_mtf_unexplained_reason,
@@ -1151,7 +1156,9 @@ class Comparison:
         result["pupil_mapping_residual"] = zemax.pupil_mapping_residual(traced)
         result["pupil_density_spread"] = zemax.pupil_density_spread(traced)
         result["mtf"] = self.zemax_mtf(index, self.bench.mtf)
-        result["all_wavelengths_mtf"] = self.zemax_mtf(index, self.bench.polychromatic_mtf)
+        result["all_wavelengths_mtf"] = self.zemax_mtf(
+            index, self.bench.polychromatic_mtf, exact=one_wavelength(self.bench)
+        )
         # RayCrafter's geometric MTF only against Zemax's Geometric MTF (raycrafter #551, WP8).
         geometric = geometric_mtf_entry(
             self.bench,
@@ -1164,9 +1171,9 @@ class Comparison:
             result["geometric_mtf"] = geometric
         return result
 
-    def zemax_mtf(self, index: int, ours: Any) -> dict[str, Any]:
+    def zemax_mtf(self, index: int, ours: Any, exact: bool = True) -> dict[str, Any]:
         """One of RayCrafter's MTFs of a field against Zemax's FFT MTF, where there is one to
-        compare with."""
+        compare with, and (``exact``) against the exact MTF of Zemax's rays (evaluation #265)."""
         curves = self.details(index) / "fft_mtf_curves.csv"
         if not curves.exists():
             return {"not_run": "Zemax was not asked for an MTF"}
@@ -1184,6 +1191,7 @@ class Comparison:
         # Zemax's Huygens MTF, where it was asked for: it makes no assumption about the pupil
         # mapping, so it is the comparison where that mapping is uneven (#86).
         huygens_path = self.details(index) / "huygens_mtf_curves.csv"
+        huygens = None
         if huygens_path.exists() and "tangential" in result:
             huygens, huygens_read = zemax.mtf_to_compare(self.details(index), "huygens")
             result["huygens"] = self.mtf(
@@ -1207,6 +1215,8 @@ class Comparison:
             result["outside_zemax_range"] = zemax.outside_zemax_range(ours(index), fft, huygens)
             # Both Zemax numbers and RayCrafter's where they differ most, for the notes.
             result["zemax_two_methods"] = mtf_two_methods(ours(index), fft, huygens)
+        if exact and "tangential" in result:
+            result["exact"] = against_exact(ours(index), self.details(index), fft, huygens)
         # Zemax's Geometric MTF (rays only), where it was asked for (raycrafter #176), against
         # RayCrafter's diffraction MTF: stated beside it, not scored. RayCrafter's own geometric
         # MTF is compared with it in ``geometric_mtf`` (raycrafter #551).
@@ -1627,7 +1637,12 @@ class Comparison:
                 continue
             figure = self.bench.plot(kind, index)
             axes = figure.axes[0]
-            plot_zemax_mtf(axes, theirs, huygens, geometric_curves=geometric)
+            exact = (
+                exact_curves(self.details(index), result.frequency)
+                if not is_geometric(result) and (kind == "mtf" or one_wavelength(self.bench))
+                else None
+            )
+            plot_zemax_mtf(axes, theirs, huygens, geometric_curves=geometric, exact_curves=exact)
             axes.set_xlim(0, theirs["Tangential"][0][-1])
             axes.legend(fontsize=8)
             save(figure, f"{kind}_field_{index + 1}")

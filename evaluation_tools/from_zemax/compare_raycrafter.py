@@ -73,6 +73,11 @@ from evaluation_tools.from_zemax import collection, same_quantities
 from evaluation_tools.from_zemax import zemax_reference as zemax
 from evaluation_tools.from_zemax.analyze_raycrafter import SETTINGS_FILE, widen_paraxial_lenses
 from evaluation_tools.from_zemax.compare_optiland import area_weighted_rms, hexapolar_weights
+from evaluation_tools.from_zemax.exact_mtf_comparison import (
+    against_exact,
+    exact_curves,
+    one_wavelength,
+)
 from evaluation_tools.from_zemax.extra_fields import read_extra_fields, stopped
 from evaluation_tools.from_zemax.huygens_trust import huygens_mtf_untrusted_reason
 from evaluation_tools.from_zemax.image_height_angles import (
@@ -798,6 +803,19 @@ def compare_fields(bench: Bench, design_dir: Path, system: str | None = None) ->
                     entry["huygens_all_wavelengths_mtf_worst_difference"] = compare_mtf(
                         bench.polychromatic_mtf(index), huygens
                     )
+            else:
+                huygens = None
+            # Against the exact MTF of Zemax's own rays, where it can be trusted (#265)
+            if "tangential" in entry["mtf_worst_difference"]:
+                entry["exact_mtf_worst_difference"] = against_exact(
+                    ours_mtf, details, theirs, huygens
+                )
+            if one_wavelength(bench) and "tangential" in entry.get(
+                "all_wavelengths_mtf_worst_difference", {}
+            ):
+                entry["exact_all_wavelengths_mtf_worst_difference"] = against_exact(
+                    bench.polychromatic_mtf(index), details, theirs, huygens
+                )
         # RayCrafter's geometric MTF only against Zemax's Geometric MTF (raycrafter #551, WP8).
         geometric = geometric_mtf_entry(
             bench, index, details, run["settings"], is_geometric(ours_mtf)
@@ -1599,13 +1617,14 @@ def overlay_figures(
             if (details / "huygens_mtf_curves.csv").exists()
             else None
         )
-        one_wavelength = len({round(f.wavelength_nm, 6) for f in bench.fields}) == 1
-        has_colour = one_wavelength and len(bench.polychromatic_mtf(index).frequency) > 0
+        has_colour = one_wavelength(bench) and len(bench.polychromatic_mtf(index).frequency) > 0
         for kind in ("mtf", "colour_mtf") if has_colour else ("mtf",):
             figure = bench.plot(kind, index)
             axes = figure.axes[0]
             limit = axes.get_xlim()
-            plot_zemax_mtf(axes, theirs, huygens)
+            drawn = bench.mtf(index)
+            exact = None if is_geometric(drawn) else exact_curves(details, drawn.frequency)
+            plot_zemax_mtf(axes, theirs, huygens, exact_curves=exact)
             axes.set_xlim(limit if limit[1] > 2 else (0, theirs["Tangential"][0][-1]))
             finish(figure, f"{kind}_field_{number + 1}", axes)
     # Where there is little against field to draw, the ray fan says what the rays do.
