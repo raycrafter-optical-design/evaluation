@@ -312,9 +312,9 @@
     }
    },
    "geometric_mtf": {
-    "tangential": 0.00567013094916613,
+    "tangential": 0.0056286745021006945,
     "frequencies_compared": 85,
-    "sagittal": 0.00567013094916613
+    "sagittal": 0.0056286745021006945
    }
   },
   {
@@ -532,9 +532,9 @@
     "not_comparable": "Zemax says its sampling is too low at this field"
    },
    "geometric_mtf": {
-    "tangential": 0.014724914284890922,
+    "tangential": 0.018991983074850727,
     "frequencies_compared": 57,
-    "sagittal": 0.005338893756440699
+    "sagittal": 0.0052724086282711635
    }
   }
  ],

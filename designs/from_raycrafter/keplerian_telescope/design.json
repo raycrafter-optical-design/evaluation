@@ -14,7 +14,7 @@
  "not_working": [
   {
    "what": "RayCrafter: geometric MTF (Partial).",
-   "cause": "Zemax's Geometric MTF is not the transfer of its own rays: at 1.5 degrees, tangential, 3.5 cycles/mm, Zemax's rays give 0.078 and Zemax prints 0.096. RayCrafter's transfer summed at Zemax's frequencies is within 0.0186 of Zemax's, and its curve as read within 0.0018 of that, so the row's 0.0167 is Zemax's (<a href=\"https://github.com/raycrafter-optical-design/evaluation/issues/256\">evaluation #256</a>).",
+   "cause": "Zemax's Geometric MTF is not the transfer of its own rays: at 1.5 degrees, tangential, 3.5 cycles/mm, Zemax's rays give 0.077, as RayCrafter's do (0.078), and Zemax prints 0.096. RayCrafter's transfer at Zemax's frequencies is within 0.0186 of Zemax's, so the row is Zemax's (<a href=\"https://github.com/raycrafter-optical-design/evaluation/issues/256\">evaluation #256</a>).",
    "ref": "evaluation #256",
    "rows": {
     "raycrafter": [
@@ -33,5 +33,5 @@
    }
   }
  ],
- "lede": "A Keplerian telescope with an ideal eye lens, exported by RayCrafter and traced by Zemax. Rays match. Partial: the geometric MTF at 1.5 degrees, 0.0167 from Zemax's re-run, which is not the transfer of its own rays (the 0.03 pass holds; evaluation #256), the Zernike terms off axis (raycrafter #510) and the RMS wavefront against field."
+ "lede": "A Keplerian telescope with an ideal eye lens, exported by RayCrafter and traced by Zemax. Rays match. Partial: the geometric MTF at 1.5 degrees, 0.0186 from Zemax's re-run, which is not the transfer of its own rays (the 0.03 pass holds; evaluation #256), the Zernike terms off axis (raycrafter #510) and the RMS wavefront against field."
 }

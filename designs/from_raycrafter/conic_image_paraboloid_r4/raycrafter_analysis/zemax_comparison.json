@@ -398,9 +398,9 @@
     }
    },
    "geometric_mtf": {
-    "tangential": 0.001514742388378544,
+    "tangential": 0.0019232033217176435,
     "frequencies_compared": 85,
-    "sagittal": 0.0015147423883785545
+    "sagittal": 0.0019232033217176409
    }
   },
   {
@@ -707,9 +707,9 @@
     }
    },
    "geometric_mtf": {
-    "tangential": 0.014573201538098435,
+    "tangential": 0.014892357075920959,
     "frequencies_compared": 85,
-    "sagittal": 0.005830186241050736
+    "sagittal": 0.012270946445351191
    }
   },
   {
@@ -1013,9 +1013,9 @@
     }
    },
    "geometric_mtf": {
-    "tangential": 0.0840748264787291,
+    "tangential": 0.08465423517887477,
     "frequencies_compared": 24,
-    "sagittal": 0.0385721947152614
+    "sagittal": 0.039501543208052554
    }
   }
  ],

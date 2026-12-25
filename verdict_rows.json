@@ -1933,7 +1933,7 @@
 "route_b": 0.0001
 },
 "raycrafter|from_raycrafter/100mm_TL_biconvex_obj_at_infinity|Geometric MTF, every field": {
-"delta": 0.011469282225625637,
+"delta": 0.005533951662122585,
 "result": "partial",
 "route_b": 0.005
 },
@@ -2438,7 +2438,7 @@
 "route_b": 0.0001
 },
 "raycrafter|from_raycrafter/Galilean_telescope|Geometric MTF, every field": {
-"delta": 0.00618379548698747,
+"delta": 0.006573003680189454,
 "result": "partial",
 "route_b": 0.005
 },
@@ -3578,7 +3578,7 @@
 "route_b": 0.0001
 },
 "raycrafter|from_raycrafter/asphere_AL7560|Geometric MTF, every field": {
-"delta": 0.014724914284890922,
+"delta": 0.018991983074850727,
 "result": "partial",
 "route_b": 0.005
 },
@@ -3978,7 +3978,7 @@
 "route_b": 0.0001
 },
 "raycrafter|from_raycrafter/conic_image_paraboloid_r4|Geometric MTF, every field": {
-"delta": 0.0840748264787291,
+"delta": 0.08465423517887477,
 "result": "fail",
 "route_b": 0.005
 },
@@ -4848,7 +4848,7 @@
 "route_b": 1e-09
 },
 "raycrafter|from_raycrafter/curved_mirror_sphere_f5|Geometric MTF, every field": {
-"delta": 0.00879661733302839,
+"delta": 0.01363726709486679,
 "result": "partial",
 "route_b": 0.005
 },
@@ -7598,7 +7598,7 @@
 "route_b": 0.0001
 },
 "raycrafter|from_raycrafter/ideal_lens_behind_aberrated_singlet|Geometric MTF, every field": {
-"delta": 0.01931940762119566,
+"delta": 0.019626143708992516,
 "result": "partial",
 "route_b": 0.005
 },
@@ -8313,7 +8313,7 @@
 "route_b": 0.0001
 },
 "raycrafter|from_raycrafter/keplerian_telescope|Geometric MTF, every field": {
-"delta": 0.016714668166839655,
+"delta": 0.018558154591984705,
 "result": "partial",
 "route_b": 0.005
 },
@@ -8533,7 +8533,7 @@
 "route_b": 0.0001
 },
 "raycrafter|from_raycrafter/mtf_far_from_focus_f10|Geometric MTF, every field": {
-"delta": 0.01911129604520906,
+"delta": 0.019810586699855894,
 "result": "partial",
 "route_b": 0.005
 },
@@ -9078,7 +9078,7 @@
 "route_b": 1e-09
 },
 "raycrafter|from_raycrafter/oap_built_90deg|Geometric MTF, every field": {
-"delta": 0.04956099594418591,
+"delta": 0.07242153809498866,
 "result": "fail",
 "route_b": 0.005
 },
@@ -9293,7 +9293,7 @@
 "route_b": 1e-09
 },
 "raycrafter|from_raycrafter/oap_stop_pivot_MPD129|Geometric MTF, every field": {
-"delta": 0.06503040574865036,
+"delta": 0.0725246845245241,
 "result": "fail",
 "route_b": 0.005
 },
@@ -11878,7 +11878,7 @@
 "route_b": 1e-09
 },
 "raycrafter|from_raycrafter/sct_8in_f10_flat_corrector|Geometric MTF, every field": {
-"delta": 0.00615762662013515,
+"delta": 0.0071691870743681736,
 "result": "partial",
 "route_b": 0.005
 },

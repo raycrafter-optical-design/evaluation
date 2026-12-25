@@ -11,8 +11,8 @@
  "not_working": [
   {
    "what": "RayCrafter: geometric MTF at 2 degrees (Partial).",
-   "cause": "RayCrafter's geometric MTF is 0.0115 from Zemax's Geometric MTF at 2 degrees, sagittal, at Zemax's own frequencies (within 0.0055 elsewhere); not located, and not Zemax's pupil sampling: with a pupil eight times finer its values moved by under 0.001 (<a href=\"https://github.com/raycrafter-optical-design/evaluation/issues/253\">evaluation #253</a>).",
-   "ref": "evaluation #253",
+   "cause": "Zemax's Geometric MTF is not the transfer of its own rays: at 2 degrees, sagittal, 1.9 cycles/mm, Zemax's rays give 0.0062, as RayCrafter's do, and Zemax prints 0.0007. RayCrafter's transfer at Zemax's frequencies is within 0.0055 of Zemax's (0.0032 elsewhere), so the row is Zemax's; not its pupil sampling, as a pupil eight times finer moved it by under 0.001 (<a href=\"https://github.com/raycrafter-optical-design/evaluation/issues/256\">evaluation #256</a>).",
+   "ref": "evaluation #256",
    "rows": {
     "raycrafter": [
      "Geometric MTF, every field"

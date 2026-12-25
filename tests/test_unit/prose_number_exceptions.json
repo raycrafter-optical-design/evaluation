@@ -68,9 +68,8 @@
  },
  "ideal_lens_behind_aberrated_singlet": {
   "0.68": "the per-ray phase before raycrafter #233 (third field), quoted as history of the fix",
-  "0.928": "worked out for evaluation #256 (RayCrafter's geometric MTF summed exactly at Zemax's own frequencies, or Zemax's own rays_at_image.csv integrated over the pupil); no analysis file holds it, the numbers are in #256's handoff",
   "0.908": "Zemax's Geometric MTF at 10 degrees, tangential, 0.5 cycles/mm (geometric_mtf.txt prints 0.908015), beside the transfer of its own rays (evaluation #256)",
-  "0.0196": "worked out for evaluation #256 (RayCrafter's geometric MTF summed exactly at Zemax's own frequencies, or Zemax's own rays_at_image.csv integrated over the pupil); no analysis file holds it, the numbers are in #256's handoff"
+  "0.927": "the transfer of Zemax's own rays at 10 degrees, tangential, 0.5 cycles/mm, worked out for evaluation #253 (Zemax's own rays_at_image.csv fitted in the pupil and integrated over it); no analysis file holds it"
  },
  "immersion_achromat_into_water": {
   "0.4861": "a wavelength (um) of Zemax's glass index table (as_exported/glass_indices.csv), not an analysis result",
@@ -97,7 +96,8 @@
  "mtf_far_from_focus_f10": {
   "13.9": "waves of defocus, W020 = h^2/2 (1/f - 1/R) / wavelength, arithmetic from the design (Zemax's Z4 agrees)",
   "0.017": "the largest difference of Zemax's Huygens MTF from the exact curve (h/R, zemax_analyses.md), up to 6 cycles/mm, in the run of 2026-12-24",
-  "0.054": "the largest difference of Zemax's Huygens MTF from the exact curve (h/R, zemax_analyses.md), up to 6 cycles/mm, in the run of 2026-12-23"
+  "0.054": "the largest difference of Zemax's Huygens MTF from the exact curve (h/R, zemax_analyses.md), up to 6 cycles/mm, in the run of 2026-12-23",
+  "0.019": "the largest difference of Zemax's Geometric MTF from the exact curve (0.0189 at 3.2 cycles/mm, 2 J1(x)/x times the diffraction limit; zemax_analyses.md, evaluation #256)"
  },
  "mtf_far_from_focus_f50": {
   "0.3167": "the exact Strehl ratio of this pure defocus, sinc squared of W020 (evaluation #243)",
@@ -140,17 +140,33 @@
  },
  "curved_mirror_sphere_f5": {
   "0.435": "per cent: how far Zemax's FFT MTF frequency axis falls short (evaluation #265), a finding, not a number of this design",
-  "0.0065": "the MTF row with RayCrafter's curve put on Zemax's frequency axis (evaluation #265); no analysis file holds it, the number is in #265's handoff"
+  "0.0065": "the MTF row with RayCrafter's curve put on Zemax's frequency axis (evaluation #265); no analysis file holds it, the number is in #265's handoff",
+  "0.948": "the transfer of Zemax's own rays at 0.5 degrees, tangential, 1 cycle/mm, worked out for evaluation #253 (Zemax's own rays_at_image.csv fitted in the pupil and integrated over it); no analysis file holds it",
+  "0.935": "Zemax's Geometric MTF as its geometric_mtf.txt prints it at that frequency, beside the transfer of its own rays (evaluation #256) (0.9345 at 0.5 degrees, tangential, 1 cycle/mm)"
  },
  "oap_built_90deg": {
   "0.078": "Zemax's Geometric MTF at 1 degree, sagittal, 3 cycles/mm (geometric_mtf.txt), beside the transfer of its own rays (evaluation #256)",
   "0.028": "RayCrafter's curve read by straight lines at 3 cycles/mm, as the row reads it (evaluation #256)",
-  "0.0056": "the geometric MTF of Zemax's own rays (rays_at_image.csv) at 1 degree, sagittal, 3 cycles/mm, worked out for evaluation #256 (review of PR #305); no analysis file holds it"
+  "0.0056": "the geometric MTF of Zemax's own rays (rays_at_image.csv) at 1 degree, sagittal, 3 cycles/mm, worked out for evaluation #256 (review of PR #305); no analysis file holds it",
+  "0.0496": "the row's score before evaluation #253, when RayCrafter's curve was read by straight lines between its own points; quoted as history"
  },
  "oap_stop_pivot_MPD129": {
   "0.078": "Zemax's Geometric MTF at 1 degree, sagittal, 3 cycles/mm (geometric_mtf.txt), beside the transfer of its own rays (evaluation #256)",
-  "0.0725": "worked out for evaluation #256 (RayCrafter's geometric MTF summed exactly at Zemax's own frequencies, or Zemax's own rays_at_image.csv integrated over the pupil); no analysis file holds it, the numbers are in #256's handoff",
-  "0.0147": "worked out for evaluation #256 (RayCrafter's geometric MTF summed exactly at Zemax's own frequencies, or Zemax's own rays_at_image.csv integrated over the pupil); no analysis file holds it, the numbers are in #256's handoff",
-  "0.0053": "the geometric MTF of Zemax's own rays (rays_at_image.csv) at 1 degree, sagittal, 3 cycles/mm, worked out for evaluation #256 (review of PR #305); no analysis file holds it"
+  "0.0053": "the geometric MTF of Zemax's own rays (rays_at_image.csv) at 1 degree, sagittal, 3 cycles/mm, worked out for evaluation #256 (review of PR #305); no analysis file holds it",
+  "0.0650": "the row's score before evaluation #253, when RayCrafter's curve was read by straight lines between its own points; quoted as history"
+ },
+ "100mm_TL_biconvex_obj_at_infinity": {
+  "0.0062": "the transfer of Zemax's own rays at 2 degrees, sagittal, 1.9 cycles/mm, worked out for evaluation #253 (Zemax's own rays_at_image.csv fitted in the pupil and integrated over it); no analysis file holds it (RayCrafter's is the same, to 0.0001)"
+ },
+ "Galilean_telescope": {
+  "0.166": "the transfer of Zemax's own rays at 1.5 degrees, tangential, 5 cycles/mm, worked out for evaluation #253 (Zemax's own rays_at_image.csv fitted in the pupil and integrated over it); no analysis file holds it",
+  "0.173": "Zemax's Geometric MTF as its geometric_mtf.txt prints it at that frequency, beside the transfer of its own rays (evaluation #256) (0.1734 at 1.5 degrees, tangential, 5 cycles/mm)"
+ },
+ "asphere_AL7560": {
+  "0.883": "the transfer of Zemax's own rays at 1 degree, tangential, 2 cycles/mm, worked out for evaluation #253 (Zemax's own rays_at_image.csv fitted in the pupil and integrated over it); no analysis file holds it",
+  "0.864": "Zemax's Geometric MTF as its geometric_mtf.txt prints it at that frequency, beside the transfer of its own rays (evaluation #256) (0.8643 at 1 degree, tangential, 2 cycles/mm)"
+ },
+ "keplerian_telescope": {
+  "0.077": "the transfer of Zemax's own rays at 1.5 degrees, tangential, 3.5 cycles/mm, worked out for evaluation #253 (Zemax's own rays_at_image.csv fitted in the pupil and integrated over it); no analysis file holds it"
  }
 }

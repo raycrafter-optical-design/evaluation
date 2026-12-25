@@ -455,9 +455,9 @@
      "sagittal": 0.009590376970034092
     },
     "geometric_mtf_worst_difference": {
-     "tangential": 0.008359797025145554,
+     "tangential": 0.008358044778517981,
      "frequencies_compared": 80,
-     "sagittal": 0.0012970628321890276
+     "sagittal": 0.00122687461697904
     },
     "strehl": {
      "zemax": 0.685,
@@ -663,9 +663,9 @@
      "sagittal": 0.008855469049449227
     },
     "geometric_mtf_worst_difference": {
-     "tangential": 0.005922426546555615,
+     "tangential": 0.005869984074802215,
      "frequencies_compared": 80,
-     "sagittal": 0.005024295591923128
+     "sagittal": 0.0010422471677414193
     },
     "strehl": {
      "zemax": 0.214,

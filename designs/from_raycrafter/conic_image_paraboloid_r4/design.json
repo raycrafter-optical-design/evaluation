@@ -43,6 +43,7 @@
   {
    "what": "Geometric MTF (Fail).",
    "cause": "Zemax's Geometric MTF counts the rays' positions across the axis; RayCrafter's tangential curve is laid along the image surface's tangent plane, as its diffraction MTF is (<a href=\"https://github.com/raycrafter-optical-design/raycrafter/issues/570\">raycrafter #570</a>). At 10 degrees (the surface is tilted 25 degrees) RayCrafter's curve is Zemax's at 0.908 times the frequency; the sagittal is not scaled (<a href=\"https://github.com/raycrafter-optical-design/evaluation/issues/264\">evaluation #264</a>).",
+   "detail": "<!--more-->The sagittal curve is not the tangent plane's: it agrees with the transfer of Zemax's own rays (0.096 at 10 degrees, 10 cycles/mm, as RayCrafter's), and Zemax prints 0.057 there, 0.0395 off, as Zemax's Geometric MTF fills nulls elsewhere (<a href=\"https://github.com/raycrafter-optical-design/evaluation/issues/256\">evaluation #256</a>).",
    "name": "Geometric MTF on a curved image: positions across the axis or along the surface",
    "kind": "definition",
    "rows": {

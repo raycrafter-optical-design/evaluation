@@ -525,9 +525,9 @@
     "geometric_instead": "Too aberrated for a diffraction MTF (550 nm): geometric"
    },
    "geometric_mtf": {
-    "tangential": 0.0136405746807029,
+    "tangential": 0.014700998419591244,
     "frequencies_compared": 49,
-    "sagittal": 0.06503040574865036
+    "sagittal": 0.0725246845245241
    }
   }
  ],
