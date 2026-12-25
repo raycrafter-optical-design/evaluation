@@ -208,7 +208,6 @@ from evaluation_tools.from_zemax.zemax_settings import (  # noqa: E402
     STOP_ON_GALVO,
     TANGENT_PLANE_IMAGE,
     TOLERANCING,
-    WIDE_FIELDS,
     angle_label,
     beam_analyses,
     chosen_configurations,
@@ -234,7 +233,6 @@ from evaluation_tools.from_zemax.zemax_variants import (  # noqa: E402
     move_stop,
     set_huygens_integral,
 )
-from evaluation_tools.from_zemax.zemax_wide_fields import do_wide_fields  # noqa: E402
 from evaluation_tools.from_zemax.zemax_windows import (  # noqa: E402
     plain,
     run_analysis,
@@ -1233,11 +1231,6 @@ def do_huygens_defocus_step(run: Run, source: Path) -> None:
     do_huygens_defocus(run, lambda: open_design(run, source), read_system)
 
 
-def do_wide_fields_step(run: Run, source: Path) -> None:
-    """Rays at fields beyond the file's own (``zemax_wide_fields.py``); in ``wide_fields/``."""
-    do_wide_fields(run, open_design(run, source), trace_extra_fields)
-
-
 def do_finite_object_step(run: Run, source: Path) -> None:
     """The file with its object at a finite distance and each ray aiming setting in turn, all
     its own fields (``zemax_variants.do_finite_object``, raycrafter #572); in
@@ -1290,34 +1283,28 @@ def trace_sagittal_fans(run: Run, name: str, system: dict[str, Any], points: int
     run.attempt(relative, lambda: run.write_csv(relative, rays))
 
 
-def trace_extra_fields(
-    run: Run, name: str, system: dict[str, Any], points: Iterable[float | tuple[float, float]]
-) -> list[dict[str, Any]]:
-    """The numbers and rays at fields that are not in the file, in its own field unit (each a
-    height along y, or ``(x, y)``): ``extra_fields.csv`` and ``rays_at_image_extra_fields.csv``;
-    the rays are returned too.
+def trace_extra_fields(run: Run, name: str, system: dict[str, Any], heights: list[float]) -> None:
+    """The numbers and rays at field heights that are not fields of the file, in the file's own
+    field unit and along y: ``extra_fields.csv`` and ``rays_at_image_extra_fields.csv``.
 
-    The field is the normalised ``Hx``, ``Hy`` of Zemax's own ray trace, so none is added to the file and
+    The field is the normalised ``Hy`` of Zemax's own ray trace, so none is added to the file and
     the file's fields, and every other output, stay as they are.
     """
     unit = FIELD_UNITS[system["field_type"]]
     largest = max(math.hypot(f["x"], f["y"]) for f in system["fields"]) or 1.0
     numbers: list[dict[str, Any]] = []
     rays: list[dict[str, Any]] = []
-    for number, point in enumerate(points, start=1):
-        x, y = point if isinstance(point, tuple) else (0.0, point)
-        hx, hy = x / largest, y / largest
-        label = {"extra_field": number, f"field_x_{unit}": x, f"field_y_{unit}": y}
-        shown = f"({x:g}, {y:g})" if x else f"{y:g}"
+    for number, height in enumerate(heights, start=1):
+        hy = height / largest
+        label = {"extra_field": number, f"field_x_{unit}": 0.0, f"field_y_{unit}": height}
         row = run.attempt(
-            f"{name} extra field {shown} numbers",
-            lambda hx=hx, hy=hy: beam_numbers(run, hx, hy),
+            f"{name} extra field {height:g} numbers", lambda hy=hy: beam_numbers(run, 0.0, hy)
         )
         if row:
             numbers.append({**label, **row})
         traced = run.attempt(
-            f"{name} extra field {shown} rays",
-            lambda hx=hx, hy=hy: trace_pupil(run, hx, hy, "Image"),
+            f"{name} extra field {height:g} rays",
+            lambda hy=hy: trace_pupil(run, 0.0, hy, "Image"),
         )
         rays += [{**label, **ray} for ray in traced or []]
     run.attempt(f"{name} extra fields", lambda: run.write_csv(f"{name}/extra_fields.csv", numbers))
@@ -1325,7 +1312,6 @@ def trace_extra_fields(
         f"{name} extra field rays",
         lambda: run.write_csv(f"{name}/rays_at_image_extra_fields.csv", rays),
     )
-    return rays
 
 
 def trace_paraxial_surfaces(run: Run, name: str, system: dict[str, Any]) -> None:
@@ -1521,7 +1507,6 @@ def do_design(
         STOP_ON_GALVO: lambda: do_stop_on_galvo_step(run, source),
         TANGENT_PLANE_IMAGE: lambda: do_tangent_plane_image_step(run, source),
         RELATIVE_ILLUMINATION: lambda: do_relative_illumination_step(run, source),
-        WIDE_FIELDS: lambda: do_wide_fields_step(run, source),
         HUYGENS_DEFOCUS: lambda: do_huygens_defocus_step(run, source),
         EVALUATION_PLANE: lambda: do_evaluation_plane(run, source, EVALUATION_PLANE),
         EVALUATION_PLANE_WHOLE: lambda: do_evaluation_plane_whole(
@@ -1621,7 +1606,6 @@ ADDED_STEP_FUNCTIONS = {
     STOP_ON_GALVO: do_stop_on_galvo_step,
     TANGENT_PLANE_IMAGE: do_tangent_plane_image_step,
     RELATIVE_ILLUMINATION: do_relative_illumination_step,
-    WIDE_FIELDS: do_wide_fields_step,
     HUYGENS_DEFOCUS: do_huygens_defocus_step,
 }
 
@@ -1741,8 +1725,7 @@ def main() -> int:
         "aiming in turn; stop_on_galvo: the galvo scan with the stop on the galvo; tolerancing: "
         "copies with one build error each, through focus; tangent_plane_image: a curved image "
         "replaced by its tangent plane at the chief ray, MTFs and PSF there; "
-        "relative_illumination: Zemax's Relative Illumination; wide_fields: rays at fields "
-        "beyond the file's own; each where "
+        "relative_illumination: Zemax's Relative Illumination; each where "
         "its zemax_analyses.json asks for it); the run is not replaced",
     )
     options = parser.parse_args()

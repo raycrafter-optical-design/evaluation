@@ -1231,3 +1231,11 @@ the tilted one would be 1.8 mm out of focus, and its Strehl ratio and MTF would 
 ## 2026-12-25: The off-axis Strehl guard (c) accepts Zemax's planar Huygens sum (#275)
 **Decision:** guard (c) holds if Zemax's PSF is given back by the sum over the reference sphere or over a plane, at the same limits; the reference stays the sphere's converged value.
 **Why:** Zemax's Auto setting may sum over a plane (#288); the guard checks that wave, directions and units were read right, and either sum does. Guard (a) was deliberately not widened to cut pupils: an aperture 0.5 % too small at 4 degrees puts no ray on the wrong side, yet moves the Strehl ratio by 0.0053.
+
+## 2026-12-25: `wide_fields` is not a step of the Zemax run any more
+**Decision:** `wide_fields` stays in the black boxes' settings, read by `sample_blackbox.py` alone; the step of
+`make_zemax_reference.py` is gone, and nothing waits for it.
+**Why:** it failed for all five boxes: a ray at a field beyond the file's own has a normalised field above 1, which is
+refused. The sampling widens the largest field first and traces the same fields already. Rejected: widening in the run
+too, as the results of a run are of the vendor's file as it is.
+**Supersedes:** in part, 2026-12-25: Black boxes sampled wider, and one command for the Zemax PC (raycrafter #575).

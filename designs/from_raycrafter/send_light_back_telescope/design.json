@@ -12,7 +12,7 @@
  "wavelengths_um": [
   0.5876
  ],
- "lede": "The light goes through the lenses and the fold mirror twice, by RayCrafter's \"Send the light back\" (raycrafter #588). Zemax must find each lens where it was on the way out, and the same rays at the image.",
+ "lede": "The light goes through the lenses and the fold mirror twice, by RayCrafter's \"Send the light back\" (raycrafter #588). Zemax finds each lens where it was on the way out, and every row matches: rays, spots, footprints, wavefront, Strehl ratio and MTF.",
  "findings": [],
  "export_leaves_out": [
   "- the link between the two passes of the return pass (the lenses on the way back ARE in the file, as separate surfaces with no pickups: moving one no longer moves the other)"

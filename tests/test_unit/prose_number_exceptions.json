@@ -132,9 +132,6 @@
  "conic_image_paraboloid_r4": {
   "0.908": "the cosine of the image surface's tilt at the 10 degree chief ray (slope -0.463, from the file's surface): Zemax's geometric MTF is RayCrafter's at this times the frequency (evaluation #264)"
  },
- "immersion_object_under_coverslip": {
-  "0.959": "the on-axis Huygens Strehl ratio of the #288 test with Zemax's integral forced to planar (superseded/2026-12-24_huygens_integral_test/Zemax_reference_output/as_exported/field_+0_mm/huygens_psf.txt); not the reference"
- },
  "scan_system_SL50_TL200_Cousa": {
   "0.357": "Zemax's Huygens Strehl ratio at the corner scan positions (as_exported_configurations/configuration_{1,3,9,11}/field_+0_deg/huygens_psf.txt)",
   "4.4": "RMS spot (um) of Zemax's own rays at the corner scan positions (area-weighted, as_exported_configurations/rays_at_image.csv)",

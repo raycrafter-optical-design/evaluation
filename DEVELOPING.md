@@ -154,7 +154,7 @@ evaluation_tools/
     zemax_inserted_surfaces.py  lenses inserted behind a black box before the run (a box in a system, evaluation #34)
     zemax_replaced_glass.py  a glass of the vendor's file replaced by a model glass before the run (Cousa's SEAWATER by water)
     run_zemax_session.py     every Zemax step that is waiting, in one command: boxes sampled, --pending, --only, pictures
-    zemax_wide_fields.py     rays at fields beyond a file's own (--only wide_fields), for the edge of a box's sampling
+    zemax_wide_fields.py     a box's fields beyond its own file, near the edge of its sampling: read by sample_blackbox.py
     save_zemax_layouts.py    pictures of Zemax's layout (3D, or 2D for a black box), by a person on the Zemax PC
     zemax_reference.py       reads that run
     huygens_trust.py         whether a Huygens MTF's grid (window, frequency step) is fine enough to score (#86)

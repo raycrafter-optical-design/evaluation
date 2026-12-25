@@ -76,8 +76,9 @@ at 0.93 um, below the 1e-6 that counts as a pass and within the predicted 2.6e-7
 
 The box is sampled again, to 8.5 deg, the pupil as it was, in both bands (now 7 deg; `blackbox/sampling_domain.py`), as the corner of the vendor's
 usable +-5 deg scan is at 7.06 deg.
-`wide_fields` adds Zemax's own rays at 8 deg, near the new edge, to `Zemax_reference_output/wide_fields/`; nothing
-else there changes. Zemax's error code of every ray is kept. Every blocked ray so far had error 6, also those the rim
+`wide_fields` names fields near the new edge, 8 deg. `sample_blackbox.py` traces them with the samples
+(`reference_wide_w...`); they are no step of `make_zemax_reference.py`, as Zemax's ray trace takes no field beyond the
+file's own. Zemax's error code of every ray is kept. Every blocked ray so far had error 6, also those the rim
 plainly stops; another code would mean another cause. If the rays stop before the new edge, that is a result.
 
 **The new fit replaces the old one only if** it passes evaluation #33's limits (`fit_blackbox.py`) **and** is no worse than

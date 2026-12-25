@@ -30,8 +30,9 @@ wavefront by amplitude). The comparison weights Optiland's rays the same way.
 
 The box is sampled again, to 16.5 deg and a pupil radius of 6 mm (now 13.8 deg, 5 mm; `blackbox/sampling_domain.py`), as the corner of a galvo pair
 scanned +-10 deg is at 14.1 deg (raycrafter #575).
-`wide_fields` adds Zemax's own rays at 13.8, 14.1 and 16 deg on y and at (10.15, 10) deg, near the new edge, to `Zemax_reference_output/wide_fields/`; nothing
-else there changes. Zemax's error code of every ray is kept. Every blocked ray so far had error 6, also those the rim
+`wide_fields` names fields near the new edge, 13.8, 14.1 and 16 deg on y and at (10.15, 10) deg. `sample_blackbox.py` traces them with the samples
+(`reference_wide_w...`); they are no step of `make_zemax_reference.py`, as Zemax's ray trace takes no field beyond the
+file's own. Zemax's error code of every ray is kept. Every blocked ray so far had error 6, also those the rim
 plainly stops; another code would mean another cause. If the rays stop before the new edge, that is a result.
 
 **The new fit replaces the old one only if** it passes evaluation #33's limits (`fit_blackbox.py`) **and** is no worse than

@@ -770,7 +770,7 @@ uv run make_zemax_reference.py cousa_with_paraxial_scan_engine FTH100-1064 --onl
 
 ## The light sent back through the same lenses; a PSF out of focus (raycrafter #588, #558)
 
-Written on 2026-12-25, not yet run. Two new designs (ordinary runs) and one added step, `huygens_defocus`
+Written and run on 2026-12-25. Two new designs (ordinary runs) and one added step, `huygens_defocus`
 (`zemax_huygens_defocus.py`), about 5 minutes together. `run_zemax_session.py` lists them with whatever else is waiting; with
 the designs named it does only these:
 

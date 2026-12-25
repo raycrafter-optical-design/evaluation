@@ -2,7 +2,7 @@
 
 What Zemax is asked for and why. The settings are in `zemax_analyses.json`. A person runs
 `evaluation_tools/from_zemax/make_zemax_reference.py` (`RUN_ZEMAX.md` beside it); this design is picked up
-by `--pending`. Nothing is set by hand in OpticStudio, and the script needed no new step. Not yet run.
+by `--pending`. Nothing is set by hand in OpticStudio, and the script needed no new step. Run on 2026-12-25 (the result is at the end).
 
 ## The design
 
@@ -26,7 +26,7 @@ mirror stands between two coordinate breaks:
 | 11 | mirror | | | |
 | 12 | break, then 75 mm to the fold mirror | 1.000304710232 | -1.73196284128 | 1 |
 
-No Zemax run in this repository has a break with the order flag 1. It must turn about y first and then about x, which
+No Zemax run in this repository had a break with the order flag 1 before this one. It must turn about y first and then about x, which
 undoes surface 10 exactly.
 
 ## Expected (RayCrafter, pin bf6feb80; written before any run)
@@ -70,3 +70,12 @@ and no Huygens MTF is asked for. The FFT MTF, the FFT PSF and the wavefront map 
 
 A trace of our own through the exported file, by Zemax's documented rules, gives the same chief rays to 1e-12 mm
 and stops the same number of rays. That is not a Zemax result: a rule of Zemax's that we read wrongly would be wrong in both.
+
+## Result (Zemax run of 2026-12-25)
+
+`return_pass_check` says PASS on every line. Behind the tilted mirror every surface stands as without the tilt, to
+5.7e-14 mm and 4.4e-16 in its axes, so the order flag 1 undoes the tilt as meant. The chief rays land at
+(-4.414320, -2.548609) and (-4.443998, -1.279973) mm, as predicted.
+
+Every row of the comparison is Match but the f-number: RayCrafter's (40.85) is of the light that gets through, Zemax's
+(37.49) of the 4 mm beam as set. The focal lengths agree.

@@ -24,8 +24,7 @@ rays are checked after each change (``require_okay``). Written into
 ``_grid.csv`` (as every Huygens PSF); and ``huygens_defocus/huygens_defocus_run.json``, what Zemax
 held for each. ``huygens_defocus_check.py`` compares them with the predictions, on any machine.
 
-NOT YET RUN IN ZEMAX: written on 2026-12-25 without OpticStudio at hand. Each call it makes has
-run before (the Huygens PSF and integral, the stop moved, a thickness set).
+First run in Zemax on 2026-12-25 (OpticStudio 24.1.3), without a failed step.
 """
 
 from __future__ import annotations

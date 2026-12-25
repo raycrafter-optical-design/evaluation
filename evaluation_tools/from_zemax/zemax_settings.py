@@ -77,7 +77,8 @@ TANGENT_PLANE_IMAGE = "tangent_plane_image"
 # Zemax's Relative Illumination of a design already run (``zemax_relative_illumination.py``,
 # evaluation #194): opt-in and added like POP.
 RELATIVE_ILLUMINATION = "relative_illumination"
-# Rays at fields beyond the file's own (``zemax_wide_fields.py``): opt-in and added like POP.
+# Fields beyond a black box's own file, which ``sample_blackbox.py`` traces
+# (``zemax_wide_fields.py``): read by the sampling only, so asking for them needs no run.
 WIDE_FIELDS = "wide_fields"
 # Huygens PSFs with the image out of focus, the integral or the stop changed
 # (``zemax_huygens_defocus.py``, raycrafter #558): opt-in and added like POP.
@@ -99,7 +100,6 @@ ADDED_STEPS = (
     TOLERANCING,
     TANGENT_PLANE_IMAGE,
     RELATIVE_ILLUMINATION,
-    WIDE_FIELDS,
     HUYGENS_DEFOCUS,
 )
 # Zemax's setting of the Huygens integral (System Explorer, Advanced): the name in a design's
@@ -255,9 +255,9 @@ def pending_reason(design_dir: Path) -> str | None:
     current = {
         key: value
         for key, value in json.loads(settings_path.read_text(encoding="utf-8")).items()
-        if key not in ADDED_STEPS
+        if key not in (*ADDED_STEPS, WIDE_FIELDS)
     }
-    earlier = {key: value for key, value in used.items() if key not in ADDED_STEPS}
+    earlier = {key: value for key, value in used.items() if key not in (*ADDED_STEPS, WIDE_FIELDS)}
     # An analysis added to ``skip`` asks Zemax for nothing new: the run already holds more than
     # the settings now want (cylinder_pcx's Wavefront Map, whose sampling Zemax called too low).
     # Only a skip that loses names makes a run pending.
@@ -987,14 +987,7 @@ def list_plan(design_dir: Path, settings: dict[str, Any]) -> None:
                 f"{plan['huygens_image']} image) with the image moved by "
                 f"{', '.join(f'{each:+g}' for each in plan['defocus_mm'])} mm, for each of "
                 f"{', '.join(plan['variants'])}: {HUYGENS_DEFOCUS}/ (or alone, on a design "
-                f"already run: --only {HUYGENS_DEFOCUS}). Not yet run in Zemax"
-            )
-            continue
-        if name == WIDE_FIELDS:
-            fields = "; ".join(f"({x:g}, {y:g})" for x, y in settings[WIDE_FIELDS]["fields"])
-            print(
-                f"    rays at fields beyond the file's own, (x, y) = {fields}: {WIDE_FIELDS}/ (or "
-                f"alone, on a design already run: --only {WIDE_FIELDS})"
+                f"already run: --only {HUYGENS_DEFOCUS})"
             )
             continue
         if name == POP:

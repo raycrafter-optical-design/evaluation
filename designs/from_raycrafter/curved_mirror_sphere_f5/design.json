@@ -13,13 +13,13 @@
  "wavelengths_um": [
   0.55
  ],
- "lede": "A concave spherical mirror at F/5, traced unfolded by RayCrafter, by real reflection in Zemax. Rays and spots match (0.0627825 mm on axis), and the rim stops the same 37 rays off axis. The RMS wavefront matches, and so does the MTF, against the one worked out from Zemax's own rays (evaluation #265). Geometric MTF Partial (0.0136): Zemax's is low at its first step (evaluation #256).<!--more-->Off axis, the gap seen before in the RMS wavefront came from the Wavefront Map's sampling of the cut pupil. At 0.5 deg the aberrations are too large for a diffraction calculation: RayCrafter bounds the Strehl ratio (below 0.35; Zemax 0.031, Match, raycrafter #551) and gives its geometric MTF, within 0.0136 of Zemax's re-run Geometric MTF at every field.",
+ "lede": "A concave spherical mirror at F/5, traced unfolded by RayCrafter, by real reflection in Zemax. Rays and spots match (0.0627825 mm on axis), and the rim stops the same 37 rays off axis. The RMS wavefront matches, and so does the MTF, against the one worked out from Zemax's own rays (evaluation #265). Geometric MTF Partial (0.0137): Zemax's is low at its first step (evaluation #256).<!--more-->Off axis, the gap seen before in the RMS wavefront came from the Wavefront Map's sampling of the cut pupil. At 0.5 deg the aberrations are too large for a diffraction calculation: RayCrafter bounds the Strehl ratio (below 0.35; Zemax 0.031, Match, raycrafter #551) and gives its geometric MTF, within 0.0137 of Zemax's re-run Geometric MTF at every field.",
  "findings": [],
  "compare_seidel": true,
  "not_working": [
   {
    "what": "RayCrafter: geometric MTF (Partial).",
-   "cause": "Zemax's Geometric MTF reads low at its first step: at 0.5 degrees, tangential, 1 cycle/mm, Zemax's own rays give 0.948, as RayCrafter's do, and Zemax prints 0.935. RayCrafter's transfer at Zemax's frequencies is within 0.0136 of Zemax's (0.0100 on the axis, also at that step), so the row is Zemax's (<a href=\"https://github.com/raycrafter-optical-design/evaluation/issues/256\">evaluation #256</a>).",
+   "cause": "Zemax's Geometric MTF reads low at its first step: at 0.5 degrees, tangential, 1 cycle/mm, Zemax's own rays give 0.948, as RayCrafter's do, and Zemax prints 0.935. RayCrafter's transfer at Zemax's frequencies is within 0.0137 of Zemax's (0.0100 on the axis, also at that step), so the row is Zemax's (<a href=\"https://github.com/raycrafter-optical-design/evaluation/issues/256\">evaluation #256</a>).",
    "ref": "evaluation #256",
    "rows": {
     "raycrafter": [

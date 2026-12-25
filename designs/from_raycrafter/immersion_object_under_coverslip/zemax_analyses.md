@@ -61,7 +61,7 @@ Strehl row stays set aside as a reversed sphere (#84), as before the test.
 
 ## Out of focus: the Huygens PSF three ways ([raycrafter #558](https://github.com/raycrafter-optical-design/raycrafter/issues/558))
 
-Added on 2026-12-25; not yet run. The step `huygens_defocus` is added to the run above and changes nothing in it:
+Added and run on 2026-12-25 (the result is at the end). The step `huygens_defocus` is added to the run above and changes nothing in it:
 `uv run make_zemax_reference.py immersion_object_under_coverslip --only huygens_defocus`.
 
 The exit pupil lies 1.4 mm from the image. RayCrafter summed the PSF from that pupil's sphere, which is wrong out of
@@ -90,3 +90,16 @@ every ray counted the same it would be 0.954, 0.028, 0.197 and 0.009, and Zemax'
 **Pass:** `uv run python -m evaluation_tools.from_raycrafter.huygens_defocus_check` (any machine) says PASS for
 `stop_on_lens` and `planar` at all four distances: within 0.005 of the prediction, and `stop_on_lens` within 0.01 of
 RayCrafter. Then #558's fix is confirmed. `auto` decides nothing: it shows what Zemax's own sphere gives there.
+
+**Result (Zemax run of 2026-12-25):** seven of the eight deciding lines pass, one fails.
+
+| Image moved by | `stop_on_lens` | `planar` | `auto` | RayCrafter, pin bf6feb80 |
+|---|---|---|---|---|
+| 0 mm | 0.9592 | 0.9592 | 0.9611 | 0.9595 |
+| +1 mm | 0.2524 | 0.2524 (Fail: 0.243 predicted) | 0.1035 | 0.2599 |
+| -1 mm | 0.0833 | 0.0833 | 0.0527 | 0.0827 |
+| +2 mm | 0.0440 | 0.0440 | 0.0087 | 0.0402 |
+
+Zemax gives the same number for `stop_on_lens` and `planar`, so at +1 mm our prediction of `planar` was 0.0094 off, over
+the limit of 0.005, which stays as it was. RayCrafter is within 0.0075 of Zemax at all four distances (limit 0.01).
+`auto` is far from both out of focus, and from our prediction of it.
