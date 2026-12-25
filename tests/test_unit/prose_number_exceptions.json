@@ -112,8 +112,7 @@
  "FTH100-1064": {
   "16.5": "degrees, where the box's rims stop the first rays: a trace through the surrogate (none at 16 deg); the comparison's own scan is in whole degrees",
   "14.43": "degrees, the corner of Zemax's grid distortion in x and y (grid_distortion.txt in Zemax_reference_output), 20 deg on the diagonal",
-  "0.878": "the corner square of the chessboard over the middle ones, measured on the figures of evaluation #194 with the fix of raycrafter #582 (its handoff comment); no analysis file holds it",
-  "0.873": "as the number beside it, read off Zemax's own Image Simulation picture",
+  "0.873": "the corner square of the chessboard over the middle ones, read off Zemax's own Image Simulation picture; RayCrafter's 0.878 beside it is measured on the figures of evaluation #194 with the fix of raycrafter #582 (its handoff comment), and needs no entry only because a Strehl ratio in the data rounds to it",
   "12.8": "degrees, a white square on the chessboard's diagonal",
   "7.8": "degrees, a white square on the chessboard's diagonal",
   "0.918": "as the number beside it, read off Zemax's own Image Simulation picture",

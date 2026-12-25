@@ -456,8 +456,9 @@
     "zemax": 0.918,
     "raycrafter": 0.9130659897182106,
     "raycrafter_equal_amplitude": 0.9130659895108577,
-    "zemax_converged_strehl": 0.9130659837976476,
-    "zemax_converged_at_centre": 0.9130659837976474,
+    "zemax_converged_strehl": 0.9130362056440862,
+    "zemax_converged_even_weight": 0.9130659837976476,
+    "zemax_converged_at_centre": 0.9130362056440862,
     "zemax_converged_rim": 1.0,
     "zemax_converged_rim_spread": 0.0,
     "zemax_converged_fit_waves": 1.6189391555121446e-07
@@ -506,7 +507,7 @@
     "raycrafter": 77.3739360855521
    },
    "divergence_urad_through": {
-    "zemax": 68.27351372735518,
+    "zemax": 68.2735137273552,
     "raycrafter": 68.27346443004821,
     "zemax_definition": 68.30414805969643
    },
@@ -517,10 +518,13 @@
    "strehl": {
     "zemax": 0.749,
     "raycrafter": 0.7538802110554755,
-    "raycrafter_equal_amplitude": 0.7538800635915683
+    "raycrafter_equal_amplitude": 0.7538800635915683,
+    "zemax_converged_off_axis": true,
+    "zemax_converged_not_computed": "56 of Zemax's 331 rays are stopped or lost there, and its output does not say where the rim cuts the pupil",
+    "zemax_converged_refused_by": "rays stopped"
    },
    "pupil_mapping_residual": 1.7592747417034,
-   "pupil_density_spread": 463.04002741655404,
+   "pupil_density_spread": 463.0400274246415,
    "mtf": {
     "declined": "No MTF: the output is collimated"
    },
@@ -563,8 +567,8 @@
     "raycrafter": 196.77614282730264
    },
    "divergence_urad_through": {
-    "zemax": 193.86154608122402,
-    "raycrafter": 193.8615390800761,
+    "zemax": 193.861546081224,
+    "raycrafter": 193.86153908007617,
     "zemax_definition": 194.25951288587655
    },
    "rms_wavefront_waves": {
@@ -574,10 +578,13 @@
    "strehl": {
     "zemax": 0.145,
     "raycrafter": 0.14241432845960733,
-    "raycrafter_equal_amplitude": 0.1424128983009157
+    "raycrafter_equal_amplitude": 0.1424128983009157,
+    "zemax_converged_off_axis": true,
+    "zemax_converged_not_computed": "113 of Zemax's 331 rays are stopped or lost there, and its output does not say where the rim cuts the pupil",
+    "zemax_converged_refused_by": "rays stopped"
    },
    "pupil_mapping_residual": 1.0940131832821367,
-   "pupil_density_spread": 688.363782040545,
+   "pupil_density_spread": 688.363782041588,
    "mtf": {
     "declined": "No MTF: the output is collimated"
    },
@@ -894,30 +901,30 @@
    ],
    "zemax_rms_waves": 0.0477886,
    "raycrafter_waves": [
-    0.07106664148355077,
-    2.0462023460170176e-12,
-    6.343647937674668e-13,
-    0.046192449040036776,
-    -4.186675813433634e-12,
-    1.5294127997476231e-12,
-    -1.2688183498115423e-12,
-    -7.345478798782487e-13,
-    -3.020632850022232e-12,
-    1.694138990063817e-12,
-    0.011490670567859728,
-    -1.433662203168505e-12,
-    9.75796632623864e-13,
-    9.392493700117674e-13,
-    -4.221684660925609e-12,
-    5.784751312947617e-12,
-    -2.117828482028905e-12,
-    9.338431178514128e-14,
-    8.681230240963414e-13,
-    -3.716679965366527e-12,
-    -9.128894336426704e-13
+    0.07106664148355075,
+    2.0462021833866917e-12,
+    6.343671248021376e-13,
+    0.04619244904003677,
+    -4.1866759625114325e-12,
+    1.529412013701048e-12,
+    -1.2688182617201157e-12,
+    -7.345485439520794e-13,
+    -3.0206330058762942e-12,
+    1.694139728676547e-12,
+    0.011490670567859716,
+    -1.4336617830401632e-12,
+    9.757972966976947e-13,
+    9.39250115400761e-13,
+    -4.2216848506609894e-12,
+    5.784750282955553e-12,
+    -2.117827939927819e-12,
+    9.338406783965247e-14,
+    8.681226310730539e-13,
+    -3.716680121220589e-12,
+    -9.128890135143286e-13
    ],
    "raycrafter_rms_waves": 0.04789196631085384,
-   "worst_difference_waves": 9.919432140272078e-06,
+   "worst_difference_waves": 9.91943214028422e-06,
    "worst_term": 11
   },
   {

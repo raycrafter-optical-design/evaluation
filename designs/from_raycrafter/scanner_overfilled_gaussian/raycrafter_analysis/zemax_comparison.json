@@ -108,11 +108,12 @@
     "zemax": 1.0,
     "raycrafter": 1.000000000000003,
     "raycrafter_equal_amplitude": 1.0000000000000089,
-    "zemax_converged_strehl": 1.0000000000000004,
-    "zemax_converged_at_centre": 1.0000000000000004,
+    "zemax_converged_strehl": 1.0,
+    "zemax_converged_even_weight": 1.0000000000000004,
+    "zemax_converged_at_centre": 1.0,
     "zemax_converged_rim": 0.6681319383027922,
-    "zemax_converged_rim_spread": 0.0,
-    "zemax_converged_fit_waves": 1.3982794215057185e-11
+    "zemax_converged_rim_spread": 4.440892098500626e-16,
+    "zemax_converged_fit_waves": 1.3982794215057017e-11
    },
    "pupil_mapping_residual": 0.957269140313253,
    "pupil_density_spread": Infinity,

@@ -32,6 +32,7 @@ from raycrafter.core.strehl_bound import is_known
 from evaluation_tools.designs import DESIGN_KINDS, design_folders
 from evaluation_tools.from_zemax import zemax_reference as zemax
 from evaluation_tools.from_zemax.converged_strehl import converged_axial_strehl
+from evaluation_tools.from_zemax.converged_strehl_off_axis import converged_off_axis_strehl
 
 SAME_MAP_WAVES = 1e-6  # two wavefront maps this close are one wavefront (Zemax prints 1e-12)
 
@@ -142,7 +143,7 @@ def strehl_on_zemax_grid(
         this wavefront map. Where RayCrafter gives no PSF, ``declined`` is its reason, or, where
         the aberrations are too large to work the Strehl ratio out and RayCrafter bounds it
         (raycrafter #551), ``raycrafter_bound``, the most it can be (``strehl_bound_of``).
-        On the axis, the ``zemax_converged_*`` keys of ``converged_evidence``.
+        Also the ``zemax_converged_*`` keys of ``converged_evidence``.
     """
     huygens = details / "huygens_psf.txt"
     result: dict[str, Any] = {
@@ -164,6 +165,7 @@ def strehl_on_zemax_grid(
         # what RayCrafter's grid shows: RayCrafter's own peak is the like-for-like number.
         result["raycrafter"] = result["raycrafter_peak"]
         result["raycrafter_grid_too_small"] = True
+        result.update(converged_evidence(details, between_pixels=True))
     with equal_amplitude_rays():
         equal = bench.psf(index, pixel_um=result["pixel_um"])
     result["raycrafter_equal_amplitude"] = float(
@@ -188,13 +190,23 @@ def strehl_on_zemax_grid(
     return result
 
 
-def converged_evidence(details: Path) -> dict[str, Any]:
-    """On the axis, the Strehl ratio converged from Zemax's own OPD and its checks
-    (``converged_strehl.converged_axial_strehl``; evaluation #287, #288), or why there is none;
-    nothing at another field."""
-    if not details.name.startswith("field_+0_"):
-        return {}
-    return dict(converged_axial_strehl(details))
+def converged_evidence(details: Path, between_pixels: bool = False) -> dict[str, Any]:
+    """The Strehl ratio converged from Zemax's own OPD at a field and its checks, or why there is
+    none: on the axis ``converged_strehl.converged_axial_strehl`` (evaluation #287, #288), off it
+    ``converged_strehl_off_axis.converged_off_axis_strehl`` (raycrafter #465).
+
+    Off the axis the peak can lie between Zemax's pixels (0.005 higher on refractor_triplet_4in_f7),
+    so like is compared with like: ``zemax_converged_strehl`` is on Zemax's pixels, where
+    RayCrafter's is read on them, and the peak itself (``between_pixels``) where RayCrafter's is
+    its own peak. On the axis the peak is a pixel, or a ring.
+    """
+    if details.name.startswith("field_+0_"):
+        return dict(converged_axial_strehl(details))
+    result = dict(converged_off_axis_strehl(details))
+    if between_pixels and "zemax_converged_peak" in result:
+        result["zemax_converged_strehl"] = result["zemax_converged_peak"]
+        del result["zemax_converged_even_weight"]  # it is of the pixels
+    return result
 
 
 def _zemax_own_strehl_ratios(details: Path) -> dict[str, float]:

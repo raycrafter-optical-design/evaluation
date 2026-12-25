@@ -119,9 +119,9 @@
    "raycrafter_at_zemax_pupil_points": {
     "rays_through": 17101,
     "disagree": 0,
-    "rms_mm": 0.013900514104979058
+    "rms_mm": 0.01390051410497906
    },
-   "raycrafter_fine_rms_spot_mm": 0.014171682712154621,
+   "raycrafter_fine_rms_spot_mm": 0.014171682712154623,
    "raycrafter_fine_rms_pattern": "grid",
    "ray_fan_worst_difference_mm": 2.6645352591003757e-14,
    "through_focus": {
@@ -162,11 +162,12 @@
     "zemax": 0.174,
     "pixel_um": 2.0,
     "exit_pupil_position_mm": -133.98014784745322,
-    "zemax_converged_strehl": 0.18094812994662401,
-    "zemax_converged_at_centre": 0.18094812994662396,
+    "zemax_converged_strehl": 0.18110658098230556,
+    "zemax_converged_even_weight": 0.18094812994662426,
+    "zemax_converged_at_centre": 0.18110658098230556,
     "zemax_converged_rim": 0.7891679447698376,
-    "zemax_converged_rim_spread": 0.009727292213559419,
-    "zemax_converged_fit_waves": 2.615773153635814e-10,
+    "zemax_converged_rim_spread": 0.009776540875004486,
+    "zemax_converged_fit_waves": 2.615782035420011e-10,
     "raycrafter": 0.17488000626657985,
     "raycrafter_peak": 0.17488000626658007,
     "raycrafter_equal_amplitude": 0.1744437218523414,
@@ -306,7 +307,7 @@
     "disagree": 0,
     "rms_mm": 0.013991040618077046
    },
-   "raycrafter_fine_rms_spot_mm": 0.014258925843017243,
+   "raycrafter_fine_rms_spot_mm": 0.014258925843017245,
    "raycrafter_fine_rms_pattern": "grid",
    "ray_fan_worst_difference_mm": 4.1466829969749597e-14,
    "through_focus": {
@@ -347,6 +348,9 @@
     "zemax": 0.133,
     "pixel_um": 2.0,
     "exit_pupil_position_mm": -133.98014784745322,
+    "zemax_converged_off_axis": true,
+    "zemax_converged_not_computed": "10836 of Zemax's 27937 rays are stopped or lost there, and its output does not say where the rim cuts the pupil",
+    "zemax_converged_refused_by": "rays stopped",
     "raycrafter": 0.13360274420225104,
     "raycrafter_peak": 0.17282272835919188,
     "raycrafter_equal_amplitude": 0.13337459258826695,
