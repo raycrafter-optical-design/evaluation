@@ -3,7 +3,8 @@
 A stop plane lies 0.4 mm inside the sag of the lens behind it (a negative thickness), so the rays
 travel a little way back to the lens. Optiland takes them back, except the steep ones whose line
 also meets the front half of the sphere ahead of them, near its equator: those it moves forward to
-a point outside the lens. No ray is reported as lost there.
+a point outside the lens, and traces on from there. The image is in the glass, so that they reach
+it; at a rear surface they would be lost, which looks like ordinary vignetting.
 
 The same happens where the rims of two lenses touch or overlap, which is where we met it: the last
 line is one ray of US08964096-2 at 16 degrees, which in Zemax meets the lens a short way back.
@@ -26,9 +27,8 @@ for angle_deg in (0.0, 20.0, 35.0, 40.0, 45.0):
     lens = Optic()
     lens.surfaces.add(index=0, thickness=np.inf)
     lens.surfaces.add(index=1, thickness=-0.4, is_stop=True)  # stop plane inside the lens's sag
-    lens.surfaces.add(index=2, radius=3.0, thickness=2.0, material="N-BK7")
-    lens.surfaces.add(index=3, thickness=3.0)
-    lens.surfaces.add(index=4)
+    lens.surfaces.add(index=2, radius=3.0, thickness=4.0, material="N-BK7")
+    lens.surfaces.add(index=3)  # the image plane, in the glass
     lens.set_aperture("EPD", 3.0)
     lens.fields.set_type("angle")
     lens.fields.add(y=angle_deg)
@@ -42,8 +42,10 @@ for angle_deg in (0.0, 20.0, 35.0, 40.0, 45.0):
     line = f"{angle_deg:3.0f} deg: {wrong.sum():2d} of {wrong.size} rays go to the far side"
     if wrong.any():
         line += (
-            f", {height_mm[wrong].min():.2f} to {height_mm[wrong].max():.2f} mm from the axis"
-            f" (the others: at most {height_mm[~wrong].max():.2f} mm)"
+            f", up to {height_mm[wrong].max():.2f} mm from the axis"
+            f" (the others: {height_mm[~wrong].max():.2f} mm),"
+            f"\n        and meet the image at y = {y[3][wrong].min():.2f} to {y[3][wrong].max():.2f} mm"
+            f" (the others: {y[3][~wrong].min():.2f} to {y[3][~wrong].max():.2f} mm)"
         )
     print(line)
 

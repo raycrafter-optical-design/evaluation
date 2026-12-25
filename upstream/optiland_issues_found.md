@@ -875,11 +875,11 @@ Also: the *Seidel coefficients, sizes* row fails because of the r^4 term (entry 
 
 **Tracked in:** [#87](https://github.com/raycrafter-optical-design/evaluation/issues/87).
 
-**Upstream:** not filed. [optiland#1264](https://github.com/optiland/optiland/issues/1264) (open, another user's, found 2026-12-25) reports the same rule on even aspheres, where the ray becomes NaN; the maintainer answered that travelling back (t < 0) is meant to work. The fix agreed there is for aspheres only, so a comment with the sphere is drafted in #87.
+**Upstream:** not filed. [optiland#1264](https://github.com/optiland/optiland/issues/1264) (open, another user's, found 2026-12-25) reports the same rule on even aspheres, where the ray becomes NaN; the maintainer answered that travelling back (t < 0) is meant to work. The fix agreed there is for aspheres only, so a comment with the sphere is ready in #87 (second reading done 2026-12-25).
 
-**Symptom:** `StandardGeometry.distance` prefers any root ahead of the ray on the front half of the sphere, and takes the near one behind the ray only if there is none. So of the rays that must travel back a little, the steep ones are moved forward to a point near the sphere's equator, and nothing says so. A stop 0.4 mm inside the sag of an R = 3 mm lens: 4 of 127 rays at 35 degrees, 34 at 45, 3 mm from the axis where the others are within 1.5. Where lens rims overlap: US08964096-2, 9 of 331 rays of the 16 degree field are moved 110 mm, where Zemax meets the lens 0.08 mm back (RayCrafter's RMS spot was 4 to 16 % off at 11.5 to 19.5 degrees before its workaround). Same on 0.7.1 and `master` 2c59d383.
+**Symptom:** `StandardGeometry.distance` prefers any root ahead of the ray on the front half of the sphere, and takes the near one behind the ray only if there is none. So of the rays that must travel back a little, the steep ones are moved forward to a point near the sphere's equator and traced on from there. A rear surface or an aperture then usually stops them, which looks like ordinary vignetting. A stop 0.4 mm inside the sag of an R = 3 mm lens: 4 of 127 rays at 35 degrees, 34 at 45, 3 mm from the axis where the others are within 1.5. Where lens rims overlap: US08964096-2, 9 of 331 rays of the 16 degree field are moved 110 mm, where Zemax meets the lens 0.08 mm back (RayCrafter's RMS spot was 4 to 16 % off at 11.5 to 19.5 degrees before its workaround). Same on 0.7.1 and `master` 2c59d383.
 
-**Not a one-line fix:** always taking the root nearest the vertex plane, as RayCrafter does for lenses, fails 44 of Optiland's own conic tests, which want the root ahead (a mirror needs it). The rule is the maintainers' choice.
+**Not a one-line fix:** always taking the root nearest the vertex plane is close to the rule that optiland#753 replaced, and fails its tests for off-axis parabolas (74 of the 415 conic tests that run on `master` 2c59d383). RayCrafter's narrower rule, which it uses on lens surfaces only, fails 62. The rule is the maintainers' choice.
 
 **Repro:** [`repro_sphere_overlap_far_root.py`](repro_sphere_overlap_far_root.py).
 
@@ -975,11 +975,11 @@ Also: the *Seidel coefficients, sizes* row fails because of the r^4 term (entry 
 
 **Tracked in:** [#223](https://github.com/raycrafter-optical-design/evaluation/issues/223).
 
-**Upstream:** not filed; an issue and a PR are ready. Nothing found on 2026-12-25 (searched "invalid value encountered in sqrt", "RuntimeWarning", "RuntimeWarning sqrt asphere", "EvenAsphere warning", "odd asphere warning", "missed ray warning", "_base_terms"). Same on 0.7.1 and `master` 2c59d383.
+**Upstream:** not filed; an issue and a PR are ready (second reading done 2026-12-25). Nothing found on 2026-12-25 (searched "invalid value encountered in sqrt", "RuntimeWarning", "RuntimeWarning sqrt asphere", "EvenAsphere warning", "odd asphere warning", "missed ray warning", "_base_terms"). Same on 0.7.1 and `master` 2c59d383.
 
 **File:** `optiland/geometries/newton_raphson.py`, `_solve_distance_primal`: the iteration takes the sag beyond the base conic, the square root of a negative number (`EvenAsphere._base_terms`, and the same line in the odd asphere and the polynomial).
 
-**Symptom:** a `RuntimeWarning` on every trace in which a ray misses an odd asphere or a polynomial surface. An even asphere is quiet in a trace through the compiled plan (0.7.0 on), and warns once another surface keeps the trace off it, as in RayCrafter. The rays are rightly lost (NaN); only the warning is wrong, and a sphere is quiet. RayCrafter quietens it with `_QuietEvenAsphere` (its `optiland_fix.md`); with the patch its test passes without that class.
+**Symptom:** a `RuntimeWarning` on a NumPy trace in which a ray misses an odd asphere, or a polynomial, Chebyshev or Zernike surface. An even asphere is quiet in a trace through the compiled plan (0.7.0 on), and warns once another surface keeps the trace off it, as in RayCrafter. The rays are rightly lost (NaN); only the warning is wrong, and a sphere is quiet. RayCrafter quietens it with `_QuietEvenAsphere` (its `optiland_fix.md`); with the patch its test passes without that class.
 
 **Repro:** [`repro_even_asphere_sqrt_warning.py`](repro_even_asphere_sqrt_warning.py). **Fix:** the iteration under `be.errstate(invalid="ignore")`, one place for all these surfaces: [`newton_missed_ray_warning.master.patch`](patches/newton_missed_ray_warning.master.patch), [`.0.7.1.patch`](patches/newton_missed_ray_warning.0.7.1.patch).
 
