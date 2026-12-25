@@ -58,3 +58,7 @@ Zemax's integral were spherical), against 0.507 now and 0.4902 to 0.4924 converg
 from its FFT MTF. Predicted: within 0.005 at both. It failed, and the Huygens MTF is further from RayCrafter than the FFT MTF is at 3 degrees: the linear pupil mapping does not explain it, and
 RayCrafter's pupil on the reference sphere (raycrafter #558) is in question for this design ([evaluation #266](https://github.com/raycrafter-optical-design/evaluation/issues/266), open). **Strehl:** the Huygens PSF on a 256 x 256 pupil gives 0.497 (was 0.507 at 128 x 128), the 0.4969 predicted for the
 planar (Auto) integral, not the 0.5040 of the spherical one ([evaluation #288](https://github.com/raycrafter-optical-design/evaluation/issues/288)); RayCrafter's 0.4948 is now a Match (it was Partial, 0.0122 from 0.507).
+
+**Since (2026-12-25).** Against the MTF worked out from Zemax's own rays, Zemax's Huygens MTF is up to 0.0062 off on axis and 0.0096 at
+3 degrees, its FFT MTF 0.0015 and 0.0072, and RayCrafter within 0.0005 once it weighs the pupil by the reference sphere
+([raycrafter #580](https://github.com/raycrafter-optical-design/raycrafter/issues/580)). What was left is Zemax's ([evaluation #266](https://github.com/raycrafter-optical-design/evaluation/issues/266), its independent review).

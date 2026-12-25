@@ -2,8 +2,8 @@
 
 What Zemax is asked for, why, and what we expect. The settings are in `zemax_analyses.json`. A
 person runs `evaluation_tools/from_zemax/make_zemax_reference.py` (`RUN_ZEMAX.md` beside it), which
-writes `Zemax_reference_output/`. **Not yet run.** The predictions below were written before any run
-(evaluation #5).
+writes `Zemax_reference_output/`. Run on 2026-12-25 ("Result", at the end). The predictions below were
+written before any run (evaluation #5).
 
 ## The design
 
@@ -132,3 +132,11 @@ On the Zemax PC, in `evaluation\evaluation_tools\from_zemax`:
 uv run make_zemax_reference.py double_pass_relay_1300nm --list
 uv run make_zemax_reference.py double_pass_relay_1300nm
 ```
+
+## Result (run of 2026-12-25, no failed step)
+
+- **Rays:** all 331 rays of each configuration reach the image, none in error or vignetted, and
+  RayCrafter's land within 1e-6 mm of Zemax's in both.
+- **The beam at the image:** 3.76 mm across in configuration 1 and 3.61 mm in configuration 2, wider
+  than the image's clear aperture (3 mm). No ray is marked vignetted there.
+- **The page's rows** (configuration 2): not yet compared; they come with the RayCrafter pin's move.

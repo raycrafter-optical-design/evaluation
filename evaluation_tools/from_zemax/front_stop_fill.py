@@ -3,9 +3,10 @@
 
 The Zemax run of ``US02158507-1`` with its object at 300 mm showed that real aiming fills a curved
 front stop, given by an entrance pupil diameter, to the height of the real on-axis marginal ray, at
-every field. RayCrafter's ZMX import copies that for an entrance pupil diameter and an F/#; it
-leaves an object-space NA unfilled, and flat fronts alone. Three cases no Zemax run has shown,
-each a singlet (N-BK7, 10 mm thick, 550 nm, fields as object heights) with its front as the stop:
+every field. RayCrafter's ZMX import copies that for an entrance pupil diameter and an F/#, and,
+since the run of these files, for an object-space NA; it leaves flat fronts alone. Three cases no
+Zemax run had shown before, each a singlet (N-BK7, 10 mm thick, 550 nm, fields as object heights)
+with its front as the stop:
 
 - ``front_stop_curved_object_na``: R 30 mm, object 40 mm away, object-space NA 0.3;
 - ``front_stop_flat_finite_object``: a flat front, object 40 mm away, entrance pupil 10 mm;

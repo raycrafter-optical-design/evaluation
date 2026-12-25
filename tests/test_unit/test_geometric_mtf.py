@@ -7,7 +7,6 @@ import math
 
 import numpy as np
 import pytest
-from raycrafter.core import geometric_mtf as raycrafter_geometric_mtf
 
 from evaluation_tools.from_raycrafter.geometric_mtf import (
     GEOMETRIC_INSTEAD,
@@ -28,8 +27,6 @@ from evaluation_tools.pages.geometric_mtf_rows import (
 )
 
 MULTIPLIED = {"sampling": {"geometric_mtf": {"multiply_by_diffraction_limit": True}}}
-# RayCrafter's own choice of a geometric MTF's frequencies, which ``asked_at`` swaps (#253)
-RAYCRAFTERS_FREQUENCIES = raycrafter_geometric_mtf.frequencies
 
 
 class FakeResult:
@@ -44,7 +41,7 @@ class FakeBench:
     is then its geometric one even when the diffraction MTF is asked for (raycrafter #551).
 
     Its frequencies are 11 from 0 to 10 cycles/mm (``last``, ``count``), as RayCrafter chooses
-    its own, unless others are asked for (``asked_at``); ``curve`` gives its value at any
+    its own, unless others are asked for (``frequencies``); ``curve`` gives its value at any
     frequency."""
 
     def __init__(self, too_aberrated=False, curve=lambda f: 1.0 - f / 10.0, last=10.0, count=11):
@@ -53,10 +50,10 @@ class FakeBench:
         self.last = last
         self.count = count
 
-    def mtf(self, index, geometric=False):
+    def mtf(self, index, geometric=False, frequencies=None):
         frequency = np.linspace(0.0, self.last, self.count)
-        if geometric and raycrafter_geometric_mtf.frequencies is not RAYCRAFTERS_FREQUENCIES:
-            frequency = raycrafter_geometric_mtf.frequencies([], self.last, self.count)
+        if frequencies is not None:
+            frequency = np.asarray(frequencies, dtype=float)
         values = self.curve(frequency)
         return FakeResult(
             frequency=frequency,
@@ -162,8 +159,6 @@ def test_raycrafters_curve_is_worked_out_at_zemaxs_frequencies_not_read_between_
     write_text_table(tmp_path, [(0.0, 1.0, 1.0), (2.0, 0.6, 0.6), (5.0, 0.0, -0.0), (9.5, 0, 0)])
     found = geometric_mtf_entry(bench, 1, tmp_path, MULTIPLIED, False)
     assert found == pytest.approx({"tangential": 0.0, "sagittal": 0.0, "frequencies_compared": 2})
-    # RayCrafter's own frequencies are back once the comparison is done
-    assert raycrafter_geometric_mtf.frequencies is RAYCRAFTERS_FREQUENCIES
 
 
 def test_a_frequency_raycrafter_gives_no_number_at_is_not_compared(tmp_path):
@@ -176,8 +171,9 @@ def test_a_frequency_raycrafter_gives_no_number_at_is_not_compared(tmp_path):
 
 
 def test_raycrafter_takes_the_frequencies_asked_for():
-    """The swap in ``asked_at`` reaches the RayCrafter that is pinned: its geometric MTF comes at
-    the frequencies asked for, with its own numbers at its own frequencies."""
+    """The RayCrafter that is pinned gives its geometric MTF at the frequencies asked for, with
+    its own numbers at its own frequencies (raycrafter #578). They agree to 1e-4 only, as the
+    diffraction limit that multiplies its own curve is read between points (3e-5 off here)."""
     from raycrafter import Bench
 
     bench = Bench()
@@ -189,32 +185,8 @@ def test_raycrafter_takes_the_frequencies_asked_for():
     assert np.array_equal(found.frequency, asked)
     for name in ("tangential", "sagittal"):
         ours = np.asarray(getattr(own, name), dtype=float)[[0, 10, 40]]
-        assert np.asarray(getattr(found, name))[[0, 1, 3]] == pytest.approx(ours, rel=1e-9)
+        assert np.asarray(getattr(found, name))[[0, 1, 3]] == pytest.approx(ours, abs=1e-4)
     assert bench.mtf(0, geometric=True).frequency.tolist() == own.frequency.tolist()
-
-
-def test_a_raycrafter_that_ignores_the_frequencies_asked_for_is_refused():
-    class OwnFrequencies(FakeBench):
-        """A RayCrafter that chooses its frequencies where ``asked_at`` does not reach."""
-
-        def mtf(self, index, geometric=False):
-            return FakeBench.mtf(self, index, geometric=False)
-
-    with pytest.raises(RuntimeError, match="#253"):
-        at_frequencies(OwnFrequencies(), 0, np.array([0.0, 2.5]))
-
-
-def test_raycrafters_own_frequencies_are_back_when_its_mtf_fails():
-    """A RayCrafter that raises while the frequencies are swapped leaves its own choice of
-    frequencies in place, so later analyses in the same run are RayCrafter's own."""
-
-    class Failing(FakeBench):
-        def mtf(self, index, geometric=False):
-            raise ValueError("no light")
-
-    with pytest.raises(ValueError, match="no light"):
-        at_frequencies(Failing(), 0, np.array([0.0, 2.5]))
-    assert raycrafter_geometric_mtf.frequencies is RAYCRAFTERS_FREQUENCIES
 
 
 def test_zemaxs_mtf_text_is_read_at_its_own_frequencies(tmp_path):
