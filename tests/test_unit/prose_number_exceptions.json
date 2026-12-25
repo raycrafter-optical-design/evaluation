@@ -1,5 +1,8 @@
 {
  "_how": "Numbers in a design's hand-written text that no analysis file or table cell of the design holds, by design, each with the reason. test_design_prose.py fails for any other such number (it is probably stale) and for an entry that is no longer needed.",
+ "aperture_in_front_of_source_tilted_beams": {
+  "0.660": "the Strehl ratio at 4 degrees converged from Zemax's own rays, stopped ones left out at the real edge (evaluation #275, its finding and review); no analysis file holds it, as guard (a) refuses a cut pupil"
+ },
  "SMOD4.5": {
   "493": "z of the fold mirror in the layout figure's caption: read off Zemax's file",
   "2026": "OpticStudio's release year in the page's text, a name"
@@ -128,9 +131,6 @@
  },
  "conic_image_paraboloid_r4": {
   "0.908": "the cosine of the image surface's tilt at the 10 degree chief ray (slope -0.463, from the file's surface): Zemax's geometric MTF is RayCrafter's at this times the frequency (evaluation #264)"
- },
- "immersion_collimated_from_water": {
-  "0.250": "the on-axis Huygens Strehl ratio of the #288 test with Zemax's integral forced to spherical (superseded/2026-12-24_huygens_integral_test/Zemax_reference_output/as_exported/field_+0_deg/huygens_psf.txt); not the reference"
  },
  "immersion_object_under_coverslip": {
   "0.959": "the on-axis Huygens Strehl ratio of the #288 test with Zemax's integral forced to planar (superseded/2026-12-24_huygens_integral_test/Zemax_reference_output/as_exported/field_+0_mm/huygens_psf.txt); not the reference"

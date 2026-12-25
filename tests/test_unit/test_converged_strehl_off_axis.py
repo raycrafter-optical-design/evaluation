@@ -113,6 +113,92 @@ def zemax_output(
     return details
 
 
+ABERRATION_MM = 0.15  # the rays' miss at the pupil's rim, large enough to part the two sums
+
+
+def aberrated_output(folder: Path, huygens_sum: str, mirrors: int, added: list[float]) -> Path:
+    """``zemax_output`` with rays that miss the chief ray's point by ``ABERRATION_MM`` rho² (px,
+    py), so that the sum over the reference sphere and the planar one (#288) differ. The Huygens
+    PSF is of ``huygens_sum``, summed here from each pupil point's own ray; the Zernike file holds
+    the COMA wavefront plus ``added``."""
+    step = 1 / 63
+    k = np.arange(-64, 64) * step
+    px, py = (values.ravel() for values in np.meshgrid(k, k))
+    lit = np.hypot(px, py) <= 1 - step / 2 + 1e-12
+    px, py = px[lit], py[lit]
+    turned = (-1) ** mirrors  # Zemax's cosines run against the light after an odd number
+
+    def ray(px, py):
+        miss = ABERRATION_MM * (px**2 + py**2)
+        place = np.stack([miss * px, miss * py, 0 * px], axis=-1)
+        # Turned by miss / radius, so that the sphere's own directions stay even (guard (d))
+        along_x, along_y = cosines_at(px, py)
+        along_x = along_x + place[..., 0] / abs(EXIT_PUPIL_MM)
+        along_y = along_y + place[..., 1] / abs(EXIT_PUPIL_MM)
+        light = np.stack([along_x, along_y, np.sqrt(1 - along_x**2 - along_y**2)], axis=-1)
+        return place, turned * light
+
+    place, direction = ray(px, py)
+    radius = abs(EXIT_PUPIL_MM)
+    middle = np.sum(place * direction, axis=-1)
+    # The sphere is before the image along the light: after a mirror, at z above it
+    distance = middle + turned * np.sqrt(middle**2 - np.sum(place**2, axis=-1) + radius**2)
+    wave = zernike_wave(np.array(COMA))(px, py)
+    if huygens_sum == "planar":
+        behind = distance - turned * radius - middle  # t - t_chief - d.(Q - C), along d
+        wave = wave - turned * behind / (WAVELENGTH_UM * 1e-3)
+        towards = turned * direction
+    else:
+        on_sphere = place - distance[:, None] * direction
+        towards = -on_sphere / radius
+    at = (np.arange(16) + 1 - 9) * PIXEL_UM
+    rows = np.exp(2j * np.pi / WAVELENGTH_UM * np.outer(at, towards[:, 1]))
+    columns = np.exp(2j * np.pi / WAVELENGTH_UM * np.outer(at, towards[:, 0]))
+    image = np.abs((rows * np.exp(-2j * np.pi * wave)) @ columns.T) ** 2 / px.size**2
+
+    terms = [a + b for a, b in zip(COMA, added + [0.0] * (len(COMA) - len(added)), strict=True)]
+    details = zemax_output(folder, terms, huygens=image)
+    system = json.loads((folder / "system.json").read_text(encoding="utf-8"))
+    system["surfaces"] = [
+        {"type": "Standard", "material": "MIRROR", "index": 1.0, "radius_mm": -200.0}
+    ] * mirrors + system["surfaces"]
+    (folder / "system.json").write_text(json.dumps(system), encoding="utf-8")
+    fields = (folder / "fields.csv").read_text(encoding="utf-8")
+    fields = fields.replace(f",{EXIT_PUPIL_MM},", f",{turned * EXIT_PUPIL_MM},")
+    (folder / "fields.csv").write_text(fields, encoding="utf-8")
+    lines = (folder / "rays_at_image.csv").read_text(encoding="utf-8").splitlines()
+    for number, line in enumerate(lines[1:], start=1):
+        cells = line.split(",")
+        place, direction = ray(np.float64(cells[3]), np.float64(cells[4]))
+        place = place + [0.0, 3.5, 0.0]  # about the chief ray's point of fields.csv
+        cells[5:11] = [repr(float(value)) for value in (*place, *direction)]
+        lines[number] = ",".join(cells)
+    (folder / "rays_at_image.csv").write_text("\n".join(lines) + "\n", encoding="utf-8")
+    return details
+
+
+@pytest.mark.parametrize("mirrors", [0, 1])
+@pytest.mark.parametrize("huygens_sum", ["planar", "spherical"])
+def test_zemax_s_psf_may_be_summed_over_the_sphere_or_a_plane(tmp_path, huygens_sum, mirrors):
+    result = converged_off_axis_strehl(aberrated_output(tmp_path, huygens_sum, mirrors, []))
+    assert result["zemax_converged_grid_sum"] == huygens_sum
+    assert result["zemax_converged_grid_rms"] < 1e-5
+
+
+def test_the_converged_value_is_the_sphere_s_whichever_sum_zemax_made(tmp_path):
+    sphere = converged_off_axis_strehl(aberrated_output(tmp_path / "a", "spherical", 0, []))
+    plane = converged_off_axis_strehl(aberrated_output(tmp_path / "b", "planar", 0, []))
+    assert plane["zemax_converged_strehl"] == sphere["zemax_converged_strehl"]
+
+
+@pytest.mark.parametrize("huygens_sum", ["planar", "spherical"])
+def test_a_wrong_wave_fails_both_sums(tmp_path, huygens_sum):
+    details = aberrated_output(tmp_path, huygens_sum, 0, defocus_terms(0.1))
+    result = converged_off_axis_strehl(details)
+    assert result["zemax_converged_refused_by"] == "its PSF not reproduced"
+    assert "over a plane" in result["zemax_converged_not_computed"]
+
+
 def defocus_terms(waves: float) -> list[float]:
     """Zernike terms of W = waves x rho² (less its piston): Z4 is sqrt(3) (2 rho² - 1)."""
     return [0.0, 0.0, 0.0, waves / (2 * math.sqrt(3))]
