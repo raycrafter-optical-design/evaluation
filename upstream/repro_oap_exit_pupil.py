@@ -2,8 +2,9 @@
 in ``optiland_issues_found.md``, evaluation #286; found on Thorlabs' OAP files, evaluation #234).
 A made-up 90 degree OAP, parent focal length F = 25.4 mm, EPD 22.86 mm. On Thorlabs' MPD129 file
 (the same F and EPD) OpticStudio puts the exit pupil 33.8667 mm before the image (4F/3), 15.2383 mm
-across (2D/3 = 15.24); here Optiland's own real chief rays cross the axial ray at 4F/3 too. Needs
-only Optiland::
+across (2D/3 = 15.24); here Optiland's own real chief rays cross the axial ray at 4F/3 too. Optiland
+warns that its paraxial numbers ignore the decentre, and the script prints that warning. Needs only
+Optiland::
 
     uv run python upstream/repro_oap_exit_pupil.py
 """
@@ -16,7 +17,8 @@ import optiland.backend as be
 from optiland.optic import Optic
 from optiland.wavefront import Wavefront
 
-warnings.filterwarnings("ignore")
+warnings.filterwarnings("ignore")  # every paraxial call gives the warning printed below
+
 
 F = 25.4  # parent focal length, mm
 
@@ -51,6 +53,10 @@ p0, d0 = chief_at_image(lens, 0.0)
 p1, d1 = chief_at_image(lens, 1.0)
 across = (p1 - p0) - np.dot(p1 - p0, d0) * d0
 tilt = d1 - np.dot(d1, d0) * d0
+with warnings.catch_warnings(record=True) as caught:
+    warnings.simplefilter("always")
+    lens.paraxial.XPL()
+print("Optiland warns:", " ".join(str(caught[0].message).split()) if caught else "nothing")
 print("axial ray at the image:", np.round(p0, 6), "direction", np.round(d0, 6))
 print(
     f"paraxial exit pupil: diameter {float(np.ravel(be.to_numpy(lens.paraxial.XPD()))[0]):.4f} mm, "
@@ -79,5 +85,6 @@ lens.paraxial.exit_pupil_point_gcs = lambda: point
 opd_moved = opd_waves()
 print(
     f"1 deg: largest OPD change from moving the exit pupil to 4F/3: "
-    f"{np.max(np.abs(opd_own - opd_moved)):.3f} waves"
+    f"{np.max(np.abs(opd_own - opd_moved)):.3f} waves; RMS wavefront {np.std(opd_own):.3f} waves "
+    f"before, {np.std(opd_moved):.3f} after"
 )

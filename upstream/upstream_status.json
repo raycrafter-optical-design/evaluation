@@ -243,10 +243,10 @@
   },
   "34": {
    "status": "unfiled",
-   "note": "Draft ready; search upstream first.",
+   "note": "Reading a Zemax file is no longer affected since 0.7.0 (it models or refuses the glass); only Material(\"SF3\") typed by a user, which warns.",
    "found": "2026-12-03",
    "complexity": "medium",
-   "importance": "high",
+   "importance": "low",
    "name": "SF3 resolves to LASF35",
    "kind": "file"
   },
@@ -312,9 +312,9 @@
   },
   "42": {
    "status": "unfiled",
-   "note": "Draft ready.",
+   "note": "A comment on optiland#1264 (the same rule on aspheres, where the maintainer wants rays to travel back) is drafted in evaluation #87.",
    "found": "2026-12-04",
-   "complexity": "medium",
+   "complexity": "low",
    "importance": "high",
    "name": "far side of a sphere",
    "kind": "optics"
@@ -381,11 +381,11 @@
   },
   "50": {
    "status": "unfiled",
-   "note": "",
+   "note": "Issue and PR ready in evaluation #223 (one change for every asphere, with a test).",
    "found": "2026-12-22",
    "complexity": "low",
    "importance": "low",
-   "name": "asphere warns for rays that miss it",
+   "name": "aspheres warn for rays that miss them",
    "kind": "optics"
   },
   "51": {
@@ -414,10 +414,10 @@
   },
   "54": {
    "status": "unfiled",
-   "note": "Draft ready in evaluation #286, for the human coder to file; no duplicate found 2026-12-24. Fails the exit-pupil rows of the two Thorlabs OAP files; RayCrafter takes its exit pupil from real rays.",
+   "note": "A documented limit that Optiland warns of, and part of what optiland#865 plans. Fails the exit-pupil rows of the two Thorlabs OAP files; the RMS wavefront changes by 0.03 % at 1 degree. RayCrafter takes its exit pupil from real rays.",
    "found": "2026-12-24",
    "complexity": "medium",
-   "importance": "medium",
+   "importance": "low",
    "name": "exit pupil of an off-axis parabola",
    "kind": "optics"
   },
