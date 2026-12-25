@@ -144,11 +144,13 @@
  },
  "oap_built_90deg": {
   "0.078": "Zemax's Geometric MTF at 1 degree, sagittal, 3 cycles/mm (geometric_mtf.txt), beside the transfer of its own rays (evaluation #256)",
-  "0.028": "RayCrafter's curve read by straight lines at 3 cycles/mm, as the row reads it (evaluation #256)"
+  "0.028": "RayCrafter's curve read by straight lines at 3 cycles/mm, as the row reads it (evaluation #256)",
+  "0.0056": "the geometric MTF of Zemax's own rays (rays_at_image.csv) at 1 degree, sagittal, 3 cycles/mm, worked out for evaluation #256 (review of PR #305); no analysis file holds it"
  },
  "oap_stop_pivot_MPD129": {
   "0.078": "Zemax's Geometric MTF at 1 degree, sagittal, 3 cycles/mm (geometric_mtf.txt), beside the transfer of its own rays (evaluation #256)",
   "0.0725": "worked out for evaluation #256 (RayCrafter's geometric MTF summed exactly at Zemax's own frequencies, or Zemax's own rays_at_image.csv integrated over the pupil); no analysis file holds it, the numbers are in #256's handoff",
-  "0.0147": "worked out for evaluation #256 (RayCrafter's geometric MTF summed exactly at Zemax's own frequencies, or Zemax's own rays_at_image.csv integrated over the pupil); no analysis file holds it, the numbers are in #256's handoff"
+  "0.0147": "worked out for evaluation #256 (RayCrafter's geometric MTF summed exactly at Zemax's own frequencies, or Zemax's own rays_at_image.csv integrated over the pupil); no analysis file holds it, the numbers are in #256's handoff",
+  "0.0053": "the geometric MTF of Zemax's own rays (rays_at_image.csv) at 1 degree, sagittal, 3 cycles/mm, worked out for evaluation #256 (review of PR #305); no analysis file holds it"
  }
 }

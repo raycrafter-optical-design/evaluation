@@ -1,8 +1,9 @@
 """The paraxial exit pupil of an off-axis (decentred) parabola is taken about its vertex (issue 54
 in ``optiland_issues_found.md``, evaluation #286; found on Thorlabs' OAP files, evaluation #234).
-A made-up 90 degree OAP, parent focal length F = 25.4 mm, EPD 22.86 mm. OpticStudio puts the
-exit pupil 4F/3 = 33.8667 mm before the image, 2D/3 = 15.24 mm across (Thorlabs MPD129); so do
-Optiland's own real chief rays. Needs only Optiland::
+A made-up 90 degree OAP, parent focal length F = 25.4 mm, EPD 22.86 mm. On Thorlabs' MPD129 file
+(the same F and EPD) OpticStudio puts the exit pupil 33.8667 mm before the image (4F/3), 15.2383 mm
+across (2D/3 = 15.24); here Optiland's own real chief rays cross the axial ray at 4F/3 too. Needs
+only Optiland::
 
     uv run python upstream/repro_oap_exit_pupil.py
 """
