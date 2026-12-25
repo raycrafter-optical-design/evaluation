@@ -267,6 +267,11 @@ the workflow.
   are `save_zemax_layouts.py`.)
 - Never say a file works in Zemax unless a person, or a run of Zemax itself, has shown it.
   Reloading a file in Optiland proves little: its reader and writer can share a mistake.
+- **A new kind of Zemax analysis is first run on a design whose answer is known**, with the
+  prediction written down beforehand. Only then is it used as a reference (#107). Where Zemax's
+  method is itself in doubt on a design, the referee is the exact value worked out from Zemax's own
+  rays there (#265, #287), never a fixed allowance for Zemax's error: that could hide a fault of
+  RayCrafter's.
 
 
 # Environment
