@@ -44,7 +44,11 @@ with tempfile.TemporaryDirectory() as folder:
         path = Path(folder) / f"{name}.zmx"
         with warnings.catch_warnings(record=True) as caught:
             warnings.simplefilter("always")
-            save_zemax_file(singlet(aperture), str(path))
+            try:
+                save_zemax_file(singlet(aperture), str(path))
+            except NotImplementedError as error:  # from Optiland 0.7.1
+                print(f"{name:12} refused: {error}")
+                continue
         read_back = load_zemax_file(str(path)).surfaces.surfaces[1].aperture
         messages = [str(warning.message) for warning in caught]
         print(f"{name:12} read back: {type(read_back).__name__:22} warnings: {messages}")
