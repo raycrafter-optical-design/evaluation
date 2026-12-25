@@ -35,6 +35,14 @@
   ]
  },
  "image_simulation": {
-  "reason": "A chessboard's image beside RayCrafter's image simulation (evaluation #176): the design forms an image."
+  "reason": "A chessboard's image beside RayCrafter's image simulation (evaluation #176): the design forms an image. Image Simulation's geometric PSF window raised to hold this design's blur (evaluation #193; zemax_analyses.md).",
+  "settings": {
+   "image_simulation_geometric": {
+    "ImageSampling": "S_2048x2048",
+    "PupilSampling": "S_1024x1024",
+    "PSFXPoints": 3,
+    "PSFYPoints": 3
+   }
+  }
  }
 }

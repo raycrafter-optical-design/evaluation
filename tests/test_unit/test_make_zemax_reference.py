@@ -660,6 +660,47 @@ def test_an_earlier_run_is_set_aside_whole_and_nothing_is_deleted(tmp_path):
     assert (second / zemax_settings.OUTPUT_FOLDER / "run.json").exists()
 
 
+def test_an_added_step_run_again_sets_its_earlier_output_aside(tmp_path):
+    # evaluation #193: ``--only image_simulation`` with new settings wrote over the first run's
+    # files, which the reference guard refuses; the old folder now moves to superseded/ first.
+    output = tmp_path / zemax_settings.OUTPUT_FOLDER
+    step = output / "image_simulation"
+    step.mkdir(parents=True)
+    (output / "run.json").write_text(json.dumps({"date": "2026-12-22"}), encoding="utf-8")
+    (output / "spot.txt").write_text("the design's run")
+    (step / "image_simulation_geometric.bmp").write_text("old image")
+
+    first = zemax_settings.set_old_step_aside(tmp_path, "image_simulation")
+
+    assert first == tmp_path / "superseded" / "2026-12-22_image_simulation_settings_changed"
+    kept = first / zemax_settings.OUTPUT_FOLDER / "image_simulation"
+    assert (kept / "image_simulation_geometric.bmp").read_text() == "old image"
+    assert not step.exists() and (output / "spot.txt").exists()  # the rest is not touched
+
+    # The step's own record gives its date (a step added later with --only), and a second
+    # set-aside of the same date does not take the first one's place.
+    step.mkdir()
+    (step / "image_simulation_run.json").write_text(json.dumps({"date": "2026-12-25"}))
+    assert zemax_settings.set_old_step_aside(tmp_path, "image_simulation").name == (
+        "2026-12-25_image_simulation_settings_changed"
+    )
+    step.mkdir()
+    (step / "image_simulation_run.json").write_text(json.dumps({"date": "2026-12-25"}))
+    assert zemax_settings.set_old_step_aside(tmp_path, "image_simulation").name == (
+        "2026-12-25_image_simulation_settings_changed_2"
+    )
+    assert zemax_settings.set_old_step_aside(tmp_path, "pop") is None
+
+
+def test_an_added_step_record_is_stamped_with_its_date(tmp_path):
+    record = tmp_path / "image_simulation_run.json"
+    record.write_text(json.dumps({"failed": []}))
+    reference.stamp_step_record(record)
+    stamped = json.loads(record.read_text())
+    assert set(stamped) == {"failed", "date", "time"}
+    reference.stamp_step_record(tmp_path / "none.json")  # a step that wrote no record: nothing
+
+
 def test_a_design_with_no_run_has_nothing_to_set_aside(tmp_path):
     assert zemax_settings.set_old_run_aside(tmp_path) is None
     assert not (tmp_path / "superseded").exists()

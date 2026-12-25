@@ -285,6 +285,39 @@ def set_old_run_aside(design_dir: Path) -> Path | None:
     return destination
 
 
+def set_old_step_aside(design_dir: Path, step: str) -> Path | None:
+    """Move an added step's earlier output, ``Zemax_reference_output/<step>/``, to
+    ``superseded/<date>_<step>_settings_changed/Zemax_reference_output/<step>/``, before
+    ``make_zemax_reference.py --only <step>`` writes a new one (evaluation #193): ground truth is
+    only added to, as for a whole run (``set_old_run_aside``). ``<date>`` is the old output's own
+    (the ``date`` in its ``<step>_run.json``, else the design's ``run.json``, which it came with);
+    ``_2``, ``_3`` ... if that name is taken. The folder is renamed: nothing is deleted or copied.
+
+    Returns
+    -------
+    pathlib.Path or None
+        The ``superseded/`` folder the old output is in now; None if the step has no output.
+    """
+    old = design_dir / OUTPUT_FOLDER / step
+    if not old.is_dir() or not any(old.iterdir()):
+        return None
+    date = "undated"
+    for record in (old / f"{step}_run.json", design_dir / OUTPUT_FOLDER / "run.json"):
+        if record.exists():
+            date = json.loads(record.read_text(encoding="utf-8")).get("date", date)
+            if date != "undated":
+                break
+    superseded = design_dir / "superseded"
+    name, number = f"{date}_{step}_settings_changed", 1
+    while (superseded / name).exists():
+        number += 1
+        name = f"{date}_{step}_settings_changed_{number}"
+    destination = superseded / name
+    (destination / OUTPUT_FOLDER).mkdir(parents=True)
+    old.rename(destination / OUTPUT_FOLDER / step)
+    return destination
+
+
 def pending_designs(parents: list[Path] = DESIGNS) -> list[str]:
     """The designs that say what Zemax is to do (``zemax_analyses.json``) and have no run, or
     whose run was made with other settings (``pending_reason``)."""
@@ -892,6 +925,8 @@ def list_plan(design_dir: Path, settings: dict[str, Any]) -> None:
                 "Analysis, Image Simulation geometric and diffraction), primary wavelength: "
                 "image_simulation/ (or alone, on a design already run: --only image_simulation)"
             )
+            for analysis, given in settings[IMAGE_SIMULATION].get("settings", {}).items():
+                print(f"      {analysis}: " + ", ".join(f"{k} {v}" for k, v in given.items()))
             continue
         if name == SPIDER:
             spider = settings[SPIDER]

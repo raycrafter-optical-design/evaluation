@@ -36,6 +36,17 @@ Analysis's detector pixels across, default 256), ``"rays_x1000"`` (its rays in t
 settings. Like ``pop``, adding it does not make the design pending: run it on a design already
 run with ``make_zemax_reference.py --only image_simulation <design>``.
 
+Image Simulation's sampling (evaluation #193): left unset, Zemax uses its own defaults. It takes
+each PSF over a window of ``ImageSampling`` pixels of the source bitmap round each of its
+``PSFXPoints`` x ``PSFYPoints`` grid points (rays or pupil points: ``PupilSampling``), so a blur
+wider than that window is cut off and the image comes out too sharp. A design whose blur is
+large sets them under ``"settings"``, e.g. ``{"image_simulation_geometric": {"ImageSampling":
+"S_2048x2048", "PupilSampling": "S_1024x1024", "PSFXPoints": 3, "PSFYPoints": 3}}``. Every
+setting Zemax holds is read back twice (``read_back_as_set``, ``read_back`` after the run), and a
+setting given (or the wavelength) not held as given at either time (``not_taken``) fails the step
+once its files are written. Run again with ``--only``, the step's earlier folder is first moved
+whole to ``superseded/`` (``zemax_settings.set_old_step_aside``).
+
 Files, in ``Zemax_reference_output/image_simulation/``: Geometric Image Analysis's text
 (``geometric_image_analysis.txt``) and detector (``_grid.csv``, W/mm^2); for Image Simulation, which
 writes no text, ``<name>_rgb.npz`` (arrays ``red``, ``green``, ``blue`` of shape (ny, nx), in Zemax's
@@ -80,6 +91,34 @@ DEFAULT_RAYS_X1000 = 2000
 DETECTOR_MARGIN = 1.1  # the detector is this much larger than the picture's image
 PICTURE_NAME = "raycrafter_chessboard"  # the files given to Zemax, in its images folder
 FIELD_TYPES_IN_DEGREES = ("Angle", "TheodoliteAngle")
+# Image Simulation's settings read back after its run, so that the record shows what Zemax used
+# (evaluation #193: the first runs passed no sampling, and only the pixel size was read back).
+# The PSF is taken over a window of ``ImageSampling`` pixels of the source bitmap round each grid
+# point; a blur wider than that window is cut off.
+IMAGE_SIMULATION_READ_BACK = (
+    "Aberrations",
+    "PupilSampling",
+    "ImageSampling",
+    "PSFXPoints",
+    "PSFYPoints",
+    "Oversampling",
+    "GuardBand",
+    "Reference",
+    "ShowAs",
+    "UseRelativeIllumination",
+    "ApplyFixedApertures",
+    "UsePolarization",
+    "PixelSize",
+    "XPixels",
+    "YPixels",
+    "FieldHeight",
+    "FlipSource",
+    "RotationSource",
+    "FlipImage",
+    "SuppressFrame",
+)
+# Given to Zemax but not plain values to compare: the field is an object, the files are paths.
+NOT_COMPARED = ("Field", "InputFile", "OutputFile")
 
 
 def image_simulation_plan(settings: dict[str, Any]) -> dict[str, Any]:
@@ -179,6 +218,50 @@ def apply_settings(run: Any, settings: Any, values: dict[str, Any]) -> None:
             raise AttributeError(f"{name} = {value!r}: {error}; its members: {members}") from error
 
 
+def read_back(settings: Any) -> dict[str, Any]:
+    """Image Simulation's settings as Zemax holds them (``IMAGE_SIMULATION_READ_BACK``, and the
+    wavelength number), as plain values: an enumeration as its member's name."""
+    values = {
+        name: plain(getattr(settings, name))
+        for name in IMAGE_SIMULATION_READ_BACK
+        if hasattr(settings, name)
+    }
+    if hasattr(settings, "GetWavelengthNumber"):
+        values["WavelengthNumber"] = plain(settings.GetWavelengthNumber())
+    return values
+
+
+def held_otherwise(values: dict[str, Any], wavelength: int, held: dict[str, Any]) -> dict:
+    """The settings given (and the wavelength number, set through its own setter) that Zemax
+    does not hold as given (``settings_not_taken``)."""
+    return settings_not_taken({**values, "WavelengthNumber": wavelength}, held)
+
+
+def settings_not_taken(asked: dict[str, Any], held: dict[str, Any]) -> dict[str, Any]:
+    """The settings given that Zemax does not hold as given: ``{name: [asked, held]}``.
+
+    An enumeration is compared by its member's name (the last part of a dotted name, without the
+    ``_`` that ZOSPy's stubs add to a Python keyword, as ``None_``), a number as a number; a
+    setting not read back is not compared.
+    """
+
+    def name(value: Any) -> str:
+        return str(value).rsplit(".", 1)[-1].rstrip("_")
+
+    def same(given: Any, now: Any) -> bool:
+        if isinstance(given, bool) or isinstance(now, bool):
+            return bool(given) == bool(now)
+        if isinstance(given, (int, float)) and isinstance(now, (int, float)):
+            return math.isclose(given, now, rel_tol=1e-9, abs_tol=1e-12)
+        return name(given) == name(now)
+
+    return {
+        name: [value, held[name]]
+        for name, value in asked.items()
+        if name not in NOT_COMPARED and name in held and not same(value, held[name])
+    }
+
+
 def picture_image_half_mm(run: Any, image_surface: int) -> float:
     """Where Zemax's real chief ray of the picture's corner lands (largest of |x| and |y|)."""
     corner = 1 / math.sqrt(2)  # the corner at the farthest field, normalised radius 1
@@ -266,6 +349,11 @@ def run_one(
             # Wavelength is not an IAS_Wavelength.
             settings.SetWavelengthNumber(run.wavelength)
         apply_settings(run, settings, values)
+        if zemax_name == "ImageSimulation":
+            # What Zemax holds once set, before it runs: a setting it changed or refused is an
+            # error, after the files are written (below), so the run's images are still kept.
+            entry["read_back_as_set"] = read_back(settings)
+            entry["not_taken"] = held_otherwise(values, run.wavelength, entry["read_back_as_set"])
         analysis.ApplyAndWaitForCompletion()
         results = analysis.GetResults()
         entry["messages"] = [results.GetMessageAt(i).Text for i in range(results.NumberOfMessages)]
@@ -275,12 +363,11 @@ def run_one(
             return
         # Image Simulation writes no text and gives no data grid (OpticStudio 24.1.3: GetTextFile
         # returns False, no grids of either kind): its result is its output bitmap. The pixel
-        # size it chose (when left at 0) gives the bitmap's scale, so it is read back.
-        entry["read_back"] = {
-            setting: plain(getattr(settings, setting))
-            for setting in ("PixelSize", "XPixels", "YPixels", "FieldHeight")
-            if hasattr(settings, setting)
-        }
+        # size it chose (when left at 0) gives the bitmap's scale, so it is read back, with the
+        # sampling it used (evaluation #193).
+        entry["read_back"] = read_back(settings)
+        # A setting Zemax changed while it ran counts too: what it held when it finished.
+        entry["not_taken"] |= held_otherwise(values, run.wavelength, entry["read_back"])
         written = images / values["OutputFile"]
         entry["output_bitmap_written"] = written.exists()
         if written.exists():
@@ -293,6 +380,11 @@ def run_one(
             write_grid(run, relative, results)
         elif not written.exists():
             raise RuntimeError(f"{relative}: Zemax gave neither a data grid nor its bitmap")
+        if entry["not_taken"]:
+            raise RuntimeError(
+                f"{relative}: Zemax does not hold these settings as given "
+                f"([given, held]): {entry['not_taken']}"
+            )
     finally:
         analysis.Close()
 

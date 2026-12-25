@@ -277,6 +277,13 @@ only, and the log lists the settings it does have. Each outcome is recorded in
 `image_simulation/image_simulation_run.json`, with tracebacks in `image_simulation_run.log`. Try
 one design first. The images are shown beside RayCrafter's on the design's page, and not scored.
 
+Image Simulation's sampling is Zemax's default unless a design sets it (`"settings"` in its
+`"image_simulation"` block; `--list` shows them). Its PSF window is `ImageSampling` pixels of the
+bitmap, so a large blur needs a large one (evaluation #193). What Zemax held is read back into
+`image_simulation_run.json`; a setting not held as given fails that analysis, its image kept.
+Run again with `--only`, a step's earlier folder is moved whole to
+`superseded/<date>_<step>_settings_changed/` first, so nothing needs moving by hand.
+
 ## A spider checked with rays (raycrafter #393, #418)
 
 Two designs have a `"spider"` block in `zemax_analyses.json` (`newtonian_200mm_f5_spider_0deg`,
