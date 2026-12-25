@@ -69,3 +69,61 @@ tangent plane follows RayCrafter's (0.004 at worst) and is 0.084 from Zemax's. R
 So the handover had it the other way round: RayCrafter's geometric MTF is on the tangent plane (as its diffraction MTF is since raycrafter #570),
 Zemax's Geometric MTF is not, although its FFT MTF is (raycrafter #570; its Huygens MTF off axis, 0.363 away from its FFT MTF, is still unexplained: evaluation #264). The row Fails (0.084); the check is the one-off
 reconstruction described here, not a stored comparison.
+
+## Test: the paraboloid replaced by its tangent plane ([evaluation #264](https://github.com/raycrafter-optical-design/evaluation/issues/264))
+
+**A test, not a reference.** It is added to the run that exists, in a folder of its own
+(`Zemax_reference_output/tangent_plane_image/`), and changes nothing else: the reference stays the run of 2026-12-24
+19:16, and nothing in the new folder is scored. Not picked up by `--pending` (it would set the reference aside); run it
+by name, in `evaluation_tools/from_zemax`:
+
+```
+uv run make_zemax_reference.py conic_image_paraboloid_r4 --only tangent_plane_image --list
+uv run make_zemax_reference.py conic_image_paraboloid_r4 --only tangent_plane_image
+```
+
+**Question.** Zemax's off-axis Huygens MTF here is 0.363 / 0.393 from its own FFT MTF at 5 / 10 degrees, where the chief
+ray meets the paraboloid 7.6 / 15 degrees off its normal. Is that about the image being tilted to the chief ray, or about it
+being curved?
+
+**What is done** (`zemax_tangent_plane.py`; settings `tangent_plane_image`). For each of fields 2 and 3 (5 and 10 degrees),
+from the file afresh, through Zemax: the gap in front of the image (97 mm) is shortened by the sag at P, a coordinate break
+is put in front of the image and the image made a flat Standard surface. Zemax's status is read after each of the three
+changes and must be Okay, with the chief ray and four rays at half the pupil traced to the image.
+
+| Field | P: y (decentre) | P: sag (gap change) | Slope dz/dy | Tilt about x | Normal (y, z) | Chief ray to normal |
+|---|---|---|---|---|---|---|
+| 5 deg | 8.656909 mm | -0.948008 mm | -0.221613 | -12.4955 deg | 0.216363, 0.976313 | 7.56 deg |
+| 10 deg | 16.946449 mm | -3.754724 mm | -0.462595 | -24.8250 deg | 0.419849, 0.907594 | 14.95 deg |
+
+P is Zemax's own chief ray on the paraboloid (`as_exported/fields.csv`; RayCrafter's lands within 1e-13 mm). The tilt is
+negative in Zemax's convention: a tilt of +45 degrees about x turns the local z axis to (0, -0.707, 0.707) (`fold_one_up`'s
+`surfaces.csv`). Then Zemax's FFT MTF, Huygens MTF (512 x 512 pupil and image, 2.5 um) and Huygens PSF of that field are
+taken there, with the settings of the reference run. Also, as a control, the same three on the paraboloid at 0 degrees.
+
+**Predictions** (written before the run).
+
+- The step: the image's global matrix puts its vertex at P and its axis along the normal above; the chief ray meets the
+  plane at its vertex (within 1e-6 mm), 7.56 / 14.95 degrees off its normal (`tangent_plane.json`).
+- The control: the same numbers as `as_exported/field_+0_deg/` (same file, same settings).
+- Zemax's FFT MTF on the plane: that on the paraboloid at the same field, within about 0.002. The chief ray, the reference
+  sphere and the surface's tilt at P are the same, and over the spot (13 to 50 um) plane and paraboloid differ by under
+  0.1 um. So RayCrafter (its MTF on the tangent plane since raycrafter #570) is again 0.0011 / 0.0058 (5 degrees) and
+  0.010 / 0.0146 (10 degrees, tangential / sagittal) from it.
+- Zemax's Huygens MTF on the plane, at 10 cycles/mm (Zemax's FFT MTF on the paraboloid; RayCrafter):
+
+  | Field | If it is the tilt | If it is the curvature |
+  |---|---|---|
+  | 5 deg | T about 0.643, S about 0.820 (as on the paraboloid): 0.36 from the FFT MTF | T about 0.856, S about 0.731 (RayCrafter 0.856, 0.734) |
+  | 10 deg | about 0.39 from the FFT MTF at worst, as on the paraboloid | within about 0.02 of the FFT MTF (T 0.079, S 0.067) |
+
+- Zemax's Huygens PSF on the plane: as on the paraboloid, so at 5 degrees its transform again follows the FFT MTF.
+
+**Pass rule.** The step passes if `tangent_plane_image_run.log` names no failed step and `tangent_plane.json` holds the
+numbers above. Then, worst |Huygens MTF - FFT MTF| on the plane (either direction, to 180 cycles/mm):
+
+- over 0.1 at 5 and 10 degrees: the anomaly is Zemax's Huygens MTF on an image tilted to the chief ray, curved or not.
+- under 0.02 at both: it is how Zemax's Huygens MTF handles a curved image.
+- anything else, or an FFT MTF on the plane more than 0.01 from that on the paraboloid: unsure.
+
+The rule on `main` stands either way: on a curved image met off its normal, the MTF rows score against Zemax's FFT MTF.
