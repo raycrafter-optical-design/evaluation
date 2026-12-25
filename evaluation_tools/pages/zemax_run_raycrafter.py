@@ -591,6 +591,15 @@ def huygens_numbers(field: dict, key: str) -> dict:
     return numbers | {"huygens_difference": difference}
 
 
+def zemax_curve_read(field: dict, key: str) -> str | None:
+    """Which listing of Zemax's MTF (printed table or plotted series) the field's scored
+    comparison read: the Huygens MTF's where that is scored (``huygens_numbers``), else the FFT
+    MTF's (``zemax_reference.mtf_to_compare``). None for a comparison made before it was
+    recorded."""
+    scored = "huygens_difference" in huygens_numbers(field, key)
+    return field.get("huygens_mtf_zemax_curve" if scored else "mtf_zemax_curve", {}).get("read")
+
+
 def mtf_rows(found: list[dict], key: str, label: str, extra: str, unit: str = "deg") -> list[dict]:
     """The MTF rows from the fields that have ``key``; failing if some fields have no MTF at all
     (their entry says why, as "none"). A field is compared with Zemax's Huygens MTF if
@@ -616,6 +625,7 @@ def mtf_rows(found: list[dict], key: str, label: str, extra: str, unit: str = "d
             "residual": field.get("pupil_mapping_residual", float("nan")),
             "strehl_fails": strehl_fails(field.get("strehl", {})),
             "density_spread": field.get("pupil_density_spread", float("nan")),
+            "zemax_curve": zemax_curve_read(field, key),
             **huygens_numbers(field, key),
         }
         for field in found

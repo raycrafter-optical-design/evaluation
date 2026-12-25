@@ -770,7 +770,8 @@ def compare_fields(bench: Bench, design_dir: Path, system: str | None = None) ->
             # How uneven Zemax's own pupil mapping is, which its FFT MTF assumes is linear (#86).
             entry["pupil_mapping_residual"] = zemax.pupil_mapping_residual(rays[number["field"]])
             entry["pupil_density_spread"] = zemax.pupil_density_spread(rays[number["field"]])
-            theirs = zemax.curves(details / "fft_mtf_curves.csv")
+            # Zemax's printed table where it is its plotted series, only finer (#263, #275)
+            theirs, entry["mtf_zemax_curve"] = zemax.mtf_to_compare(details, "fft")
             entry["mtf_worst_difference"] = compare_mtf(ours_mtf, theirs)
             if len(wavelengths_um) == 1:  # Zemax's MTF is of one wavelength
                 entry["all_wavelengths_mtf_worst_difference"] = compare_mtf(
@@ -778,7 +779,7 @@ def compare_fields(bench: Bench, design_dir: Path, system: str | None = None) ->
                 )
             if (details / "huygens_mtf_curves.csv").exists() and not is_geometric(ours_mtf):
                 # Zemax's Huygens MTF follows the rays' directions, not a linear mapping (#86).
-                huygens = zemax.curves(details / "huygens_mtf_curves.csv")
+                huygens, entry["huygens_mtf_zemax_curve"] = zemax.mtf_to_compare(details, "huygens")
                 entry["huygens_mtf_worst_difference"] = compare_mtf(ours_mtf, huygens)
                 entry["zemax_fft_vs_huygens_mtf"] = zemax.fft_huygens_difference(theirs, huygens)
                 entry["huygens_mtf_outside_zemax_range"] = zemax.outside_zemax_range(

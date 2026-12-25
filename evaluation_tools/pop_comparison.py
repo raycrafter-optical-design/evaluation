@@ -304,8 +304,9 @@ def compare_field(
     wavelength_number = int(run["settings"]["sampling"].get("wavelength", 1))
     wavelength_um = float(description["wavelengths_um"][wavelength_number - 1]["wavelength"])
     details = field_folder(design_dir, system, angle, unit)
-    fft = zemax.curves(details / "fft_mtf_curves.csv")
-    huygens = zemax.curves(details / "huygens_mtf_curves.csv")
+    # Zemax's printed table where it is its plotted series, only finer (#263, #275)
+    fft = zemax.mtf_to_compare(details, "fft")[0]
+    huygens = zemax.mtf_to_compare(details, "huygens")[0]
     path = pop_mtf.irradiance_files(reference / POP_FOLDER)[field]
     popped = pop_mtf.curves_of(path)
     header = pop_mtf.read_irradiance(path)[1]
