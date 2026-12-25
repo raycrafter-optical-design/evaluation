@@ -12,7 +12,7 @@
  "wavelengths_um": [
   0.55
  ],
- "lede": "A collimating off-axis parabola whose stop disc the fields fill only in part. Zemax must fill the part Save ZMX writes as the disc's semi-diameter, as the bench does, and land the rays where the bench does (raycrafter #564).",
+ "lede": "A collimating off-axis parabola whose stop disc the fields fill only in part. Zemax fills the part Save ZMX writes as the disc's semi-diameter, as the bench does, and its rays land where the bench's do (raycrafter #564). <strong>One row fails</strong>, the RMS wavefront against field, by a fault of this comparison (evaluation #319).",
  "findings": [],
  "compare_zmx_round_trip": true,
  "not_working": [

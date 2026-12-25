@@ -17,7 +17,7 @@
  "export_leaves_out": [
   "- which wavelength each field has (they come back as the angles at the main wavelength, plus an on-axis field for each other wavelength)"
  ],
- "lede": "A converging beam launched far in front of an LA1509-A passes a focus on the way. Zemax must give RayCrafter's Seidel terms, with the signs the focus turns (raycrafter #539).",
+ "lede": "A converging beam launched far in front of an LA1509-A passes a focus on the way. <strong>The Seidel sums fail</strong>: the RayCrafter tested here takes the beam as launched, not as it reaches the lens, so S2, S5 and CT also have the wrong sign (raycrafter #539, fixed after this version).",
  "findings": [],
  "compare_seidel_ideal": true,
  "not_working": [

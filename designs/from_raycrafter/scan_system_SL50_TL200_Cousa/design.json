@@ -53,7 +53,7 @@
   },
   {
    "what": "MTF (Zemax unsure: 0.008 from its Huygens MTF, 0.072 from its FFT MTF).",
-   "cause": "Zemax's FFT MTF is the MTF of its own rays' pupil at 1.084 times the frequency; a finer pupil (2048) and a higher maximum frequency leave it so. Its Huygens MTF gives 0.639 at 100 cycles/mm, RayCrafter 0.646. The 0.008 left is not explained (<a href=\"https://github.com/raycrafter-optical-design/evaluation/issues/303\">evaluation #303</a>).",
+   "cause": "Zemax's FFT MTF is the MTF of its own rays' pupil at 1.084 times the frequency; a finer pupil (2048) and a higher maximum frequency leave it so. Its Huygens MTF gives 0.639 at 100 cycles/mm, RayCrafter 0.646. The 0.008 left is not explained. The other 10 scan positions' MTFs are not compared (<a href=\"https://github.com/raycrafter-optical-design/evaluation/issues/303\">evaluation #303</a>).",
    "ref": "evaluation #303",
    "rows": {
     "raycrafter": [

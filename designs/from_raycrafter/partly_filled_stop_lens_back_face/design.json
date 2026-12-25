@@ -12,7 +12,7 @@
  "wavelengths_um": [
   0.55
  ],
- "lede": "The back face of an AC254-100-A is the stop, which the fields fill only in part. Zemax must fill the part Save ZMX writes as the stop's semi-diameter, as the bench does, not the lens's rim (raycrafter #564).",
+ "lede": "The back face of an AC254-100-A is the stop, which the fields fill only in part. Zemax fills the part Save ZMX writes as the stop's semi-diameter, as the bench does, not the lens's rim (raycrafter #564).",
  "findings": [],
  "compare_zmx_round_trip": true,
  "not_working": [
