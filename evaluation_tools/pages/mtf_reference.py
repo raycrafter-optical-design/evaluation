@@ -18,12 +18,13 @@ from evaluation_tools.pages.strehl_reference import fields_text
 
 # The visible sentence. It cites no issue: the first one there is taken as the cause of a row that
 # does not match (``failure_causes.cause_of``).
-COUNTS_NOTE = "{exact} against the exact MTF of Zemax's own rays ({zemax} from it)"
+COUNTS_NOTE = "{exact} against the exact MTF of Zemax's rays (its {zemax} off)"
 METHOD_NOTE = (
     "The exact MTF ({fields}): the overlap of the pupil with itself, integrated between its edges, "
     "from the ray directions, OPD and apertures Zemax saved, with the light conserved and nothing "
     "of RayCrafter's (evaluation #265). RayCrafter differs from it by {differences}; from Zemax's "
-    "own MTF by {from_zemax}. It is converged to {converged:.0e}, and counting every ray the same "
+    "own MTF by {from_zemax}. Zemax's own differ from it: {zemax}. It is converged to "
+    "{converged:.0e}, and counting every ray the same "
     "moves it by at most {even:.4f}. Used at every field where its guards hold: a flat image, no "
     "ray lost, no ideal lens off the axis, edges that agree with every ray, an OPD whose slope "
     f"gives the rays, a weight worth at most {exact_mtf.WEIGHT_DECIDES:g}, and not far from focus."
@@ -67,11 +68,11 @@ def reference_note(per_field: list[dict]) -> str:
         for name, key in (("Huygens", "zemax_huygens"), ("FFT", "zemax_fft")):
             apart = [entry["exact"][key] for entry in chosen if key in entry["exact"]]
             if apart:
-                methods.append(f"Zemax's {name} {_range(apart)}")
-        summary = COUNTS_NOTE.format(exact=fields_text(len(chosen)), zemax=", ".join(methods))
+                methods.append(f"{name} MTF {_range(apart)}")
+        summary = COUNTS_NOTE.format(exact=fields_text(len(chosen)), zemax=methods[0])
         if refused:
             reasons = ", ".join(dict.fromkeys(entry["exact_refused"][0] for entry in refused))
-            summary += f"; {fields_text(len(refused))} against Zemax's ({reasons})"
+            summary += f"; {len(refused)} against Zemax's own ({reasons})"
         detail.append(
             METHOD_NOTE.format(
                 fields=", ".join(entry["field"] for entry in chosen),
@@ -80,6 +81,7 @@ def reference_note(per_field: list[dict]) -> str:
                     f"{entry.get('huygens_difference', entry['difference']):.4f}"
                     for entry in chosen
                 ),
+                zemax=", ".join(methods),
                 converged=max(entry["exact"]["converged_to"] for entry in chosen),
                 even=max(entry["exact"]["every_ray_the_same"] for entry in chosen),
             )

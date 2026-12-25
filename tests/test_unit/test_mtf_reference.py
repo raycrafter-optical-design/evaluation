@@ -38,8 +38,9 @@ def test_the_exact_mtf_decides_and_zemax_s_figures_are_shown() -> None:
     row = mtf_row_by_field("MTF", [field(exact=EXACT)])
     assert row["result"] == "match" and row["delta"] == 0.0014
     shown = summary_of(row["note"])
-    assert "1 field against the exact MTF of Zemax's own rays" in shown
-    assert "Huygens 0.0063" in shown and "FFT 0.0100" in shown
+    assert "1 field against the exact MTF of Zemax's rays" in shown
+    assert "its Huygens MTF 0.0063 off" in shown
+    assert "FFT MTF 0.0100" in row["note"]
     assert "0.0083" in row["note"]  # RayCrafter's difference from Zemax's own MTF
 
 
@@ -69,7 +70,7 @@ def test_a_curve_with_a_hole_fails() -> None:
 def test_a_refused_field_keeps_zemax_s_curve_and_says_why() -> None:
     row = mtf_row_by_field("MTF", [field(exact=EXACT), field("5 deg", REFUSED)])
     assert row["result"] == "partial" and row["delta"] == 0.0083
-    assert "1 field against Zemax's (curved image)" in summary_of(row["note"])
+    assert "1 against Zemax's own (curved image)" in summary_of(row["note"])
     assert "No exact MTF at 5 deg: the image surface is not flat" in row["note"]
 
 

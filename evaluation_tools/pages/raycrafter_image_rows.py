@@ -756,7 +756,7 @@ def mtf_rows(fields: list[dict], afocal: bool, unit: str = "deg") -> list[dict]:
                 }
                 for field, entry in numbers
             ],
-            join_notes("At RayCrafter's own frequencies", note),
+            join_notes(f"{DETAIL_MARK}At RayCrafter's own frequencies.", note),
         )
         references = [
             mtf_reference_entry(entry, field.get("strehl", {})) for field, entry in numbers
