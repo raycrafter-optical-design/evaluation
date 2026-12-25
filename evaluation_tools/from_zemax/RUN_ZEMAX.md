@@ -714,3 +714,26 @@ uv run make_zemax_reference.py --pending
   of an LA1509-A; Zemax's `seidel.txt` decides.
 
 Each design's `zemax_analyses.md` has the numbers expected and what each outcome means.
+
+## Front stops with a finite object; POP past a rim; Relative Illumination (raycrafter #572, #581; evaluation #194)
+
+Written on 2026-12-25 without Zemax at hand. Six short runs; each design's `zemax_analyses.md` has the numbers expected, the
+pass rule and what each other outcome means. Nothing is set or read by hand. In the `from_zemax` folder:
+
+```
+uv run make_zemax_reference.py --pending --list     # the three front_stop_* are "no run yet"
+uv run make_zemax_reference.py front_stop_curved_object_na front_stop_flat_finite_object front_stop_curved_f_number
+uv run make_zemax_reference.py fold_periscope --only pop
+uv run make_zemax_reference.py cousa_with_paraxial_scan_engine FTH100-1064 --only relative_illumination
+```
+
+(`--pending` runs the first line's three too, with anything else that is waiting; the `--only` lines are never picked up by it.)
+
+- `front_stop_*` (raycrafter #572, in `designs/from_zemax/`): which pupil real ray aiming fills on a front stop. Ordinary runs;
+  aiming off is the `finite_object` step (run before, on `US02158507-1`), which checks Zemax's status and five rays. Afterwards,
+  on any machine, `uv run python -m evaluation_tools.from_zemax.front_stop_fill` says which.
+- `fold_periscope --only pop` (raycrafter #581): POP of field 2, 2048 points; about 20 MB is written. The step has run before.
+- `--only relative_illumination` (evaluation #194): **a new step, not yet run in Zemax**. It reads Zemax's status, traces five
+  rays, then runs Relative Illumination at 50, 100 and 200 rays across the pupil, each setting read back. A density
+  OpticStudio does not take fails alone (`relative_illumination_run.json` says what it held, or its error). Both designs need the vendor
+  files their earlier runs used (`designs/blackbox/Cousa/vendor/`, `designs/blackbox/FTH100-1064/vendor/`).

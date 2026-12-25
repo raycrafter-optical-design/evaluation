@@ -33,5 +33,13 @@
  },
  "image_simulation": {
   "reason": "A chessboard's image beside RayCrafter's image simulation (evaluation #176): the design forms an image."
+ },
+ "pop": {
+  "fields": [
+   2
+  ],
+  "sampling": 2048,
+  "array_width_pupil_diameters": 6,
+  "reason": "raycrafter #581: does the second doublet's rim, 182 mm from the image, diffract as an edge there, or as if it cut the exit pupil sharply (what every sphere MTF, RayCrafter's and Zemax's, assumes)?"
  }
 }

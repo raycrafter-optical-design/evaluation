@@ -174,6 +174,9 @@ from evaluation_tools.from_zemax.zemax_rays import (  # noqa: E402
     sagittal_fan,
     trace_pupil,
 )
+from evaluation_tools.from_zemax.zemax_relative_illumination import (  # noqa: E402
+    do_relative_illumination,
+)
 from evaluation_tools.from_zemax.zemax_sections import do_sections  # noqa: E402
 from evaluation_tools.from_zemax.zemax_settings import (  # noqa: E402
     CHROMATIC,
@@ -196,6 +199,7 @@ from evaluation_tools.from_zemax.zemax_settings import (  # noqa: E402
     PROBE,
     QUICK_FOCUS,
     RAY_AIMING,
+    RELATIVE_ILLUMINATION,
     SECTIONS,
     SET_APODIZATION,
     SPIDER,
@@ -1212,6 +1216,13 @@ def do_tangent_plane_image_step(run: Run, source: Path) -> None:
     do_tangent_plane_image(run, lambda: open_design(run, source), read_system)
 
 
+def do_relative_illumination_step(run: Run, source: Path) -> None:
+    """Zemax's Relative Illumination of the file as it is (``zemax_relative_illumination.py``,
+    evaluation #194)."""
+    open_design(run, source)
+    do_relative_illumination(run)
+
+
 def do_finite_object_step(run: Run, source: Path) -> None:
     """The file with its object at a finite distance and each ray aiming setting in turn, all
     its own fields (``zemax_variants.do_finite_object``, raycrafter #572); in
@@ -1487,6 +1498,7 @@ def do_design(
         FINITE_OBJECT: lambda: do_finite_object_step(run, source),
         STOP_ON_GALVO: lambda: do_stop_on_galvo_step(run, source),
         TANGENT_PLANE_IMAGE: lambda: do_tangent_plane_image_step(run, source),
+        RELATIVE_ILLUMINATION: lambda: do_relative_illumination_step(run, source),
         EVALUATION_PLANE: lambda: do_evaluation_plane(run, source, EVALUATION_PLANE),
         EVALUATION_PLANE_WHOLE: lambda: do_evaluation_plane_whole(
             run, source, EVALUATION_PLANE_WHOLE
@@ -1584,6 +1596,7 @@ ADDED_STEP_FUNCTIONS = {
     FINITE_OBJECT: do_finite_object_step,
     STOP_ON_GALVO: do_stop_on_galvo_step,
     TANGENT_PLANE_IMAGE: do_tangent_plane_image_step,
+    RELATIVE_ILLUMINATION: do_relative_illumination_step,
 }
 
 
@@ -1701,7 +1714,8 @@ def main() -> int:
         "FFT MTF of chosen fields; finite_object: the object at a finite distance, each ray "
         "aiming in turn; stop_on_galvo: the galvo scan with the stop on the galvo; tolerancing: "
         "copies with one build error each, through focus; tangent_plane_image: a curved image "
-        "replaced by its tangent plane at the chief ray, MTFs and PSF there; each where "
+        "replaced by its tangent plane at the chief ray, MTFs and PSF there; "
+        "relative_illumination: Zemax's Relative Illumination; each where "
         "its zemax_analyses.json asks for it); the run is not replaced",
     )
     options = parser.parse_args()

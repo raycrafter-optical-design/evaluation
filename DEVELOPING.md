@@ -102,12 +102,15 @@ evaluation_tools/
     floating_stop_fill.py    which size Zemax fills for a floating stop whose clear aperture is not its semi-diameter:
                              the two answers, and the decision on a run of `designs/from_zemax/floating_stop_*` (raycrafter
                              #557, #563) and of `designs/from_raycrafter/partly_filled_stop_*` (#564)
+    front_stop_fill.py       what real ray aiming fills on a front stop with a finite object (object NA, flat front, F/#): writes
+                             the three `designs/from_zemax/front_stop_*` files, the answers, and the decision on a run (raycrafter #572)
     zemax_light_guide.py     that run's direct trace of a light guide's ray set (`light_guide_rays` in the settings;
                              numpy only, as the Zemax PC has no scipy)
     zemax_variants.py        that run's variants that check Zemax's own status after a change: the Huygens integral (`sampling.huygens_integral`, #288),
                              the object at a finite distance (`finite_object`, raycrafter #572), the stop moved (`stop_on_galvo`, #269)
     zemax_tangent_plane.py   that run's test of a curved image replaced by its tangent plane at a field's chief ray
                              (`tangent_plane_image`, `--only`, #264): a coordinate break and a flat image, checked by Zemax's own geometry
+    zemax_relative_illumination.py  the opt-in Relative Illumination step (`"relative_illumination"`, `--only`, #194; not yet run in Zemax)
     zemax_pop.py             the opt-in Physical Optics Propagation step (`"pop"` in zemax_analyses.json, #160)
     zemax_image_simulation.py  the opt-in chessboard step (`"image_simulation"`, #176): Geometric Image Analysis, Image Simulation
     zemax_archive.py         that run's opening of a vendor archive (.zar) or loose download (.zmx, .ZBB, .ZDA): black boxes placed (and, for a bench with black boxes, spliced into its export)
@@ -382,6 +385,9 @@ designs/from_zemax/floating_stop_*/   probes like it: an LB1676-A front stop flo
                            reverse (RayCrafter's Save ZMX output, the stop's DIAM and CLAP edited by hand), zemax_analyses.*,
                            no design.json; `floating_stop_fill.py` decides from Zemax's output (raycrafter #557). The
                            `_back_face_` one has the stop moved to the lens's back face by hand (raycrafter #563)
+
+designs/from_zemax/front_stop_*/   probes like them: a singlet whose front is the stop, a finite object, written by
+                           `front_stop_fill.py --write`, zemax_analyses.*, no design.json (raycrafter #572)
 
 designs/from_zemax/configurations_*/   probes like them: RayCrafter's Save ZMX of a lens with three configurations added
                            (`configuration_designs.py`), zemax_analyses.*, no design.json; `configuration_import.py`
