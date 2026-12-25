@@ -53,9 +53,7 @@ def round_trip(label: str, material, primary_um: float, folder: Path) -> None:
     words = next(line.split() for line in path.read_text("utf-16").splitlines() if "GLAS" in line)
     nd, vd, dpgf = (float(word) for word in words[4:7])
     index, focal_length = index_and_focal_length(original, primary_um)
-    index_back, focal_length_back = index_and_focal_length(
-        load_zemax_file(str(path)), primary_um
-    )
+    index_back, focal_length_back = index_and_focal_length(load_zemax_file(str(path)), primary_um)
     print(f"{label}, primary {primary_um} um")
     print(f"  written: {' '.join(words[:4])} nd={nd:.6g} Vd={vd:.6g} dPgF={dpgf:.6g}")
     print(f"  index        {index:.6f} -> read back {index_back:.6f}")
