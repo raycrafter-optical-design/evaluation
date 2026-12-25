@@ -12,7 +12,7 @@
  "wavelengths_um": [
   0.52
  ],
- "lede": "A patent water-immersion objective from RayCrafter's Other catalogue, object in water, imaged at infinity. <strong>Five rows fail</strong>: three footprint rows at the front face, the semi-diameters of surfaces 2 and 3 (Zemax's API gave none) and Zemax's settings row (RMSField aborts). Strehl is Partial from Zemax's sampling: its Huygens figure is not converged (<a href=\"https://github.com/raycrafter-optical-design/evaluation/issues/287\">evaluation #287</a>).<!--more-->On the axis RayCrafter gives 0.234, the Strehl ratio converged from Zemax's own OPD; Zemax's Huygens PSF gives 0.244 on a finer pupil, as predicted from its grid leaving out the outer half spacing of the pupil, where the wavefront is steepest. Rays ray by ray and rays stopped match since the pupil-sign fix (<a href=\"https://github.com/raycrafter-optical-design/raycrafter/issues/325\">raycrafter #325</a>).",
+ "lede": "A patent water-immersion objective from RayCrafter's Other catalogue, object in water, imaged at infinity. <strong>Five rows fail</strong>: three footprint rows at the front face, the semi-diameters of surfaces 2 and 3 (Zemax's API gave none) and Zemax's settings row (RMSField aborts). Strehl is Partial at 0.66 mm (0.0053); on the axis it matches the value converged from Zemax's OPD (<a href=\"https://github.com/raycrafter-optical-design/evaluation/issues/287\">evaluation #287</a>).<!--more-->On the axis RayCrafter gives 0.234, the Strehl ratio converged from Zemax's own OPD; Zemax's Huygens PSF gives 0.244 on a finer pupil, as predicted from its grid leaving out the outer half spacing of the pupil, where the wavefront is steepest. RMS wavefront against field is scored from Zemax's field scan on the axis only: from 0.033 mm rays are stopped and Zemax's operand counts them (<a href=\"https://github.com/raycrafter-optical-design/evaluation/issues/294\">evaluation #294</a>). Rays ray by ray and rays stopped match since the pupil-sign fix (<a href=\"https://github.com/raycrafter-optical-design/raycrafter/issues/325\">raycrafter #325</a>).",
  "not_working": [
   {
    "what": "Footprint limits at the front face (Fail).",
@@ -39,7 +39,7 @@
   },
   {
    "what": "Strehl ratio (Partial).",
-   "cause": "Zemax's sampling. On the axis RayCrafter's 0.234 is the Strehl ratio converged from Zemax's own OPD. Zemax's Huygens figure, 0.244 on a finer pupil, is the value predicted from its pupil grid leaving out the outer half spacing of the pupil, where the wavefront is steepest (<a href=\"https://github.com/raycrafter-optical-design/evaluation/issues/287\">evaluation #287</a>). Scoring it against the converged value is decided, not yet applied.",
+   "cause": "Off the axis, not located: at 0.66 mm RayCrafter's 0.3893 is above Zemax's Huygens 0.384, the reference where no converged value is worked out. On the axis the row is scored against the 0.2341 converged from Zemax's own OPD, which RayCrafter's 0.234 matches; Zemax's Huygens 0.244 there is its pupil grid leaving out the outer half spacing of the pupil (<a href=\"https://github.com/raycrafter-optical-design/evaluation/issues/287\">evaluation #287</a>).",
    "ref": "evaluation #287",
    "rows": {
     "raycrafter": [

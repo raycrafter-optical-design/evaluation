@@ -10,7 +10,8 @@
   "packaged_sha256": "3187771ae24e98807318bdd9b6bf0d95ae76d32f5b917025037577459346d77f",
   "validated_file": "LSM04-BB.json",
   "validated_sha256": "3187771ae24e98807318bdd9b6bf0d95ae76d32f5b917025037577459346d77f",
-  "same": true
+  "same": true,
+  "kept_from_earlier_run": true
  },
  "import_notes": [
   "Built from parts, as a user would: Thorlabs LSM04-BB (vendor Whitebox) with its front at z = 14.4 mm.",
@@ -231,6 +232,11 @@
      "zemax": 0.998,
      "pixel_um": 1.0,
      "exit_pupil_position_mm": -5461.112052094321,
+     "zemax_converged_strehl": 0.998313773486752,
+     "zemax_converged_at_centre": 0.9983137734867515,
+     "zemax_converged_rim": 1.0,
+     "zemax_converged_rim_spread": 0.0,
+     "zemax_converged_fit_waves": 9.130984544858389e-10,
      "raycrafter": 0.9983091794112455,
      "raycrafter_peak": 0.9983091794112455,
      "raycrafter_equal_amplitude": 0.9983088929046664,

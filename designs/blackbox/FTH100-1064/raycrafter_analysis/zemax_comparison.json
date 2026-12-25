@@ -10,7 +10,8 @@
   "packaged_sha256": "c95f44906853eb0c6b88e4a854c3991504d14bcc6aec65fbf50392fe58915eef",
   "validated_file": "FTH100-1064.json",
   "validated_sha256": "c95f44906853eb0c6b88e4a854c3991504d14bcc6aec65fbf50392fe58915eef",
-  "same": true
+  "same": true,
+  "kept_from_earlier_run": true
  },
  "import_notes": [
   "Built from parts, as a user would: Thorlabs FTH100-1064 (vendor Whitebox) with its front at z = 39 mm.",
@@ -70,6 +71,11 @@
      "zemax": 0.959,
      "pixel_um": 1.0,
      "exit_pupil_position_mm": -373.56966583793167,
+     "zemax_converged_strehl": 0.9590508449598262,
+     "zemax_converged_at_centre": 0.9590508449598262,
+     "zemax_converged_rim": 1.0,
+     "zemax_converged_rim_spread": 0.0,
+     "zemax_converged_fit_waves": 1.7501432594824173e-10,
      "raycrafter": 0.9591098511169811,
      "raycrafter_peak": 0.9591098511169811,
      "raycrafter_equal_amplitude": 0.9591076524401638,

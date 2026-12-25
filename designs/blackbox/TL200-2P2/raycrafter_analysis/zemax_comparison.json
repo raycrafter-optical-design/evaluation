@@ -10,7 +10,8 @@
   "packaged_sha256": "60dfb3e83b65b8da5c23ab1214afc9a0c70417498f9e1107ace6e8575b19bf32",
   "validated_file": "TL200-2P2.json",
   "validated_sha256": "60dfb3e83b65b8da5c23ab1214afc9a0c70417498f9e1107ace6e8575b19bf32",
-  "same": true
+  "same": true,
+  "kept_from_earlier_run": true
  },
  "import_notes": [
   "Built from parts, as a user would: Thorlabs TL200-2P2 (vendor Whitebox) with its front at z = 189.059 mm (it comes on the bench flipped: turned back to the way Zemax has it).",
@@ -233,6 +234,11 @@
      "zemax": 0.987,
      "pixel_um": 1.0,
      "exit_pupil_position_mm": -30900.377753496025,
+     "zemax_converged_strehl": 0.9873653308119242,
+     "zemax_converged_at_centre": 0.9873653308119242,
+     "zemax_converged_rim": 1.0,
+     "zemax_converged_rim_spread": 0.0,
+     "zemax_converged_fit_waves": 4.3924051201793546e-09,
      "raycrafter": 0.9873323602759607,
      "raycrafter_peak": 0.9873323602759607,
      "raycrafter_equal_amplitude": 0.9873351276602716,

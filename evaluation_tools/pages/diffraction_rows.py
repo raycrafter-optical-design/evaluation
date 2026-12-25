@@ -24,7 +24,12 @@ how far it can be trusted as a reference (evaluation #84, #86 and #260).
   RayCrafter lies between them): ``mtf_rows_by_field`` leaves such a field out of the scored row
   and gives it a row of its own, "not comparable", with all the numbers, unless RayCrafter lies
   outside the band between the two curves (that is scored as any difference).
-* **Strehl ratio** (``strehl_rows``): at a field where Zemax reports a positive exit pupil
+* **Strehl ratio** (``strehl_rows``): on the axis, where it can be worked out, the reference is
+  the Strehl ratio converged from Zemax's own OPD (``from_zemax/converged_strehl.py``), with
+  Zemax's Huygens figure shown beside it: that figure is not converged (its pupil grid stops half
+  a spacing short of the rim, evaluation #287; where Zemax picks a planar integral, #288).
+  The operator's decision of 2026-12-24 (``scored_entry``). At any other field, the reference is
+  Zemax's Huygens Strehl ratio, and at a field where Zemax reports a positive exit pupil
   position and its Huygens PSF is reproduced by RayCrafter's with the reference sphere reversed,
   the row is "not comparable", and the page explains why (``strehl_explanation_html``).
 """
@@ -403,16 +408,78 @@ def mtf_rows_by_field(label: str, per_field: list[dict], note: str = "") -> list
 
 
 def strehl_fails(strehl: dict) -> bool:
-    """Whether a field's Strehl ratio fails against Zemax's Huygens PSF: both numbers there,
-    the field not one where Zemax's Huygens PSF disagrees with its own wavefront map
-    (``strehl_is_inconsistent``), and the difference beyond ``tolerances.STREHL``'s Partial."""
-    if "zemax" not in strehl or "raycrafter" not in strehl or strehl_is_inconsistent(strehl):
+    """Whether a field's Strehl ratio fails against its reference (``scored_entry``): both
+    numbers there, the field not one left out because Zemax's Huygens PSF disagrees with its own
+    wavefront map (``left_out_as_inconsistent``), and the difference beyond
+    ``tolerances.STREHL``'s Partial."""
+    entry = scored_entry(strehl)
+    if "zemax" not in entry or "raycrafter" not in entry or left_out_as_inconsistent(strehl):
         return False
-    difference = abs(strehl["raycrafter"] - strehl["zemax"])
+    difference = abs(entry["raycrafter"] - entry["zemax"])
     return math.isfinite(difference) and status_of(difference, tolerances.STREHL) == "fail"
 
 
 # ------------------------------------------------------------------------- Strehl ---
+# The converged reference is used only where the rim of a cut pupil is known well enough: the
+# Strehl ratio at the two bounds on the rim (``zemax_converged_rim_spread``) differs by at most
+# half the match limit, so that the reference itself is known to a quarter of it (an uncut pupil:
+# 0). Where it is not, Zemax's Huygens figure stays the reference.
+CONVERGED_RIM_SPREAD = tolerances.STREHL.match / 2
+CONVERGED_NOTE = (
+    "Axis: against the Strehl ratio converged from Zemax's OPD"
+    f"{DETAIL_MARK}"
+    "On the axis ({fields}) the reference is the Strehl ratio converged from Zemax's "
+    "own OPD, {converged}; Zemax's Huygens PSF gives {huygens}. That figure is not converged: "
+    "where tested, its pupil grid stops half a spacing short of the rim (evaluation #287), or "
+    "its integral is planar, not on the exit-pupil sphere (evaluation #288). The operator's "
+    "decision of 2026-12-24. Converged: Zemax's OPD fan, an even polynomial to it, integrated to "
+    "the rim of the light of its Wavefront Map, with the file's apodization, read at its largest "
+    "value as a Strehl ratio is. Elsewhere the reference is Zemax's Huygens figure."
+)
+
+
+def converged_reference(strehl: dict) -> float | None:
+    """The Strehl ratio converged from Zemax's own OPD at a field where it is the reference
+    (on the axis, worked out by ``from_zemax/converged_strehl.py``, its rim known to
+    ``CONVERGED_RIM_SPREAD``); None elsewhere."""
+    value = strehl.get("zemax_converged_strehl")
+    if value is None or not math.isfinite(value):
+        return None
+    if strehl.get("zemax_converged_rim_spread", math.inf) > CONVERGED_RIM_SPREAD:
+        return None
+    return float(value)
+
+
+def scored_entry(strehl: dict) -> dict:
+    """A field's Strehl entry as it is scored: where the converged value is the reference
+    (``converged_reference``), ``zemax`` is that value, Zemax's Huygens figure is kept as
+    ``zemax_huygens`` and ``reference`` says "converged"; otherwise the entry as it is."""
+    converged = converged_reference(strehl)
+    if converged is None or "zemax" not in strehl:
+        return strehl
+    return strehl | {"zemax": converged, "zemax_huygens": strehl["zemax"], "reference": "converged"}
+
+
+def left_out_as_inconsistent(strehl: dict) -> bool:
+    """Whether a field is left out of the Strehl verdict as "not comparable": Zemax's Huygens PSF
+    disagrees with its own wavefront (``strehl_is_inconsistent``) and the field is not scored
+    against the value converged from that wavefront instead."""
+    return strehl_is_inconsistent(strehl) and converged_reference(strehl) is None
+
+
+def converged_note(scored: list[dict], field_names: list[str]) -> str:
+    """The note that says where the reference is the converged value, with both numbers; empty
+    where no field is scored against it."""
+    chosen = [i for i, entry in enumerate(scored) if entry.get("reference") == "converged"]
+    if not chosen:
+        return ""
+    return CONVERGED_NOTE.format(
+        fields=", ".join(field_names[i] for i in chosen),
+        converged=", ".join(f"{scored[i]['zemax']:.4f}" for i in chosen),
+        huygens=", ".join(f"{scored[i]['zemax_huygens']:.3f}" for i in chosen),
+    )
+
+
 def strehl_is_inconsistent(strehl: dict) -> bool:
     """Whether Zemax's Huygens PSF at a field disagrees with Zemax's own wavefront.
 
@@ -477,14 +544,17 @@ def strehl_rows(
         Empty if no field has a number from both programs and none is inconsistent. Rows with a
         ``result`` of None are not scored (see ``raycrafter_page.build_design``).
     """
-    inconsistent = [i for i, entry in enumerate(strehl_by_field) if strehl_is_inconsistent(entry)]
+    inconsistent = [i for i, entry in enumerate(strehl_by_field) if left_out_as_inconsistent(entry)]
+    # Each field against its reference: on the axis the converged value where there is one
+    scored = [scored_entry(entry) for entry in strehl_by_field]
     rows = []
     comparable = [
         entry
-        for i, entry in enumerate(strehl_by_field)
+        for i, entry in enumerate(scored)
         if i not in inconsistent and "raycrafter" in entry and "zemax" in entry
     ]
     if comparable:
+        reference_note = converged_note(scored, field_names)
         verdict = row(
             "Strehl ratio, "
             + ("fields where Zemax's Huygens PSF is consistent" if inconsistent else "every field"),
@@ -493,14 +563,14 @@ def strehl_rows(
                 [entry["zemax"] for entry in comparable],
             ),
             tolerances.STREHL,
-            note,
+            join_notes(note, reference_note) if reference_note else note,
         )
-        weighting = equal_amplitude_note(strehl_by_field, field_names, inconsistent)
+        weighting = equal_amplitude_note(scored, field_names, inconsistent)
         if verdict["result"] != "match" and weighting:
-            verdict["note"] = join_notes(note, weighting)
-        verdict = zemax_unsure_strehl(verdict, strehl_by_field, field_names, inconsistent)
+            verdict["note"] = join_notes(verdict["note"], weighting)
+        verdict = zemax_unsure_strehl(verdict, scored, field_names, inconsistent)
         rows.append(verdict)
-    bound_row = strehl_bound_row(strehl_by_field, field_names)
+    bound_row = strehl_bound_row(scored, field_names)
     if bound_row:
         rows.append(bound_row)
     declined = [entry["declined"] for entry in strehl_by_field if "declined" in entry]
@@ -582,8 +652,8 @@ def strehl_bound_row(strehl_by_field: list[dict], field_names: list[str]) -> dic
 # RayCrafter's PSF conserves energy (raycrafter #236); Zemax's Huygens PSF gives every ray the same
 # amplitude. The number with RayCrafter's rays weighted as Zemax's are is shown, never scored.
 EQUAL_AMPLITUDE_NOTE = (
-    "RayCrafter's PSF conserves energy, Zemax's Huygens PSF does not (raycrafter #236); "
-    "weighted as Zemax's, the worst field would be {worst}"
+    "RayCrafter's PSF conserves energy, Zemax's does not (raycrafter #236); weighted as "
+    "Zemax's, the worst is {worst}"
     f"{DETAIL_MARK}The row scores RayCrafter as it is. Strehl ratio with every ray at the same "
     "amplitude: {fields}"
 )
@@ -604,7 +674,12 @@ def zemax_unsure_strehl(
             continue
         status = status_of(abs(entry["raycrafter"] - entry["zemax"]), tolerances.STREHL)
         spread = strehl_spread(entry)
-        if status != "match" and spread > tolerances.scale_of(tolerances.STREHL):
+        # A field scored against the value converged from Zemax's own OPD has a reference
+        if (
+            status != "match"
+            and entry.get("reference") != "converged"
+            and spread > tolerances.scale_of(tolerances.STREHL)
+        ):
             status = "unsure"
             unsure.append((field_names[index], spread))
         statuses.append(status)
@@ -647,7 +722,12 @@ def equal_amplitude_note(
         )
         if as_it_is > worst_gap:
             worst_gap = as_it_is
-            worst = f"{field_names[i]}: {gap:.4f} from Zemax's, not {as_it_is:.4f}"
+            worst = f"{field_names[i]}: {gap:.4f} from Zemax's"
+            # "not 0.0326" only where the weighting changes the number as printed
+            if f"{gap:.4f}" != f"{as_it_is:.4f}":
+                worst += f", not {as_it_is:.4f}"
+            else:
+                worst += ", the same as it is"
     return EQUAL_AMPLITUDE_NOTE.format(worst=worst, fields="; ".join(shown)) if shown else ""
 
 
@@ -682,7 +762,7 @@ def strehl_explanation_html(
     anchor_suffix : str
         Added to the section's anchor, where a page has more than one such section.
     """
-    chosen = [i for i, entry in enumerate(strehl_by_field) if strehl_is_inconsistent(entry)]
+    chosen = [i for i, entry in enumerate(strehl_by_field) if left_out_as_inconsistent(entry)]
     if not chosen:
         return ""
     lines = []

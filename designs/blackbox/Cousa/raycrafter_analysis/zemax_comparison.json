@@ -10,7 +10,8 @@
   "packaged_sha256": "23b2f6456266f7d4c6544e2ef4ece18f3a135ee5ff1da05bb47cb2920cd56852",
   "validated_file": "Cousa.json",
   "validated_sha256": "23b2f6456266f7d4c6544e2ef4ece18f3a135ee5ff1da05bb47cb2920cd56852",
-  "same": true
+  "same": true,
+  "kept_from_earlier_run": true
  },
  "import_notes": [
   "Built from parts, as a user would: Pacific Optica Cousa (vendor Whitebox) with its front at z = 1 mm.",
@@ -165,6 +166,11 @@
      "zemax": 0.88,
      "pixel_um": 0.2,
      "exit_pupil_position_mm": -349.0692394481348,
+     "zemax_converged_strehl": 0.8745773416752721,
+     "zemax_converged_at_centre": 0.8745773416752719,
+     "zemax_converged_rim": 1.0,
+     "zemax_converged_rim_spread": 0.0,
+     "zemax_converged_fit_waves": 2.538643323335421e-09,
      "raycrafter": 0.875421372252859,
      "raycrafter_peak": 0.875421372252859,
      "raycrafter_equal_amplitude": 0.8754075942202693,

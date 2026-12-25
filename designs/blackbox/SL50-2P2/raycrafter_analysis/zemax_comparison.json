@@ -10,7 +10,8 @@
   "packaged_sha256": "075dca887c08e47cec31bcf6af6fb7f29dfcfd19bae0fbf9b7289f45e6819792",
   "validated_file": "SL50-2P2.json",
   "validated_sha256": "075dca887c08e47cec31bcf6af6fb7f29dfcfd19bae0fbf9b7289f45e6819792",
-  "same": true
+  "same": true,
+  "kept_from_earlier_run": true
  },
  "import_notes": [
   "Built from parts, as a user would: Thorlabs SL50-2P2 (vendor Whitebox) with its front at z = 37.837 mm.",
@@ -233,6 +234,11 @@
      "zemax": 0.997,
      "pixel_um": 1.0,
      "exit_pupil_position_mm": 6542.807900620299,
+     "zemax_converged_strehl": 0.9970579728033978,
+     "zemax_converged_at_centre": 0.9970579728033976,
+     "zemax_converged_rim": 1.0,
+     "zemax_converged_rim_spread": 0.0,
+     "zemax_converged_fit_waves": 1.3357148373471794e-09,
      "raycrafter": 0.9970579778565571,
      "raycrafter_peak": 0.9970579778565571,
      "raycrafter_equal_amplitude": 0.9970579275893153,

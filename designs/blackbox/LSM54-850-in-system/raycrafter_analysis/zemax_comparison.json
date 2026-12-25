@@ -10,7 +10,8 @@
   "packaged_sha256": "cd85b3c24f1e19e90d85fdb1369ab0da4ad4b98d8244cd84714e7ed4dc1c19f2",
   "validated_file": "LSM54-850.json",
   "validated_sha256": "cd85b3c24f1e19e90d85fdb1369ab0da4ad4b98d8244cd84714e7ed4dc1c19f2",
-  "same": true
+  "same": true,
+  "kept_from_earlier_run": true
  },
  "import_notes": [
   "Built from parts, as a user would: Thorlabs LSM54-850 (vendor Whitebox) with its front at z = 17.8 mm.",
@@ -234,6 +235,11 @@
      "zemax": 0.505,
      "pixel_um": 1.0,
      "exit_pupil_position_mm": -152.83268263647906,
+     "zemax_converged_strehl": 0.49852218117119096,
+     "zemax_converged_at_centre": 0.49852218117119096,
+     "zemax_converged_rim": 1.0,
+     "zemax_converged_rim_spread": 0.0,
+     "zemax_converged_fit_waves": 1.0832392205450958e-09,
      "raycrafter": 0.5011176260157988,
      "raycrafter_peak": 0.5011176260157988,
      "raycrafter_equal_amplitude": 0.5013093219393806,

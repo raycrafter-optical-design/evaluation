@@ -343,6 +343,54 @@ def wavefront_scan_row(scan: dict, paraxial: bool) -> dict:
     )
 
 
+HEIGHT_SCAN_NOTE = (
+    "Zemax's field scan, as its RMS against field aborts on this file (evaluation #294), "
+    "compared {where}. From {first_mm:g} mm rays are stopped and Zemax's operand counts "
+    "them (evaluation #72), so {counted} points are not scored; from {invalid} it gives 0, "
+    "no value"
+    "{detail}Heights turned into angles by the tangent rule from the largest field. Not scored, "
+    "Zemax's operand against RayCrafter: {listed}"
+)
+
+
+def height_scan_row(scan: dict) -> dict:
+    """RMS wavefront against object height from Zemax's field scan where RMSField cannot run
+    (evaluation #294; ``compare_zemax.Comparison.height_scan``), up to the first height where
+    either program stops rays, as FTH100-1064's scan is compared; the points left out (Zemax's
+    operand counts the stopped rays there, or fails) are listed, not scored."""
+    wavefront = scan["rms_wavefront_waves"]
+    heights = scan["field_mm"]
+    counted = wavefront.get("zemax_operand_counts_stopped_rays", wavefront["zemax"])
+    kept = [
+        i
+        for i, value in enumerate(wavefront["zemax"])
+        if np.isfinite(value) and wavefront["raycrafter"][i] is not None
+    ]
+    if not kept:
+        return not_given("RMS wavefront against field", OPERANDS_IGNORE_APERTURES)
+    left_out = [i for i in range(len(heights)) if i not in kept and np.isfinite(counted[i])]
+    invalid = [i for i in range(len(heights)) if not np.isfinite(counted[i])]
+    listed = "; ".join(
+        f"{heights[i]:g} mm: {counted[i]:.4f} against {wavefront['raycrafter'][i]:.4f} waves"
+        for i in left_out
+    )
+    last = heights[kept[-1]]
+    note = HEIGHT_SCAN_NOTE.format(
+        where=f"up to {last:g} mm" if last else "on the axis only",
+        first_mm=heights[kept[-1] + 1] if kept[-1] + 1 < len(heights) else heights[kept[-1]],
+        counted=len(left_out),
+        invalid=f"{heights[invalid[0]]:g} mm" if invalid else "no height",
+        detail=DETAIL_MARK,
+        listed=listed or "none",
+    )
+    return wavefront_row(
+        "RMS wavefront against field",
+        [wavefront["raycrafter"][i] for i in kept],
+        [wavefront["zemax"][i] for i in kept],
+        note,
+    )
+
+
 def stopped_wavefront_rows(fields: list[dict]) -> list[dict]:
     """RMS wavefront of the fields where rays are stopped, against Zemax's Wavefront Map of the
     rays that get through (evaluation #72); none if Zemax made no map at those fields."""
@@ -372,6 +420,9 @@ def wavefront_rows(results: dict) -> list[dict]:
     fields = results["fields"]
     rows = []
     scan = results.get("scan", {}).get("rms_wavefront_waves")
+    if results.get("scan", {}).get("by_height"):  # RMSField cannot run (evaluation #294)
+        rows.append(height_scan_row(results["scan"]))
+        scan = None  # the fields themselves are compared as below
     if scan and any(stops_rays(entry) for entry in fields):
         rows.append(not_given("RMS wavefront against field", OPERANDS_IGNORE_APERTURES))
         rows += stopped_wavefront_rows(fields)
