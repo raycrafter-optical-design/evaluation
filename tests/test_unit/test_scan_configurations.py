@@ -169,6 +169,38 @@ def test_the_bench_compared_with_the_file_as_saved_has_its_scanners_at_rest():
     assert [field.scan_angles_deg for field in bench.fields] == [()]
 
 
+def benches_saved_and_stopped(name):
+    saved, stopped = Bench(empty=True), Bench(empty=True)
+    for bench in (saved, stopped):
+        bench.load_project(find_design(name) / f"{name}.raycrafter")
+    scan_configurations.put_scanners_at_rest(stopped)
+    return saved, stopped
+
+
+def test_a_gaussian_beam_on_a_scanner_keeps_its_edge_on_the_bench_as_saved():
+    """Stopping the scanners cuts the beam at its 1/e^2 radius, inside the Cousa's back aperture,
+    which cuts it in Zemax (evaluation #303)."""
+    saved, stopped = benches_saved_and_stopped("scan_system_SL50_TL200_Cousa")
+
+    (at_rest,) = scan_configurations.scanning_fields_at_rest(saved, stopped)
+
+    assert saved.fields[at_rest].scan_angles_deg == (0.0, 0.0)
+    assert saved.psf(at_rest).fraction_through < 0.95  # the back aperture cuts the light
+    assert stopped.psf(0).fraction_through == pytest.approx(1.0)  # what must not be compared
+
+
+def test_a_uniform_beam_on_a_scanner_needs_no_other_bench():
+    saved, stopped = benches_saved_and_stopped(DESIGN)
+    assert scan_configurations.scanning_fields_at_rest(saved, stopped) is None
+
+
+def test_a_beam_with_no_field_at_rest_is_refused():
+    saved, stopped = benches_saved_and_stopped("scanner_overfilled_gaussian")
+    stopped.set_field(0, angle_deg=0.5)
+    with pytest.raises(ValueError, match="0 fields at rest"):
+        scan_configurations.scanning_fields_at_rest(saved, stopped)
+
+
 def test_a_scan_with_no_position_at_rest_is_refused():
     bench = Bench(empty=True)
     mirror = bench.add_mirror(z_mm=60.0)

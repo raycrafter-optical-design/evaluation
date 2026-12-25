@@ -9,7 +9,8 @@ So the comparison has two parts:
 
 - ``as_exported`` (Zemax's file as saved) is compared with the bench with its scanning mirrors
   stopped (``put_scanners_at_rest``), whose fields are then its beams at rest, one for one with
-  the file's fields;
+  the file's fields; what depends on where a Gaussian beam ends is taken from the bench as
+  saved, at its scan position at rest (``scanning_fields_at_rest``);
 - ``as_exported_configurations`` (every configuration, ``from_zemax/zemax_configurations.py``)
   is compared configuration by configuration with RayCrafter's field at the same scan position
   (``compare_configurations``): the chief ray at the image (x and y), the RMS spot radius (or,
@@ -26,6 +27,7 @@ from typing import Any
 import numpy as np
 from raycrafter import Bench
 from raycrafter.core import scanners
+from raycrafter.core.state import BeamProfile
 
 from evaluation_tools.designs import load_json
 from evaluation_tools.from_raycrafter import folds, scanned_pupil
@@ -75,6 +77,63 @@ def put_scanners_at_rest(bench: Bench) -> list[dict[str, Any]]:
         bench.set_mirror_scan(element.index, scanning=False)
         stopped.append({"element": element.index, **scan})
     return stopped
+
+
+def scanning_fields_at_rest(scanning: Bench, stopped: Bench) -> list[int] | None:
+    """Which field of the bench as saved (scanning) is each field of the bench with its scanners
+    stopped, where the two launch the same beam differently; None where they do not.
+
+    A Gaussian beam has no edge of its own. RayCrafter launches one that meets a scanning mirror
+    across the first face, or out to 1.5 of its 1/e^2 radii (``scanners.launch_window``), and
+    leaves it to the apertures to cut it, as the export tells Zemax to (``scanned_pupil``). With
+    the scanners stopped it is an ordinary beam, cut at its 1/e^2 radius. What depends on the
+    edge of the light (wavefront, PSF, Strehl ratio, MTF) is therefore taken from the bench as
+    saved, at its scan position at rest (evaluation #303). A uniform beam has the same edge in
+    both, and so has light whose edge is the stop's (the fields fill the stop).
+
+    Parameters
+    ----------
+    scanning, stopped : Bench
+        The design as saved, and after ``put_scanners_at_rest``.
+
+    Returns
+    -------
+    list of int or None
+        For each field of ``stopped``, the index of the same beam at rest in ``scanning``.
+
+    Raises
+    ------
+    ValueError
+        If a beam has not exactly one field at rest in ``scanning``.
+    """
+    state = scanning.state()
+    if state.beam_profile != BeamProfile.GAUSSIAN or all(
+        scanners.launch_window(state, light) is None for light in state.fields
+    ):
+        return None
+
+    def beam(field: Any) -> tuple[float, ...]:
+        return (
+            field.angle_deg,
+            field.angle_x_deg,
+            field.offset_mm,
+            field.offset_x_mm,
+            field.vergence_dioptres,
+            field.wavelength_nm,
+        )
+
+    at_rest = [
+        field
+        for field in scanning.fields
+        if field.scan_angles_deg and np.allclose(field.scan_angles_deg, 0.0)
+    ]
+    found = []
+    for field in stopped.fields:
+        same = [each.index for each in at_rest if np.allclose(beam(each), beam(field))]
+        if len(same) != 1:
+            raise ValueError(f"{len(same)} fields at rest are the beam of field {field.index}")
+        found.append(same[0])
+    return found
 
 
 def matching_field(bench: Bench, point: tuple[float, ...], row: dict[str, Any]) -> int | str:

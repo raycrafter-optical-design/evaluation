@@ -11903,12 +11903,12 @@
 "route_b": 0.001
 },
 "raycrafter|from_raycrafter/scan_system_SL50_TL200_Cousa|Chief ray at the image, every field": {
-"delta": 0.0,
+"delta": 5.471252618196572e-34,
 "result": "match",
 "route_b": 1e-06
 },
 "raycrafter|from_raycrafter/scan_system_SL50_TL200_Cousa|Focal length and f-number": {
-"delta": 50.000142122315225,
+"delta": 50.00014212231525,
 "result": "fail",
 "route_b": 0.0001
 },
@@ -11918,47 +11918,47 @@
 "route_b": 1e-09
 },
 "raycrafter|from_raycrafter/scan_system_SL50_TL200_Cousa|MTF (all wavelengths), cutoff frequency, every field": {
-"delta": 0.20347953360767557,
+"delta": 1.018966156057588,
 "result": "match",
 "route_b": 2.0
 },
 "raycrafter|from_raycrafter/scan_system_SL50_TL200_Cousa|MTF (all wavelengths), every field": {
-"delta": 0.010165906544190972,
+"delta": 0.005792834973409123,
 "result": "unsure",
 "route_b": 0.005
 },
 "raycrafter|from_raycrafter/scan_system_SL50_TL200_Cousa|MTF (one wavelength), cutoff frequency, every field": {
-"delta": 0.20347953360767557,
+"delta": 1.018966156057588,
 "result": "match",
 "route_b": 2.0
 },
 "raycrafter|from_raycrafter/scan_system_SL50_TL200_Cousa|MTF (one wavelength), every field": {
-"delta": 0.010165906544190972,
+"delta": 0.005792834973409123,
 "result": "unsure",
 "route_b": 0.005
 },
 "raycrafter|from_raycrafter/scan_system_SL50_TL200_Cousa|RMS spot radius, fields with rays stopped, against Zemax's own rays": {
-"delta": 6.419328281159764e-05,
+"delta": 6.419342486463364e-05,
 "result": "match",
 "route_b": 1.0
 },
 "raycrafter|from_raycrafter/scan_system_SL50_TL200_Cousa|RMS wavefront, every field": {
-"delta": 0.0029755913532127642,
+"delta": 0.0012589166312564348,
 "result": "partial",
 "route_b": 0.001
 },
 "raycrafter|from_raycrafter/scan_system_SL50_TL200_Cousa|Ray fans, tangential and sagittal": {
-"delta": 9.44246276723959e-08,
+"delta": 9.442462945308955e-08,
 "result": "match",
 "route_b": 1e-06
 },
 "raycrafter|from_raycrafter/scan_system_SL50_TL200_Cousa|Rays at the image, ray by ray: position": {
-"delta": 9.024574065819024e-08,
+"delta": 9.024574243454708e-08,
 "result": "match",
 "route_b": 1e-06
 },
 "raycrafter|from_raycrafter/scan_system_SL50_TL200_Cousa|Rays at the image, ray by ray: slope": {
-"delta": 3.078653637090393e-07,
+"delta": 3.0786536395025527e-07,
 "result": "partial",
 "route_b": 1e-08
 },
@@ -11968,12 +11968,12 @@
 "route_b": 0.0
 },
 "raycrafter|from_raycrafter/scan_system_SL50_TL200_Cousa|Scan positions: chief ray at the image, x and y": {
-"delta": 6.348506920161867e-08,
+"delta": 6.348506698117262e-08,
 "result": "match",
 "route_b": 1e-06
 },
 "raycrafter|from_raycrafter/scan_system_SL50_TL200_Cousa|Scan positions: rays at the image, ray by ray": {
-"delta": 9.024574065819024e-08,
+"delta": 9.024574243454708e-08,
 "result": "match",
 "route_b": 1e-06
 },
@@ -11983,7 +11983,7 @@
 "route_b": 0.5
 },
 "raycrafter|from_raycrafter/scan_system_SL50_TL200_Cousa|Strehl ratio, every field": {
-"delta": 0.03661715876553015,
+"delta": 0.026335854932226094,
 "result": "unsure",
 "route_b": 0.005
 },
@@ -12003,7 +12003,7 @@
 "route_b": 0.0
 },
 "raycrafter|from_raycrafter/scan_system_SL50_TL200_Cousa|Zernike terms Z2 to Z21 (Zernike Standard)": {
-"delta": 2.6775370174423,
+"delta": 2.6775370174282727,
 "result": "fail",
 "route_b": 0.001
 },

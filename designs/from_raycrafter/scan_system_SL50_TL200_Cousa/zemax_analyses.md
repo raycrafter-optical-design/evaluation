@@ -216,3 +216,19 @@ from Fail to Zemax unsure. The Huygens MTF fits Zemax's rays cut at 0.6725 of th
 better than at the aperture's 0.680 (0.0098), so which of 0.630 and 0.639 is right is still open.
 `mtf_reference` asks for the Huygens MTF with the same settings as the main run and gives the same
 numbers: it is no test of convergence.
+
+### What was left of the MTF difference (evaluation #303)
+
+The comparison stopped the scanners before it took RayCrafter's MTF, which cut the Gaussian beam at
+its 1/e^2 radius (0.667 of Zemax's pupil) and not at the Cousa's back aperture (0.680). Since
+2026-12-25 the wavefront, Strehl ratio and MTF are taken from the bench as saved, at (0, 0). The
+exact MTF of Zemax's own rays (its OPD fan, the Gaussian, the cut at 0.680; scalar light) is 0.629
+at 100 cycles/mm:
+
+| Worst difference on the axis | from Zemax's Huygens MTF | from the exact MTF |
+|---|---|---|
+| RayCrafter, scanners stopped | 0.0102 | 0.0168 |
+| RayCrafter, bench as saved | 0.0058 | 0.0049 |
+| Zemax's Huygens MTF | | 0.0095 |
+
+At this NA (0.5) how the light is weighted across the pupil moves the exact curve by about 0.005.

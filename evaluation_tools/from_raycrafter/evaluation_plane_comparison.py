@@ -166,11 +166,12 @@ class WholeDesignComparison(PlaneComparison):
                 "raycrafter": same_rays["rms_mm"],
                 "raycrafter_own_spot": entry["rms_spot_mm"]["raycrafter"],
             }
-        psf = self.bench.psf(index)
+        lit_bench, lit_index = self.diffraction_field(index)
+        psf = lit_bench.psf(lit_index)
         path = self.details(index) / "wavefront_map_grid.csv"
         if path.exists() and np.isfinite(psf.rms_wavefront_waves):
             entry["rms_wavefront_waves_through"] = stopped_field_wavefront(
-                self.bench, index, path
+                lit_bench, lit_index, path
             ) | {"raycrafter_reported": psf.rms_wavefront_waves}
         return entry
 

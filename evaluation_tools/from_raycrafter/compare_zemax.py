@@ -81,6 +81,7 @@ from evaluation_tools.from_raycrafter.plate_tilt_comparison import compare_plate
 from evaluation_tools.from_raycrafter.scan_configurations import (
     compare_configurations,
     put_scanners_at_rest,
+    scanning_fields_at_rest,
 )
 from evaluation_tools.from_raycrafter.seidel_comparison import compare_seidel
 from evaluation_tools.from_raycrafter.seidel_ideal_comparison import compare_seidel_ideal
@@ -768,6 +769,15 @@ class Comparison:
         self.merged_fields = drop_fields_the_export_merges(self.bench)
         if evaluation_plane_mm is not None:
             self.bench.evaluation_plane = evaluation_plane_mm
+        # The bench as saved, and its field of each beam at rest: only for a Gaussian beam on a
+        # scanner, whose edge moves when the scanners are stopped (``diffraction_field``).
+        self.scanning, self.scanning_index = None, None
+        if self.scans_at_rest:
+            self.scanning = Bench(empty=True)
+            self.scanning.load_project(design_dir / self.record["raycrafter"])
+            if evaluation_plane_mm is not None:
+                self.scanning.evaluation_plane = evaluation_plane_mm
+            self.scanning_index = scanning_fields_at_rest(self.scanning, self.bench)
         self.check_fields()
         scan = self.folder / "field_scan.csv"
         self.scan = zemax.read_table(scan) if scan.exists() else []
@@ -793,6 +803,14 @@ class Comparison:
     def chief_ray_mm(self, index: int) -> tuple[float, float]:
         """RayCrafter's chief ray at the image (x, y) of a field."""
         return tuple(self.bench.summary().chief_ray_image_mm[index])
+
+    def diffraction_field(self, index: int) -> tuple[Bench, int]:
+        """The bench and the field on it that give a field's wavefront, PSF, Strehl ratio and
+        MTF, which depend on where the light ends: the bench compared, or for a Gaussian beam on
+        a scanner the bench as saved, at rest (``scanning_fields_at_rest``, evaluation #303)."""
+        if self.scanning_index is None:
+            return self.bench, index
+        return self.scanning, self.scanning_index[index]
 
     def slopes(self, traced: dict[str, np.ndarray]) -> tuple[np.ndarray, np.ndarray]:
         """dx/dz and dy/dz of Zemax's rays in front of the image."""
@@ -1049,7 +1067,8 @@ class Comparison:
         paired = found["paired"]
         counts = found["stopped"]
         chief = self.chief_ray_mm(index)
-        psf = self.bench.psf(index)
+        lit_bench, lit_index = self.diffraction_field(index)
+        psf = lit_bench.psf(lit_index)
         result: dict[str, Any] = {
             "field": self.field_values[index],
             "rays_paired": paired,
@@ -1150,23 +1169,23 @@ class Comparison:
             and np.isfinite(psf.rms_wavefront_waves)
         ):
             result["rms_wavefront_waves_through"] = stopped_field_wavefront(
-                self.bench, index, wavefront_map
+                lit_bench, lit_index, wavefront_map
             ) | {"raycrafter_reported": psf.rms_wavefront_waves}
         result["strehl"] = self.strehl(index, psf)
         # How uneven Zemax's own pupil mapping is, which its FFT MTF assumes is linear (#86).
         result["pupil_mapping_residual"] = zemax.pupil_mapping_residual(traced)
         result["pupil_density_spread"] = zemax.pupil_density_spread(traced)
-        result["mtf"] = self.zemax_mtf(index, self.bench.mtf)
+        result["mtf"] = self.zemax_mtf(index, lit_bench.mtf(lit_index))
         result["all_wavelengths_mtf"] = self.zemax_mtf(
-            index, self.bench.polychromatic_mtf, exact=one_wavelength(self.bench)
+            index, lit_bench.polychromatic_mtf(lit_index), exact=one_wavelength(self.bench)
         )
         # RayCrafter's geometric MTF only against Zemax's Geometric MTF (raycrafter #551, WP8).
         geometric = geometric_mtf_entry(
-            self.bench,
-            index,
+            lit_bench,
+            lit_index,
             self.details(index),
             self.run["settings"],
-            is_geometric(self.bench.mtf(index)),
+            is_geometric(lit_bench.mtf(lit_index)),
         )
         if geometric:
             result["geometric_mtf"] = geometric
@@ -1182,11 +1201,11 @@ class Comparison:
         for warning in self.run["warnings"]:
             if warning.startswith(folder) and "Sampling too low" in warning:
                 return {"not_comparable": "Zemax says its sampling is too low at this field"}
-        if is_geometric(ours(index)):  # never against Zemax's FFT or Huygens MTF (#551, WP8)
-            return instead_of_diffraction(ours(index))
+        if is_geometric(ours):  # never against Zemax's FFT or Huygens MTF (#551, WP8)
+            return instead_of_diffraction(ours)
         # Zemax's printed table where it is its plotted series, only finer (#263, #275)
         fft, fft_read = zemax.mtf_to_compare(self.details(index), "fft")
-        result = self.mtf(ours(index), fft, cutoff_from=zemax.curves(curves))
+        result = self.mtf(ours, fft, cutoff_from=zemax.curves(curves))
         if "tangential" in result:
             result["zemax_curve"] = fft_read
         # Zemax's Huygens MTF, where it was asked for: it makes no assumption about the pupil
@@ -1195,9 +1214,7 @@ class Comparison:
         huygens = None
         if huygens_path.exists() and "tangential" in result:
             huygens, huygens_read = zemax.mtf_to_compare(self.details(index), "huygens")
-            result["huygens"] = self.mtf(
-                ours(index), huygens, cutoff_from=zemax.curves(huygens_path)
-            )
+            result["huygens"] = self.mtf(ours, huygens, cutoff_from=zemax.curves(huygens_path))
             if "tangential" in result["huygens"]:
                 result["huygens"]["zemax_curve"] = huygens_read
             reason = huygens_mtf_untrusted_reason(
@@ -1213,17 +1230,17 @@ class Comparison:
             result["zemax_fft_vs_huygens"] = zemax.fft_huygens_difference(fft, huygens)
             # Whether RayCrafter lies between Zemax's two curves, which weight the pupil
             # differently where its ray density in direction cosine varies (#86).
-            result["outside_zemax_range"] = zemax.outside_zemax_range(ours(index), fft, huygens)
+            result["outside_zemax_range"] = zemax.outside_zemax_range(ours, fft, huygens)
             # Both Zemax numbers and RayCrafter's where they differ most, for the notes.
-            result["zemax_two_methods"] = mtf_two_methods(ours(index), fft, huygens)
+            result["zemax_two_methods"] = mtf_two_methods(ours, fft, huygens)
         if exact and "tangential" in result:
-            result["exact"] = against_exact(ours(index), self.details(index), fft, huygens)
+            result["exact"] = against_exact(ours, self.details(index), fft, huygens)
         # Zemax's Geometric MTF (rays only), where it was asked for (raycrafter #176), against
         # RayCrafter's diffraction MTF: stated beside it, not scored. RayCrafter's own geometric
         # MTF is compared with it in ``geometric_mtf`` (raycrafter #551).
         geometric_path = self.details(index) / "geometric_mtf_curves.csv"
         if geometric_path.exists() and "tangential" in result:
-            result["geometric"] = self.mtf(ours(index), zemax.curves(geometric_path))
+            result["geometric"] = self.mtf(ours, zemax.curves(geometric_path))
         return result
 
     def huygens_mtf_unexplained(self, index: int) -> str | None:
@@ -1307,12 +1324,12 @@ class Comparison:
         if not self.afocal:
             # RayCrafter's PSF on Zemax's pixel grid, as Zemax reads its Strehl ratio (#84).
             return strehl_on_zemax_grid(
-                self.bench,
-                index,
+                *self.diffraction_field(index),
                 self.details(index),
                 self.numbers[index]["exit_pupil_position_mm"],
             )
-        # The light leaves collimated: RayCrafter gives it only against field angle, so the sweep
+        # The light leaves collimated: RayCrafter gives it only against field angle, from field 0
+        # (on a bench that scans, not the beam at rest: so the scanners stay stopped), so the sweep
         # is read at this field's own angle, as RayCrafter defines it (an object point's is that
         # of its chief ray). Its last point is that angle; on the axis, its first.
         state = self.bench.state()
@@ -1641,13 +1658,14 @@ class Comparison:
         huygens = zemax.curves(huygens_path) if huygens_path.exists() else None
         geometric_path = self.details(index) / "geometric_mtf_curves.csv"
         geometric = zemax.curves(geometric_path) if geometric_path.exists() else None
+        lit_bench, lit_index = self.diffraction_field(index)
         for kind, result in (
-            ("mtf", self.bench.mtf(index)),
-            ("colour_mtf", self.bench.polychromatic_mtf(index)),
+            ("mtf", lit_bench.mtf(lit_index)),
+            ("colour_mtf", lit_bench.polychromatic_mtf(lit_index)),
         ):
             if not len(result.frequency):
                 continue
-            figure = self.bench.plot(kind, index)
+            figure = lit_bench.plot(kind, lit_index)
             axes = figure.axes[0]
             exact = (
                 exact_curves(self.details(index), result.frequency)
