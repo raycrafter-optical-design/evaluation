@@ -16,7 +16,9 @@ This module works that number out from Zemax's committed output only (no RayCraf
   between the farthest point with light and the nearest without; the middle is taken (the full
   pupil, 1, where it is uncut), and how far the Strehl ratio moves between the two is kept;
 * the amplitude: the file's apodization (``system.json``), uniform over Zemax's normalised pupil
-  otherwise, as Zemax's own Strehl ratios take it;
+  otherwise, times sqrt(J) of the reference sphere, which conserves the light
+  (``pupil_weight.py``; raycrafter #580, #583). Zemax's own Strehl ratios count every ray the same; that
+  value is kept beside it (``zemax_converged_even_weight``);
 * the Strehl ratio: the largest value of the radial diffraction integral
 
       S(v) = |∫ A(ρ) exp(2πi W(ρ)) J0(v ρ) ρ dρ|² / (∫ A(ρ) ρ dρ)²,
@@ -52,6 +54,7 @@ from numpy.polynomial import legendre
 from scipy.special import j0
 
 from evaluation_tools.from_zemax import zemax_reference as zemax
+from evaluation_tools.from_zemax.pupil_weight import RadialWeight
 
 # The fans and their halves agree to this (waves) on a field round the axis: Zemax prints the fan
 # to about 1e-15 waves, and the four halves of an on-axis fan agree to 1e-9 or better wherever
@@ -68,6 +71,9 @@ FIT_DEGREE = 12
 # the wavefront is not the fan's alone (a decentred part). On every on-axis folder with a value
 # the departure is at most 1.4e-6 waves (2026-12-25).
 MAP_WAVES = 1e-3
+# The polynomial for the sphere's directions fits them to this share of the largest: the weight is
+# then good to about 1e-3, and a Strehl ratio to far less.
+WEIGHT_FIT = 1e-4
 QUADRATURE_POINTS = 1000
 SEARCH_POINTS = 800
 
@@ -229,6 +235,20 @@ def rays_zemax_could_not_trace(details: Path) -> int | None:
     return sum(1 for row in on_axis if row["ErrorCode"] != 0)
 
 
+def rays_through(details: Path) -> list[dict]:
+    """The rays of the on-axis field that reach the image, of ``rays_at_image.csv`` beside the
+    field's folder; none where there is no such file."""
+    path = details.parent / "rays_at_image.csv"
+    field = field_row(details)
+    if field is None or not path.exists():
+        return []
+    return [
+        ray
+        for ray in zemax.read_table(path)
+        if ray["field"] == field["field"] and ray["ErrorCode"] == 0 and ray["vignetteCode"] == 0
+    ]
+
+
 def system_description(details: Path) -> dict | None:
     """The run's ``system.json``: beside the field's folder, or one folder up (a configuration's
     folder); None if there is none."""
@@ -244,6 +264,18 @@ def amplitude_of(description: dict) -> Callable[[np.ndarray], np.ndarray]:
     return lambda rho: np.sqrt(zemax.apodization_intensity(description, rho, np.zeros_like(rho)))
 
 
+def field_row(details: Path) -> dict | None:
+    """The row of ``fields.csv`` a field's folder is of; None if there is none."""
+    if not (details.parent / "fields.csv").exists():
+        return None
+    unit = details.name.rsplit("_", 1)[1]
+    for row in zemax.read_table(details.parent / "fields.csv"):
+        label = zemax.angle_label(row.get(f"field_y_{unit}", math.nan))
+        if details.name == f"field_{label}_{unit}":
+            return row
+    return None
+
+
 @lru_cache(maxsize=None)
 def converged_axial_strehl(details: Path) -> dict:
     """The Strehl ratio converged from Zemax's own OPD at an on-axis field, or why there is none.
@@ -253,12 +285,13 @@ def converged_axial_strehl(details: Path) -> dict:
     details : pathlib.Path
         The field's folder of Zemax analyses (``field_+0_deg`` or ``field_+0_mm``), with
         ``huygens_psf.txt``, ``opd_fan_curves.csv`` and ``wavefront_map_grid.csv``; its parent
-        holds ``system.json``.
+        holds ``system.json``, ``fields.csv`` and ``rays_at_image.csv``.
 
     Returns
     -------
     dict
         ``zemax_converged_strehl`` (the largest value of the converged PSF, a Strehl ratio),
+        ``zemax_converged_even_weight`` (the same with every ray counted the same),
         ``zemax_converged_at_centre``, ``zemax_converged_rim`` (in pupil radii) and
         ``zemax_converged_fit_waves`` (the fit's largest residual); or ``zemax_converged_not_computed``,
         the reason, where a check fails (module docstring).
@@ -323,10 +356,23 @@ def converged_axial_strehl(details: Path) -> dict:
         amplitude(np.array([0.5]))
     except ValueError as error:  # a Gaussian apodization whose factor the run did not record
         return refused(str(error))
-    result = radial_strehl(lambda r: fit(r**2), rim, amplitude)
-    at_bounds = [radial_strehl(lambda r: fit(r**2), each, amplitude)["strehl"] for each in rims]
+    field, rays = field_row(details), rays_through(details)
+    if field is None or len(rays) < FIT_DEGREE:
+        return refused("Zemax's run has no rays at this field to weigh the pupil by")
+    weight = RadialWeight.fit(rays, field, description)
+    if weight.residual > WEIGHT_FIT:  # e.g. an off-axis parabola with a perfect wavefront
+        return refused("the rays' places on the exit-pupil sphere are not round the axis")
+    if np.min(weight.jacobian(np.linspace(0.0, rims[1], 200))) <= 0:
+        return refused("the rays cross one another before the exit-pupil sphere")
+
+    def strehl_to(each_rim: float) -> dict[str, float]:
+        return radial_strehl(lambda r: fit(r**2), each_rim, lambda r: amplitude(r) * weight(r))
+
+    result = strehl_to(rim)
+    at_bounds = [strehl_to(each)["strehl"] for each in rims]
     return {
         "zemax_converged_strehl": result["strehl"],
+        "zemax_converged_even_weight": radial_strehl(lambda r: fit(r**2), rim, amplitude)["strehl"],
         "zemax_converged_at_centre": result["at_centre"],
         "zemax_converged_rim": rim,
         # How far the Strehl ratio moves between the two bounds on the rim (0 for an uncut pupil):

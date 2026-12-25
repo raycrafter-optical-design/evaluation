@@ -1313,8 +1313,9 @@ class Comparison:
         ours = float(sweep.strehl[0][-1 if angle_deg else 0])
         bounds = np.asarray(getattr(sweep, "strehl_bound", []), dtype=float)
         bound = strehl_bound_of(bounds[0][-1 if angle_deg else 0]) if bounds.size else None
-        # On the axis, the Strehl ratio converged from Zemax's own OPD (evaluation #287)
-        converged = converged_evidence(self.details(index))
+        # The Strehl ratio converged from Zemax's own OPD (evaluation #287, raycrafter #465); the
+        # sweep gives RayCrafter's own peak, not a pixel's
+        converged = converged_evidence(self.details(index), between_pixels=True)
         if bound is not None:  # too aberrated: only a bound (raycrafter #551)
             return {"zemax": theirs, "raycrafter_bound": bound} | converged
         if not np.isfinite(ours):

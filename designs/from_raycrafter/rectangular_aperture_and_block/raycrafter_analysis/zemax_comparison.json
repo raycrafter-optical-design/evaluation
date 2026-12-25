@@ -144,7 +144,7 @@
     "disagree": 0,
     "rms_mm": 1.946386384731091e-16
    },
-   "raycrafter_fine_rms_spot_mm": 2.274563342926854e-16,
+   "raycrafter_fine_rms_spot_mm": 2.274563342926849e-16,
    "raycrafter_fine_rms_pattern": "grid",
    "ray_fan_worst_difference_mm": 8.881784197001252e-16,
    "through_focus": {
@@ -179,13 +179,13 @@
      0.0509116882454322
     ],
     "raycrafter_mm": [
-     0.02555540109632885,
+     0.025555401096328846,
      0.021296167580274035,
      0.017036934064219234,
-     0.012777700548164421,
+     0.01277770054816442,
      0.008518467032109608,
      0.004259233516054806,
-     2.3293361682172375e-16,
+     2.329336168217237e-16,
      0.00425923351605482,
      0.008518467032109633,
      0.012777700548164446,
@@ -218,7 +218,7 @@
     "zemax_wavefront_map_strehl": 1.0
    },
    "pupil_mapping_residual": 0.001814941617466819,
-   "pupil_density_spread": 1.0090742915135262,
+   "pupil_density_spread": 1.0090742915135256,
    "mtf": {
     "tangential": 0.0007723580257622265,
     "frequencies_compared": 100,
@@ -281,7 +281,7 @@
     "disagree": 0,
     "rms_mm": 1.7829221841121467e-15
    },
-   "raycrafter_fine_rms_spot_mm": 1.7764629394362214e-14,
+   "raycrafter_fine_rms_spot_mm": 5.3291058858182674e-14,
    "raycrafter_fine_rms_pattern": "grid",
    "ray_fan_worst_difference_mm": 3.552713678800501e-15,
    "through_focus": {
@@ -318,14 +318,14 @@
     "raycrafter_mm": [
      0.024317617384070553,
      0.02026468115339213,
-     0.016211744922713732,
-     0.012158808692035315,
+     0.016211744922713735,
+     0.012158808692035316,
      0.00810587246135685,
      0.004052936230678443,
-     1.9145984373750855e-16,
+     3.5578689345309194e-15,
      0.004052936230678419,
      0.008105872461356831,
-     0.012158808692035297,
+     0.012158808692035299,
      0.0162117449227137,
      0.020264681153392104,
      0.02431761738407053
@@ -348,13 +348,16 @@
     "zemax": 1.0,
     "pixel_um": 0.5,
     "exit_pupil_position_mm": -350.6567632866623,
+    "zemax_converged_off_axis": true,
+    "zemax_converged_not_computed": "the design has an ideal lens, and off its axis the phase Zemax adds there does not fit its own rays (raycrafter #510)",
+    "zemax_converged_refused_by": "ideal lens",
     "raycrafter": 0.999999999999996,
     "raycrafter_peak": 0.999999999999996,
     "raycrafter_equal_amplitude": 0.9999999999999463,
     "zemax_wavefront_map_strehl": 1.0
    },
    "pupil_mapping_residual": 0.005064046972092519,
-   "pupil_density_spread": 1.0193563902395693,
+   "pupil_density_spread": 1.0193563902395688,
    "mtf": {
     "tangential": 0.0018642370751646986,
     "frequencies_compared": 100,

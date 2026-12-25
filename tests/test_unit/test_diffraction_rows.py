@@ -6,6 +6,7 @@ from __future__ import annotations
 import json
 import math
 
+from evaluation_tools.failure_causes import issues_in
 from evaluation_tools.pages import tolerances
 from evaluation_tools.pages.diffraction_rows import (
     CUT_BEAM_TEST_DESIGN,
@@ -389,6 +390,20 @@ def test_a_strehl_ratio_off_by_more_than_the_match_shows_the_equal_amplitude_num
     assert "scores RayCrafter as it is" in row["note"]
 
 
+def test_the_equal_amplitude_number_is_not_set_against_a_reference_that_conserves_the_light():
+    fields = [
+        {
+            "zemax": 0.216,
+            "raycrafter": 0.2123,
+            "raycrafter_equal_amplitude": 0.2120,
+            "zemax_converged_strehl": 0.2026,
+            "zemax_converged_rim_spread": 0.0,
+        }
+    ]
+    (row,) = strehl_rows(fields, ["0 deg"], "note")
+    assert row["result"] == "partial" and "weighted as Zemax's" not in row["note"]
+
+
 def test_a_matching_strehl_row_has_no_equal_amplitude_note():
     fields = [{"zemax": 0.5, "raycrafter": 0.501, "raycrafter_equal_amplitude": 0.5}]
     (row,) = strehl_rows(fields, ["0 deg"], "note")
@@ -402,6 +417,7 @@ def converged_field(huygens: float, raycrafter: float, converged: float, spread:
         "raycrafter": raycrafter,
         "raycrafter_equal_amplitude": raycrafter,
         "zemax_converged_strehl": converged,
+        "zemax_converged_even_weight": converged,
         "zemax_converged_rim_spread": spread,
     }
 
@@ -412,7 +428,12 @@ def test_the_axis_is_scored_against_the_converged_strehl_ratio_with_huygens_besi
     assert row["result"] == "match"
     assert "converged from Zemax's own OPD, 0.2341" in row["note"]
     assert "Huygens PSF gives 0.244" in row["note"] and "evaluation #287" in row["note"]
-    assert "Axis: against the Strehl ratio converged from Zemax's OPD" in summary_of(row["note"])
+    summary = summary_of(row["note"])
+    assert "1 field against the value converged from Zemax's OPD" in summary
+    assert "not converged: 0.244" in summary  # the Huygens figure stays beside it
+    assert "√J-weighted" in summary and "raycrafter #583" in row["note"]
+    # an issue in the visible part would be taken as the cause of a row that does not match
+    assert issues_in(summary) == []
 
 
 def test_the_converged_value_is_not_the_reference_where_the_rim_is_not_known_well_enough():
@@ -443,7 +464,7 @@ def test_an_axis_whose_huygens_psf_has_the_sphere_reversed_is_scored_against_the
     assert not strehl_fails(field)
 
 
-def test_off_axis_fields_keep_zemax_s_huygens_figure_and_the_worse_field_decides():
+def test_a_field_with_no_converged_value_keeps_huygens_and_the_worse_field_decides():
     fields = [
         converged_field(0.244, 0.23408, 0.2341),
         {"zemax": 0.384, "raycrafter": 0.3893, "raycrafter_equal_amplitude": 0.3893},
@@ -480,6 +501,50 @@ def test_an_axis_with_no_converged_value_says_why_under_more_detail_only():
     assert "Huygens figure" not in summary_of(row["note"])  # nothing new to see: as before
     assert "reference is Zemax's Huygens figure, 0.201" in row["note"]
     assert "could not trace 162" in row["note"]
-    # off the axis nothing was tried, so nothing is said
+    # where nothing was tried, nothing is said
     (row,) = strehl_rows([{"zemax": 0.5, "raycrafter": 0.5}], ["2 deg"], "note")
     assert row["note"] == "note"
+
+
+def off_axis_field(huygens: float, raycrafter: float, converged: float) -> dict:
+    return converged_field(huygens, raycrafter, converged) | {
+        "zemax_converged_off_axis": True,
+        "zemax_converged_grid_rms": 6e-5,
+    }
+
+
+def refused_field(huygens: float, raycrafter: float, by: str, reason: str) -> dict:
+    return {
+        "zemax": huygens,
+        "raycrafter": raycrafter,
+        "raycrafter_equal_amplitude": raycrafter,
+        "zemax_converged_off_axis": True,
+        "zemax_converged_not_computed": reason,
+        "zemax_converged_refused_by": by,
+    }
+
+
+def test_an_off_axis_field_is_scored_against_the_converged_value_and_the_row_counts_both_ways():
+    # refractor_triplet_4in_f4 at 0.5 deg: Partial 0.0121 against Huygens 0.341
+    fields = [
+        converged_field(0.847, 0.8486, 0.8490),
+        off_axis_field(0.341, 0.3289, 0.3269),
+        refused_field(0.500, 0.5010, "rays stopped", "19 of Zemax's 331 rays are stopped"),
+    ]
+    (row,) = strehl_rows(fields, ["0 deg", "0.5 deg", "1 deg"], "note")
+    assert row["result"] == "match" and math.isclose(row["delta"], 0.0020, abs_tol=1e-9)
+    summary = summary_of(row["note"])
+    assert "2 fields against the value converged from Zemax's OPD" in summary
+    assert "not converged: 0.847, 0.341" in summary
+    assert "1 field against Huygens (rays stopped)" in summary
+    assert "Off the axis (0.5 deg)" in row["note"] and "0.3269" in row["note"]
+    assert "At 1 deg the reference is Zemax's Huygens figure, 0.500" in row["note"]
+    assert "19 of Zemax's 331 rays" in row["note"]
+
+
+def test_a_refused_field_is_still_judged_against_huygens():
+    # fold_SMOD45 at 10 deg: RayCrafter's excess stays in the row (raycrafter #199)
+    field = refused_field(0.308, 0.3555, "uneven pupil", "the pupil's density varies 3.17 times")
+    (row,) = strehl_rows([field], ["10 deg"], "note")
+    assert row["result"] == "partial" and math.isclose(row["delta"], 0.0475, abs_tol=1e-9)
+    assert "density varies 3.17 times" in row["note"]

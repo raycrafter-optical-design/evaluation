@@ -1,9 +1,8 @@
-"""Evaluation issue 14: a missing k is printed to stdout, and nothing public says whether a
-glass's index follows a formula.
+"""Evaluation issue 14: a missing k is printed to stdout, not given as a Python warning.
 
 Asking a material without extinction data for k, as every trace does, prints a warning to
-standard output instead of raising a Python warning. The wavelengths of a material's data are
-public (``spectral_range``); whether n is a formula or a table between samples is not.
+standard output. The rest shows what is public already: the wavelengths of a material's data
+(``spectral_range``), and whether n follows a formula (``coefficients`` is empty if it does not).
 
 Standalone; needs only Optiland:
 
@@ -31,4 +30,4 @@ print("printed to stdout: ", repr(printed.getvalue()))
 print("Python warnings:   ", [f"{w.category.__name__}: {w.message}" for w in caught])
 print("spectral_range('n'):", glass.spectral_range("n"))
 print("spectral_range('k'):", glass.spectral_range("k"))
-print("dispersion_formula:", getattr(glass, "dispersion_formula", "no such attribute"))
+print("n follows a formula:", len(glass.coefficients) > 0)

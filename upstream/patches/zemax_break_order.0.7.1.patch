@@ -107,10 +107,10 @@ index 7016e96..34e5cde 100644
              reference_cs=cs_rot,
          )
 diff --git a/optiland/fileio/zemax/reader/parser.py b/optiland/fileio/zemax/reader/parser.py
-index 2a9920e..e47ed8b 100644
+index 2a9920e..59f92ca 100644
 --- a/optiland/fileio/zemax/reader/parser.py
 +++ b/optiland/fileio/zemax/reader/parser.py
-@@ -554,9 +554,8 @@ class ZemaxDataParser:
+@@ -554,13 +554,12 @@ class ZemaxDataParser:
          The codes are those of OpticStudio's surface properties (ZPL
          ``SETSURFACEPROPERTY``): order 0 decenters then tilts, and 1 tilts
          then decenters; after status 0 is explicit, and other values pick up
@@ -122,6 +122,11 @@ index 2a9920e..e47ed8b 100644
          """
          values = [float(v) for v in data[1:9]]
          values += [0.0] * (8 - len(values))
+-        kind, order, status = (int(v) for v in values[:3])
++        kind, _, status = (int(v) for v in values[:3])
+         surface = self._current_surf
+         key = {1: "tilt_decenter_before", 2: "tilt_decenter_after"}.get(kind)
+         if key is None:
 @@ -577,14 +576,6 @@ class ZemaxDataParser:
                  "does not resolve; it uses the values in the file as explicit.",
                  stacklevel=4,
