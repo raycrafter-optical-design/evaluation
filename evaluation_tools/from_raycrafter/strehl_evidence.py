@@ -26,7 +26,7 @@ from typing import Any, Iterator
 
 import numpy as np
 from raycrafter import Bench
-from raycrafter.core import wavefront
+from raycrafter.core import pupil_wave, wavefront
 from raycrafter.core.strehl_bound import is_known
 
 from evaluation_tools.designs import DESIGN_KINDS, design_folders
@@ -79,12 +79,12 @@ def equal_amplitude_rays() -> Iterator[None]:
     of the ``with`` block, so the sum is otherwise RayCrafter's own: the number it gives is
     evidence of what the weighting accounts for, never a verdict.
     """
-    original = wavefront.psf_weight_factor
-    wavefront.psf_weight_factor = lambda jacobian, cosine_n: np.ones_like(jacobian)
+    original = pupil_wave.psf_weight_factor
+    pupil_wave.psf_weight_factor = lambda jacobian, cosine_n: np.ones_like(jacobian)
     try:
         yield
     finally:
-        wavefront.psf_weight_factor = original
+        pupil_wave.psf_weight_factor = original
 
 
 def centred(grid: np.ndarray, shape: tuple[int, int]) -> np.ndarray:
