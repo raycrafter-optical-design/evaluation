@@ -1,8 +1,8 @@
 {
  "versions": {
   "optiland": "0.7.1",
-  "raycrafter": "0.1.8.dev206+g082c8a17a",
-  "raycrafter_commit": "082c8a17afcaaea64d67e82adabcbb1c01ae417e"
+  "raycrafter": "0.1.8.dev255+gbf6feb804",
+  "raycrafter_commit": "bf6feb804fb2e25ea4f55ea00a7dde46087952e6"
  },
  "raycrafter_branch": "dev (not the release on PyPI)",
  "surrogate": {
@@ -10,7 +10,8 @@
   "packaged_sha256": "60dfb3e83b65b8da5c23ab1214afc9a0c70417498f9e1107ace6e8575b19bf32",
   "validated_file": "TL200-2P2.json",
   "validated_sha256": "60dfb3e83b65b8da5c23ab1214afc9a0c70417498f9e1107ace6e8575b19bf32",
-  "same": true
+  "same": true,
+  "kept_from_earlier_run": true
  },
  "import_notes": [
   "Built from parts, as a user would: Thorlabs TL200-2P2 (vendor Whitebox) with its front at z = 189.059 mm (it comes on the bench flipped: turned back to the way Zemax has it).",

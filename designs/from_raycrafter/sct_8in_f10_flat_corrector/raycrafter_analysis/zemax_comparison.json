@@ -1,8 +1,8 @@
 {
  "versions": {
   "optiland": "0.7.1",
-  "raycrafter": "0.1.8.dev206+g082c8a17a",
-  "raycrafter_commit": "082c8a17afcaaea64d67e82adabcbb1c01ae417e",
+  "raycrafter": "0.1.8.dev255+gbf6feb804",
+  "raycrafter_commit": "bf6feb804fb2e25ea4f55ea00a7dde46087952e6",
   "zospy": "2.2.0",
   "opticstudio": "24.1.3"
  },
@@ -278,7 +278,7 @@
     "pixel_um": 30.0,
     "exit_pupil_position_mm": -535.0654497384394,
     "zemax_converged_not_computed": "the light of Zemax's Wavefront Map is not a centred disc",
-    "raycrafter_bound": 0.01962083613889744
+    "raycrafter_bound": 0.01962438662660335
    },
    "pupil_mapping_residual": 0.02567327564345639,
    "pupil_density_spread": 1.35020834358656,
@@ -289,9 +289,9 @@
     "geometric_instead": "Too aberrated for a diffraction MTF (587.562 nm): geometric"
    },
    "geometric_mtf": {
-    "tangential": 0.007179194433485225,
+    "tangential": 0.0073419398644044166,
     "frequencies_compared": 28,
-    "sagittal": 0.007179173407200258
+    "sagittal": 0.007341918406503898
    }
   },
   {
@@ -434,7 +434,7 @@
     "zemax_converged_off_axis": true,
     "zemax_converged_not_computed": "60 of Zemax's 469 rays are stopped or lost there, and its output does not say where the rim cuts the pupil",
     "zemax_converged_refused_by": "rays stopped",
-    "raycrafter_bound": 0.023545419830378094
+    "raycrafter_bound": 0.023548994689872687
    },
    "pupil_mapping_residual": 0.031199648334477765,
    "pupil_density_spread": 1.3583915740519177,
@@ -445,9 +445,9 @@
     "geometric_instead": "Too aberrated for a diffraction MTF (587.562 nm): geometric"
    },
    "geometric_mtf": {
-    "tangential": 0.0052281078393041636,
+    "tangential": 0.005299732767988563,
     "frequencies_compared": 28,
-    "sagittal": 0.005751512995984309
+    "sagittal": 0.005851669350232217
    }
   }
  ],
