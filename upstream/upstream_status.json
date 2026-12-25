@@ -438,6 +438,15 @@
    "importance": "high",
    "name": "coordinate break order",
    "kind": "file"
+  },
+  "57": {
+   "status": "unfiled",
+   "note": "Not drafted as an issue yet; no duplicate found 2026-12-25. Optiland cannot load double_pass_relay_1300nm; RayCrafter's own importer loads it.",
+   "found": "2026-12-25",
+   "complexity": "low",
+   "importance": "medium",
+   "name": "conic pickup from a flat surface",
+   "kind": "file"
   }
  }
 }
