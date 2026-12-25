@@ -143,3 +143,54 @@ TL200-2P2 box is the turned-round Reverse surrogate. The four corners are not da
 stops them (raycrafter #575). Zemax's Huygens Strehl ratio differs from RayCrafter's by 0.025 to
 0.054 (the largest at (0, +10)), and the MTF by up to 0.064 from Zemax's FFT MTF (evaluation #303). No Huygens MTF
 was asked for.
+
+## Settings asked for in the investigate round ([evaluation #303](https://github.com/raycrafter-optical-design/evaluation/issues/303))
+
+On the axis Zemax's FFT MTF is the MTF of Zemax's own pupil (its rays' OPDs, the Gaussian cut at
+0.680 of the stop) at 1.085 times the frequency (worst 0.0004 after that scale, 0.056 without),
+and it also misses the transform of Zemax's own Huygens PSF by 0.064. Off the axis the FFT MTF is
+0.015 to 0.064 from that transform at every scan position, with best scales of 0.97 to 1.13. The
+question is whether the FFT's scale comes from its sampling, from `MaximumFrequency`, or from
+Zemax's FFT on this pupil (162 of the 331 rays end with a ray error, not vignetted), and what a
+converged Huygens MTF gives.
+
+Asked for (settings only; the design is picked up by `--pending`):
+
+- `sampling`: `mtf_max_per_mm` 1200 (was 1000), `huygens_mtf` on a 512 x 512 pupil and a 512 x 512
+  image of 0.25 um pixels (a 128 um window, a frequency step of 7.8 cycles/mm, under the 10 of
+  `huygens_trust`, Nyquist 2000 cycles/mm; the largest geometric spot of the 11 positions is
+  23.5 um, so the window is over 5 times it), and `fft_psf` (its data spacing and ring radii show
+  directly whether the FFT's image scale is 1.085 off).
+- `mtf_reference`, field 1: Huygens MTF (512 x 512 pupil and image, 0.25 um) and the FFT MTF on a
+  2048 x 2048 pupil, both to 1200 cycles/mm, in `mtf_reference/`.
+
+The full run gives the Huygens MTF and FFT PSF at all 11 scan positions as well, which the
+off-axis rows need. The `mtf_reference` step is part of the same run (it is in the settings); if
+it fails, `uv run make_zemax_reference.py scan_system_SL50_TL200_Cousa --only mtf_reference` runs it alone.
+
+**Predictions, on the axis** (MTF at 100 cycles/mm, and the cutoff; RayCrafter gives 0.646,
+cutoff 1073.7):
+
+| Zemax output | if | prediction |
+|---|---|---|
+| Huygens MTF, 512 pupil | it converges | 0.630, cutoff 1086 |
+| | it stays like the committed Huygens PSF | 0.639, cutoff about 1074 |
+| | either way | RayCrafter (0.646) within 0.009 to 0.017 of it |
+| FFT MTF, 512 pupil, to 1200 (main run) | the scale comes with this pupil | 0.586, zero from about 1002 |
+| | the scale follows `MaximumFrequency` | 0.678, ending at 1200 |
+| FFT MTF, 2048 pupil, to 1200 (`mtf_reference`) | 512 was too coarse | towards 0.630, cutoff 1086 |
+| | otherwise | as at 512 |
+| FFT PSF, 512 | its image scale is 1.085 off | its rings 1.085 times too far out against the Huygens PSF's |
+| | its scale is right | its rings where the Huygens PSF's are |
+
+**Off the axis** (the 10 other positions): the Huygens MTF follows the transform of the committed
+Huygens PSF there (within about 0.01), and so stays 0.015 to 0.064 from the FFT MTF. If it follows
+the FFT MTF instead, the committed Huygens PSF is the odd one out off the axis.
+
+**Pass rule.** The run is good if no step fails but the three in `skip`, `run.json` has no new
+warning, and every position has `huygens_mtf_curves.csv` (and field 1 has `mtf_reference/`). The
+Huygens MTF is then the reference where it is trusted. Its value on the axis says what is true:
+0.630 (cutoff 1086) means RayCrafter is 0.017 high, about half of it RayCrafter's cut-pupil edge (a
+RayCrafter known problem to file), and the row stays Partial; 0.639 means RayCrafter is within
+0.009. The FFT outputs say where the FFT's scale comes from, as in the table. No verdict changes
+until the run is compared.
