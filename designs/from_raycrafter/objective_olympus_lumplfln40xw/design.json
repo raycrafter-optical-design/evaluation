@@ -12,7 +12,7 @@
  "wavelengths_um": [
   0.52
  ],
- "lede": "A patent water-immersion objective from RayCrafter's Other catalogue, object in water, imaged at infinity. <strong>Four rows fail</strong>: three footprint rows at the front face and Zemax's settings row (RMSField aborts). Rays ray by ray and rays stopped match since the pupil-sign fix (<a href=\"https://github.com/raycrafter-optical-design/raycrafter/issues/325\">raycrafter #325</a>). The prescription, glass and focal length match.",
+ "lede": "A patent water-immersion objective from RayCrafter's Other catalogue, object in water, imaged at infinity. <strong>Four rows fail</strong>: three footprint rows at the front face and Zemax's settings row (RMSField aborts).<!--more-->RMS wavefront against field is scored from Zemax's field scan up to 0.0165 mm: from 0.033 mm rays are stopped and Zemax's operand counts them (<a href=\"https://github.com/raycrafter-optical-design/evaluation/issues/294\">evaluation #294</a>). Rays ray by ray and rays stopped match since the pupil-sign fix (<a href=\"https://github.com/raycrafter-optical-design/raycrafter/issues/325\">raycrafter #325</a>). The prescription, glass and focal length match.",
  "not_working": [
   {
    "what": "Footprint limits at the front face (Fail).",

@@ -122,8 +122,8 @@ loaded (surfaces 17, 20 and 23 of 26: `SL50-2P2.ZBB`, `TL200-2P2.ZBB`, `Cousa_Bl
 11 configurations ran, the entrance pupil is 7.35 mm. Three steps failed, the `as_exported`
 `rms_spot_vs_field`, `rms_wavefront_vs_field` and `strehl_vs_field` (RMSField): "Computation
 aborted; invalid results!", the cause of evaluation #294. 162 of the 331 rays on the axis carry
-an `ErrorCode` (6 or 2), and RMSField aborts on every committed run that has such rays (the two
-Olympus objectives, and this design); the per-configuration RMS spot of
+an `ErrorCode` (6 or 2), and RMSField aborts on every committed run that has such rays (the
+black box FTH100-1064, the two Olympus objectives, and this design); the per-configuration RMS spot of
 `configurations.csv` is 0.0 for the same reason, as in #294. The three steps are therefore in
 `skip` (a longer skip list supersedes no run). Each configuration's own spot, wavefront map,
 Huygens PSF and FFT MTF ran.

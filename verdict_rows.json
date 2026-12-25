@@ -1333,7 +1333,7 @@
 "route_b": 1e-06
 },
 "raycrafter|blackbox/Cousa|Strehl ratio, every field": {
-"delta": 0.0045786277471410175,
+"delta": 0.004064891585027874,
 "result": "match",
 "route_b": 0.02
 },
@@ -1553,7 +1553,7 @@
 "route_b": 1e-06
 },
 "raycrafter|blackbox/LSM54-850-in-system|Strehl ratio, every field": {
-"delta": 0.003882373984201215,
+"delta": 0.0025954448446078304,
 "result": "match",
 "route_b": 0.02
 },
@@ -2383,7 +2383,7 @@
 "route_b": 0.5
 },
 "raycrafter|from_raycrafter/Galilean_beam_expander|Strehl ratio, every field": {
-"delta": 0.00023818350099702457,
+"delta": 6.319676626453941e-07,
 "result": "match",
 "route_b": 0.005
 },
@@ -2503,7 +2503,7 @@
 "route_b": 0.5
 },
 "raycrafter|from_raycrafter/Galilean_telescope|Strehl ratio, every field": {
-"delta": 0.0017420192677695123,
+"delta": 0.0018424902159431544,
 "result": "match",
 "route_b": 0.005
 },
@@ -2613,7 +2613,7 @@
 "route_b": 0.5
 },
 "raycrafter|from_raycrafter/aperture_in_front_of_source_tilted_beams|Strehl ratio, every field": {
-"delta": 0.01665262845057147,
+"delta": 0.009819065479378386,
 "result": "partial",
 "route_b": 0.005
 },
@@ -2703,7 +2703,7 @@
 "route_b": 0.5
 },
 "raycrafter|from_raycrafter/apodization_gaussian_filled_stop|Strehl ratio, every field": {
-"delta": 0.0002596036522376499,
+"delta": 0.00010359158570694138,
 "result": "match",
 "route_b": 0.005
 },
@@ -2798,7 +2798,7 @@
 "route_b": 0.5
 },
 "raycrafter|from_raycrafter/apodization_gaussian_no_stop|Strehl ratio, every field": {
-"delta": 0.0006148545519976123,
+"delta": 0.0008502743844088778,
 "result": "match",
 "route_b": 0.005
 },
@@ -2893,8 +2893,8 @@
 "route_b": 0.5
 },
 "raycrafter|from_raycrafter/apodization_gaussian_overfilled|Strehl ratio, every field": {
-"delta": 0.005415188529912074,
-"result": "partial",
+"delta": 0.0005150010985459086,
+"result": "match",
 "route_b": 0.005
 },
 "raycrafter|from_raycrafter/apodization_gaussian_overfilled|Surfaces: curvatures and conics": {
@@ -2988,8 +2988,8 @@
 "route_b": 0.5
 },
 "raycrafter|from_raycrafter/apodization_uniform|Strehl ratio, every field": {
-"delta": 0.007585535148029676,
-"result": "partial",
+"delta": 0.00049398721980215,
+"result": "match",
 "route_b": 0.005
 },
 "raycrafter|from_raycrafter/apodization_uniform|Surfaces: curvatures and conics": {
@@ -3208,7 +3208,7 @@
 "route_b": 0.5
 },
 "raycrafter|from_raycrafter/asphere_ACL2520U|Strehl ratio, every field": {
-"delta": 0.0022921333923074105,
+"delta": 0.0033442579280495155,
 "result": "match",
 "route_b": 0.005
 },
@@ -3653,8 +3653,8 @@
 "route_b": 0.5
 },
 "raycrafter|from_raycrafter/asphere_AL7560|Strehl ratio, every field": {
-"delta": 0.0052120384010557325,
-"result": "partial",
+"delta": 0.0003745447896722487,
+"result": "match",
 "route_b": 0.005
 },
 "raycrafter|from_raycrafter/asphere_AL7560|Surfaces: curvatures and conics": {
@@ -4053,8 +4053,8 @@
 "route_b": 0.5
 },
 "raycrafter|from_raycrafter/conic_image_paraboloid_r4|Strehl ratio, every field": {
-"delta": 0.0067827631314822945,
-"result": "partial",
+"delta": 0.0011601765147458837,
+"result": "match",
 "route_b": 0.005
 },
 "raycrafter|from_raycrafter/conic_image_paraboloid_r4|Surfaces: curvatures and conics": {
@@ -4173,7 +4173,7 @@
 "route_b": 0.5
 },
 "raycrafter|from_raycrafter/cousa_with_achromat_scan_engine|Strehl ratio, every field": {
-"delta": 0.0036876634926075458,
+"delta": 0.0023111214708594063,
 "result": "match",
 "route_b": 0.005
 },
@@ -4293,7 +4293,7 @@
 "route_b": 0.5
 },
 "raycrafter|from_raycrafter/cousa_with_paraxial_scan_engine|Strehl ratio, every field": {
-"delta": 9.408720798065318e-05,
+"delta": 5.846368204287522e-05,
 "result": "match",
 "route_b": 0.005
 },
@@ -4788,8 +4788,8 @@
 "route_b": 0.5
 },
 "raycrafter|from_raycrafter/curved_mirror_sphere_f5_stop_at_centre|Strehl ratio, every field": {
-"delta": 0.005262346245010156,
-"result": "partial",
+"delta": 0.004544437787304945,
+"result": "match",
 "route_b": 0.005
 },
 "raycrafter|from_raycrafter/curved_mirror_sphere_f5_stop_at_centre|Surfaces: curvatures and conics": {
@@ -4923,7 +4923,7 @@
 "route_b": 0.5
 },
 "raycrafter|from_raycrafter/curved_mirror_sphere_f5|Strehl ratio, every field": {
-"delta": 0.0045582938111093235,
+"delta": 0.0011529170421093332,
 "result": "match",
 "route_b": 0.005
 },
@@ -6248,7 +6248,7 @@
 "route_b": 0.5
 },
 "raycrafter|from_raycrafter/fold_clipping_mirror|Strehl ratio, fields where Zemax's Huygens PSF is consistent": {
-"delta": 0.00017620140381602312,
+"delta": 5.308356827549154e-06,
 "result": "match",
 "route_b": 0.005
 },
@@ -6388,7 +6388,7 @@
 "route_b": 0.5
 },
 "raycrafter|from_raycrafter/fold_one_away|Strehl ratio, fields where Zemax's Huygens PSF is consistent": {
-"delta": 0.0001762013733379586,
+"delta": 5.308393266179046e-06,
 "result": "match",
 "route_b": 0.005
 },
@@ -6528,7 +6528,7 @@
 "route_b": 0.5
 },
 "raycrafter|from_raycrafter/fold_one_up|Strehl ratio, fields where Zemax's Huygens PSF is consistent": {
-"delta": 0.00017620140269103413,
+"delta": 5.308355977562407e-06,
 "result": "match",
 "route_b": 0.005
 },
@@ -7218,7 +7218,7 @@
 "route_b": 0.5
 },
 "raycrafter|from_raycrafter/galvo_mid_path_4f|Strehl ratio, every field": {
-"delta": 7.011404813284106e-05,
+"delta": 2.0415612298041452e-05,
 "result": "match",
 "route_b": 0.005
 },
@@ -7313,7 +7313,7 @@
 "route_b": 0.5
 },
 "raycrafter|from_raycrafter/gvs002_clipping|Strehl ratio, every field": {
-"delta": 1.7763568394002505e-15,
+"delta": 1.3322676295501878e-15,
 "result": "match",
 "route_b": 0.005
 },
@@ -7758,7 +7758,7 @@
 "route_b": 0.5
 },
 "raycrafter|from_raycrafter/immersion_achromat_into_water|Strehl ratio, every field": {
-"delta": 0.0003286403035260843,
+"delta": 9.738402948711311e-06,
 "result": "match",
 "route_b": 0.005
 },
@@ -7858,7 +7858,7 @@
 "route_b": 0.5
 },
 "raycrafter|from_raycrafter/immersion_collimated_from_water|Strehl ratio, every field": {
-"delta": 0.014821886723709488,
+"delta": 0.012586395455379817,
 "result": "partial",
 "route_b": 0.005
 },
@@ -7953,7 +7953,7 @@
 "route_b": 0.5
 },
 "raycrafter|from_raycrafter/immersion_diamond_window|Strehl ratio, every field": {
-"delta": 2.846720408211656e-05,
+"delta": 1.5651532574434412e-05,
 "result": "match",
 "route_b": 0.005
 },
@@ -8048,7 +8048,7 @@
 "route_b": 0.5
 },
 "raycrafter|from_raycrafter/immersion_ideal_lens_into_water|Strehl ratio, every field": {
-"delta": 8.659739592076221e-15,
+"delta": 6.555866960411549e-12,
 "result": "match",
 "route_b": 0.005
 },
@@ -8141,6 +8141,11 @@
 "delta": 0.0,
 "result": "match",
 "route_b": 0.5
+},
+"raycrafter|from_raycrafter/immersion_object_under_coverslip|Strehl ratio, every field": {
+"delta": 9.616718494553922e-05,
+"result": "match",
+"route_b": 0.005
 },
 "raycrafter|from_raycrafter/immersion_object_under_coverslip|Surfaces: curvatures and conics": {
 "delta": 0.0,
@@ -8258,7 +8263,7 @@
 "route_b": 0.5
 },
 "raycrafter|from_raycrafter/keplerian_telescope_no_eye|Strehl ratio, every field": {
-"delta": 0.000979761489679154,
+"delta": 0.002592079688885335,
 "result": "match",
 "route_b": 0.005
 },
@@ -8378,7 +8383,7 @@
 "route_b": 0.5
 },
 "raycrafter|from_raycrafter/keplerian_telescope|Strehl ratio, every field": {
-"delta": 0.0008473824323703139,
+"delta": 0.004176909119174427,
 "result": "match",
 "route_b": 0.005
 },
@@ -8583,7 +8588,7 @@
 "route_b": 0.5
 },
 "raycrafter|from_raycrafter/mtf_far_from_focus_f10|Strehl ratio, every field": {
-"delta": 0.00024179921581159123,
+"delta": 4.770748309162543e-06,
 "result": "match",
 "route_b": 0.005
 },
@@ -8673,8 +8678,8 @@
 "route_b": 0.5
 },
 "raycrafter|from_raycrafter/mtf_far_from_focus_f50|Strehl ratio, every field": {
-"delta": 0.010250371197501162,
-"result": "partial",
+"delta": 0.0019846102943705812,
+"result": "match",
 "route_b": 0.005
 },
 "raycrafter|from_raycrafter/mtf_far_from_focus_f50|Surfaces: curvatures and conics": {
@@ -9208,7 +9213,7 @@
 "route_b": 0.5
 },
 "raycrafter|from_raycrafter/oap_collimating_90deg|Strehl ratio, every field": {
-"delta": 4.440892098500626e-16,
+"delta": 0.0,
 "result": "match",
 "route_b": 0.005
 },
@@ -9433,8 +9438,8 @@
 "route_b": 0.5
 },
 "raycrafter|from_raycrafter/objective_at_infinity_AC254-050-A|Strehl ratio, every field": {
-"delta": 0.00696940428615514,
-"result": "partial",
+"delta": 0.00084333693262411,
+"result": "match",
 "route_b": 0.005
 },
 "raycrafter|from_raycrafter/objective_at_infinity_AC254-050-A|Surfaces: curvatures and conics": {
@@ -9503,7 +9508,7 @@
 "route_b": 0.5
 },
 "raycrafter|from_raycrafter/objective_at_infinity_ideal|Strehl ratio, every field": {
-"delta": 3.552713678800501e-15,
+"delta": 6.550315845288424e-14,
 "result": "match",
 "route_b": 0.005
 },
@@ -9702,6 +9707,11 @@
 "result": "match",
 "route_b": 0.005
 },
+"raycrafter|from_raycrafter/objective_olympus_lumplfln40xw|RMS wavefront against field": {
+"delta": 1.6653947259581692e-06,
+"result": "match",
+"route_b": 0.001
+},
 "raycrafter|from_raycrafter/objective_olympus_lumplfln40xw|Rays at the image, ray by ray: position": {
 "delta": 4.369052648716452e-07,
 "result": "match",
@@ -9728,7 +9738,7 @@
 "route_b": 0.5
 },
 "raycrafter|from_raycrafter/objective_olympus_lumplfln40xw|Strehl ratio, every field": {
-"delta": 0.004934010281789414,
+"delta": 0.004880211055475536,
 "result": "match",
 "route_b": 0.005
 },
@@ -9942,6 +9952,11 @@
 "result": "match",
 "route_b": 0.005
 },
+"raycrafter|from_raycrafter/objective_olympus_xlumplfln20xw|RMS wavefront against field": {
+"delta": 2.8549581769232724e-06,
+"result": "match",
+"route_b": 0.001
+},
 "raycrafter|from_raycrafter/objective_olympus_xlumplfln20xw|Rays at the image, ray by ray: position": {
 "delta": 1.0170555176117148e-06,
 "result": "match",
@@ -9968,7 +9983,7 @@
 "route_b": 0.5
 },
 "raycrafter|from_raycrafter/objective_olympus_xlumplfln20xw|Strehl ratio, every field": {
-"delta": 0.009922499642341875,
+"delta": 0.005310159328901887,
 "result": "partial",
 "route_b": 0.005
 },
@@ -10948,7 +10963,7 @@
 "route_b": 0.5
 },
 "raycrafter|from_raycrafter/refractor_achromat_12in_f4|Strehl ratio, every field": {
-"delta": 0.004542006804234194,
+"delta": 0.0027896178168675817,
 "result": "match",
 "route_b": 0.005
 },
@@ -11618,7 +11633,7 @@
 "route_b": 0.5
 },
 "raycrafter|from_raycrafter/scanner_overfilled_gaussian|Strehl ratio, every field": {
-"delta": 3.1086244689504383e-15,
+"delta": 2.6645352591003757e-15,
 "result": "match",
 "route_b": 0.005
 },
@@ -11698,7 +11713,7 @@
 "route_b": 0.5
 },
 "raycrafter|from_raycrafter/scanner_relay_4f_ideal|Strehl ratio, every field": {
-"delta": 1.3322676295501878e-15,
+"delta": 1.7763568394002505e-15,
 "result": "match",
 "route_b": 0.005
 },
@@ -12388,7 +12403,7 @@
 "route_b": 0.5
 },
 "raycrafter|from_raycrafter/seidel_ideal_into_water|Strehl ratio, every field": {
-"delta": 9.573826154074538e-07,
+"delta": 9.544646492054554e-07,
 "result": "match",
 "route_b": 0.005
 },
@@ -12503,7 +12518,7 @@
 "route_b": 0.5
 },
 "raycrafter|from_raycrafter/seidel_ideal_stop_then_singlet|Strehl ratio, every field": {
-"delta": 0.0022340438828788445,
+"delta": 0.0023645358814413653,
 "result": "match",
 "route_b": 0.005
 },
@@ -12618,8 +12633,8 @@
 "route_b": 0.5
 },
 "raycrafter|from_raycrafter/seidel_singlet_then_ideal|Strehl ratio, every field": {
-"delta": 0.016348210444711353,
-"result": "partial",
+"delta": 0.0032379513322262354,
+"result": "match",
 "route_b": 0.005
 },
 "raycrafter|from_raycrafter/seidel_singlet_then_ideal|Surfaces: curvatures and conics": {
@@ -12708,7 +12723,7 @@
 "route_b": 0.5
 },
 "raycrafter|from_raycrafter/simple_paraxial_microscope|Strehl ratio, every field": {
-"delta": 4.440892098500626e-15,
+"delta": 5.950795411990839e-14,
 "result": "match",
 "route_b": 0.005
 },
@@ -13358,7 +13373,7 @@
 "route_b": 0.5
 },
 "raycrafter|from_raycrafter/xy_galvos_close_coupled|Strehl ratio, every field": {
-"delta": 6.761832781143617e-05,
+"delta": 2.0571695452331618e-05,
 "result": "match",
 "route_b": 0.005
 },
@@ -14038,7 +14053,7 @@
 "route_b": 1e-06
 },
 "raycrafter|from_zemax/scan_and_tube_lens_20240508|Strehl ratio, every field": {
-"delta": 0.0014581890680575027,
+"delta": 0.002119548952882244,
 "result": "match",
 "route_b": 0.005
 },

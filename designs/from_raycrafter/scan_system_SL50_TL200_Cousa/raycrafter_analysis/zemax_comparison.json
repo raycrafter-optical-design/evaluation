@@ -225,6 +225,7 @@
     "zemax": 0.201,
     "pixel_um": 0.5,
     "exit_pupil_position_mm": 1.2569794142588744,
+    "zemax_converged_not_computed": "Zemax could not trace 162 of its rays at this field (ErrorCode): the edge of its light is not a rim its OPD describes (evaluation #294)",
     "raycrafter": 0.23358073224069012,
     "raycrafter_peak": 0.23358073224068962,
     "raycrafter_equal_amplitude": 0.23356280846027191,

@@ -31,6 +31,7 @@ from raycrafter.core.strehl_bound import is_known
 
 from evaluation_tools.designs import DESIGN_KINDS, design_folders
 from evaluation_tools.from_zemax import zemax_reference as zemax
+from evaluation_tools.from_zemax.converged_strehl import converged_axial_strehl
 
 SAME_MAP_WAVES = 1e-6  # two wavefront maps this close are one wavefront (Zemax prints 1e-12)
 
@@ -141,13 +142,14 @@ def strehl_on_zemax_grid(
         this wavefront map. Where RayCrafter gives no PSF, ``declined`` is its reason, or, where
         the aberrations are too large to work the Strehl ratio out and RayCrafter bounds it
         (raycrafter #551), ``raycrafter_bound``, the most it can be (``strehl_bound_of``).
+        On the axis, the ``zemax_converged_*`` keys of ``converged_evidence``.
     """
     huygens = details / "huygens_psf.txt"
     result: dict[str, Any] = {
         "zemax": zemax.huygens_strehl(huygens),
         "pixel_um": zemax.huygens_pixel_um(huygens),
         "exit_pupil_position_mm": exit_pupil_mm,
-    }
+    } | converged_evidence(details)
     psf = bench.psf(index, pixel_um=result["pixel_um"])
     if not np.isfinite(psf.strehl_on_grid):
         bound = strehl_bound_of(getattr(psf, "strehl_bound", math.nan))
@@ -184,6 +186,15 @@ def strehl_on_zemax_grid(
     if own_map.exists() and zemax.wavefront_map_has_light(own_map):
         result["same_wavefront_map_elsewhere"] = same_wavefront_map(own_map, huygens)
     return result
+
+
+def converged_evidence(details: Path) -> dict[str, Any]:
+    """On the axis, the Strehl ratio converged from Zemax's own OPD and its checks
+    (``converged_strehl.converged_axial_strehl``; evaluation #287, #288), or why there is none;
+    nothing at another field."""
+    if not details.name.startswith("field_+0_"):
+        return {}
+    return dict(converged_axial_strehl(details))
 
 
 def _zemax_own_strehl_ratios(details: Path) -> dict[str, float]:

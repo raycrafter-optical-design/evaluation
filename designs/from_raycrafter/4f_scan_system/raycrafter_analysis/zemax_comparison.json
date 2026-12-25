@@ -238,7 +238,12 @@
    "strehl": {
     "zemax": 0.998,
     "raycrafter": 0.9984354651826147,
-    "raycrafter_equal_amplitude": 0.9984359208517627
+    "raycrafter_equal_amplitude": 0.9984359208517627,
+    "zemax_converged_strehl": 0.9984359207549639,
+    "zemax_converged_at_centre": 0.9984359207549639,
+    "zemax_converged_rim": 1.0,
+    "zemax_converged_rim_spread": 0.0,
+    "zemax_converged_fit_waves": 1.1796784746970213e-09
    },
    "pupil_mapping_residual": 0.810968269225327,
    "pupil_density_spread": 28.923852429567035,
@@ -809,6 +814,11 @@
       "zemax": 0.999,
       "pixel_um": 0.312,
       "exit_pupil_position_mm": 10000000000.0,
+      "zemax_converged_strehl": 0.9994339863451879,
+      "zemax_converged_at_centre": 0.9994339863451879,
+      "zemax_converged_rim": 1.0,
+      "zemax_converged_rim_spread": 0.0,
+      "zemax_converged_fit_waves": 1.1446769226930442e-10,
       "raycrafter": 0.9994325411893572,
       "raycrafter_peak": 0.9994325411893572,
       "raycrafter_equal_amplitude": 0.9994325741290421,

@@ -96,6 +96,7 @@ from evaluation_tools.from_raycrafter.spot_convergence import (
     rms_spot_at_pupil_points,
 )
 from evaluation_tools.from_raycrafter.strehl_evidence import (
+    converged_evidence,
     equal_amplitude_rays,
     strehl_bound_of,
     strehl_on_zemax_grid,
@@ -668,6 +669,14 @@ def drop_fields_the_export_merges(bench: Bench) -> list[dict[str, float]]:
     return merged
 
 
+def rms_field_unavailable(run: dict) -> bool:
+    """Whether Zemax's RMS wavefront against field (RMSField) is missing from a run: the step
+    failed (it aborts where a ray cannot be traced, evaluation #294) or the design skips it."""
+    failed = any("rms_wavefront_vs_field" in step for step in run.get("failed_steps", []))
+    skipped = run.get("settings", {}).get("sampling", {}).get("skip") or []
+    return failed or "rms_wavefront_vs_field" in skipped
+
+
 class Comparison:
     """One design: RayCrafter's bench, Zemax's folder, and what the two are asked.
 
@@ -725,6 +734,12 @@ class Comparison:
         self.scan = zemax.read_table(scan) if scan.exists() else []
         # Swinging a beam is for fields that are angles; object heights are compared one by one.
         self.swept = bool(self.scan) and self.unit == "deg"
+        # Except where Zemax's RMS against field (RMSField) cannot run on the file (evaluation
+        # #294): its field scan's RMS wavefront is then compared, as for FTH100-1064
+        # (``height_scan``).
+        self.height_scanned = (
+            bool(self.scan) and self.unit == "mm" and rms_field_unavailable(self.run)
+        )
         # A design may skip Zemax's distortion and field curvature but keep its field scan
         # (an off-axis parabola, whose field is not round the axis: oap_built_90deg).
         self.has_distortion = all(
@@ -791,6 +806,8 @@ class Comparison:
             result["mirrors"] = folds.compare_mirrors(project, self.system, layouts, note)
         if self.swept:
             result["scan"] = self.field_scan()
+        elif self.height_scanned:
+            result["scan"] = self.height_scan()
         if self.scan and self.has_distortion:
             result["distortion"] = self.distortion()
         if self.swept and not self.afocal and self.has_distortion:
@@ -1261,17 +1278,19 @@ class Comparison:
         ours = float(sweep.strehl[0][-1 if angle_deg else 0])
         bounds = np.asarray(getattr(sweep, "strehl_bound", []), dtype=float)
         bound = strehl_bound_of(bounds[0][-1 if angle_deg else 0]) if bounds.size else None
+        # On the axis, the Strehl ratio converged from Zemax's own OPD (evaluation #287)
+        converged = converged_evidence(self.details(index))
         if bound is not None:  # too aberrated: only a bound (raycrafter #551)
-            return {"zemax": theirs, "raycrafter_bound": bound}
+            return {"zemax": theirs, "raycrafter_bound": bound} | converged
         if not np.isfinite(ours):
-            return declined(sweep.notes[-1]) | {"zemax": theirs}
+            return declined(sweep.notes[-1]) | {"zemax": theirs} | converged
         with equal_amplitude_rays():  # as Zemax's Huygens PSF sums them: evidence only
             equal = self.bench.wavefront_vs_field(0, max_angle_deg=largest, points=2)
         return {
             "zemax": theirs,
             "raycrafter": ours,
             "raycrafter_equal_amplitude": float(equal.strehl[0][-1 if angle_deg else 0]),
-        }
+        } | converged
 
     def mtf(self, ours: Any, theirs: dict) -> dict[str, Any]:
         """Worst difference of an MTF at RayCrafter's frequencies, as far as Zemax's go."""
@@ -1329,6 +1348,67 @@ class Comparison:
                 "zemax": zemax.column(self.scan, "rms_spot_centroid_mm").tolist(),
                 "raycrafter": np.asarray(rms.rms_radius[0]).tolist(),
             }
+        return result
+
+    def height_scan(self) -> dict[str, Any]:
+        """RMS wavefront against object height from Zemax's field scan, where RMSField cannot run
+        on the file (evaluation #294), compared as FTH100-1064's scan is
+        (``from_zemax.compare_raycrafter``).
+
+        RayCrafter sweeps field 0 by its chief ray's angle; Zemax's heights are turned into
+        angles by the tangent rule from the largest field (``angle_of_field``: an object height
+        goes as the tangent of the chief ray's angle). Zemax's operand is 0 where a ray it needs
+        cannot be traced, which is not a value (``zemax_reference.field_scan``: NaN), and it
+        counts the rays its apertures stop (evaluation #72), so from the first angle where
+        either program stops rays its values are left out of the comparison and kept as
+        ``zemax_operand_counts_stopped_rays`` (``leave_out_stopped``).
+        """
+        from evaluation_tools.from_zemax.compare_raycrafter import (
+            first_angle_with_stopped_rays,
+            leave_out_stopped,
+            zemax_clear_fields,
+        )
+
+        state = self.bench.state()
+        field_angles_deg = [abs(chief_ray_angle_deg(state, field)) for field in state.fields]
+        largest_deg = max(field_angles_deg)
+        widest = int(np.argmax(field_angles_deg))
+        rows = zemax.field_scan(self.folder / "field_scan.csv")
+        heights_mm = zemax.column(rows, "field_y_mm")
+        slope = math.tan(math.radians(largest_deg)) / abs(self.field_values[widest])
+        angles_deg = np.degrees(np.arctan(slope * np.abs(heights_mm)))
+        points = 10 * (len(rows) - 1) + 1  # finer, as the heights are interpolated
+        wavefront = self.bench.wavefront_vs_field(0, max_angle_deg=largest_deg, points=points)
+        scan: dict[str, Any] = {
+            "zemax": zemax.column(rows, "rms_wavefront_centroid_waves").tolist(),
+            "raycrafter": np.interp(
+                angles_deg, wavefront.angles_deg, wavefront.rms_waves[0]
+            ).tolist(),
+        }
+        # Zemax's detailed fields: where its own rays are stopped, and where none is
+        numbered = [
+            (row["field"], angle, self.rays[row["field"]])
+            for row, angle in zip(self.numbers, field_angles_deg, strict=True)
+        ]
+        stopped_at_deg = {
+            number: angle for number, angle, rays in numbered if not through(rays).all()
+        }
+        clear = zemax_clear_fields(self.folder)
+        clear_at_deg = [
+            angle for number, angle, rays in numbered if number in clear and through(rays).all()
+        ]
+        first_deg = first_angle_with_stopped_rays(
+            stopped_at_deg, self.bench, 0, largest_deg, points, clear_at_deg
+        )
+        result: dict[str, Any] = {
+            "field_mm": heights_mm.tolist(),
+            "field_deg": angles_deg.tolist(),
+            "by_height": True,
+            "rms_wavefront_waves": scan,
+        }
+        if first_deg is not None:
+            leave_out_stopped(scan, angles_deg, first_deg)
+            result["first_angle_with_stopped_rays_deg"] = first_deg
         return result
 
     def distortion(self) -> dict[str, Any]:

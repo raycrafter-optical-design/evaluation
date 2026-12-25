@@ -91,7 +91,12 @@
    "strehl": {
     "zemax": 1.0,
     "raycrafter": 0.9999999999999996,
-    "raycrafter_equal_amplitude": 1.0000000000000036
+    "raycrafter_equal_amplitude": 1.0000000000000036,
+    "zemax_converged_strehl": 0.9999999999999996,
+    "zemax_converged_at_centre": 0.9999999999999996,
+    "zemax_converged_rim": 1.0,
+    "zemax_converged_rim_spread": 0.0,
+    "zemax_converged_fit_waves": 2.032552753608172e-08
    },
    "pupil_mapping_residual": 1.3502607787540573,
    "pupil_density_spread": 2912057.76453039,
