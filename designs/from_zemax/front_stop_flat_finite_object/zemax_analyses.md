@@ -2,7 +2,7 @@
 
 What Zemax is asked for and why. The settings are in `zemax_analyses.json`. A person runs
 `evaluation_tools/from_zemax/make_zemax_reference.py` (`RUN_ZEMAX.md` beside it), which writes
-`Zemax_reference_output/`. Not run yet. This is a probe, not a lens: no page is built for it (no
+`Zemax_reference_output/`. Run on 2026-12-25 (the result is at the end). This is a probe, not a lens: no page is built for it (no
 `design.json`), and nothing is scored.
 
 ## The design
@@ -39,3 +39,9 @@ field, and `SAME` with aiming off. Otherwise the aiming-on numbers say nothing.
 
 **Pass:** `SAME` with aiming on and off: nothing to change, and the note stands. **none** with aiming on and `SAME` with it
 off: Zemax's aiming does change a flat front, the note is wrong, and must be corrected (raycrafter #572).
+
+## Result, Zemax's run of 2026-12-25: `SAME`
+
+A valid run (no failed step, status "Okay" (empty), 469 rays at each field, aiming off as expected). The rim rays land at -5.000000 / +5.000000 mm at
+all three fields, with real aiming and with aiming off. Nothing to change: the import's note, that aiming makes no difference
+on a flat front, is right.

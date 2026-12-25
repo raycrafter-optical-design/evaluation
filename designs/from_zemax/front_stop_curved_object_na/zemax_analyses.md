@@ -2,7 +2,7 @@
 
 What Zemax is asked for and why. The settings are in `zemax_analyses.json`. A person runs
 `evaluation_tools/from_zemax/make_zemax_reference.py` (`RUN_ZEMAX.md` beside it), which writes
-`Zemax_reference_output/`. Not run yet. This is a probe, not a lens: no page is built for it (no
+`Zemax_reference_output/`. Run on 2026-12-25 (the result is at the end). This is a probe, not a lens: no page is built for it (no
 `design.json`), and nothing is scored.
 
 ## The design
@@ -46,3 +46,10 @@ field, and `UNFILLED` with aiming off. Otherwise the aiming-on numbers say nothi
 **REAL:** RayCrafter's import should fill an object NA too, as it does an entrance pupil. **UNFILLED:** the import is
 right as it is; the note on the file should say so. **PARAXIAL:** the import should fill to the paraxial height for an NA.
 **none:** read the numbers and the entrance pupil (24.0 mm would be the sine taken as the slope); the case stays open.
+
+## Result, Zemax's run of 2026-12-25: `REAL`
+
+A valid run (no failed step, status "Okay" (empty), 469 rays at each field, aiming off as expected). With real aiming the rim rays land at
+-13.605438 / +13.605438 mm at all three fields, within 1e-6 mm of `REAL`; with aiming off, on the `UNFILLED` row. The
+entrance pupil is 25.1588 mm, as predicted. So Zemax fills the real marginal ray's height for an object NA too, and
+RayCrafter's import, which leaves it unfilled, should do the same (raycrafter #572).

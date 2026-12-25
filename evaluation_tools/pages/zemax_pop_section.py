@@ -229,6 +229,14 @@ def _trust_table(result: dict) -> str:
     )
 
 
+def _start_grid_text(settings: dict) -> str:
+    """Who chose the width of the array the beam starts on."""
+    diameters = settings.get("array_width_pupil_diameters")
+    if diameters:
+        return f"on a start array set to {diameters:g} pupil diameters"
+    return "the input grid OpticStudio chose (<code>AutoCalculateBeamSampling</code>)"
+
+
 def detail_html(result: dict) -> str:
     """The collapsed part: how it was done, what was checked, and every number."""
     settings = result["pop_settings"]
@@ -249,10 +257,11 @@ def detail_html(result: dict) -> str:
         "spread along y (tangential) and along x (sagittal), scaled to 1 at zero, read at "
         "RayCrafter's own frequencies up to the lowest of Zemax's table and POP's Nyquist "
         "frequency. A difference is the largest over those frequencies.</p>\n"
-        "  <p>Checks. The power in the image is that of a round pupil (the first number of the "
-        "pair is near 1) and not of a square top hat (the second would be), so the pupil is "
-        "round. The pupil is sampled by the pixels shown, the input grid OpticStudio chose "
-        "(<code>AutoCalculateBeamSampling</code>). The rays' cutoff is the spread of their "
+        "  <p>Checks. The power in the image over that of a round pupil (the first number of the "
+        "pair) is near 1 where nothing cuts the beam, and the share an aperture lets through "
+        "where one does; near 1 for the second would mean a square top hat. "
+        f"The pupil is sampled by the pixels shown, {_start_grid_text(settings)}. "
+        "The rays' cutoff is the spread of their "
         "direction cosines over the wavelength; no MTF of that beam is above nothing past it.</p>\n"
         + _difference_table(result)
         + _widest_table(result)

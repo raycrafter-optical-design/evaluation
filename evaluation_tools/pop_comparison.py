@@ -378,6 +378,8 @@ def compare_design(design_dir: Path) -> Path:
             "sampling": record["sampling"],
             "semi_diameter_mm": record["semi_diameter_mm"],
             "beam": "Top Hat, waist set to the pupil semi-diameter",
+            # None where OpticStudio chose the start array itself
+            "array_width_pupil_diameters": record.get("array_width_pupil_diameters"),
         },
         "fields": fields,
     }

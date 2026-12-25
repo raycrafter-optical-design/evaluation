@@ -2,7 +2,7 @@
 
 What Zemax is asked for and why. The settings are in `zemax_analyses.json`. A person runs
 `evaluation_tools/from_zemax/make_zemax_reference.py` (`RUN_ZEMAX.md` beside it), which writes
-`Zemax_reference_output/`. Not run yet. This is a probe, not a lens: no page is built for it (no
+`Zemax_reference_output/`. Run on 2026-12-25 (the result is at the end). This is a probe, not a lens: no page is built for it (no
 `design.json`), and nothing is scored.
 
 ## The design
@@ -46,3 +46,10 @@ field, and `UNFILLED` with aiming off. Otherwise the aiming-on numbers say nothi
 **REAL (pass):** RayCrafter dev is right; nothing to change. **UNFILLED** or **PARAXIAL:** the import's rule must not be used
 for an F/# (raycrafter #572). **WORKING:** RayCrafter and Optiland give a file with an F/# and a finite object too
 narrow a pupil: a new issue, for both; aiming off then reads `none`, as its answer here has the infinite-conjugate pupil.
+
+## Result, Zemax's run of 2026-12-25: `REAL`
+
+A valid run (no failed step, status "Okay" (empty), 469 rays at each field, aiming off as expected). With real aiming the rim rays land at
+-7.746530 / +7.746530 mm at all three fields, within 1e-6 mm of `REAL`; with aiming off, on the `UNFILLED` row. The
+entrance pupil is 15.3370 mm: Zemax takes the F/# at infinite conjugates. RayCrafter dev fills this stop the same way; nothing to
+change.

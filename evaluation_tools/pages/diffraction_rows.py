@@ -94,8 +94,8 @@ UNTRUSTED_HUYGENS_NOTE = (
     "with a finer one"
 )
 UNEXPLAINED_HUYGENS_NOTE = (
-    "Against the FFT MTF at {fields}: Zemax's Huygens MTF goes wrong on a curved image met off its "
-    "normal (#264); it is {differences} from RayCrafter, not scored"
+    "Against the FFT MTF at {fields}: Zemax's Huygens MTF fails on a curved image met off its "
+    "normal (#264), {differences} from RayCrafter, not scored"
     f"{DETAIL_MARK}Why: {{reasons}}. Zemax's own FFT and Huygens MTFs differ there (below), and "
     "the transform of its own Huygens PSF follows the FFT MTF and RayCrafter's, not the Huygens "
     "MTF (checked on conic_image_paraboloid_r4 at 5 deg). With that design's image replaced by its "

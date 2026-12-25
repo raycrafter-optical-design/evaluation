@@ -1,0 +1,63 @@
+{
+ "design": "front_stop_curved_object_na",
+ "zmx": "front_stop_curved_object_na.zmx",
+ "zmx_sha256": "9ca19fb1d4de55d27d789ec175b88df0f78156d38bf17235d392d6231da113f5",
+ "date": "2026-12-25",
+ "time": "12:54",
+ "versions": {
+  "zospy": "2.2.0",
+  "opticstudio": "24.1.3"
+ },
+ "settings": {
+  "zmx": "front_stop_curved_object_na.zmx",
+  "own_fields": {
+   "field_type": "ObjectHeight",
+   "fields_y": [
+    0,
+    2,
+    4
+   ],
+   "wavelengths_um": [
+    0.55
+   ]
+  },
+  "sampling": {
+   "ray_rings": 12,
+   "fft_pupil": "S_64x64",
+   "wavefront_map": "S_64x64",
+   "huygens_pupil": "S_64x64",
+   "huygens_image": "S_64x64",
+   "huygens_image_delta_um": 0,
+   "mtf_max_per_mm": 0,
+   "focus_range_mm": 1,
+   "skip": [
+    "field_curvature_distortion_f_tan",
+    "field_curvature_distortion_f_theta",
+    "grid_distortion",
+    "rms_spot_vs_field",
+    "rms_wavefront_vs_field",
+    "strehl_vs_field",
+    "rms_spot_vs_focus",
+    "rms_wavefront_vs_focus",
+    "seidel",
+    "spot",
+    "ray_fan",
+    "opd_fan",
+    "wavefront_map",
+    "zernike_standard",
+    "fft_mtf",
+    "huygens_psf"
+   ]
+  },
+  "finite_object": {
+   "distance_mm": 40.0,
+   "ray_aiming": [
+    "off"
+   ],
+   "reason": "raycrafter #572: the same system, at the file's own object distance, with ray aiming off, to set beside the file's real aiming."
+  }
+ },
+ "failed_steps": [],
+ "warnings": [],
+ "duplicate_fields_skipped": []
+}

@@ -13,20 +13,20 @@ Opt-in, in a design's ``zemax_analyses.json`` (run with ``--only relative_illumi
     "relative_illumination": {"ray_densities": [50, 100, 200], "field_density": 49, "reason": "..."}
 
 ``ray_densities``
-    Rays across the pupil, one analysis for each. Zemax counts rays on a square grid: at 50 its
-    curve for twinkle_collection is uneven by about 0.01, so the finer ones are read, and two
-    that agree show that they are fine enough.
+    Rays across the pupil, one analysis for each. One is enough: OpticStudio 24.1.3 holds the
+    number but gives the same curve for each (see below).
 ``field_density``
     The number of steps from the axis to the largest field.
 
 Written into ``relative_illumination/``: ``ray_density_<n>.txt`` and ``_curves.csv`` (as every
 analysis), and ``relative_illumination_run.json`` with the settings Zemax held, read back.
 
-NOT YET RUN IN ZEMAX: written on 2026-12-25 without OpticStudio at hand. The analysis and its
-``RayDensity`` and ``FieldDensity`` ran on twinkle_collection; the other names are ZOSPy 2.2.0's
-(``IAS_RelativeIllumination`` in its stubs). The largest ray density OpticStudio takes is not known:
-one it does not hold, or refuses with an error, fails alone (the record has its message), and the
-others are still written.
+Run in OpticStudio 24.1.3 on 2026-12-25 (cousa_with_paraxial_scan_engine and FTH100-1064). It held
+50, 100 and 200 rays, but the three curves were identical to the last digit, also where the pupil
+is cut: ``RayDensity`` had no effect, so curves that agree do NOT show that the sampling is fine
+enough. Judge a curve by its smoothness and against the traced rays. A density OpticStudio does not
+hold, or refuses, fails alone (the record has its message), and the others are still written.
+Zemax weights the pupil with a Gaussian beam's profile squared (its Effective F/# shows it).
 """
 
 from __future__ import annotations
