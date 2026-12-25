@@ -1,12 +1,11 @@
-"""Evaluation issue 223: EvenAsphere warns "invalid value encountered in sqrt" for rays that miss it
+"""Evaluation issue 223: aspheres warn "invalid value encountered in sqrt" for rays that miss them.
 
-``EvenAsphere.distance`` warns for rays that miss the surface; ``StandardGeometry.distance``, for
-the same rays and the same base conic, is quiet. On 0.7.0 a plain ``Optic.trace`` goes through
-the compiled trace plan and is quiet; the warning comes from the Python path
-(``Geometry.distance``), which a trace takes whenever the plan cannot be used (e.g. any surface
-or geometry subclass), and which 0.6.3 always took.
+A beam wider than an aspheric surface loses its outer rays, as it should. For an odd asphere or a
+polynomial surface NumPy warns on every such trace; a sphere is quiet. An even asphere is quiet in
+a system that Optiland traces with its compiled plan, but warns as soon as another surface of the
+system keeps the trace off that plan.
 
-Standalone reproduction. Run it against the pinned Optiland (0.7.0):
+Standalone; needs only Optiland:
 
     uv run python upstream/repro_even_asphere_sqrt_warning.py
 """
@@ -15,39 +14,39 @@ import warnings
 from importlib.metadata import version
 
 import numpy as np
-from optiland.coordinate_system import CoordinateSystem
-from optiland.geometries import EvenAsphere, StandardGeometry
-from optiland.rays import RealRays
+from optiland.optic import Optic
 
-# Thorlabs ACL2520U-A's aspheric face: R 10.462 mm, k -0.6265, A4 1.5e-5 (clear radius 10 mm)
-RADIUS, CONIC = 10.462, -0.6265
-geometries = {
-    "StandardGeometry": StandardGeometry(CoordinateSystem(), RADIUS, CONIC),
-    "EvenAsphere": EvenAsphere(CoordinateSystem(), RADIUS, CONIC, coefficients=[0.0, 1.5e-5]),
-}
+EVEN = dict(surface_type="even_asphere", coefficients=[0.0, 1.5e-5])
+ODD = dict(surface_type="odd_asphere", coefficients=[0.0, 0.0, 0.0, 1.5e-5])
+POLYNOMIAL = dict(surface_type="polynomial", coefficients=[[0.0, 0.0, 1e-5]])
 
-# Parallel rays at 25 degrees, from 40 mm below to 40 mm above the axis, starting at z = -5
-heights = np.linspace(-40.0, 40.0, 81)
-slope = np.tan(np.radians(25.0))
-n = heights.size
-direction = 1.0 / np.sqrt(1.0 + slope**2)
 
-print("optiland", version("optiland"))
-for name, geometry in geometries.items():
-    rays = RealRays(
-        np.zeros(n),
-        heights,
-        np.full(n, -5.0),
-        np.zeros(n),
-        np.full(n, slope * direction),
-        np.full(n, direction),
-        np.ones(n),
-        np.full(n, 0.55),
-    )
+def count_lost_rays_and_warnings(front: dict, back: dict) -> tuple[int, set[str]]:
+    """Trace an 80 mm wide beam through a lens whose front surface is far smaller than that."""
+    lens = Optic()
+    lens.surfaces.add(index=0, thickness=np.inf)
+    lens.surfaces.add(index=1, thickness=5.0, is_stop=True)
+    lens.surfaces.add(index=2, radius=10.0, conic=-0.6, thickness=5.0, material="N-BK7", **front)
+    lens.surfaces.add(index=3, thickness=15.0, **back)
+    lens.surfaces.add(index=4)
+    lens.set_aperture("EPD", 80.0)
+    lens.fields.set_type("angle")
+    lens.fields.add(y=0.0)
+    lens.wavelengths.add(0.55, is_primary=True)
+
     with warnings.catch_warnings(record=True) as caught:
         warnings.simplefilter("always")
-        distance = np.asarray(geometry.distance(rays))
-    messages = sorted({str(w.message) for w in caught if issubclass(w.category, RuntimeWarning)})
-    print(
-        f"{name:17s} rays missing (NaN): {int(np.isnan(distance).sum()):3d}  warnings: {messages}"
-    )
+        rays = lens.trace(0.0, 0.0, 0.55, num_rays=81, distribution="line_y")
+    return int(np.isnan(rays.y).sum()), {str(warning.message) for warning in caught}
+
+
+print("optiland", version("optiland"))
+for name, front, back in (
+    ("sphere", {}, {}),
+    ("even asphere", EVEN, {}),
+    ("even asphere, odd asphere behind it", EVEN, dict(ODD, radius=-50.0)),
+    ("odd asphere", ODD, {}),
+    ("polynomial", POLYNOMIAL, {}),
+):
+    lost, messages = count_lost_rays_and_warnings(front, back)
+    print(f"{name:36s} {lost} of 81 rays lost, warnings: {sorted(messages)}")

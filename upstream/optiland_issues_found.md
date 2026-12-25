@@ -18,7 +18,7 @@
 - Image semi-diameter is 0.4751 mm, from `DIAM` on the last surface. That includes the marginal rays, so it's an upper bound for the chief ray.
 - Expected chief-ray image height at 10° is f_obj · tan(10° · 54/250) ≈ 0.472 mm.
 
-Each entry is tracked by an issue labelled [`Upstream`](https://github.com/raycrafter-optical-design/evaluation/issues?q=label%3AUpstream), which says what is patched and why, and what to do upstream; the follow-up checklist is [#25](https://github.com/raycrafter-optical-design/evaluation/issues/25). Entry 13 needs no issue of its own (fixed on main, nothing patched).
+Each entry is tracked by an issue labelled [`Upstream`](https://github.com/raycrafter-optical-design/evaluation/issues?q=label%3AUpstream), which says what is patched and why, and what to do upstream; what to do at a new Optiland release is in [`FILING.md`](FILING.md) ("After filing"). Entry 13 needs no issue of its own (fixed on main, nothing patched).
 
 **Status legend:**
 
@@ -287,20 +287,19 @@ On the collection optics, `op.draw()` shows rays rising to 45 mm above the axis 
 
 `OpticViewer3D` draws the rays up to the galvo mirror and then stops, and several elements appear in the wrong places. The same viewer is correct for the collection optics and the tube lens. The ray coordinates themselves are right (the projected layout from the same coordinates shows the full path), so the fault seems to be in the viewer. See the excitation page.
 
-## 11. No public way to ask what data a material has, and missing `k` prints to stdout — CONFIRMED
+## 11. A missing `k` is printed to stdout, not given as a Python warning — CONFIRMED
 
-**Tracked in:** [#14](https://github.com/raycrafter-optical-design/evaluation/issues/14)
+**Tracked in:** [#14](https://github.com/raycrafter-optical-design/evaluation/issues/14) (the issue to file and the pull request are drafted there).
 
-**Upstream:** not yet filed (found in RayCrafter, 2026-11-29; draft for Rob).
+**Upstream:** not filed. A patch is ready: [`patches/material_data_queries.master.patch`](patches/material_data_queries.master.patch) (made on `master` 2c59d383) and [`.0.7.1.patch`](patches/material_data_queries.0.7.1.patch).
 
-**Symptom:** `Material("CaF2").k(0.555)`, which every ray trace through the glass calls, prints `WARNING: No extinction coefficient data found for Malitson.yml. Assuming it is 0.` to standard output (not `warnings` or `logging`). That corrupts protocols using standard output, such as an MCP server on stdio. Nothing public says whether a material has absorption data, or over which wavelengths it or its dispersion formula hold (`min_wavelength` and `max_wavelength` are None for N-BK7).
+**Symptom:** `Material("CaF2").k(0.555)`, which every ray trace through the glass calls, `print`s `WARNING: No extinction coefficient data found for Malitson.yml. Assuming it is 0.` to standard output, not through `warnings`. That corrupts protocols using standard output, such as an MCP server on stdio.
 
-```python
-from optiland.materials import Material
+**What is already public** (0.7.1; earlier drafts here said it was not): `spectral_range("n")` and `spectral_range("k")` give the wavelengths of the data, and `spectral_range("k")` is None where there is no extinction data. `coefficients` is empty where n is interpolated from a table and not where it follows a formula (checked on the 3106 material files that load). `min_wavelength` and `max_wavelength` of `Material` are lookup filters, not data ranges.
 
-Material("CaF2").k(0.555)  # prints
-print(Material("N-BK7").min_wavelength, Material("N-BK7").max_wavelength)  # None None
-```
+**Fix in the patch:** an `OptilandMaterialWarning`, once per material.
+
+**Repro:** [`repro_material_data_queries.py`](repro_material_data_queries.py).
 
 ## 12. `FFTMTF`'s cutoff ignores an aperture that blocks the edge of the pupil — CONFIRMED
 
@@ -748,15 +747,19 @@ On main this raises `ValueError: Surface 1: glass SF5 is not in the GCAT catalog
 
 **Repro:** [`repro_exit_pupil_at_image.py`](repro_exit_pupil_at_image.py), [`repro_afocal_wavefront.py`](repro_afocal_wavefront.py).
 
-## 31. A model glass is read with a slightly different dispersion, and written back as `MODEL` — read CONFIRMED against Zemax, write not checked in Zemax
+## 31. A model glass is read with a slightly different dispersion, and written back with the wrong numbers — read CONFIRMED against Zemax, write CONFIRMED, cause located
 
 **Tracked in:** [#47](https://github.com/raycrafter-optical-design/evaluation/issues/47) (the writer).
 
-**Upstream:** fix planned (decided 2026-12-25): a pull request for the writer, once Zemax has shown how it reads `MODEL`.
+**Upstream:** not filed; no duplicate found (searched 2026-12-25: "model glass", "___BLANK", "zemax writer", "zmx export", "MODEL glass", "compute_abbe_number", open and closed issues, PRs and discussions). An issue and a pull request are drafted: [`patches/zemax_writer_model_glass.master.patch`](patches/zemax_writer_model_glass.master.patch) (with tests, on `master` 2c59d383) and [`.0.7.1.patch`](patches/zemax_writer_model_glass.0.7.1.patch). Related: [#1282](https://github.com/optiland/optiland/issues/1282) (reading Vd = 0; its reporter found that OpticStudio takes it as a constant index).
 
 **Symptom, reading:** `___BLANK` with nd 1.56, Vd 64.167336, dPgF -0.0009 (`paraxial_excitation_chamber`): Optiland's index is off Zemax's by -1.7e-6 at 587.6 nm, +2.4e-5 at 488 nm and +1.7e-4 at 920 nm. dPgF is not the reason: set to 0, Zemax's index moves by only 2e-6 at 488 nm and 1.5e-5 at 920 nm. At the design's 587 nm it moves rays at the image by 3.3 nm. This is Optiland's model of the dispersion, a difference rather than a bug.
 
-**Symptom, writing:** the writer saves it as `GLAS MODEL ...` with nd and Vd recomputed; see #47.
+**Symptom, writing** (0.7.1 and `master` 2c59d383): a glass without a catalog entry is saved as `GLAS MODEL` with its index at the **primary wavelength** as nd, a recomputed Vd and no dPgF (`writer/formatter.py`, `_format_glass`). `AbbeMaterial(1.56, 64.17)` saved with a 1.064 µm primary wavelength reads back with index 1.540063 instead of 1.549942, focal length 47.12 mm instead of 46.28. A material without dispersion gets Vd 99.99.
+
+**Fix in the patch:** `GLAS ___BLANK 1 0 nd Vd dPgF`, as Zemax writes it, with the numbers the material was built from (others: d-line nd and Vd, 0 without dispersion). The reader still drops dPgF, which the patch leaves alone. No Zemax run was needed: Zemax's own saved files hold this line, e.g. `designs/from_raycrafter/immersion_diamond_window/Zemax_reference_output/as_exported/saved_by_zemax.zmx`. What Zemax makes of `MODEL` was not tried, and the report does not say.
+
+**Repro:** [`repro_zemax_writer_model_glass.py`](repro_zemax_writer_model_glass.py).
 
 ## 32. The Zemax reader takes OpticStudio's placeholder nd/vd for the glass's own — CONFIRMED; fixed in 0.7.1 (optiland#1428, PR #1429)
 
@@ -791,7 +794,9 @@ Also: the *Seidel coefficients, sizes* row fails because of the r^4 term (entry 
 
 **Tracked in:** [#79](https://github.com/raycrafter-optical-design/evaluation/issues/79)
 
-**Upstream:** not filed (Rob to search first). Reproduction: [`repro_material_sf3_nearest_name.py`](repro_material_sf3_nearest_name.py), run `python upstream/repro_material_sf3_nearest_name.py`.
+**Upstream:** not filed; nothing found (searched 2026-12-25: "SF3", "LASF35", "fuzzy match", "match_policy", "nearest name glass"). Reproduction: [`repro_material_sf3_nearest_name.py`](repro_material_sf3_nearest_name.py), run `python upstream/repro_material_sf3_nearest_name.py`; same on 0.7.1 and `master` 2c59d383.
+
+**Since 0.7.0 no Zemax file is affected** (optiland#942): the reader models SF3 from the file's n_d and V_d with a warning, or refuses the file. What is left is `Material("SF3")` typed by a user, which warns, as documented (`match_policy`).
 
 **Symptom:** the database has no `SF3`, so `Material("SF3")` takes the nearest name, `LASF35`. The default `match_policy="warn"` emits an `OptilandMaterialWarning`; only `"strict"` raises. Code that reads glass names from a file shows the warning to nobody. RayCrafter now refuses unknown names (raycrafter#213, #216).
 
@@ -866,13 +871,15 @@ Also: the *Seidel coefficients, sizes* row fails because of the r^4 term (entry 
 
 **Repro:** [`repro_robust_aiming_float_by_stop_size.py`](repro_robust_aiming_float_by_stop_size.py). Fix: fall back to `optic.aperture.value / 2` ([`patches/robust_aiming_float_by_stop_size.master.patch`](patches/robust_aiming_float_by_stop_size.master.patch), `.0.6.3.patch`).
 
-## 42. Ray-sphere intersection takes the far side of the sphere where lens rims overlap — CONFIRMED against Zemax
+## 42. A ray that must travel back to a sphere goes to its far side if steep — CONFIRMED against Zemax
 
 **Tracked in:** [#87](https://github.com/raycrafter-optical-design/evaluation/issues/87).
 
-**Upstream:** not filed.
+**Upstream:** not filed. [optiland#1264](https://github.com/optiland/optiland/issues/1264) (open, another user's, found 2026-12-25) reports the same rule on even aspheres, where the ray becomes NaN; the maintainer answered that travelling back (t < 0) is meant to work. The fix agreed there is for aspheres only, so a comment with the sphere is ready in #87 (second reading done 2026-12-25).
 
-**Symptom:** `StandardGeometry.distance` accepts only roots ahead of the ray. Where a surface bulges past the next vertex plane, the right meeting point is 0.08 mm back along the ray; Optiland moves the ray 110 mm across the lens, where an aperture stops it. Zemax meets the near, backward root. US08964096-2: 9 of 331 rays of the 16 degree field are lost, costing 4 to 16 % of the RMS spot at 11.5 to 19.5 degrees. Same on main.
+**Symptom:** `StandardGeometry.distance` prefers any root ahead of the ray on the front half of the sphere, and takes the near one behind the ray only if there is none. So of the rays that must travel back a little, the steep ones are moved forward to a point near the sphere's equator and traced on from there. A rear surface or an aperture then usually stops them, which looks like ordinary vignetting. A stop 0.4 mm inside the sag of an R = 3 mm lens: 4 of 127 rays at 35 degrees, 34 at 45, 3 mm from the axis where the others are within 1.5. Where lens rims overlap: US08964096-2, 9 of 331 rays of the 16 degree field are moved 110 mm, where Zemax meets the lens 0.08 mm back (RayCrafter's RMS spot was 4 to 16 % off at 11.5 to 19.5 degrees before its workaround). Same on 0.7.1 and `master` 2c59d383.
+
+**Not a one-line fix:** always taking the root nearest the vertex plane is close to the rule that optiland#753 replaced, and fails its tests for off-axis parabolas (74 of the 415 conic tests that run on `master` 2c59d383). RayCrafter's narrower rule, which it uses on lens surfaces only, fails 62. The rule is the maintainers' choice.
 
 **Repro:** [`repro_sphere_overlap_far_root.py`](repro_sphere_overlap_far_root.py).
 
@@ -900,15 +907,17 @@ Also: the *Seidel coefficients, sizes* row fails because of the r^4 term (entry 
 
 **Tracked in:** [#119](https://github.com/raycrafter-optical-design/evaluation/issues/119).
 
-**Upstream:** not filed. No existing report found (searched "interact_paraxial_rays", "paraxial interaction model", "phase surface paraxial focal length"). Same on main 2dfdd34.
+**Upstream:** not filed. The issue to file is ready in #119 (second reading done 2026-12-25). No existing report found (issues, PRs and discussions, searched again 2026-12-25). Related: [#1395](https://github.com/optiland/optiland/pull/1395) (`abbe_lens` gave the same -inf in review, and got a branch of its own), [#1452](https://github.com/optiland/optiland/issues/1452) and [#1453](https://github.com/optiland/optiland/issues/1453) (slope sign and index in the reflective branches of `interact_paraxial_rays`).
 
-**File:** `optiland/raytrace/paraxial_ray_tracer.py` (`trace_generic`) and `optiland/paraxial.py` (`_interaction_matrix`): both branch on `surface_type == "paraxial"` and otherwise use radius and index. `BaseInteractionModel.interact_paraxial_rays` exists, and `Surface._trace_paraxial` calls it, but neither of these does.
+**File:** `optiland/raytrace/paraxial_ray_tracer.py` (`trace_generic`) and `optiland/paraxial.py` (`_interaction_matrix`): both branch on `surface_type == "paraxial"` and otherwise use radius and index. `BaseInteractionModel.interact_paraxial_rays` exists, and `Surface._trace_paraxial` calls it, but neither of these does. Still so on 0.7.1 and `master` 2c59d383 (2026-12-25), where the new `abbe_lens` surface has a branch of its own in both places. [optiland#865](https://github.com/optiland/optiland/issues/865) (open) plans a separate first-order model from real rays, which would see such a surface; `optic.paraxial` would not change.
 
 **Symptom:** a flat surface with a phase profile that focuses at 100 mm: a real ray crosses the axis at 99.99995 mm, `paraxial.f2()` is -inf. The same for any custom `interaction_model`: the black-box surrogates (designs/blackbox/) get no focal length, f-number, exit pupil or Seidel sums, while every real-ray quantity matches Zemax. (Since 2026-12-23 the black boxes are not compared in Optiland at all, evaluation #225, so this no longer counts on their pages; it was found there.)
 
 **Also the OPD (2026-12-05):** Optiland's reference sphere runs from the image point to the paraxial exit pupil, so a wrong exit pupil gives a wrong OPD wherever the focus is aberrated. In LSM54-850-in-system (the box plus a tube lens and a focusing lens, about 3 waves RMS of spherical aberration) Optiland puts the exit pupil 9.8 mm in front of the image, Zemax 74.7 mm: the OPD differs by up to 1.25 waves, and the Zernike, MTF and RMS wavefront rows follow. Given Zemax's exit pupil, Optiland's OPD of the same rays is within 0.0001 waves. The box alone focuses almost perfectly, so there it does not show.
 
-**Repro:** [`repro_paraxial_ignores_interaction_model.py`](repro_paraxial_ignores_interaction_model.py). No PR: the two places must agree, reverse traces need a convention for a model's paraxial step, and a grating's constant deflection does not fit a 2x2 matrix. The maintainers' choice.
+**The model's own step has the wrong sign (2026-12-25):** `PhaseInteractionModel.interact_paraxial_rays` adds +y/f to the slope in transmission, where the real rays get -y/f; Optiland's test expects it, "to match the diffractive model". So calling the model in both places is not enough: tried on `master` (the 2x2 matrix from differences of rays through the model's step, as the ideal lens does for its vergence since [#1484](https://github.com/optiland/optiland/pull/1484)), f2 is -10 mm with the sign as it is, and 10 mm with it changed, and then the f-number, exit pupil and wavefront are right too. On `master` the sign also reaches an ideal lens behind a phase surface, as #1484 (ours) takes the vergence from the surfaces before the lens: phase lens f = 200 mm, ideal lens f = 50 mm 10 mm behind, 4 mm beam: 0.024 waves peak to valley on the axis, 0.0005 with the sign changed. That is not a step back: 0.7.1, without #1484, gives 0.024 too. The issue text says so.
+
+**Repro:** [`repro_paraxial_ignores_interaction_model.py`](repro_paraxial_ignores_interaction_model.py): a phase surface with f = 10 mm behind a stop, f2 -inf, exit pupil 18 mm in front of the image and not 50, wavefront 8.848 waves peak to valley and not 9.052. No PR: the sign and the way to fix it are the maintainer's choice.
 
 ## 46. The Zemax reader ignores the pupil apodization (GFAC) — CONFIRMED, fixed on main
 
@@ -962,17 +971,17 @@ Also: the *Seidel coefficients, sizes* row fails because of the r^4 term (entry 
 
 **Fix:** raise `NotImplementedError` naming the surface and aperture type, and write no file; an `UnclippedAperture` blocks no rays and is still left out silently. An error rather than a warning because the file would be a different lens, and the writer already raises for a geometry it cannot write; the CODE V writer warns, so the maintainers may prefer that. [`patches/zemax_writer_unsupported_apertures.master.patch`](patches/zemax_writer_unsupported_apertures.master.patch) (with tests; against `master` ac229d06) and [`.0.6.3.patch`](patches/zemax_writer_unsupported_apertures.0.6.3.patch).
 
-## 50. `EvenAsphere` warns "invalid value encountered in sqrt" for rays that miss it — CONFIRMED (cause located)
+## 50. Aspheres warn "invalid value encountered in sqrt" for rays that miss them — CONFIRMED (cause located)
 
 **Tracked in:** [#223](https://github.com/raycrafter-optical-design/evaluation/issues/223).
 
-**Upstream:** not filed. Nothing found on 2026-12-22 (searched "invalid value encountered in sqrt", "EvenAsphere warning", "_base_terms"). Same on 0.6.3 and 0.7.0; `master` f7caec88 still has the bare root.
+**Upstream:** not filed; an issue and a PR are ready (second reading done 2026-12-25). Nothing found on 2026-12-25 (searched "invalid value encountered in sqrt", "RuntimeWarning", "RuntimeWarning sqrt asphere", "EvenAsphere warning", "odd asphere warning", "missed ray warning", "_base_terms"). Same on 0.7.1 and `master` 2c59d383.
 
-**File:** `optiland/geometries/even_asphere.py`, `EvenAsphere._base_terms`: `be.sqrt(1 - (1 + k) r**2 / R**2)` of a negative number for a ray beyond the base conic.
+**File:** `optiland/geometries/newton_raphson.py`, `_solve_distance_primal`: the iteration takes the sag beyond the base conic, the square root of a negative number (`EvenAsphere._base_terms`, and the same line in the odd asphere and the polynomial).
 
-**Symptom:** a `RuntimeWarning` on every trace in which a ray misses an even asphere. The rays are rightly lost (NaN); only the warning is wrong, and `StandardGeometry` stays quiet for the same rays and conic. On 0.7.0 a plain `Optic.trace` takes the compiled trace plan and does not warn; any trace on the Python path (a surface or geometry subclass, as in RayCrafter) does. RayCrafter quietens it with `_QuietEvenAsphere` (its `optiland_fix.md`).
+**Symptom:** a `RuntimeWarning` on a NumPy trace in which a ray misses an odd asphere, or a polynomial, Chebyshev or Zernike surface. An even asphere is quiet in a trace through the compiled plan (0.7.0 on), and warns once another surface keeps the trace off it, as in RayCrafter. The rays are rightly lost (NaN); only the warning is wrong, and a sphere is quiet. RayCrafter quietens it with `_QuietEvenAsphere` (its `optiland_fix.md`); with the patch its test passes without that class.
 
-**Repro:** [`repro_even_asphere_sqrt_warning.py`](repro_even_asphere_sqrt_warning.py). Fix: take the root under `np.errstate(invalid="ignore")` on the NumPy backend.
+**Repro:** [`repro_even_asphere_sqrt_warning.py`](repro_even_asphere_sqrt_warning.py). **Fix:** the iteration under `be.errstate(invalid="ignore")`, one place for all these surfaces: [`newton_missed_ray_warning.master.patch`](patches/newton_missed_ray_warning.master.patch), [`.0.7.1.patch`](patches/newton_missed_ray_warning.0.7.1.patch).
 
 ## 51. The Zemax reader misreads a legacy `WAVL` line — CONFIRMED, fixed in 0.7.0
 
@@ -992,13 +1001,15 @@ Also: the *Seidel coefficients, sizes* row fails because of the r^4 term (entry 
 
 **Tracked in:** [#259](https://github.com/raycrafter-optical-design/evaluation/issues/259) (the issue to file is drafted there); the Zemax evidence is [#244](https://github.com/raycrafter-optical-design/evaluation/issues/244).
 
-**Upstream:** not filed; no duplicate found (searched 2026-12-23: "float by stop size", "FloatByStopStrategy", "clear aperture stop aiming", open and closed). Related, closed: [#1303](https://github.com/optiland/optiland/issues/1303) (whose fix kept the stop's own aperture first) and [#928](https://github.com/optiland/optiland/issues/928) (the reader's floating-stop pupil). Still so on `main` a20e313.
+**Upstream:** not filed. The issue to file is ready in #259 (second reading done 2026-12-25); no PR until the maintainer agrees. No duplicate found (issues, PRs and discussions, searched again 2026-12-25). Related, closed: [#1303](https://github.com/optiland/optiland/issues/1303) (whose fix kept the stop's own aperture first), [#928](https://github.com/optiland/optiland/issues/928) (the reader's floating-stop pupil) and [#1479](https://github.com/optiland/optiland/pull/1479), where the maintainer wrote on 2026-12-24, about an offset aperture, that an aperture on a surface should only define where rays may pass and should not move the pupil. Still so on `master` 2c59d383.
 
 **File:** `FloatByStopStrategy.calculate_stop_radius` returns the stop surface's physical aperture (`r_max`, or the mean of `x_max` and `y_max`) before half the aperture value.
 
 **Symptom:** with a floating stop whose clear aperture is not its semi-diameter, the paraxial pupil uses the stop diameter but the real rays fill the clear aperture. Zemax (OpticStudio 24.1.3, the probes `floating_stop_diam5_clap12p7` and `floating_stop_diam12p7_clap5`) fills the semi-diameter, and the clear aperture only clips: with DIAM 5 under CLAP 12.7 Optiland's on-axis marginal ray lands at -1.0712 mm at the image, Zemax's at -0.1820 mm; with DIAM 12.7 over CLAP 5 no ray is stopped, where Zemax's clear aperture stops 408 of 469. RayCrafter's import fills the stop to `DIAM` itself (raycrafter #557). No scored evaluation row.
 
-**Repro:** [`repro_floating_stop_clear_aperture.py`](repro_floating_stop_clear_aperture.py): prints 12.7000 and 2.5000 mm at the stop where Zemax gives 5.0000. Fix: for a floating stop, return half the aperture value; the physical aperture still clips in the trace.
+**Repro:** [`repro_floating_stop_clear_aperture.py`](repro_floating_stop_clear_aperture.py), the first two Zemax files built by hand: the real aimers reach 12.700 and 5.000 mm on the stop, where Zemax's rays reach 5.000 and 12.700 mm. A third Zemax file, with the stop on the lens's back (`floating_stop_back_face_diam5_clap12p7`), gives the same answer.
+
+**Fix (tried on `master` 2c59d383):** for a floating stop, return half the aperture value whatever aperture the stop has. Both aimers then give every ray of the three files within 2e-7 mm of Zemax's at the image, and the same number stopped (0, 408 and 0 of 469). Five of Optiland's tests hold the present rule. Only circular apertures were checked in Zemax.
 
 ## 53. The Seidel coefficients of an ideal lens are not 0 — CONFIRMED against Zemax, cause located
 
@@ -1016,11 +1027,13 @@ Also: the *Seidel coefficients, sizes* row fails because of the r^4 term (entry 
 
 **Tracked in:** [#286](https://github.com/raycrafter-optical-design/evaluation/issues/286) (the issue to file is drafted there); the Zemax evidence is [#234](https://github.com/raycrafter-optical-design/evaluation/issues/234).
 
-**Upstream:** not filed; no duplicate found (searched 2026-12-24: "off-axis parabola", "OAP", "exit pupil decenter", "exit pupil off-axis", "exit pupil decentered", "exit_pupil_point_gcs", "XPL", open and closed). Related, not the same: [#329](https://github.com/optiland/optiland/issues/329), [#1210](https://github.com/optiland/optiland/issues/1210), [#1110](https://github.com/optiland/optiland/issues/1110), [#984](https://github.com/optiland/optiland/issues/984). Still so on `main` 5618a7f (0.7.1.post28). The fix is upstream's choice, so no PR is offered.
+**Upstream:** not filed; no duplicate found (searched 2026-12-24: "off-axis parabola", "OAP", "exit pupil decenter", "exit pupil off-axis", "exit pupil decentered", "exit_pupil_point_gcs", "XPL", open and closed). Related, not the same: [#329](https://github.com/optiland/optiland/issues/329), [#1210](https://github.com/optiland/optiland/issues/1210), [#1110](https://github.com/optiland/optiland/issues/1110), [#984](https://github.com/optiland/optiland/issues/984). Still so on `master` 2c59d383.
+
+**A documented limit, and Optiland warns of it** (found 2026-12-25; our reproduction had silenced warnings): every paraxial call here gives a `ParaxialDomainWarning` that the decentre is ignored, as `docs/developers_guide/folded_systems.rst` says, and [optiland#865](https://github.com/optiland/optiland/issues/865) (open) plans pupils from a real reference ray.
 
 **Symptom:** for an off-axis (decentred) parabola, `paraxial.XPL()`, `XPD()` and `exit_pupil_point_gcs()` are those of the parent surface on its own axis (other decentred surfaces were not tried). On a 90 degree off-axis parabola (parent focal length F, beam D) they give the exit pupil F from the image and D across, at the decentred vertex, off the image-space axial ray. OpticStudio gives 4F/3 and 2D/3 (Thorlabs MPD129-G01: 33.8667 mm, 15.2383 mm), where Optiland's own real chief rays cross the axis too. So the reference sphere of `Wavefront` is not centred where the rays converge: 0.41 / 0.48 waves of OPD at 1 degree on MPD129 / MPD269 against Zemax's rays, 4e-6 / 5e-6 with the exit pupil put at OpticStudio's position. The rows "Focal length, f-number, exit pupil" of thorlabs_oap_MPD129-G01 and thorlabs_oap_MPD269-G01 fail on it; their fields are now small enough (0.006 to 0.012 degree) that the OPD does not show it. RayCrafter takes its exit pupil from a real chief ray (`overlays.exit_pupil_distance_mm`), as Zemax does; nothing to remove there when Optiland changes.
 
-**Repro:** [`repro_oap_exit_pupil.py`](repro_oap_exit_pupil.py) (a made-up OAP, F = 25.4 mm; 0.7.1 and `main` 5618a7f give the same): exit pupil 25.4000 mm away and 22.8600 mm across, where the real chief ray crosses the axis 33.8658 mm before the image; moving the exit pupil there changes the OPD at 1 degree by 0.405 waves.
+**Repro:** [`repro_oap_exit_pupil.py`](repro_oap_exit_pupil.py) (a made-up OAP, F = 25.4 mm; 0.7.1 and `master` 2c59d383 give the same): exit pupil 25.4000 mm away and 22.8600 mm across, where the real chief ray crosses the axis 33.8658 mm before the image; moving the exit pupil there changes the OPD at 1 degree by 0.405 waves at most, and its RMS from 16.713 to 16.718 waves.
 
 ## 55. `Distortion` behind a fold: the near-axis probe that sets the plate scale is lost in rounding — CONFIRMED against Zemax, cause located
 
@@ -1032,15 +1045,23 @@ Also: the *Seidel coefficients, sizes* row fails because of the r^4 term (entry 
 
 **Repro:** [`repro_distortion_after_fold.py`](repro_distortion_after_fold.py) (an ideal lens, f = 12.5 mm, the fold 5000 mm from the origin; 0.7.1 and `master` 2c59d383 give the same): -0.0516 % at 5 degrees behind the fold, where it should be 0 (and 0.0516 % as `GridDistortion`'s largest); 0.0000 % unfolded, and 0.0001 % with the probe at 1e-7. Fix: a larger default probe (1e-6 to 1e-5 of the field: its third-order error is then below 1e-10 of the distortion), or one scaled to the image's distance from the origin. A larger probe alone moves the rounding to `Distortion`'s first sample, at normalised field 1e-10 (`linspace(1e-10, 1, num_points)`): with the probe at 1e-5 that sample reads +0.0516 % behind the fold, so it would need the same change. Reproduced independently 2026-12-25 (review of PR #310) with a different script: same -0.051573 %.
 
-## 56. The Zemax reader turns a coordinate break's tilts in the wrong order — CONFIRMED in Zemax, cause located
+## 56. Coordinate breaks are not read or written in Zemax's order of tilts and decenters — CONFIRMED in Zemax, cause located
 
-**Tracked in:** [#202](https://github.com/raycrafter-optical-design/evaluation/issues/202) (the issue to file is drafted there).
+**Tracked in:** [#202](https://github.com/raycrafter-optical-design/evaluation/issues/202) (the issue to file and the pull request are drafted there).
 
-**Upstream:** not filed; no duplicate found (searched 2026-12-16 and 2026-12-25). The drafted diff was made on `master` ba55d86a and no longer applies on 2c59d383: it must be made again before filing.
+**Upstream:** not filed; no duplicate found (searched 2026-12-16 and 2026-12-25). A patch is ready: [`patches/zemax_break_order.master.patch`](patches/zemax_break_order.master.patch) (made on `master` 2c59d383) and [`.0.7.1.patch`](patches/zemax_break_order.0.7.1.patch).
 
-**Symptom:** the reader gives a `COORDBRK`'s three tilts to `CoordinateSystem`, which turns by Rz.Ry.Rx. Zemax turns by Rx.Ry.Rz (`designs/from_zemax/coordbrk_tilt_order`, to 6e-16). They agree if only one tilt is not zero. A break tilted about two axes puts everything after it on the wrong axes, with no warning.
+**Symptom:** with order flag (`PARM 6`) 0, Zemax decenters, then tilts by Rx.Ry.Rz; otherwise it tilts by Rz.Ry.Rx, then decenters (User's Manual, "The order flag"). The reader gives the three tilts to `CoordinateSystem`, which is Rz.Ry.Rx, and ignores the flag; the writer writes those angles as order-0 tilts and closes with their negatives, also at order 0. A break of order 0 tilted about two axes puts everything after it on the wrong axes, with no warning. Single tilts of order 0 are not affected.
 
-**Repro:** [`repro_zemax_break_tilt_order.py`](repro_zemax_break_tilt_order.py), the same on 0.7.1 and `master` 2c59d383: a collimating off-axis parabola with tilts -90, -90 gives NaN, and a focusing one turned 45 degrees misses its focus by 1.2e5 µm. Built through Optiland's API both are right.
+**Checked in Zemax (2026-12-25, twice, with separate scripts):**
+- Flag 0: 41 of our Zemax outputs hold global matrices (`surfaces.csv`) for a file with breaks. `master` is wrong on four (`oap_collimating_90deg`, both parabolic scan engines, `coordbrk_tilt_order`; 98 to 610 mm) and the patched reader agrees on all (3e-13 mm, axes to 6e-16).
+- Flag 1, tilts: `cylinder_crossed_pair/perturbed/lens2_all.zmx` brings a lens back with a break of -1, 0, 3 degrees at flag 1. Rz.Ry.Rx gives Zemax's 662 rays at the image to 1.1e-11 mm; Rx.Ry.Rz is 0.033 mm off, and so is `master`.
+- Flag 1, decenter after the tilts: the first probe of `parabolic_scan_engine` (`probes/pse_from_the_face.zmx`, 100 mm and 90 degrees at flag 1): Zemax's chief ray meets the paraboloid at y = 100 mm; decentered first it would miss it.
+- Not run in Zemax: a flag-1 break with both a decenter and several tilts, and `SCBD` order 1.
+
+**Repro:** [`repro_zemax_break_tilt_order.py`](repro_zemax_break_tilt_order.py), the same on 0.7.1 and `master` 2c59d383: a collimating off-axis parabola with tilts -90, -90 gives NaN, a focusing one turned 45 degrees misses its focus by 1.2e5 µm, the way back with order flag 1 does not return, and a saved tilted surface has the wrong axes in Zemax.
+
+**Also seen, a separate fault, not in the patch:** the writer saves the surfaces behind a tilted one in the wrong place, for a single tilt too. It writes the thickness on the tilted surface, before the return break, so Zemax takes it along the tilted axis (10 mm behind a 0.3 rad tilt: 2.96 mm sideways and 0.45 mm short), and it does not use the surface's `z`. A file with breaks loads with every thickness 0 and its positions in `z`, so saving it again puts all its surfaces at one z: none of 30 such files came back from a save and load, on `master` or with the patch. The fix is to write each surface's position from its coordinate system, with the thickness on the return break. It saves no design of ours: RayCrafter writes its own breaks.
 
 ## Meanings that differ from Zemax's (not bugs), found with the TWINKLE designs
 

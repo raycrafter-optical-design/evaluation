@@ -1,0 +1,213 @@
+diff --git a/docs/zemax_import.rst b/docs/zemax_import.rst
+index fc1fce70..d0da1e89 100644
+--- a/docs/zemax_import.rst
++++ b/docs/zemax_import.rst
+@@ -111,6 +111,13 @@ Export
+ saved file reloads to the same glasses. A ``Material`` created without a reference exports the glass catalog
+ it resolved to.
+ 
++Any other material is written as a model glass, ``GLAS ___BLANK 1 0 nd Vd
++dPgF``. ``AbbeMaterial`` and ``ModelMaterial`` are written with the nd, Vd and
++dPgF they were built from, and other materials with their d-line nd and Vd (0
++without dispersion) and dPgF = 0. The line has no field for a
++``ModelMaterial``'s infrared anchor (``P_ref``, ``lambda_ref``), and the
++importer does not use dPgF yet.
++
+ A surface aperture with no Zemax record, such as a ``PolygonAperture`` or the
+ union of a disc and a rectangle, raises ``NotImplementedError`` and no file is
+ written.
+diff --git a/optiland/fileio/zemax/writer/encoder.py b/optiland/fileio/zemax/writer/encoder.py
+index 6f6ce7fa..98b68ca8 100644
+--- a/optiland/fileio/zemax/writer/encoder.py
++++ b/optiland/fileio/zemax/writer/encoder.py
+@@ -341,9 +341,10 @@ class ZemaxFileEncoder:
+         name = glas.get("name", "")
+         if name == "MIRROR":
+             return "  GLAS MIRROR 0 0 0 0 0 0 0 0 0 0"
+-        if name == "MODEL" and "n" in glas and "V" in glas:
+-            # MODEL glass
+-            return f"  GLAS MODEL 1 0 {_fmt(glas['n'])} {_fmt(glas['V'])} 0 0 0 0 0 0"
++        if name == "___BLANK":
++            # Model glass: OpticStudio's name for it, then nd, Vd and dPgF.
++            values = _fmt_vals([glas["n"], glas["V"], glas.get("dPgF", 0.0)])
++            return f"  GLAS ___BLANK 1 0 {values} 0 0 0 0 0"
+         if "n" in glas and "V" in glas:
+             # Catalog glass: record Nd/Vd so an ambiguous name (present in
+             # multiple GCAT catalogs) can be disambiguated on reload.
+diff --git a/optiland/fileio/zemax/writer/formatter.py b/optiland/fileio/zemax/writer/formatter.py
+index 608ac466..fecb5b67 100644
+--- a/optiland/fileio/zemax/writer/formatter.py
++++ b/optiland/fileio/zemax/writer/formatter.py
+@@ -27,9 +27,12 @@ from optiland.fileio.zemax.surfaces import (
+     CoordinateBreakSurfaceHandler,
+     get_handler_for_optiland_type,
+ )
++from optiland.materials.abbe import AbbeMaterial
+ from optiland.materials.agf import AGFMaterial
++from optiland.materials.base import BaseMaterial
+ from optiland.materials.data import DataMaterial
+ from optiland.materials.material import Material
++from optiland.materials.model_material import ModelMaterial
+ 
+ if TYPE_CHECKING:
+     from optiland.optic import Optic
+@@ -63,6 +66,31 @@ _GEOM_STR_TO_TYPE: dict[str, str] = {
+ }
+ 
+ 
++def _model_glass_values(mat: BaseMaterial) -> tuple[float, float, float]:
++    """Return the three numbers that describe a material as a Zemax model glass.
++
++    Args:
++        mat: A material with no catalog entry.
++
++    Returns:
++        The d-line index, the d-line Abbe number and dPgF. ``ModelMaterial`` and
++        ``AbbeMaterial`` are built from these numbers, so theirs are returned as
++        stored; a ``ModelMaterial``'s infrared anchor (``P_ref``, ``lambda_ref``)
++        has no field on the line and is not written. For any other material nd and
++        Vd come from its dispersion (Vd is 0 if it has none, which OpticStudio
++        reads as a constant index) and dPgF is 0.
++    """
++    if isinstance(mat, ModelMaterial):
++        values = (mat.nd, mat.vd, mat.dPgf)
++    elif isinstance(mat, AbbeMaterial):
++        values = (mat.index, mat.abbe, 0.0)
++    else:
++        # The base method: AbbeMaterialE shadows ``abbe`` with its V_e.
++        values = (mat.n(ModelMaterial.D_LINE), BaseMaterial.abbe(mat), 0.0)
++    nd, vd, dpgf = (float(be.atleast_1d(value)[0]) for value in values)
++    return nd, vd, dpgf
++
++
+ class OpticToZemaxConverter:
+     """Converts an Optic object to a ZemaxDataModel.
+ 
+@@ -362,7 +390,7 @@ class OpticToZemaxConverter:
+             return entry
+ 
+         # AbbeMaterial or any other material -> MODEL glass
+-        n_d, v_num = compute_abbe_number(mat, float(self._optic.primary_wavelength))
++        n_d, v_num, dpgf = _model_glass_values(mat)
+ 
+         mat_name = getattr(mat, "name", type(mat).__name__)
+         warnings.warn(
+@@ -372,4 +400,4 @@ class OpticToZemaxConverter:
+             UserWarning,
+             stacklevel=4,
+         )
+-        return {"name": "MODEL", "n": n_d, "V": v_num}
++        return {"name": "___BLANK", "n": n_d, "V": v_num, "dPgF": dpgf}
+diff --git a/tests/test_fileio/test_zemax_writer.py b/tests/test_fileio/test_zemax_writer.py
+index b203fc94..5f037473 100644
+--- a/tests/test_fileio/test_zemax_writer.py
++++ b/tests/test_fileio/test_zemax_writer.py
+@@ -17,6 +17,13 @@ import pytest
+ import optiland.backend as be
+ from optiland.fileio import load_zemax_file, save_zemax_file
+ from optiland.fileio.zemax.writer.formatter import OpticToZemaxConverter
++from optiland.materials import (
++    AbbeMaterial,
++    AbbeMaterialE,
++    IdealMaterial,
++    ModelMaterial,
++)
++from optiland.materials.base import BaseMaterial
+ from optiland.optic import Optic
+ from optiland.physical_apertures import OffsetRadialAperture
+ from tests.utils import assert_allclose
+@@ -478,7 +485,7 @@ class TestOpticToZemaxConverterExtended:
+         conv = OpticToZemaxConverter(optic)
+         with pytest.warns(UserWarning, match="writing as MODEL glass"):
+             model = conv.convert()
+-        assert model.surfaces[1]["GLAS"]["name"] == "MODEL"
++        assert model.surfaces[1]["GLAS"]["name"] == "___BLANK"
+ 
+     def test_is_air_ideal(self):
+         from optiland.fileio.common import is_air
+@@ -517,15 +524,80 @@ class TestGlasEncoding:
+         from optiland.fileio.zemax.model import ZemaxDataModel
+ 
+         encoder = ZemaxFileEncoder(ZemaxDataModel())
+-        glas = {"name": "MODEL", "n": 1.5, "V": 50.0}
++        glas = {"name": "___BLANK", "n": 1.5, "V": 50.0, "dPgF": -0.001}
+         res = encoder._encode_glas(glas)
+         # Compare parsed values rather than the rendered text, so the assertion
+         # survives a change to the formatter's digit count.
+         tokens = res.split()
+-        assert tokens[:4] == ["GLAS", "MODEL", "1", "0"]
+-        assert float(tokens[4]) == 1.5
+-        assert float(tokens[5]) == 50.0
+-        assert tokens[6:] == ["0"] * 6
++        assert tokens[:4] == ["GLAS", "___BLANK", "1", "0"]
++        assert [float(token) for token in tokens[4:7]] == [1.5, 50.0, -0.001]
++        assert tokens[7:] == ["0"] * 5
++
++
++class TestModelGlass:
++    """A model glass is written as ``___BLANK`` with its d-line nd, Vd and dPgF,
++    whatever the primary wavelength."""
++
++    @staticmethod
++    def _save_and_reload(material, tmp_path, primary=1.064):
++        """Save a singlet; return the numbers on its GLAS line and the glass read."""
++        optic = Optic()
++        optic.surfaces.add(index=0, thickness=be.inf)
++        optic.surfaces.add(
++            index=1, radius=50.0, thickness=5.0, material=material, is_stop=True
++        )
++        optic.surfaces.add(index=2, radius=-50.0, thickness=45.0)
++        optic.surfaces.add(index=3)
++        optic.set_aperture("EPD", 5.0)
++        optic.fields.set_type("angle")
++        optic.fields.add(y=0.0)
++        optic.wavelengths.add(primary, is_primary=True)
++
++        out = tmp_path / "model.zmx"
++        with pytest.warns(UserWarning, match="MODEL glass"):
++            save_zemax_file(optic, str(out))
++        lines = out.read_text(encoding="utf-16").splitlines()
++        tokens = next(line.split() for line in lines if "GLAS" in line)
++        assert tokens[:4] == ["GLAS", "___BLANK", "1", "0"]
++        numbers = [float(token) for token in tokens[4:7]]
++        return numbers, load_zemax_file(str(out)).surfaces[1].material_post
++
++    # 1.064 um is outside the polynomial model's range.
++    @pytest.mark.parametrize("primary", [0.48613, 1.064])
++    @pytest.mark.parametrize("model", ["polynomial", "buchdahl"])
++    def test_abbe_material_numbers(self, model, primary, tmp_path, set_test_backend):
++        material = AbbeMaterial(1.56, 64.17, model=model)
++        numbers, reloaded = self._save_and_reload(material, tmp_path, primary)
++
++        assert_allclose(numbers, [1.56, 64.17, 0.0])
++        assert_allclose(reloaded.index, 1.56)
++        assert_allclose(reloaded.abbe, 64.17)
++
++    def test_model_material_keeps_partial_dispersion(self, tmp_path, set_test_backend):
++        material = ModelMaterial(nd=1.56, vd=64.17, dPgF=-0.0009)
++        numbers, reloaded = self._save_and_reload(material, tmp_path)
++
++        assert_allclose(numbers, [1.56, 64.17, -0.0009])
++        assert_allclose(reloaded.index, 1.56)
++        assert_allclose(reloaded.abbe, 64.17)
++
++    def test_e_line_material_gets_d_line_numbers(self, tmp_path, set_test_backend):
++        material = AbbeMaterialE(1.56, 64.0)
++        numbers, reloaded = self._save_and_reload(material, tmp_path)
++
++        n_d = material.n(0.5875618)
++        v_d = BaseMaterial.abbe(material)
++        assert_allclose(numbers[0], n_d)
++        assert_allclose(numbers[1], v_d)
++        assert_allclose(reloaded.n(0.5875618), n_d)
++        assert_allclose(reloaded.abbe, v_d)
++
++    def test_no_dispersion_is_written_with_vd_zero(self, tmp_path, set_test_backend):
++        numbers, reloaded = self._save_and_reload(IdealMaterial(1.6), tmp_path)
++
++        assert_allclose(numbers, [1.6, 0.0, 0.0])
++        assert isinstance(reloaded, IdealMaterial)
++        assert_allclose(reloaded.index, 1.6)
+ 
+ 
+ # ---------------------------------------------------------------------------

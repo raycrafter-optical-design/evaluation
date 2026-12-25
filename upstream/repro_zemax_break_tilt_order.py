@@ -1,9 +1,13 @@
-"""Optiland's ZMX reader turns a COORDBRK's tilts in the wrong order.
+"""Optiland's ZMX reader and writer do not follow a COORDBRK's order of tilts and decenters.
 
-Zemax applies a coordinate break's tilts (order flag 0) about X, then the new Y, then the new
-Z: the axes turn by Rx @ Ry @ Rz. Optiland's CoordinateSystem turns by Rz @ Ry @ Rx, and the
-reader (ZemaxToOpticConverter._consume_coordinate_break) passes the file's three tilts to it
-as they are. The two agree only when at most one tilt is non-zero.
+With order flag (PARM 6) 0, Zemax decenters, then tilts about X, the new Y and the new Z:
+the axes turn by Rx @ Ry @ Rz. With any other value it tilts about Z, the new Y and the new
+X, then decenters (OpticStudio User's Manual, "The order flag"). Optiland's CoordinateSystem
+turns by Rz @ Ry @ Rx. The reader (ZemaxToOpticConverter._consume_coordinate_break) passes
+the file's three tilts to it as they are and ignores the flag, and the writer
+(OpticToZemaxConverter) writes CoordinateSystem's angles as order-0 tilts, both in front of a
+tilted surface and, negated, behind it. The two orders agree only when at most one tilt is
+non-zero.
 
 Two off-axis parabolas (a conic -1 mirror, in axes moved to its vertex) are written as .zmx
 text and read with optiland.fileio.load_zemax_file. Each is also built with Optiland's Python
@@ -17,7 +21,7 @@ from importlib.metadata import version
 from pathlib import Path
 
 import numpy as np
-from optiland.fileio import load_zemax_file
+from optiland.fileio import load_zemax_file, save_zemax_file
 from optiland.optic import Optic
 from optiland.rays import RealRays
 from scipy.spatial.transform import Rotation
@@ -164,6 +168,73 @@ def trace(optic, start, direction):
     return hits, out
 
 
+def return_break_residual():
+    """A break of order 0 and then its negated values with order flag 1 undo each other.
+    Return how far the image surface's frame is from the global one."""
+    values = (1.0, 2.0, 30.0, 40.0, 50.0)
+
+    def block(number, lines):
+        return "\n".join([f"SURF {number}", *lines]) + "\n"
+
+    def coordinate_break(parameters):
+        lines = [f"  PARM {n} {value}" for n, value in enumerate(parameters, 1)]
+        return ["  TYPE COORDBRK", *lines, "  DISZ 0.0"]
+
+    plane = ["  TYPE STANDARD", "  CURV 0.0", "  DISZ 0.0"]
+    text = HEADER + "".join(
+        [
+            block(0, plane),
+            block(1, coordinate_break((*values, 0))),
+            block(2, coordinate_break((*(-value for value in values), 1))),
+            block(3, plane),
+        ]
+    )
+    origin, axes = read_zmx(text).surfaces[-1].geometry.cs.get_effective_transform()
+    return np.abs(np.asarray(origin)).max(), np.abs(np.asarray(axes) - np.eye(3)).max()
+
+
+def zemax_turn(tilts_deg, order_flag):
+    """The turn Zemax gives the axes for a break's tilts and order flag."""
+    if order_flag == 0:
+        return turn(tilts_deg)
+    return Rotation.from_euler("ZYX", tilts_deg[::-1], degrees=True).as_matrix()
+
+
+def written_turns():
+    """Save a surface tilted about three axes and apply Zemax's rules to the file's breaks.
+    Return how far Zemax's axes are from Optiland's at the surface and behind it."""
+    angles = (0.3, 0.4, 0.2)  # radians, CoordinateSystem's rx, ry, rz
+    optic = Optic()
+    optic.surfaces.add(index=0, thickness=np.inf)
+    optic.surfaces.add(index=1, thickness=5.0, is_stop=True)
+    optic.surfaces.add(index=2, thickness=0.0, rx=angles[0], ry=angles[1], rz=angles[2])
+    optic.surfaces.add(index=3)
+    optic.set_aperture("EPD", 2.0)
+    optic.fields.set_type("angle")
+    optic.fields.add(y=0.0)
+    optic.wavelengths.add(0.55, is_primary=True)
+    with tempfile.TemporaryDirectory() as folder:
+        path = Path(folder) / "tilted.zmx"
+        with warnings.catch_warnings():
+            warnings.simplefilter("ignore")
+            save_zemax_file(optic, str(path))
+        data = path.read_bytes()
+    text = data.decode("utf-16" if data[:2] in (b"\xff\xfe", b"\xfe\xff") else "utf-8")
+    breaks = []
+    for block in text.split("SURF ")[1:]:
+        if "COORDBRK" not in block:
+            continue
+        parameters = dict.fromkeys(range(1, 7), 0.0)  # a zero PARM is not written
+        for line in block.splitlines():
+            words = line.split()
+            if words[:1] == ["PARM"]:
+                parameters[int(words[1])] = float(words[2])
+        breaks.append(zemax_turn([parameters[n] for n in (3, 4, 5)], parameters[6]))
+    wanted = Rotation.from_euler("xyz", angles).as_matrix()
+    in_front, behind = breaks
+    return np.abs(in_front - wanted).max(), np.abs(in_front @ behind - np.eye(3)).max()
+
+
 def axes_from(z_axis, x_hint):
     """Right-handed axes with the given z; x as near x_hint as possible."""
     z_axis = np.asarray(z_axis, float) / np.linalg.norm(z_axis)
@@ -247,3 +318,15 @@ if __name__ == "__main__":
             hits, _ = trace(optic, start, direction)
             rms_um = 1000 * np.sqrt(np.mean(np.sum((hits - focus) ** 2, axis=1)))
             print(f"    {label:<14} RMS distance of the hits from the focus: {rms_um:.4g} um")
+
+    # ----- Case 3: the order flag. The way back from a compound break -----------------------
+    print("\nCase 3: break (1, 2; 30, 40, 50 deg), then its negated values with order flag 1")
+    position, axes = return_break_residual()
+    print(f"    reader (.zmx)  left over: position {position:.2e} mm, axes {axes:.2e}")
+
+    # ----- Case 4: the writer ---------------------------------------------------------------
+    print("\nCase 4: save a surface tilted about three axes, apply Zemax's order to the file")
+    at_surface, behind = written_turns()
+    print(
+        f"    writer (.zmx)  axes wrong by {at_surface:.2e} at the surface, {behind:.2e} behind it"
+    )
