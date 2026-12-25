@@ -2,8 +2,8 @@
 
 What Zemax is asked for and why. The settings are in `zemax_analyses.json`. A person runs
 `evaluation_tools/from_zemax/make_zemax_reference.py` (`RUN_ZEMAX.md` beside it), which writes
-`Zemax_reference_output/`. For the new boxes, `evaluation_tools/blackbox/run_new_boxes.py` runs
-every Zemax step in one command.
+`Zemax_reference_output/`. `evaluation_tools/from_zemax/run_zemax_session.py` runs
+every Zemax step that is waiting in one command.
 
 ## The design
 
@@ -44,7 +44,12 @@ too (`image_simulation`, evaluation #176).
   comparison reads a 0 there as a failed operand, not a value, and at 20 deg uses Zemax's own
   traced rays instead. Its RMS spot against focus came out empty. Not to be re-run.
 - **No cross-section picture.** `save_zemax_layouts.py` exported none (`Zemax_layouts/layouts.json`
-  lists no view); the cause is not known. It needs the Zemax PC and does not hold up the page.
+  lists no view); the cause is not known. It failed with the scan mirrors (first run) and without
+  them (second run, one field on the axis). The next session tries, each on the file loaded afresh:
+  the Cross-Section of the file as authored; of the unfolded file with the fields above, then with
+  its own one field; and the 3D layout from the side, as authored and unfolded. `layouts.json`
+  records each outcome with Zemax's message. A picture of the unfolded file is named `_unfolded`,
+  and the page says so.
 
 ## Relative illumination ([evaluation #194](https://github.com/raycrafter-optical-design/evaluation/issues/194))
 

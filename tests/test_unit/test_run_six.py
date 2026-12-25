@@ -134,11 +134,11 @@ def test_black_boxes_without_a_layout_are_listed_too(tmp_path):
     assert zemax_settings.designs_without_layouts([boxes]) == ["box_b"]
 
 
-def test_a_black_box_gets_zemax_s_2d_layout_and_a_folded_design_its_3d_views():
+def test_a_black_box_is_drawn_by_zemax_s_2d_layout_first():
     from evaluation_tools.from_zemax import save_zemax_layouts
 
-    assert list(save_zemax_layouts.views_of({"zar": "vendor/lens.zar"})) == ["cross_section"]
-    assert list(save_zemax_layouts.views_of({"zmx": "fold.zmx"})) == list(save_zemax_layouts.VIEWS)
+    attempts = save_zemax_layouts.box_attempts({"zar": "vendor/lens.zar"})
+    assert [each.name for each in attempts] == ["cross_section", "side_view_3d"]
     assert {"SL50-2P2", "LSM54-850", "LSM04-BB"} <= set(save_zemax_layouts.default_designs())
 
 

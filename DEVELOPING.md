@@ -150,6 +150,8 @@ evaluation_tools/
     zemax_evaluation_plane.py  that run's dummy surface at an evaluation plane: the system cut off there, or analysed there (raycrafter #245)
     zemax_inserted_surfaces.py  lenses inserted behind a black box before the run (a box in a system, evaluation #34)
     zemax_replaced_glass.py  a glass of the vendor's file replaced by a model glass before the run (Cousa's SEAWATER by water)
+    run_zemax_session.py     every Zemax step that is waiting, in one command: boxes sampled, --pending, --only, pictures
+    zemax_wide_fields.py     rays at fields beyond a file's own (--only wide_fields), for the edge of a box's sampling
     save_zemax_layouts.py    pictures of Zemax's layout (3D, or 2D for a black box), by a person on the Zemax PC
     zemax_reference.py       reads that run
     huygens_trust.py         whether a Huygens MTF's grid (window, frequency step) is fine enough to score (#86)
@@ -267,9 +269,9 @@ evaluation_tools/
     transmission_probe.py    the `--transmission` steps: polarised and unpolarised intensity through the box, with controls
     reference_overlap.py     two Zemax runs of a lens compared at the field they share (Cousa_wide_field against Cousa at 3 deg)
     pupil.py                 a file's entrance pupil: a diameter, or Float By Stop Size (Cousa)
-    sample_blackbox.py       on the Zemax PC: rays through the forward boxes, for fitting (#31); Cousa in two bands, 0.40 to 1.30 um, to 7 deg
+    sample_blackbox.py       on the Zemax PC: rays through the forward boxes, for fitting (#31); Cousa in two bands, 0.40 to 1.30 um
+    sampling_domain.py       how far each box is sampled (field, pupil, rays), and whether its samples are of that
     prepare_box.py           before sampling: mirrors between stop and box removed (FTH100-1064), height fields made angles (TL200-2P2)
-    run_new_boxes.py         on the Zemax PC: every Zemax step for TL200-2P2 and FTH100-1064, one command
     ray_transfer.py          the surrogate: ray-transfer and clipping polynomials (#29)
     surrogate_file.py        the surrogate file, written and read (#30); format in FORMAT.md
     fit_blackbox.py          fits the samples (merging band runs), writes the surrogate file, reports the error and PASS or FAIL
