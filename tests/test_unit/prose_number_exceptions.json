@@ -243,5 +243,11 @@
   "0.095": "RayCrafter's Strehl ratio at 2 deg since raycrafter #580 (its handoff: 0.0949)",
   "0.0024": "RayCrafter's MTF at 2 deg against the MTF worked out from Zemax's own rays with the light conserved (independent review of evaluation #266); no analysis file holds it",
   "0.0165": "Zemax's Huygens MTF at 2 deg against the MTF worked out from Zemax's own rays with the light conserved (independent review of evaluation #266); no analysis file holds it"
+ },
+ "double_pass_relay_1300nm": {
+  "331": "the rays Zemax traced in each configuration (rays_at_image.csv)",
+  "1e-6": "mm, the largest distance between RayCrafter's and Zemax's rays at the image, both configurations (evaluation #5)",
+  "3.76": "mm, twice the largest ray height at the image in Zemax's run (own_fields_configurations/rays_at_image.csv: 1.8798 and 1.8036 mm)",
+  "3.61": "mm, twice the largest ray height at the image in Zemax's run (own_fields_configurations/rays_at_image.csv: 1.8798 and 1.8036 mm)"
  }
 }
