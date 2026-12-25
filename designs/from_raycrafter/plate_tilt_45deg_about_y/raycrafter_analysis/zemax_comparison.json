@@ -297,6 +297,7 @@
     "zemax": 0.113,
     "pixel_um": 0.442,
     "exit_pupil_position_mm": -101.4586287342837,
+    "zemax_converged_not_computed": "the OPD fans are not the same in every direction: not round the axis",
     "raycrafter": 0.11133422772681703,
     "raycrafter_peak": 0.1113549033263125,
     "raycrafter_equal_amplitude": 0.11134184888174554,
@@ -312,6 +313,10 @@
      "zemax": 198.47522216204214,
      "raycrafter": 200.47345888748472
     },
+    "zemax_curve": {
+     "read": "plotted series",
+     "why": "table only 1.47 times finer"
+    },
     "huygens": {
      "tangential": 0.0026792790956579604,
      "frequencies_compared": 100,
@@ -319,6 +324,10 @@
      "cutoff_per_mm": {
       "zemax": 200.3403701553049,
       "raycrafter": 200.47345888748472
+     },
+     "zemax_curve": {
+      "read": "plotted series",
+      "why": "table only 1.47 times finer"
      }
     },
     "zemax_fft_vs_huygens": {
@@ -354,6 +363,10 @@
      "zemax": 198.47522216204214,
      "raycrafter": 200.47345888748472
     },
+    "zemax_curve": {
+     "read": "plotted series",
+     "why": "table only 1.47 times finer"
+    },
     "huygens": {
      "tangential": 0.0026792790956579604,
      "frequencies_compared": 100,
@@ -361,6 +374,10 @@
      "cutoff_per_mm": {
       "zemax": 200.3403701553049,
       "raycrafter": 200.47345888748472
+     },
+     "zemax_curve": {
+      "read": "plotted series",
+      "why": "table only 1.47 times finer"
      }
     },
     "zemax_fft_vs_huygens": {

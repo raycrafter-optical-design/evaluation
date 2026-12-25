@@ -289,12 +289,20 @@
    "mtf": {
     "tangential": 0.008490020654618069,
     "frequencies_compared": 13,
-    "sagittal": 0.008490020654618097
+    "sagittal": 0.008490020654618097,
+    "zemax_curve": {
+     "read": "plotted series",
+     "why": "table only 1.67 times finer"
+    }
    },
    "all_wavelengths_mtf": {
     "tangential": 0.008490020654618069,
     "frequencies_compared": 13,
-    "sagittal": 0.008490020654618097
+    "sagittal": 0.008490020654618097,
+    "zemax_curve": {
+     "read": "plotted series",
+     "why": "table only 1.67 times finer"
+    }
    }
   },
   {
@@ -511,12 +519,20 @@
    "mtf": {
     "tangential": 0.006410479626379029,
     "frequencies_compared": 13,
-    "sagittal": 0.0076531148616598155
+    "sagittal": 0.0076531148616598155,
+    "zemax_curve": {
+     "read": "plotted series",
+     "why": "table only 1.67 times finer"
+    }
    },
    "all_wavelengths_mtf": {
     "tangential": 0.006410479626379029,
     "frequencies_compared": 13,
-    "sagittal": 0.0076531148616598155
+    "sagittal": 0.0076531148616598155,
+    "zemax_curve": {
+     "read": "plotted series",
+     "why": "table only 1.67 times finer"
+    }
    }
   },
   {
@@ -733,12 +749,20 @@
    "mtf": {
     "tangential": 0.0018784215552963834,
     "frequencies_compared": 13,
-    "sagittal": 0.005204297628707832
+    "sagittal": 0.005204297628707832,
+    "zemax_curve": {
+     "read": "plotted series",
+     "why": "table only 1.67 times finer"
+    }
    },
    "all_wavelengths_mtf": {
     "tangential": 0.0018784215552963834,
     "frequencies_compared": 13,
-    "sagittal": 0.005204297628707832
+    "sagittal": 0.005204297628707832,
+    "zemax_curve": {
+     "read": "plotted series",
+     "why": "table only 1.67 times finer"
+    }
    }
   },
   {
@@ -955,12 +979,20 @@
    "mtf": {
     "tangential": 0.00833389599685408,
     "frequencies_compared": 13,
-    "sagittal": 0.012773201640026627
+    "sagittal": 0.012773201640026627,
+    "zemax_curve": {
+     "read": "plotted series",
+     "why": "table only 1.67 times finer"
+    }
    },
    "all_wavelengths_mtf": {
     "tangential": 0.00833389599685408,
     "frequencies_compared": 13,
-    "sagittal": 0.012773201640026627
+    "sagittal": 0.012773201640026627,
+    "zemax_curve": {
+     "read": "plotted series",
+     "why": "table only 1.67 times finer"
+    }
    }
   }
  ],

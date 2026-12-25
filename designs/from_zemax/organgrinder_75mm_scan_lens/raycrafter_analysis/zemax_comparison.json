@@ -227,6 +227,10 @@
     "ray_fan_one_program_percent": 0.0,
     "pupil_mapping_residual": 0.00018162411466802157,
     "pupil_density_spread": 1.0023704023940816,
+    "mtf_zemax_curve": {
+     "read": "plotted series",
+     "why": "table only 1.34 times finer"
+    },
     "mtf_worst_difference": {
      "tangential": 0.0027549486408074975,
      "sagittal": 0.0027549486408074975
@@ -426,6 +430,10 @@
     "ray_fan_one_program_percent": 0.0,
     "pupil_mapping_residual": 0.0005116851172831178,
     "pupil_density_spread": 1.003677614806053,
+    "mtf_zemax_curve": {
+     "read": "plotted series",
+     "why": "table only 1.34 times finer"
+    },
     "mtf_worst_difference": {
      "tangential": 0.002425337368265418,
      "sagittal": 0.0027879730594282948
@@ -620,6 +628,10 @@
     "ray_fan_one_program_percent": 0.0,
     "pupil_mapping_residual": 0.00097791877100676,
     "pupil_density_spread": 1.0050735732501104,
+    "mtf_zemax_curve": {
+     "read": "plotted series",
+     "why": "table only 1.34 times finer"
+    },
     "mtf_worst_difference": {
      "tangential": 0.00251780107531005,
      "sagittal": 0.002245001681790329

@@ -248,9 +248,12 @@
    "pupil_mapping_residual": 0.000916493844831149,
    "pupil_density_spread": 1.0105908655060063,
    "mtf": {
-    "tangential": 0.003053335209766417,
+    "tangential": 0.0030521520996377727,
     "frequencies_compared": 38,
-    "sagittal": 0.0030533352098242594,
+    "sagittal": 0.0030521520996956153,
+    "zemax_curve": {
+     "read": "printed table"
+    },
     "geometric": {
      "tangential": 0.012005024392476082,
      "frequencies_compared": 12,
@@ -258,9 +261,12 @@
     }
    },
    "all_wavelengths_mtf": {
-    "tangential": 0.003053335209766417,
+    "tangential": 0.0030521520996377727,
     "frequencies_compared": 38,
-    "sagittal": 0.0030533352098242594,
+    "sagittal": 0.0030521520996956153,
+    "zemax_curve": {
+     "read": "printed table"
+    },
     "geometric": {
      "tangential": 0.012005024392476082,
      "frequencies_compared": 12,

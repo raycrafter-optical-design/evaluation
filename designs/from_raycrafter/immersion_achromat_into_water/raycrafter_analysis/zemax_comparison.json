@@ -244,6 +244,10 @@
     "cutoff_per_mm": {
      "zemax": 342.7181873793084,
      "raycrafter": 344.8807640563468
+    },
+    "zemax_curve": {
+     "read": "plotted series",
+     "why": "table only 1.17 times finer"
     }
    },
    "all_wavelengths_mtf": {
@@ -253,6 +257,10 @@
     "cutoff_per_mm": {
      "zemax": 342.7181873793084,
      "raycrafter": 344.8807640563468
+    },
+    "zemax_curve": {
+     "read": "plotted series",
+     "why": "table only 1.17 times finer"
     }
    }
   }

@@ -298,12 +298,20 @@
    "mtf": {
     "tangential": 0.0028117614491204868,
     "frequencies_compared": 82,
-    "sagittal": 0.0028117614491207366
+    "sagittal": 0.0028117614491207366,
+    "zemax_curve": {
+     "read": "plotted series",
+     "why": "table only 1.00 times finer"
+    }
    },
    "all_wavelengths_mtf": {
     "tangential": 0.0028117614491204868,
     "frequencies_compared": 82,
-    "sagittal": 0.0028117614491207366
+    "sagittal": 0.0028117614491207366,
+    "zemax_curve": {
+     "read": "plotted series",
+     "why": "table only 1.00 times finer"
+    }
    }
   }
  ],

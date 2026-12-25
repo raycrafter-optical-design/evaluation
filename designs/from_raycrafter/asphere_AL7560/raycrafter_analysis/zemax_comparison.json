@@ -296,6 +296,10 @@
      "zemax": 1815.2633859549753,
      "raycrafter": 1826.0617758183632
     },
+    "zemax_curve": {
+     "read": "plotted series",
+     "why": "table only 1.22 times finer"
+    },
     "geometric": {
      "tangential": 0.11475039649595786,
      "frequencies_compared": 9,
@@ -309,6 +313,10 @@
     "cutoff_per_mm": {
      "zemax": 1815.2633859549753,
      "raycrafter": 1826.0617758183632
+    },
+    "zemax_curve": {
+     "read": "plotted series",
+     "why": "table only 1.22 times finer"
     },
     "geometric": {
      "tangential": 0.11475039649595786,

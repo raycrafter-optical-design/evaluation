@@ -516,10 +516,18 @@
     "tangential": 0.06952362367484666,
     "frequencies_compared": 93,
     "sagittal": 0.06952362367367815,
+    "zemax_curve": {
+     "read": "plotted series",
+     "why": "table only 0.94 times finer"
+    },
     "huygens": {
      "tangential": 0.08029898118251366,
      "frequencies_compared": 93,
-     "sagittal": 0.0802989811836543
+     "sagittal": 0.0802989811836543,
+     "zemax_curve": {
+      "read": "plotted series",
+      "why": "table only 2.34 times finer"
+     }
     },
     "zemax_fft_vs_huygens": {
      "tangential": 0.1497478633839463,
@@ -550,10 +558,18 @@
     "tangential": 0.06952362367484666,
     "frequencies_compared": 93,
     "sagittal": 0.06952362367367815,
+    "zemax_curve": {
+     "read": "plotted series",
+     "why": "table only 0.94 times finer"
+    },
     "huygens": {
      "tangential": 0.08029898118251366,
      "frequencies_compared": 93,
-     "sagittal": 0.0802989811836543
+     "sagittal": 0.0802989811836543,
+     "zemax_curve": {
+      "read": "plotted series",
+      "why": "table only 2.34 times finer"
+     }
     },
     "zemax_fft_vs_huygens": {
      "tangential": 0.1497478633839463,
@@ -807,10 +823,18 @@
     "tangential": 0.06992760759254091,
     "frequencies_compared": 93,
     "sagittal": 0.07082102221370512,
+    "zemax_curve": {
+     "read": "plotted series",
+     "why": "table only 0.94 times finer"
+    },
     "huygens": {
      "tangential": 0.07952677597730085,
      "frequencies_compared": 93,
-     "sagittal": 0.08142417497253085
+     "sagittal": 0.08142417497253085,
+     "zemax_curve": {
+      "read": "plotted series",
+      "why": "table only 2.34 times finer"
+     }
     },
     "zemax_fft_vs_huygens": {
      "tangential": 0.1491656124842764,
@@ -841,10 +865,18 @@
     "tangential": 0.06992760759254091,
     "frequencies_compared": 93,
     "sagittal": 0.07082102221370512,
+    "zemax_curve": {
+     "read": "plotted series",
+     "why": "table only 0.94 times finer"
+    },
     "huygens": {
      "tangential": 0.07952677597730085,
      "frequencies_compared": 93,
-     "sagittal": 0.08142417497253085
+     "sagittal": 0.08142417497253085,
+     "zemax_curve": {
+      "read": "plotted series",
+      "why": "table only 2.34 times finer"
+     }
     },
     "zemax_fft_vs_huygens": {
      "tangential": 0.1491656124842764,
@@ -1098,10 +1130,18 @@
     "tangential": 0.07155857323631332,
     "frequencies_compared": 93,
     "sagittal": 0.07005107249541676,
+    "zemax_curve": {
+     "read": "plotted series",
+     "why": "table only 0.94 times finer"
+    },
     "huygens": {
      "tangential": 0.07850135169402905,
      "frequencies_compared": 93,
-     "sagittal": 0.08384676432620053
+     "sagittal": 0.08384676432620053,
+     "zemax_curve": {
+      "read": "plotted series",
+      "why": "table only 2.34 times finer"
+     }
     },
     "zemax_fft_vs_huygens": {
      "tangential": 0.14907903107896825,
@@ -1132,10 +1172,18 @@
     "tangential": 0.07155857323631332,
     "frequencies_compared": 93,
     "sagittal": 0.07005107249541676,
+    "zemax_curve": {
+     "read": "plotted series",
+     "why": "table only 0.94 times finer"
+    },
     "huygens": {
      "tangential": 0.07850135169402905,
      "frequencies_compared": 93,
-     "sagittal": 0.08384676432620053
+     "sagittal": 0.08384676432620053,
+     "zemax_curve": {
+      "read": "plotted series",
+      "why": "table only 2.34 times finer"
+     }
     },
     "zemax_fft_vs_huygens": {
      "tangential": 0.14907903107896825,
@@ -1389,10 +1437,18 @@
     "tangential": 0.07266731675905536,
     "frequencies_compared": 93,
     "sagittal": 0.0692809468546064,
+    "zemax_curve": {
+     "read": "plotted series",
+     "why": "table only 0.94 times finer"
+    },
     "huygens": {
      "tangential": 0.07839501388679648,
      "frequencies_compared": 93,
-     "sagittal": 0.08599596779302299
+     "sagittal": 0.08599596779302299,
+     "zemax_curve": {
+      "read": "plotted series",
+      "why": "table only 2.34 times finer"
+     }
     },
     "zemax_fft_vs_huygens": {
      "tangential": 0.14987567061569707,
@@ -1423,10 +1479,18 @@
     "tangential": 0.07266731675905536,
     "frequencies_compared": 93,
     "sagittal": 0.0692809468546064,
+    "zemax_curve": {
+     "read": "plotted series",
+     "why": "table only 0.94 times finer"
+    },
     "huygens": {
      "tangential": 0.07839501388679648,
      "frequencies_compared": 93,
-     "sagittal": 0.08599596779302299
+     "sagittal": 0.08599596779302299,
+     "zemax_curve": {
+      "read": "plotted series",
+      "why": "table only 2.34 times finer"
+     }
     },
     "zemax_fft_vs_huygens": {
      "tangential": 0.14987567061569707,
@@ -1680,10 +1744,18 @@
     "tangential": 0.08515622243506682,
     "frequencies_compared": 93,
     "sagittal": 0.055253331983227794,
+    "zemax_curve": {
+     "read": "plotted series",
+     "why": "table only 0.94 times finer"
+    },
     "huygens": {
      "tangential": 0.09070615381762237,
      "frequencies_compared": 93,
-     "sagittal": 0.12524294643480416
+     "sagittal": 0.12524294643480416,
+     "zemax_curve": {
+      "read": "plotted series",
+      "why": "table only 2.34 times finer"
+     }
     },
     "zemax_fft_vs_huygens": {
      "tangential": 0.1718992805857777,
@@ -1714,10 +1786,18 @@
     "tangential": 0.08515622243506682,
     "frequencies_compared": 93,
     "sagittal": 0.055253331983227794,
+    "zemax_curve": {
+     "read": "plotted series",
+     "why": "table only 0.94 times finer"
+    },
     "huygens": {
      "tangential": 0.09070615381762237,
      "frequencies_compared": 93,
-     "sagittal": 0.12524294643480416
+     "sagittal": 0.12524294643480416,
+     "zemax_curve": {
+      "read": "plotted series",
+      "why": "table only 2.34 times finer"
+     }
     },
     "zemax_fft_vs_huygens": {
      "tangential": 0.1718992805857777,

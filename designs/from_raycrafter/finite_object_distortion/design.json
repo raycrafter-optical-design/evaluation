@@ -19,7 +19,7 @@
  "not_working": [
   {
    "what": "MTF (Partial).",
-   "cause": "Zemax's Huygens MTF, with a frequency step of about 1 cycle/mm, has its nulls where RayCrafter's are (its FFT MTF's lie 1 cycle/mm low) and brings fields 0 to 3 mm within 0.003 (from up to 0.0105): that offset was Zemax's FFT MTF. What remains is 0.0117 at 4 mm sagittal, at a null 0.5 cycle/mm from RayCrafter's (half Zemax's step), and 0.0073 at 5 mm; not located (<a href=\"https://github.com/raycrafter-optical-design/evaluation/issues/263\">evaluation #263</a>).",
+   "cause": "Zemax's Huygens MTF has its nulls where RayCrafter's are (its FFT MTF's lie 1 cycle/mm low) and brings fields 0 to 4 mm within 0.0038 (from up to 0.0129): that offset was Zemax's FFT MTF. At 4 mm sagittal the rest was its plotted series read straight across a null; its printed table, five times finer, is now read. What remains is 0.0073 at 5 mm tangential; not located (<a href=\"https://github.com/raycrafter-optical-design/evaluation/issues/263\">evaluation #263</a>).",
    "ref": "evaluation #263",
    "rows": {
     "raycrafter": [

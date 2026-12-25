@@ -22,7 +22,11 @@ RAY_COLUMNS = ("px", "py", "X", "Y", "Z", "L", "M", "N", "opd", "vignetteCode")
 # times finer (in frequency step) and the series' points lie on it to TABLE_AGREES: the series is
 # then the table resampled (``mtf_to_compare``; evaluation #263, #275). In the committed runs
 # every table at least 3 times finer lies within 1e-4 of its series; the 14 fields whose series
-# is 1.1e-3 to 0.04 off its table all have a table less than 3 times finer.
+# is 1.1e-3 to 0.04 off its table all have a table less than 1.5 times finer, and TABLE_AGREES
+# alone keeps the series there. TABLE_FINER is a margin both reviews asked for, not a line the
+# data draws: the 113 tables 1.5 to 3 times finer all lie within 5e-4 of their series too, and
+# keep the series (read there, curved_mirror_parabola_f5's MTF would go 0.00497 to 0.00508,
+# over the 0.005 match limit: a verdict for the operator, evaluation #316).
 TABLE_FINER = 3.0
 TABLE_AGREES = 1e-3
 PRINTED_TABLE = "printed table"
@@ -158,7 +162,8 @@ def curves(path: Path) -> dict[str, tuple[np.ndarray, np.ndarray]]:
 
 
 def mtf_text(path: Path) -> dict[str, tuple[np.ndarray, np.ndarray]]:
-    """The MTF of one field as Zemax prints it in its text output (``geometric_mtf.txt``):
+    """The MTF of one field as Zemax prints it in its text output (``geometric_mtf.txt``, and
+    ``fft_mtf.txt`` and ``huygens_mtf.txt`` through ``mtf_to_compare``):
     ``{"Tangential": (frequency, value), "Sagittal": (frequency, value)}``, at Zemax's own
     frequencies, with the values as printed (signed).
 
