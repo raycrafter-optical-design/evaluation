@@ -40,10 +40,16 @@ Each thing is written once, so that nothing can drift between this repository an
   - `Develop solution`: the cause is known and something must change (RayCrafter, this
     repository, or a patch for Optiland, which also takes `Upstream`).
   - `Explained`: the cause is known and nothing on our side will change (a definition, or
-    Zemax's own shortcut); the page says why.
+    Zemax's own shortcut); the page says why. **Then close it.** The label and the page keep the
+    record, and the rows still name it as their cause.
   - `design-question`: a decision is needed first; then `Develop solution`.
 
   Relabel as the issue moves on: once the cause is found, `Explore further` comes off.
+- **Do not file an issue without good reason.** The aim is a shorter list. Fix a small thing in the
+  change at hand, or add it to an open issue it belongs to. A very minor problem (it changes no
+  verdict and no user would notice) that needs work of its own gets one issue labelled `question`
+  and `minor`, with the cost of a fix: the human says whether to fix it or close it. Do not
+  start work on it before that.
 - **Preparing Zemax files** (tilts, pickups, configurations, unfolding) is done here
   (`from_zemax/load_system.prepare_zmx`) until RayCrafter needs it; then it moves there and is deleted here.
 
