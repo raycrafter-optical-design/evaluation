@@ -17,11 +17,10 @@ from importlib.metadata import version
 from pathlib import Path
 
 import numpy as np
-from scipy.spatial.transform import Rotation
-
 from optiland.fileio import load_zemax_file
 from optiland.optic import Optic
 from optiland.rays import RealRays
+from scipy.spatial.transform import Rotation
 
 F = 25.4  # focal length of the parent paraboloid, mm
 CURV = -1.0 / (2.0 * F)  # sag z = CURV r^2 / 2: the bowl opens towards -z of its own axes
@@ -57,9 +56,7 @@ def system(mirror_origin, mirror_axes, hit, image_axes, image_origin):
     local = mirror_axes.T @ (hit - mirror_origin)  # the hit point in the mirror's axes
     to_image = image_axes.T @ (image_origin - hit)
     assert np.allclose(to_image[:2], 0.0), "the image plane's z must go through the hit point"
-    second = (
-        "break", local[0], local[1], tilts_of(mirror_axes.T @ image_axes), to_image[2]
-    )
+    second = ("break", local[0], local[1], tilts_of(mirror_axes.T @ image_axes), to_image[2])
     return along_z_before, first, local[2], second
 
 
@@ -70,6 +67,7 @@ def clean(value):
 
 def zmx_text(along_z_before, first, mirror_thickness, second):
     """The .zmx text: object, break, mirror, break, image."""
+
     def block(number, lines):
         return "\n".join([f"SURF {number}", *lines]) + "\n"
 
@@ -78,15 +76,22 @@ def zmx_text(along_z_before, first, mirror_thickness, second):
         parms = [f"  PARM {n} {clean(value)}" for n, value in enumerate((dx, dy, *tilts, 0), 1)]
         return ["  TYPE COORDBRK", *parms, f"  DISZ {clean(thickness)}"]
 
-    mirror = ["  TYPE STANDARD", f"  CURV {CURV!r}", "  CONI -1",
-              "  GLAS MIRROR 0 0 1.5 40 0 0 0 0 0 0", f"  DISZ {clean(mirror_thickness)}"]
-    return HEADER + "".join([
-        block(0, ["  TYPE STANDARD", "  CURV 0.0", f"  DISZ {clean(along_z_before)}"]),
-        block(1, coordinate_break(first)),
-        block(2, mirror),
-        block(3, coordinate_break(second)),
-        block(4, ["  TYPE STANDARD", "  CURV 0.0", "  DISZ 0.0"]),
-    ])
+    mirror = [
+        "  TYPE STANDARD",
+        f"  CURV {CURV!r}",
+        "  CONI -1",
+        "  GLAS MIRROR 0 0 1.5 40 0 0 0 0 0 0",
+        f"  DISZ {clean(mirror_thickness)}",
+    ]
+    return HEADER + "".join(
+        [
+            block(0, ["  TYPE STANDARD", "  CURV 0.0", f"  DISZ {clean(along_z_before)}"]),
+            block(1, coordinate_break(first)),
+            block(2, mirror),
+            block(3, coordinate_break(second)),
+            block(4, ["  TYPE STANDARD", "  CURV 0.0", "  DISZ 0.0"]),
+        ]
+    )
 
 
 def frames(along_z_before, first, mirror_thickness, second):
@@ -125,9 +130,16 @@ def build_with_api(mirror_frame, image_frame):
             warnings.simplefilter("ignore")
             rx, ry, rz = Rotation.from_matrix(axes).as_euler("xyz")
         optic.surfaces.add(
-            index=index, radius=radius, conic=-1.0 if mirror else 0.0,
+            index=index,
+            radius=radius,
+            conic=-1.0 if mirror else 0.0,
             material="mirror" if mirror else "air",
-            x=origin[0], y=origin[1], z=origin[2], rx=rx, ry=ry, rz=rz,
+            x=origin[0],
+            y=origin[1],
+            z=origin[2],
+            rx=rx,
+            ry=ry,
+            rz=rz,
         )
     optic.set_aperture("EPD", 10.0)
     optic.fields.set_type("angle")
@@ -185,12 +197,18 @@ if __name__ == "__main__":
             print(text)
         mirror_frame, image_frame = frames(*spec)
         tilts = spec[1][3]
-        print(f"\n  first break tilts (x, y, z): {tilts[0] + 0.0:.0f}, {tilts[1] + 0.0:.0f}, {tilts[2] + 0.0:.0f}")
-        for label, optic in (("reader (.zmx)", read_zmx(text)),
-                             ("Python API", build_with_api(mirror_frame, image_frame))):
+        print(
+            f"\n  first break tilts (x, y, z): {tilts[0] + 0.0:.0f}, {tilts[1] + 0.0:.0f}, {tilts[2] + 0.0:.0f}"
+        )
+        for label, optic in (
+            ("reader (.zmx)", read_zmx(text)),
+            ("Python API", build_with_api(mirror_frame, image_frame)),
+        ):
             _, out = trace(optic, start, direction)
-            print(f"    {label:<14} largest error of an outgoing direction: "
-                  f"{np.abs(out - [1, 0, 0]).max():.2e}")
+            print(
+                f"    {label:<14} largest error of an outgoing direction: "
+                f"{np.abs(out - [1, 0, 0]).max():.2e}"
+            )
 
     # ----- Case 2: focusing OAP, turned about the path's axis ------------------------------
     # A beam along +z, parallel to the parent's axis, which is offset by 2F in the direction
@@ -216,10 +234,14 @@ if __name__ == "__main__":
             print(text)
         mirror_frame, image_frame = frames(*spec)
         tilts = spec[3][3]
-        print(f"\n  azimuth {azimuth_deg:.0f} deg; the last break's tilts (x, y, z): "
-              f"{tilts[0]:.1f}, {tilts[1]:.1f}, {tilts[2]:.1f}")
-        for label, optic in (("reader (.zmx)", read_zmx(text)),
-                             ("Python API", build_with_api(mirror_frame, image_frame))):
+        print(
+            f"\n  azimuth {azimuth_deg:.0f} deg; the last break's tilts (x, y, z): "
+            f"{tilts[0]:.1f}, {tilts[1]:.1f}, {tilts[2]:.1f}"
+        )
+        for label, optic in (
+            ("reader (.zmx)", read_zmx(text)),
+            ("Python API", build_with_api(mirror_frame, image_frame)),
+        ):
             hits, _ = trace(optic, start, direction)
             rms_um = 1000 * np.sqrt(np.mean(np.sum((hits - focus) ** 2, axis=1)))
             print(f"    {label:<14} RMS distance of the hits from the focus: {rms_um:.4g} um")
