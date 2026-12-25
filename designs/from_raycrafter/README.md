@@ -274,8 +274,8 @@ run in Zemax. `python -m evaluation_tools.from_raycrafter.partly_filled_stop_des
 `seidel_converging_beam_LA1509-A` and `seidel_beam_through_focus_LA1509-A` (added 2026-12-25, raycrafter #539, group
 "Seidel coefficients of converging and diverging beams") are an 8 mm beam converging at 2 dioptres 100 mm in front of an
 LA1509-A, and at 5 dioptres 400 mm in front of it (a focus on the way), at d, F and C, 0 and 1 degree. RayCrafter's
-Seidel sums take the beam as it reaches the lens since #539 (not yet in the pin): `"compare_seidel_ideal"` scores S1 to
-S5, CL and CT against Zemax's. Not yet run in Zemax.
+Seidel sums take the beam as it reaches the lens since #539: `"compare_seidel_ideal"` scores S1 to
+S5, CL and CT against Zemax's.
 `python -m evaluation_tools.from_raycrafter.vergent_beam_seidel_designs` rebuilds their projects.
 
 ```

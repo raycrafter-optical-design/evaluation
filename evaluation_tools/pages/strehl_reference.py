@@ -35,8 +35,8 @@ CONVERGED_RIM_SPREAD = tolerances.STREHL.match / 2
 # The visible sentence. It cites no issue: the first one there is taken as the cause of a row that
 # does not match (``failure_causes.cause_of``). The detail below cites them.
 COUNTS_NOTE = (
-    "{converged} against the value converged from Zemax's OPD, √J-weighted "
-    "(Huygens, not converged: {huygens})"
+    "{converged} against the value converged from Zemax's OPD, √J-weighted; "
+    "Huygens unconverged: {huygens}"
 )
 ON_AXIS_NOTE = (
     "On the axis ({fields}) the reference is the Strehl ratio converged from Zemax's "

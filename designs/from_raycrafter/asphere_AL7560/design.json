@@ -20,7 +20,7 @@
  "not_working": [
   {
    "what": "RayCrafter: geometric MTF (Partial).",
-   "cause": "Zemax's Geometric MTF reads low at its first step: at 1 degree, tangential, 2 cycles/mm, Zemax's own rays give 0.883, as RayCrafter's do, and Zemax prints 0.864. RayCrafter's transfer at Zemax's frequencies is within 0.0190 of Zemax's (0.0056 on the axis), so the row is Zemax's (<a href=\"https://github.com/raycrafter-optical-design/evaluation/issues/256\">evaluation #256</a>).",
+   "cause": "Zemax's Geometric MTF reads low at its first step: at 1 degree, tangential, 2 cycles/mm, Zemax's own rays give 0.883, as RayCrafter's do, and Zemax prints 0.864. RayCrafter's transfer at Zemax's frequencies is within 0.0190 of Zemax's (0.0055 on the axis), so the row is Zemax's (<a href=\"https://github.com/raycrafter-optical-design/evaluation/issues/256\">evaluation #256</a>).",
    "ref": "evaluation #256",
    "rows": {
     "raycrafter": [
@@ -30,7 +30,7 @@
   },
   {
    "what": "RayCrafter: MTF on axis.",
-   "cause": "On the axis RayCrafter's MTF differs from Zemax's FFT MTF by 0.0211, where Zemax's own rays map the pupil unevenly (residual 0.016, over 0.005); Zemax's FFT MTF assumes an even mapping (<a href=\"https://github.com/raycrafter-optical-design/evaluation/issues/86\">evaluation #86</a>).",
+   "cause": "On the axis RayCrafter's MTF differs from Zemax's FFT MTF by 0.0209, where Zemax's own rays map the pupil unevenly (residual 0.016, over 0.005); Zemax's FFT MTF assumes an even mapping (<a href=\"https://github.com/raycrafter-optical-design/evaluation/issues/86\">evaluation #86</a>).",
    "ref": "evaluation #86",
    "rows": {
     "raycrafter": [

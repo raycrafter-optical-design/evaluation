@@ -430,7 +430,7 @@ def test_the_axis_is_scored_against_the_converged_strehl_ratio_with_huygens_besi
     assert "Huygens PSF gives 0.244" in row["note"] and "evaluation #287" in row["note"]
     summary = summary_of(row["note"])
     assert "1 field against the value converged from Zemax's OPD" in summary
-    assert "not converged: 0.244" in summary  # the Huygens figure stays beside it
+    assert "Huygens unconverged: 0.244" in summary  # the Huygens figure stays beside it
     assert "√J-weighted" in summary and "raycrafter #583" in row["note"]
     # an issue in the visible part would be taken as the cause of a row that does not match
     assert issues_in(summary) == []
@@ -535,7 +535,7 @@ def test_an_off_axis_field_is_scored_against_the_converged_value_and_the_row_cou
     assert row["result"] == "match" and math.isclose(row["delta"], 0.0020, abs_tol=1e-9)
     summary = summary_of(row["note"])
     assert "2 fields against the value converged from Zemax's OPD" in summary
-    assert "not converged: 0.847, 0.341" in summary
+    assert "Huygens unconverged: 0.847, 0.341" in summary
     assert "1 field against Huygens (rays stopped)" in summary
     assert "Off the axis (0.5 deg)" in row["note"] and "0.3269" in row["note"]
     assert "At 1 deg the reference is Zemax's Huygens figure, 0.500" in row["note"]

@@ -1199,3 +1199,7 @@ a tilted one are a separate fault, to be reported by itself if at all.
 **Why:** `spectral_range("n"/"k")` and `coefficients` are already public (0.7.1) and say what we read
 privately; a first draft added `MaterialFile.dispersion_formula`, dropped at the second reading.
 Changing only the reader's tilt order would break order-flag-1 breaks and Optiland's own save and load.
+
+## 2026-12-25: Pin to RayCrafter 4b8f893d; an object at infinity in the configurations check
+**Decision:** the pin moves from 23c2d9b0. Rows that got worse are kept as they score, each with its cause: seven designs where Zemax's MTF or Huygens PSF is off its own rays (#312, raycrafter #580). Kept as counted Fails on `double_pass_relay_1300nm` (#5): the Zernike terms, as RayCrafter measures collimated light from a plane and Zemax, on the file as written, from a sphere on the image. `configuration_import` now reads an object at infinity as the 1e10 mm Zemax's editor shows, as its lens data write infinity.
+**Why:** RayCrafter now weighs the pupil by the reference sphere and counts an edge cell by its share, which brings it nearer to Zemax's own rays and further from Zemax's shortcuts. Calling the Zernike row a different definition would change how a verdict is reached, so it is left to a review.
