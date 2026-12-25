@@ -45,3 +45,36 @@ too (`image_simulation`, evaluation #176).
   traced rays instead. Its RMS spot against focus came out empty. Not to be re-run.
 - **No cross-section picture.** `save_zemax_layouts.py` exported none (`Zemax_layouts/layouts.json`
   lists no view); the cause is not known. It needs the Zemax PC and does not hold up the page.
+
+## Relative illumination ([evaluation #194](https://github.com/raycrafter-optical-design/evaluation/issues/194))
+
+Added to the run that exists: `uv run make_zemax_reference.py FTH100-1064 --only relative_illumination`
+(`Zemax_reference_output/relative_illumination/`). Not run yet: a new step, written without Zemax at hand
+(`zemax_relative_illumination.py`). It is not scored.
+
+**Question.** Along the chessboard's diagonal Zemax's Image Simulation is darker than RayCrafter's (since raycrafter #582) at
+mid-field, though they agree at the corner. Is that Zemax's relative illumination, or something its Image Simulation adds?
+
+**Predictions, relative to the axis.** "Light" is the light through over the image area it covers, from Zemax's own committed
+chief rays (`field_scan.csv`); the solid angle its rays fill at the image gives the same (0.958 at 14.14 degrees), as it must
+for real lenses. The pictures are the white squares on the diagonal against the middle ones.
+
+| | 7.8 deg | 12.8 deg | 14.14 deg | 17.7 deg | 20 deg |
+|---|---|---|---|---|---|
+| **A.** Light, before the lens cuts any | **0.988** | **0.967** | 0.959 | 0.937 | 0.919 |
+| Zemax's Image Simulation | **0.970** | **0.918** | | 0.872 | |
+| RayCrafter's image simulation | 0.989 | 0.967 | | 0.878 | |
+| cos^4 | 0.964 | 0.904 | 0.884 | 0.824 | 0.780 |
+
+At 20 degrees 0.80 of the pupil gets through (committed rays), so A predicts about 0.73 there; RayCrafter's picture
+has it cut a little at 17.7 degrees too, so A is below 0.937 there.
+
+**A usable run:** `status` empty or "Okay" and nothing in `failed` in `relative_illumination_run.json`, and the curves at 50 and
+200 rays across within 0.01 of each other. If Zemax does not hold 200, that one fails alone; then read the 50 curve as an
+average over a degree. Zemax scales its curve to its largest value: divide by its value on the axis (`Rel. Ill` against
+`Y Field` in `ray_density_200_curves.csv`).
+
+**Within 0.010 of A at 7.8, 12.8 and 14.14 degrees (predicted):** Zemax's own relative illumination agrees with RayCrafter's, and the
+extra darkening at mid-field is made by its Image Simulation: that part of #194 is Zemax's. **Within 0.010 of its Image
+Simulation's row (0.970, 0.918):** Zemax counts something RayCrafter does not; #194 stays `Explore further`, with a
+curve to fit it to. **Neither:** the same, and the two Zemax analyses disagree with each other.

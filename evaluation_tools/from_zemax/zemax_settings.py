@@ -74,6 +74,9 @@ TOLERANCING = "tolerancing"
 # A curved image replaced by its tangent plane at a field's chief ray (``zemax_tangent_plane.py``,
 # evaluation #264): opt-in and added like POP.
 TANGENT_PLANE_IMAGE = "tangent_plane_image"
+# Zemax's Relative Illumination of a design already run (``zemax_relative_illumination.py``,
+# evaluation #194): opt-in and added like POP.
+RELATIVE_ILLUMINATION = "relative_illumination"
 # Steps that ``--only`` adds to a design already run, and that do not make it pending.
 ADDED_STEPS = (
     POP,
@@ -90,6 +93,7 @@ ADDED_STEPS = (
     STOP_ON_GALVO,
     TOLERANCING,
     TANGENT_PLANE_IMAGE,
+    RELATIVE_ILLUMINATION,
 )
 # Zemax's setting of the Huygens integral (System Explorer, Advanced): the name in a design's
 # ``sampling.huygens_integral``, and the member of ZOSAPI's ``HuygensIntegralSettings`` it sets.
@@ -472,6 +476,28 @@ def stop_on_galvo_plan(settings: dict[str, Any]) -> dict[str, Any]:
     if "as_authored" not in settings:
         raise SystemExit("stop_on_galvo: only a design with an as_authored galvo scan has one.")
     return {"stop_surface": surface}
+
+
+def relative_illumination_plan(settings: dict[str, Any]) -> dict[str, Any]:
+    """The design's ``relative_illumination`` settings, checked: ``ray_densities`` (rays across the
+    pupil, one analysis for each) and ``field_density`` (steps from the axis to the largest field).
+
+    Raises
+    ------
+    SystemExit
+        If either is not made of whole numbers of 1 or more.
+    """
+    plan = settings[RELATIVE_ILLUMINATION]
+    densities, fields = plan.get("ray_densities"), plan.get("field_density")
+
+    def counts(value: Any) -> bool:
+        return isinstance(value, int) and not isinstance(value, bool) and value >= 1
+
+    if not (isinstance(densities, list) and densities and all(counts(each) for each in densities)):
+        raise SystemExit("relative_illumination: 'ray_densities' must list whole numbers.")
+    if not counts(fields):
+        raise SystemExit("relative_illumination: 'field_density' must be a whole number.")
+    return {"ray_densities": list(densities), "field_density": fields}
 
 
 def wavelength_number(sampling: dict[str, Any]) -> int:
@@ -902,6 +928,16 @@ def list_plan(design_dir: Path, settings: dict[str, Any]) -> None:
                 "(a coordinate break and a flat image, each change checked by Zemax), FFT and "
                 f"Huygens MTF and Huygens PSF there and at field {plan.get('control_fields')} as "
                 f"it is: {TANGENT_PLANE_IMAGE}/ (--only {TANGENT_PLANE_IMAGE}). Not yet run in Zemax"
+            )
+            continue
+        if name == RELATIVE_ILLUMINATION:
+            plan = relative_illumination_plan(settings)
+            print(
+                "    Zemax's Relative Illumination, the axis to the largest field in "
+                f"{plan['field_density']} steps, at ray densities "
+                f"{', '.join(str(n) for n in plan['ray_densities'])}: {RELATIVE_ILLUMINATION}/ "
+                f"(or alone, on a design already run: --only {RELATIVE_ILLUMINATION}). Not yet "
+                "run in Zemax"
             )
             continue
         if name == POP:

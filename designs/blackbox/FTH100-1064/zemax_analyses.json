@@ -40,5 +40,13 @@
   ],
   "image_simulation": {
     "reason": "A chessboard's image beside RayCrafter's image simulation (evaluation #176): the design forms an image."
+  },
+  "relative_illumination": {
+    "ray_densities": [
+      50,
+      200
+    ],
+    "field_density": 49,
+    "reason": "evaluation #194: at 7.8 and 12.8 degrees Zemax's Image Simulation is 0.02 and 0.05 darker than RayCrafter's. Is that Zemax's relative illumination?"
   }
 }
