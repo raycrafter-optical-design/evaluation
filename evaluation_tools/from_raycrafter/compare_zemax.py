@@ -367,11 +367,37 @@ def glass_names_agree(ours: dict, theirs: dict) -> bool:
     return ours["material"] == theirs["material"]
 
 
+def filled_fraction(project: dict) -> float:
+    """The part of the stop's radius that the fields fill: 1 unless they fill the stop and the
+    project says a smaller part."""
+    return float(project.get("stop_fill_fraction", 1.0)) if project.get("fields_fill_stop") else 1.0
+
+
+def filled_stop_differences(rows: list[dict], fraction: float) -> list[float]:
+    """How far a stop the fields fill only in part is from what Save ZMX should write (mm).
+
+    Its fixed semi-diameter (DIAM, which Zemax fills: raycrafter #564) is that part of the rim's
+    radius, and its circular aperture (CLAP) is the rim. Both are compared, a missing aperture
+    as size 0. Empty if the fields fill the whole stop.
+    """
+    if fraction >= 1.0:
+        return []
+    differences = []
+    for r in rows:
+        rim_mm = r["raycrafter"]["semi_diameter_mm"]
+        if r["zemax"]["is_stop"] and rim_mm is not None:
+            differences.append(abs(fraction * rim_mm - (r["zemax"]["semi_diameter_mm"] or 0.0)))
+            differences.append(abs(rim_mm - (r["zemax"].get("aperture_max_radius_mm") or 0.0)))
+    return differences
+
+
 def compare_prescription(project: dict, system: dict) -> dict:
     """Every surface of the project beside what Zemax holds, and the worst differences.
 
     Flat mirrors change no surface along the path and are compared in ``folds.compare_mirrors``;
     a curved mirror is a surface here (radius, conic, gap, semi-diameter and glass ``MIRROR``).
+    A stop the fields fill only in part is two sizes in the export: the filled part
+    (``filled_stop_differences``) and the rim.
     """
     ours = project_surfaces(folds.without_flat_mirrors(project))
     theirs, _, image_radius = folds.straight_path(system, project)
@@ -393,6 +419,8 @@ def compare_prescription(project: dict, system: dict) -> dict:
                 size = 0.0
             r["zemax"] = {**r["zemax"], "semi_diameter_mm": size}
 
+    partly_filled = filled_fraction(project) < 1.0
+
     def largest(key: str) -> float:
         # Zemax has no conic for a PARAXIAL surface. Not compared: a black box's own thickness,
         # which Zemax's API does not read, and the size of a box's planes, which RayCrafter does
@@ -401,6 +429,7 @@ def compare_prescription(project: dict, system: dict) -> dict:
             abs(r["raycrafter"][key] - (r["zemax"][key] or 0.0))
             for r in rows
             if r["raycrafter"][key] is not None
+            and not (key == "semi_diameter_mm" and r["zemax"]["is_stop"] and partly_filled)
             and not (r["zemax"][key] is None and r["zemax"]["type"] == folds.BLACK_BOX)
         ]
         return max(differences, default=0.0)
@@ -457,7 +486,11 @@ def compare_prescription(project: dict, system: dict) -> dict:
         "thickness_worst_difference_mm": largest("thickness_mm"),
         "conic_worst_difference": largest("conic"),
         "semi_diameter_worst_difference_mm": max(
-            [largest("semi_diameter_mm"), *rectangle_differences]
+            [
+                largest("semi_diameter_mm"),
+                *rectangle_differences,
+                *filled_stop_differences(rows, filled_fraction(project)),
+            ]
         ),
     }
 

@@ -2,7 +2,8 @@
 
 What Zemax is asked for and why. The settings are in `zemax_analyses.json`. A person runs
 `evaluation_tools/from_zemax/make_zemax_reference.py` (`RUN_ZEMAX.md` beside it), which writes
-`Zemax_reference_output/`. Run on 2026-12-24 (23:17): see "Result of the run".
+`Zemax_reference_output/`. Run on 2026-12-24 (23:17), and again on 2026-12-25 (10:42)
+with the settings of #303: see the two results below.
 
 ## The design
 
@@ -194,3 +195,24 @@ Huygens MTF is then the reference where it is trusted. Its value on the axis say
 RayCrafter known problem to file), and the row stays Partial; 0.639 means RayCrafter is within
 0.009. The FFT outputs say where the FFT's scale comes from, as in the table. No verdict changes
 until the run is compared.
+
+## Result of the second run (2026-12-25, 10:42, OpticStudio 24.1.3)
+
+No step failed, `run.json` has no warning, and every position has a Huygens MTF. The rays and the
+FFT MTF on the axis are those of the first run (`superseded/2026-12-24_settings_changed/`).
+
+| On the axis | MTF at 100 cycles/mm | Ends at (cycles/mm) | What it shows |
+|---|---|---|---|
+| Huygens MTF, 512 pupil | 0.6388 | about 1073 | as the first run's Huygens PSF (0.639), not the predicted 0.630 |
+| FFT MTF, 512 pupil, to 1200 | 0.5858 | about 1000 | the scale does not follow `MaximumFrequency` |
+| FFT MTF, 2048 pupil, to 1200 | 0.5867 | about 1000 | nor does it come from the sampling |
+| FFT PSF, 512 | | | its rings are 1.089 times farther out than the Huygens PSF's |
+| RayCrafter | 0.6463 | 1070 | 0.0084 from the Huygens MTF at worst (150 cycles/mm; the row scores 0.0083, on the plotted curve) |
+
+So Zemax's FFT keeps its scale (1.084 at a 512 pupil, 1.082 at 2048) on this pupil whatever it is
+asked; why is not known. Off the axis the Huygens MTF follows the first run's Huygens PSF (within
+0.005 at every position) and stays 0.014 to 0.064 from the FFT MTF, as predicted. Both MTF rows go
+from Fail to Zemax unsure. The Huygens MTF fits Zemax's rays cut at 0.6725 of the pupil (0.0036)
+better than at the aperture's 0.680 (0.0098), so which of 0.630 and 0.639 is right is still open.
+`mtf_reference` asks for the Huygens MTF with the same settings as the main run and gives the same
+numbers: it is no test of convergence.

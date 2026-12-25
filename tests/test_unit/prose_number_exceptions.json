@@ -135,7 +135,11 @@
   "4.9": "mm, the beam's width, the project's own setting",
   "1.0212": "0.6808 x 1.5: arithmetic on Zemax's f-number, which the table holds",
   "0.358": "as 0.357: the Strehl ratio at the other two corner scan positions",
-  "4.6": "as 4.4: the largest of the four corner scan positions"
+  "4.6": "as 4.4: the largest of the four corner scan positions",
+  "1.084": "the frequency factor that takes the MTF of Zemax's own rays' pupil to its FFT MTF (512 pupil), fitted in evaluation #303",
+  "2048": "Zemax's pupil sampling of the mtf_reference FFT MTF (zemax_analyses.json)",
+  "0.639": "Zemax's Huygens MTF at 100 cycles/mm on the axis (as_exported/field_+0_deg/huygens_mtf.txt); the row gives the worst difference only",
+  "0.646": "RayCrafter's MTF at 100 cycles/mm on the axis (Bench.mtf); the row gives the worst difference only"
  },
  "curved_mirror_sphere_f5": {
   "0.435": "per cent: how far Zemax's FFT MTF frequency axis falls short (evaluation #265), a finding, not a number of this design",

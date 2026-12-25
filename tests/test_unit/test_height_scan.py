@@ -36,6 +36,17 @@ def test_the_scan_is_scored_up_to_the_first_stopped_rays_and_the_rest_listed():
     assert "0.033 mm: 0.0457 against 0.0458 waves" in row["note"]
 
 
+def test_a_scan_with_no_ray_stopped_does_not_say_that_rays_are_stopped():
+    """partly_filled_stop_oap_disc: every ray gets through, and Zemax's RMS against field was not
+    asked for; the note said that it aborts on the file and that rays are stopped from 0.5 mm."""
+    whole = scan()
+    whole["field_mm"], whole["field_deg"] = [0.0, 0.5], [0.0, 0.56]
+    whole["rms_wavefront_waves"] = {"zemax": [0.0, 5.58], "raycrafter": [0.0, 5.69]}
+    note = height_scan_row(whole)["note"]
+    assert "up to 0.5 mm. Every height is scored" in note and "not asked for" in note
+    assert "stopped" not in note and "evaluation #72" not in note
+
+
 def test_a_difference_before_the_stopped_rays_is_not_hidden():
     wrong = scan()
     wrong["rms_wavefront_waves"]["raycrafter"][1] = 0.06

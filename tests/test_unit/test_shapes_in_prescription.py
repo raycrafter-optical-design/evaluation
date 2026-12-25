@@ -197,3 +197,28 @@ def test_a_fan_along_a_vane_stopped_in_both_programs_is_left_out_not_failed():
     fan_row = next(r for r in spot_rows(results) if r["label"].startswith("Ray fans"))
     assert fan_row["result"] == "match"
     assert "not compared" in fan_row["note"]
+
+
+@pytest.mark.parametrize(
+    "name",
+    [
+        "partly_filled_stop_lens_back_face",
+        "partly_filled_stop_aperture_in_front",
+        "partly_filled_stop_aperture_behind",
+    ],
+)
+def test_a_partly_filled_stop_is_its_filled_part_under_its_rim(name):
+    # raycrafter #564: the export's DIAM is 0.6 of the rim and its CLAP the rim. The rim was
+    # compared with the DIAM, a false Fail of 2 to 5 mm.
+    project, system = project_and_system(name)
+    assert matches(compare_zemax.compare_prescription(project, system))
+    other_part = {**project, "stop_fill_fraction": 0.7}
+    assert not matches(compare_zemax.compare_prescription(other_part, system))
+    whole = {**project, "stop_fill_fraction": 1.0}
+    assert not matches(compare_zemax.compare_prescription(whole, system))
+    for size in ("semi_diameter_mm", "aperture_max_radius_mm"):
+        altered = copy.deepcopy(system)
+        for surface in altered["surfaces"]:
+            if surface["is_stop"]:
+                surface[size] += 0.1
+        assert not matches(compare_zemax.compare_prescription(project, altered))

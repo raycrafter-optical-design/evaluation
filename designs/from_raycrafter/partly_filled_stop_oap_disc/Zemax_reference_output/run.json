@@ -1,0 +1,62 @@
+{
+ "design": "partly_filled_stop_oap_disc",
+ "zmx": "partly_filled_stop_oap_disc.zmx",
+ "zmx_sha256": "48572a8c8f25cfd838268f0cd203384600076699015cc3ccd9339fed207194d4",
+ "date": "2026-12-25",
+ "time": "10:34",
+ "versions": {
+  "zospy": "2.2.0",
+  "opticstudio": "24.1.3"
+ },
+ "settings": {
+  "zmx": "partly_filled_stop_oap_disc.zmx",
+  "as_exported": {
+   "field_type": "ObjectHeight",
+   "fields_y": [
+    0.0,
+    0.5
+   ],
+   "afocal_image_space": true,
+   "wavelengths_um": [
+    0.55
+   ],
+   "aperture_type": "FloatByStopSize",
+   "aperture_value": 8.889999999999999
+  },
+  "sampling": {
+   "ray_rings": 12,
+   "fft_pupil": "S_64x64",
+   "wavefront_map": "S_64x64",
+   "huygens_pupil": "S_64x64",
+   "huygens_image": "S_64x64",
+   "huygens_image_delta_um": 0.0,
+   "mtf_max_per_mm": 0.0,
+   "focus_range_mm": 10.0,
+   "skip": [
+    "field_curvature_distortion_f_tan",
+    "field_curvature_distortion_f_theta",
+    "grid_distortion",
+    "rms_spot_vs_field",
+    "rms_wavefront_vs_field",
+    "strehl_vs_field",
+    "rms_spot_vs_focus",
+    "fft_mtf",
+    "huygens_psf"
+   ]
+  }
+ },
+ "failed_steps": [],
+ "warnings": [],
+ "duplicate_fields_skipped": [],
+ "zmx_export": {
+  "raycrafter": "partly_filled_stop_oap_disc.raycrafter",
+  "raycrafter_sha256": "d751f261d5abab2be3f268dfd8cb95b7c14a04ffefe16b1cba921d9f3fac3da6",
+  "zmx": "partly_filled_stop_oap_disc.zmx",
+  "zmx_sha256": "48572a8c8f25cfd838268f0cd203384600076699015cc3ccd9339fed207194d4",
+  "versions": {
+   "optiland": "0.7.1",
+   "raycrafter": "0.1.8.dev97+g23c2d9b09",
+   "raycrafter_commit": "23c2d9b0949461524897e580c0b69a1fcc14131c"
+  }
+ }
+}

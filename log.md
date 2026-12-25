@@ -1157,3 +1157,7 @@ problem gets one issue labelled `question` and `minor`, and nobody works on it u
 chosen between fixing and closing it.
 **Why:** the list stayed near 50 open issues for weeks, though more were closed than opened:
 settled ones stayed open, and small finds became issues of their own.
+
+## 2026-12-25: Zemax run of nine designs; two faults of the comparison fixed, two filed
+**Decision:** the operator's run is committed as Zemax wrote it (no failed step, no warning). Two faults of the comparison that showed as Fails are fixed: (1) `zmx_round_trip` took an afocal system's rays where Zemax ends them, on the exit pupil, not on the image (`partly_filled_stop_oap_disc`, 1.13 mm; now 1.1e-6); (2) `compare_prescription` compared a partly filled stop's rim with the export's DIAM, which is the filled part (raycrafter #564): now the DIAM is compared with the filled part and the CLAP with the rim. No tolerance changed. Two more are filed and stay counted Fails, with their cause on the page: the wavefront scan read on the wrong side of an off-axis parabola (#319), and Seidel rows not paired with a flat stop (#320).
+**Why:** the pass rule of raycrafter #564 needs both fixed rows. The two Seidel sums also fail, as predicted: the pin (23c2d9b0) is older than raycrafter #539's fix, and the pin is not moved here. #303's MTF rows become Zemax unsure because the new Huygens MTF disagrees with Zemax's FFT MTF by 0.063; what is left (0.0084) keeps #303 open.

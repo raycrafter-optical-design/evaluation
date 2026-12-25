@@ -1,0 +1,823 @@
+System/Prescription Data
+
+File : scan_system_SL50_TL200_Cousa.zmx
+Title: 
+Date : 24/12/2026
+Configuration 6 of 11
+
+GENERAL LENS DATA:
+
+Surfaces                : 	              25
+Stop                    : 	               1
+System Aperture         : 	Entrance Pupil Diameter = 	7.35
+Fast Semi-Diameters     :	On 
+Field Unpolarized       :	On
+Convert thin film phase to ray equivalent :	On 
+J/E Conversion Method   :	X Axis Reference  
+Glass Catalogs          : 	SCHOTT 
+Ray Aiming              :	Off
+Apodization             : 	Gaussian, factor = 	   2.25000E+00
+Reference OPD           :	Exit Pupil  
+Paraxial Rays Setting   :	Ignore Coordinate Breaks  
+Method to Compute F/#   :	Tracing Rays  
+Method to Compute Huygens Integral   : Auto
+Print Coordinate Breaks :	On
+Multi-Threading         :	On
+OPD Modulo 2 Pi         :	Off
+Temperature (C)         : 	    2.00000E+01
+Pressure (ATM)          : 	    1.00000E+00
+Adjust Index Data To Environment  :	Off
+Effective Focal Length  :	       -5.004191	(in air at system temperature and pressure)
+Effective Focal Length  :	       -5.004191	(in image space)
+Back Focal Length       :	        606.7562
+Total Track             :	        613.4896
+Image Space F/#         :	       0.6808423
+Paraxial Working F/#    :	       0.6808423
+Working F/#             :	       0.6808423
+Image Space NA          :	       0.5919144
+Object Space NA         :	       3.675e-10
+Stop Radius             :	           3.675
+Paraxial Image Height   :	               0
+Paraxial Magnification  :	               0
+Entrance Pupil Diameter :	            7.35
+Entrance Pupil Position :	               0
+Exit Pupil Diameter     :	         1.82007
+Exit Pupil Position     :	        1.256979
+Field Type              : 	Angle in degrees
+Maximum Radial Field    :	               0
+Primary Wavelength [µm] :	            0.92
+Angular Magnification   :	        4.038307
+Lens Units              :	   Millimeters
+Source Units            :	   Watts 
+Analysis Units          :	   Watts/cm^2 
+Afocal Mode Units       :	   milliradians
+MTF Units               :	   cycles/millimeter 
+Include Calculated Data in Session File  :	On 
+Include Calculated Data in Session File  :	On 
+ 
+Fields          : 1
+Field Type              : 	Angle in degrees
+ #  	   X-Value     	  Y-Value     	   Weight
+ 1 	      0.000000 	      0.000000 	      1.000000
+ 
+Vignetting Factors
+ #     	VDX     	VDY     	VCX     	VCY     	VAN
+ 1 	 0.000000 	 0.000000 	 0.000000 	 0.000000 	 0.000000
+ 
+Wavelengths     : 1
+Units: µm
+ #       	Value       	Weight
+ 1 	      0.920000 	      1.000000
+ 
+Predicted coordinate ABCD matrix:
+A = 	      -5.076
+B = 	           0
+C = 	           0
+D = 	      -5.076
+ 
+SURFACE DATA SUMMARY:
+
+Surf       	Type        	Radius        	Thickness           	Glass      	  Clear Diam   	  Chip Zone  	  Mech Diam       	   Conic        	Comment
+ OBJ	 STANDARD	       Infinity	       Infinity	                     	             0	             0	             0	              0	 
+ STO	 STANDARD	       Infinity	       15.44949	                     	          7.35	             0	          7.35	              0	 
+   2	 COORDBRK	              -	              0	                     	             -	             -	             -	              -	 
+   3	 COORDBRK	              -	          0.441	                     	             -	             -	             -	              -	 
+   4	 COORDBRK	              -	         -0.441	                     	             -	             -	             -	              -	 RayCrafter scanner Saturn 5B-5mm fast (fast axis)
+   5	 STANDARD	       Infinity	              0	               MIRROR	      12.94501	             0	      12.94501	              0	 Saturn 5B-5mm fast
+   6	 COORDBRK	              -	          0.441	                     	             -	             -	             -	              -	 
+   7	 COORDBRK	              -	         -0.441	                     	             -	             -	             -	              -	 
+   8	 COORDBRK	              -	      -8.698332	                     	             -	             -	             -	              -	 
+   9	 COORDBRK	              -	              0	                     	             -	             -	             -	              -	 
+  10	 COORDBRK	              -	         -0.441	                     	             -	             -	             -	              -	 
+  11	 COORDBRK	              -	          0.441	                     	             -	             -	             -	              -	 RayCrafter scanner Saturn 5B-5mm slow
+  12	 STANDARD	       Infinity	              0	               MIRROR	      21.23426	             0	      21.23426	              0	 Saturn 5B-5mm slow
+  13	 COORDBRK	              -	         -0.441	                     	             -	             -	             -	              -	 
+  14	 COORDBRK	              -	          0.441	                     	             -	             -	             -	              -	 
+  15	 COORDBRK	              -	      -4.349166	                     	             -	             -	             -	              -	 
+  16	 STANDARD	       Infinity	         37.837	                     	          7.35	             0	          7.35	              0	 
+  17	 BLACKBOX	              -	       50.89049	                    -	            31	             0	            31	              -	 SL50-2P2.ZBB
+  18	 STANDARD	       Infinity	       207.4646	                     	          26.6	             0	          26.6	              0	 
+  19	 STANDARD	       Infinity	              0	                     	      26.69179	             0	      26.69179	              0	 
+  20	 BLACKBOX	              -	       38.54996	                    -	            50	             0	            50	              -	 TL200-2P2.ZBB
+  21	 STANDARD	       Infinity	       191.8634	                     	            50	             0	            50	              0	 
+  22	 STANDARD	       Infinity	             -1	                     	            20	             0	            20	              0	 Back Aperture plane
+  23	 BLACKBOX	              -	        65.1163	                    -	      43.23802	             0	      43.23802	              -	 Cousa_BlackBox.ZBB
+  24	 STANDARD	       Infinity	        20.3658	                     	      24.39792	             0	      24.39792	              0	 
+ IMA	 STANDARD	       Infinity	               	                     	    0.01798869	             0	    0.01798869	              0	 
+ 
+
+
+SURFACE DATA DETAIL:
+
+Surface OBJ STANDARD 
+
+Surface STO STANDARD 
+
+Surface   2 COORDBRK 
+Decenter X               :                0
+Decenter Y               :                0
+Tilt About X             :                0
+Tilt About Y             :              -45
+Tilt About Z             :                0
+Order                    : Decenter then tilt
+
+Surface   3 COORDBRK 
+Decenter X               :                0
+Decenter Y               :                0
+Tilt About X             :                0
+Tilt About Y             :                0
+Tilt About Z             :                0
+Order                    : Decenter then tilt
+
+Surface   4 COORDBRK RayCrafter scanner Saturn 5B-5mm fast (fast axis)
+Decenter X               :                0
+Decenter Y               :                0
+Tilt About X             :                0
+Tilt About Y             :                0
+Tilt About Z             :                0
+Order                    : Decenter then tilt
+
+Surface   5 STANDARD Saturn 5B-5mm fast
+Mirror Substrate         : Curved, Thickness = 2.58900E-01
+Aperture                 : Rectangular Aperture
+X Half Width             :              5.2
+Y Half Width             :            3.854
+
+Surface   6 COORDBRK 
+Decenter X               :                0
+Decenter Y               :                0
+Tilt About X             :                0
+Tilt About Y             :                0
+Tilt About Z             :                0
+Order                    : Decenter then tilt
+
+Surface   7 COORDBRK 
+Decenter X               :                0
+Decenter Y               :                0
+Tilt About X             :                0
+Tilt About Y             :                0
+Tilt About Z             :                0
+Order                    : Decenter then tilt
+
+Surface   8 COORDBRK 
+Decenter X               :                0
+Decenter Y               :                0
+Tilt About X             :                0
+Tilt About Y             :              -45
+Tilt About Z             :                0
+Order                    : Decenter then tilt
+
+Surface   9 COORDBRK 
+Decenter X               :                0
+Decenter Y               :                0
+Tilt About X             :               45
+Tilt About Y             :                0
+Tilt About Z             :                0
+Order                    : Decenter then tilt
+
+Surface  10 COORDBRK 
+Decenter X               :                0
+Decenter Y               :                0
+Tilt About X             :                0
+Tilt About Y             :                0
+Tilt About Z             :                0
+Order                    : Decenter then tilt
+
+Surface  11 COORDBRK RayCrafter scanner Saturn 5B-5mm slow
+Decenter X               :                0
+Decenter Y               :                0
+Tilt About X             :                0
+Tilt About Y             :                0
+Tilt About Z             :                0
+Order                    : Decenter then tilt
+
+Surface  12 STANDARD Saturn 5B-5mm slow
+Mirror Substrate         : Curved, Thickness = 4.24685E-01
+Aperture                 : Rectangular Aperture
+X Half Width             :            9.857
+Y Half Width             :            3.945
+
+Surface  13 COORDBRK 
+Decenter X               :                0
+Decenter Y               :                0
+Tilt About X             :                0
+Tilt About Y             :                0
+Tilt About Z             :                0
+Order                    : Decenter then tilt
+
+Surface  14 COORDBRK 
+Decenter X               :                0
+Decenter Y               :                0
+Tilt About X             :                0
+Tilt About Y             :                0
+Tilt About Z             :                0
+Order                    : Decenter then tilt
+
+Surface  15 COORDBRK 
+Decenter X               :                0
+Decenter Y               :                0
+Tilt About X             :               45
+Tilt About Y             :                0
+Tilt About Z             :                0
+Order                    : Decenter then tilt
+
+Surface  16 STANDARD 
+
+Surface  17 BLACKBOX SL50-2P2.ZBB
+Aperture                 : Circular Aperture
+Minimum Radius           :                0
+Maximum Radius           :             15.5
+
+Surface  18 STANDARD 
+Aperture                 : Floating Aperture
+Maximum Radius           :             13.3
+
+Surface  19 STANDARD 
+
+Surface  20 BLACKBOX TL200-2P2.ZBB
+Aperture                 : Circular Aperture
+Minimum Radius           :                0
+Maximum Radius           :               25
+
+Surface  21 STANDARD 
+Aperture                 : Floating Aperture
+Maximum Radius           :               25
+
+Surface  22 STANDARD Back Aperture plane
+Aperture                 : Circular Aperture
+Minimum Radius           :                0
+Maximum Radius           :               10
+
+Surface  23 BLACKBOX Cousa_BlackBox.ZBB
+Aperture                 : Circular Aperture
+Minimum Radius           :                0
+Maximum Radius           :        21.619011
+
+Surface  24 STANDARD 
+
+Surface IMA STANDARD 
+ 
+EDGE THICKNESS DATA:
+
+Surf        	 X-Edge        	 Y-Edge
+ STO 	     15.449492 	     15.449492
+   2 	      0.000000 	      0.000000
+   3 	      0.441000 	      0.441000
+   4 	     -0.441000 	     -0.441000
+   5 	      0.000000 	      0.000000
+   6 	      0.441000 	      0.441000
+   7 	     -0.441000 	     -0.441000
+   8 	     -8.698332 	     -8.698332
+   9 	      0.000000 	      0.000000
+  10 	     -0.441000 	     -0.441000
+  11 	      0.441000 	      0.441000
+  12 	      0.000000 	      0.000000
+  13 	     -0.441000 	     -0.441000
+  14 	      0.441000 	      0.441000
+  15 	     -4.349166 	     -4.349166
+  16 	     37.837000 	     37.837000
+  17 	     50.890492 	     50.890492
+  18 	    207.464571 	    207.464571
+  19 	      0.000000 	      0.000000
+  20 	     38.549956 	     38.549956
+  21 	    191.863446 	    191.863446
+  22 	     -1.000000 	     -1.000000
+  23 	     65.116297 	     65.116297
+  24 	     20.365798 	     20.365798
+ IMA 	      0.000000 	      0.000000
+ 
+MULTI-CONFIGURATION DATA:
+
+Configuration   1:
+
+  1 Param 4     4 :             5 
+  2 Param 4     7 :            -5 
+  3 Param 3    11 :            -5 
+  4 Param 3    14 :             5 
+
+Configuration   2:
+
+  1 Param 4     4 :             5 
+  2 Param 4     7 :            -5 
+  3 Param 3    11 :             0 
+  4 Param 3    14 :             0 
+
+Configuration   3:
+
+  1 Param 4     4 :             5 
+  2 Param 4     7 :            -5 
+  3 Param 3    11 :             5 
+  4 Param 3    14 :            -5 
+
+Configuration   4:
+
+  1 Param 4     4 :             0 
+  2 Param 4     7 :             0 
+  3 Param 3    11 :            -5 
+  4 Param 3    14 :             5 
+
+Configuration   5:
+
+  1 Param 4     4 :             0 
+  2 Param 4     7 :             0 
+  3 Param 3    11 :          -2.5 
+  4 Param 3    14 :           2.5 
+
+Configuration   6:
+
+  1 Param 4     4 :             0 
+  2 Param 4     7 :             0 
+  3 Param 3    11 :             0 
+  4 Param 3    14 :             0 
+
+Configuration   7:
+
+  1 Param 4     4 :             0 
+  2 Param 4     7 :             0 
+  3 Param 3    11 :           2.5 
+  4 Param 3    14 :          -2.5 
+
+Configuration   8:
+
+  1 Param 4     4 :             0 
+  2 Param 4     7 :             0 
+  3 Param 3    11 :             5 
+  4 Param 3    14 :            -5 
+
+Configuration   9:
+
+  1 Param 4     4 :            -5 
+  2 Param 4     7 :             5 
+  3 Param 3    11 :            -5 
+  4 Param 3    14 :             5 
+
+Configuration  10:
+
+  1 Param 4     4 :            -5 
+  2 Param 4     7 :             5 
+  3 Param 3    11 :             0 
+  4 Param 3    14 :             0 
+
+Configuration  11:
+
+  1 Param 4     4 :            -5 
+  2 Param 4     7 :             5 
+  3 Param 3    11 :             5 
+  4 Param 3    14 :            -5 
+ 
+SOLVE AND VARIABLE DATA:
+
+ Semi Diameter   5      : Fixed
+ Semi Diameter  12      : Fixed
+ Semi Diameter  17      : Fixed
+ Semi Diameter  18      : Fixed
+ Semi Diameter  20      : Fixed
+ Semi Diameter  21      : Fixed
+ Semi Diameter  22      : Fixed
+ Mech Semi Diameter  22 : Fixed
+ Semi Diameter  23      : Fixed
+ 
+INDEX OF REFRACTION DATA:
+
+System Temperature:   20.0000 Celsius
+System Pressure   :    1.0000 Atmospheres
+Absolute air index:    1.000270 at wavelength 0.920000 µm
+Index data is relative to air at the system temperature and pressure.
+Wavelengths are measured in air at the system temperature and pressure.
+ 
+Surf                 	 Glass 	   Temp      	Pres  	   0.92000000
+   0 	                       	  20.00 	    1.00  	  1.0000000000	
+   1 	                       	  20.00 	    1.00  	  1.0000000000	
+   2 	               <CRD BRK>        	        	  1.0000000000	
+   3 	               <CRD BRK>        	        	  1.0000000000	
+   4 	               <CRD BRK>        	        	  1.0000000000	
+   5 	                MIRROR 	  20.00 	    1.00  	  1.0000000000	
+   6 	               <CRD BRK>        	        	  1.0000000000	
+   7 	               <CRD BRK>        	        	  1.0000000000	
+   8 	               <CRD BRK>        	        	  1.0000000000	
+   9 	               <CRD BRK>        	        	  1.0000000000	
+  10 	               <CRD BRK>        	        	  1.0000000000	
+  11 	               <CRD BRK>        	        	  1.0000000000	
+  12 	                MIRROR 	  20.00 	    1.00  	  1.0000000000	
+  13 	               <CRD BRK>        	        	  1.0000000000	
+  14 	               <CRD BRK>        	        	  1.0000000000	
+  15 	               <CRD BRK>        	        	  1.0000000000	
+  16 	                       	  20.00 	    1.00  	  1.0000000000	
+  17 	                       	  20.00 	    1.00  	  1.0000000000	
+  18 	                       	  20.00 	    1.00  	  1.0000000000	
+  19 	                       	  20.00 	    1.00  	  1.0000000000	
+  20 	                       	  20.00 	    1.00  	  1.0000000000	
+  21 	                       	  20.00 	    1.00  	  1.0000000000	
+  22 	                       	  20.00 	    1.00  	  1.0000000000	
+  23 	                       	  20.00 	    1.00  	  1.0000000000	
+  24 	                       	  20.00 	    1.00  	  1.0000000000	
+  25 	                       	  20.00 	    1.00  	  1.0000000000	
+ 
+THERMAL COEFFICIENT OF EXPANSION DATA:
+
+Surf                  	 Glass     	   TCE * 10E-6
+  0  	                         	  0.0000000000
+  1  	                         	  0.0000000000
+  2 	               <CRD BRK>  	  0.0000000000
+  3 	               <CRD BRK>  	  0.0000000000
+  4 	               <CRD BRK>  	  0.0000000000
+  5  	                MIRROR   	  0.0000000000
+  6 	               <CRD BRK>  	  0.0000000000
+  7 	               <CRD BRK>  	  0.0000000000
+  8 	               <CRD BRK>  	  0.0000000000
+  9 	               <CRD BRK>  	  0.0000000000
+ 10 	               <CRD BRK>  	  0.0000000000
+ 11 	               <CRD BRK>  	  0.0000000000
+ 12  	                MIRROR   	  0.0000000000
+ 13 	               <CRD BRK>  	  0.0000000000
+ 14 	               <CRD BRK>  	  0.0000000000
+ 15 	               <CRD BRK>  	  0.0000000000
+ 16  	                         	  0.0000000000
+ 17  	                         	  0.0000000000
+ 18  	                         	  0.0000000000
+ 19  	                         	  0.0000000000
+ 20  	                         	  0.0000000000
+ 21  	                         	  0.0000000000
+ 22  	                         	  0.0000000000
+ 23  	                         	  0.0000000000
+ 24  	                         	  0.0000000000
+ 25  	                         	  0.0000000000
+ 
+GLOBAL VERTEX COORDINATES, ORIENTATIONS, AND ROTATION/OFFSET MATRICES:
+
+Reference Surface: 1
+
+Surf           	R11           	R12            	R13                 	X          	   Tilt X
+               	R21            	R22            	R23                 	Y          	   Tilt Y
+               	R31            	R32            	R33                 	Z          	   Tilt Z
+
+  1 	  1.0000000000 	  0.0000000000 	  0.0000000000 	  0.000000000E+00 	  0.000000000E+00 	
+    	  0.0000000000 	  1.0000000000 	  0.0000000000 	  0.000000000E+00 	  0.000000000E+00
+    	  0.0000000000 	  0.0000000000 	  1.0000000000 	  0.000000000E+00 	  0.000000000E+00
+
+  2 	  0.7071067812 	  0.0000000000 	 -0.7071067812 	  0.000000000E+00 	  0.000000000E+00 	
+    	  0.0000000000 	  1.0000000000 	  0.0000000000 	  0.000000000E+00 	 -4.500000000E+01
+    	  0.7071067812 	  0.0000000000 	  0.7071067812 	  1.544949181E+01 	  0.000000000E+00
+
+  3 	  0.7071067812 	  0.0000000000 	 -0.7071067812 	  0.000000000E+00 	  0.000000000E+00 	
+    	  0.0000000000 	  1.0000000000 	  0.0000000000 	  0.000000000E+00 	 -4.500000000E+01
+    	  0.7071067812 	  0.0000000000 	  0.7071067812 	  1.544949181E+01 	  0.000000000E+00
+
+  4 	  0.7071067812 	  0.0000000000 	 -0.7071067812 	 -3.118340905E-01 	  0.000000000E+00 	RayCrafter scanner Saturn 5B-5mm fast (fast axis)
+    	  0.0000000000 	  1.0000000000 	  0.0000000000 	  0.000000000E+00 	 -4.500000000E+01
+    	  0.7071067812 	  0.0000000000 	  0.7071067812 	  1.576132590E+01 	  0.000000000E+00
+
+  5 	  0.7071067812 	  0.0000000000 	 -0.7071067812 	  0.000000000E+00 	  0.000000000E+00 	Saturn 5B-5mm fast
+    	  0.0000000000 	  1.0000000000 	  0.0000000000 	  0.000000000E+00 	 -4.500000000E+01
+    	  0.7071067812 	  0.0000000000 	  0.7071067812 	  1.544949181E+01 	  0.000000000E+00
+
+  6 	  0.7071067812 	  0.0000000000 	 -0.7071067812 	  0.000000000E+00 	  0.000000000E+00 	
+    	  0.0000000000 	  1.0000000000 	  0.0000000000 	  0.000000000E+00 	 -4.500000000E+01
+    	  0.7071067812 	  0.0000000000 	  0.7071067812 	  1.544949181E+01 	  0.000000000E+00
+
+  7 	  0.7071067812 	  0.0000000000 	 -0.7071067812 	 -3.118340905E-01 	  0.000000000E+00 	
+    	  0.0000000000 	  1.0000000000 	  0.0000000000 	  0.000000000E+00 	 -4.500000000E+01
+    	  0.7071067812 	  0.0000000000 	  0.7071067812 	  1.576132590E+01 	  0.000000000E+00
+
+  8 	  0.0000000000 	  0.0000000000 	 -1.0000000000 	  0.000000000E+00 	  0.000000000E+00 	
+    	  0.0000000000 	  1.0000000000 	  0.0000000000 	  0.000000000E+00 	 -9.000000000E+01
+    	  1.0000000000 	  0.0000000000 	  0.0000000000 	  1.544949181E+01 	  0.000000000E+00
+
+  9 	  0.0000000000 	 -0.7071067812 	 -0.7071067812 	  8.698331819E+00 	  9.000000000E+01 	
+    	  0.0000000000 	  0.7071067812 	 -0.7071067812 	  0.000000000E+00 	 -4.500000000E+01
+    	  1.0000000000 	  0.0000000000 	  0.0000000000 	  1.544949181E+01 	  9.000000000E+01
+
+ 10 	  0.0000000000 	 -0.7071067812 	 -0.7071067812 	  8.698331819E+00 	  9.000000000E+01 	
+    	  0.0000000000 	  0.7071067812 	 -0.7071067812 	  0.000000000E+00 	 -4.500000000E+01
+    	  1.0000000000 	  0.0000000000 	  0.0000000000 	  1.544949181E+01 	  9.000000000E+01
+
+ 11 	  0.0000000000 	 -0.7071067812 	 -0.7071067812 	  9.010165909E+00 	  9.000000000E+01 	RayCrafter scanner Saturn 5B-5mm slow
+    	  0.0000000000 	  0.7071067812 	 -0.7071067812 	  3.118340905E-01 	 -4.500000000E+01
+    	  1.0000000000 	  0.0000000000 	  0.0000000000 	  1.544949181E+01 	  9.000000000E+01
+
+ 12 	  0.0000000000 	 -0.7071067812 	 -0.7071067812 	  8.698331819E+00 	  9.000000000E+01 	Saturn 5B-5mm slow
+    	  0.0000000000 	  0.7071067812 	 -0.7071067812 	  0.000000000E+00 	 -4.500000000E+01
+    	  1.0000000000 	  0.0000000000 	  0.0000000000 	  1.544949181E+01 	  9.000000000E+01
+
+ 13 	  0.0000000000 	 -0.7071067812 	 -0.7071067812 	  8.698331819E+00 	  9.000000000E+01 	
+    	  0.0000000000 	  0.7071067812 	 -0.7071067812 	  0.000000000E+00 	 -4.500000000E+01
+    	  1.0000000000 	  0.0000000000 	  0.0000000000 	  1.544949181E+01 	  9.000000000E+01
+
+ 14 	  0.0000000000 	 -0.7071067812 	 -0.7071067812 	  9.010165909E+00 	  9.000000000E+01 	
+    	  0.0000000000 	  0.7071067812 	 -0.7071067812 	  3.118340905E-01 	 -4.500000000E+01
+    	  1.0000000000 	  0.0000000000 	  0.0000000000 	  1.544949181E+01 	  9.000000000E+01
+
+ 15 	  0.0000000000 	 -1.0000000000 	  0.0000000000 	  8.698331819E+00 	  9.000000000E+01 	
+    	  0.0000000000 	  0.0000000000 	 -1.0000000000 	  0.000000000E+00 	  0.000000000E+00
+    	  1.0000000000 	  0.0000000000 	  0.0000000000 	  1.544949181E+01 	  9.000000000E+01
+
+ 16 	  0.0000000000 	 -1.0000000000 	  0.0000000000 	  8.698331819E+00 	  9.000000000E+01 	
+    	  0.0000000000 	  0.0000000000 	 -1.0000000000 	  4.349165909E+00 	  0.000000000E+00
+    	  1.0000000000 	  0.0000000000 	  0.0000000000 	  1.544949181E+01 	  9.000000000E+01
+
+ 17 	  0.0000000000 	 -1.0000000000 	  0.0000000000 	  8.698331819E+00 	  9.000000000E+01 	SL50-2P2.ZBB
+    	  0.0000000000 	  0.0000000000 	 -1.0000000000 	 -3.348783409E+01 	  0.000000000E+00
+    	  1.0000000000 	  0.0000000000 	  0.0000000000 	  1.544949181E+01 	  9.000000000E+01
+
+ 18 	  0.0000000000 	 -1.0000000000 	  0.0000000000 	  8.698331819E+00 	  9.000000000E+01 	
+    	  0.0000000000 	  0.0000000000 	 -1.0000000000 	 -8.437832654E+01 	  0.000000000E+00
+    	  1.0000000000 	  0.0000000000 	  0.0000000000 	  1.544949181E+01 	  9.000000000E+01
+
+ 19 	  0.0000000000 	 -1.0000000000 	  0.0000000000 	  8.698331819E+00 	  9.000000000E+01 	
+    	  0.0000000000 	  0.0000000000 	 -1.0000000000 	 -2.918428979E+02 	  0.000000000E+00
+    	  1.0000000000 	  0.0000000000 	  0.0000000000 	  1.544949181E+01 	  9.000000000E+01
+
+ 20 	  0.0000000000 	 -1.0000000000 	  0.0000000000 	  8.698331819E+00 	  9.000000000E+01 	TL200-2P2.ZBB
+    	  0.0000000000 	  0.0000000000 	 -1.0000000000 	 -2.918428979E+02 	  0.000000000E+00
+    	  1.0000000000 	  0.0000000000 	  0.0000000000 	  1.544949181E+01 	  9.000000000E+01
+
+ 21 	  0.0000000000 	 -1.0000000000 	  0.0000000000 	  8.698331819E+00 	  9.000000000E+01 	
+    	  0.0000000000 	  0.0000000000 	 -1.0000000000 	 -3.303928534E+02 	  0.000000000E+00
+    	  1.0000000000 	  0.0000000000 	  0.0000000000 	  1.544949181E+01 	  9.000000000E+01
+
+ 22 	  0.0000000000 	 -1.0000000000 	  0.0000000000 	  8.698331819E+00 	  9.000000000E+01 	Back Aperture plane
+    	  0.0000000000 	  0.0000000000 	 -1.0000000000 	 -5.222562993E+02 	  0.000000000E+00
+    	  1.0000000000 	  0.0000000000 	  0.0000000000 	  1.544949181E+01 	  9.000000000E+01
+
+ 23 	  0.0000000000 	 -1.0000000000 	  0.0000000000 	  8.698331819E+00 	  9.000000000E+01 	Cousa_BlackBox.ZBB
+    	  0.0000000000 	  0.0000000000 	 -1.0000000000 	 -5.212562993E+02 	  0.000000000E+00
+    	  1.0000000000 	  0.0000000000 	  0.0000000000 	  1.544949181E+01 	  9.000000000E+01
+
+ 24 	  0.0000000000 	 -1.0000000000 	  0.0000000000 	  8.698331819E+00 	  9.000000000E+01 	
+    	  0.0000000000 	  0.0000000000 	 -1.0000000000 	 -5.863725965E+02 	  0.000000000E+00
+    	  1.0000000000 	  0.0000000000 	  0.0000000000 	  1.544949181E+01 	  9.000000000E+01
+
+ 25 	  0.0000000000 	 -1.0000000000 	  0.0000000000 	  8.698331819E+00 	  9.000000000E+01 	
+    	  0.0000000000 	  0.0000000000 	 -1.0000000000 	 -6.067383940E+02 	  0.000000000E+00
+    	  1.0000000000 	  0.0000000000 	  0.0000000000 	  1.544949181E+01 	  9.000000000E+01
+
+ 
+GLOBAL SURFACE CENTER OF CURVATURE POINTS:
+
+Reference Surface: 1
+
+Surf             	X              	Y              	Z
+  1              	-              	-              	- 	
+  2              	-              	-              	- 	
+  3              	-              	-              	- 	
+  4              	-              	-              	- 	RayCrafter scanner Saturn 5B-5mm fast (fast axis)
+  5              	-              	-              	- 	Saturn 5B-5mm fast
+  6              	-              	-              	- 	
+  7              	-              	-              	- 	
+  8              	-              	-              	- 	
+  9              	-              	-              	- 	
+ 10              	-              	-              	- 	
+ 11              	-              	-              	- 	RayCrafter scanner Saturn 5B-5mm slow
+ 12              	-              	-              	- 	Saturn 5B-5mm slow
+ 13              	-              	-              	- 	
+ 14              	-              	-              	- 	
+ 15              	-              	-              	- 	
+ 16              	-              	-              	- 	
+ 17              	-              	-              	- 	SL50-2P2.ZBB
+ 18              	-              	-              	- 	
+ 19              	-              	-              	- 	
+ 20              	-              	-              	- 	TL200-2P2.ZBB
+ 21              	-              	-              	- 	
+ 22              	-              	-              	- 	Back Aperture plane
+ 23              	-              	-              	- 	Cousa_BlackBox.ZBB
+ 24              	-              	-              	- 	
+ 25              	-              	-              	- 	
+ 
+ELEMENT VOLUME DATA:
+
+For centered elements with plane or spherical circular faces, exact
+volumes are computed by assuming edges are squared up to the larger
+of the front and back radial aperture.
+
+For all other elements, approximate volumes are numerically integrated
+to 0.1% accuracy. Zero volume means the volume cannot be accurately computed.
+
+Single elements that are duplicated in the Lens Data Editor
+for ray tracing purposes may be listed more than once yielding
+incorrect total mass estimates.
+
+                            	 Volume cc   	Density g/cc       	Mass g
+Total Mass:                                           	      0.000000
+ 
+F/# DATA:
+
+F/# calculations consider vignetting factors and ignore surface apertures.
+
+     Wavelength:	     	    0.920000    	
+#	            Field       	Tan       	Sag
+1	        0.0000 (deg):	   0.7367 	   0.7367
+ 
+CARDINAL POINTS:
+
+Object space positions are measured with respect to surface 1.
+Image space positions are measured with respect to the image surface.
+The index in both the object space and image space is considered.
+
+                                 	Object Space           	Image Space
+W = 	0.920000	(Primary)
+Focal Length          : 	           5.004191 	          -5.004191
+Focal Planes          : 	          20.208459 	           0.017799
+Principal Planes      : 	          15.204268 	           5.021990
+Anti-Principal Planes : 	          25.212650 	          -4.986392
+Nodal Planes          : 	          15.204268 	           5.021990
+Anti-Nodal Planes     : 	          25.212650 	          -4.986392
+ 
+PHYSICAL OPTICS PROPAGATION SETTINGS SUMMARY:
+
+ OBJ STANDARD                    
+Use Rays To Propagate To Next Surface  : Off
+Recompute Pilot Beam                   : Off
+Do Not Rescale Beam Size Using Ray Data: Off
+Use Angular Spectrum Propagator        : Off
+Use X-Axis Reference                   : Off
+Output Pilot Radius                    : Best Fit
+ STO STANDARD                    
+Use Rays To Propagate To Next Surface  : Off
+Recompute Pilot Beam                   : Off
+Do Not Rescale Beam Size Using Ray Data: Off
+Use Angular Spectrum Propagator        : Off
+Use X-Axis Reference                   : Off
+Output Pilot Radius                    : Best Fit
+   2 COORDBRK                    
+Use Rays To Propagate To Next Surface  : Off
+Recompute Pilot Beam                   : Off
+Do Not Rescale Beam Size Using Ray Data: Off
+Use Angular Spectrum Propagator        : Off
+Use X-Axis Reference                   : Off
+Output Pilot Radius                    : Best Fit
+   3 COORDBRK                    
+Use Rays To Propagate To Next Surface  : Off
+Recompute Pilot Beam                   : Off
+Do Not Rescale Beam Size Using Ray Data: Off
+Use Angular Spectrum Propagator        : Off
+Use X-Axis Reference                   : Off
+Output Pilot Radius                    : Best Fit
+   4 COORDBRKRayCrafter scanner Sat
+Use Rays To Propagate To Next Surface  : Off
+Recompute Pilot Beam                   : Off
+Do Not Rescale Beam Size Using Ray Data: Off
+Use Angular Spectrum Propagator        : Off
+Use X-Axis Reference                   : Off
+Output Pilot Radius                    : Best Fit
+   5 STANDARD  Saturn 5B-5mm fast
+Use Rays To Propagate To Next Surface  : Off
+Recompute Pilot Beam                   : Off
+Do Not Rescale Beam Size Using Ray Data: Off
+Use Angular Spectrum Propagator        : Off
+Use X-Axis Reference                   : Off
+Output Pilot Radius                    : Best Fit
+   6 COORDBRK                    
+Use Rays To Propagate To Next Surface  : Off
+Recompute Pilot Beam                   : Off
+Do Not Rescale Beam Size Using Ray Data: Off
+Use Angular Spectrum Propagator        : Off
+Use X-Axis Reference                   : Off
+Output Pilot Radius                    : Best Fit
+   7 COORDBRK                    
+Use Rays To Propagate To Next Surface  : Off
+Recompute Pilot Beam                   : Off
+Do Not Rescale Beam Size Using Ray Data: Off
+Use Angular Spectrum Propagator        : Off
+Use X-Axis Reference                   : Off
+Output Pilot Radius                    : Best Fit
+   8 COORDBRK                    
+Use Rays To Propagate To Next Surface  : Off
+Recompute Pilot Beam                   : Off
+Do Not Rescale Beam Size Using Ray Data: Off
+Use Angular Spectrum Propagator        : Off
+Use X-Axis Reference                   : Off
+Output Pilot Radius                    : Best Fit
+   9 COORDBRK                    
+Use Rays To Propagate To Next Surface  : Off
+Recompute Pilot Beam                   : Off
+Do Not Rescale Beam Size Using Ray Data: Off
+Use Angular Spectrum Propagator        : Off
+Use X-Axis Reference                   : Off
+Output Pilot Radius                    : Best Fit
+  10 COORDBRK                    
+Use Rays To Propagate To Next Surface  : Off
+Recompute Pilot Beam                   : Off
+Do Not Rescale Beam Size Using Ray Data: Off
+Use Angular Spectrum Propagator        : Off
+Use X-Axis Reference                   : Off
+Output Pilot Radius                    : Best Fit
+  11 COORDBRKRayCrafter scanner Sat
+Use Rays To Propagate To Next Surface  : Off
+Recompute Pilot Beam                   : Off
+Do Not Rescale Beam Size Using Ray Data: Off
+Use Angular Spectrum Propagator        : Off
+Use X-Axis Reference                   : Off
+Output Pilot Radius                    : Best Fit
+  12 STANDARD  Saturn 5B-5mm slow
+Use Rays To Propagate To Next Surface  : Off
+Recompute Pilot Beam                   : Off
+Do Not Rescale Beam Size Using Ray Data: Off
+Use Angular Spectrum Propagator        : Off
+Use X-Axis Reference                   : Off
+Output Pilot Radius                    : Best Fit
+  13 COORDBRK                    
+Use Rays To Propagate To Next Surface  : Off
+Recompute Pilot Beam                   : Off
+Do Not Rescale Beam Size Using Ray Data: Off
+Use Angular Spectrum Propagator        : Off
+Use X-Axis Reference                   : Off
+Output Pilot Radius                    : Best Fit
+  14 COORDBRK                    
+Use Rays To Propagate To Next Surface  : Off
+Recompute Pilot Beam                   : Off
+Do Not Rescale Beam Size Using Ray Data: Off
+Use Angular Spectrum Propagator        : Off
+Use X-Axis Reference                   : Off
+Output Pilot Radius                    : Best Fit
+  15 COORDBRK                    
+Use Rays To Propagate To Next Surface  : Off
+Recompute Pilot Beam                   : Off
+Do Not Rescale Beam Size Using Ray Data: Off
+Use Angular Spectrum Propagator        : Off
+Use X-Axis Reference                   : Off
+Output Pilot Radius                    : Best Fit
+  16 STANDARD                    
+Use Rays To Propagate To Next Surface  : Off
+Recompute Pilot Beam                   : Off
+Do Not Rescale Beam Size Using Ray Data: Off
+Use Angular Spectrum Propagator        : Off
+Use X-Axis Reference                   : Off
+Output Pilot Radius                    : Best Fit
+  17 BLACKBOX        SL50-2P2.ZBB
+Use Rays To Propagate To Next Surface  : On
+Recompute Pilot Beam                   : Off
+Do Not Rescale Beam Size Using Ray Data: Off
+Use Angular Spectrum Propagator        : Off
+Use X-Axis Reference                   : Off
+Output Pilot Radius                    : Best Fit
+  18 STANDARD                    
+Use Rays To Propagate To Next Surface  : Off
+Recompute Pilot Beam                   : Off
+Do Not Rescale Beam Size Using Ray Data: Off
+Use Angular Spectrum Propagator        : Off
+Use X-Axis Reference                   : Off
+Output Pilot Radius                    : Best Fit
+  19 STANDARD                    
+Use Rays To Propagate To Next Surface  : Off
+Recompute Pilot Beam                   : Off
+Do Not Rescale Beam Size Using Ray Data: Off
+Use Angular Spectrum Propagator        : Off
+Use X-Axis Reference                   : Off
+Output Pilot Radius                    : Best Fit
+  20 BLACKBOX       TL200-2P2.ZBB
+Use Rays To Propagate To Next Surface  : On
+Recompute Pilot Beam                   : Off
+Do Not Rescale Beam Size Using Ray Data: Off
+Use Angular Spectrum Propagator        : Off
+Use X-Axis Reference                   : Off
+Output Pilot Radius                    : Best Fit
+  21 STANDARD                    
+Use Rays To Propagate To Next Surface  : Off
+Recompute Pilot Beam                   : Off
+Do Not Rescale Beam Size Using Ray Data: Off
+Use Angular Spectrum Propagator        : Off
+Use X-Axis Reference                   : Off
+Output Pilot Radius                    : Best Fit
+  22 STANDARD Back Aperture plane
+Use Rays To Propagate To Next Surface  : Off
+Recompute Pilot Beam                   : Off
+Do Not Rescale Beam Size Using Ray Data: Off
+Use Angular Spectrum Propagator        : Off
+Use X-Axis Reference                   : Off
+Output Pilot Radius                    : Best Fit
+  23 BLACKBOX  Cousa_BlackBox.ZBB
+Use Rays To Propagate To Next Surface  : On
+Recompute Pilot Beam                   : Off
+Do Not Rescale Beam Size Using Ray Data: Off
+Use Angular Spectrum Propagator        : Off
+Use X-Axis Reference                   : Off
+Output Pilot Radius                    : Best Fit
+  24 STANDARD                    
+Use Rays To Propagate To Next Surface  : Off
+Recompute Pilot Beam                   : Off
+Do Not Rescale Beam Size Using Ray Data: Off
+Use Angular Spectrum Propagator        : Off
+Use X-Axis Reference                   : Off
+Output Pilot Radius                    : Best Fit
+ IMA STANDARD                    
+Use Rays To Propagate To Next Surface  : Off
+Recompute Pilot Beam                   : Off
+Do Not Rescale Beam Size Using Ray Data: Off
+Use Angular Spectrum Propagator        : Off
+Use X-Axis Reference                   : Off
+Output Pilot Radius                    : Best Fit
+ 
+FILES USED:
+
+Zemax File
+  scan_system_SL50_TL200_Cousa.zmx
+Glass Catalogs
+  SCHOTT.AGF
+Coating Data
+  COATING.DAT
+ABg Data
+  ABG_DATA.DAT
+Black Box Lens File
+  SL50-2P2.ZBB
+  TL200-2P2.ZBB
+  Cousa_BlackBox.ZBB

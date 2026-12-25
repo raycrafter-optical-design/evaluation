@@ -344,12 +344,20 @@ def wavefront_scan_row(scan: dict, paraxial: bool) -> dict:
 
 
 HEIGHT_SCAN_NOTE = (
-    "Zemax's field scan, as its RMS against field aborts on this file (evaluation #294), "
-    "compared {where}. From {first_mm:g} mm rays are stopped and Zemax's operand counts "
+    "Zemax's field scan, as there is no RMS against field for this file (Zemax aborts it where "
+    "it cannot trace a ray, evaluation #294, or it was not asked for), compared {where}. {rest}"
+)
+# Where part of the scan is left out: rays stopped, or the operand failing.
+HEIGHT_SCAN_LEFT_OUT_NOTE = (
+    "From {first_mm:g} mm rays are stopped and Zemax's operand counts "
     "them (evaluation #72), so {counted} points are not scored; from {invalid} it gives 0, "
     "no value"
     "{detail}Heights turned into angles by the tangent rule from the largest field. Not scored, "
     "Zemax's operand against RayCrafter: {listed}"
+)
+HEIGHT_SCAN_COMPLETE_NOTE = (
+    "Every height is scored"
+    f"{DETAIL_MARK}Heights turned into angles by the tangent rule from the largest field"
 )
 
 
@@ -375,13 +383,17 @@ def height_scan_row(scan: dict) -> dict:
         for i in left_out
     )
     last = heights[kept[-1]]
+    rest = HEIGHT_SCAN_COMPLETE_NOTE
+    if len(kept) < len(heights):
+        rest = HEIGHT_SCAN_LEFT_OUT_NOTE.format(
+            first_mm=heights[kept[-1] + 1] if kept[-1] + 1 < len(heights) else heights[kept[-1]],
+            counted=len(left_out),
+            invalid=f"{heights[invalid[0]]:g} mm" if invalid else "no height",
+            detail=DETAIL_MARK,
+            listed=listed or "none",
+        )
     note = HEIGHT_SCAN_NOTE.format(
-        where=f"up to {last:g} mm" if last else "on the axis only",
-        first_mm=heights[kept[-1] + 1] if kept[-1] + 1 < len(heights) else heights[kept[-1]],
-        counted=len(left_out),
-        invalid=f"{heights[invalid[0]]:g} mm" if invalid else "no height",
-        detail=DETAIL_MARK,
-        listed=listed or "none",
+        where=f"up to {last:g} mm" if last else "on the axis only", rest=rest
     )
     return wavefront_row(
         "RMS wavefront against field",
