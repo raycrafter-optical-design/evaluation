@@ -69,11 +69,11 @@
   },
   "11": {
    "status": "planned",
-   "note": "We are preparing a pull request: public properties for the data a glass has, and a Python warning in place of the printed one.",
+   "note": "The pull request is drafted and waits to be checked and filed: a Python warning in place of the printed one. What else we read privately is public already.",
    "found": "2026-11-29",
-   "complexity": "medium",
+   "complexity": "low",
    "importance": "low",
-   "name": "no way to ask what data a glass has",
+   "name": "missing k printed to stdout",
    "kind": "file"
   },
   "12": {
@@ -432,11 +432,11 @@
   },
   "56": {
    "status": "planned",
-   "note": "We are preparing a pull request. Confirmed in Zemax. RayCrafter reads coordinate breaks itself.",
+   "note": "The pull request is drafted and waits to be checked and filed. Confirmed in Zemax. RayCrafter reads coordinate breaks itself.",
    "found": "2026-12-16",
    "complexity": "low",
    "importance": "high",
-   "name": "coordinate break tilt order",
+   "name": "coordinate break order",
    "kind": "file"
   }
  }

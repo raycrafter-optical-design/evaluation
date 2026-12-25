@@ -1,11 +1,33 @@
-"""Evaluation issue 14: No public way to ask what data a glass has, and missing k prints to stdout (to file)
+"""Evaluation issue 14: a missing k is printed to stdout, not given as a Python warning.
 
-Standalone reproduction. Run it against the pinned Optiland (0.6.3):
+Asking a material without extinction data for k, as every trace does, prints a warning to
+standard output. The rest shows what is public already: the wavelengths of a material's data
+(``spectral_range``), and whether n follows a formula (``coefficients`` is empty if it does not).
+
+Standalone; needs only Optiland:
 
     uv run python upstream/repro_material_data_queries.py
 """
 
+import contextlib
+import io
+import warnings
+from importlib.metadata import version
+
 from optiland.materials import Material
 
-Material("CaF2").k(0.555)  # prints to stdout
-print(Material("N-BK7").min_wavelength, Material("N-BK7").max_wavelength)
+with warnings.catch_warnings():
+    warnings.simplefilter("ignore")  # CaF2 is in several catalogues
+    glass = Material("CaF2")
+
+printed = io.StringIO()
+with contextlib.redirect_stdout(printed), warnings.catch_warnings(record=True) as caught:
+    warnings.simplefilter("always")
+    glass.k(0.555)
+
+print("optiland", version("optiland"))
+print("printed to stdout: ", repr(printed.getvalue()))
+print("Python warnings:   ", [f"{w.category.__name__}: {w.message}" for w in caught])
+print("spectral_range('n'):", glass.spectral_range("n"))
+print("spectral_range('k'):", glass.spectral_range("k"))
+print("n follows a formula:", len(glass.coefficients) > 0)

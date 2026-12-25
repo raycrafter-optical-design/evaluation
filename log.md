@@ -1191,3 +1191,11 @@ authored. The crash has no `Upstream` issue: it is an error, not a wrong number.
 **Decision:** the converged reference, on the axis and off, counts each part of the pupil by sqrt(J) of the exit-pupil sphere (`from_zemax/pupil_weight.py`), no longer every ray the same as Zemax does; that value is kept beside it (`zemax_converged_even_weight`) and shown in the row's detail. A field whose run has no rays, or whose rays are not round the axis, gets no value.
 **Why:** a diffraction integral from the plane of the exit pupil, from Zemax's rays alone (no sphere, no weight), each ray's field turned with the ray as light's is, agrees with it to 0.0001 on 16 of 18 on-axis designs and 0.0006 on the rest; every ray the same is up to 0.009 off (Galilean_telescope: 0.1684, 0.1684, even 0.1726). Rejected: sqrt(J / N), exact for a scalar wave only; light being a vector wave nearly cancels the N (raycrafter #583, checked twice). It would have charged RayCrafter with a scalar-against-vector difference of 0.008 on cousa_with_achromat_scan_engine. This is RayCrafter's own weight (raycrafter #236), taken because the integral supports it. Not settled: immersion_object_under_coverslip, whose exit pupil is 1.4 mm from the image (Fresnel number about 3), where the integral moves 0.959 to 0.964 with the plane chosen.
 **Supersedes:** the even amplitude of "On-axis Strehl scored against Zemax's converged OPD" (2026-12-25), not its choice of reference.
+
+## 2026-12-25: What the two Optiland pull requests hold (evaluation #14, #202)
+**Decision:** #14 only turns the print into a Python warning; it adds no property. #202 covers the
+order flag in the reader (tilts and decenters) and the writer. The writer's misplaced surfaces behind
+a tilted one are a separate fault, to be reported by itself if at all.
+**Why:** `spectral_range("n"/"k")` and `coefficients` are already public (0.7.1) and say what we read
+privately; a first draft added `MaterialFile.dispersion_formula`, dropped at the second reading.
+Changing only the reader's tilt order would break order-flag-1 breaks and Optiland's own save and load.

@@ -1,0 +1,128 @@
+From c41bc30a4e63628fa45c22dcb76ff0475667d4a0 Mon Sep 17 00:00:00 2001
+From: Rob Campbell <git@raacampbell.com>
+Date: Fri, 25 Dec 2026 13:46:08 +0000
+Subject: [PATCH] fix(materials): warn, do not print, when k data is missing
+
+---
+ optiland/materials/material_file.py       | 15 ++++---
+ optiland/materials/warnings.py            |  2 +-
+ tests/test_material_missing_extinction.py | 50 +++++++++++++++++++++++
+ 3 files changed, 60 insertions(+), 7 deletions(-)
+ create mode 100644 tests/test_material_missing_extinction.py
+
+diff --git a/optiland/materials/material_file.py b/optiland/materials/material_file.py
+index 4fa1fac..828fe2d 100644
+--- a/optiland/materials/material_file.py
++++ b/optiland/materials/material_file.py
+@@ -11,6 +11,7 @@ from __future__ import annotations
+ import contextlib
+ import math
+ import os
++import warnings
+ from functools import lru_cache
+ 
+ import yaml
+@@ -24,6 +25,7 @@ from optiland.materials.spectral import (
+     interpolate_linear,
+     validate_bounds,
+ )
++from optiland.materials.warnings import OptilandMaterialWarning
+ 
+ # RefractiveIndex.INFO files are immutable while Optiland is running, so a
+ # parsed file can be reused by every Material that resolves to the same path.
+@@ -282,8 +284,8 @@ class MaterialFile(BaseMaterial):
+ 
+     def _calculate_k(self, wavelength, **kwargs):
+         """Retrieves the extinction coefficient of the material at a
+-        given wavelength. If no exxtinction coefficient data is found, it is
+-        assumed to be 0 and prints a warning message, only once.
++        given wavelength. If no extinction coefficient data is found, it is
++        assumed to be 0, with an ``OptilandMaterialWarning``, only once.
+ 
+         Args:
+             wavelength (float or be.ndarray): The wavelength(s) in microns.
+@@ -296,10 +298,11 @@ class MaterialFile(BaseMaterial):
+         # If the extinction coefficient is missing from the file, return 0
+         if self._k is None or self._k_wavelength is None:
+             if not self._k_warning_printed:
+-                material_name = os.path.basename(self.filename)
+-                print(
+-                    f"WARNING: No extinction coefficient data found "
+-                    f"for {material_name}. Assuming it is 0.",
++                warnings.warn(
++                    f"No extinction coefficient data found for "
++                    f"{self.display_name}. Assuming it is 0.",
++                    OptilandMaterialWarning,
++                    stacklevel=2,
+                 )
+ 
+                 # we set it to True to avoid printing the warning again
+diff --git a/optiland/materials/warnings.py b/optiland/materials/warnings.py
+index 70ba992..dbe8275 100644
+--- a/optiland/materials/warnings.py
++++ b/optiland/materials/warnings.py
+@@ -9,4 +9,4 @@ from __future__ import annotations
+ 
+ 
+ class OptilandMaterialWarning(UserWarning):
+-    """Emitted when a material lookup resolves via fuzzy match or has ambiguity."""
++    """Emitted for an ambiguous or fuzzy material lookup, or for missing data."""
+diff --git a/tests/test_material_missing_extinction.py b/tests/test_material_missing_extinction.py
+new file mode 100644
+index 0000000..80d642f
+--- /dev/null
++++ b/tests/test_material_missing_extinction.py
+@@ -0,0 +1,50 @@
++"""How a file material reports that its file has no extinction data."""
++
++from __future__ import annotations
++
++import warnings
++
++import pytest
++
++import optiland.backend as be
++from optiland.materials import Material, MaterialFile, OptilandMaterialWarning
++from tests.utils import assert_allclose
++
++_TABLE = "DATA:\n- type: tabulated n\n  data: |\n    0.4 1.6\n    0.8 1.4\n"
++
++
++def _write(tmp_path) -> str:
++    path = tmp_path / "glass.yml"
++    path.write_text(_TABLE, encoding="utf-8")
++    return str(path)
++
++
++def test_missing_extinction_warns_once_and_prints_nothing(
++    tmp_path, set_test_backend, capsys
++):
++    material = MaterialFile(_write(tmp_path))
++
++    with pytest.warns(
++        OptilandMaterialWarning,
++        match="No extinction coefficient data found for glass.yml",
++    ):
++        assert material.k(0.5) == 0.0
++
++    with warnings.catch_warnings():
++        warnings.simplefilter("error", OptilandMaterialWarning)
++        # Other wavelengths, so that the cached value is not what answers.
++        assert material.k(0.6) == 0.0
++        assert_allclose(material.k(be.array([0.5, 0.7])), [0.0, 0.0])
++
++    assert capsys.readouterr().out == ""
++
++
++def test_missing_extinction_warning_names_a_catalog_material(
++    tmp_path, set_test_backend, monkeypatch
++):
++    path = _write(tmp_path)
++    monkeypatch.setattr(Material, "_retrieve_file", lambda self: (path, {}))
++    material = Material("test glass")
++
++    with pytest.warns(OptilandMaterialWarning, match="found for test glass"):
++        material.k(0.5)
+-- 
+2.39.5 (Apple Git-154)
+
