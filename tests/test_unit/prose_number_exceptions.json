@@ -249,5 +249,13 @@
   "1e-6": "mm, the largest distance between RayCrafter's and Zemax's rays at the image, both configurations (evaluation #5)",
   "3.76": "mm, twice the largest ray height at the image in Zemax's run (own_fields_configurations/rays_at_image.csv: 1.8798 and 1.8036 mm)",
   "3.61": "mm, twice the largest ray height at the image in Zemax's run (own_fields_configurations/rays_at_image.csv: 1.8798 and 1.8036 mm)"
+ },
+ "seidel_ideal_stop_then_singlet": {
+  "0.0062": "Zemax's Huygens MTF against the MTF worked out from Zemax's own rays (independent review of evaluation #266); no analysis file holds it",
+  "0.0096": "Zemax's Huygens MTF against the MTF worked out from Zemax's own rays (independent review of evaluation #266); no analysis file holds it",
+  "0.0015": "Zemax's FFT MTF against the MTF worked out from Zemax's own rays (independent review of evaluation #266); no analysis file holds it",
+  "0.0072": "Zemax's FFT MTF against the MTF worked out from Zemax's own rays (independent review of evaluation #266); no analysis file holds it",
+  "0.0005": "RayCrafter's MTF against the MTF worked out from Zemax's own rays (independent review of evaluation #266); no analysis file holds it",
+  "2e-11": "waves RMS, the phase from Zemax's ray directions against its OPD (independent review of evaluation #266)"
  }
 }
