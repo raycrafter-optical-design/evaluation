@@ -19,5 +19,27 @@
  ],
  "lede": "A converging beam launched far in front of an LA1509-A passes a focus on the way. Zemax must give RayCrafter's Seidel terms, with the signs the focus turns (raycrafter #539).",
  "findings": [],
- "compare_seidel_ideal": true
+ "compare_seidel_ideal": true,
+ "not_working": [
+  {
+   "what": "Seidel sums (Fail).",
+   "cause": "The RayCrafter tested here takes the beam as launched, not as it reaches the lens: S1 5.558e-4 mm against Zemax's 1.115e-3, and S2, S5 and CT with the other sign. Fixed on RayCrafter's dev branch after this version, where every sum is within 0.04 % of Zemax's (<a href=\"https://github.com/raycrafter-optical-design/raycrafter/issues/539\">raycrafter #539</a>).",
+   "ref": "raycrafter #539",
+   "rows": {
+    "raycrafter": [
+     "Ideal-lens design: Seidel sums as printed (Paraxial rows in)"
+    ]
+   }
+  },
+  {
+   "what": "Seidel terms of each lens surface (Fail: not paired).",
+   "cause": "A gap in this comparison: Zemax also lists the flat stop at the source plane, whose terms are all zero, so the surfaces are not paired one by one (<a href=\"https://github.com/raycrafter-optical-design/evaluation/issues/320\">evaluation #320</a>).",
+   "ref": "evaluation #320",
+   "rows": {
+    "raycrafter": [
+     "Ideal-lens design: Seidel terms of the real surfaces"
+    ]
+   }
+  }
+ ]
 }

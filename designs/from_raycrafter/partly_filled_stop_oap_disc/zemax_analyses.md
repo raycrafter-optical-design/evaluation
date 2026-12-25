@@ -2,7 +2,7 @@
 
 What Zemax is asked for and why. The settings are in `zemax_analyses.json`. A person runs
 `evaluation_tools/from_zemax/make_zemax_reference.py` (`RUN_ZEMAX.md` beside it), which writes
-`Zemax_reference_output/`. Not run yet.
+`Zemax_reference_output/`. Run on 2026-12-25 (10:34): see "Result of the run".
 
 ## The design
 
@@ -42,3 +42,12 @@ rays where the bench has them (every ray through in both, landing in the same pl
 (`Round trip:` rows). **DIAM:** Save ZMX's partly filled stop is right for an off-axis parabola's disc; #564 is settled for
 it. **The whole disc:** Zemax fills the whole disc here: Save ZMX gives it another pupil than the
 bench's (a bug on #564: the export must write this case another way). **none:** read the numbers.
+
+## Result of the run (2026-12-25, 10:34, OpticStudio 24.1.3)
+
+No step failed and `run.json` has no warning. **DIAM: pass.** At both fields the 469 rays
+reach 8.890000 mm on the disc, the EPDI is 17.780000 mm and none is stopped, at the disc or on the
+mirror's rim. The rays land where the bench's do, to 1.1e-6 mm, and the `Round trip:` rows match.
+One row fails, "RMS wavefront against field" (0.110 waves at 0.5 mm), by a fault of this
+repository's comparison: Zemax's scan goes to +0.5 mm, RayCrafter's is read at -0.5 mm, and the two
+sides of an off-axis parabola differ ([evaluation #319](https://github.com/raycrafter-optical-design/evaluation/issues/319)).

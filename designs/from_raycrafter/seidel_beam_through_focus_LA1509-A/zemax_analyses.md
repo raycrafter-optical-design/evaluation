@@ -2,7 +2,7 @@
 
 What Zemax is asked for and why. The settings are in `zemax_analyses.json`. A person runs
 `evaluation_tools/from_zemax/make_zemax_reference.py` (`RUN_ZEMAX.md` beside it), which writes
-`Zemax_reference_output/`. Not run yet.
+`Zemax_reference_output/`. Run on 2026-12-25 (10:42): see "Result of the run".
 
 ## The design
 
@@ -47,3 +47,16 @@ the review of #539 also found by hand (Welford's sums, to 1e-14). The comparison
 numbers from the pin: until the pin is at dev 9bd968f8 or later its rows give the old numbers and
 fail, by a factor 2 in S1 and the signs of S2, S5 and CT. **The old row:** Zemax agrees with RayCrafter before the fix: the fix is wrong,
 and #539 is reopened. **Neither:** read the numbers; S1, S3 and S4 matching the dev row with S2, S5 and CT of the other sign would mean the sign rule after a focus is wrong (Zemax's pupil taken on the other side), not the beam at the lens.
+
+## Result of the run (2026-12-25, 10:42, OpticStudio 24.1.3)
+
+No step failed and `run.json` has no warning. **The dev row: pass.** Zemax's sums (mm):
+
+| S1 | S2 | S3 | S4 | S5 | CL | CT |
+|---|---|---|---|---|---|---|
+| 1.11494e-3 | -1.76592e-3 | 2.81658e-3 | 3.22451e-5 | -4.59358e-3 | -2.498e-3 | 4.355e-3 |
+
+RayCrafter dev 172688ac, run as a probe and not committed, is within 0.0001 % of S1 to S5 and
+0.015 % of CL and CT, which Zemax prints to 1e-6 mm. The pin (23c2d9b0) is older than the fix and
+fails, by a factor 2 in S1 and the signs of S2, S5 and CT, as predicted. The surface-by-surface row fails too, at any pin: Zemax also
+lists the flat stop, so the surfaces are not paired ([evaluation #320](https://github.com/raycrafter-optical-design/evaluation/issues/320)).

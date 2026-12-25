@@ -2,7 +2,7 @@
 
 What Zemax is asked for and why. The settings are in `zemax_analyses.json`. A person runs
 `evaluation_tools/from_zemax/make_zemax_reference.py` (`RUN_ZEMAX.md` beside it), which writes
-`Zemax_reference_output/`. Not run yet.
+`Zemax_reference_output/`. Run on 2026-12-25 (10:34): see "Result of the run".
 
 ## The design
 
@@ -42,3 +42,10 @@ rays where the bench has them (chief ray within 1e-6 mm of 3.487108 mm at 2 degr
 (`Round trip:` rows). **DIAM:** Save ZMX's partly filled stop is right for an aperture in front of a lens; #564 is settled for
 it. **CLAP:** Zemax fills the aperture's clear aperture here: Save ZMX gives it another pupil than the
 bench's (a bug on #564: the export must write this case another way). **none:** read the numbers.
+
+## Result of the run (2026-12-25, 10:34, OpticStudio 24.1.3)
+
+No step failed and `run.json` has no warning. **DIAM: pass.** At both fields the 469 rays
+reach 3.000000 mm on the stop, the EPDI is 6.000000 mm and none is stopped. The chief ray lands at
+3.487107897 mm at 2 degrees in both programs (6e-15 mm apart). The footprint rows at the stop and
+the `Round trip:` rows match. Every row matches.

@@ -2,7 +2,7 @@
 
 What Zemax is asked for and why. The settings are in `zemax_analyses.json`. A person runs
 `evaluation_tools/from_zemax/make_zemax_reference.py` (`RUN_ZEMAX.md` beside it), which writes
-`Zemax_reference_output/`. Not run yet. This is a probe, not a lens: no page is built for it (no
+`Zemax_reference_output/`. Run on 2026-12-25 (10:33): see "Result of the run". This is a probe, not a lens: no page is built for it (no
 `design.json`, like `../floating_stop_diam5_clap12p7/`, whose file it is with the stop moved).
 
 ## The design
@@ -53,3 +53,10 @@ but not on a front: the import must tell the two apart (a bug on #563), and Save
 partly filled interior stop (`../../from_raycrafter/partly_filled_stop_lens_back_face/`) gives
 Zemax another pupil. **none:** read the numbers; the rays stopped (`vignetted`) are only a side
 check here, as under CLAP the 5 mm field also loses rays on the front's rim.
+
+## Result of the run (2026-12-25, 10:33, OpticStudio 24.1.3)
+
+No step failed and `run.json` has no warning. **DIAM: pass.** At both fields the 469 rays
+reach 5.000000 mm on the stop, the EPDI is 10.120822 mm and none is stopped; the ray (0, 1) lands
+at -0.181066 / -10.039761 mm, the DIAM row to 1e-6 mm. Zemax fills the semi-diameter of a floating
+stop inside the system too, as RayCrafter's import does.

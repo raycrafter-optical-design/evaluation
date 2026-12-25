@@ -14,5 +14,18 @@
  ],
  "lede": "An aperture behind an AC254-100-A is the stop, which the fields fill only in part. Zemax must fill the part Save ZMX writes as the stop's semi-diameter, as the bench does, not the aperture's rim (raycrafter #564).",
  "findings": [],
- "compare_zmx_round_trip": true
+ "compare_zmx_round_trip": true,
+ "not_working": [
+  {
+   "what": "Focal length and f-number: the f-number (Partial).",
+   "cause": "Zemax's f-number is paraxial: the focal length over the beam that fills the stop by paraxial optics, f/13.9387. RayCrafter's is over the beam its real rays need to fill it, f/13.9461. The focal lengths agree.",
+   "name": "f-number of a filled stop: Zemax's is paraxial",
+   "kind": "definition",
+   "rows": {
+    "raycrafter": [
+     "Focal length and f-number"
+    ]
+   }
+  }
+ ]
 }
