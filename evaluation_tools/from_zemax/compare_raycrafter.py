@@ -1717,7 +1717,7 @@ def layout_figure(bench: Bench, output: Path) -> str:
     right_mm = float(bench.image_z_mm) + 0.05 * length_mm
     # The height of each ray inside the window (a ray starts far to the left of it)
     inside_mm = np.linspace(left_mm, float(bench.image_z_mm), 50)
-    # An element without edges (an ideal lens of no given size) has no diameter: its rays count
+    # An element without edges (a fold mirror of no given size) has no diameter: its rays count
     diameters_mm = [element.clear_diameter_mm for element in bench.elements]
     heights_mm = [diameter_mm / 2 for diameter_mm in diameters_mm if diameter_mm is not None]
     for line in axes.lines:

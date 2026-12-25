@@ -8,7 +8,7 @@ from evaluation_tools.from_zemax import compare_raycrafter
 
 
 def test_an_element_without_a_diameter_is_drawn_by_its_rays(monkeypatch, tmp_path):
-    """An ideal lens of no given size has no clear diameter (None): it stopped the drawing of
+    """A fold mirror of no given size has no clear diameter (None): it stopped the drawing of
     double_pass_relay_1300nm (evaluation #5)."""
     figure = Figure()
     axes = figure.subplots()
