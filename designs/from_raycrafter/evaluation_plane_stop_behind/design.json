@@ -19,8 +19,8 @@
  "not_working": [
   {
    "what": "RayCrafter: MTF (Partial).",
-   "cause": "Not located. Zemax's POP can referee here (146 pixels across the pupil, Nyquist above 1000 cycles/mm). At 0.25 degrees (tangential) it is 0.0044 from Zemax's FFT MTF, 0.0073 from RayCrafter's and 0.0133 from Zemax's Huygens MTF, which this row is scored against; on the axis all three are within 0.009 (<a href=\"https://github.com/raycrafter-optical-design/evaluation/issues/275\">evaluation #275</a>).",
-   "ref": "evaluation #275",
+   "cause": "Zemax's Huygens MTF is off: by up to 0.0082 (0.25 degrees, tangential) from the MTF worked out from Zemax's own rays. RayCrafter is within 0.0007 of that at both fields. Zemax's POP is off it the other way, by 0.0054 (<a href=\"https://github.com/raycrafter-optical-design/evaluation/issues/275\">evaluation #275</a>, <a href=\"https://github.com/raycrafter-optical-design/evaluation/issues/312\">evaluation #312</a>).",
+   "ref": "evaluation #312",
    "rows": {
     "raycrafter": [
      "MTF (one wavelength), every field",
