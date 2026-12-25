@@ -10758,8 +10758,8 @@
 "route_b": 1e-09
 },
 "raycrafter|from_raycrafter/partly_filled_stop_oap_disc|RMS wavefront against field": {
-"delta": 0.10969140148140166,
-"result": "fail",
+"delta": 1.0735815427764805e-06,
+"result": "match",
 "route_b": 0.001
 },
 "raycrafter|from_raycrafter/partly_filled_stop_oap_disc|Rays at the image, ray by ray: position": {

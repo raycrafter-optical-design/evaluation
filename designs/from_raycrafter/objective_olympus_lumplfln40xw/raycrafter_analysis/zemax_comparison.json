@@ -517,8 +517,8 @@
    },
    "strehl": {
     "zemax": 0.749,
-    "raycrafter": 0.7538802110554755,
-    "raycrafter_equal_amplitude": 0.7538800635915683,
+    "raycrafter": 0.7538802110652274,
+    "raycrafter_equal_amplitude": 0.7538800636014634,
     "zemax_converged_off_axis": true,
     "zemax_converged_not_computed": "56 of Zemax's 331 rays are stopped or lost there, and its output does not say where the rim cuts the pupil",
     "zemax_converged_refused_by": "rays stopped"
@@ -577,8 +577,8 @@
    },
    "strehl": {
     "zemax": 0.145,
-    "raycrafter": 0.14241432845960733,
-    "raycrafter_equal_amplitude": 0.1424128983009157,
+    "raycrafter": 0.14241432844275662,
+    "raycrafter_equal_amplitude": 0.14241289828541476,
     "zemax_converged_off_axis": true,
     "zemax_converged_not_computed": "113 of Zemax's 331 rays are stopped or lost there, and its output does not say where the rim cuts the pupil",
     "zemax_converged_refused_by": "rays stopped"
@@ -667,26 +667,26 @@
    ],
    "raycrafter": [
     0.04789196631085382,
-    0.04725102003930703,
-    0.045801894808632296,
-    0.04509334790219955,
-    0.04592859854047364,
-    0.04852402722325544,
-    0.05287330416605081,
-    0.058852256279374675,
-    0.06631924336943842,
-    0.07518396403861961,
-    0.08541493462346506,
-    0.09702914159326663,
-    0.11006632898366417,
-    0.12460914152054245,
-    0.14073586699911642,
-    0.1585222068009367,
-    0.17801754689388713,
-    0.199287671396498,
-    0.22240676918557456,
-    0.24747820482485589,
-    0.2743287639118655
+    0.04725102003541105,
+    0.045801894806193316,
+    0.0450933479039346,
+    0.04592859854208781,
+    0.048524027226322174,
+    0.05287330416435629,
+    0.05885225627770582,
+    0.06631924336843989,
+    0.07518396404083688,
+    0.08541493462219132,
+    0.09702914159420739,
+    0.11006632898555473,
+    0.12460914152019562,
+    0.14073586699833146,
+    0.1585222068032763,
+    0.17802103482274467,
+    0.19928789851997397,
+    0.22245273284340503,
+    0.24746718153172298,
+    0.27432876391354866
    ],
    "zemax_operand_counts_stopped_rays": [
     0.047891855511739294,
@@ -712,7 +712,7 @@
     NaN
    ]
   },
-  "first_angle_with_stopped_rays_deg": 0.5139533823749683
+  "first_angle_with_stopped_rays_deg": 0.48540041668747014
  },
  "distortion": {
   "grid_largest_percent": {
