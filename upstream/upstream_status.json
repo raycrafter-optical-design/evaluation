@@ -447,6 +447,15 @@
    "importance": "medium",
    "name": "conic pickup from a flat surface",
    "kind": "file"
+  },
+  "58": {
+   "status": "unfiled",
+   "note": "Draft ready, for the human coder to file; no duplicate found 2026-12-25. No design uses these glasses; RayCrafter works round it.",
+   "found": "2026-12-25",
+   "complexity": "low",
+   "importance": "medium",
+   "name": "database wavelengths out of order",
+   "kind": "optics"
   }
  }
 }

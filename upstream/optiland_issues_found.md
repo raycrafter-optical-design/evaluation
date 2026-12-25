@@ -1077,6 +1077,20 @@ Also: the *Seidel coefficients, sizes* row fails because of the r^4 term (entry 
 
 **Repro:** [`repro_flat_surface_conic_pickup.py`](repro_flat_surface_conic_pickup.py) (0.7.1 and `master` 2c59d383), with the same file without the pickup as a control.
 
+## 58. Database tables with a wavelength written twice or out of order cannot be used — CONFIRMED (cause located)
+
+**Tracked in:** [#338](https://github.com/raycrafter-optical-design/evaluation/issues/338) (the issue to file is drafted there).
+
+**Upstream:** not filed; no report found (issues, PRs and discussions searched 2026-12-25). The database Optiland copies has the same rows; its [issue 92](https://github.com/polyanskiy/refractiveindex.info-database/issues/92) (another person's) reports many of the out-of-order ones.
+
+**Symptom:** 44 files, 10 of them glasses (L-BAL35P, Hikari's NICF and NIFS, LZOS's CTK8 and OF1), load but raise `ValueError: Sample wavelengths must remain distinct and increasing` when asked for n or k, and so when a ray is traced. 0.6.3, 0.7.0, 0.7.1 and `master` 2c59d383.
+
+**Cause:** slips in the source tables, which `interpolate_linear` refuses. Dropping exact copies and sorting makes 29 files readable, all 10 glasses among them; 15 have two values at one wavelength.
+
+**Workaround:** none here (no design uses these glasses). RayCrafter tidies the rows itself (`glass_catalogues.rows_in_order`).
+
+**Repro:** [`repro_glass_tables.py`](repro_glass_tables.py) (0.7.1 and `master` 2c59d383), with N-BK7 as the control.
+
 ## Meanings that differ from Zemax's (not bugs), found with the TWINKLE designs
 
 - **RMS wavefront:** `OPD.rms()` and `RmsWavefrontErrorVsField` keep piston and tilt, and weigh hexapolar rays equally. Zemax's default removes piston and tilt. On the scan lens axis: 0.157 against 0.0730 waves. From Optiland's OPD, with Zemax's meaning: 0.0730. On the parabolas the even weighting is nearly all of it (at 1 deg, waves: MPD129-G01 17.515 as it comes, 17.403 without piston and tilt, 16.220 with the rings also weighted by area, Zemax 16.221; MPD269-G01 23.470, 23.404, 21.801, Zemax 21.733).
