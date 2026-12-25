@@ -12752,11 +12752,6 @@
 "result": "match",
 "route_b": 0.0001
 },
-"raycrafter|from_raycrafter/seidel_beam_through_focus_LA1509-A|Ideal-lens design: Seidel sums as printed (Paraxial rows in)": {
-"delta": 133.1323085825237,
-"result": "fail",
-"route_b": 1.0
-},
 "raycrafter|from_raycrafter/seidel_beam_through_focus_LA1509-A|RMS spot against field": {
 "delta": 0.0,
 "result": "match",
@@ -12791,6 +12786,16 @@
 "delta": 0.0,
 "result": "match",
 "route_b": 1e-06
+},
+"raycrafter|from_raycrafter/seidel_beam_through_focus_LA1509-A|Seidel sums, colour included": {
+"delta": 133.1323085825237,
+"result": "fail",
+"route_b": 1.0
+},
+"raycrafter|from_raycrafter/seidel_beam_through_focus_LA1509-A|Seidel terms of each lens surface, colour included": {
+"delta": 134.45181901939583,
+"result": "fail",
+"route_b": 1.0
 },
 "raycrafter|from_raycrafter/seidel_beam_through_focus_LA1509-A|Share of the pupil's rays that get through the apertures": {
 "delta": 0.0,
@@ -12827,11 +12832,6 @@
 "result": "match",
 "route_b": 0.0001
 },
-"raycrafter|from_raycrafter/seidel_converging_beam_LA1509-A|Ideal-lens design: Seidel sums as printed (Paraxial rows in)": {
-"delta": 59.32176594265968,
-"result": "fail",
-"route_b": 1.0
-},
 "raycrafter|from_raycrafter/seidel_converging_beam_LA1509-A|RMS spot against field": {
 "delta": 0.0,
 "result": "match",
@@ -12866,6 +12866,16 @@
 "delta": 0.0,
 "result": "match",
 "route_b": 1e-06
+},
+"raycrafter|from_raycrafter/seidel_converging_beam_LA1509-A|Seidel sums, colour included": {
+"delta": 59.32176594265968,
+"result": "fail",
+"route_b": 1.0
+},
+"raycrafter|from_raycrafter/seidel_converging_beam_LA1509-A|Seidel terms of each lens surface, colour included": {
+"delta": 64.73958131683257,
+"result": "fail",
+"route_b": 1.0
 },
 "raycrafter|from_raycrafter/seidel_converging_beam_LA1509-A|Share of the pupil's rays that get through the apertures": {
 "delta": 0.0,

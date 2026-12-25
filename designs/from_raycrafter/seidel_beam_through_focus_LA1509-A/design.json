@@ -17,27 +17,18 @@
  "export_leaves_out": [
   "- which wavelength each field has (they come back as the angles at the main wavelength, plus an on-axis field for each other wavelength)"
  ],
- "lede": "A converging beam launched far in front of an LA1509-A passes a focus on the way. <strong>The Seidel sums fail</strong>: the RayCrafter tested here takes the beam as launched, not as it reaches the lens, so S2, S5 and CT also have the wrong sign (raycrafter #539, fixed after this version).",
+ "lede": "A converging beam launched far in front of an LA1509-A passes a focus on the way. <strong>The Seidel terms and sums fail</strong>: the RayCrafter tested here takes the beam as launched, not as it reaches the lens, so S2, S5 and CT also have the wrong sign (raycrafter #539, fixed after this version).",
  "findings": [],
  "compare_seidel_ideal": true,
  "not_working": [
   {
-   "what": "Seidel sums (Fail).",
-   "cause": "The RayCrafter tested here takes the beam as launched, not as it reaches the lens: S1 5.558e-4 mm against Zemax's 1.115e-3, and S2, S5 and CT with the other sign. Fixed on RayCrafter's dev branch after this version, where every sum is within 0.04 % of Zemax's (<a href=\"https://github.com/raycrafter-optical-design/raycrafter/issues/539\">raycrafter #539</a>).",
+   "what": "Seidel terms of each lens surface and their sums (Fail).",
+   "cause": "The RayCrafter tested here takes the beam as launched, not as it reaches the lens: S1 5.558e-4 mm against Zemax's 1.115e-3, and S2, S5 and CT with the other sign. Fixed on RayCrafter's dev branch after this version, where every surface and sum matches Zemax's (<a href=\"https://github.com/raycrafter-optical-design/raycrafter/issues/539\">raycrafter #539</a>).",
    "ref": "raycrafter #539",
    "rows": {
     "raycrafter": [
-     "Ideal-lens design: Seidel sums as printed (Paraxial rows in)"
-    ]
-   }
-  },
-  {
-   "what": "Seidel terms of each lens surface (Fail: not paired).",
-   "cause": "A gap in this comparison: Zemax also lists the flat stop at the source plane, whose terms are all zero, so the surfaces are not paired one by one (<a href=\"https://github.com/raycrafter-optical-design/evaluation/issues/320\">evaluation #320</a>).",
-   "ref": "evaluation #320",
-   "rows": {
-    "raycrafter": [
-     "Ideal-lens design: Seidel terms of the real surfaces"
+     "Seidel terms of each lens surface, colour included",
+     "Seidel sums, colour included"
     ]
    }
   }

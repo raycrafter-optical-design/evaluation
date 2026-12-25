@@ -44,8 +44,8 @@
   "raycrafter #575": {"name": "a black box used outside the field its surrogate was fitted to", "kind": "file"},
   "raycrafter #581": {"name": "MTF leaves out the diffraction at a rim far from the stop (shown by Zemax's POP; not scored)", "kind": "optics"},
   "raycrafter #539": {"name": "Seidel terms of a converging or diverging beam launched in front of the first lens", "kind": "optics"},
-  "evaluation #319": {"name": "RMS wavefront against height read on the other side of an off-axis parabola", "kind": "definition"},
-  "evaluation #320": {"name": "Seidel rows not paired where the export has a flat stop surface", "kind": "definition"},
+  "evaluation #319": {"name": "RMS wavefront against height read on the other side of an off-axis parabola (kept so that older commits score)", "kind": "definition"},
+  "evaluation #320": {"name": "Seidel rows not paired where the export has a flat stop surface (kept so that older commits score)", "kind": "definition"},
   "raycrafter #580": {"name": "PSF weight from the rays' directions, not the reference sphere's", "kind": "optics"}
  }
 }

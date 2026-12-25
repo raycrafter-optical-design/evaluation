@@ -1199,3 +1199,7 @@ a tilted one are a separate fault, to be reported by itself if at all.
 **Why:** `spectral_range("n"/"k")` and `coefficients` are already public (0.7.1) and say what we read
 privately; a first draft added `MaterialFile.dispersion_formula`, dropped at the second reading.
 Changing only the reader's tilt order would break order-flag-1 breaks and Optiland's own save and load.
+
+## 2026-12-25: Two false Fails of the comparison: an off-axis parabola's side, a flat stop's Seidel row (#319, #320)
+**Decision:** (1) where Zemax's object heights are above the axis, RayCrafter's own wavefront and vignetting sweeps are run with each object point put above it (`from_raycrafter/sweep_side.py` turns over the angle `swung_to_angle` is given). (2) Zemax's Seidel rows of flat `Standard` surfaces with air on both sides are left out of the pairing, only if zero in every term. No tolerance changed.
+**Why:** RayCrafter sweeps object points downwards only and takes no negative angle. Rejected: a mirrored copy of the design (another file for each fold), and `Bench.zernike` at each height (it gives nothing for a cut pupil). RayCrafter itself lists no row for a flat surface in air. A design with no ideal lens now names its Seidel rows without "Ideal-lens design" and has no repeated sums row.

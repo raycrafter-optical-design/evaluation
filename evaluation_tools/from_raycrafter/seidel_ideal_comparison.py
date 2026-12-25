@@ -9,9 +9,11 @@ CL and CT from the mm table (to 5e-7 mm). Nothing is reimplemented: RayCrafter's
 
 **What is compared.** Zemax has a row for every surface of the file (flat dummies and the image
 included, a Paraxial surface among them); RayCrafter has one for each lens surface and each ideal
-lens, in the order of the light. They are paired in order when Zemax has as many rows (before
-IMA and TOT) as RayCrafter has, which is how the exports are written (one surface for each
-RayCrafter row, then the image); otherwise only the sums are compared.
+lens, in the order of the light, and none for a flat surface with air on both sides (a stop at the
+source plane, say). Zemax's rows of those surfaces are left out of the pairing if every term is
+zero to its printing (evaluation #320); one with a term that is not stays in. The rest are paired
+in order when Zemax has as many rows (before IMA and TOT) as RayCrafter has; otherwise only the
+sums are compared.
 
 - the real surfaces' rows, term by term (S1 to S5, CL, CT);
 - the sums over the real surfaces alone (Zemax's own sums less its Paraxial rows);
@@ -83,6 +85,37 @@ def sign_slips(label: str, ours: np.ndarray, theirs: np.ndarray) -> list[str]:
     ]
 
 
+def flat_surfaces_in_air(description: dict[str, Any]) -> set[str]:
+    """The flat ``Standard`` surfaces with air on both sides, labelled as Zemax's Seidel table
+    labels them (``STO`` or the surface's number). They bend no light, so they have no terms,
+    and RayCrafter lists no row for them.
+
+    Parameters
+    ----------
+    description : dict
+        The run's ``system.json``.
+    """
+
+    def is_air(surface: dict[str, Any]) -> bool:
+        return not surface["material"] and surface["index"] == 1.0
+
+    surfaces = description.get("surfaces", [])
+    return {
+        "STO" if surface["is_stop"] else str(surface["surface"])
+        for before, surface in zip(surfaces, surfaces[1:])
+        if surface["type"] == "Standard"
+        and surface["radius_mm"] is None
+        and is_air(before)
+        and is_air(surface)
+    }
+
+
+def is_zero_as_printed(row: dict[str, Any]) -> bool:
+    """Whether every term of a row of Zemax's table is zero to the rounding it is printed with."""
+    rounding = np.array([float(row[f"{term}_rounding_mm"]) for term in ALL_TERMS])
+    return bool(np.all(np.abs(terms_of(row)) <= rounding))
+
+
 def is_ideal(label: str | None) -> bool:
     """Whether a RayCrafter row is an ideal lens (``seidel.surface_labels``: ``Paraxial f=...``)."""
     return bool(label) and str(label).startswith("Paraxial")
@@ -119,7 +152,8 @@ def compare_seidel_ideal(design_dir: Path, bench: Bench) -> dict | None:
     -------
     dict or None
         ``not_run`` if Zemax has not been run on the file; ``declined`` with RayCrafter's reason
-        if it gives none; else ``source``, ``warning`` (Zemax's own, if any), ``paired``,
+        if it gives none; else ``source``, ``warning`` (Zemax's own, if any), ``ideal_lens``
+        (whether RayCrafter's rows have one), ``left_out`` (Zemax's flat surfaces in air), ``paired``,
         ``surfaces`` (the real rows, both programs' terms), ``paraxial`` (the ideal lenses' rows),
         and ``sums_real``, ``sums_all`` (each with both programs' sums, ``difference_in_allowances``
         and ``sign_slips``), ``worst_surface_in_allowances`` and ``sign_slips``.
@@ -142,8 +176,14 @@ def compare_seidel_ideal(design_dir: Path, bench: Bench) -> dict | None:
     result["raycrafter_wavelength_nm"] = seidel.wavelength_nm
     ours = np.asarray(seidel.terms, dtype=float)
     labels = list(seidel.surface_labels)
+    description = load_json(folder / "as_exported" / "system.json")
+    flat = flat_surfaces_in_air(description)
     theirs_rows = [row for row in rows if row["label"] not in ("IMA", "TOT")]
+    left_out = [r["label"] for r in theirs_rows if r["label"] in flat and is_zero_as_printed(r)]
+    theirs_rows = [row for row in theirs_rows if row["label"] not in left_out]
     total = next(row for row in rows if row["label"] == "TOT")
+    result["ideal_lens"] = any(is_ideal(label) for label in labels)
+    result["left_out"] = left_out
     result["paired"] = len(theirs_rows) == len(labels)
     result["surfaces"], result["paraxial"], result["sign_slips"] = [], [], []
     worst = []
