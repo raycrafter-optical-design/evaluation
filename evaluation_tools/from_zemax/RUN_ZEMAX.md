@@ -41,6 +41,19 @@ writing the new run. An analysis only added to `skip` asks for nothing new and d
 design pending. A design that cannot be analysed is named at the end and does
 not stop the others. Nothing is done by hand. The same happens with `--overwrite`.
 
+## Everything waiting, in one command
+
+```
+uv run run_zemax_session.py --list     # the steps, and why each is waiting (no Zemax needed)
+uv run run_zemax_session.py
+```
+
+It does the black boxes first, the most needed first (sampled again where `blackbox/sampling_domain.py` asks for a wider
+domain, `--only` steps, a missing layout picture), then `--pending` above, then `--only` steps and pictures of other designs.
+A step that fails does not stop the others; the failures are listed at the end. Running it again does only what is left. A
+new design needs no change to the script. Samples go to `blackbox_files/samples_range/<design>/` (and `samples/`), earlier
+ones to `blackbox_files/superseded/`; the log is `blackbox_files/zemax_session_<date>_<time>.log`.
+
 ## Designs made in RayCrafter
 
 The same command; the name is enough. Their `.zmx` were exported on another PC and need no RayCrafter

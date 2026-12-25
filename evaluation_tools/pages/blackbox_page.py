@@ -51,23 +51,50 @@ OPTILAND_NOT_COMPARED = (
 )
 
 
+def zemax_picture(design_dir: Path) -> Path | None:
+    """The picture of the box to show: the first that ``save_zemax_layouts.py`` could save
+    (``views_saved`` is in its order of preference); None if there is none."""
+    folder = design_dir / ZEMAX_LAYOUT.parent
+    names = [ZEMAX_LAYOUT.stem]
+    if (folder / "layouts.json").exists():
+        names = load_json(folder / "layouts.json").get("views_saved", names)
+    return next((folder / f"{n}.png" for n in names if (folder / f"{n}.png").exists()), None)
+
+
+def zemax_layout_html(design_dir: Path, picture: Path) -> str:
+    """Zemax's picture of the box, cropped, with what it shows: which of Zemax's layouts, and that
+    it is of the unfolded file where it is."""
+    settings = design_dir / "zemax_analyses.json"
+    inserted = settings.exists() and "inserted_surfaces" in load_json(settings)
+    what = "the vendor's black box" + (", with the lenses inserted behind it" if inserted else "")
+    if picture.stem.startswith(ZEMAX_LAYOUT.stem):
+        # Zemax's picture is a whole page: the page shows a copy cropped to the drawing
+        cropped = crop_layout.cropped_layout(picture, design_dir / PAGE_FOLDER)
+        view, name = "Cross-Section, rays by field, cropped to the drawing", "2D layout"
+    else:
+        cropped = crop_layout.cropped_view(picture, design_dir / PAGE_FOLDER)
+        view = "3D layout from the side, as it saved no Cross-Section; not to RayCrafter's scale"
+        name = "3D layout"
+    unfolded = ""
+    if "_unfolded" in picture.stem:
+        unfolded = (
+            " <b>This is the unfolded file, not the file as authored:</b> its scan mirrors are "
+            "removed and the path made straight."
+        )
+    return (
+        f'<figure><div class="plate"><img src="{cropped.name}" '
+        f'alt="Zemax\'s {name} of the black box, rays coloured by field"></div>'
+        f"<figcaption>Zemax: {what} ({view}).{unfolded}</figcaption>"
+        "</figure>"
+    )
+
+
 def layouts_html(design_dir: Path) -> str:
     """Zemax's 2D layout of the box above RayCrafter's, at one scale: what a reader looks at
     first."""
-    if (design_dir / ZEMAX_LAYOUT).exists():
-        # Zemax's picture is a whole page: the page shows a copy cropped to the drawing
-        cropped = crop_layout.cropped_layout(design_dir / ZEMAX_LAYOUT, design_dir / PAGE_FOLDER)
-        settings = design_dir / "zemax_analyses.json"
-        inserted = settings.exists() and "inserted_surfaces" in load_json(settings)
-        what = "the vendor's black box" + (
-            ", with the lenses inserted behind it" if inserted else ""
-        )
-        zemax = (
-            f'<figure><div class="plate"><img src="{cropped.name}" '
-            'alt="Zemax\'s 2D layout of the black box, rays coloured by field"></div>'
-            f"<figcaption>Zemax: {what} (Cross-Section, rays by field, cropped to the drawing).</figcaption>"
-            "</figure>"
-        )
+    picture = zemax_picture(design_dir)
+    if picture:
+        zemax = zemax_layout_html(design_dir, picture)
     else:
         zemax = (
             "<p>Zemax's 2D layout has not been saved yet. On the Zemax PC, in "

@@ -140,7 +140,7 @@ def load_samples(samples: Path) -> tuple[dict[str, Any], Any]:
         raise ValueError(f"two bands both have a wavelength: {[um for um, _, _ in ordered]}")
     renumbered = {(index, old): new for new, (_um, index, old) in enumerate(ordered, start=1)}
 
-    pattern = re.compile(r"^(w|reference_w)(\d+)(_.*)$")
+    pattern = re.compile(r"^(w|reference_w|reference_wide_w)(\d+)(_.*)$")
     arrays: dict[str, np.ndarray] = {"reference_pupil": runs[0][2]["reference_pupil"]}
     for index, (_name, _info, data) in enumerate(runs):
         for key in data.files:
@@ -153,15 +153,20 @@ def load_samples(samples: Path) -> tuple[dict[str, Any], Any]:
         for index, (_name, info, _data) in enumerate(runs)
         for entry in info["wavelengths"]
     ]
-    reference = [
-        {**row, "wavelength": renumbered[(index, row["wavelength"])]}
-        for index, (_name, info, _data) in enumerate(runs)
-        for row in info.get("reference", [])
-    ]
+
+    def merged_rows(kind: str) -> list[dict[str, Any]]:
+        rows = [
+            {**row, "wavelength": renumbered[(index, row["wavelength"])]}
+            for index, (_name, info, _data) in enumerate(runs)
+            for row in info.get(kind, [])
+        ]
+        return sorted(rows, key=lambda row: (row["wavelength"], row["field"]))
+
     merged = {
         **first,
         "wavelengths": sorted(wavelengths, key=lambda entry: entry["number"]),
-        "reference": sorted(reference, key=lambda row: (row["wavelength"], row["field"])),
+        "reference": merged_rows("reference"),
+        **({"reference_wide": merged_rows("reference_wide")} if "reference_wide" in first else {}),
         "bands": sorted(
             (
                 {
@@ -569,16 +574,24 @@ def acceptance(surrogate: Surrogate) -> list[dict[str, Any]]:
                 0,
             ),
         ]
+    if "zemax_wide_reference_rays" in surrogate.source:
+        # The rays wrongly passed or blocked there are printed, not judged: the lens cuts those
+        # fields, and how close a fitted edge must follow the cut is not decided yet.
+        wide = surrogate.source["zemax_wide_reference_rays"]
+        rows.append(("Zemax wide fields: image max (mm)", wide["image_max_mm"], IMAGE_LIMIT_MM))
     return [
         {"name": name, "value": float(value), "limit": float(limit), "ok": bool(value <= limit)}
         for name, value, limit in rows
     ]
 
 
-def reference_check(surrogate: Surrogate, info: dict[str, Any], data: Any) -> dict[str, Any]:
+def reference_check(
+    surrogate: Surrogate, info: dict[str, Any], data: Any, kind: str = "reference"
+) -> dict[str, Any]:
     """The surrogate against Zemax's reference rays: at the file's own pupil and fields,
     traced to the image, and not among the rays fitted. They lie on regular patterns, which
-    find faults that random rays miss."""
+    find faults that random rays miss. With ``kind`` "reference_wide", at the design's
+    ``wide_fields``, beyond the file's own."""
     pupil = data["reference_pupil"]
     authored = info["settings_as_authored"]
     radius = entrance_pupil_radius_mm(authored, info["surfaces"])
@@ -586,11 +599,10 @@ def reference_check(surrogate: Surrogate, info: dict[str, Any], data: Any) -> di
     to_image_mm = surrogate.image_z_mm - surrogate.output_plane_z_mm
     result = {"rays": 0, "rays_compared": 0, "image_max_mm": 0.0}
     result["rays_wrongly_passed_or_blocked"] = 0
-    for row in info["reference"]:
-        prefix = f"reference_w{row['wavelength']}_f{row['field']}_"
-        sine = math.sin(math.radians(row["hy"] * largest_field_deg))
-        zeros = np.zeros(len(pupil))
-        rays = np.column_stack([radius * pupil, zeros, zeros + sine])
+    for row in info[kind]:
+        prefix = f"{kind}_w{row['wavelength']}_f{row['field']}_"
+        field = np.tile([row.get("hx", 0.0), row["hy"]], (len(pupil), 1))
+        rays = launched(np.column_stack([field, pupil]), radius, largest_field_deg)
         out, _, good = surrogate.trace(rays, row["um"])
         traced = ~zemax_blocked(data, prefix)
         both = good & traced
@@ -679,6 +691,10 @@ def fit(samples: Path, probe_file: Path) -> tuple[Surrogate, dict[str, Any]]:
             surrogate.source["wavelength_fall_back"] = info["wavelength_fall_back"]
     if "reference" in info:
         surrogate.source["zemax_reference_rays"] = reference_check(surrogate, info, data)
+    if "reference_wide" in info:
+        surrogate.source["zemax_wide_reference_rays"] = reference_check(
+            surrogate, info, data, "reference_wide"
+        )
     return surrogate, info
 
 
@@ -719,7 +735,8 @@ def main() -> None:
             f"{paraxial['exit_pupil_z_mm'] - surrogate.image_z_mm:.3f} mm"
         )
     for key in ("transfer_order", "interpolation_leave_one_out", "interpolation_tried",
-                "interpolation_band_edges", "wavelength_fall_back", "zemax_reference_rays"):  # fmt: skip
+                "interpolation_band_edges", "wavelength_fall_back", "zemax_reference_rays",
+                "zemax_wide_reference_rays"):  # fmt: skip
         if key in surrogate.source:
             print(f"  {key}: {surrogate.source[key]}")
     operands = info["operands"]
