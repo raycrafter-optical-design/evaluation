@@ -90,6 +90,24 @@ DIVERGENCE_NOT_ALL = (
     "definition on Zemax's own rays, Zemax's number is still {} off. "
 )
 
+# The galvo scan's RMS wavefront (evaluation #269): RayCrafter's equivalent beams take the
+# reference sphere about the image of the galvo, where the beam pivots; the file's STOP is the
+# last lens surface, so Zemax's is about that surface's image. The like-for-like row is Zemax's
+# run with its stop moved onto the galvo (``zemax_run_raycrafter.galvo_rows``).
+GALVO_WAVEFRONT_LABEL = "Galvo scan: RMS wavefront"
+STOP_ON_GALVO_LABEL = "Galvo scan, Zemax's stop moved to the galvo: RMS wavefront"
+GALVO_WAVEFRONT_DEFINITION = (
+    "A different definition: RayCrafter's reference sphere is about the image of the galvo, "
+    "where the beam pivots; the file's stop is the last lens surface, so Zemax's sphere is "
+    "about its image. With Zemax's stop moved to the galvo, Zemax gives RayCrafter's numbers "
+    "to within {} waves (evaluation #269)"
+)
+# Starts the note of that row where the like-for-like row is not a match ({} is its difference).
+GALVO_WAVEFRONT_NOT_ALL = (
+    "Only part of the difference is the reference sphere: with Zemax's stop moved to the galvo, "
+    "Zemax is still {} waves from RayCrafter. "
+)
+
 
 def set_aside(entry: dict) -> dict:
     """The row with the status "different definition" in place of its verdict."""
@@ -250,6 +268,38 @@ def divergence_definitions(rows: list[dict]) -> list[dict]:
         if leftover > tolerances.match_limit(tolerances.RMS_SPOT):
             return entry | {"note": DIVERGENCE_NOT_ALL.format(f"{leftover:.2g} %") + entry["note"]}
         note = DIVERGENCE_DEFINITION.format(f"{leftover:.1g} %")
+        detail = entry["note"].replace(DETAIL_MARK, ". ")
+        return set_aside(entry) | {"note": with_detail(note, detail)}
+
+    return [judged(entry) for entry in rows]
+
+
+def galvo_wavefront(rows: list[dict]) -> list[dict]:
+    """RayCrafter's rows, with the galvo scan's RMS wavefront set aside as a different definition
+    where its like-for-like row, against Zemax's run with the stop on the galvo, is a match
+    (evaluation #269).
+
+    The two programs trace the same rays (the RMS spot row matches); only the stop that each
+    reference sphere is taken about differs. The like-for-like row's difference is what the
+    definition leaves unexplained, so it must be within a match (``tolerances.RMS_WAVEFRONT``)
+    for the definition to be the whole difference. If it is not, the row stays scored and its
+    note says so. A row that matches, or has no like-for-like row, is left as it is.
+    """
+    by_label = {entry["label"]: entry for entry in rows}
+    partner = by_label.get(STOP_ON_GALVO_LABEL)
+
+    def judged(entry: dict) -> dict:
+        if (
+            entry["label"] != GALVO_WAVEFRONT_LABEL
+            or entry["result"] not in ("partial", "fail")
+            or partner is None
+            or not math.isfinite(partner.get("delta", math.nan))
+        ):
+            return entry
+        leftover = f"{partner['delta']:.2g}"
+        if partner["result"] != "match":
+            return entry | {"note": GALVO_WAVEFRONT_NOT_ALL.format(leftover) + entry["note"]}
+        note = GALVO_WAVEFRONT_DEFINITION.format(leftover)
         detail = entry["note"].replace(DETAIL_MARK, ". ")
         return set_aside(entry) | {"note": with_detail(note, detail)}
 

@@ -279,6 +279,9 @@ QUANTITIES: list[Quantity] = [
         raycrafter={
             "As authored: galvo scan: RMS wavefront": "as authored",
             "Galvo scan: RMS wavefront": "equivalent beams",
+            "Galvo scan, Zemax's stop moved to the galvo: RMS wavefront": (
+                "equivalent beams, Zemax's stop on the galvo"
+            ),
         },
     ),
     Quantity(

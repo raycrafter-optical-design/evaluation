@@ -13,12 +13,13 @@
  "wavelengths_um": [
   0.55
  ],
- "lede": "Thorlabs' MPD129-G01 imported and exported again with its stop on the mirror surface: off the axis Zemax must give the Thorlabs file's own spot and chief ray (zemax_analyses.md). Fail: the geometric MTF at 1 degree, 0.0650 from Zemax's at its first null (sagittal, 3 cycles/mm; evaluation #256).",
+ "lede": "Thorlabs' MPD129-G01 imported and exported again with its stop on the mirror surface: off the axis Zemax must give the Thorlabs file's own spot and chief ray (zemax_analyses.md). Fail: the geometric MTF at 1 degree, 0.0650 from Zemax's, which fills the MTF's first null (sagittal, 3 cycles/mm; evaluation #256).",
  "findings": [],
  "not_working": [
   {
    "what": "RayCrafter: geometric MTF at 1 degree (Fail).",
-   "cause": "At Zemax's own frequencies RayCrafter's geometric MTF is within 0.026 of Zemax's re-run at 1 degree (0.0048 on the axis), except at the MTF's first null, sagittal 3 cycles/mm, where Zemax's null is shallower (0.0650). Under investigation: the depth of that null (<a href=\"https://github.com/raycrafter-optical-design/evaluation/issues/256\">evaluation #256</a>).",
+   "cause": "Zemax's Geometric MTF fills the MTF's first null (sagittal, 3 cycles/mm): the transfer of Zemax's own rays is 0.005 there, as RayCrafter's is, and Zemax prints 0.078. Read by straight lines between its points, RayCrafter's curve gives 0.013 at that null, so the row shows 0.0650 where the exact gap is 0.0725 (<a href=\"https://github.com/raycrafter-optical-design/evaluation/issues/256\">evaluation #256</a>).",
+   "detail": "<!--more-->RayCrafter's transfer summed at Zemax's own frequencies is within 0.0147 of Zemax's tangentially and 0.0725 sagittally (both at 3 cycles/mm); the straight-line reading is at most 0.0075 from it, at that null. Confirmed on the closed form of an ideal lens (mtf_far_from_focus_f10).",
    "ref": "evaluation #256",
    "rows": {
     "raycrafter": [

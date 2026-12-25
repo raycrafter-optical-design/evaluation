@@ -12,6 +12,7 @@ from evaluation_tools.pages import definitions, tolerances
 from evaluation_tools.pages.comparison import drilldown_html, tally_counts
 from evaluation_tools.pages.rows import failed, row, summary_of
 from evaluation_tools.pages.zemax_run_page import verdict_table_of
+from evaluation_tools.pages.zemax_run_raycrafter import galvo_rows
 
 OWN = "RMS spot against field, RmsSpotSizeVsField as it comes"
 FROM_RAYS = "RMS spot against field, from Optiland's rays"
@@ -262,3 +263,63 @@ def test_zemaxs_projected_angles_count_sideways_spread_larger_by_one_over_cos_th
 
     assert ratio == pytest.approx(1 / math.cos(theta), rel=1e-3)
     assert rms_projected_angle_urad(directions, weight) == pytest.approx(zemax_urad, rel=1e-12)
+
+
+# ---- the galvo scan's RMS wavefront: the reference sphere about another stop (evaluation #269) ---
+def galvo_angles(file_stop_waves: float, galvo_stop_waves: float | None) -> list[dict]:
+    """Two galvo angles as compare_raycrafter.compare_galvo writes them: RayCrafter's wavefront is
+    ``file_stop_waves`` above Zemax's with the file's stop, ``galvo_stop_waves`` above Zemax's
+    with the stop moved onto the galvo (None: no such run)."""
+    angles = []
+    for angle, ours in ((0.0, 0.0730), (8.0, 0.1160)):
+        entry = {
+            "galvo_angle_deg": angle,
+            "chief_distance_from_axis_mm": {"raycrafter": 1.0, "zemax": 1.0},
+            "rms_spot_mm": {"raycrafter": 0.02, "zemax": 0.02},
+            "rms_wavefront_waves": {"raycrafter": ours, "zemax": ours - file_stop_waves},
+        }
+        if galvo_stop_waves is not None:
+            entry["rms_wavefront_stop_on_galvo_waves"] = {
+                "raycrafter": ours,
+                "zemax": ours - galvo_stop_waves,
+            }
+        angles.append(entry)
+    return angles
+
+
+def galvo_results(angles: list[dict]) -> dict[str, str]:
+    return {
+        entry["label"]: entry["result"] for entry in definitions.galvo_wavefront(galvo_rows(angles))
+    }
+
+
+def test_the_galvo_wavefront_is_a_definition_where_zemax_with_the_stop_on_the_galvo_agrees():
+    found = galvo_results(galvo_angles(0.0020, 1.7e-4))
+
+    assert found[definitions.GALVO_WAVEFRONT_LABEL] == "definition"
+    assert found[definitions.STOP_ON_GALVO_LABEL] == "match"  # the like-for-like row, scored
+    assert found["Galvo scan: RMS spot"] == "match"  # the same rays: not a definition
+
+
+def test_the_galvo_wavefront_stays_scored_where_the_stop_is_not_the_whole_difference():
+    rows = definitions.galvo_wavefront(galvo_rows(galvo_angles(0.0020, 0.0015)))
+    wavefront = next(entry for entry in rows if entry["label"] == definitions.GALVO_WAVEFRONT_LABEL)
+
+    assert wavefront["result"] == "partial"
+    assert wavefront["note"].startswith("Only part of the difference is the reference sphere")
+
+
+def test_without_a_run_with_the_stop_on_the_galvo_the_wavefront_stays_scored():
+    found = galvo_results(galvo_angles(0.0020, None))
+
+    assert found[definitions.GALVO_WAVEFRONT_LABEL] == "partial"
+    assert definitions.STOP_ON_GALVO_LABEL not in found
+
+
+def test_the_galvo_definitions_note_says_how_and_stays_short():
+    rows = definitions.galvo_wavefront(galvo_rows(galvo_angles(0.0020, 1.7e-4)))
+    note = next(e["note"] for e in rows if e["label"] == definitions.GALVO_WAVEFRONT_LABEL)
+    summary = summary_of(note)
+
+    assert "stop" in summary and "evaluation #269" in summary and "0.00017" in summary
+    assert len(summary) <= MAX_VISIBLE_CHARACTERS

@@ -411,6 +411,15 @@
    "importance": "medium",
    "name": "Seidel terms of an ideal lens",
    "kind": "optics"
+  },
+  "54": {
+   "status": "unfiled",
+   "note": "Draft ready in evaluation #286, for the human coder to file; no duplicate found 2026-12-24. Fails the exit-pupil rows of the two Thorlabs OAP files; RayCrafter takes its exit pupil from real rays.",
+   "found": "2026-12-24",
+   "complexity": "medium",
+   "importance": "medium",
+   "name": "exit pupil of an off-axis parabola",
+   "kind": "optics"
   }
  }
 }

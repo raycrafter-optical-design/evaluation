@@ -67,7 +67,10 @@
   "0.157": "Zemax's Huygens Strehl of fold_clipping_mirror (one mirror), a number of another design"
  },
  "ideal_lens_behind_aberrated_singlet": {
-  "0.68": "the per-ray phase before raycrafter #233 (third field), quoted as history of the fix"
+  "0.68": "the per-ray phase before raycrafter #233 (third field), quoted as history of the fix",
+  "0.928": "worked out for evaluation #256 (RayCrafter's geometric MTF summed exactly at Zemax's own frequencies, or Zemax's own rays_at_image.csv integrated over the pupil); no analysis file holds it, the numbers are in #256's handoff",
+  "0.908": "Zemax's Geometric MTF at 10 degrees, tangential, 0.5 cycles/mm (geometric_mtf.txt prints 0.908015), beside the transfer of its own rays (evaluation #256)",
+  "0.0196": "worked out for evaluation #256 (RayCrafter's geometric MTF summed exactly at Zemax's own frequencies, or Zemax's own rays_at_image.csv integrated over the pupil); no analysis file holds it, the numbers are in #256's handoff"
  },
  "immersion_achromat_into_water": {
   "0.4861": "a wavelength (um) of Zemax's glass index table (as_exported/glass_indices.csv), not an analysis result",
@@ -134,5 +137,18 @@
   "1.0212": "0.6808 x 1.5: arithmetic on Zemax's f-number, which the table holds",
   "0.358": "as 0.357: the Strehl ratio at the other two corner scan positions",
   "4.6": "as 4.4: the largest of the four corner scan positions"
+ },
+ "curved_mirror_sphere_f5": {
+  "0.435": "per cent: how far Zemax's FFT MTF frequency axis falls short (evaluation #265), a finding, not a number of this design",
+  "0.0065": "the MTF row with RayCrafter's curve put on Zemax's frequency axis (evaluation #265); no analysis file holds it, the number is in #265's handoff"
+ },
+ "oap_built_90deg": {
+  "0.078": "Zemax's Geometric MTF at 1 degree, sagittal, 3 cycles/mm (geometric_mtf.txt), beside the transfer of its own rays (evaluation #256)",
+  "0.028": "RayCrafter's curve read by straight lines at 3 cycles/mm, as the row reads it (evaluation #256)"
+ },
+ "oap_stop_pivot_MPD129": {
+  "0.078": "Zemax's Geometric MTF at 1 degree, sagittal, 3 cycles/mm (geometric_mtf.txt), beside the transfer of its own rays (evaluation #256)",
+  "0.0725": "worked out for evaluation #256 (RayCrafter's geometric MTF summed exactly at Zemax's own frequencies, or Zemax's own rays_at_image.csv integrated over the pupil); no analysis file holds it, the numbers are in #256's handoff",
+  "0.0147": "worked out for evaluation #256 (RayCrafter's geometric MTF summed exactly at Zemax's own frequencies, or Zemax's own rays_at_image.csv integrated over the pupil); no analysis file holds it, the numbers are in #256's handoff"
  }
 }

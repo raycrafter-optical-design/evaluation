@@ -446,6 +446,7 @@ def raycrafter_html(
         noted = definitions.raycrafter_definitions(
             noted, raycrafter["own_fields"], pop_folder.parent / "own_fields"
         )
+    noted = definitions.galvo_wavefront(noted)  # evaluation #269
     authored_rows, rows = noted[:galvo_count], noted[galvo_count:]
     # Rows with no verdict (not comparable) are listed apart and explained, not counted.
     unscored = [entry for entry in authored_rows + rows if not entry["result"]]

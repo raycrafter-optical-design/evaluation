@@ -1010,6 +1010,16 @@ Also: the *Seidel coefficients, sizes* row fails because of the r^4 term (entry 
 
 **Repro and fix:** [`repro_seidel_ideal_lens.py`](repro_seidel_ideal_lens.py) (0.7.1 and `master` 10ee9b14); [`patches/seidel_ideal_lens.master.patch`](patches/seidel_ideal_lens.master.patch), which returns 0 from the five terms there. With it S1 to S5 match Zemax's to 4e-7 on both designs.
 
+## 54. The paraxial exit pupil of an off-axis (decentred) parabola is taken about its vertex — CONFIRMED against Zemax, cause located
+
+**Tracked in:** [#286](https://github.com/raycrafter-optical-design/evaluation/issues/286) (the issue to file is drafted there); the Zemax evidence is [#234](https://github.com/raycrafter-optical-design/evaluation/issues/234).
+
+**Upstream:** not filed; no duplicate found (searched 2026-12-24: "off-axis parabola", "OAP", "exit pupil decenter", "exit pupil off-axis", "exit pupil decentered", "exit_pupil_point_gcs", "XPL", open and closed). Related, not the same: [#329](https://github.com/optiland/optiland/issues/329), [#1210](https://github.com/optiland/optiland/issues/1210), [#1110](https://github.com/optiland/optiland/issues/1110), [#984](https://github.com/optiland/optiland/issues/984). Still so on `main` 5618a7f (0.7.1.post28). The fix is upstream's choice, so no PR is offered.
+
+**Symptom:** for a decentred powered surface, `paraxial.XPL()`, `XPD()` and `exit_pupil_point_gcs()` are those of the parent surface on its own axis. On a 90 degree off-axis parabola (parent focal length F, beam D) they give the exit pupil F from the image and D across, at the decentred vertex, off the image-space axial ray. OpticStudio gives 4F/3 and 2D/3 (Thorlabs MPD129-G01: 33.8667 mm, 15.2383 mm), where Optiland's own real chief rays cross the axis too. So the reference sphere of `Wavefront` is not centred where the rays converge: 0.41 / 0.48 waves of OPD at 1 degree on MPD129 / MPD269 against Zemax's rays, 4e-6 / 5e-6 with the exit pupil put at OpticStudio's position. The rows "Focal length, f-number, exit pupil" of thorlabs_oap_MPD129-G01 and thorlabs_oap_MPD269-G01 fail on it; their fields are now small enough (0.006 to 0.012 degree) that the OPD does not show it. RayCrafter takes its exit pupil from a real chief ray (`overlays.exit_pupil_distance_mm`), as Zemax does; nothing to remove there when Optiland changes.
+
+**Repro:** [`repro_oap_exit_pupil.py`](repro_oap_exit_pupil.py) (a made-up OAP, F = 25.4 mm; 0.7.1 and `main` 5618a7f give the same): exit pupil 25.4000 mm away and 22.8600 mm across, where the real chief ray crosses the axis 33.8658 mm before the image; moving the exit pupil there changes the OPD at 1 degree by 0.405 waves.
+
 ## Meanings that differ from Zemax's (not bugs), found with the TWINKLE designs
 
 - **RMS wavefront:** `OPD.rms()` and `RmsWavefrontErrorVsField` keep piston and tilt, and weigh hexapolar rays equally. Zemax's default removes piston and tilt. On the scan lens axis: 0.157 against 0.0730 waves. From Optiland's OPD, with Zemax's meaning: 0.0730. On the parabolas the even weighting is nearly all of it (at 1 deg, waves: MPD129-G01 17.515 as it comes, 17.403 without piston and tilt, 16.220 with the rings also weighted by area, Zemax 16.221; MPD269-G01 23.470, 23.404, 21.801, Zemax 21.733).
