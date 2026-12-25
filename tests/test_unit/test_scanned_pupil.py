@@ -74,9 +74,9 @@ def test_the_ray_fan_axis_of_a_pupil_the_export_did_not_widen_is_left_alone() ->
 
 def test_a_scan_position_with_a_refitted_spot_is_paired_at_zemaxs_points() -> None:
     # scan_system_SL50_TL200_Cousa, scan position (0, 0): RayCrafter's pupil reaches 1.5 beam radii,
-    # as Zemax's does, so nothing is mapped; but the mirror plate cuts the beam and RayCrafter
-    # refits its pattern to what is left, so its points are not Zemax's grid (4 of the 7 lit
-    # positions did not pair). Launched at Zemax's own points, the same 127 of them get through.
+    # as Zemax's does, so nothing is mapped; but the Cousa's back aperture cuts the beam and
+    # RayCrafter refits its pattern to what is left, so its points are not Zemax's grid (4 of the
+    # 7 lit positions did not pair). Launched at Zemax's own points, the same 127 of them get through.
     design = DESIGN.parent / "scan_system_SL50_TL200_Cousa"
     folder = design / "Zemax_reference_output/as_exported_configurations"
     system = json.loads((folder / "system.json").read_text(encoding="utf-8"))
