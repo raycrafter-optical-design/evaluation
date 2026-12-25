@@ -1,8 +1,8 @@
 {
  "versions": {
   "optiland": "0.7.1",
-  "raycrafter": "0.1.8.dev157+g4b8f893d3",
-  "raycrafter_commit": "4b8f893d3efebf16b9f9e11fe5c0a6691e859d26"
+  "raycrafter": "0.1.8.dev206+g082c8a17a",
+  "raycrafter_commit": "082c8a17afcaaea64d67e82adabcbb1c01ae417e"
  },
  "raycrafter_branch": "dev (not the release on PyPI)",
  "surrogate": {
@@ -228,8 +228,17 @@
      "why": "table only 0.87 times finer"
     },
     "mtf_worst_difference": {
-     "tangential": 0.0031077363390609736,
+     "tangential": 0.003107736339061473,
      "sagittal": 0.003109352752353689
+    },
+    "exact_mtf_worst_difference": {
+     "slope_miss_of_limit": 1.1485294908838877e-06,
+     "ripples_per_step": 0.0037652818071570184,
+     "converged_to": 1.5353604813639343e-06,
+     "every_ray_the_same": 7.601350081276603e-05,
+     "tangential": 1.1704021234959505e-05,
+     "sagittal": 1.0291773568926743e-05,
+     "zemax_fft": 0.0031166296363687174
     },
     "strehl": {
      "zemax": 0.997,
@@ -432,8 +441,17 @@
      "why": "table only 0.87 times finer"
     },
     "mtf_worst_difference": {
-     "tangential": 0.002949245157895186,
-     "sagittal": 0.0024359327982334533
+     "tangential": 0.0029492451578952417,
+     "sagittal": 0.002435932798234175
+    },
+    "exact_mtf_worst_difference": {
+     "slope_miss_of_limit": 2.1582219786509916e-05,
+     "ripples_per_step": 0.021462684668966055,
+     "converged_to": 1.5744496381035061e-06,
+     "every_ray_the_same": 7.10777196767931e-05,
+     "tangential": 1.2816468929921498e-05,
+     "sagittal": 6.207952178066689e-06,
+     "zemax_fft": 0.0029593935083205847
     },
     "strehl": {
      "zemax": 0.905,
@@ -639,8 +657,17 @@
      "why": "table only 0.87 times finer"
     },
     "mtf_worst_difference": {
-     "tangential": 0.0026977643763353987,
-     "sagittal": 0.002014690632955729
+     "tangential": 0.0026977643763356207,
+     "sagittal": 0.0020146906329579495
+    },
+    "exact_mtf_worst_difference": {
+     "slope_miss_of_limit": 3.7755308781724196e-05,
+     "ripples_per_step": 0.02901924745754327,
+     "converged_to": 1.4000800890243137e-06,
+     "every_ray_the_same": 0.00012925519957396325,
+     "tangential": 2.2000079385464666e-05,
+     "sagittal": 1.3896613908714883e-05,
+     "zemax_fft": 0.0027164749086307505
     },
     "strehl": {
      "zemax": 0.744,

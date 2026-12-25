@@ -1,8 +1,8 @@
 {
  "versions": {
   "optiland": "0.7.1",
-  "raycrafter": "0.1.8.dev157+g4b8f893d3",
-  "raycrafter_commit": "4b8f893d3efebf16b9f9e11fe5c0a6691e859d26"
+  "raycrafter": "0.1.8.dev206+g082c8a17a",
+  "raycrafter_commit": "082c8a17afcaaea64d67e82adabcbb1c01ae417e"
  },
  "raycrafter_branch": "dev (not the release on PyPI)",
  "import_notes": [
@@ -254,12 +254,30 @@
      "why": "table only 1.67 times finer"
     },
     "mtf_worst_difference": {
-     "tangential": 0.001844065111181327,
-     "sagittal": 0.0018455110553642629
+     "tangential": 0.0018440651111812992,
+     "sagittal": 0.0018455110553641726
     },
     "all_wavelengths_mtf_worst_difference": {
-     "tangential": 0.001844065111181327,
-     "sagittal": 0.0018455110553642629
+     "tangential": 0.0018440651111812992,
+     "sagittal": 0.0018455110553641726
+    },
+    "exact_mtf_worst_difference": {
+     "slope_miss_of_limit": 1.592694265515296e-05,
+     "ripples_per_step": 0.020629517666972762,
+     "converged_to": 4.900018266529305e-06,
+     "every_ray_the_same": 3.36686583601864e-06,
+     "tangential": 2.0037783415943755e-05,
+     "sagittal": 1.9489920090987045e-05,
+     "zemax_fft": 0.0018552445306172782
+    },
+    "exact_all_wavelengths_mtf_worst_difference": {
+     "slope_miss_of_limit": 1.592694265515296e-05,
+     "ripples_per_step": 0.020629517666972762,
+     "converged_to": 4.900018266529305e-06,
+     "every_ray_the_same": 3.36686583601864e-06,
+     "tangential": 2.0037783415943755e-05,
+     "sagittal": 1.9489920090987045e-05,
+     "zemax_fft": 0.0018552445306172782
     },
     "strehl": {
      "zemax": 0.812,
@@ -473,12 +491,30 @@
      "why": "table only 1.67 times finer"
     },
     "mtf_worst_difference": {
-     "tangential": 0.0018405295657869247,
-     "sagittal": 0.001797597268932638
+     "tangential": 0.0018405295657869455,
+     "sagittal": 0.001797597268932645
     },
     "all_wavelengths_mtf_worst_difference": {
-     "tangential": 0.0018405295657869247,
-     "sagittal": 0.001797597268932638
+     "tangential": 0.0018405295657869455,
+     "sagittal": 0.001797597268932645
+    },
+    "exact_mtf_worst_difference": {
+     "slope_miss_of_limit": 1.6704823723359553e-05,
+     "ripples_per_step": 0.0217624105227787,
+     "converged_to": 4.936999029342415e-06,
+     "every_ray_the_same": 3.0561805687279175e-06,
+     "tangential": 2.0004154874020408e-05,
+     "sagittal": 2.02762469236617e-05,
+     "zemax_fft": 0.0018517329729532128
+    },
+    "exact_all_wavelengths_mtf_worst_difference": {
+     "slope_miss_of_limit": 1.6704823723359553e-05,
+     "ripples_per_step": 0.0217624105227787,
+     "converged_to": 4.936999029342415e-06,
+     "every_ray_the_same": 3.0561805687279175e-06,
+     "tangential": 2.0004154874020408e-05,
+     "sagittal": 2.02762469236617e-05,
+     "zemax_fft": 0.0018517329729532128
     },
     "strehl": {
      "zemax": 0.8,
@@ -689,12 +725,30 @@
      "why": "table only 1.67 times finer"
     },
     "mtf_worst_difference": {
-     "tangential": 0.0018268925221353177,
-     "sagittal": 0.0016509136381480868
+     "tangential": 0.0018268925221353038,
+     "sagittal": 0.00165091363814817
     },
     "all_wavelengths_mtf_worst_difference": {
-     "tangential": 0.0018268925221353177,
-     "sagittal": 0.0016509136381480868
+     "tangential": 0.0018268925221353038,
+     "sagittal": 0.00165091363814817
+    },
+    "exact_mtf_worst_difference": {
+     "slope_miss_of_limit": 2.0222232117592485e-05,
+     "ripples_per_step": 0.025132718096820574,
+     "converged_to": 4.935123276594844e-06,
+     "every_ray_the_same": 2.14480805027506e-06,
+     "tangential": 2.0270714420289604e-05,
+     "sagittal": 2.1737266238358588e-05,
+     "zemax_fft": 0.0018383115474068581
+    },
+    "exact_all_wavelengths_mtf_worst_difference": {
+     "slope_miss_of_limit": 2.0222232117592485e-05,
+     "ripples_per_step": 0.025132718096820574,
+     "converged_to": 4.935123276594844e-06,
+     "every_ray_the_same": 2.14480805027506e-06,
+     "tangential": 2.0270714420289604e-05,
+     "sagittal": 2.1737266238358588e-05,
+     "zemax_fft": 0.0018383115474068581
     },
     "strehl": {
      "zemax": 0.765,
@@ -905,12 +959,30 @@
      "why": "table only 1.67 times finer"
     },
     "mtf_worst_difference": {
-     "tangential": 0.001817726241169125,
-     "sagittal": 0.001406393893739262
+     "tangential": 0.0018177262411691805,
+     "sagittal": 0.0014063938937393453
     },
     "all_wavelengths_mtf_worst_difference": {
-     "tangential": 0.001817726241169125,
-     "sagittal": 0.001406393893739262
+     "tangential": 0.0018177262411691805,
+     "sagittal": 0.0014063938937393453
+    },
+    "exact_mtf_worst_difference": {
+     "slope_miss_of_limit": 2.678425095139558e-05,
+     "ripples_per_step": 0.030655761072069833,
+     "converged_to": 5.8738593835261366e-06,
+     "every_ray_the_same": 2.8388693338321502e-06,
+     "tangential": 1.9764166810487538e-05,
+     "sagittal": 2.3794401500937257e-05,
+     "zemax_fft": 0.0018289936056995193
+    },
+    "exact_all_wavelengths_mtf_worst_difference": {
+     "slope_miss_of_limit": 2.678425095139558e-05,
+     "ripples_per_step": 0.030655761072069833,
+     "converged_to": 5.8738593835261366e-06,
+     "every_ray_the_same": 2.8388693338321502e-06,
+     "tangential": 1.9764166810487538e-05,
+     "sagittal": 2.3794401500937257e-05,
+     "zemax_fft": 0.0018289936056995193
     },
     "strehl": {
      "zemax": 0.699,
@@ -1121,12 +1193,30 @@
      "why": "table only 1.67 times finer"
     },
     "mtf_worst_difference": {
-     "tangential": 0.001865496041448353,
-     "sagittal": 0.0011453043005741972
+     "tangential": 0.0018654960414483182,
+     "sagittal": 0.0011453043005741903
     },
     "all_wavelengths_mtf_worst_difference": {
-     "tangential": 0.001865496041448353,
-     "sagittal": 0.0011453043005741972
+     "tangential": 0.0018654960414483182,
+     "sagittal": 0.0011453043005741903
+    },
+    "exact_mtf_worst_difference": {
+     "slope_miss_of_limit": 3.777475638174717e-05,
+     "ripples_per_step": 0.038172946603827335,
+     "converged_to": 5.773816060886117e-06,
+     "every_ray_the_same": 8.639529675891211e-06,
+     "tangential": 1.8978667683883232e-05,
+     "sagittal": 2.9907288899552742e-05,
+     "zemax_fft": 0.0018761828472845452
+    },
+    "exact_all_wavelengths_mtf_worst_difference": {
+     "slope_miss_of_limit": 3.777475638174717e-05,
+     "ripples_per_step": 0.038172946603827335,
+     "converged_to": 5.773816060886117e-06,
+     "every_ray_the_same": 8.639529675891211e-06,
+     "tangential": 1.8978667683883232e-05,
+     "sagittal": 2.9907288899552742e-05,
+     "zemax_fft": 0.0018761828472845452
     },
     "strehl": {
      "zemax": 0.603,
@@ -2309,12 +2399,20 @@
      "why": "table only 1.67 times finer"
     },
     "mtf_worst_difference": {
-     "tangential": 0.0018440695194406193,
-     "sagittal": 0.0018455110572457231
+     "tangential": 0.0018440695194405013,
+     "sagittal": 0.0018455110572457092
     },
     "all_wavelengths_mtf_worst_difference": {
-     "tangential": 0.0018440695194406193,
-     "sagittal": 0.0018455110572457231
+     "tangential": 0.0018440695194405013,
+     "sagittal": 0.0018455110572457092
+    },
+    "exact_mtf_worst_difference": {
+     "not_computed": "the image surface is not flat",
+     "refused_by": "curved image"
+    },
+    "exact_all_wavelengths_mtf_worst_difference": {
+     "not_computed": "the image surface is not flat",
+     "refused_by": "curved image"
     },
     "strehl": {
      "zemax": 0.809,
@@ -2528,12 +2626,20 @@
      "why": "table only 1.67 times finer"
     },
     "mtf_worst_difference": {
-     "tangential": 0.0019311158368137127,
-     "sagittal": 0.0018892022258450436
+     "tangential": 0.0019311158368136017,
+     "sagittal": 0.0018892022258449742
     },
     "all_wavelengths_mtf_worst_difference": {
-     "tangential": 0.0019311158368137127,
-     "sagittal": 0.0018892022258450436
+     "tangential": 0.0019311158368136017,
+     "sagittal": 0.0018892022258449742
+    },
+    "exact_mtf_worst_difference": {
+     "not_computed": "the image surface is not flat",
+     "refused_by": "curved image"
+    },
+    "exact_all_wavelengths_mtf_worst_difference": {
+     "not_computed": "the image surface is not flat",
+     "refused_by": "curved image"
     },
     "strehl": {
      "zemax": 0.836,
@@ -2744,12 +2850,20 @@
      "why": "table only 1.67 times finer"
     },
     "mtf_worst_difference": {
-     "tangential": 0.0023004944781179343,
-     "sagittal": 0.0020496110443555537
+     "tangential": 0.00230049447811774,
+     "sagittal": 0.002049611044355429
     },
     "all_wavelengths_mtf_worst_difference": {
-     "tangential": 0.0023004944781179343,
-     "sagittal": 0.0020496110443555537
+     "tangential": 0.00230049447811774,
+     "sagittal": 0.002049611044355429
+    },
+    "exact_mtf_worst_difference": {
+     "not_computed": "the image surface is not flat",
+     "refused_by": "curved image"
+    },
+    "exact_all_wavelengths_mtf_worst_difference": {
+     "not_computed": "the image surface is not flat",
+     "refused_by": "curved image"
     },
     "strehl": {
      "zemax": 0.9,
@@ -2954,12 +3068,20 @@
      "why": "table only 1.67 times finer"
     },
     "mtf_worst_difference": {
-     "tangential": 0.0028274156813674345,
-     "sagittal": 0.002377229281173371
+     "tangential": 0.0028274156813675455,
+     "sagittal": 0.002377229281173343
     },
     "all_wavelengths_mtf_worst_difference": {
-     "tangential": 0.0028274156813674345,
-     "sagittal": 0.002377229281173371
+     "tangential": 0.0028274156813675455,
+     "sagittal": 0.002377229281173343
+    },
+    "exact_mtf_worst_difference": {
+     "not_computed": "the image surface is not flat",
+     "refused_by": "curved image"
+    },
+    "exact_all_wavelengths_mtf_worst_difference": {
+     "not_computed": "the image surface is not flat",
+     "refused_by": "curved image"
     },
     "strehl": {
      "zemax": 0.959,
@@ -3164,12 +3286,20 @@
      "why": "table only 1.67 times finer"
     },
     "mtf_worst_difference": {
-     "tangential": 0.0026999334777755984,
-     "sagittal": 0.0027514044787612935
+     "tangential": 0.002699933477775321,
+     "sagittal": 0.00275140447876121
     },
     "all_wavelengths_mtf_worst_difference": {
-     "tangential": 0.0026999334777755984,
-     "sagittal": 0.0027514044787612935
+     "tangential": 0.002699933477775321,
+     "sagittal": 0.00275140447876121
+    },
+    "exact_mtf_worst_difference": {
+     "not_computed": "the image surface is not flat",
+     "refused_by": "curved image"
+    },
+    "exact_all_wavelengths_mtf_worst_difference": {
+     "not_computed": "the image surface is not flat",
+     "refused_by": "curved image"
     },
     "strehl": {
      "zemax": 0.911,
