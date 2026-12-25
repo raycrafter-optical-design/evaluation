@@ -23,6 +23,7 @@ import numpy as np
 
 from evaluation_tools.differences import largest, worst_absolute
 from evaluation_tools.pages import tolerances
+from evaluation_tools.pages.definitions import ZERNIKE_AFOCAL_LABEL
 from evaluation_tools.pages.raycrafter_rows import glass_rows
 from evaluation_tools.pages.rows import (
     DEFINITION,
@@ -39,6 +40,7 @@ from evaluation_tools.pages.zemax_run_cases import seidel_refusal_row
 from evaluation_tools.pages.zernike_section import zernike_rows
 
 SAME_QUANTITIES = "same_quantities"
+ZERNIKE_AFOCAL = "zernike_afocal"  # the same terms against Zemax's afocal run (#5)
 CHIEF_RAY = "Chief ray at the image, every field"
 RAY_FAN = "Ray fan (tangential), every field"
 THROUGH_FOCUS = "RMS spot against focus, every field"
@@ -128,6 +130,10 @@ def raycrafter_rows(sweep: dict) -> list[dict]:
     if not found:
         return []
     rows = zernike_rows(found["zernike"])
+    # Only where it covers every field, as it explains the whole row above (``definitions``, #5)
+    afocal = found.get(ZERNIKE_AFOCAL, [])
+    if afocal and len(afocal) == len(found["zernike"]):
+        rows += zernike_rows(afocal, ZERNIKE_AFOCAL_LABEL)
     if "seidel" in found:
         rows += seidel_sums_rows(found["seidel"])
     glasses = found["glasses"]

@@ -187,6 +187,7 @@ QUANTITIES: list[Quantity] = [
         optiland={"Zernike coefficients (37 standard)": ""},
         raycrafter={  # #225, WP5
             "Zernike terms Z2 to Z21 (Zernike Standard)": "",
+            "Zernike terms Z2 to Z21, Zemax's Afocal Image Space ticked": "a plane in both",
             "Zernike terms of fields RayCrafter refuses": "fields it refuses",
         },
     ),

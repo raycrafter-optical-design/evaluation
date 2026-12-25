@@ -11,6 +11,7 @@ from evaluation_tools.note_length import MAX_VISIBLE_CHARACTERS
 from evaluation_tools.pages import definitions, tolerances
 from evaluation_tools.pages.comparison import drilldown_html, tally_counts
 from evaluation_tools.pages.rows import failed, row, summary_of
+from evaluation_tools.pages.same_quantity_rows import raycrafter_rows
 from evaluation_tools.pages.zemax_run_page import verdict_table_of
 from evaluation_tools.pages.zemax_run_raycrafter import galvo_rows
 
@@ -323,3 +324,78 @@ def test_the_galvo_definitions_note_says_how_and_stays_short():
 
     assert "stop" in summary and "evaluation #269" in summary and "0.00017" in summary
     assert len(summary) <= MAX_VISIBLE_CHARACTERS
+
+
+# ---- the Zernike terms of collimated light: a plane or a sphere (evaluation #5) ------------------
+def collimated_zernike_rows(sphere_waves: float, plane_waves: float | None) -> list[dict]:
+    """The Zernike rows of a design whose light leaves collimated, as ``same_quantities`` stores
+    the terms: RayCrafter's Z4 is ``sphere_waves`` from Zemax's own run and ``plane_waves`` from
+    its run with "Afocal Image Space" ticked (None: no such run)."""
+
+    def entry(difference: float) -> dict:
+        ours = [0.1, 0.0, 0.0, 0.3] + [0.0] * 17
+        zemax = [0.1, 0.0, 0.0, 0.3 - difference] + [0.0] * 17
+        return {
+            "field": "0 deg",
+            "source": "zernike_standard.txt",
+            "zemax_waves": zemax,
+            "collimated": True,
+            "raycrafter_waves": ours,
+            "worst_difference_waves": difference,
+            "worst_term": 4,
+        }
+
+    found = {
+        "zernike": [entry(sphere_waves)],
+        "glasses": {"paired": True, "glasses": []},
+        "fields": [],
+    }
+    if plane_waves is not None:
+        found["zernike_afocal"] = [entry(plane_waves)]
+    rows = raycrafter_rows({"same_quantities": found})
+    return definitions.collimated_zernike(rows)
+
+
+def test_collimated_zernike_terms_are_a_definition_where_zemax_from_a_plane_agrees():
+    own, plane = collimated_zernike_rows(0.356, 2e-9)[:2]
+
+    assert own["label"] == definitions.ZERNIKE_LABEL and own["result"] == "definition"
+    assert plane["label"] == definitions.ZERNIKE_AFOCAL_LABEL and plane["result"] == "match"
+    summary = summary_of(own["note"])
+    assert "plane" in summary and "sphere" in summary and "2e-09 waves" in summary
+    assert len(summary) <= MAX_VISIBLE_CHARACTERS
+
+
+@pytest.mark.parametrize("plane_waves", [0.005, 0.2])
+def test_collimated_zernike_terms_stay_a_fail_where_the_plane_is_not_the_whole_difference(
+    plane_waves,
+):
+    own, plane = collimated_zernike_rows(0.356, plane_waves)[:2]
+
+    assert own["result"] == "fail" and plane["result"] != "match"
+    assert own["note"].startswith("Only part of the difference is the reference")
+
+
+def test_collimated_zernike_terms_stay_a_fail_without_zemaxs_afocal_run():
+    rows = collimated_zernike_rows(0.356, None)
+
+    assert [entry["result"] for entry in rows if "Zernike" in entry["label"]] == ["fail"]
+
+
+def test_collimated_zernike_terms_that_match_stay_scored():
+    assert collimated_zernike_rows(1e-9, 1e-9)[0]["result"] == "match"
+
+
+def test_an_afocal_run_that_misses_a_field_explains_nothing():
+    rows = collimated_zernike_rows(0.356, 2e-9)
+    assert rows[0]["result"] == "definition"
+    entry = {"field": "0 deg", "declined": "vignetted", "source": "", "zemax_waves": [0.0] * 21}
+    found = {
+        "zernike": [entry, entry],
+        "zernike_afocal": [entry],
+        "glasses": {"paired": True, "glasses": []},
+        "fields": [],
+    }
+    labels = [each["label"] for each in raycrafter_rows({"same_quantities": found})]
+    assert definitions.ZERNIKE_AFOCAL_LABEL not in labels
+    assert len([label for label in labels if "refuses" in label]) == 1

@@ -49,6 +49,10 @@ COMPARISON = "zemax_comparison.json"
 ZERNIKE_TERMS = 21  # RayCrafter's Z1 to Z21; Z1 (piston) is listed, not scored
 FOCUS_CURVES = "rms_spot_vs_focus_curves.csv"
 FIELD_SYSTEMS = ("field_sweep", "field_sweep_flat_image", "own_fields")
+# Zemax's run of the same file with only "Afocal Image Space" ticked, and where RayCrafter's
+# Zernike terms against it go: a plane reference in both programs (evaluation #5).
+AFOCAL_SYSTEM = "own_fields_afocal"
+ZERNIKE_AFOCAL = "zernike_afocal"
 
 
 # ---------------------------------------------------------------------------- RayCrafter ---
@@ -65,6 +69,7 @@ def raycrafter_zernike(bench: Any, index: int, path: Path, field: str) -> dict[s
     mine = np.asarray(ours.coefficients_waves, dtype=float)
     differences = np.abs(mine - np.asarray(entry["zemax_waves"], dtype=float))[1:]
     return entry | {
+        "collimated": bool(ours.collimated),  # its wavefront is then measured from a plane
         "raycrafter_waves": mine.tolist(),
         "worst_difference_waves": float(differences.max()),
         "worst_term": int(np.argmax(differences)) + 2,
@@ -183,6 +188,13 @@ def raycrafter_system(design_dir: Path, system: str) -> dict[str, Any]:
         if path.exists():
             zernike = raycrafter_zernike(bench, index, path, f"{float(field):g} {unit}")
             result["zernike"].append(zernike | {f"field_{unit}": float(field)})
+            afocal = zemax.field_folder(design_dir, AFOCAL_SYSTEM, float(field), unit) / path.name
+            # RayCrafter took a plane and this run of Zemax's a sphere: like for like as well
+            if system == "own_fields" and zernike.get("collimated") and afocal.exists():
+                again = raycrafter_zernike(bench, index, afocal, zernike["field"])
+                result.setdefault(ZERNIKE_AFOCAL, []).append(
+                    again | {f"field_{unit}": float(field)}
+                )
     if (folder / "seidel.txt").exists():
         result["seidel"] = compare_seidel(design_dir, bench, system=system, asked=True)
         # The field RayCrafter's sums are of, and Zemax's own warning that its table may be wrong

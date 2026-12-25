@@ -108,6 +108,25 @@ GALVO_WAVEFRONT_NOT_ALL = (
     "Zemax is still {} waves from RayCrafter. "
 )
 
+# The Zernike terms of light that leaves collimated (evaluation #5): RayCrafter measures the
+# wavefront from a plane; Zemax, on a file without "Afocal Image Space", from a sphere centred on
+# the image. The like-for-like row is Zemax's run of the same file with only that setting ticked,
+# which takes a plane too (``same_quantities.raycrafter_system``, only where RayCrafter says that
+# it took a plane, at every field).
+ZERNIKE_LABEL = "Zernike terms Z2 to Z21 (Zernike Standard)"
+ZERNIKE_AFOCAL_LABEL = "Zernike terms Z2 to Z21, Zemax's Afocal Image Space ticked"
+ZERNIKE_PLANE_DEFINITION = (
+    "A different definition: the light leaves collimated, and RayCrafter measures its wavefront "
+    "from a plane, Zemax, in the file as written, from a sphere centred on the image. With "
+    "Zemax's Afocal Image Space ticked, which takes a plane, all terms agree to within {} waves "
+    "(evaluation #5)"
+)
+# Starts the note of that row where the like-for-like row is not a match ({} is its difference).
+ZERNIKE_PLANE_NOT_ALL = (
+    "Only part of the difference is the reference: with Zemax's Afocal Image Space ticked, which "
+    "takes a plane as RayCrafter does, the terms are still {} waves apart. "
+)
+
 
 def set_aside(entry: dict) -> dict:
     """The row with the status "different definition" in place of its verdict."""
@@ -300,6 +319,38 @@ def galvo_wavefront(rows: list[dict]) -> list[dict]:
         if partner["result"] != "match":
             return entry | {"note": GALVO_WAVEFRONT_NOT_ALL.format(leftover) + entry["note"]}
         note = GALVO_WAVEFRONT_DEFINITION.format(leftover)
+        detail = entry["note"].replace(DETAIL_MARK, ". ")
+        return set_aside(entry) | {"note": with_detail(note, detail)}
+
+    return [judged(entry) for entry in rows]
+
+
+def collimated_zernike(rows: list[dict]) -> list[dict]:
+    """RayCrafter's rows, with the Zernike terms of collimated light set aside as a different
+    definition where its like-for-like row, against Zemax's run with "Afocal Image Space"
+    ticked, is a match (evaluation #5).
+
+    Zemax's two runs are of the same file and differ in that setting only, so the like-for-like
+    row's difference is what the reference (a plane or a sphere) leaves unexplained. It must be
+    within a match (``tolerances.ZERNIKE``) for the reference to be the whole difference. If it is
+    not, the row stays scored and its note says so. A row that matches, or has no like-for-like
+    row, is left as it is.
+    """
+    partner = next((entry for entry in rows if entry["label"] == ZERNIKE_AFOCAL_LABEL), None)
+
+    def judged(entry: dict) -> dict:
+        if (
+            entry["label"] != ZERNIKE_LABEL
+            or entry["result"] not in ("partial", "fail")
+            or partner is None
+            or not math.isfinite(entry.get("delta", math.nan))
+            or not math.isfinite(partner.get("delta", math.nan))
+        ):
+            return entry
+        leftover = f"{partner['delta']:.1g}"
+        if partner["result"] != "match":
+            return entry | {"note": ZERNIKE_PLANE_NOT_ALL.format(leftover) + entry["note"]}
+        note = ZERNIKE_PLANE_DEFINITION.format(leftover)
         detail = entry["note"].replace(DETAIL_MARK, ". ")
         return set_aside(entry) | {"note": with_detail(note, detail)}
 
