@@ -122,7 +122,9 @@ def tile_counts(kind: str, entries: list[dict]) -> list[tuple[str, dict[str, int
 def tile_note(kind: str, members: list[dict]) -> str:
     """The one line under the number of designs in a tile."""
     if kind == FROM_ZEMAX:
-        return "Made in Zemax; RayCrafter and Optiland run against it."
+        waiting = sum(1 for entry in members if is_waiting(entry))
+        suffix = f"; {waiting} awaiting a Zemax run" if waiting else ""
+        return f"Made in Zemax; RayCrafter and Optiland run against it{suffix}."
     if kind == FROM_RAYCRAFTER:
         waiting = sum(1 for entry in members if "raycrafter_counts" not in entry)
         suffix = f"; {waiting} awaiting a Zemax run" if waiting else ""

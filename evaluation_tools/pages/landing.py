@@ -138,11 +138,12 @@ def records_of(entry: dict, records: list[dict]) -> dict[str, list[dict]]:
 
 
 def is_waiting(entry: dict) -> bool:
-    """Whether a design has nothing compared yet, so no page: one made in RayCrafter that Zemax
-    has not been run on, or a black box RayCrafter has not been compared with Zemax on."""
+    """Whether a design has nothing compared yet: one made in RayCrafter that Zemax has not been
+    run on, or a black box RayCrafter has not been compared with Zemax on (these have no page),
+    or one made in Zemax that we have not run it on (its page says that it waits)."""
     if entry["kind"] in (FROM_RAYCRAFTER, BLACKBOX):
         return "raycrafter_counts" not in entry
-    return False
+    return entry.get("awaiting_zemax", False)
 
 
 def glance_row_html(
@@ -165,6 +166,8 @@ def glance_row_html(
             waiting = "Zemax not run yet."
         counts = f'<span class="src">{waiting}</span>'
         link = f"<b>{title}</b>"
+        if entry["kind"] == FROM_ZEMAX:
+            link = f'<a href="{html.escape(page_link(entry))}">{title}</a>'
     else:
         counts = ""
         by_line = records_of(entry, records or [])

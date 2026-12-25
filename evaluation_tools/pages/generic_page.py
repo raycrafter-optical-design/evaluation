@@ -47,6 +47,13 @@ OUR_RUN_SOURCE = (
     "semi-diameters from the <code>.ZMX</code> file"
 )
 
+WAITING_HTML = """<section id="zemax-run">
+  <h2>Waiting for Zemax</h2>
+  <p>Zemax has not been run on this design yet, so nothing on this page is a verdict. The analyses
+  asked for, and the numbers predicted before the run, are in <code>zemax_analyses.md</code>.</p>
+</section>
+"""
+
 
 def excluded_html(results: dict) -> str:
     """Callout listing the semi-diameter rows that were not scored, with the reason."""
@@ -214,6 +221,10 @@ def build_design(design_dir: Path, write: bool = True) -> dict:
             entry["raycrafter_rows"] = run["raycrafter_rows"]
         if "zemax_spread" in run:
             entry["zemax_spread"] = run["zemax_spread"]["landing"]
+    # Nothing is compared yet: listed as waiting, and the page says so
+    waiting = not (run or refused or rows)
+    if waiting:
+        entry["awaiting_zemax"] = True
     if refused:
         entry["raycrafter_counts"] = refused["raycrafter_counts"]
         entry["raycrafter_rows"] = refused["raycrafter_rows"]
@@ -226,8 +237,9 @@ def build_design(design_dir: Path, write: bool = True) -> dict:
     if "import_refused" in results:
         body = raycrafter_layout_html(design_dir) + without_optiland_sections(body)
     body = template_verdicts_drilldown(body, rows)
+    run_section = (run or refused or {}).get("html", WAITING_HTML if waiting else "")
     body = (
-        body.replace("@@ZEMAX_RUN@@", run["html"] if run else refused["html"] if refused else "")
+        body.replace("@@ZEMAX_RUN@@", run_section)
         .replace("@@TALLY@@", tally_html(counts))
         .replace("@@VERDICT_ROWS@@", verdict_rows_html(rows))
         .replace("@@EXCLUDED@@", excluded_html(results))

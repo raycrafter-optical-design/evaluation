@@ -1172,3 +1172,13 @@ RayCrafter fault, as Zemax's error varies with the lens, the field and how the b
 ## 2026-12-25: Zemax run of the front stops, POP past a rim and Relative Illumination (raycrafter #572, #581; #194)
 **Decision:** no verdict, tolerance or rule changes. Real aiming fills a curved front stop to the real marginal height for an object NA and an F/# too, and does nothing on a flat front (within 1e-6 mm of the prediction). POP shows the diffraction at fold_periscope's far rim (tangential MTF 0.014 at 17.8 cycles/mm; a sharp edge gives 0.042): on the page as RayCrafter's shortfall, not scored, as Zemax's MTFs share it. Zemax's relative illumination is a solid angle (1.008 on the Cousa bench) and equals RayCrafter's light per image area on a real lens (within 0.0008 to 16 degrees, FTH100-1064), so the mid-field darkening there is Zemax's Image Simulation's own.
 **Why:** Zemax gave one curve at 50, 100 and 200 rays, so "two densities agree" is no evidence of convergence; the verdict rests on the curve's smoothness and on values worked out from Zemax's own rays. Five pages now say why their chessboard darkens: the pin is older than raycrafter #582. Take that entry (`"ref": "evaluation #194"`) off them when the pin moves past it, except what is Zemax's own on the first two.
+
+## 2026-12-25: A user's double-pass file becomes a design; waiting pages for designs made in Zemax (#5)
+**Decision:** `double_pass_relay_1300nm` is the user's `.zmx` unedited, in both of its configurations
+(`own_fields.also_each_configuration`, no new script code). A design made in Zemax that has nothing
+compared yet is listed as waiting for Zemax, and its page says so, with no counts. A crash inside
+Optiland's own reader is recorded as Optiland not reading the file, as a `ValueError` is (#225); an
+error of our code is still raised.
+**Why:** without output from Zemax there is no verdict to give, and Optiland crashes on this file.
+Rejected: an Optiland comparison on a copy without the conic pickups, which would not be the file as
+authored. The crash has no `Upstream` issue: it is an error, not a wrong number.

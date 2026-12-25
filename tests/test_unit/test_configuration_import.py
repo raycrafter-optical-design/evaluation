@@ -11,16 +11,19 @@ from raycrafter.core.zmx_errors import read_zmx_text
 
 from evaluation_tools.from_zemax import configuration_import
 from evaluation_tools.from_zemax.configuration_import import (
-    DESIGNS,
+    DOUBLE_PASS,
     FROM_ZEMAX,
     OUTPUT,
     ZERO_BASED_IN_ZOS_API,
     check_design,
+    pickups_of,
     raycrafter_numbers,
     report,
     saved_copy_check,
 )
 
+# The two probes written to use every operand (configuration_designs.py)
+DESIGNS = ("configurations_two_lenses", "configurations_tilted_model_glass_plate")
 # Every operand RayCrafter's import writes (raycrafter.core.zmx_configurations).
 OPERANDS = {"THIC", "CRVT", "CONN", "GLSS", "MIND", "MABB", "SDIA", "PRAM", "APER"}
 OPERANDS |= {"XFIE", "YFIE", "WAVE"}
@@ -241,3 +244,20 @@ def test_zemaxs_own_saved_copy_is_read_as_zemax_reports_it(design):
     if not (output / "saved_by_zemax.zmx").exists():
         pytest.skip("Zemax has not been run on this design")
     assert saved_copy_check(FROM_ZEMAX / design / f"{design}.zmx", output)["pass"]
+
+
+def test_a_return_lens_that_does_not_follow_fails_the_double_pass():
+    """Surface 27 has surface 22's curvature in Zemax if RayCrafter reads the pickup rightly."""
+    surfaces = [{"radius_mm": None} for _ in range(33)]
+    for number, radius_mm in ((22, 230.7), (17, -230.7), (27, 230.7), (32, 230.7)):
+        surfaces[number] = {"radius_mm": radius_mm}
+    rows = {
+        name: (wanted, held)
+        for name, wanted, held in pickups_of(DOUBLE_PASS, {"surfaces": surfaces})
+    }
+
+    assert len(rows) == 6
+    wanted, held = rows["CURV: surface 27's curvature is surface 22's"]
+    assert wanted == held
+    wanted, held = rows["CURV: surface 32's curvature is surface 17's"]
+    assert wanted == -held

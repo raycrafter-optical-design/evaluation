@@ -27,6 +27,22 @@ def test_a_refused_file_is_one_fail_even_beside_other_numbers():
     assert rows[0]["note"] == MESSAGE
 
 
+def test_a_crash_of_optilands_reader_is_recorded(monkeypatch, tmp_path):
+    """A conic picked up from a flat surface, as in a double-pass file (evaluation #5)."""
+    from optiland.geometries import Plane
+    from optiland.pickup import Pickup
+
+    class FlatOptic:
+        surfaces = [type("Surface", (), {"geometry": Plane.__new__(Plane)})()]
+
+    pickup = Pickup.__new__(Pickup)
+    pickup.source_optic, pickup.source_surface_idx, pickup.attr_type = FlatOptic, 0, "conic"
+    monkeypatch.setattr(load_system, "load", lambda *_arguments: pickup._get_value())
+
+    refusal = load_system.refusal_of(tmp_path / "lens.zmx", tmp_path)
+    assert refusal.startswith("Optiland's reader crashed: AttributeError: 'Plane'")
+
+
 def test_only_a_value_error_is_a_refusal(monkeypatch, tmp_path):
     def raising(error):
         def load(*_arguments):

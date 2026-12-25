@@ -184,6 +184,20 @@ The Geometric MTF's setting names (`SampleSize`, `MultiplyByDiffractionLimit`) a
 in Zemax: if one is wrong, `geometric_mtf` is `FAILED` in `run.log` with the name, and everything
 else is written.
 
+## A double pass in two configurations (evaluation #5)
+
+`double_pass_relay_1300nm` (in `designs/from_zemax/`) is a user's file: light through the same lenses
+twice, in two configurations. It is an ordinary run with no new step. Its `zemax_analyses.md` has the
+known answers, the numbers predicted and the pass rule. In the `from_zemax` folder:
+
+```
+uv run make_zemax_reference.py double_pass_relay_1300nm --list
+uv run make_zemax_reference.py double_pass_relay_1300nm
+```
+
+Afterwards, on any machine, `uv run python -m evaluation_tools.from_zemax.configuration_import`
+scores RayCrafter's import of each configuration.
+
 ## The tilted plate in water at a realistic tilt (evaluation #225, WP3d)
 
 `plate_tilt_in_water` (in `designs/from_raycrafter/`) is now turned 6 degrees, not 20, with the image at the best

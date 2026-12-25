@@ -1,0 +1,22 @@
+{
+ "name": "double_pass_relay_1300nm",
+ "title": "Double-pass relay at 1.3 um (two paths)",
+ "summary": "A 3 mm Gaussian beam goes through a 1:2 relay and two achromats to a flat mirror, back through the same two achromats, and over fold mirrors and two more achromats. Two configurations, one path each.",
+ "zmx": "back prop start.zmx",
+ "wavelengths_um": [
+  1.3
+ ],
+ "raycrafter": "waiting for our Zemax run",
+ "lede": "This page waits for Zemax: no result here is a verdict yet. The file is a user's double-pass system, in which the light meets the same lenses twice; it has two configurations. It will be compared with our own Zemax run in both. Optiland cannot load the file.",
+ "zemax_version": "unknown",
+ "optiland_version": "0.7.1",
+ "analysis": "generic",
+ "viewer": false,
+ "not_working": [
+  {
+   "what": "Optiland cannot load the file.",
+   "cause": "Its reader crashes at a flat surface that picks up the conic constant of another flat surface: Optiland's flat surface has none (evaluation #5)."
+  }
+ ],
+ "source": "A user's file, published with permission"
+}
