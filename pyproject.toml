@@ -43,6 +43,31 @@ filterwarnings = [
     "ignore:divide by zero encountered in divide:RuntimeWarning:optiland.paraxial",
 ]
 
+# CI runs the tests through tox. Without this section tox finds nothing to run and still passes (#321).
+[tool.tox]
+legacy_tox_ini = """
+[tox]
+requires =
+    tox>=4
+    tox-gh-actions
+envlist = py312
+
+[gh-actions]
+python =
+    3.12: py312
+
+[testenv]
+# Editable: the tests read the designs beside the code.
+package = editable
+passenv =
+    CI
+    GITHUB_ACTIONS
+extras =
+    dev
+commands =
+    pytest --color=yes --durations=20
+"""
+
 [tool.ruff]
 # The formatter aims for 100 characters; the linter only complains above 120.
 line-length = 100

@@ -84,7 +84,9 @@ def test_the_committed_files_and_settings_are_those_written_now(design) -> None:
     for relative, text in texts.items():
         assert (design.folder / relative).read_text(encoding="utf-8") == text
     assert settings[T.FOLDER]["files"] == [entry["file"] for entry in entries]
-    assert settings[T.FOLDER]["fields_deg"] == T.zemax_fields(state, _text(design))
+    # Angles differ in their last digit between macOS and Linux.
+    fields_deg = np.array(T.zemax_fields(state, _text(design)))
+    assert np.array(settings[T.FOLDER]["fields_deg"]) == pytest.approx(fields_deg, abs=1e-9)
     predictions = json.loads((design.folder / T.PREDICTIONS_FILE).read_text(encoding="utf-8"))
     assert [entry["file"] for entry in predictions] == settings[T.FOLDER]["files"]
 
