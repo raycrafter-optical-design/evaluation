@@ -23,10 +23,13 @@ From Zemax's committed output only (no RayCrafter):
 A wrong reference would be worse than an unconverged one, so the value is given only where five
 guards hold (``GUARDS`` below, each limit with its reason), else ``zemax_converged_not_computed``
 says why and the page keeps Zemax's Huygens figure. The third is the strongest: the same sum, on
-the pupil grid #287 found, must give Zemax's whole Huygens PSF back with no free parameter. It
-cannot see the outer half spacing, which that grid leaves out; there the Zernike fit was checked
-against the OPD of Zemax's own rays, 60 or more of them on the rim (within 1e-4 waves on 37 of
-the 40 fields, 5e-3 at most, on Cousa; ``tests/test_unit/test_converged_strehl_off_axis.py``).
+the pupil grid #287 found, must give Zemax's whole Huygens PSF back with no free parameter.
+Zemax's Auto setting sums its rays either over the reference sphere or over a plane (#288), so
+either of the two sums may give it back (``planar_sum``); the converged value is the sphere's
+in both cases. The guard cannot see the outer half spacing, which that grid leaves out; there the
+Zernike fit was checked against the OPD of Zemax's own rays, 60 or more of them on the rim
+(within 1e-4 waves on 37 of the 40 fields, 5e-3 at most, on Cousa;
+``tests/test_unit/test_converged_strehl_off_axis.py``).
 Zemax's Wavefront Map is no check off the axis: it is drawn in the shape of the exit pupil, so its
 points are not pupil coordinates (twinkle_scan_lens at 11 deg: x is 1.0037 times larger, which
 makes 0.0024 waves; with that put right it is the Zernike fit to 5e-8).
@@ -65,7 +68,8 @@ from evaluation_tools.from_zemax.pupil_weight import Directions, wavelet_directi
 #     4.2e-3) has a value 0.0024 from that of a better fit, so 1e-3 is worth about 0.0006, an
 #     eighth of the 0.005 match limit.
 ZERNIKE_FIT_WAVES = 1e-3
-# (c) The rule gives Zemax's Huygens grid back: the RMS over the grid, as a share of its peak, and
+# (c) The rule gives Zemax's Huygens grid back, summed over the reference sphere or, as Zemax may
+#     (#288), over a plane (``planar_sum``): the RMS over the grid, as a share of its peak, and
 #     the peak itself (a Strehl ratio). On the refractors the rule leaves 2e-5 to 6e-5, and the
 #     rival rules (the rim kept, or a whole spacing left out) 5e-4 to 2e-3, so 3e-4 tells them
 #     apart; on every accepted field the rule is nearer than both. The peak is what is scored:
@@ -189,6 +193,55 @@ def zemax_pupil_grid(size: int) -> tuple[np.ndarray, np.ndarray]:
     return x[inside], y[inside]
 
 
+def planar_sum(
+    rays: list[dict], field: dict, system: dict, wave: Wave, wavelength_um: float
+) -> tuple[Wave, Directions]:
+    """The wavefront and directions of Zemax's "planar" Huygens integral (evaluation #288), for
+    light that comes to a focus.
+
+    Each ray is a plane wave along its own direction d from the place Q where it meets the image,
+    so its phase at the chief ray's image point C is the optical path to Q less n d.(Q - C). The
+    Zernike wavefront holds the path to S, where the ray crosses the reference sphere, a distance t
+    before Q along the light. So the planar wavefront (waves) is W - n (t - t_chief - d.(Q - C)) /
+    wavelength, which uses only Zemax's rays.
+
+    Parameters
+    ----------
+    rays, field, system
+        As for ``pupil_weight.on_reference_sphere``.
+    wave : callable
+        W(px, py) on the reference sphere, waves.
+    wavelength_um : float
+        The wavelength in vacuum.
+    """
+
+    def columns(*names: str) -> np.ndarray:
+        return np.array([[ray[name] for name in names] for ray in rays])
+
+    chief = np.array([field[f"chief_{axis}"] for axis in "lmn"])
+    from_chief = columns("X", "Y", "Z") - [field[f"chief_{axis}_mm"] for axis in "xyz"]
+    direction = columns("L", "M", "N")
+    px, py = columns("px", "py").T
+    exit_pupil_mm = field["exit_pupil_position_mm"]
+    radius = abs(exit_pupil_mm / chief[2])
+    side = -math.copysign(1.0, exit_pupil_mm * chief[2])
+    # t as in ``on_reference_sphere``; the chief ray's own is side x radius
+    middle = np.sum(from_chief * direction, axis=1)
+    root = np.sqrt(np.maximum(middle**2 - np.sum(from_chief**2, axis=1) + radius**2, 0.0))
+    extra_mm = side * (root - radius)  # t - t_chief - d.(Q - C)
+    # After an odd number of mirrors Zemax gives the rays' cosines turned against the light
+    mirrors = sum(surface["material"] == "MIRROR" for surface in zemax.traced_surfaces(system))
+    along_light = (-1) ** mirrors
+    index = abs(system["surfaces"][-1]["index"])
+    extra_waves = along_light * index * extra_mm / (wavelength_um * 1e-3)
+    extra = Directions.fit(px, py, np.column_stack([extra_waves, extra_waves]))
+
+    def planar_wave(at_x: np.ndarray, at_y: np.ndarray) -> np.ndarray:
+        return wave(at_x, at_y) - extra(at_x, at_y)[:, 0]
+
+    return planar_wave, Directions.fit(px, py, along_light * direction[:, :2])
+
+
 def quadrature() -> tuple[np.ndarray, np.ndarray, np.ndarray]:
     """Points and weights over the whole pupil: Gauss-Legendre in rho², even in angle."""
     nodes, weights = legendre.leggauss(RADII)
@@ -222,7 +275,8 @@ def converged_off_axis_strehl(details: Path) -> dict:
     -------
     dict
         ``zemax_converged_strehl`` (on Zemax's pixels), ``zemax_converged_peak`` (between them),
-        ``zemax_converged_even_weight`` (on the pixels, every ray counted the same)
+        ``zemax_converged_even_weight`` (on the pixels, every ray counted the same),
+        ``zemax_converged_grid_sum`` (which sum gave Zemax's PSF back: "spherical" or "planar")
         and the guards' numbers: ``zemax_converged_fit_waves``, ``zemax_converged_grid_rms``,
         ``zemax_converged_grid_peak_off`` and ``zemax_converged_density_spread``. Where a guard
         refuses: ``zemax_converged_not_computed`` (the reason) and ``zemax_converged_refused_by``
@@ -311,16 +365,31 @@ def converged_off_axis_strehl(details: Path) -> dict:
     wavelength_mm = wavelength_um * 1e-3 / abs(system["surfaces"][-1]["index"])
     grid_x, grid_y = zemax_pupil_grid(huygens.pupil_points)
     grid_points = (grid_x, grid_y, amplitude(np.hypot(grid_x, grid_y)))
-    rule = psf(grid_points, wave, directions, wavelength_mm, huygens.x, huygens.y)
     zemax_peak = float(huygens.values.max())
-    grid_rms = float(np.sqrt(np.mean((rule - huygens.values) ** 2))) / zemax_peak
-    peak_off = float(rule.max()) - zemax_peak
-    if not (grid_rms <= GRID_RMS_OF_PEAK and abs(peak_off) <= GRID_PEAK):  # guard (c)
+
+    def off_zemax(of_wave: Wave, towards: Directions) -> tuple[float, float]:
+        """How far a sum on Zemax's pupil grid is from its PSF: the RMS over the grid as a share
+        of the peak, and the peak's difference."""
+        rule = psf(grid_points, of_wave, towards, wavelength_mm, huygens.x, huygens.y)
+        rms = float(np.sqrt(np.mean((rule - huygens.values) ** 2))) / zemax_peak
+        return rms, float(rule.max()) - zemax_peak
+
+    def gives_back(rms: float, off: float) -> bool:
+        return rms <= GRID_RMS_OF_PEAK and abs(off) <= GRID_PEAK
+
+    grid_sum = "spherical"
+    grid_rms, peak_off = off_zemax(wave, directions)
+    misses = f"over the reference sphere RMS {grid_rms:.1e} of the peak, peak {peak_off:+.4f} off"
+    # Collimated light has no plane apart from its "sphere"
+    if not gives_back(grid_rms, peak_off) and not system.get("afocal_image_space"):
+        grid_sum = "planar"
+        grid_rms, peak_off = off_zemax(*planar_sum(rays, field, system, wave, wavelength_um))
+        misses += f"; over a plane RMS {grid_rms:.1e}, peak {peak_off:+.4f} off"
+    if not gives_back(grid_rms, peak_off):  # guard (c)
         return refused(
             "its PSF not reproduced",
-            "the same sum on Zemax's own pupil grid does not give its Huygens PSF back: RMS "
-            f"{grid_rms:.1e} of the peak (limit {GRID_RMS_OF_PEAK:g}), peak {peak_off:+.4f} off "
-            f"(limit {GRID_PEAK:g})",
+            "the same sum on Zemax's own pupil grid does not give its Huygens PSF back: "
+            f"{misses} (limits {GRID_RMS_OF_PEAK:g} and {GRID_PEAK:g})",
         )
     points = (px, py, even_points[2] * directions.weight(px, py))
     converged = psf(points, wave, directions, wavelength_mm, huygens.x, huygens.y)
@@ -346,6 +415,7 @@ def converged_off_axis_strehl(details: Path) -> dict:
         "zemax_converged_even_weight": float(every_ray_the_same.max()),
         "zemax_converged_rim_spread": 0.0,  # nothing cuts the pupil: guard (a)
         "zemax_converged_fit_waves": fit_error,
+        "zemax_converged_grid_sum": grid_sum,
         "zemax_converged_grid_rms": grid_rms,
         "zemax_converged_grid_peak_off": peak_off,
         "zemax_converged_density_spread": spread,

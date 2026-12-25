@@ -1227,3 +1227,7 @@ file as exported is recorded and not judged. `send_light_back_tilted` is at its 
 **Why:** the first session (the black boxes) may still be waiting and must neither be repeated nor started by this one. Auto
 sums on the sphere of an exit pupil 1.4 mm from the image, the very fault #558 is about. At the other design's image plane
 the tilted one would be 1.8 mm out of focus, and its Strehl ratio and MTF would test little.
+
+## 2026-12-25: The off-axis Strehl guard (c) accepts Zemax's planar Huygens sum (#275)
+**Decision:** guard (c) holds if Zemax's PSF is given back by the sum over the reference sphere or over a plane, at the same limits; the reference stays the sphere's converged value.
+**Why:** Zemax's Auto setting may sum over a plane (#288); the guard checks that wave, directions and units were read right, and either sum does. Guard (a) was deliberately not widened to cut pupils: an aperture 0.5 % too small at 4 degrees puts no ray on the wrong side, yet moves the Strehl ratio by 0.0053.

@@ -95,7 +95,8 @@ evaluation_tools/
     converged_strehl.py      the on-axis Strehl ratio converged from Zemax's own OPD fan (checked against
                              its Wavefront Map), the reference of an on-axis Strehl row (evaluation #287, #288)
     converged_strehl_off_axis.py   the same off the axis, from its Zernike fit and rays, where five guards
-                             hold (one: the same sum gives Zemax's whole Huygens PSF back; raycrafter #465)
+                             hold (one: the same sum, over the reference sphere or a plane (evaluation #288),
+                             gives Zemax's whole Huygens PSF back; raycrafter #465)
     pupil_weight.py          how much each part of the pupil counts in those two: sqrt(J) of the exit-pupil
                              reference sphere, which conserves the light (raycrafter #580, #583)
     exact_mtf.py             the exact MTF of Zemax's own saved rays, and the guards that say where it can be
