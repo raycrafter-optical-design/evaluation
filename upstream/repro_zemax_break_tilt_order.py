@@ -73,8 +73,10 @@ def zmx_text(along_z_before, first, mirror_thickness, second):
 
     def coordinate_break(spec):
         _, dx, dy, tilts, thickness = spec
-        parms = [f"  PARM {n} {clean(value)}" for n, value in enumerate((dx, dy, *tilts, 0), 1)]
-        return ["  TYPE COORDBRK", *parms, f"  DISZ {clean(thickness)}"]
+        parameters = [
+            f"  PARM {n} {clean(value)}" for n, value in enumerate((dx, dy, *tilts, 0), 1)
+        ]
+        return ["  TYPE COORDBRK", *parameters, f"  DISZ {clean(thickness)}"]
 
     mirror = [
         "  TYPE STANDARD",
