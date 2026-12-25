@@ -1,0 +1,59 @@
+{
+ "plan": {
+  "field": 1,
+  "defocus_mm": [
+   0,
+   1,
+   -1,
+   2
+  ],
+  "variants": {
+   "auto": {},
+   "planar": {
+    "huygens_integral": "ForcePlanar"
+   },
+   "stop_on_lens": {
+    "stop_surface": 3
+   }
+  },
+  "huygens_pupil": "S_256x256",
+  "huygens_image": "S_128x128",
+  "huygens_image_delta_um": 0.5,
+  "reason": "RayCrafter's PSF out of focus where the exit pupil lies 1.4 mm from the image (raycrafter #558): its Strehl ratios there have never been checked in Zemax."
+ },
+ "variants": {
+  "auto": {
+   "huygens_integral": "Auto",
+   "stop_surface": 1,
+   "image_distance_mm": {
+    "defocus_+0_mm": 97.7145378770707,
+    "defocus_+1_mm": 98.7145378770707,
+    "defocus_-1_mm": 96.7145378770707,
+    "defocus_+2_mm": 99.7145378770707
+   }
+  },
+  "planar": {
+   "huygens_integral": "Planar",
+   "stop_surface": 1,
+   "image_distance_mm": {
+    "defocus_+0_mm": 97.7145378770707,
+    "defocus_+1_mm": 98.7145378770707,
+    "defocus_-1_mm": 96.7145378770707,
+    "defocus_+2_mm": 99.7145378770707
+   }
+  },
+  "stop_on_lens": {
+   "huygens_integral": "Auto",
+   "stop_surface": 3,
+   "image_distance_mm": {
+    "defocus_+0_mm": 97.7145378770707,
+    "defocus_+1_mm": 98.7145378770707,
+    "defocus_-1_mm": 96.7145378770707,
+    "defocus_+2_mm": 99.7145378770707
+   }
+  }
+ },
+ "failed": [],
+ "date": "2026-12-25",
+ "time": "23:23"
+}
