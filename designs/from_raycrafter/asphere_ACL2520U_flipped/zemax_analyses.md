@@ -71,3 +71,14 @@ unchanged) and first moves the first run's `image_simulation/` whole to
 that run's own, 2026-12-22): nothing is moved by hand. The new run is the reference: a window
 that holds the PSF is Zemax's own advice, not a test of a mode it would not use (the PSF window
 has no Auto that it overrides), and Image Simulation is not scored.
+
+**Run 2026-12-25 11:09 (no failed step, `not_taken` empty): the default PSF window was the cause.** With the window
+asked for, Image Simulation, geometric, washes the board out as RayCrafter and Geometric Image Analysis do. The
+diffraction one, left at Zemax's defaults, stays sharp, and reads back `ImageSampling` S_32x32, `PupilSampling` S_32x32 and 3 x 3 PSFs.
+
+| Panel | Board contrast, 2026-12-22 | 2026-12-25 |
+|---|---|---|
+| RayCrafter | 0.090 | 0.090 |
+| Geometric Image Analysis | 0.057 | 0.053 |
+| Image Simulation, geometric | 1.000 | 0.052 (predicted 0.04 to 0.12) |
+| Image Simulation, diffraction | 1.000 | 1.000 |

@@ -34,14 +34,15 @@ Also, as a control, the three analyses of the paraboloid as exported at the plan
 This is a test, not a reference: the output goes to ``Zemax_reference_output/tangent_plane_image/``
 beside the run, which it does not change, and nothing in it is scored.
 
-NOT YET RUN IN ZEMAX: written on 2026-12-25 without OpticStudio at hand. Every call mirrors one
-that has run: ``InsertNewSurfaceAt`` (``zemax_inserted_surfaces``), ``ChangeType`` with
+First run on 2026-12-25 (OpticStudio 24.1.3), with no failed step; the coordinate break's cells took
+their values as ``DoubleValue``. It was written without OpticStudio at hand, each call mirroring one
+that had run: ``InsertNewSurfaceAt`` (``zemax_inserted_surfaces``), ``ChangeType`` with
 ``GetSurfaceTypeSettings`` (``zemax_probe``; ``SurfaceType.CoordinateBreak`` and ``Standard`` are
 members in ZOSPy 2.2.0's stubs; the converted file of ``parabolic_scan_engine``'s probe shows
 ``ChangeType`` at work), a ``Par`` cell's ``DoubleValue`` (read in
 ``make_zemax_reference.tilt_about_x_deg``; set as ``IntegerValue`` is in
 ``set_paraxial_opd_mode``, where Zemax's refusal of a double for an integer cell showed the setter
-at work; never yet set, so ``set_parameter`` falls back on the surface's ``SurfaceData``),
+at work; ``set_parameter`` can fall back on the surface's ``SurfaceData``),
 ``Thickness`` and ``Radius`` (the field sweep, ``flatten_image``), ``TypeName``
 (``read_surfaces``: "Coordinate Break", "Standard") and ``GetGlobalMatrix`` (``surface_rows``).
 ZOSPy is not imported here, so this can be tested anywhere.

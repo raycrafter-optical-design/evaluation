@@ -71,6 +71,12 @@ At most 11 waves across the pupil radius. The Huygens image is 128 um wide for t
 - **Flat-image and field-sweep versions** (as for the designs made in Zemax): the image is already
   flat, and the file has its own fields.
 
+## Run of the tolerancing builds, 2026-12-25
+
+The step below ran at 11:00 with no failed step; all 11 files are Okay, with a number at all 5863 points. **It passes.** Every field's RMS wavefront
+is within 4e-7 waves of Zemax's on every build (limit 1e-3), and every refocus within 0.10 um (limit 0.87 um; the largest is
+the focal length 1 % short). The points at the largest angle have their chief rays at the height of the file's largest field.
+
 ## Tolerancing builds, one error at a time
 
 ([raycrafter #257](https://github.com/raycrafter-optical-design/raycrafter/issues/257), stage A; `tolerancing`, added to a run with `--only tolerancing` or with the first run.) Each file in `tolerancing/` is this design's export with one build error of RayCrafter's tolerance set written in, at + and - its tolerance (`tolerancing/errors.json`; written by `evaluation_tools/from_raycrafter/tolerancing_designs.py` from Zemax's conventions, not by RayCrafter). On each, Zemax checks the status is Okay, runs Quick Focus on the RMS wavefront, adds a field at the farthest diagonal (RayCrafter's diagonals are at the largest angle to the axis, so a little past the largest field in x and y angle), reads the chief rays, and reads the RMS wavefront from the centroid (RWCE) at RayCrafter's 13 field points (`fields_deg` in the settings) with the image moved 0.02 mm at a time over 0.4 mm either way.

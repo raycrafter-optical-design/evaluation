@@ -127,3 +127,18 @@ numbers above. Then, worst |Huygens MTF - FFT MTF| on the plane (either directio
 - anything else, or an FFT MTF on the plane more than 0.01 from that on the paraboloid: unsure.
 
 The rule on `main` stands either way: on a curved image met off its normal, the MTF rows score against Zemax's FFT MTF.
+
+**Run 2026-12-25 11:00 (no failed step): it is the curvature, not the tilt.** The step did what was asked: the plane's
+vertex, axis and chief ray are as predicted (7.56 / 14.96 degrees off the normal), Zemax's status gave no message after any
+change, and the control at 0 degrees repeats the reference run digit for digit. Zemax's FFT MTF on the plane is that on the
+paraboloid (to 1e-5).
+
+| Field | Worst Huygens - FFT, on the paraboloid (T / S) | on its tangent plane (T / S) | Huygens MTF at 10 cycles/mm, paraboloid (T / S) | on the plane | FFT MTF on both |
+|---|---|---|---|---|---|
+| 5 deg | 0.363 / 0.233 | 0.0025 / 0.0089 | 0.643 / 0.820 | 0.858 / 0.737 | 0.856 / 0.731 |
+| 10 deg | 0.395 / 0.299 | 0.0073 / 0.0199 | 0.084 / 0.199 | 0.083 / 0.058 | 0.080 / 0.070 |
+
+Both fields are under 0.02, so by the pass rule the anomaly is how Zemax's Huygens MTF handles a curved image met off its
+normal. The margin at 10 degrees is thin (0.0199 sagittal, near the first null), but it was 0.299 there and the
+tilt predicted about 0.39. On the plane Zemax's Huygens MTF is 0.0023 / 0.0031 (5 degrees) and 0.0063 / 0.0043 (10 degrees) from
+RayCrafter's; Zemax's FFT MTF is 0.0011 / 0.0058 and 0.010 / 0.0146 from it. What Zemax's Huygens MTF does on the curved surface is not known.

@@ -2112,13 +2112,48 @@
 "result": "match",
 "route_b": 1e-09
 },
+"raycrafter|from_raycrafter/250mm_TL_achro_obj_at_infinity|Tolerancing builds, a lens decentred: RMS wavefront per field": {
+"delta": 2.9156927788820397e-07,
+"result": "match",
+"route_b": 0.001
+},
+"raycrafter|from_raycrafter/250mm_TL_achro_obj_at_infinity|Tolerancing builds, a lens thicker or thinner: RMS wavefront per field": {
+"delta": 2.3106638680214786e-07,
+"result": "match",
+"route_b": 0.001
+},
+"raycrafter|from_raycrafter/250mm_TL_achro_obj_at_infinity|Tolerancing builds, a lens tilted: RMS wavefront per field": {
+"delta": 3.955740250916051e-07,
+"result": "match",
+"route_b": 0.001
+},
+"raycrafter|from_raycrafter/250mm_TL_achro_obj_at_infinity|Tolerancing builds, a lens wedged: RMS wavefront per field": {
+"delta": 2.430948837228719e-07,
+"result": "match",
+"route_b": 0.001
+},
+"raycrafter|from_raycrafter/250mm_TL_achro_obj_at_infinity|Tolerancing builds, a lens's focal length off: RMS wavefront per field": {
+"delta": 2.6726917096153713e-07,
+"result": "match",
+"route_b": 0.001
+},
+"raycrafter|from_raycrafter/250mm_TL_achro_obj_at_infinity|Tolerancing builds, the design as built: RMS wavefront per field": {
+"delta": 2.1119780629907936e-07,
+"result": "match",
+"route_b": 0.001
+},
+"raycrafter|from_raycrafter/250mm_TL_achro_obj_at_infinity|Tolerancing builds: refocus of each build (where the worst field is least bad)": {
+"delta": 0.00010295338681576283,
+"result": "match",
+"route_b": 0.0001
+},
 "raycrafter|from_raycrafter/250mm_TL_achro_obj_at_infinity|Zemax reads the aperture, fields, wavelength and afocal setting that were meant": {
 "delta": 0.0,
 "result": "match",
 "route_b": 0.0
 },
 "raycrafter|from_raycrafter/250mm_TL_achro_obj_at_infinity|Zernike terms Z2 to Z21 (Zernike Standard)": {
-"delta": 6.1715924974670155e-09,
+"delta": 6.171592468844078e-09,
 "result": "match",
 "route_b": 0.001
 },
