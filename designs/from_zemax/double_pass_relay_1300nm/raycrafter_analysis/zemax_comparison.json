@@ -23,6 +23,7 @@
   "The file has Gaussian pupil apodization (factor 1): the beams are Gaussian, with a fill factor of 1."
  ],
  "figs": {
+  "layout": "figs/layout.png",
   "ray_fan": "figs/ray_fan.png"
  },
  "own_fields": {

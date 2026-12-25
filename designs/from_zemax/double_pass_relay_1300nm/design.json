@@ -26,7 +26,14 @@
   },
   {
    "what": "Optiland cannot load the file.",
-   "cause": "Its reader crashes at a flat surface that picks up the conic constant of another flat surface: Optiland's flat surface has none (evaluation #5)."
+   "cause": "Its reader crashes at a flat surface that picks up the conic constant of another flat surface: Optiland's flat surface has none (evaluation #5).",
+   "name": "Optiland: a flat surface that picks up a conic constant stops the reader",
+   "kind": "file",
+   "rows": {
+    "optiland": [
+     "Import of the file as authored"
+    ]
+   }
   }
  ],
  "source": "A user's file, published with permission"

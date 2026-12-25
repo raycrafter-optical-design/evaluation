@@ -213,6 +213,7 @@ QUANTITIES: list[Quantity] = [
         raycrafter={
             "Strehl ratio, every field": "",
             "Strehl ratio, fields where RayCrafter gives only a bound": "where only a bound",
+            "Wavefront, PSF and Strehl": "declined: collimated light",
         },
     ),
     Quantity(
