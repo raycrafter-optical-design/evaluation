@@ -69,22 +69,27 @@ def is_explained(design: str, difference: float | None = None) -> bool:
 
 
 def is_target_row(entry: dict) -> bool:
-    """Whether a verdict row is an MTF "every field" row that does not match."""
+    """Whether a verdict row is an MTF "every field" row that does not match against Zemax's own
+    MTF. One that does not match against the exact MTF of Zemax's rays (``exact_unmatched``,
+    ``mtf_reference.py``) is not: the shortcut is Zemax's FFT MTF's, not its rays'."""
     label = entry["label"]
     return (
         label.startswith("MTF (")
         and label.endswith(", every field")
         and "cutoff" not in label
         and entry.get("result") in ("partial", "fail")
+        and not entry.get("exact_unmatched", False)
     )
 
 
 def worst_field(fields: list[dict]) -> dict | None:
-    """The field with the largest MTF difference from Zemax's FFT MTF, with its residual."""
+    """The field with the largest MTF difference from Zemax's FFT MTF, with its residual, of
+    those not scored against the exact MTF of Zemax's rays."""
     found = [
         (max(field["mtf"]["tangential"], field["mtf"]["sagittal"]), field)
         for field in fields
         if "tangential" in field.get("mtf", {})
+        and "tangential" not in field["mtf"].get("exact", {})
     ]
     return max(found, key=lambda pair: pair[0])[1] if found else None
 

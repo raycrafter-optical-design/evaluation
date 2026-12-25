@@ -48,9 +48,13 @@ def _mtf_record(
     fft_vs_huygens: dict | None,
     outside_range: dict | None,
     two_methods: dict | None,
+    exact: dict | None,
 ) -> dict | None:
-    """One field's MTF numbers, or None where Zemax made no Huygens MTF or the results file
-    predates ``zemax_two_methods``."""
+    """One field's MTF numbers, or None where Zemax made no Huygens MTF, the results file
+    predates ``zemax_two_methods``, or the exact MTF of Zemax's rays (``mtf_reference.py``) is the
+    reference: there it is well defined what matches Zemax."""
+    if exact and "tangential" in exact:
+        return None
     if not (to_fft and to_huygens and fft_vs_huygens and two_methods):
         return None
     if "tangential" not in to_huygens or "tangential" not in to_fft:
@@ -92,6 +96,7 @@ def fields_of(results: dict) -> list[dict]:
                 mtf.get("zemax_fft_vs_huygens"),
                 mtf.get("outside_zemax_range"),
                 mtf.get("zemax_two_methods"),
+                mtf.get("exact"),
             )
             found.append((index, f"{entry['field']:g} {unit}", record, entry.get("strehl")))
     else:
@@ -106,6 +111,7 @@ def fields_of(results: dict) -> list[dict]:
                 entry.get("zemax_fft_vs_huygens_mtf"),
                 entry.get("huygens_mtf_outside_zemax_range"),
                 entry.get("zemax_two_methods_mtf"),
+                entry.get("exact_mtf_worst_difference"),
             )
             found.append((index, f"{entry[f'field_{unit}']:g} {unit}", record, entry.get("strehl")))
     return [
