@@ -140,5 +140,7 @@ paraboloid (to 1e-5).
 
 Both fields are under 0.02, so by the pass rule the anomaly is how Zemax's Huygens MTF handles a curved image met off its
 normal. The margin at 10 degrees is thin (0.0199 sagittal, near the first null), but it was 0.299 there and the
-tilt predicted about 0.39. On the plane Zemax's Huygens MTF is 0.0023 / 0.0031 (5 degrees) and 0.0063 / 0.0043 (10 degrees) from
+tilt predicted about 0.39. It is not left over from the anomaly: RayCrafter's MTF, laid out as a Huygens MTF is, is
+within 0.007 of Zemax's Huygens MTF on the plane, so Zemax's FFT MTF is the one apart. A spherical image was not run, so
+this is shown for this surface (conic, with a fourth-order term) only. On the plane Zemax's Huygens MTF is 0.0023 / 0.0031 (5 degrees) and 0.0063 / 0.0043 (10 degrees) from
 RayCrafter's; Zemax's FFT MTF is 0.0011 / 0.0058 and 0.010 / 0.0146 from it. What Zemax's Huygens MTF does on the curved surface is not known.

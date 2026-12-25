@@ -6,6 +6,7 @@ import numpy as np
 
 from evaluation_tools.from_zemax import huygens_trust as trust
 from evaluation_tools.pages.diffraction_rows import mtf_row_by_field
+from evaluation_tools.pages.rows import DETAIL_MARK
 
 
 def rays_of_radius_um(radius_um: float) -> dict[str, np.ndarray]:
@@ -93,9 +94,8 @@ def test_such_a_field_is_scored_against_the_fft_mtf_and_not_called_unsure():
     }
     result = mtf_row_by_field("MTF", [entry])
     assert result["result"] == "partial" and float(result["difference"]) == 0.0146
-    assert (
-        "#264" in result["note"] and "0.363" in result["note"] and "unexplained" in result["note"]
-    )
+    visible = result["note"].split(DETAIL_MARK)[0]
+    assert "#264" in visible and "0.363" in visible and "curved image" in visible
     # the same field with a Huygens MTF that is scored stays unsure, as before
     scored = {k: v for k, v in entry.items() if "unexplained" not in k}
     scored["huygens_difference"] = 0.363

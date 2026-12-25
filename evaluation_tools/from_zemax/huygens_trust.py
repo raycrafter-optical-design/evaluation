@@ -97,7 +97,7 @@ def huygens_mtf_unexplained_reason(
 
     There Zemax's Huygens MTF disagreed with its own FFT MTF and with the transform of its own
     Huygens PSF (by 0.36 on ``conic_image_paraboloid_r4``, where the FFT MTF and the PSF agreed
-    with RayCrafter's). It is the curvature, not the tilt: on the flat tangent plane at the same
+    with RayCrafter's). It is the curved surface, not the tilt: on the flat tangent plane at the same
     chief ray the two MTFs are within 0.02 (Zemax run of 2026-12-25). What Zemax does on the
     curved surface is not known. The operator's decision (2026-12-24): such a field is scored
     against the FFT MTF, and the Huygens MTF is shown, not judged. On axis, or on a flat image,

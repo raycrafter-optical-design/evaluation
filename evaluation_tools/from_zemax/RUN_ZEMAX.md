@@ -632,7 +632,7 @@ Not asked for on a design with an odd number of mirrors (`fold_one_up`, `fold_on
 
 ## A curved image replaced by its tangent plane (evaluation #264): a test, run by name
 
-Written on 2026-12-25 **without Zemax at hand**; not yet run. Not picked up by `--pending` (it is added to the run of
+First run on 2026-12-25, with no failed step. Not picked up by `--pending` (it is added to the run of
 `conic_image_paraboloid_r4` that exists, in `Zemax_reference_output/tangent_plane_image/`, and changes nothing else):
 
 ```

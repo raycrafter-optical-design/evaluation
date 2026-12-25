@@ -17,7 +17,7 @@ from evaluation_tools.from_raycrafter import perturbed_designs as P
 from evaluation_tools.from_raycrafter import tolerancing_designs as T
 from evaluation_tools.from_zemax import zemax_settings, zemax_tolerancing
 from evaluation_tools.from_zemax.zemax_text import split_surfaces
-from evaluation_tools.pages.tolerancing_section import tolerancing_rows
+from evaluation_tools.pages.tolerancing_section import REFOCUS, tolerancing_rows
 
 ACHROMAT, SCAN_LENS = T.DESIGNS
 ACHROMAT_FOLDER = ACHROMAT.folder  # the committed design, before a test points elsewhere
@@ -495,6 +495,27 @@ def test_the_comparison_passes_raycrafters_own_numbers_and_fails_a_shift(
     _faked_zemax(folder, shift_mm=0.01, extra_waves=0.02)
     rows = tolerancing_rows(T.compare(ACHROMAT))
     assert all(row["result"] != "match" for row in rows)
+
+
+def test_a_build_whose_error_zemax_never_had_does_not_pass_unnoticed(tmp_path, monkeypatch) -> None:
+    # Zemax's numbers of the design as built, given for every build
+    monkeypatch.setattr(T, "FROM_RAYCRAFTER", tmp_path)
+    folder = tmp_path / ACHROMAT.name
+    _copy(ACHROMAT_FOLDER, folder)
+    _faked_zemax(folder)
+    result = T.compare(ACHROMAT)
+    design = result["files"][0]
+    for each in result["files"]:
+        each["zemax_rms_wavefront_waves"] = design["zemax_rms_wavefront_waves"]
+        each["zemax_refocus_mm"] = design["zemax_refocus_mm"]
+    rows = {row["label"]: row for row in tolerancing_rows(result)}
+    refocus = rows.pop(REFOCUS)
+    assert refocus["result"] == "fail"
+    for label, row in rows.items():
+        if "design as built" in label:
+            continue
+        # an RMS row that cannot see its error says so, and points to the refocus row
+        assert row["result"] != "match" or "the refocus row is what tests it" in row["note"]
 
 
 def test_field_points_not_at_raycrafters_angle_are_a_fail(tmp_path, monkeypatch) -> None:
