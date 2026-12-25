@@ -382,6 +382,29 @@ def test_settings_not_taken_compares_like_with_like() -> None:
     ) == {"UseRelativeIllumination": [True, False]}
 
 
+def test_a_setting_zemax_changes_while_it_runs_fails_the_step(tmp_path: Path) -> None:
+    settings = FakeImageSimulationSettings()
+    run = fake_zemax(tmp_path, settings)
+    name, values = analysis_values("image_simulation_geometric", sampled_plan(), run, 1.4, 1, 0.2)
+    analysis = run.oss.Analyses.New_Analysis_SettingsFirst("IS")
+    write = analysis.ApplyAndWaitForCompletion
+
+    def apply_and_lower_the_grid() -> None:
+        write()
+        settings.PSFXPoints = 5
+
+    analysis.ApplyAndWaitForCompletion = apply_and_lower_the_grid
+    entry: dict = {}
+    with pytest.raises(RuntimeError, match="PSFXPoints"):
+        run_one(run, "image_simulation_geometric", name, values, run.images, entry)
+    assert entry["not_taken"] == {"PSFXPoints": [7, 5]}
+    assert run.path("image_simulation/image_simulation_geometric.bmp").exists()
+
+
+def test_a_keyword_member_is_the_same_with_or_without_its_underscore() -> None:
+    assert settings_not_taken({"Oversampling": "None_"}, {"Oversampling": "None"}) == {}
+
+
 def test_blurred_designs_ask_for_a_psf_window_that_holds_their_blur() -> None:
     # evaluation #193: the window (ImageSampling bitmap pixels) must hold the geometric blur,
     # or Image Simulation shows the board nearly sharp. Checked against Zemax's own largest
@@ -390,7 +413,12 @@ def test_blurred_designs_ask_for_a_psf_window_that_holds_their_blur() -> None:
     from latest_zemax_output import latest_zemax_output
 
     root = Path(__file__).resolve().parents[2] / "designs/from_raycrafter"
-    for design in ("asphere_ACL2520U_flipped", "finite_object_distortion_defocused"):
+    for design in (
+        "asphere_ACL2520U_flipped",
+        "asphere_AL7560_flipped",
+        "asphere_Edmund67248_flipped",
+        "finite_object_distortion_defocused",
+    ):
         settings = json.loads((root / design / "zemax_analyses.json").read_text())
         plan = image_simulation_plan(settings)
         geometric = plan["settings"]["image_simulation_geometric"]

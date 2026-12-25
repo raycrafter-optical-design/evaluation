@@ -57,16 +57,17 @@ Image Simulation, geometric, should give 0.04 to 0.12, as Geometric Image Analys
 do. The diffraction panel should stay near 1.00, and its read-back should show `ImageSampling`
 S_32x32 or S_64x64.
 
-**Pass rule.** If `not_taken` is empty and the geometric board contrast is at most 0.15, the
+**Pass rule.** If `not_taken` is empty and the geometric board contrast is between -0.15 and 0.15 (a board washed out, or faintly reversed), the
 cause is Image Simulation's default PSF window: #193 becomes `Explained`, and the figure caption
 says that Image Simulation needs `ImageSampling` larger than the blur. If it stays above 0.5 with
-the settings held, the window is not the cause: compare one of Zemax's PSFs at the board's corner
+the settings held (check `Oversampling` in the read-back: if it is not `None`, the window in mm may be smaller by that factor), the window is not the cause: compare one of Zemax's PSFs at the board's corner
 with RayCrafter's spot. Between 0.15 and 0.5, the window still cuts the blur: ask for the next
 size up. If a setting is not taken, or the step fails, the test has not been made: read the
 message and ask again with what this OpticStudio accepts.
 
-**When it comes in.** `--only` writes over the files of the first run (Geometric Image Analysis is
-run again too, unchanged). Move the first run's `image_simulation/` to
-`superseded/<date>_image_simulation_default_sampling/` (moving Zemax's files needs the operator's
-yes), then commit the new one as the reference: a window that holds the PSF is Zemax's own advice,
-not a test of a mode it would not use.
+**When it comes in.** `--only` runs the whole step again (Geometric Image Analysis too,
+unchanged) and first moves the first run's `image_simulation/` whole to
+`superseded/<date>_image_simulation_settings_changed/` itself (`set_old_step_aside`; `<date>` is
+that run's own, 2026-12-22): nothing is moved by hand. The new run is the reference: a window
+that holds the PSF is Zemax's own advice, not a test of a mode it would not use (the PSF window
+has no Auto that it overrides), and Image Simulation is not scored.

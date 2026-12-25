@@ -41,9 +41,11 @@ each PSF over a window of ``ImageSampling`` pixels of the source bitmap round ea
 ``PSFXPoints`` x ``PSFYPoints`` grid points (rays or pupil points: ``PupilSampling``), so a blur
 wider than that window is cut off and the image comes out too sharp. A design whose blur is
 large sets them under ``"settings"``, e.g. ``{"image_simulation_geometric": {"ImageSampling":
-"S_2048x2048", "PupilSampling": "S_1024x1024", "PSFXPoints": 7, "PSFYPoints": 7}}``. Every
+"S_2048x2048", "PupilSampling": "S_1024x1024", "PSFXPoints": 3, "PSFYPoints": 3}}``. Every
 setting Zemax holds is read back twice (``read_back_as_set``, ``read_back`` after the run), and a
-setting not held as given (``not_taken``) fails the step once its files are written.
+setting given (or the wavelength) not held as given at either time (``not_taken``) fails the step
+once its files are written. Run again with ``--only``, the step's earlier folder is first moved
+whole to ``superseded/`` (``zemax_settings.set_old_step_aside``).
 
 Files, in ``Zemax_reference_output/image_simulation/``: Geometric Image Analysis's text
 (``geometric_image_analysis.txt``) and detector (``_grid.csv``, W/mm^2); for Image Simulation, which
@@ -110,6 +112,10 @@ IMAGE_SIMULATION_READ_BACK = (
     "XPixels",
     "YPixels",
     "FieldHeight",
+    "FlipSource",
+    "RotationSource",
+    "FlipImage",
+    "SuppressFrame",
 )
 # Given to Zemax but not plain values to compare: the field is an object, the files are paths.
 NOT_COMPARED = ("Field", "InputFile", "OutputFile")
@@ -225,19 +231,29 @@ def read_back(settings: Any) -> dict[str, Any]:
     return values
 
 
+def held_otherwise(values: dict[str, Any], wavelength: int, held: dict[str, Any]) -> dict:
+    """The settings given (and the wavelength number, set through its own setter) that Zemax
+    does not hold as given (``settings_not_taken``)."""
+    return settings_not_taken({**values, "WavelengthNumber": wavelength}, held)
+
+
 def settings_not_taken(asked: dict[str, Any], held: dict[str, Any]) -> dict[str, Any]:
     """The settings given that Zemax does not hold as given: ``{name: [asked, held]}``.
 
-    An enumeration is compared by its member's name (the last part of a dotted name), a number
-    as a number; a setting not read back is not compared.
+    An enumeration is compared by its member's name (the last part of a dotted name, without the
+    ``_`` that ZOSPy's stubs add to a Python keyword, as ``None_``), a number as a number; a
+    setting not read back is not compared.
     """
+
+    def name(value: Any) -> str:
+        return str(value).rsplit(".", 1)[-1].rstrip("_")
 
     def same(given: Any, now: Any) -> bool:
         if isinstance(given, bool) or isinstance(now, bool):
             return bool(given) == bool(now)
         if isinstance(given, (int, float)) and isinstance(now, (int, float)):
             return math.isclose(given, now, rel_tol=1e-9, abs_tol=1e-12)
-        return str(given).rsplit(".", 1)[-1] == str(now).rsplit(".", 1)[-1]
+        return name(given) == name(now)
 
     return {
         name: [value, held[name]]
@@ -337,7 +353,7 @@ def run_one(
             # What Zemax holds once set, before it runs: a setting it changed or refused is an
             # error, after the files are written (below), so the run's images are still kept.
             entry["read_back_as_set"] = read_back(settings)
-            entry["not_taken"] = settings_not_taken(values, entry["read_back_as_set"])
+            entry["not_taken"] = held_otherwise(values, run.wavelength, entry["read_back_as_set"])
         analysis.ApplyAndWaitForCompletion()
         results = analysis.GetResults()
         entry["messages"] = [results.GetMessageAt(i).Text for i in range(results.NumberOfMessages)]
@@ -350,6 +366,8 @@ def run_one(
         # size it chose (when left at 0) gives the bitmap's scale, so it is read back, with the
         # sampling it used (evaluation #193).
         entry["read_back"] = read_back(settings)
+        # A setting Zemax changed while it ran counts too: what it held when it finished.
+        entry["not_taken"] |= held_otherwise(values, run.wavelength, entry["read_back"])
         written = images / values["OutputFile"]
         entry["output_bitmap_written"] = written.exists()
         if written.exists():

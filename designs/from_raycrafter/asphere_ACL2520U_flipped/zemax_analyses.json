@@ -40,8 +40,8 @@
    "image_simulation_geometric": {
     "ImageSampling": "S_2048x2048",
     "PupilSampling": "S_1024x1024",
-    "PSFXPoints": 7,
-    "PSFYPoints": 7
+    "PSFXPoints": 3,
+    "PSFYPoints": 3
    }
   }
  }

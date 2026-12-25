@@ -213,6 +213,7 @@ from evaluation_tools.from_zemax.zemax_settings import (  # noqa: E402
     pending_designs,
     planned_systems,
     set_old_run_aside,
+    set_old_step_aside,
     stop_on_galvo_plan,
     wavelength_number,
 )
@@ -1586,11 +1587,27 @@ ADDED_STEP_FUNCTIONS = {
 }
 
 
+def stamp_step_record(path: Path) -> None:
+    """Add the date and time of this run to an added step's ``<step>_run.json`` (if it wrote
+    one and it has none), so that a later run of the step sets it aside under its own date."""
+    if not path.exists():
+        return
+    record = json.loads(path.read_text(encoding="utf-8"))
+    if isinstance(record, dict) and "date" not in record:
+        record["date"] = datetime.date.today().isoformat()
+        record["time"] = datetime.datetime.now().strftime("%H:%M")
+        path.write_text(json.dumps(record, indent=1, default=str) + "\n", encoding="utf-8")
+
+
 def run_only(zos: Any, oss: Any, design_dir: Path, settings: dict[str, Any], name: str) -> int:
     """Only one added step (``ADDED_STEP_FUNCTIONS``) of a design that has been run, added
     to its ``Zemax_reference_output/<name>/``. Nothing else there is touched (``run.json``
     included: the outcome is in ``<name>/<name>_run.json``, the log with any traceback in
-    ``<name>/<name>_run.log``); return how many steps failed."""
+    ``<name>/<name>_run.log``); return how many steps failed.
+
+    If the step has run before, its earlier folder is first moved whole to ``superseded/``
+    (``set_old_step_aside``), as long as the new run wrote anything but its log: a run that could
+    not open the design leaves the earlier one where it is."""
     destination = design_dir / OUTPUT_FOLDER
     if not (destination / "run.json").exists():
         raise SystemExit(f"{design_dir.name} has not been run: run it first (without --only).")
@@ -1615,6 +1632,12 @@ def run_only(zos: Any, oss: Any, design_dir: Path, settings: dict[str, Any], nam
         finally:
             LOG.removeHandler(handler)
             handler.close()
+        stamp_step_record(output / name / f"{name}_run.json")
+        written = [p for p in (output / name).rglob("*") if p.is_file() and p != log_path]
+        if written:  # ground truth is only added to: an earlier output is set aside, not replaced
+            aside = set_old_step_aside(design_dir, name)
+            if aside:
+                LOG.info("%s: the earlier %s is now in %s", design_dir.name, name, aside)
         for path in sorted(p for p in (output / name).rglob("*") if p.is_file()):
             target = destination / path.relative_to(output)
             target.parent.mkdir(parents=True, exist_ok=True)

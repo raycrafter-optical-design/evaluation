@@ -25,7 +25,7 @@ pixel size (0: Zemax's default).
 the source bitmap round each grid point, and a PSF larger than that is cut off. Here a pixel is
 0.83 µm (the 512-pixel bitmap over the picture's 0.424 mm image). The blur is RMS spot radius 475 µm, largest 881 µm on the axis and 914 µm at 1 deg: about 2200 pixels across. A default window of 27 µm (32 pixels) or 53 µm (64 pixels)
 keeps only the sharp core of the blur. Asked for, on `image_simulation_geometric` only:
-`ImageSampling` S_2048x2048 (a 1.70 mm window, which holds 99.8 % of the axial geometric PSF; S_1024x1024 holds 73 %), `PupilSampling` S_1024x1024 (about 0.8 million rays a PSF, as about 3.8 million pixels lie under the blur), `PSFXPoints` and `PSFYPoints` 7 (the blur changes by under 0.1 % from 0 to 1 deg, so the grid is not what matters here).
+`ImageSampling` S_2048x2048 (a 1.70 mm window, which holds 99.8 % of the axial geometric PSF; S_1024x1024 holds 73 %), `PupilSampling` S_1024x1024 (about 0.8 million rays a PSF, as about 3.8 million pixels lie under the blur), `PSFXPoints` and `PSFYPoints` 3 (the blur changes by under 0.1 % from 0 to 1 deg, so 9 PSFs do what 49 would).
 
 **Not raised: `image_simulation_diffraction`**, left at Zemax's defaults so that its read-back
 shows them. Diffraction cannot show here (Airy radius 1 µm at working F/1.34, against a blur radius of 881 µm), and a Huygens PSF that holds this blur
@@ -35,7 +35,7 @@ needs about 2300 pupil points across (a Huygens PSF repeats every N x λ x F/#),
 
     python make_zemax_reference.py --only image_simulation asphere_ACL2520U_flipped
 
-Cost: 49 PSFs of 2048 x 2048 (about 1.6 GB as doubles); the convolution may take minutes. If it fails for memory or time, S_1024x1024 is the fallback: by the emulation its board contrast is already the unclipped 0.060. Every Image Simulation setting is read back before and after the run
+Cost: 9 PSFs of 2048 x 2048 (about 0.3 GB as doubles) from 1 million rays each; the convolution may take minutes. If it fails for memory or time, the fallback is `ImageSampling` S_1024x1024 (and `PupilSampling` S_512x512): by the emulation its board contrast is already the unclipped 0.060, though it holds only 73 % of the blur's light. Every Image Simulation setting is read back before and after the run
 (`read_back_as_set`, `read_back` in `image_simulation_run.json`); a setting not held as given is
 listed in `not_taken` and fails the step, with the images still written.
 
@@ -57,16 +57,17 @@ Image Simulation, geometric, should give 0.04 to 0.12, as Geometric Image Analys
 do. The diffraction panel should stay near 1.00, and its read-back should show `ImageSampling`
 S_32x32 or S_64x64.
 
-**Pass rule.** If `not_taken` is empty and the geometric board contrast is at most 0.15, the
+**Pass rule.** If `not_taken` is empty and the geometric board contrast is between -0.15 and 0.15 (a board washed out, or faintly reversed), the
 cause is Image Simulation's default PSF window: #193 becomes `Explained`, and the figure caption
 says that Image Simulation needs `ImageSampling` larger than the blur. If it stays above 0.5 with
-the settings held, the window is not the cause: compare one of Zemax's PSFs at the board's corner
+the settings held (check `Oversampling` in the read-back: if it is not `None`, the window in mm may be smaller by that factor), the window is not the cause: compare one of Zemax's PSFs at the board's corner
 with RayCrafter's spot. Between 0.15 and 0.5, the window still cuts the blur: ask for the next
 size up. If a setting is not taken, or the step fails, the test has not been made: read the
 message and ask again with what this OpticStudio accepts.
 
-**When it comes in.** `--only` writes over the files of the first run (Geometric Image Analysis is
-run again too, unchanged). Move the first run's `image_simulation/` to
-`superseded/<date>_image_simulation_default_sampling/` (moving Zemax's files needs the operator's
-yes), then commit the new one as the reference: a window that holds the PSF is Zemax's own advice,
-not a test of a mode it would not use.
+**When it comes in.** `--only` runs the whole step again (Geometric Image Analysis too,
+unchanged) and first moves the first run's `image_simulation/` whole to
+`superseded/<date>_image_simulation_settings_changed/` itself (`set_old_step_aside`; `<date>` is
+that run's own, 2026-12-22): nothing is moved by hand. The new run is the reference: a window
+that holds the PSF is Zemax's own advice, not a test of a mode it would not use (the PSF window
+has no Auto that it overrides), and Image Simulation is not scored.
