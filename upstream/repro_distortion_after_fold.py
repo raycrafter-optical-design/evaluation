@@ -6,8 +6,9 @@
 An ideal (paraxial) lens has no distortion. Optiland fixes the plate scale with a near-axis
 chief ray at normalised field 1e-10, which moves the image point by about 1e-10 mm here.
 Behind the fold that move is along the global z axis, where the coordinates are 5000 mm, so
-rounding in the trace changes the scale, and the distortion, by a visible amount. Unfolded,
-the move is along global y (near 0) and the result does not depend on the probe.
+rounding in the trace changes the scale, and the distortion, by a visible amount.
+``GridDistortion`` shares the fit and moves with it. Unfolded, the move is along global y
+(near 0) and the result does not depend on the probe.
 """
 
 import warnings
@@ -15,7 +16,7 @@ from importlib.metadata import version
 
 import numpy as np
 import optiland.backend as be
-from optiland.analysis import Distortion
+from optiland.analysis import Distortion, GridDistortion
 from optiland.analysis.distortion_strategies.model import RotationalDistortionModel
 from optiland.optic import Optic
 
@@ -65,17 +66,24 @@ def edge_distortion(system: Optic, near_axis: float | None) -> float:
     return float(np.ravel(be.to_numpy(analysis.data[0]))[-1])
 
 
+def largest_grid_distortion(system: Optic, near_axis: float | None) -> float:
+    """GridDistortion's largest value (percent); it shares the plate-scale fit."""
+    analysis = GridDistortion(system, num_points=10, method=model(near_axis))
+    return float(be.to_numpy(analysis.data["max_distortion"]))
+
+
 print("optiland", version("optiland"))
 for folded in (False, True):
     system = lens(folded)
     system.trace_generic(0.0, 0.0, 0.0, 0.0, 0.55)
     s = system.surfaces
     where = [float(np.ravel(be.to_numpy(a))[0]) for a in (s.x[-1], s.y[-1], s.z[-1])]
-    numbers = ", ".join(
-        f"{'default' if h is None else f'probe {h:g}'}: {edge_distortion(system, h):+.6f} %"
-        for h in (None, 1e-7, 1e-5)
+    probes = (None, 1e-7, 1e-5)
+    names = ["default" if h is None else f"probe {h:g}" for h in probes]
+    edge = ", ".join(f"{n}: {edge_distortion(system, h):+.6f} %" for n, h in zip(names, probes))
+    grid = ", ".join(
+        f"{n}: {largest_grid_distortion(system, h):.6f} %" for n, h in zip(names, probes)
     )
-    print(
-        f"{'folded  ' if folded else 'unfolded'} (image at {np.round(where, 2)} mm): "
-        f"f-tan distortion at 5 deg (expected 0), {numbers}"
-    )
+    print(f"{'folded' if folded else 'unfolded'}, image at {np.round(where, 2)} mm (expected 0):")
+    print(f"  Distortion f-tan at 5 deg   {edge}")
+    print(f"  GridDistortion, largest     {grid}")
