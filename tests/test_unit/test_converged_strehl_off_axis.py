@@ -12,6 +12,8 @@ import numpy as np
 import pytest
 
 from evaluation_tools.designs import REPO_ROOT
+from evaluation_tools.from_zemax import zemax_reference as zemax
+from evaluation_tools.from_zemax.converged_strehl import field_row
 from evaluation_tools.from_zemax.converged_strehl_off_axis import (
     converged_off_axis_strehl,
     zemax_pupil_grid,
@@ -197,3 +199,30 @@ def test_fold_smod45_stays_on_zemax_s_huygens_figure():
     for field in ("5", "6p5", "7", "10"):
         result = converged_off_axis_strehl(folder / f"field_+{field}_deg")
         assert result["zemax_converged_refused_by"] == "ideal lens"
+
+
+@pytest.mark.parametrize(
+    "folder",
+    [
+        "from_raycrafter/refractor_ed_4in_f7/Zemax_reference_output/as_exported/field_+0p5_deg",
+        "from_raycrafter/refractor_triplet_4in_f7/Zemax_reference_output/as_exported/field_+0p5_deg",
+        "from_raycrafter/refractor_triplet_4in_f4/Zemax_reference_output/as_exported/field_+0p5_deg",
+        "from_raycrafter/asphere_AL2550G/Zemax_reference_output/as_exported/field_+1_deg",
+        "from_zemax/twinkle_scan_lens/Zemax_reference_output/field_sweep_flat_image/field_+11_deg",
+    ],
+)
+def test_the_zernike_wavefront_is_that_of_zemax_s_rays_out_to_the_rim(folder):
+    # Zemax's Huygens grid leaves the rim out, so giving its PSF back says nothing about the rim,
+    # which is what the converged value adds. Zemax's own rays reach it.
+    details = REPO_ROOT / "designs" / folder
+    field = field_row(details)["field"]
+    rays = [
+        ray
+        for ray in zemax.read_table(details.parent / "rays_at_image.csv")
+        if ray["field"] == field
+    ]
+    px, py, opd = (np.array([ray[name] for ray in rays]) for name in ("px", "py", "opd"))
+    wave = zernike_wave(zemax.zernike_coefficients(details / "zernike_standard.txt"))(px, py)
+    departure = wave - opd - np.mean(wave - opd)  # the fit's piston
+    assert np.count_nonzero(np.hypot(px, py) > 1 - 0.5 / 63) >= 60
+    assert np.max(np.abs(departure)) < 1e-4

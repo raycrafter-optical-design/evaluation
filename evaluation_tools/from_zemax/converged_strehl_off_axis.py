@@ -23,9 +23,15 @@ From Zemax's committed output only (no RayCrafter):
 A wrong reference would be worse than an unconverged one, so the value is given only where five
 guards hold (``GUARDS`` below, each limit with its reason), else ``zemax_converged_not_computed``
 says why and the page keeps Zemax's Huygens figure. The third is the strongest: the same sum, on
-the pupil grid #287 found, must give Zemax's whole Huygens PSF back with no free parameter.
+the pupil grid #287 found, must give Zemax's whole Huygens PSF back with no free parameter. It
+cannot see the outer half spacing, which that grid leaves out; there the Zernike fit was checked
+against the OPD of Zemax's own rays, 60 or more of them on the rim (within 1e-4 waves on 37 of
+the 40 fields, 5e-3 at most, on Cousa; ``tests/test_unit/test_converged_strehl_off_axis.py``).
+Zemax's Wavefront Map is no check off the axis: it is drawn in the shape of the exit pupil, so its
+points are not pupil coordinates (twinkle_scan_lens at 11 deg: x is 1.0037 times larger, which
+makes 0.0024 waves; with that put right it is the Zernike fit to 5e-8).
 
-That test counts every ray the same, as Zemax's Huygens PSF does. The converged value itself
+Guard (c) counts every ray the same, as Zemax's Huygens PSF does. The converged value itself
 conserves the light: each part of the pupil counts by sqrt(J) of the reference sphere
 (``pupil_weight.py``, raycrafter #580, #583); the value with every ray the same is kept beside it.
 """

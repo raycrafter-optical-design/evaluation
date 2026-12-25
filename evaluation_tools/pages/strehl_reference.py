@@ -57,11 +57,11 @@ OFF_AXIS_NOTE = (
     f"{off_axis.GRID_RMS_OF_PEAK:g} of the peak and its peak to {off_axis.GRID_PEAK:g}, and the "
     f"pupil's density varies at most {off_axis.DENSITY_SPREAD:g} times. "
 )
+EVEN_WEIGHT_NOTE = "Every ray counted the same, as Zemax does, gives {even}. "
 WEIGHT_NOTE = (
-    "Each part of the pupil counts by √J of the reference sphere, as in RayCrafter, which "
-    "conserves the light (raycrafter #580); a scalar wave would need √(J/N), but light is a "
-    "vector wave, for which √J is right to 0.0003 (raycrafter #583). Every ray counted the same, "
-    "as Zemax does, gives {even}."
+    "Each part of the pupil counts by √J of the reference sphere, which conserves the light "
+    "(raycrafter #580); a scalar wave would need √(J/N), but light is a vector wave, for which √J "
+    "was right to 0.0006 on 18 designs whose exit pupil is far from the image (raycrafter #583)."
 )
 HUYGENS_NOTE = "{where} the reference is Zemax's Huygens figure, {huygens:.3f}: {reason}."
 RIM_NOT_PINNED = "the rim of the axis's light not pinned down"
@@ -171,8 +171,12 @@ def reference_note(scored: list[dict], field_names: list[str]) -> str:
                 rms=f"{max(entry.get('zemax_converged_grid_rms', 0.0) for _, entry in there):.0e}",
             )
             if all("zemax_converged_even_weight" in entry for _, entry in there):
-                detail += WEIGHT_NOTE.format(even=numbers(there, "zemax_converged_even_weight", 4))
-            notes.append(with_detail("", detail))
+                detail += EVEN_WEIGHT_NOTE.format(
+                    even=numbers(there, "zemax_converged_even_weight", 4)
+                )
+            notes.append(with_detail("", detail.strip()))
+    if chosen:
+        notes.append(with_detail("", WEIGHT_NOTE))
     if kept:
         detail = " ".join(
             HUYGENS_NOTE.format(

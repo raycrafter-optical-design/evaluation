@@ -165,6 +165,7 @@ def strehl_on_zemax_grid(
         # what RayCrafter's grid shows: RayCrafter's own peak is the like-for-like number.
         result["raycrafter"] = result["raycrafter_peak"]
         result["raycrafter_grid_too_small"] = True
+        result.pop("zemax_converged_even_weight", None)  # off the axis it is of the pixels
         result.update(converged_evidence(details, between_pixels=True))
     with equal_amplitude_rays():
         equal = bench.psf(index, pixel_um=result["pixel_um"])
