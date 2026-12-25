@@ -196,7 +196,12 @@
  },
  "fold_periscope": {
   "17.8": "cycles/mm, the frequency the pass rule of raycrafter #581 reads",
-  "0.711": "the share of the light the rim passes, from the review of evaluation #266 (zemax_analyses.md)"
+  "0.711": "the share of the light the rim passes, from the review of evaluation #266 (zemax_analyses.md)",
+  "0.096": "Strehl ratio at 2 deg, worked out from Zemax's own rays with the light conserved (independent review of evaluation #266); no analysis file holds it",
+  "0.095": "RayCrafter's Strehl ratio at 2 deg since raycrafter #580 (its handoff: 0.0949)",
+  "0.0024": "RayCrafter's MTF at 2 deg against the MTF worked out from Zemax's own rays with the light conserved (independent review of evaluation #266); no analysis file holds it",
+  "0.0165": "Zemax's Huygens MTF at 2 deg against the MTF worked out from Zemax's own rays with the light conserved (independent review of evaluation #266); no analysis file holds it",
+  "0.098": "as 0.096, with the rim's own diffraction (raycrafter #581)"
  },
  "hubble_original": {
   "0.0088": "Zemax's Huygens MTF against the MTF worked out for evaluation #265 from Zemax's own rays and OPD (its independent review of 2026-12-25); no analysis file holds it",
@@ -232,5 +237,11 @@
   "0.0056": "Zemax's MTF against the MTF worked out from Zemax's own rays and OPD (evaluation #312 and its independent review); no analysis file holds it",
   "0.0124": "Zemax's MTF against the MTF worked out from Zemax's own rays and OPD (evaluation #312 and its independent review); no analysis file holds it",
   "0.001": "RayCrafter's MTF against the MTF worked out from Zemax's own rays and OPD (evaluation #312 and its independent review); no analysis file holds it"
+ },
+ "fold_out_of_plane": {
+  "0.096": "Strehl ratio at 2 deg, worked out from Zemax's own rays with the light conserved (independent review of evaluation #266); no analysis file holds it",
+  "0.095": "RayCrafter's Strehl ratio at 2 deg since raycrafter #580 (its handoff: 0.0949)",
+  "0.0024": "RayCrafter's MTF at 2 deg against the MTF worked out from Zemax's own rays with the light conserved (independent review of evaluation #266); no analysis file holds it",
+  "0.0165": "Zemax's Huygens MTF at 2 deg against the MTF worked out from Zemax's own rays with the light conserved (independent review of evaluation #266); no analysis file holds it"
  }
 }
