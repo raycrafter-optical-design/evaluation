@@ -1219,3 +1219,11 @@ Changing only the reader's tilt order would break order-flag-1 breaks and Optila
 ## 2026-12-25: A Gaussian beam on a scanner is compared with the bench as saved, at rest (#303)
 **Decision:** where a design made in RayCrafter sends a Gaussian beam onto a scanning mirror, its wavefront, PSF, Strehl ratio and MTF come from the bench as saved, at the scan position at rest (`scan_configurations.scanning_fields_at_rest`), not from the bench with its scanners stopped. An afocal bench's Strehl ratio, the Zernike terms and the f-number stay with the stopped bench.
 **Why:** stopping the scanners makes RayCrafter cut the beam at its 1/e^2 radius; the bench as saved, like the exported file, launches it to 1.5 radii and lets the apertures cut it. Shown without any MTF: Zemax's Wavefront Map and RayCrafter's light the same 1389 nodes on the bench as saved, and 592 differ with the scanners stopped. No verdict or tolerance moved. The three exceptions: the afocal sweep swings field 0, which is not at rest; RayCrafter gives no Zernike terms for a cut beam; the f-number is a definition either way.
+
+## 2026-12-25: A second Zemax session by name; what decides out of focus (raycrafter #588, #558)
+**Decision:** `run_zemax_session.py <design> ...` does only what is waiting for the designs named. On
+`immersion_object_under_coverslip` the planar Huygens integral and the stop moved to the lens decide; Zemax's Auto on the
+file as exported is recorded and not judged. `send_light_back_tilted` is at its own best focus, not the other design's.
+**Why:** the first session (the black boxes) may still be waiting and must neither be repeated nor started by this one. Auto
+sums on the sphere of an exit pupil 1.4 mm from the image, the very fault #558 is about. At the other design's image plane
+the tilted one would be 1.8 mm out of focus, and its Strehl ratio and MTF would test little.

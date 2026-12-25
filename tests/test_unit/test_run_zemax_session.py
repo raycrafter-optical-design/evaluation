@@ -160,3 +160,25 @@ def test_the_wide_fields_step_records_each_field_and_zemax_s_codes(monkeypatch):
         "error 0, vignetting 0": 1,
         "error 6, vignetting 0": 1,
     }
+
+
+def test_only_the_steps_of_the_designs_named_are_done(monkeypatch):
+    folder = Path("tools")
+    steps = [
+        Step(folder, ["sample_blackbox.py", "--design", "SL50-2P2"], "samples"),
+        Step(folder, ["make_zemax_reference.py", "--pending"], "first, second"),
+        Step(folder, ["make_zemax_reference.py", "third", "--only", "pop"], "none"),
+    ]
+    monkeypatch.setattr(run_zemax_session, "find_design", lambda name: Path(name))
+    assert run_zemax_session.steps_of(steps, []) == steps
+    chosen = run_zemax_session.steps_of(steps, ["second", "third"])
+    assert [step.arguments for step in chosen] == [
+        ["make_zemax_reference.py", "second"],
+        ["make_zemax_reference.py", "third", "--only", "pop"],
+    ]
+    assert run_zemax_session.steps_of(steps, ["fourth"]) == []
+
+
+def test_a_misspelt_design_is_refused():
+    with pytest.raises(SystemExit):
+        run_zemax_session.steps_of([], ["send_light_bakc"])

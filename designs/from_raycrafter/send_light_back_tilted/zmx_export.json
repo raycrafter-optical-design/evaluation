@@ -1,0 +1,11 @@
+{
+ "raycrafter": "send_light_back_tilted.raycrafter",
+ "raycrafter_sha256": "837496fe3f94e265e8d29dfd3ad01668ae8fda231946beb9c15e747cda28c429",
+ "zmx": "send_light_back_tilted.zmx",
+ "zmx_sha256": "06722ebe4293a54f2c30f962204931ba43d8db918531c21fc779456edfa47488",
+ "versions": {
+  "optiland": "0.7.1",
+  "raycrafter": "0.1.8.dev255+gbf6feb804",
+  "raycrafter_commit": "bf6feb804fb2e25ea4f55ea00a7dde46087952e6"
+ }
+}

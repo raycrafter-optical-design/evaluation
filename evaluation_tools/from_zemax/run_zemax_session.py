@@ -8,6 +8,7 @@ Run on the Windows PC that has OpticStudio, with OpticStudio closed::
 
     uv run run_zemax_session.py --list     # only print the steps, and why each is waiting
     uv run run_zemax_session.py            # do them
+    uv run run_zemax_session.py <design> ...   # only what is waiting for the designs named
 
 The steps, in this order:
 
@@ -48,6 +49,7 @@ from evaluation_tools.from_zemax.zemax_settings import (  # noqa: E402
     REPO_ROOT,
     SETTINGS_FILE,
     designs_without_layouts,
+    find_design,
     pending_designs,
 )
 
@@ -166,6 +168,31 @@ def waiting_steps(
     return steps
 
 
+def steps_of(steps: list[Step], names: list[str]) -> list[Step]:
+    """The steps that are of the designs named, all of them if none is; ``--pending`` becomes a
+    run of those designs alone.
+
+    Raises
+    ------
+    SystemExit
+        If there is no design of a name (a misspelt one would look like nothing waiting).
+    """
+    if not names:
+        return steps
+    for name in names:
+        find_design(name)
+    chosen = []
+    for step in steps:
+        script, *rest = step.arguments
+        if rest == ["--pending"]:
+            pending = [name for name in step.reason.split(", ") if name in names]
+            if pending:
+                chosen.append(Step(step.folder, [script, *pending], "no run with these settings"))
+        elif any(name in rest for name in names):
+            chosen.append(step)
+    return chosen
+
+
 def run_step(step: Step, log) -> bool:
     """Run one command, showing and saving what it prints; return whether it succeeded."""
     started = datetime.datetime.now()
@@ -202,8 +229,9 @@ def main() -> int:
     """Run every step that is waiting, or list them."""
     parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     parser.add_argument("--list", action="store_true", help="only print the steps; no Zemax")
+    parser.add_argument("designs", nargs="*", help="only these designs' steps (default: all)")
     arguments = parser.parse_args()
-    steps = waiting_steps()
+    steps = steps_of(waiting_steps(), arguments.designs)
     if not steps:
         print("Nothing is waiting for Zemax.")
         return 0

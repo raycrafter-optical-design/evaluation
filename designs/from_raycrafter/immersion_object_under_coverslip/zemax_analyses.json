@@ -30,5 +30,27 @@
    "strehl_vs_field"
   ],
   "fft_psf": true
+ },
+ "huygens_defocus": {
+  "field": 1,
+  "defocus_mm": [
+   0,
+   1,
+   -1,
+   2
+  ],
+  "variants": {
+   "auto": {},
+   "planar": {
+    "huygens_integral": "ForcePlanar"
+   },
+   "stop_on_lens": {
+    "stop_surface": 3
+   }
+  },
+  "huygens_pupil": "S_256x256",
+  "huygens_image": "S_128x128",
+  "huygens_image_delta_um": 0.5,
+  "reason": "RayCrafter's PSF out of focus where the exit pupil lies 1.4 mm from the image (raycrafter #558): its Strehl ratios there have never been checked in Zemax."
  }
 }

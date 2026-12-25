@@ -153,6 +153,7 @@ from evaluation_tools.from_zemax.zemax_glass import (  # noqa: E402
     ignored_surfaces,
     write_glass_indices,
 )
+from evaluation_tools.from_zemax.zemax_huygens_defocus import do_huygens_defocus  # noqa: E402
 from evaluation_tools.from_zemax.zemax_image_simulation import (  # noqa: E402
     do_image_simulation,
     image_simulation_plan,
@@ -187,6 +188,7 @@ from evaluation_tools.from_zemax.zemax_settings import (  # noqa: E402
     FIELD_UNITS,
     FINITE_OBJECT,
     FLOAT_BY_STOP,
+    HUYGENS_DEFOCUS,
     IMAGE_SIMULATION,
     LIGHT_GUIDE_RAYS,
     LIGHT_SHEET,
@@ -1225,6 +1227,12 @@ def do_relative_illumination_step(run: Run, source: Path) -> None:
     do_relative_illumination(run)
 
 
+def do_huygens_defocus_step(run: Run, source: Path) -> None:
+    """Huygens PSFs with the image out of focus, the integral or the stop changed
+    (``zemax_huygens_defocus.py``, raycrafter #558); in ``huygens_defocus/``."""
+    do_huygens_defocus(run, lambda: open_design(run, source), read_system)
+
+
 def do_wide_fields_step(run: Run, source: Path) -> None:
     """Rays at fields beyond the file's own (``zemax_wide_fields.py``); in ``wide_fields/``."""
     do_wide_fields(run, open_design(run, source), trace_extra_fields)
@@ -1514,6 +1522,7 @@ def do_design(
         TANGENT_PLANE_IMAGE: lambda: do_tangent_plane_image_step(run, source),
         RELATIVE_ILLUMINATION: lambda: do_relative_illumination_step(run, source),
         WIDE_FIELDS: lambda: do_wide_fields_step(run, source),
+        HUYGENS_DEFOCUS: lambda: do_huygens_defocus_step(run, source),
         EVALUATION_PLANE: lambda: do_evaluation_plane(run, source, EVALUATION_PLANE),
         EVALUATION_PLANE_WHOLE: lambda: do_evaluation_plane_whole(
             run, source, EVALUATION_PLANE_WHOLE
@@ -1613,6 +1622,7 @@ ADDED_STEP_FUNCTIONS = {
     TANGENT_PLANE_IMAGE: do_tangent_plane_image_step,
     RELATIVE_ILLUMINATION: do_relative_illumination_step,
     WIDE_FIELDS: do_wide_fields_step,
+    HUYGENS_DEFOCUS: do_huygens_defocus_step,
 }
 
 

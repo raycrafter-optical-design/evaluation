@@ -46,6 +46,7 @@ not stop the others. Nothing is done by hand. The same happens with `--overwrite
 ```
 uv run run_zemax_session.py --list     # the steps, and why each is waiting (no Zemax needed)
 uv run run_zemax_session.py
+uv run run_zemax_session.py <design> ...   # only what is waiting for the designs named
 ```
 
 It does the black boxes first, the most needed first (sampled again where `blackbox/sampling_domain.py` asks for a wider
@@ -616,6 +617,7 @@ Write its `zemax_analyses.md` (what and why) and `zemax_analyses.json` (settings
 | `footprint` | a list of `{surface, label, raycrafter: {element, surface}}`: at each Zemax surface, in `as_exported`, Zemax's Footprint Diagram (all fields, the primary wavelength) as `footprint_surface_<n>.txt` (Ray X and Y Minimum and Maximum, Maximum Radius) and the 121 rays round each field's pupil rim traced to the surface (`footprint_rim_rays_surface_<n>.csv`); `raycrafter` says which element and face RayCrafter's `Bench.footprint_diagram` is asked for (raycrafter #238). The analysis is `AnalysisIDM.FootprintSettings`, which has no settings object in the ZOS-API, so its surface, field (0, all) and wavelength are set in its settings file (`FOO_SURFACE`, `FOO_FIELD`, `FOO_WAVELENGTH` through `ModifySettings`, as a ZPL macro does); if Zemax refuses one, that step fails and the rim rays are still written |
 | `evaluation_plane` | `{z_mm, after_surface, distance_mm, afocal_image_space, truncated, whole_design}` (raycrafter #245): a dummy surface is inserted `distance_mm` behind `after_surface` (in air; `evaluation_plane_placement.py` works both out from `z_mm` and a test checks them). `truncated`: system `as_exported_evaluation_plane`, every surface between the dummy one and the image deleted and the dummy's thickness set to 0, so that the image (made flat; it must have no aperture) is at the plane (needs the stop in front), Afocal Image Space set as `afocal_image_space`, then everything `as_exported` does. `whole_design`: system `as_exported_evaluation_plane_whole_design`, the whole system kept, with the rays of every field traced to the dummy surface and the Wavefront Map, FFT MTF and FFT PSF taken there (their `Surface` setting; the other analyses have none) |
 | `sampling.mtf_diffraction_limit` | a second FFT MTF with Zemax's diffraction limit |
+| `huygens_defocus` | Huygens PSFs of one field with the image moved by each of `defocus_mm`, for each of `variants` (`huygens_integral` or `stop_surface`, or neither): `--only huygens_defocus` (`zemax_huygens_defocus.py`, raycrafter #558) |
 | `index_wavelengths_um` | wavelengths at which the index after every surface is tabulated (with `own_fields`); a model glass is also tabulated with its dPgF set to 0 |
 | `sampling` | rings of rays, pupil and image sampling, MTF range, focus range. Optional: `skip` (names of analyses), `zernike_pupil`. `huygens_image_delta_um` may be a list, one for each field |
 
@@ -765,3 +767,23 @@ uv run make_zemax_reference.py cousa_with_paraxial_scan_engine FTH100-1064 --onl
   but gave one and the same curve, so a single density is enough next time. A density
   OpticStudio does not take fails alone (`relative_illumination_run.json` says what it held, or its error). Both designs need the vendor
   files their earlier runs used (`designs/blackbox/Cousa/vendor/`, `designs/blackbox/FTH100-1064/vendor/`).
+
+## The light sent back through the same lenses; a PSF out of focus (raycrafter #588, #558)
+
+Written on 2026-12-25, not yet run. Two new designs (ordinary runs) and one added step, `huygens_defocus`
+(`zemax_huygens_defocus.py`), about 5 minutes together. `run_zemax_session.py` lists them with whatever else is waiting; with
+the designs named it does only these:
+
+```
+uv run run_zemax_session.py send_light_back_telescope send_light_back_tilted immersion_object_under_coverslip --list
+uv run run_zemax_session.py send_light_back_telescope send_light_back_tilted immersion_object_under_coverslip
+```
+
+- `send_light_back_telescope`, `send_light_back_tilted` (#588): the second has a coordinate break with the order flag 1.
+  Afterwards, on any machine, `uv run python -m evaluation_tools.from_raycrafter.return_pass_check` says whether the axis is
+  back behind it and the chief rays land where RayCrafter puts them.
+- `immersion_object_under_coverslip` (#558): 12 Huygens PSFs, in focus and out of it, with the integral on Auto, forced
+  planar, and with the stop moved to the lens. Afterwards
+  `uv run python -m evaluation_tools.from_raycrafter.huygens_defocus_check` says whether RayCrafter's fix is confirmed.
+
+Each design's `zemax_analyses.md` has the numbers expected and the pass rule.
