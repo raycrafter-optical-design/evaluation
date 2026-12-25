@@ -29,7 +29,12 @@ import matplotlib.pyplot as plt
 import numpy as np
 from optiland import analysis
 
-from evaluation_tools.from_zemax import collection, optiland_output, same_quantities
+from evaluation_tools.from_zemax import (
+    collection,
+    optiland_grid_distortion,
+    optiland_output,
+    same_quantities,
+)
 from evaluation_tools.from_zemax import zemax_reference as zemax
 from evaluation_tools.from_zemax.compare_optiland_afocal import compare_afocal
 from evaluation_tools.from_zemax.compare_optiland_wavefront import (
@@ -615,16 +620,20 @@ def compare_distortion(op: Any, folder: Path, data: dict) -> dict:
             "optiland_at_edge_percent": float(ours[-1]),
             "worst_difference_percent": float(np.nanmax(np.abs(ours - zemax_percent)[1:])),
         }
+    listing = folder / "grid_distortion.txt"
     grid = attempt(lambda: analysis.GridDistortion(op, num_points=13))
-    zemax_largest = np.max(np.abs(zemax.grid_distortion_percent(folder / "grid_distortion.txt")))
+    zemax_largest = np.max(np.abs(zemax.grid_distortion_percent(listing)))
     result["grid"] = {"zemax_largest_percent": float(zemax_largest)}
     if isinstance(grid, dict):  # Optiland failed: the error is the result
         result["grid"]["optiland_error"] = grid["error"]
     else:
+        # Optiland's own grid, as it comes (not scored: its corner is inside Zemax's), and
+        # its distortion at Zemax's grid points, which is scored (evaluation #232)
         result["grid"] |= {
             "optiland_largest_percent": float(to_np(grid.data["max_distortion"])),
             "optiland_largest_real_x_mm": float(np.max(np.abs(to_np(grid.data["xr"])))),
             "optiland_largest_ideal_x_mm": float(np.max(np.abs(to_np(grid.data["xp"])))),
+            "at_zemax_points": optiland_grid_distortion.at_zemax_points(op, listing),
         }
     return result
 

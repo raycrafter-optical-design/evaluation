@@ -21,7 +21,7 @@
     "position_mm": 6.402435847983705e-14,
     "direction_cosine": 3.774758283725532e-15,
     "rms_spot_same_rays_zemax_mm": 0.009004711164855145,
-    "rms_spot_same_rays_optiland_mm": 0.009004711164854169,
+    "rms_spot_same_rays_optiland_mm": 0.009004711164853962,
     "rays": 331,
     "blocked_zemax": 0,
     "blocked_optiland": 0,
@@ -35,7 +35,7 @@
      -19.29919432987992
     ],
     "ray_radius_worst_difference_mm": 4.263256414560601e-14,
-    "vertex_worst_difference_mm": 5.4765085859577405e-14,
+    "vertex_worst_difference_mm": 5.477814799674489e-14,
     "rms_wavefront_zemax_waves": 0.05669397937167861,
     "wavefront": {
      "error": "UnsupportedParaxialGeometryError: paraxial ray tracing is not supported for this geometry: the system lies outside the scalar folded paraxial domain (piecewise-centered legs joined by plane fold"
@@ -44,10 +44,10 @@
    {
     "configuration": 3,
     "galvo_angle_deg": -7.0,
-    "position_mm": 4.9387831689024055e-14,
+    "position_mm": 4.7966260370010684e-14,
     "direction_cosine": 3.3306690738754696e-15,
     "rms_spot_same_rays_zemax_mm": 0.005431213824367903,
-    "rms_spot_same_rays_optiland_mm": 0.00543121382436786,
+    "rms_spot_same_rays_optiland_mm": 0.0054312138243673685,
     "rays": 331,
     "blocked_zemax": 0,
     "blocked_optiland": 0,
@@ -61,7 +61,7 @@
      -16.94973998996926
     ],
     "ray_radius_worst_difference_mm": 1.7763568394002505e-14,
-    "vertex_worst_difference_mm": 3.0415463174168164e-14,
+    "vertex_worst_difference_mm": 3.0440241790655275e-14,
     "rms_wavefront_zemax_waves": 0.03637103816835919,
     "wavefront": {
      "error": "UnsupportedParaxialGeometryError: paraxial ray tracing is not supported for this geometry: the system lies outside the scalar folded paraxial domain (piecewise-centered legs joined by plane fold"
@@ -70,10 +70,10 @@
    {
     "configuration": 4,
     "galvo_angle_deg": -6.0,
-    "position_mm": 4.794724072394921e-14,
+    "position_mm": 4.623862312369657e-14,
     "direction_cosine": 2.7755575615628914e-15,
     "rms_spot_same_rays_zemax_mm": 0.0058591036772645015,
-    "rms_spot_same_rays_optiland_mm": 0.005859103677265431,
+    "rms_spot_same_rays_optiland_mm": 0.0058591036772654885,
     "rays": 331,
     "blocked_zemax": 0,
     "blocked_optiland": 0,
@@ -84,10 +84,10 @@
     ],
     "chief_optiland_mm": [
      -1.0832757840708176,
-     -14.57584750748478
+     -14.575847507484777
     ],
     "ray_radius_worst_difference_mm": 2.6645352591003757e-14,
-    "vertex_worst_difference_mm": 2.1651663876675e-14,
+    "vertex_worst_difference_mm": 2.1628042121300946e-14,
     "rms_wavefront_zemax_waves": 0.03227252648842748,
     "wavefront": {
      "error": "UnsupportedParaxialGeometryError: paraxial ray tracing is not supported for this geometry: the system lies outside the scalar folded paraxial domain (piecewise-centered legs joined by plane fold"
@@ -96,10 +96,10 @@
    {
     "configuration": 5,
     "galvo_angle_deg": -5.0,
-    "position_mm": 3.215911958832814e-14,
+    "position_mm": 3.2828264195608923e-14,
     "direction_cosine": 3.219646771412954e-15,
     "rms_spot_same_rays_zemax_mm": 0.008389139132985628,
-    "rms_spot_same_rays_optiland_mm": 0.008389139132987368,
+    "rms_spot_same_rays_optiland_mm": 0.008389139132987299,
     "rays": 331,
     "blocked_zemax": 0,
     "blocked_optiland": 0,
@@ -109,11 +109,11 @@
      -12.180467952596446
     ],
     "chief_optiland_mm": [
-     -0.753530365318241,
+     -0.7535303653182481,
      -12.180467952596432
     ],
     "ray_radius_worst_difference_mm": 1.4210854715202004e-14,
-    "vertex_worst_difference_mm": 1.0723803890657095e-14,
+    "vertex_worst_difference_mm": 2.133917848757191e-14,
     "rms_wavefront_zemax_waves": 0.0403445095846221,
     "wavefront": {
      "error": "UnsupportedParaxialGeometryError: paraxial ray tracing is not supported for this geometry: the system lies outside the scalar folded paraxial domain (piecewise-centered legs joined by plane fold"
@@ -125,7 +125,7 @@
     "position_mm": 2.6927200104409418e-14,
     "direction_cosine": 3.3306690738754696e-15,
     "rms_spot_same_rays_zemax_mm": 0.010942139694721863,
-    "rms_spot_same_rays_optiland_mm": 0.010942139694723615,
+    "rms_spot_same_rays_optiland_mm": 0.010942139694723638,
     "rays": 331,
     "blocked_zemax": 0,
     "blocked_optiland": 0,
@@ -139,7 +139,7 @@
      -9.766814708634186
     ],
     "ray_radius_worst_difference_mm": 5.329070518200751e-15,
-    "vertex_worst_difference_mm": 2.1316350454299245e-14,
+    "vertex_worst_difference_mm": 2.1316282075801204e-14,
     "rms_wavefront_zemax_waves": 0.0509120527197719,
     "wavefront": {
      "error": "UnsupportedParaxialGeometryError: paraxial ray tracing is not supported for this geometry: the system lies outside the scalar folded paraxial domain (piecewise-centered legs joined by plane fold"
@@ -148,10 +148,10 @@
    {
     "configuration": 7,
     "galvo_angle_deg": -3.0,
-    "position_mm": 2.546897353073296e-14,
+    "position_mm": 2.492104494250674e-14,
     "direction_cosine": 3.774758283725532e-15,
     "rms_spot_same_rays_zemax_mm": 0.013023695899849544,
-    "rms_spot_same_rays_optiland_mm": 0.013023695899850965,
+    "rms_spot_same_rays_optiland_mm": 0.01302369589985088,
     "rays": 331,
     "blocked_zemax": 0,
     "blocked_optiland": 0,
@@ -161,11 +161,11 @@
      -7.338308112728269
     ],
     "chief_optiland_mm": [
-     -0.27194225972311514,
-     -7.338308112728259
+     -0.27194225972310804,
+     -7.338308112728258
     ],
     "ray_radius_worst_difference_mm": 3.552713678800501e-15,
-    "vertex_worst_difference_mm": 3.5543752375092946e-14,
+    "vertex_worst_difference_mm": 3.036672762985592e-14,
     "rms_wavefront_zemax_waves": 0.06008239053997631,
     "wavefront": {
      "error": "UnsupportedParaxialGeometryError: paraxial ray tracing is not supported for this geometry: the system lies outside the scalar folded paraxial domain (piecewise-centered legs joined by plane fold"
@@ -174,10 +174,10 @@
    {
     "configuration": 8,
     "galvo_angle_deg": -2.0,
-    "position_mm": 4.352300826760433e-14,
+    "position_mm": 3.285359848735979e-14,
     "direction_cosine": 3.219646771412954e-15,
     "rms_spot_same_rays_zemax_mm": 0.014528997120007013,
-    "rms_spot_same_rays_optiland_mm": 0.014528997120008465,
+    "rms_spot_same_rays_optiland_mm": 0.014528997120008423,
     "rays": 331,
     "blocked_zemax": 0,
     "blocked_optiland": 0,
@@ -187,11 +187,11 @@
      -4.898527459454091
     ],
     "chief_optiland_mm": [
-     -0.12095793224720452,
+     -0.12095793224719742,
      -4.89852745945409
     ],
     "ray_radius_worst_difference_mm": 2.6645352591003757e-15,
-    "vertex_worst_difference_mm": 5.3291872024546376e-14,
+    "vertex_worst_difference_mm": 3.197630794415952e-14,
     "rms_wavefront_zemax_waves": 0.06684216893244385,
     "wavefront": {
      "error": "UnsupportedParaxialGeometryError: paraxial ray tracing is not supported for this geometry: the system lies outside the scalar folded paraxial domain (piecewise-centered legs joined by plane fold"
@@ -217,7 +217,7 @@
      -2.4511678299078423
     ],
     "ray_radius_worst_difference_mm": 8.881784197001252e-16,
-    "vertex_worst_difference_mm": 2.1316457931123303e-14,
+    "vertex_worst_difference_mm": 2.1316553708871466e-14,
     "rms_wavefront_zemax_waves": 0.07093493310518315,
     "wavefront": {
      "error": "UnsupportedParaxialGeometryError: paraxial ray tracing is not supported for this geometry: the system lies outside the scalar folded paraxial domain (piecewise-centered legs joined by plane fold"
@@ -270,7 +270,7 @@
      2.4511678299078423
     ],
     "ray_radius_worst_difference_mm": 8.881784197001252e-16,
-    "vertex_worst_difference_mm": 2.1316457931123303e-14,
+    "vertex_worst_difference_mm": 2.1316553708871466e-14,
     "rms_wavefront_zemax_waves": 0.07093493310779568,
     "wavefront": {
      "error": "UnsupportedParaxialGeometryError: paraxial ray tracing is not supported for this geometry: the system lies outside the scalar folded paraxial domain (piecewise-centered legs joined by plane fold"
@@ -279,10 +279,10 @@
    {
     "configuration": 12,
     "galvo_angle_deg": 2.0,
-    "position_mm": 4.330496030406506e-14,
+    "position_mm": 3.285359848735979e-14,
     "direction_cosine": 3.219646771412954e-15,
     "rms_spot_same_rays_zemax_mm": 0.014528997120007018,
-    "rms_spot_same_rays_optiland_mm": 0.014528997120008472,
+    "rms_spot_same_rays_optiland_mm": 0.01452899712000843,
     "rays": 331,
     "blocked_zemax": 0,
     "blocked_optiland": 0,
@@ -292,11 +292,11 @@
      4.898527459454091
     ],
     "chief_optiland_mm": [
-     -0.12095793224720452,
+     -0.12095793224719742,
      4.89852745945409
     ],
     "ray_radius_worst_difference_mm": 2.6645352591003757e-15,
-    "vertex_worst_difference_mm": 5.3291872024546376e-14,
+    "vertex_worst_difference_mm": 3.197630794415952e-14,
     "rms_wavefront_zemax_waves": 0.06684216893411092,
     "wavefront": {
      "error": "UnsupportedParaxialGeometryError: paraxial ray tracing is not supported for this geometry: the system lies outside the scalar folded paraxial domain (piecewise-centered legs joined by plane fold"
@@ -305,10 +305,10 @@
    {
     "configuration": 13,
     "galvo_angle_deg": 3.0,
-    "position_mm": 2.546897353073296e-14,
+    "position_mm": 2.492104494250674e-14,
     "direction_cosine": 3.774758283725532e-15,
     "rms_spot_same_rays_zemax_mm": 0.013023695899849525,
-    "rms_spot_same_rays_optiland_mm": 0.01302369589985102,
+    "rms_spot_same_rays_optiland_mm": 0.013023695899850939,
     "rays": 331,
     "blocked_zemax": 0,
     "blocked_optiland": 0,
@@ -318,11 +318,11 @@
      7.338308112728269
     ],
     "chief_optiland_mm": [
-     -0.27194225972311514,
-     7.338308112728259
+     -0.27194225972310804,
+     7.338308112728258
     ],
     "ray_radius_worst_difference_mm": 3.552713678800501e-15,
-    "vertex_worst_difference_mm": 3.5543752375092946e-14,
+    "vertex_worst_difference_mm": 3.036672762985592e-14,
     "rms_wavefront_zemax_waves": 0.06008239053907296,
     "wavefront": {
      "error": "UnsupportedParaxialGeometryError: paraxial ray tracing is not supported for this geometry: the system lies outside the scalar folded paraxial domain (piecewise-centered legs joined by plane fold"
@@ -334,7 +334,7 @@
     "position_mm": 2.346493855583025e-14,
     "direction_cosine": 3.3306690738754696e-15,
     "rms_spot_same_rays_zemax_mm": 0.010942139694721862,
-    "rms_spot_same_rays_optiland_mm": 0.010942139694723692,
+    "rms_spot_same_rays_optiland_mm": 0.010942139694723706,
     "rays": 331,
     "blocked_zemax": 0,
     "blocked_optiland": 0,
@@ -348,7 +348,7 @@
      9.766814708634186
     ],
     "ray_radius_worst_difference_mm": 5.329070518200751e-15,
-    "vertex_worst_difference_mm": 2.1316350454299245e-14,
+    "vertex_worst_difference_mm": 2.1316282075801204e-14,
     "rms_wavefront_zemax_waves": 0.05091205272169754,
     "wavefront": {
      "error": "UnsupportedParaxialGeometryError: paraxial ray tracing is not supported for this geometry: the system lies outside the scalar folded paraxial domain (piecewise-centered legs joined by plane fold"
@@ -357,10 +357,10 @@
    {
     "configuration": 15,
     "galvo_angle_deg": 5.0,
-    "position_mm": 3.215911958832814e-14,
+    "position_mm": 3.2778664995125446e-14,
     "direction_cosine": 3.219646771412954e-15,
     "rms_spot_same_rays_zemax_mm": 0.00838913913298564,
-    "rms_spot_same_rays_optiland_mm": 0.008389139132987472,
+    "rms_spot_same_rays_optiland_mm": 0.008389139132987358,
     "rays": 331,
     "blocked_zemax": 0,
     "blocked_optiland": 0,
@@ -370,11 +370,11 @@
      12.180467952596446
     ],
     "chief_optiland_mm": [
-     -0.753530365318241,
+     -0.7535303653182481,
      12.180467952596432
     ],
     "ray_radius_worst_difference_mm": 1.4210854715202004e-14,
-    "vertex_worst_difference_mm": 1.0723803890657095e-14,
+    "vertex_worst_difference_mm": 2.133917848757191e-14,
     "rms_wavefront_zemax_waves": 0.04034450958597471,
     "wavefront": {
      "error": "UnsupportedParaxialGeometryError: paraxial ray tracing is not supported for this geometry: the system lies outside the scalar folded paraxial domain (piecewise-centered legs joined by plane fold"
@@ -383,10 +383,10 @@
    {
     "configuration": 16,
     "galvo_angle_deg": 6.0,
-    "position_mm": 4.794724072394921e-14,
-    "direction_cosine": 2.7755575615628914e-15,
+    "position_mm": 4.623862312369657e-14,
+    "direction_cosine": 3.219646771412954e-15,
     "rms_spot_same_rays_zemax_mm": 0.005859103677264498,
-    "rms_spot_same_rays_optiland_mm": 0.0058591036772654235,
+    "rms_spot_same_rays_optiland_mm": 0.005859103677265487,
     "rays": 331,
     "blocked_zemax": 0,
     "blocked_optiland": 0,
@@ -397,10 +397,10 @@
     ],
     "chief_optiland_mm": [
      -1.0832757840708176,
-     14.57584750748478
+     14.575847507484777
     ],
     "ray_radius_worst_difference_mm": 2.6645352591003757e-14,
-    "vertex_worst_difference_mm": 2.1651663876675e-14,
+    "vertex_worst_difference_mm": 2.1628042121300946e-14,
     "rms_wavefront_zemax_waves": 0.03227252648829244,
     "wavefront": {
      "error": "UnsupportedParaxialGeometryError: paraxial ray tracing is not supported for this geometry: the system lies outside the scalar folded paraxial domain (piecewise-centered legs joined by plane fold"
@@ -412,7 +412,7 @@
     "position_mm": 4.7966260370010684e-14,
     "direction_cosine": 3.3306690738754696e-15,
     "rms_spot_same_rays_zemax_mm": 0.005431213824367836,
-    "rms_spot_same_rays_optiland_mm": 0.005431213824367834,
+    "rms_spot_same_rays_optiland_mm": 0.005431213824367346,
     "rays": 331,
     "blocked_zemax": 0,
     "blocked_optiland": 0,
@@ -425,8 +425,8 @@
      -1.4716068615510345,
      16.94973998996926
     ],
-    "ray_radius_worst_difference_mm": 1.0658141036401503e-14,
-    "vertex_worst_difference_mm": 3.0415463174168164e-14,
+    "ray_radius_worst_difference_mm": 1.7763568394002505e-14,
+    "vertex_worst_difference_mm": 3.0440241790655275e-14,
     "rms_wavefront_zemax_waves": 0.036371038168927235,
     "wavefront": {
      "error": "UnsupportedParaxialGeometryError: paraxial ray tracing is not supported for this geometry: the system lies outside the scalar folded paraxial domain (piecewise-centered legs joined by plane fold"
@@ -438,7 +438,7 @@
     "position_mm": 4.7966260370010684e-14,
     "direction_cosine": 3.3306690738754696e-15,
     "rms_spot_same_rays_zemax_mm": 0.005431213824367836,
-    "rms_spot_same_rays_optiland_mm": 0.005431213824367834,
+    "rms_spot_same_rays_optiland_mm": 0.005431213824367346,
     "rays": 331,
     "blocked_zemax": 0,
     "blocked_optiland": 0,
@@ -451,8 +451,8 @@
      -1.4716068615510345,
      16.94973998996926
     ],
-    "ray_radius_worst_difference_mm": 1.0658141036401503e-14,
-    "vertex_worst_difference_mm": 3.0415463174168164e-14,
+    "ray_radius_worst_difference_mm": 1.7763568394002505e-14,
+    "vertex_worst_difference_mm": 3.0440241790655275e-14,
     "rms_wavefront_zemax_waves": 0.036371038168927235,
     "wavefront": {
      "error": "UnsupportedParaxialGeometryError: paraxial ray tracing is not supported for this geometry: the system lies outside the scalar folded paraxial domain (piecewise-centered legs joined by plane fold"
@@ -464,7 +464,7 @@
     "position_mm": 6.403552365012248e-14,
     "direction_cosine": 3.774758283725532e-15,
     "rms_spot_same_rays_zemax_mm": 0.009004711164855204,
-    "rms_spot_same_rays_optiland_mm": 0.009004711164853987,
+    "rms_spot_same_rays_optiland_mm": 0.009004711164854089,
     "rays": 331,
     "blocked_zemax": 0,
     "blocked_optiland": 0,
@@ -478,7 +478,7 @@
      19.29919432987992
     ],
     "ray_radius_worst_difference_mm": 4.263256414560601e-14,
-    "vertex_worst_difference_mm": 5.4765085859577405e-14,
+    "vertex_worst_difference_mm": 5.477814799674489e-14,
     "rms_wavefront_zemax_waves": 0.05669397937356747,
     "wavefront": {
      "error": "UnsupportedParaxialGeometryError: paraxial ray tracing is not supported for this geometry: the system lies outside the scalar folded paraxial domain (piecewise-centered legs joined by plane fold"
@@ -538,7 +538,7 @@
     "position_mm": 6.404745667978754e-14,
     "direction_cosine": 3.885780586188048e-15,
     "rms_spot_same_rays_zemax_mm": 0.023756117215456198,
-    "rms_spot_same_rays_optiland_mm": 0.02375611721545723,
+    "rms_spot_same_rays_optiland_mm": 0.02375611721545731,
     "rays": 331,
     "blocked_zemax": 0,
     "blocked_optiland": 0,
@@ -552,7 +552,7 @@
      -19.314356743790814
     ],
     "ray_radius_worst_difference_mm": 1.4210854715202004e-14,
-    "vertex_worst_difference_mm": 5.4765085859577405e-14,
+    "vertex_worst_difference_mm": 5.477814799674489e-14,
     "rms_wavefront_zemax_waves": 0.11405918291826207,
     "wavefront": {
      "error": "UnsupportedParaxialGeometryError: paraxial ray tracing is not supported for this geometry: the system lies outside the scalar folded paraxial domain (piecewise-centered legs joined by plane fold"
@@ -561,10 +561,10 @@
    {
     "configuration": 3,
     "galvo_angle_deg": -7.0,
-    "position_mm": 4.898336194093137e-14,
+    "position_mm": 4.7467714928543957e-14,
     "direction_cosine": 3.219646771412954e-15,
     "rms_spot_same_rays_zemax_mm": 0.021997602680674643,
-    "rms_spot_same_rays_optiland_mm": 0.021997602680675986,
+    "rms_spot_same_rays_optiland_mm": 0.021997602680676354,
     "rays": 331,
     "blocked_zemax": 0,
     "blocked_optiland": 0,
@@ -577,8 +577,8 @@
      -1.4726012196001221,
      -16.961192852027285
     ],
-    "ray_radius_worst_difference_mm": 2.4868995751603507e-14,
-    "vertex_worst_difference_mm": 3.0415463174168164e-14,
+    "ray_radius_worst_difference_mm": 2.1316282072803006e-14,
+    "vertex_worst_difference_mm": 3.0440241790655275e-14,
     "rms_wavefront_zemax_waves": 0.10417933941461534,
     "wavefront": {
      "error": "UnsupportedParaxialGeometryError: paraxial ray tracing is not supported for this geometry: the system lies outside the scalar folded paraxial domain (piecewise-centered legs joined by plane fold"
@@ -587,10 +587,10 @@
    {
     "configuration": 4,
     "galvo_angle_deg": -6.0,
-    "position_mm": 4.8130441011776294e-14,
+    "position_mm": 4.649382857468158e-14,
     "direction_cosine": 2.886579864025407e-15,
     "rms_spot_same_rays_zemax_mm": 0.02040519205899908,
-    "rms_spot_same_rays_optiland_mm": 0.020405192059000217,
+    "rms_spot_same_rays_optiland_mm": 0.020405192059000495,
     "rays": 331,
     "blocked_zemax": 0,
     "blocked_optiland": 0,
@@ -601,10 +601,10 @@
     ],
     "chief_optiland_mm": [
      -1.0838643607067766,
-     -14.583767008149666
+     -14.583767008149662
     ],
     "ray_radius_worst_difference_mm": 2.6645352591003757e-14,
-    "vertex_worst_difference_mm": 2.1651663876675e-14,
+    "vertex_worst_difference_mm": 2.1628042121300946e-14,
     "rms_wavefront_zemax_waves": 0.09562596570555355,
     "wavefront": {
      "error": "UnsupportedParaxialGeometryError: paraxial ray tracing is not supported for this geometry: the system lies outside the scalar folded paraxial domain (piecewise-centered legs joined by plane fold"
@@ -613,10 +613,10 @@
    {
     "configuration": 5,
     "galvo_angle_deg": -5.0,
-    "position_mm": 3.2171190647067566e-14,
+    "position_mm": 3.247188835581754e-14,
     "direction_cosine": 3.219646771412954e-15,
     "rms_spot_same_rays_zemax_mm": 0.019013062776267766,
-    "rms_spot_same_rays_optiland_mm": 0.01901306277626956,
+    "rms_spot_same_rays_optiland_mm": 0.019013062776269365,
     "rays": 331,
     "blocked_zemax": 0,
     "blocked_optiland": 0,
@@ -626,11 +626,11 @@
      -12.18539755948556
     ],
     "chief_optiland_mm": [
-     -0.7538353296672682,
+     -0.7538353296672753,
      -12.185397559485546
     ],
     "ray_radius_worst_difference_mm": 1.4210854715202004e-14,
-    "vertex_worst_difference_mm": 1.0723803890657095e-14,
+    "vertex_worst_difference_mm": 2.133917848757191e-14,
     "rms_wavefront_zemax_waves": 0.08840667669656357,
     "wavefront": {
      "error": "UnsupportedParaxialGeometryError: paraxial ray tracing is not supported for this geometry: the system lies outside the scalar folded paraxial domain (piecewise-centered legs joined by plane fold"
@@ -642,7 +642,7 @@
     "position_mm": 2.5117799165176638e-14,
     "direction_cosine": 3.4416913763379853e-15,
     "rms_spot_same_rays_zemax_mm": 0.017848182168557106,
-    "rms_spot_same_rays_optiland_mm": 0.01784818216855874,
+    "rms_spot_same_rays_optiland_mm": 0.01784818216855877,
     "rays": 331,
     "blocked_zemax": 0,
     "blocked_optiland": 0,
@@ -656,7 +656,7 @@
      -9.76948397560865
     ],
     "ray_radius_worst_difference_mm": 5.329070518200751e-15,
-    "vertex_worst_difference_mm": 2.1316350454299245e-14,
+    "vertex_worst_difference_mm": 2.1316282075801204e-14,
     "rms_wavefront_zemax_waves": 0.08253717290948089,
     "wavefront": {
      "error": "UnsupportedParaxialGeometryError: paraxial ray tracing is not supported for this geometry: the system lies outside the scalar folded paraxial domain (piecewise-centered legs joined by plane fold"
@@ -665,10 +665,10 @@
    {
     "configuration": 7,
     "galvo_angle_deg": -3.0,
-    "position_mm": 2.5673772416977052e-14,
+    "position_mm": 2.4949159465319763e-14,
     "direction_cosine": 3.774758283725532e-15,
     "rms_spot_same_rays_zemax_mm": 0.01692934744794071,
-    "rms_spot_same_rays_optiland_mm": 0.016929347447942215,
+    "rms_spot_same_rays_optiland_mm": 0.016929347447942097,
     "rays": 331,
     "blocked_zemax": 0,
     "blocked_optiland": 0,
@@ -678,11 +678,11 @@
      -7.339481930698704
     ],
     "chief_optiland_mm": [
-     -0.2719857589475261,
-     -7.339481930698695
+     -0.271985758947519,
+     -7.339481930698694
     ],
-    "ray_radius_worst_difference_mm": 3.552713678800501e-15,
-    "vertex_worst_difference_mm": 3.5543752375092946e-14,
+    "ray_radius_worst_difference_mm": 4.440892098500626e-15,
+    "vertex_worst_difference_mm": 3.036672762985592e-14,
     "rms_wavefront_zemax_waves": 0.07801705775314535,
     "wavefront": {
      "error": "UnsupportedParaxialGeometryError: paraxial ray tracing is not supported for this geometry: the system lies outside the scalar folded paraxial domain (piecewise-centered legs joined by plane fold"
@@ -691,10 +691,10 @@
    {
     "configuration": 8,
     "galvo_angle_deg": -2.0,
-    "position_mm": 4.374278717023117e-14,
+    "position_mm": 3.307272212708699e-14,
     "direction_cosine": 3.3306690738754696e-15,
     "rms_spot_same_rays_zemax_mm": 0.01626792919980666,
-    "rms_spot_same_rays_optiland_mm": 0.016267929199808157,
+    "rms_spot_same_rays_optiland_mm": 0.016267929199808052,
     "rays": 331,
     "blocked_zemax": 0,
     "blocked_optiland": 0,
@@ -704,11 +704,11 @@
      -4.898885364551859
     ],
     "chief_optiland_mm": [
-     -0.12096676989503408,
+     -0.12096676989502697,
      -4.898885364551858
     ],
     "ray_radius_worst_difference_mm": 1.7763568394002505e-15,
-    "vertex_worst_difference_mm": 5.3291872024546376e-14,
+    "vertex_worst_difference_mm": 3.197630794415952e-14,
     "rms_wavefront_zemax_waves": 0.07482551499577694,
     "wavefront": {
      "error": "UnsupportedParaxialGeometryError: paraxial ray tracing is not supported for this geometry: the system lies outside the scalar folded paraxial domain (piecewise-centered legs joined by plane fold"
@@ -734,7 +734,7 @@
      -2.451213326489393
     ],
     "ray_radius_worst_difference_mm": 8.881784197001252e-16,
-    "vertex_worst_difference_mm": 2.1316457931123303e-14,
+    "vertex_worst_difference_mm": 2.1316553708871466e-14,
     "rms_wavefront_zemax_waves": 0.0729301419033565,
     "wavefront": {
      "error": "UnsupportedParaxialGeometryError: paraxial ray tracing is not supported for this geometry: the system lies outside the scalar folded paraxial domain (piecewise-centered legs joined by plane fold"
@@ -787,7 +787,7 @@
      2.451213326489393
     ],
     "ray_radius_worst_difference_mm": 8.881784197001252e-16,
-    "vertex_worst_difference_mm": 2.1316457931123303e-14,
+    "vertex_worst_difference_mm": 2.1316553708871466e-14,
     "rms_wavefront_zemax_waves": 0.07293014190632592,
     "wavefront": {
      "error": "UnsupportedParaxialGeometryError: paraxial ray tracing is not supported for this geometry: the system lies outside the scalar folded paraxial domain (piecewise-centered legs joined by plane fold"
@@ -796,10 +796,10 @@
    {
     "configuration": 12,
     "galvo_angle_deg": 2.0,
-    "position_mm": 4.352584022962493e-14,
+    "position_mm": 3.307272212708699e-14,
     "direction_cosine": 3.3306690738754696e-15,
     "rms_spot_same_rays_zemax_mm": 0.016267929199806668,
-    "rms_spot_same_rays_optiland_mm": 0.016267929199808157,
+    "rms_spot_same_rays_optiland_mm": 0.016267929199808073,
     "rays": 331,
     "blocked_zemax": 0,
     "blocked_optiland": 0,
@@ -809,11 +809,11 @@
      4.898885364551859
     ],
     "chief_optiland_mm": [
-     -0.12096676989503408,
+     -0.12096676989502697,
      4.898885364551858
     ],
     "ray_radius_worst_difference_mm": 1.7763568394002505e-15,
-    "vertex_worst_difference_mm": 5.3291872024546376e-14,
+    "vertex_worst_difference_mm": 3.197630794415952e-14,
     "rms_wavefront_zemax_waves": 0.07482551499637632,
     "wavefront": {
      "error": "UnsupportedParaxialGeometryError: paraxial ray tracing is not supported for this geometry: the system lies outside the scalar folded paraxial domain (piecewise-centered legs joined by plane fold"
@@ -822,10 +822,10 @@
    {
     "configuration": 13,
     "galvo_angle_deg": 3.0,
-    "position_mm": 2.5387962962241435e-14,
+    "position_mm": 2.4949159465319763e-14,
     "direction_cosine": 3.774758283725532e-15,
     "rms_spot_same_rays_zemax_mm": 0.01692934744794069,
-    "rms_spot_same_rays_optiland_mm": 0.01692934744794225,
+    "rms_spot_same_rays_optiland_mm": 0.01692934744794218,
     "rays": 331,
     "blocked_zemax": 0,
     "blocked_optiland": 0,
@@ -835,11 +835,11 @@
      7.339481930698704
     ],
     "chief_optiland_mm": [
-     -0.2719857589475261,
-     7.339481930698695
+     -0.271985758947519,
+     7.339481930698694
     ],
-    "ray_radius_worst_difference_mm": 3.552713678800501e-15,
-    "vertex_worst_difference_mm": 3.5543752375092946e-14,
+    "ray_radius_worst_difference_mm": 4.440892098500626e-15,
+    "vertex_worst_difference_mm": 3.036672762985592e-14,
     "rms_wavefront_zemax_waves": 0.07801705775178949,
     "wavefront": {
      "error": "UnsupportedParaxialGeometryError: paraxial ray tracing is not supported for this geometry: the system lies outside the scalar folded paraxial domain (piecewise-centered legs joined by plane fold"
@@ -851,7 +851,7 @@
     "position_mm": 2.3724767266020462e-14,
     "direction_cosine": 3.4416913763379853e-15,
     "rms_spot_same_rays_zemax_mm": 0.017848182168557103,
-    "rms_spot_same_rays_optiland_mm": 0.017848182168558845,
+    "rms_spot_same_rays_optiland_mm": 0.017848182168558848,
     "rays": 331,
     "blocked_zemax": 0,
     "blocked_optiland": 0,
@@ -865,7 +865,7 @@
      9.76948397560865
     ],
     "ray_radius_worst_difference_mm": 5.329070518200751e-15,
-    "vertex_worst_difference_mm": 2.1316350454299245e-14,
+    "vertex_worst_difference_mm": 2.1316282075801204e-14,
     "rms_wavefront_zemax_waves": 0.08253717290940585,
     "wavefront": {
      "error": "UnsupportedParaxialGeometryError: paraxial ray tracing is not supported for this geometry: the system lies outside the scalar folded paraxial domain (piecewise-centered legs joined by plane fold"
@@ -874,10 +874,10 @@
    {
     "configuration": 15,
     "galvo_angle_deg": 5.0,
-    "position_mm": 3.19867565419136e-14,
+    "position_mm": 3.243390730491569e-14,
     "direction_cosine": 3.219646771412954e-15,
     "rms_spot_same_rays_zemax_mm": 0.019013062776267773,
-    "rms_spot_same_rays_optiland_mm": 0.01901306277626968,
+    "rms_spot_same_rays_optiland_mm": 0.01901306277626946,
     "rays": 331,
     "blocked_zemax": 0,
     "blocked_optiland": 0,
@@ -887,11 +887,11 @@
      12.18539755948556
     ],
     "chief_optiland_mm": [
-     -0.7538353296672682,
+     -0.7538353296672753,
      12.185397559485546
     ],
     "ray_radius_worst_difference_mm": 1.4210854715202004e-14,
-    "vertex_worst_difference_mm": 1.0723803890657095e-14,
+    "vertex_worst_difference_mm": 2.133917848757191e-14,
     "rms_wavefront_zemax_waves": 0.08840667669651205,
     "wavefront": {
      "error": "UnsupportedParaxialGeometryError: paraxial ray tracing is not supported for this geometry: the system lies outside the scalar folded paraxial domain (piecewise-centered legs joined by plane fold"
@@ -900,10 +900,10 @@
    {
     "configuration": 16,
     "galvo_angle_deg": 6.0,
-    "position_mm": 4.8130441011776294e-14,
-    "direction_cosine": 2.886579864025407e-15,
+    "position_mm": 4.642856585468682e-14,
+    "direction_cosine": 3.219646771412954e-15,
     "rms_spot_same_rays_zemax_mm": 0.020405192058999117,
-    "rms_spot_same_rays_optiland_mm": 0.02040519205900025,
+    "rms_spot_same_rays_optiland_mm": 0.02040519205900047,
     "rays": 331,
     "blocked_zemax": 0,
     "blocked_optiland": 0,
@@ -914,10 +914,10 @@
     ],
     "chief_optiland_mm": [
      -1.0838643607067766,
-     14.583767008149666
+     14.583767008149662
     ],
     "ray_radius_worst_difference_mm": 2.6645352591003757e-14,
-    "vertex_worst_difference_mm": 2.1651663876675e-14,
+    "vertex_worst_difference_mm": 2.1628042121300946e-14,
     "rms_wavefront_zemax_waves": 0.09562596570562758,
     "wavefront": {
      "error": "UnsupportedParaxialGeometryError: paraxial ray tracing is not supported for this geometry: the system lies outside the scalar folded paraxial domain (piecewise-centered legs joined by plane fold"
@@ -929,7 +929,7 @@
     "position_mm": 4.7370498717110254e-14,
     "direction_cosine": 3.219646771412954e-15,
     "rms_spot_same_rays_zemax_mm": 0.021997602680674633,
-    "rms_spot_same_rays_optiland_mm": 0.02199760268067595,
+    "rms_spot_same_rays_optiland_mm": 0.02199760268067634,
     "rays": 331,
     "blocked_zemax": 0,
     "blocked_optiland": 0,
@@ -942,8 +942,8 @@
      -1.4726012196001221,
      16.961192852027285
     ],
-    "ray_radius_worst_difference_mm": 2.4868995751603507e-14,
-    "vertex_worst_difference_mm": 3.0415463174168164e-14,
+    "ray_radius_worst_difference_mm": 2.1316282072803006e-14,
+    "vertex_worst_difference_mm": 3.0440241790655275e-14,
     "rms_wavefront_zemax_waves": 0.10417933941528326,
     "wavefront": {
      "error": "UnsupportedParaxialGeometryError: paraxial ray tracing is not supported for this geometry: the system lies outside the scalar folded paraxial domain (piecewise-centered legs joined by plane fold"
@@ -955,7 +955,7 @@
     "position_mm": 4.7370498717110254e-14,
     "direction_cosine": 3.219646771412954e-15,
     "rms_spot_same_rays_zemax_mm": 0.021997602680674633,
-    "rms_spot_same_rays_optiland_mm": 0.02199760268067595,
+    "rms_spot_same_rays_optiland_mm": 0.02199760268067634,
     "rays": 331,
     "blocked_zemax": 0,
     "blocked_optiland": 0,
@@ -968,8 +968,8 @@
      -1.4726012196001221,
      16.961192852027285
     ],
-    "ray_radius_worst_difference_mm": 2.4868995751603507e-14,
-    "vertex_worst_difference_mm": 3.0415463174168164e-14,
+    "ray_radius_worst_difference_mm": 2.1316282072803006e-14,
+    "vertex_worst_difference_mm": 3.0440241790655275e-14,
     "rms_wavefront_zemax_waves": 0.10417933941528326,
     "wavefront": {
      "error": "UnsupportedParaxialGeometryError: paraxial ray tracing is not supported for this geometry: the system lies outside the scalar folded paraxial domain (piecewise-centered legs joined by plane fold"
@@ -981,7 +981,7 @@
     "position_mm": 6.401396157071614e-14,
     "direction_cosine": 3.885780586188048e-15,
     "rms_spot_same_rays_zemax_mm": 0.02375611721545622,
-    "rms_spot_same_rays_optiland_mm": 0.023756117215457288,
+    "rms_spot_same_rays_optiland_mm": 0.02375611721545722,
     "rays": 331,
     "blocked_zemax": 0,
     "blocked_optiland": 0,
@@ -995,7 +995,7 @@
      19.314356743790814
     ],
     "ray_radius_worst_difference_mm": 1.4210854715202004e-14,
-    "vertex_worst_difference_mm": 5.4765085859577405e-14,
+    "vertex_worst_difference_mm": 5.477814799674489e-14,
     "rms_wavefront_zemax_waves": 0.11405918292055717,
     "wavefront": {
      "error": "UnsupportedParaxialGeometryError: paraxial ray tracing is not supported for this geometry: the system lies outside the scalar folded paraxial domain (piecewise-centered legs joined by plane fold"
@@ -1134,7 +1134,7 @@
     "rms_wavefront_optiland_opd_waves": 0.07302054231370177,
     "glass_transmission_optiland": 0.9921841642356137,
     "strehl_optiland_fft_over_transmission": 0.8071272488105795,
-    "zernike_worst_difference_waves": 4.633634615054932e-09,
+    "zernike_worst_difference_waves": 4.633634413284907e-09,
     "zemax_largest_zernike_waves": 0.07301962,
     "strehl_zemax_huygens": 0.809,
     "strehl_optiland_fft": 0.8008188747929151,
@@ -1162,7 +1162,7 @@
     "rms_wavefront_optiland_opd_waves": 0.06768553855492636,
     "glass_transmission_optiland": 0.9922204840146852,
     "strehl_optiland_fft_over_transmission": 0.8323297639481341,
-    "zernike_worst_difference_waves": 6.143004156366126e-09,
+    "zernike_worst_difference_waves": 6.143004152502469e-09,
     "zemax_largest_zernike_waves": 0.06763855,
     "strehl_zemax_huygens": 0.836,
     "strehl_optiland_fft": 0.8258546412444463,
@@ -1190,7 +1190,7 @@
     "rms_wavefront_optiland_opd_waves": 0.052249823504126,
     "glass_transmission_optiland": 0.992330537696937,
     "strehl_optiland_fft_over_transmission": 0.8972489912298516,
-    "zernike_worst_difference_waves": 4.872576446490751e-09,
+    "zernike_worst_difference_waves": 4.872576495063008e-09,
     "zemax_largest_zernike_waves": 0.05123929,
     "strehl_zemax_huygens": 0.9,
     "strehl_optiland_fft": 0.890367573915153,
@@ -1218,13 +1218,13 @@
     "rms_wavefront_optiland_opd_waves": 0.0332591654124701,
     "glass_transmission_optiland": 0.9925177217456211,
     "strehl_optiland_fft_over_transmission": 0.9574635924254419,
-    "zernike_worst_difference_waves": 9.041884761841434e-09,
+    "zernike_worst_difference_waves": 9.041884776297694e-09,
     "zemax_largest_zernike_waves": 0.02404175,
     "strehl_zemax_huygens": 0.959,
     "strehl_optiland_fft": 0.9502995834084775,
     "mtf_worst_difference": {
      "tangential": 0.002446189503535423,
-     "sagittal": 0.002305980339885577
+     "sagittal": 0.002305980339885605
     },
     "strehl_optiland_huygens": 0.9514044350740831
    },
@@ -1246,7 +1246,7 @@
     "rms_wavefront_optiland_opd_waves": 0.04945010748995209,
     "glass_transmission_optiland": 0.992788109222957,
     "strehl_optiland_fft_over_transmission": 0.9084754358767152,
-    "zernike_worst_difference_waves": 3.7179844552049047e-09,
+    "zernike_worst_difference_waves": 3.7179844539860243e-09,
     "zemax_largest_zernike_waves": 0.04570869,
     "strehl_zemax_huygens": 0.911,
     "strehl_optiland_fft": 0.9019236102595458,
@@ -1440,7 +1440,14 @@
     "zemax_largest_percent": 2.1343,
     "optiland_largest_percent": 2.10912524163569,
     "optiland_largest_real_x_mm": 13.421855710682886,
-    "optiland_largest_ideal_x_mm": 13.568375463374492
+    "optiland_largest_ideal_x_mm": 13.568375463374492,
+    "at_zemax_points": {
+     "optiland_largest_percent": 2.1342693937523114,
+     "optiland_at_zemax_corner_percent": 2.1342693937523114,
+     "zemax_at_corner_percent": 2.13427,
+     "zemax_corner_field": 7.82613,
+     "optiland_max_field": 11.0
+    }
    }
   },
   "field_curvature": {
@@ -2451,7 +2458,7 @@
     "rms_wavefront_optiland_opd_waves": 0.07302054231157981,
     "glass_transmission_optiland": 0.9921841642356137,
     "strehl_optiland_fft_over_transmission": 0.8071272488173648,
-    "zernike_worst_difference_waves": 4.63264533624632e-09,
+    "zernike_worst_difference_waves": 4.63264507674253e-09,
     "zemax_largest_zernike_waves": 0.07301962,
     "strehl_zemax_huygens": 0.812,
     "strehl_optiland_fft": 0.8008188747996473,
@@ -2479,12 +2486,12 @@
     "rms_wavefront_optiland_opd_waves": 0.0753695837440486,
     "glass_transmission_optiland": 0.9922204840146852,
     "strehl_optiland_fft_over_transmission": 0.7956405267551533,
-    "zernike_worst_difference_waves": 6.163917738716813e-09,
+    "zernike_worst_difference_waves": 6.16391773451196e-09,
     "zemax_largest_zernike_waves": 0.07532748,
     "strehl_zemax_huygens": 0.8,
     "strehl_optiland_fft": 0.7894508285586973,
     "mtf_worst_difference": {
-     "tangential": 0.0022943182058479117,
+     "tangential": 0.002294318205847856,
      "sagittal": 0.0023101678759217537
     },
     "strehl_optiland_huygens": 0.7894419701342159
@@ -2507,7 +2514,7 @@
     "rms_wavefront_optiland_opd_waves": 0.08261115373359036,
     "glass_transmission_optiland": 0.992330537696937,
     "strehl_optiland_fft_over_transmission": 0.7590725563184757,
-    "zernike_worst_difference_waves": 4.969839338168821e-09,
+    "zernike_worst_difference_waves": 4.9698393335270936e-09,
     "zemax_largest_zernike_waves": 0.08198149,
     "strehl_zemax_huygens": 0.765,
     "strehl_optiland_fft": 0.7532508779625015,
@@ -2535,13 +2542,13 @@
     "rms_wavefront_optiland_opd_waves": 0.09512672060396396,
     "glass_transmission_optiland": 0.9925177217456211,
     "strehl_optiland_fft_over_transmission": 0.6928784756611984,
-    "zernike_worst_difference_waves": 9.379464303318558e-09,
+    "zernike_worst_difference_waves": 9.379464310249515e-09,
     "zemax_largest_zernike_waves": 0.09209793,
     "strehl_zemax_huygens": 0.699,
     "strehl_optiland_fft": 0.6876941661098315,
     "mtf_worst_difference": {
      "tangential": 0.0022963140717162656,
-     "sagittal": 0.0025233910234547796
+     "sagittal": 0.0025233910234548906
     },
     "strehl_optiland_huygens": 0.6876253054730583
    },
@@ -2563,7 +2570,7 @@
     "rms_wavefront_optiland_opd_waves": 0.11322720382067011,
     "glass_transmission_optiland": 0.992788109222957,
     "strehl_optiland_fft_over_transmission": 0.5949093025393489,
-    "zernike_worst_difference_waves": 6.182216780170613e-09,
+    "zernike_worst_difference_waves": 6.182216655270523e-09,
     "zemax_largest_zernike_waves": 0.1039145,
     "strehl_zemax_huygens": 0.603,
     "strehl_optiland_fft": 0.5906188816271883,
@@ -2757,7 +2764,14 @@
     "zemax_largest_percent": 2.0594,
     "optiland_largest_percent": 2.0346767159438763,
     "optiland_largest_real_x_mm": 13.428224262506442,
-    "optiland_largest_ideal_x_mm": 13.568375463374492
+    "optiland_largest_ideal_x_mm": 13.568375463374492,
+    "at_zemax_points": {
+     "optiland_largest_percent": 2.059369087731432,
+     "optiland_at_zemax_corner_percent": 2.059369087731432,
+     "zemax_at_corner_percent": 2.05937,
+     "zemax_corner_field": 7.82613,
+     "optiland_max_field": 11.0
+    }
    }
   },
   "field_curvature": {

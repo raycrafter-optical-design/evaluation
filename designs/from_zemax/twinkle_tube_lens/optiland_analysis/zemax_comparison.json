@@ -18,10 +18,10 @@
    {
     "configuration": 2,
     "galvo_angle_deg": -2.0,
-    "position_mm": 1.2817524819297432e-13,
+    "position_mm": 9.975353876257032e-14,
     "direction_cosine": 2.9976021664879227e-15,
     "rms_spot_same_rays_zemax_mm": 0.005909666667492244,
-    "rms_spot_same_rays_optiland_mm": 0.005909666667488309,
+    "rms_spot_same_rays_optiland_mm": 0.005909666667488301,
     "rays": 331,
     "blocked_zemax": 0,
     "blocked_optiland": 0,
@@ -31,11 +31,11 @@
      -18.6478731769033
     ],
     "chief_optiland_mm": [
-     -0.46046657877420205,
+     -0.46046657877417363,
      -18.647873176903282
     ],
-    "ray_radius_worst_difference_mm": 2.1316282072803006e-14,
-    "vertex_worst_difference_mm": 1.2079578999727126e-13,
+    "ray_radius_worst_difference_mm": 2.4868995751603507e-14,
+    "vertex_worst_difference_mm": 8.171746486839744e-14,
     "rms_wavefront_zemax_waves": 0.007338877863935749,
     "wavefront": {
      "error": "UnsupportedParaxialGeometryError: paraxial ray tracing is not supported for this geometry: the system lies outside the scalar folded paraxial domain (piecewise-centered legs joined by plane fold"
@@ -47,7 +47,7 @@
     "position_mm": 5.939842495785719e-14,
     "direction_cosine": 2.9976021664879227e-15,
     "rms_spot_same_rays_zemax_mm": 0.0014741172892320182,
-    "rms_spot_same_rays_optiland_mm": 0.0014741172892291789,
+    "rms_spot_same_rays_optiland_mm": 0.0014741172892291793,
     "rays": 331,
     "blocked_zemax": 0,
     "blocked_optiland": 0,
@@ -61,7 +61,7 @@
      -9.343632000092914
     ],
     "ray_radius_worst_difference_mm": 1.4210854715202004e-14,
-    "vertex_worst_difference_mm": 7.225270831154751e-14,
+    "vertex_worst_difference_mm": 7.225280078056066e-14,
     "rms_wavefront_zemax_waves": 0.0018402804451072136,
     "wavefront": {
      "error": "UnsupportedParaxialGeometryError: paraxial ray tracing is not supported for this geometry: the system lies outside the scalar folded paraxial domain (piecewise-centered legs joined by plane fold"
@@ -127,7 +127,7 @@
     "position_mm": 5.87974208176891e-14,
     "direction_cosine": 2.9976021664879227e-15,
     "rms_spot_same_rays_zemax_mm": 0.001474117289232063,
-    "rms_spot_same_rays_optiland_mm": 0.0014741172892291797,
+    "rms_spot_same_rays_optiland_mm": 0.0014741172892291808,
     "rays": 331,
     "blocked_zemax": 0,
     "blocked_optiland": 0,
@@ -141,7 +141,7 @@
      9.343632000092914
     ],
     "ray_radius_worst_difference_mm": 1.4210854715202004e-14,
-    "vertex_worst_difference_mm": 7.225270831154751e-14,
+    "vertex_worst_difference_mm": 7.225280078056066e-14,
     "rms_wavefront_zemax_waves": 0.0018402804422759406,
     "wavefront": {
      "error": "UnsupportedParaxialGeometryError: paraxial ray tracing is not supported for this geometry: the system lies outside the scalar folded paraxial domain (piecewise-centered legs joined by plane fold"
@@ -150,10 +150,10 @@
    {
     "configuration": 6,
     "galvo_angle_deg": 2.0,
-    "position_mm": 1.2817524819297432e-13,
+    "position_mm": 9.975353876257032e-14,
     "direction_cosine": 2.9976021664879227e-15,
     "rms_spot_same_rays_zemax_mm": 0.005909666667492164,
-    "rms_spot_same_rays_optiland_mm": 0.005909666667488399,
+    "rms_spot_same_rays_optiland_mm": 0.005909666667488387,
     "rays": 331,
     "blocked_zemax": 0,
     "blocked_optiland": 0,
@@ -163,11 +163,11 @@
      18.6478731769033
     ],
     "chief_optiland_mm": [
-     -0.46046657877420205,
+     -0.46046657877417363,
      18.647873176903282
     ],
-    "ray_radius_worst_difference_mm": 2.1316282072803006e-14,
-    "vertex_worst_difference_mm": 1.2079578999727126e-13,
+    "ray_radius_worst_difference_mm": 2.4868995751603507e-14,
+    "vertex_worst_difference_mm": 8.171746486839744e-14,
     "rms_wavefront_zemax_waves": 0.007338877870558428,
     "wavefront": {
      "error": "UnsupportedParaxialGeometryError: paraxial ray tracing is not supported for this geometry: the system lies outside the scalar folded paraxial domain (piecewise-centered legs joined by plane fold"
@@ -210,10 +210,10 @@
    {
     "configuration": 2,
     "galvo_angle_deg": -2.0,
-    "position_mm": 1.283909447380327e-13,
+    "position_mm": 9.99832116216866e-14,
     "direction_cosine": 2.886579864025407e-15,
     "rms_spot_same_rays_zemax_mm": 0.000833279938850347,
-    "rms_spot_same_rays_optiland_mm": 0.0008332799388539943,
+    "rms_spot_same_rays_optiland_mm": 0.0008332799388540556,
     "rays": 331,
     "blocked_zemax": 0,
     "blocked_optiland": 0,
@@ -223,11 +223,11 @@
      -18.69241051458479
     ],
     "chief_optiland_mm": [
-     -0.4615663264674268,
+     -0.46156632646739837,
      -18.692410514584775
     ],
     "ray_radius_worst_difference_mm": 5.329070518200751e-15,
-    "vertex_worst_difference_mm": 1.2079578999727126e-13,
+    "vertex_worst_difference_mm": 8.171746486839744e-14,
     "rms_wavefront_zemax_waves": 0.0010732952931200336,
     "wavefront": {
      "error": "UnsupportedParaxialGeometryError: paraxial ray tracing is not supported for this geometry: the system lies outside the scalar folded paraxial domain (piecewise-centered legs joined by plane fold"
@@ -239,7 +239,7 @@
     "position_mm": 5.904883742358415e-14,
     "direction_cosine": 2.9976021664879227e-15,
     "rms_spot_same_rays_zemax_mm": 0.00022896383637936436,
-    "rms_spot_same_rays_optiland_mm": 0.00022896383638197832,
+    "rms_spot_same_rays_optiland_mm": 0.00022896383638197566,
     "rays": 331,
     "blocked_zemax": 0,
     "blocked_optiland": 0,
@@ -253,7 +253,7 @@
      -9.349195972219214
     ],
     "ray_radius_worst_difference_mm": 1.7763568394002505e-15,
-    "vertex_worst_difference_mm": 7.225270831154751e-14,
+    "vertex_worst_difference_mm": 7.225280078056066e-14,
     "rms_wavefront_zemax_waves": 0.00026612158530282717,
     "wavefront": {
      "error": "UnsupportedParaxialGeometryError: paraxial ray tracing is not supported for this geometry: the system lies outside the scalar folded paraxial domain (piecewise-centered legs joined by plane fold"
@@ -319,7 +319,7 @@
     "position_mm": 5.843107048306182e-14,
     "direction_cosine": 2.9976021664879227e-15,
     "rms_spot_same_rays_zemax_mm": 0.0002289638363793352,
-    "rms_spot_same_rays_optiland_mm": 0.0002289638363819518,
+    "rms_spot_same_rays_optiland_mm": 0.00022896383638194672,
     "rays": 331,
     "blocked_zemax": 0,
     "blocked_optiland": 0,
@@ -333,7 +333,7 @@
      9.349195972219214
     ],
     "ray_radius_worst_difference_mm": 1.7763568394002505e-15,
-    "vertex_worst_difference_mm": 7.225270831154751e-14,
+    "vertex_worst_difference_mm": 7.225280078056066e-14,
     "rms_wavefront_zemax_waves": 0.00026612158298971723,
     "wavefront": {
      "error": "UnsupportedParaxialGeometryError: paraxial ray tracing is not supported for this geometry: the system lies outside the scalar folded paraxial domain (piecewise-centered legs joined by plane fold"
@@ -342,10 +342,10 @@
    {
     "configuration": 6,
     "galvo_angle_deg": 2.0,
-    "position_mm": 1.283909447380327e-13,
+    "position_mm": 9.99832116216866e-14,
     "direction_cosine": 2.886579864025407e-15,
     "rms_spot_same_rays_zemax_mm": 0.0008332799388503878,
-    "rms_spot_same_rays_optiland_mm": 0.0008332799388539266,
+    "rms_spot_same_rays_optiland_mm": 0.0008332799388539589,
     "rays": 331,
     "blocked_zemax": 0,
     "blocked_optiland": 0,
@@ -355,11 +355,11 @@
      18.69241051458479
     ],
     "chief_optiland_mm": [
-     -0.4615663264674268,
+     -0.46156632646739837,
      18.692410514584775
     ],
     "ray_radius_worst_difference_mm": 5.329070518200751e-15,
-    "vertex_worst_difference_mm": 1.2079578999727126e-13,
+    "vertex_worst_difference_mm": 8.171746486839744e-14,
     "rms_wavefront_zemax_waves": 0.00107329529156987,
     "wavefront": {
      "error": "UnsupportedParaxialGeometryError: paraxial ray tracing is not supported for this geometry: the system lies outside the scalar folded paraxial domain (piecewise-centered legs joined by plane fold"
@@ -470,7 +470,7 @@
     "rms_wavefront_optiland_opd_waves": 2.4678387466132563e-05,
     "glass_transmission_optiland": 0.9981719225243282,
     "strehl_optiland_fft_over_transmission": 1.0000008119390935,
-    "zernike_worst_difference_waves": 3.871128524628024e-09,
+    "zernike_worst_difference_waves": 3.871128524560261e-09,
     "zemax_largest_zernike_waves": 1.951e-05,
     "strehl_zemax_huygens": 1.0,
     "strehl_optiland_fft": 0.9981727329791341,
@@ -498,7 +498,7 @@
     "rms_wavefront_optiland_opd_waves": 0.000466275540286003,
     "glass_transmission_optiland": 0.9981731689184211,
     "strehl_optiland_fft_over_transmission": 0.9999918144526055,
-    "zernike_worst_difference_waves": 3.317745556787716e-09,
+    "zernike_worst_difference_waves": 3.317745556909689e-09,
     "zemax_largest_zernike_waves": 0.00046296,
     "strehl_zemax_huygens": 1.0,
     "strehl_optiland_fft": 0.998164998324639,
@@ -526,7 +526,7 @@
     "rms_wavefront_optiland_opd_waves": 0.0018026821642123118,
     "glass_transmission_optiland": 0.9981769097043913,
     "strehl_optiland_fft_over_transmission": 0.999871153358534,
-    "zernike_worst_difference_waves": 4.667772723100631e-09,
+    "zernike_worst_difference_waves": 4.667772722825087e-09,
     "zemax_largest_zernike_waves": 0.00179488,
     "strehl_zemax_huygens": 1.0,
     "strehl_optiland_fft": 0.998048297961987,
@@ -554,7 +554,7 @@
     "rms_wavefront_optiland_opd_waves": 0.00403550137407638,
     "glass_transmission_optiland": 0.9981831496968113,
     "strehl_optiland_fft_over_transmission": 0.9993562829409307,
-    "zernike_worst_difference_waves": 4.363395258229642e-09,
+    "zernike_worst_difference_waves": 4.363395259015688e-09,
     "zemax_largest_zernike_waves": 0.00402007,
     "strehl_zemax_huygens": 0.999,
     "strehl_optiland_fft": 0.997540602175276,
@@ -582,7 +582,7 @@
     "rms_wavefront_optiland_opd_waves": 0.007172660537406097,
     "glass_transmission_optiland": 0.998191896931649,
     "strehl_optiland_fft_over_transmission": 0.9979716046110172,
-    "zernike_worst_difference_waves": 6.96021827258319e-09,
+    "zernike_worst_difference_waves": 6.960218271647587e-09,
     "zemax_largest_zernike_waves": 0.00714655,
     "strehl_zemax_huygens": 0.998,
     "strehl_optiland_fft": 0.9961671690905929,
@@ -776,7 +776,14 @@
     "zemax_largest_percent": 0.314945,
     "optiland_largest_percent": 0.31469430696316825,
     "optiland_largest_real_x_mm": 13.074865423182208,
-    "optiland_largest_ideal_x_mm": 13.095482249340849
+    "optiland_largest_ideal_x_mm": 13.095482249340849,
+    "at_zemax_points": {
+     "optiland_largest_percent": 0.3149457342331508,
+     "optiland_at_zemax_corner_percent": 0.3149457342331508,
+     "zemax_at_corner_percent": 0.314945,
+     "zemax_corner_field": 1.98069,
+     "optiland_max_field": 2.8
+    }
    }
   },
   "field_curvature": {
@@ -1773,7 +1780,7 @@
     "rms_wavefront_optiland_opd_waves": 2.4678387743552306e-05,
     "glass_transmission_optiland": 0.9981719225243282,
     "strehl_optiland_fft_over_transmission": 1.0000008119390964,
-    "zernike_worst_difference_waves": 3.7443619626181595e-09,
+    "zernike_worst_difference_waves": 3.7443619625639494e-09,
     "zemax_largest_zernike_waves": 1.951e-05,
     "strehl_zemax_huygens": 1.0,
     "strehl_optiland_fft": 0.9981727329791371,
@@ -1801,7 +1808,7 @@
     "rms_wavefront_optiland_opd_waves": 6.582948097928716e-05,
     "glass_transmission_optiland": 0.9981731689184211,
     "strehl_optiland_fft_over_transmission": 1.0000001992060354,
-    "zernike_worst_difference_waves": 2.4719343505509605e-09,
+    "zernike_worst_difference_waves": 2.4719343506254994e-09,
     "zemax_largest_zernike_waves": 0.00010907,
     "strehl_zemax_huygens": 1.0,
     "strehl_optiland_fft": 0.9981733677605408,
@@ -1829,7 +1836,7 @@
     "rms_wavefront_optiland_opd_waves": 0.00026076247855242387,
     "glass_transmission_optiland": 0.9981769097043913,
     "strehl_optiland_fft_over_transmission": 0.9999962997416566,
-    "zernike_worst_difference_waves": 5.035650626586158e-09,
+    "zernike_worst_difference_waves": 5.0356506266268156e-09,
     "zemax_largest_zernike_waves": 0.00021808,
     "strehl_zemax_huygens": 1.0,
     "strehl_optiland_fft": 0.998173216191953,
@@ -1857,7 +1864,7 @@
     "rms_wavefront_optiland_opd_waves": 0.0005905145242498732,
     "glass_transmission_optiland": 0.9981831496968113,
     "strehl_optiland_fft_over_transmission": 0.9999829441486364,
-    "zernike_worst_difference_waves": 4.388904912856615e-09,
+    "zernike_worst_difference_waves": 4.388904914355863e-09,
     "zemax_largest_zernike_waves": 0.00047276,
     "strehl_zemax_huygens": 1.0,
     "strehl_optiland_fft": 0.9981661248333764,
@@ -1885,7 +1892,7 @@
     "rms_wavefront_optiland_opd_waves": 0.0010521944909762679,
     "glass_transmission_optiland": 0.998191896931649,
     "strehl_optiland_fft_over_transmission": 0.9999498979408573,
-    "zernike_worst_difference_waves": 7.023624643251399e-09,
+    "zernike_worst_difference_waves": 7.023624643349951e-09,
     "zemax_largest_zernike_waves": 0.00085348,
     "strehl_zemax_huygens": 1.0,
     "strehl_optiland_fft": 0.9981418854621932,
@@ -2079,7 +2086,14 @@
     "zemax_largest_percent": 0.0816,
     "optiland_largest_percent": 0.08153061986556848,
     "optiland_largest_real_x_mm": 13.090140284766692,
-    "optiland_largest_ideal_x_mm": 13.095482249340849
+    "optiland_largest_ideal_x_mm": 13.095482249340849,
+    "at_zemax_points": {
+     "optiland_largest_percent": 0.08159574453193691,
+     "optiland_at_zemax_corner_percent": 0.08159574453193691,
+     "zemax_at_corner_percent": 0.081596,
+     "zemax_corner_field": 1.98069,
+     "optiland_max_field": 2.8
+    }
    }
   },
   "field_curvature": {

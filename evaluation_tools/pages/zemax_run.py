@@ -488,21 +488,28 @@ def distortion_rows(field_systems: list[dict]) -> list[dict]:
     errors = [grid["optiland_error"] for grid in grids if "optiland_error" in grid]
     if errors:
         rows.append(failed("Grid distortion, largest", "fails", f"{errors[0]} (issue 2)"))
-    else:
+    elif all("at_zemax_points" in grid for grid in grids):
+        # Like for like: Optiland's distortion at Zemax's grid points (evaluation #232). A
+        # result from before then has no such number, and no row (``progress.py``).
         grid_row = row(
             "Grid distortion, largest",
             largest(
-                abs(grid["optiland_largest_percent"] - grid["zemax_largest_percent"])
+                abs(
+                    grid["at_zemax_points"]["optiland_largest_percent"]
+                    - grid["zemax_largest_percent"]
+                )
                 for grid in grids
             ),
             tolerances.DISTORTION,
         )
+        cause = ""
         if grid_row["result"] != "match":
-            grid_row["note"] = (
+            cause = (
                 zemax_run_cases.HEIGHTS_AS_DEGREES
                 if heights
                 else zemax_run_cases.grid_distortion_note(field_systems)
             )
+        grid_row["note"] = zemax_run_cases.grid_points_note(grids, cause)
         rows.append(grid_row)
     curvatures = [system["field_curvature"] for system in field_systems]
     as_it_comes = row(

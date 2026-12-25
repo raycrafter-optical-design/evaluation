@@ -151,6 +151,8 @@ evaluation_tools/
     psf_sections.py          RayCrafter's PSF on Zemax's Huygens pixel grid, field by field, for psf_plot.py
     compare_optiland_wavefront.py, compare_optiland_afocal.py   Optiland's wavefront, PSF and
                              MTF, and its plane reference against Zemax's afocal image space
+    optiland_grid_distortion.py  Optiland's grid distortion at Zemax's grid points, the scored grid row
+                             (its own GridDistortion's corner is inside Zemax's; evaluation #232)
   from_raycrafter/         designs made in RayCrafter:
     export_zmx.py            writes the .zmx (or --check)
     export_record.py         ties the .zmx to its .raycrafter; also a pre-commit hook

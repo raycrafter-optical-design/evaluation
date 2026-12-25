@@ -13,7 +13,7 @@
 "route_b": 0.005
 },
 "optiland|from_zemax/SMOD4.5|Field curvature, FieldCurvature as it comes": {
-"delta": 1.7103699677244611e-06,
+"delta": 1.71036662590285e-06,
 "result": "another view",
 "route_b": 0.01
 },
@@ -28,17 +28,17 @@
 "route_b": 0.0001
 },
 "optiland|from_zemax/SMOD4.5|Grid distortion, largest": {
-"delta": 0.025347810382209124,
+"delta": 0.0077876335271231945,
 "result": "partial",
 "route_b": 0.005
 },
 "optiland|from_zemax/SMOD4.5|Largest ray radius on every surface": {
-"delta": 7.638334409421077e-14,
+"delta": 5.5067062021407764e-14,
 "result": "match",
 "route_b": 1e-06
 },
 "optiland|from_zemax/SMOD4.5|MTF, tangential and sagittal, every field": {
-"delta": 0.9502564671180412,
+"delta": 0.9502564671176004,
 "result": "fail",
 "route_b": 0.005
 },
@@ -48,12 +48,12 @@
 "route_b": 0.005
 },
 "optiland|from_zemax/SMOD4.5|Position of every surface": {
-"delta": 2.2737367544323206e-13,
+"delta": 2.3437142008433856e-13,
 "result": "match",
 "route_b": 1e-09
 },
 "optiland|from_zemax/SMOD4.5|RMS spot against field, RmsSpotSizeVsField as it comes": {
-"delta": 24.746016053856934,
+"delta": 24.746016053717955,
 "result": "definition",
 "route_b": 0.1
 },
@@ -73,17 +73,17 @@
 "route_b": 0.1
 },
 "optiland|from_zemax/SMOD4.5|RMS wavefront against field, RmsWavefrontErrorVsField as it comes": {
-"delta": 46.14163751514257,
+"delta": 46.14163751514486,
 "result": "another view",
 "route_b": 0.001
 },
 "optiland|from_zemax/SMOD4.5|RMS wavefront against field, from Optiland's OPD": {
-"delta": 12.00598615725044,
+"delta": 12.005986157252039,
 "result": "fail",
 "route_b": 0.001
 },
 "optiland|from_zemax/SMOD4.5|Ray directions at the image": {
-"delta": 1.0103029524088925e-14,
+"delta": 9.346690088563037e-15,
 "result": "match",
 "route_b": 1e-09
 },
@@ -93,7 +93,7 @@
 "route_b": 1e-06
 },
 "optiland|from_zemax/SMOD4.5|Rays at the image, ray by ray": {
-"delta": 6.21788331869309e-14,
+"delta": 6.217248937900877e-14,
 "result": "match",
 "route_b": 1e-06
 },
@@ -113,17 +113,17 @@
 "route_b": 1e-06
 },
 "optiland|from_zemax/SMOD4.5|Strehl ratio, FFTPSF as it comes": {
-"delta": 0.9413017505124518,
+"delta": 0.941301750512417,
 "result": "another view",
 "route_b": 0.005
 },
 "optiland|from_zemax/SMOD4.5|Strehl ratio, FFTPSF, glass absorption and apodization divided out": {
-"delta": 0.9386671964041677,
+"delta": 0.9386671964040791,
 "result": "fail",
 "route_b": 0.005
 },
 "optiland|from_zemax/SMOD4.5|Zernike coefficients (37 standard)": {
-"delta": 39.56436782149904,
+"delta": 39.56436782150437,
 "result": "fail",
 "route_b": 0.001
 },
@@ -238,8 +238,8 @@
 "route_b": 0.0001
 },
 "optiland|from_zemax/organgrinder_75mm_scan_lens|Grid distortion, largest": {
-"delta": 0.03891301946732639,
-"result": "partial",
+"delta": 1.657889659778533e-06,
+"result": "match",
 "route_b": 0.005
 },
 "optiland|from_zemax/organgrinder_75mm_scan_lens|Largest ray radius on every surface": {
@@ -333,7 +333,7 @@
 "route_b": 0.005
 },
 "optiland|from_zemax/organgrinder_75mm_scan_lens|Zernike coefficients (37 standard)": {
-"delta": 7.543023529077608e-09,
+"delta": 7.5430235422221e-09,
 "result": "match",
 "route_b": 0.001
 },
@@ -368,7 +368,7 @@
 "route_b": 0.0001
 },
 "optiland|from_zemax/paraxial_excitation_chamber|Grid distortion, largest": {
-"delta": 2.51214793389404e-14,
+"delta": 1.8841130319219296e-14,
 "result": "match",
 "route_b": 0.005
 },
@@ -408,7 +408,7 @@
 "route_b": 0.1
 },
 "optiland|from_zemax/paraxial_excitation_chamber|RMS spot through focus, every field": {
-"delta": 0.036562705249054694,
+"delta": 0.0365627052490769,
 "result": "match",
 "route_b": 0.1
 },
@@ -458,7 +458,7 @@
 "route_b": 0.005
 },
 "optiland|from_zemax/paraxial_excitation_chamber|Zernike coefficients (37 standard)": {
-"delta": 4.660349905628056,
+"delta": 4.660349905628055,
 "result": "fail",
 "route_b": 0.001
 },
@@ -573,7 +573,7 @@
 "route_b": 0.005
 },
 "optiland|from_zemax/scan_and_tube_lens_20240508|Field curvature, FieldCurvature as it comes": {
-"delta": 7.330795247540182e-07,
+"delta": 7.330795238765734e-07,
 "result": "another view",
 "route_b": 0.01
 },
@@ -588,17 +588,17 @@
 "route_b": 0.0001
 },
 "optiland|from_zemax/scan_and_tube_lens_20240508|Grid distortion, largest": {
-"delta": 0.08976397412231774,
+"delta": 0.08803813113284276,
 "result": "fail",
 "route_b": 0.005
 },
 "optiland|from_zemax/scan_and_tube_lens_20240508|Largest ray radius on every surface": {
-"delta": 7.993605777301127e-14,
+"delta": 3.614773411153571e-14,
 "result": "match",
 "route_b": 1e-06
 },
 "optiland|from_zemax/scan_and_tube_lens_20240508|MTF, tangential and sagittal, every field": {
-"delta": 0.969491518635683,
+"delta": 0.9694915186368568,
 "result": "fail",
 "route_b": 0.005
 },
@@ -608,12 +608,12 @@
 "route_b": 0.005
 },
 "optiland|from_zemax/scan_and_tube_lens_20240508|Position of every surface": {
-"delta": 1.6077746776921858e-13,
+"delta": 1.2710574864626038e-13,
 "result": "match",
 "route_b": 1e-09
 },
 "optiland|from_zemax/scan_and_tube_lens_20240508|RMS spot against field, RmsSpotSizeVsField as it comes": {
-"delta": 20.117073930308994,
+"delta": 20.117073930354266,
 "result": "definition",
 "route_b": 0.1
 },
@@ -633,17 +633,17 @@
 "route_b": 0.1
 },
 "optiland|from_zemax/scan_and_tube_lens_20240508|RMS wavefront against field, RmsWavefrontErrorVsField as it comes": {
-"delta": 31.00801343552923,
+"delta": 31.008013435521338,
 "result": "another view",
 "route_b": 0.001
 },
 "optiland|from_zemax/scan_and_tube_lens_20240508|RMS wavefront against field, from Optiland's OPD": {
-"delta": 8.434499172615435,
+"delta": 8.434499172615535,
 "result": "fail",
 "route_b": 0.001
 },
 "optiland|from_zemax/scan_and_tube_lens_20240508|Ray directions at the image": {
-"delta": 8.854028621385623e-15,
+"delta": 6.467049118441537e-15,
 "result": "match",
 "route_b": 1e-09
 },
@@ -673,17 +673,17 @@
 "route_b": 1e-06
 },
 "optiland|from_zemax/scan_and_tube_lens_20240508|Strehl ratio, FFTPSF as it comes": {
-"delta": 0.9610654577550909,
+"delta": 0.9610654577554021,
 "result": "another view",
 "route_b": 0.005
 },
 "optiland|from_zemax/scan_and_tube_lens_20240508|Strehl ratio, FFTPSF, glass absorption divided out": {
-"delta": 0.961003126553555,
+"delta": 0.9610031265538701,
 "result": "fail",
 "route_b": 0.005
 },
 "optiland|from_zemax/scan_and_tube_lens_20240508|Zernike coefficients (37 standard)": {
-"delta": 26.491978154400613,
+"delta": 26.49197815440652,
 "result": "fail",
 "route_b": 0.001
 },
@@ -1038,8 +1038,8 @@
 "route_b": 0.0001
 },
 "optiland|from_zemax/twinkle_scan_lens|Grid distortion, largest": {
-"delta": 0.025174758364310268,
-"result": "partial",
+"delta": 3.091226856799523e-05,
+"result": "match",
 "route_b": 0.005
 },
 "optiland|from_zemax/twinkle_scan_lens|Largest ray radius on every surface": {
@@ -1058,7 +1058,7 @@
 "route_b": 0.005
 },
 "optiland|from_zemax/twinkle_scan_lens|Position of every surface": {
-"delta": 5.4765085859577405e-14,
+"delta": 5.477814799674489e-14,
 "result": "match",
 "route_b": 1e-09
 },
@@ -1133,7 +1133,7 @@
 "route_b": 0.005
 },
 "optiland|from_zemax/twinkle_scan_lens|Zernike coefficients (37 standard)": {
-"delta": 9.379464303318558e-09,
+"delta": 9.379464310249515e-09,
 "result": "match",
 "route_b": 0.001
 },
@@ -1163,12 +1163,12 @@
 "route_b": 0.0001
 },
 "optiland|from_zemax/twinkle_tube_lens|Grid distortion, largest": {
-"delta": 0.0002506930368317284,
+"delta": 4.2554680630968456e-06,
 "result": "match",
 "route_b": 0.005
 },
 "optiland|from_zemax/twinkle_tube_lens|Largest ray radius on every surface": {
-"delta": 2.1342560422958623e-14,
+"delta": 2.4868995751603507e-14,
 "result": "match",
 "route_b": 1e-06
 },
@@ -1183,7 +1183,7 @@
 "route_b": 0.005
 },
 "optiland|from_zemax/twinkle_tube_lens|Position of every surface": {
-"delta": 1.2079578999727126e-13,
+"delta": 8.171746486839744e-14,
 "result": "match",
 "route_b": 1e-09
 },
@@ -1228,7 +1228,7 @@
 "route_b": 1e-06
 },
 "optiland|from_zemax/twinkle_tube_lens|Rays at the image, ray by ray": {
-"delta": 1.283909447380327e-13,
+"delta": 9.99832116216866e-14,
 "result": "match",
 "route_b": 1e-06
 },
@@ -1258,7 +1258,7 @@
 "route_b": 0.005
 },
 "optiland|from_zemax/twinkle_tube_lens|Zernike coefficients (37 standard)": {
-"delta": 7.023624643251399e-09,
+"delta": 7.023624643349951e-09,
 "result": "match",
 "route_b": 0.001
 },
