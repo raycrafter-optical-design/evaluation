@@ -13,6 +13,7 @@ from pathlib import Path
 
 import numpy as np
 import pytest
+from test_pupil_overlap import overlap_of_discs
 
 from evaluation_tools.designs import REPO_ROOT
 from evaluation_tools.from_zemax import exact_mtf as module
@@ -21,7 +22,6 @@ from evaluation_tools.from_zemax.exact_mtf import exact_mtf
 from evaluation_tools.from_zemax.pupil_overlap import Polynomials, Pupil
 from evaluation_tools.from_zemax.zemax_light import Opening
 from evaluation_tools.pages import tolerances
-from tests.test_unit.test_pupil_overlap import overlap_of_discs
 
 DESIGNS = REPO_ROOT / "designs/from_raycrafter"
 PARABOLA = DESIGNS / "curved_mirror_parabola_f5/Zemax_reference_output/as_exported/field_+0_deg"

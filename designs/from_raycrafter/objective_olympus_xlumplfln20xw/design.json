@@ -27,6 +27,27 @@
    }
   },
   {
+   "what": "Front face: rim rays, one by one (Fail).",
+   "cause": "At the 2nd and 3rd fields RayCrafter gets 78 and 59 rim rays to the face, Zemax 95 and 85. Every ray that only one of them gets there lies outside the 2.201 mm semi-aperture, which stops it; the rays both get there agree to 2e-6 mm. Why they lose different ones of these is not located.",
+   "name": "rim rays outside the front aperture lost in one program only",
+   "kind": "under investigation",
+   "rows": {
+    "raycrafter": [
+     "Footprint at surface 1 (front face (the lens in the water)): rim rays, one by one"
+    ]
+   }
+  },
+  {
+   "what": "Zemax's settings row (Fail).",
+   "cause": "Zemax aborts its three RMS analyses against field, on rays it cannot trace (<a href=\"https://github.com/raycrafter-optical-design/evaluation/issues/294\">evaluation #294</a>). The row's three warnings are those messages.",
+   "ref": "evaluation #294",
+   "rows": {
+    "raycrafter": [
+     "Zemax reads the aperture, fields, wavelength and afocal setting that were meant"
+    ]
+   }
+  },
+  {
    "what": "Semi-diameters of two surfaces (Fail).",
    "cause": "Zemax's API gave no semi-diameter for them.",
    "name": "Zemax's API gave no semi-diameter",

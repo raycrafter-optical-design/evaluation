@@ -327,21 +327,24 @@ def test_the_galvo_definitions_note_says_how_and_stays_short():
 
 
 # ---- the Zernike terms of collimated light: a plane or a sphere (evaluation #5) ------------------
-def collimated_zernike_rows(sphere_waves: float, plane_waves: float | None) -> list[dict]:
+def collimated_zernike_rows(
+    sphere_waves: float, plane_waves: float | None, defocus_waves: float = 0.077
+) -> list[dict]:
     """The Zernike rows of a design whose light leaves collimated, as ``same_quantities`` stores
     the terms: RayCrafter's Z4 is ``sphere_waves`` from Zemax's own run and ``plane_waves`` from
-    its run with "Afocal Image Space" ticked (None: no such run)."""
+    its run with "Afocal Image Space" ticked (None: no such run). ``defocus_waves`` is
+    RayCrafter's Z4: how far the light is from a plane."""
 
     def entry(difference: float) -> dict:
-        ours = [0.1, 0.0, 0.0, 0.3] + [0.0] * 17
-        zemax = [0.1, 0.0, 0.0, 0.3 - difference] + [0.0] * 17
+        ours = [0.1, 0.0, 0.0, defocus_waves] + [0.0] * 17
+        zemax = [0.1, 0.0, 0.0, defocus_waves + difference] + [0.0] * 17
         return {
             "field": "0 deg",
             "source": "zernike_standard.txt",
             "zemax_waves": zemax,
             "collimated": True,
             "raycrafter_waves": ours,
-            "worst_difference_waves": difference,
+            "worst_difference_waves": abs(difference),
             "worst_term": 4,
         }
 
@@ -378,6 +381,14 @@ def test_collimated_zernike_terms_stay_a_fail_where_the_plane_is_not_the_whole_d
 
 def test_collimated_zernike_terms_stay_a_fail_without_zemaxs_afocal_run():
     rows = collimated_zernike_rows(0.356, None)
+
+    assert [entry["result"] for entry in rows if "Zernike" in entry["label"]] == ["fail"]
+
+
+def test_light_that_comes_to_a_focus_is_not_excused_as_collimated():
+    """RayCrafter took a plane for light Zemax's sphere fits: it matches the afocal run, and is
+    wrong."""
+    rows = collimated_zernike_rows(-39.9, 2e-9, defocus_waves=40.0)
 
     assert [entry["result"] for entry in rows if "Zernike" in entry["label"]] == ["fail"]
 

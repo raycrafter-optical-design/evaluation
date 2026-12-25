@@ -299,6 +299,12 @@ def test_one_surface_s_term_changed_still_fails_with_the_stop_left_out(tmp_path,
     assert sums_row["result"] == "match"
 
 
+def test_two_surfaces_swapped_fail_though_the_sums_agree(tmp_path):
+    write_stop_in_air_run(tmp_path, [0.0] * 7)
+    surfaces_row, sums_row = singlet_rows(tmp_path, [BACK, FRONT])
+    assert surfaces_row["result"] == "fail" and sums_row["result"] == "match"
+
+
 def test_a_flat_stop_with_a_term_that_is_not_zero_is_not_left_out(tmp_path):
     write_stop_in_air_run(tmp_path, [1e-4] + [0.0] * 6)
     surfaces_row, sums_row = singlet_rows(tmp_path, [FRONT, BACK])
