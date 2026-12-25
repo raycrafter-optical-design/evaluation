@@ -752,7 +752,7 @@ On main this raises `ValueError: Surface 1: glass SF5 is not in the GCAT catalog
 
 **Tracked in:** [#47](https://github.com/raycrafter-optical-design/evaluation/issues/47) (the writer).
 
-**Upstream:** not filed.
+**Upstream:** fix planned (decided 2026-12-25): a pull request for the writer, once Zemax has shown how it reads `MODEL`.
 
 **Symptom, reading:** `___BLANK` with nd 1.56, Vd 64.167336, dPgF -0.0009 (`paraxial_excitation_chamber`): Optiland's index is off Zemax's by -1.7e-6 at 587.6 nm, +2.4e-5 at 488 nm and +1.7e-4 at 920 nm. dPgF is not the reason: set to 0, Zemax's index moves by only 2e-6 at 488 nm and 1.5e-5 at 920 nm. At the design's 587 nm it moves rays at the image by 3.3 nm. This is Optiland's model of the dispersion, a difference rather than a bug.
 
@@ -928,7 +928,7 @@ Also: the *Seidel coefficients, sizes* row fails because of the r^4 term (entry 
 
 **Tracked in:** [#118](https://github.com/raycrafter-optical-design/evaluation/issues/118).
 
-**Upstream:** not filed. No existing report found (searched "strehl apodization", "strehl normalization"). Same on main 2dfdd34.
+**Upstream:** will not be filed (decided 2026-12-25): it is a different definition, stated in Optiland's docstring, and RayCrafter computes its own Strehl ratio. No existing report found (searched "strehl apodization", "strehl normalization"). Same on main 2dfdd34.
 
 **File:** `optiland/psf/fft.py`, `FFTPSF._get_normalization`: the peak of a pupil of uniform amplitude, as its docstring says.
 

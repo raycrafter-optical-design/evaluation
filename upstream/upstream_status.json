@@ -1,5 +1,5 @@
 {
- "description": "Where each numbered problem of upstream/optiland_issues_found.md stands, for the page upstream/index.html. status is one of unfiled (draft ready), filed (an upstream issue or PR is open), accepted (a maintainer acknowledged it), merged (an upstream PR fixing it is merged, whether from our report or already there); overview is not a report. The upstream links come from upstream_issues.json. A problem absent here counts as unfiled. An unfiled problem also has found (the date it was first written up), complexity (low, medium, high: the work left to file or fix it) and importance (low, medium, high: how far it can mislead a user), by which the page sorts. Edit here; build_summary.py reads it. name is the problem's short visible name on every page and kind what sort of problem it is (optics: a wrong number; file: reading or writing a Zemax file), both read by evaluation_tools/problem_names.py; upstream, where given, is the upstream issue the pages name it by (else the first issue in upstream_issues.json).",
+ "description": "Where each numbered problem of upstream/optiland_issues_found.md stands, for the page upstream/index.html. status is one of planned (we have decided to fix it and are preparing a pull request), declined (we have decided not to file it; note says why), unfiled (draft ready), filed (an upstream issue or PR is open), accepted (a maintainer acknowledged it), merged (an upstream PR fixing it is merged, whether from our report or already there); overview is not a report. The upstream links come from upstream_issues.json. A problem absent here counts as unfiled. An unfiled problem also has found (the date it was first written up), complexity (low, medium, high: the work left to file or fix it) and importance (low, medium, high: how far it can mislead a user), by which the page sorts. Edit here; build_summary.py reads it. name is the problem's short visible name on every page and kind what sort of problem it is (optics: a wrong number; file: reading or writing a Zemax file), both read by evaluation_tools/problem_names.py; upstream, where given, is the upstream issue the pages name it by (else the first issue in upstream_issues.json).",
  "statuses": {
   "1": {
    "status": "merged",
@@ -50,8 +50,8 @@
    "kind": "optics"
   },
   "9": {
-   "status": "unfiled",
-   "note": "Draft ready; the evaluation issue says not to file yet.",
+   "status": "declined",
+   "note": "Decided 2026-12-25: RayCrafter draws its own systems, and we have no small example to report.",
    "found": "2026-11-25",
    "complexity": "high",
    "importance": "low",
@@ -59,8 +59,8 @@
    "kind": "optics"
   },
   "10": {
-   "status": "unfiled",
-   "note": "Draft ready; the evaluation issue says not to file yet.",
+   "status": "declined",
+   "note": "Decided 2026-12-25: RayCrafter draws its own systems, and we have no small example to report.",
    "found": "2026-11-25",
    "complexity": "high",
    "importance": "low",
@@ -68,8 +68,8 @@
    "kind": "optics"
   },
   "11": {
-   "status": "unfiled",
-   "note": "Draft ready (found in RayCrafter, 2026-11-29).",
+   "status": "planned",
+   "note": "We are preparing a pull request: public properties for the data a glass has, and a Python warning in place of the printed one.",
    "found": "2026-11-29",
    "complexity": "medium",
    "importance": "low",
@@ -89,8 +89,8 @@
    "kind": "file"
   },
   "14": {
-   "status": "unfiled",
-   "note": "Draft ready.",
+   "status": "declined",
+   "note": "Decided 2026-12-25: Optiland leaves semi-diameters automatic on purpose. RayCrafter writes the fixed ones itself.",
    "found": "2026-12-01",
    "complexity": "low",
    "importance": "low",
@@ -218,8 +218,8 @@
    "kind": "optics"
   },
   "31": {
-   "status": "unfiled",
-   "note": "Draft ready; the write side is not yet checked in Zemax.",
+   "status": "planned",
+   "note": "We will send a pull request so that a model glass is written as Zemax writes it, with the glass's own numbers. First, Zemax is asked how it reads Optiland's MODEL line. RayCrafter corrects the line in its own exports.",
    "found": "2026-12-02",
    "complexity": "medium",
    "importance": "low",
@@ -269,8 +269,8 @@
    "kind": "file"
   },
   "37": {
-   "status": "unfiled",
-   "note": "Draft ready; related #1252 (warn on skipped keywords).",
+   "status": "declined",
+   "note": "Decided 2026-12-25: it moves the image by 0.0001 mm in the one design that has such a solve.",
    "found": "2026-12-04",
    "complexity": "high",
    "importance": "low",
@@ -353,8 +353,8 @@
    "kind": "file"
   },
   "47": {
-   "status": "unfiled",
-   "note": "",
+   "status": "declined",
+   "note": "Decided 2026-12-25: a different definition, not a mistake. Optiland compares with a perfect lens in an evenly lit beam; Zemax and RayCrafter with a perfect lens in the same beam, so a perfect lens always scores 1.",
    "found": "2026-12-05",
    "complexity": "medium",
    "importance": "low",
@@ -431,8 +431,8 @@
    "kind": "optics"
   },
   "56": {
-   "status": "unfiled",
-   "note": "Draft ready in evaluation #202; its diff must be made again on the current master. No duplicate found 2026-12-25. Confirmed in Zemax; RayCrafter reads coordinate breaks itself.",
+   "status": "planned",
+   "note": "We are preparing a pull request. Confirmed in Zemax. RayCrafter reads coordinate breaks itself.",
    "found": "2026-12-16",
    "complexity": "low",
    "importance": "high",

@@ -1,12 +1,12 @@
 /* Reorders the unfiled rows of upstream/index.html by the menu above the table. Rows at other
-   statuses stay where they are, below. Ties go to the other rating, then to the newest. */
+   statuses stay where they are, above and below. Ties go to the other rating, then to the newest. */
 (function () {
   var menu = document.getElementById("sort-unfiled");
   var rows = Array.prototype.slice.call(document.querySelectorAll("tr[data-sortable]"));
   if (!menu || !rows.length) { return; }
 
   var body = rows[0].parentNode;
-  var firstOtherRow = body.querySelector("tr:not([data-sortable])");
+  var firstRowAfter = rows[rows.length - 1].nextElementSibling;
 
   // Missing values sort last: an empty date is "oldest", a missing rank is given as `missing`.
   function rank(row, key, missing) { return Number(row.dataset[key]) || missing; }
@@ -26,7 +26,7 @@
 
   function apply() {
     rows.slice().sort(orders[menu.value]).forEach(function (row) {
-      body.insertBefore(row, firstOtherRow);
+      body.insertBefore(row, firstRowAfter);
     });
   }
 

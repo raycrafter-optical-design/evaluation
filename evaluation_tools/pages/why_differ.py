@@ -31,6 +31,7 @@ from evaluation_tools.pages import severity
 
 NO_CAUSE = "none"  # failure_causes.NONE (not imported: failure_causes imports pages.rows)
 REPORTED_STATUSES = ("filed", "accepted", "merged")
+NOT_TO_BE_FILED = "declined"  # we decided not to report it, so it stays as it is
 FIXABLE_KINDS = ("optics", "file", "under investigation")
 TOOL_NAMES = {"optiland": "Optiland", "raycrafter": "RayCrafter", "surrogate": "Surrogate"}
 
@@ -147,7 +148,10 @@ def residual(records: list[dict], tool: str) -> Residual:
     unfiled = [
         p
         for p in failing
-        if tool != "raycrafter" and problem_names.is_problem(p.issue) and p not in reported
+        if tool != "raycrafter"
+        and problem_names.is_problem(p.issue)
+        and p not in reported
+        and problem_names.status_of(p.issue) != NOT_TO_BE_FILED
     ]
     return Residual(
         fails,

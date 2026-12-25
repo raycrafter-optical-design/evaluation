@@ -196,10 +196,12 @@ details.more summary { color: var(--muted, inherit); font: 500 14px/1.4 var(--fo
 /* Summary graphs on the landing page */
 .progress img { width: 100%; height: auto; display: block; }
 .progress .pair figure { margin: 0; }
-/* Status chips of the upstream issues page: unfiled, filed, accepted, merged */
+/* Status chips of the upstream issues page: planned, unfiled, filed, accepted, merged, declined */
 .sort-menu { display: flex; flex-wrap: wrap; align-items: center; gap: .5rem; font-size: 14.5px; }
 .sort-menu[hidden] { display: none; }
 .sort-menu select { font: inherit; color: var(--ink); background: var(--surface); border: 1px solid var(--rule); border-radius: 4px; padding: .3rem .5rem; }
+.chip.planned { color: var(--accent); background: var(--code-bg); font-weight: 600; }
+.chip.declined { color: var(--ink); background: var(--code-bg); }
 .chip.unfiled { color: var(--bad); background: var(--bad-bg); }
 .chip.filed { color: var(--warn); background: var(--warn-bg); }
 .chip.accepted { color: var(--accent); background: var(--code-bg); }

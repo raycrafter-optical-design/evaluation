@@ -51,7 +51,7 @@ def problems() -> dict[str, dict]:
 
     ``tracked`` is the number of the evaluation issue that tracks it ("" if none), ``links``
     its upstream links, ``upstream`` the upstream issue to name it by ("" if none is filed) and
-    ``status`` where it stands upstream (unfiled, filed, accepted, merged; unfiled if
+    ``status`` where it stands upstream (``pages/upstream_page.STATUSES``; unfiled if
     ``upstream_status.json`` does not list it).
     """
     markdown = (UPSTREAM / "optiland_issues_found.md").read_text(encoding="utf-8")
