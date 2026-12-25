@@ -4,6 +4,7 @@ files, and its three checks on made-up Zemax output. No Zemax is run; a person r
 import csv
 import json
 import re
+from types import SimpleNamespace
 
 import pytest
 from raycrafter.core.zmx_configurations import read_configurations, with_configuration
@@ -15,6 +16,7 @@ from evaluation_tools.from_zemax.configuration_import import (
     FROM_ZEMAX,
     OUTPUT,
     ZERO_BASED_IN_ZOS_API,
+    applied_value,
     check_design,
     pickups_of,
     raycrafter_numbers,
@@ -244,6 +246,19 @@ def test_zemaxs_own_saved_copy_is_read_as_zemax_reports_it(design):
     if not (output / "saved_by_zemax.zmx").exists():
         pytest.skip("Zemax has not been run on this design")
     assert saved_copy_check(FROM_ZEMAX / design / f"{design}.zmx", output)["pass"]
+
+
+def test_an_object_at_infinity_is_the_editors_1e10():
+    """Zemax's lens data have it at infinity (null in the run) where the editor's row says 1e10.
+    A null at any other surface is a value Zemax's output does not say, and still fails."""
+    surfaces = [{"thickness_mm": None}, {"thickness_mm": None}]
+    row = SimpleNamespace(operand="THIC", first_number=0)
+    assert applied_value(row, {"surfaces": surfaces}) == 1e10
+    row.first_number = 1
+    assert applied_value(row, {"surfaces": surfaces}) is None
+    surfaces[0]["thickness_mm"] = 250.0
+    row.first_number = 0
+    assert applied_value(row, {"surfaces": surfaces}) == 250.0
 
 
 def test_a_return_lens_that_does_not_follow_fails_the_double_pass():

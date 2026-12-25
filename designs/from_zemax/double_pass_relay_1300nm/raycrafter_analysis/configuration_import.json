@@ -122,8 +122,8 @@
    "configuration": 1,
    "row": "THIC 0",
    "raycrafter_reads": 10000000000.0,
-   "zemax_holds": null,
-   "pass": false
+   "zemax_holds": 10000000000.0,
+   "pass": true
   },
   {
    "configuration": 1,
@@ -325,8 +325,8 @@
    "configuration": 2,
    "row": "THIC 0",
    "raycrafter_reads": 10000000000.0,
-   "zemax_holds": null,
-   "pass": false
+   "zemax_holds": 10000000000.0,
+   "pass": true
   },
   {
    "configuration": 2,
@@ -509,7 +509,7 @@
     "effective_focal_length_mm": 1570.3867043705711,
     "chief_x_mm": 0.0,
     "chief_y_mm": 1.4104929159107684e-14,
-    "rms_spot_mm": 1.4342532025061692
+    "rms_spot_mm": 1.4342532025061874
    },
    "zemax": {
     "field_x_deg": 0.0,
@@ -522,7 +522,7 @@
     "rms_spot_mm": 1.4342532025008323
    },
    "chief_ray_difference_mm": 1.4104929159107684e-14,
-   "rms_spot_difference_mm": 5.3368420793731275e-12,
+   "rms_spot_difference_mm": 5.35504973697698e-12,
    "focal_length_difference": 7.772227306190871e-12,
    "checks": {
     "fields": true,
@@ -543,9 +543,9 @@
     "wavelength_um": 1.3,
     "entrance_pupil_diameter_mm": 3.0,
     "effective_focal_length_mm": 1722.5315973828126,
-    "chief_x_mm": -1.727355634690139e-30,
+    "chief_x_mm": -1.7273556346901402e-30,
     "chief_y_mm": -1.4104929159107684e-14,
-    "rms_spot_mm": 1.3815428214412488
+    "rms_spot_mm": 1.3815428214412762
    },
    "zemax": {
     "field_x_deg": 0.0,
@@ -558,7 +558,7 @@
     "rms_spot_mm": 1.38154282144161
    },
    "chief_ray_difference_mm": 1.4104929159107684e-14,
-   "rms_spot_difference_mm": 3.610445276081009e-13,
+   "rms_spot_difference_mm": 3.3373304120232206e-13,
    "focal_length_difference": 4.3720582709738665e-13,
    "checks": {
     "fields": true,
@@ -1230,7 +1230,7 @@
   "pass": true
  },
  "pass": {
-  "rows_as_applied": false,
+  "rows_as_applied": true,
   "numbers": true,
   "saved_copy": true
  }
