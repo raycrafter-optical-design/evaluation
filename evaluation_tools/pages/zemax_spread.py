@@ -25,7 +25,7 @@ from pathlib import Path
 from typing import Any
 
 from evaluation_tools.pages import tolerances, zemax_pop_section
-from evaluation_tools.pages.rows import DETAIL_MARK, join_notes
+from evaluation_tools.pages.rows import DETAIL_MARK, join_notes, with_detail
 from evaluation_tools.zemax_spread import band_position, strehl_numbers, strehl_spread
 
 MTF_LIMIT = tolerances.MTF.partial
@@ -209,12 +209,13 @@ def strehl_note(summary: dict) -> str:
     "Zemax against itself")."""
     if summary["strehl_over"]:
         return (
-            f"Zemax's own Strehl numbers differ by more than the scale S ({STREHL_LIMIT:g}) at "
+            f"Zemax's own Strehl numbers differ by more than S ({STREHL_LIMIT:g}) at "
             f"{', '.join(f['label'] for f in summary['strehl_over'])}: see Zemax against itself"
         )
-    return (
+    return with_detail(
+        "",
         "Zemax's own Strehl numbers agree with each other at every field (within "
-        f"{STREHL_LIMIT:g}), so a difference here is not Zemax's own spread"
+        f"{STREHL_LIMIT:g}), so a difference here is not Zemax's own spread",
     )
 
 
