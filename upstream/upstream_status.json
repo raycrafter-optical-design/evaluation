@@ -336,7 +336,7 @@
   },
   "45": {
    "status": "unfiled",
-   "note": "Issue drafted 2026-12-25 (no PR), waiting for its second reading; no duplicate found.",
+   "note": "Issue ready in evaluation #119 (no PR); no duplicate found 2026-12-25.",
    "found": "2026-12-05",
    "complexity": "high",
    "importance": "medium",
@@ -396,7 +396,7 @@
   },
   "52": {
    "status": "unfiled",
-   "note": "Issue drafted 2026-12-25 (no PR until the maintainer agrees), waiting for its second reading; no duplicate found. No scored row; RayCrafter's import works around it (raycrafter #557).",
+   "note": "Issue ready in evaluation #259 (no PR until the maintainer agrees); no duplicate found 2026-12-25. No scored row; RayCrafter's import works around it (raycrafter #557).",
    "found": "2026-12-23",
    "complexity": "low",
    "importance": "medium",
