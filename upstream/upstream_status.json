@@ -219,10 +219,10 @@
   },
   "31": {
    "status": "planned",
-   "note": "We will send a pull request so that a model glass is written as Zemax writes it, with the glass's own numbers. First, Zemax is asked how it reads Optiland's MODEL line. RayCrafter corrects the line in its own exports.",
+   "note": "Issue and pull request drafted, waiting to be checked and filed. Today the file holds the index at the primary wavelength, so it reads back as a different glass. RayCrafter corrects the line in its own exports.",
    "found": "2026-12-02",
-   "complexity": "medium",
-   "importance": "low",
+   "complexity": "low",
+   "importance": "medium",
    "name": "model glass dispersion",
    "kind": "file"
   },
@@ -312,7 +312,7 @@
   },
   "42": {
    "status": "unfiled",
-   "note": "A comment on optiland#1264 (the same rule on aspheres, where the maintainer wants rays to travel back) is drafted in evaluation #87.",
+   "note": "A comment on optiland#1264 (the same rule on aspheres, where the maintainer wants rays to travel back) is ready in evaluation #87.",
    "found": "2026-12-04",
    "complexity": "low",
    "importance": "high",
@@ -336,7 +336,7 @@
   },
   "45": {
    "status": "unfiled",
-   "note": "",
+   "note": "Issue ready in evaluation #119 (no PR); no duplicate found 2026-12-25.",
    "found": "2026-12-05",
    "complexity": "high",
    "importance": "medium",
@@ -396,7 +396,7 @@
   },
   "52": {
    "status": "unfiled",
-   "note": "Draft ready, next to be filed; no duplicate found 2026-12-23. No scored row; RayCrafter's import works around it (raycrafter #557).",
+   "note": "Issue ready in evaluation #259 (no PR until the maintainer agrees); no duplicate found 2026-12-25. No scored row; RayCrafter's import works around it (raycrafter #557).",
    "found": "2026-12-23",
    "complexity": "low",
    "importance": "medium",
