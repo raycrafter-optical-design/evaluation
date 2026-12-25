@@ -1,6 +1,7 @@
 {
  "description": "The causes of rows that differ from Zemax that are not Optiland problems (those are named in upstream/upstream_status.json): a RayCrafter or evaluation issue, by its reference. name is the short name every page shows, followed by the reference; kind is one of optics (a wrong number, or none where Zemax gives one), file (reading or writing a Zemax file), definition (the two programs, or the comparison, measure it differently), zemax (Zemax's own shortcut, sampling or disagreement), under investigation (the issue is the open investigation). Read by evaluation_tools/problem_names.py; a design's not_working entries name the rows each explains (failure_causes.py).",
  "causes": {
+  "evaluation #5": {"name": "wavefront of nearly collimated light: from a plane in RayCrafter, from a sphere about the image in Zemax", "kind": "definition"},
   "evaluation #26": {"name": "black box: no reader outside Zemax", "kind": "file"},
   "evaluation #72": {"name": "Zemax's RMS operand counts stopped rays", "kind": "zemax"},
   "evaluation #86": {"name": "Zemax's FFT MTF where the pupil mapping is uneven", "kind": "zemax"},
