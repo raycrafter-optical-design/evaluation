@@ -15,7 +15,7 @@
   "evaluation #260": {"name": "MTF waiting for a Zemax run with a (finer) Huygens MTF (run on 2026-12-24; kept so that older commits score)", "kind": "definition"},
   "evaluation #263": {"name": "Zemax's FFT MTF: linear pupil mapping", "kind": "zemax"},
   "evaluation #264": {"name": "Zemax's Huygens and FFT MTFs apart on a curved image met off its normal", "kind": "zemax"},
-  "evaluation #265": {"name": "MTF of mirror telescopes", "kind": "under investigation"},
+  "evaluation #265": {"name": "Zemax's MTF of a mirror telescope is off the one worked out from its own rays", "kind": "zemax"},
   "evaluation #266": {"name": "MTF behind an ideal lens that is the stop", "kind": "under investigation"},
   "evaluation #267": {"name": "optical path through an ideal lens off axis (found: raycrafter #510; kept so that older commits score)", "kind": "definition"},
   "evaluation #268": {"name": "RMS spot at one field of US08964096-2 (found: raycrafter #568; kept so that older commits score)", "kind": "optics"},

@@ -149,10 +149,10 @@
   "0.646": "RayCrafter's MTF at 100 cycles/mm on the axis (Bench.mtf); the row gives the worst difference only"
  },
  "curved_mirror_sphere_f5": {
-  "0.435": "per cent: how far Zemax's FFT MTF frequency axis falls short (evaluation #265), a finding, not a number of this design",
-  "0.0065": "the MTF row with RayCrafter's curve put on Zemax's frequency axis (evaluation #265); no analysis file holds it, the number is in #265's handoff",
   "0.948": "the transfer of Zemax's own rays at 0.5 degrees, tangential, 1 cycle/mm, worked out for evaluation #253 (Zemax's own rays_at_image.csv fitted in the pupil and integrated over it); no analysis file holds it",
-  "0.935": "Zemax's Geometric MTF as its geometric_mtf.txt prints it at that frequency, beside the transfer of its own rays (evaluation #256) (0.9345 at 0.5 degrees, tangential, 1 cycle/mm)"
+  "0.935": "Zemax's Geometric MTF as its geometric_mtf.txt prints it at that frequency, beside the transfer of its own rays (evaluation #256) (0.9345 at 0.5 degrees, tangential, 1 cycle/mm)",
+  "0.0051": "Zemax's plotted FFT MTF against the MTF worked out for evaluation #265 from Zemax's own rays and OPD (its independent review of 2026-12-25); no analysis file holds it",
+  "0.0049": "Zemax's plotted FFT MTF against the MTF worked out for evaluation #265 from Zemax's own rays and OPD (its independent review of 2026-12-25); no analysis file holds it"
  },
  "oap_built_90deg": {
   "0.078": "Zemax's Geometric MTF at 1 degree, sagittal, 3 cycles/mm (geometric_mtf.txt), beside the transfer of its own rays (evaluation #256)",
@@ -185,5 +185,19 @@
  "fold_periscope": {
   "17.8": "cycles/mm, the frequency the pass rule of raycrafter #581 reads",
   "0.711": "the share of the light the rim passes, from the review of evaluation #266 (zemax_analyses.md)"
+ },
+ "hubble_original": {
+  "0.0088": "Zemax's Huygens MTF against the MTF worked out for evaluation #265 from Zemax's own rays and OPD (its independent review of 2026-12-25); no analysis file holds it",
+  "0.0076": "Zemax's Huygens MTF against the MTF worked out for evaluation #265 from Zemax's own rays and OPD (its independent review of 2026-12-25); no analysis file holds it"
+ },
+ "newtonian_200mm_f5": {
+  "0.0068": "Zemax's Huygens MTF against the MTF worked out for evaluation #265 from Zemax's own rays and OPD (its independent review of 2026-12-25); no analysis file holds it",
+  "0.0043": "Zemax's Huygens MTF against the MTF worked out for evaluation #265 from Zemax's own rays and OPD (its independent review of 2026-12-25); no analysis file holds it",
+  "0.0076": "Zemax's Huygens MTF against the MTF worked out for evaluation #265 from Zemax's own rays and OPD (its independent review of 2026-12-25); no analysis file holds it"
+ },
+ "newtonian_200mm_f5_spider_45deg": {
+  "0.0068": "Zemax's Huygens MTF against the MTF worked out for evaluation #265 from Zemax's own rays and OPD (its independent review of 2026-12-25); no analysis file holds it",
+  "0.0043": "Zemax's Huygens MTF against the MTF worked out for evaluation #265 from Zemax's own rays and OPD (its independent review of 2026-12-25); no analysis file holds it",
+  "0.0076": "Zemax's Huygens MTF against the MTF worked out for evaluation #265 from Zemax's own rays and OPD (its independent review of 2026-12-25); no analysis file holds it"
  }
 }
