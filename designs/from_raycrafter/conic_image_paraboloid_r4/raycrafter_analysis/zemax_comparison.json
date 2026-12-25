@@ -1,8 +1,8 @@
 {
  "versions": {
   "optiland": "0.7.1",
-  "raycrafter": "0.1.8.dev157+g4b8f893d3",
-  "raycrafter_commit": "4b8f893d3efebf16b9f9e11fe5c0a6691e859d26",
+  "raycrafter": "0.1.8.dev206+g082c8a17a",
+  "raycrafter_commit": "082c8a17afcaaea64d67e82adabcbb1c01ae417e",
   "zospy": "2.2.0",
   "opticstudio": "24.1.3"
  },
@@ -314,9 +314,9 @@
      "why": "table only 1.20 times finer"
     },
     "huygens": {
-     "tangential": 0.002304295224029307,
+     "tangential": 0.0023042952240279746,
      "frequencies_compared": 100,
-     "sagittal": 0.0023056076259997393,
+     "sagittal": 0.0023056076260004055,
      "cutoff_per_mm": {
       "zemax": 170.0262356036803,
       "raycrafter": 170.1758704680065
@@ -330,7 +330,7 @@
      "sagittal": 0.003915470574446744
     },
     "outside_zemax_range": {
-     "tangential": 0.00035779927671354683,
+     "tangential": 0.00035779927671358847,
      "sagittal": 0.00035937750778811117
     },
     "zemax_two_methods": {
@@ -338,21 +338,25 @@
       "frequency_per_mm": 42.14046822742475,
       "zemax_fft": 0.5351839441412723,
       "zemax_huygens": 0.5390994147157191,
-      "raycrafter": 0.5373017836459302,
+      "raycrafter": 0.5373017836459307,
       "gap": 0.003915470574446744
      },
      "sagittal": {
       "frequency_per_mm": 42.14046822742475,
       "zemax_fft": 0.5351839441412723,
       "zemax_huygens": 0.5390994147157191,
-      "raycrafter": 0.5373021995766388,
+      "raycrafter": 0.537302199576638,
       "gap": 0.003915470574446744
      }
     },
+    "exact": {
+     "not_computed": "the image surface is not flat",
+     "refused_by": "curved image"
+    },
     "geometric": {
-     "tangential": 0.23778321048760725,
+     "tangential": 0.23778321048760756,
      "frequencies_compared": 100,
-     "sagittal": 0.2377826690925875,
+     "sagittal": 0.2377826690925868,
      "cutoff_per_mm": {
       "zemax": 167.7471175203936,
       "raycrafter": 170.1758704680065
@@ -372,9 +376,9 @@
      "why": "table only 1.20 times finer"
     },
     "huygens": {
-     "tangential": 0.002304295224029307,
+     "tangential": 0.0023042952240279746,
      "frequencies_compared": 100,
-     "sagittal": 0.0023056076259997393,
+     "sagittal": 0.0023056076260004055,
      "cutoff_per_mm": {
       "zemax": 170.0262356036803,
       "raycrafter": 170.1758704680065
@@ -388,7 +392,7 @@
      "sagittal": 0.003915470574446744
     },
     "outside_zemax_range": {
-     "tangential": 0.00035779927671354683,
+     "tangential": 0.00035779927671358847,
      "sagittal": 0.00035937750778811117
     },
     "zemax_two_methods": {
@@ -396,21 +400,25 @@
       "frequency_per_mm": 42.14046822742475,
       "zemax_fft": 0.5351839441412723,
       "zemax_huygens": 0.5390994147157191,
-      "raycrafter": 0.5373017836459302,
+      "raycrafter": 0.5373017836459307,
       "gap": 0.003915470574446744
      },
      "sagittal": {
       "frequency_per_mm": 42.14046822742475,
       "zemax_fft": 0.5351839441412723,
       "zemax_huygens": 0.5390994147157191,
-      "raycrafter": 0.5373021995766388,
+      "raycrafter": 0.537302199576638,
       "gap": 0.003915470574446744
      }
     },
+    "exact": {
+     "not_computed": "the image surface is not flat",
+     "refused_by": "curved image"
+    },
     "geometric": {
-     "tangential": 0.23778321048760725,
+     "tangential": 0.23778321048760756,
      "frequencies_compared": 100,
-     "sagittal": 0.2377826690925875,
+     "sagittal": 0.2377826690925868,
      "cutoff_per_mm": {
       "zemax": 167.7471175203936,
       "raycrafter": 170.1758704680065
@@ -418,7 +426,7 @@
     }
    },
    "geometric_mtf": {
-    "tangential": 0.0019230402392357885,
+    "tangential": 0.0019230402392357892,
     "frequencies_compared": 85,
     "sagittal": 0.001923039850214147
    }
@@ -632,9 +640,9 @@
    "pupil_mapping_residual": 0.004465344040261337,
    "pupil_density_spread": 1.035310018076993,
    "mtf": {
-    "tangential": 0.0009214367503818932,
+    "tangential": 0.000921436750382823,
     "frequencies_compared": 100,
-    "sagittal": 0.005414456060149064,
+    "sagittal": 0.005414456060155559,
     "cutoff_per_mm": {
      "zemax": 169.3390919001822,
      "raycrafter": 171.1635930116235
@@ -644,9 +652,9 @@
      "why": "table only 1.20 times finer"
     },
     "huygens": {
-     "tangential": 0.3631312786885278,
+     "tangential": 0.3631312786885261,
      "frequencies_compared": 100,
-     "sagittal": 0.22839111570734444,
+     "sagittal": 0.22839111570733817,
      "cutoff_per_mm": {
       "zemax": 170.2533856179424,
       "raycrafter": 171.1635930116235
@@ -661,36 +669,40 @@
      "sagittal": 0.23303399214043752
     },
     "outside_zemax_range": {
-     "tangential": 0.0009214367503818932,
-     "sagittal": 0.00299478611048966
+     "tangential": 0.000921436750382823,
+     "sagittal": 0.0029947861104945416
     },
     "zemax_two_methods": {
      "tangential": {
       "frequency_per_mm": 18.662207357859533,
       "zemax_fft": 0.6758653810992676,
       "zemax_huygens": 0.3127711705685619,
-      "raycrafter": 0.6758205966151049,
+      "raycrafter": 0.6758205966151034,
       "gap": 0.36309421053070573
      },
      "sagittal": {
       "frequency_per_mm": 27.692307692307693,
       "zemax_fft": 0.09989662324417786,
       "zemax_huygens": 0.3329306153846154,
-      "raycrafter": 0.10487456812378304,
+      "raycrafter": 0.10487456812378929,
       "gap": 0.23303399214043752
      }
     },
+    "exact": {
+     "not_computed": "the image surface is not flat",
+     "refused_by": "curved image"
+    },
     "geometric": {
-     "tangential": 0.15442304423432007,
+     "tangential": 0.15442304423432085,
      "frequencies_compared": 100,
-     "sagittal": 0.12446157733351887,
+     "sagittal": 0.12446157733352556,
      "cutoff_not_comparable": "Zemax's curve fades into noise well before its cutoff (an aberrated pupil)"
     }
    },
    "all_wavelengths_mtf": {
-    "tangential": 0.0009214367503818932,
+    "tangential": 0.000921436750382823,
     "frequencies_compared": 100,
-    "sagittal": 0.005414456060149064,
+    "sagittal": 0.005414456060155559,
     "cutoff_per_mm": {
      "zemax": 169.3390919001822,
      "raycrafter": 171.1635930116235
@@ -700,9 +712,9 @@
      "why": "table only 1.20 times finer"
     },
     "huygens": {
-     "tangential": 0.3631312786885278,
+     "tangential": 0.3631312786885261,
      "frequencies_compared": 100,
-     "sagittal": 0.22839111570734444,
+     "sagittal": 0.22839111570733817,
      "cutoff_per_mm": {
       "zemax": 170.2533856179424,
       "raycrafter": 171.1635930116235
@@ -717,36 +729,40 @@
      "sagittal": 0.23303399214043752
     },
     "outside_zemax_range": {
-     "tangential": 0.0009214367503818932,
-     "sagittal": 0.00299478611048966
+     "tangential": 0.000921436750382823,
+     "sagittal": 0.0029947861104945416
     },
     "zemax_two_methods": {
      "tangential": {
       "frequency_per_mm": 18.662207357859533,
       "zemax_fft": 0.6758653810992676,
       "zemax_huygens": 0.3127711705685619,
-      "raycrafter": 0.6758205966151049,
+      "raycrafter": 0.6758205966151034,
       "gap": 0.36309421053070573
      },
      "sagittal": {
       "frequency_per_mm": 27.692307692307693,
       "zemax_fft": 0.09989662324417786,
       "zemax_huygens": 0.3329306153846154,
-      "raycrafter": 0.10487456812378304,
+      "raycrafter": 0.10487456812378929,
       "gap": 0.23303399214043752
      }
     },
+    "exact": {
+     "not_computed": "the image surface is not flat",
+     "refused_by": "curved image"
+    },
     "geometric": {
-     "tangential": 0.15442304423432007,
+     "tangential": 0.15442304423432085,
      "frequencies_compared": 100,
-     "sagittal": 0.12446157733351887,
+     "sagittal": 0.12446157733352556,
      "cutoff_not_comparable": "Zemax's curve fades into noise well before its cutoff (an aberrated pupil)"
     }
    },
    "geometric_mtf": {
-    "tangential": 0.014948693576090799,
+    "tangential": 0.014948693576090855,
     "frequencies_compared": 85,
-    "sagittal": 0.01226991620182815
+    "sagittal": 0.012269916201828154
    }
   },
   {
@@ -955,9 +971,9 @@
    "pupil_mapping_residual": 0.008853208156397068,
    "pupil_density_spread": 1.0717630881302784,
    "mtf": {
-    "tangential": 0.009802746653893246,
+    "tangential": 0.009802746653893163,
     "frequencies_compared": 100,
-    "sagittal": 0.01434028068249138,
+    "sagittal": 0.014340280682481193,
     "cutoff_per_mm": {
      "zemax": 170.74829202538376,
      "raycrafter": 174.11138661997265
@@ -967,9 +983,9 @@
      "why": "table only 1.20 times finer"
     },
     "huygens": {
-     "tangential": 0.3643771971575201,
+     "tangential": 0.36437719715751987,
      "frequencies_compared": 100,
-     "sagittal": 0.28306925364817204,
+     "sagittal": 0.2830692536481815,
      "cutoff_per_mm": {
       "zemax": 171.59290722610828,
       "raycrafter": 174.11138661997265
@@ -984,36 +1000,40 @@
      "sagittal": 0.2984747775275485
     },
     "outside_zemax_range": {
-     "tangential": 0.006757120225980712,
-     "sagittal": 0.0066145778827140095
+     "tangential": 0.006757120225981364,
+     "sagittal": 0.0066145778827076535
     },
     "zemax_two_methods": {
      "tangential": {
       "frequency_per_mm": 4.214046822742475,
       "zemax_fft": 0.5948483604574974,
       "zemax_huygens": 0.20236641137123748,
-      "raycrafter": 0.5854583757009548,
+      "raycrafter": 0.585458375700954,
       "gap": 0.39248194908626
      },
      "sagittal": {
       "frequency_per_mm": 8.42809364548495,
       "zemax_fft": 0.04403449671994322,
       "zemax_huygens": 0.3425092742474917,
-      "raycrafter": 0.06308927033938058,
+      "raycrafter": 0.06308927033937103,
       "gap": 0.2984747775275485
      }
     },
+    "exact": {
+     "not_computed": "the image surface is not flat",
+     "refused_by": "curved image"
+    },
     "geometric": {
-     "tangential": 0.05227405129691437,
+     "tangential": 0.05227405129691576,
      "frequencies_compared": 100,
-     "sagittal": 0.03865813878011067,
+     "sagittal": 0.03865813878011666,
      "cutoff_not_comparable": "Zemax's curve fades into noise well before its cutoff (an aberrated pupil)"
     }
    },
    "all_wavelengths_mtf": {
-    "tangential": 0.009802746653893246,
+    "tangential": 0.009802746653893163,
     "frequencies_compared": 100,
-    "sagittal": 0.01434028068249138,
+    "sagittal": 0.014340280682481193,
     "cutoff_per_mm": {
      "zemax": 170.74829202538376,
      "raycrafter": 174.11138661997265
@@ -1023,9 +1043,9 @@
      "why": "table only 1.20 times finer"
     },
     "huygens": {
-     "tangential": 0.3643771971575201,
+     "tangential": 0.36437719715751987,
      "frequencies_compared": 100,
-     "sagittal": 0.28306925364817204,
+     "sagittal": 0.2830692536481815,
      "cutoff_per_mm": {
       "zemax": 171.59290722610828,
       "raycrafter": 174.11138661997265
@@ -1040,36 +1060,40 @@
      "sagittal": 0.2984747775275485
     },
     "outside_zemax_range": {
-     "tangential": 0.006757120225980712,
-     "sagittal": 0.0066145778827140095
+     "tangential": 0.006757120225981364,
+     "sagittal": 0.0066145778827076535
     },
     "zemax_two_methods": {
      "tangential": {
       "frequency_per_mm": 4.214046822742475,
       "zemax_fft": 0.5948483604574974,
       "zemax_huygens": 0.20236641137123748,
-      "raycrafter": 0.5854583757009548,
+      "raycrafter": 0.585458375700954,
       "gap": 0.39248194908626
      },
      "sagittal": {
       "frequency_per_mm": 8.42809364548495,
       "zemax_fft": 0.04403449671994322,
       "zemax_huygens": 0.3425092742474917,
-      "raycrafter": 0.06308927033938058,
+      "raycrafter": 0.06308927033937103,
       "gap": 0.2984747775275485
      }
     },
+    "exact": {
+     "not_computed": "the image surface is not flat",
+     "refused_by": "curved image"
+    },
     "geometric": {
-     "tangential": 0.05227405129691437,
+     "tangential": 0.05227405129691576,
      "frequencies_compared": 100,
-     "sagittal": 0.03865813878011067,
+     "sagittal": 0.03865813878011666,
      "cutoff_not_comparable": "Zemax's curve fades into noise well before its cutoff (an aberrated pupil)"
     }
    },
    "geometric_mtf": {
-    "tangential": 0.08468028637700281,
+    "tangential": 0.08468028637700264,
     "frequencies_compared": 24,
-    "sagittal": 0.03948562186090864
+    "sagittal": 0.03948562186090863
    }
   }
  ],

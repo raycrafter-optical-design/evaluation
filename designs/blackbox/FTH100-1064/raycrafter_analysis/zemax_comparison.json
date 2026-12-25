@@ -1,8 +1,8 @@
 {
  "versions": {
   "optiland": "0.7.1",
-  "raycrafter": "0.1.8.dev157+g4b8f893d3",
-  "raycrafter_commit": "4b8f893d3efebf16b9f9e11fe5c0a6691e859d26"
+  "raycrafter": "0.1.8.dev206+g082c8a17a",
+  "raycrafter_commit": "082c8a17afcaaea64d67e82adabcbb1c01ae417e"
  },
  "raycrafter_branch": "dev (not the release on PyPI)",
  "surrogate": {
@@ -67,8 +67,17 @@
      "why": "table only 1.67 times finer"
     },
     "mtf_worst_difference": {
-     "tangential": 0.0029034455888948263,
-     "sagittal": 0.002904748631660292
+     "tangential": 0.0029034455888949373,
+     "sagittal": 0.0029047486316607363
+    },
+    "exact_mtf_worst_difference": {
+     "slope_miss_of_limit": 4.597444618235581e-06,
+     "ripples_per_step": 0.006344830506085177,
+     "converged_to": 1.535745488084883e-06,
+     "every_ray_the_same": 3.907106468206689e-05,
+     "tangential": 6.018496940485285e-06,
+     "sagittal": 7.3141469525417335e-06,
+     "zemax_fft": 0.002902468751385001
     },
     "strehl": {
      "zemax": 0.959,
@@ -110,8 +119,17 @@
      "why": "table only 1.67 times finer"
     },
     "mtf_worst_difference": {
-     "tangential": 0.003620892405340026,
-     "sagittal": 0.002101534656800186
+     "tangential": 0.003620892405339693,
+     "sagittal": 0.002101534656799353
+    },
+    "exact_mtf_worst_difference": {
+     "slope_miss_of_limit": 4.28402713340443e-05,
+     "ripples_per_step": 0.027060765960422103,
+     "converged_to": 1.310355252942541e-06,
+     "every_ray_the_same": 0.0001474237531061129,
+     "tangential": 1.5713275129947135e-05,
+     "sagittal": 1.407013685611469e-05,
+     "zemax_fft": 0.0036278348051294595
     },
     "strehl": {
      "zemax": 0.882,
@@ -171,8 +189,12 @@
      "why": "table only 1.67 times finer"
     },
     "mtf_worst_difference": {
-     "tangential": 0.005281821544206061,
-     "sagittal": 0.0020942027934612306
+     "tangential": 0.0052818215442064775,
+     "sagittal": 0.002094202793458899
+    },
+    "exact_mtf_worst_difference": {
+     "not_computed": "Zemax could not trace 73 of its 331 rays there",
+     "refused_by": "rays lost"
     },
     "strehl": {
      "zemax": 0.699,

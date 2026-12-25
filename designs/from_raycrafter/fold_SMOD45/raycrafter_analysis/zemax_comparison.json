@@ -1,8 +1,8 @@
 {
  "versions": {
   "optiland": "0.7.1",
-  "raycrafter": "0.1.8.dev157+g4b8f893d3",
-  "raycrafter_commit": "4b8f893d3efebf16b9f9e11fe5c0a6691e859d26",
+  "raycrafter": "0.1.8.dev206+g082c8a17a",
+  "raycrafter_commit": "082c8a17afcaaea64d67e82adabcbb1c01ae417e",
   "zospy": "2.2.0",
   "opticstudio": "24.1.3"
  },
@@ -514,17 +514,17 @@
    "pupil_mapping_residual": 0.0675786151554408,
    "pupil_density_spread": 2.601582666967672,
    "mtf": {
-    "tangential": 0.06990220338086395,
+    "tangential": 0.06990220338086339,
     "frequencies_compared": 93,
-    "sagittal": 0.06990011588633749,
+    "sagittal": 0.06990011588633693,
     "zemax_curve": {
      "read": "plotted series",
      "why": "table only 0.94 times finer"
     },
     "huygens": {
-     "tangential": 0.0798410977651478,
+     "tangential": 0.07984109776514836,
      "frequencies_compared": 93,
-     "sagittal": 0.07984318525966583,
+     "sagittal": 0.07984318525966638,
      "zemax_curve": {
       "read": "plotted series",
       "why": "table only 2.34 times finer"
@@ -535,38 +535,42 @@
      "sagittal": 0.1497478633839412
     },
     "outside_zemax_range": {
-     "tangential": 0.008452748081192785,
-     "sagittal": 0.008454737572528959
+     "tangential": 0.008452748081193007,
+     "sagittal": 0.008454737572528792
     },
     "zemax_two_methods": {
      "tangential": {
       "frequency_per_mm": 313.7123745819398,
       "zemax_fft": 0.7318189981076153,
       "zemax_huygens": 0.582071134723669,
-      "raycrafter": 0.6619168222480252,
+      "raycrafter": 0.6619168222480257,
       "gap": 0.1497478633839463
      },
      "sagittal": {
       "frequency_per_mm": 313.7123745819398,
       "zemax_fft": 0.731818998107637,
       "zemax_huygens": 0.5820711347236958,
-      "raycrafter": 0.6619188924140051,
+      "raycrafter": 0.6619188924140057,
       "gap": 0.1497478633839412
      }
+    },
+    "exact": {
+     "not_computed": "counting every ray the same moves the MTF by 0.0842, more than the match limit 0.005",
+     "refused_by": "the weight decides"
     }
    },
    "all_wavelengths_mtf": {
-    "tangential": 0.06990220338086395,
+    "tangential": 0.06990220338086339,
     "frequencies_compared": 93,
-    "sagittal": 0.06990011588633749,
+    "sagittal": 0.06990011588633693,
     "zemax_curve": {
      "read": "plotted series",
      "why": "table only 0.94 times finer"
     },
     "huygens": {
-     "tangential": 0.0798410977651478,
+     "tangential": 0.07984109776514836,
      "frequencies_compared": 93,
-     "sagittal": 0.07984318525966583,
+     "sagittal": 0.07984318525966638,
      "zemax_curve": {
       "read": "plotted series",
       "why": "table only 2.34 times finer"
@@ -577,24 +581,28 @@
      "sagittal": 0.1497478633839412
     },
     "outside_zemax_range": {
-     "tangential": 0.008452748081192785,
-     "sagittal": 0.008454737572528959
+     "tangential": 0.008452748081193007,
+     "sagittal": 0.008454737572528792
     },
     "zemax_two_methods": {
      "tangential": {
       "frequency_per_mm": 313.7123745819398,
       "zemax_fft": 0.7318189981076153,
       "zemax_huygens": 0.582071134723669,
-      "raycrafter": 0.6619168222480252,
+      "raycrafter": 0.6619168222480257,
       "gap": 0.1497478633839463
      },
      "sagittal": {
       "frequency_per_mm": 313.7123745819398,
       "zemax_fft": 0.731818998107637,
       "zemax_huygens": 0.5820711347236958,
-      "raycrafter": 0.6619188924140051,
+      "raycrafter": 0.6619188924140057,
       "gap": 0.1497478633839412
      }
+    },
+    "exact": {
+     "not_computed": "counting every ray the same moves the MTF by 0.0842, more than the match limit 0.005",
+     "refused_by": "the weight decides"
     }
    }
   },
@@ -824,17 +832,17 @@
    "pupil_mapping_residual": 0.069575389636762,
    "pupil_density_spread": 2.6242808624490737,
    "mtf": {
-    "tangential": 0.07042904030247477,
+    "tangential": 0.07042904030247543,
     "frequencies_compared": 93,
-    "sagittal": 0.07129038189677184,
+    "sagittal": 0.07129038189677128,
     "zemax_curve": {
      "read": "plotted series",
      "why": "table only 0.94 times finer"
     },
     "huygens": {
-     "tangential": 0.07908024194015517,
+     "tangential": 0.07908024194015661,
      "frequencies_compared": 93,
-     "sagittal": 0.08086987354456832,
+     "sagittal": 0.08086987354456898,
      "zemax_curve": {
       "read": "plotted series",
       "why": "table only 2.34 times finer"
@@ -845,38 +853,42 @@
      "sagittal": 0.15195660800401978
     },
     "outside_zemax_range": {
-     "tangential": 0.007766195262100983,
-     "sagittal": 0.008422435055954303
+     "tangential": 0.007766195262101205,
+     "sagittal": 0.00842243505595433
     },
     "zemax_two_methods": {
      "tangential": {
       "frequency_per_mm": 280.9364548494983,
       "zemax_fft": 0.7284530893401959,
       "zemax_huygens": 0.5792874768559195,
-      "raycrafter": 0.658182649102352,
+      "raycrafter": 0.6581826491023521,
       "gap": 0.1491656124842764
      },
      "sagittal": {
       "frequency_per_mm": 294.98327759197326,
       "zemax_fft": 0.7262956919722696,
       "zemax_huygens": 0.5743390839682498,
-      "raycrafter": 0.6551414712351767,
+      "raycrafter": 0.6551414712351774,
       "gap": 0.15195660800401978
      }
+    },
+    "exact": {
+     "not_computed": "the design has an ideal lens, and off its axis the phase Zemax adds there does not fit its own rays (raycrafter #510)",
+     "refused_by": "ideal lens"
     }
    },
    "all_wavelengths_mtf": {
-    "tangential": 0.07042904030247477,
+    "tangential": 0.07042904030247543,
     "frequencies_compared": 93,
-    "sagittal": 0.07129038189677184,
+    "sagittal": 0.07129038189677128,
     "zemax_curve": {
      "read": "plotted series",
      "why": "table only 0.94 times finer"
     },
     "huygens": {
-     "tangential": 0.07908024194015517,
+     "tangential": 0.07908024194015661,
      "frequencies_compared": 93,
-     "sagittal": 0.08086987354456832,
+     "sagittal": 0.08086987354456898,
      "zemax_curve": {
       "read": "plotted series",
       "why": "table only 2.34 times finer"
@@ -887,24 +899,28 @@
      "sagittal": 0.15195660800401978
     },
     "outside_zemax_range": {
-     "tangential": 0.007766195262100983,
-     "sagittal": 0.008422435055954303
+     "tangential": 0.007766195262101205,
+     "sagittal": 0.00842243505595433
     },
     "zemax_two_methods": {
      "tangential": {
       "frequency_per_mm": 280.9364548494983,
       "zemax_fft": 0.7284530893401959,
       "zemax_huygens": 0.5792874768559195,
-      "raycrafter": 0.658182649102352,
+      "raycrafter": 0.6581826491023521,
       "gap": 0.1491656124842764
      },
      "sagittal": {
       "frequency_per_mm": 294.98327759197326,
       "zemax_fft": 0.7262956919722696,
       "zemax_huygens": 0.5743390839682498,
-      "raycrafter": 0.6551414712351767,
+      "raycrafter": 0.6551414712351774,
       "gap": 0.15195660800401978
      }
+    },
+    "exact": {
+     "not_computed": "the design has an ideal lens, and off its axis the phase Zemax adds there does not fit its own rays (raycrafter #510)",
+     "refused_by": "ideal lens"
     }
    }
   },
@@ -1134,17 +1150,17 @@
    "pupil_mapping_residual": 0.07334479776041182,
    "pupil_density_spread": 2.664094219498325,
    "mtf": {
-    "tangential": 0.07198921022707017,
+    "tangential": 0.07198921022707094,
     "frequencies_compared": 93,
-    "sagittal": 0.07057875006072278,
+    "sagittal": 0.0705787500607239,
     "zemax_curve": {
      "read": "plotted series",
      "why": "table only 0.94 times finer"
     },
     "huygens": {
-     "tangential": 0.07807886122640606,
+     "tangential": 0.0780788612264054,
      "frequencies_compared": 93,
-     "sagittal": 0.0833706710714408,
+     "sagittal": 0.0833706710714397,
      "zemax_curve": {
       "read": "plotted series",
       "why": "table only 2.34 times finer"
@@ -1155,38 +1171,42 @@
      "sagittal": 0.15309849415781018
     },
     "outside_zemax_range": {
-     "tangential": 0.0049828130733620135,
-     "sagittal": 0.009753406504164591
+     "tangential": 0.004982813073361708,
+     "sagittal": 0.009753406504164147
     },
     "zemax_two_methods": {
      "tangential": {
       "frequency_per_mm": 243.47826086956522,
       "zemax_fft": 0.7213586008352586,
       "zemax_huygens": 0.5722795697562904,
-      "raycrafter": 0.6498109450224552,
+      "raycrafter": 0.6498109450224548,
       "gap": 0.14907903107896825
      },
      "sagittal": {
       "frequency_per_mm": 262.2073578595318,
       "zemax_fft": 0.7205653114184882,
       "zemax_huygens": 0.567466817260678,
-      "raycrafter": 0.650414162487367,
+      "raycrafter": 0.6504141624873657,
       "gap": 0.15309849415781018
      }
+    },
+    "exact": {
+     "not_computed": "the design has an ideal lens, and off its axis the phase Zemax adds there does not fit its own rays (raycrafter #510)",
+     "refused_by": "ideal lens"
     }
    },
    "all_wavelengths_mtf": {
-    "tangential": 0.07198921022707017,
+    "tangential": 0.07198921022707094,
     "frequencies_compared": 93,
-    "sagittal": 0.07057875006072278,
+    "sagittal": 0.0705787500607239,
     "zemax_curve": {
      "read": "plotted series",
      "why": "table only 0.94 times finer"
     },
     "huygens": {
-     "tangential": 0.07807886122640606,
+     "tangential": 0.0780788612264054,
      "frequencies_compared": 93,
-     "sagittal": 0.0833706710714408,
+     "sagittal": 0.0833706710714397,
      "zemax_curve": {
       "read": "plotted series",
       "why": "table only 2.34 times finer"
@@ -1197,24 +1217,28 @@
      "sagittal": 0.15309849415781018
     },
     "outside_zemax_range": {
-     "tangential": 0.0049828130733620135,
-     "sagittal": 0.009753406504164591
+     "tangential": 0.004982813073361708,
+     "sagittal": 0.009753406504164147
     },
     "zemax_two_methods": {
      "tangential": {
       "frequency_per_mm": 243.47826086956522,
       "zemax_fft": 0.7213586008352586,
       "zemax_huygens": 0.5722795697562904,
-      "raycrafter": 0.6498109450224552,
+      "raycrafter": 0.6498109450224548,
       "gap": 0.14907903107896825
      },
      "sagittal": {
       "frequency_per_mm": 262.2073578595318,
       "zemax_fft": 0.7205653114184882,
       "zemax_huygens": 0.567466817260678,
-      "raycrafter": 0.650414162487367,
+      "raycrafter": 0.6504141624873657,
       "gap": 0.15309849415781018
      }
+    },
+    "exact": {
+     "not_computed": "the design has an ideal lens, and off its axis the phase Zemax adds there does not fit its own rays (raycrafter #510)",
+     "refused_by": "ideal lens"
     }
    }
   },
@@ -1444,17 +1468,17 @@
    "pupil_mapping_residual": 0.07510931663228995,
    "pupil_density_spread": 2.6827257913107756,
    "mtf": {
-    "tangential": 0.07302449180896453,
+    "tangential": 0.07302449180896475,
     "frequencies_compared": 93,
-    "sagittal": 0.06980901172810283,
+    "sagittal": 0.06980901172810083,
     "zemax_curve": {
      "read": "plotted series",
      "why": "table only 0.94 times finer"
     },
     "huygens": {
-     "tangential": 0.07805520511176278,
+     "tangential": 0.07805520511176312,
      "frequencies_compared": 93,
-     "sagittal": 0.0854592749580364,
+     "sagittal": 0.08545927495803796,
      "zemax_curve": {
       "read": "plotted series",
       "why": "table only 2.34 times finer"
@@ -1465,38 +1489,42 @@
      "sagittal": 0.1539910480310025
     },
     "outside_zemax_range": {
-     "tangential": 0.003732635047083238,
-     "sagittal": 0.010448902532601584
+     "tangential": 0.003732635047083488,
+     "sagittal": 0.010448902532602278
     },
     "zemax_two_methods": {
      "tangential": {
       "frequency_per_mm": 229.4314381270903,
       "zemax_fft": 0.7178416709799748,
       "zemax_huygens": 0.5679660003642777,
-      "raycrafter": 0.6453060105166135,
+      "raycrafter": 0.6453060105166143,
       "gap": 0.14987567061569707
      },
      "sagittal": {
       "frequency_per_mm": 248.16053511705684,
       "zemax_fft": 0.7178837627576099,
       "zemax_huygens": 0.5638927147266074,
-      "raycrafter": 0.6485892681404721,
+      "raycrafter": 0.648589268140474,
       "gap": 0.1539910480310025
      }
+    },
+    "exact": {
+     "not_computed": "the design has an ideal lens, and off its axis the phase Zemax adds there does not fit its own rays (raycrafter #510)",
+     "refused_by": "ideal lens"
     }
    },
    "all_wavelengths_mtf": {
-    "tangential": 0.07302449180896453,
+    "tangential": 0.07302449180896475,
     "frequencies_compared": 93,
-    "sagittal": 0.06980901172810283,
+    "sagittal": 0.06980901172810083,
     "zemax_curve": {
      "read": "plotted series",
      "why": "table only 0.94 times finer"
     },
     "huygens": {
-     "tangential": 0.07805520511176278,
+     "tangential": 0.07805520511176312,
      "frequencies_compared": 93,
-     "sagittal": 0.0854592749580364,
+     "sagittal": 0.08545927495803796,
      "zemax_curve": {
       "read": "plotted series",
       "why": "table only 2.34 times finer"
@@ -1507,24 +1535,28 @@
      "sagittal": 0.1539910480310025
     },
     "outside_zemax_range": {
-     "tangential": 0.003732635047083238,
-     "sagittal": 0.010448902532601584
+     "tangential": 0.003732635047083488,
+     "sagittal": 0.010448902532602278
     },
     "zemax_two_methods": {
      "tangential": {
       "frequency_per_mm": 229.4314381270903,
       "zemax_fft": 0.7178416709799748,
       "zemax_huygens": 0.5679660003642777,
-      "raycrafter": 0.6453060105166135,
+      "raycrafter": 0.6453060105166143,
       "gap": 0.14987567061569707
      },
      "sagittal": {
       "frequency_per_mm": 248.16053511705684,
       "zemax_fft": 0.7178837627576099,
       "zemax_huygens": 0.5638927147266074,
-      "raycrafter": 0.6485892681404721,
+      "raycrafter": 0.648589268140474,
       "gap": 0.1539910480310025
      }
+    },
+    "exact": {
+     "not_computed": "the design has an ideal lens, and off its axis the phase Zemax adds there does not fit its own rays (raycrafter #510)",
+     "refused_by": "ideal lens"
     }
    }
   },
@@ -1754,17 +1786,17 @@
    "pupil_mapping_residual": 0.09219051380145898,
    "pupil_density_spread": 2.8831304331619085,
    "mtf": {
-    "tangential": 0.08587416345389531,
+    "tangential": 0.08587416345389598,
     "frequencies_compared": 93,
-    "sagittal": 0.055820022340712816,
+    "sagittal": 0.05582002234070971,
     "zemax_curve": {
      "read": "plotted series",
      "why": "table only 0.94 times finer"
     },
     "huygens": {
-     "tangential": 0.08989315476107851,
+     "tangential": 0.08989315476107917,
      "frequencies_compared": 93,
-     "sagittal": 0.12487687562340316,
+     "sagittal": 0.12487687562340805,
      "zemax_curve": {
       "read": "plotted series",
       "why": "table only 2.34 times finer"
@@ -1775,38 +1807,42 @@
      "sagittal": 0.17230953452042008
     },
     "outside_zemax_range": {
-     "tangential": 0.03590194910177244,
-     "sagittal": 0.051289185556331884
+     "tangential": 0.03590194910177241,
+     "sagittal": 0.051289185556336436
     },
     "zemax_two_methods": {
      "tangential": {
       "frequency_per_mm": 163.87959866220734,
       "zemax_fft": 0.6596069294280232,
       "zemax_huygens": 0.48770764884224554,
-      "raycrafter": 0.5752290907320669,
+      "raycrafter": 0.5752290907320659,
       "gap": 0.1718992805857777
      },
      "sagittal": {
       "frequency_per_mm": 173.24414715719064,
       "zemax_fft": 0.6644372013813679,
       "zemax_huygens": 0.4921276668609478,
-      "raycrafter": 0.6125508398991713,
+      "raycrafter": 0.6125508398991758,
       "gap": 0.17230953452042008
      }
+    },
+    "exact": {
+     "not_computed": "the design has an ideal lens, and off its axis the phase Zemax adds there does not fit its own rays (raycrafter #510)",
+     "refused_by": "ideal lens"
     }
    },
    "all_wavelengths_mtf": {
-    "tangential": 0.08587416345389531,
+    "tangential": 0.08587416345389598,
     "frequencies_compared": 93,
-    "sagittal": 0.055820022340712816,
+    "sagittal": 0.05582002234070971,
     "zemax_curve": {
      "read": "plotted series",
      "why": "table only 0.94 times finer"
     },
     "huygens": {
-     "tangential": 0.08989315476107851,
+     "tangential": 0.08989315476107917,
      "frequencies_compared": 93,
-     "sagittal": 0.12487687562340316,
+     "sagittal": 0.12487687562340805,
      "zemax_curve": {
       "read": "plotted series",
       "why": "table only 2.34 times finer"
@@ -1817,24 +1853,28 @@
      "sagittal": 0.17230953452042008
     },
     "outside_zemax_range": {
-     "tangential": 0.03590194910177244,
-     "sagittal": 0.051289185556331884
+     "tangential": 0.03590194910177241,
+     "sagittal": 0.051289185556336436
     },
     "zemax_two_methods": {
      "tangential": {
       "frequency_per_mm": 163.87959866220734,
       "zemax_fft": 0.6596069294280232,
       "zemax_huygens": 0.48770764884224554,
-      "raycrafter": 0.5752290907320669,
+      "raycrafter": 0.5752290907320659,
       "gap": 0.1718992805857777
      },
      "sagittal": {
       "frequency_per_mm": 173.24414715719064,
       "zemax_fft": 0.6644372013813679,
       "zemax_huygens": 0.4921276668609478,
-      "raycrafter": 0.6125508398991713,
+      "raycrafter": 0.6125508398991758,
       "gap": 0.17230953452042008
      }
+    },
+    "exact": {
+     "not_computed": "the design has an ideal lens, and off its axis the phase Zemax adds there does not fit its own rays (raycrafter #510)",
+     "refused_by": "ideal lens"
     }
    }
   }

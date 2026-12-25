@@ -1,8 +1,8 @@
 {
  "versions": {
   "optiland": "0.7.1",
-  "raycrafter": "0.1.8.dev157+g4b8f893d3",
-  "raycrafter_commit": "4b8f893d3efebf16b9f9e11fe5c0a6691e859d26",
+  "raycrafter": "0.1.8.dev206+g082c8a17a",
+  "raycrafter_commit": "082c8a17afcaaea64d67e82adabcbb1c01ae417e",
   "zospy": "2.2.0",
   "opticstudio": "24.1.3"
  },
@@ -261,17 +261,17 @@
    "pupil_mapping_residual": 0.0018469588795951815,
    "pupil_density_spread": 1.0241800937287147,
    "mtf": {
-    "tangential": 0.008537412788076335,
+    "tangential": 0.00853741278807689,
     "frequencies_compared": 87,
-    "sagittal": 0.008535417237075793,
+    "sagittal": 0.008535417237072629,
     "zemax_curve": {
      "read": "plotted series",
      "why": "table only 1.00 times finer"
     },
     "huygens": {
-     "tangential": 0.0023352437599186704,
+     "tangential": 0.002335243759916339,
      "frequencies_compared": 87,
-     "sagittal": 0.0023365642491269822,
+     "sagittal": 0.0023365642491292027,
      "cutoff_not_comparable": "Zemax's table ends on a null, short of RayCrafter's cutoff, so it does not show where its curve ends (evaluation #293)",
      "zemax_curve": {
       "read": "printed table"
@@ -282,38 +282,48 @@
      "sagittal": 0.01385565718318632
     },
     "outside_zemax_range": {
-     "tangential": 0.00043983556431431703,
-     "sagittal": 0.0004411388226980284
+     "tangential": 0.00043983556431331783,
+     "sagittal": 0.0004411388226987223
     },
     "zemax_two_methods": {
      "tangential": {
       "frequency_per_mm": 17.05685618729097,
       "zemax_fft": 0.06502270402082715,
       "zemax_huygens": 0.07887836120401347,
-      "raycrafter": 0.07789465507208818,
+      "raycrafter": 0.07789465507208879,
       "gap": 0.01385565718318632
      },
      "sagittal": {
       "frequency_per_mm": 17.05685618729097,
       "zemax_fft": 0.06502270402082715,
       "zemax_huygens": 0.07887836120401347,
-      "raycrafter": 0.07789269421768963,
+      "raycrafter": 0.07789269421768649,
       "gap": 0.01385565718318632
      }
+    },
+    "exact": {
+     "slope_miss_of_limit": 0.0024646222010226318,
+     "ripples_per_step": 0.1719525690137683,
+     "converged_to": 4.8779530344902206e-06,
+     "every_ray_the_same": 0.0005037012584702683,
+     "tangential": 0.0001469280570873012,
+     "sagittal": 0.00014515767580976224,
+     "zemax_fft": 0.008421057890351594,
+     "zemax_huygens": 0.002427069204632648
     }
    },
    "all_wavelengths_mtf": {
-    "tangential": 0.008537412788076335,
+    "tangential": 0.00853741278807689,
     "frequencies_compared": 87,
-    "sagittal": 0.008535417237075793,
+    "sagittal": 0.008535417237072629,
     "zemax_curve": {
      "read": "plotted series",
      "why": "table only 1.00 times finer"
     },
     "huygens": {
-     "tangential": 0.0023352437599186704,
+     "tangential": 0.002335243759916339,
      "frequencies_compared": 87,
-     "sagittal": 0.0023365642491269822,
+     "sagittal": 0.0023365642491292027,
      "cutoff_not_comparable": "Zemax's table ends on a null, short of RayCrafter's cutoff, so it does not show where its curve ends (evaluation #293)",
      "zemax_curve": {
       "read": "printed table"
@@ -324,24 +334,34 @@
      "sagittal": 0.01385565718318632
     },
     "outside_zemax_range": {
-     "tangential": 0.00043983556431431703,
-     "sagittal": 0.0004411388226980284
+     "tangential": 0.00043983556431331783,
+     "sagittal": 0.0004411388226987223
     },
     "zemax_two_methods": {
      "tangential": {
       "frequency_per_mm": 17.05685618729097,
       "zemax_fft": 0.06502270402082715,
       "zemax_huygens": 0.07887836120401347,
-      "raycrafter": 0.07789465507208818,
+      "raycrafter": 0.07789465507208879,
       "gap": 0.01385565718318632
      },
      "sagittal": {
       "frequency_per_mm": 17.05685618729097,
       "zemax_fft": 0.06502270402082715,
       "zemax_huygens": 0.07887836120401347,
-      "raycrafter": 0.07789269421768963,
+      "raycrafter": 0.07789269421768649,
       "gap": 0.01385565718318632
      }
+    },
+    "exact": {
+     "slope_miss_of_limit": 0.0024646222010226318,
+     "ripples_per_step": 0.1719525690137683,
+     "converged_to": 4.8779530344902206e-06,
+     "every_ray_the_same": 0.0005037012584702683,
+     "tangential": 0.0001469280570873012,
+     "sagittal": 0.00014515767580976224,
+     "zemax_fft": 0.008421057890351594,
+     "zemax_huygens": 0.002427069204632648
     }
    }
   },
@@ -462,17 +482,17 @@
    "pupil_mapping_residual": 0.0036077346145781835,
    "pupil_density_spread": 1.031393614725125,
    "mtf": {
-    "tangential": 0.007327654413749052,
+    "tangential": 0.007327654413750551,
     "frequencies_compared": 87,
-    "sagittal": 0.010553540573100404,
+    "sagittal": 0.010553540573098753,
     "zemax_curve": {
      "read": "plotted series",
      "why": "table only 1.00 times finer"
     },
     "huygens": {
-     "tangential": 0.002144451716779683,
+     "tangential": 0.0021444517167790167,
      "frequencies_compared": 87,
-     "sagittal": 0.002254267034749846,
+     "sagittal": 0.0022542670347515115,
      "zemax_curve": {
       "read": "printed table"
      }
@@ -482,38 +502,48 @@
      "sagittal": 0.012635740210667504
     },
     "outside_zemax_range": {
-     "tangential": 0.0006282253245211145,
-     "sagittal": 0.00047232830391868985
+     "tangential": 0.0006282253245199765,
+     "sagittal": 0.00047232830391938374
     },
     "zemax_two_methods": {
      "tangential": {
       "frequency_per_mm": 15.050167224080267,
       "zemax_fft": 0.2463077080365961,
       "zemax_huygens": 0.2559109163879599,
-      "raycrafter": 0.26035592037087185,
+      "raycrafter": 0.2603559203708731,
       "gap": 0.009603208351363773
      },
      "sagittal": {
       "frequency_per_mm": 38.12709030100334,
       "zemax_fft": 0.013679564137158678,
       "zemax_huygens": 0.026315304347826182,
-      "raycrafter": 0.03123703160285024,
+      "raycrafter": 0.031237031602848794,
       "gap": 0.012635740210667504
      }
+    },
+    "exact": {
+     "slope_miss_of_limit": 0.002598570518359947,
+     "ripples_per_step": 0.16964233136942578,
+     "converged_to": 6.3481077718606505e-06,
+     "every_ray_the_same": 0.0010524851874992303,
+     "tangential": 0.00012714478029632326,
+     "sagittal": 0.00014724406112319455,
+     "zemax_fft": 0.010406296511975558,
+     "zemax_huygens": 0.0023399471504016445
     }
    },
    "all_wavelengths_mtf": {
-    "tangential": 0.007327654413749052,
+    "tangential": 0.007327654413750551,
     "frequencies_compared": 87,
-    "sagittal": 0.010553540573100404,
+    "sagittal": 0.010553540573098753,
     "zemax_curve": {
      "read": "plotted series",
      "why": "table only 1.00 times finer"
     },
     "huygens": {
-     "tangential": 0.002144451716779683,
+     "tangential": 0.0021444517167790167,
      "frequencies_compared": 87,
-     "sagittal": 0.002254267034749846,
+     "sagittal": 0.0022542670347515115,
      "zemax_curve": {
       "read": "printed table"
      }
@@ -523,24 +553,34 @@
      "sagittal": 0.012635740210667504
     },
     "outside_zemax_range": {
-     "tangential": 0.0006282253245211145,
-     "sagittal": 0.00047232830391868985
+     "tangential": 0.0006282253245199765,
+     "sagittal": 0.00047232830391938374
     },
     "zemax_two_methods": {
      "tangential": {
       "frequency_per_mm": 15.050167224080267,
       "zemax_fft": 0.2463077080365961,
       "zemax_huygens": 0.2559109163879599,
-      "raycrafter": 0.26035592037087185,
+      "raycrafter": 0.2603559203708731,
       "gap": 0.009603208351363773
      },
      "sagittal": {
       "frequency_per_mm": 38.12709030100334,
       "zemax_fft": 0.013679564137158678,
       "zemax_huygens": 0.026315304347826182,
-      "raycrafter": 0.03123703160285024,
+      "raycrafter": 0.031237031602848794,
       "gap": 0.012635740210667504
      }
+    },
+    "exact": {
+     "slope_miss_of_limit": 0.002598570518359947,
+     "ripples_per_step": 0.16964233136942578,
+     "converged_to": 6.3481077718606505e-06,
+     "every_ray_the_same": 0.0010524851874992303,
+     "tangential": 0.00012714478029632326,
+     "sagittal": 0.00014724406112319455,
+     "zemax_fft": 0.010406296511975558,
+     "zemax_huygens": 0.0023399471504016445
     }
    }
   },
@@ -658,17 +698,17 @@
    "pupil_mapping_residual": 0.005365536560932014,
    "pupil_density_spread": 1.0396533870353224,
    "mtf": {
-    "tangential": 0.00516699320499292,
+    "tangential": 0.005166993204991532,
     "frequencies_compared": 87,
-    "sagittal": 0.007211013398378624,
+    "sagittal": 0.00721101339838634,
     "zemax_curve": {
      "read": "plotted series",
      "why": "table only 1.00 times finer"
     },
     "huygens": {
-     "tangential": 0.001899379694204728,
+     "tangential": 0.001899379694204284,
      "frequencies_compared": 87,
-     "sagittal": 0.0020376454431801916,
+     "sagittal": 0.00203764544317786,
      "zemax_curve": {
       "read": "printed table"
      }
@@ -678,38 +718,48 @@
      "sagittal": 0.011301053112968563
     },
     "outside_zemax_range": {
-     "tangential": 0.0007951171209180374,
-     "sagittal": 0.00036316094463582243
+     "tangential": 0.0007951171209183983,
+     "sagittal": 0.00036316094463516757
     },
     "zemax_two_methods": {
      "tangential": {
       "frequency_per_mm": 15.050167224080267,
       "zemax_fft": 0.3820590677630394,
       "zemax_huygens": 0.3885012775919733,
-      "raycrafter": 0.39084971334640056,
+      "raycrafter": 0.3908497133463994,
       "gap": 0.006442209828933898
      },
      "sagittal": {
       "frequency_per_mm": 19.06354515050167,
       "zemax_fft": 0.04057194019806827,
       "zemax_huygens": 0.051872993311036834,
-      "raycrafter": 0.08505823009311668,
+      "raycrafter": 0.08505823009311622,
       "gap": 0.011301053112968563
      }
+    },
+    "exact": {
+     "slope_miss_of_limit": 0.00290747215879922,
+     "ripples_per_step": 0.16209623036155119,
+     "converged_to": 5.731557074742811e-06,
+     "every_ray_the_same": 0.0022364584462289394,
+     "tangential": 0.00011416670051711542,
+     "sagittal": 0.0001438214510594291,
+     "zemax_fft": 0.007083482149382009,
+     "zemax_huygens": 0.0021067891891903834
     }
    },
    "all_wavelengths_mtf": {
-    "tangential": 0.00516699320499292,
+    "tangential": 0.005166993204991532,
     "frequencies_compared": 87,
-    "sagittal": 0.007211013398378624,
+    "sagittal": 0.00721101339838634,
     "zemax_curve": {
      "read": "plotted series",
      "why": "table only 1.00 times finer"
     },
     "huygens": {
-     "tangential": 0.001899379694204728,
+     "tangential": 0.001899379694204284,
      "frequencies_compared": 87,
-     "sagittal": 0.0020376454431801916,
+     "sagittal": 0.00203764544317786,
      "zemax_curve": {
       "read": "printed table"
      }
@@ -719,24 +769,34 @@
      "sagittal": 0.011301053112968563
     },
     "outside_zemax_range": {
-     "tangential": 0.0007951171209180374,
-     "sagittal": 0.00036316094463582243
+     "tangential": 0.0007951171209183983,
+     "sagittal": 0.00036316094463516757
     },
     "zemax_two_methods": {
      "tangential": {
       "frequency_per_mm": 15.050167224080267,
       "zemax_fft": 0.3820590677630394,
       "zemax_huygens": 0.3885012775919733,
-      "raycrafter": 0.39084971334640056,
+      "raycrafter": 0.3908497133463994,
       "gap": 0.006442209828933898
      },
      "sagittal": {
       "frequency_per_mm": 19.06354515050167,
       "zemax_fft": 0.04057194019806827,
       "zemax_huygens": 0.051872993311036834,
-      "raycrafter": 0.08505823009311668,
+      "raycrafter": 0.08505823009311622,
       "gap": 0.011301053112968563
      }
+    },
+    "exact": {
+     "slope_miss_of_limit": 0.00290747215879922,
+     "ripples_per_step": 0.16209623036155119,
+     "converged_to": 5.731557074742811e-06,
+     "every_ray_the_same": 0.0022364584462289394,
+     "tangential": 0.00011416670051711542,
+     "sagittal": 0.0001438214510594291,
+     "zemax_fft": 0.007083482149382009,
+     "zemax_huygens": 0.0021067891891903834
     }
    }
   },
@@ -854,17 +914,17 @@
    "pupil_mapping_residual": 0.0071176990024681966,
    "pupil_density_spread": 1.0493064097003466,
    "mtf": {
-    "tangential": 0.002774060370450193,
+    "tangential": 0.002774060370451026,
     "frequencies_compared": 87,
-    "sagittal": 0.005500790283712476,
+    "sagittal": 0.005500790283709145,
     "zemax_curve": {
      "read": "plotted series",
      "why": "table only 1.00 times finer"
     },
     "huygens": {
-     "tangential": 0.0018647950885504194,
+     "tangential": 0.0018647950885464226,
      "frequencies_compared": 87,
-     "sagittal": 0.0018897397246520065,
+     "sagittal": 0.0018897397246522285,
      "zemax_curve": {
       "read": "printed table"
      }
@@ -874,38 +934,48 @@
      "sagittal": 0.010222677244385307
     },
     "outside_zemax_range": {
-     "tangential": 0.0010882562431976939,
-     "sagittal": 0.0004319784073308561
+     "tangential": 0.0010882562431971943,
+     "sagittal": 0.0004319784073310634
     },
     "zemax_two_methods": {
      "tangential": {
       "frequency_per_mm": 50.16722408026756,
       "zemax_fft": 0.13366324632428214,
       "zemax_huygens": 0.1365866120401338,
-      "raycrafter": 0.13580811623122424,
+      "raycrafter": 0.13580811623122355,
       "gap": 0.002923365715851667
      },
      "sagittal": {
       "frequency_per_mm": 22.073578595317727,
       "zemax_fft": 0.013010730782370476,
       "zemax_huygens": 0.023233408026755782,
-      "raycrafter": 0.07056862034633228,
+      "raycrafter": 0.0705686203463314,
       "gap": 0.010222677244385307
      }
+    },
+    "exact": {
+     "slope_miss_of_limit": 0.00317764987455395,
+     "ripples_per_step": 0.14954436807691227,
+     "converged_to": 4.191217228510964e-06,
+     "every_ray_the_same": 0.0029813913808217907,
+     "tangential": 0.00012027623578175772,
+     "sagittal": 0.0001367205155561324,
+     "zemax_fft": 0.0053640697681530125,
+     "zemax_huygens": 0.0019071249978905858
     }
    },
    "all_wavelengths_mtf": {
-    "tangential": 0.002774060370450193,
+    "tangential": 0.002774060370451026,
     "frequencies_compared": 87,
-    "sagittal": 0.005500790283712476,
+    "sagittal": 0.005500790283709145,
     "zemax_curve": {
      "read": "plotted series",
      "why": "table only 1.00 times finer"
     },
     "huygens": {
-     "tangential": 0.0018647950885504194,
+     "tangential": 0.0018647950885464226,
      "frequencies_compared": 87,
-     "sagittal": 0.0018897397246520065,
+     "sagittal": 0.0018897397246522285,
      "zemax_curve": {
       "read": "printed table"
      }
@@ -915,24 +985,34 @@
      "sagittal": 0.010222677244385307
     },
     "outside_zemax_range": {
-     "tangential": 0.0010882562431976939,
-     "sagittal": 0.0004319784073308561
+     "tangential": 0.0010882562431971943,
+     "sagittal": 0.0004319784073310634
     },
     "zemax_two_methods": {
      "tangential": {
       "frequency_per_mm": 50.16722408026756,
       "zemax_fft": 0.13366324632428214,
       "zemax_huygens": 0.1365866120401338,
-      "raycrafter": 0.13580811623122424,
+      "raycrafter": 0.13580811623122355,
       "gap": 0.002923365715851667
      },
      "sagittal": {
       "frequency_per_mm": 22.073578595317727,
       "zemax_fft": 0.013010730782370476,
       "zemax_huygens": 0.023233408026755782,
-      "raycrafter": 0.07056862034633228,
+      "raycrafter": 0.0705686203463314,
       "gap": 0.010222677244385307
      }
+    },
+    "exact": {
+     "slope_miss_of_limit": 0.00317764987455395,
+     "ripples_per_step": 0.14954436807691227,
+     "converged_to": 4.191217228510964e-06,
+     "every_ray_the_same": 0.0029813913808217907,
+     "tangential": 0.00012027623578175772,
+     "sagittal": 0.0001367205155561324,
+     "zemax_fft": 0.0053640697681530125,
+     "zemax_huygens": 0.0019071249978905858
     }
    }
   },
@@ -1047,17 +1127,17 @@
    "pupil_mapping_residual": 0.00886159524271808,
    "pupil_density_spread": 1.0601325763561091,
    "mtf": {
-    "tangential": 0.0037337692108787603,
+    "tangential": 0.003733769210878887,
     "frequencies_compared": 86,
-    "sagittal": 0.013020467171162915,
+    "sagittal": 0.013020467171161138,
     "zemax_curve": {
      "read": "plotted series",
      "why": "table only 1.00 times finer"
     },
     "huygens": {
-     "tangential": 0.0025232094518602977,
+     "tangential": 0.0025232094518611997,
      "frequencies_compared": 86,
-     "sagittal": 0.0037694942506365132,
+     "sagittal": 0.0037694942506347373,
      "zemax_curve": {
       "read": "printed table"
      }
@@ -1067,38 +1147,48 @@
      "sagittal": 0.005217059853981191
     },
     "outside_zemax_range": {
-     "tangential": 0.0015939654959335262,
-     "sagittal": 0.0037694942506365132
+     "tangential": 0.001593965495934449,
+     "sagittal": 0.0037694942506347373
     },
     "zemax_two_methods": {
      "tangential": {
       "frequency_per_mm": 48.16053511705685,
       "zemax_fft": 0.13168186114496114,
       "zemax_huygens": 0.13606844816053512,
-      "raycrafter": 0.13427412708563902,
+      "raycrafter": 0.13427412708563835,
       "gap": 0.004386587015573984
      },
      "sagittal": {
       "frequency_per_mm": 50.16722408026756,
       "zemax_fft": 0.030930862529566446,
       "zemax_huygens": 0.025713802675585255,
-      "raycrafter": 0.027211523000837824,
+      "raycrafter": 0.027211523000839045,
       "gap": 0.005217059853981191
      }
+    },
+    "exact": {
+     "slope_miss_of_limit": 0.0031511313971619424,
+     "ripples_per_step": 0.13264355476458803,
+     "converged_to": 6.125032913688539e-06,
+     "every_ray_the_same": 0.0025186091805253913,
+     "tangential": 9.535959556395898e-05,
+     "sagittal": 0.00014515238673423747,
+     "zemax_fft": 0.012902654232375178,
+     "zemax_huygens": 0.0036516813118487755
     }
    },
    "all_wavelengths_mtf": {
-    "tangential": 0.0037337692108787603,
+    "tangential": 0.003733769210878887,
     "frequencies_compared": 86,
-    "sagittal": 0.013020467171162915,
+    "sagittal": 0.013020467171161138,
     "zemax_curve": {
      "read": "plotted series",
      "why": "table only 1.00 times finer"
     },
     "huygens": {
-     "tangential": 0.0025232094518602977,
+     "tangential": 0.0025232094518611997,
      "frequencies_compared": 86,
-     "sagittal": 0.0037694942506365132,
+     "sagittal": 0.0037694942506347373,
      "zemax_curve": {
       "read": "printed table"
      }
@@ -1108,24 +1198,34 @@
      "sagittal": 0.005217059853981191
     },
     "outside_zemax_range": {
-     "tangential": 0.0015939654959335262,
-     "sagittal": 0.0037694942506365132
+     "tangential": 0.001593965495934449,
+     "sagittal": 0.0037694942506347373
     },
     "zemax_two_methods": {
      "tangential": {
       "frequency_per_mm": 48.16053511705685,
       "zemax_fft": 0.13168186114496114,
       "zemax_huygens": 0.13606844816053512,
-      "raycrafter": 0.13427412708563902,
+      "raycrafter": 0.13427412708563835,
       "gap": 0.004386587015573984
      },
      "sagittal": {
       "frequency_per_mm": 50.16722408026756,
       "zemax_fft": 0.030930862529566446,
       "zemax_huygens": 0.025713802675585255,
-      "raycrafter": 0.027211523000837824,
+      "raycrafter": 0.027211523000839045,
       "gap": 0.005217059853981191
      }
+    },
+    "exact": {
+     "slope_miss_of_limit": 0.0031511313971619424,
+     "ripples_per_step": 0.13264355476458803,
+     "converged_to": 6.125032913688539e-06,
+     "every_ray_the_same": 0.0025186091805253913,
+     "tangential": 9.535959556395898e-05,
+     "sagittal": 0.00014515238673423747,
+     "zemax_fft": 0.012902654232375178,
+     "zemax_huygens": 0.0036516813118487755
     }
    }
   },
@@ -1234,17 +1334,17 @@
    "pupil_mapping_residual": 0.010594654721349964,
    "pupil_density_spread": 1.0721074317645676,
    "mtf": {
-    "tangential": 0.004747589827535925,
+    "tangential": 0.004747589827535703,
     "frequencies_compared": 86,
-    "sagittal": 0.0015698505622092074,
+    "sagittal": 0.001569850562209485,
     "zemax_curve": {
      "read": "plotted series",
      "why": "table only 1.00 times finer"
     },
     "huygens": {
-     "tangential": 0.005718821263337004,
+     "tangential": 0.005718821263338336,
      "frequencies_compared": 86,
-     "sagittal": 0.0030485015996391356,
+     "sagittal": 0.0030485015996391633,
      "zemax_curve": {
       "read": "printed table"
      }
@@ -1254,38 +1354,48 @@
      "sagittal": 0.004581349732201597
     },
     "outside_zemax_range": {
-     "tangential": 0.0037744360558683576,
-     "sagittal": 0.001428662135775557
+     "tangential": 0.0037744360558684686,
+     "sagittal": 0.0014286621357757212
     },
     "zemax_two_methods": {
      "tangential": {
       "frequency_per_mm": 16.05351170568562,
       "zemax_fft": 0.7242902150248557,
       "zemax_huygens": 0.7328095250836121,
-      "raycrafter": 0.7276395214226457,
+      "raycrafter": 0.7276395214226461,
       "gap": 0.00851931005875639
      },
      "sagittal": {
       "frequency_per_mm": 51.17056856187291,
       "zemax_fft": 0.005445462976828504,
       "zemax_huygens": 0.010026812709030102,
-      "raycrafter": 0.006460863635076083,
+      "raycrafter": 0.006460863635076124,
       "gap": 0.004581349732201597
      }
+    },
+    "exact": {
+     "slope_miss_of_limit": 0.003078867908241542,
+     "ripples_per_step": 0.1604834216169776,
+     "converged_to": 4.5340270705684915e-06,
+     "every_ray_the_same": 0.004078017029096673,
+     "tangential": 0.00013049875512199938,
+     "sagittal": 0.00014392748888719664,
+     "zemax_fft": 0.004868141131156023,
+     "zemax_huygens": 0.005731510695231479
     }
    },
    "all_wavelengths_mtf": {
-    "tangential": 0.004747589827535925,
+    "tangential": 0.004747589827535703,
     "frequencies_compared": 86,
-    "sagittal": 0.0015698505622092074,
+    "sagittal": 0.001569850562209485,
     "zemax_curve": {
      "read": "plotted series",
      "why": "table only 1.00 times finer"
     },
     "huygens": {
-     "tangential": 0.005718821263337004,
+     "tangential": 0.005718821263338336,
      "frequencies_compared": 86,
-     "sagittal": 0.0030485015996391356,
+     "sagittal": 0.0030485015996391633,
      "zemax_curve": {
       "read": "printed table"
      }
@@ -1295,24 +1405,34 @@
      "sagittal": 0.004581349732201597
     },
     "outside_zemax_range": {
-     "tangential": 0.0037744360558683576,
-     "sagittal": 0.001428662135775557
+     "tangential": 0.0037744360558684686,
+     "sagittal": 0.0014286621357757212
     },
     "zemax_two_methods": {
      "tangential": {
       "frequency_per_mm": 16.05351170568562,
       "zemax_fft": 0.7242902150248557,
       "zemax_huygens": 0.7328095250836121,
-      "raycrafter": 0.7276395214226457,
+      "raycrafter": 0.7276395214226461,
       "gap": 0.00851931005875639
      },
      "sagittal": {
       "frequency_per_mm": 51.17056856187291,
       "zemax_fft": 0.005445462976828504,
       "zemax_huygens": 0.010026812709030102,
-      "raycrafter": 0.006460863635076083,
+      "raycrafter": 0.006460863635076124,
       "gap": 0.004581349732201597
      }
+    },
+    "exact": {
+     "slope_miss_of_limit": 0.003078867908241542,
+     "ripples_per_step": 0.1604834216169776,
+     "converged_to": 4.5340270705684915e-06,
+     "every_ray_the_same": 0.004078017029096673,
+     "tangential": 0.00013049875512199938,
+     "sagittal": 0.00014392748888719664,
+     "zemax_fft": 0.004868141131156023,
+     "zemax_huygens": 0.005731510695231479
     }
    }
   }

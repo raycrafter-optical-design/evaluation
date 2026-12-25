@@ -1,8 +1,8 @@
 {
  "versions": {
   "optiland": "0.7.1",
-  "raycrafter": "0.1.8.dev157+g4b8f893d3",
-  "raycrafter_commit": "4b8f893d3efebf16b9f9e11fe5c0a6691e859d26"
+  "raycrafter": "0.1.8.dev206+g082c8a17a",
+  "raycrafter_commit": "082c8a17afcaaea64d67e82adabcbb1c01ae417e"
  },
  "raycrafter_branch": "dev (not the release on PyPI)",
  "surrogate": {
@@ -162,8 +162,12 @@
      "why": "table only 0.74 times finer"
     },
     "mtf_worst_difference": {
-     "tangential": 0.0022728323812196,
-     "sagittal": 0.002273997112844567
+     "tangential": 0.0022728323812195583,
+     "sagittal": 0.0022739971128445946
+    },
+    "exact_mtf_worst_difference": {
+     "not_computed": "the slope of Zemax's OPD misses its own rays at the image by 0.041 um (limit 0.011)",
+     "refused_by": "OPD and rays differ"
     },
     "strehl": {
      "zemax": 0.88,
@@ -291,8 +295,12 @@
      "why": "table only 0.74 times finer"
     },
     "mtf_worst_difference": {
-     "tangential": 0.0022708586183505797,
-     "sagittal": 0.0023450676524541386
+     "tangential": 0.0022708586183504825,
+     "sagittal": 0.0023450676524540137
+    },
+    "exact_mtf_worst_difference": {
+     "not_computed": "the slope of Zemax's OPD misses its own rays at the image by 0.047 um (limit 0.011)",
+     "refused_by": "OPD and rays differ"
     },
     "strehl": {
      "zemax": 0.869,
@@ -423,8 +431,12 @@
      "why": "table only 0.74 times finer"
     },
     "mtf_worst_difference": {
-     "tangential": 0.002264551436361173,
-     "sagittal": 0.0024292396509731917
+     "tangential": 0.0022645514363613672,
+     "sagittal": 0.002429239650973136
+    },
+    "exact_mtf_worst_difference": {
+     "not_computed": "the slope of Zemax's OPD misses its own rays at the image by 0.052 um (limit 0.011)",
+     "refused_by": "OPD and rays differ"
     },
     "strehl": {
      "zemax": 0.878,
@@ -549,8 +561,12 @@
      "why": "table only 0.74 times finer"
     },
     "mtf_worst_difference": {
-     "tangential": 0.0021867926143732813,
-     "sagittal": 0.002500012384271791
+     "tangential": 0.002186792614373184,
+     "sagittal": 0.0025000123842718047
+    },
+    "exact_mtf_worst_difference": {
+     "not_computed": "the slope of Zemax's OPD misses its own rays at the image by 0.058 um (limit 0.011)",
+     "refused_by": "OPD and rays differ"
     },
     "strehl": {
      "zemax": 0.858,
@@ -675,8 +691,12 @@
      "why": "table only 0.74 times finer"
     },
     "mtf_worst_difference": {
-     "tangential": 0.0021867926115007874,
-     "sagittal": 0.002500012383847075
+     "tangential": 0.0021867926115007735,
+     "sagittal": 0.0025000123838471167
+    },
+    "exact_mtf_worst_difference": {
+     "not_computed": "the slope of Zemax's OPD misses its own rays at the image by 0.058 um (limit 0.011)",
+     "refused_by": "OPD and rays differ"
     },
     "strehl": {
      "zemax": 0.858,

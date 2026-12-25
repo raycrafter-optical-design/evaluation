@@ -1,8 +1,8 @@
 {
  "versions": {
   "optiland": "0.7.1",
-  "raycrafter": "0.1.8.dev157+g4b8f893d3",
-  "raycrafter_commit": "4b8f893d3efebf16b9f9e11fe5c0a6691e859d26"
+  "raycrafter": "0.1.8.dev206+g082c8a17a",
+  "raycrafter_commit": "082c8a17afcaaea64d67e82adabcbb1c01ae417e"
  },
  "raycrafter_branch": "dev (not the release on PyPI)",
  "import_notes": [
@@ -233,12 +233,20 @@
      "why": "table only 1.67 times finer"
     },
     "mtf_worst_difference": {
-     "tangential": 0.0039950480532485455,
-     "sagittal": 0.003996349675780858
+     "tangential": 0.003995048053249309,
+     "sagittal": 0.0039963496757843275
     },
     "all_wavelengths_mtf_worst_difference": {
-     "tangential": 0.0039950480532485455,
-     "sagittal": 0.003996349675780858
+     "tangential": 0.003995048053249309,
+     "sagittal": 0.0039963496757843275
+    },
+    "exact_mtf_worst_difference": {
+     "not_computed": "Gaussian apodization without its factor in system.json (an older run): re-run Zemax, or take it from the lens file (with_apodization_factor)",
+     "refused_by": "unknown apodization"
+    },
+    "exact_all_wavelengths_mtf_worst_difference": {
+     "not_computed": "Gaussian apodization without its factor in system.json (an older run): re-run Zemax, or take it from the lens file (with_apodization_factor)",
+     "refused_by": "unknown apodization"
     },
     "strehl": {
      "zemax": 0.448,
@@ -447,12 +455,20 @@
      "why": "table only 1.67 times finer"
     },
     "mtf_worst_difference": {
-     "tangential": 0.003995048050836461,
-     "sagittal": 0.003996349677006558
+     "tangential": 0.003995048050837155,
+     "sagittal": 0.003996349677010055
     },
     "all_wavelengths_mtf_worst_difference": {
-     "tangential": 0.003995048050836461,
-     "sagittal": 0.003996349677006558
+     "tangential": 0.003995048050837155,
+     "sagittal": 0.003996349677010055
+    },
+    "exact_mtf_worst_difference": {
+     "not_computed": "the design has an ideal lens, and off its axis the phase Zemax adds there does not fit its own rays (raycrafter #510)",
+     "refused_by": "ideal lens"
+    },
+    "exact_all_wavelengths_mtf_worst_difference": {
+     "not_computed": "the design has an ideal lens, and off its axis the phase Zemax adds there does not fit its own rays (raycrafter #510)",
+     "refused_by": "ideal lens"
     },
     "strehl": {
      "zemax": 0.448,

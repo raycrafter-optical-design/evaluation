@@ -1,8 +1,8 @@
 {
  "versions": {
   "optiland": "0.7.1",
-  "raycrafter": "0.1.8.dev157+g4b8f893d3",
-  "raycrafter_commit": "4b8f893d3efebf16b9f9e11fe5c0a6691e859d26"
+  "raycrafter": "0.1.8.dev206+g082c8a17a",
+  "raycrafter_commit": "082c8a17afcaaea64d67e82adabcbb1c01ae417e"
  },
  "raycrafter_branch": "dev (not the release on PyPI)",
  "import_notes": [
@@ -232,17 +232,25 @@
      "why": "table only 0.94 times finer"
     },
     "mtf_worst_difference": {
-     "tangential": 0.003682956327863529,
-     "sagittal": 0.006904775019053788
+     "tangential": 0.0036829563278618638,
+     "sagittal": 0.0069047750190537605
     },
     "all_wavelengths_mtf_worst_difference": {
-     "tangential": 0.003682956327863529,
-     "sagittal": 0.006904775019053788
+     "tangential": 0.0036829563278618638,
+     "sagittal": 0.0069047750190537605
+    },
+    "exact_mtf_worst_difference": {
+     "not_computed": "counting every ray the same moves the MTF by 0.0119, more than the match limit 0.005",
+     "refused_by": "the weight decides"
+    },
+    "exact_all_wavelengths_mtf_worst_difference": {
+     "not_computed": "counting every ray the same moves the MTF by 0.0119, more than the match limit 0.005",
+     "refused_by": "the weight decides"
     },
     "geometric_mtf_worst_difference": {
-     "tangential": 0.004878103865182393,
+     "tangential": 0.00487810386518206,
      "frequencies_compared": 60,
-     "sagittal": 0.0026081850197012812
+     "sagittal": 0.0026081850197013923
     },
     "strehl": {
      "zemax": 1.0,
@@ -445,17 +453,25 @@
      "why": "table only 0.94 times finer"
     },
     "mtf_worst_difference": {
-     "tangential": 0.0035148957356764265,
-     "sagittal": 0.0055420903564907045
+     "tangential": 0.0035148957356754273,
+     "sagittal": 0.005542090356490732
     },
     "all_wavelengths_mtf_worst_difference": {
-     "tangential": 0.0035148957356764265,
-     "sagittal": 0.0055420903564907045
+     "tangential": 0.0035148957356754273,
+     "sagittal": 0.005542090356490732
+    },
+    "exact_mtf_worst_difference": {
+     "not_computed": "counting every ray the same moves the MTF by 0.0109, more than the match limit 0.005",
+     "refused_by": "the weight decides"
+    },
+    "exact_all_wavelengths_mtf_worst_difference": {
+     "not_computed": "counting every ray the same moves the MTF by 0.0109, more than the match limit 0.005",
+     "refused_by": "the weight decides"
     },
     "geometric_mtf_worst_difference": {
-     "tangential": 0.003824047630409777,
+     "tangential": 0.003824047630410221,
      "frequencies_compared": 60,
-     "sagittal": 0.0005175981959991416
+     "sagittal": 0.0005175981959990306
     },
     "strehl": {
      "zemax": 0.682,
@@ -660,17 +676,25 @@
      "why": "table only 0.94 times finer"
     },
     "mtf_worst_difference": {
-     "tangential": 0.005291011563897358,
-     "sagittal": 0.004791278971866597
+     "tangential": 0.005291011563897413,
+     "sagittal": 0.00479127897187176
     },
     "all_wavelengths_mtf_worst_difference": {
-     "tangential": 0.005291011563897358,
-     "sagittal": 0.004791278971866597
+     "tangential": 0.005291011563897413,
+     "sagittal": 0.00479127897187176
+    },
+    "exact_mtf_worst_difference": {
+     "not_computed": "counting every ray the same moves the MTF by 0.0101, more than the match limit 0.005",
+     "refused_by": "the weight decides"
+    },
+    "exact_all_wavelengths_mtf_worst_difference": {
+     "not_computed": "counting every ray the same moves the MTF by 0.0101, more than the match limit 0.005",
+     "refused_by": "the weight decides"
     },
     "geometric_mtf_worst_difference": {
-     "tangential": 0.0027068583168575744,
+     "tangential": 0.0027068583168584626,
      "frequencies_compared": 60,
-     "sagittal": 0.0015277205678473696
+     "sagittal": 0.0015277205678473679
     },
     "strehl": {
      "zemax": 0.211,
