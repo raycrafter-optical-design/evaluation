@@ -172,6 +172,15 @@ def compare_configurations(design_dir: Path, project: Path, rings: int) -> list[
         at_points = scanned_pupil.rays_at_zemax_points(bench, index, system, traced)
         if at_points is None:
             paired = pair_ray_differences(spots[index], theirs, through(traced), rings)
+            if not paired["paired"] and "reason" not in paired:
+                # RayCrafter has refitted its spot to the opening an aperture leaves (a scan
+                # position where the mirror plate or a box cuts the beam), so its points are no
+                # longer Zemax's grid: launch its rays at Zemax's own points instead.
+                at_points = scanned_pupil.rays_at_zemax_points(
+                    bench, index, system, traced, even_if_same=True
+                )
+                if at_points is not None:
+                    paired = scanned_pupil.pair_at_zemax_points(at_points, theirs, through(traced))
         else:
             paired = scanned_pupil.pair_at_zemax_points(at_points, theirs, through(traced))
         entry: dict[str, Any] = {

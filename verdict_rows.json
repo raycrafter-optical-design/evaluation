@@ -11472,6 +11472,101 @@
 "result": "match",
 "route_b": 0.001
 },
+"raycrafter|from_raycrafter/scan_system_SL50_TL200_Cousa|Chief ray at the image, every field": {
+"delta": 5.471252618196572e-34,
+"result": "match",
+"route_b": 1e-06
+},
+"raycrafter|from_raycrafter/scan_system_SL50_TL200_Cousa|Focal length and f-number": {
+"delta": 50.00014212231516,
+"result": "fail",
+"route_b": 0.0001
+},
+"raycrafter|from_raycrafter/scan_system_SL50_TL200_Cousa|Fold mirrors (2): distance along the light": {
+"delta": 0.0,
+"result": "match",
+"route_b": 1e-09
+},
+"raycrafter|from_raycrafter/scan_system_SL50_TL200_Cousa|MTF (all wavelengths), every field": {
+"delta": 0.0718278404965294,
+"result": "fail",
+"route_b": 0.005
+},
+"raycrafter|from_raycrafter/scan_system_SL50_TL200_Cousa|MTF (one wavelength), every field": {
+"delta": 0.0718278404965294,
+"result": "fail",
+"route_b": 0.005
+},
+"raycrafter|from_raycrafter/scan_system_SL50_TL200_Cousa|RMS spot radius, fields with rays stopped, against Zemax's own rays": {
+"delta": 6.419338086649518e-05,
+"result": "match",
+"route_b": 1.0
+},
+"raycrafter|from_raycrafter/scan_system_SL50_TL200_Cousa|RMS wavefront, every field": {
+"delta": 0.002975591362644331,
+"result": "partial",
+"route_b": 0.001
+},
+"raycrafter|from_raycrafter/scan_system_SL50_TL200_Cousa|Ray fans, tangential and sagittal": {
+"delta": 9.442462989284195e-08,
+"result": "match",
+"route_b": 1e-06
+},
+"raycrafter|from_raycrafter/scan_system_SL50_TL200_Cousa|Rays at the image, ray by ray: position": {
+"delta": 9.024574243454708e-08,
+"result": "match",
+"route_b": 1e-06
+},
+"raycrafter|from_raycrafter/scan_system_SL50_TL200_Cousa|Rays at the image, ray by ray: slope": {
+"delta": 3.078653633298933e-07,
+"result": "partial",
+"route_b": 1e-08
+},
+"raycrafter|from_raycrafter/scan_system_SL50_TL200_Cousa|Rays stopped by apertures and mirrors": {
+"delta": 0.0,
+"result": "match",
+"route_b": 0.0
+},
+"raycrafter|from_raycrafter/scan_system_SL50_TL200_Cousa|Scan positions: chief ray at the image, x and y": {
+"delta": 6.348506920161867e-08,
+"result": "match",
+"route_b": 1e-06
+},
+"raycrafter|from_raycrafter/scan_system_SL50_TL200_Cousa|Scan positions: rays at the image, ray by ray": {
+"delta": 9.024574243454708e-08,
+"result": "match",
+"route_b": 1e-06
+},
+"raycrafter|from_raycrafter/scan_system_SL50_TL200_Cousa|Share of the pupil's rays that get through the apertures": {
+"delta": 0.0,
+"result": "match",
+"route_b": 0.5
+},
+"raycrafter|from_raycrafter/scan_system_SL50_TL200_Cousa|Strehl ratio, every field": {
+"delta": 0.03258073224069011,
+"result": "unsure",
+"route_b": 0.005
+},
+"raycrafter|from_raycrafter/scan_system_SL50_TL200_Cousa|Surfaces: curvatures and conics": {
+"delta": 0.0,
+"result": "match",
+"route_b": 1e-12
+},
+"raycrafter|from_raycrafter/scan_system_SL50_TL200_Cousa|Surfaces: thicknesses, gaps and semi-diameters": {
+"delta": 0.0,
+"result": "match",
+"route_b": 1e-09
+},
+"raycrafter|from_raycrafter/scan_system_SL50_TL200_Cousa|Zemax reads the aperture, fields, wavelength and afocal setting that were meant": {
+"delta": 3.0,
+"result": "fail",
+"route_b": 0.0
+},
+"raycrafter|from_raycrafter/scan_system_SL50_TL200_Cousa|Zernike terms Z2 to Z21 (Zernike Standard)": {
+"delta": 2.6775370174111868,
+"result": "fail",
+"route_b": 0.001
+},
 "raycrafter|from_raycrafter/scanner_overfilled_gaussian|Angular magnification (size)": {
 "delta": 4.118927421359331e-11,
 "result": "match",

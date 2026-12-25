@@ -2,7 +2,7 @@
 
 What Zemax is asked for and why. The settings are in `zemax_analyses.json`. A person runs
 `evaluation_tools/from_zemax/make_zemax_reference.py` (`RUN_ZEMAX.md` beside it), which writes
-`Zemax_reference_output/`. Not yet run.
+`Zemax_reference_output/`. Run on 2026-12-24 (23:17): see "Result of the run".
 
 ## The design
 
@@ -114,3 +114,32 @@ Expect a long run: 11 configurations, each analysed with the sampling of the Cou
   `as_exported/surfaces.csv`.
 - Each scan position's rays, spot, wavefront, Strehl and MTF: `as_exported/configurations.csv`,
   `as_exported/rays_at_image.csv` and `as_exported/configuration_<n>/`.
+
+## Result of the run (2026-12-24, 23:17, OpticStudio 24.1.3)
+
+The pass conditions above hold: the status of the loaded file is empty, all three black boxes
+loaded (surfaces 17, 20 and 23 of 26: `SL50-2P2.ZBB`, `TL200-2P2.ZBB`, `Cousa_BlackBox.ZBB`), the
+11 configurations ran, the entrance pupil is 7.35 mm. Three steps failed, the `as_exported`
+`rms_spot_vs_field`, `rms_wavefront_vs_field` and `strehl_vs_field` (RMSField): "Computation
+aborted; invalid results!", the cause of evaluation #294. 162 of the 331 rays on the axis carry
+an `ErrorCode` (6 or 2), and RMSField aborts on every committed run that has such rays (the two
+Olympus objectives, and this design); the per-configuration RMS spot of
+`configurations.csv` is 0.0 for the same reason, as in #294. The three steps are therefore in
+`skip` (a longer skip list supersedes no run). Each configuration's own spot, wavefront map,
+Huygens PSF and FFT MTF ran.
+
+| Scan position (fast, slow) | Zemax: pupil points through (of 331) | Zemax Huygens Strehl | RayCrafter Strehl |
+|---|---|---|---|
+| (0, 0) | 127 | 0.201 | 0.226 |
+| (0, -5), (0, +5) | 138, 138 | 0.203, 0.201 | 0.233, 0.228 |
+| (0, -10), (0, +10) | 139, 130 | 0.214, 0.226 | 0.240, 0.280 |
+| (-10, 0), (+10, 0) | 135, 135 | 0.232, 0.231 | 0.257, 0.258 |
+| (+-10, +-10), four corners | 83, 82, 84, 82 | 0.358, 0.357, 0.357, 0.357 | none |
+
+At the seven positions with light RayCrafter's chief ray at the image is within 1e-7 mm of
+Zemax's, the rays that get through in both are within 8e-8 mm and 3e-7 in slope, so the Forward
+TL200-2P2 box is the turned-round Reverse surrogate. The four corners are not dark in Zemax
+(about 27 % of its pupil gets through, 42 % on the axis): the surrogate's fitted field is what
+stops them (raycrafter #575). Zemax's Huygens Strehl ratio differs from RayCrafter's by 0.025 to
+0.054 (the largest at (0, +10)), and the MTF by up to 0.064 from Zemax's FFT MTF (evaluation #303). No Huygens MTF
+was asked for.

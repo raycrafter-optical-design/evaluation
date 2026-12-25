@@ -106,6 +106,7 @@ def rms_spot_at_pupil_points(
     pupil_y: np.ndarray,
     weight: np.ndarray,
     zemax_through: np.ndarray,
+    within_reach: np.ndarray | None = None,
 ) -> dict[str, float | int | None]:
     """RMS spot radius (mm) of RayCrafter's rays launched at another program's pupil points.
 
@@ -126,6 +127,10 @@ def rms_spot_at_pupil_points(
         The share of the pupil each point stands for (``compare_optiland.hexapolar_weights``).
     zemax_through : numpy.ndarray of bool
         Which of Zemax's rays get through.
+    within_reach : numpy.ndarray of bool, optional
+        Where ``pupil_x`` and ``pupil_y`` are Zemax's points mapped into RayCrafter's pupil
+        (``scanned_pupil.raycrafter_pupil``): which of them RayCrafter's pupil reaches. A point it
+        does not reach counts as stopped. All reached if not given.
 
     Returns
     -------
@@ -139,6 +144,8 @@ def rms_spot_at_pupil_points(
     light = state.fields[field_index]
     rays = trace_rays(optic, launch_rays(state, light, optic, pupil_x, pupil_y))
     ours = np.asarray(transmitted(rays), dtype=bool)
+    if within_reach is not None:
+        ours = ours & within_reach
     both = ours & zemax_through
     found: dict[str, float | int | None] = {
         "rays_through": int(ours.sum()),

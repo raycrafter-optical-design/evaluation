@@ -25,7 +25,7 @@ from pathlib import Path
 from typing import Any
 
 from evaluation_tools.pages import tolerances, zemax_pop_section
-from evaluation_tools.pages.rows import join_notes
+from evaluation_tools.pages.rows import DETAIL_MARK, join_notes
 from evaluation_tools.zemax_spread import band_position, strehl_numbers, strehl_spread
 
 MTF_LIMIT = tolerances.MTF.partial
@@ -251,7 +251,7 @@ def annotate_rows(rows: list[dict], summary: dict | None) -> list[dict]:
             elif is_strehl_row(label) and summary["strehl_fields"]:
                 extra = strehl_note(summary)
             elif is_wavefront_row(label):
-                extra = WAVEFRONT_NOTE
+                extra = DETAIL_MARK + WAVEFRONT_NOTE  # detail: the row's own summary may be long
         if extra:
             entry = entry | {"note": join_notes(entry["note"], extra)}
         annotated.append(entry)
