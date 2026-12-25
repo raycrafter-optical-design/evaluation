@@ -4510,7 +4510,11 @@
      "zemax": 0.07230215794614882,
      "raycrafter": 0.07302054235965866
     },
-    "equivalent_angle_deg": 0.0
+    "equivalent_angle_deg": 0.0,
+    "rms_wavefront_stop_on_galvo_waves": {
+     "zemax": 0.07302054239498199,
+     "raycrafter": 0.07302054235965866
+    }
    },
    {
     "galvo_angle_deg": 1.0,
@@ -4537,7 +4541,11 @@
      "zemax": 0.07293014190632592,
      "raycrafter": 0.07366048341487211
     },
-    "equivalent_angle_deg": 1.414177660951948
+    "equivalent_angle_deg": 1.414177660951948,
+    "rms_wavefront_stop_on_galvo_waves": {
+     "zemax": 0.07366126515812818,
+     "raycrafter": 0.07366048341487211
+    }
    },
    {
     "galvo_angle_deg": 2.0,
@@ -4564,7 +4572,11 @@
      "zemax": 0.07482551499637632,
      "raycrafter": 0.07559318258889189
     },
-    "equivalent_angle_deg": 2.82813986744283
+    "equivalent_angle_deg": 2.82813986744283,
+    "rms_wavefront_stop_on_galvo_waves": {
+     "zemax": 0.07559648076976634,
+     "raycrafter": 0.07559318258889189
+    }
    },
    {
     "galvo_angle_deg": 3.0,
@@ -4591,7 +4603,11 @@
      "zemax": 0.07801705775178949,
      "raycrafter": 0.07885178289173089
     },
-    "equivalent_angle_deg": 4.241670935281773
+    "equivalent_angle_deg": 4.241670935281773,
+    "rms_wavefront_stop_on_galvo_waves": {
+     "zemax": 0.07885989890596967,
+     "raycrafter": 0.07885178289173089
+    }
    },
    {
     "galvo_angle_deg": 4.0,
@@ -4618,7 +4634,11 @@
      "zemax": 0.08253717290940585,
      "raycrafter": 0.08347592713954503
     },
-    "equivalent_angle_deg": 5.654554720574264
+    "equivalent_angle_deg": 5.654554720574264,
+    "rms_wavefront_stop_on_galvo_waves": {
+     "zemax": 0.08349228506775164,
+     "raycrafter": 0.08347592713954503
+    }
    },
    {
     "galvo_angle_deg": 5.0,
@@ -4645,7 +4665,11 @@
      "zemax": 0.08840667669651205,
      "raycrafter": 0.08949645922851635
     },
-    "equivalent_angle_deg": 7.066574389261594
+    "equivalent_angle_deg": 7.066574389261594,
+    "rms_wavefront_stop_on_galvo_waves": {
+     "zemax": 0.08952643240990292,
+     "raycrafter": 0.08949645922851635
+    }
    },
    {
     "galvo_angle_deg": 6.0,
@@ -4672,7 +4696,11 @@
      "zemax": 0.09562596570562758,
      "raycrafter": 0.09692646021896538
     },
-    "equivalent_angle_deg": 8.477512185929957
+    "equivalent_angle_deg": 8.477512185929957,
+    "rms_wavefront_stop_on_galvo_waves": {
+     "zemax": 0.09697855441284267,
+     "raycrafter": 0.09692646021896538
+    }
    },
    {
     "galvo_angle_deg": 7.0,
@@ -4699,7 +4727,11 @@
      "zemax": 0.10417933941528326,
      "raycrafter": 0.10576546252620816
     },
-    "equivalent_angle_deg": 9.887149201653878
+    "equivalent_angle_deg": 9.887149201653878,
+    "rms_wavefront_stop_on_galvo_waves": {
+     "zemax": 0.10585257826793652,
+     "raycrafter": 0.10576546252620816
+    }
    },
    {
     "galvo_angle_deg": 8.0,
@@ -4726,7 +4758,11 @@
      "zemax": 0.11405918292055717,
      "raycrafter": 0.11602352068491127
     },
-    "equivalent_angle_deg": 11.295265140641167
+    "equivalent_angle_deg": 11.295265140641167,
+    "rms_wavefront_stop_on_galvo_waves": {
+     "zemax": 0.11619555635498341,
+     "raycrafter": 0.11602352068491127
+    }
    }
   ]
  }

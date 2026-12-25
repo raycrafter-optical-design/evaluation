@@ -14447,6 +14447,11 @@
 "result": "match",
 "route_b": 0.0001
 },
+"raycrafter|from_zemax/twinkle_scan_lens|Galvo scan, Zemax's stop moved to the galvo: RMS wavefront": {
+"delta": 0.0001720356700721376,
+"result": "match",
+"route_b": 0.001
+},
 "raycrafter|from_zemax/twinkle_scan_lens|Galvo scan: RMS spot": {
 "delta": 0.0,
 "result": "match",
@@ -14454,7 +14459,7 @@
 },
 "raycrafter|from_zemax/twinkle_scan_lens|Galvo scan: RMS wavefront": {
 "delta": 0.0019643377643541043,
-"result": "partial",
+"result": "definition",
 "route_b": 0.001
 },
 "raycrafter|from_zemax/twinkle_scan_lens|Galvo scan: distance of the chief ray from the axis": {

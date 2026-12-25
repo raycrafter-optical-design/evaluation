@@ -106,6 +106,9 @@ SYSTEM = "field_sweep_flat_image"
 CURVED_SYSTEM = "field_sweep"  # the same with the image curved, as the file has it
 GALVO_SYSTEM = "as_authored_flat_image"
 AUTHORED_GALVO_SYSTEM = "as_authored"
+# The same galvo scan with Zemax's stop moved onto the galvo, where the beam pivots, so that
+# Zemax's reference sphere is about the same stop as RayCrafter's (evaluation #269)
+STOP_ON_GALVO_SYSTEM = "stop_on_galvo/as_authored_flat_image"
 ZEMAX = ZEMAX_MARKS
 ZEMAX_SECOND = {**ZEMAX, "marker": "s"}
 
@@ -1443,10 +1446,18 @@ def compare_galvo(bench: Bench, design_dir: Path) -> dict:
     beam as ENPD from infinity, round before the flat galvo mirror, and RayCrafter's own galvo
     import (``zmx_galvo``) does the same. A beam round on the pupil plane is 1/cos(angle) wider
     in one direction at the equivalent angle, which made the RMS spot up to 0.44 % low (#269).
+
+    Where Zemax was also run with its stop on the galvo (``STOP_ON_GALVO_SYSTEM``), each angle
+    also has ``rms_wavefront_stop_on_galvo_waves``: the same RayCrafter number beside Zemax's from
+    that run, the like-for-like comparison of the wavefront (``definitions.galvo_wavefront``).
     """
     folder = zemax.reference_folder(design_dir) / GALVO_SYSTEM
     numbers = zemax.read_table(folder / "configurations.csv")
     seen: dict[float, dict] = {row["galvo_angle_deg"]: row for row in numbers}
+    moved = zemax.reference_folder(design_dir) / STOP_ON_GALVO_SYSTEM / "configurations.csv"
+    stop_on_galvo = (
+        {row["galvo_angle_deg"]: row for row in zemax.read_table(moved)} if moved.exists() else {}
+    )
     angles = sorted(angle for angle in seen if angle >= 0)
     bench.remove_fields(list(range(1, len(bench.fields))))
     bench.set_field(0, angle_deg=equivalent_angle_deg(angles[0]), round_across_beam=True)
@@ -1460,6 +1471,13 @@ def compare_galvo(bench: Bench, design_dir: Path) -> dict:
         }
         for index, angle in enumerate(angles)
     ]
+    for entry in rows:
+        if entry["galvo_angle_deg"] in stop_on_galvo:
+            theirs = stop_on_galvo[entry["galvo_angle_deg"]]["rms_wavefront_centroid_waves"]
+            entry["rms_wavefront_stop_on_galvo_waves"] = {
+                "zemax": theirs,
+                "raycrafter": entry["rms_wavefront_waves"]["raycrafter"],
+            }
     return {"angles": rows}
 
 

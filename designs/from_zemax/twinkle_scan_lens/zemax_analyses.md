@@ -150,3 +150,5 @@ finding is wrong.
 Against RayCrafter's own numbers (the comparison's) the difference is 3.5e-11 waves on the axis and 1.7e-4 at 8 degrees (0.0020 with the file's stop, the Partial row). **The prediction holds to 1e-5 up to 3 degrees and to 1.7e-4
 (0.15 %) at 8 degrees:** the reference sphere's stop is the cause of nearly all of the row's 0.0020 (91 % at 8 degrees), and the rest grows with the angle. This is a different system (the file's stop is on surface 16), so the Partial row
 (file as authored) is not rescored on it; whether to show it as a definition is the operator's decision (evaluation #269).
+
+**Since 2026-12-25** (the operator's decision on evaluation #269): the page compares RayCrafter's equivalent beams with this run in a row of its own ("Galvo scan, Zemax's stop moved to the galvo: RMS wavefront", a match), and the row against the file as authored is shown as a different definition, not scored (`pages/definitions.galvo_wavefront`).

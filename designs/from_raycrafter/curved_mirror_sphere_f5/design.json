@@ -29,7 +29,7 @@
   },
   {
    "what": "MTF (Partial).",
-   "cause": "Not located: mirror systems, on axis too, where Zemax's pupil mapping is nearly linear (<a href=\"https://github.com/raycrafter-optical-design/evaluation/issues/265\">evaluation #265</a>).",
+   "cause": "Zemax's FFT frequency axis, 0.435 % short (a Zemax cause), explains none of the gap on the axis: with RayCrafter's curve on Zemax's axis it is 0.0065 (0.0063 as scored); at 0.25 degree, 0.0033 (0.0041). The rest is under investigation (<a href=\"https://github.com/raycrafter-optical-design/evaluation/issues/265\">evaluation #265</a>).",
    "ref": "evaluation #265",
    "rows": {
     "raycrafter": [

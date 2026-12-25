@@ -522,20 +522,34 @@ def chief_position_row(angles: list[dict], label: str) -> dict:
     )
 
 
+# The like-for-like row of the galvo scan's wavefront: Zemax's galvo file with its stop moved
+# from the last lens surface onto the galvo, where the beam pivots (evaluation #269).
+STOP_ON_GALVO_KEY = "rms_wavefront_stop_on_galvo_waves"
+STOP_ON_GALVO_LABEL = definitions.STOP_ON_GALVO_LABEL
+STOP_ON_GALVO_NOTE = (
+    "Not the file as authored: Zemax's galvo scan with its stop moved from the last lens "
+    "surface to the galvo, where the beam pivots, so that both reference spheres are about the "
+    'same stop (<a href="https://github.com/raycrafter-optical-design/evaluation/issues/269">'
+    "evaluation #269</a>)"
+)
+
+
 def galvo_rows(
     angles: list[dict],
     label: str = "Galvo scan",
     note: str = "Beams at the equivalent angles",
 ) -> list[dict]:
     """RayCrafter's rows for a galvo scan, each galvo angle beside Zemax's: by default the
-    scan on a flat image, given equivalent beams."""
+    scan on a flat image, given equivalent beams. Where every angle also has Zemax's wavefront
+    with its stop on the galvo, a row compares RayCrafter's with it (``STOP_ON_GALVO_LABEL``):
+    the like-for-like row of the wavefront (``definitions.galvo_wavefront``, evaluation #269)."""
 
     def pair(key: str) -> tuple[list[float], list[float]]:
         return [angle[key]["raycrafter"] for angle in angles], [
             angle[key]["zemax"] for angle in angles
         ]
 
-    return [
+    rows = [
         row(
             f"{label}: distance of the chief ray from the axis",
             worst_absolute(*pair("chief_distance_from_axis_mm")),
@@ -545,6 +559,11 @@ def galvo_rows(
         spot_row(f"{label}: RMS spot", *pair("rms_spot_mm"), skip_missing=True),
         wavefront_row(f"{label}: RMS wavefront", *pair("rms_wavefront_waves")),
     ]
+    if angles and all(STOP_ON_GALVO_KEY in angle for angle in angles):
+        rows.append(
+            wavefront_row(STOP_ON_GALVO_LABEL, *pair(STOP_ON_GALVO_KEY), STOP_ON_GALVO_NOTE)
+        )
+    return rows
 
 
 def huygens_numbers(field: dict, key: str) -> dict:

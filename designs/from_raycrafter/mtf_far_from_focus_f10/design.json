@@ -17,7 +17,7 @@
  "not_working": [
   {
    "what": "Geometric MTF (Partial).",
-   "cause": "Zemax's Geometric MTF. RayCrafter's follows the exact curve of this ideal lens at the five frequencies predicted (within 0.003); Zemax's is up to 0.019 from it: it reads low at 0.2 cycles/mm and fills the null at 3.2, where the row's 0.019 is. Why Zemax does so is not located (<a href=\"https://github.com/raycrafter-optical-design/evaluation/issues/256\">evaluation #256</a>).",
+   "cause": "Zemax's Geometric MTF. RayCrafter's follows the exact curve of this ideal lens (within 0.001 at its own frequencies, 0.003 read at Zemax's); Zemax's is up to 0.020 from it: it reads low at 0.2 cycles/mm and fills the null at 3.2, where the row's 0.019 is (<a href=\"https://github.com/raycrafter-optical-design/evaluation/issues/256\">evaluation #256</a>).",
    "ref": "evaluation #256",
    "rows": {
     "raycrafter": [

@@ -14,7 +14,7 @@
   0.6562725,
   0.4861327
  ],
- "lede": "A Schmidt-Cassegrain RayCrafter designs live from its aperture and focal ratios. The expected numbers and passes are in zemax_analyses.md. The geometric MTF is within 0.0062 of Zemax's re-run (Partial; the 0.03 pass holds).",
+ "lede": "A Schmidt-Cassegrain RayCrafter designs live from its aperture and focal ratios. The expected numbers and passes are in zemax_analyses.md. The geometric MTF is within 0.0062 of Zemax's re-run (Partial; the 0.03 pass holds), which is not the transfer of Zemax's own rays (evaluation #256).",
  "findings": [],
  "export_leaves_out": [
   "- which wavelength each field has (they come back as the angles at the main wavelength, plus an on-axis field for each other wavelength)",
@@ -24,8 +24,8 @@
  "not_working": [
   {
    "what": "RayCrafter: geometric MTF (Partial).",
-   "cause": "RayCrafter's geometric MTF is within 0.0062 of Zemax's re-run Geometric MTF at both fields, at Zemax's own frequencies: inside the 0.03 pass, over the 0.005 match limit. Not located (<a href=\"https://github.com/raycrafter-optical-design/evaluation/issues/253\">evaluation #253</a>).",
-   "ref": "evaluation #253",
+   "cause": "Zemax's Geometric MTF is not the transfer of its own rays: on the axis at 1.2 cycles/mm, near a null, Zemax's rays give 0.009 and RayCrafter's 0.008, and Zemax prints 0.0007. RayCrafter's transfer summed at Zemax's frequencies is within 0.0072 of Zemax's, and its curve as read within 0.0015 of that, so the row's 0.0062 is Zemax's (<a href=\"https://github.com/raycrafter-optical-design/evaluation/issues/256\">evaluation #256</a>).",
+   "ref": "evaluation #256",
    "rows": {
     "raycrafter": [
      "Geometric MTF, every field"

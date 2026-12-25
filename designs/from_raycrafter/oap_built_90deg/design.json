@@ -13,12 +13,13 @@
  "wavelengths_um": [
   0.55
  ],
- "lede": "An off-axis parabola built in RayCrafter, the part of Thorlabs' MPD129-G01. Rays and spots match: a point on the axis, coma off it. The focal length is not scored, as Zemax gives the parent's. Partial: the on-axis MTF, as for Thorlabs' file (raycrafter #409). Fail: the geometric MTF at 1 degree, 0.0496 from Zemax's at its first null (sagittal, 3 cycles/mm; evaluation #256).",
+ "lede": "An off-axis parabola built in RayCrafter, the part of Thorlabs' MPD129-G01. Rays and spots match. The focal length is not scored, as Zemax gives the parent's. Partial: the on-axis MTF, as for Thorlabs' file (raycrafter #409). Fail: the geometric MTF at 1 degree, 0.0496: Zemax's fills the first null (sagittal, 3 cycles/mm; evaluation #256); 0.023 is our reading, not Zemax's (evaluation #253).",
  "findings": [],
  "not_working": [
   {
    "what": "RayCrafter: geometric MTF at 1 degree (Fail).",
-   "cause": "At Zemax's own frequencies RayCrafter's geometric MTF is within 0.019 of Zemax's re-run at 1 degree (0.0048 on the axis), except at the MTF's first null, sagittal 3 cycles/mm, where Zemax's null is shallower (0.0496). Under investigation: the depth of that null (<a href=\"https://github.com/raycrafter-optical-design/evaluation/issues/256\">evaluation #256</a>).",
+   "cause": "Zemax's Geometric MTF fills the first null (sagittal, 3 cycles/mm): Zemax's own rays give 0.006 there, as RayCrafter's do, Zemax prints 0.078, and that alone makes the row a Fail (<a href=\"https://github.com/raycrafter-optical-design/evaluation/issues/256\">evaluation #256</a>). It does not explain the rest, 0.023: the row reads RayCrafter's curve by straight lines, 0.028 at the null; that part stays under <a href=\"https://github.com/raycrafter-optical-design/evaluation/issues/253\">evaluation #253</a>.",
+   "detail": "<!--more-->RayCrafter's transfer summed at Zemax's own frequencies is within 0.0140 of Zemax's tangentially (0.5 cycles/mm, Zemax's first step, where it reads low) and 0.072 sagittally (3 cycles/mm), where Zemax's own rays give 0.0056. The straight-line reading is at most 0.023 from that sum, at the null: with Zemax's fill alone the row would be 0.072, with our reading alone 0.023 (Partial). Confirmed on the closed form of an ideal lens (mtf_far_from_focus_f10).",
    "ref": "evaluation #256",
    "rows": {
     "raycrafter": [
