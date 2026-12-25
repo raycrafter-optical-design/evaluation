@@ -59,6 +59,9 @@ SPOT_RINGS = 10  # as the designs' zemax_analyses.json
 # within 1 % or 15 nm (``tolerances.RMS_SPOT``'s floor), and the focal length within 0.01 %,
 # both well inside the pages' scales: a value that went to the wrong surface moves them far more.
 VALUE_TOLERANCE = 1e-9
+# An object at infinity: Zemax's editor holds 1e10 for its distance, and its lens data infinity,
+# which a run writes as null.
+INFINITE_DISTANCE_MM = 1e10
 EDITOR_CELL_TOLERANCE = 1e-7
 CHIEF_RAY_TOLERANCE_MM = 1e-3
 RMS_SPOT_TOLERANCE = 0.01
@@ -110,8 +113,11 @@ def applied_value(row: Any, system: dict[str, Any]) -> Any:
     number = row.first_number
     if row.operand in ("THIC", "CRVT", "CONN", "GLSS", "SDIA", "MIND", "MABB"):
         surface = surfaces[number]
+        thickness = surface["thickness_mm"]
+        if number == 0 and thickness is None:
+            thickness = INFINITE_DISTANCE_MM
         return {
-            "THIC": lambda: surface["thickness_mm"],
+            "THIC": lambda: thickness,
             "CRVT": lambda: curvature(surface["radius_mm"]),
             "CONN": lambda: surface["conic"],
             "GLSS": lambda: surface["material"],

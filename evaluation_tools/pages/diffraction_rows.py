@@ -1,9 +1,11 @@
 """Verdict rows for the MTF and the Strehl ratio that depend on what Zemax's own output says about
-how far it can be trusted as a reference (evaluation #84, #86 and #260).
+how far it can be trusted as a reference (evaluation #84, #86, #260 and #265).
 
-* **MTF** (``mtf_row_by_field``): where Zemax's Huygens MTF exists and its grid can be trusted
-  (``huygens_trust``), RayCrafter's MTF is compared with it, with the same tolerances; the FFT
-  difference stays in the note beside it. Zemax's FFT MTF makes two approximations that the
+* **MTF** (``mtf_row_by_field``): where the exact MTF of Zemax's own rays can be worked out and
+  its guards hold, that is the reference (``mtf_reference.py``; the operator's decision of
+  2026-12-25), and none of the rules below applies. Elsewhere, where Zemax's Huygens MTF exists
+  and its grid can be trusted (``huygens_trust``), RayCrafter's MTF is compared with it, with the
+  same tolerances; the FFT difference stays in the note beside it. Zemax's FFT MTF makes two approximations that the
   Huygens MTF does not: it takes the pupil index as linear in the direction cosine, and it scales
   the frequencies by the rays' own angles (h/f'), not by the reference sphere centred on the image
   (h/R), so it is off where the image is away from the focus (raycrafter #558, evaluation #260).
@@ -42,7 +44,7 @@ from pathlib import Path
 
 from evaluation_tools.designs import REPO_ROOT
 from evaluation_tools.differences import largest, worst_absolute
-from evaluation_tools.pages import tolerances
+from evaluation_tools.pages import mtf_reference, tolerances
 from evaluation_tools.pages.concise import MORE_MARK
 from evaluation_tools.pages.rows import (
     DETAIL_MARK,
@@ -218,7 +220,9 @@ def mtf_row_by_field(label: str, per_field: list[dict], note: str = "") -> dict:
         ``huygens_unexplained`` (the chief ray meets a curved image off its normal, where the
         Huygens MTF is no reference: the field is scored against the FFT MTF, evaluation #264)
         and ``huygens_unexplained_difference``. ``zemax_curve``, if given, is which listing of
-        Zemax's MTF the field was scored against (``zemax_curve_note``).
+        Zemax's MTF the field was scored against (``zemax_curve_note``). ``exact_difference``
+        (against the exact MTF of Zemax's own rays, ``mtf_reference.exact_numbers``) is what is
+        scored where it is there, with no other rule applied.
     note : str
         The row's note.
 
@@ -228,9 +232,14 @@ def mtf_row_by_field(label: str, per_field: list[dict], note: str = "") -> dict:
         A verdict row against ``tolerances.MTF`` whose result is the worst of its fields'. A
         trusted Huygens MTF is the comparison wherever there is one; without it, a field with an
         uneven pupil mapping that would Fail is Partial, unless its Strehl ratio fails too.
+        ``exact_unmatched`` is set where a field scored against the exact MTF does not match.
     """
     scored, statuses, huygens_used, softened, kept, unsure = [], [], [], [], [], []
     for entry in per_field:
+        if mtf_reference.is_exact(entry):
+            scored.append(entry["exact_difference"])
+            statuses.append(status_of(entry["exact_difference"], tolerances.MTF))
+            continue
         difference = entry["difference"]
         residual = entry.get("residual", math.nan)
         uneven = residual > tolerances.PUPIL_MAPPING_UNEVEN
@@ -288,7 +297,8 @@ def mtf_row_by_field(label: str, per_field: list[dict], note: str = "") -> dict:
         for template, entries in ((UNEVEN_PUPIL_NOTE, softened), (STREHL_FAILS_NOTE, kept))
         if entries
     ]
-    untrusted = [entry for entry in per_field if entry.get("huygens_untrusted")]
+    by_zemax = [entry for entry in per_field if not mtf_reference.is_exact(entry)]
+    untrusted = [entry for entry in by_zemax if entry.get("huygens_untrusted")]
     if untrusted:
         explanations.append(
             UNTRUSTED_HUYGENS_NOTE.format(
@@ -299,7 +309,7 @@ def mtf_row_by_field(label: str, per_field: list[dict], note: str = "") -> dict:
                 differences=_numbers(untrusted, "huygens_untrusted_difference"),
             )
         )
-    unexplained = [entry for entry in per_field if entry.get("huygens_unexplained")]
+    unexplained = [entry for entry in by_zemax if entry.get("huygens_unexplained")]
     if unexplained:
         explanations.append(
             UNEXPLAINED_HUYGENS_NOTE.format(
@@ -332,6 +342,11 @@ def mtf_row_by_field(label: str, per_field: list[dict], note: str = "") -> dict:
     read = zemax_curve_note(per_field)
     if read:
         explanations.append(read)
+    reference = mtf_reference.reference_note(per_field)
+    if reference:
+        explanations.insert(0, reference)
+    if mtf_reference.unmatched(per_field, tolerances.MTF.match):
+        result["exact_unmatched"] = True
     if explanations:
         result["note"] = join_notes(note, *explanations)
     return result
@@ -373,8 +388,11 @@ def weights_the_pupil_differently(entry: dict) -> bool:
     entry : dict
         A field of ``mtf_row_by_field``'s input. Needs ``fft_vs_huygens``, ``huygens_difference``
         (a trusted Huygens MTF), ``density_spread`` and ``outside_range`` (how far RayCrafter's
-        MTF lies outside the band between Zemax's two curves).
+        MTF lies outside the band between Zemax's two curves). A field with an exact MTF
+        (``mtf_reference``) has a reference, so it is always scored.
     """
+    if mtf_reference.is_exact(entry):
+        return False
     needed = ("fft_vs_huygens", "huygens_difference", "density_spread", "outside_range")
     if any(not math.isfinite(entry.get(key, math.nan)) for key in needed):
         return False

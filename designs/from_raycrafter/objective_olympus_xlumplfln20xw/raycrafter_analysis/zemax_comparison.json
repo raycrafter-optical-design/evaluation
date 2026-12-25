@@ -1,8 +1,8 @@
 {
  "versions": {
   "optiland": "0.7.1",
-  "raycrafter": "0.1.8.dev97+g23c2d9b09",
-  "raycrafter_commit": "23c2d9b0949461524897e580c0b69a1fcc14131c",
+  "raycrafter": "0.1.8.dev206+g082c8a17a",
+  "raycrafter_commit": "082c8a17afcaaea64d67e82adabcbb1c01ae417e",
   "zospy": "2.2.0",
   "opticstudio": "24.1.3"
  },
@@ -566,11 +566,11 @@
    "ray_slope_worst_difference": 1.3837746194143356e-10,
    "divergence_urad": {
     "zemax": 69.37762930566271,
-    "raycrafter": 69.37761547772593
+    "raycrafter": 69.37761547780168
    },
    "divergence_urad_same_rays": {
-    "zemax": 66.39835187372407,
-    "raycrafter": 66.39835456430708,
+    "zemax": 66.39835187372408,
+    "raycrafter": 66.39835456430707,
     "zemax_definition": 66.39835192379306
    },
    "rms_wavefront_waves": {
@@ -579,16 +579,16 @@
    },
    "strehl": {
     "zemax": 0.244,
-    "raycrafter": 0.23407750035765812,
-    "raycrafter_equal_amplitude": 0.23407750084454693,
-    "zemax_converged_strehl": 0.23407817479020013,
-    "zemax_converged_even_weight": 0.234077303373879,
-    "zemax_converged_at_centre": 0.23407817479020013,
+    "raycrafter": 0.23407750035356448,
+    "raycrafter_equal_amplitude": 0.2340775008404518,
+    "zemax_converged_strehl": 0.23407817479022983,
+    "zemax_converged_even_weight": 0.23407730337390892,
+    "zemax_converged_at_centre": 0.23407817479022983,
     "zemax_converged_rim": 1.0,
     "zemax_converged_rim_spread": 0.0,
-    "zemax_converged_fit_waves": 2.680108863728492e-07
+    "zemax_converged_fit_waves": 2.680108858177377e-07
    },
-   "pupil_mapping_residual": 0.1786954896978327,
+   "pupil_mapping_residual": 0.17869548969783258,
    "pupil_density_spread": 29.60650590455391,
    "mtf": {
     "declined": "No MTF: the output is collimated"
@@ -626,15 +626,15 @@
    },
    "rays_compared": 253,
    "ray_position_worst_difference_mm": 1.0170555176117148e-06,
-   "ray_slope_worst_difference": 2.1366244695499262e-10,
+   "ray_slope_worst_difference": 2.1366099823542626e-10,
    "divergence_urad": {
     "zemax": 0.0,
-    "raycrafter": 48.66327395729172
+    "raycrafter": 48.66327395729563
    },
    "divergence_urad_through": {
-    "zemax": 50.5148960105049,
-    "raycrafter": 50.514871285260206,
-    "zemax_definition": 50.52757924177138
+    "zemax": 50.514896010504906,
+    "raycrafter": 50.51487128526021,
+    "zemax_definition": 50.527579241771356
    },
    "rms_wavefront_waves": {
     "declined": "No diffraction image: the output is collimated (see the Strehl ratio against field angle)",
@@ -642,14 +642,14 @@
    },
    "strehl": {
     "zemax": 0.708,
-    "raycrafter": 0.7051803095131033,
-    "raycrafter_equal_amplitude": 0.7051803235371583,
+    "raycrafter": 0.7051803095620913,
+    "raycrafter_equal_amplitude": 0.7051803235860619,
     "zemax_converged_off_axis": true,
     "zemax_converged_not_computed": "78 of Zemax's 331 rays are stopped or lost there, and its output does not say where the rim cuts the pupil",
     "zemax_converged_refused_by": "rays stopped"
    },
    "pupil_mapping_residual": 0.6319433987173995,
-   "pupil_density_spread": 2962.0834246025297,
+   "pupil_density_spread": 2962.083424654954,
    "mtf": {
     "declined": "No MTF: the output is collimated"
    },
@@ -689,12 +689,12 @@
    "ray_slope_worst_difference": 2.2471249355226122e-10,
    "divergence_urad": {
     "zemax": 0.0,
-    "raycrafter": 71.16000925149463
+    "raycrafter": 71.16000925151211
    },
    "divergence_urad_through": {
-    "zemax": 73.92760944142452,
+    "zemax": 73.92760944142454,
     "raycrafter": 73.92758172304823,
-    "zemax_definition": 73.99525044760584
+    "zemax_definition": 73.99525044760593
    },
    "rms_wavefront_waves": {
     "declined": "No diffraction image: the output is collimated (see the Strehl ratio against field angle)",
@@ -702,14 +702,14 @@
    },
    "strehl": {
     "zemax": 0.384,
-    "raycrafter": 0.3893101593289019,
-    "raycrafter_equal_amplitude": 0.3893108532833528,
+    "raycrafter": 0.38931015931009033,
+    "raycrafter_equal_amplitude": 0.3893108532589277,
     "zemax_converged_off_axis": true,
     "zemax_converged_not_computed": "146 of Zemax's 331 rays are stopped or lost there, and its output does not say where the rim cuts the pupil",
     "zemax_converged_refused_by": "rays stopped"
    },
    "pupil_mapping_residual": 1.1895624614083748,
-   "pupil_density_spread": 6471.089867970012,
+   "pupil_density_spread": 6471.089867303062,
    "mtf": {
     "declined": "No MTF: the output is collimated"
    },
@@ -791,27 +791,27 @@
     NaN
    ],
    "raycrafter": [
-    0.18182214492294946,
-    0.1779508873759955,
-    0.17143058177166942,
-    0.16454832239699194,
-    0.1571978799688837,
-    0.1491800977041987,
-    0.14032747079817237,
-    0.13048313922365304,
-    0.11956951749860029,
-    0.10761987521794535,
-    0.09484828650519601,
-    0.08179664098444912,
-    0.06953650140960546,
-    0.060095235989861086,
-    0.05653482351738577,
-    0.061226434007204386,
-    0.07345244510266667,
-    0.09064392551177501,
-    0.11061247697561116,
-    0.13197934945458348,
-    0.15385018968043143
+    0.18182214492350812,
+    0.1779508873770124,
+    0.17143058177214304,
+    0.16454832239514497,
+    0.15719787997206053,
+    0.14918009770136303,
+    0.14032747080138216,
+    0.13048313922129426,
+    0.1195695174995749,
+    0.10761987521871497,
+    0.09484828650568593,
+    0.08179664098193089,
+    0.0695365014082362,
+    0.06009523599132733,
+    0.05653482351787632,
+    0.061226434009155596,
+    0.07345244509594943,
+    0.09064392551119078,
+    0.11061358594194665,
+    0.13197934945368278,
+    0.15385018967878838
    ],
    "zemax_operand_counts_stopped_rays": [
     0.18181928996477253,
@@ -837,7 +837,7 @@
     NaN
    ]
   },
-  "first_angle_with_stopped_rays_deg": 0.44615065405065346
+  "first_angle_with_stopped_rays_deg": 0.35692052324052276
  },
  "distortion": {
   "grid_largest_percent": {
@@ -1026,30 +1026,30 @@
    ],
    "zemax_rms_waves": 0.18148179,
    "raycrafter_waves": [
-    -0.2564768535056745,
-    -4.2042203052261584e-12,
-    1.05762438737389e-11,
-    -0.17973820061972756,
-    1.841827038107091e-12,
-    3.0748745563635715e-12,
-    -1.8010942672182229e-12,
-    7.2488369473600045e-12,
-    -2.6871465122479954e-12,
-    -2.4493549549697846e-12,
-    -0.026362601930626242,
-    -2.885747196756938e-12,
-    -1.0579896334017569e-12,
-    5.02214806200052e-13,
-    -2.0776392758992124e-12,
-    3.054032721161448e-12,
-    -1.6301400333762484e-12,
-    2.345271546411176e-12,
-    -4.013379472506129e-12,
-    -1.575880593553125e-12,
-    5.521465663155256e-12
+    -0.25647685350780913,
+    -2.441225934334411e-12,
+    4.0855591668921664e-12,
+    -0.17973820062078044,
+    2.3281558503694465e-12,
+    -1.504079590357526e-12,
+    1.4961444615624835e-12,
+    9.295491860628138e-12,
+    -1.447119289564206e-12,
+    -1.4800830236500994e-12,
+    -0.026362601926196227,
+    9.339878257208583e-13,
+    3.027672209863377e-12,
+    -5.53889377188394e-12,
+    -1.440055164822078e-12,
+    2.2763090087249083e-12,
+    6.505104948467931e-12,
+    -2.1000484692118494e-12,
+    -5.28213751995017e-12,
+    -2.288940228176e-12,
+    3.031502972912145e-12
    ],
-   "raycrafter_rms_waves": 0.1818221449229495,
-   "worst_difference_waves": 2.6888069373759427e-05,
+   "raycrafter_rms_waves": 0.1818221449235081,
+   "worst_difference_waves": 2.688807380377481e-05,
    "worst_term": 11
   },
   {

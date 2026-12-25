@@ -6,6 +6,7 @@ trace. Regenerate with `analyze_zmx` on this design (see the root README).
 | File | What it is |
 |---|---|
 | `results.json` | `analyze_zmx`: Optiland's message (`import_refused`) and the prescription as the file has it |
+| `zemax_comparison.json` | `compare_optiland`: the same message, so nothing else is compared |
 | `back prop start_utf8.zmx` | The copy of the Zemax file Optiland is given |
 
 **What stops it.** Surface 25 picks up the conic constant of surface 24 (`PKUP`). Both are flat, and

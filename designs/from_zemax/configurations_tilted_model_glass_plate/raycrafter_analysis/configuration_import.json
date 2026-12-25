@@ -2,8 +2,8 @@
  "design": "configurations_tilted_model_glass_plate",
  "versions": {
   "optiland": "0.7.1",
-  "raycrafter": "0.1.8.dev97+g23c2d9b09",
-  "raycrafter_commit": "23c2d9b0949461524897e580c0b69a1fcc14131c"
+  "raycrafter": "0.1.8.dev206+g082c8a17a",
+  "raycrafter_commit": "082c8a17afcaaea64d67e82adabcbb1c01ae417e"
  },
  "rows_as_applied": [
   {
@@ -145,7 +145,7 @@
     "effective_focal_length_mm": 100.0354710927187,
     "chief_x_mm": 0.0,
     "chief_y_mm": -0.12057719376050735,
-    "rms_spot_mm": 0.0005497518124981107
+    "rms_spot_mm": 0.0005497518124981271
    },
    "zemax": {
     "field_x_deg": 0.0,
@@ -158,7 +158,7 @@
     "rms_spot_mm": 0.0005497518124989553
    },
    "chief_ray_difference_mm": 2.3397950243975174e-14,
-   "rms_spot_difference_mm": 8.44593492366208e-16,
+   "rms_spot_difference_mm": 8.282220395616768e-16,
    "focal_length_difference": 2.220446049250313e-16,
    "checks": {
     "fields": true,
@@ -180,7 +180,7 @@
     "effective_focal_length_mm": 100.0354710927187,
     "chief_x_mm": 0.0,
     "chief_y_mm": 1.6247772232581899,
-    "rms_spot_mm": 0.0012829439083427454
+    "rms_spot_mm": 0.0012829439083427347
    },
    "zemax": {
     "field_x_deg": 0.0,
@@ -193,7 +193,7 @@
     "rms_spot_mm": 0.001282943908341875
    },
    "chief_ray_difference_mm": 2.4646951146678475e-14,
-   "rms_spot_difference_mm": 8.70397504071363e-16,
+   "rms_spot_difference_mm": 8.59772322781005e-16,
    "focal_length_difference": 2.220446049250313e-16,
    "checks": {
     "fields": true,
@@ -215,7 +215,7 @@
     "effective_focal_length_mm": 100.0354710927187,
     "chief_x_mm": 0.0,
     "chief_y_mm": -0.2736482706226035,
-    "rms_spot_mm": 0.0017492659495539828
+    "rms_spot_mm": 0.0017492659495539661
    },
    "zemax": {
     "field_x_deg": 0.0,
@@ -228,7 +228,7 @@
     "rms_spot_mm": 0.0017492659495555688
    },
    "chief_ray_difference_mm": 6.661338147750939e-16,
-   "rms_spot_difference_mm": 1.5859709379117959e-15,
+   "rms_spot_difference_mm": 1.6026676513680727e-15,
    "focal_length_difference": 2.220446049250313e-16,
    "checks": {
     "fields": true,
@@ -250,7 +250,7 @@
     "effective_focal_length_mm": 100.0354710927187,
     "chief_x_mm": 0.0,
     "chief_y_mm": 1.4710186597977821,
-    "rms_spot_mm": 0.0017696266216324825
+    "rms_spot_mm": 0.0017696266216324944
    },
    "zemax": {
     "field_x_deg": 0.0,
@@ -263,7 +263,7 @@
     "rms_spot_mm": 0.0017696266216332345
    },
    "chief_ray_difference_mm": 1.2878587085651816e-14,
-   "rms_spot_difference_mm": 7.520026268359459e-16,
+   "rms_spot_difference_mm": 7.400764029386053e-16,
    "focal_length_difference": 2.220446049250313e-16,
    "checks": {
     "fields": true,
@@ -285,7 +285,7 @@
     "effective_focal_length_mm": 100.0354710927187,
     "chief_x_mm": 0.0,
     "chief_y_mm": -0.4686871005405354,
-    "rms_spot_mm": 0.003933087511252492
+    "rms_spot_mm": 0.003933087511252512
    },
    "zemax": {
     "field_x_deg": 0.0,
@@ -298,7 +298,7 @@
     "rms_spot_mm": 0.0039330875112535395
    },
    "chief_ray_difference_mm": 2.398081733190338e-13,
-   "rms_spot_difference_mm": 1.0477729794899915e-15,
+   "rms_spot_difference_mm": 1.0278236595162582e-15,
    "focal_length_difference": 2.220446049250313e-16,
    "checks": {
     "fields": true,
@@ -320,7 +320,7 @@
     "effective_focal_length_mm": 100.0354710927187,
     "chief_x_mm": 0.0,
     "chief_y_mm": 1.274840317914729,
-    "rms_spot_mm": 0.0037933472253504326
+    "rms_spot_mm": 0.0037933472253504565
    },
    "zemax": {
     "field_x_deg": 0.0,
@@ -333,7 +333,7 @@
     "rms_spot_mm": 0.0037933472253497205
    },
    "chief_ray_difference_mm": 2.000621890374532e-13,
-   "rms_spot_difference_mm": 7.121039868884793e-16,
+   "rms_spot_difference_mm": 7.359564346831604e-16,
    "focal_length_difference": 2.220446049250313e-16,
    "checks": {
     "fields": true,

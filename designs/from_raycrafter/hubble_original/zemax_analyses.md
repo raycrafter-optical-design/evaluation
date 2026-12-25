@@ -53,3 +53,6 @@ Prediction (evaluation #265): each field's Huygens MTF is within about 0.003 of 
 (its FFT MTF: 0.0078 and 0.0087; the two Zemax MTFs differ by 0.0109). Predicted: within about 0.003 (385 rays; a little more at 129).
 On axis it is above 0.005, so the causes found in [evaluation #265](https://github.com/raycrafter-optical-design/evaluation/issues/265) do not account for this design; open. The Huygens cutoff, 75.39 cycles/mm,
 is 0.12 % above RayCrafter's 75.30; the FFT MTF's, 74.77, is 0.7 % below.
+
+**Since (2026-12-25).** Against the MTF worked out from Zemax's own rays, Zemax's Huygens MTF is up to 0.0088 off on axis and 0.0076 at
+0.05 degrees, and RayCrafter within 0.001. The gap is Zemax's ([evaluation #265](https://github.com/raycrafter-optical-design/evaluation/issues/265), its independent review).

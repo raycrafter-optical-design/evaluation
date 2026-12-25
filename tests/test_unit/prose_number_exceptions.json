@@ -36,14 +36,13 @@
   "1e-16": "B270's index difference from Zemax's, in the findings (raycrafter #216); no analysis file holds it"
  },
  "asphere_ACL2520U": {
-  "0.31": "pixel size of Zemax's Huygens MTF run, from Zemax's run settings and output",
   "512": "samples of Zemax's Huygens MTF run, from Zemax's run settings and output",
   "6.3": "frequency step of Zemax's Huygens MTF run, worked out from its window"
  },
  "asphere_Edmund67248": {
   "512": "samples of Zemax's Huygens MTF run, from Zemax's run settings and output",
-  "58": "frequency step of Zemax's Huygens MTF run, worked out from its window",
-  "67248": "the lens's part number"
+  "67248": "the lens's part number",
+  "124": "um, the width of Zemax's Huygens window: 512 samples of 0.24 um"
  },
  "asphere_Edmund67248_flipped": {
   "67248": "the lens's part number"
@@ -53,18 +52,22 @@
  },
  "cut_cone_object_point": {
   "0.032": "the cut cone's NA, a design parameter worked out from the lens rim",
-  "0.70": "the pupil radius the first, 10-ring Zemax run reached: history of the second run",
   "11.5": "the first, 10-ring Zemax run's spot (um), quoted as history of the second run",
-  "25.4": "the lens's diameter in mm, a design parameter"
+  "25.4": "the lens's diameter in mm, a design parameter",
+  "0.70": "of the pupil radius, where the 10-ring pattern of the first Zemax run stopped, quoted as history of the second run"
  },
  "fold_SMOD45": {
   "0.042": "Strehl of Zemax's Huygens grid for either sign of the reference sphere, from Zemax's run output, not in the comparison JSON",
   "0.8247": "tan of the ray angle over the pupil radius, from Zemax's own rays (review of round 4)",
   "183": "window of Zemax's Huygens MTF run, from Zemax's run settings and output",
-  "512": "samples of Zemax's Huygens MTF run, from Zemax's run settings and output"
+  "512": "samples of Zemax's Huygens MTF run, from Zemax's run settings and output",
+  "0.352": "Strehl ratio at 10 deg with a phase recovered from the directions of Zemax's own rays, worked out from Zemax's own rays (raycrafter #199 and its independent review); no analysis file holds it",
+  "0.359": "Strehl ratio at 10 deg with a phase recovered from the directions of Zemax's own rays, worked out from Zemax's own rays (raycrafter #199 and its independent review); no analysis file holds it"
  },
  "fold_periscope_clipping_mirror": {
-  "0.157": "Zemax's Huygens Strehl of fold_clipping_mirror (one mirror), a number of another design"
+  "0.157": "Zemax's Huygens Strehl of fold_clipping_mirror (one mirror), a number of another design",
+  "0.0054": "Zemax's MTF against the MTF worked out from Zemax's own rays and OPD (evaluation #312 and its independent review); no analysis file holds it",
+  "0.237": "the value the pass criterion was written with, before Zemax's run (raycrafter #198)"
  },
  "ideal_lens_behind_aberrated_singlet": {
   "0.68": "the per-ray phase before raycrafter #233 (third field), quoted as history of the fix",
@@ -82,9 +85,7 @@
  },
  "LSM54-850-in-system": {
   "250": "the tube lens's focal length, as Thorlabs gives it (two ACT508-500-B): a part's name, not a result",
-  "0.376": "Zemax's RMS wavefront (to centroid) at 10.25 deg, 0.3757 waves, in Zemax_reference_output/own_fields/field_+10p253_deg/zernike_standard.txt: Zemax's run against the expected 0.377 of zemax_analyses.md, not a row's number",
-  "0.920": "the corner square of the chessboard over the middle ones, measured on the figures of evaluation #194 with the fix of raycrafter #582 (its handoff comment); no analysis file holds it",
-  "0.949": "as the number beside it, read off Zemax's own Image Simulation picture"
+  "0.376": "Zemax's RMS wavefront (to centroid) at 10.25 deg, 0.3757 waves, in Zemax_reference_output/own_fields/field_+10p253_deg/zernike_standard.txt: Zemax's run against the expected 0.377 of zemax_analyses.md, not a row's number"
  },
  "cousa_with_achromat_scan_engine": {
   "10.11": "the farthest ray at the vendor's stop in Zemax's run, mm (as_exported/surfaces.csv, surface 11), not in the comparison file",
@@ -93,9 +94,7 @@
   "0.5682": "a RayCrafter probe at the pinned commit (review of PR #166), not stored in the analysis files: RayCrafter's map RMS, waves, at another sampling (trace_wavefronts, 64 or 513 rays across) or Zemax's on-axis map (Zemax_reference_output, field_+0_deg/wavefront_map_grid.csv), which no row scores",
   "0.4714": "a RayCrafter probe at the pinned commit (review of PR #166), not stored in the analysis files: RayCrafter's map RMS, waves, at another sampling (trace_wavefronts, 64 or 513 rays across) or Zemax's on-axis map (Zemax_reference_output, field_+0_deg/wavefront_map_grid.csv), which no row scores",
   "0.4790": "a RayCrafter probe at the pinned commit (review of PR #166), not stored in the analysis files: RayCrafter's map RMS, waves, at another sampling (trace_wavefronts, 64 or 513 rays across) or Zemax's on-axis map (Zemax_reference_output, field_+0_deg/wavefront_map_grid.csv), which no row scores",
-  "0.4724": "a RayCrafter probe at the pinned commit (review of PR #166), not stored in the analysis files: RayCrafter's map RMS, waves, at another sampling (trace_wavefronts, 64 or 513 rays across) or Zemax's on-axis map (Zemax_reference_output, field_+0_deg/wavefront_map_grid.csv), which no row scores",
-  "0.983": "the corner square of the chessboard over the middle ones, measured on the figures of evaluation #194 with the fix of raycrafter #582 (its handoff comment); no analysis file holds it",
-  "0.992": "as the number beside it, read off Zemax's own Image Simulation picture"
+  "0.4724": "a RayCrafter probe at the pinned commit (review of PR #166), not stored in the analysis files: RayCrafter's map RMS, waves, at another sampling (trace_wavefronts, 64 or 513 rays across) or Zemax's on-axis map (Zemax_reference_output, field_+0_deg/wavefront_map_grid.csv), which no row scores"
  },
  "mtf_far_from_focus_f10": {
   "13.9": "waves of defocus, W020 = h^2/2 (1/f - 1/R) / wavelength, arithmetic from the design (Zemax's Z4 agrees)",
@@ -112,14 +111,14 @@
  "FTH100-1064": {
   "16.5": "degrees, where the box's rims stop the first rays: a trace through the surrogate (none at 16 deg); the comparison's own scan is in whole degrees",
   "14.43": "degrees, the corner of Zemax's grid distortion in x and y (grid_distortion.txt in Zemax_reference_output), 20 deg on the diagonal",
-  "0.873": "the corner square of the chessboard over the middle ones, read off Zemax's own Image Simulation picture; RayCrafter's 0.878 beside it is measured on the figures of evaluation #194 with the fix of raycrafter #582 (its handoff comment), and needs no entry only because a Strehl ratio in the data rounds to it",
   "12.8": "degrees, a white square on the chessboard's diagonal",
   "7.8": "degrees, a white square on the chessboard's diagonal",
-  "0.918": "as the number beside it, read off Zemax's own Image Simulation picture",
-  "0.967": "RayCrafter's picture there with the fix of raycrafter #582, and the light per image area, worked out from the chief rays of Zemax's field_scan.csv (zemax_analyses.md, evaluation #194)",
+  "0.918": "Zemax's chessboard at 12.8 deg over its middle, read off its own Image Simulation picture (evaluation #194)",
+  "0.967": "the light per image area at 12.8 deg, worked out from the chief rays of Zemax's field_scan.csv (zemax_analyses.md, evaluation #194)",
   "0.966": "Zemax's Relative Illumination over its value on the axis, Zemax_reference_output/relative_illumination/ray_density_200_curves.csv (evaluation #194)",
   "0.987": "Zemax's Relative Illumination over its value on the axis, Zemax_reference_output/relative_illumination/ray_density_200_curves.csv (evaluation #194)",
-  "0.988": "the light per image area, worked out from the chief rays of Zemax's field_scan.csv (zemax_analyses.md, evaluation #194)"
+  "0.988": "the light per image area, worked out from the chief rays of Zemax's field_scan.csv (zemax_analyses.md, evaluation #194)",
+  "0.0056": "Zemax's MTF against the MTF worked out from Zemax's own rays and OPD (evaluation #312 and its independent review); no analysis file holds it"
  },
  "US02158507-1": {
   "7.09e-4": "the largest difference in ray slope at the image (L/N, M/N in rays_at_image.csv) between Zemax's two runs, own_fields and own_fields_ray_aiming_off: what real aiming changes in Zemax (evaluation #235, raycrafter #572)",
@@ -154,8 +153,6 @@
   "0.646": "RayCrafter's MTF at 100 cycles/mm on the axis (Bench.mtf); the row gives the worst difference only"
  },
  "curved_mirror_sphere_f5": {
-  "0.435": "per cent: how far Zemax's FFT MTF frequency axis falls short (evaluation #265), a finding, not a number of this design",
-  "0.0065": "the MTF row with RayCrafter's curve put on Zemax's frequency axis (evaluation #265); no analysis file holds it, the number is in #265's handoff",
   "0.948": "the transfer of Zemax's own rays at 0.5 degrees, tangential, 1 cycle/mm, worked out for evaluation #253 (Zemax's own rays_at_image.csv fitted in the pupil and integrated over it); no analysis file holds it",
   "0.935": "Zemax's Geometric MTF as its geometric_mtf.txt prints it at that frequency, beside the transfer of its own rays (evaluation #256) (0.9345 at 0.5 degrees, tangential, 1 cycle/mm)"
  },
@@ -183,16 +180,21 @@
  "keplerian_telescope": {
   "0.077": "the transfer of Zemax's own rays at 1.5 degrees, tangential, 3.5 cycles/mm, worked out for evaluation #253 (Zemax's own rays_at_image.csv fitted in the pupil and integrated over it); no analysis file holds it"
  },
- "SL50-2P2": {
-  "0.988": "as the number beside it, read off Zemax's own Image Simulation picture"
- },
  "cousa_with_paraxial_scan_engine": {
-  "0.987": "the corner square of the chessboard over the middle ones, measured on the figures of evaluation #194 with the fix of raycrafter #582 (its handoff comment); no analysis file holds it",
   "1.008": "Zemax's Relative Illumination over its value on the axis, Zemax_reference_output/relative_illumination/ray_density_200_curves.csv (evaluation #194)",
   "0.982": "the light per image area, worked out from the chief rays of Zemax's field_scan.csv (zemax_analyses.md, evaluation #194)"
  },
  "fold_periscope": {
   "17.8": "cycles/mm, the frequency the pass rule of raycrafter #581 reads",
-  "0.711": "the share of the light the rim passes, from the review of evaluation #266 (zemax_analyses.md)"
+  "0.711": "the share of the light the rim passes, from the review of evaluation #266 (zemax_analyses.md)",
+  "0.0165": "Zemax's Huygens MTF at 2 deg against the MTF worked out from Zemax's own rays with the light conserved (independent review of evaluation #266); no analysis file holds it",
+  "0.098": "as 0.096, with the rim's own diffraction (raycrafter #581)"
+ },
+ "fold_out_of_plane": {
+  "0.0165": "Zemax's Huygens MTF at 2 deg against the MTF worked out from Zemax's own rays with the light conserved (independent review of evaluation #266); no analysis file holds it"
+ },
+ "double_pass_relay_1300nm": {
+  "3.76": "mm, twice the largest ray height at the image in Zemax's run (own_fields_configurations/rays_at_image.csv: 1.8798 and 1.8036 mm)",
+  "3.61": "mm, twice the largest ray height at the image in Zemax's run (own_fields_configurations/rays_at_image.csv: 1.8798 and 1.8036 mm)"
  }
 }

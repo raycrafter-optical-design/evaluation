@@ -40,8 +40,9 @@ def largest_zemax_term(entry: dict[str, Any]) -> float:
     return max(abs(value) for value in entry["zemax_waves"][1:])
 
 
-def zernike_rows(entries: list[dict[str, Any]] | None) -> list[dict[str, Any]]:
-    """The rows of ``results["zernike"]``; none for a design with no Zemax Zernike output."""
+def zernike_rows(entries: list[dict[str, Any]] | None, label: str = TERMS) -> list[dict[str, Any]]:
+    """The rows of ``results["zernike"]``; none for a design with no Zemax Zernike output.
+    ``label`` is the title of the scored row."""
     if not entries:
         return []
     rows = []
@@ -55,7 +56,7 @@ def zernike_rows(entries: list[dict[str, Any]] | None) -> list[dict[str, Any]]:
         )
         tolerance = tolerances.ZERNIKE
         scored = row(
-            TERMS,
+            label,
             worst["worst_difference_waves"],
             tolerance,
             with_detail(

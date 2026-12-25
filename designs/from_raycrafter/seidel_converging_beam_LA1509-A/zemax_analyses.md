@@ -26,11 +26,13 @@ pin of this repository (23c2d9b0) is older than that fix. The issue's own bench:
 
 `Zemax_reference_output/as_exported/seidel.txt` (the `seidel` scan every run writes), read by
 `from_raycrafter/seidel_ideal_comparison.py` (`"compare_seidel_ideal"` in `design.json`): S1 to S5 from
-the waves table, CL and CT from the mm table, each sum within 1 % or 1e-6 mm of RayCrafter's. Zemax's
-table has a row for the flat stop at the source plane (all zero), so only the sums are scored; the
-surfaces below are to read beside it. Zemax's colour terms are between its shortest and longest
-wavelengths, F and C, as RayCrafter's. The rest of the standard set (spot, fans, wavefront) is the
-usual comparison; the MTF and Huygens PSF are skipped, as they decide nothing here.
+the waves table, CL and CT from the mm table, each term of each surface and each sum within 1 % or 1e-6
+mm of RayCrafter's. Zemax's table also has a row for the flat stop at the source plane, zero in every
+term, which is left out of the pairing as RayCrafter lists no row for it ([evaluation
+#320](https://github.com/raycrafter-optical-design/evaluation/issues/320)). Zemax's colour terms are
+between its shortest and longest wavelengths, F and C, as RayCrafter's. The rest of the standard set
+(spot, fans, wavefront) is the usual comparison; the MTF and Huygens PSF are skipped, as they decide
+nothing here.
 
 ## Expected (mm, 587.6 nm; CL and CT from 486.1 to 656.3 nm)
 
@@ -56,7 +58,7 @@ No step failed and `run.json` has no warning. **The dev row: pass.** Zemax's sum
 |---|---|---|---|---|---|---|
 | 2.01655e-4 | 8.40339e-5 | 7.95610e-5 | 3.22451e-5 | 1.06058e-4 | -1.582e-3 | -8.74e-4 |
 
-RayCrafter dev 172688ac, run as a probe and not committed, is within 0.0006 % of S1 to S5 and
-0.038 % of CL and CT, which Zemax prints to 1e-6 mm. The pin (23c2d9b0) is older than the fix and
-fails, by a factor 2.5 in S1, as predicted. The surface-by-surface row fails too, at any pin: Zemax also
-lists the flat stop, so the surfaces are not paired ([evaluation #320](https://github.com/raycrafter-optical-design/evaluation/issues/320)).
+RayCrafter dev 172688ac, run as a probe and not committed, is within 0.0006 % of S1 to S5 and 0.038 % of
+CL and CT, which Zemax prints to 1e-6 mm. The pin (23c2d9b0) is older than the fix and fails, by a factor
+2.5 in S1, as predicted. The surface-by-surface row fails with it; with RayCrafter's dev branch both rows
+match (checked at 1c3c9c22, not committed).

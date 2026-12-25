@@ -1,0 +1,958 @@
+{
+ "versions": {
+  "optiland": "0.7.1",
+  "raycrafter": "0.1.8.dev206+g082c8a17a",
+  "raycrafter_commit": "082c8a17afcaaea64d67e82adabcbb1c01ae417e"
+ },
+ "raycrafter_branch": "dev (not the release on PyPI)",
+ "import_notes": [
+  "The file has 2 configurations. Only configuration 2, the one its surfaces are saved in, was imported.",
+  "The file picks up some values from other surfaces (the curvature of surface 25, the thickness after surface 25, the curvature of surface 26, the thickness after surface 26, the curvature of surface 27, the glass of surface 27, the thickness after surface 27, the curvature of surface 28, the glass of surface 28, the thickness after surface 28, the curvature of surface 29, the thickness after surface 29, the curvature of surface 30, the glass of surface 30, the thickness after surface 30, the curvature of surface 31, the glass of surface 31, the thickness after surface 31, the curvature of surface 32, the thickness after surface 32, the curvature of surface 33, the thickness after surface 33, the curvature of surface 57, the thickness after surface 57). They were imported with their values but without the link: changing one in RayCrafter does not change the other.",
+  "4 lens(es) are not in the catalogue and were named \"Imported lens N\".",
+  "The file's aperture is not an entrance pupil diameter; the beam is its paraxial entrance pupil, 3 mm across.",
+  "Surface 57, the image surface, has a 3 mm round aperture. It was imported as the image's clear aperture: rays that reach the image outside it are stopped.",
+  "Surface 1 has a 3 mm round aperture in air; it was imported as an aperture 3 mm across, and none of the file's rays reach its edge.",
+  "Surface 2 (\"back focal length f75\") has a 3 mm round aperture in air at the same place as the narrower one on surface 1, so it was left out.",
+  "Surface 6 (\"front focal length f75\") has a 2.97311 mm round aperture in air; it was imported as an aperture 2.97311 mm across, and none of the file's rays reach its edge.",
+  "Surface 7 (\"front focal length f150\") has a 0.0196235 mm round aperture in air; it was imported as an aperture 0.0196235 mm across, and none of the file's rays reach its edge.",
+  "Surface 11 (\"remainder of bfl f150\") has a 5.89565 mm round aperture in air that does not fit beside AC508-150-C, so it was left out.",
+  "Surface 13 (\"2nd pbs back pass\") has a 14 mm round aperture in air; it was imported as an aperture 14 mm across, and none of the file's rays reach its edge.",
+  "Surface 23 (\"focal length plossl\") has a 5.94409 mm round aperture in air; it was imported as an aperture 5.94409 mm across, and none of the file's rays reach its edge.",
+  "Surface 25 has a 3 mm round aperture in air; it was imported as an aperture 3 mm across, and none of the file's rays reach its edge.",
+  "Surface 26 (\"focal length plossl\") has a 5.94409 mm round aperture in air; it was imported as an aperture 5.94409 mm across, and none of the file's rays reach its edge.",
+  "The file has Gaussian pupil apodization (factor 1): the beams are Gaussian, with a fill factor of 1."
+ ],
+ "figs": {
+  "layout": "figs/layout.png",
+  "ray_fan": "figs/ray_fan.png"
+ },
+ "own_fields": {
+  "system": "own_fields",
+  "field_unit": "deg",
+  "field_angle_deg": {
+   "zemax": [
+    0.0
+   ],
+   "raycrafter": [
+    0.0
+   ]
+  },
+  "effective_focal_length_mm": {
+   "zemax": 1722.5315973820593,
+   "raycrafter": 1722.5315973828126
+  },
+  "f_number": {
+   "zemax": 574.1771991273531,
+   "zemax_basis": "image_space",
+   "zemax_image_space": 574.1771991273531,
+   "zemax_working": 3073.5521482578556,
+   "raycrafter": 574.1771991276042
+  },
+  "fields": [
+   {
+    "field_deg": 0.0,
+    "rays_by_ray": {
+     "paired": true,
+     "stopped": {
+      "points": 331,
+      "zemax": 0,
+      "raycrafter": 0,
+      "differ": 0
+     },
+     "compared": 331,
+     "position_worst_mm": 1.0843799263808288e-12,
+     "slope_worst": 9.05714753582875e-16,
+     "field": 0.0
+    },
+    "ray_fan_worst_difference_mm": 8.018030683842881e-13,
+    "ray_fan_one_program_percent": 0.0
+   }
+  ],
+  "wavefront_unavailable": "No diffraction image: the output is collimated (see the Strehl ratio against field angle)",
+  "chief_ray_height_worst_difference_mm": 1.4104929159107684e-14,
+  "chief_ray_left_out_fields": [],
+  "chief_ray_one_program_blocks_fields": [],
+  "other_wavelengths": [],
+  "psf_sections": [],
+  "same_quantities": {
+   "field_unit": "deg",
+   "fields": [
+    {
+     "field_deg": 0.0,
+     "zemax_opd_rms_waves": 0.9976353387295323,
+     "opd_rays_compared": 331,
+     "opd_rays_zemax": 331,
+     "opd_worst_difference_waves": 9.3513231602671e-09,
+     "opd_rms_difference_waves": 5.229556084648967e-09,
+     "rms_spot_same_rays_raycrafter_mm": 1.5757738011210751,
+     "rms_spot_same_rays_zemax_mm": 1.5757738011214732,
+     "rays_raycrafter": 331,
+     "rays_zemax": 331
+    }
+   ],
+   "zernike": [
+    {
+     "field": "0 deg",
+     "source": "own_fields/field_+0_deg/zernike_standard.txt",
+     "zemax_waves": [
+      -0.81802716,
+      0.0,
+      0.0,
+      -0.4333372,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.03006272,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "collimated": true,
+     "raycrafter_waves": [
+      -0.1985829214575985,
+      7.893979740714041e-12,
+      -5.1880557575684216e-11,
+      -0.07685770077985601,
+      3.227633004615482e-12,
+      3.850018481105222e-11,
+      1.3363212121066115e-11,
+      6.337359022973166e-12,
+      -9.741274627217411e-12,
+      1.9271303303147747e-13,
+      0.02915447202817399,
+      -1.9201764961049306e-11,
+      2.9681168547263104e-12,
+      1.9677261122591494e-11,
+      -6.240683751018716e-12,
+      -1.2887173966857901e-12,
+      2.6340755748463507e-11,
+      -1.808403687214577e-13,
+      -1.0414057637075924e-11,
+      -5.693527084255773e-12,
+      1.6688446631552e-11
+     ],
+     "worst_difference_waves": 0.356479499220144,
+     "worst_term": 4,
+     "field_deg": 0.0
+    }
+   ],
+   "zernike_afocal": [
+    {
+     "field": "0 deg",
+     "source": "own_fields_afocal/field_+0_deg/zernike_standard.txt",
+     "zemax_waves": [
+      -0.19858292,
+      0.0,
+      0.0,
+      -0.0768577,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.02915447,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "collimated": true,
+     "raycrafter_waves": [
+      -0.1985829214575985,
+      7.893979740714041e-12,
+      -5.1880557575684216e-11,
+      -0.07685770077985601,
+      3.227633004615482e-12,
+      3.850018481105222e-11,
+      1.3363212121066115e-11,
+      6.337359022973166e-12,
+      -9.741274627217411e-12,
+      1.9271303303147747e-13,
+      0.02915447202817399,
+      -1.9201764961049306e-11,
+      2.9681168547263104e-12,
+      1.9677261122591494e-11,
+      -6.240683751018716e-12,
+      -1.2887173966857901e-12,
+      2.6340755748463507e-11,
+      -1.808403687214577e-13,
+      -1.0414057637075924e-11,
+      -5.693527084255773e-12,
+      1.6688446631552e-11
+     ],
+     "worst_difference_waves": 2.0281739933347698e-09,
+     "worst_term": 11,
+     "field_deg": 0.0
+    }
+   ],
+   "seidel": {
+    "signs": {
+     "S1": 1.0,
+     "S2": 1.0,
+     "S3": 1.0,
+     "S4": 1.0,
+     "S5": 1.0
+    },
+    "source": "own_fields/seidel.txt",
+    "raycrafter_wavelength_nm": 1300.0,
+    "paired": true,
+    "surfaces": [
+     {
+      "raycrafter_label": "AC508-075-C s1",
+      "zemax_surface": "3",
+      "zemax_comment": "",
+      "raycrafter_mm": [
+       1.0129333393806723e-07,
+       3.4958246191665615e-06,
+       0.00012064752232800502,
+       0.00013167018432183906,
+       0.008707961486364735
+      ],
+      "zemax_mm": [
+       1.0400000000000002e-07,
+       0.0,
+       0.0,
+       0.0,
+       0.0
+      ],
+      "zemax_rounding_mm": [
+       5.2e-09,
+       1.3e-09,
+       1.3e-09,
+       2.6e-09,
+       1.3e-09
+      ]
+     },
+     {
+      "raycrafter_label": "AC508-075-C s2",
+      "zemax_surface": "4",
+      "zemax_comment": "",
+      "raycrafter_mm": [
+       -8.217367421845007e-06,
+       -8.540944042264017e-05,
+       -0.0008877262192166478,
+       -7.189603413045625e-05,
+       -0.009974094557048166
+      ],
+      "zemax_mm": [
+       -8.216e-06,
+       -0.0,
+       -0.0,
+       -0.0,
+       -0.0
+      ],
+      "zemax_rounding_mm": [
+       5.2e-09,
+       1.3e-09,
+       1.3e-09,
+       2.6e-09,
+       1.3e-09
+      ]
+     },
+     {
+      "raycrafter_label": "AC508-075-C s3",
+      "zemax_surface": "5",
+      "zemax_comment": "AC508-075-C",
+      "raycrafter_mm": [
+       7.240060221376864e-05,
+       0.0003875562838654911,
+       0.0020745666275005814,
+       0.0005525334846439858,
+       0.014062716685687163
+      ],
+      "zemax_mm": [
+       7.240480000000001e-05,
+       -0.0,
+       0.0,
+       0.0,
+       -0.0
+      ],
+      "zemax_rounding_mm": [
+       5.2e-09,
+       1.3e-09,
+       1.3e-09,
+       2.6e-09,
+       1.3e-09
+      ]
+     },
+     {
+      "raycrafter_label": "AC508-150-C s1",
+      "zemax_surface": "8",
+      "zemax_comment": "AC508-150-C",
+      "raycrafter_mm": [
+       0.00125619746700004,
+       -0.003999868851025053,
+       0.012736015830065325,
+       0.0006875438386731848,
+       -0.04274206850383788
+      ],
+      "zemax_mm": [
+       0.0012561952000000002,
+       -0.0,
+       0.0,
+       0.0,
+       -0.0
+      ],
+      "zemax_rounding_mm": [
+       5.2e-09,
+       1.3e-09,
+       1.3e-09,
+       2.6e-09,
+       1.3e-09
+      ]
+     },
+     {
+      "raycrafter_label": "AC508-150-C s2",
+      "zemax_surface": "9",
+      "zemax_comment": "",
+      "raycrafter_mm": [
+       -0.00024048102743639315,
+       0.001031831818915167,
+       -0.004427280246910066,
+       -6.479792174923527e-05,
+       0.0192741574538675
+      ],
+      "zemax_mm": [
+       -0.00024047920000000005,
+       -0.0,
+       -0.0,
+       -0.0,
+       -0.0
+      ],
+      "zemax_rounding_mm": [
+       5.2e-09,
+       1.3e-09,
+       1.3e-09,
+       2.6e-09,
+       1.3e-09
+      ]
+     },
+     {
+      "raycrafter_label": "AC508-150-C s3",
+      "zemax_surface": "10",
+      "zemax_comment": "",
+      "raycrafter_mm": [
+       -3.315455409721282e-05,
+       3.3893381333664904e-05,
+       -3.464867284479157e-05,
+       -0.0003633530086489008,
+       0.00040687088484894947
+      ],
+      "zemax_mm": [
+       -3.3155200000000004e-05,
+       0.0,
+       -0.0,
+       -0.0,
+       0.0
+      ],
+      "zemax_rounding_mm": [
+       5.2e-09,
+       1.3e-09,
+       1.3e-09,
+       2.6e-09,
+       1.3e-09
+      ]
+     },
+     {
+      "raycrafter_label": "Imported lens 1 s1",
+      "zemax_surface": "17",
+      "zemax_comment": "",
+      "raycrafter_mm": [
+       1.8526604303194118e-06,
+       1.3669004490291372e-05,
+       0.00010085047464601642,
+       0.0001316813104524133,
+       0.0017156290287356716
+      ],
+      "zemax_mm": [
+       1.8512000000000002e-06,
+       -0.0,
+       0.0,
+       0.0,
+       -0.0
+      ],
+      "zemax_rounding_mm": [
+       5.2e-09,
+       1.3e-09,
+       1.3e-09,
+       2.6e-09,
+       1.3e-09
+      ]
+     },
+     {
+      "raycrafter_label": "Imported lens 1 s2",
+      "zemax_surface": "18",
+      "zemax_comment": "",
+      "raycrafter_mm": [
+       -0.00014007610906738456,
+       -0.00021275088595263823,
+       -0.0003231310447940729,
+       -7.30708153281479e-05,
+       -0.0006017606950842469
+      ],
+      "zemax_mm": [
+       -0.00014007760000000002,
+       0.0,
+       -0.0,
+       -0.0,
+       0.0
+      ],
+      "zemax_rounding_mm": [
+       5.2e-09,
+       1.3e-09,
+       1.3e-09,
+       2.6e-09,
+       1.3e-09
+      ]
+     },
+     {
+      "raycrafter_label": "Imported lens 1 s3",
+      "zemax_surface": "19",
+      "zemax_comment": "AC508-075-C",
+      "raycrafter_mm": [
+       0.001134814139437285,
+       0.0003034489720795397,
+       8.114216721143847e-05,
+       0.0005513179109777704,
+       0.00016911964165577942
+      ],
+      "zemax_mm": [
+       0.0011348168000000001,
+       0.0,
+       0.0,
+       0.0,
+       0.0
+      ],
+      "zemax_rounding_mm": [
+       5.2e-09,
+       1.3e-09,
+       1.3e-09,
+       2.6e-09,
+       1.3e-09
+      ]
+     },
+     {
+      "raycrafter_label": "Imported lens 2 s1",
+      "zemax_surface": "20",
+      "zemax_comment": "AC508-075-C",
+      "raycrafter_mm": [
+       -1.3053048668748483e-05,
+       -7.224546828366797e-05,
+       -0.00039986119871158863,
+       0.0005513179109777704,
+       0.0008382762816607275
+      ],
+      "zemax_mm": [
+       -1.3052000000000001e-05,
+       0.0,
+       -0.0,
+       0.0,
+       0.0
+      ],
+      "zemax_rounding_mm": [
+       5.2e-09,
+       1.3e-09,
+       1.3e-09,
+       2.6e-09,
+       1.3e-09
+      ]
+     },
+     {
+      "raycrafter_label": "Imported lens 2 s2",
+      "zemax_surface": "21",
+      "zemax_comment": "",
+      "raycrafter_mm": [
+       -0.0003315645355738286,
+       -0.0002976444102036975,
+       -0.0002671944234692754,
+       -7.30708153281479e-05,
+       -0.0003054550033205483
+      ],
+      "zemax_mm": [
+       -0.00033156240000000006,
+       -0.0,
+       -0.0,
+       -0.0,
+       -0.0
+      ],
+      "zemax_rounding_mm": [
+       5.2e-09,
+       1.3e-09,
+       1.3e-09,
+       2.6e-09,
+       1.3e-09
+      ]
+     },
+     {
+      "raycrafter_label": "Imported lens 2 s3",
+      "zemax_surface": "22",
+      "zemax_comment": "",
+      "raycrafter_mm": [
+       0.0008240500691384698,
+       0.0001721620964663384,
+       3.596843028079444e-05,
+       0.0001316813104524133,
+       3.502570040031516e-05
+      ],
+      "zemax_mm": [
+       0.0008240544000000001,
+       0.0,
+       0.0,
+       0.0,
+       0.0
+      ],
+      "zemax_rounding_mm": [
+       5.2e-09,
+       1.3e-09,
+       1.3e-09,
+       2.6e-09,
+       1.3e-09
+      ]
+     },
+     {
+      "raycrafter_label": "Imported lens 3 s1",
+      "zemax_surface": "27",
+      "zemax_comment": "",
+      "raycrafter_mm": [
+       0.0008154991897690729,
+       -0.00010526013581953816,
+       1.3586397548573381e-05,
+       0.0001316813104524133,
+       -1.8750354220442578e-05
+      ],
+      "zemax_mm": [
+       0.0008154952,
+       0.0,
+       0.0,
+       0.0,
+       0.0
+      ],
+      "zemax_rounding_mm": [
+       5.2e-09,
+       1.3e-09,
+       1.3e-09,
+       2.6e-09,
+       1.3e-09
+      ]
+     },
+     {
+      "raycrafter_label": "Imported lens 3 s2",
+      "zemax_surface": "28",
+      "zemax_comment": "",
+      "raycrafter_mm": [
+       -0.0003252411242168964,
+       0.00026713520900818136,
+       -0.00021941019932109757,
+       -7.30708153281479e-05,
+       0.00024022785300414906
+      ],
+      "zemax_mm": [
+       -0.0003252392000000001,
+       -0.0,
+       -0.0,
+       -0.0,
+       -0.0
+      ],
+      "zemax_rounding_mm": [
+       5.2e-09,
+       1.3e-09,
+       1.3e-09,
+       2.6e-09,
+       1.3e-09
+      ]
+     },
+     {
+      "raycrafter_label": "Imported lens 3 s3",
+      "zemax_surface": "29",
+      "zemax_comment": "AC508-075-C",
+      "raycrafter_mm": [
+       -1.2540484665926958e-05,
+       7.03209233877284e-05,
+       -0.0003943254505576349,
+       0.0005513179109777704,
+       -0.0008803371700338049
+      ],
+      "zemax_mm": [
+       -1.2542400000000002e-05,
+       -0.0,
+       -0.0,
+       0.0,
+       -0.0
+      ],
+      "zemax_rounding_mm": [
+       5.2e-09,
+       1.3e-09,
+       1.3e-09,
+       2.6e-09,
+       1.3e-09
+      ]
+     },
+     {
+      "raycrafter_label": "Imported lens 4 s1",
+      "zemax_surface": "30",
+      "zemax_comment": "AC508-075-C",
+      "raycrafter_mm": [
+       0.0011277318677210954,
+       -0.0002116375507819606,
+       3.9717289351315355e-05,
+       0.0005513179109777704,
+       -0.00011091753794006953
+      ],
+      "zemax_mm": [
+       0.0011277344000000002,
+       0.0,
+       0.0,
+       0.0,
+       0.0
+      ],
+      "zemax_rounding_mm": [
+       5.2e-09,
+       1.3e-09,
+       1.3e-09,
+       2.6e-09,
+       1.3e-09
+      ]
+     },
+     {
+      "raycrafter_label": "Imported lens 4 s2",
+      "zemax_surface": "31",
+      "zemax_comment": "",
+      "raycrafter_mm": [
+       -0.00013600286815891572,
+       0.00019716047911225252,
+       -0.0002858193731499212,
+       -7.30708153281479e-05,
+       0.0005202755093837164
+      ],
+      "zemax_mm": [
+       -0.00013600080000000003,
+       -0.0,
+       -0.0,
+       -0.0,
+       -0.0
+      ],
+      "zemax_rounding_mm": [
+       5.2e-09,
+       1.3e-09,
+       1.3e-09,
+       2.6e-09,
+       1.3e-09
+      ]
+     },
+     {
+      "raycrafter_label": "Imported lens 4 s3",
+      "zemax_surface": "32",
+      "zemax_comment": "focal length plossl",
+      "raycrafter_mm": [
+       1.5620586026397195e-06,
+       -1.1829510950732189e-05,
+       8.958519808220562e-05,
+       0.0001316813104524133,
+       -0.0016756570984707499
+      ],
+      "zemax_mm": [
+       1.56e-06,
+       0.0,
+       0.0,
+       0.0,
+       0.0
+      ],
+      "zemax_rounding_mm": [
+       5.2e-09,
+       1.3e-09,
+       1.3e-09,
+       2.6e-09,
+       1.3e-09
+      ]
+     },
+     {
+      "raycrafter_label": "AC508-300-C s1",
+      "zemax_surface": "43",
+      "zemax_comment": "",
+      "raycrafter_mm": [
+       -8.838421727985473e-07,
+       -3.525600144119297e-07,
+       -1.4063434353735573e-07,
+       -0.00010827414551077547,
+       -4.324608796033952e-05
+      ],
+      "zemax_mm": [
+       -8.840000000000001e-07,
+       0.0,
+       -0.0,
+       -0.0,
+       0.0
+      ],
+      "zemax_rounding_mm": [
+       5.2e-09,
+       1.3e-09,
+       1.3e-09,
+       2.6e-09,
+       1.3e-09
+      ]
+     },
+     {
+      "raycrafter_label": "AC508-300-C s2",
+      "zemax_surface": "44",
+      "zemax_comment": "",
+      "raycrafter_mm": [
+       -1.4508727837467671e-05,
+       -0.00014930182431498353,
+       -0.0015363879585787888,
+       -2.5046038447193058e-05,
+       -0.01606791077170725
+      ],
+      "zemax_mm": [
+       -1.4508e-05,
+       -0.0,
+       -0.0,
+       -0.0,
+       -0.0
+      ],
+      "zemax_rounding_mm": [
+       5.2e-09,
+       1.3e-09,
+       1.3e-09,
+       2.6e-09,
+       1.3e-09
+      ]
+     },
+     {
+      "raycrafter_label": "AC508-300-C s3",
+      "zemax_surface": "45",
+      "zemax_comment": "AC508-300-C",
+      "raycrafter_mm": [
+       7.915588351067187e-05,
+       0.0005423831324521132,
+       0.003716457315884864,
+       0.0002940048586698858,
+       0.027480042421893447
+      ],
+      "zemax_mm": [
+       7.915440000000001e-05,
+       -0.0,
+       0.0,
+       0.0,
+       -0.0
+      ],
+      "zemax_rounding_mm": [
+       5.2e-09,
+       1.3e-09,
+       1.3e-09,
+       2.6e-09,
+       1.3e-09
+      ]
+     },
+     {
+      "raycrafter_label": "AC508-200-C s1",
+      "zemax_surface": "47",
+      "zemax_comment": "AC508-200-C",
+      "raycrafter_mm": [
+       3.4850377992103045e-05,
+       -0.0003582114440663111,
+       0.0036818951774109255,
+       0.00040428274064609334,
+       -0.04199999475101086
+      ],
+      "zemax_mm": [
+       3.48504e-05,
+       -0.0,
+       0.0,
+       0.0,
+       -0.0
+      ],
+      "zemax_rounding_mm": [
+       5.2e-09,
+       1.3e-09,
+       1.3e-09,
+       2.6e-09,
+       1.3e-09
+      ]
+     },
+     {
+      "raycrafter_label": "AC508-200-C s2",
+      "zemax_surface": "48",
+      "zemax_comment": "",
+      "raycrafter_mm": [
+       -4.221118850660183e-06,
+       7.123511368134678e-05,
+       -0.0012021555423393868,
+       -3.691639049982123e-05,
+       0.02091043467808598
+      ],
+      "zemax_mm": [
+       -4.2224000000000004e-06,
+       -0.0,
+       -0.0,
+       -0.0,
+       -0.0
+      ],
+      "zemax_rounding_mm": [
+       5.2e-09,
+       1.3e-09,
+       1.3e-09,
+       2.6e-09,
+       1.3e-09
+      ]
+     },
+     {
+      "raycrafter_label": "AC508-200-C s3",
+      "zemax_surface": "49",
+      "zemax_comment": "",
+      "raycrafter_mm": [
+       -3.3693237602773734e-07,
+       -1.2177093418312886e-06,
+       -4.400930710977802e-06,
+       -0.00012966368516262425,
+       -0.0004845237405884362
+      ],
+      "zemax_mm": [
+       -3.328e-07,
+       0.0,
+       -0.0,
+       -0.0,
+       0.0
+      ],
+      "zemax_rounding_mm": [
+       5.2e-09,
+       1.3e-09,
+       1.3e-09,
+       2.6e-09,
+       1.3e-09
+      ]
+     }
+    ],
+    "opposite_signs": [],
+    "totals": {
+     "raycrafter_mm": [
+      0.004087933868605298,
+      -0.0024114375517661846,
+      0.012707950535362255,
+      0.0037098015072141244,
+      -0.020543978645634668
+     ],
+     "zemax_mm": [
+      0.0040879384,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "zemax_rounding_mm": [
+      5.2e-09,
+      1.3e-09,
+      1.3e-09,
+      2.6e-09,
+      1.3e-09
+     ]
+    },
+    "worst_surface_difference_mm": 0.04274206850383788,
+    "worst_total_difference_mm": 0.020543978645634668,
+    "raycrafter_full_field": "10 deg",
+    "zemax_warning": "Surface 12 is an unsupported type and may invalidate the results. Surface 14 is an unsupported type and may invalidate the results. Surface 34 is an unsupported type and may invalidate the results. Surface 36 is an unsupported type and may invalidate the results. Surface 37 is an unsupported type and may invalidate the results. Surface 39 is an unsupported type and may invalidate the results. Surface 40 is an unsupported type and may invalidate the results. Surface 42 is an unsupported type and may invalidate the results. Surface 51 is an unsupported type and may invalidate the results. Surface 53 is an unsupported type and may invalidate the results. Surface 54 is an unsupported type and may invalidate the results. Surface 56 is an unsupported type and may invalidate the results."
+   },
+   "glasses": {
+    "paired": true,
+    "glasses": [
+     {
+      "glass": "N-SF6HT",
+      "zemax": 1.7674875563060601,
+      "raycrafter": 1.76748755630606
+     },
+     {
+      "glass": "N-BAF10",
+      "zemax": 1.6503029447897568,
+      "raycrafter": 1.6503029447897568
+     },
+     {
+      "glass": "N-LAK22",
+      "zemax": 1.6340221181488253,
+      "raycrafter": 1.6340221181488253
+     },
+     {
+      "glass": "N-SF6HT",
+      "zemax": 1.7674875563060601,
+      "raycrafter": 1.76748755630606
+     },
+     {
+      "glass": "N-SF6HT",
+      "zemax": 1.7674875563060601,
+      "raycrafter": 1.76748755630606
+     },
+     {
+      "glass": "N-BAF10",
+      "zemax": 1.6503029447897568,
+      "raycrafter": 1.6503029447897568
+     },
+     {
+      "glass": "N-BAF10",
+      "zemax": 1.6503029447897568,
+      "raycrafter": 1.6503029447897568
+     },
+     {
+      "glass": "N-SF6HT",
+      "zemax": 1.7674875563060601,
+      "raycrafter": 1.76748755630606
+     },
+     {
+      "glass": "N-SF6HT",
+      "zemax": 1.7674875563060601,
+      "raycrafter": 1.76748755630606
+     },
+     {
+      "glass": "N-BAF10",
+      "zemax": 1.6503029447897568,
+      "raycrafter": 1.6503029447897568
+     },
+     {
+      "glass": "N-BAF10",
+      "zemax": 1.6503029447897568,
+      "raycrafter": 1.6503029447897568
+     },
+     {
+      "glass": "N-SF6HT",
+      "zemax": 1.7674875563060601,
+      "raycrafter": 1.76748755630606
+     },
+     {
+      "glass": "N-SF6HT",
+      "zemax": 1.7674875563060601,
+      "raycrafter": 1.76748755630606
+     },
+     {
+      "glass": "N-BAF10",
+      "zemax": 1.6503029447897568,
+      "raycrafter": 1.6503029447897568
+     },
+     {
+      "glass": "N-LAK22",
+      "zemax": 1.6340221181488253,
+      "raycrafter": 1.6340221181488253
+     },
+     {
+      "glass": "N-SF6HT",
+      "zemax": 1.7674875563060601,
+      "raycrafter": 1.76748755630606
+     }
+    ]
+   }
+  }
+ }
+}

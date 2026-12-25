@@ -1,0 +1,1237 @@
+{
+ "design": "double_pass_relay_1300nm",
+ "versions": {
+  "optiland": "0.7.1",
+  "raycrafter": "0.1.8.dev206+g082c8a17a",
+  "raycrafter_commit": "082c8a17afcaaea64d67e82adabcbb1c01ae417e"
+ },
+ "rows_as_applied": [
+  {
+   "configuration": 1,
+   "row": "GLSS 13",
+   "raycrafter_reads": "MIRROR",
+   "zemax_holds": "MIRROR",
+   "pass": true
+  },
+  {
+   "configuration": 1,
+   "row": "PRAM 12 parameter 3",
+   "raycrafter_reads": 45.0,
+   "zemax_holds": 45.0,
+   "pass": true
+  },
+  {
+   "configuration": 1,
+   "row": "PRAM 14 parameter 3",
+   "raycrafter_reads": 45.0,
+   "zemax_holds": 45.0,
+   "pass": true
+  },
+  {
+   "configuration": 1,
+   "row": "THIC 15",
+   "raycrafter_reads": -20.0,
+   "zemax_holds": -20.0,
+   "pass": true
+  },
+  {
+   "configuration": 1,
+   "row": "THIC 16",
+   "raycrafter_reads": -26.4,
+   "zemax_holds": -26.4,
+   "pass": true
+  },
+  {
+   "configuration": 1,
+   "row": "THIC 17",
+   "raycrafter_reads": -2.5,
+   "zemax_holds": -2.5,
+   "pass": true
+  },
+  {
+   "configuration": 1,
+   "row": "THIC 18",
+   "raycrafter_reads": -19.0,
+   "zemax_holds": -19.0,
+   "pass": true
+  },
+  {
+   "configuration": 1,
+   "row": "THIC 20",
+   "raycrafter_reads": -19.0,
+   "zemax_holds": -19.0,
+   "pass": true
+  },
+  {
+   "configuration": 1,
+   "row": "THIC 21",
+   "raycrafter_reads": -2.5,
+   "zemax_holds": -2.5,
+   "pass": true
+  },
+  {
+   "configuration": 1,
+   "row": "CRVT 17",
+   "raycrafter_reads": -0.00433463372345,
+   "zemax_holds": -0.00433463372345,
+   "pass": true
+  },
+  {
+   "configuration": 1,
+   "row": "CRVT 18",
+   "raycrafter_reads": -0.02558199027884,
+   "zemax_holds": -0.02558199027884,
+   "pass": true
+  },
+  {
+   "configuration": 1,
+   "row": "CRVT 19",
+   "raycrafter_reads": 0.02004409701343,
+   "zemax_holds": 0.02004409701343,
+   "pass": true
+  },
+  {
+   "configuration": 1,
+   "row": "CRVT 20",
+   "raycrafter_reads": -0.02004409701343,
+   "zemax_holds": -0.02004409701343,
+   "pass": true
+  },
+  {
+   "configuration": 1,
+   "row": "CRVT 21",
+   "raycrafter_reads": 0.02558199027884,
+   "zemax_holds": 0.02558199027884,
+   "pass": true
+  },
+  {
+   "configuration": 1,
+   "row": "CRVT 22",
+   "raycrafter_reads": 0.00433463372345,
+   "zemax_holds": 0.00433463372345,
+   "pass": true
+  },
+  {
+   "configuration": 1,
+   "row": "THIC 23",
+   "raycrafter_reads": -25.0,
+   "zemax_holds": -25.0,
+   "pass": true
+  },
+  {
+   "configuration": 1,
+   "row": "THIC 0",
+   "raycrafter_reads": 10000000000.0,
+   "zemax_holds": 10000000000.0,
+   "pass": true
+  },
+  {
+   "configuration": 1,
+   "row": "GLSS 35",
+   "raycrafter_reads": "",
+   "zemax_holds": "",
+   "pass": true
+  },
+  {
+   "configuration": 1,
+   "row": "PRAM 34 parameter 3",
+   "raycrafter_reads": 0.0,
+   "zemax_holds": 0.0,
+   "pass": true
+  },
+  {
+   "configuration": 1,
+   "row": "PRAM 36 parameter 3",
+   "raycrafter_reads": 0.0,
+   "zemax_holds": 0.0,
+   "pass": true
+  },
+  {
+   "configuration": 1,
+   "row": "GLSS 38",
+   "raycrafter_reads": "",
+   "zemax_holds": "",
+   "pass": true
+  },
+  {
+   "configuration": 1,
+   "row": "PRAM 37 parameter 3",
+   "raycrafter_reads": 0.0,
+   "zemax_holds": 0.0,
+   "pass": true
+  },
+  {
+   "configuration": 1,
+   "row": "PRAM 39 parameter 3",
+   "raycrafter_reads": 0.0,
+   "zemax_holds": 0.0,
+   "pass": true
+  },
+  {
+   "configuration": 1,
+   "row": "THIC 39",
+   "raycrafter_reads": 60.0,
+   "zemax_holds": 60.0,
+   "pass": true
+  },
+  {
+   "configuration": 1,
+   "row": "GLSS 41",
+   "raycrafter_reads": "",
+   "zemax_holds": "",
+   "pass": true
+  },
+  {
+   "configuration": 1,
+   "row": "PRAM 40 parameter 3",
+   "raycrafter_reads": 0.0,
+   "zemax_holds": 0.0,
+   "pass": true
+  },
+  {
+   "configuration": 1,
+   "row": "PRAM 42 parameter 3",
+   "raycrafter_reads": 0.0,
+   "zemax_holds": 0.0,
+   "pass": true
+  },
+  {
+   "configuration": 1,
+   "row": "PRAM 51 parameter 3",
+   "raycrafter_reads": 7.0,
+   "zemax_holds": 7.0,
+   "pass": true
+  },
+  {
+   "configuration": 1,
+   "row": "PRAM 54 parameter 3",
+   "raycrafter_reads": -7.0,
+   "zemax_holds": -7.0,
+   "pass": true
+  },
+  {
+   "configuration": 2,
+   "row": "GLSS 13",
+   "raycrafter_reads": "",
+   "zemax_holds": "",
+   "pass": true
+  },
+  {
+   "configuration": 2,
+   "row": "PRAM 12 parameter 3",
+   "raycrafter_reads": 0.0,
+   "zemax_holds": 0.0,
+   "pass": true
+  },
+  {
+   "configuration": 2,
+   "row": "PRAM 14 parameter 3",
+   "raycrafter_reads": 0.0,
+   "zemax_holds": 0.0,
+   "pass": true
+  },
+  {
+   "configuration": 2,
+   "row": "THIC 15",
+   "raycrafter_reads": 20.0,
+   "zemax_holds": 20.0,
+   "pass": true
+  },
+  {
+   "configuration": 2,
+   "row": "THIC 16",
+   "raycrafter_reads": 26.983,
+   "zemax_holds": 26.983,
+   "pass": true
+  },
+  {
+   "configuration": 2,
+   "row": "THIC 17",
+   "raycrafter_reads": 2.5,
+   "zemax_holds": 2.5,
+   "pass": true
+  },
+  {
+   "configuration": 2,
+   "row": "THIC 18",
+   "raycrafter_reads": 19.0,
+   "zemax_holds": 19.0,
+   "pass": true
+  },
+  {
+   "configuration": 2,
+   "row": "THIC 20",
+   "raycrafter_reads": 19.0,
+   "zemax_holds": 19.0,
+   "pass": true
+  },
+  {
+   "configuration": 2,
+   "row": "THIC 21",
+   "raycrafter_reads": 2.5,
+   "zemax_holds": 2.5,
+   "pass": true
+  },
+  {
+   "configuration": 2,
+   "row": "CRVT 17",
+   "raycrafter_reads": 0.004335,
+   "zemax_holds": 0.004335,
+   "pass": true
+  },
+  {
+   "configuration": 2,
+   "row": "CRVT 18",
+   "raycrafter_reads": 0.026,
+   "zemax_holds": 0.026000000000000002,
+   "pass": true
+  },
+  {
+   "configuration": 2,
+   "row": "CRVT 19",
+   "raycrafter_reads": -0.02,
+   "zemax_holds": -0.02,
+   "pass": true
+  },
+  {
+   "configuration": 2,
+   "row": "CRVT 20",
+   "raycrafter_reads": 0.02,
+   "zemax_holds": 0.02,
+   "pass": true
+  },
+  {
+   "configuration": 2,
+   "row": "CRVT 21",
+   "raycrafter_reads": -0.026,
+   "zemax_holds": -0.026000000000000002,
+   "pass": true
+  },
+  {
+   "configuration": 2,
+   "row": "CRVT 22",
+   "raycrafter_reads": -0.004335,
+   "zemax_holds": -0.004335,
+   "pass": true
+  },
+  {
+   "configuration": 2,
+   "row": "THIC 23",
+   "raycrafter_reads": 25.2,
+   "zemax_holds": 25.2,
+   "pass": true
+  },
+  {
+   "configuration": 2,
+   "row": "THIC 0",
+   "raycrafter_reads": 10000000000.0,
+   "zemax_holds": 10000000000.0,
+   "pass": true
+  },
+  {
+   "configuration": 2,
+   "row": "GLSS 35",
+   "raycrafter_reads": "MIRROR",
+   "zemax_holds": "MIRROR",
+   "pass": true
+  },
+  {
+   "configuration": 2,
+   "row": "PRAM 34 parameter 3",
+   "raycrafter_reads": 45.0,
+   "zemax_holds": 45.0,
+   "pass": true
+  },
+  {
+   "configuration": 2,
+   "row": "PRAM 36 parameter 3",
+   "raycrafter_reads": 45.0,
+   "zemax_holds": 45.0,
+   "pass": true
+  },
+  {
+   "configuration": 2,
+   "row": "GLSS 38",
+   "raycrafter_reads": "MIRROR",
+   "zemax_holds": "MIRROR",
+   "pass": true
+  },
+  {
+   "configuration": 2,
+   "row": "PRAM 37 parameter 3",
+   "raycrafter_reads": -45.0,
+   "zemax_holds": -45.0,
+   "pass": true
+  },
+  {
+   "configuration": 2,
+   "row": "PRAM 39 parameter 3",
+   "raycrafter_reads": -45.0,
+   "zemax_holds": -45.0,
+   "pass": true
+  },
+  {
+   "configuration": 2,
+   "row": "THIC 39",
+   "raycrafter_reads": -60.0,
+   "zemax_holds": -60.0,
+   "pass": true
+  },
+  {
+   "configuration": 2,
+   "row": "GLSS 41",
+   "raycrafter_reads": "MIRROR",
+   "zemax_holds": "MIRROR",
+   "pass": true
+  },
+  {
+   "configuration": 2,
+   "row": "PRAM 40 parameter 3",
+   "raycrafter_reads": 45.0,
+   "zemax_holds": 45.0,
+   "pass": true
+  },
+  {
+   "configuration": 2,
+   "row": "PRAM 42 parameter 3",
+   "raycrafter_reads": 45.0,
+   "zemax_holds": 45.0,
+   "pass": true
+  },
+  {
+   "configuration": 2,
+   "row": "PRAM 51 parameter 3",
+   "raycrafter_reads": -7.0,
+   "zemax_holds": -7.0,
+   "pass": true
+  },
+  {
+   "configuration": 2,
+   "row": "PRAM 54 parameter 3",
+   "raycrafter_reads": 7.0,
+   "zemax_holds": 7.0,
+   "pass": true
+  },
+  {
+   "configuration": 1,
+   "row": "CURV: surface 27's curvature is surface 22's",
+   "raycrafter_reads": 0.00433463372345,
+   "zemax_holds": 0.00433463372345,
+   "pass": true
+  },
+  {
+   "configuration": 1,
+   "row": "CURV: surface 28's curvature is surface 21's",
+   "raycrafter_reads": 0.02558199027884,
+   "zemax_holds": 0.02558199027884,
+   "pass": true
+  },
+  {
+   "configuration": 1,
+   "row": "CURV: surface 29's curvature is surface 20's",
+   "raycrafter_reads": -0.02004409701343,
+   "zemax_holds": -0.02004409701343,
+   "pass": true
+  },
+  {
+   "configuration": 1,
+   "row": "CURV: surface 30's curvature is surface 19's",
+   "raycrafter_reads": 0.02004409701343,
+   "zemax_holds": 0.02004409701343,
+   "pass": true
+  },
+  {
+   "configuration": 1,
+   "row": "CURV: surface 31's curvature is surface 18's",
+   "raycrafter_reads": -0.02558199027884,
+   "zemax_holds": -0.02558199027884,
+   "pass": true
+  },
+  {
+   "configuration": 1,
+   "row": "CURV: surface 32's curvature is surface 17's",
+   "raycrafter_reads": -0.00433463372345,
+   "zemax_holds": -0.00433463372345,
+   "pass": true
+  },
+  {
+   "configuration": 2,
+   "row": "CURV: surface 27's curvature is surface 22's",
+   "raycrafter_reads": -0.004335,
+   "zemax_holds": -0.004335,
+   "pass": true
+  },
+  {
+   "configuration": 2,
+   "row": "CURV: surface 28's curvature is surface 21's",
+   "raycrafter_reads": -0.026000000000000002,
+   "zemax_holds": -0.026000000000000002,
+   "pass": true
+  },
+  {
+   "configuration": 2,
+   "row": "CURV: surface 29's curvature is surface 20's",
+   "raycrafter_reads": 0.02,
+   "zemax_holds": 0.02,
+   "pass": true
+  },
+  {
+   "configuration": 2,
+   "row": "CURV: surface 30's curvature is surface 19's",
+   "raycrafter_reads": -0.02,
+   "zemax_holds": -0.02,
+   "pass": true
+  },
+  {
+   "configuration": 2,
+   "row": "CURV: surface 31's curvature is surface 18's",
+   "raycrafter_reads": 0.026000000000000002,
+   "zemax_holds": 0.026000000000000002,
+   "pass": true
+  },
+  {
+   "configuration": 2,
+   "row": "CURV: surface 32's curvature is surface 17's",
+   "raycrafter_reads": 0.004335,
+   "zemax_holds": 0.004335,
+   "pass": true
+  }
+ ],
+ "numbers": [
+  {
+   "configuration": 1,
+   "field": 1,
+   "raycrafter": {
+    "field_x_deg": 0.0,
+    "field_y_deg": 0.0,
+    "wavelength_um": 1.3,
+    "entrance_pupil_diameter_mm": 3.0,
+    "effective_focal_length_mm": 1570.3867043705711,
+    "chief_x_mm": 0.0,
+    "chief_y_mm": 1.4104929159107684e-14,
+    "rms_spot_mm": 1.4342532025061692
+   },
+   "zemax": {
+    "field_x_deg": 0.0,
+    "field_y_deg": 0.0,
+    "wavelength_um": 1.3,
+    "entrance_pupil_diameter_mm": 3.0,
+    "effective_focal_length_mm": 1570.3867043827765,
+    "chief_x_mm": 0.0,
+    "chief_y_mm": 0.0,
+    "rms_spot_mm": 1.4342532025008323
+   },
+   "chief_ray_difference_mm": 1.4104929159107684e-14,
+   "rms_spot_difference_mm": 5.3368420793731275e-12,
+   "focal_length_difference": 7.772227306190871e-12,
+   "checks": {
+    "fields": true,
+    "wavelength": true,
+    "entrance_pupil": true,
+    "chief_ray": true,
+    "rms_spot": true,
+    "focal_length": true
+   },
+   "pass": true
+  },
+  {
+   "configuration": 2,
+   "field": 1,
+   "raycrafter": {
+    "field_x_deg": 0.0,
+    "field_y_deg": 0.0,
+    "wavelength_um": 1.3,
+    "entrance_pupil_diameter_mm": 3.0,
+    "effective_focal_length_mm": 1722.5315973828126,
+    "chief_x_mm": -1.727355634690139e-30,
+    "chief_y_mm": -1.4104929159107684e-14,
+    "rms_spot_mm": 1.3815428214412488
+   },
+   "zemax": {
+    "field_x_deg": 0.0,
+    "field_y_deg": 0.0,
+    "wavelength_um": 1.3,
+    "entrance_pupil_diameter_mm": 3.0,
+    "effective_focal_length_mm": 1722.5315973820593,
+    "chief_x_mm": 0.0,
+    "chief_y_mm": 0.0,
+    "rms_spot_mm": 1.38154282144161
+   },
+   "chief_ray_difference_mm": 1.4104929159107684e-14,
+   "rms_spot_difference_mm": 3.610445276081009e-13,
+   "focal_length_difference": 4.3720582709738665e-13,
+   "checks": {
+    "fields": true,
+    "wavelength": true,
+    "entrance_pupil": true,
+    "chief_ray": true,
+    "rms_spot": true,
+    "focal_length": true
+   },
+   "pass": true
+  }
+ ],
+ "saved_copy": {
+  "count": 2,
+  "active": 2,
+  "zemax_count": 2,
+  "rows": [
+   {
+    "operand": "GLSS",
+    "parameters": [
+     13,
+     0
+    ],
+    "configuration": 1,
+    "zemax_reports": "MIRROR",
+    "raycrafter_reads": "MIRROR",
+    "pass": true
+   },
+   {
+    "operand": "GLSS",
+    "parameters": [
+     13,
+     0
+    ],
+    "configuration": 2,
+    "zemax_reports": "",
+    "raycrafter_reads": "",
+    "pass": true
+   },
+   {
+    "operand": "PRAM",
+    "parameters": [
+     12,
+     3
+    ],
+    "configuration": 1,
+    "zemax_reports": "4.50000000E+01",
+    "raycrafter_reads": "4.500000000000E+01",
+    "pass": true
+   },
+   {
+    "operand": "PRAM",
+    "parameters": [
+     12,
+     3
+    ],
+    "configuration": 2,
+    "zemax_reports": "0.00000000E+00",
+    "raycrafter_reads": "0.000000000000E+00",
+    "pass": true
+   },
+   {
+    "operand": "PRAM",
+    "parameters": [
+     14,
+     3
+    ],
+    "configuration": 1,
+    "zemax_reports": "4.50000000E+01",
+    "raycrafter_reads": "4.500000000000E+01",
+    "pass": true
+   },
+   {
+    "operand": "PRAM",
+    "parameters": [
+     14,
+     3
+    ],
+    "configuration": 2,
+    "zemax_reports": "0.00000000E+00",
+    "raycrafter_reads": "0.000000000000E+00",
+    "pass": true
+   },
+   {
+    "operand": "THIC",
+    "parameters": [
+     15,
+     0
+    ],
+    "configuration": 1,
+    "zemax_reports": "-2.00000000E+01",
+    "raycrafter_reads": "-2.000000000000E+01",
+    "pass": true
+   },
+   {
+    "operand": "THIC",
+    "parameters": [
+     15,
+     0
+    ],
+    "configuration": 2,
+    "zemax_reports": "2.00000000E+01",
+    "raycrafter_reads": "2.000000000000E+01",
+    "pass": true
+   },
+   {
+    "operand": "THIC",
+    "parameters": [
+     16,
+     0
+    ],
+    "configuration": 1,
+    "zemax_reports": "-2.64000000E+01",
+    "raycrafter_reads": "-2.640000000000E+01",
+    "pass": true
+   },
+   {
+    "operand": "THIC",
+    "parameters": [
+     16,
+     0
+    ],
+    "configuration": 2,
+    "zemax_reports": "2.69830000E+01",
+    "raycrafter_reads": "2.698300000000E+01",
+    "pass": true
+   },
+   {
+    "operand": "THIC",
+    "parameters": [
+     17,
+     0
+    ],
+    "configuration": 1,
+    "zemax_reports": "-2.50000000E+00",
+    "raycrafter_reads": "-2.500000000000E+00",
+    "pass": true
+   },
+   {
+    "operand": "THIC",
+    "parameters": [
+     17,
+     0
+    ],
+    "configuration": 2,
+    "zemax_reports": "2.50000000E+00",
+    "raycrafter_reads": "2.500000000000E+00",
+    "pass": true
+   },
+   {
+    "operand": "THIC",
+    "parameters": [
+     18,
+     0
+    ],
+    "configuration": 1,
+    "zemax_reports": "-1.90000000E+01",
+    "raycrafter_reads": "-1.900000000000E+01",
+    "pass": true
+   },
+   {
+    "operand": "THIC",
+    "parameters": [
+     18,
+     0
+    ],
+    "configuration": 2,
+    "zemax_reports": "1.90000000E+01",
+    "raycrafter_reads": "1.900000000000E+01",
+    "pass": true
+   },
+   {
+    "operand": "THIC",
+    "parameters": [
+     20,
+     0
+    ],
+    "configuration": 1,
+    "zemax_reports": "-1.90000000E+01",
+    "raycrafter_reads": "-1.900000000000E+01",
+    "pass": true
+   },
+   {
+    "operand": "THIC",
+    "parameters": [
+     20,
+     0
+    ],
+    "configuration": 2,
+    "zemax_reports": "1.90000000E+01",
+    "raycrafter_reads": "1.900000000000E+01",
+    "pass": true
+   },
+   {
+    "operand": "THIC",
+    "parameters": [
+     21,
+     0
+    ],
+    "configuration": 1,
+    "zemax_reports": "-2.50000000E+00",
+    "raycrafter_reads": "-2.500000000000E+00",
+    "pass": true
+   },
+   {
+    "operand": "THIC",
+    "parameters": [
+     21,
+     0
+    ],
+    "configuration": 2,
+    "zemax_reports": "2.50000000E+00",
+    "raycrafter_reads": "2.500000000000E+00",
+    "pass": true
+   },
+   {
+    "operand": "CRVT",
+    "parameters": [
+     17,
+     0
+    ],
+    "configuration": 1,
+    "zemax_reports": "-4.33463372E-03",
+    "raycrafter_reads": "-4.334633723450E-03",
+    "pass": true
+   },
+   {
+    "operand": "CRVT",
+    "parameters": [
+     17,
+     0
+    ],
+    "configuration": 2,
+    "zemax_reports": "4.33500000E-03",
+    "raycrafter_reads": "4.335000000000E-03",
+    "pass": true
+   },
+   {
+    "operand": "CRVT",
+    "parameters": [
+     18,
+     0
+    ],
+    "configuration": 1,
+    "zemax_reports": "-2.55819903E-02",
+    "raycrafter_reads": "-2.558199027884E-02",
+    "pass": true
+   },
+   {
+    "operand": "CRVT",
+    "parameters": [
+     18,
+     0
+    ],
+    "configuration": 2,
+    "zemax_reports": "2.60000000E-02",
+    "raycrafter_reads": "2.600000000000E-02",
+    "pass": true
+   },
+   {
+    "operand": "CRVT",
+    "parameters": [
+     19,
+     0
+    ],
+    "configuration": 1,
+    "zemax_reports": "2.00440970E-02",
+    "raycrafter_reads": "2.004409701343E-02",
+    "pass": true
+   },
+   {
+    "operand": "CRVT",
+    "parameters": [
+     19,
+     0
+    ],
+    "configuration": 2,
+    "zemax_reports": "-2.00000000E-02",
+    "raycrafter_reads": "-2.000000000000E-02",
+    "pass": true
+   },
+   {
+    "operand": "CRVT",
+    "parameters": [
+     20,
+     0
+    ],
+    "configuration": 1,
+    "zemax_reports": "-2.00440970E-02",
+    "raycrafter_reads": "-2.004409701343E-02",
+    "pass": true
+   },
+   {
+    "operand": "CRVT",
+    "parameters": [
+     20,
+     0
+    ],
+    "configuration": 2,
+    "zemax_reports": "2.00000000E-02",
+    "raycrafter_reads": "2.000000000000E-02",
+    "pass": true
+   },
+   {
+    "operand": "CRVT",
+    "parameters": [
+     21,
+     0
+    ],
+    "configuration": 1,
+    "zemax_reports": "2.55819903E-02",
+    "raycrafter_reads": "2.558199027884E-02",
+    "pass": true
+   },
+   {
+    "operand": "CRVT",
+    "parameters": [
+     21,
+     0
+    ],
+    "configuration": 2,
+    "zemax_reports": "-2.60000000E-02",
+    "raycrafter_reads": "-2.600000000000E-02",
+    "pass": true
+   },
+   {
+    "operand": "CRVT",
+    "parameters": [
+     22,
+     0
+    ],
+    "configuration": 1,
+    "zemax_reports": "4.33463372E-03",
+    "raycrafter_reads": "4.334633723450E-03",
+    "pass": true
+   },
+   {
+    "operand": "CRVT",
+    "parameters": [
+     22,
+     0
+    ],
+    "configuration": 2,
+    "zemax_reports": "-4.33500000E-03",
+    "raycrafter_reads": "-4.335000000000E-03",
+    "pass": true
+   },
+   {
+    "operand": "THIC",
+    "parameters": [
+     23,
+     0
+    ],
+    "configuration": 1,
+    "zemax_reports": "-2.50000000E+01",
+    "raycrafter_reads": "-2.500000000000E+01",
+    "pass": true
+   },
+   {
+    "operand": "THIC",
+    "parameters": [
+     23,
+     0
+    ],
+    "configuration": 2,
+    "zemax_reports": "2.52000000E+01",
+    "raycrafter_reads": "2.520000000000E+01",
+    "pass": true
+   },
+   {
+    "operand": "THIC",
+    "parameters": [
+     0,
+     0
+    ],
+    "configuration": 1,
+    "zemax_reports": "1.00000000E+10",
+    "raycrafter_reads": "1.000000000000E+10",
+    "pass": true
+   },
+   {
+    "operand": "THIC",
+    "parameters": [
+     0,
+     0
+    ],
+    "configuration": 2,
+    "zemax_reports": "1.00000000E+10",
+    "raycrafter_reads": "1.000000000000E+10",
+    "pass": true
+   },
+   {
+    "operand": "GLSS",
+    "parameters": [
+     35,
+     0
+    ],
+    "configuration": 1,
+    "zemax_reports": "",
+    "raycrafter_reads": "",
+    "pass": true
+   },
+   {
+    "operand": "GLSS",
+    "parameters": [
+     35,
+     0
+    ],
+    "configuration": 2,
+    "zemax_reports": "MIRROR",
+    "raycrafter_reads": "MIRROR",
+    "pass": true
+   },
+   {
+    "operand": "PRAM",
+    "parameters": [
+     34,
+     3
+    ],
+    "configuration": 1,
+    "zemax_reports": "0.00000000E+00",
+    "raycrafter_reads": "0.000000000000E+00",
+    "pass": true
+   },
+   {
+    "operand": "PRAM",
+    "parameters": [
+     34,
+     3
+    ],
+    "configuration": 2,
+    "zemax_reports": "4.50000000E+01",
+    "raycrafter_reads": "4.500000000000E+01",
+    "pass": true
+   },
+   {
+    "operand": "PRAM",
+    "parameters": [
+     36,
+     3
+    ],
+    "configuration": 1,
+    "zemax_reports": "0.00000000E+00",
+    "raycrafter_reads": "0.000000000000E+00",
+    "pass": true
+   },
+   {
+    "operand": "PRAM",
+    "parameters": [
+     36,
+     3
+    ],
+    "configuration": 2,
+    "zemax_reports": "4.50000000E+01",
+    "raycrafter_reads": "4.500000000000E+01",
+    "pass": true
+   },
+   {
+    "operand": "GLSS",
+    "parameters": [
+     38,
+     0
+    ],
+    "configuration": 1,
+    "zemax_reports": "",
+    "raycrafter_reads": "",
+    "pass": true
+   },
+   {
+    "operand": "GLSS",
+    "parameters": [
+     38,
+     0
+    ],
+    "configuration": 2,
+    "zemax_reports": "MIRROR",
+    "raycrafter_reads": "MIRROR",
+    "pass": true
+   },
+   {
+    "operand": "PRAM",
+    "parameters": [
+     37,
+     3
+    ],
+    "configuration": 1,
+    "zemax_reports": "0.00000000E+00",
+    "raycrafter_reads": "0.000000000000E+00",
+    "pass": true
+   },
+   {
+    "operand": "PRAM",
+    "parameters": [
+     37,
+     3
+    ],
+    "configuration": 2,
+    "zemax_reports": "-4.50000000E+01",
+    "raycrafter_reads": "-4.500000000000E+01",
+    "pass": true
+   },
+   {
+    "operand": "PRAM",
+    "parameters": [
+     39,
+     3
+    ],
+    "configuration": 1,
+    "zemax_reports": "0.00000000E+00",
+    "raycrafter_reads": "0.000000000000E+00",
+    "pass": true
+   },
+   {
+    "operand": "PRAM",
+    "parameters": [
+     39,
+     3
+    ],
+    "configuration": 2,
+    "zemax_reports": "-4.50000000E+01",
+    "raycrafter_reads": "-4.500000000000E+01",
+    "pass": true
+   },
+   {
+    "operand": "THIC",
+    "parameters": [
+     39,
+     0
+    ],
+    "configuration": 1,
+    "zemax_reports": "6.00000000E+01",
+    "raycrafter_reads": "6.000000000000E+01",
+    "pass": true
+   },
+   {
+    "operand": "THIC",
+    "parameters": [
+     39,
+     0
+    ],
+    "configuration": 2,
+    "zemax_reports": "-6.00000000E+01",
+    "raycrafter_reads": "-6.000000000000E+01",
+    "pass": true
+   },
+   {
+    "operand": "GLSS",
+    "parameters": [
+     41,
+     0
+    ],
+    "configuration": 1,
+    "zemax_reports": "",
+    "raycrafter_reads": "",
+    "pass": true
+   },
+   {
+    "operand": "GLSS",
+    "parameters": [
+     41,
+     0
+    ],
+    "configuration": 2,
+    "zemax_reports": "MIRROR",
+    "raycrafter_reads": "MIRROR",
+    "pass": true
+   },
+   {
+    "operand": "PRAM",
+    "parameters": [
+     40,
+     3
+    ],
+    "configuration": 1,
+    "zemax_reports": "0.00000000E+00",
+    "raycrafter_reads": "0.000000000000E+00",
+    "pass": true
+   },
+   {
+    "operand": "PRAM",
+    "parameters": [
+     40,
+     3
+    ],
+    "configuration": 2,
+    "zemax_reports": "4.50000000E+01",
+    "raycrafter_reads": "4.500000000000E+01",
+    "pass": true
+   },
+   {
+    "operand": "PRAM",
+    "parameters": [
+     42,
+     3
+    ],
+    "configuration": 1,
+    "zemax_reports": "0.00000000E+00",
+    "raycrafter_reads": "0.000000000000E+00",
+    "pass": true
+   },
+   {
+    "operand": "PRAM",
+    "parameters": [
+     42,
+     3
+    ],
+    "configuration": 2,
+    "zemax_reports": "4.50000000E+01",
+    "raycrafter_reads": "4.500000000000E+01",
+    "pass": true
+   },
+   {
+    "operand": "PRAM",
+    "parameters": [
+     51,
+     3
+    ],
+    "configuration": 1,
+    "zemax_reports": "7.00000000E+00",
+    "raycrafter_reads": "7.000000000000E+00",
+    "pass": true
+   },
+   {
+    "operand": "PRAM",
+    "parameters": [
+     51,
+     3
+    ],
+    "configuration": 2,
+    "zemax_reports": "-7.00000000E+00",
+    "raycrafter_reads": "-7.000000000000E+00",
+    "pass": true
+   },
+   {
+    "operand": "PRAM",
+    "parameters": [
+     54,
+     3
+    ],
+    "configuration": 1,
+    "zemax_reports": "-7.00000000E+00",
+    "raycrafter_reads": "-7.000000000000E+00",
+    "pass": true
+   },
+   {
+    "operand": "PRAM",
+    "parameters": [
+     54,
+     3
+    ],
+    "configuration": 2,
+    "zemax_reports": "7.00000000E+00",
+    "raycrafter_reads": "7.000000000000E+00",
+    "pass": true
+   }
+  ],
+  "imports": [
+   {
+    "configuration": 1,
+    "largest_difference": 0.0,
+    "pass": true
+   },
+   {
+    "configuration": 2,
+    "largest_difference": 0.0,
+    "pass": true
+   }
+  ],
+  "pass": true
+ },
+ "pass": {
+  "rows_as_applied": true,
+  "numbers": true,
+  "saved_copy": true
+ }
+}

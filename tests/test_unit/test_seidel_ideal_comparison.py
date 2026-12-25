@@ -239,3 +239,99 @@ def test_the_designs_ask_and_their_exports_write_the_ideal_lens_as_paraxial_with
     # The stop is surface 1: the singlet's front, or the ideal lens itself where it is first.
     assert stop_surfaces == [1]
     assert (types[1] == "PARAXIAL") == (name != "seidel_singlet_then_ideal")
+
+
+def write_stop_in_air_run(design_dir: Path, stop_terms: list[float]) -> None:
+    """A run of a beam in front of a singlet: the flat stop at the source plane (surface 1, air on
+    both sides), the singlet (2 and 3) and the image, as the vergent-beam designs export."""
+    rows = [("STO", stop_terms, ""), ("2", list(FRONT), "LA1509-A"), ("3", list(BACK), "")]
+    write_run(design_dir, rows)
+
+    def surface(number: int, radius: float | None, material: str = "", stop: bool = False):
+        return {
+            "surface": number,
+            "type": "Standard",
+            "radius_mm": radius,
+            "material": material,
+            "index": 1.5168 if material else 1.0,
+            "is_stop": stop,
+        }
+
+    surfaces = [surface(0, None), surface(1, None, stop=True), surface(2, 51.51, "N-BK7")]
+    surfaces += [surface(3, None), surface(4, None)]
+    path = zemax.reference_folder(design_dir) / "as_exported" / "system.json"
+    description = json.loads(path.read_text()) | {"surfaces": surfaces}
+    path.write_text(json.dumps(description))
+
+
+def singlet_rows(design_dir: Path, ours: list[list[float]]) -> list[dict]:
+    result = comparison.compare_seidel_ideal(
+        design_dir, bench_giving(raycrafter_result(ours, LABELS[:2]))
+    )
+    return seidel_ideal_section.seidel_ideal_rows(result)
+
+
+def test_a_flat_stop_in_air_is_left_out_and_the_lens_surfaces_are_paired(tmp_path):
+    write_stop_in_air_run(tmp_path, [0.0] * 7)
+    result = comparison.compare_seidel_ideal(
+        tmp_path, bench_giving(raycrafter_result([FRONT, BACK], LABELS[:2]))
+    )
+    assert result["left_out"] == ["STO"] and result["paired"] and not result["ideal_lens"]
+    assert [entry["zemax_surface"] for entry in result["surfaces"]] == ["2", "3"]
+    rows = seidel_ideal_section.seidel_ideal_rows(result)
+    # No ideal lens: no rows of Paraxial surfaces, and nothing called an ideal-lens design.
+    assert [(row["label"], row["result"]) for row in rows] == [
+        (seidel_ideal_section.LENS_SURFACES, "match"),
+        (seidel_ideal_section.LENS_SUMS, "match"),
+    ]
+    assert "STO" in rows[0]["note"]
+
+
+@pytest.mark.parametrize("term", range(7))
+def test_one_surface_s_term_changed_still_fails_with_the_stop_left_out(tmp_path, term):
+    write_stop_in_air_run(tmp_path, [0.0] * 7)
+    # The back surface's term off, and the front's by as much the other way: the sums agree.
+    front, back = list(FRONT), list(BACK)
+    front[term] += 1e-4
+    back[term] -= 1e-4
+    surfaces_row, sums_row = singlet_rows(tmp_path, [front, back])
+    assert surfaces_row["result"] == "fail" and "the worst term" in surfaces_row["note"]
+    assert sums_row["result"] == "match"
+
+
+def test_two_surfaces_swapped_fail_though_the_sums_agree(tmp_path):
+    write_stop_in_air_run(tmp_path, [0.0] * 7)
+    surfaces_row, sums_row = singlet_rows(tmp_path, [BACK, FRONT])
+    assert surfaces_row["result"] == "fail" and sums_row["result"] == "match"
+
+
+def test_a_flat_stop_with_a_term_that_is_not_zero_is_not_left_out(tmp_path):
+    write_stop_in_air_run(tmp_path, [1e-4] + [0.0] * 6)
+    surfaces_row, sums_row = singlet_rows(tmp_path, [FRONT, BACK])
+    assert surfaces_row["result"] == "fail" and "only the sums" in surfaces_row["note"]
+    assert sums_row["result"] != "match"
+
+
+def test_only_flat_standard_surfaces_in_air_are_left_out():
+    def surface(number, kind="Standard", radius=None, material="", index=1.0):
+        return {
+            "surface": number,
+            "type": kind,
+            "radius_mm": radius,
+            "material": material,
+            "index": index,
+            "is_stop": False,
+        }
+
+    surfaces = [
+        surface(0),
+        surface(1, kind="Paraxial"),  # RayCrafter has a row for an ideal lens
+        surface(2, radius=50.0),  # curved
+        surface(3, material="N-BK7", index=1.52),  # a lens's flat front
+        surface(4),  # its flat back
+        surface(5, material="MIRROR"),
+        surface(6),  # behind the mirror's row
+        surface(7),  # flat, in air
+        surface(8),  # the image
+    ]
+    assert comparison.flat_surfaces_in_air({"surfaces": surfaces}) == {"7", "8"}

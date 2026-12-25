@@ -8,6 +8,9 @@ cosine varies, and then neither is a reference for RayCrafter (``pages/diffracti
 Where there is a Huygens MTF the band between the two Zemax curves is shaded, each curve is also
 drawn as a thin line, and a note on the plot gives how far apart they are against the scale S
 (``tolerances.MTF.partial``), so that "matching Zemax" is seen to be a range, not a line.
+
+Where the exact MTF of Zemax's own rays is the reference (``pages/mtf_reference.py``) it is drawn
+too, as a solid line in the same red (tangential) and a dash-dotted one (sagittal).
 """
 
 from __future__ import annotations
@@ -30,6 +33,8 @@ GEOMETRIC_MARKS = (
     ("Tangential", {"color": ZEMAX_COLOUR, "ls": "none", "marker": "^", "ms": 5, "mfc": "none"}),
     ("Sagittal", {"color": ZEMAX_COLOUR, "ls": "none", "marker": "v", "ms": 5, "mfc": "none"}),
 )
+
+EXACT_STYLES = (("Tangential", "-"), ("Sagittal", "-."))
 
 
 def zemax_band(fft_curves: dict, huygens_curves: dict, name: str) -> tuple:
@@ -61,6 +66,7 @@ def plot_zemax_mtf(
     every: int = 15,
     huygens_every: int = 7,
     geometric_curves: dict | None = None,
+    exact_curves: dict | None = None,
 ) -> None:
     """Draw Zemax's MTF curves on ``axes``.
 
@@ -80,7 +86,18 @@ def plot_zemax_mtf(
     geometric_curves : dict, optional
         The same of ``geometric_mtf_curves.csv`` (rays only, no diffraction); drawn with every
         point (it is on a coarse grid) as triangles.
+    exact_curves : dict, optional
+        The exact MTF of Zemax's own rays (``exact_mtf_comparison.exact_curves``).
     """
+    for name, style in EXACT_STYLES if exact_curves else ():
+        axes.plot(
+            *exact_curves[name],
+            color=ZEMAX_COLOUR,
+            ls=style,
+            lw=1.3,
+            zorder=9,
+            label=f"Zemax's rays, exact, {name.lower()}",
+        )
     prefix = "Zemax FFT" if huygens_curves else "Zemax"
     if huygens_curves:
         _draw_band(axes, fft_curves, huygens_curves)

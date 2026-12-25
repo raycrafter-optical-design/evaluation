@@ -26,6 +26,7 @@ from evaluation_tools.pages.geometric_mtf_rows import (
     instead_fields,
     instead_note,
 )
+from evaluation_tools.pages.mtf_reference import exact_numbers
 from evaluation_tools.pages.raycrafter_rows import (
     compared,
     declined_note,
@@ -352,12 +353,13 @@ HEIGHT_SCAN_LEFT_OUT_NOTE = (
     "From {first_mm:g} mm rays are stopped and Zemax's operand counts "
     "them (evaluation #72), so {counted} points are not scored; from {invalid} it gives 0, "
     "no value"
-    "{detail}Heights turned into angles by the tangent rule from the largest field. Not scored, "
-    "Zemax's operand against RayCrafter: {listed}"
+    "{detail}Heights turned into angles by the tangent rule from the largest field, and swept on "
+    "Zemax's side of the axis. Not scored, Zemax's operand against RayCrafter: {listed}"
 )
 HEIGHT_SCAN_COMPLETE_NOTE = (
     "Every height is scored"
-    f"{DETAIL_MARK}Heights turned into angles by the tangent rule from the largest field"
+    f"{DETAIL_MARK}Heights turned into angles by the tangent rule from the largest field, "
+    "and swept on Zemax's side of the axis"
 )
 
 
@@ -705,6 +707,9 @@ def mtf_rows(fields: list[dict], afocal: bool, unit: str = "deg") -> list[dict]:
     """The two MTF plots, each against Zemax's Huygens MTF where there is one that can be trusted
     (evaluation #260), else against its FFT MTF; the cutoff frequency likewise.
 
+    Where the exact MTF of Zemax's own rays is known, the plots are scored against that instead
+    (``mtf_reference.py``, evaluation #265); the cutoff is not.
+
     Without a Huygens MTF, a difference that would Fail where Zemax's own pupil mapping is uneven
     is Partial, unless its Strehl ratio fails too (``diffraction_rows.mtf_row_by_field``).
     """
@@ -748,10 +753,11 @@ def mtf_rows(fields: list[dict], afocal: bool, unit: str = "deg") -> list[dict]:
                     "density_spread": field.get("pupil_density_spread", float("nan")),
                     "zemax_curve": zemax_curve_read(entry, field.get("strehl", {})),
                     **huygens_numbers(entry, field.get("strehl", {})),
+                    **exact_numbers(entry.get("exact")),
                 }
                 for field, entry in numbers
             ],
-            join_notes("At RayCrafter's own frequencies", note),
+            join_notes(f"{DETAIL_MARK}At RayCrafter's own frequencies.", note),
         )
         references = [
             mtf_reference_entry(entry, field.get("strehl", {})) for field, entry in numbers

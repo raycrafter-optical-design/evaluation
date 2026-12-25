@@ -23,6 +23,7 @@ import numpy as np
 
 from evaluation_tools.differences import largest, worst_absolute
 from evaluation_tools.pages import tolerances
+from evaluation_tools.pages.definitions import ZERNIKE_AFOCAL_LABEL
 from evaluation_tools.pages.raycrafter_rows import glass_rows
 from evaluation_tools.pages.rows import (
     DEFINITION,
@@ -36,9 +37,10 @@ from evaluation_tools.pages.rows import (
 )
 from evaluation_tools.pages.seidel_section import SUMS, seidel_rows
 from evaluation_tools.pages.zemax_run_cases import seidel_refusal_row
-from evaluation_tools.pages.zernike_section import zernike_rows
+from evaluation_tools.pages.zernike_section import largest_zemax_term, zernike_rows
 
 SAME_QUANTITIES = "same_quantities"
+ZERNIKE_AFOCAL = "zernike_afocal"  # the same terms against Zemax's afocal run (#5)
 CHIEF_RAY = "Chief ray at the image, every field"
 RAY_FAN = "Ray fan (tangential), every field"
 THROUGH_FOCUS = "RMS spot against focus, every field"
@@ -122,12 +124,31 @@ def focus_row(curves: list[dict], every: bool) -> dict:
 
 
 # ---------------------------------------------------------------------------- RayCrafter ---
+def nearer_a_plane(from_sphere: dict, from_plane: dict) -> bool:
+    """Whether Zemax's own wavefront at a field is nearer a plane than the sphere on the image: its
+    largest Zernike term is smaller in its run with "Afocal Image Space" ticked.
+
+    That it leaves collimated is otherwise RayCrafter's word alone. If RayCrafter took a plane for
+    light that comes to a focus, its terms would match that run of Zemax's all the same, and the
+    row on the file as written, a true failure, would be set aside.
+    """
+    return largest_zemax_term(from_plane) < largest_zemax_term(from_sphere)
+
+
 def raycrafter_rows(sweep: dict) -> list[dict]:
     """RayCrafter's rows of the quantities Optiland's comparison already scored, on one system."""
     found = sweep.get(SAME_QUANTITIES)
     if not found:
         return []
     rows = zernike_rows(found["zernike"])
+    # Only where it covers every field, as it explains the whole row above (``definitions``, #5)
+    afocal = found.get(ZERNIKE_AFOCAL, [])
+    if (
+        afocal
+        and len(afocal) == len(found["zernike"])
+        and all(map(nearer_a_plane, found["zernike"], afocal))
+    ):
+        rows += zernike_rows(afocal, ZERNIKE_AFOCAL_LABEL)
     if "seidel" in found:
         rows += seidel_sums_rows(found["seidel"])
     glasses = found["glasses"]

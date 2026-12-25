@@ -13,7 +13,7 @@
  "wavelengths_um": [
   0.55
  ],
- "lede": "A concave spherical mirror at F/5, traced unfolded by RayCrafter and by real reflection in Zemax. Since raycrafter #390 both stop the same 37 rays at the rim off axis, and rays and spots match (0.0627825 mm on axis). Off axis the RMS wavefront matches at the nodes of Zemax's Wavefront Map. MTF Partial (0.0063). Geometric MTF Partial (0.0136): Zemax's reads low at its first step (evaluation #256).<!--more-->Off axis, the gap seen before in the RMS wavefront came from the Wavefront Map's sampling of the cut pupil. At 0.5 deg the aberrations are too large for a diffraction calculation: RayCrafter bounds the Strehl ratio (below 0.35; Zemax 0.031, Match, raycrafter #551) and gives its geometric MTF, within 0.0136 of Zemax's re-run Geometric MTF at every field.",
+ "lede": "A concave spherical mirror at F/5, traced unfolded by RayCrafter, by real reflection in Zemax. Rays and spots match (0.0627825 mm on axis), and the rim stops the same 37 rays off axis. The RMS wavefront matches, and so does the MTF, against the one worked out from Zemax's own rays (evaluation #265). Geometric MTF Partial (0.0136): Zemax's is low at its first step (evaluation #256).<!--more-->Off axis, the gap seen before in the RMS wavefront came from the Wavefront Map's sampling of the cut pupil. At 0.5 deg the aberrations are too large for a diffraction calculation: RayCrafter bounds the Strehl ratio (below 0.35; Zemax 0.031, Match, raycrafter #551) and gives its geometric MTF, within 0.0136 of Zemax's re-run Geometric MTF at every field.",
  "findings": [],
  "compare_seidel": true,
  "not_working": [
@@ -24,17 +24,6 @@
    "rows": {
     "raycrafter": [
      "Geometric MTF, every field"
-    ]
-   }
-  },
-  {
-   "what": "MTF (Partial).",
-   "cause": "Zemax's FFT frequency axis, 0.435 % short (a Zemax cause), explains none of the gap on the axis: with RayCrafter's curve on Zemax's axis it is 0.0065 (0.0063 as scored); at 0.25 degree, 0.0033 (0.0041). The rest is under investigation (<a href=\"https://github.com/raycrafter-optical-design/evaluation/issues/265\">evaluation #265</a>).",
-   "ref": "evaluation #265",
-   "rows": {
-    "raycrafter": [
-     "MTF (one wavelength), every field",
-     "MTF (all wavelengths), every field"
     ]
    }
   }

@@ -6,16 +6,33 @@
  "wavelengths_um": [
   1.3
  ],
- "raycrafter": "waiting for our Zemax run",
- "lede": "This page waits for Zemax: no result here is a verdict yet. The file is a user's double-pass system, in which the light meets the same lenses twice; it has two configurations. It will be compared with our own Zemax run in both. Optiland cannot load the file.",
+ "raycrafter": "compared with our Zemax run in both configurations",
+ "lede": "A user's system in which the light meets the same lenses twice, in two configurations. RayCrafter's rays land within 1e-6 mm of our Zemax run's in both. It gives <strong>no PSF or Strehl ratio</strong>, as the light leaves collimated (Fail); its Zernike terms match Zemax's where both measure from a plane. Optiland cannot load the file (issue 57).<!--more-->The return lenses are pickups of the outward ones. RayCrafter follows them, and the curvatures each configuration changes, since <a href=\"https://github.com/raycrafter-optical-design/raycrafter/issues/585\">raycrafter #585</a>. The 3 mm beam arrives 3.76 mm across in configuration 1 and 3.61 mm in configuration 2, wider than the image's clear aperture of 3 mm.",
  "zemax_version": "unknown",
  "optiland_version": "0.7.1",
  "analysis": "generic",
  "viewer": false,
  "not_working": [
   {
+   "what": "RayCrafter: no PSF or Strehl ratio (Fail).",
+   "cause": "The light leaves nearly collimated, and RayCrafter gives no diffraction image of collimated light. The image plane of the file is 500 mm on, where the beam is 3.61 mm across (evaluation #5).",
+   "name": "RayCrafter: no PSF or Strehl ratio of collimated light",
+   "kind": "optics",
+   "rows": {
+    "raycrafter": [
+     "Wavefront, PSF and Strehl"
+    ]
+   }
+  },
+  {
    "what": "Optiland cannot load the file.",
-   "cause": "Its reader crashes at a flat surface that picks up the conic constant of another flat surface: Optiland's flat surface has none (evaluation #5)."
+   "cause": "Its reader crashes at a flat surface that picks up the conic constant of another flat surface: Optiland's flat surface has none (issue 57).",
+   "issue": "57",
+   "rows": {
+    "optiland": [
+     "Import of the file as authored"
+    ]
+   }
   }
  ],
  "source": "A user's file, published with permission"

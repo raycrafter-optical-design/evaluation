@@ -1025,9 +1025,9 @@ Also: the *Seidel coefficients, sizes* row fails because of the r^4 term (entry 
 
 ## 54. The paraxial exit pupil of an off-axis (decentred) parabola is taken about its vertex — CONFIRMED against Zemax, cause located
 
-**Tracked in:** [#286](https://github.com/raycrafter-optical-design/evaluation/issues/286) (the issue to file is drafted there); the Zemax evidence is [#234](https://github.com/raycrafter-optical-design/evaluation/issues/234).
+**Tracked in:** [#286](https://github.com/raycrafter-optical-design/evaluation/issues/286) (closed); the Zemax evidence is [#234](https://github.com/raycrafter-optical-design/evaluation/issues/234).
 
-**Upstream:** not filed; no duplicate found (searched 2026-12-24: "off-axis parabola", "OAP", "exit pupil decenter", "exit pupil off-axis", "exit pupil decentered", "exit_pupil_point_gcs", "XPL", open and closed). Related, not the same: [#329](https://github.com/optiland/optiland/issues/329), [#1210](https://github.com/optiland/optiland/issues/1210), [#1110](https://github.com/optiland/optiland/issues/1110), [#984](https://github.com/optiland/optiland/issues/984). Still so on `master` 2c59d383.
+**Upstream:** not filed, and it will not be (decided 2026-12-25): Optiland already warns of it. No duplicate found (searched 2026-12-24: "off-axis parabola", "OAP", "exit pupil decenter", "exit pupil off-axis", "exit pupil decentered", "exit_pupil_point_gcs", "XPL", open and closed). Related, not the same: [#329](https://github.com/optiland/optiland/issues/329), [#1210](https://github.com/optiland/optiland/issues/1210), [#1110](https://github.com/optiland/optiland/issues/1110), [#984](https://github.com/optiland/optiland/issues/984). Still so on `master` 2c59d383.
 
 **A documented limit, and Optiland warns of it** (found 2026-12-25; our reproduction had silenced warnings): every paraxial call here gives a `ParaxialDomainWarning` that the decentre is ignored, as `docs/developers_guide/folded_systems.rst` says, and [optiland#865](https://github.com/optiland/optiland/issues/865) (open) plans pupils from a real reference ray.
 
@@ -1065,7 +1065,7 @@ Also: the *Seidel coefficients, sizes* row fails because of the r^4 term (entry 
 
 ## 57. The Zemax reader fails on a conic pickup from a flat surface — CONFIRMED (cause located)
 
-**Tracked in:** [#5](https://github.com/raycrafter-optical-design/evaluation/issues/5) (found on `double_pass_relay_1300nm`).
+**Found on:** `double_pass_relay_1300nm` (its own issue is [#5](https://github.com/raycrafter-optical-design/evaluation/issues/5)); no issue tracks this problem alone.
 
 **Upstream:** not filed; no report found (issues and PRs searched 2026-12-25). Related: [#1254](https://github.com/optiland/optiland/issues/1254) and [PR #1388](https://github.com/optiland/optiland/pull/1388) (merged; added the reader's pickups). Still so on `master` 2c59d383.
 

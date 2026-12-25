@@ -18,14 +18,15 @@
  "not_working": [
   {
    "what": "MTF (Partial).",
-   "cause": "Not located. Zemax's Huygens MTF, run for this (<a href=\"https://github.com/raycrafter-optical-design/evaluation/issues/266\">evaluation #266</a>), is 0.0076 from RayCrafter on axis and 0.0175 at 3 deg, not within 0.005 as predicted and further than its FFT MTF (0.0162): the linear pupil mapping does not explain it, and RayCrafter's pupil on the reference sphere (<a href=\"https://github.com/raycrafter-optical-design/raycrafter/issues/558\">raycrafter #558</a>) is in question for this design.",
+   "cause": "Zemax's MTFs are off against its own rays: at 3 deg its Huygens MTF by up to 0.0098 and its FFT MTF by 0.0080 from the MTF worked out from those rays (0.0062 and 0.0015 on axis). RayCrafter is within 0.0002 of that at both fields (<a href=\"https://github.com/raycrafter-optical-design/evaluation/issues/266\">evaluation #266</a>).",
    "ref": "evaluation #266",
    "rows": {
     "raycrafter": [
      "MTF (one wavelength), every field",
      "MTF (all wavelengths), every field"
     ]
-   }
+   },
+   "detail": "<!--more-->The ideal lens adds no error here (<a href=\"https://github.com/raycrafter-optical-design/raycrafter/issues/510\">raycrafter #510</a>): parallel light meets it first and it is the stop, so all the rays it bends leave one point, and every rule that follows the rays gives the same phase. The phase from Zemax's ray directions alone is that of its OPD to 2e-11 waves. RayCrafter agrees since it weighs the pupil by the reference sphere (<a href=\"https://github.com/raycrafter-optical-design/raycrafter/issues/580\">raycrafter #580</a>)."
   }
  ]
 }

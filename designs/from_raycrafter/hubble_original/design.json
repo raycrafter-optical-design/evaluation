@@ -18,18 +18,5 @@
   "- which wavelength each field has (they come back as the angles at the main wavelength, plus an on-axis field for each other wavelength)",
   "- which lenses form an assembly (they come back as separate lenses)",
   "- the instrument's recipe (its inputs: it comes back as plain elements)"
- ],
- "not_working": [
-  {
-   "what": "MTF (Partial).",
-   "cause": "Not located. Zemax's Huygens MTF is 0.0074 from RayCrafter on axis and 0.0069 at 0.05 deg; its FFT MTF is 0.0078 and 0.0087. On axis that is above the 0.005 the investigation allowed: the causes found do not account for this design (<a href=\"https://github.com/raycrafter-optical-design/evaluation/issues/265\">evaluation #265</a>).",
-   "ref": "evaluation #265",
-   "rows": {
-    "raycrafter": [
-     "MTF (one wavelength), every field",
-     "MTF (all wavelengths), every field"
-    ]
-   }
-  }
  ]
 }

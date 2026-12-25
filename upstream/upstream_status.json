@@ -413,8 +413,8 @@
    "kind": "optics"
   },
   "54": {
-   "status": "unfiled",
-   "note": "A documented limit that Optiland warns of, and part of what optiland#865 plans. Fails the exit-pupil rows of the two Thorlabs OAP files; the RMS wavefront changes by 0.03 % at 1 degree. RayCrafter takes its exit pupil from real rays.",
+   "status": "declined",
+   "note": "Decided 2026-12-25: a documented limit that Optiland warns of, and part of what optiland#865 plans. Fails the exit-pupil rows of the two Thorlabs OAP files; the RMS wavefront changes by 0.03 % at 1 degree. RayCrafter takes its exit pupil from real rays.",
    "found": "2026-12-24",
    "complexity": "medium",
    "importance": "low",

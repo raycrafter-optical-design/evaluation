@@ -16,7 +16,7 @@ A singlet whose curved front (R = 30 mm) is the stop, `OBNA 0.3`, the object 40 
 
 With real aiming Zemax fills a curved front stop to the real on-axis marginal ray's height when the aperture is an
 entrance pupil diameter (`US02158507-1`, object at 300 mm). An object-space NA is the sine of that ray, so which height
-Zemax fills was left open: RayCrafter's import leaves such a stop unfilled, as Zemax does with aiming off. At that run's NA
+Zemax fills was left open: before this run RayCrafter's import left such a stop unfilled, as Zemax does with aiming off. At that run's NA
 of 0.0034 the heights differ by 6e-6 mm; here by 1 mm.
 
 ## What is read
@@ -35,7 +35,7 @@ dev 172688ac (this file, aiming on and off) give the same to 1e-6 mm for the ans
 |---|---|---|---|
 | `REAL`: fills the real marginal height | -13.6054 / +13.6054 | -13.6054 / +13.6054 | -13.6054 / +13.6054 |
 | `PARAXIAL`: fills the paraxial height | -12.5794 / +12.5794 | -12.5794 / +12.5794 | -12.5794 / +12.5794 |
-| `UNFILLED`: as aiming off (RayCrafter now) | -13.6054 / +13.6054 | -13.8061 / +13.4172 | -14.0210 / +13.2400 |
+| `UNFILLED`: as aiming off (RayCrafter before this run) | -13.6054 / +13.6054 | -13.8061 / +13.4172 | -14.0210 / +13.2400 |
 
 Prediction: `REAL`. Zemax's entrance pupil diameter: 25.1588 mm (2 x 40 mm x tan(asin 0.3)).
 
@@ -51,5 +51,5 @@ right as it is; the note on the file should say so. **PARAXIAL:** the import sho
 
 A valid run (no failed step, status "Okay" (empty), 469 rays at each field, aiming off as expected). With real aiming the rim rays land at
 -13.605438 / +13.605438 mm at all three fields, within 1e-6 mm of `REAL`; with aiming off, on the `UNFILLED` row. The
-entrance pupil is 25.1588 mm, as predicted. So Zemax fills the real marginal ray's height for an object NA too, and
-RayCrafter's import, which leaves it unfilled, should do the same (raycrafter #572).
+entrance pupil is 25.1588 mm, as predicted. So Zemax fills the real marginal ray's height for an object NA too.
+RayCrafter's import has done the same since (raycrafter #572): its rim rays land at +-13.605436 mm at every field.
