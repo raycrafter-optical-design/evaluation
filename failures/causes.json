@@ -5,7 +5,7 @@
   "evaluation #72": {"name": "Zemax's RMS operand counts stopped rays", "kind": "zemax"},
   "evaluation #86": {"name": "Zemax's FFT MTF where the pupil mapping is uneven", "kind": "zemax"},
   "evaluation #141": {"name": "cause under investigation (split into #263 to #272; kept so that older commits score)", "kind": "under investigation"},
-  "evaluation #194": {"name": "chessboard darker towards the corners (found: raycrafter #582; the rest is Zemax's Image Simulation or its definition; kept so that older commits score)", "kind": "optics"},
+  "evaluation #194": {"name": "chessboard darker towards the corners (found: raycrafter #582; the rest is Zemax's Image Simulation or its definition; not scored)", "kind": "optics"},
   "evaluation #232": {"name": "Optiland's grid stops short of Zemax's corner (now read at Zemax's grid points; kept so that older commits score)", "kind": "definition"},
   "evaluation #233": {"name": "Optiland's Seidel S5 behind an ideal objective (found: problem 53; kept so that older commits score)", "kind": "optics"},
   "evaluation #234": {"name": "Optiland's exit pupil of an off-axis parabola (found: problem 54; kept so that older commits score)", "kind": "optics"},
