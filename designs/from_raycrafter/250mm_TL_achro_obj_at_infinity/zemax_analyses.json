@@ -32,5 +32,77 @@
  },
  "image_simulation": {
   "reason": "A chessboard's image beside RayCrafter's image simulation (evaluation #176): the design forms an image."
+ },
+ "tolerancing": {
+  "files": [
+   "250mm_TL_achro_obj_at_infinity.zmx",
+   "tolerancing/lens1_decentre_y_plus.zmx",
+   "tolerancing/lens1_decentre_y_minus.zmx",
+   "tolerancing/lens1_tilt_x_plus.zmx",
+   "tolerancing/lens1_tilt_x_minus.zmx",
+   "tolerancing/lens1_wedge_x_plus.zmx",
+   "tolerancing/lens1_wedge_x_minus.zmx",
+   "tolerancing/lens1_centre_thickness_plus.zmx",
+   "tolerancing/lens1_centre_thickness_minus.zmx",
+   "tolerancing/lens1_focal_length_plus.zmx",
+   "tolerancing/lens1_focal_length_minus.zmx"
+  ],
+  "fields_deg": [
+   [
+    0.0,
+    0.0
+   ],
+   [
+    0.0,
+    1.0
+   ],
+   [
+    0.0,
+    -1.0
+   ],
+   [
+    1.0,
+    0.0
+   ],
+   [
+    -1.0,
+    0.0
+   ],
+   [
+    0.0,
+    2.0
+   ],
+   [
+    0.0,
+    -2.0
+   ],
+   [
+    2.0,
+    0.0
+   ],
+   [
+    -2.0,
+    0.0
+   ],
+   [
+    1.4145007934175506,
+    1.4145007934175506
+   ],
+   [
+    -1.4145007934175506,
+    1.4145007934175506
+   ],
+   [
+    1.4145007934175506,
+    -1.4145007934175506
+   ],
+   [
+    -1.4145007934175506,
+    -1.4145007934175506
+   ]
+  ],
+  "scan_reach_mm": 0.4,
+  "scan_step_mm": 0.02,
+  "reason": "raycrafter #257 stage A: RayCrafter's tolerance builds, one error at a time, and their refocus, against Zemax's RMS wavefront through focus at RayCrafter's 13 field points; see evaluation_tools/from_raycrafter/tolerancing_designs.py"
  }
 }

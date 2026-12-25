@@ -1,0 +1,16 @@
+{
+ "name": "tolerancing_scan_lens_D",
+ "group": "singlets_achromats",
+ "title": "Scan lens D of the tolerance analysis",
+ "summary": "Five Thorlabs lenses (ACN254-040-A, ACT508-400-C, AC300-100-B, AC508-150-B, LA5215), the scanner 18 mm in front of the first, a 5.5 mm beam at 0, 5.5 and 11 degrees and 920 nm: the redesigned 75 mm scan lens on which RayCrafter's tolerance analysis was first tried (raycrafter #252).",
+ "tests": "RayCrafter's tolerance analysis, one build error at a time, against Zemax (raycrafter #257, stage A): each lens decentred, tilted, wedged, its gap, centre thickness and focal length off by its tolerance, each build's RMS wavefront per field and its refocus.",
+ "raycrafter_issues": [
+  257,
+  252
+ ],
+ "raycrafter_project": "tolerancing_scan_lens_D.raycrafter",
+ "zmx": "tolerancing_scan_lens_D.zmx",
+ "wavelengths_um": [
+  0.92
+ ]
+}

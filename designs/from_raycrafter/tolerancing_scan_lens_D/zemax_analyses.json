@@ -1,0 +1,147 @@
+{
+ "zmx": "tolerancing_scan_lens_D.zmx",
+ "as_exported": {
+  "field_type": "Angle",
+  "fields_y": [
+   0.0,
+   5.5,
+   11.0
+  ],
+  "afocal_image_space": false,
+  "wavelengths_um": [
+   0.92
+  ],
+  "aperture_type": "EntrancePupilDiameter",
+  "aperture_value": 5.5
+ },
+ "sampling": {
+  "ray_rings": 10,
+  "fft_pupil": "S_256x256",
+  "wavefront_map": "S_64x64",
+  "huygens_pupil": "S_128x128",
+  "huygens_image": "S_128x128",
+  "huygens_image_delta_um": 1.0,
+  "mtf_max_per_mm": 80.0,
+  "focus_range_mm": 2.0
+ },
+ "tolerancing": {
+  "files": [
+   "tolerancing_scan_lens_D.zmx",
+   "tolerancing/lens1_decentre_y_plus.zmx",
+   "tolerancing/lens1_decentre_y_minus.zmx",
+   "tolerancing/lens1_tilt_x_plus.zmx",
+   "tolerancing/lens1_tilt_x_minus.zmx",
+   "tolerancing/lens1_wedge_x_plus.zmx",
+   "tolerancing/lens1_wedge_x_minus.zmx",
+   "tolerancing/lens1_gap_plus.zmx",
+   "tolerancing/lens1_gap_minus.zmx",
+   "tolerancing/lens1_centre_thickness_plus.zmx",
+   "tolerancing/lens1_centre_thickness_minus.zmx",
+   "tolerancing/lens1_focal_length_plus.zmx",
+   "tolerancing/lens1_focal_length_minus.zmx",
+   "tolerancing/lens2_decentre_y_plus.zmx",
+   "tolerancing/lens2_decentre_y_minus.zmx",
+   "tolerancing/lens2_tilt_x_plus.zmx",
+   "tolerancing/lens2_tilt_x_minus.zmx",
+   "tolerancing/lens2_wedge_x_plus.zmx",
+   "tolerancing/lens2_wedge_x_minus.zmx",
+   "tolerancing/lens2_gap_plus.zmx",
+   "tolerancing/lens2_gap_minus.zmx",
+   "tolerancing/lens2_centre_thickness_plus.zmx",
+   "tolerancing/lens2_centre_thickness_minus.zmx",
+   "tolerancing/lens2_focal_length_plus.zmx",
+   "tolerancing/lens2_focal_length_minus.zmx",
+   "tolerancing/lens3_decentre_y_plus.zmx",
+   "tolerancing/lens3_decentre_y_minus.zmx",
+   "tolerancing/lens3_tilt_x_plus.zmx",
+   "tolerancing/lens3_tilt_x_minus.zmx",
+   "tolerancing/lens3_wedge_x_plus.zmx",
+   "tolerancing/lens3_wedge_x_minus.zmx",
+   "tolerancing/lens3_gap_plus.zmx",
+   "tolerancing/lens3_gap_minus.zmx",
+   "tolerancing/lens3_centre_thickness_plus.zmx",
+   "tolerancing/lens3_centre_thickness_minus.zmx",
+   "tolerancing/lens3_focal_length_plus.zmx",
+   "tolerancing/lens3_focal_length_minus.zmx",
+   "tolerancing/lens4_decentre_y_plus.zmx",
+   "tolerancing/lens4_decentre_y_minus.zmx",
+   "tolerancing/lens4_tilt_x_plus.zmx",
+   "tolerancing/lens4_tilt_x_minus.zmx",
+   "tolerancing/lens4_wedge_x_plus.zmx",
+   "tolerancing/lens4_wedge_x_minus.zmx",
+   "tolerancing/lens4_gap_plus.zmx",
+   "tolerancing/lens4_gap_minus.zmx",
+   "tolerancing/lens4_centre_thickness_plus.zmx",
+   "tolerancing/lens4_centre_thickness_minus.zmx",
+   "tolerancing/lens4_focal_length_plus.zmx",
+   "tolerancing/lens4_focal_length_minus.zmx",
+   "tolerancing/lens5_decentre_y_plus.zmx",
+   "tolerancing/lens5_decentre_y_minus.zmx",
+   "tolerancing/lens5_tilt_x_plus.zmx",
+   "tolerancing/lens5_tilt_x_minus.zmx",
+   "tolerancing/lens5_wedge_x_plus.zmx",
+   "tolerancing/lens5_wedge_x_minus.zmx",
+   "tolerancing/lens5_centre_thickness_plus.zmx",
+   "tolerancing/lens5_centre_thickness_minus.zmx",
+   "tolerancing/lens5_focal_length_plus.zmx",
+   "tolerancing/lens5_focal_length_minus.zmx"
+  ],
+  "fields_deg": [
+   [
+    0.0,
+    0.0
+   ],
+   [
+    0.0,
+    5.5
+   ],
+   [
+    0.0,
+    -5.5
+   ],
+   [
+    5.499999999999999,
+    0.0
+   ],
+   [
+    -5.499999999999999,
+    0.0
+   ],
+   [
+    0.0,
+    11.0
+   ],
+   [
+    0.0,
+    -11.0
+   ],
+   [
+    11.0,
+    0.0
+   ],
+   [
+    -11.0,
+    0.0
+   ],
+   [
+    7.826131851792347,
+    7.826131851792347
+   ],
+   [
+    -7.826131851792347,
+    7.826131851792347
+   ],
+   [
+    7.826131851792347,
+    -7.826131851792347
+   ],
+   [
+    -7.826131851792347,
+    -7.826131851792347
+   ]
+  ],
+  "scan_reach_mm": 0.4,
+  "scan_step_mm": 0.04,
+  "reason": "raycrafter #257 stage A: RayCrafter's tolerance builds, one error at a time, and their refocus, against Zemax's RMS wavefront through focus at RayCrafter's 13 field points; see evaluation_tools/from_raycrafter/tolerancing_designs.py"
+ }
+}

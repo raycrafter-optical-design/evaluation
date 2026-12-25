@@ -343,3 +343,9 @@ RayCrafter's ZMX export learnt: a tilted plate with water in front and air behin
 in converging light"), fold mirrors that stand in water (#201, "Folds"), and a conic and aspheric image surface (#195,
 "Curved image surfaces"). Run in Zemax on 2026-12-23: the exports are right; `plate_tilt_in_water` showed raycrafter #542. `python -m evaluation_tools.from_raycrafter.liquid_and_curved_image_designs`
 rebuilds their projects.
+
+`tolerancing_scan_lens_D` (added 2026-12-25, raycrafter #257, group "Singlets and achromats at infinity") is scan
+lens D of raycrafter #252, five Thorlabs lenses with the scanner 18 mm in front, on which RayCrafter's tolerance analysis
+was first tried. With `250mm_TL_achro_obj_at_infinity` it carries the `tolerancing` step: the export with one build
+error each in `tolerancing/`, traced by Zemax through focus at RayCrafter's 13 field points, against `evaluate_errors`.
+Not yet run in Zemax. `python -m evaluation_tools.from_raycrafter.tolerancing_designs --write` rebuilds it.

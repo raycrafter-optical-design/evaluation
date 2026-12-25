@@ -1,0 +1,472 @@
+[
+ {
+  "file": "tolerancing_scan_lens_D.zmx",
+  "element": null,
+  "lens": "",
+  "errors": {}
+ },
+ {
+  "file": "tolerancing/lens1_decentre_y_plus.zmx",
+  "element": 0,
+  "lens": "ACN254-040-A",
+  "errors": {
+   "decentre_y_mm": 0.05
+  }
+ },
+ {
+  "file": "tolerancing/lens1_decentre_y_minus.zmx",
+  "element": 0,
+  "lens": "ACN254-040-A",
+  "errors": {
+   "decentre_y_mm": -0.05
+  }
+ },
+ {
+  "file": "tolerancing/lens1_tilt_x_plus.zmx",
+  "element": 0,
+  "lens": "ACN254-040-A",
+  "errors": {
+   "tilt_x_deg": 0.05
+  }
+ },
+ {
+  "file": "tolerancing/lens1_tilt_x_minus.zmx",
+  "element": 0,
+  "lens": "ACN254-040-A",
+  "errors": {
+   "tilt_x_deg": -0.05
+  }
+ },
+ {
+  "file": "tolerancing/lens1_wedge_x_plus.zmx",
+  "element": 0,
+  "lens": "ACN254-040-A",
+  "errors": {
+   "wedge_x_deg": 0.05
+  }
+ },
+ {
+  "file": "tolerancing/lens1_wedge_x_minus.zmx",
+  "element": 0,
+  "lens": "ACN254-040-A",
+  "errors": {
+   "wedge_x_deg": -0.05
+  }
+ },
+ {
+  "file": "tolerancing/lens1_gap_plus.zmx",
+  "element": 0,
+  "lens": "ACN254-040-A",
+  "errors": {
+   "gap_mm": 0.05
+  }
+ },
+ {
+  "file": "tolerancing/lens1_gap_minus.zmx",
+  "element": 0,
+  "lens": "ACN254-040-A",
+  "errors": {
+   "gap_mm": -0.05
+  }
+ },
+ {
+  "file": "tolerancing/lens1_centre_thickness_plus.zmx",
+  "element": 0,
+  "lens": "ACN254-040-A",
+  "errors": {
+   "centre_thickness_mm": 0.2
+  }
+ },
+ {
+  "file": "tolerancing/lens1_centre_thickness_minus.zmx",
+  "element": 0,
+  "lens": "ACN254-040-A",
+  "errors": {
+   "centre_thickness_mm": -0.2
+  }
+ },
+ {
+  "file": "tolerancing/lens1_focal_length_plus.zmx",
+  "element": 0,
+  "lens": "ACN254-040-A",
+  "errors": {
+   "focal_length_percent": 1.0
+  }
+ },
+ {
+  "file": "tolerancing/lens1_focal_length_minus.zmx",
+  "element": 0,
+  "lens": "ACN254-040-A",
+  "errors": {
+   "focal_length_percent": -1.0
+  }
+ },
+ {
+  "file": "tolerancing/lens2_decentre_y_plus.zmx",
+  "element": 1,
+  "lens": "ACT508-400-C",
+  "errors": {
+   "decentre_y_mm": 0.05
+  }
+ },
+ {
+  "file": "tolerancing/lens2_decentre_y_minus.zmx",
+  "element": 1,
+  "lens": "ACT508-400-C",
+  "errors": {
+   "decentre_y_mm": -0.05
+  }
+ },
+ {
+  "file": "tolerancing/lens2_tilt_x_plus.zmx",
+  "element": 1,
+  "lens": "ACT508-400-C",
+  "errors": {
+   "tilt_x_deg": 0.05
+  }
+ },
+ {
+  "file": "tolerancing/lens2_tilt_x_minus.zmx",
+  "element": 1,
+  "lens": "ACT508-400-C",
+  "errors": {
+   "tilt_x_deg": -0.05
+  }
+ },
+ {
+  "file": "tolerancing/lens2_wedge_x_plus.zmx",
+  "element": 1,
+  "lens": "ACT508-400-C",
+  "errors": {
+   "wedge_x_deg": 0.05
+  }
+ },
+ {
+  "file": "tolerancing/lens2_wedge_x_minus.zmx",
+  "element": 1,
+  "lens": "ACT508-400-C",
+  "errors": {
+   "wedge_x_deg": -0.05
+  }
+ },
+ {
+  "file": "tolerancing/lens2_gap_plus.zmx",
+  "element": 1,
+  "lens": "ACT508-400-C",
+  "errors": {
+   "gap_mm": 0.05
+  }
+ },
+ {
+  "file": "tolerancing/lens2_gap_minus.zmx",
+  "element": 1,
+  "lens": "ACT508-400-C",
+  "errors": {
+   "gap_mm": -0.05
+  }
+ },
+ {
+  "file": "tolerancing/lens2_centre_thickness_plus.zmx",
+  "element": 1,
+  "lens": "ACT508-400-C",
+  "errors": {
+   "centre_thickness_mm": 0.2
+  }
+ },
+ {
+  "file": "tolerancing/lens2_centre_thickness_minus.zmx",
+  "element": 1,
+  "lens": "ACT508-400-C",
+  "errors": {
+   "centre_thickness_mm": -0.2
+  }
+ },
+ {
+  "file": "tolerancing/lens2_focal_length_plus.zmx",
+  "element": 1,
+  "lens": "ACT508-400-C",
+  "errors": {
+   "focal_length_percent": 1.0
+  }
+ },
+ {
+  "file": "tolerancing/lens2_focal_length_minus.zmx",
+  "element": 1,
+  "lens": "ACT508-400-C",
+  "errors": {
+   "focal_length_percent": -1.0
+  }
+ },
+ {
+  "file": "tolerancing/lens3_decentre_y_plus.zmx",
+  "element": 2,
+  "lens": "AC300-100-B",
+  "errors": {
+   "decentre_y_mm": 0.05
+  }
+ },
+ {
+  "file": "tolerancing/lens3_decentre_y_minus.zmx",
+  "element": 2,
+  "lens": "AC300-100-B",
+  "errors": {
+   "decentre_y_mm": -0.05
+  }
+ },
+ {
+  "file": "tolerancing/lens3_tilt_x_plus.zmx",
+  "element": 2,
+  "lens": "AC300-100-B",
+  "errors": {
+   "tilt_x_deg": 0.05
+  }
+ },
+ {
+  "file": "tolerancing/lens3_tilt_x_minus.zmx",
+  "element": 2,
+  "lens": "AC300-100-B",
+  "errors": {
+   "tilt_x_deg": -0.05
+  }
+ },
+ {
+  "file": "tolerancing/lens3_wedge_x_plus.zmx",
+  "element": 2,
+  "lens": "AC300-100-B",
+  "errors": {
+   "wedge_x_deg": 0.05
+  }
+ },
+ {
+  "file": "tolerancing/lens3_wedge_x_minus.zmx",
+  "element": 2,
+  "lens": "AC300-100-B",
+  "errors": {
+   "wedge_x_deg": -0.05
+  }
+ },
+ {
+  "file": "tolerancing/lens3_gap_plus.zmx",
+  "element": 2,
+  "lens": "AC300-100-B",
+  "errors": {
+   "gap_mm": 0.05
+  }
+ },
+ {
+  "file": "tolerancing/lens3_gap_minus.zmx",
+  "element": 2,
+  "lens": "AC300-100-B",
+  "errors": {
+   "gap_mm": -0.05
+  }
+ },
+ {
+  "file": "tolerancing/lens3_centre_thickness_plus.zmx",
+  "element": 2,
+  "lens": "AC300-100-B",
+  "errors": {
+   "centre_thickness_mm": 0.2
+  }
+ },
+ {
+  "file": "tolerancing/lens3_centre_thickness_minus.zmx",
+  "element": 2,
+  "lens": "AC300-100-B",
+  "errors": {
+   "centre_thickness_mm": -0.2
+  }
+ },
+ {
+  "file": "tolerancing/lens3_focal_length_plus.zmx",
+  "element": 2,
+  "lens": "AC300-100-B",
+  "errors": {
+   "focal_length_percent": 1.0
+  }
+ },
+ {
+  "file": "tolerancing/lens3_focal_length_minus.zmx",
+  "element": 2,
+  "lens": "AC300-100-B",
+  "errors": {
+   "focal_length_percent": -1.0
+  }
+ },
+ {
+  "file": "tolerancing/lens4_decentre_y_plus.zmx",
+  "element": 3,
+  "lens": "AC508-150-B",
+  "errors": {
+   "decentre_y_mm": 0.05
+  }
+ },
+ {
+  "file": "tolerancing/lens4_decentre_y_minus.zmx",
+  "element": 3,
+  "lens": "AC508-150-B",
+  "errors": {
+   "decentre_y_mm": -0.05
+  }
+ },
+ {
+  "file": "tolerancing/lens4_tilt_x_plus.zmx",
+  "element": 3,
+  "lens": "AC508-150-B",
+  "errors": {
+   "tilt_x_deg": 0.05
+  }
+ },
+ {
+  "file": "tolerancing/lens4_tilt_x_minus.zmx",
+  "element": 3,
+  "lens": "AC508-150-B",
+  "errors": {
+   "tilt_x_deg": -0.05
+  }
+ },
+ {
+  "file": "tolerancing/lens4_wedge_x_plus.zmx",
+  "element": 3,
+  "lens": "AC508-150-B",
+  "errors": {
+   "wedge_x_deg": 0.05
+  }
+ },
+ {
+  "file": "tolerancing/lens4_wedge_x_minus.zmx",
+  "element": 3,
+  "lens": "AC508-150-B",
+  "errors": {
+   "wedge_x_deg": -0.05
+  }
+ },
+ {
+  "file": "tolerancing/lens4_gap_plus.zmx",
+  "element": 3,
+  "lens": "AC508-150-B",
+  "errors": {
+   "gap_mm": 0.05
+  }
+ },
+ {
+  "file": "tolerancing/lens4_gap_minus.zmx",
+  "element": 3,
+  "lens": "AC508-150-B",
+  "errors": {
+   "gap_mm": -0.05
+  }
+ },
+ {
+  "file": "tolerancing/lens4_centre_thickness_plus.zmx",
+  "element": 3,
+  "lens": "AC508-150-B",
+  "errors": {
+   "centre_thickness_mm": 0.2
+  }
+ },
+ {
+  "file": "tolerancing/lens4_centre_thickness_minus.zmx",
+  "element": 3,
+  "lens": "AC508-150-B",
+  "errors": {
+   "centre_thickness_mm": -0.2
+  }
+ },
+ {
+  "file": "tolerancing/lens4_focal_length_plus.zmx",
+  "element": 3,
+  "lens": "AC508-150-B",
+  "errors": {
+   "focal_length_percent": 1.0
+  }
+ },
+ {
+  "file": "tolerancing/lens4_focal_length_minus.zmx",
+  "element": 3,
+  "lens": "AC508-150-B",
+  "errors": {
+   "focal_length_percent": -1.0
+  }
+ },
+ {
+  "file": "tolerancing/lens5_decentre_y_plus.zmx",
+  "element": 4,
+  "lens": "LA5215",
+  "errors": {
+   "decentre_y_mm": 0.05
+  }
+ },
+ {
+  "file": "tolerancing/lens5_decentre_y_minus.zmx",
+  "element": 4,
+  "lens": "LA5215",
+  "errors": {
+   "decentre_y_mm": -0.05
+  }
+ },
+ {
+  "file": "tolerancing/lens5_tilt_x_plus.zmx",
+  "element": 4,
+  "lens": "LA5215",
+  "errors": {
+   "tilt_x_deg": 0.05
+  }
+ },
+ {
+  "file": "tolerancing/lens5_tilt_x_minus.zmx",
+  "element": 4,
+  "lens": "LA5215",
+  "errors": {
+   "tilt_x_deg": -0.05
+  }
+ },
+ {
+  "file": "tolerancing/lens5_wedge_x_plus.zmx",
+  "element": 4,
+  "lens": "LA5215",
+  "errors": {
+   "wedge_x_deg": 0.05
+  }
+ },
+ {
+  "file": "tolerancing/lens5_wedge_x_minus.zmx",
+  "element": 4,
+  "lens": "LA5215",
+  "errors": {
+   "wedge_x_deg": -0.05
+  }
+ },
+ {
+  "file": "tolerancing/lens5_centre_thickness_plus.zmx",
+  "element": 4,
+  "lens": "LA5215",
+  "errors": {
+   "centre_thickness_mm": 0.1
+  }
+ },
+ {
+  "file": "tolerancing/lens5_centre_thickness_minus.zmx",
+  "element": 4,
+  "lens": "LA5215",
+  "errors": {
+   "centre_thickness_mm": -0.1
+  }
+ },
+ {
+  "file": "tolerancing/lens5_focal_length_plus.zmx",
+  "element": 4,
+  "lens": "LA5215",
+  "errors": {
+   "focal_length_percent": 1.0
+  }
+ },
+ {
+  "file": "tolerancing/lens5_focal_length_minus.zmx",
+  "element": 4,
+  "lens": "LA5215",
+  "errors": {
+   "focal_length_percent": -1.0
+  }
+ }
+]

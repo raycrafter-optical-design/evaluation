@@ -70,3 +70,27 @@ At most 11 waves across the pupil radius. The Huygens image is 128 um wide for t
 - **Coatings and transmission:** the export has no coatings.
 - **Flat-image and field-sweep versions** (as for the designs made in Zemax): the image is already
   flat, and the file has its own fields.
+
+## Tolerancing builds, one error at a time
+
+([raycrafter #257](https://github.com/raycrafter-optical-design/raycrafter/issues/257), stage A; `tolerancing`, added to a run with `--only tolerancing` or with the first run.) Each file in `tolerancing/` is this design's export with one build error of RayCrafter's tolerance set written in, at + and - its tolerance (`tolerancing/errors.json`; written by `evaluation_tools/from_raycrafter/tolerancing_designs.py` from Zemax's conventions, not by RayCrafter). On each, Zemax checks the status is Okay, runs Quick Focus on the RMS wavefront, adds a field at the farthest diagonal (RayCrafter's diagonals are at the largest angle to the axis, so a little past the largest field in x and y angle), reads the chief rays, and reads the RMS wavefront from the centroid (RWCE) at RayCrafter's 13 field points (`fields_deg` in the settings) with the image moved 0.02 mm at a time over 0.4 mm either way.
+
+**Predictions** (RayCrafter's `evaluate_errors`, refocus alone; all 13 fields in `tolerancing/raycrafter_predictions.json`): the refocus, the RMS wavefront on the axis and the largest over the fields, at the refocused plane.
+
+| File | Error | Refocus (mm) | RMS on axis (waves) | Largest RMS (waves) |
+|---|---|---|---|---|
+| `250mm_TL_achro_obj_at_infinity.zmx` | none (the design) | -0.31980 | 0.46524 | 0.46651 |
+| `tolerancing/lens1_decentre_y_plus.zmx` | ACT508-250-A: decentre_y_mm +0.05 | -0.32093 | 0.46714 | 0.46847 |
+| `tolerancing/lens1_decentre_y_minus.zmx` | ACT508-250-A: decentre_y_mm -0.05 | -0.32093 | 0.46714 | 0.46847 |
+| `tolerancing/lens1_tilt_x_plus.zmx` | ACT508-250-A: tilt_x_deg +0.05 | -0.33015 | 0.48236 | 0.48402 |
+| `tolerancing/lens1_tilt_x_minus.zmx` | ACT508-250-A: tilt_x_deg -0.05 | -0.33015 | 0.48236 | 0.48402 |
+| `tolerancing/lens1_wedge_x_plus.zmx` | ACT508-250-A: wedge_x_deg +0.05 | -0.32746 | 0.47808 | 0.47976 |
+| `tolerancing/lens1_wedge_x_minus.zmx` | ACT508-250-A: wedge_x_deg -0.05 | -0.32746 | 0.47808 | 0.47976 |
+| `tolerancing/lens1_centre_thickness_plus.zmx` | ACT508-250-A: centre_thickness_mm +0.2 | -0.45009 | 0.46601 | 0.46601 |
+| `tolerancing/lens1_centre_thickness_minus.zmx` | ACT508-250-A: centre_thickness_mm -0.2 | -0.19027 | 0.46575 | 0.46654 |
+| `tolerancing/lens1_focal_length_plus.zmx` | ACT508-250-A: focal_length_percent +1 | +2.16907 | 0.46078 | 0.46078 |
+| `tolerancing/lens1_focal_length_minus.zmx` | ACT508-250-A: focal_length_percent -1 | -2.80961 | 0.47137 | 0.47168 |
+
+**Pass** (`pages/tolerancing_section.py`, the site's own tolerances): each field's RMS wavefront, Zemax's read off its curve at RayCrafter's refocused plane, a Match on `RMS_WAVEFRONT` (within 1e-3 waves); the refocus, where the largest of Zemax's curves is least, a Match on `BEST_FOCUS` (within the larger of 1e-4 mm and a hundredth of the depth of focus: 0.87 um on the achromat). RayCrafter stops refocusing within 1e-3 mm, so the refocus compared is its own run on to 1e-5 mm (`refocus_fine_mm` in the predictions). A dry run with RayCrafter's own RMS wavefront through focus in place of Zemax's (each build's image moved and traced again, about where Quick Focus would put it) matches on every row: within 4e-7 waves, and the refocus within 1.2e-4 mm (7e-4 mm with RayCrafter's refocus as it stops). On the design's own file, every point at the largest angle to the axis must have its chief ray as high on the image as the file's largest field (to 1e-6 of it), or the rows are one Fail: the points are not RayCrafter's.
+
+**Other outcomes:** the design's own file off, but its builds' changes from it right: the standard set's wavefront, not the builds. One kind of error off on every lens: that error is written differently in the two (its convention in `perturbed_designs.with_errors`, or RayCrafter's `perturbation`). The RMS right but the refocus off: the refocus criterion (RayCrafter's minimax of the 13 fields), not the builds. A file Zemax calls not Okay is a failed step: a fault in the request.

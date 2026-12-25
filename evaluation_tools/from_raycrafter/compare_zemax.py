@@ -100,6 +100,7 @@ from evaluation_tools.from_raycrafter.strehl_evidence import (
     strehl_bound_of,
     strehl_on_zemax_grid,
 )
+from evaluation_tools.from_raycrafter.tolerancing_designs import compare_tolerancing
 from evaluation_tools.from_raycrafter.wavefront_map_nodes import stopped_field_wavefront
 from evaluation_tools.from_raycrafter.zernike_comparison import compare_zernike
 from evaluation_tools.from_raycrafter.zmx_round_trip import compare_zmx_round_trip
@@ -820,6 +821,9 @@ class Comparison:
         spider = compare_spider(self.design_dir, self.bench)
         if spider:  # designs with a spider checked by rays (raycrafter #393)
             result["spider"] = spider
+        tolerancing = compare_tolerancing(self.design_dir)
+        if tolerancing:  # tolerance builds, one error at a time (raycrafter #257)
+            result["tolerancing"] = tolerancing
         zernike = compare_zernike(self)
         if zernike:  # every field Zemax wrote Zernike terms for (raycrafter #504)
             result["zernike"] = zernike

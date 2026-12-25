@@ -50,6 +50,10 @@ Added to a design already run (``--only <step>``, like ``pop``), where its setti
     turn (``zemax_variants.py``, raycrafter #572).
 ``stop_on_galvo/``
     The galvo scan with a flat image and the stop on the galvo mirror (evaluation #269).
+``tolerancing/``
+    Copies of the design with one build error each, their RMS wavefront through focus at
+    RayCrafter's tolerancing field points (``zemax_tolerancing.py``, raycrafter #257); done with
+    the first run of a new design too.
 
 Both, and ``sampling.huygens_integral`` (the Huygens integral set through Zemax on every load,
 evaluation #288), read Zemax's own status after the change and stop that step if it is not Okay.
@@ -191,6 +195,7 @@ from evaluation_tools.from_zemax.zemax_settings import (  # noqa: E402
     SET_APODIZATION,
     SPIDER,
     STOP_ON_GALVO,
+    TOLERANCING,
     angle_label,
     beam_analyses,
     chosen_configurations,
@@ -206,6 +211,7 @@ from evaluation_tools.from_zemax.zemax_settings import (  # noqa: E402
     wavelength_number,
 )
 from evaluation_tools.from_zemax.zemax_spider import do_spider, spider_plan  # noqa: E402
+from evaluation_tools.from_zemax.zemax_tolerancing import do_tolerancing  # noqa: E402
 from evaluation_tools.from_zemax.zemax_variants import (  # noqa: E402
     do_finite_object,
     move_stop,
@@ -1157,6 +1163,13 @@ def do_perturbed_step(run: Run, source: Path) -> None:
     do_perturbed(run, run.settings[PERTURBED], source.parent, lambda path: open_design(run, path))
 
 
+def do_tolerancing_step(run: Run, source: Path) -> None:
+    """The copies of the design with one build error each that its ``tolerancing`` settings
+    name, through focus at RayCrafter's field points (``zemax_tolerancing.py``, raycrafter
+    #257); the files are beside the design's own."""
+    do_tolerancing(run, run.settings, source.parent, lambda path: open_design(run, path))
+
+
 def do_light_sheet_step(run: Run, source: Path) -> None:
     """POP through the copies of the design with the image moved that its ``light_sheet``
     settings name (``zemax_light_sheet.py``, raycrafter #439); the files are beside the design's
@@ -1451,6 +1464,7 @@ def do_design(
         OPTIMISE: lambda: do_optimise_step(run, source),
         PROBE: lambda: do_probe_step(run, source),
         PERTURBED: lambda: do_perturbed_step(run, source),
+        TOLERANCING: lambda: do_tolerancing_step(run, source),
         LIGHT_SHEET: lambda: do_light_sheet_step(run, source),
         MTF_REFERENCE: lambda: do_mtf_reference_step(run, source),
         FINITE_OBJECT: lambda: do_finite_object_step(run, source),
@@ -1546,6 +1560,7 @@ ADDED_STEP_FUNCTIONS = {
     OPTIMISE: do_optimise_step,
     PROBE: do_probe_step,
     PERTURBED: do_perturbed_step,
+    TOLERANCING: do_tolerancing_step,
     LIGHT_SHEET: do_light_sheet_step,
     MTF_REFERENCE: do_mtf_reference_step,
     FINITE_OBJECT: do_finite_object_step,
@@ -1643,7 +1658,8 @@ def main() -> int:
         "checked with rays; probe: other exports traced; perturbed: copies with a lens out "
         "of place; light_sheet: POP through a line focus; mtf_reference: Huygens and finer "
         "FFT MTF of chosen fields; finite_object: the object at a finite distance, each ray "
-        "aiming in turn; stop_on_galvo: the galvo scan with the stop on the galvo; each where "
+        "aiming in turn; stop_on_galvo: the galvo scan with the stop on the galvo; tolerancing: "
+        "copies with one build error each, through focus; each where "
         "its zemax_analyses.json asks for it); the run is not replaced",
     )
     options = parser.parse_args()
