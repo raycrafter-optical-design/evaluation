@@ -907,7 +907,7 @@ Also: the *Seidel coefficients, sizes* row fails because of the r^4 term (entry 
 
 **Tracked in:** [#119](https://github.com/raycrafter-optical-design/evaluation/issues/119).
 
-**Upstream:** not filed. No existing report found (searched "interact_paraxial_rays", "paraxial interaction model", "phase surface paraxial focal length"). Same on main 2dfdd34.
+**Upstream:** not filed. The issue to file is ready in #119 (second reading done 2026-12-25). No existing report found (issues, PRs and discussions, searched again 2026-12-25). Related: [#1395](https://github.com/optiland/optiland/pull/1395) (`abbe_lens` gave the same -inf in review, and got a branch of its own), [#1452](https://github.com/optiland/optiland/issues/1452) and [#1453](https://github.com/optiland/optiland/issues/1453) (slope sign and index in the reflective branches of `interact_paraxial_rays`).
 
 **File:** `optiland/raytrace/paraxial_ray_tracer.py` (`trace_generic`) and `optiland/paraxial.py` (`_interaction_matrix`): both branch on `surface_type == "paraxial"` and otherwise use radius and index. `BaseInteractionModel.interact_paraxial_rays` exists, and `Surface._trace_paraxial` calls it, but neither of these does. Still so on 0.7.1 and `master` 2c59d383 (2026-12-25), where the new `abbe_lens` surface has a branch of its own in both places. [optiland#865](https://github.com/optiland/optiland/issues/865) (open) plans a separate first-order model from real rays, which would see such a surface; `optic.paraxial` would not change.
 
@@ -915,7 +915,9 @@ Also: the *Seidel coefficients, sizes* row fails because of the r^4 term (entry 
 
 **Also the OPD (2026-12-05):** Optiland's reference sphere runs from the image point to the paraxial exit pupil, so a wrong exit pupil gives a wrong OPD wherever the focus is aberrated. In LSM54-850-in-system (the box plus a tube lens and a focusing lens, about 3 waves RMS of spherical aberration) Optiland puts the exit pupil 9.8 mm in front of the image, Zemax 74.7 mm: the OPD differs by up to 1.25 waves, and the Zernike, MTF and RMS wavefront rows follow. Given Zemax's exit pupil, Optiland's OPD of the same rays is within 0.0001 waves. The box alone focuses almost perfectly, so there it does not show.
 
-**Repro:** [`repro_paraxial_ignores_interaction_model.py`](repro_paraxial_ignores_interaction_model.py). No PR: the two places must agree, reverse traces need a convention for a model's paraxial step, and a grating's constant deflection does not fit a 2x2 matrix. The maintainers' choice.
+**The model's own step has the wrong sign (2026-12-25):** `PhaseInteractionModel.interact_paraxial_rays` adds +y/f to the slope in transmission, where the real rays get -y/f; Optiland's test expects it, "to match the diffractive model". So calling the model in both places is not enough: tried on `master` (the 2x2 matrix from differences of rays through the model's step, as the ideal lens does for its vergence since [#1484](https://github.com/optiland/optiland/pull/1484)), f2 is -10 mm with the sign as it is, and 10 mm with it changed, and then the f-number, exit pupil and wavefront are right too. On `master` the sign also reaches an ideal lens behind a phase surface, as #1484 (ours) takes the vergence from the surfaces before the lens: phase lens f = 200 mm, ideal lens f = 50 mm 10 mm behind, 4 mm beam: 0.024 waves peak to valley on the axis, 0.0005 with the sign changed. That is not a step back: 0.7.1, without #1484, gives 0.024 too. The issue text says so.
+
+**Repro:** [`repro_paraxial_ignores_interaction_model.py`](repro_paraxial_ignores_interaction_model.py): a phase surface with f = 10 mm behind a stop, f2 -inf, exit pupil 18 mm in front of the image and not 50, wavefront 8.848 waves peak to valley and not 9.052. No PR: the sign and the way to fix it are the maintainer's choice.
 
 ## 46. The Zemax reader ignores the pupil apodization (GFAC) — CONFIRMED, fixed on main
 
@@ -999,13 +1001,15 @@ Also: the *Seidel coefficients, sizes* row fails because of the r^4 term (entry 
 
 **Tracked in:** [#259](https://github.com/raycrafter-optical-design/evaluation/issues/259) (the issue to file is drafted there); the Zemax evidence is [#244](https://github.com/raycrafter-optical-design/evaluation/issues/244).
 
-**Upstream:** not filed; no duplicate found (searched 2026-12-23: "float by stop size", "FloatByStopStrategy", "clear aperture stop aiming", open and closed). Related, closed: [#1303](https://github.com/optiland/optiland/issues/1303) (whose fix kept the stop's own aperture first) and [#928](https://github.com/optiland/optiland/issues/928) (the reader's floating-stop pupil). Still so on `master` 2c59d383 (2026-12-25, searched again).
+**Upstream:** not filed. The issue to file is ready in #259 (second reading done 2026-12-25); no PR until the maintainer agrees. No duplicate found (issues, PRs and discussions, searched again 2026-12-25). Related, closed: [#1303](https://github.com/optiland/optiland/issues/1303) (whose fix kept the stop's own aperture first), [#928](https://github.com/optiland/optiland/issues/928) (the reader's floating-stop pupil) and [#1479](https://github.com/optiland/optiland/pull/1479), where the maintainer wrote on 2026-12-24, about an offset aperture, that an aperture on a surface should only define where rays may pass and should not move the pupil. Still so on `master` 2c59d383.
 
 **File:** `FloatByStopStrategy.calculate_stop_radius` returns the stop surface's physical aperture (`r_max`, or the mean of `x_max` and `y_max`) before half the aperture value.
 
 **Symptom:** with a floating stop whose clear aperture is not its semi-diameter, the paraxial pupil uses the stop diameter but the real rays fill the clear aperture. Zemax (OpticStudio 24.1.3, the probes `floating_stop_diam5_clap12p7` and `floating_stop_diam12p7_clap5`) fills the semi-diameter, and the clear aperture only clips: with DIAM 5 under CLAP 12.7 Optiland's on-axis marginal ray lands at -1.0712 mm at the image, Zemax's at -0.1820 mm; with DIAM 12.7 over CLAP 5 no ray is stopped, where Zemax's clear aperture stops 408 of 469. RayCrafter's import fills the stop to `DIAM` itself (raycrafter #557). No scored evaluation row.
 
-**Repro:** [`repro_floating_stop_clear_aperture.py`](repro_floating_stop_clear_aperture.py): prints 12.7000 and 2.5000 mm at the stop where Zemax gives 5.0000. Fix: for a floating stop, return half the aperture value; the physical aperture still clips in the trace.
+**Repro:** [`repro_floating_stop_clear_aperture.py`](repro_floating_stop_clear_aperture.py), the first two Zemax files built by hand: the real aimers reach 12.700 and 5.000 mm on the stop, where Zemax's rays reach 5.000 and 12.700 mm. A third Zemax file, with the stop on the lens's back (`floating_stop_back_face_diam5_clap12p7`), gives the same answer.
+
+**Fix (tried on `master` 2c59d383):** for a floating stop, return half the aperture value whatever aperture the stop has. Both aimers then give every ray of the three files within 2e-7 mm of Zemax's at the image, and the same number stopped (0, 408 and 0 of 469). Five of Optiland's tests hold the present rule. Only circular apertures were checked in Zemax.
 
 ## 53. The Seidel coefficients of an ideal lens are not 0 — CONFIRMED against Zemax, cause located
 
