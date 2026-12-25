@@ -7,6 +7,9 @@ it, three ways. RayCrafter's fix is confirmed if the two ways that do not use th
 pupil, ``planar`` and ``stop_on_lens``, give the predicted values and RayCrafter is near the
 second. ``auto`` decides nothing: it shows what Zemax's own sphere gives there.
 
+In the run of 2026-12-25 the two deciding ways gave the same grids to 2e-5, so they count as one method
+(the design's ``zemax_analyses.md``).
+
 The value compared is the largest of the PSF's grid (Zemax scales it so that a perfect lens has 1;
 its text prints the Strehl ratio to three decimals only). Run on any machine after the step::
 

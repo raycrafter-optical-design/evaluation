@@ -103,3 +103,9 @@ RayCrafter. Then #558's fix is confirmed. `auto` decides nothing: it shows what 
 Zemax gives the same number for `stop_on_lens` and `planar`, so at +1 mm our prediction of `planar` was 0.0094 off, over
 the limit of 0.005, which stays as it was. RayCrafter is within 0.0075 of Zemax at all four distances (limit 0.01).
 `auto` is far from both out of focus, and from our prediction of it.
+
+**`stop_on_lens` and `planar` are not two independent confirmations.** Their peaks agree to 1e-11 at 0, +1 and +2 mm, and
+their whole grids to 2e-5 at all four distances, where our own sums over a sphere and over a plane differ by 0.014 at
++1 mm. So Zemax's Auto almost certainly summed over a plane with the stop on the lens too, and no Zemax sum over a sphere
+far from the image has been seen here. The run is four values from one method. They still tell RayCrafter's old sum from
+the new one: at +1 mm it gave 0.011 before #558 and gives 0.2599 now, against Zemax's 0.2524.
