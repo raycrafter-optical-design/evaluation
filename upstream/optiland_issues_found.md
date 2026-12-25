@@ -1063,6 +1063,20 @@ Also: the *Seidel coefficients, sizes* row fails because of the r^4 term (entry 
 
 **Also seen, a separate fault, not in the patch:** the writer saves the surfaces behind a tilted one in the wrong place, for a single tilt too. It writes the thickness on the tilted surface, before the return break, so Zemax takes it along the tilted axis (10 mm behind a 0.3 rad tilt: 2.96 mm sideways and 0.45 mm short), and it does not use the surface's `z`. A file with breaks loads with every thickness 0 and its positions in `z`, so saving it again puts all its surfaces at one z: none of 30 such files came back from a save and load, on `master` or with the patch. The fix is to write each surface's position from its coordinate system, with the thickness on the return break. It saves no design of ours: RayCrafter writes its own breaks.
 
+## 57. The Zemax reader fails on a conic pickup from a flat surface — CONFIRMED (cause located)
+
+**Tracked in:** [#5](https://github.com/raycrafter-optical-design/evaluation/issues/5) (found on `double_pass_relay_1300nm`).
+
+**Upstream:** not filed; no report found (issues and PRs searched 2026-12-25). Related: [#1254](https://github.com/optiland/optiland/issues/1254) and [PR #1388](https://github.com/optiland/optiland/pull/1388) (merged; added the reader's pickups). Still so on `master` 2c59d383.
+
+**Symptom:** `load_zemax_file` raises `AttributeError: 'Plane' object has no attribute 'k'` on a file with a `PKUP` whose source surface is flat, even with a conic of 0.
+
+**Cause:** the reader makes a flat `STANDARD` surface a `Plane`, but `_resolve_conic` still adds a `conic` pickup, and `Pickup._get_value` reads `surface.geometry.k`.
+
+**Workaround:** none. Optiland's column says it cannot read the file; RayCrafter's own importer loads it.
+
+**Repro:** [`repro_flat_surface_conic_pickup.py`](repro_flat_surface_conic_pickup.py) (0.7.1 and `master` 2c59d383), with the same file without the pickup as a control.
+
 ## Meanings that differ from Zemax's (not bugs), found with the TWINKLE designs
 
 - **RMS wavefront:** `OPD.rms()` and `RmsWavefrontErrorVsField` keep piston and tilt, and weigh hexapolar rays equally. Zemax's default removes piston and tilt. On the scan lens axis: 0.157 against 0.0730 waves. From Optiland's OPD, with Zemax's meaning: 0.0730. On the parabolas the even weighting is nearly all of it (at 1 deg, waves: MPD129-G01 17.515 as it comes, 17.403 without piston and tilt, 16.220 with the rings also weighted by area, Zemax 16.221; MPD269-G01 23.470, 23.404, 21.801, Zemax 21.733).
