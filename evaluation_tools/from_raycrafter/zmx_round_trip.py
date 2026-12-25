@@ -132,21 +132,27 @@ def compare_field(
 def compare_zmx_round_trip(design_dir: Path, bench: Bench) -> dict[str, Any] | None:
     """The round trip's numbers against Zemax's for every field (module docstring); None for a
     design that does not ask for them or has no Zemax run."""
+    from evaluation_tools.from_raycrafter.compare_zemax import rays_on_image
+
     folder = zemax.reference_folder(design_dir) / SYSTEM
     if not asks_for_round_trip(design_dir) or not (folder / "rays_at_image.csv").exists():
         return None
     imported = round_trip_bench(design_dir)
+    # With Afocal Image Space ticked Zemax's rays end on the exit pupil, not on the image, so
+    # they are carried on to it, as for the bench's own rows (partly_filled_stop_oap_disc: 1.13 mm).
+    afocal = bool(load_json(folder / "system.json").get("afocal_image_space", False))
     rays = zemax.rays_by(folder / "rays_at_image.csv", "field")
     numbers = zemax.read_table(folder / "fields.csv")
     fields = []
     for index, (number, traced) in enumerate(sorted(rays.items())):
         row = next(each for each in numbers if each["field"] == number)
+        image_x, image_y = rays_on_image(traced, afocal)
         points = {
             "px": traced["px"],
             "py": traced["py"],
             "through": through(traced),
-            "x": traced["X"],
-            "y": traced["Y"],
+            "x": image_x,
+            "y": image_y,
         }
         zemax_chief_mm = (float(row["chief_x_mm"]), float(row["chief_y_mm"]))
         fields.append(compare_field(index, imported, bench, points, zemax_chief_mm))

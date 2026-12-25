@@ -42,10 +42,12 @@ def copy_of(design, tmp_path):
 
 
 def write_run(folder, fields) -> None:
-    """``fields.csv`` and ``rays_at_image.csv`` of ``as_exported``, from ``fields``: each a dict of
-    the chief ray (x, y) and the rays at the hexapolar points (``through``, ``x``, ``y``)."""
+    """``system.json``, ``fields.csv`` and ``rays_at_image.csv`` of ``as_exported``, from
+    ``fields``: each a dict of the chief ray (x, y) and the rays at the hexapolar points
+    (``through``, ``x``, ``y``)."""
     output = folder / "Zemax_reference_output" / "as_exported"
     output.mkdir(parents=True)
+    (output / "system.json").write_text(json.dumps({"afocal_image_space": False}))
     px, py = hexapolar_pupil(RINGS)
     with (output / "fields.csv").open("w", newline="") as stream:
         writer = csv.DictWriter(stream, fieldnames=["field", "chief_x_mm", "chief_y_mm"])
@@ -161,3 +163,12 @@ def test_a_zemax_that_stops_other_rays_fails_the_round_trip(tmp_path):
     entry = compare_zmx_round_trip(folder, saved_bench(folder))
     rows = {row["label"]: row for row in zmx_round_trip_rows(entry)}
     assert rows["Round trip: rays stopped, every field"]["result"] == "fail"
+
+
+def test_afocal_rays_are_carried_from_the_exit_pupil_to_the_image():
+    """partly_filled_stop_oap_disc: Zemax's rays end on the exit pupil, 100 mm from the image, so
+    the point off the axis looked 1.13 mm out, where both programs' rays agree to 1.1e-6 mm."""
+    folder = FROM_RAYCRAFTER / "partly_filled_stop_oap_disc"
+    entry = compare_zmx_round_trip(folder, saved_bench(folder))
+    assert entry["position_worst_mm"] < 2e-6
+    assert [row["result"] for row in zmx_round_trip_rows(entry)] == ["match"] * 3
