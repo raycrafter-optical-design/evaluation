@@ -204,6 +204,19 @@ def test_a_raycrafter_that_ignores_the_frequencies_asked_for_is_refused():
         at_frequencies(OwnFrequencies(), 0, np.array([0.0, 2.5]))
 
 
+def test_raycrafters_own_frequencies_are_back_when_its_mtf_fails():
+    """A RayCrafter that raises while the frequencies are swapped leaves its own choice of
+    frequencies in place, so later analyses in the same run are RayCrafter's own."""
+
+    class Failing(FakeBench):
+        def mtf(self, index, geometric=False):
+            raise ValueError("no light")
+
+    with pytest.raises(ValueError, match="no light"):
+        at_frequencies(Failing(), 0, np.array([0.0, 2.5]))
+    assert raycrafter_geometric_mtf.frequencies is RAYCRAFTERS_FREQUENCIES
+
+
 def test_zemaxs_mtf_text_is_read_at_its_own_frequencies(tmp_path):
     write_text_table(tmp_path, [(0.0, 1.0, 1.0), (0.5, 0.932808, -0.0779)])
     table = zemax.mtf_text(tmp_path / "geometric_mtf.txt")
