@@ -61,23 +61,42 @@ def joined(note: str, design_note: str | None) -> str:
 
 
 def grid_distortion_note(field_systems: list[dict]) -> str:
-    """Why Optiland's grid distortion differs from Zemax's.
+    """Why Optiland's grid distortion, read at Zemax's grid points, still differs from Zemax's.
 
-    The fault of issue 24 (global axes read after a fold) was fixed in Optiland 0.7.0. What is
-    left is not located: about 1 to 2 % of the largest distortion on every design, folded or
-    not (evaluation #232). Behind a fold Optiland's f-tan distortion differs too, and matches
-    with the fold taken out (evaluation #231). A comparison written before ``folded`` was
-    recorded is taken to be folded, as before.
+    Behind a fold Optiland's f-tan distortion differs too, and matches with the fold taken out
+    (evaluation #231). Without a fold no difference is left on any design (evaluation #232):
+    one would be new, so the note says it is not located. A comparison written before
+    ``folded`` was recorded is taken to be folded, as before.
     """
     if any(system.get("folded", True) for system in field_systems):
         return (
-            "Not located (evaluation #232). Behind a fold Optiland's f-tan distortion differs "
-            "too, and matches unfolded (evaluation #231)"
+            "Behind the fold: Optiland's f-tan distortion differs too, and matches unfolded "
+            "(evaluation #231)"
         )
-    return (
-        "No fold here. Optiland's f-tan distortion of the same rays is the row above; the cause "
-        "of this difference is not located (evaluation #232)"
+    return "No fold here: the cause of this difference is not located (evaluation #232)"
+
+
+def grid_points_note(grids: list[dict], cause: str = "") -> str:
+    """The grid distortion row's note: what is compared, and the cause of what is left.
+
+    Optiland's own ``GridDistortion`` puts its grid's corner inside Zemax's (linear in angle, to
+    +-sqrt(2)/2 of the field), so its own largest is that of a smaller field. The row compares
+    Optiland's distortion at Zemax's grid points instead (evaluation #232); its own number is
+    given behind "More detail".
+    """
+    own = ", ".join(
+        f"{number(grid['optiland_largest_percent'])} % against Zemax's "
+        f"{number(grid['zemax_largest_percent'])} %"
+        for grid in grids
     )
+    summary = "At Zemax's grid points, corner at the largest field (evaluation #232)"
+    if cause:
+        summary += f". {cause}"
+    detail = (
+        f"Optiland's own GridDistortion, not scored, gives {own}: its grid is linear in angle "
+        "and its corner lies inside Zemax's, so it reads a smaller field."
+    )
+    return f"{summary}{DETAIL_MARK}{detail}"
 
 
 def vendor_file_rows(results: dict) -> list[dict]:

@@ -63,7 +63,7 @@ def test_the_fold_is_named_only_where_the_light_meets_a_mirror():
     # Issue 24 was fixed in Optiland 0.7.0: the note no longer blames it (#225)
     for systems in ([{"folded": True}], [{}]):  # {}: recorded before "folded"
         note = zemax_run_cases.grid_distortion_note(systems)
-        assert "evaluation #231" in note and "evaluation #232" in note
+        assert "evaluation #231" in note
         assert "issue 24" not in note
     unfolded = zemax_run_cases.grid_distortion_note([{"folded": False}])
     assert "No fold here" in unfolded and "evaluation #232" in unfolded

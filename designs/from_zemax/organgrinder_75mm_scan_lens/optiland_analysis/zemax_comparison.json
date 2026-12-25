@@ -99,7 +99,7 @@
     "rms_wavefront_optiland_opd_waves": 0.01690377947764565,
     "glass_transmission_optiland": 0.9915470082237696,
     "strehl_optiland_fft_over_transmission": 0.9888219479690167,
-    "zernike_worst_difference_waves": 4.422271990656822e-09,
+    "zernike_worst_difference_waves": 4.422271998740904e-09,
     "zemax_largest_zernike_waves": 0.0169035,
     "strehl_zemax_huygens": 0.989,
     "strehl_optiland_fft": 0.9804634441746785,
@@ -130,12 +130,12 @@
     "rms_wavefront_optiland_opd_waves": 0.0323271218082127,
     "glass_transmission_optiland": 0.9916092046907227,
     "strehl_optiland_fft_over_transmission": 0.9588738092638606,
-    "zernike_worst_difference_waves": 7.543023529077608e-09,
+    "zernike_worst_difference_waves": 7.5430235422221e-09,
     "zemax_largest_zernike_waves": 0.05708984,
     "strehl_zemax_huygens": 0.96,
     "strehl_optiland_fft": 0.9508280954029005,
     "mtf_worst_difference": {
-     "tangential": 0.0023031437233097807,
+     "tangential": 0.0023031437233098084,
      "sagittal": 0.002415081230178029
     },
     "strehl_optiland_huygens": 0.9511255585319159
@@ -161,13 +161,13 @@
     "rms_wavefront_optiland_opd_waves": 0.06485991397047797,
     "glass_transmission_optiland": 0.9918612383266066,
     "strehl_optiland_fft_over_transmission": 0.8411745539796907,
-    "zernike_worst_difference_waves": 5.831130210353017e-09,
+    "zernike_worst_difference_waves": 5.8311301885927e-09,
     "zemax_largest_zernike_waves": 0.11160963,
     "strehl_zemax_huygens": 0.851,
     "strehl_optiland_fft": 0.8343284347591269,
     "mtf_worst_difference": {
      "tangential": 0.0021713727800095894,
-     "sagittal": 0.002164388719159277
+     "sagittal": 0.002164388719159263
     },
     "strehl_optiland_huygens": 0.8395945037570833
    }
@@ -355,7 +355,14 @@
     "zemax_largest_percent": 3.139221,
     "optiland_largest_percent": 3.1003079805326736,
     "optiland_largest_real_x_mm": 9.865518214955854,
-    "optiland_largest_ideal_x_mm": 10.020799624676618
+    "optiland_largest_ideal_x_mm": 10.020799624676618,
+    "at_zemax_points": {
+     "optiland_largest_percent": 3.1392193421103403,
+     "optiland_at_zemax_corner_percent": 3.1392193421103403,
+     "zemax_at_corner_percent": 3.139221,
+     "zemax_corner_field": 7.82613,
+     "optiland_max_field": 11.0
+    }
    }
   },
   "field_curvature": {

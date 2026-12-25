@@ -61,21 +61,12 @@
    }
   },
   {
-   "what": "Optiland: f-tan and f-theta distortion (Partial).",
+   "what": "Optiland: f-tan and f-theta distortion, and grid distortion (Partial).",
    "cause": "The fold: with it taken out Optiland matches Zemax (<a href=\"https://github.com/raycrafter-optical-design/evaluation/issues/231\">evaluation #231</a>).",
    "ref": "evaluation #231",
    "rows": {
     "optiland": [
-     "Distortion, f-tan and f-theta"
-    ]
-   }
-  },
-  {
-   "what": "Optiland: grid distortion (Partial).",
-   "cause": "Not located; seen on designs with and without a fold (<a href=\"https://github.com/raycrafter-optical-design/evaluation/issues/232\">evaluation #232</a>).",
-   "ref": "evaluation #232",
-   "rows": {
-    "optiland": [
+     "Distortion, f-tan and f-theta",
      "Grid distortion, largest"
     ]
    }
