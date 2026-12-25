@@ -15,18 +15,5 @@
  "export_leaves_out": [
   "- the evaluation plane (the export does not carry it; `zemax_analyses.json` says where it is)"
  ],
- "lede": "RayCrafter's evaluation plane (<a href=\"https://github.com/raycrafter-optical-design/raycrafter/issues/245\">raycrafter #245</a>) in front of a stop behind the focus, against Zemax's whole system analysed at a dummy surface there. Rays and RMS spot agree to 1e-9 mm. Zemax's wavefront, Strehl ratio and MTF at that surface leave out the defocus to the paraxial focus, so they are shown, not scored. The f-number differs by 0.23 % (paraxial against real pupil).",
- "not_working": [
-  {
-   "what": "RayCrafter: MTF (Partial).",
-   "cause": "Zemax's Huygens MTF is off: by up to 0.0082 (0.25 degrees, tangential) from the MTF worked out from Zemax's own rays. RayCrafter is within 0.0007 of that at both fields. Zemax's POP is off it the other way, by 0.0054 (<a href=\"https://github.com/raycrafter-optical-design/evaluation/issues/275\">evaluation #275</a>, <a href=\"https://github.com/raycrafter-optical-design/evaluation/issues/312\">evaluation #312</a>).",
-   "ref": "evaluation #312",
-   "rows": {
-    "raycrafter": [
-     "MTF (one wavelength), every field",
-     "MTF (all wavelengths), every field"
-    ]
-   }
-  }
- ]
+ "lede": "RayCrafter's evaluation plane (<a href=\"https://github.com/raycrafter-optical-design/raycrafter/issues/245\">raycrafter #245</a>) in front of a stop behind the focus, against Zemax's whole system analysed at a dummy surface there. Rays and RMS spot agree to 1e-9 mm. Zemax's wavefront, Strehl ratio and MTF at that surface leave out the defocus to the paraxial focus, so they are shown, not scored. The f-number differs by 0.23 % (paraxial against real pupil)."
 }

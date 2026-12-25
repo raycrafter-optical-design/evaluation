@@ -28,7 +28,7 @@
   },
   {
    "what": "RayCrafter: MTF (Partial).",
-   "cause": "Zemax's FFT MTF is off: by up to 0.0085 (8 degrees, tangential) from the MTF worked out from Zemax's own rays. RayCrafter is within 0.004 of that at both fields (<a href=\"https://github.com/raycrafter-optical-design/evaluation/issues/312\">evaluation #312</a>).",
+   "cause": "Zemax's FFT MTF is off: by up to 0.0085 (8 degrees, tangential) from the MTF worked out from Zemax's own rays. RayCrafter is within 0.0002 of that at both fields (<a href=\"https://github.com/raycrafter-optical-design/evaluation/issues/312\">evaluation #312</a>).",
    "ref": "evaluation #312",
    "rows": {
     "raycrafter": [

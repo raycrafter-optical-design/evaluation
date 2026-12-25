@@ -14,23 +14,10 @@
  "wavelengths_um": [
   0.55
  ],
- "lede": "An F/5 Newtonian at prime focus, built by RayCrafter's instrument. Since raycrafter #418 its four vanes, off Zemax's arm directions, are in the exported file (a spider between coordinate breaks that turn it about z); the old export, which left them out, and its Zemax output are in superseded/. The MTF is Partial: Zemax's Huygens MTF is off against its own rays (<a href=\"https://github.com/raycrafter-optical-design/evaluation/issues/265\">evaluation #265</a>).",
+ "lede": "An F/5 Newtonian at prime focus, built by RayCrafter's instrument. Since raycrafter #418 its four vanes, off Zemax's arm directions, are in the exported file (a spider between coordinate breaks); the old export, which left them out, and its Zemax output are in superseded/. The MTF matches the one worked out from Zemax's rays; its Huygens MTF is up to 0.0077 off (<a href=\"https://github.com/raycrafter-optical-design/evaluation/issues/265\">evaluation #265</a>).",
  "findings": [],
  "export_leaves_out": [
   "- which lenses form an assembly (they come back as separate lenses)",
   "- the instrument's recipe (its inputs: it comes back as plain elements)"
- ],
- "not_working": [
-  {
-   "what": "MTF (Partial).",
-   "cause": "Zemax's Huygens MTF is off: by up to 0.0068, 0.0043 and 0.0076 at 0, 0.25 and 0.5 deg from the MTF worked out from Zemax's own rays. RayCrafter is within 0.003 of that at every field. What in Zemax does it is not settled (<a href=\"https://github.com/raycrafter-optical-design/evaluation/issues/265\">evaluation #265</a>).",
-   "ref": "evaluation #265",
-   "rows": {
-    "raycrafter": [
-     "MTF (one wavelength), every field",
-     "MTF (all wavelengths), every field"
-    ]
-   }
-  }
  ]
 }

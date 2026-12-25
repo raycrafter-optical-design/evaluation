@@ -48,6 +48,6 @@ bench's (a bug on #564: the export must write this case another way). **none:** 
 No step failed and `run.json` has no warning. **DIAM: pass.** At both fields the 469 rays
 reach 8.890000 mm on the disc, the EPDI is 17.780000 mm and none is stopped, at the disc or on the
 mirror's rim. The rays land where the bench's do, to 1.1e-6 mm, and the `Round trip:` rows match.
-One row fails, "RMS wavefront against field" (0.110 waves at 0.5 mm), by a fault of this
-repository's comparison: Zemax's scan goes to +0.5 mm, RayCrafter's is read at -0.5 mm, and the two
-sides of an off-axis parabola differ ([evaluation #319](https://github.com/raycrafter-optical-design/evaluation/issues/319)).
+One row failed at first, "RMS wavefront against field" (0.110 waves at 0.5 mm), by a fault of this
+repository's comparison: Zemax's scan goes to +0.5 mm, RayCrafter's was read at -0.5 mm, and the two
+sides of an off-axis parabola differ. Read on Zemax's side it matches, to 1e-6 waves ([evaluation #319](https://github.com/raycrafter-optical-design/evaluation/issues/319)).

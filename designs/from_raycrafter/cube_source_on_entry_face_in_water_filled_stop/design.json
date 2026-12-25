@@ -23,17 +23,6 @@
  "compare_zmx_round_trip": true,
  "not_working": [
   {
-   "what": "RayCrafter: MTF (Partial).",
-   "cause": "Zemax's Huygens MTF is off: by up to 0.0064 (on axis, near 7 cycles/mm, where the MTF falls to zero and Zemax's is rounded off) from the MTF worked out from Zemax's own rays. RayCrafter is within 0.0008 of that at both fields (<a href=\"https://github.com/raycrafter-optical-design/evaluation/issues/275\">evaluation #275</a>, <a href=\"https://github.com/raycrafter-optical-design/evaluation/issues/312\">evaluation #312</a>). This design tests the import, which matches.",
-   "ref": "evaluation #312",
-   "rows": {
-    "raycrafter": [
-     "MTF (one wavelength), every field",
-     "MTF (all wavelengths), every field"
-    ]
-   }
-  },
-  {
    "what": "Focal length and f-number: the f-number (Partial).",
    "cause": "Zemax's f-number is paraxial: the focal length over the beam that fills the stop by paraxial optics, f/10.891. RayCrafter's is over the beam its real rays need to fill it, f/10.901. The focal lengths agree.",
    "name": "f-number of a filled stop: Zemax's is paraxial",

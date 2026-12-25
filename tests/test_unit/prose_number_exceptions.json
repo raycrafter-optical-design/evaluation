@@ -36,14 +36,11 @@
   "1e-16": "B270's index difference from Zemax's, in the findings (raycrafter #216); no analysis file holds it"
  },
  "asphere_ACL2520U": {
-  "0.31": "pixel size of Zemax's Huygens MTF run, from Zemax's run settings and output",
   "512": "samples of Zemax's Huygens MTF run, from Zemax's run settings and output",
-  "6.3": "frequency step of Zemax's Huygens MTF run, worked out from its window",
-  "0.057": "Zemax's Huygens MTF at 1 deg against the MTF worked out from Zemax's own rays (raycrafter #199 and its independent review); no analysis file holds it"
+  "6.3": "frequency step of Zemax's Huygens MTF run, worked out from its window"
  },
  "asphere_Edmund67248": {
   "512": "samples of Zemax's Huygens MTF run, from Zemax's run settings and output",
-  "58": "frequency step of Zemax's Huygens MTF run, worked out from its window",
   "67248": "the lens's part number",
   "124": "um, the width of Zemax's Huygens window: 512 samples of 0.24 um"
  },
@@ -56,7 +53,8 @@
  "cut_cone_object_point": {
   "0.032": "the cut cone's NA, a design parameter worked out from the lens rim",
   "11.5": "the first, 10-ring Zemax run's spot (um), quoted as history of the second run",
-  "25.4": "the lens's diameter in mm, a design parameter"
+  "25.4": "the lens's diameter in mm, a design parameter",
+  "0.70": "of the pupil radius, where the 10-ring pattern of the first Zemax run stopped, quoted as history of the second run"
  },
  "fold_SMOD45": {
   "0.042": "Strehl of Zemax's Huygens grid for either sign of the reference sphere, from Zemax's run output, not in the comparison JSON",
@@ -156,9 +154,7 @@
  },
  "curved_mirror_sphere_f5": {
   "0.948": "the transfer of Zemax's own rays at 0.5 degrees, tangential, 1 cycle/mm, worked out for evaluation #253 (Zemax's own rays_at_image.csv fitted in the pupil and integrated over it); no analysis file holds it",
-  "0.935": "Zemax's Geometric MTF as its geometric_mtf.txt prints it at that frequency, beside the transfer of its own rays (evaluation #256) (0.9345 at 0.5 degrees, tangential, 1 cycle/mm)",
-  "0.0051": "Zemax's plotted FFT MTF against the MTF worked out for evaluation #265 from Zemax's own rays and OPD (its independent review of 2026-12-25); no analysis file holds it",
-  "0.0049": "Zemax's MTF against the MTF worked out from Zemax's own rays and OPD (evaluation #265); no analysis file holds it"
+  "0.935": "Zemax's Geometric MTF as its geometric_mtf.txt prints it at that frequency, beside the transfer of its own rays (evaluation #256) (0.9345 at 0.5 degrees, tangential, 1 cycle/mm)"
  },
  "oap_built_90deg": {
   "0.078": "Zemax's Geometric MTF at 1 degree, sagittal, 3 cycles/mm (geometric_mtf.txt), beside the transfer of its own rays (evaluation #256)",
@@ -193,15 +189,6 @@
   "0.711": "the share of the light the rim passes, from the review of evaluation #266 (zemax_analyses.md)",
   "0.0165": "Zemax's Huygens MTF at 2 deg against the MTF worked out from Zemax's own rays with the light conserved (independent review of evaluation #266); no analysis file holds it",
   "0.098": "as 0.096, with the rim's own diffraction (raycrafter #581)"
- },
- "hubble_original": {
-  "0.0076": "Zemax's Huygens MTF against the MTF worked out for evaluation #265 from Zemax's own rays and OPD (its independent review of 2026-12-25); no analysis file holds it"
- },
- "sct_8in_flat_secondary": {
-  "0.0074": "Zemax's MTF against the MTF worked out from Zemax's own rays and OPD (evaluation #312 and its independent review); no analysis file holds it"
- },
- "finite_object_distortion": {
-  "0.0124": "Zemax's MTF against the MTF worked out from Zemax's own rays and OPD (evaluation #312 and its independent review); no analysis file holds it"
  },
  "fold_out_of_plane": {
   "0.0165": "Zemax's Huygens MTF at 2 deg against the MTF worked out from Zemax's own rays with the light conserved (independent review of evaluation #266); no analysis file holds it"

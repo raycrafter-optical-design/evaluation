@@ -12,7 +12,7 @@
  "wavelengths_um": [
   0.55
  ],
- "lede": "A spherical mirror with the stop at its centre of curvature. Zemax's Seidel table agrees surface by surface: coma, astigmatism and distortion vanish, and rays and spots match. The Strehl ratio matches (0.0046): on the axis it is scored against the 0.0203 converged from Zemax's own OPD, where Zemax's Huygens PSF gives 0.026. The MTF matches (0.0049).",
+ "lede": "A spherical mirror with the stop at its centre of curvature. Zemax's Seidel table agrees surface by surface: coma, astigmatism and distortion vanish, and rays and spots match. The Strehl ratio matches (0.0046): on the axis it is scored against the 0.0203 converged from Zemax's own OPD, where Zemax's Huygens PSF gives 0.026. The MTF matches.",
  "findings": [],
  "compare_seidel": true,
  "not_working": []

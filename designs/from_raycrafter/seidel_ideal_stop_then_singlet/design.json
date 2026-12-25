@@ -18,7 +18,7 @@
  "not_working": [
   {
    "what": "MTF (Partial).",
-   "cause": "Zemax's MTFs are off against its own rays: at 3 deg its Huygens MTF by up to 0.0096 and its FFT MTF by 0.0072 from the MTF worked out from those rays (0.0062 and 0.0015 on axis). RayCrafter is within 0.0005 of that at both fields (<a href=\"https://github.com/raycrafter-optical-design/evaluation/issues/266\">evaluation #266</a>).",
+   "cause": "Zemax's MTFs are off against its own rays: at 3 deg its Huygens MTF by up to 0.0098 and its FFT MTF by 0.0080 from the MTF worked out from those rays (0.0062 and 0.0015 on axis). RayCrafter is within 0.0002 of that at both fields (<a href=\"https://github.com/raycrafter-optical-design/evaluation/issues/266\">evaluation #266</a>).",
    "ref": "evaluation #266",
    "rows": {
     "raycrafter": [

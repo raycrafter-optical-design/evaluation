@@ -1065,7 +1065,7 @@ Also: the *Seidel coefficients, sizes* row fails because of the r^4 term (entry 
 
 ## 57. The Zemax reader fails on a conic pickup from a flat surface — CONFIRMED (cause located)
 
-**Tracked in:** [#5](https://github.com/raycrafter-optical-design/evaluation/issues/5) (found on `double_pass_relay_1300nm`).
+**Found on:** `double_pass_relay_1300nm` (its own issue is [#5](https://github.com/raycrafter-optical-design/evaluation/issues/5)); no issue tracks this problem alone.
 
 **Upstream:** not filed; no report found (issues and PRs searched 2026-12-25). Related: [#1254](https://github.com/optiland/optiland/issues/1254) and [PR #1388](https://github.com/optiland/optiland/pull/1388) (merged; added the reader's pickups). Still so on `master` 2c59d383.
 

@@ -13,17 +13,6 @@
  ],
  "not_working": [
   {
-   "what": "RayCrafter: MTF on the axis (Partial).",
-   "cause": "Zemax's FFT MTF is off: by up to 0.0056 from the MTF worked out from Zemax's own rays. RayCrafter is within 0.0005 of that (<a href=\"https://github.com/raycrafter-optical-design/evaluation/issues/312\">evaluation #312</a>).",
-   "ref": "evaluation #312",
-   "rows": {
-    "raycrafter": [
-     "MTF (one wavelength), every field",
-     "MTF (all wavelengths), every field"
-    ]
-   }
-  },
-  {
    "what": "RayCrafter: geometric MTF (Partial).",
    "cause": "Zemax's Geometric MTF is not the transfer of its own rays: at 1.5 degrees, tangential, 5 cycles/mm, Zemax's rays give 0.166, as RayCrafter's do (0.167), and Zemax prints 0.173. RayCrafter's transfer at Zemax's frequencies is within 0.0063 of Zemax's (0.0019 on the axis), so the row is Zemax's (<a href=\"https://github.com/raycrafter-optical-design/evaluation/issues/256\">evaluation #256</a>).",
    "ref": "evaluation #256",
@@ -44,5 +33,5 @@
    }
   }
  ],
- "lede": "A Galilean telescope with an ideal eye lens, exported by RayCrafter and traced by Zemax. Rays match. Partial: the MTF on the axis (0.0052, evaluation #312) and the geometric MTF at 1.5 degrees (0.0063, evaluation #256), where Zemax's are off its own rays, the Zernike terms off axis (raycrafter #510) and the RMS wavefront against field."
+ "lede": "A Galilean telescope with an ideal eye lens, exported by RayCrafter and traced by Zemax. Rays and the MTF match. Partial: the geometric MTF at 1.5 degrees (0.0063, evaluation #256), where Zemax's is off its own rays, the Zernike terms off axis (raycrafter #510) and the RMS wavefront against field."
 }

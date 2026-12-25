@@ -139,11 +139,11 @@ uv run make_zemax_reference.py double_pass_relay_1300nm
   RayCrafter's land within 1e-6 mm of Zemax's in both.
 - **The beam at the image:** 3.76 mm across in configuration 1 and 3.61 mm in configuration 2, wider
   than the image's clear aperture (3 mm). No ray is marked vignetted there.
-- **`configuration_import`** (RayCrafter dev 4b8f893d): `PASS` for all three checks of this design. The
+- **`configuration_import`** (RayCrafter dev 082c8a17): `PASS` for all three checks of this design. The
   rays of both configurations are within 1e-11 mm of Zemax's.
-- **The page's rows** (configuration 2): RayCrafter has 9 matches and 2 Fails. The Seidel sums are a
-  different definition. The Zernike terms are 0.356 waves apart (Z4): the light leaves nearly
+- **The page's rows** (configuration 2): RayCrafter has 10 matches and 1 Fail. The Seidel sums are a
+  different definition, and so are the Zernike terms, 0.356 waves apart (Z4): the light leaves nearly
   collimated, and RayCrafter measures the wavefront from a plane, Zemax from a sphere centred on the
-  image. In `own_fields_afocal`, where Zemax takes a plane too, all 21 terms agree to 2e-9 waves. The
-  other Fail is the PSF, which RayCrafter declines for collimated light.
+  image. In `own_fields_afocal`, where Zemax takes a plane too, all terms agree to 2e-9 waves (scored,
+  a match). The Fail is the PSF, which RayCrafter declines for collimated light.
 - Optiland cannot load the file.

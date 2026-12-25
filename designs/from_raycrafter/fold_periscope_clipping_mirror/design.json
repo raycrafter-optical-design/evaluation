@@ -23,7 +23,7 @@
  "not_working": [
   {
    "what": "MTF at 2 degrees (Zemax unsure).",
-   "cause": "Zemax's Huygens MTF, the reference, is off: by up to 0.0054 from the MTF worked out from Zemax's own rays. RayCrafter is within 0.0008 of that (<a href=\"https://github.com/raycrafter-optical-design/evaluation/issues/312\">evaluation #312</a>).",
+   "cause": "Zemax's Huygens MTF, the reference, is off: by up to 0.0055 from the MTF worked out from Zemax's own rays. RayCrafter is within 0.0001 of that (<a href=\"https://github.com/raycrafter-optical-design/evaluation/issues/312\">evaluation #312</a>).",
    "ref": "evaluation #312",
    "rows": {
     "raycrafter": [

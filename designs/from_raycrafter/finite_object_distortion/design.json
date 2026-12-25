@@ -12,21 +12,8 @@
  "wavelengths_um": [
   0.555
  ],
- "lede": "Distortion of an object at a finite distance. Since RayCrafter launches the rays of a finite object as Zemax does, to the entrance pupil (<a href=\"https://github.com/raycrafter-optical-design/raycrafter/issues/220\">raycrafter #220</a>), the rays now match ray by ray (to 1e-16 in slope). Not all matches: the MTF, where the Strehl ratio is 0.01 to 0.05, differs a little (Partial). The RMS wavefront now matches.",
+ "lede": "Distortion of an object at a finite distance. Since RayCrafter launches the rays of a finite object as Zemax does, to the entrance pupil (<a href=\"https://github.com/raycrafter-optical-design/raycrafter/issues/220\">raycrafter #220</a>), the rays now match ray by ray (to 1e-16 in slope). The RMS wavefront matches, and so does the MTF, against the one worked out from Zemax's own rays (<a href=\"https://github.com/raycrafter-optical-design/evaluation/issues/265\">evaluation #265</a>): Zemax's Huygens MTF is up to 0.0057 off that, its FFT MTF 0.0129.",
  "findings": [
   "Rays: with an Object Space NA, Zemax aims each point's rays at one flat disc at the first lens, and RayCrafter now does the same (<a href=\"https://github.com/raycrafter-optical-design/raycrafter/issues/220\">raycrafter #220</a>), so the same pupil coordinates are the same ray. The ray-by-ray rows match."
- ],
- "not_working": [
-  {
-   "what": "MTF (Partial).",
-   "cause": "Zemax's Huygens MTF is off: by up to 0.0056 (5 mm, tangential) from the MTF worked out from Zemax's own rays. RayCrafter is within 0.001 of that at all six fields. Zemax's FFT MTF is up to 0.0124 off (<a href=\"https://github.com/raycrafter-optical-design/evaluation/issues/263\">evaluation #263</a>, <a href=\"https://github.com/raycrafter-optical-design/evaluation/issues/312\">evaluation #312</a>).",
-   "ref": "evaluation #312",
-   "rows": {
-    "raycrafter": [
-     "MTF (one wavelength), every field",
-     "MTF (all wavelengths), every field"
-    ]
-   }
-  }
  ]
 }

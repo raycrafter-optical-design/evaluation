@@ -1,7 +1,6 @@
 {
  "description": "The causes of rows that differ from Zemax that are not Optiland problems (those are named in upstream/upstream_status.json): a RayCrafter or evaluation issue, by its reference. name is the short name every page shows, followed by the reference; kind is one of optics (a wrong number, or none where Zemax gives one), file (reading or writing a Zemax file), definition (the two programs, or the comparison, measure it differently), zemax (Zemax's own shortcut, sampling or disagreement), under investigation (the issue is the open investigation). Read by evaluation_tools/problem_names.py; a design's not_working entries name the rows each explains (failure_causes.py).",
  "causes": {
-  "evaluation #5": {"name": "wavefront of nearly collimated light: from a plane in RayCrafter, from a sphere about the image in Zemax", "kind": "definition"},
   "evaluation #26": {"name": "black box: no reader outside Zemax", "kind": "file"},
   "evaluation #72": {"name": "Zemax's RMS operand counts stopped rays", "kind": "zemax"},
   "evaluation #86": {"name": "Zemax's FFT MTF where the pupil mapping is uneven", "kind": "zemax"},
@@ -16,7 +15,7 @@
   "evaluation #260": {"name": "MTF waiting for a Zemax run with a (finer) Huygens MTF (run on 2026-12-24; kept so that older commits score)", "kind": "definition"},
   "evaluation #263": {"name": "Zemax's FFT MTF: linear pupil mapping", "kind": "zemax"},
   "evaluation #264": {"name": "Zemax's Huygens and FFT MTFs apart on a curved image met off its normal", "kind": "zemax"},
-  "evaluation #265": {"name": "Zemax's MTF of a mirror telescope is off the one worked out from its own rays", "kind": "zemax"},
+  "evaluation #265": {"name": "Zemax's MTF of a mirror telescope is off the one worked out from its own rays (now the reference there; kept so that older commits score)", "kind": "zemax"},
   "evaluation #266": {"name": "Zemax's MTF behind an ideal lens that is the stop is off the one worked out from its own rays", "kind": "zemax"},
   "evaluation #267": {"name": "optical path through an ideal lens off axis (found: raycrafter #510; kept so that older commits score)", "kind": "definition"},
   "evaluation #268": {"name": "RMS spot at one field of US08964096-2 (found: raycrafter #568; kept so that older commits score)", "kind": "optics"},
