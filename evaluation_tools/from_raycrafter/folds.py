@@ -20,6 +20,11 @@ to the parent's vertex plane, and the mirror's own goes back to P's plane. The p
 are taken from Zemax's own geometry instead, P being the global origin of the second break
 (``global_vertex_mm``, from ``surfaces.csv``: ``with_global_vertices``). A stop the export
 writes on a flat surface at P is not an element either.
+
+A beam splitter cube that turns the light (raycrafter #592) is one element of the project and, in
+the file, its block of glass with its diagonal inside: a flat mirror between two breaks, half the
+cube behind its entry face. The straight path sees the block; the diagonal is compared among the
+mirrors (``project_mirrors``).
 """
 
 from __future__ import annotations
@@ -40,6 +45,7 @@ from evaluation_tools.differences import largest
 from evaluation_tools.from_raycrafter.export_record import fingerprint
 
 MIRROR_TYPE = "fold_mirror"  # of an element in a project file
+CUBE_TYPE = "beam_splitter_cube"
 BLACK_BOX = "Black Box Lens"  # of a surface in Zemax's system.json
 LAYOUTS_FOLDER = "Zemax_layouts"
 # The comments of an off-axis parabola's two breaks in RayCrafter's export (see the module text).
@@ -49,8 +55,31 @@ MISSING_LAYOUTS = "no Zemax_layouts/layouts.json"
 
 
 def project_mirrors(project: dict) -> list[dict]:
-    """The mirrors of a project file, flat and curved, in the order of the light."""
-    return [element for element in project["elements"] if element["type"] == MIRROR_TYPE]
+    """The mirrors of a project file in the order of the light: flat and curved ones, and the
+    diagonal of each beam splitter cube that turns the light on the pass it stands for (a cube
+    met twice is two elements)."""
+    mirrors = []
+    for element in project["elements"]:
+        if element["type"] == MIRROR_TYPE:
+            mirrors.append(element)
+        elif element["type"] == CUBE_TYPE and element["turns"]:
+            mirrors.append(cube_diagonal(element))
+    return mirrors
+
+
+def cube_diagonal(cube: dict) -> dict:
+    """A beam splitter cube's diagonal as a fold mirror of a project file: through the middle of
+    the cube at 45 degrees, as wide as the cube and the square root of 2 times as long, along its
+    tilt."""
+    size_mm = cube["size_mm"]
+    return {
+        "type": MIRROR_TYPE,
+        "front_z_mm": cube["front_z_mm"] + 0.5 * size_mm,
+        "turn_deg": cube["turn_deg"],
+        "shape": "rectangle",
+        "width_mm": size_mm,
+        "length_mm": math.sqrt(2.0) * size_mm,
+    }
 
 
 def is_curved_mirror(element: dict) -> bool:
@@ -194,7 +223,7 @@ def is_source_stop(surface: dict, project: dict) -> bool:
         and surface["radius_mm"] is None
         and in_source_medium(bool(surface["material"]), project)
         and (
-            first["type"] in ("lens", "paraxial", "obstruction")
+            first["type"] in ("lens", "paraxial", "obstruction", CUBE_TYPE)
             or is_curved_mirror(first)
             or before_aperture
         )

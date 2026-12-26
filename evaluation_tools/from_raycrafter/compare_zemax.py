@@ -194,7 +194,9 @@ def radius_of(rays: dict[str, np.ndarray]) -> np.ndarray:
 def element_faces(element: dict) -> list[dict[str, Any]]:
     """The faces of an element that the project does not list surface by surface.
 
-    A window is a flat plate: its front, its ``thickness_mm`` of ``material``, and its back.
+    A window is a flat plate: its front, its ``thickness_mm`` of ``material``, and its back. A beam
+    splitter cube is one as long as it is wide, whether it turns the light or not (raycrafter
+    #592): its diagonal is compared among the mirrors (``folds.project_mirrors``).
     A curved mirror is its face as the light meets it: radius ``-radius_mm`` (Zemax's and
     Optiland's sign for light along +z; the project's ``radius_mm`` is positive when concave)
     and its conic. Anything else (an aperture, an ideal lens) is one flat surface.
@@ -208,17 +210,26 @@ def element_faces(element: dict) -> list[dict[str, Any]]:
                 "conic": element.get("conic", 0.0),
             }
         ]
-    if element["type"] == "window":
+    if element["type"] in ("window", folds.CUBE_TYPE):
+        length = "size_mm" if element["type"] == folds.CUBE_TYPE else "thickness_mm"
         return [
             {
                 "radius_mm": None,
-                "thickness_after_mm": element["thickness_mm"],
+                "thickness_after_mm": element[length],
                 "material_after": element["material"],
                 "conic": 0.0,
             },
             {"radius_mm": None, "thickness_after_mm": 0.0, "material_after": "air", "conic": 0.0},
         ]
     return [{"radius_mm": None, "thickness_after_mm": 0.0, "material_after": "air", "conic": 0.0}]
+
+
+def with_square_faces(element: dict) -> dict:
+    """A beam splitter cube with the ``rectangle_mm`` of its faces, as a square window has it;
+    any other element as it is."""
+    if element["type"] != folds.CUBE_TYPE:
+        return element
+    return {**element, "rectangle_mm": [element["size_mm"], element["size_mm"]]}
 
 
 def is_black_box(element: dict) -> bool:
@@ -294,7 +305,11 @@ def project_surfaces(project: dict) -> list[dict[str, Any]]:
     it; a flat mirror is no surface here (take it out first, ``folds.without_flat_mirrors``).
     """
     rows: list[dict[str, Any]] = []
-    elements = [element for element in project["elements"] if not folds.is_open_aperture(element)]
+    elements = [
+        with_square_faces(element)
+        for element in project["elements"]
+        if not folds.is_open_aperture(element)
+    ]
     for number, element in enumerate(elements):
         last = number == len(elements) - 1
         next_z = project["image_z_mm"] if last else entry_z_mm(elements[number + 1])
