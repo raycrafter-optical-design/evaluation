@@ -370,7 +370,7 @@
      "every_ray_the_same": 8.589776578915576e-07,
      "tangential": 2.5857084043415246e-05,
      "sagittal": 2.5754938563202212e-05,
-     "zemax_fft": 0.0029417459810355817
+     "zemax_fft": 0.0029603231025833177
     }
    },
    "all_wavelengths_mtf": {
@@ -389,7 +389,7 @@
      "every_ray_the_same": 8.589776578915576e-07,
      "tangential": 2.5857084043415246e-05,
      "sagittal": 2.5754938563202212e-05,
-     "zemax_fft": 0.0029417459810355817
+     "zemax_fft": 0.0029603231025833177
     }
    }
   },
@@ -636,7 +636,7 @@
      "every_ray_the_same": 1.5553258982947682e-06,
      "tangential": 1.9281583175351225e-05,
      "sagittal": 2.3192862665860625e-05,
-     "zemax_fft": 0.0026017451623098486
+     "zemax_fft": 0.002663775092171819
     }
    },
    "all_wavelengths_mtf": {
@@ -655,7 +655,7 @@
      "every_ray_the_same": 1.5553258982947682e-06,
      "tangential": 1.9281583175351225e-05,
      "sagittal": 2.3192862665860625e-05,
-     "zemax_fft": 0.0026017451623098486
+     "zemax_fft": 0.002663775092171819
     }
    }
   },
@@ -913,7 +913,7 @@
      "every_ray_the_same": 8.62500140717537e-05,
      "tangential": 3.280827021898136e-05,
      "sagittal": 5.370567201791465e-05,
-     "zemax_fft": 0.002993779512095174
+     "zemax_fft": 0.0030018920658512194
     }
    },
    "all_wavelengths_mtf": {
@@ -932,7 +932,7 @@
      "every_ray_the_same": 8.62500140717537e-05,
      "tangential": 3.280827021898136e-05,
      "sagittal": 5.370567201791465e-05,
-     "zemax_fft": 0.002993779512095174
+     "zemax_fft": 0.0030018920658512194
     }
    }
   }
@@ -1089,14 +1089,29 @@
     ]
    },
    "zemax": {
-    "x_min_mm": -1.886877,
-    "x_max_mm": 1.886877,
-    "y_min_mm": -1.886877,
-    "y_max_mm": 4.968108,
-    "max_radius_mm": 5.035276,
-    "surface": 5
+    "x_min_mm": -1.8868773620663646,
+    "x_max_mm": 1.8868773620663646,
+    "y_min_mm": -1.8868773620663646,
+    "y_max_mm": 4.971347872181953,
+    "max_radius_mm": 5.044294904080372
    },
-   "zemax_source": "the Footprint Diagram's printed numbers",
+   "zemax_source": "its rim rays that get through the surface, as an aperture stops others",
+   "as_printed": {
+    "raycrafter": {
+     "x_min_mm": -1.8868773620663637,
+     "x_max_mm": 1.8868773620663637,
+     "y_min_mm": -1.8868773620663637,
+     "y_max_mm": 5.176151539822709,
+     "max_radius_mm": 5.176151539822709
+    },
+    "zemax": {
+     "x_min_mm": -1.886877,
+     "x_max_mm": 1.886877,
+     "y_min_mm": -1.886877,
+     "y_max_mm": 4.968108,
+     "max_radius_mm": 5.035276
+    }
+   },
    "zemax_printed": {
     "x_min_mm": -1.886877,
     "x_max_mm": 1.886877,
@@ -1109,15 +1124,15 @@
     "x_min_mm": -1.8868773620663637,
     "x_max_mm": 1.8868773620663637,
     "y_min_mm": -1.8868773620663637,
-    "y_max_mm": 5.176151539822709,
-    "max_radius_mm": 5.176151539822709
+    "y_max_mm": 4.971347872181952,
+    "max_radius_mm": 5.044294904080371
    },
    "differences_mm": {
-    "x_min_mm": -3.620663637793342e-07,
-    "x_max_mm": 3.620663637793342e-07,
-    "y_min_mm": -3.620663637793342e-07,
-    "y_max_mm": 0.20804353982270918,
-    "max_radius_mm": 0.1408755398227095
+    "x_min_mm": 8.881784197001252e-16,
+    "x_max_mm": -8.881784197001252e-16,
+    "y_min_mm": 8.881784197001252e-16,
+    "y_max_mm": -8.881784197001252e-16,
+    "max_radius_mm": -8.881784197001252e-16
    },
    "rim_rays": {
     "rays_paired": 363,
@@ -1125,17 +1140,23 @@
      {
       "field": 1,
       "raycrafter": 121,
-      "zemax": 121
+      "zemax": 121,
+      "raycrafter_through": 121,
+      "zemax_through": 121
      },
      {
       "field": 2,
       "raycrafter": 121,
-      "zemax": 121
+      "zemax": 121,
+      "raycrafter_through": 121,
+      "zemax_through": 121
      },
      {
       "field": 3,
       "raycrafter": 121,
-      "zemax": 121
+      "zemax": 121,
+      "raycrafter_through": 104,
+      "zemax_through": 104
      }
     ],
     "worst_difference_mm": 5.551115123125783e-15
@@ -1170,7 +1191,23 @@
     "y_max_mm": 4.9614981368554405,
     "max_radius_mm": 5.029511809987695
    },
-   "zemax_source": "its rim rays traced to the surface, the ones that reach it (some rim rays are stopped before it, and Zemax's printed numbers do not say whether they count those)",
+   "zemax_source": "its rim rays that get through the surface, as an aperture stops others",
+   "as_printed": {
+    "raycrafter": {
+     "x_min_mm": -1.6534644894400337,
+     "x_max_mm": 1.6534644894400337,
+     "y_min_mm": -1.6534644894400337,
+     "y_max_mm": 5.025455025007827,
+     "max_radius_mm": 5.058254830578112
+    },
+    "zemax": {
+     "x_min_mm": -1.653464,
+     "x_max_mm": 1.653464,
+     "y_min_mm": -1.653464,
+     "y_max_mm": 4.999768,
+     "max_radius_mm": 5.050419
+    }
+   },
    "zemax_printed": {
     "x_min_mm": -1.653464,
     "x_max_mm": 1.653464,
@@ -1183,36 +1220,42 @@
     "x_min_mm": -1.6534644894400337,
     "x_max_mm": 1.6534644894400337,
     "y_min_mm": -1.6534644894400337,
-    "y_max_mm": 5.0025709403822445,
-    "max_radius_mm": 5.058254830578112
+    "y_max_mm": 4.961498136855438,
+    "max_radius_mm": 5.029511809987692
    },
    "differences_mm": {
     "x_min_mm": 1.1102230246251565e-15,
     "x_max_mm": -1.1102230246251565e-15,
     "y_min_mm": 2.220446049250313e-15,
-    "y_max_mm": 0.04107280352680398,
-    "max_radius_mm": 0.02874302059041689
+    "y_max_mm": -2.6645352591003757e-15,
+    "max_radius_mm": -2.6645352591003757e-15
    },
    "rim_rays": {
-    "rays_paired": 242,
+    "rays_paired": 344,
     "rim_rays_reaching": [
      {
       "field": 1,
       "raycrafter": 121,
-      "zemax": 121
+      "zemax": 121,
+      "raycrafter_through": 121,
+      "zemax_through": 121
      },
      {
       "field": 2,
       "raycrafter": 121,
-      "zemax": 121
+      "zemax": 121,
+      "raycrafter_through": 121,
+      "zemax_through": 121
      },
      {
       "field": 3,
       "raycrafter": 104,
-      "zemax": 102
+      "zemax": 102,
+      "raycrafter_through": 102,
+      "zemax_through": 102
      }
     ],
-    "worst_difference_mm": 5.4930801582266845e-15
+    "worst_difference_mm": 6.987352464431301e-15
    }
   }
  ],

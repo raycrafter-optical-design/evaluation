@@ -8,9 +8,17 @@ Zemax surface number ``surface``, a ``label``, and the RayCrafter element and fa
 are compared:
 
 * the ray limits and the largest radius (Zemax's printed numbers, or, where the run has no text of
-  the analysis, the same worked out from the rim rays it traced);
-* each rim ray against its RayCrafter twin (the same pupil points), where both programs get every
-  rim ray to the surface.
+  the analysis or an aperture stops light, the same worked out from the rim rays of both programs);
+* each rim ray against its RayCrafter twin (the same pupil points).
+
+**Where an aperture stops some of the light** the two diagrams print the limits of different rays.
+RayCrafter's are of every ray that arrives at the surface, those outside its clear aperture
+included. Zemax's leave out each ray that is stopped anywhere in the system, before the surface, at
+it or after it: traced finely, the rays that reach the image give all of its printed numbers, to
+the spacing of the rays, at the eight surfaces of six designs where this matters (2026-12-26).
+So the same rays are compared: those that get through the surface, one by one in both programs, and
+it fails if one program lets through a ray that the other stops. What each prints is kept in
+``as_printed``, and shown without a verdict.
 
 Until Zemax has been run with the footprint settings the entry says "no Zemax run yet".
 """
@@ -69,49 +77,82 @@ def rim_pairs(ours: Any, theirs: dict[int, dict[str, np.ndarray]], surface: int)
     """Each field's rim rays on the surface, RayCrafter's against Zemax's, ray by ray.
 
     Both programs trace the same pupil points round the rim (``zemax_footprint.rim_pupil``, the
-    ring RayCrafter closes), in the same order, so ray ``i`` is ray ``i``. A field is paired only
-    if both get every one of its rim rays to the surface; otherwise the counts are given.
+    ring RayCrafter closes), in the same order, and both leave out the rays lost before the surface.
+    So where the counts are equal, ray ``i`` is ray ``i``; a ray lost at another place of the rim
+    would show as a difference of the size of the rays' spacing. A field's rays are paired if both
+    programs let the same ones through the surface: all that arrive at it, or, where the counts of
+    those differ, the ones that get through (each other ray is then lost in both programs: one
+    stops it at the surface, the other before it, or finds no ray to aim at its pupil point).
 
     Returns
     -------
     dict
-        ``worst_difference_mm`` over the paired rays (absent if no field pairs), ``rays_paired``,
-        and per field ``rim_rays_reaching`` (RayCrafter's and Zemax's counts).
+        ``worst_difference_mm`` over the paired rays (absent if a field does not pair),
+        ``rays_paired``, and per field ``rim_rays_reaching``: how many arrive (``raycrafter``,
+        ``zemax``) and how many get through the surface (``raycrafter_through``,
+        ``zemax_through``).
     """
-    worst, paired, counts = [], 0, []
-    for footprint in ours.footprints:
-        field = footprint.field_index + 1
-        rays = theirs.get(field)
-        if rays is None:
+    worst, paired, counts, all_pair = [], 0, [], True
+    by_field = {footprint.field_index + 1: footprint for footprint in ours.footprints}
+    for field in sorted(set(by_field) | set(theirs)):
+        if field not in by_field or field not in theirs:  # one program has no light there at all
+            through = int(zemax.passes_surface(theirs[field]).sum()) if field in theirs else 0
+            inside = by_field[field].inside if field in by_field else np.array([])
+            all_pair = all_pair and through == 0 and not np.any(inside)
             continue
-        reaching = zemax.reaches_surface(rays, surface)
+        footprint, rays = by_field[field], theirs[field]
+        reaching, passing = zemax.reaches_surface(rays, surface), zemax.passes_surface(rays)
         rim_x, rim_y = footprint.x[footprint.on_rim], footprint.y[footprint.on_rim]
-        counts.append({"field": field, "raycrafter": int(rim_x.size), "zemax": int(reaching.sum())})
-        if rim_x.size == reaching.size and reaching.all():
-            worst.append(np.hypot(rim_x - rays["X"], rim_y - rays["Y"]).max())
-            paired += int(rim_x.size)
+        inside = np.asarray(footprint.inside)[footprint.on_rim]
+        counts.append(
+            {
+                "field": field,
+                "raycrafter": int(rim_x.size),
+                "zemax": int(reaching.sum()),
+                "raycrafter_through": int(inside.sum()),
+                "zemax_through": int(passing.sum()),
+            }
+        )
+        if rim_x.size == reaching.sum():
+            same = np.array_equal(inside, passing[reaching])
+            chosen, there = np.full(rim_x.size, True), reaching
+        else:
+            same = inside.sum() == passing.sum()
+            chosen, there = inside, passing
+        if not same:
+            all_pair = False
+            continue
+        apart = np.hypot(rim_x[chosen] - rays["X"][there], rim_y[chosen] - rays["Y"][there])
+        if apart.size:
+            worst.append(apart.max())
+        paired += int(apart.size)
     result: dict[str, Any] = {"rays_paired": paired, "rim_rays_reaching": counts}
-    if worst:
-        result["worst_difference_mm"] = float(max(worst))
+    if worst and all_pair:
+        result["worst_difference_mm"] = float(np.max(worst))
     return result
 
 
-def stopped_before(rim: dict[int, dict[str, np.ndarray]], surface: int) -> bool:
-    """Whether any rim ray is traced without error but stopped before ``surface`` by an aperture."""
+def light_is_stopped(ours: Any, rim: dict[int, dict[str, np.ndarray]]) -> bool:
+    """Whether, in either program, a rim ray is lost at the surface or before it."""
+    lost = any(not zemax.passes_surface(rays).all() for rays in rim.values())
+    return lost or (ours is not None and cuts_light(ours))
+
+
+def cuts_light(ours: Any) -> bool:
+    """Whether some of RayCrafter's rim rays arrive at the surface outside its clear aperture."""
     return any(
-        bool(((rays["ErrorCode"] == 0) & ~np.isin(rays["vignetteCode"], (0, surface))).any())
-        for rays in rim.values()
+        not np.asarray(footprint.inside)[footprint.on_rim].all() for footprint in ours.footprints
     )
 
 
 def compare_surface(design_dir: Path, bench: Bench, entry: dict[str, Any]) -> dict[str, Any]:
     """One surface: RayCrafter's numbers, Zemax's where the run has them, and their differences.
 
-    Zemax's numbers are those its Footprint Diagram prints, unless some rim ray is stopped before
-    the surface: RayCrafter does not count rays lost earlier, and the printed text does not say
-    whether Zemax does, so the numbers are then those of the rim rays that reach the surface (the
-    printed ones are kept beside them, and not scored). With no Footprint text they are the rim
-    rays' as well.
+    Zemax's numbers are those its Footprint Diagram prints, unless some rim ray is stopped at the
+    surface or before it: the two programs then print the limits of different rays (see the top of
+    this file), so both sides are the rim rays that get through the surface, and the printed
+    numbers are kept beside them (``as_printed``, where RayCrafter's count rays that this surface
+    stops). With no Footprint text they are the rim rays' as well.
     """
     surface = int(entry["surface"])
     folder = zemax.reference_folder(design_dir) / "as_exported"
@@ -127,29 +168,37 @@ def compare_surface(design_dir: Path, bench: Bench, entry: dict[str, Any]) -> di
     if not text_path.exists() and not rim_path.exists():
         return result | {"not_run": NO_RUN}
     theirs_rim = zemax.footprint_rim_rays(rim_path) if rim_path.exists() else {}
-    rim_numbers = zemax.footprint_rim_extent(theirs_rim, surface) if theirs_rim else {}
+    rim_numbers = zemax.footprint_rim_extent(theirs_rim) if theirs_rim else {}
     printed = zemax.footprint_text_numbers(text_path) if text_path.exists() else {}
     other_surface = printed.get("surface", surface) != surface
-    if printed and not other_surface and not (theirs_rim and stopped_before(theirs_rim, surface)):
+    stopped = bool(theirs_rim) and light_is_stopped(ours, theirs_rim)
+    if printed and not other_surface and not stopped:
         result["zemax"], result["zemax_source"] = printed, "the Footprint Diagram's printed numbers"
         compared_with = ours_numbers
     else:
         result["zemax"] = rim_numbers
         compared_with = rim_extent_of(ours)
         if other_surface:
-            why = f" (Zemax's Footprint Diagram text is of surface {printed['surface']}, not {surface})"
-        elif printed:
             why = (
-                " (some rim rays are stopped before it, and Zemax's printed numbers do not "
-                "say whether they count those)"
+                f" (Zemax's Footprint Diagram text is of surface {printed['surface']}, "
+                f"not {surface})"
             )
+        elif printed:
+            why = ", as an aperture stops others"
         else:
-            why = " (no Footprint Diagram text)"
-        result["zemax_source"] = "its rim rays traced to the surface, the ones that reach it" + why
+            why = ", as there is no Footprint Diagram text"
+        result["zemax_source"] = "its rim rays that get through the surface" + why
+        if printed and not other_surface and ours is not None and cuts_light(ours):
+            result["as_printed"] = {
+                "raycrafter": {key: ours_numbers[key] for key in LIMITS},
+                "zemax": {key: printed[key] for key in LIMITS if key in printed},
+            }
     if printed:
         result["zemax_printed"] = printed
-    if ours is None or not result["zemax"]:
+    if ours is None:
         return result
+    if not result["zemax"] or not compared_with:  # one program lets none of its rim rays through
+        return result | {"none_through": "RayCrafter" if result["zemax"] else "Zemax"}
     result["raycrafter_compared"] = {key: compared_with[key] for key in LIMITS}
     result["differences_mm"] = {
         key: compared_with[key] - result["zemax"][key] for key in LIMITS if key in result["zemax"]
@@ -160,12 +209,15 @@ def compare_surface(design_dir: Path, bench: Bench, entry: dict[str, Any]) -> di
 
 
 def rim_extent_of(ours: Any) -> dict[str, float]:
-    """RayCrafter's ray limits and largest radius from its rim rays alone, as Zemax's rim rays
-    give theirs."""
+    """RayCrafter's ray limits and largest radius from its rim rays that get through the surface,
+    as ``zemax_reference.footprint_rim_extent`` gives Zemax's. Empty if none do."""
     if ours is None:
         return {}
-    x = np.concatenate([footprint.x[footprint.on_rim] for footprint in ours.footprints])
-    y = np.concatenate([footprint.y[footprint.on_rim] for footprint in ours.footprints])
+    through = [footprint.on_rim & np.asarray(footprint.inside) for footprint in ours.footprints]
+    x = np.concatenate([each.x[kept] for each, kept in zip(ours.footprints, through)])
+    y = np.concatenate([each.y[kept] for each, kept in zip(ours.footprints, through)])
+    if not x.size:
+        return {}
     return {
         "x_min_mm": float(x.min()),
         "x_max_mm": float(x.max()),

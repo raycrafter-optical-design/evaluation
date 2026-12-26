@@ -12,31 +12,8 @@
  "wavelengths_um": [
   0.52
  ],
- "lede": "A patent water-immersion objective from RayCrafter's Other catalogue, object in water, imaged at infinity. <strong>Four rows fail</strong>: three footprint rows at the front face and Zemax's settings row (RMSField aborts).<!--more-->RMS wavefront against field is scored from Zemax's field scan up to 0.0165 mm: from 0.033 mm rays are stopped and Zemax's operand counts them (<a href=\"https://github.com/raycrafter-optical-design/evaluation/issues/294\">evaluation #294</a>). Rays ray by ray and rays stopped match since the pupil-sign fix (<a href=\"https://github.com/raycrafter-optical-design/raycrafter/issues/325\">raycrafter #325</a>). The prescription, glass and focal length match.",
+ "lede": "A patent water-immersion objective from RayCrafter's Other catalogue, object in water, imaged at infinity. <strong>One row fails</strong>, Zemax's settings row (RMSField aborts). At the front face, which stops some rays, the footprints are compared over the rays that get through.<!--more-->RMS wavefront against field is scored from Zemax's field scan up to 0.0165 mm: from 0.033 mm rays are stopped and Zemax's operand counts them (<a href=\"https://github.com/raycrafter-optical-design/evaluation/issues/294\">evaluation #294</a>). Rays ray by ray and rays stopped match since the pupil-sign fix (<a href=\"https://github.com/raycrafter-optical-design/raycrafter/issues/325\">raycrafter #325</a>). The prescription, glass and focal length match.",
  "not_working": [
-  {
-   "what": "Footprint limits at the front face (Fail).",
-   "cause": "RayCrafter keeps rays that Zemax's aperture cuts, so the extremes are taken over different rays.",
-   "name": "footprint extremes over different rays",
-   "kind": "definition",
-   "rows": {
-    "raycrafter": [
-     "Footprint at surface 1 (front face (the lens in the water)): ray X and Y limits",
-     "Footprint at surface 1 (front face (the lens in the water)): largest radius"
-    ]
-   }
-  },
-  {
-   "what": "Front face: rim rays, one by one (Fail).",
-   "cause": "At the 3rd field RayCrafter gets 84 rim rays to the face, Zemax 76. Every ray that only one of them gets there lies outside the 3 mm semi-aperture, which stops it; the rays both get there agree to 2e-6 mm. Why they lose different ones of these is not located.",
-   "name": "rim rays outside the front aperture lost in one program only",
-   "kind": "under investigation",
-   "rows": {
-    "raycrafter": [
-     "Footprint at surface 1 (front face (the lens in the water)): rim rays, one by one"
-    ]
-   }
-  },
   {
    "what": "Zemax's settings row (Fail).",
    "cause": "Zemax aborts its three RMS analyses against field, on rays it cannot trace (<a href=\"https://github.com/raycrafter-optical-design/evaluation/issues/294\">evaluation #294</a>). The row's three warnings are those messages.",

@@ -127,20 +127,26 @@ def builds_rows(entry: dict[str, Any] | None) -> list[dict[str, Any]]:
                 [value for each in chosen for value in each["rms_wavefront_waves"]],
                 [value for each in chosen for value in each["zemax_rms_wavefront_waves"]],
                 with_detail(
-                    f"{counted}, {fields} fields each, at RayCrafter's refocused plane ({ISSUE})",
-                    percentiles_text(files) if kind == "monte_carlo" else "",
+                    f"{counted}, {fields} fields each, at RayCrafter's refocused plane",
+                    f"{ISSUE}. " + (percentiles_text(files) if kind == "monte_carlo" else ""),
                 ),
             )
         )
     for label, chosen in (
-        (CHIEF_RAYS, [each for each in files if not each["source_misplaced"]]),
-        (CHIEF_RAYS_SOURCE, [each for each in files if each["source_misplaced"]]),
+        (CHIEF_RAYS, [each for each in files if not _source_misplaced(each)]),
+        (CHIEF_RAYS_SOURCE, [each for each in files if _source_misplaced(each)]),
     ):
         if chosen:
             rows.append(_chief_ray_row(label, chosen))
     rows.append(_refocus_row(files, entry["moved_since_prediction"]))
     rows += [_shim_row(each) for each in entry["shims"]]
     return rows
+
+
+def _source_misplaced(each: dict[str, Any]) -> bool:
+    """Whether a build has an error of its source. Results from before RayCrafter 5d3d185d, which
+    the progress chart scores too, say it by a second difference of their chief rays."""
+    return each.get("source_misplaced", "chief_ray_difference_source_as_one_body_mm" in each)
 
 
 def _chief_ray_row(label: str, files: list[dict[str, Any]]) -> dict[str, Any]:
@@ -153,8 +159,8 @@ def _chief_ray_row(label: str, files: list[dict[str, Any]]) -> dict[str, Any]:
         with_detail(
             f"{len(files)} files; the largest difference is {_name(worst)}'s. The errors move the "
             f"ray on the axis by up to {math.hypot(*moved['axis_chief_ray_mm']):.3f} mm "
-            f"({_name(moved)}, {ISSUE})",
-            "Each at the plane where Zemax's Quick Focus left the image. A wrong sign, or a turn "
+            f"({_name(moved)})",
+            f"{ISSUE}. Each at the plane where Zemax's Quick Focus left the image. A wrong sign, or a turn "
             "about another point, shows here first.",
         ),
     )

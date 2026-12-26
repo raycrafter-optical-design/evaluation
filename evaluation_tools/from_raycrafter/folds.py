@@ -461,7 +461,8 @@ def compare_mirrors(
     - ``outline_not_compared``: why no outline was compared at all (no usable file, no
       ``mirrors`` list in it); ``layouts_note`` says why the file is unusable.
     - ``outline_no_aperture``: surface numbers of mirrors for which Zemax holds no half widths
-      (neither a rectangular nor a circular aperture). Zemax's semi-diameter is not a stand-in:
+      (neither a rectangular nor a circular aperture): a failure, as every mirror of a project has
+      an edge. Zemax's semi-diameter is not a stand-in:
       it is a circle around the clear area, whatever the shape of the mirror.
     - ``outline_missing_surfaces``: mirror surfaces that are not in the layouts file (the surface
       numbering has changed): a failure.

@@ -2,7 +2,7 @@
 
 What Zemax is asked for and why. The settings are in `zemax_analyses.json`. A person runs
 `evaluation_tools/from_zemax/run_zemax_session.py` with the design's name (`RUN_ZEMAX.md` beside it).
-Nothing is set by hand in OpticStudio. **Not yet run in Zemax.**
+Nothing is set by hand in OpticStudio. Run in Zemax on 2026-12-26 (the end of this file).
 
 ## The design
 
@@ -71,3 +71,28 @@ There are two mirrors, an even number, so Zemax's Huygens PSF has the usual sign
 
 Our own trace of the exported file gives RayCrafter's chief rays. That is not a Zemax result: a rule of Zemax's that we
 read wrongly would be wrong in both.
+
+## Result (Zemax run of 2026-12-26)
+
+The predictions above are left as they were written. `cube_pass_check` says PASS on every line: each surface is within
+2.0e-13 mm of its place, the cube of the way back stands where the first one stood to 9.2e-14 mm, and the light leaves it on the
++x side, to the image at (228.67, 0, 46.35). None of the faults of the table is there.
+
+| Field | Chief ray x, y (mm) | RMS spot radius (µm) | Light through | Strehl | MTF at 10 / 20 / 30 cycles/mm, tangential | sagittal |
+|---|---|---|---|---|---|---|
+| 0 degrees | -0.561785, -0.324347 | 4.9970 | 99.0 % | 0.970 | 0.717 / 0.451 / 0.231 | 0.716 / 0.452 / 0.226 |
+| 1 degree | -0.566043, -3.872961 | 1.0987 | 98.7 % | 0.994 | 0.731 / 0.471 / 0.239 | 0.726 / 0.465 / 0.233 |
+
+The spots and the light through are those of Zemax's 4921 rays; RayCrafter lets the same number of them through. The share
+predicted, 99.2 to 99.3 %, was of RayCrafter's own patterns of rays. Zemax's FFT MTF is 0.003 to 0.005 from the MTF of its own
+rays, which is RayCrafter's to 6e-5.
+
+The footprint rows first failed, though Zemax's rays meet the faces where RayCrafter's do: the two programs print the limits
+of different rays. RayCrafter's are of every ray that arrives at a face, Zemax's leave out each ray that is stopped anywhere in
+the system. So the rays that get through the face are compared, one by one (`from_raycrafter/footprint_comparison.py`): 111 and 106 rim rays at the face the
+light comes back to, 108 and 103 at the side face, the same rays in both programs to 2e-12 mm. The first face stops the 10 and 15
+others in both. Three more of each field pass beyond the diagonal's edge: Zemax stops them at the diagonal (surface 15),
+RayCrafter at the side face, which they miss too.
+
+Every row of the comparison is Match but the f-number (Partial, 0.46 %), as expected: RayCrafter's, 34.19, is of the light that
+gets through, Zemax's, 34.03, of the 6 mm beam as set. The focal lengths agree.

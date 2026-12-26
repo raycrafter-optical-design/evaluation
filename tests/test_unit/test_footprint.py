@@ -304,10 +304,10 @@ def ring(field: int, centre_y: float, radius: float, codes=None) -> list[dict]:
     ]
 
 
-def test_rim_extent_counts_rays_that_reach_the_surface_and_those_it_cuts_off_itself(tmp_path):
+def test_rim_extent_is_of_the_rays_that_get_through_the_surface_too(tmp_path):
     rays = ring(1, 0.0, 2.0, codes={0: 18, 2: 4})  # ray 0 cut by surface 18, ray 2 stopped at 4
-    extent = zemax.footprint_rim_extent(rim_file(tmp_path, rays), surface=18)
-    assert extent["x_max_mm"] == pytest.approx(2.0)  # ray 0, on the surface's own rim, counts
+    extent = zemax.footprint_rim_extent(rim_file(tmp_path, rays))
+    assert extent["x_max_mm"] == pytest.approx(math.sqrt(2.0))  # ray 0 (x = 2) is cut here
     assert extent["y_max_mm"] == pytest.approx(math.sqrt(2.0))  # ray 2 (y = 2) is lost earlier
     assert extent["y_min_mm"] == pytest.approx(-2.0)
 
@@ -315,7 +315,7 @@ def test_rim_extent_counts_rays_that_reach_the_surface_and_those_it_cuts_off_its
 def test_a_ray_with_an_error_does_not_count_even_if_it_is_not_flagged_vignetted(tmp_path):
     rays = ring(1, 0.0, 2.0)
     rays[2]["ErrorCode"] = 1
-    extent = zemax.footprint_rim_extent(rim_file(tmp_path, rays), surface=18)
+    extent = zemax.footprint_rim_extent(rim_file(tmp_path, rays))
     assert extent["y_max_mm"] == pytest.approx(math.sqrt(2.0))
 
 
@@ -331,6 +331,7 @@ class FakeFootprint:
         self.x = np.concatenate([area_x, rim_x])
         self.y = np.concatenate([area_y, rim_y])
         self.on_rim = np.concatenate([[False], np.ones(rim_x.size, dtype=bool)])
+        self.inside = np.hypot(self.x, self.y) <= 10.0  # the radius of ``fake_result``
 
 
 def fake_result(footprints: list[FakeFootprint]) -> SimpleNamespace:
@@ -459,7 +460,8 @@ def test_printed_numbers_are_scored_unless_rim_rays_are_lost_before_the_surface(
     stopped = comparison.compare_surface(
         comparison_folder(tmp_path / "b", printed, lost), bench, ENTRY
     )
-    assert "stopped before it" in stopped["zemax_source"]
+    assert "an aperture stops others" in stopped["zemax_source"]
+    assert "as_printed" not in stopped  # RayCrafter's limits hold no ray this surface stops
     assert stopped["zemax_printed"]["x_max_mm"] == 10.3417  # kept, but not scored
     assert abs(stopped["differences_mm"]["x_max_mm"]) < 1e-9
 
@@ -477,6 +479,99 @@ def test_rim_rays_that_one_program_loses_are_not_paired_and_the_row_fails_with_c
     assert "worst_difference_mm" not in entry["rim_rays"]
     rim_row = surface_rows(entry)[-1]
     assert rim_row["result"] == "fail" and "RayCrafter 121, Zemax 116" in rim_row["note"]
+
+
+# ------------------------------------------------- where the surface stops some light ---
+# A ring of radius 5 mm about y = 7 mm on a surface of semi-aperture 10 mm (``fake_result``): the
+# rays with y beyond the aperture arrive at it and are stopped there.
+def cut_ring() -> tuple[np.ndarray, np.ndarray, list[dict]]:
+    """RayCrafter's rim rays, and Zemax's with the code of surface 18 on those it stops."""
+    x, y = the_pupil_ring(7.0, 5.0)
+    rays = rim_rays_of(7.0, 5.0)
+    for ray in rays:
+        ray["vignetteCode"] = 18 if math.hypot(ray["X"], ray["Y"]) > 10.0 else 0
+    return x, y, rays
+
+
+# What Zemax would print of ``cut_ring``: only the rays that no surface stops
+PRINTED_CUT = (
+    "Surface: 18\nRay X Minimum = -5.0\nRay X Maximum = 5.0\n"
+    "Ray Y Minimum = 2.0\nRay Y Maximum = 9.3\nMaximum Radius = 9.99\n"
+)
+
+
+def rows_of_cut(tmp_path, x, y, rays, printed=PRINTED_CUT) -> dict[str, dict]:
+    from evaluation_tools.from_raycrafter import footprint_comparison as comparison
+    from evaluation_tools.pages.footprint_section import surface_rows
+
+    bench = bench_with(fake_result([FakeFootprint(0, x, y)]))
+    entry = comparison.compare_surface(comparison_folder(tmp_path, printed, rays), bench, ENTRY)
+    return {row["label"].split(": ")[1]: row for row in surface_rows(entry)}
+
+
+def test_where_the_surface_stops_light_the_rays_that_get_through_are_compared(tmp_path):
+    rows = rows_of_cut(tmp_path, *cut_ring())
+    assert {name: row["result"] for name, row in rows.items()} == {
+        "ray X and Y limits": "match",
+        "largest radius": "match",
+        "rim rays, one by one": "match",
+        "the limits each program prints": "definition",  # RayCrafter's go on to y = 12 mm
+    }
+    assert (
+        "12.0000 mm in RayCrafter, 9.9900 mm in Zemax"
+        in (rows["the limits each program prints"]["note"])
+    )
+
+
+def test_a_ray_that_only_one_program_stops_fails_and_so_do_the_printed_limits(tmp_path):
+    x, y, rays = cut_ring()
+    for number, code in ((0, 18), (30, 0)):  # one stopped more, one stopped less
+        changed = [dict(ray) for ray in rays]
+        changed[number]["vignetteCode"] = code
+        rows = rows_of_cut(tmp_path / str(number), x, y, changed)
+        assert rows["rim rays, one by one"]["result"] == "fail"
+        assert rows["the limits each program prints"]["result"] == "fail"
+
+
+def test_a_stopped_ray_in_another_place_fails(tmp_path):
+    x, y, rays = cut_ring()
+    rays[30]["Y"] += 0.01  # stopped in both programs, at the top of the ring
+    assert rows_of_cut(tmp_path, x, y, rays)["rim rays, one by one"]["result"] == "fail"
+
+
+def test_printed_limits_outside_raycrafters_are_not_a_definition(tmp_path):
+    printed = PRINTED_CUT.replace("-5.0", "-5.5")
+    row = rows_of_cut(tmp_path, *cut_ring(), printed)["the limits each program prints"]
+    assert row["result"] == "fail" and "Zemax's limits lie outside" in row["note"]
+
+
+def test_rays_stopped_here_by_one_program_and_earlier_by_the_other_are_the_same_light(tmp_path):
+    # A cube: a ray that misses its diagonal (surface 16) misses its side face (18) too
+    x, y, rays = cut_ring()
+    for ray in rays[28:33]:
+        assert ray["vignetteCode"] == 18
+        ray["vignetteCode"] = 16
+    row = rows_of_cut(tmp_path, x, y, rays)["rim rays, one by one"]
+    assert row["result"] == "match" and "121 and 116" in row["note"]
+
+
+def test_a_program_that_lets_no_ray_through_fails(tmp_path):
+    x, y, rays = cut_ring()
+    dark = [ray | {"vignetteCode": 4} for ray in rays]
+    from evaluation_tools.from_raycrafter import footprint_comparison as comparison
+    from evaluation_tools.pages.footprint_section import surface_rows
+
+    bench = bench_with(fake_result([FakeFootprint(0, x, y)]))
+    entry = comparison.compare_surface(comparison_folder(tmp_path, None, dark), bench, ENTRY)
+    (row,) = surface_rows(entry)
+    assert row["result"] == "fail" and "Zemax lets none" in row["note"]
+
+
+def test_a_field_with_light_in_one_program_only_does_not_pair(tmp_path):
+    x, y = the_pupil_ring(0.0, 5.0)
+    two_fields = rim_rays_of(0.0, 5.0) + rim_rays_of(0.0, 5.0, field=2)
+    rows = rows_of_cut(tmp_path, x, y, two_fields, None)
+    assert rows["rim rays, one by one"]["result"] == "fail"
 
 
 def test_raycrafter_declining_a_surface_is_a_failure_once_zemax_has_run_and_not_before(tmp_path):

@@ -34,6 +34,7 @@ from typing import NamedTuple
 import numpy as np
 
 from evaluation_tools.designs import load_json
+from evaluation_tools.from_raycrafter.export_record import zemax_output_is_stale
 from evaluation_tools.from_raycrafter.folds import CUBE_TYPE, MIRROR_TYPE
 from evaluation_tools.from_raycrafter.return_pass_check import (
     AXES_TOLERANCE,
@@ -117,7 +118,8 @@ def whole_cube(cube: dict, entry: Frame, diagonal: Frame, leaving: Frame) -> tup
     inwards = (diagonal.vertex - entry.vertex) / half_mm
     normal = (side - inwards) / math.sqrt(2.0)
     off_normal = 1.0 - abs(float(normal @ diagonal.axes[:, 2]))
-    return max(off_entry, off_leaving), max(off_square(entry, leaving), off_normal)
+    off_axes = np.max([off_square(entry, leaving), off_normal])
+    return float(np.max([off_entry, off_leaving])), float(off_axes)
 
 
 def pairs_met_twice(project: dict, placed: list[list[int]]) -> list[tuple[int, int]]:
@@ -167,7 +169,9 @@ def geometry_checks(
     ]
 
     def largest(what: str, found: list[tuple[float, float]]) -> Check:
-        return Check(what, max(place for place, _ in found), max(axes for _, axes in found))
+        # numpy's max: a NaN, a place Zemax does not give, fails and is not passed over
+        places, axes = np.array(found, dtype=float).T
+        return Check(what, float(places.max()), float(axes.max()))
 
     checks = [
         largest(
@@ -237,6 +241,10 @@ def main() -> int:
         folder = FROM_RAYCRAFTER / name
         if not (folder / OUTPUT / "surfaces.csv").exists():
             print(f"Zemax has not been run on {name}.")
+            failed = True
+            continue
+        if zemax_output_is_stale(folder):
+            print(f"Zemax's output of {name} is of another exported file.")
             failed = True
             continue
         text = (folder / f"{name}.zmx").read_text(encoding="utf-8")

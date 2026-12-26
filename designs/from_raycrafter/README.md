@@ -290,7 +290,7 @@ beam splitter cube that turns the light, written as a mirror inside the cube's g
 focusing light of an AC254-100-A; in the second the light goes straight through a 12.7 mm cube and a lens to a tilted mirror,
 and the cube turns it out of its side on the way back. The cube must be one cube in space, and the image where RayCrafter has it
 (`from_raycrafter/cube_pass_check.py` decides).
-Not yet run in Zemax. `python -m evaluation_tools.from_raycrafter.beam_splitter_cube_designs` rebuilds their projects.
+Run in Zemax on 2026-12-26. `python -m evaluation_tools.from_raycrafter.beam_splitter_cube_designs` rebuilds their projects.
 
 ```
 <name>/

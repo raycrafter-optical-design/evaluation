@@ -102,25 +102,28 @@ def pupil(rings: int) -> tuple[np.ndarray, np.ndarray]:
     return np.array(x), np.array(y)
 
 
-def light_at_image(
+def trace(
     text: str,
     indices: dict[str, float],
     field_y_deg: float,
-    rings: int = 60,
+    px: np.ndarray,
+    py: np.ndarray,
     mirror_keeps_glass: bool = True,
-) -> Light:
-    """A collimated beam at a y field angle through the file, from the pupil on surface 1.
+) -> tuple[dict[int, np.ndarray], np.ndarray]:
+    """A collimated beam at a y field angle through the file, from points of the pupil on surface 1.
 
     ``mirror_keeps_glass`` False is a program that takes what is behind a mirror for air, whatever
-    is in front of it: the fault a cube's diagonal could show."""
+    is in front of it: the fault a cube's diagonal could show.
+
+    Returns where each ray meets each surface (x, y in the surface's own axes, mm, stopped rays
+    too), and the number of the surface that stops it (0: none), Zemax's ``vignetteCode``."""
     blocks, frames = blocks_of(text), frames_of_zmx(text)
     line = next(each for each in text.splitlines() if each.startswith("ENPD "))
     radius_mm = 0.5 * float(line.split()[1])
-    px, py = pupil(rings)
     point = np.column_stack([radius_mm * px, radius_mm * py, np.zeros_like(px)])
     slope = math.tan(math.radians(field_y_deg))
     direction = np.tile(np.array([0.0, slope, 1.0]) / math.hypot(1.0, slope), (px.size, 1))
-    alive, index, stopped_by = np.ones(px.size, dtype=bool), 1.0, {}
+    stopped_at, index, landed = np.zeros(px.size, dtype=int), 1.0, {}
 
     for number, frame in frames.items():
         block = blocks[number]
@@ -139,9 +142,8 @@ def light_at_image(
             inside = np.all(np.abs(local[:, :2]) <= aperture["rectangle_half_mm"], axis=1)
         elif "aperture_max_radius_mm" in aperture:
             inside = np.hypot(local[:, 0], local[:, 1]) <= aperture["aperture_max_radius_mm"]
-        if (alive & ~inside).any():
-            stopped_by[number] = int(np.sum(alive & ~inside))
-        alive &= inside
+        stopped_at[(stopped_at == 0) & ~inside] = number
+        landed[number] = local[:, :2]
 
         normal = np.column_stack(
             [-curvature * local[:, 0], -curvature * local[:, 1], 1 - curvature * local[:, 2]]
@@ -161,7 +163,22 @@ def light_at_image(
             index = behind
         point, direction = local @ frame.axes.T + frame.vertex, along @ frame.axes.T
 
-    landed = local[:, :2]
-    kept = landed[alive]
+    return landed, stopped_at
+
+
+def light_at_image(
+    text: str,
+    indices: dict[str, float],
+    field_y_deg: float,
+    rings: int = 60,
+    mirror_keeps_glass: bool = True,
+) -> Light:
+    """The beam of ``trace`` at the image, from a pupil filled evenly."""
+    landed, stopped_at = trace(
+        text, indices, field_y_deg, *pupil(rings), mirror_keeps_glass=mirror_keeps_glass
+    )
+    alive, at_image = stopped_at == 0, landed[max(landed)]
+    stopped_by = {int(each): int(np.sum(stopped_at == each)) for each in set(stopped_at) - {0}}
+    kept = at_image[alive]
     spread = float(np.sqrt(np.mean(np.sum((kept - kept.mean(axis=0)) ** 2, axis=1))))
-    return Light(landed[0], 1000 * spread, float(alive.mean()), stopped_by)
+    return Light(at_image[0], 1000 * spread, float(alive.mean()), stopped_by)

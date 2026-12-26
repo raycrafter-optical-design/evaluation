@@ -4392,6 +4392,151 @@
 "result": "match",
 "route_b": 0.001
 },
+"raycrafter|from_raycrafter/cube_return_pass_tilted_mirror|Chief ray at the image, every field": {
+"delta": 2.460254222569347e-13,
+"result": "match",
+"route_b": 1e-06
+},
+"raycrafter|from_raycrafter/cube_return_pass_tilted_mirror|Focal length and f-number": {
+"delta": 0.4631985315241893,
+"result": "partial",
+"route_b": 0.0001
+},
+"raycrafter|from_raycrafter/cube_return_pass_tilted_mirror|Fold mirrors (2): distance along the light": {
+"delta": 0.0,
+"result": "match",
+"route_b": 1e-09
+},
+"raycrafter|from_raycrafter/cube_return_pass_tilted_mirror|Fold mirrors: half widths of the outline": {
+"delta": 0.0,
+"result": "match",
+"route_b": 1e-09
+},
+"raycrafter|from_raycrafter/cube_return_pass_tilted_mirror|Footprint at surface 13 (Beam splitter cube on the way back, the face the light enters): largest radius": {
+"delta": 2.397372442561509e-11,
+"result": "match",
+"route_b": 0.01
+},
+"raycrafter|from_raycrafter/cube_return_pass_tilted_mirror|Footprint at surface 13 (Beam splitter cube on the way back, the face the light enters): ray X and Y limits": {
+"delta": 1.947655353476242e-11,
+"result": "match",
+"route_b": 0.01
+},
+"raycrafter|from_raycrafter/cube_return_pass_tilted_mirror|Footprint at surface 13 (Beam splitter cube on the way back, the face the light enters): rim rays, one by one": {
+"delta": 1.9410143666852032e-12,
+"result": "match",
+"route_b": 1e-06
+},
+"raycrafter|from_raycrafter/cube_return_pass_tilted_mirror|Footprint at surface 13 (Beam splitter cube on the way back, the face the light enters): the limits each program prints": {
+"delta": 1.8820795075418586,
+"result": "definition",
+"route_b": 0.01
+},
+"raycrafter|from_raycrafter/cube_return_pass_tilted_mirror|Footprint at surface 17 (Beam splitter cube on the way back, the side face the light leaves by): largest radius": {
+"delta": 2.409703585992471e-11,
+"result": "match",
+"route_b": 0.01
+},
+"raycrafter|from_raycrafter/cube_return_pass_tilted_mirror|Footprint at surface 17 (Beam splitter cube on the way back, the side face the light leaves by): ray X and Y limits": {
+"delta": 1.9668755949098993e-11,
+"result": "match",
+"route_b": 0.01
+},
+"raycrafter|from_raycrafter/cube_return_pass_tilted_mirror|Footprint at surface 17 (Beam splitter cube on the way back, the side face the light leaves by): rim rays, one by one": {
+"delta": 1.952305265168994e-12,
+"result": "match",
+"route_b": 1e-06
+},
+"raycrafter|from_raycrafter/cube_return_pass_tilted_mirror|Footprint at surface 17 (Beam splitter cube on the way back, the side face the light leaves by): the limits each program prints": {
+"delta": 0.7363439323132702,
+"result": "definition",
+"route_b": 0.01
+},
+"raycrafter|from_raycrafter/cube_return_pass_tilted_mirror|MTF (all wavelengths), every field": {
+"delta": 5.925286518609907e-05,
+"result": "match",
+"route_b": 0.005
+},
+"raycrafter|from_raycrafter/cube_return_pass_tilted_mirror|MTF (one wavelength), every field": {
+"delta": 5.925286518609907e-05,
+"result": "match",
+"route_b": 0.005
+},
+"raycrafter|from_raycrafter/cube_return_pass_tilted_mirror|RMS spot radius, fields with rays stopped, against Zemax's own rays": {
+"delta": 2.6003643682770416e-10,
+"result": "match",
+"route_b": 1.0
+},
+"raycrafter|from_raycrafter/cube_return_pass_tilted_mirror|RMS wavefront, fields with rays stopped, against Zemax's Wavefront Map": {
+"delta": 2.0317126504090788e-05,
+"result": "match",
+"route_b": 0.001
+},
+"raycrafter|from_raycrafter/cube_return_pass_tilted_mirror|Ray fans, tangential and sagittal": {
+"delta": 8.038014698286133e-14,
+"result": "match",
+"route_b": 1e-06
+},
+"raycrafter|from_raycrafter/cube_return_pass_tilted_mirror|Rays at the image, ray by ray: position": {
+"delta": 4.1490506482020766e-13,
+"result": "match",
+"route_b": 1e-06
+},
+"raycrafter|from_raycrafter/cube_return_pass_tilted_mirror|Rays at the image, ray by ray: slope": {
+"delta": 1.228391243280671e-14,
+"result": "match",
+"route_b": 1e-08
+},
+"raycrafter|from_raycrafter/cube_return_pass_tilted_mirror|Rays stopped by apertures and mirrors": {
+"delta": 0.0,
+"result": "match",
+"route_b": 0.0
+},
+"raycrafter|from_raycrafter/cube_return_pass_tilted_mirror|Refractive index of each glass": {
+"delta": 2.220446049250313e-16,
+"result": "match",
+"route_b": 1e-06
+},
+"raycrafter|from_raycrafter/cube_return_pass_tilted_mirror|Round trip: chief ray at the image, every field": {
+"delta": 3.0686692935597297e-13,
+"result": "match",
+"route_b": 1e-06
+},
+"raycrafter|from_raycrafter/cube_return_pass_tilted_mirror|Round trip: rays at the image, ray by ray: position": {
+"delta": 4.1504454959835567e-13,
+"result": "match",
+"route_b": 1e-06
+},
+"raycrafter|from_raycrafter/cube_return_pass_tilted_mirror|Round trip: rays stopped, every field": {
+"delta": 0.0,
+"result": "match",
+"route_b": 0.0
+},
+"raycrafter|from_raycrafter/cube_return_pass_tilted_mirror|Share of the pupil's rays that get through the apertures": {
+"delta": 0.0,
+"result": "match",
+"route_b": 0.5
+},
+"raycrafter|from_raycrafter/cube_return_pass_tilted_mirror|Strehl ratio, every field": {
+"delta": 0.002100464169902505,
+"result": "match",
+"route_b": 0.005
+},
+"raycrafter|from_raycrafter/cube_return_pass_tilted_mirror|Surfaces: curvatures and conics": {
+"delta": 0.0,
+"result": "match",
+"route_b": 1e-12
+},
+"raycrafter|from_raycrafter/cube_return_pass_tilted_mirror|Surfaces: thicknesses, gaps and semi-diameters": {
+"delta": 1.0658141036401503e-14,
+"result": "match",
+"route_b": 1e-09
+},
+"raycrafter|from_raycrafter/cube_return_pass_tilted_mirror|Zemax reads the aperture, fields, wavelength and afocal setting that were meant": {
+"delta": 0.0,
+"result": "match",
+"route_b": 0.0
+},
 "raycrafter|from_raycrafter/cube_source_on_entry_face_in_water_filled_stop|Chief ray at the image, every field": {
 "delta": 1.4261350322897215e-08,
 "result": "match",
@@ -4619,6 +4764,166 @@
 },
 "raycrafter|from_raycrafter/cube_source_on_entry_face_in_water|Zernike terms Z2 to Z21 (Zernike Standard)": {
 "delta": 4.721067167167469e-09,
+"result": "match",
+"route_b": 0.001
+},
+"raycrafter|from_raycrafter/cube_turns_focusing_light|Chief ray at the image, every field": {
+"delta": 5.329070518200751e-15,
+"result": "match",
+"route_b": 1e-06
+},
+"raycrafter|from_raycrafter/cube_turns_focusing_light|Focal length and f-number": {
+"delta": 0.0,
+"result": "match",
+"route_b": 0.0001
+},
+"raycrafter|from_raycrafter/cube_turns_focusing_light|Fold mirrors (1): distance along the light": {
+"delta": 0.0,
+"result": "match",
+"route_b": 1e-09
+},
+"raycrafter|from_raycrafter/cube_turns_focusing_light|Fold mirrors: half widths of the outline": {
+"delta": 0.0,
+"result": "match",
+"route_b": 1e-09
+},
+"raycrafter|from_raycrafter/cube_turns_focusing_light|Footprint at surface 5 (Beam splitter cube, the face the light enters): largest radius": {
+"delta": 1.7607583152635867e-14,
+"result": "match",
+"route_b": 0.01
+},
+"raycrafter|from_raycrafter/cube_turns_focusing_light|Footprint at surface 5 (Beam splitter cube, the face the light enters): ray X and Y limits": {
+"delta": 1.7607583152635867e-14,
+"result": "match",
+"route_b": 0.01
+},
+"raycrafter|from_raycrafter/cube_turns_focusing_light|Footprint at surface 5 (Beam splitter cube, the face the light enters): rim rays, one by one": {
+"delta": 5.551115123125783e-15,
+"result": "match",
+"route_b": 1e-06
+},
+"raycrafter|from_raycrafter/cube_turns_focusing_light|Footprint at surface 5 (Beam splitter cube, the face the light enters): the limits each program prints": {
+"delta": 4.131720680707655,
+"result": "definition",
+"route_b": 0.01
+},
+"raycrafter|from_raycrafter/cube_turns_focusing_light|Footprint at surface 9 (Beam splitter cube, the side face the light leaves by): largest radius": {
+"delta": 5.29780097903159e-14,
+"result": "match",
+"route_b": 0.01
+},
+"raycrafter|from_raycrafter/cube_turns_focusing_light|Footprint at surface 9 (Beam splitter cube, the side face the light leaves by): ray X and Y limits": {
+"delta": 5.29780097903159e-14,
+"result": "match",
+"route_b": 0.01
+},
+"raycrafter|from_raycrafter/cube_turns_focusing_light|Footprint at surface 9 (Beam splitter cube, the side face the light leaves by): rim rays, one by one": {
+"delta": 6.987352464431301e-15,
+"result": "match",
+"route_b": 1e-06
+},
+"raycrafter|from_raycrafter/cube_turns_focusing_light|Footprint at surface 9 (Beam splitter cube, the side face the light leaves by): the limits each program prints": {
+"delta": 0.5086117608821465,
+"result": "definition",
+"route_b": 0.01
+},
+"raycrafter|from_raycrafter/cube_turns_focusing_light|MTF (all wavelengths), every field": {
+"delta": 5.370567201791465e-05,
+"result": "match",
+"route_b": 0.005
+},
+"raycrafter|from_raycrafter/cube_turns_focusing_light|MTF (one wavelength), every field": {
+"delta": 5.370567201791465e-05,
+"result": "match",
+"route_b": 0.005
+},
+"raycrafter|from_raycrafter/cube_turns_focusing_light|RMS spot against focus, fields with no ray stopped": {
+"delta": 7.225827120118852e-12,
+"result": "match",
+"route_b": 0.1
+},
+"raycrafter|from_raycrafter/cube_turns_focusing_light|RMS spot radius, fields with no ray stopped": {
+"delta": 0.0,
+"result": "match",
+"route_b": 0.1
+},
+"raycrafter|from_raycrafter/cube_turns_focusing_light|RMS spot radius, fields with rays stopped, against Zemax's own rays": {
+"delta": 2.1538326677728037e-12,
+"result": "match",
+"route_b": 1.0
+},
+"raycrafter|from_raycrafter/cube_turns_focusing_light|RMS wavefront, fields with rays stopped, against Zemax's Wavefront Map": {
+"delta": 4.212930004854343e-11,
+"result": "match",
+"route_b": 0.001
+},
+"raycrafter|from_raycrafter/cube_turns_focusing_light|Ray fans, tangential and sagittal": {
+"delta": 2.2426505097428162e-14,
+"result": "match",
+"route_b": 1e-06
+},
+"raycrafter|from_raycrafter/cube_turns_focusing_light|Rays at the image, ray by ray: position": {
+"delta": 2.4917520667504473e-14,
+"result": "match",
+"route_b": 1e-06
+},
+"raycrafter|from_raycrafter/cube_turns_focusing_light|Rays at the image, ray by ray: slope": {
+"delta": 5.347001966001931e-16,
+"result": "match",
+"route_b": 1e-08
+},
+"raycrafter|from_raycrafter/cube_turns_focusing_light|Rays stopped by apertures and mirrors": {
+"delta": 0.0,
+"result": "match",
+"route_b": 0.0
+},
+"raycrafter|from_raycrafter/cube_turns_focusing_light|Refractive index of each glass": {
+"delta": 2.220446049250313e-16,
+"result": "match",
+"route_b": 1e-06
+},
+"raycrafter|from_raycrafter/cube_turns_focusing_light|Round trip: chief ray at the image, every field": {
+"delta": 5.329070518200751e-15,
+"result": "match",
+"route_b": 1e-06
+},
+"raycrafter|from_raycrafter/cube_turns_focusing_light|Round trip: rays at the image, ray by ray: position": {
+"delta": 2.625413380571721e-14,
+"result": "match",
+"route_b": 1e-06
+},
+"raycrafter|from_raycrafter/cube_turns_focusing_light|Round trip: rays stopped, every field": {
+"delta": 0.0,
+"result": "match",
+"route_b": 0.0
+},
+"raycrafter|from_raycrafter/cube_turns_focusing_light|Share of the pupil's rays that get through the apertures": {
+"delta": 0.0,
+"result": "match",
+"route_b": 0.5
+},
+"raycrafter|from_raycrafter/cube_turns_focusing_light|Strehl ratio, every field": {
+"delta": 0.0030268777015969306,
+"result": "match",
+"route_b": 0.005
+},
+"raycrafter|from_raycrafter/cube_turns_focusing_light|Surfaces: curvatures and conics": {
+"delta": 0.0,
+"result": "match",
+"route_b": 1e-12
+},
+"raycrafter|from_raycrafter/cube_turns_focusing_light|Surfaces: thicknesses, gaps and semi-diameters": {
+"delta": 0.0,
+"result": "match",
+"route_b": 1e-09
+},
+"raycrafter|from_raycrafter/cube_turns_focusing_light|Zemax reads the aperture, fields, wavelength and afocal setting that were meant": {
+"delta": 0.0,
+"result": "match",
+"route_b": 0.0
+},
+"raycrafter|from_raycrafter/cube_turns_focusing_light|Zernike terms Z2 to Z21 (Zernike Standard)": {
+"delta": 8.927468481915307e-09,
 "result": "match",
 "route_b": 0.001
 },
@@ -9618,12 +9923,12 @@
 "route_b": 0.005
 },
 "raycrafter|from_raycrafter/objective_nikon_cfi75_lwd16xw|Divergence of the leaving light, fields with no ray stopped": {
-"delta": 0.00019707413964065168,
+"delta": 0.00019707423076775754,
 "result": "match",
 "route_b": 0.1
 },
 "raycrafter|from_raycrafter/objective_nikon_cfi75_lwd16xw|Divergence of the leaving light, fields with no ray stopped, RayCrafter's definition on Zemax's own rays": {
-"delta": 0.00020404545711949496,
+"delta": 0.00020404545713059719,
 "result": "match",
 "route_b": 0.1
 },
@@ -9638,19 +9943,24 @@
 "route_b": 0.0001
 },
 "raycrafter|from_raycrafter/objective_nikon_cfi75_lwd16xw|Footprint at surface 1 (front face (the lens in the water)): largest radius": {
-"delta": 36.49228869275888,
-"result": "fail",
+"delta": 1.5665988560982436e-05,
+"result": "match",
 "route_b": 0.01
 },
 "raycrafter|from_raycrafter/objective_nikon_cfi75_lwd16xw|Footprint at surface 1 (front face (the lens in the water)): ray X and Y limits": {
-"delta": 36.667254873665094,
-"result": "fail",
+"delta": 1.391905975222015e-05,
+"result": "match",
 "route_b": 0.01
 },
 "raycrafter|from_raycrafter/objective_nikon_cfi75_lwd16xw|Footprint at surface 1 (front face (the lens in the water)): rim rays, one by one": {
 "delta": 8.232073447090665e-07,
 "result": "match",
 "route_b": 1e-06
+},
+"raycrafter|from_raycrafter/objective_nikon_cfi75_lwd16xw|Footprint at surface 1 (front face (the lens in the water)): the limits each program prints": {
+"delta": 36.667254873665094,
+"result": "definition",
+"route_b": 0.01
 },
 "raycrafter|from_raycrafter/objective_nikon_cfi75_lwd16xw|Footprint at surface 26 (rear lens face): largest radius": {
 "delta": 1.0520847383774126e-05,
@@ -9698,7 +10008,7 @@
 "route_b": 0.5
 },
 "raycrafter|from_raycrafter/objective_nikon_cfi75_lwd16xw|Strehl ratio, every field": {
-"delta": 0.003996044871302562,
+"delta": 0.0039960448535782955,
 "result": "match",
 "route_b": 0.005
 },
@@ -9718,7 +10028,7 @@
 "route_b": 0.0
 },
 "raycrafter|from_raycrafter/objective_nikon_cfi75_lwd16xw|Zernike terms Z2 to Z21 (Zernike Standard)": {
-"delta": 6.5122435195744816e-06,
+"delta": 6.512245451551629e-06,
 "result": "match",
 "route_b": 0.001
 },
@@ -9733,12 +10043,12 @@
 "route_b": 0.005
 },
 "raycrafter|from_raycrafter/objective_olympus_lumplfln40xw|Divergence of the leaving light, fields with no ray stopped": {
-"delta": 3.6717625717663793e-06,
+"delta": 3.6718022955462004e-06,
 "result": "match",
 "route_b": 0.1
 },
 "raycrafter|from_raycrafter/objective_olympus_lumplfln40xw|Divergence of the leaving light, fields with no ray stopped, RayCrafter's definition on Zemax's own rays": {
-"delta": 1.3286154132430283e-05,
+"delta": 1.3286154110225823e-05,
 "result": "match",
 "route_b": 0.1
 },
@@ -9753,13 +10063,23 @@
 "route_b": 0.0001
 },
 "raycrafter|from_raycrafter/objective_olympus_lumplfln40xw|Footprint at surface 1 (front face (the lens in the water)): largest radius": {
-"delta": 122.76106283335118,
-"result": "fail",
+"delta": 1.2526810156792323e-05,
+"result": "match",
 "route_b": 0.01
 },
 "raycrafter|from_raycrafter/objective_olympus_lumplfln40xw|Footprint at surface 1 (front face (the lens in the water)): ray X and Y limits": {
+"delta": 1.2482202665799055e-05,
+"result": "match",
+"route_b": 0.01
+},
+"raycrafter|from_raycrafter/objective_olympus_lumplfln40xw|Footprint at surface 1 (front face (the lens in the water)): rim rays, one by one": {
+"delta": 3.932464957122551e-07,
+"result": "match",
+"route_b": 1e-06
+},
+"raycrafter|from_raycrafter/objective_olympus_lumplfln40xw|Footprint at surface 1 (front face (the lens in the water)): the limits each program prints": {
 "delta": 139.7106860913331,
-"result": "fail",
+"result": "definition",
 "route_b": 0.01
 },
 "raycrafter|from_raycrafter/objective_olympus_lumplfln40xw|Footprint at surface 19 (rear lens face): largest radius": {
@@ -9773,7 +10093,7 @@
 "route_b": 0.01
 },
 "raycrafter|from_raycrafter/objective_olympus_lumplfln40xw|Footprint at surface 19 (rear lens face): rim rays, one by one": {
-"delta": 3.9706668917625956e-07,
+"delta": 4.329782133680807e-07,
 "result": "match",
 "route_b": 1e-06
 },
@@ -9783,7 +10103,7 @@
 "route_b": 0.005
 },
 "raycrafter|from_raycrafter/objective_olympus_lumplfln40xw|RMS wavefront against field": {
-"delta": 1.6653918937861723e-06,
+"delta": 1.665390829977409e-06,
 "result": "match",
 "route_b": 0.001
 },
@@ -9813,7 +10133,7 @@
 "route_b": 0.5
 },
 "raycrafter|from_raycrafter/objective_olympus_lumplfln40xw|Strehl ratio, every field": {
-"delta": 0.0021766011904227334,
+"delta": 0.002176601183053295,
 "result": "match",
 "route_b": 0.005
 },
@@ -9833,7 +10153,7 @@
 "route_b": 0.0
 },
 "raycrafter|from_raycrafter/objective_olympus_lumplfln40xw|Zernike terms Z2 to Z21 (Zernike Standard)": {
-"delta": 9.919430432788964e-06,
+"delta": 9.91943214028422e-06,
 "result": "match",
 "route_b": 0.001
 },
@@ -9848,12 +10168,12 @@
 "route_b": 0.005
 },
 "raycrafter|from_raycrafter/objective_olympus_uplsapo10x|Divergence of the leaving light, fields with no ray stopped": {
-"delta": 3.225629763292659e-06,
+"delta": 3.225694866770823e-06,
 "result": "match",
 "route_b": 0.1
 },
 "raycrafter|from_raycrafter/objective_olympus_uplsapo10x|Divergence of the leaving light, fields with no ray stopped, RayCrafter's definition on Zemax's own rays": {
-"delta": 5.849927298129387e-06,
+"delta": 5.8499273203338475e-06,
 "result": "match",
 "route_b": 0.1
 },
@@ -9898,19 +10218,24 @@
 "route_b": 1e-06
 },
 "raycrafter|from_raycrafter/objective_olympus_uplsapo10x|Footprint at surface 3 (front face of the first lens): largest radius": {
-"delta": 8.864367980911707,
-"result": "fail",
+"delta": 5.3669554533954675e-06,
+"result": "match",
 "route_b": 0.01
 },
 "raycrafter|from_raycrafter/objective_olympus_uplsapo10x|Footprint at surface 3 (front face of the first lens): ray X and Y limits": {
-"delta": 8.906455682320972,
-"result": "fail",
+"delta": 5.83809491429867e-06,
+"result": "match",
 "route_b": 0.01
 },
 "raycrafter|from_raycrafter/objective_olympus_uplsapo10x|Footprint at surface 3 (front face of the first lens): rim rays, one by one": {
 "delta": 2.228372092521948e-07,
 "result": "match",
 "route_b": 1e-06
+},
+"raycrafter|from_raycrafter/objective_olympus_uplsapo10x|Footprint at surface 3 (front face of the first lens): the limits each program prints": {
+"delta": 8.906455682320972,
+"result": "definition",
+"route_b": 0.01
 },
 "raycrafter|from_raycrafter/objective_olympus_uplsapo10x|Grid distortion, largest": {
 "delta": 1.4008788501440606e-07,
@@ -9943,7 +10268,7 @@
 "route_b": 0.5
 },
 "raycrafter|from_raycrafter/objective_olympus_uplsapo10x|Strehl ratio, every field": {
-"delta": 0.004274277795157877,
+"delta": 0.004274277787789993,
 "result": "match",
 "route_b": 0.005
 },
@@ -9963,7 +10288,7 @@
 "route_b": 0.0
 },
 "raycrafter|from_raycrafter/objective_olympus_uplsapo10x|Zernike terms Z2 to Z21 (Zernike Standard)": {
-"delta": 5.240086565428542e-06,
+"delta": 5.240089307258743e-06,
 "result": "match",
 "route_b": 0.001
 },
@@ -9978,12 +10303,12 @@
 "route_b": 0.005
 },
 "raycrafter|from_raycrafter/objective_olympus_xlumplfln20xw|Divergence of the leaving light, fields with no ray stopped": {
-"delta": 1.9931296535435905e-05,
+"delta": 1.9931405725870377e-05,
 "result": "match",
 "route_b": 0.1
 },
 "raycrafter|from_raycrafter/objective_olympus_xlumplfln20xw|Divergence of the leaving light, fields with no ray stopped, RayCrafter's definition on Zemax's own rays": {
-"delta": 4.0521833888362835e-06,
+"delta": 4.0521834332452045e-06,
 "result": "match",
 "route_b": 0.1
 },
@@ -9998,13 +10323,23 @@
 "route_b": 0.0001
 },
 "raycrafter|from_raycrafter/objective_olympus_xlumplfln20xw|Footprint at surface 1 (front face (the lens in the water)): largest radius": {
-"delta": 162.00760041557376,
-"result": "fail",
+"delta": 2.0206257461739895e-05,
+"result": "match",
 "route_b": 0.01
 },
 "raycrafter|from_raycrafter/objective_olympus_xlumplfln20xw|Footprint at surface 1 (front face (the lens in the water)): ray X and Y limits": {
-"delta": 164.5530974106748,
-"result": "fail",
+"delta": 2.0991125992230906e-05,
+"result": "match",
+"route_b": 0.01
+},
+"raycrafter|from_raycrafter/objective_olympus_xlumplfln20xw|Footprint at surface 1 (front face (the lens in the water)): rim rays, one by one": {
+"delta": 4.767762689621932e-07,
+"result": "match",
+"route_b": 1e-06
+},
+"raycrafter|from_raycrafter/objective_olympus_xlumplfln20xw|Footprint at surface 1 (front face (the lens in the water)): the limits each program prints": {
+"delta": 164.55309741067484,
+"result": "definition",
 "route_b": 0.01
 },
 "raycrafter|from_raycrafter/objective_olympus_xlumplfln20xw|Footprint at surface 26 (rear lens face): largest radius": {
@@ -10018,7 +10353,7 @@
 "route_b": 0.01
 },
 "raycrafter|from_raycrafter/objective_olympus_xlumplfln20xw|Footprint at surface 26 (rear lens face): rim rays, one by one": {
-"delta": 9.582781714256613e-07,
+"delta": 1.0027979682628722e-06,
 "result": "match",
 "route_b": 1e-06
 },
@@ -10028,7 +10363,7 @@
 "route_b": 0.005
 },
 "raycrafter|from_raycrafter/objective_olympus_xlumplfln20xw|RMS wavefront against field": {
-"delta": 2.8549587355874984e-06,
+"delta": 2.8549581769232724e-06,
 "result": "match",
 "route_b": 0.001
 },
@@ -10058,7 +10393,7 @@
 "route_b": 0.5
 },
 "raycrafter|from_raycrafter/objective_olympus_xlumplfln20xw|Strehl ratio, every field": {
-"delta": 0.0026433507687711466,
+"delta": 0.002643350772217168,
 "result": "match",
 "route_b": 0.005
 },
@@ -10078,7 +10413,7 @@
 "route_b": 0.0
 },
 "raycrafter|from_raycrafter/objective_olympus_xlumplfln20xw|Zernike terms Z2 to Z21 (Zernike Standard)": {
-"delta": 2.688807380377481e-05,
+"delta": 2.6888069373759427e-05,
 "result": "match",
 "route_b": 0.001
 },

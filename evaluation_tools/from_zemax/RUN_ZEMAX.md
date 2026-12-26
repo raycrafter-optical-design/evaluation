@@ -814,7 +814,7 @@ Afterwards, on any machine, `uv run python -m evaluation_tools.from_raycrafter.c
 
 ## A beam splitter cube that turns the light (raycrafter #592)
 
-Written on 2026-12-26. Two new designs: an ordinary run, then Zemax's layout pictures, which also record the outline Zemax
+Run on 2026-12-26. Two designs: an ordinary run, then Zemax's layout pictures, which also record the outline Zemax
 holds for each mirror. A few minutes together:
 
 ```

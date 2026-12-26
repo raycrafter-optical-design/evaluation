@@ -22,6 +22,7 @@ from evaluation_tools.pages.tolerancing_builds_section import (
     CHIEF_RAYS,
     CHIEF_RAYS_SOURCE,
     SHIM,
+    _source_misplaced,
     builds_rows,
 )
 
@@ -177,6 +178,14 @@ def test_an_independent_trace_in_place_of_zemax_matches_on_every_row(copied) -> 
     assert set(results.values()) == {"match"}, results
     assert {CHIEF_RAYS, CHIEF_RAYS_SOURCE} <= set(results)
     assert any(row["label"].startswith(SHIM) for row in rows) == (design is SCAN_LENS_D)
+
+
+def test_a_result_from_before_the_source_turned_as_one_body_still_scores() -> None:
+    """The progress chart scores the results of older commits with today's rows: a missing key
+    would leave their designs out of it."""
+    assert _source_misplaced({"chief_ray_difference_source_as_one_body_mm": 1e-9})
+    assert not _source_misplaced({"chief_ray_difference_mm": 1e-9})
+    assert not _source_misplaced({"source_misplaced": False})
 
 
 def test_a_tilt_of_the_wrong_sign_fails_on_the_chief_rays(tmp_path, monkeypatch) -> None:

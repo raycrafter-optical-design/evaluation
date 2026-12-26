@@ -68,8 +68,8 @@ from evaluation_tools.from_raycrafter.image_rays import (
     through_focus_against_curve,
 )
 from evaluation_tools.from_raycrafter.mtf_cutoff import (
+    ENDS_EARLY,
     cutoff_is_readable,
-    ends_before_the_cutoff,
     stops_on_a_null,
     zemax_cutoff_per_mm,
 )
@@ -127,6 +127,8 @@ from evaluation_tools.from_zemax.mtf_at_zemax_frequencies import (
     ZEMAX_FREQUENCIES,
     MtfAt,
     at_zemax_frequencies,
+    carried_on,
+    curve_ends_early,
 )
 from evaluation_tools.from_zemax.pupil_share import pupil_share
 from evaluation_tools.from_zemax.zemax_settings import FIELD_UNITS, angle_label
@@ -1249,6 +1251,7 @@ class Comparison:
         # Zemax's printed table where it is its plotted series, only finer (#263, #275)
         fft, fft_read = zemax.mtf_to_compare(self.details(index), "fft")
         at_fft = ours if at_zemax is None else at_zemax(fft)
+        ours = carried_on(ours, at_fft)  # to the cutoff, where RayCrafter's own ends sooner
         result = self.mtf(ours, fft, cutoff_from=zemax.curves(curves), compared=at_fft)
         if "tangential" in result:
             result["zemax_curve"] = fft_read
@@ -1446,6 +1449,8 @@ class Comparison:
             result[name] = worst(
                 getattr(compared, name)[inside], np.interp(at_mm, frequency, values)
             )
+            if curve_ends_early(ours) and compared.frequency[-1] < 0.99 * frequency[-1]:
+                result[name] = float("nan")  # RayCrafter gives none where Zemax goes on
             result["frequencies_compared"] = int(np.sum(at_mm > 0))  # it is 1 at 0 by definition
         # Where the curve ends: a rim that cuts the cone lowers it (raycrafter #142). Both curves
         # are read by the same rule, where they reach nothing (raycrafter #391: RayCrafter's own
@@ -1460,13 +1465,10 @@ class Comparison:
             result["cutoff_not_comparable"] = (
                 "Zemax's curve fades into noise well before its cutoff (an aberrated pupil)"
             )
-        elif cutoff is not None and ends_before_the_cutoff(
-            [float(ours.limit_tangential[-1]), float(ours.limit_sagittal[-1])]
+        elif cutoff is not None and (
+            curve_ends_early(ours) or np.isnan([ours.tangential, ours.sagittal]).any()
         ):
-            result["cutoff_not_comparable"] = (
-                "RayCrafter's curve ends well before the cutoff, where little is left to show "
-                "(far from focus, raycrafter #440)"
-            )
+            result["cutoff_not_comparable"] = ENDS_EARLY
         elif cutoff is not None and stops_on_a_null(their_curves, our_cutoff):
             result["cutoff_not_comparable"] = (
                 "Zemax's table ends on a null, short of RayCrafter's cutoff, so it does not show "

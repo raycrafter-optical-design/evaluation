@@ -2,7 +2,7 @@
 
 What Zemax is asked for and why. The settings are in `zemax_analyses.json`. A person runs
 `evaluation_tools/from_zemax/run_zemax_session.py` with the design's name (`RUN_ZEMAX.md` beside it).
-Nothing is set by hand in OpticStudio. **Not yet run in Zemax.**
+Nothing is set by hand in OpticStudio. Run in Zemax on 2026-12-26 (the end of this file).
 
 ## The design
 
@@ -69,3 +69,28 @@ no Huygens MTF is asked for. The FFT MTF, the FFT PSF and the wavefront map do n
 
 Our own trace of the exported file gives RayCrafter's chief rays. That is not a Zemax result: a rule of Zemax's that we
 read wrongly would be wrong in both.
+
+## Result (Zemax run of 2026-12-26)
+
+The predictions above are left as they were written. `cube_pass_check` says PASS on every line: each surface is within
+2.1e-14 mm of its place, the side face at (0, 5, 81.5) and the image at (0, 46.017, 81.5), so Zemax keeps the glass behind the
+diagonal and turns the light to +y. None of the faults of the table is there.
+
+| Field | Chief ray y (mm) | RMS spot radius (µm) | Light through | Strehl | MTF at 10 / 20 / 30 / 50 cycles/mm, tangential | sagittal |
+|---|---|---|---|---|---|---|
+| 0 degrees | 0 | 9.5495 | 100 % | 0.515 | 0.831 / 0.608 / 0.414 / 0.192 | the same |
+| 1.5 degrees | 2.613750 | 7.1828 | 100 % | 0.690 | 0.869 / 0.711 / 0.563 / 0.345 | 0.851 / 0.661 / 0.489 / 0.266 |
+| 3 degrees | 5.226896 | 3.4077 | 97.4 % | 0.868 | 0.888 / 0.771 / 0.657 / 0.455 | 0.894 / 0.779 / 0.666 / 0.466 |
+
+The Strehl ratios of the first two fields are converged from Zemax's own wavefront (its Huygens PSF gives 0.528 and 0.698 on its
+grid); the last is its Huygens PSF's. The spot at 3 degrees and the light through are those of Zemax's 4921 rays. Its FFT MTF is
+0.003 from the MTF of its own rays, which is RayCrafter's to 6e-5.
+
+The footprint rows first failed, though Zemax's rays meet the faces where RayCrafter's do: the two programs print the limits
+of different rays. RayCrafter's are of every ray that arrives at a face, Zemax's leave out each ray that is stopped anywhere in
+the system. So the rays that get through the face are compared, one by one (`from_raycrafter/footprint_comparison.py`): 121, 121 and 104 rim rays at the
+entry face, 121, 121 and 102 at the side face, the same rays in both programs to 1e-14 mm. Of the 121 rays of the last field the
+entry face stops 17 in both. Two more pass beyond the diagonal's edge: Zemax stops them at the diagonal (surface 7), RayCrafter
+at the side face, which they miss too.
+
+Every row of the comparison is Match.

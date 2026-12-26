@@ -13,7 +13,20 @@
  "wavelengths_um": [
   0.6328
  ],
- "lede": "The same beam splitter cube is met twice, straight on and turned (raycrafter #592). In Zemax its two passes must be one cube in space, the light must leave on the side RayCrafter says, and the same rays must be lost at its edges.",
+ "lede": "The same beam splitter cube is met twice, straight on and turned (raycrafter #592). In Zemax its two passes are one cube in space to 1e-13 mm, the light leaves on the side RayCrafter says, and the same rays are lost at its edges. Every row matches but the f-number, which the two programs define differently for a clipped beam.",
+ "not_working": [
+  {
+   "what": "Focal length and f-number: the f-number (Partial, expected).",
+   "cause": "RayCrafter divides the focal length by the circle with the area of the light that gets through: the cube cuts 0.9 % of the axial beam on the way back, so f/34.19. Zemax divides it by the beam as set, 6 mm: f/34.03. The focal lengths agree.",
+   "name": "f-number of the clipped beam against Zemax's pupil",
+   "kind": "definition",
+   "rows": {
+    "raycrafter": [
+     "Focal length and f-number"
+    ]
+   }
+  }
+ ],
  "findings": [],
  "export_leaves_out": [
   "- how beam splitter cubes share the light, and their polarisation (a diagonal that turns the light is written as a mirror, which turns all of it)",

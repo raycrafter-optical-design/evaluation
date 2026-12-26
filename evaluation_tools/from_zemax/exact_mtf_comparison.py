@@ -9,7 +9,7 @@ from typing import Any
 
 import numpy as np
 
-from evaluation_tools.differences import worst_absolute
+from evaluation_tools.differences import largest, worst_absolute
 from evaluation_tools.from_zemax.exact_mtf import exact_mtf
 
 AZIMUTHS = ("tangential", "sagittal")
@@ -37,8 +37,8 @@ def against_exact(ours: Any, details: Path, fft: dict, huygens: dict | None = No
     -------
     dict
         ``tangential`` and ``sagittal`` (RayCrafter's largest difference), ``zemax_fft`` and
-        ``zemax_huygens`` (the largest of Zemax's own MTFs, as far as they go) and the guards'
-        numbers; or ``not_computed`` and ``refused_by``.
+        ``zemax_huygens`` (the largest of Zemax's own MTFs, each at the frequencies it was printed
+        at, up to the end of RayCrafter's curve) and the guards' numbers; or ``not_computed`` and ``refused_by``.
     """
     exact = exact_mtf(details, ours.frequency)
     if "not_computed" in exact:
@@ -49,13 +49,15 @@ def against_exact(ours: Any, details: Path, fft: dict, huygens: dict | None = No
     for method, curves in (("zemax_fft", fft), ("zemax_huygens", huygens)):
         if curves is None:
             continue
+        # At Zemax's own points: a line between two of them, read at RayCrafter's frequencies,
+        # which lie closest where the curve bends, would count as an error of Zemax's
         differences = []
         for name in AZIMUTHS:
             frequency, values = curves[name.capitalize()]
-            inside = ours.frequency <= frequency[-1]
-            there = np.interp(ours.frequency[inside], frequency, values)
-            differences.append(worst_absolute(there, exact[name][inside]))
-        found[method] = max(differences)
+            inside = frequency <= ours.frequency[-1]
+            at_zemax = exact_mtf(details, frequency[inside])[name]
+            differences.append(worst_absolute(values[inside], at_zemax))
+        found[method] = largest(differences)
     return found
 
 

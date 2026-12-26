@@ -12,7 +12,7 @@
  "wavelengths_um": [
   0.6328
  ],
- "lede": "A beam splitter cube turns the light inside its glass (raycrafter #592). Zemax must keep the glass behind the diagonal, find the image on the side RayCrafter has it, and lose the same rays at the cube.",
+ "lede": "A beam splitter cube turns the light inside its glass (raycrafter #592). Zemax keeps the glass behind the diagonal, has the cube and the image where RayCrafter has them to 1e-13 mm, and loses the same rays at the cube. Every row matches. Where the cube's faces cut the light, the footprints are compared over the rays that get through.",
  "findings": [],
  "export_leaves_out": [
   "- how beam splitter cubes share the light, and their polarisation (a diagonal that turns the light is written as a mirror, which turns all of it)"

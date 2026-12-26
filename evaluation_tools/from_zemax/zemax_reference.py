@@ -418,13 +418,17 @@ def reaches_surface(rays: dict[str, np.ndarray], surface: int) -> np.ndarray:
     )
 
 
-def footprint_rim_extent(
-    fields: dict[int, dict[str, np.ndarray]], surface: int
-) -> dict[str, float]:
+def passes_surface(rays: dict[str, np.ndarray]) -> np.ndarray:
+    """Which rim rays get through every surface up to and including the one they were traced to
+    (``footprint_rim_rays``): those that reach it, less the ones its own aperture cuts off."""
+    return reaches_surface(rays, 0)
+
+
+def footprint_rim_extent(fields: dict[int, dict[str, np.ndarray]]) -> dict[str, float]:
     """The ray limits and largest radius of the rim rays of all fields at a surface, from
-    ``footprint_rim_rays``, those that reach it (``reaches_surface``). Empty if none do."""
-    x = np.concatenate([rays["X"][reaches_surface(rays, surface)] for rays in fields.values()])
-    y = np.concatenate([rays["Y"][reaches_surface(rays, surface)] for rays in fields.values()])
+    ``footprint_rim_rays``, those that get through it (``passes_surface``). Empty if none do."""
+    x = np.concatenate([rays["X"][passes_surface(rays)] for rays in fields.values()])
+    y = np.concatenate([rays["Y"][passes_surface(rays)] for rays in fields.values()])
     if not x.size:
         return {}
     return {
@@ -473,11 +477,11 @@ def pupil_density_spread(rays: dict[str, np.ndarray], neighbours: int = 9) -> fl
 
 def outside_zemax_range(ours: Any, fft_curves: dict, huygens_curves: dict) -> dict[str, float]:
     """How far RayCrafter's MTF lies outside the band between Zemax's FFT and Huygens MTFs
-    (each azimuth, at RayCrafter's own frequencies up to the highest both Zemax curves reach).
+    (each azimuth, at the frequencies of ``ours`` up to the highest both Zemax curves reach).
 
-    The comparison is at RayCrafter's frequencies, where Zemax's finer curves are interpolated,
-    as ``Comparison.mtf`` does: the other way round, a coarse curve interpolated onto Zemax's
-    frequencies is wrong where the MTF falls steeply, and makes a gap that is not there.
+    They are those of Zemax's FFT MTF where RayCrafter's is worked out there
+    (``mtf_at_zemax_frequencies``). RayCrafter's own coarser curve is never interpolated onto
+    Zemax's frequencies: where the MTF falls steeply that makes a gap that is not there.
 
     Parameters
     ----------

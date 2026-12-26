@@ -85,7 +85,10 @@ from evaluation_tools.from_zemax.image_height_angles import (
     stopped_at_pupil_points,
 )
 from evaluation_tools.from_zemax.make_zemax_reference import FIELD_SCAN_POINTS
-from evaluation_tools.from_zemax.mtf_at_zemax_frequencies import at_zemax_frequencies
+from evaluation_tools.from_zemax.mtf_at_zemax_frequencies import (
+    at_zemax_frequencies,
+    carried_on,
+)
 from evaluation_tools.from_zemax.optiland_fields import fields_set_for_zemax
 from evaluation_tools.from_zemax.optiland_fields import settings_of as zemax_settings_of
 from evaluation_tools.from_zemax.psf_sections import FieldToDraw, psf_section_results
@@ -816,11 +819,11 @@ def compare_fields(bench: Bench, design_dir: Path, system: str | None = None) ->
             # Against the exact MTF of Zemax's own rays, where it can be trusted (#265)
             if "tangential" in entry["mtf_worst_difference"]:
                 entry["exact_mtf_worst_difference"] = against_exact(
-                    ours_mtf, details, theirs, huygens
+                    carried_on(ours_mtf, at_fft), details, theirs, huygens
                 )
             if single and "tangential" in entry.get("all_wavelengths_mtf_worst_difference", {}):
                 entry["exact_all_wavelengths_mtf_worst_difference"] = against_exact(
-                    bench.polychromatic_mtf(index), details, theirs, huygens
+                    carried_on(bench.polychromatic_mtf(index), at_fft), details, theirs, huygens
                 )
         # RayCrafter's geometric MTF only against Zemax's Geometric MTF (raycrafter #551, WP8).
         geometric = geometric_mtf_entry(

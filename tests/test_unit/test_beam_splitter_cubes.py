@@ -6,7 +6,7 @@ import re
 
 import numpy as np
 import pytest
-from zmx_light_trace import blocks_of, layouts_of, light_at_image, system_of
+from zmx_light_trace import blocks_of, layouts_of, light_at_image, system_of, trace
 
 from evaluation_tools.designs import load_json
 from evaluation_tools.from_raycrafter import folds
@@ -24,11 +24,15 @@ from evaluation_tools.from_raycrafter.cube_pass_check import (
     raycrafter_places,
     surfaces_of_elements,
 )
+from evaluation_tools.from_raycrafter.footprint_comparison import compare_surface
 from evaluation_tools.from_raycrafter.return_pass_check import (
     CHIEF_RAY_TOLERANCE_MM,
     frames_of_zmx,
     raycrafter_chief_rays_mm,
 )
+from evaluation_tools.from_zemax.zemax_footprint import rim_pupil
+from evaluation_tools.pages.footprint_section import footprint_rows
+from evaluation_tools.pages.raycrafter_rows import mirror_rows
 
 TURNS, RETURNS = DESIGNS
 # RayCrafter's index of each glass at the designs' 632.8 nm (its own trace's)
@@ -244,3 +248,133 @@ def test_the_stand_in_reads_a_mirror_as_a_mirror():
     assert np.allclose(image.vertex, [0.0, 46.017, 81.5])
     on_axis = light_at_image(text, INDICES, 0.0, rings=5)
     assert on_axis.share_through == 1.0 and np.allclose(on_axis.chief_mm, 0.0, atol=1e-9)
+
+
+# --------------------------------- the footprints at the cube, against RayCrafter's own ---
+def footprint_rows_of(name: str, given: str, tmp_path) -> dict[str, dict]:
+    """The footprint rows of a design if Zemax were given the file ``given``: its rim rays by the
+    trace, compared with RayCrafter's footprint diagram of the project."""
+    from raycrafter import Bench
+
+    folder = tmp_path / name
+    output = folder / "Zemax_reference_output" / "as_exported"
+    output.mkdir(parents=True)
+    entries = load_json(FROM_RAYCRAFTER / name / "zemax_analyses.json")["footprint"]
+    px, py = (np.array(each) for each in rim_pupil())
+    for entry in entries:
+        number, lines = entry["surface"], ["field,px,py,X,Y,ErrorCode,vignetteCode"]
+        for field, light in enumerate(project_of(name)["fields"], start=1):
+            landed, stopped_at = trace(given, INDICES, light["angle_deg"], px, py)
+            for ray in range(px.size):
+                x, y = landed[number][ray]
+                code = stopped_at[ray] if stopped_at[ray] <= number else 0
+                lines.append(f"{field},{px[ray]!r},{py[ray]!r},{x!r},{y!r},0,{code}")
+        text = "\n".join(lines).replace("np.float64(", "").replace(")", "")
+        (output / f"footprint_rim_rays_surface_{number}.csv").write_text(text + "\n")
+    bench = Bench.from_project(FROM_RAYCRAFTER / name / f"{name}.raycrafter")
+    rows = footprint_rows([compare_surface(folder, bench, entry) for entry in entries])
+    return {row["label"].split(" (")[0] + ": " + row["label"].split(": ")[-1]: row for row in rows}
+
+
+def with_face(name: str, position: int, half_width_mm: float) -> str:
+    """The file with another half width on one face of the turned cube (0: entry, 2: side)."""
+    text, number = exported(name), TURNED_CUBE[name][position]
+    x, y = blocks_of(text)[number]["SQAP"][:2]
+    new = f"SQAP {half_width_mm} {half_width_mm}"
+    return with_surface(text, number, rf"SQAP {re.escape(x)} {re.escape(y)}", new)
+
+
+@pytest.mark.parametrize("name", DESIGNS)
+def test_the_footprints_match_though_the_cube_stops_light(name, tmp_path):
+    rows = footprint_rows_of(name, exported(name), tmp_path)
+    assert len(rows) == 6 and {row["result"] for row in rows.values()} == {"match"}, rows
+
+
+@pytest.mark.parametrize("name", DESIGNS)
+@pytest.mark.parametrize("position", [0, 2])
+@pytest.mark.parametrize("share", [0.97, 1.03])
+def test_a_face_of_another_size_fails_the_footprints(name, position, share, tmp_path):
+    half_mm = project_of(name)["elements"][-1 if name == TURNS else -2]["size_mm"] / 2
+    changed = with_face(name, position, share * half_mm)
+    in_file = compare_prescription(project_of(name), system_of(changed, INDICES))
+    assert in_file["semi_diameter_worst_difference_mm"] > 0.1  # the file's own numbers, always
+    rows = footprint_rows_of(name, changed, tmp_path)
+    failed = [label for label, row in rows.items() if row["result"] == "fail"]
+    if position == 2 and share > 1:
+        assert not failed  # no light changes: the diagonal still stops the same rays
+        return
+    surface = TURNED_CUBE[name][position]
+    assert f"Footprint at surface {surface}: rim rays, one by one" in failed
+
+
+@pytest.mark.parametrize("name", DESIGNS)
+def test_a_cube_shifted_across_the_light_fails_the_footprints(name, tmp_path):
+    text, first_break = exported(name), TURNED_CUBE[name][1] - 1
+    # Only what follows the entry face moves: by 0.05 mm, across the light
+    shifted = with_surface(text, first_break, r"PARM 1 0\S*", "PARM 1 0.05")
+    rows = footprint_rows_of(name, shifted, tmp_path)
+    leaving = TURNED_CUBE[name][2]
+    assert rows[f"Footprint at surface {leaving}: rim rays, one by one"]["result"] == "fail"
+
+
+# ------------------------------------------------------------- faults of other kinds ---
+def test_a_break_at_another_angle_or_about_another_axis_fails_in_space():
+    for name in DESIGNS:
+        diagonal = TURNED_CUBE[name][1]
+        tilt, other = TILT[name], TILT[RETURNS if name == TURNS else TURNS]
+        for number in (diagonal - 1, diagonal + 1):
+            slightly = with_surface(exported(name), number, tilt, tilt.replace("45.0", "44.9"))
+            assert not checks_of(name, slightly)[WHOLE].passed
+            assert not checks_of(name, slightly)[IN_SPACE].passed
+        about_other = with_surface(exported(name), diagonal - 1, tilt, other)
+        assert not checks_of(name, about_other)[WHOLE].passed
+
+
+def test_a_side_face_or_an_image_too_near_fails_in_space():
+    for name in DESIGNS:
+        diagonal, leaving = TURNED_CUBE[name][1:]
+        for number, checks_failed in ((diagonal + 1, {WHOLE, IN_SPACE}), (leaving, {IN_SPACE})):
+            text = exported(name)
+            (distance,) = blocks_of(text)[number]["DISZ"]
+            nearer = f"DISZ {float(distance) * 0.999}"
+            changed = with_surface(text, number, rf"DISZ {re.escape(distance)}", nearer)
+            checks = checks_of(name, changed)
+            assert {what for what, check in checks.items() if not check.passed} == checks_failed
+
+
+def test_another_glass_on_the_way_back_shows_in_the_prescription():
+    text = with_surface(exported(RETURNS), TURNED_CUBE[RETURNS][0], "GLAS N-BK7", "GLAS N-SF1")
+    assert not compare_prescription(project_of(RETURNS), system_of(text, INDICES))["glasses_agree"]
+
+
+def test_a_face_or_a_diagonal_with_no_aperture_is_not_a_match():
+    for name in DESIGNS:
+        entry, diagonal, _ = TURNED_CUBE[name]
+        project = project_of(name)
+        bare = system_of(with_surface(exported(name), entry, r"  SQAP.*\n", ""), INDICES)
+        found = compare_prescription(project, bare)["semi_diameter_worst_difference_mm"]
+        assert not found < 1e-3, name  # NaN, or a real difference
+        bare = system_of(with_surface(exported(name), diagonal, r"  SQAP.*\n", ""), INDICES)
+        mirrors = folds.compare_mirrors(project, bare, {"mirrors": layouts_of_open(bare)})
+        assert mirrors["outline_no_aperture"] == [diagonal]
+        assert [row["result"] for row in mirror_rows(mirrors)].count("fail") == 1
+
+
+def layouts_of_open(system: dict) -> list[dict]:
+    """``layouts.json``'s mirrors where one has no aperture."""
+    rows = []
+    for each in system["surfaces"]:
+        if each["material"] == "MIRROR":
+            row = {"surface": each["surface"], "aperture_type": each["aperture_type"]}
+            if "aperture_max_radius_mm" in each:
+                row["MaximumRadius"] = each["aperture_max_radius_mm"]
+            rows.append(row)
+    return rows
+
+
+def test_a_place_zemax_does_not_give_fails():
+    text = exported(TURNS)
+    frames = frames_of_zmx(text)
+    frames[7] = frames[7]._replace(vertex=np.full(3, np.nan))
+    checks = geometry_checks(text, project_of(TURNS), frames, raycrafter_places(TURNS))
+    assert not any(check.passed for check in checks)

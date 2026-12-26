@@ -193,10 +193,11 @@ def mirror_rows(mirrors: dict | None) -> list[dict]:
         )
     if mirrors.get("outline_no_aperture"):
         rows.append(
-            not_given(
+            failed(
                 "Fold mirrors: half widths of some outlines",
-                "Not compared: Zemax holds no rectangular or circular aperture on surfaces "
-                f"{mirrors['outline_no_aperture']}",
+                "no aperture",
+                "The project's mirrors have an edge, but Zemax holds no rectangular or circular "
+                f"aperture on surfaces {mirrors['outline_no_aperture']}",
             )
         )
     if "outline_worst_difference_mm" in mirrors:
